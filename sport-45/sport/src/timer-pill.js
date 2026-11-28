@@ -7,7 +7,7 @@
  * - Плашку таймера можно смахнуть вниз: она сворачивается в кружок с кольцом. Тап по кружку — снова плашка.
  * - Плашка, которую перерисовали на месте (пауза, смена режима), появляется без повторной анимации. */
 const TPILL_SEL='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
-let tpillMini=false,tpillDrag=null,tpillDragAt=0,tpillRise=null,tpillSheetGoneAt=0,tpillLayerNow=null;
+let tpillQuiet=false,tpillDown=null,tpillMini=false,tpillDrag=null,tpillDragAt=0,tpillRise=null,tpillSheetGoneAt=0,tpillLayerNow=null;
 function tpillCalm(){try{return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;}catch{return false;}}
 function tpillIsTimer(pill){return pill.classList.contains('td-player-pill');}
 function tpillSetMini(on){tpillMini=!!on;document.querySelectorAll(TPILL_SEL).forEach(p=>p.classList.toggle('is-mini',tpillMini&&tpillIsTimer(p)));}
@@ -20,9 +20,8 @@ function tpillOpen(pill,instant=false){
   }finally{tpillRise=null;}
   const opened=!!document.querySelector('#modal-root .td-root');if(opened)tpillSetMini(false);return opened;
 }
-// Где стоит лист таймера: та же ширина и отступы, что в CSS листа (14 по бокам, до 432, снизу 8 + безопасная зона).
-function tpillSafeBottom(){const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;height:env(safe-area-inset-bottom,0px)';document.body.append(d);const h=d.offsetHeight;d.remove();return h;}
-function tpillTarget(){const w=Math.min(innerWidth-28,432);return {left:(innerWidth-w)/2,right:(innerWidth+w)/2,top:0,bottom:innerHeight-8-tpillSafeBottom()};}
+// Таймер во весь экран, до самых краёв и низа (Астамур 28.11.2026); на широком экране — до 460 по центру, как в CSS листа.
+function tpillTarget(){const w=Math.min(innerWidth,460);return {left:(innerWidth-w)/2,right:(innerWidth+w)/2,top:0,bottom:innerHeight};}
 const tpillLerp=(a,b,t)=>a+(b-a)*t;
 // Растущая плашка: копия плашки внизу, над ней — фон таймера, который проявляется по мере роста.
 function tpillLayerMake(pill){
@@ -53,7 +52,7 @@ function tpillPreview(pill){
 function tpillLayerAt(L,t,top=tpillLerp(L.from.top,L.to.top,t)){
   L.t=t;const g=Math.max(0,Math.min(1,(t-.5)/.5)),f=L.from,o=L.to,left=tpillLerp(f.left,o.left,g),right=tpillLerp(f.right,o.right,g),bottom=tpillLerp(f.bottom,o.bottom,g);
   const st=L.el.style;st.left=left+'px';st.width=(right-left)+'px';st.top=top+'px';st.height=Math.max(f.bottom-f.top,bottom-top)+'px';
-  const tr=tpillLerp(L.rad,0,t),br=tpillLerp(L.rad,23,g);st.borderRadius=`${tr}px ${tr}px ${br}px ${br}px`;
+  const tr=tpillLerp(L.rad,0,t),br=tpillLerp(L.rad,0,g);st.borderRadius=`${tr}px ${tr}px ${br}px ${br}px`;
   L.bg.style.opacity=String(Math.min(1,t*1.6));L.face.style.opacity=String(Math.max(0,1-t*2.4));
   if(L.view){L.view.style.opacity=String(Math.max(0,Math.min(1,(t-.15)/.45)));L.view.style.left=(L.to.left-left)+'px';}
 }
@@ -87,7 +86,7 @@ function tpillTapOpen(pill){if(tpillCalm()){tpillOpen(pill);return;}tpillGrow(tp
  closeSheet=function(...args){
   const overlay=document.getElementById('overlay'),sheet=overlay?.querySelector('.sheet');
   const finish=()=>{if(overlay)tpillSheetGoneAt=performance.now();document.body.classList.remove('td-moving');return closeSheetBeforePill(...args);};
-  if(!sheet||!sheet.querySelector('.td-root')||tpillCalm()||typeof sheetDismissedNow!=='function'||!sheetDismissedNow())return finish();
+  if(tpillQuiet||!sheet||!sheet.querySelector('.td-root')||tpillCalm()||typeof sheetDismissedNow!=='function'||!sheetDismissedNow())return finish();
   // Сжаться в плашку, которая останется после закрытия. Плашки нет — лист просто уезжает вниз.
   const pill=[...document.querySelectorAll(TPILL_SEL)].find(p=>p.getClientRects().length);
   if(!pill){sheet.style.transition='transform .26s cubic-bezier(.4,0,.6,1)';sheet.style.transform=`translateY(${innerHeight}px)`;
@@ -161,3 +160,47 @@ function tpillWatch(){
   }
 }
 tpillWatch();setInterval(tpillWatch,500);
+
+/* Смахнуть таймер вниз — он под пальцем сжимается обратно в свою плашку (Астамур 28.11.2026): за ручку или за верх
+   таймера (название, циферблат). Отпустил ниже — стал плашкой; отпустил высоко — снова таймер. Тап по ручке — то же сжатие.
+   Плашки нет (таймер ещё не запускали) — ручка работает как у обычного листа. */
+function tpillDownPill(){return [...document.querySelectorAll(TPILL_SEL)].find(p=>p.getClientRects().length);}
+function tpillDownStart(event){
+  if(event.button>0||tpillLayerNow||tpillCalm())return false;
+  const t=event.target,sheet=t.closest?.('#modal-root .exercise-player-sheet');if(!sheet||!sheet.querySelector('.td-root'))return false;
+  const onGrip=!!t.closest('.grip'),onTop=!!t.closest('.td-top')&&!t.closest('button,input,label,a,[data-action]');
+  if(!onGrip&&!onTop)return false;if(!tpillDownPill())return false;
+  tpillDown={id:event.pointerId,x:event.clientX,y:event.clientY,grip:onGrip,axis:''};return true;
+}
+window.addEventListener('pointerdown',event=>{if(tpillDownStart(event)&&tpillDown.grip){event.stopImmediatePropagation();}},true);
+window.addEventListener('pointermove',event=>{
+  const g=tpillDown;if(!g||g.id!==event.pointerId)return;
+  const dx=event.clientX-g.x,dy=event.clientY-g.y;
+  if(!g.axis){if(Math.hypot(dx,dy)<8)return;g.axis=dy>0&&dy>Math.abs(dx)?'down':'no';if(g.axis==='no'){tpillDown=null;return;}}
+  event.stopImmediatePropagation();g.prev=g.last;g.last={y:event.clientY,t:performance.now()};
+  if(!g.layer){
+    const pill=tpillDownPill();if(!pill){tpillDown=null;return;}
+    g.layer=tpillLayerMake(pill);tpillLayerAt(g.layer,1);
+    try{document.body.setPointerCapture(g.id);}catch{}
+    tpillQuiet=true;try{closeSheet();}finally{tpillQuiet=false;}
+  }
+  const L=g.layer,span=Math.max(1,L.from.top-L.to.top),top=Math.max(L.to.top,Math.min(L.from.top,L.to.top+dy));
+  tpillLayerAt(L,(L.from.top-top)/span,top);
+},true);
+function tpillDownEnd(event,cancel){
+  const g=tpillDown;if(!g||g.id!==event.pointerId)return;tpillDown=null;event.stopImmediatePropagation();
+  try{document.body.releasePointerCapture(g.id);}catch{}
+  if(!g.layer){if(g.grip&&!cancel&&!g.axis){tpillDragAt=Date.now();if(typeof sheetMarkDismiss==='function')sheetMarkDismiss();closeSheet();}return;}
+  tpillDragAt=Date.now();
+  const dy=event.clientY-g.y,v=g.prev&&g.last&&g.last.t>g.prev.t?(g.last.y-g.prev.y)/(g.last.t-g.prev.t):0;
+  const back=cancel||(v<-.3)||(dy<120&&!(v>.45));
+  if(back)tpillGrow(g.layer);else tpillShrink(g.layer);
+}
+window.addEventListener('pointerup',event=>tpillDownEnd(event,false),true);
+window.addEventListener('pointercancel',event=>tpillDownEnd(event,true),true);
+// Касания по ручке такого таймера не доходят до обычного «потяни лист» (он двигал бы весь лист и закрывал его рывком).
+for(const type of ['touchstart','touchmove','touchend'])window.addEventListener(type,event=>{
+  const grip=event.target.closest?.('#modal-root .exercise-player-sheet .grip');if(!grip||!grip.closest('.sheet').querySelector('.td-root')||!tpillDownPill()||tpillCalm())return;
+  event.stopImmediatePropagation();if(event.cancelable)event.preventDefault();
+},{capture:true,passive:false});
+window.addEventListener('click',event=>{if(Date.now()-tpillDragAt<400&&event.target.closest?.('#modal-root .grip')){event.preventDefault();event.stopImmediatePropagation();}},true);

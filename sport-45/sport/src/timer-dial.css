@@ -59,7 +59,7 @@
 .active-workout .exercise-name-info:has(.wf-ex-pic):has(.td-open){grid-template-columns:var(--happy-size-list-image) minmax(0,1fr) auto}
 .td-open svg,.td-open svg *{fill:none!important;stroke:currentColor!important}
 /* Таймер открывается до самого верха, всплывающие виджеты подхода и перерыва на это время прячутся (Астамур 28.11.2026). */
-.exercise-player-sheet:has(.td-root){top:0!important;border-top-left-radius:0!important;border-top-right-radius:0!important;padding-top:env(safe-area-inset-top)!important}
+.exercise-player-sheet:has(.td-root){inset:0 calc((100% - min(100%,460px)) / 2)!important;border-width:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top)!important}
 /* Полоска-ручка на виджете подхода и перерыва: смахнуть вверх — открыть таймер (Астамур 28.11.2026). Размер как у ручки листа, уменьшенный: 36 × 4. */
 #rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill{padding-top:14px}
 #rest-pill-root .floating-rest-pill::after,#free-timer-root .floating-rest-pill::after{content:"";position:absolute;top:5px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:999px;background:var(--happy-ink);opacity:.55;pointer-events:none;z-index:2}
@@ -96,7 +96,7 @@ body.td-moving #overlay{background:transparent!important;-webkit-backdrop-filter
 @keyframes td-sheet-fade{from{opacity:0}}
 @media(prefers-reduced-motion:reduce){#rest-pill-root,#free-timer-root,#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill{transition:none;animation:none}#modal-root .sheet.td-rise,#modal-root .sheet.td-fade{animation:none}}
 /* Растущая плашка (timer-pill.js): копия плашки внизу, сверху ручка, фон таймера проявляется по мере роста. */
-.tp-stretch{position:fixed;z-index:79;overflow:hidden;background:var(--hs-primary);box-sizing:border-box;border:1px solid #ffffff80;box-shadow:0 6px 24px #30235835;pointer-events:none;will-change:top,height,left,width}
+.tp-stretch{position:fixed;z-index:79;overflow:hidden;background:var(--hs-primary);box-sizing:border-box;border:0;box-shadow:0 6px 24px #30235835;pointer-events:none;will-change:top,height,left,width}
 .tp-stretch::after{content:"";position:absolute;top:5px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:999px;background:var(--happy-ink);opacity:.55;z-index:2}
 .tp-stretch-bg{position:absolute;inset:0;background:var(--sport-background);opacity:0}
 .tp-stretch .tp-face{position:absolute!important;left:50%!important;bottom:-1px;transform:translateX(-50%)!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;animation:none!important;clip-path:none!important;backdrop-filter:none!important}
@@ -106,3 +106,4 @@ body.tp-stretching #dock{z-index:90}
 .tp-stretch-view{position:absolute;top:0;display:flex;flex-direction:column;opacity:0;pointer-events:none}
 .tp-stretch-view .td-root{flex:1;min-height:0}
 .tp-stretch-grip{flex:0 0 30px}
+.exercise-player-sheet .td-root .td-top{touch-action:none}
