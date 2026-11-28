@@ -141,7 +141,7 @@ window.addEventListener('change',event=>{
 },true);
 // Живое обновление: риски, стрелки, текущий подход. Сменилось состояние — перерисовать вид.
 function tdialRefresh(){
-  const root=document.querySelector('.td-root');if(!root)return;
+  const root=document.querySelector('#modal-root .td-root');if(!root)return;
   const ei=Number(root.dataset.playerEi),e=state.active?.exercises[ei];if(!e)return;
   const p=playerPreview(ei),s=exercisePlayerStatus(p);
   if(root.dataset.tdialSign!==tdialSign(e,p)){if(!root.contains(document.activeElement)||document.activeElement.tagName==='BUTTON')renderExercisePlayerView(ei);return;}

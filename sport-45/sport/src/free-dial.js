@@ -69,7 +69,7 @@ window.addEventListener('change',event=>{
 setInterval(()=>{
   if(!state.freeTimer)return;const d=freeTimer(),s=freeSession(),status=freeStatus();
   if(d.mode==='timer'&&!s.running&&status.finished&&!s.resultId&&freeResultRows().length){freeAutoSave();persist();renderFreeTimer();}
-  const root=document.querySelector('.free-dial');
+  const root=document.querySelector('#modal-root .free-dial');
   if(root){
     if(root.dataset.freeSign!==freeDialSign()){if(!root.contains(document.activeElement)||document.activeElement.tagName==='BUTTON')renderFreeTimer();}
     else{const hands=root.querySelector('[data-free-hands]');if(hands)hands.innerHTML=freeDialHands(status);}

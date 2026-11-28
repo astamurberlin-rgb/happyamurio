@@ -45,18 +45,25 @@ function tpillLayerMake(pill){
 function tpillPreview(pill){
   try{
     if(pill.classList.contains('td-free-pill'))return freeTimerBody();
-    const ei=Number(pill.dataset.tdialEi);if(Number.isInteger(ei)&&state.active?.exercises[ei])return tdialBody(ei);
+    const own=Number(pill.dataset.tdialEi),ei=Number.isInteger(own)&&pill.dataset.tdialEi!=null?own:tdialWidgetEi();
+    if(Number.isInteger(ei)&&state.active?.exercises[ei]&&exerciseHasMetric(state.active.exercises[ei],'seconds')){
+      // Подход на время ещё не стал таймером (это случится при открытии): кнопки в превью как у идущего таймера.
+      const t=state.active.countdown,html=tdialBody(ei);
+      return t&&t.kind==='set'&&t.ei===ei&&t.running?html.replace('>Старт</button>','>Пауза</button>'):html;
+    }
   }catch{}
   return '';
 }
 // t: 0 — плашка, 1 — полный экран. top — верхний край (при жесте под пальцем).
-// Сначала растёт только вверх (низ и бока на месте); с середины пути низ и бока доходят до размеров таймера (Астамур 28.11.2026).
+// Сначала растёт только вверх: низ, бока и скругления на месте, пока зазор сверху не сравняется с зазором от плашки до низа экрана.
+// С этой точки — во все стороны сразу до полного экрана (Астамур 28.11.2026).
 function tpillLayerAt(L,t,top=tpillLerp(L.from.top,L.to.top,t)){
-  L.t=t;const g=Math.max(0,Math.min(1,(t-.5)/.5)),f=L.from,o=L.to,left=tpillLerp(f.left,o.left,g),right=tpillLerp(f.right,o.right,g),bottom=tpillLerp(f.bottom,o.bottom,g);
+  const span=Math.max(1,L.from.top-L.to.top),t0=Math.max(0,Math.min(.95,(L.from.top-(L.to.bottom-L.from.bottom))/span));
+  L.t=t;const g=Math.max(0,Math.min(1,(t-t0)/(1-t0))),f=L.from,o=L.to,left=tpillLerp(f.left,o.left,g),right=tpillLerp(f.right,o.right,g),bottom=tpillLerp(f.bottom,o.bottom,g);
   const st=L.el.style;st.left=left+'px';st.width=(right-left)+'px';st.top=top+'px';st.height=Math.max(f.bottom-f.top,bottom-top)+'px';
-  const tr=tpillLerp(L.rad,0,t),br=tpillLerp(L.rad,0,g);st.borderRadius=`${tr}px ${tr}px ${br}px ${br}px`;
+  const tr=tpillLerp(L.rad,0,g),br=tpillLerp(L.rad,0,g);st.borderRadius=`${tr}px ${tr}px ${br}px ${br}px`;
   L.bg.style.opacity=String(Math.min(1,t*1.6));L.face.style.opacity=String(Math.max(0,1-t*2.4));
-  if(L.view){L.view.style.opacity=String(Math.max(0,Math.min(1,(t-.15)/.45)));L.view.style.left=(L.to.left-left)+'px';}
+  if(L.view){const big=L.view.querySelector('[data-player-time],[data-free-time]'),src=L.pill.querySelector('input[readonly],[data-rest-pill-time],input');if(big&&src?.value)big.textContent=src.value;L.view.style.opacity=String(Math.max(0,Math.min(1,(t-.15)/.45)));L.view.style.left=(L.to.left-left)+'px';}
 }
 function tpillLayerDrop(){const L=tpillLayerNow;if(!L)return;tpillLayerNow=null;clearTimeout(L.timer);L.el.remove();L.root.classList.remove('tp-hide');document.body.classList.remove('tp-stretching');}
 // Доводка по кадрам (не CSS-переходом), чтобы порядок «сначала вверх, потом вниз» сохранялся и в анимации.
