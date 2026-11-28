@@ -2833,6 +2833,10 @@ button.active-banner:active{transform:translateX(-50%) scale(.985)}
 /* Подписи интерфейса не выделяются долгим нажатием (iOS «Копировать/Перевести»); поля ввода — как раньше. */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* Перерыв в тренировке: справа кружок, как у подхода (Астамур 28.11.2026) */
+.wf-rest-row{display:flex;align-items:center;gap:0}
+.wf-rest-row .wf-rest-line{flex:1 1 auto;min-width:0}
+.wf-rest-row .wf-rest-check{margin-left:6px}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -9490,6 +9494,18 @@ function workoutFlowNoteCols(e,metrics){
  metrics.forEach((k,j)=>{const chars=Math.max(1,...e.sets.map(s=>setLineValueText(s,k)==='—'?2:setLineValueText(s,k).length));if(j)cols.push('16px');cols.push(Math.ceil(chars*12.5+unit(k)*7.5+(unit(k)?6:0)+4)+'px');});
  cols.push('46px');return cols.join(' ');
 }
+// Перерыв в тренировке — линия «перерыв 1:00» и справа кружок, как у подхода: нажал — перерыв отмечен (Астамур 28.11.2026).
+function wfRestRow(e,ei,si,rest){
+ const s=e.sets[si],done=!!s?.restDone;
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>перерыв ${sportDurationValue(rest)}</span></button><button type="button" class="set-check wf-rest-check${done?' complete':''}" data-action="wf-rest-done" data-ei="${ei}" data-si="${si}" aria-pressed="${done}" aria-label="${done?'Снять отметку':'Отметить'}: перерыв после подхода ${si+1}">${setCheckDot(0)}</button></div>`;
+}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
+ const w=state.active,ei=Number(b.dataset.ei),si=Number(b.dataset.si),s=w?.exercises[ei]?.sets[si];if(!s)return;
+ if(s.restDone)delete s.restDone;
+ else{s.restDone=true;s.done=true;const t=w.countdown;if(t&&t.kind==='rest'&&t.ei===ei&&t.si===si){if(typeof captureRestActual==='function')try{captureRestActual(t);}catch{}w.countdown=null;}}
+ persist();render();
+},true);
 {const linesBeforeNote=activeSetLines;
  activeSetLines=function(e,ei){
   const html=linesBeforeNote(e,ei),metrics=setLineMetrics(exerciseMetrics(e)),cols=workoutFlowNoteCols(e,metrics);
@@ -9501,9 +9517,9 @@ function workoutFlowNoteCols(e,metrics){
    // Перерыва нет (круги секундомера) — та же линия, сплошная, без подписи (Астамур 26.11.2026).
    if(e.sets[si]?.lap){row.insertAdjacentHTML('afterend','<div class="wf-rest-line wf-rest-plain" aria-hidden="true"></div>');return;}
   const rest=setRestSeconds(e.sets[si])??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);
-   row.insertAdjacentHTML('afterend',`<button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>перерыв ${sportDurationValue(rest)}</span></button>`);});
+   row.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));});
   const last=e.sets?.at(-1),lastRow=rows.at(-1);
-  if(last?.restAfter&&lastRow){const rest=setRestSeconds(last)??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);const si=e.sets.length-1;lastRow.insertAdjacentHTML('afterend',`<button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>перерыв ${sportDurationValue(rest)}</span></button>`);}
+  if(last?.restAfter&&lastRow){const rest=setRestSeconds(last)??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);const si=e.sets.length-1;lastRow.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));}
   return root.innerHTML;
  };}
 window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="wf-rest-open"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(typeof openRestWidget==='function')openRestWidget(Number(b.dataset.ei),Number(b.dataset.si));},true);

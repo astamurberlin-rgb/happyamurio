@@ -191,3 +191,7 @@ button.active-banner:active{transform:translateX(-50%) scale(.985)}
 /* Подписи интерфейса не выделяются долгим нажатием (iOS «Копировать/Перевести»); поля ввода — как раньше. */
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* Перерыв в тренировке: справа кружок, как у подхода (Астамур 28.11.2026) */
+.wf-rest-row{display:flex;align-items:center;gap:0}
+.wf-rest-row .wf-rest-line{flex:1 1 auto;min-width:0}
+.wf-rest-row .wf-rest-check{margin-left:6px}
