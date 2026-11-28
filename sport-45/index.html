@@ -8322,11 +8322,11 @@ function setLabelNormalize(text){
  const t=String(text||'').replace(/\s+/g,' ').trim().slice(0,40),k=t.toLowerCase();
  if(!t||k==='подход')return '';return SET_LABEL_KINDS[k]||t.charAt(0).toUpperCase()+t.slice(1);
 }
-// Одно правило для всех названий: встречается два раза и больше — номера по порядку; один раз — без номера.
+// Одно правило для всех названий: встречается два раза и больше — номера по порядку; один раз — без номера. «Подход» — с номером всегда (28.11.2026).
 function setLabelText(sets,i){
  const base=setLabelBase(sets?.[i]),key=base.toLowerCase();let total=0,index=0;
  (sets||[]).forEach((s,j)=>{if(setLabelBase(s).toLowerCase()===key){total++;if(j<=i)index=total;}});
- return total>1?index+' '+base:base;
+ return total>1||key==='подход'?index+' '+base:base;   // «Подход» с номером всегда, даже один (Астамур 28.11.2026)
 }
 // Свои названия — из записей (Астамур 16.11.2026): всё, что уже вбивали у этого упражнения, попадает в подсказку, чаще
 // встречавшееся — выше. Опечатки не попадают: название, которое встретилось реже и отличается от другого на 1–2 буквы
