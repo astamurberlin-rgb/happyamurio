@@ -1,5 +1,5 @@
 <!doctype html>
-<html data-happy-appearance-app="sport" data-happy-appearance-entry="inline" lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' https://geqziziycpclhnucnsyx.supabase.co; form-action 'none'; object-src 'none'; base-uri 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; frame-src 'self'; img-src 'self' data: blob:"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8E75E1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Happy Sport"><title>Happy Sport · Update 45.22</title>
+<html data-happy-appearance-app="sport" data-happy-appearance-entry="inline" lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' https://geqziziycpclhnucnsyx.supabase.co; form-action 'none'; object-src 'none'; base-uri 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; frame-src 'self'; img-src 'self' data: blob:"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8E75E1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Happy Sport"><title>Happy Sport · Update 45.23</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-sport-20261125-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-sport-20261125-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-sport-20261125-glass-152.png">
@@ -2178,8 +2178,8 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 .exercise-ask-card h3{margin:0;font-size:20px;font-weight:700;line-height:1.3}
 .exercise-ask-card p{margin:0;font-size:14px;line-height:1.4;color:rgba(255,255,255,.8)}
 .exercise-ask-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-/* «Добавить упражнение» — фиолетовая пилюля, как «Добавить в тренировку» в инструкции подтягиваний (на проверку) */
-#exercise-config-form[data-scope=add] .exercise-save-actions .button.primary{background:#8156dd!important;color:var(--happy-ink)!important;border:1px solid #ffffff33!important}
+/* В форме и инструкции добавление упражнения использует выбранный акцент кнопок. */
+#exercise-config-form[data-scope=add] .exercise-save-actions .button.primary{background:var(--happy-accent)!important;color:var(--happy-on-accent)!important;border:1px solid #ffffff33!important}
 /* Аудит единообразия 18.11.2026 · настройки упражнения: «Сохранить» / «Добавить» всегда в конце, внизу листа —
    короткое содержимое прижимает кнопку к низу, длинное — кнопка после всех полей. */
 .sheet:has(.exercise-context-tabs)>form#exercise-config-form:not([hidden]){display:flex!important;flex-direction:column}
@@ -4705,9 +4705,9 @@ async function downloadData(){
   }catch(e){toast(e.name==='AbortError'?'Сохранение отменено':e.message)}
 }
 const sportTransferProfile=renderProfile;
-renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="45.22">${sportVersionFooter()}</footer>`};
+renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="45.23">${sportVersionFooter()}</footer>`};
 // Update 38.3: version line comes from the shared release-notes module (date, time, author of the latest entry); plain label if the module is absent.
-function sportVersionFooter(){const label='Happy Sport · Update 45.22';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
+function sportVersionFooter(){const label='Happy Sport · Update 45.23';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
 
 /* One set at a time, shared by exercise settings and workout templates. */
 const setPlanDrafts=new Map();let setPlanSerial=0;
@@ -6094,7 +6094,8 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "45.22", "date": "2026-11-28", "author": "Codex", "changes": ["Окно подтверждения сброса использует фон выбранной темы и в таймерах упражнения, и в свободном таймере."]},
+const sportReleases=[{"version": "45.23", "date": "2026-11-28", "author": "Codex", "changes": ["Шапка тренировки, полоска «Продолжить», листы, подсказки и заголовки истории используют цвета темы. Обе кнопки добавления упражнения подхватывают выбранный цвет кнопок.", "Действия таймера открываются обычным меню.", "В таблице замеров фон закреплённых ячеек следует теме."]},
+ {"version": "45.22", "date": "2026-11-28", "author": "Codex", "changes": ["Окно подтверждения сброса использует фон выбранной темы и в таймерах упражнения, и в свободном таймере."]},
  {"version": "45.21", "date": "2026-11-27", "author": "Codex", "changes": ["В журнале сразу видны все 13 видов замеров, даже до первой записи.", "Если заполнен только вес, остальные строки остаются на месте с прочерками."]},
  {"version": "45.20", "date": "2026-11-27", "author": "Codex", "changes": ["Меню списков использует цвета темы. После выбора касанием или мышью список закрывается.", "Окно «Новый счётчик» и его поля подхватывают выбранную тему."]},
  {"version": "45.19", "date": "2026-11-26", "author": "Claude", "changes": ["Нижнее меню на iPhone опущено: от скругления экрана по диагонали столько же, сколько по бокам. Без полоски «домой» — как было."]},
