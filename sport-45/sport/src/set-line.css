@@ -88,5 +88,4 @@
 /* «Настроить»: подписи «Что записываем» и «Плеер упражнения» мелкие, меню режимов сразу под «Что записываем» */
 #exercise-config-form .metric-pick legend,#exercise-config-form .exercise-timer-settings h3{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--happy-muted)}
 #exercise-config-form .exercise-timer-settings{border-top:0;padding-top:0;margin:0 0 16px}
-#exercise-config-form .exercise-timer-settings .timer-mode-note{margin:12px 0 0}
 #exercise-config-form .metric-pill,#exercise-config-form .timer-mode-options{height:44px}
