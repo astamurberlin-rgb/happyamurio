@@ -275,3 +275,6 @@ window.addEventListener('click',e=>{
  try{const draft=readSetPlanInputs(root),s=draft?.sets[Number(b.dataset.planIndex)];if(!s)return;if(s.restDone)delete s.restDone;else{s.restDone=true;s.done=true;}root.innerHTML=setPlanRows(draft);}
  catch(error){const box=root.querySelector('.plan-error');if(box)box.textContent=error.message;}
 },true);
+// «+ Перерыв» берёт время последнего перерыва выше; первый перерыв — 1:00. Общего перерыва на упражнение нет (Астамур 28.11.2026).
+function setPrevRestSeconds(sets,i){for(let j=Math.min(i,(sets||[]).length)-1;j>=0;j--){const n=setRestSeconds(sets[j]);if(n!=null)return n;}return 60;}
+addPlanRest=function(draft){const s=draft.sets.at(-1);if(!s||s.done||setRestSeconds(s)!=null)return false;s.restSeconds=setPrevRestSeconds(draft.sets,draft.sets.length-1);return true;};

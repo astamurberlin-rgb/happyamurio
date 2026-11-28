@@ -322,7 +322,7 @@ document.addEventListener('pointerup',ev=>{const g=wfPlanGesture;wfPlanGesture=n
 });
 document.addEventListener('pointercancel',()=>{const g=wfPlanGesture;wfPlanGesture=null;if(g?.kind==='drag'){g.card.classList.remove('is-dragging');g.card.style.transform='';}if(g?.sw){g.sw.classList.remove('is-dragging');g.sw.style.removeProperty('--wf-swipe');}});
 
-window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-add-rest"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const e=state.active?.exercises[Number(b.dataset.ei)],last=e?.sets.at(-1);if(!last)return;last.restAfter=true;if(setRestSeconds(last)==null)last.restSeconds=[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);persist();const y=window.scrollY;render();window.scrollTo(0,y);},true);
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-add-rest"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const e=state.active?.exercises[Number(b.dataset.ei)],last=e?.sets.at(-1);if(!last)return;last.restAfter=true;if(setRestSeconds(last)==null)last.restSeconds=typeof setPrevRestSeconds==='function'?setPrevRestSeconds(e.sets,e.sets.length-1):60;persist();const y=window.scrollY;render();window.scrollTo(0,y);},true);
 
 /* 17. Настройки упражнения: подходы тем же «блокнотом», что и в тренировке (Астамур 26.11.2026:
  *     «шрифты должны быть так же, как в открытой тренировке») — без строки подписей, числа 20 · 700, единицы 14. */

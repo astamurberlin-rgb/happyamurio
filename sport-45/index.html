@@ -8581,6 +8581,9 @@ window.addEventListener('click',e=>{
  try{const draft=readSetPlanInputs(root),s=draft?.sets[Number(b.dataset.planIndex)];if(!s)return;if(s.restDone)delete s.restDone;else{s.restDone=true;s.done=true;}root.innerHTML=setPlanRows(draft);}
  catch(error){const box=root.querySelector('.plan-error');if(box)box.textContent=error.message;}
 },true);
+// «+ Перерыв» берёт время последнего перерыва выше; первый перерыв — 1:00. Общего перерыва на упражнение нет (Астамур 28.11.2026).
+function setPrevRestSeconds(sets,i){for(let j=Math.min(i,(sets||[]).length)-1;j>=0;j--){const n=setRestSeconds(sets[j]);if(n!=null)return n;}return 60;}
+addPlanRest=function(draft){const s=draft.sets.at(-1);if(!s||s.done||setRestSeconds(s)!=null)return false;s.restSeconds=setPrevRestSeconds(draft.sets,draft.sets.length-1);return true;};
 
 /* Заголовок дня в ленте (решение 24.11.2026): «Сегодня», «Вчера», дальше «пн, 22 ноября». */
 function feedDayText(d){const t=dayNow(),y=new Date(t+'T12:00:00Z');y.setUTCDate(y.getUTCDate()-1);return d===t?'Сегодня':d===y.toISOString().slice(0,10)?'Вчера':ruDateText(d)}
@@ -9696,7 +9699,7 @@ document.addEventListener('pointerup',ev=>{const g=wfPlanGesture;wfPlanGesture=n
 });
 document.addEventListener('pointercancel',()=>{const g=wfPlanGesture;wfPlanGesture=null;if(g?.kind==='drag'){g.card.classList.remove('is-dragging');g.card.style.transform='';}if(g?.sw){g.sw.classList.remove('is-dragging');g.sw.style.removeProperty('--wf-swipe');}});
 
-window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-add-rest"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const e=state.active?.exercises[Number(b.dataset.ei)],last=e?.sets.at(-1);if(!last)return;last.restAfter=true;if(setRestSeconds(last)==null)last.restSeconds=[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);persist();const y=window.scrollY;render();window.scrollTo(0,y);},true);
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-add-rest"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const e=state.active?.exercises[Number(b.dataset.ei)],last=e?.sets.at(-1);if(!last)return;last.restAfter=true;if(setRestSeconds(last)==null)last.restSeconds=typeof setPrevRestSeconds==='function'?setPrevRestSeconds(e.sets,e.sets.length-1):60;persist();const y=window.scrollY;render();window.scrollTo(0,y);},true);
 
 /* 17. Настройки упражнения: подходы тем же «блокнотом», что и в тренировке (Астамур 26.11.2026:
  *     «шрифты должны быть так же, как в открытой тренировке») — без строки подписей, числа 20 · 700, единицы 14. */
