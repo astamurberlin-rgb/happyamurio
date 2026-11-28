@@ -292,7 +292,7 @@ function refreshExercisePlayer(at=playerNow()){
   if(!root||Number(root.dataset.playerEi)!==p.ei)return;
   const time=root.querySelector('[data-player-time]');if(time){time.textContent=playerDisplay(s.remaining,p.mode!=='stopwatch');time.dataset.hours=String(s.remaining>=3600);}
   root.classList.toggle('rest-phase',s.phase==='rest');const progress=root.querySelector('.dial-progress');if(progress)progress.innerHTML=fullPlayerArc(s.progress);
-  const start=root.querySelector('[data-action=player-toggle]');if(start){const running=p.running&&!workoutIsPaused(state.active),label=start.querySelector('span');if(label)label.textContent=running?'Стоп':'Старт';start.setAttribute('aria-label',(running?'Приостановить':'Запустить')+' плеер упражнения');}
+  const start=root.querySelector('[data-action=player-toggle]');if(start){const running=p.running&&!workoutIsPaused(state.active),label=start.classList.contains('td-tbtn')?null:start.querySelector('span');if(label)label.textContent=running?'Стоп':'Старт';start.setAttribute('aria-label',(running?'Приостановить':'Запустить')+' плеер упражнения');}
   for(const input of root.querySelectorAll('[data-player-preset]')){input.readOnly=!!p.setIndices;const [,index,key]=input.dataset.playerPreset.split(',');if(document.activeElement!==input)input.value=sportDurationValue(playerRoundRemaining(p,Number(index),key,at));}
   const mode=root.querySelector('[data-player-mode]');if(mode)mode.disabled=!!p.running;
   const add=root.querySelector('[data-action=player-new-round]');if(add)add.disabled=!playerCanAddRound(p);

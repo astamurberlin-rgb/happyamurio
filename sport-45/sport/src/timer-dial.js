@@ -53,8 +53,12 @@ const TDIAL_ICON={
   play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>',
   pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>',
   stop:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1"/></svg>',
-  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  reset:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5v5h5"/><path d="M5.2 14.5a7.5 7.5 0 1 0 1.3-7.8L4.5 10"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'
 };
+// Крупная кнопка таймера: значок над словом (Астамур 28.11.2026). Места кнопок постоянные — см. .td-controls.
+function tdialWord(word,ic){return `<span class="td-tbtn-ic">${TDIAL_ICON[ic]}</span><span class="td-tbtn-word">${word}</span>`;}
 function tdialRows(e,ei,p,status){
   const metrics=setLineMetrics(exerciseMetrics(e)),live=tdialLiveSet(e,ei,p,status);
   const others=metrics.filter(k=>k!=='seconds'),units={weight:'кг',reps:'повт.',distance:'м'};
@@ -74,10 +78,10 @@ function tdialBody(ei){
   const sub=tdialModeBlock(down,`data-tdial-mode="${ei}"`);
   const mid=`<div class="td-switches"><label class="td-split${down?' is-off':''}"><span>От старта</span><input type="checkbox" role="switch" data-tdial-split="${ei}" ${!down&&tdialSplit(e)?'checked':''} ${down?'disabled':''} aria-label="Писать в подход время от старта"><span class="td-switch" aria-hidden="true"><span></span></span></label></div>`;
   // Кнопки — крупные слова, как в прежнем таймере (Астамур 28.11.2026): слева Старт/Пауза/Стоп, справа «+ Круг» или «Сброс».
-  const right=!down&&running?`<button type="button" class="td-tbtn td-tbtn-right" data-action="player-new-round" data-ei="${ei}" ${playerCanAddRound(p)?'':'disabled'}><span aria-hidden="true">+</span> Круг</button>`
-    :`<button type="button" class="td-tbtn td-tbtn-right" data-action="player-reset" data-ei="${ei}" ${started||p.finished?'':'disabled'}>Сброс</button>`;
-  const left=!down&&running?`<button type="button" class="td-tbtn" data-action="tdial-stop" data-ei="${ei}" aria-label="Стоп, записать в подходы">Стоп</button>`
-    :`<button type="button" class="td-tbtn" data-action="player-toggle" data-ei="${ei}">${running?'Пауза':'Старт'}</button>`;
+  const right=!down&&running?`<button type="button" class="td-tbtn td-tbtn-right" data-action="player-new-round" data-ei="${ei}" ${playerCanAddRound(p)?'':'disabled'} aria-label="Круг">${tdialWord('Круг','plus')}</button>`
+    :`<button type="button" class="td-tbtn td-tbtn-right" data-action="player-reset" data-ei="${ei}" ${started||p.finished?'':'disabled'}>${tdialWord('Сброс','reset')}</button>`;
+  const left=!down&&running?`<button type="button" class="td-tbtn" data-action="tdial-stop" data-ei="${ei}" aria-label="Стоп, записать в подходы">${tdialWord('Стоп','stop')}</button>`
+    :`<button type="button" class="td-tbtn" data-action="player-toggle" data-ei="${ei}">${running?tdialWord('Пауза','pause'):tdialWord('Старт','play')}</button>`;
   return `<div class="exercise-player td-root" data-player-ei="${ei}" data-tdial-running="${running}" data-tdial-sign="${tdialSign(e,p)}">
 <div class="td-top">
  <div class="td-name-row"><h3>${esc(e.name)}</h3><button type="button" class="exercise-menu-button td-more" data-action="tdial-settings" data-ei="${ei}" aria-label="Настроить: ${esc(e.name)}">${EXERCISE_DOTS}</button></div>

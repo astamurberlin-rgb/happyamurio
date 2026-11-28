@@ -107,3 +107,11 @@ body.tp-stretching #dock{z-index:90}
 .tp-stretch-view .td-root{flex:1;min-height:0}
 .tp-stretch-grip{flex:0 0 30px}
 .exercise-player-sheet .td-root .td-top{touch-action:none}
+/* Кнопки со значками над словами; три колонки постоянной ширины — смена «Старт/Пауза/Стоп» ничего не сдвигает (Астамур 28.11.2026). */
+.td-controls{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
+.td-tbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;justify-self:start;line-height:1.1}
+.td-tbtn.td-tbtn-right{align-items:flex-end;justify-self:end}
+.td-tbtn-ic{display:block;width:30px;height:30px}
+.td-tbtn-ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.td-tbtn-ic svg path[d^="M8 5.5"],.td-tbtn-ic svg rect{fill:currentColor;stroke:none}
+.td-tbtn-word{display:block}

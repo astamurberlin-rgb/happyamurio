@@ -34,10 +34,10 @@ function freeDialSign(){const d=freeTimer(),s=freeSession();return [d.mode,s.run
 freeTimerBody=function(){
   const d=freeTimer(),s=freeSession(),status=freeStatus(),down=d.mode==='timer',started=s.running||s.elapsed>0;
   const sub=tdialModeBlock(down,'data-free-sw="stopwatch"')+(s.resultId?'<span class="td-sub">записано в журнал</span>':'');
-  const left=!down&&s.running?`<button type="button" class="td-tbtn" data-action="free-stop" aria-label="Стоп, записать в журнал">Стоп</button>`
-    :`<button type="button" class="td-tbtn" data-action="free-toggle">${s.running?'Пауза':'Старт'}</button>`;
-  const right=!down&&s.running?`<button type="button" class="td-tbtn td-tbtn-right" data-action="free-add"><span aria-hidden="true">+</span> Круг</button>`
-    :`<button type="button" class="td-tbtn td-tbtn-right" data-action="free-reset" ${started||s.resultId?'':'disabled'}>Сброс</button>`;
+  const left=!down&&s.running?`<button type="button" class="td-tbtn" data-action="free-stop" aria-label="Стоп, записать в журнал">${tdialWord('Стоп','stop')}</button>`
+    :`<button type="button" class="td-tbtn" data-action="free-toggle">${s.running?tdialWord('Пауза','pause'):tdialWord('Старт','play')}</button>`;
+  const right=!down&&s.running?`<button type="button" class="td-tbtn td-tbtn-right" data-action="free-add" aria-label="Круг">${tdialWord('Круг','plus')}</button>`
+    :`<button type="button" class="td-tbtn td-tbtn-right" data-action="free-reset" ${started||s.resultId?'':'disabled'}>${tdialWord('Сброс','reset')}</button>`;
   const mid='<span></span>';
   const add=down&&!started?`<button type="button" class="text-btn td-add-row" data-action="free-add">+ Подход</button>`:'';
   return `<div class="exercise-player td-root free-dial" data-free-timer data-free-sign="${esc(freeDialSign())}">
