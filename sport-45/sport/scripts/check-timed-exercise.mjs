@@ -28,9 +28,9 @@ function click(action){const b={dataset:{action,ei:'0'}},event={target:{closest:
 function change(dataset,value,checked){const target={dataset,value,checked};for(const fn of handlers.change)fn({target});return target;}
 
 // Sport 43.3 (решение Астамура 15.11.2026, пункт 4): зелёной плашки таймера над подходами нет — ▶ стоит в строке подхода,
-// большой таймер открывается кнопкой «Большой таймер» в «Настроить». Здесь — что большой таймер запускается и ставится на паузу.
+// большой таймер разворачивается из виджета (кнопки «Большой таймер» в «Настроить» нет с 28.11.2026). Здесь — что большой таймер запускается и ставится на паузу.
 const card=run('activeExercise(state.active.exercises[0],0)');
-click('open-exercise-player');assert.equal(opened,1,'«Большой таймер» opens the exercise timer');
+click('open-exercise-player');assert.equal(opened,1,'open-exercise-player opens the exercise timer');
 click('player-toggle');assert.equal(run('state.active.exercisePlayer.running'),true);
 run("now='2026-10-30T12:00:03.250'");
 run("toggleWorkoutPause(state.active,now);now='2026-10-30T12:00:13.250'");

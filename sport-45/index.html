@@ -1247,9 +1247,6 @@ img.sport-icon.is-placeholder{opacity:.55;transform:scale(.82)}
 /* Пункт 1: в редакторе и «Настроить» — «＋ Подход» тем же столбиком, под ним одна строка «Перерыв» на упражнение. */
 .plan-add-actions{display:flex!important;grid-template-columns:none!important;margin-top:4px;padding:0!important;background:none!important;border:0!important}
 .plan-add-actions .set-add:disabled{opacity:.45;cursor:default}
-.plan-rest-one{margin-top:2px;padding-bottom:6px}
-.plan-rest-one label{font-size:16px;font-weight:400}
-.plan-rest-one .sport-metric-input{width:64px;flex:0 0 64px}
 
 /* Пункт 12: переключатель «Показывать на главной» на карточке тренировки — как остальные «вкл / выкл» Sport. */
 .plan-home-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;cursor:pointer}
@@ -1263,8 +1260,19 @@ img.sport-icon.is-placeholder{opacity:.55;transform:scale(.82)}
 .set-play .set-play-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #ffffffb0;color:var(--happy-ink);box-sizing:border-box}
 .set-play .set-play-dot svg{width:16px;height:16px}
 .set-play.running .set-play-dot{background:#aff5df;border-color:#aff5df;color:#08392e}
-.exercise-big-timer{width:100%;margin:0 0 14px}
 
+
+/* Перерыв — своя строка; внизу плашка «+ Перерыв | + Подход» (Астамур 28.11.2026, холст «Sport: настройка упражнения») */
+.plan-rest-line .plan-rest-name{display:block;line-height:44px;font-size:16px;color:var(--happy-muted)}
+.plan-add-actions.plan-add-bar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;height:52px;margin-top:4px!important;box-sizing:border-box;border:1px solid var(--line,rgba(255,255,255,.36))!important;border-top:0!important;border-radius:0 0 18px 18px;overflow:hidden}
+.plan-add-bar .plan-add-btn{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;cursor:pointer}
+.plan-add-bar .plan-add-btn+.plan-add-btn{background:linear-gradient(var(--line,rgba(255,255,255,.36)),var(--line,rgba(255,255,255,.36))) left center/1px calc(100% - 20px) no-repeat}
+.plan-add-bar .plan-add-btn:disabled{opacity:.45;cursor:default}
+/* «Настроить»: подписи «Что записываем» и «Плеер упражнения» мелкие, меню режимов сразу под «Что записываем» */
+#exercise-config-form .metric-pick legend,#exercise-config-form .exercise-timer-settings h3{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--happy-muted)}
+#exercise-config-form .exercise-timer-settings{border-top:0;padding-top:0;margin:0 0 16px}
+#exercise-config-form .exercise-timer-settings .timer-mode-note{margin:12px 0 0}
+#exercise-config-form .metric-pill,#exercise-config-form .timer-mode-options{height:44px}
 /* Лаборатория Sport · пункты 10, 13–18 (Астамур 15.11.2026): лист занятия, пометки и лента журнала. — Claude */
 .read-set.custom-metrics{grid-template-columns:minmax(76px,auto) repeat(var(--read-fields),minmax(0,1fr))}
 .read-set.custom-metrics .type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -5232,10 +5240,10 @@ function openExerciseEditor(id,ei=null,source=null){
     ${scope==='active'?`<nav class="local-exercise-links" aria-label="Об этом упражнении"><button type="button" class="text-btn" data-action="local-exercise-history" data-id="${esc(id)}">История</button><button type="button" class="text-btn" data-action="local-exercise-instructions" data-id="${esc(id)}">Инструкция</button></nav>`:''}
     ${scope==='active'&&exerciseHandles(active).length?`<label class="field exercise-handle-field">Рукоять<select name="handle" aria-label="Рукоять"><option value="">Не указана</option>${exerciseHandles(active).map(h=>`<option value="${esc(h)}" ${exerciseHandle(active)===h?'selected':''}>${esc(h)}</option>`).join('')}${exerciseHandle(active)&&!exerciseHandles(active).includes(exerciseHandle(active))?`<option value="${esc(exerciseHandle(active))}" selected>${esc(exerciseHandle(active))}</option>`:''}</select></label><p class="fineprint">Рукоять — пометка для этой тренировки и истории. Подходы и нагрузка не пересчитываются.</p>`:''}
     ${metricPill(metrics,active||e?metricsAvailable(active||e):METRIC_PILL_ORDER)}
-    ${setPlanMarkup(draft)}
     <section class="exercise-timer-settings"><h3>Плеер упражнения</h3><div class="segmented timer-mode-options">${[['countdown','Таймер'],['intervals','Интервалы'],['stopwatch','Секундомер']].map(([key,name])=>`<label><input type="radio" name="timerMode" value="${key}" ${timer.mode===key?'checked':''}><span>${name}</span></label>`).join('')}</div>
       <p class="fineprint timer-mode-note" data-timer-note>${timerModeNote(timer.mode)}</p>
     </section>
+    ${setPlanMarkup(draft)}
     <details class="exercise-extra"><summary>Оборудование и группы мышц</summary><label class="field">Оборудование<input name="equipment" value="${esc(e?.equipment?.join(', ')||'')}" placeholder="Через запятую"></label><label class="field">Другие названия<input name="aliases" value="${esc(e?.aliases?.join(', ')||'')}"></label><div class="muscle-options">${muscleGroups.filter(([key])=>key!=='all').map(([key,name])=>`<label><input type="checkbox" name="muscleGroups" value="${key}" ${(e?exerciseMuscles(e):[]).includes(key)?'checked':''}>${name}</label>`).join('')}</div></details>
     <div id="exercise-config-error" class="form-error" role="alert"></div><div class="exercise-save-actions">
     <button class="button primary" type="submit" name="saveMode" value="replace">${active?'Сохранить':e?'Сохранить в библиотеке':'Создать упражнение'}</button>
@@ -6880,9 +6888,9 @@ function runTimerAction(kind,ei,action){const c=timerWheelContext(kind,ei);if(!c
  if(c.kind==='free'){if(action==='history')openFreeTimerHistory();if(action==='save')openFreeSave();if(action==='settings')openFreeSettings();return true;}
  if(action==='history'){playerView.history=true;renderExercisePlayerView(c.ei);}
  if(action==='save'){if(saveExercisePlayerResult(c.ei)){renderExercisePlayerView(c.ei);toast(state.active?.exercisePlayer?.independent===false?'Подходы отмечены':'Результат сохранён в упражнении');}else toast('Сначала запусти таймер');}
- // Аудит единообразия 18.11.2026: назад к таймеру — ссылка «← К таймеру» сверху, как в других вложенных листах; ручка
+ // Назад к таймеру — смахнуть лист вниз (Астамур 28.11.2026; ссылки «← К таймеру» больше нет): ручка
  // и нажатие мимо тоже возвращают к таймеру (sheet-rules.js).
- if(action==='settings'){openExerciseEditor(c.exercise.id,c.ei);const form=document.getElementById('exercise-config-form');if(form){document.querySelector('#modal-root .sheet-top')?.insertAdjacentHTML('afterend',`<button type="button" class="text-btn sheet-back" data-action="timer-actions-return" data-ei="${c.ei}" data-workout-id="${esc(c.workout.id)}">← К таймеру</button>`);if(typeof sheetReturnTo==='function'){const ei=c.ei,workoutId=c.workout.id;sheetReturnTo(()=>{if(state.active?.id===workoutId)openExercisePlayer(ei);});}}}
+ if(action==='settings'){openExerciseEditor(c.exercise.id,c.ei);const form=document.getElementById('exercise-config-form');if(form){if(typeof sheetReturnTo==='function'){const ei=c.ei,workoutId=c.workout.id;sheetReturnTo(()=>{if(state.active?.id===workoutId)openExercisePlayer(ei);});}}}
  return true;
 }
 function openFreeTimerHistory(){const entries=state.workouts.filter(w=>w.source==='Отдельный таймер'&&!w.demo).sort((a,b)=>b.start.localeCompare(a.start));openSheet('История отдельного таймера',`<button type="button" class="text-btn sheet-back" data-action="free-back">← К таймеру</button><div class="stack">${entries.map(w=>workoutCard(w,true)).join('')||'<p class="sheet-info">Сохранённых результатов пока нет.</p>'}</div>`,'free-history');}
@@ -6892,7 +6900,7 @@ function confirmTimerReset(){const c=timerWheelState?.confirm?timerWheelState.co
  else {const w=c.workout,e=c.exercise,fields=['timerDraft','timerModeSessions','timerRowDetails'],before={};for(const key of fields)before[key]=e[key]===undefined?undefined:clone(e[key]);const player=w.exercisePlayer?.ei===c.ei?clone(w.exercisePlayer):null;if(player){player.elapsed=exercisePlayerElapsed(w.exercisePlayer);player.startedAt=playerNow();player.running=false;}if(w.exercisePlayer&&w.exercisePlayer.ei!==c.ei){closeTimerActionWheel();toast('Сначала останови другой таймер');return false;}resetExercisePlayer(c.ei);const signature=JSON.stringify(fields.map(key=>e[key]));undo=()=>{if(state.active!==w||w.exercises[c.ei]!==e||w.exercisePlayer||JSON.stringify(fields.map(key=>e[key]))!==signature)return false;for(const key of fields){if(before[key]===undefined)delete e[key];else e[key]=clone(before[key]);}w.exercisePlayer=player;persist();renderExercisePlayerView(c.ei);return true;};}
  closeTimerActionWheel();persist();if(c.kind==='free'){renderFreeTimer();syncFreeTimerFab();}else renderExercisePlayerView(c.ei);toast('Отсчёт сброшен',undo);return true;
 }
-window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!b.dataset.action.startsWith('timer-actions-'))return;event.preventDefault();event.stopImmediatePropagation();if(b.disabled)return;const action=b.dataset.action;if(action==='timer-actions-run')runTimerAction(b.dataset.timerKind,b.dataset.ei===''?undefined:Number(b.dataset.ei),b.dataset.run);if(action==='timer-actions-cancel')closeTimerActionWheel();if(action==='timer-actions-reset-confirm')confirmTimerReset();if(action==='timer-actions-return'&&state.active?.id===b.dataset.workoutId)openExercisePlayer(Number(b.dataset.ei));},true);
+window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action]');if(!b||!b.dataset.action.startsWith('timer-actions-'))return;event.preventDefault();event.stopImmediatePropagation();if(b.disabled)return;const action=b.dataset.action;if(action==='timer-actions-run')runTimerAction(b.dataset.timerKind,b.dataset.ei===''?undefined:Number(b.dataset.ei),b.dataset.run);if(action==='timer-actions-cancel')closeTimerActionWheel();if(action==='timer-actions-reset-confirm')confirmTimerReset();},true);
 window.addEventListener('keydown',event=>{const w=timerWheelState;if(!w)return;if(event.key==='Escape'){event.preventDefault();event.stopImmediatePropagation();closeTimerActionWheel();return;}const root=document.getElementById('timer-action-wheel-root');if(event.key==='Tab'&&root){const items=[...root.querySelectorAll('button:not(:disabled)')],at=items.indexOf(document.activeElement),next=event.shiftKey?(at<=0?items.length-1:at-1):(at<0||at===items.length-1?0:at+1);event.preventDefault();items[next]?.focus();}},true);
 
 /* Happy gradient model v1. Color adjustments belong to a stop or one layer, never the page. */
@@ -8413,32 +8421,9 @@ function setPlanLineField(s,i,key){
  const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:2000}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}" data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${metricName(key)}, строка ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
  return `<label class="plan-set-field set-metric">${sportMetricInput(attributes,SET_LINE_UNITS[key])}</label>`;
 }
-setPlanRows=function(draft){
- const metrics=setLineMetrics(draft.metrics),done=draft.sets.some(s=>s.done),cols=setLineColumns(metrics,draft.sets,done?'34px':'',draft.id);
- const rows=draft.sets.map((s,i)=>{
-  const name=setLabelText(draft.sets,i);
-  const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}${done?(s.done?`<span class="plan-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span></span>'):''}</div>`;
-  return !s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
- }).join('');
- const rest=planExerciseRest(draft);
- return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${rows}</div><div class="plan-add-actions"><button type="button" class="set-add" aria-label="Добавить подход" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}><span class="set-add-plus" aria-hidden="true"><span class="set-add-digit">1</span><span class="set-add-sign">+</span></span><span class="set-add-word">Подход</span></button></div>`
-  +`<div class="plan-rest-row plan-rest-one"><label>Перерыв${sportMetricInput(`type="text" inputmode="text" data-plan-rest="all" value="${sportDurationValue(rest)}" aria-label="Перерыв между подходами, для всех подходов упражнения"`,'')}</label></div><p class="plan-error form-error" role="alert"></p>`;
-};
 
-/* ---------- Пункт 1 (Астамур 15.11.2026): один перерыв на упражнение ----------
-   В редакторе и в «Настроить» под подходами одна строка «Перерыв 1:00»: поменял — поменялось у всех подходов
-   (кроме тех, чей перерыв уже прошёл). Строк перерыва между подходами и кнопки «＋ Перерыв» нет. В тренировке «−» и «+»
-   в плашке меняют только текущий перерыв (rest-pill.js). Новый подход берёт перерыв упражнения. */
+/* Перерыв упражнения по умолчанию: новый подход в тренировке берёт самый частый перерыв упражнения. */
 function exerciseRestSeconds(sets,fallback){const count=new Map();for(const s of sets||[]){const n=setRestSeconds(s);if(n!=null)count.set(n,(count.get(n)||0)+1);}if(!count.size)return fallback||state.lastRestSeconds||60;return [...count].sort((a,b)=>b[1]-a[1])[0][0];}
-function planExerciseRest(draft){const open=draft.sets.filter(s=>!(s.done&&s.restDone));return exerciseRestSeconds(open.length?open:draft.sets,draft.lastRestSeconds);}
-const readSetPlanInputsBeforeOneRest=readSetPlanInputs;
-readSetPlanInputs=function(root){
- const draft=readSetPlanInputsBeforeOneRest(root),input=root?.querySelector('[data-plan-rest="all"]');if(!draft||!input)return draft;
- const seconds=parseSetTime(input.value);
- if(!Number.isInteger(seconds)||seconds<1||seconds>3600){sportMetricError(input,'От 0:01 до 60:00');throw new Error('Перерыв — от 0:01 до 60:00.');}
- for(const s of draft.sets)if(!(s.done&&s.restDone))s.restSeconds=seconds;
- draft.lastRestSeconds=seconds;return draft;
-};
 
 /* ---------- Переименование строки ---------- */
 let setNameEdit=null;
@@ -8541,14 +8526,58 @@ document.addEventListener('click',ev=>{
    if(s&&!s.done){const duration=t.duration;toggleWorkoutSetDone(t.ei,t.si);s.seconds=duration;persist();render();return;}}
   return updateSetCountdownBeforePlay.apply(this,arguments);
  };}
-// Зелёной плашки над подходами нет (код плашки убран при переносе в 43.3); большой таймер открывается из «Настроить».
-{const mountBeforeBigTimer=mountExerciseContext;
- mountExerciseContext=function(id,ei=null,context='active'){
-  const ok=mountBeforeBigTimer.apply(this,arguments),e=context==='active'&&ei!=null?state.active?.exercises[ei]:null;
-  if(ok&&e&&exerciseMetrics(e).includes('seconds')){const form=document.getElementById('exercise-config-form');form?.insertAdjacentHTML('afterbegin',`<button type="button" class="button exercise-big-timer" data-action="open-exercise-player" data-ei="${ei}">Большой таймер</button>`);}
-  return ok;
- };}
+// «Большой таймер» в «Настроить» убран (Астамур 28.11.2026): таймер разворачивается из виджета, «Настроить» закрывается смахиванием вниз.
 
+
+/* ---------- Перерыв — отдельная строка (Астамур 28.11.2026, холст «Sport: настройка упражнения») ----------
+   В «Настроить» и «Редактировать тренировку» перерыв — своя строка «Перерыв» со временем после подхода; смахнул —
+   перерыва нет. Внизу плашка «＋ Перерыв | ＋ Подход». Общей строки «Перерыв 1:00» больше нет (решение 15.11.2026
+   заменено). Строку подхода переименовали в «Перерыв» — она становится перерывом после строки над ней: её время =
+   время перерыва, и в тренировке оно идёт виджетом перерыва, а не подходом. Хранится как раньше: s.restSeconds. */
+if(!SET_LABEL_OPTIONS.includes('Перерыв'))SET_LABEL_OPTIONS.push('Перерыв');
+function setLabelIsRest(label){return /^перерыв$/i.test(String(label||'').replace(/\s+/g,' ').trim());}
+function setRestRowLine(s,i,metrics,cols,done){
+ const at=Math.max(0,metrics.indexOf('seconds')),locked=s.done&&s.restDone;
+ const field=`<label class="plan-set-field set-metric">${sportMetricInput(`type="text" inputmode="text" data-plan-rest="${i}" value="${sportDurationValue(s.restSeconds)}" aria-label="Перерыв после строки ${i+1}" placeholder="0:00" ${locked?'readonly':''}`,'')}</label>`;
+ const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true"></span>':'')+(j===at?field:'<span></span>')).join('');
+ const line=`<div class="plan-set-row set-line plan-rest-line" style="--set-cols:${cols}"><span class="set-name-wrap" data-num=""><span class="plan-rest-name">Перерыв</span></span>${cells}${done?'<span></span>':''}</div>`;
+ return locked?line:templateEditorSwipe('plan-rest',`Перерыв после строки ${i+1}`,`data-action="plan-remove-rest" data-plan-index="${i}"`,line);
+}
+setPlanRows=function(draft){
+ const metrics=setLineMetrics(draft.metrics),done=draft.sets.some(s=>s.done),cols=setLineColumns(metrics,draft.sets,done?'34px':'',draft.id);
+ const rows=draft.sets.map((s,i)=>{
+  const name=setLabelText(draft.sets,i);
+  const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}${done?(s.done?`<span class="plan-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span></span>'):''}</div>`;
+  const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
+  return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done):'');
+ }).join('');
+ const last=draft.sets.at(-1),canRest=!!last&&!last.done&&setRestSeconds(last)==null;
+ return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${rows}</div><div class="plan-add-actions plan-add-bar"><button type="button" class="plan-add-btn" data-action="plan-add-rest" ${canRest?'':'disabled'}>+ Перерыв</button><button type="button" class="plan-add-btn" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}>+ Подход</button></div><p class="plan-error form-error" role="alert"></p>`;
+};
+// Строка «Перерыв» → перерыв после строки над ней. Первая строка перерывом стать не может (перерыв идёт после подхода).
+function setRowToRest(sets,i){
+ const s=sets?.[i],prev=sets?.[i-1];if(!s||!prev||s.done||prev.done&&prev.restDone)return false;
+ const own=Number(s.seconds)>0?Math.min(3600,Math.round(Number(s.seconds))):null;
+ prev.restSeconds=own||setRestSeconds(prev)||setRestSeconds(s)||state.lastRestSeconds||60;sets.splice(i,1);return true;
+}
+{const setNameContextBeforeRest=setNameContext;
+ setNameContext=function(input){
+  const ctx=setNameContextBeforeRest(input);if(!ctx)return ctx;
+  const save=ctx.save;
+  ctx.save=function(label){
+   if(!setLabelIsRest(label))return save.call(this,label);
+   if(input.dataset.setLabel!=null){
+    const [ei,si]=input.dataset.setLabel.split(',').map(Number),w=state.active,e=w?.exercises[ei],t=w?.countdown;
+    if(e&&setRowToRest(e.sets,si)){if(t&&t.ei===ei&&t.si>=si-(t.kind==='rest'?1:0))w.countdown=null;persist();setTimeout(render,0);return;}
+   }else{
+    const root=input.closest('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),i=Number(input.dataset.planLabel);
+    if(draft){try{readSetPlanInputs(root);}catch{}if(setRowToRest(draft.sets,i)){setTimeout(()=>{if(root.isConnected)root.innerHTML=setPlanRows(draft);},0);return;}}
+   }
+   const err=input.closest('[data-set-plan]')?.querySelector('.plan-error');if(err)err.textContent='Перерыв идёт после подхода — переименуй строку ниже.';
+   return save.call(this,'');
+  };
+  return ctx;
+ };}
 
 /* Заголовок дня в ленте (решение 24.11.2026): «Сегодня», «Вчера», дальше «пн, 22 ноября». */
 function feedDayText(d){const t=dayNow(),y=new Date(t+'T12:00:00Z');y.setUTCDate(y.getUTCDate()-1);return d===t?'Сегодня':d===y.toISOString().slice(0,10)?'Вчера':ruDateText(d)}
@@ -9039,7 +9068,7 @@ closeSheet=function(...args){
 window.addEventListener('click',e=>{
   const t=e.target;
   if(t?.id==='overlay'||t?.closest?.(SHEET_LEAVE_ACTIONS)){if($('#overlay'))sheetMarkDismiss();return;}
-  const back=t?.closest?.('#modal-root [data-action="free-back"],#modal-root [data-action="timer-actions-return"]');if(!back)return;
+  const back=t?.closest?.('#modal-root [data-action="free-back"]');if(!back)return;
   const overlay=$('#overlay');if(!sheetHasEdits(overlay))return;
   const saved=sheetKeep();setTimeout(()=>sheetWarnUnsaved(saved),0);
 },true);
@@ -9429,10 +9458,11 @@ let workoutFlowEditorInWorkout=false;
   const rows=draft.sets.map((s,i)=>{
    const name=setLabelText(draft.sets,i);
    const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}<button type="button" class="wf-plan-check${s.done?' plan-done is-done':''}" data-action="wf-plan-done" data-plan-index="${i}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}">${setCheckDot(0)}</button></div>`;
-   return !s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
+   const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
+   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true):'');
   }).join('');
   const html=planRowsBeforeFlow({...draft,inWorkout:false});
-  const a=html.indexOf('<div class="plan-add-actions">');
+  const a=html.indexOf('<div class="plan-add-actions');
   return `<div class="plan-set-list">${setLineHead(metrics,cols,true,draft.id)}${rows}</div>`+(a<0?'':html.slice(a));
  };}
 window.addEventListener('click',e=>{
