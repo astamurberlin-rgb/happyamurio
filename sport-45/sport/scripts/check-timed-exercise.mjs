@@ -17,7 +17,7 @@ function blankSet(){return {seconds:0,done:false}};
 function setRestSeconds(){return null}function swipeSetRow(kind,ei,si,html){return html}
 function setTimeInput(){return '<input data-set-time="0,0">'}function setMetricInput(){return '<input>'}`,c);
 runInContext(await read('metric-field'),c);
-runInContext((await read('timer-action-wheel')).split('function timerWheelContext(')[0],c);
+runInContext((await read('timer-actions')).split('function timerActionsContext(')[0],c);
 runInContext((await read('set-rest')).split('document.addEventListener')[0],c);
 const config=await read('exercise-config');runInContext(config.slice(0,config.indexOf('// Shared editor')),c);
 runInContext((await read('workout-pause')).split('document.addEventListener')[0],c);

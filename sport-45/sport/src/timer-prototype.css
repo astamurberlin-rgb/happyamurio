@@ -110,7 +110,7 @@ body.exercise-player-open #sport-fab .icon{width:26px;height:26px;fill:currentCo
 .player-history-table{width:max-content;min-width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;text-align:center;font-variant-numeric:tabular-nums}
 .player-history-table th,.player-history-table td{box-sizing:border-box;min-width:122px;width:122px;max-width:122px;height:66px;padding:10px 7px;border-bottom:1px solid #ffffff30;font-weight:400;vertical-align:middle}
 .player-history-table thead th{font-size:12px;font-weight:600}
-.player-history-table .player-history-label{position:sticky;left:0;z-index:2;min-width:90px;width:90px;max-width:90px;background:#717edf;text-align:left;font-size:14px;overflow-wrap:anywhere}
+.player-history-table .player-history-label{position:sticky;left:0;z-index:2;min-width:90px;width:90px;max-width:90px;background:var(--happy-base);text-align:left;font-size:14px;overflow-wrap:anywhere}
 .player-history-table .player-history-current{position:sticky;left:90px;z-index:2;min-width:118px;width:118px;max-width:118px;background:#eaf7ff;color:#405183;box-shadow:5px 0 10px #334d9026}
 .player-history-table small{display:block;margin:0 0 5px;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 .player-history-table thead small{margin:5px 0 0;font-size:12px}

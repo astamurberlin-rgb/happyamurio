@@ -46,11 +46,11 @@ async function open(food,options){
  catch(ex){root.toast(ex.message);return}
  session={draft:draft,initial:P.clone(draft),original:options.copy?null:food,expected:draft.revision||0,cb:options.onSave,pro:!!root.DB.productToolsPro,view:'edit',query:'',filter:'',selected:[],open:{main:true},undo:null,saving:false};
  draft.por=Object.assign({},draft.por,(root.DB.units||{})[draft.id]||{});draft.porG=1;delete draft.porOwn;delete draft.own;session.initial=P.clone(draft);
- mount();render();e('upClose').focus();
+ mount();render();e('upTitle').focus({preventScroll:true});
 }
 function render(){
  var s=session,f=s.draft;
- box.innerHTML='<div class="up-shell"><header class="up-head"><div><small>HAPPY MEAL · МОИ ПРОДУКТЫ</small><h2 id="upTitle">'+(s.view==='library'?'Добавить свойство':s.view==='copy'?'Копирование состава':s.view==='share'?'Поделиться':s.original?'Редактировать продукт':'Свой продукт')+'</h2></div><button class="happy-button up-close" id="upClose" aria-label="Закрыть редактор">×</button></header>'+
+ box.innerHTML='<div class="up-shell"><header class="up-head"><div><small>HAPPY MEAL · МОИ ПРОДУКТЫ</small><h2 id="upTitle" tabindex="-1">'+(s.view==='library'?'Добавить свойство':s.view==='copy'?'Копирование состава':s.view==='share'?'Поделиться':s.original?'Редактировать продукт':'Свой продукт')+'</h2></div>'+(s.view==='edit'?'':'<button class="happy-button up-close" id="upClose" aria-label="Закрыть редактор">×</button>')+'</header>'+
  '<div id="upLeave" class="happy-card up-leave" hidden><p>Сохранить изменения перед выходом?</p><div class="happy-actions"><button class="happy-button primary" data-up="save">Сохранить</button><button class="happy-button" data-up="discard">Выйти без сохранения</button><button class="happy-button" id="upLeaveStay" data-up="stay">Продолжить</button></div></div>'+
  '<p class="happy-note" id="upStatus" role="status" aria-live="polite"></p>'+
  (s.view==='library'?libraryHTML():s.view==='copy'?copyHTML():s.view==='share'?shareHTML():editorHTML())+'</div>';
@@ -71,7 +71,7 @@ function editorHTML(){
  '<div id="upFields">'+fieldsHTML()+'</div><button class="happy-button up-wide" data-up="library">+ Добавить свойство</button>'+
  (s.undo?'<button class="happy-button up-wide" data-up="undo">Вернуть «'+esc(s.undo.field.name)+'»</button>':'')+
  '<p class="happy-note">«Нет данных» и «Не обнаружено» хранятся отдельно и не прибавляются к итогу как ноль.</p></section>'+
- proHTML()+'<footer class="up-footer"><button class="happy-button" data-up="cancel">Отмена</button><button class="happy-button primary" data-up="save">Сохранить продукт</button></footer><p class="happy-note up-tail">Записанные порции сохраняют состав на момент добавления.</p>';
+ proHTML()+'<p class="happy-note up-tail">Записанные порции сохраняют состав на момент добавления.</p><footer class="up-footer up-edit-actions"><button class="happy-button primary" data-up="save">Сохранить</button><button class="happy-button" data-up="cancel">Отменить</button></footer>';
 }
 function portionsHTML(){
  return '<section class="happy-card up-card"><h3>Свои порции</h3><p class="happy-note">Масса одной порции в граммах. Уже записанная еда сохраняет прежнюю массу.</p>'+Object.keys(session.draft.por).map(function(name,i){return '<div class="up-portion">'+label('Название',input('upPortionLabel'+i,name,'maxlength="80"'))+label('Масса, г',input('upPortion'+i,num(session.draft.por[name]),'inputmode="decimal"'))+'<button class="happy-button" data-up="portion-update" data-index="'+i+'" data-name="'+esc(name)+'" aria-label="Применить массу: '+esc(name)+'">✓</button><button class="happy-button" data-up="portion-remove" data-name="'+esc(name)+'" aria-label="Удалить порцию: '+esc(name)+'">×</button></div>'}).join('')+'<div class="up-grid">'+label('Название порции',input('upPortionName','','maxlength="80" placeholder="Горсть, чашка…"'))+label('Масса, г',input('upPortionGrams','','inputmode="decimal"'))+'</div><button class="happy-button up-wide" data-up="portion-add">+ Добавить порцию</button></section>';

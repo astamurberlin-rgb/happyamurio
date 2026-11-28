@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Day">
-<title>Happy Day · Update 62.3</title>
+<title>Happy Day · Update 62.5</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-day-20261125-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-day-20261125-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-day-20261125-glass-152.png">
@@ -873,7 +873,7 @@ body.diary-open:not(.card-open) .fab .fabX{display:none}
 /* ══════════ КОНЕЦ ФУТЕРА ══════════ */
 
 .ask{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;
-  padding:24px;background:rgba(4,40,80,.45);backdrop-filter:blur(8px)}
+  padding:24px;background:var(--happy-sheet-scrim);backdrop-filter:blur(8px)}
 .ask.on{display:flex}
 .askBox,.impSheet,.icSheet,.jDlg,.jd-dialog,.jd-popover,.jd-menu>div{
   background:var(--hs-sheet-bg, var(--happy-base));
@@ -910,7 +910,7 @@ body.diary-open:not(.card-open) .fab .fabX{display:none}
 .ask.card .askBox>.grip{display:flex;margin:0 0 4px}
 body.card-open .dock{z-index:80}
 body.card-open .dock .tab{pointer-events:none}
-.ask.card.on{z-index:75;align-items:flex-end;padding:0 14px var(--card-bottom,78px);background:var(--happy-sheet-scrim);-webkit-backdrop-filter:none;backdrop-filter:none}
+.ask.card.on{z-index:75;align-items:flex-end;padding:0 14px var(--card-bottom,78px);-webkit-backdrop-filter:none;backdrop-filter:none}
 .ask.card .askBox{max-width:none;border-radius:26px;padding:6px 18px 26px}
 .ask.card .askBox h3{font-size:20px;font-weight:700;margin:4px 0 14px}
 .ask.card .askRow{display:none}
@@ -1291,7 +1291,7 @@ a.btn{display:inline-block;text-decoration:none}
 .jOut{margin-top:28px}
 .jPrt{display:block;width:100%;min-height:52px;border-radius:16px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.92);color:#0B5E8E;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .jLnk{display:block;margin:14px auto 0;padding:10px 12px;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.92}
-.jDlgW{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:calc(90px + env(safe-area-inset-top)) 22px 0;background:rgba(4,40,80,.45)}
+.jDlgW{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-start;justify-content:center;padding:calc(90px + env(safe-area-inset-top)) 22px 0;background:var(--happy-sheet-scrim)}
 .jDlgW[hidden]{display:none}
 .jDlg{width:100%;max-width:420px;border-radius:24px;padding:20px;color:var(--happy-ink);
   border:1px solid rgba(255,255,255,.5);box-shadow:0 20px 50px rgba(4,30,70,.45)}
@@ -1300,17 +1300,18 @@ a.btn{display:inline-block;text-decoration:none}
 .jCk input{position:absolute;opacity:0;width:1px;height:1px}
 .jCk .box{flex:none;width:24px;height:24px;border-radius:7px;border:2px solid rgba(255,255,255,.9);display:grid;place-items:center}
 .jCk .box svg{opacity:0}
-.jCk input:checked+.box{background:#fff;border-color:#fff}
+.jCk input:checked+.box{background:#fff;border-color:#fff;color:var(--happy-accent-ink)}
 .jCk input:checked+.box svg{opacity:1}
 .jCk input:focus-visible+.box{outline:2px solid #fff;outline-offset:2px}
 .jCk b{display:block;font-size:16px}
 .jCk small{display:block;margin-top:1px;font-size:12px;opacity:.85}
 .jMbs{display:flex;gap:9px;margin-top:14px}
 .jMb{flex:1;min-height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.45);background:var(--happy-glass);color:var(--happy-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-.jMb.solid{background:rgba(255,255,255,.94);color:#0B5E8E;border-color:#fff}
+.jMb.solid{background:rgba(255,255,255,.94);color:var(--happy-accent-ink);border-color:#fff}
 .jMb:disabled{opacity:.45;cursor:default}
 .jShot{position:fixed;inset:0;z-index:61;display:flex;flex-direction:column;background:rgba(6,34,70,.85);
   backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(10px + env(safe-area-inset-top)) 14px 0;color:var(--happy-ink)}
+html[data-happy-appearance] .jShot{background:var(--hs-sheet-bg)}
 .jShot[hidden]{display:none}
 .jShotBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 2px 8px}
 .jShotHint{margin:0 2px 10px;font-size:12px;opacity:.8;text-align:center}
@@ -1400,7 +1401,7 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 #happy-appearance-dialog .ha-error{background:var(--ha-glass);color:var(--ha-ink);font-weight:700}
 #happy-appearance-dialog #happy-appearance-help,#happy-appearance-dialog legend{background:var(--ha-glass);padding:8px 10px;border-radius:10px}
 </style>
-<link rel="stylesheet" href="./shared/happy-measurements.css?v=62.3">
+<link rel="stylesheet" href="./shared/happy-measurements.css?v=62.5">
 <link rel="stylesheet" href="./shared/happy-screens.css?v=62">
 <link rel="stylesheet" href="./shared/happy-privacy.css?v=61.6">
 <!-- Аудит Day 20.11.2026: общие поля, общие правила оформления общих экранов и последний слой правил Day -->
@@ -1650,7 +1651,7 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
     </section>
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="update-history-link" data-care-open="updates"><span>История обновлений</span><small>Что нового в Happy Day · версии и изменения</small></button></div>
-    <footer class="app-version happy-version" data-app-version="62.3" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.3</div><small>Обновлено 27.11.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="62.5" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.5</div><small>Обновлено 28.11.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -1810,12 +1811,12 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 <script src="./shared/happy-energy-ring.js?v=61.6"></script>
 <script src="./energy-widget.js?v=61.6"></script>
 <script src="./shared/release-notes.js?v=61"></script>
-<script src="./release-notes.js?v=62.3"></script>
+<script src="./release-notes.js?v=62.5"></script>
 <script src="./shared/happy-links.js?v=61"></script>
 <script src="./shared/happy-settings-developer.js?v=61"></script>
 <script src="./shared/happy-sample.js?v=62"></script>
 <script src="./day-sample.js?v=62"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.3')}catch(e){}</script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.5')}catch(e){}</script>
 <link rel="stylesheet" href="./diary.css?v=62.2">
 <link rel="stylesheet" href="./diary-navigation.css?v=1">
 <link rel="stylesheet" href="./diary-composer.css?v=62.2">
@@ -1825,7 +1826,7 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 <script src="./diary-composer.js?v=3"></script>
 <script src="./diary-vendor/pdf-lib.min.js"></script>
 <script src="./diary-pdf.js?v=3"></script>
-<script src="./diary.js?v=62.2"></script>
+<script src="./diary.js?v=62.4"></script>
 <script src="./selfcare-ui.js?v=62"></script>
 <script>
 /* ═══════════ ХРАНИЛИЩЕ ═══════════
@@ -3717,7 +3718,7 @@ var ST={A:{t:'Бодрствование',c:'#FFD166'},R:{t:'Быстрый',c:'
 var ST_ORD=['A','R','C','D'];                // сверху вниз на дорожках ночи
 var JR_PER='today', JR_DAY=null, JR_RNG=null, JR_RNG_OPEN=false, JR_OPEN={}, JR_DOPEN={}, JR_DLG=null, JR_SHOT=null;
 var JR_CAL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>';
-var JR_TICK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#0B5E8E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var JR_TICK='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 var WD_S=['вс','пн','вт','ср','чт','пт','сб'];
 function isoAdd(iso,n){ var d=new Date(iso+'T00:00:00'); d.setDate(d.getDate()+n); return isoOf(d) }
 function jrDay(){ var t=todayISO(); if(!JR_DAY||JR_DAY>t) JR_DAY=t; return JR_DAY }
@@ -4240,7 +4241,17 @@ function jrPrintMake(sel){
   /* сначала содержимое, фон кладётся под него: подложки карточек рисуются «под» текстом */
   draw(ctx);
   ctx.save(); ctx.globalCompositeOperation='destination-over';
-  var g=ctx.createLinearGradient(0,0,0,H); g.addColorStop(0,'#0AA4EC'); g.addColorStop(1,'#0796DC'); ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  var theme=HappyAppearance.themes.find(function(item){ return item.id===HappyAppearance.selected });
+  if(theme){
+    var background=document.createElement('canvas');
+    background.width=256; background.height=256;
+    HappyGradients.paint(background.getContext('2d'),theme.state.backgroundGradient,background.width,background.height);
+    ctx.drawImage(background,0,0,W,H);
+  }else{
+    var g=ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'#0AA4EC'); g.addColorStop(1,'#0796DC');
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+  }
   ctx.restore();
   var img=document.getElementById('jrShotImg'), sh=document.getElementById('jrShotShare');
   img.src=cv.toDataURL('image/png'); JR_SHOT=null; sh.hidden=true;
