@@ -97,17 +97,25 @@ window.HappyDiary = function (api) {
       }
       retain(key,source,true);
     };
-    const wheel=window.HappyFields.drum(host,{
+    window.HappyFields.drum(host,{
       groups:[{cols:[{name:'book',label:'Раздел дневника',options:books,value:source.book}]}],
-      onChange:({book})=>{
+      onChange:({book})=>{if(book)applyBook(book);}
+    });
+    const addOption=host.querySelector('.hf-drum-item[data-i="'+(books.length-1)+'"]');
+    addOption.setAttribute('aria-haspopup','dialog');
+    function openNewBook(){
+      if(!current())return;
+      createBook(id=>{
         if(!current())return;
-        if(book){applyBook(book);return;}
-        wheel.set('book',source.book);
-        createBook(id=>{
-          if(!current())return;
-          applyBook(id);
-          mountBookWheel(root);
-        });
+        applyBook(id);
+        mountBookWheel(root);
+      });
+    }
+    addOption.addEventListener('click',openNewBook);
+    host.querySelector('.hf-drum-col').addEventListener('keydown',event=>{
+      if((event.key==='Enter'||event.key===' ')&&addOption.getAttribute('aria-selected')==='true'){
+        event.preventDefault();
+        openNewBook();
       }
     });
   }
