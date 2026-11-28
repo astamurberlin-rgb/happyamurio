@@ -9815,12 +9815,15 @@ const TDIAL_ICON={
 function tdialWord(word,ic){return `<span class="td-tbtn-ic">${TDIAL_ICON[ic]}</span><span class="td-tbtn-word">${word}</span>`;}
 function tdialRows(e,ei,p,status){
   const metrics=setLineMetrics(exerciseMetrics(e)),live=tdialLiveSet(e,ei,p,status);
-  const others=metrics.filter(k=>k!=='seconds'),units={weight:'кг',reps:'повт.',distance:'м'};
+  // Строки как в тренировке (Астамур 28.11.2026): те же колонки и порядок (время последним), «—» в пустом поле,
+  // перерыв — строкой с номером после своего подхода.
+  const units={weight:'кг',reps:'повт.',distance:'м'},cols=typeof workoutFlowNoteCols==='function'?workoutFlowNoteCols(e,metrics).replace(/46px$/,'44px'):'';
   return e.sets.map((s,si)=>{
     const name=setLabelText(e.sets,si),isLive=si===live;
     const time=isLive?`<b class="td-time live" data-tdial-live="${si}">${playerDisplay(tdialLiveSeconds(e,p,status),p.mode!=='stopwatch')}</b>`:`<span class="td-time">${setTimeInput(e,ei,si,s)}</span>`;
-    const fields=others.map(key=>'<span class="set-x" aria-hidden="true">×</span>'+setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:2000,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key))).join('');
-    return `<div class="td-set${isLive?' is-live':''}${s.done?' is-done':''}"><span class="td-name${isLive?' is-live':''}">${esc(name)}</span>${time}${fields}<button type="button" class="td-check${s.done?' done':''}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}">${TDIAL_ICON.check}</button></div>`;
+    const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?time:setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:2000,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)).replace(/<input(?![^>]*placeholder)/,'<input placeholder="—"'))).join('');
+    const rest=setRestSeconds(s)!=null||(si===e.sets.length-1&&s.restAfter)?(typeof wfRestRow==='function'?wfRestRow(e,ei,si,setRestSeconds(s)??60):''):'';
+    return `<div class="td-set${isLive?' is-live':''}${s.done?' is-done':''}"${cols?` style="grid-template-columns:${cols}"`:''}><span class="td-name${isLive?' is-live':''}">${esc(name)}</span>${cells}<button type="button" class="td-check${s.done?' done':''}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}">${TDIAL_ICON.check}</button></div>${rest}`;
   }).join('');
 }
 function tdialModeBlock(down,attr){return `<div class="td-mode"><span class="td-mode-words" aria-hidden="true"><b class="${down?'on':''}">Таймер</b><b class="${down?'':'on'}">Секундомер</b></span><label class="td-split td-mode-sw"><input type="checkbox" role="switch" ${attr} ${down?'':'checked'} aria-label="Секундомер вместо таймера"><span class="td-switch" aria-hidden="true"><span></span></span></label></div>`;}
