@@ -17,7 +17,7 @@ var SEED={exercises:[{id:'hold',name:'Планка',description:'Держать 
 function blankSet(){return {seconds:0,done:false}}function volume(){return 0}function startWorkout(){}function pickExercise(){}function customExercise(){}function renderHistory(){}function openExerciseHistory(id){openSheet('История',id)}`);
 const config=await read('exercise-config'),app=await read('app');
 for(const name of ['metric-field','workout-pause','set-rest','set-countdown','set-time','set-plan','set-swipe'])run(await read(name));
-run((await read('timer-action-wheel')).split('function timerWheelContext(')[0]);
+run((await read('timer-actions')).split('function timerActionsContext(')[0]);
 run(config);run('updateExerciseEditor=()=>{}');run(await read('exercise-player'));run('playerNow=()=>now');
 run(app.slice(app.indexOf('function activeExercise('),app.indexOf('function renderDetail(')));
 run(app.slice(app.indexOf("document.addEventListener('submit',ev=>"),app.indexOf("document.addEventListener('keydown',ev=>")));

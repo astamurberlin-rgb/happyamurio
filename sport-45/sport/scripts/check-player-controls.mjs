@@ -23,7 +23,7 @@ const read=name=>readFile(new URL('../src/'+name+'.js',import.meta.url),'utf8');
 runInContext(`var SEED={exercises:[{id:'hold',name:'Планка',profile:'hold',metrics:['seconds']}]},state={customExercises:[],workouts:[],active:{start:'2026-10-29T12:00:00',pauses:[],exercises:[{id:'hold',name:'Планка',metrics:['seconds'],sets:[{seconds:60,done:false}],timerConfig:{mode:'stopwatch'}}]}};
 var now='2026-10-29T12:00:00.000',localNow=()=>now.slice(0,19),clone=x=>JSON.parse(JSON.stringify(x)),exercise=id=>state.exerciseOverrides?.[id]||SEED.exercises.find(e=>e.id===id);function blankSet(){return {seconds:0,done:false}};state.active.exercises[0].timerConfig={mode:'intervals',workSeconds:600,restSeconds:30,rounds:3};`,c);
 runInContext(await read('metric-field'),c);
-runInContext((await read('timer-action-wheel')).split('function timerWheelContext(')[0],c);
+runInContext((await read('timer-actions')).split('function timerActionsContext(')[0],c);
 const config=await read('exercise-config');runInContext(config.slice(0,config.indexOf('// Shared editor')),c);
 runInContext((await read('workout-pause')).split('document.addEventListener')[0],c);
 runInContext(await read('set-time'),c);runInContext(await read('exercise-player'),c);
@@ -44,7 +44,7 @@ assert.equal(nodes.get('sport-fab').dataset.action,'voice');assert.equal(documen
 run("now='2026-10-29T12:00:20.750';openExercisePlayer(0)");
 assert.equal(run('exercisePlayerElapsed(state.active.exercisePlayer,now)'),20.75,'Elapsed time includes the collapsed interval');
 assert.equal(root.rows,2);assert.match(root.html,/>0:15</);
-run('resetExercisePlayer(0);renderExercisePlayerView(0)'); // Confirmation + Undo are covered by check-timer-action-wheel.
+run('resetExercisePlayer(0);renderExercisePlayerView(0)'); // Confirmation + Undo are covered by check-timer-actions.
 const change={target:{dataset:{playerMode:'0'},checked:true}};for(const fn of handlers.change)fn(change);
 assert.match(root.html,/Таймер 1/);clickAction('player-new-round');clickAction('player-new-round');
 assert.equal(root.rows,3,'Tapping timer plus before START adds visible presets');
