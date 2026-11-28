@@ -10016,6 +10016,8 @@ function tpillLayerMake(pill){
   el.className='tp-stretch';el.setAttribute('aria-hidden','true');el.setAttribute('inert','');
   const face=pill.cloneNode(true);face.classList.add('tp-face');face.classList.remove('is-mini');face.removeAttribute('tabindex');face.removeAttribute('role');face.style.width=r.width+'px';face.style.height=r.height+'px';
   face.querySelectorAll('button,input').forEach(n=>{n.tabIndex=-1;});
+  // Копия берёт текущее время плашки (cloneNode переносит только исходное значение поля).
+  const src=pill.querySelectorAll('input');face.querySelectorAll('input').forEach((n,i)=>{if(src[i])n.value=src[i].value;});
   const bg=document.createElement('div');bg.className='tp-stretch-bg';el.append(bg);
   // Внутри растущей плашки сразу виден сам таймер: он проявляется сверху, пока плашка растёт.
   const to=tpillTarget(),html=tpillPreview(pill);let view=null;
