@@ -21,10 +21,10 @@
 .floating-rest-pill .floating-rest-toggle{border:1px solid var(--happy-stepper-line)!important}
 /* Строка подхода «как в блокноте»: без шапки и подчёркиваний, единица после числа, цифры и × крупнее */
 .set-rows .set-line.set-line.wf-note{min-height:52px}
-.set-rows .set-line.wf-note .set-x{font-size:24px;font-weight:400;color:var(--happy-muted)}
+.set-rows .set-line.wf-note .set-x{font-size:14px;font-weight:400;color:var(--happy-muted)}
 .set-rows .set-line.set-line.wf-note .sport-metric-input{display:flex!important;align-items:baseline;justify-content:flex-end;gap:var(--happy-space-3);border-bottom:0!important;box-shadow:none!important}
 .set-rows .set-line.set-line.wf-note .sport-metric-input:focus-within{border-bottom:0!important;box-shadow:none!important}
-.set-rows .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:700!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
+.set-rows .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:600!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
 .set-rows .set-line.set-line.wf-note .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .set-rows .set-line.set-line.wf-note .sport-metric-input input::placeholder{color:var(--happy-dim)}
 .set-rows .set-line.set-line.wf-note .sport-metric-unit{display:inline!important;flex:none;padding:0!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
@@ -155,16 +155,16 @@
 
 /* 17. Настройки упражнения — тот же блокнот. */
 .plan-set-list .set-line.set-line.wf-note{min-height:52px}
-.plan-set-list .set-line.wf-note .set-x{font-size:24px;font-weight:400;color:var(--happy-muted)}
+.plan-set-list .set-line.wf-note .set-x{font-size:14px;font-weight:400;color:var(--happy-muted)}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input{display:flex!important;align-items:baseline;justify-content:flex-end;gap:var(--happy-space-3);border-bottom:0!important;box-shadow:none!important}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input:focus-within{border-bottom:0!important;box-shadow:none!important}
-.plan-set-list .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:700!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:600!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input input::placeholder{color:var(--happy-dim)}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-unit{display:inline!important;flex:none;padding:0!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
 .plan-set-list .set-line.set-line.wf-note .set-name{font-size:16px}
 .set-plan-editor .plan-rest-row .sport-metric-input{border-bottom:0!important;box-shadow:none!important}
-.set-plan-editor .plan-rest-row .sport-metric-input input{font-size:20px!important;font-weight:700!important;border:0!important;background:none!important}
+.set-plan-editor .plan-rest-row .sport-metric-input input{font-size:20px!important;font-weight:600!important;border:0!important;background:none!important}
 .set-plan-editor .plan-rest-row .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit{display:none!important}
 
@@ -195,3 +195,4 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-row{display:flex;align-items:center;gap:0}
 .wf-rest-row .wf-rest-line{flex:1 1 auto;min-width:0}
 .wf-rest-row .wf-rest-check{margin-left:6px}
+.wf-rest-line.wf-rest-plain.wf-rest-none{min-height:1px}

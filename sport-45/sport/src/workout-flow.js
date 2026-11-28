@@ -135,10 +135,12 @@ window.addEventListener('click',ev=>{
   rows.forEach((row,si)=>{if(si===rows.length-1)return;
    // Перерыва нет (круги секундомера) — та же линия, сплошная, без подписи (Астамур 26.11.2026).
    if(e.sets[si]?.lap){row.insertAdjacentHTML('afterend','<div class="wf-rest-line wf-rest-plain" aria-hidden="true"></div>');return;}
+   // Перерыва после подхода нет — только тонкая линия между строками (Астамур 28.11.2026: перерыв там, где его добавили).
+   if(setRestSeconds(e.sets[si])==null){row.insertAdjacentHTML('afterend','<div class="wf-rest-line wf-rest-plain wf-rest-none" aria-hidden="true"></div>');return;}
   const rest=setRestSeconds(e.sets[si])??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);
    row.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));});
   const last=e.sets?.at(-1),lastRow=rows.at(-1);
-  if(last?.restAfter&&lastRow){const rest=setRestSeconds(last)??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);const si=e.sets.length-1;lastRow.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));}
+  if((last?.restAfter||setRestSeconds(last)!=null)&&lastRow){const rest=setRestSeconds(last)??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);const si=e.sets.length-1;lastRow.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));}
   return root.innerHTML;
  };}
 window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="wf-rest-open"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(typeof openRestWidget==='function')openRestWidget(Number(b.dataset.ei),Number(b.dataset.si));},true);
@@ -303,7 +305,7 @@ window.addEventListener('click',ev=>{
  if(a==='wf-plan-add'){wfPlanAddPicker(id);return;}
 },true);
 document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-plan-pick"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const id=document.getElementById('wf-plan-results')?.dataset.wfPlanTarget,d=exercise(b.dataset.id);if(!id||!d)return;closeSheet();
- wfPlanEdit(id,t=>{t.items.push([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||[setPlanDefaults(d)]}]);wfPlanOpen={id,i:t.items.length-1};});},true);
+ wfPlanEdit(id,t=>{t.items.push([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||setPlanStarter(d)}]);wfPlanOpen={id,i:t.items.length-1};});},true);
 function wfPlanRemove(id,i){const before=clone(wfPlanTemplate(id));if(!before)return;const name=exercise(before.items[i]?.[0])?.name||'Упражнение';wfPlanOpen=null;wfPlanEdit(id,t=>{t.items.splice(i,1);});toast(name+' убрано',()=>{storeSportTemplate(before);persist();wfPlanRender();});}
 document.addEventListener('change',ev=>{
  const f=ev.target.dataset?.wfPlan,r=ev.target.dataset?.wfPlanRest;if(f==null&&r==null)return;

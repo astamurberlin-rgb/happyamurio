@@ -101,7 +101,8 @@ window.addEventListener('pointerdown',e=>{
 window.addEventListener('pointermove',()=>{const g=setSwipeGesture,ed=setNameEdit;if(g?.horizontal&&ed&&g.row.contains(ed.input)){ed.input.value='';ed.input.blur();}},true);
 // «＋ Подход» добавляет обычный подход, даже если у последней строки своё название.
 const addWorkoutSetBeforeLabel=addWorkoutSet;
-addWorkoutSet=function(ei){const e=state.active?.exercises[ei],rest=e&&exerciseRestSeconds(e.sets,e.defaultRestSeconds),added=addWorkoutSetBeforeLabel(ei);if(added){const s=e.sets.at(-1);delete s.label;s.restSeconds=rest;}return added;};
+// «+ Подход» добавляет только подход: перерыв есть лишь там, где его добавили (Астамур 28.11.2026).
+addWorkoutSet=function(ei){const e=state.active?.exercises[ei],added=addWorkoutSetBeforeLabel(ei);if(added){const s=e.sets.at(-1);delete s.label;delete s.restSeconds;delete s.restDone;delete s.restActualSeconds;}return added;};
 const addPlanSetBeforeLabel=addPlanSet;
 addPlanSet=function(draft){const added=addPlanSetBeforeLabel(draft);if(added)delete draft.sets.at(-1)?.label;return added;};
 

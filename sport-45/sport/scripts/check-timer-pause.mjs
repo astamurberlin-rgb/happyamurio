@@ -6,7 +6,7 @@ const handlers={};
 const document={body:{classList:{toggle(){}}},addEventListener(type,fn,capture){(handlers[type]??=[]).push({fn,capture:!!capture});},getElementById(){return null;},querySelector(){return null;}};
 const c=createContext({console,Date,Math,Number,JSON,document,window:{scrollY:0,scrollTo(){}},setInterval(){},nav(){},openSheet(){},closeSheet(){},render(){},persist(){},toast(){},icon:String,esc:String,$:()=>null});
 const read=name=>readFile(new URL('../src/'+name+'.js',import.meta.url),'utf8');
-runInContext(`var SEED={exercises:[{id:'hold',name:'Планка',profile:'hold',metrics:['seconds']}]},state={customExercises:[],workouts:[],active:{start:'2026-10-29T12:00:00',pauses:[],exercises:[{id:'hold',name:'Планка',metrics:['seconds'],defaultRestSeconds:45,sets:[{seconds:120,done:false},{seconds:120,done:false}]}]}};
+runInContext(`var SEED={exercises:[{id:'hold',name:'Планка',profile:'hold',metrics:['seconds']}]},state={customExercises:[],workouts:[],active:{start:'2026-10-29T12:00:00',pauses:[],exercises:[{id:'hold',name:'Планка',metrics:['seconds'],defaultRestSeconds:45,sets:[{seconds:120,restSeconds:45,done:false},{seconds:120,done:false}]}]}};
 var now='2026-10-29T12:00:00.000',localNow=()=>now.slice(0,19),clone=x=>JSON.parse(JSON.stringify(x)),exercise=id=>SEED.exercises.find(e=>e.id===id);function blankSet(){return {seconds:0,done:false}}`,c);
 const config=await read('exercise-config');runInContext(config.slice(0,config.indexOf('// Shared editor')),c);
 for(const name of ['workout-pause','set-rest','set-countdown','set-time','exercise-player'])runInContext(await read(name),c);

@@ -19,8 +19,9 @@ function onSetMarked(ei,si,done,at=(typeof playerNow==='function'?playerNow():lo
   s.restDone=false;delete s.restActualSeconds;
   if(!done)return true;
   if(isLastWorkoutSet(ei,si)){if(state.active.countdown?.kind==='rest')state.active.countdown=null;s.restActualSeconds=0;s.restDone=true;return true;}
-  if(setRestSeconds(s)==null){const candidates=[ex.defaultRestSeconds,state.lastRestSeconds,60].map(Number);s.restSeconds=Math.min(3600,Math.max(1,Math.round(candidates.find(n=>Number.isFinite(n)&&n>0))));}
   const next=ex.sets[si+1];if(next&&!next.done&&Number.isFinite(s.weight)&&!next.weightEdited)next.weight=s.weight;
+  // Перерыва после подхода нет — отсчёт перерыва не начинается (Астамур 28.11.2026).
+  if(setRestSeconds(s)==null){s.restDone=true;s.restActualSeconds=0;return true;}
   return startSetCountdown('rest',ei,si,at);
 }
 function toggleWorkoutSetDone(ei,si,at=(typeof playerNow==='function'?playerNow():localNow())){

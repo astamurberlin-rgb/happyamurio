@@ -31,7 +31,8 @@ run('state.active.exercises[0].sets[1].seconds=17;state.active.exercises[0].sets
 assert.equal(run('state.active.exercises[0].sets.at(-1).seconds'),0,'A new stopwatch set stays a stopwatch after recording actual work');
 assert.equal(run('state.active.exercises[0].sets.at(-1).timerTargetSeconds'),undefined);
 run('state.active.exercises[0].sets.at(-1).restSeconds=undefined;addWorkoutSet(0)');
-assert.equal(run('state.active.exercises[0].sets.at(-2).restSeconds'),45,'Adding a set inserts a rest between approaches');
+// 28.11.2026: «+ Подход» добавляет только подход, перерыв — только там, где его добавили.
+assert.equal(run('state.active.exercises[0].sets.at(-2).restSeconds'),undefined,'Adding a set does not invent a rest');
 assert.equal(run('state.active.exercises[0].sets.at(-1).restSeconds'),undefined,'The final set does not gain an unnecessary trailing rest');
 run('state.active.exercises[0].sets.forEach(s=>delete s.restSeconds);state.active.exercises[0].defaultRestSeconds=null;addWorkoutSet(0)');
 assert.equal(run('state.active.exercises[0].sets.at(-1).restSeconds'),undefined,'No rest is added when no rest is configured');

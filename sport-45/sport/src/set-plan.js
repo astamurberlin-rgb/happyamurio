@@ -3,9 +3,11 @@ const setPlanDrafts=new Map();let setPlanSerial=0;
 function setPlanCopy(s){const next={...s,done:false};if(Number.isFinite(s.timerTargetSeconds))next.seconds=s.timerTargetSeconds;delete next.restDone;delete next.restActualSeconds;delete next.timerTargetSeconds;return next;}
 function setPlanLastRest(sets){return [...sets].reverse().map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function setPlanDefaults(definition,phase='main'){return {...blankSet(definition||{profile:'reps'},phase),...(definition?.defaultValues||{}),done:false};}
+// Новое упражнение по умолчанию: один подход и один перерыв 1:00 после него (Астамур 28.11.2026).
+function setPlanStarter(definition,phase='main'){return [{...setPlanDefaults(definition,phase),restSeconds:60}];}
 function createSetPlan(id,phase='main',sets=null,metrics=null){
   const definition=exercise(id),key='set-plan-'+(++setPlanSerial);
-  const draft={key,id,phase,metrics:metrics||exerciseMetrics(definition||{profile:'reps'}),sets:clone(sets||definition?.defaultSets||[setPlanDefaults(definition,phase)])};
+  const draft={key,id,phase,metrics:metrics||exerciseMetrics(definition||{profile:'reps'}),sets:clone(sets||definition?.defaultSets||setPlanStarter(definition,phase))};
   draft.lastRestSeconds=setPlanLastRest(draft.sets)||state.lastRestSeconds||60;
   setPlanDrafts.set(key,draft);return draft;
 }
@@ -71,10 +73,8 @@ function workoutItemFromExercise(e){const snapshot=strongOccurrenceSnapshot(e);r
 function addWorkoutSet(ei){
   const e=state.active?.exercises[ei];if(!e)return false;
   if(e.sets.length>=50){toast('В упражнении уже 50 подходов');return false;}
-  const rest=setPlanLastRest(e.sets)||e.defaultRestSeconds||null,next=setPlanCopy(e.sets.at(-1)||setPlanDefaults(exercise(e.id),e.phase));
+  const next=setPlanCopy(e.sets.at(-1)||setPlanDefaults(exercise(e.id),e.phase));
   delete next.restSeconds;
-  // Rest is between approaches; the new final approach has no trailing rest.
-  if(rest!=null&&e.sets.length&&setRestSeconds(e.sets.at(-1))==null)e.sets.at(-1).restSeconds=rest;
   e.sets.push(next);return true;
 }
 function toggleWorkoutExerciseTime(ei,enabled){

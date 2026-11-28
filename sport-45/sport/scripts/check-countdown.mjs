@@ -22,7 +22,12 @@ runInContext('onSetMarked(0,0,false)',c);
 assert.equal(c.state.active.countdown,null,'Undoing check cancels its rest');
 c.state.active.exercises[0].sets.push({seconds:120,done:false});
 runInContext('onSetMarked(0,1,true)',c);
-assert.equal(c.state.active.countdown.si,1,'Marking a set creates its own default rest');
+// 28.11.2026: перерыв есть только там, где его добавили — без него отсчёт не начинается.
+assert.equal(c.state.active.countdown,null,'A set without a rest starts no rest countdown');
+assert.equal(c.state.active.exercises[0].sets[1].restSeconds,undefined,'Marking a set does not invent a rest');
+c.state.active.exercises[0].sets[1].restSeconds=60;
+runInContext('onSetMarked(0,1,true)',c);
+assert.equal(c.state.active.countdown.si,1,'A set with its own rest starts that rest');
 assert.equal(c.state.active.countdown.duration,60);
 // Пункт 8 (15.11.2026): после последнего подхода тренировки перерыв не запускается и в запись не попадает.
 runInContext("state.active.exercises[0].sets[2].done=true;onSetMarked(0,2,true)",c);

@@ -2663,10 +2663,10 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 .floating-rest-pill .floating-rest-toggle{border:1px solid var(--happy-stepper-line)!important}
 /* Строка подхода «как в блокноте»: без шапки и подчёркиваний, единица после числа, цифры и × крупнее */
 .set-rows .set-line.set-line.wf-note{min-height:52px}
-.set-rows .set-line.wf-note .set-x{font-size:24px;font-weight:400;color:var(--happy-muted)}
+.set-rows .set-line.wf-note .set-x{font-size:14px;font-weight:400;color:var(--happy-muted)}
 .set-rows .set-line.set-line.wf-note .sport-metric-input{display:flex!important;align-items:baseline;justify-content:flex-end;gap:var(--happy-space-3);border-bottom:0!important;box-shadow:none!important}
 .set-rows .set-line.set-line.wf-note .sport-metric-input:focus-within{border-bottom:0!important;box-shadow:none!important}
-.set-rows .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:700!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
+.set-rows .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:600!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
 .set-rows .set-line.set-line.wf-note .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .set-rows .set-line.set-line.wf-note .sport-metric-input input::placeholder{color:var(--happy-dim)}
 .set-rows .set-line.set-line.wf-note .sport-metric-unit{display:inline!important;flex:none;padding:0!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
@@ -2797,16 +2797,16 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 
 /* 17. Настройки упражнения — тот же блокнот. */
 .plan-set-list .set-line.set-line.wf-note{min-height:52px}
-.plan-set-list .set-line.wf-note .set-x{font-size:24px;font-weight:400;color:var(--happy-muted)}
+.plan-set-list .set-line.wf-note .set-x{font-size:14px;font-weight:400;color:var(--happy-muted)}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input{display:flex!important;align-items:baseline;justify-content:flex-end;gap:var(--happy-space-3);border-bottom:0!important;box-shadow:none!important}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input:focus-within{border-bottom:0!important;box-shadow:none!important}
-.plan-set-list .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:700!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:600!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input input::placeholder{color:var(--happy-dim)}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-unit{display:inline!important;flex:none;padding:0!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
 .plan-set-list .set-line.set-line.wf-note .set-name{font-size:16px}
 .set-plan-editor .plan-rest-row .sport-metric-input{border-bottom:0!important;box-shadow:none!important}
-.set-plan-editor .plan-rest-row .sport-metric-input input{font-size:20px!important;font-weight:700!important;border:0!important;background:none!important}
+.set-plan-editor .plan-rest-row .sport-metric-input input{font-size:20px!important;font-weight:600!important;border:0!important;background:none!important}
 .set-plan-editor .plan-rest-row .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 .plan-set-list .set-line.set-line.wf-note .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit{display:none!important}
 
@@ -2837,6 +2837,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-row{display:flex;align-items:center;gap:0}
 .wf-rest-row .wf-rest-line{flex:1 1 auto;min-width:0}
 .wf-rest-row .wf-rest-check{margin-left:6px}
+.wf-rest-line.wf-rest-plain.wf-rest-none{min-height:1px}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -3674,7 +3675,7 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-action="share-e
 
 renderProfile=function(){return '<div class="happy-settings">'+`<section class="happy-section" data-happy-section="account"><div id="happy-account-top"></div></section><section class="happy-section" data-happy-section="backup"><h2 class="happy-heading">Резервная копия</h2>__HAPPY_SPORT_BACKUP__</section><section class="happy-section" data-happy-section="links"><h2 class="happy-heading">Связанные приложения</h2><div class="happy-card"><div class="happy-actions"><a class="happy-button" href="../day/" data-happy-app="day" target="_blank" rel="noopener">Happy Day</a><a class="happy-button" href="../meal/" data-happy-app="meal" target="_blank" rel="noopener">Happy Meal</a></div></div></section><section class="happy-section" data-happy-section="icons"><h2 class="happy-heading">Иконки</h2><div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" disabled>Icon Studio · недоступна в этом выпуске</button></div></div></section><h2 class="happy-heading">Настройки тренировок</h2><div class="settings-section">Датчики</div><div class="card"><div class="setting-row"><div><b>Apple Здоровье</b><small>Нужна нативная интеграция</small></div><button class="text-btn" data-action="connections">Подробнее</button></div><div class="setting-row"><div><b>Пульс</b><small>Демонстрация шкалы во время тренировки</small></div><input class="toggle" id="demo-pulse" type="checkbox" aria-label="Демонстрация пульса" ${state.demoPulse?'checked':''}></div></div><div class="settings-section">Мои данные</div><div class="card"><div class="setting-row"><b>Тренировки</b><span>${state.workouts.length}</span></div><div class="setting-row"><b>Замеры</b><span>${state.measurements.length}</span></div></div></div>`};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b)return;if(b.dataset.swiped){e.stopImmediatePropagation();return}const a=b.dataset.action,id=b.dataset.id;if(['close-panel','sport-section','section-past','assign-exercise','exercise-stats'].includes(a)){e.stopImmediatePropagation();if(a==='close-panel')closePanel();if(a==='sport-section')openPanel({type:'section',id});if(a==='section-past'){showWorkoutForm('past');const f=$('#workout-form'),t=templates().find(t=>t.id===id);f.elements.kind.value=t.kind;f.elements.title.value=t.title;updateWorkoutIconPreview(f)}if(a==='assign-exercise')assignExercise();if(a==='exercise-stats')openExerciseHistory(id)}},true);
-document.addEventListener('submit',e=>{if(e.target.id!=='assign-form')return;e.preventDefault();e.stopImmediatePropagation();const f=new FormData(e.target),id=e.target.dataset.id,ex=exercise(id),phase=['warmup','cooldown'].includes(librarySport)?librarySport:'main';if(f.get('destination')==='template'){const t=clone(templates().find(t=>t.id===f.get('template')));t.items.push(workoutItemFromExercise({id,phase,sets:ex.defaultSets?.map(setPlanCopy)||[setPlanDefaults(ex,phase)],metrics:exerciseMetrics(ex)}));if(baseTemplates.some(x=>x.id===t.id)){state.templateOverrides??={};state.templateOverrides[t.id]=t}else state.templates[state.templates.findIndex(x=>x.id===t.id)]=t;persist();closeSheet();toast('Добавлено в «'+t.title+'»: '+ex.name)}else{closeSheet();if(!state.active)startWorkout();state.active.exercises.push(prepareWorkoutExercise({id,name:ex.name,phase,notes:'',sets:ex.defaultSets?.map(setPlanCopy)||[setPlanDefaults(ex,phase)],defaultRestSeconds:ex.defaultRestSeconds||null},true));persist();goto('active');toast(ex.name+' добавлено')}} ,true);
+document.addEventListener('submit',e=>{if(e.target.id!=='assign-form')return;e.preventDefault();e.stopImmediatePropagation();const f=new FormData(e.target),id=e.target.dataset.id,ex=exercise(id),phase=['warmup','cooldown'].includes(librarySport)?librarySport:'main';if(f.get('destination')==='template'){const t=clone(templates().find(t=>t.id===f.get('template')));t.items.push(workoutItemFromExercise({id,phase,sets:ex.defaultSets?.map(setPlanCopy)||setPlanStarter(ex,phase),metrics:exerciseMetrics(ex)}));if(baseTemplates.some(x=>x.id===t.id)){state.templateOverrides??={};state.templateOverrides[t.id]=t}else state.templates[state.templates.findIndex(x=>x.id===t.id)]=t;persist();closeSheet();toast('Добавлено в «'+t.title+'»: '+ex.name)}else{closeSheet();if(!state.active)startWorkout();state.active.exercises.push(prepareWorkoutExercise({id,name:ex.name,phase,notes:'',sets:ex.defaultSets?.map(setPlanCopy)||setPlanStarter(ex,phase),defaultRestSeconds:ex.defaultRestSeconds||null},true));persist();goto('active');toast(ex.name+' добавлено')}} ,true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#overlay')&&activePanel()){e.preventDefault();closePanel()}});
 window.addEventListener('message',e=>{const frame=$('.exercise-frame');if(!frame||e.source!==frame.contentWindow||e.origin!==location.origin||!['happy-sport.exercise-variant','happy-sport.exercise-add'].includes(e.data?.type)||!pullVariantIds.includes(e.data.exerciseId)||activePanel()?.type!=='exercise')return;currentExerciseId=e.data.exerciseId;activePanel().exerciseId=currentExerciseId;const heading=$('.exercise-heading h1');if(heading)heading.textContent=exercise(currentExerciseId)?.name||'';nav();if(e.data.type==='happy-sport.exercise-add')assignExercise()});
 window.addEventListener('resize',()=>shapeDock());
@@ -4515,8 +4516,9 @@ function onSetMarked(ei,si,done,at=(typeof playerNow==='function'?playerNow():lo
   s.restDone=false;delete s.restActualSeconds;
   if(!done)return true;
   if(isLastWorkoutSet(ei,si)){if(state.active.countdown?.kind==='rest')state.active.countdown=null;s.restActualSeconds=0;s.restDone=true;return true;}
-  if(setRestSeconds(s)==null){const candidates=[ex.defaultRestSeconds,state.lastRestSeconds,60].map(Number);s.restSeconds=Math.min(3600,Math.max(1,Math.round(candidates.find(n=>Number.isFinite(n)&&n>0))));}
   const next=ex.sets[si+1];if(next&&!next.done&&Number.isFinite(s.weight)&&!next.weightEdited)next.weight=s.weight;
+  // Перерыва после подхода нет — отсчёт перерыва не начинается (Астамур 28.11.2026).
+  if(setRestSeconds(s)==null){s.restDone=true;s.restActualSeconds=0;return true;}
   return startSetCountdown('rest',ei,si,at);
 }
 function toggleWorkoutSetDone(ei,si,at=(typeof playerNow==='function'?playerNow():localNow())){
@@ -4987,9 +4989,11 @@ const setPlanDrafts=new Map();let setPlanSerial=0;
 function setPlanCopy(s){const next={...s,done:false};if(Number.isFinite(s.timerTargetSeconds))next.seconds=s.timerTargetSeconds;delete next.restDone;delete next.restActualSeconds;delete next.timerTargetSeconds;return next;}
 function setPlanLastRest(sets){return [...sets].reverse().map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function setPlanDefaults(definition,phase='main'){return {...blankSet(definition||{profile:'reps'},phase),...(definition?.defaultValues||{}),done:false};}
+// Новое упражнение по умолчанию: один подход и один перерыв 1:00 после него (Астамур 28.11.2026).
+function setPlanStarter(definition,phase='main'){return [{...setPlanDefaults(definition,phase),restSeconds:60}];}
 function createSetPlan(id,phase='main',sets=null,metrics=null){
   const definition=exercise(id),key='set-plan-'+(++setPlanSerial);
-  const draft={key,id,phase,metrics:metrics||exerciseMetrics(definition||{profile:'reps'}),sets:clone(sets||definition?.defaultSets||[setPlanDefaults(definition,phase)])};
+  const draft={key,id,phase,metrics:metrics||exerciseMetrics(definition||{profile:'reps'}),sets:clone(sets||definition?.defaultSets||setPlanStarter(definition,phase))};
   draft.lastRestSeconds=setPlanLastRest(draft.sets)||state.lastRestSeconds||60;
   setPlanDrafts.set(key,draft);return draft;
 }
@@ -5055,10 +5059,8 @@ function workoutItemFromExercise(e){const snapshot=strongOccurrenceSnapshot(e);r
 function addWorkoutSet(ei){
   const e=state.active?.exercises[ei];if(!e)return false;
   if(e.sets.length>=50){toast('В упражнении уже 50 подходов');return false;}
-  const rest=setPlanLastRest(e.sets)||e.defaultRestSeconds||null,next=setPlanCopy(e.sets.at(-1)||setPlanDefaults(exercise(e.id),e.phase));
+  const next=setPlanCopy(e.sets.at(-1)||setPlanDefaults(exercise(e.id),e.phase));
   delete next.restSeconds;
-  // Rest is between approaches; the new final approach has no trailing rest.
-  if(rest!=null&&e.sets.length&&setRestSeconds(e.sets.at(-1))==null)e.sets.at(-1).restSeconds=rest;
   e.sets.push(next);return true;
 }
 function toggleWorkoutExerciseTime(ei,enabled){
@@ -5966,7 +5968,7 @@ const profileBeforeGroups=renderProfile;
 renderProfile=function(){return profileBeforeGroups().replace('<h2 class="happy-heading">Настройки тренировок</h2>',`<section class="happy-section"><h2 class="happy-heading">Создать</h2><div class="happy-card happy-actions"><button class="happy-button" data-action="custom-exercise">Упражнение</button><button class="happy-button" data-action="settings-create-group">Группу упражнений</button></div></section><h2 class="happy-heading">Настройки тренировок</h2>`);};
 assignExercise=function(){const e=exercise(currentExerciseId);if(!e)return;const upcoming=plannedOccurrences(dayNow(),plusDays(dayNow(),60)).filter(o=>o.status==='planned');openSheet('Добавить в тренировку',`<form id="exercise-destination-form" data-id="${esc(e.id)}"><label class="field">Куда добавить<select name="destination"><option value="active">${state.active?'Текущая тренировка':'Новая тренировка'}</option><optgroup label="Мои тренировки">${templates().filter(t=>!t.recommended).map(t=>`<option value="template:${esc(t.id)}">${esc(t.title)}</option>`).join('')}<option value="new-template">Создать тренировку</option></optgroup>${upcoming.length?`<optgroup label="Конкретное занятие">${upcoming.map(o=>`<option value="occurrence:${esc(o.id)}">${esc(o.title)} · ${esc(dateLabel(o.start.slice(0,10)))}, ${o.start.slice(11,16)}</option>`).join('')}</optgroup>`:''}</select></label><label class="field" id="new-template-name" hidden>Название тренировки<input name="title" maxlength="100" value="Моя тренировка"></label><div class="form-error" role="alert"></div><button class="button primary" type="submit">Добавить</button></form>`);};
 document.addEventListener('change',event=>{if(event.target.closest('#exercise-destination-form')&&event.target.name==='destination')$('#new-template-name').hidden=event.target.value!=='new-template';});
-document.addEventListener('submit',event=>{const f=event.target;if(!['group-form','exercise-destination-form'].includes(f.id))return;event.preventDefault();event.stopImmediatePropagation();try{const values=new FormData(f);if(f.id==='group-form'){saveExerciseGroup(f.dataset.id||null,values.get('name'),values.get('parentId'));persist();render();openGroupManager();return;}const ex=exercise(f.dataset.id);if(!ex)throw new Error('Упражнение не найдено.');const phase=['warmup','cooldown'].includes(librarySport)?librarySport:'main',item=workoutItemFromExercise({id:ex.id,phase,sets:ex.defaultSets?.map(setPlanCopy)||[setPlanDefaults(ex,phase)],metrics:exerciseMetrics(ex)}),target=String(values.get('destination'));if(target==='active'){closeSheet();if(!state.active)startWorkout();pickExercise(ex.id);goto('active');return;}if(target.startsWith('occurrence:')){const o=resolveOccurrence(target.slice(11));storeOccurrence(o,{items:[...o.items,item]});}else{let t=target==='new-template'?{id:sportId('template'),title:String(values.get('title')||'').trim(),kind:'gym',favorite:true,items:[]}:clone(templates().find(t=>t.id===target.slice(9)));if(!t?.title)throw new Error('Укажи название тренировки.');t.items.push(item);storeSportTemplate(t);}persist();closeSheet();render();toast('Упражнение добавлено');}catch(e){f.querySelector('.form-error').textContent=e.message;}},true);
+document.addEventListener('submit',event=>{const f=event.target;if(!['group-form','exercise-destination-form'].includes(f.id))return;event.preventDefault();event.stopImmediatePropagation();try{const values=new FormData(f);if(f.id==='group-form'){saveExerciseGroup(f.dataset.id||null,values.get('name'),values.get('parentId'));persist();render();openGroupManager();return;}const ex=exercise(f.dataset.id);if(!ex)throw new Error('Упражнение не найдено.');const phase=['warmup','cooldown'].includes(librarySport)?librarySport:'main',item=workoutItemFromExercise({id:ex.id,phase,sets:ex.defaultSets?.map(setPlanCopy)||setPlanStarter(ex,phase),metrics:exerciseMetrics(ex)}),target=String(values.get('destination'));if(target==='active'){closeSheet();if(!state.active)startWorkout();pickExercise(ex.id);goto('active');return;}if(target.startsWith('occurrence:')){const o=resolveOccurrence(target.slice(11));storeOccurrence(o,{items:[...o.items,item]});}else{let t=target==='new-template'?{id:sportId('template'),title:String(values.get('title')||'').trim(),kind:'gym',favorite:true,items:[]}:clone(templates().find(t=>t.id===target.slice(9)));if(!t?.title)throw new Error('Укажи название тренировки.');t.items.push(item);storeSportTemplate(t);}persist();closeSheet();render();toast('Упражнение добавлено');}catch(e){f.querySelector('.form-error').textContent=e.message;}},true);
 document.addEventListener('click',event=>{const b=event.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;if(a==='manage-groups')openGroupManager();if(a==='edit-group')editGroup(id);if(a==='delete-group'){const before=clone(state.exerciseGroups),links=clone(state.exerciseOverrides||{}),custom=clone(state.customExercises);deleteExerciseGroup(id);persist();render();openGroupManager();toast('Группа удалена',()=>{state.exerciseGroups=before;state.exerciseOverrides=links;state.customExercises=custom;persist();render();if($('#modal-root .group-manager'))openGroupManager();});}if(a==='archive-exercise'){state.archivedExercises.push(id);persist();closePanel();toast('Упражнение скрыто. История сохранена.',()=>{state.archivedExercises=state.archivedExercises.filter(x=>x!==id);persist();render();});}if(a==='restore-exercises'){const hidden=[...SEED.exercises,...state.customExercises].filter(e=>state.archivedExercises.includes(e.id));openSheet('Скрытые упражнения',hidden.map(e=>`<button class="button" data-action="restore-exercise" data-id="${esc(e.id)}">Вернуть · ${esc(e.name)}</button>`).join('')||'<p class="sheet-info">Скрытых упражнений нет.</p>');}if(a==='restore-exercise'){state.archivedExercises=state.archivedExercises.filter(x=>x!==id);persist();closeSheet();render();}});
 render();
 
@@ -6472,7 +6474,7 @@ function selectTemplateExercise(id){
   restoreTemplateSheetTo('template');
   const form=$('#template-form');if(!form)return;
   let row=session.row;
-  if(!row){form.querySelector('#template-items').insertAdjacentHTML('beforeend',templateItemRow([id,'main',1,{metrics:exerciseMetrics(definition),sets:definition.defaultSets?.map(setPlanCopy)||[setPlanDefaults(definition)]}]));row=form.querySelector('#template-items').lastElementChild;}
+  if(!row){form.querySelector('#template-items').insertAdjacentHTML('beforeend',templateItemRow([id,'main',1,{metrics:exerciseMetrics(definition),sets:definition.defaultSets?.map(setPlanCopy)||setPlanStarter(definition)}]));row=form.querySelector('#template-items').lastElementChild;}
   else{
     const input=row.querySelector('[name=exerciseId]');
     // Reselecting the same exercise must not flatten prescribed 12/8/8 or rests.
@@ -8411,7 +8413,8 @@ window.addEventListener('pointerdown',e=>{
 window.addEventListener('pointermove',()=>{const g=setSwipeGesture,ed=setNameEdit;if(g?.horizontal&&ed&&g.row.contains(ed.input)){ed.input.value='';ed.input.blur();}},true);
 // «＋ Подход» добавляет обычный подход, даже если у последней строки своё название.
 const addWorkoutSetBeforeLabel=addWorkoutSet;
-addWorkoutSet=function(ei){const e=state.active?.exercises[ei],rest=e&&exerciseRestSeconds(e.sets,e.defaultRestSeconds),added=addWorkoutSetBeforeLabel(ei);if(added){const s=e.sets.at(-1);delete s.label;s.restSeconds=rest;}return added;};
+// «+ Подход» добавляет только подход: перерыв есть лишь там, где его добавили (Астамур 28.11.2026).
+addWorkoutSet=function(ei){const e=state.active?.exercises[ei],added=addWorkoutSetBeforeLabel(ei);if(added){const s=e.sets.at(-1);delete s.label;delete s.restSeconds;delete s.restDone;delete s.restActualSeconds;}return added;};
 const addPlanSetBeforeLabel=addPlanSet;
 addPlanSet=function(draft){const added=addPlanSetBeforeLabel(draft);if(added)delete draft.sets.at(-1)?.label;return added;};
 
@@ -9516,10 +9519,12 @@ window.addEventListener('click',ev=>{
   rows.forEach((row,si)=>{if(si===rows.length-1)return;
    // Перерыва нет (круги секундомера) — та же линия, сплошная, без подписи (Астамур 26.11.2026).
    if(e.sets[si]?.lap){row.insertAdjacentHTML('afterend','<div class="wf-rest-line wf-rest-plain" aria-hidden="true"></div>');return;}
+   // Перерыва после подхода нет — только тонкая линия между строками (Астамур 28.11.2026: перерыв там, где его добавили).
+   if(setRestSeconds(e.sets[si])==null){row.insertAdjacentHTML('afterend','<div class="wf-rest-line wf-rest-plain wf-rest-none" aria-hidden="true"></div>');return;}
   const rest=setRestSeconds(e.sets[si])??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);
    row.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));});
   const last=e.sets?.at(-1),lastRow=rows.at(-1);
-  if(last?.restAfter&&lastRow){const rest=setRestSeconds(last)??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);const si=e.sets.length-1;lastRow.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));}
+  if((last?.restAfter||setRestSeconds(last)!=null)&&lastRow){const rest=setRestSeconds(last)??[e.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);const si=e.sets.length-1;lastRow.insertAdjacentHTML('afterend',wfRestRow(e,ei,si,rest));}
   return root.innerHTML;
  };}
 window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="wf-rest-open"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(typeof openRestWidget==='function')openRestWidget(Number(b.dataset.ei),Number(b.dataset.si));},true);
@@ -9684,7 +9689,7 @@ window.addEventListener('click',ev=>{
  if(a==='wf-plan-add'){wfPlanAddPicker(id);return;}
 },true);
 document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-plan-pick"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const id=document.getElementById('wf-plan-results')?.dataset.wfPlanTarget,d=exercise(b.dataset.id);if(!id||!d)return;closeSheet();
- wfPlanEdit(id,t=>{t.items.push([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||[setPlanDefaults(d)]}]);wfPlanOpen={id,i:t.items.length-1};});},true);
+ wfPlanEdit(id,t=>{t.items.push([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||setPlanStarter(d)}]);wfPlanOpen={id,i:t.items.length-1};});},true);
 function wfPlanRemove(id,i){const before=clone(wfPlanTemplate(id));if(!before)return;const name=exercise(before.items[i]?.[0])?.name||'Упражнение';wfPlanOpen=null;wfPlanEdit(id,t=>{t.items.splice(i,1);});toast(name+' убрано',()=>{storeSportTemplate(before);persist();wfPlanRender();});}
 document.addEventListener('change',ev=>{
  const f=ev.target.dataset?.wfPlan,r=ev.target.dataset?.wfPlanRest;if(f==null&&r==null)return;
