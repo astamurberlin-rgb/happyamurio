@@ -47,7 +47,7 @@
 /* Fill the Site viewport; the host application's controls remain outside it. */
 .panel-screen.active-panel{top:0;bottom:0;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
 .workout-overview{display:flex;flex-direction:column;gap:var(--content-gap);position:relative;flex:none}
-.workout-overview>.current-bar{position:sticky;top:0;z-index:5;margin:0;padding:12px;border:1px solid var(--line);border-radius:19px;background:rgba(31,168,231,.96);backdrop-filter:blur(18px);flex:none}
+.workout-overview>.current-bar{position:sticky;top:0;z-index:5;margin:0;padding:12px;border:1px solid var(--line);border-radius:19px;background:var(--happy-base);backdrop-filter:blur(18px);flex:none}
 .workout-overview>.pulse-card{margin:0;flex:none}
 .overlay:has(.exercise-player){padding:0;align-items:stretch}.sheet:has(.exercise-player){margin:0 auto;width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:env(safe-area-inset-top) 20px calc(24px + env(safe-area-inset-bottom));scroll-padding-top:40px}
 .sheet:has(.exercise-player) .sheet-top{display:none}.sheet:has(.exercise-player) .grip{flex:none;position:sticky;top:0;background:transparent}.player-exercise-name{padding:8px 0 0;margin-top:4px}

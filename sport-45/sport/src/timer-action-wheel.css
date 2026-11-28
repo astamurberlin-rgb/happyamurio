@@ -7,8 +7,8 @@
 .timer-history-controls{display:flex;width:100%;justify-content:space-between;gap:12px}.timer-return-link{display:block;margin:14px auto 0;min-height:44px}
 .exercise-player .free-timer-hint{position:static;margin:0 0 8px;min-height:0}
 #timer-action-wheel-root{position:fixed;inset:0;z-index:200;color:var(--happy-ink);font-family:inherit}
-.timer-wheel-backdrop{position:absolute;inset:0;background:#0e19396b;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.timer-wheel-dialog{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;width:min(calc(100% - 24px),420px);transform:translateX(-50%);border-radius:26px;background:#183c35f2;border:1px solid #ffffff38;box-shadow:0 12px 40px #0004;overflow:hidden;padding:12px 12px 9px}
+.timer-wheel-backdrop{position:absolute;inset:0;background:var(--happy-sheet-scrim);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.timer-wheel-dialog{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;width:min(calc(100% - 24px),420px);transform:translateX(-50%);border-radius:26px;background:var(--hs-sheet-bg);border:1px solid #ffffff38;box-shadow:0 12px 40px #0004;overflow:hidden;padding:12px 12px 9px}
 .timer-wheel-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:2}.timer-wheel-heading p{max-width:230px;font-size:12px;line-height:1.5}.timer-wheel-heading button{min-height:44px;padding:5px}
 .timer-wheel-window{position:relative;height:196px;overflow:hidden;isolation:isolate}
 .timer-wheel-disc{position:absolute;top:36px;left:50%;width:268px;height:268px;margin-left:-134px;border-radius:50%;background-color:#55ff00;background-image:radial-gradient(ellipse at 36% 24%,#ffffff38 0%,#ffffff14 38%,transparent 64%),radial-gradient(circle at 50% 40%,transparent 53%,#14530021 100%);box-shadow:inset 0 1px 2px #ffffff42,inset 0 -3px 7px #14530021;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .28s cubic-bezier(.18,1.18,.32,1);transform-origin:50% 50%}

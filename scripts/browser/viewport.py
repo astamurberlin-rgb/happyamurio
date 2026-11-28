@@ -46,6 +46,23 @@ with sync_playwright() as playwright:
             checks.append(("meal: у градиента и страницы есть непрозрачная подложка",
                            paint["root"].startswith("rgb(") and paint["body"] == paint["root"]
                            and "gradient(" in paint["gradient"]))
+            page.wait_for_function("window.HappyAppearance?.ready")
+            page.evaluate("HappyAppearance.choose('happy-ref-mint-v1')")
+            page.reload()  # Открыть отчёт с сохранённой темой и обычной высотой страницы.
+            page.wait_for_function("window.HappyAppearance?.ready")
+            page.locator('.tab[data-go="journal"]').click()
+            page.get_by_role("button", name="Выгрузить отчёт", exact=True).click()
+            report = page.get_by_role("dialog", name="Отчёт о питании")
+            report.wait_for()
+            theme = page.locator("body > .bg").evaluate("el => getComputedStyle(el).backgroundImage")
+            surface = report.evaluate("""el => {
+                const css = getComputedStyle(el);
+                return {gradient: css.backgroundImage, opacity: css.opacity};
+            }""")
+            measurements["report"] = {"theme": theme, **surface}
+            checks.append(("meal: экран отчёта показывает фон выбранной темы «Мята»",
+                           "gradient(" in theme and theme != paint["gradient"]
+                           and surface["gradient"] == theme and surface["opacity"] == "1"))
         results[app] = measurements
         page.close()
     browser.close()
