@@ -9,7 +9,7 @@
  * 6. Итог тренировки: «Удалить» — мелкая розовая надпись вместо большой красной кнопки (стиль в workout-flow.css). */
 
 /* 1. Порядок значений */
-const WORKOUT_FLOW_ORDER=['weight','reps','seconds','distance'];
+const WORKOUT_FLOW_ORDER=['weight','reps','distance','seconds']; // время — справа, перед кружком (Астамур 28.11.2026)
 metricOrder=function(){return WORKOUT_FLOW_ORDER.slice();};
 {const exerciseMetricsBeforeFlow=exerciseMetrics;
  exerciseMetrics=function(value){const m=exerciseMetricsBeforeFlow(value);return WORKOUT_FLOW_ORDER.filter(k=>m.includes(k));};}

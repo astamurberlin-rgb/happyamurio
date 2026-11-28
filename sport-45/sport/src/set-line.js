@@ -6,7 +6,7 @@
    (эта тренировка и последние 5 тренировок упражнения, до трёх). Одинаковые названия нумеруются по порядку, одно —
    без номера; всё с большой буквы. Название хранится в подходе: s.label (нет — обычный «Подход»). */
 
-const SET_LINE_ORDER=['weight','reps','seconds','distance'],SET_LINE_UNITS={weight:'кг',reps:'повт.',seconds:'время',distance:'м'};
+const SET_LINE_ORDER=['weight','reps','distance','seconds'],SET_LINE_UNITS={weight:'кг',reps:'повт.',seconds:'время',distance:'м'};
 const SET_LABEL_KINDS={'разминка':'Разминка','заминка':'Заминка'},SET_LABEL_OPTIONS=['Разминка','Заминка','Подход'];
 const SET_RING_C=2*Math.PI*11;
 
