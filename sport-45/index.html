@@ -1272,6 +1272,7 @@ img.sport-icon.is-placeholder{opacity:.55;transform:scale(.82)}
 #exercise-config-form .metric-pick legend,#exercise-config-form .exercise-timer-settings h3{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--happy-muted)}
 #exercise-config-form .exercise-timer-settings{border-top:0;padding-top:0;margin:0 0 16px}
 #exercise-config-form .metric-pill,#exercise-config-form .timer-mode-options{height:44px}
+.plan-rest-line .set-name-wrap::before{color:var(--happy-muted)}
 /* Лаборатория Sport · пункты 10, 13–18 (Астамур 15.11.2026): лист занятия, пометки и лента журнала. — Claude */
 .read-set.custom-metrics{grid-template-columns:minmax(76px,auto) repeat(var(--read-fields),minmax(0,1fr))}
 .read-set.custom-metrics .type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -8538,11 +8539,14 @@ document.addEventListener('click',ev=>{
    время перерыва, и в тренировке оно идёт виджетом перерыва, а не подходом. Хранится как раньше: s.restSeconds. */
 if(!SET_LABEL_OPTIONS.includes('Перерыв'))SET_LABEL_OPTIONS.push('Перерыв');
 function setLabelIsRest(label){return /^перерыв$/i.test(String(label||'').replace(/\s+/g,' ').trim());}
-function setRestRowLine(s,i,metrics,cols,done,check){
- const at=Math.max(0,metrics.indexOf('seconds')),locked=s.done&&s.restDone;
+// Номер перерыва: «1 Перерыв», «2 Перерыв»… считаются только строки перерывов (Астамур 28.11.2026: нумеруем всё).
+function setRestNumber(sets,i){return (sets||[]).slice(0,i+1).filter((s,j)=>setRestSeconds(s)!=null||(j===sets.length-1&&s.restAfter)).length||1;}
+// Время перерыва — всегда в последней колонке, перед кружком: значения стоят одним столбиком и не скачут.
+function setRestRowLine(s,i,metrics,cols,done,check,sets){
+ const at=metrics.length-1,locked=s.done&&s.restDone;
  const field=`<label class="plan-set-field set-metric">${sportMetricInput(`type="text" inputmode="text" data-plan-rest="${i}" value="${sportDurationValue(s.restSeconds)}" aria-label="Перерыв после строки ${i+1}" placeholder="0:00" ${locked?'readonly':''}`,'')}</label>`;
  const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true"></span>':'')+(j===at?field:'<span></span>')).join('');
- const line=`<div class="plan-set-row set-line plan-rest-line" style="--set-cols:${cols}"><span class="set-name-wrap" data-num=""><span class="plan-rest-name">Перерыв</span></span>${cells}${check?`<button type="button" class="wf-plan-check${s.restDone?' plan-done is-done':''}" data-action="wf-plan-rest-done" data-plan-index="${i}" aria-pressed="${!!s.restDone}" aria-label="${s.restDone?'Снять отметку':'Отметить'}: перерыв после строки ${i+1}">${setCheckDot(0)}</button>`:done?'<span></span>':''}</div>`;
+ const line=`<div class="plan-set-row set-line plan-rest-line" style="--set-cols:${cols}"><span class="set-name-wrap" data-num="${sets?setRestNumber(sets,i):''}"><span class="plan-rest-name">Перерыв</span></span>${cells}${check?`<button type="button" class="wf-plan-check${s.restDone?' plan-done is-done':''}" data-action="wf-plan-rest-done" data-plan-index="${i}" aria-pressed="${!!s.restDone}" aria-label="${s.restDone?'Снять отметку':'Отметить'}: перерыв после строки ${i+1}">${setCheckDot(0)}</button>`:done?'<span></span>':''}</div>`;
  return locked?line:templateEditorSwipe('plan-rest',`Перерыв после строки ${i+1}`,`data-action="plan-remove-rest" data-plan-index="${i}"`,line);
 }
 setPlanRows=function(draft){
@@ -8551,7 +8555,7 @@ setPlanRows=function(draft){
   const name=setLabelText(draft.sets,i);
   const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}${done?(s.done?`<span class="plan-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span></span>'):''}</div>`;
   const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
-  return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done):'');
+  return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done,false,draft.sets):'');
  }).join('');
  const last=draft.sets.at(-1),canRest=!!last&&!last.done&&setRestSeconds(last)==null;
  return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${rows}</div><div class="plan-add-actions plan-add-bar"><button type="button" class="plan-add-btn" data-action="plan-add-rest" ${canRest?'':'disabled'}>+ Перерыв</button><button type="button" class="plan-add-btn" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}>+ Подход</button></div><p class="plan-error form-error" role="alert"></p>`;
@@ -9472,7 +9476,7 @@ let workoutFlowEditorInWorkout=false;
    const name=setLabelText(draft.sets,i);
    const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}<button type="button" class="wf-plan-check${s.done?' plan-done is-done':''}" data-action="wf-plan-done" data-plan-index="${i}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}">${setCheckDot(0)}</button></div>`;
    const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
-   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true):'');
+   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true,draft.sets):'');
   }).join('');
   const html=planRowsBeforeFlow({...draft,inWorkout:false});
   const a=html.indexOf('<div class="plan-add-actions');
@@ -9500,7 +9504,7 @@ function workoutFlowNoteCols(e,metrics){
 // Перерыв в тренировке — линия «перерыв 1:00» и справа кружок, как у подхода: нажал — перерыв отмечен (Астамур 28.11.2026).
 function wfRestRow(e,ei,si,rest){
  const s=e.sets[si],done=!!s?.restDone;
- return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>перерыв ${sportDurationValue(rest)}</span></button><button type="button" class="set-check wf-rest-check${done?' complete':''}" data-action="wf-rest-done" data-ei="${ei}" data-si="${si}" aria-pressed="${done}" aria-label="${done?'Снять отметку':'Отметить'}: перерыв после подхода ${si+1}">${setCheckDot(0)}</button></div>`;
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв ${sportDurationValue(rest)}</span></button><button type="button" class="set-check wf-rest-check${done?' complete':''}" data-action="wf-rest-done" data-ei="${ei}" data-si="${si}" aria-pressed="${done}" aria-label="${done?'Снять отметку':'Отметить'}: перерыв после подхода ${si+1}">${setCheckDot(0)}</button></div>`;
 }
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();

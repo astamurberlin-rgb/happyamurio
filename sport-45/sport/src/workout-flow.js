@@ -88,7 +88,7 @@ let workoutFlowEditorInWorkout=false;
    const name=setLabelText(draft.sets,i);
    const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}<button type="button" class="wf-plan-check${s.done?' plan-done is-done':''}" data-action="wf-plan-done" data-plan-index="${i}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}">${setCheckDot(0)}</button></div>`;
    const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
-   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true):'');
+   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true,draft.sets):'');
   }).join('');
   const html=planRowsBeforeFlow({...draft,inWorkout:false});
   const a=html.indexOf('<div class="plan-add-actions');
@@ -116,7 +116,7 @@ function workoutFlowNoteCols(e,metrics){
 // Перерыв в тренировке — линия «перерыв 1:00» и справа кружок, как у подхода: нажал — перерыв отмечен (Астамур 28.11.2026).
 function wfRestRow(e,ei,si,rest){
  const s=e.sets[si],done=!!s?.restDone;
- return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>перерыв ${sportDurationValue(rest)}</span></button><button type="button" class="set-check wf-rest-check${done?' complete':''}" data-action="wf-rest-done" data-ei="${ei}" data-si="${si}" aria-pressed="${done}" aria-label="${done?'Снять отметку':'Отметить'}: перерыв после подхода ${si+1}">${setCheckDot(0)}</button></div>`;
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв ${sportDurationValue(rest)}</span></button><button type="button" class="set-check wf-rest-check${done?' complete':''}" data-action="wf-rest-done" data-ei="${ei}" data-si="${si}" aria-pressed="${done}" aria-label="${done?'Снять отметку':'Отметить'}: перерыв после подхода ${si+1}">${setCheckDot(0)}</button></div>`;
 }
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
