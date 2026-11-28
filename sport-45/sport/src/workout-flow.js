@@ -157,7 +157,7 @@ function workoutFlowNoteTitle(text){const line=String(text||'').trim().split('\n
   if(h&&pic)h.insertAdjacentHTML('beforebegin',`<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`);
   // «+ Подход | + Перерыв» под подходами (набросок Астамура 26.11.2026): линия сверху, между ними вертикальная черта.
   const acts=root.querySelector('.set-actions');const last=e.sets?.at(-1);
-  if(acts&&last&&!last.restAfter&&!last.lap)acts.insertAdjacentHTML('beforeend',`<span class="wf-add-sep" aria-hidden="true"></span><button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" aria-label="Добавить перерыв после последнего подхода"><span class="set-add-word">+ Перерыв</span></button>`);
+  if(acts&&last&&!last.restAfter&&!last.lap)acts.insertAdjacentHTML('afterbegin',`<button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" aria-label="Добавить перерыв после последнего подхода"><span class="set-add-word">+ Перерыв</span></button><span class="wf-add-sep" aria-hidden="true"></span>`);
   if(acts)acts.classList.add('wf-add-row');
   const row=root.querySelector('.exercise-note-row');
   if(row){const text=String(e.notes||'').trim(),pin=row.querySelector('.note-pin');

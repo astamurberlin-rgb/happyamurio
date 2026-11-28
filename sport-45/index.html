@@ -2790,7 +2790,7 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 .active-workout .set-actions.wf-add-row{display:flex;align-items:stretch;justify-content:flex-start;gap:0;margin-top:0;border-top:1px solid var(--happy-row-divider);border-radius:0;background:none;padding:0}
 .active-workout .set-actions.wf-add-row .set-add{flex:1;justify-content:flex-start;padding:0 var(--happy-space-8)}
 .active-workout .set-actions.wf-add-row .wf-add-sep{flex:none;width:1px;margin:var(--happy-space-10) 0;background:var(--happy-row-divider)}
-.active-workout .set-actions.wf-add-row .wf-add-rest{justify-content:flex-start;padding-left:var(--happy-space-15)}
+.active-workout .set-actions.wf-add-row .wf-add-sep+.set-add{justify-content:flex-start;padding-left:var(--happy-space-15)}   /* «+ Перерыв | + Подход» — как в «Настроить» (28.11.2026) */
 
 /* 16. ⋯ без кружка ни в каком состоянии (Астамур 26.11.2026). */
 .exercise-menu-button,.exercise-menu-button[aria-expanded=true],.exercise-menu-button:hover,.exercise-menu-button:active{background:transparent!important;box-shadow:none!important;border:0!important}
@@ -9538,7 +9538,7 @@ function workoutFlowNoteTitle(text){const line=String(text||'').trim().split('\n
   if(h&&pic)h.insertAdjacentHTML('beforebegin',`<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`);
   // «+ Подход | + Перерыв» под подходами (набросок Астамура 26.11.2026): линия сверху, между ними вертикальная черта.
   const acts=root.querySelector('.set-actions');const last=e.sets?.at(-1);
-  if(acts&&last&&!last.restAfter&&!last.lap)acts.insertAdjacentHTML('beforeend',`<span class="wf-add-sep" aria-hidden="true"></span><button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" aria-label="Добавить перерыв после последнего подхода"><span class="set-add-word">+ Перерыв</span></button>`);
+  if(acts&&last&&!last.restAfter&&!last.lap)acts.insertAdjacentHTML('afterbegin',`<button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" aria-label="Добавить перерыв после последнего подхода"><span class="set-add-word">+ Перерыв</span></button><span class="wf-add-sep" aria-hidden="true"></span>`);
   if(acts)acts.classList.add('wf-add-row');
   const row=root.querySelector('.exercise-note-row');
   if(row){const text=String(e.notes||'').trim(),pin=row.querySelector('.note-pin');
