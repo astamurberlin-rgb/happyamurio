@@ -88,7 +88,7 @@ let workoutFlowEditorInWorkout=false;
    const name=setLabelText(draft.sets,i);
    const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}<button type="button" class="wf-plan-check${s.done?' plan-done is-done':''}" data-action="wf-plan-done" data-plan-index="${i}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}">${setCheckDot(0)}</button></div>`;
    const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
-   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true):'');
+   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true):'');
   }).join('');
   const html=planRowsBeforeFlow({...draft,inWorkout:false});
   const a=html.indexOf('<div class="plan-add-actions');

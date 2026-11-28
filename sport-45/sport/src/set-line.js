@@ -225,11 +225,11 @@ document.addEventListener('click',ev=>{
    время перерыва, и в тренировке оно идёт виджетом перерыва, а не подходом. Хранится как раньше: s.restSeconds. */
 if(!SET_LABEL_OPTIONS.includes('Перерыв'))SET_LABEL_OPTIONS.push('Перерыв');
 function setLabelIsRest(label){return /^перерыв$/i.test(String(label||'').replace(/\s+/g,' ').trim());}
-function setRestRowLine(s,i,metrics,cols,done){
+function setRestRowLine(s,i,metrics,cols,done,check){
  const at=Math.max(0,metrics.indexOf('seconds')),locked=s.done&&s.restDone;
  const field=`<label class="plan-set-field set-metric">${sportMetricInput(`type="text" inputmode="text" data-plan-rest="${i}" value="${sportDurationValue(s.restSeconds)}" aria-label="Перерыв после строки ${i+1}" placeholder="0:00" ${locked?'readonly':''}`,'')}</label>`;
  const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true"></span>':'')+(j===at?field:'<span></span>')).join('');
- const line=`<div class="plan-set-row set-line plan-rest-line" style="--set-cols:${cols}"><span class="set-name-wrap" data-num=""><span class="plan-rest-name">Перерыв</span></span>${cells}${done?'<span></span>':''}</div>`;
+ const line=`<div class="plan-set-row set-line plan-rest-line" style="--set-cols:${cols}"><span class="set-name-wrap" data-num=""><span class="plan-rest-name">Перерыв</span></span>${cells}${check?`<button type="button" class="wf-plan-check${s.restDone?' plan-done is-done':''}" data-action="wf-plan-rest-done" data-plan-index="${i}" aria-pressed="${!!s.restDone}" aria-label="${s.restDone?'Снять отметку':'Отметить'}: перерыв после строки ${i+1}">${setCheckDot(0)}</button>`:done?'<span></span>':''}</div>`;
  return locked?line:templateEditorSwipe('plan-rest',`Перерыв после строки ${i+1}`,`data-action="plan-remove-rest" data-plan-index="${i}"`,line);
 }
 setPlanRows=function(draft){
@@ -267,3 +267,11 @@ function setRowToRest(sets,i){
   };
   return ctx;
  };}
+// Перерыв в «Настроить» идущей тренировки отмечается так же, как подход: кружок с галочкой (Астамур 28.11.2026).
+// Отметил перерыв — подход над ним тоже считается сделанным.
+window.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-action="wf-plan-rest-done"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const root=b.closest('[data-set-plan]');if(!root)return;
+ try{const draft=readSetPlanInputs(root),s=draft?.sets[Number(b.dataset.planIndex)];if(!s)return;if(s.restDone)delete s.restDone;else{s.restDone=true;s.done=true;}root.innerHTML=setPlanRows(draft);}
+ catch(error){const box=root.querySelector('.plan-error');if(box)box.textContent=error.message;}
+},true);
