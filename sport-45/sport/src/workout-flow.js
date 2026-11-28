@@ -110,7 +110,7 @@ window.addEventListener('click',e=>{
 function workoutFlowNoteCols(e,metrics){
  const unit=k=>k==='seconds'?0:setLineUnit(k,e.id).length;
  const cols=['minmax(0,1fr)'];
- metrics.forEach((k,j)=>{const chars=Math.max(1,...e.sets.map(s=>setLineValueText(s,k)==='—'?2:setLineValueText(s,k).length));if(j)cols.push('16px');cols.push(Math.ceil(chars*12.5+unit(k)*7.5+(unit(k)?6:0)+4)+'px');});
+ metrics.forEach((k,j)=>{const chars=Math.max(typeof SET_LINE_MIN_CHARS==='object'&&SET_LINE_MIN_CHARS[k]||1,...e.sets.map(s=>setLineValueText(s,k)==='—'?2:setLineValueText(s,k).length));if(j)cols.push('16px');cols.push(Math.ceil(chars*12.5+unit(k)*7.5+(unit(k)?6:0)+4)+'px');});
  cols.push('46px');return cols.join(' ');
 }
 // Перерыв в тренировке — линия «перерыв 1:00» и справа кружок, как у подхода: нажал — перерыв отмечен (Астамур 28.11.2026).

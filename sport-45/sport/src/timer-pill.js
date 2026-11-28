@@ -213,3 +213,68 @@ for(const type of ['touchstart','touchmove','touchend'])window.addEventListener(
   event.stopImmediatePropagation();if(event.cancelable)event.preventDefault();
 },{capture:true,passive:false});
 window.addEventListener('click',event=>{if(Date.now()-tpillDragAt<400&&event.target.closest?.('#modal-root .grip')){event.preventDefault();event.stopImmediatePropagation();}},true);
+
+/* Круглый виджет сам (Астамур 28.11.2026): на экране открытое упражнение на время — снизу сам появляется свёрнутый
+ * кружок его таймера. Упражнение ушло с экрана или его свернули — кружок уезжает. Кружок можно смахнуть влево или
+ * вправо: он встаёт у того края, оттуда же выезжает и туда же уезжает. Тап по кружку — плашка, как раньше.
+ * Идущий таймер не трогаем: он виден всегда (решение 28.11: свёрнутый таймер продолжает идти в виджете). */
+const TPILL_SIDE_KEY='sport-timer-widget-side';
+function tpillSide(){try{return localStorage.getItem(TPILL_SIDE_KEY)==='right'?'right':'left';}catch{return 'left';}}
+function tpillSetSide(side){try{localStorage.setItem(TPILL_SIDE_KEY,side);}catch{}const root=document.getElementById('rest-pill-root');if(root)root.dataset.side=side;}
+// Упражнение на время, которое сейчас больше всего видно на экране тренировки (открытое, не свёрнутое).
+function tpillIdleEi(){
+  const w=state.active,p=w?.exercisePlayer;if(!w||(p&&!p.finished&&(p.running||p.elapsed>0)))return null;
+  if(!document.querySelector('.active-workout'))return null;
+  if(document.querySelector('#modal-root .td-root,#modal-root .sheet'))return null;
+  const bottom=innerHeight-90;let best=null,most=0;
+  document.querySelectorAll('.active-workout [id^="exercise-body-"]').forEach(body=>{
+    if(body.hidden||!body.getClientRects().length)return;
+    const ei=Number(body.id.slice(14)),e=w.exercises[ei];if(!e||!exerciseMetrics(e).includes('seconds'))return;
+    const r=(body.closest('.set-card')||body).getBoundingClientRect(),seen=Math.min(r.bottom,bottom)-Math.max(r.top,0);
+    if(seen>Math.min(120,r.height/2)&&seen>most){most=seen;best=ei;}
+  });
+  return best;
+}
+function tpillIdleContext(ei){
+  const e=state.active.exercises[ei],pre=playerPreview(ei),down=pre.mode!=='stopwatch',next=e.sets.find(s=>!s.done);
+  const value=down?(Number(next?.seconds)||playerProgram(pre)[0]?.workSeconds||0):0;
+  return {p:null,e,ei,down,running:false,value,progress:0};
+}
+// Уезжает копия: сам виджет освобождает место сразу, копия доезжает до края и исчезает.
+function tpillLeave(pill,side){
+  if(!pill?.isConnected||tpillCalm())return;
+  const r=pill.getBoundingClientRect(),ghost=pill.cloneNode(true);
+  ghost.classList.remove('tp-enter');ghost.classList.add('tp-ghost',side==='right'?'tp-out-r':'tp-out-l');
+  Object.assign(ghost.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',margin:'0',zIndex:'70',pointerEvents:'none'});
+  ghost.setAttribute('aria-hidden','true');ghost.removeAttribute('tabindex');
+  const holder=document.getElementById('rest-pill-root');(holder||document.body).after?.(ghost)||document.body.append(ghost);
+  setTimeout(()=>ghost.remove(),320);
+}
+{const updateFloatingSetBeforeIdle=updateFloatingSet;
+ updateFloatingSet=function(root){
+  root.dataset.side=tpillSide();
+  const was=root.dataset.signature||'',wasIdle=was.startsWith('tidle:');
+  const shown=updateFloatingSetBeforeIdle(root);
+  if(shown)return true;
+  const ei=tpillIdleEi();
+  if(ei==null){
+    if(wasIdle){const pill=root.querySelector('.td-player-pill');if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);root.innerHTML='';root.dataset.signature='';}
+    return false;
+  }
+  const c=tpillIdleContext(ei),signature='tidle:'+ei+':'+c.down;
+  if(was!==signature){
+    if(wasIdle){const old=root.querySelector('.td-player-pill');if(old?.classList.contains('is-mini'))tpillLeave(old,root.dataset.side);}
+    root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(true);
+    const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter');setTimeout(()=>pill.classList.remove('tp-enter'),360);}
+  }
+  const input=root.querySelector('[data-tdial-pill-time]');if(input)input.value=playerDisplay(c.value,c.down);
+  if(typeof positionFloatingRest==='function')positionFloatingRest(root);return true;
+ };}
+// Прокрутка и сворачивание карточек меняют, что на экране, — виджет пересчитывается (не чаще кадра).
+{let queued=false;document.addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;if(state.active&&typeof updateFloatingRest==='function')updateFloatingRest();});},{capture:true,passive:true});}
+// Смахнуть кружок влево или вправо — он встаёт у того края.
+{let sw=null;
+ window.addEventListener('pointerdown',event=>{const pill=event.target.closest?.('#rest-pill-root .td-player-pill.is-mini');sw=pill?{pill,x:event.clientX,y:event.clientY,dx:0,on:false}:null;},true);
+ window.addEventListener('pointermove',event=>{if(!sw)return;const dx=event.clientX-sw.x,dy=event.clientY-sw.y;if(!sw.on&&Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))sw.on=true;if(!sw.on)return;sw.dx=dx;sw.pill.style.transition='none';sw.pill.style.translate=dx+'px 0';},true);
+ const end=()=>{if(!sw)return;const {pill,dx,on}=sw;sw=null;if(!on)return;tpillDragAt=Date.now();pill.style.transition='';pill.style.translate='';if(Math.abs(dx)>40)tpillSetSide(dx>0?'right':'left');};
+ window.addEventListener('pointerup',end,true);window.addEventListener('pointercancel',end,true);}

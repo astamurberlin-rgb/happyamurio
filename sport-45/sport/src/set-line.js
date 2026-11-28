@@ -51,10 +51,12 @@ function setLabelInput(attrs,text,label){const p=setLabelSplit(text);return `<sp
 
 // Столбик 42px; число длиннее — столбик шире, у всех строк упражнения одинаковый.
 function setLineValueText(s,key){const v=Number(s?.[key]||0);return key==='seconds'?sportDurationValue(v):v?String(v):'—';}
+// Колонка не уже типичного числа: «1000» м, «100» кг, «12» повт., «10:00» — пока вводишь, она не тесная (Астамур 28.11.2026).
+const SET_LINE_MIN_CHARS={distance:4,weight:3,reps:2,seconds:4};
 function setLineColumns(metrics,sets,last,id){
  const cols=['minmax(0,1fr)'];
  // id — упражнение: столбец не уже своей подписи («помощь», «кг/рука», «доп. кг»), аудит 18.11.2026.
- metrics.forEach((key,j)=>{const chars=Math.max(1,...(sets||[]).map(s=>setLineValueText(s,key).length));if(j)cols.push('10px');cols.push(Math.max(42,Math.ceil(chars*10.5+2),id?Math.ceil(setLineUnit(key,id).length*7.4+4):0)+'px');});
+ metrics.forEach((key,j)=>{const chars=Math.max(SET_LINE_MIN_CHARS[key]||1,...(sets||[]).map(s=>setLineValueText(s,key).length));if(j)cols.push('10px');cols.push(Math.max(42,Math.ceil(chars*10.5+2),id?Math.ceil(setLineUnit(key,id).length*7.4+4):0)+'px');});
  if(last)cols.push(last);return cols.join(' ');
 }
 // Аудит единообразия 18.11.2026: у гравитрона вес — это помощь, у гантелей — вес на руку, у подтягиваний с весом — доп. вес.
