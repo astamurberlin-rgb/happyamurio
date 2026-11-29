@@ -256,23 +256,18 @@ let wfPlanOpen=null,wfPlanReorder=null;
 function wfPlanTemplate(id){return templates().find(t=>t.id===id);}
 function wfPlanEdit(id,fn,later=false){const t=clone(wfPlanTemplate(id));if(!t||t.recommended)return;fn(t);storeSportTemplate(t);persist();if(later)setTimeout(wfPlanRender,0);else wfPlanRender();}
 function wfPlanRender(){const sc=document.querySelector('#panel-root .panel-scroll, #panel-root .panel, #panel-root')||null,y=[...document.querySelectorAll('#panel-root *')].find(n=>n.scrollTop>0)?.scrollTop||0,wy=window.scrollY;render();const n=[...document.querySelectorAll('#panel-root *')].find(n=>n.scrollHeight>n.clientHeight+20&&getComputedStyle(n).overflowY!=='visible');if(n)n.scrollTop=y;window.scrollTo(0,wy);}
-function wfPlanSets(t,i){const item=t.items[i];item[3]=item[3]&&typeof item[3]==='object'?item[3]:{};if(!Array.isArray(item[3].sets)||!item[3].sets.length)item[3].sets=clone(workoutFlowItemSets(t,item)).map(s=>{const c={...s};delete c.done;return c;});return item[3].sets;}
-function wfPlanMetrics(item){return setLineMetrics(exerciseMetrics(item[3]?.metrics?{metrics:item[3].metrics}:exercise(item[0])||{profile:'reps'}));}
-function wfPlanRest(t,item){const sets=workoutFlowItemSets(t,item);return sets.map(s=>setRestSeconds(s)).find(n=>n!=null)??[exercise(item[0])?.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);}
+// Перерыв в карточке — только если он правда есть в подходах (Астамур 29.11.2026: «везде должно быть одинаково»).
+function wfPlanRest(t,item){const sets=workoutFlowItemSets(t,item);return sets.map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function wfPlanPic(eid){const d=exercise(eid);const pic=d&&typeof exerciseSportIcon==='function'?sportIconMarkup(exerciseSportIcon(d)):'';return `<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`;}
-function wfPlanField(i,si,key,s){
- const unit={seconds:'',distance:'м',reps:'повт.',weight:'кг'}[key],v=s[key];
- const attrs=key==='seconds'?`type="text" inputmode="text" value="${Number(v)>0?sportDurationValue(v):''}" placeholder="0:00"`:`type="number" min="0" step="${key==='weight'?'.5':'1'}" inputmode="decimal" value="${Number(v)>0?v:''}" placeholder="—"`;
- return `<label class="wf-plan-field"><input ${attrs} data-wf-plan="${i},${si},${key}" aria-label="${metricName(key)}, подход ${si+1}">${unit?`<span class="wf-plan-unit">${unit}</span>`:''}</label>`;
-}
 function wfPlanCard(t,item,i){
  const d=exercise(item[0]),name=item[3]?.name||d?.name||item[0],open=wfPlanOpen?.id===t.id&&wfPlanOpen.i===i&&!wfPlanReorder,v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);
  const plan=`${v.count} ${v.count===1?'подход':v.count<5?'подхода':'подходов'}${v.text?' · '+v.text:''}${rest?' · перерыв '+sportDurationValue(rest):''}`;
  const right=wfPlanReorder===t.id?`<span class="wf-plan-handle" data-wf-drag="${i}" aria-label="Перетащить: ${esc(name)}" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>`:`<button type="button" class="exercise-menu-button wf-plan-more" data-action="wf-plan-menu" data-id="${esc(t.id)}" data-i="${i}" aria-haspopup="menu" aria-label="Ещё: ${esc(name)}">${EXERCISE_DOTS}</button>`;
  const head=`<div class="wf-plan-head"><button type="button" class="wf-plan-toggle" data-action="wf-plan-toggle" data-id="${esc(t.id)}" data-i="${i}" aria-expanded="${open}">${wfPlanPic(item[0])}<span class="wf-plan-text"><b>${esc(name)}</b>${open?'':`<small>${esc(plan)}</small>`}</span></button>${right}</div>`;
  let body='';
- if(open){const sets=workoutFlowItemSets(t,item),metrics=wfPlanMetrics(item);
-  body=`<div class="wf-plan-body">${sets.map((s,si)=>`<div class="wf-plan-set"><span class="wf-plan-label">${si+1} Подход</span><span class="wf-plan-values">${metrics.map((k,n)=>(n?'<span class="wf-plan-x">×</span>':'')+wfPlanField(i,si,k,s)).join('')}</span></div>`).join('')}<button type="button" class="wf-plan-add-set" data-action="wf-plan-add-set" data-id="${esc(t.id)}" data-i="${i}">+ Подход</button><label class="wf-plan-rest"><span>Перерыв</span><input type="text" inputmode="text" value="${rest?sportDurationValue(rest):''}" placeholder="0:00" data-wf-plan-rest="${i}" aria-label="Перерыв между подходами: ${esc(name)}"></label></div>`;}
+ // Раскрытая карточка — те же строки подходов и перерывов, что в редакторе программы и в «Настроить» (29.11.2026).
+ if(open){const it=clone(item);it[3]={...(it[3]||{}),sets:clone(workoutFlowItemSets(t,item)).map(x=>{const c={...x};delete c.done;return c;})};const draft=setPlanFromItem(it);
+  body=`<div class="wf-plan-body" data-wf-plan-sync="${esc(t.id)},${i}">${setPlanMarkup(draft)}</div>`;}
  return `<div class="card wf-plan-card${open?' is-open':''}" data-wf-item="${i}"><div class="wf-plan-swipe"><button type="button" class="wf-plan-kill" data-action="wf-plan-remove" data-id="${esc(t.id)}" data-i="${i}" tabindex="-1">Убрать</button>${head}</div>${body}</div>`;
 }
 workoutFlowPreview=function(t){
@@ -306,20 +301,11 @@ window.addEventListener('click',ev=>{
   if(menu==='remove'){wfPlanRemove(id,i);return;}return;}
  if(a==='wf-plan-remove'){wfPlanRemove(id,i);return;}
  if(a==='wf-plan-reorder-done'){wfPlanReorder=null;wfPlanRender();return;}
- if(a==='wf-plan-add-set'){wfPlanEdit(id,t=>{const sets=wfPlanSets(t,i),last=sets.at(-1)||{};sets.push({...last});t.items[i][2]=sets.length;});return;}
  if(a==='wf-plan-add'){wfPlanAddPicker(id);return;}
 },true);
 document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-plan-pick"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const id=document.getElementById('wf-plan-results')?.dataset.wfPlanTarget,d=exercise(b.dataset.id);if(!id||!d)return;closeSheet();
  wfPlanEdit(id,t=>{t.items.push([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||setPlanStarter(d)}]);wfPlanOpen={id,i:t.items.length-1};});},true);
 function wfPlanRemove(id,i){const before=clone(wfPlanTemplate(id));if(!before)return;const name=exercise(before.items[i]?.[0])?.name||'Упражнение';wfPlanOpen=null;wfPlanEdit(id,t=>{t.items.splice(i,1);});toast(name+' убрано',()=>{storeSportTemplate(before);persist();wfPlanRender();});}
-document.addEventListener('change',ev=>{
- const f=ev.target.dataset?.wfPlan,r=ev.target.dataset?.wfPlanRest;if(f==null&&r==null)return;
- const id=ev.target.closest('[data-wf-plan-id]')?.dataset.wfPlanId;if(!id)return;
- if(f!=null){const [i,si,key]=f.split(',');const raw=ev.target.value,val=key==='seconds'?parseSetTime(raw):Number(raw||0);if(!Number.isFinite(val)||val<0){sportMetricError?.(ev.target,'Проверь значение');return;}
-  wfPlanEdit(id,t=>{const sets=wfPlanSets(t,Number(i));if(sets[si])sets[si][key]=val;},true);return;}
- const sec=parseSetTime(ev.target.value);if(!Number.isFinite(sec)||sec<0){sportMetricError?.(ev.target,'Проверь значение');return;}
- wfPlanEdit(id,t=>{for(const s of wfPlanSets(t,Number(r)))s.restSeconds=sec;},true);
-},true);
 // Смахивание шапки влево и перетаскивание в режиме порядка.
 let wfPlanGesture=null,wfPlanSwipedAt=0;
 document.addEventListener('pointerdown',ev=>{
@@ -481,3 +467,14 @@ if(typeof toggleWorkoutSetDone==='function'){const toggleBeforeLiveSet=toggleWor
   }
   return toggleBeforeLiveSet(ei,si,...rest);
  };}
+
+/* Правки в раскрытой карточке до старта сразу пишутся в программу, без перерисовки (не сбивается раскрытый барабан). */
+function wfPlanSyncCard(box){
+ const root=box?.querySelector('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan);if(!draft)return;
+ try{readSetPlanInputs(root);}catch(e){return;}
+ const [id,i]=box.dataset.wfPlanSync.split(','),t=clone(wfPlanTemplate(id));if(!t||t.recommended||!t.items[i])return;
+ const item=t.items[i];item[3]=item[3]&&typeof item[3]==='object'?item[3]:{};item[3].sets=clone(draft.sets).map(x=>{const c={...x};delete c.done;return c;});item[2]=draft.sets.length;
+ storeSportTemplate(t);persist();
+ const small=document.querySelector(`[data-wf-plan-id="${id}"] [data-wf-item="${i}"] .wf-plan-text small`);if(small)small.remove();
+}
+for(const type of ['click','change','input','pointerup'])window.addEventListener(type,ev=>{const box=ev.target.closest?.('[data-wf-plan-sync]');if(box)setTimeout(()=>wfPlanSyncCard(box),60);},true);

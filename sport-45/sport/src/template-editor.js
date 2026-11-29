@@ -16,7 +16,7 @@ templateItemRow=function(item=['','main',1]){
  const draft=setPlanFromItem(item),name=exercise(item[0])?.name||'Упражнение';
  // Аудит единообразия 18.11.2026: справа от названия — значок настроек, как в идущей тренировке; открывает ту же
  // страницу упражнения на «Настроить» с теми же настройками (пилюля «Что записываем», подходы, перерыв, плеер).
- return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}"><h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="icon-btn template-exercise-settings" data-action="template-exercise-settings" aria-label="Настройки упражнения: ${esc(name)}">${icon('sliders-horizontal')}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
+ return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}">${typeof wfPlanPic==='function'?wfPlanPic(item[0]):''}<h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="icon-btn template-exercise-settings" data-action="template-exercise-settings" aria-label="Настройки упражнения: ${esc(name)}">${icon('sliders-horizontal')}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
 };
 function openTemplateExerciseSettings(row){
  const id=row?.querySelector('[name=exerciseId]')?.value,root=row?.querySelector('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),definition=exercise(id);

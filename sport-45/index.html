@@ -2763,22 +2763,6 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 .wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
 .wf-plan-card.is-dragging{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
 .wf-plan-body{padding:0 var(--happy-space-15) var(--happy-space-8)}
-.wf-plan-set{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-button);border-bottom:1px solid var(--happy-row-divider)}
-.wf-plan-label{font-size:16px;white-space:nowrap}
-.wf-plan-values{display:flex;align-items:baseline;gap:var(--happy-space-3);min-width:0}
-.wf-plan-field{display:inline-flex;align-items:baseline;gap:var(--happy-space-3)}
-.wf-plan-field input{width:3.2ch;padding:0;border:0;border-bottom:1px solid transparent;border-radius:0;background:none;color:var(--happy-ink);font:inherit;font-size:20px;font-weight:700;text-align:right;font-variant-numeric:tabular-nums;-moz-appearance:textfield}
-.wf-plan-field input[inputmode="text"]{width:4ch}
-.wf-plan-field input::-webkit-outer-spin-button,.wf-plan-field input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-.wf-plan-field input:focus{outline:none;border-bottom-color:var(--happy-ink)}
-.wf-plan-field input::placeholder{color:var(--happy-dim)}
-.wf-plan-unit{font-size:14px;color:var(--happy-muted)}
-.wf-plan-x{font-size:20px;color:var(--happy-muted);margin:0 var(--happy-space-3)}
-.wf-plan-add-set{display:flex;align-items:center;min-height:var(--happy-size-pill);padding:0;border:0;border-bottom:1px solid var(--happy-row-divider);width:100%;background:none;color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600;text-align:left}
-.wf-plan-rest{display:flex;align-items:center;justify-content:space-between;min-height:var(--happy-size-button)}
-.wf-plan-rest span{font-size:16px;color:var(--happy-muted)}
-.wf-plan-rest input{width:5ch;padding:0;border:0;border-bottom:1px solid transparent;background:none;color:var(--happy-ink);font:inherit;font-size:20px;font-weight:700;text-align:right}
-.wf-plan-rest input:focus{outline:none;border-bottom-color:var(--happy-ink)}
 .wf-plan-add{display:flex;align-items:center;gap:var(--happy-space-12);min-height:var(--happy-size-list-row);padding:0 var(--happy-space-15);border:1px dashed var(--happy-stepper-line);border-radius:var(--happy-radius-card-sport);background:none;color:var(--happy-ink);font:inherit;font-size:16px}
 .wf-plan-add b{font-weight:700}
 .wf-plan-empty{margin:var(--happy-space-8) 0 0;font-size:16px;color:var(--happy-muted)}
@@ -2931,6 +2915,12 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 #rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini{border-color:transparent!important;background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px))!important;background-origin:border-box!important}
 /* Подход после перерыва на 2 px ниже — не прилипает к плашке «перерыв» (Астамур 29.11.2026). Тренировка, таймер, «Настроить», редактор. */
 .wf-rest-row+.set-swipe,.wf-rest-row+.td-set{margin-top:2px}
+/* Сделанный подход в «Настроить»: его значения яркие, как в тренировке (Астамур 29.11.2026). Тускло — только значение с прошлого раза (set-prev). */
+.plan-set-list input[data-plan-value][readonly]:not(.set-prev){opacity:1!important}
+.plan-set-list .sport-metric-input:has(input[readonly]){opacity:1}
+/* Редактор программы: шапка упражнения как в тренировке — картинка перед названием, название 20 (Астамур 29.11.2026). */
+.template-exercise-heading .wf-ex-pic{margin-right:var(--happy-space-8,8px)}
+.template-exercise-heading .template-exercise-name{flex:1;min-width:0;font-size:20px;font-weight:700;line-height:25px}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -8354,7 +8344,7 @@ templateItemRow=function(item=['','main',1]){
  const draft=setPlanFromItem(item),name=exercise(item[0])?.name||'Упражнение';
  // Аудит единообразия 18.11.2026: справа от названия — значок настроек, как в идущей тренировке; открывает ту же
  // страницу упражнения на «Настроить» с теми же настройками (пилюля «Что записываем», подходы, перерыв, плеер).
- return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}"><h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="icon-btn template-exercise-settings" data-action="template-exercise-settings" aria-label="Настройки упражнения: ${esc(name)}">${icon('sliders-horizontal')}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
+ return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}">${typeof wfPlanPic==='function'?wfPlanPic(item[0]):''}<h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="icon-btn template-exercise-settings" data-action="template-exercise-settings" aria-label="Настройки упражнения: ${esc(name)}">${icon('sliders-horizontal')}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
 };
 function openTemplateExerciseSettings(row){
  const id=row?.querySelector('[name=exerciseId]')?.value,root=row?.querySelector('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),definition=exercise(id);
@@ -8731,6 +8721,13 @@ window.addEventListener('input',ev=>{const i=ev.target;if(i?.classList?.contains
 // Нажал поле — оно пустеет, а прежнее значение видно тускло подсказкой; ушёл — снова нули-подсказка.
 window.addEventListener('focusin',ev=>{const i=ev.target;if(!i?.matches?.('input[data-set],input[data-set-time],input[data-plan-value]')||i.readOnly||String(i.value).trim()==='')return;i.dataset.zero=i.getAttribute('placeholder')||'';i.setAttribute('placeholder',i.value);},true);
 window.addEventListener('focusout',ev=>{const i=ev.target;if(i?.dataset?.zero==null)return;i.setAttribute('placeholder',i.dataset.zero);delete i.dataset.zero;},true);
+
+/* Новый подход (+ Подход) берёт числа предыдущего — они тусклые, пока не впишешь свои (Астамур 29.11.2026).
+   В тренировке, таймере, «Настроить» и редакторе программы. */
+function setMarkCopied(s){if(!s)return;const keys=['weight','reps','distance','seconds'].filter(k=>Number(s[k])>0);if(keys.length)s.prevKeys=keys;else delete s.prevKeys;}
+{const addWorkoutSetBeforePrev=addWorkoutSet;addWorkoutSet=function(ei){const added=addWorkoutSetBeforePrev(ei);if(added)setMarkCopied(state.active?.exercises[ei]?.sets.at(-1));return added;};}
+{const addPlanSetBeforePrev=addPlanSet;addPlanSet=function(draft){const added=addPlanSetBeforePrev(draft);if(added)setMarkCopied(draft.sets.at(-1));return added;};}
+window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-plan-value]')||String(i.value).trim()==='')return;const root=i.closest('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),s=draft?.sets[Number(i.dataset.planIndex)];if(s?.prevKeys){s.prevKeys=s.prevKeys.filter(k=>k!==i.dataset.planValue);if(!s.prevKeys.length)delete s.prevKeys;}i.classList.remove('set-prev');},true);
 
 /* Заголовок дня в ленте (решение 24.11.2026): «Сегодня», «Вчера», дальше «пн, 22 ноября». */
 function feedDayText(d){const t=dayNow(),y=new Date(t+'T12:00:00Z');y.setUTCDate(y.getUTCDate()-1);return d===t?'Сегодня':d===y.toISOString().slice(0,10)?'Вчера':ruDateText(d)}
@@ -9781,23 +9778,18 @@ let wfPlanOpen=null,wfPlanReorder=null;
 function wfPlanTemplate(id){return templates().find(t=>t.id===id);}
 function wfPlanEdit(id,fn,later=false){const t=clone(wfPlanTemplate(id));if(!t||t.recommended)return;fn(t);storeSportTemplate(t);persist();if(later)setTimeout(wfPlanRender,0);else wfPlanRender();}
 function wfPlanRender(){const sc=document.querySelector('#panel-root .panel-scroll, #panel-root .panel, #panel-root')||null,y=[...document.querySelectorAll('#panel-root *')].find(n=>n.scrollTop>0)?.scrollTop||0,wy=window.scrollY;render();const n=[...document.querySelectorAll('#panel-root *')].find(n=>n.scrollHeight>n.clientHeight+20&&getComputedStyle(n).overflowY!=='visible');if(n)n.scrollTop=y;window.scrollTo(0,wy);}
-function wfPlanSets(t,i){const item=t.items[i];item[3]=item[3]&&typeof item[3]==='object'?item[3]:{};if(!Array.isArray(item[3].sets)||!item[3].sets.length)item[3].sets=clone(workoutFlowItemSets(t,item)).map(s=>{const c={...s};delete c.done;return c;});return item[3].sets;}
-function wfPlanMetrics(item){return setLineMetrics(exerciseMetrics(item[3]?.metrics?{metrics:item[3].metrics}:exercise(item[0])||{profile:'reps'}));}
-function wfPlanRest(t,item){const sets=workoutFlowItemSets(t,item);return sets.map(s=>setRestSeconds(s)).find(n=>n!=null)??[exercise(item[0])?.defaultRestSeconds,state.lastRestSeconds,60].map(Number).find(n=>Number.isFinite(n)&&n>0);}
+// Перерыв в карточке — только если он правда есть в подходах (Астамур 29.11.2026: «везде должно быть одинаково»).
+function wfPlanRest(t,item){const sets=workoutFlowItemSets(t,item);return sets.map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function wfPlanPic(eid){const d=exercise(eid);const pic=d&&typeof exerciseSportIcon==='function'?sportIconMarkup(exerciseSportIcon(d)):'';return `<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`;}
-function wfPlanField(i,si,key,s){
- const unit={seconds:'',distance:'м',reps:'повт.',weight:'кг'}[key],v=s[key];
- const attrs=key==='seconds'?`type="text" inputmode="text" value="${Number(v)>0?sportDurationValue(v):''}" placeholder="0:00"`:`type="number" min="0" step="${key==='weight'?'.5':'1'}" inputmode="decimal" value="${Number(v)>0?v:''}" placeholder="—"`;
- return `<label class="wf-plan-field"><input ${attrs} data-wf-plan="${i},${si},${key}" aria-label="${metricName(key)}, подход ${si+1}">${unit?`<span class="wf-plan-unit">${unit}</span>`:''}</label>`;
-}
 function wfPlanCard(t,item,i){
  const d=exercise(item[0]),name=item[3]?.name||d?.name||item[0],open=wfPlanOpen?.id===t.id&&wfPlanOpen.i===i&&!wfPlanReorder,v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);
  const plan=`${v.count} ${v.count===1?'подход':v.count<5?'подхода':'подходов'}${v.text?' · '+v.text:''}${rest?' · перерыв '+sportDurationValue(rest):''}`;
  const right=wfPlanReorder===t.id?`<span class="wf-plan-handle" data-wf-drag="${i}" aria-label="Перетащить: ${esc(name)}" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>`:`<button type="button" class="exercise-menu-button wf-plan-more" data-action="wf-plan-menu" data-id="${esc(t.id)}" data-i="${i}" aria-haspopup="menu" aria-label="Ещё: ${esc(name)}">${EXERCISE_DOTS}</button>`;
  const head=`<div class="wf-plan-head"><button type="button" class="wf-plan-toggle" data-action="wf-plan-toggle" data-id="${esc(t.id)}" data-i="${i}" aria-expanded="${open}">${wfPlanPic(item[0])}<span class="wf-plan-text"><b>${esc(name)}</b>${open?'':`<small>${esc(plan)}</small>`}</span></button>${right}</div>`;
  let body='';
- if(open){const sets=workoutFlowItemSets(t,item),metrics=wfPlanMetrics(item);
-  body=`<div class="wf-plan-body">${sets.map((s,si)=>`<div class="wf-plan-set"><span class="wf-plan-label">${si+1} Подход</span><span class="wf-plan-values">${metrics.map((k,n)=>(n?'<span class="wf-plan-x">×</span>':'')+wfPlanField(i,si,k,s)).join('')}</span></div>`).join('')}<button type="button" class="wf-plan-add-set" data-action="wf-plan-add-set" data-id="${esc(t.id)}" data-i="${i}">+ Подход</button><label class="wf-plan-rest"><span>Перерыв</span><input type="text" inputmode="text" value="${rest?sportDurationValue(rest):''}" placeholder="0:00" data-wf-plan-rest="${i}" aria-label="Перерыв между подходами: ${esc(name)}"></label></div>`;}
+ // Раскрытая карточка — те же строки подходов и перерывов, что в редакторе программы и в «Настроить» (29.11.2026).
+ if(open){const it=clone(item);it[3]={...(it[3]||{}),sets:clone(workoutFlowItemSets(t,item)).map(x=>{const c={...x};delete c.done;return c;})};const draft=setPlanFromItem(it);
+  body=`<div class="wf-plan-body" data-wf-plan-sync="${esc(t.id)},${i}">${setPlanMarkup(draft)}</div>`;}
  return `<div class="card wf-plan-card${open?' is-open':''}" data-wf-item="${i}"><div class="wf-plan-swipe"><button type="button" class="wf-plan-kill" data-action="wf-plan-remove" data-id="${esc(t.id)}" data-i="${i}" tabindex="-1">Убрать</button>${head}</div>${body}</div>`;
 }
 workoutFlowPreview=function(t){
@@ -9831,20 +9823,11 @@ window.addEventListener('click',ev=>{
   if(menu==='remove'){wfPlanRemove(id,i);return;}return;}
  if(a==='wf-plan-remove'){wfPlanRemove(id,i);return;}
  if(a==='wf-plan-reorder-done'){wfPlanReorder=null;wfPlanRender();return;}
- if(a==='wf-plan-add-set'){wfPlanEdit(id,t=>{const sets=wfPlanSets(t,i),last=sets.at(-1)||{};sets.push({...last});t.items[i][2]=sets.length;});return;}
  if(a==='wf-plan-add'){wfPlanAddPicker(id);return;}
 },true);
 document.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-plan-pick"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const id=document.getElementById('wf-plan-results')?.dataset.wfPlanTarget,d=exercise(b.dataset.id);if(!id||!d)return;closeSheet();
  wfPlanEdit(id,t=>{t.items.push([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||setPlanStarter(d)}]);wfPlanOpen={id,i:t.items.length-1};});},true);
 function wfPlanRemove(id,i){const before=clone(wfPlanTemplate(id));if(!before)return;const name=exercise(before.items[i]?.[0])?.name||'Упражнение';wfPlanOpen=null;wfPlanEdit(id,t=>{t.items.splice(i,1);});toast(name+' убрано',()=>{storeSportTemplate(before);persist();wfPlanRender();});}
-document.addEventListener('change',ev=>{
- const f=ev.target.dataset?.wfPlan,r=ev.target.dataset?.wfPlanRest;if(f==null&&r==null)return;
- const id=ev.target.closest('[data-wf-plan-id]')?.dataset.wfPlanId;if(!id)return;
- if(f!=null){const [i,si,key]=f.split(',');const raw=ev.target.value,val=key==='seconds'?parseSetTime(raw):Number(raw||0);if(!Number.isFinite(val)||val<0){sportMetricError?.(ev.target,'Проверь значение');return;}
-  wfPlanEdit(id,t=>{const sets=wfPlanSets(t,Number(i));if(sets[si])sets[si][key]=val;},true);return;}
- const sec=parseSetTime(ev.target.value);if(!Number.isFinite(sec)||sec<0){sportMetricError?.(ev.target,'Проверь значение');return;}
- wfPlanEdit(id,t=>{for(const s of wfPlanSets(t,Number(r)))s.restSeconds=sec;},true);
-},true);
 // Смахивание шапки влево и перетаскивание в режиме порядка.
 let wfPlanGesture=null,wfPlanSwipedAt=0;
 document.addEventListener('pointerdown',ev=>{
@@ -10006,6 +9989,17 @@ if(typeof toggleWorkoutSetDone==='function'){const toggleBeforeLiveSet=toggleWor
   }
   return toggleBeforeLiveSet(ei,si,...rest);
  };}
+
+/* Правки в раскрытой карточке до старта сразу пишутся в программу, без перерисовки (не сбивается раскрытый барабан). */
+function wfPlanSyncCard(box){
+ const root=box?.querySelector('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan);if(!draft)return;
+ try{readSetPlanInputs(root);}catch(e){return;}
+ const [id,i]=box.dataset.wfPlanSync.split(','),t=clone(wfPlanTemplate(id));if(!t||t.recommended||!t.items[i])return;
+ const item=t.items[i];item[3]=item[3]&&typeof item[3]==='object'?item[3]:{};item[3].sets=clone(draft.sets).map(x=>{const c={...x};delete c.done;return c;});item[2]=draft.sets.length;
+ storeSportTemplate(t);persist();
+ const small=document.querySelector(`[data-wf-plan-id="${id}"] [data-wf-item="${i}"] .wf-plan-text small`);if(small)small.remove();
+}
+for(const type of ['click','change','input','pointerup'])window.addEventListener(type,ev=>{const box=ev.target.closest?.('[data-wf-plan-sync]');if(box)setTimeout(()=>wfPlanSyncCard(box),60);},true);
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,

@@ -313,3 +313,10 @@ window.addEventListener('input',ev=>{const i=ev.target;if(i?.classList?.contains
 // Нажал поле — оно пустеет, а прежнее значение видно тускло подсказкой; ушёл — снова нули-подсказка.
 window.addEventListener('focusin',ev=>{const i=ev.target;if(!i?.matches?.('input[data-set],input[data-set-time],input[data-plan-value]')||i.readOnly||String(i.value).trim()==='')return;i.dataset.zero=i.getAttribute('placeholder')||'';i.setAttribute('placeholder',i.value);},true);
 window.addEventListener('focusout',ev=>{const i=ev.target;if(i?.dataset?.zero==null)return;i.setAttribute('placeholder',i.dataset.zero);delete i.dataset.zero;},true);
+
+/* Новый подход (+ Подход) берёт числа предыдущего — они тусклые, пока не впишешь свои (Астамур 29.11.2026).
+   В тренировке, таймере, «Настроить» и редакторе программы. */
+function setMarkCopied(s){if(!s)return;const keys=['weight','reps','distance','seconds'].filter(k=>Number(s[k])>0);if(keys.length)s.prevKeys=keys;else delete s.prevKeys;}
+{const addWorkoutSetBeforePrev=addWorkoutSet;addWorkoutSet=function(ei){const added=addWorkoutSetBeforePrev(ei);if(added)setMarkCopied(state.active?.exercises[ei]?.sets.at(-1));return added;};}
+{const addPlanSetBeforePrev=addPlanSet;addPlanSet=function(draft){const added=addPlanSetBeforePrev(draft);if(added)setMarkCopied(draft.sets.at(-1));return added;};}
+window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-plan-value]')||String(i.value).trim()==='')return;const root=i.closest('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),s=draft?.sets[Number(i.dataset.planIndex)];if(s?.prevKeys){s.prevKeys=s.prevKeys.filter(k=>k!==i.dataset.planValue);if(!s.prevKeys.length)delete s.prevKeys;}i.classList.remove('set-prev');},true);
