@@ -2264,7 +2264,13 @@ var MealBot=(function(){
     var o=nrm(raw).trim().replace(/[?!.…\s]+$/,'').replace(/[?!]/g,' ').replace(/:/g,' ').replace(/\s+/g,' ');
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;   // «гречка 200 г или рис» — запись
     var m, key=null, less=false, body=null, withToo=false;
-    if((m=o.match(R.verb))){ body=o.slice(m[0].length).trim().replace(/^(?:между|мне|пожалуйста|продукт\S*)\s+/,'').trim(); withToo=true }
+    o=o.replace(/\s*,?\s*(?:^|\s)пожалуйста\s*,?(?=\s|$)/g,' ').replace(/\s+/g,' ').trim();
+    /* «по белку сравни фундук и кешью», «сравни по белку фундук и кешью» — вещество впереди, не еда (аудит Codex A1, тема 4, 29.11.2026) */
+    var pre=o.match(/^по\s+([а-яё]+)\s+(.+)$/), preKey=null;
+    if(pre&&(preKey=cmpKey(pre[1]))&&R.verb.test(pre[2])) o=pre[2]; else preKey=null;
+    if((m=o.match(R.verb))){ body=o.slice(m[0].length).trim().replace(/^(?:между|мне|пожалуйста|продукт\S*)\s+/,'').trim(); withToo=true;
+      var pb=body.match(/^по\s+([а-яё]+)\s+(.+)$/), kb0=pb&&cmpKey(pb[1]); if(kb0){ preKey=kb0; body=pb[2] }
+      if(preKey) key=preKey }
     else if((m=o.match(R.differ))||R.diff2&&(m=o.match(R.diff2))){ body=m[1]+' , '+m[2]; key='all' }
     else if((m=o.match(R.adj))){ key=CMP.adjKey[Object.keys(CMP.adjKey).filter(function(k){ return m[1].indexOf(k)===0 })[0]]||null; body=m[2]; if(!key) return null }
     else if((m=o.match(R.more))){
@@ -3067,6 +3073,9 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
     if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq }
     var pq=bare.match(/^(?:а\s+)?(?:сколько|какое количество)\s+(.+?)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/), pk=pq&&m.kind!=='photo'?substanceOf(pq[1]):null;
+    /* «калории в ста граммах плова», «белок в твороге?» — вопрос без «сколько»: справка, не запись (аудит Codex A1, тема 4, 29.11.2026). Вес в конце («белок в омлете 20 г») — запись */
+    if(!pk&&m.kind!=='photo'){ var pq2=bare.match(/^(?:а\s+)?([а-яё]+)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/);
+      if(pq2&&!/\d\s*(?:г|гр|грамм\S*|мл|кг|шт\S*)?\s*$/.test(pq2[2])&&/^(калори|ккал|белк|белок|жир|углевод|клетчатк|сахар|кальци|желез|калий|магни|витамин)/.test(pq2[1])){ pk=substanceOf(pq2[1]); if(pk) pq=pq2 } }
     if(pk){ var pi=productInfo(pq[2],pk); if(pi) QSET={kind:'info',parts:[pq[2]],key:pk}; return pi||notSure(pq[2]) }
     var pc=m.kind==='photo'?null:(bare.match(/^(?:а\s+)?(?:что\s+(?:входит\s+)?в\s+состав[еа]?|какой\s+состав\s+(?:у|в)|состав|кбжу|бжу|пищевая\s+ценность)\s+(.+)$/)||bare.match(/^(?:а\s+)?(?:какая\s+|какова\s+)?(?:калорийность|энергетическая\s+ценность)\s+(?:у\s+)?(.+)$/));
     if(pc){ var pci=productInfo(pc[1],'all'); if(pci) QSET={kind:'info',parts:[pc[1]],key:'all'}; return pci||notSure(pc[1]) }
