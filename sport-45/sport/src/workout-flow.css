@@ -336,3 +336,20 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* Название в правке итога — без рамки и черты, тем же шрифтом, что в просмотре; признак правки — мигающий курсор при тапе (Астамур 29.11.2026). */
 #wf-detail-form .wf-detail-title,#wf-detail-form .wf-detail-title:focus{border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;background:none!important;padding:0!important;min-height:0!important;height:auto!important;font-size:20px!important;font-weight:800!important;line-height:23.6px!important;letter-spacing:-.9px!important;color:var(--happy-ink)!important}
+/* Два значения в одну строку: единицы над столбцами, в строке только числа (29.11.2026). */
+.set-line.set-one2 .sport-metric-unit{display:none!important}
+.set-line.set-one2 .sport-metric-input{justify-content:flex-end!important;width:100%!important}
+.set-line.set-one2 .sport-metric-input input{text-align:right!important}
+.set-units.set-units-one2{display:grid;padding:var(--happy-space-8) 0 0;font-size:14px;line-height:20px}
+/* Итог: птичка у подхода. */
+.rd-row.rd-one{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:var(--happy-space-10,10px)}
+.rd-row.rd-inline{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:var(--happy-space-10,10px)}
+.rd-units-inline{grid-template-columns:minmax(0,1fr) repeat(2,80px) 34px!important;column-gap:0}
+.rd-units-inline{column-gap:var(--happy-space-10,10px)}
+.rd-units-inline>span:nth-child(3){margin-right:calc(-1 * var(--happy-space-10,10px))}
+.rd-row.rd-two{grid-template-columns:minmax(0,1fr) 34px}
+.rd-row.rd-two>.rd-vals{grid-column:1 / -1}
+.rd-tick{display:grid;place-items:center;width:34px;height:34px}
+#panel-root .set-line.set-one2 .sport-metric-unit,body .set-line.set-line.set-one2 .sport-metric-unit{display:none!important}
+#panel-root .set-line.set-one2 .sport-metric-input,body .set-line.set-line.set-one2 .sport-metric-input{justify-content:flex-end!important;width:100%!important}
+#panel-root .set-line.set-one2 .set-metric,body .set-line.set-line.set-one2 .set-metric{width:100%!important;justify-self:stretch}

@@ -411,7 +411,15 @@ function setTwoRowApply(root=document){
   // 1–2 значения — одной строкой с подходом, если влезают; иначе и при 3–4 значениях — две строки (Астамур 29.11.2026).
   if(metrics.length<2)continue;
   // Два значения: если «N Подход» помещается целиком — остаёмся в одной строке, иначе (рядом галочка) — в две.
-  if(metrics.length===2){const l=row.querySelector('input[data-set-label],input[data-plan-label],.set-label input,.td-name');if(!l||l.scrollWidth<=l.clientWidth+1)continue;}
+  // Два значения — всегда одна строка (Астамур 29.11.2026, «птички везде»): единицы один раз сверху над столбцами, в строке только числа.
+  if(metrics.length===2&&row.matches('.set-line')){
+   const last=String(row.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'0px';
+   const cols=`minmax(0,1fr) 66px 14px 66px ${/^(0|0px)$/.test(last)?'0px':last}`;
+   row.classList.add('set-one2');row.style.setProperty('--set-cols',cols);
+   const list=row.parentElement?.closest('.set-rows,.plan-set-list')||row.parentElement;
+   if(list&&!list.querySelector(':scope>.set-units-one2')){const head=document.createElement('div');head.className='set-units set-units-one2';head.setAttribute('aria-hidden','true');head.style.gridTemplateColumns=cols;const u=metrics.map(setTwoRowUnit);head.innerHTML=`<span></span><span>${esc(u[0])}</span><span></span><span>${esc(u[1])}</span><span></span>`;const first=list.querySelector(':scope>.set-swipe,:scope>.set-line,:scope>.editor-swipe,:scope>.plan-set-row');list.insertBefore(head,first||list.firstChild);requestAnimationFrame(()=>{const lr=list.getBoundingClientRect(),rr=row.getBoundingClientRect();if(!rr.width||!lr.width)return;head.style.marginLeft=Math.round(rr.left-lr.left)+'px';head.style.marginRight=Math.round(lr.right-rr.right)+'px';});}
+   continue;
+  }
   const vals=document.createElement('div');vals.className='set-vals';
   const cols=metrics.map((_,i)=>(i?'var(--happy-space-12) ':'')+'minmax(0,1fr)').join(' ');
   vals.style.setProperty('--set-two-cols',cols);cells.forEach(c=>vals.append(c));
@@ -489,10 +497,12 @@ function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
  const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
- if(metrics.length<2)return `<div class="rd-row rd-one"><span class="rd-name">${name}</span>${metrics.map(k=>val(k,true)).join('')}</div>`;
+ // Птичка у каждого выполненного подхода — как в тренировке (Астамур 29.11.2026: «птички пусть везде будут»).
+ const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
+ if(metrics.length<2)return `<div class="rd-row rd-one"><span class="rd-name">${name}</span>${metrics.map(k=>val(k,true)).join('')}${tick}</div>`;
  const inline=metrics.length===2;
- const head=index===0?`<div class="rd-units${inline?' rd-units-inline':''}" style="--rd-cols:${metrics.length}">${inline?'<span></span>':''}${metrics.map(k=>`<span>${esc(k==='seconds'?'м:с':setLineUnit(k,e.id))}</span>`).join('')}</div>`:'';
- return `${head}<div class="rd-row ${inline?'rd-inline':'rd-two'}"><span class="rd-name">${name}</span><span class="rd-vals" style="--rd-cols:${metrics.length}">${metrics.map(k=>val(k,false)).join('')}</span></div>`;
+ const head=index===0?`<div class="rd-units${inline?' rd-units-inline':''}" style="--rd-cols:${metrics.length}">${inline?'<span></span>':''}${metrics.map(k=>`<span>${esc(k==='seconds'?'м:с':setLineUnit(k,e.id))}</span>`).join('')}${inline?'<span></span>':''}</div>`:'';
+ return `${head}<div class="rd-row ${inline?'rd-inline':'rd-two'}"><span class="rd-name">${name}</span>${inline?'':tick}<span class="rd-vals" style="--rd-cols:${metrics.length}">${metrics.map(k=>val(k,false)).join('')}</span>${inline?tick:''}</div>`;
 };
 renderReadRest=function(s,last=false){const seconds=displayedRestSeconds(s);if(seconds==null||last&&Math.round(seconds)===0)return '';return `<div class="wf-rest-row rd-rest"><span class="wf-rest-line"><span>перерыв <b class="wf-rest-time">${s.restUp&&!Number.isFinite(s.restActualSeconds)?'от 0':sportDurationValue(seconds)}</b></span></span></div>`;};
 
@@ -522,7 +532,7 @@ let wfDetailEdit=null;
 function wfDetailIcon(w){return icon(workoutIconName(w));}
 function wfDetailStartEdit(id){
  const w=state.workouts.find(x=>x.id===id);if(!w)return;
- const keys=w.exercises.map(e=>{const sets=clone(e.sets).map(s=>{const r=displayedRestSeconds(s);const c={...s,done:false};delete c.prevKeys;delete c.restActualSeconds;delete c.restDone;if(r!=null)c.restSeconds=Math.round(r);return c;});return createSetPlan(e.id,'main',sets,exerciseMetrics(e)).key;});
+ const keys=w.exercises.map(e=>{const sets=clone(e.sets).map(s=>{const r=displayedRestSeconds(s);const c={...s,done:false};delete c.prevKeys;delete c.restActualSeconds;delete c.restDone;if(r!=null)c.restSeconds=Math.round(r);return c;});const d=createSetPlan(e.id,'main',sets,exerciseMetrics(e));d.showTicks=true;return d.key;});
  wfDetailEdit={id,keys};detailId=id;render();
 }
 {const renderDetailBeforeEdit=renderDetail;
@@ -600,3 +610,12 @@ window.addEventListener('click',e=>{
 {const restDrumToggleBeforeSwipe=restDrumToggle;restDrumToggle=function(btn){if(Date.now()<wfRestClickUntil)return;return restDrumToggleBeforeSwipe(btn);};}
 // Правка итога: тап по названию — мигающая черта в конце названия, можно сразу дописывать или стирать (Астамур 29.11.2026).
 window.addEventListener('focusin',ev=>{const t=ev.target;if(!t?.matches?.('.wf-detail-title'))return;const end=()=>{try{const n=t.value.length;t.setSelectionRange(n,n);}catch{}};end();setTimeout(end,0);setTimeout(end,60);});
+
+// Правка итога: у подходов те же птички, что в тренировке и в просмотре (Астамур 29.11.2026: «птички пусть везде будут»).
+{const planRowsBeforeTicks=setPlanRows;
+ setPlanRows=function(draft){
+  const html=planRowsBeforeTicks(draft);if(!draft?.showTicks)return html;
+  const root=document.createElement('div');root.innerHTML=html;
+  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{if(r.querySelector('.rd-tick'))return;const cols=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/);if(cols.length&&/^(0|0px)$/.test(cols.at(-1)))cols[cols.length-1]='34px';else cols.push('34px');r.style.setProperty('--set-cols',cols.join(' '));r.insertAdjacentHTML('beforeend',`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`);});
+  return root.innerHTML;
+ };}
