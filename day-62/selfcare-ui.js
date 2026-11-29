@@ -106,10 +106,13 @@ function init(){
 function header(title,parent='day',date=true){
  return '<div class="grip care-grip" role="button" tabindex="0" data-care-close="'+parent+'" aria-label="Закрыть"><i></i></div><div class="top"><h1>'+h(title)+'</h1>'+(date?'<span class="datePill care-datePill"><svg class="calIc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg><span>'+h(ruDate(curDate))+'</span><input type="date" data-care-date value="'+h(curDate)+'" aria-label="Выбрать день"></span>':'')+'</div>';
 }
-function closeCurrent(){
+function moodDiskActive(){
+ return isCheckin()&&!session.readOnly&&!session.autosave&&document.body.classList.contains('wheel-editing');
+}
+function closeCurrent(fromSwipe=false){
  if(closeSheet())return true;
  const screen=document.querySelector('.screen.on');
- if(screen?.dataset.screen==='ring'){const dest=session?.returnTo||'day';go(dest);renderDay();return true;}
+ if(screen?.dataset.screen==='ring'){if(moodDiskActive()&&!fromSwipe)return true;const dest=session?.returnTo||'day';go(dest);renderDay();return true;}
  const grip=screen?.querySelector('[data-care-close]');if(!grip)return false;
  const dest=grip.dataset.careClose;if(dest.startsWith('care-'))open(dest.slice(5));else go(dest);return true;
 }
@@ -127,10 +130,13 @@ function bindCareNavigation(){
  document.addEventListener('pointerdown',e=>{const grip=e.target.closest('.care-grip,#cpGrip');if(!grip)return;const screen=grip.closest('.screen');drag={grip,screen,y:e.clientY,dy:0,t:performance.now(),t0:performance.now()};grip.setPointerCapture(e.pointerId);sheetMove(screen,0,false);});
  document.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),ndy=Math.max(0,e.clientY-drag.y);if(now>drag.t)drag.v=(ndy-drag.dy)/(now-drag.t);drag.t=now;drag.dy=ndy;sheetMove(drag.screen,drag.dy,false);});
  /* аудит 20.11.2026, п. 16 (Астамур): закрывает и жест вниз, и нажатие на ручку (нажатие — палец почти не сдвинулся) */
- const finish=cancel=>{if(!drag)return;const d=drag;drag=null;const tap=!cancel&&d.dy<6&&performance.now()-d.t0<450;const close=tap||(!cancel&&(d.dy>70||(d.dy>24&&(d.v||0)>.25)));if(!close)sheetMove(d.screen,0,true);/* Day 60.2, шаг 8: закрывает только жест вниз — протянуть на 70 точек или смахнуть вниз (скорость в конце жеста больше 0,25 точки за мс); простое нажатие на черточку больше не закрывает */
-  if(close)closeCurrent();sheetRest(d.screen);};
+ const finish=cancel=>{if(!drag)return;const d=drag;drag=null;const tap=!cancel&&d.dy<6&&performance.now()-d.t0<450;const close=tap||(!cancel&&(d.dy>70||(d.dy>24&&(d.v||0)>.25)));if(!close)sheetMove(d.screen,0,true);
+  if(close)closeCurrent(true);sheetRest(d.screen);};
  document.addEventListener('pointerup',()=>finish(false));document.addEventListener('pointercancel',()=>finish(true));
- document.addEventListener('keydown',e=>{if(e.target.matches('.care-grip,#cpGrip')&&['Enter',' '].includes(e.key)){e.preventDefault();closeCurrent();}});
+ document.addEventListener('keydown',e=>{
+  if(e.target.id==='cpGrip'&&e.key==='ArrowDown'&&moodDiskActive()){e.preventDefault();closeCurrent(true);return;}
+  if(e.target.matches('.care-grip')&&['Enter',' '].includes(e.key)){e.preventDefault();closeCurrent();}
+ });
 }
 function onNavigate(name){diary.navigating(name);if(name!=='ring'&&session?.autosave)commitSection(session);if(name!=='ring')cancelWheelSpeech();if(session&&!session.readOnly)stashWheel();document.body.classList.toggle('wheel-editing',name==='ring'&&!!session&&!session.readOnly); document.body.classList.toggle("now-editing",name==="ring"&&isCheckin()&&!session.readOnly);updateNowSave();if(session&&!session.readOnly&&CURS[cur])rememberScale(CURS[cur].k);if(session&&(name!=='ring'||curSec!==CURRENT)){session=null;if(curSec===CURRENT)curSec=DB.sections[0]?.k||'wake';}}
 function checkinSection(){if(session?.readOnly)return {...data().checkinSection,t:session.sectionTitle||'Сейчас',scales:Object.keys(session.defs||{}),tags:Object.keys(session.checkpoint.tags||{})};const section=session?.target&&DB.sections.find(x=>x.k===session.target);const raw=section?{...section,k:CURRENT}:data().checkinSection,base={...raw,scales:[...raw.scales],tags:[...new Set([...raw.tags,...Object.keys(session?.checkpoint?.tags||{}).filter(k=>session.checkpoint.tags[k])])]};if(!session?.travelling)return base;return {...base,scales:[...new Set([...base.scales,...Object.keys(session.checkpoint).filter(k=>Number.isFinite(session.checkpoint[k])&&[...DB.metrics,...Object.values(session.defs||{})].some(m=>m.k===k))])],tags:[...new Set([...base.tags,...Object.keys(session.checkpoint.tags||{}).filter(k=>session.checkpoint.tags[k])])]};}
@@ -173,15 +179,82 @@ function toNewRecord(s){
  s.checkpoint=entered;s.id=C.uid();s.travelling=true;s.baseline={};
  s.dirty=Object.keys(entered.tags).length>0||!!entered.note||DB.metrics.some(m=>Number.isFinite(entered[m.k]));
 }
-let undoNow=null;
 function wheelHasEntry(){return !!session&&(checkinSection().scales.some(k=>Number.isFinite(session.checkpoint[k]))||Object.values(session.checkpoint.tags||{}).some(Boolean)||!!String(session.checkpoint.note||'').trim());}
-/* 24.11.2026: слово «Сохранить» по дуге круга (центр 66,66; радиус строки 42,25): от верха букв до края круга 12, от строки до кнопки 30 — 12 */
-const SAVE_ARC='<svg class="ns-arc" viewBox="0 0 132 106" aria-hidden="true"><path id="nsArcP" d="M23.75 66A42.25 42.25 0 0 1 108.25 66" fill="none" stroke="none"/><text text-anchor="middle"><textPath href="#nsArcP" xlink:href="#nsArcP" startOffset="50%">Сохранить</textPath></text></svg>';
-function diaryReturn(visit){return ['care-diary','care-entry'].includes(visit?.returnTo)?visit.returnTo:null;}
-function finishCheckin(visit){session=null;go(diaryReturn(visit)||'day');renderDay();}
+let diskChoice='save';
+const DISK_LABELS={save:'Сохранить',cancel:'Отменить',saveTo:'Сохранить в'};
+const DISK_LETTERS={
+ ' ':[3,''],
+ 'в':[8,'M1 3.5V11H4.5C8 11 8 7.4 4.5 7.4H1M1 3.5H4.2C7.5 3.5 7.5 7.4 4.2 7.4'],
+ 'С':[9,'M8 2C6 -1 1 -.3 1 5.6S6 12.2 8 9.4'],
+ 'О':[10,'M5 .4C2 .4 1 2.7 1 5.7S2.1 11 5 11 9 8.7 9 5.7 7.9 .4 5 .4Z'],
+ 'о':[8,'M4 3.3C1.8 3.3 1 5.1 1 7.1S2 11 4 11 7 9.2 7 7.1 6.1 3.3 4 3.3Z'],
+ 'х':[8,'M1 3.5L7 11M7 3.5L1 11'],
+ 'р':[8,'M1.2 14.4V3.5M1.2 5.7C2 2.4 7 2.1 7 7.1S2 12.3 1.2 9'],
+ 'а':[8,'M6.8 3.6V11M6.8 5.5C5.4 2 1 2.8 1 7.2S5.1 12.3 6.8 9'],
+ 'н':[8,'M1.2 3.5V11M6.8 3.5V11M1.2 7.2H6.8'],
+ 'и':[8,'M1.2 3.5V11L6.8 3.5V11'],
+ 'т':[8,'M.8 3.5H7.2M4 3.5V11'],
+ 'ь':[8,'M1.3 3.5V11H4.4C8.2 11 8.2 6.7 4.4 6.7H1.3'],
+ 'м':[10,'M1 11V3.5L5 8.5 9 3.5V11'],
+ 'е':[8,'M1 7H7C7 3 4.5 2.5 2.7 4S.1 9.4 3 10.7C4.6 11.4 6 11.1 7 10']
+};
+const CANCEL_ANGLE=83;
+const SAVE_ARC='<svg class="ns-arc" viewBox="0 0 162 162" aria-hidden="true"><g data-action="save"></g><g data-action="saveTo" transform="rotate(90 81 81)"></g><g data-action="cancel" transform="rotate(-'+CANCEL_ANGLE+' 81 81)"></g></svg>';
+function drawDiskLabel(arc,radius){
+ if(arc.dataset.radius===String(radius))return;
+ arc.dataset.radius=radius;
+ for(const group of arc.children)drawWord(group,radius);
+}
+function drawWord(group,radius){
+ const letters=Array.from(DISK_LABELS[group.dataset.action],letter=>DISK_LETTERS[letter]);
+ const spacing=1.9;
+ let x=-(letters.reduce((sum,[width])=>sum+width+spacing,0)-spacing)/2;
+ group.innerHTML=letters.map(([width,path])=>{
+  const angle=(x+width/2)/radius;
+  const cx=81+radius*Math.sin(angle),cy=81-radius*Math.cos(angle);
+  x+=width+spacing;
+  return '<path d="'+path+'" transform="translate('+cx+' '+cy+') rotate('+angle*180/Math.PI+') translate('+(-width/2)+' -7)"/>';
+ }).join('');
+}
+function finishCheckin(visit,draft){
+ if(session!==visit)return;
+ diskChoice='save';
+ visit.id=C.uid();
+ if(JSON.stringify(visit.checkpoint)===JSON.stringify(draft.checkpoint)){
+  visit.dirty=false;
+ }else stashWheel();
+ updateNowSave();renderDay();
+}
 function updateNowSave(){
- const b=document.getElementById('nowSave');if(!b)return;
- const canSave=!!session&&session.dirty;b.disabled=busy||!session; b.dataset.dirty=canSave;document.body.classList.toggle('now-dirty',canSave); $('fab').setAttribute('aria-label',document.body.classList.contains('diary-open')?'Вызвать голосового помощника':'Отметить самочувствие голосом'); b.innerHTML=canSave?SAVE_ARC:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>';b.setAttribute('aria-label',canSave?(diaryReturn(session)?'Сохранить в журнал и вернуться в дневник':'Сохранить в журнал'):'Продиктовать заметку'); renderNote();
+ const b=$('nowSave');if(!b)return;
+ const canSave=!!session&&session.dirty;
+ const canChoose=canSave&&moodDiskActive();
+ if(!canChoose){diskChoice='save';b.resetRotation?.();}
+ const cancel=canChoose&&diskChoice==='cancel';
+ const fab=$('fab');
+ b.disabled=busy||!session;
+ if(b.dataset.dirty!==String(canSave)){
+  b.dataset.dirty=canSave;
+  b.innerHTML=canSave?SAVE_ARC:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg>';
+ }
+ document.body.classList.toggle('now-dirty',canSave);
+ document.body.classList.toggle('now-cancel',cancel);
+ const label=canChoose&&diskChoice==='saveTo'?'Сохранить в':cancel?'Отменить отметку':canSave?'Сохранить в журнал':'Продиктовать заметку';
+ fab.setAttribute('aria-label',canChoose?label:document.body.classList.contains('diary-open')?'Вызвать голосового помощника':'Отметить самочувствие голосом');
+ b.setAttribute('aria-label',label);
+ if(canChoose)b.setAttribute('aria-description','Смахни по диску или нажми клавишу со стрелкой, чтобы сменить действие');
+ else b.removeAttribute('aria-description');
+ renderNote();
+}
+async function activateDisk(){
+ if(busy)return;
+ if(moodDiskActive()&&session.dirty&&diskChoice==='cancel'){
+  const draft=session;
+  const ok=await transact(()=>{delete data().wheelDrafts?.[draft.date]?.[wheelDraftKey(draft)];});
+  if(ok&&session===draft){session.dirty=false;go('day');renderDay();}
+  return;
+ }
+ await submitNow();
 }
 async function submitNow(){
  if(busy||!session||session.readOnly)return;
@@ -190,29 +263,98 @@ async function submitNow(){
  if(session.travelling){await saveTravellingCheckin();return;}
  if(session.target){toNewRecord(session);await saveTravellingCheckin();return;}   // 57.6: «Сохранить» значения раздела не заменяет — только новая запись
  const original=session,draft=C.copy(session);let record;pendingWheel={session:original,value:JSON.stringify(draft.checkpoint)};
- const ok=await transact(()=>{record=C.saveSectionCheckin(DB,draft.date,draft.id,draft.checkpoint,DB.metrics,checkinSection());if(!record)throw Error('Сначала отметь самочувствие или тег');record.note=draft.checkpoint.note||'';delete data().wheelDrafts?.[draft.date]?.[CURRENT];});
+ const ok=await transact(()=>{record=C.saveSectionCheckin(DB,draft.date,draft.id,draft.checkpoint,DB.metrics,checkinSection());if(!record)throw Error('Сначала отметь самочувствие или тег');record.note=draft.checkpoint.note||'';const destination=diskChoice==='saveTo'&&DB.sections.find(x=>x.k===draft.destination);if(destination){record.sectionKey=destination.k;record.sectionTitle=destination.t}delete data().wheelDrafts?.[draft.date]?.[CURRENT];});
  pendingWheel=null;if(!ok){updateNowSave();return;}
- undoNow=draft;if(session===original&&JSON.stringify(session.checkpoint)===JSON.stringify(draft.checkpoint)){finishCheckin(original);toast('Запись сохранена в журнале',undoNowSave,'Вернуть',6000);}else if(session===original){stashWheel();updateNowSave();}
+ finishCheckin(original,draft);
 }
 async function saveTravellingCheckin(){
  if(busy||!session?.dirty||!guard(session.date))return;
  const original=session,draft=C.copy(session),definition=C.copy(checkinSection());pendingWheel={session:original,value:JSON.stringify(draft.checkpoint)};
  const ok=await transact(()=>{const record=C.saveSectionCheckin(DB,draft.date,draft.id,draft.checkpoint,[...Object.values(draft.defs||{}),...DB.metrics.filter(m=>!draft.defs?.[m.k])],definition);if(!record)throw Error('Сначала отметь шкалу, тег или заметку');record.sectionKey=draft.target||CURRENT;record.sectionTitle=definition.t;record.sourceSectionKey=draft.originKey;record.sourceSectionTitle=draft.originTitle;delete data().wheelDrafts?.[draft.date]?.care_travelling;});
- pendingWheel=null;if(!ok){updateNowSave();return;}if(session===original&&JSON.stringify(session.checkpoint)===JSON.stringify(draft.checkpoint)){finishCheckin(original);}else if(session===original){stashWheel();updateNowSave();}toastLong('Новая запись: '+definition.t+' · '+ruDate(draft.date));
+ pendingWheel=null;if(!ok){updateNowSave();return;}finishCheckin(original,draft);toastLong('Новая запись: '+definition.t+' · '+ruDate(draft.date));
 }
 
-async function undoNowSave(){
- if(busy||!undoNow||!guard(undoNow.date))return;
- const draft=C.copy(undoNow);
- const ok=await transact(()=>{const list=C.dayData(DB,draft.date).checkins;const i=list.findIndex(x=>x.id===draft.id);if(i>=0)list.splice(i,1);});
- if(!ok)return;
- undoNow=null;curDate=draft.date;
- session=draft;curSec=CURRENT;buildTracks();cur=Math.max(0,CURS.findIndex(m=>m.k===data().settings.activeScale));renderCpTags();$('cpName').textContent='Сейчас';paintCpMeal();go('ring');updateNowSave();
-}
 function initNowSave(){
- const b=document.createElement('button');b.id='nowSave';b.className='now-save';b.textContent='Сохранить';b.onclick=submitNow;document.body.append(b);
-}
+ const button=document.createElement('button');
+ button.id='nowSave';button.className='now-save';button.type='button';
+ button.onclick=activateDisk;document.body.append(button);
 
+ const active=()=>moodDiskActive()&&session.dirty&&!busy;
+ let position=0,gesture=null,wheelTimer;
+ function paint(value,dragging){
+  value=Math.max(-1,Math.min(1,value));
+  position=value;
+  button.classList.toggle('tracking',dragging);
+  const fab=$('fab');
+  fab.classList.toggle('tracking',dragging);
+  button.style.setProperty('--disk-angle',value*(value>0?CANCEL_ANGLE:90)+'deg');
+  fab.style.setProperty('--icon-angle',Math.max(0,value)*45+'deg');
+ }
+ function snap(step, destination){
+  clearTimeout(wheelTimer);gesture=null;
+  paint(step,false);
+  diskChoice=position>0?'cancel':position<0?'saveTo':'save';
+  if(active()){
+   if(diskChoice==='save')session.destination=CURRENT;
+   if(diskChoice==='saveTo')session.destination=destination||
+    DB.sections.find(s=>s.k===session.destination)?.k||
+    DB.sections.find(s=>s.k==='wake')?.k||DB.sections[0]?.k||CURRENT;
+  }
+  updateNowSave();
+ }
+ button.chooseDestination=key=>snap(key===CURRENT?0:-1,key);
+ function begin(){
+  clearTimeout(wheelTimer);
+  if(!gesture){
+   gesture={origin:position};
+  }
+ }
+ for(const control of [button,$('fab')]){
+  let start=null,skipClick=false;
+  control.addEventListener('pointerdown',e=>{
+   skipClick=false;
+   if(!active()||!e.isPrimary||e.button!==0)return;
+   begin();
+   start={x:e.clientX,y:e.clientY,id:e.pointerId,origin:position,axis:null};
+   control.setPointerCapture(e.pointerId);
+  });
+  control.addEventListener('pointermove',e=>{
+   if(start?.id!==e.pointerId||!active())return;
+   const dx=e.clientX-start.x,dy=e.clientY-start.y;
+   if(!start.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=4)start.axis=Math.abs(dx)>=Math.abs(dy)?'x':'y';
+   if(!start.axis)return;
+   skipClick=true;
+   const distance=start.axis==='x'?dx:dy;
+   paint(start.origin+distance/(button.offsetWidth*Math.PI/4),true);
+  });
+  function release(e){
+   if(start?.id!==e.pointerId)return;
+   const target=e.type==='pointercancel'?start.origin:position;
+   start=null;
+   snap(Math.round(target));
+  }
+  control.addEventListener('pointerup',release);
+  control.addEventListener('pointercancel',release);
+  control.addEventListener('click',e=>{
+   if(skipClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();}
+   skipClick=false;
+  },true);
+  control.addEventListener('wheel',e=>{
+   if(!active()||start)return;
+   e.preventDefault();begin();
+   const delta=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+   const pixels=delta*(e.deltaMode===1?16:e.deltaMode===2?button.offsetWidth:1);
+   paint(position+pixels/(button.offsetWidth*Math.PI/4),true);
+   wheelTimer=setTimeout(()=>snap(Math.round(position)),130);
+  },{passive:false});
+  control.addEventListener('keydown',e=>{
+   if(!active()||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
+   e.preventDefault();
+   if(!e.repeat){begin();snap(Math.round(position)+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1));}
+  });
+ }
+ button.resetRotation=()=>{clearTimeout(wheelTimer);gesture=null;paint(0,false);};
+}
 
 function wheelDraftKey(draft){return draft.travelling?'care_travelling':draft.target||CURRENT;}
 function stashWheel(){if(!session||session.readOnly||!session.dirty)return;if(pendingWheel?.session===session&&pendingWheel.value===JSON.stringify(session.checkpoint))return;const d=data();d.wheelDrafts=d.wheelDrafts||{};d.wheelDrafts[session.date]=d.wheelDrafts[session.date]||{};d.wheelDrafts[session.date][wheelDraftKey(session)]=C.copy(session);if(session.dirty)save();}
@@ -226,10 +368,91 @@ function cancelWheelSpeech(){if(recognition){const active=recognition;recognitio
 
 /* Кнопка-микрофон — в вырезе нижнего меню; есть что сохранить — круг «Сохранить» за меню, слово по дуге (аудит 20.11.2026, п. 25; круг — 24.11.2026).
    Под тегами — поле заметки. Раньше это делало колесо разделов. */
+function sectionWheelItems(){
+ const typical={wake:420,am:540,pm:780,dn:1140,eve:1320};
+ const items=DB.sections.map((s,i)=>{
+  const actual=secTime(session.date,s.k)?.t;
+  return {key:s.k,title:s.t,min:actual?hmMin(actual):typical[s.k]??(i+1)*1440/(DB.sections.length+1)};
+ });
+ items.push({key:CURRENT,title:'Сейчас',min:hmMin(session.checkpoint.time||nowHM())});
+ return items.sort((a,b)=>a.min-b.min);
+}
+function updateSectionWheel(dockTop,diameter){
+ let wheel=$('sectionWheel');
+ const visible=document.body.classList.contains('wheel-editing')&&(session.autosave||(session.dirty&&diskChoice!=='cancel'));
+ if(!visible){if(wheel)wheel.style.display='none';return}
+ if(!wheel){
+  wheel=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  wheel.id='sectionWheel';wheel.setAttribute('viewBox','0 0 240 120');
+  wheel.setAttribute('role','slider');wheel.setAttribute('tabindex','0');wheel.setAttribute('aria-label','Раздел для сохранения');
+  wheel.innerHTML='<defs><path id="sectionTitleArc" d="M 25 120 A 95 95 0 0 1 215 120"/></defs><circle cx="120" cy="120" r="109" fill="#69efd2" stroke="var(--happy-line)" stroke-width="1" vector-effect="non-scaling-stroke"/><g></g>';
+  document.body.append(wheel);
+  let drag=null;
+  function move(value,track){
+   const {items}=wheel,idx=Math.max(0,Math.min(items.length-1,value));
+   wheel.querySelector('g').style.transition=track?'none':'transform .2s ease-out';
+   wheel.querySelector('g').style.transform='rotate('+(-idx*62)+'deg)';
+   if(!track){
+    if(session.autosave&&items[idx].key!==session.target){
+     const key=items[idx].key;
+     if(!busy){commitSection(session);openMood(null,'day',key===CURRENT?null:key)}
+     return idx;
+    }
+    if(!session.autosave){
+     $('nowSave').chooseDestination(items[idx].key);
+     return idx;
+    }
+    session.destination=items[idx].key;
+    wheel.setAttribute('aria-valuenow',idx);wheel.setAttribute('aria-valuetext',items[idx].title);
+   }
+   return idx;
+  }
+  wheel.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;wheel.setPointerCapture(e.pointerId);drag={x:e.clientX,i:Number(wheel.getAttribute('aria-valuenow'))}};
+  wheel.onpointermove=e=>{if(drag)move(drag.i+(drag.x-e.clientX)/(wheel.clientWidth*.44),true)};
+  wheel.onpointerup=e=>{if(drag){move(Math.round(drag.i+(drag.x-e.clientX)/(wheel.clientWidth*.44)),false);drag=null}};
+  wheel.onpointercancel=()=>{if(drag)move(drag.i,false);drag=null};
+  wheel.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(Number(wheel.getAttribute('aria-valuenow'))+(e.key==='ArrowRight'?1:-1),false)}};
+  wheel.onwheel=e=>{e.preventDefault();if(performance.now()<(wheel.nextTurn||0))return;wheel.nextTurn=performance.now()+200;move(Number(wheel.getAttribute('aria-valuenow'))+Math.sign(e.deltaX||e.deltaY),false)};
+ }
+ // The bottom of this SVG is the common centre line of both disks.
+ wheel.style.display='block';
+ wheel.style.width=(240*diameter/162)+'px';
+ // Include half the 1px outline in the requested outer radius.
+ wheel.querySelector('circle').setAttribute('r',109+1.5*162/diameter);
+ wheel.style.bottom=(dockTop+2-diameter/4)+'px';
+ const items=sectionWheelItems(),idx=Math.max(0,items.findIndex(x=>x.key===(session.destination||session.target||CURRENT)));
+ wheel.items=items;
+ const g=wheel.querySelector('g');
+ g.innerHTML=items.map((x,i)=>'<text transform="rotate('+i*62+' 120 120)" dy="5" text-anchor="middle"><textPath href="#sectionTitleArc" startOffset="50%">'+h(x.title)+'</textPath></text>').join('');
+ g.style.transform='rotate('+(-idx*62)+'deg)';
+ wheel.setAttribute('aria-valuemin',0);wheel.setAttribute('aria-valuemax',items.length-1);wheel.setAttribute('aria-valuenow',idx);wheel.setAttribute('aria-valuetext',items[idx].title);
+}
+
 function renderNote(){
  if(!session||session.readOnly)return;
  const dock=document.querySelector('.dock'),fab=$('fab'),action=$('nowSave');
- if(dock&&fab&&action){const d=dock.getBoundingClientRect();const cy=parseFloat(fab.style.top)||18;if(action.dataset.dirty==='true')action.style.bottom=(innerHeight-(d.top+cy)-40)+'px';else action.style.bottom=(innerHeight-(d.top+cy)-30)+'px';}
+ if(dock&&fab&&action){
+  const dockHeight=dock.offsetHeight;
+  const dockBottom=parseFloat(getComputedStyle(dock).bottom);
+  const dockTop=dockBottom+dockHeight;
+  updateSectionWheel(dockTop,document.querySelector('#ringTrack .knob')?.offsetWidth||162);
+  if(action.dataset.dirty==='true'){
+   const knob=document.querySelector('#ringTrack .knob');
+   if(knob?.offsetWidth)action.style.setProperty('--save-diameter',knob.offsetWidth+'px');
+   action.style.setProperty('--dock-height',dockHeight+'px');
+   action.style.bottom='calc('+(dockTop+2)+'px - var(--save-diameter, var(--happy-size-scale-knob)) * 3 / 4)';
+   const arc=action.querySelector('.ns-arc');
+   if(arc.clientHeight){
+    // Над верхней линией футера видна четверть диска.
+    const gap=action.offsetHeight/4+fab.offsetTop-fab.offsetHeight/2;
+    const radius=81-(gap/2-action.clientTop)*162/arc.clientHeight;
+    drawDiskLabel(arc,Math.round(radius*100)/100);
+   }
+  }else{
+   const cy=parseFloat(fab.style.top)||18;
+   action.style.bottom=(dockTop-cy-30)+'px';
+  }
+ }
  let note=$('wheelNote');if(!note){note=document.createElement('textarea');note.id='wheelNote';note.placeholder='Заметка к этому разделу';note.setAttribute('aria-label','Заметка к выбранному разделу');$('cpTags').after(note);note.addEventListener('input',()=>{if(session&&!session.readOnly){session.checkpoint.note=note.value;saveCheckin();}});}if(document.activeElement!==note)note.value=session.checkpoint.note||'';
 }
 function dictateWheel(){
@@ -308,10 +531,11 @@ function renderNow(){
  $('nwRail').innerHTML=visible.map((k,i)=>'<div class="nwSl'+(k===data().settings.active?'':' side')+'" data-i="'+i+'" data-care-key="'+k+'"><div class="ringWrap nwR">'+arcs[k]+'<button class="knob care-knob" data-care-open="'+k+'" aria-label="'+h(titles[k])+'">'+(k==='mood'?'<strong class="care-name">Отметить<br>самочувствие</strong>':'<span class="care-symbol" aria-hidden="true">'+icons[k]+'</span>')+'</button></div><button class="care-ring-label" data-care-open="'+k+'">'+h(k==='mood'?'Сейчас':titles[k])+'</button></div>').join('');
  $('nwTags').innerHTML='';$('nwTags').hidden=true;requestAnimationFrame(()=>{center(false);requestAnimationFrame(()=>{railPainting=false;});});
 }
-function checkinText(x){
+function checkinDetails(x){
  const names={feeling:'Самочувствие',joy:'Радость',strain:'Напряжение'};
- return Object.entries(x.values||{}).map(([k,v])=>(names[k]||k)+': '+(v>0&&k==='feeling'?'+':'')+v).concat(Object.entries(x.metricValues||{}).map(([k,v])=>{const m=x.metricDefs?.[k]||DB.metrics.find(m=>m.k===k);return (m?.t||k)+': '+(m?valTxt(m,v):num(v));}),Object.keys(x.tags||{}).filter(k=>x.tags[k]),x.note?[x.note]:[]).join(' · ');
+ return Object.entries(x.values||{}).map(([k,v])=>(names[k]||k)+': '+(v>0&&k==='feeling'?'+':'')+v).concat(Object.entries(x.metricValues||{}).map(([k,v])=>{const m=x.metricDefs?.[k]||DB.metrics.find(m=>m.k===k);return (m?.t||k)+': '+(m?valTxt(m,v):num(v));}),Object.keys(x.tags||{}).filter(k=>x.tags[k]),x.note?[x.note]:[]);
 }
+function checkinText(x){return checkinDetails(x).join(' · ');}
 const diary = root.HappyDiary({data, block, header, guard, transact, h,
  selectedDate:()=>curDate, currentTime:()=>nowHM(), today:()=>todayISO(),
  persist:()=>save(), flush:()=>saveNow(), notify:message=>toast(message),
@@ -593,8 +817,22 @@ async function submit(ev){const f=ev.target;if(!f.id?.startsWith('care'))return;
  if(f.id==='careActivitySettingsForm'&&!(HF.parse(v.scale)>=100&&HF.parse(v.scale)<=20000)){toast('Масштаб кольца — от 100 до 20000 ккал');return;}
  if(f.id==='careActivitySettingsForm'&&await transact(()=>{data().activitySettings={start:['spent','eat','balance'].includes(v.start)?v.start:'balance',scale:HF.parse(v.scale)};delete data().energyView;})){guestEnergyView=null;toast('Настройки сохранены');}
 }
+async function deleteCheckins(records){
+ const grouped=new Map();
+ for(const [date,id] of records){
+  if(!grouped.has(date))grouped.set(date,new Set());
+  grouped.get(date).add(id);
+ }
+ if(!grouped.size||[...grouped.keys()].some(date=>!guard(date)))return false;
+ return transact(()=>{
+  for(const [date,ids] of grouped){
+   const day=C.dayData(DB,date);
+   day.checkins=day.checkins.filter(record=>!ids.has(record.id));
+  }
+ });
+}
 function journalEvents(date){const d=C.readDay(DB,date),entries=data().entries;
- return d.checkins.map(x=>({t:x.time,m:hmMin(x.time),dot:'#7CE3C9',title:x.sectionTitle||'Отметка дня',sub:(x.sourceSectionTitle?'Форма: '+x.sourceSectionTitle+' · ':'')+checkinText(x),careKind:'mood',careId:x.id,careDate:date})).concat(d.events.map(x=>({t:x.time,m:hmMin(x.time),dot:'#BC61FE',title:x.type==='diary-appended'?'Дополнен дневник':'Запись в дневнике',sub:entries.find(e=>e.id===x.entryId)?.title||x.title,careKind:'entry',careId:x.entryId,careDate:date,additionId:x.additionId})),d.practices.map(x=>({t:x.time,m:hmMin(x.time),dot:'#46FDFC',title:'Осознанность',sub:x.name+' · '+num(x.minutes)+' мин',careKind:'mind',careId:x.id,careDate:date})),C.activity(data(),date).workouts.map(w=>({t:w.start.slice(11,16),m:hmMin(w.start.slice(11,16)),dot:'#FFE19A',title:'Активность · Happy Sport',sub:w.title+' · '+num(w.duration/60)+' мин',careKind:activityPageEnabled()?'activity':null,careId:w.id,careDate:date})));
+ return d.checkins.map(x=>({t:x.time,m:hmMin(x.time),dot:'#7CE3C9',title:x.sectionTitle||'Отметка дня',sub:(x.sourceSectionTitle?'Форма: '+x.sourceSectionTitle+' · ':'')+checkinText(x),details:checkinDetails(x),careKind:'mood',careId:x.id,careDate:date})).concat(d.events.map(x=>({t:x.time,m:hmMin(x.time),dot:'#BC61FE',title:x.type==='diary-appended'?'Дополнен дневник':'Запись в дневнике',sub:entries.find(e=>e.id===x.entryId)?.title||x.title,careKind:'entry',careId:x.entryId,careDate:date,additionId:x.additionId})),d.practices.map(x=>({t:x.time,m:hmMin(x.time),dot:'#46FDFC',title:'Осознанность',sub:x.name+' · '+num(x.minutes)+' мин',careKind:'mind',careId:x.id,careDate:date})),C.activity(data(),date).workouts.map(w=>({t:w.start.slice(11,16),m:hmMin(w.start.slice(11,16)),dot:'#FFE19A',title:'Активность · Happy Sport',sub:w.title+' · '+num(w.duration/60)+' мин',careKind:activityPageEnabled()?'activity':null,careId:w.id,careDate:date})));
 }
 function journalOpen(kind,id,date,additionId){curDate=date;open(kind,id,'trends');if(additionId)$('addition-'+additionId)?.scrollIntoView({block:'center'});}
 /* 57.6: свернули приложение посреди правки раздела — записать сразу */
@@ -602,5 +840,5 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 addEventListener('pagehide',function(){if(session?.autosave)commitSection(session);});
 /* главная кнопка-микрофон (аудит 20.11.2026, п. 37): после open('mood') — сразу слушать заметку */
 function dictate(){if(session&&!session.readOnly)dictateWheel();}
-root.SelfCare={sportStart,sportChanged,sportDates(){return sportDays.slice();},mealChanged,openSection(k){init();if(DB.sections.some(s=>s.k===k))openMood(null,'day',k);},checkinDirty,restoreCheckinDirty,data,init,renderNow,renderSettings,renderCheckinSettings,open,center,journalEvents,journalOpen,onNavigate,closeCurrent,checkinSection,addCheckinTag,isCheckin,checkinReadOnly,checkinDay,checkinScales,checkinTime,saveCheckin,rememberScale,sessionTarget:()=>session?.target||null,flushSection:()=>session?.autosave?commitSection(session):true,dictate};
+root.SelfCare={sportStart,sportChanged,sportDates(){return sportDays.slice();},mealChanged,openSection(k){init();if(DB.sections.some(s=>s.k===k))openMood(null,'day',k);},checkinDirty,restoreCheckinDirty,data,init,renderNow,renderSettings,renderCheckinSettings,open,center,deleteCheckins,journalEvents,journalOpen,onNavigate,closeCurrent,moodDiskActive,activateDisk,checkinSection,addCheckinTag,isCheckin,checkinReadOnly,checkinDay,checkinScales,checkinTime,saveCheckin,rememberScale,sessionTarget:()=>session?.target||null,flushSection:()=>session?.autosave?commitSection(session):true,dictate};
 })(window);

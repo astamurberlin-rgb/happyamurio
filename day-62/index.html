@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Day">
-<title>Happy Day · Update 62.5</title>
+<title>Happy Day · Update 62.6</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-day-20261125-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-day-20261125-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-day-20261125-glass-152.png">
@@ -859,10 +859,10 @@ body.loading .app,body.loading .dock{opacity:0}
    Открыт экран, лист или карточка — в ней «×»: закрыть. */
 /* Вариант B, Астамур 21.11.2026: «Везде B, лучше один подход». Шар как у Sport из одного цвета:
    край — цвет, середина +25% белого, блик +50%; мягкая тень того же цвета, без свечения. */
-.fab,body.wheel-editing .now-save:not([data-dirty="true"]){background:radial-gradient(circle at 35% 25%,#ada8e8,#837cdd 43%,var(--fab) 76%);
+.fab,body.wheel-editing .now-save{background:radial-gradient(circle at 35% 25%,#ada8e8,#837cdd 43%,var(--fab) 76%);
   box-shadow:0 8px 20px rgba(90,80,209,.22)}
 @supports (color:color-mix(in srgb,red,blue)){
-  .fab,body.wheel-editing .now-save:not([data-dirty="true"]){background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--fab) 50%,#fff),color-mix(in srgb,var(--fab) 75%,#fff) 43%,var(--fab) 76%);
+  .fab,body.wheel-editing .now-save{background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--fab) 50%,#fff),color-mix(in srgb,var(--fab) 75%,#fff) 43%,var(--fab) 76%);
     box-shadow:0 8px 20px color-mix(in srgb,var(--fab) 22%,transparent)}}
 .fab svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .fab .fabX{display:none;stroke-width:2.6}
@@ -1231,6 +1231,19 @@ a.btn{display:inline-block;text-decoration:none}
 /* лист «Свой период» журнала (shared/happy-period.js, 21.11.2026) */
 .jr-per-sheet{max-height:calc(100% - 40px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain}
 #jrBody .eyebrow{margin:22px 2px 10px}
+.jrFeedHeader{display:flex;align-items:center;justify-content:space-between;margin:16px 2px 6px;color:var(--happy-muted);font-size:14px;font-weight:600}
+.jr-feed-action{font:inherit;color:inherit;border:1px solid var(--happy-line);background:rgba(255,255,255,.12);border-radius:20px;padding:6px 12px;min-height:36px;cursor:pointer}
+.jr-feed-action.jrFeedMore{font-size:20px;letter-spacing:2px;line-height:1;min-width:44px;color:var(--happy-ink);border:0;background:transparent}
+.jPickRow .jDot{box-sizing:border-box;background:var(--happy-accent-ink,#396598);width:20px;height:20px;margin-left:-4px;margin-right:-4px;display:grid;place-items:center;color:white;font-size:15px}
+.jPickRow[aria-pressed=false] .jDot{background:var(--happy-bg,#5baad3)}
+.jrFeedActions{display:flex;align-items:center;gap:4px}
+.jrFeedActions [data-jremove]{border:0;background:transparent;font-weight:600}
+.jrFeedActions [data-jremove]:disabled{opacity:.5}
+.jrFeedMenu{position:relative}
+.jrFeedMenu summary{display:grid;place-items:center;box-sizing:border-box;list-style:none}
+.jrFeedMenu summary::-webkit-details-marker{display:none}
+.jrFeedPopup{position:absolute;top:100%;right:0;z-index:5;min-width:8rem;background:var(--happy-dock-bg);color:var(--happy-dock-ink);border:1px solid var(--happy-line);border-radius:14px;box-shadow:0 4px 14px #0002}
+.jrFeedPopup button{width:100%;min-height:44px;padding:8px 16px;text-align:left;color:inherit;font:inherit;background:transparent;border:none;cursor:pointer}
 #jrBody .eyebrow small{font-size:12px;font-weight:600}
 .jCard{display:block;padding:15px 16px;border-radius:22px;background:var(--happy-glass);border:1px solid var(--happy-line);
   box-shadow:0 2px 3px rgba(4,40,80,.10),0 14px 30px rgba(4,40,80,.14)}
@@ -1263,6 +1276,7 @@ a.btn{display:inline-block;text-decoration:none}
 .jPill{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.2);font-size:12px;font-weight:600}
 /* v46: запись раздела раскрыта — шапка своей кнопкой, у отметок шкал крестик (поле нажатия 32 — в пилюле 26 высоты) */
 .jEvX{cursor:default}
+button.jRecordAction{align-self:flex-start;margin-top:8px;min-height:32px;cursor:pointer;font-family:inherit;color:inherit;border:1px solid var(--happy-line);background:var(--happy-glass)}
 .jEvH{display:block;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .jPillX{padding-right:2px}
 .jDel{display:grid;place-items:center;width:32px;height:32px;margin:-8px -4px -8px 0;padding:0;border:0;background:none;color:var(--happy-ink,#fff);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1359,7 +1373,7 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 </style>
 <link rel="stylesheet" href="./shared/food-counters.css?v=2">
 <link rel="stylesheet" href="./energy-widget.css?v=50.14">
-<link rel="stylesheet" href="./selfcare.css?v=62">
+<link rel="stylesheet" href="./selfcare.css?v=62.6">
 <link rel="stylesheet" href="./arc-motion.css?v=61">
 <script defer src="./arc-motion.js?v=61.6"></script>
 <script defer src="./arc-home.js?v=61"></script>
@@ -1468,7 +1482,7 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 
   <!-- ЧЕКПОИНТ -->
   <div class="screen" data-screen="ring">
-    <div class="grip" id="cpGrip" role="button" tabindex="0" aria-label="Закрыть"><i></i></div>
+    <div class="grip" id="cpGrip" role="button" tabindex="0" aria-label="Свернуть"><i></i></div>
     <div class="top">
       <h1 id="cpName">Утро</h1>
       <span class="datePill cpTimeP" id="cpRow">
@@ -1651,7 +1665,7 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
     </section>
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="update-history-link" data-care-open="updates"><span>История обновлений</span><small>Что нового в Happy Day · версии и изменения</small></button></div>
-    <footer class="app-version happy-version" data-app-version="62.5" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.5</div><small>Обновлено 28.11.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="62.6" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.6</div><small>Обновлено 28.11.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -1811,12 +1825,12 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 <script src="./shared/happy-energy-ring.js?v=61.6"></script>
 <script src="./energy-widget.js?v=61.6"></script>
 <script src="./shared/release-notes.js?v=61"></script>
-<script src="./release-notes.js?v=62.5"></script>
+<script src="./release-notes.js?v=62.6"></script>
 <script src="./shared/happy-links.js?v=61"></script>
 <script src="./shared/happy-settings-developer.js?v=61"></script>
 <script src="./shared/happy-sample.js?v=62"></script>
 <script src="./day-sample.js?v=62"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.5')}catch(e){}</script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.6')}catch(e){}</script>
 <link rel="stylesheet" href="./diary.css?v=62.2">
 <link rel="stylesheet" href="./diary-navigation.css?v=1">
 <link rel="stylesheet" href="./diary-composer.css?v=62.2">
@@ -1827,7 +1841,7 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 <script src="./diary-vendor/pdf-lib.min.js"></script>
 <script src="./diary-pdf.js?v=3"></script>
 <script src="./diary.js?v=62.4"></script>
-<script src="./selfcare-ui.js?v=62"></script>
+<script src="./selfcare-ui.js?v=62.6"></script>
 <script>
 /* ═══════════ ХРАНИЛИЩЕ ═══════════
    Day 59: дневник хранится и обменивается только через общий модуль (shared/happy-store.js; запуск и запись —
@@ -3936,6 +3950,18 @@ function feedHTML(d,ev){
     var tm='<span class="jTm">'+(o.t||'—')+'</span><span class="jDot" style="background:'+o.dot+'"></span>';
     /* v46 (Астамур 24.11.2026, 01:29, «2А»): у раскрытой записи раздела отметки шкал — с крестиком, как теги периода.
        Кнопки в кнопке быть не может: шапка записи — своя кнопка, отметки — под ней в той же карточке */
+    if(jrPicking){
+      if(o.careKind!=='mood'||!o.careId||DB.days[d]?.locked)return '<li><div class="jEv" style="opacity:.55">'+tm+'<span class="jT">'+inner+'</span></div></li>';
+      var pickKey=JSON.stringify([d,o.careId]),marked=jrPicked.has(pickKey);
+      return '<li><button type="button" class="jEv jPickRow" data-jpick="'+escH(pickKey)+'" aria-pressed="'+marked+'"><span class="jTm">'+escH(o.t||'—')+'</span><span class="jDot" aria-hidden="true">'+(marked?'✓':'')+'</span><span class="jT">'+inner+'</span></button></li>';
+    }
+    if(o.careKind==='mood'&&o.careId){
+      var key=escH(d+'|mood|'+o.careId),expanded=!!JR_OPEN[d+'|mood|'+o.careId];
+      if(!expanded)return '<li><button type="button" class="jEv" data-ev="'+key+'" aria-expanded="false">'+tm+'<span class="jT">'+inner+'</span></button></li>';
+      var details='<span class="jPills">'+(o.details||[]).map(value=>'<span class="jPill">'+escH(value)+'</span>').join('')+'</span>';
+      var remove=DB.days[d]?.locked?'':'<button type="button" class="jPill jRecordAction" data-jremove-day="'+escH(d)+'" data-jremove-one="'+escH(o.careId)+'">Удалить запись</button>';
+      return '<li><div class="jEv jEvX">'+tm+'<span class="jT open"><button type="button" class="jEvH" data-ev="'+key+'" aria-expanded="true"><span class="jTh"><b>'+escH(o.title)+'</b></span>'+details+'</button>'+remove+'</span></div></li>';
+    }
     if(on&&!o.careKind&&(o.dels||[]).some(Boolean)){
       var head='<span class="jTh"><b>'+escH(o.title)+'</b>'+(o.src?'<span class="jSrc '+o.src[1]+'">'+o.src[0]+'</span>':'')+'</span>'+(o.sub?'<span class="jSub">'+escH(o.sub)+'</span>':'');
       return '<li><div class="jEv jEvX">'+tm+'<span class="jT open"><button type="button" class="jEvH" data-ev="'+id+'" aria-expanded="true">'+head+'</button>'+
@@ -3975,15 +4001,18 @@ function daysHTML(r){
   var ds=jrDates(r).reverse(), rows=[];
   ds.forEach(function(d){
     var ev=jEvents(d); if(!ev.length) return;
+    if(jrPicking){rows.push('<li class="jD open"><div class="jDrow">'+escH(ruDate(d))+'</div>'+feedHTML(d,ev)+'</li>');return}
     var ln=dayLine(d), on=!!JR_DOPEN[d], dt=new Date(d+'T00:00:00');
     if(!ln.l1&&!ln.l2) ln.l1=ev.length+' '+ruPlural(ev.length,['запись','записи','записей']);
     rows.push('<li class="jD'+(on?' open':'')+'"><button class="jDrow" data-dd="'+d+'" aria-expanded="'+on+'"><span class="jDn"><small>'+WD_S[dt.getDay()]+'</small><b>'+dt.getDate()+'</b></span>'+
       '<span class="jDl"><b>'+escH(ln.l1||ln.l2)+'</b>'+(ln.l1&&ln.l2?'<span>'+escH(ln.l2)+'</span>':'')+'</span></button>'+
       (on?'<ul class="jDev">'+ev.map(function(o){ return '<li><i style="background:'+o.dot+'"></i><b>'+(o.t?o.t.split('\n')[0]:'—')+'</b>'+(o.careKind?'<button class="care-period-link" data-care-event="'+escH(JSON.stringify({kind:o.careKind,id:o.careId||'',date:d,additionId:o.additionId||''}))+'">':'<span>')+escH(o.title+(o.sub?' · '+o.sub:'')+(o.src?' · '+o.src[0]:''))+(o.careKind?'</button>':'</span>')+'</li>' }).join('')+'</ul>':'')+'</li>');
   });
-  return {cnt:rows.length?jrRangeTxt(r):'',h:rows.length?'<ol class="jDays">'+rows.join('')+'</ol>':jEmpty('За этот период записей нет.')};
+  return {cnt:'',h:rows.length?'<ol class="jDays">'+rows.join('')+'</ol>':jEmpty('За этот период записей нет.')};
 }
 function jrSec(title,right,body){ if(!body) return ''; return '<div class="eyebrow"><span>'+title+'</span><small>'+escH(right||'')+'</small></div>'+body }
+var jrPicking=false,jrPicked=new Set();
+function jrStopPicking(){jrPicking=false;jrPicked.clear()}
 function renderTrends(){
   var r=jrRange(), t=todayISO(), one=JR_PER==='today', sl, wo, mi;
   if(MIND.on) mindTick();
@@ -3992,7 +4021,10 @@ function renderTrends(){
   else { sl=sleepPerHTML(r); wo=woPerHTML(r); mi=mindPerHTML(r) }
   var feed=one?{cnt:'',h:feedHTML(r.a,jEvents(r.a))}:daysHTML(r);
   document.getElementById('jrBody').innerHTML=jrSec('Сон',sl.cnt,sl.h)+jrSec('Тренировки',wo.cnt,wo.h)+jrSec('Осознанность',mi.cnt,mi.h)+
-    jrSec(one?'Лента дня':'Дни',feed.cnt,feed.h);
+    '<div class="jrFeedHeader"><span>'+(one?'Лента дня':'Дни')+'</span><div class="jrFeedActions">'+
+    (jrPicking?'<button type="button" class="jr-feed-action" data-jremove '+(jrPicked.size?'':'disabled')+'>Удалить'+(jrPicked.size?' ('+jrPicked.size+')':'')+'</button>':'')+
+    '<details class="jrFeedMenu"><summary class="jr-feed-action jrFeedMore" aria-label="Действия с записями">•••</summary>'+
+    '<div class="jrFeedPopup"><button type="button" data-jstart>'+ (jrPicking?'Отменить выбор':'Выбрать')+'</button></div></details></div></div>'+feed.h;
 }
 /* 21.11.2026: выбор периода — общий shared/happy-period.js (как в Meal). Один день из календаря — как день
    из списка «Дни»: «День» на месте «Сегодня»; «Сегодня» всегда возвращает сегодняшний день. */
@@ -4002,6 +4034,7 @@ function jrSt(){
   return {per:JR_PER};
 }
 function jrSet(st){
+  jrStopPicking();
   JR_RNG_OPEN=false;
   if(st.per==='custom'&&st.a===st.b){ JR_DAY=st.a; JR_PER='today' }
   else if(st.per==='custom'){ JR_RNG={a:st.a,b:st.b}; JR_PER='custom' }
@@ -4027,7 +4060,34 @@ function jrSheetClose(){
 }
 HappyPeriod.bind(document.getElementById('jrPer'),{get:jrSt,set:jrSet,today:todayISO,sheet:jrSheet,close:jrSheetClose,
   share:function(){ jrDlgOpen('print') }});   // «Поделиться» — картинка журнала за период, как «Распечатать»
+document.addEventListener('click',ev=>{
+ const menu=document.querySelector('.jrFeedMenu[open]');
+ if(menu&&!menu.contains(ev.target))menu.open=false;
+});
+document.addEventListener('keydown',ev=>{
+ const menu=document.querySelector('.jrFeedMenu[open]');
+ if(menu&&ev.key==='Escape'){menu.open=false;menu.querySelector('summary').focus();ev.preventDefault()}
+});
 document.getElementById('jrBody').addEventListener('click',function(ev){
+  if(ev.target.closest('[data-jstart]')){
+    if(jrPicking)jrStopPicking();else jrPicking=true;
+    renderTrends();document.querySelector('.jrFeedMenu summary')?.focus({preventScroll:true});return;
+  }
+  var pick=ev.target.closest('[data-jpick]');
+  if(pick){var key=pick.dataset.jpick;if(jrPicked.has(key))jrPicked.delete(key);else jrPicked.add(key);renderTrends();return}
+  var single=ev.target.closest('[data-jremove-one]');
+  if(single||(ev.target.closest('[data-jremove]')&&jrPicked.size)){
+    var ids=single?[[single.dataset.jremoveDay,single.dataset.jremoveOne]]:Array.from(jrPicked,key=>JSON.parse(key));
+    var sh=jrSheet('Удалить '+ids.length+' '+ruPlural(ids.length,['запись','записи','записей'])+'?',
+      '<button class="btn" data-jback>Отмена</button> <button class="btn solid" data-jconfirm>Удалить</button>');
+    sh.querySelector('[data-jback]').onclick=jrSheetClose;
+    sh.querySelector('[data-jconfirm]').onclick=async function(){
+      this.disabled=true;
+      if(await SelfCare.deleteCheckins(ids)){jrStopPicking();jrSheetClose();renderTrends();renderDay()}
+      else this.disabled=false;
+    };
+    return;
+  }
   var jd=ev.target.closest('[data-jdel]');   // v46: удалить отметку шкалы из журнала (с «Вернуть»)
   if(jd){ var q; try{ q=JSON.parse(jd.dataset.jdel) }catch(_){ q=null } if(q) delMark(q); return }
   var x=ev.target.closest('[data-ev]');
@@ -5717,7 +5777,7 @@ document.getElementById('saveKey').addEventListener('click',function(){
   if(!scr||!grip) return;
   function closeSheet(){
     scr.style.transition=''; scr.style.transform='';
-    SelfCare.closeCurrent();renderDay();renderLinks();
+    SelfCare.closeCurrent(true);renderDay();renderLinks();
   }
   /* Day 60.4: жест за черточку ведёт selfcare-ui.js (pointer) — кольцо с кнопкой при этом стоит на месте; здесь только клавиатура */
   grip.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();closeSheet()}});
@@ -5988,6 +6048,7 @@ document.getElementById('scEd').addEventListener('click',function(ev){
 /* ═══════════ НАВИГАЦИЯ ═══════════ */
 if(globalThis.SheetFold) SheetFold.prepareHome=function(){ renderNow(); nwSide() };
 function go(name){
+  if(name!=='trends'&&jrPicking)jrStopPicking();
   if(globalThis.DayMeasurements)DayMeasurements.navigate(name);
   document.body.classList.toggle('diary-open',name==='care-diary'||name==='care-entry');
   SelfCare.onNavigate(name);
@@ -6013,7 +6074,7 @@ function go(name){
   if(name==='mark-period') DayPeriods.period();
 }
 document.querySelectorAll('.tab').forEach(function(t){
-  t.addEventListener('click',function(){ go(t.dataset.go) });
+  t.addEventListener('click',function(){ if(!SelfCare.moodDiskActive())go(t.dataset.go) });
 });
 document.getElementById('dayList').addEventListener('click',function(e){
   var b=e.target.closest('[data-open]'); if(!b) return;
@@ -6025,6 +6086,7 @@ document.getElementById('fab').addEventListener('click',function(){
   if(document.getElementById('impWrap').classList.contains('on')){ closeImport(); return }
   if(jrSheetClose())return;
   if(closeCard())return;
+  if(SelfCare.moodDiskActive()){ SelfCare.activateDisk(); return }
   var diaryScreen=document.body.classList.contains('diary-open')?document.querySelector('.care-screen.on').dataset.screen:null;
   if(!diaryScreen){
     if(SelfCare.closeCurrent())return;

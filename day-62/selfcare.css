@@ -209,16 +209,25 @@ body.fold-on [data-screen="day"] .nwSl:not(.side) .care-name{opacity:var(--fold-
 .care-sheet-form [hidden]{display:none!important}
 .care-danger{display:flex;width:100%;margin-top:12px;background:var(--happy-danger)!important;border-color:#ff6b78!important;color:var(--happy-ink)!important}
 
-/* Аудит Day 20.11.2026, п. 25: «Save» → «Сохранить». Пока есть что сохранить, в вырезе меню снова «×» (закрыть; несохранённое ждёт,
-   как и при жесте вниз), а «Сохранить» — отдельная кнопка (до 24.11.2026 пилюля 48 над меню). Без изменений — в вырезе микрофон. */
-/* 24.11.2026 (Астамур): «Сохранить» — целый круг 132 за меню и кнопкой с микрофоном (z-index ниже меню), центр — в центре кнопки.
-   Слово идёт по дуге посередине: от букв до края круга и от букв до кнопки — по 12. Низ круга спрятан за меню:
-   видна верхняя дуга и кольцо в вырезе меню. Положение по высоте ставит renderNote (selfcare-ui.js). */
-body.wheel-editing .now-save[data-dirty="true"]{z-index:9;width:132px;height:106px;min-width:0;padding:0;margin-left:-66px;
-  transform:none;border:0;border-radius:66px 66px 0 0;box-shadow:inset 0 1px rgba(255,255,255,.35)}
-body.wheel-editing .now-save svg.ns-arc{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#nowSave svg.ns-arc text{fill:currentColor;stroke:none!important;font:600 16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-body.wheel-editing.now-dirty #fab{visibility:visible}
+/* Диск действий за футером. Над линией меню видна четверть диаметра. */
+body.wheel-editing .now-save[data-dirty="true"]{
+  --disk:var(--save-diameter,var(--happy-size-scale-knob));
+  z-index:9;width:var(--disk);height:var(--disk);min-width:0;padding:0;margin-left:0;
+  transform:translateX(-50%);border:thin solid var(--happy-line);border-radius:50%;box-sizing:border-box;
+  clip-path:inset(-100% -100% max(0px,calc(var(--disk) * 3 / 4 - var(--dock-height))) -100%);
+  touch-action:none;
+}
+body.wheel-editing .now-save svg.ns-arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#nowSave svg.ns-arc g{fill:none;stroke:currentColor;stroke-width:1.95;stroke-linecap:round;stroke-linejoin:round}
+body.wheel-editing.now-dirty #fab{visibility:visible;touch-action:none}
+body.wheel-editing.now-dirty:not(.card-open) #fab{transform:translate(-50%,-50%)!important}
+body.wheel-editing .now-save svg.ns-arc{transform:rotate(var(--disk-angle,0deg));transition:transform .22s ease-out}
+body.wheel-editing.now-dirty:not(.card-open) #fab .fabX{transform:rotate(var(--icon-angle,0deg));transition:transform .22s ease-out}
+body.wheel-editing .now-save.tracking svg.ns-arc,
+body.wheel-editing.now-dirty:not(.card-open) #fab.tracking .fabX{transition:none}
+@media(prefers-reduced-motion:reduce){
+ body.wheel-editing .now-save svg.ns-arc,body.wheel-editing.now-dirty:not(.card-open) #fab .fabX{transition:none}
+}
 
 /* аудит 20.11.2026, п. 5: колесо выбора дневника (общее HappyScreens.wheel) в форме записи — подпись как у полей */
 .care-form .hs-wheel-wrap{margin:14px 0 2px}
@@ -243,3 +252,19 @@ body.wheel-editing.now-dirty #fab{visibility:visible}
 a.btn.care-external{display:inline-flex;align-items:center;justify-content:center}
 /* дата раздела — пилюля справа в шапке, как на главной */
 .care-screen .top .care-datePill{flex:none}
+
+#sectionWheel{position:fixed;left:50%;transform:translateX(-50%);z-index:8;touch-action:none;user-select:none;overflow:hidden;pointer-events:none;cursor:grab}
+#sectionWheel circle,#sectionWheel text{pointer-events:visiblePainted}
+#sectionWheel g{transform-origin:120px 120px}
+#sectionWheel text{font:700 15px ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;fill:#6250bf;stroke:#6250bf;stroke-width:.55;stroke-linejoin:round;paint-order:stroke}
+body:not(.wheel-editing) #sectionWheel{display:none!important}
+
+@media (prefers-reduced-motion:no-preference){
+ body.wheel-editing .now-save[data-dirty="true"]{animation:saveDiskRise .68s cubic-bezier(.22,.7,.28,1) both}
+ #sectionWheel{animation:sectionBandRise .68s cubic-bezier(.22,.7,.28,1) .12s both}
+ @keyframes saveDiskRise{
+  from{translate:0 calc(var(--disk) * .29);clip-path:inset(-100% -100% max(0px,calc(var(--disk) * 1.04 - var(--dock-height))) -100%)}
+  to{translate:0 0}
+ }
+ @keyframes sectionBandRise{from{translate:0 100%;opacity:0}to{translate:0 0;opacity:1}}
+}
