@@ -165,6 +165,11 @@ with sync_playwright() as engine:
     assert moments(today) == before_moments
 
     clear_chat()
+    send("После обеда нет сил, а после ужина бодро")
+    assert section(today,"pm")["energy"] == 1 and section(today,"dn")["energy"] == 5.5
+    undo.last.click()
+    undo.first.click()
+    assert checkpoint() == original
     for phrase in REFUSALS:
         send(phrase)
         assert checkpoint() == original, (original, checkpoint(), page.locator(".dc-thread").inner_text())
