@@ -236,9 +236,8 @@ function setRestNumber(sets,i){return (sets||[]).slice(0,i+1).filter((s,j)=>setR
    стёр время — перерыва нет. */
 function setPlanDivider(){return '<div class="wf-rest-line wf-rest-plain wf-rest-none" aria-hidden="true"></div>';}
 function setRestRowLine(s,i,metrics,cols,done,check,sets){
- const locked=s.done&&s.restDone,n=sets?setRestNumber(sets,i)+' ':'';
- const field=sportMetricInput(`type="text" inputmode="text" data-plan-rest="${i}" value="${sportDurationValue(s.restSeconds)}" aria-label="Перерыв после строки ${i+1}" placeholder="0:00" ${locked?'readonly':''}`,'');
- return `<div class="wf-rest-row plan-rest-line"><div class="wf-rest-line"><span>${n}перерыв ${field}</span></div></div>`;
+ const locked=s.done&&s.restDone,n=sets?setRestNumber(sets,i)+' ':'',up=!!s.restUp,t=sportDurationValue(s.restSeconds);
+ return `<div class="wf-rest-row plan-rest-line"><button type="button" class="wf-rest-line" data-rest-drum="plan,${i}" aria-expanded="false" ${locked?'disabled':''} aria-label="Перерыв после строки ${i+1}: ${up?'от 0':t}"><span>${n}перерыв <b class="wf-rest-time">${up?'от 0':t}</b></span></button><input type="hidden" data-plan-rest="${i}" value="${t}"><input type="hidden" data-plan-rest-up="${i}" value="${up?'1':''}"></div>`;
 }
 setPlanRows=function(draft){
  const metrics=setLineMetrics(draft.metrics),done=draft.sets.some(s=>s.done),cols=setLineColumns(metrics,draft.sets,done?'34px':'',draft.id);

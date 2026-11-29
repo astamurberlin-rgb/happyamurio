@@ -115,8 +115,10 @@ function workoutFlowNoteCols(e,metrics){
 }
 // Перерыв в тренировке — линия «перерыв 1:00» и справа кружок, как у подхода: нажал — перерыв отмечен (Астамур 28.11.2026).
 function wfRestRow(e,ei,si,rest){
- // Без кружка (Астамур 29.11.2026): перерыв — линия с подписью между подходами, высота как у простой линии.
- return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв ${sportDurationValue(rest)}</span></button></div>`;
+ // Без кружка (Астамур 29.11.2026): перерыв — маленькая кнопка на линии между подходами. Нажал — под ней барабан
+ // длительности и переключатель «Обратный отсчёт» (выключен — перерыв идёт от 0).
+ const s=e.sets[si],up=!!s?.restUp;
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-rest-drum="${ei},${si}" aria-expanded="false" aria-label="Перерыв после подхода ${si+1}: ${up?'от 0':sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв <b class="wf-rest-time">${up?'от 0':sportDurationValue(rest)}</b></span></button></div>`;
 }
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
@@ -350,3 +352,33 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="
   root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,last));});if(typeof setValuesLook==='function')setValuesLook(root,draft.sets);
   return root.innerHTML;
  };}
+
+/* Барабан перерыва (Астамур 29.11.2026, «как в настройках календаря Apple»): нажал маленькую кнопку перерыва — под линией
+   раскрывается барабан минуты:секунды и переключатель «Обратный отсчёт». Выключил — перерыв идёт от 0 (секундомером),
+   барабан прячется. Нажал кнопку ещё раз — свернулся. Открыт один барабан за раз. Одинаково в тренировке, таймере и
+   «Настроить»; в «Настроить» значение попадает в форму и сохраняется кнопкой «Сохранить». */
+const REST_DRUM_MIN=Array.from({length:61},(_,v)=>({v,t:String(v)}));
+const REST_DRUM_SEC=Array.from({length:12},(_,k)=>({v:k*5,t:String(k*5).padStart(2,'0')}));
+function restDrumClose(){document.querySelectorAll('.wf-rest-drum').forEach(p=>p.remove());document.querySelectorAll('[data-rest-drum][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));}
+function restDrumToggle(btn){
+ const row=btn.closest('.wf-rest-row');if(!row)return;
+ const was=btn.getAttribute('aria-expanded')==='true';restDrumClose();if(was)return;
+ const [a,b]=btn.dataset.restDrum.split(','),plan=a==='plan',si=Number(b),ei=Number(a);
+ const s=plan?null:state.active?.exercises[ei]?.sets[si];if(!plan&&!s)return;
+ const restInput=plan?row.querySelector('[data-plan-rest]'):null,upInput=plan?row.querySelector('[data-plan-rest-up]'):null;
+ let secs=plan?parseSetTime(restInput.value):setRestSeconds(s)??60,up=plan?upInput.value==='1':!!s.restUp;
+ secs=Math.max(5,Math.min(3600,Math.round((Number(secs)||60)/5)*5));
+ const panel=document.createElement('div');panel.className='wf-rest-drum';
+ panel.innerHTML=`<label class="wf-rest-mode"><span>Обратный отсчёт</span><input type="checkbox" role="switch" ${up?'':'checked'}><i aria-hidden="true"></i></label><div class="wf-rest-drum-box" ${up?'hidden':''}></div>`;
+ row.after(panel);btn.setAttribute('aria-expanded','true');
+ const label=()=>{const t=btn.querySelector('.wf-rest-time');if(t)t.textContent=up?'от 0':sportDurationValue(secs);};
+ const apply=()=>{label();
+  if(plan){restInput.value=sportDurationValue(secs);upInput.value=up?'1':'';return;}
+  if(up)s.restUp=true;else delete s.restUp;
+  if(setRestSeconds(s)!==secs&&typeof editSetRest==='function')editSetRest(ei,si,sportDurationValue(secs));else persist();
+ };
+ const HF=globalThis.HappyFields,box=panel.querySelector('.wf-rest-drum-box');
+ if(HF?.drum)HF.drum(box,{groups:[{label:'',cols:[{name:'m',label:'Минуты перерыва',options:REST_DRUM_MIN,value:Math.floor(secs/60)},{sep:':'},{name:'s',label:'Секунды перерыва',options:REST_DRUM_SEC,value:secs%60}]}],onChange:v=>{secs=Math.max(5,Number(v.m)*60+Number(v.s));apply();}});
+ panel.querySelector('input[type=checkbox]').addEventListener('change',ev=>{up=!ev.target.checked;box.hidden=up;apply();});
+}
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-rest-drum]');if(!b||b.disabled)return;ev.preventDefault();ev.stopImmediatePropagation();restDrumToggle(b);},true);

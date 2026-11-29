@@ -100,7 +100,7 @@ function tdialBody(ei){
 </div>`;
 }
 // Подпись состояния: меняется — вид перерисовывается целиком.
-function tdialSign(e,p){return [p.mode,p.running&&!workoutIsPaused(state.active),p.finished,p.laps?.length||0,(e.sets||[]).map(s=>(s.done?1:0)+':'+(setRestSeconds(s)??'')+(s.restAfter?'a':'')).join(','),e.sets.length].join('|');}
+function tdialSign(e,p){return [p.mode,p.running&&!workoutIsPaused(state.active),p.finished,p.laps?.length||0,(e.sets||[]).map(s=>(s.done?1:0)+':'+(setRestSeconds(s)!=null?'r':'')+(s.restUp?'u':'')+(s.restAfter?'a':'')).join(','),e.sets.length].join('|');}
 
 const exercisePlayerBodyBeforeDial=exercisePlayerBody;
 exercisePlayerBody=function(ei){const e=state.active?.exercises[ei];return tdialOn(e)?tdialBody(ei):exercisePlayerBodyBeforeDial(ei);};

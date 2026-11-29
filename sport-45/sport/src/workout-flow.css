@@ -211,3 +211,17 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .td-add-row .set-add{flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:var(--happy-size-pill);padding:0 var(--happy-space-8);border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;cursor:pointer}
 .td-add-row .wf-add-sep{flex:none;width:1px;margin:var(--happy-space-10) 0;background:var(--happy-row-divider)}
 .td-add-row .wf-add-sep+.set-add{padding-left:var(--happy-space-15)}
+/* Перерыв — маленькая кнопка на линии (Астамур 29.11.2026), под ней раскрывается барабан. */
+.wf-rest-line>span{height:18px!important;padding:0 var(--happy-space-8)!important;font-size:12px!important;line-height:18px}
+.wf-rest-line>span{gap:var(--happy-space-3)}
+.wf-rest-line>span b{font-weight:600;font-variant-numeric:tabular-nums}
+.wf-rest-line[aria-expanded="true"]>span{background:var(--happy-ink);color:var(--happy-accent-ink)}
+.wf-rest-drum{display:grid;gap:var(--happy-space-8);padding:var(--happy-space-12) 0 var(--happy-space-8)}
+.wf-rest-mode{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;color:var(--happy-ink);cursor:pointer}
+.wf-rest-mode input{position:absolute;opacity:0;pointer-events:none}
+.wf-rest-mode i{position:relative;flex:none;width:42px;height:25px;border-radius:999px;background:var(--happy-glass);border:1px solid var(--happy-line);box-sizing:border-box}
+.wf-rest-mode i::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
+.wf-rest-mode input:checked+i{background:var(--happy-success);border-color:var(--happy-success)}
+.wf-rest-mode input:checked+i::after{left:19px}
+.wf-rest-mode input:focus-visible+i{outline:2px solid var(--happy-ink);outline-offset:2px}
+.wf-rest-drum-box[hidden]{display:none!important}

@@ -1,7 +1,7 @@
 /* Rest stays visible throughout the app; it belongs to the active workout. */
 function engineRestContext(at=(typeof playerNow==='function'?playerNow():localNow())){
   const w=state.active;if(!w)return null;const t=w.countdown;
-  if(t?.kind==='rest'&&!t.dismissed){const s=w.exercises[t.ei]?.sets[t.si];if(s&&setRestSeconds(s)!=null)return {kind:'countdown',ei:t.ei,si:t.si,t,remaining:countdownRemaining(t,at),progress:countdownProgress(t),running:t.running&&!workoutIsPaused(w),finished:!!t.finished};}
+  if(t?.kind==='rest'&&!t.dismissed){const s=w.exercises[t.ei]?.sets[t.si];if(s&&setRestSeconds(s)!=null)return {kind:'countdown',ei:t.ei,si:t.si,t,remaining:t.stopwatch?countdownElapsed(t,at):countdownRemaining(t,at),progress:t.stopwatch?0:countdownProgress(t),running:t.running&&!workoutIsPaused(w),finished:!!t.finished};}
   const p=w.exercisePlayer;if(p&&!p.independent&&!p.finished&&p.mode==='intervals'){const status=exercisePlayerStatus(p,at);if(status.phase==='rest')return {kind:'player',ei:p.ei,si:p.setIndices[status.round-1],p,status,remaining:status.remaining,progress:status.progress*100,running:p.running&&!workoutIsPaused(w),finished:false};}
   return null;
 }
