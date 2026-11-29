@@ -154,6 +154,7 @@ def run():
             errors=[]
             page.on('pageerror',lambda e:errors.append(str(e)))
             native+=manual(page,name)
+            assert page.evaluate("saveNow()")  # дождаться записи ручных нажатий и их штатных номеров
             page.get_by_role("button",name="Открыть чат дня").click()
             field=page.get_by_role("textbox",name="Сообщение")
             group_start=None

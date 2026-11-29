@@ -161,9 +161,84 @@
     next(0);
   }
 
+  let lastCounter = null, chatSession = 0, savingQuantity = false;
+
+  function routeQuantity(date, result, tag, sections, explicitDate) {
+    const owner = DayData.account.current()?.uid, session = chatSession;
+    const active = () => owner === DayData.account.current()?.uid && session === chatSession;
+    function select(list, action, askEvenIfAlone = false) {
+      if (!active()) throw Error('Аккаунт изменился. Повтори фразу.');
+      if (list.length === 1 && !askEvenIfAlone) return action(list[0]);
+      ask('Какой счётчик выбрать?',list.map((c,i) => ({
+        name:list.some(other => other !== c && other.t === c.t) ? c.t + ' (' + (i+1) + ')' : c.t,
+        run:() => action(c)
+      })));
+    }
+    async function add(counter, count, day = date) {
+      if (!active() || savingQuantity) return;
+      savingQuantity = true;
+      try {
+        const receipt = await DayChatMarks.addQuantity(day,{...counter},count,owner);
+        if (!active()) return;
+        const reference = {key:counter.k,name:counter.t,date:day,owner};
+        lastCounter = reference;
+        const box = bubble('Сохранено · ' + ruDate(day));
+        const line = document.createElement('strong');
+        line.textContent = counter.t + ' +' + count + ' · стало ' + receipt.total;
+        box.append(line);
+        const undo = button(box,'Отменить',async () => {
+          if (!active() || undo.disabled) return;
+          undo.disabled = true;
+          try {
+            await receipt.undo();
+            if (!active()) return;
+            if (lastCounter === reference) lastCounter = null;
+            box.textContent = 'Отменено · ' + ruDate(day) + ' · ' + counter.t + ' · осталось ' + tapTotal(DB.days[day],counter.k);
+          } catch (e) { if (active()) { undo.disabled = false; bubble(e.message); } }
+        });
+      } catch (e) { if (active()) bubble(e.message + ' Фраза осталась в чате.'); }
+      finally { if (session === chatSession) savingQuantity = false; }
+    }
+    if (result.units) {
+      select(result.units, c => {
+        ask('Сколько добавить к счётчику «' + c.t + '»? Ответь числом.', [
+          ...[1,2,3].map(n => ({name:String(n),run:() => add(c,n)})),
+          {name:'Отмена',run:() => bubble('Счётчик остался прежним.')}
+        ]);
+        pending.reply = text => {
+          const n = DayQuantity.amountReply(text,c.t);
+          if (n === null) return false;
+          add(c,n); return true;
+        };
+      });
+    } else if (result.pick) {
+      const counters = DayChatMarks.counters();
+      const last = result.again && lastCounter && lastCounter.owner === owner && counters.find(c => c.k === lastCounter.key && c.t === lastCounter.name);
+      if (last) add(last,result.n,explicitDate ? date : lastCounter.date);
+      else select(counters,c => add(c,result.n),true);
+    } else if (result.matches) {
+      const options = result.matches.map(m => m.counter);
+      const apply = c => {
+        if (!active()) throw Error('Аккаунт изменился. Повтори фразу.');
+        if (result.total) {
+          bubble(ruDate(date) + ' · «' + c.t + '» сейчас ' + tapTotal(DB.days[date],c.k) + '. Чтобы прибавить, скажи «плюс» и количество.');
+        } else add(c,result.matches.find(m => m.counter === c).n);
+      };
+      if (tag?.groups && !result.matches.some(m => m.explicit)) {
+        ask('Что отметить?',[
+          {name:'Прибавить к счётчику',run:() => select(options,apply)},
+          {name:'Поставить тег',run:() => { if (active()) chooseTags(date,tag,sections); }}
+        ]);
+      } else select(options,apply);
+    } else bubble('Не разобрал название счётчика или количество. Фраза осталась в чате.');
+  }
+
   function processPhrase(answer, clock = new Date()) {
     const namedTags = [...DB.sections,DayChatMarks.current()].flatMap(s => (s.tags || []).map(tag => ({tag})));
-    const hints = DaySpeech.dateHints(DayTagSpeech.outsideTagName(answer,namedTags), DayScaleWords);
+    const counters = DayChatMarks.counters();
+    const outsideTag = DayTagSpeech.outsideTagName(answer,namedTags);
+    const dateText = DayQuantity.outsideName(outsideTag,counters);
+    const hints = DaySpeech.dateHints(dateText, DayScaleWords);
     if (hints.length > 1 && DayScaleWords.uncertainDate.test(answer)) {
       const plain = answer.replace(DayScaleWords.uncertainDate, '');
       ask('За какой день поставить отметку?', ['Сегодня', 'Вчера'].map(name => ({
@@ -178,12 +253,20 @@
     const yesterday = hints.includes('yesterday');
     if (yesterday) clock.setDate(clock.getDate() - 1);
     const date = isoOf(clock), sections = DayChatMarks.sections(date);
-    const message = DayChatMarks.available(date);
+    const quantity = DayQuantity.read(answer,counters,sections);
+    const continues = quantity?.pick && quantity.again && !hints.length &&
+      lastCounter && lastCounter.owner === DayData.account.current()?.uid && counters.some(c => c.k === lastCounter.key && c.t === lastCounter.name);
+    const message = DayChatMarks.available(continues ? lastCounter.date : date);
     if (message) { bubble(message + ' Фраза осталась в чате.'); return; }
 
     function route(selected = null) {
       const parsed = DaySpeech.parse(answer, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday, selected});
       const tag = selected ? null : DayTagSpeech.parse(answer,sections,DayChatMarks.current());
+      if (!selected && quantity) {
+        routeQuantity(date,quantity,tag,sections,hints.length > 0);
+        return;
+      }
+      lastCounter = null;
       const hasTag = tag?.groups && (!parsed.intents || !tag.groups.every(g => g.confirm));
       if (tag && (hasTag || (!parsed.intents && !parsed.conflict && !parsed.needsSection))) {
         chooseTags(date,tag,sections);
@@ -202,7 +285,7 @@
 
   function submit(text, chosen = null) {
     const answer = text.trim();
-    if (!answer) return;
+    if (!answer || savingQuantity) return;
     const prior = pending;
     pending = null; turn++;
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
@@ -225,15 +308,16 @@
   chat.querySelector('.dc-rules').onclick=()=>go('day-chat-rules');
   function greet(){bubble('Как ты себя чувствуешь? Например: «После обеда совсем нет сил».');}
   function reset(){
-    pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
+    lastCounter=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
   }
   clear.onclick=()=>{
-    const messages=Array.from(thread.children),question=pending,previousTurn=turn;
+    const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSession=chatSession;
+    if(savingQuantity)return;
     reset();greet();
     const clearedAt=turn;
     toast('Переписка очищена',()=>{
       if(turn!==clearedAt)return;
-      turn=previousTurn;pending=question;thread.replaceChildren(...messages);
+      turn=previousTurn;pending=question;lastCounter=previousCounter;chatSession=previousSession;thread.replaceChildren(...messages);
       clear.hidden=false;thread.scrollTop=thread.scrollHeight;
     });
   };
@@ -247,6 +331,8 @@
     const inChat=name==='day-chat',inRules=name==='day-chat-rules';
     document.body.classList.toggle('dc-writing',inChat);
     if(inChat){
+      // После входа фокус мог прокрутить внешнюю страницу под закреплённым чатом.
+      document.body.scrollTo(0,0);
       fitKeyboard();
       viewport?.addEventListener('resize',fitKeyboard);
       viewport?.addEventListener('scroll',fitKeyboard);

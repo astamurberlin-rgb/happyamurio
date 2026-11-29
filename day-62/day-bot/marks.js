@@ -173,5 +173,64 @@ const DayChatMarks = (() => {
     }};
   }
 
-  return {available, sections, current, save, saveTags};
+  function counters() {
+    return DB.taps.filter(c => !c.mealCounterId || !window.DayAppLinks || DayAppLinks.on('meal')).map(c => ({k:c.k,t:c.t,mealCounterId:c.mealCounterId}));
+  }
+
+  async function addQuantity(date, counter, count, owner) {
+    function live() {
+      check(date);
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      const found = counters().find(c => c.k === counter.k);
+      if (!found || found.t !== counter.t || found.mealCounterId !== counter.mealCounterId) {
+        throw Error('Счётчик изменился. Проверь его название на главной.');
+      }
+    }
+    live();
+    if (!Number.isInteger(count) || count < 1 || count > 99) throw Error('За один раз можно прибавить от 1 до 99.');
+    const time = date === todayISO() ? nowHM() : null;
+    const key = counter.k;
+    let undo;
+    if (counter.mealCounterId) {
+      const food = HappyDayCounters.foods().find(f => f.id === counter.mealCounterId);
+      const doc = DayData.store.doc(HappyFood.TAPS_NAME);
+      if (!food || doc.newer || (window.DayAppLinks && !DayAppLinks.tapOn('day',date,time,Date.now()))) {
+        throw Error('Этот счётчик Meal недоступен на выбранную дату.');
+      }
+      const batch = Array.from({length:count}, () => ({
+        id:HappyFood.tapId('day'),value:HappyFood.tap(food,date,time)
+      }));
+      async function write(changes) {
+        try { await doc.putMany(changes); }
+        finally { if (DayData.account.current()?.uid === owner) HappyDayCounters.refresh(); }
+      }
+      await write(batch);
+      undo = async () => {
+        live();
+        if (batch.some(r => !same(doc.get(r.id),r.value))) throw Error('Одно из этих нажатий уже изменилось.');
+        await write(batch.map(r => ({id:r.id,deleted:true})));
+      };
+    } else {
+      const records = Array.from({length:count}, () => ({id:HappyCare.uid(),t:time,n:1}));
+      changeDay(date, () => {
+        const taps = day(date).taps ||= {};
+        (taps[key] ||= []).push(...records);
+      });
+      undo = () => {
+        live();
+        changeDay(date, () => {
+          const taps = day(date).taps, list = taps?.[key] || [];
+          const added = new Set(records.map(r => r.id));
+          if (records.some(r => !list.some(entry => entry.id === r.id && entry.n === 1 && entry.t === time))) {
+            throw Error('Одно из этих нажатий уже изменилось.');
+          }
+          taps[key] = list.filter(r => !added.has(r.id));
+          if (!taps[key].length) delete taps[key];
+        });
+      };
+    }
+    return {total:tapTotal(DB.days[date],key),undo};
+  }
+
+  return {available, sections, current, save, saveTags, counters, addQuantity};
 })();
