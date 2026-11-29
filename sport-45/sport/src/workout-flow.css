@@ -328,3 +328,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .workout-metrics.wf-metrics-two{margin-top:var(--happy-space-14,14px);padding-top:var(--happy-space-10,10px);border-top:1px solid #ffffff30}
 .set-vals>.set-x{transform:translateY(-1.5px)}
 .set-line:not(.set-two) .set-x{transform:translateY(2px)}
+/* Край листа — как блик на стекле (Астамур 29.11.2026): ярче всего по верхней дуге, по бокам плавно гаснет,
+   без резкой сплошной линии до низа. Цвет — тот же белый, что был у рамки. */
+.panel-screen:not(.active-panel){border-color:transparent!important}
+.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:60;
+ background:linear-gradient(180deg,#ffffff5c 0,#ffffff3b 28px,#ffffff14 120px,transparent 220px);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
