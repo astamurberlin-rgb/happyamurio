@@ -70,7 +70,7 @@ function tdialRows(e,ei,p,status){
   const html=e.sets.map((s,si)=>{
     const name=setLabelText(e.sets,si),isLive=si===live;
     const time=isLive?`<b class="td-time live" data-tdial-live="${si}">${playerDisplay(tdialLiveSeconds(e,p,status),p.mode!=='stopwatch')}</b>`:`<span class="td-time">${setTimeInput(e,ei,si,s)}</span>`;
-    const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?time:setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:2000,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
+    const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?time:setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:999,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
     const rest=setRestSeconds(s)!=null||(si===e.sets.length-1&&s.restAfter)?(typeof wfRestRow==='function'?wfRestRow(e,ei,si,setRestSeconds(s)??60):''):'';
     return `<div class="td-set${isLive?' is-live':''}${s.done?' is-done':''}"${cols?` style="grid-template-columns:${cols}"`:''}><span class="td-name${isLive?' is-live':''}">${esc(name)}</span>${cells}<button type="button" class="td-check${s.done?' done':''}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}">${TDIAL_ICON.check}</button></div>${rest}`;
   }).join('');
