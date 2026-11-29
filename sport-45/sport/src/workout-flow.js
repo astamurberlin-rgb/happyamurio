@@ -491,3 +491,17 @@ readExerciseSet=function(e,s,index){
  return `${head}<div class="rd-row rd-two"><span class="rd-name">${name}</span><span class="rd-vals" style="--rd-cols:${metrics.length}">${metrics.map(k=>val(k,false)).join('')}</span></div>`;
 };
 renderReadRest=function(s,last=false){const seconds=displayedRestSeconds(s);if(seconds==null||last&&Math.round(seconds)===0)return '';return `<div class="wf-rest-row rd-rest"><span class="wf-rest-line"><span>перерыв <b class="wf-rest-time">${s.restUp&&!Number.isFinite(s.restActualSeconds)?'от 0':sportDurationValue(seconds)}</b></span></span></div>`;};
+
+/* Итог завершённой тренировки: вместо значка «Поделиться» и «Редактировать» — ⋯ с этими пунктами (Астамур 29.11.2026). */
+{const renderDetailBeforeMore=renderDetail;
+ renderDetail=function(){const html=renderDetailBeforeMore();return html.replace(/<span class="training-heading-actions">[\s\S]*?data-action="edit-workout" data-id="([^"]*)">Редактировать<\/button><\/span>/,(m,id)=>`<span class="training-heading-actions"><button type="button" class="exercise-menu-button" data-action="wf-detail-more" data-id="${id}" aria-haspopup="menu" aria-expanded="false" aria-label="Ещё действия с тренировкой">${EXERCISE_DOTS}</button></span>`);};}
+function wfDetailMoreClose(){const m=document.querySelector('.wf-detail-menu');if(!m)return false;m.remove();document.querySelectorAll('[data-action="wf-detail-more"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wf-detail-more"]');
+ if(!b){if(!ev.target.closest?.('.wf-detail-menu'))wfDetailMoreClose();else setTimeout(wfDetailMoreClose,0);return;}
+ ev.preventDefault();ev.stopImmediatePropagation();if(wfDetailMoreClose())return;
+ const id=esc(b.dataset.id),m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-detail-menu';m.setAttribute('role','menu');
+ m.innerHTML=`<button type="button" role="menuitem" data-action="edit-workout" data-id="${id}">Редактировать</button><button type="button" role="menuitem" data-action="share-workout" data-id="${id}">Поделиться</button>`;
+ const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+4)+'px';m.style.right=Math.round(document.documentElement.clientWidth-r.right)+'px';document.body.append(m);b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});
+},true);
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&wfDetailMoreClose())ev.stopPropagation();},true);
