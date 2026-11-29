@@ -240,7 +240,7 @@ function updateNowSave(){
  document.body.classList.toggle('now-dirty',canSave);
  document.body.classList.toggle('now-cancel',cancel);
  const label=canChoose&&diskChoice==='saveTo'?'Сохранить в':cancel?'Отменить отметку':canSave?'Сохранить в журнал':'Продиктовать заметку';
- fab.setAttribute('aria-label',canChoose?label:document.body.classList.contains('diary-open')?'Вызвать голосового помощника':'Отметить самочувствие голосом');
+ fab.setAttribute('aria-label',canChoose?label:document.body.classList.contains('diary-open')?'Вызвать голосового помощника':document.querySelector('[data-screen="day"].on')?'Открыть чат дня':'Отметить самочувствие голосом');
  b.setAttribute('aria-label',label);
  if(canChoose)b.setAttribute('aria-description','Смахни по диску или нажми клавишу со стрелкой, чтобы сменить действие');
  else b.removeAttribute('aria-description');
