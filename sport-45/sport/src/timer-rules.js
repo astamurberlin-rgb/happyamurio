@@ -23,8 +23,9 @@ function timerDraftFromSets(e,timer){
   const pending=timerPendingIndices(e),seconds=pending.map(i=>Math.max(0,Math.round(Number(e.sets[i].seconds)||0))),any=seconds.find(n=>n>0);
   const fallback=any||(explicit||timer===true?60:0),last=Math.round(Number(e?.sets?.at(-1)?.seconds)||0);
   if(!fallback&&!(!pending.length&&last>0))return stopwatch;
-  const rows=pending.length?seconds.map(n=>n||fallback):[last||fallback],intervals=explicit&&cfg.mode==='intervals';
-  const program=rows.map((n,k)=>({workSeconds:n,restSeconds:intervals&&pending.length&&k<rows.length-1?setRestSeconds(e.sets[pending[k]])||0:0}));
+  // перерыв после подхода (строка «перерыв») идёт в таймере между кругами (29.11.2026)
+  const rows=pending.length?seconds.map(n=>n||fallback):[last||fallback];
+  const program=rows.map((n,k)=>({workSeconds:n,restSeconds:pending.length&&k<rows.length-1?setRestSeconds(e.sets[pending[k]])||0:0}));
   return {mode:rows.length>1||program.some(r=>r.restSeconds>0)?'intervals':'countdown',program,independent:false};
 }
 function timerBound(e){return e?.timerDraft?.independent===false;}

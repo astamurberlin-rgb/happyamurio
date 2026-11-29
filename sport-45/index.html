@@ -2917,6 +2917,13 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .set-units>span{text-align:right;white-space:nowrap}
 .set-line.set-line.set-two,.td-set.set-two{padding-bottom:var(--happy-space-8)!important}
 .set-line.set-live .set-time-metric input,.td-set.set-live .set-time-metric input{color:var(--happy-ink)!important;-webkit-text-fill-color:var(--happy-ink)}
+
+/* Пункт меню с переключателем «Автопереход» (29.11), переключатель как у «Обратный отсчёт» */
+.exercise-menu.wf-ex-menu .wf-menu-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.wf-menu-track{position:relative;flex:none;width:42px;height:25px;border-radius:999px;background:var(--happy-glass);border:1px solid var(--happy-line);box-sizing:border-box}
+.wf-menu-track::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
+.wf-menu-switch[aria-checked=true] .wf-menu-track{background:var(--happy-success);border-color:var(--happy-success)}
+.wf-menu-switch[aria-checked=true] .wf-menu-track::after{left:19px}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -5488,8 +5495,11 @@ function toggleExercisePlayer(ei,at=playerNow()){
 }
 function syncExercisePlayer(at=playerNow()){
   const p=state.active?.exercisePlayer,e=state.active?.exercises[p?.ei];if(!p||!e||p.finished)return false;
-  const status=exercisePlayerStatus(p,at);if(p.mode==='stopwatch')return false;
+  if(p.mode==='stopwatch')return false;
   const program=playerProgram(p),rounds=program.length;let changed=false,anchor=0;
+  /* «Автопереход» выключен (Астамур 29.11.2026): таймер встаёт на паузу в конце каждого круга и каждого перерыва, дальше — по ▶. */
+  if(e.autoNext===false&&p.running){const ends=[];let b=0;for(const r of program)for(const d of [r.workSeconds,r.restSeconds])if(d>0)ends.push(b+=d);const next=ends.find(x=>x>(p.elapsed||0)+1e-3);if(next!=null&&next<b&&exercisePlayerElapsed(p,at)>=next){p.elapsed=next;p.running=false;changed=true;setTimeout(()=>{persist();if(activePanel()?.type==='active'&&!$('#exercise-config-form'))render();},0);}}
+  const status=exercisePlayerStatus(p,at);
   if(!p.independent)for(let r=0;r<rounds;r++){
     const work=program[r].workSeconds,rest=program[r].restSeconds,end=anchor+work,s=e.sets[p.setIndices[r]];anchor=end+rest;
     if(!s)continue;
@@ -8900,8 +8910,9 @@ function timerDraftFromSets(e,timer){
   const pending=timerPendingIndices(e),seconds=pending.map(i=>Math.max(0,Math.round(Number(e.sets[i].seconds)||0))),any=seconds.find(n=>n>0);
   const fallback=any||(explicit||timer===true?60:0),last=Math.round(Number(e?.sets?.at(-1)?.seconds)||0);
   if(!fallback&&!(!pending.length&&last>0))return stopwatch;
-  const rows=pending.length?seconds.map(n=>n||fallback):[last||fallback],intervals=explicit&&cfg.mode==='intervals';
-  const program=rows.map((n,k)=>({workSeconds:n,restSeconds:intervals&&pending.length&&k<rows.length-1?setRestSeconds(e.sets[pending[k]])||0:0}));
+  // перерыв после подхода (строка «перерыв») идёт в таймере между кругами (29.11.2026)
+  const rows=pending.length?seconds.map(n=>n||fallback):[last||fallback];
+  const program=rows.map((n,k)=>({workSeconds:n,restSeconds:pending.length&&k<rows.length-1?setRestSeconds(e.sets[pending[k]])||0:0}));
   return {mode:rows.length>1||program.some(r=>r.restSeconds>0)?'intervals':'countdown',program,independent:false};
 }
 function timerBound(e){return e?.timerDraft?.independent===false;}
@@ -9688,8 +9699,10 @@ window.addEventListener('click',ev=>{
  if(!b){if(!ev.target.closest?.('.wf-ex-menu'))workoutFlowCloseMenu();return;}
  ev.preventDefault();ev.stopImmediatePropagation();const ei=Number(b.dataset.ei);
  if(b.dataset.action==='wf-ex-menu'){if(workoutFlowCloseMenu())return;const menu=document.createElement('div');menu.className='exercise-menu wf-ex-menu';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Действия с упражнением');
-  menu.innerHTML=`<button type="button" role="menuitem" data-wf-menu="settings" data-ei="${ei}">Настройки упражнения</button><button type="button" role="menuitem" data-wf-menu="note" data-ei="${ei}">${String(state.active?.exercises[ei]?.notes||'').trim()?'Изменить заметку':'Добавить заметку'}</button>`;
+  menu.innerHTML=`<button type="button" role="menuitem" data-wf-menu="settings" data-ei="${ei}">Настройки упражнения</button><button type="button" role="menuitem" data-wf-menu="note" data-ei="${ei}">${String(state.active?.exercises[ei]?.notes||'').trim()?'Изменить заметку':'Добавить заметку'}</button>${exerciseHasMetric(state.active?.exercises[ei],'seconds')?`<button type="button" role="menuitemcheckbox" class="wf-menu-switch" data-wf-menu="auto-next" data-ei="${ei}" aria-checked="${state.active.exercises[ei].autoNext!==false}"><span>Автопереход</span><span class="wf-menu-track" aria-hidden="true"></span></button>`:''}`;
   const r=b.getBoundingClientRect();menu.style.top=Math.round(r.bottom+4)+'px';menu.style.right=Math.round(document.documentElement.clientWidth-r.right)+'px';document.body.append(menu);const swipe=b.closest('.exercise-name-swipe');if(swipe)requestAnimationFrame(()=>{swipe.scrollLeft=0;});b.setAttribute('aria-expanded','true');menu.querySelector('button')?.focus({preventScroll:true});return;}
+ /* Автопереход (Астамур 29.11.2026): вкл — таймер сам идёт от круга к перерыву и к следующему кругу; выкл — после каждого встаёт, дальше по ▶. Меню не закрывается. */
+ if(b.dataset.wfMenu==='auto-next'){const e=state.active?.exercises[ei];if(!e)return;const on=e.autoNext===false;if(on)delete e.autoNext;else e.autoNext=false;b.setAttribute('aria-checked',String(on));persist();return;}
  if(b.dataset.wfMenu==='settings'){workoutFlowCloseMenu();openExerciseEditor(state.active.exercises[ei].id,ei);return;}
  if(b.dataset.wfMenu==='note'||b.dataset.action==='wf-note-edit'){workoutFlowCloseMenu();workoutFlowNoteSheet(ei);return;}
  if(b.dataset.action==='wf-note-delete'){const old=state.active?.exercises[ei]?.notes||'';workoutFlowSaveNote(ei,'');toast('Заметка удалена',()=>{workoutFlowSaveNote(ei,old);});}

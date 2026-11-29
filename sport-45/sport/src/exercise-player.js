@@ -61,8 +61,11 @@ function toggleExercisePlayer(ei,at=playerNow()){
 }
 function syncExercisePlayer(at=playerNow()){
   const p=state.active?.exercisePlayer,e=state.active?.exercises[p?.ei];if(!p||!e||p.finished)return false;
-  const status=exercisePlayerStatus(p,at);if(p.mode==='stopwatch')return false;
+  if(p.mode==='stopwatch')return false;
   const program=playerProgram(p),rounds=program.length;let changed=false,anchor=0;
+  /* «Автопереход» выключен (Астамур 29.11.2026): таймер встаёт на паузу в конце каждого круга и каждого перерыва, дальше — по ▶. */
+  if(e.autoNext===false&&p.running){const ends=[];let b=0;for(const r of program)for(const d of [r.workSeconds,r.restSeconds])if(d>0)ends.push(b+=d);const next=ends.find(x=>x>(p.elapsed||0)+1e-3);if(next!=null&&next<b&&exercisePlayerElapsed(p,at)>=next){p.elapsed=next;p.running=false;changed=true;setTimeout(()=>{persist();if(activePanel()?.type==='active'&&!$('#exercise-config-form'))render();},0);}}
+  const status=exercisePlayerStatus(p,at);
   if(!p.independent)for(let r=0;r<rounds;r++){
     const work=program[r].workSeconds,rest=program[r].restSeconds,end=anchor+work,s=e.sets[p.setIndices[r]];anchor=end+rest;
     if(!s)continue;

@@ -267,3 +267,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .set-units>span{text-align:right;white-space:nowrap}
 .set-line.set-line.set-two,.td-set.set-two{padding-bottom:var(--happy-space-8)!important}
 .set-line.set-live .set-time-metric input,.td-set.set-live .set-time-metric input{color:var(--happy-ink)!important;-webkit-text-fill-color:var(--happy-ink)}
+
+/* Пункт меню с переключателем «Автопереход» (29.11), переключатель как у «Обратный отсчёт» */
+.exercise-menu.wf-ex-menu .wf-menu-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.wf-menu-track{position:relative;flex:none;width:42px;height:25px;border-radius:999px;background:var(--happy-glass);border:1px solid var(--happy-line);box-sizing:border-box}
+.wf-menu-track::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
+.wf-menu-switch[aria-checked=true] .wf-menu-track{background:var(--happy-success);border-color:var(--happy-success)}
+.wf-menu-switch[aria-checked=true] .wf-menu-track::after{left:19px}
