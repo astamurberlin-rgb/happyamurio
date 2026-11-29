@@ -2957,9 +2957,11 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Свайп перерыва: линия с плашкой уезжает влево, справа пилюля «Убрать». */
 .wf-rest-row .wf-rest-line[data-rest-drum]{transform:translateX(var(--rest-dx,0));transition:transform .2s ease;touch-action:pan-y}
 .wf-rest-row.rest-dragging .wf-rest-line{transition:none}
-.wf-rest-kill{position:absolute;right:0;top:50%;margin-top:-18px;z-index:2;display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:999px;background:#df547d;color:var(--happy-ink);font-size:14px;font-weight:700;white-space:nowrap}
+.wf-rest-kill{position:absolute;right:0;top:50%;margin-top:-9px;z-index:2;display:inline-flex;align-items:center;height:18px;padding:0 var(--happy-space-8,8px);border:0;border-radius:999px;background:#df547d;color:var(--happy-ink);font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}
 .wf-rest-kill .icon{display:none}
 .wf-rest-row.rest-open,.wf-rest-row.rest-dragging{clip-path:inset(-30px 0 -30px 0)}
+/* Правка итога: у плашки «перерыв» тот же воздух 12px сверху и снизу, что в просмотре (Астамур 29.11.2026). */
+#wf-detail-form .plan-set-list .wf-rest-row{margin:var(--happy-space-12,12px) 0}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -10161,11 +10163,11 @@ window.addEventListener('pointerdown',e=>{
 },true);
 window.addEventListener('pointermove',e=>{const g=wfRestGesture;if(!g||g.id!==e.pointerId)return;const dx=e.clientX-g.x,dy=e.clientY-g.y;
  if(!g.h){if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){wfRestGesture=null;return;}if(Math.abs(dx)<12||Math.abs(dx)<Math.abs(dy)*1.4)return;g.h=true;}
- g.dx=dx;if(e.cancelable)e.preventDefault();g.row.classList.add('rest-dragging');g.row.style.setProperty('--rest-dx',Math.max(-110,Math.min(0,dx+(g.row.classList.contains('rest-open')?-96:0)))+'px');},{passive:false,capture:true});
+ g.dx=dx;if(e.cancelable)e.preventDefault();g.row.classList.add('rest-dragging');g.row.style.setProperty('--rest-dx',Math.max(-86,Math.min(0,dx+(g.row.classList.contains('rest-open')?-72:0)))+'px');},{passive:false,capture:true});
 function wfRestEnd(e){const g=wfRestGesture;if(!g||g.id!==e.pointerId)return;wfRestGesture=null;g.row.classList.remove('rest-dragging');if(!g.h)return;wfRestClickUntil=Date.now()+400;
  const open=g.dx< -35||(g.row.classList.contains('rest-open')&&g.dx<25);
  if(!open){wfRestCloseAll();return;}
- g.row.classList.add('rest-open');g.row.style.setProperty('--rest-dx','-96px');
+ g.row.classList.add('rest-open');g.row.style.setProperty('--rest-dx','-72px');
  if(!g.row.querySelector('.wf-rest-kill'))g.row.insertAdjacentHTML('beforeend',`<button type="button" class="wf-rest-kill" data-rest-kill="${g.line.dataset.restDrum}" aria-label="Удалить перерыв">${icon('trash')}<span>Убрать</span></button>`);}
 window.addEventListener('pointerup',wfRestEnd,true);
 window.addEventListener('pointercancel',e=>{if(wfRestGesture?.id===e.pointerId){wfRestGesture=null;wfRestCloseAll();}},true);
