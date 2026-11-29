@@ -2355,6 +2355,10 @@ OWNSET = "()=>{const v={kcal:200,prot:15,fat:10,carb:18};const old=(DB.foods||[]
 OWN1ST = "()=>{DB.foods=[];rebuildLib();save();saveNow();const v={kcal:200,prot:15,fat:10,carb:18};MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}"
 OWN2 = OWN1ST.replace("MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}})", "MealProductEditor.quick({name:'Сырники мамины',per100:v,por:{'шт':60}});MealProductEditor.quick({name:'Сырники бабушкины',per100:v,por:{'шт':60}})")
 LASTFOOD = "()=>{const it=day(curDate).items||[];const x=it[it.length-1];return !!x&&!!FOODS[x.fid]&&FOODS[x.fid].n==='%s'&&Math.round(x.g)===%d}"
+CTRLAST = "()=>{const it=day(curDate).items||[];const x=it.filter(y=>!y.nb).pop();return !!x&&(%s)}"
+CTRDUP = "()=>{DB.foods=[];rebuildLib();save();saveNow();MealProductEditor.quick({name:'Кофе с молоком',per100:{kcal:40,prot:2,fat:2,carb:3},por:{'чашка':200}});return true}"
+# ручное добавление в раздел (строка поиска раздела «Ужин»): продукт счётчика — отметка на счётчике
+CTRADD = "()=>{DB.foods=[];rebuildLib();save();SECK='dn';FIND={where:'s',mode:'add',q:''};applyFind('cfm');FIND=null;return true}"
 ACTS = [
  dict(id="Кк01", msgs=["добавь овсянку в избранное"], reply="Добавил в избранное", ok=FAVN.replace("join('|')", "join('|').includes('Овсян')")),
  dict(id="Кк02", msgs=["добавь овсянку в избранное", {"tap": "Отменить"}], reply="Отменил", ok="()=>!(DB.favs||[]).length"),
@@ -2525,6 +2529,16 @@ dict(id="Пз05", msgs=["вчера талия 91", "талия 87", "истор
  dict(id="Сл18", msgs=["пышка"], reply="", ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>FOODS[x.fid]&&/Пончик/.test(FOODS[x.fid].n)&&x.q===1))"),
  dict(id="Сл19", msgs=["пшёнка 200 г"], reply="", ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>FOODS[x.fid]&&/Пшено/.test(FOODS[x.fid].n)&&x.g===200))"),
  dict(id="Сл20", msgs=["шаверма"], reply="В базе нет: «шаурма»", ok="()=>!DB.words||!Object.keys(DB.words).length"),
+ # Meal 34.40: счётчик первым; запись и замена продукта счётчика — отметка на счётчике (Астамур 29.11.2026)
+ dict(id="Сщ01", msgs=["кофе"], reply="", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
+ dict(id="Сщ02", msgs=["кофе чёрный", "нет, кофе с молоком"], reply="Отметил в счётчике «Кофе с молоком»: +1", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
+ dict(id="Сщ03", msgs=["кофе", "нет, кофе чёрный"], reply="Со счётчика снял", ok=CTRLAST % "x.fid!=='cfm'&&!x.tap"),
+ dict(id="Сщ05", msgs=["кофе без молока"], reply="", ok=CTRLAST % "x.fid!=='cfm'&&!x.tap"),
+ dict(id="Сщ06", msgs=["Кофе 200 мл без сахара и без молока"], reply="", ok=CTRLAST % "x.fid!=='cfm'&&!x.tap"),
+ dict(id="Сщ07", msgs=["кофе с сахаром"], reply="", ok="()=>!(day(curDate).items||[]).some(x=>x.fid==='cfm')"),
+ dict(id="Сщ08", msgs=["две чашки кофе", "нет, кофе чёрный"], reply="Со счётчика снял", ok="()=>{const it=(day(curDate).items||[]).filter(x=>x.fid!=='cfm'&&/^Кофе/.test(FOODS[x.fid]?FOODS[x.fid].n:''));return it.length===1&&!it[0].tap&&it[0].q===2&&!(day(curDate).items||[]).some(x=>x.tap==='cfm'&&!x.nb)}"),
+ dict(id="Сщ04", setup=CTRDUP, msgs=["кофе с молоком"], reply="", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
+ dict(id="Сщ09", setup=CTRADD, msgs=["мои счётчики"], reply="Твои счётчики", ok="()=>(day(curDate).items||[]).some(x=>!x.nb&&x.tap==='cfm'&&x.fid==='cfm')"),
 ]
 
 GOALS = [
