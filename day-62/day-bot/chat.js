@@ -367,8 +367,7 @@
     route();
   }
 
-  function todayMarks() {
-    const date = todayISO();
+  function todayMarks(date, {metric,section:period}) {
     const entry = DB.days[date] || {};
     const lines = [];
     function add(time, sentence) {
@@ -380,6 +379,7 @@
       return 'В разделе «' + section + '»';
     }
     function scale(time, section, name, label) {
+      if (metric && metric.t !== name) return;
       if (label == null || label === '') return;
       const where = place(section);
       if (name === 'Настроение' && ['спокойно','спокойное'].includes(label)) {
@@ -391,9 +391,11 @@
       }
     }
     function tag(time, section, name) {
+      if (metric) return;
       add(time, place(section) + ' есть отметка «' + name + '».');
     }
     for (const section of DB.sections) {
+      if (period && section.k !== period.k) continue;
       const saved = entry.cp?.[section.k];
       if (!saved) continue;
       const title = section.w && MEAL_SECS.includes(section.k) ? jCap(section.w) : section.t;
@@ -409,11 +411,11 @@
         if (saved.tags[key]) tag(saved.tagAt?.[key] || saved.time, title, key);
       }
     }
-    for (const row of entry.now || []) {
+    for (const row of (!period || period.k === 'care_current' ? entry.now || [] : [])) {
       if (row.k) scale(row.t,'Как ты сейчас',row.n,row.w);
       else if (row.g) tag(row.t,'Как ты сейчас',row.g);
     }
-    for (const row of entry.care?.checkins || []) {
+    for (const row of (!period || period.k === 'care_current' ? entry.care?.checkins || [] : [])) {
       const title = row.sectionTitle || row.sourceSectionTitle || 'Сейчас';
       for (const [key,value] of Object.entries(row.metricValues || {})) {
         const m = row.metricDefs?.[key] || DB.metrics.find(metric => metric.k === key);
@@ -428,10 +430,11 @@
       }
     }
     for (const counter of DB.taps) {
-      if (entry.taps?.[counter.k]?.length) {
+      if (!period && !metric && entry.taps?.[counter.k]?.length) {
         add('', 'В счётчике «' + counter.t + '» отмечено ' + tapTotal(entry,counter.k) + '.');
       }
     }
+    if (!lines.length && (metric || period)) return ruDate(date) + '. Нет отметок' + (metric ? ' по шкале «'+metric.t+'»' : '') + (period ? ' в разделе «'+period.t+'»' : '') + '.';
     if (!lines.length) return 'За сегодня в журнале пока нет отметок';
     lines.sort((a,b) => a.time.localeCompare(b.time));
     return ruDate(date) + '. ' + lines.map(row => row.sentence).join(' ');
@@ -453,8 +456,21 @@
       return;
     }
     try {
-      if (/^что\s+я\s+сегодня\s+отметил(?:а)?[?!.]*$/iu.test(answer)) {
-        bubble(todayMarks());
+      const request = dayMarksQuestion(answer,DB.metrics,[...DB.sections,DayChatMarks.current()]);
+      if (request) {
+        const clock = new Date(), date = isoOf(clock), owner = DayData.account.current()?.uid;
+        if (request.message) bubble(request.message);
+        else if (request.choice) {
+          const when = request.section.t === 'Утро' ? 'утреннюю отметку' : 'отметку в разделе «'+request.section.t+'»';
+          function sameAccount(action) {
+            if (DayData.account.current()?.uid === owner) action();
+            else bubble('Аккаунт изменился. Повтори вопрос.');
+          }
+          ask('Посмотреть '+when+' или поставить новую?', [
+            {name:'Посмотреть', run:() => sameAccount(() => bubble(todayMarks(date,request)))},
+            {name:'Поставить новую', run:() => sameAccount(() => processPhrase(answer.replace(/\?+$/,''),clock))}
+          ]);
+        } else bubble(todayMarks(date,request));
         return;
       }
       const matches = (prior || []).filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer));

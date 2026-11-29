@@ -124,3 +124,46 @@ const DaySpeech=(()=>{
   return {periods,parse,clean,dateHints,target,without,has};
 })();
 if(typeof module!=='undefined')module.exports=DaySpeech;
+
+/* Вопросы о журнале используют названия выбранного аккаунта. Нераспознанный
+   остаток нельзя отбросить: иначе вопрос о своей шкале даст чужую сводку. */
+function dayMarksQuestion(raw, metrics, sections) {
+  const text = DaySpeech.clean(raw);
+  const words = text.split(' ');
+  const read = words.some(w => /^(покажи|показать|напомни|посмотреть|посмотри|что|какое|какие|какая|какой|есть)$/.test(w));
+  const question = raw.trim().endsWith('?');
+  if (!read && !question) return null;
+  if (words.some(w => /^(вчера|позавчера|завтра|недел.*|месяц.*)$/.test(w))) {
+    return {message:'Могу показать сохранённые отметки за сегодня.'};
+  }
+  if (words.includes('означает')) return null;
+  let rest = ' ' + text + ' ';
+  function match(items, aliases) {
+    const matches = [];
+    const forms = items.flatMap(item => aliases(item).filter(Boolean).map(form => ({item, form:DaySpeech.clean(form)})));
+    forms.sort((a,b) => b.form.length-a.form.length);
+    for (const {form} of forms) {
+      if (!rest.includes(' '+form+' ')) continue;
+      const peers = forms.filter(x => x.form === form);
+      for (const peer of peers) if (!matches.includes(peer.item)) matches.push(peer.item);
+      rest = rest.replaceAll(' '+form+' ',' ');
+    }
+    return matches;
+  }
+  const ms = match(metrics,m => [m.t, ...(DayScaleWords.metrics[m.k] || []),
+    ...(m.t.endsWith('ость') ? [m.t.slice(0,-1)+'и'] : [])]);
+  const ss = match(sections,s => [s.t,s.w,...(DayScaleWords.sections[s.k] || [])]);
+  const metric = ms[0], section = ss[0];
+  const journal = words.some(w => /^(отмет.*|отмеч.*|журнал.*|записано|записи)$/.test(w));
+  if (!journal && !metric && !section && !words.includes('сегодня') && !words.some(w => /^шкал|^раздел/.test(w))) return null;
+  if (ms.length>1 || ss.length>1) return {message:'Уточни одну шкалу или один раздел.'};
+  const scope = {metric,section};
+  if (!read && question && metric && section && metric.w?.some(w => w && DaySpeech.clean(w) === rest.trim())) {
+    return {...scope,choice:true};
+  }
+  const filler = /^(а|и|за|в|у|я|мои|мой|моем|моём|меня|мне|уже|там|стояло|было|была|были|ли|есть|пожалуйста|какие-нибудь|что|как|какое|какие|какая|какой|по|про|разделе|раздел|шкале|шкалу|шкала|сегодня|сегодняшние|день|покажи|показать|напомни|посмотри|посмотреть|отметил|отметила|отмечено|отметки|отметка|отметку|журнале|журнал|записано|записи)$/;
+  if (rest.trim().split(/\s+/).some(w => w && !filler.test(w))) {
+    return {message:'Уточни название шкалы или раздела, по которому показать отметки.'};
+  }
+  return read || metric || section ? scope : null;
+}
