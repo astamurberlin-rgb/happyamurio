@@ -2187,7 +2187,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 /* редактор: значок настроек справа от названия упражнения, как в идущей тренировке */
 .template-exercise-heading{display:flex;align-items:center;gap:8px}
 .template-exercise-heading .template-exercise-name{flex:1 1 auto;min-width:0;margin:0}
-.template-exercise-settings{flex:none;width:44px!important;height:44px!important;min-height:44px!important;display:grid;place-items:center;color:var(--happy-ink);background:transparent;border:0;padding:0}
 /* карточка тренировки: (i) справа, как в записи журнала */
 .template-exercise-title{display:flex!important;align-items:center;gap:10px}
 .template-exercise-title b{flex:1 1 auto;min-width:0}
@@ -2921,6 +2920,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Редактор программы: шапка упражнения как в тренировке — картинка перед названием, название 20 (Астамур 29.11.2026). */
 .template-exercise-heading .wf-ex-pic{margin-right:var(--happy-space-8,8px)}
 .template-exercise-heading .template-exercise-name{flex:1;min-width:0;font-size:20px;font-weight:700;line-height:25px}
+/* Низ редактора программы: три кнопки столбиком, как у тренировки (29.11.2026). */
+.template-actions{display:grid;gap:var(--happy-space-10,10px);margin-top:var(--happy-space-14,14px)}
+.template-actions .button{width:100%}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -8344,7 +8346,7 @@ templateItemRow=function(item=['','main',1]){
  const draft=setPlanFromItem(item),name=exercise(item[0])?.name||'Упражнение';
  // Аудит единообразия 18.11.2026: справа от названия — значок настроек, как в идущей тренировке; открывает ту же
  // страницу упражнения на «Настроить» с теми же настройками (пилюля «Что записываем», подходы, перерыв, плеер).
- return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}">${typeof wfPlanPic==='function'?wfPlanPic(item[0]):''}<h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="icon-btn template-exercise-settings" data-action="template-exercise-settings" aria-label="Настройки упражнения: ${esc(name)}">${icon('sliders-horizontal')}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
+ return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}">${typeof wfPlanPic==='function'?wfPlanPic(item[0]):''}<h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="exercise-menu-button template-exercise-more" data-action="template-exercise-more" aria-haspopup="menu" aria-expanded="false" aria-label="Ещё: ${esc(name)}">${EXERCISE_DOTS}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
 };
 function openTemplateExerciseSettings(row){
  const id=row?.querySelector('[name=exerciseId]')?.value,root=row?.querySelector('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),definition=exercise(id);
@@ -8359,10 +8361,24 @@ function openTemplateExerciseSettings(row){
   draft.metrics=metrics;draft.sets=sets;draft.localTimerConfig=timerConfig;draft.lastRestSeconds=setPlanLastRest(sets)||draft.lastRestSeconds;
   restoreTemplateSheetTo('exercise');
   root.innerHTML=setPlanRows(draft);toast('Настройки перенесены в тренировку');
-  row.querySelector('[data-action="template-exercise-settings"]')?.focus({preventScroll:true});
+  row.querySelector('[data-action="template-exercise-more"]')?.focus({preventScroll:true});
  };
 }
-window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="template-exercise-settings"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();openTemplateExerciseSettings(b.closest('.template-item'));},true);
+/* ⋯ у упражнения в редакторе — как в тренировке (Астамур 29.11.2026): меню «Настройки упражнения» и «Убрать». */
+function templateMoreClose(){const m=document.querySelector('.tpl-ex-menu');if(!m)return false;m.remove();document.querySelectorAll('[data-action="template-exercise-more"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+let templateMoreRow=null;
+window.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-action="template-exercise-more"],[data-tpl-menu]');
+ if(!b){if(!e.target.closest?.('.tpl-ex-menu'))templateMoreClose();return;}
+ e.preventDefault();e.stopImmediatePropagation();
+ if(b.dataset.action==='template-exercise-more'){if(templateMoreClose())return;templateMoreRow=b.closest('.template-item');const m=document.createElement('div');m.className='exercise-menu wf-ex-menu tpl-ex-menu';m.setAttribute('role','menu');
+  m.innerHTML='<button type="button" role="menuitem" data-tpl-menu="settings">Настройки упражнения</button><button type="button" role="menuitem" class="danger" data-tpl-menu="remove">Убрать</button>';
+  const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+4)+'px';m.style.right=Math.round(document.documentElement.clientWidth-r.right)+'px';document.body.append(m);b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});return;}
+ const row=templateMoreRow;templateMoreClose();if(!row)return;
+ if(b.dataset.tplMenu==='settings')openTemplateExerciseSettings(row);
+ if(b.dataset.tplMenu==='remove'){const kill=row.querySelector('[data-action="remove-template-item"]');if(kill)kill.click();else row.remove();}
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&templateMoreClose())e.stopPropagation();},true);
 
 // Подходы и перерывы без крестиков. Удалить можно то же, что раньше: не единственный и не сделанный подход,
 // перерыв у несделанного подхода. Тот же список — и в «Настроить» у упражнения в идущей тренировке.
@@ -8384,7 +8400,9 @@ function simplifyTemplateSheet(){
  form.classList.add('template-form-simple');form.classList.toggle('template-form-edit',editing);
  if(editing){sheet.querySelector('.sheet-top')?.setAttribute('hidden','');sheet.removeAttribute('aria-labelledby');sheet.setAttribute('aria-label','Редактировать тренировку');}
  // Аудит единообразия 18.11.2026: «Сохранить» всегда внизу, после всех правок — ✓ вверху больше нет.
- if(!form.querySelector(':scope > .template-save')){const old=[...form.querySelectorAll(':scope > button.primary[type=submit]')];for(const b of old)b.remove();form.insertAdjacentHTML('beforeend','<button type="submit" class="button primary template-save">Сохранить</button>');}
+ // Внизу как у тренировки (Астамур 29.11.2026): «Начать тренировку», «Сохранить», «Добавить в расписание». Начать и расписание сперва сохраняют.
+ if(!form.querySelector(':scope > .template-save')){const old=[...form.querySelectorAll(':scope > button.primary[type=submit]')];for(const b of old)b.remove();form.insertAdjacentHTML('beforeend',`<div class="template-actions"><button type="submit" class="button primary template-start" data-after="start">${icon('play')} Начать тренировку</button><button type="submit" class="button template-save">Сохранить</button><button type="submit" class="button template-plan" data-after="plan-template">${icon('calendar-blank')} Добавить в расписание</button></div>`);}
+ const add=form.querySelector(':scope > [data-action="add-template-item"]');if(add){add.classList.add('wf-plan-add');add.innerHTML=`${icon('plus')}<b>Добавить упражнение</b>`;}
  sheet.dataset.saveBottom='1';
  form.querySelector('[data-action="focus-workout-title"]')?.remove();
  const kind=form.querySelector('select[name=kind]')?.closest('label');if(kind)kind.style.display='none';
@@ -8404,6 +8422,13 @@ window.addEventListener('submit',e=>{
 window.addEventListener('pointerdown',e=>{
  const row=e.target.closest?.('.editor-swipe');if(!row||e.button>0||!e.target.closest('input'))return;
  setSwipeGesture={row,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,horizontal:false};
+},true);
+
+// После сохранения — то, что выбрали кнопкой: начать тренировку или добавить в расписание.
+window.addEventListener('submit',e=>{
+ const form=e.target;if(form?.id!=='template-form')return;const after=e.submitter?.dataset?.after;if(!after)return;
+ const before=new Set(templates().map(t=>t.id)),known=form.dataset.id;
+ setTimeout(()=>{const id=known||templates().map(t=>t.id).find(x=>!before.has(x));if(!id)return;const b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.action=after;b.dataset.id=id;document.body.append(b);b.click();b.remove();},350);
 },true);
 
 /* Лаборатория 15.11.2026, шаг 25 (Астамур, 21:25 «да» по образцу «Строка подхода: кружок и кольцо»).
@@ -9859,7 +9884,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="
   const root=document.createElement('div');root.innerHTML=html;
   const metrics=setLineMetrics(draft.metrics);
   root.querySelector('.plan-set-list>.set-head')?.remove();
-  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,last));});if(typeof setValuesLook==='function')setValuesLook(root,draft.sets);
+  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,r.querySelector('.set-check,[data-action="wf-plan-rest-done"]')?last:'0px'));});if(typeof setValuesLook==='function')setValuesLook(root,draft.sets);
   return root.innerHTML;
  };}
 

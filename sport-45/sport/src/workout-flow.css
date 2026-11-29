@@ -271,3 +271,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Редактор программы: шапка упражнения как в тренировке — картинка перед названием, название 20 (Астамур 29.11.2026). */
 .template-exercise-heading .wf-ex-pic{margin-right:var(--happy-space-8,8px)}
 .template-exercise-heading .template-exercise-name{flex:1;min-width:0;font-size:20px;font-weight:700;line-height:25px}
+/* Низ редактора программы: три кнопки столбиком, как у тренировки (29.11.2026). */
+.template-actions{display:grid;gap:var(--happy-space-10,10px);margin-top:var(--happy-space-14,14px)}
+.template-actions .button{width:100%}

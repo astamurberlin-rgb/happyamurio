@@ -337,7 +337,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="
   const root=document.createElement('div');root.innerHTML=html;
   const metrics=setLineMetrics(draft.metrics);
   root.querySelector('.plan-set-list>.set-head')?.remove();
-  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,last));});if(typeof setValuesLook==='function')setValuesLook(root,draft.sets);
+  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,r.querySelector('.set-check,[data-action="wf-plan-rest-done"]')?last:'0px'));});if(typeof setValuesLook==='function')setValuesLook(root,draft.sets);
   return root.innerHTML;
  };}
 
