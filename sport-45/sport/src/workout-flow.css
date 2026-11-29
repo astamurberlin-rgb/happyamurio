@@ -334,3 +334,5 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:60;
  background:linear-gradient(180deg,#ffffff5c 0,#ffffff3b 28px,#ffffff14 120px,transparent 220px);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* Название в правке итога — без рамки и черты, тем же шрифтом, что в просмотре; признак правки — мигающий курсор при тапе (Астамур 29.11.2026). */
+#wf-detail-form .wf-detail-title,#wf-detail-form .wf-detail-title:focus{border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;background:none!important;padding:0!important;min-height:0!important;height:auto!important;font-size:20px!important;font-weight:800!important;line-height:23.6px!important;letter-spacing:-.9px!important;color:var(--happy-ink)!important}
