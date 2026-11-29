@@ -375,6 +375,9 @@
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
     clear.hidden = false; field.value = ''; send.disabled = true;
     bubble(answer, true);
+    try {
+      if (DayChatText.handle(text,ask,bubble,prior,chosen)) { lastCounter=null; return; }
+    } catch (e) { bubble(e.message); return; }
     if (DayScaleWords.distress.test(answer)) {
       bubble('Мне жаль, что тебе сейчас так тяжело. Если есть риск навредить себе, позвони в местную экстренную службу или попроси кого-то рядом побыть с тобой. Твои слова пока в чате.');
       return;
