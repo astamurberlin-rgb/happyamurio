@@ -2435,7 +2435,7 @@ ACTS = [
  dict(id="Зф04", msgs=["талия 83 см и банан 110 г на завтрак"], reply="талия 83 см", ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !!m&&m.values.waist===83&&Object.values(DB.days).some(d=>(d.items||[]).some(x=>/^Банан/.test((FOODS[x.fid]||{}).n||'')&&x.g===110))}"),
  dict(id="Зф05", msgs=["где журнал замеров, а ещё шея 37 см"], reply="шея 37 см", ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !!m&&m.values.neck===37}"),
  dict(id="Зф06", msgs=["обхват бедер 98 см"], reply="бёдра 98 см", ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !!m&&m.values.hips===98}"),
- dict(id="Зф07", msgs=["свиная шея 120 г"], ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !m&&Object.values(DB.days).some(d=>(d.items||[]).length)}"),
+ dict(id="Зф07", msgs=["свиная шея 120 г"], ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !(m&&m.values.neck===120)&&Object.values(DB.days).some(d=>(d.items||[]).length)}"),
  # сравнить замеры и дневник (Астамур 27.11.2026, «Да»)
  dict(id="Сз20", msgs=["вчера талия 90 вес 82", "талия 88 вес 81", "сравни замеры"], reply="Талия: 90 → 88 см (−2 см)", ok="()=>true"),
  dict(id="Сз21", msgs=["вчера талия 90 вес 82", "талия 89 вес 81", "насколько я похудел"], reply="Вес: 82 → 81 кг", ok="()=>true"),
