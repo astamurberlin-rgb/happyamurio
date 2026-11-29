@@ -119,6 +119,33 @@ def run():
         assert total("water",yesterday) == 3 and "закрыт" in replies.last.inner_text()
         clear()
 
+        # На личной главной сначала только кофе с молоком, потом несколько напитков.
+        page.evaluate("()=>{DB.taps.find(c=>c.k==='coffee').t='Кофе с молоком';saveNow();renderDay()}")
+        coffee_before = total("coffee")
+        send("Запиши три кофе")
+        assert total("coffee") == coffee_before + 3
+        button("Отменить").click()
+        clear()
+        page.evaluate("""()=>{DB.taps.push({k:'plain',t:'Кофе'},{k:'us',t:'Американо'},
+            {k:'cup',t:'Чашка кофе'},{k:'other',t:'Перерыв на кофе'});saveNow();renderDay()}""")
+        send("Запиши три кофе")
+        assert set(choices.all_text_contents()) == {"Кофе с молоком","Кофе","Американо","Чашка кофе"}
+        assert total("coffee")==coffee_before and total("plain")==total("us")==total("cup")==0
+        screenshot("coffee-choices.png")
+        button("Американо").click()
+        assert total("us")==3 and total("coffee")==coffee_before
+        clear()
+        send("Прибавь три к счётчику «Кофе»")
+        assert total("plain")==3 and total("us")==3
+        send("Запиши три чашки кофе")
+        assert total("cup")==3 and total("plain")==3
+        clear()
+        send("Запиши три капучино")
+        assert "Пропустить" in choices.all_text_contents()
+        button("Пропустить").click()
+        assert total("coffee")==coffee_before and total("us")==3 and total("cup")==3
+        clear()
+
         # Стандартный документ Meal с одной порцией. В него пишет только имитатор Meal.
         meal = stand_in(ctx, ["meal",["foods"],{},{"meal/foods":1}])
         meal.evaluate("([e,p])=>T.account.signIn(e,p)", [EMAIL,PW])

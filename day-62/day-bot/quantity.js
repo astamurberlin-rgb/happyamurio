@@ -66,8 +66,37 @@ const DayQuantity = (() => {
       }
       if (matches.length) break;
     }
-    if (matches.length) return {matches,total};
+    // Общее слово «кофе» описывает напиток. В команде к именованному
+    // счётчику то же слово обозначает точное название кнопки на главной.
     const rest = remainder(phrase);
+    const named = words.counterNames.some(w => has(phrase,w)) || DayScaleWords.tags.quote.test(raw);
+    if (!named && !/[.,]\d/u.test(raw)) {
+      for (const group of words.drinks) {
+        const names = [...group.generic,...group.kinds];
+        const requested = names.find(name => has(rest,name));
+        if (!requested) continue;
+        const left = without(removeName(rest,requested,false),words.times);
+        const n = left ? number(left) : 1;
+        if (n === null) continue;
+        const generic = group.generic.includes(requested);
+        if (!generic && matches.length) break;
+        const family = counters.filter(c => {
+          const title = clean(c.t);
+          const base = names.find(name => has(title,name));
+          if (!base) return false;
+          const tail = without(title,[...names,...group.qualifier]);
+          return !tail || tail.split(' ').every(token => words.servings.includes(noun(token)));
+        });
+        if (!family.length) continue;
+        const specific = generic ? family : family.filter(c => has(clean(c.t),requested));
+        const alternatives = !specific.length;
+        return {matches:(alternatives ? family : specific).map(counter => ({
+          counter,n,explicit:add || again || !!left
+        })),total,alternatives,prompt:alternatives ?
+          'Такого счётчика нет. Записать в другой?' : group.prompt};
+      }
+    }
+    if (matches.length) return {matches,total};
     if (again || add) {
       const n = number(without(rest,words.times));
       if (n !== null) return {pick:true,n,again};

@@ -169,10 +169,12 @@
     function select(list, action, askEvenIfAlone = false) {
       if (!active()) throw Error('Аккаунт изменился. Повтори фразу.');
       if (list.length === 1 && !askEvenIfAlone) return action(list[0]);
-      ask('Какой счётчик выбрать?',list.map((c,i) => ({
+      const choices = list.map((c,i) => ({
         name:list.some(other => other !== c && other.t === c.t) ? c.t + ' (' + (i+1) + ')' : c.t,
         run:() => action(c)
-      })));
+      }));
+      if (result.alternatives) choices.push({name:'Пропустить',run:() => bubble('Счётчик остался прежним.')});
+      ask(result.prompt || 'Какой счётчик выбрать?',choices);
     }
     async function add(counter, count, day = date) {
       if (!active() || savingQuantity) return;
@@ -226,10 +228,10 @@
       };
       if (tag?.groups && !result.matches.some(m => m.explicit)) {
         ask('Что отметить?',[
-          {name:'Прибавить к счётчику',run:() => select(options,apply)},
+          {name:'Прибавить к счётчику',run:() => select(options,apply,result.alternatives)},
           {name:'Поставить тег',run:() => { if (active()) chooseTags(date,tag,sections); }}
         ]);
-      } else select(options,apply);
+      } else select(options,apply,result.alternatives);
     } else bubble('Не разобрал название счётчика или количество. Фраза осталась в чате.');
   }
 
