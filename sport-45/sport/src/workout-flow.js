@@ -495,7 +495,11 @@ renderReadRest=function(s,last=false){const seconds=displayedRestSeconds(s);if(s
 
 /* Итог завершённой тренировки: вместо значка «Поделиться» и «Редактировать» — ⋯ с этими пунктами (Астамур 29.11.2026). */
 {const renderDetailBeforeMore=renderDetail;
- renderDetail=function(){const html=renderDetailBeforeMore();return html.replace(/<span class="training-heading-actions">[\s\S]*?data-action="edit-workout" data-id="([^"]*)">Редактировать<\/button><\/span>/,(m,id)=>`<span class="training-heading-actions"><button type="button" class="exercise-menu-button" data-action="wf-detail-more" data-id="${id}" aria-haspopup="menu" aria-expanded="false" aria-label="Ещё действия с тренировкой">${EXERCISE_DOTS}</button></span>`);};}
+ renderDetail=function(){const html=renderDetailBeforeMore()
+  // Каждое упражнение — своя карточка с картинкой, как в превью программы (Астамур 29.11.2026: «единый стиль»).
+  .replace('<div class="card record-exercises">','<div class="wf-plan-list record-exercises">')
+  .replace(/<article class="set-card record-exercise"><div class="row between"><h3 class="exercise-history-heading"><button class="exercise-history-name" data-action="exercise-history" data-id="([^"]*)"/g,(m,eid)=>m.replace('set-card record-exercise','card record-exercise').replace('<div class="row between">','<div class="row between rd-ex-head">'+wfPlanPic(eid.replace(/&quot;/g,'"').replace(/&amp;/g,'&'))));
+  return html.replace(/<span class="training-heading-actions">[\s\S]*?data-action="edit-workout" data-id="([^"]*)">Редактировать<\/button><\/span>/,(m,id)=>`<span class="training-heading-actions"><button type="button" class="exercise-menu-button" data-action="wf-detail-more" data-id="${id}" aria-haspopup="menu" aria-expanded="false" aria-label="Ещё действия с тренировкой">${EXERCISE_DOTS}</button></span>`);};}
 function wfDetailMoreClose(){const m=document.querySelector('.wf-detail-menu');if(!m)return false;m.remove();document.querySelectorAll('[data-action="wf-detail-more"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-detail-more"]');

@@ -290,3 +290,8 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Итог: плашка «перерыв» на линии не прижимается к числам — по 12px воздуха сверху и снизу (Астамур 29.11.2026). */
 .rd-row:has(+.rd-rest){padding-bottom:var(--happy-space-12,12px)}
 .rd-rest+.rd-row{padding-top:var(--happy-space-12,12px)}
+/* Итог: упражнения отдельными карточками с картинкой, как в превью программы (29.11.2026). */
+.wf-plan-list.record-exercises{margin:0}
+.wf-plan-list.record-exercises>.record-exercise.card{margin:0;padding:var(--happy-space-10,10px) 18px var(--happy-space-12,12px)}
+.rd-ex-head{justify-content:flex-start!important;gap:var(--happy-space-12,12px);align-items:center}
+.rd-ex-head .exercise-history-name{font-size:16px;font-weight:700;line-height:1.25}
