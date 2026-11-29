@@ -38,7 +38,8 @@ const DaySpeech=(()=>{
   function interpret(text,section,metrics,w){
     const active=metrics.filter(m=>section.scales?.includes(m.k));
     const matches=[];
-    for(const metric of active){
+    const namedMetrics=active.filter(m=>[m.t,...(w.metrics[m.k]||[])].some(n=>has(text,n)));
+    for(const metric of namedMetrics.length?namedMetrics:active){
       const names=[metric.t,...(w.metrics[metric.k]||[])];
       const rest=without(text,names), options=choices(metric);
       for(const option of options){
@@ -98,6 +99,28 @@ const DaySpeech=(()=>{
     }
     return {section,intents};
   }
-  return {parse,clean,dateHints,target,without,has};
+  // Каждая явно названная часть дня получает свои раздел, шкалу и подписи.
+  function periods(raw, sections, metrics, w) {
+    if (/[?«»"]/u.test(raw) || w.blocked.test(clean(raw)) || w.correction.test(raw)) return null;
+    const pieces = raw.split(w.join).map(p=>p.trim()).filter(Boolean);
+    const plans = [];
+    for (const piece of pieces) {
+      const text = without(clean(piece),[...w.introductions,...Object.values(w.dates).flat()]);
+      const daytime = w.daytime.some(p => has(text,p));
+      const routed = target(daytime ? without(text,w.daytime) : text,sections,w);
+      if (daytime && routed.targets.length || routed.targets.length > 1) return null;
+      if (!daytime && !routed.targets[0]) return null;
+      const named = daytime ? sections.filter(s => clean(s.t)==='день' || w.daytime.includes(clean(s.w))) : routed.targets;
+      const choices = sections.map(section => ({section,intent:interpret(routed.text,section,metrics,w)}))
+        .filter(row => row.intent?.options?.length);
+      const preferred = choices.filter(row => named.includes(row.section));
+      if (!choices.length && !interpret(routed.text,{scales:metrics.map(m=>m.k)},metrics,w)) return null;
+      plans.push({choices:preferred.length?preferred:choices, direct:preferred.length===1, daytime, phrase:piece});
+    }
+    if (plans.length > 1 && plans.every(p => p.direct && !p.daytime && p.choices[0].section === plans[0].choices[0].section)) return null;
+    if (!plans.length || plans.length===1 && plans[0].direct && !plans[0].daytime) return null;
+    return plans;
+  }
+  return {periods,parse,clean,dateHints,target,without,has};
 })();
 if(typeof module!=='undefined')module.exports=DaySpeech;

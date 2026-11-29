@@ -44,7 +44,7 @@
     });
   }
 
-  function choose(context, intents) {
+  function choose(context, intents, done = () => {}) {
     const groups = new Map(), questions = [];
     for (const intent of intents) {
       if (intent.missing) {
@@ -69,7 +69,7 @@
 
     function next() {
       const intent = questions.shift();
-      if (!intent) return;
+      if (!intent) { done(); return; }
       const options = intent.options;
       const metrics = new Map(options.map(o => [o.metric.k, o.metric]));
       function show(prompt, actions) {
@@ -233,6 +233,35 @@
     } else bubble('Не разобрал название счётчика или количество. Фраза осталась в чате.');
   }
 
+  function choosePeriods(date, plans) {
+    const owner = DayData.account.current()?.uid;
+    const waiting = [];
+    for (const plan of plans) {
+      const row = plan.choices[0];
+      if (plan.direct && row.intent.options.length === 1 && !row.intent.confirm) {
+        commit({date,section:row.section},row.intent.options);
+      } else waiting.push(plan);
+    }
+    function next() {
+      if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
+      const plan = waiting.shift();
+      if (!plan) return;
+      const use = row => {
+        if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
+        choose({date,section:row.section},[row.intent],next);
+      };
+      if (plan.direct) return use(plan.choices[0]);
+      if (!plan.choices.length) {
+        bubble('«' + plan.phrase + '» осталось в чате. На этот день нет раздела с подходящей шкалой.');
+        return next();
+      }
+      ask('«' + plan.phrase + '» · В какой раздел записать?',plan.choices.map(row => ({
+        name:row.section.t,run:() => use(row)
+      })).concat([{name:'Пропустить',run:() => { bubble('Эта часть осталась в чате.'); next(); }}]));
+    }
+    next();
+  }
+
   function processPhrase(answer, clock = new Date()) {
     const namedTags = [...DB.sections,DayChatMarks.current()].flatMap(s => (s.tags || []).map(tag => ({tag})));
     const counters = DayChatMarks.counters();
@@ -267,6 +296,8 @@
         return;
       }
       lastCounter = null;
+      const plans = !selected && !tag?.groups && DaySpeech.periods(answer,sections,DB.metrics,DayScaleWords);
+      if (plans) { choosePeriods(date,plans); return; }
       const hasTag = tag?.groups && (!parsed.intents || !tag.groups.every(g => g.confirm));
       if (tag && (hasTag || (!parsed.intents && !parsed.conflict && !parsed.needsSection))) {
         chooseTags(date,tag,sections);

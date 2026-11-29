@@ -69,3 +69,16 @@ test('без ложных записей о другом человеке, не�
   }
   assert.deepEqual(parse('До обеда нет сил, а после обеда бодро'),{conflict:true});
 });
+
+test('части дня и градации личной шкалы', () => {
+  const schedule=[section('wake','Утро'),section('pm','Обед')];
+  const plans=speech.periods('В утро было сильно тревожно, а после обеда нет сил',schedule,metrics,words);
+  assert.deepEqual(plans.map(p=>[p.choices[0].section.t,p.choices[0].intent.options[0].label]),[['Утро','сильно'],['Обед','нет сил']]);
+  const custom=[{k:'anx',t:'Тревожность',lo:0,hi:2,w:['спокойно','ощутимо','очень тяжело']}];
+  const daytime=section('mid','День');
+  const read=text=>speech.periods(text,[...schedule,daytime],custom,words)[0];
+  assert.deepEqual(read('Днём сильно тревожно').choices[0].intent.options.map(o=>o.label),custom[0].w);
+  const picked=read('Днём тревожность ощутимо').choices[0];
+  assert.equal(picked.section,daytime);
+  assert.equal(picked.intent.options[0].value,1);
+});
