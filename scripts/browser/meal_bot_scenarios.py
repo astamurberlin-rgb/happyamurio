@@ -1302,6 +1302,16 @@ dict(id="Дк45", eaten=True, msgs=["гость пришёл и съел пир�
 dict(id="Дк46", msgs=["гречка 200 г", "удали"], want=[("гречк", 200)], reply="Что удалить"),   # журнал ошибок: «удали» одним словом
 dict(id="Дк47", msgs=["гречка 200 г", "удали", T("Гречка варёная · 200 г")], mode="none", reply="Удалил"),
 dict(id="Дк48", eaten=True, msgs=["50 г хлеба и пять листиков basil"], mode="safe", want=[("хлеб", 50)], ask=True),   # латиница рядом с едой — вопрос, а не молча
+dict(id="Дк49", eaten=True, msgs=["Ва Snap 306 г валежник нет вальдшнеп птица"], mode="none", ask=True),   # диктовка 139: вальдшнепа нет в базе, «птица» — не еда
+dict(id="Дк50", eaten=True, msgs=["курица птица 200 г"], want=[("кур", 200)]),   # «птица» после названия птицы — уточнение
+dict(id="Дк51", eaten=True, msgs=["утка 200 г птица"], want=[("утк", 200)]),
+dict(id="Дк52", eaten=True, msgs=["индейка это птица 150 г"], want=[("индейк", 150)]),
+dict(id="Дк54", eaten=True, msgs=["лесной кулик 200 г"], mode="none", ask=True),   # народное название вальдшнепа
+dict(id="Дк55", eaten=True, msgs=["боровик жареный 100 г"], want=[("гриб", 100)]),   # «боровик» — гриб, не вальдшнеп
+dict(id="Дк56", eaten=True, msgs=["Суп на бульоне индейки с вермишелью и картофелем одна тарелка от Кемаль 50 г и хлеб 90 г белый"], want=[("ткемали|алыч", 50), ("хлеб белый", 90)], reply="В базе нет"),   # диктовка 140: чужие супы не предлагать
+dict(id="Дк57", eaten=True, msgs=["суп из индейки с вермишелью тарелка"], mode="none", reply="В базе нет"),
+dict(id="Дк58", eaten=True, msgs=["суп с курицей и лапшой"], want=[("лапш", 300)]),   # похожий суп с тем же составом — как было
+dict(id="Дк53", eaten=True, msgs=["птица 200 г"], want=[("птиц", 200)]),   # без названия птицы — как было
 # Хвосты разборов (22.11.2026): то, что прошлые разборы оставили недоделанным
  dict(id="Хв01", eaten=True, msgs=["молоко в кофе 50 мл"], want=[("молоко 2,5", 50), ("кофе черн", 200)]),
  dict(id="Хв02", eaten=True, msgs=["кофе 200 мл и сливки в кофе 30 мл"], want=[("кофе черн", 200), ("сливки", 30)]),
@@ -2368,6 +2378,10 @@ OWNSET = "()=>{const v={kcal:200,prot:15,fat:10,carb:18};const old=(DB.foods||[]
 OWN1ST = "()=>{DB.foods=[];rebuildLib();save();saveNow();const v={kcal:200,prot:15,fat:10,carb:18};MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}"
 OWN2 = OWN1ST.replace("MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}})", "MealProductEditor.quick({name:'Сырники мамины',per100:v,por:{'шт':60}});MealProductEditor.quick({name:'Сырники бабушкины',per100:v,por:{'шт':60}})")
 LASTFOOD = "()=>{const it=day(curDate).items||[];const x=it[it.length-1];return !!x&&!!FOODS[x.fid]&&FOODS[x.fid].n==='%s'&&Math.round(x.g)===%d}"
+CTRLAST = "()=>{const it=day(curDate).items||[];const x=it.filter(y=>!y.nb).pop();return !!x&&(%s)}"
+CTRDUP = "()=>{DB.foods=[];rebuildLib();save();saveNow();MealProductEditor.quick({name:'Кофе с молоком',per100:{kcal:40,prot:2,fat:2,carb:3},por:{'чашка':200}});return true}"
+# ручное добавление в раздел (строка поиска раздела «Ужин»): продукт счётчика — отметка на счётчике
+CTRADD = "()=>{DB.foods=[];rebuildLib();save();SECK='dn';FIND={where:'s',mode:'add',q:''};applyFind('cfm');FIND=null;return true}"
 ACTS = [
  dict(id="Кк01", msgs=["добавь овсянку в избранное"], reply="Добавил в избранное", ok=FAVN.replace("join('|')", "join('|').includes('Овсян')")),
  dict(id="Кк02", msgs=["добавь овсянку в избранное", {"tap": "Отменить"}], reply="Отменил", ok="()=>!(DB.favs||[]).length"),
@@ -2461,6 +2475,18 @@ dict(id="Пз02", msgs=["вчера талия 91", "талия 87", "сравн
 dict(id="Пз03", msgs=["вчера талия 91", "талия 87", "талия 12 ноября"], reply="Талия 12.11: 91 см", ok="()=>true"),
 dict(id="Пз04", msgs=["вчера талия 91 вес 82", "талия 87 вес 81", "предпоследняя талия", "а вес?"], reply="Вес, предпоследний замер — 82 кг", ok="()=>true"),
 dict(id="Пз05", msgs=["вчера талия 91", "талия 87", "история талии"], reply="Талия, все замеры:", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит01", msgs=["позавчера талия 93","вчера талия 91","талия 87","насколько изменилась талия"], reply="Талия: 93 → 87 см (−6 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит02", msgs=["позавчера талия 95","вчера талия 91","талия 87","на сколько уменьшилась талия"], reply="Талия: 95 → 87 см (−8 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит03", msgs=["позавчера правый бицепс 34","вчера правый бицепс 34","правый бицепс 35","бицепс вырос?"], reply="Бицепс правый: 34 → 35 см (+1 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит04", msgs=["позавчера талия 92 вес 83","вчера талия 91 вес 82","талия 87 вес 81","насколько похудела талия"], reply="Талия: 92 → 87 см (−5 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит05", msgs=["позавчера талия 93","вчера талия 91","талия 87","насколько изменилась талия с прошлого раза"], reply="Талия: 91 → 87 см (−4 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит06", msgs=["позавчера талия 93 вес 83","вчера талия 91 вес 82","талия 87 вес 81","вес с прошлого взвешивания"], reply="Вес: 82 → 81 кг (−1 кг)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит07", msgs=["позавчера талия 93","вчера талия 91","талия 87","разница по талии"], reply="Талия: 93 → 87 см (−6 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит08", msgs=["позавчера талия 93","вчера талия 91","талия 87","сколько ушло с талии"], reply="Талия: 93 → 87 см (−6 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит09", msgs=["позавчера талия 93 вес 83","вчера талия 91 вес 82","талия 87 вес 81","сколько килограмм я сбросил"], reply="Вес: 83 → 81 кг (−2 кг)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит10", msgs=["позавчера талия 93","вчера талия 91","талия 87","как изменилась талия с 12 ноября"], reply="Талия: 91 → 87 см (−4 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит11", msgs=["позавчера талия 93","вчера талия 91","талия 87","изменилась ли талия"], reply="Талия: 93 → 87 см (−6 см)", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
+dict(id="Ит12", msgs=["позавчера талия 93 грудь 100","вчера талия 91","талия 87 грудь 98","что изменилось в замерах"], reply="Как изменились замеры:", ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===0"),
  # Meal 34 · счётчики голосом, «мои счётчики», свой продукт: удалить и поправить, рецепт одной фразой (решение Астамура 24.11.2026, bot-mine.js)
  dict(id="Мс01", msgs=["ещё чашку кофе по счётчику"], reply="Кофе с молоком +1 чашка", ok="()=>tapCount('cfm')>=1"),
  dict(id="Мс02", msgs=["две чашки кофе по счётчику"], reply="Кофе с молоком +2 × 1 чашка", ok="()=>tapCount('cfm')>=2"),
@@ -2546,6 +2572,16 @@ dict(id="Пз05", msgs=["вчера талия 91", "талия 87", "истор
  dict(id="Сл18", msgs=["пышка"], reply="", ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>FOODS[x.fid]&&/Пончик/.test(FOODS[x.fid].n)&&x.q===1))"),
  dict(id="Сл19", msgs=["пшёнка 200 г"], reply="", ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>FOODS[x.fid]&&/Пшено/.test(FOODS[x.fid].n)&&x.g===200))"),
  dict(id="Сл20", msgs=["шаверма"], reply="В базе нет: «шаурма»", ok="()=>!DB.words||!Object.keys(DB.words).length"),
+ # Meal 34.40: счётчик первым; запись и замена продукта счётчика — отметка на счётчике (Астамур 29.11.2026)
+ dict(id="Сщ01", msgs=["кофе"], reply="", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
+ dict(id="Сщ02", msgs=["кофе чёрный", "нет, кофе с молоком"], reply="Отметил в счётчике «Кофе с молоком»: +1", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
+ dict(id="Сщ03", msgs=["кофе", "нет, кофе чёрный"], reply="Со счётчика снял", ok=CTRLAST % "x.fid!=='cfm'&&!x.tap"),
+ dict(id="Сщ05", msgs=["кофе без молока"], reply="", ok=CTRLAST % "x.fid!=='cfm'&&!x.tap"),
+ dict(id="Сщ06", msgs=["Кофе 200 мл без сахара и без молока"], reply="", ok=CTRLAST % "x.fid!=='cfm'&&!x.tap"),
+ dict(id="Сщ07", msgs=["кофе с сахаром"], reply="", ok="()=>!(day(curDate).items||[]).some(x=>x.fid==='cfm')"),
+ dict(id="Сщ08", msgs=["две чашки кофе", "нет, кофе чёрный"], reply="Со счётчика снял", ok="()=>{const it=(day(curDate).items||[]).filter(x=>x.fid!=='cfm'&&/^Кофе/.test(FOODS[x.fid]?FOODS[x.fid].n:''));return it.length===1&&!it[0].tap&&it[0].q===2&&!(day(curDate).items||[]).some(x=>x.tap==='cfm'&&!x.nb)}"),
+ dict(id="Сщ04", setup=CTRDUP, msgs=["кофе с молоком"], reply="", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
+ dict(id="Сщ09", setup=CTRADD, msgs=["мои счётчики"], reply="Твои счётчики", ok="()=>(day(curDate).items||[]).some(x=>!x.nb&&x.tap==='cfm'&&x.fid==='cfm')"),
 ]
 
 GOALS = [
