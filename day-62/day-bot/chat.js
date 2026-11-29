@@ -367,6 +367,76 @@
     route();
   }
 
+  function todayMarks() {
+    const date = todayISO();
+    const entry = DB.days[date] || {};
+    const lines = [];
+    function add(time, sentence) {
+      lines.push({time:time || '24:00', sentence});
+    }
+    function place(section) {
+      if (section === 'Утро') return 'Утром';
+      if (section === 'Вечер') return 'Вечером';
+      return 'В разделе «' + section + '»';
+    }
+    function scale(time, section, name, label) {
+      if (label == null || label === '') return;
+      const where = place(section);
+      if (name === 'Настроение' && ['спокойно','спокойное'].includes(label)) {
+        add(time, where + ' настроение было спокойное.');
+      } else if (name === 'Энергия' && ['высокая','высокой'].includes(label)) {
+        add(time, where + ' энергия была высокой.');
+      } else {
+        add(time, where + ' в шкале «' + name + '» было отмечено «' + label + '».');
+      }
+    }
+    function tag(time, section, name) {
+      add(time, place(section) + ' есть отметка «' + name + '».');
+    }
+    for (const section of DB.sections) {
+      const saved = entry.cp?.[section.k];
+      if (!saved) continue;
+      const title = section.w && MEAL_SECS.includes(section.k) ? jCap(section.w) : section.t;
+      const metrics = scalesOf(section.k);
+      for (const m of metrics) {
+        if (Number.isFinite(saved[m.k])) scale(saved.at?.[m.k]?.t || saved.time, title, m.t, jWord(markM(m,date),saved[m.k]));
+      }
+      for (const old of saved.log || []) {
+        const m = DB.metrics.find(metric => metric.k === old.k);
+        if (m && Number.isFinite(old.v)) scale(old.t || saved.time, title, m.t, jWord(markM(m,date),old.v));
+      }
+      for (const key of Object.keys(saved.tags || {})) {
+        if (saved.tags[key]) tag(saved.tagAt?.[key] || saved.time, title, key);
+      }
+    }
+    for (const row of entry.now || []) {
+      if (row.k) scale(row.t,'Как ты сейчас',row.n,row.w);
+      else if (row.g) tag(row.t,'Как ты сейчас',row.g);
+    }
+    for (const row of entry.care?.checkins || []) {
+      const title = row.sectionTitle || row.sourceSectionTitle || 'Сейчас';
+      for (const [key,value] of Object.entries(row.metricValues || {})) {
+        const m = row.metricDefs?.[key] || DB.metrics.find(metric => metric.k === key);
+        if (Number.isFinite(value)) scale(row.time,title,m?.t || key,m ? jWord(m,value) : String(value));
+      }
+      for (const [key,value] of Object.entries(row.values || {})) {
+        const names = {feeling:'Самочувствие',joy:'Радость',strain:'Напряжение'};
+        if (Number.isFinite(value)) scale(row.time,title,names[key] || key,String(value));
+      }
+      for (const key of Object.keys(row.tags || {})) {
+        if (row.tags[key]) tag(row.time,title,key);
+      }
+    }
+    for (const counter of DB.taps) {
+      if (entry.taps?.[counter.k]?.length) {
+        add('', 'В счётчике «' + counter.t + '» отмечено ' + tapTotal(entry,counter.k) + '.');
+      }
+    }
+    if (!lines.length) return 'За сегодня в журнале пока нет отметок';
+    lines.sort((a,b) => a.time.localeCompare(b.time));
+    return ruDate(date) + '. ' + lines.map(row => row.sentence).join(' ');
+  }
+
   function submit(text, chosen = null) {
     const answer = text.trim();
     if (!answer || savingQuantity) return;
@@ -380,6 +450,10 @@
       return;
     }
     try {
+      if (/^что\s+я\s+сегодня\s+отметил(?:а)?[?!.]*$/iu.test(answer)) {
+        bubble(todayMarks());
+        return;
+      }
       const matches = (prior || []).filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer));
       if (chosen && prior?.includes(chosen)) chosen.run();
       else if (matches.length === 1) matches[0].run();
