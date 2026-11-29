@@ -4210,11 +4210,24 @@ var MealBot=(function(){
     var t=' '+String(bare).replace(/[.!]+|,(?!\d)/g,' ').replace(/\s+/g,' ').trim()+' ';
     if(S.ask&&!(S.ask.kind==='left'&&S.left)) return null;
     function only(re){ var r=t.replace(re,' ').trim(); return !r||r.split(/\s+/).every(function(w){ return LO_X.test(w) }) }
-    function set(g,said){ g=Math.round(g*10)/10; if(!(g>0&&g<G)) return p(esc(foodName(l))+': было '+fmt(G)+' г, так не сходится. Скажи ещё раз, сколько осталось или ушло в отход.');
+    function set(g,said,any){ g=Math.round(g*10)/10; if(!(g>0&&(any||g<G))) return p(esc(foodName(l))+': было '+fmt(G)+' г, так не сходится. Скажи ещё раз, сколько осталось или ушло в отход.');
       if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
       S.left=null; if(S.ask&&S.ask.kind==='left') S.ask=null;
       x.q=g; x.u='г'; x.g=gramsFor(x.fid,g,'г'); l.q=x.q; l.u=x.u; l.g=x.g; l.explicit=true; touch();
       return p('Поправил: было '+fmt(G)+' г, '+said+' — записал '+fmt(g)+' г.')+'<div class="mlRows">'+row(l,true)+'</div>' }
+    /* Meal 34.40 · вес тарелки следующим сообщением (проверка аудита Codex, 29.11.2026): «тарелка пустая 120» — вычесть тарелку;
+       «тарелка пустая 120, с яблоком 300» — 300 − 120; «нет, это вместе с тарелкой, без неё 180» — записать 180. Раньше тарелка
+       считалась мерой еды: «120 тарелок» (36 кг) или замена на «компот… вместе с фруктами, 180 тарелок» */
+    var TARE='(?:тарелк|тарелочк|миск|мисочк|чашк|контейнер|кастрюл|сковород|блюдц)\\S*', NW='(\\d+(?:,\\d+)?)\\s*(?:г|гр|грам\\S*)?(?=\\s)';
+    if(new RegExp('(?:^|\\s)'+TARE).test(t)&&!/(?:^|\s)(?:после|остат\S*|осталось|доел\S*)(?=\s)/.test(t)){   // «…после еды с остатком 230» — правило «было и осталось»
+      var tb=new RegExp('(?:^|\\s)без\\s+(?:не[её]|него|'+TARE+')\\s+'+NW).exec(t);
+      if(tb) return set(num9(tb[1]),'без тарелки '+tb[1]+' г',true);
+      var te=new RegExp('(?:^|\\s)(?:'+TARE+'\\s+(?:был[аио]?\\s+)?пуст\\S*|пуст\\S*\\s+'+TARE+')\\s+(?:весит\\s+|весила\\s+|была\\s+)?'+NW).exec(t);
+      if(te){ var tw0=num9(te[1]), tt=new RegExp('(?:^|\\s)(?:вместе\\s+)?(?:с|со)\\s+(?:н[её]й\\s+|ним\\s+|([а-я]{3,})\\s+)'+NW).exec(t.slice(te.index+te[0].length));
+        if(tt){ var fw=tt[1]?norm(tt[1]):'', fn=FOODS[x.fid]?norm(FOODS[x.fid].n).split(/[^a-zа-я0-9]+/):[];
+          if(fw&&!fn.some(function(n){ return n&&sim(fw,n)>=1.8 })) return null;
+          return set(num9(tt[2])-tw0,'с тарелкой '+tt[2]+' г, тарелка '+te[1]+' г',true) }
+        return set(G-tw0,'тарелка '+te[1]+' г') } }
     /* тара на весах: «ой, на весах была ещё салфетка 3 г, вместе с косточкой эти 16» — салфетка не еда и не отход съеденного (Т7, 25.11.2026) */
     var tm=/(?:^|\s)(?:салфетк|бумажк|пакет|упаковк|контейнер|фольг|пергамент|тарелк|миск|чашк|стаканчик)\S*\s+(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*)?(?=\s)/.exec(t);
     if(tm&&/(?:^|\s)(?:весах|была|был|лежал\S*|вместе|еще|ещё|взвесил\S*)(?=\s)/.test(t)){ var tw=num9(tm[1]), g2;
