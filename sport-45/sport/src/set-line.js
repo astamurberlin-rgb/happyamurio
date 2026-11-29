@@ -249,7 +249,7 @@ setPlanRows=function(draft){
   return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done,false,draft.sets):i<draft.sets.length-1?setPlanDivider():'');
  }).join('');
  const last=draft.sets.at(-1),canRest=!!last&&!last.done&&setRestSeconds(last)==null;
- return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${rows}</div><div class="plan-add-actions plan-add-bar"><button type="button" class="plan-add-btn" data-action="plan-add-rest" ${canRest?'':'disabled'}>+ Перерыв</button><button type="button" class="plan-add-btn" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}>+ Подход</button></div><p class="plan-error form-error" role="alert"></p>`;
+ return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${typeof setValuesLookHtml==='function'?setValuesLookHtml(rows,draft.sets):rows}</div><div class="plan-add-actions plan-add-bar"><button type="button" class="plan-add-btn" data-action="plan-add-rest" ${canRest?'':'disabled'}>+ Перерыв</button><button type="button" class="plan-add-btn" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}>+ Подход</button></div><p class="plan-error form-error" role="alert"></p>`;
 };
 // Строка «Перерыв» → перерыв после строки над ней. Первая строка перерывом стать не может (перерыв идёт после подхода).
 function setRowToRest(sets,i){
@@ -286,3 +286,31 @@ window.addEventListener('click',e=>{
 // «+ Перерыв» берёт время последнего перерыва выше; первый перерыв — 1:00. Общего перерыва на упражнение нет (Астамур 28.11.2026).
 function setPrevRestSeconds(sets,i){for(let j=Math.min(i,(sets||[]).length)-1;j>=0;j--){const n=setRestSeconds(sets[j]);if(n!=null)return n;}return 60;}
 addPlanRest=function(draft){const s=draft.sets.at(-1);if(!s||s.done||setRestSeconds(s)!=null)return false;s.restSeconds=setPrevRestSeconds(draft.sets,draft.sets.length-1);return true;};
+
+/* Яркое и тусклое (Астамур 29.11.2026): ярко — то, что ввёл сам (или подход уже отмечен); тускло — значение с прошлого
+   раза. Значений никогда не было — тусклые нули по ширине колонки («0000» м, «000» кг, «00» повт., «00:00»), без «—».
+   Работает в тренировке, в таймере и в «Настроить». */
+const SET_ZERO={distance:'0000',weight:'000',reps:'00',seconds:'00:00'};
+function setValueRef(i,sets){
+ if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key};}
+ if(i.dataset.setTime){const [ei,si]=i.dataset.setTime.split(',');return {s:state.active?.exercises[ei]?.sets[si],key:'seconds'};}
+ if(i.dataset.planValue)return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue};
+ return null;
+}
+function setValuesLook(root,sets){
+ root.querySelectorAll('input[data-set],input[data-set-time],input[data-plan-value]').forEach(i=>{
+  const r=setValueRef(i,sets);if(!r)return;
+  if(SET_ZERO[r.key])i.setAttribute('placeholder',SET_ZERO[r.key]);
+  if(r.key==='seconds'&&!i.readOnly&&!i.hasAttribute('readonly')&&/^0?0:00$/.test(String(i.getAttribute('value')||'').trim()))i.setAttribute('value','');
+  const prev=!!r.s&&!r.s.done&&(r.s.prevKeys||[]).includes(r.key);
+  i.classList.toggle('set-prev',prev);
+ });
+ return root;
+}
+function setValuesLookHtml(html,sets){const d=document.createElement('div');d.innerHTML=html;return setValuesLook(d,sets).innerHTML;}
+// Вписал своё — значение перестаёт быть «прошлым» и становится ярким.
+window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-set],input[data-set-time]')||String(i.value).trim()==='')return;const r=setValueRef(i);if(r?.s?.prevKeys){r.s.prevKeys=r.s.prevKeys.filter(k=>k!==r.key);if(!r.s.prevKeys.length)delete r.s.prevKeys;}i.classList.remove('set-prev');},true);
+window.addEventListener('input',ev=>{const i=ev.target;if(i?.classList?.contains('set-prev'))i.classList.remove('set-prev');},true);
+// Нажал поле — оно пустеет, а прежнее значение видно тускло подсказкой; ушёл — снова нули-подсказка.
+window.addEventListener('focusin',ev=>{const i=ev.target;if(!i?.matches?.('input[data-set],input[data-set-time],input[data-plan-value]')||i.readOnly||String(i.value).trim()==='')return;i.dataset.zero=i.getAttribute('placeholder')||'';i.setAttribute('placeholder',i.value);},true);
+window.addEventListener('focusout',ev=>{const i=ev.target;if(i?.dataset?.zero==null)return;i.setAttribute('placeholder',i.dataset.zero);delete i.dataset.zero;},true);

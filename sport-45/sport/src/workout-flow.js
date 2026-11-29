@@ -27,7 +27,7 @@ function workoutFlowApplyLast(e){
  for(const s of e.sets||[]){
   if(s.done)continue;
   const list=byType[s.type]||byType.main||last,i=seen[s.type]=(seen[s.type]??-1)+1,src=list[Math.min(i,list.length-1)];
-  for(const k of metrics)if(Number(src[k])>0){s[k]=src[k];if(k==='weight')s.weightEdited=true;}   // вес прошлого раза не перезаписывается весом соседнего подхода
+  for(const k of metrics)if(Number(src[k])>0){s[k]=src[k];if(k==='weight')s.weightEdited=true;(s.prevKeys??=[]).includes(k)||s.prevKeys.push(k);}   // prevKeys: значение с прошлого раза — показываем тускло   // вес прошлого раза не перезаписывается весом соседнего подхода
  }
  return true;
 }
@@ -130,7 +130,7 @@ window.addEventListener('click',ev=>{
   const html=linesBeforeNote(e,ei),metrics=setLineMetrics(exerciseMetrics(e)),cols=workoutFlowNoteCols(e,metrics);
   const root=document.createElement('div');root.innerHTML=html;
   root.querySelector('.set-head')?.remove();
-  root.querySelectorAll('.set-row.set-line').forEach(r=>{r.classList.add('wf-note');r.style.setProperty('--set-cols',cols);r.querySelectorAll('input[data-set]:not([placeholder])').forEach(i=>i.setAttribute('placeholder','—'));});
+  root.querySelectorAll('.set-row.set-line').forEach(r=>{r.classList.add('wf-note');r.style.setProperty('--set-cols',cols);});if(typeof setValuesLook==='function')setValuesLook(root);
   const rows=[...root.querySelectorAll('.set-rows>.set-swipe')];
   rows.forEach((row,si)=>{if(si===rows.length-1)return;
    // Перерыва нет (круги секундомера) — та же линия, сплошная, без подписи (Астамур 26.11.2026).
@@ -347,6 +347,6 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="
   const root=document.createElement('div');root.innerHTML=html;
   const metrics=setLineMetrics(draft.metrics);
   root.querySelector('.plan-set-list>.set-head')?.remove();
-  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,last));r.querySelectorAll('input[data-plan-value]:not([placeholder])').forEach(i=>i.setAttribute('placeholder','—'));});
+  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,last));});if(typeof setValuesLook==='function')setValuesLook(root,draft.sets);
   return root.innerHTML;
  };}

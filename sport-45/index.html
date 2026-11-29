@@ -1274,6 +1274,12 @@ img.sport-icon.is-placeholder{opacity:.55;transform:scale(.82)}
 #exercise-config-form .exercise-timer-settings{border-top:0;padding-top:0;margin:0 0 16px}
 #exercise-config-form .metric-pill,#exercise-config-form .timer-mode-options{height:44px}
 .plan-rest-line .set-name-wrap::before{color:var(--happy-muted)}
+
+/* Тускло — значение с прошлого раза и нули-подсказки; ярко — своё (Астамур 29.11.2026). */
+input.set-prev{color:var(--happy-muted)!important;-webkit-text-fill-color:var(--happy-muted)!important}
+.set-line input::placeholder,.td-set input::placeholder{color:var(--happy-muted)!important;-webkit-text-fill-color:var(--happy-muted)!important;opacity:1}
+/* Числа в «Настроить» были бледными: правило подписи поля (.plan-set-field>span) задевало само поле. */
+.plan-set-field>.sport-metric-input{color:var(--happy-ink)}
 /* Лаборатория Sport · пункты 10, 13–18 (Астамур 15.11.2026): лист занятия, пометки и лента журнала. — Claude */
 .read-set.custom-metrics{grid-template-columns:minmax(76px,auto) repeat(var(--read-fields),minmax(0,1fr))}
 .read-set.custom-metrics .type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -8592,7 +8598,7 @@ setPlanRows=function(draft){
   return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done,false,draft.sets):i<draft.sets.length-1?setPlanDivider():'');
  }).join('');
  const last=draft.sets.at(-1),canRest=!!last&&!last.done&&setRestSeconds(last)==null;
- return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${rows}</div><div class="plan-add-actions plan-add-bar"><button type="button" class="plan-add-btn" data-action="plan-add-rest" ${canRest?'':'disabled'}>+ Перерыв</button><button type="button" class="plan-add-btn" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}>+ Подход</button></div><p class="plan-error form-error" role="alert"></p>`;
+ return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${typeof setValuesLookHtml==='function'?setValuesLookHtml(rows,draft.sets):rows}</div><div class="plan-add-actions plan-add-bar"><button type="button" class="plan-add-btn" data-action="plan-add-rest" ${canRest?'':'disabled'}>+ Перерыв</button><button type="button" class="plan-add-btn" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}>+ Подход</button></div><p class="plan-error form-error" role="alert"></p>`;
 };
 // Строка «Перерыв» → перерыв после строки над ней. Первая строка перерывом стать не может (перерыв идёт после подхода).
 function setRowToRest(sets,i){
@@ -8629,6 +8635,34 @@ window.addEventListener('click',e=>{
 // «+ Перерыв» берёт время последнего перерыва выше; первый перерыв — 1:00. Общего перерыва на упражнение нет (Астамур 28.11.2026).
 function setPrevRestSeconds(sets,i){for(let j=Math.min(i,(sets||[]).length)-1;j>=0;j--){const n=setRestSeconds(sets[j]);if(n!=null)return n;}return 60;}
 addPlanRest=function(draft){const s=draft.sets.at(-1);if(!s||s.done||setRestSeconds(s)!=null)return false;s.restSeconds=setPrevRestSeconds(draft.sets,draft.sets.length-1);return true;};
+
+/* Яркое и тусклое (Астамур 29.11.2026): ярко — то, что ввёл сам (или подход уже отмечен); тускло — значение с прошлого
+   раза. Значений никогда не было — тусклые нули по ширине колонки («0000» м, «000» кг, «00» повт., «00:00»), без «—».
+   Работает в тренировке, в таймере и в «Настроить». */
+const SET_ZERO={distance:'0000',weight:'000',reps:'00',seconds:'00:00'};
+function setValueRef(i,sets){
+ if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key};}
+ if(i.dataset.setTime){const [ei,si]=i.dataset.setTime.split(',');return {s:state.active?.exercises[ei]?.sets[si],key:'seconds'};}
+ if(i.dataset.planValue)return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue};
+ return null;
+}
+function setValuesLook(root,sets){
+ root.querySelectorAll('input[data-set],input[data-set-time],input[data-plan-value]').forEach(i=>{
+  const r=setValueRef(i,sets);if(!r)return;
+  if(SET_ZERO[r.key])i.setAttribute('placeholder',SET_ZERO[r.key]);
+  if(r.key==='seconds'&&!i.readOnly&&!i.hasAttribute('readonly')&&/^0?0:00$/.test(String(i.getAttribute('value')||'').trim()))i.setAttribute('value','');
+  const prev=!!r.s&&!r.s.done&&(r.s.prevKeys||[]).includes(r.key);
+  i.classList.toggle('set-prev',prev);
+ });
+ return root;
+}
+function setValuesLookHtml(html,sets){const d=document.createElement('div');d.innerHTML=html;return setValuesLook(d,sets).innerHTML;}
+// Вписал своё — значение перестаёт быть «прошлым» и становится ярким.
+window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-set],input[data-set-time]')||String(i.value).trim()==='')return;const r=setValueRef(i);if(r?.s?.prevKeys){r.s.prevKeys=r.s.prevKeys.filter(k=>k!==r.key);if(!r.s.prevKeys.length)delete r.s.prevKeys;}i.classList.remove('set-prev');},true);
+window.addEventListener('input',ev=>{const i=ev.target;if(i?.classList?.contains('set-prev'))i.classList.remove('set-prev');},true);
+// Нажал поле — оно пустеет, а прежнее значение видно тускло подсказкой; ушёл — снова нули-подсказка.
+window.addEventListener('focusin',ev=>{const i=ev.target;if(!i?.matches?.('input[data-set],input[data-set-time],input[data-plan-value]')||i.readOnly||String(i.value).trim()==='')return;i.dataset.zero=i.getAttribute('placeholder')||'';i.setAttribute('placeholder',i.value);},true);
+window.addEventListener('focusout',ev=>{const i=ev.target;if(i?.dataset?.zero==null)return;i.setAttribute('placeholder',i.dataset.zero);delete i.dataset.zero;},true);
 
 /* Заголовок дня в ленте (решение 24.11.2026): «Сегодня», «Вчера», дальше «пн, 22 ноября». */
 function feedDayText(d){const t=dayNow(),y=new Date(t+'T12:00:00Z');y.setUTCDate(y.getUTCDate()-1);return d===t?'Сегодня':d===y.toISOString().slice(0,10)?'Вчера':ruDateText(d)}
@@ -9449,7 +9483,7 @@ function workoutFlowApplyLast(e){
  for(const s of e.sets||[]){
   if(s.done)continue;
   const list=byType[s.type]||byType.main||last,i=seen[s.type]=(seen[s.type]??-1)+1,src=list[Math.min(i,list.length-1)];
-  for(const k of metrics)if(Number(src[k])>0){s[k]=src[k];if(k==='weight')s.weightEdited=true;}   // вес прошлого раза не перезаписывается весом соседнего подхода
+  for(const k of metrics)if(Number(src[k])>0){s[k]=src[k];if(k==='weight')s.weightEdited=true;(s.prevKeys??=[]).includes(k)||s.prevKeys.push(k);}   // prevKeys: значение с прошлого раза — показываем тускло   // вес прошлого раза не перезаписывается весом соседнего подхода
  }
  return true;
 }
@@ -9552,7 +9586,7 @@ window.addEventListener('click',ev=>{
   const html=linesBeforeNote(e,ei),metrics=setLineMetrics(exerciseMetrics(e)),cols=workoutFlowNoteCols(e,metrics);
   const root=document.createElement('div');root.innerHTML=html;
   root.querySelector('.set-head')?.remove();
-  root.querySelectorAll('.set-row.set-line').forEach(r=>{r.classList.add('wf-note');r.style.setProperty('--set-cols',cols);r.querySelectorAll('input[data-set]:not([placeholder])').forEach(i=>i.setAttribute('placeholder','—'));});
+  root.querySelectorAll('.set-row.set-line').forEach(r=>{r.classList.add('wf-note');r.style.setProperty('--set-cols',cols);});if(typeof setValuesLook==='function')setValuesLook(root);
   const rows=[...root.querySelectorAll('.set-rows>.set-swipe')];
   rows.forEach((row,si)=>{if(si===rows.length-1)return;
    // Перерыва нет (круги секундомера) — та же линия, сплошная, без подписи (Астамур 26.11.2026).
@@ -9769,7 +9803,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="
   const root=document.createElement('div');root.innerHTML=html;
   const metrics=setLineMetrics(draft.metrics);
   root.querySelector('.plan-set-list>.set-head')?.remove();
-  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,last));r.querySelectorAll('input[data-plan-value]:not([placeholder])').forEach(i=>i.setAttribute('placeholder','—'));});
+  root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{const last=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'34px';r.classList.add('wf-note');r.style.setProperty('--set-cols',workoutFlowNoteCols({id:draft.id,sets:draft.sets},metrics).replace(/46px$/,last));});if(typeof setValuesLook==='function')setValuesLook(root,draft.sets);
   return root.innerHTML;
  };}
 
@@ -9842,13 +9876,14 @@ function tdialRows(e,ei,p,status){
   // Строки как в тренировке (Астамур 28.11.2026): те же колонки и порядок (время последним), «—» в пустом поле,
   // перерыв — строкой с номером после своего подхода.
   const units={weight:'кг',reps:'повт.',distance:'м'},cols=typeof workoutFlowNoteCols==='function'?workoutFlowNoteCols(e,metrics).replace(/46px$/,'44px'):'';
-  return e.sets.map((s,si)=>{
+  const html=e.sets.map((s,si)=>{
     const name=setLabelText(e.sets,si),isLive=si===live;
     const time=isLive?`<b class="td-time live" data-tdial-live="${si}">${playerDisplay(tdialLiveSeconds(e,p,status),p.mode!=='stopwatch')}</b>`:`<span class="td-time">${setTimeInput(e,ei,si,s)}</span>`;
-    const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?time:setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:2000,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)).replace(/<input(?![^>]*placeholder)/,'<input placeholder="—"'))).join('');
+    const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?time:setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:2000,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
     const rest=setRestSeconds(s)!=null||(si===e.sets.length-1&&s.restAfter)?(typeof wfRestRow==='function'?wfRestRow(e,ei,si,setRestSeconds(s)??60):''):'';
     return `<div class="td-set${isLive?' is-live':''}${s.done?' is-done':''}"${cols?` style="grid-template-columns:${cols}"`:''}><span class="td-name${isLive?' is-live':''}">${esc(name)}</span>${cells}<button type="button" class="td-check${s.done?' done':''}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}">${TDIAL_ICON.check}</button></div>${rest}`;
   }).join('');
+  return typeof setValuesLookHtml==='function'?setValuesLookHtml(html):html;
 }
 function tdialModeBlock(down,attr){return `<div class="td-mode"><span class="td-mode-words" aria-hidden="true"><b class="${down?'on':''}">Таймер</b><b class="${down?'':'on'}">Секундомер</b></span><label class="td-split td-mode-sw"><input type="checkbox" role="switch" ${attr} ${down?'':'checked'} aria-label="Секундомер вместо таймера"><span class="td-switch" aria-hidden="true"><span></span></span></label></div>`;}
 function tdialBody(ei){

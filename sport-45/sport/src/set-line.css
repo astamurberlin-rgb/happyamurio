@@ -91,3 +91,9 @@
 #exercise-config-form .exercise-timer-settings{border-top:0;padding-top:0;margin:0 0 16px}
 #exercise-config-form .metric-pill,#exercise-config-form .timer-mode-options{height:44px}
 .plan-rest-line .set-name-wrap::before{color:var(--happy-muted)}
+
+/* Тускло — значение с прошлого раза и нули-подсказки; ярко — своё (Астамур 29.11.2026). */
+input.set-prev{color:var(--happy-muted)!important;-webkit-text-fill-color:var(--happy-muted)!important}
+.set-line input::placeholder,.td-set input::placeholder{color:var(--happy-muted)!important;-webkit-text-fill-color:var(--happy-muted)!important;opacity:1}
+/* Числа в «Настроить» были бледными: правило подписи поля (.plan-set-field>span) задевало само поле. */
+.plan-set-field>.sport-metric-input{color:var(--happy-ink)}
