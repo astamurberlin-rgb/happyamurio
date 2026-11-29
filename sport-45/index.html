@@ -2932,8 +2932,13 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .rd-two{grid-template-columns:1fr;row-gap:2px;padding-bottom:var(--happy-space-8,8px)}
 .rd-vals{display:grid;grid-template-columns:repeat(var(--rd-cols),minmax(0,1fr));justify-items:end}
 .rd-units{display:grid;grid-template-columns:repeat(var(--rd-cols),minmax(0,1fr));justify-items:end;margin-top:var(--happy-space-8,8px);font-size:12px;color:var(--happy-muted)}
+.rd-inline .rd-vals{grid-template-columns:repeat(2,80px)}
+.rd-units-inline{grid-template-columns:minmax(0,1fr) repeat(2,80px)}
 .rd-rest{position:relative}
 .rd-row+.rd-row,.rd-row+.rd-units{border-top:1px solid var(--happy-row-divider)}
+/* Итог: плашка «перерыв» на линии не прижимается к числам — по 12px воздуха сверху и снизу (Астамур 29.11.2026). */
+.rd-row:has(+.rd-rest){padding-bottom:var(--happy-space-12,12px)}
+.rd-rest+.rd-row{padding-top:var(--happy-space-12,12px)}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -10038,15 +10043,16 @@ function wfPlanSyncCard(box){
 for(const type of ['click','change','input','pointerup'])window.addEventListener(type,ev=>{const box=ev.target.closest?.('[data-wf-plan-sync]');if(box)setTimeout(()=>wfPlanSyncCard(box),60);},true);
 
 /* Итог тренировки и журнал — те же строки, что в тренировке, только без птичек и без ввода (Астамур 29.11.2026).
- * Одно значение — всё в одну строку. Два и больше — подписи единиц один раз сверху, «N Подход», под ним числа.
+ * Одно или два значения — всё в одну строку с подходом (два: подписи единиц сверху). Три и больше — подписи единиц один раз сверху, «N Подход», под ним числа.
  * Перерыв — та же плашка «перерыв 1:00» на линии между подходами. */
 function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?sportDurationValue(n):fmt(n)):'';}
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
  const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small>×</small>':''}</span>`;};
  if(metrics.length<2)return `<div class="rd-row rd-one"><span class="rd-name">${name}</span>${metrics.map(k=>val(k,true)).join('')}</div>`;
- const head=index===0?`<div class="rd-units" style="--rd-cols:${metrics.length}">${metrics.map(k=>`<span>${esc(k==='seconds'?'м:с':setLineUnit(k,e.id))}</span>`).join('')}</div>`:'';
- return `${head}<div class="rd-row rd-two"><span class="rd-name">${name}</span><span class="rd-vals" style="--rd-cols:${metrics.length}">${metrics.map(k=>val(k,false)).join('')}</span></div>`;
+ const inline=metrics.length===2;
+ const head=index===0?`<div class="rd-units${inline?' rd-units-inline':''}" style="--rd-cols:${metrics.length}">${inline?'<span></span>':''}${metrics.map(k=>`<span>${esc(k==='seconds'?'м:с':setLineUnit(k,e.id))}</span>`).join('')}</div>`:'';
+ return `${head}<div class="rd-row ${inline?'rd-inline':'rd-two'}"><span class="rd-name">${name}</span><span class="rd-vals" style="--rd-cols:${metrics.length}">${metrics.map(k=>val(k,false)).join('')}</span></div>`;
 };
 renderReadRest=function(s,last=false){const seconds=displayedRestSeconds(s);if(seconds==null||last&&Math.round(seconds)===0)return '';return `<div class="wf-rest-row rd-rest"><span class="wf-rest-line"><span>перерыв <b class="wf-rest-time">${s.restUp&&!Number.isFinite(s.restActualSeconds)?'от 0':sportDurationValue(seconds)}</b></span></span></div>`;};
 

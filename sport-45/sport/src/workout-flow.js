@@ -480,15 +480,16 @@ function wfPlanSyncCard(box){
 for(const type of ['click','change','input','pointerup'])window.addEventListener(type,ev=>{const box=ev.target.closest?.('[data-wf-plan-sync]');if(box)setTimeout(()=>wfPlanSyncCard(box),60);},true);
 
 /* Итог тренировки и журнал — те же строки, что в тренировке, только без птичек и без ввода (Астамур 29.11.2026).
- * Одно значение — всё в одну строку. Два и больше — подписи единиц один раз сверху, «N Подход», под ним числа.
+ * Одно или два значения — всё в одну строку с подходом (два: подписи единиц сверху). Три и больше — подписи единиц один раз сверху, «N Подход», под ним числа.
  * Перерыв — та же плашка «перерыв 1:00» на линии между подходами. */
 function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?sportDurationValue(n):fmt(n)):'';}
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
  const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small>×</small>':''}</span>`;};
  if(metrics.length<2)return `<div class="rd-row rd-one"><span class="rd-name">${name}</span>${metrics.map(k=>val(k,true)).join('')}</div>`;
- const head=index===0?`<div class="rd-units" style="--rd-cols:${metrics.length}">${metrics.map(k=>`<span>${esc(k==='seconds'?'м:с':setLineUnit(k,e.id))}</span>`).join('')}</div>`:'';
- return `${head}<div class="rd-row rd-two"><span class="rd-name">${name}</span><span class="rd-vals" style="--rd-cols:${metrics.length}">${metrics.map(k=>val(k,false)).join('')}</span></div>`;
+ const inline=metrics.length===2;
+ const head=index===0?`<div class="rd-units${inline?' rd-units-inline':''}" style="--rd-cols:${metrics.length}">${inline?'<span></span>':''}${metrics.map(k=>`<span>${esc(k==='seconds'?'м:с':setLineUnit(k,e.id))}</span>`).join('')}</div>`:'';
+ return `${head}<div class="rd-row ${inline?'rd-inline':'rd-two'}"><span class="rd-name">${name}</span><span class="rd-vals" style="--rd-cols:${metrics.length}">${metrics.map(k=>val(k,false)).join('')}</span></div>`;
 };
 renderReadRest=function(s,last=false){const seconds=displayedRestSeconds(s);if(seconds==null||last&&Math.round(seconds)===0)return '';return `<div class="wf-rest-row rd-rest"><span class="wf-rest-line"><span>перерыв <b class="wf-rest-time">${s.restUp&&!Number.isFinite(s.restActualSeconds)?'от 0':sportDurationValue(seconds)}</b></span></span></div>`;};
 

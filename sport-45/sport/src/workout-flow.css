@@ -283,5 +283,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .rd-two{grid-template-columns:1fr;row-gap:2px;padding-bottom:var(--happy-space-8,8px)}
 .rd-vals{display:grid;grid-template-columns:repeat(var(--rd-cols),minmax(0,1fr));justify-items:end}
 .rd-units{display:grid;grid-template-columns:repeat(var(--rd-cols),minmax(0,1fr));justify-items:end;margin-top:var(--happy-space-8,8px);font-size:12px;color:var(--happy-muted)}
+.rd-inline .rd-vals{grid-template-columns:repeat(2,80px)}
+.rd-units-inline{grid-template-columns:minmax(0,1fr) repeat(2,80px)}
 .rd-rest{position:relative}
 .rd-row+.rd-row,.rd-row+.rd-units{border-top:1px solid var(--happy-row-divider)}
+/* Итог: плашка «перерыв» на линии не прижимается к числам — по 12px воздуха сверху и снизу (Астамур 29.11.2026). */
+.rd-row:has(+.rd-rest){padding-bottom:var(--happy-space-12,12px)}
+.rd-rest+.rd-row{padding-top:var(--happy-space-12,12px)}
