@@ -1683,7 +1683,9 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
   <section class="screen dc-rules-screen" data-screen="day-chat-rules" aria-labelledby="day-chat-rules-title">
     <div class="grip care-grip" role="button" tabindex="0" data-care-close="day-chat" aria-label="Назад в чат"><i></i></div>
     <div class="top"><h1 id="day-chat-rules-title">Правила бота</h1></div>
-    <p>Назови раздел дня и своё самочувствие. Я беру шкалы и подписи из твоего Day. Если подходит несколько вариантов, спрошу.</p>
+    <p>«После обеда» — это «Обед». «До обеда» — предыдущий раздел в твоём порядке на этот день.</p>
+    <p>Без даты отмечу за сегодня. Без раздела — в «Сейчас». Если скажешь «вчера», возьму вчерашнюю дату и уточню раздел, если ты его не назвал.</p>
+    <p>Можно назвать сразу два ощущения. Понятное отмечу по твоим шкалам. Если слово неясно, покажу, что сохранил, и спрошу об остальном.</p>
     <p>После записи покажу дату, раздел и отметку. Кнопка «Отменить» вернёт прежнее значение.</p>
     <p>Фразы разбираются на устройстве. Отметка сохраняется в аккаунт Day.</p>
   </section>
@@ -6568,6 +6570,7 @@ function renderAll(){
 <link rel="stylesheet" href="./day-bot/chat.css">
 <script src="./day-bot/words.js"></script>
 <script src="./day-bot/parser.js"></script>
+<script src="./day-bot/marks.js"></script>
 <script src="./day-bot/chat.js"></script>
 </body>
 </html>

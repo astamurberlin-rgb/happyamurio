@@ -1,35 +1,103 @@
-/* Возвращает только кандидатов. Неразобранный остаток запрещает запись. */
-function dayScaleParse(raw,sections,metrics,words) {
-  const clean=s=>String(s).toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\p{N}+−-]+/gu,' ').trim().replace(/\s+/g,' ');
-  const wrap=s=>' '+clean(s)+' ';
-  const parts=raw.toLowerCase().split(words.correction);
-  if(parts.length>2||/[?«»"]/u.test(raw)) return [];
-  const original=wrap(parts[0]), corrected=parts.length===2?wrap(parts[1]):null;
-  const has=(text,name)=>clean(name)&&text.includes(wrap(name));
-  const remove=(text,items)=>items.filter(Boolean).sort((a,b)=>b.length-a.length).reduce((s,t)=>s.replaceAll(wrap(t),' '),text);
-  const all=[];
-  for(const section of sections){
-    const names=[section.t,section.w,...(words.sections[section.k]||[])].filter(Boolean);
-    for(const metric of metrics.filter(m=>section.scales?.includes(m.k))){
-      const mn=[metric.t,...(words.metrics[metric.k]||[])];
-      const step=Number.isInteger(metric.lo)&&Number.isInteger(metric.hi);
-      const labels=step?Array.from({length:metric.hi-metric.lo+1},(_,i)=>metric.w?.[i]||String(metric.lo+i)):metric.w||[];
-      const choices=labels.map((label,i)=>({label,value:step?metric.lo+i:1+6*i/Math.max(labels.length-1,1)}));
-      const aliases=label=>[label,...(words.labels[label]||[])];
-      const stripped=remove(remove(original,names),mn);
-      let found=false;
-      for(const choice of choices){
-        const target=corrected||stripped;
-        if(!aliases(choice.label).some(w=>has(target,w)))continue;
-        if(remove(remove(target,aliases(choice.label)),words.fillers).trim())continue;
-        if(corrected && !choices.some(c=>aliases(c.label).some(w=>has(stripped,w))&&!remove(remove(stripped,aliases(c.label)),words.fillers).trim()))continue;
-        all.push({section,metric,choice});found=true;
-      }
-      if(!corrected&&!found&&mn.some(w=>has(original,w))&&!remove(stripped,words.fillers).trim()){
-        for(const choice of choices)all.push({section,metric,choice});
-      }
+/* Разбор не создаёт записей. Все варианты сохраняют привязку к живым шкалам. */
+const DaySpeech=(()=>{
+  const clean=text=>String(text).toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\p{N}+−-]+/gu,' ').trim().replace(/\s+/g,' ');
+  const has=(text,phrase)=>phrase&&(' '+text+' ').includes(' '+clean(phrase)+' ');
+  function without(text,phrases){
+    for(const phrase of phrases.filter(Boolean).sort((a,b)=>b.length-a.length)){
+      text=(' '+text+' ').replaceAll(' '+clean(phrase)+' ',' ').trim();
     }
+    return text;
   }
-  return all;
-}
-if(typeof module!=='undefined')module.exports=dayScaleParse;
+  function dateHints(text,w){
+    return Object.keys(w.dates).filter(key=>w.dates[key].some(p=>has(clean(text),p)));
+  }
+  function target(text,sections,words){
+    const phrases=new Map();
+    function add(phrase, section){
+      const key=clean(phrase);
+      if(!phrases.has(key))phrases.set(key,new Set());
+      phrases.get(key).add(section);
+    }
+    for(const [index,s] of sections.entries()){
+      for(const p of [s.t,s.w,...(words.sections[s.k]||[])].filter(Boolean))add(p,s);
+      for(const p of words.before[s.k]||[])add(p,sections[index-1]||null);
+    }
+    const targets=new Set();
+    for(const [phrase,matches] of [...phrases].sort(([a],[b])=>b.length-a.length)){
+      if(!has(text,phrase))continue;
+      for(const match of matches)targets.add(match);
+      text=without(text,[phrase]);
+    }
+    return {text:without(text,words.now),targets:[...targets]};
+  }
+  function choices(metric){
+    const step=Number.isInteger(metric.lo)&&Number.isInteger(metric.hi);
+    const labels=step?Array.from({length:metric.hi-metric.lo+1},(_,i)=>metric.w?.[i]||String(metric.lo+i)):metric.w||[];
+    return labels.map((label,i)=>({metric,label,value:step?metric.lo+i:1+6*i/Math.max(labels.length-1,1)}));
+  }
+  function interpret(text,section,metrics,w){
+    const active=metrics.filter(m=>section.scales?.includes(m.k));
+    const matches=[];
+    for(const metric of active){
+      const names=[metric.t,...(w.metrics[metric.k]||[])];
+      const rest=without(text,names), options=choices(metric);
+      for(const option of options){
+        const aliases=[option.label,...(w.labels[option.label]||[])];
+        if(aliases.some(a=>has(rest,a))&&!without(without(rest,aliases),w.fillers)){
+          matches.push(option);
+        }
+      }
+      if(!rest&&text)matches.push(...options);
+    }
+    if(matches.length)return {options:matches};
+    for(const rule of w.readings){
+      const definition=metrics.find(m=>m.k===rule.metric);
+      const named=without(text,[definition?.t,...(w.metrics[rule.metric]||[])]);
+      if(!rule.pattern.test(text)&&!rule.pattern.test(named))continue;
+      const metric=active.find(m=>m.k===rule.metric);
+      if(!metric)return {missing:metrics.find(m=>m.k===rule.metric)?.t||({energy:'Энергия',anx:'Тревожность'})[rule.metric]};
+      const all=choices(metric);
+      const exact=all.filter(o=>o.label===rule.label);
+      return {options:exact.length?exact:all,confirm:rule.confirm};
+    }
+    return null;
+  }
+  function parse(raw,sections,current,metrics,w,{yesterday=false,selected=null}={}){
+    if(/[?«»"]/u.test(raw)||w.blocked.test(clean(raw))||w.replies.includes(clean(raw)))return {};
+    const correction=raw.toLowerCase().split(w.correction);
+    if(correction.length>2)return {};
+    // Сначала пробуем высказывание целиком: запятая после «запиши» или «вчера»
+    // не отделяет второе ощущение. Для сложной фразы сохраняем границы её частей.
+    const pieces=correction[0].split(w.join);
+    let targets=[], parts=[];
+    for(const piece of pieces){
+      let text=without(clean(piece),[...w.introductions,...Object.values(w.dates).flat()]);
+      const route=target(text,sections,w);
+      targets.push(...route.targets);
+      if(route.text)parts.push(route.text);
+    }
+    targets=[...new Set(targets)];
+    if(targets.length>1)return {conflict:true};
+    const section=selected||targets[0]||(!yesterday&&!targets.length?current:null);
+    if(!parts.length)return {};
+    if(!section){
+      const possible=sections.some(s=>parts.every(p=>interpret(p,s,metrics,w))||interpret(parts.join(' '),s,metrics,w));
+      return possible?{needsSection:true}:{};
+    }
+    const read=text=>interpret(text,section,metrics,w);
+    const joined=read(parts.join(' '));
+    let intents=joined?[joined]:parts.map(read);
+    if(intents.some(i=>!i))return {};
+    if(correction.length===2){
+      const fix=read(without(clean(correction[1]),w.introductions));
+      if(!fix?.options||intents.length!==1||!intents[0].options)return {};
+      const keys=new Set(intents[0].options.map(o=>o.metric.k));
+      const options=fix.options.filter(o=>keys.has(o.metric.k));
+      if(!options.length)return {};
+      intents=[{...fix,options}];
+    }
+    return {section,intents};
+  }
+  return {parse,clean,dateHints};
+})();
+if(typeof module!=='undefined')module.exports=DaySpeech;

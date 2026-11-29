@@ -1,0 +1,116 @@
+/* Запись через те же функции Day, что использует колесо самочувствия. */
+const DayChatMarks = (() => {
+  const copy = HappyCare.copy;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function available(date) {
+    if (!DayData.signedIn() || RO || DayData.outdated()) return 'Для записи нужен доступ к аккаунту в текущей версии Day.';
+    if (DB.days[date]?.locked) return 'Этот день закрыт. Открой замок, чтобы изменить отметку.';
+    if (date > todayISO()) return 'Будущий день пока нельзя отметить.';
+    return '';
+  }
+
+  function check(date) {
+    const message = available(date);
+    if (message) throw Error(message);
+  }
+
+  function changeDay(date, change) {
+    check(date);
+    const original = DB.days[date];
+    if (original) DB.days[date] = copy(original);
+    try {
+      change();
+      if (!saveNow()) throw Error('Не удалось сохранить отметку.');
+    } catch (e) {
+      if (original) DB.days[date] = original;
+      else delete DB.days[date];
+      throw e;
+    }
+    renderDay();
+  }
+
+  function sections(date) {
+    const weekday = new Date(date + 'T12:00:00').getDay();
+    return DB.sections.filter(s => !s.days?.length || s.days.includes(weekday));
+  }
+
+  function current() {
+    return {...DB.selfCare.checkinSection, t:'Сейчас'};
+  }
+
+  function saveSection(date, key, rows) {
+    const before = copy(DB.days[date]?.cp?.[key] || {});
+    const changed = rows.filter(r => before[r.metric.k] !== r.value);
+    if (!changed.length) return {};
+    const visit = {id:HappyCare.uid()}, now = {t:nowHM(), ms:Date.now()};
+    const edited = {...before};
+    for (const row of changed) edited[row.metric.k] = row.value;
+    changeDay(date, () => {
+      day(date).cp[key] = HappyCare.editSection(before, before, edited, visit, now);
+    });
+    return {undo() {
+      changeDay(date, () => {
+        const cp = day(date).cp, live = cp[key];
+        if (changed.some(r => live?.[r.metric.k] !== r.value || live.at?.[r.metric.k]?.ms !== now.ms)) {
+          throw Error('Эта отметка уже изменилась.');
+        }
+        const remaining = copy(live);
+        for (const {metric} of changed) {
+          if (Object.hasOwn(before, metric.k)) continue;
+          delete remaining[metric.k];
+          if (remaining.at) delete remaining.at[metric.k];
+        }
+        const restored = HappyCare.editSection(remaining, before, before, copy(visit), now);
+        if (restored) cp[key] = restored;
+        else delete cp[key];
+      });
+    }};
+  }
+
+  let lastMoment = null;
+
+  function saveMoment(date, section, rows, receipt) {
+    const list = HappyCare.readDay(DB, date).checkins;
+    const latest = list.at(-1);
+    if (!receipt && latest && latest.time === nowHM() && lastMoment?.date === date &&
+        same(latest, lastMoment.record) && rows.length === Object.keys(latest.metricValues).length &&
+        rows.every(r => latest.metricValues[r.metric.k] === r.value)) {
+      return {moment:copy(latest)};
+    }
+    const id = receipt?.id || HappyCare.uid();
+    const find = () => HappyCare.readDay(DB, date).checkins.find(x => x.id === id);
+    const previous = find();
+    if (receipt && !same(previous, receipt)) throw Error('Отметка «Сейчас» уже изменилась. Повтори фразу.');
+    const before = previous && copy(previous);
+    const checkpoint = {time:before?.time || nowHM(), ...before?.metricValues};
+    for (const row of rows) checkpoint[row.metric.k] = row.value;
+    let saved;
+    changeDay(date, () => {
+      saved = copy(HappyCare.saveSectionCheckin(DB, date, id, checkpoint, DB.metrics, section));
+    });
+    lastMoment = {date, record:saved};
+    return {moment:saved, undo() {
+      changeDay(date, () => {
+        if (!same(find(), saved)) throw Error('Эта отметка уже изменилась. Сначала отмени более позднюю правку.');
+        const list = HappyCare.dayData(DB, date).checkins;
+        const index = list.findIndex(x => x.id === id);
+        if (before) list[index] = copy(before);
+        else list.splice(index, 1);
+      });
+    }};
+  }
+
+  function save(date, section, rows, receipt) {
+    check(date);
+    const moment = section.k === 'care_current';
+    const live = moment ? current() : sections(date).find(s => s.k === section.k);
+    if (!live || rows.some(({metric}) => !live.scales.includes(metric.k) ||
+        !same(DB.metrics.find(m => m.k === metric.k), metric) || pastOf(metric, date))) {
+      throw Error('Настройки шкалы изменились. Проверь её подписи в разделе.');
+    }
+    return moment ? saveMoment(date, live, rows, receipt) : saveSection(date, section.k, rows);
+  }
+
+  return {available, sections, current, save};
+})();

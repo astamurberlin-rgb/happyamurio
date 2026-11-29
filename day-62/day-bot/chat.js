@@ -13,85 +13,142 @@
   function button(box,text,action){
     const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;let group=box.querySelector('.dc-options');if(!group){group=document.createElement('div');group.className='dc-options';box.append(group);}group.append(b);thread.scrollTop=thread.scrollHeight;return b;
   }
-  function available(date){
-    if(!DayData.signedIn()||RO||DayData.outdated())return 'Для записи нужен доступ к аккаунту в текущей версии Day.';
-    if(DB.days[date]?.locked)return 'Этот день закрыт. Открой замок, чтобы изменить отметку.';
-    if(date>todayISO())return 'Будущий день пока нельзя отметить.';
-    return '';
-  }
-  function write(date,key,make){
-    const message=available(date);if(message)throw Error(message);
-    const cp=day(date).cp,old=cp[key],next=make(old||{});
-    if(next)cp[key]=next;else delete cp[key];
-    try{if(!saveNow())throw Error('Не удалось сохранить.');}
-    catch(error){if(old)cp[key]=old;else delete cp[key];throw error;}
-    renderDay();
-  }
-  function commit(date,row){
-    const {section,metric,choice}=row,key=metric.k;
-    const liveMetric=DB.metrics.find(m=>m.k===key),liveSection=DB.sections.find(s=>s.k===section.k);
-    if(!liveSection?.scales.includes(key)||JSON.stringify(liveMetric)!==JSON.stringify(metric)||pastOf(liveMetric,date)){
-      bubble('Настройка шкалы изменилась. Открой раздел и проверь её подписи.');return;
+  function ask(prompt, options) {
+    const box = bubble(prompt);
+    pending = options;
+    const marker = turn;
+    for (const opt of options) {
+      button(box, opt.name, () => { if (marker === turn) submit(opt.name, opt); }).dataset.choice = '';
     }
-    const visit={id:crypto.randomUUID()},now={t:nowHM(),ms:Date.now()};
-    let before;
-    const place=ruDate(date)+' · '+section.t+' · '+metric.t;
-    try{
-      if(DB.days[date]?.cp?.[section.k]?.[key]===choice.value){bubble(place+'\nУже отмечено: '+choice.label+'.');return;}
-      write(date,section.k,current=>{
-        before=copy(current);
-        return HappyCare.editSection(current,before,{...before,[key]:choice.value},visit,now);
-      });
-      const box=bubble('Сохранено · '+ruDate(date));const line=document.createElement('strong');
-      line.textContent=section.t+' → '+metric.t+' → '+choice.label;box.append(line);
-      const undo=button(box,'Отменить',()=>{
-        try{
-          write(date,section.k,current=>{
-            if(current[key]!==choice.value||current.at?.[key]?.ms!==now.ms)throw Error('Эта отметка уже изменилась.');
-            const restored=copy(current);
-            if(!Object.hasOwn(before,key)){
-              delete restored[key];
-              if(restored.at)delete restored.at[key];
-            }
-            return HappyCare.editSection(restored,before,before,visit,now);
-          });
-          undo.remove();box.firstChild.textContent='Отменено · '+ruDate(date);
-          line.textContent=section.t+' → '+metric.t;bubble('Вернул прежнее состояние шкалы.');
-        }catch(e){bubble(e.message);}
-      });
-    }catch(e){bubble(e.message+' Фраза осталась в чате.');}
   }
-  function narrow(date,rows){
-    for(const [group,prompt] of [['section','В каком разделе отметить?'],['metric','Какую шкалу выбрать?'],['choice','Какую отметку поставить?']]){
-      const options=new Map();
-      for(const r of rows){const k=r[group].k??r[group].value;if(!options.has(k))options.set(k,{name:r[group].t??r[group].label,rows:[]});options.get(k).rows.push(r);}
-      if(options.size<2)continue;
-      const box=bubble(prompt);pending={date,options:[...options.values()]};
-      const marker=turn;
-      for(const opt of pending.options)button(box,opt.name,()=>{if(marker===turn)submit(opt.name);}).dataset.choice='';
+
+  function commit(context, rows) {
+    const {date, section} = context;
+    const receipt = DayChatMarks.save(date, section, rows, context.moment);
+    if (receipt.moment) context.moment = receipt.moment;
+    const box = bubble((receipt.undo ? 'Сохранено' : 'Уже отмечено') + ' · ' + ruDate(date));
+    for (const {metric, label} of rows) {
+      const line = document.createElement('strong');
+      line.textContent = section.t + ' → ' + metric.t + ' → ' + label;
+      box.append(line);
+    }
+    if (receipt.undo) button(box, 'Отменить', () => {
+      try {
+        receipt.undo();
+        box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + section.t;
+        if (pending?.context === context) {
+          pending = null;
+          thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
+        }
+      } catch (e) { bubble(e.message); }
+    });
+  }
+
+  function choose(context, intents) {
+    const groups = new Map(), questions = [];
+    for (const intent of intents) {
+      if (intent.missing) {
+        bubble('В разделе «' + context.section.t + '» нет шкалы «' + intent.missing + '». Это ощущение осталось в чате.');
+        continue;
+      }
+      if (!intent.options.length) continue;
+      const keys = new Set(intent.options.map(o => o.metric.k));
+      if (keys.size > 1) { questions.push(intent); continue; }
+      const key = intent.options[0].metric.k;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(intent);
+    }
+    const ready = [];
+    for (const group of groups.values()) {
+      const precise = group.filter(i => i.options.length === 1 && !i.confirm);
+      const options = [...new Map(group.flatMap(i => i.options).map(o => [o.value, o])).values()];
+      if (precise.length && options.length === 1) ready.push(options[0]);
+      else questions.push({options, confirm:group[0].confirm});
+    }
+    if (ready.length) commit(context, ready);
+
+    function next() {
+      const intent = questions.shift();
+      if (!intent) return;
+      const options = intent.options;
+      const metrics = new Map(options.map(o => [o.metric.k, o.metric]));
+      function show(prompt, actions) {
+        ask(prompt, actions);
+        pending.context = context;
+      }
+      function select(list) {
+        if (list.length === 1) { commit(context, list); next(); return; }
+        show('Как отметить шкалу «' + list[0].metric.t + '»?', list.map(o => ({
+          name:o.label, run:() => { commit(context, [o]); next(); }
+        })));
+      }
+      if (intent.confirm) {
+        show(intent.confirm + ' Энергия пока не записана.', [
+          {name:'Да', run:() => select(options)},
+          {name:'Нет', run:() => { bubble('Энергию пропустил.'); next(); }}
+        ]);
+      } else if (metrics.size > 1) {
+        show('Какую шкалу ты имеешь в виду?', [...metrics.values()].map(m => ({
+          name:m.t, run:() => select(options.filter(o => o.metric.k === m.k))
+        })));
+      } else select(options);
+    }
+    next();
+  }
+
+  function processPhrase(answer, clock = new Date()) {
+    const hints = DaySpeech.dateHints(answer, DayScaleWords);
+    if (hints.length > 1 && DayScaleWords.uncertainDate.test(answer)) {
+      const plain = answer.replace(DayScaleWords.uncertainDate, '');
+      ask('За какой день поставить отметку?', ['Сегодня', 'Вчера'].map(name => ({
+        name, run:() => processPhrase(name + ' ' + plain, new Date(clock))
+      })));
       return;
     }
-    commit(date,rows[0]);
+    if (hints.length > 1) {
+      bubble('Ты назвал два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.');
+      return;
+    }
+    const yesterday = hints.includes('yesterday');
+    if (yesterday) clock.setDate(clock.getDate() - 1);
+    const date = isoOf(clock), sections = DayChatMarks.sections(date);
+    const message = DayChatMarks.available(date);
+    if (message) { bubble(message + ' Фраза осталась в чате.'); return; }
+
+    function route(selected = null) {
+      const parsed = DaySpeech.parse(answer, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday, selected});
+      if (parsed.conflict) {
+        bubble('Ты назвал несколько разделов. Пришли отдельную фразу для каждого. Ничего не записано.');
+      } else if (parsed.needsSection && sections.length) {
+        ask(ruDate(date) + ' · В каком разделе отметить?', sections.map(s => ({name:s.t, run:() => route(s)})));
+      } else if (parsed.section && parsed.intents) {
+        choose({date, section:parsed.section}, copy(parsed.intents));
+      } else {
+        bubble('Не разобрал, какую отметку поставить. Фраза осталась в чате.');
+      }
+    }
+    route();
   }
-  function submit(text){
-    const answer=text.trim();if(!answer)return;
-    clear.hidden=false;
-    const prior=pending;pending=null;turn++;thread.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=true;});
-    field.value='';send.disabled=true;bubble(answer,true);
-    if(DayScaleWords.distress.test(answer)){
-      bubble('Мне жаль, что тебе сейчас так тяжело. Если есть риск навредить себе, позвони в местную экстренную службу или попроси кого-то рядом побыть с тобой. Твои слова пока в чате.');return;
+
+  function submit(text, chosen = null) {
+    const answer = text.trim();
+    if (!answer) return;
+    const prior = pending;
+    pending = null; turn++;
+    thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
+    clear.hidden = false; field.value = ''; send.disabled = true;
+    bubble(answer, true);
+    if (DayScaleWords.distress.test(answer)) {
+      bubble('Мне жаль, что тебе сейчас так тяжело. Если есть риск навредить себе, позвони в местную экстренную службу или попроси кого-то рядом побыть с тобой. Твои слова пока в чате.');
+      return;
     }
-    if(prior){
-      const picked=prior.options.find(x=>x.name.toLocaleLowerCase('ru')===answer.toLocaleLowerCase('ru'));
-      if(picked){narrow(prior.date,picked.rows);return;}
-    }
-    const d=new Date();if(/(?:^|\s)вчера(?:\s|[,.:]|$)/iu.test(answer))d.setDate(d.getDate()-1);
-    const date=isoOf(d), message=available(date);
-    if(message){bubble(message+' Фраза осталась в чате.');return;}
-    if(/сегодня/iu.test(answer)&&/вчера/iu.test(answer)){bubble('Какой день ты имеешь в виду? Повтори фразу с одной датой. Ничего не записано.');return;}
-    const rows=dayScaleParse(answer,DB.sections.filter(s=>!s.days?.length||s.days.includes(d.getDay())),DB.metrics,DayScaleWords);
-    if(!rows.length){bubble('Пока могу отметить одну шкалу. Например: «После обеда совсем нет сил». Ничего не записано.');return;}
-    narrow(date,rows);
+    try {
+      const matches = (prior || []).filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer));
+      if (chosen && prior?.includes(chosen)) chosen.run();
+      else if (matches.length === 1) matches[0].run();
+      else if (matches.length > 1) ask('Какой вариант выбрать?', matches);
+      else processPhrase(answer);
+    } catch (e) { bubble(e.message + ' Фраза осталась в чате.'); }
   }
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
   field.oninput=()=>{send.disabled=!field.value.trim();};
