@@ -3568,16 +3568,23 @@ var MealBot=(function(){
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/[,?!]/g,' ').replace(/\s+/g,' ');
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*)(\s|$)/.test(t)) return null;
     var rx=function(k){ try{ return C[k]?new RegExp(C[k]):null }catch(e){ return null } };
-    var cmp=rx('verb'), lost=rx('lost'), word=rx('word'), per=rx('period');
-    var tk=t.split(' '), pls=[];
-    for(var i=0;i<tk.length;i++) B.places.forEach(function(x){ var n=bodyAt(tk,i,bodyWords(x.words)); if(n&&pls.indexOf(x)<0) pls.push(x) });
-    var isLost=lost&&lost.test(t), isCmp=cmp&&cmp.test(t), hasWord=word&&word.test(t), hasPer=per&&per.test(t);
-    if(!(isLost||isCmp&&(hasWord||pls.length)||hasPer&&pls.length&&/(^|\s)(как|насколько|на сколько)(\s|$)/.test(t))) return null;
-    /* в фразе есть еда («сравни куриную грудку и бедро по белку») — не замеры */
-    if(!isLost&&!hasWord&&/(^|\s)по\s+\S+/.test(t)) return null;
-    var keys=null;
-    if(isLost) keys=['weight'];
-    else if(pls.length){ keys=[]; pls.forEach(function(x){ (x.pair||x.choose||[x.key]).forEach(function(k){ if(keys.indexOf(k)<0) keys.push(k) }) }) }
+    var cmp=rx('verb'), lost=rx('lost'), word=rx('word'), per=rx('period'), chg=rx('change'), since=rx('since_last');
+    var tk=t.split(' '), pls=[], plAt=[];
+    for(var i=0;i<tk.length;i++) B.places.forEach(function(x){ var n=bodyAt(tk,i,bodyWords(x.words)); if(n){ plAt.push(i); if(pls.indexOf(x)<0) pls.push(x) } });
+    var isLost=lost&&lost.test(t), isCmp=cmp&&cmp.test(t), isChg=chg&&chg.test(t), isSince=since&&since.test(t), hasWord=word&&word.test(t), hasPer=per&&per.test(t);
+    /* «насколько изменилась талия», «вырос бицепс?», «талия с прошлого раза» (Астамур 29.11.2026) */
+    if(!(isLost||(isCmp||isChg||isSince)&&(hasWord||pls.length)||hasPer&&pls.length&&/(^|\s)(как|насколько|на сколько)(\s|$)/.test(t))) return null;
+    /* в фразе есть еда («сравни куриную грудку и бедро по белку») — не замеры; «разница по талии» — замеры */
+    if(!isLost&&!hasWord&&tk.some(function(w,i){ return w==='по'&&i+1<tk.length&&plAt.indexOf(i+1)<0 })) return null;
+    /* «куриная грудь уменьшилась при жарке», «голень выросла в цене» — еда: у места-еды (грудь, бедро, голень, шея) лишних слов быть не должно */
+    if(!isLost&&!hasWord&&!isCmp&&pls.length&&pls.every(function(x){ return x.food_like })){ var pw=rx('plain_words');
+      if(!pw||tk.some(function(w,i){ return !plAt.some(function(j){ return i>=j&&i<j+3&&B.places.some(function(x){ return bodyAt(tk,j,bodyWords(x.words))>i-j }) })&&!pw.test(w) })) return null }
+    var keys=null, own=pls.filter(function(x){ return x.key!=='weight' });
+    if(isLost){ var lu=t.match(lost); lu=lu&&lu[1]||'';
+      if(own.length&&!/^(кг|кило)/.test(lu)) keys=null;   // «насколько похудела талия» — талия
+      else if(/^(см|санти)/.test(lu)){ keys=Object.keys(B.labels).filter(function(k){ return k!=='weight' }) }
+      else keys=['weight'] }
+    if(!keys&&pls.length){ keys=[]; pls.forEach(function(x){ (x.pair||x.choose||[x.key]).forEach(function(k){ if(keys.indexOf(k)<0) keys.push(k) }) }) }
     var d=bodyDoc(); if(!d) return actSignIn()||p(esc(actData().answer_sign_in));
     if(d.newer) return p(esc(B.answer_newer));
     var L=HappyMeasurements.read(d.all()).list.slice().sort(function(a,b){ return a.date<b.date?-1:a.date>b.date?1:0 });
@@ -3586,8 +3593,11 @@ var MealBot=(function(){
     var now=todayISO(), from=null, to=now, base2=null, mon=C.months||{}, ms=[];
     tk.forEach(function(w){ Object.keys(mon).forEach(function(st){ var r; try{ r=new RegExp('^(?:'+st+')') }catch(e){ return } if(r.test(w)&&ms.indexOf(mon[st])<0) ms.push(mon[st]) }) });
     var yr=+now.slice(0,4), mIso=function(m,end){ var y=m>+now.slice(5,7)?yr-1:yr, dd=new Date(y,m-1+(end?1:0),end?0:1); return isoOf(dd) };
+    var sd=t.match(/(?:^|\s)с\s+(\d{1,2})(?:\s+(\S+)|\.(\d{1,2}))(?=\s|$)/), sdm=sd&&(sd[3]?+sd[3]:(function(w){ var r=0; Object.keys(mon).forEach(function(st){ if(!r){ try{ if(new RegExp('^(?:'+st+')').test(w)) r=mon[st] }catch(e){} } }); return r })(sd[2]||''));
+    if(sd&&sdm>=1&&sdm<=12&&+sd[1]>=1&&+sd[1]<=31){ var sy=yr; if(isoOf(new Date(sy,sdm-1,+sd[1]))>now) sy--; from=isoOf(new Date(sy,sdm-1,+sd[1])); ms=[] }   // «с 1 ноября», «с 1.11»
     var nm=t.match(/(?:^|\s)за\s+(?:(\d{1,2}|два|две|три|четыре|пять|шесть)\s+)?(недел\S*|месяц\S*|год\S*|лет|дн\S*|день)(?=\s|$)/);
     if(ms.length>=2){ base2=[mIso(ms[0]),mIso(ms[0],true),mIso(ms[ms.length-1]),mIso(ms[ms.length-1],true)] }
+    else if(from){}
     else if(ms.length===1){ if(/(^|\s)с\s+\S+/.test(t)) from=mIso(ms[0]); else { from=mIso(ms[0]); to=mIso(ms[0],true); if(to>now) to=now } }
     else if(nm){ var n=nm[1]?(/^\d/.test(nm[1])?+nm[1]:{'два':2,'две':2,'три':3,'четыре':4,'пять':5,'шесть':6}[nm[1]]):1, u=nm[2], dd=new Date(now+'T12:00:00');
       if(/^недел/.test(u)) dd.setDate(dd.getDate()-7*n); else if(/^месяц/.test(u)) dd.setMonth(dd.getMonth()-n); else if(/^(год|лет)/.test(u)) dd.setFullYear(dd.getFullYear()-n); else dd.setDate(dd.getDate()-n);
@@ -3599,6 +3609,7 @@ var MealBot=(function(){
       var cur=has[has.length-1], base;
       if(base2){ var in1=has.filter(function(x){ return x.date>=base2[0]&&x.date<=base2[1] }), in2=has.filter(function(x){ return x.date>=base2[2]&&x.date<=base2[3] });
         if(!in1.length||!in2.length){ one.push(k); return } base=in1[in1.length-1]; cur=in2[in2.length-1] }
+      else if(isSince){ if(has.length<2){ one.push(k); return } base=has[has.length-2] }   // «с прошлого раза» — два последних
       else if(from){ var bef=has.filter(function(x){ return x.date<=from }); base=bef.length?bef[bef.length-1]:has.filter(function(x){ return x.date>=from })[0] }
       else base=has[0];
       if(!base||base.date===cur.date){ one.push(k); return }
@@ -3608,7 +3619,7 @@ var MealBot=(function(){
     var open=typeof helpEntry==='function'&&helpEntry('measurements')?chips([['go:measurements',B.button_open]]):'';
     QSET={kind:'body',place:pls.length?tk.filter(function(w,i){ return pls.some(function(x){ return bodyAt(tk,i,bodyWords(x.words)) }) }).join(' '):'',per:(t.match(/(?:^|\s)((?:за|с)\s+.+)$/)||[])[1]||''};
     if(!lines.length){
-      var nm2=keys&&keys.length===1?B.labels[keys[0]]:'замеры';
+      var nm2=pls.length?pls.map(function(x){ return x.name }).join(', '):keys&&keys.length===1?B.labels[keys[0]]:'замеры';
       return p(esc(actT(C.answer_one,{name:nm2})))+open }
     return p(esc(C.answer_head))+'<p class="mbSum">'+lines.join('<br>')+'</p>'+(one.length?'<p class="mlHint">'+esc(actT(C.answer_one_hint,{names:one.map(function(k){ return B.labels[k] }).join(', ')}))+'</p>':'')+'<p class="mlHint">'+esc(C.hint)+'</p>'+open;
   }
@@ -3623,6 +3634,8 @@ var MealBot=(function(){
     var isTwo=rx('two').test(t), isPrev=!isTwo&&rx('prev').test(t), isLast=!isTwo&&!isPrev&&rx('last').test(t), isHist=rx('history').test(t);
     var cmp=C&&C.verb?new RegExp(C.verb):null;
     if(cmp&&cmp.test(t)&&!isTwo) return null;   // «сравни замеры за октябрь» — bodyCompare
+    var snc=C&&C.since_last?new RegExp(C.since_last):null, chg=C&&C.change?new RegExp(C.change):null;
+    if(snc&&snc.test(t)||chg&&chg.test(t)) return null;   // «талия с прошлого замера», «последний вес изменился?» — bodyCompare
     var now=todayISO(), yr=+now.slice(0,4), mon=C&&C.months||{}, date0=null, mFrom=null, mTo=null, mNum=0, used=[];
     var monOf=function(w){ var r=0; Object.keys(mon).forEach(function(st){ if(!r){ try{ if(new RegExp('^(?:'+st+')').test(w)) r=mon[st] }catch(e){} } }); return r };
     var tk=t.split(' ');
