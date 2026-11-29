@@ -1670,6 +1670,24 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
 
+  <section class="screen dc-screen" id="day-chat" data-screen="day-chat" aria-labelledby="day-chat-title">
+    <div class="grip care-grip" role="button" tabindex="0" data-care-close="day" aria-label="Закрыть чат"><i></i></div>
+    <header class="top"><h1 id="day-chat-title">Чат дня</h1><button type="button" class="mini dc-clear" aria-label="Очистить переписку" hidden>Очистить</button></header>
+    <div class="dc-tools"><button type="button" class="chip dc-rules">Правила бота</button></div>
+    <div class="dc-thread" aria-live="polite" role="log"></div>
+    <form class="dc-compose">
+      <input aria-label="Сообщение" placeholder="Как ты себя чувствуешь?" autocomplete="off" maxlength="500" enterkeyhint="send">
+      <button type="submit" aria-label="Отправить" disabled>↑</button>
+    </form>
+  </section>
+  <section class="screen dc-rules-screen" data-screen="day-chat-rules" aria-labelledby="day-chat-rules-title">
+    <div class="grip care-grip" role="button" tabindex="0" data-care-close="day-chat" aria-label="Назад в чат"><i></i></div>
+    <div class="top"><h1 id="day-chat-rules-title">Правила бота</h1></div>
+    <p>Назови раздел дня и своё самочувствие. Я беру шкалы и подписи из твоего Day. Если подходит несколько вариантов, спрошу.</p>
+    <p>После записи покажу дату, раздел и отметку. Кнопка «Отменить» вернёт прежнее значение.</p>
+    <p>Фразы разбираются на устройстве. Отметка сохраняется в аккаунт Day.</p>
+  </section>
+
   <!-- Day 61.8: без входа — узкая строка над меню, а не карточка над кольцом: кольцо с кнопкой стоит там же, где на экране раздела -->
   <div class="day-signin" id="daySignIn" hidden><span>Войди, чтобы записывать</span><button type="button" id="daySignInGo">Войти</button></div>
 </div>
@@ -6047,6 +6065,10 @@ document.getElementById('scEd').addEventListener('click',function(ev){
 
 /* ═══════════ НАВИГАЦИЯ ═══════════ */
 if(globalThis.SheetFold) SheetFold.prepareHome=function(){ renderNow(); nwSide() };
+function updateDayDiskLabel(name){
+  var labels={'day':'Открыть чат дня','day-chat':'Ввести сообщение','day-chat-rules':'Назад в чат'};
+  if(labels[name])document.getElementById('fab').setAttribute('aria-label',labels[name]);
+}
 function go(name){
   if(name!=='trends'&&jrPicking)jrStopPicking();
   if(globalThis.DayMeasurements)DayMeasurements.navigate(name);
@@ -6058,6 +6080,8 @@ function go(name){
   if(globalThis.SheetFold&&SheetFold.active()&&(!fold||SheetFold.closing())) SheetFold.abort();
   if(fold) SheetFold.begin(false);
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on',s.dataset.screen===name) });
+  window.DayScaleChat?.navigate(name,prevScreen);
+  updateDayDiskLabel(name);
   /* Day 60.4: вернулись с экрана раздела или отметок — главная в начальном положении, кольцо с кнопкой на своём месте */
   if(name==='day'&&prevScreen&&(prevScreen==='ring'||prevScreen.indexOf('care-')===0)){ var homeScr=document.querySelector('[data-screen="day"]'); if(homeScr) homeScr.scrollTop=0 }
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on',t.dataset.go===name||((name.startsWith('care-settings-')||name==='sections'||name==='marks'||name==='mark-period')&&t.dataset.go==='settings')) });
@@ -6086,13 +6110,14 @@ document.getElementById('fab').addEventListener('click',function(){
   if(document.getElementById('impWrap').classList.contains('on')){ closeImport(); return }
   if(jrSheetClose())return;
   if(closeCard())return;
+  if(document.getElementById('day-chat').classList.contains('on')){ DayScaleChat.focusInput(); return }
   if(SelfCare.moodDiskActive()){ SelfCare.activateDisk(); return }
   var diaryScreen=document.body.classList.contains('diary-open')?document.querySelector('.care-screen.on').dataset.screen:null;
   if(!diaryScreen){
     if(SelfCare.closeCurrent())return;
     if(document.body.classList.contains('sheet')){ go('day'); renderDay(); renderLinks(); return }
   }
-  if(document.querySelector('[data-screen="day"].on')){ DayScaleChat.open(); return }
+  if(document.querySelector('[data-screen="day"].on')){ go('day-chat'); return }
   /* аудит 20.11.2026, п. 37: микрофон — сразу «Отметить самочувствие» и слушает заметку (прежде «+» открывал
      «Загрузить отчёты», а разбор отчётов выключен) */
   SelfCare.open('mood',null,diaryScreen); SelfCare.dictate();

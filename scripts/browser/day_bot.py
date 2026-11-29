@@ -28,6 +28,21 @@ with sync_playwright() as engine:
         assert enter(page, "day")
     page.get_by_role("button", name="Открыть чат дня").click()
     field = page.get_by_role("textbox", name="Сообщение")
+    dock = page.locator(".dock")
+    def check_dock():
+        for target in dock.locator("button").all():
+            assert target.is_visible()
+            assert target.evaluate("""el => {
+                const box=el.getBoundingClientRect();
+                return el.contains(document.elementFromPoint(box.x+box.width/2,box.y+box.height/2));
+            }"""), target.inner_text()
+    check_dock()
+    composer = page.locator(".dc-compose")
+    assert composer.bounding_box()["y"] + composer.bounding_box()["height"] <= dock.locator("#fab").bounding_box()["y"]
+    page.locator("#toast.on").wait_for(state="hidden")
+    page.screenshot(path=screens / "00-chat-menu.png")
+    dock.locator("#fab").click()
+    assert field.evaluate("el => el===document.activeElement")
     def send(text):
         field.fill(text)
         field.press("Enter")
@@ -63,6 +78,16 @@ with sync_playwright() as engine:
     page.get_by_role("button", name="Правила бота").click()
     page.get_by_role("heading", name="Правила бота").wait_for()
     page.screenshot(path=screens / "04-pravila.png")
+    check_dock()
+    page.get_by_role("button", name="Назад в чат", exact=True).first.click()
+    page.get_by_role("button", name="Очистить переписку").click()
+    assert page.locator(".dc-thread .dc-mine").count() == 0
+    for dest in ["trends", "links", "settings", "day"]:
+        if dest != "trends":
+            dock.locator('[data-go="day"]').click()
+            dock.locator("#fab").click()
+        dock.locator('[data-go="%s"]' % dest).click()
+        assert page.locator('.screen.on').get_attribute('data-screen') == dest
     assert not errors, errors
     browser.close()
 print("Day: запись, выбор раздела, поправка, отмена и пропуск чужих слов прошли.")
