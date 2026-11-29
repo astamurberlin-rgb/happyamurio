@@ -2904,6 +2904,8 @@ var MealBot=(function(){
       /* замер тела — раньше шагов: «мой вес 80, талия 82» не уходит в мастер целей; посреди вопросов мастера замер записывается, и вопрос повторяется (один вес — ответ мастеру) */
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))){ var cn=canAct(m.text); if(cn&&cn.html!=null) st=cn.html; else if(cn&&cn.text) m=Object.assign({},m,{text:cn.text}) }   // «ты можешь …?» — умение или просьба
       if(st==null&&prevQ&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!S.pend.length&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))) st=followAsk(prevQ,m.text);   // «а по белку?» — к прошлому вопросу (28.11.2026)
+      var bsp=st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.bodyAsk?bodySplit(m.text):null;
+      if(bsp){ st=bodyAct(S,bsp.body); if(st!=null&&bsp.rest){ st+=withSwap(chat,S,Object.assign({},m,{text:bsp.rest})) } else if(st==null) bsp=null }
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){ st=bodyAct(S,m.text); if(st!=null&&typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S)) st+=MealBotSteps.again(S) }
       if(st==null) st=steps(chat,S,m);
       if(st!=null) h=st;
@@ -3496,6 +3498,7 @@ var MealBot=(function(){
   /* фраза → {segs:[{pl,side,v}], shift, strong} или null, если в ней есть что-то кроме замеров */
   function bodyParse(text){
     var B=bodyData(); if(!B) return null;
+    if(SP&&SP.numbers) text=SP.numbers(nrm(text));   // Meal 34.40 · «шея тридцать семь сантиметров» — числа словами (аудит Codex A1)
     var t=nrm(String(text).replace(/(\d)[,.](\d)/g,'$1·$2')).replace(/[,;:!?.…—–-]+/g,' ').replace(/·/g,'.').replace(/(\d)(см|кг)(?=\s|$)/g,'$1 $2').replace(/\s+/g,' ').trim();
     if(!t) return null;
     var tk=t.split(' '), PL=B.places.map(function(x){ return {pl:x,ws:bodyWords(x.words)} }), SD={}, sideKeys=Object.keys(B.sides);
@@ -3504,7 +3507,9 @@ var MealBot=(function(){
     var segs=[], cur=null, side=null, last=null, shift=0, strong=false, i=0;
     while(i<tk.length){
       var w=tk[i], n, hit=0;
-      for(var a=0;a<PL.length&&!hit;a++){ n=bodyAt(tk,i,PL[a].ws); if(n){ if(cur&&cur.v==null) return null; cur={pl:PL[a].pl,side:side,v:null}; side=null; hit=n;
+      for(var a=0;a<PL.length&&!hit;a++){ n=bodyAt(tk,i,PL[a].ws); if(n){ if(cur&&cur.v==null) return null; var pl0=PL[a].pl;
+          if(side&&!pl0.pair&&tk[i+n-1]==='бедра'){ var th=B.places.filter(function(x){ return x.pair&&x.name==='бедро' })[0]; if(th) pl0=th }   // «обхват левого бедра» — бедро, а не бёдра (Meal 34.40, аудит Codex A1)
+          cur={pl:pl0,side:side,v:null}; side=null; hit=n;
         for(var z=i;z<i+n;z++) if(bodyAt(tk,z,ST)) strong=true } }   // «обхват шеи 38» — точно замер
       if(hit){ i+=hit; continue }
       for(var b=0;b<sideKeys.length&&!hit;b++){ n=bodyAt(tk,i,SD[sideKeys[b]]); if(n){ hit=n; if(cur&&cur.v==null&&cur.pl.pair) cur.side=sideKeys[b]; else if(!cur&&last&&last.pl.pair&&!last.side) last.side=sideKeys[b]; else side=sideKeys[b] } }   // «бицепс 35 правый», «предплечье 28 оба»
@@ -3734,6 +3739,20 @@ var MealBot=(function(){
     if(r.segs.length===1&&r.segs[0].pl.food_like&&!r.strong){ S.bodyAsk.food=true; var s0=r.segs[0];
       return p(esc(actT(B.ask_food,{name:s0.pl.name,v:bodyNum(s0.v)})))+chips(B.food_chips.map(function(c){ return ['act:body:'+c[0],c[1]] })) }
     return bodyGo(S);
+  }
+  /* Meal 34.40 · замер и ещё что-то в одной фразе: «талия 83 см и банан 110 г», «шея 37 см и где журнал замеров» — замер пишется,
+     остальное идёт своим путём; вопрос «где журнал замеров» уже закрыт ответом о записи (аудит Codex A1, 29.11.2026) */
+  function bodySplit(text){
+    var t=String(text||''), re=/\s*,\s*|\s+(?:и|а|а ещё|а еще|ещё|еще|плюс)\s+/g, mm, cut=[];
+    while((mm=re.exec(t))) cut.push([mm.index,mm.index+mm[0].length]);
+    for(var i=0;i<cut.length;i++){ var a=t.slice(0,cut[i][0]), b=t.slice(cut[i][1]);
+      var JQ=/(?:журнал|замер|где\s+посмотр|где\s+увид)/;
+      if(JQ.test(nrm(a))&&!/\d/.test(a)&&/\d\s*(?:см|сантиметр\S*)(?=[\s,.!?]|$)/.test(nrm(b))){ var rb=bodyParse(b); if(rb&&!rb.bad&&rb.segs.length) return {body:b,rest:''} }
+      if(!/\d\s*(?:см|сантиметр\S*)(?=[\s,.!?]|$)|сантиметр/.test(nrm(a))) continue;
+      var r=bodyParse(a); if(!r||r.bad||!r.segs.length) continue;
+      if(bodyParse(t)) return null;
+      return {body:a,rest:/(?:журнал|замер|где\s+посмотр|где\s+увид)/.test(nrm(b))&&!/\d/.test(b)?'':b} }
+    return null;
   }
   function bodyTap(S,a){
     var B=bodyData(), q=S.bodyAsk; if(!B||!q) return null;
