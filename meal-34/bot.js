@@ -243,18 +243,23 @@ var MealBot=(function(){
      Порядок: избранное → последний записанный такой продукт → привычный вариант или вопрос (решения Астамура 17.11.2026).
      Подходящих в избранном несколько — тот из них, что записан последним; ни один ещё не записан — вопрос «какой?» с ними в кнопках */
   /* счётчик, который сказанное называет: продукт счётчика (или его двойник с тем же названием) — первым */
-  function tapFirst(l,fw,oneWord,text,all){
+  function tapFirst(l,fw,oneWord,text,all,many){
     if(!fw.length) return null;
     var cur=l.fid||(l.alts||[])[0], split=function(t){ return String(t||'').toLowerCase().split(/[^a-zа-яё0-9]+/).filter(Boolean) }, tk=split(text), ta=split(all||text), food=[], neg=[];
     /* всё, что сказано о еде, а не только название строки: «кофе с сахаром» — не «Кофе с молоком»; «без молока» где угодно во фразе — тем более */
     tk.forEach(function(w,i){ if(kindOf(w)==='F'&&!(i>0&&/^без$/.test(tk[i-1]))) food.push(w) });
-    ta.forEach(function(w,i){ if(i>0&&/^без$/.test(ta[i-1])&&kindOf(w)==='F') neg.push(w) });
+    var other=[];
+    ta.forEach(function(w,i){ if(kindOf(w)!=='F') return; if(i>0&&/^без$/.test(ta[i-1])) neg.push(w); else if(tk.indexOf(w)<0) other.push(w) });
     if(!food.length) food=fw;
     var hit=(DB.taps||[]).filter(function(c){ var f=c&&FOODS[c.fid];
       if(!f||(typeof tapOff==='function'&&tapOff(c))||!MealSources.available(DB,f)) return false;
       if(cur&&cur!==c.fid&&typeof tapSame==='function'&&tapSame(c,cur)) return true;   // два «Кофе с молоком» в разных базах
       if(neg.length&&related(c.fid,neg)) return false;
-      return oneWord?headOk(c.fid,fw):covers(c.fid,food);
+      /* «кофе и молоко»: часть названия счётчика сказана отдельно — кофе здесь основа, а не «Кофе с молоком» */
+      var rest=words(c.fid).slice(1).filter(function(w){ return !PREP.test(w) });
+      if(rest.length&&other.some(function(w){ return rest.some(function(r){ return sim(w,r)>=1.8 }) })) return false;
+      /* одно общее слово («кофе») — счётчик, только когда во фразе нет другой еды: «молоко в кофе», «кофе и сливки», «яичница и кофе» — как раньше */
+      return oneWord?!many&&headOk(c.fid,fw):covers(c.fid,food);
     });
     if(hit.length>1){ var ex=hit.filter(function(c){ return exactName(c.fid,fw) }); if(ex.length) hit=ex }
     return hit.length?hit[0].fid:null;
@@ -730,7 +735,7 @@ var MealBot=(function(){
         var oneWord=SP&&fw.length===1&&tokensOf(c.text).length===1&&(l.fid||l.alts.length);
         /* Meal 34.40: счётчик — первым (решение Астамура 29.11.2026). Порядок: счётчик → избранное → последний записанный → обычный из словаря → вопрос.
            Сказано начало названия продукта счётчика («кофе» при счётчике «Кофе с молоком»), всё его название или тот же продукт под тем же названием из другой базы */
-        var tp=SP&&!l.km?tapFirst(l,fw,oneWord,c.text,text):null;
+        var tp=SP&&!l.km?tapFirst(l,fw,oneWord,c.text,text,merged.filter(function(m){ return !m.mealOnly }).length>1||r.lines.length>1):null;
         var fv=tp?{fid:tp,tap:true}:oneWord&&!l.pin?favOf(fw[0]):null;
         if(fv&&fv.fid){ l.alts=[fv.fid].concat(l.alts.filter(function(x){ return x!==fv.fid })); l.fid=fv.fid; l.st='ok'; l.bls=0; if(fv.tap) l.tapFirst=true; else l.fav=true; l.generic=true; l.g=gramsFor(fv.fid,l.q,l.u) }
         else if(fv){ l.alts=fv.ask.slice(); l.fid=null; l.st='pick'; l.noAuto=true; l.gdAsk=true; l.bls=0 }

@@ -2514,7 +2514,7 @@ dict(id="Пз05", msgs=["вчера талия 91", "талия 87", "истор
  dict(id="Сщ07", msgs=["кофе с сахаром"], reply="", ok="()=>!(day(curDate).items||[]).some(x=>x.fid==='cfm')"),
  dict(id="Сщ08", msgs=["две чашки кофе", "нет, кофе чёрный"], reply="Со счётчика снял", ok="()=>{const it=(day(curDate).items||[]).filter(x=>x.fid!=='cfm'&&/^Кофе/.test(FOODS[x.fid]?FOODS[x.fid].n:''));return it.length===1&&!it[0].tap&&it[0].q===2&&!(day(curDate).items||[]).some(x=>x.tap==='cfm'&&!x.nb)}"),
  dict(id="Сщ04", setup=CTRDUP, msgs=["кофе с молоком"], reply="", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
- dict(id="Сщ09", setup=CTRADD, msgs=["привет"], reply="", ok=CTRLAST % "x.fid==='cfm'&&x.tap==='cfm'"),
+ dict(id="Сщ09", setup=CTRADD, msgs=["мои счётчики"], reply="Твои счётчики", ok="()=>(day(curDate).items||[]).some(x=>!x.nb&&x.tap==='cfm'&&x.fid==='cfm')"),
 ]
 
 GOALS = [
