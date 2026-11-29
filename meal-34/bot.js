@@ -752,7 +752,13 @@ var MealBot=(function(){
         if(l.st==='pick'&&!l.noAuto&&l.alts.length&&!l.alts.some(function(a){ return related(a,fw) })){ l.st='none'; l.alts=[] }   // предложенное не похоже ни на одно слово
         /* «суп с фрикадельками»: общее слово блюда названо, а в вариантах только другие супы — блюда нет в базе, посторонние не предлагать (Астамур, 23.11.2026) */
         if(l.st==='pick'&&!l.noAuto&&!l.gdAsk&&l.alts.length&&fw.length>1&&GENW.test(norm(fw[0]))){ var exW=fw.slice(1).filter(function(w){ return !PREP.test(w)&&!NEUTRAL.test(w)&&!/^(горяч|холодн|тепл|вкусн|остыв|разогр)/.test(norm(w)) });
-          if(exW.length&&!l.alts.some(function(a){ return related(a,exW)||words(a).some(function(w){ return exW.some(function(q){ return norm(q).slice(0,4)===norm(w).slice(0,4) }) }) })){ l.st='none'; l.alts=[]; l.km=true } }
+          if(exW.length&&!l.alts.some(function(a){ return related(a,exW)||words(a).some(function(w){ return exW.some(function(q){ return norm(q).slice(0,4)===norm(w).slice(0,4) }) }) })){ l.st='none'; l.alts=[]; l.km=true }
+          /* «суп на бульоне индейки с вермишелью и картофелем»: названо две части и больше — вариант того же блюда и с большей частью названного,
+             иначе блюда нет в базе («бульон» есть в любом супе и не считается). Диктовка 140, Астамур 29.11.2026 */
+          var exP=exW.filter(function(w){ return !/^бульон/.test(norm(w)) });
+          if(l.st==='pick'&&exP.length>=2){ var hitW=function(a,q){ return related(a,[q])||words(a).some(function(w){ return norm(q).slice(0,4)===norm(w).slice(0,4) }) };
+            var keepA=l.alts.filter(function(a){ return hitW(a,fw[0])&&exP.filter(function(q){ return hitW(a,q) }).length>=Math.ceil(exP.length/2) });
+            if(!keepA.length){ l.st='none'; l.alts=[]; l.km=true } else l.alts=keepA } }
         /* «вареники с вишней»: блюдо названо, а в вариантах только вишня — блюда нет в базе, ягоду вместо вареников не предлагать (Астамур, 23.11.2026) */
         if(l.st==='pick'&&!l.noAuto&&!l.gdAsk&&l.alts.length&&fw.length>1&&KINDHEAD.test(norm(fw[0]))&&!l.alts.some(function(a){ return related(a,[fw[0]])||words(a).some(function(w){ return norm(w).slice(0,5)===norm(fw[0]).slice(0,5) }) })){ l.st='none'; l.alts=[]; l.km=true }
         /* два своих продукта на одно слово («Сырники мамины» и «Сырники бабушкины»): записывал раньше — тот же, иначе вопрос «какой?» (24.11.2026) */
