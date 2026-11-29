@@ -28,7 +28,7 @@ var MealBot=(function(){
     '.mlB .mbAdv{margin-top:12px}.mlB .mbAdv .mbSum{margin-top:2px}.mlB .mbAdv .mbChips{margin-top:6px}'+
     '.mlB .mbMiss{white-space:pre-wrap;font:14px/1.45 inherit;margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.14);user-select:text;-webkit-user-select:text}';
   var booted=false;
-  var SP=typeof MealSpeech!=='undefined'&&MealSpeech.ready()?MealSpeech:null, MK=/[≈⊕⊘▽◇△⊙]/g;
+  var SP=typeof MealSpeech!=='undefined'&&MealSpeech.ready()?MealSpeech:null, MK=/[≈⊕⊘▽◇△⊙⊚]/g;
 
   function boot(){
     if(booted) return; booted=true;
@@ -370,6 +370,7 @@ var MealBot=(function(){
       if(/(^|\s)(на|с|со)$/.test(all.slice(0,at))&&/^[\s,]+кост/.test(m)) return m;   // «баранина на кости 300» — мясо на кости, а не 300 г костей (22.11.2026)
       return ' ⊖'+n.replace(',','.')+' ' });
     s=s.replace(/(\d)[,.](\d)/g,'$1#$2');
+    if(OTHER_EATER_START) s=s.replace(OTHER_EATER_START,'$1 , $2');   // «я съела 159 г риса она съела ещё 166 г» — новая порция начинается с едока
     s=s.replace(/(\sиз\s+[а-я]+(ов|ев|ей|ок|ек))\s+и\s+([а-я]+(ов|ев|ей|ок|ек)?)(?=[\s,.;:!?]|$)/g,'$1 $3');   // «из огурцов и помидоров» — разбор речи превращает «помидоров» в «помидор»
     /* список без запятых (22.11.2026): «три веточки петрушки три веточки укропа» — новая мера с числом и продуктом после уже названной еды с числом — следующая еда;
        «утром яблоко в обед огурец» — новый приём посреди фразы начинает новую еду */
@@ -387,10 +388,19 @@ var MealBot=(function(){
     var bits=s.split(/([,.;:!?\n…]+|\s(?:и|а|потом|плюс|затем)\s)/);
     if(SP) bits=joinBits(bits);
     return bits.filter(function(x,i){ return i%2===0 }).map(function(c){ return c.replace(/#/g,',').replace(/\s+/g,' ').trim() }).filter(Boolean)
-      .map(function(c){ var mk=''; c=c.replace(MK,function(x){ mk+=x; return ' ' }).replace(/\s+/g,' ').trim();
+      .map(function(c){ var mk='', other=OTHER_EATER&&OTHER_EATER.exec(c);
+        var otherAtEnd=other&&other[2]!==undefined&&c.slice(0,other.index).indexOf('⊗')<0;
+        if(other) c=c.slice(0,other.index)+' '+c.slice(other.index+other[0].length);
+        c=c.replace(MK,function(x){ mk+=x; return ' ' }).replace(/\s+/g,' ').trim();
         var neg=c.indexOf('⊗')>=0; if(neg) c=c.replace(/⊗/g,' ').replace(/\s+/g,' ').trim();
         var corr=c.charAt(0)==='¶'; if(corr) c=c.slice(1).trim(); var mn=c.match(/⊖([\d.]+)/); if(mn) c=c.replace(mn[0],' ').replace(/\s+/g,' ').trim();
-        var parts=one(c); if(corr&&parts.length) parts=parts.map(function(x,i){ return (i?'¤':'¶')+x });   /* «нет, огурца 80 редиски 45» — поправка и у второй названной еды (Т1, 25.11.2026) */ if(mn&&parts.length) parts[parts.length-1]+=' ⊖'+mn[1]; if(mk&&parts.length){ parts[parts.length-1]+=' '+mk; if(mk.indexOf('⊙')>=0) parts=parts.map(function(x,i){ return i<parts.length-1?x+' ⊙':x }) } if(neg) parts=parts.map(function(x){ return x+' ⊗' }); return parts })
+        var parts=one(c);
+        if(other){
+          /* «мой сок 200 мл, пиво пил сосед» — без запятой разбор всё равно видит два продукта.
+             Свою часть сохраняем, если она с количеством и явно названа своей, а имя едока относится к концу фразы. */
+          var own=otherAtEnd&&parts.length>1&&OWN_POSSESSIVE.test(parts[0])&&/\d/.test(parts[0])&&isFood(parts[1]);
+          return parts.map(function(x,i){ return own&&i===0?x.replace(OWN_POSSESSIVE,' ')+' ⊙':x+' ⊚' }) }
+        if(corr&&parts.length) parts=parts.map(function(x,i){ return (i?'¤':'¶')+x });   /* «нет, огурца 80 редиски 45» — поправка и у второй названной еды (Т1, 25.11.2026) */ if(mn&&parts.length) parts[parts.length-1]+=' ⊖'+mn[1]; if(mk&&parts.length){ parts[parts.length-1]+=' '+mk; if(mk.indexOf('⊙')>=0) parts=parts.map(function(x,i){ return i<parts.length-1?x+' ⊙':x }) } if(neg) parts=parts.map(function(x){ return x+' ⊗' }); return parts })
       .reduce(function(a,c){ return a.concat(c) },[]);
   }
   function one(c0){
@@ -413,7 +423,7 @@ var MealBot=(function(){
     if(c.indexOf('⊗')>=0){ o.neg=true; c=c.replace(/⊗/g,' ').replace(/\s+/g,' ').trim(); o.text=o.raw=c }
     if(o.corr) c=c.slice(1);
     /* пометки словаря: ≈ примерно; ⊕ ⊘ множитель меры; ▽ ◇ △ количество без числа */
-    (c.match(MK)||[]).forEach(function(x){ if(x==='⊙') o.own=true; else if(x==='≈') o.approx=true; else if(SP&&SP.marks.fac[x]) o.fac=SP.marks.fac[x]; else if(SP&&SP.marks.vague[x]) o.vague=SP.marks.vague[x] });
+    (c.match(MK)||[]).forEach(function(x){ if(x==='⊙') o.own=true; else if(x==='⊚') o.other=true; else if(x==='≈') o.approx=true; else if(SP&&SP.marks.fac[x]) o.fac=SP.marks.fac[x]; else if(SP&&SP.marks.vague[x]) o.vague=SP.marks.vague[x] });
     c=c.replace(MK,' ');
     var mn=c.match(/⊖([\d.]+)/); if(mn){ o.minus=+mn[1]; c=c.replace(mn[0],' ') }
     var t=' '+c+' ';
@@ -640,7 +650,7 @@ var MealBot=(function(){
     cs.forEach(function(c){
       /* аккаунт — одного человека: в дневник идёт только то, что съел он сам. «Положила детям по две котлеты и пюре», «ребёнок съел котлету», «мужу три, мне две»:
          чужое не пишется, и это действует до конца фразы, пока человек не сказал про себя («мне», «я», «съела»). Уронил, пролил — тоже не съедено. Решение Астамура 18.11.2026 */
-      var T=' '+c.text+' ', notEaten=NOTEATEN.test(T), other=hasW(SUBJ,T)||hasW(RECIP,T);
+      var T=' '+c.text+' ', notEaten=NOTEATEN.test(T), other=c.other||hasW(SUBJ,T)||hasW(RECIP,T);
       /* Meal 33.13: «а рис 100 г не ел» — названное с «не ел», «не стал», «не трогал» в дневник не идёт («не доел» — отдельное правило выше) */
       if(c.neg) notEaten=true;
       if(other||notEaten){
@@ -921,8 +931,16 @@ var MealBot=(function(){
   /* ── блюдо «А с Б» ──
      Есть такое блюдо в базе или у человека — берётся оно. Нет — части по отдельности обычными порциями; бот предлагает, человек подтверждает или называет свои граммы,
      и в следующий раз блюдо пишется так же без вопроса. Решения Астамура 17.11.2026 21:56 и 22:08. */
+  var OTHER_SUBJECTS='ребенок|дети|малыш|сын|сынок|дочь|дочка|муж|жена|мама|папа|бабушка|дедушка|брат|сестра|гости|гость|друг|подруга|кот|кошка|собака|пес';
+  var OTHER_WORDS=SP&&SP.otherEater(), OTHER_EATER=null, OTHER_EATER_START=null, OWN_POSSESSIVE=null;
+  if(OTHER_WORDS){
+    var actor='(?:'+OTHER_SUBJECTS+'|'+OTHER_WORDS.subjects.join('|')+')', ate='(?:⊙|'+OTHER_WORDS.drank.join('|')+')';
+    OTHER_EATER=new RegExp('(^|\\s)(?:'+actor+'\\s+'+ate+'(?=\\s|$)|'+ate+'\\s+'+actor+'(?=\\s|$)([\\s⊗]*$))');
+    OTHER_EATER_START=new RegExp('(⊙[^,.;:!?\\n…]*?\\d[^,.;:!?\\n…]*?)\\s+('+actor+'\\s+'+ate+')(?=\\s|$)','g');
+    OWN_POSSESSIVE=new RegExp('(^|\\s)(?:'+OTHER_WORDS.own_possessives.join('|')+')(?=\\s|$)');
+  }
   var RECIP=/(^|\s)(кошк[еиу]|кот(у|ам|ятам)|собак[еиу]|пс(у|ам)|отдал\S*|угостил\S*|детям|ребенку|малышу|дочке|дочери|сыну|жене|мужу|маме|папе|бабушке|дедушке|брату|сестре|гостям|другу|подруге)(?=\s|$)/g,
-      SUBJ=/(^|\s)(ребенок|дети|малыш|сын|сынок|дочь|дочка|муж|жена|мама|папа|бабушка|дедушка|брат|сестра|гости|гость|друг|подруга|кот|кошка|собака|пес)(?=\s|$)/g,
+      SUBJ=new RegExp('(^|\\s)('+OTHER_SUBJECTS+')(?=\\s|$)','g'),
       OWNW=/(^|\s)(мне|себе|я|сам|сама|у меня)(?=\s|$)/g,
       NOTATE=/(^|\s)не\s+(ел|ела|ели|съел|съела|съели|пил|пила|пили|выпил|выпила|стал|стала|трогал|трогала|брал|брала|кушал|кушала|буду|хочу|хотел|хотела)(?=\s|$)/,
       NOTEATEN=/(^|\s)(уронил\S*|выбросил\S*|выкинул\S*|пролил\S*|разлил\S*|просыпал\S*|купил\S*|покупал\S*)(?=\s|$)/;   // «купил батон» — покупка, а не еда (Meal 33.30, разбор хлеба и круп 22.11.2026)
