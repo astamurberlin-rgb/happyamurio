@@ -2812,6 +2812,7 @@ var MealBot=(function(){
     return swapTo(S,ad,nf);
   }
   function removeCmd(S,rest){
+    rest=(' '+rest+' ').replace(/\s(?:из|с|со)\s+(?:дневника|записей|завтрака|обеда|ужина|перекуса|полдника)(?=\s)/g,' ').replace(/\s+/g,' ').trim();
     var u=understand(fixes(rest)), items=day(cd()).items, hitI=null;
     var fids=u.lines.map(function(l){ return l.fid }).filter(Boolean), words=tokensOf(rest);
     for(var i=items.length-1;i>=0&&!hitI;i--){
@@ -2965,6 +2966,11 @@ var MealBot=(function(){
       /* «ребёнок съел…» — ел не владелец дневника; «мне», «себе», «я» — пометка «это моё» (ставится здесь, пока слова не убраны как пустые) */
       raw=(' '+raw+' ').replace(/(^|\s)(ребенок|дети|малыш|сын|сынок|дочь|дочка|муж|жена|мама|папа|бабушка|дедушка|брат|сестра|гости|гость|друг|подруга|кот|кошка|собака|пес)\s+(?:не\s+)?⊙/g,'$1$2 ')
         .replace(/(^|\s)(мне|себе|сам|сама|у меня)(?=\s)/g,'$1⊙').replace(/\s+/g,' ').trim(); }
+    /* Meal 34.40 · «бедро на обед, нет, на завтрак 140 г» — поправка приёма внутри фразы: берётся последний (аудит Codex A1, 29.11.2026) */
+    raw=String(raw).replace(/(?:^|\s)(?:на|в)\s+(?:завтрак|обед|ужин|перекус|полдник)[\s,]+(?:нет|ой|не)[\s,]+((?:на|в)\s+(?:завтрак|обед|ужин|перекус|полдник)(?=[\s,.!]|$))/i,' $1');
+    /* Meal 34.40 · ответ на «какой вариант записать?»: «да, первый вариант, это был рис», «рис выбираю первый» — слова «вариант», «выбираю», «да» не еда (аудит Codex A1) */
+    if((S.ask||S.pend.length)&&!NEST&&!m.inbox&&m.kind!=='photo'&&/(^|[\s,])(?:вариант|варианта|выбираю|выбрал[аи]?|беру)(?=[\s,.!]|$)/i.test(raw)){ raw=String(raw).replace(/(^|[\s,])(?:вариант|варианта|выбираю|выбрал[аи]?|беру)(?=[\s,.!]|$)/gi,' ').replace(/^\s*(?:да|ага|угу)[\s,!.]+(?=\S)/i,'').replace(/(^|[\s,])(?:это\s+)?был[аио]?(?=[\s,.!]|$)/gi,' ').replace(/\s+/g,' ').trim();
+      var ordW=/(^|[\s,])(?:перв|втор|трет)(?:ый|ая|ое|ую|ой|ий|ья|ье|ью)(?=[\s,.!]|$)/i; if(ordW.test(raw)&&tokensOf(raw.replace(ordW,' ').replace(FILL,' ')).length) raw=raw.replace(ordW,' ').replace(/[\s,]+/g,' ').trim(); }
     var RAW0=raw;
     var t=nrm(raw), now=m.at?new Date(m.at):new Date(), bare=t.trim().replace(/[?!.,…\s]+$/,'');
     if(!NEST) S.clock=m.at?+now:null;
@@ -3004,9 +3010,11 @@ var MealBot=(function(){
       if(S.pend.length||S.offer) return hN+'<p class="mlHint">Прежнюю запись пока оставил: уберу, когда запишу новую.</p>';
       S.rewrite=null; return hN+p('Прежнюю запись оставил как была.');
     }
-    var MV=/(^|\s)(перенеси|перемести|переставь|перекинь|оставь|не трогай)(\s|$)|(^|\s)был[аои]?\s+(на|в|к)\s|(^|\s)(это|эти|то)\s+(на|в)\s/;
+    var MV=/(^|\s)(перенеси|перемести|переставь|перекинь|оставь|не трогай)(\s|$)|(^|\s)был[аои]?\s+(?:(?:раньше|позже|пораньше|попозже)[\s,]+)?(на|в|к)\s|(^|\s)(это|эти|то)\s+(на|в)\s/;
     if(m.kind!=='photo'&&MV.test(' '+bare+' ')){ var mvh=moveCmd(chat,S,raw); if(mvh!=null) return mvh }
-    if(/^(отмена|отмени|отменить|верни|не записывай|не надо|стоп)(\s|$)/.test(bare)){
+    /* Meal 34.40 · «стоп, нет, груша 145 г» — поправка, а не отмена: после «стоп» названа еда или вес (аудит Codex A1, 29.11.2026) */
+    var stp=/^стоп[\s,!]+(?:нет[\s,!]+)?(.+)$/.exec(bare), stopFix=!!(stp&&(/\d/.test(stp[1])||tokensOf(stp[1].replace(FILL,' ')).length)&&lastAdd(S)&&!S.pend.length);
+    if(!stopFix&&/^(отмена|отмени|отменить|верни|не записывай|не надо|стоп)(\s|$)/.test(bare)){
       if(S.pend.length){ S.pend=[]; S.ask=null; S.rewrite=null; return p('Хорошо, не записываю.') }
       var lastC=S.commits.filter(function(c){ return !c.undone }).pop();
       if(!lastC) return p('Отменять нечего: в этом диалоге я ещё ничего не записал.');
@@ -3035,8 +3043,13 @@ var MealBot=(function(){
     if(rp){ var rr=replaceCmd(S,rp[1],rp[2]); if(rr) return rr }
     var del=bare.match(/^(удали|убери|сотри)\s+(.+)$/);
     if(del) return removeCmd(S,del[2]);
+    /* Meal 34.40 · «мандарин с завтрака убери» — глагол в конце (аудит Codex A1, 29.11.2026) */
+    var del2=bare.match(/^(.+?)[\s,]+(удали|убери|сотри)(?:\s+(?:его|её|ее|их|пожалуйста))?$/);
+    if(del2&&!/\d/.test(del2[1])&&!/(^|\s)(и|а|оставь|запиши|добавь)(\s|$)/.test(del2[1])){ var d2w=(' '+del2[1]+' ').replace(/[,]+/g,' ').replace(/\s(?:да|ну|не|ел[аи]?|пил[аи]?|съел[аи]?|я|этот|эту|это|эти|его|её|ее|их)(?=\s)/g,' ').replace(/\s+/g,' ').trim(); if(tokensOf(d2w.replace(FILL,' ')).length) return removeCmd(S,d2w) }
     /* остаток или отход следующим сообщением («остаток взвесила 35 г», «ветку выбросил, она 9 грамм») — правится прошлая запись, а не пишется новая (Т2, 25.11.2026) */
-    if(!m.inbox&&!m.dry&&m.kind!=='photo'){ var lo=leftover(S,bare); if(lo!=null) return lo }
+    if(!m.inbox&&!m.dry&&m.kind!=='photo'){ var lo=leftover(S,bare);
+      if(lo&&lo.rest){ var hR; NEST++; try{ hR=handle(chat,S,{kind:'text',text:lo.rest}) } finally { NEST-- } return p('Тарелку не считаю.')+hR }
+      if(lo!=null) return lo }
     /* «нет, …» — поправка последней записи; раньше ответа на вопрос, кроме вопроса «да / нет» */
     var no=bare.match(/^(?:(?:ой|ах|ай|блин|стоп|так)[\s,.!]+)*(?:нет|не так|неправильно|ошибся|ошиблась|исправь|поправь)(?:[\s,.!]+(.*))?$/);
     /* «ой, рис» после «гречка 200 г» — поправка последней записи, как «нет, рис»: продукт меняется, мера та же; «ой, не гречка, рис» — так же
@@ -4177,7 +4190,7 @@ var MealBot=(function(){
     var out='', did=false, later=[];
     parts.forEach(function(c){
       if(/(^|\s)(оставь|не трогай|пусть\s+(будет|останется|остается))/.test(c)) return;
-      var c2=c.replace(/(^|\s)(перенеси|перемести|переставь|перекинь|ой|нет|ошибся|ошиблась|это|эти|то|было|была|были|был|тоже|туда|исправь|поправь)(?=[\s,]|$)/g,' ').replace(/[,]+/g,' ');
+      var c2=c.replace(/(^|\s)(перенеси|перемести|переставь|перекинь|ой|нет|ошибся|ошиблась|это|эти|то|было|была|были|был|тоже|туда|исправь|поправь|раньше|позже|пораньше|попозже)(?=[\s,]|$)/g,' ').replace(/[,]+/g,' ');
       var tt=takeTimes(' '+c2+' ',new Date()), mi=mealIn(tt.text), hitT=tt.hits[0]||null;
       if(!mi.mk&&!hitT){ later.push(c); return }
       var foodTxt=mi.rest.replace(/(^|\s)(на|в|во|к)(?=\s|$)/g,' ').replace(FILL,' ').replace(/\s+/g,' ').trim();
@@ -4203,13 +4216,15 @@ var MealBot=(function(){
      Только когда в сообщении нет другой еды. Вес сказан — из прошлой записи вычитается; доля («отпил четверть») — пишется доля;
      сказано без веса («последние две ложки оставила», «вместе с веткой») — бот спрашивает вес и ждёт число */
   var LO_W='(?:ветк\\S*|веточк\\S*|кожур\\S*|кожиц\\S*|косточк\\S*|кост[ьи]\\S*|шкурк\\S*|хвост\\S*|огрыз\\S*|скорлуп\\S*|кочерыж\\S*|очистк\\S*|отход\\S*)';
-  var LO_X=/^(?:я|она|он|оно|они|их|его|ее|и|а|на|весах|весит|весила|весил|было|были|была|взвесил[аи]?|выбросил[аи]?|выкинул[аи]?|убрал[аи]?|срезал[аи]?|отрезал[аи]?|остальное|остальную|все|вс[её]|обратно|потом|г|гр|грамм\S*|мл|⊙|,)$/;
+  var LO_X=/^(?:я|она|он|оно|они|их|его|ее|и|а|на|из|от|вычти|вычесть|отними|минус|остался|осталась|весом|весит|весила|весил|было|были|была|взвесил[аи]?|выбросил[аи]?|выкинул[аи]?|убрал[аи]?|срезал[аи]?|отрезал[аи]?|остальное|остальную|все|вс[её]|обратно|потом|г|гр|грамм\S*|мл|⊙|,)$/;
   function leftover(S,bare){
     var ad=lastAdd(S); if(!ad) return null;
     var x=ad.item, l=ad.line, G=x.g; if(!(G>0)) return null;
     var t=' '+String(bare).replace(/[.!]+|,(?!\d)/g,' ').replace(/\s+/g,' ').trim()+' ';
     if(S.ask&&!(S.ask.kind==='left'&&S.left)) return null;
-    function only(re){ var r=t.replace(re,' ').trim(); return !r||r.split(/\s+/).every(function(w){ return LO_X.test(w) }) }
+    var fnm=FOODS[x.fid]?norm(FOODS[x.fid].n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
+    function isFood(w){ w=norm(w); return w.length>=3&&fnm.some(function(n){ return sim(w,n)>=1.8 }) }
+    function only(re){ var r=t.replace(re,' ').trim(); return !r||r.split(/\s+/).every(function(w){ return LO_X.test(w)||isFood(w) }) }
     function set(g,said,any){ g=Math.round(g*10)/10; if(!(g>0&&(any||g<G))) return p(esc(foodName(l))+': было '+fmt(G)+' г, так не сходится. Скажи ещё раз, сколько осталось или ушло в отход.');
       if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
       S.left=null; if(S.ask&&S.ask.kind==='left') S.ask=null;
@@ -4230,6 +4245,9 @@ var MealBot=(function(){
         return set(G-tw0,'тарелка '+te[1]+' г') } }
     /* тара на весах: «ой, на весах была ещё салфетка 3 г, вместе с косточкой эти 16» — салфетка не еда и не отход съеденного (Т7, 25.11.2026) */
     var tm=/(?:^|\s)(?:салфетк|бумажк|пакет|упаковк|контейнер|фольг|пергамент|тарелк|миск|чашк|стаканчик)\S*\s+(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*)?(?=\s)/.exec(t);
+    /* Meal 34.40 · «на весах была тарелка 30 г, а каши я съела 150 г» — после тары названа другая еда: это новая запись, прошлую не трогаем (аудит Codex A1) */
+    if(tm){ var tA=/\s(?:а|и)\s+(.+)$/.exec(t.slice(tm.index+tm[0].length));
+      if(tA&&/\d/.test(tA[1])&&tokensOf(tA[1].replace(/(?:^|\s)(?:я|съел\S*|выпил\S*|поел\S*|⊙|г|гр|грам\S*)(?=\s|$)/g,' ').replace(FILL,' ')).some(function(w){ return !isFood(w) })) return {rest:tA[1].trim()} }
     if(tm&&/(?:^|\s)(?:весах|была|был|лежал\S*|вместе|еще|ещё|взвесил\S*)(?=\s)/.test(t)){ var tw=num9(tm[1]), g2;
       if(l.waste&&l.whole&&/(?:^|\s)(?:вместе|эти|этих|в\s+них|из\s+них|косточк\S*|кожур\S*|отход\S*)(?=\s)/.test(t)&&tw<l.waste){ l.waste=Math.round((l.waste-tw)*10)/10; g2=l.whole-l.waste }
       else g2=G-tw;
@@ -4303,6 +4321,14 @@ var MealBot=(function(){
     function setG(g,q,u){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
       x.q=q!=null?q:g; x.u=u||'г'; x.g=u?gramsFor(x.fid,x.q,x.u):g; l.q=x.q; l.u=x.u; l.g=x.g; l.explicit=true; touch();
       return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>' }
+    /* Meal 34.40 · поправки прошлой записи (аудит Codex A1, 29.11.2026):
+       «оставь грушу, я ещё проверю вес», «пока не удаляй, уточню вес» — ничего не менять и ждать вес;
+       «рису было 170 г всего», «всего съел 170 г, не добавка» — вес прошлой записи, а не вторая порция */
+    if(!/\d/.test(t)&&(mm=/^\s*(?:пока\s+)?(?:оставь|не\s+удаляй|не\s+трогай|не\s+убирай|не\s+стирай)(?:\s+(.*))?$/.exec(t))&&!/(?:^|\s)(?:только|кроме|а|но|вс[её])(?=\s|$)/.test(t)){
+      var kw=tokensOf(String(mm[1]||'').replace(/(?:^|\s)(?:я|ещ[её]|проверю|уточню|взвешу|перевешу|скажу|вес|погоди|подожди|пока|его|её|ее|их|это|запись|потом|сейчас)(?=\s|$)/g,' ').replace(FILL,' '));
+      if(kw.every(isLast)) return p('Хорошо, ничего не менял: '+esc(foodName(l))+' — '+fmt(x.g)+' г. Скажи вес — поправлю.') }
+    if((mm=/^\s*(?:а\s+)?([а-я]{3,})\s+(?:всего\s+)?(?:был[аио]?\s+)?(?:всего\s+)?(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*|мл)?\s*(всего|в\s+сумме|итого)?\s*$/.exec(t))&&isLast(mm[1])&&(x.u==='г'||x.u==='мл')&&(mm[3]||/(?:^|\s)(?:всего|в\s+сумме|итого)(?=\s|$)/.test(' '+nrm(String(m.text||''))+' '))) return setG(num9(mm[2]));
+    if((mm=/^\s*(?:а\s+)?(?:всего|в\s+сумме|итого)\s+(?:я\s+)?(?:съел\S*|выпил\S*|⊙|было)?\s*(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*|мл)(?:\s+(?:а\s+)?не\s+добавк\S*)?\s*$/.exec(t))&&(x.u==='г'||x.u==='мл')) return setG(num9(mm[1]));
     /* «в стакане было молока 100 мл» → «в другом 50» → «выпила из обоих всё до дна» — второй стакан того же (разбор отчёта GPT, 25.11.2026) */
     if((mm=/^\s*(?:а\s+)?(?:в|во)\s+(?:другом|другой|втором|второй)(?:\s+(?:стакане|чашке|кружке|тарелке|миске|банке))?\s+(?:еще\s+|ещё\s+)?(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*|мл)?\s*$/.exec(t))&&(x.u==='г'||x.u==='мл')) return setG(x.g+num9(mm[1]));
     if(/^\s*(?:⊙\s+)?(?:из\s+)?(?:обоих|обеих|обоих\s+стаканов|всех)\s+(?:все|всё)?\s*(?:до\s+дна|до\s+конца)?\s*$/.test(t)||/^\s*(?:выпил\S*|⊙)\s+(?:из\s+)?(?:обоих|обеих)\b/.test(t)&&/до\s+(?:дна|конца)/.test(t)) return p('Понял, так и записано: '+esc(foodName(l))+' — '+fmt(x.g)+' г.');
@@ -4360,6 +4386,9 @@ var MealBot=(function(){
     var ad=lastAdd(S); if(!ad) return p('Поправлять пока нечего: в этом диалоге я ещё ничего не записал.');
     var mv=moveLast(S,rest); if(mv) return mv;
     if(hasMeal(rest)||takeTimes(nrm(rest),new Date()).hits.length){ var mv2=moveCmd(CH.meal,S,rest); if(mv2!=null) return mv2 }
+    /* Meal 34.40 · «нет, яблоко было на самом деле киви 92 г» — называется прошлое, потом верное (аудит Codex A1, 29.11.2026) */
+    var wasM=/^\s*(?:в\s+|во\s+)?([а-яё]{3,})\s+(?:был[аио]?|были)\s+(?:(?:на\s+самом\s+деле|вообще-то|вообще|точнее|всё-таки|все-таки)\s+)?(.+)$/.exec(nrm(rest));
+    if(wasM&&headOk(ad.item.fid,[norm(wasM[1])])&&tokensOf(wasM[2]).length&&!headOk(ad.item.fid,tokensOf(wasM[2]))) rest=wasM[2];
     var l=ad.line, x=ad.item, r=nrm(rest).replace(/(^|\s)(неправильно|не так|не то|ошибся|ошиблась|исправь|поправь|точнее|на|было|была|это|там|а)(?=\s|$)/g,' ').replace(/[,.!]+/g,' ').replace(/\s+/g,' ').trim();
     if(!r) return p('Что поправить в «'+esc(foodName(l))+'»? Скажи вес или продукт — или «отмени».');
     if(ORD[r]!=null){ var f0=l.alts[ORD[r]]; return (f0&&swapTo(S,ad,f0))||p('Такого варианта не было.') }
@@ -4381,6 +4410,11 @@ var MealBot=(function(){
     }
     if(u.lines.length===1){
       var n=u.lines[0], fid=n.fid||n.alts[0];
+      /* Meal 34.40 · «нет, в яблоке 204 грамма» — тот же продукт, только вес: вид не меняется (аудит Codex A1, 29.11.2026) */
+      var rt0=tokensOf(r.replace(/^(?:в|во)\s+/,'').replace(/\d+(?:[.,]\d+)?/g,' ')).filter(function(w){ return kindOf(w)==='F' });
+      if(n.explicit&&rt0.length===1&&headOk(x.fid,rt0)){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+        x.q=n.q; x.u=n.u; x.g=gramsFor(x.fid,x.q,x.u); delete x.approx; l.q=x.q; l.u=x.u; l.g=x.g; l.approx=false; l.usual=false; touch();
+        return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>' }
       /* «нет, гречки 150» после «гречка и масло» — поправка той записи, о которой сказано, а не последней */
       var cL=S.commits.filter(function(c){ return !c.undone&&c.add.indexOf(ad)>=0 })[0], rt=tokensOf(r);
       var named=cL&&fid&&cL.add.filter(function(a){ return a!==ad&&day(a.date).items.indexOf(a.item)>=0&&(a.item.fid===fid||rt.length&&headOk(a.item.fid,rt)) })[0];
