@@ -4,7 +4,7 @@
  *   и перетекает в фон таймера. Отпустил высоко или взмахнул — доезжает до полного экрана и становится таймером;
  *   отпустил низко — сжимается обратно в плашку. Тап по плашке — то же раскрытие само.
  * - Закрыл таймер (ручка, ×, Escape) — экран сжимается обратно в плашку.
- * - Плашку таймера можно смахнуть вниз: она сворачивается в кружок с кольцом. Тап по кружку — снова плашка.
+ * - Плашку таймера можно смахнуть вниз или вбок: она сворачивается в кружок с кольцом (вбок — у того края). Тап по кружку — снова плашка.
  * - Плашка, которую перерисовали на месте (пауза, смена режима), появляется без повторной анимации. */
 const TPILL_SEL='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
 let tpillQuiet=false,tpillDown=null,tpillMini=false,tpillDrag=null,tpillDragAt=0,tpillRise=null,tpillSheetGoneAt=0,tpillLayerNow=null;
@@ -113,6 +113,8 @@ window.addEventListener('pointermove',event=>{
   const g=tpillDrag;if(!g||g.id!==event.pointerId)return;
   const dx=event.clientX-g.x,dy=event.clientY-g.y;
   if(!g.axis){if(Math.hypot(dx,dy)<8)return;g.axis=Math.abs(dy)>Math.abs(dx)?'y':'x';}
+  // Вбок на плашке таймера — плашка едет за пальцем; отпустил — свернулась в кружок у того края (Астамур 29.11.2026).
+  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillIsTimer(pill))return;g.dx=dx;pill.style.transition='none';pill.style.transform=`translateX(${Math.round(dx)}px)`;pill.style.opacity=String(Math.max(.4,1-Math.abs(dx)/400));return;}
   if(g.axis!=='y')return;
   g.prev=g.last;g.last={y:event.clientY,t:performance.now()};
   const pill=tpillLive(g);if(!pill){tpillDrag=null;return;}
@@ -128,6 +130,7 @@ function tpillEnd(event,cancel){
   const g=tpillDrag;if(!g||g.id!==event.pointerId)return;tpillDrag=null;if(!g.axis)return;
   tpillDragAt=Date.now();try{document.body.releasePointerCapture(g.id);}catch{}
   const dy=event.clientY-g.y;
+  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillIsTimer(pill))return;event.stopImmediatePropagation();pill.style.transition='';pill.style.transform='';pill.style.opacity='';const dx=event.clientX-g.x;if(!cancel&&Math.abs(dx)>60){tpillSetSide(dx>0?'right':'left');tpillSetMini(true);}return;}
   if(g.layer){
     // Скорость пальца в конце: быстрый взмах вверх тоже раскрывает, вниз — сжимает.
     const v=g.prev&&g.last&&g.last.t>g.prev.t?(g.last.y-g.prev.y)/(g.last.t-g.prev.t):0;

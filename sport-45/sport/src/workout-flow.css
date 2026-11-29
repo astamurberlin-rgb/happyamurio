@@ -68,8 +68,8 @@
 /* 11. Виджет времени по макету «Фокус» (Астамур 26.11.2026: «такая компоновка принимается в работу»).
  *     Высота 72; слева пауза 44 в кольце 52 (кольцо — сколько осталось); подпись 12 и время 28 · 700 влево;
  *     в перерыве − и + по 44 (белый 16 %); справа «Дальше» 48. Перерыв — happy-success, подход — hs-primary, оба 92 %. */
-.floating-rest-pill.floating-rest-pill{height:var(--happy-size-list-row)!important;min-height:var(--happy-size-list-row)!important;padding:0 var(--happy-space-10) 0 var(--happy-space-10)!important;gap:var(--happy-space-8)!important;border-radius:var(--happy-radius-pill)!important;border:1px solid #ffffff80!important;background:color-mix(in srgb,var(--happy-success) 92%,transparent)!important;color:var(--happy-ink)}
-.floating-rest-pill.floating-set-pill{background:color-mix(in srgb,var(--hs-primary) 92%,transparent)!important}
+.floating-rest-pill.floating-rest-pill{height:var(--happy-size-list-row)!important;min-height:var(--happy-size-list-row)!important;padding:0 var(--happy-space-10) 0 var(--happy-space-10)!important;gap:var(--happy-space-8)!important;border-radius:var(--happy-radius-pill)!important;border:1px solid #ffffff80!important;background:var(--happy-success)!important;color:var(--happy-ink)}
+.floating-rest-pill.floating-set-pill{background:var(--hs-primary)!important}
 .floating-rest-pill .floating-rest-progress{display:none!important}
 .wf-ring-box{position:relative;flex:none;width:var(--happy-size-list-image);height:var(--happy-size-list-image);display:grid;place-items:center}
 .wf-ring{position:absolute;inset:0}
@@ -274,3 +274,8 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-menu-track::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
 .wf-menu-switch[aria-checked=true] .wf-menu-track{background:var(--happy-success);border-color:var(--happy-success)}
 .wf-menu-switch[aria-checked=true] .wf-menu-track::after{left:19px}
+/* Виджеты со временем и свёрнутая тренировка — без прозрачности (Астамур 29.11.2026): сквозь них мешал текст. */
+.floating-rest-pill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.active-banner{background:#5b50d7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Кружок — это обрезанная плашка, поэтому её контур был виден только слева. Рисуем контур кружка целиком. */
+#rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini{border-color:transparent!important;background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px))!important;background-origin:border-box!important}

@@ -458,3 +458,26 @@ function wfPlayerRowTick(){
  document.querySelectorAll(`input[data-set-time="${p.ei},${si}"]`).forEach(i=>{if(document.activeElement!==i){i.value=playerDisplay(value,down);i.closest('.set-line,.td-set')?.classList.add('set-live');}});
 }
 setInterval(wfPlayerRowTick,250);
+
+/* Птичка у подхода, который сейчас идёт в таймере (Астамур 29.11.2026): подход закончен раньше времени —
+ * в него пишется сколько прошло, таймер сразу переходит к перерыву или к следующему подходу и идёт дальше.
+ * Так при любом «Автопереходе». */
+if(typeof toggleWorkoutSetDone==='function'){const toggleBeforeLiveSet=toggleWorkoutSetDone;
+ toggleWorkoutSetDone=function(ei,si,...rest){
+  const p=state.active?.exercisePlayer,e=state.active?.exercises[ei],s=e?.sets[si];
+  if(p&&!p.finished&&!p.independent&&p.ei===ei&&p.mode!=='stopwatch'&&s&&!s.done&&Array.isArray(p.setIndices)){
+   const at=playerNow(),st=exercisePlayerStatus(p,at),r=st.round-1;
+   if(st.phase==='work'&&p.setIndices[r]===si&&(p.running||p.elapsed>0)){
+    const program=playerProgram(p),row=program[r],start=program.slice(0,r).reduce((n,x)=>n+x.workSeconds+x.restSeconds,0);
+    const used=Math.max(0,st.elapsed-start);
+    s.seconds=Math.round(used);s.done=true;p.completedRounds=Math.max(p.completedRounds||0,r+1);
+    if(row.restSeconds>0){s.restSeconds=row.restSeconds;s.restDone=false;}
+    // Вырезаем недоделанный остаток круга: дальше идёт перерыв или следующий подход.
+    if(p.program){p.program[r]={...row,workSeconds:used};}
+    const wasRunning=p.running;pauseExercisePlayer(at);p.elapsed=start+used;if(wasRunning||p.elapsed>0){p.startedAt=at;p.running=true;}
+    if(r===program.length-1&&!(row.restSeconds>0)){p.finished=true;p.running=false;}
+    return true;
+   }
+  }
+  return toggleBeforeLiveSet(ei,si,...rest);
+ };}

@@ -2718,8 +2718,8 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 /* 11. Виджет времени по макету «Фокус» (Астамур 26.11.2026: «такая компоновка принимается в работу»).
  *     Высота 72; слева пауза 44 в кольце 52 (кольцо — сколько осталось); подпись 12 и время 28 · 700 влево;
  *     в перерыве − и + по 44 (белый 16 %); справа «Дальше» 48. Перерыв — happy-success, подход — hs-primary, оба 92 %. */
-.floating-rest-pill.floating-rest-pill{height:var(--happy-size-list-row)!important;min-height:var(--happy-size-list-row)!important;padding:0 var(--happy-space-10) 0 var(--happy-space-10)!important;gap:var(--happy-space-8)!important;border-radius:var(--happy-radius-pill)!important;border:1px solid #ffffff80!important;background:color-mix(in srgb,var(--happy-success) 92%,transparent)!important;color:var(--happy-ink)}
-.floating-rest-pill.floating-set-pill{background:color-mix(in srgb,var(--hs-primary) 92%,transparent)!important}
+.floating-rest-pill.floating-rest-pill{height:var(--happy-size-list-row)!important;min-height:var(--happy-size-list-row)!important;padding:0 var(--happy-space-10) 0 var(--happy-space-10)!important;gap:var(--happy-space-8)!important;border-radius:var(--happy-radius-pill)!important;border:1px solid #ffffff80!important;background:var(--happy-success)!important;color:var(--happy-ink)}
+.floating-rest-pill.floating-set-pill{background:var(--hs-primary)!important}
 .floating-rest-pill .floating-rest-progress{display:none!important}
 .wf-ring-box{position:relative;flex:none;width:var(--happy-size-list-image);height:var(--happy-size-list-image);display:grid;place-items:center}
 .wf-ring{position:absolute;inset:0}
@@ -2924,6 +2924,11 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-menu-track::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
 .wf-menu-switch[aria-checked=true] .wf-menu-track{background:var(--happy-success);border-color:var(--happy-success)}
 .wf-menu-switch[aria-checked=true] .wf-menu-track::after{left:19px}
+/* Виджеты со временем и свёрнутая тренировка — без прозрачности (Астамур 29.11.2026): сквозь них мешал текст. */
+.floating-rest-pill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.active-banner{background:#5b50d7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Кружок — это обрезанная плашка, поэтому её контур был виден только слева. Рисуем контур кружка целиком. */
+#rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini{border-color:transparent!important;background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px))!important;background-origin:border-box!important}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -9976,6 +9981,29 @@ function wfPlayerRowTick(){
 }
 setInterval(wfPlayerRowTick,250);
 
+/* Птичка у подхода, который сейчас идёт в таймере (Астамур 29.11.2026): подход закончен раньше времени —
+ * в него пишется сколько прошло, таймер сразу переходит к перерыву или к следующему подходу и идёт дальше.
+ * Так при любом «Автопереходе». */
+if(typeof toggleWorkoutSetDone==='function'){const toggleBeforeLiveSet=toggleWorkoutSetDone;
+ toggleWorkoutSetDone=function(ei,si,...rest){
+  const p=state.active?.exercisePlayer,e=state.active?.exercises[ei],s=e?.sets[si];
+  if(p&&!p.finished&&!p.independent&&p.ei===ei&&p.mode!=='stopwatch'&&s&&!s.done&&Array.isArray(p.setIndices)){
+   const at=playerNow(),st=exercisePlayerStatus(p,at),r=st.round-1;
+   if(st.phase==='work'&&p.setIndices[r]===si&&(p.running||p.elapsed>0)){
+    const program=playerProgram(p),row=program[r],start=program.slice(0,r).reduce((n,x)=>n+x.workSeconds+x.restSeconds,0);
+    const used=Math.max(0,st.elapsed-start);
+    s.seconds=Math.round(used);s.done=true;p.completedRounds=Math.max(p.completedRounds||0,r+1);
+    if(row.restSeconds>0){s.restSeconds=row.restSeconds;s.restDone=false;}
+    // Вырезаем недоделанный остаток круга: дальше идёт перерыв или следующий подход.
+    if(p.program){p.program[r]={...row,workSeconds:used};}
+    const wasRunning=p.running;pauseExercisePlayer(at);p.elapsed=start+used;if(wasRunning||p.elapsed>0){p.startedAt=at;p.running=true;}
+    if(r===program.length-1&&!(row.restSeconds>0)){p.finished=true;p.running=false;}
+    return true;
+   }
+  }
+  return toggleBeforeLiveSet(ei,si,...rest);
+ };}
+
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
  * сразу пишется в подход.
@@ -10301,7 +10329,7 @@ window.addEventListener('click',event=>{if(event.target.closest?.('#free-timer-r
  *   и перетекает в фон таймера. Отпустил высоко или взмахнул — доезжает до полного экрана и становится таймером;
  *   отпустил низко — сжимается обратно в плашку. Тап по плашке — то же раскрытие само.
  * - Закрыл таймер (ручка, ×, Escape) — экран сжимается обратно в плашку.
- * - Плашку таймера можно смахнуть вниз: она сворачивается в кружок с кольцом. Тап по кружку — снова плашка.
+ * - Плашку таймера можно смахнуть вниз или вбок: она сворачивается в кружок с кольцом (вбок — у того края). Тап по кружку — снова плашка.
  * - Плашка, которую перерисовали на месте (пауза, смена режима), появляется без повторной анимации. */
 const TPILL_SEL='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
 let tpillQuiet=false,tpillDown=null,tpillMini=false,tpillDrag=null,tpillDragAt=0,tpillRise=null,tpillSheetGoneAt=0,tpillLayerNow=null;
@@ -10410,6 +10438,8 @@ window.addEventListener('pointermove',event=>{
   const g=tpillDrag;if(!g||g.id!==event.pointerId)return;
   const dx=event.clientX-g.x,dy=event.clientY-g.y;
   if(!g.axis){if(Math.hypot(dx,dy)<8)return;g.axis=Math.abs(dy)>Math.abs(dx)?'y':'x';}
+  // Вбок на плашке таймера — плашка едет за пальцем; отпустил — свернулась в кружок у того края (Астамур 29.11.2026).
+  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillIsTimer(pill))return;g.dx=dx;pill.style.transition='none';pill.style.transform=`translateX(${Math.round(dx)}px)`;pill.style.opacity=String(Math.max(.4,1-Math.abs(dx)/400));return;}
   if(g.axis!=='y')return;
   g.prev=g.last;g.last={y:event.clientY,t:performance.now()};
   const pill=tpillLive(g);if(!pill){tpillDrag=null;return;}
@@ -10425,6 +10455,7 @@ function tpillEnd(event,cancel){
   const g=tpillDrag;if(!g||g.id!==event.pointerId)return;tpillDrag=null;if(!g.axis)return;
   tpillDragAt=Date.now();try{document.body.releasePointerCapture(g.id);}catch{}
   const dy=event.clientY-g.y;
+  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillIsTimer(pill))return;event.stopImmediatePropagation();pill.style.transition='';pill.style.transform='';pill.style.opacity='';const dx=event.clientX-g.x;if(!cancel&&Math.abs(dx)>60){tpillSetSide(dx>0?'right':'left');tpillSetMini(true);}return;}
   if(g.layer){
     // Скорость пальца в конце: быстрый взмах вверх тоже раскрывает, вниз — сжимает.
     const v=g.prev&&g.last&&g.last.t>g.prev.t?(g.last.y-g.prev.y)/(g.last.t-g.prev.t):0;
