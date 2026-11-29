@@ -162,17 +162,8 @@ function tdialRefresh(){
 }
 setInterval(tdialRefresh,100);
 
-/* Вход в таймер (Астамур 28.11.2026): «у нас нет к этому таймеру доступа в интерфейсе».
- * 1. Значок таймера справа от ⋯ у упражнения в тренировке (только у упражнений со временем).
- * 2. Тап по виджету подхода или перерыва внизу (не по кнопкам) открывает таймер этого упражнения.
- *    Идёт подход на время — таймер подхватывает его: то же время, тот же ход, виджет уступает место таймеру. */
-{const activeExerciseBeforeDial=activeExercise;
- activeExercise=function(e,ei){
-  const html=activeExerciseBeforeDial(e,ei);if(!tdialOn(e)&&!exerciseHasMetric(e,'seconds'))return html;
-  const root=document.createElement('div');root.innerHTML=html;const wrap=root.querySelector('.wf-ex-menu-wrap');
-  if(wrap)wrap.insertAdjacentHTML('beforeend',`<button type="button" class="exercise-menu-button td-open" data-action="tdial-open" data-ei="${ei}" aria-label="Таймер: ${esc(e.name)}">${clockFaceIcon()}</button>`);
-  return root.innerHTML;
- };}
+/* Вход в таймер: тап по виджету подхода или перерыва внизу (не по кнопкам) открывает таймер этого упражнения.
+ *    Идёт подход на время — таймер подхватывает его. Значок часов у ⋯ убран (Астамур 29.11.2026): виджет и так появляется. */
 function tdialFromWidget(ei){
   const w=state.active,t=w?.countdown,e=w?.exercises[ei];if(!e)return;
   if(t&&t.kind==='set'&&t.ei===ei&&!t.finished&&!w.exercisePlayer?.running&&exerciseHasMetric(e,'seconds')){
@@ -185,7 +176,6 @@ function tdialFromWidget(ei){
   openExercisePlayer(ei);
 }
 // Тап и жесты по плашке — в timer-pill.js (одно место для всех плашек).
-window.addEventListener('click',event=>{const b=event.target.closest?.('[data-action="tdial-open"]');if(!b)return;event.preventDefault();event.stopImmediatePropagation();tdialFromWidget(Number(b.dataset.ei));},true);
 function tdialWidgetEi(){const own=document.querySelector('#rest-pill-root .td-player-pill')?.dataset.tdialEi;if(own!=null)return Number(own);const set=typeof floatingSetContext==='function'?floatingSetContext():null,rest=!set&&typeof engineRestContext==='function'?engineRestContext():null;return set?set.ei:rest?.ei;}
 // Свернул таймер (смахнул вниз, закрыл) — он продолжает идти в виджете над меню, а не исчезает (Астамур 28.11.2026).
 function tdialPlayerPillContext(){

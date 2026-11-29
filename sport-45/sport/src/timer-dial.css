@@ -52,12 +52,7 @@
 .td-set .sport-metric-input input{text-align:right}
 .td-set .td-time .set-metric,.td-set .set-metric{display:block;width:100%}
 .td-set .set-metric{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:44px;display:flex!important;align-items:center;justify-content:flex-end}
-.wf-ex-menu-wrap:has(.td-open){gap:0}
-.td-open{width:44px;height:44px;display:grid;place-items:center}
-.td-open svg{width:22px;height:22px}
 .floating-rest-pill .floating-rest-mid{cursor:pointer}
-.active-workout .exercise-name-info:has(.wf-ex-pic):has(.td-open){grid-template-columns:var(--happy-size-list-image) minmax(0,1fr) auto}
-.td-open svg,.td-open svg *{fill:none!important;stroke:currentColor!important}
 /* Таймер открывается до самого верха, всплывающие виджеты подхода и перерыва на это время прячутся (Астамур 28.11.2026). */
 .exercise-player-sheet:has(.td-root){inset:0 calc((100% - min(100%,460px)) / 2)!important;border-width:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top)!important}
 /* Полоска-ручка на виджете подхода и перерыва: смахнуть вверх — открыть таймер (Астамур 28.11.2026). Размер как у ручки листа, уменьшенный: 36 × 4. */
