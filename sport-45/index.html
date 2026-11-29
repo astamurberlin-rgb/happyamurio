@@ -2916,6 +2916,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .set-units{padding:var(--happy-space-8) 0 0;font-size:14px;line-height:20px;color:var(--happy-muted)}
 .set-units>span{text-align:right;white-space:nowrap}
 .set-line.set-line.set-two,.td-set.set-two{padding-bottom:var(--happy-space-8)!important}
+.set-line.set-live .set-time-metric input,.td-set.set-live .set-time-metric input{color:var(--happy-ink)!important;-webkit-text-fill-color:var(--happy-ink)}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -9943,6 +9944,25 @@ function setTwoRowApply(root=document){
 }
 new MutationObserver(list=>{for(const m of list)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches?.('.set-line,.td-set')||n.querySelector?.('.set-line,.td-set'))){setTwoRowApply(document);return;}}).observe(document.documentElement,{childList:true,subtree:true});
 
+/* Виджет и строка подхода — один таймер (Астамур 29.11.2026). Старт с виджета берёт время из подходов (10:00 в строке —
+   10:00 в виджете), а идущее время видно и в строке подхода: отсчёт идёт там же, где стоит 10:00. */
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="player-toggle"]');if(!b||!state.active)return;
+ const ei=Number(b.dataset.ei),e=state.active.exercises[ei],p=state.active.exercisePlayer;if(!e)return;
+ if(p&&p.ei===ei&&!p.finished&&(p.running||p.elapsed>0))return;
+ if(e.timerDraft?.independent)return;
+ const down=playerPreview(ei).mode!=='stopwatch';e.timerDraft=timerDraftFromSets(e,down);
+},true);
+function wfPlayerRowTick(){
+ const w=state.active,p=w?.exercisePlayer;if(!p||!Array.isArray(p.setIndices)||!p.setIndices.length)return;
+ if(p.finished||!(p.running||p.elapsed>0))return;
+ const st=exercisePlayerStatus(p),down=p.mode!=='stopwatch';if(down&&st.phase==='rest')return;
+ const k=down?st.round-1:Math.min(p.laps?.length||0,p.setIndices.length-1),si=p.setIndices[k];if(!Number.isInteger(si))return;
+ const value=down?st.remaining:Math.max(0,st.elapsed-(p.laps?.at(-1)?.elapsed||0));
+ document.querySelectorAll(`input[data-set-time="${p.ei},${si}"]`).forEach(i=>{if(document.activeElement!==i){i.value=playerDisplay(value,down);i.closest('.set-line,.td-set')?.classList.add('set-live');}});
+}
+setInterval(wfPlayerRowTick,250);
+
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
  * сразу пишется в подход.
@@ -10520,7 +10540,8 @@ function tpillLeave(pill,side){
   const was=root.dataset.signature||'',wasIdle=was.startsWith('tidle:');
   const shown=updateFloatingSetBeforeIdle(root);
   if(shown)return true;
-  const ei=tpillIdleEi();
+  // Идёт перерыв — виден зелёный виджет перерыва, а не кружок таймера (Астамур 29.11.2026).
+  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi();
   if(ei==null){
     if(wasIdle){const pill=root.querySelector('.td-player-pill');if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);root.innerHTML='';root.dataset.signature='';}
     return false;

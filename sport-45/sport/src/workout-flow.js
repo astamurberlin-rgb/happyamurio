@@ -437,3 +437,22 @@ function setTwoRowApply(root=document){
  }
 }
 new MutationObserver(list=>{for(const m of list)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches?.('.set-line,.td-set')||n.querySelector?.('.set-line,.td-set'))){setTwoRowApply(document);return;}}).observe(document.documentElement,{childList:true,subtree:true});
+
+/* Виджет и строка подхода — один таймер (Астамур 29.11.2026). Старт с виджета берёт время из подходов (10:00 в строке —
+   10:00 в виджете), а идущее время видно и в строке подхода: отсчёт идёт там же, где стоит 10:00. */
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="player-toggle"]');if(!b||!state.active)return;
+ const ei=Number(b.dataset.ei),e=state.active.exercises[ei],p=state.active.exercisePlayer;if(!e)return;
+ if(p&&p.ei===ei&&!p.finished&&(p.running||p.elapsed>0))return;
+ if(e.timerDraft?.independent)return;
+ const down=playerPreview(ei).mode!=='stopwatch';e.timerDraft=timerDraftFromSets(e,down);
+},true);
+function wfPlayerRowTick(){
+ const w=state.active,p=w?.exercisePlayer;if(!p||!Array.isArray(p.setIndices)||!p.setIndices.length)return;
+ if(p.finished||!(p.running||p.elapsed>0))return;
+ const st=exercisePlayerStatus(p),down=p.mode!=='stopwatch';if(down&&st.phase==='rest')return;
+ const k=down?st.round-1:Math.min(p.laps?.length||0,p.setIndices.length-1),si=p.setIndices[k];if(!Number.isInteger(si))return;
+ const value=down?st.remaining:Math.max(0,st.elapsed-(p.laps?.at(-1)?.elapsed||0));
+ document.querySelectorAll(`input[data-set-time="${p.ei},${si}"]`).forEach(i=>{if(document.activeElement!==i){i.value=playerDisplay(value,down);i.closest('.set-line,.td-set')?.classList.add('set-live');}});
+}
+setInterval(wfPlayerRowTick,250);

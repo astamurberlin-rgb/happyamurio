@@ -256,7 +256,8 @@ function tpillLeave(pill,side){
   const was=root.dataset.signature||'',wasIdle=was.startsWith('tidle:');
   const shown=updateFloatingSetBeforeIdle(root);
   if(shown)return true;
-  const ei=tpillIdleEi();
+  // Идёт перерыв — виден зелёный виджет перерыва, а не кружок таймера (Астамур 29.11.2026).
+  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi();
   if(ei==null){
     if(wasIdle){const pill=root.querySelector('.td-player-pill');if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);root.innerHTML='';root.dataset.signature='';}
     return false;

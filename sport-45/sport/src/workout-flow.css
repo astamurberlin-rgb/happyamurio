@@ -266,3 +266,4 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .set-units{padding:var(--happy-space-8) 0 0;font-size:14px;line-height:20px;color:var(--happy-muted)}
 .set-units>span{text-align:right;white-space:nowrap}
 .set-line.set-line.set-two,.td-set.set-two{padding-bottom:var(--happy-space-8)!important}
+.set-line.set-live .set-time-metric input,.td-set.set-live .set-time-metric input{color:var(--happy-ink)!important;-webkit-text-fill-color:var(--happy-ink)}
