@@ -243,3 +243,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-mid .hf-drum-cap{display:none}
 .wf-rest-mid .hf-drum-group{gap:var(--happy-space-8)}
 .wf-rest-ctl-plan{display:flex;justify-content:center}.wf-rest-ctl-plan .wf-rest-btn{display:none!important}
+/* «+ Перерыв | + Подход»: каждая кнопка ровно посередине своей половины (Астамур 29.11.2026) — тренировка, таймер, «Настроить». */
+.active-workout .set-actions.wf-add-row .set-add,.active-workout .set-actions.wf-add-row .wf-add-sep+.set-add,.td-add-row .set-add,.td-add-row .wf-add-sep+.set-add,.plan-add-actions .set-add,.plan-add-actions .wf-add-sep+.set-add{flex:1 1 0!important;justify-content:center!important;text-align:center;padding-left:0!important;padding-right:0!important}
+.plan-add-bar .plan-add-btn,.plan-add-bar .plan-add-btn+.plan-add-btn{flex:1 1 0!important;justify-content:center!important;padding-left:0!important;padding-right:0!important}
