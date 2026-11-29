@@ -107,7 +107,7 @@ function header(title,parent='day',date=true){
  return '<div class="grip care-grip" role="button" tabindex="0" data-care-close="'+parent+'" aria-label="Закрыть"><i></i></div><div class="top"><h1>'+h(title)+'</h1>'+(date?'<span class="datePill care-datePill"><svg class="calIc" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg><span>'+h(ruDate(curDate))+'</span><input type="date" data-care-date value="'+h(curDate)+'" aria-label="Выбрать день"></span>':'')+'</div>';
 }
 function moodDiskActive(){
- return isCheckin()&&!session.readOnly&&!session.autosave&&document.body.classList.contains('wheel-editing');
+ return isCheckin()&&!session.readOnly&&document.body.classList.contains('wheel-editing');
 }
 function closeCurrent(fromSwipe=false){
  if(closeSheet())return true;
@@ -138,7 +138,7 @@ function bindCareNavigation(){
   if(e.target.matches('.care-grip')&&['Enter',' '].includes(e.key)){e.preventDefault();closeCurrent();}
  });
 }
-function onNavigate(name){diary.navigating(name);if(name!=='ring'&&session?.autosave)commitSection(session);if(name!=='ring')cancelWheelSpeech();if(session&&!session.readOnly)stashWheel();document.body.classList.toggle('wheel-editing',name==='ring'&&!!session&&!session.readOnly); document.body.classList.toggle("now-editing",name==="ring"&&isCheckin()&&!session.readOnly);updateNowSave();if(session&&!session.readOnly&&CURS[cur])rememberScale(CURS[cur].k);if(session&&(name!=='ring'||curSec!==CURRENT)){session=null;if(curSec===CURRENT)curSec=DB.sections[0]?.k||'wake';}}
+function onNavigate(name){diary.navigating(name);if(name!=='ring')cancelWheelSpeech();if(session&&!session.readOnly)stashWheel();document.body.classList.toggle('wheel-editing',name==='ring'&&!!session&&!session.readOnly); document.body.classList.toggle("now-editing",name==="ring"&&isCheckin()&&!session.readOnly);updateNowSave();if(session&&!session.readOnly&&CURS[cur])rememberScale(CURS[cur].k);if(session&&(name!=='ring'||curSec!==CURRENT)){session=null;if(curSec===CURRENT)curSec=DB.sections[0]?.k||'wake';}}
 function checkinSection(){if(session?.readOnly)return {...data().checkinSection,t:session.sectionTitle||'Сейчас',scales:Object.keys(session.defs||{}),tags:Object.keys(session.checkpoint.tags||{})};const section=session?.target&&DB.sections.find(x=>x.k===session.target);const raw=section?{...section,k:CURRENT}:data().checkinSection,base={...raw,scales:[...raw.scales],tags:[...new Set([...raw.tags,...Object.keys(session?.checkpoint?.tags||{}).filter(k=>session.checkpoint.tags[k])])]};if(!session?.travelling)return base;return {...base,scales:[...new Set([...base.scales,...Object.keys(session.checkpoint).filter(k=>Number.isFinite(session.checkpoint[k])&&[...DB.metrics,...Object.values(session.defs||{})].some(m=>m.k===k))])],tags:[...new Set([...base.tags,...Object.keys(session.checkpoint.tags||{}).filter(k=>session.checkpoint.tags[k])])]};}
 /* Свой тег в режиме «Отметить самочувствие»: checkinSection() каждый раз собирает список заново,
    поэтому тег, добавленный в его копию, жил только пока был отмечен. Записываем в настоящий список —
@@ -156,19 +156,29 @@ function isCheckin(){return !!session&&curSec===CURRENT;}
 function checkinReadOnly(){return isCheckin()&&session.readOnly;}
 function checkinDay(){return {cp:{[CURRENT]:session.checkpoint}};}
 function checkinScales(){return session?.readOnly?Object.values(session.defs):checkinSection().scales.map(k=>session?.defs?.[k]||DB.metrics.find(m=>m.k===k)).filter(Boolean);}
-function checkinTime(){if(!isCheckin())return null;if(session.autosave&&typeof root.secStartOf==='function')return root.secStartOf(session.date,session.target,session.checkpoint);return {t:session.checkpoint.time,src:'manual'};}
+function checkinTime(){if(!isCheckin())return null;if(session.sectionEdit&&typeof root.secStartOf==='function')return root.secStartOf(session.date,session.target,session.checkpoint);return {t:session.checkpoint.time,src:'manual'};}
 function checkinDirty(){return !!session?.dirty;}
-function restoreCheckinDirty(value){if(!session)return;if(session.autosave){scheduleSection();return;}session.dirty=value;if(value)stashWheel();else{delete data().wheelDrafts?.[session.date]?.[wheelDraftKey(session)];save();}updateNowSave();}
-function saveCheckin(){ if(session?.autosave){scheduleSection();return;} if(session&&!session.readOnly){session.dirty=true;stashWheel();} updateNowSave(); }
-/* 57.6: раздел, открытый с экрана дня, пишется сам — через 0,4 с после последней правки и сразу при уходе с экрана. */
-let sectionTimer=0;
-function scheduleSection(){if(!session?.autosave||session.readOnly)return;clearTimeout(sectionTimer);const s=session;sectionTimer=setTimeout(()=>commitSection(s),400);}
-async function commitSection(s){
- clearTimeout(sectionTimer);if(!s?.autosave||s.readOnly)return true;
- if(busy){sectionTimer=setTimeout(()=>commitSection(s),200);return false;}
- if(RO||s.date>todayISO()||DB.days[s.date]?.locked)return false;
- const edited=C.copy(s.checkpoint);
- return transact(()=>{const d=day(s.date);d.cp=d.cp||{};const next=C.editSection(d.cp[s.target],s.baseline,edited,s.visit,{t:nowHM(),ms:Date.now()});if(next)d.cp[s.target]=next;else delete d.cp[s.target];const w=data().wheelDrafts?.[s.date];if(w&&w[s.target]&&!w[s.target].travelling)delete w[s.target];});
+function restoreCheckinDirty(value){if(!session)return;session.dirty=value;if(value)stashWheel();else{delete data().wheelDrafts?.[session.date]?.[wheelDraftKey(session)];save();}updateNowSave();}
+function saveCheckin(){  if(session&&!session.readOnly){session.dirty=true;stashWheel();} updateNowSave(); }
+async function saveSectionDraft(){
+ const visit=session,draft=C.copy(visit),key=draft.destination||draft.target;
+ const ok=await transact(()=>{
+  if(key===draft.target){
+   const d=day(draft.date);d.cp=d.cp||{};
+   const next=C.editSection(d.cp[key],draft.baseline,draft.checkpoint,{id:draft.id},{t:nowHM(),ms:Date.now()});
+   if(next)d.cp[key]=next;else delete d.cp[key];
+  }else{
+   toNewRecord(draft);
+   const record=C.saveSectionCheckin(DB,draft.date,draft.id,draft.checkpoint,DB.metrics,checkinSection());
+   if(!record)throw Error('Сначала отметь шкалу, тег или заметку');
+   record.sectionKey=key;record.sectionTitle=DB.sections.find(s=>s.k===key)?.t||'Сейчас';
+   record.sourceSectionKey=visit.target;record.sourceSectionTitle=checkinSection().t;
+  }
+  delete data().wheelDrafts?.[visit.date]?.[visit.target];
+ });
+ if(ok&&session===visit){
+  visit.baseline=C.copy(visit.checkpoint);visit.dirty=false;visit.id=C.uid();updateNowSave();renderDay();
+ }
 }
 function toNewRecord(s){
  const baseline=s.baseline||{},cp=s.checkpoint||{},entered={time:cp.time||nowHM(),tags:{}};
@@ -230,6 +240,11 @@ function updateNowSave(){
  const canSave=!!session&&session.dirty;
  const canChoose=canSave&&moodDiskActive();
  if(!canChoose){diskChoice='save';b.resetRotation?.();}
+ if(canChoose&&session.sectionEdit&&b.dataset.dirty!=='true'){
+  session.destination=session.destination||session.target;
+  diskChoice=session.destination===CURRENT?'save':'saveTo';
+  b.showSectionMode?.(diskChoice);
+ }
  const cancel=canChoose&&diskChoice==='cancel';
  const fab=$('fab');
  b.disabled=busy||!session;
@@ -260,6 +275,7 @@ async function submitNow(){
  if(busy||!session||session.readOnly)return;
  if(!session.dirty){dictateWheel();return;}
  if(!guard(session.date))return;
+ if(session.sectionEdit){await saveSectionDraft();return;}
  if(session.travelling){await saveTravellingCheckin();return;}
  if(session.target){toNewRecord(session);await saveTravellingCheckin();return;}   // 57.6: «Сохранить» значения раздела не заменяет — только новая запись
  const original=session,draft=C.copy(session);let record;pendingWheel={session:original,value:JSON.stringify(draft.checkpoint)};
@@ -302,6 +318,7 @@ function initNowSave(){
   }
   updateNowSave();
  }
+ button.showSectionMode=choice=>paint(choice==='saveTo'?-1:0,false);
  button.chooseDestination=key=>snap(key===CURRENT?0:-1,key);
  function begin(){
   clearTimeout(wheelTimer);
@@ -377,55 +394,116 @@ function sectionWheelItems(){
  items.push({key:CURRENT,title:'Сейчас',min:hmMin(session.checkpoint.time||nowHM())});
  return items.sort((a,b)=>a.min-b.min);
 }
+function createSectionWheel(){
+ const wheel=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ wheel.id='sectionWheel';wheel.setAttribute('viewBox','0 0 240 120');
+ wheel.setAttribute('role','slider');wheel.setAttribute('tabindex','0');wheel.setAttribute('aria-label','Раздел для сохранения');
+ wheel.setAttribute('aria-valuemin','0');
+ const label='<text dy="5" text-anchor="middle" aria-hidden="true"><title></title><textPath href="#sectionTitleArc" startOffset="50%"></textPath></text>';
+ wheel.innerHTML='<defs><path id="sectionTitleArc" d="M 25 120 A 95 95 0 0 1 215 120"/></defs><circle cx="120" cy="120" r="109" fill="#69efd2" stroke="var(--happy-line)" stroke-width="1" vector-effect="non-scaling-stroke"/><g>'+label.repeat(4)+'</g>';
+ document.body.append(wheel);
+
+ const labels=Array.from(wheel.querySelectorAll('text')),stepAngle=62;
+ const style=getComputedStyle(labels[0]);
+ const measure=document.createElement('canvas').getContext('2d');
+ measure.font=[style.fontWeight,style.fontSize,style.fontFamily].join(' ');
+ const slotWidth=wheel.querySelector('path').getTotalLength()*stepAngle/180-measure.measureText('  ').width;
+ const segmenter=typeof Intl.Segmenter==='function'?new Intl.Segmenter():null;
+ function fitTitle(title){
+  if(measure.measureText(title).width<=slotWidth)return title;
+  const letters=segmenter?Array.from(segmenter.segment(title),part=>part.segment):Array.from(title);
+  let prefix='';
+  for(const letter of letters){
+   if(measure.measureText(prefix+letter+'…').width>slotWidth)break;
+   prefix+=letter;
+  }
+  return prefix.trimEnd()+'…';
+ }
+
+ let items=[],selected=0,position=0,drag=null,frame=0,goal=0,nextTurn=0;
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+ const time=style.getPropertyValue('--happy-motion-swipe-back').trim();
+ const duration=parseFloat(time)*(time.endsWith('ms')?1:1000);
+ function paint(value){
+  position=value;
+  // На остановке нужны три подписи. Между делениями четвёртая входит с края.
+  const first=Math.max(0,Math.floor(value)-1),last=Math.min(items.length-1,Math.ceil(value)+1);
+  for(let i=first;i<first+labels.length;i++){
+   const text=labels[i%labels.length];
+   if(i>last){text.setAttribute('display','none');continue;}
+   text.removeAttribute('display');
+   const title=items[i].title;
+   if(text.firstElementChild.textContent!==title){
+    text.firstElementChild.textContent=title;
+    text.lastElementChild.textContent=fitTitle(title);
+   }
+   text.setAttribute('transform','rotate('+((i-value)*stepAngle)+' 120 120)');
+  }
+ }
+ function settle(animate=true){
+  if(animate&&frame&&goal===selected){paint(position);return;}
+  cancelAnimationFrame(frame);frame=0;goal=selected;
+  if(!animate||!duration||reducedMotion.matches||position===goal){paint(goal);return;}
+  const from=position,start=performance.now();
+  function tick(now){
+   const t=Math.max(0,Math.min(1,(now-start)/duration));
+   paint(goal+(from-goal)*(1-t)**3);
+   frame=t<1?requestAnimationFrame(tick):0;
+  }
+  frame=requestAnimationFrame(tick);
+ }
+ const clamp=value=>Math.max(0,Math.min(items.length-1,value));
+ function choose(value){
+  const key=items[clamp(Math.round(value))].key;
+  $('nowSave').chooseDestination(key);
+ }
+ const dragPosition=e=>clamp(drag.from+(drag.x-e.clientX)/(wheel.clientWidth*.44));
+ wheel.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  cancelAnimationFrame(frame);frame=0;
+  drag={id:e.pointerId,x:e.clientX,from:position};wheel.setPointerCapture(e.pointerId);
+ };
+ wheel.onpointermove=e=>{if(drag?.id===e.pointerId)paint(dragPosition(e));};
+ wheel.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return;
+  const value=e.clientX===drag.x?selected:dragPosition(e);
+  drag=null;choose(value);
+ };
+ wheel.onlostpointercapture=wheel.onpointercancel=e=>{if(drag?.id===e.pointerId){drag=null;settle();}};
+ wheel.onkeydown=e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+  e.preventDefault();choose(selected+(e.key==='ArrowRight'?1:-1));
+ };
+ wheel.onwheel=e=>{
+  e.preventDefault();
+  if(drag||performance.now()<nextTurn)return;
+  nextTurn=performance.now()+duration;choose(selected+Math.sign(e.deltaX||e.deltaY));
+ };
+ wheel.showItems=(next,index)=>{
+  const animate=wheel.style.display==='block'&&items.length===next.length;
+  if(drag&&(items.length!==next.length||selected!==index||items[selected].key!==next[index].key))drag=null;
+  items=next;selected=index;
+  wheel.style.display='block';
+  wheel.setAttribute('aria-valuemax',items.length-1);wheel.setAttribute('aria-valuenow',index);wheel.setAttribute('aria-valuetext',items[index].title);
+  if(!drag)settle(animate);
+ };
+ wheel.hide=()=>{
+  cancelAnimationFrame(frame);frame=0;drag=null;wheel.style.display='none';
+ };
+ return wheel;
+}
 function updateSectionWheel(dockTop,diameter){
  let wheel=$('sectionWheel');
- const visible=document.body.classList.contains('wheel-editing')&&(session.autosave||(session.dirty&&diskChoice!=='cancel'));
- if(!visible){if(wheel)wheel.style.display='none';return}
- if(!wheel){
-  wheel=document.createElementNS('http://www.w3.org/2000/svg','svg');
-  wheel.id='sectionWheel';wheel.setAttribute('viewBox','0 0 240 120');
-  wheel.setAttribute('role','slider');wheel.setAttribute('tabindex','0');wheel.setAttribute('aria-label','Раздел для сохранения');
-  wheel.innerHTML='<defs><path id="sectionTitleArc" d="M 25 120 A 95 95 0 0 1 215 120"/></defs><circle cx="120" cy="120" r="109" fill="#69efd2" stroke="var(--happy-line)" stroke-width="1" vector-effect="non-scaling-stroke"/><g></g>';
-  document.body.append(wheel);
-  let drag=null;
-  function move(value,track){
-   const {items}=wheel,idx=Math.max(0,Math.min(items.length-1,value));
-   wheel.querySelector('g').style.transition=track?'none':'transform .2s ease-out';
-   wheel.querySelector('g').style.transform='rotate('+(-idx*62)+'deg)';
-   if(!track){
-    if(session.autosave&&items[idx].key!==session.target){
-     const key=items[idx].key;
-     if(!busy){commitSection(session);openMood(null,'day',key===CURRENT?null:key)}
-     return idx;
-    }
-    if(!session.autosave){
-     $('nowSave').chooseDestination(items[idx].key);
-     return idx;
-    }
-    session.destination=items[idx].key;
-    wheel.setAttribute('aria-valuenow',idx);wheel.setAttribute('aria-valuetext',items[idx].title);
-   }
-   return idx;
-  }
-  wheel.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;wheel.setPointerCapture(e.pointerId);drag={x:e.clientX,i:Number(wheel.getAttribute('aria-valuenow'))}};
-  wheel.onpointermove=e=>{if(drag)move(drag.i+(drag.x-e.clientX)/(wheel.clientWidth*.44),true)};
-  wheel.onpointerup=e=>{if(drag){move(Math.round(drag.i+(drag.x-e.clientX)/(wheel.clientWidth*.44)),false);drag=null}};
-  wheel.onpointercancel=()=>{if(drag)move(drag.i,false);drag=null};
-  wheel.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(Number(wheel.getAttribute('aria-valuenow'))+(e.key==='ArrowRight'?1:-1),false)}};
-  wheel.onwheel=e=>{e.preventDefault();if(performance.now()<(wheel.nextTurn||0))return;wheel.nextTurn=performance.now()+200;move(Number(wheel.getAttribute('aria-valuenow'))+Math.sign(e.deltaX||e.deltaY),false)};
- }
+ const visible=document.body.classList.contains('wheel-editing')&&session.dirty&&diskChoice!=='cancel';
+ if(!visible){wheel?.hide();return;}
+ if(!wheel)wheel=createSectionWheel();
  // The bottom of this SVG is the common centre line of both disks.
- wheel.style.display='block';
  wheel.style.width=(240*diameter/162)+'px';
  // Include half the 1px outline in the requested outer radius.
  wheel.querySelector('circle').setAttribute('r',109+1.5*162/diameter);
  wheel.style.bottom=(dockTop+2-diameter/4)+'px';
  const items=sectionWheelItems(),idx=Math.max(0,items.findIndex(x=>x.key===(session.destination||session.target||CURRENT)));
- wheel.items=items;
- const g=wheel.querySelector('g');
- g.innerHTML=items.map((x,i)=>'<text transform="rotate('+i*62+' 120 120)" dy="5" text-anchor="middle"><textPath href="#sectionTitleArc" startOffset="50%">'+h(x.title)+'</textPath></text>').join('');
- g.style.transform='rotate('+(-idx*62)+'deg)';
- wheel.setAttribute('aria-valuemin',0);wheel.setAttribute('aria-valuemax',items.length-1);wheel.setAttribute('aria-valuenow',idx);wheel.setAttribute('aria-valuetext',items[idx].title);
+ wheel.showItems(items,idx);
 }
 
 function renderNote(){
@@ -457,7 +535,7 @@ function renderNote(){
 }
 function dictateWheel(){
  const Speech=root.SpeechRecognition||root.webkitSpeechRecognition;if(!Speech){toastLong('Диктовка здесь не работает. Отметь шкалу или тег — появится «Сохранить».');return;}
- if(recognition)return;const target=session;recognition=new Speech();const engine=recognition;recognition.lang='ru-RU';recognition.onresult=e=>{if(recognition!==engine)return;target.checkpoint.note=(target.checkpoint.note?target.checkpoint.note+'\n':'')+e.results[0][0].transcript;if(target.autosave){if(session===target){const note=$('wheelNote');if(note)note.value=target.checkpoint.note;}commitSection(target);toast('Заметка добавлена');return;}target.dirty=true;const d=data();d.wheelDrafts=d.wheelDrafts||{};d.wheelDrafts[target.date]=d.wheelDrafts[target.date]||{};d.wheelDrafts[target.date][wheelDraftKey(target)]=C.copy(target);save();if(session===target)updateNowSave();toastLong('Диктовка добавлена в черновик: '+(DB.sections.find(s=>s.k===target.target)?.t||'Сейчас'));};recognition.onerror=()=>toast('Не удалось разобрать речь. Попробуй ещё раз');recognition.onend=()=>{if(recognition===engine)recognition=null;};try{recognition.start();}catch(e){recognition=null;toast('Диктовка здесь не работает');}
+ if(recognition)return;const target=session;recognition=new Speech();const engine=recognition;recognition.lang='ru-RU';recognition.onresult=e=>{if(recognition!==engine)return;target.checkpoint.note=(target.checkpoint.note?target.checkpoint.note+'\n':'')+e.results[0][0].transcript;target.dirty=true;const d=data();d.wheelDrafts=d.wheelDrafts||{};d.wheelDrafts[target.date]=d.wheelDrafts[target.date]||{};d.wheelDrafts[target.date][wheelDraftKey(target)]=C.copy(target);save();if(session===target)updateNowSave();toastLong('Диктовка добавлена в черновик: '+(DB.sections.find(s=>s.k===target.target)?.t||'Сейчас'));};recognition.onerror=()=>toast('Не удалось разобрать речь. Попробуй ещё раз');recognition.onend=()=>{if(recognition===engine)recognition=null;};try{recognition.start();}catch(e){recognition=null;toast('Диктовка здесь не работает');}
 }
 
 function openMood(recordId,returnTo='day',explicitKey=null){
@@ -466,23 +544,18 @@ function openMood(recordId,returnTo='day',explicitKey=null){
  const checkpoint={time:record?.time||nowHM(),note:record?.note||'',tags:C.copy(record?.tags||{})},defs=C.copy(record?.metricDefs||{});
  if(record){Object.assign(checkpoint,record.metricValues||{});const old={feeling:['Самочувствие',-3,3],joy:['Радость',0,4],strain:['Напряжение',0,4]};for(const [key,value]of Object.entries(record.values||{})){const d=old[key];if(d){defs[key]={k:key,t:d[0],lo:d[1],hi:d[2],w:[],neg:key==='strain'};checkpoint[key]=value;}}}
  session={id:record?.id||C.uid(),date:curDate,checkpoint,defs,readOnly:!!record,returnTo,sectionTitle:record?.sectionTitle,sourceSectionTitle:record?.sourceSectionTitle}; if(!record){
-  /* 57.6 (решение владельца 11.11.2026). Вход через раздел дня (explicitKey) — раздел сохраняется сам, без «Сохранить»;
-     у каждой шкалы и тега своё время (C.editSection). Кнопка «Отметить самочувствие» — каждое «Сохранить» новая
-     запись в журнал с выбранным разделом; значения раздела она не меняет и форма открывается пустой. */
-  /* Day 60.3 (17.11.2026): кнопка «Отметить самочувствие» сразу открывает раздел «Сейчас»
-     (шкалы и теги — в «Настройки «Сейчас»»), без колеса разделов и без выбора раздела по времени суток. */
   const key=explicitKey||CURRENT,drafts=data().wheelDrafts?.[curDate]||{};
   if(explicitKey&&key!==CURRENT){
    const stored=C.copy(DB.days[curDate]?.cp?.[key]||{}),old=drafts[key];
-   session={...session,target:key,checkpoint:Object.keys(stored).length?C.copy(stored):{tags:{}},baseline:stored,autosave:true,visit:{id:C.uid(),at:{},tags:{}},dirty:false};
-   if(old&&!old.travelling&&old.checkpoint)session.checkpoint=C.copy(old.checkpoint);   // несохранённый черновик 57.5 — сохраняется сразу
+   session={...session,target:key,checkpoint:Object.keys(stored).length?C.copy(stored):{tags:{}},baseline:stored,sectionEdit:true,destination:key,dirty:false};
+   if(old&&!old.travelling&&old.checkpoint){session.checkpoint=C.copy(old.checkpoint);session.dirty=true;session.destination=old.destination||key;}
   }else{
    const saved=drafts[key];
    session=saved?C.copy(saved):{...session,target:key===CURRENT?null:key,checkpoint:{time:nowHM(),tags:{}},baseline:{},dirty:false};
    if(session.target&&!session.travelling)toNewRecord(session);
   }
-  delete session.destination;if(!session.baseline)session.baseline={};session.returnTo=returnTo;
-  if(session.autosave&&drafts[key]&&!drafts[key].travelling)scheduleSection();
+  if(!session.sectionEdit)delete session.destination;if(!session.baseline)session.baseline={};session.returnTo=returnTo;
+
  }curSec=CURRENT;cur=0;
  let recordNote=$('careRecordNote');if(!recordNote){recordNote=document.createElement('p');recordNote.id='careRecordNote';recordNote.className='care-help';recordNote.style.whiteSpace='pre-wrap';$('cpTags').after(recordNote);}recordNote.hidden=!record;recordNote.textContent=record?[(record.sourceSectionTitle?'Форма: '+record.sourceSectionTitle:''),record.note||''].filter(Boolean).join('\n'):'';buildTracks();if(!record)cur=Math.max(0,CURS.findIndex(m=>m.k===data().settings.activeScale));renderCpTags();$('cpName').textContent=record?(record.sectionTitle||'Сейчас'):(session.target?checkinSection().t:'Сейчас');paintCpMeal();go('ring');updateNowSave();document.querySelector('[data-screen="ring"]').scrollTop=0;
 }
@@ -836,9 +909,8 @@ function journalEvents(date){const d=C.readDay(DB,date),entries=data().entries;
 }
 function journalOpen(kind,id,date,additionId){curDate=date;open(kind,id,'trends');if(additionId)$('addition-'+additionId)?.scrollIntoView({block:'center'});}
 /* 57.6: свернули приложение посреди правки раздела — записать сразу */
-document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&session?.autosave)commitSection(session);});
-addEventListener('pagehide',function(){if(session?.autosave)commitSection(session);});
+
 /* главная кнопка-микрофон (аудит 20.11.2026, п. 37): после open('mood') — сразу слушать заметку */
 function dictate(){if(session&&!session.readOnly)dictateWheel();}
-root.SelfCare={sportStart,sportChanged,sportDates(){return sportDays.slice();},mealChanged,openSection(k){init();if(DB.sections.some(s=>s.k===k))openMood(null,'day',k);},checkinDirty,restoreCheckinDirty,data,init,renderNow,renderSettings,renderCheckinSettings,open,center,deleteCheckins,journalEvents,journalOpen,onNavigate,closeCurrent,moodDiskActive,activateDisk,checkinSection,addCheckinTag,isCheckin,checkinReadOnly,checkinDay,checkinScales,checkinTime,saveCheckin,rememberScale,sessionTarget:()=>session?.target||null,flushSection:()=>session?.autosave?commitSection(session):true,dictate};
+root.SelfCare={sportStart,sportChanged,sportDates(){return sportDays.slice();},mealChanged,openSection(k){init();if(DB.sections.some(s=>s.k===k))openMood(null,'day',k);},checkinDirty,restoreCheckinDirty,data,init,renderNow,renderSettings,renderCheckinSettings,open,center,deleteCheckins,journalEvents,journalOpen,onNavigate,closeCurrent,moodDiskActive,activateDisk,checkinSection,addCheckinTag,isCheckin,checkinReadOnly,checkinDay,checkinScales,checkinTime,saveCheckin,rememberScale,sessionTarget:()=>session?.target||null,flushSection:()=>true,dictate};
 })(window);
