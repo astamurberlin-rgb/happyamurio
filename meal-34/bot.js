@@ -661,6 +661,10 @@ var MealBot=(function(){
         if(last&&c.hasNum&&!last.hasNum){ last.text+=' '+c.text; last.hasNum=true; last.range=last.range||c.range; if(c.approx) last.approx=true; if(c.fac) last.fac=c.fac; return }   // «борщ, две тарелки»
         /* Meal 33.9: «полвилка капусты, после очистки 400 г» — названный вес заменяет долю и штуки, а не складывается с ними */
         if(SP&&last&&c.hasNum&&last.hasNum&&new RegExp('\\d\\s*'+VOL+'(?=\\s)').test(' '+c.text+' ')&&!new RegExp('\\d\\s*'+VOL+'(?=\\s)').test(' '+last.text+' ')){ last.text=foodOf(last.text)+' '+c.text; last.fac=null; return }
+        /* «на обед 2 помидора 124 г» — кусок «на обед 2»: приём пищи остаётся приёмом, число ждёт еду, как раньше (аудит Codex A1, тема 3, 29.11.2026) */
+        if(c.hasNum&&hasMeal(c.text)){ var mc={}, nq=qtyOf(c.text); for(var mk0 in c) mc[mk0]=c[mk0];
+          mc.text=c.text.split(' ').filter(function(w){ var k=kindOf(w); return k!=='N'&&k!=='U' }).join(' '); mc.hasNum=false; mc.mealOnly=true; merged.push(mc);
+          if(nq){ res.orphan=c.text; carry=nq } return }
         if(c.hasNum){ res.orphan=c.text; carry=c.text; return }                                // «50 г» — чего? или «160 г мяса, говядина»
         if(hasMeal(c.text)){ c.mealOnly=true; merged.push(c) }                                 // «на ужин» — отдельным куском: относится к тому, что дальше
         else if(last) last.text+=' '+c.text;
