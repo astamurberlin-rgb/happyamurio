@@ -54,8 +54,8 @@ function workoutFlowItemSets(t,item){
 }
 function workoutFlowItemValues(t,item){
  const [eid,,,options]=item,sets=workoutFlowItemSets(t,item),metrics=exerciseMetrics(options?.metrics?{metrics:options.metrics}:exercise(eid)||{profile:'reps'});
- const parts=metrics.map(k=>workoutFlowRange(sets.map(s=>s[k]),n=>k==='seconds'?durationText(n):k==='weight'?fmt(n)+' кг':k==='reps'?fmt(n)+' повт.':fmt(n)+' м')).filter(Boolean);
- if(metrics.includes('weight')&&!sets.some(s=>Number(s.weight)>0))parts.unshift('вес не задан');
+ const parts=metrics.map(k=>workoutFlowRange(sets.map(s=>s[k]),n=>k==='seconds'?sportDurationValue(n):k==='weight'?fmt(n)+' кг':k==='reps'?fmt(n)+' повт.':fmt(n)+' м')).filter(Boolean);
+ // Пустой вес не пишем словами — как в тренировке, где он просто не заполнен (Астамур 29.11.2026).
  return {count:sets.length,text:parts.join(' × ')};
 }
 function workoutFlowPreview(t){
