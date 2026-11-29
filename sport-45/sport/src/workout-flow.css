@@ -319,3 +319,12 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .workout-extra-metrics.wf-extra-row{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:var(--happy-space-12,12px)}
 .workout-extra-metrics.wf-extra-row>div{min-width:0}
 .workout-extra-metrics.wf-extra-row strong{white-space:nowrap}
+/* «×» между числами — по центру высоты цифр, а не внизу, как единица (Астамур 29.11.2026). */
+.set-line .set-x,.set-vals>.set-x,.td-set .set-x{align-self:center;display:flex;align-items:center;justify-content:center;line-height:1}
+.set-line .set-x,.set-vals>.set-x{transform:translateY(-1px)}
+.rd-val small.rd-x{display:inline-block;vertical-align:middle;transform:translateY(-.12em);margin-left:6px}
+/* Сводка: строка из четырёх значений сверху, пульс и ккал снизу под чертой (Астамур 29.11.2026). */
+.workout-extra-metrics.wf-extra-row{border-top:0;padding-top:0;margin-top:var(--happy-space-16,16px)}
+.workout-metrics.wf-metrics-two{margin-top:var(--happy-space-14,14px);padding-top:var(--happy-space-10,10px);border-top:1px solid #ffffff30}
+.set-vals>.set-x{transform:translateY(-1.5px)}
+.set-line:not(.set-two) .set-x{transform:translateY(2px)}

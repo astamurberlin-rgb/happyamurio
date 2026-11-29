@@ -488,7 +488,7 @@ for(const type of ['click','change','input','pointerup'])window.addEventListener
 function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?sportDurationValue(n):fmt(n)):'';}
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
- const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small>×</small>':''}</span>`;};
+ const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
  if(metrics.length<2)return `<div class="rd-row rd-one"><span class="rd-name">${name}</span>${metrics.map(k=>val(k,true)).join('')}</div>`;
  const inline=metrics.length===2;
  const head=index===0?`<div class="rd-units${inline?' rd-units-inline':''}" style="--rd-cols:${metrics.length}">${inline?'<span></span>':''}${metrics.map(k=>`<span>${esc(k==='seconds'?'м:с':setLineUnit(k,e.id))}</span>`).join('')}</div>`:'';
@@ -530,10 +530,10 @@ function wfDetailStartEdit(id){
   const html=renderDetailBeforeEdit(),w=state.workouts.find(x=>x.id===detailId);if(!w)return html;
   const tpl=document.createElement('template');tpl.innerHTML=html;const root=tpl.content.querySelector('.workout-detail');if(!root)return html;
   const head=root.querySelector('.training-heading');
-  // Сводка: сверху только пульс и ккал; ниже одной строкой тоннаж, дистанция, время, подходы (Астамур 29.11.2026).
+  // Сводка: сверху одной строкой тоннаж, дистанция, время, подходы; ниже пульс и ккал (Астамур 29.11.2026).
   {const top=root.querySelector('.workout-metrics');if(top){const [,dur,sets]=top.children;let extra=root.querySelector('.workout-extra-metrics');if(!extra){extra=document.createElement('div');extra.className='workout-extra-metrics';top.after(extra);}
    const cell=(n,label)=>{if(!n)return;const v=n.querySelector('strong')?.textContent.trim(),u=n.querySelector('small')?.textContent.trim();const d=document.createElement('div');d.innerHTML=`<strong>${esc(label==='Подходы'?v:v+' '+u)}</strong><small>${label}</small>`;extra.append(d);n.remove();};
-   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');}}
+   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');top.before(extra);}}
   if(wfDetailEdit?.id!==w.id){
    wfDetailEdit=null;
    head?.classList.add('wf-detail-heading');head?.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span>`);
