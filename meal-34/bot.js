@@ -2431,11 +2431,14 @@ var MealBot=(function(){
     if(catOn()) catDishes(null,{from:'uzbek'}).forEach(function(x){ var f=FOODS[x.fid]; x.pr=2; x.alias=((f.recipe||{}).aliases||[]).filter(function(a){ return !/кухня/.test(a) }); out.push(x) });
     return out;
   }
-  function rcpFind(q){
+  /* голова названия — до первого «с / на / из / в / без…», запятой или двоеточия: «Плов» в «Плов с куриной грудкой», «Куриный суп» в «Куриный суп с лапшой» */
+  function rcpHead(t){ return rcpWords(String(t).toLowerCase().replace(/ё/g,'е').split(/[,:;(]|\s(?:с|со|на|из|в|во|без|и|для|по|под|ва)\s/)[0]) }
+  function rcpFind(q,head){
     var want=rcpWords(q); if(!want.length) return [];
     return rcpPool().map(function(x,i){
       var own=rcpWords(x.t), al=(x.alias||[]).map(rcpStem);
       if(!want.every(function(w){ return own.concat(al).some(function(o){ return rcpHit(w,o) }) })) return null;
+      if(head&&![x.t].concat(x.alias||[]).some(function(t){ return rcpHead(t).some(function(o){ return rcpHit(want[0],o) }) })) return null;   // «как приготовить куриную грудку» — не «Плов с куриной грудкой»: спрошенное должно быть самим блюдом (29.11.2026)
       x.extra=own.filter(function(o){ return !want.some(function(w){ return rcpHit(w,o) }) }).length; x.i=i; return x }).filter(Boolean)
       .sort(function(a,b){ return a.pr-b.pr||a.extra-b.extra||a.i-b.i });
   }
@@ -2508,9 +2511,10 @@ var MealBot=(function(){
     if(mh&&/^(отч|цел|напомин|шорткат|экспорт|импорт|скрин|фото|голос|диктов|аккаунт|вход|норм)/.test(q)) return null;
     var L=typeof HappyCookingLibrary!=='undefined'?HappyCookingLibrary:null;
     if(mh&&L&&L.state==='ok'&&L.find(o)&&rcpWords(q).length<2) return null;   // «как приготовить гречку» — карточка «как готовить»
-    var list=rcpFind(q);
+    var list=rcpFind(q,!!mh);
     if(list.length) return rcpShow(S,list);
-    if(mh) return null;   // «как испечь медовик» — дальше справочник готовки: «пока не знаю» и список «без ответа»
+    if(mh){ if(/^сдела/.test(mh[1])&&rcpFind(q).length){ var ck=cookAsk('как приготовить '+q,false); if(ck) return ck } return null }   // «как сделать яичницу» — блюдо с ней есть, а самой нет: ответ справочника готовки, как на «как приготовить» (29.11.2026)
+    // «как испечь медовик» — дальше справочник готовки: «пока не знаю» и список «без ответа»
     if(catOn()&&typeof MealUzbek!=='undefined'&&MealUzbek.status()==='loading'||typeof HappyRecipesLibrary!=='undefined'&&HappyRecipesLibrary.state==='loading') return p('Каталог блюд ещё загружается. Спроси ещё раз через пару секунд.');
     missLog('вопросы без ответа (не продукты)',o,o);
     return p('Такого рецепта у меня пока нет. Ищу только среди «Моих рецептов», подборок приложения, проверенных рецептов справочника и узбекских блюд, свои не придумываю. Вопрос записал, чтобы добавить.')+'<p class="mlHint">В дневник ничего не записал.</p>';
