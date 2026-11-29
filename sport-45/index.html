@@ -2900,6 +2900,22 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
    середина первой строки = середина «⋯» = середина картинки при одной строке (52/2 = 4 + 44/2). Картинка по-прежнему по центру. */
 .active-workout .exercise-name-info:has(.wf-ex-pic)>h3{align-self:start;padding-top:0;margin-top:-1px}
 .active-workout .exercise-name-info:has(.wf-ex-pic)>.wf-ex-menu-wrap{align-self:start;margin-top:-2px}
+/* «Подход» в строке подхода — 20 полужирный, как числа (Астамур 29.11.2026). */
+.set-line .set-name,.set-line .set-name-wrap::before,.td-set .td-name{font-size:20px!important;font-weight:600!important;color:var(--happy-ink)!important}
+/* Две строки подхода (Астамур 29.11.2026): сверху «N Подход» и галочка, ниже числа; подписи единиц один раз над столбцами. */
+.set-line.set-line.set-two,.td-set.set-two{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto;row-gap:0!important;align-items:center}
+.set-line.set-line.set-two>.set-name-wrap,.td-set.set-two>.td-name{grid-row:1!important;grid-column:1!important}
+.set-line.set-line.set-two>.set-check,.set-line.set-line.set-two>.wf-plan-check,.td-set.set-two>.td-check{grid-row:1!important;grid-column:2!important;justify-self:end}
+.set-line.set-line.set-two>.set-vals,.td-set.set-two>.set-vals{grid-row:2!important;grid-column:1 / -1!important}
+.set-vals,.set-units{display:grid;grid-template-columns:var(--set-two-cols);align-items:baseline;min-width:0}
+.set-vals>.set-x{text-align:center;color:var(--happy-muted)}
+.set-vals>.set-metric,.set-vals>.td-time{width:100%!important;min-width:0;justify-self:stretch}
+.set-vals .sport-metric-input{width:100%!important;justify-content:flex-end!important}
+.set-vals .sport-metric-input input{text-align:right!important;flex:1 1 auto!important;min-width:0}
+.set-line.set-line.set-two .set-vals .sport-metric-unit,.set-rows .set-line.set-line.wf-note.set-two .sport-metric-unit,.plan-set-list .set-line.set-line.wf-note.set-two .sport-metric-unit,.td-set.set-two .sport-metric-unit{display:none!important}
+.set-units{padding:var(--happy-space-8) 0 0;font-size:14px;line-height:20px;color:var(--happy-muted)}
+.set-units>span{text-align:right;white-space:nowrap}
+.set-line.set-line.set-two,.td-set.set-two{padding-bottom:var(--happy-space-8)!important}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -9892,6 +9908,40 @@ function restDrumToggle(btn){
  tick();
 }
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-rest-drum]');if(!b||b.disabled)return;ev.preventDefault();ev.stopImmediatePropagation();restDrumToggle(b);},true);
+
+/* Две строки подхода (Астамур 29.11.2026): при 2 и больше значениях строка «N Подход» с галочкой сверху, под ней только
+   числа; подписи единиц (кг, повт., м, м:с) один раз над столбцами. При одном значении всё в одну строку.
+   Одинаково в тренировке (.set-line), таймере (.td-set) и «Настроить» (.plan-set-row). Строки рисуют разные слои,
+   поэтому раскладку наводим после вставки в страницу. */
+function setTwoRowCells(row){return [...row.children].filter(c=>c.matches('.set-metric,.td-time,.set-x'));}
+function setTwoRowUnit(cell){
+ if(cell.matches('.td-time,.set-time-metric')||cell.querySelector('[data-plan-value="seconds"],[data-set-time]'))return 'м:с';
+ return cell.querySelector('.sport-metric-unit')?.textContent.trim()||'';
+}
+function setTwoRowApply(root=document){
+ const rows=root.querySelectorAll?.('.set-line:not(.set-two-done),.td-set:not(.set-two-done)')||[];
+ const lists=new Set();
+ for(const row of rows){
+  if(!row.closest('.active-workout,.td-sets,.plan-set-list,#exercise-config-form,.exercise-player')){row.classList.add('set-two-done');continue;}
+  row.classList.add('set-two-done');
+  const cells=setTwoRowCells(row),metrics=cells.filter(c=>!c.matches('.set-x'));
+  if(metrics.length<2)continue;
+  const vals=document.createElement('div');vals.className='set-vals';
+  const cols=metrics.map((_,i)=>(i?'var(--happy-space-12) ':'')+'minmax(0,1fr)').join(' ');
+  vals.style.setProperty('--set-two-cols',cols);cells.forEach(c=>vals.append(c));
+  row.append(vals);row.classList.add('set-two');row.style.setProperty('--set-two-cols',cols);
+  row.dataset.units=metrics.map(setTwoRowUnit).join('|');lists.add(row.parentElement?.closest('.set-rows,.td-sets,.plan-set-list')||row.parentElement);
+ }
+ for(const list of lists){
+  if(!list||list.querySelector(':scope>.set-units'))continue;
+  const first=list.querySelector('.set-two');if(!first)continue;
+  const units=first.dataset.units.split('|'),head=document.createElement('div');
+  head.className='set-units';head.setAttribute('aria-hidden','true');head.style.setProperty('--set-two-cols',first.style.getPropertyValue('--set-two-cols'));
+  head.innerHTML=units.map((u,i)=>(i?'<span></span>':'')+`<span>${esc(u)}</span>`).join('');
+  list.prepend(head);
+ }
+}
+new MutationObserver(list=>{for(const m of list)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches?.('.set-line,.td-set')||n.querySelector?.('.set-line,.td-set'))){setTwoRowApply(document);return;}}).observe(document.documentElement,{childList:true,subtree:true});
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,

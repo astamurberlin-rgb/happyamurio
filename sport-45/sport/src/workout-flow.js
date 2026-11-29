@@ -403,3 +403,37 @@ function restDrumToggle(btn){
  tick();
 }
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-rest-drum]');if(!b||b.disabled)return;ev.preventDefault();ev.stopImmediatePropagation();restDrumToggle(b);},true);
+
+/* Две строки подхода (Астамур 29.11.2026): при 2 и больше значениях строка «N Подход» с галочкой сверху, под ней только
+   числа; подписи единиц (кг, повт., м, м:с) один раз над столбцами. При одном значении всё в одну строку.
+   Одинаково в тренировке (.set-line), таймере (.td-set) и «Настроить» (.plan-set-row). Строки рисуют разные слои,
+   поэтому раскладку наводим после вставки в страницу. */
+function setTwoRowCells(row){return [...row.children].filter(c=>c.matches('.set-metric,.td-time,.set-x'));}
+function setTwoRowUnit(cell){
+ if(cell.matches('.td-time,.set-time-metric')||cell.querySelector('[data-plan-value="seconds"],[data-set-time]'))return 'м:с';
+ return cell.querySelector('.sport-metric-unit')?.textContent.trim()||'';
+}
+function setTwoRowApply(root=document){
+ const rows=root.querySelectorAll?.('.set-line:not(.set-two-done),.td-set:not(.set-two-done)')||[];
+ const lists=new Set();
+ for(const row of rows){
+  if(!row.closest('.active-workout,.td-sets,.plan-set-list,#exercise-config-form,.exercise-player')){row.classList.add('set-two-done');continue;}
+  row.classList.add('set-two-done');
+  const cells=setTwoRowCells(row),metrics=cells.filter(c=>!c.matches('.set-x'));
+  if(metrics.length<2)continue;
+  const vals=document.createElement('div');vals.className='set-vals';
+  const cols=metrics.map((_,i)=>(i?'var(--happy-space-12) ':'')+'minmax(0,1fr)').join(' ');
+  vals.style.setProperty('--set-two-cols',cols);cells.forEach(c=>vals.append(c));
+  row.append(vals);row.classList.add('set-two');row.style.setProperty('--set-two-cols',cols);
+  row.dataset.units=metrics.map(setTwoRowUnit).join('|');lists.add(row.parentElement?.closest('.set-rows,.td-sets,.plan-set-list')||row.parentElement);
+ }
+ for(const list of lists){
+  if(!list||list.querySelector(':scope>.set-units'))continue;
+  const first=list.querySelector('.set-two');if(!first)continue;
+  const units=first.dataset.units.split('|'),head=document.createElement('div');
+  head.className='set-units';head.setAttribute('aria-hidden','true');head.style.setProperty('--set-two-cols',first.style.getPropertyValue('--set-two-cols'));
+  head.innerHTML=units.map((u,i)=>(i?'<span></span>':'')+`<span>${esc(u)}</span>`).join('');
+  list.prepend(head);
+ }
+}
+new MutationObserver(list=>{for(const m of list)for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches?.('.set-line,.td-set')||n.querySelector?.('.set-line,.td-set'))){setTwoRowApply(document);return;}}).observe(document.documentElement,{childList:true,subtree:true});
