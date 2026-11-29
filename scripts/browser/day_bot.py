@@ -36,21 +36,21 @@ with sync_playwright() as engine:
     original = checkpoint()
     send(AMBIGUOUS)
     page.get_by_text("В каком разделе отметить?").wait_for()
-    assert checkpoint() == original
+    assert checkpoint() == original, (original, checkpoint(), page.locator(".dc-thread").inner_text())
     page.screenshot(path=screens / "01-vybor.png")
     page.get_by_role("button", name="Обед", exact=True).click()
     page.get_by_text("Обед → Энергия → нет сил").wait_for()
     assert page.evaluate("DB.days[todayISO()].cp.pm.energy") == 1
     page.screenshot(path=screens / "02-zapis.png")
     page.get_by_role("button", name="Отменить", exact=True).click()
-    assert checkpoint() == original
+    assert checkpoint() == original, (original, checkpoint(), page.locator(".dc-thread").inner_text())
     page.screenshot(path=screens / "03-otmena.png")
     for phrase in [CLEAR, CORRECTION]:
         send(phrase)
         expected = 1 if phrase == CLEAR else 2.5
         assert page.evaluate("DB.days[todayISO()].cp.pm.energy") == expected
         page.get_by_role("button", name="Отменить", exact=True).click()
-        assert checkpoint() == original
+        assert checkpoint() == original, (original, checkpoint(), page.locator(".dc-thread").inner_text())
     page.get_by_role("button", name="Закрыть чат").click()
     page.get_by_role("button", name="Открыть чат дня").click()
     send(CLEAR)
@@ -59,7 +59,7 @@ with sync_playwright() as engine:
     page.get_by_role("button", name="Отменить", exact=True).click()
     for phrase in REFUSALS:
         send(phrase)
-        assert checkpoint() == original
+        assert checkpoint() == original, (original, checkpoint(), page.locator(".dc-thread").inner_text())
     page.get_by_role("button", name="Правила бота").click()
     page.get_by_role("heading", name="Правила бота").wait_for()
     page.screenshot(path=screens / "04-pravila.png")

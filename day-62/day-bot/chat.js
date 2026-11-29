@@ -52,7 +52,12 @@
         try{
           write(date,section.k,current=>{
             if(current[key]!==choice.value||current.at?.[key]?.ms!==now.ms)throw Error('Эта отметка уже изменилась.');
-            return HappyCare.editSection(current,before,before,visit,now);
+            const restored=copy(current);
+            if(!Object.hasOwn(before,key)){
+              delete restored[key];
+              if(restored.at)delete restored.at[key];
+            }
+            return HappyCare.editSection(restored,before,before,visit,now);
           });
           undo.remove();box.firstChild.textContent='Отменено · '+ruDate(date);
           line.textContent=section.t+' → '+metric.t;bubble('Вернул прежнее состояние шкалы.');
