@@ -2016,6 +2016,8 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <article class="card release-card"><h2>Счётчики и свои продукты голосом</h2><ul>
       <li>«Ещё чашку кофе по счётчику», «нажми счётчик яйцо», «две чашки кофе по счётчику» — как «+» на счётчике: по порции за нажатие, до 10 за раз. Под ответом — «Отменить». «Минус кофе по счётчику» — как «−».</li>
       <li>Такого счётчика нет — скажу и предложу «Завести счётчик». С граммами («кофе 200 мл») — обычная запись еды: совпадёт со счётчиком — пойдёт в него, как раньше.</li>
+      <li>Счётчик — первым. Если сказанное подходит к продукту счётчика, беру его: просто «кофе» при счётчике «Кофе с молоком» — кофе с молоком. Порядок: счётчик → избранное → что записывал последним → обычный вариант → вопрос. Два продукта с одним названием в разных базах — беру тот, что в счётчике.</li>
+      <li>Запись продукта счётчика — это и отметка на счётчике: сказал, заменил («нет, кофе с молоком», лупа) или добавил вручную в дневник. Порция не целая (полчашки, 300 мл при чашке 200 мл) — обычная запись. Заменил с продукта счётчика на другой — отметку снимаю. Старые записи не меняю.</li>
       <li>«Мои счётчики», «какие у меня счётчики» — список со счётом за открытый день и кнопки «+». «Как добавить счётчик» — по-прежнему справка.</li>
       <li>«Поменяй калории у сырников на 220», «у моих сырников белка 16, жиры 9» — правлю свой продукт на 100 г, как форма. Уже записанное в дневнике не меняется. Под ответом — «Отменить». Продукты из базы не правлю.</li>
       <li>«Удали мой продукт сырники», «убери продукт сырники» — спрошу «Убрать?», как экран «Мои продукты». Продукт есть в дневнике, счётчике или рецепте — не убираю и говорю где. «Удали сырники» без слова «продукт» — убрать запись из дневника, как раньше.</li>
@@ -3357,6 +3359,31 @@ function tapUndo(k){
   save(); renderDay();
   toast(tapDef(k).t+' −'+amtShort(it));
 }
+/* Meal 34.40 (Астамур 29.11.2026): запись в дневник продукта со счётчиком — тоже отметка на счётчике, как «+» (обратно уже было).
+   Тот же продукт — тот же id или то же название в другой базе (два «Кофе с молоком»). Порций должно быть целое число: 1, 2, 3 порции счётчика;
+   иначе — обычная запись. Старые записи не меняются: правило — при новой записи, замене продукта и добавлении в разделе */
+function tapNm(n){ return String(n||'').toLowerCase().replace(/ё/g,'е').replace(/[^a-zа-я0-9%]+/g,' ').trim() }
+function tapSame(c,fid){ var a=FOODS[c.fid], b=FOODS[fid]; return !!a&&!!b&&(c.fid===fid||tapNm(a.n)===tapNm(b.n)) }
+function tapMatch(fid,q,u,g){
+  if(!fid||!FOODS[fid]) return null;
+  var c=(DB.taps||[]).filter(function(c){ return c&&FOODS[c.fid]&&!(typeof tapOff==='function'&&tapOff(c))&&tapSame(c,fid) })[0]; if(!c) return null;
+  var cg=c.g>0?c.g:gramsFor(c.fid,c.q,c.u); if(!(cg>0)) return null;
+  var n=null;
+  if(fid===c.fid&&u===c.u){ var r=q/c.q; if(Math.abs(r-Math.round(r))<0.01) n=Math.round(r) }
+  if(n==null){ var r2=(g>0?g:gramsFor(fid,q,u))/cg; if(r2>=0.97&&Math.abs(r2-Math.round(r2))<=0.03*Math.round(r2)) n=Math.round(r2) }
+  return {c:c,n:(n>=1&&n<=30)?n:0,g:cg};
+}
+/* обычная запись x → отметки счётчика: x — первая порция, остальные — новые записи рядом (их и возвращает) */
+function tapMark(e,x,m){
+  x.fid=m.c.fid; x.q=m.c.q; x.u=m.c.u; x.g=m.g; x.tap=m.c.k; delete x.approx;
+  var more=[]; for(var i=1;i<m.n;i++){ var y=Object.assign({},x,{id:'i'+MealData.id()}); e.items.push(y); more.push(y) }
+  return more;
+}
+/* запись в дневнике сменила продукт: продукт счётчика — в счётчик; был на счётчике, а стал другим — снять отметку */
+function tapRecheck(e,x){
+  if(x.tap){ var c=tapDef(x.tap); if(!c||!tapSame(c,x.fid)) delete x.tap; return [] }
+  var m=tapMatch(x.fid,x.q,x.u,x.g); return m&&m.n?tapMark(e,x,m):[];
+}
 document.getElementById('mlTaps').addEventListener('click',function(ev){
   var b=ev.target.closest('button'); if(!b) return;
   if(b.dataset.tplus!=null) tapAdd(b.dataset.tplus);
@@ -4680,12 +4707,13 @@ function applyFind(fid){
   var w=FIND.where, f=FOODS[fid]; if(!f) return;
   if(FIND.mode==='replace'){
     var l=lineOf(w,FIND.id);
-    if(l){ setFood(l,fid); if(w==='m') M.open=l.id; else SOPEN=l.id }
+    if(l){ setFood(l,fid); if(w==='m') M.open=l.id; else SOPEN=l.id
+      if(w==='s') tapRecheck(day(curDate),l) }   // Meal 34.40: заменил на продукт счётчика — в счётчик
   } else if(w==='s'){
     /* строка поиска в разделе: сразу в дневник, в этот раздел; время — сейчас, если день сегодняшний */
     var pk=Object.keys(f.por||{}), pu=defUnit(f), pq=pu==='г'?100:1, S=sec(SECK), e=day(curDate);
     var it={id:'i'+MealData.id(),sec:SECK,fid:fid,q:pq,u:pu,g:gramsFor(fid,pq,pu),t:curDate===todayISO()?nowHM():null,said:''};
-    e.items.push(it); SOPEN=it.id; FIND={where:'s',mode:'add',q:''};
+    e.items.push(it); tapRecheck(e,it); SOPEN=it.id; FIND={where:'s',mode:'add',q:''};
     save(); renderSec(); renderDay();
     var ae=document.activeElement; if(ae&&ae.blur) ae.blur();
     var row=document.querySelector('[data-screen="sec"] .mlItem[data-id="'+it.id+'"]'); if(row) row.scrollIntoView({block:'center',behavior:'smooth'});
@@ -4723,7 +4751,7 @@ document.getElementById('mlSave').addEventListener('click',function(){
   ls.forEach(function(l){ if(String(l.fid).indexOf('bls:')===0&&FOODS[l.fid]&&FOODS[l.fid].tmp) blsUse(l.fid) });
   var e=day(curDate), t=M.t||null, S=sec(M.sec);
   var add=ls.map(function(l){ var clock=mlEntryTime(l,t,M.tm),x={id:'i'+MealData.id(),sec:l.sec||M.sec,fid:l.fid,q:l.q,u:l.u,g:l.g,t:clock.t,said:l.raw||''}; if(clock.tm)x.tm=1; return x });
-  e.items=e.items.concat(add); save();
+  e.items=e.items.concat(add); add=add.concat.apply(add,add.map(function(x){ return tapRecheck(e,x) })); save();
   TA.value=''; syncInput(true);
   if(M.fromChat){ var sq=CH.meal.seq; dropChat(CH.meal); CH.meal=newChat('meal'); CH.meal.seq=sq; if(D.kind==='meal') D=CH.meal }
   M={mode:'diary',said:'',lines:[],sec:null,open:null,t:null,man:false}; FIND=null;
