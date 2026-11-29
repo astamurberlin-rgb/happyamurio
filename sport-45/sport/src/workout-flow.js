@@ -594,3 +594,5 @@ window.addEventListener('click',e=>{
 },true);
 // После свайпа перерыва не раскрываем барабан (нажатие в конце жеста — не нажатие).
 {const restDrumToggleBeforeSwipe=restDrumToggle;restDrumToggle=function(btn){if(Date.now()<wfRestClickUntil)return;return restDrumToggleBeforeSwipe(btn);};}
+// Правка итога: тап по названию — мигающая черта в конце названия, можно сразу дописывать или стирать (Астамур 29.11.2026).
+window.addEventListener('focusin',ev=>{const t=ev.target;if(!t?.matches?.('.wf-detail-title'))return;const end=()=>{try{const n=t.value.length;t.setSelectionRange(n,n);}catch{}};end();setTimeout(end,0);setTimeout(end,60);});

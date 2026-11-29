@@ -313,3 +313,4 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-row.rest-open,.wf-rest-row.rest-dragging{clip-path:inset(-30px 0 -30px 0)}
 /* Правка итога: у плашки «перерыв» тот же воздух 12px сверху и снизу, что в просмотре (Астамур 29.11.2026). */
 #wf-detail-form .plan-set-list .wf-rest-row{margin:var(--happy-space-12,12px) 0}
+.wf-detail-title{caret-color:var(--happy-ink)}

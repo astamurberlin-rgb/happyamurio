@@ -2962,6 +2962,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-row.rest-open,.wf-rest-row.rest-dragging{clip-path:inset(-30px 0 -30px 0)}
 /* Правка итога: у плашки «перерыв» тот же воздух 12px сверху и снизу, что в просмотре (Астамур 29.11.2026). */
 #wf-detail-form .plan-set-list .wf-rest-row{margin:var(--happy-space-12,12px) 0}
+.wf-detail-title{caret-color:var(--happy-ink)}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -10180,6 +10181,8 @@ window.addEventListener('click',e=>{
 },true);
 // После свайпа перерыва не раскрываем барабан (нажатие в конце жеста — не нажатие).
 {const restDrumToggleBeforeSwipe=restDrumToggle;restDrumToggle=function(btn){if(Date.now()<wfRestClickUntil)return;return restDrumToggleBeforeSwipe(btn);};}
+// Правка итога: тап по названию — мигающая черта в конце названия, можно сразу дописывать или стирать (Астамур 29.11.2026).
+window.addEventListener('focusin',ev=>{const t=ev.target;if(!t?.matches?.('.wf-detail-title'))return;const end=()=>{try{const n=t.value.length;t.setSelectionRange(n,n);}catch{}};end();setTimeout(end,0);setTimeout(end,60);});
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
