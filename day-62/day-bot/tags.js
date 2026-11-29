@@ -1,0 +1,167 @@
+/* Кандидат всегда несёт точное имя тега и раздел из настроек этого человека. */
+const DayTagSpeech = (() => {
+  const {clean, has, without, target} = DaySpeech;
+  const dict = DayScaleWords.tags;
+  const aliases = [];
+  for (const [word, forms] of Object.entries(dict.forms)) {
+    for (const form of forms) aliases.push([form, word]);
+  }
+  for (const setting of dict.settings) {
+    for (const form of setting.words) aliases.push([form, setting.concept]);
+  }
+  aliases.sort(([a],[b]) => b.length - a.length);
+
+  function tokens(text) {
+    let spaced = ' ' + clean(text) + ' ';
+    for (const [from, to] of aliases) spaced = spaced.replaceAll(' ' + from + ' ', ' ' + to + ' ');
+    return spaced.trim().split(/\s+/).filter(Boolean);
+  }
+
+  // Окончания падежей. По одному похожему корню действие не записывается.
+  function inflection(word) {
+    if (word.length < 4) return word;
+    const stem = word.replace(/(?:ая|ую|ой|ей|ые|ами|ями|ах|ях|[ауыеияь])$/u,'');
+    return stem.length >= 3 ? stem : word;
+  }
+
+  function signature(words) {
+    return words.map(inflection).sort().join(' ');
+  }
+
+  function splitAction(words) {
+    return words.filter(w => !dict.actions.includes(w) && !dict.relation.includes(w));
+  }
+
+  function candidates(text, rows, command) {
+    const exact = rows.filter(r => clean(r.tag) === text);
+    if (exact.length) return {rows:exact};
+    const words = tokens(text);
+    const core = splitAction(words);
+    const meaning = signature(core);
+    const whole = signature(words);
+    const spokenActions = words.filter(w => dict.actions.includes(w));
+    const complete = [], partial = [];
+    if (spokenActions.includes('выпить') && core.length && core.every(w => dict.genericDose.includes(w))) {
+      const generic = rows.filter(r => signature(tokens(r.tag)) === meaning);
+      return generic.length ? {rows:generic} : {missingName:true};
+    }
+    for (const row of rows) {
+      const label = tokens(row.tag).map(word => {
+        // Личный тег «склеить макет» и отчёт «склеила макет» имеют один объект.
+        if (!dict.regularVerb.test(word)) return word;
+        const base = word.slice(0,-2);
+        return words.find(w => dict.pastEndings.some(end => w === base + end)) || word;
+      });
+      const object = splitAction(label);
+      // Название может содержать смысловой глагол («написать»). Подменять его другим нельзя.
+      const actions = label.filter(w => dict.actions.includes(w));
+      const compatible = actions.every(a => spokenActions.includes(a) || command);
+      const fullObject = meaning && meaning === signature(object);
+      const intake = spokenActions.includes('выпить') && core.length === 1 && object.length === 1;
+      const sameName = !intake || core[0] === object[0];
+      if (spokenActions.includes('взять') && !actions.includes('взять') && !object.includes('ссобой') && fullObject) {
+        partial.push(row);
+      } else if (whole === signature(label) || (compatible && fullObject && sameName)) {
+        complete.push(row);
+      } else if (command && core.length && core.every(w => object.some(t => inflection(t) === inflection(w)))) {
+        partial.push(row);
+      }
+    }
+    if (complete.length) return {rows:complete};
+    if (partial.length) return {rows:partial, confirm:true};
+    return null;
+  }
+
+  function outsideTagName(raw, rows = []) {
+    if (!dict.commands.some(p => has(clean(raw),p))) return raw;
+    const literal = clean(raw).match(dict.tagOnly)?.[1];
+    if (literal && rows.some(r => clean(r.tag) === literal)) return '';
+    return raw.replace(dict.quote,' ');
+  }
+
+  function parse(raw, sections, current) {
+    if (raw.includes('?')) return null;
+    const all = [...sections, current].filter(Boolean);
+    const allRows = all.flatMap(section => (section.tags || []).map(tag => ({section,tag})));
+    const past = DaySpeech.dateHints(outsideTagName(raw,allRows),DayScaleWords).includes('yesterday');
+    const rows = past ? allRows.filter(r => r.section.k !== 'care_current') : allRows;
+    const command = dict.commands.some(p => has(clean(raw),p));
+    const dateWords = Object.values(DayScaleWords.dates).flat();
+    const literal = clean(raw).match(dict.tagOnly)?.[1];
+    if (literal && !dict.quote.test(raw)) {
+      const named = rows.filter(r => clean(r.tag) === literal);
+      if (named.length) return {groups:[{choices:named}]};
+    }
+    let original = outsideTagName(raw);
+    const quoted = original !== raw ? raw.match(dict.quote)[1] : null;
+    if (dict.detail.test(raw)) original = raw.slice(0,raw.indexOf(','));
+    const whole = clean(original);
+    if (DayScaleWords.blocked.test(whole)) return null;
+    // Цитата разрешена только в прямой команде «отметь тег».
+    if (/[«»"“”]/u.test(original) && !command) return null;
+    const explicitNow = DayScaleWords.now.some(w => has(whole,w));
+    const route = target(whole, sections, DayScaleWords);
+    const location = route.targets[0] || (explicitNow ? current : null);
+    const ambiguousPlace = route.targets.length > 1 || (route.targets.length && !route.targets[0]);
+    function strip(piece) {
+      const routed = target(clean(piece),sections,DayScaleWords).text;
+      return without(routed,[...dict.commands,...dict.fillers,...dateWords]);
+    }
+    if (quoted) {
+      if (strip(original) || dict.noFact.test(whole)) return null;
+      const name = clean(quoted);
+      const exact = rows.filter(r => clean(r.tag) === name);
+      const matches = exact.length ? exact : rows.filter(r => signature(tokens(r.tag)) === signature(tokens(name)));
+      if (!matches.length) return {unknown:true};
+      if (ambiguousPlace) return {prompt:'Уточни раздел дня для этой отметки.'};
+      const scoped = location ? matches.filter(r => r.section.k === location.k) : matches;
+      return {groups:[{choices:scoped.length ? scoped : matches, elsewhere:!!location && !scoped.length,location}]};
+    }
+    // Производные имена разбираем целиком, в том числе теги с союзом «и».
+    // Отдельные утверждения разделяем только после этой попытки.
+    let clauses = [original], setting = null;
+    if (!rows.some(r => clean(r.tag) === strip(original))) {
+      clauses = original.split(dict.contrast);
+      if (clauses.length > 1 && dict.stayed.test(clean(clauses[0]))) {
+        setting = dict.settings.find(s => s.words.some(w => has(clean(clauses[0]),w)));
+      }
+    }
+    const groups = [];
+    for (const clause of clauses) {
+      if (dict.noFact.test(clean(clause)) || (!command && dict.infinitive.test(clean(clause)) && !dict.completed.test(clean(clause)))) {
+        continue;
+      }
+      let text = strip(clause);
+      if (!text) continue;
+      if (setting && clause !== clauses[0]) text += ' ' + setting.concept;
+      let match = candidates(text, rows, command);
+      const pieces = match ? [text] : text.split(/\s+и\s+/u);
+      for (const piece of pieces) {
+        match = candidates(piece, rows, command);
+        if (match?.missingName) return {prompt:'Как называется твой тег? Напиши его название.', nameNeeded:true, location};
+        if (!match) {
+          const words = tokens(piece);
+          const genericAction = words.length && words.every(w => dict.actions.includes(w));
+          if (location && ((command && genericAction) || dict.completedAction.test(piece))) {
+            const choices = rows.filter(r => r.section === location);
+            if (choices.length) { groups.push({choices,confirm:true}); continue; }
+          }
+          if (!groups.length && pieces.length === 1 && clauses.length === 1 &&
+              (words.includes('выпить') || command)) {
+            return {unknown:true};
+          }
+          return null;
+        }
+        const scoped = location ? match.rows.filter(r => r.section.k === location.k) : match.rows;
+        groups.push({choices:scoped.length ? scoped : match.rows, elsewhere:!!location && !scoped.length,
+          confirm:match.confirm, location});
+      }
+    }
+    if (!groups.length) return null;
+    if (ambiguousPlace || (explicitNow && DaySpeech.dateHints(raw,DayScaleWords).includes('yesterday') && !route.targets.length)) {
+      return {prompt:'Уточни раздел дня для этой отметки.'};
+    }
+    return {groups};
+  }
+  return {parse,outsideTagName};
+})();

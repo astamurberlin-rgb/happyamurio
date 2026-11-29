@@ -1,0 +1,24 @@
+/* Лист использует фон текущей темы и нижнее меню Day. */
+.dc-screen.on{display:flex;flex-direction:column;overflow:hidden}
+.dc-screen,.dc-rules-screen{padding-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom))}
+.dc-screen>.grip,.dc-rules-screen>.grip{flex:none}
+.dc-screen>.top{min-height:var(--happy-size-chat-control)}
+.dc-tools{margin-bottom:var(--happy-space-16)}
+.dc-screen .dc-clear,.dc-screen .dc-rules{min-height:var(--happy-size-chat-control);padding-inline:var(--happy-space-16);font-size:var(--happy-type-button-size)}
+.dc-clear[hidden]{display:none}
+.dc-rules-screen p{font-size:var(--happy-type-chat-message-size);line-height:var(--happy-type-chat-message-line)}
+.dc-thread{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;flex-direction:column;gap:var(--happy-space-chat-messages);padding-bottom:var(--happy-space-12);overscroll-behavior:contain}
+.dc-msg{box-sizing:border-box;color:var(--happy-ink);white-space:pre-line;overflow-wrap:anywhere;font-size:var(--happy-type-chat-message-size);line-height:var(--happy-type-chat-message-line);max-width:var(--happy-size-chat-bubble-max);background:var(--happy-chat-bot-bg);border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail);padding:var(--happy-space-chat-bubble-y) var(--happy-space-chat-bubble-x)}
+.dc-msg:not(.dc-mine){backdrop-filter:blur(var(--happy-blur-glass))}
+.dc-msg strong{display:block;margin-top:var(--happy-space-4)}
+.dc-msg.dc-mine{align-self:flex-end;background:var(--happy-chat-mine-bg);color:var(--happy-chat-mine-ink);box-shadow:var(--happy-shadow-chat-mine);border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail) var(--happy-radius-chat-bubble)}
+.dc-options button,.dc-compose button{min-height:var(--happy-size-chat-control);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font:inherit;padding:0 var(--happy-space-16)}
+.dc-options{display:flex;gap:var(--happy-space-8);flex-wrap:wrap;margin-top:var(--happy-space-8)}
+.dc-compose{flex:none;margin-inline:calc(var(--happy-space-chat-composer-side) - var(--happy-space-20));backdrop-filter:blur(var(--happy-blur-chat-composer));border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-composer);box-shadow:var(--happy-shadow-chat-composer);background:linear-gradient(#56cdfc,#28b2f8);padding:var(--happy-space-8);display:flex;gap:var(--happy-space-8)}
+.dc-compose input{box-sizing:border-box;width:0;min-width:0;flex:1;font:inherit;font-size:var(--happy-type-chat-message-size);background:var(--happy-field-bg);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);color:var(--happy-ink);padding-inline:var(--happy-space-12)}
+.dc-compose input::placeholder{color:var(--happy-field-placeholder)}
+#day-chat .dc-compose button{background:var(--happy-accent);font-size:var(--happy-type-sheet-title-size);padding:0;width:var(--happy-size-chat-control)}
+#day-chat button:disabled{opacity:.55}
+
+.dc-writing .app{bottom:var(--dc-keyboard,0px)}
+.dc-writing .dock{margin-bottom:var(--dc-keyboard,0px)}
