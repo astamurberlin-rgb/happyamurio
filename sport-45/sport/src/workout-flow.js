@@ -530,6 +530,10 @@ function wfDetailStartEdit(id){
   const html=renderDetailBeforeEdit(),w=state.workouts.find(x=>x.id===detailId);if(!w)return html;
   const tpl=document.createElement('template');tpl.innerHTML=html;const root=tpl.content.querySelector('.workout-detail');if(!root)return html;
   const head=root.querySelector('.training-heading');
+  // Сводка: сверху только пульс и ккал; ниже одной строкой тоннаж, дистанция, время, подходы (Астамур 29.11.2026).
+  {const top=root.querySelector('.workout-metrics');if(top){const [,dur,sets]=top.children;let extra=root.querySelector('.workout-extra-metrics');if(!extra){extra=document.createElement('div');extra.className='workout-extra-metrics';top.after(extra);}
+   const cell=(n,label)=>{if(!n)return;const v=n.querySelector('strong')?.textContent.trim(),u=n.querySelector('small')?.textContent.trim();const d=document.createElement('div');d.innerHTML=`<strong>${esc(label==='Подходы'?v:v+' '+u)}</strong><small>${label}</small>`;extra.append(d);n.remove();};
+   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');}}
   if(wfDetailEdit?.id!==w.id){
    wfDetailEdit=null;
    head?.classList.add('wf-detail-heading');head?.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span>`);
