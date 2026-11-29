@@ -98,6 +98,6 @@ const DaySpeech=(()=>{
     }
     return {section,intents};
   }
-  return {parse,clean,dateHints};
+  return {parse,clean,dateHints,target,without,has};
 })();
 if(typeof module!=='undefined')module.exports=DaySpeech;

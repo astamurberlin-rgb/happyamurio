@@ -96,8 +96,74 @@
     next();
   }
 
+  function chooseTags(date, result, sections) {
+    const owner = DayData.account.current()?.uid;
+    if (result.nameNeeded) {
+      const scope = result.location ? [result.location] : sections;
+      const targets = new Map();
+      for (const s of scope) for (const tag of s.tags || []) {
+        if (!targets.has(tag)) targets.set(tag, []);
+        targets.get(tag).push({tag,section:s});
+      }
+      if (!targets.size) { bubble('В этом разделе нет настроенных тегов.'); return; }
+      function use(choices) {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        chooseTags(date,{groups:[{choices}]},sections);
+      }
+      const skip = {name:'Пропустить',run:() => bubble('Галочка не поставлена.')};
+      ask('Какое название у твоего тега для этого препарата?', [
+        {name:'Выбрать тег',run:() => ask('Какой из своих тегов отметить?', [...targets].map(([name,choices]) => ({
+          name,run:() => use(choices)
+        })).concat([skip]))}, skip
+      ]);
+      pending.reply = text => {
+        const matches = [...targets].filter(([tag]) => DaySpeech.clean(tag) === DaySpeech.clean(text));
+        if (matches.length !== 1) return false;
+        use(matches[0][1]);
+        return true;
+      };
+      return;
+    }
+    if (result.prompt) { bubble(result.prompt); return; }
+    if (result.unknown) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    const picked = [];
+    function next(index) {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      const group = result.groups[index];
+      if (!group) {
+        const rows = picked.filter((r,i) => !picked.slice(0,i).some(p => p.section.k === r.section.k && p.tag === r.tag));
+        const receipt = DayChatMarks.saveTags(date,rows);
+        const box = bubble((receipt.undo ? 'Отмечено' : 'Уже отмечено') + ' · ' + ruDate(date));
+        for (const {section,tag} of rows) {
+          const line=document.createElement('strong');
+          line.textContent=section.t+' → '+tag;
+          box.append(line);
+        }
+        if (receipt.undo) button(box,'Отменить',() => {
+          try { receipt.undo(); box.textContent='Отменено · '+ruDate(date); }
+          catch (e) { bubble(e.message); }
+        });
+        return;
+      }
+      const select = row => { picked.push(row); next(index+1); };
+      const {choices} = group;
+      if (choices.length === 1 && !group.confirm && !group.elsewhere) { select(choices[0]); return; }
+      const sameTag = choices.every(r => r.tag === choices[0].tag);
+      let prompt = sameTag && !group.confirm ? 'В каком разделе отметить «'+choices[0].tag+'»?' : 'Какой тег отметить?';
+      if (group.elsewhere) prompt = 'В разделе «'+group.location.t+'» такого тега нет. Где отметить?';
+      const options = choices.map(row => ({
+        name:sameTag && (!group.confirm || group.elsewhere) ? row.section.t :
+             choices.some(other => other!==row && other.tag===row.tag) ? row.section.t+' → '+row.tag : row.tag,
+        run:() => select(row)
+      }));
+      ask(prompt, options.concat([{name:'Отмена',run:() => bubble('Галочки не поставлены.')}]));
+    }
+    next(0);
+  }
+
   function processPhrase(answer, clock = new Date()) {
-    const hints = DaySpeech.dateHints(answer, DayScaleWords);
+    const namedTags = [...DB.sections,DayChatMarks.current()].flatMap(s => (s.tags || []).map(tag => ({tag})));
+    const hints = DaySpeech.dateHints(DayTagSpeech.outsideTagName(answer,namedTags), DayScaleWords);
     if (hints.length > 1 && DayScaleWords.uncertainDate.test(answer)) {
       const plain = answer.replace(DayScaleWords.uncertainDate, '');
       ask('За какой день поставить отметку?', ['Сегодня', 'Вчера'].map(name => ({
@@ -117,7 +183,11 @@
 
     function route(selected = null) {
       const parsed = DaySpeech.parse(answer, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday, selected});
-      if (parsed.conflict) {
+      const tag = selected ? null : DayTagSpeech.parse(answer,sections,DayChatMarks.current());
+      const hasTag = tag?.groups && (!parsed.intents || !tag.groups.every(g => g.confirm));
+      if (tag && (hasTag || (!parsed.intents && !parsed.conflict && !parsed.needsSection))) {
+        chooseTags(date,tag,sections);
+      } else if (parsed.conflict) {
         bubble('Ты назвал несколько разделов. Пришли отдельную фразу для каждого. Ничего не записано.');
       } else if (parsed.needsSection && sections.length) {
         ask(ruDate(date) + ' · В каком разделе отметить?', sections.map(s => ({name:s.t, run:() => route(s)})));
@@ -147,7 +217,7 @@
       if (chosen && prior?.includes(chosen)) chosen.run();
       else if (matches.length === 1) matches[0].run();
       else if (matches.length > 1) ask('Какой вариант выбрать?', matches);
-      else processPhrase(answer);
+      else if (!prior?.reply?.(answer)) processPhrase(answer);
     } catch (e) { bubble(e.message + ' Фраза осталась в чате.'); }
   }
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
