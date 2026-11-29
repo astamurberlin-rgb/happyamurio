@@ -166,7 +166,7 @@
   function routeQuantity(date, result, tag, sections, explicitDate) {
     const owner = DayData.account.current()?.uid, session = chatSession;
     const active = () => owner === DayData.account.current()?.uid && session === chatSession;
-    function select(list, action, askEvenIfAlone = false) {
+    function select(list, action, askEvenIfAlone = false, prompt = result.prompt) {
       if (!active()) throw Error('Аккаунт изменился. Повтори фразу.');
       if (list.length === 1 && !askEvenIfAlone) return action(list[0]);
       const choices = list.map((c,i) => ({
@@ -174,7 +174,8 @@
         run:() => action(c)
       }));
       if (result.alternatives) choices.push({name:'Пропустить',run:() => bubble('Счётчик остался прежним.')});
-      ask(result.prompt || 'Какой счётчик выбрать?',choices);
+      if (result.water) choices.push({name:'Отмена',run:() => bubble('Счётчик остался прежним.')});
+      ask(prompt || 'Какой счётчик выбрать?',choices);
     }
     async function add(counter, count, day = date) {
       if (!active() || savingQuantity) return;
@@ -201,7 +202,46 @@
       } catch (e) { if (active()) bubble(e.message + ' Фраза осталась в чате.'); }
       finally { if (session === chatSession) savingQuantity = false; }
     }
-    if (result.units) {
+    function waterStep(list, count, day, note = '') {
+      if (!active()) throw Error('Аккаунт изменился. Повтори фразу.');
+      if (!list.length) { lastCounter = null; bubble('На главной нет счётчика воды.'); return; }
+      if (count !== null && (!Number.isInteger(count) || count < 1 || count > 99)) {
+        count = null;
+        note = 'Можно добавить от 1 до 99. ';
+      }
+      if (list.length === 1) {
+        const [counter] = list;
+        if (count !== null) { add(counter,count,day); return; }
+        const unit = DayScaleWords.quantity.water.amounts[DayQuantity.waterUnit(counter)];
+        const prompt = unit ? 'Сколько ' + unit + ' воды?' : 'Сколько порций добавить к «' + counter.t + '»?';
+        ask(note + prompt, [
+          ...[1,2,3].map(n => ({name:String(n),run:() => add(counter,n,day)})),
+          {name:'Отмена',run:() => bubble('Счётчик остался прежним.')}
+        ]);
+      } else {
+        select(list,c => waterStep([c],count,day),true,note + 'В какой счётчик записать воду?');
+      }
+      pending.reply = text => {
+        const next = DayQuantity.waterReply(text);
+        if (!next) return false;
+        const nextDay = next.dateHint ? spokenDate(next.dateHint) : day;
+        resolveWater(next.unit, next.count ?? count, nextDay, list);
+        return true;
+      };
+      pending.retry = () => waterStep(list,count,day);
+    }
+    function resolveWater(unit, count, day, list) {
+      if (!unit) { waterStep(list,count,day); return; }
+      // Ответ может уточнить или исправить выбор. Считаем лишь названную единицу.
+      const matches = result.counters.filter(c => DayQuantity.waterUnit(c) === unit);
+      if (matches.length) {
+        const chosen = list.length === 1 && matches.includes(list[0]) ? list : matches;
+        waterStep(chosen,count,day);
+      } else waterStep(result.counters,null,day,'Такой единицы на главной нет. ');
+    }
+    if (result.water) {
+      resolveWater(result.water.unit,result.water.count,date,result.counters);
+    } else if (result.units) {
       select(result.units, c => {
         ask('Сколько добавить к счётчику «' + c.t + '»? Ответь числом.', [
           ...[1,2,3].map(n => ({name:String(n),run:() => add(c,n)})),
@@ -264,7 +304,13 @@
     next();
   }
 
-  function processPhrase(answer, clock = new Date()) {
+  function spokenDate(hint, clock = new Date()) {
+    const day = new Date(clock);
+    if (hint === 'yesterday') day.setDate(day.getDate() - 1);
+    return isoOf(day);
+  }
+
+  function processPhrase(answer, clock = new Date(), retry = null) {
     const namedTags = [...DB.sections,DayChatMarks.current()].flatMap(s => (s.tags || []).map(tag => ({tag})));
     const counters = DayChatMarks.counters();
     const outsideTag = DayTagSpeech.outsideTagName(answer,namedTags);
@@ -282,8 +328,7 @@
       return;
     }
     const yesterday = hints.includes('yesterday');
-    if (yesterday) clock.setDate(clock.getDate() - 1);
-    const date = isoOf(clock), sections = DayChatMarks.sections(date);
+    const date = spokenDate(hints[0],clock), sections = DayChatMarks.sections(date);
     const quantity = DayQuantity.read(answer,counters,sections);
     const continues = quantity?.pick && quantity.again && !hints.length &&
       lastCounter && lastCounter.owner === DayData.account.current()?.uid && counters.some(c => c.k === lastCounter.key && c.t === lastCounter.name);
@@ -301,6 +346,12 @@
       const plans = !selected && !tag?.groups && DaySpeech.periods(answer,sections,DB.metrics,DayScaleWords);
       if (plans) { choosePeriods(date,plans); return; }
       const hasTag = tag?.groups && (!parsed.intents || !tag.groups.every(g => g.confirm));
+      // Неразобранный ответ на вопрос оставляет вопрос открытым. Отдельную
+      // команду, распознанную отметку или явно названный день обрабатываем заново.
+      if (retry && (!tag || tag.unknown) && !parsed.intents && !parsed.conflict && !parsed.needsSection &&
+          !hints.length && !DayScaleWords.tags.commands.some(w => DaySpeech.has(DaySpeech.clean(answer),w))) {
+        retry(); return;
+      }
       if (tag && (hasTag || (!parsed.intents && !parsed.conflict && !parsed.needsSection))) {
         chooseTags(date,tag,sections);
       } else if (parsed.conflict) {
@@ -333,7 +384,7 @@
       if (chosen && prior?.includes(chosen)) chosen.run();
       else if (matches.length === 1) matches[0].run();
       else if (matches.length > 1) ask('Какой вариант выбрать?', matches);
-      else if (!prior?.reply?.(answer)) processPhrase(answer);
+      else if (!prior?.reply?.(answer)) processPhrase(answer,undefined,prior?.retry);
     } catch (e) { bubble(e.message + ' Фраза осталась в чате.'); }
   }
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};

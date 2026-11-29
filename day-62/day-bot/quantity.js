@@ -41,13 +41,56 @@ const DayQuantity = (() => {
       (words.containers.includes(unit) ? removeName(phrase,unit,true) : null) ?? phrase;
     return number(without(rest, words.times));
   }
+  // Пустая единица — счётчик «Вода». Объём порции не определяет тип посуды.
+  function waterUnit(counter) {
+    const title = clean(counter.t);
+    if (!words.water.names.some(name => has(title,name))) return null;
+    const unit = without(title,words.water.names);
+    if (!unit) return '';
+    return words.containers.includes(unit) ? noun(unit) : null;
+  }
+  function waterPhrase(raw, reply = false) {
+    if (raw.includes('?') || /[.,]\d/u.test(raw)) return null;
+    const text = clean(raw);
+    if (DayScaleWords.tags.noFact.test(text)) return null;
+    const water = words.water;
+    const namesWater = water.names.some(name => has(text,name));
+    if (!reply && !namesWater) return null;
+    const dates = DaySpeech.dateHints(text,DayScaleWords);
+    if (dates.length > 1) return null;
+    const rest = without(text,[...water.names,...water.actions,...words.lead,...words.add,
+      ...words.again,...words.times,'за вчера','за сегодня',...Object.values(DayScaleWords.dates).flat()]);
+    const containers = rest.split(' ').filter(word => words.containers.includes(word));
+    if (containers.length > 1) return null;
+    const [container] = containers;
+    const from = container && has(rest,'из');
+    const amount = without(rest,container ? [container,...(from ? ['из'] : [])] : []);
+    let count = amount ? number(amount) : null;
+    if (amount && (count === null || from)) return null;
+    if (!amount && !reply && !from && water.singular.includes(container)) count = 1;
+    if (!namesWater && !container && count === null && !dates.length) return null;
+    return {unit:container ? noun(container) : null, count, dateHint:dates[0]};
+  }
+  function waterReply(raw) {
+    // «Два стакана, точнее три» уточняет количество той же порции.
+    const parts = raw.replace(/^\s*(?:нет|ой|точнее|вернее)\s*,\s*/iu,'').split(DayScaleWords.correction);
+    if (parts.length === 1) return waterPhrase(parts[0],true);
+    if (parts.length !== 2) return null;
+    const first = waterPhrase(parts[0],true), fix = waterPhrase(parts[1],true);
+    if (!first || !fix) return null;
+    return {unit:fix.unit ?? first.unit,count:fix.count ?? first.count,dateHint:fix.dateHint ?? first.dateHint};
+  }
   function read(raw, counters, sections) {
     let phrase = clean(raw.replace(/\+(?=\d)/gu,'+ '));
-    if (!counters.length || raw.includes('?') || words.tag.some(w => has(phrase,w))) return null;
+    if (raw.includes('?') || words.tag.some(w => has(phrase,w))) return null;
     if (DayScaleWords.tags.noFact.test(phrase) || words.stop.some(w => has(phrase,w))) return null;
     const add = words.add.some(w => has(phrase,w));
     const again = words.again.some(w => has(phrase,w));
     const total = words.total.some(w => has(phrase,w));
+    const named = words.counterNames.some(w => has(phrase,w)) || DayScaleWords.tags.quote.test(raw);
+    const water = !total && !named && waterPhrase(raw);
+    if (water) return {water, counters:counters.filter(c => waterUnit(c) !== null)};
+    if (!counters.length) return null;
     const ignore = [...words.add,...words.again,...words.lead,...words.actions,...words.total,
       ...Object.values(DayScaleWords.dates).flat()];
     function remainder(text) {
@@ -69,7 +112,6 @@ const DayQuantity = (() => {
     // Общее слово «кофе» описывает напиток. В команде к именованному
     // счётчику то же слово обозначает точное название кнопки на главной.
     const rest = remainder(phrase);
-    const named = words.counterNames.some(w => has(phrase,w)) || DayScaleWords.tags.quote.test(raw);
     if (!named && !/[.,]\d/u.test(raw)) {
       for (const group of words.drinks) {
         const names = [...group.generic,...group.kinds];
@@ -120,5 +162,5 @@ const DayQuantity = (() => {
     return raw.replace(/[«“"]([^»”"]+)[»”"]/gu,(match,name) =>
       dated.some(c => clean(c.t) === clean(name)) ? ' ' : match);
   }
-  return {read,amountReply,outsideName};
+  return {read,amountReply,outsideName,waterUnit,waterReply};
 })();

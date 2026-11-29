@@ -167,6 +167,35 @@ def run():
         page.wait_for_function("tapTotal(DB.days[todayISO()],'meal-pear')===1")
         assert len(page.evaluate("DayData.store.doc(HappyFood.TAPS_NAME).all()")) == len(before) + 1
         assert not page.evaluate("DayDocs.NAMES.some(n=>JSON.stringify(DayData.store.doc(n).all()).includes('meal-pear'))")
+        # Та же фраза при нуле, одном и двух видимых счётчиках воды из Meal.
+        page.evaluate("""d=>{delete day(d).locked;DB.taps.find(c=>c.k==='water').t='Другой счётчик';saveNow();renderDay()}""",yesterday)
+        clear()
+        def food_events():
+            return page.evaluate("DayData.store.doc(HappyFood.TAPS_NAME).all().sort((a,b)=>a.id.localeCompare(b.id))")
+
+        initial = food_events()
+        send("Вчера пил воду")
+        assert "нет счётчика воды" in replies.last.inner_text() and food_events() == initial
+        for cid, title, portion in [("glass","Стаканы воды",200),("bottle","Бутылки воды",500)]:
+            assert meal.evaluate("""([id,title,q])=>T.put('foods',id,{title,fid:'water',q,u:'мл',g:q,
+                food:{id:'water',n:'Вода'},targets:{day:true}})""",[cid,title,portion]) == "ok"
+            page.wait_for_function("id=>DB.taps.some(c=>c.mealCounterId===id)",arg=cid,timeout=25000)
+            clear()
+            send("Вчера пил воду")
+            if cid == "glass":
+                assert "Сколько стаканов" in replies.last.inner_text()
+            else:
+                assert {"Стаканы воды","Бутылки воды"} <= set(choices.all_text_contents())
+            assert food_events() == initial
+            send("Два стакана воды" if cid == "glass" else "Две бутылки")
+            button("Отменить").wait_for()
+            created = [r["value"] for r in food_events() if r["id"] not in {old["id"] for old in initial}]
+            assert len(created) == 2 and total("meal-"+cid,yesterday) == 2 and total("meal-"+cid,today) == 0
+            assert all(r["cid"] == cid and r["date"] == yesterday and r["item"]["q"] == portion
+                       and r["item"]["u"] == "мл" and r["item"]["t"] is None for r in created)
+            button("Отменить").click()
+            page.wait_for_function("n=>DayData.store.doc(HappyFood.TAPS_NAME).all().length===n",arg=len(initial))
+            assert food_events() == initial
         page.reload()
         page.wait_for_function("typeof DayData!=='undefined' && DayData.signedIn() && DB.taps.some(c=>c.k==='water')")
         assert total("water") == 12 and total("page",yesterday) == 3
