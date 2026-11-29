@@ -2875,6 +2875,24 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-mode input:checked+i::after{left:19px}
 .wf-rest-mode input:focus-visible+i{outline:2px solid var(--happy-ink);outline-offset:2px}
 .wf-rest-drum-box[hidden]{display:none!important}
+/* Перерыв не кричит (Астамур 29.11.2026): прозрачная плашка, белый текст, одно слово «перерыв» и время. */
+.wf-rest-line>span,.wf-rest-line[aria-expanded="true"]>span{background:transparent!important;color:var(--happy-ink)!important;font-weight:400}
+.wf-rest-line[aria-expanded="true"]>span{box-shadow:inset 0 0 0 1px var(--happy-line)}
+/* Слева Старт/Стоп, посередине барабан или 0:00, справа Сброс */
+.wf-rest-ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--happy-space-8)}
+.wf-rest-mid{display:flex;justify-content:center;min-width:0}
+.wf-rest-up{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--happy-ink);padding:var(--happy-space-12) 0}
+.wf-rest-up[hidden]{display:none}
+.wf-rest-btn{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:48px;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:14px;cursor:pointer;justify-self:start}
+.wf-rest-btn[data-rest-reset]{justify-self:end}
+.wf-rest-btn[hidden]{display:flex!important;visibility:hidden}
+.wf-rest-btn:disabled{opacity:.45;cursor:default}
+.wf-rest-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wf-rest-btn[data-rest-run] svg path,.wf-rest-btn[data-rest-run] svg rect{fill:currentColor}
+.wf-rest-mid .wf-rest-drum-box,.wf-rest-mid .hf-drum{display:grid;grid-template-columns:1fr;margin:0;width:160px}
+.wf-rest-mid .hf-drum-cap{display:none}
+.wf-rest-mid .hf-drum-group{gap:var(--happy-space-8)}
+.wf-rest-ctl-plan{display:flex;justify-content:center}.wf-rest-ctl-plan .wf-rest-btn{display:none!important}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -8599,8 +8617,8 @@ function setRestNumber(sets,i){return (sets||[]).slice(0,i+1).filter((s,j)=>setR
    стёр время — перерыва нет. */
 function setPlanDivider(){return '<div class="wf-rest-line wf-rest-plain wf-rest-none" aria-hidden="true"></div>';}
 function setRestRowLine(s,i,metrics,cols,done,check,sets){
- const locked=s.done&&s.restDone,n=sets?setRestNumber(sets,i)+' ':'',up=!!s.restUp,t=sportDurationValue(s.restSeconds);
- return `<div class="wf-rest-row plan-rest-line"><button type="button" class="wf-rest-line" data-rest-drum="plan,${i}" aria-expanded="false" ${locked?'disabled':''} aria-label="Перерыв после строки ${i+1}: ${up?'от 0':t}"><span>${n}перерыв <b class="wf-rest-time">${up?'от 0':t}</b></span></button><input type="hidden" data-plan-rest="${i}" value="${t}"><input type="hidden" data-plan-rest-up="${i}" value="${up?'1':''}"></div>`;
+ const locked=s.done&&s.restDone,up=!!s.restUp,t=sportDurationValue(s.restSeconds);
+ return `<div class="wf-rest-row plan-rest-line"><button type="button" class="wf-rest-line" data-rest-drum="plan,${i}" aria-expanded="false" ${locked?'disabled':''} aria-label="Перерыв после строки ${i+1}: ${up?'от 0':t}"><span>перерыв <b class="wf-rest-time">${up?'от 0':t}</b></span></button><input type="hidden" data-plan-rest="${i}" value="${t}"><input type="hidden" data-plan-rest-up="${i}" value="${up?'1':''}"></div>`;
 }
 setPlanRows=function(draft){
  const metrics=setLineMetrics(draft.metrics),done=draft.sets.some(s=>s.done),cols=setLineColumns(metrics,draft.sets,done?'34px':'',draft.id);
@@ -9587,7 +9605,7 @@ function wfRestRow(e,ei,si,rest){
  // Без кружка (Астамур 29.11.2026): перерыв — маленькая кнопка на линии между подходами. Нажал — под ней барабан
  // длительности и переключатель «Обратный отсчёт» (выключен — перерыв идёт от 0).
  const s=e.sets[si],up=!!s?.restUp;
- return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-rest-drum="${ei},${si}" aria-expanded="false" aria-label="Перерыв после подхода ${si+1}: ${up?'от 0':sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв <b class="wf-rest-time">${up?'от 0':sportDurationValue(rest)}</b></span></button></div>`;
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-rest-drum="${ei},${si}" aria-expanded="false" aria-label="Перерыв после подхода ${si+1}: ${up?'от 0':sportDurationValue(rest)}"><span>перерыв <b class="wf-rest-time">${up?'от 0':sportDurationValue(rest)}</b></span></button></div>`;
 }
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
@@ -9837,18 +9855,39 @@ function restDrumToggle(btn){
  const restInput=plan?row.querySelector('[data-plan-rest]'):null,upInput=plan?row.querySelector('[data-plan-rest-up]'):null;
  let secs=plan?parseSetTime(restInput.value):setRestSeconds(s)??60,up=plan?upInput.value==='1':!!s.restUp;
  secs=Math.max(5,Math.min(3600,Math.round((Number(secs)||60)/5)*5));
+ const IC=typeof TDIAL_ICON!=='undefined'?TDIAL_ICON:{};
  const panel=document.createElement('div');panel.className='wf-rest-drum';
- panel.innerHTML=`<label class="wf-rest-mode"><span>Обратный отсчёт</span><input type="checkbox" role="switch" ${up?'':'checked'}><i aria-hidden="true"></i></label><div class="wf-rest-drum-box" ${up?'hidden':''}></div>`;
+ // Слева «Старт/Стоп», посередине барабан (или 0:00 при отсчёте от нуля), справа «Сброс» (Астамур 29.11.2026).
+ // В «Настроить» тренировка не идёт — кнопок нет, барабан всё равно посередине.
+ panel.innerHTML=`<label class="wf-rest-mode"><span>Обратный отсчёт</span><input type="checkbox" role="switch" ${up?'':'checked'}><i aria-hidden="true"></i></label><div class="wf-rest-ctl${plan?' wf-rest-ctl-plan':''}"><button type="button" class="wf-rest-btn" data-rest-run ${plan?'hidden':''}></button><div class="wf-rest-mid"><div class="wf-rest-drum-box" ${up?'hidden':''}></div><output class="wf-rest-up" ${up?'':'hidden'}>0:00</output></div><button type="button" class="wf-rest-btn" data-rest-reset ${plan?'hidden':''}><span>${IC.reset||''}</span><span>Сброс</span></button></div>`;
  row.after(panel);btn.setAttribute('aria-expanded','true');
+ const box=panel.querySelector('.wf-rest-drum-box'),upOut=panel.querySelector('.wf-rest-up'),run=panel.querySelector('[data-rest-run]'),reset=panel.querySelector('[data-rest-reset]');
  const label=()=>{const t=btn.querySelector('.wf-rest-time');if(t)t.textContent=up?'от 0':sportDurationValue(secs);};
+ const tick=()=>{if(!panel.isConnected){clearInterval(timer);return;}
+  const t=plan?null:matchingCountdown('rest',ei,si),going=!!(t&&t.running&&!t.finished&&!workoutIsPaused(state.active));
+  upOut.textContent=countdownTime(t&&t.stopwatch?countdownElapsed(t):0);
+  if(!plan){run.innerHTML=`<span>${IC[going?'stop':'play']||''}</span><span>${going?'Стоп':'Старт'}</span>`;run.setAttribute('aria-pressed',String(going));reset.disabled=!t;}
+ };
+ const timer=setInterval(tick,500);
  const apply=()=>{label();
   if(plan){restInput.value=sportDurationValue(secs);upInput.value=up?'1':'';return;}
   if(up)s.restUp=true;else delete s.restUp;
   if(setRestSeconds(s)!==secs&&typeof editSetRest==='function')editSetRest(ei,si,sportDurationValue(secs));else persist();
  };
- const HF=globalThis.HappyFields,box=panel.querySelector('.wf-rest-drum-box');
+ const HF=globalThis.HappyFields;
  if(HF?.drum)HF.drum(box,{groups:[{label:'',cols:[{name:'m',label:'Минуты перерыва',options:REST_DRUM_MIN,value:Math.floor(secs/60)},{sep:':'},{name:'s',label:'Секунды перерыва',options:REST_DRUM_SEC,value:secs%60}]}],onChange:v=>{secs=Math.max(5,Number(v.m)*60+Number(v.s));apply();}});
- panel.querySelector('input[type=checkbox]').addEventListener('change',ev=>{up=!ev.target.checked;box.hidden=up;apply();});
+ panel.querySelector('input[type=checkbox]').addEventListener('change',ev=>{up=!ev.target.checked;box.hidden=up;upOut.hidden=!up;apply();tick();});
+ if(!plan){
+  run.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();
+   const t=matchingCountdown('rest',ei,si);
+   if(t&&t.running&&!t.finished){t.elapsed=countdownElapsed(t);t.running=false;}
+   else if(!toggleSetCountdown('rest',ei,si)){toast('Укажи длительность перерыва');return;}
+   persist();if(typeof updateFloatingRest==='function')updateFloatingRest();tick();});
+  reset.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();
+   if(matchingCountdown('rest',ei,si))state.active.countdown=null;s.restDone=false;delete s.restActualSeconds;
+   persist();if(typeof updateFloatingRest==='function')updateFloatingRest();tick();});
+ }
+ tick();
 }
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-rest-drum]');if(!b||b.disabled)return;ev.preventDefault();ev.stopImmediatePropagation();restDrumToggle(b);},true);
 

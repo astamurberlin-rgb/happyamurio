@@ -118,7 +118,7 @@ function wfRestRow(e,ei,si,rest){
  // Без кружка (Астамур 29.11.2026): перерыв — маленькая кнопка на линии между подходами. Нажал — под ней барабан
  // длительности и переключатель «Обратный отсчёт» (выключен — перерыв идёт от 0).
  const s=e.sets[si],up=!!s?.restUp;
- return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-rest-drum="${ei},${si}" aria-expanded="false" aria-label="Перерыв после подхода ${si+1}: ${up?'от 0':sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв <b class="wf-rest-time">${up?'от 0':sportDurationValue(rest)}</b></span></button></div>`;
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-rest-drum="${ei},${si}" aria-expanded="false" aria-label="Перерыв после подхода ${si+1}: ${up?'от 0':sportDurationValue(rest)}"><span>перерыв <b class="wf-rest-time">${up?'от 0':sportDurationValue(rest)}</b></span></button></div>`;
 }
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
@@ -368,17 +368,38 @@ function restDrumToggle(btn){
  const restInput=plan?row.querySelector('[data-plan-rest]'):null,upInput=plan?row.querySelector('[data-plan-rest-up]'):null;
  let secs=plan?parseSetTime(restInput.value):setRestSeconds(s)??60,up=plan?upInput.value==='1':!!s.restUp;
  secs=Math.max(5,Math.min(3600,Math.round((Number(secs)||60)/5)*5));
+ const IC=typeof TDIAL_ICON!=='undefined'?TDIAL_ICON:{};
  const panel=document.createElement('div');panel.className='wf-rest-drum';
- panel.innerHTML=`<label class="wf-rest-mode"><span>Обратный отсчёт</span><input type="checkbox" role="switch" ${up?'':'checked'}><i aria-hidden="true"></i></label><div class="wf-rest-drum-box" ${up?'hidden':''}></div>`;
+ // Слева «Старт/Стоп», посередине барабан (или 0:00 при отсчёте от нуля), справа «Сброс» (Астамур 29.11.2026).
+ // В «Настроить» тренировка не идёт — кнопок нет, барабан всё равно посередине.
+ panel.innerHTML=`<label class="wf-rest-mode"><span>Обратный отсчёт</span><input type="checkbox" role="switch" ${up?'':'checked'}><i aria-hidden="true"></i></label><div class="wf-rest-ctl${plan?' wf-rest-ctl-plan':''}"><button type="button" class="wf-rest-btn" data-rest-run ${plan?'hidden':''}></button><div class="wf-rest-mid"><div class="wf-rest-drum-box" ${up?'hidden':''}></div><output class="wf-rest-up" ${up?'':'hidden'}>0:00</output></div><button type="button" class="wf-rest-btn" data-rest-reset ${plan?'hidden':''}><span>${IC.reset||''}</span><span>Сброс</span></button></div>`;
  row.after(panel);btn.setAttribute('aria-expanded','true');
+ const box=panel.querySelector('.wf-rest-drum-box'),upOut=panel.querySelector('.wf-rest-up'),run=panel.querySelector('[data-rest-run]'),reset=panel.querySelector('[data-rest-reset]');
  const label=()=>{const t=btn.querySelector('.wf-rest-time');if(t)t.textContent=up?'от 0':sportDurationValue(secs);};
+ const tick=()=>{if(!panel.isConnected){clearInterval(timer);return;}
+  const t=plan?null:matchingCountdown('rest',ei,si),going=!!(t&&t.running&&!t.finished&&!workoutIsPaused(state.active));
+  upOut.textContent=countdownTime(t&&t.stopwatch?countdownElapsed(t):0);
+  if(!plan){run.innerHTML=`<span>${IC[going?'stop':'play']||''}</span><span>${going?'Стоп':'Старт'}</span>`;run.setAttribute('aria-pressed',String(going));reset.disabled=!t;}
+ };
+ const timer=setInterval(tick,500);
  const apply=()=>{label();
   if(plan){restInput.value=sportDurationValue(secs);upInput.value=up?'1':'';return;}
   if(up)s.restUp=true;else delete s.restUp;
   if(setRestSeconds(s)!==secs&&typeof editSetRest==='function')editSetRest(ei,si,sportDurationValue(secs));else persist();
  };
- const HF=globalThis.HappyFields,box=panel.querySelector('.wf-rest-drum-box');
+ const HF=globalThis.HappyFields;
  if(HF?.drum)HF.drum(box,{groups:[{label:'',cols:[{name:'m',label:'Минуты перерыва',options:REST_DRUM_MIN,value:Math.floor(secs/60)},{sep:':'},{name:'s',label:'Секунды перерыва',options:REST_DRUM_SEC,value:secs%60}]}],onChange:v=>{secs=Math.max(5,Number(v.m)*60+Number(v.s));apply();}});
- panel.querySelector('input[type=checkbox]').addEventListener('change',ev=>{up=!ev.target.checked;box.hidden=up;apply();});
+ panel.querySelector('input[type=checkbox]').addEventListener('change',ev=>{up=!ev.target.checked;box.hidden=up;upOut.hidden=!up;apply();tick();});
+ if(!plan){
+  run.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();
+   const t=matchingCountdown('rest',ei,si);
+   if(t&&t.running&&!t.finished){t.elapsed=countdownElapsed(t);t.running=false;}
+   else if(!toggleSetCountdown('rest',ei,si)){toast('Укажи длительность перерыва');return;}
+   persist();if(typeof updateFloatingRest==='function')updateFloatingRest();tick();});
+  reset.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();
+   if(matchingCountdown('rest',ei,si))state.active.countdown=null;s.restDone=false;delete s.restActualSeconds;
+   persist();if(typeof updateFloatingRest==='function')updateFloatingRest();tick();});
+ }
+ tick();
 }
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-rest-drum]');if(!b||b.disabled)return;ev.preventDefault();ev.stopImmediatePropagation();restDrumToggle(b);},true);
