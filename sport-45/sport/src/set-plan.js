@@ -40,6 +40,8 @@ function readSetPlanInputs(root){
     // Lab 10.11.2026 17:05: the rest after a completed set stays editable until that rest is over (restDone).
     const s=draft.sets[Number(input.dataset.planRest)];if(!s||s.done&&s.restDone)continue;
     const seconds=parseSetTime(input.value);
+    // 0:00 — перерыва нет (Астамур 29.11.2026: у перерыва нет кружка и смахивания, убирается нулём).
+    if(seconds===0){delete s.restSeconds;delete s.restDone;delete s.restActualSeconds;delete s.restAfter;continue;}
     if(!Number.isInteger(seconds)||seconds<1||seconds>3600){sportMetricError(input,'От 0:01 до 60:00');throw new Error('Перерыв — от 0:01 до 60:00.');}
     s.restSeconds=seconds;
   }

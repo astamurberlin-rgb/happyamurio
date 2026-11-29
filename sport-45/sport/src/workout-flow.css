@@ -12,7 +12,7 @@
 /* Главная: «Ещё тренировки» свёрнуто */
 /* «Настроить» в тренировке: круг ✓ у каждого подхода */
 .wf-plan-check{display:flex;align-items:center;justify-content:flex-end;padding:0;border:0;background:none;color:inherit;cursor:pointer;min-height:var(--happy-size-pill)}
-.wf-plan-check:not(.is-done) .set-tick{visibility:hidden}
+/* Птичка видна и у неотмеченного подхода — как в тренировке и таймере (Астамур 29.11.2026: «везде только птички»). */
 /* Итог тренировки: «Удалить» — мелкая розовая надпись вместо большой красной кнопки */
 .workout-detail .button.button-delete.delete-workout{background:none!important;border:0!important;box-shadow:none!important;color:var(--happy-danger-soft)!important;font-size:14px;font-weight:600;min-height:var(--happy-size-pill);width:auto}
 .workout-detail .button.button-delete.delete-workout .icon{display:none}
@@ -196,3 +196,18 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-row .wf-rest-line{flex:1 1 auto;min-width:0}
 .wf-rest-row .wf-rest-check{margin-left:6px}
 .wf-rest-line.wf-rest-plain.wf-rest-none{min-height:1px}
+/* Единый вид подходов (Астамур 29.11.2026): между подходами всегда одна тонкая линия одной высоты; перерыв — подпись
+   на этой линии, без кружка. Так в тренировке, в таймере и в «Настроить». */
+.wf-rest-line.wf-rest-plain{min-height:1px;height:1px}
+.wf-rest-row{position:relative;height:1px;min-height:1px}
+.wf-rest-row .wf-rest-line{position:absolute;inset:0;height:1px;min-height:1px;overflow:visible;z-index:1}
+.td-sets .wf-rest-row{margin-top:-1px}
+.wf-rest-row .wf-rest-line .sport-metric-input{display:inline-flex!important;width:auto!important;margin:0 0 0 var(--happy-space-3)!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.wf-rest-row .wf-rest-line .sport-metric-input input{width:4.2ch!important;min-width:0!important;min-height:0!important;height:auto!important;padding:0!important;border:0!important;background:none!important;color:inherit!important;font:inherit!important;line-height:inherit!important;text-align:left!important}
+.wf-rest-row .wf-rest-line .sport-metric-input .sport-metric-unit{display:none!important}
+.active-workout .set-actions.wf-add-row .set-add:disabled,.td-add-row .set-add:disabled{opacity:.45;cursor:default}
+/* «+ Перерыв | + Подход» и в таймере — та же плашка, что в тренировке. */
+.td-add-row{display:flex;align-items:stretch;min-height:var(--happy-size-pill);border-top:0}
+.td-add-row .set-add{flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:var(--happy-size-pill);padding:0 var(--happy-space-8);border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;cursor:pointer}
+.td-add-row .wf-add-sep{flex:none;width:1px;margin:var(--happy-space-10) 0;background:var(--happy-row-divider)}
+.td-add-row .wf-add-sep+.set-add{padding-left:var(--happy-space-15)}

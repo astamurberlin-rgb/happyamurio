@@ -81,9 +81,10 @@
 
 /* Перерыв — своя строка; внизу плашка «+ Перерыв | + Подход» (Астамур 28.11.2026, холст «Sport: настройка упражнения») */
 .plan-rest-line .plan-rest-name{display:block;line-height:44px;font-size:16px;color:var(--happy-muted)}
-.plan-add-actions.plan-add-bar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;height:52px;margin-top:4px!important;box-sizing:border-box;border:1px solid var(--line,rgba(255,255,255,.36))!important;border-top:0!important;border-radius:0 0 18px 18px;overflow:hidden}
-.plan-add-bar .plan-add-btn{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;cursor:pointer}
-.plan-add-bar .plan-add-btn+.plan-add-btn{background:linear-gradient(var(--line,rgba(255,255,255,.36)),var(--line,rgba(255,255,255,.36))) left center/1px calc(100% - 20px) no-repeat}
+.plan-add-actions.plan-add-bar{display:flex!important;align-items:stretch;height:var(--happy-size-pill);margin-top:0!important;box-sizing:border-box;border:0!important;border-top:1px solid var(--happy-row-divider)!important;border-radius:0;overflow:hidden}
+/* Плашка как в тренировке (Астамур 29.11.2026): линия сверху, слова слева, между ними вертикальная черта. */
+.plan-add-bar .plan-add-btn{flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:0;margin:0;padding:0 var(--happy-space-8);border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;cursor:pointer}
+.plan-add-bar .plan-add-btn+.plan-add-btn{padding-left:var(--happy-space-15);background:linear-gradient(var(--happy-row-divider),var(--happy-row-divider)) left center/1px calc(100% - 20px) no-repeat}
 .plan-add-bar .plan-add-btn:disabled{opacity:.45;cursor:default}
 /* «Настроить»: подписи «Что записываем» и «Режим отсчёта времени» мелкие, меню режимов сразу под «Что записываем» */
 #exercise-config-form .metric-pick legend,#exercise-config-form .exercise-timer-settings h3{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--happy-muted)}

@@ -59,6 +59,9 @@ const TDIAL_ICON={
 };
 // Крупная кнопка таймера: значок над словом (Астамур 28.11.2026). Места кнопок постоянные — см. .td-controls.
 function tdialWord(word,ic){return `<span class="td-tbtn-ic">${TDIAL_ICON[ic]}</span><span class="td-tbtn-word">${word}</span>`;}
+// «+ Перерыв | + Подход» под подходами таймера — как в тренировке (Астамур 29.11.2026).
+function tdialAddRow(e,ei){const last=e.sets.at(-1),noRest=!last||last.restAfter||last.lap||setRestSeconds(last)!=null;
+  return `<div class="td-add-row"><button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" ${noRest?'disabled':''}>+ Перерыв</button><span class="wf-add-sep" aria-hidden="true"></span><button type="button" class="set-add" data-action="add-set" data-ei="${ei}" ${e.sets.length>=50?'disabled':''}>+ Подход</button></div>`;}
 function tdialRows(e,ei,p,status){
   const metrics=setLineMetrics(exerciseMetrics(e)),live=tdialLiveSet(e,ei,p,status);
   // Строки как в тренировке (Астамур 28.11.2026): те же колонки и порядок (время последним), «—» в пустом поле,
@@ -92,11 +95,11 @@ function tdialBody(ei){
   <div class="td-center"><strong data-player-time role="timer">${playerDisplay(big,down)}</strong>${sub}</div></div>
  <div class="td-controls">${left}${mid}${right}</div>
 </div>
-<div class="td-sets" role="list" aria-label="Подходы: ${esc(e.name)}">${tdialRows(e,ei,p,s)}</div>
+<div class="td-sets" role="list" aria-label="Подходы: ${esc(e.name)}">${tdialRows(e,ei,p,s)}${tdialAddRow(e,ei)}</div>
 </div>`;
 }
 // Подпись состояния: меняется — вид перерисовывается целиком.
-function tdialSign(e,p){return [p.mode,p.running&&!workoutIsPaused(state.active),p.finished,p.laps?.length||0,(e.sets||[]).map(s=>s.done?1:0).join(''),e.sets.length].join('|');}
+function tdialSign(e,p){return [p.mode,p.running&&!workoutIsPaused(state.active),p.finished,p.laps?.length||0,(e.sets||[]).map(s=>(s.done?1:0)+':'+(setRestSeconds(s)??'')+(s.restAfter?'a':'')).join(','),e.sets.length].join('|');}
 
 const exercisePlayerBodyBeforeDial=exercisePlayerBody;
 exercisePlayerBody=function(ei){const e=state.active?.exercises[ei];return tdialOn(e)?tdialBody(ei):exercisePlayerBodyBeforeDial(ei);};

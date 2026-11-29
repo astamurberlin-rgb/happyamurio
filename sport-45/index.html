@@ -1264,9 +1264,10 @@ img.sport-icon.is-placeholder{opacity:.55;transform:scale(.82)}
 
 /* Перерыв — своя строка; внизу плашка «+ Перерыв | + Подход» (Астамур 28.11.2026, холст «Sport: настройка упражнения») */
 .plan-rest-line .plan-rest-name{display:block;line-height:44px;font-size:16px;color:var(--happy-muted)}
-.plan-add-actions.plan-add-bar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;height:52px;margin-top:4px!important;box-sizing:border-box;border:1px solid var(--line,rgba(255,255,255,.36))!important;border-top:0!important;border-radius:0 0 18px 18px;overflow:hidden}
-.plan-add-bar .plan-add-btn{min-height:0;margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;cursor:pointer}
-.plan-add-bar .plan-add-btn+.plan-add-btn{background:linear-gradient(var(--line,rgba(255,255,255,.36)),var(--line,rgba(255,255,255,.36))) left center/1px calc(100% - 20px) no-repeat}
+.plan-add-actions.plan-add-bar{display:flex!important;align-items:stretch;height:var(--happy-size-pill);margin-top:0!important;box-sizing:border-box;border:0!important;border-top:1px solid var(--happy-row-divider)!important;border-radius:0;overflow:hidden}
+/* Плашка как в тренировке (Астамур 29.11.2026): линия сверху, слова слева, между ними вертикальная черта. */
+.plan-add-bar .plan-add-btn{flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:0;margin:0;padding:0 var(--happy-space-8);border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;cursor:pointer}
+.plan-add-bar .plan-add-btn+.plan-add-btn{padding-left:var(--happy-space-15);background:linear-gradient(var(--happy-row-divider),var(--happy-row-divider)) left center/1px calc(100% - 20px) no-repeat}
 .plan-add-bar .plan-add-btn:disabled{opacity:.45;cursor:default}
 /* «Настроить»: подписи «Что записываем» и «Режим отсчёта времени» мелкие, меню режимов сразу под «Что записываем» */
 #exercise-config-form .metric-pick legend,#exercise-config-form .exercise-timer-settings h3{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--happy-muted)}
@@ -2655,7 +2656,7 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 /* Главная: «Ещё тренировки» свёрнуто */
 /* «Настроить» в тренировке: круг ✓ у каждого подхода */
 .wf-plan-check{display:flex;align-items:center;justify-content:flex-end;padding:0;border:0;background:none;color:inherit;cursor:pointer;min-height:var(--happy-size-pill)}
-.wf-plan-check:not(.is-done) .set-tick{visibility:hidden}
+/* Птичка видна и у неотмеченного подхода — как в тренировке и таймере (Астамур 29.11.2026: «везде только птички»). */
 /* Итог тренировки: «Удалить» — мелкая розовая надпись вместо большой красной кнопки */
 .workout-detail .button.button-delete.delete-workout{background:none!important;border:0!important;box-shadow:none!important;color:var(--happy-danger-soft)!important;font-size:14px;font-weight:600;min-height:var(--happy-size-pill);width:auto}
 .workout-detail .button.button-delete.delete-workout .icon{display:none}
@@ -2839,6 +2840,21 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-rest-row .wf-rest-line{flex:1 1 auto;min-width:0}
 .wf-rest-row .wf-rest-check{margin-left:6px}
 .wf-rest-line.wf-rest-plain.wf-rest-none{min-height:1px}
+/* Единый вид подходов (Астамур 29.11.2026): между подходами всегда одна тонкая линия одной высоты; перерыв — подпись
+   на этой линии, без кружка. Так в тренировке, в таймере и в «Настроить». */
+.wf-rest-line.wf-rest-plain{min-height:1px;height:1px}
+.wf-rest-row{position:relative;height:1px;min-height:1px}
+.wf-rest-row .wf-rest-line{position:absolute;inset:0;height:1px;min-height:1px;overflow:visible;z-index:1}
+.td-sets .wf-rest-row{margin-top:-1px}
+.wf-rest-row .wf-rest-line .sport-metric-input{display:inline-flex!important;width:auto!important;margin:0 0 0 var(--happy-space-3)!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.wf-rest-row .wf-rest-line .sport-metric-input input{width:4.2ch!important;min-width:0!important;min-height:0!important;height:auto!important;padding:0!important;border:0!important;background:none!important;color:inherit!important;font:inherit!important;line-height:inherit!important;text-align:left!important}
+.wf-rest-row .wf-rest-line .sport-metric-input .sport-metric-unit{display:none!important}
+.active-workout .set-actions.wf-add-row .set-add:disabled,.td-add-row .set-add:disabled{opacity:.45;cursor:default}
+/* «+ Перерыв | + Подход» и в таймере — та же плашка, что в тренировке. */
+.td-add-row{display:flex;align-items:stretch;min-height:var(--happy-size-pill);border-top:0}
+.td-add-row .set-add{flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:var(--happy-size-pill);padding:0 var(--happy-space-8);border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;cursor:pointer}
+.td-add-row .wf-add-sep{flex:none;width:1px;margin:var(--happy-space-10) 0;background:var(--happy-row-divider)}
+.td-add-row .wf-add-sep+.set-add{padding-left:var(--happy-space-15)}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -5039,6 +5055,8 @@ function readSetPlanInputs(root){
     // Lab 10.11.2026 17:05: the rest after a completed set stays editable until that rest is over (restDone).
     const s=draft.sets[Number(input.dataset.planRest)];if(!s||s.done&&s.restDone)continue;
     const seconds=parseSetTime(input.value);
+    // 0:00 — перерыва нет (Астамур 29.11.2026: у перерыва нет кружка и смахивания, убирается нулём).
+    if(seconds===0){delete s.restSeconds;delete s.restDone;delete s.restActualSeconds;delete s.restAfter;continue;}
     if(!Number.isInteger(seconds)||seconds<1||seconds>3600){sportMetricError(input,'От 0:01 до 60:00');throw new Error('Перерыв — от 0:01 до 60:00.');}
     s.restSeconds=seconds;
   }
@@ -8397,7 +8415,7 @@ function activeSetLines(e,ei){
  const rows=e.sets.map((s,si)=>{
   const name=setLabelText(e.sets,si),rest=s.done?setLineRest(ei,si):null,mark=s.done?(rest!=null?'resting':'complete'):'';
   const fields=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?setTimeInput(e,ei,si,s):setMetricInput(e,ei,si,key,s[key]||'',{weight:'кг',reps:'повт.',distance:'м'}[key],{weight:2000,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
-  return swipeSetRow('set',ei,si,`<div class="set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-set-label="${ei},${si}"`,name,`Название строки ${si+1}, ${e.name}`)}${fields}${!s.done&&metrics.includes('seconds')?setPlayButton(e,ei,si,name):`<button type="button" class="set-check ${mark}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}" aria-pressed="${!!s.done}">${setCheckDot(rest||0)}</button>`}</div>`);
+  return swipeSetRow('set',ei,si,`<div class="set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-set-label="${ei},${si}"`,name,`Название строки ${si+1}, ${e.name}`)}${fields}${`<button type="button" class="set-check ${mark}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}" aria-pressed="${!!s.done}">${setCheckDot(rest||0)}</button>`}</div>`);
  }).join('');
  return setLineHead(metrics,cols,true,e.id)+`<div class="set-rows">${rows}</div>`;
 }
@@ -8556,12 +8574,14 @@ function setLabelIsRest(label){return /^перерыв$/i.test(String(label||'')
 // Номер перерыва: «1 Перерыв», «2 Перерыв»… считаются только строки перерывов (Астамур 28.11.2026: нумеруем всё).
 function setRestNumber(sets,i){return (sets||[]).slice(0,i+1).filter((s,j)=>setRestSeconds(s)!=null||(j===sets.length-1&&s.restAfter)).length||1;}
 // Время перерыва — всегда в последней колонке, перед кружком: значения стоят одним столбиком и не скачут.
+/* Единый вид (Астамур 29.11.2026): перерыв — без кружка, линией между подходами с подписью «1 перерыв 1:00»,
+   как в тренировке. Высота между подходами одна и та же, есть перерыв или нет. Время перерыва правится прямо в подписи;
+   стёр время — перерыва нет. */
+function setPlanDivider(){return '<div class="wf-rest-line wf-rest-plain wf-rest-none" aria-hidden="true"></div>';}
 function setRestRowLine(s,i,metrics,cols,done,check,sets){
- const at=metrics.length-1,locked=s.done&&s.restDone;
- const field=`<label class="plan-set-field set-metric">${sportMetricInput(`type="text" inputmode="text" data-plan-rest="${i}" value="${sportDurationValue(s.restSeconds)}" aria-label="Перерыв после строки ${i+1}" placeholder="0:00" ${locked?'readonly':''}`,'')}</label>`;
- const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true"></span>':'')+(j===at?field:'<span></span>')).join('');
- const line=`<div class="plan-set-row set-line plan-rest-line" style="--set-cols:${cols}"><span class="set-name-wrap" data-num="${sets?setRestNumber(sets,i):''}"><span class="plan-rest-name">Перерыв</span></span>${cells}${check?`<button type="button" class="wf-plan-check${s.restDone?' plan-done is-done':''}" data-action="wf-plan-rest-done" data-plan-index="${i}" aria-pressed="${!!s.restDone}" aria-label="${s.restDone?'Снять отметку':'Отметить'}: перерыв после строки ${i+1}">${setCheckDot(0)}</button>`:done?'<span></span>':''}</div>`;
- return locked?line:templateEditorSwipe('plan-rest',`Перерыв после строки ${i+1}`,`data-action="plan-remove-rest" data-plan-index="${i}"`,line);
+ const locked=s.done&&s.restDone,n=sets?setRestNumber(sets,i)+' ':'';
+ const field=sportMetricInput(`type="text" inputmode="text" data-plan-rest="${i}" value="${sportDurationValue(s.restSeconds)}" aria-label="Перерыв после строки ${i+1}" placeholder="0:00" ${locked?'readonly':''}`,'');
+ return `<div class="wf-rest-row plan-rest-line"><div class="wf-rest-line"><span>${n}перерыв ${field}</span></div></div>`;
 }
 setPlanRows=function(draft){
  const metrics=setLineMetrics(draft.metrics),done=draft.sets.some(s=>s.done),cols=setLineColumns(metrics,draft.sets,done?'34px':'',draft.id);
@@ -8569,7 +8589,7 @@ setPlanRows=function(draft){
   const name=setLabelText(draft.sets,i);
   const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}${done?(s.done?`<span class="plan-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span></span>'):''}</div>`;
   const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
-  return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done,false,draft.sets):'');
+  return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done,false,draft.sets):i<draft.sets.length-1?setPlanDivider():'');
  }).join('');
  const last=draft.sets.at(-1),canRest=!!last&&!last.done&&setRestSeconds(last)==null;
  return `<div class="plan-set-list">${setLineHead(metrics,cols,done,draft.id)}${rows}</div><div class="plan-add-actions plan-add-bar"><button type="button" class="plan-add-btn" data-action="plan-add-rest" ${canRest?'':'disabled'}>+ Перерыв</button><button type="button" class="plan-add-btn" data-action="plan-add-set" ${draft.sets.length>=50?'disabled':''}>+ Подход</button></div><p class="plan-error form-error" role="alert"></p>`;
@@ -9490,7 +9510,7 @@ let workoutFlowEditorInWorkout=false;
    const name=setLabelText(draft.sets,i);
    const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}<button type="button" class="wf-plan-check${s.done?' plan-done is-done':''}" data-action="wf-plan-done" data-plan-index="${i}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}">${setCheckDot(0)}</button></div>`;
    const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
-   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true,draft.sets):'');
+   return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true,draft.sets):i<draft.sets.length-1&&typeof setPlanDivider==='function'?setPlanDivider():'');
   }).join('');
   const html=planRowsBeforeFlow({...draft,inWorkout:false});
   const a=html.indexOf('<div class="plan-add-actions');
@@ -9517,8 +9537,8 @@ function workoutFlowNoteCols(e,metrics){
 }
 // Перерыв в тренировке — линия «перерыв 1:00» и справа кружок, как у подхода: нажал — перерыв отмечен (Астамур 28.11.2026).
 function wfRestRow(e,ei,si,rest){
- const s=e.sets[si],done=!!s?.restDone;
- return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв ${sportDurationValue(rest)}</span></button><button type="button" class="set-check wf-rest-check${done?' complete':''}" data-action="wf-rest-done" data-ei="${ei}" data-si="${si}" aria-pressed="${done}" aria-label="${done?'Снять отметку':'Отметить'}: перерыв после подхода ${si+1}">${setCheckDot(0)}</button></div>`;
+ // Без кружка (Астамур 29.11.2026): перерыв — линия с подписью между подходами, высота как у простой линии.
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-action="wf-rest-open" data-ei="${ei}" data-si="${si}" aria-label="Перерыв после подхода ${si+1}: ${sportDurationValue(rest)}"><span>${typeof setRestNumber==='function'?setRestNumber(e.sets,si)+' ':''}перерыв ${sportDurationValue(rest)}</span></button></div>`;
 }
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
@@ -9561,7 +9581,8 @@ function workoutFlowNoteTitle(text){const line=String(text||'').trim().split('\n
   if(h&&pic)h.insertAdjacentHTML('beforebegin',`<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`);
   // «+ Подход | + Перерыв» под подходами (набросок Астамура 26.11.2026): линия сверху, между ними вертикальная черта.
   const acts=root.querySelector('.set-actions');const last=e.sets?.at(-1);
-  if(acts&&last&&!last.restAfter&&!last.lap)acts.insertAdjacentHTML('afterbegin',`<button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" aria-label="Добавить перерыв после последнего подхода"><span class="set-add-word">+ Перерыв</span></button><span class="wf-add-sep" aria-hidden="true"></span>`);
+  // Всегда обе кнопки (Астамур 29.11.2026); перерыв после последнего уже есть — «+ Перерыв» неактивна.
+  if(acts&&last)acts.insertAdjacentHTML('afterbegin',`<button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" ${last.restAfter||last.lap||setRestSeconds(last)!=null?'disabled':''} aria-label="Добавить перерыв после последнего подхода"><span class="set-add-word">+ Перерыв</span></button><span class="wf-add-sep" aria-hidden="true"></span>`);
   if(acts)acts.classList.add('wf-add-row');
   const row=root.querySelector('.exercise-note-row');
   if(row){const text=String(e.notes||'').trim(),pin=row.querySelector('.note-pin');
@@ -9813,6 +9834,9 @@ const TDIAL_ICON={
 };
 // Крупная кнопка таймера: значок над словом (Астамур 28.11.2026). Места кнопок постоянные — см. .td-controls.
 function tdialWord(word,ic){return `<span class="td-tbtn-ic">${TDIAL_ICON[ic]}</span><span class="td-tbtn-word">${word}</span>`;}
+// «+ Перерыв | + Подход» под подходами таймера — как в тренировке (Астамур 29.11.2026).
+function tdialAddRow(e,ei){const last=e.sets.at(-1),noRest=!last||last.restAfter||last.lap||setRestSeconds(last)!=null;
+  return `<div class="td-add-row"><button type="button" class="set-add wf-add-rest" data-action="wf-add-rest" data-ei="${ei}" ${noRest?'disabled':''}>+ Перерыв</button><span class="wf-add-sep" aria-hidden="true"></span><button type="button" class="set-add" data-action="add-set" data-ei="${ei}" ${e.sets.length>=50?'disabled':''}>+ Подход</button></div>`;}
 function tdialRows(e,ei,p,status){
   const metrics=setLineMetrics(exerciseMetrics(e)),live=tdialLiveSet(e,ei,p,status);
   // Строки как в тренировке (Астамур 28.11.2026): те же колонки и порядок (время последним), «—» в пустом поле,
@@ -9846,11 +9870,11 @@ function tdialBody(ei){
   <div class="td-center"><strong data-player-time role="timer">${playerDisplay(big,down)}</strong>${sub}</div></div>
  <div class="td-controls">${left}${mid}${right}</div>
 </div>
-<div class="td-sets" role="list" aria-label="Подходы: ${esc(e.name)}">${tdialRows(e,ei,p,s)}</div>
+<div class="td-sets" role="list" aria-label="Подходы: ${esc(e.name)}">${tdialRows(e,ei,p,s)}${tdialAddRow(e,ei)}</div>
 </div>`;
 }
 // Подпись состояния: меняется — вид перерисовывается целиком.
-function tdialSign(e,p){return [p.mode,p.running&&!workoutIsPaused(state.active),p.finished,p.laps?.length||0,(e.sets||[]).map(s=>s.done?1:0).join(''),e.sets.length].join('|');}
+function tdialSign(e,p){return [p.mode,p.running&&!workoutIsPaused(state.active),p.finished,p.laps?.length||0,(e.sets||[]).map(s=>(s.done?1:0)+':'+(setRestSeconds(s)??'')+(s.restAfter?'a':'')).join(','),e.sets.length].join('|');}
 
 const exercisePlayerBodyBeforeDial=exercisePlayerBody;
 exercisePlayerBody=function(ei){const e=state.active?.exercises[ei];return tdialOn(e)?tdialBody(ei):exercisePlayerBodyBeforeDial(ei);};
