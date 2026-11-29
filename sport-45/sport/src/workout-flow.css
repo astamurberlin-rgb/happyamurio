@@ -295,3 +295,19 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-plan-list.record-exercises>.record-exercise.card{margin:0;padding:var(--happy-space-10,10px) 18px var(--happy-space-12,12px)}
 .rd-ex-head{justify-content:flex-start!important;gap:var(--happy-space-12,12px);align-items:center}
 .rd-ex-head .exercise-history-name{font-size:16px;font-weight:700;line-height:1.25}
+/* Итог: значок тренировки перед названием; режим правки на том же экране (29.11.2026). */
+.wf-detail-heading{justify-content:flex-start!important;gap:var(--happy-space-12,12px)!important}
+.wf-detail-heading .view-title{flex:1;min-width:0}
+.wf-detail-icon{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit}
+.wf-detail-icon .icon,.wf-detail-icon .sport-icon{width:44px;height:44px}
+.wf-detail-title{font:inherit;font-weight:700;color:var(--happy-ink);background:none;border:0;border-bottom:1px solid var(--happy-row-divider);border-radius:0;padding:2px 0;width:100%}
+.wf-detail-title:focus{outline:none;border-bottom-color:var(--happy-ink)}
+.wf-detail-icons{max-height:none!important;overflow:visible!important;margin:0 0 var(--happy-space-16,16px)}
+.wf-detail-more-fields{width:100%;margin-top:var(--happy-space-14,14px)}
+.wf-detail-cancel{display:block;margin:var(--happy-space-12,12px) auto 0;color:var(--happy-muted)}
+/* Свайп перерыва: линия с плашкой уезжает влево, справа пилюля «Убрать». */
+.wf-rest-row .wf-rest-line[data-rest-drum]{transform:translateX(var(--rest-dx,0));transition:transform .2s ease;touch-action:pan-y}
+.wf-rest-row.rest-dragging .wf-rest-line{transition:none}
+.wf-rest-kill{position:absolute;right:0;top:50%;margin-top:-18px;z-index:2;display:inline-flex;align-items:center;height:36px;padding:0 16px;border:0;border-radius:999px;background:#df547d;color:var(--happy-ink);font-size:14px;font-weight:700;white-space:nowrap}
+.wf-rest-kill .icon{display:none}
+.wf-rest-row.rest-open,.wf-rest-row.rest-dragging{clip-path:inset(-30px 0 -30px 0)}
