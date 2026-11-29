@@ -2389,8 +2389,8 @@ OWN2 = OWN1ST.replace("MealProductEditor.quick({name:'Сырники',per100:v,p
 LASTFOOD = "()=>{const it=day(curDate).items||[];const x=it[it.length-1];return !!x&&!!FOODS[x.fid]&&FOODS[x.fid].n==='%s'&&Math.round(x.g)===%d}"
 CTRLAST = "()=>{const it=day(curDate).items||[];const x=it.filter(y=>!y.nb).pop();return !!x&&(%s)}"
 CTRDUP = "()=>{DB.foods=[];rebuildLib();save();saveNow();MealProductEditor.quick({name:'Кофе с молоком',per100:{kcal:40,prot:2,fat:2,carb:3},por:{'чашка':200}});return true}"
-# ручное добавление в раздел (строка поиска раздела «Ужин»): продукт счётчика — отметка на счётчике
-CTRADD = "()=>{DB.foods=[];rebuildLib();save();SECK='dn';FIND={where:'s',mode:'add',q:''};applyFind('cfm');FIND=null;return true}"
+# ручное добавление в раздел (строка поиска раздела «Ужин»): продукт счётчика — отметка на счётчике; свои меры сброшены: «моя кружка 350 мл» (Нс01) — уже не целая чашка
+CTRADD = "()=>{DB.foods=[];DB.units={};rebuildLib();save();SECK='dn';FIND={where:'s',mode:'add',q:''};applyFind('cfm');FIND=null;return true}"
 ACTS = [
  dict(id="Кк01", msgs=["добавь овсянку в избранное"], reply="Добавил в избранное", ok=FAVN.replace("join('|')", "join('|').includes('Овсян')")),
  dict(id="Кк02", msgs=["добавь овсянку в избранное", {"tap": "Отменить"}], reply="Отменил", ok="()=>!(DB.favs||[]).length"),
