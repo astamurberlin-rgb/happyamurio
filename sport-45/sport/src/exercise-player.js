@@ -251,6 +251,7 @@ function renderExerciseTimerResults(e){
 function openExercisePlayer(ei){
   const p=state.active?.exercisePlayer;if(p?.running&&p.ei!==ei){toast('Сначала поставь текущий плеер на паузу');ei=p.ei;}
   if(!state.active?.exercises[ei])return;
+  if(!exerciseHasMetric(state.active.exercises[ei],'seconds'))return; // старый плеер «Круг 1» убран: только циферблат
   ensurePlayerDraft(ei);if(playerView.ei!==ei)playerView={ei,history:false,editing:false};openSheet('Таймер упражнения',exercisePlayerBody(ei),'exercise-player');
 }
 // The existing footer owns the only central button. Collapsing is a view change.

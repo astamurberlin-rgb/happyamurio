@@ -5690,6 +5690,7 @@ function renderExerciseTimerResults(e){
 function openExercisePlayer(ei){
   const p=state.active?.exercisePlayer;if(p?.running&&p.ei!==ei){toast('Сначала поставь текущий плеер на паузу');ei=p.ei;}
   if(!state.active?.exercises[ei])return;
+  if(!exerciseHasMetric(state.active.exercises[ei],'seconds'))return; // старый плеер «Круг 1» убран: только циферблат
   ensurePlayerDraft(ei);if(playerView.ei!==ei)playerView={ei,history:false,editing:false};openSheet('Таймер упражнения',exercisePlayerBody(ei),'exercise-player');
 }
 // The existing footer owns the only central button. Collapsing is a view change.
@@ -10404,6 +10405,9 @@ function tpillGrow(L,ms=440){
     requestAnimationFrame(()=>{L.el.style.transition='opacity .12s linear';L.el.style.opacity='0';setTimeout(()=>{if(tpillLayerNow===L)tpillLayerDrop();},130);});if(!ok)tpillLayerDrop();});
 }
 function tpillShrink(L,ms=360){tpillLayerRun(L,0,ms,()=>tpillLayerDrop());}
+/* Открывать во весь экран есть что только у упражнения со временем (циферблат). Старый плеер «Круг 1» убран
+ * (Астамур 29.11.2026): у упражнения без времени виджет перерыва не раскрывается, всё нужное — на нём самом. */
+function tpillCanOpen(pill){if(pill.classList.contains('td-free-pill'))return true;const ei=tdialWidgetEi();return Number.isInteger(ei)&&exerciseHasMetric(state.active?.exercises[ei],'seconds');}
 function tpillTapOpen(pill){if(tpillCalm()){tpillOpen(pill);return;}tpillGrow(tpillLayerMake(pill));}
 // Лист таймера: из плашки — без своей анимации; со значка — снизу; возврат из настроек — мягко проявляется.
 {const openSheetBeforePill=openSheet;
@@ -10443,7 +10447,7 @@ window.addEventListener('pointermove',event=>{
   if(g.axis!=='y')return;
   g.prev=g.last;g.last={y:event.clientY,t:performance.now()};
   const pill=tpillLive(g);if(!pill){tpillDrag=null;return;}
-  if(!g.layer&&dy<0&&!pill.classList.contains('is-mini')&&!tpillCalm()){
+  if(!g.layer&&dy<0&&!pill.classList.contains('is-mini')&&!tpillCalm()&&tpillCanOpen(pill)){
     pill.style.transition='none';pill.style.transform='';
     try{document.body.setPointerCapture(g.id);}catch{}
     g.layer=tpillLayerMake(pill);g.layer.el.style.transition='none';
@@ -10475,7 +10479,7 @@ window.addEventListener('click',event=>{
   if(Date.now()-tpillDragAt<400){stop();return;}
   if(pill.classList.contains('is-mini')){stop();tpillSetMini(false);return;}
   if(event.target.closest('button,input'))return;
-  if(!pill.classList.contains('td-free-pill')&&!Number.isInteger(tdialWidgetEi()))return;
+  if(!tpillCanOpen(pill))return;
   stop();tpillTapOpen(pill);
 },true);
 window.addEventListener('keydown',event=>{
