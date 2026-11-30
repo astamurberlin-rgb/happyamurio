@@ -12,7 +12,8 @@ RESET = """()=>{if(!window.__noRemote){window.__noRemote=1;try{MealData.onRemote
 RECS = """()=>{const o=[];Object.keys(DB.days).sort().forEach(d=>(DB.days[d].items||[]).forEach(x=>{const f=FOODS[x.fid];o.push({date:d,n:f?f.n:String(x.fid),q:x.q,u:x.u,g:x.g,t:x.t||null,tm:x.tm||0,sec:x.sec,tap:x.tap||null})}));return o}"""
 SAY = """(arg)=>{const text=Array.isArray(arg)?arg[0]:arg;const m={id:'m'+(++D.seq),who:'me',kind:'text',text};if(Array.isArray(arg)&&arg[1])m.eaten=true;D.msgs.push(m);const h=respond(m);D.msgs.push({who:'bot',kind:'reply',html:h});
  const S=D.bot||{pend:[],ask:null};return {html:h,pend:S.pend.length,ask:S.ask?S.ask.kind:null}}"""
-TAP = """(label)=>{const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.html);const box=document.createElement('div');box.innerHTML=last?last.html:'';
+TAP = """(target)=>{const [label,rendered]=Array.isArray(target)?target:[target,false];
+ const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.html);const box=document.createElement('div');box.innerHTML=last?(rendered?MealBot.renderGroups(D,last.html):last.html):'';
  const b=[...box.querySelectorAll('[data-bot]')].find(x=>x.textContent.trim()===label);if(!b)return {html:'',missing:true};
  const n=D.msgs.length;MealBot.tap(b.dataset.bot,label);return {n}}"""
 LAST = """()=>{const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.kind==='reply');const S=D.bot||{pend:[],ask:null};return {html:last?last.html:'',pend:S.pend.length,ask:S.ask?S.ask.kind:null}}"""
@@ -110,7 +111,7 @@ with sync_playwright() as p:
         html, asked = "", False
         for m in s["msgs"]:
             if isinstance(m, dict):
-                r = page.evaluate(TAP, m["tap"])
+                r = page.evaluate(TAP, [m["tap"], m.get("rendered", False)])
                 if r.get("missing"): continue
                 page.wait_for_timeout(450); r = page.evaluate(LAST)
             else:

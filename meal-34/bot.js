@@ -1211,11 +1211,19 @@ var MealBot=(function(){
       var nt=noteOf(l); if(nt) x.note=nt; if(l.approx) x.approx=1; if(l.said) x.how=1;   // how — способ приготовления (или «сырое») человек назвал сам
       day(en.date).items.push(x); add.push({date:en.date,item:x,line:l,en:en});
     });
+    var c={id:'c'+(++S.seq),add:add,undone:false,at:S.clock||Date.now(),turn:S.turn||0};
+    /* «перепиши» сохраняет замену и прежние строки одним действием. Отмена вернёт строки, которые были на месте до замены. */
+    var old=S.rewrite; S.rewrite=null;
+    if(old&&!old.undone){
+      var replaced=old.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 });
+      if(replaced.length){
+        replaced.forEach(function(a){ var e=day(a.date); e.items=e.items.filter(function(x){ return x!==a.item }) });
+        c.del=replaced; c.replaced=old; c.msg='Отменил замену. Прежнюю запись вернул.'; old.undone=true;
+      }
+    }
     save();
     try{ if(typeof renderAll==='function') renderAll() }catch(e){}
-    var c={id:'c'+(++S.seq),add:add,undone:false,at:S.clock||Date.now(),turn:S.turn||0}; S.commits.push(c);
-    /* «перепиши: …» — прежняя запись убирается только теперь, когда новая уже записана (раньше убиралась заранее и могла пропасть) */
-    if(S.rewrite){ var old=S.rewrite; S.rewrite=null; if(!old.undone&&old!==c){ undo(S,old); c.replaced=true } }
+    S.commits.push(c);
     /* Meal 33.21: запись прервала окно фастинга — «Фастинг прерван» с «Отменить запись» (meal-fast.js). У диктовки шортката —
        после сообщения «Диктовки с шортката» */
     if(typeof MealFast!=='undefined'){ var inbox=entries.some(function(en){ return en.line&&en.line.inbox });
@@ -1228,7 +1236,7 @@ var MealBot=(function(){
     c.add.forEach(function(a){ var id=a.en.phraseId, ph=id&&S.phrases&&S.phrases[id]; if(!ph||ph.cancelled) return;
       var live=S.commits.some(function(x){ return !x.undone&&x.add.some(function(b){ return b.en.phraseId===id&&day(b.date).items.some(function(y){ return y.id===b.item.id }) }) })||S.pend.some(function(q){ return q.phraseId===id });
       if(!live) ph.cancelled=true });
-    var chat=CH.meal; if(chat&&chat.bot===S) chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:p('Отменил. Этих записей в дневнике больше нет.')});
+    var chat=CH.meal; if(chat&&chat.bot===S) chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:p(c.msg||'Отменил. Этих записей в дневнике больше нет.')});
     try{ if(typeof chatOpen==='function'&&chatOpen()&&D===CH.meal) renderChat({keepScroll:true}) }catch(e){}
   }
   function undo(S,c){
@@ -1236,7 +1244,8 @@ var MealBot=(function(){
     if(writeGuard()) return false;
     if(c.revert){ c.revert(); c.undone=true; save(); try{ if(typeof renderAll==='function') renderAll() }catch(e){} return true }   // перенос на другой день
     c.add.forEach(function(a){ var e=day(a.date); e.items=e.items.filter(function(x){ return x.id!==a.item.id }) });
-    (c.del||[]).forEach(function(a){ day(a.date).items.push(a.item) });
+    (c.del||[]).forEach(function(a){ var items=day(a.date).items; if(!items.some(function(x){ return x.id===a.item.id })) items.push(a.item) });
+    if(c.replaced) c.replaced.undone=false;
     c.undone=true; save();
     try{ if(typeof renderAll==='function') renderAll() }catch(e){}
     return true;
@@ -3063,7 +3072,7 @@ var MealBot=(function(){
     }
     if(rw2) rw=[bare,rw2[1]];
     if(rw&&tokensOf(rw[1].replace(FILL,' ')).length){
-      var lc=S.commits.filter(function(c){ return !c.undone&&c.add.length }).pop();
+      var lc=S.commits.filter(function(c){ return !c.undone&&c.add.some(function(a){ return day(a.date).items.indexOf(a.item)>=0 }) }).pop();
       S.rewrite=lc||null;
       var hN, eat0=EATEN, wg0=WEIGHED; NEST++; try{ hN=handle(chat,S,{kind:'text',text:rw[1]}) } finally { NEST-- }
       EATEN=eat0; WEIGHED=wg0;
@@ -3076,7 +3085,7 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&MV.test(' '+bare+' ')){ var mvh=moveCmd(chat,S,raw); if(mvh!=null) return mvh }
     /* Meal 34.40 · «стоп, нет, груша 145 г» — поправка, а не отмена: после «стоп» названа еда или вес (аудит Codex A1, 29.11.2026) */
     var stp=/^стоп[\s,!]+(?:нет[\s,!]+)?(.+)$/.exec(bare), stopFix=!!(stp&&(/\d/.test(stp[1])||tokensOf(stp[1].replace(FILL,' ')).length)&&lastAdd(S)&&!S.pend.length);
-    if(!stopFix&&/^(отмена|отмени|отменить|верни|не записывай|не надо|стоп)(\s|$)/.test(bare)){
+    if(!stopFix&&(/^(отмена|отмени|отменить|верни|не записывай|не надо|стоп)(\s|$)/.test(bare)||/^нет[\s,]+не надо$/.test(bare))){
       if(S.pend.length){ S.pend=[]; S.ask=null; S.rewrite=null; return p('Хорошо, не записываю.') }
       var lastC=S.commits.filter(function(c){ return !c.undone }).pop();
       if(!lastC) return p('Отменять нечего: в этом диалоге я ещё ничего не записал.');
@@ -4422,11 +4431,24 @@ var MealBot=(function(){
       if(tot>gave&&food9){ S.given=null; var h9; NEST++; try{ h9=handle0(chat,S,Object.assign({},m,{text:food9+' '+fmt(tot-gave)+' г',eaten:true})) } finally { NEST-- } return p('Записал твою долю: '+fmt(tot)+' − '+fmt(gave)+' = '+fmt(tot-gave)+' г.')+h9 } }
     if(ad&&/^\s*(?:второе|второй|вторую|остальное)\s+целиком\s*$/.test(t)) return p('Понял, так и записано.');
     if(!ad||S.ask) return null;
+    /* «не 140, а 210 г» — прежний вес выбирает порцию в последней диктовке. */
+    var said=nrm(String(m.text||'')).trim(), newWeight;
+    var weights=/^не\s/.test(said)&&/^не\s+(\d+(?:[,.]\d+)?)\s*(?:г|гр|грамм(?:а|ов)?)?[\s,]+а\s+(\d+(?:[,.]\d+)?)\s*(?:г|гр|грамм(?:а|ов)?)?[.!?]*$/.exec(SP?SP.numbers(said):said);
+    if(weights){
+      var earlier=S.commits.find(function(c){ return !c.undone&&c.add.indexOf(ad)>=0 });
+      var matches=earlier.add.filter(function(a){
+        return a.item.u==='г'&&!a.item.tap&&a.item.g===num9(weights[1])&&day(a.date).items.indexOf(a.item)>=0;
+      });
+      newWeight=num9(weights[2]);
+      if(matches.length!==1||!Number.isFinite(newWeight)||newWeight<=0) return p('По прежнему весу не удалось выбрать запись. Назови продукт и новый вес.');
+      ad=matches[0];
+    }
     var x=ad.item, l=ad.line, fx=FOODS[x.fid], nm=fx?norm(fx.n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
     function isLast(w){ return nm.some(function(n){ return sim(norm(w),n)>=1.8 })||String(l.spoken||l.name||'').split(' ').some(function(n){ return n&&sim(norm(w),norm(n))>=1.8 }) }
     function setG(g,q,u){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
       x.q=q!=null?q:g; x.u=u||'г'; x.g=u?gramsFor(x.fid,x.q,x.u):g; l.q=x.q; l.u=x.u; l.g=x.g; l.explicit=true; touch();
       return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>' }
+    if(weights) return setG(newWeight);
     /* Meal 34.40 · поправки прошлой записи (аудит Codex A1, 29.11.2026):
        «оставь грушу, я ещё проверю вес», «пока не удаляй, уточню вес» — ничего не менять и ждать вес;
        «рису было 170 г всего», «всего съел 170 г, не добавка» — вес прошлой записи, а не вторая порция */
