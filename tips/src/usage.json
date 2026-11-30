@@ -57,7 +57,7 @@
      "model": "opus",
      "name": "Opus",
      "effort": "high",
-     "usd": 3.47,
+     "usd": 3.46,
      "score": 52
     },
     {
@@ -65,7 +65,7 @@
      "name": "Opus",
      "effort": "xhigh",
      "usd": 6.05,
-     "score": 57
+     "score": 58
     },
     {
      "model": "opus",
@@ -93,7 +93,7 @@
      "name": "Sonnet",
      "effort": "high",
      "usd": 1.64,
-     "score": 42
+     "score": 41
     },
     {
      "model": "sonnet",
@@ -119,21 +119,21 @@
      "model": "astra",
      "name": "Astra",
      "effort": "low",
-     "usd": null,
+     "usd": 0.66,
      "score": 46
     },
     {
      "model": "astra",
      "name": "Astra",
      "effort": "medium",
-     "usd": null,
+     "usd": 1.62,
      "score": 57
     },
     {
      "model": "astra",
      "name": "Astra",
      "effort": "high",
-     "usd": null,
+     "usd": 2.07,
      "score": 60
     },
     {
@@ -162,7 +162,7 @@
      "name": "Sol",
      "effort": "medium",
      "usd": 0.41,
-     "score": 53
+     "score": 52
     },
     {
      "model": "sol",
@@ -195,7 +195,7 @@
      "model": "gemini",
      "name": "Neon",
      "effort": "low",
-     "usd": 0.75,
+     "usd": 0.88,
      "score": 44
     },
     {
@@ -217,7 +217,7 @@
      "name": "Neon",
      "effort": "xhigh",
      "usd": 6.44,
-     "score": 61
+     "score": 62
     }
    ]
   }
