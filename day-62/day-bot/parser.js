@@ -1,0 +1,267 @@
+/* Разбор не создаёт записей. Все варианты сохраняют привязку к живым шкалам. */
+const DaySpeech=(()=>{
+  const clean=text=>String(text).toLowerCase().replaceAll('ё','е').replace(/[^\p{L}\p{N}+−-]+/gu,' ').trim().replace(/\s+/g,' ');
+  function repairDictation(raw, words) {
+    return raw.replace(/[\p{L}]+/gu, token => {
+      const key = clean(token);
+      return Object.hasOwn(words.speechErrors,key) ? words.speechErrors[key] : token;
+    });
+  }
+  const has=(text,phrase)=>phrase&&(' '+text+' ').includes(' '+clean(phrase)+' ');
+  function without(text,phrases){
+    for(const phrase of phrases.filter(Boolean).sort((a,b)=>b.length-a.length)){
+      text=(' '+text+' ').replaceAll(' '+clean(phrase)+' ',' ').trim();
+    }
+    return text;
+  }
+  function dateHints(text,w){
+    return Object.keys(w.dates).filter(key=>w.dates[key].some(p=>has(clean(text),p)));
+  }
+  function target(text,sections,words){
+    const phrases=new Map();
+    function add(phrase, section){
+      const key=clean(phrase);
+      if(!phrases.has(key))phrases.set(key,new Set());
+      phrases.get(key).add(section);
+    }
+    for(const [index,s] of sections.entries()){
+      for(const p of [s.t,s.w,...(words.sections[s.k]||[])].filter(Boolean))add(p,s);
+      for(const p of words.before[s.k]||[])add(p,sections[index-1]||null);
+    }
+    const targets=new Set();
+    for(const [phrase,matches] of [...phrases].sort(([a],[b])=>b.length-a.length)){
+      if(!has(text,phrase))continue;
+      for(const match of matches)targets.add(match);
+      text=without(text,[phrase]);
+    }
+    return {text:without(text,words.now),targets:[...targets]};
+  }
+  function choices(metric){
+    const step=Number.isInteger(metric.lo)&&Number.isInteger(metric.hi);
+    const labels=step?Array.from({length:metric.hi-metric.lo+1},(_,i)=>metric.w?.[i]||String(metric.lo+i)):metric.w||[];
+    return labels.map((label,i)=>({metric,label,value:step?metric.lo+i:1+6*i/Math.max(labels.length-1,1)}));
+  }
+  // Каждый блок используется один раз, а неузнанный остаток отклоняет фразу.
+  function matchesParts(text,parts){
+    function match(rest,remaining){
+      if(!remaining.length)return !rest;
+      return remaining.some((alternatives,i)=>{
+        const others=remaining.filter((_,j)=>i!==j);
+        return alternatives.some(phrase=>!phrase
+          ? match(rest,others)
+          : (rest===phrase||rest.startsWith(phrase+' '))&&match(rest.slice(phrase.length).trimStart(),others));
+      });
+    }
+    return match(text,parts);
+  }
+  function ordinal(text, w) {
+    const value = without(text,['на']);
+    const index = w.ordinals.findIndex(forms=>forms.includes(value));
+    if (index >= 0) return index + 1;
+    return /^\d+$/u.test(value) ? Number(value) : null;
+  }
+  function interpret(text,section,metrics,w){
+    const active=metrics.filter(m=>section.scales?.includes(m.k));
+    text=text.replace(w.conversational,'');
+    const matches=[];
+    const namesOf=metric=>[metric.t,...(w.metrics[metric.k]||[])];
+    const namedMetrics=metrics.filter(m=>namesOf(m).some(n=>has(text,n)));
+    const known=w.knownScales.find(item=>[item.name,...item.aliases].some(n=>has(text,n)));
+    if(known&&!namedMetrics.length)return {unconfigured:known.name};
+    if(namedMetrics.length===1){
+      const metric=namedMetrics[0], rest=without(without(text,namesOf(metric)),w.fillers);
+      const options=choices(metric);
+      const position = ordinal(rest,w);
+      if (position !== null && (!Number.isInteger(metric.lo) || has(text,'на'))) {
+        if (!active.includes(metric)) return {missing:metric.t,missingKey:metric.k};
+        return {options,candidate:options[position-1],position,needsValue:true};
+      }
+      const literal=options.filter(o=>[o.label,...(w.labels[o.label]||[])].some(label=>clean(label)===rest));
+      const degree=w.degreeForms.find(forms=>forms.includes(rest));
+      const duration=w.shortDuration;
+      if(matchesParts(rest,duration.parts)){
+        if(!active.includes(metric))return {missing:metric.t, missingKey:metric.k};
+        const short=options.filter(o=>duration.labels.includes(clean(o.label)));
+        return {options:short.length===1?short:options,needsValue:short.length!==1,pastDuration:true};
+      }
+      if(literal.length||!rest||degree||matchesParts(rest,w.appeared)){
+        if(!active.includes(metric))return {missing:metric.t, missingKey:metric.k};
+        if(literal.length)return {
+          options:literal,
+          needsValue:literal.length>1,
+          pastDuration:w.durationScales[metric.k]?.includes(rest)
+        };
+        const equivalent=degree?options.filter(o=>degree.includes(clean(o.label))):[];
+        if(equivalent.length===1)return {options:equivalent};
+        if(options.length)return {options,needsValue:true};
+      }
+    }
+    for(const metric of namedMetrics.length?namedMetrics.filter(m=>active.includes(m)):active){
+      const rest=without(text,namesOf(metric)), options=choices(metric);
+      for(const option of options){
+        const aliases=[option.label,...(w.labels[option.label]||[])];
+        if(aliases.some(a=>has(rest,a))&&!without(without(rest,aliases),w.fillers)){
+          matches.push(option);
+        }
+      }
+    }
+    if(matches.length)return {options:matches};
+    if(!namedMetrics.length){
+      const available=metrics.filter(m=>!active.includes(m)).flatMap(m=>choices(m))
+        .filter(o=>clean(o.label)===without(text,w.fillers));
+      if(new Set(available.map(o=>o.metric.k)).size===1){
+        const metric=available[0].metric;
+        return {missing:metric.t,missingKey:metric.k};
+      }
+    }
+    for(const rule of w.readings){
+      if((rule.namedOnly||namedMetrics.length)&&!namedMetrics.some(m=>m.k===rule.metric))continue;
+      const definition=metrics.find(m=>m.k===rule.metric);
+      const named=without(text,[definition?.t,...(w.metrics[rule.metric]||[])]);
+      if (rule.parts ? !matchesParts(text,rule.parts) : !rule.pattern.test(definition && namedMetrics.includes(definition) ? named : text)) continue;
+      const metric=active.find(m=>m.k===rule.metric);
+      if(!metric)return {missing:metrics.find(m=>m.k===rule.metric)?.t||({energy:'Энергия',anx:'Тревожность'})[rule.metric],missingKey:rule.metric};
+      const all=choices(metric);
+      const exact=all.filter(o=>o.label===rule.label);
+      return {options:exact.length?exact:all,confirm:rule.confirm,needsValue:exact.length!==1,suggested:rule.suggested};
+    }
+    if(namedMetrics.length===1){
+      const metric=namedMetrics[0];
+      return active.includes(metric)?{options:choices(metric),needsValue:true}:{missing:metric.t,missingKey:metric.k};
+    }
+    return null;
+  }
+  function parse(raw,sections,current,metrics,w,{yesterday=false,selected=null}={}){
+    if(/[?«»"]/u.test(raw)||w.blocked.test(clean(raw))||w.replies.includes(clean(raw)))return {};
+    const correction=raw.toLowerCase().split(w.correction);
+    if(correction.length>2)return {};
+    // Сначала пробуем высказывание целиком: запятая после «запиши» или «вчера»
+    // не отделяет второе ощущение. Для сложной фразы сохраняем границы её частей.
+    const pieces=correction[0].split(w.join);
+    let targets=[], parts=[];
+    for(const piece of pieces){
+      let text=without(clean(piece),[...w.introductions,...Object.values(w.dates).flat()]);
+      const route=target(text,sections,w);
+      targets.push(...route.targets);
+      if(route.text)parts.push(route.text);
+    }
+    targets=[...new Set(targets)];
+    if(targets.length>1)return {conflict:true};
+    if(!parts.length)return {};
+    const explicitNow = w.now.some(hint=>has(clean(raw),hint));
+    const unqualified = !selected && !targets.length && !explicitNow;
+    let section = selected || targets[0] || (yesterday ? null : current);
+    if (unqualified && parts.length === 1 && correction.length === 1) {
+      const phrase = parts[0];
+      const global = interpret(phrase,{scales:metrics.map(m=>m.k)},metrics,w);
+      const keys = new Set(global?.options?.map(o=>o.metric.k));
+      const [key] = keys;
+      if (keys.size === 1 && (global.pastDuration || !section?.scales?.includes(key))) {
+        const eligible = [...sections,...(yesterday ? [] : [current])]
+          .filter(s=>s.scales?.includes(key));
+        if (eligible.length === 1) section = eligible[0];
+        if (eligible.length > 1) {
+          return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,shortSectionQuestion:true};
+        }
+      }
+    }
+    if(!section){
+      const intent=parts.length===1&&interpret(parts[0],{scales:metrics.map(m=>m.k)},metrics,w);
+      if(intent?.unconfigured)return {unconfigured:intent.unconfigured};
+      const possible=sections.some(s=>parts.every(p=>interpret(p,s,metrics,w))||interpret(parts.join(' '),s,metrics,w));
+      return possible?{needsSection:true}:{};
+    }
+    const read=text=>interpret(text,section,metrics,w);
+    const joined=read(parts.join(' '));
+    let intents=joined?[joined]:parts.map(read);
+    if(intents.some(i=>!i))return {};
+    if(correction.length===2){
+      const rest = without(clean(correction[1]),w.introductions);
+      const original = intents.length === 1 ? intents[0] : null;
+      const inherited = original?.position != null && ordinal(rest,w) !== null ?
+        original.options[0]?.metric : null;
+      const fix = read(inherited ? clean(inherited.t) + ' ' + rest : rest);
+      if (!fix?.options || !original?.options) return {};
+      const keys=new Set(original.options.map(o=>o.metric.k));
+      const options=fix.options.filter(o=>keys.has(o.metric.k));
+      if(!options.length)return {};
+      intents=[{...fix,options}];
+    }
+    return {section,intents};
+  }
+  // Каждая явно названная часть дня получает свои раздел, шкалу и подписи.
+  function periods(raw, sections, metrics, w) {
+    if (/[?«»"]/u.test(raw) || w.blocked.test(clean(raw)) || w.correction.test(raw)) return null;
+    const pieces = raw.split(w.join).map(p=>p.trim()).filter(Boolean);
+    const plans = [];
+    for (const piece of pieces) {
+      const text = without(clean(piece),[...w.introductions,...Object.values(w.dates).flat()]);
+      const daytime = w.daytime.some(p => has(text,p));
+      const routed = target(daytime ? without(text,w.daytime) : text,sections,w);
+      if (daytime && routed.targets.length || routed.targets.length > 1) return null;
+      if (!daytime && !routed.targets[0]) return null;
+      const named = daytime ? sections.filter(s => clean(s.t)==='день' || w.daytime.includes(clean(s.w))) : routed.targets;
+      if (named.length===1 && named[0]) {
+        const intent=interpret(routed.text,named[0],metrics,w);
+        if (intent?.missing || intent?.unconfigured) {
+          plans.push({choices:[{section:named[0],intent}],direct:true,daytime,phrase:piece});
+          continue;
+        }
+      }
+      const choices = sections.map(section => ({section,intent:interpret(routed.text,section,metrics,w)}))
+        .filter(row => row.intent?.options?.length);
+      const preferred = choices.filter(row => named.includes(row.section));
+      if (!choices.length && !interpret(routed.text,{scales:metrics.map(m=>m.k)},metrics,w)) return null;
+      plans.push({choices:preferred.length?preferred:choices, direct:preferred.length===1, daytime, phrase:piece});
+    }
+    if (plans.length > 1 && plans.every(p => p.direct && !p.daytime && p.choices[0].section === plans[0].choices[0].section)) return null;
+    if (!plans.length || plans.length===1 && plans[0].direct && !plans[0].daytime) return null;
+    return plans;
+  }
+  return {periods,parse,clean,dateHints,target,without,has,choices,repairDictation};
+})();
+if(typeof module!=='undefined')module.exports=DaySpeech;
+
+/* Вопросы о журнале используют названия выбранного аккаунта. Нераспознанный
+   остаток нельзя отбросить: иначе вопрос о своей шкале даст чужую сводку. */
+function dayMarksQuestion(raw, metrics, sections) {
+  const text = DaySpeech.clean(raw);
+  const words = text.split(' ');
+  const read = words.some(w => /^(покажи|показать|напомни|посмотреть|посмотри|что|какое|какие|какая|какой|есть)$/.test(w));
+  const question = raw.trim().endsWith('?');
+  const week = / на этой неделе$/u.test(text);
+  if (!read && !question && !week) return null;
+  if (!week && words.some(w => /^(вчера|позавчера|завтра|недел.*|месяц.*)$/.test(w))) {
+    return {message:'Могу показать сохранённые отметки за сегодня.'};
+  }
+  if (words.includes('означает')) return null;
+  let rest = ' ' + (week ? text.replace(/ на этой неделе$/u,'') : text) + ' ';
+  function match(items, aliases) {
+    const matches = [];
+    const forms = items.flatMap(item => aliases(item).filter(Boolean).map(form => ({item, form:DaySpeech.clean(form)})));
+    forms.sort((a,b) => b.form.length-a.form.length);
+    for (const {form} of forms) {
+      if (!rest.includes(' '+form+' ')) continue;
+      const peers = forms.filter(x => x.form === form);
+      for (const peer of peers) if (!matches.includes(peer.item)) matches.push(peer.item);
+      rest = rest.replaceAll(' '+form+' ',' ');
+    }
+    return matches;
+  }
+  const ms = match(metrics,m => [m.t, ...(DayScaleWords.metrics[m.k] || []),
+    ...(m.t.endsWith('ость') ? [m.t.slice(0,-1)+'и'] : [])]);
+  const ss = match(sections,s => [s.t,s.w,...(DayScaleWords.sections[s.k] || [])]);
+  const metric = ms[0], section = ss[0];
+  const journal = words.some(w => /^(отмет.*|отмеч.*|журнал.*|записано|записи)$/.test(w));
+  if (!journal && !metric && !section && !words.includes('сегодня') && !words.some(w => /^шкал|^раздел/.test(w))) return null;
+  if (ms.length>1 || ss.length>1) return {message:'Уточни одну шкалу или один раздел.'};
+  const scope = {metric,section,week};
+  if (!read && question && metric && section && metric.w?.some(w => w && DaySpeech.clean(w) === rest.trim())) {
+    return {...scope,choice:true};
+  }
+  const filler = /^(а|и|за|в|у|я|мои|мой|моем|моём|меня|с|мне|уже|там|стояло|было|была|были|ли|есть|пожалуйста|какие-нибудь|что|как|какое|какие|какая|какой|по|про|разделе|раздел|шкале|шкалу|шкала|сегодня|сегодняшние|день|покажи|показать|напомни|посмотри|посмотреть|отметил|отметила|отмечено|отметки|отметка|отметку|журнале|журнал|записано|записи)$/;
+  if (rest.trim().split(/\s+/).some(w => w && !filler.test(w))) {
+    return {message:'Уточни название шкалы или раздела, по которому показать отметки.'};
+  }
+  return read || metric || section || week ? scope : null;
+}

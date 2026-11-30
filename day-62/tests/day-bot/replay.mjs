@@ -1,0 +1,194 @@
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import { webcrypto } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+
+const here=path.dirname(fileURLToPath(import.meta.url));
+const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
+const read=name=>fs.readFileSync(path.join(root,name),'utf8');
+const sequential=process.argv.includes('--user50');
+const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
+const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
+const html=read('index.html');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'happy-day-bot-'));
+process.env.TZ='Etc/GMT-3';
+let offset=0;
+const DateBase=Date;
+class DemoDate extends DateBase {
+  constructor(...args){super(...(args.length?args:[DateBase.parse('2026-11-30T14:00:00+03:00')+offset]));}
+  static now(){return +new DemoDate();}
+}
+function fromHtml(name){
+  const at=html.indexOf('function '+name+'(');assert(at>=0,name);
+  const line=html.slice(at,html.indexOf('\n',at)).trim();
+  if(line.includes('}')&&line.split('/*')[0].split('//')[0].trim().endsWith('}'))return line;
+  return html.slice(at,html.indexOf('\n}',at)+2);
+}
+
+function newRecords(current, previous){
+  const remaining=previous.map(row=>JSON.stringify(row));
+  return current.filter(row=>{
+    const index=remaining.indexOf(JSON.stringify(row));
+    if(index<0)return true;
+    remaining.splice(index,1);
+    return false;
+  });
+}
+
+function changes(before, after){
+  return {
+    reply:after.reply,
+    added:newRecords(after.saved,before),
+    removed:newRecords(before,after.saved)
+  };
+}
+
+class Element {
+  constructor(tag='div',className=''){this.tag=tag;this.className=className;this.nodes=[];this.own='';this.dataset={};this.value='';this.disabled=false;}
+  set textContent(v){this.own=v;this.nodes=[];}
+  get textContent(){return this.own+this.nodes.map(n=>n.textContent).join('');}
+  get children(){return this.nodes}
+  get childElementCount(){return this.nodes.length}
+  append(...nodes){this.nodes.push(...nodes)}
+  replaceChildren(...nodes){this.nodes=nodes;this.own=''}
+  descendants(){return this.nodes.flatMap(n=>[n,...n.descendants()]);}
+  querySelectorAll(s){
+    return this.descendants().filter(n=>s==='[data-choice]' ? 'choice' in n.dataset
+      : s==='[type=submit]' ? n.type==='submit' : s.startsWith('.') ? n.className.split(' ').includes(s.slice(1)) : n.tag===s);
+  }
+  querySelector(s){return this.querySelectorAll(s)[0]??null;}
+}
+async function trial([id,phrase,profile='base',choice], sequence=null){
+  const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('input'),send=new Element('button');
+  send.type='submit';form.append(field,send);
+  dom.append(thread,form,new Element('button','dc-clear'),new Element('button','dc-rules'));
+  const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,createElement:t=>new Element(t),addEventListener(){}};
+  const statePath=path.join(dir,id+'.records.json');
+  const docs={};
+  fs.writeFileSync(statePath,'{}');
+  const disk={doc(name){return {all:()=>Object.entries(docs[name]||{}).map(([id,value])=>({id,value:structuredClone(value)})),
+    async putMany(rows){const table=docs[name]||={};for(const r of rows){if(r.deleted)delete table[r.id];else table[r.id]=structuredClone(r.value);}fs.writeFileSync(statePath,JSON.stringify(docs));}
+  };},status(){return {newer:[]};}};
+  const c=vm.createContext({console,Date:DemoDate,crypto:webcrypto,document:fakeDocument,TextEncoder,TextDecoder,structuredClone,setTimeout,clearTimeout,
+    DayBoot:{store:disk,account:{current:()=>({uid:'fiction-only'})}},RO:false,renderDay(){},renderAll(){},toast(){},toastLong(e){throw Error(e);}});
+  c.window=c;c.globalThis=c;
+  const js=s=>vm.runInContext(s,c);
+  for(const script of ['shared/happy-store.js','selfcare-core.js','day-docs.js'])js(read(script));
+  const data=read('day-data.js');js(data.slice(data.indexOf('var DayData=(()=>{')));
+  js(html.slice(html.indexOf('var MIN_OBS='),html.indexOf('var DB_DEFAULTS=')));
+  for(const name of ['isoOf','todayISO','sec','scalesOf','day','nowHM','ruDate','jCap','jWord','tapTotal','pctOf','cntVal','screenTotal','durRu','cntSet','cntLogOf','cntPut'])js(fromHtml(name));
+  js("var CFG={weight:null,kcal:null,prot:null},curDate=todayISO(),MEAL_SECS=['am','pm','dn']; const defaults=JSON.parse(JSON.stringify(DB)); DayData.load(defaults); HappyCare.init(DB,todayISO()); function saveNow(){return DayData.save(DB,CFG)};");
+  const wake=c.DB.sections.find(s=>s.k==='wake'),now=c.DB.selfCare.checkinSection;
+  // Copy the public beta's mood scale into the synthetic profile only.
+  const mood={k:'mood',t:'Настроение',c:'#FF9ECB',w:['плохо','скорее плохо','нейтрально','хорошо','отлично']};
+  if(!c.DB.metrics.some(metric=>metric.k===mood.k))c.DB.metrics.push(mood);
+  if(!wake.scales.includes(mood.k))wake.scales.push(mood.k);
+  if(['amEnergy','amEnergyLabel','disabledMood','seed'].includes(profile))wake.scales.push('energy');
+  if(['amEnergyLabel','disabledMood','seed'].includes(profile))c.DB.metrics.find(m=>m.k==='energy').w[3]='на волне';
+  if(['disabledMood','absentMood','seed'].includes(profile)){for(const sect of [now,...c.DB.sections])sect.scales=sect.scales.filter(k=>k!=='mood');}
+  if(profile==='absentMood')c.DB.metrics=c.DB.metrics.filter(m=>m.k!=='mood');
+  if(profile==='nowMood')now.scales.push('mood');
+  if(profile==='sleepyTwo')c.DB.sections.push({k:'daytime',t:'День',w:'днём',scales:['sleepy'],tags:[]});
+  if(profile==='custom'){
+    c.DB.metrics.push({k:'user_clarity_01',t:'Ясность',lo:-2,hi:2,w:['густой туман','дымка','ровно','просвет','кристально'],c:'#B2A9EF'});
+    wake.scales.push('user_clarity_01');
+  }
+  js('saveNow()');
+  for(const script of ['words','parser','tags','quantity','marks','text','chat'])js(read('day-bot/'+script+'.js'));
+  const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));};
+  const grab=()=>thread.children.filter(n=>!n.className.includes('dc-mine')).map(n=>({
+    text:[n.own,...n.nodes.filter(x=>x.tag==='strong').map(x=>x.textContent)].join(' / '),
+    buttons:n.querySelectorAll('button').filter(b=>!b.disabled).map(b=>b.textContent)}));
+  const press=async(label)=>{let b=thread.querySelectorAll('button').filter(b=>b.textContent===label&&!b.disabled).at(-1);assert(b,label+' '+id);await b.onclick();await new Promise(r=>setImmediate(r));};
+  function persisted(){
+    const deep=JSON.parse(fs.readFileSync(statePath,'utf8'));
+    const rows=Object.fromEntries(Object.entries(deep).map(([name,box])=>[name,Object.entries(box).map(([id,value])=>({id,value}))]));
+    const result=c.DayDocs.build(rows,{}).db,events=[];
+    for(const [date,day] of Object.entries(result.days||{})){
+      for(const [key,entry] of Object.entries(day.cp||{})){
+        const name=result.sections.find(s=>s.k===key)?.t||key;
+        for(const metric of result.metrics)if(Number.isFinite(entry[metric.k]))events.push([date,name,metric.t,js('jWord')(metric,entry[metric.k]),entry[metric.k]]);
+        for(const item of (entry.log||[])){const m=result.metrics.find(m=>m.k===item.k);if(m)events.push([date,name,m.t,js('jWord')(m,item.v),item.v]);}
+        for(const [tag,on] of Object.entries(entry.tags||{}))if(on)events.push([date,name,'Тег',tag]);
+        if(entry.note)events.push([date,name,'Заметка',entry.note]);
+      }
+      for(const mark of day.care?.checkins||[]){
+        for(const [k,v] of Object.entries(mark.metricValues||{})){const met=mark.metricDefs[k];events.push([date,'Сейчас',met.t,js('jWord')(met,v),v]);}
+        for(const [tag,on] of Object.entries(mark.tags||{}))if(on)events.push([date,'Сейчас','Тег',tag]);
+      }
+      for(const [counter,items] of Object.entries(day.taps||{})){if(items.length)events.push([date,'Счётчики',result.taps.find(t=>t.k===counter).t,items.reduce((s,t)=>s+t.n,0)]);}
+      for(const [key,minutes] of Object.entries(day.cnt||{})){if(minutes>0)events.push([date,'Счётчики',result.counters.find(t=>t.k===key).t,minutes]);}
+      if(day.note)events.push([date,'День','Заметка',day.note]);
+    }
+    for(const e of result.selfCare?.entries||[])events.push([e.date||e.d,'Дневник',e.text]);
+    return events;
+  }
+  if(sequence){
+    const results=[];
+    for(const [index,input] of sequence.entries()){
+      offset=index*60000;
+      dom.querySelector('.dc-clear').onclick();
+      const before=persisted(), snapshot=JSON.stringify(docs);
+      await respond(input);
+      const first={reply:grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
+      const id=index+1;
+      const result={...changes(before,first),wrote:first.wrote};
+      const options={5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const choice=options[id];
+      if(choice){
+        await press(choice);
+        result.then=changes(first.saved,{reply:grab().at(-1),saved:persisted()});
+      }
+      if(id===50){
+        await press('Отменить');
+        assert.deepEqual(persisted(),before,'отмена отметки времени');
+        result.undoRestored=true;
+      }
+      assert.deepEqual(result,expected.user50[id],id+' · '+input);
+      results.push(id);
+    }
+    return results;
+  }
+  if(profile==='seed'){
+    await respond('После завтрака энергия нет сил');
+    assert.equal(persisted()[0]?.[3],'нет сил');
+    thread.replaceChildren();
+  }
+  const before=persisted();
+  assert.equal(before.length,profile==='seed'?1:0);
+  await respond(phrase);
+  const first={reply:grab(),saved:persisted()};
+  const result={id,phrase,profile,before,first};
+  if(choice){for(const label of [].concat(choice))await press(label);result.choice=choice;result.then={reply:grab().at(-1),saved:persisted()};}
+  if(thread.querySelectorAll('button').some(b=>b.textContent==='Отменить'&&!b.disabled)){
+    while(thread.querySelectorAll('button').some(b=>b.textContent==='Отменить'&&!b.disabled))await press('Отменить');result.undo={reply:grab().at(-1),saved:persisted()};
+    assert.deepEqual(result.undo.saved,before);
+  }
+  return result;
+}
+try{
+  if(sequential){
+    const phrases=fs.readFileSync(path.join(here,'user50.txt'),'utf8').trimEnd().split('\n');
+    const ids=await trial(['user50'],phrases);
+    assert.deepEqual(ids.map(String),Object.keys(expected.user50));
+    console.log(`Фразы Астамура: ${ids.length} из ${phrases.length}`);
+  }else{
+    assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
+    let original=0,dictation=0;
+    for(const scenario of cases){
+      const {id,phrase,first,then,undo}=await trial(scenario);
+      const actual={first};
+      if(then)actual.then=then;
+      if(undo)actual.undo=undo;
+      assert.deepEqual(actual,expected.isolated[id],id+' · '+phrase);
+      if(id.startsWith('D'))dictation++;
+      else original++;
+    }
+    console.log(`Основной набор: ${original} из 58\nДиктовка и разделы: ${dictation} из 5`);
+  }
+}finally{
+  fs.rmSync(dir,{recursive:true,force:true});
+}

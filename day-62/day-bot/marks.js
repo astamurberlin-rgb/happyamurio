@@ -1,0 +1,268 @@
+/* Запись через те же функции Day, что использует колесо самочувствия. */
+const DayChatMarks = (() => {
+  const copy = HappyCare.copy;
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  function available(date) {
+    if (!DayData.signedIn() || RO || DayData.outdated()) return 'Для записи нужен доступ к аккаунту в текущей версии Day.';
+    if (DB.days[date]?.locked) return 'Этот день закрыт. Открой замок, чтобы изменить отметку.';
+    if (date > todayISO()) return 'Будущий день пока нельзя отметить.';
+    return '';
+  }
+
+  function check(date) {
+    const message = available(date);
+    if (message) throw Error(message);
+  }
+
+  function changeDay(date, change) {
+    check(date);
+    const original = DB.days[date];
+    if (original) DB.days[date] = copy(original);
+    try {
+      change();
+      if (!saveNow()) throw Error('Не удалось сохранить отметку.');
+    } catch (e) {
+      if (original) DB.days[date] = original;
+      else delete DB.days[date];
+      throw e;
+    }
+    renderDay();
+  }
+
+  function sections(date) {
+    const weekday = new Date(date + 'T12:00:00').getDay();
+    return DB.sections.filter(s => !s.days?.length || s.days.includes(weekday));
+  }
+
+  function current() {
+    return {...DB.selfCare.checkinSection, t:'Сейчас'};
+  }
+
+  function saveSection(date, key, rows) {
+    const before = copy(DB.days[date]?.cp?.[key] || {});
+    const changed = rows.filter(r => before[r.metric.k] !== r.value);
+    if (!changed.length) return {};
+    const visit = {id:HappyCare.uid()}, now = {t:nowHM(), ms:Date.now()};
+    const edited = {...before};
+    for (const row of changed) edited[row.metric.k] = row.value;
+    changeDay(date, () => {
+      day(date).cp[key] = HappyCare.editSection(before, before, edited, visit, now);
+    });
+    return {undo() {
+      changeDay(date, () => {
+        const cp = day(date).cp, live = cp[key];
+        if (changed.some(r => live?.[r.metric.k] !== r.value || live.at?.[r.metric.k]?.ms !== now.ms)) {
+          throw Error('Эта отметка уже изменилась.');
+        }
+        const remaining = copy(live);
+        for (const {metric} of changed) {
+          if (Object.hasOwn(before, metric.k)) continue;
+          delete remaining[metric.k];
+          if (remaining.at) delete remaining.at[metric.k];
+        }
+        const restored = HappyCare.editSection(remaining, before, before, copy(visit), now);
+        if (restored) cp[key] = restored;
+        else delete cp[key];
+      });
+    }};
+  }
+
+  let lastMoment = null;
+
+  function saveMoment(date, section, rows, receipt) {
+    const list = HappyCare.readDay(DB, date).checkins;
+    const latest = list.at(-1);
+    if (!receipt && latest && latest.time === nowHM() && lastMoment?.date === date &&
+        same(latest, lastMoment.record) && rows.length === Object.keys(latest.metricValues).length &&
+        rows.every(r => latest.metricValues[r.metric.k] === r.value)) {
+      return {moment:copy(latest)};
+    }
+    const id = receipt?.id || HappyCare.uid();
+    const find = () => HappyCare.readDay(DB, date).checkins.find(x => x.id === id);
+    const previous = find();
+    if (receipt && !same(previous, receipt)) throw Error('Отметка «Сейчас» уже изменилась. Повтори фразу.');
+    const before = previous && copy(previous);
+    const checkpoint = {time:before?.time || nowHM(), ...before?.metricValues};
+    for (const row of rows) checkpoint[row.metric.k] = row.value;
+    let saved;
+    changeDay(date, () => {
+      saved = copy(HappyCare.saveSectionCheckin(DB, date, id, checkpoint, DB.metrics, section));
+    });
+    lastMoment = {date, record:saved};
+    return {moment:saved, undo() {
+      changeDay(date, () => {
+        if (!same(find(), saved)) throw Error('Эта отметка уже изменилась. Сначала отмени более позднюю правку.');
+        const list = HappyCare.dayData(DB, date).checkins;
+        const index = list.findIndex(x => x.id === id);
+        if (before) list[index] = copy(before);
+        else list.splice(index, 1);
+      });
+    }};
+  }
+
+  function save(date, section, rows, receipt) {
+    check(date);
+    const moment = section.k === 'care_current';
+    const live = moment ? current() : sections(date).find(s => s.k === section.k);
+    if (!live || rows.some(({metric}) => !live.scales.includes(metric.k) ||
+        !same(DB.metrics.find(m => m.k === metric.k), metric) || pastOf(metric, date))) {
+      throw Error('Настройки шкалы изменились. Проверь её подписи в разделе.');
+    }
+    return moment ? saveMoment(date, live, rows, receipt) : saveSection(date, section.k, rows);
+  }
+
+  function saveTags(date, rows) {
+    check(date);
+    const owner = DayData.account.current()?.uid;
+    const availableSections = [...sections(date), current()];
+    const bySection = new Map();
+    for (const {section,tag} of rows) {
+      const live = availableSections.find(s => s.k === section.k);
+      if (!live?.tags?.includes(tag) || Object.hasOwn(Object.prototype, tag)) {
+        throw Error('Теги в настройках изменились. Повтори фразу.');
+      }
+      if (!bySection.has(live)) bySection.set(live, new Set());
+      bySection.get(live).add(tag);
+    }
+    const now = {t:nowHM(), ms:Date.now()};
+    const edits = [];
+    for (const [section,tags] of bySection) {
+      if (section.k === 'care_current') {
+        const latest = HappyCare.readDay(DB,date).checkins?.at(-1);
+        if (latest && latest.time === now.t && lastMoment?.date === date && same(latest,lastMoment.record) &&
+            [...tags].every(t => latest.tags?.[t])) continue;
+        edits.push({section,tags:[...tags],id:HappyCare.uid()});
+      } else {
+        const before = copy(DB.days[date]?.cp?.[section.k] || {});
+        const missing = [...tags].filter(t => !before.tags?.[t]);
+        if (missing.length) edits.push({section,tags:missing,before,visit:{id:HappyCare.uid()}});
+      }
+    }
+    if (!edits.length) return {};
+    changeDay(date, () => {
+      for (const edit of edits) {
+        const flags = Object.fromEntries(edit.tags.map(tag => [tag,true]));
+        if (edit.id) {
+          edit.record = copy(HappyCare.saveSectionCheckin(DB,date,edit.id,{time:now.t,tags:flags},DB.metrics,edit.section));
+        } else {
+          const updated = {...edit.before,tags:{...edit.before.tags,...flags}};
+          day(date).cp[edit.section.k] = HappyCare.editSection(edit.before,edit.before,updated,edit.visit,now);
+        }
+      }
+    });
+    const moment = edits.find(e => e.id);
+    if (moment) lastMoment = {date,record:moment.record};
+    return {undo() {
+      if (DayData.account.current()?.uid !== owner) throw Error('Эта отметка принадлежит другому аккаунту.');
+      changeDay(date, () => {
+        for (const edit of edits) {
+          if (edit.id) {
+            const list = HappyCare.dayData(DB,date).checkins, index = list.findIndex(r => r.id === edit.id);
+            if (!same(list[index],edit.record)) throw Error('Эта отметка уже изменилась.');
+            list.splice(index,1);
+          } else {
+            const cp = day(date).cp, live = cp[edit.section.k];
+            if (!edit.tags.every(t => live?.tags?.[t] && live.tagAt?.[t] === now.t)) throw Error('Эта отметка уже изменилась.');
+            const restored = HappyCare.editSection(live,edit.before,edit.before,copy(edit.visit),now);
+            if (restored) cp[edit.section.k] = restored;
+            else delete cp[edit.section.k];
+          }
+        }
+      });
+    }};
+  }
+
+  function counters() {
+    return DB.taps.filter(c => !c.mealCounterId || !window.DayAppLinks || DayAppLinks.on('meal')).map(c => ({k:c.k,t:c.t,mealCounterId:c.mealCounterId}));
+  }
+
+  async function addQuantity(date, counter, count, owner) {
+    function live() {
+      check(date);
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      const found = counters().find(c => c.k === counter.k);
+      if (!found || found.t !== counter.t || found.mealCounterId !== counter.mealCounterId) {
+        throw Error('Счётчик изменился. Проверь его название на главной.');
+      }
+    }
+    live();
+    if (!Number.isInteger(count) || count < 1 || count > 99) throw Error('За один раз можно прибавить от 1 до 99.');
+    const time = date === todayISO() ? nowHM() : null;
+    const key = counter.k;
+    let undo;
+    if (counter.mealCounterId) {
+      const food = HappyDayCounters.foods().find(f => f.id === counter.mealCounterId);
+      const doc = DayData.store.doc(HappyFood.TAPS_NAME);
+      if (!food || doc.newer || (window.DayAppLinks && !DayAppLinks.tapOn('day',date,time,Date.now()))) {
+        throw Error('Этот счётчик Meal недоступен на выбранную дату.');
+      }
+      const batch = Array.from({length:count}, () => ({
+        id:HappyFood.tapId('day'),value:HappyFood.tap(food,date,time)
+      }));
+      async function write(changes) {
+        try { await doc.putMany(changes); }
+        finally { if (DayData.account.current()?.uid === owner) HappyDayCounters.refresh(); }
+      }
+      await write(batch);
+      undo = async () => {
+        live();
+        if (batch.some(r => !same(doc.get(r.id),r.value))) throw Error('Одно из этих нажатий уже изменилось.');
+        await write(batch.map(r => ({id:r.id,deleted:true})));
+      };
+    } else {
+      const records = Array.from({length:count}, () => ({id:HappyCare.uid(),t:time,n:1}));
+      changeDay(date, () => {
+        const taps = day(date).taps ||= {};
+        (taps[key] ||= []).push(...records);
+      });
+      undo = () => {
+        live();
+        changeDay(date, () => {
+          const taps = day(date).taps, list = taps?.[key] || [];
+          const added = new Set(records.map(r => r.id));
+          if (records.some(r => !list.some(entry => entry.id === r.id && entry.n === 1 && entry.t === time))) {
+            throw Error('Одно из этих нажатий уже изменилось.');
+          }
+          taps[key] = list.filter(r => !added.has(r.id));
+          if (!taps[key].length) delete taps[key];
+        });
+      };
+    }
+    return {total:tapTotal(DB.days[date],key),undo};
+  }
+
+  function addDuration(date, counter, minutes, owner) {
+    const key = counter.k;
+    function checkCounter() {
+      check(date);
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      if (!DB.counters.some(c => c.k === key && c.t === counter.t)) {
+        throw Error('Счётчик изменился. Проверь его название на главной.');
+      }
+    }
+    checkCounter();
+    if (!Number.isSafeInteger(minutes) || minutes <= 0) throw Error('Укажи время в часах или минутах.');
+    const record = {id:HappyCare.uid(),m:minutes,s:null,e:null};
+    changeDay(date, () => {
+      const entry = day(date);
+      const logs = entry.cntLog ||= {};
+      (logs[key] ||= []).push(record);
+      cntSet(entry,key,(cntVal(entry,key) || 0) + minutes);
+    });
+    return {total:cntVal(DB.days[date],key),undo() {
+      checkCounter();
+      changeDay(date, () => {
+        const entry = day(date);
+        const rows = cntLogOf(entry,key);
+        const index = rows.findIndex(row=>row.id===record.id);
+        if (index < 0 || !same(rows[index],record)) throw Error('Эта запись времени уже изменилась.');
+        rows.splice(index,1);
+        if (!rows.length) delete entry.cntLog[key];
+        cntPut(entry,key,(cntVal(entry,key) || 0) - minutes);
+      });
+    }};
+  }
+
+  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration};
+})();
