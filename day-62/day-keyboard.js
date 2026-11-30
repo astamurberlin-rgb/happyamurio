@@ -86,7 +86,10 @@
     tallest = Math.max(tallest, window.innerHeight);
     if (!frame || Math.abs(viewport.scale - 1) > 0.01 || layout.height - visibleHeight <= 1) {
       fitFrame(null);
-      const squeezed = !!field && Math.max(window.innerHeight, visibleHeight) < tallest - 120;
+      // 01.12.2026, вторая попытка (Астамур: «всё ещё 👎»): окно приложения Claude не всегда сообщает о клавиатуре.
+      // На телефоне (палец, а не мышь) поле в фокусе — значит, клавиатура открыта: меню прячем сразу.
+      const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
+      const squeezed = !!field && (touch || Math.max(window.innerHeight, visibleHeight) < tallest - 120);
       document.body.classList.toggle('day-keyboard-open', squeezed);
       if (squeezed && frame) revealEditor(field, frame, viewport.offsetTop, viewport.offsetTop + visibleHeight);
       return;
