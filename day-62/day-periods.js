@@ -555,9 +555,9 @@ var arcIdx=0, arcKey=null, pv={}, AK=null;
    раскрыто — всё сразу, без шестерёнки. В конце раздела те же линии сворачивают его вверх. Период раскрылся заново — свёрнуто */
 var arcSet=false;
 function M(k){ return typeof metricByKey==='function'?metricByKey(k):null }
-function lvN(m){ return isStep(m)?m.hi-m.lo+1:5 }
+function lvN(m){ return isStep(m)?m.hi-m.lo+1:((m.w&&m.w.length>=2)?m.w.length:5) }   // 01.12.2026: у плавной — сколько слов
 function lvRaw(m,i){ return isStep(m)?m.lo+i:SMIN+(i*20+10)/100*(SMAX-SMIN) }
-function lvOf(m,raw){ if(raw==null) return null; if(isStep(m)) return Math.round(raw)-m.lo; return Math.max(0,Math.min(4,Math.floor((raw-SMIN)/(SMAX-SMIN)*5))) }
+function lvOf(m,raw){ if(raw==null) return null; if(isStep(m)) return Math.round(raw)-m.lo; var n=lvN(m); return Math.max(0,Math.min(n-1,Math.floor((raw-SMIN)/(SMAX-SMIN)*n))) }
 function lvWord(m,i){ if(isStep(m)) return stepWord(m,m.lo+i); var w=(m.w||[])[i]; return w&&String(w).trim()?String(w).trim():String(i+1) }
 function lvF(m,i){ var n=lvN(m); return n>1?(isStep(m)?i/(n-1):(i+.5)/n):.5 }
 function zoneOf(m){ var g=goodOf(m), c=g==='less'?.2:g==='more'?.8:(typeof m.mid==='number'?m.mid:.5); return {l:c-.2,r:c+.2,g:g} }
@@ -707,7 +707,7 @@ function setShape(k,ns){
   if(ns.kind===o.kind&&(ns.origin===o.origin&&ns.top===o.top)){ renderArcEd(); return }
   var st=shapeStash[k]||(shapeStash[k]={sw:null,words:{}}), v, nm;
   if(o.kind==='step'){ for(v=m.lo;v<=m.hi;v++) st.words[v]=(m.w||[])[v-m.lo]||''; if(o.origin!=='mid') st.start=o.origin } else st.sw=(m.w||[]).slice();
-  if(ns.kind==='smooth') nm={k:k,t:m.t,w:(st.sw&&st.sw.length===5?st.sw:DEFAULT_W).slice()};
+  if(ns.kind==='smooth') nm={k:k,t:m.t,w:(st.sw&&st.sw.length>=2?st.sw:DEFAULT_W).slice()};
   else { var lo=ns.origin==='mid'?-ns.top:(ns.origin==='1'?1:0), w=[], shift=o.kind==='step'&&o.origin!=='mid'&&ns.origin!=='mid'&&o.origin!==ns.origin;
     for(v=lo;v<=ns.top;v++) w.push(shift?((m.w||[])[v-lo]||''):(st.words[v]||''));   // v41: 0 ↔ 1 — подписи остаются на своих строках
     nm={k:k,t:m.t,lo:lo,hi:ns.top,w:w} }
@@ -737,7 +737,10 @@ function renderArcEd(){
   /* v41 (Астамур 23.11.2026, 23:59): у шкалы по делениям «от начала» в первой строке вместо цифры — переключатель 0 | 1:
      с чего считать; цифры остальных строк идут следом */
   var sw01=isStep(m)&&m.lo>=0;
-  for(var i=0;i<n;i++) rows+='<div class="dp-lv" data-i="'+i+'">'+(sw01&&i===0?'<button type="button" class="dp-01'+(m.lo===1?' dp-on':'')+'" role="switch" aria-checked="'+(m.lo===1)+'" aria-label="Считать с единицы"><span class="dp-01z">0</span><span class="dp-01a">1</span></button>':'<span class="dp-lvn">'+(isStep(m)?numTxt(m,m.lo+i):i+1)+'</span>')+
+  /* 01.12.2026 (Астамур, скрин: «добавить» под ступенями): у плавной шкалы лишнюю ступень убирают свайпом влево (row-swipe.js),
+     как строки в Настройках; у «По делениям» число ступеней — счётчиком выше */
+  var sm=!isStep(m), canDel=sm&&n>2;
+  for(var i=0;i<n;i++) rows+='<div class="dp-lv'+(canDel?' swRow':'')+'" data-i="'+i+'">'+(canDel?'<button class="swDel" data-dp-dellv="'+i+'" hidden tabindex="-1" aria-hidden="true"></button>':'')+(sw01&&i===0?'<button type="button" class="dp-01'+(m.lo===1?' dp-on':'')+'" role="switch" aria-checked="'+(m.lo===1)+'" aria-label="Считать с единицы"><span class="dp-01z">0</span><span class="dp-01a">1</span></button>':'<span class="dp-lvn">'+(isStep(m)?numTxt(m,m.lo+i):i+1)+'</span>')+
     '<input type="text" maxlength="28" autocomplete="off" data-dp-w="'+i+'" value="'+esc((m.w||[])[i]||'')+'" placeholder="'+(isStep(m)?'без подписи — цифра':'слово')+'" aria-label="Ступень '+(i+1)+'">'+
     '<span class="dp-grab" data-dp-grab="'+i+'" role="button" aria-label="Перетащить ступень '+(i+1)+'"><i></i><i></i><i></i></span></div>';
   host.innerHTML=
@@ -745,7 +748,8 @@ function renderArcEd(){
     '<div class="dp-goodh"><span>Хорошо, когда?..</span></div>'+   // v28 (Астамур 16:11): вопрос вместо «Что хорошо», «Больше лучше» справа убрано — видно по кнопке
     '<div class="dp-zbar" id="dpZBar" role="slider" tabindex="0" aria-label="Зона «хорошо»" aria-valuetext="'+GOOD[z.g]+'" style="--zl:'+(z.l*100)+'%;--zr:'+(z.r*100)+'%'+ringVars()+'">'+
       '<span class="dp-zone" style="left:'+zLeft(z.l)+'"><b>хорошо</b></span></div>'+ticksHtml(m)+
-    '<h3 class="dp-lvh">Ступени</h3>'+shapeHtml(m)+'<div class="dp-lvs" id="dpLvs">'+rows+'</div>';   // v45.2: «Убрать из периода» — корзина у названия
+    '<h3 class="dp-lvh">Ступени</h3>'+shapeHtml(m)+'<div class="dp-lvs" id="dpLvs">'+rows+'</div>'+
+    ((sm?n<SMOOTH_MAX:shapeOf(m).top<SC_TOP[shapeOf(m).origin][1])?'<button type="button" class="dp-chip dp-chip-add dp-lvadd" data-dp-addlv="1">＋ Добавить</button>':'');   // v45.2: «Убрать из периода» — корзина у названия
   if(AK) AK.paint(arcIdx);
 }
 /* «Новая дуга»: в поле названия — подсказки (✱ autocomplete) из готовых шкал; своё название — новая дуга */
@@ -1141,6 +1145,16 @@ function bind(){
       delUndo('Тег «'+t+'» убран из «'+S.t+'»',function(){ S.tags.splice(j,1) },function(){ S.tags.splice(j,0,t) },function(){ renderPeriod(); after() }); return }
     if((b=ev.target.closest('.dp-01'))){ if(Date.now()-swT<400) return; flip01(b); return }   // v43: 0 / 1
     if((b=ev.target.closest('.dp-sw>button'))){ if(Date.now()-swT<400) return; var sw=b.parentNode; swPick(sw,[].indexOf.call(sw.querySelectorAll('button'),b)); return }   // v40
+    /* 01.12.2026: «Добавить» под ступенями. Старые отметки остаются со своими словами (convertRecs → m.past), новые — по новому виду */
+    if((b=ev.target.closest('[data-dp-addlv]'))){ var am2=arcKey&&M(arcKey); if(!am2||(typeof writeGuard==='function'&&writeGuard())) return;
+      if(isStep(am2)){ var sh2=shapeOf(am2); sh2.top+=1; setShape(arcKey,sh2); return }
+      if(am2.w.length>=SMOOTH_MAX) return; convertRecs(arcKey,{kind:'smooth'}); am2.w=am2.w.slice(); am2.w.push(''); delete pv[arcKey]; store(); renderPeriod(); after();
+      var ni2=document.querySelector('#dpLvs [data-dp-w="'+(am2.w.length-1)+'"]'); if(ni2) try{ ni2.focus({preventScroll:false}) }catch(_){ ni2.focus() }
+      return }
+    if((b=ev.target.closest('[data-dp-dellv]'))){ var am3=arcKey&&M(arcKey); if(!am3||isStep(am3)||am3.w.length<=2||(typeof writeGuard==='function'&&writeGuard())) return;
+      var di=+b.dataset.dpDellv, k3=arcKey, before=am3.w.slice(), past0=JSON.stringify(am3.past||null);
+      delUndo('Ступень «'+(before[di]||String(di+1))+'» убрана',function(){ convertRecs(k3,{kind:'smooth'}); am3.w=before.slice(); am3.w.splice(di,1) },
+        function(){ am3.w=before; var p0=JSON.parse(past0); if(p0) am3.past=p0; else delete am3.past },function(){ delete pv[k3]; renderPeriod(); after() }); return }
     if((b=ev.target.closest('[data-dp-top]'))){ var am=arcKey&&M(arcKey); if(!am) return; var sh=shapeOf(am); sh.top+=+b.dataset.dpTop; setShape(arcKey,sh); return }   // v39: число делений
     if(!(b=ev.target.closest('[data-dp]'))) return;
     var a=b.dataset.dp;

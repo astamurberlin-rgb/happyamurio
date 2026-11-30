@@ -590,3 +590,4 @@ input.dp-nmi:focus{outline:none;border-bottom-color:var(--happy-ink,#fff)}
 @keyframes dpBorn{from{opacity:0;transform:translateY(8px)}}
 #dayPeriods .dp-row.dp-leave{overflow:hidden;opacity:0;margin-top:0!important;margin-bottom:0!important;transition:opacity .22s ease-out,margin .3s ease-out}
 @media (prefers-reduced-motion:reduce){#dayPeriods .dp-row,#dayPeriods .dp-row::before,#dayPeriods .dp-shd,#dayPeriods .dp-pk,#dayPeriods .dp-trk,.dp-body>#dayPeriod,.dp-body>.dp-still{transition:none!important;animation:none!important}}
+.dp-lvadd{display:block;margin:8px 0 0}
