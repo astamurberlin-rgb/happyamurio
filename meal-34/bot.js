@@ -1842,7 +1842,12 @@ var MealBot=(function(){
     var C=calendarData(), raw=nrm(text).trim().replace(/[.!?]+$/,''), s=raw;
     C.rewrites.forEach(function(r){s=s.replace(new RegExp(r.pattern,'g'),r.to)});
     var ord=Object.keys(C.ordinals).sort(function(a,b){return b.length-a.length}).join('|'), months=Object.keys(C.months).join('|');
-    var numeric=actRx(C.date_numeric).exec(s), named=!numeric&&actRx(C.date_words.replace('{day}','\\d{1,2}|'+ord).replace('{month}',months)).exec(s);
+    var numeric=actRx(C.date_numeric).exec(s);
+    if(numeric){
+      var next=s.slice(numeric.index+numeric[0].length).trim().split(/\s+/)[0];
+      if(next&&(unitOf(next)||actRx(C.duration_unit).test(next)))numeric=null;
+    }
+    var named=!numeric&&actRx(C.date_words.replace('{day}','\\d{1,2}|'+ord).replace('{month}',months)).exec(s);
     var ordinal=!numeric&&!named&&actRx(C.date_ordinal.replace('{ordinal}',ord)).exec(s); if(ordinal&&actRx(C.clock_ordinal_prefix).test(s.slice(0,ordinal.index)))ordinal=null;
     var at=numeric||named||ordinal;
     var out={raw:raw,text:s,date:null,meal:null};
