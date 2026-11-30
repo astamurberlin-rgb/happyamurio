@@ -1838,7 +1838,7 @@ var MealBot=(function(){
   function syncLines(chat){ var S=state(chat); chat.lines=S.pend.map(function(q){ return q.line }); chat.src=chat.lines.map(function(){ return 'text' }) }
 
   function calendarData(){ return (window.HappyMealSpeechData||{}).calendar_words||{} }
-  function calendarSpec(text){
+  function calendarSpec(text,keepMeal){
     var C=calendarData(), raw=nrm(text).trim().replace(/[.!?]+$/,''), s=raw;
     C.rewrites.forEach(function(r){s=s.replace(new RegExp(r.pattern,'g'),r.to)});
     var ord=Object.keys(C.ordinals).sort(function(a,b){return b.length-a.length}).join('|'), months=Object.keys(C.months).join('|');
@@ -1859,13 +1859,14 @@ var MealBot=(function(){
       out.date=isoOf(target); var shift=Math.round((now-target)/86400000);
       s=s.replace(at[0],at[1]+(shift?actT(C.relative_days,{n:shift}):C.relative_today));
     }
-    var unknown=actRx(C.uncertain_date).exec(s);if(unknown)return Object.assign(out,{error:'uncertain',fragment:unknown[0].trim()});
+    var unknown=actRx(C.uncertain_date).exec(s.replace(actRx(C.ignored_date_tail),' '));if(unknown)return Object.assign(out,{error:'uncertain',fragment:unknown[0].trim()});
     var clock=actRx(C.clock).exec(s);if(clock&&(+clock[1]>23||+clock[2]>59))return Object.assign(out,{error:'time',fragment:clock[0].trim()});
+    if(actRx(C.minute_ordinal_clock.replace('{ordinal}',ord)).test(s)){out.text=s;return out}
     var mealWords=Object.keys(C.meals).join('|'), count=Array.from(s.matchAll(new RegExp('(?:^|\\s)('+mealWords+')(?=[\\s,;]|$)','g')));
     var meal=actRx(C.meal_pattern.replace('{meal}',mealWords)).exec(s);
-    if(meal&&count.length===1&&sec(C.meals[meal[1]])){out.meal=C.meals[meal[1]];s=s.replace(meal[0],' ')}
+    if(meal&&count.length===1&&sec(C.meals[meal[1]])){out.meal=C.meals[meal[1]];if(!keepMeal)s=s.replace(meal[0],' ')}
     var parts=Array.from(s.matchAll(new RegExp(C.daypart_pattern.replace('{part}',Object.keys(C.dayparts).join('|')),'g')));
-    if(parts.length===1){if(!count.length&&sec(C.dayparts[parts[0][1]]))out.meal=C.dayparts[parts[0][1]];s=s.replace(parts[0][0],' ')}
+    if(parts.length===1){if(!count.length&&sec(C.dayparts[parts[0][1]]))out.meal=C.dayparts[parts[0][1]];if(!keepMeal)s=s.replace(parts[0][0],' ')}
     var night=actRx(C.night).exec(s);
     if(night){
       var supplied=takeTimes(nrm(SP?SP.prepare(s):s),new Date()).hits.length;
@@ -3350,9 +3351,9 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var calendar=calendarData(), ct=nrm(raw).trim();
       if(!actRx(calendar.commands).test(ct)&&!hisSaid(ct)&&!actRx(calendar.question).test(ct)&&!/\?/.test(raw)){
-        var cal=calendarSpec(raw);
+        var cal=calendarSpec(raw,true);
         if(cal.error&&(isFood(SP?SP.prepare(raw.replace(cal.fragment,' ')):raw.replace(cal.fragment,' '))||actRx(calendar.food_quantity).test(SP?SP.numbers(raw):raw))){S.whenAsk={kind:cal.error,raw:cal.raw,fragment:cal.fragment,injectDate:!!cal.injectDate,m:Object.assign({},m)};return calendarQuestion(cal.error)}
-        if(!cal.error){raw=cal.text;if(cal.meal||cal.night)m=Object.assign({},m,{calendarMeal:cal.meal||m.calendarMeal,nightDefault:!!cal.night})}
+        if(!cal.error){raw=cal.text;if(cal.meal||cal.night)m=Object.assign({},m,{calendarMeal:cal.meal||m.calendarMeal,calendarRecordText:calendarSpec(raw).text,nightDefault:!!cal.night})}
       }
     }
     if(SP&&m.kind!=='photo'&&!prepped){ raw=SP.prepare(raw);
@@ -3473,6 +3474,7 @@ var MealBot=(function(){
     if(/^(ага|угу|да|ок|окей|хорошо|ладно|спасибо|понял|ясно|привет)[.!]*$/.test(bare)) return p('Ок.')+(S.pend.length?askHTML(S):'');
     if(m.kind!=='photo'&&!S.ask){ var sa=suppAsk(chat,S,m,bare); if(sa) return sa }   // БАДы голосом
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var hp=appHelp(m.text); if(hp) return hp+(S.pend.length?askHTML(S):'') }   // справка о приложении — после ответов из данных
+    if(m.calendarRecordText!=null){raw=SP?SP.prepare(m.calendarRecordText):m.calendarRecordText;RAW0=raw;t=nrm(raw);}
     /* время и разбор */
     t=t.replace(/^\s*(да|ага|угу)[\s,]+(?=\S)/,' ');
     if(SP) t=t.replace(/\s(?:а\s+|и\s+)?(?:до этого|перед этим|потом|затем|еще)\s+в\s+\d{1,2}\s*$/,' ');   // Meal 33.12
