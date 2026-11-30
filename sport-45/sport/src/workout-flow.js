@@ -729,3 +729,37 @@ function wfCatFound(q){const ok=new Set(filteredExercises(String(q||'').trim()).
   const form=document.getElementById('template-form');if(form?.querySelector('.wf-cat'))wfCatRefresh(form);
   const box=document.getElementById('wf-plan-results');if(box&&wfPlanMultiList){const y=box.scrollTop;box.innerHTML=wfPlanMultiList(document.getElementById('wf-plan-search')?.value||'');box.scrollTop=y;}
  };}
+
+/* 15. «Редактировать» в листе своей тренировки — без второго окна (Астамур 30.11.2026, комментарий в лаборатории).
+ *     Как правка записи в Журнале: значок и название становятся полями, все упражнения раскрыты сразу,
+ *     сверху «Готово», внизу «Отменить правки» (возвращает тренировку, какой она была до «Редактировать»).
+ *     Остаётся всё, что было в окне правки: название, значок, подходы и перерывы у всех упражнений, добавить, убрать, порядок. */
+let wfTplEdit=null;
+function wfTplEditing(id){return wfTplEdit&&wfTplEdit.id===id;}
+{const cardBeforeTplEdit=wfPlanCard;wfPlanCard=function(t,item,i){if(!wfTplEditing(t.id)||wfPlanReorder)return cardBeforeTplEdit(t,item,i);const keep=wfPlanOpen;wfPlanOpen={id:t.id,i};try{return cardBeforeTplEdit(t,item,i);}finally{wfPlanOpen=keep;}};}
+function wfTplEditWrap(html,id){
+ if(!wfTplEditing(id))return html;const t=templates().find(x=>x.id===id);if(!t||t.recommended){wfTplEdit=null;return html;}
+ const root=document.createElement('div');root.innerHTML=html;const head=root.querySelector('.training-heading');
+ const sel=workoutIconValue(t.icon)||'',kind=t.kind||'gym';
+ if(head)head.outerHTML=`<div class="training-heading wf-detail-heading"><button type="button" class="workout-icon-toggle wf-detail-icon" data-action="toggle-workout-icons" aria-expanded="false" aria-label="Выбрать значок тренировки">${wfDetailIcon(t)}</button><input class="view-title wf-detail-title wf-tpl-title" name="title" maxlength="100" value="${esc(t.title)}" aria-label="Название тренировки" autocomplete="off"><span class="training-heading-actions"><button type="submit" class="text-btn wf-detail-done">Готово</button></span></div><input type="hidden" name="icon" value="${esc(sel)}"><fieldset class="workout-icon-picker wf-detail-icons" hidden><legend>Значок тренировки</legend><div class="workout-icon-options">${workoutIconOptions(kind,sel)}</div></fieldset>`;
+ root.querySelectorAll('.card-start,.next-plan,.wf-plan-schedule').forEach(n=>n.remove());
+ root.querySelectorAll('.section-title').forEach(n=>{if(/Расписание/.test(n.textContent))n.remove();});
+ root.insertAdjacentHTML('beforeend',`<button type="button" class="text-btn wf-detail-cancel" data-action="wf-tpl-cancel">Отменить правки</button>`);
+ return `<form id="wf-tpl-form" class="is-editing" data-id="${esc(id)}" data-icon-kind="${esc(kind)}" novalidate>${root.innerHTML}</form>`;
+}
+{const a=renderTemplateCard;renderTemplateCard=function(id){return wfTplEditWrap(a(id),id);};}
+{const a=renderSection;renderSection=function(id){return wfTplEditWrap(a(id),id);};}
+{const closeBeforeTplEdit=closePanel;closePanel=function(){wfTplEdit=null;return closeBeforeTplEdit.apply(this,arguments);};}
+function wfTplStoreHead(form){const t=clone(wfPlanTemplate(form?.dataset.id));if(!t)return;const title=String(form.elements.title.value||'').trim();if(title)t.title=title.slice(0,100);const ic=workoutIconValue(form.elements.icon.value);if(ic)t.icon=ic;else delete t.icon;storeSportTemplate(t);persist();}
+function wfTplDone(){const f=document.getElementById('wf-tpl-form');if(f)wfTplStoreHead(f);wfTplEdit=null;wfPlanOpen=null;wfPlanReorder=null;wfPlanRender();}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="edit-template"],[data-action="wf-tpl-cancel"],#wf-tpl-form .wf-detail-done');if(!b)return;
+ if(b.dataset.action==='edit-template'){if(!b.closest('#panel-root'))return;const t=wfPlanTemplate(b.dataset.id);if(!t||t.recommended)return;ev.preventDefault();ev.stopImmediatePropagation();wfTplEdit={id:t.id,before:clone(t)};wfPlanOpen=null;wfPlanReorder=null;wfPlanRender();return;}
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(b.dataset.action==='wf-tpl-cancel'){const before=wfTplEdit?.before;wfTplEdit=null;wfPlanOpen=null;wfPlanReorder=null;if(before){storeSportTemplate(before);persist();}wfPlanRender();toast('Правки отменены');return;}
+ wfTplDone();
+},true);
+window.addEventListener('submit',ev=>{if(ev.target?.id!=='wf-tpl-form')return;ev.preventDefault();ev.stopImmediatePropagation();wfTplDone();},true);
+// Название и значок сохраняются сразу, как подходы: закрыл лист — ничего не потерялось. «Отменить правки» возвращает всё.
+window.addEventListener('input',ev=>{const f=ev.target.closest?.('#wf-tpl-form');if(f&&ev.target.name==='title')wfTplStoreHead(f);},true);
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('#wf-tpl-form [data-action="choose-workout-icon"]');if(!b)return;setTimeout(()=>{const f=document.getElementById('wf-tpl-form');if(!f)return;wfTplStoreHead(f);const tg=f.querySelector('.workout-icon-toggle');if(tg){tg.innerHTML=icon(workoutIconValue(f.elements.icon.value)||workoutIconName({title:f.elements.title.value,kind:f.dataset.iconKind}));tg.classList.remove('is-empty');}},0);});

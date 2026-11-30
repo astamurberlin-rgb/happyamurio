@@ -374,3 +374,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .section-title .wf-new{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto!important;white-space:nowrap}
 /* Тренировка: тот же воздух у плашки «перерыв», что в итоге и правке (Астамур 30.11.2026). */
 .set-rows .wf-rest-row{margin-top:var(--happy-space-12,12px)!important;margin-bottom:var(--happy-space-10,10px)!important}
+/* 15. Правка своей тренировки в том же листе */
+#wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border:0!important;border-bottom:1px solid var(--happy-row-divider)!important;border-radius:0!important;box-shadow:none!important;outline:none!important;background:none!important;padding:0 0 2px!important;min-height:0!important;height:auto!important;font-size:24px!important;font-weight:800!important;color:var(--happy-ink)!important}
+#wf-tpl-form .wf-detail-cancel{margin:var(--happy-space-20,20px) auto var(--happy-space-24,24px);min-height:44px}
