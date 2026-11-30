@@ -619,3 +619,103 @@ window.addEventListener('focusin',ev=>{const t=ev.target;if(!t?.matches?.('.wf-d
   root.querySelectorAll('.plan-set-row.set-line').forEach(r=>{if(r.querySelector('.rd-tick'))return;const cols=String(r.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/);if(cols.length&&/^(0|0px)$/.test(cols.at(-1)))cols[cols.length-1]='34px';else cols.push('34px');r.style.setProperty('--set-cols',cols.join(' '));r.insertAdjacentHTML('beforeend',`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`);});
   return root.innerHTML;
  };}
+
+/* Создание программы, вариант D (Астамур 30.11.2026, тред «Упростить создание программы и старт тренировки»):
+ * 1) главная: «+ Новая» в заголовке «Мои тренировки» вместо «Создать тренировку» под списком; под названием тренировки —
+ *    «5 упражнений · 13 подходов»; карточку смахнуть влево — справа «Удалить» (в сообщении «Вернуть»).
+ *    Кнопки ▶ на карточке нет (отклонено 30.11: можно нажать случайно, не видя, что внутри).
+ * 2) новая тренировка: под названием сразу «Добавить упражнения в тренировку:», поиск и каталог; ＋ добавляет упражнение,
+ *    лист не закрывается, добавленное отмечено ✓ (нажать ✓ — убрать). Когда упражнения есть — подпись «Добавить ещё»,
+ *    поиск остаётся, список появляется, когда начинаешь печатать.
+ * 3) внизу в конце списка (не прибиты): «Начать тренировку», «Сохранить», «Добавить в расписание». Автосохранения нет:
+ *    сохраняется только кнопкой. Пустая тренировка — без кнопок, её нечего сохранять.
+ * 4) упражнение в редакторе убирается смахиванием влево (было и раньше, templateEditorSwipe).
+ * 5) в готовой тренировке «Добавить упражнение» открывает тот же поиск с ＋ и не закрывается после выбора. */
+function wfTemplateSummary(t){
+ const items=t?.items||[];if(!items.length)return '';
+ const sets=items.reduce((n,item)=>{try{return n+(workoutFlowItemValues(t,item).count||0);}catch{return n+1;}},0);
+ const word=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c;};
+ return `${items.length} ${word(items.length,'упражнение','упражнения','упражнений')}${sets?` · ${sets} ${word(sets,'подход','подхода','подходов')}`:''}`;
+}
+{const diaryBeforeNew=renderDiary;
+ renderDiary=function(){
+  const root=document.createElement('div');root.innerHTML=diaryBeforeNew();
+  const create=root.querySelector('.create-workout[data-action="new-template"]');
+  const title=[...root.querySelectorAll('.section-title')].find(s=>s.textContent.trim().startsWith('Мои тренировки'));
+  if(create){create.remove();}
+  if(title&&!title.querySelector('.wf-new'))title.insertAdjacentHTML('beforeend',`<button type="button" class="text-btn wf-new" data-action="new-template">${icon('plus')} Новая</button>`);
+  root.querySelectorAll('.home-favorite[data-id]').forEach(row=>{
+   if(row.closest('.row-swipe'))return;
+   const t=templates().find(x=>x.id===row.dataset.id);if(!t)return;
+   const sub=wfTemplateSummary(t),b=row.querySelector('b');
+   if(sub&&b&&!row.querySelector('small'))b.insertAdjacentHTML('afterend',`<small>${esc(sub)}</small>`);
+   if(t.recommended)return;
+   const wrap=document.createElement('div');wrap.className='row-swipe template-swipe home-swipe';wrap.dataset.id=t.id;
+   wrap.innerHTML=`<button type="button" class="swipe-delete" data-action="delete-template" data-id="${esc(t.id)}" aria-label="Удалить тренировку ${esc(t.title)}" tabindex="-1">${icon('trash')}<span>Удалить</span></button><div class="swipe-content"></div>`;
+   row.replaceWith(wrap);wrap.querySelector('.swipe-content').append(row);
+  });
+  return root.innerHTML;
+ };}
+
+// Каталог прямо в листе тренировки.
+function wfCatRow(e,on,action){
+ const html=exerciseCard(e,action);
+ const mark=`<span class="wf-cat-mark${on?' is-on':''}" aria-hidden="true">${icon(on?'check':'plus')}</span>`;
+ const i=html.lastIndexOf('</button>');
+ return (i<0?html:html.slice(0,i)+mark+html.slice(i)).replace('class="card exercise-card"',`class="card exercise-card wf-cat-row" aria-pressed="${on}" aria-label="${on?'Убрать из тренировки':'Добавить в тренировку'}: ${esc(e.name)}"`);
+}
+function wfCatFormIds(form){return [...form.querySelectorAll('#template-items .template-item [name=exerciseId]')].map(i=>i.value);}
+function wfCatRefresh(form){
+ const box=form?.querySelector('.wf-cat');if(!box)return;
+ const ids=wfCatFormIds(form),count=ids.length,q=box.querySelector('.wf-cat-search').value||'';
+ box.querySelector('.wf-cat-label').textContent=count?'Добавить ещё':'Добавить упражнения в тренировку:';
+ const list=box.querySelector('.wf-cat-list');
+ // Каталог виден, пока собираешь новую (открыл пустой); у готовой — появляется, когда начинаешь печатать.
+ // Без поиска — первые 12 и «Показать все», чтобы кнопки внизу списка не уезжали за сотню строк.
+ if(!q.trim()&&box.dataset.open!=='1')list.innerHTML='';
+ else{const found=templateExerciseResults(q),all=q.trim()||box.dataset.all==='1',shown=all?found:found.slice(0,12);
+  list.innerHTML=found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>';}
+ const actions=form.querySelector('.template-actions');if(actions)actions.hidden=!count;
+}
+function wfCatInstall(){
+ const form=document.getElementById('template-form');if(!form||form.querySelector('.wf-cat'))return;
+ const add=form.querySelector(':scope > [data-action="add-template-item"]');
+ const html=`<div class="wf-cat"><p class="wf-cat-label"></p><label class="search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label><div class="wf-cat-list exercise-list"></div></div>`;
+ if(add)add.outerHTML=html;else{const items=form.querySelector('#template-items');if(!items)return;items.insertAdjacentHTML('afterend',html);}
+ if(!form.dataset.id){const h=form.closest('.sheet')?.querySelector('.sheet-top h2,.sheet-top h1,.sheet-top .sheet-title');if(h&&/Создать/.test(h.textContent))h.textContent='Новая тренировка';}
+ form.querySelector('.wf-cat').dataset.open=wfCatFormIds(form).length?'0':'1';
+ const items=form.querySelector('#template-items');if(items)new MutationObserver(()=>wfCatRefresh(form)).observe(items,{childList:true});
+ wfCatRefresh(form);
+}
+new MutationObserver(()=>wfCatInstall()).observe(document.getElementById('modal-root'),{childList:true,subtree:true});
+document.addEventListener('input',ev=>{if(!ev.target.matches?.('.wf-cat-search'))return;wfCatRefresh(ev.target.closest('#template-form'));});
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-cat-more"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const box=b.closest('.wf-cat');box.dataset.all='1';wfCatRefresh(b.closest('#template-form'));},true);
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wf-cat-add"]');if(!b)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ const form=b.closest('#template-form'),d=exercise(b.dataset.id),items=form?.querySelector('#template-items');if(!d||!items)return;
+ const have=[...items.querySelectorAll('.template-item')].filter(r=>r.querySelector('[name=exerciseId]')?.value===d.id);
+ if(have.length){have.at(-1).remove();toast(d.name+' убрано');return;}
+ items.insertAdjacentHTML('beforeend',templateItemRow([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||setPlanStarter(d)}]));
+ try{navigator.vibrate?.(8)}catch{}
+},true);
+
+// Готовая тренировка: тот же поиск с ＋, лист не закрывается — можно добавить несколько подряд.
+wfPlanAddPicker=function(id){
+ const ids=()=>(wfPlanTemplate(id)?.items||[]).map(i=>i[0]);
+ const list=q=>{const have=ids(),found=templateExerciseResults(q).slice(0,120);return `<div class="exercise-list">${found.map(e=>wfCatRow(e,have.includes(e.id),'wfd-multi-add')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`;};
+ openSheet('Добавить упражнения',`<label class="search">${icon('magnifying-glass')}<input id="wf-plan-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
+ const input=document.getElementById('wf-plan-search');input?.addEventListener('input',()=>{document.getElementById('wf-plan-results').innerHTML=list(input.value);});
+ wfPlanMultiList=list;
+};
+let wfPlanMultiList=null;
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wfd-multi-add"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
+ const box=document.getElementById('wf-plan-results'),id=box?.dataset.wfPlanTarget,d=exercise(b.dataset.id),t=wfPlanTemplate(id);if(!id||!d||!t)return;
+ const at=t.items.map(i=>i[0]).lastIndexOf(d.id);
+ if(at>=0)wfPlanEdit(id,x=>{x.items.splice(at,1);});
+ else wfPlanEdit(id,x=>{x.items.push([d.id,'main',d.defaultSets?.length||1,{metrics:exerciseMetrics(d),sets:d.defaultSets?.map(setPlanCopy)||setPlanStarter(d)}]);});
+ const q=document.getElementById('wf-plan-search')?.value||'',y=box.scrollTop;if(wfPlanMultiList)box.innerHTML=wfPlanMultiList(q);box.scrollTop=y;
+},true);
+// Название не вписал — тренировка сохраняется как «Моя тренировка» (подсказка в поле), без ошибки «заполните поле».
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('#template-form .template-actions [type=submit]');if(!b)return;const f=b.form,t=f?.elements.title;if(t&&!t.value.trim())t.value=t.placeholder||'Моя тренировка';},true);
