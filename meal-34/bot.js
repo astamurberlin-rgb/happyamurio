@@ -3022,13 +3022,43 @@ var MealBot=(function(){
     var answer=guidance(raw);
     return answer?p(esc(answer)):null;
   }
+  /* Обороты речи — в словаре; здесь только применение к живому диалогу. */
+  function diaryWording(S,m){
+    var C=(window.HappyMealSpeechData||{}).diary_corrections;
+    if(!C||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return m;
+    var t=nrm(m.text).trim().replace(/[.!?…]+$/,'').trim(), original=t;
+    C.rewrites.forEach(function(r){ t=t.replace(actRx(r.pattern),r.to) });
+    var before=actRx(C.undo_before).exec(t), last=before&&lastAdd(S);
+    if(last&&headOk(last.item.fid,tokensOf(before[1]))) t='отмена';
+    return t===original?m:Object.assign({},m,{text:t});
+  }
+  function removeCoffeeSugar(S,m,selected){
+    var C=(window.HappyMealSpeechData||{}).diary_corrections;
+    if(!C||m.inbox||m.dry||m.kind==='photo'||!actRx(C.remove_sugar).test(nrm(m.text).trim())) return null;
+    var candidates=day(curDate).items.filter(function(x){ var f=FOODS[x.fid]; return f&&actRx(C.coffee_sugar).test(nrm(f.n).trim()) });
+    if(selected) candidates=candidates.filter(function(x){ return x.id===selected });
+    if(candidates.length>1) return p(esc(C.ask_sugar))+chips(candidates.map(function(x){ return ['sugar:'+x.id,(x.t||'')+' · '+x.g+' г'] }));
+    if(!candidates.length) return p(esc(C.answer_sugar_none));
+    var fid=Object.keys(FOODS).filter(function(id){ return actRx(C.coffee_plain).test(nrm(FOODS[id].n).trim()) })[0];
+    if(!fid) return p(esc(C.answer_sugar_none));
+    if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+    var x=candidates[0], before=structuredClone(x), ad=lastAdd(S), line=ad&&ad.item===x?ad.line:null, oldLine=line&&structuredClone(line);
+    if(String(fid).indexOf('bls:')===0&&FOODS[fid].tmp) blsUse(fid);
+    x.fid=fid; x.g=gramsFor(fid,x.q,x.u);
+    if(line){ line.fid=fid; line.g=x.g }
+    var c={id:'c'+(++S.seq),add:[],del:[],undone:false,revert:function(){ Object.assign(x,before); if(line) Object.assign(line,oldLine) }};
+    S.commits.push(c); touch();
+    return p(esc(C.answer_sugar))+chips([['undo:'+c.id,'Отменить']]);
+  }
   function reply(chat,m){
+    m=diaryWording(state(chat),m);
     boot();
     var S=state(chat), h, st, prevQ=S.q||null;
     if(!m.inbox&&!m.dry){ S.q=null; QSET=null }
     if(SP) SP.on(true);
     try{
-      if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
+      if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
       /* замер тела — раньше шагов: «мой вес 80, талия 82» не уходит в мастер целей; посреди вопросов мастера замер записывается, и вопрос повторяется (один вес — ответ мастеру) */
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))){ var cn=canAct(m.text); if(cn&&cn.html!=null) st=cn.html; else if(cn&&cn.text) m=Object.assign({},m,{text:cn.text}) }   // «ты можешь …?» — умение или просьба
       if(st==null&&prevQ&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!S.pend.length&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))) st=followAsk(prevQ,m.text);   // «а по белку?» — к прошлому вопросу (28.11.2026)
@@ -4604,7 +4634,7 @@ var MealBot=(function(){
       var n=u.lines[0], fid=n.fid||n.alts[0];
       /* Meal 34.40 · «нет, в яблоке 204 грамма» — тот же продукт, только вес: вид не меняется (аудит Codex A1, 29.11.2026) */
       var rt0=tokensOf(r.replace(/^(?:в|во)\s+/,'').replace(/\d+(?:[.,]\d+)?/g,' ')).filter(function(w){ return kindOf(w)==='F' });
-      if(n.explicit&&rt0.length===1&&headOk(x.fid,rt0)){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+      if(n.explicit&&rt0.length&&headOk(x.fid,rt0)&&rt0.every(function(q){ return words(x.fid).some(function(w){ return sim(q,w)>=1.8 }) })){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
         x.q=n.q; x.u=n.u; x.g=gramsFor(x.fid,x.q,x.u); delete x.approx; l.q=x.q; l.u=x.u; l.g=x.g; l.approx=false; l.usual=false; touch();
         return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>' }
       /* «нет, гречки 150» после «гречка и масло» — поправка той записи, о которой сказано, а не последней */
@@ -4712,6 +4742,7 @@ var MealBot=(function(){
   function tapInner(chat,S,a){
     var h=null;
     if(a[0]==='act') return actTap(S,a);
+    if(a[0]==='sugar') return removeCoffeeSugar(S,{text:'нет, не надо сахар'},a.slice(1).join(':'));
     if(a[0]==='rmi'){ var rx=(S.rmList||[])[+a[1]]; if(!rx||day(cd()).items.indexOf(rx)<0) return p('Этой записи уже нет.'); S.rmList=null; return removeItem(S,rx) }
     if(a[0]==='undo'){ var c=S.commits.filter(function(x){ return x.id===a[1] })[0]; if(!c||c.undone) return;
       h=undo(S,c)?p(c.msg||(c.del?'Вернул запись.':'Отменил. Этих записей в дневнике больше нет.')):null }
