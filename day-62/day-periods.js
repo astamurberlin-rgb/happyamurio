@@ -745,7 +745,6 @@ function renderArcEd(){
     '<div class="dp-goodh"><span>Хорошо, когда?..</span></div>'+   // v28 (Астамур 16:11): вопрос вместо «Что хорошо», «Больше лучше» справа убрано — видно по кнопке
     '<div class="dp-zbar" id="dpZBar" role="slider" tabindex="0" aria-label="Зона «хорошо»" aria-valuetext="'+GOOD[z.g]+'" style="--zl:'+(z.l*100)+'%;--zr:'+(z.r*100)+'%'+ringVars()+'">'+
       '<span class="dp-zone" style="left:'+zLeft(z.l)+'"><b>хорошо</b></span></div>'+ticksHtml(m)+
-    '<div class="dp-zends"><span>'+esc(lvWord(m,0))+'</span><span>'+esc(lvWord(m,n-1))+'</span></div>'+
     '<h3 class="dp-lvh">Ступени</h3>'+shapeHtml(m)+'<div class="dp-lvs" id="dpLvs">'+rows+'</div>';   // v45.2: «Убрать из периода» — корзина у названия
   if(AK) AK.paint(arcIdx);
 }
@@ -789,7 +788,12 @@ function zFrac(x,r){ return (x-r.left-ZI)/Math.max(1,r.width-2*ZI) }
 function ticksHtml(m){
   var n=lvN(m), h=''; if(n<2||n>21) return '';
   for(var i=0;i<n;i++) h+='<i style="left:'+zLeft(lvF(m,i))+'"></i>';
-  return '<div class="dp-ticks" aria-hidden="true">'+h+'</div>';
+  /* 01.12.2026 (Астамур, скрин: «вместо „нет“ и „очень“ на каждую чёрточку по цифре»): под каждой чёрточкой — номер ступени,
+     тот же, что в списке «Ступени» ниже (1…5, 0…10, −3…+3). Видно, напротив какой ступени стоит «хорошо».
+     Больше 11 ступеней — цифра через одну (крайние всегда), чтобы цифры не слипались */
+  var lb='', step=n>11?2:1;
+  for(var j=0;j<n;j++) if(j%step===0||j===n-1) lb+='<span style="left:'+zLeft(lvF(m,j))+'">'+esc(isStep(m)?numTxt(m,m.lo+j):String(j+1))+'</span>';
+  return '<div class="dp-ticks" aria-hidden="true">'+h+'</div><div class="dp-tnums" aria-hidden="true">'+lb+'</div>';
 }
 function zoneSet(f){
   var m=arcKey&&M(arcKey); if(!m) return;
@@ -876,7 +880,7 @@ function bindArcs(page){
     if(t.id==='dpArcName'){ fnFit(t); return }   // v34: поле по ширине текста, шестерёнка едет следом
     var m=M(arcKey); if(!m) return;
     if(t.dataset.dpW!=null){ var i=+t.dataset.dpW; m.w=(m.w||[]).slice(); m.w[i]=t.value; setLv(arcKey,i);
-      var e=document.querySelectorAll('#dpArcEd .dp-zends span'); if(e.length){ e[0].textContent=lvWord(m,0); e[1].textContent=lvWord(m,lvN(m)-1) } }
+    }
   });
   page.addEventListener('focusin',function(ev){ var t=ev.target; if(t.id==='dpNewArc'){ renderSug(); return } if(t.dataset&&t.dataset.dpW!=null&&arcKey) setLv(arcKey,+t.dataset.dpW) });
   page.addEventListener('focusout',function(ev){ if(ev.target.id==='dpNewArc') setTimeout(function(){ var n=document.getElementById('dpNewArc'); if(!n||document.activeElement!==n) closeSug() },0) });
