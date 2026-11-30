@@ -2073,10 +2073,34 @@
     {
      "key": "ref:potassium_mg",
      "unit": "mg",
-     "value": null,
-     "status": "missing",
+     "value": 48.1091,
+     "status": "value",
      "origin": "recipe_calculation",
-     "qualifier": "unknown"
+     "qualifier": "estimated"
+    },
+    {
+     "key": "ref:calcium_mg",
+     "unit": "mg",
+     "value": 5,
+     "status": "value",
+     "origin": "recipe_calculation",
+     "qualifier": "estimated"
+    },
+    {
+     "key": "ref:sodium_mg",
+     "unit": "mg",
+     "value": 1.4522,
+     "status": "value",
+     "origin": "recipe_calculation",
+     "qualifier": "estimated"
+    },
+    {
+     "key": "ref:iron_mg",
+     "unit": "mg",
+     "value": 0.0665,
+     "status": "value",
+     "origin": "recipe_calculation",
+     "qualifier": "estimated"
     }
    ],
    "portions": [],
@@ -2091,7 +2115,7 @@
       "url": null
      },
      {
-      "title": "Phan и соавт., 2019, таблицы 2 и 4, целый плод с кожурой",
+      "title": "Phan и соавт., 2019, таблицы 2–4, целый плод с кожурой",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6770449/"
      },
      {
@@ -2099,13 +2123,13 @@
       "url": "https://www.foodcomposition.co.nz/downloads/concise-14-edition.pdf"
      }
     ],
-    "method": "Показатели сырого целого плода × 2 и белого сахара × 0,8, сумма делится на 11. Для этих показателей у воды C40 в базе нули. Энергия из кДж / 4,184. Предполагается сохранение закладки.",
+    "method": "На партию: показатели 100 г целого свежего плода × 2 + белого сахара W24 × 0,8 + воды C40 × 8,2. Для воды приняты 820 г по балансу массы и справочный состав. Результат делится на 11. Энергия из кДж / 4,184. Расчёт предполагает сохранение закладки.",
     "recipe": "200 г свежего фейхоа с кожурой, 80 г сахара. Выход 1 100 г. После слива 860 г напитка и 240 г плодов с остатком жидкости. Масса добавленной воды отдельно не измерена.",
     "fruitContentPct": 21.818181818181817,
     "addedSugarPer100g": 7.2727272727272725
    },
    "limitations": [
-    "Расчёт на 100 г плодов вместе с напитком. Добавленный сахар по закладке — 7,27 г на 100 г."
+    "По рецепту внесено 80 г сахара на 1 100 г компота: 7,27 г добавленного сахара из 9,11 г общих сахаров на 100 г. Цинк по расчёту — 0,020 мг на 100 г. Минералы оценены со справочным составом воды."
    ],
    "eligibleForImport": true
   },
