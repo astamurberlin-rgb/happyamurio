@@ -3026,8 +3026,9 @@ var MealBot=(function(){
 
     var eatenApple=follow&&actRx(C.apple_already_eaten).exec(clean(mixed[1]));
     if(eatenApple) return withSwap(chat,S,Object.assign({},m,{text:eatenApple[1]+' на завтрак'}))+p(esc(follow));
+    if(follow&&says('record_denial',clean(mixed[1]))) return p(esc(follow));
     if(follow&&SP&&(SP.eaten(mixed[1])||says('record_meal',clean(mixed[1]))||says('meal_intent',clean(mixed[1])))&&/\d/.test(SP.numbers(mixed[1])))
-      return withSwap(chat,S,Object.assign({},m,{text:mixed[1]}))+p(esc(follow));
+      return withSwap(chat,S,Object.assign({},m,{text:mixed[1].replace(new RegExp(C.record_meal,'g'),' ').replace(/\s+/g,' ').trim()}))+p(esc(follow));
     if(follow&&isFood(mixed[1])&&/\d/.test(SP?SP.numbers(mixed[1]):mixed[1])){
       var food=mixed[1].trim().replace(/[,.!?]+$/,'');
       S.healthFood=S.healthFood||[]; S.healthFood.push(food);

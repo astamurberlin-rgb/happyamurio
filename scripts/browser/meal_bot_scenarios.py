@@ -2935,3 +2935,11 @@ ACTS += [
  dict(id="Кс6-05-вода",clock=D,setup="()=>{var id='bls:N110000';blsUse(id);if(!FOODS[id])throw Error('Нет питьевой воды BLS');DB.taps.push({k:'chat1water',t:'Вода',fid:id,q:200,u:'мл',g:200,libraryConfirmed:true});return true}",msgs=["нажми счётчик вода","отмени"],reply="Отменил: вернул как было",ok="()=>tapCount('chat1water')===0&&day(curDate).items.length===0"),
  dict(id="Кс6-05-вода-рядом",clock=D,setup="()=>{var id='bls:N110000';blsUse(id);if(!FOODS[id])throw Error('Нет питьевой воды BLS');DB.taps.push({k:'chat1water',t:'Вода',fid:id,q:200,u:'мл',g:200,libraryConfirmed:true});return true}",msgs=["нажми счётчик вода"],ok="()=>tapCount('chat1water')===1&&day(curDate).items.length===1&&day(curDate).items[0].g===200"),
 ]
+
+# --- Codex, чат 1: явная запись в конце пищевой части вопроса ---
+S += [
+ dict(id="Кс7-27-чат1-запиши-в-конце",clock=D,mode="rec",msgs=["банан 100 г запиши, а с метформином можно"],want=[("банан",100)],reply="врач",exclude_reply="Продукт не найден"),
+ dict(id="Кс7-27-чат1-внеси-в-конце",clock=D,mode="rec",msgs=["банан 100 г внеси, а с варфарином можно"],want=[("банан",100)],reply="врач",exclude_reply="Продукт не найден"),
+ dict(id="Кс7-27-чат1-не-запиши",clock=D,mode="none",msgs=["не запиши банан 100 г, а с метформином можно"],want=[],reply="врач",exclude_reply="Записать банан"),
+ dict(id="Кс7-27-чат1-не-записывай",clock=D,mode="none",msgs=["не записывай банан 100 г, а с инсулином можно"],want=[],reply="врач",exclude_reply="Записать банан"),
+]
