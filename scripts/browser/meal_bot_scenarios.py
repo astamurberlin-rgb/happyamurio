@@ -2441,7 +2441,7 @@ FASTON = "()=>!!(DB.mealRules&&DB.mealRules.fast&&DB.mealRules.fast.on)"
 ANY = "()=>Object.values(DB.days).some(d=>(d.items||[]).length>0)"
 OWNSET = "()=>{const v={kcal:200,prot:15,fat:10,carb:18};const old=(DB.foods||[]).find(f=>f.n==='Сырники');if(old)MealProductEditor.quickEdit(old.id,v);else MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}"   # тот же продукт между сценариями: удалить его из хранилища на лету нельзя (adoptRemote)
 # свои продукты для сценариев «свой продукт первым»: «Мои продукты» очищаются и заводятся заново
-OWN1ST = "()=>{DB.foods=[];rebuildLib();save();saveNow();const v={kcal:200,prot:15,fat:10,carb:18};MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}"
+OWN1ST = "async()=>{DB.foods=[];rebuildLib();save();saveNow();const doc=MealBoot.store.doc('products');await doc.putMany(doc.all().filter(r=>{const k=JSON.parse(r.id);return k[0]==='l'&&k[1]==='foods'}).map(r=>({id:r.id,deleted:true})));const v={kcal:200,prot:15,fat:10,carb:18};MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}"
 OWN2 = OWN1ST.replace("MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}})", "MealProductEditor.quick({name:'Сырники мамины',per100:v,por:{'шт':60}});MealProductEditor.quick({name:'Сырники бабушкины',per100:v,por:{'шт':60}})")
 LASTFOOD = "()=>{const it=day(curDate).items||[];const x=it[it.length-1];return !!x&&!!FOODS[x.fid]&&FOODS[x.fid].n==='%s'&&Math.round(x.g)===%d}"
 CTRLAST = "()=>{const it=day(curDate).items||[];const x=it.filter(y=>!y.nb).pop();return !!x&&(%s)}"
