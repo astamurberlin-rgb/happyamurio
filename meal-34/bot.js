@@ -3160,7 +3160,7 @@ var MealBot=(function(){
         sg.some(function(x,i){ var nx=fixes(nrm(x)); if(DEFER.some(function(d){ return d[0].test(nx) })){ cutAt=i; return true } return false });
         var keepT=cutAt>0?sg.slice(0,cutAt).join(', '):'';
         if(keepT&&tokensOf(keepT.toLowerCase().replace(FILL,' ')).length){
-          var hD; NEST++; try{ hD=handle(chat,S,{kind:'text',text:keepT,eaten:m.eaten,noDefer:true,at:m.at,inbox:m.inbox,dry:m.dry,onlyAsk:m.onlyAsk}) } finally { NEST-- }
+          var hD; NEST++; try{ hD=handle(chat,S,{kind:'text',text:keepT,eaten:m.eaten,noDefer:true,at:m.at,inbox:m.inbox,dry:m.dry,onlyAsk:m.onlyAsk,noAsk:m.noAsk}) } finally { NEST-- }
           if(m.dry) return hD&&hD.dry?hD:{dry:1,clean:true,n:0};
           return hD+'<p class="mlHint">Дальше не разобрал: «'+esc(sg.slice(cutAt).join(', '))+'» — '+esc(why[1])+'. Это не записал. Скажи проще: продукт и вес.</p>';
         }
@@ -3271,6 +3271,7 @@ var MealBot=(function(){
       var allEn=ready.concat(asks), cpL=[]; allEn.forEach(function(en){ var cp=en.line.comp; if(cp&&!cp.ok&&cpL.indexOf(cp)<0) cpL.push(cp) });
       var cp0=cpL.filter(function(cp){ return cp.lines.length>1&&cp.lines.every(function(l){ return l.fid&&l.g>0&&(!l.ask||l.ask==='meal') }) })[0];
       if(cp0) splitTotal(cp0);   // части стали понятны только сейчас («творог» — какой?): названный вес всего блюда — тот же
+      if(cp0&&m.noAsk) cp0=null;   // старая диктовка шортката: не предлагать, части уйдут в «не записал» (30.11.2026)
       if(cp0){
         if(m.dry) return {dry:1,clean:false,n:0};
         S.offer={inbox:m.inbox||null,at:m.at||null,raw:RAW0,src:cp0.src,key:cp0.key,n:cp0.n||1,eaten:EATEN,weighed:WEIGHED,left:LEFT,parts:cp0.lines.map(function(l){ return {fid:l.fid,q:l.q,u:l.u,g:l.g} }),alt:cp0.alt&&!restN0(allEn,cp0,miss)&&!takeTimes(nrm(RAW0),now).hits.length?cp0.alt.text:null};
@@ -3310,6 +3311,14 @@ var MealBot=(function(){
       return p('Не нашёл здесь еды. Ничего не записал.');
     }
     /* то же сообщение второй раз подряд за две минуты — возможно, повтор, а не вторая порция */
+    /* Диктовка шортката старше трёх дней (решение Астамура 30.11.2026): понятное записать, о непонятном не спрашивать —
+       назвать одной строкой, чтобы старые вопросы не висели неделями и не держали очередь */
+    var oldH='';
+    if(m.noAsk&&asks.length){
+      oldH='<p class="mlHint">Диктовка старше трёх дней, поэтому не спрашиваю. Не записал: «'+esc(asks.map(function(en){ var l=en.line; return String(l.name||l.spoken||l.raw||'').replace(/\s+/g,' ').trim() }).filter(Boolean).join('», «'))+'». Если нужно, скажи это здесь с весом и днём.</p>';
+      asks=[];
+      if(!ready.length&&!miss.length) return specH+othH+oldH;
+    }
     var key=bare, h=specH;
     if(!m.inbox&&S.last&&S.last.key===key&&now-S.last.at<120000&&ready.length&&!S.pend.length){
       ready.forEach(function(en){ en.line.ask='again' }); S.pend=ready.concat(asks); return askHTML(S);
@@ -3351,7 +3360,7 @@ var MealBot=(function(){
     /* новое неясное — вперёд: человек сейчас об этом; прежний вопрос вернётся следом */
     var waiting=S.pend.length;
     if(asks.length){ S.pend=asks.concat(S.pend) }
-    h+=othH;
+    h+=othH+oldH;
     if(S.pend.length) h+=askHTML(S)+phrasePart(S.pend[0].phraseId,S.pend.length>1&&!inlinePhrase(S,S.pend[0])?'<p class="mlHint">Потом спрошу ещё: '+(S.pend.length-1)+'.</p>':'');
     if(phraseId&&!S.phrases[phraseId].inline)h+='<div class="mbPhraseFooter" data-phrase-footer="'+esc(phraseId)+'">'+chips([['cancelPhrase:'+phraseId,'Отменить']])+'</div>';
     return h;
