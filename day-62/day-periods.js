@@ -1149,7 +1149,7 @@ function bind(){
     if((b=ev.target.closest('[data-dp-addlv]'))){ var am2=arcKey&&M(arcKey); if(!am2||(typeof writeGuard==='function'&&writeGuard())) return;
       if(isStep(am2)){ var sh2=shapeOf(am2); sh2.top+=1; setShape(arcKey,sh2); return }
       if(am2.w.length>=SMOOTH_MAX) return; convertRecs(arcKey,{kind:'smooth'}); am2.w=am2.w.slice(); am2.w.push(''); delete pv[arcKey]; store(); renderPeriod(); after();
-      var ni2=document.querySelector('#dpLvs [data-dp-w="'+(am2.w.length-1)+'"]'); if(ni2) try{ ni2.focus({preventScroll:false}) }catch(_){ ni2.focus() }
+      var ni2=document.querySelector('#dpLvs [data-dp-w="'+(am2.w.length-1)+'"]'); if(ni2) try{ ni2.focus({preventScroll:true}) }catch(_){ ni2.focus() }   // подъём над клавиатурой делает day-keyboard.js — без второго рывка
       return }
     if((b=ev.target.closest('[data-dp-dellv]'))){ var am3=arcKey&&M(arcKey); if(!am3||isStep(am3)||am3.w.length<=2||(typeof writeGuard==='function'&&writeGuard())) return;
       var di=+b.dataset.dpDellv, k3=arcKey, before=am3.w.slice(), past0=JSON.stringify(am3.past||null);

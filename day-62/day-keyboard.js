@@ -41,10 +41,17 @@
 
       const rect = editorRect(field, bottom - top);
       if (rect.top >= top && rect.bottom <= bottom) continue;
-      const shift = rect.height > bottom - top
+      // 01.12.2026 (Астамур: «плохо работает подтягивание… не симпатично»): поле не ставим в центр рывком, а мягко
+      // доводим ровно до видимого края — экран сдвигается на столько, сколько нужно, и без скачка.
+      const shift = rect.height > bottom - top || rect.top < top
         ? rect.top - top
-        : (rect.top + rect.bottom - top - bottom) / 2;
-      scroller.scrollTop += shift;
+        : rect.bottom - bottom;
+      const to = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight, scroller.scrollTop + shift));
+      if (Math.abs(to - scroller.scrollTop) < 2) continue;
+      if (scroller._dayKbTo != null && Math.abs(scroller._dayKbTo - to) < 2) continue;  // уже едем туда — не дёргать заново
+      scroller._dayKbTo = to;
+      try { scroller.scrollTo({ top: to, behavior: 'smooth' }); } catch (_) { scroller.scrollTop = to; }
+      setTimeout(() => { if (scroller._dayKbTo === to) scroller._dayKbTo = null; }, 400);
     }
   }
 
