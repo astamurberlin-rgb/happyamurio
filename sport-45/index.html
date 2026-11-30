@@ -10317,15 +10317,15 @@ function wfCatRefresh(form){
  const list=box.querySelector('.wf-cat-list');
  // Каталог виден, пока собираешь новую (открыл пустой); у готовой — появляется, когда начинаешь печатать.
  // Без поиска — первые 12 и «Показать все», чтобы кнопки внизу списка не уезжали за сотню строк.
- if(!q.trim()&&box.dataset.open!=='1')list.innerHTML='';
- else{const found=templateExerciseResults(q),all=q.trim()||box.dataset.all==='1',shown=all?found:found.slice(0,12);
+ if(!q.trim()&&!wfFiltersOn()&&box.dataset.open!=='1')list.innerHTML='';
+ else{const found=wfCatFound(q),all=q.trim()||box.dataset.all==='1',shown=all?found:found.slice(0,12);
   list.innerHTML=found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>';}
  const actions=form.querySelector('.template-actions');if(actions)actions.hidden=!count;
 }
 function wfCatInstall(){
  const form=document.getElementById('template-form');if(!form||form.querySelector('.wf-cat'))return;
  const add=form.querySelector(':scope > [data-action="add-template-item"]');
- const html=`<div class="wf-cat"><p class="wf-cat-label"></p><label class="search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label><div class="wf-cat-list exercise-list"></div></div>`;
+ const html=`<div class="wf-cat"><p class="wf-cat-label"></p><div class="library-search-row picker-search-row wf-cat-searchrow"><label class="search library-search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="template-picker-filters">${pickerFiltersMarkup()}</div><div class="wf-cat-list exercise-list"></div></div>`;
  if(add)add.outerHTML=html;else{const items=form.querySelector('#template-items');if(!items)return;items.insertAdjacentHTML('afterend',html);}
  if(!form.dataset.id){const h=form.closest('.sheet')?.querySelector('.sheet-top h2,.sheet-top h1,.sheet-top .sheet-title');if(h&&/Создать/.test(h.textContent))h.textContent='Новая тренировка';}
  form.querySelector('.wf-cat').dataset.open=wfCatFormIds(form).length?'0':'1';
@@ -10348,8 +10348,8 @@ window.addEventListener('click',ev=>{
 // Готовая тренировка: тот же поиск с ＋, лист не закрывается — можно добавить несколько подряд.
 wfPlanAddPicker=function(id){
  const ids=()=>(wfPlanTemplate(id)?.items||[]).map(i=>i[0]);
- const list=q=>{const have=ids(),found=templateExerciseResults(q).slice(0,120);return `<div class="exercise-list">${found.map(e=>wfCatRow(e,have.includes(e.id),'wfd-multi-add')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`;};
- openSheet('Добавить упражнения',`<label class="search">${icon('magnifying-glass')}<input id="wf-plan-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
+ const list=q=>{const have=ids(),found=wfCatFound(q).slice(0,120);return `<div class="exercise-list">${found.map(e=>wfCatRow(e,have.includes(e.id),'wfd-multi-add')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`;};
+ openSheet('Добавить упражнения',`<div class="library-search-row picker-search-row"><label class="search library-search">${icon('magnifying-glass')}<input id="wf-plan-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="picker-filters">${pickerFiltersMarkup()}</div><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
  const input=document.getElementById('wf-plan-search');input?.addEventListener('input',()=>{document.getElementById('wf-plan-results').innerHTML=list(input.value);});
  wfPlanMultiList=list;
 };
@@ -10364,6 +10364,16 @@ window.addEventListener('click',ev=>{
 },true);
 // Название не вписал — тренировка сохраняется как «Моя тренировка» (подсказка в поле), без ошибки «заполните поле».
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('#template-form .template-actions [type=submit]');if(!b)return;const f=b.form,t=f?.elements.title;if(t&&!t.value.trim())t.value=t.placeholder||'Моя тренировка';},true);
+
+// Фильтр у поиска (Астамур 30.11.2026, комментарий в лаборатории: «нужен тоже фильтр») — тот же, что в Каталоге:
+// группа → группы мышц → оборудование, выбор общий с Каталогом.
+function wfFiltersOn(){return (typeof librarySport!=='undefined'&&librarySport!=='all')||(typeof libraryMuscle!=='undefined'&&libraryMuscle!=='all')||(typeof category!=='undefined'&&category!=='all');}
+function wfCatFound(q){const ok=new Set(filteredExercises(String(q||'').trim()).map(e=>e.id));return templateExerciseResults(q).filter(e=>ok.has(e.id));}
+{const refreshPickerBeforeCat=refreshPicker;
+ refreshPicker=function(){refreshPickerBeforeCat();
+  const form=document.getElementById('template-form');if(form?.querySelector('.wf-cat'))wfCatRefresh(form);
+  const box=document.getElementById('wf-plan-results');if(box&&wfPlanMultiList){const y=box.scrollTop;box.innerHTML=wfPlanMultiList(document.getElementById('wf-plan-search')?.value||'');box.scrollTop=y;}
+ };}
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
