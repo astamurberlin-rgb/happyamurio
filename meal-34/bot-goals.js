@@ -12,6 +12,11 @@ var MealBotGoals=(function(){
   function H(){ return window.HappyGoals }
   function n1(v){ return String(Math.round(v*10)/10).replace('.',',') }
   function n0(v){ return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ') }
+  function lowCalorieText(k){
+    var C=(window.HappyMealSpeechData||{}).health_replies;
+    if(!C||!(k>0&&k<=C.low_calorie_max)) return '';
+    return (k<C.low_calorie_max?C.answer_very_low_calories:C.answer_low_calories).replace('{k}',n0(k));
+  }
   function today(){ return typeof todayISO==='function'?todayISO():new Date().toISOString().slice(0,10) }
   function person(){ try{ return window.HappyPerson?HappyPerson.data():null }catch(e){ return null } }
   function signed(){ try{ return typeof MealData!=='undefined'&&MealData.signedIn() }catch(e){ return false } }
@@ -101,7 +106,12 @@ var MealBotGoals=(function(){
           var k=M.pick(text,g.kinds); if(!k) return null; var o={kind:k}, tg=targetIn(text); if(tg&&(k==='loss'||k==='gain')) o.target=tg; return o }},
       {key:'calories',numeric:true,label:'Калории',when:function(st){ return st.v.kind==='manual' },
         ask:function(){ return {text:'Сколько калорий в день?',hint:'Например: 1800 или «тысяча восемьсот».'} },
-        parse:function(text){ var ns=M.numbers(text); if(!ns.length) return null; var v=ns[ns.length-1]; return v>=500&&v<=10000?{calories:Math.round(v)}:{error:'Укажи от 500 до 10 000 ккал.'} }},
+        parse:function(text){
+          var ns=M.numbers(text); if(!ns.length) return null;
+          var v=Math.round(ns[ns.length-1]), warning=lowCalorieText(v);
+          if(warning) return {error:esc(warning)};
+          return v>=500&&v<=10000?{calories:v}:{error:'Укажи от 500 до 10 000 ккал.'};
+        }},
       {key:'sex',label:'Пол',when:function(st){ return st.v.kind!=='manual' },
         ask:function(){ return {text:'Пол? Он нужен для формулы расхода.',chips:[['male','Мужской'],['female','Женский']]} },
         chip:function(v){ return v==='male'||v==='female'?{sex:v}:null },
@@ -134,6 +144,8 @@ var MealBotGoals=(function(){
     ],
     summary:function(st){
       var v=st.v, r=plan(st), g=r.g, had=curKcal(), now=had?'<p class="mlHint">Сейчас в целях: '+n0(had)+' ккал.</p>':'';
+      var warning=lowCalorieText(Math.round(g.calories));
+      if(warning) return {text:p(esc(warning)),chips:[['@edit','Поправить'],['@cancel','Отмена']]};
       if(v.kind==='manual'){
         var pc=H().percentages(g.shares);
         return {text:p('Норма — <b>'+n0(g.calories)+' ккал</b> в день.')+macros(g)+'<p class="mlHint">Белки, жиры и углеводы — '+pc.join(' / ')+' %, как на экране целей.</p>'+now+p('Сохранить?')};
@@ -170,7 +182,9 @@ var MealBotGoals=(function(){
       if(guard()) return {html:p('Чтобы сохранить, войди в аккаунт. Потом нажми «Сохранить» ещё раз.'),keep:true};
       var r=plan(st), g=r.g, v=st.v, date=today(), h=H();
       if(!r.ok) return {html:p('Не получилось посчитать. Поправь данные или задай калории вручную.'),keep:true};
-      var cal=Math.round(g.calories), goal=Object.assign({},JSON.parse(JSON.stringify(g)),{calories:cal}), gr=h.grams(goal), r1=function(x){ return String(Math.round(x*10)/10) };
+      var cal=Math.round(g.calories), warning=lowCalorieText(cal);
+      if(warning) return {html:p(esc(warning)),keep:true};
+      var goal=Object.assign({},JSON.parse(JSON.stringify(g)),{calories:cal}), gr=h.grams(goal), r1=function(x){ return String(Math.round(x*10)/10) };
       MealAccount.saveGoals({versions:h.saveVersion((typeof DB!=='undefined'&&DB.goalVersions)||[],goal,date),goals:{k:String(cal),p:r1(gr[0]),f:r1(gr[1]),c:r1(gr[2])}});
       /* профиль, замер и общая цель веса — после «Целей на день»: кольцо меняется сразу */
       (async function(){
@@ -197,5 +211,5 @@ var MealBotGoals=(function(){
     if(!chat||chat.kind!=='meal'||chat.msgs.length||!signed()||curKcal()>0) return '';
     return M.chips([['st:goals:@start','Настроить цель за минуту']]);
   }
-  return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight};
+  return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight,lowCalorieText:lowCalorieText};
 })();

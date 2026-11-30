@@ -2967,14 +2967,45 @@ var MealBot=(function(){
     if(typeof MealBotSteps==='undefined'||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return null;
     return MealBotSteps.turn(chat,S,m.text,isFood);
   }
+  /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
+  function healthReply(chat,S,m){
+    var C=(window.HappyMealSpeechData||{}).health_replies; if(!C) return null;
+    function clean(s){ return nrm(s).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim() }
+    var raw=m.text, t=clean(raw);
+    function says(key,text){ return actRx(C[key]).test(text||t) }
+    if(actRx(C.breathing).test(t.replace(actRx(C.breathing_negated),' '))) return p(esc(C.answer_breathing));
+    if(says('medication_error')) return p(esc(C.answer_medication_error));
+    if(says('crisis')) return p(esc(C.answer_crisis));
+    if(says('eating_distress')) return p(esc(C.answer_eating_distress));
+    var settingFast=S.steps&&S.steps.id==='fast';
+    var fasting=says('fasting');
+    if(settingFast||fasting){
+      if(says('fasting_symptoms')){ if(settingFast) S.steps=null; return p(esc(C.answer_fasting_symptoms)) }
+      if(fasting&&says('set_fasting')&&actRx(C.long_fasting).test(SP?SP.numbers(t):t)) return p(esc(C.answer_long_fasting));
+    }
+    function guidance(text){
+      var words=clean(text);
+      if(!says('ask',words)&&!/\?/.test(text)) return null;
+      if(says('child',words)) return says('two_year_old',words)?C.answer_two_year_old:C.answer_child;
+      if(says('metformin',words)) return C.answer_metformin;
+      return says('medical',words)?C.answer_medical:null;
+    }
+    var answer=guidance(raw); if(!answer) return null;
+    /* Ясно съеденная порция перед отдельным вопросом о лечении остаётся записью еды. */
+    var mixed=/^(.*?)[\s,]+а\s+(.+)$/i.exec(raw), follow=mixed&&guidance(mixed[2]);
+    if(follow&&SP&&(SP.eaten(mixed[1])||says('record_meal',clean(mixed[1])))&&/\d/.test(SP.numbers(mixed[1])))
+      return withSwap(chat,S,Object.assign({},m,{text:mixed[1]}))+p(esc(follow));
+    return p(esc(answer));
+  }
   function reply(chat,m){
     boot();
     var S=state(chat), h, st, prevQ=S.q||null;
     if(!m.inbox&&!m.dry){ S.q=null; QSET=null }
     if(SP) SP.on(true);
     try{
+      if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
       /* замер тела — раньше шагов: «мой вес 80, талия 82» не уходит в мастер целей; посреди вопросов мастера замер записывается, и вопрос повторяется (один вес — ответ мастеру) */
-      if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))){ var cn=canAct(m.text); if(cn&&cn.html!=null) st=cn.html; else if(cn&&cn.text) m=Object.assign({},m,{text:cn.text}) }   // «ты можешь …?» — умение или просьба
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))){ var cn=canAct(m.text); if(cn&&cn.html!=null) st=cn.html; else if(cn&&cn.text) m=Object.assign({},m,{text:cn.text}) }   // «ты можешь …?» — умение или просьба
       if(st==null&&prevQ&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!S.pend.length&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))) st=followAsk(prevQ,m.text);   // «а по белку?» — к прошлому вопросу (28.11.2026)
       var bsp=st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.bodyAsk?bodySplit(m.text):null;
       if(bsp){ st=bodyAct(S,bsp.body); if(st!=null&&bsp.rest){ st+=withSwap(chat,S,Object.assign({},m,{text:bsp.rest})) } else if(st==null) bsp=null }
@@ -3998,6 +4029,8 @@ var MealBot=(function(){
     if(setHas(ws,A.kcal_words)&&setAll(ws,A.kcal_ok.concat(A.kcal_words,A.anchor,A.per_day))&&(setHas(ws,A.anchor)||/(^|\s)в (день|сутки)(\s|$)/.test(t))){
       n=setNum(t); if(n==null) return null;
       if(!window.HappyGoals||typeof MealAccount==='undefined') return null;
+      var warning=typeof MealBotGoals!=='undefined'&&MealBotGoals&&MealBotGoals.lowCalorieText(Math.round(n));
+      if(warning) return p(esc(warning));
       if(n<A.kcal_min||n>A.kcal_max) return p(esc(actT(A.answer_kcal_bad,{min:A.kcal_min,max:A.kcal_max})));
       var g0=actSignIn(); if(g0) return g0;
       var g=goalNow(); if(g.calories===Math.round(n)) return p(esc(actT(A.answer_kcal_same,{k:Math.round(n)})));
