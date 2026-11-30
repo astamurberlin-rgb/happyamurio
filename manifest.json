@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-11-24.2",
-  "updated": "2026-11-24",
+  "revision": "2026-11-30.1",
+  "updated": "2026-11-30",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -91,17 +91,17 @@
       "firstReader": "Happy Meal 31.1 and later (desserts2 adapter, per-record revision); Meal 25–30 and 31.0 keep desserts 1.1"
     },
     "sweet-preserves": {
-      "version": "1.0.0",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/14ad8718f2302703b2c8b5d3e1172e87264b45c3/data/sweet-preserves-1.0.json",
+      "version": "1.1.0",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/96341c5fd368067a9b46926d10d81ad5b846c9ff/data/sweet-preserves-1.1.json",
       "encoding": "json",
-      "bytes": 56736,
-      "sha256": "953498169a3a4b7a84644281d03c3e79d0be41b3bdf143c45b162c3d8650c668",
-      "foodCount": 27,
-      "ownCards": 7,
+      "bytes": 66398,
+      "sha256": "f9cc042a24fad93b961abd62462265532b579122d086db08aa4bec3d6b8aa8f8",
+      "foodCount": 30,
+      "ownCards": 10,
       "collectionMarks": 20,
       "schema": "happy-independent-food-library/1.0",
       "author": "ChatGPT",
-      "date": "2026-11-14",
+      "date": "2026-11-30",
       "notes": "data/SWEET-PRESERVES.md",
       "firstReader": "Happy Meal 33.3 and later (preserves.js)"
     },
