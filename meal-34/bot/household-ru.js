@@ -5,7 +5,7 @@ window.HappyMealSpeechData={
  "diary_corrections": {
  "number_restart_signal": "(?:^|\\s)ой(?=[,\\s]|$)",
  "number_restart": "\\b\\d+(?:[.,]\\d+)?\\s*[,]?\\s*ой[,\\s]+(?=\\d)",
- "past_replacement": "^([а-яё]+)\\s+был[аои]?\\s+(?:на самом деле\\s+)?(.+)$",
+ "past_replacement": "^([а-яё]+)\\s+был[аои]?\\s+на самом деле\\s+(.+)$",
  "answer_correct_undo": "Отменил поправку: вернул прежнюю запись.",
  "sugar_item": "^сахар(?:\\s|$)",
  "answer_sugar_removed": "Убрал сахар",
