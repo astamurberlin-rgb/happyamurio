@@ -100,6 +100,7 @@ var MealSpeech=(function(){
     if(!T.length) return null;
     P.some(function(e){
       var all=(e.all||[]).map(function(x){ return new RegExp(x) }), opt=(e.opt||[]).map(function(x){ return new RegExp(x) });
+      if(e.explicit&&bare) return false;
       if(e.not&&new RegExp(e.not).test(full)) return false;
       if(!all.every(function(re){ return T.some(function(t){ return re.test(t) }) })) return false;
       if(!T.every(function(t){ return all.concat(opt).some(function(re){ return re.test(t) }) })) return false;
@@ -238,6 +239,14 @@ var MealSpeech=(function(){
     s=s.replace(/(^|\s)(я|сам|сама)\s+(?:одна|один|одни)(?=\s)/g,'$1$2');
     s=s.replace(/(\S)\s+да\s+(?=(?:я|сам|сама)\s)/g,'$1 ');   // «съели, да я одна всё съела» — «да» не еда   // «я одна всё съела» — не число (Т3, 25.11.2026)
     s=s.replace(CARDRE,function(m,a,run,off){ if(/\sна\s*$/.test(s.slice(0,off)+a)&&/^пар/.test(run)) return m; return a+numberRun(run) });
+    /* Названный общий вес сильнее числа штук; «по» — вес каждой штуки.
+       Слова и границы оборотов хранятся в словаре. */
+    (D.quantity_weights||[]).forEach(function(r){
+      s=s.replace(new RegExp(r.match,'g'),function(m,a,n,food,context,g){
+        var total=r.each?num(n)*num(g):num(g);
+        return a+food+(context||'')+' '+out(total)+' г';
+      });
+    });
     s=s.replace(/(\d+(?:,\d+)?)\s+с\s+половиной(?=\s)/g,function(m,n){ return out(num(n)+0.5) }).replace(/(\d+(?:,\d+)?)\s+с\s+четвертью(?=\s)/g,function(m,n){ return out(num(n)+0.25) });
     /* числа-ловушки (разбор отчёта GPT, тема Т3, решение Астамура 25.11.2026):
        «килограмм без ста граммов» — 900 г, «литр без ста» — 900 мл; «сорок штук, господи, граммов сорок» — 40 г: то же число, мера поменялась на граммы;

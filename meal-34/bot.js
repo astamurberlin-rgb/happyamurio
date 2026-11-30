@@ -1801,7 +1801,10 @@ var MealBot=(function(){
     var n=null;
     if(l.count) n=l.count; else if(!l.explicit) n=1;
     else if(l.u===c.u){ var r=l.q/c.q; if(Math.abs(r-Math.round(r))<0.01) n=Math.round(r) }
-    if(n==null){ var g=gramsFor(c.fid,l.q,l.u), r2=g/cg; if(r2>=0.97&&Math.abs(r2-Math.round(r2))<=0.03*Math.round(r2)) n=Math.round(r2) }
+    if(n==null){ var g=gramsFor(c.fid,l.q,l.u), r2=g/cg;
+      // Явные граммы и миллилитры сохраняются точно: 195 мл не превращаются в чашку 200 мл.
+      var fits=l.u==='г'||l.u==='мл'?Math.abs(g-Math.round(r2)*cg)<0.01:r2>=0.97&&Math.abs(r2-Math.round(r2))<=0.03*Math.round(r2);
+      if(fits) n=Math.round(r2) }
     return {c:c,n:(n>=1&&n<=30)?n:0,g:cg};
   }
   function setGrams(l,g){ l.q=g; l.u='г'; l.g=gramsFor(l.fid,g,'г'); l.explicit=true }
