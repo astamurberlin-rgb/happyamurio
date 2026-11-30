@@ -39,6 +39,7 @@ for token, value in (
     ("__VERDICTS__", embed(verdicts)),
     ("__USAGE__", embed(data("usage.json"))),
     ("__FAST__", embed(data("fast.json"))),
+    ("__IMAGES__", embed(data("images.json"))),
     ("__D3__", '<script src="./assets/d3.min.js?v=7.9.0"></script>'),
     ("__VERSION__", meta["version"]),
     ("__UPDATED__", meta["updated"]),
