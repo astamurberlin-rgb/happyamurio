@@ -88,6 +88,10 @@ var MealSpeech=(function(){
   function missing(word){
     var w=nz(word); return ((D&&D.known_missing)||[]).some(function(e){ return new RegExp(e.said).test(w)&&!hasDish(new RegExp(e.unless_in_base)) });
   }
+  function notFoodName(text){
+    var name=nz(text).trim();
+    return ((D&&D.non_food_names)||[]).some(function(pattern){ return new RegExp(pattern).test(name) });
+  }
   /* напитка нет в базе («компот из фейхоа», «узвар»): похожие того же вида — поисковые слова из словаря (missing_similar, решение Астамура 24.11.2026) */
   function similarKind(word){
     var w=nz(word), e=((D&&D.missing_similar)||[]).filter(function(x){ return new RegExp(x.said).test(w) })[0];
@@ -452,7 +456,7 @@ var MealSpeech=(function(){
   }
   build();
   return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
-    wordForms:function(){ return (D&&D.dish_word_forms)||[] }, advice:function(){ return (D&&D.dish_advice)||null }, recipe:recipe, generic:generic, composite:composite, partAs:partAs, missing:missing, similarKind:similarKind, pin:pin, eaten:eaten, weighed:weighed, cooked:cooked, unitKnown:function(t){ return U2[t]||null }, choice:function(){ return CHOICE },
+    wordForms:function(){ return (D&&D.dish_word_forms)||[] }, advice:function(){ return (D&&D.dish_advice)||null }, recipe:recipe, generic:generic, composite:composite, partAs:partAs, missing:missing, notFoodName:notFoodName, similarKind:similarKind, pin:pin, eaten:eaten, weighed:weighed, cooked:cooked, unitKnown:function(t){ return U2[t]||null }, choice:function(){ return CHOICE },
     otherEater:function(){ return D&&D.other_eater },
     on:function(v){ active=!!v }, isOn:function(){ return active },
     marks:{approx:'≈',fac:{'⊕':1.5,'⊘':0.8},vague:{'▽':0.5,'◇':1,'△':1.5},own:'⊙',all:/[≈⊕⊘▽◇△⊙]/g}};
