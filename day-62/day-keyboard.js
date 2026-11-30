@@ -6,6 +6,10 @@
   const frames = '.app, .ask, .imp, .icLayer, .hs-page, .hs-sheet-layer, dialog';
   let fittedFrame = null;
   let pending = 0;
+  // 01.12.2026 (Астамур, скрин: нижнее меню и диск «Сохранить» поднялись над клавиатурой и закрыли заметку): во встроенном
+  // окне (в том числе в приложении Claude) клавиатура не перекрывает страницу, а сжимает её — тогда меню всё равно прячем.
+  // Признак: поле ввода в фокусе, и высота окна стала заметно меньше самой большой, что была.
+  let tallest = window.innerHeight;
 
   function activeEditor() {
     const field = document.activeElement;
@@ -79,8 +83,12 @@
     const frame = field?.closest(frames);
     const visibleHeight = viewport.height;
     const layout = document.body.getBoundingClientRect();
+    tallest = Math.max(tallest, window.innerHeight);
     if (!frame || Math.abs(viewport.scale - 1) > 0.01 || layout.height - visibleHeight <= 1) {
       fitFrame(null);
+      const squeezed = !!field && Math.max(window.innerHeight, visibleHeight) < tallest - 120;
+      document.body.classList.toggle('day-keyboard-open', squeezed);
+      if (squeezed && frame) revealEditor(field, frame, viewport.offsetTop, viewport.offsetTop + visibleHeight);
       return;
     }
 
