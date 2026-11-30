@@ -3078,11 +3078,56 @@ var MealBot=(function(){
     return h;
   }
   /* ответ «да» или свои граммы на предложение по диктовке шортката — тоже в момент той диктовки */
+  /* Codex, чат 2: количество с «минус», решение Астамура 30.11.2026.
+     Отдельное подтверждение только для начального «минус N г продукта»;
+     обычные поправки, вопросы и даты остаются в прежних обработчиках. */
+  function quantityData(){ return (window.HappyMealSpeechData||{}).quantity_operators||{} }
+  function quantityText(t,g,food){ return t.replace(/\{g\}/g,String(g)).replace(/\{food\}/g,food||'') }
+  function quantityDecision(chat,S,action){
+    var q=S.quantityMinus; if(!q||['add','remove'].indexOf(action)<0) return null; S.quantityMinus=null;
+    if(action==='add') return atTime({at:q.at},function(){ return handle(chat,S,{kind:'text',text:'добавь '+q.food+' '+q.g+' г',eaten:q.eaten,at:q.at,quantityAdd:true}) });
+    if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+    var items=day(q.date).items, named=SP?SP.prepare(q.food):q.food, words=tokensOf(named), hit=null;
+    (norm(named).match(/\d+(?:[.,]\d+)?/g)||[]).forEach(function(w){ w.split(/[.,]/).forEach(function(n){ if(words.indexOf(n)<0) words.push(n) }) });
+    if(words.length&&!(SP&&SP.notFoodName(q.food))) for(var i=items.length-1;i>=0;i--){
+      var f=MealProducts.forItem(items[i],FOODS,DB)||FOODS[items[i].fid], nw=f?norm(f.n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
+      if(words.every(function(w){ return nw.some(function(n){ return w===n||w.length>=3&&sim(w,n)>=1.8 }) })){ hit=items[i]; break }
+    }
+    if(!hit||!(hit.g>=q.g)) return p('Не нашёл такой записи за этот день. Ничего не удалил.');
+    var old=Object.assign({},hit), index=items.indexOf(hit), left=Math.round((hit.g-q.g)*100)/100;
+    if(left===0) items.splice(index,1); else { hit.g=left; hit.q=left; hit.u='г'; delete hit.tap }
+    var c={id:'c'+(++S.seq),add:[],undone:false,msg:'Отменил.',revert:function(){ Object.keys(hit).forEach(function(k){ delete hit[k] }); Object.assign(hit,old); var a=day(q.date).items; if(a.indexOf(hit)<0) a.splice(Math.min(index,a.length),0,hit) }};
+    S.commits.push(c); touch();
+    return p(old.g+' − '+q.g+' = '+left+' г')+chips([['undo:'+c.id,'Отменить']]);
+  }
+  function quantityMessage(chat,S,m){
+    if(m.kind==='photo'||m.dry) return null;
+    var C=quantityData(), raw=String(m.text||'').trim(), t=norm(raw);
+    if(S.quantityMinus&&!m.inbox){
+      if(new RegExp(C.yes).test(t)) return quantityDecision(chat,S,'remove');
+      if(new RegExp(C.add).test(t)) return quantityDecision(chat,S,'add');
+      S.quantityMinus=null;
+    }
+    var n=SP?SP.numbers(t):t, a=C.prefix&&new RegExp(C.prefix).exec(n);
+    if(!a) return null;
+    if(m.inbox) return p('Это похоже на поправку, а не на еду. Из диктовок шортката поправки не выполняю — скажи это здесь, в диалоге.');
+    var g=Number(a[1].replace(',','.')), food=a[2]; if(!(g>0)) return null;
+    var q={id:'qm'+(++S.seq),g:g,food:food,date:cd(),at:m.at||null,eaten:m.eaten}; S.quantityMinus=q;
+    var template=C.question; (C.questions||[]).some(function(x){ if(new RegExp(x.food).test(food)){ template=x.text; return true } });
+    return p(quantityText(template,g,food))+chips([['quantityminus:'+q.id+':remove',C.yes_label],['quantityminus:'+q.id+':add',quantityText(C.add_label,g)]]);
+  }
   function handle(chat,S,m){
     var at=m.at||(S.offer&&S.offer.at&&m.kind!=='photo'&&!m.inbox?S.offer.at:null);
-    return at?atTime({at:at},function(){ return handle0(chat,S,m) }):handle0(chat,S,m);
+    var C=quantityData(), raw=m.kind==='photo'?'':String(m.text||''), n=SP?SP.numbers(raw):raw, a=C.arithmetic&&new RegExp(C.arithmetic,'i').exec(n), formula='';
+    if(a){ var x=Number(a[1].replace(',','.')), y=Number(a[2].replace(',','.')), g=Math.round((x-y)*100)/100; formula=x+' − '+y+' = '+g+' г';
+      if(!(g>0)) return m.dry?{dry:1,clean:true,n:0}:p(formula);
+      m=Object.assign({},m,{text:n.slice(0,a.index)+g+' г'+n.slice(a.index+a[0].length),quantityAdd:true});
+    }
+    var h=at?atTime({at:at},function(){ return handle0(chat,S,m) }):handle0(chat,S,m);
+    return formula&&!m.dry?p(formula)+h:h;
   }
   function handle0(chat,S,m){
+    var qh=quantityMessage(chat,S,m); if(qh!==null) return qh;
     var raw=m.kind==='photo'?m.det:m.text;
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo') S.turn=(S.turn||0)+1;   // счёт сообщений человека в диалоге
     /* Meal 33.9: живая речь → понятный разбору вид (числа словами, диапазон, «полбанана», поправки, пустышки, другие названия) */
@@ -3228,7 +3273,7 @@ var MealBot=(function(){
     if(!no&&!S.ask&&lastAdd(S)&&hasMeal(bare)&&!tokensOf(bare.replace(FILL,' ')).length&&!/\d/.test(bare)) no=[bare,bare];
     if(no&&!m.inbox&&!(S.ask&&S.ask.kind==='again')&&lastAdd(S)){ var fixd=correct(S,no[1]||''); if(fixd!=null) return fixd+(S.pend.length?askHTML(S):'') }
     /* ответ на заданный вопрос */
-    if(S.ask&&m.kind!=='photo'&&!m.inbox){
+    if(S.ask&&m.kind!=='photo'&&!m.inbox&&!m.quantityAdd){
       var current=S.ask.q, inList=inlinePhrase(S,current);
       var newFood=inList&&/^(?:добавь|добавить|ещё|еще|плюс)\s/i.test(bare);
       var ans=newFood?null:answer(S,raw);
@@ -4744,6 +4789,7 @@ var MealBot=(function(){
   }
   function tapInner(chat,S,a){
     var h=null;
+    if(a[0]==='quantityminus') return S.quantityMinus&&S.quantityMinus.id===a[1]?quantityDecision(chat,S,a[2]):null;
     if(a[0]==='act') return actTap(S,a);
     if(a[0]==='sugar') return removeCoffeeSugar(S,{text:'нет, не надо сахар'},a.slice(1).join(':'));
     if(a[0]==='rmi'){ var rx=(S.rmList||[])[+a[1]]; if(!rx||day(cd()).items.indexOf(rx)<0) return p('Этой записи уже нет.'); S.rmList=null; return removeItem(S,rx) }
