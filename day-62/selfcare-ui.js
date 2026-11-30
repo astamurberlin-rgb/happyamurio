@@ -133,6 +133,25 @@ function bindCareNavigation(){
  const finish=cancel=>{if(!drag)return;const d=drag;drag=null;const tap=!cancel&&d.dy<6&&performance.now()-d.t0<450;const close=tap||(!cancel&&(d.dy>70||(d.dy>24&&(d.v||0)>.25)));if(!close)sheetMove(d.screen,0,true);
   if(close)closeCurrent(true);sheetRest(d.screen);};
  document.addEventListener('pointerup',()=>finish(false));document.addEventListener('pointercancel',()=>finish(true));
+ /* 30.11.2026 (Астамур: «прямо нужно по чёрточке попасть, чтобы закрыть раздел, свайп по экрану не работает»): лист тянется
+    вниз с любого места экрана, когда он прокручен до самого верха. Не с кнопок, полей, шкал и ленты шкал — там свои жесты.
+    Жест засчитывается, только если палец явно пошёл вниз (больше 10 точек и круче, чем вбок); вбок или вверх — обычная прокрутка */
+ const NO_PULL='button,input,textarea,select,a,label,[contenteditable],[role="button"],.swipeZone,.ringWrap,.knob,.chips,.care-grip,#cpGrip';
+ let pull=null;
+ function pullStart(x,y,target){pull=null;if(drag||!target?.closest)return;const screen=target.closest('.screen.on');
+  if(!screen||!screen.querySelector('.care-grip,#cpGrip')||target.closest(NO_PULL)||screen.scrollTop>0||document.body.classList.contains('card-open'))return;
+  pull={screen,x,y,dy:0,on:false,t:performance.now(),v:0};}
+ function pullMove(x,y,ev){if(!pull)return;const dx=x-pull.x,dy=y-pull.y;
+  if(!pull.on){if((Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy))||dy<-6||pull.screen.scrollTop>0){pull=null;return;}if(dy>10&&dy>Math.abs(dx)*1.5){pull.on=true;sheetMove(pull.screen,0,false);}else{if(dy>0&&dy>=Math.abs(dx)&&ev?.cancelable)ev.preventDefault();return;}}
+  if(ev?.cancelable)ev.preventDefault();const now=performance.now(),ndy=Math.max(0,dy-10);if(now>pull.t)pull.v=(ndy-pull.dy)/(now-pull.t);pull.t=now;pull.dy=ndy;sheetMove(pull.screen,pull.dy,false);}
+ function pullEnd(cancel){if(!pull)return;const d=pull;pull=null;if(!d.on)return;const close=!cancel&&(d.dy>70||(d.dy>24&&d.v>.25));if(!close)sheetMove(d.screen,0,true);if(close)closeCurrent(true);sheetRest(d.screen);}
+ document.addEventListener('touchstart',e=>{if(e.touches.length!==1){pull=null;return;}const t=e.touches[0];pullStart(t.clientX,t.clientY,e.target);},{passive:true});
+ document.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)pullMove(t.clientX,t.clientY,e);},{passive:false});
+ document.addEventListener('touchend',()=>pullEnd(false));document.addEventListener('touchcancel',()=>pullEnd(true));
+ /* мышь на компьютере — тот же жест */
+ document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)pullStart(e.clientX,e.clientY,e.target);});
+ document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')pullMove(e.clientX,e.clientY,null);});
+ document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')pullEnd(false);});
  document.addEventListener('keydown',e=>{
   if(e.target.id==='cpGrip'&&e.key==='ArrowDown'&&moodDiskActive()){e.preventDefault();closeCurrent(true);return;}
   if(e.target.matches('.care-grip')&&['Enter',' '].includes(e.key)){e.preventDefault();closeCurrent();}
