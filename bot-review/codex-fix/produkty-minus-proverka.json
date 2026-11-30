@@ -1,0 +1,855 @@
+{
+ "decision": "Астамур, 30.11.2026: два числа — вычитание; тире после названия — положительный вес; начальное минус N г продукта — подтверждение",
+ "baseline": {
+  "app": "Happy Meal 34.42",
+  "made": "2026-12-01",
+  "mode": "local_run",
+  "clock_default": "2026-11-13T12:20:00",
+  "trace": true,
+  "page_errors": [],
+  "blocked_requests": [],
+  "dialogs": [
+   {
+    "id": "two",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка 350 минус 125 г",
+      "ms": 915,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 350 г 403 ккал Минус Продукт не найден в библиотеке 125 г Не нашёл «минус» в подключённых базах. Завести свой продукт 403 ккал · Б 15,4 · Ж 3,5 · У 73,5 ＋ Добавить Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 350 г 403 ккал",
+       "Минус Продукт не найден в библиотеке 125 г",
+       "×",
+       "Завести свой продукт",
+       "＋ Добавить",
+       "Отменить"
+      ],
+      "waiting": true,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 350,
+      "unit": "г",
+      "grams": 350,
+      "kcal": 403,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   },
+   {
+    "id": "dash",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка −125 г",
+      "ms": 406,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 125 г 144 ккал 144 ккал · Б 5,5 · Ж 1,3 · У 26,3 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 125 г 144 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "465c820a98",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         125
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 125,
+      "unit": "г",
+      "grams": 125,
+      "kcal": 144,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   },
+   {
+    "id": "spoken",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка 350 г",
+      "ms": 313,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 350 г 403 ккал 403 ккал · Б 15,4 · Ж 3,5 · У 73,5 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 350 г 403 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "say": "минус 125 г гречки",
+      "ms": 760,
+      "reply": "Записал: «Завтрак» · 12:20 Минус Продукт не найден в библиотеке 125 г Не нашёл «минус» в подключённых базах. Завести свой продукт Гречка варёная 12:20 350 г 403 ккал 403 ккал · Б 15,4 · Ж 3,5 · У 73,5 ＋ Добавить Отменить",
+      "list": null,
+      "buttons": [
+       "Минус Продукт не найден в библиотеке 125 г",
+       "×",
+       "Завести свой продукт",
+       "Гречка варёная 12:20 350 г 403 ккал",
+       "＋ Добавить",
+       "Отменить"
+      ],
+      "waiting": true,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 2,
+      "sig": "964d903fbc",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ],
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 350,
+      "unit": "г",
+      "grams": 350,
+      "kcal": 403,
+      "counter": null
+     },
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 350,
+      "unit": "г",
+      "grams": 350,
+      "kcal": 403,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   }
+  ]
+ },
+ "after": {
+  "app": "Happy Meal 34.42",
+  "made": "2026-12-01",
+  "mode": "local_run",
+  "clock_default": "2026-11-13T12:20:00",
+  "trace": true,
+  "page_errors": [],
+  "blocked_requests": [],
+  "dialogs": [
+   {
+    "id": "two",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка 350 минус 125 г",
+      "ms": 340,
+      "reply": "350 − 125 = 225 г Записал: «Завтрак» · 12:20 Гречка варёная 12:20 225 г 259 ккал 259 ккал · Б 9,9 · Ж 2,3 · У 47,3 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 225 г 259 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "b490af0fbd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         225
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 225,
+      "unit": "г",
+      "grams": 225,
+      "kcal": 259,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   },
+   {
+    "id": "dash",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка −125 г",
+      "ms": 316,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 125 г 144 ккал 144 ккал · Б 5,5 · Ж 1,3 · У 26,3 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 125 г 144 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "465c820a98",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         125
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 125,
+      "unit": "г",
+      "grams": 125,
+      "kcal": 144,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   },
+   {
+    "id": "spoken",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка 350 г",
+      "ms": 322,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 350 г 403 ккал 403 ккал · Б 15,4 · Ж 3,5 · У 73,5 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 350 г 403 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "say": "минус 125 г гречки",
+      "ms": 2,
+      "reply": "Убрать 125 г из записанной гречки? Да Нет, записать 125 г",
+      "list": null,
+      "buttons": [
+       "Да",
+       "Нет, записать 125 г"
+      ],
+      "waiting": false,
+      "route": "запись еды: без записи",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 350,
+      "unit": "г",
+      "grams": 350,
+      "kcal": 403,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   },
+   {
+    "id": "yes",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка 350 г",
+      "ms": 245,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 350 г 403 ккал 403 ккал · Б 15,4 · Ж 3,5 · У 73,5 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 350 г 403 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "say": "минус 125 г гречки",
+      "ms": 1,
+      "reply": "Убрать 125 г из записанной гречки? Да Нет, записать 125 г",
+      "list": null,
+      "buttons": [
+       "Да",
+       "Нет, записать 125 г"
+      ],
+      "waiting": false,
+      "route": "запись еды: без записи",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "tap": "Да",
+      "reply": "350 − 125 = 225 г Отменить",
+      "list": null,
+      "buttons": [
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "кнопка",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "b490af0fbd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         225
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 225,
+      "unit": "г",
+      "grams": 225,
+      "kcal": 259,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   },
+   {
+    "id": "add",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка 350 г",
+      "ms": 321,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 350 г 403 ккал 403 ккал · Б 15,4 · Ж 3,5 · У 73,5 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 350 г 403 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "say": "минус 125 г гречки",
+      "ms": 1,
+      "reply": "Убрать 125 г из записанной гречки? Да Нет, записать 125 г",
+      "list": null,
+      "buttons": [
+       "Да",
+       "Нет, записать 125 г"
+      ],
+      "waiting": false,
+      "route": "запись еды: без записи",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "tap": "Нет, записать 125 г",
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 125 г 144 ккал всего 475 г · как раньше 144 ккал · Б 5,5 · Ж 1,3 · У 26,3 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 125 г 144 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "кнопка",
+      "route_all": [],
+      "cards": [],
+      "n": 2,
+      "sig": "7b0024c56c",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ],
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         125
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 350,
+      "unit": "г",
+      "grams": 350,
+      "kcal": 403,
+      "counter": null
+     },
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 125,
+      "unit": "г",
+      "grams": 125,
+      "kcal": 144,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   },
+   {
+    "id": "undo",
+    "clock": "2026-11-13T12:20:00",
+    "steps": [
+     {
+      "say": "гречка 350 г",
+      "ms": 277,
+      "reply": "Записал: «Завтрак» · 12:20 Гречка варёная 12:20 350 г 403 ккал 403 ккал · Б 15,4 · Ж 3,5 · У 73,5 Отменить",
+      "list": null,
+      "buttons": [
+       "Гречка варёная 12:20 350 г 403 ккал",
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "запись еды",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "say": "минус 125 г гречки",
+      "ms": 2,
+      "reply": "Убрать 125 г из записанной гречки? Да Нет, записать 125 г",
+      "list": null,
+      "buttons": [
+       "Да",
+       "Нет, записать 125 г"
+      ],
+      "waiting": false,
+      "route": "запись еды: без записи",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "tap": "Да",
+      "reply": "350 − 125 = 225 г Отменить",
+      "list": null,
+      "buttons": [
+       "Отменить"
+      ],
+      "waiting": false,
+      "route": "кнопка",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "b490af0fbd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         225
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     },
+     {
+      "tap": "Отменить",
+      "reply": "Отменил.",
+      "list": null,
+      "buttons": [],
+      "waiting": false,
+      "route": "кнопка",
+      "route_all": [],
+      "cards": [],
+      "n": 1,
+      "sig": "bcee8a22cd",
+      "after": {
+       "diary": [
+        [
+         "2026-11-13",
+         "am",
+         "Гречка варёная",
+         350
+        ]
+       ],
+       "measurements": [],
+       "own_products": [],
+       "recipes": [],
+       "settings": []
+      },
+      "pre": false
+     }
+    ],
+    "sig0": "61aace8816",
+    "diary": [
+     {
+      "date": "2026-11-13",
+      "meal": "am",
+      "time": "12:20",
+      "product": "Гречка варёная",
+      "source": "BLS",
+      "qty": 350,
+      "unit": "г",
+      "grams": 350,
+      "kcal": 403,
+      "counter": null
+     }
+    ],
+    "settings_changed": {},
+    "measurements": [],
+    "own_products": [],
+    "recipes": []
+   }
+  ]
+ },
+ "focused_summary": {
+  "всего": 91,
+  "записал верно": 87,
+  "спросил или отложил": 4,
+  "ошибка": 0
+ },
+ "focused_result": "PASS",
+ "mobile_viewport": {
+  "width": 393,
+  "height": 852
+ },
+ "mobile_review": "Снимки вопроса и формулы просмотрены. Обе кнопки высотой 44, помещаются по ширине. Реальный iPhone не проверялся."
+}
