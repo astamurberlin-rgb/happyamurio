@@ -108,6 +108,9 @@ with sync_playwright() as p:
     for s in S:
         page.clock.set_fixed_time(datetime.datetime.fromisoformat(s["clock"]))
         page.evaluate(RESET)
+        # Ответ о весе проверяется с неизвестной мерой; остальные сценарии сохраняют прежнюю среду.
+        own_units = page.evaluate("()=>JSON.stringify(DB.units||{})") if s.get("fresh_units") else None
+        if own_units is not None: page.evaluate("()=>{DB.units={};rebuildLib();return true}")
         if s.get("fav"): page.evaluate(FAV, s["fav"])
         if s.get("chip"): page.evaluate(CHIP, s["chip"])
         html, asked = "", False
@@ -124,6 +127,7 @@ with sync_playwright() as p:
         verdict, why = judge(s, recs, asked, html)
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})
         if verdict == "ошибка": bad.append("%s: %s — %s" % (s["id"], why, "; ".join(out["rows"][-1]["records"])[:160]))
+        if own_units is not None: page.evaluate("(u)=>{DB.units=JSON.parse(u);rebuildLib();return true}", own_units)
     n_ok = sum(1 for r in out["rows"] if r["now"] == "записал верно")
     out["summary"] = {"всего": len(S), "записал верно": n_ok, "спросил или отложил": len(S) - n_ok - len(bad), "ошибка": len(bad)}
     check("ошибочных записей нет (%d фраз, верно %d)" % (len(S), n_ok), not bad, " | ".join(bad[:6]))

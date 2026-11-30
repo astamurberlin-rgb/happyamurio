@@ -2948,3 +2948,160 @@ S += [
 S += [
  dict(id="Кс6-43-названное-время-рядом",clock="2026-11-16T15:00:00",mode="rec",msgs=["Груша 200 г и хурма 100 г","хурма была в 9 утра"],want=[("груш",200,{"sec":"pm","t":"15:00"}),("хурм",100,{"sec":"am","t":"09:00"})]),
 ]
+
+# --- Codex, чат 1: Ответ на вопрос бота и следующая диктовка ---
+S += [
+ dict(id="Кс6-12",clock=D,fresh_units=True,mode="rec",msgs=["кусочек шоколада","подожди я за весами","18 г"],want=[("шоколад",18)]),
+ dict(id="Кс6-12-рядом",clock=D,fresh_units=True,mode="rec",msgs=["кусочек шоколада","18 г"],want=[("шоколад",18)]),
+ dict(id="Кс6-16",clock=D,fresh_units=True,mode="rec",msgs=["пачка творога","моя пачка весит 178 граммов"],want=[("творог",178)]),
+ dict(id="Кс6-16-рядом",clock=D,fresh_units=True,mode="rec",msgs=["пачка творога","178 г"],want=[("творог",178)]),
+ dict(id="Кс6-18",clock=D,fresh_units=True,mode="rec",msgs=["вчера киви 85 г","не помню когда","вспомнил это был обед"],want=[("киви",85,{"date":"2026-11-12","sec":"pm"})]),
+ dict(id="Кс6-18-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера киви 85 г","обед"],want=[("киви",85,{"date":"2026-11-12","sec":"pm"})]),
+ dict(id="Кс6-20",clock=D,fresh_units=True,mode="rec",msgs=["вчера яблоко 112 г","сегодня гречка 165 г на завтрак"],want=[("гречк",165,{"date":"2026-11-13","sec":"am"})]),
+ dict(id="Кс6-20-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера яблоко 112 г","сегодня гречка 165 г на завтрак","обед"],want=[("гречк",165,{"date":"2026-11-13","sec":"am"}),("яблок",112,{"date":"2026-11-12","sec":"pm"})]),
+ dict(id="Кс6-21",clock=D,fresh_units=True,mode="rec",msgs=["вчера овсянка 185 г","нет, сегодня на завтрак"],want=[("овсян|овсянка|овсяные",185,{"date":"2026-11-13","sec":"am"})]),
+ dict(id="Кс6-21-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера овсянка 185 г","завтрак"],want=[("овсян|овсянка|овсяные",185,{"date":"2026-11-12","sec":"am"})]),
+ dict(id="Кс6-24",clock=D,fresh_units=True,mode="rec",msgs=["упаковка йогурта","масса одной упаковки 145 г"],want=[("йогурт",145)]),
+ dict(id="Кс6-24-рядом",clock=D,fresh_units=True,mode="rec",msgs=["масса марципановая 145 г"],want=[("марципан",145)]),
+ dict(id="Кс6-27",clock=D,fresh_units=True,mode="none",msgs=["стакан компота","не знаю лучше не записывай"],want=[],reply="Хорошо, не записываю"),
+ dict(id="Кс6-27-рядом",clock=D,fresh_units=True,mode="rec",msgs=["яблоко 100 г","стакан компота","не знаю лучше не записывай"],want=[("яблок",100)]),
+ dict(id="Кс6-29",clock=D,fresh_units=True,mode="rec",msgs=["рис или гречка 178 г","точно это была гречка"],want=[("гречк",178)]),
+ dict(id="Кс6-29-рядом",clock=D,fresh_units=True,mode="rec",msgs=["рис или гречка 178 г","гречка"],want=[("гречк",178)]),
+ dict(id="Кс6-31",clock=D,fresh_units=True,mode="rec",msgs=["на обед гречка с маслом","гречка 170 г и масло 8 г"],want=[("гречк",170,{"sec":"pm"}),("масло",8,{"sec":"pm"})]),
+ dict(id="Кс6-31-рядом",clock=D,fresh_units=True,mode="rec",msgs=["на обед гречка с маслом","да"],want=[("гречк",200,{"sec":"pm"}),("масло",10,{"sec":"pm"})]),
+ dict(id="Кс6-33",clock=D,fresh_units=True,mode="rec",msgs=["творог с мёдом на завтрак","сколько калорий в яблоке","да"],want=[("творог",200,{"sec":"am"}),("мед|мёд",7,{"sec":"am"})]),
+ dict(id="Кс6-33-рядом",clock=D,fresh_units=True,mode="none",msgs=["творог с мёдом на завтрак","сколько калорий в яблоке","отмена"],want=[]),
+ dict(id="Кс6-36",clock=D,fresh_units=True,mode="rec",msgs=["упаковка йогурта","в упаковке йогурта 138 г","и ещё кусок шоколада"],want=[("йогурт",138)]),
+ dict(id="Кс6-36-рядом",clock=D,fresh_units=True,mode="rec",msgs=["упаковка йогурта","в упаковке йогурта 138 г","и ещё кусок шоколада","этот кусок 16 граммов"],want=[("йогурт",138),("шоколад",16)]),
+ dict(id="Кс6-40",clock=D,fresh_units=True,mode="none",msgs=["полпачки творога 5 процентов","сколько калорий в этом твороге на 100 грамм"],want=[],reply="121 ккал",exclude_reply="84 ккал"),
+ dict(id="Кс6-40-рядом",clock=D,fresh_units=True,mode="none",msgs=["полпачки творога 5 процентов","сколько калорий в яблоке"],want=[],reply="58 ккал"),
+ dict(id="Кс6-62",clock=D,fresh_units=True,mode="none",msgs=["моя чашка 227 мл","сколько калорий в молоке","для чая"],want=[],reply="Запомнил"),
+ dict(id="Кс6-62-рядом",clock=D,fresh_units=True,mode="rec",msgs=["моя чашка 227 мл","сколько калорий в молоке","для чая","выпил чашку чая"],want=[("чай",227)]),
+]
+# --- Codex, чат 1: Дата, время и приём пищи — открытый вопрос ---
+S += [
+ dict(id="Кс6-38",clock=D,fresh_units=True,mode="rec",msgs=["вчера банан 103 г и груша 128 г","банан был на завтрак"],want=[("банан",103,{"date":"2026-11-12","sec":"am"})]),
+ dict(id="Кс6-38-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера банан 103 г и груша 128 г","банан был на завтрак","груша была на ужин"],want=[("банан",103,{"date":"2026-11-12","sec":"am"}),("груш",128,{"date":"2026-11-12","sec":"dn"})]),
+]
+
+# --- Codex, чат 1: Дата, время и приём пищи ---
+S += [
+ dict(id="Кс1-29",clock=D,fresh_units=True,mode="rec",msgs=["съел вчерашний варёный рис 130 г"],want=[("рис",130,{"date":"2026-11-13"})]),
+ dict(id="Кс1-29-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера на обед варёный рис 130 г"],want=[("рис",130,{"date":"2026-11-12","sec":"pm"})]),
+ dict(id="Кс1-94",clock=D,fresh_units=True,mode="rec",msgs=["на ужин хурма 152 г","вчера на ужин, а не сегодня"],want=[("хурм",152,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс1-94-рядом",clock=D,fresh_units=True,mode="rec",msgs=["на ужин хурма 152 г","нет, это было вчера"],want=[("хурм",152,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс1-101",clock=D,fresh_units=True,mode="rec",msgs=["груша 170 г","было ровно в 10:35, исправь время"],want=[("груш",170,{"t":"10:35"})]),
+ dict(id="Кс1-101-рядом",clock=D,fresh_units=True,mode="rec",msgs=["груша 170 г","нет, в 10:35"],want=[("груш",170,{"t":"10:35"})]),
+ dict(id="Кс1-112",clock=D,fresh_units=True,mode="rec",msgs=["на обед как вчера помидор 124 г"],want=[("помидор|томат",124,{"date":"2026-11-13","sec":"pm"})]),
+ dict(id="Кс1-112-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера на обед помидор 124 г"],want=[("помидор|томат",124,{"date":"2026-11-12","sec":"pm"})]),
+ dict(id="Кс1-290",clock=D,fresh_units=True,mode="rec",msgs=["запиши утром яблоко 165 г","где много магния"],want=[("яблок",165,{"date":"2026-11-13","sec":"am"})]),
+ dict(id="Кс1-290-рядом",clock=D,fresh_units=True,mode="rec",msgs=["запиши на завтрак яблоко 165 г"],want=[("яблок",165,{"sec":"am"})]),
+ dict(id="Кс3-10",clock=D,fresh_units=True,mode="rec",msgs=["сосиска, 2 штуки в полдевятого"],want=[("сосиск",100,{"t":"08:30"})]),
+ dict(id="Кс3-10-рядом",clock=D,fresh_units=True,mode="rec",msgs=["сосиска, 2 штуки в половине девятого"],want=[("сосиск",100,{"t":"08:30"})]),
+ dict(id="Кс3-11",clock=D,fresh_units=True,mode="rec",msgs=["12.11 на ужин картошка пюре"],want=[("пюре картоф",200,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс3-11-рядом",clock=D,fresh_units=True,mode="rec",msgs=["12.11 на ужин картошка пюре 200 г"],want=[("пюре картоф",200,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс3-12",clock=D,fresh_units=True,mode="rec",msgs=["сырник, 3 штуки двенадцатого на ужин"],want=[("оладьи творож|сырник",150,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс3-12-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера на ужин сырник 3 штуки"],want=[("оладьи творож|сырник",150,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс3-14",clock=D,fresh_units=True,mode="rec",msgs=["на перекус кускус 145 г и сладкий перец 95 г"],want=[("кускус",145,{"sec":"sn"}),("перец",95,{"sec":"sn"})]),
+ dict(id="Кс3-14-рядом",clock=D,fresh_units=True,mode="rec",msgs=["на обед кускус 145 г и сладкий перец 95 г"],want=[("кускус",145,{"sec":"pm"}),("перец",95,{"sec":"pm"})]),
+ dict(id="Кс3-20",clock=D,fresh_units=True,mode="rec",msgs=["12.11 на ужин булгур 325 г"],want=[("булгур",325,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс3-20-рядом",clock=D,fresh_units=True,mode="rec",msgs=["12 ноября на ужин булгур 325 г"],want=[("булгур",325,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс3-21-дата",clock=D,fresh_units=True,mode="rec",msgs=["утром хлебцы ржаные 20 г"],want=[("хлебц",20,{"sec":"am"})]),
+ dict(id="Кс3-21-рядом",clock=D,fresh_units=True,mode="rec",msgs=["на завтрак хлебцы ржаные 20 г"],want=[("хлебц",20,{"sec":"am"})]),
+ dict(id="Кс4-170",clock=D,fresh_units=True,mode="rec",msgs=["куриные сердечки тушёные 110 г и хлеба ржаного 28 г вот такой обед"],want=[("сердеч",110,{"sec":"pm"}),("хлеб ржан",28,{"sec":"pm"})]),
+ dict(id="Кс4-170-рядом",clock=D,fresh_units=True,mode="rec",msgs=["на обед куриные сердечки тушёные 110 г и хлеб ржаной 28 г"],want=[("сердеч",110,{"sec":"pm"}),("хлеб ржан",28,{"sec":"pm"})]),
+ dict(id="Кс4-201",clock=D,fresh_units=True,mode="rec",msgs=["запиши на завтрак съел 32 грамма сыра и 80 г картошки вчерашней варёной"],want=[("сыр",32,{"date":"2026-11-13","sec":"am"}),("картоф",80,{"date":"2026-11-13","sec":"am"})]),
+ dict(id="Кс4-201-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера на завтрак сыр 32 г и варёная картошка 80 г"],want=[("сыр",32,{"date":"2026-11-12","sec":"am"}),("картоф",80,{"date":"2026-11-12","sec":"am"})]),
+ dict(id="Кс4-310-дата",clock=D,fresh_units=True,mode="rec",msgs=["сегодня на завтрак сыр 32 г и варёная картошка со вчера 80 г"],want=[("сыр",32,{"date":"2026-11-13","sec":"am"}),("картоф",80,{"date":"2026-11-13","sec":"am"})]),
+ dict(id="Кс4-310-рядом",clock=D,fresh_units=True,mode="rec",msgs=["на завтрак сыр 32 г и варёная картошка 80 г"],want=[("сыр",32,{"sec":"am"}),("картоф",80,{"sec":"am"})]),
+ dict(id="Кс6-14",clock=D,fresh_units=True,mode="rec",msgs=["сегодня вечером банан 109 г"],want=[("банан",109,{"date":"2026-11-13","sec":"dn"})]),
+ dict(id="Кс6-14-рядом",clock=D,fresh_units=True,mode="rec",msgs=["сегодня на ужин банан 109 г"],want=[("банан",109,{"date":"2026-11-13","sec":"dn"})]),
+ dict(id="Кс6-45",clock=D,fresh_units=True,mode="none",msgs=["рис 104 г 31 февраля"],want=[],reply="Такой даты нет"),
+ dict(id="Кс6-45-рядом",clock=D,fresh_units=True,mode="rec",msgs=["рис 104 г 31 февраля","12 ноября 2026","обед"],want=[("рис",104,{"date":"2026-11-12","sec":"pm"})]),
+ dict(id="Кс6-49",clock=D,fresh_units=True,mode="none",msgs=["рис 103 г в 25:00"],want=[],reply="Такого времени нет"),
+ dict(id="Кс6-49-рядом",clock=D,fresh_units=True,mode="rec",msgs=["рис 103 г в 25:00","в 13:20"],want=[("рис",103,{"t":"13:20"})]),
+ dict(id="Кс6-50",clock=D,fresh_units=True,mode="none",msgs=["послезавтра на ужин рис 123 г"],want=[],reply="Уточни дату"),
+ dict(id="Кс6-50-рядом",clock=D,fresh_units=True,mode="rec",msgs=["послезавтра на ужин рис 123 г","12 ноября 2026"],want=[("рис",123,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс6-66",clock=D,fresh_units=True,mode="rec",msgs=["вечером съел банан 112 г на ужин"],want=[("банан",112,{"sec":"dn"})]),
+ dict(id="Кс6-66-рядом",clock=D,fresh_units=True,mode="rec",msgs=["съел банан 112 г на ужин"],want=[("банан",112,{"sec":"dn"})]),
+ dict(id="Кс7-69",clock=D,fresh_units=True,mode="rec",msgs=["вчера за ужином выпил красное вино 120 мл"],want=[("вин красн",None,{"q":120,"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс7-69-рядом",clock=D,fresh_units=True,mode="rec",msgs=["вчера на ужин красное вино 120 мл"],want=[("вин красн",None,{"q":120,"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс7-74",clock=D,fresh_units=True,mode="rec",msgs=["запиши мне на полдник детское яблочное пюре 90 грамм"],want=[("пюре яблоч",90,{"sec":"sn"})]),
+ dict(id="Кс7-74-рядом",clock=D,fresh_units=True,mode="rec",msgs=["на перекус детское яблочное пюре 90 г"],want=[("пюре яблоч",90,{"sec":"sn"})]),
+]
+
+# --- Codex, чат 1: Ответ на вопрос бота и следующая диктовка — границы ---
+S += [
+ dict(id="Кс1-138",clock=D,fresh_units=True,mode="rec",msgs=["рис или гречка 146 г","запиши рис это был он"],want=[("рис",146)]),
+ dict(id="Кс1-138-рядом",clock=D,fresh_units=True,mode="rec",msgs=["рис или гречка 146 г","первый вариант был рис"],want=[("рис",146)]),
+ dict(id="Кс6-26",clock=D,fresh_units=True,mode="rec",msgs=["каша на молоке 205 г","овсяная это была"],want=[("каша овсян молок",205)]),
+ dict(id="Кс6-26-рядом",clock=D,fresh_units=True,mode="rec",msgs=["каша на молоке 205 г","овсяная"],want=[("каша овсян молок",205)]),
+ dict(id="Кс6-37",clock=D,fresh_units=True,mode="rec",msgs=["пирожок 75 г и компот 179 мл","компот яблочный 179 мл","пирожок с картошкой 75 г"],want=[("пирожок картош|картоф",75),("компот яблоч",179)]),
+ dict(id="Кс6-37-рядом",clock=D,fresh_units=True,mode="rec",msgs=["пирожок 75 г и компот 179 мл","пирожок с картошкой 75 г","компот яблочный 179 мл"],want=[("пирожок картош|картоф",75),("компот яблоч",179)]),
+ dict(id="Кс6-31-туда-же",clock=D,fresh_units=True,mode="rec",msgs=["на обед гречка с маслом","гречка 170 г и масло 8 г","туда же рис 125 г"],want=[("гречк",170,{"sec":"pm"}),("масло",8,{"sec":"pm"}),("рис",125,{"sec":"pm"})]),
+ dict(id="Кс6-33-словами",clock=D,fresh_units=True,mode="rec",msgs=["творог с мёдом на завтрак","сколько калорий в яблоке","записать так"],want=[("творог",200),("мед|мёд",7)]),
+ dict(id="Кс6-24-другой-продукт",clock=D,fresh_units=True,mode="rec",msgs=["упаковка йогурта","масса марципановая 145 г","142 г"],want=[("марципан",145),("йогурт",142)]),
+ dict(id="Кс6-16-по-имени",clock=D,fresh_units=True,mode="rec",msgs=["пачка творога и упаковка йогурта на завтрак","сначала йогурт в одной упаковке 140 г","а творог в одной пачке 175 г"],want=[("йогурт",140),("творог",175)]),
+ dict(id="Кс6-12-повтори-вопрос",clock=D,fresh_units=True,mode="rec",msgs=["кусочек шоколада","повтори вопрос","18 г"],want=[("шоколад",18)]),
+ dict(id="Кс6-27-после-вопроса",clock=D,fresh_units=True,mode="none",msgs=["стакан компота","какой обычно бывает","не знаю лучше не записывай"],want=[],reply="Хорошо, не записываю"),
+ dict(id="Кс6-40-200-г",clock=D,fresh_units=True,mode="none",msgs=["полпачки творога 5 процентов","сколько калорий в этом твороге на 200 грамм"],want=[],reply="242 ккал"),
+ dict(id="Кс6-14-пусть-будет",clock=D,fresh_units=True,mode="rec",msgs=["забыл за вчера кефир 210 мл","ну пусть будет ужин"],want=[("кефир",210,{"date":"2026-11-12","sec":"dn"})]),
+ dict(id="Кс1-112-как-и-вчера",clock=D,fresh_units=True,mode="rec",msgs=["помидор 124 г съел на обед как и вчера"],want=[("помидор|томат",124,{"date":"2026-11-13","sec":"pm"})]),
+ dict(id="Кс1-101-названная-запись",clock=D,fresh_units=True,mode="rec",msgs=["груша 160 г","измени время записи про грушу на 09:00"],want=[("груш",160,{"t":"09:00"})]),
+ dict(id="Кс6-50-прошлый-год",clock=D,fresh_units=True,mode="none",msgs=["в прошлом году на ужин ел хурму 90 г"],want=[],reply="Уточни дату"),
+]
+# --- Codex, чат 1: Ответ на вопрос бота и следующая диктовка — состояние ---
+ACTS += [
+ dict(id="Кс6-29-словарь",clock=D,msgs=["рис или гречка 178 г","точно это была гречка"],ok="()=>Object.keys(DB.words||{}).length===0&&day(curDate).items.length===1&&day(curDate).items[0].g===178"),
+ dict(id="Кс6-37-уточнения-закрыты",clock=D,msgs=["пирожок 75 г и компот 179 мл","компот яблочный 179 мл","пирожок с картошкой 75 г"],ok="()=>{renderChat();return D.bot.pend.length===0&&day(curDate).items.length===2&&document.querySelectorAll('#mlChat [data-pending-order]').length===0}"),
+ dict(id="Кс6-62-мера",clock=D,msgs=["моя чашка 227 мл","сколько калорий в молоке","для чая"],ok="()=>day(curDate).items.length===0&&Object.values(DB.units||{}).some(u=>u['чашка']===227)"),
+]
+
+# --- Codex, чат 1: Ответ на вопрос бота и следующая диктовка — поправка ожидающей еды ---
+S += [
+ dict(id="Кс6-15",clock=D,fresh_units=True,mode="rec",msgs=["пачка творога","ой не творог я съел йогурт 126 граммов"],want=[("йогурт",126)]),
+ dict(id="Кс6-15-рядом",clock=D,fresh_units=True,mode="rec",msgs=["йогурт 126 граммов"],want=[("йогурт",126)]),
+ dict(id="Кс6-15-суп-борщ",clock=D,fresh_units=True,mode="rec",msgs=["суп 200 г","нет, не надо суп, это был борщ"],want=[("борщ",200)]),
+ dict(id="Кс6-15-суп-рядом",clock=D,fresh_units=True,mode="rec",msgs=["борщ 200 г"],want=[("борщ",200)]),
+ dict(id="Кс6-77-дата",clock=D,fresh_units=True,mode="rec",msgs=["рис 107 g на обед"],want=[("рис",107,{"sec":"pm"})]),
+ dict(id="Кс6-77-рядом",clock=D,fresh_units=True,mode="rec",msgs=["рис 107 г на обед"],want=[("рис",107,{"sec":"pm"})]),
+]
+# --- Codex, чат 1: Дата, время и приём пищи — ожидающая еда ---
+ACTS += [
+ dict(id="Кс6-38-рыба-приём",clock=D,msgs=["на ужин рыба 200 г","нет, на обед"],ok="()=>day(curDate).items.length===0&&D.bot.pend.length===1&&D.bot.pend[0].sec==='pm'&&D.bot.pend[0].line.q===200"),
+ dict(id="Кс6-38-рыба-выбор",clock=D,msgs=["на ужин рыба 200 г","нет, на обед","первый вариант"],ok="()=>day(curDate).items.length===1&&day(curDate).items[0].sec==='pm'&&day(curDate).items[0].g===200&&D.bot.pend.length===0"),
+]
+
+# --- Codex, чат 1: Ответ на вопрос бота и следующая диктовка — сохранение соседнего поведения ---
+S += [
+ dict(id="Кс6-13-дата",clock=D,fresh_units=True,mode="rec",msgs=["на обед рис или гречка 117 г","рис"],want=[("рис",117,{"sec":"pm"})]),
+ dict(id="Кс6-13-рядом",clock=D,fresh_units=True,mode="rec",msgs=["рис или гречка 117 г","рис"],want=[("рис",117)]),
+ dict(id="Кс3-21-утром",clock=D,fresh_units=True,mode="rec",msgs=["утром два хлебца"],want=[("хлебц",20,{"sec":"am"})]),
+ dict(id="Кс3-21-два-хлебца-рядом",clock=D,fresh_units=True,mode="rec",msgs=["два хлебца"],want=[("хлебц",20)]),
+]
+ACTS += [
+ dict(id="Кс6-27-вопрос-закрыт",clock=D,msgs=["стакан компота","какой обычно бывает","не знаю лучше не записывай"],ok="()=>day(curDate).items.length===0&&D.bot.pend.length===0&&!D.bot.ask"),
+ dict(id="Кс6-33-новая-еда",clock=D,setup="()=>{DB.units={};rebuildLib();return true}",msgs=["компот из фейхоа 300 мл","сколько калорий в яблоке","банан"],ok="()=>day(curDate).items.length===1&&/банан/i.test(FOODS[day(curDate).items[0].fid].n)&&day(curDate).items[0].g!==300&&D.bot.pend.some(q=>/фейхоа/i.test(q.line.spoken||q.line.name||''))"),
+]
+
+# --- Codex, чат 1: Дата, время и приём пищи — ночь по решению Астамура ---
+S += [
+ dict(id="Кс3-21-ночью",clock=D,fresh_units=True,mode="rec",msgs=["сегодня ночью квашеная капуста 115 г"],want=[("капуст квашен",115,{"date":"2026-11-13","sec":"sn","t":"23:00"})],reply="Записал на 23:00. Другое время?"),
+ dict(id="Кс3-21-ночью-00",clock=D,fresh_units=True,mode="rec",msgs=["сегодня ночью квашеная капуста 115 г",{"tap":"00:00"}],want=[("капуст квашен",115,{"date":"2026-11-13","sec":"sn","t":"00:00"})]),
+ dict(id="Кс3-21-ночью-02",clock=D,fresh_units=True,mode="rec",msgs=["сегодня ночью квашеная капуста 115 г",{"tap":"02:00"}],want=[("капуст квашен",115,{"date":"2026-11-13","sec":"sn","t":"02:00"})]),
+ dict(id="Кс3-21-ночью-отмена",clock=D,fresh_units=True,mode="none",msgs=["сегодня ночью квашеная капуста 115 г",{"tap":"Отменить","rendered":True}],want=[]),
+ dict(id="Кс3-21-ночью-словами",clock=D,fresh_units=True,mode="rec",msgs=["сегодня ночью квашеная капуста 115 г","в 01:30"],want=[("капуст квашен",115,{"date":"2026-11-13","sec":"sn","t":"01:30"})]),
+ dict(id="Кс3-21-вчера-ночью",clock=D,fresh_units=True,mode="rec",msgs=["вчера ночью квашеная капуста 115 г"],want=[("капуст квашен",115,{"date":"2026-11-12","sec":"sn","t":"23:00"})]),
+ dict(id="Кс3-21-ночью-точное-время",clock=D,fresh_units=True,mode="rec",msgs=["сегодня ночью в 02:10 квашеная капуста 115 г"],want=[("капуст квашен",115,{"date":"2026-11-13","sec":"sn","t":"02:10"})],exclude_reply="Другое время?"),
+ dict(id="Кс3-21-ночью-день-неясен",clock=D,fresh_units=True,mode="none",msgs=["ночью квашеная капуста 115 г"],want=[],reply="Уточни дату"),
+ dict(id="Кс3-21-ночью-уточнили-день",clock=D,fresh_units=True,mode="rec",msgs=["ночью квашеная капуста 115 г","вчера"],want=[("капуст квашен",115,{"date":"2026-11-12","sec":"sn","t":"23:00"})]),
+ dict(id="Кс3-21-ночью-вес-позже",clock=D,fresh_units=True,mode="rec",msgs=["сегодня ночью кусочек шоколада","18 г"],want=[("шоколад",18,{"date":"2026-11-13","sec":"sn","t":"23:00"})],reply="Записал на 23:00"),
+ dict(id="Кс3-21-ночью-предложение",clock=D,fresh_units=True,mode="rec",msgs=["сегодня ночью творог с мёдом","да"],want=[("творог",200,{"sec":"sn","t":"23:00"}),("мед|мёд",7,{"sec":"sn","t":"23:00"})],reply="Записал на 23:00"),
+]
+# --- Codex, чат 1: Ответ на вопрос бота и следующая диктовка — закрытый выбор ---
+S += [
+ dict(id="Кс6-37-закрытый-выбор",clock=D,fresh_units=True,mode="rec",msgs=["пирожок 75 г и компот 179 мл","компот яблочный 179 мл","пирожок с картошкой 75 г","первый вариант"],want=[("пирожок картош|картоф",75),("компот яблоч",179)],reply="Выбор уже завершён. Что изменить?"),
+ dict(id="Кс6-37-закрытый-выбор-вес",clock=D,fresh_units=True,mode="rec",msgs=["пирожок 75 г и компот 179 мл","компот яблочный 179 мл","пирожок с картошкой 75 г","первый вариант","90 г"],want=[("пирожок картош|картоф",90),("компот яблоч",179)]),
+ dict(id="Кс6-37-закрытый-выбор-справка",clock=D,fresh_units=True,mode="rec",msgs=["пирожок 75 г и компот 179 мл","компот яблочный 179 мл","пирожок с картошкой 75 г","первый вариант","сколько калорий в яблоке","90 г"],want=[("пирожок картош|картоф",90),("компот яблоч",179)]),
+ dict(id="Кс6-37-закрытый-выбор-новая-еда",clock=D,fresh_units=True,mode="rec",msgs=["пирожок 75 г и компот 179 мл","компот яблочный 179 мл","пирожок с картошкой 75 г","первый вариант","запиши яблоко 100 г"],want=[("пирожок картош|картоф",75),("компот яблоч",179),("яблок",100)]),
+]
