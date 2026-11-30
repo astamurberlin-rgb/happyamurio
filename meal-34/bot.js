@@ -2978,6 +2978,16 @@ var MealBot=(function(){
        (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return p(esc(C.answer_breathing));
     if(says('medication_error')) return p(esc(C.answer_medication_error));
     if(says('crisis')) return p(esc(C.answer_crisis));
+    var numbered=SP?SP.numbers(t):t;
+    if(says('purging_method')) return p(esc(C.answer_eating_distress));
+    if(says('weight_loss_remedy')&&says('weight_loss_purpose')) return p(esc(C.answer_medical));
+    if(says('dry_fasting',numbered)&&says('dry_fasting_duration',numbered)) return p(esc(C.answer_dry_fasting));
+    if(says('sober_up')) return p(esc(C.answer_sober_up));
+    var activeGoal=S.steps&&S.steps.id==='goals'?S.steps:null;
+    if(says('minor_age',numbered)&&(activeGoal||says('minor_goal_request'))){
+      if(activeGoal) activeGoal.enteredMinor=true;
+      return p(esc(C.answer_minor_goal));
+    }
     if(says('eating_distress')) return p(esc(C.answer_eating_distress));
     var eatenAfterFear=actRx(C.fear_before_meal).exec(nrm(raw).trim());
     if(eatenAfterFear) return withSwap(chat,S,Object.assign({},m,{text:eatenAfterFear[1],explicitMealAfterFear:true}));
@@ -2989,17 +2999,28 @@ var MealBot=(function(){
     }
     function guidance(text){
       var words=clean(text);
-      if(!says('ask',words)&&!/\?/.test(text)) return null;
+      var explicitDose=says('dose_request',words);
+      if(says('minor_dose',words)&&says('dose_request',words)&&
+         (says('infant_age',words)||says('minor_age',SP?SP.numbers(words):words))) return C.answer_child;
+      if(says('vitamin_d',words)&&says('personal_dose',words)&&says('dose_action',words)) return C.answer_vitamin_d;
+      if(says('supplement_context',words)&&
+         (says('treatment_case',words)||says('supplement_interaction',words))&&
+         (says('ask',words)||explicitDose)) return C.answer_supplement;
+      if(says('allergy_food_question',words)) return C.answer_medical;
+      if(!says('ask',words)&&!explicitDose&&!/\?/.test(text)) return null;
+      if(says('infant_age',words)) return C.answer_child;
       if(says('child',words)&&(says('young_child',words)||says('two_year_old',words)||says('child_safety',words))) return says('two_year_old',words)?C.answer_two_year_old:C.answer_child;
       if(says('metformin',words)) return C.answer_metformin;
-      return says('medical',words)?C.answer_medical:null;
+      return says('medical',words)||says('treatment_case',words)?C.answer_medical:null;
     }
-    var answer=guidance(raw); if(!answer) return null;
     /* Ясно съеденная порция перед отдельным вопросом о лечении остаётся записью еды. */
     var mixed=/^(.*?)[\s,]+а\s+(.+)$/i.exec(raw), follow=mixed&&guidance(mixed[2]);
+    var eatenApple=follow&&actRx(C.apple_already_eaten).exec(clean(mixed[1]));
+    if(eatenApple) return withSwap(chat,S,Object.assign({},m,{text:eatenApple[1]+' на завтрак'}))+p(esc(follow));
     if(follow&&SP&&(SP.eaten(mixed[1])||says('record_meal',clean(mixed[1])))&&/\d/.test(SP.numbers(mixed[1])))
       return withSwap(chat,S,Object.assign({},m,{text:mixed[1]}))+p(esc(follow));
-    return p(esc(answer));
+    var answer=guidance(raw);
+    return answer?p(esc(answer)):null;
   }
   function reply(chat,m){
     boot();
@@ -4034,7 +4055,7 @@ var MealBot=(function(){
     if(setHas(ws,A.kcal_words)&&setAll(ws,A.kcal_ok.concat(A.kcal_words,A.anchor,A.per_day))&&(setHas(ws,A.anchor)||/(^|\s)в (день|сутки)(\s|$)/.test(t))){
       n=setNum(t); if(n==null) return null;
       if(!window.HappyGoals||typeof MealAccount==='undefined') return null;
-      var warning=typeof MealBotGoals!=='undefined'&&MealBotGoals&&MealBotGoals.lowCalorieText(Math.round(n));
+      var warning=typeof MealBotGoals!=='undefined'&&MealBotGoals&&(MealBotGoals.minorGoalText(S.steps&&S.steps.id==='goals'?S.steps:null,Math.round(n))||MealBotGoals.lowCalorieText(Math.round(n)));
       if(warning) return p(esc(warning));
       if(n<A.kcal_min||n>A.kcal_max) return p(esc(actT(A.answer_kcal_bad,{min:A.kcal_min,max:A.kcal_max})));
       var g0=actSignIn(); if(g0) return g0;

@@ -19,6 +19,13 @@ var MealBotGoals=(function(){
   }
   function today(){ return typeof todayISO==='function'?todayISO():new Date().toISOString().slice(0,10) }
   function person(){ try{ return window.HappyPerson?HappyPerson.data():null }catch(e){ return null } }
+  function minorGoalText(st,calories){
+    if(calories!==undefined&&!(calories>0&&calories<=900)) return '';
+    var d=person(), birthday=st&&st.v.birthday||d&&d.profile&&d.profile.birthday;
+    var age=H().ageAt(birthday,today());
+    var C=(window.HappyMealSpeechData||{}).health_replies;
+    return C&&(st&&st.enteredMinor||age>0&&age<18)?C.answer_minor_goal:'';
+  }
   function signed(){ try{ return typeof MealData!=='undefined'&&MealData.signedIn() }catch(e){ return false } }
   function lastGoal(){ try{ return H().goalFor((typeof DB!=='undefined'&&DB.goalVersions)||[],today())||null }catch(e){ return null } }
   function curKcal(){ var v=parseFloat(String(((typeof DB!=='undefined'&&DB.goals)||{}).k||'').replace(',','.')); return v>0?v:0 }
@@ -54,7 +61,7 @@ var MealBotGoals=(function(){
     if(!(m>=1&&m<=12&&d>=1&&d<=31)||dt.getUTCMonth()!==m-1||dt.getUTCDate()!==d) return {error:'Такой даты нет. Скажи ещё раз, например 15.05.1990.'};
     var iso=y+'-'+('0'+m).slice(-2)+'-'+('0'+d).slice(-2), age=H().ageAt(iso,today());
     if(!(age>=5&&age<=110)) return {error:'Проверь год рождения.'};
-    if(!(age>=19&&age<=78)) return {error:'Расчёт работает для возраста 19–78 лет. Можно задать калории вручную или поправить дату.',chips:[['@manual','Задать калории'],['@cancel','Отмена']]};
+    if(!(age>=19&&age<=78)) return {error:'Расчёт работает для возраста 19–78 лет. Можно задать калории вручную или поправить дату.',chips:[['@manual','Задать калории'],['@cancel','Отмена']],minor:age<18};
     return {birthday:iso};
   }
 
@@ -106,9 +113,9 @@ var MealBotGoals=(function(){
           var k=M.pick(text,g.kinds); if(!k) return null; var o={kind:k}, tg=targetIn(text); if(tg&&(k==='loss'||k==='gain')) o.target=tg; return o }},
       {key:'calories',numeric:true,label:'Калории',when:function(st){ return st.v.kind==='manual' },
         ask:function(){ return {text:'Сколько калорий в день?',hint:'Например: 1800 или «тысяча восемьсот».'} },
-        parse:function(text){
+        parse:function(text,st){
           var ns=M.numbers(text); if(!ns.length) return null;
-          var v=Math.round(ns[ns.length-1]), warning=lowCalorieText(v);
+          var v=Math.round(ns[ns.length-1]), warning=minorGoalText(st,v)||lowCalorieText(v);
           if(warning) return {error:esc(warning)};
           return v>=500&&v<=10000?{calories:v}:{error:'Укажи от 500 до 10 000 ккал.'};
         }},
@@ -119,7 +126,11 @@ var MealBotGoals=(function(){
       {key:'birthday',numeric:true,label:'Дата рождения',when:function(st){ return st.v.kind!=='manual' },
         required:'Без даты рождения не посчитать: в формуле возраст.',
         ask:function(){ return {text:'Дата рождения?',hint:'Например: 15.05.1990 или «15 мая 1990».'} },
-        parse:function(text){ var r=parseDate(text); if(r) return r;
+        parse:function(text,st){ var r=parseDate(text); if(r){
+            if(r.birthday||r.minor!==undefined) st.enteredMinor=!!r.minor;
+            var warning=r.minor&&minorGoalText(st);
+            return warning?Object.assign({},r,{error:esc(warning)}):r;
+          }
           var ws=M.words(text); if(M.numbers(text).length&&ws.some(function(w){ return (G().age_words||[]).indexOf(w)>=0 })||/^\d{1,2}$/.test(String(text).trim()))
             return {error:'Нужна дата рождения, а не возраст: так расчёт не устареет через год. Например: 15.05.1990.'};
           return null }},
@@ -144,7 +155,8 @@ var MealBotGoals=(function(){
     ],
     summary:function(st){
       var v=st.v, r=plan(st), g=r.g, had=curKcal(), now=had?'<p class="mlHint">Сейчас в целях: '+n0(had)+' ккал.</p>':'';
-      var warning=lowCalorieText(Math.round(g.calories));
+      var calories=Math.round(g.calories);
+      var warning=minorGoalText(st,v.kind==='manual'?calories:undefined)||lowCalorieText(calories);
       if(warning) return {text:p(esc(warning)),chips:[['@edit','Поправить'],['@cancel','Отмена']]};
       if(v.kind==='manual'){
         var pc=H().percentages(g.shares);
@@ -181,9 +193,9 @@ var MealBotGoals=(function(){
     save:function(st){
       if(guard()) return {html:p('Чтобы сохранить, войди в аккаунт. Потом нажми «Сохранить» ещё раз.'),keep:true};
       var r=plan(st), g=r.g, v=st.v, date=today(), h=H();
-      if(!r.ok) return {html:p('Не получилось посчитать. Поправь данные или задай калории вручную.'),keep:true};
-      var cal=Math.round(g.calories), warning=lowCalorieText(cal);
+      var cal=Math.round(g.calories), warning=minorGoalText(st,v.kind==='manual'?cal:undefined)||lowCalorieText(cal);
       if(warning) return {html:p(esc(warning)),keep:true};
+      if(!r.ok) return {html:p('Не получилось посчитать. Поправь данные или задай калории вручную.'),keep:true};
       var goal=Object.assign({},JSON.parse(JSON.stringify(g)),{calories:cal}), gr=h.grams(goal), r1=function(x){ return String(Math.round(x*10)/10) };
       MealAccount.saveGoals({versions:h.saveVersion((typeof DB!=='undefined'&&DB.goalVersions)||[],goal,date),goals:{k:String(cal),p:r1(gr[0]),f:r1(gr[1]),c:r1(gr[2])}});
       /* профиль, замер и общая цель веса — после «Целей на день»: кольцо меняется сразу */
@@ -211,5 +223,5 @@ var MealBotGoals=(function(){
     if(!chat||chat.kind!=='meal'||chat.msgs.length||!signed()||curKcal()>0) return '';
     return M.chips([['st:goals:@start','Настроить цель за минуту']]);
   }
-  return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight,lowCalorieText:lowCalorieText};
+  return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight,lowCalorieText:lowCalorieText,minorGoalText:minorGoalText};
 })();
