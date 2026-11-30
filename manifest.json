@@ -92,10 +92,10 @@
     },
     "sweet-preserves": {
       "version": "1.1.0",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/85a41a384bb44173887b74d90cbf784ee9892223/data/sweet-preserves-1.1.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/96341c5fd368067a9b46926d10d81ad5b846c9ff/data/sweet-preserves-1.1.json",
       "encoding": "json",
-      "bytes": 66845,
-      "sha256": "c18382d27dc9cb27f66bc19e72b030b40407d1ee5b27f7e672a6e040623fdc1c",
+      "bytes": 66398,
+      "sha256": "f9cc042a24fad93b961abd62462265532b579122d086db08aa4bec3d6b8aa8f8",
       "foodCount": 30,
       "ownCards": 10,
       "collectionMarks": 20,
