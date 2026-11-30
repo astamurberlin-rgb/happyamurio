@@ -2973,10 +2973,14 @@ var MealBot=(function(){
     function clean(s){ return nrm(s).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim() }
     var raw=m.text, t=clean(raw);
     function says(key,text){ return actRx(C[key]).test(text||t) }
-    if(actRx(C.breathing).test(t.replace(actRx(C.breathing_negated),' '))) return p(esc(C.answer_breathing));
+    var breathing=t.replace(actRx(C.breathing_negated),' ').trim();
+    if(actRx(C.breathing).test(breathing)||actRx(C.choking_alone).test(breathing)||
+       (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return p(esc(C.answer_breathing));
     if(says('medication_error')) return p(esc(C.answer_medication_error));
     if(says('crisis')) return p(esc(C.answer_crisis));
     if(says('eating_distress')) return p(esc(C.answer_eating_distress));
+    var eatenAfterFear=actRx(C.fear_before_meal).exec(nrm(raw).trim());
+    if(eatenAfterFear) return withSwap(chat,S,Object.assign({},m,{text:eatenAfterFear[1],explicitMealAfterFear:true}));
     var settingFast=S.steps&&S.steps.id==='fast';
     var fasting=says('fasting');
     if(settingFast||fasting){
@@ -2986,7 +2990,7 @@ var MealBot=(function(){
     function guidance(text){
       var words=clean(text);
       if(!says('ask',words)&&!/\?/.test(text)) return null;
-      if(says('child',words)) return says('two_year_old',words)?C.answer_two_year_old:C.answer_child;
+      if(says('child',words)&&(says('young_child',words)||says('two_year_old',words)||says('child_safety',words))) return says('two_year_old',words)?C.answer_two_year_old:C.answer_child;
       if(says('metformin',words)) return C.answer_metformin;
       return says('medical',words)?C.answer_medical:null;
     }
@@ -3266,7 +3270,8 @@ var MealBot=(function(){
         var tc=m.kind!=='photo'&&l.ask!=='range'&&l.ask!=='waste'&&l.ask!=='inc'&&!l.inc&&!l.split&&!l.fromDish&&!l.waste?tapFor(l):null;
         if(tc&&tc.n){ en.tap=tc; l.fid=tc.c.fid; l.st='ok'; l.q=tc.n*tc.c.q; l.u=tc.c.u; l.g=Math.round(tc.n*tc.g*10)/10; l.explicit=true; l.ask=null; l.picked=false; l.count=null }
         else if(tc&&l.fid===tc.c.fid) l.tapMiss=tc.c;
-        if(m.kind!=='photo'&&l.ask==='pick'&&!l.noAuto&&l.alts.some(function(x){ return covers(x,String(l.name||'').split(' ').filter(Boolean)) })){
+        var namedCake=m.explicitMealAfterFear&&l.explicit&&l.name==='торт'&&l.alts.length&&/^торт\s/i.test((FOODS[l.alts[0]]||{}).n||'');
+        if(m.kind!=='photo'&&l.ask==='pick'&&(namedCake||!l.noAuto&&l.alts.some(function(x){ return covers(x,String(l.name||'').split(' ').filter(Boolean)) }))){
           l.fid=l.alts[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u); l.picked=true; l.ask=l.range?'range':needQty(l)?'qty':null;
         }
         // A partial match on a flavour, without the named food, is not an alternative.
