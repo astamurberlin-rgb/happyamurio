@@ -425,3 +425,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .td-set.td-u1 .sport-metric-input input,.td-set.td-u1 .td-time.live{font-size:16px!important;flex:none!important}
 .td-set.td-u1.td-u1 .sport-metric-unit{display:inline!important;font-size:14px;color:var(--happy-muted);margin-left:4px}
 .td-set.td-u1 .set-vals>.set-x{font-size:14px;margin:0 6px;color:var(--happy-muted);align-self:center;line-height:1}
+/* 20. Лист тренировки: «Редактировать» в строке «Упражнения» справа, светлее. */
+.wf-plan-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.wf-plan-title .wf-plan-edit{min-height:44px;padding:0;font-size:16px;font-weight:400;color:var(--happy-muted)}
+#wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{font-size:20px!important;line-height:23.6px!important;letter-spacing:-.9px!important}

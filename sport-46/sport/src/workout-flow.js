@@ -182,10 +182,12 @@ window.addEventListener('click',ev=>{
  if(!b){if(!ev.target.closest?.('.wf-ex-menu'))workoutFlowCloseMenu();return;}
  ev.preventDefault();ev.stopImmediatePropagation();const ei=Number(b.dataset.ei);
  if(b.dataset.action==='wf-ex-menu'){if(workoutFlowCloseMenu())return;const menu=document.createElement('div');menu.className='exercise-menu wf-ex-menu';menu.setAttribute('role','menu');menu.setAttribute('aria-label','Действия с упражнением');
-  menu.innerHTML=`<button type="button" role="menuitem" data-wf-menu="settings" data-ei="${ei}">Настройки упражнения</button><button type="button" role="menuitem" data-wf-menu="note" data-ei="${ei}">${String(state.active?.exercises[ei]?.notes||'').trim()?'Изменить заметку':'Добавить заметку'}</button>${exerciseHasMetric(state.active?.exercises[ei],'seconds')?`<button type="button" role="menuitemcheckbox" class="wf-menu-switch" data-wf-menu="auto-next" data-ei="${ei}" aria-checked="${state.active.exercises[ei].autoNext!==false}"><span>Автопереход</span><span class="wf-menu-track" aria-hidden="true"></span></button>`:''}`;
+  menu.innerHTML=`<button type="button" role="menuitem" data-wf-menu="settings" data-ei="${ei}">Настройки упражнения</button><button type="button" role="menuitem" data-wf-menu="instructions" data-ei="${ei}">Инструкции</button><button type="button" role="menuitem" data-wf-menu="history" data-ei="${ei}">История</button><button type="button" role="menuitem" data-wf-menu="note" data-ei="${ei}">${String(state.active?.exercises[ei]?.notes||'').trim()?'Изменить заметку':'Добавить заметку'}</button>${exerciseHasMetric(state.active?.exercises[ei],'seconds')?`<button type="button" role="menuitemcheckbox" class="wf-menu-switch" data-wf-menu="auto-next" data-ei="${ei}" aria-checked="${state.active.exercises[ei].autoNext!==false}"><span>Автопереход</span><span class="wf-menu-track" aria-hidden="true"></span></button>`:''}`;
   const r=b.getBoundingClientRect();menu.style.top=Math.round(r.bottom+4)+'px';menu.style.right=Math.round(document.documentElement.clientWidth-r.right)+'px';document.body.append(menu);const swipe=b.closest('.exercise-name-swipe');if(swipe)requestAnimationFrame(()=>{swipe.scrollLeft=0;});b.setAttribute('aria-expanded','true');menu.querySelector('button')?.focus({preventScroll:true});return;}
  /* Автопереход (Астамур 29.11.2026): вкл — таймер сам идёт от круга к перерыву и к следующему кругу; выкл — после каждого встаёт, дальше по ▶. Меню не закрывается. */
  if(b.dataset.wfMenu==='auto-next'){const e=state.active?.exercises[ei];if(!e)return;const on=e.autoNext===false;if(on)delete e.autoNext;else e.autoNext=false;b.setAttribute('aria-checked',String(on));persist();return;}
+ // «Инструкции» и «История» в ⋯ — карточка упражнения сразу на этом разделе (Астамур 01.12.2026).
+ if(b.dataset.wfMenu==='instructions'||b.dataset.wfMenu==='history'){workoutFlowCloseMenu();const id=state.active?.exercises[ei]?.id;if(id)openExerciseContext(id,b.dataset.wfMenu);return;}
  if(b.dataset.wfMenu==='settings'){workoutFlowCloseMenu();openExerciseEditor(state.active.exercises[ei].id,ei);return;}
  if(b.dataset.wfMenu==='note'||b.dataset.action==='wf-note-edit'){workoutFlowCloseMenu();workoutFlowNoteSheet(ei);return;}
  if(b.dataset.action==='wf-note-delete'){const old=state.active?.exercises[ei]?.notes||'';workoutFlowSaveNote(ei,'');toast('Заметка удалена',()=>{workoutFlowSaveNote(ei,old);});}
@@ -292,10 +294,11 @@ window.addEventListener('click',ev=>{
  const a=b.dataset.action,id=b.dataset.id,i=Number(b.dataset.i);
  if(a==='wf-plan-toggle'){const sw=b.closest('.wf-plan-swipe');if(sw?.classList.contains('is-open')){sw.classList.remove('is-open');return;}if(wfPlanReorder)return;wfPlanOpen=wfPlanOpen?.id===id&&wfPlanOpen.i===i?null:{id,i};wfPlanRender();return;}
  if(a==='wf-plan-menu'){const had=document.querySelector(`.wf-plan-menu[data-for="${id}:${i}"]`);wfPlanCloseMenu();if(had)return;const r=b.getBoundingClientRect(),m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-plan-menu';m.dataset.for=id+':'+i;m.setAttribute('role','menu');
-  m.innerHTML=`<button type="button" role="menuitem" data-wf-plan-menu="settings" data-id="${esc(id)}" data-i="${i}">Настройки упражнения</button><button type="button" role="menuitem" data-wf-plan-menu="reorder" data-id="${esc(id)}" data-i="${i}">Изменить порядок</button><button type="button" role="menuitem" class="danger" data-wf-plan-menu="remove" data-id="${esc(id)}" data-i="${i}">Убрать</button>`;
+  m.innerHTML=`<button type="button" role="menuitem" data-wf-plan-menu="settings" data-id="${esc(id)}" data-i="${i}">Настройки упражнения</button><button type="button" role="menuitem" data-wf-plan-menu="instructions" data-id="${esc(id)}" data-i="${i}">Инструкции</button><button type="button" role="menuitem" data-wf-plan-menu="history" data-id="${esc(id)}" data-i="${i}">История</button><button type="button" role="menuitem" data-wf-plan-menu="reorder" data-id="${esc(id)}" data-i="${i}">Изменить порядок</button><button type="button" role="menuitem" class="danger" data-wf-plan-menu="remove" data-id="${esc(id)}" data-i="${i}">Убрать</button>`;
   document.body.appendChild(m);const w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=(r.bottom+h+8>innerHeight?r.top-h-4:r.bottom+4)+'px';m.querySelector('button')?.focus({preventScroll:true});return;}
  const menu=b.dataset.wfPlanMenu;
  if(menu){wfPlanCloseMenu();const t=wfPlanTemplate(id),eid=t?.items[i]?.[0];
+  if((menu==='instructions'||menu==='history')&&eid){openExerciseContext(eid,menu);return;}
   if(menu==='settings'&&eid){if(typeof openExerciseEditor==='function')openExerciseEditor(eid);return;}
   if(menu==='reorder'){wfPlanReorder=id;wfPlanOpen=null;wfPlanRender();return;}
   if(menu==='remove'){wfPlanRemove(id,i);return;}return;}
@@ -869,3 +872,22 @@ function wfTdialInline(root=document){
 }
 {const applyBeforeTd=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeTd(root);wfTdialInline(document);};}
 for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.td-u1 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
+
+/* 20. Лист тренировки (Астамур 01.12.2026): значок тренировки сразу перед названием, как в правке;
+ *     «Редактировать» — справа в строке «Упражнения», светлее. */
+function wfTplViewWrap(html,id){
+ if(wfTplEditing(id))return html;const t=templates().find(x=>x.id===id);if(!t)return html;
+ const root=document.createElement('div');root.innerHTML=html;const head=root.querySelector('.training-heading');if(!head)return html;
+ const edit=head.querySelector('[data-action="edit-template"]'),title=root.querySelector('.wf-plan-title');
+ head.classList.add('wf-detail-heading');head.querySelector('.view-title')?.insertAdjacentHTML('beforebegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(t)}</span>`);
+ if(edit&&title){edit.classList.add('wf-plan-edit');title.append(edit);}
+ return root.innerHTML;
+}
+{const a=renderTemplateCard;renderTemplateCard=function(id){return wfTplViewWrap(a(id),id);};}
+{const a=renderSection;renderSection=function(id){return wfTplViewWrap(a(id),id);};}
+// Правка закрывается там же, где открылась (Астамур 01.12.2026): «Редактировать» → «Готово» в строке «Упражнения», без ✓ в круге.
+{const wrapBeforeDone=wfTplEditWrap;wfTplEditWrap=function(html,id){
+ const out=wrapBeforeDone(html,id);if(!wfTplEditing(id))return out;
+ const root=document.createElement('div');root.innerHTML=out;root.querySelector('.training-heading .wf-detail-done')?.remove();
+ const title=root.querySelector('.wf-plan-title');if(title&&!title.querySelector('.wf-detail-done'))title.insertAdjacentHTML('beforeend','<button type="button" class="text-btn wf-plan-edit wf-detail-done">Готово</button>');
+ return root.innerHTML;};}
