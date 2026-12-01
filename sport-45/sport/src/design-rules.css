@@ -178,19 +178,19 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 .sheet:has(.exercise-context-tabs) .sheet-top .favorite-star{position:static!important;flex:none}
 .exercise-menu-button{flex:none;width:44px;height:44px;min-height:44px;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;color:var(--happy-ink);padding:0;margin:0}
 .exercise-menu-button[aria-expanded=true]{background:var(--happy-glass)}
-.exercise-menu{position:absolute;right:0;top:48px;z-index:5;min-width:220px;display:grid;padding:6px;border-radius:18px;background:rgba(28,22,64,.97);box-shadow:0 12px 32px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14)}
+.exercise-menu{position:absolute;right:0;top:48px;z-index:5;min-width:220px;display:grid;padding:6px;border-radius:18px;background:var(--hs-sheet-bg);box-shadow:0 12px 32px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.14)}
 .exercise-menu button{min-height:44px;text-align:left;padding:0 14px;border:0;border-radius:12px;background:transparent;color:var(--happy-ink);font-size:16px;font-weight:600}
 .exercise-menu button:active,.exercise-menu button:focus-visible{background:rgba(255,255,255,.12);outline:none}
 .exercise-menu button.danger{color:#ff9aa8}
 .sheet-top h2.renaming{outline:none;caret-color:#fff;-webkit-user-select:text;user-select:text;box-shadow:inset 0 -1px 0 rgba(255,255,255,.55)}
 /* вопрос внутри приложения — только где он нужен (смена хвата в тренировке) */
-.exercise-ask{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:rgba(10,8,30,.45);backdrop-filter:blur(4px)}
-.exercise-ask-card{width:min(340px,100%);border-radius:22px;padding:20px;background:rgba(28,22,64,.97);color:var(--happy-ink);display:grid;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+.exercise-ask{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:var(--happy-sheet-scrim);backdrop-filter:blur(4px)}
+.exercise-ask-card{width:min(340px,100%);border-radius:22px;padding:20px;background:var(--hs-sheet-bg);color:var(--happy-ink);display:grid;gap:12px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
 .exercise-ask-card h3{margin:0;font-size:20px;font-weight:700;line-height:1.3}
 .exercise-ask-card p{margin:0;font-size:14px;line-height:1.4;color:rgba(255,255,255,.8)}
 .exercise-ask-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-/* «Добавить упражнение» — фиолетовая пилюля, как «Добавить в тренировку» в инструкции подтягиваний (на проверку) */
-#exercise-config-form[data-scope=add] .exercise-save-actions .button.primary{background:#8156dd!important;color:var(--happy-ink)!important;border:1px solid #ffffff33!important}
+/* В форме и инструкции добавление упражнения использует выбранный акцент кнопок. */
+#exercise-config-form[data-scope=add] .exercise-save-actions .button.primary{background:var(--happy-accent)!important;color:var(--happy-on-accent)!important;border:1px solid #ffffff33!important}
 /* Аудит единообразия 18.11.2026 · настройки упражнения: «Сохранить» / «Добавить» всегда в конце, внизу листа —
    короткое содержимое прижимает кнопку к низу, длинное — кнопка после всех полей. */
 .sheet:has(.exercise-context-tabs)>form#exercise-config-form:not([hidden]){display:flex!important;flex-direction:column}
@@ -279,10 +279,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 /* ── Профиль, цели, большой таймер — листы (Астамур 18.11.2026, голосом: «должно быть» место нажать мимо) ──
    Как остальные листы Sport: сверху 36, по бокам 12, затемнение с размытием; нажатие на свободное место закрывает.
    Таймер (упражнения и отдельный): внизу под ним остаётся меню с «×»; низ листа прячется ровно за меню. */
-.hs-page-sheet>.hs-page-backdrop{background:#064c7548;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.hs-page-sheet>.hs-page-backdrop{background:var(--happy-sheet-scrim);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
 .hs-page-sheet>.hs-scroll{top:36px;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border:1px solid #ffffff45;
- background:var(--sport-background);background-attachment:fixed;box-shadow:0 -12px 60px #08619c40}
-.overlay:has(.exercise-player),.exercise-player-overlay{background:#064c7548!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}
+ background:var(--hs-sheet-bg);background-attachment:fixed;box-shadow:0 -12px 60px #08619c40}
+.overlay:has(.exercise-player),.exercise-player-overlay{background:var(--happy-sheet-scrim)!important;-webkit-backdrop-filter:blur(5px)!important;backdrop-filter:blur(5px)!important}
 .sheet:has(.exercise-player),.exercise-player-sheet{inset:36px calc((100% - min(calc(100% - 28px),432px)) / 2) calc(8px + env(safe-area-inset-bottom))!important;
  width:auto!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;padding:6px 0 80px!important;border:1px solid #ffffff45!important;box-shadow:0 -12px 60px #08619c40}
 .sheet:has(.exercise-player) .exercise-player .player-exercise-name{margin-top:12px}
@@ -319,9 +319,9 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .active-workout .set-actions .set-add-sign,.plan-add-actions .set-add-sign{position:static;transform:none}
 /* Долгое нажатие: лист снизу, как «Загрузить отчёты» в Day — во всю ширину, нижнее меню поверх него. */
 .workout-pop{position:fixed;inset:0;z-index:50}   /* под нижним меню (у него 55) */
-.workout-pop-shade{position:absolute;inset:0;background:rgba(4,40,80,.18);opacity:0;transition:opacity .3s}
+.workout-pop-shade{position:absolute;inset:0;background:var(--happy-sheet-scrim);opacity:0;transition:opacity .3s}
 .workout-pop.on .workout-pop-shade{opacity:1}
-.workout-pop-card{position:absolute;left:0;right:0;bottom:0;display:grid;gap:12px;padding:22px 20px calc(112px + env(safe-area-inset-bottom));background:var(--sport-background);border-top:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 -8px 30px rgba(4,40,80,.18);border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.25,1)}
+.workout-pop-card{position:absolute;left:0;right:0;bottom:0;display:grid;gap:12px;padding:22px 20px calc(112px + env(safe-area-inset-bottom));background:var(--hs-sheet-bg);border-top:1px solid rgba(255,255,255,.55);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:0 -8px 30px rgba(4,40,80,.18);border-radius:26px 26px 0 0;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.25,1)}
 .workout-pop.on .workout-pop-card{transform:translateY(0)}
 .workout-pop-card h3{margin:0 0 2px;font-size:18px;font-weight:800;color:var(--happy-ink)}
 /* Обзор тренировки и запись журнала: упражнения одним списком в одной рамке, без кнопок «i» (Астамур 18.11.2026). */

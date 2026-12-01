@@ -41,6 +41,12 @@
   --m-terra:#2f7bff;
   --m-hydrogen:#17cfa8;
   --m-flashlite:#8be8d2;
+  --m-gptimage:#2f7bff;
+  --m-mai:#ffb585;
+  --m-nanobanana:#17cfa8;
+  --m-grok:#cfc5ff;
+  --m-seedream:#ec5bcb;
+  --m-flux:#e7a8f5;
   --none:rgba(255,255,255,.2);
   --none-on:rgba(255,255,255,.3);
   --none-dot:rgba(255,255,255,.34);
@@ -241,20 +247,23 @@ body{
             <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет. Нажми на полоску, чтобы увидеть основание.</li>
             <li>Расход: длина полоски — цена одной задачи на этой модели и этом уровне усилия, шкала общая для всех карточек. ×N — во сколько раз это дороже или дешевле точки отсчёта (×1). Нажми на строку, и она станет точкой отсчёта. «Ум» — балл общего индекса Artificial Analysis из 100.</li>
             <li>Расход посчитан по ценам API на задачах теста Artificial Analysis (индекс v5.0.1, ноябрь 2026). Anthropic пишет, что лимит подписки считается в токенах и зависит от модели и уровня усилия, но точных весов не публикует. Поэтому это ориентир, а не счётчик лимита.</li>
-            <li>У Astra 6.2 цена задачи найдена только для xhigh и max. У Gemini 4 Neon четыре уровня, max нет.</li>
+            <li>У Gemini 4 Neon четыре уровня, max нет.</li>
             <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis (индекс v5.0.1) на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
             <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
             <li>Уровень: лидер, рядом или ниже. Рядом значит не дальше 15% от лидера, а в тестах с баллами Эло не дальше 70 баллов.</li>
             <li>Совет «брать»: лидер, если только рядом нет модели дешевле его примерно в четыре раза и больше. Уровни и советы поставил Claude по цифрам тестов, это оценка.</li>
             <li>Цена: средняя цена одной задачи в индексе Artificial Analysis, модель работает на максимальном усилии. Толщина сектора показывает порядок цен, а не точное отношение: Fable дороже Sol в 26 раз.</li>
-            <li>Opus и Sonnet на максимальном усилии стоят одинаково, поэтому Sonnet здесь не выигрывает.</li>
-            <li>Gemini здесь значит Gemini 4 Neon. В 3D и документах Neon ещё не измерен, там стоит Gemini 4 Argon.</li>
-            <li>Perplexity в свежих тестах моделей нет, поэтому он есть только в поиске, прозрачно-белым и без цифр.</li>
+            <li>В кольцах нет Sonnet и Perplexity. Sonnet остался в полосках по моделям и в расходе: на максимальном усилии он стоит как Opus, поэтому экономии не даёт. У Perplexity в свежих тестах моделей цифр нет; его поиск для разработчиков сам работает на моделях OpenAI и Anthropic (сторонний обзор).</li>
+            <li>Gemini здесь значит Gemini 4 Neon.</li>
+            <li>«Договоры и нормы» считаю по Harvey LAB-AA: юридические задания составила компания Harvey, прогоняет их Artificial Analysis. Балл — доля работ, сданных без единой ошибки. Даже у лидера это 15 из 100, так что результат всё равно читай сам. На строительных нормах тест не проверяли: это ближайший к ним по типу работы.</li>
+            <li>«Чертежи» считаю по CaseVBench компании COXIT: 119 листов, модель должна найти на листе планы, развёртки, выноски, мебель. Это чтение чертежа, а не проектирование. COXIT сама продаёт подсчёт объёмов по чертежам, так что тест не вполне посторонний. Вместо Gemini 4 Neon там стоит Gemini 4 Carbon.</li>
+            <li>«Картинки»: слепое голосование людей за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет.</li>
+            <li>«Офисные документы» — отчёты, таблицы, презентации: тесты GDPval-AA и AA-Briefcase.</li>
             <li>«Всё остальное» считаю по общему индексу Artificial Analysis.</li>
             <li>Тесты идут через API. В приложениях расход лимитов другой, порядок моделей обычно тот же.</li>
           </ul>
-          <p>Источники: <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain">индексы Artificial Analysis</a>, <a href="https://arena.ai/fi/leaderboard/">Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>. Через сторонние обзоры: <a href="https://www.vktr.com/ai-platforms/gpt62-sol-nears-astra-on-mergeready-code-at-a-fifth-of-the-cost/">FrontierCode 2.0</a>, <a href="https://iacompa.com/news/google-gemini-4-neon">места Gemini 4 Neon в Arena</a>, <a href="https://www.orcarouter.ai/blog/claude-fable-5-2-vs-claude-opus-5-5">цена задачи Fable 5.2</a>.</p>
-          <p>Расход. Anthropic: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">модель и уровень усилия</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">как усилие тратит лимит</a>. Цены max: страницы моделей <a href="https://artificialanalysis.ai/models/claude-opus-5-5">Artificial Analysis</a>. Цены остальных уровней через сторонние обзоры: <a href="https://felloai.com/claude-opus-vs-sonnet/">Opus и Sonnet</a>, <a href="https://aiwiz.uk/blog/claude-fable-5-2/">Fable</a>, <a href="https://kingy.ai/blog/gpt-6-2-sol-vs-claude-opus-5-5/">Sol (оценка)</a>, <a href="https://coursiv.io/blog/gpt-6-2-astra-sol">Astra xhigh</a>, <a href="https://www.eesel.ai/blog/gemini-4-neon-pricing">Gemini 4 Neon</a>.</p>
+          <p>Источники: <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA-Briefcase</a>, <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Harvey LAB-AA</a>, <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">картинки в Artificial Analysis</a>, <a href="https://coxit.co/ai-drawing-benchmark/">CaseVBench</a>, <a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain">индексы Artificial Analysis</a>, <a href="https://arena.ai/leaderboard">Arena</a>, <a href="https://www.designarena.ai/leaderboard">Design Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>. Через сторонние обзоры: <a href="https://www.vktr.com/ai-platforms/gpt62-sol-nears-astra-on-mergeready-code-at-a-fifth-of-the-cost/">FrontierCode 2.0</a>, <a href="https://freakyjolly.com/perplexity-sonar-api-guide/">на чём работает поиск Perplexity</a>, <a href="https://www.orcarouter.ai/blog/claude-fable-5-2-vs-claude-opus-5-5">цена задачи Fable 5.2</a>.</p>
+          <p>Расход. Anthropic: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">модель и уровень усилия</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">как усилие тратит лимит</a>. Цена задачи и «ум» на каждом уровне усилия — таблицы Artificial Analysis: <a href="https://artificialanalysis.ai/providers/anthropic">Claude</a>, <a href="https://artificialanalysis.ai/providers/openai">GPT</a>, <a href="https://artificialanalysis.ai/providers/google">Gemini</a>.</p>
           <p>Быстрые модели. Компании: <a href="https://www.anthropic.com/claude/haiku">Anthropic о Haiku 5.5</a>, <a href="https://developers.openai.com/api/docs/models">OpenAI о Luna и Terra</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google о Flash-Lite</a>. Замеры: страницы Artificial Analysis — <a href="https://artificialanalysis.ai/models/claude-haiku-5-5">Haiku 5.5</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-luna">Luna</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-1-terra">Terra</a>, <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Hydrogen</a>, <a href="https://artificialanalysis.ai/models/gemini-3-5-flash-lite">Flash-Lite</a>. Через сторонние обзоры: <a href="https://www.technology.org/2026/11/13/google-gemini-4-hydrogen-replaces-gemini-3-8-flash-pricing/">слова Google о Hydrogen</a>, <a href="https://firebase.google.com/docs/ai-logic/models">список действующих моделей Google</a> (страница Google).</p>
         </details>
       </article>
@@ -270,6 +279,7 @@ body{
 <script type="application/json" id="data-verdicts">__VERDICTS__</script>
 <script type="application/json" id="data-usage">__USAGE__</script>
 <script type="application/json" id="data-fast">__FAST__</script>
+<script type="application/json" id="data-images">__IMAGES__</script>
 __D3__
 <script>
 (() => {
@@ -278,7 +288,7 @@ __D3__
   const VERDICTS = JSON.parse(document.getElementById("data-verdicts").textContent);
   const TASKS = [
     { id: "ui", name: "Дизайн" }, { id: "code", name: "Код" }, { id: "hard", name: "Долгие задачи" },
-    { id: "t3d", name: "3D-сцены" }, { id: "docs", name: "Документы" }, { id: "search", name: "Поиск" },
+    { id: "t3d", name: "3D-сцены" }, { id: "draw", name: "Чертежи" }, { id: "legal", name: "Договоры и нормы" }, { id: "docs", name: "Офисные документы" }, { id: "search", name: "Поиск" },
     { id: "all", name: "Всё остальное" }, { id: "images", name: "Картинки" }
   ];
   const byModel = new Map(MODELS.map((m) => [m.model, m]));
@@ -299,8 +309,10 @@ __D3__
     d.style.setProperty("--c", colorOf(id));
     return d;
   }
+  // Rings leave out the models Astamur does not choose between (30.11.2026); the model and usage cards keep them.
+  const RING_SKIP = new Set(["sonnet", "perplexity"]);
   function rowsOf(task) {
-    return VERDICTS.filter((v) => v.task === task)
+    return VERDICTS.filter((v) => v.task === task && !RING_SKIP.has(v.model))
       .map((v) => {
         const m = byModel.get(v.model) || {};
         const same = v.label === m.label;
@@ -399,7 +411,7 @@ __D3__
       return {
         t, i, level: v ? Number(v.level) || 0 : 0, word: v ? v.word : "нет цифр", take: !!v && v.take === "да",
         tag: v && v.label !== m.label ? String(v.label).replace(/^Gemini 4 /, "") : "",
-        basis: v ? (v.basis || "") : (t.id === "images" ? "Свежих независимых тестов нет." : "У этой модели в этой задаче свежих независимых тестов нет.")
+        basis: v ? (v.basis || "") : (t.id === "images" ? "Картинки делают отдельные модели, они в карточке «Картинки»." : "У этой модели в этой задаче свежих независимых тестов нет.")
       };
     }).sort((a, b) => b.level - a.level || Number(b.take) - Number(a.take) || a.i - b.i);
     const head = el("div", "mhead"); const name = el("span", "mname");
@@ -525,7 +537,8 @@ __D3__
 
   // Fast models: each card is one metric (bars, best on top) or a short text list.
   const FAST = JSON.parse(document.getElementById("data-fast").textContent);
-  const fName = new Map(FAST.models.map((m) => [m.id, m.name]));
+  const IMAGES = JSON.parse(document.getElementById("data-images").textContent);
+  const fName = new Map(FAST.models.concat(IMAGES.models).map((m) => [m.id, m.name]));
   function buildFastSlide(s) {
     const slide = el("article", "tips-slide"); slide.id = "fast-" + s.id; slide.setAttribute("aria-label", s.title);
     const head = el("div", "mhead"); head.append(el("span", "mname", s.title), el("span", "mprice", s.hint));
@@ -541,14 +554,15 @@ __D3__
       slide.append(list);
       return slide;
     }
-    const max = Math.max(...s.rows.map((r) => r.value));
+    const floor = Number(s.floor) || 0;
+    const max = Math.max(...s.rows.map((r) => r.value)) - floor;
     const parts = []; let open = null;
     const list = el("ul", "rows stack");
     s.rows.slice().sort((a, b) => (s.better === "low" ? a.value - b.value : b.value - a.value)).forEach((r, i) => {
       const li = el("li");
       const b = el("button", "brow" + (i === 0 ? " is-lead" : "")); b.type = "button"; b.setAttribute("aria-expanded", "false");
       b.dataset.model = r.model; b.dataset.value = String(r.value);
-      b.style.setProperty("--c", colorOf(r.model)); b.style.setProperty("--w", Math.max(1.2, (r.value / max) * 100).toFixed(1) + "%");
+      b.style.setProperty("--c", colorOf(r.model)); b.style.setProperty("--w", Math.max(1.2, ((r.value - floor) / max) * 100).toFixed(1) + "%");
       const nm = el("span", "brow-name"); nm.append(dot(r.model), document.createTextNode(fName.get(r.model) || r.model));
       if (r.tag) nm.append(el("span", "brow-tag", r.tag));
       const top = el("span", "brow-top"); top.append(nm, el("span", "umult", r.show));
@@ -566,7 +580,11 @@ __D3__
   }
 
   carousel(document.getElementById("tips-pills"), document.getElementById("tips-track"),
-    TASKS.map((t) => ({ id: t.id, label: t.name, slide: buildSlide(t) })));
+    TASKS.map((t) => {
+      if (t.id !== "images") return { id: t.id, label: t.name, slide: buildSlide(t) };
+      const slide = buildFastSlide(IMAGES); slide.id = "task-images"; slide.setAttribute("aria-label", t.name);
+      return { id: t.id, label: t.name, slide };
+    }));
   carousel(document.getElementById("models-pills"), document.getElementById("models-track"),
     MODELS.slice().sort((a, b) => Number(a.order) - Number(b.order)).map((m) => ({ id: m.model, label: m.short, model: m.model, slide: buildModelSlide(m) })));
   carousel(document.getElementById("usage-pills"), document.getElementById("usage-track"),

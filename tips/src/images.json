@@ -1,0 +1,78 @@
+{
+ "id": "images",
+ "title": "Картинки",
+ "hint": "слепое голосование, Эло",
+ "kind": "bars",
+ "better": "high",
+ "floor": 1000,
+ "models": [
+  {
+   "id": "gptimage",
+   "name": "GPT Image 2.6"
+  },
+  {
+   "id": "mai",
+   "name": "MAI-Image 2.7"
+  },
+  {
+   "id": "nanobanana",
+   "name": "Nano Banana 2.1"
+  },
+  {
+   "id": "grok",
+   "name": "Grok Imagine 2.0"
+  },
+  {
+   "id": "seedream",
+   "name": "Seedream 5.5"
+  },
+  {
+   "id": "flux",
+   "name": "FLUX 3"
+  }
+ ],
+ "rows": [
+  {
+   "model": "gptimage",
+   "value": 1266,
+   "show": "1266",
+   "tag": "OpenAI",
+   "note": "Первое место, вариант Sunburst на max. $211 за 1000 картинок — самая дорогая из шести. В Arena на 20.11 GPT Image тоже занимает первые три места."
+  },
+  {
+   "model": "mai",
+   "value": 1216,
+   "show": "1216",
+   "tag": "Microsoft",
+   "note": "Четвёртое место. $35 за 1000 картинок."
+  },
+  {
+   "model": "nanobanana",
+   "value": 1174,
+   "show": "1174",
+   "tag": "Google",
+   "note": "Восьмое место. $34 за 1000 картинок — в шесть раз дешевле GPT Image. Это модель картинок в Gemini."
+  },
+  {
+   "model": "grok",
+   "value": 1169,
+   "show": "1169",
+   "tag": "xAI",
+   "note": "Девятое место. $60 за 1000 картинок."
+  },
+  {
+   "model": "seedream",
+   "value": 1134,
+   "show": "1134",
+   "tag": "ByteDance",
+   "note": "14-е место. $20 за 1000 картинок — самая дешёвая из шести."
+  },
+  {
+   "model": "flux",
+   "value": 1115,
+   "show": "1115",
+   "tag": "Black Forest Labs",
+   "note": "21-е место. $48 за 1000 картинок."
+  }
+ ]
+}

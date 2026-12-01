@@ -15,8 +15,9 @@ INBOX = [   # created_at — UTC, как в базе
  {"id": 205, "created_at": "2026-11-19T09:30:00+00:00", "raw_text": "25 250 г лосося жареного"},      # 12:30, вопрос «25 или 250»
  {"id": 206, "created_at": "2026-11-19T09:31:00+00:00", "raw_text": "удали грушу"},                   # поправка — не выполняется
  {"id": 207, "created_at": "2026-11-19T09:32:00+00:00", "raw_text": "Солёный помидоры 250 г"},        # в базе нет — без вопроса (Meal 34.12, решение Астамура 24.11.2026)
+ {"id": 208, "created_at": "2026-11-14T15:00:00+00:00", "raw_text": "Сок 200 г и яблоко 80 г"},       # старше трёх дней: яблоко записать, о соке не спрашивать (30.11.2026)
 ]
-taken, done, calls = {}, set(), []
+taken, done, calls, OTHER = {}, set(), [], set()
 
 def inbox(route, request):
     name = urlsplit(request.url).path.rsplit("/", 1)[-1]; body = json.loads(request.post_data or "{}"); calls.append(name)
@@ -25,7 +26,7 @@ def inbox(route, request):
     dev = body.get("p_device")
     if name == "meal_inbox_take":
         for r in INBOX: taken.setdefault(r["id"], dev)
-        return route.fulfill(status=200, headers=HDR, body=json.dumps([r for r in INBOX if taken[r["id"]] == dev and r["id"] not in done]))
+        return route.fulfill(status=200, headers=HDR, body=json.dumps([dict(r, from_other=r["id"] in OTHER) for r in INBOX if taken[r["id"]] == dev and r["id"] not in done]))
     for i in body.get("p_ids", []):
         if taken.get(i) == dev: done.add(i)
     return route.fulfill(status=200, headers=HDR, body="1")
@@ -74,37 +75,61 @@ with sync_playwright() as p:
     check("приём — по времени диктовки и периодам (Meal 33.17): 09:15 — завтрак, вчера 20:40 — ужин, 11:05 немного после завтрака — перекус",
           (by.get(("2026-11-19", "09:15")), by.get(("2026-11-18", "20:40")), by.get(("2026-11-19", "11:05"))) == ("am", "dn", "sn"), by)
     check("мандарины записаны, хотя перед ними диктовка с вопросом", has(recs, "мандарин", 176, "2026-11-19", "11:05") == 1, recs)
-    check("о соке бот спрашивает и ничего не пишет наугад", st["pend"] >= 1 and not any("сок" in r["n"].lower() for r in recs), st["last"][:160])
+    check("о соке бот не пишет наугад", not any("сок" in r["n"].lower() for r in recs), recs)
+    check("старая диктовка (14.11): яблоко записано её днём, о соке не спрошено, диктовка закрыта",
+          has(recs, "яблок", 80, "2026-11-14", "18:00") == 1 and 208 in done and 208 not in st["queue"], (recs, sorted(done)))
+    old_msg = page.evaluate("()=>CH.meal.msgs.filter(m=>m.who==='bot').map(m=>(m.html||'').replace(/<[^>]+>/g,' ')).join(' | ')")
+    check("про старую диктовку сказано одной строкой: не спрашиваю, не записал сок", "не спрашиваю" in old_msg and "ок" in old_msg, old_msg[-300:])
+    check("первым спрошено о самой свежей диктовке — лосось 12:30, а не сок 10:00 (30.11.2026)", st["pend"] >= 1 and 205 in st["msgs"] and 203 not in st["msgs"], st)
     check("солёные помидоры — «в базе нет»: ничего не записано, диктовка закрыта", 207 in done and not any("омидор" in r["n"] or "омат" in r["n"] for r in recs), sorted(done))
-    check("вторая диктовка с вопросом ждёт ответа на первый", 205 in st["queue"] and 205 not in st["msgs"], st)
+    check("вторая диктовка с вопросом ждёт ответа на первый", 203 in st["queue"] and 203 not in st["msgs"], st)
     check("«удали грушу» из диктовки не выполняется", has(recs, "груш", 200, "2026-11-19", "09:15") == 1 and 206 in done)
-    check("разобранные закрыты на сервере, с вопросом — нет", {201, 202, 204, 206, 207} <= done and 203 not in done and 205 not in done, sorted(done))
+    check("разобранные закрыты на сервере, с вопросом — нет", {201, 202, 204, 206, 207, 208} <= done and 203 not in done and 205 not in done, sorted(done))
 
     # перезагрузка, пока вопрос не закрыт: записанное не пишется второй раз, вопрос возвращается
     page.reload(); check("вход после перезагрузки", enter(page)); ready(page)
     page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
     recs, st = page.evaluate(RECS), page.evaluate(STATE); out["reload"] = {"recs": recs, "state": st}
-    check("после перезагрузки записей столько же", len(recs) == 3, recs)
-    check("после перезагрузки вопрос о соке задан снова", st["pend"] >= 1 and 203 in st["msgs"], st["last"][:160])
+    check("после перезагрузки записей столько же", len(recs) == 4, recs)
+    check("после перезагрузки вопрос о лососе задан снова", st["pend"] >= 1 and 205 in st["msgs"], st["last"][:160])
 
     # ответ на первый вопрос — подаётся следующая диктовка
     page.evaluate("()=>{D=CH.meal}")
+    check("кнопка «250 г»", page.evaluate(TAP, "250 г")); page.wait_for_timeout(1200)
+    recs, st = page.evaluate(RECS), page.evaluate(STATE)
+    check("лосось записан временем своей диктовки — 12:30", has(recs, "лосос", 250, "2026-11-19", "12:30") == 1, recs)
+    check("после ответа подана диктовка про сок", 203 in st["msgs"] and st["pend"] >= 1, st)
     check("кнопка «Пропустить» есть", page.evaluate(TAP, "Другое") or page.evaluate(TAP, "Пропустить"))
     page.wait_for_timeout(900)
     st = page.evaluate(STATE)
-    if st["pend"] and 205 not in st["msgs"]:
+    if st["pend"]:
         page.evaluate("""()=>{const m={id:'m'+(++CH.meal.seq),who:'me',kind:'text',text:'пропусти'};CH.meal.msgs.push(m);const h=MealBot.reply(CH.meal,m);CH.meal.msgs.push({who:'bot',kind:'reply',html:h})}""")
-        page.wait_for_timeout(900); st = page.evaluate(STATE)
-    check("после ответа подана диктовка про лосося", 205 in st["msgs"] and st["pend"] >= 1, st)
-    check("кнопка «250 г»", page.evaluate(TAP, "250 г")); page.wait_for_timeout(1200)
+        page.wait_for_timeout(1200)
     recs, st = page.evaluate(RECS), page.evaluate(STATE); out["answered"] = {"recs": recs, "state": st, "done": sorted(done)}
-    check("лосось записан временем своей диктовки — 12:30", has(recs, "лосос", 250, "2026-11-19", "12:30") == 1, recs)
     check("все диктовки закрыты на сервере", done == {r["id"] for r in INBOX}, sorted(done))
 
     # сервер «забыл» подтверждение и выдал диктовку снова — второй записи нет
     done.discard(201); page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1200)
     recs = page.evaluate(RECS)
-    check("повторная выдача той же диктовки не даёт второй записи", has(recs, "груш", 200, "2026-11-19", "09:15") == 1 and len(recs) == 4 and 201 in done, recs)
+    check("повторная выдача той же диктовки не даёт второй записи", has(recs, "груш", 200, "2026-11-19", "09:15") == 1 and len(recs) == 5 and 201 in done, recs)
+
+    # вопрос висит, а диктовке стало больше трёх дней — вопрос снимается, очередь не стоит (30.11.2026)
+    INBOX.append({"id": 209, "created_at": "2026-11-19T11:00:00+00:00", "raw_text": "Сок 300 г"})
+    INBOX.append({"id": 210, "created_at": "2026-11-19T11:05:00+00:00", "raw_text": "Сок 150 г"})
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    st = page.evaluate(STATE)
+    check("свежая диктовка с вопросом спрошена, вторая ждёт", st["pend"] >= 1 and 210 in st["msgs"] and 209 in st["queue"], st)
+    page.clock.fast_forward(96 * 3600 * 1000)
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    st = page.evaluate(STATE); out["expired"] = {"state": st, "done": sorted(done)}
+    check("через четыре дня старый вопрос снят, обе диктовки закрыты без вопросов", st["pend"] == 0 and not st["offer"] and {209, 210} <= done, (st, sorted(done)))
+    # диктовку держало другое устройство больше трёх дней — сервер отдал её с from_other: не разбирать заново, назвать и закрыть
+    INBOX.append({"id": 211, "created_at": "2026-11-20T09:00:00+00:00", "raw_text": "Гречка 150 г"}); OTHER.add(211)
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    recs = page.evaluate(RECS)
+    check("чужая застрявшая диктовка не записана второй раз и закрыта", not any("греч" in r["n"].lower() for r in recs) and 211 in done, (recs, sorted(done)))
+    check("о ней сказано одной строкой", "другом устройстве" in page.evaluate("()=>CH.meal.msgs.filter(m=>m.who==='bot').map(m=>m.html||'').join(' ')"))
+    check("о снятом вопросе сказано", "Снял вопрос" in page.evaluate("()=>CH.meal.msgs.filter(m=>m.who==='bot').map(m=>m.html||'').join(' ')"))
 
     # другое устройство: сервер уже отдал диктовки первому — второму нечего писать
     ctx2 = b.new_context(viewport={"width": 393, "height": 852}, locale="ru-RU", timezone_id="Europe/Moscow")

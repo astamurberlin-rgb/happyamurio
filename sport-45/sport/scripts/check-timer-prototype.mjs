@@ -10,7 +10,7 @@ var state={workouts:[],customExercises:[],active:{start:'2026-10-29T12:00:00',pa
 var now='2026-10-29T12:00:00.000',localNow=()=>now.slice(0,19),clone=x=>JSON.parse(JSON.stringify(x)),exercise=id=>state.exerciseOverrides?.[id]||SEED.exercises.find(e=>e.id===id);
 function blankSet(){return {seconds:0,done:false}}`,c);
 runInContext(await read('metric-field'),c);
-runInContext((await read('timer-action-wheel')).split('function timerWheelContext(')[0],c);
+runInContext((await read('timer-actions')).split('function timerActionsContext(')[0],c);
 const config=await read('exercise-config');
 runInContext(config.slice(0,config.indexOf('// Shared editor')),c);
 runInContext((await read('workout-pause')).split('document.addEventListener')[0],c);

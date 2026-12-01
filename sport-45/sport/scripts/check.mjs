@@ -12,7 +12,7 @@ import './check-exercise-experience.mjs';
 import './check-timer-prototype.mjs';
 import './check-player-controls.mjs';
 import './check-timer-mode-lock.mjs';
-import './check-timer-action-wheel.mjs';
+import './check-timer-actions.mjs';
 import './check-timed-exercise.mjs';
 import './check-timer-pause.mjs';
 import './check-transfer.mjs';

@@ -13,7 +13,7 @@ const c=createContext({console,Date:Clock,Math,Number,JSON,document,setInterval(
 const run=code=>runInContext(code,c);
 run(`var now='2026-11-02T12:00:00.000',localNow=()=>now.slice(0,19),clone=x=>JSON.parse(JSON.stringify(x)),SEED={exercises:[{id:'hold',name:'Планка',metrics:['seconds'],profile:'hold'}]},state={workouts:[],customExercises:[],active:{id:'active',start:now,pauses:[],exercises:[{id:'hold',name:'Планка',metrics:['seconds'],sets:[{seconds:30,done:false}]}]}},exercise=id=>SEED.exercises.find(e=>e.id===id);function blankSet(){return {seconds:0,done:false}}`);
 run(await read('metric-field'));
-run((await read('timer-action-wheel')).split('function timerWheelContext(')[0]);
+run((await read('timer-actions')).split('function timerActionsContext(')[0]);
 const config=await read('exercise-config');run(config.slice(0,config.indexOf('// Shared editor')));
 run((await read('workout-pause')).split('document.addEventListener')[0]);run(await read('set-time'));run(await read('exercise-player'));run('playerNow=()=>now');
 run(await read('free-timer'));

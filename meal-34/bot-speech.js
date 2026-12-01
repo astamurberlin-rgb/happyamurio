@@ -192,6 +192,8 @@ var MealSpeech=(function(){
     var s=' '+nz(raw).replace(/[«»"“”]/g,' ').replace(/\s+/g,' ').trim()+' ', keep=[], NV=D.named_volumes||{}, N=D.numbers||{};
     /* ранние искажения речи (speech_fixes с early): до разбора блюд и мер — «макароны с курицей сливочном соусе» → «… в сливочном соусе» (22.11.2026) */
     (D.speech_fixes||[]).forEach(function(e){ if(e.early) s=s.replace(new RegExp(e.match,'g'),e.to) });
+    /* личные слова человека (bot-words.js, 27.11.2026): «пышка» у этого человека — «пончик»; раньше общего словаря */
+    if(typeof MealBotWords!=='undefined') s=MealBotWords.apply(s);
     function hold(txt){ keep.push(txt); return '\u0001'+String.fromCharCode(0x2460+keep.length-1) }
     PROT.forEach(function(p){ s=s.replace(new RegExp(rx(p).replace(/\s+/g,'\\s+'),'g'),function(m){ return hold(m) }) });
     s=s.replace(/(мук\S*\s+)типа(\s+\d)/g,function(m,a,b){ return a+hold('типа')+b });
@@ -440,8 +442,9 @@ var MealSpeech=(function(){
     return e?{id:e.id,history:new RegExp(e.history),search:e.default_search||null,ask:!!e.ask,options:e.ask_options||(e.first_search?[e.first_search]:[])}:null;
   }
   build();
-  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
+  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
     wordForms:function(){ return (D&&D.dish_word_forms)||[] }, advice:function(){ return (D&&D.dish_advice)||null }, recipe:recipe, generic:generic, composite:composite, partAs:partAs, missing:missing, similarKind:similarKind, pin:pin, eaten:eaten, weighed:weighed, cooked:cooked, unitKnown:function(t){ return U2[t]||null }, choice:function(){ return CHOICE },
+    otherEater:function(){ return D&&D.other_eater },
     on:function(v){ active=!!v }, isOn:function(){ return active },
     marks:{approx:'≈',fac:{'⊕':1.5,'⊘':0.8},vague:{'▽':0.5,'◇':1,'△':1.5},own:'⊙',all:/[≈⊕⊘▽◇△⊙]/g}};
 })();

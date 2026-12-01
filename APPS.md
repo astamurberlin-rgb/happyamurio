@@ -6,7 +6,7 @@
 
 | Приложение | Открыть | Папка |
 | --- | --- | --- |
-| Happy Day | https://amurio.app/day/ | `day-61/` |
+| Happy Day | https://amurio.app/day/ | `day-62/` |
 | Happy Meal | https://amurio.app/meal/ | `meal-34/` |
 | Happy Sport | https://amurio.app/sport/ | `sport-45/`, исходники — `sport-45/sport/src/` |
 
@@ -16,6 +16,7 @@
 
 | Приложение | Открыть |
 | --- | --- |
+| Happy Day 61.24 | https://amurio.app/day-61/ |
 | Happy Day 60.17 | https://amurio.app/day-60/ |
 | Happy Meal 33.36 | https://amurio.app/meal-33/ |
 | Happy Sport 44.14 | https://amurio.app/sport-44/ |
@@ -37,7 +38,7 @@
 | Color Studio — палитры трёх приложений | 12.11 | https://amurio.app/prototypes/studio.html | `prototypes/` |
 | Icon Studio — иконки | 2.19 | https://amurio.app/icon-studio/ | `icon-studio/` |
 | Студия дуг — дуга кольца энергии Day | 1.2 | https://amurio.app/prototypes/arc-studio/ | `prototypes/arc-studio/` |
-| Советы — какую модель ИИ брать под задачу | 1.0 | https://amurio.app/tips/ | `tips/` |
+| Советы — какую модель ИИ брать под задачу | 1.2 | https://amurio.app/tips/ | `tips/` |
 
 Ключ доступа к Happy Notes и «Файлам» живёт только в ссылке и в браузере устройства. В репозиторий он не попадает.
 

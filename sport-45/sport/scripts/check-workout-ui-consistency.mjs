@@ -23,7 +23,7 @@ var exercise=id=>state.exerciseOverrides?.[id]||state.customExercises.find(e=>e.
 function blankSet(){return {seconds:0,reps:0,weight:0,distance:0,done:false}}
 function swipeSetRow(kind,ei,si,html){return html}function volume(){return 0}`);
 run(await read('metric-field'));
-run((await read('timer-action-wheel')).split('function timerWheelContext(')[0]);
+run((await read('timer-actions')).split('function timerActionsContext(')[0]);
 run(config.slice(0,config.indexOf('// Shared editor')));
 run((await read('set-rest')).split('document.addEventListener')[0]);
 run(await read('set-countdown'));
