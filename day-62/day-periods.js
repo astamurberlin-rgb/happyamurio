@@ -811,6 +811,10 @@ function renderSug(){
     (q&&!exact?'<button type="button" class="dp-sugi dp-sug-new" role="option" data-dp-new="1"><b>Создать «'+esc(q)+'»</b><small>новая шкала</small></button>':'')+
     list.map(function(m){ return '<button type="button" class="dp-sugi" role="option" data-dp-pick="'+esc(m.k)+'"><i class="dp-dot" style="background:'+esc(m.c||'#fff')+'"></i><span><b>'+esc(m.t)+'</b><small>'+GOOD[goodOf(m)]+'</small></span></button>' }).join('')+
     (!q&&!list.length?'<p class="dp-arc-empty">Напиши название новой шкалы</p>':'')+'</div>';
+  /* 01.12.2026 (Астамур, скрин: «чуть ближе к вводу названия выпадающее меню подними»): меню стоит в 8 точках под полем,
+     а не под всем блоком колец (там был зазор около 60 точек) */
+  var sg=document.getElementById('dpSug');
+  if(sg&&inp){ var gap=inp.getBoundingClientRect().bottom-host.getBoundingClientRect().top; sg.style.top=Math.round(gap+8)+'px' }
 }
 /* v24: фокус сразу, в том же нажатии (раньше — через 60 мс, и iPhone не показывал клавиатуру). switchTo рисует поле сразу */
 function focusNew(){ var n=document.getElementById('dpNewArc'); if(n) try{ n.focus({preventScroll:true}) }catch(_){ n.focus() } }
