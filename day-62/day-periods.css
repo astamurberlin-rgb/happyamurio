@@ -180,8 +180,8 @@ input.dp-tagin:focus{outline:none}
 /* v47.4 (Астамур 24.11.2026, 04:55): зелёное свечение кнопки в «хорошо» убрано — кнопка как на экране отметки */
 .scPv .kh{font-size:12px;font-weight:600;letter-spacing:.02em}
 .scTap{margin:4px 0 0;text-align:center;font-size:12px;color:var(--happy-muted,rgba(255,255,255,.72))}
-.scTitle{margin:14px 0 0;text-align:center;font-size:20px;font-weight:700}
-
+input.scTitle{display:block;width:100%;margin-top:14px;text-align:center;font-size:20px;font-weight:700;border-color:transparent;background:none}
+input.scTitle:focus{border-color:transparent;background:none;outline:none}   /* 01.12.2026, правило «Название на месте»: без рамки и подложки */
 .scGoodHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:20px 2px 10px}
 .scGoodHead span{font-size:16px;font-weight:700;color:var(--happy-ink,#fff)}
 .scGoodHead b{font-size:14px;font-weight:600;color:var(--happy-ink,#fff)}
@@ -238,7 +238,8 @@ input.dp-tagin:focus{outline:none}
 .dp-zone{width:calc((100% - 8px) * .4)}
 .dp-ticks{position:relative;height:6px;margin:6px 0 0}
 .dp-ticks i{position:absolute;top:0;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:var(--happy-line,rgba(255,255,255,.34))}
-.dp-zends{display:flex;justify-content:space-between;gap:12px;margin:4px 4px 0;font-size:12px;color:var(--happy-muted,rgba(255,255,255,.78))}
+.dp-tnums{position:relative;height:16px;margin:4px 0 0;font-size:12px;line-height:16px;color:var(--happy-muted,rgba(255,255,255,.78));font-variant-numeric:tabular-nums}
+.dp-tnums span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
 .dp-lvh{margin:24px 2px 8px}
 .dp-lvs{display:flex;flex-direction:column;gap:6px}
 .dp-lv{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 4px 0 14px;border-radius:22px;background:rgba(255,255,255,.1);transition:background .2s,box-shadow .2s}
@@ -299,8 +300,17 @@ input.dp-tagin:focus{outline:none}
 .dp-rings .ringSlide.side{opacity:.5}
 .dp-rings .facts{margin-top:-13px}
 .dp-rings .factTrack .dp-f{flex:0 0 50%;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:6px;transition:flex-basis .38s cubic-bezier(.22,.75,.25,1)}
-.dp-fnw{position:relative;display:block;max-width:calc(100% - 88px)}
-.dp-rings .dp-f.on .fT{font-size:20px;font-weight:700;color:var(--happy-ink)}
+input.dp-fname{display:block;width:100%;box-sizing:border-box;margin:0;padding:0 2px;border:0;border-radius:0;background:none;box-shadow:none;
+  color:var(--happy-ink,#fff);font:inherit;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-align:center;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+input.dp-fname::placeholder{color:var(--happy-ink,#fff);opacity:.55}
+input.dp-fname:focus{outline:none;box-shadow:none}   /* 01.12.2026, правило «Название на месте»: без полоски снизу */
+/* ── v34 (Астамур 23.11.2026, 18:33: «эту часть тоже через аккордеон… рядом с энергией значок настроек, шестерёнка»):
+   имя шкалы по ширине текста (зеркало data-v, как имя периода в шапке v31) и по центру под дугой, как на главной; шестерёнка
+   сразу за ним — та же, что «Настройки» в нижнем меню (21 → 22, линия 1,9). Поле нажатия 44 × 44. Свёрнуто — цвет --happy-muted,
+   раскрыто — --happy-ink на подложке --happy-glass и поворот на 90°. Имя не шире ячейки минус место под шестерёнку, длинное — с многоточием ── */
+.dp-fnw{position:relative;display:block;max-width:calc(100% - 88px);min-width:12px}   /* v45.2: справа место под корзину, имя по-прежнему по центру */   /* v37: шестерёнки нет — имя шире, длинное с многоточием */
+.dp-fnw::after{content:attr(data-v) " ";display:block;height:24px;padding:0 2px;overflow:hidden;visibility:hidden;white-space:pre;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.dp-fnw input.dp-fname{position:absolute;left:0;top:0;width:100%;height:24px}
 .dp-scale-choices{justify-content:center;margin:8px 0 16px}
 /* аккордеон: высота 0 → по содержимому (строки сетки 0fr → 1fr), содержимое проявляется и чуть съезжает вниз — как раскрытие
    периода (.dp-body); свёрнутое невидимо и для фокуса. Раскрылось до конца (.dp-done) — подсказки и тени не обрезаются */
@@ -350,6 +360,33 @@ input.dp-tagin:focus{outline:none}
 .dp-scw{grid-template-columns:minmax(0,1fr)}
 .dp-scw>.dp-arcin{min-width:0}
 .dp-body .dp-scw>.dp-arcin{margin:0 -12px;padding:0 12px}
+/* v24: поле новой дуги — с линией, как имя в шапке строки (v23): видно, что сюда пишут */
+/* 01.12.2026 (Астамур: «мигающая чёрточка нужна вместо подчёркивания»): линии нет. Пока поле пустое, перед словом «Название»
+   мигает белая чёрточка (слова ещё нет — Астамур 01.12.2026, 17:55) (и до нажатия, и с клавиатурой); начал печатать — слово исчезает, дальше обычный белый курсор в конце текста */
+.dp-newf{position:relative}
+input#dpNewArc{width:min(100%,240px);margin:0 auto;padding:0 2px}
+input#dpNewArc:focus{box-shadow:none}
+input#dpNewArc:placeholder-shown{caret-color:transparent}
+input#dpNewArc::placeholder{color:transparent}
+.dp-newf .dp-ph{position:absolute;left:0;right:0;bottom:6px;pointer-events:none;text-align:center;white-space:nowrap;
+  color:var(--happy-ink,#fff);font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.dp-newf .dp-ph b{font-weight:inherit;opacity:.55}
+.dp-newf .dp-ph i{display:inline-block;width:2px;height:1.05em;margin-right:2px;vertical-align:-.12em;border-radius:1px;background:var(--happy-ink,#fff);animation:dpCaret 1.06s steps(1) infinite}
+@keyframes dpCaret{50%{opacity:0}}
+input#dpNewArc:not(:placeholder-shown)+.dp-ph{display:none}
+.dp-arced-new{position:relative;height:0;margin:0;z-index:20}
+.dp-sug{position:absolute;left:0;right:0;top:6px;display:flex;flex-direction:column;max-height:min(340px,48vh);overflow-y:auto;border-radius:22px;
+  background:rgba(46,166,236,.97);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 18px 40px rgba(4,40,80,.28);animation:dpSugIn .16s ease-out}
+@keyframes dpSugIn{from{opacity:0;transform:translateY(-4px)}}
+.dp-sugi{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 16px;border:0;border-top:1px solid rgba(255,255,255,.14);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.dp-sugi:first-child{border-top:0}
+.dp-sugi span{display:flex;flex-direction:column;gap:2px}
+.dp-sugi b{font-size:16px;font-weight:600}
+.dp-sugi small{font-size:12px;color:var(--happy-muted,rgba(255,255,255,.78))}
+.dp-sug-new{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;background:rgba(255,255,255,.1)}
+.dp-sugi:active{background:rgba(255,255,255,.18)}
+
 /* ── v9 (набросок Астамура 22.11.2026): время над ручкой — плашка с хвостиком. С v13 — у раскрытой строки списка (.dp-bubs) ── */
 .dp-bubs .dp-hd>span.dp-bub{top:-12px;height:28px;padding:0 10px;line-height:28px;border-radius:var(--happy-radius-bubble,12px);font-size:14px;font-weight:700;
   background:rgba(255,255,255,.94);color:var(--happy-accent-ink,#0C6FA8);box-shadow:0 4px 12px rgba(4,40,80,.22);transform:none;pointer-events:none}
@@ -473,11 +510,11 @@ input.dp-tagin:focus{outline:none}
 #dayPeriods .dp-ic.dp-noic::after{content:'';grid-area:1/1;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:1.5px dashed rgba(255,255,255,.6)}
 #dayPeriods .dp-icbtn.dp-noic::before{display:none}
 #dayPeriods .dp-icbtn.dp-noic svg{grid-area:1/1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-input.dp-nmi{display:block;width:100%;box-sizing:border-box;height:24px;margin:0;padding:0;border:0;border-bottom:1px solid var(--happy-line,rgba(255,255,255,.34));border-radius:0;
+input.dp-nmi{display:block;width:100%;box-sizing:border-box;height:24px;margin:0;padding:0;border:0;border-radius:0;
   background:none;color:var(--happy-ink,#fff);font:inherit;font-size:16px;font-weight:600;line-height:23px;color-scheme:dark;-webkit-appearance:none;appearance:none;
   -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;transition:border-color .2s}
 input.dp-nmi::placeholder{color:var(--happy-ink,#fff);opacity:.55}   /* v30: как «Название» под шкалой (было --happy-dim .45) */
-input.dp-nmi:focus{outline:none;border-bottom-color:var(--happy-ink,#fff)}
+input.dp-nmi:focus{outline:none}   /* 01.12.2026, правило «Название на месте»: без линии снизу */
 .dp-nm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* v31 (Астамур 23.11.2026, 17:01, скрин: «поле названия слишком длинное, тапнуть некуда для закрытия»): у раскрытой строки
    поле имени по ширине текста (✱ hug content), как пилюля тега, а не до замка или кармана; остальная шапка сворачивает раздел.
@@ -564,3 +601,30 @@ input.dp-nmi:focus{outline:none;border-bottom-color:var(--happy-ink,#fff)}
 @keyframes dpBorn{from{opacity:0;transform:translateY(8px)}}
 #dayPeriods .dp-row.dp-leave{overflow:hidden;opacity:0;margin-top:0!important;margin-bottom:0!important;transition:opacity .22s ease-out,margin .3s ease-out}
 @media (prefers-reduced-motion:reduce){#dayPeriods .dp-row,#dayPeriods .dp-row::before,#dayPeriods .dp-shd,#dayPeriods .dp-pk,#dayPeriods .dp-trk,.dp-body>#dayPeriod,.dp-body>.dp-still{transition:none!important;animation:none!important}}
+/* v62.8 (Астамур 01.12.2026, набросок «до полуночи / после полуночи»): у последнего раздела на 24:00 стоит упор — ручка конца в него
+   упирается. Конец ушёл за полночь — второй кусок полоски идёт от 00:00, упор стоит и слева. За полночь конец переводит кнопка в шапке (.dp-mid) */
+.dp-stop{display:none;position:absolute;top:24px;width:3px;height:16px;border-radius:999px;background:#fff;opacity:.62;pointer-events:none}
+.dp-last .dp-stop-r{display:block;left:calc(100% + 3px)}
+.dp-wrap .dp-stop-l{display:block;right:calc(100% + 3px)}
+.dp-trk:not(.dp-wrap) .dp-fill2{display:none}
+.dp-wrap .dp-fill{border-radius:999px 0 0 999px}
+.dp-wrap .dp-fill.dp-fill2{border-radius:0 999px 999px 0}
+/* лаб 2: кнопка в шапке последнего раздела — «до полуночи ━|» / «через полночь |━».
+   лаб 4 (Астамур 01.12.2026, 12:48: «убери рамку кнопки, и размер -| ползунка и чёрточки, в которую он упирается, один в один как и
+   сам ползунок»): рамки и подложки нет — подпись и значок. Значок в размер настоящих: полоска 10 px высотой (.dp-fill), чёрточка 4×24 (.dp-hd>i).
+   лаб 5 (12:52: «до конца доведи, пусть будет одинаково»): полоска доходит до чёрточки вплотную, как на шкале — без зазора */
+#dayPeriods .dp-mid{position:absolute;right:0;bottom:0;z-index:1;display:inline-flex;align-items:center;gap:9px;height:44px;margin:0;padding:0 2px 0 8px;border:0;border-radius:12px;
+  background:none;color:var(--happy-ink,#fff);font:600 13px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#dayPeriods .dp-mid[hidden]{display:none}
+#dayPeriods .dp-mid:active{opacity:.6}
+#dayPeriods .dp-mid:focus-visible{outline:2px solid var(--happy-ink,#fff);outline-offset:-2px}
+#dayPeriods .dp-mid>i{flex:none;width:30px;height:24px;background:#fff;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect x='0' y='7' width='28' height='10' rx='5'/%3E%3Crect x='26' y='0' width='4' height='24' rx='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect x='0' y='7' width='28' height='10' rx='5'/%3E%3Crect x='26' y='0' width='4' height='24' rx='2'/%3E%3C/svg%3E") center/contain no-repeat}
+#dayPeriods .dp-mid.dp-on>i{transform:scaleX(-1)}
+@keyframes dpJump{from{transform:scale(1.5,1.25);box-shadow:0 0 0 9px rgba(255,255,255,.22)}}
+.dp-jump .dp-hd[data-e="b"]>i{animation:dpJump .42s cubic-bezier(.22,.75,.25,1)}
+@media (prefers-reduced-motion:reduce){.dp-jump .dp-hd[data-e="b"]>i{animation:none}}
+/* лаб 2: у раздела с кнопкой «до полуночи» поле названия в раскрытой строке не заходит под кнопку */
+#dayPeriods .dp-open:not(.dp-locked):has(.dp-mid:not([hidden])):has(>.dp-body.dp-done) .dp-ed{max-width:calc(100% - 160px)}
+.dp-lvadd{display:block;margin:8px 0 0}

@@ -12,7 +12,10 @@
    - устройство помнит, что уже подало боту («fed»), и после перезагрузки возвращает только вопросы, а записанное не пишет второй раз;
    - диктовка закрывается на сервере (meal_done_at), когда по ней не осталось вопросов.
    Порядок: сначала все диктовки, по которым вопросов не будет; потом по одной те, где бот спросит, — следующая подаётся после ответа:
-   иначе новая диктовка была бы принята за ответ на вопрос.
+   иначе новая диктовка была бы принята за ответ на вопрос. Вопросы идут от свежей диктовки к старой (решение Астамура 30.11.2026):
+   после перерыва сегодняшняя еда не ждёт вопросов недельной давности.
+   Диктовка старше трёх дней вопросов не задаёт: понятное бот записывает, непонятное называет одной строкой. Вопрос, который уже
+   висит по такой диктовке, снимается с той же строкой — старые вопросы не держат очередь.
 
    Это единственный запрос Meal к серверу мимо общего модуля хранения: входящие — не записи дневника, а очередь шортката. */
 var MealInbox=(function(){
@@ -36,7 +39,9 @@ var MealInbox=(function(){
   }
   function hm(at){ var d=new Date(at); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2) }
   function dm(at){ var d=new Date(at), t=new Date(); return d.toDateString()===t.toDateString()?'':d.getDate()+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][d.getMonth()]+', ' }
-  function msgOf(r,extra){ var m={kind:'text',text:r.raw_text,eaten:true,at:r.created_at,inbox:r.id}; if(extra) Object.keys(extra).forEach(function(k){ m[k]=extra[k] }); return m }
+  var OLD=3*86400000;
+  function old(r){ var t=new Date(r.created_at).getTime(); return isFinite(t)&&Date.now()-t>OLD }
+  function msgOf(r,extra){ var m={kind:'text',text:r.raw_text,eaten:true,at:r.created_at,inbox:r.id}; if(old(r)) m.noAsk=1; if(extra) Object.keys(extra).forEach(function(k){ m[k]=extra[k] }); return m }
   function S(){ return MealBot.state(CH.meal) }
   function blocked(){ var s=S(); return !!(s.pend.length||s.ask||s.offer) }
   function openIds(){ var s=S(), o={}; s.pend.forEach(function(q){ if(q.line&&q.line.inbox) o[q.line.inbox]=1 }); if(s.offer&&s.offer.inbox) o[s.offer.inbox]=1; return o }
@@ -44,8 +49,8 @@ var MealInbox=(function(){
     var chat=CH.meal;
     chat.msgs.push({id:'m'+(++chat.seq),who:'me',kind:'text',text:'Шорткат, '+dm(r.created_at)+hm(r.created_at)+': '+r.raw_text,inbox:r.id});
     mark(r.id,'fed');
-    var h; try{ h=MealBot.feed(chat,msgOf(r,replay?{onlyAsk:1}:null)) }catch(e){ h='<p>Не получилось разобрать эту диктовку. Скажи её здесь заново.</p>' }
-    if(replay&&!openIds()[r.id]){ chat.msgs.pop(); return }   // записана целиком ещё до перезагрузки — показывать нечего
+    var h, m0=msgOf(r,replay?{onlyAsk:1}:null); try{ h=MealBot.feed(chat,m0) }catch(e){ h='<p>Не получилось разобрать эту диктовку. Скажи её здесь заново.</p>' }
+    if(replay&&!openIds()[r.id]&&!(m0.noAsk&&/не спрашиваю/.test(h||''))){ chat.msgs.pop(); return }   // записана целиком ещё до перезагрузки — показывать нечего
     chat.msgs.push({who:'bot',kind:'reply',html:(replay?'<p class="mlHint">Остался вопрос по этой диктовке.</p>':'')+h});
     told++;
   }
@@ -57,15 +62,35 @@ var MealInbox=(function(){
     queue=left;
     if(!pumping) setTimeout(function(){ pump(); flush() },0);
   }
+  /* вопрос по диктовке старше трёх дней, заданный раньше, — снять: понятное уже записано, непонятное назвать */
+  function expire(){
+    var s=S(), chat=CH.meal;
+    queue.forEach(function(r){
+      if(stateOf(r.id)!=='fed'||!old(r)) return;
+      var mine=s.pend.filter(function(q){ return q.line&&q.line.inbox===r.id }), off=!!(s.offer&&s.offer.inbox===r.id);
+      if(!mine.length&&!off) return;
+      var names=mine.map(function(q){ var l=q.line; return String(l.name||l.spoken||l.raw||'').replace(/\s+/g,' ').trim() }).filter(Boolean);
+      if(off&&!names.length) names.push(String(s.offer.raw||r.raw_text).replace(/\s+/g,' ').trim());
+      s.pend=s.pend.filter(function(q){ return mine.indexOf(q)<0 });
+      if(s.ask&&mine.indexOf(s.ask.q)>=0) s.ask=null;
+      if(off) s.offer=null;
+      chat.msgs.push({who:'bot',kind:'reply',html:'<p class="mlHint">Снял вопрос по диктовке от '+dm(r.created_at)+hm(r.created_at)+': она старше трёх дней. Не записал: «'+esc(names.join('», «'))+'». Если нужно, скажи это здесь с весом и днём.</p>'});
+      told++;
+    });
+  }
+  function esc(x){ return String(x).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c] }) }
   function pump(){
     if(pumping||!ready()) return; pumping=true;
     try{
-      /* 1. уже поданные до перезагрузки — только их вопросы; 2. те, где вопроса не будет; 3. одна с вопросом */
+      expire();
+      /* 1. уже поданные до перезагрузки — только их вопросы; 2. те, где вопроса не будет (и все старше трёх дней);
+         3. одна с вопросом — самая свежая */
       var pass=[function(r){ return stateOf(r.id)==='fed' },
-                function(r){ return !stateOf(r.id)&&MealBot.probe(msgOf(r)).clean },
+                function(r){ return !stateOf(r.id)&&(old(r)||MealBot.probe(msgOf(r)).clean) },
                 function(r){ return !stateOf(r.id) }];
       pass.forEach(function(want,pi){
-        queue.slice().forEach(function(r){
+        var order=queue.slice(); if(pi===2) order.reverse();
+        order.forEach(function(r){
           if(blocked()||queue.indexOf(r)<0||!want(r)) return;
           if(pi===0&&openIds()[r.id]) return;
           give(r,pi===0);
@@ -82,6 +107,13 @@ var MealInbox=(function(){
       try{ toast('Диктовки с шортката: '+n+(q?'. Есть вопрос — открой «Что съел»':'')) }catch(e){}
     }
   }
+  /* диктовку взяло другое устройство и не закрыло за три дня (сервер отдаёт её с пометкой from_other, 30.11.2026):
+     понятное из неё, скорее всего, уже записано там — заново не разбирать, назвать одной строкой и закрыть */
+  function other(r){
+    mark(r.id,'done'); if(confirm.indexOf(r.id)<0) confirm.push(r.id);
+    CH.meal.msgs.push({who:'bot',kind:'reply',html:'<p class="mlHint">Диктовка от '+dm(r.created_at)+hm(r.created_at)+' ждала ответа на другом устройстве, заново её не разбираю: «'+esc(String(r.raw_text).replace(/\s+/g,' ').trim())+'». Если чего-то нет в дневнике, скажи это здесь с весом и днём.</p>'});
+    told++;
+  }
   async function flush(){
     if(!confirm.length) return; var ids=confirm.slice();
     try{ await rpc('meal_inbox_done',{p_device:device(),p_ids:ids}); confirm=confirm.filter(function(x){ return ids.indexOf(x)<0 }) }catch(e){}
@@ -93,6 +125,7 @@ var MealInbox=(function(){
       (Array.isArray(rows)?rows:[]).forEach(function(r){
         if(!r||r.id==null||!r.raw_text) return;
         if(stateOf(r.id)==='done'){ if(confirm.indexOf(r.id)<0) confirm.push(r.id); return }
+        if(r.from_other&&!stateOf(r.id)){ other(r); return }
         if(!queue.some(function(x){ return x.id===r.id })) queue.push({id:r.id,created_at:r.created_at,raw_text:String(r.raw_text)});
       });
       queue.sort(function(a,b){ return a.id-b.id });

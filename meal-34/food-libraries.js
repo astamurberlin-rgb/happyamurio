@@ -12,6 +12,9 @@ const sourceURL=/^https:\/\/raw\.githubusercontent\.com\/astamurberlin-rgb\/happ
 const STORE='happy-meal-libraries-v1',INDEX=manifestURL+'?happy-saved=1',LOCK='happy-meal-libraries';
 /* каталог в настройках → его библиотеки */
 const CATALOGS={BLS:['bls'],USDA:['usda'],MEXT:['mext'],KFCT:['kfct'],HM:['kav','uzbek','home'],DESSERT:['desserts2'],PRESERVE:['sweet-preserves'],SUPP:['supplements']};   // Meal 29: каталог БАДов
+/* Не заменяем sweet-preserves: его читают старые Meal, которые не знают новые нутриенты. */
+const PRESERVE='sweet-preserves',PRESERVE_NEXT='sweet-preserves2';
+function edition(id,libraries){return id===PRESERVE&&libraries[PRESERVE_NEXT]?PRESERVE_NEXT:id}
 let manifestPending;const pending=new Map();
 function checkManifest(m){
  if(!m||m.schema!=='happy.food-libraries.v1'||!m.libraries||typeof m.libraries!=='object')throw Error('Несовместимый каталог библиотек');
@@ -77,7 +80,7 @@ async function fromSaved(entry){
 async function getJson(id){
  if(pending.has(id))return pending.get(id);
  const work=(async()=>{
-  const m=await manifest(),entry=m.libraries[id];
+  const m=await manifest(),selected=edition(id,m.libraries),entry=m.libraries[selected];
   if(!validEntry(entry))throw Error('Неверное описание библиотеки');
   const saved=await fromSaved(entry);if(saved)return saved;
   try{
@@ -86,8 +89,16 @@ async function getJson(id){
    return parse(await decode(entry,new Uint8Array(await r.arrayBuffer())));
   }catch(e){
    /* сеть не отдала новую версию — прежняя скачанная версия той же библиотеки, если есть */
-   const old=(await readIndex()).libraries[id];
+   const saved=(await readIndex()).libraries,old=saved[selected];
    if(old&&old.url!==entry.url){const previous=await fromSaved(old);if(previous)return previous}
+   if(selected!==id){
+    const legacy=saved[id],base=m.libraries[id];
+    if(legacy){const previous=await fromSaved(legacy);if(previous)return previous}
+    if(validEntry(base)){
+     const r=await root.fetch(base.url,{cache:'force-cache',credentials:'omit',mode:'cors'});
+     if(r.ok)return parse(await decode(base,new Uint8Array(await r.arrayBuffer())));
+    }
+   }
    throw e;
   }
  })();
@@ -102,7 +113,12 @@ function librariesOf(catalog){return (CATALOGS[catalog]||[]).slice()}
 async function status(catalog,live){
  const ids=librariesOf(catalog);if(!ids.length||!available())return {state:'none',size:0,downloadable:!!ids.length&&available()};
  const saved=(await readIndex()).libraries;let size=0,all=true,outdated=false;
- for(const id of ids){const e=saved[id];if(!e){if(!(id==='home'&&live&&live.libraries&&!live.libraries[id]))all=false;continue}size+=e.stored||0;if(live&&live.libraries&&live.libraries[id]&&live.libraries[id].url!==e.url)outdated=true}
+ for(const id of ids){
+  const next=edition(id,live?live.libraries:saved),e=saved[next]||saved[id];
+  if(!e){if(!(id==='home'&&live&&!live.libraries[id]))all=false;continue}
+  size+=e.stored||0;
+  if(live&&live.libraries[next]&&live.libraries[next].url!==e.url)outdated=true;
+ }
  return {state:!all?'none':outdated?'update':'saved',size:size,downloadable:true};
 }
 /* читает тело ответа частями, сообщает долю; signal — отмена */
@@ -119,7 +135,7 @@ async function readBody(response,expected,onBytes,signal){
 async function download(catalog,onProgress,signal){
  const ids=librariesOf(catalog);if(!ids.length)throw Error('Этот каталог уже на устройстве');
  if(!available())throw Error('Это устройство не даёт сохранять каталоги');
- const m=await liveManifest(),entries=ids.filter(id=>id!=='home'||m.libraries[id]).map(id=>[id,m.libraries[id]]);   // «Домашние блюда» (23.11.2026): пока их нет в описании каталогов — каталог Happy Meal скачивается без них
+ const m=await liveManifest(),entries=ids.filter(id=>id!=='home'||m.libraries[id]).map(id=>edition(id,m.libraries)).map(id=>[id,m.libraries[id]]);   // «Домашние блюда» (23.11.2026): пока их нет в описании каталогов — каталог Happy Meal скачивается без них
  if(entries.some(([,e])=>!validEntry(e)))throw Error('Неверное описание библиотеки');
  const weight=entries.reduce((s,[,e])=>s+e.bytes,0),share={};
  const tell=()=>{if(onProgress)onProgress(entries.reduce((s,[id,e])=>s+e.bytes*(share[id]||0),0)/weight)};
@@ -150,6 +166,7 @@ async function download(catalog,onProgress,signal){
 /* убрать скачанное: библиотеки каталога удаляются с устройства, поиск по ним дальше — из сети */
 async function remove(catalog){
  const ids=librariesOf(catalog);if(!ids.length||!available())return;
+ if(ids.includes(PRESERVE))ids.push(PRESERVE_NEXT);
  await locked(async()=>{
   const c=await store(),index=await readIndex();
   for(const id of ids){const e=index.libraries[id];if(e){await c.delete(e.url);delete index.libraries[id]}}

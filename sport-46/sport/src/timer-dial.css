@@ -1,0 +1,127 @@
+/* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
+   Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
+   Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
+.exercise-player.td-root{display:flex;flex-direction:column;align-items:stretch;padding:0 20px;overflow:hidden;text-align:left;color:var(--happy-ink)}
+.sheet:has(.td-root) .sheet-top{display:none}
+.td-top{flex:none}
+.td-name-row{display:flex;align-items:flex-start;justify-content:space-between;min-height:44px;margin:4px 0 6px}
+.td-name-row h3{margin:4px 0 0;font-size:20px;font-weight:700;line-height:1.2;color:var(--happy-ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-more{width:44px;height:44px;margin-right:-10px;display:grid;place-items:center;flex:none}
+.td-dial{position:relative;width:270px;height:270px;margin:8px auto 0}
+.td-dial svg{position:absolute;inset:0;width:100%;height:100%}
+.td-ticks line{stroke:var(--happy-ink);opacity:.5;stroke-width:1.4;stroke-linecap:round}
+.td-ticks line.major{opacity:.9;stroke-width:2.4}
+.td-ring{fill:none;stroke:var(--happy-glass);stroke-width:6}
+/* Дуга прогресса — сплошь зелёная, без белой дуги и отдельной точки на конце (Астамур 28.11.2026). */
+.td-hands .arc{fill:none;stroke:var(--happy-success);stroke-width:6;stroke-linecap:round}
+.td-hands .dot{display:none}
+.td-hands line.lap{stroke:var(--happy-warning);stroke-width:4;stroke-linecap:round}
+.td-hands text{fill:var(--happy-warning);font-size:14px;font-weight:700;text-anchor:middle;font-family:inherit}
+.td-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.td-center strong{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--happy-ink)}
+.td-sub{margin-top:8px;font-size:14px;color:var(--happy-dim)}
+.td-switches{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-width:0}
+.td-split{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:14px;color:var(--happy-ink);min-height:40px;cursor:pointer;white-space:nowrap}
+.td-split.is-off{opacity:.4;cursor:default}
+.td-split input{position:absolute;opacity:0;width:1px;height:1px}
+.td-switch{position:relative;width:42px;height:25px;border-radius:999px;background:var(--happy-glass);border:1px solid var(--happy-line);box-sizing:border-box}
+.td-switch span{position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
+.td-split input:checked+.td-switch{background:var(--happy-success);border-color:var(--happy-success)}
+.td-split input:checked+.td-switch span{left:19px}
+.td-split input:focus-visible+.td-switch{outline:2px solid var(--happy-ink);outline-offset:2px}
+.td-controls{display:grid;grid-template-columns:auto 1fr auto;column-gap:10px;align-items:center;margin:8px 0 12px}
+.td-tbtn{min-height:48px;padding:4px 0;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:28px;font-weight:400;letter-spacing:.7px;cursor:pointer;white-space:nowrap}
+.td-tbtn-right{justify-self:end}.td-tbtn span{font-size:28px}
+.td-tbtn:disabled{opacity:.45;cursor:default}
+.td-switches{justify-self:center}
+.td-sets{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;border-top:1px solid var(--happy-row-divider);padding:0 2px calc(var(--dock-space,110px) + 8px)}
+.td-set{display:grid;grid-template-columns:84px minmax(0,1fr) auto 44px;grid-auto-flow:column;column-gap:6px;align-items:center;min-height:48px;border-bottom:1px solid var(--happy-row-divider)}
+.td-set:has(.set-x){grid-template-columns:84px minmax(0,1fr) 14px minmax(0,1fr) 44px}
+.td-name{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.td-name.is-live{font-weight:700}
+.td-time{justify-self:end;text-align:right}
+.td-time.live,.td-set .td-time input,.td-set .set-metric input{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.td-set .set-x{text-align:center;font-size:14px;color:var(--happy-dim)}
+.td-set .set-metric{justify-self:end}
+.td-check{justify-self:end;width:36px;height:36px;border-radius:50%;border:2px solid var(--happy-muted);background:none;color:var(--happy-ink);display:grid;place-items:center;padding:0;cursor:pointer;position:relative}
+.td-check::after{content:"";position:absolute;inset:-4px}
+.td-check svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.td-check.done{background:var(--happy-success);border-color:var(--happy-success);color:#0d3c35}
+.td-set .sport-metric-input{border-bottom-color:transparent!important;justify-content:flex-end}
+.td-set .sport-metric-input:focus-within{border-bottom-color:var(--happy-ink)!important}
+.td-set .sport-metric-input input{text-align:right}
+.td-set .td-time .set-metric,.td-set .set-metric{display:block;width:100%}
+.td-set .set-metric{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;min-height:44px;display:flex!important;align-items:center;justify-content:flex-end}
+.floating-rest-pill .floating-rest-mid{cursor:pointer}
+/* Таймер открывается до самого верха, всплывающие виджеты подхода и перерыва на это время прячутся (Астамур 28.11.2026). */
+.exercise-player-sheet:has(.td-root){inset:0 calc((100% - min(100%,460px)) / 2)!important;border-width:0!important;border-radius:0!important;padding-top:env(safe-area-inset-top)!important}
+/* Полоска-ручка на виджете подхода и перерыва: смахнуть вверх — открыть таймер (Астамур 28.11.2026). Размер как у ручки листа, уменьшенный: 36 × 4. */
+#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill{padding-top:14px}
+#rest-pill-root .floating-rest-pill::after,#free-timer-root .floating-rest-pill::after{content:"";position:absolute;top:5px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:999px;background:var(--happy-ink);opacity:.55;pointer-events:none;z-index:2}
+/* ⋯ в таймере открывает настройки упражнения во весь экран (Астамур 28.11.2026). */
+#modal-root .sheet.td-full{max-height:100dvh!important;min-height:100dvh;border-radius:0!important;padding-top:env(safe-area-inset-top)}
+/* Отдельный таймер — та же плашка, что у таймера в тренировке, вместо зелёного кружка (Астамур 28.11.2026). */
+#free-timer-root{height:auto;width:calc(100% - 40px);max-width:420px}
+#free-timer-root .td-free-pill{pointer-events:auto}
+body:has(#rest-pill-root .floating-rest-pill) #free-timer-root{display:none}
+.free-dial .td-set{grid-template-columns:84px minmax(0,1fr) auto 8px}
+.free-dial .td-set:has(.set-x){grid-template-columns:84px minmax(0,1fr) 14px minmax(0,1fr) 8px}
+.td-add-row{min-height:44px;margin:4px 0;font-size:16px}
+/* Под цифрами — слова «Таймер · Секундомер» и выключатель режима под ними (Астамур 28.11.2026). */
+.td-mode{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:8px;pointer-events:auto}
+.td-mode-words{display:flex;gap:10px;font-size:14px;line-height:1.2}
+.td-mode-words b{font-weight:400;color:var(--happy-dim)}
+.td-mode-words b.on{font-weight:700;color:var(--happy-ink)}
+.td-mode-sw{min-height:32px;padding:0 8px}
+/* Ручка и название стоят как в обычном листе: ручка 30, название на 39 от верха листа (Астамур 28.11.2026). */
+.sheet:has(.td-root)>.grip{width:100%;height:30px;min-height:30px;flex:0 0 30px;margin:0}
+/* Переходы «кружок ↔ плашка ↔ таймер» (Астамур 28.11.2026), логика в timer-pill.js.
+   Плашка идёт за пальцем; лист таймера поднимается с её места и туда же опускается; кружок — та же плашка, обрезанная до кольца слева. */
+#rest-pill-root,#free-timer-root{transition:opacity .2s ease,bottom .22s var(--happy-ease-sheet)}
+body.exercise-player-open:has(.td-root) #rest-pill-root,body:has(.td-root) #free-timer-root{opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s .2s}
+body.td-moving #overlay{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill{touch-action:none;transition:transform .28s var(--happy-ease-sheet),clip-path .32s var(--happy-ease-sheet);
+ clip-path:inset(-28px -28px -28px -28px round calc(var(--happy-size-list-row) / 2 + 28px));animation:tp-enter .32s var(--happy-ease-sheet)}
+#rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini{clip-path:inset(0 calc(100% - var(--happy-size-list-row)) 0 0 round calc(var(--happy-size-list-row) / 2))}
+@keyframes tp-enter{from{clip-path:inset(0 calc(100% - var(--happy-size-list-row)) 0 0 round calc(var(--happy-size-list-row) / 2));opacity:0}}
+#rest-pill-root .floating-rest-pill.tp-still,#free-timer-root .floating-rest-pill.tp-still{animation:none}
+#modal-root .sheet.td-rise{animation:td-sheet-rise var(--happy-motion-sheet) var(--happy-ease-sheet)}
+#modal-root .sheet.td-fade{animation:td-sheet-fade var(--happy-motion-switch) ease-out}
+@keyframes td-sheet-rise{from{transform:translateY(var(--td-from,100%))}}
+@keyframes td-sheet-fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#rest-pill-root,#free-timer-root,#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill{transition:none;animation:none}#modal-root .sheet.td-rise,#modal-root .sheet.td-fade{animation:none}}
+/* Растущая плашка (timer-pill.js): копия плашки внизу, сверху ручка, фон таймера проявляется по мере роста. */
+.tp-stretch{position:fixed;z-index:79;overflow:hidden;background:var(--hs-primary);box-sizing:border-box;border:0;box-shadow:0 6px 24px #30235835;pointer-events:none;will-change:top,height,left,width}
+.tp-stretch::after{content:"";position:absolute;top:5px;left:50%;width:36px;height:4px;margin-left:-18px;border-radius:999px;background:var(--happy-ink);opacity:.55;z-index:2}
+.tp-stretch-bg{position:absolute;inset:0;background:var(--sport-background);opacity:0}
+.tp-stretch .tp-face{position:absolute!important;left:50%!important;bottom:-1px;transform:translateX(-50%)!important;margin:0!important;background:transparent!important;border:0!important;box-shadow:none!important;animation:none!important;clip-path:none!important;backdrop-filter:none!important}
+#rest-pill-root.tp-hide,#free-timer-root.tp-hide{opacity:0!important;visibility:hidden!important;transition:none!important}
+body.tp-stretching #dock{z-index:90}
+#modal-root .sheet.td-instant{animation:none!important}
+.tp-stretch-view{position:absolute;top:0;display:flex;flex-direction:column;opacity:0;pointer-events:none}
+.tp-stretch-view .td-root{flex:1;min-height:0}
+.tp-stretch-grip{flex:0 0 30px}
+.exercise-player-sheet .td-root .td-top{touch-action:none}
+/* Кнопки со значками над словами; три колонки постоянной ширины — смена «Старт/Пауза/Стоп» ничего не сдвигает (Астамур 28.11.2026). */
+.td-controls{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important}
+.td-tbtn{display:flex;flex-direction:column;align-items:flex-start;gap:2px;justify-self:start;line-height:1.1}
+.td-tbtn.td-tbtn-right{align-items:flex-end;justify-self:end}
+.td-tbtn-ic{display:block;width:30px;height:30px}
+.td-tbtn-ic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.td-tbtn-ic svg path[d^="M8 5.5"],.td-tbtn-ic svg rect{fill:currentColor;stroke:none}
+.td-tbtn-word{display:block}
+/* Значки крупнее и по центру над словом (Астамур 28.11.2026). */
+.td-tbtn,.td-tbtn.td-tbtn-right{align-items:center}
+.td-tbtn-ic,.td-tbtn-ic svg{width:38px;height:38px}
+/* Круглый виджет у правого края (смахнули вправо) и его въезд/выезд сбоку (Астамур 28.11.2026). */
+#rest-pill-root .td-player-pill.is-mini{transition:transform .25s ease}
+#rest-pill-root[data-side=right] .td-player-pill.is-mini,.td-player-pill.tp-ghost.tp-out-r{transform:translateX(calc(100% - var(--happy-size-list-row)))}
+#rest-pill-root .td-player-pill.is-mini.tp-enter{animation:tp-in-l .3s ease-out}
+#rest-pill-root[data-side=right] .td-player-pill.is-mini.tp-enter{animation:tp-in-r .3s ease-out}
+.td-player-pill.tp-ghost.tp-out-l{animation:tp-out-l .3s ease-in forwards}
+.td-player-pill.tp-ghost.tp-out-r{animation:tp-out-r .3s ease-in forwards}
+@keyframes tp-in-l{from{transform:translateX(calc(-1 * var(--happy-size-list-row) - 24px))}}
+@keyframes tp-in-r{from{transform:translateX(calc(100% + 24px))}}
+@keyframes tp-out-l{to{transform:translateX(calc(-1 * var(--happy-size-list-row) - 24px))}}
+@keyframes tp-out-r{to{transform:translateX(calc(100% + 24px))}}
+@media(prefers-reduced-motion:reduce){#rest-pill-root .td-player-pill.is-mini.tp-enter{animation:none}}

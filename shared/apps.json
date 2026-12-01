@@ -1,11 +1,11 @@
 {
   "day": {
     "entry": "day-62/index.html",
-    "version": "62.7",
+    "version": "62.8",
     "sharedDirectory": "day-62/shared",
     "links": {
       "meal": "meal-34/",
-      "sport": "sport-45/"
+      "sport": "sport-46/"
     },
     "download": "day-62/Happy-Day-62.html",
     "previous": {
@@ -13,7 +13,7 @@
       "version": "61.24",
       "sourceCommit": "87dafacbab066738c6419ac2e160413f61fba198"
     },
-    "name": "Happy Day · Update 62.7",
+    "name": "Happy Day · Update 62.8",
     "settingsSections": [
       "account",
       "links",
@@ -26,8 +26,8 @@
   },
   "meal": {
     "entry": "meal-34/index.html",
-    "version": "34.42",
-    "name": "Happy Meal · Update 34.42",
+    "version": "34.44",
+    "name": "Happy Meal · Update 34.44",
     "sharedDirectory": "meal-34/shared",
     "settingsSections": [
       "account",
@@ -47,13 +47,13 @@
     "storageScript": "meal-34/meal-data.js"
   },
   "sport": {
-    "entry": "sport-45/index.html",
-    "version": "45.23",
-    "name": "Happy Sport · Update 45.23",
-    "sharedDirectory": "sport-45/shared",
-    "sourceDirectory": "sport-45/sport/src",
-    "sourceRelease": "sport-44",
-    "sourceCommit": "907ca2498c91dbf1a44783839d488fa91efca2d2",
+    "entry": "sport-46/index.html",
+    "version": "46.1",
+    "name": "Happy Sport · Update 46.1",
+    "sharedDirectory": "sport-46/shared",
+    "sourceDirectory": "sport-46/sport/src",
+    "sourceRelease": "sport-45",
+    "sourceCommit": "3d45f92c8a4d0956385bd044eae28387b0278ccd",
     "settingsSections": [
       "account",
       "links",
@@ -64,9 +64,9 @@
       "signout"
     ],
     "previous": {
-      "entry": "sport-44/index.html",
-      "version": "44.14",
-      "sourceCommit": "907ca2498c91dbf1a44783839d488fa91efca2d2"
+      "entry": "sport-45/index.html",
+      "version": "45.23",
+      "sourceCommit": "3d45f92c8a4d0956385bd044eae28387b0278ccd"
     },
     "iconLibrary": "assets/sport-icons/v1",
     "exerciseLibrary": "assets/exercise-library/v1",
