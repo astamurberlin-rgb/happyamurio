@@ -905,17 +905,17 @@ function tagsHtml(S){
   return (S.tags||[]).map(function(t,i){ return '<span class="dp-chip">'+esc(t)+'<button type="button" data-dp-untag="'+i+'" aria-label="Убрать тег '+esc(t)+'">×</button></span>' }).join('');
 }
 function paintTags(S){
-  var box=block()&&block().querySelector('.dp-chips'), add=box&&box.querySelector('.dp-chip-add'); if(!add) return;
+  var add=block()&&block().querySelector('.dp-chip-add[data-dp="tag"]'), box=add&&add.parentNode; if(!add) return;   // 01.12.2026: «＋ Добавить» ступень тоже .dp-chip-add — ищем именно кнопку тега
   [].slice.call(box.querySelectorAll('.dp-chip:not(.dp-chip-add):not(.dp-chip-in)')).forEach(function(x){ x.remove() });
   add.insertAdjacentHTML('beforebegin',tagsHtml(S));
 }
 function tagOpen(){
-  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add'), i=l&&l.querySelector('input'); if(!i) return;
+  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add[data-dp="tag"]'), i=l&&l.querySelector('input'); if(!i) return;
   b.hidden=true; l.hidden=false; i.value=''; l.setAttribute('data-v','');   // v29: пилюля снова по ширине «Название»
   try{ i.focus({preventScroll:true}) }catch(_){ i.focus() }   // в том же нажатии — иначе iPhone не покажет клавиатуру
 }
 function tagClose(){
-  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add'), i=l&&l.querySelector('input'); if(!l||l.hidden) return;
+  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add[data-dp="tag"]'), i=l&&l.querySelector('input'); if(!l||l.hidden) return;
   if(i) i.value=''; l.setAttribute('data-v','');     // сначала пусто: потеря фокуса ниже второй раз тег не запишет
   var back=i&&document.activeElement===i;
   l.hidden=true; if(b){ b.hidden=false; if(back) try{ b.focus({preventScroll:true}) }catch(_){} }
