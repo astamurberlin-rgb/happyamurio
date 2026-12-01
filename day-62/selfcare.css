@@ -168,6 +168,9 @@ body .screen.fold-sheet[data-screen="ring"].fold-closing{pointer-events:none}
 .fold-sheet #wheelNote{display:block;min-height:64px;margin-top:16px;width:100%;resize:vertical}
 .fold-sheet .fold-tint{position:absolute;left:0;right:0;top:var(--fold-top,0);height:100%;z-index:-1;pointer-events:none;border-radius:22px 22px 0 0;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75);opacity:var(--fold-card,0)}
 body.fold-on [data-screen="day"] .nwSl:not(.side) .care-name{opacity:var(--fold-in,1)}
+/* 01.12.2026 (Астамур, скрин: лист заворачивается, а диск «Сохранить в» стоит на месте и ломает вид): диск и лента разделов
+   уходят вниз под меню вместе с листом и гаснут к середине жеста. Отпустили рано — возвращаются */
+body.fold-on :is(#nowSave,#sectionWheel){translate:0 calc(var(--fold-p,0) * 140px)!important;opacity:calc(1 - var(--fold-p,0) * 2.2)!important;transition:none!important}
 /* 61.17: «призрак» кнопки на карточке — прозрачная выпуклая форма без надписи; .fold-knob-side — её стенка (толщина).
    Объём по правилу «свет сверху»: стенка сверху освещена (светлее карточки), низ кнопки чуть глубже, тень падает вниз на карточку.
    Тёмная стенка сверху читалась бы как ямка, белая дымка и серо-синие тени — как серое пятно.
@@ -256,6 +259,7 @@ a.btn.care-external{display:inline-flex;align-items:center;justify-content:cente
 #sectionWheel{position:fixed;left:50%;transform:translateX(-50%);z-index:8;touch-action:none;user-select:none;overflow:hidden;pointer-events:none;cursor:grab}
 #sectionWheel circle,#sectionWheel text{pointer-events:visiblePainted}
 #sectionWheel:focus:not(:focus-visible){outline:none}
+#sectionWheel circle{fill-opacity:.9}
 #sectionWheel text{font:700 15px ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;fill:#6250bf;stroke:#6250bf;stroke-width:.55;stroke-linejoin:round;paint-order:stroke}
 body:not(.wheel-editing) #sectionWheel{display:none!important}
 

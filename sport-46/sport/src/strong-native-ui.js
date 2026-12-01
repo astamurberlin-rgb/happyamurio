@@ -54,7 +54,7 @@ async function sportStrongConfirm(event){
   sportStrongPreview=null;closeSheet();goto('profile');toast('История добавлена');
  }catch(e){sportStrongMessage(e.message)}finally{sportStrongBusy=false;}
 }
-const sportStrongProfile=renderProfile;renderProfile=function(){return sportStrongProfile()+`<div class="happy-card"><b>Добавить историю Strong</b><p class="happy-note">Отдельное добавление тренировок с предпросмотром, без замены плана.</p><div class="happy-actions"><button class="happy-button" data-strong="open">Выбрать историю</button></div></div>`};
+const sportStrongProfile=renderProfile;renderProfile=function(){return sportStrongProfile()+`<div class="happy-card"><button type="button" class="happy-button" data-strong="open">Добавить историю Strong<small>Отдельно, с предпросмотром, без замены плана.</small></button></div>`};
 document.addEventListener('click',async e=>{const action=e.target.closest?.('[data-strong]')?.dataset.strong;if(!action)return;try{if(action==='open')sportStrongOpen();if(action==='preview')await sportStrongBuildPreview();if(action==='confirm')await sportStrongConfirm(e);}catch(err){sportStrongMessage(err.message);toast(err.message)}});
 const sportStrongCloseSheet=closeSheet;closeSheet=function(...args){sportStrongInvalidate();return sportStrongCloseSheet(...args)};
 document.addEventListener('change',event=>{if(['sport-strong-file','sport-strong-decisions'].includes(event.target?.id)){sportStrongInvalidate();sportStrongMessage('Файл изменён. Нажми «Проверить выбранные файлы» заново.');}});

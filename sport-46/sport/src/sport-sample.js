@@ -72,7 +72,7 @@ const SportSample=(()=>{
  function card(){
   if(!allowed())return null;
   const box=document.createElement('div');
-  box.innerHTML='<div class="settings-section">Пример Amurio</div><div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button></div><p class="happy-note">Вымышленная история на 9 месяцев: тренировки, прогулки, плавание и замеры тела. Только для тестового аккаунта и только в пустой журнал.</p></div>';
+  box.innerHTML='<div class="settings-section">Пример Amurio</div><div class="happy-card"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button><p class="happy-note">Вымышленная история на 9 месяцев: тренировки, прогулки, плавание и замеры тела. Только для тестового аккаунта и только в пустой журнал.</p></div>';
   return [...box.children];
  }
  document.addEventListener('click',e=>{

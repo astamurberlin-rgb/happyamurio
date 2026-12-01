@@ -59,13 +59,13 @@ function sportSettingsLayout(html){
   if(pendingLabel&&(n.matches('.happy-card')||n.matches('.card'))){place('app',label(pendingLabel),n);pendingLabel=null;continue;}
   if(n.matches('footer.happy-version')){place('version',n);continue;}
   if(n.querySelector?.('[data-action="release-history"]')){place('version',n);continue;}
-  if(n.querySelector?.('[data-strong]')){place('developer',n);continue;}
+  if(n.querySelector?.('[data-strong]')){place('developer',label('История Strong'),n);continue;}   // своя подпись, а не хвост «Датчиков» (Астамур 01.12.2026: «кнопки слиплись»)
   n.setAttribute?.('data-settings-unmapped','');place('app',n);
  }
  if(pendingLabel)place('app',label(pendingLabel));
  // Blocks inside a group are (label, cards…) runs; order them the same way in every release.
  // Sport 44.5 (19.11.2026): оформление выбирается в «Настроить тему» под «Настроить цели» (appearance-carousels.js) — здесь его больше нет.
- const order={app:['Оформление','Главная','Создать','Таймер','Датчики','Настройки тренировок','Иконки'],data:['Мои данные'],developer:['Резервная копия','Датчики','Иконки']};
+ const order={app:['Оформление','Главная','Создать','Таймер','Датчики','Настройки тренировок','Иконки'],data:['Мои данные'],developer:['Резервная копия','История Strong','Датчики','Иконки']};
  for(const group of Object.keys(order)){
   const runs=[];for(const n of groups[group]){if(n.matches('.settings-section')||!runs.length)runs.push([n]);else runs.at(-1).push(n);}
   const rank=run=>{const i=order[group].indexOf(run[0].matches('.settings-section')?text(run[0]):'');return i<0?order[group].length:i};

@@ -18,3 +18,6 @@
 .happy-app-link+.happy-app-link{border-top:1px solid rgba(255,255,255,.18)}
 .happy-app-name{flex:1;color:inherit;font-size:16px;font-weight:600;text-decoration:none;padding:14px 0}
 .happy-app-link.is-off .happy-app-name{opacity:.6}
+/* Для разработчика: карточки и «Скрыть раздел» не слипаются (Астамур 01.12.2026) */
+.happy-settings section[data-happy-section="developer"] :is(.card,.happy-card)+:is(.card,.happy-card){margin-top:12px}
+.happy-settings section[data-happy-section="developer"]>.happy-actions:last-child{margin-top:16px!important}
