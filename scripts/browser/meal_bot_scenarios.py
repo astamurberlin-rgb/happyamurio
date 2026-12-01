@@ -3103,7 +3103,7 @@ S += [
 ]
 ACTS += [
  dict(id="Кс6-27-вопрос-закрыт",clock=D,msgs=["стакан компота","какой обычно бывает","не знаю лучше не записывай"],ok="()=>day(curDate).items.length===0&&D.bot.pend.length===0&&!D.bot.ask"),
- dict(id="Кс6-33-новая-еда",clock=D,setup="()=>{DB.units={};rebuildLib();return true}",msgs=["компот из фейхоа 300 мл","сколько калорий в яблоке","банан"],ok="()=>day(curDate).items.length===1&&/банан/i.test(FOODS[day(curDate).items[0].fid].n)&&day(curDate).items[0].g!==300&&D.bot.pend.some(q=>/фейхоа/i.test(q.line.spoken||q.line.name||''))"),
+ dict(id="Кс6-33-новая-еда",clock=D,setup="()=>{DB.units={};rebuildLib();return true}",msgs=["морс из фейхоа 300 мл","сколько калорий в яблоке","банан"],ok="()=>day(curDate).items.length===1&&/банан/i.test(FOODS[day(curDate).items[0].fid].n)&&day(curDate).items[0].g!==300&&D.bot.pend.some(q=>/фейхоа/i.test(q.line.spoken||q.line.name||''))"),
 ]
 
 # --- Codex, чат 1: Дата, время и приём пищи — ночь по решению Астамура ---
