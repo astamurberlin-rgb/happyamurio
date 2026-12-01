@@ -217,6 +217,7 @@ function headHtml(r){
    состояниями. Нажал — конец раздела сам встаёт за полночь (00:15), где бы ни стояла ручка; нажал ещё раз — снова 24:00.
    Кнопка есть в шапке каждого своего раздела, видна только у последнего (последним может стать другой) */
 var MID=['до полуночи','через полночь'];
+var midWas=null;   // время своих разделов до нажатия «через полночь»
 function midHtml(r){ var w=r.b>DAY;
   return '<button type="button" class="dp-mid'+(w?' dp-on':'')+'" data-dp-mid="'+esc(r.s.k)+'" aria-pressed="'+w+'"'+(r.end?'':' hidden')+'><span>'+MID[+w]+'</span><i aria-hidden="true"></i></button>' }
 function midPaint(r){ var row=rowEl(r.s.k), b=row&&row.querySelector('.dp-mid'); if(!b) return; var w=r.b>DAY;
@@ -225,7 +226,19 @@ function flash(k){ var tr=document.querySelector('#dayPeriods .dp-row .dp-trk[da
 function midToggle(k){
   if(typeof writeGuard==='function'&&writeGuard()) return;
   var r=rowOf(k); if(!r||!r.end) return;
-  if(move(k,'b',r.b>DAY?DAY:DAY+STEP,true)){ store(); paintTracks(); paintHint(k); flash(k); after() }
+  /* лаб 11 (Астамур 01.12.2026, 13:11: «зазор образовывается, когда обратно переключается»; «Да, вернуть как было»): перед уходом
+     за полночь запоминаем время своих разделов. Хвост толкает их вправо; при обратном нажатии каждый сдвинутый раздел встаёт,
+     где стоял, и конец этого раздела — тоже. Помним, пока экран открыт: после перезапуска возвращать нечего */
+  if(r.b<=DAY){ var snap={}; secs().forEach(function(o){ if(!locked(o)&&has(o)) snap[o.k]={a:o.a,b:o.b} }); midWas={k:k,t:snap} }
+  var back=r.b>DAY&&midWas&&midWas.k===k?midWas.t:null;
+  if(!move(k,'b',r.b>DAY?DAY:DAY+STEP,true)) return;
+  if(back){
+    secs().forEach(function(o){ var w=back[o.k]; if(!w||locked(o)||!has(o)) return;
+      if(o.k===k){ if(w.b>o.a&&w.b<=DAY) o.b=w.b; return }
+      if(o.a>w.a){ o.a=w.a; if(o.b>w.b&&w.b>w.a) o.b=w.b } });
+    midWas=null;
+  }
+  store(); paintTracks(); paintHint(k); flash(k); after();
 }
 function rowHtml(r){
   var o=r.s.k===openK;
