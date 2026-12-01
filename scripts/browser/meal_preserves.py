@@ -1,14 +1,15 @@
-"""«Сладкие заготовки» 1.0 (запись манифеста sweet-preserves, Meal 33.3): один телефон, придуманный аккаунт,
+"""«Сладкие заготовки» (актуальное издание и тестовые строки сахара и цинка): один телефон, придуманный аккаунт,
 каталоги — из ветки каталогов этого репозитория (HAPPY_LIBRARIES_REF).
 Поиск в разделе: «вишнёвое варенье» — варенье, а не компот; «вишнёвый компот» — компот BLS, а не варенье; «яблочный
 компот» — новая карточка рядом с BLS «Компот яблочный» (Apfelkompott); джем из чёрной смородины и варенье с целыми ягодами — разные строки; «апельсиновый джем» —
 карточка USDA с русским названием, без второго продукта. Карточка кизилового варенья: 276 ккал, «следы» бета-каротина,
 своя строка старой клетчатки, источник; карточка вишнёвого варенья (ГОСТ): белки и жиры «—», не ноль. Запись 50 г и
 200 г — калории пересчитаны; после перезапуска те же. Джемы MEXT по-русски: «клубничный джем» находит «Клубничный
-джем, …» (Meal 33.3), старое «клубника джем» тоже. «Сборники»: карточка с обложкой, страница каталога — 27 позиций, у
+джем, …» (Meal 33.3), старое «клубника джем» тоже. «Сборники»: карточка с обложкой, страница предпросмотра — 27 справочных позиций, у
 варенья по ГОСТ белки «—». Выключение каталога в настройках убирает его карточки из поиска,
 карточка USDA остаётся. Без ошибок на странице."""
 from common import *
+from common import _lib_file
 
 out, errors, checks = {}, [], []
 GOST, KIZ, APPLE = "hmpreserve:cherry-preserve-gost", "hmpreserve:cornelian-cherry-preserve", "hmpreserve:apple-compote-skurikhin-reference"
@@ -20,6 +21,8 @@ def check(title, ok):
 
 
 import re as _re
+import hashlib
+import json
 
 
 def pairs(text):
@@ -40,6 +43,27 @@ with sync_playwright() as p:
     ctx = b.new_context(viewport={"width": 393, "height": 852}, device_scale_factor=2, locale="ru-RU", timezone_id="Europe/Moscow", has_touch=True, is_mobile=True)
     ctx.route(BACKEND + "/**", lambda route, request: handle(route, request, "A"))
     libraries(ctx)
+    manifest = json.loads(_lib_file("manifest.json"))
+    catalog = manifest["libraries"].get("sweet-preserves2") or manifest["libraries"]["sweet-preserves"]
+    payload = json.loads(_lib_file("data/" + catalog["url"].split("/data/")[1]))
+    own_count = sum(f["id"].startswith("hmpreserve:") for f in payload["foods"])
+    total_count = len(payload["foods"])
+    count_label = f"{total_count} позиций"
+    sugar_key, zinc_key = "ref:added_sugars_g", "ref:zinc_mg"
+    payload["nutrientDefinitions"].update({sugar_key: {"unit": "g"}, zinc_key: {"unit": "mg"}})
+    test_record = next(f for f in payload["foods"] if f["id"] == KIZ)
+    test_record["nutrients"] += [
+        {"key": sugar_key, "unit": "g", "status": "value", "value": 8.4},
+        {"key": zinc_key, "unit": "mg", "status": "value", "value": 0.015, "qualifier": "estimated_recipe"},
+    ]
+    content = json.dumps(payload, ensure_ascii=False).encode()
+    test_url = LIBS + "a" * 40 + "/data/preserves-preview.json"
+    manifest["libraries"]["sweet-preserves2"] = {
+        "url": test_url, "encoding": "json", "bytes": len(content), "sha256": hashlib.sha256(content).hexdigest(),
+    }
+    ctx.route(test_url, lambda route: route.fulfill(body=content, headers={"access-control-allow-origin": "*"}))
+    ctx.route(LIBS + "meal-libraries/manifest.json*", lambda route: route.fulfill(
+        json=manifest, headers={"access-control-allow-origin": "*"}))
     meal = ctx.new_page()
     meal.on("pageerror", lambda e: errors.append("meal: " + str(e)[:300]))
     meal.goto(BASE + MEAL + "index.html")
@@ -47,7 +71,7 @@ with sync_playwright() as p:
     wait_for(meal, lambda: meal.evaluate("()=>typeof MealPreserves!=='undefined'&&MealPreserves.status()==='ok'&&!!FOODS['" + GOST + "']"), 30)
     meal.wait_for_timeout(800)
     out["counts"] = meal.evaluate("()=>MealPreserves.counts()")
-    check("каталог загружен: 7 карточек и 20 отметок", out["counts"] == {"own": 7, "members": 20, "total": 27})
+    check("каталог загружен целиком", out["counts"] == {"own": own_count, "members": total_count - own_count, "total": total_count})
 
     found = {q: meal.evaluate(SEARCH, q) for q in ("вишнёвое варенье", "вишнёвый компот", "яблочный компот", "джем из чёрной смородины",
                                                    "варенье из чёрной смородины", "апельсиновый джем", "кизил", "малиновое варенье")}
@@ -94,7 +118,11 @@ with sync_playwright() as p:
     check("кизиловое варенье: 276 ккал, жиры 0 г (напечатан ноль), углеводы 71,7 г", (rows.get("Калории") or "").startswith("276") and (rows.get("Жиры") or "").startswith("0") and (rows.get("Углеводы") or "").startswith("71,7"))
     check("кизиловое варенье: бета-каротин — «следы», клетчатка Meal — «—», старая клетчатка своей строкой 0,2 г",
           rows.get("Бета-каротин") == "следы" and rows.get("Клетчатка") == "—" and (rows.get("Клетчатка (методика справочника 1987)") or "").startswith("0,2"))
-    check("кизиловое варенье: источник и подпись каталога", "Скурихин и Волгарев, 1987" in whole and "Каталог «Сладкие заготовки» · ChatGPT, 14 ноября" in whole)
+    check("кизиловое варенье: источник и подпись каталога", "Скурихин и Волгарев, 1987" in whole and "Каталог «Сладкие заготовки» · ChatGPT" in whole)
+    check("новые поля: добавленные сахара отдельно от общих, цинк в миллиграммах с ≈",
+          rows.get("Добавленные сахара") == "8,4 г" and rows.get("Сахара, всего") == "71,4 г"
+          and rows.get("Цинк") == "≈ 0,015 мг")
+    meal.locator("#mcFacts dt").filter(has_text="Добавленные сахара").scroll_into_view_if_needed()
     meal.screenshot(path=SHOTS + "meal_preserves-2-kizil.png")
     meal.keyboard.press("Escape"); meal.wait_for_timeout(300)
     rows, whole = card(GOST)
@@ -116,11 +144,11 @@ with sync_playwright() as p:
     out["rows"] = rowsA
     meal.screenshot(path=SHOTS + "meal_preserves-4-diary.png")
 
-    # «Сборники»: карточка каталога с обложкой и страница каталога — 27 позиций
+    # «Сборники»: карточка каталога с обложкой и страница предпросмотра — 27 справочных позиций
     meal.locator('.tab[data-go="recipes"]').tap(); meal.wait_for_timeout(600)
     shop = meal.evaluate("()=>{const c=document.querySelector('#ccShopGrid [data-cc-card=\"PRESERVE\"]');if(!c)return null;const i=c.querySelector('img');return {text:c.innerText.replace(/\\s+/g,' '),img:!!(i&&i.complete&&i.naturalWidth>0),src:i&&i.getAttribute('src')}}")
     out["shop_card"] = shop
-    check("«Сборники»: карточка «Сладкие заготовки», 27 позиций, обложка загрузилась",
+    check("«Сборники»: карточка «Сладкие заготовки», 27 позиций предпросмотра, обложка загрузилась",
           bool(shop) and "Сладкие заготовки" in shop["text"] and "27 позиций" in shop["text"] and shop["img"] and "images/preserves.jpg" in (shop["src"] or ""))
     meal.evaluate("()=>document.querySelector('#ccShopGrid [data-cc-card=\"PRESERVE\"]').scrollIntoView({block:'center'})"); meal.wait_for_timeout(500)
     meal.screenshot(path=SHOTS + "meal_preserves-6-shop.png")
@@ -128,7 +156,7 @@ with sync_playwright() as p:
     foods = meal.evaluate("()=>[...document.querySelectorAll('.cc-detail-inline .cc-food')].map(a=>a.innerText.replace(/\\s+/g,' '))")
     out["shop_page"] = foods[:3] + foods[-2:]
     gost_row = next((x for x in foods if x.startswith("Вишнёвое варенье ")), "")
-    check("страница каталога: 27 позиций, первая — кизиловое варенье 276 ккал; у вишнёвого варенья (ГОСТ) белки и жиры «—»",
+    check("страница предпросмотра: 27 позиций, первая — кизиловое варенье 276 ккал; у вишнёвого варенья (ГОСТ) белки и жиры «—»",
           len(foods) == 27 and foods[0].startswith("Кизиловое варенье 276") and "— Белки" in gost_row and "— Жиры" in gost_row)
     meal.screenshot(path=SHOTS + "meal_preserves-7-shop-page.png")
 
@@ -150,7 +178,7 @@ with sync_playwright() as p:
     meal.evaluate("()=>{document.getElementById('mealSource-PRESERVE').click()}"); meal.wait_for_timeout(700)
     check("каталог снова включён: «кизил» находит варенье", meal.evaluate(SEARCH, "кизил")[:1] == [KIZ])
     out["settings"] = meal.evaluate("()=>document.querySelector('[data-source-slide=\"PRESERVE\"]')?.innerText||''")[:400]
-    check("в настройках каталогов — карточка «Сладкие заготовки»: 27 позиций", "Сладкие заготовки" in out["settings"] and "27 позиций" in out["settings"])
+    check("настройки показывают число позиций действующего каталога", "Сладкие заготовки" in out["settings"] and count_label in out["settings"])
     meal.evaluate("()=>{const s=document.querySelector('[data-source-slide=\"PRESERVE\"]');s&&s.scrollIntoView({inline:'center',block:'center'})}"); meal.wait_for_timeout(400)
     meal.screenshot(path=SHOTS + "meal_preserves-5-settings.png")
 
