@@ -329,8 +329,11 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .set-line:not(.set-two) .set-x{transform:translateY(2px)}
 /* Край листа — как блик на стекле (Астамур 29.11.2026): ярче всего по верхней дуге, по бокам плавно гаснет,
    без резкой сплошной линии до низа. Цвет — тот же белый, что был у рамки. */
-.panel-screen:not(.active-panel){border-color:transparent!important}
-.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:60;
+/* 02.12.2026 (Астамур: «смущает непрозрачность этой линии»): блик лежал под прозрачной рамкой, где его срезал overflow листа,
+   а в самой рамке повторялся низ фона листа — выходила плотная синяя линия. Теперь фон листа начинается от рамки (без повтора),
+   а блик идёт по внутреннему краю листа. */
+.panel-screen:not(.active-panel){border-color:transparent!important;background-origin:border-box!important}
+.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:0;border-radius:calc(var(--happy-radius-sheet) - 1px) calc(var(--happy-radius-sheet) - 1px) 0 0;padding:1px;pointer-events:none;z-index:60;
  background:linear-gradient(180deg,#ffffff5c 0,#ffffff3b 28px,#ffffff14 120px,transparent 220px);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* Название в правке итога — без рамки и черты, тем же шрифтом, что в просмотре; признак правки — мигающий курсор при тапе (Астамур 29.11.2026). */
