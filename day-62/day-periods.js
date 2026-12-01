@@ -91,9 +91,9 @@ function rows(){
     var own=list.filter(function(s){ return !isMeal(s) });
     own.forEach(function(s){ if(!has(s)) place(s,own) });
     var L=norm(own), R=list.map(function(s){ var w=isMeal(s)?mealWin(s.k):{a:s.a,b:s.b}; return {s:s,a:w.a,b:w.b,lock:isMeal(s)} });
-    /* v62.8: упор полуночи — у самого позднего своего периода, если позже него не начинается и приём пищи */
-    R.forEach(function(r){ r.end=r.s===L&&!R.some(function(o){ return o!==r&&o.a>r.a }) });
-    if(L&&L.b>DAY&&!R.some(function(r){ return r.end })) L.b=DAY, R.forEach(function(r){ if(r.s===L) r.b=DAY });
+    /* v62.8: упор полуночи и кнопка — у самого позднего своего периода. Лаб 3 (Астамур 01.12.2026, 12:46: «почему только после 18:00?
+       зачем такое ограничение?»): приёмы пищи из Meal в расчёт не берутся — когда начинается «Ужин», неважно */
+    R.forEach(function(r){ r.end=r.s===L });
     return R;
   }
   var w=tile(list.slice());
