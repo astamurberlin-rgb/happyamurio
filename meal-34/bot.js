@@ -3425,7 +3425,7 @@ var MealBot=(function(){
       if(!repeat[1])return p(esc(C.repeat_empty));
       var dictation=Object.assign({},m,{text:repeat[1]});
       var response=curDate===today?withSwap(chat,S,dictation):atTime({at:new Date().toISOString()},function(){return withSwap(chat,S,dictation)});
-      return p(esc(actT(C.repeat_default,{food:cap(repeat[1])})))+response;
+      return p(esc(actT(C.repeat_default,{food:repeat[1]})))+response;
     }
     if(writeGuard())return p(esc(hisData().answer_sign_in));
     var copy=structuredClone(source);
