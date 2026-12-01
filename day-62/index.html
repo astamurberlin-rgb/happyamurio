@@ -1664,6 +1664,7 @@ dialog.hm-dialog.day-keyboard-frame{top:auto;bottom:var(--day-visible-bottom)}
     </section>
     <section class="happy-section" data-happy-section="developer" hidden><h2 class="happy-heading">Для разработчика</h2>
     <label class="happy-app-link" for="devActivityPage"><span class="happy-app-name">Страница «Активность»</span><input class="happy-switch" id="devActivityPage" type="checkbox" role="switch"></label>
+    <div id="devDayBotRow" hidden><label class="happy-app-link" for="devDayBot"><span class="happy-app-name">Бот дня (прототип)</span><input class="happy-switch" id="devDayBot" type="checkbox" role="switch"></label></div>
     <div class="eyebrow"><span>Выгрузка</span></div>
     <div class="happy-card"><div class="happy-actions"><button class="happy-button" id="expJson">Выгрузить дневник</button><button class="happy-button" id="expCsv">Выгрузить CSV</button></div><p class="happy-note">Весь дневник Day одним файлом. На телефоне выбери «Сохранить в Файлы». Загружать его обратно не нужно: дневник хранится в аккаунте и приходит на устройство сам.</p></div>
     <div class="eyebrow"><span>Из трекеров</span></div>
@@ -1725,7 +1726,7 @@ dialog.hm-dialog.day-keyboard-frame{top:auto;bottom:var(--day-visible-bottom)}
   <span class="gap"></span>
   <button class="tab" data-go="links"><svg viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.05) translate(-11.6 -12.7)" stroke-width="1.81"><path d="M5.6 17.5c1.9-.3 3.8-1.7 5.3-4.4 1.6-2.4 1.4-6.3-1.3-6.6-2.6-.3-3.4 3.3-1.3 6.2 2 2.8 4.5 4.3 7.6 4.7"/><circle cx="3.6" cy="17.6" r="1.9" fill="currentColor"/><circle cx="19.6" cy="17.6" r="1.9" fill="currentColor"/></g></svg><span>Связи</span></button>
   <button class="tab" data-go="settings"><svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M18.5 9.5L21.5 9.6L21.5 14.4L18.5 14.5L18.4 14.8L20.4 17.0L17.0 20.4L14.8 18.4L14.5 18.5L14.4 21.5L9.6 21.5L9.5 18.5L9.2 18.4L7.0 20.4L3.6 17.0L5.6 14.8L5.5 14.5L2.5 14.4L2.5 9.6L5.5 9.5L5.6 9.2L3.6 7.0L7.0 3.6L9.2 5.6L9.5 5.5L9.6 2.5L14.4 2.5L14.5 5.5L14.8 5.6L17.0 3.6L20.4 7.0L18.4 9.2Z"/><circle cx="12" cy="12" r="3.3"/></svg><span>Настройки</span></button>
-  <button class="fab" id="fab" aria-label="Открыть чат дня"><svg class="fabMic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5"/></svg><svg class="fabX" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <button class="fab" id="fab" aria-label="Отметить самочувствие голосом"><svg class="fabMic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5"/></svg><svg class="fabX" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
 </div>
 
 <div class="imp" id="impWrap">
@@ -6123,7 +6124,8 @@ document.getElementById('scEd').addEventListener('click',function(ev){
 /* ═══════════ НАВИГАЦИЯ ═══════════ */
 if(globalThis.SheetFold) SheetFold.prepareHome=function(){ renderNow(); nwSide() };
 function updateDayDiskLabel(name){
-  var labels={'day':'Открыть чат дня','day-chat':'Ввести сообщение','day-chat-rules':'Назад в чат'};
+  /* 01.12.2026: на главной кнопка открывает чат, только если включён тумблер «Бот дня (прототип)» (day-bot/switch.js) */
+  var labels={'day':window.DayBotSwitch&&DayBotSwitch.on()?'Открыть чат дня':'Отметить самочувствие голосом','day-chat':'Ввести сообщение','day-chat-rules':'Назад в чат'};
   if(labels[name])document.getElementById('fab').setAttribute('aria-label',labels[name]);
 }
 function go(name){
@@ -6176,7 +6178,7 @@ document.getElementById('fab').addEventListener('click',function(){
     if(SelfCare.closeCurrent())return;
     if(document.body.classList.contains('sheet')){ go('day'); renderDay(); renderLinks(); return }
   }
-  if(document.querySelector('[data-screen="day"].on')){ go('day-chat'); return }
+  if(window.DayBotSwitch&&DayBotSwitch.on()&&document.querySelector('[data-screen="day"].on')){ go('day-chat'); return }
   /* аудит 20.11.2026, п. 37: микрофон — сразу «Отметить самочувствие» и слушает заметку (прежде «+» открывал
      «Загрузить отчёты», а разбор отчётов выключен) */
   SelfCare.open('mood',null,diaryScreen); SelfCare.dictate();
@@ -6632,5 +6634,6 @@ function renderAll(){
 <script src="./day-bot/marks.js?v=20261130h"></script>
 <script src="./day-bot/text.js?v=20261130h"></script>
 <script src="./day-bot/chat.js?v=20261130j"></script>
+<script src="./day-bot/switch.js?v=20261201a"></script>
 </body>
 </html>
