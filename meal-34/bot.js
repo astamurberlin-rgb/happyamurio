@@ -3159,7 +3159,13 @@ var MealBot=(function(){
     boot(); var r, m2=Object.assign({},m,{dry:1}), miss0=null;
     try{ miss0=localStorage.getItem(MISSK) }catch(e){}
     if(SP) SP.on(true);
-    try{ r=atTime(m2,function(){ return handle({msgs:[]},{pend:[],ask:null,commits:[],seq:0,last:null,phrases:{}},m2) }) }catch(e){ r={dry:1,clean:false,n:0} } finally { if(SP) SP.on(false) }
+    try{ r=atTime(m2,function(){
+        var S0={pend:[],ask:null,commits:[],seq:0,last:null,phrases:{}}, m3=m2;
+        /* замер из очереди (Meal 34.45): вопрос будет, только если нужна сторона; еда из той же фразы пробуется как обычно */
+        if(m2.inbox&&m2.kind!=='photo'&&typeof m2.text==='string'){ var bs0=bodySplit(m2.text), sb0=bodyInbox(S0,m2,bs0?bs0.body:m2.text);
+          if(sb0&&typeof sb0==='object') return sb0;
+          if(sb0!=null){ if(!(bs0&&bs0.rest)) return ''; m3=Object.assign({},m2,{text:bs0.rest}) } }
+        return handle({msgs:[]},S0,m3) }) }catch(e){ r={dry:1,clean:false,n:0} } finally { if(SP) SP.on(false) }
     try{ if(miss0==null) localStorage.removeItem(MISSK); else localStorage.setItem(MISSK,miss0) }catch(e){}
     return r&&r.dry?r:{dry:1,clean:true,n:0};   // строка в ответ — служебная фраза или «не еда»: вопроса не будет
   }
@@ -3323,6 +3329,11 @@ var MealBot=(function(){
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))){ var cn=canAct(m.text); if(cn&&cn.html!=null) st=cn.html; else if(cn&&cn.text) m=Object.assign({},m,{text:cn.text}) }   // «ты можешь …?» — умение или просьба
       if(st==null&&prevQ&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!S.pend.length&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))) st=followAsk(prevQ,m.text);   // «а по белку?» — к прошлому вопросу (28.11.2026)
       var bsp=st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.bodyAsk?bodySplit(m.text):null;
+      /* Meal 34.45 · диктовка из очереди (шорткат «Еда», навык): замер тоже пишется в «Замеры тела» (Астамур 01.12.2026) */
+      if(st==null&&m.inbox&&m.kind!=='photo'&&typeof m.text==='string'){
+        var bsI=!S.bodyAsk?bodySplit(m.text):null, sb=bodyInbox(S,m,bsI?bsI.body:m.text);   // «талия 83 см и банан 110 г» — замер и еда
+        if(sb!=null&&bsI&&bsI.rest){ var restM=Object.assign({},m,{text:bsI.rest}); st=typeof sb==='string'?sb+withSwap(chat,S,restM):sb }
+        else if(sb!=null) st=sb }
       if(bsp){ st=bodyAct(S,bsp.body); if(st!=null&&bsp.rest){ st+=withSwap(chat,S,Object.assign({},m,{text:bsp.rest})) } else if(st==null) bsp=null }
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){ st=bodyAct(S,m.text); if(st!=null&&typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S)) st+=MealBotSteps.again(S) }
       if(st==null) st=steps(chat,S,m);
@@ -3384,11 +3395,14 @@ var MealBot=(function(){
     }
     var ORIG=nrm(String(raw)).trim().replace(/[?!.,…\s]+$/,'');
     if(SP&&m.kind!=='photo'&&!S.ask&&/(получил(ось|ась|ись|ся)|вышло)\s+\S+\s+(штук\S*|шт)(\s|,|$)/.test(ORIG)) return p('Похоже, это готовка: сколько получилось штук. В дневник не записал. Скажи, сколько съел ты.');   // как сказано, до разбора речи: по этому тексту узнаются вопросы «что я съел», «сколько я съел»
-    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
+    /* Meal 34.45 · дата числом и в диктовке из очереди («10 ноября в 08:15: банан»); спросить там нельзя — при неясной дате текст остаётся как был (Астамур 01.12.2026) */
+    if(m.kind!=='photo'&&!NEST&&(m.inbox||!m.dry)){
       var calendar=calendarData(), ct=nrm(raw).trim();
       if(!actRx(calendar.commands).test(ct)&&!hisSaid(ct)&&!actRx(calendar.question).test(ct)&&!/\?/.test(raw)){
         var cal=calendarSpec(raw,true);
-        if(cal.error&&(isFood(SP?SP.prepare(raw.replace(cal.fragment,' ')):raw.replace(cal.fragment,' '))||actRx(calendar.food_quantity).test(SP?SP.numbers(raw):raw))){S.whenAsk={kind:cal.error,raw:cal.raw,fragment:cal.fragment,injectDate:!!cal.injectDate,m:Object.assign({},m)};return calendarQuestion(cal.error)}
+        /* неясная или будущая дата в диктовке из очереди: спросить там нельзя, а писать на сегодня — ошибка; не записать и назвать */
+        if(cal.error&&cal.error!=='time'&&cal.fragment&&m.inbox&&isFood(SP?SP.prepare(raw.replace(cal.fragment,' ')):raw.replace(cal.fragment,' '))) return m.dry||m.onlyAsk?'':'<p class="mlHint">Не понял дату в диктовке: «'+esc(cal.fragment)+'». Не записал: «'+esc(String(raw).replace(/\s+/g,' ').trim())+'». Скажи это здесь с днём.</p>';
+        if(cal.error&&!m.inbox&&(isFood(SP?SP.prepare(raw.replace(cal.fragment,' ')):raw.replace(cal.fragment,' '))||actRx(calendar.food_quantity).test(SP?SP.numbers(raw):raw))){S.whenAsk={kind:cal.error,raw:cal.raw,fragment:cal.fragment,injectDate:!!cal.injectDate,m:Object.assign({},m)};return calendarQuestion(cal.error)}
         if(!cal.error){raw=cal.text;if(cal.meal||cal.night)m=Object.assign({},m,{calendarMeal:cal.meal||m.calendarMeal,calendarRecordText:calendarSpec(raw).text,nightDefault:!!cal.night})}
       }
     }
@@ -4005,6 +4019,25 @@ var MealBot=(function(){
         if(!now||JSON.stringify(now)!==JSON.stringify(m)) return false;
         var ch=old?H.saveChanges(s2,old,old.date):H.removeChanges(s2,date,'measure-deleted-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)).changes;
         d2.putMany(ch).catch(function(e){ try{ toast(e.message) }catch(_){} }); return true },help?[['go:measurements',B.button_open]]:[]);
+  }
+  /* Meal 34.45 · замер из очереди диктовок (шорткат «Еда», навык happy-meal; Астамур 01.12.2026). День — день диктовки.
+     Нужна сторона («бицепс 38») — вопрос кнопками, как в чате; очередь ждёт ответа (meal-inbox.js смотрит S.bodyAsk.inbox).
+     Диктовка старше трёх дней (noAsk) — без вопроса: понятное записать, остальное назвать. «Бедро 98» без «см» — как раньше, едой.
+     dry — проба очереди «будет ли вопрос»: ничего не пишет. onlyAsk — после перезагрузки: только вопрос, записанное не повторять. */
+  function bodyInbox(S,m,text){
+    var B=bodyData(); if(!B||typeof HappyMeasurements==='undefined'||S.bodyAsk) return null;
+    var r=bodyParse(text); if(!r||r.bad) return null;
+    if(r.segs.length===1&&r.segs[0].pl.food_like&&!r.strong) return null;
+    var need=r.segs.filter(bodyNeed), ok=r.segs.filter(function(x){ return !bodyNeed(x) });
+    if(m.dry) return need.length&&!m.noAsk?{dry:1,clean:false,n:0}:'';
+    var d=new Date(curDate+'T12:00:00'); if(r.shift) d.setDate(d.getDate()+r.shift);
+    var iso=isoOf(d); if(iso>todayISO()) iso=todayISO();
+    if(m.noAsk&&need.length){
+      var lost=need.map(function(x){ return x.pl.name+' '+bodyNum(x.v) }).join('», «');
+      return (ok.length&&!m.onlyAsk?bodySave(S,{date:iso,segs:ok}):'')+'<p class="mlHint">Диктовка старше трёх дней, поэтому не спрашиваю. Не записал замер: «'+esc(lost)+'». Если нужно, скажи его здесь со стороной и днём.</p>' }
+    if(m.onlyAsk&&!need.length) return '';
+    S.bodyAsk={date:iso,segs:r.segs,inbox:m.inbox};
+    return bodyGo(S);
   }
   function bodyGo(S){ var a=bodyAsk(S); if(a) return a; var q=S.bodyAsk; S.bodyAsk=null; return bodySave(S,q) }
   /* «какая у меня талия», «мои замеры» — ответ из замеров */
