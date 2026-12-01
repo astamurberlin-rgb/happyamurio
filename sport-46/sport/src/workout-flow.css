@@ -431,3 +431,15 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{font-size:20px!important;line-height:23.6px!important;letter-spacing:-.9px!important}
 /* 21. ⋯ в раскрытой карточке там же, где в свёрнутой: по первой строке названия (не прыгает при «Редактировать», 01.12.2026). */
 .wf-plan-card.is-open .wf-plan-more{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
+/* 22. Три значения: единицы рядом с каждым числом, без подписей сверху (Астамур 01.12.2026). */
+.set-two.wf-u3>.set-vals{display:flex!important;justify-content:flex-end;align-items:baseline;column-gap:16px;white-space:nowrap}
+.set-two.wf-u3 .set-vals>.set-metric,.set-two.wf-u3 .set-vals>.td-time,.set-two.wf-u3 .set-vals>.td-time .set-metric{width:auto!important;min-width:0;justify-self:auto;min-height:0}
+.set-two.wf-u3 .sport-metric-input{width:auto!important;align-items:baseline}
+.set-two.wf-u3 .sport-metric-input input{flex:none!important;font-size:16px!important}
+.set-line.set-line.set-two.wf-u3 .set-vals .sport-metric-unit,.td-set.td-set.set-two.wf-u3 .set-vals .sport-metric-unit{display:inline!important;font-size:14px;color:var(--happy-muted);margin-left:4px}
+.set-two.wf-u3 .set-vals>.set-x{font-size:14px;color:var(--happy-muted);margin:0 -8px;align-self:baseline}
+.set-two.wf-u3 .set-vals>.set-x.wf-x-off{display:none}
+.rd-row.rd-u3 .rd-vals-u3{grid-column:1 / -1;column-gap:16px}
+.rd-row.rd-u3 .rd-vals-u3>small.rd-x{margin:0 -8px}
+.td-set.td-set.wf-u3>.td-name{font-size:16px!important}
+.td-set.td-set.wf-u3 .set-vals input,.set-line.set-line.wf-u3 .set-vals input{font-size:16px!important}

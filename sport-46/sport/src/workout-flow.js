@@ -920,3 +920,28 @@ function wfFlipPlay(snap){
  for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']])move(root.querySelector(sel),snap.parts.get('head|'+k));
 }
 {const renderBeforeFlip=wfPlanRender;wfPlanRender=function(){const s=wfFlipSnap();const r=renderBeforeFlip.apply(this,arguments);wfFlipPlay(s);return r;};}
+
+/* 22. Три значения (Астамур 01.12.2026: «пустовато… где три — подписывать за каждым значением ед. изм.»):
+ *     «N Подход» и кружок сверху, ниже числа с единицами рядом — «60 кг × 10 повт.  0:45 м:с», без подписей над столбцами.
+ *     «×» только между весом и повторами. Четыре значения пока как были. */
+function wfU3Key(cell){if(cell.matches('.td-time,.set-time-metric')||cell.querySelector('[data-plan-value="seconds"],[data-set-time],.set-time-metric'))return 'seconds';const i=cell.querySelector('input,button');const k=String(i?.dataset.planValue||i?.dataset.set||'').split(',').pop();return k;}
+function wfU3Apply(root=document){
+ root.querySelectorAll?.('.set-two:not(.wf-u3)').forEach(row=>{
+  const vals=row.querySelector(':scope>.set-vals');if(!vals||String(row.dataset.units||'').split('|').length!==3)return;
+  row.classList.add('wf-u3');const cells=[...vals.children],metrics=cells.filter(c=>!c.matches('.set-x'));const keys=metrics.map(wfU3Key);
+  cells.forEach((c,i)=>{if(!c.matches('.set-x'))return;const a=wfU3Key(cells[i-1]||c),b=wfU3Key(cells[i+1]||c);if(!(a==='weight'&&b==='reps'))c.classList.add('wf-x-off');});
+  metrics.forEach((c,i)=>{const box=c.querySelector('.sport-metric-input')||c;if(keys[i]==='seconds'){if(!box.querySelector('.sport-metric-unit'))box.insertAdjacentHTML('beforeend','<span class="sport-metric-unit" aria-hidden="true">м:с</span>');box.querySelector('.sport-metric-unit').textContent='м:с';}c.querySelectorAll('input').forEach(wfFitInput);});
+  const list=row.parentElement?.closest('.set-rows,.td-sets,.plan-set-list')||row.parentElement;if(list&&!list.querySelector('.set-two:not(.wf-u3)'))list.querySelectorAll(':scope>.set-units:not(.set-units-one2)').forEach(h=>h.style.setProperty('display','none','important'));
+ });
+}
+{const applyBeforeU3=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeU3(root);wfU3Apply(document);};}
+for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.wf-u3 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
+// Итог и журнал — то же для трёх значений.
+{const readBeforeU3=readExerciseSet;readExerciseSet=function(e,s,index){
+ const metrics=setLineMetrics(exerciseMetrics(e));if(metrics.length!==3)return readBeforeU3(e,s,index);
+ const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
+ const parts=metrics.map((k,i)=>(i&&metrics[i-1]==='weight'&&k==='reps'?'<small class="rd-x">×</small>':'')+val(k)).join('');
+ return `<div class="rd-row rd-two rd-u3"><span class="rd-name">${name}</span>${tick}<span class="rd-vals-u1 rd-vals-u3">${parts}</span></div>`;};}

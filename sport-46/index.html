@@ -3102,6 +3102,18 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{font-size:20px!important;line-height:23.6px!important;letter-spacing:-.9px!important}
 /* 21. ⋯ в раскрытой карточке там же, где в свёрнутой: по первой строке названия (не прыгает при «Редактировать», 01.12.2026). */
 .wf-plan-card.is-open .wf-plan-more{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
+/* 22. Три значения: единицы рядом с каждым числом, без подписей сверху (Астамур 01.12.2026). */
+.set-two.wf-u3>.set-vals{display:flex!important;justify-content:flex-end;align-items:baseline;column-gap:16px;white-space:nowrap}
+.set-two.wf-u3 .set-vals>.set-metric,.set-two.wf-u3 .set-vals>.td-time,.set-two.wf-u3 .set-vals>.td-time .set-metric{width:auto!important;min-width:0;justify-self:auto;min-height:0}
+.set-two.wf-u3 .sport-metric-input{width:auto!important;align-items:baseline}
+.set-two.wf-u3 .sport-metric-input input{flex:none!important;font-size:16px!important}
+.set-line.set-line.set-two.wf-u3 .set-vals .sport-metric-unit,.td-set.td-set.set-two.wf-u3 .set-vals .sport-metric-unit{display:inline!important;font-size:14px;color:var(--happy-muted);margin-left:4px}
+.set-two.wf-u3 .set-vals>.set-x{font-size:14px;color:var(--happy-muted);margin:0 -8px;align-self:baseline}
+.set-two.wf-u3 .set-vals>.set-x.wf-x-off{display:none}
+.rd-row.rd-u3 .rd-vals-u3{grid-column:1 / -1;column-gap:16px}
+.rd-row.rd-u3 .rd-vals-u3>small.rd-x{margin:0 -8px}
+.td-set.td-set.wf-u3>.td-name{font-size:16px!important}
+.td-set.td-set.wf-u3 .set-vals input,.set-line.set-line.wf-u3 .set-vals input{font-size:16px!important}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -6732,7 +6744,7 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "46.1", "date": "2026-12-01", "author": "Claude", "changes": ["Итог тренировки, запись журнала и таймер упражнения показывают подход той же строкой, что и тренировка: 16, единицы рядом с числом, без переноса.", "В ⋯ упражнения появились «Инструкции» и «История»: карточка упражнения открывается сразу на нужном разделе.", "Лист тренировки: значок тренировки перед названием; «Редактировать» справа в строке «Упражнения», в правке там же «Готово» вместо ✓ в круге.", "Карточки упражнений раскрываются и сворачиваются плавно, картинки, названия и ⋯ больше не прыгают.", "Между числом, «×» и следующим числом одинаковый небольшой отступ: у времени «10:00» больше нет пустоты перед числом."]},
+const sportReleases=[{"version": "46.1", "date": "2026-12-01", "author": "Claude", "changes": ["Итог тренировки, запись журнала и таймер упражнения показывают подход той же строкой, что и тренировка: 16, единицы рядом с числом, без переноса.", "В ⋯ упражнения появились «Инструкции» и «История»: карточка упражнения открывается сразу на нужном разделе.", "Лист тренировки: значок тренировки перед названием; «Редактировать» справа в строке «Упражнения», в правке там же «Готово» вместо ✓ в круге.", "Карточки упражнений раскрываются и сворачиваются плавно, картинки, названия и ⋯ больше не прыгают.", "Между числом, «×» и следующим числом одинаковый небольшой отступ: у времени «10:00» больше нет пустоты перед числом.", "Три значения: единицы рядом с каждым числом («60 кг × 10 повт.  0:45 м:с»), без подписей над столбцами."]},
  {"version": "46", "date": "2026-12-01", "author": "Claude", "changes": ["Таймер упражнения и отдельный таймер — круглый циферблат во весь экран: Старт и Сброс словами, ⋯ открывает настройки, смахнуть вниз — назад. Свёрнутый таймер идёт дальше в плашке над меню.", "Подходы и перерывы везде выглядят одинаково: в тренировке, в карточке до старта, в «Настроить», в итоге и журнале. Перерыв — отдельная строка, внизу «+ Перерыв | + Подход». У плавания «Заплыв».", "Строка подхода 16, единицы стоят рядом с числом, галочка у правого края.", "Новая тренировка: поиск и каталог прямо в листе, фильтр рядом с поиском. «Редактировать» правит тренировку в том же листе, готово — ✓ в белом круге.", "У отдельного таймера под кнопками три ссылки: История, Сохранить, Настроить. Окно сброса на фоне выбранной темы."]},
  {"version": "45.23", "date": "2026-11-28", "author": "Codex", "changes": ["Шапка тренировки, полоска «Продолжить», листы, подсказки и заголовки истории используют цвета темы. Обе кнопки добавления упражнения подхватывают выбранный цвет кнопок.", "Действия таймера открываются обычным меню.", "В таблице замеров фон закреплённых ячеек следует теме."]},
  {"version": "45.22", "date": "2026-11-28", "author": "Codex", "changes": ["Окно подтверждения сброса использует фон выбранной темы и в таймерах упражнения, и в свободном таймере."]},
@@ -10894,6 +10906,31 @@ function wfFlipPlay(snap){
  for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']])move(root.querySelector(sel),snap.parts.get('head|'+k));
 }
 {const renderBeforeFlip=wfPlanRender;wfPlanRender=function(){const s=wfFlipSnap();const r=renderBeforeFlip.apply(this,arguments);wfFlipPlay(s);return r;};}
+
+/* 22. Три значения (Астамур 01.12.2026: «пустовато… где три — подписывать за каждым значением ед. изм.»):
+ *     «N Подход» и кружок сверху, ниже числа с единицами рядом — «60 кг × 10 повт.  0:45 м:с», без подписей над столбцами.
+ *     «×» только между весом и повторами. Четыре значения пока как были. */
+function wfU3Key(cell){if(cell.matches('.td-time,.set-time-metric')||cell.querySelector('[data-plan-value="seconds"],[data-set-time],.set-time-metric'))return 'seconds';const i=cell.querySelector('input,button');const k=String(i?.dataset.planValue||i?.dataset.set||'').split(',').pop();return k;}
+function wfU3Apply(root=document){
+ root.querySelectorAll?.('.set-two:not(.wf-u3)').forEach(row=>{
+  const vals=row.querySelector(':scope>.set-vals');if(!vals||String(row.dataset.units||'').split('|').length!==3)return;
+  row.classList.add('wf-u3');const cells=[...vals.children],metrics=cells.filter(c=>!c.matches('.set-x'));const keys=metrics.map(wfU3Key);
+  cells.forEach((c,i)=>{if(!c.matches('.set-x'))return;const a=wfU3Key(cells[i-1]||c),b=wfU3Key(cells[i+1]||c);if(!(a==='weight'&&b==='reps'))c.classList.add('wf-x-off');});
+  metrics.forEach((c,i)=>{const box=c.querySelector('.sport-metric-input')||c;if(keys[i]==='seconds'){if(!box.querySelector('.sport-metric-unit'))box.insertAdjacentHTML('beforeend','<span class="sport-metric-unit" aria-hidden="true">м:с</span>');box.querySelector('.sport-metric-unit').textContent='м:с';}c.querySelectorAll('input').forEach(wfFitInput);});
+  const list=row.parentElement?.closest('.set-rows,.td-sets,.plan-set-list')||row.parentElement;if(list&&!list.querySelector('.set-two:not(.wf-u3)'))list.querySelectorAll(':scope>.set-units:not(.set-units-one2)').forEach(h=>h.style.setProperty('display','none','important'));
+ });
+}
+{const applyBeforeU3=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeU3(root);wfU3Apply(document);};}
+for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.wf-u3 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
+// Итог и журнал — то же для трёх значений.
+{const readBeforeU3=readExerciseSet;readExerciseSet=function(e,s,index){
+ const metrics=setLineMetrics(exerciseMetrics(e));if(metrics.length!==3)return readBeforeU3(e,s,index);
+ const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
+ const parts=metrics.map((k,i)=>(i&&metrics[i-1]==='weight'&&k==='reps'?'<small class="rd-x">×</small>':'')+val(k)).join('');
+ return `<div class="rd-row rd-two rd-u3"><span class="rd-name">${name}</span>${tick}<span class="rd-vals-u1 rd-vals-u3">${parts}</span></div>`;};}
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
