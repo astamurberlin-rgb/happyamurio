@@ -10489,6 +10489,33 @@ function wfDestInstall(){document.querySelectorAll('select[name="addDestination"
 });}
 new MutationObserver(()=>wfDestInstall()).observe(document.documentElement,{childList:true,subtree:true});
 
+/* 18. Плавание: строка называется «Заплыв», а не «Подход» (Астамур 01.12.2026). Как «Подход» — с номером всегда.
+ *     Касается упражнений вида спорта «Плавание» (exerciseSports). Своё название строки, если вписано, не трогаем. */
+function wfIsSwim(id){const d=exercise(id);if(!d)return false;if(d.id==='swimming'||/плава|заплыв/i.test(d.name||''))return true;// Растяжки тоже в группе «Плавание» — их не трогаем: заплыв — это где есть дистанция.
+return typeof exerciseSports==='function'&&exerciseSports(d).includes('swimming')&&exerciseMetrics(d).includes('distance');}
+function wfSwimLabel(sets){(sets||[]).forEach(s=>{if(s&&!String(s.label||'').trim())s.label='Заплыв';});}
+{const before=createSetPlan;createSetPlan=function(){const draft=before.apply(this,arguments);if(draft&&wfIsSwim(draft.id))wfSwimLabel(draft.sets);return draft;};}
+{const before=addPlanSet;addPlanSet=function(draft){const added=before(draft);if(added&&wfIsSwim(draft.id))wfSwimLabel(draft.sets);return added;};}
+{const before=setLabelText;setLabelText=function(sets,i){const t=before(sets,i);return /^Заплыв$/i.test(t)?'1 '+t:t;};}
+function wfSwimData(){
+ state.active?.exercises?.forEach(e=>{if(wfIsSwim(e.id))wfSwimLabel(e.sets);});
+ (typeof templates==='function'?templates():[]).forEach(t=>t.items?.forEach(it=>{if(wfIsSwim(it[0])&&it[3]?.sets)wfSwimLabel(it[3].sets);}));
+}
+{const before=render;render=function(){try{wfSwimData();}catch{}return before.apply(this,arguments);};}
+function wfSwimAddButtons(){document.querySelectorAll('[data-action="plan-add-set"],[data-action="add-set"],.set-add,.td-add-row button').forEach(b=>{
+ if(!/^\+ (Подход|Заплыв)$/.test(b.textContent.trim()))return;
+ let id=null;const plan=b.closest('[data-set-plan]')||b.closest('.plan-add-actions')?.previousElementSibling?.closest?.('[data-set-plan]');
+ const key=plan?.dataset.setPlan||b.closest('.wf-plan-body')?.querySelector('[data-set-plan]')?.dataset.setPlan;
+ if(key&&typeof setPlanDrafts!=='undefined')id=setPlanDrafts.get(key)?.id;
+ if(!id){const card=b.closest('[data-exercise-card]');if(card)id=state.active?.exercises[Number(card.dataset.exerciseCard)]?.id;}
+ if(!id&&b.dataset.ei!=null)id=state.active?.exercises[Number(b.dataset.ei)]?.id;
+ const want=id&&wfIsSwim(id)?'+ Заплыв':'+ Подход';if(b.textContent.trim()!==want)b.textContent=want;
+});}
+new MutationObserver(()=>wfSwimAddButtons()).observe(document.documentElement,{childList:true,subtree:true});
+// В тренировке «+ Подход» — кнопка .set-add со словом отдельно.
+function wfSwimWorkoutAdd(){document.querySelectorAll('.set-add[data-action="add-set"][data-ei]').forEach(b=>{const w=b.querySelector('.set-add-word');if(!w)return;const swim=wfIsSwim(state.active?.exercises[Number(b.dataset.ei)]?.id);const want=swim?'Заплыв':'Подход';if(w.textContent!==want){w.textContent=want;b.setAttribute('aria-label',swim?'Добавить заплыв':'Добавить подход');}});}
+new MutationObserver(()=>wfSwimWorkoutAdd()).observe(document.documentElement,{childList:true,subtree:true});
+
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
  * сразу пишется в подход.
