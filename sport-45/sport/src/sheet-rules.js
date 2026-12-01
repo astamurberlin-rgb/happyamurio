@@ -73,7 +73,7 @@ closeSheet=function(...args){
 window.addEventListener('click',e=>{
   const t=e.target;
   if(t?.id==='overlay'||t?.closest?.(SHEET_LEAVE_ACTIONS)){if($('#overlay'))sheetMarkDismiss();return;}
-  const back=t?.closest?.('#modal-root [data-action="free-back"]');if(!back)return;
+  const back=t?.closest?.('#modal-root [data-action="free-back"],#modal-root [data-action="timer-actions-return"]');if(!back)return;
   const overlay=$('#overlay');if(!sheetHasEdits(overlay))return;
   const saved=sheetKeep();setTimeout(()=>sheetWarnUnsaved(saved),0);
 },true);

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 const read=n=>readFile(new URL('../src/'+n+'.js',import.meta.url),'utf8');
 const dom={getElementById:()=>({innerHTML:''}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},body:{append(){}}};
 const c=vm.createContext({document:dom,setInterval(){},render(){},renderProfile:()=>'',persist(){},toast(){},Date,console});
-vm.runInContext(`var state={workouts:[],active:{id:'keep',exercises:[]}};function parsePlayerMetric(v,k){if(v==='')return null;var n=Number(v);return Number.isFinite(n)&&n>=0&&(k!=='reps'||Number.isInteger(n))&&n<=({weight:999,distance:1000000,reps:10000}[k])?n:undefined}function exerciseProfile(){return 'time'};var defs=[];function exercise(id){return defs.find(x=>x.id===id)}function saveExerciseDefinition(_,d){const e={...d,id:'new-'+defs.length};defs.push(e);return e}`,c);
+vm.runInContext(`var state={workouts:[],active:{id:'keep',exercises:[]}};function parsePlayerMetric(v,k){if(v==='')return null;var n=Number(v);return Number.isFinite(n)&&n>=0&&(k!=='reps'||Number.isInteger(n))&&n<=({weight:2000,distance:1000000,reps:10000}[k])?n:undefined}function exerciseProfile(){return 'time'};var defs=[];function exercise(id){return defs.find(x=>x.id===id)}function saveExerciseDefinition(_,d){const e={...d,id:'new-'+defs.length};defs.push(e);return e}`,c);
 vm.runInContext(await read('free-timer'),c);const run=s=>vm.runInContext(s,c);
 const active=run('JSON.stringify(state.active)');
 run('toggleFreeTimer(1000)');assert.equal(run('freeElapsed(4250)'),3.25);

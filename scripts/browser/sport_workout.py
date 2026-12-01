@@ -3,7 +3,7 @@ Sport 15.11.2026 (список «Sport: что осталось», пункты 
 Путь человека: начал свою тренировку; время в шапке без сотых, «м:с» нигде нет; подход — одна строка с кружком справа;
 «＋ Подход» — под подходами; нажал кружок — подход отмечен и пошёл перерыв; у упражнения на время в строке ▶ — время
 вышло, подход отмечен сам; после последнего подхода тренировки перерыва нет; стрелка у названия сворачивает упражнение;
-в «Настроить» перерыв — своя строка «Перерыв» после подхода, кнопки «Большой таймер» нет. Журнал: занятия расписания без
+в «Настроить» один «Перерыв» на упражнение, у упражнения на время — «Большой таймер». Журнал: занятия расписания без
 тренировки — «Пропущено», перенесённое — «Перенесено» на прежнем месте (и «Пропущено» на новом, если и оно прошло без
 тренировки), отменённое не показано; лист занятия — «Перенести» и «Отменить».
 Придуманный аккаунт, поддельный сервер, снимки экрана в HAPPY_OUT. — Claude · 16.11.2026"""
@@ -86,17 +86,16 @@ with sync_playwright() as p:
     page.click('[data-action=collapse-exercise][data-ei="0"]')
     out["expanded"] = bool(until(page, "()=>document.getElementById('exercise-body-0')?.hidden===false"))
 
-    # «Настроить»: перерыв — своя строка после подхода; «Большого таймера» нет (Астамур 28.11.2026)
+    # «Настроить»: один «Перерыв» на упражнение; у планки — «Большой таймер»
     page.click('[data-action=configure-exercise][data-ei="0"]')
     until(page, "()=>!!document.querySelector('.sheet')")
-    out["rest_rows"] = page.locator(".sheet .plan-rest-line").count()
-    out["rest_bar"] = page.locator(".sheet .plan-add-bar [data-action=plan-add-rest]").count()
+    out["rest_fields"] = page.locator('.sheet input[data-plan-rest="all"]').count()
+    out["rest_rows_per_set"] = page.locator(".sheet .plan-rest-row:not(.plan-rest-one)").count()
     page.screenshot(path=SHOTS + "sport_workout-3-settings.png")
     look(page, "()=>closeSheet()")
     page.wait_for_timeout(400)
     page.click('[data-action=configure-exercise][data-ei="1"]')
-    until(page, "()=>!!document.querySelector('.sheet #exercise-config-form')")
-    out["big_timer"] = page.locator(".sheet .exercise-big-timer").count()
+    out["big_timer"] = bool(until(page, "()=>!!document.querySelector('.sheet .exercise-big-timer')"))
     look(page, "()=>closeSheet()")
     page.wait_for_timeout(400)
 
@@ -148,8 +147,8 @@ checks = [
     ("после последнего подхода последнего упражнения перерыва нет", out["timed_no_rest"]),
     ("последний неотмеченный подход тренировки — перерыв не идёт и не записан", out["last_no_rest"]),
     ("стрелка сворачивает и разворачивает упражнение", out["collapsed"] and out["expanded"]),
-    ("в «Настроить» перерыв — строка «Перерыв» после подхода, внизу «+ Перерыв»", out["rest_rows"] >= 1 and out["rest_bar"] == 1),
-    ("в «Настроить» нет кнопки «Большой таймер»", out["big_timer"] == 0),
+    ("в «Настроить» один «Перерыв» на упражнение, без перерыва у каждого подхода", out["rest_fields"] == 1 and out["rest_rows_per_set"] == 0),
+    ("у упражнения на время в «Настроить» — «Большой таймер»", out["big_timer"]),
     ("в журнале каждое прошедшее занятие без тренировки — «Пропущено», перенесённое — «Перенесено» на старом месте и «Пропущено» на новом", marks["marks"] == marks["want"]),
     ("на экране журнала столько же пометок: «Пропущено» — %d, «Перенесено» — 1" % (len(marks["want"]) - 1), out["tags"] == {"Пропущено": len(marks["want"]) - 1, "Перенесено": 1}),
     ("отменённое занятие (%s) в журнале не показано" % marks["cancelled"], not any(m.endswith(marks["cancelled"] + "T19:00") for m in marks["marks"])),

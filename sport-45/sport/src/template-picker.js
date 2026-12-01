@@ -38,7 +38,7 @@ function selectTemplateExercise(id){
   restoreTemplateSheetTo('template');
   const form=$('#template-form');if(!form)return;
   let row=session.row;
-  if(!row){form.querySelector('#template-items').insertAdjacentHTML('beforeend',templateItemRow([id,'main',1,{metrics:exerciseMetrics(definition),sets:definition.defaultSets?.map(setPlanCopy)||setPlanStarter(definition)}]));row=form.querySelector('#template-items').lastElementChild;}
+  if(!row){form.querySelector('#template-items').insertAdjacentHTML('beforeend',templateItemRow([id,'main',1,{metrics:exerciseMetrics(definition),sets:definition.defaultSets?.map(setPlanCopy)||[setPlanDefaults(definition)]}]));row=form.querySelector('#template-items').lastElementChild;}
   else{
     const input=row.querySelector('[name=exerciseId]');
     // Reselecting the same exercise must not flatten prescribed 12/8/8 or rests.

@@ -3,7 +3,7 @@ const scheduleWeekdays=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[
 const scheduleStatusNames={planned:'По плану',completed:'Выполнено',partial:'Частично',skipped:'Пропущено',cancelled:'Отменено'};
 function homeTemplateRow(t){return `<button class="card section-row home-favorite" data-action="${baseTemplates.some(b=>b.id===t.id)?'sport-section':'preview-template'}" data-id="${esc(t.id)}"><span class="symbol">${icon(workoutIconName(t))}</span><span><b>${esc(t.title)}</b></span></button>`;}
 function occurrenceRow(o){const t=templates().find(t=>t.id===o.templateId);return `<button class="card section-row occurrence-row" data-action="schedule-open" data-id="${esc(o.id)}"><span class="symbol">${icon(t?workoutIconName(t):'calendar-blank')}</span><span><b>${esc(o.title)}</b><small>${esc(dateLabel(o.start.slice(0,10)))}, ${esc(o.start.slice(11,16))}${state.active?.occurrenceId===o.id?' · идёт':o.status!=='planned'?' · '+scheduleStatusNames[o.status]:''}</small></span></button>`;}
-renderDiary=function(){const shell=document.createElement('div');shell.innerHTML=legacyDiary().replaceAll(icon('caret-right'),'');shell.querySelector('.energy .demo')?.remove();shell.querySelector('.energy .balance')?.remove();const energy=shell.querySelector('.energy').outerHTML,all=templates(),planned=plannedOccurrences(selectedDate,plusDays(selectedDate,14)).filter(o=>o.status!=='cancelled'),favorites=all.filter(t=>!t.recommended);return renderTop('Тренировки')+energy+(state.homeScheduleHidden===true?'':`<div class="section-title"><h2>Расписание</h2></div><div class="section-list">${planned.map(occurrenceRow).join('')}<button class="card section-row create-workout plan-placeholder" data-action="plan-workout">${icon('calendar-blank')}<b>Запланировать тренировку</b></button></div>`)+`<div class="section-title"><h2>Мои тренировки</h2></div><div class="section-list">${favorites.map(homeTemplateRow).join('')}<button class="section-row create-workout" data-action="new-template">${icon('plus')}<b>Создать тренировку</b></button></div>`;};
+renderDiary=function(){const shell=document.createElement('div');shell.innerHTML=legacyDiary().replaceAll(icon('caret-right'),'');shell.querySelector('.energy .demo')?.remove();shell.querySelector('.energy .balance')?.remove();const energy=shell.querySelector('.energy').outerHTML,all=templates(),planned=plannedOccurrences(selectedDate,plusDays(selectedDate,14)).filter(o=>o.status!=='cancelled'),favorites=all.filter(t=>!t.recommended&&t.favorite!==false);return renderTop('Тренировки')+energy+(state.homeScheduleHidden===true?'':`<div class="section-title"><h2>Расписание</h2></div><div class="section-list">${planned.map(occurrenceRow).join('')}<button class="card section-row create-workout plan-placeholder" data-action="plan-workout">${icon('calendar-blank')}<b>Запланировать тренировку</b></button></div>`)+`<div class="section-title"><h2>Мои тренировки</h2></div><div class="section-list">${favorites.map(homeTemplateRow).join('')}<button class="section-row create-workout" data-action="new-template">${icon('plus')}<b>Создать тренировку</b></button></div>`;};
 function templateSchedule(id){return state.schedules.find(s=>s.templateId===id&&!s.archived);}
 /* Lab 10.11.2026 17:05: «Добавить в расписание» laid out like a calendar event (Apple Calendar, Google Calendar):
    1) when — one-time or by weekdays, date and time side by side; the time zone is the phone's and stays out of view
@@ -24,32 +24,20 @@ function scheduleFields(s){
  +`<label class="field schedule-end" ${s?.mode==='weekly'?'':'hidden'}>До даты · необязательно<input type="date" name="scheduleEnd" value="${esc(s?.endDate||'')}"></label>`
  +`<p class="plan-zone-note">${otherZone?'Время по поясу '+esc(planZoneName(zone)):'Время телефона · '+esc(planZoneName(phoneZone))}${otherZone?'':' <button type="button" class="text-btn" data-action="plan-zone">Выбрать другой часовой пояс</button>'}</p>`
  +`<label class="field plan-zone" ${otherZone?'':'hidden'}>Часовой пояс<input name="scheduleZone" required value="${esc(zone)}" list="schedule-zones" autocomplete="off"></label><datalist id="schedule-zones">${[phoneZone,'Europe/Moscow','Europe/Berlin','Asia/Tbilisi','UTC'].filter((x,i,a)=>a.indexOf(x)===i).map(x=>`<option value="${x}">`).join('')}</datalist></div></div>`
- // Астамур 26.11.2026 (скриншоты «Напоминаний» iPhone): «Напоминание» и «Длительность» — строки с значением справа;
- // нажал строку — под ней на месте раскрывается барабан, нажал ещё раз — свернулся. Открыт один барабан за раз.
- +`<div class="plan-group plan-details"><div class="plan-wheels">`
- +`<button type="button" class="plan-wheel-row" data-plan-wheel="r" aria-expanded="false"><span>Напоминание</span><b data-plan-wheel-value="r"></b></button><div class="plan-wheel" data-plan-wheel-box="r" hidden></div>`
- +`<button type="button" class="plan-wheel-row" data-plan-wheel="d" aria-expanded="false"><span>Длительность</span><b data-plan-wheel-value="d"></b></button><div class="plan-wheel" data-plan-wheel-box="d" hidden></div>`
- +`</div><input type="hidden" name="planMinutes" value="${s?.minutes||60}"><input type="hidden" name="planReminder" value="${s?.reminder??30}">`
+ // Астамур 21.11.2026: длительность — тот же барабан 00:00, что в Day (shared/happy-drum.js): справа, подпись сверху.
+ +`<div class="plan-group plan-details"><div class="plan-drum" data-plan-drum></div><input type="hidden" name="planMinutes" value="${s?.minutes||60}">`
+ // Аудит 20.11.2026, п. 3 (Астамур): «Напоминание» одной ширины с «Длительностью», подписи короче («за 30 мин»).
+ +`<label class="plan-row">Напоминание<select name="planReminder">${[[-1,'нет'],[0,'в начале'],[15,'за 15 мин'],[30,'за 30 мин'],[60,'за час'],[1440,'за день']].map(([v,n])=>`<option value="${v}" ${(s?.reminder??30)===v?'selected':''}>${n}</option>`).join('')}</select></label>`
  +`<label class="field plan-note">Заметка<textarea name="planNote" maxlength="2000" rows="2" placeholder="Например: взять резинку">${esc(s?.note||'')}</textarea></label></div>`
  // «В календарь» — на всю ширину; «Поделиться» — значок справа от названия листа (openScheduleSheet), Астамур 18.11.2026.
  +`<div class="plan-share plan-share-one"><button class="button" type="submit" data-plan-export="calendar">${icon('calendar-blank')} В календарь</button></div>`
  +`<p class="fineprint">Сохранит расписание и откроет файл для календаря телефона. ${s?`<button type="button" class="text-btn plan-remove" data-action="plan-remove">Убрать из расписания</button>`:''}</p></section><div id="plan-error" class="form-error" role="alert"></div>`;
 }
-/* Напоминание и длительность в расписании — строки, которые раскрываются в барабан Happy (shared/happy-drum.js), 26.11.2026 */
-const PLAN_REMIND=[[-1,'нет'],[0,'в начале'],[15,'за 15 мин'],[30,'за 30 мин'],[60,'за час'],[1440,'за день']].map(([v,t])=>({v,t}));
-const planDurText=m=>{m=Math.round(Number(m)||0);const h=Math.floor(m/60),r=m%60;return h&&r?`${h} ч ${r} мин`:h?`${h} ч`:`${r} мин`;};
+/* Длительность в расписании — барабан 00:00, как в Day: часы и минуты, пишет в скрытое поле planMinutes (21.11.2026) */
 function mountPlanDrum(form){
- const input=form.elements.planMinutes,rem=form.elements.planReminder,HF=globalThis.HappyFields;if(!input||!rem||!HF?.drum)return;
- const val=k=>form.querySelector(`[data-plan-wheel-value="${k}"]`),box=k=>form.querySelector(`[data-plan-wheel-box="${k}"]`);
- const paint=()=>{val('r').textContent=PLAN_REMIND.find(x=>String(x.v)===String(rem.value))?.t||'нет';val('d').textContent=planDurText(input.value);};
- paint();
- const mount={r:()=>HF.drum(box('r'),{groups:[{label:'',cols:[{name:'r',label:'Напоминание',options:PLAN_REMIND,value:rem.value}]}],onChange:v=>{rem.value=v.r;paint();}}),
-  d:()=>HF.drum(box('d'),{groups:[{label:'',cols:HF.drumDurationCols(input.value)}],onChange:v=>{input.value=v.dh*60+v.dm;paint();}})};
- form.querySelectorAll('[data-plan-wheel]').forEach(btn=>btn.addEventListener('click',()=>{
-  const k=btn.dataset.planWheel,open=box(k).hidden;
-  form.querySelectorAll('[data-plan-wheel]').forEach(b=>{b.setAttribute('aria-expanded','false');box(b.dataset.planWheel).hidden=true;});
-  if(open){btn.setAttribute('aria-expanded','true');box(k).hidden=false;mount[k]();}
- }));
+ const host=form.querySelector('[data-plan-drum]'),input=form.elements.planMinutes,HF=globalThis.HappyFields;
+ if(!host||!input||!HF?.drum)return;
+ HF.drum(host,{groups:[{label:'Длительность',cols:HF.drumDurationCols(input.value)}],onChange:v=>{input.value=v.dh*60+v.dm;}});
 }
 function applyPlanMode(form){const mode=form.querySelector('[name=scheduleMode]:checked')?.value||'none';form.querySelector('#plan-inputs').hidden=mode==='none';form.querySelector('.schedule-weekdays').hidden=mode!=='weekly';form.querySelector('.schedule-end').hidden=mode!=='weekly';const label=form.querySelector('.plan-date-label');if(label)label.textContent=mode==='weekly'?'С даты · время':'Дата и время';}
 function setPlanMode(form,mode){const input=form.querySelector(`[name=scheduleMode][value="${mode}"]`);if(input)input.checked=true;applyPlanMode(form);}
@@ -65,6 +53,7 @@ function openScheduleSheet(id){
  const top=sheet?.querySelector('.sheet-top');
  if(top&&!top.querySelector('.sheet-share'))top.insertAdjacentHTML('beforeend','<button type="submit" form="schedule-form" class="icon-btn sheet-share" data-plan-export="reminder" aria-label="Поделиться расписанием"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button>');
 }
+document.addEventListener('change',e=>{const input=e.target;if(!input?.dataset?.templateHome)return;const t=templates().find(t=>t.id===input.dataset.templateHome);if(!t||t.recommended)return;storeSportTemplate({...t,favorite:input.checked});persist();render();});
 function scheduleFromForm(f,form,templateId){
  const mode=f.get('scheduleMode'),prior=state.schedules.find(s=>s.id===form.dataset.scheduleId);
  return {prior,schedule:mode&&mode!=='none'?validateSchedule({...prior,id:prior?.id||sportId('schedule'),templateId,mode,startDate:String(f.get('scheduleWhen')||'').slice(0,10),time:String(f.get('scheduleWhen')||'').slice(11,16),endDate:String(f.get('scheduleEnd')||''),timeZone:String(f.get('scheduleZone')||scheduleZone()).trim(),days:f.getAll('scheduleDays').map(Number),minutes:Number(f.get('planMinutes')),note:String(f.get('planNote')||''),reminder:Number(f.get('planReminder')),revision:(prior?.revision||0)+1,archived:false}):null};

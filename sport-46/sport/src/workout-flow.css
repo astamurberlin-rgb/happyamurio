@@ -123,7 +123,7 @@
 .wf-plan-swipe.is-open .wf-plan-kill,.wf-plan-swipe.is-dragging .wf-plan-kill{opacity:1;pointer-events:auto}
 
 /* 14. Всплывающие меню ⋯ — тот же фон, что у подсказок названия подхода (Астамур 26.11.2026: «вот он»). */
-.exercise-menu.wf-ex-menu{min-width:200px;display:block;padding:2px 0;background:var(--happy-menu-bg);color:var(--happy-ink);border:1px solid #ffffff6e;border-radius:var(--happy-radius-menu);box-shadow:var(--happy-shadow-menu);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.exercise-menu.wf-ex-menu{min-width:200px;display:block;padding:2px 0;background:var(--hs-sheet-bg);color:var(--happy-ink);border:1px solid #ffffff6e;border-radius:14px;box-shadow:0 8px 20px #1a1f5a55;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .exercise-menu.wf-ex-menu button{display:block;width:100%;min-height:var(--happy-size-pill);padding:0 14px;border-radius:0;font-size:14px;font-weight:600}
 .exercise-menu.wf-ex-menu button+button{border-top:1px solid #ffffff38}
 .exercise-menu.wf-ex-menu button:active,.exercise-menu.wf-ex-menu button:focus-visible{background:#ffffff26}

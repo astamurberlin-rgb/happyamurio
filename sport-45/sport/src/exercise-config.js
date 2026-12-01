@@ -139,9 +139,10 @@ function openExerciseEditor(id,ei=null,source=null){
     ${scope==='active'?`<nav class="local-exercise-links" aria-label="Об этом упражнении"><button type="button" class="text-btn" data-action="local-exercise-history" data-id="${esc(id)}">История</button><button type="button" class="text-btn" data-action="local-exercise-instructions" data-id="${esc(id)}">Инструкция</button></nav>`:''}
     ${scope==='active'&&exerciseHandles(active).length?`<label class="field exercise-handle-field">Рукоять<select name="handle" aria-label="Рукоять"><option value="">Не указана</option>${exerciseHandles(active).map(h=>`<option value="${esc(h)}" ${exerciseHandle(active)===h?'selected':''}>${esc(h)}</option>`).join('')}${exerciseHandle(active)&&!exerciseHandles(active).includes(exerciseHandle(active))?`<option value="${esc(exerciseHandle(active))}" selected>${esc(exerciseHandle(active))}</option>`:''}</select></label><p class="fineprint">Рукоять — пометка для этой тренировки и истории. Подходы и нагрузка не пересчитываются.</p>`:''}
     ${metricPill(metrics,active||e?metricsAvailable(active||e):METRIC_PILL_ORDER)}
-    <section class="exercise-timer-settings"><div class="segmented timer-mode-options" role="radiogroup" aria-label="Режим отсчёта времени">${[['countdown','Таймер'],['intervals','Интервалы'],['stopwatch','Секундомер']].map(([key,name])=>`<label><input type="radio" name="timerMode" value="${key}" ${timer.mode===key?'checked':''}><span>${name}</span></label>`).join('')}</div>
-    </section>
     ${setPlanMarkup(draft)}
+    <section class="exercise-timer-settings"><h3>Плеер упражнения</h3><div class="segmented timer-mode-options">${[['countdown','Таймер'],['intervals','Интервалы'],['stopwatch','Секундомер']].map(([key,name])=>`<label><input type="radio" name="timerMode" value="${key}" ${timer.mode===key?'checked':''}><span>${name}</span></label>`).join('')}</div>
+      <p class="fineprint timer-mode-note" data-timer-note>${timerModeNote(timer.mode)}</p>
+    </section>
     <details class="exercise-extra"><summary>Оборудование и группы мышц</summary><label class="field">Оборудование<input name="equipment" value="${esc(e?.equipment?.join(', ')||'')}" placeholder="Через запятую"></label><label class="field">Другие названия<input name="aliases" value="${esc(e?.aliases?.join(', ')||'')}"></label><div class="muscle-options">${muscleGroups.filter(([key])=>key!=='all').map(([key,name])=>`<label><input type="checkbox" name="muscleGroups" value="${key}" ${(e?exerciseMuscles(e):[]).includes(key)?'checked':''}>${name}</label>`).join('')}</div></details>
     <div id="exercise-config-error" class="form-error" role="alert"></div><div class="exercise-save-actions">
     <button class="button primary" type="submit" name="saveMode" value="replace">${active?'Сохранить':e?'Сохранить в библиотеке':'Создать упражнение'}</button>
@@ -162,9 +163,12 @@ function updateExerciseEditor(){
   }
   const timedSwitch=form.querySelector('[data-plan-timed]');if(timedSwitch)timedSwitch.checked=selected.includes('seconds');
   form.querySelector('.exercise-timer-settings').hidden=!selected.includes('seconds');
+  const mode=form.querySelector('[name=timerMode]:checked')?.value,note=form.querySelector('[data-timer-note]');
+  if(note)note.textContent=timerModeNote(mode);
 }
 // Аудит единообразия (Астамур 18.11.2026, голосом): время — только у подходов. В «Плеере» остался выбор режима;
 // «Работа», «Отдых» и «Циклы» убраны — это были время подхода, «Перерыв» и число подходов ещё раз.
+function timerModeNote(mode){return {countdown:'Время — у каждого подхода. Подходы идут подряд.',intervals:'Время — у каждого подхода, между ними — перерыв.',stopwatch:'Считает вверх. Каждый круг — подход.'}[mode]||''}
 function saveExerciseEditor(form,mode){
   const f=new FormData(form),id=form.dataset.id,ei=form.dataset.ei===''?null:Number(form.dataset.ei),e=exercise(id),name=String(f.get('name')||'').trim();
   const metrics=metricOrder().filter(key=>f.getAll('metrics').includes(key));

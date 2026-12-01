@@ -1,7 +1,7 @@
 /* Rest stays visible throughout the app; it belongs to the active workout. */
 function engineRestContext(at=(typeof playerNow==='function'?playerNow():localNow())){
   const w=state.active;if(!w)return null;const t=w.countdown;
-  if(t?.kind==='rest'&&!t.dismissed){const s=w.exercises[t.ei]?.sets[t.si];if(s&&setRestSeconds(s)!=null)return {kind:'countdown',ei:t.ei,si:t.si,t,remaining:t.stopwatch?countdownElapsed(t,at):countdownRemaining(t,at),progress:t.stopwatch?0:countdownProgress(t),running:t.running&&!workoutIsPaused(w),finished:!!t.finished};}
+  if(t?.kind==='rest'&&!t.dismissed){const s=w.exercises[t.ei]?.sets[t.si];if(s&&setRestSeconds(s)!=null)return {kind:'countdown',ei:t.ei,si:t.si,t,remaining:countdownRemaining(t,at),progress:countdownProgress(t),running:t.running&&!workoutIsPaused(w),finished:!!t.finished};}
   const p=w.exercisePlayer;if(p&&!p.independent&&!p.finished&&p.mode==='intervals'){const status=exercisePlayerStatus(p,at);if(status.phase==='rest')return {kind:'player',ei:p.ei,si:p.setIndices[status.round-1],p,status,remaining:status.remaining,progress:status.progress*100,running:p.running&&!workoutIsPaused(w),finished:false};}
   return null;
 }
@@ -46,61 +46,25 @@ function finishFloatingRest(at=(typeof playerNow==='function'?playerNow():localN
   else{const program=playerProgram(c.p),round=c.status.round;state.active.exercises[c.ei].sets[c.si].restActualSeconds=(c.p.restElapsedBefore?.[round-1]||0)+program[round-1].restSeconds-c.status.remaining;c.p.elapsed=program.slice(0,round).reduce((n,r)=>n+r.workSeconds+r.restSeconds,0);c.p.startedAt=at;state.active.exercises[c.ei].sets[c.si].restDone=true;const actual=state.active.exercises[c.ei].sets[c.si].restActualSeconds;syncExercisePlayer(at);state.active.exercises[c.ei].sets[c.si].restActualSeconds=actual;}
   restWidgetSelection=null;restWidgetHidden=null;persist();return true;
 }
-function floatingRestMarkup(c){return `<section class="floating-rest-pill" role="region" tabindex="0" aria-label="Текущий перерыв" aria-description="Смахни вниз или вбок, чтобы скрыть без остановки. Escape — скрыть." style="--rest-fill:${Math.max(0,Math.min(100,c.progress))}%;--rest-ring:${Math.max(0,Math.min(100,c.progress))}"><span class="floating-rest-progress" aria-hidden="true"></span><span class="wf-ring-box"><span class="wf-ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="wf-ring-track" cx="26" cy="26" r="23"/><circle class="wf-ring-fill" cx="26" cy="26" r="23" pathLength="100"/></svg></span><button type="button" class="floating-rest-toggle" data-rest-pill="toggle" aria-label="${c.kind==='preview'?'Запустить перерыв':c.running?'Приостановить перерыв':'Продолжить перерыв'}" ${c.finished?'disabled':''}>${icon(c.running?'pause':'play')}</button></span><div class="floating-rest-mid wf-mid"><label class="floating-rest-clock"><span>${c.kind==='preview'?'Перерыв':c.finished?'Перерыв окончен':c.running?'Перерыв':'Пауза'}</span>${sportMetricInput(`type="text" inputmode="text" data-rest-pill-time value="${countdownTime(Math.ceil(c.remaining))}" aria-label="Оставшееся время перерыва" title="Указать новое время, минуты:секунды"`,'')}</label><button type="button" class="floating-rest-step" data-rest-pill="minus" aria-label="Убавить перерыв на 30 секунд" ${c.finished?'disabled':''}>−</button><button type="button" class="floating-rest-step" data-rest-pill="extend" aria-label="Добавить к перерыву 30 секунд">+</button></div><button type="button" class="floating-rest-finish" data-rest-pill="finish">Пропустить</button></section>`;}
+function floatingRestMarkup(c){return `<section class="floating-rest-pill" role="region" tabindex="0" aria-label="Текущий перерыв" aria-description="Смахни вниз или вбок, чтобы скрыть без остановки. Escape — скрыть." style="--rest-fill:${Math.max(0,Math.min(100,c.progress))}%"><span class="floating-rest-progress" aria-hidden="true"></span><button type="button" class="floating-rest-toggle" data-rest-pill="toggle" aria-label="${c.kind==='preview'?'Запустить перерыв':c.running?'Приостановить перерыв':'Продолжить перерыв'}" ${c.finished?'disabled':''}>${icon(c.running?'pause':'play')}</button><div class="floating-rest-mid"><button type="button" class="floating-rest-step" data-rest-pill="minus" aria-label="Убавить перерыв на 30 секунд" ${c.finished?'disabled':''}>−</button><label class="floating-rest-clock"><span>${c.kind==='preview'?'Перерыв':c.finished?'Перерыв окончен':c.running?'Перерыв':'Пауза'}</span>${sportMetricInput(`type="text" inputmode="text" data-rest-pill-time value="${countdownTime(Math.ceil(c.remaining))}" aria-label="Оставшееся время перерыва" title="Указать новое время, минуты:секунды"`,'')}</label><button type="button" class="floating-rest-step" data-rest-pill="extend" aria-label="Добавить к перерыву 30 секунд">+</button></div><button type="button" class="floating-rest-finish" data-rest-pill="finish">Пропустить</button></section>`;}
 function restPillBottom(layoutHeight,visualHeight,visualTop=0,bannerTop=null,safeInset=0){return Math.max(100+safeInset,layoutHeight-visualHeight-visualTop+12,bannerTop==null?0:layoutHeight-bannerTop+12);}
 function positionFloatingRest(root){
   const viewport=window.visualViewport,height=window.innerHeight,style=getComputedStyle(root),safeInset=parseFloat(style.getPropertyValue('--rest-safe-inset'))||0,banner=document.querySelector('.active-banner');
   const bannerTop=banner&&banner.getClientRects().length?banner.getBoundingClientRect().top:null;
   root.style.bottom=restPillBottom(height,viewport?.height||height,viewport?.offsetTop||0,bannerTop,safeInset)+'px';
 }
-/* Один виджет внизу, два режима (Астамур 26.11.2026): идёт подход на время — виджет подхода (название упражнения,
-   время подхода, ❚❚/▶, без −/+); нет — перерыв (с −/+). Подход важнее перерыва. Справа везде «Дальше» — цепочка:
-   подход → «Дальше» (подход отмечен) → перерыв → «Дальше» или перерыв прошёл и «Дальше» → следующий подход.
-   Следующий подход на время запускается сам; с весом и повторами — строка подхода прокручивается на середину экрана. */
-function nextOpenSet(ei,si){const list=state.active?.exercises||[];for(let i=ei;i<list.length;i++){const sets=list[i].sets||[];for(let j=i===ei?si+1:0;j<sets.length;j++)if(!sets[j].done)return {ei:i,si:j};}return null;}
-function goToNextSet(ei,si){
-  const n=nextOpenSet(ei,si);if(!n)return false;const e=state.active.exercises[n.ei];
-  if(exerciseMetrics(e).includes('seconds')){toggleSetCountdown('set',n.ei,n.si);persist();render();}
-  requestAnimationFrame(()=>document.querySelector(`.set-swipe[data-swipe-kind="set"][data-ei="${n.ei}"][data-si="${n.si}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}));
-  return true;
-}
-function floatingSetContext(){const t=state.active?.countdown;if(!t||t.kind!=='set'||t.finished)return null;const e=state.active.exercises[t.ei];if(!e?.sets[t.si])return null;return {t,e,ei:t.ei,si:t.si,value:t.stopwatch?countdownElapsed(t):countdownRemaining(t),progress:t.stopwatch?0:countdownProgress(t)};}
-function floatingSetMarkup(c){const paused=!c.t.running||workoutIsPaused(state.active);return `<section class="floating-rest-pill floating-set-pill" role="region" tabindex="0" aria-label="Идёт подход: ${esc(c.e.name)}" style="--rest-fill:${c.progress}%;--rest-ring:${c.progress}"><span class="floating-rest-progress" aria-hidden="true"></span><span class="wf-ring-box"><span class="wf-ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="wf-ring-track" cx="26" cy="26" r="23"/><circle class="wf-ring-fill" cx="26" cy="26" r="23" pathLength="100"/></svg></span><button type="button" class="floating-rest-toggle" data-set-pill="toggle" aria-label="${paused?'Продолжить подход':'Приостановить подход'}">${icon(paused?'play':'pause')}</button></span><div class="floating-rest-mid wf-mid"><label class="floating-rest-clock"><span>Подход · ${esc(c.e.name)}</span><span class="sport-metric-input"><input type="text" readonly tabindex="-1" data-set-pill-time value="${countdownTime(c.value)}" aria-label="${c.t.stopwatch?'Прошло':'Осталось'} времени подхода"></span></label></div><button type="button" class="floating-rest-finish" data-set-pill="${c.t.stopwatch?'lap':'done'}">${c.t.stopwatch?'+ Круг':'Дальше'}</button></section>`;}
-function updateFloatingSet(root){
-  const c=floatingSetContext();if(!c){if(root.dataset.signature?.startsWith('set:')){root.innerHTML='';root.dataset.signature='';}return false;}
-  const paused=!c.t.running||workoutIsPaused(state.active),signature=['set',c.ei,c.si,paused].join(':');
-  if(root.dataset.signature!==signature){root.innerHTML=floatingSetMarkup(c);root.dataset.signature=signature;}
-  const pill=root.querySelector('.floating-set-pill');if(!pill)return true;pill.style.setProperty('--rest-fill',c.progress+'%');pill.style.setProperty('--rest-ring',String(c.progress));
-  const input=root.querySelector('[data-set-pill-time]');if(input)input.value=countdownTime(c.value);
-  positionFloatingRest(root);return true;
-}
-document.addEventListener('click',event=>{
-  const button=event.target.closest('[data-set-pill]');if(!button)return;event.preventDefault();event.stopImmediatePropagation();const c=floatingSetContext();if(!c)return;
-  const a=button.dataset.setPill;
-  if(a==='toggle')toggleSetCountdown('set',c.ei,c.si);
-  // Секундомер (Астамур 26.11.2026): «Круг» записывает время в этот подход и сразу запускает следующий, без перерыва.
-  // Есть следующий незаполненный подход упражнения — идёт он; список пройден — добавляется новый подход.
-  if(a==='lap'){const e=c.e,at=typeof playerNow==='function'?playerNow():localNow();toggleWorkoutSetDone(c.ei,c.si,at);const s=e.sets[c.si];s.lap=true;s.restDone=true;s.restActualSeconds=0;if(state.active.countdown?.kind==='rest')state.active.countdown=null;
-   let next=e.sets.findIndex((x,i)=>i>c.si&&!x.done);if(next<0){addWorkoutSet(c.ei);next=e.sets.length-1;}
-   e.sets[next].seconds=0;delete e.sets[next].lap;toggleSetCountdown('set',c.ei,next,at);}
-  if(a==='done'){toggleWorkoutSetDone(c.ei,c.si);persist();render();if(!activeRestContext())goToNextSet(c.ei,c.si);}
-  persist();render();updateFloatingRest();
-},true);
 function updateFloatingRest(){
   let root=document.getElementById('rest-pill-root');if(!root){root=document.createElement('div');root.id='rest-pill-root';document.body.append(root);}
-  if(updateFloatingSet(root))return;
   const c=activeRestContext();if(!c||(restWidgetHidden?.owner===restWidgetIdentity(c)&&restWidgetHidden?.si===c.si)){root.innerHTML='';root.dataset.signature='';return;}
   // Only a different rest creates a new element. Pause never replays the entrance.
   const signature=[c.kind,c.ei,c.si].join(':');
   if(root.dataset.signature!==signature){root.innerHTML=floatingRestMarkup(c);root.dataset.signature=signature;}
   const pill=root.querySelector('.floating-rest-pill');if(!pill)return;
-  pill.style.setProperty('--rest-fill',Math.max(0,Math.min(100,c.progress))+'%');pill.style.setProperty('--rest-ring',String(Math.max(0,Math.min(100,c.progress))));
+  pill.style.setProperty('--rest-fill',Math.max(0,Math.min(100,c.progress))+'%');
   const input=root.querySelector('[data-rest-pill-time]');if(input&&document.activeElement!==input)input.value=countdownTime(Math.ceil(c.remaining));
   const toggle=root.querySelector('[data-rest-pill=toggle]'),label=c.kind==='preview'?'Запустить перерыв':c.running?'Приостановить перерыв':'Продолжить перерыв';
   if(toggle.getAttribute('aria-label')!==label){toggle.setAttribute('aria-label',label);toggle.innerHTML=icon(c.running?'pause':'play');}toggle.disabled=c.finished;
-  root.querySelector('.floating-rest-clock>span:first-child').textContent=c.kind==='preview'?'Перерыв':c.running||c.finished?'Перерыв':'Пауза';
-  // Везде «Дальше» (Астамур 26.11.2026): перерыв идёт или прошёл — «Дальше» ведёт к следующему подходу.
-  const finish=root.querySelector('[data-rest-pill=finish]'),word='Дальше';if(finish&&finish.textContent!==word)finish.textContent=word;
+  root.querySelector('.floating-rest-clock>span:first-child').textContent=c.kind==='preview'?'Перерыв':c.finished?'Перерыв окончен':c.running?'Перерыв':'Пауза';
   const minus=root.querySelector('[data-rest-pill=minus]');if(minus)minus.disabled=c.finished||(c.kind==='preview'&&(setRestSeconds(c.set)||60)<=30);
   positionFloatingRest(root);
 }
@@ -110,7 +74,7 @@ document.addEventListener('click',event=>{
   if(button.dataset.restPill==='toggle'){if(c.kind==='player')toggleExercisePlayer(c.ei);else toggleSetCountdown('rest',c.ei,c.si);restWidgetSelection=null;restWidgetHidden=null;persist();}
   if(button.dataset.restPill==='extend')shiftFloatingRest(30);
   if(button.dataset.restPill==='minus')shiftFloatingRest(-30);
-  if(button.dataset.restPill==='finish'){const from=c.kind==='preview'?null:{ei:c.ei,si:c.si};finishFloatingRest();if(from){render();goToNextSet(from.ei,from.si);}}
+  if(button.dataset.restPill==='finish')finishFloatingRest();
   if(['finish','toggle'].includes(button.dataset.restPill))render();updateFloatingRest();
 },true);
 document.addEventListener('change',event=>{const input=event.target;if(!input.matches?.('[data-rest-pill-time]'))return;if(!setFloatingRestTime(input.value)){toast('Перерыв: от 0:01 до 60:00');const c=activeRestContext();if(c)input.value=countdownTime(Math.ceil(c.remaining));}updateFloatingRest();});
@@ -157,7 +121,7 @@ function stackFloating(){
   }
   /* Астамур 22.11.2026: короткое сообщение без плашек — низко, над кнопкой микрофона (из CSS); есть плашка
      тренировки, перерыва или таймер посередине — сообщение над самой верхней из них с зазором 8 и её не закрывает. */
-  const mid=innerWidth/2,fab=document.querySelector('#free-timer-root .floating-rest-pill,#free-timer-root .free-clock-fab');
+  const mid=innerWidth/2,fab=document.querySelector('#free-timer-root .free-clock-fab');
   const middle=el=>{const r=el.getBoundingClientRect();return r.left<mid+120&&r.right>mid-120};
   const bars=[banner,pill,shown(fab)&&middle(fab)?fab:null].filter(shown);
   const want=bars.length&&!document.querySelector('.overlay:not(:empty)')?Math.round(height-Math.min(...bars.map(el=>el.getBoundingClientRect().top))+8)+'px':'';

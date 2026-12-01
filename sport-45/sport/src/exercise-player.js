@@ -61,11 +61,8 @@ function toggleExercisePlayer(ei,at=playerNow()){
 }
 function syncExercisePlayer(at=playerNow()){
   const p=state.active?.exercisePlayer,e=state.active?.exercises[p?.ei];if(!p||!e||p.finished)return false;
-  if(p.mode==='stopwatch')return false;
+  const status=exercisePlayerStatus(p,at);if(p.mode==='stopwatch')return false;
   const program=playerProgram(p),rounds=program.length;let changed=false,anchor=0;
-  /* «Автопереход» выключен (Астамур 29.11.2026): таймер встаёт на паузу в конце каждого круга и каждого перерыва, дальше — по ▶. */
-  if(e.autoNext===false&&p.running){const ends=[];let b=0;for(const r of program)for(const d of [r.workSeconds,r.restSeconds])if(d>0)ends.push(b+=d);const next=ends.find(x=>x>(p.elapsed||0)+1e-3);if(next!=null&&next<b&&exercisePlayerElapsed(p,at)>=next){p.elapsed=next;p.running=false;changed=true;setTimeout(()=>{persist();if(activePanel()?.type==='active'&&!$('#exercise-config-form'))render();},0);}}
-  const status=exercisePlayerStatus(p,at);
   if(!p.independent)for(let r=0;r<rounds;r++){
     const work=program[r].workSeconds,rest=program[r].restSeconds,end=anchor+work,s=e.sets[p.setIndices[r]];anchor=end+rest;
     if(!s)continue;
@@ -102,14 +99,14 @@ function playerEdgeTab(action,ei,label,disabled=false){return `<button type="but
 let playerView={ei:null,history:false,editing:false};
 function playerRoundLabel(mode,index){return (mode==='stopwatch'?'Круг ':'Таймер ')+(index+1);}
 function playerModeKey(mode){return mode==='stopwatch'?'stopwatch':'timer';}
-function playerRowDetail(e,mode,index){const row=e?.timerRowDetails?.[playerModeKey(mode)]?.[index],detail={};if(typeof row?.name==='string'&&row.name.trim())detail.name=row.name.trim().slice(0,80);for(const key of ['distance','weight','reps'])if(Number.isFinite(row?.[key])&&row[key]>=0&&row[key]<={distance:1000000,weight:999,reps:10000}[key])detail[key]=row[key];return detail;}
+function playerRowDetail(e,mode,index){const row=e?.timerRowDetails?.[playerModeKey(mode)]?.[index],detail={};if(typeof row?.name==='string'&&row.name.trim())detail.name=row.name.trim().slice(0,80);for(const key of ['distance','weight','reps'])if(Number.isFinite(row?.[key])&&row[key]>=0&&row[key]<={distance:1000000,weight:2000,reps:10000}[key])detail[key]=row[key];return detail;}
 function playerRowName(e,mode,index){return playerRowDetail(e,mode,index).name||playerRoundLabel(mode,index);}
 function playerCornerTab(action,ei,corner,label,options={}){
   return `<button type="button" class="player-corner-tab player-corner-${corner} ${options.className||''}" data-action="${action}" data-ei="${ei}" aria-label="${esc(options.ariaLabel||label)}" ${options.pressed==null?'':`aria-pressed="${options.pressed}"`} ${options.disabled?'disabled':''}><svg viewBox="0 0 116 94" preserveAspectRatio="none" aria-hidden="true"><path d="M9 1H107Q115 1 115 9V39Q115 44 109 46C69 49 27 70 7 90Q1 94 1 87V9Q1 1 9 1Z"/></svg><span>${label}</span></button>`;
 }
 function playerSwitch(ei,distance,checked){return `<label class="player-mode-switch ${distance?'player-distance-switch':''}"><small>${distance?'Дистанция':'Обратный отсчёт'}</small><input type="checkbox" role="switch" ${distance?'data-player-distance-mode':'data-player-mode'}="${ei}" aria-label="${distance?'Записывать дистанцию круга':'Таймер с обратным отсчётом'}" ${checked?'checked':''} ${!distance&&state.active?.exercisePlayer?.ei===ei&&state.active.exercisePlayer.running?'disabled':''}><span class="player-mode-track" aria-hidden="true"><span class="player-mode-thumb"></span></span></label>`;}
 function playerMetricControls(e,ei,down){return `<div class="player-inner-switches">${playerSwitch(ei,false,down)}</div>`}
-function parsePlayerMetric(value,key){const n=parsePlayerDistance(value);if(n==null)return n;return n<={distance:1000000,weight:999,reps:10000}[key]&&(key!=='reps'||Number.isInteger(n))?n:undefined;}
+function parsePlayerMetric(value,key){const n=parsePlayerDistance(value);if(n==null)return n;return n<={distance:1000000,weight:2000,reps:10000}[key]&&(key!=='reps'||Number.isInteger(n))?n:undefined;}
 function playerMetricFields(e,row,key){return `<div class="player-row-metrics">${['distance','weight','reps'].filter(k=>exerciseHasMetric(e,k)).map(k=>k==='distance'?playerDistanceField(row[k],`data-player-distance="${key}"`,row.name):`<label class="player-distance-field sport-metric-input"><input type="text" inputmode="decimal" data-player-${k}="${key}" value="${row[k]??''}" placeholder="—" aria-label="${metricName(k)}: ${esc(row.name)}"><span class="sport-metric-unit">${k==='weight'?'кг':'повт.'}</span></label>`).join('')}</div>`}
 function playerExtraHistory(row,attrs='',editing=false){return ['weight','reps'].filter(k=>row[k]!=null).map(k=>editing?`<label class="player-distance-field sport-metric-input"><input data-player-record="${k}" ${attrs} inputmode="decimal" value="${row[k]}" aria-label="${metricName(k)} сохранённого круга"><span class="sport-metric-unit">${k==='weight'?'кг':'повт.'}</span></label>`:`<small>${row[k]} ${k==='weight'?'кг':'повт.'}</small>`).join('')}
 function playerLiveRows(ei,at=playerNow()){
@@ -251,7 +248,6 @@ function renderExerciseTimerResults(e){
 function openExercisePlayer(ei){
   const p=state.active?.exercisePlayer;if(p?.running&&p.ei!==ei){toast('Сначала поставь текущий плеер на паузу');ei=p.ei;}
   if(!state.active?.exercises[ei])return;
-  if(!exerciseHasMetric(state.active.exercises[ei],'seconds'))return; // старый плеер «Круг 1» убран: только циферблат
   ensurePlayerDraft(ei);if(playerView.ei!==ei)playerView={ei,history:false,editing:false};openSheet('Таймер упражнения',exercisePlayerBody(ei),'exercise-player');
 }
 // The existing footer owns the only central button. Collapsing is a view change.
@@ -296,7 +292,7 @@ function refreshExercisePlayer(at=playerNow()){
   if(!root||Number(root.dataset.playerEi)!==p.ei)return;
   const time=root.querySelector('[data-player-time]');if(time){time.textContent=playerDisplay(s.remaining,p.mode!=='stopwatch');time.dataset.hours=String(s.remaining>=3600);}
   root.classList.toggle('rest-phase',s.phase==='rest');const progress=root.querySelector('.dial-progress');if(progress)progress.innerHTML=fullPlayerArc(s.progress);
-  const start=root.querySelector('[data-action=player-toggle]');if(start){const running=p.running&&!workoutIsPaused(state.active),label=start.classList.contains('td-tbtn')?null:start.querySelector('span');if(label)label.textContent=running?'Стоп':'Старт';start.setAttribute('aria-label',(running?'Приостановить':'Запустить')+' плеер упражнения');}
+  const start=root.querySelector('[data-action=player-toggle]');if(start){const running=p.running&&!workoutIsPaused(state.active),label=start.querySelector('span');if(label)label.textContent=running?'Стоп':'Старт';start.setAttribute('aria-label',(running?'Приостановить':'Запустить')+' плеер упражнения');}
   for(const input of root.querySelectorAll('[data-player-preset]')){input.readOnly=!!p.setIndices;const [,index,key]=input.dataset.playerPreset.split(',');if(document.activeElement!==input)input.value=sportDurationValue(playerRoundRemaining(p,Number(index),key,at));}
   const mode=root.querySelector('[data-player-mode]');if(mode)mode.disabled=!!p.running;
   const add=root.querySelector('[data-action=player-new-round]');if(add)add.disabled=!playerCanAddRound(p);

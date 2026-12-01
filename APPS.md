@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | Happy Day | https://amurio.app/day/ | `day-62/` |
 | Happy Meal | https://amurio.app/meal/ | `meal-34/` |
-| Happy Sport | https://amurio.app/sport/ | `sport-45/`, исходники — `sport-45/sport/src/` |
+| Happy Sport | https://amurio.app/sport/ | `sport-46/`, исходники — `sport-46/sport/src/` |
 
 Точный номер версии виден внизу настроек приложения. Служебно он записан в `shared/apps.json`: по этому файлу приложения находят друг друга, а проверки узнают, что проверять.
 
@@ -16,6 +16,7 @@
 
 | Приложение | Открыть |
 | --- | --- |
+| Happy Sport 45.23 | https://amurio.app/sport-45/ |
 | Happy Day 61.24 | https://amurio.app/day-61/ |
 | Happy Day 60.17 | https://amurio.app/day-60/ |
 | Happy Meal 33.36 | https://amurio.app/meal-33/ |

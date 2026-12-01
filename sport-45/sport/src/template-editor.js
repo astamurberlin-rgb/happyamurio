@@ -16,7 +16,7 @@ templateItemRow=function(item=['','main',1]){
  const draft=setPlanFromItem(item),name=exercise(item[0])?.name||'Упражнение';
  // Аудит единообразия 18.11.2026: справа от названия — значок настроек, как в идущей тренировке; открывает ту же
  // страницу упражнения на «Настроить» с теми же настройками (пилюля «Что записываем», подходы, перерыв, плеер).
- return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}">${typeof wfPlanPic==='function'?wfPlanPic(item[0]):''}<h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="exercise-menu-button template-exercise-more" data-action="template-exercise-more" aria-haspopup="menu" aria-expanded="false" aria-label="Ещё: ${esc(name)}">${EXERCISE_DOTS}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
+ return `<div class="card template-item">${templateEditorSwipe('exercise',name,'data-action="remove-template-item"',`<div class="template-exercise-heading"><input type="hidden" name="exerciseId" value="${esc(item[0])}"><h3 class="template-exercise-name">${esc(name)}</h3><button type="button" class="icon-btn template-exercise-settings" data-action="template-exercise-settings" aria-label="Настройки упражнения: ${esc(name)}">${icon('sliders-horizontal')}</button></div>`)}<input type="hidden" name="phase" value="${esc(item[1]||'main')}">${setPlanMarkup(draft)}</div>`;
 };
 function openTemplateExerciseSettings(row){
  const id=row?.querySelector('[name=exerciseId]')?.value,root=row?.querySelector('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),definition=exercise(id);
@@ -31,24 +31,10 @@ function openTemplateExerciseSettings(row){
   draft.metrics=metrics;draft.sets=sets;draft.localTimerConfig=timerConfig;draft.lastRestSeconds=setPlanLastRest(sets)||draft.lastRestSeconds;
   restoreTemplateSheetTo('exercise');
   root.innerHTML=setPlanRows(draft);toast('Настройки перенесены в тренировку');
-  row.querySelector('[data-action="template-exercise-more"]')?.focus({preventScroll:true});
+  row.querySelector('[data-action="template-exercise-settings"]')?.focus({preventScroll:true});
  };
 }
-/* ⋯ у упражнения в редакторе — как в тренировке (Астамур 29.11.2026): меню «Настройки упражнения» и «Убрать». */
-function templateMoreClose(){const m=document.querySelector('.tpl-ex-menu');if(!m)return false;m.remove();document.querySelectorAll('[data-action="template-exercise-more"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
-let templateMoreRow=null;
-window.addEventListener('click',e=>{
- const b=e.target.closest?.('[data-action="template-exercise-more"],[data-tpl-menu]');
- if(!b){if(!e.target.closest?.('.tpl-ex-menu'))templateMoreClose();return;}
- e.preventDefault();e.stopImmediatePropagation();
- if(b.dataset.action==='template-exercise-more'){if(templateMoreClose())return;templateMoreRow=b.closest('.template-item');const m=document.createElement('div');m.className='exercise-menu wf-ex-menu tpl-ex-menu';m.setAttribute('role','menu');
-  m.innerHTML='<button type="button" role="menuitem" data-tpl-menu="settings">Настройки упражнения</button><button type="button" role="menuitem" class="danger" data-tpl-menu="remove">Убрать</button>';
-  const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+4)+'px';m.style.right=Math.round(document.documentElement.clientWidth-r.right)+'px';document.body.append(m);b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});return;}
- const row=templateMoreRow;templateMoreClose();if(!row)return;
- if(b.dataset.tplMenu==='settings')openTemplateExerciseSettings(row);
- if(b.dataset.tplMenu==='remove'){const kill=row.querySelector('[data-action="remove-template-item"]');if(kill)kill.click();else row.remove();}
-},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&templateMoreClose())e.stopPropagation();},true);
+window.addEventListener('click',e=>{const b=e.target.closest?.('[data-action="template-exercise-settings"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();openTemplateExerciseSettings(b.closest('.template-item'));},true);
 
 // Подходы и перерывы без крестиков. Удалить можно то же, что раньше: не единственный и не сделанный подход,
 // перерыв у несделанного подхода. Тот же список — и в «Настроить» у упражнения в идущей тренировке.
@@ -70,9 +56,7 @@ function simplifyTemplateSheet(){
  form.classList.add('template-form-simple');form.classList.toggle('template-form-edit',editing);
  if(editing){sheet.querySelector('.sheet-top')?.setAttribute('hidden','');sheet.removeAttribute('aria-labelledby');sheet.setAttribute('aria-label','Редактировать тренировку');}
  // Аудит единообразия 18.11.2026: «Сохранить» всегда внизу, после всех правок — ✓ вверху больше нет.
- // Внизу как у тренировки (Астамур 29.11.2026): «Начать тренировку», «Сохранить», «Добавить в расписание». Начать и расписание сперва сохраняют.
- if(!form.querySelector(':scope > .template-save')){const old=[...form.querySelectorAll(':scope > button.primary[type=submit]')];for(const b of old)b.remove();form.insertAdjacentHTML('beforeend',`<div class="template-actions"><button type="submit" class="button primary template-start" data-after="start">${icon('play')} Начать тренировку</button><button type="submit" class="button template-save">Сохранить</button><button type="submit" class="button template-plan" data-after="plan-template">${icon('calendar-blank')} Добавить в расписание</button></div>`);}
- const add=form.querySelector(':scope > [data-action="add-template-item"]');if(add){add.classList.add('wf-plan-add');add.innerHTML=`${icon('plus')}<b>Добавить упражнение</b>`;}
+ if(!form.querySelector(':scope > .template-save')){const old=[...form.querySelectorAll(':scope > button.primary[type=submit]')];for(const b of old)b.remove();form.insertAdjacentHTML('beforeend','<button type="submit" class="button primary template-save">Сохранить</button>');}
  sheet.dataset.saveBottom='1';
  form.querySelector('[data-action="focus-workout-title"]')?.remove();
  const kind=form.querySelector('select[name=kind]')?.closest('label');if(kind)kind.style.display='none';
@@ -92,11 +76,4 @@ window.addEventListener('submit',e=>{
 window.addEventListener('pointerdown',e=>{
  const row=e.target.closest?.('.editor-swipe');if(!row||e.button>0||!e.target.closest('input'))return;
  setSwipeGesture={row,id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,horizontal:false};
-},true);
-
-// После сохранения — то, что выбрали кнопкой: начать тренировку или добавить в расписание.
-window.addEventListener('submit',e=>{
- const form=e.target;if(form?.id!=='template-form')return;const after=e.submitter?.dataset?.after;if(!after)return;
- const before=new Set(templates().map(t=>t.id)),known=form.dataset.id;
- setTimeout(()=>{const id=known||templates().map(t=>t.id).find(x=>!before.has(x));if(!id)return;const b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.action=after;b.dataset.id=id;document.body.append(b);b.click();b.remove();},350);
 },true);

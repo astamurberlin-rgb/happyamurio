@@ -28,17 +28,17 @@ function click(action){const b={dataset:{action,ei:'0'}},event={target:{closest:
 function change(dataset,value,checked){const target={dataset,value,checked};for(const fn of handlers.change)fn({target});return target;}
 
 // Sport 43.3 (решение Астамура 15.11.2026, пункт 4): зелёной плашки таймера над подходами нет — ▶ стоит в строке подхода,
-// большой таймер разворачивается из виджета (кнопки «Большой таймер» в «Настроить» нет с 28.11.2026). Здесь — что большой таймер запускается и ставится на паузу.
+// большой таймер открывается кнопкой «Большой таймер» в «Настроить». Здесь — что большой таймер запускается и ставится на паузу.
 const card=run('activeExercise(state.active.exercises[0],0)');
-click('open-exercise-player');assert.equal(opened,1,'open-exercise-player opens the exercise timer');
+click('open-exercise-player');assert.equal(opened,1,'«Большой таймер» opens the exercise timer');
 click('player-toggle');assert.equal(run('state.active.exercisePlayer.running'),true);
 run("now='2026-10-30T12:00:03.250'");
 run("toggleWorkoutPause(state.active,now);now='2026-10-30T12:00:13.250'");
 assert.equal(run('exercisePlayerElapsed(state.active.exercisePlayer,now)'),3.25,'The workout pause also stops the exercise timer');
 click('player-toggle');assert.equal(run('workoutIsPaused(state.active)'),false,'Play in the timer resumes the paused workout');assert.equal(run('state.active.exercisePlayer.running'),true);
 run("now='2026-10-30T12:00:13.250'");
-for(const action of ['player-toggle','player-new-round'])assert.match(run('exercisePlayerBody(0)'),new RegExp('data-action="'+action+'"'));
-assert.match(run('exercisePlayerBody(0)'),/data-action="player-toggle"/);
+for(const action of ['timer-actions-open','player-toggle','player-new-round'])assert.match(run('exercisePlayerBody(0)'),new RegExp('data-action="'+action+'"'));
+assert.match(run('exercisePlayerBody(0)'),/data-action="timer-actions-open"/);
 change({playerDistanceMode:'0'},'',true);
 assert.equal(run('state.active.exercises[0].timerDistanceEnabled'),true);
 assert.match(run('exercisePlayerBody(0)'),/data-player-distance="0,stopwatch,0"/);

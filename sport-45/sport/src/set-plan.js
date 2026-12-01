@@ -3,11 +3,9 @@ const setPlanDrafts=new Map();let setPlanSerial=0;
 function setPlanCopy(s){const next={...s,done:false};if(Number.isFinite(s.timerTargetSeconds))next.seconds=s.timerTargetSeconds;delete next.restDone;delete next.restActualSeconds;delete next.timerTargetSeconds;return next;}
 function setPlanLastRest(sets){return [...sets].reverse().map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function setPlanDefaults(definition,phase='main'){return {...blankSet(definition||{profile:'reps'},phase),...(definition?.defaultValues||{}),done:false};}
-// Новое упражнение по умолчанию: один подход и один перерыв 1:00 после него (Астамур 28.11.2026).
-function setPlanStarter(definition,phase='main'){return [{...setPlanDefaults(definition,phase),restSeconds:60}];}
 function createSetPlan(id,phase='main',sets=null,metrics=null){
   const definition=exercise(id),key='set-plan-'+(++setPlanSerial);
-  const draft={key,id,phase,metrics:metrics||exerciseMetrics(definition||{profile:'reps'}),sets:clone(sets||definition?.defaultSets||setPlanStarter(definition,phase))};
+  const draft={key,id,phase,metrics:metrics||exerciseMetrics(definition||{profile:'reps'}),sets:clone(sets||definition?.defaultSets||[setPlanDefaults(definition,phase)])};
   draft.lastRestSeconds=setPlanLastRest(draft.sets)||state.lastRestSeconds||60;
   setPlanDrafts.set(key,draft);return draft;
 }
@@ -19,7 +17,7 @@ function setPlanFromItem(item){
 function setPlanTimeSwitch(key,checked,name){return `<label class="set-plan-time-switch"><input type="checkbox" role="switch" data-plan-timed="${key}" aria-label="На время: ${esc(name||'упражнение')}" ${checked?'checked':''}><span aria-hidden="true"></span><small>На время</small></label>`;}
 function setPlanField(draft,s,i,key){
   const label=metricName(key),unit={seconds:'',distance:'м',reps:'повт.',weight:'кг'}[key];
-  const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:999}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}" data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${label} подхода ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
+  const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:2000}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}" data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${label} подхода ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
   return `<label class="plan-set-field"><span class="metric-field-label">${label}</span>${sportMetricInput(attributes,unit)}</label>`;
 }
 
@@ -31,7 +29,7 @@ function readSetPlanInputs(root){
   const draft=setPlanDrafts.get(root?.dataset.setPlan);if(!draft)return null;
   for(const input of root.querySelectorAll('[data-plan-value]')){
     const s=draft.sets[Number(input.dataset.planIndex)],key=input.dataset.planValue;if(!s||s.done)continue;
-    const value=key==='seconds'?parseSetTime(input.value):Number(input.value||0),max={seconds:86400,distance:100000,reps:10000,weight:999}[key];
+    const value=key==='seconds'?parseSetTime(input.value):Number(input.value||0),max={seconds:86400,distance:100000,reps:10000,weight:2000}[key];
     if(!Number.isFinite(value)||value<0||value>max){sportMetricError(input,'Проверь значение');throw new Error('Проверь «'+metricName(key)+'» в подходе '+(Number(input.dataset.planIndex)+1)+'.');}
     if(key==='seconds'&&value!==Number(s.seconds||0))delete s.timerTargetSeconds;
     s[key]=value;
@@ -40,10 +38,8 @@ function readSetPlanInputs(root){
     // Lab 10.11.2026 17:05: the rest after a completed set stays editable until that rest is over (restDone).
     const s=draft.sets[Number(input.dataset.planRest)];if(!s||s.done&&s.restDone)continue;
     const seconds=parseSetTime(input.value);
-    // 0:00 — перерыва нет (Астамур 29.11.2026: у перерыва нет кружка и смахивания, убирается нулём).
-    if(seconds===0){delete s.restSeconds;delete s.restDone;delete s.restActualSeconds;delete s.restAfter;continue;}
     if(!Number.isInteger(seconds)||seconds<1||seconds>3600){sportMetricError(input,'От 0:01 до 60:00');throw new Error('Перерыв — от 0:01 до 60:00.');}
-    s.restSeconds=seconds;{const up=root.querySelector?.(`[data-plan-rest-up="${input.dataset.planRest}"]`);if(up){if(up.value==='1')s.restUp=true;else delete s.restUp;}}
+    s.restSeconds=seconds;
   }
   draft.lastRestSeconds=setPlanLastRest(draft.sets)||draft.lastRestSeconds;
   return draft;
@@ -75,8 +71,10 @@ function workoutItemFromExercise(e){const snapshot=strongOccurrenceSnapshot(e);r
 function addWorkoutSet(ei){
   const e=state.active?.exercises[ei];if(!e)return false;
   if(e.sets.length>=50){toast('В упражнении уже 50 подходов');return false;}
-  const next=setPlanCopy(e.sets.at(-1)||setPlanDefaults(exercise(e.id),e.phase));
+  const rest=setPlanLastRest(e.sets)||e.defaultRestSeconds||null,next=setPlanCopy(e.sets.at(-1)||setPlanDefaults(exercise(e.id),e.phase));
   delete next.restSeconds;
+  // Rest is between approaches; the new final approach has no trailing rest.
+  if(rest!=null&&e.sets.length&&setRestSeconds(e.sets.at(-1))==null)e.sets.at(-1).restSeconds=rest;
   e.sets.push(next);return true;
 }
 function toggleWorkoutExerciseTime(ei,enabled){

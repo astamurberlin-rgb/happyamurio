@@ -64,6 +64,9 @@
 /* Пункт 1: в редакторе и «Настроить» — «＋ Подход» тем же столбиком, под ним одна строка «Перерыв» на упражнение. */
 .plan-add-actions{display:flex!important;grid-template-columns:none!important;margin-top:4px;padding:0!important;background:none!important;border:0!important}
 .plan-add-actions .set-add:disabled{opacity:.45;cursor:default}
+.plan-rest-one{margin-top:2px;padding-bottom:6px}
+.plan-rest-one label{font-size:16px;font-weight:400}
+.plan-rest-one .sport-metric-input{width:64px;flex:0 0 64px}
 
 /* Пункт 12: переключатель «Показывать на главной» на карточке тренировки — как остальные «вкл / выкл» Sport. */
 .plan-home-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;cursor:pointer}
@@ -77,23 +80,5 @@
 .set-play .set-play-dot{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid #ffffffb0;color:var(--happy-ink);box-sizing:border-box}
 .set-play .set-play-dot svg{width:16px;height:16px}
 .set-play.running .set-play-dot{background:#aff5df;border-color:#aff5df;color:#08392e}
+.exercise-big-timer{width:100%;margin:0 0 14px}
 
-
-/* Перерыв — своя строка; внизу плашка «+ Перерыв | + Подход» (Астамур 28.11.2026, холст «Sport: настройка упражнения») */
-.plan-rest-line .plan-rest-name{display:block;line-height:44px;font-size:16px;color:var(--happy-muted)}
-.plan-add-actions.plan-add-bar{display:flex!important;align-items:stretch;height:var(--happy-size-pill);margin-top:0!important;box-sizing:border-box;border:0!important;border-top:1px solid var(--happy-row-divider)!important;border-radius:0;overflow:hidden}
-/* Плашка как в тренировке (Астамур 29.11.2026): линия сверху, слова слева, между ними вертикальная черта. */
-.plan-add-bar .plan-add-btn{flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:0;margin:0;padding:0 var(--happy-space-8);border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;cursor:pointer}
-.plan-add-bar .plan-add-btn+.plan-add-btn{padding-left:var(--happy-space-15);background:linear-gradient(var(--happy-row-divider),var(--happy-row-divider)) left center/1px calc(100% - 20px) no-repeat}
-.plan-add-bar .plan-add-btn:disabled{opacity:.45;cursor:default}
-/* «Настроить»: подписи «Что записываем» и «Режим отсчёта времени» мелкие, меню режимов сразу под «Что записываем» */
-#exercise-config-form .metric-pick legend,#exercise-config-form .exercise-timer-settings h3{margin:0 0 10px;font-size:12px;font-weight:600;color:var(--happy-muted)}
-#exercise-config-form .exercise-timer-settings{border-top:0;padding-top:0;margin:0 0 16px}
-#exercise-config-form .metric-pill,#exercise-config-form .timer-mode-options{height:44px}
-.plan-rest-line .set-name-wrap::before{color:var(--happy-muted)}
-
-/* Тускло — значение с прошлого раза и нули-подсказки; ярко — своё (Астамур 29.11.2026). */
-input.set-prev{color:var(--happy-muted)!important;-webkit-text-fill-color:var(--happy-muted)!important}
-.set-line input::placeholder,.td-set input::placeholder{color:var(--happy-muted)!important;-webkit-text-fill-color:var(--happy-muted)!important;opacity:1}
-/* Числа в «Настроить» были бледными: правило подписи поля (.plan-set-field>span) задевало само поле. */
-.plan-set-field>.sport-metric-input{color:var(--happy-ink)}
