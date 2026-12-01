@@ -620,7 +620,7 @@ textarea{width:100%;min-height:76px;resize:vertical}
 .tpTitle{min-height:34px;display:flex;align-items:center}
 .tpName{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin:-5px 0;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .tpName svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6}
-.tpNameIn{display:block;width:100%;min-height:44px;margin:-5px 0;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.55);border-radius:0;outline:0;background:none;
+.tpNameIn{display:block;width:100%;min-height:44px;margin:-5px 0;padding:0;border:0;border-radius:0;outline:0;background:none;
   color:#fff;caret-color:#fff;font:inherit;font-size:20px;font-weight:700;-webkit-appearance:none;appearance:none}
 .tpTime.tpNo b{color:rgba(255,255,255,.6);font-weight:600}
 .tpTime input{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;
@@ -1430,6 +1430,9 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 /* Под клавиатурой уменьшается видимая область, а высота CSS-окна может остаться прежней. */
 html.happy-viewport > body{overflow:clip}
 .day-keyboard-frame{top:var(--day-visible-top);bottom:var(--day-visible-bottom)}
+/* 01.12.2026 (Астамур): клавиатура сжала окно — меню, диск «Сохранить» и колесо разделов стоят на своём месте внизу, клавиатура их накрывает (day-keyboard.js) */
+body.day-kb-pinned :is(.dock, #nowSave, #sectionWheel){translate:0 var(--day-kb-shift,0px)!important;transition:none!important}
+body.day-kb-cover :is(.dock, .dock *, #fab, #nowSave, #nowSave *, #sectionWheel){visibility:hidden!important;transition:none!important}
 .hs-sheet-layer.day-keyboard-frame{bottom:var(--day-visible-bottom)!important}
 .day-keyboard-frame.ask.card.on{padding-bottom:var(--happy-space-12)}
 .day-keyboard-frame .askBox{max-height:100%;overflow-y:auto}
@@ -1438,7 +1441,6 @@ html.happy-viewport > body{overflow:clip}
 .jd-dialog.day-keyboard-frame,.hm-dialog.day-keyboard-frame,
 .hm-dialog.day-keyboard-frame .hm-sheet{max-height:var(--day-visible-height)}
 dialog.hm-dialog.day-keyboard-frame{top:auto;bottom:var(--day-visible-bottom)}
-body.day-keyboard-open :is(.dock, #fab, #nowSave, #sectionWheel){visibility:hidden!important}
 </style>
 <script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
 <body class="loading">
@@ -1857,6 +1859,7 @@ body.day-keyboard-open :is(.dock, #fab, #nowSave, #sectionWheel){visibility:hidd
 <script src="./diary.js?v=62.4"></script>
 <script src="./selfcare-ui.js?v=62.7"></script>
 <script src="./day-keyboard.js?v=62.7"></script>
+<script src="./name-caret.js?v=62.7"></script>
 <script>
 /* ═══════════ ХРАНИЛИЩЕ ═══════════
    Day 59: дневник хранится и обменивается только через общий модуль (shared/happy-store.js; запуск и запись —
@@ -1889,6 +1892,10 @@ function writeGuard(){
 var MIN_OBS=14, SMIN=1, SMAX=7;
 var SCR_H=12, SCR_SNAP=5;   // потолок полосы экранного времени и шаг прилипания
 var DEFAULT_W=['совсем нет','мало','средне','заметно','очень'];
+/* 01.12.2026 (Астамур: «добавить» шестую ступень и у плавной шкалы): у плавной шкалы столько ступеней, сколько слов (2–10);
+   дорожка делится на столько же равных частей. Значения отметок не меняются, меняется только слово под ними */
+var SMOOTH_MAX=10;
+function smoothIdx(m,p){ var n=(m.w&&m.w.length)||5; return Math.max(0,Math.min(n-1,Math.floor(p/100*n))) }
 /* ── Шкала по делениям ──
    У неё есть lo и hi (целые) и подпись на каждую ступень: w[v-lo].
    Пустая подпись — на кнопке цифра. Отсчёт от 0 (0…N), от 1 (1…N)
@@ -1903,7 +1910,7 @@ function markV(m,d,v){ var p=typeof v==='number'?pastOf(m,d):null; if(!p) return
   var lo=p.lo!=null?p.lo:SMIN, hi=p.hi!=null?p.hi:SMAX, f=hi>lo?Math.max(0,Math.min(1,(v-lo)/(hi-lo))):.5;
   return mLo(m)+f*(mHi(m)-mLo(m)) }
 /* шкала, по которой отмечен день d: прежний вид (с его подписями) или нынешняя — для журнала и выгрузки */
-function markM(m,d){ var p=pastOf(m,d); if(!p) return m; var o={k:m.k,t:m.t,w:(p.w||[]).slice()}; if(p.lo!=null){ o.lo=p.lo; o.hi=p.hi } else if(o.w.length!==5) o.w=DEFAULT_W.slice(); return o }
+function markM(m,d){ var p=pastOf(m,d); if(!p) return m; var o={k:m.k,t:m.t,w:(p.w||[]).slice()}; if(p.lo!=null){ o.lo=p.lo; o.hi=p.hi } else if(o.w.length<2) o.w=DEFAULT_W.slice(); return o }
 /* открыл кольца дня, отмеченного по прежнему виду, — его отметки этой шкалы встают на нынешнюю шкалу (их и правишь) */
 function markNow(d){ if(!d||!DB.days[d]) return; var cp=DB.days[d].cp||{};
   DB.metrics.forEach(function(m){ var p=pastOf(m,d); if(!p) return;
@@ -1979,22 +1986,10 @@ var DB={
 };
 /* дневник нового аккаунта: разделы, шкалы, теги и счётчики по умолчанию — из них собирается дневник без записей */
 var DB_DEFAULTS=JSON.stringify(DB);
-function loadDay(){
-  var defaults=JSON.parse(DB_DEFAULTS), loaded=DayData.load(defaults);
-  if(loaded){
-    var titles=new Map(defaults.metrics.map(function(m){ return [m.k,m.t] }));
-    loaded.db.metrics.forEach(function(m){ if(titles.has(m.k)) m.t=titles.get(m.k) });
-  }
-  return loaded;
-}
-function scaleChoices(section){
-  var used=section.scales||[];
-  var choices=DB.metrics.filter(function(m){ return used.indexOf(m.k)<0 });
-  if(!choices.length) return '<p class="dp-arc-empty" role="status">Все шкалы уже добавлены</p>';
-  return '<div class="chips dp-scale-choices" role="group" aria-label="Доступные шкалы">'+choices.map(function(m){
-    return '<button type="button" class="chip" data-scale-choice="'+escH(m.k)+'">'+escH(m.t)+'</button>';
-  }).join('')+'</div>';
-}
+/* цвета новых своих шкал — по кругу (возвращено 30.11.2026, Астамур: своя шкала снова добавляется) */
+var PALETTE=['#FFD166','#7CE3C9','#BC61FE','#8FD0FF','#FF9ECB','#46FDFC','#FFB4A2','#B8F2A0'];
+/* названия шкал — как их назвал человек: встроенным шкалам название по умолчанию не навязывается (Астамур, 30.11.2026) */
+function loadDay(){ return DayData.load(JSON.parse(DB_DEFAULTS)) }
 var CFG={weight:null,kcal:null,prot:null};
 var APIKEY='';
 
@@ -2672,7 +2667,7 @@ function renderDay(){
    теги, еда из Happy Meal, счётчики с временем нажатий, занятия, заметка. */
 function valTxt(m,v){
   if(isStep(m)){ var w=(m.w||[])[Math.round(v)-m.lo]; w=w&&String(w).trim(); return numTxt(m,v)+(w?' — '+w:'') }
-  var p=pctOf(v); return m.w[Math.min(4,Math.floor(p/100*5))]+' ('+String(Math.round(v*10)/10).replace('.',',')+' из '+SMAX+')';
+  var p=pctOf(v); return m.w[smoothIdx(m,p)]+' ('+String(Math.round(v*10)/10).replace('.',',')+' из '+SMAX+')';
 }
 function dayReport(d){
   var e=DB.days[d]||{}, L=[];
@@ -3337,7 +3332,7 @@ function paintRing(w,m,raw){
       fl.setAttribute('stroke-dasharray',(TRACK*len/100)+' '+CIRC); fl.setAttribute('stroke-dashoffset',String(-TRACK*a/100)) }
     else { fl.setAttribute('stroke-dasharray',(TRACK*(pct||0)/100)+' '+CIRC); fl.removeAttribute('stroke-dashoffset') }
     fl.style.visibility=pct==null?'hidden':'';   // пустая дуга со скруглённым концом рисовала точку в начале дорожки
-    return pct==null?null:m.w[Math.min(4,Math.floor(pct/100*5))];
+    return pct==null?null:m.w[smoothIdx(m,pct)];
   }
   var v=raw==null?null:Math.round(raw), z=mZero(m);
   w.querySelectorAll('[data-lv]').forEach(function(el){
@@ -3782,7 +3777,7 @@ function jrRangeTxt(r){
 }
 function jCnt(e,k){ return e.cnt&&e.cnt[k]!=null?e.cnt[k]:(e.screen?cntVal(e,k):null) }
 function jCap(s){ s=String(s||''); return s.charAt(0).toUpperCase()+s.slice(1) }
-function jWord(m,v){ if(isStep(m)) return stepWord(m,v); var p=pctOf(v); return m.w[Math.max(0,Math.min(4,Math.floor(p/100*5)))] }
+function jWord(m,v){ if(isStep(m)) return stepWord(m,v); var p=pctOf(v); return m.w[smoothIdx(m,p)] }
 /* ── числа сна ── */
 function slSeg(sl){
   if(!sl||!sl.seg) return [];
@@ -5883,10 +5878,9 @@ function openScaleEd(k,si){
   if(st) for(var v=m.lo;v<=m.hi;v++) words[v]=(m.w||[])[v-m.lo]||'';
   SCE={k:k||null, si:si==null?null:si, isNew:!m, t:m?m.t:'', kind:st?'step':'smooth',
        origin:st?(m.lo<0?'mid':String(m.lo)):'0', top:st?m.hi:3,
-       words:words, sw:(m&&!st&&m.w&&m.w.length===5?m.w:DEFAULT_W).slice(), sel:null, neg:m?metricNeg(m):false, good:m&&typeof DayPeriods!=='undefined'?DayPeriods.goodOf(m):'more', mid:m&&typeof m.mid==='number'?m.mid:.5,
+       words:words, sw:(m&&!st&&m.w&&m.w.length>=2?m.w:DEFAULT_W).slice(), sel:null, err:'', neg:m?metricNeg(m):false, good:m&&typeof DayPeriods!=='undefined'?DayPeriods.goodOf(m):'more', mid:m&&typeof m.mid==='number'?m.mid:.5,
        o:m?{kind:st?'step':'smooth', lo:mLo(m), hi:mHi(m)}:null};
-  document.getElementById('scEdT').textContent=m?'Шкала':'Добавить шкалу';
-  document.querySelector('#scEd [data-sc="done"]').hidden=!m;
+  document.getElementById('scEdT').textContent=m?'Шкала':'Новая шкала';
   renderScaleEd();
   document.getElementById('scEdScroll').scrollTop=0;
   document.getElementById('scEd').classList.add('on');
@@ -5947,15 +5941,15 @@ function scZoneAt(f){
 })();
 function renderScaleEd(){
   var e=SCE;
-  if(e.isNew){ document.getElementById('scEdBody').innerHTML=scaleChoices(settingsSection(e.si)); return }
-  var m=scModel(e), st=e.kind==='step', use=scUse(e.k), h='';
+  var m=scModel(e), st=e.kind==='step', use=e.k?scUse(e.k):[], h='';
   /* Астамур 22.11.2026: сверху живая дуга — нажал, и видно, что пишется на каждой ступени и где «хорошо»;
      прямо под ней её настройки: название, что хорошо, слова краёв. Остальное — в «Деления и подписи». */
   var others=use.filter(function(t){ return t!==(SCE.si!=null&&settingsSection(SCE.si)?settingsSection(SCE.si).t:'') });
   h+='<div class="scPvBox scHero"><div class="ringWrap scPv" id="scPv">'+ringSvg(m,'progPv')+
        '<button class="knob" id="scPvKnob" aria-label="Следующая ступень"><span><b class="kv"></b><small class="kh"></small></span></button></div>'+
        '<p class="scTap">нажми на шкалу</p></div>'+   // v27: «шкала», как везде на экране разделов
-     '<p class="scTitle">'+escH(e.t)+'</p>'+
+     '<input type="text" class="scName scTitle" id="scName" maxlength="40" autocomplete="off" placeholder="Название" value="'+escH(e.t)+'">'+
+     '<p class="edErr" id="scErr">'+escH(e.err||'')+'</p>'+
      scGoodHtml(e,m)+
      (others.length?'<p class="scUse">Ещё в: '+escH(others.join(', '))+'</p>':'')+
      /* v38 (Астамур 23.11.2026, 23:27, «остатки, нужно доделать»): заголовок раздела — линиями, как «Шкалы»;
@@ -5979,9 +5973,15 @@ function renderScaleEd(){
     h+='<p class="note" style="margin:2px 2px 0">Пустая подпись — на кнопке будет цифра. Тап по числу — посмотреть ступень на кольце.</p>';
   } else {
     h+='<div class="subTitle">Слова по кругу</div>';
-    for(var j=4;j>=0;j--) h+=scLvRow('s'+j,String(j+1),e.sw[j]||'',DEFAULT_W[j],'data-sw="'+j+'"');
+    for(var j=e.sw.length-1;j>=0;j--) h+=scLvRow('s'+j,String(j+1),e.sw[j]||'',DEFAULT_W[j]||String(j+1),'data-sw="'+j+'"');
   }
   h+='</details>';
+  /* новая шкала: можно взять готовую из других разделов — с её настройками и записями (возвращено 30.11.2026, Астамур) */
+  if(e.isNew){
+    var S=settingsSection(e.si)||{}, free=DB.metrics.filter(function(x){ return (S.scales||[]).indexOf(x.k)<0 });
+    if(free.length) h+='<div class="subTitle">Или взять готовую — с её настройками</div><div class="chips dp-scale-choices">'+
+      free.map(function(x){ return '<button type="button" class="chip" data-scale-choice="'+escH(x.k)+'">'+escH(x.t)+'</button>' }).join('')+'</div>';
+  }
   var wasOpen=!!document.querySelector('#scEdBody details.scMore[open]');
   document.getElementById('scEdBody').innerHTML=h;
   if(wasOpen) document.querySelector('#scEdBody details.scMore').open=true;
@@ -6008,12 +6008,12 @@ document.getElementById('scEdBody').addEventListener('click',function(ev){
   if(b.id==='scPvKnob'){           // следующая ступень по кругу
     var m=scModel(e), v=scPvVal(e,m);
     if(e.kind==='step') e.sel=String(v>=m.hi?m.lo:v+1);
-    else { var j=+e.sel.slice(1); e.sel='s'+(j>=4?0:j+1) }
+    else { var j=+e.sel.slice(1); e.sel='s'+(j>=e.sw.length-1?0:j+1) }
     paintScalePv(); return;
   }
   if(b.dataset.neg!=null){ e.neg=b.dataset.neg==='1'; renderScaleEd(); return }
   if(b.dataset.good){ e.good=b.dataset.good; e.neg=e.good==='less'; scZonePaint(); return }
-  if(b.dataset.scaleChoice&&e.isNew){ scAddTo(e.si,b.dataset.scaleChoice); return }
+  if(b.dataset.scaleChoice){ scAddTo(e.si,b.dataset.scaleChoice); return }
   if(b.dataset.kind){ e.kind=b.dataset.kind; e.sel=null; renderScaleEd(); return }
   if(b.dataset.origin){
     e.origin=b.dataset.origin; var lim=SC_TOP[e.origin];
@@ -6026,9 +6026,9 @@ document.getElementById('scEdBody').addEventListener('click',function(ev){
 });
 document.getElementById('scEdBody').addEventListener('input',function(ev){
   var e=SCE, t=ev.target; if(!e) return;
-
+  if(t.id==='scName'){ e.t=t.value; e.err=''; document.getElementById('scErr').textContent=''; return }
   if(t.dataset.edge){ var mm=scModel(e), L=t.dataset.edge==='l';
-    if(e.kind==='step'){ e.words[L?mm.lo:mm.hi]=t.value; e.sel=String(L?mm.lo:mm.hi) } else { e.sw[L?0:4]=t.value; e.sel='s'+(L?0:4) }   /* дуга сразу встаёт на этот край — видно слово */
+    if(e.kind==='step'){ e.words[L?mm.lo:mm.hi]=t.value; e.sel=String(L?mm.lo:mm.hi) } else { e.sw[L?0:e.sw.length-1]=t.value; e.sel='s'+(L?0:e.sw.length-1) }   /* дуга сразу встаёт на этот край — видно слово */
     var other=document.querySelector('#scEdBody [data-'+(e.kind==='step'?'w':'sw')+'="'+(e.kind==='step'?(L?mm.lo:mm.hi):(L?0:4))+'"]'); if(other) other.value=t.value; paintScalePv(); return }
   if(t.dataset.w!=null){ e.words[+t.dataset.w]=t.value; e.sel=t.dataset.w; paintScalePv() }
   if(t.dataset.sw!=null){ e.sw[+t.dataset.sw]=t.value; e.sel='s'+t.dataset.sw; paintScalePv() }
@@ -6047,23 +6047,43 @@ function scAddTo(si,k){
   renderSections(); refreshRing(); renderTrends(); renderLinks();
   toast('Шкала «'+m.t+'» добавлена в «'+S.t+'»');
 }
+function scErr(msg){ SCE.err=msg; var p=document.getElementById('scErr'); if(p) p.textContent=msg;
+  document.getElementById('scEdScroll').scrollTop=0 }
 function scApply(m,e,nm){
   m.good=e.good||(e.neg?'less':'more'); m.neg=m.good==='less';
   if(m.good==='mid') m.mid=e.mid; else delete m.mid;   // лаборатория 22.11: «Баланс» — зона хорошо посередине
   if(isStep(nm)){ m.lo=nm.lo; m.hi=nm.hi; m.w=nm.w.map(function(x){return (x||'').trim()}) }
-  else { delete m.lo; delete m.hi; m.w=e.sw.map(function(x,j){ x=(x||'').trim(); return x||DEFAULT_W[j] }) }
+  else { delete m.lo; delete m.hi; m.w=e.sw.map(function(x,j){ x=(x||'').trim(); return x||DEFAULT_W[j]||String(j+1) }) }
 }
 function applyScaleEd(force){
-  var e=SCE; if(!e||e.isNew) return;
+  var e=SCE; if(!e) return;
+  var t=(document.getElementById('scName').value||'').trim();
+  if(!t){ scErr('Напиши название шкалы'); return }
+  var same=DB.metrics.filter(function(x){ return x.k!==e.k&&String(x.t).trim().toLowerCase()===t.toLowerCase() })[0];
+  if(same){
+    if(!e.isNew){ scErr('Такое название уже есть: '+t); return }
+    var S=settingsSection(e.si);
+    if((S.scales||[]).indexOf(same.k)>=0){ scErr('В разделе «'+S.t+'» такая шкала уже есть'); return }
+    confirmBox('Шкала «'+same.t+'» уже есть. Добавить её в «'+S.t+'» с её настройками?','Добавить')
+      .then(function(ok){ if(ok) scAddTo(e.si,same.k) });
+    return;
+  }
+  e.t=t;
+  if(e.isNew){
+    var nk='u'+Date.now(), nm0=scModel(e),
+        mm={k:nk,t:t,built:false,c:PALETTE[DB.metrics.length%PALETTE.length]};
+    scApply(mm,e,nm0); DB.metrics.push(mm);
+    scAddTo(e.si,nk); return;
+  }
   var m=metricByKey(e.k); if(!m) return;
-  var t=m.t, nm=scModel(e);
+  var nm=scModel(e);
   var changed=e.o.kind!==e.kind||e.o.lo!==mLo(nm)||e.o.hi!==mHi(nm), rec=scRecs(e.k);
   if(changed&&rec.n&&!force){
     confirmBox('У шкалы «'+t+'» уже есть отметки. Новые настройки применятся только к следующим отметкам. Удалить старые отметки можно в журнале.','Понятно').then(function(ok){ if(ok) applyScaleEd(true) });   // v46: без пересчёта
     return;
   }
   if(changed&&rec.n) convertRecs(e.k,e.o);
-  scApply(m,e,nm);
+  m.t=t; scApply(m,e,nm);
   save(); closeScaleEd();
   renderSections(); refreshRing(); renderTrends(); renderLinks();
   toast('Шкала «'+t+'» сохранена');
@@ -6102,7 +6122,9 @@ function go(name){
   if(name==='mark-period') DayPeriods.period();
 }
 document.querySelectorAll('.tab').forEach(function(t){
-  t.addEventListener('click',function(){ if(!SelfCare.moodDiskActive())go(t.dataset.go) });
+  /* 30.11.2026 (Астамур): нижнее меню работает и при открытом разделе. Несохранённые шкалы, теги и заметка остаются
+     черновиком раздела (SelfCare.onNavigate → stashWheel) и ждут на месте; в журнал они идут только после «+» */
+  t.addEventListener('click',function(){ go(t.dataset.go) });
 });
 document.getElementById('dayList').addEventListener('click',function(e){
   var b=e.target.closest('[data-open]'); if(!b) return;

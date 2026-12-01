@@ -593,9 +593,9 @@ var arcIdx=0, arcKey=null, pv={}, AK=null;
    раскрыто — всё сразу, без шестерёнки. В конце раздела те же линии сворачивают его вверх. Период раскрылся заново — свёрнуто */
 var arcSet=false;
 function M(k){ return typeof metricByKey==='function'?metricByKey(k):null }
-function lvN(m){ return isStep(m)?m.hi-m.lo+1:5 }
+function lvN(m){ return isStep(m)?m.hi-m.lo+1:((m.w&&m.w.length>=2)?m.w.length:5) }   // 01.12.2026: у плавной — сколько слов
 function lvRaw(m,i){ return isStep(m)?m.lo+i:SMIN+(i*20+10)/100*(SMAX-SMIN) }
-function lvOf(m,raw){ if(raw==null) return null; if(isStep(m)) return Math.round(raw)-m.lo; return Math.max(0,Math.min(4,Math.floor((raw-SMIN)/(SMAX-SMIN)*5))) }
+function lvOf(m,raw){ if(raw==null) return null; if(isStep(m)) return Math.round(raw)-m.lo; var n=lvN(m); return Math.max(0,Math.min(n-1,Math.floor((raw-SMIN)/(SMAX-SMIN)*n))) }
 function lvWord(m,i){ if(isStep(m)) return stepWord(m,m.lo+i); var w=(m.w||[])[i]; return w&&String(w).trim()?String(w).trim():String(i+1) }
 function lvF(m,i){ var n=lvN(m); return n>1?(isStep(m)?i/(n-1):(i+.5)/n):.5 }
 function zoneOf(m){ var g=goodOf(m), c=g==='less'?.2:g==='more'?.8:(typeof m.mid==='number'?m.mid:.5); return {l:c-.2,r:c+.2,g:g} }
@@ -610,20 +610,23 @@ function ringHtmlDp(m,i){
       '<i class="ar dn"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></i>'+
     '</button></div></div>';
 }
+/* v24 (Астамур 23.11.2026, 15:13: «новая дуга… нужно понять, что добавлять имя можно»): в поле новой дуги — призыв
+   «Назови дугу» и линия под ним, как у имени в шапке строки (v23); сбоку, пока дуга не выбрана, подпись прежняя — «Новая дуга» */
+var NEW_ARC_PH='Название';   // v26 (Астамур 15:37: «вместо „Назови дугу“ просто написать „Название“»)
+/* v27 (Астамур 23.11.2026, 15:55, выбор «А»): на этом экране везде «шкала» — заголовок «Шкалы», подпись «Новая шкала»,
+   подсказки и озвучка (aria-label) тоже; дуга — только то, как шкала нарисована. Так же в остальном Day */
 /* v45.2 (Астамур 24.11.2026, 01:01, скрин: «мусорное ведро цветом розовым, как текст „Удалить“ внизу»): справа от названия
    текущей шкалы — корзина, та же, что у продукта в Meal (BINI), цвет #FFD3DA как у «Удалить период». Она убирает шкалу из
    периода (с «Вернуть»), поэтому ссылка «Убрать из периода» внизу настроек снята — одна функция, одно место */
 var BIN_I='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15"/><path d="M9.6 7V5.2c0-.6.4-1 1-1h2.8c.6 0 1 .4 1 1V7"/><path d="M6.6 7l.8 11.6c.1 1 .9 1.7 1.8 1.7h5.6c1 0 1.7-.7 1.8-1.7L17.4 7"/><path d="M10.2 10.8v5.6M13.8 10.8v5.6"/></svg>';
 function factsHtml(ks){
-  var S=secByKey(cur);
-  return ks.map(function(k,i){
-    var title=esc(M(k).t);
-    if(i!==arcIdx) return '<button type="button" data-f="'+i+'"><span class="fT">'+title+'</span></button>';
-    return '<div class="dp-f dp-fcur"><span class="dp-fnw"><span class="fT">'+title+'</span>'+
-      '<button type="button" class="dp-fbin" data-dp-unscale="'+S.scales.indexOf(k)+'" aria-label="Убрать шкалу «'+title+'» из периода">'+BIN_I+'</button></span></div>';
-  }).join('')+(arcIdx===ks.length
-    ? '<div class="dp-f"><span class="fT">Выбери шкалу</span></div>'
-    : '<button type="button" data-f="'+ks.length+'"><span class="fT">Добавить шкалу</span></button>');
+  return ks.map(function(k,i){ var m=M(k);
+      return i===arcIdx?'<div class="dp-f dp-fcur"><span class="dp-fnw" data-v="'+esc(m.t)+'"><input type="text" class="fT dp-fname" id="dpArcName" maxlength="40" autocomplete="off" enterkeyhint="done" aria-label="Название шкалы" value="'+esc(m.t)+'">'+
+          '<button type="button" class="dp-fbin" data-dp-unscale="'+((secByKey(cur)||{}).scales||[]).indexOf(k)+'" aria-label="Убрать шкалу «'+esc(m.t)+'» из периода">'+BIN_I+'</button>'+
+          '</span></div>'   // v34: имя по ширине текста (как имя периода в шапке, v31); v37: без шестерёнки; v45.2: корзина справа от имени
+        :'<button type="button" data-f="'+i+'"><span class="fT">'+esc(m.t)+'</span></button>' }).join('')+
+    (arcIdx===ks.length?'<label class="dp-f dp-newf"><input type="text" class="fT dp-fname" id="dpNewArc" maxlength="40" autocomplete="off" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="dpSug" aria-label="Название новой шкалы" placeholder="'+NEW_ARC_PH+'"><span class="dp-ph" aria-hidden="true"><b>'+NEW_ARC_PH+'</b><i></i></span></label>'
+      :'<button type="button" data-f="'+ks.length+'"><span class="fT">Новая шкала</span></button>');
 }
 /* «добавить дугу» (Астамур 23.11.2026, по скрину «Сейчас»): пустая дорожка — та же, что у неотмеченной дуги на экране отметки
    (R, TRACK, CIRC из index.html), и пустой круг на месте кнопки, будто кнопки ещё нет. Класса .knob нет — ArcKnob её не трогает.
@@ -674,6 +677,7 @@ function arcFoldUp(){
       (function step(t){ if(!t0) t0=t; var f=D?Math.min(1,(t-t0)/D):1, e=1-Math.pow(1-f,3); sc.scrollTop=from+(to-from)*e; if(f<1) requestAnimationFrame(step) })(performance.now()) } }
   arcSetSync(true);
 }
+function fnFit(x){ var w=x&&x.parentNode; if(w&&w.classList&&w.classList.contains('dp-fnw')) w.setAttribute('data-v',x.value||x.placeholder||'') }
 function paintFacts(){ var t=document.getElementById('dpFacts'); if(t) t.innerHTML=factsHtml(arcKeys()) }
 /* предпросмотр: «хорошо» подсвечивает кнопку, строка ступени, на которой стоит дуга, подсвечена */
 function onPaint(i,raw){
@@ -741,7 +745,7 @@ function setShape(k,ns){
   if(ns.kind===o.kind&&(ns.origin===o.origin&&ns.top===o.top)){ renderArcEd(); return }
   var st=shapeStash[k]||(shapeStash[k]={sw:null,words:{}}), v, nm;
   if(o.kind==='step'){ for(v=m.lo;v<=m.hi;v++) st.words[v]=(m.w||[])[v-m.lo]||''; if(o.origin!=='mid') st.start=o.origin } else st.sw=(m.w||[]).slice();
-  if(ns.kind==='smooth') nm={k:k,t:m.t,w:(st.sw&&st.sw.length===5?st.sw:DEFAULT_W).slice()};
+  if(ns.kind==='smooth') nm={k:k,t:m.t,w:(st.sw&&st.sw.length>=2?st.sw:DEFAULT_W).slice()};
   else { var lo=ns.origin==='mid'?-ns.top:(ns.origin==='1'?1:0), w=[], shift=o.kind==='step'&&o.origin!=='mid'&&ns.origin!=='mid'&&o.origin!==ns.origin;
     for(v=lo;v<=ns.top;v++) w.push(shift?((m.w||[])[v-lo]||''):(st.words[v]||''));   // v41: 0 ↔ 1 — подписи остаются на своих строках
     nm={k:k,t:m.t,lo:lo,hi:ns.top,w:w} }
@@ -763,14 +767,18 @@ function setShape(k,ns){
 function renderArcEd(){
   var host=document.getElementById('dpArcEd'), S=secByKey(cur); if(!host||!S) return;
   var ks=arcKeys(), k=ks[arcIdx]; arcKey=k||null;
+  host.classList.toggle('dp-arced-new',!k);
   arcSetSync(false);   // v34
-  if(!k){ host.innerHTML=scaleChoices(S); return }
+  if(!k){ host.innerHTML=''; var ni=document.getElementById('dpNewArc'); if(ni&&document.activeElement===ni) renderSug(); return }
   var m=M(k), n=lvN(m), z=zoneOf(m), others=typeof scUse==='function'?scUse(k).filter(function(t){ return t!==S.t }):[];
   var rows='';
   /* v41 (Астамур 23.11.2026, 23:59): у шкалы по делениям «от начала» в первой строке вместо цифры — переключатель 0 | 1:
      с чего считать; цифры остальных строк идут следом */
   var sw01=isStep(m)&&m.lo>=0;
-  for(var i=0;i<n;i++) rows+='<div class="dp-lv" data-i="'+i+'">'+(sw01&&i===0?'<button type="button" class="dp-01'+(m.lo===1?' dp-on':'')+'" role="switch" aria-checked="'+(m.lo===1)+'" aria-label="Считать с единицы"><span class="dp-01z">0</span><span class="dp-01a">1</span></button>':'<span class="dp-lvn">'+(isStep(m)?numTxt(m,m.lo+i):i+1)+'</span>')+
+  /* 01.12.2026 (Астамур, скрин: «добавить» под ступенями): у плавной шкалы лишнюю ступень убирают свайпом влево (row-swipe.js),
+     как строки в Настройках; у «По делениям» число ступеней — счётчиком выше */
+  var sm=!isStep(m), canDel=sm&&n>2;
+  for(var i=0;i<n;i++) rows+='<div class="dp-lv'+(canDel?' swRow':'')+'" data-i="'+i+'">'+(canDel?'<button class="swDel" data-dp-dellv="'+i+'" hidden tabindex="-1" aria-hidden="true"></button>':'')+(sw01&&i===0?'<button type="button" class="dp-01'+(m.lo===1?' dp-on':'')+'" role="switch" aria-checked="'+(m.lo===1)+'" aria-label="Считать с единицы"><span class="dp-01z">0</span><span class="dp-01a">1</span></button>':'<span class="dp-lvn">'+(isStep(m)?numTxt(m,m.lo+i):i+1)+'</span>')+
     '<input type="text" maxlength="28" autocomplete="off" data-dp-w="'+i+'" value="'+esc((m.w||[])[i]||'')+'" placeholder="'+(isStep(m)?'без подписи — цифра':'слово')+'" aria-label="Ступень '+(i+1)+'">'+
     '<span class="dp-grab" data-dp-grab="'+i+'" role="button" aria-label="Перетащить ступень '+(i+1)+'"><i></i><i></i><i></i></span></div>';
   host.innerHTML=
@@ -778,14 +786,40 @@ function renderArcEd(){
     '<div class="dp-goodh"><span>Хорошо, когда?..</span></div>'+   // v28 (Астамур 16:11): вопрос вместо «Что хорошо», «Больше лучше» справа убрано — видно по кнопке
     '<div class="dp-zbar" id="dpZBar" role="slider" tabindex="0" aria-label="Зона «хорошо»" aria-valuetext="'+GOOD[z.g]+'" style="--zl:'+(z.l*100)+'%;--zr:'+(z.r*100)+'%'+ringVars()+'">'+
       '<span class="dp-zone" style="left:'+zLeft(z.l)+'"><b>хорошо</b></span></div>'+ticksHtml(m)+
-    '<div class="dp-zends"><span>'+esc(lvWord(m,0))+'</span><span>'+esc(lvWord(m,n-1))+'</span></div>'+
-    '<h3 class="dp-lvh">Ступени</h3>'+shapeHtml(m)+'<div class="dp-lvs" id="dpLvs">'+rows+'</div>';   // v45.2: «Убрать из периода» — корзина у названия
+    '<h3 class="dp-lvh">Ступени</h3>'+shapeHtml(m)+'<div class="dp-lvs" id="dpLvs">'+rows+'</div>'+
+    ((sm?n<SMOOTH_MAX:shapeOf(m).top<SC_TOP[shapeOf(m).origin][1])?'<button type="button" class="dp-chip dp-chip-add dp-lvadd" data-dp-addlv="1">＋ Добавить</button>':'');   // v45.2: «Убрать из периода» — корзина у названия
   if(AK) AK.paint(arcIdx);
 }
+/* «Новая дуга»: в поле названия — подсказки (✱ autocomplete) из готовых шкал; своё название — новая дуга */
+function sugList(q){
+  var S=secByKey(cur), have=(S&&S.scales)||[], low=String(q||'').trim().toLowerCase();
+  return ((typeof DB!=='undefined'&&DB.metrics)||[]).filter(function(m){ return m&&m.k&&have.indexOf(m.k)<0&&(!low||String(m.t).toLowerCase().indexOf(low)>=0) });
+}
+/* меню-подсказка лежит поверх страницы и видно его, только пока курсор в поле «Новая дуга» */
+function closeSug(){ var h=document.getElementById('dpArcEd'); if(h&&h.classList.contains('dp-arced-new')) h.innerHTML='' }
+function renderSug(){
+  var host=document.getElementById('dpArcEd'); if(!host) return;
+  var inp=document.getElementById('dpNewArc'), q=inp?inp.value.trim():'', list=sugList(q);
+  var exact=q&&((typeof DB!=='undefined'&&DB.metrics)||[]).some(function(m){ return String(m.t).trim().toLowerCase()===q.toLowerCase() });
+  host.innerHTML='<div class="dp-sug" id="dpSug" role="listbox" aria-label="Подсказки">'+
+    (q&&!exact?'<button type="button" class="dp-sugi dp-sug-new" role="option" data-dp-new="1"><b>Создать «'+esc(q)+'»</b><small>новая шкала</small></button>':'')+
+    list.map(function(m){ return '<button type="button" class="dp-sugi" role="option" data-dp-pick="'+esc(m.k)+'"><i class="dp-dot" style="background:'+esc(m.c||'#fff')+'"></i><span><b>'+esc(m.t)+'</b><small>'+GOOD[goodOf(m)]+'</small></span></button>' }).join('')+
+    (!q&&!list.length?'<p class="dp-arc-empty">Напиши название новой шкалы</p>':'')+'</div>';
+}
+/* v24: фокус сразу, в том же нажатии (раньше — через 60 мс, и iPhone не показывал клавиатуру). switchTo рисует поле сразу */
+function focusNew(){ var n=document.getElementById('dpNewArc'); if(n) try{ n.focus({preventScroll:true}) }catch(_){ n.focus() } }
 function addArc(k){
-  var S=secByKey(cur); if(!S||!M(k)||(typeof writeGuard==='function'&&writeGuard())) return;
+  var S=secByKey(cur); if(!S||(typeof writeGuard==='function'&&writeGuard())) return;
   S.scales=S.scales||[]; if(S.scales.indexOf(k)<0) S.scales.push(k);
   arcIdx=arcKeys().indexOf(k); store(); renderPeriod(); after();
+}
+function newArc(t){
+  t=String(t||'').trim(); if(!t) return;
+  var same=DB.metrics.filter(function(x){ return String(x.t).trim().toLowerCase()===t.toLowerCase() })[0];
+  if(same){ addArc(same.k); return }
+  var pal=typeof PALETTE!=='undefined'?PALETTE:['#fff'];
+  var mm={k:'u'+Date.now(),t:t,built:false,c:pal[DB.metrics.length%pal.length],w:DEFAULT_W.slice(),good:'more'};
+  DB.metrics.push(mm); addArc(mm.k);
 }
 /* v28 (Астамур 16:12): кнопка «хорошо» ходит с отступом ZI от краёв дорожки — как сверху и снизу (top/bottom 4 в CSS) */
 var ZI=4;
@@ -796,7 +830,12 @@ function zFrac(x,r){ return (x-r.left-ZI)/Math.max(1,r.width-2*ZI) }
 function ticksHtml(m){
   var n=lvN(m), h=''; if(n<2||n>21) return '';
   for(var i=0;i<n;i++) h+='<i style="left:'+zLeft(lvF(m,i))+'"></i>';
-  return '<div class="dp-ticks" aria-hidden="true">'+h+'</div>';
+  /* 01.12.2026 (Астамур, скрин: «вместо „нет“ и „очень“ на каждую чёрточку по цифре»): под каждой чёрточкой — номер ступени,
+     тот же, что в списке «Ступени» ниже (1…5, 0…10, −3…+3). Видно, напротив какой ступени стоит «хорошо».
+     Больше 11 ступеней — цифра через одну (крайние всегда), чтобы цифры не слипались */
+  var lb='', step=n>11?2:1;
+  for(var j=0;j<n;j++) if(j%step===0||j===n-1) lb+='<span style="left:'+zLeft(lvF(m,j))+'">'+esc(isStep(m)?numTxt(m,m.lo+j):String(j+1))+'</span>';
+  return '<div class="dp-ticks" aria-hidden="true">'+h+'</div><div class="dp-tnums" aria-hidden="true">'+lb+'</div>';
 }
 function zoneSet(f){
   var m=arcKey&&M(arcKey); if(!m) return;
@@ -829,7 +868,7 @@ function bindArcs(page){
     metric:function(i){ return M(arcKeys()[i]) },
     get:function(i){ var k=arcKeys()[i]; return k&&pv[k]!=null?pv[k]:null },
     set:function(i,v){ var k=arcKeys()[i]; if(k){ if(v==null) delete pv[k]; else pv[k]=v } },
-    onSwitch:function(i){ arcIdx=i; paintFacts(); AK.layout(); renderArcEd() },
+    onSwitch:function(i){ var a=document.activeElement; if(a&&a.classList&&a.classList.contains('dp-fname')) a.blur(); arcIdx=i; paintFacts(); AK.layout(); renderArcEd() },
     onPaint:onPaint});
   /* v40: пилюлю переключателя можно тащить вбок; отпустил — дотягивается до ближайшего варианта */
   page.addEventListener('pointerdown',function(ev){ var el=ev.target.closest('.dp-sw'); if(!el||(ev.pointerType==='mouse'&&ev.button)) return;
@@ -868,6 +907,9 @@ function bindArcs(page){
   }
   page.addEventListener('pointerup',up); page.addEventListener('pointercancel',up);
   page.addEventListener('keydown',function(ev){
+    if(ev.target.id==='dpNewArc'&&ev.key==='Enter'){ ev.preventDefault(); var q=ev.target.value.trim(), l=sugList(q);
+      var hit=l.filter(function(m){ return String(m.t).trim().toLowerCase()===q.toLowerCase() })[0]; if(hit) addArc(hit.k); else newArc(q); return }
+    if(ev.target.id==='dpArcName'&&ev.key==='Enter'){ ev.preventDefault(); ev.target.blur(); return }
     var zb=ev.target.id==='dpZBar'; if(!zb||(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')) return; ev.preventDefault();
     /* v28: шаг 0,1 с округлением; из «Меньше лучше» вправо и из «Больше лучше» влево — сразу в «Баланс»
        (раньше 0,8 − 0,1 давало 0,7 и снова «Больше лучше»: влево стрелкой было не уйти) */
@@ -876,15 +918,21 @@ function bindArcs(page){
     zoneSet(f); store(); after();
   });
   page.addEventListener('input',function(ev){
-    var t=ev.target;
+    var t=ev.target; if(t.id==='dpNewArc'){ renderSug(); return }
+    if(t.id==='dpArcName'){ fnFit(t); return }   // v34: поле по ширине текста, шестерёнка едет следом
     var m=M(arcKey); if(!m) return;
     if(t.dataset.dpW!=null){ var i=+t.dataset.dpW; m.w=(m.w||[]).slice(); m.w[i]=t.value; setLv(arcKey,i);
-      var e=document.querySelectorAll('#dpArcEd .dp-zends span'); if(e.length){ e[0].textContent=lvWord(m,0); e[1].textContent=lvWord(m,lvN(m)-1) } }
+    }
   });
-  page.addEventListener('focusin',function(ev){ var t=ev.target; if(t.dataset.dpW!=null&&arcKey) setLv(arcKey,+t.dataset.dpW) });
+  page.addEventListener('focusin',function(ev){ var t=ev.target; if(t.id==='dpNewArc'){ renderSug(); return } if(t.dataset&&t.dataset.dpW!=null&&arcKey) setLv(arcKey,+t.dataset.dpW) });
+  page.addEventListener('focusout',function(ev){ if(ev.target.id==='dpNewArc') setTimeout(function(){ var n=document.getElementById('dpNewArc'); if(!n||document.activeElement!==n) closeSug() },0) });
+  page.addEventListener('pointerdown',function(ev){ if(ev.target.closest('.dp-sugi')) ev.preventDefault() });   // нажатие на подсказку не уводит курсор из поля
   page.addEventListener('change',function(ev){
     var t=ev.target, m=M(arcKey); if(!m) return;
     if(t.dataset.dpW!=null){ var i=+t.dataset.dpW, v=t.value.trim(); if(!isStep(m)&&!v){ v=(typeof DEFAULT_W!=='undefined'&&DEFAULT_W[i])||String(i+1); t.value=v } m.w[i]=v; store(); after(); return }
+    if(t.id==='dpArcName'){ var nm=t.value.trim(), same=DB.metrics.filter(function(x){ return x!==m&&String(x.t).trim().toLowerCase()===nm.toLowerCase() })[0];
+      if(!nm||same){ t.value=m.t; fnFit(t); toast(!nm?'Напиши название шкалы':'Такое название уже есть: '+nm); return }
+      m.t=nm; store(); after() }
   });
 }
 /* v24 (Астамур 23.11.2026, 15:14: «новый тег… сразу вписывать там имя при нажатии… а не поп-ап»): «＋ Тег» сам становится
@@ -895,17 +943,17 @@ function tagsHtml(S){
   return (S.tags||[]).map(function(t,i){ return '<span class="dp-chip">'+esc(t)+'<button type="button" data-dp-untag="'+i+'" aria-label="Убрать тег '+esc(t)+'">×</button></span>' }).join('');
 }
 function paintTags(S){
-  var box=block()&&block().querySelector('.dp-chips'), add=box&&box.querySelector('.dp-chip-add'); if(!add) return;
+  var add=block()&&block().querySelector('.dp-chip-add[data-dp="tag"]'), box=add&&add.parentNode; if(!add) return;   // 01.12.2026: «＋ Добавить» ступень тоже .dp-chip-add — ищем именно кнопку тега
   [].slice.call(box.querySelectorAll('.dp-chip:not(.dp-chip-add):not(.dp-chip-in)')).forEach(function(x){ x.remove() });
   add.insertAdjacentHTML('beforebegin',tagsHtml(S));
 }
 function tagOpen(){
-  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add'), i=l&&l.querySelector('input'); if(!i) return;
+  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add[data-dp="tag"]'), i=l&&l.querySelector('input'); if(!i) return;
   b.hidden=true; l.hidden=false; i.value=''; l.setAttribute('data-v','');   // v29: пилюля снова по ширине «Название»
   try{ i.focus({preventScroll:true}) }catch(_){ i.focus() }   // в том же нажатии — иначе iPhone не покажет клавиатуру
 }
 function tagClose(){
-  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add'), i=l&&l.querySelector('input'); if(!l||l.hidden) return;
+  var p=block(), l=p&&p.querySelector('.dp-chip-in'), b=p&&p.querySelector('.dp-chip-add[data-dp="tag"]'), i=l&&l.querySelector('input'); if(!l||l.hidden) return;
   if(i) i.value=''; l.setAttribute('data-v','');     // сначала пусто: потеря фокуса ниже второй раз тег не запишет
   var back=i&&document.activeElement===i;
   l.hidden=true; if(b){ b.hidden=false; if(back) try{ b.focus({preventScroll:true}) }catch(_){} }
@@ -1145,25 +1193,39 @@ function bind(){
     var S=secByKey(cur); if(!S) return; var si=secs().indexOf(S), b;
     if(ev.target.closest('[data-dp-knob]')) return;
     if((b=ev.target.closest('#dpGoal .hf-drum-item'))){ if(GD&&GD.get('g')==='add-custom'&&+b.dataset.i===goalOpts().length-1) goalOpen(); return }   // v30: докрутил и нажал — поле на месте
-    if((b=ev.target.closest('#dpFacts [data-f]'))){ AK.switchTo(+b.dataset.f); return }
-    if((b=ev.target.closest('[data-scale-choice]'))){ addArc(b.dataset.scaleChoice); return }
+    if((b=ev.target.closest('#dpFacts [data-f]'))){ AK.switchTo(+b.dataset.f); if(arcIdx===arcKeys().length) focusNew(); return }
+    if((b=ev.target.closest('[data-dp-pick]'))){ addArc(b.dataset.dpPick); return }
+    if(ev.target.closest('[data-dp-new]')){ var ni=document.getElementById('dpNewArc'); newArc(ni&&ni.value); return }
     if((b=ev.target.closest('[data-dp-unscale]'))){ var i=+b.dataset.dpUnscale, k=S.scales[i];
       delUndo('Шкала убрана из «'+S.t+'»',function(){ S.scales.splice(i,1) },function(){ S.scales.splice(i,0,k) },function(){ renderPeriod(); after() }); return }
     if((b=ev.target.closest('[data-dp-untag]'))){ var j=+b.dataset.dpUntag, t=S.tags[j];
       delUndo('Тег «'+t+'» убран из «'+S.t+'»',function(){ S.tags.splice(j,1) },function(){ S.tags.splice(j,0,t) },function(){ renderPeriod(); after() }); return }
     if((b=ev.target.closest('.dp-01'))){ if(Date.now()-swT<400) return; flip01(b); return }   // v43: 0 / 1
     if((b=ev.target.closest('.dp-sw>button'))){ if(Date.now()-swT<400) return; var sw=b.parentNode; swPick(sw,[].indexOf.call(sw.querySelectorAll('button'),b)); return }   // v40
+    /* 01.12.2026: «Добавить» под ступенями. Старые отметки остаются со своими словами (convertRecs → m.past), новые — по новому виду */
+    if((b=ev.target.closest('[data-dp-addlv]'))){ var am2=arcKey&&M(arcKey); if(!am2||(typeof writeGuard==='function'&&writeGuard())) return;
+      if(isStep(am2)){ var sh2=shapeOf(am2); sh2.top+=1; setShape(arcKey,sh2); return }
+      if(am2.w.length>=SMOOTH_MAX) return; convertRecs(arcKey,{kind:'smooth'}); am2.w=am2.w.slice(); am2.w.push(''); delete pv[arcKey]; store();
+      /* 01.12.2026 (Астамур, скрины: после «Добавить» экран прыгал к «Хорошо, когда?..», новое поле уходило под клавиатуру):
+         перерисовка не сбрасывает прокрутку, а новая строка сразу встаёт в верхние 40 % экрана — выше любой клавиатуры iPhone.
+         Не ждём сообщения о клавиатуре: оно приходит не всегда */
+      var sc2=scr(), y2=sc2?sc2.scrollTop:0; renderPeriod(); if(sc2) sc2.scrollTop=y2; after();
+      var ni2=document.querySelector('#dpLvs [data-dp-w="'+(am2.w.length-1)+'"]');
+      if(ni2){ try{ ni2.focus({preventScroll:true}) }catch(_){ ni2.focus() }
+        if(sc2){ var rr=ni2.closest('.dp-lv').getBoundingClientRect(), want=Math.round(window.innerHeight*.4), d2=rr.bottom-want;
+          if(d2>0){ try{ sc2.scrollTo({top:sc2.scrollTop+d2,behavior:'smooth'}) }catch(_){ sc2.scrollTop+=d2 } } } }
+      return }
+    if((b=ev.target.closest('[data-dp-dellv]'))){ var am3=arcKey&&M(arcKey); if(!am3||isStep(am3)||am3.w.length<=2||(typeof writeGuard==='function'&&writeGuard())) return;
+      var di=+b.dataset.dpDellv, k3=arcKey, before=am3.w.slice(), past0=JSON.stringify(am3.past||null);
+      delUndo('Ступень «'+(before[di]||String(di+1))+'» убрана',function(){ convertRecs(k3,{kind:'smooth'}); am3.w=before.slice(); am3.w.splice(di,1) },
+        function(){ am3.w=before; var p0=JSON.parse(past0); if(p0) am3.past=p0; else delete am3.past },function(){ delete pv[k3]; renderPeriod(); after() }); return }
     if((b=ev.target.closest('[data-dp-top]'))){ var am=arcKey&&M(arcKey); if(!am) return; var sh=shapeOf(am); sh.top+=+b.dataset.dpTop; setShape(arcKey,sh); return }   // v39: число делений
     if(!(b=ev.target.closest('[data-dp]'))) return;
     var a=b.dataset.dp;
     if(a==='arcset'){ toggleArcSet(); return }   // v37: строка «Шкалы»
     if(a==='arcfold'){ if(arcSet) arcFoldUp(); else toggleArcSet(); return }   // v37.2: линии в строке «Теги»: свёрнуто — раскрыть, раскрыто — свернуть вверх
     if(a==='fold'){ foldUp(); return }
-    if(a==='newarc'){
-      if(arcIdx!==arcKeys().length) AK.switchTo(arcKeys().length);
-      var choice=page.querySelector('[data-scale-choice]');
-      if(choice) choice.focus();
-    }
+    if(a==='newarc'){ if(arcIdx!==arcKeys().length) AK.switchTo(arcKeys().length); focusNew() }
     else if(a==='tag') tagOpen();
     else if(a==='delete'){ if(typeof writeGuard==='function'&&writeGuard()) return;
       var at=si, nm=S.t;
