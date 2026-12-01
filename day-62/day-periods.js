@@ -1148,8 +1148,15 @@ function bind(){
     /* 01.12.2026: «Добавить» под ступенями. Старые отметки остаются со своими словами (convertRecs → m.past), новые — по новому виду */
     if((b=ev.target.closest('[data-dp-addlv]'))){ var am2=arcKey&&M(arcKey); if(!am2||(typeof writeGuard==='function'&&writeGuard())) return;
       if(isStep(am2)){ var sh2=shapeOf(am2); sh2.top+=1; setShape(arcKey,sh2); return }
-      if(am2.w.length>=SMOOTH_MAX) return; convertRecs(arcKey,{kind:'smooth'}); am2.w=am2.w.slice(); am2.w.push(''); delete pv[arcKey]; store(); renderPeriod(); after();
-      var ni2=document.querySelector('#dpLvs [data-dp-w="'+(am2.w.length-1)+'"]'); if(ni2) try{ ni2.focus({preventScroll:true}) }catch(_){ ni2.focus() }   // подъём над клавиатурой делает day-keyboard.js — без второго рывка
+      if(am2.w.length>=SMOOTH_MAX) return; convertRecs(arcKey,{kind:'smooth'}); am2.w=am2.w.slice(); am2.w.push(''); delete pv[arcKey]; store();
+      /* 01.12.2026 (Астамур, скрины: после «Добавить» экран прыгал к «Хорошо, когда?..», новое поле уходило под клавиатуру):
+         перерисовка не сбрасывает прокрутку, а новая строка сразу встаёт в верхние 40 % экрана — выше любой клавиатуры iPhone.
+         Не ждём сообщения о клавиатуре: оно приходит не всегда */
+      var sc2=scr(), y2=sc2?sc2.scrollTop:0; renderPeriod(); if(sc2) sc2.scrollTop=y2; after();
+      var ni2=document.querySelector('#dpLvs [data-dp-w="'+(am2.w.length-1)+'"]');
+      if(ni2){ try{ ni2.focus({preventScroll:true}) }catch(_){ ni2.focus() }
+        if(sc2){ var rr=ni2.closest('.dp-lv').getBoundingClientRect(), want=Math.round(window.innerHeight*.4), d2=rr.bottom-want;
+          if(d2>0){ try{ sc2.scrollTo({top:sc2.scrollTop+d2,behavior:'smooth'}) }catch(_){ sc2.scrollTop+=d2 } } } }
       return }
     if((b=ev.target.closest('[data-dp-dellv]'))){ var am3=arcKey&&M(arcKey); if(!am3||isStep(am3)||am3.w.length<=2||(typeof writeGuard==='function'&&writeGuard())) return;
       var di=+b.dataset.dpDellv, k3=arcKey, before=am3.w.slice(), past0=JSON.stringify(am3.past||null);
