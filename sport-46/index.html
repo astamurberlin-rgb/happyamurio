@@ -1078,6 +1078,9 @@ button.tpNm{display:block;min-width:0;padding:4px 0;text-align:left;background:n
 .happy-app-link+.happy-app-link{border-top:1px solid rgba(255,255,255,.18)}
 .happy-app-name{flex:1;color:inherit;font-size:16px;font-weight:600;text-decoration:none;padding:14px 0}
 .happy-app-link.is-off .happy-app-name{opacity:.6}
+/* Для разработчика: карточки и «Скрыть раздел» не слипаются (Астамур 01.12.2026) */
+.happy-settings section[data-happy-section="developer"] :is(.card,.happy-card)+:is(.card,.happy-card){margin-top:12px}
+.happy-settings section[data-happy-section="developer"]>.happy-actions:last-child{margin-top:16px!important}
 /* Lab 10.11.2026 18:50 · Аудит интерфейса, решения «Да» (номера — как на странице аудита). Loaded last. */
 /* 9. Bottom of the workout: «Добавить упражнение», note, «Завершить тренировку». The rest is in «⋯». */
 .active-workout>[data-action="save-template"],.active-workout>.discard-active{display:none!important}
@@ -5324,9 +5327,9 @@ async function downloadData(){
   }catch(e){toast(e.name==='AbortError'?'Сохранение отменено':e.message)}
 }
 const sportTransferProfile=renderProfile;
-renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.1">${sportVersionFooter()}</footer>`};
+renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.2">${sportVersionFooter()}</footer>`};
 // Update 38.3: version line comes from the shared release-notes module (date, time, author of the latest entry); plain label if the module is absent.
-function sportVersionFooter(){const label='Happy Sport · Update 46.1';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
+function sportVersionFooter(){const label='Happy Sport · Update 46.2';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
 
 /* One set at a time, shared by exercise settings and workout templates. */
 const setPlanDrafts=new Map();let setPlanSerial=0;
@@ -6751,7 +6754,7 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "46.1", "date": "2026-12-01", "author": "Claude", "changes": ["Итог тренировки, запись журнала и таймер упражнения показывают подход той же строкой, что и тренировка: 16, единицы рядом с числом, без переноса.", "В ⋯ упражнения появились «Инструкции» и «История»: карточка упражнения открывается сразу на нужном разделе.", "Лист тренировки: значок тренировки перед названием; «Редактировать» справа в строке «Упражнения», в правке там же «Готово» вместо ✓ в круге.", "Карточки упражнений раскрываются и сворачиваются плавно, картинки, названия и ⋯ больше не прыгают.", "Между числом, «×» и следующим числом одинаковый небольшой отступ: у времени «10:00» больше нет пустоты перед числом.", "Три и четыре значения: единицы рядом с каждым числом («60 кг × 10 повт.  0:45 м:с»), без подписей над столбцами.", "Числа подходов одного упражнения стоят ровно в столбик: кг под кг, повторы под повторами; длинное значение просто раздвигает строку.", "Пока идёт перерыв, его плашка «перерыв 1:00» и дуга времени вокруг галочки зелёные, как виджет перерыва."]},
+const sportReleases=[{"version": "46.2", "date": "2026-12-01", "author": "Claude", "changes": ["«Для разработчика» в настройках: карточки больше не слипаются. «История Strong» под своей подписью одной строкой, «Заполнить примером» и «Убрать пример» — строками, «Скрыть раздел» отделена от карточки."]},{"version": "46.1", "date": "2026-12-01", "author": "Claude", "changes": ["Итог тренировки, запись журнала и таймер упражнения показывают подход той же строкой, что и тренировка: 16, единицы рядом с числом, без переноса.", "В ⋯ упражнения появились «Инструкции» и «История»: карточка упражнения открывается сразу на нужном разделе.", "Лист тренировки: значок тренировки перед названием; «Редактировать» справа в строке «Упражнения», в правке там же «Готово» вместо ✓ в круге.", "Карточки упражнений раскрываются и сворачиваются плавно, картинки, названия и ⋯ больше не прыгают.", "Между числом, «×» и следующим числом одинаковый небольшой отступ: у времени «10:00» больше нет пустоты перед числом.", "Три и четыре значения: единицы рядом с каждым числом («60 кг × 10 повт.  0:45 м:с»), без подписей над столбцами.", "Числа подходов одного упражнения стоят ровно в столбик: кг под кг, повторы под повторами; длинное значение просто раздвигает строку.", "Пока идёт перерыв, его плашка «перерыв 1:00» и дуга времени вокруг галочки зелёные, как виджет перерыва."]},
  {"version": "46", "date": "2026-12-01", "author": "Claude", "changes": ["Таймер упражнения и отдельный таймер — круглый циферблат во весь экран: Старт и Сброс словами, ⋯ открывает настройки, смахнуть вниз — назад. Свёрнутый таймер идёт дальше в плашке над меню.", "Подходы и перерывы везде выглядят одинаково: в тренировке, в карточке до старта, в «Настроить», в итоге и журнале. Перерыв — отдельная строка, внизу «+ Перерыв | + Подход». У плавания «Заплыв».", "Строка подхода 16, единицы стоят рядом с числом, галочка у правого края.", "Новая тренировка: поиск и каталог прямо в листе, фильтр рядом с поиском. «Редактировать» правит тренировку в том же листе, готово — ✓ в белом круге.", "У отдельного таймера под кнопками три ссылки: История, Сохранить, Настроить. Окно сброса на фоне выбранной темы."]},
  {"version": "45.23", "date": "2026-11-28", "author": "Codex", "changes": ["Шапка тренировки, полоска «Продолжить», листы, подсказки и заголовки истории используют цвета темы. Обе кнопки добавления упражнения подхватывают выбранный цвет кнопок.", "Действия таймера открываются обычным меню.", "В таблице замеров фон закреплённых ячеек следует теме."]},
  {"version": "45.22", "date": "2026-11-28", "author": "Codex", "changes": ["Окно подтверждения сброса использует фон выбранной темы и в таймерах упражнения, и в свободном таймере."]},
@@ -8155,7 +8158,7 @@ async function sportStrongConfirm(event){
   sportStrongPreview=null;closeSheet();goto('profile');toast('История добавлена');
  }catch(e){sportStrongMessage(e.message)}finally{sportStrongBusy=false;}
 }
-const sportStrongProfile=renderProfile;renderProfile=function(){return sportStrongProfile()+`<div class="happy-card"><b>Добавить историю Strong</b><p class="happy-note">Отдельное добавление тренировок с предпросмотром, без замены плана.</p><div class="happy-actions"><button class="happy-button" data-strong="open">Выбрать историю</button></div></div>`};
+const sportStrongProfile=renderProfile;renderProfile=function(){return sportStrongProfile()+`<div class="happy-card"><button type="button" class="happy-button" data-strong="open">Добавить историю Strong<small>Отдельно, с предпросмотром, без замены плана.</small></button></div>`};
 document.addEventListener('click',async e=>{const action=e.target.closest?.('[data-strong]')?.dataset.strong;if(!action)return;try{if(action==='open')sportStrongOpen();if(action==='preview')await sportStrongBuildPreview();if(action==='confirm')await sportStrongConfirm(e);}catch(err){sportStrongMessage(err.message);toast(err.message)}});
 const sportStrongCloseSheet=closeSheet;closeSheet=function(...args){sportStrongInvalidate();return sportStrongCloseSheet(...args)};
 document.addEventListener('change',event=>{if(['sport-strong-file','sport-strong-decisions'].includes(event.target?.id)){sportStrongInvalidate();sportStrongMessage('Файл изменён. Нажми «Проверить выбранные файлы» заново.');}});
@@ -8399,7 +8402,7 @@ const SportSample=(()=>{
  function card(){
   if(!allowed())return null;
   const box=document.createElement('div');
-  box.innerHTML='<div class="settings-section">Пример Amurio</div><div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button></div><p class="happy-note">Вымышленная история на 9 месяцев: тренировки, прогулки, плавание и замеры тела. Только для тестового аккаунта и только в пустой журнал.</p></div>';
+  box.innerHTML='<div class="settings-section">Пример Amurio</div><div class="happy-card"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button><p class="happy-note">Вымышленная история на 9 месяцев: тренировки, прогулки, плавание и замеры тела. Только для тестового аккаунта и только в пустой журнал.</p></div>';
   return [...box.children];
  }
  document.addEventListener('click',e=>{
@@ -8470,13 +8473,13 @@ function sportSettingsLayout(html){
   if(pendingLabel&&(n.matches('.happy-card')||n.matches('.card'))){place('app',label(pendingLabel),n);pendingLabel=null;continue;}
   if(n.matches('footer.happy-version')){place('version',n);continue;}
   if(n.querySelector?.('[data-action="release-history"]')){place('version',n);continue;}
-  if(n.querySelector?.('[data-strong]')){place('developer',n);continue;}
+  if(n.querySelector?.('[data-strong]')){place('developer',label('История Strong'),n);continue;}   // своя подпись, а не хвост «Датчиков» (Астамур 01.12.2026: «кнопки слиплись»)
   n.setAttribute?.('data-settings-unmapped','');place('app',n);
  }
  if(pendingLabel)place('app',label(pendingLabel));
  // Blocks inside a group are (label, cards…) runs; order them the same way in every release.
  // Sport 44.5 (19.11.2026): оформление выбирается в «Настроить тему» под «Настроить цели» (appearance-carousels.js) — здесь его больше нет.
- const order={app:['Оформление','Главная','Создать','Таймер','Датчики','Настройки тренировок','Иконки'],data:['Мои данные'],developer:['Резервная копия','Датчики','Иконки']};
+ const order={app:['Оформление','Главная','Создать','Таймер','Датчики','Настройки тренировок','Иконки'],data:['Мои данные'],developer:['Резервная копия','История Strong','Датчики','Иконки']};
  for(const group of Object.keys(order)){
   const runs=[];for(const n of groups[group]){if(n.matches('.settings-section')||!runs.length)runs.push([n]);else runs.at(-1).push(n);}
   const rank=run=>{const i=order[group].indexOf(run[0].matches('.settings-section')?text(run[0]):'');return i<0?order[group].length:i};
