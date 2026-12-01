@@ -131,6 +131,25 @@ with sync_playwright() as p:
     check("о ней сказано одной строкой", "другом устройстве" in page.evaluate("()=>CH.meal.msgs.filter(m=>m.who==='bot').map(m=>m.html||'').join(' ')"))
     check("о снятом вопросе сказано", "Снял вопрос" in page.evaluate("()=>CH.meal.msgs.filter(m=>m.who==='bot').map(m=>m.html||'').join(' ')"))
 
+    # Meal 34.45 · замер и дата числом из очереди (Астамур 01.12.2026): замер — в «Замеры тела» днём диктовки; без стороны — вопрос
+    # кнопками, очередь ждёт; «10 ноября в 08:15» — на 10 ноября, а не на сегодня
+    INBOX.append({"id": 212, "created_at": "2026-11-23T09:00:00+00:00", "raw_text": "Замер: талия 92 см"})
+    INBOX.append({"id": 213, "created_at": "2026-11-23T09:01:00+00:00", "raw_text": "Сок 120 г"})
+    INBOX.append({"id": 214, "created_at": "2026-11-23T09:02:00+00:00", "raw_text": "10 ноября в 08:15: банан 1 штука"})
+    INBOX.append({"id": 215, "created_at": "2026-11-23T09:03:00+00:00", "raw_text": "Замер: бицепс 38 см"})   # свежая — её вопрос первым
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    BODY = "()=>{const l=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list;const m=l.find(x=>x.date==='2026-11-23');const b=MealBot.state(CH.meal).bodyAsk;return {v:m?m.values:{},ask:b?b.inbox:null,pend:MealBot.state(CH.meal).pend.length}}"
+    recs, body = page.evaluate(RECS), page.evaluate(BODY); out["body"] = {"recs": recs, "body": body, "done": sorted(done)}
+    check("замер из диктовки записан в «Замеры тела» днём диктовки, в дневник еды не попал", body["v"].get("waist") == 92 and 212 in done and not any("тали" in r["n"].lower() for r in recs), (body, sorted(done)))
+    check("дата числом из диктовки: банан записан на 10 ноября, 08:15", has(recs, "банан", 118, "2026-11-10", "08:15") == 1 and 214 in done, recs)
+    check("бицепс без стороны: вопрос задан, диктовка не закрыта, сок ждёт", body["ask"] == 215 and 215 not in done and body["pend"] == 0 and 213 not in done, (body, sorted(done)))
+    check("кнопка «Левый»", page.evaluate(TAP, "Левый")); page.wait_for_timeout(1500)
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    body = page.evaluate(BODY)
+    check("после ответа бицепс левый записан, диктовка закрыта, подан вопрос о соке", body["v"].get("bicepsL") == 38 and 215 in done and body["ask"] is None and body["pend"] >= 1, (body, sorted(done)))
+    page.evaluate("""()=>{const m={id:'m'+(++CH.meal.seq),who:'me',kind:'text',text:'пропусти'};CH.meal.msgs.push(m);const h=MealBot.reply(CH.meal,m);CH.meal.msgs.push({who:'bot',kind:'reply',html:h})}""")
+    page.wait_for_timeout(1200)
+
     # другое устройство: сервер уже отдал диктовки первому — второму нечего писать
     ctx2 = b.new_context(viewport={"width": 393, "height": 852}, locale="ru-RU", timezone_id="Europe/Moscow")
     ctx2.route(BACKEND + "/**", lambda route, request: handle(route, request, "B")); ctx2.route(BACKEND + "/rest/v1/rpc/meal_inbox_*", inbox); libraries(ctx2)

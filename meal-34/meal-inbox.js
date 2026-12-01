@@ -43,8 +43,8 @@ var MealInbox=(function(){
   function old(r){ var t=new Date(r.created_at).getTime(); return isFinite(t)&&Date.now()-t>OLD }
   function msgOf(r,extra){ var m={kind:'text',text:r.raw_text,eaten:true,at:r.created_at,inbox:r.id}; if(old(r)) m.noAsk=1; if(extra) Object.keys(extra).forEach(function(k){ m[k]=extra[k] }); return m }
   function S(){ return MealBot.state(CH.meal) }
-  function blocked(){ var s=S(); return !!(s.pend.length||s.ask||s.offer) }
-  function openIds(){ var s=S(), o={}; s.pend.forEach(function(q){ if(q.line&&q.line.inbox) o[q.line.inbox]=1 }); if(s.offer&&s.offer.inbox) o[s.offer.inbox]=1; return o }
+  function blocked(){ var s=S(); return !!(s.pend.length||s.ask||s.offer||s.bodyAsk) }   // bodyAsk — вопрос о замере («бицепс 38 — какой?»), 01.12.2026
+  function openIds(){ var s=S(), o={}; s.pend.forEach(function(q){ if(q.line&&q.line.inbox) o[q.line.inbox]=1 }); if(s.offer&&s.offer.inbox) o[s.offer.inbox]=1; if(s.bodyAsk&&s.bodyAsk.inbox) o[s.bodyAsk.inbox]=1; return o }
   function give(r,replay){
     var chat=CH.meal;
     chat.msgs.push({id:'m'+(++chat.seq),who:'me',kind:'text',text:'Шорткат, '+dm(r.created_at)+hm(r.created_at)+': '+r.raw_text,inbox:r.id});
@@ -68,6 +68,10 @@ var MealInbox=(function(){
     queue.forEach(function(r){
       if(stateOf(r.id)!=='fed'||!old(r)) return;
       var mine=s.pend.filter(function(q){ return q.line&&q.line.inbox===r.id }), off=!!(s.offer&&s.offer.inbox===r.id);
+      if(s.bodyAsk&&s.bodyAsk.inbox===r.id){   // вопрос о замере по старой диктовке — тоже снять
+        var bn=s.bodyAsk.segs.map(function(x){ return x.pl.name+' '+String(x.v).replace('.',',') }).join('», «'); s.bodyAsk=null;
+        chat.msgs.push({who:'bot',kind:'reply',html:'<p class="mlHint">Снял вопрос по диктовке от '+dm(r.created_at)+hm(r.created_at)+': она старше трёх дней. Не записал замер: «'+esc(bn)+'». Если нужно, скажи его здесь со стороной и днём.</p>'});
+        told++ }
       if(!mine.length&&!off) return;
       var names=mine.map(function(q){ var l=q.line; return String(l.name||l.spoken||l.raw||'').replace(/\s+/g,' ').trim() }).filter(Boolean);
       if(off&&!names.length) names.push(String(s.offer.raw||r.raw_text).replace(/\s+/g,' ').trim());
