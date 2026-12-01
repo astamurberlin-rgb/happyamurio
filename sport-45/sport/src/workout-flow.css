@@ -393,3 +393,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit{display:inline!important;font-size:0!important}
 .plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit::after{content:"мин";font-size:14px;font-weight:400;color:var(--happy-muted)}
 .plan-set-list .set-line.wf-note:not(.set-two):not(.set-one2):has(input[data-plan-value=seconds]){--set-cols:minmax(0,1fr) 104px 0px!important}
+/* 16. Два значения — единицы рядом с числом (01.12.2026). */
+:is(.plan-set-list,.set-rows):has(>.set-line.wf-u1,>*>.set-line.wf-u1)>.set-units-one2{display:none!important}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input .sport-metric-unit{display:inline!important;flex:none;padding:0!important;margin:0 0 0 4px!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input{display:inline-flex!important;align-items:baseline;justify-content:flex-end!important;width:auto!important}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .set-metric{width:auto!important;justify-self:end}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input input{flex:none!important;min-width:0!important;padding:0!important;text-align:right!important}

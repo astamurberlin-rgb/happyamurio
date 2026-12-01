@@ -782,3 +782,20 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('#wf-tpl-form [
   new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fit);}).observe(document.documentElement,{childList:true,subtree:true});
   addEventListener('resize',()=>{if(!q)q=requestAnimationFrame(fit);});
 })();
+
+/* 16. Два значения — единицы в строке рядом с числом, без подписей над столбцами (Астамур 01.12.2026:
+ *     «1 Заплыв 0000 м × 10:00 м:с» помещается). Везде, где строка подхода с двумя значениями: тренировка, правка,
+ *     «Настроить» без галочек. Где справа галочка (тренировка, итог, журнал) — не влезает, там единицы сверху. Ширина поля — по числу (или по тусклым нулям), чтобы единица стояла вплотную. */
+function wfFitInput(i){const n=Math.max(String(i.value||'').length,String(i.getAttribute('placeholder')||'').length,1);i.style.setProperty('width',`calc(${n}ch + 2px)`,'important');}
+function wfUnitsInline(root=document){
+ root.querySelectorAll?.('.set-line.set-one2:not(.wf-u1)').forEach(row=>{
+  const last=String(row.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'0px';
+  // С галочкой справа (тренировка, итог) в строку не влезает — «Подход» обрезается. Там единицы остаются сверху.
+  if(!/^(0|0px)$/.test(last))return;
+  row.classList.add('wf-u1');
+  row.style.setProperty('--set-cols',`minmax(0,1fr) auto 14px auto ${last}`);
+  row.querySelectorAll('.set-metric').forEach(c=>{const u=c.querySelector('.sport-metric-unit');if(u&&c.querySelector('[data-plan-value="seconds"],[data-set-time],.set-time-metric')||u&&c.matches('.set-time-metric'))u.textContent='м:с';c.querySelectorAll('input').forEach(wfFitInput);});
+ });
+}
+{const applyBeforeInline=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeInline(root);wfUnitsInline(document);};}
+for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.wf-u1 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
