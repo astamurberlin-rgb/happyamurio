@@ -9,7 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const sequential=process.argv.includes('--user50');
+const editing=process.argv.includes('--edit');
+const sequential=editing||process.argv.includes('--user50');
+const setName=editing?'edit':'user50';
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
 const html=read('index.html');
@@ -136,18 +138,19 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
       const first={reply:grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
       const id=index+1;
       const result={...changes(before,first),wrote:first.wrote};
-      const options={5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const undone=editing?[3,12,18,20]:[50];
       const choice=options[id];
       if(choice){
         await press(choice);
         result.then=changes(first.saved,{reply:grab().at(-1),saved:persisted()});
       }
-      if(id===50){
+      if(undone.includes(id)){
         await press('Отменить');
-        assert.deepEqual(persisted(),before,'отмена отметки времени');
+        assert.deepEqual(persisted(),before,'отмена · '+input);
         result.undoRestored=true;
       }
-      assert.deepEqual(result,expected.user50[id],id+' · '+input);
+      assert.deepEqual(result,expected[setName][id],id+' · '+input);
       results.push(id);
     }
     return results;
@@ -171,10 +174,10 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
 }
 try{
   if(sequential){
-    const phrases=fs.readFileSync(path.join(here,'user50.txt'),'utf8').trimEnd().split('\n');
-    const ids=await trial(['user50'],phrases);
-    assert.deepEqual(ids.map(String),Object.keys(expected.user50));
-    console.log(`Фразы Астамура: ${ids.length} из ${phrases.length}`);
+    const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
+    const ids=await trial([setName],phrases);
+    assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
+    console.log(`${editing?'Поправки записей':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;

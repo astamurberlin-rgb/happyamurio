@@ -264,5 +264,97 @@ const DayChatMarks = (() => {
     }};
   }
 
-  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration};
+  /* Уже сохранённые отметки шкалы за день: разделы и отметки «Сейчас». */
+  function marksOf(date, key) {
+    const found = [];
+    for (const section of sections(date)) {
+      const value = DB.days[date]?.cp?.[section.k]?.[key];
+      if (Number.isFinite(value)) found.push({section, value});
+    }
+    for (const moment of HappyCare.readDay(DB, date).checkins || []) {
+      const value = moment.metricValues?.[key];
+      if (Number.isFinite(value)) found.push({section:current(), value, moment:copy(moment)});
+    }
+    return found;
+  }
+
+  function tagsOf(date) {
+    const found = [];
+    for (const section of sections(date)) {
+      for (const [tag, on] of Object.entries(DB.days[date]?.cp?.[section.k]?.tags || {})) if (on) found.push({section, tag});
+    }
+    for (const moment of HappyCare.readDay(DB, date).checkins || []) {
+      for (const [tag, on] of Object.entries(moment.tags || {})) if (on) found.push({section:current(), tag, moment:copy(moment)});
+    }
+    return found;
+  }
+
+  function removeTag(date, row) {
+    check(date);
+    const owner = DayData.account.current()?.uid;
+    const now = {t:nowHM(), ms:Date.now()}, visit = {id:HappyCare.uid()};
+    if (row.moment) {
+      const find = () => HappyCare.dayData(DB, date).checkins;
+      let saved;
+      changeDay(date, () => {
+        const list = find(), index = list.findIndex(m => m.id === row.moment.id);
+        if (index < 0 || !same(list[index], row.moment)) throw Error('Эта отметка уже изменилась.');
+        const edited = copy(list[index]);
+        delete edited.tags[row.tag];
+        list[index] = saved = edited;
+      });
+      return {undo() {
+        if (DayData.account.current()?.uid !== owner) throw Error('Эта отметка принадлежит другому аккаунту.');
+        changeDay(date, () => {
+          const list = find(), index = list.findIndex(m => m.id === row.moment.id);
+          if (index < 0 || !same(list[index], saved)) throw Error('Эта отметка уже изменилась.');
+          list[index] = copy(row.moment);
+        });
+      }};
+    }
+    const key = row.section.k, before = copy(DB.days[date]?.cp?.[key] || {});
+    if (!before.tags?.[row.tag]) throw Error('Эта отметка уже изменилась.');
+    const edited = {...before, tags:{...before.tags}};
+    delete edited.tags[row.tag];
+    changeDay(date, () => {
+      const updated = HappyCare.editSection(before, before, edited, visit, now);
+      if (updated) day(date).cp[key] = updated;
+      else delete day(date).cp[key];
+    });
+    return {undo() {
+      if (DayData.account.current()?.uid !== owner) throw Error('Эта отметка принадлежит другому аккаунту.');
+      changeDay(date, () => {
+        const cp = day(date).cp, live = cp[key];
+        if (live?.tags?.[row.tag]) throw Error('Эта отметка уже изменилась.');
+        if (!live) { cp[key] = copy(before); return; }
+        const restored = copy(live);
+        restored.tags = {...restored.tags, [row.tag]:true};
+        if (before.tagAt?.[row.tag]) restored.tagAt = {...restored.tagAt, [row.tag]:before.tagAt[row.tag]};
+        cp[key] = restored;
+      });
+    }};
+  }
+
+  /* Снимает последнее нажатие счётчика Day. Нажатия Meal убираются на главной. */
+  function removeTap(date, counter) {
+    check(date);
+    if (counter.mealCounterId) throw Error('Это счётчик Meal: убрать нажатие можно на главной.');
+    const key = counter.k, list = DB.days[date]?.taps?.[key] || [];
+    if (!list.length) return {total:0};
+    const record = copy(list.at(-1));
+    changeDay(date, () => {
+      const taps = day(date).taps, rows = taps[key];
+      rows.pop();
+      if (!rows.length) delete taps[key];
+    });
+    return {total:tapTotal(DB.days[date], key), removed:record.n || 1, undo() {
+      changeDay(date, () => {
+        const taps = day(date).taps ||= {};
+        if ((taps[key] || []).some(r => r.id === record.id)) throw Error('Это нажатие уже вернулось.');
+        (taps[key] ||= []).push(copy(record));
+      });
+    }};
+  }
+
+  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration, marksOf, tagsOf, removeTag, removeTap};
 })();
