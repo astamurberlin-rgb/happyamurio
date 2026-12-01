@@ -210,7 +210,22 @@ function headHtml(r){
         esc(un?S.t:'Название периода')+'" value="'+esc(un?'':S.t)+'"></span>'+sm+'</span></div>'+   // v31: поле по ширине текста (.dp-nmw, data-v)
     (r.lock?'<button type="button" class="dp-info" data-dp-info="'+k+'" aria-expanded="false" aria-label="Почему время не меняется">'+INFO+'</button>'+
       '<span class="dp-lk" role="img" aria-label="Время из Happy Meal, период стоит на месте">'+LOCK+'</span>'
-      :'<span class="dp-rh" data-dp-rh="'+k+'" role="button" tabindex="0" aria-label="Переставить «'+esc(r.s.t)+'»: стрелки вверх и вниз"><i></i></span>')+'</div>';
+      :'<span class="dp-rh" data-dp-rh="'+k+'" role="button" tabindex="0" aria-label="Переставить «'+esc(r.s.t)+'»: стрелки вверх и вниз"><i></i></span>'+midHtml(r))+'</div>';
+}
+/* v62.8, лаб 2 (Астамур 01.12.2026, 11:47: «тянуть пальцем до края экрана неудобно… нажимаешь кнопку, и эта штука перекидывается
+   через полночь… два режима и подписи: до полуночи -| и через полночь |-»): у последнего раздела справа в шапке кнопка с двумя
+   состояниями. Нажал — конец раздела сам встаёт за полночь (00:15), где бы ни стояла ручка; нажал ещё раз — снова 24:00.
+   Кнопка есть в шапке каждого своего раздела, видна только у последнего (последним может стать другой) */
+var MID=['до полуночи','через полночь'];
+function midHtml(r){ var w=r.b>DAY;
+  return '<button type="button" class="dp-mid'+(w?' dp-on':'')+'" data-dp-mid="'+esc(r.s.k)+'" aria-pressed="'+w+'"'+(r.end?'':' hidden')+'><span>'+MID[+w]+'</span><i aria-hidden="true"></i></button>' }
+function midPaint(r){ var row=rowEl(r.s.k), b=row&&row.querySelector('.dp-mid'); if(!b) return; var w=r.b>DAY;
+  b.hidden=!r.end; b.classList.toggle('dp-on',w); b.setAttribute('aria-pressed',String(w)); b.firstChild.textContent=MID[+w] }
+function flash(k){ var tr=document.querySelector('#dayPeriods .dp-row .dp-trk[data-k="'+k+'"]'); if(!tr) return; tr.classList.remove('dp-jump'); void tr.offsetWidth; tr.classList.add('dp-jump') }
+function midToggle(k){
+  if(typeof writeGuard==='function'&&writeGuard()) return;
+  var r=rowOf(k); if(!r||!r.end) return;
+  if(move(k,'b',r.b>DAY?DAY:DAY+STEP,true)){ store(); paintTracks(); paintHint(k); flash(k); after() }
 }
 function rowHtml(r){
   var o=r.s.k===openK;
@@ -240,7 +255,7 @@ function paintTracks(){
   host.querySelectorAll('.dp-trk[data-k]').forEach(function(tr){ var r=by[tr.dataset.k]; if(!r) return;
     var f=tr.querySelector('.dp-fill'); f.style.left=(r.a/14.4)+'%'; f.style.width=((Math.min(r.b,DAY)-r.a)/14.4)+'%';
     var f2=tr.querySelector('.dp-fill2'); if(f2) f2.style.width=(tailOf(r)/14.4)+'%';
-    tr.classList.toggle('dp-last',!!r.end); tr.classList.toggle('dp-wrap',r.b>DAY);
+    tr.classList.toggle('dp-last',!!r.end); tr.classList.toggle('dp-wrap',r.b>DAY); midPaint(r);
     tr.querySelectorAll('.dp-hd').forEach(function(h){ var e=h.dataset.e, x=fixedEdge(r,e);
       h.style.left=(pos(r[e])/14.4)+'%'; h.setAttribute('aria-valuenow',r[e]); h.setAttribute('aria-valuetext',valText(r,e));
       h.classList.toggle('dp-fx',x); h.tabIndex=x?-1:0 });
@@ -963,7 +978,7 @@ function bubbles(tr){
     var ww=sp[0].offsetWidth; sp[0].classList.add(x[0]+ww-T>W?'dp-tr':'dp-tl');
   }
 }
-/* v62.8: wrap — жест «через упор»: конец последнего раздела, стоящий на 24:00, переходит за полночь. Без него ручка в 24:00 упирается.
+/* v62.8: wrap — кнопка «до полуночи / через полночь» (и стрелки с клавиатуры): конец последнего раздела переходит за полночь. Без него ручка в 24:00 упирается.
    Раздел уже за полночью — его конец двигается от 00:00 (v больше 1440) и толкает вправо начало первого раздела; v = 1440 — вернуть до полуночи */
 function move(k,e,v,wrap){
   var s=secByKey(k); if(!s) return false; v=snap(v);
@@ -1048,18 +1063,11 @@ function bindTracks(root){
     if(!drag) return;
     if(drag.e==='m'){ if(moveWhole(drag.k,drag.a0+(ev.clientX-drag.x0)/drag.r.width*DAY)){ drag.moved=true; paintTracks(); paintHint(drag.k) } return }
     var val=(ev.clientX-drag.r.left)/drag.r.width*DAY, R=drag.e==='b'&&rowOf(drag.k);
-    /* v62.8: конец последнего раздела и полночь. До полуночи ручка упирается в 24:00; потянул её из упора дальше вправо (или увёл палец
-       за край шкалы) — конец появляется слева, в 00:15, и это нажатие кончается: дальше ведут уже левую ручку. Она считает время
-       от 00:00; увёл её за левый край шкалы — раздел снова кончается в 24:00 */
-    if(R&&R.end){
-      var jump=null;
-      if(R.b>DAY){ if(ev.clientX<drag.r.left-16) jump=DAY; else val=DAY+Math.max(STEP,val) }
-      else if((drag.b0===DAY&&R.b===DAY&&ev.clientX-drag.x0>=10)||ev.clientX>drag.r.right+24) jump=DAY+STEP;
-      if(jump!=null){ if(move(drag.k,'b',jump,true)){ drag.moved=true; paintTracks(); paintHint(drag.k); flash(drag.k) } end(); return }
-    }
+    /* v62.8: за полночь конец последнего раздела переводит кнопка в шапке (midToggle); ручка в 24:00 упирается.
+       Конец уже за полночью — его ручка стоит слева и считает время от 00:00, не ближе 00:15 */
+    if(R&&R.end&&R.b>DAY) val=DAY+Math.max(STEP,val);
     if(move(drag.k,drag.e,val)){ drag.moved=true; paintTracks(); paintHint(drag.k) }
   });
-  function flash(k){ var tr=document.querySelector('#dayPeriods .dp-row .dp-trk[data-k="'+k+'"]'); if(!tr) return; tr.classList.remove('dp-jump'); void tr.offsetWidth; tr.classList.add('dp-jump') }
   function end(){ if(drag&&drag.moved){ store(); after() } drag=null }
   root.addEventListener('pointerup',end); root.addEventListener('pointercancel',end);
   root.addEventListener('keydown',function(ev){
@@ -1121,6 +1129,7 @@ function bind(){
     if(Date.now()-noClick<450){ ev.preventDefault(); return }              // после перестановки отпускание — не нажатие
     if(ev.target.closest('[data-dp="add"]')){ addPeriod(); return }
     var nb=ev.target.closest('[data-dp-info]'); if(nb){ tipShow(nb.dataset.dpInfo); return }   // v35: «i» у замка
+    var mb=ev.target.closest('[data-dp-mid]'); if(mb){ midToggle(mb.dataset.dpMid); return }   // v62.8: до полуночи / через полночь
     if(ev.target.closest('.dp-tip')){ if(tipSkip){ tipSkip=false; return } tipHide(); return }   // палец ещё на ручке: плашка выросла под ним
     var ib=ev.target.closest('[data-dp-ic]'); if(ib){ pickIcon(ib.dataset.dpIc); return }   // иконка — прямо в шапке
     if(ev.target.closest('.dp-nmi')) return;                                                 // имя пишут прямо в шапке

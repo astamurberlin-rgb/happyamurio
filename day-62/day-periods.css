@@ -565,18 +565,27 @@ input.dp-nmi:focus{outline:none;border-bottom-color:var(--happy-ink,#fff)}
 #dayPeriods .dp-row.dp-leave{overflow:hidden;opacity:0;margin-top:0!important;margin-bottom:0!important;transition:opacity .22s ease-out,margin .3s ease-out}
 @media (prefers-reduced-motion:reduce){#dayPeriods .dp-row,#dayPeriods .dp-row::before,#dayPeriods .dp-shd,#dayPeriods .dp-pk,#dayPeriods .dp-trk,.dp-body>#dayPeriod,.dp-body>.dp-still{transition:none!important;animation:none!important}}
 /* v62.8 (Астамур 01.12.2026, набросок «до полуночи / после полуночи»): у последнего раздела на 24:00 стоит упор — ручка конца в него
-   упирается. Конец ушёл за полночь — второй кусок полоски идёт от 00:00, упор стоит и слева. Перед временем конца — значок:
-   полоска с упором справа (до полуночи) или слева (после полуночи) */
+   упирается. Конец ушёл за полночь — второй кусок полоски идёт от 00:00, упор стоит и слева. За полночь конец переводит кнопка в шапке (.dp-mid) */
 .dp-stop{display:none;position:absolute;top:24px;width:3px;height:16px;border-radius:999px;background:#fff;opacity:.62;pointer-events:none}
 .dp-last .dp-stop-r{display:block;left:calc(100% + 3px)}
 .dp-wrap .dp-stop-l{display:block;right:calc(100% + 3px)}
 .dp-trk:not(.dp-wrap) .dp-fill2{display:none}
 .dp-wrap .dp-fill{border-radius:999px 0 0 999px}
 .dp-wrap .dp-fill.dp-fill2{border-radius:0 999px 999px 0}
-.dp-last .dp-hd[data-e="b"]>span::before{content:'';display:inline-block;width:14px;height:12px;margin-right:4px;vertical-align:-1px;background:currentColor;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Crect x='0' y='4' width='9' height='4' rx='2'/%3E%3Crect x='11' y='0' width='2.6' height='12' rx='1.3'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 12'%3E%3Crect x='0' y='4' width='9' height='4' rx='2'/%3E%3Crect x='11' y='0' width='2.6' height='12' rx='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
-.dp-wrap .dp-hd[data-e="b"]>span::before{transform:scaleX(-1)}
+/* лаб 2: кнопка в шапке последнего раздела — «до полуночи ━|» / «через полночь |━». Значок — полоска с упором */
+#dayPeriods .dp-mid{position:absolute;right:0;bottom:6px;z-index:1;display:inline-flex;align-items:center;gap:7px;height:32px;margin:0;padding:0 11px;border:0;border-radius:999px;
+  background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);color:var(--happy-ink,#fff);font:600 13px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#dayPeriods .dp-mid[hidden]{display:none}
+#dayPeriods .dp-mid::before{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+#dayPeriods .dp-mid.dp-on{background:rgba(255,255,255,.94);color:#1d5fa8;box-shadow:none}
+#dayPeriods .dp-mid:active{transform:scale(.96)}
+#dayPeriods .dp-mid:focus-visible{outline:2px solid var(--happy-ink,#fff);outline-offset:2px}
+#dayPeriods .dp-mid>i{width:16px;height:12px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Crect x='0' y='4' width='11' height='4' rx='2'/%3E%3Crect x='13' y='0' width='2.6' height='12' rx='1.3'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 12'%3E%3Crect x='0' y='4' width='11' height='4' rx='2'/%3E%3Crect x='13' y='0' width='2.6' height='12' rx='1.3'/%3E%3C/svg%3E") center/contain no-repeat}
+#dayPeriods .dp-mid.dp-on>i{transform:scaleX(-1)}
 @keyframes dpJump{from{transform:scale(1.5,1.25);box-shadow:0 0 0 9px rgba(255,255,255,.22)}}
 .dp-jump .dp-hd[data-e="b"]>i{animation:dpJump .42s cubic-bezier(.22,.75,.25,1)}
 @media (prefers-reduced-motion:reduce){.dp-jump .dp-hd[data-e="b"]>i{animation:none}}
+/* лаб 2: у раздела с кнопкой «до полуночи» поле названия в раскрытой строке не заходит под кнопку */
+#dayPeriods .dp-open:not(.dp-locked):has(.dp-mid:not([hidden])):has(>.dp-body.dp-done) .dp-ed{max-width:calc(100% - 160px)}
