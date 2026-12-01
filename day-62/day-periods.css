@@ -181,7 +181,7 @@ input.dp-tagin:focus{outline:none}
 .scPv .kh{font-size:12px;font-weight:600;letter-spacing:.02em}
 .scTap{margin:4px 0 0;text-align:center;font-size:12px;color:var(--happy-muted,rgba(255,255,255,.72))}
 input.scTitle{display:block;width:100%;margin-top:14px;text-align:center;font-size:20px;font-weight:700;border-color:transparent;background:none}
-input.scTitle:focus{border-color:var(--happy-line,rgba(255,255,255,.34));background:rgba(255,255,255,.12);outline:none}
+input.scTitle:focus{border-color:transparent;background:none;outline:none}   /* 01.12.2026, правило «Название на месте»: без рамки и подложки */
 .scGoodHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:20px 2px 10px}
 .scGoodHead span{font-size:16px;font-weight:700;color:var(--happy-ink,#fff)}
 .scGoodHead b{font-size:14px;font-weight:600;color:var(--happy-ink,#fff)}
@@ -303,7 +303,7 @@ input.scTitle:focus{border-color:var(--happy-line,rgba(255,255,255,.34));backgro
 input.dp-fname{display:block;width:100%;box-sizing:border-box;margin:0;padding:0 2px;border:0;border-radius:0;background:none;box-shadow:none;
   color:var(--happy-ink,#fff);font:inherit;font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2;text-align:center;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
 input.dp-fname::placeholder{color:var(--happy-ink,#fff);opacity:.55}
-input.dp-fname:focus{outline:none;box-shadow:inset 0 -2px 0 rgba(255,255,255,.55)}
+input.dp-fname:focus{outline:none;box-shadow:none}   /* 01.12.2026, правило «Название на месте»: без полоски снизу */
 /* ── v34 (Астамур 23.11.2026, 18:33: «эту часть тоже через аккордеон… рядом с энергией значок настроек, шестерёнка»):
    имя шкалы по ширине текста (зеркало data-v, как имя периода в шапке v31) и по центру под дугой, как на главной; шестерёнка
    сразу за ним — та же, что «Настройки» в нижнем меню (21 → 22, линия 1,9). Поле нажатия 44 × 44. Свёрнуто — цвет --happy-muted,
@@ -510,11 +510,11 @@ input#dpNewArc:not(:placeholder-shown)+.dp-ph{display:none}
 #dayPeriods .dp-ic.dp-noic::after{content:'';grid-area:1/1;width:32px;height:32px;box-sizing:border-box;border-radius:50%;border:1.5px dashed rgba(255,255,255,.6)}
 #dayPeriods .dp-icbtn.dp-noic::before{display:none}
 #dayPeriods .dp-icbtn.dp-noic svg{grid-area:1/1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
-input.dp-nmi{display:block;width:100%;box-sizing:border-box;height:24px;margin:0;padding:0;border:0;border-bottom:1px solid var(--happy-line,rgba(255,255,255,.34));border-radius:0;
+input.dp-nmi{display:block;width:100%;box-sizing:border-box;height:24px;margin:0;padding:0;border:0;border-radius:0;
   background:none;color:var(--happy-ink,#fff);font:inherit;font-size:16px;font-weight:600;line-height:23px;color-scheme:dark;-webkit-appearance:none;appearance:none;
   -webkit-user-select:text;user-select:text;-webkit-touch-callout:default;transition:border-color .2s}
 input.dp-nmi::placeholder{color:var(--happy-ink,#fff);opacity:.55}   /* v30: как «Название» под шкалой (было --happy-dim .45) */
-input.dp-nmi:focus{outline:none;border-bottom-color:var(--happy-ink,#fff)}
+input.dp-nmi:focus{outline:none}   /* 01.12.2026, правило «Название на месте»: без линии снизу */
 .dp-nm small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* v31 (Астамур 23.11.2026, 17:01, скрин: «поле названия слишком длинное, тапнуть некуда для закрытия»): у раскрытой строки
    поле имени по ширине текста (✱ hug content), как пилюля тега, а не до замка или кармана; остальная шапка сворачивает раздел.
