@@ -429,3 +429,5 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-plan-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .wf-plan-title .wf-plan-edit{min-height:44px;padding:0;font-size:16px;font-weight:400;color:var(--happy-muted)}
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{font-size:20px!important;line-height:23.6px!important;letter-spacing:-.9px!important}
+/* 21. ⋯ в раскрытой карточке там же, где в свёрнутой: по первой строке названия (не прыгает при «Редактировать», 01.12.2026). */
+.wf-plan-card.is-open .wf-plan-more{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}

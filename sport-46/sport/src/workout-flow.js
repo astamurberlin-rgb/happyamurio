@@ -891,3 +891,30 @@ function wfTplViewWrap(html,id){
  const root=document.createElement('div');root.innerHTML=out;root.querySelector('.training-heading .wf-detail-done')?.remove();
  const title=root.querySelector('.wf-plan-title');if(title&&!title.querySelector('.wf-detail-done'))title.insertAdjacentHTML('beforeend','<button type="button" class="text-btn wf-plan-edit wf-detail-done">Готово</button>');
  return root.innerHTML;};}
+
+/* 21. Плавное раскрытие карточек (Астамур 01.12.2026: при «Редактировать» иконки, текст и ⋯ прыгали).
+ *     Перед перерисовкой запоминаем высоты карточек и места картинки, названия и ⋯; после — плавно ведём из старого в новое. */
+const WF_FLIP_MS=380,WF_FLIP_EASE='cubic-bezier(.25,.8,.3,1)';
+function wfFlipSnap(){
+ const root=document.getElementById('panel-root');if(!root)return null;const snap={cards:new Map(),parts:new Map()};
+ root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,r=c.getBoundingClientRect();snap.cards.set(key,{h:r.height,open:c.classList.contains('is-open')});
+  for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']]){const e=c.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set(key+'|'+k,{x:q.left,y:q.top});}}});
+ for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']]){const e=root.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set('head|'+k,{x:q.left,y:q.top});}}
+ return snap;
+}
+function wfFlipPlay(snap){
+ if(!snap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.getElementById('panel-root');if(!root)return;
+ let changed=false;root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem);if(b&&b.open!==c.classList.contains('is-open'))changed=true;});
+ if(!changed)return;
+ const move=(e,old)=>{if(!e||!old||!e.animate)return;const q=e.getBoundingClientRect(),dx=old.x-q.left,dy=old.y-q.top;if(Math.abs(dx)<.5&&Math.abs(dy)<.5)return;
+  const base=getComputedStyle(e).transform;const end=base&&base!=='none'?base:'';e.animate([{transform:`translate(${dx}px,${dy}px) ${end}`},{transform:end||'none'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});};
+ root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{
+  const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,b=snap.cards.get(key);if(!b)return;
+  const h=c.getBoundingClientRect().height;if(Math.abs(h-b.h)>.5&&c.animate)c.animate([{height:b.h+'px'},{height:h+'px'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});
+  const body=c.querySelector('.wf-plan-body');if(body&&!b.open&&body.animate)body.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
+  for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']])move(c.querySelector(sel),snap.parts.get(key+'|'+k));
+  const small=c.querySelector('.wf-plan-text small');if(small&&b.open&&small.animate)small.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
+ });
+ for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']])move(root.querySelector(sel),snap.parts.get('head|'+k));
+}
+{const renderBeforeFlip=wfPlanRender;wfPlanRender=function(){const s=wfFlipSnap();const r=renderBeforeFlip.apply(this,arguments);wfFlipPlay(s);return r;};}
