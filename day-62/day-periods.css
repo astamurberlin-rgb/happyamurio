@@ -361,8 +361,8 @@ input.dp-fname:focus{outline:none;box-shadow:none}   /* 01.12.2026, правил
 .dp-scw>.dp-arcin{min-width:0}
 .dp-body .dp-scw>.dp-arcin{margin:0 -12px;padding:0 12px}
 /* v24: поле новой дуги — с линией, как имя в шапке строки (v23): видно, что сюда пишут */
-/* 01.12.2026 (Астамур: «мигающая чёрточка нужна вместо подчёркивания»): линии нет. Пока поле пустое, после слова «Название»
-   мигает белая чёрточка (и до нажатия, и с клавиатурой); начал печатать — слово исчезает, дальше обычный белый курсор в конце текста */
+/* 01.12.2026 (Астамур: «мигающая чёрточка нужна вместо подчёркивания»): линии нет. Пока поле пустое, перед словом «Название»
+   мигает белая чёрточка (слова ещё нет — Астамур 01.12.2026, 17:55) (и до нажатия, и с клавиатурой); начал печатать — слово исчезает, дальше обычный белый курсор в конце текста */
 .dp-newf{position:relative}
 input#dpNewArc{width:min(100%,240px);margin:0 auto;padding:0 2px}
 input#dpNewArc:focus{box-shadow:none}
@@ -371,7 +371,7 @@ input#dpNewArc::placeholder{color:transparent}
 .dp-newf .dp-ph{position:absolute;left:0;right:0;bottom:6px;pointer-events:none;text-align:center;white-space:nowrap;
   color:var(--happy-ink,#fff);font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
 .dp-newf .dp-ph b{font-weight:inherit;opacity:.55}
-.dp-newf .dp-ph i{display:inline-block;width:2px;height:1.05em;margin-left:2px;vertical-align:-.12em;border-radius:1px;background:var(--happy-ink,#fff);animation:dpCaret 1.06s steps(1) infinite}
+.dp-newf .dp-ph i{display:inline-block;width:2px;height:1.05em;margin-right:2px;vertical-align:-.12em;border-radius:1px;background:var(--happy-ink,#fff);animation:dpCaret 1.06s steps(1) infinite}
 @keyframes dpCaret{50%{opacity:0}}
 input#dpNewArc:not(:placeholder-shown)+.dp-ph{display:none}
 .dp-arced-new{position:relative;height:0;margin:0;z-index:20}
