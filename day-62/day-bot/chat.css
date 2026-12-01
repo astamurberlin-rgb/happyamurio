@@ -22,3 +22,5 @@
 
 .dc-writing .app{bottom:var(--dc-keyboard,0px)}
 .dc-writing .dock{margin-bottom:var(--dc-keyboard,0px)}
+/* 01.12.2026 (Астамур): меню под клавиатурой (day-keyboard.js) — строка ввода встаёт прямо над клавиатурой, без пустого места под меню */
+body.day-kb-pinned .dc-screen{padding-bottom:var(--happy-space-12)}

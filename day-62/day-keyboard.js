@@ -6,75 +6,101 @@
   const frames = '.app, .ask, .imp, .icLayer, .hs-page, .hs-sheet-layer, dialog';
   let fittedFrame = null;
   let pending = 0;
-  // 01.12.2026 (Астамур: «пусть внизу стоит, а клавиатура его накрывает; главное, чтобы страница подтягивала поле»):
-  // во встроенном окне (в том числе в приложении Claude) клавиатура не накрывает страницу, а сжимает её, и всё, что прибито
-  // к низу окна, едет вверх. Тогда меню, микрофон и диск «Сохранить» сдвигаем вниз ровно на столько, на сколько сжалось окно:
-  // они стоят на своём месте под клавиатурой, ничего не прячется и не мелькает (CSS: body.day-kb-pinned в index.html).
   let tallest = window.innerHeight, tallestWidth = window.innerWidth;
-  function pin() {}   // прежний способ (сдвиг по сообщению о клавиатуре) — заменён закреплением ниже
 
-  // 01.12.2026, вторая версия (Астамур на iPhone: «то нормально, то опять поднимается»): телефон не всегда сообщает,
-  // что окно сжалось под клавиатуру. Поэтому не ждём сообщения: пока курсор в поле, каждый кадр сравниваем высоту окна
-  // с той, что была до клавиатуры, и опускаем меню, диск «Сохранить» и колесо разделов ровно на эту разницу
-  // (CSS: body.day-kb-pinned в index.html). Они стоят там же, где без клавиатуры, и клавиатура их накрывает.
-  // Курсор ушёл из поля — всё возвращается к низу окна.
-  // 01.12.2026, третья версия (Астамур на iPhone в приложении Claude: меню всё ещё поднимается над клавиатурой). Там окно
-  // не сжимается, а клавиатура двигает видимую часть страницы, поэтому высота окна не меняется и прежняя проверка молчала.
-  // Теперь меряем само меню: где оно на экране было до клавиатуры и где оно сейчас, и каждый кадр опускаем его на эту разницу.
-  // Так работает при любом поведении телефона: сжал он окно или сдвинул видимую часть.
-  let frozen = false, calmTop = null, thawTimer = 0, loop = 0, drop = 0;
-  const dockEl = () => document.querySelector('.dock');
-  function naturalTop() {   // где меню стояло бы на экране без нашего сдвига
-    const dock = dockEl();
-    if (!dock) return null;
-    const r = dock.getBoundingClientRect();
-    if (!r.height) return null;
-    return r.top - viewport.offsetTop - drop;
+  // Меню под клавиатурой (Астамур, 30.11–01.12.2026: «пусть внизу стоит, а клавиатура его накрывает»; «должно всегда
+  // стоять на своём месте»; «подойти со всей серьёзностью»).
+  // Что выяснилось 01.12 по снимкам с iPhone: в окне просмотра Claude при клавиатуре приложение само поднимает ВСЮ страницу
+  // на высоту клавиатуры, а странице ничего не сообщает: высота окна, видимая часть и место меню внутри страницы остаются
+  // прежними. Мерить изнутри нечего — три прежние правки (сдвиг по сжатию окна, по сообщению о клавиатуре, по замеру места
+  // меню) там сработать не могли. В Safari клавиатура накрывает страницу и может сдвинуть видимую часть; во встроенных
+  // окнах других приложений — сжимает окно.
+  // Поэтому правило без замеров, одно на все случаи: на телефоне курсор встал в поле — меню, диск «Сохранить» и колесо
+  // разделов уходят вниз на высоту клавиатуры (с запасом). Что бы телефон ни сделал со страницей — накрыл, сжал или
+  // поднял, — выше высоты клавиатуры он меню не поднимет, значит над клавиатурой оно не покажется.
+  // Возврат: курсор ушёл из поля; поле спрятано вместе с листом (тогда курсор убираем сами); а там, где страница
+  // клавиатуру видит (Safari), — ещё и когда клавиатуры на самом деле нет, хотя курсор в поле.
+  // CSS: body.day-kb-pinned и body.day-kb-slide в index.html.
+  const touch = window.matchMedia?.('(pointer: coarse)');
+  const SLIDE_MS = 500;          // с запасом на скорость листа (--happy-motion-sheet)
+  const SETTLE_MS = 900;         // за это время клавиатура успевает выехать и сообщить о себе
+  const LEAVE_MS = 400;          // и уехать: раньше меню не возвращаем, иначе оно мелькнёт над уходящей клавиатурой
+  let lowered = false, watch = 0, slideTimer = 0, releaseTimer = 0, tappedAt = 0, leftAt = 0;
+  let sighted = false;           // страница хоть раз увидела, как после касания поля выехала клавиатура
+  let seenThisTime = false;      // и видела её с тех пор, как курсор встал в это поле
+
+  function phone() { return !!touch?.matches && navigator.maxTouchPoints > 0; }
+  function keyboardDrop() {      // высота клавиатуры с запасом: больше настоящей — не страшно, меню всё равно под ней
+    return Math.max(320, Math.round(Math.max(window.screen?.height || 0, tallest) / 2));
   }
-  function setDrop(d) {
-    d = Math.max(0, Math.round(d));
-    if (d === drop) return;
-    drop = d;
-    document.body.style.setProperty('--day-kb-shift', d + 'px');
-    document.body.classList.toggle('day-kb-pinned', d > 0);
+  function keyboardSeen() {      // страница видит клавиатуру: сжалась видимая часть или само окно
+    if (Math.abs(viewport.scale - 1) > 0.01) return false;
+    const layout = document.body.getBoundingClientRect().height;
+    return layout - viewport.height > 150 || tallest - window.innerHeight > 150;
   }
-  function track() {
-    loop = 0;
-    if (!frozen) return;
-    // Лист раздела закрыли, а курсор остался в спрятанном поле (так бывает на iPhone) — убираем курсор, всё на место.
-    const field = document.activeElement;
-    if (field && field !== document.body && field.checkVisibility && !field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) {
-      field.blur(); thaw(); return;
+  function shown(field) {        // поле не спрятано вместе со своим листом
+    if (!field.isConnected) return false;
+    if (field.checkVisibility && !field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+    const r = field.getBoundingClientRect();
+    return r.width > 0 || r.height > 0;
+  }
+  function slide(on) {
+    if (on === lowered) return;
+    lowered = on;
+    clearTimeout(slideTimer);
+    const body = document.body;
+    body.classList.add('day-kb-slide');
+    if (on) body.style.setProperty('--day-kb-shift', keyboardDrop() + 'px');
+    body.classList.toggle('day-kb-pinned', on);
+    slideTimer = setTimeout(() => {
+      body.classList.remove('day-kb-slide');
+      if (!lowered) body.style.removeProperty('--day-kb-shift');
+    }, SLIDE_MS);
+  }
+  function settle() {
+    const now = performance.now(), field = activeEditor();
+    if (!field || !phone()) {
+      // Курсор ушёл из поля. Если страница видит клавиатуру, ждём, пока та уедет (но не дольше секунды с небольшим).
+      if (lowered && keyboardSeen() && now - leftAt < 1200) return;
+      return rest();
     }
-    const now = naturalTop();
-    if (now != null && calmTop != null) setDrop(calmTop - now);
-    loop = requestAnimationFrame(track);
+    // Лист закрыли, а курсор остался в спрятанном поле (на iPhone кнопка курсор не забирает) — убираем курсор сами.
+    if (!shown(field)) { field.blur(); return rest(); }
+    const seen = keyboardSeen(), early = now - tappedAt < SETTLE_MS;
+    if (seen) { seenThisTime = true; if (now - tappedAt < 1500) sighted = true; }
+    // Меню возвращается при курсоре в поле только в двух случаях, и оба — когда странице можно верить:
+    // клавиатура была и уехала (её закрыли, не убирая курсор) или страница клавиатуры видит, а эта не выехала (внешняя).
+    // Иначе считаем, что клавиатура есть, а страница её не видит (окно Claude): меню внизу, пока курсор в видимом поле.
+    const gone = !seen && !early && (seenThisTime || sighted);
+    slide(!gone);
+    if (!watch) watch = setInterval(settle, 200);
   }
-  function calm() {   // без клавиатуры: запоминаем, где меню стоит
-    if (frozen) return;
-    const t = naturalTop();
-    if (t != null) calmTop = t;
+  function rest() {
+    clearInterval(watch); watch = 0;
+    slide(false);
   }
-  function freeze() {
-    clearTimeout(thawTimer);
-    if (!frozen) { calm(); frozen = true; }
-    // 01.12.2026 (Астамур: «меню исчезает, когда возвращаешься в раздел»; «должно стоять где стояло всегда, под клавиатурой»):
-    // меню не прячем, пока курсор в поле. Оно стоит на своём месте (замер выше), клавиатура его накрывает.
-    if (!loop) loop = requestAnimationFrame(track);
-  }
-  function thaw() {
-    frozen = false;
-    if (loop) { cancelAnimationFrame(loop); loop = 0; }
-    setDrop(0);
-    document.body.classList.remove('day-kb-pinned');
-    document.body.style.removeProperty('--day-kb-shift');
-  }
-  document.addEventListener('pointerdown', calm, true);   // до фокуса, пока клавиатуры ещё нет
-  document.addEventListener('touchstart', calm, { capture: true, passive: true });
-  document.addEventListener('focusin', () => { if (activeEditor()) freeze(); });
+  function begin() { tappedAt = performance.now(); seenThisTime = false; settle(); }
+  document.addEventListener('focusin', () => {
+    clearTimeout(releaseTimer);
+    if (activeEditor()) begin();
+  });
   document.addEventListener('focusout', () => {
-    clearTimeout(thawTimer);
-    thawTimer = setTimeout(() => { if (!activeEditor()) thaw(); }, 400);   // переход между полями — без рывка
+    clearTimeout(releaseTimer);
+    leftAt = performance.now();
+    releaseTimer = setTimeout(settle, LEAVE_MS);   // переход между полями — без рывка
+  });
+  // Курсор уже в поле, клавиатуру закрыли и снова коснулись поля — она выезжает опять.
+  document.addEventListener('pointerup', event => {
+    const field = activeEditor();
+    if (field && event.target instanceof Node && field.contains(event.target)) begin();
+  }, true);
+  viewport.addEventListener('resize', () => { if (watch) settle(); });
+  viewport.addEventListener('scroll', () => { if (watch) settle(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { if (watch) settle(); return; }
+    // Ушли из приложения с открытой клавиатурой, а страница её не видит: убираем курсор, чтобы по возвращении
+    // меню стояло на месте, даже если телефон клавиатуру не вернёт.
+    if (lowered && !sighted) activeEditor()?.blur();
   });
 
   function activeEditor() {
@@ -154,12 +180,9 @@
     if (!frame || Math.abs(viewport.scale - 1) > 0.01 || layout.height - visibleHeight <= 1) {
       fitFrame(null);
       const shrink = tallest - window.innerHeight;
-      pin(field && shrink > 120 ? shrink : 0);
       if (field && shrink > 120 && frame) revealEditor(field, frame, viewport.offsetTop, viewport.offsetTop + visibleHeight);
       return;
     }
-    pin(0);
-
     const visibleTop = viewport.offsetTop;
     const visibleBottom = visibleTop + visibleHeight;
     const top = Math.max(0, Math.ceil(visibleTop - layout.top));
