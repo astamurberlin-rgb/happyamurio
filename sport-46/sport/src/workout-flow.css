@@ -448,3 +448,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* §24 Идёт перерыв: плашка и дуга зелёные (Астамур 01.12.2026) */
 .wf-rest-line.wf-rest-live>span,.wf-rest-line.wf-rest-live[aria-expanded="true"]>span{background:var(--sport-rest-green,var(--happy-success))!important;color:var(--happy-ink)!important}
 .set-ring-fill.set-ring-fill{stroke:var(--sport-rest-green,var(--happy-success));stroke-width:3}
+/* §25 Шапка листа в просмотре и в правке — одна и та же коробка до пикселя (Астамур 01.12.2026: «чуть-чуть прыгают иконки и заглавие»).
+   Значок: в правке это кнопка — снимаем отступы и рамку, которые Safari даёт кнопкам. Название: поле ввода той же высоты, что и заголовок. */
+.training-heading.wf-detail-heading>.wf-detail-icon{-webkit-appearance:none;appearance:none;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+.training-heading.wf-detail-heading>.view-title{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:24px!important;min-height:0!important;line-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-indent:0}
+#wf-tpl-form .training-heading>.wf-tpl-title,#wf-tpl-form .training-heading>.wf-tpl-title:focus{height:24px!important;line-height:24px!important;padding:0!important}
+.training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}

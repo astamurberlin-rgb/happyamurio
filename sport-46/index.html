@@ -3122,6 +3122,12 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* §24 Идёт перерыв: плашка и дуга зелёные (Астамур 01.12.2026) */
 .wf-rest-line.wf-rest-live>span,.wf-rest-line.wf-rest-live[aria-expanded="true"]>span{background:var(--sport-rest-green,var(--happy-success))!important;color:var(--happy-ink)!important}
 .set-ring-fill.set-ring-fill{stroke:var(--sport-rest-green,var(--happy-success));stroke-width:3}
+/* §25 Шапка листа в просмотре и в правке — одна и та же коробка до пикселя (Астамур 01.12.2026: «чуть-чуть прыгают иконки и заглавие»).
+   Значок: в правке это кнопка — снимаем отступы и рамку, которые Safari даёт кнопкам. Название: поле ввода той же высоты, что и заголовок. */
+.training-heading.wf-detail-heading>.wf-detail-icon{-webkit-appearance:none;appearance:none;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+.training-heading.wf-detail-heading>.view-title{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:24px!important;min-height:0!important;line-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-indent:0}
+#wf-tpl-form .training-heading>.wf-tpl-title,#wf-tpl-form .training-heading>.wf-tpl-title:focus{height:24px!important;line-height:24px!important;padding:0!important}
+.training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -10899,10 +10905,15 @@ function wfFlipSnap(){
  root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,r=c.getBoundingClientRect();snap.cards.set(key,{h:r.height,open:c.classList.contains('is-open'),dy:c.querySelector('.wf-plan-more')?.style.getPropertyValue('--wf-dots-dy')||''});
   for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']]){const e=c.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set(key+'|'+k,{x:q.left,y:q.top});}}});
  for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']]){const e=root.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set('head|'+k,{x:q.left,y:q.top});}}
+ snap.imgs=[...root.querySelectorAll('img')];   // уже раскрашенные картинки: после перерисовки ставим их же, Safari не рисует их заново (мигали)
  return snap;
 }
+function wfFlipKeepImgs(snap,root){
+ if(!snap?.imgs?.length)return;const pool=new Map();for(const im of snap.imgs){if(!im.complete||im.isConnected)continue;const k=im.getAttribute('src');if(!pool.has(k))pool.set(k,[]);pool.get(k).push(im);}
+ root.querySelectorAll('img').forEach(im=>{const old=pool.get(im.getAttribute('src'))?.shift();if(old){old.className=im.className;im.replaceWith(old);}});
+}
 function wfFlipPlay(snap){
- if(!snap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.getElementById('panel-root');if(!root)return;
+ const root=document.getElementById('panel-root');if(!snap||!root)return;wfFlipKeepImgs(snap,root);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  // ⋯ сразу на прежней высоте: подгонка по первой строке названия не начинается заново с нуля (Астамур 01.12.2026: «дёргаются троеточия»).
  let changed=false;root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem),m=c.querySelector('.wf-plan-more');if(b?.dy&&m)m.style.setProperty('--wf-dots-dy',b.dy);if(b&&b.open!==c.classList.contains('is-open'))changed=true;});
  if(!changed)return;

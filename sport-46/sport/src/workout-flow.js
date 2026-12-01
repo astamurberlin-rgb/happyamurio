@@ -905,10 +905,15 @@ function wfFlipSnap(){
  root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,r=c.getBoundingClientRect();snap.cards.set(key,{h:r.height,open:c.classList.contains('is-open'),dy:c.querySelector('.wf-plan-more')?.style.getPropertyValue('--wf-dots-dy')||''});
   for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']]){const e=c.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set(key+'|'+k,{x:q.left,y:q.top});}}});
  for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']]){const e=root.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set('head|'+k,{x:q.left,y:q.top});}}
+ snap.imgs=[...root.querySelectorAll('img')];   // уже раскрашенные картинки: после перерисовки ставим их же, Safari не рисует их заново (мигали)
  return snap;
 }
+function wfFlipKeepImgs(snap,root){
+ if(!snap?.imgs?.length)return;const pool=new Map();for(const im of snap.imgs){if(!im.complete||im.isConnected)continue;const k=im.getAttribute('src');if(!pool.has(k))pool.set(k,[]);pool.get(k).push(im);}
+ root.querySelectorAll('img').forEach(im=>{const old=pool.get(im.getAttribute('src'))?.shift();if(old){old.className=im.className;im.replaceWith(old);}});
+}
 function wfFlipPlay(snap){
- if(!snap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.getElementById('panel-root');if(!root)return;
+ const root=document.getElementById('panel-root');if(!snap||!root)return;wfFlipKeepImgs(snap,root);if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  // ⋯ сразу на прежней высоте: подгонка по первой строке названия не начинается заново с нуля (Астамур 01.12.2026: «дёргаются троеточия»).
  let changed=false;root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem),m=c.querySelector('.wf-plan-more');if(b?.dy&&m)m.style.setProperty('--wf-dots-dy',b.dy);if(b&&b.open!==c.classList.contains('is-open'))changed=true;});
  if(!changed)return;
