@@ -259,6 +259,7 @@ a.btn.care-external{display:inline-flex;align-items:center;justify-content:cente
 #sectionWheel{position:fixed;left:50%;transform:translateX(-50%);z-index:8;touch-action:none;user-select:none;overflow:hidden;pointer-events:none;cursor:grab}
 #sectionWheel circle,#sectionWheel text{pointer-events:visiblePainted}
 #sectionWheel:focus:not(:focus-visible){outline:none}
+#sectionWheel circle{fill-opacity:.9}
 #sectionWheel text{font:700 15px ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;fill:#6250bf;stroke:#6250bf;stroke-width:.55;stroke-linejoin:round;paint-order:stroke}
 body:not(.wheel-editing) #sectionWheel{display:none!important}
 
