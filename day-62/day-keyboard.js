@@ -11,11 +11,41 @@
   // к низу окна, едет вверх. Тогда меню, микрофон и диск «Сохранить» сдвигаем вниз ровно на столько, на сколько сжалось окно:
   // они стоят на своём месте под клавиатурой, ничего не прячется и не мелькает (CSS: body.day-kb-pinned в index.html).
   let tallest = window.innerHeight, tallestWidth = window.innerWidth;
-  function pin(shift) {
-    document.body.classList.toggle('day-kb-pinned', shift > 0);
-    if (shift > 0) document.body.style.setProperty('--day-kb-shift', shift + 'px');
-    else document.body.style.removeProperty('--day-kb-shift');
+  function pin() {}   // прежний способ (сдвиг по сообщению о клавиатуре) — заменён закреплением ниже
+
+  // 01.12.2026, вторая версия (Астамур на iPhone: «то нормально, то опять поднимается»): телефон не всегда сообщает,
+  // что окно сжалось под клавиатуру. Поэтому не ждём сообщения: пока курсор в поле, каждый кадр сравниваем высоту окна
+  // с той, что была до клавиатуры, и опускаем меню, диск «Сохранить» и колесо разделов ровно на эту разницу
+  // (CSS: body.day-kb-pinned в index.html). Они стоят там же, где без клавиатуры, и клавиатура их накрывает.
+  // Курсор ушёл из поля — всё возвращается к низу окна.
+  let frozenH = 0, thawTimer = 0, loop = 0, drop = -1;
+  function track() {
+    loop = 0;
+    if (!frozenH) return;
+    const d = Math.max(0, frozenH - window.innerHeight);
+    if (d !== drop) {
+      drop = d;
+      document.body.style.setProperty('--day-kb-shift', d + 'px');
+      document.body.classList.toggle('day-kb-pinned', d > 0);
+    }
+    loop = requestAnimationFrame(track);
   }
+  function freeze() {
+    clearTimeout(thawTimer);
+    if (!frozenH) { frozenH = window.innerHeight; drop = -1; }
+    if (!loop) loop = requestAnimationFrame(track);
+  }
+  function thaw() {
+    frozenH = 0; drop = -1;
+    if (loop) { cancelAnimationFrame(loop); loop = 0; }
+    document.body.classList.remove('day-kb-pinned');
+    document.body.style.removeProperty('--day-kb-shift');
+  }
+  document.addEventListener('focusin', () => { if (activeEditor()) freeze(); });
+  document.addEventListener('focusout', () => {
+    clearTimeout(thawTimer);
+    thawTimer = setTimeout(() => { if (!activeEditor()) thaw(); }, 400);   // переход между полями — без рывка
+  });
 
   function activeEditor() {
     const field = document.activeElement;
