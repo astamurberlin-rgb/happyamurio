@@ -3364,15 +3364,16 @@ input.dp-nmi:focus{outline:none;border-bottom-color:var(--happy-ink,#fff)}
 .dp-wrap .dp-fill.dp-fill2{border-radius:0 999px 999px 0}
 /* лаб 2: кнопка в шапке последнего раздела — «до полуночи ━|» / «через полночь |━».
    лаб 4 (Астамур 01.12.2026, 12:48: «убери рамку кнопки, и размер -| ползунка и чёрточки, в которую он упирается, один в один как и
-   сам ползунок»): рамки и подложки нет — подпись и значок. Значок в размер настоящих: полоска 10 px высотой (.dp-fill), чёрточка 4×24 (.dp-hd>i) */
+   сам ползунок»): рамки и подложки нет — подпись и значок. Значок в размер настоящих: полоска 10 px высотой (.dp-fill), чёрточка 4×24 (.dp-hd>i).
+   лаб 5 (12:52: «до конца доведи, пусть будет одинаково»): полоска доходит до чёрточки вплотную, как на шкале — без зазора */
 #dayPeriods .dp-mid{position:absolute;right:0;bottom:0;z-index:1;display:inline-flex;align-items:center;gap:9px;height:44px;margin:0;padding:0 2px 0 8px;border:0;border-radius:12px;
   background:none;color:var(--happy-ink,#fff);font:600 13px/1 inherit;font-family:inherit;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #dayPeriods .dp-mid[hidden]{display:none}
 #dayPeriods .dp-mid:active{opacity:.6}
 #dayPeriods .dp-mid:focus-visible{outline:2px solid var(--happy-ink,#fff);outline-offset:-2px}
 #dayPeriods .dp-mid>i{flex:none;width:30px;height:24px;background:#fff;
-  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect x='0' y='7' width='22' height='10' rx='5'/%3E%3Crect x='26' y='0' width='4' height='24' rx='2'/%3E%3C/svg%3E") center/contain no-repeat;
-  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect x='0' y='7' width='22' height='10' rx='5'/%3E%3Crect x='26' y='0' width='4' height='24' rx='2'/%3E%3C/svg%3E") center/contain no-repeat}
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect x='0' y='7' width='28' height='10' rx='5'/%3E%3Crect x='26' y='0' width='4' height='24' rx='2'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24'%3E%3Crect x='0' y='7' width='28' height='10' rx='5'/%3E%3Crect x='26' y='0' width='4' height='24' rx='2'/%3E%3C/svg%3E") center/contain no-repeat}
 #dayPeriods .dp-mid.dp-on>i{transform:scaleX(-1)}
 @keyframes dpJump{from{transform:scale(1.5,1.25);box-shadow:0 0 0 9px rgba(255,255,255,.22)}}
 .dp-jump .dp-hd[data-e="b"]>i{animation:dpJump .42s cubic-bezier(.22,.75,.25,1)}
