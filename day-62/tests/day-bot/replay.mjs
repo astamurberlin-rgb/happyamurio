@@ -187,7 +187,7 @@ try{
       if(id.startsWith('D'))dictation++;
       else original++;
     }
-    console.log(`Основной набор: ${original} из 58\nДиктовка и разделы: ${dictation} из 5`);
+    console.log(`Основной набор: ${original} из 58\nДиктовка и разделы: ${dictation} из 6`);
   }
 }finally{
   fs.rmSync(dir,{recursive:true,force:true});
