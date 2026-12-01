@@ -53,13 +53,17 @@
   function freeze() {
     clearTimeout(thawTimer);
     if (!frozen) { calm(); frozen = true; }
+    // Страховка (так было в версии, которую Астамур видел «нормально»): на телефоне, пока курсор в поле, клавиатура
+    // всё равно закрывает низ экрана. Если телефон сдвинул экран так, что замер этого не видит, меню не вылезет над ней:
+    // оно сразу невидимо, без анимации, — для глаза это то же, что «закрыто клавиатурой».
+    if (window.matchMedia && matchMedia('(pointer: coarse)').matches) document.body.classList.add('day-kb-cover');
     if (!loop) loop = requestAnimationFrame(track);
   }
   function thaw() {
     frozen = false;
     if (loop) { cancelAnimationFrame(loop); loop = 0; }
     setDrop(0);
-    document.body.classList.remove('day-kb-pinned');
+    document.body.classList.remove('day-kb-pinned', 'day-kb-cover');
     document.body.style.removeProperty('--day-kb-shift');
   }
   document.addEventListener('pointerdown', calm, true);   // до фокуса, пока клавиатуры ещё нет
