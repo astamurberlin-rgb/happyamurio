@@ -1862,7 +1862,9 @@ var MealBot=(function(){
       if(at){
       if(target>now)return Object.assign(out,{error:'uncertain',fragment:fragment});
       out.date=isoOf(target); var shift=Math.round((now-target)/86400000);
-      s=s.replace(at[0],at[1]+(shift?actT(C.relative_days,{n:shift}):C.relative_today));
+      var prefix=s.slice(0,at.index);
+      if(numeric)prefix=prefix.replace(actRx(C.date_for_prefix),'');
+      s=prefix+at[1]+(shift?actT(C.relative_days,{n:shift}):C.relative_today)+s.slice(at.index+at[0].length);
       }
     }
     var unknown=actRx(C.uncertain_date).exec(s.replace(actRx(C.ignored_date_tail),' '));if(unknown)return Object.assign(out,{error:'uncertain',fragment:unknown[0].trim()});
@@ -3530,7 +3532,7 @@ var MealBot=(function(){
       var shift=(c.hit?c.hit.shift:0)+(c.dayShift||0), date=curDate;
       if(shift){ var d=new Date(curDate+'T12:00:00'); d.setDate(d.getDate()+shift); date=isoOf(d) }
       /* «в 10» + «на обед» — 10 утра; «в 7» + «на ужин» — 19:00: час без «утра/вечера» читаем по названному приёму */
-      if(c.hit&&c.hit.amb){ var mk=(u.lines.filter(function(l){ return l.meal })[0]||{}).meal||u.tailMeal, hr=byMeal(c.hit.amb,mk); if(hr!=null) c.hit.t=pad2(hr)+':00' }
+      if(c.hit&&c.hit.amb){ var mk=(u.lines.filter(function(l){ return l.meal })[0]||{}).meal||u.tailMeal, hr=byMeal(c.hit.amb,mk); if(hr!=null) c.hit.t=pad2(hr)+c.hit.t.slice(2) }
       var time=c.hit?c.hit.t:(today&&!shift?hm(now):null);
       if(u.tailMeal) u.lines.forEach(function(l){ if(!l.meal) l.meal=u.tailMeal });
       var small=kcalOf(u.lines), grp='g'+(++SEQ);
@@ -4630,7 +4632,7 @@ var MealBot=(function(){
     var SW=secWords(), mk=null; restT.split(/\s+/).forEach(function(w){ var n=norm(w); if(n.length>2) Object.keys(SW).forEach(function(k){ if(isSecWord(n,k)) mk=SW[k] }) });
     var hitT=tt.hits[0]||null; if(!mk&&!hitT) return null;
     if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
-    var nt=null, guess=null; if(hitT){ nt=hitT.t; if(hitT.amb){ var hr=byMeal(hitT.amb,mk||c.add[0].item.sec); if(hr!=null) nt=pad2(hr)+':00' } }
+    var nt=null, guess=null; if(hitT){ nt=hitT.t; if(hitT.amb){ var hr=byMeal(hitT.amb,mk||c.add[0].item.sec); if(hr!=null) nt=pad2(hr)+hitT.t.slice(2) } }
     c.add.forEach(function(a){
       if(nt){ a.item.t=nt; a.item.tm=1; a.en.t=nt; a.en.tm=true; a.en.approx=hitT.approx }
       if(mk){ if(!nt){ var mt=movedTime(a.date,mk,a.item.t,c.add.map(function(z){ return z.item })); if(mt.set){ a.item.t=mt.t; delete a.item.tm; a.en.t=mt.t; a.en.tm=false; a.en.approx=false; guess=mt.t } }
@@ -4657,7 +4659,7 @@ var MealBot=(function(){
       var x=!hasQty&&findItem(foodTxt);
       if(!x){ later.push(c); return }
       if(writeGuard()){ out+=p('Чтобы менять записи, войди в аккаунт.'); did=true; return }
-      var nt=null; if(hitT){ nt=hitT.t; if(hitT.amb){ var hr=byMeal(hitT.amb,mi.mk||x.sec); if(hr!=null) nt=pad2(hr)+':00' } }
+      var nt=null; if(hitT){ nt=hitT.t; if(hitT.amb){ var hr=byMeal(hitT.amb,mi.mk||x.sec); if(hr!=null) nt=pad2(hr)+hitT.t.slice(2) } }
       if(nt){ x.t=nt; x.tm=1 }
       var g1=null;
       if(mi.mk){ if(!nt){ var mt=movedTime(cd(),mi.mk,x.t,[x]); if(mt.set){ x.t=mt.t; delete x.tm; g1=mt.t } } x.sec=mi.mk } else { var keep=x.sec; x.sec='__'; x.sec=secFor(cd(),nt,kcalOf([x]))||keep }
