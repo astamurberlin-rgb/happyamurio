@@ -32,10 +32,21 @@ var hint='', drag=null, cur=null;
 var WD=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']];
 
 function int(n){ return typeof n==='number'&&isFinite(n)&&Math.floor(n)===n }
-function has(s){ return int(s.a)&&int(s.b)&&s.a>=0&&s.b<=DAY&&s.b>s.a }
+/* v62.8 (Астамур 01.12.2026, набросок «до полуночи / после полуночи»): конец последнего раздела может уйти за полночь —
+   тогда b больше 1440 (01:00 следующих суток — 1500). Хвост после полуночи не длиннее, чем до начала самого раздела */
+function has(s){ return int(s.a)&&int(s.b)&&s.a>=0&&s.a<DAY&&s.b>s.a&&s.b<=DAY+s.a }
+function pos(m){ return m>DAY?m-DAY:m }             // место на шкале 00–24
+function tailOf(x){ return x.b>DAY?x.b-DAY:0 }       // минут после полуночи
+/* связь с Meal включена: за полночь уходит только самый поздний свой период; его хвост не заходит на начало других своих */
+function norm(own){
+  var ok=own.filter(has), L=null; ok.forEach(function(o){ if(!L||o.a>L.a) L=o });
+  ok.forEach(function(o){ if(o!==L&&o.b>DAY) o.b=DAY });
+  if(L&&L.b>DAY){ var lim=L.a; ok.forEach(function(o){ if(o!==L&&o.a<lim) lim=o.a }); if(L.b-DAY>lim) L.b=DAY+lim }
+  return L;
+}
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)) }
 function snap(v){ return Math.round(v/STEP)*STEP }
-function clock(m){ return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2) }
+function clock(m){ if(m>DAY) m-=DAY; return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2) }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c] }) }
 function linked(){ try{ return typeof DayAppLinks==='undefined'||DayAppLinks.on('meal') }catch(e){ return true } }
 function isMeal(s){ return MEALS.indexOf(s.k)>=0 }
@@ -65,9 +76,11 @@ function tile(list){
   list.forEach(function(s){ if(!has(s)){ var m=MEAL_DEF[s.k]; if(m){ s.a=m[0]; s.b=m[1] } } });
   list.forEach(function(s){ if(!has(s)) place(s,list) });
   var w=list.slice().sort(function(x,y){ return x.a-y.a||list.indexOf(x)-list.indexOf(y) }), n=w.length;
-  w.forEach(function(s,i){ s.a=i===0?0:clamp(snap(s.a),i*STEP,DAY-(n-i)*STEP) });
+  /* v62.8: последний раздел ушёл за полночь на T минут — сутки по-прежнему без дыр: первый раздел начинается в T */
+  var T=n>1?clamp(snap(tailOf(w[n-1])),0,Math.max(0,snap(w[n-1].a)-(n-1)*STEP)):0;
+  w.forEach(function(s,i){ s.a=i===0?T:clamp(snap(s.a),T+i*STEP,DAY-(n-i)*STEP) });
   for(var i=1;i<n;i++) if(w[i].a<=w[i-1].a) w[i].a=w[i-1].a+STEP;
-  w.forEach(function(s,i){ s.b=i+1<n?w[i+1].a:DAY });
+  w.forEach(function(s,i){ s.b=i+1<n?w[i+1].a:DAY+T });
   return w;
 }
 /* строки списка — в порядке разделов Day (DB.sections), как на главной; время у каждой своё.
@@ -77,10 +90,14 @@ function rows(){
   if(linked()){
     var own=list.filter(function(s){ return !isMeal(s) });
     own.forEach(function(s){ if(!has(s)) place(s,own) });
-    return list.map(function(s){ var w=isMeal(s)?mealWin(s.k):{a:s.a,b:s.b}; return {s:s,a:w.a,b:w.b,lock:isMeal(s)} });
+    var L=norm(own), R=list.map(function(s){ var w=isMeal(s)?mealWin(s.k):{a:s.a,b:s.b}; return {s:s,a:w.a,b:w.b,lock:isMeal(s)} });
+    /* v62.8: упор полуночи — у самого позднего своего периода, если позже него не начинается и приём пищи */
+    R.forEach(function(r){ r.end=r.s===L&&!R.some(function(o){ return o!==r&&o.a>r.a }) });
+    if(L&&L.b>DAY&&!R.some(function(r){ return r.end })) L.b=DAY, R.forEach(function(r){ if(r.s===L) r.b=DAY });
+    return R;
   }
-  tile(list.slice());
-  return list.map(function(s){ return {s:s,a:s.a,b:s.b,lock:false} });
+  var w=tile(list.slice());
+  return list.map(function(s){ return {s:s,a:s.a,b:s.b,lock:false,end:w.length>1&&w[w.length-1]===s} });
 }
 /* v37.3 (Астамур 23.11.2026, 21:53: «нужны засечки на шкале времени, как в Meal»): засечки каждый час, длинные в 00, 06, 12, 18, 24 —
    те же, что в Meal (meal-periods.js, .mp-tick), подписей оси нет */
@@ -117,13 +134,17 @@ function tipEdge(h){
 /* v35 (Астамур 23.11.2026, 19:52, скрин с iPhone: «не нужно ни временные отметки цифрами, ни черточками»): у дорожки нет
    черточек часов, под списком и в раскрытом периоде нет оси «00 06 12 18 24». Время видно в подписях над ручками */
 /* край, который не двигается: у приёма пищи из Meal — оба; без связки — 00:00 первого периода и 24:00 последнего */
-function fixedEdge(r,e){ return r.lock||(!linked()&&((e==='a'&&r.a===0)||(e==='b'&&r.b===DAY))) }
+function fixedEdge(r,e){ return r.lock||(!linked()&&((e==='a'&&r.a===0)||(e==='b'&&r.b===DAY&&!r.end))) }   // v62.8: 24:00 последнего — упор, через который можно пройти
+function trkCls(r){ return 'dp-trk'+(r.lock?' dp-lock':'')+(r.end?' dp-last':'')+(r.b>DAY?' dp-wrap':'') }
 function track(r){
   var nm=esc(r.s.t);
-  return '<div class="dp-trk'+(r.lock?' dp-lock':'')+'" data-k="'+esc(r.s.k)+'"><div class="dp-rail" aria-hidden="true">'+ticks()+'</div><div class="dp-fill" style="left:'+(r.a/14.4)+'%;width:'+((r.b-r.a)/14.4)+'%"></div>'+
-    ['a','b'].map(function(e){ var f=fixedEdge(r,e); return '<div class="dp-hd'+(f?' dp-fx':'')+'" role="slider" tabindex="'+(f?-1:0)+'" data-e="'+e+'" aria-label="'+nm+': '+(e==='a'?'начало':'конец')+'" aria-valuemin="0" aria-valuemax="'+DAY+'" aria-valuenow="'+r[e]+'" aria-valuetext="'+clock(r[e])+'" style="left:'+(r[e]/14.4)+'%"><span>'+clock(r[e])+'</span><i></i></div>' }).join('')+
+  /* v62.8: у последнего раздела на 24:00 стоит упор (.dp-stop); ушёл за полночь — второй кусок полоски от 00:00 (.dp-fill2) и упор слева */
+  return '<div class="'+trkCls(r)+'" data-k="'+esc(r.s.k)+'"><div class="dp-rail" aria-hidden="true">'+ticks()+'</div><div class="dp-fill" style="left:'+(r.a/14.4)+'%;width:'+((Math.min(r.b,DAY)-r.a)/14.4)+'%"></div>'+
+    '<div class="dp-fill dp-fill2" style="left:0;width:'+(tailOf(r)/14.4)+'%"></div><i class="dp-stop dp-stop-r" aria-hidden="true"></i><i class="dp-stop dp-stop-l" aria-hidden="true"></i>'+
+    ['a','b'].map(function(e){ var f=fixedEdge(r,e); return '<div class="dp-hd'+(f?' dp-fx':'')+'" role="slider" tabindex="'+(f?-1:0)+'" data-e="'+e+'" aria-label="'+nm+': '+(e==='a'?'начало':'конец')+'" aria-valuemin="0" aria-valuemax="'+DAY+'" aria-valuenow="'+r[e]+'" aria-valuetext="'+valText(r,e)+'" style="left:'+(pos(r[e])/14.4)+'%"><span>'+clock(r[e])+'</span><i></i></div>' }).join('')+
     '</div>';
 }
+function valText(r,e){ return clock(r[e])+(e==='b'&&r.end?(r.b>DAY?', после полуночи':', до полуночи'):'') }
 function icon(s){ try{ return secIc(s) }catch(e){ return '' } }
 function daysOf(s){ return Array.isArray(s.days)&&s.days.length&&s.days.length<7?s.days:null }
 function daysText(s){ var d=daysOf(s); if(!d) return '';
@@ -217,9 +238,11 @@ function paintTracks(){
   var host=document.getElementById('dayPeriods'), by={}; if(!host) return;
   rows().forEach(function(r){ by[r.s.k]=r });
   host.querySelectorAll('.dp-trk[data-k]').forEach(function(tr){ var r=by[tr.dataset.k]; if(!r) return;
-    var f=tr.querySelector('.dp-fill'); f.style.left=(r.a/14.4)+'%'; f.style.width=((r.b-r.a)/14.4)+'%';
+    var f=tr.querySelector('.dp-fill'); f.style.left=(r.a/14.4)+'%'; f.style.width=((Math.min(r.b,DAY)-r.a)/14.4)+'%';
+    var f2=tr.querySelector('.dp-fill2'); if(f2) f2.style.width=(tailOf(r)/14.4)+'%';
+    tr.classList.toggle('dp-last',!!r.end); tr.classList.toggle('dp-wrap',r.b>DAY);
     tr.querySelectorAll('.dp-hd').forEach(function(h){ var e=h.dataset.e, x=fixedEdge(r,e);
-      h.style.left=(r[e]/14.4)+'%'; h.setAttribute('aria-valuenow',r[e]); h.setAttribute('aria-valuetext',clock(r[e]));
+      h.style.left=(pos(r[e])/14.4)+'%'; h.setAttribute('aria-valuenow',r[e]); h.setAttribute('aria-valuetext',valText(r,e));
       h.classList.toggle('dp-fx',x); h.tabIndex=x?-1:0 });
   });
   fit(host);
@@ -435,13 +458,13 @@ function slide(old){
     tr.classList.add('dp-lbl-off') });
   if(!list.length) return;
   var D=460, LAG=110, t0=0, ease=function(x){ x=Math.max(0,Math.min(1,x)); return 1-Math.pow(1-x,3) };
-  function paint(it,a,b){ it.f.style.left=(a/14.4)+'%'; it.f.style.width=(Math.max(0,b-a)/14.4)+'%'; it.ha.style.left=(a/14.4)+'%'; it.hb.style.left=(b/14.4)+'%' }
+  function paint(it,a,b){ it.f.style.left=(a/14.4)+'%'; it.f.style.width=(Math.max(0,Math.min(b,DAY)-a)/14.4)+'%'; it.ha.style.left=(a/14.4)+'%'; it.hb.style.left=(pos(b)/14.4)+'%' }
   list.forEach(function(it){ paint(it,it.o.a,it.o.b) });
   function step(t){ if(!t0) t0=t; var dt=t-t0;
     list.forEach(function(it){ var ka=ease((dt-(it.lead==='a'?0:LAG))/D), kb=ease((dt-(it.lead==='b'?0:LAG))/D);
       paint(it,it.o.a+(it.n.a-it.o.a)*ka,it.o.b+(it.n.b-it.o.b)*kb) });
     if(dt<D+LAG) requestAnimationFrame(step);
-    else { list.forEach(function(it){ paint(it,it.n.a,it.n.b); it.tr.classList.remove('dp-lbl-off') }); fit() }
+    else { list.forEach(function(it){ paint(it,it.n.a,it.n.b); it.tr.classList.remove('dp-lbl-off') }); paintTracks() }
   }
   requestAnimationFrame(step);
 }
@@ -914,13 +937,14 @@ function fit(host){
 }
 function labels(tr){
   var hs=tr.querySelectorAll('.dp-hd');
-  return [].map.call(hs,function(h){ var s=h.querySelector('span'); s.classList.remove('dp-bub','dp-tl','dp-tr','dp-gone'); s.style.marginLeft=''; s.textContent=h.getAttribute('aria-valuetext'); return s });
+  return [].map.call(hs,function(h){ var s=h.querySelector('span'); s.classList.remove('dp-bub','dp-tl','dp-tr','dp-gone'); s.style.marginLeft=''; s.textContent=h.getAttribute('aria-valuetext').split(',')[0]; return s });
 }
 function plain(tr){
   var W=tr.clientWidth, hs=tr.querySelectorAll('.dp-hd'), s=labels(tr); if(s.length<2||!W) return;
-  var hw=s[0].offsetWidth/2, xa=parseFloat(hs[0].style.left)/100*W, xb=parseFloat(hs[1].style.left)/100*W;
-  var pa=clamp(xa,hw,W-hw), pb=clamp(xb,hw,W-hw), gap=hw*2+8;
-  if(pb-pa<gap){ pa=clamp((pa+pb)/2-gap/2,hw,W-hw-gap); pb=pa+gap }
+  var hw=s[0].offsetWidth/2, hb=s[1].offsetWidth/2, xa=parseFloat(hs[0].style.left)/100*W, xb=parseFloat(hs[1].style.left)/100*W;   // v62.8: у конца последнего раздела перед временем значок — подпись шире
+  var pa=clamp(xa,hw,W-hw), pb=clamp(xb,hb,W-hb), gap=hw+hb+8;
+  if(xb<xa){ if(pa-pb<gap){ pb=clamp((pa+pb)/2-gap/2,hb,W-hw-gap); pa=pb+gap } }   // v62.8: конец за полночью стоит левее начала
+  else if(pb-pa<gap){ pa=clamp((pa+pb)/2-gap/2,hw,W-hb-gap); pb=pa+gap }
   s[0].style.marginLeft=(pa-xa)+'px'; s[1].style.marginLeft=(pb-xb)+'px';
 }
 /* плашки смотрят наружу: начало — влево от ручки, конец — вправо; у края шкалы плашка разворачивается внутрь.
@@ -934,12 +958,14 @@ function bubbles(tr){
   var box=function(j){ return side[j]==='tr'?[x[j]+T-w[j],x[j]+T]:[x[j]-T,x[j]-T+w[j]] };
   sp[0].classList.add('dp-'+side[0]); sp[1].classList.add('dp-'+side[1]);
   var A=box(0), B=box(1);
-  if(A[1]+6>B[0]){
+  if(x[1]<x[0]?B[1]+6>A[0]:A[1]+6>B[0]){
     sp[1].classList.add('dp-gone'); sp[0].textContent=sp[0].textContent+'–'+sp[1].textContent; sp[0].classList.remove('dp-tr','dp-tl');
     var ww=sp[0].offsetWidth; sp[0].classList.add(x[0]+ww-T>W?'dp-tr':'dp-tl');
   }
 }
-function move(k,e,v){
+/* v62.8: wrap — жест «через упор»: конец последнего раздела, стоящий на 24:00, переходит за полночь. Без него ручка в 24:00 упирается.
+   Раздел уже за полночью — его конец двигается от 00:00 (v больше 1440) и толкает вправо начало первого раздела; v = 1440 — вернуть до полуночи */
+function move(k,e,v,wrap){
   var s=secByKey(k); if(!s) return false; v=snap(v);
   if(linked()){
     if(isMeal(s)) return false;
@@ -952,22 +978,33 @@ function move(k,e,v){
     var own=secs().filter(function(o){ return o!==s&&!isMeal(o)&&has(o) });
     if(e==='a'){
       var pre=own.filter(function(o){ return o.b<=s.a }).sort(function(x,y){ return y.b-x.b });
-      v=clamp(v,pre.length*STEP,s.b-STEP); if(v===s.a) return false; s.a=v;
+      v=clamp(v,pre.length*STEP,Math.min(s.b,DAY)-STEP); if(v===s.a) return false; s.a=v;
       var lim=v; pre.forEach(function(o){ if(o.b>lim){ o.b=lim; if(o.a>lim-STEP) o.a=lim-STEP } lim=o.a });
     } else {
       var nxt=own.filter(function(o){ return o.a>=s.b }).sort(function(x,y){ return x.a-y.a });
-      v=clamp(v,s.a+STEP,DAY-nxt.length*STEP); if(v===s.b) return false; s.b=v;
+      var R=rowOf(k), over=!!(R&&R.end)&&(s.b>DAY||!!wrap);   // можно ли за полночь
+      v=clamp(v,s.a+STEP,over?DAY+Math.max(0,s.a-own.length*STEP):DAY-nxt.length*STEP); if(v===s.b) return false; s.b=v;
       var lim2=v; nxt.forEach(function(o){ if(o.a<lim2){ o.a=lim2; if(o.b<lim2+STEP) o.b=lim2+STEP } lim2=o.b });
+      if(v>DAY){ var lim3=v-DAY; own.slice().sort(function(x,y){ return x.a-y.a }).forEach(function(o){ if(o.a<lim3){ o.a=lim3; if(o.b<lim3+STEP) o.b=lim3+STEP } lim3=o.b }) }
     }
+    norm(secs().filter(function(o){ return !isMeal(o) }));   // чужой край зашёл на хвост после полуночи — хвост короче
     hint=''; return true;
   }
   /* v37.3 (Астамур 23.11.2026, 21:47: «когда шкала времени упирается в предыдущую… начало толкало конец предыдущей, и такой же
      принцип для шкалы перед, и посередине»): без связки сутки поделены без дыр, поэтому соседний период сначала сжимается
      до 15 минут, а дальше его толкают целиком: двигается и его начало, и так цепочкой до 00:00 (конец — до 24:00) */
   var w=tile(secs().slice()), i=w.indexOf(s), n=w.length, j, lim;
-  if(e==='a'){ if(i<=0) return false; v=clamp(v,i*STEP,s.b-STEP); if(v===s.a) return false; s.a=v;
+  var T=n>1?tailOf(w[n-1]):0;
+  if(e==='a'){
+    if(i<0) return false;
+    if(i===0){ if(!T) return false; v=clamp(v,0,s.b-STEP); if(v===s.a) return false; s.a=v; w[n-1].b=DAY+v; hint=''; return true }   // первый раздел: его начало — конец хвоста последнего
+    v=clamp(v,T+i*STEP,Math.min(s.b,DAY)-STEP); if(v===s.a) return false; s.a=v;
     lim=v; for(j=i-1;j>=0;j--){ var p=w[j]; p.b=lim; if(j>0&&p.a>lim-STEP) p.a=lim-STEP; lim=p.a } }
-  else { if(i>=n-1) return false; v=clamp(v,s.a+STEP,DAY-(n-1-i)*STEP); if(v===s.b) return false; s.b=v;
+  else if(i===n-1){
+    if(n<2||!(T||wrap)) return false;
+    v=clamp(v,DAY,DAY+Math.max(0,s.a-(n-1)*STEP)); if(v===s.b) return false; s.b=v;
+    lim=v-DAY; for(j=0;j<n-1;j++){ var u=w[j]; u.a=lim; if(u.b<lim+STEP) u.b=lim+STEP; lim=u.b } }
+  else { v=clamp(v,s.a+STEP,DAY-(n-1-i)*STEP); if(v===s.b) return false; s.b=v;
     lim=v; for(j=i+1;j<n;j++){ var q=w[j]; q.a=lim; if(j<n-1&&q.b<lim+STEP) q.b=lim+STEP; lim=q.b } }
   hint=''; return true;
 }
@@ -975,7 +1012,7 @@ function move(k,e,v){
    целиком — длина та же, оба края едут вместе и поджимают соседей так же, как ручки (move). Упёрся край суток — период стоит */
 function moveWhole(k,to){
   var s=secByKey(k), r=rowOf(k); if(!s||!r||(linked()&&isMeal(s))) return false;
-  var len=r.b-r.a, a=clamp(snap(to),0,DAY-len); if(a===r.a) return false;
+  var len=r.b-r.a, a=clamp(snap(to),0,r.b>DAY?DAY-STEP:DAY-len); if(a===r.a) return false;   // v62.8: до полуночи период упирается в 24:00; уже за полночью — едет и дальше
   if(a<r.a){ if(!move(k,'a',a)) return false; var na=rowOf(k).a; if(na+len!==rowOf(k).b) move(k,'b',na+len) }
   else { if(!move(k,'b',a+len)) return false; var nb=rowOf(k).b; if(nb-len!==rowOf(k).a) move(k,'a',nb-len) }
   return true;
@@ -999,7 +1036,7 @@ function bindTracks(root){
     var tr=h.closest('.dp-trk'), k=tr.dataset.k;
     if(h.classList.contains('dp-fx')){ if(locked(secByKey(k)||{})){ ev.preventDefault(); tipShow(k,true); tipSkip=true; return }   // v35: ручка из Meal — та же плашка, что у «i»
       ev.preventDefault(); return }   // v36 (Астамур 20:46: «А убрать, и так понятно и видно»): ручка 00:00 / 24:00 просто стоит, без подсказки
-    ev.preventDefault(); drag={k:k,e:h.dataset.e,r:tr.getBoundingClientRect(),moved:false};
+    ev.preventDefault(); drag={k:k,e:h.dataset.e,r:tr.getBoundingClientRect(),moved:false,x0:ev.clientX,b0:(rowOf(k)||{}).b};
     /* v37.3: у короткого периода ручки начала и конца стоят почти друг на друге, и палец брал не ту. v37.4: левее линии
        начала — начало, правее линии конца — конец, между линиями — весь период (выше) */
     var oh=tr.querySelector('.dp-hd[data-e="'+(h.dataset.e==='a'?'b':'a')+'"]');
@@ -1010,14 +1047,25 @@ function bindTracks(root){
   root.addEventListener('pointermove',function(ev){
     if(!drag) return;
     if(drag.e==='m'){ if(moveWhole(drag.k,drag.a0+(ev.clientX-drag.x0)/drag.r.width*DAY)){ drag.moved=true; paintTracks(); paintHint(drag.k) } return }
-    if(move(drag.k,drag.e,(ev.clientX-drag.r.left)/drag.r.width*DAY)){ drag.moved=true; paintTracks(); paintHint(drag.k) }
+    var val=(ev.clientX-drag.r.left)/drag.r.width*DAY, R=drag.e==='b'&&rowOf(drag.k);
+    /* v62.8: конец последнего раздела и полночь. До полуночи ручка упирается в 24:00; потянул её из упора дальше вправо (или увёл палец
+       за край шкалы) — конец появляется слева, в 00:15, и это нажатие кончается: дальше ведут уже левую ручку. Она считает время
+       от 00:00; увёл её за левый край шкалы — раздел снова кончается в 24:00 */
+    if(R&&R.end){
+      var jump=null;
+      if(R.b>DAY){ if(ev.clientX<drag.r.left-16) jump=DAY; else val=DAY+Math.max(STEP,val) }
+      else if((drag.b0===DAY&&R.b===DAY&&ev.clientX-drag.x0>=10)||ev.clientX>drag.r.right+24) jump=DAY+STEP;
+      if(jump!=null){ if(move(drag.k,'b',jump,true)){ drag.moved=true; paintTracks(); paintHint(drag.k); flash(drag.k) } end(); return }
+    }
+    if(move(drag.k,drag.e,val)){ drag.moved=true; paintTracks(); paintHint(drag.k) }
   });
+  function flash(k){ var tr=document.querySelector('#dayPeriods .dp-row .dp-trk[data-k="'+k+'"]'); if(!tr) return; tr.classList.remove('dp-jump'); void tr.offsetWidth; tr.classList.add('dp-jump') }
   function end(){ if(drag&&drag.moved){ store(); after() } drag=null }
   root.addEventListener('pointerup',end); root.addEventListener('pointercancel',end);
   root.addEventListener('keydown',function(ev){
     var h=ev.target.closest&&ev.target.closest('.dp-hd'); if(!h||h.classList.contains('dp-fx')||(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')) return;
     ev.preventDefault(); var k=h.closest('.dp-trk').dataset.k, e=h.dataset.e, r=rowOf(k);
-    if(r&&move(k,e,r[e]+(ev.key==='ArrowRight'?STEP:-STEP))){ store(); paintTracks(); paintHint(k); after() }
+    if(r&&move(k,e,r[e]+(ev.key==='ArrowRight'?STEP:-STEP),true)){ store(); paintTracks(); paintHint(k); after() }
   });
 }
 /* новый период встаёт на своё место по времени (v47.3; до того — последней строкой) и сразу раскрывается; курсор — в пустом имени в шапке (v23).
@@ -1027,8 +1075,8 @@ function addPeriod(){
   var base='Период', t=base, n=2; while(nameTaken(DB.sections,t)) t=base+' '+(n++);
   var N={k:'s'+Date.now(),t:t,h:'',scales:[],tags:[]};
   if(linked()) place(N,secs().filter(function(o){ return !isMeal(o) }));
-  else { var L=null; tile(secs().slice()).forEach(function(o){ if(!L||o.b-o.a>L.b-L.a) L=o });
-    if(L&&L.b-L.a>=2*STEP){ var cut=snap((L.a+L.b)/2); N.a=cut; N.b=L.b; L.b=cut } }
+  else { var L=null; tile(secs().slice()).forEach(function(o){ if(!L||Math.min(o.b,DAY)-o.a>Math.min(L.b,DAY)-L.a) L=o });
+    if(L&&Math.min(L.b,DAY)-L.a>=2*STEP){ var cut=snap((L.a+Math.min(L.b,DAY))/2); N.a=cut; N.b=L.b; L.b=cut } }
   collapseNow(document.querySelector('#dayPeriods [data-dp="add"]'));   // раскрытый период складывается, кнопка под пальцем на месте
   /* v47.3: новый период встаёт в список на своё место по времени (перед первой строкой, что начинается позже), а не в конец:
      время привязано к строкам (v37.6), поэтому строки всегда идут по порядку суток — как на главной */
