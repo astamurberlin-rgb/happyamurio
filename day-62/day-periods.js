@@ -37,13 +37,6 @@ function int(n){ return typeof n==='number'&&isFinite(n)&&Math.floor(n)===n }
 function has(s){ return int(s.a)&&int(s.b)&&s.a>=0&&s.a<DAY&&s.b>s.a&&s.b<=DAY+s.a }
 function pos(m){ return m>DAY?m-DAY:m }             // место на шкале 00–24
 function tailOf(x){ return x.b>DAY?x.b-DAY:0 }       // минут после полуночи
-/* связь с Meal включена: за полночь уходит только самый поздний свой период; его хвост не заходит на начало других своих */
-function norm(own){
-  var ok=own.filter(has), L=null; ok.forEach(function(o){ if(!L||o.a>L.a) L=o });
-  ok.forEach(function(o){ if(o!==L&&o.b>DAY) o.b=DAY });
-  if(L&&L.b>DAY){ var lim=L.a; ok.forEach(function(o){ if(o!==L&&o.a<lim) lim=o.a }); if(L.b-DAY>lim) L.b=DAY+lim }
-  return L;
-}
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)) }
 function snap(v){ return Math.round(v/STEP)*STEP }
 function clock(m){ if(m>DAY) m-=DAY; return ('0'+Math.floor(m/60)).slice(-2)+':'+('0'+(m%60)).slice(-2) }
@@ -85,15 +78,17 @@ function tile(list){
 }
 /* строки списка — в порядке разделов Day (DB.sections), как на главной; время у каждой своё.
    Порядок меняет ручка в строке (Астамур 22.11.2026, вечер). v37.6: при перестановке время остаётся на строках, периоды меняются им (slots / reslot) */
+/* периоды, которые делят сутки цепочкой: со связью с Meal — только свои, без связи — все */
+function pool(){ return secs().filter(function(o){ return !locked(o) }) }
 function rows(){
   var list=secs();
   if(linked()){
-    var own=list.filter(function(s){ return !isMeal(s) });
-    own.forEach(function(s){ if(!has(s)) place(s,own) });
-    var L=norm(own), R=list.map(function(s){ var w=isMeal(s)?mealWin(s.k):{a:s.a,b:s.b}; return {s:s,a:w.a,b:w.b,lock:isMeal(s)} });
-    /* v62.8: упор полуночи и кнопка — у самого позднего своего периода. Лаб 3 (Астамур 01.12.2026, 12:46: «почему только после 18:00?
-       зачем такое ограничение?»): приёмы пищи из Meal в расчёт не берутся — когда начинается «Ужин», неважно */
-    R.forEach(function(r){ r.end=r.s===L });
+    /* лаб 13 (Астамур 01.12.2026, 17:10: «все 24 часа должны быть заполнены… иначе пробелы, и куда записывать заметки непонятно»;
+       «вообще ни у каких секций не должно быть пробелов»): со связью с Meal свои периоды тоже идут цепочкой 00–24 без дыр, как без
+       связи: край одного — край соседа. Приёмы пищи из Meal лежат поверх и в цепочку не входят. Упор полуночи и кнопка — у самого
+       позднего своего периода (лаб 3: время «Ужина» неважно) */
+    var w=tile(pool()), R=list.map(function(s){ var x=isMeal(s)?mealWin(s.k):{a:s.a,b:s.b}; return {s:s,a:x.a,b:x.b,lock:isMeal(s)} });
+    R.forEach(function(r){ r.end=w.length>1&&w[w.length-1]===r.s });
     return R;
   }
   var w=tile(list.slice());
@@ -134,7 +129,7 @@ function tipEdge(h){
 /* v35 (Астамур 23.11.2026, 19:52, скрин с iPhone: «не нужно ни временные отметки цифрами, ни черточками»): у дорожки нет
    черточек часов, под списком и в раскрытом периоде нет оси «00 06 12 18 24». Время видно в подписях над ручками */
 /* край, который не двигается: у приёма пищи из Meal — оба; без связки — 00:00 первого периода и 24:00 последнего */
-function fixedEdge(r,e){ return r.lock||(!linked()&&((e==='a'&&r.a===0)||(e==='b'&&r.b===DAY&&!r.end))) }   // v62.8: 24:00 последнего — упор, через который можно пройти
+function fixedEdge(r,e){ return r.lock||(e==='a'&&r.a===0)||(e==='b'&&r.b===DAY&&!r.end) }   // лаб 13: и со связью с Meal   // v62.8: 24:00 последнего — упор, через который можно пройти
 function trkCls(r){ return 'dp-trk'+(r.lock?' dp-lock':'')+(r.end?' dp-last':'')+(r.b>DAY?' dp-wrap':'') }
 function track(r){
   var nm=esc(r.s.t);
@@ -233,9 +228,7 @@ function midToggle(k){
   var back=r.b>DAY&&midWas&&midWas.k===k?midWas.t:null;
   if(!move(k,'b',r.b>DAY?DAY:DAY+STEP,true)) return;
   if(back){
-    secs().forEach(function(o){ var w=back[o.k]; if(!w||locked(o)||!has(o)) return;
-      if(o.k===k){ if(w.b>o.a&&w.b<=DAY) o.b=w.b; return }
-      if(o.a>w.a){ o.a=w.a; if(o.b>w.b&&w.b>w.a) o.b=w.b } });
+    secs().forEach(function(o){ var w=back[o.k]; if(w&&!locked(o)){ o.a=w.a; o.b=w.b } });   // лаб 13: цепочка целиком, как до нажатия
     midWas=null;
   }
   store(); paintTracks(); paintHint(k); flash(k); after();
@@ -1043,33 +1036,11 @@ function bubbles(tr){
    Раздел уже за полночью — его конец двигается от 00:00 (v больше 1440) и толкает вправо начало первого раздела; v = 1440 — вернуть до полуночи */
 function move(k,e,v,wrap){
   var s=secByKey(k); if(!s) return false; v=snap(v);
-  if(linked()){
-    if(isMeal(s)) return false;
-    /* v36 (Астамур 23.11.2026, 20:40: «периоды должны толкать период перед, если он упирается в начало или конец другого»).
-       v37.5 (Астамур 23.11.2026, 22:30, скрин «Утро 00:00–06:45, Вечер 06:45–15:30, Период 15:30–24:00»: «толкаться должно то,
-       что по времени могло бы накладываться… не толкать всю целую шкалу соседа, а только её либо начало, если мы двигаем конец
-       предыдущий, либо конец, если мы двигаем начало назад»): край своего периода двигает у соседнего своего периода только
-       ближний край — сосед становится короче, второй его край стоит. Сосед сжался до 15 минут — дальше едет целиком и так же
-       поджимает следующего, цепочкой до 00:00 или 24:00. Пока периоды не соприкоснулись, сосед не двигается */
-    var own=secs().filter(function(o){ return o!==s&&!isMeal(o)&&has(o) });
-    if(e==='a'){
-      var pre=own.filter(function(o){ return o.b<=s.a }).sort(function(x,y){ return y.b-x.b });
-      v=clamp(v,pre.length*STEP,Math.min(s.b,DAY)-STEP); if(v===s.a) return false; s.a=v;
-      var lim=v; pre.forEach(function(o){ if(o.b>lim){ o.b=lim; if(o.a>lim-STEP) o.a=lim-STEP } lim=o.a });
-    } else {
-      var nxt=own.filter(function(o){ return o.a>=s.b }).sort(function(x,y){ return x.a-y.a });
-      var R=rowOf(k), over=!!(R&&R.end)&&(s.b>DAY||!!wrap);   // можно ли за полночь
-      v=clamp(v,s.a+STEP,over?DAY+Math.max(0,s.a-own.length*STEP):DAY-nxt.length*STEP); if(v===s.b) return false; s.b=v;
-      var lim2=v; nxt.forEach(function(o){ if(o.a<lim2){ o.a=lim2; if(o.b<lim2+STEP) o.b=lim2+STEP } lim2=o.b });
-      if(v>DAY){ var lim3=v-DAY; own.slice().sort(function(x,y){ return x.a-y.a }).forEach(function(o){ if(o.a<lim3){ o.a=lim3; if(o.b<lim3+STEP) o.b=lim3+STEP } lim3=o.b }) }
-    }
-    norm(secs().filter(function(o){ return !isMeal(o) }));   // чужой край зашёл на хвост после полуночи — хвост короче
-    hint=''; return true;
-  }
+  if(locked(s)) return false;   // лаб 13: со связью с Meal свои периоды двигаются той же цепочкой, что без связи (ниже)
   /* v37.3 (Астамур 23.11.2026, 21:47: «когда шкала времени упирается в предыдущую… начало толкало конец предыдущей, и такой же
      принцип для шкалы перед, и посередине»): без связки сутки поделены без дыр, поэтому соседний период сначала сжимается
      до 15 минут, а дальше его толкают целиком: двигается и его начало, и так цепочкой до 00:00 (конец — до 24:00) */
-  var w=tile(secs().slice()), i=w.indexOf(s), n=w.length, j, lim;
+  var w=tile(pool()), i=w.indexOf(s), n=w.length, j, lim;
   var T=n>1?tailOf(w[n-1]):0;
   if(e==='a'){
     if(i<0) return false;
@@ -1143,8 +1114,7 @@ function addPeriod(){
   if(typeof writeGuard==='function'&&writeGuard()) return;
   var base='Период', t=base, n=2; while(nameTaken(DB.sections,t)) t=base+' '+(n++);
   var N={k:'s'+Date.now(),t:t,h:'',scales:[],tags:[]};
-  if(linked()) place(N,secs().filter(function(o){ return !isMeal(o) }));
-  else { var L=null; tile(secs().slice()).forEach(function(o){ if(!L||Math.min(o.b,DAY)-o.a>Math.min(L.b,DAY)-L.a) L=o });
+  { var L=null; tile(pool()).forEach(function(o){ if(!L||Math.min(o.b,DAY)-o.a>Math.min(L.b,DAY)-L.a) L=o });
     if(L&&Math.min(L.b,DAY)-L.a>=2*STEP){ var cut=snap((L.a+Math.min(L.b,DAY))/2); N.a=cut; N.b=L.b; L.b=cut } }
   collapseNow(document.querySelector('#dayPeriods [data-dp="add"]'));   // раскрытый период складывается, кнопка под пальцем на месте
   /* v47.3: новый период встаёт в список на своё место по времени (перед первой строкой, что начинается позже), а не в конец:
