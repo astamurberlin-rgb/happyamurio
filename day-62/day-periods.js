@@ -587,7 +587,7 @@ function factsHtml(ks){
           '<button type="button" class="dp-fbin" data-dp-unscale="'+((secByKey(cur)||{}).scales||[]).indexOf(k)+'" aria-label="Убрать шкалу «'+esc(m.t)+'» из периода">'+BIN_I+'</button>'+
           '</span></div>'   // v34: имя по ширине текста (как имя периода в шапке, v31); v37: без шестерёнки; v45.2: корзина справа от имени
         :'<button type="button" data-f="'+i+'"><span class="fT">'+esc(m.t)+'</span></button>' }).join('')+
-    (arcIdx===ks.length?'<label class="dp-f dp-newf"><input type="text" class="fT dp-fname" id="dpNewArc" maxlength="40" autocomplete="off" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="dpSug" aria-label="Название новой шкалы" placeholder="'+NEW_ARC_PH+'"><span class="dp-ph" aria-hidden="true"><b>'+NEW_ARC_PH+'</b><i></i></span></label>'
+    (arcIdx===ks.length?'<label class="dp-f dp-newf"><input type="text" class="fT dp-fname" id="dpNewArc" maxlength="40" autocomplete="off" enterkeyhint="done" role="combobox" aria-autocomplete="list" aria-controls="dpSug" aria-label="Название новой шкалы" placeholder="'+NEW_ARC_PH+'"><span class="dp-ph" aria-hidden="true"><i></i><b>'+NEW_ARC_PH+'</b></span></label>'
       :'<button type="button" data-f="'+ks.length+'"><span class="fT">Новая шкала</span></button>');
 }
 /* «добавить дугу» (Астамур 23.11.2026, по скрину «Сейчас»): пустая дорожка — та же, что у неотмеченной дуги на экране отметки
