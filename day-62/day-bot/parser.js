@@ -218,7 +218,67 @@ const DaySpeech=(()=>{
     if (!plans.length || plans.length===1 && plans[0].direct && !plans[0].daytime) return null;
     return plans;
   }
-  return {periods,parse,clean,dateHints,target,without,has,choices,repairDictation};
+
+  // Находит во фразе другой день: «позавчера», «28 ноября», «28.11», «28-го», «3 дня назад», «в пятницу».
+  // Возвращает куски фразы и их даты; ничего не записывает.
+  function days(raw, w, clock = new Date()) {
+    const d = w.days, iso = date => {
+      const y = date.getFullYear(), m = String(date.getMonth()+1).padStart(2,'0'), day = String(date.getDate()).padStart(2,'0');
+      return y + '-' + m + '-' + day;
+    };
+    const today = new Date(clock); today.setHours(12,0,0,0);
+    const shift = n => { const x = new Date(today); x.setDate(x.getDate() - n); return x; };
+    const exact = (y, m, day) => {
+      const x = new Date(y, m, day, 12);
+      return x.getMonth() === m && x.getDate() === day ? x : null;
+    };
+    const recent = (m, day) => {
+      const x = exact(today.getFullYear(), m, day);
+      if (!x) return null;
+      // Без года — ближайшая такая дата; далёкое будущее значит прошлый год («28 декабря» в январе).
+      return x - today > 183 * 864e5 ? exact(today.getFullYear() - 1, m, day) : x;
+    };
+    const alt = list => list.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    const numbers = (w.quantity?.numbers || []).map((forms, n) => forms.map(f => [f, n])).flat();
+    const numberOf = t => /^\d+$/u.test(t) ? Number(t) : numbers.find(([f]) => f === t)?.[1];
+    const lead = '(?:(?:' + alt(d.lead) + ')\\s+)?';
+    const word = '(?![\\p{L}\\d])', start = '(?<![\\p{L}\\d])';
+    const rules = [
+      [new RegExp(start + lead + '(?:' + alt(d.dayBefore) + ')' + word, 'giu'), () => shift(2)],
+      [new RegExp(start + lead + '(?:' + alt(w.dates.yesterday) + ')' + word, 'giu'), () => shift(1), 'plain'],
+      [new RegExp(start + lead + '(?:' + alt(w.dates.today) + ')' + word, 'giu'), () => shift(0), 'plain'],
+      [new RegExp(start + lead + '(\\d{1,2})\\s+(' + alt(d.months) + ')(?:\\s+(\\d{4}))?' + word, 'giu'),
+        m => { const mon = d.months.indexOf(m[2].toLowerCase()), day = Number(m[1]);
+          return m[3] ? exact(Number(m[3]), mon, day) : recent(mon, day); }],
+      [new RegExp(start + lead + '(\\d{1,2})\\.(\\d{1,2})(?:\\.(\\d{2}|\\d{4}))?' + word, 'giu'),
+        m => { const mon = Number(m[2]) - 1, day = Number(m[1]);
+          if (m[3]) return exact(m[3].length === 2 ? 2000 + Number(m[3]) : Number(m[3]), mon, day);
+          return recent(mon, day); }],
+      [new RegExp(start + lead + '(\\d{1,2})-?го(?:\\s+числа)?' + word, 'giu'),
+        m => { const day = Number(m[1]);
+          const here = exact(today.getFullYear(), today.getMonth(), day);
+          if (here && here <= today) return here;
+          const back = new Date(today.getFullYear(), today.getMonth() - 1, 1, 12);
+          return exact(back.getFullYear(), back.getMonth(), day); }],
+      [new RegExp(start + '(\\d{1,2}|' + alt(numbers.map(([f]) => f)) + ')\\s+(?:' + alt(d.dayUnits) + ')\\s+' + d.ago + word, 'giu'),
+        m => { const n = numberOf(m[1].toLowerCase()); return Number.isInteger(n) ? shift(n) : null; }],
+      [new RegExp(start + '(?:' + alt(d.lead) + ')\\s+(?:(?:' + alt(d.last) + ')\\s+)?(' + alt(d.weekdays.flat()) + ')' + word, 'giu'),
+        m => { const target = d.weekdays.findIndex(f => f.includes(m[1].toLowerCase()));
+          return shift((today.getDay() - target + 7) % 7); }]
+    ];
+    const found = [];
+    const text = String(raw).replaceAll('ё','е').replaceAll('Ё','Е');
+    for (const [pattern, read, plain] of rules) {
+      for (const m of text.matchAll(pattern)) {
+        if (found.some(f => m.index < f.end && f.start < m.index + m[0].length)) continue;
+        const date = read(m);
+        found.push({text:raw.slice(m.index, m.index + m[0].length), start:m.index, end:m.index + m[0].length, iso:date ? iso(date) : null, plain:!!plain});
+      }
+    }
+    // Только «вчера» и «сегодня» разбирает прежний путь.
+    return found.every(f => f.plain) ? [] : found.sort((a, b) => a.start - b.start);
+  }
+  return {periods,parse,clean,dateHints,target,without,has,choices,repairDictation,days};
 })();
 if(typeof module!=='undefined')module.exports=DaySpeech;
 

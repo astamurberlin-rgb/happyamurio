@@ -631,7 +631,8 @@
         const eligible = parsed.sectionChoices ?? sections;
         if (eligible.length && parsed.shortSectionQuestion) {
           const when = eligible.map(s=>s.w || s.t.toLocaleLowerCase('ru')).join(' или ');
-          ask(parsed.metricName + ' — ' + when + '?',eligible.map(s=>({name:s.t,run:() => {
+          const older = date < spokenDate('yesterday') ? ruDate(date) + '. ' : '';
+          ask(older + parsed.metricName + ' — ' + when + '?',eligible.map(s=>({name:s.t,run:() => {
             if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
             route(s);
           }})));
@@ -772,6 +773,39 @@
     })),skip]);
   }
 
+  /* Другой день: фраза идёт прежним путём «вчера», но от сдвинутых часов, так что «вчера» значит названный день.
+     Дневник и заметки получают дату своим форматом. */
+  function otherDay(answer) {
+    const found = DaySpeech.days(answer, DayScaleWords);
+    if (!found.length) return null;
+    const today = todayISO();
+    const rest = list => [...list].reverse().reduce((text, f) => text.slice(0, f.start) + ' ' + text.slice(f.end), answer)
+      .replace(/\s+(?:или|,)\s+/u, ' ').replace(/\s+/g, ' ').trim();
+    const said = (f, iso) => {
+      const text = answer.slice(0, f.start) + (iso === today ? 'сегодня' : 'вчера') + answer.slice(f.end);
+      const clock = new Date(iso + 'T12:00:00');
+      clock.setDate(clock.getDate() + 1);
+      return {text, clock:iso === today ? new Date() : clock};
+    };
+    if (found.some(f => !f.iso)) return {message:'Такой даты нет. Фраза осталась в чате.'};
+    if (found.length === 2 && /\sили\s/u.test(answer.slice(found[0].end, found[1].start))) {
+      const plain = rest(found);
+      return {choices:found.map(f => f.iso)
+        .map(iso => ({iso, text:(iso === today ? 'сегодня ' : 'вчера ') + plain}))};
+    }
+    if (found.length > 1) return {message:'Ты назвал два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.'};
+    const [f] = found;
+    if (f.iso > today) return {message:'Будущий день отметить нельзя. Фраза осталась в чате.'};
+    if (DayChatText.isCommand(answer)) return {text:answer.slice(0, f.start) + ' за ' + f.iso + ' ' + answer.slice(f.end), command:true};
+    return {...said(f, f.iso), iso:f.iso};
+  }
+
+  function onDay(iso, text) {
+    const clock = new Date(iso + 'T12:00:00');
+    clock.setDate(clock.getDate() + 1);
+    processPhrase(text, iso === todayISO() ? new Date() : clock);
+  }
+
   function submit(text, chosen = null) {
     const answer = text.trim();
     if (!answer || savingQuantity) return;
@@ -780,8 +814,17 @@
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
     clear.hidden = false; field.value = ''; send.disabled = true;
     bubble(answer, true);
+    let day = null;
+    if (!chosen && !answer.endsWith('?')) {
+      try { day = otherDay(answer); } catch (e) { day = null; }
+    }
+    if (day?.message) { bubble(day.message); return; }
+    if (day?.choices) {
+      ask('За какой день записать?', day.choices.map(c => ({name:ruDate(c.iso), run:() => onDay(c.iso, c.text)})));
+      return;
+    }
     try {
-      if (DayChatText.handle(text,ask,bubble,prior,chosen)) { lastCounter=null; return; }
+      if (DayChatText.handle(day?.command ? day.text : text,ask,bubble,prior,chosen)) { lastCounter=null; return; }
     } catch (e) { bubble(e.message); return; }
     if (DayScaleWords.distress.test(answer)) {
       bubble('Мне жаль, что тебе сейчас так тяжело. Если есть риск навредить себе, позвони в местную экстренную службу или попроси кого-то рядом побыть с тобой. Твои слова пока в чате.');
@@ -789,6 +832,7 @@
     }
     try {
       if (chosen && prior?.includes(chosen)) { chosen.run(); return; }
+      if (day?.clock) { processPhrase(day.text, day.clock); return; }
       const spoken = DaySpeech.clean(answer);
       if (/^(?:что ты умеешь|помощь)$/u.test(spoken)) {
         const box = bubble('Могу отметить самочувствие, записать текст в дневник или показать сегодняшние отметки.');

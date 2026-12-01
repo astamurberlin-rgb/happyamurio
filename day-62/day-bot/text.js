@@ -17,6 +17,8 @@ const DayChatText = (() => {
     return isoOf(date);
   }
 
+  const isCommand = raw => destinations.test(raw);
+
   function handle(raw, ask, bubble, prior, chosen) {
     const match = raw.match(destinations);
     if (!match) {
@@ -106,5 +108,5 @@ const DayChatText = (() => {
     resolveDay(address || curDate);
     return true;
   }
-  return {handle};
+  return {handle, isCommand};
 })();
