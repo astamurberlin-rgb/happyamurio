@@ -75,6 +75,7 @@
     const b=document.body.style;
     b.setProperty('--fold-in',String(clamp(p/.15,0,1)));   /* надпись кнопки главной проявляется на месте вместо «Нажми» */
     b.setProperty('--fold-card',String(clamp(p/.14,0,1)));   /* светлый тон и кромка карточки проступают в начале движения */
+    b.setProperty('--fold-p',p.toFixed(4));   /* 01.12.2026: диск «Сохранить в» и лента разделов уходят вниз вместе с листом */
   }
 
   function cleanup(){
@@ -90,7 +91,7 @@
     if(S.ghost){S.ghost.classList.remove('fold-ghost');S.ghost.style.translate=''}
     if(S.side)S.side.remove();
     document.body.classList.remove('fold-on');
-    ['--fold-in','--fold-card'].forEach(k=>document.body.style.removeProperty(k));
+    ['--fold-in','--fold-card','--fold-p'].forEach(k=>document.body.style.removeProperty(k));
   }
 
   function run(to,ms,after){

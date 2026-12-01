@@ -18,29 +18,52 @@
   // с той, что была до клавиатуры, и опускаем меню, диск «Сохранить» и колесо разделов ровно на эту разницу
   // (CSS: body.day-kb-pinned в index.html). Они стоят там же, где без клавиатуры, и клавиатура их накрывает.
   // Курсор ушёл из поля — всё возвращается к низу окна.
-  let frozenH = 0, thawTimer = 0, loop = 0, drop = -1;
+  // 01.12.2026, третья версия (Астамур на iPhone в приложении Claude: меню всё ещё поднимается над клавиатурой). Там окно
+  // не сжимается, а клавиатура двигает видимую часть страницы, поэтому высота окна не меняется и прежняя проверка молчала.
+  // Теперь меряем само меню: где оно на экране было до клавиатуры и где оно сейчас, и каждый кадр опускаем его на эту разницу.
+  // Так работает при любом поведении телефона: сжал он окно или сдвинул видимую часть.
+  let frozen = false, calmTop = null, thawTimer = 0, loop = 0, drop = 0;
+  const dockEl = () => document.querySelector('.dock');
+  function naturalTop() {   // где меню стояло бы на экране без нашего сдвига
+    const dock = dockEl();
+    if (!dock) return null;
+    const r = dock.getBoundingClientRect();
+    if (!r.height) return null;
+    return r.top - viewport.offsetTop - drop;
+  }
+  function setDrop(d) {
+    d = Math.max(0, Math.round(d));
+    if (d === drop) return;
+    drop = d;
+    document.body.style.setProperty('--day-kb-shift', d + 'px');
+    document.body.classList.toggle('day-kb-pinned', d > 0);
+  }
   function track() {
     loop = 0;
-    if (!frozenH) return;
-    const d = Math.max(0, frozenH - window.innerHeight);
-    if (d !== drop) {
-      drop = d;
-      document.body.style.setProperty('--day-kb-shift', d + 'px');
-      document.body.classList.toggle('day-kb-pinned', d > 0);
-    }
+    if (!frozen) return;
+    const now = naturalTop();
+    if (now != null && calmTop != null) setDrop(calmTop - now);
     loop = requestAnimationFrame(track);
+  }
+  function calm() {   // без клавиатуры: запоминаем, где меню стоит
+    if (frozen) return;
+    const t = naturalTop();
+    if (t != null) calmTop = t;
   }
   function freeze() {
     clearTimeout(thawTimer);
-    if (!frozenH) { frozenH = window.innerHeight; drop = -1; }
+    if (!frozen) { calm(); frozen = true; }
     if (!loop) loop = requestAnimationFrame(track);
   }
   function thaw() {
-    frozenH = 0; drop = -1;
+    frozen = false;
     if (loop) { cancelAnimationFrame(loop); loop = 0; }
+    setDrop(0);
     document.body.classList.remove('day-kb-pinned');
     document.body.style.removeProperty('--day-kb-shift');
   }
+  document.addEventListener('pointerdown', calm, true);   // до фокуса, пока клавиатуры ещё нет
+  document.addEventListener('touchstart', calm, { capture: true, passive: true });
   document.addEventListener('focusin', () => { if (activeEditor()) freeze(); });
   document.addEventListener('focusout', () => {
     clearTimeout(thawTimer);
