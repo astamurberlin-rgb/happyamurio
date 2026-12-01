@@ -3313,6 +3313,129 @@ var MealBot=(function(){
     S.commits.push(c); touch();
     return p(esc(actT(C.answer_sugar_template,{food:choice.pair.food})))+chips([['undo:'+c.id,'Отменить']]);
   }
+  function namedDiaryItem(date, name, section){
+    var query=tokensOf(name);
+    if(!query.length)return null;
+    return actItems(date).slice().reverse().find(function(item){
+      if(section&&item.sec!==section)return false;
+      var food=FOODS[item.fid];
+      if(!food)return false;
+      var title=tokensOf(food.n), said=tokensOf(item.said||'');
+      function matches(words){
+        return words.length&&query.every(function(word){return words.some(function(w){return sim(word,w)>=1.8})});
+      }
+      if(query.length===1)return (title.length&&sim(query[0],title[0])>=1.8)||(said.length===1&&matches(said));
+      return matches(title)||matches(said);
+    })||null;
+  }
+  function lastDiaryItem(S){
+    var recent=lastAdd(S), today=todayISO(), items=actItems(today);
+    return recent||{item:items[items.length-1],date:today};
+  }
+  function diaryItemEdit(S, date, item, changes, heading){
+    if(writeGuard())return p(esc(hisData().answer_sign_in));
+    var items=day(date).items, before=structuredClone(item), originalIndex=items.indexOf(item);
+    var ad=S.commits.flatMap(function(c){return c.add}).find(function(entry){return entry.item===item});
+    var oldLine=ad&&ad.line, oldEntry=ad&&ad.en;
+    if(changes){
+      Object.assign(item,changes);
+      if(changes.u==='г'){delete item.tap;delete item.approx;}
+      if(ad){
+        ad.line=Object.assign({},oldLine,changes);
+        ad.en=Object.assign({},oldEntry,{line:ad.line});
+        if(changes.t)Object.assign(ad.en,{t:changes.t,tm:true,approx:false});
+        if(changes.u==='г'){delete ad.en.tap;ad.line.approx=false;ad.line.usual=false}
+      }
+    }else items.splice(originalIndex,1);
+    var c={id:'c'+(++S.seq),add:[],del:[],undone:false,msg:window.HappyMealSpeechData.diary_corrections.answer_correct_undo,revert:function(){
+      var live=day(date).items, current=live.find(function(x){return x.id===item.id});
+      if(changes&&!current)return;
+      if(!changes&&current)return;
+      if(!changes)live.splice(Math.min(originalIndex,live.length),0,item);
+      current=current||item;
+      Object.keys(current).forEach(function(k){delete current[k]});
+      Object.assign(current,before);
+      if(ad){ad.item=current;ad.line=oldLine;ad.en=oldEntry}
+    }};
+    S.commits.push(c);
+    touch();
+    return p(esc(heading))+(changes?hisRows([item]):'')+chips([['undo:'+c.id,window.HappyMealSpeechData.diary_followup.undo]]);
+  }
+  function diaryFollowup(chat,S,m){
+    if(m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string')return null;
+    var C=window.HappyMealSpeechData.diary_followup, t=nrm(m.text).trim().replace(/[.!?,]+$/,'');
+    var today=todayISO(), prev=S.diaryFollowup;
+    S.diaryFollowup=null;
+    var difference=actRx(C.weight_difference).exec(t);
+    if(difference){
+      var whole=Number(difference[2].replace(',','.')), part=Number(difference[3].replace(',','.'));
+      var net=Math.round((whole-part)*100)/100;
+      if(!Number.isFinite(net))return null;
+      var answer=p(esc(actT(C.weight_difference_answer,{
+        whole:difference[2].replace('.',','), part:difference[3].replace('.',','), grams:String(net).replace('.',',')
+      })));
+      if(net<=0)return answer;
+      return answer+withSwap(chat,S,Object.assign({},m,{text:actT(C.weight_with_food,{food:difference[1],grams:net}),calculatedWeight:net}));
+    }
+    var minusAfter=actRx(C.minus_after).exec(t), minusBefore=!minusAfter&&actRx(C.minus_before).exec(t);
+    if(minusAfter||minusBefore){
+      var context=actRx(C.minus_context).exec(minusAfter?minusAfter[1]:minusBefore[2]);
+      var name=context[2], meal=context[1]&&mealIn(context[1]).mk;
+      if(!actRx(C.non_food_prefix).test(name)){
+        var delta=Number((minusAfter?minusAfter[2]:minusBefore[1]).replace(',','.'));
+        if(!Number.isFinite(delta))return null;
+        var target=namedDiaryItem(today,name,meal);
+        if(!target){
+          S.diaryFollowup={food:name};
+          return p(esc(actRx(C.minus_apple).test(name)?C.minus_question_apple:actT(C.minus_question,{food:name})));
+        }
+        if(delta>target.g){
+          return p(esc(actT(C.minus_too_much,{food:FOODS[target.fid].n.toLowerCase(),grams:fmt(target.g)})));
+        }
+        if(!delta)return p(esc(actT(C.minus_done,{grams:fmt(delta)})));
+        var grams=Math.round((target.g-delta)*100)/100;
+        return diaryItemEdit(S,today,target,grams?{g:grams,q:grams,u:'г'}:null,actT(grams?C.minus_done:C.minus_zero,{grams:fmt(delta)}));
+      }
+    }
+    if(S.ask||S.pend.length||S.offer||S.steps||S.whenAsk||S.bodyAsk)return null;
+    if(prev&&prev.food){
+      var weight=actRx(C.positive_weight).exec(t);
+      if(weight&&Number(weight[1].replace(',','.'))>0){
+        return withSwap(chat,S,Object.assign({},m,{text:actT(C.weight_with_food,{food:prev.food,grams:weight[1]})}));
+      }
+    }
+    if(prev&&prev.id){
+      var times=takeTimes(nrm(SP?SP.prepare(m.text):m.text),new Date());
+      if(times.hits.length===1&&!times.dayShift&&!times.hits[0].shift&&!tokensOf(times.text.replace(FILL,' ')).length&&!/\d/.test(times.text)){
+        var item=actItems(prev.date).find(function(x){return x.id===prev.id});
+        if(item)return diaryItemEdit(S,prev.date,item,{t:times.hits[0].t,tm:1},C.time_updated);
+      }
+    }
+    if(actRx(C.forgot_time).test(t)){
+      var last=lastDiaryItem(S);
+      if(!last.item)return p(esc(C.forgot_empty));
+      S.diaryFollowup={id:last.item.id,date:last.date};
+      var food=FOODS[last.item.fid];
+      return p(esc(last.item.t&&food?actT(C.forgot_time_answer,{food:food.n,time:last.item.t}):C.forgot_missing_time));
+    }
+    var repeat=actRx(C.repeat).exec(t);
+    if(!repeat||hisSaid(t)||repeat[1]&&actRx(C.reserved_repeat).test(repeat[1]))return null;
+    var source=repeat[1]?namedDiaryItem(today,repeat[1]):lastDiaryItem(S).item;
+    if(!source){
+      if(!repeat[1])return p(esc(C.repeat_empty));
+      var dictation=Object.assign({},m,{text:repeat[1]});
+      var response=curDate===today?withSwap(chat,S,dictation):atTime({at:new Date().toISOString()},function(){return withSwap(chat,S,dictation)});
+      return p(esc(actT(C.repeat_default,{food:cap(repeat[1])})))+response;
+    }
+    if(writeGuard())return p(esc(hisData().answer_sign_in));
+    var copy=structuredClone(source);
+    copy.id='i'+MealData.id();
+    day(today).items.push(copy);
+    var commit=hisCommit(S,today,[copy]);
+    touch();
+    return p(esc(C.repeat_done))+hisRows([copy])+chips([['undo:'+commit.id,C.undo]]);
+  }
+
   function reply(chat,m){
     boot();
     m=diaryWording(state(chat),m);
@@ -3323,6 +3446,11 @@ var MealBot=(function(){
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&(S.ask||S.pend.length||S.offer||S.steps&&S.steps.id==='unit')){ var beforeTurn=S.turn||0;S.turn=beforeTurn+1;st=infoReply(S,m.text); if(st!=null){ if(S.ask)st+=askHTML(S);if(S.steps&&S.steps.id==='unit')st+=MealBotSteps.again(S) } else st=dialogueAnswer(S,m.text,m);if(st==null)S.turn=beforeTurn }
+      if(st==null){
+        var turn=S.turn||0;
+        st=diaryFollowup(chat,S,m);
+        if(st!=null&&S.turn===turn)S.turn=turn+1;
+      }
       if(st==null)st=calendarResume(chat,S,m);
       if(st==null)st=nightReply(S,m);
       /* замер тела — раньше шагов: «мой вес 80, талия 82» не уходит в мастер целей; посреди вопросов мастера замер записывается, и вопрос повторяется (один вес — ответ мастеру) */
@@ -3620,6 +3748,7 @@ var MealBot=(function(){
           }
         }
         if(SP&&m.kind!=='photo'&&!en.tap){ var e1=EATEN; if(l.cookDish) EATEN=true; methodFix(l,String(l.name||'').split(' ').filter(Boolean)); EATEN=e1 }   // «съел курицы» — готовая, а не сырая
+        if(m.calculatedWeight&&l.u==='г'&&l.q===m.calculatedWeight)l.g=m.calculatedWeight;
         if(m.kind==='photo'){ l.ask=l.ask||'photo'; asks.push(en) }
         else if(!l.ask&&needMeal){ l.ask='meal'; asks.push(en) }
         else if(!l.ask) ready.push(en);
@@ -3668,7 +3797,7 @@ var MealBot=(function(){
     if(m.onlyAsk) ready=[];   // диктовка уже записана на этом устройстве, после перезагрузки возвращаются только её вопросы
     /* Meal 33.9: «…и груша» записана обычной мерой (≈), а следом «и груша 200 г» — это уточнение той записи, а не вторая груша */
     var spec=[], lc0=S.commits[S.commits.length-1];
-    if(SP&&m.kind!=='photo'&&lc0&&!lc0.undone&&lc0.at&&now-lc0.at<120000){
+    if(SP&&m.kind!=='photo'&&!m.calculatedWeight&&lc0&&!lc0.undone&&lc0.at&&now-lc0.at<120000){
       ready=ready.filter(function(en){ var l=en.line; if(l.usual||!l.explicit||en.tap) return true;
         var ad=lc0.add.filter(function(a){ return a.line.usual&&!a.spec&&a.item.fid===l.fid&&day(a.date).items.indexOf(a.item)>=0 })[0]; if(!ad) return true;
         ad.item.q=l.q; ad.item.u=l.u; ad.item.g=l.g; if(l.approx) ad.item.approx=1; else delete ad.item.approx;
@@ -3703,7 +3832,7 @@ var MealBot=(function(){
       if(!ready.length&&!miss.length) return specH+othH+oldH;
     }
     var key=bare, h=specH;
-    if(!m.inbox&&S.last&&S.last.key===key&&now-S.last.at<120000&&ready.length&&!S.pend.length){
+    if(!m.inbox&&!m.calculatedWeight&&S.last&&S.last.key===key&&now-S.last.at<120000&&ready.length&&!S.pend.length){
       ready.forEach(function(en){ en.line.ask='again' }); S.pend=ready.concat(asks); return askHTML(S);
     }
     var phraseId=null;
