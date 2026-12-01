@@ -969,3 +969,8 @@ function wfAlignCols(){
 let wfAlignQueued=false;function wfAlignSoon(){if(wfAlignQueued)return;wfAlignQueued=true;requestAnimationFrame(()=>{wfAlignQueued=false;wfAlignCols();});}
 new MutationObserver(()=>wfAlignSoon()).observe(document.documentElement,{childList:true,subtree:true});
 for(const type of ['input','change','focusout'])window.addEventListener(type,()=>setTimeout(wfAlignSoon,0),true);
+// §24 Идёт перерыв — его плашка «перерыв 1:00» и дуга вокруг галочки зелёные, как виджет перерыва (Астамур 01.12.2026).
+setInterval(()=>{
+ const c=typeof engineRestContext==='function'&&state.active?engineRestContext():null,key=c?`${c.ei},${c.si}`:'';
+ document.querySelectorAll('.wf-rest-line[data-rest-drum]').forEach(b=>b.classList.toggle('wf-rest-live',!!key&&b.dataset.restDrum===key));
+},200);
