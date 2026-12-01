@@ -377,3 +377,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* 15. Правка своей тренировки в том же листе */
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border:0!important;border-bottom:1px solid var(--happy-row-divider)!important;border-radius:0!important;box-shadow:none!important;outline:none!important;background:none!important;padding:0 0 2px!important;min-height:0!important;height:auto!important;font-size:24px!important;font-weight:800!important;color:var(--happy-ink)!important}
 #wf-tpl-form .wf-detail-cancel{margin:var(--happy-space-20,20px) auto var(--happy-space-24,24px);min-height:44px}
+/* Перерыв последним в списке не лежит на линии «+ Перерыв | + Подход» (Астамур 30.11.2026). */
+.plan-set-list>.wf-rest-row:last-child{margin-bottom:var(--happy-space-16,16px)!important}
+/* «⋯» по верху заглавной буквы названия (сдвиг считает workout-flow.js, 30.11.2026). */
+.wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px))}

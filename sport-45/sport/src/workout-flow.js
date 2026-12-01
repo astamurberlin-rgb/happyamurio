@@ -763,3 +763,22 @@ window.addEventListener('submit',ev=>{if(ev.target?.id!=='wf-tpl-form')return;ev
 // Название и значок сохраняются сразу, как подходы: закрыл лист — ничего не потерялось. «Отменить правки» возвращает всё.
 window.addEventListener('input',ev=>{const f=ev.target.closest?.('#wf-tpl-form');if(f&&ev.target.name==='title')wfTplStoreHead(f);},true);
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('#wf-tpl-form [data-action="choose-workout-icon"]');if(!b)return;setTimeout(()=>{const f=document.getElementById('wf-tpl-form');if(!f)return;wfTplStoreHead(f);const tg=f.querySelector('.workout-icon-toggle');if(tg){tg.innerHTML=icon(workoutIconValue(f.elements.icon.value)||workoutIconName({title:f.elements.title.value,kind:f.dataset.iconKind}));tg.classList.remove('is-empty');}},0);});
+// «⋯» у упражнения в листе тренировки — верх точек по верху заглавной буквы названия (Астамур 30.11.2026).
+(function(){
+  let q=0;
+  const fit=()=>{q=0;document.querySelectorAll('.wf-plan-head').forEach(h=>{
+    const b=h.querySelector('.wf-plan-text b'),m=h.querySelector('.wf-plan-more'),s=m&&m.querySelector('svg');
+    if(!b||!s||!b.offsetParent)return;
+    const cs=getComputedStyle(b),c=document.createElement('canvas').getContext('2d');
+    c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const t=c.measureText('Р'),r=b.getClientRects()[0];if(!r)return;
+    const lh=parseFloat(cs.lineHeight)||r.height;
+    const cap=r.top+(lh-(t.fontBoundingBoxAscent+t.fontBoundingBoxDescent))/2+t.fontBoundingBoxAscent-t.actualBoundingBoxAscent;
+    const sr=s.getBoundingClientRect(),dot=sr.top+sr.height*10/24;
+    const cur=parseFloat(m.style.getPropertyValue('--wf-dots-dy'))||0;
+    const dy=Math.round((cur+cap-dot)*2)/2;
+    if(Math.abs(dy-cur)>.4){m.style.setProperty('--wf-dots-dy',dy+'px');}
+  });};
+  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(fit);}).observe(document.documentElement,{childList:true,subtree:true});
+  addEventListener('resize',()=>{if(!q)q=requestAnimationFrame(fit);});
+})();
