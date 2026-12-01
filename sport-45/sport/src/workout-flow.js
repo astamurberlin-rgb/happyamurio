@@ -801,3 +801,14 @@ function wfUnitsInline(root=document){
 }
 {const applyBeforeInline=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeInline(root);wfUnitsInline(document);};}
 for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.wf-u1 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
+
+/* 17. «Куда добавить» в Каталоге: в списке нет строки «Выбери тренировку» — меню и так о выборе (Астамур 01.12.2026).
+ *     Пока ничего не выбрано, та же подсказка видна в закрытом поле поверх него. */
+function wfDestPlaceholder(sel){const ph=sel.parentElement?.querySelector('.wf-sel-ph');if(ph)ph.hidden=!!sel.value;}
+function wfDestInstall(){document.querySelectorAll('select[name="addDestination"]:not([data-wf-ph])').forEach(sel=>{
+ sel.dataset.wfPh='1';const blank=[...sel.options].find(o=>o.value==='');const wasBlank=sel.value==='';blank?.remove();if(wasBlank)sel.selectedIndex=-1;
+ const wrap=document.createElement('span');wrap.className='wf-sel-wrap';sel.before(wrap);wrap.append(sel);
+ wrap.insertAdjacentHTML('beforeend','<span class="wf-sel-ph" aria-hidden="true">Выбери тренировку</span>');{const cs=getComputedStyle(sel);wrap.style.setProperty('--wf-sel-pad',(parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth)||16)+'px');const ph=wrap.lastElementChild;ph.style.font=cs.font;}
+ wfDestPlaceholder(sel);sel.addEventListener('change',()=>wfDestPlaceholder(sel));setTimeout(()=>wfDestPlaceholder(sel),0);
+});}
+new MutationObserver(()=>wfDestInstall()).observe(document.documentElement,{childList:true,subtree:true});

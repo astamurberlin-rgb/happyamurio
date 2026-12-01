@@ -399,3 +399,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 :is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input{display:inline-flex!important;align-items:baseline;justify-content:flex-end!important;width:auto!important}
 :is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .set-metric{width:auto!important;justify-self:end}
 :is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input input{flex:none!important;min-width:0!important;padding:0!important;text-align:right!important}
+/* 17. «Куда добавить» без строки «Выбери тренировку» в списке. */
+.wf-sel-wrap{position:relative;display:block}
+.wf-sel-wrap>select{width:100%}
+.wf-sel-ph{position:absolute;left:0;right:44px;top:50%;transform:translateY(-50%);padding-left:var(--wf-sel-pad,16px);pointer-events:none;color:var(--happy-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

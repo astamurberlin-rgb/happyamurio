@@ -3048,6 +3048,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 :is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input{display:inline-flex!important;align-items:baseline;justify-content:flex-end!important;width:auto!important}
 :is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .set-metric{width:auto!important;justify-self:end}
 :is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input input{flex:none!important;min-width:0!important;padding:0!important;text-align:right!important}
+/* 17. «Куда добавить» без строки «Выбери тренировку» в списке. */
+.wf-sel-wrap{position:relative;display:block}
+.wf-sel-wrap>select{width:100%}
+.wf-sel-ph{position:absolute;left:0;right:44px;top:50%;transform:translateY(-50%);padding-left:var(--wf-sel-pad,16px);pointer-events:none;color:var(--happy-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -10473,6 +10477,17 @@ function wfUnitsInline(root=document){
 }
 {const applyBeforeInline=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeInline(root);wfUnitsInline(document);};}
 for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.wf-u1 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
+
+/* 17. «Куда добавить» в Каталоге: в списке нет строки «Выбери тренировку» — меню и так о выборе (Астамур 01.12.2026).
+ *     Пока ничего не выбрано, та же подсказка видна в закрытом поле поверх него. */
+function wfDestPlaceholder(sel){const ph=sel.parentElement?.querySelector('.wf-sel-ph');if(ph)ph.hidden=!!sel.value;}
+function wfDestInstall(){document.querySelectorAll('select[name="addDestination"]:not([data-wf-ph])').forEach(sel=>{
+ sel.dataset.wfPh='1';const blank=[...sel.options].find(o=>o.value==='');const wasBlank=sel.value==='';blank?.remove();if(wasBlank)sel.selectedIndex=-1;
+ const wrap=document.createElement('span');wrap.className='wf-sel-wrap';sel.before(wrap);wrap.append(sel);
+ wrap.insertAdjacentHTML('beforeend','<span class="wf-sel-ph" aria-hidden="true">Выбери тренировку</span>');{const cs=getComputedStyle(sel);wrap.style.setProperty('--wf-sel-pad',(parseFloat(cs.paddingLeft)+parseFloat(cs.borderLeftWidth)||16)+'px');const ph=wrap.lastElementChild;ph.style.font=cs.font;}
+ wfDestPlaceholder(sel);sel.addEventListener('change',()=>wfDestPlaceholder(sel));setTimeout(()=>wfDestPlaceholder(sel),0);
+});}
+new MutationObserver(()=>wfDestInstall()).observe(document.documentElement,{childList:true,subtree:true});
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
