@@ -945,3 +945,27 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,ev=
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  const parts=metrics.map((k,i)=>(i&&metrics[i-1]==='weight'&&k==='reps'?'<small class="rd-x">×</small>':'')+val(k)).join('');
  return `<div class="rd-row rd-two rd-u3"><span class="rd-name">${name}</span>${tick}<span class="rd-vals-u1 rd-vals-u3">${parts}</span></div>`;};}
+
+/* 23. Значения не пляшут (Астамур 01.12.2026: «будут строки плясать в столбик?»): внутри одного упражнения
+ *     каждое значение занимает ширину самого длинного в своём столбце, число и единица прижаты вправо —
+ *     «кг», «повт.», «м», «м:с» стоят ровно друг под другом. Строка по-прежнему прижата к правому краю. */
+const WF_ALIGN=[
+ ['.set-rows,.td-sets,.plan-set-list','.set-two.wf-u3',':scope>.set-vals>.set-metric,:scope>.set-vals>.td-time'],
+ ['.set-rows,.td-sets,.plan-set-list','.td-set.td-u1',':scope>.set-vals>.set-metric,:scope>.set-vals>.td-time'],
+ ['.set-rows,.plan-set-list','.set-line.wf-u1',':scope>.set-metric'],
+ ['.record-exercise','.rd-row',':scope>.rd-vals-u1>.rd-val'],
+];
+function wfAlignCols(){
+ for(const [listSel,rowSel,cellSel] of WF_ALIGN){
+  const lists=new Set();document.querySelectorAll(rowSel).forEach(r=>{const l=r.closest(listSel);if(l)lists.add(l);});
+  for(const l of lists){
+   const rows=[...l.querySelectorAll(rowSel)].filter(r=>r.offsetParent);const grid=rows.map(r=>[...r.querySelectorAll(cellSel)]);
+   grid.flat().forEach(c=>c.style.removeProperty('min-width'));
+   const max=[];grid.forEach(cs=>cs.forEach((c,i)=>{max[i]=Math.max(max[i]||0,Math.ceil(c.getBoundingClientRect().width));}));
+   grid.forEach(cs=>{if(cs.length!==max.length)return;cs.forEach((c,i)=>{c.style.setProperty('min-width',max[i]+'px');c.classList.add('wf-col');});});
+  }
+ }
+}
+let wfAlignQueued=false;function wfAlignSoon(){if(wfAlignQueued)return;wfAlignQueued=true;requestAnimationFrame(()=>{wfAlignQueued=false;wfAlignCols();});}
+new MutationObserver(()=>wfAlignSoon()).observe(document.documentElement,{childList:true,subtree:true});
+for(const type of ['input','change','focusout'])window.addEventListener(type,()=>setTimeout(wfAlignSoon,0),true);

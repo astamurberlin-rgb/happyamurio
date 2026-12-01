@@ -443,3 +443,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .rd-row.rd-u3 .rd-vals-u3>small.rd-x{margin:0 -8px}
 .td-set.td-set.wf-u3>.td-name{font-size:16px!important}
 .td-set.td-set.wf-u3 .set-vals input,.set-line.set-line.wf-u3 .set-vals input{font-size:16px!important}
+/* 23. Столбцы значений внутри упражнения: число и единица прижаты вправо в своей ячейке. */
+.wf-col{display:inline-flex!important;justify-content:flex-end!important;align-items:baseline}
+.wf-col>.sport-metric-input,.wf-col .sport-metric-input{justify-content:flex-end!important}
+.rd-val.wf-col{display:inline-block!important;text-align:right}

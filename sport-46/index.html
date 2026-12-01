@@ -3114,6 +3114,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .rd-row.rd-u3 .rd-vals-u3>small.rd-x{margin:0 -8px}
 .td-set.td-set.wf-u3>.td-name{font-size:16px!important}
 .td-set.td-set.wf-u3 .set-vals input,.set-line.set-line.wf-u3 .set-vals input{font-size:16px!important}
+/* 23. Столбцы значений внутри упражнения: число и единица прижаты вправо в своей ячейке. */
+.wf-col{display:inline-flex!important;justify-content:flex-end!important;align-items:baseline}
+.wf-col>.sport-metric-input,.wf-col .sport-metric-input{justify-content:flex-end!important}
+.rd-val.wf-col{display:inline-block!important;text-align:right}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -6744,7 +6748,7 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "46.1", "date": "2026-12-01", "author": "Claude", "changes": ["Итог тренировки, запись журнала и таймер упражнения показывают подход той же строкой, что и тренировка: 16, единицы рядом с числом, без переноса.", "В ⋯ упражнения появились «Инструкции» и «История»: карточка упражнения открывается сразу на нужном разделе.", "Лист тренировки: значок тренировки перед названием; «Редактировать» справа в строке «Упражнения», в правке там же «Готово» вместо ✓ в круге.", "Карточки упражнений раскрываются и сворачиваются плавно, картинки, названия и ⋯ больше не прыгают.", "Между числом, «×» и следующим числом одинаковый небольшой отступ: у времени «10:00» больше нет пустоты перед числом.", "Три и четыре значения: единицы рядом с каждым числом («60 кг × 10 повт.  0:45 м:с»), без подписей над столбцами."]},
+const sportReleases=[{"version": "46.1", "date": "2026-12-01", "author": "Claude", "changes": ["Итог тренировки, запись журнала и таймер упражнения показывают подход той же строкой, что и тренировка: 16, единицы рядом с числом, без переноса.", "В ⋯ упражнения появились «Инструкции» и «История»: карточка упражнения открывается сразу на нужном разделе.", "Лист тренировки: значок тренировки перед названием; «Редактировать» справа в строке «Упражнения», в правке там же «Готово» вместо ✓ в круге.", "Карточки упражнений раскрываются и сворачиваются плавно, картинки, названия и ⋯ больше не прыгают.", "Между числом, «×» и следующим числом одинаковый небольшой отступ: у времени «10:00» больше нет пустоты перед числом.", "Три и четыре значения: единицы рядом с каждым числом («60 кг × 10 повт.  0:45 м:с»), без подписей над столбцами.", "Числа подходов одного упражнения стоят ровно в столбик: кг под кг, повторы под повторами; длинное значение просто раздвигает строку."]},
  {"version": "46", "date": "2026-12-01", "author": "Claude", "changes": ["Таймер упражнения и отдельный таймер — круглый циферблат во весь экран: Старт и Сброс словами, ⋯ открывает настройки, смахнуть вниз — назад. Свёрнутый таймер идёт дальше в плашке над меню.", "Подходы и перерывы везде выглядят одинаково: в тренировке, в карточке до старта, в «Настроить», в итоге и журнале. Перерыв — отдельная строка, внизу «+ Перерыв | + Подход». У плавания «Заплыв».", "Строка подхода 16, единицы стоят рядом с числом, галочка у правого края.", "Новая тренировка: поиск и каталог прямо в листе, фильтр рядом с поиском. «Редактировать» правит тренировку в том же листе, готово — ✓ в белом круге.", "У отдельного таймера под кнопками три ссылки: История, Сохранить, Настроить. Окно сброса на фоне выбранной темы."]},
  {"version": "45.23", "date": "2026-11-28", "author": "Codex", "changes": ["Шапка тренировки, полоска «Продолжить», листы, подсказки и заголовки истории используют цвета темы. Обе кнопки добавления упражнения подхватывают выбранный цвет кнопок.", "Действия таймера открываются обычным меню.", "В таблице замеров фон закреплённых ячеек следует теме."]},
  {"version": "45.22", "date": "2026-11-28", "author": "Codex", "changes": ["Окно подтверждения сброса использует фон выбранной темы и в таймерах упражнения, и в свободном таймере."]},
@@ -10931,6 +10935,30 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,ev=
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  const parts=metrics.map((k,i)=>(i&&metrics[i-1]==='weight'&&k==='reps'?'<small class="rd-x">×</small>':'')+val(k)).join('');
  return `<div class="rd-row rd-two rd-u3"><span class="rd-name">${name}</span>${tick}<span class="rd-vals-u1 rd-vals-u3">${parts}</span></div>`;};}
+
+/* 23. Значения не пляшут (Астамур 01.12.2026: «будут строки плясать в столбик?»): внутри одного упражнения
+ *     каждое значение занимает ширину самого длинного в своём столбце, число и единица прижаты вправо —
+ *     «кг», «повт.», «м», «м:с» стоят ровно друг под другом. Строка по-прежнему прижата к правому краю. */
+const WF_ALIGN=[
+ ['.set-rows,.td-sets,.plan-set-list','.set-two.wf-u3',':scope>.set-vals>.set-metric,:scope>.set-vals>.td-time'],
+ ['.set-rows,.td-sets,.plan-set-list','.td-set.td-u1',':scope>.set-vals>.set-metric,:scope>.set-vals>.td-time'],
+ ['.set-rows,.plan-set-list','.set-line.wf-u1',':scope>.set-metric'],
+ ['.record-exercise','.rd-row',':scope>.rd-vals-u1>.rd-val'],
+];
+function wfAlignCols(){
+ for(const [listSel,rowSel,cellSel] of WF_ALIGN){
+  const lists=new Set();document.querySelectorAll(rowSel).forEach(r=>{const l=r.closest(listSel);if(l)lists.add(l);});
+  for(const l of lists){
+   const rows=[...l.querySelectorAll(rowSel)].filter(r=>r.offsetParent);const grid=rows.map(r=>[...r.querySelectorAll(cellSel)]);
+   grid.flat().forEach(c=>c.style.removeProperty('min-width'));
+   const max=[];grid.forEach(cs=>cs.forEach((c,i)=>{max[i]=Math.max(max[i]||0,Math.ceil(c.getBoundingClientRect().width));}));
+   grid.forEach(cs=>{if(cs.length!==max.length)return;cs.forEach((c,i)=>{c.style.setProperty('min-width',max[i]+'px');c.classList.add('wf-col');});});
+  }
+ }
+}
+let wfAlignQueued=false;function wfAlignSoon(){if(wfAlignQueued)return;wfAlignQueued=true;requestAnimationFrame(()=>{wfAlignQueued=false;wfAlignCols();});}
+new MutationObserver(()=>wfAlignSoon()).observe(document.documentElement,{childList:true,subtree:true});
+for(const type of ['input','change','focusout'])window.addEventListener(type,()=>setTimeout(wfAlignSoon,0),true);
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
