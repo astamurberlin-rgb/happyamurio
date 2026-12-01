@@ -406,3 +406,22 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* 01.12.2026 «Всё 16»: строка подхода — название и числа 16, единицы и «×» 14. Галочка (круг 30 в кнопке 44) — к правому краю линии. */
 :is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line :is(.set-name,.set-metric input,.set-metric button),:is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line .set-name-wrap::before{font-size:16px!important}
 :is(#panel-root,#page,#modal-root,body) .set-line.set-line .set-check{justify-content:flex-end!important}
+
+/* 19. Итог и журнал — строка как в тренировке: 16, единицы 14 рядом с числом (Астамур 01.12.2026). */
+.rd-row .rd-name,.rd-row .rd-val{font-size:16px;line-height:22px}
+.rd-row .rd-val small{font-size:14px}
+.rd-row.rd-u1{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:var(--happy-space-10,10px)}
+.rd-vals-u1{display:flex;align-items:baseline;justify-content:flex-end;gap:0;white-space:nowrap}
+.rd-vals-u1>small.rd-x{font-size:14px;color:var(--happy-muted);margin:0 6px;transform:none}
+.rd-row.rd-u1 .rd-tick,.rd-row.rd-one .rd-tick,.rd-row.rd-two .rd-tick{justify-items:end}
+/* 19б. Таймер упражнения: два значения в одну строку, как в тренировке. */
+.td-set.td-u1.td-u1{grid-template-columns:minmax(0,1fr) auto 36px!important;grid-template-rows:auto;column-gap:var(--happy-space-10,10px);padding-bottom:0!important}
+.td-set.td-u1>.td-name{font-size:16px!important;grid-row:1!important;grid-column:1!important}
+.td-set.td-u1>.set-vals{grid-row:1!important;grid-column:2!important;display:flex!important;align-items:baseline;justify-content:flex-end;white-space:nowrap}
+.td-set.td-u1>.td-check{grid-row:1!important;grid-column:3!important;justify-self:end}
+.td-set.td-u1 .set-vals>.set-metric,.td-set.td-u1 .set-vals>.td-time{width:auto!important;min-height:0}
+.td-set.td-u1 .set-vals>.td-time .set-metric{width:auto!important}
+.td-set.td-u1 .sport-metric-input{width:auto!important;align-items:baseline}
+.td-set.td-u1 .sport-metric-input input,.td-set.td-u1 .td-time.live{font-size:16px!important;flex:none!important}
+.td-set.td-u1.td-u1 .sport-metric-unit{display:inline!important;font-size:14px;color:var(--happy-muted);margin-left:4px}
+.td-set.td-u1 .set-vals>.set-x{font-size:14px;margin:0 6px;color:var(--happy-muted);align-self:center;line-height:1}

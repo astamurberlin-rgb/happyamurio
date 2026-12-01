@@ -3077,6 +3077,25 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* 01.12.2026 «Всё 16»: строка подхода — название и числа 16, единицы и «×» 14. Галочка (круг 30 в кнопке 44) — к правому краю линии. */
 :is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line :is(.set-name,.set-metric input,.set-metric button),:is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line .set-name-wrap::before{font-size:16px!important}
 :is(#panel-root,#page,#modal-root,body) .set-line.set-line .set-check{justify-content:flex-end!important}
+
+/* 19. Итог и журнал — строка как в тренировке: 16, единицы 14 рядом с числом (Астамур 01.12.2026). */
+.rd-row .rd-name,.rd-row .rd-val{font-size:16px;line-height:22px}
+.rd-row .rd-val small{font-size:14px}
+.rd-row.rd-u1{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:var(--happy-space-10,10px)}
+.rd-vals-u1{display:flex;align-items:baseline;justify-content:flex-end;gap:0;white-space:nowrap}
+.rd-vals-u1>small.rd-x{font-size:14px;color:var(--happy-muted);margin:0 6px;transform:none}
+.rd-row.rd-u1 .rd-tick,.rd-row.rd-one .rd-tick,.rd-row.rd-two .rd-tick{justify-items:end}
+/* 19б. Таймер упражнения: два значения в одну строку, как в тренировке. */
+.td-set.td-u1.td-u1{grid-template-columns:minmax(0,1fr) auto 36px!important;grid-template-rows:auto;column-gap:var(--happy-space-10,10px);padding-bottom:0!important}
+.td-set.td-u1>.td-name{font-size:16px!important;grid-row:1!important;grid-column:1!important}
+.td-set.td-u1>.set-vals{grid-row:1!important;grid-column:2!important;display:flex!important;align-items:baseline;justify-content:flex-end;white-space:nowrap}
+.td-set.td-u1>.td-check{grid-row:1!important;grid-column:3!important;justify-self:end}
+.td-set.td-u1 .set-vals>.set-metric,.td-set.td-u1 .set-vals>.td-time{width:auto!important;min-height:0}
+.td-set.td-u1 .set-vals>.td-time .set-metric{width:auto!important}
+.td-set.td-u1 .sport-metric-input{width:auto!important;align-items:baseline}
+.td-set.td-u1 .sport-metric-input input,.td-set.td-u1 .td-time.live{font-size:16px!important;flex:none!important}
+.td-set.td-u1.td-u1 .sport-metric-unit{display:inline!important;font-size:14px;color:var(--happy-muted);margin-left:4px}
+.td-set.td-u1 .set-vals>.set-x{font-size:14px;margin:0 6px;color:var(--happy-muted);align-self:center;line-height:1}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -10786,6 +10805,37 @@ new MutationObserver(()=>wfSwimAddButtons()).observe(document.documentElement,{c
 // В тренировке «+ Подход» — кнопка .set-add со словом отдельно.
 function wfSwimWorkoutAdd(){document.querySelectorAll('.set-add[data-action="add-set"][data-ei]').forEach(b=>{const w=b.querySelector('.set-add-word');if(!w)return;const swim=wfIsSwim(state.active?.exercises[Number(b.dataset.ei)]?.id);const want=swim?'Заплыв':'Подход';if(w.textContent!==want){w.textContent=want;b.setAttribute('aria-label',swim?'Добавить заплыв':'Добавить подход');}});}
 new MutationObserver(()=>wfSwimWorkoutAdd()).observe(document.documentElement,{childList:true,subtree:true});
+
+/* 19. Итог и журнал — та же строка подхода, что в тренировке (Астамур 01.12.2026: «Везде единый стиль»):
+ * название и числа 16, единицы 14 рядом с числом, два значения — «102.5 кг × 12 повт.» в одну строку без подписей сверху. */
+const readExerciseSetBeforeU1=readExerciseSet;
+readExerciseSet=function(e,s,index){
+ const metrics=setLineMetrics(exerciseMetrics(e));
+ if(metrics.length!==2)return readExerciseSetBeforeU1(e,s,index);
+ const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
+ return `<div class="rd-row rd-inline rd-u1"><span class="rd-name">${name}</span><span class="rd-vals-u1">${val(metrics[0])}<small class="rd-x">×</small>${val(metrics[1])}</span>${tick}</div>`;
+};
+
+/* 19б. Таймер упражнения — та же строка: два значения в одну строку с единицами рядом с числом, без подписей сверху
+ * (Астамур 01.12.2026: «И в таймере»). Было: «0000 ×» переносилось на вторую строку. */
+function wfTdialInline(root=document){
+ root.querySelectorAll?.('.td-set.set-two:not(.td-u1)').forEach(row=>{
+  if(String(row.dataset.units||'').split('|').length!==2)return;
+  row.classList.add('td-u1');
+  row.querySelectorAll('.set-metric').forEach(c=>{
+   const box=c.querySelector('.sport-metric-input')||c;
+   if(!box.querySelector('.sport-metric-unit')&&c.querySelector('[data-set-time]'))box.insertAdjacentHTML('beforeend','<span class="sport-metric-unit" aria-hidden="true">м:с</span>');
+   if(c.querySelector('[data-set-time]'))box.querySelector('.sport-metric-unit').textContent='м:с';
+   c.querySelectorAll('input').forEach(wfFitInput);
+  });
+  const list=row.closest('.td-sets');if(list&&!list.querySelector('.td-set.set-two:not(.td-u1)'))list.querySelectorAll(':scope>.set-units').forEach(h=>h.style.setProperty('display','none','important'));
+ });
+}
+{const applyBeforeTd=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeTd(root);wfTdialInline(document);};}
+for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.td-u1 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,

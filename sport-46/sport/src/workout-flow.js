@@ -838,3 +838,34 @@ new MutationObserver(()=>wfSwimAddButtons()).observe(document.documentElement,{c
 // В тренировке «+ Подход» — кнопка .set-add со словом отдельно.
 function wfSwimWorkoutAdd(){document.querySelectorAll('.set-add[data-action="add-set"][data-ei]').forEach(b=>{const w=b.querySelector('.set-add-word');if(!w)return;const swim=wfIsSwim(state.active?.exercises[Number(b.dataset.ei)]?.id);const want=swim?'Заплыв':'Подход';if(w.textContent!==want){w.textContent=want;b.setAttribute('aria-label',swim?'Добавить заплыв':'Добавить подход');}});}
 new MutationObserver(()=>wfSwimWorkoutAdd()).observe(document.documentElement,{childList:true,subtree:true});
+
+/* 19. Итог и журнал — та же строка подхода, что в тренировке (Астамур 01.12.2026: «Везде единый стиль»):
+ * название и числа 16, единицы 14 рядом с числом, два значения — «102.5 кг × 12 повт.» в одну строку без подписей сверху. */
+const readExerciseSetBeforeU1=readExerciseSet;
+readExerciseSet=function(e,s,index){
+ const metrics=setLineMetrics(exerciseMetrics(e));
+ if(metrics.length!==2)return readExerciseSetBeforeU1(e,s,index);
+ const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
+ return `<div class="rd-row rd-inline rd-u1"><span class="rd-name">${name}</span><span class="rd-vals-u1">${val(metrics[0])}<small class="rd-x">×</small>${val(metrics[1])}</span>${tick}</div>`;
+};
+
+/* 19б. Таймер упражнения — та же строка: два значения в одну строку с единицами рядом с числом, без подписей сверху
+ * (Астамур 01.12.2026: «И в таймере»). Было: «0000 ×» переносилось на вторую строку. */
+function wfTdialInline(root=document){
+ root.querySelectorAll?.('.td-set.set-two:not(.td-u1)').forEach(row=>{
+  if(String(row.dataset.units||'').split('|').length!==2)return;
+  row.classList.add('td-u1');
+  row.querySelectorAll('.set-metric').forEach(c=>{
+   const box=c.querySelector('.sport-metric-input')||c;
+   if(!box.querySelector('.sport-metric-unit')&&c.querySelector('[data-set-time]'))box.insertAdjacentHTML('beforeend','<span class="sport-metric-unit" aria-hidden="true">м:с</span>');
+   if(c.querySelector('[data-set-time]'))box.querySelector('.sport-metric-unit').textContent='м:с';
+   c.querySelectorAll('input').forEach(wfFitInput);
+  });
+  const list=row.closest('.td-sets');if(list&&!list.querySelector('.td-set.set-two:not(.td-u1)'))list.querySelectorAll(':scope>.set-units').forEach(h=>h.style.setProperty('display','none','important'));
+ });
+}
+{const applyBeforeTd=setTwoRowApply;setTwoRowApply=function(root=document){applyBeforeTd(root);wfTdialInline(document);};}
+for(const type of ['input','change','focusout'])window.addEventListener(type,ev=>{const i=ev.target;if(i?.matches?.('.td-u1 .set-metric input'))setTimeout(()=>wfFitInput(i),0);},true);
