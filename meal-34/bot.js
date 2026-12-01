@@ -3360,6 +3360,17 @@ var MealBot=(function(){
     var C=window.HappyMealSpeechData.diary_followup, t=nrm(m.text).trim().replace(/[.!?,]+$/,'');
     var today=todayISO(), prev=S.diaryFollowup;
     S.diaryFollowup=null;
+    var difference=actRx(C.weight_difference).exec(t);
+    if(difference){
+      var whole=Number(difference[2].replace(',','.')), part=Number(difference[3].replace(',','.'));
+      var net=Math.round((whole-part)*100)/100;
+      if(!Number.isFinite(net))return null;
+      var answer=p(esc(actT(C.weight_difference_answer,{
+        whole:difference[2].replace('.',','), part:difference[3].replace('.',','), grams:String(net).replace('.',',')
+      })));
+      if(net<=0)return answer;
+      return answer+withSwap(chat,S,Object.assign({},m,{text:actT(C.weight_with_food,{food:difference[1],grams:net}),calculatedWeight:net}));
+    }
     var minusAfter=actRx(C.minus_after).exec(t), minusBefore=!minusAfter&&actRx(C.minus_before).exec(t);
     if(minusAfter||minusBefore){
       var context=actRx(C.minus_context).exec(minusAfter?minusAfter[1]:minusBefore[2]);
@@ -3723,6 +3734,7 @@ var MealBot=(function(){
           }
         }
         if(SP&&m.kind!=='photo'&&!en.tap){ var e1=EATEN; if(l.cookDish) EATEN=true; methodFix(l,String(l.name||'').split(' ').filter(Boolean)); EATEN=e1 }   // «съел курицы» — готовая, а не сырая
+        if(m.calculatedWeight&&l.u==='г'&&l.q===m.calculatedWeight)l.g=m.calculatedWeight;
         if(m.kind==='photo'){ l.ask=l.ask||'photo'; asks.push(en) }
         else if(!l.ask&&needMeal){ l.ask='meal'; asks.push(en) }
         else if(!l.ask) ready.push(en);
@@ -3771,7 +3783,7 @@ var MealBot=(function(){
     if(m.onlyAsk) ready=[];   // диктовка уже записана на этом устройстве, после перезагрузки возвращаются только её вопросы
     /* Meal 33.9: «…и груша» записана обычной мерой (≈), а следом «и груша 200 г» — это уточнение той записи, а не вторая груша */
     var spec=[], lc0=S.commits[S.commits.length-1];
-    if(SP&&m.kind!=='photo'&&lc0&&!lc0.undone&&lc0.at&&now-lc0.at<120000){
+    if(SP&&m.kind!=='photo'&&!m.calculatedWeight&&lc0&&!lc0.undone&&lc0.at&&now-lc0.at<120000){
       ready=ready.filter(function(en){ var l=en.line; if(l.usual||!l.explicit||en.tap) return true;
         var ad=lc0.add.filter(function(a){ return a.line.usual&&!a.spec&&a.item.fid===l.fid&&day(a.date).items.indexOf(a.item)>=0 })[0]; if(!ad) return true;
         ad.item.q=l.q; ad.item.u=l.u; ad.item.g=l.g; if(l.approx) ad.item.approx=1; else delete ad.item.approx;
@@ -3806,7 +3818,7 @@ var MealBot=(function(){
       if(!ready.length&&!miss.length) return specH+othH+oldH;
     }
     var key=bare, h=specH;
-    if(!m.inbox&&S.last&&S.last.key===key&&now-S.last.at<120000&&ready.length&&!S.pend.length){
+    if(!m.inbox&&!m.calculatedWeight&&S.last&&S.last.key===key&&now-S.last.at<120000&&ready.length&&!S.pend.length){
       ready.forEach(function(en){ en.line.ask='again' }); S.pend=ready.concat(asks); return askHTML(S);
     }
     var phraseId=null;
