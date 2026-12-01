@@ -187,6 +187,8 @@ body{
 .umode .tpill{flex:1 1 auto;justify-content:center;padding-inline:10px}
 .usep{padding:12px 10px 2px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
 .rows li.is-off .brow{opacity:.5}
+.ufoot.is-more{margin-top:0;padding-top:8px;border-top:0}
+.ufoot{margin:4px 0 0;padding:12px 10px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.45;color:var(--paper-muted)}
 .unote{margin:0 0 10px;padding:0 16px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
 .brow.is-base .umult{color:var(--accent-strong)}
 
@@ -241,7 +243,7 @@ body{
       <h2 class="sr-only">Расход: модель и уровень усилия</h2>
       <div class="umode" role="group" aria-label="Как считать расход"><button class="tpill" type="button" data-mode="api" aria-current="true">API</button><button class="tpill" type="button" data-mode="sub" aria-current="false">Подписка</button></div>
       <div class="umode" role="group" aria-label="Порядок строк"><button class="tpill" type="button" data-sort="cost" aria-current="true">По цене</button><button class="tpill" type="button" data-sort="score" aria-current="false">По уму</button><button class="tpill" type="button" data-sort="value" aria-current="false">Цена-качество</button></div>
-      <p class="unote" id="usage-note" hidden>Оценка: Fable тратит лимит подписки Claude примерно вдвое быстрее за тот же доллар (сторонний замер на Ultra). Остальные модели Claude — как в API. У GPT и Gemini свои подписки, их полоски не меняются.</p>
+      <p class="unote" id="usage-note" hidden>Оценка: Fable тратит лимит подписки Claude примерно вдвое быстрее за тот же доллар (сторонний замер на Ultra). Остальные модели Claude — как в API. У GPT в подписке меняются только строки Ultrafast: из лимита ChatGPT они берут ×6, а в API ×3 (справка OpenAI). Gemini не меняется.</p>
       <nav class="tips-pills" id="usage-pills" aria-label="Чьи модели"></nav>
       <div class="tips-track" id="usage-track" tabindex="0" aria-label="Расход по моделям и уровням усилия, листается вбок"></div>
       <h2 class="sr-only">Быстрые модели для бытовых задач и бота</h2>
@@ -253,7 +255,7 @@ body{
           <ul>
             <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — что брать, прозрачно-белый сектор — цифр ещё нет. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
             <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет. Нажми на полоску, чтобы увидеть основание.</li>
-            <li>Расход: длина полоски — цена одной задачи на этой модели и этом уровне усилия, шкала общая для всех карточек. ×N — во сколько раз это дороже или дешевле точки отсчёта (×1). Нажми на строку, и она станет точкой отсчёта. Переключатель «По уму» ставит сверху самых умных, при равном уме — дешёвых. «Цена-качество» оставляет сверху только те строки, умнее которых за эти деньги в карточке нет; остальные уходят вниз как переплата, и в строке написано, кто их обходит. Переключатель «Подписка» показывает, сколько это съест от лимита подписки Claude: Fable там считается вдвое дороже за тот же доллар. Это оценка по стороннему замеру на Ultra (01.12.2026), Anthropic точных правил не публикует. «Ум» — балл общего индекса Artificial Analysis из 100.</li>
+            <li>Расход: длина полоски — цена одной задачи на этой модели и этом уровне усилия, шкала общая для всех карточек. ×N — во сколько раз это дороже или дешевле точки отсчёта (×1). Нажми на строку, и она станет точкой отсчёта. Переключатель «По уму» ставит сверху самых умных, при равном уме — дешёвых. «Цена-качество» оставляет сверху только те строки, умнее которых за эти деньги в карточке нет; остальные уходят вниз как переплата, и в строке написано, кто их обходит. Переключатель «Подписка» показывает, сколько это съест от лимита подписки Claude: Fable там считается вдвое дороже за тот же доллар. Это оценка по стороннему замеру на Ultra (01.12.2026), Anthropic точных правил не публикует. Ultrafast у GPT — тот же max, только быстрее: ум тот же, цена ×3 в API и ×6 из лимита подписки ChatGPT. Ultra — другое: режим рассуждения, который сам запускает субагентов; цифр нет, и расход не ограничен. «Ум» — балл общего индекса Artificial Analysis из 100.</li>
             <li>Расход посчитан по ценам API на задачах теста Artificial Analysis (индекс v5.0.1, ноябрь 2026). Anthropic пишет, что лимит подписки считается в токенах и зависит от модели и уровня усилия, но точных весов не публикует. Поэтому это ориентир, а не счётчик лимита.</li>
             <li>У Gemini 4 Neon четыре уровня, max нет.</li>
             <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis (индекс v5.0.1) на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
@@ -495,7 +497,7 @@ __D3__
   const uAll = USAGE.groups.flatMap((g) => g.rows);
   const uFactor = USAGE.sub_factor || {};
   let uMode = "api"; let uSort = "cost";
-  const uCost = (r) => r.usd == null ? null : r.usd * (uMode === "sub" ? (uFactor[r.model] || 1) : 1);
+  const uCost = (r) => r.usd == null ? null : r.usd * (uMode === "sub" ? (r.sub_mult || uFactor[r.model] || 1) : 1);
   const uLists = [];
   const uKey = (r) => r.model + ":" + r.effort;
   const uName = (r) => r.name + " · " + r.effort;
@@ -523,8 +525,9 @@ __D3__
       if (p.r.usd != null) {
         p.mult.textContent = isBase ? "×1" : fmtMult(uCost(p.r) / uCost(base));
         p.b.style.setProperty("--w", Math.max(1.2, (uCost(p.r) / uMax) * 100).toFixed(1) + "%");
-        const f = uFactor[p.r.model] || 1;
-        p.note.textContent = fmtUsd(p.r.usd) + " за одну задачу теста." + (uMode === "sub" && f !== 1 ? " По лимиту подписки это примерно как " + fmtUsd(uCost(p.r)) + " у других моделей Claude (оценка)." : "") + " Балл ума " + p.r.score + " из 100." + (off ? " Переплата: " + uName(off) + (off.score > p.r.score ? " умнее (" + off.score + ")" : " такой же по уму") + (uCost(off) < uCost(p.r) ? " и дешевле." : " за те же деньги.") : " Умнее за эти деньги в карточке никого нет.");
+        const f = p.r.sub_mult || uFactor[p.r.model] || 1;
+        const subLine = uMode === "sub" && f !== 1 ? " " + (p.r.sub_note || "По лимиту подписки это примерно как {usd} у других моделей Claude (оценка).").replace("{usd}", fmtUsd(uCost(p.r))) : "";
+        p.note.textContent = fmtUsd(p.r.usd) + " за одну задачу теста." + (p.r.extra ? " " + p.r.extra : "") + subLine + " Балл ума " + p.r.score + " из 100." + (off ? " Переплата: " + uName(off) + (off.score > p.r.score ? " умнее (" + off.score + ")" : " такой же по уму") + (uCost(off) < uCost(p.r) ? " и дешевле." : " за те же деньги.") : " Умнее за эти деньги в карточке никого нет.");
       }
     });
     uLists.forEach((list) => {
@@ -570,6 +573,7 @@ __D3__
     });
     uLists.push(list);
     slide.append(head, baseLine, list);
+    if (g.foot) [].concat(g.foot).forEach((f, i) => slide.append(el("p", "ufoot" + (i ? " is-more" : ""), f)));
     return slide;
   }
 
