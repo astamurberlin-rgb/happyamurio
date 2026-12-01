@@ -789,7 +789,9 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('#wf-tpl-form [
 /* 16. Два значения — единицы в строке рядом с числом, без подписей над столбцами (Астамур 01.12.2026:
  *     «1 Заплыв 0000 м × 10:00 м:с» помещается). Везде, где строка подхода с двумя значениями: тренировка, правка,
  *     «Настроить», тренировка. Строка подхода — 16 (и название, и числа), иначе с галочкой не влезает. Ширина поля — по числу (или по тусклым нулям), чтобы единица стояла вплотную. */
-function wfFitInput(i){const v=String(i.value||''),n=Math.max(v?v.length:String(i.getAttribute('placeholder')||'').length,1);i.style.setProperty('width',`calc(${n}ch + 2px)`,'important');}
+// Ширина поля — ровно по тексту (01.12.2026): «ch» считает каждую букву шириной нуля, и у «10:00» слева оставалась пустота, «×» уезжал от числа.
+const wfFitCanvas=document.createElement('canvas').getContext('2d');
+function wfFitInput(i){const t=String(i.value||i.getAttribute('placeholder')||'0'),cs=getComputedStyle(i);wfFitCanvas.font=`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const w=Math.ceil(wfFitCanvas.measureText(t).width+parseFloat(cs.paddingLeft||0)+parseFloat(cs.paddingRight||0))+2;i.style.setProperty('width',w+'px','important');}
 function wfUnitsInline(root=document){
  root.querySelectorAll?.('.set-line.set-one2:not(.wf-u1)').forEach(row=>{
   const last=String(row.style.getPropertyValue('--set-cols')||'').trim().split(/\s+/).pop()||'0px';
