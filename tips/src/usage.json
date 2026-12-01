@@ -225,5 +225,8 @@
  "base": {
   "model": "opus",
   "effort": "medium"
+ },
+ "sub_factor": {
+  "fable": 2
  }
 }

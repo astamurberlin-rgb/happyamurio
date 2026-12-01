@@ -183,6 +183,11 @@ body{
 .ubase b{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--paper-ink);white-space:nowrap}
 .umult{flex:none;font-size:14px;font-weight:600;color:var(--paper-ink);font-variant-numeric:tabular-nums}
 .umult.is-none{font-size:12px;font-weight:400;color:var(--paper-muted)}
+.umode{display:flex;gap:6px;margin:0 0 8px;padding:0 16px}
+.umode .tpill{flex:1 1 auto;justify-content:center;padding-inline:10px}
+.usep{padding:12px 10px 2px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
+.rows li.is-off .brow{opacity:.5}
+.unote{margin:0 0 10px;padding:0 16px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
 .brow.is-base .umult{color:var(--accent-strong)}
 
 /* Fast-models cards: one metric per card as bars, plus two text cards (what vendors say, where to start for the bot). */
@@ -234,6 +239,9 @@ body{
       <nav class="tips-pills" id="models-pills" aria-label="Модели"></nav>
       <div class="tips-track" id="models-track" tabindex="0" aria-label="Полоски по моделям, листаются вбок"></div>
       <h2 class="sr-only">Расход: модель и уровень усилия</h2>
+      <div class="umode" role="group" aria-label="Как считать расход"><button class="tpill" type="button" data-mode="api" aria-current="true">API</button><button class="tpill" type="button" data-mode="sub" aria-current="false">Подписка</button></div>
+      <div class="umode" role="group" aria-label="Порядок строк"><button class="tpill" type="button" data-sort="cost" aria-current="true">По цене</button><button class="tpill" type="button" data-sort="score" aria-current="false">По уму</button><button class="tpill" type="button" data-sort="value" aria-current="false">Цена-качество</button></div>
+      <p class="unote" id="usage-note" hidden>Оценка: Fable тратит лимит подписки Claude примерно вдвое быстрее за тот же доллар (сторонний замер на Ultra). Остальные модели Claude — как в API. У GPT и Gemini свои подписки, их полоски не меняются.</p>
       <nav class="tips-pills" id="usage-pills" aria-label="Чьи модели"></nav>
       <div class="tips-track" id="usage-track" tabindex="0" aria-label="Расход по моделям и уровням усилия, листается вбок"></div>
       <h2 class="sr-only">Быстрые модели для бытовых задач и бота</h2>
@@ -245,7 +253,7 @@ body{
           <ul>
             <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — что брать, прозрачно-белый сектор — цифр ещё нет. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
             <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет. Нажми на полоску, чтобы увидеть основание.</li>
-            <li>Расход: длина полоски — цена одной задачи на этой модели и этом уровне усилия, шкала общая для всех карточек. ×N — во сколько раз это дороже или дешевле точки отсчёта (×1). Нажми на строку, и она станет точкой отсчёта. «Ум» — балл общего индекса Artificial Analysis из 100.</li>
+            <li>Расход: длина полоски — цена одной задачи на этой модели и этом уровне усилия, шкала общая для всех карточек. ×N — во сколько раз это дороже или дешевле точки отсчёта (×1). Нажми на строку, и она станет точкой отсчёта. Переключатель «По уму» ставит сверху самых умных, при равном уме — дешёвых. «Цена-качество» оставляет сверху только те строки, умнее которых за эти деньги в карточке нет; остальные уходят вниз как переплата, и в строке написано, кто их обходит. Переключатель «Подписка» показывает, сколько это съест от лимита подписки Claude: Fable там считается вдвое дороже за тот же доллар. Это оценка по стороннему замеру на Ultra (01.12.2026), Anthropic точных правил не публикует. «Ум» — балл общего индекса Artificial Analysis из 100.</li>
             <li>Расход посчитан по ценам API на задачах теста Artificial Analysis (индекс v5.0.1, ноябрь 2026). Anthropic пишет, что лимит подписки считается в токенах и зависит от модели и уровня усилия, но точных весов не публикует. Поэтому это ориентир, а не счётчик лимита.</li>
             <li>У Gemini 4 Neon четыре уровня, max нет.</li>
             <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis (индекс v5.0.1) на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
@@ -485,7 +493,10 @@ __D3__
   // Every ×N is counted against the reference row; a tap on a priced row makes it the reference.
   const USAGE = JSON.parse(document.getElementById("data-usage").textContent);
   const uAll = USAGE.groups.flatMap((g) => g.rows);
-  const uMax = Math.max(...uAll.map((r) => Number(r.usd) || 0));
+  const uFactor = USAGE.sub_factor || {};
+  let uMode = "api"; let uSort = "cost";
+  const uCost = (r) => r.usd == null ? null : r.usd * (uMode === "sub" ? (uFactor[r.model] || 1) : 1);
+  const uLists = [];
   const uKey = (r) => r.model + ":" + r.effort;
   const uName = (r) => r.name + " · " + r.effort;
   const fmtMult = (v) => "×" + (v >= 9.95 ? String(Math.round(v)) : v >= 0.095 ? v.toFixed(1) : v.toFixed(2)).replace(".", ",");
@@ -494,11 +505,38 @@ __D3__
   const uParts = []; const uLabels = [];
   function refreshUsage() {
     const base = uAll.find((r) => uKey(r) === uBase);
+    const uMax = Math.max(...uAll.map((r) => uCost(r) || 0));
+    const beat = new Map();
+    uParts.forEach((p) => {
+      if (p.r.usd == null) return;
+      const c = uCost(p.r);
+      const w = uParts.filter((q) => q.gid === p.gid && q !== p && q.r.usd != null && q.r.score >= p.r.score && uCost(q.r) <= c && (q.r.score > p.r.score || uCost(q.r) < c));
+      if (w.length) beat.set(p.key, w.sort((a, b) => uCost(a.r) - uCost(b.r) || b.r.score - a.r.score)[0].r);
+    });
     uParts.forEach((p) => {
       const isBase = p.key === uBase;
+      const off = beat.get(p.key); p.li.dataset.off = off || p.r.usd == null ? "1" : "";
+      p.li.classList.toggle("is-off", uSort === "value" && p.li.dataset.off === "1");
       p.b.classList.toggle("is-pick", isBase); p.b.classList.toggle("is-base", isBase);
       p.b.setAttribute("aria-expanded", p.key === uOpen ? "true" : "false"); p.note.hidden = p.key !== uOpen;
-      if (p.r.usd != null) p.mult.textContent = isBase ? "×1" : fmtMult(p.r.usd / base.usd);
+      p.li.dataset.cost = p.r.usd == null ? "" : String(uCost(p.r));
+      if (p.r.usd != null) {
+        p.mult.textContent = isBase ? "×1" : fmtMult(uCost(p.r) / uCost(base));
+        p.b.style.setProperty("--w", Math.max(1.2, (uCost(p.r) / uMax) * 100).toFixed(1) + "%");
+        const f = uFactor[p.r.model] || 1;
+        p.note.textContent = fmtUsd(p.r.usd) + " за одну задачу теста." + (uMode === "sub" && f !== 1 ? " По лимиту подписки это примерно как " + fmtUsd(uCost(p.r)) + " у других моделей Claude (оценка)." : "") + " Балл ума " + p.r.score + " из 100." + (off ? " Переплата: " + uName(off) + (off.score > p.r.score ? " умнее (" + off.score + ")" : " такой же по уму") + (uCost(off) < uCost(p.r) ? " и дешевле." : " за те же деньги.") : " Умнее за эти деньги в карточке никого нет.");
+      }
+    });
+    uLists.forEach((list) => {
+      const sep = list.querySelector(".usep") || el("li", "usep", "Ниже переплата: в этой же карточке есть умнее за те же деньги или дешевле.");
+      sep.remove();
+      const items = [...list.children];
+      const c = (x) => Number(x.dataset.cost) || -1; const s = (x) => Number(x.dataset.score);
+      const o = (x) => x.dataset.off === "1" ? 1 : 0;
+      items.sort(uSort === "value" ? (a, b) => o(a) - o(b) || s(b) - s(a) || c(a) - c(b) : uSort === "score" ? (a, b) => s(b) - s(a) || c(a) - c(b) : (a, b) => c(b) - c(a) || s(b) - s(a));
+      items.forEach((li) => list.append(li));
+      const firstOff = items.find((li) => o(li));
+      if (uSort === "value" && firstOff) list.insertBefore(sep, firstOff);
     });
     uLabels.forEach((l) => { l.dot.style.setProperty("--c", colorOf(base.model)); l.text.textContent = uName(base); });
   }
@@ -510,11 +548,10 @@ __D3__
     uLabels.push({ dot: bDot, text: bText });
     const list = el("ul", "rows stack");
     g.rows.slice().sort((a, b) => (b.usd == null ? -1 : b.usd) - (a.usd == null ? -1 : a.usd) || b.score - a.score).forEach((r) => {
-      const li = el("li"); const priced = r.usd != null;
+      const li = el("li"); const priced = r.usd != null; li.dataset.score = String(r.score);
       const b = el("button", "brow"); b.type = "button"; b.setAttribute("aria-expanded", "false");
       b.dataset.key = uKey(r); b.dataset.usd = priced ? String(r.usd) : "";
       b.style.setProperty("--c", colorOf(r.model));
-      if (priced) b.style.setProperty("--w", Math.max(1.2, (r.usd / uMax) * 100).toFixed(1) + "%");
       const nm = el("span", "brow-name"); nm.append(dot(r.model, !priced), document.createTextNode(uName(r)), el("span", "brow-tag", "ум " + r.score));
       const mult = el("span", "umult" + (priced ? "" : " is-none"), priced ? "" : "цены нет");
       const top = el("span", "brow-top"); top.append(nm, mult);
@@ -529,8 +566,9 @@ __D3__
         if (priced && uBase !== k) { uBase = k; uOpen = k; } else uOpen = uOpen === k ? null : k;
         refreshUsage();
       });
-      uParts.push({ key: uKey(r), r, b, mult, note }); li.append(b, note); list.append(li);
+      uParts.push({ key: uKey(r), r, b, mult, note, li, gid: g.id }); li.append(b, note); list.append(li);
     });
+    uLists.push(list);
     slide.append(head, baseLine, list);
     return slide;
   }
@@ -589,6 +627,12 @@ __D3__
     MODELS.slice().sort((a, b) => Number(a.order) - Number(b.order)).map((m) => ({ id: m.model, label: m.short, model: m.model, slide: buildModelSlide(m) })));
   carousel(document.getElementById("usage-pills"), document.getElementById("usage-track"),
     USAGE.groups.map((g) => ({ id: g.id, label: "Расход · " + g.name, slide: buildUsageSlide(g) })));
+  document.querySelectorAll(".umode .tpill").forEach((btn) => btn.addEventListener("click", () => {
+    if (btn.dataset.mode) uMode = btn.dataset.mode; else uSort = btn.dataset.sort;
+    btn.parentElement.querySelectorAll(".tpill").forEach((x) => x.setAttribute("aria-current", x === btn ? "true" : "false"));
+    document.getElementById("usage-note").hidden = uMode !== "sub";
+    refreshUsage();
+  }));
   refreshUsage();
   carousel(document.getElementById("fast-pills"), document.getElementById("fast-track"),
     FAST.slides.map((s) => ({ id: s.id, label: s.pill, slide: buildFastSlide(s) })));
