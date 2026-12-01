@@ -2553,6 +2553,12 @@ ACTS = [
  dict(id="Зф05", msgs=["где журнал замеров, а ещё шея 37 см"], reply="шея 37 см", ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !!m&&m.values.neck===37}"),
  dict(id="Зф06", msgs=["обхват бедер 98 см"], reply="бёдра 98 см", ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !!m&&m.values.hips===98}"),
  dict(id="Зф07", msgs=["свиная шея 120 г"], ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !(m&&m.values.neck===120)&&Object.values(DB.days).some(d=>(d.items||[]).length)}"),
+ # Meal 34.45 · «вес 82,4 кг» без «мой» — замер, а не еда «вес» (Астамур 01.12.2026); «мой вес» — мастер целей, как раньше
+ dict(id="Вз01", msgs=["вес 82,4 кг"], reply="вес 82,4 кг", ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !!m&&m.values.weight===82.4&&!Object.values(DB.days).some(d=>(d.items||[]).length)&&!MealBot.state(CH.meal).pend.length}"),
+ dict(id="Вз02", msgs=["вес тела 81 кг"], reply="вес 81 кг", ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !!m&&m.values.weight===81&&!Object.values(DB.days).some(d=>(d.items||[]).length)}"),
+ dict(id="Вз03", msgs=["мой вес 80 кг"], reply="Какая цель", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Вз04", msgs=["яблоко вес 180 г"], ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !(m&&m.values.weight===180)}"),
+ dict(id="Вз05", msgs=["вес 200 г"], ok="()=>{const m=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.find(x=>x.date===todayISO());return !(m&&m.values.weight===200)&&!Object.values(DB.days).some(d=>(d.items||[]).length)}"),
  # сравнить замеры и дневник (Астамур 27.11.2026, «Да»)
  dict(id="Сз20", msgs=["вчера талия 90 вес 82", "талия 88 вес 81", "сравни замеры"], reply="Талия: 90 → 88 см (−2 см)", ok="()=>true"),
  dict(id="Сз21", msgs=["вчера талия 90 вес 82", "талия 89 вес 81", "насколько я похудел"], reply="Вес: 82 → 81 кг", ok="()=>true"),
