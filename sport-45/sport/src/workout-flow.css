@@ -381,3 +381,15 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .plan-set-list>.wf-rest-row:last-child{margin-bottom:var(--happy-space-16,16px)!important}
 /* «⋯» по верху заглавной буквы названия (сдвиг считает workout-flow.js, 30.11.2026). */
 .wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px))}
+/* 01.12.2026 (Астамур, снимки с телефона): правка тренировки в листе. */
+/* Поле названия без черты — только белая мигающая каретка. */
+#wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border-bottom:0!important;caret-color:#fff!important}
+/* «Готово» — галочка в белом круге 44, а не текст рядом с названием. */
+#wf-tpl-form .wf-tpl-done{flex:none;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--happy-accent-ink,var(--happy-accent,#5b4bd6));box-shadow:0 2px 8px rgba(30,20,80,.18);cursor:pointer}
+#wf-tpl-form .training-heading-actions{flex:none;display:flex;align-items:center}
+/* «Добавить упражнение» и «Добавить в расписание» не слипаются. */
+.wf-plan-add+*,.wf-plan+*{margin-top:var(--happy-space-12,12px)}
+/* Один подход только со временем: после времени «мин», как «повт.» у повторов. */
+.plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit{display:inline!important;font-size:0!important}
+.plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit::after{content:"мин";font-size:14px;font-weight:400;color:var(--happy-muted)}
+.plan-set-list .set-line.wf-note:not(.set-two):not(.set-one2):has(input[data-plan-value=seconds]){--set-cols:minmax(0,1fr) 104px 0px!important}
