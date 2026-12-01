@@ -403,3 +403,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-sel-wrap{position:relative;display:block}
 .wf-sel-wrap>select{width:100%}
 .wf-sel-ph{position:absolute;left:0;right:44px;top:50%;transform:translateY(-50%);padding-left:var(--wf-sel-pad,16px);pointer-events:none;color:var(--happy-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 01.12.2026 «Всё 16»: строка подхода — название и числа 16, единицы и «×» 14. Галочка (круг 30 в кнопке 44) — к правому краю линии. */
+:is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line :is(.set-name,.set-metric input,.set-metric button),:is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line .set-name-wrap::before{font-size:16px!important}
+:is(#panel-root,#page,#modal-root,body) .set-line.set-line .set-check{justify-content:flex-end!important}
