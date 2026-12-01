@@ -18,7 +18,7 @@ window.MealBotMine=(function(){
   function same(a,b){ if(a.length<3||b.length<3) return a===b; var s=stem(a), t=stem(b); return b.indexOf(s)===0||a.indexOf(t)===0 }
   function guard(){ try{ return typeof writeGuard==='function'&&writeGuard() }catch(e){ return true } }
   function signIn(){ return p('Чтобы записывать, войди в аккаунт.') }
-  function undo(fn){ return window.MealBot&&MealBot.undoChip?MealBot.undoChip(fn):'' }
+  function undo(fn,kind){ return window.MealBot&&MealBot.undoChip?MealBot.undoChip(fn,kind):'' }
   function capf(s){ s=String(s||'').trim(); return s?s.charAt(0).toLocaleUpperCase('ru')+s.slice(1):s }
   function num(v){ return String(Math.round(v*10)/10).replace('.',',') }
   function nums(text){ return typeof MealBotSteps!=='undefined'?MealBotSteps.numbers(text):(String(text).match(/\d+(?:[.,]\d+)?/g)||[]).map(function(x){ return +x.replace(',','.') }) }
@@ -45,19 +45,24 @@ window.MealBotMine=(function(){
     if(!FOODS[c.fid]||!(c.q>0)) return p(esc(T(C.not_ready,{t:c.t})));
     if(guard()) return signIn();
     if(typeof tapAdd!=='function') return null;
-    var before=count(c);
+    var before=count(c), date=curDate, ids=new Set(day(date).items.map(function(x){return x.id}));
     for(var i=0;i<n;i++) tapAdd(c.k);
     var after=count(c);
     if(after<=before) return p(esc(T(C.not_ready,{t:c.t})));
-    var k=n;   // нажали n раз; счёт дня берём после (там же и нажатия с других устройств)
-    return p(esc(T(k>1?C.pressed_many:C.pressed,{t:c.t,portion:portion(c),k:k,n:after})))+undo(function(){ if(guard()||typeof tapUndo!=='function') return false; for(var j=0;j<k;j++) tapUndo(c.k); return true });
+    var k=n, added=day(date).items.filter(function(x){return x.tap===c.k&&!ids.has(x.id)});   // отменяем только строки этого нажатия
+    return p(esc(T(k>1?C.pressed_many:C.pressed,{t:c.t,portion:portion(c),k:k,n:after})))+undo(function(){ if(guard()||!added.every(function(x){return day(date).items.some(function(y){return y.id===x.id})})) return false; var ids=new Set(added.map(function(x){return x.id})); day(date).items=day(date).items.filter(function(x){return !ids.has(x.id)}); save(); renderDay(); return true },'counter');
   }
-  function unpress(c,n){
+  function unpress(S,c,n){
     var C=W().counter;
     if(guard()) return signIn();
     if(!count(c)) return p(esc(T(C.nothing_to_unpress,{t:c.t})));
+    var date=curDate, before=day(date).items.slice();
     for(var i=0;i<n&&count(c);i++) tapUndo(c.k);
-    return p(esc(T(C.unpressed,{t:c.t,portion:portion(c),n:count(c)})));
+    var remaining=new Set(day(date).items.map(function(x){return x.id})), removed=before.filter(function(x){return !remaining.has(x.id)});
+    return p(esc(T(C.unpressed,{t:c.t,portion:portion(c),n:count(c)})))+undo(function(){
+      if(guard()||removed.some(function(x){return day(date).items.some(function(y){return y.id===x.id})})) return false;
+      removed.forEach(function(x){day(date).items.splice(Math.min(before.indexOf(x),day(date).items.length),0,x)});save();renderDay();return true;
+    },'counter');
   }
   function listHTML(){
     var C=W().counter, L=taps();
@@ -82,7 +87,7 @@ window.MealBotMine=(function(){
     var hit=name?tapsFor(name):(L.length===1?L:[]);
     if(!hit.length&&name) return p(esc(T(C.unknown,{w:name})))+p(esc(T(C.unknown_list,{list:L.map(function(c){ return c.t }).join(', ')})))+chips([['st:counter:@start',C.new_button]]);
     if(hit.length!==1) return p(esc(C.which))+chips((hit.length?hit:L).slice(0,6).map(function(c){ return [(minus?'mine:minus:':'mine:plus:')+c.k,c.t] }));
-    return minus?unpress(hit[0],n):press(S,hit[0],n);
+    return minus?unpress(S,hit[0],n):press(S,hit[0],n);
   }
 
   /* ═══════ свои продукты ═══════ */
@@ -182,7 +187,7 @@ window.MealBotMine=(function(){
   function tap(chat,S,a){
     if(!W()) return null;
     var k=a.slice(2).join(':'), C=W().counter, P=W().product;
-    if(a[1]==='plus'||a[1]==='minus'){ var c=taps().filter(function(x){ return x.k===k })[0]; if(!c) return null; return a[1]==='plus'?press(S,c,1):unpress(c,1) }
+    if(a[1]==='plus'||a[1]==='minus'){ var c=taps().filter(function(x){ return x.k===k })[0]; if(!c) return null; return a[1]==='plus'?press(S,c,1):unpress(S,c,1) }
     var f=(DB.foods||[]).filter(function(x){ return x.id===k })[0];
     if(a[1]==='del') return f?delAsk(f):null;
     if(a[1]==='delok') return f?delDo(k):null;

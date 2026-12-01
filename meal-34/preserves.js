@@ -21,7 +21,7 @@ var UNIT_RU={g:'г',mg:'мг',ug:'мкг',kcal:'ккал'};
 var MAP={energy_kcal:['kcal','kcal'],protein_g:['prot','g'],fat_g:['fat','g'],available_carbohydrate_source_g:['carb','g'],carbohydrate_as_reported_g:['carb','g'],
  total_sugars_g:['sug','g'],starch_g:['sta','g'],dietary_fiber_source_g:['fib','g'],water_g:['water','g'],alcohol_g:['alc','g'],saturated_fat_source_g:['sfa','g'],
  cholesterol_mg:['chol','mg'],salt_sodium_chloride_source_g:['salt','g'],sodium_mg:['na','mg'],potassium_mg:['k','mg'],calcium_mg:['ca','mg'],magnesium_mg:['mg','mg'],
- phosphorus_mg:['p','mg'],iron_mg:['fe','mg'],vitamin_c_mg:['vC','mg'],thiamin_mg:['b1','mg'],riboflavin_mg:['b2','mg'],niacin_equivalent_source_mg:['b3ne','mg'],vitamin_pp_source_mg:['b3','mg'],
+ phosphorus_mg:['p','mg'],iron_mg:['fe','mg'],zinc_mg:['zn','mg'],vitamin_c_mg:['vC','mg'],thiamin_mg:['b1','mg'],riboflavin_mg:['b2','mg'],niacin_equivalent_source_mg:['b3ne','mg'],vitamin_pp_source_mg:['b3','mg'],
  retinol_equivalent_source_ug:['vA','ug'],tocopherol_equivalent_source_mg:['vE','mg'],beta_carotene_mg:['bcar','mg']};
 /* Своими строками: старая «клетчатка» — не пищевые волокна; колонка «A» — ретинол, не РЭ;
    «Каротин» — не только бета-каротин; органические кислоты и зола — полей в Meal нет. */
@@ -35,7 +35,12 @@ function fields(r,input){
   var name=n.key.replace(/^ref:/,''),m=MAP[name],v=finite(n.value);
   var field={value:v,status:n.status==='value'?'value':'missing',origin:'copied',source:label,notes:n.status==='value'?'':n.status==='trace'?'Следы: в источнике не число.':'В источнике нет значения: неизвестно, не ноль.'};
   if(n.status==='trace')field.sourceQualifier={state:'trace'};
+  if(name==='zinc_mg'&&v!=null&&/^estimated(?:_|$)/.test(n.qualifier||''))field.sourceQualifier={estimated:true,basis:n.qualifier};
   if(m){if(m[1]!==n.unit)throw Error('Preserve unit '+n.key);if(std[m[0]])throw Error('Preserve nutrient mapped twice: '+m[0]);std[m[0]]=field}
+  else if(name==='added_sugars_g'){
+   if(n.unit!=='g')throw Error('Preserve unit '+n.key);
+   custom.push(Object.assign({key:'prop:dessert:added_sugars',kind:'custom',name:'Добавленные сахара',unit:'г',canonicalUnit:'г',originalUnit:'g',category:'custom'},field));
+  }
   else if(OWN[name])custom.push(Object.assign({key:'prop:preserve:'+name,kind:'custom',name:OWN[name],unit:UNIT_RU[n.unit],canonicalUnit:UNIT_RU[n.unit],originalUnit:n.unit,category:'custom'},field));
   else throw Error('Unknown preserve nutrient '+n.key);
  });
@@ -47,7 +52,7 @@ function makeFood(r,input){
   composition:{version:1,basisGrams:100,fields:fields(r,input)},
   sourceInfo:{source:'Happy Meal · '+TITLE,version:input.version,date:input.date,author:input.author,recordKind:r.recordKind,category:r.category||null,
    sources:(ctx.sources||[]).map(function(s){return {title:String(s.title||''),url:/^https:\/\//.test(s.url||'')?s.url:null}}),method:ctx.method||null,recipe:ctx.recipe||null,limitations:lim,
-   originalNutrients:r.nutrients.map(function(n){return {key:n.key,value:n.value,unit:n.unit,status:n.status}})},
+   originalNutrients:r.nutrients.map(function(n){return {key:n.key,value:n.value,unit:n.unit,status:n.status,qualifier:n.qualifier||null}})},
   sourceNotes:'На 100 г. '+(firstSource(r)?firstSource(r)+'. ':'')+(lim[0]||'')};
  P().project(f);
  f.w=words(f.n+' '+(r.aliases||[]).join(' '));

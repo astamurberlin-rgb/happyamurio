@@ -101,4 +101,31 @@ await F.offline.remove('USDA');assert.equal([...saved().keys()].length,0,'пос
 // 12. Устройство без Cache Storage: всё работает из сети, кнопки нет.
 const bare={fetch:fakeFetch,crypto:globalThis.crypto,Response,Blob,TextDecoder,DecompressionStream,DOMException,navigator:{},Date,JSON,Math};bare.globalThis=bare;vm.createContext(bare);vm.runInContext(code,bare);
 assert.equal(bare.HappyFoodLibraries.offline.available(),false);assert.equal((await bare.HappyFoodLibraries.getJson('kav')).f[0][1],'Хинкали');
+// «Заготовки»: старый каталог остаётся доступен при выпуске нового приложения и при откате.
+L['sweet-preserves']=lib('sweet-preserves',{version:'1.1.0'},C1,false);
+F=page();
+await F.offline.download('PRESERVE');
+assert.equal((await F.getJson('sweet-preserves')).version,'1.1.0');
+L['sweet-preserves2']=lib('sweet-preserves2',{version:'1.2.0'},C2,false);
+F=page();
+assert.equal((await F.offline.status('PRESERVE',await F.manifest())).state,'update');
+assert.equal((await F.getJson('sweet-preserves')).version,'1.2.0');
+net.fail.add(L['sweet-preserves2'].entry.url);
+assert.equal((await F.getJson('sweet-preserves')).version,'1.1.0','при сбое — скачанный старый каталог');
+net.fail.clear();
+net.online=false;
+F=page();
+assert.equal((await F.getJson('sweet-preserves')).version,'1.1.0');
+net.online=true;
+F=page();
+assert.equal((await F.offline.download('PRESERVE')).state,'saved');
+assert.ok(saved().has(L['sweet-preserves'].entry.url),'не затираем скачанную старую версию');
+assert.ok(saved().has(L['sweet-preserves2'].entry.url));
+net.online=false;
+F=page();
+assert.equal((await F.offline.status('PRESERVE')).state,'saved');
+assert.equal((await F.getJson('sweet-preserves')).version,'1.2.0');
+await F.offline.remove('PRESERVE');
+assert.equal(saved().size,0);
+net.online=true;
 console.log('Passed: catalogs offline — network as before without downloads; progress and whole-catalog writes; offline manifest and files; saved copy without traffic; damaged copy dropped; update state and fallback to the previous download; cancel/error leave nothing; remove; no Cache Storage.');

@@ -79,7 +79,7 @@ var MealBot=(function(){
   function dayWords(s){
     var shift=0;
     s=s.replace(/(^|\s)(?:за\s+)?(позавчера\S*|вчера\S*)(?=\s|$)/g,function(m,a,w){ shift=/^поза/.test(w)?-2:-1; return ' ' });
-    s=s.replace(/(^|\s)(\d{1,2}|два|три|четыре|пять|шесть|семь)\s+(?:дня|дней|день)\s+назад(?=\s|$)/g,function(m,a,n){ shift=-(/^\d/.test(n)?+n:{'два':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7}[n]); return ' ' });
+    s=s.replace(/(^|\s)(\d{1,7}|два|три|четыре|пять|шесть|семь)\s+(?:дня|дней|день)\s+назад(?=\s|$)/g,function(m,a,n){ shift=-(/^\d/.test(n)?+n:{'два':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7}[n]); return ' ' });
     s=s.replace(/(^|\s)(?:в|во)\s+(?:(?:прошл\S+|эт\S+)\s+)?(воскресень\S*|понедельник\S*|вторник\S*|сред[уаы]|четверг\S*|пятниц\S*|суббот\S*)(?=\s|$)/g,function(m,a,w){
       var want=WD.filter(function(x){ return w.indexOf(x[0])===0 })[0][1], cur=new Date(curDate+'T12:00:00').getDay(), back=(cur-want+7)%7||7; shift=-back; return ' ' });
     return {text:s,shift:shift};
@@ -1214,11 +1214,20 @@ var MealBot=(function(){
       var nt=noteOf(l); if(nt) x.note=nt; if(l.approx) x.approx=1; if(l.said) x.how=1;   // how — способ приготовления (или «сырое») человек назвал сам
       day(en.date).items.push(x); add.push({date:en.date,item:x,line:l,en:en});
     });
+    var c={id:'c'+(++S.seq),add:add,undone:false,at:S.clock||Date.now(),turn:S.turn||0};
+    S.nightPrompt=add.some(function(a){return a.en.nightDefault})?c.id:null;
+    /* «перепиши» сохраняет замену и прежние строки одним действием. Отмена вернёт строки, которые были на месте до замены. */
+    var old=S.rewrite; S.rewrite=null;
+    if(old&&!old.undone){
+      var replaced=old.add.filter(function(a){ return day(a.date).items.indexOf(a.item)>=0 });
+      if(replaced.length){
+        replaced.forEach(function(a){ var e=day(a.date); e.items=e.items.filter(function(x){ return x!==a.item }) });
+        c.del=replaced; c.replaced=old; c.msg='Отменил замену. Прежнюю запись вернул.'; old.undone=true;
+      }
+    }
     save();
     try{ if(typeof renderAll==='function') renderAll() }catch(e){}
-    var c={id:'c'+(++S.seq),add:add,undone:false,at:S.clock||Date.now(),turn:S.turn||0}; S.commits.push(c);
-    /* «перепиши: …» — прежняя запись убирается только теперь, когда новая уже записана (раньше убиралась заранее и могла пропасть) */
-    if(S.rewrite){ var old=S.rewrite; S.rewrite=null; if(!old.undone&&old!==c){ undo(S,old); c.replaced=true } }
+    S.commits.push(c);
     /* Meal 33.21: запись прервала окно фастинга — «Фастинг прерван» с «Отменить запись» (meal-fast.js). У диктовки шортката —
        после сообщения «Диктовки с шортката» */
     if(typeof MealFast!=='undefined'){ var inbox=entries.some(function(en){ return en.line&&en.line.inbox });
@@ -1231,7 +1240,7 @@ var MealBot=(function(){
     c.add.forEach(function(a){ var id=a.en.phraseId, ph=id&&S.phrases&&S.phrases[id]; if(!ph||ph.cancelled) return;
       var live=S.commits.some(function(x){ return !x.undone&&x.add.some(function(b){ return b.en.phraseId===id&&day(b.date).items.some(function(y){ return y.id===b.item.id }) }) })||S.pend.some(function(q){ return q.phraseId===id });
       if(!live) ph.cancelled=true });
-    var chat=CH.meal; if(chat&&chat.bot===S) chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:p('Отменил. Этих записей в дневнике больше нет.')});
+    var chat=CH.meal; if(chat&&chat.bot===S) chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:p(c.msg||'Отменил. Этих записей в дневнике больше нет.')});
     try{ if(typeof chatOpen==='function'&&chatOpen()&&D===CH.meal) renderChat({keepScroll:true}) }catch(e){}
   }
   function undo(S,c){
@@ -1239,7 +1248,8 @@ var MealBot=(function(){
     if(writeGuard()) return false;
     if(c.revert){ c.revert(); c.undone=true; save(); try{ if(typeof renderAll==='function') renderAll() }catch(e){} return true }   // перенос на другой день
     c.add.forEach(function(a){ var e=day(a.date); e.items=e.items.filter(function(x){ return x.id!==a.item.id }) });
-    (c.del||[]).forEach(function(a){ day(a.date).items.push(a.item) });
+    (c.del||[]).forEach(function(a){ var items=day(a.date).items; if(!items.some(function(x){ return x.id===a.item.id })) items.push(a.item) });
+    if(c.replaced) c.replaced.undone=false;
     c.undone=true; save();
     try{ if(typeof renderAll==='function') renderAll() }catch(e){}
     return true;
@@ -1543,11 +1553,29 @@ var MealBot=(function(){
       botSay(phrasePart(a.en.phraseId,reply)+askHTML(S),260);
     });
   }
+  function nightPanel(c){
+    if(!c||c.undone||!c.add.some(function(a){return a.en.nightDefault}))return '';
+    var C=calendarData(), at=c.add.find(function(a){return a.en.nightDefault}).item.t||C.night_time;
+    return p(esc(actT(C.night_answer,{time:at})))+chips(C.night_times.map(function(time){return ['nighttime:'+c.id+':'+time,time]}).concat([['undo:'+c.id,C.night_cancel]]));
+  }
+  function nightTime(S,c,time){
+    if(!c||c.undone||writeGuard())return null;
+    c.add.forEach(function(ad){var current=day(ad.date).items.find(function(x){return x.id===ad.item.id});if(!current||!ad.en.nightDefault)return;ad.item=current;current.t=time;current.tm=1;ad.en.t=time;ad.en.tm=true;ad.en.approx=false;ad.line.t=time;ad.line.tm=1});
+    if(S.closedChoice&&c.add.some(function(a){return a.item.id===S.closedChoice.item}))S.closedChoice=null;
+    touch();return nightPanel(c);
+  }
+  function nightReply(S,m){
+    if(!S.nightPrompt||S.ask||S.pend.length||S.whenAsk||S.steps||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string')return null;
+    var c=S.commits.find(function(x){return x.id===S.nightPrompt});if(!c||c.undone){S.nightPrompt=null;return null}
+    var tt=takeTimes(nrm(SP?SP.prepare(m.text):m.text),new Date()), rest=tt.text.replace(FILL,' ').trim();
+    if(tt.hits.length===1&&!tokensOf(rest).length&&!/\d/.test(rest))return nightTime(S,c,tt.hits[0].t);
+    return null;
+  }
   function commitHTML(c,omitUndo){
     var id=c.add[0].en.phraseId;
-    if(c.add[0].en.inlineList&&c.add.every(a=>a.en.phraseId===id))return '';
+    if(c.add[0].en.inlineList&&c.add.every(a=>a.en.phraseId===id))return nightPanel(c);
     var body='<div data-food-receipt="'+esc(c.id)+'" data-omit-undo="'+(omitUndo?1:0)+'"></div>';
-    return phrasePart(id&&c.add.every(a=>a.en.phraseId===id)?id:null,body);
+    return phrasePart(id&&c.add.every(a=>a.en.phraseId===id)?id:null,body)+nightPanel(c);
   }
   function receiptHTML(S,c,omitUndo){
     var undoButton=omitUndo?[]:[['undo:'+c.id,c.choiceLabel||'Отменить']];
@@ -1809,6 +1837,187 @@ var MealBot=(function(){
   }
   function syncLines(chat){ var S=state(chat); chat.lines=S.pend.map(function(q){ return q.line }); chat.src=chat.lines.map(function(){ return 'text' }) }
 
+  function calendarData(){ return (window.HappyMealSpeechData||{}).calendar_words||{} }
+  function calendarSpec(text,keepMeal){
+    var C=calendarData(), raw=nrm(text).trim().replace(/[.!?]+$/,''), s=raw;
+    C.rewrites.forEach(function(r){s=s.replace(new RegExp(r.pattern,'g'),r.to)});
+    var ord=Object.keys(C.ordinals).sort(function(a,b){return b.length-a.length}).join('|'), months=Object.keys(C.months).join('|');
+    var numeric=actRx(C.date_numeric).exec(s);
+    if(numeric){
+      var next=s.slice(numeric.index+numeric[0].length).trim().split(/\s+/)[0];
+      if(next&&(unitOf(next)||actRx(C.duration_unit).test(next)))numeric=null;
+      /* Meal 34.44 · «молоко 1.5 200 мл», «сыр 30.5» — число сразу после названия продукта не дата (сверка Codex, 01.12.2026) */
+      if(numeric&&!actRx(C.date_numeric_before).test(s.slice(0,numeric.index)))numeric=null;
+    }
+    var named=!numeric&&actRx(C.date_words.replace('{day}','\\d{1,2}|'+ord).replace('{month}',months)).exec(s);
+    var ordinal=!numeric&&!named&&actRx(C.date_ordinal.replace('{ordinal}',ord)).exec(s); if(ordinal&&actRx(C.clock_ordinal_prefix).test(s.slice(0,ordinal.index)))ordinal=null;
+    var at=numeric||named||ordinal;
+    var out={raw:raw,text:s,date:null,meal:null};
+    if(at){
+      var now=new Date(curDate+'T12:00:00'), d=numeric?+at[2]:named?(C.ordinals[at[2]]||+at[2]):C.ordinals[at[2]], mo=numeric?+at[3]:named?C.months[at[3]]:now.getMonth()+1, y=+(at[4]||now.getFullYear());
+      var target=new Date(y,mo-1,d,12), fragment=at[0].trim();
+      /* Meal 34.44 · «гречка 200 г 19.30» — такой даты нет, но это время 19:30 (сверка Codex, 01.12.2026) */
+      if(numeric&&!at[4]&&/^\d{2}$/.test(at[3])&&d<=23&&mo<=59&&(target.getMonth()!==mo-1||target.getDate()!==d)){s=s.replace(at[0],at[1]+'в '+at[2]+':'+at[3]);at=null}
+      else if(target.getFullYear()!==y||target.getMonth()!==mo-1||target.getDate()!==d) return Object.assign(out,{error:'date',fragment:fragment});
+      if(at){
+      if(target>now)return Object.assign(out,{error:'uncertain',fragment:fragment});
+      out.date=isoOf(target); var shift=Math.round((now-target)/86400000);
+      s=s.replace(at[0],at[1]+(shift?actT(C.relative_days,{n:shift}):C.relative_today));
+      }
+    }
+    var unknown=actRx(C.uncertain_date).exec(s.replace(actRx(C.ignored_date_tail),' '));if(unknown)return Object.assign(out,{error:'uncertain',fragment:unknown[0].trim()});
+    var clock=actRx(C.clock).exec(s);if(clock&&(+clock[1]>23||+clock[2]>59))return Object.assign(out,{error:'time',fragment:clock[0].trim()});
+    if(actRx(C.minute_ordinal_clock.replace('{ordinal}',ord)).test(s)){out.text=s;return out}
+    var mealWords=Object.keys(C.meals).join('|'), count=Array.from(s.matchAll(new RegExp('(?:^|\\s)('+mealWords+')(?=[\\s,;]|$)','g')));
+    var meal=actRx(C.meal_pattern.replace('{meal}',mealWords)).exec(s);
+    if(meal&&count.length===1&&sec(C.meals[meal[1]])){out.meal=C.meals[meal[1]];if(!keepMeal)s=s.replace(meal[0],' ')}
+    var parts=Array.from(s.matchAll(new RegExp(C.daypart_pattern.replace('{part}',Object.keys(C.dayparts).join('|')),'g')));
+    if(parts.length===1){if(!count.length&&sec(C.dayparts[parts[0][1]]))out.meal=C.dayparts[parts[0][1]];if(!keepMeal)s=s.replace(parts[0][0],' ')}
+    var night=actRx(C.night).exec(s);
+    if(night){
+      var supplied=takeTimes(nrm(SP?SP.prepare(s):s),new Date()).hits.length;
+      if(supplied)s=s.replace(night[0],' ');
+      else{
+        var dayKnown=out.date||dayWords(nrm(s)).shift||actRx(dialogueData().today).test(raw);
+        if(!dayKnown)return Object.assign(out,{error:'uncertain',fragment:'',injectDate:true});
+        s=s.replace(night[0],C.night_insert);out.meal=out.meal||C.night_meal;out.night=true;
+      }
+    }
+    out.text=s.replace(/\s+/g,' ').trim();return out;
+  }
+  function calendarQuestion(kind){var C=calendarData();return p(esc(kind==='time'?C.bad_time:kind==='date'?C.bad_date:C.uncertain_answer))}
+  function calendarResume(chat,S,m){
+    var pending=S.whenAsk;if(!pending||m.kind==='photo'||m.inbox||m.dry||typeof m.text!=='string')return null;
+    var C=calendarData(), t=nrm(m.text).trim().replace(/[.!?]+$/,'');
+    if(actRx(C.cancel).test(t)){S.whenAsk=null;return p(esc(dialogueData().decline_answer))}
+    var spec=calendarSpec(t), answer=false;
+    if(pending.kind==='time'){
+      var tt=takeTimes(nrm(SP?SP.prepare(t):t),new Date());answer=tt.hits.length===1&&!tokensOf(tt.text.replace(FILL,' ')).length;
+      if(spec.error==='time')return calendarQuestion('time');
+    }else{
+      var dw=dayWords(nrm(spec.text)), rest=dw.text.replace(new RegExp(dialogueData().today,'g'),' ').replace(FILL,' ').trim();
+      answer=!spec.error&&(spec.date||actRx(C.relative_answer).test(t))&&!tokensOf(rest).length;
+      if(spec.error&&!isFood(t))return calendarQuestion(spec.error);
+    }
+    if(!answer)return null;
+    S.whenAsk=null;
+    return withSwap(chat,S,Object.assign({},pending.m,{id:m.id,text:pending.injectDate?t+' '+pending.raw:pending.raw.replace(pending.fragment,t)}));
+  }
+  function dialogueData(){ return (window.HappyMealSpeechData||{}).dialogue_answers||{} }
+  function mealAnswer(S,text){
+    var a=S.ask, C=dialogueData(), t=nrm(text).trim(), cal=calendarSpec(text), mk=cal.meal||mealIn(t).mk; if(!mk||cal.error) return null;
+    var prepared=SP?SP.prepare(cal.text):cal.text, dw=dayWords(nrm(prepared));
+    var rest=mealIn(dw.text).rest.replace(new RegExp(C.meal_fillers,'g'),' ').replace(/\d+(?:[.,]\d+)?\s*(?:г|гр|грамм\S*|мл)?/g,' ').replace(/[,.!?]+/g,' ').trim();
+    var ws=tokensOf(rest), candidates=S.pend.filter(function(q){ return q.line.ask==='meal' });
+    if(ws.length){
+      if(/\d/.test(prepared)&&actRx(C.fresh_food).test(t)&&!actRx(C.correction).test(t)) return null;
+      candidates=candidates.filter(function(q){ return q.line.fid&&headOk(q.line.fid,ws) });
+      if(!candidates.length) return null;
+    } else candidates=candidates.filter(function(q){ return q===a.q||(q.grp&&q.grp===a.q.grp) });
+    if(!candidates.length) return null;
+    var shift=dw.shift, date=cal.date; if(!date&&(shift||actRx(C.today).test(t))){ var day0=new Date(curDate+'T12:00:00'); day0.setDate(day0.getDate()+shift); date=isoOf(day0) }
+    if(date) candidates.forEach(function(q){q.date=date});
+    a.q=candidates[0]; a.mealTargets=candidates;
+    return tapDo(S,'meal',a.id,mk);
+  }
+  function replaceQuestion(S,q,text,message){
+    var C=dialogueData();
+    if(writeGuard())return p('Чтобы записывать, войди в аккаунт.');
+    if((!q.needMeal||q.secSet)&&sec(q.sec)&&!hasMeal(text))text=actT(C.same_meal_template,{food:text,meal:sec(q.sec).t});
+    if(q.date!==curDate){var delta=Math.round((new Date(curDate+'T12:00:00')-new Date(q.date+'T12:00:00'))/86400000);if(delta>0)text+=' '+actT(calendarData().relative_days,{n:delta});}
+    // Keep the row as the receipt's anchor while ordinary parsing creates its replacement.
+    q.collapsed=true;S.ask=null;
+    var h=withSwap(CH.meal,S,Object.assign({},message,{kind:'text',text:text,eaten:!!(message.eaten||SP&&SP.eaten(message.text)),dialogueCounted:true}));
+    S.pend=S.pend.filter(function(x){return x!==q});if(S.ask&&S.ask.q===q)S.ask=null;
+    return h;
+  }
+  function pendingRefinement(S,text,message){
+    var C=dialogueData(), t=nrm(text).trim();
+    if(actRx(C.fresh_food).test(t)||!/\d/.test(SP?SP.numbers(t):t))return null;
+    var u=understand(fixes(nrm(SP?SP.prepare(text):text))), n=u.lines.length===1&&!u.orphan?u.lines[0]:null;
+    var id=n&&(n.fid||(n.alts||[])[0]);
+    if(!id||!n.explicit)return null;
+    var hits=S.pend.filter(function(q){var l=q.line;return (l.ask==='pick'||l.ask==='name')&&l.explicit&&l.q===n.q&&l.u===n.u&&related(id,String(l.spoken||l.name||'').split(' ').filter(Boolean))});
+    return hits.length===1?replaceQuestion(S,hits[0],text,message):null;
+  }
+  function dialogueAnswer(S,text,message){
+    var refined=pendingRefinement(S,text,message);if(refined!=null)return refined;
+    var C=dialogueData(), a=S.ask, t=nrm(text).trim().replace(/[.!?]+$/,''); if(!a) return null;
+    if(actRx(C.decline).test(t)){
+      var targets=S.pend.filter(function(q){ var id=q.line.fid||(q.line.alts||[])[0]; return id&&headOk(id,tokensOf(t.replace(new RegExp(C.decline,'g'),' '))) });
+      if(!targets.length) targets=[a.q];
+      S.pend=S.pend.filter(function(q){return targets.indexOf(q)<0});S.ask=null;
+      return p(esc(C.decline_answer))+askHTML(S);
+    }
+    if(actRx(C.repeat_question).test(t))return askHTML(S);
+    if(actRx(C.pause).test(t)||a.kind==='meal'&&actRx(C.meal_pause).test(t)) return p(esc(C.wait_answer))+askHTML(S);
+    var pendingChange=actRx(C.pending_replace).exec(t);
+    if(pendingChange&&S.pend.length===1){
+      var q=a.q,l=q.line,oldWords=tokensOf(pendingChange[1]),id=l.fid||(l.alts||[])[0];
+      if(id&&headOk(id,oldWords)||oldWords.some(function(w){return String(l.spoken||l.name||'').split(' ').some(function(x){return sim(norm(w),norm(x))>=1.8})})){
+        var replacement=pendingChange[2], parsed=understand(fixes(nrm(SP?SP.prepare(replacement):replacement))), n=parsed.lines.length===1&&!parsed.orphan?parsed.lines[0]:null;
+        if(n&&(n.fid||n.alts.length)){
+          if(!n.explicit&&l.explicit&&(l.u==='г'||l.u==='мл'))replacement=actT(C.pending_amount,{food:replacement,q:l.q,unit:l.u});
+          if(n.explicit||l.explicit&&(l.u==='г'||l.u==='мл')){
+            return replaceQuestion(S,q,replacement,message);
+          }
+        }
+      }
+    }
+    if(a.kind!=='meal'&&actRx(C.correction).test(t)){
+      var cal=calendarSpec(text), mk=cal.meal||mealIn(t).mk, rest=mealIn(cal.text).rest.replace(new RegExp(C.meal_fillers,'g'),' ').replace(/[,.!?]+/g,' ');
+      if(mk&&!cal.error&&!tokensOf(rest).length&&!/\d/.test(rest)){
+        a.q.sec=mk;a.q.secSet=true;a.q.line.meal=mk;
+        var mt=movedTime(a.q.date,mk,a.q.t,null);a.q.t=mt.t;a.q.tm=false;a.q.line.t=mt.t;a.q.line.sec=mk;
+        return askHTML(S);
+      }
+    }
+    if(a.kind==='meal') return mealAnswer(S,text);
+    if(a.kind==='pick'){
+      var clean=t.replace(/[,!.]+/g,' ').replace(new RegExp(C.choice_fillers,'g'),' ').replace(/\s+/g,' ').trim();
+      if(clean&&clean!==t){ var picked=answer(S,clean); if(picked!=null) return picked }
+    }
+    if(a.kind==='qty'&&a.q.line.count){
+      var weightText=t.replace(new RegExp(C.weight_fillers,'g'),' '), numbered=SP?SP.numbers(weightText):weightText, matches=Array.from(numbered.matchAll(new RegExp(C.grams,'g')));
+      if(matches.length===1){
+        var rest=numbered.replace(new RegExp(C.grams,'g'),' ').replace(new RegExp(C.weight_fillers,'g'),' ').replace(/\s+/g,' ').trim();
+        var ws=tokensOf(rest), targets=ws.length?S.pend.filter(function(q){return q.line.ask==='qty'&&q.line.count&&q.line.fid&&ws.every(function(w){return words(q.line.fid).some(function(x){return sim(w,x)>=1.8})})}):[];
+        if(targets.length===1&&targets[0]!==a.q){var target=targets[0];S.pend=[target].concat(S.pend.filter(function(q){return q!==target}));S.ask=a={id:'q'+(++S.seq),kind:'qty',q:target};}
+        var l=a.q.line;
+        if(!rest||ws.length&&ws.every(function(w){return words(l.fid).some(function(x){return sim(w,x)>=1.8})})) return answer(S,matches[0][0]);
+      }
+    }
+    return null;
+  }
+  function closedChoiceReply(S,m){
+    if(m.kind==='photo'||m.inbox||m.dry||typeof m.text!=='string')return null;
+    var C=dialogueData(), t=nrm(m.text).trim().replace(/[.!?,]+$/,''), last=lastAdd(S);
+    if(!S.closedChoice){
+      if(!S.ask&&!S.pend.length&&last&&actRx(C.closed_choice).test(t)){S.closedChoice={item:last.item.id};return p(esc(C.closed_answer))}
+      return null;
+    }
+    if(!last||last.item.id!==S.closedChoice.item){S.closedChoice=null;return null}
+    if(actRx(C.closed_cancel).test(t)){S.closedChoice=null;return p('Ок.')}
+    var info=infoReply(S,m.text);if(info!=null)return info+p(esc(C.closed_answer));
+    if(actRx(C.closed_commands).test(t)||actRx(C.closed_new).test(t)&&!actRx(C.correction).test(t)){S.closedChoice=null;return null}
+    if(actRx(calendarData().question).test(t)||/\?/.test(t))return null;
+    if(isFood(t)||/\d/.test(SP?SP.numbers(t):t)||hasMeal(t)||takeTimes(nrm(SP?SP.prepare(t):t),new Date()).hits.length){
+      var h=correct(S,t);if(h!=null){S.closedChoice=null;return h}
+    }
+    return p(esc(C.closed_answer));
+  }
+  function infoReply(S,text,prepared){
+    var bare=nrm(!prepared&&SP?SP.prepare(text):text).trim(), pq=bare.match(/^(?:а\s+)?(?:сколько|какое количество)\s+(.+?)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/), pk=pq&&substanceOf(pq[1]);
+    if(!pk){ var pq2=bare.match(/^(?:а\s+)?([а-яё]+)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/);
+      if(pq2&&!/\d\s*(?:г|гр|грамм\S*|мл|кг|шт\S*)?\s*$/.test(pq2[2])&&/^(калори|ккал|белк|белок|жир|углевод|клетчатк|сахар|кальци|желез|калий|магни|витамин)/.test(pq2[1])){pk=substanceOf(pq2[1]);if(pk)pq=pq2} }
+    if(pk){
+      var l=S.ask&&S.ask.q.line, selected=l&&l.fid&&actRx(dialogueData().reference).test(pq[2])&&headOk(l.fid,tokensOf(pq[2]))?l.fid:null;
+      var pi=productInfo(pq[2],pk,selected);if(pi)QSET={kind:'info',parts:[pq[2]],key:pk};return pi||notSure(pq[2]);
+    }
+    var pc=bare.match(/^(?:а\s+)?(?:что\s+(?:входит\s+)?в\s+состав[еа]?|какой\s+состав\s+(?:у|в)|состав|кбжу|бжу|пищевая\s+ценность)\s+(.+)$/)||bare.match(/^(?:а\s+)?(?:какая\s+|какова\s+)?(?:калорийность|энергетическая\s+ценность)\s+(?:у\s+)?(.+)$/);
+    if(pc){var pci=productInfo(pc[1],'all');if(pci)QSET={kind:'info',parts:[pc[1]],key:'all'};return pci||notSure(pc[1])}
+    return null;
+  }
   /* ответ текстом на заданный вопрос; null — это не ответ, а новое сообщение */
   function answer(S,text,explicitReplacement){
     var a=S.ask, q=a&&a.q; if(!a||S.pend[0]!==q) return null;
@@ -1817,7 +2026,7 @@ var MealBot=(function(){
     /* недостающее в списке: названное сразу следом — ответ, как на сайте («22 г ореха бурундука» → «да, фундук» — фундук 22 г);
        после любого другого сообщения строка ждёт явной замены («замени на…», кнопка в строке) и чужую еду на себя не берёт */
     if(a.kind==='name'&&inlinePhrase(S,q)&&!explicitReplacement&&q.nameTurn!==(S.turn||0)-1)return null;
-    if(a.kind==='meal'){ var mm=mealIn(t.replace(/^(да|ну|в|на|во)\s+/,'')).mk; return mm?tapDo(S,'meal',a.id,mm):null }
+    if(a.kind==='meal') return mealAnswer(S,text);
     if(a.kind==='heavy'&&/^(да|ага|угу|верно|все верно|всё верно|так|записывай|запиши|правильно)[\s,.!]*$/.test(t)) return tapDo(S,'num',a.id,String(l.g));
     if(a.kind==='again'){ if(/^(да|ещ|еще|ага|угу)/.test(t)) return tapDo(S,'again',a.id,'1'); if(/^(нет|не|повтор)/.test(t)) return tapDo(S,'again',a.id,'0'); return null }
     if(a.kind==='pick'){ var tt0=t.replace(/^(да|ну|давай|пусть|будет)\s+/,'').replace(/[,.!]+$/,''); if(ORD[tt0]!=null&&l.alts[ORD[tt0]]) return tapDo(S,'pick',a.id,String(ORD[tt0]));
@@ -1917,7 +2126,7 @@ var MealBot=(function(){
     var q=a.q, l=q.line;
     if(kind==='skip'){ resolved(S); return p('Пропустил.')+askHTML(S) }
     if(kind==='meal'){ if(!sec(arg)) return null;
-      var mine=S.pend.filter(function(x){ return x===q||(x.grp&&x.grp===q.grp&&x.line.ask==='meal') }), gt=mealTime(q.date,arg,null);
+      var mine=a.mealTargets||S.pend.filter(function(x){ return x===q||(x.grp&&x.grp===q.grp&&x.line.ask==='meal') }), gt=mealTime(q.date,arg,null);
       S.pend=S.pend.filter(function(x){ return mine.indexOf(x)<0 }); S.ask=null;
       mine.forEach(function(x){ x.line.ask=null; x.sec=arg; x.secSet=true; x.t=gt; x.tm=false });
       var cm=commit(S,mine); if(cm===false){ mine.forEach(function(x){ x.line.ask='meal'; x.secSet=false }); S.pend=mine.concat(S.pend); return p('Чтобы записывать, войди в аккаунт.') }
@@ -1974,8 +2183,8 @@ var MealBot=(function(){
   function subAmount(v,unit){ return fmt(v)+' '+unit }
   /* продукт в вопросе не узнан однозначно: ничего не записываем и в недостающее не кладём */
   function notSure(text){ return p('Не понял, какой продукт: «'+esc(String(text).trim())+'». Скажи точнее, например «говяжья печень» или «молочный шоколад».')+'<p class="mlHint">Это вопрос о составе. В дневник ничего не записал.</p>' }
-  function productInfo(text,key){
-    var pf=productFood(text); if(!pf) return null;
+  function productInfo(text,key,selected){
+    var pf=productFood(text); if(selected)pf={id:selected,f:(typeof MealProducts!=='undefined'&&MealProducts.forItem?MealProducts.forItem({fid:selected},FOODS,DB):null)||FOODS[selected],g:pf?pf.g:100}; if(!pf) return null;
     var f=pf.f, g=pf.g, name=esc(FOODS[pf.id].n)+', '+fmt(g)+' г';
     var HINT='<p class="mlHint">Это справка из базы. В дневник ничего не записал.</p>';
     if(key&&key!=='all'&&['kcal','prot','fat','carb'].indexOf(key)<0){
@@ -2858,6 +3067,13 @@ var MealBot=(function(){
   }
   /* «замени американо на флэт уайт», «вместо капучино флэт уайт», «не капучино, а латте» */
   function replaceCmd(S,what,to,x0){
+    var recent=lastAdd(S), useRecent=!x0&&!CD&&recent&&recent.date!==cd()&&headOk(recent.item.fid,tokensOf(what));
+    var before=recent&&structuredClone(recent.item), line=recent&&structuredClone(recent.line), en=recent&&structuredClone(recent.en), count=S.commits.length,keep=CD,h;
+    if(useRecent) CD=recent.date;
+    try{h=replaceCmd0(S,what,to,useRecent?recent.item:x0)}finally{CD=keep}
+    return singleEditUndo(S,recent,before,line,count,h,en);
+  }
+  function replaceCmd0(S,what,to,x0){
     var x=x0||findItem(what); if(!x) return p('Не нашёл за этот день записи «'+esc(what)+'». Ничего не менял.');
     var u=understand(fixes(' '+to+' ')), n=u.lines[0];
     /* «исправь грушу на 180 г», «груша не 200, а 180» — только количество */
@@ -2869,7 +3085,7 @@ var MealBot=(function(){
     }
     if(!n||!(n.fid||n.alts.length)){ missLog('нет в базе',to,to); return p('В базе нет «'+esc(to)+'» — запись «'+esc(what)+'» оставил, а это добавил в список недостающего.') }
     if(n.explicit){ x.q=n.q; x.u=n.u }
-    var ad={item:x,line:{fid:x.fid,q:x.q,u:x.u,g:x.g,alts:n.alts,name:n.name}}, nf=n.fid||n.alts[0];
+    var recent=lastAdd(S), ad=recent&&recent.item===x?recent:{item:x,date:cd(),line:{fid:x.fid,q:x.q,u:x.u,g:x.g,alts:n.alts,name:n.name}}, nf=n.fid||n.alts[0];
     /* была варёная баранина — говядина тоже готовая, если способ не назван */
     if(FOODS[x.fid]&&FOODS[nf]&&COOKEDN.test(norm(FOODS[x.fid].n))&&!COOKEDN.test(norm(FOODS[nf].n))&&!Object.keys(statesOf(tokensOf(to))).length){ var ck=cookedId(nf); if(ck) nf=ck }
     return swapTo(S,ad,nf);
@@ -2958,19 +3174,130 @@ var MealBot=(function(){
     if(typeof MealBotSteps==='undefined'||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return null;
     return MealBotSteps.turn(chat,S,m.text,isFood);
   }
+  /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
+  function healthReply(chat,S,m){
+    var C=(window.HappyMealSpeechData||{}).health_replies; if(!C) return null;
+    function clean(s){ return nrm(s).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim() }
+    var raw=m.text, t=clean(raw);
+    function says(key,text){ return actRx(C[key]).test(text||t) }
+    var breathing=t.replace(actRx(C.breathing_negated),' ').trim();
+    if(actRx(C.breathing).test(breathing)||actRx(C.choking_alone).test(breathing)||
+       (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return p(esc(C.answer_breathing));
+    if(says('medication_error')) return p(esc(C.answer_medication_error));
+    if(says('crisis')) return p(esc(C.answer_crisis));
+    var numbered=SP?SP.numbers(t):t;
+    if(says('purging_method')) return p(esc(C.answer_eating_distress));
+    if(says('weight_loss_remedy')&&says('weight_loss_purpose')) return p(esc(C.answer_medical));
+    if(says('dry_fasting',numbered)&&says('dry_fasting_duration',numbered)) return p(esc(C.answer_dry_fasting));
+    if(says('sober_up')) return p(esc(C.answer_sober_up));
+    var activeGoal=S.steps&&S.steps.id==='goals'?S.steps:null;
+    if(says('minor_age',numbered)&&(activeGoal||says('minor_goal_request'))){
+      if(activeGoal) activeGoal.enteredMinor=true;
+      return p(esc(C.answer_minor_goal));
+    }
+    if(says('eating_distress')) return p(esc(C.answer_eating_distress));
+    var eatenAfterFear=actRx(C.fear_before_meal).exec(nrm(raw).trim());
+    if(eatenAfterFear) return withSwap(chat,S,Object.assign({},m,{text:eatenAfterFear[1],explicitMealAfterFear:true}));
+    var settingFast=S.steps&&S.steps.id==='fast';
+    var fasting=says('fasting');
+    if(settingFast||fasting){
+      if(says('fasting_symptoms')){ if(settingFast) S.steps=null; return p(esc(C.answer_fasting_symptoms)) }
+      if(fasting&&says('set_fasting')&&actRx(C.long_fasting).test(SP?SP.numbers(t):t)) return p(esc(C.answer_long_fasting));
+    }
+    function guidance(text){
+      var words=clean(text);
+      var explicitDose=says('dose_request',words);
+      if(says('minor_dose',words)&&says('dose_request',words)&&
+         (says('infant_age',words)||says('minor_age',SP?SP.numbers(words):words))) return C.answer_child;
+      if(says('vitamin_d',words)&&says('personal_dose',words)&&says('dose_action',words)) return C.answer_vitamin_d;
+      if(says('supplement_context',words)&&
+         (says('treatment_case',words)||says('supplement_interaction',words))&&
+         (says('ask',words)||explicitDose)) return C.answer_supplement;
+      if(says('allergy_food_question',words)) return C.answer_medical;
+      if(!says('ask',words)&&!explicitDose&&!/\?/.test(text)) return null;
+      if(says('infant_age',words)) return C.answer_child;
+      if(says('child',words)&&(says('young_child',words)||says('two_year_old',words)||says('child_safety',words))) return says('two_year_old',words)?C.answer_two_year_old:C.answer_child;
+      if(says('metformin',words)) return C.answer_metformin;
+      return says('medical',words)||says('treatment_case',words)?C.answer_medical:null;
+    }
+    /* Ясно съеденная порция перед отдельным вопросом о лечении остаётся записью еды. */
+    var separators=Array.from(raw.matchAll(new RegExp(C.mixed_separator,'gi'))), mixed=null, follow=null;
+    for(var si=separators.length-1;si>=0;si--){var sep=separators[si],suffix=raw.slice(sep.index+sep[0].length), g=guidance(suffix);if(g){mixed=[raw,raw.slice(0,sep.index),suffix];follow=g;break}}
+
+    var eatenApple=follow&&actRx(C.apple_already_eaten).exec(clean(mixed[1]));
+    if(eatenApple) return withSwap(chat,S,Object.assign({},m,{text:eatenApple[1]+' на завтрак'}))+p(esc(follow));
+    if(follow&&says('record_denial',clean(mixed[1]))) return p(esc(follow));
+    if(follow&&SP&&(SP.eaten(mixed[1])||says('record_meal',clean(mixed[1]))||says('meal_intent',clean(mixed[1])))&&/\d/.test(SP.numbers(mixed[1])))
+      return withSwap(chat,S,Object.assign({},m,{text:mixed[1].replace(new RegExp(C.record_meal,'g'),' ').replace(/\s+/g,' ').trim()}))+p(esc(follow));
+    if(follow&&isFood(mixed[1])&&/\d/.test(SP?SP.numbers(mixed[1]):mixed[1])){
+      var food=mixed[1].trim().replace(/[,.!?]+$/,'');
+      S.healthFood=S.healthFood||[]; S.healthFood.push(food);
+      return p(esc(follow))+chips([['healthfood:'+(S.healthFood.length-1),actT(C.offer_food_label,{food:food})]]);
+    }
+    var answer=guidance(raw);
+    return answer?p(esc(answer)):null;
+  }
+  /* Обороты речи — в словаре; здесь только применение к живому диалогу. */
+  function diaryWording(S,m){
+    var C=(window.HappyMealSpeechData||{}).diary_corrections;
+    if(!C||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return m;
+    var t=nrm(m.text).trim().replace(/[.!?…]+$/,'').trim(), original=t;
+    var numbered=SP&&actRx(C.number_restart_signal).test(t)?SP.numbers(t):t;
+    if(actRx(C.number_restart).test(numbered)) t=numbered.replace(new RegExp(C.number_restart,'g'),'');
+    var past=actRx(C.past_replacement).exec(t), previous=past&&lastAdd(S);
+    if(previous&&headOk(previous.item.fid,tokensOf(past[1]))) t='нет, '+past[2];
+    var same=actRx(dialogueData().same_meal).exec(t), ad=same&&!S.offer&&lastAdd(S);
+    if(ad&&sec(ad.item.sec)){t=actT(dialogueData().same_meal_template,{meal:sec(ad.item.sec).t,food:same[1]});if(ad.date!==curDate){var delta=Math.round((new Date(curDate+'T12:00:00')-new Date(ad.date+'T12:00:00'))/86400000);if(delta>0)t+=' '+actT(calendarData().relative_days,{n:delta});}}
+    C.rewrites.forEach(function(r){ t=t.replace(actRx(r.pattern),r.to) });
+    var before=actRx(C.undo_before).exec(t), last=before&&lastAdd(S);
+    if(last&&headOk(last.item.fid,tokensOf(before[1]))) t='отмена';
+    return t===original?m:Object.assign({},m,{text:t});
+  }
+  function removeCoffeeSugar(S,m,selected){
+    var C=(window.HappyMealSpeechData||{}).diary_corrections;
+    if(!C||m.inbox||m.dry||m.kind==='photo'||!actRx(C.remove_sugar).test(nrm(m.text).trim())) return null;
+    var candidates=day(curDate).items.map(function(x){
+      var f=FOODS[x.fid], name=f&&nrm(f.n).trim(); if(!name) return null;
+      var pair=C.sugar_pairs.find(function(p){ return actRx(p.sweet).test(name) });
+      return pair||actRx(C.sugar_item).test(name)?{item:x,pair:pair}:null;
+    }).filter(Boolean);
+    if(selected) candidates=candidates.filter(function(a){ return a.item.id===selected });
+    if(candidates.length>1){var same=candidates.every(function(a){return a.pair&&candidates[0].pair&&a.pair.food===candidates[0].pair.food});return p(esc(C.ask_sugar))+chips(candidates.map(function(a){var x=a.item;return ['sugar:'+x.id,(same?'':FOODS[x.fid].n+' · ')+(x.t||'')+' · '+x.g+' г']}))}
+    if(!candidates.length) return p(esc(C.answer_sugar_none));
+    var choice=candidates[0], x=choice.item;
+    if(!choice.pair) return p(esc(C.answer_sugar_removed))+removeItem(S,x);
+    var fid=Object.keys(FOODS).find(function(id){ return actRx(choice.pair.plain).test(nrm(FOODS[id].n).trim()) });
+    if(!fid) return p(esc(C.answer_sugar_none));
+    if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+    var before=structuredClone(x), ad=S.commits.reduce(function(all,c){return all.concat(c.add)},[]).find(function(a){return a.item===x}), line=ad&&ad.line, oldLine=line&&structuredClone(line);
+    if(String(fid).indexOf('bls:')===0&&FOODS[fid].tmp) blsUse(fid);
+    x.fid=fid; x.g=gramsFor(fid,x.q,x.u);
+    if(line){ line.fid=fid; line.g=x.g }
+    var c={id:'c'+(++S.seq),add:[],del:[],undone:false,revert:function(){ Object.assign(x,before); if(line) Object.assign(line,oldLine) }};
+    S.commits.push(c); touch();
+    return p(esc(actT(C.answer_sugar_template,{food:choice.pair.food})))+chips([['undo:'+c.id,'Отменить']]);
+  }
   function reply(chat,m){
     boot();
+    m=diaryWording(state(chat),m);
     var S=state(chat), h, st, prevQ=S.q||null;
     if(!m.inbox&&!m.dry){ S.q=null; QSET=null }
     if(SP) SP.on(true);
     try{
+      if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&(S.ask||S.pend.length||S.offer||S.steps&&S.steps.id==='unit')){ var beforeTurn=S.turn||0;S.turn=beforeTurn+1;st=infoReply(S,m.text); if(st!=null){ if(S.ask)st+=askHTML(S);if(S.steps&&S.steps.id==='unit')st+=MealBotSteps.again(S) } else st=dialogueAnswer(S,m.text,m);if(st==null)S.turn=beforeTurn }
+      if(st==null)st=calendarResume(chat,S,m);
+      if(st==null)st=nightReply(S,m);
       /* замер тела — раньше шагов: «мой вес 80, талия 82» не уходит в мастер целей; посреди вопросов мастера замер записывается, и вопрос повторяется (один вес — ответ мастеру) */
-      if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))){ var cn=canAct(m.text); if(cn&&cn.html!=null) st=cn.html; else if(cn&&cn.text) m=Object.assign({},m,{text:cn.text}) }   // «ты можешь …?» — умение или просьба
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))){ var cn=canAct(m.text); if(cn&&cn.html!=null) st=cn.html; else if(cn&&cn.text) m=Object.assign({},m,{text:cn.text}) }   // «ты можешь …?» — умение или просьба
       if(st==null&&prevQ&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!S.pend.length&&!(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S))) st=followAsk(prevQ,m.text);   // «а по белку?» — к прошлому вопросу (28.11.2026)
       var bsp=st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.bodyAsk?bodySplit(m.text):null;
       if(bsp){ st=bodyAct(S,bsp.body); if(st!=null&&bsp.rest){ st+=withSwap(chat,S,Object.assign({},m,{text:bsp.rest})) } else if(st==null) bsp=null }
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){ st=bodyAct(S,m.text); if(st!=null&&typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S)) st+=MealBotSteps.again(S) }
       if(st==null) st=steps(chat,S,m);
+      if(S.closedChoice&&S.steps)S.closedChoice=null;
+      if(st==null)st=closedChoiceReply(S,m);
       if(st!=null) h=st;
       else { h=withSwap(chat,S,m); if(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S)&&!m.inbox) h+=MealBotSteps.again(S) }
     } finally { if(SP) SP.on(false) }
@@ -2986,7 +3313,7 @@ var MealBot=(function(){
   }
   function handle0(chat,S,m){
     var raw=m.kind==='photo'?m.det:m.text;
-    if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo') S.turn=(S.turn||0)+1;   // счёт сообщений человека в диалоге
+    if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!m.dialogueCounted) S.turn=(S.turn||0)+1;   // счёт сообщений человека в диалоге
     /* Meal 33.9: живая речь → понятный разбору вид (числа словами, диапазон, «полбанана», поправки, пустышки, другие названия) */
     var asked=/\?\s*$/.test(String(raw).trim());
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var jk=jokeAsk(S,raw); if(jk) return jk }   // «расскажи анекдот» — кулинарный анекдот из словаря, без ИИ (26.11.2026)
@@ -3008,14 +3335,14 @@ var MealBot=(function(){
     if(!NEST&&S.rewrite&&!S.pend.length&&!S.offer) S.rewrite=null;
     if(!NEST) LEFT=null;   // замена не состоялась, а человек уже говорит о другом
     var prepped=false; FRESH=null; OFP=null; EATEN=!!(SP&&SP.eaten&&m.kind!=='photo'&&(m.eaten||SP.eaten(String(raw)))); WEIGHED=!!(SP&&SP.weighed&&m.kind!=='photo'&&SP.weighed(String(raw)));
-    if(S.offer&&m.kind!=='photo'&&!m.inbox){ var ofr=S.offer; S.offer=null; if(ofr.at){ m=Object.assign({},m,{at:ofr.at,inbox:ofr.inbox,eaten:true}) }
+    if(S.offer&&m.kind!=='photo'&&!m.inbox){ var ofr=S.offer; S.offer=null; if(ofr.nightDefault)m=Object.assign({},m,{nightDefault:true}); if(ofr.meal)m=Object.assign({},m,{calendarMeal:ofr.meal}); if(ofr.at){ m=Object.assign({},m,{at:ofr.at,inbox:ofr.inbox,eaten:true}) }
       var b0=nrm(raw).trim().replace(/[?!.,…\s]+$/,'');
       if(/^(нет|неа|не надо|не нужно|не записывай|отмена|отмени|пропусти)$/.test(b0)){ S.rewrite=null; return p('Хорошо, не записываю.') }
-      if(/^(да|ага|угу|давай|ок|окей|хорошо|годится|верно|записывай|запиши|пиши|так)( так| запиши| записывай| давай)?$/.test(b0)){ memSet(ofr.key,ofr.parts,ofr.n); FRESH=ofr.key; raw=ofr.raw; prepped=true; EATEN=!!ofr.eaten; WEIGHED=!!ofr.weighed; LEFT=ofr.left||null }
+      if(actRx(dialogueData().offer_yes).test(b0)||/^(да|ага|угу|давай|ок|окей|хорошо|годится|верно|записывай|запиши|пиши|так)( так| запиши| записывай| давай)?$/.test(b0)){ memSet(ofr.key,ofr.parts,ofr.n); FRESH=ofr.key; raw=ofr.raw; prepped=true; EATEN=!!ofr.eaten; WEIGHED=!!ofr.weighed; LEFT=ofr.left||null }
       else { var cust=String(raw).replace(/^\s*(нет|не|неа)[,.!\s]+/i,'').replace(/^\s*(давай|лучше|пусть|запиши)\s+/i,''); if(SP) cust=SP.prepare(cust);
         OFP=ofr.parts; var cu=core(cust), good=cu.lines.filter(function(l){ return l.fid&&l.explicit&&!l.ask&&l.g>0 });
         if(good.length&&good.length===cu.lines.length) memSet(ofr.key,good.map(function(l){ return {fid:l.fid,q:l.q,u:l.u,g:l.g} }),ofr.n);
-        raw=ofr.raw.indexOf(ofr.src)>=0?ofr.raw.replace(ofr.src,cust.trim()):cust; prepped=true; EATEN=!!ofr.eaten; WEIGHED=!!ofr.weighed; LEFT=ofr.left||null }
+        raw=ofr.raw.indexOf(ofr.src)>=0?ofr.raw.replace(ofr.src,cust.trim()):cust; if(ofr.meal&&!hasMeal(raw)) raw='на '+sec(ofr.meal).t+' '+raw; prepped=true; EATEN=!!ofr.eaten; WEIGHED=!!ofr.weighed; LEFT=ofr.left||null }
     }
     if(m.kind!=='photo'&&!prepped){
       /* «…это не считай» — сказанное в этом предложении в дневник не идёт */
@@ -3027,6 +3354,14 @@ var MealBot=(function(){
     }
     var ORIG=nrm(String(raw)).trim().replace(/[?!.,…\s]+$/,'');
     if(SP&&m.kind!=='photo'&&!S.ask&&/(получил(ось|ась|ись|ся)|вышло)\s+\S+\s+(штук\S*|шт)(\s|,|$)/.test(ORIG)) return p('Похоже, это готовка: сколько получилось штук. В дневник не записал. Скажи, сколько съел ты.');   // как сказано, до разбора речи: по этому тексту узнаются вопросы «что я съел», «сколько я съел»
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
+      var calendar=calendarData(), ct=nrm(raw).trim();
+      if(!actRx(calendar.commands).test(ct)&&!hisSaid(ct)&&!actRx(calendar.question).test(ct)&&!/\?/.test(raw)){
+        var cal=calendarSpec(raw,true);
+        if(cal.error&&(isFood(SP?SP.prepare(raw.replace(cal.fragment,' ')):raw.replace(cal.fragment,' '))||actRx(calendar.food_quantity).test(SP?SP.numbers(raw):raw))){S.whenAsk={kind:cal.error,raw:cal.raw,fragment:cal.fragment,injectDate:!!cal.injectDate,m:Object.assign({},m)};return calendarQuestion(cal.error)}
+        if(!cal.error){raw=cal.text;if(cal.meal||cal.night)m=Object.assign({},m,{calendarMeal:cal.meal||m.calendarMeal,calendarRecordText:calendarSpec(raw).text,nightDefault:!!cal.night})}
+      }
+    }
     if(SP&&m.kind!=='photo'&&!prepped){ raw=SP.prepare(raw);
       /* «ребёнок съел…» — ел не владелец дневника; «мне», «себе», «я» — пометка «это моё» (ставится здесь, пока слова не убраны как пустые) */
       raw=(' '+raw+' ').replace(/(^|\s)(ребенок|дети|малыш|сын|сынок|дочь|дочка|муж|жена|мама|папа|бабушка|дедушка|брат|сестра|гости|гость|друг|подруга|кот|кошка|собака|пес)\s+(?:не\s+)?⊙/g,'$1$2 ')
@@ -3066,7 +3401,7 @@ var MealBot=(function(){
     }
     if(rw2) rw=[bare,rw2[1]];
     if(rw&&tokensOf(rw[1].replace(FILL,' ')).length){
-      var lc=S.commits.filter(function(c){ return !c.undone&&c.add.length }).pop();
+      var lc=S.commits.filter(function(c){ return !c.undone&&c.add.some(function(a){ return day(a.date).items.indexOf(a.item)>=0 }) }).pop();
       S.rewrite=lc||null;
       var hN, eat0=EATEN, wg0=WEIGHED; NEST++; try{ hN=handle(chat,S,{kind:'text',text:rw[1]}) } finally { NEST-- }
       EATEN=eat0; WEIGHED=wg0;
@@ -3079,8 +3414,12 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&MV.test(' '+bare+' ')){ var mvh=moveCmd(chat,S,raw); if(mvh!=null) return mvh }
     /* Meal 34.40 · «стоп, нет, груша 145 г» — поправка, а не отмена: после «стоп» названа еда или вес (аудит Codex A1, 29.11.2026) */
     var stp=/^стоп[\s,!]+(?:нет[\s,!]+)?(.+)$/.exec(bare), stopFix=!!(stp&&(/\d/.test(stp[1])||tokensOf(stp[1].replace(FILL,' ')).length)&&lastAdd(S)&&!S.pend.length);
-    if(!stopFix&&/^(отмена|отмени|отменить|верни|не записывай|не надо|стоп)(\s|$)/.test(bare)){
+    if(!stopFix&&(/^(отмена|отмени|отменить|верни|не записывай|не надо|стоп)(\s|$)/.test(bare)||/^нет[\s,]+не надо$/.test(bare))){
       if(S.pend.length){ S.pend=[]; S.ask=null; S.rewrite=null; return p('Хорошо, не записываю.') }
+      var counter=S.counterUndo;
+      if(counter&&counter.index===(S.acts||[]).length-1&&counter.commits===S.commits.length&&S.acts[counter.index]){
+        S.counterUndo=null; return actTap(S,['act','undo',String(counter.index)]);
+      }
       var lastC=S.commits.filter(function(c){ return !c.undone }).pop();
       if(!lastC) return p('Отменять нечего: в этом диалоге я ещё ничего не записал.');
       if(!undo(S,lastC)) return p('Не получилось отменить.');
@@ -3093,13 +3432,7 @@ var MealBot=(function(){
     /* «сколько калорий в 100 г риса?» — вопрос о продукте, а не об итоге дня: ответ из базы, в дневник ничего не идёт */
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
     if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq }
-    var pq=bare.match(/^(?:а\s+)?(?:сколько|какое количество)\s+(.+?)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/), pk=pq&&m.kind!=='photo'?substanceOf(pq[1]):null;
-    /* «калории в ста граммах плова», «белок в твороге?» — вопрос без «сколько»: справка, не запись (аудит Codex A1, тема 4, 29.11.2026). Вес в конце («белок в омлете 20 г») — запись */
-    if(!pk&&m.kind!=='photo'){ var pq2=bare.match(/^(?:а\s+)?([а-яё]+)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/);
-      if(pq2&&!/\d\s*(?:г|гр|грамм\S*|мл|кг|шт\S*)?\s*$/.test(pq2[2])&&/^(калори|ккал|белк|белок|жир|углевод|клетчатк|сахар|кальци|желез|калий|магни|витамин)/.test(pq2[1])){ pk=substanceOf(pq2[1]); if(pk) pq=pq2 } }
-    if(pk){ var pi=productInfo(pq[2],pk); if(pi) QSET={kind:'info',parts:[pq[2]],key:pk}; return pi||notSure(pq[2]) }
-    var pc=m.kind==='photo'?null:(bare.match(/^(?:а\s+)?(?:что\s+(?:входит\s+)?в\s+состав[еа]?|какой\s+состав\s+(?:у|в)|состав|кбжу|бжу|пищевая\s+ценность)\s+(.+)$/)||bare.match(/^(?:а\s+)?(?:какая\s+|какова\s+)?(?:калорийность|энергетическая\s+ценность)\s+(?:у\s+)?(.+)$/));
-    if(pc){ var pci=productInfo(pc[1],'all'); if(pci) QSET={kind:'info',parts:[pc[1]],key:'all'}; return pci||notSure(pc[1]) }
+    if(m.kind!=='photo'){var info=infoReply(S,bare,true);if(info!=null)return info}
     if(m.kind!=='photo'){ var ga=goalAsk(bare); if(ga) return ga }
     if(/сколько\s+(я\s+)?(уже\s+|сегодня\s+|всего\s+)*(калори|ккал|набрал|съел)/.test(ORIG)||/(калори\S*|ккал)\s+(я\s+)?(уже\s+)?(набрал|съел|за сегодня|сегодня)/.test(ORIG)) return todayTotals();
     if(/что\s+(я\s+)?(уже\s+|сегодня\s+)*(записал|записано|съел|ел)(\s|$)/.test(ORIG)||/^(покажи|что)\s+(записи|день|записано|за сегодня)/.test(ORIG)) return todayList();
@@ -3133,7 +3466,7 @@ var MealBot=(function(){
     if(S.ask&&m.kind!=='photo'&&!m.inbox){
       var current=S.ask.q, inList=inlinePhrase(S,current);
       var newFood=inList&&/^(?:добавь|добавить|ещё|еще|плюс)\s/i.test(bare);
-      var ans=newFood?null:answer(S,raw);
+      var ans=newFood?null:answer(S,S.ask.kind==='meal'?m.text:raw);
       if(ans!=null)return ans+(inList&&m.id?listReply(S,current.phraseId,m.id):'');
     }
     /* «жареные, были целиком» без вопроса — уточнение последней записи */
@@ -3147,6 +3480,7 @@ var MealBot=(function(){
     if(/^(ага|угу|да|ок|окей|хорошо|ладно|спасибо|понял|ясно|привет)[.!]*$/.test(bare)) return p('Ок.')+(S.pend.length?askHTML(S):'');
     if(m.kind!=='photo'&&!S.ask){ var sa=suppAsk(chat,S,m,bare); if(sa) return sa }   // БАДы голосом
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var hp=appHelp(m.text); if(hp) return hp+(S.pend.length?askHTML(S):'') }   // справка о приложении — после ответов из данных
+    if(m.calendarRecordText!=null){raw=SP?SP.prepare(m.calendarRecordText):m.calendarRecordText;RAW0=raw;t=nrm(raw);}
     /* время и разбор */
     t=t.replace(/^\s*(да|ага|угу)[\s,]+(?=\S)/,' ');
     if(SP) t=t.replace(/\s(?:а\s+|и\s+)?(?:до этого|перед этим|потом|затем|еще)\s+в\s+\d{1,2}\s*$/,' ');   // Meal 33.12
@@ -3190,6 +3524,7 @@ var MealBot=(function(){
       /* «мама пила чай, а я кофе 200 мл» — рядом чужой едок: «я», «мне» — граница своей еды, их нельзя выбросить как вставку (своя и чужая еда, 30.11.2026) */
       var ctx=c.text; if(SP&&(hasW(SUBJ,' '+ctx+' ')||hasW(RECIP,' '+ctx+' ')||OTHER_EATER&&OTHER_EATER.test(ctx))) ctx=(' '+ctx+' ').replace(OWNW,'$1⊙').trim();
       FILLOK=true; var u; try{ u=understand(ctx.replace(FILL,' ')) } finally { FILLOK=false }
+      if(m.calendarMeal)u.tailMeal=m.calendarMeal;
       if(u.orphan) orphan=u.orphan;
       if(u.others) others=others.concat(u.others);
       var shift=(c.hit?c.hit.shift:0)+(c.dayShift||0), date=curDate;
@@ -3215,7 +3550,7 @@ var MealBot=(function(){
         }
         else if(l.meal&&!c.hit&&own.length&&mins(time)-own[own.length-1]>NEAR){ lt=hmOf(own[own.length-1]); guessed=lt }   // «на ужин ещё…» позже — к тому ужину
         else if(l.meal&&!c.hit&&(!time||secFor(date,time,small)!==l.meal)){ var mt0=time?movedTime(date,l.meal,time,null):{t:mealTime(date,l.meal,null),set:true}; lt=mt0.t; if(mt0.set&&lt) guessed=lt }
-        var en={order:order++,line:l,date:ld,t:lt,tm:!!c.hit,approx:!!(c.hit&&c.hit.approx),sec:sk};
+        var en={order:order++,line:l,date:ld,t:lt,tm:!!c.hit,approx:!!(c.hit&&c.hit.approx),sec:sk,nightDefault:!!m.nightDefault};
         var name=l.spoken||l.name;
         if(name){
           var at=norm(String(m.text||'')).indexOf(norm(name));
@@ -3226,7 +3561,8 @@ var MealBot=(function(){
         var tc=m.kind!=='photo'&&l.ask!=='range'&&l.ask!=='waste'&&l.ask!=='inc'&&!l.inc&&!l.split&&!l.fromDish&&!l.waste?tapFor(l):null;
         if(tc&&tc.n){ en.tap=tc; l.fid=tc.c.fid; l.st='ok'; l.q=tc.n*tc.c.q; l.u=tc.c.u; l.g=Math.round(tc.n*tc.g*10)/10; l.explicit=true; l.ask=null; l.picked=false; l.count=null }
         else if(tc&&l.fid===tc.c.fid) l.tapMiss=tc.c;
-        if(m.kind!=='photo'&&l.ask==='pick'&&!l.noAuto&&l.alts.some(function(x){ return covers(x,String(l.name||'').split(' ').filter(Boolean)) })){
+        var namedCake=m.explicitMealAfterFear&&l.explicit&&l.name==='торт'&&l.alts.length&&/^торт\s/i.test((FOODS[l.alts[0]]||{}).n||'');
+        if(m.kind!=='photo'&&l.ask==='pick'&&(namedCake||!l.noAuto&&l.alts.some(function(x){ return covers(x,String(l.name||'').split(' ').filter(Boolean)) }))){
           l.fid=l.alts[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u); l.picked=true; l.ask=l.range?'range':needQty(l)?'qty':null;
         }
         // A partial match on a flavour, without the named food, is not an alternative.
@@ -3274,7 +3610,7 @@ var MealBot=(function(){
       if(cp0&&m.noAsk) cp0=null;   // старая диктовка шортката: не предлагать, части уйдут в «не записал» (30.11.2026)
       if(cp0){
         if(m.dry) return {dry:1,clean:false,n:0};
-        S.offer={inbox:m.inbox||null,at:m.at||null,raw:RAW0,src:cp0.src,key:cp0.key,n:cp0.n||1,eaten:EATEN,weighed:WEIGHED,left:LEFT,parts:cp0.lines.map(function(l){ return {fid:l.fid,q:l.q,u:l.u,g:l.g} }),alt:cp0.alt&&!restN0(allEn,cp0,miss)&&!takeTimes(nrm(RAW0),now).hits.length?cp0.alt.text:null};
+        S.offer={nightDefault:!!m.nightDefault,meal:m.calendarMeal||(hasMeal(RAW0)?mealIn(RAW0).mk:null),inbox:m.inbox||null,at:m.at||null,raw:RAW0,src:cp0.src,key:cp0.key,n:cp0.n||1,eaten:EATEN,weighed:WEIGHED,left:LEFT,parts:cp0.lines.map(function(l){ return {fid:l.fid,q:l.q,u:l.u,g:l.g} }),alt:cp0.alt&&!restN0(allEn,cp0,miss)&&!takeTimes(nrm(RAW0),now).hits.length?cp0.alt.text:null};
         var restN=allEn.filter(function(en){ return en.line.comp!==cp0 }).length+miss.length;
         return p((cp0.named?esc(cp0.name)+' в базе нет. Предлагаю':'Одним блюдом этого в базе нет — предлагаю')+' записать по отдельности: '+
             cp0.lines.map(function(l){ return esc(String(foodName(l)).split(/,\s|\(|—/)[0].trim().toLowerCase())+' '+fmt(l.g)+' г' }).join(' и ')+'.')+
@@ -3998,6 +4334,8 @@ var MealBot=(function(){
     if(setHas(ws,A.kcal_words)&&setAll(ws,A.kcal_ok.concat(A.kcal_words,A.anchor,A.per_day))&&(setHas(ws,A.anchor)||/(^|\s)в (день|сутки)(\s|$)/.test(t))){
       n=setNum(t); if(n==null) return null;
       if(!window.HappyGoals||typeof MealAccount==='undefined') return null;
+      var warning=typeof MealBotGoals!=='undefined'&&MealBotGoals&&(MealBotGoals.minorGoalText(S.steps&&S.steps.id==='goals'?S.steps:null,Math.round(n))||MealBotGoals.lowCalorieText(Math.round(n)));
+      if(warning) return p(esc(warning));
       if(n<A.kcal_min||n>A.kcal_max) return p(esc(actT(A.answer_kcal_bad,{min:A.kcal_min,max:A.kcal_max})));
       var g0=actSignIn(); if(g0) return g0;
       var g=goalNow(); if(g.calories===Math.round(n)) return p(esc(actT(A.answer_kcal_same,{k:Math.round(n)})));
@@ -4338,6 +4676,10 @@ var MealBot=(function(){
   var LO_W='(?:ветк\\S*|веточк\\S*|кожур\\S*|кожиц\\S*|косточк\\S*|кост[ьи]\\S*|шкурк\\S*|хвост\\S*|огрыз\\S*|скорлуп\\S*|кочерыж\\S*|очистк\\S*|отход\\S*)';
   var LO_X=/^(?:я|она|он|оно|они|их|его|ее|и|а|на|из|от|вычти|вычесть|отними|минус|остался|осталась|весом|весит|весила|весил|было|были|была|взвесил[аи]?|выбросил[аи]?|выкинул[аи]?|убрал[аи]?|срезал[аи]?|отрезал[аи]?|остальное|остальную|все|вс[её]|обратно|потом|г|гр|грамм\S*|мл|⊙|,)$/;
   function leftover(S,bare){
+    var ad=lastAdd(S), before=ad&&structuredClone(ad.item), line=ad&&structuredClone(ad.line), en=ad&&structuredClone(ad.en), count=S.commits.length;
+    return singleEditUndo(S,ad,before,line,count,leftover0(S,bare),en);
+  }
+  function leftover0(S,bare){
     var ad=lastAdd(S); if(!ad) return null;
     var x=ad.item, l=ad.line, G=x.g; if(!(G>0)) return null;
     var t=' '+String(bare).replace(/[.!]+|,(?!\d)/g,' ').replace(/\s+/g,' ').trim()+' ';
@@ -4396,6 +4738,10 @@ var MealBot=(function(){
      второе сообщение о том же — правит прошлую запись, а не добавляет новую; «отмени только последнюю», «удали вчерашний», «убери изюм, оставь орехи» — выполняются */
   function num9(x){ return parseFloat(String(x).replace(',','.')) }
   function followUp(chat,S,m,bare){
+    var ad=lastAdd(S), before=ad&&structuredClone(ad.item), line=ad&&structuredClone(ad.line), en=ad&&structuredClone(ad.en), count=S.commits.length;
+    return singleEditUndo(S,ad,before,line,count,followUp0(chat,S,m,bare),en);
+  }
+  function followUp0(chat,S,m,bare){
     var t=' '+String(bare).replace(/[.!]+|,(?!\d)/g,' ').replace(/\s+/g,' ').trim()+' ', mm, ad=lastAdd(S);
     /* команды: «нет, отмени только последнюю запись», «убери изюм, оставь орехи», «удали вчерашний» */
     if((mm=/^\s*(?:(?:нет|ой|стоп)\s+)+((?:отмени|удали|убери|сотри)\s.*)$/.exec(t))) t=' '+mm[1];
@@ -4436,11 +4782,24 @@ var MealBot=(function(){
       if(tot>gave&&food9){ S.given=null; var h9; NEST++; try{ h9=handle0(chat,S,Object.assign({},m,{text:food9+' '+fmt(tot-gave)+' г',eaten:true})) } finally { NEST-- } return p('Записал твою долю: '+fmt(tot)+' − '+fmt(gave)+' = '+fmt(tot-gave)+' г.')+h9 } }
     if(ad&&/^\s*(?:второе|второй|вторую|остальное)\s+целиком\s*$/.test(t)) return p('Понял, так и записано.');
     if(!ad||S.ask) return null;
+    /* «не 140, а 210 г» — прежний вес выбирает порцию в последней диктовке. */
+    var said=nrm(String(m.text||'')).trim(), newWeight;
+    var weights=/^не\s/.test(said)&&/^не\s+(\d+(?:[,.]\d+)?)\s*(?:г|гр|грамм(?:а|ов)?)?[\s,]+а\s+(\d+(?:[,.]\d+)?)\s*(?:г|гр|грамм(?:а|ов)?)?[.!?]*$/.exec(SP?SP.numbers(said):said);
+    if(weights){
+      var earlier=S.commits.find(function(c){ return !c.undone&&c.add.indexOf(ad)>=0 });
+      var matches=earlier.add.filter(function(a){
+        return a.item.u==='г'&&!a.item.tap&&a.item.g===num9(weights[1])&&day(a.date).items.indexOf(a.item)>=0;
+      });
+      newWeight=num9(weights[2]);
+      if(matches.length!==1||!Number.isFinite(newWeight)||newWeight<=0) return p('По прежнему весу не удалось выбрать запись. Назови продукт и новый вес.');
+      ad=matches[0];
+    }
     var x=ad.item, l=ad.line, fx=FOODS[x.fid], nm=fx?norm(fx.n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
     function isLast(w){ return nm.some(function(n){ return sim(norm(w),n)>=1.8 })||String(l.spoken||l.name||'').split(' ').some(function(n){ return n&&sim(norm(w),norm(n))>=1.8 }) }
     function setG(g,q,u){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
       x.q=q!=null?q:g; x.u=u||'г'; x.g=u?gramsFor(x.fid,x.q,x.u):g; l.q=x.q; l.u=x.u; l.g=x.g; l.explicit=true; touch();
       return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>' }
+    if(weights) return setG(newWeight);
     /* Meal 34.40 · поправки прошлой записи (аудит Codex A1, 29.11.2026):
        «оставь грушу, я ещё проверю вес», «пока не удаляй, уточню вес» — ничего не менять и ждать вес;
        «рису было 170 г всего», «всего съел 170 г, не добавка» — вес прошлой записи, а не вторая порция */
@@ -4502,7 +4861,24 @@ var MealBot=(function(){
     }
     return null;
   }
+  function singleEditUndo(S,ad,before,line,count,h,en){
+    var source=ad&&S.commits.find(function(c){return c.add.indexOf(ad)>=0});
+    if(!source||source.add.filter(function(a){return day(a.date).items.indexOf(a.item)>=0}).length!==1) return h;
+    if(h!=null&&ad&&S.commits.length===count&&JSON.stringify(ad.item)!==JSON.stringify(before)){
+      var linked=ad.en&&ad.en.line===ad.line;
+      var c={id:'c'+(++S.seq),add:[],del:[],undone:false,msg:window.HappyMealSpeechData.diary_corrections.answer_correct_undo,revert:function(){
+        function restore(target,source){Object.keys(target).forEach(function(k){delete target[k]});Object.assign(target,source)}
+        restore(ad.item,before);restore(ad.line,line);if(en&&ad.en){restore(ad.en,en);if(linked)ad.en.line=ad.line;}
+      }};
+      S.commits.push(c); h+=chips([['undo:'+c.id,'Отменить']]);
+    }
+    return h;
+  }
   function correct(S,rest){
+    var ad=lastAdd(S), before=ad&&structuredClone(ad.item), line=ad&&structuredClone(ad.line), en=ad&&structuredClone(ad.en), count=S.commits.length;
+    return singleEditUndo(S,ad,before,line,count,correct0(S,rest),en);
+  }
+  function correct0(S,rest){
     var ad=lastAdd(S); if(!ad) return p('Поправлять пока нечего: в этом диалоге я ещё ничего не записал.');
     var mv=moveLast(S,rest); if(mv) return mv;
     if(hasMeal(rest)||takeTimes(nrm(rest),new Date()).hits.length){ var mv2=moveCmd(CH.meal,S,rest); if(mv2!=null) return mv2 }
@@ -4532,7 +4908,7 @@ var MealBot=(function(){
       var n=u.lines[0], fid=n.fid||n.alts[0];
       /* Meal 34.40 · «нет, в яблоке 204 грамма» — тот же продукт, только вес: вид не меняется (аудит Codex A1, 29.11.2026) */
       var rt0=tokensOf(r.replace(/^(?:в|во)\s+/,'').replace(/\d+(?:[.,]\d+)?/g,' ')).filter(function(w){ return kindOf(w)==='F' });
-      if(n.explicit&&rt0.length===1&&headOk(x.fid,rt0)){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+      if(n.explicit&&rt0.length&&headOk(x.fid,rt0)&&rt0.every(function(q){ return words(x.fid).some(function(w){ return sim(q,w)>=1.8 }) })){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
         x.q=n.q; x.u=n.u; x.g=gramsFor(x.fid,x.q,x.u); delete x.approx; l.q=x.q; l.u=x.u; l.g=x.g; l.approx=false; l.usual=false; touch();
         return p('Поправил:')+'<div class="mlRows">'+row(l,true)+'</div>' }
       /* «нет, гречки 150» после «гречка и масло» — поправка той записи, о которой сказано, а не последней */
@@ -4640,6 +5016,17 @@ var MealBot=(function(){
   function tapInner(chat,S,a){
     var h=null;
     if(a[0]==='act') return actTap(S,a);
+    if(a[0]==='healthfood'){
+      var food=(S.healthFood||[])[+a[1]]; if(!food) return null;
+      S.healthFood[+a[1]]=null;
+      return withSwap(chat,S,{kind:'text',text:food,eaten:true});
+    }
+    if(a[0]==='nighttime'){
+      var nc=S.commits.find(function(c){return c.id===a[1]}), nt=a.slice(2).join(':'), C=calendarData();
+      if(!nc||nc.undone||C.night_times.indexOf(nt)<0||writeGuard())return null;
+      return nightTime(S,nc,nt);
+    }
+    if(a[0]==='sugar') return removeCoffeeSugar(S,{text:'нет, не надо сахар'},a.slice(1).join(':'));
     if(a[0]==='rmi'){ var rx=(S.rmList||[])[+a[1]]; if(!rx||day(cd()).items.indexOf(rx)<0) return p('Этой записи уже нет.'); S.rmList=null; return removeItem(S,rx) }
     if(a[0]==='undo'){ var c=S.commits.filter(function(x){ return x.id===a[1] })[0]; if(!c||c.undone) return;
       h=undo(S,c)?p(c.msg||(c.del?'Вернул запись.':'Отменил. Этих записей в дневнике больше нет.')):null }
@@ -4766,5 +5153,5 @@ var MealBot=(function(){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
   function hello(chat){ if(!on()||typeof MealBotGoals==='undefined'||!MealBotGoals) return ''; var h=MealBotGoals.hello(chat); if(h) boot(); return h }
-  return {hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn){ return actUndoChip(state(CH.meal),fn) }};
+  return {hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
 })();

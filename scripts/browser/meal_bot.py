@@ -12,7 +12,8 @@ RESET = """()=>{if(!window.__noRemote){window.__noRemote=1;try{MealData.onRemote
 RECS = """()=>{const o=[];Object.keys(DB.days).sort().forEach(d=>(DB.days[d].items||[]).forEach(x=>{const f=FOODS[x.fid];o.push({date:d,n:f?f.n:String(x.fid),q:x.q,u:x.u,g:x.g,t:x.t||null,tm:x.tm||0,sec:x.sec,tap:x.tap||null})}));return o}"""
 SAY = """(arg)=>{const text=Array.isArray(arg)?arg[0]:arg;const m={id:'m'+(++D.seq),who:'me',kind:'text',text};if(Array.isArray(arg)&&arg[1])m.eaten=true;D.msgs.push(m);const h=respond(m);D.msgs.push({who:'bot',kind:'reply',html:h});
  const S=D.bot||{pend:[],ask:null};return {html:h,pend:S.pend.length,ask:S.ask?S.ask.kind:null}}"""
-TAP = """(label)=>{const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.html);const box=document.createElement('div');box.innerHTML=last?last.html:'';
+TAP = """(target)=>{const [label,rendered]=Array.isArray(target)?target:[target,false];
+ const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.html);const box=document.createElement('div');box.innerHTML=last?(rendered?MealBot.renderGroups(D,last.html):last.html):'';
  const b=[...box.querySelectorAll('[data-bot]')].find(x=>x.textContent.trim()===label);if(!b)return {html:'',missing:true};
  const n=D.msgs.length;MealBot.tap(b.dataset.bot,label);return {n}}"""
 LAST = """()=>{const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.kind==='reply');const S=D.bot||{pend:[],ask:null};return {html:last?last.html:'',pend:S.pend.length,ask:S.ask?S.ask.kind:null}}"""
@@ -52,6 +53,8 @@ def subset(want, recs): return all(any(rec_ok(w, r) for w in want) for r in recs
 
 def judge(s, recs, asked, html):
     mode = s["mode"]
+    if s.get("exclude_reply") and nm(s["exclude_reply"]) in nm(re.sub("<[^>]+>", " ", html)):
+        return "ошибка", "лишний ответ «%s»" % s["exclude_reply"]
     if s.get("reply") and nm(s["reply"]) not in nm(re.sub("<[^>]+>", " ", html)): return "ошибка", "нет ответа «%s»" % s["reply"]
     if mode == "rec": return ("записал верно", "") if exact(s["want"], recs) else ("ошибка", "записано не то")
     if mode == "none":
@@ -105,12 +108,15 @@ with sync_playwright() as p:
     for s in S:
         page.clock.set_fixed_time(datetime.datetime.fromisoformat(s["clock"]))
         page.evaluate(RESET)
+        # Ответ о весе проверяется с неизвестной мерой; остальные сценарии сохраняют прежнюю среду.
+        own_units = page.evaluate("()=>JSON.stringify(DB.units||{})") if s.get("fresh_units") else None
+        if own_units is not None: page.evaluate("()=>{DB.units={};rebuildLib();return true}")
         if s.get("fav"): page.evaluate(FAV, s["fav"])
         if s.get("chip"): page.evaluate(CHIP, s["chip"])
         html, asked = "", False
         for m in s["msgs"]:
             if isinstance(m, dict):
-                r = page.evaluate(TAP, m["tap"])
+                r = page.evaluate(TAP, [m["tap"], m.get("rendered", False)])
                 if r.get("missing"): continue
                 page.wait_for_timeout(450); r = page.evaluate(LAST)
             else:
@@ -121,6 +127,7 @@ with sync_playwright() as p:
         verdict, why = judge(s, recs, asked, html)
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})
         if verdict == "ошибка": bad.append("%s: %s — %s" % (s["id"], why, "; ".join(out["rows"][-1]["records"])[:160]))
+        if own_units is not None: page.evaluate("(u)=>{DB.units=JSON.parse(u);rebuildLib();return true}", own_units)
     n_ok = sum(1 for r in out["rows"] if r["now"] == "записал верно")
     out["summary"] = {"всего": len(S), "записал верно": n_ok, "спросил или отложил": len(S) - n_ok - len(bad), "ошибка": len(bad)}
     check("ошибочных записей нет (%d фраз, верно %d)" % (len(S), n_ok), not bad, " | ".join(bad[:6]))

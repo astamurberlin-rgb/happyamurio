@@ -1,0 +1,452 @@
+/* Ввод тренировки, лаборатория 26.11.2026 (workout-flow.js). Только токены. */
+/* Упражнения в листе — крупно и со значениями */
+.wf-preview{padding:var(--happy-space-sheet-buttons) var(--happy-space-list-row-x)}
+.wf-preview-row{display:flex;flex-direction:column;gap:var(--happy-space-3);padding:var(--happy-space-12) 0;border-top:1px solid var(--happy-row-divider)}
+.wf-preview-row:first-child{border-top:0}
+.wf-preview-name{font-size:16px;font-weight:700;color:var(--happy-ink)}
+.wf-preview-values{font-size:16px;font-weight:400;color:var(--happy-ink);font-variant-numeric:tabular-nums}
+.wf-preview-sets{color:var(--happy-muted)}
+/* «Начать тренировку» — 56, последней; под ней мелкое розовое «Удалить тренировку» */
+.card-start .button.primary.wf-start{min-height:var(--happy-size-button-start);height:var(--happy-size-button-start)}
+.card-start .wf-delete,#wf-note-form .wf-delete{display:flex;align-items:center;justify-content:center;width:100%;min-height:var(--happy-size-pill);margin-top:var(--happy-space-8);border:0;border-radius:var(--happy-radius-pill);background:none;color:var(--happy-danger-soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+/* Главная: «Ещё тренировки» свёрнуто */
+/* «Настроить» в тренировке: круг ✓ у каждого подхода */
+.wf-plan-check{display:flex;align-items:center;justify-content:flex-end;padding:0;border:0;background:none;color:inherit;cursor:pointer;min-height:var(--happy-size-pill)}
+/* Птичка видна и у неотмеченного подхода — как в тренировке и таймере (Астамур 29.11.2026: «везде только птички»). */
+/* Итог тренировки: «Удалить» — мелкая розовая надпись вместо большой красной кнопки */
+.workout-detail .button.button-delete.delete-workout{background:none!important;border:0!important;box-shadow:none!important;color:var(--happy-danger-soft)!important;font-size:14px;font-weight:600;min-height:var(--happy-size-pill);width:auto}
+.workout-detail .button.button-delete.delete-workout .icon{display:none}
+/* Виджет перерыва: «Пропустить» / «Завершить» помещается, у ▶/❚❚ снова контур */
+.floating-rest-pill .floating-rest-finish{width:auto;min-width:0;padding:0 var(--happy-space-15)}
+.floating-rest-pill .floating-rest-toggle{border:1px solid var(--happy-stepper-line)!important}
+/* Строка подхода «как в блокноте»: без шапки и подчёркиваний, единица после числа, цифры и × крупнее */
+.set-rows .set-line.set-line.wf-note{min-height:52px}
+.set-rows .set-line.wf-note .set-x{font-size:14px;font-weight:400;color:var(--happy-muted)}
+.set-rows .set-line.set-line.wf-note .sport-metric-input{display:flex!important;align-items:baseline;justify-content:flex-end;gap:var(--happy-space-3);border-bottom:0!important;box-shadow:none!important}
+.set-rows .set-line.set-line.wf-note .sport-metric-input:focus-within{border-bottom:0!important;box-shadow:none!important}
+.set-rows .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:600!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
+.set-rows .set-line.set-line.wf-note .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.set-rows .set-line.set-line.wf-note .sport-metric-input input::placeholder{color:var(--happy-dim)}
+.set-rows .set-line.set-line.wf-note .sport-metric-unit{display:inline!important;flex:none;padding:0!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
+/* Тонкая линия перерыва между подходами */
+.wf-rest-line{display:flex;align-items:center;gap:var(--happy-space-10);width:100%;min-height:var(--happy-size-pill);margin:0;padding:0;border:0;background:none;color:var(--happy-muted);font:inherit;font-size:12px;font-weight:400;cursor:pointer}
+.wf-rest-line::before,.wf-rest-line::after{content:"";flex:1;height:1px;background:var(--happy-row-divider)}
+/* Карточка упражнения: ⋯ напротив названия и его меню (меню — то же, что «Ещё» в листе упражнения) */
+.wf-ex-menu-wrap{position:relative;flex:none;display:flex;align-self:flex-start}
+.exercise-menu.wf-ex-menu{position:fixed;left:auto;z-index:60}
+/* Заметка под подходами: подпись и первая строка; нажал — лист */
+.wf-note-row{align-items:center}
+.wf-note-show{flex:1;min-width:0;min-height:var(--happy-size-pill);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--happy-space-3);padding:0;border:0;background:none;color:var(--happy-ink);font:inherit;text-align:left;cursor:pointer}
+.wf-note-label{font-size:12px;font-weight:400;color:var(--happy-muted)}
+.wf-note-title{max-width:100%;font-size:14px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Лист «Заметка» */
+#wf-note-form{display:grid;gap:var(--happy-space-12)}
+.wf-note-for{margin:0;font-size:14px;font-weight:400;color:var(--happy-sheet-subtitle)}
+.wf-note-input{box-sizing:border-box;width:100%;min-height:calc(var(--happy-size-field) * 3);padding:var(--happy-space-12);border:1px solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg);color:var(--happy-ink);font:inherit;font-size:16px;font-weight:400;line-height:1.45;resize:vertical}
+.wf-note-input::placeholder{color:var(--happy-field-placeholder)}
+#wf-note-form .wf-delete{margin-top:0}
+/* Виджет подхода (rest-pill.js): время подхода не бледное, хотя поле только для чтения */
+.floating-set-pill .floating-rest-clock input[readonly]{opacity:1!important;color:var(--happy-ink)!important;-webkit-text-fill-color:var(--happy-ink)}
+.floating-set-pill .floating-rest-clock>span:first-child{max-width:calc(var(--happy-size-button) * 3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.floating-set-pill .floating-rest-clock .sport-metric-input{opacity:1!important}
+.wf-rest-line.wf-rest-plain{cursor:default;gap:0}
+.wf-rest-line.wf-rest-plain::after{content:none}
+/* Подпись перерыва — на стеклянной пилюле, чтобы не сливалась с линией и фоном карточки (Астамур 26.11.2026) */
+.wf-rest-line>span{box-sizing:border-box;display:inline-flex;align-items:center;height:var(--happy-space-20);padding:0 var(--happy-space-10);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:14px;font-weight:400;line-height:1}
+
+/* 10. Рекорд: кубок вместо галочки и хлопушка. Новое: золотой кружок (happy-warning) и конфетти цветами системы. */
+.set-check.wf-record .set-dot{background:var(--happy-warning);color:var(--happy-accent-ink)}
+.set-check.wf-record .set-ring{visibility:hidden}
+.wf-trophy{position:relative;width:70%;height:70%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.set-check.wf-record-pop .set-dot{animation:wf-pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes wf-pop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.wf-confetti{position:fixed;width:0;height:0;z-index:500;pointer-events:none}
+.wf-confetti i{position:absolute;left:-3px;top:-4px;width:6px;height:8px;border-radius:1px;opacity:0;animation:wf-confetti .9s cubic-bezier(.15,.7,.4,1) forwards}
+@keyframes wf-confetti{0%{opacity:1;transform:translate(0,0) rotate(0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 18px)) rotate(var(--rot)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.set-check.wf-record-pop .set-dot{animation:none}}
+
+/* 11. Виджет времени по макету «Фокус» (Астамур 26.11.2026: «такая компоновка принимается в работу»).
+ *     Высота 72; слева пауза 44 в кольце 52 (кольцо — сколько осталось); подпись 12 и время 28 · 700 влево;
+ *     в перерыве − и + по 44 (белый 16 %); справа «Дальше» 48. Перерыв — happy-success, подход — hs-primary, оба 92 %. */
+.floating-rest-pill.floating-rest-pill{height:var(--happy-size-list-row)!important;min-height:var(--happy-size-list-row)!important;padding:0 var(--happy-space-10) 0 var(--happy-space-10)!important;gap:var(--happy-space-8)!important;border-radius:var(--happy-radius-pill)!important;border:1px solid #ffffff80!important;background:var(--happy-success)!important;color:var(--happy-ink)}
+.floating-rest-pill.floating-set-pill{background:var(--hs-primary)!important}
+.floating-rest-pill .floating-rest-progress{display:none!important}
+.wf-ring-box{position:relative;flex:none;width:var(--happy-size-list-image);height:var(--happy-size-list-image);display:grid;place-items:center}
+.wf-ring{position:absolute;inset:0}
+.wf-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.wf-ring circle{fill:none;stroke-width:3}
+.wf-ring-track{stroke:#ffffff59}
+.wf-ring-fill{stroke:var(--happy-ink);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:calc(var(--rest-ring,0) * 1px)}
+.wf-ring-box .floating-rest-toggle.floating-rest-toggle{position:relative;width:var(--happy-size-pill)!important;height:var(--happy-size-pill)!important;min-width:0!important;border:0!important;background:transparent!important}
+.floating-rest-pill>.wf-mid.wf-mid{flex:1;min-width:0;justify-content:flex-start!important;gap:var(--happy-space-8)!important;height:auto!important}
+.wf-mid>.floating-rest-clock.floating-rest-clock{flex:1!important;min-width:0!important;align-items:flex-start!important;position:static!important}
+.wf-mid>.floating-rest-clock>span:first-child{position:static!important;transform:none!important;left:auto!important;bottom:auto!important;margin:0 0 3px!important;text-align:left!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wf-mid .floating-rest-clock .sport-metric-input input{text-align:left!important;font-weight:700!important;width:4.6ch!important}
+.wf-mid .floating-rest-step.floating-rest-step{flex:none;width:var(--happy-size-pill)!important;min-width:0!important;height:var(--happy-size-pill)!important;border-radius:50%!important;border:0!important;background:var(--happy-glass)!important;color:var(--happy-ink)!important}
+.floating-set-pill .floating-rest-clock>span:first-child{max-width:100%}
+.floating-set-pill .floating-rest-finish{color:var(--hs-primary)!important}
+
+/* 12. Картинка упражнения 52 слева от названия в карточке тренировки (макет «Фокус»). */
+.active-workout .exercise-name-info:has(.wf-ex-pic){grid-template-columns:var(--happy-size-list-image) minmax(0,1fr) var(--happy-size-pill);align-items:center;column-gap:var(--happy-space-12)}
+.exercise-name-info>h3{flex:1;min-width:0}
+.wf-ex-pic{flex:none;width:var(--happy-size-list-image);height:var(--happy-size-list-image);display:grid;place-items:center}
+.wf-ex-pic .sport-icon{width:100%;height:100%;object-fit:contain}
+.active-workout .exercise-name-info:has(.wf-ex-pic)>.wf-ex-pic{grid-column:1;grid-row:1}
+.active-workout .exercise-name-info:has(.wf-ex-pic)>h3{grid-column:2;grid-row:1}
+.active-workout .exercise-name-info:has(.wf-ex-pic)>.wf-ex-menu-wrap{grid-column:3;grid-row:1;align-self:center}
+
+/* 13. Лист тренировки — гармошка. */
+.wf-plan{display:flex;flex-direction:column;gap:var(--happy-space-10)}
+.wf-plan-list{display:flex;flex-direction:column;gap:var(--happy-space-10)}
+.wf-plan-card.card{position:relative;padding:0;overflow:hidden;margin:0}
+.wf-plan-swipe{position:relative;touch-action:pan-y}
+.wf-plan-head{position:relative;z-index:1;display:flex;align-items:center;gap:var(--happy-space-8);min-height:var(--happy-size-list-row);padding:var(--happy-space-10) var(--happy-space-8) var(--happy-space-10) var(--happy-space-12);transform:translateX(var(--wf-swipe,0));transition:transform .2s ease}
+.wf-plan-swipe.is-open .wf-plan-head{transform:translateX(calc(-1 * var(--wf-kill-w,110px)))}
+.wf-plan-swipe.is-dragging .wf-plan-head{transition:none}
+.wf-plan-toggle{flex:1;min-width:0;display:flex;align-items:center;gap:var(--happy-space-12);padding:0;border:0;background:none;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.wf-plan-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.wf-plan-text b{font-size:16px;font-weight:700;line-height:1.25}
+.wf-plan-text small{font-size:14px;font-weight:400;color:var(--happy-muted);line-height:1.35}
+.wf-plan-card.is-open .wf-plan-head{border-bottom:1px solid var(--happy-row-divider)}
+.wf-plan-kill{position:absolute;top:0;right:0;bottom:0;width:var(--wf-kill-w,110px);border:0;border-radius:var(--happy-radius-pill) 0 0 var(--happy-radius-pill);background:var(--happy-danger);color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600}
+.wf-plan-more,.wf-plan-handle{flex:none;width:var(--happy-size-pill);height:var(--happy-size-pill);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink)}
+.wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
+.wf-plan-card.is-dragging{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
+.wf-plan-body{padding:0 var(--happy-space-15) var(--happy-space-8)}
+.wf-plan-add{display:flex;align-items:center;gap:var(--happy-space-12);min-height:var(--happy-size-list-row);padding:0 var(--happy-space-15);border:1px dashed var(--happy-stepper-line);border-radius:var(--happy-radius-card-sport);background:none;color:var(--happy-ink);font:inherit;font-size:16px}
+.wf-plan-add b{font-weight:700}
+.wf-plan-empty{margin:var(--happy-space-8) 0 0;font-size:16px;color:var(--happy-muted)}
+.wf-plan-bar{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--happy-muted)}
+.wf-plan-menu .danger{color:var(--happy-danger-soft)}
+@media (prefers-reduced-motion:reduce){.wf-plan-head{transition:none}}
+.wf-plan-kill{opacity:0;pointer-events:none;transition:opacity .15s}
+.wf-plan-swipe.is-open .wf-plan-kill,.wf-plan-swipe.is-dragging .wf-plan-kill{opacity:1;pointer-events:auto}
+
+/* 14. Всплывающие меню ⋯ — тот же фон, что у подсказок названия подхода (Астамур 26.11.2026: «вот он»). */
+.exercise-menu.wf-ex-menu{min-width:200px;display:block;padding:2px 0;background:var(--hs-sheet-bg);color:var(--happy-ink);border:1px solid #ffffff6e;border-radius:14px;box-shadow:0 8px 20px #1a1f5a55;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.exercise-menu.wf-ex-menu button{display:block;width:100%;min-height:var(--happy-size-pill);padding:0 14px;border-radius:0;font-size:14px;font-weight:600}
+.exercise-menu.wf-ex-menu button+button{border-top:1px solid #ffffff38}
+.exercise-menu.wf-ex-menu button:active,.exercise-menu.wf-ex-menu button:focus-visible{background:#ffffff26}
+
+/* 15. «+ Подход | + Перерыв» под подходами (набросок Астамура 26.11.2026). */
+.active-workout .set-actions.wf-add-row{display:flex;align-items:stretch;justify-content:flex-start;gap:0;margin-top:0;border-top:1px solid var(--happy-row-divider);border-radius:0;background:none;padding:0}
+.active-workout .set-actions.wf-add-row .set-add{flex:1;justify-content:flex-start;padding:0 var(--happy-space-8)}
+.active-workout .set-actions.wf-add-row .wf-add-sep{flex:none;width:1px;margin:var(--happy-space-10) 0;background:var(--happy-row-divider)}
+.active-workout .set-actions.wf-add-row .wf-add-sep+.set-add{justify-content:flex-start;padding-left:var(--happy-space-15)}   /* «+ Перерыв | + Подход» — как в «Настроить» (28.11.2026) */
+
+/* 16. ⋯ без кружка ни в каком состоянии (Астамур 26.11.2026). */
+.exercise-menu-button,.exercise-menu-button[aria-expanded=true],.exercise-menu-button:hover,.exercise-menu-button:active{background:transparent!important;box-shadow:none!important;border:0!important}
+
+/* 17. Настройки упражнения — тот же блокнот. */
+.plan-set-list .set-line.set-line.wf-note{min-height:52px}
+.plan-set-list .set-line.wf-note .set-x{font-size:14px;font-weight:400;color:var(--happy-muted)}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input{display:flex!important;align-items:baseline;justify-content:flex-end;gap:var(--happy-space-3);border-bottom:0!important;box-shadow:none!important}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input:focus-within{border-bottom:0!important;box-shadow:none!important}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input input{flex:1 1 auto;width:auto!important;min-width:0;padding:var(--happy-space-10) 0!important;font-size:20px!important;font-weight:600!important;line-height:24px!important;text-align:right!important;border:0!important;background:none!important}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input input::placeholder{color:var(--happy-dim)}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-unit{display:inline!important;flex:none;padding:0!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
+.plan-set-list .set-line.set-line.wf-note .set-name{font-size:16px}
+.set-plan-editor .plan-rest-row .sport-metric-input{border-bottom:0!important;box-shadow:none!important}
+.set-plan-editor .plan-rest-row .sport-metric-input input{font-size:20px!important;font-weight:600!important;border:0!important;background:none!important}
+.set-plan-editor .plan-rest-row .sport-metric-input input:focus{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+.plan-set-list .set-line.set-line.wf-note .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit{display:none!important}
+
+/* §18 Астамур 26.11.2026: когда виджет таймера на экране, низ страницы и панели получает место под него —
+   виджет стоит на 100px над низом и высотой в строку списка, так последняя строка не прячется под ним. */
+body:has(#rest-pill-root:not(:empty)) :is(.panel-body,.page){padding-bottom:calc(100px + var(--happy-size-list-row) + var(--happy-space-20) + env(safe-area-inset-bottom))!important}
+
+/* §19 Астамур 26.11.2026: ⋯ в карточке листа тренировки — напротив первой строки (названия), а не по центру */
+.wf-plan-more,.wf-plan-handle{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
+.wf-plan-card.is-open .wf-plan-more{align-self:center;margin-top:0}
+
+/* §20 Подпись «Упражнения» над карточками упражнений и «Расписание» — 16, белым (Астамур 27.11.2026: карточки упражнений
+   путались с карточками целых тренировок на главной). */
+.sheet:has(.wf-plan) .section-title h2{font-size:16px;color:var(--happy-ink)}
+.wf-plan-title{margin:0 0 10px}
+/* Лист «Добавить упражнение» в плане тренировки сразу раскрыт до верха, как остальные листы выбора: не прыгает по высоте списка (Астамур 28.11.2026). */
+.sheet:has(#wf-plan-search){height:calc(100dvh - 48px);max-height:calc(100dvh - 48px)}
+/* Плашка «Продолжить тренировку»: нажатие больше не сбрасывает центровку (общее button:active{transform:scale} уводило её вправо),
+   экран тренировки из неё проявляется, а не выезжает (Астамур 28.11.2026). */
+button.active-banner:active{transform:translateX(-50%) scale(.985)}
+.panel-screen.entering.active-panel{animation:panel-fade var(--happy-motion-screen) ease-out}
+@keyframes panel-fade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){.panel-screen.entering.active-panel{animation:none}}
+/* Подписи интерфейса не выделяются долгим нажатием (iOS «Копировать/Перевести»); поля ввода — как раньше. */
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* Перерыв в тренировке: справа кружок, как у подхода (Астамур 28.11.2026) */
+.wf-rest-row{display:flex;align-items:center;gap:0}
+.wf-rest-row .wf-rest-line{flex:1 1 auto;min-width:0}
+.wf-rest-row .wf-rest-check{margin-left:6px}
+.wf-rest-line.wf-rest-plain.wf-rest-none{min-height:1px}
+/* Единый вид подходов (Астамур 29.11.2026): между подходами всегда одна тонкая линия одной высоты; перерыв — подпись
+   на этой линии, без кружка. Так в тренировке, в таймере и в «Настроить». */
+.wf-rest-line.wf-rest-plain{min-height:1px;height:1px}
+.wf-rest-row{position:relative;height:1px;min-height:1px}
+.wf-rest-row .wf-rest-line{position:absolute;inset:0;height:1px;min-height:1px;overflow:visible;z-index:1}
+.td-sets .wf-rest-row{margin-top:-1px}
+.wf-rest-row .wf-rest-line .sport-metric-input{display:inline-flex!important;width:auto!important;margin:0 0 0 var(--happy-space-3)!important;padding:0!important;border:0!important;box-shadow:none!important;background:none!important}
+.wf-rest-row .wf-rest-line .sport-metric-input input{width:4.2ch!important;min-width:0!important;min-height:0!important;height:auto!important;padding:0!important;border:0!important;background:none!important;color:inherit!important;font:inherit!important;line-height:inherit!important;text-align:left!important}
+.wf-rest-row .wf-rest-line .sport-metric-input .sport-metric-unit{display:none!important}
+.active-workout .set-actions.wf-add-row .set-add:disabled,.td-add-row .set-add:disabled{opacity:.45;cursor:default}
+/* «+ Перерыв | + Подход» и в таймере — та же плашка, что в тренировке. */
+.td-add-row{display:flex;align-items:stretch;min-height:var(--happy-size-pill);border-top:0}
+.td-add-row .set-add{flex:1;display:flex;align-items:center;justify-content:flex-start;min-height:var(--happy-size-pill);padding:0 var(--happy-space-8);border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;cursor:pointer}
+.td-add-row .wf-add-sep{flex:none;width:1px;margin:var(--happy-space-10) 0;background:var(--happy-row-divider)}
+.td-add-row .wf-add-sep+.set-add{padding-left:var(--happy-space-15)}
+/* Перерыв — маленькая кнопка на линии (Астамур 29.11.2026), под ней раскрывается барабан. */
+.wf-rest-line>span{height:18px!important;padding:0 var(--happy-space-8)!important;font-size:12px!important;line-height:18px}
+.wf-rest-line>span{gap:var(--happy-space-3)}
+.wf-rest-line>span b{font-weight:600;font-variant-numeric:tabular-nums}
+.wf-rest-line[aria-expanded="true"]>span{background:var(--happy-ink);color:var(--happy-accent-ink)}
+.wf-rest-drum{display:grid;gap:var(--happy-space-8);padding:var(--happy-space-12) 0 var(--happy-space-8)}
+.wf-rest-mode{display:flex;align-items:center;justify-content:space-between;min-height:44px;font-size:16px;color:var(--happy-ink);cursor:pointer}
+.wf-rest-mode input{position:absolute;opacity:0;pointer-events:none}
+.wf-rest-mode i{position:relative;flex:none;width:42px;height:25px;border-radius:999px;background:var(--happy-glass);border:1px solid var(--happy-line);box-sizing:border-box}
+.wf-rest-mode i::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
+.wf-rest-mode input:checked+i{background:var(--happy-success);border-color:var(--happy-success)}
+.wf-rest-mode input:checked+i::after{left:19px}
+.wf-rest-mode input:focus-visible+i{outline:2px solid var(--happy-ink);outline-offset:2px}
+.wf-rest-drum-box[hidden]{display:none!important}
+/* Перерыв не кричит (Астамур 29.11.2026): полупрозрачная стеклянная плашка (--happy-glass, как было до 29.11), белый текст, «перерыв» и время. */
+.wf-rest-line>span,.wf-rest-line[aria-expanded="true"]>span{background:var(--happy-glass)!important;color:var(--happy-ink)!important;font-weight:400}
+.wf-rest-line[aria-expanded="true"]>span{box-shadow:inset 0 0 0 1px var(--happy-line)}
+/* Слева Старт/Стоп, посередине барабан или 0:00, справа Сброс */
+.wf-rest-ctl{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--happy-space-8)}
+.wf-rest-mid{display:flex;justify-content:center;min-width:0}
+.wf-rest-up{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--happy-ink);padding:var(--happy-space-12) 0}
+.wf-rest-up[hidden]{display:none}
+.wf-rest-btn{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;min-height:48px;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:14px;cursor:pointer;justify-self:start}
+.wf-rest-btn[data-rest-reset]{justify-self:end}
+.wf-rest-btn[hidden]{display:flex!important;visibility:hidden}
+.wf-rest-btn:disabled{opacity:.45;cursor:default}
+.wf-rest-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wf-rest-btn[data-rest-run] svg path,.wf-rest-btn[data-rest-run] svg rect{fill:currentColor}
+.wf-rest-mid .wf-rest-drum-box,.wf-rest-mid .hf-drum{display:grid;grid-template-columns:1fr;margin:0;width:160px}
+.wf-rest-mid .hf-drum-cap{display:none}
+.wf-rest-mid .hf-drum-group{gap:var(--happy-space-8)}
+.wf-rest-ctl-plan{display:flex;justify-content:center}.wf-rest-ctl-plan .wf-rest-btn{display:none!important}
+/* «+ Перерыв | + Подход»: каждая кнопка ровно посередине своей половины (Астамур 29.11.2026) — тренировка, таймер, «Настроить». */
+.active-workout .set-actions.wf-add-row .set-add,.active-workout .set-actions.wf-add-row .wf-add-sep+.set-add,.td-add-row .set-add,.td-add-row .wf-add-sep+.set-add,.plan-add-actions .set-add,.plan-add-actions .wf-add-sep+.set-add{flex:1 1 0!important;justify-content:center!important;text-align:center;padding-left:0!important;padding-right:0!important}
+.plan-add-bar .plan-add-btn,.plan-add-bar .plan-add-btn+.plan-add-btn{flex:1 1 0!important;justify-content:center!important;padding-left:0!important;padding-right:0!important}
+/* «⋯» всегда напротив первой строки названия (Астамур 29.11.2026): название и «⋯» прижаты к верху с одним отступом 4,
+   середина первой строки = середина «⋯» = середина картинки при одной строке (52/2 = 4 + 44/2). Картинка по-прежнему по центру. */
+.active-workout .exercise-name-info:has(.wf-ex-pic)>h3{align-self:start;padding-top:0;margin-top:-1px}
+.active-workout .exercise-name-info:has(.wf-ex-pic)>.wf-ex-menu-wrap{align-self:start;margin-top:-2px}
+/* «Подход» в строке подхода — 20 полужирный, как числа (Астамур 29.11.2026). */
+.set-line .set-name,.set-line .set-name-wrap::before,.td-set .td-name{font-size:20px!important;font-weight:600!important;color:var(--happy-ink)!important}
+/* Две строки подхода (Астамур 29.11.2026): сверху «N Подход» и галочка, ниже числа; подписи единиц один раз над столбцами. */
+.set-line.set-line.set-two,.td-set.set-two{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto;row-gap:0!important;align-items:center}
+.set-line.set-line.set-two>.set-name-wrap,.td-set.set-two>.td-name{grid-row:1!important;grid-column:1!important}
+.set-line.set-line.set-two>.set-check,.set-line.set-line.set-two>.wf-plan-check,.td-set.set-two>.td-check{grid-row:1!important;grid-column:2!important;justify-self:end}
+.set-line.set-line.set-two>.set-vals,.td-set.set-two>.set-vals{grid-row:2!important;grid-column:1 / -1!important}
+.set-vals,.set-units{display:grid;grid-template-columns:var(--set-two-cols);align-items:baseline;min-width:0}
+.set-vals>.set-x{text-align:center;color:var(--happy-muted)}
+.set-vals>.set-metric,.set-vals>.td-time{width:100%!important;min-width:0;justify-self:stretch}
+.set-vals .sport-metric-input{width:100%!important;justify-content:flex-end!important}
+.set-vals .sport-metric-input input{text-align:right!important;flex:1 1 auto!important;min-width:0}
+.set-line.set-line.set-two .set-vals .sport-metric-unit,.set-rows .set-line.set-line.wf-note.set-two .sport-metric-unit,.plan-set-list .set-line.set-line.wf-note.set-two .sport-metric-unit,.td-set.set-two .sport-metric-unit{display:none!important}
+.set-units{padding:var(--happy-space-8) 0 0;font-size:14px;line-height:20px;color:var(--happy-muted)}
+.set-units>span{text-align:right;white-space:nowrap}
+.set-line.set-line.set-two,.td-set.set-two{padding-bottom:var(--happy-space-8)!important}
+.set-line.set-live .set-time-metric input,.td-set.set-live .set-time-metric input{color:var(--happy-ink)!important;-webkit-text-fill-color:var(--happy-ink)}
+
+/* Пункт меню с переключателем «Автопереход» (29.11), переключатель как у «Обратный отсчёт» */
+.exercise-menu.wf-ex-menu .wf-menu-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left}
+.wf-menu-track{position:relative;flex:none;width:42px;height:25px;border-radius:999px;background:var(--happy-glass);border:1px solid var(--happy-line);box-sizing:border-box}
+.wf-menu-track::after{content:"";position:absolute;left:2px;top:2px;width:19px;height:19px;border-radius:50%;background:var(--happy-ink);transition:left .15s}
+.wf-menu-switch[aria-checked=true] .wf-menu-track{background:var(--happy-success);border-color:var(--happy-success)}
+.wf-menu-switch[aria-checked=true] .wf-menu-track::after{left:19px}
+/* Виджеты со временем и свёрнутая тренировка — без прозрачности (Астамур 29.11.2026): сквозь них мешал текст. */
+.floating-rest-pill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.active-banner{background:#5b50d7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+/* Кружок — это обрезанная плашка, поэтому её контур был виден только слева. Рисуем контур кружка целиком. */
+#rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini{border-color:transparent!important;background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px))!important;background-origin:border-box!important}
+/* Подход после перерыва на 2 px ниже — не прилипает к плашке «перерыв» (Астамур 29.11.2026). Тренировка, таймер, «Настроить», редактор. */
+.wf-rest-row+.set-swipe,.wf-rest-row+.td-set{margin-top:2px}
+/* Сделанный подход в «Настроить»: его значения яркие, как в тренировке (Астамур 29.11.2026). Тускло — только значение с прошлого раза (set-prev). */
+.plan-set-list input[data-plan-value][readonly]:not(.set-prev){opacity:1!important}
+.plan-set-list .sport-metric-input:has(input[readonly]){opacity:1}
+/* Редактор программы: шапка упражнения как в тренировке — картинка перед названием, название 20 (Астамур 29.11.2026). */
+.template-exercise-heading .wf-ex-pic{margin-right:var(--happy-space-8,8px)}
+.template-exercise-heading .template-exercise-name{flex:1;min-width:0;font-size:20px;font-weight:700;line-height:25px}
+/* Низ редактора программы: три кнопки столбиком, как у тренировки (29.11.2026). */
+.template-actions{display:grid;gap:var(--happy-space-10,10px);margin-top:var(--happy-space-14,14px)}
+.template-actions .button{width:100%}
+/* Итог и журнал: строки как в тренировке, без птичек (29.11.2026). */
+.rd-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;min-height:48px;color:var(--happy-ink)}
+.rd-name{font-size:20px;font-weight:600;line-height:25px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rd-val{font-size:20px;font-weight:600;line-height:25px;text-align:right;white-space:nowrap}
+.rd-val small{font-size:14px;font-weight:400;color:var(--happy-muted);margin-left:3px}
+.rd-val.rd-empty{color:var(--happy-dim)}
+.rd-two{grid-template-columns:1fr;row-gap:2px;padding-bottom:var(--happy-space-8,8px)}
+.rd-vals{display:grid;grid-template-columns:repeat(var(--rd-cols),minmax(0,1fr));justify-items:end}
+.rd-units{display:grid;grid-template-columns:repeat(var(--rd-cols),minmax(0,1fr));justify-items:end;margin-top:var(--happy-space-8,8px);font-size:12px;color:var(--happy-muted)}
+.rd-inline .rd-vals{grid-template-columns:repeat(2,80px)}
+.rd-units-inline{grid-template-columns:minmax(0,1fr) repeat(2,80px)}
+.rd-rest{position:relative}
+.rd-row+.rd-row,.rd-row+.rd-units{border-top:1px solid var(--happy-row-divider)}
+/* Итог: плашка «перерыв» на линии не прижимается к числам — по 12px воздуха сверху и снизу (Астамур 29.11.2026). */
+.rd-row:has(+.rd-rest){padding-bottom:var(--happy-space-12,12px)}
+.rd-rest+.rd-row{padding-top:var(--happy-space-12,12px)}
+/* Итог: упражнения отдельными карточками с картинкой, как в превью программы (29.11.2026). */
+.wf-plan-list.record-exercises{margin:0}
+.wf-plan-list.record-exercises>.record-exercise.card{margin:0;padding:var(--happy-space-10,10px) 18px var(--happy-space-12,12px)}
+.rd-ex-head{justify-content:flex-start!important;gap:var(--happy-space-12,12px);align-items:center}
+.rd-ex-head .exercise-history-name{font-size:16px;font-weight:700;line-height:1.25}
+/* Итог: значок тренировки перед названием; режим правки на том же экране (29.11.2026). */
+.wf-detail-heading{justify-content:flex-start!important;gap:var(--happy-space-12,12px)!important}
+.wf-detail-heading .view-title{flex:1;min-width:0}
+.wf-detail-icon{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;background:none;color:inherit}
+.wf-detail-icon .icon,.wf-detail-icon .sport-icon{width:44px;height:44px}
+.wf-detail-title{font:inherit;font-weight:700;color:var(--happy-ink);background:none;border:0;border-bottom:1px solid var(--happy-row-divider);border-radius:0;padding:2px 0;width:100%}
+.wf-detail-title:focus{outline:none;border-bottom-color:var(--happy-ink)}
+.wf-detail-icons{max-height:none!important;overflow:visible!important;margin:0 0 var(--happy-space-16,16px)}
+.wf-detail-more-fields{width:100%;margin-top:var(--happy-space-14,14px)}
+.wf-detail-cancel{display:block;margin:var(--happy-space-12,12px) auto 0;color:var(--happy-muted)}
+/* Свайп перерыва: линия с плашкой уезжает влево, справа пилюля «Убрать». */
+.wf-rest-row .wf-rest-line[data-rest-drum]{transform:translateX(var(--rest-dx,0));transition:transform .2s ease;touch-action:pan-y}
+.wf-rest-row.rest-dragging .wf-rest-line{transition:none}
+.wf-rest-kill{position:absolute;right:0;top:50%;margin-top:-9px;z-index:2;display:inline-flex;align-items:center;height:18px;padding:0 var(--happy-space-8,8px);border:0;border-radius:999px;background:#df547d;color:var(--happy-ink);font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}
+.wf-rest-kill .icon{display:none}
+.wf-rest-row.rest-open,.wf-rest-row.rest-dragging{clip-path:inset(-30px 0 -30px 0)}
+/* Правка итога: у плашки «перерыв» тот же воздух 12px сверху и снизу, что в просмотре (Астамур 29.11.2026). */
+#wf-detail-form .plan-set-list .wf-rest-row{margin:var(--happy-space-12,12px) 0}
+.wf-detail-title{caret-color:var(--happy-ink)}
+/* Сводка итога: пульс и ккал сверху, ниже в одну строку до четырёх значений. */
+.workout-metrics.wf-metrics-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.workout-extra-metrics.wf-extra-row{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:var(--happy-space-12,12px)}
+.workout-extra-metrics.wf-extra-row>div{min-width:0}
+.workout-extra-metrics.wf-extra-row strong{white-space:nowrap}
+/* «×» между числами — по центру высоты цифр, а не внизу, как единица (Астамур 29.11.2026). */
+.set-line .set-x,.set-vals>.set-x,.td-set .set-x{align-self:center;display:flex;align-items:center;justify-content:center;line-height:1}
+.set-line .set-x,.set-vals>.set-x{transform:translateY(-1px)}
+.rd-val small.rd-x{display:inline-block;vertical-align:middle;transform:translateY(-.12em);margin-left:6px}
+/* Сводка: строка из четырёх значений сверху, пульс и ккал снизу под чертой (Астамур 29.11.2026). */
+.workout-extra-metrics.wf-extra-row{border-top:0;padding-top:0;margin-top:var(--happy-space-16,16px)}
+.workout-metrics.wf-metrics-two{margin-top:var(--happy-space-14,14px);padding-top:var(--happy-space-10,10px);border-top:1px solid #ffffff30}
+.set-vals>.set-x{transform:translateY(-1.5px)}
+.set-line:not(.set-two) .set-x{transform:translateY(2px)}
+/* Край листа — как блик на стекле (Астамур 29.11.2026): ярче всего по верхней дуге, по бокам плавно гаснет,
+   без резкой сплошной линии до низа. Цвет — тот же белый, что был у рамки. */
+.panel-screen:not(.active-panel){border-color:transparent!important}
+.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:60;
+ background:linear-gradient(180deg,#ffffff5c 0,#ffffff3b 28px,#ffffff14 120px,transparent 220px);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* Название в правке итога — без рамки и черты, тем же шрифтом, что в просмотре; признак правки — мигающий курсор при тапе (Астамур 29.11.2026). */
+#wf-detail-form .wf-detail-title,#wf-detail-form .wf-detail-title:focus{border:0!important;border-radius:0!important;box-shadow:none!important;outline:none!important;background:none!important;padding:0!important;min-height:0!important;height:auto!important;font-size:20px!important;font-weight:800!important;line-height:23.6px!important;letter-spacing:-.9px!important;color:var(--happy-ink)!important}
+/* Два значения в одну строку: единицы над столбцами, в строке только числа (29.11.2026). */
+.set-line.set-one2 .sport-metric-unit{display:none!important}
+.set-line.set-one2 .sport-metric-input{justify-content:flex-end!important;width:100%!important}
+.set-line.set-one2 .sport-metric-input input{text-align:right!important}
+.set-units.set-units-one2{display:grid;padding:var(--happy-space-8) 0 0;font-size:14px;line-height:20px}
+/* Итог: птичка у подхода. */
+.rd-row.rd-one{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:var(--happy-space-10,10px)}
+.rd-row.rd-inline{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:var(--happy-space-10,10px)}
+.rd-units-inline{grid-template-columns:minmax(0,1fr) repeat(2,80px) 34px!important;column-gap:0}
+.rd-units-inline{column-gap:var(--happy-space-10,10px)}
+.rd-units-inline>span:nth-child(3){margin-right:calc(-1 * var(--happy-space-10,10px))}
+.rd-row.rd-two{grid-template-columns:minmax(0,1fr) 34px}
+.rd-row.rd-two>.rd-vals{grid-column:1 / -1}
+.rd-tick{display:grid;place-items:center;width:34px;height:34px}
+#panel-root .set-line.set-one2 .sport-metric-unit,body .set-line.set-line.set-one2 .sport-metric-unit{display:none!important}
+#panel-root .set-line.set-one2 .sport-metric-input,body .set-line.set-line.set-one2 .sport-metric-input{justify-content:flex-end!important;width:100%!important}
+#panel-root .set-line.set-one2 .set-metric,body .set-line.set-line.set-one2 .set-metric{width:100%!important;justify-self:stretch}
+
+/* Вариант D (30.11.2026): «+ Новая» в заголовке, подпись на карточке, каталог прямо в листе тренировки. */
+.section-title:has(.wf-new){display:flex;align-items:center;justify-content:space-between}
+.wf-new{display:inline-flex;flex-direction:row;white-space:nowrap;width:auto;align-items:center;gap:4px;min-height:var(--happy-size-pill,44px);padding:0 2px;font:600 14px/1 var(--happy-font,inherit);color:var(--happy-ink,#fff)}
+.wf-new .icon,.wf-new svg{width:18px;height:18px}
+.home-favorite small{display:block;font-size:12px;font-weight:400;line-height:1.4;color:var(--happy-muted,rgba(255,255,255,.72));margin-top:2px}
+.home-swipe{margin:0}
+.wf-cat{display:grid;gap:var(--happy-space-10,10px);margin-top:var(--happy-space-16,16px)}
+.wf-cat-label{margin:0;font-size:16px;line-height:1.4;color:var(--happy-ink,#fff)}
+.wf-cat-list{display:grid;gap:var(--happy-space-10,10px)}
+.wf-cat-list:empty{display:none}
+.wf-cat-row{position:relative;padding-right:12px!important}
+.wf-cat-mark{flex:none;width:var(--happy-size-pill,44px);height:var(--happy-size-pill,44px);margin-left:auto;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center;color:var(--happy-ink,#fff)}
+.wf-cat-mark .icon,.wf-cat-mark svg{width:20px;height:20px}
+.wf-cat-mark.is-on{background:rgba(255,255,255,.94);border-color:transparent;color:var(--happy-accent-ink,#5a50d1)}
+#wf-plan-results .exercise-list{display:grid;gap:var(--happy-space-10,10px)}
+.template-actions[hidden]{display:none!important}
+.wf-cat-more{justify-self:center;min-height:var(--happy-size-pill,44px);font:600 14px/1 var(--happy-font,inherit);color:var(--happy-ink,#fff)}
+.section-title .wf-new{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:4px;width:auto!important;white-space:nowrap}
+/* Тренировка: тот же воздух у плашки «перерыв», что в итоге и правке (Астамур 30.11.2026). */
+.set-rows .wf-rest-row{margin-top:var(--happy-space-12,12px)!important;margin-bottom:var(--happy-space-10,10px)!important}
+/* 15. Правка своей тренировки в том же листе */
+#wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border:0!important;border-bottom:1px solid var(--happy-row-divider)!important;border-radius:0!important;box-shadow:none!important;outline:none!important;background:none!important;padding:0 0 2px!important;min-height:0!important;height:auto!important;font-size:24px!important;font-weight:800!important;color:var(--happy-ink)!important}
+#wf-tpl-form .wf-detail-cancel{margin:var(--happy-space-20,20px) auto var(--happy-space-24,24px);min-height:44px}
+/* Перерыв последним в списке не лежит на линии «+ Перерыв | + Подход» (Астамур 30.11.2026). */
+.plan-set-list>.wf-rest-row:last-child{margin-bottom:var(--happy-space-16,16px)!important}
+/* «⋯» по верху заглавной буквы названия (сдвиг считает workout-flow.js, 30.11.2026). */
+.wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px))}
+/* 01.12.2026 (Астамур, снимки с телефона): правка тренировки в листе. */
+/* Поле названия без черты — только белая мигающая каретка. */
+#wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border-bottom:0!important;caret-color:#fff!important}
+/* «Готово» — галочка в белом круге 44, а не текст рядом с названием. */
+#wf-tpl-form .wf-tpl-done{flex:none;width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--happy-accent-ink,var(--happy-accent,#5b4bd6));box-shadow:none;cursor:pointer}
+#wf-tpl-form .training-heading-actions{flex:none;display:flex;align-items:center}
+/* «Добавить упражнение» и «Добавить в расписание» не слипаются. */
+.wf-plan-add+*,.wf-plan+*{margin-top:var(--happy-space-12,12px)}
+/* Один подход только со временем: после времени «мин», как «повт.» у повторов. */
+.plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit{display:inline!important;font-size:0!important}
+.plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit::after{content:"мин";font-size:14px;font-weight:400;color:var(--happy-muted)}
+.plan-set-list .set-line.wf-note:not(.set-two):not(.set-one2):has(input[data-plan-value=seconds]){--set-cols:minmax(0,1fr) 104px 0px!important}
+/* 16. Два значения — единицы рядом с числом (01.12.2026). */
+:is(.plan-set-list,.set-rows):has(>.set-line.wf-u1,>*>.set-line.wf-u1)>.set-units-one2{display:none!important}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input .sport-metric-unit{display:inline!important;flex:none;padding:0!important;margin:0 0 0 4px!important;font-size:14px!important;font-weight:400!important;color:var(--happy-muted)!important;opacity:1!important}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input{display:inline-flex!important;align-items:baseline;justify-content:flex-end!important;width:auto!important}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .set-metric{width:auto!important;justify-self:end}
+:is(#panel-root,#modal-root,#page,body) .set-line.set-line.set-one2.wf-u1 .sport-metric-input input{flex:none!important;min-width:0!important;padding:0!important;text-align:right!important}
+/* 17. «Куда добавить» без строки «Выбери тренировку» в списке. */
+.wf-sel-wrap{position:relative;display:block}
+.wf-sel-wrap>select{width:100%}
+.wf-sel-ph{position:absolute;left:0;right:44px;top:50%;transform:translateY(-50%);padding-left:var(--wf-sel-pad,16px);pointer-events:none;color:var(--happy-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 01.12.2026 «Всё 16»: строка подхода — название и числа 16, единицы и «×» 14. Галочка (круг 30 в кнопке 44) — к правому краю линии. */
+:is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line :is(.set-name,.set-metric input,.set-metric button),:is(#panel-root,#page,#modal-root,body) .set-line.set-line.set-line .set-name-wrap::before{font-size:16px!important}
+:is(#panel-root,#page,#modal-root,body) .set-line.set-line .set-check{justify-content:flex-end!important}
+
+/* 19. Итог и журнал — строка как в тренировке: 16, единицы 14 рядом с числом (Астамур 01.12.2026). */
+.rd-row .rd-name,.rd-row .rd-val{font-size:16px;line-height:22px}
+.rd-row .rd-val small{font-size:14px}
+.rd-row.rd-u1{grid-template-columns:minmax(0,1fr) auto 34px;column-gap:var(--happy-space-10,10px)}
+.rd-vals-u1{display:flex;align-items:baseline;justify-content:flex-end;gap:0;white-space:nowrap}
+.rd-vals-u1>small.rd-x{font-size:14px;color:var(--happy-muted);margin:0 6px;transform:none}
+.rd-row.rd-u1 .rd-tick,.rd-row.rd-one .rd-tick,.rd-row.rd-two .rd-tick{justify-items:end}
+/* 19б. Таймер упражнения: два значения в одну строку, как в тренировке. */
+.td-set.td-u1.td-u1{grid-template-columns:minmax(0,1fr) auto 36px!important;grid-template-rows:auto;column-gap:var(--happy-space-10,10px);padding-bottom:0!important}
+.td-set.td-u1>.td-name{font-size:16px!important;grid-row:1!important;grid-column:1!important}
+.td-set.td-u1>.set-vals{grid-row:1!important;grid-column:2!important;display:flex!important;align-items:baseline;justify-content:flex-end;white-space:nowrap}
+.td-set.td-u1>.td-check{grid-row:1!important;grid-column:3!important;justify-self:end}
+.td-set.td-u1 .set-vals>.set-metric,.td-set.td-u1 .set-vals>.td-time{width:auto!important;min-height:0}
+.td-set.td-u1 .set-vals>.td-time .set-metric{width:auto!important}
+.td-set.td-u1 .sport-metric-input{width:auto!important;align-items:baseline}
+.td-set.td-u1 .sport-metric-input input,.td-set.td-u1 .td-time.live{font-size:16px!important;flex:none!important}
+.td-set.td-u1.td-u1 .sport-metric-unit{display:inline!important;font-size:14px;color:var(--happy-muted);margin-left:4px}
+.td-set.td-u1 .set-vals>.set-x{font-size:14px;margin:0 6px;color:var(--happy-muted);align-self:center;line-height:1}
+/* 20. Лист тренировки: «Редактировать» в строке «Упражнения» справа, светлее. */
+.wf-plan-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.wf-plan-title .wf-plan-edit{min-height:44px;padding:0;font-size:16px;font-weight:400;color:var(--happy-muted)}
+#wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{font-size:20px!important;line-height:23.6px!important;letter-spacing:-.9px!important}
+/* 21. ⋯ в раскрытой карточке там же, где в свёрнутой: по первой строке названия (не прыгает при «Редактировать», 01.12.2026). */
+.wf-plan-card.is-open .wf-plan-more{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
+/* 22. Три значения: единицы рядом с каждым числом, без подписей сверху (Астамур 01.12.2026). */
+.set-two.wf-u3>.set-vals{display:flex!important;justify-content:flex-end;align-items:baseline;column-gap:16px;white-space:nowrap}
+.set-two.wf-u3 .set-vals>.set-metric,.set-two.wf-u3 .set-vals>.td-time,.set-two.wf-u3 .set-vals>.td-time .set-metric{width:auto!important;min-width:0;justify-self:auto;min-height:0}
+.set-two.wf-u3 .sport-metric-input{width:auto!important;align-items:baseline}
+.set-two.wf-u3 .sport-metric-input input{flex:none!important;font-size:16px!important}
+.set-line.set-line.set-two.wf-u3 .set-vals .sport-metric-unit,.td-set.td-set.set-two.wf-u3 .set-vals .sport-metric-unit{display:inline!important;font-size:14px;color:var(--happy-muted);margin-left:4px}
+.set-two.wf-u3 .set-vals>.set-x{font-size:14px;color:var(--happy-muted);margin:0 -8px;align-self:baseline}
+.set-two.wf-u3 .set-vals>.set-x.wf-x-off{display:none}
+.rd-row.rd-u3 .rd-vals-u3{grid-column:1 / -1;column-gap:16px}
+.rd-row.rd-u3 .rd-vals-u3>small.rd-x{margin:0 -8px}
+.td-set.td-set.wf-u3>.td-name{font-size:16px!important}
+.td-set.td-set.wf-u3 .set-vals input,.set-line.set-line.wf-u3 .set-vals input{font-size:16px!important}
+/* 23. Столбцы значений внутри упражнения: число и единица прижаты вправо в своей ячейке. */
+.wf-col{display:inline-flex!important;justify-content:flex-end!important;align-items:baseline}
+.wf-col>.sport-metric-input,.wf-col .sport-metric-input{justify-content:flex-end!important}
+.rd-val.wf-col{display:inline-block!important;text-align:right}
+/* §24 Идёт перерыв: плашка и дуга зелёные (Астамур 01.12.2026) */
+.wf-rest-line.wf-rest-live>span,.wf-rest-line.wf-rest-live[aria-expanded="true"]>span{background:var(--sport-rest-green,var(--happy-success))!important;color:var(--happy-ink)!important}
+.set-ring-fill.set-ring-fill{stroke:var(--sport-rest-green,var(--happy-success));stroke-width:3}

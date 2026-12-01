@@ -1,5 +1,5 @@
 /* Каталог «Сладкие заготовки» → Happy Meal: адаптер preserves.js на реальном файле каталога (Meal 33.3).
-   Файл: аргумент командной строки (путь к sweet-preserves-1.0.json), иначе — файл записи «sweet-preserves» из ветки
+   Файл: исторический sweet-preserves-1.0.json и активный каталог из ветки
    библиотек (HAPPY_LIBRARIES_REF, по умолчанию origin/meal-libraries).
    Проверяет: 7 своих карточек и 20 отметок BLS / USDA без второго продукта; поля источника → поля Meal только совместимые
    (старая клетчатка, витамин PP, колонка «A», каротин, кислоты и зола — своими строками); неизвестное и «следы» — не ноль;
@@ -13,9 +13,10 @@ import assert from 'node:assert/strict';
 const here=new URL('./',import.meta.url),app=new URL('../',here),repo=new URL('../',app);
 const REF=process.env.HAPPY_LIBRARIES_REF||'origin/meal-libraries';
 const git=p=>execFileSync('git',['show',REF+':'+p],{cwd:repo,maxBuffer:16*1024*1024}).toString('utf8');
-let data;
-if(process.argv[2])data=JSON.parse(await readFile(process.argv[2],'utf8'));
-else{const m=JSON.parse(git('manifest.json')),e=m.libraries['sweet-preserves'];assert.ok(e,'в манифесте '+REF+' нет записи «sweet-preserves»');data=JSON.parse(git('data/'+e.url.split('/data/')[1]))}
+const data=JSON.parse(git('data/sweet-preserves-1.0.json'));
+const manifest=JSON.parse(git('manifest.json'));
+const active=manifest.libraries['sweet-preserves2']||manifest.libraries['sweet-preserves'];
+const current=JSON.parse(process.argv[2]?await readFile(process.argv[2],'utf8'):git('data/'+active.url.split('/data/')[1]));
 assert.equal(data.version,'1.0.0');
 
 const win={};win.window=win;win.globalThis=win;for(const k of ['Intl','JSON','Number','Math','Object','Array','String','Set','Map','Promise','Error','RegExp','Date','console'])win[k]=globalThis[k];
@@ -115,4 +116,34 @@ const bad=structuredClone(data);bad.foods[0].nutrients.push({key:'ref:unknown_fi
 assert.throws(()=>M.ingest(bad),/Unknown preserve nutrient/,'неизвестный ключ — ошибка, не тихий пропуск');
 M.ingest(structuredClone(data));
 
-console.log('Passed sweet preserves 1.0.0: 7 own cards, 20 marks (11 BLS, 9 USDA), 27 total; source fields mapped by meaning, unknown and trace not zero, marks keep composition.');
+// 11. Действующий каталог и пробная карточка: состав разделённых порций не выводим из состава целой.
+assert.ok(M.ingest(structuredClone(current))>=10);
+const currentFoods=M.foods();
+for(const part of ['drink','fruit']){
+ const f=currentFoods.find(f=>f.id==='hmpreserve:feijoa-compote-'+part);
+ assert.ok(f);
+ assert.equal(v(f,'zn'),null);
+ assert.ok(field(f,'prop:dessert:added_sugars')?.value==null);
+}
+const preview=structuredClone(data), record=preview.foods.find(f=>f.id===kiz.id);
+const sugar='ref:added_sugars_g',zinc='ref:zinc_mg',added='prop:dessert:added_sugars';
+preview.nutrientDefinitions[sugar]={unit:'g'};
+preview.nutrientDefinitions[zinc]={unit:'mg'};
+record.nutrients.push({key:sugar,unit:'g',value:8.4,status:'value'},
+ {key:zinc,unit:'mg',value:0.015,status:'value',qualifier:'estimated_recipe'});
+M.ingest(preview);
+const f=M.foods().find(f=>f.id===kiz.id),snapNew=P.snapshot(f);
+assert.equal(field(f,added).name,'Добавленные сахара');
+assert.equal(field(f,added).unit,'г');
+assert.equal(field(f,added).value,8.4);
+assert.equal(v(f,'sug'),71.4,'добавленные сахара не подменяют общие');
+assert.equal(v(f,'carb'),71.7,'добавленные сахара не складываются с углеводами');
+assert.equal(v(f,'zn'),0.015);
+assert.deepEqual(plain(field(f,'zn').sourceQualifier),{estimated:true,basis:'estimated_recipe'});
+assert.equal(field(snapNew,added).value,8.4);
+assert.equal(v(snapNew,'zn'),0.015);
+const badUnit=structuredClone(preview);
+badUnit.nutrientDefinitions[sugar].unit='mg';
+badUnit.foods.find(f=>f.id===kiz.id).nutrients.find(n=>n.key===sugar).unit='mg';
+assert.throws(()=>M.ingest(badUnit),/Preserve unit ref:added_sugars_g/);
+console.log('Passed: legacy and active sweet preserves, added sugars separate from total sugars, estimated zinc, unknown values and diary snapshots.');
