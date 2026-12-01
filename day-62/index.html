@@ -2688,7 +2688,9 @@ function renderDay(){
   document.getElementById('cntBox').innerHTML = cntHTML();
   DB.counters.forEach(function(c){ paintCnt(c.k,true) });
 
-  document.getElementById('note').value = e.note||'';
+  var noteField=document.getElementById('note');
+  noteField.value = e.note||'';
+  if(window.DayKeyboard) DayKeyboard.fit(noteField);   /* 02.12.2026: поле растёт вниз вместе с текстом */
   renderNow();
 }
 

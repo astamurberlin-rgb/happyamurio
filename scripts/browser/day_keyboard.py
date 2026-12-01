@@ -9,7 +9,11 @@
      ещё и сдвигает видимую часть. Клавиатуру могут закрыть, не убирая курсор из поля.
   3. Встроенное окно другого приложения: клавиатура сжимает само окно.
   4. Компьютер: клавиатуры на экране нет, меню не двигается.
-Во всех случаях смотрим на положение меню НА ЭКРАНЕ, а не внутри страницы. Только придуманные записи."""
+Во всех случаях смотрим на положение меню НА ЭКРАНЕ, а не внутри страницы. Только придуманные записи.
+
+Поле заметки (Астамур, 02.12.2026: «когда текста много, он прячется за границы окна… было бы неплохо, если бы окно вниз
+раскрывалось»): заметка раздела и «Заметка дня» растут вниз вместе с текстом, строка с курсором остаётся над
+клавиатурой; выше 28% экрана поле не растёт — дальше текст прокручивается внутри."""
 from common import *
 
 out, errors, checks = {}, [], []
@@ -47,6 +51,10 @@ FAKE_VIEWPORT = """(()=>{const fake=new EventTarget(),st={cut:0,top:0};
  window.__keyboard=(cut,top)=>{st.cut=cut;st.top=top||0;fake.dispatchEvent(new Event('resize'));fake.dispatchEvent(new Event('scroll'))};})()"""
 NOTE = 'textarea[placeholder="Заметка к этому разделу"]'
 DOCK = "()=>{const r=document.querySelector('.dock').getBoundingClientRect();return [r.top,r.bottom]}"
+CLEAR = "()=>{const f=document.activeElement;f.value='';f.dispatchEvent(new Event('input',{bubbles:true}))}"
+LINES = lambda first, last: "".join("строка %d придуманной заметки\n" % i for i in range(first, last + 1))
+FIELD = """()=>{const f=document.activeElement,r=f.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,
+ inner:f.scrollTop,end:f.scrollHeight-f.clientHeight-f.scrollTop,cap:Math.round(Math.max(innerHeight,screen.height)*0.28)}}"""
 STATE = """()=>{const a=document.activeElement;return {field:a?a.tagName:null,pinned:document.body.classList.contains('day-kb-pinned'),
  ih:innerHeight,vh:visualViewport.height,vt:visualViewport.offsetTop}}"""
 
@@ -131,6 +139,11 @@ with sync_playwright() as p:
     frame.evaluate("()=>document.activeElement.blur()")
     track = samples(page, on_screen, 1400)
     after = on_screen()
+    for shift in (70, 140):    # меню следит за полем пять раз в секунду: уходим из поля в разные моменты между проверками
+        frame.locator(NOTE).first.tap()
+        page.wait_for_timeout(1200 + shift)
+        frame.evaluate("()=>document.activeElement.blur()")
+        track += samples(page, on_screen, 1400, 20)
     out["claude_after"] = {**after, "highest": min(s["top"] for s in track)}
     check("окно Claude: пока клавиатура уезжает, меню ни разу не поднялось выше своего места",
           min(s["top"] for s in track) >= home["top"] - 1)
@@ -151,7 +164,7 @@ with sync_playwright() as p:
     frame.locator(NOTE).first.tap()
     page.wait_for_timeout(700)
     frame.evaluate("()=>go('day')")
-    page.wait_for_timeout(1300)
+    page.wait_for_timeout(2000)   # раздел уезжает, потом уезжает клавиатура, и только за ней поднимается меню
     left = {**on_screen(), **frame.evaluate(STATE)}
     out["claude_left_section"] = left
     check("окно Claude: раздел закрыт с курсором в заметке — курсор убран, меню на месте",
@@ -162,6 +175,31 @@ with sync_playwright() as p:
     check("окно Claude: вернулись в раздел — меню на месте и видно",
           abs(back["top"] - home["top"]) < 1 and frame.evaluate("()=>getComputedStyle(document.querySelector('.dock')).visibility") == "visible")
     page.screenshot(path=SHOTS + "day_keyboard_claude.png")
+    # поле заметки растёт: низ окна здесь и есть край клавиатуры, поле целиком остаётся над ней
+    frame.locator(NOTE).first.tap()
+    page.wait_for_timeout(1200)
+    host = page.evaluate("()=>hostState()")
+    small = frame.evaluate(FIELD)
+    page.keyboard.type(LINES(1, 7), delay=5)
+    page.wait_for_timeout(900)
+    host, grown = page.evaluate("()=>hostState()"), frame.evaluate(FIELD)
+    out["claude_grow"] = {"small": small["height"], "grown": grown["height"], "bottom": host["wrapTop"] + grown["bottom"], "keyboard": host["keyboardTop"]}
+    check("окно Claude: поле заметки выросло вместе с текстом", grown["height"] >= small["height"] + 100)
+    check("окно Claude: выросшее поле целиком над клавиатурой, меню под ней",
+          host["wrapTop"] + grown["bottom"] <= host["keyboardTop"] and host["wrapTop"] + grown["top"] >= PANEL
+          and on_screen()["top"] >= host["keyboardTop"])
+    page.keyboard.type(LINES(8, 20), delay=5)
+    page.wait_for_timeout(900)
+    host, full = page.evaluate("()=>hostState()"), frame.evaluate(FIELD)
+    out["claude_grow_full"] = {**full, "bottom": host["wrapTop"] + full["bottom"]}
+    check("окно Claude: длинный текст — поле не выше 28% экрана, дальше прокрутка внутри, конец текста виден",
+          full["height"] <= full["cap"] + 1 and full["inner"] > 0 and full["end"] <= 12
+          and host["wrapTop"] + full["bottom"] <= host["keyboardTop"] and host["wrapTop"] + full["top"] >= PANEL)
+    page.screenshot(path=SHOTS + "day_keyboard_claude_note.png")
+    frame.evaluate(CLEAR)
+    frame.evaluate("()=>document.activeElement.blur()")
+    page.wait_for_timeout(1300)
+    check("окно Claude: после длинной заметки меню на своём месте", abs(on_screen()["top"] - home["top"]) < 1)
     # чат бота: меню под клавиатурой, строка ввода — прямо над ней, без пустого места под меню
     frame.evaluate("()=>go('day-chat')")
     page.wait_for_timeout(800)
@@ -251,6 +289,60 @@ with sync_playwright() as p:
     track = samples(page, lambda: page.evaluate(DOCK)[0], 600)
     out["desktop"] = {"home": home_top, "lowest": max(track)}
     check("компьютер: курсор в поле — меню не двигается", max(track) - home_top < 1 and home_top - min(track) < 1)
+    ctx.close()
+
+    # ── 5. Поле заметки растёт вниз вместе с текстом (Safari: страница видит клавиатуру) ──
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    open_day(page)
+    open_section(page, page)
+    home_top = page.evaluate(DOCK)[0]
+    page.locator(NOTE).first.tap()
+    page.wait_for_timeout(250)
+    page.evaluate("k=>__keyboard(k,0)", KEYBOARD)
+    page.evaluate(CLEAR)
+    page.wait_for_timeout(1200)
+    small = page.evaluate(FIELD)
+    edge = SCREEN - KEYBOARD
+    check("заметка: пустое поле видно над клавиатурой", small["bottom"] <= edge and small["top"] >= 0)
+    page.keyboard.type(LINES(1, 6), delay=5)
+    page.wait_for_timeout(900)
+    grown = page.evaluate(FIELD)
+    out["note_grow"] = {"small": small, "grown": grown, "keyboardTop": edge}
+    check("заметка: поле выросло вместе с текстом, без прокрутки внутри", grown["height"] >= small["height"] + 80 and grown["inner"] == 0 and grown["end"] <= 2)
+    check("заметка: выросшее поле целиком над клавиатурой, его низ — у её края",
+          grown["top"] >= 0 and 0 <= edge - grown["bottom"] <= 24)
+    page.keyboard.type(LINES(7, 22), delay=5)
+    page.wait_for_timeout(900)
+    full = page.evaluate(FIELD)
+    out["note_full"] = full
+    check("заметка: длинный текст — поле не выше 28% экрана, дальше прокрутка внутри, конец текста виден",
+          full["height"] <= full["cap"] + 1 and full["inner"] > 0 and full["end"] <= 12 and full["top"] >= 0 and 0 <= edge - full["bottom"] <= 24)
+    check("заметка: пока поле росло, меню оставалось под клавиатурой", page.evaluate(DOCK)[0] >= edge)
+    page.screenshot(path=SHOTS + "day_keyboard_note.png")
+    page.evaluate("()=>{const f=document.activeElement;f.value='коротко';f.dispatchEvent(new Event('input',{bubbles:true}))}")
+    page.wait_for_timeout(700)
+    short = page.evaluate(FIELD)
+    check("заметка: текст стёрли — поле снова маленькое и видно над клавиатурой",
+          abs(short["height"] - small["height"]) < 1 and short["top"] >= 0 and short["bottom"] <= edge)
+    page.keyboard.type("\n" + LINES(1, 7), delay=5)
+    page.wait_for_timeout(500)
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(1300)
+    check("заметка: клавиатура закрыта — меню на своём месте", abs(page.evaluate(DOCK)[0] - home_top) < 1)
+    page.evaluate("()=>go('day')")                    # раздел закрыли и открыли снова: текст виден сразу, без касания
+    page.wait_for_timeout(900)
+    open_section(page, page)
+    again = page.evaluate("s=>{const f=document.querySelector(s);return {height:f.getBoundingClientRect().height,hidden:f.scrollHeight-f.clientHeight}}", NOTE)
+    out["note_reopened"] = again
+    check("заметка: раздел открыли снова — поле сразу по высоте текста", again["height"] >= small["height"] + 100 and again["hidden"] <= 2)
+    page.evaluate("()=>{go('day');day(curDate).note='"+LINES(1, 8).replace("\n", "\\n")+"';renderDay()}")
+    page.wait_for_timeout(700)
+    daynote = page.evaluate("()=>{const f=document.getElementById('note');return {height:f.getBoundingClientRect().height,hidden:f.scrollHeight-f.clientHeight}}")
+    out["day_note"] = daynote
+    check("«Заметка дня»: поле по высоте текста, текст не спрятан", daynote["height"] >= 160 and daynote["hidden"] <= 2)
     ctx.close()
     b.close()
 

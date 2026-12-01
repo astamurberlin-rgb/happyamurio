@@ -6,6 +6,7 @@
   const frames = '.app, .ask, .imp, .icLayer, .hs-page, .hs-sheet-layer, dialog';
   let fittedFrame = null;
   let pending = 0;
+  let typing = false;            // в растущем поле только что печатали
   let tallest = window.innerHeight, tallestWidth = window.innerWidth;
 
   // Меню под клавиатурой (Астамур, 30.11–01.12.2026: «пусть внизу стоит, а клавиатура его накрывает»; «должно всегда
@@ -61,6 +62,8 @@
     const now = performance.now(), field = activeEditor();
     if (!field || !phone()) {
       // Курсор ушёл из поля. Если страница видит клавиатуру, ждём, пока та уедет (но не дольше секунды с небольшим).
+      // Где не видит (окно Claude) — клавиатура уезжает ещё LEAVE_MS: раньше меню не возвращаем, иначе оно мелькнёт над ней.
+      if (lowered && now - leftAt < LEAVE_MS - 20) return;
       if (lowered && keyboardSeen() && now - leftAt < 1200) return;
       return rest();
     }
@@ -123,7 +126,7 @@
     return point.height ? point : rect;
   }
 
-  function revealEditor(field, frame, visibleTop, visibleBottom) {
+  function revealEditor(field, frame, visibleTop, visibleBottom, instant) {
     const gap = parseFloat(getComputedStyle(frame).getPropertyValue('--happy-space-16')) || 0;
     // Прокручиваем открытый экран или содержимое листа. Остальное окно остаётся на месте.
     for (let scroller = field.parentElement; frame.contains(scroller); scroller = scroller.parentElement) {
@@ -144,11 +147,59 @@
         : rect.bottom - bottom;
       const to = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight, scroller.scrollTop + shift));
       if (Math.abs(to - scroller.scrollTop) < 2) continue;
+      // Поле выросло на строку под пальцами — экран сдвигается на ту же строку сразу, без догоняющей прокрутки.
+      if (instant) { scroller._dayKbTo = null; scroller.scrollTop = to; continue; }
       if (scroller._dayKbTo != null && Math.abs(scroller._dayKbTo - to) < 2) continue;  // уже едем туда — не дёргать заново
       scroller._dayKbTo = to;
       try { scroller.scrollTo({ top: to, behavior: 'smooth' }); } catch (_) { scroller.scrollTop = to; }
       setTimeout(() => { if (scroller._dayKbTo === to) scroller._dayKbTo = null; }, 400);
     }
+  }
+
+  // Поле заметки растёт вниз вместе с текстом (Астамур, 02.12.2026: «когда текста много, он прячется за границы окна
+  // для текста… было бы неплохо, если бы окно вниз раскрывалось»). Это заметка раздела и «Заметка дня».
+  // Выше 28% экрана поле не растёт, дальше текст прокручивается внутри. Столько помещается над клавиатурой и там,
+  // где страница её не видит (окно Claude на iPhone): телефон ставит поле посередине свободного места, и до края
+  // клавиатуры остаётся половина этого места.
+  const growing = '#note, #wheelNote';
+  const fitted = new WeakMap();    // поле → ширина, под которую подогнана высота
+  const widths = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      // поле показали или изменилась ширина строки; свою же смену высоты не слушаем
+      if (target.clientWidth && target.clientWidth !== fitted.get(target)) requestAnimationFrame(() => fit(target));
+    }
+  });
+
+  function grows(field) {
+    return field instanceof HTMLTextAreaElement && field.matches(growing);
+  }
+
+  function fit(field) {
+    if (!grows(field)) return;
+    if (!fitted.has(field)) { fitted.set(field, 0); widths?.observe(field); }
+    if (!field.clientWidth) return;                          // поле спрятано: подгоним, когда покажут
+    const style = getComputedStyle(field);
+    const gap = parseFloat(style.getPropertyValue('--happy-space-16')) || 0;
+    const edges = style.boxSizing === 'border-box'
+      ? field.offsetHeight - field.clientHeight
+      : -(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+    const cap = Math.min(Math.round(tallest * 0.28), viewport.height - 2 * gap);
+    // Чтобы узнать высоту текста, поле на миг сжимается: экран под ним при этом не должен прыгнуть.
+    const scrollers = [];
+    for (let el = field.parentElement; el; el = el.parentElement) if (el.scrollTop) scrollers.push([el, el.scrollTop]);
+    const inner = field.scrollTop;
+    field.style.resize = 'none';
+    field.style.height = 'auto';
+    const need = field.scrollHeight + edges;
+    field.style.height = Math.min(need, cap) + 'px';
+    field.style.overflowY = need > cap ? 'auto' : 'hidden';
+    if (field.scrollTop !== inner) field.scrollTop = inner;
+    for (const [el, top] of scrollers) {
+      if (el.scrollTop === top) continue;
+      el.scrollTop = top;
+      el._dayKbTo = null;                                    // плавная прокрутка к полю прервана — пусть начнётся заново
+    }
+    fitted.set(field, field.clientWidth);
   }
 
   function fitFrame(frame, top, bottom, height) {
@@ -171,16 +222,20 @@
 
   function update() {
     pending = 0;
+    const instant = typing;
+    typing = false;
     const field = activeEditor();
     const frame = field?.closest(frames);
     const visibleHeight = viewport.height;
+    fit(field);
     const layout = document.body.getBoundingClientRect();
     if (window.innerWidth !== tallestWidth) { tallestWidth = window.innerWidth; tallest = window.innerHeight; }   // повернули телефон
     tallest = Math.max(tallest, window.innerHeight);
     if (!frame || Math.abs(viewport.scale - 1) > 0.01 || layout.height - visibleHeight <= 1) {
       fitFrame(null);
       const shrink = tallest - window.innerHeight;
-      if (field && shrink > 120 && frame) revealEditor(field, frame, viewport.offsetTop, viewport.offsetTop + visibleHeight);
+      // Растущее поле держим в окне целиком и без видимой клавиатуры: в окне Claude низ окна как раз и есть её край.
+      if (field && frame && (shrink > 120 || grows(field))) revealEditor(field, frame, viewport.offsetTop, viewport.offsetTop + visibleHeight, instant);
       return;
     }
     const visibleTop = viewport.offsetTop;
@@ -188,7 +243,7 @@
     const top = Math.max(0, Math.ceil(visibleTop - layout.top));
     const bottom = Math.max(0, Math.ceil(layout.bottom - visibleBottom));
     fitFrame(frame, top, bottom, Math.max(0, layout.height - top - bottom));
-    revealEditor(field, frame, visibleTop, visibleBottom);
+    revealEditor(field, frame, visibleTop, visibleBottom, instant);
   }
 
   function schedule() {
@@ -201,7 +256,10 @@
   document.addEventListener('focusin', schedule);
   document.addEventListener('focusout', schedule);
   document.addEventListener('input', event => {
-    if (fittedFrame && event.target.isContentEditable) schedule();
+    if (grows(event.target)) { fit(event.target); typing = true; schedule(); }
+    else if (fittedFrame && event.target.isContentEditable) schedule();
   });
+  document.addEventListener('focusin', event => fit(event.target));
+  window.DayKeyboard = { fit };   // значение поля поменяли из кода — подогнать высоту
   schedule();
 })();
