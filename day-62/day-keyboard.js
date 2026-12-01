@@ -6,10 +6,16 @@
   const frames = '.app, .ask, .imp, .icLayer, .hs-page, .hs-sheet-layer, dialog';
   let fittedFrame = null;
   let pending = 0;
-  // 01.12.2026 (Астамур, скрин: нижнее меню и диск «Сохранить» поднялись над клавиатурой и закрыли заметку): во встроенном
-  // окне (в том числе в приложении Claude) клавиатура не перекрывает страницу, а сжимает её — тогда меню всё равно прячем.
-  // Признак: поле ввода в фокусе, и высота окна стала заметно меньше самой большой, что была.
-  let tallest = window.innerHeight;
+  // 01.12.2026 (Астамур: «пусть внизу стоит, а клавиатура его накрывает; главное, чтобы страница подтягивала поле»):
+  // во встроенном окне (в том числе в приложении Claude) клавиатура не накрывает страницу, а сжимает её, и всё, что прибито
+  // к низу окна, едет вверх. Тогда меню, микрофон и диск «Сохранить» сдвигаем вниз ровно на столько, на сколько сжалось окно:
+  // они стоят на своём месте под клавиатурой, ничего не прячется и не мелькает (CSS: body.day-kb-pinned в index.html).
+  let tallest = window.innerHeight, tallestWidth = window.innerWidth;
+  function pin(shift) {
+    document.body.classList.toggle('day-kb-pinned', shift > 0);
+    if (shift > 0) document.body.style.setProperty('--day-kb-shift', shift + 'px');
+    else document.body.style.removeProperty('--day-kb-shift');
+  }
 
   function activeEditor() {
     const field = document.activeElement;
@@ -83,17 +89,16 @@
     const frame = field?.closest(frames);
     const visibleHeight = viewport.height;
     const layout = document.body.getBoundingClientRect();
+    if (window.innerWidth !== tallestWidth) { tallestWidth = window.innerWidth; tallest = window.innerHeight; }   // повернули телефон
     tallest = Math.max(tallest, window.innerHeight);
     if (!frame || Math.abs(viewport.scale - 1) > 0.01 || layout.height - visibleHeight <= 1) {
       fitFrame(null);
-      // 01.12.2026, вторая попытка (Астамур: «всё ещё 👎»): окно приложения Claude не всегда сообщает о клавиатуре.
-      // На телефоне (палец, а не мышь) поле в фокусе — значит, клавиатура открыта: меню прячем сразу.
-      const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
-      const squeezed = !!field && (touch || Math.max(window.innerHeight, visibleHeight) < tallest - 120);
-      document.body.classList.toggle('day-keyboard-open', squeezed);
-      if (squeezed && frame) revealEditor(field, frame, viewport.offsetTop, viewport.offsetTop + visibleHeight);
+      const shrink = tallest - window.innerHeight;
+      pin(field && shrink > 120 ? shrink : 0);
+      if (field && shrink > 120 && frame) revealEditor(field, frame, viewport.offsetTop, viewport.offsetTop + visibleHeight);
       return;
     }
+    pin(0);
 
     const visibleTop = viewport.offsetTop;
     const visibleBottom = visibleTop + visibleHeight;
