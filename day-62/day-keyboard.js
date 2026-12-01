@@ -65,7 +65,21 @@
     setDrop(0);
     document.body.classList.remove('day-kb-pinned', 'day-kb-cover');
     document.body.style.removeProperty('--day-kb-shift');
+    settle();
   }
+  // 01.12.2026 (Астамур, снимок: главный экран уехал вниз, сверху пустая полоса, меню не видно). В облачном браузере
+  // не повторяется; догадка — на телефоне курсор остался в поле, которое уже ушло с экрана, и телефон держит страницу
+  // сдвинутой под клавиатуру. Страховка: поле, которого на экране уже нет, отпускаем; клавиатура ушла — страницу
+  // возвращаем к началу. Сама страница Day не прокручивается (прокручиваются экраны внутри), так что это ничего не ломает.
+  function settle() {
+    if (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop) window.scrollTo(0, 0);
+  }
+  function dropLost() {
+    const field = activeEditor();
+    if (field && !field.getClientRects().length) field.blur();
+  }
+  document.addEventListener('pointerdown', dropLost, true);
+  document.addEventListener('click', () => setTimeout(dropLost, 0), true);   // после нажатия экран мог смениться
   document.addEventListener('pointerdown', calm, true);   // до фокуса, пока клавиатуры ещё нет
   document.addEventListener('touchstart', calm, { capture: true, passive: true });
   document.addEventListener('focusin', () => { if (activeEditor()) freeze(); });
