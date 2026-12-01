@@ -1846,6 +1846,8 @@ var MealBot=(function(){
     if(numeric){
       var next=s.slice(numeric.index+numeric[0].length).trim().split(/\s+/)[0];
       if(next&&(unitOf(next)||actRx(C.duration_unit).test(next)))numeric=null;
+      /* Meal 34.44 · «молоко 1.5 200 мл», «сыр 30.5» — число сразу после названия продукта не дата (сверка Codex, 01.12.2026) */
+      if(numeric&&!actRx(C.date_numeric_before).test(s.slice(0,numeric.index)))numeric=null;
     }
     var named=!numeric&&actRx(C.date_words.replace('{day}','\\d{1,2}|'+ord).replace('{month}',months)).exec(s);
     var ordinal=!numeric&&!named&&actRx(C.date_ordinal.replace('{ordinal}',ord)).exec(s); if(ordinal&&actRx(C.clock_ordinal_prefix).test(s.slice(0,ordinal.index)))ordinal=null;
@@ -1854,10 +1856,14 @@ var MealBot=(function(){
     if(at){
       var now=new Date(curDate+'T12:00:00'), d=numeric?+at[2]:named?(C.ordinals[at[2]]||+at[2]):C.ordinals[at[2]], mo=numeric?+at[3]:named?C.months[at[3]]:now.getMonth()+1, y=+(at[4]||now.getFullYear());
       var target=new Date(y,mo-1,d,12), fragment=at[0].trim();
-      if(target.getFullYear()!==y||target.getMonth()!==mo-1||target.getDate()!==d) return Object.assign(out,{error:'date',fragment:fragment});
+      /* Meal 34.44 · «гречка 200 г 19.30» — такой даты нет, но это время 19:30 (сверка Codex, 01.12.2026) */
+      if(numeric&&!at[4]&&/^\d{2}$/.test(at[3])&&d<=23&&mo<=59&&(target.getMonth()!==mo-1||target.getDate()!==d)){s=s.replace(at[0],at[1]+'в '+at[2]+':'+at[3]);at=null}
+      else if(target.getFullYear()!==y||target.getMonth()!==mo-1||target.getDate()!==d) return Object.assign(out,{error:'date',fragment:fragment});
+      if(at){
       if(target>now)return Object.assign(out,{error:'uncertain',fragment:fragment});
       out.date=isoOf(target); var shift=Math.round((now-target)/86400000);
       s=s.replace(at[0],at[1]+(shift?actT(C.relative_days,{n:shift}):C.relative_today));
+      }
     }
     var unknown=actRx(C.uncertain_date).exec(s.replace(actRx(C.ignored_date_tail),' '));if(unknown)return Object.assign(out,{error:'uncertain',fragment:unknown[0].trim()});
     var clock=actRx(C.clock).exec(s);if(clock&&(+clock[1]>23||+clock[2]>59))return Object.assign(out,{error:'time',fragment:clock[0].trim()});
