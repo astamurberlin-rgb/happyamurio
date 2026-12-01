@@ -4191,7 +4191,10 @@ var MealBot=(function(){
     if(!r) return bodyQuery(text);
     if(r.bad){ if(r.bad.pl.unit==='кг') return null; return p(esc(actT(B.answer_range,{name:r.bad.pl.name.charAt(0).toUpperCase()+r.bad.pl.name.slice(1),v:bodyVal('',r.bad.v)}))) }   // вес вне границ — как раньше
     var only=r.segs.every(function(s){ return s.pl.unit==='кг' });
-    if(only&&!r.strong) return null;   // «мой вес 80» — мастер целей, как раньше
+    /* «мой вес 80», «я вешу 80» — мастер целей, как раньше; «вес 82,4 кг» без «мой» — замер (Астамур 01.12.2026): раньше бот искал еду «вес».
+       Посреди вопросов мастера один вес — ответ мастеру. Слова «мой вес» — goal_setup.weight_said. */
+    if(only&&!r.strong){ var GS=(window.HappyMealSpeechData||{}).goal_setup||{};
+      if(typeof MealBotSteps==='undefined'||MealBotSteps.active(S)||S.ask||S.pend.length||S.offer||MealBotSteps.find(text,GS.weight_said)) return null }   // висит вопрос о еде — «вес 150» отвечает на него
     var d=new Date(curDate+'T12:00:00'); if(r.shift) d.setDate(d.getDate()+r.shift);
     var iso=isoOf(d); if(iso>todayISO()) iso=todayISO();
     S.bodyAsk={date:iso,segs:r.segs};
