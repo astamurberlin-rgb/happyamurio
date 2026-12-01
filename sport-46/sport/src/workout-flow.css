@@ -380,6 +380,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .plan-set-list>.wf-rest-row:last-child{margin-bottom:var(--happy-space-16,16px)!important}
 /* «⋯» по верху заглавной буквы названия (сдвиг считает workout-flow.js, 30.11.2026). */
 .wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px));transition:none!important}
+/* Шапка карточки упражнения — не кнопка, а строка: при нажатии не сжимается (Астамур 01.12.2026, снимки с телефона:
+   общее button:active{scale(.975)} сдвигало картинку вправо на 4 px, название на 2,5 px, а ⋯ стоял). Реакция на тап — само раскрытие. */
+.wf-plan-toggle,.wf-plan-toggle:active{transform:none;transition:none}
 /* 01.12.2026 (Астамур, снимки с телефона): правка тренировки в листе. */
 /* Поле названия без черты — только белая мигающая каретка. */
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border-bottom:0!important;caret-color:#fff!important}
