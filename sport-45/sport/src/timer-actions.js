@@ -10,6 +10,19 @@ function timerActionsTrigger(kind,ei=''){
   return `<button type="button" class="timer-actions-trigger" data-action="timer-actions-open" data-timer-kind="${kind}" data-ei="${ei}" aria-haspopup="dialog">Действия</button>`;
 }
 
+// Лаборатория (Астамур 28.11.2026): у отдельного таймера вместо «Действия» три ссылки, сброс — кнопкой у циферблата.
+const timerActionLinksList=[['history','История'],['save','Сохранить'],['settings','Настроить']];
+function timerActionLinks(kind,ei=''){
+  return `<div class="timer-actions-row">${timerActionLinksList.map(([key,title])=>`<button type="button" class="timer-actions-trigger" data-action="timer-actions-run" data-run="${key}" data-timer-kind="${kind}" data-ei="${ei}">${title}</button>`).join('')}</div>`;
+}
+function runTimerAction(kind,ei,command){
+  const context=timerActionsContext(kind,ei);
+  if(!context)return false;
+  timerActionsState={context,focus:document.activeElement,confirm:false};
+  runTimerCommand(command);
+  return true;
+}
+
 function timerActionsContext(kind,ei){
   if(kind==='free'){
     const draft=freeTimer();
@@ -79,7 +92,7 @@ function runTimerCommand(command){
   if(command==='settings'){
     openExerciseEditor(exercise.id,ei);
     if(document.getElementById('exercise-config-form')){
-      document.querySelector('#modal-root .sheet-top')?.insertAdjacentHTML('afterend',`<button type="button" class="text-btn sheet-back" data-action="timer-actions-return" data-ei="${ei}" data-workout-id="${esc(workout.id)}">← К таймеру</button>`);
+      // Назад к таймеру — смахнуть лист вниз, ссылки «← К таймеру» нет (Астамур 28.11.2026, лаборатория).
       if(typeof sheetReturnTo==='function'){
         sheetReturnTo(()=>{if(state.active?.id===workout.id)openExercisePlayer(ei);});
       }
@@ -179,7 +192,7 @@ window.addEventListener('click',event=>{
   const {action,timerKind,timerCommand,ei,workoutId}=button.dataset;
   if(action==='timer-actions-open')openTimerActions(timerKind,Number(ei),button);
   if(action==='timer-actions-cancel')closeTimerActions();
-  if(action==='timer-actions-run')runTimerCommand(timerCommand);
+  if(action==='timer-actions-run'){if(button.dataset.run)runTimerAction(timerKind,ei===''||ei===undefined?undefined:Number(ei),button.dataset.run);else runTimerCommand(timerCommand);}
   if(action==='timer-actions-reset-confirm')confirmTimerReset();
   if(action==='timer-actions-return'&&state.active?.id===workoutId)openExercisePlayer(Number(ei));
 },true);

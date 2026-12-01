@@ -1026,6 +1026,9 @@ button.tpNm{display:block;min-width:0;padding:4px 0;text-align:left;background:n
   max-height:min(var(--happy-size-select-max-height),calc(100% - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 2 * var(--happy-space-12)));
 }
 .timer-reset-dialog{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);box-sizing:border-box;width:min(calc(100% - 32px),390px);border-radius:24px;padding:22px;background:var(--hs-sheet-bg);border:1px solid #ffffff50;box-shadow:0 10px 40px #0005}.timer-reset-dialog h2{font-size:20px}.timer-reset-dialog p{font-size:14px;line-height:1.6;margin:14px 0}.timer-reset-actions{display:flex;gap:10px}.timer-reset-actions button{min-width:0;flex:1;font-size:14px;padding:12px 6px}
+
+/* Лаборатория: три ссылки действий в ряд под кнопками отдельного таймера. */
+.timer-actions-row{display:flex;justify-content:center;gap:4px;margin:0 auto 8px}.timer-actions-row .timer-actions-trigger{margin:0;padding:7px 12px}
 /* Only the new picker is styled here. App skins are opt-in and removable. */
 .happy-appearance-entry{margin:18px 0 22px}
 .happy-appearance-entry button{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -6341,7 +6344,7 @@ function freeSwitch(key,label,checked){return `<label class="player-mode-switch"
 function freeCorner(action,corner,label){return playerCornerTab('free-'+action,0,corner,label);}
 function freeTimerBody(){
  const d=freeTimer(),s=freeSession(),status=freeStatus(),down=d.mode==='timer',result=freeResultRows();
- return `<div class="exercise-player free-player" data-free-timer><div class="player-exercise-heading"><p class="player-exercise-name">${down?'Таймер':'Секундомер'}</p></div><div class="player-face">${playerDial({},status)}<div class="player-face-center"><strong data-free-time role="timer">${playerDisplay(status.remaining,down)}</strong><div class="player-inner-switches">${freeSwitch('mode','Обратный отсчёт',down)}</div></div></div><div class="timer-simple-controls"><button type="button" class="timer-stop-text" data-action="free-toggle"><span>${s.running?'Стоп':'Старт'}</span></button><button type="button" class="timer-round-text" data-action="free-add"><span aria-hidden="true">＋</span> ${down?'Таймер':'Круг'}</button></div>${timerActionsTrigger('free')}<p class="free-timer-hint">${s.resultId?'Результат уже в журнале':''}</p><div class="player-round-list">${s.rows.map((row,i)=>`<div class="player-round-row"><span>${down?'Таймер':'Круг'} ${i+1}</span><div class="player-row-metrics">${d.metrics.map(k=>`<label class="player-distance-field sport-metric-input"><input data-free-value="${k}" data-index="${i}" type="text" inputmode="decimal" value="${row[k]??''}" placeholder="—" aria-label="${metricName(k)} ${i+1}"><span class="sport-metric-unit">${{distance:'м',weight:'кг',reps:'повт.'}[k]}</span></label>`).join('')}</div>${down?sportMetricInput(`data-free-target="${i}" type="text" inputmode="text" value="${sportDurationValue(row.target)}" aria-label="Время таймера ${i+1}" ${s.running||s.elapsed>0?'readonly':''}`,''):`<b data-free-lap="${i}">${playerDisplay(result[i]?.seconds||0)}</b>`}</div>`).join('')}</div></div>`;
+ return `<div class="exercise-player free-player" data-free-timer><div class="player-exercise-heading"><p class="player-exercise-name">${down?'Таймер':'Секундомер'}</p></div><div class="player-face">${playerDial({},status)}<div class="player-face-center"><strong data-free-time role="timer">${playerDisplay(status.remaining,down)}</strong><div class="player-inner-switches">${freeSwitch('mode','Обратный отсчёт',down)}</div></div></div><div class="timer-simple-controls"><button type="button" class="timer-stop-text" data-action="free-toggle"><span>${s.running?'Стоп':'Старт'}</span></button><button type="button" class="timer-round-text" data-action="free-add"><span aria-hidden="true">＋</span> ${down?'Таймер':'Круг'}</button></div>${timerActionLinks('free')}<p class="free-timer-hint">${s.resultId?'Результат уже в журнале':''}</p><div class="player-round-list">${s.rows.map((row,i)=>`<div class="player-round-row"><span>${down?'Таймер':'Круг'} ${i+1}</span><div class="player-row-metrics">${d.metrics.map(k=>`<label class="player-distance-field sport-metric-input"><input data-free-value="${k}" data-index="${i}" type="text" inputmode="decimal" value="${row[k]??''}" placeholder="—" aria-label="${metricName(k)} ${i+1}"><span class="sport-metric-unit">${{distance:'м',weight:'кг',reps:'повт.'}[k]}</span></label>`).join('')}</div>${down?sportMetricInput(`data-free-target="${i}" type="text" inputmode="text" value="${sportDurationValue(row.target)}" aria-label="Время таймера ${i+1}" ${s.running||s.elapsed>0?'readonly':''}`,''):`<b data-free-lap="${i}">${playerDisplay(result[i]?.seconds||0)}</b>`}</div>`).join('')}</div></div>`;
 }
 function openFreeTimer(){freeTimer();openSheet('Таймер',freeTimerBody(),'exercise-player');}
 function renderFreeTimer(){const root=document.querySelector('[data-free-timer]');if(root){const scroll=root.scrollTop;root.outerHTML=freeTimerBody();document.querySelector('[data-free-timer]').scrollTop=scroll;}}
@@ -7201,6 +7204,19 @@ function timerActionsTrigger(kind,ei=''){
   return `<button type="button" class="timer-actions-trigger" data-action="timer-actions-open" data-timer-kind="${kind}" data-ei="${ei}" aria-haspopup="dialog">Действия</button>`;
 }
 
+// Лаборатория (Астамур 28.11.2026): у отдельного таймера вместо «Действия» три ссылки, сброс — кнопкой у циферблата.
+const timerActionLinksList=[['history','История'],['save','Сохранить'],['settings','Настроить']];
+function timerActionLinks(kind,ei=''){
+  return `<div class="timer-actions-row">${timerActionLinksList.map(([key,title])=>`<button type="button" class="timer-actions-trigger" data-action="timer-actions-run" data-run="${key}" data-timer-kind="${kind}" data-ei="${ei}">${title}</button>`).join('')}</div>`;
+}
+function runTimerAction(kind,ei,command){
+  const context=timerActionsContext(kind,ei);
+  if(!context)return false;
+  timerActionsState={context,focus:document.activeElement,confirm:false};
+  runTimerCommand(command);
+  return true;
+}
+
 function timerActionsContext(kind,ei){
   if(kind==='free'){
     const draft=freeTimer();
@@ -7270,7 +7286,7 @@ function runTimerCommand(command){
   if(command==='settings'){
     openExerciseEditor(exercise.id,ei);
     if(document.getElementById('exercise-config-form')){
-      document.querySelector('#modal-root .sheet-top')?.insertAdjacentHTML('afterend',`<button type="button" class="text-btn sheet-back" data-action="timer-actions-return" data-ei="${ei}" data-workout-id="${esc(workout.id)}">← К таймеру</button>`);
+      // Назад к таймеру — смахнуть лист вниз, ссылки «← К таймеру» нет (Астамур 28.11.2026, лаборатория).
       if(typeof sheetReturnTo==='function'){
         sheetReturnTo(()=>{if(state.active?.id===workout.id)openExercisePlayer(ei);});
       }
@@ -7370,7 +7386,7 @@ window.addEventListener('click',event=>{
   const {action,timerKind,timerCommand,ei,workoutId}=button.dataset;
   if(action==='timer-actions-open')openTimerActions(timerKind,Number(ei),button);
   if(action==='timer-actions-cancel')closeTimerActions();
-  if(action==='timer-actions-run')runTimerCommand(timerCommand);
+  if(action==='timer-actions-run'){if(button.dataset.run)runTimerAction(timerKind,ei===''||ei===undefined?undefined:Number(ei),button.dataset.run);else runTimerCommand(timerCommand);}
   if(action==='timer-actions-reset-confirm')confirmTimerReset();
   if(action==='timer-actions-return'&&state.active?.id===workoutId)openExercisePlayer(Number(ei));
 },true);

@@ -90,7 +90,7 @@ console.log('Passed: both timers expose direct menu commands; cancel restores fo
 
 // History and settings are view changes, not STOP; existing running mode guards stay in force.
 fixture();const beforeViews=snapshot();open('exercise');choose('history');assert.equal(run('playerView.history'),true);assert.deepEqual(snapshot(),beforeViews);
-open('exercise');choose('settings');assert.equal(lastSheet.kind,'exercise-config');assert.match(nodes.get('overlay').top.html,/data-action="timer-actions-return"[^>]*>← К таймеру</,'«← К таймеру» — сверху, под шапкой листа (аудит единообразия 18.11.2026)');assert.deepEqual(snapshot(),beforeViews,'Opening real exercise settings does not pause either clock');
+open('exercise');choose('settings');assert.equal(lastSheet.kind,'exercise-config');assert.doesNotMatch(String(nodes.get('overlay').top?.html||''),/← К таймеру/,'Назад к таймеру — смахнуть лист вниз (Астамур 28.11.2026)');assert.deepEqual(snapshot(),beforeViews,'Opening real exercise settings does not pause either clock');
 open('free');choose('history');assert.equal(lastSheet.kind,'free-history');assert.match(lastSheet.html,/free-past/);assert.doesNotMatch(lastSheet.html,/demo-past|workout-past/);assert.deepEqual(snapshot(),beforeViews);
 open('free');choose('settings');assert.equal(lastSheet.kind,'free-settings');assert.deepEqual(snapshot(),beforeViews);
 open('exercise');assert.equal(run('setExercisePlayerMode(0,true,now)'),false);assert.equal(run('setFreeMode(true)'),false);assert.deepEqual(snapshot(),beforeViews,'Opening the command list never bypasses running-mode protection');
