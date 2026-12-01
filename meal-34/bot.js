@@ -758,7 +758,11 @@ var MealBot=(function(){
         else if(fv){ l.alts=fv.ask.slice(); l.fid=null; l.st='pick'; l.noAuto=true; l.gdAsk=true; l.bls=0 }
         /* «рыба жареная», «мясо отварное»: общее слово со способом — тот же вопрос «какая?», способ остаётся в кнопках (решение Астамура 22.11.2026) */
         var gdM=null, mws=fw.slice(1);
-        if(SP&&!oneWord&&!fv&&!l.pin&&fw.length>1&&fw.length<=3&&tokensOf(c.text).length===fw.length&&mws.every(function(w){ return METHW.test(norm(w)) })){ var g0=SP.generic(fw[0]); if(g0&&g0.ask) gdM=g0 }
+        if(SP&&!oneWord&&!fv&&!l.pin&&fw.length>1&&fw.length<=3&&tokensOf(c.text).length===fw.length){
+          var genericHead=fw.find(function(w,i){ return fw.every(function(part,j){ return i===j||METHW.test(norm(part)); }); });
+          var g0=genericHead&&SP.generic(genericHead);
+          if(g0&&g0.ask){ gdM=g0; mws=fw.filter(function(w){return w!==genericHead}); }
+        }
         /* целая фраза из словаря: «мороженое в вафельном рожке» без вкуса — тот же вопрос «какое?» (решение Астамура 22.11.2026) */
         var gdP=SP&&!oneWord&&!fv&&!gdM&&!l.pin&&fw.length>1?SP.generic(fw.join(' ')):null;
         if(gdP&&!gdP.ask) gdP=null;
@@ -1000,7 +1004,13 @@ var MealBot=(function(){
   function foodKindKey(title){var ws=norm(title).split(/[^a-zа-я0-9%]+/).filter(Boolean);return !ws.length?'':ws[0]==='мясо'&&ws[1]?'мясо '+ws[1].slice(0,5):ws[0].slice(0,5) }
   function cookedId(fid){
     var f=FOODS[fid], ck=f&&SP&&SP.cooked?SP.cooked(f):null; if(!ck) return null;
-    var r=parseText(ck.search).lines[0], id=r&&(r.fid||r.alts[0]); if(!id||!FOODS[id]||id===fid) return null;
+    var r=ck.search&&parseText(ck.search).lines[0];
+    var id;
+    if(ck.bls){
+      if(typeof BLS_BY==='undefined'||!BLS_BY[ck.bls]||!MealSources.codeEnabled(DB,ck.bls)) return null;
+      id=bindTmp(ck.bls);
+    }else id=ck.exact?pinFid(ck.exact):r&&(r.fid||r.alts[0]);
+    if(!id||!FOODS[id]||id===fid) return null;
     if(ck.sameKind&&kindKey(id)!==kindKey(fid)) return null;
     return COOKEDN.test(norm(FOODS[id].n))?id:null;
   }
@@ -1820,7 +1830,12 @@ var MealBot=(function(){
     var n=null;
     if(l.count) n=l.count; else if(!l.explicit) n=1;
     else if(l.u===c.u){ var r=l.q/c.q; if(Math.abs(r-Math.round(r))<0.01) n=Math.round(r) }
-    if(n==null){ var g=gramsFor(c.fid,l.q,l.u), r2=g/cg; if(r2>=0.97&&Math.abs(r2-Math.round(r2))<=0.03*Math.round(r2)) n=Math.round(r2) }
+    if(n==null){
+      var g=gramsFor(c.fid,l.q,l.u), ratio=g/cg, whole=Math.round(ratio);
+      var measured=l.explicit&&/^(г|кг|мл|л)$/.test(l.u);
+      // A counter may represent an explicit measurement only if it preserves its weight.
+      if(measured?Math.abs(g-whole*cg)<0.05:ratio>=0.97&&Math.abs(ratio-whole)<=0.03*whole) n=whole;
+    }
     return {c:c,n:(n>=1&&n<=30)?n:0,g:cg};
   }
   function setGrams(l,g){ l.q=g; l.u='г'; l.g=gramsFor(l.fid,g,'г'); l.explicit=true }
@@ -1980,6 +1995,19 @@ var MealBot=(function(){
       if(clean&&clean!==t){ var picked=answer(S,clean); if(picked!=null) return picked }
     }
     if(a.kind==='qty'&&a.q.line.count){
+      var countText=SP?SP.prepare(t):t;
+      var countAnswer=actRx(C.count_answer).exec(countText);
+      if(countAnswer){
+        var countUnit=unitOf(countAnswer[2]), pendingLine=a.q.line;
+        var count=Number(countAnswer[1].replace(',','.'));
+        var pieces=window.HappyMealSpeechData.quantity_phrases.pieces;
+        var samePiece=pieces.includes(countUnit)&&pieces.includes(pendingLine.countU||'шт');
+        if(count>0&&countUnit&&(countUnit==='шт'||countUnit===pendingLine.countU||samePiece)){
+          pendingLine.count=count;
+          if(samePiece&&countUnit!=='шт') pendingLine.countU=countUnit;
+          return askHTML(S);
+        }
+      }
       var weightText=t.replace(new RegExp(C.weight_fillers,'g'),' '), numbered=SP?SP.numbers(weightText):weightText, matches=Array.from(numbered.matchAll(new RegExp(C.grams,'g')));
       if(matches.length===1){
         var rest=numbered.replace(new RegExp(C.grams,'g'),' ').replace(new RegExp(C.weight_fillers,'g'),' ').replace(/\s+/g,' ').trim();
@@ -3594,7 +3622,10 @@ var MealBot=(function(){
       var INGR=/^(фарш|мясо|говядин|свинин|баранин|телятин|куриц|курин|филе|рыба|мука|сахар|крупа|рис|гречк|макарон|масло|картофел|лук|морков|капуст|яйц|творог|сыр)/;
       var big=ready.concat(asks).filter(function(en){ var l=en.line; if(!l.fid||en.tap||!l.explicit||isDrink(l.fid)) return false;
         return l.g>=3000||l.g>=1000&&(INGR.test(norm(FOODS[l.fid].n))||SP.group(FOODS[l.fid],'шт')>0&&SP.group(FOODS[l.fid],'шт')<=150) })[0];   // килограмм арбуза съесть можно; килограмм фарша или двадцать котлет — нет
-      if(big&&!EATEN) return p('Похоже, это для готовки, а не съедено: '+esc(String(foodName(big.line)).split(/[,(—]/)[0].trim().toLowerCase())+' '+fmt(big.line.g)+' г. В дневник ничего не записал.')+'<p class="mlHint">Если это съел ты — скажи: «съел …». Или скажи, сколько съел ты.</p>';
+      var speech=window.HappyMealSpeechData;
+      var portion=big&&FOODS[big.line.fid];
+      var namedAsDrunk=portion&&actRx(speech.quantity_phrases.beer_catalogue).test(portion.b||'')&&speech.other_eater.drank.some(function(verb){return ORIG.trim().startsWith(verb+' ')});
+      if(big&&!EATEN&&!namedAsDrunk) return p('Похоже, это для готовки, а не съедено: '+esc(String(foodName(big.line)).split(/[,(—]/)[0].trim().toLowerCase())+' '+fmt(big.line.g)+' г. В дневник ничего не записал.')+'<p class="mlHint">Если это съел ты — скажи: «съел …». Или скажи, сколько съел ты.</p>';
       /* «не доела, половину оставила» */
       if(LEFT&&LEFT.minus){ var lr=ready.filter(function(en){ return en.line.fid&&(en.tap||en.line.g>0) }).pop(), ll=lr&&lr.line;
         if(lr&&lr.tap){ if(!LEFT.mg&&lr.tap.n>LEFT.minus) lr.tap.n-=LEFT.minus }

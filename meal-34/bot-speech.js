@@ -123,7 +123,7 @@ var MealSpeech=(function(){
   function cooked(f){
     var E=(D&&D.eaten_context)||null; if(!E||!f) return null;
     var n=nz(f.n), hit=(E.cooked_for||[]).filter(function(x){ return new RegExp(x.raw).test(n) })[0];
-    return !hit?null:hit.search?{search:hit.search,sameKind:false}:{search:n.split(',')[0]+' '+hit.add,sameKind:true};
+    return !hit?null:hit.bls?{bls:hit.bls}:hit.exact?{exact:hit.exact}:hit.search?{search:hit.search,sameKind:false}:{search:n.split(',')[0]+' '+hit.add,sameKind:true};
   }
   /* часть блюда, как она названа в базе: «в сливочном соусе» — «Соус белый (основа) со сливками» */
   function partAs(text){
@@ -244,6 +244,13 @@ var MealSpeech=(function(){
        «две штуки, съел по двенадцать» — 24 г */
     s=s.replace(/(^|\s)(?:(\d+(?:,\d+)?)\s+)?(кг|кило|килограм+[а-я]*|л|литр[а-я]*)\s+без\s+(\d+(?:,\d+)?)(?:\s*(?:г|гр|грам+[а-я]*|мл|мил+илитр[а-я]*))?(?=[\s,.;!?])/g,function(m,a,n,u,k){
       var big=(n?num(n):1)*1000, v=big-num(k); return v>0&&num(k)<big/2?a+out(v)+(/^(л|литр)/.test(u)?' мл':' г'):m });
+    var amounts=D.quantity_phrases;
+    if(amounts&&amounts.piece_weight){
+      s=s.replace(new RegExp(amounts.piece_weight,'g'),function(match, space, count, food, meal, relation, weight){
+        var grams=num(weight)*(relation===amounts.per_piece?num(count):1);
+        return space+food+' '+out(grams)+' г'+(meal||'');
+      });
+    }
     s=unitSwap(s);
     function unitSwap(s){ return s.replace(/(^|\s)(\d+(?:,\d+)?)\s+(?:штук[а-я]*|шт)\s*,?\s+(?:(?:нет|то есть|вернее|точнее|[а-я]{4,})\s*,?\s+)?(?:граммов|грамм|грамма|гр|г)\s+(\d+(?:,\d+)?)((?:\s+[а-я]+)?)(?=[\s,.;!?])/g,function(m,a,n,k,w,off,all){
       if(num(n)!==num(k)) return m;
