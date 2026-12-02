@@ -7,8 +7,10 @@
 без округления. Американо («Домашние блюда» 1.2) проверяется, только если он есть в каталоге. Свой продукт: поле
 «Кофеин» из редактора идёт в строку журнала.
 Порция 2 (02.12.2026): вещества баз без своей строки — витамин K1, альфа-токоферол, витамин A (RAE), цистин в «Метионин + цистеин»,
-отдельные жирные кислоты свёрнутым списком. Строка видна, только если вещество было в съеденном; служебные показатели (зола, кДж,
-МЕ) в журнал не идут и остаются в карточке продукта. Без ошибок на странице."""
+отдельные жирные кислоты. Новое не стоит вперемешку с основными строками (слова Астамура 02.12.2026): в конце группы — свёрнутые
+списки «Формы витаминов», «Отдельные жирные кислоты», «Каротиноиды и стерины», одиночные вещества — в «Прочем». Строка видна, только
+если вещество было в съеденном; служебные показатели (зола, кДж, МЕ) в журнал не идут и остаются в карточке продукта. Без ошибок
+на странице."""
 from common import *
 
 out, errors, checks = {}, [], []
@@ -67,25 +69,37 @@ with sync_playwright() as p:
     src = meal.evaluate("""(a)=>{const raw=(id,k)=>{const f=FOODS[id].composition.fields.find(x=>x.key===k);return f&&f.status==='value'?f.value:null};
       const sum=(key)=>a.items.reduce((s,[id,g])=>{const v=MealProducts.value(FOODS[id],key,blsVal);return v==null?s:s+v*g/100},0);
       return {k1:raw(a.sp,'prop:usda:1185'),cys:raw(a.sa,'prop:usda:1216'),cysV:MealProducts.value(FOODS[a.sa],'cys_',blsVal),pal:raw(a.sa,'prop:usda:1265'),
-        sumK1:sum('vK1'),sumPal:sum('fa16_0'),v:{vK1:JR_DATA.v.vK1,pal:JR_DATA.v.fa16_0,atoc:JR_DATA.v.atoc,rae:JR_DATA.v.vArae,met:JR_DATA.v.met,fola:JR_DATA.v.fola,taur:JR_DATA.v.taur}}}""",
+        sumK1:sum('vK1'),sumPal:sum('fa16_0'),v:{vK1:JR_DATA.v.vK1,pal:JR_DATA.v.fa16_0,atoc:JR_DATA.v.atoc,rae:JR_DATA.v.vArae,met:JR_DATA.v.met,fola:JR_DATA.v.fola,taur:JR_DATA.v.taur,bet:JR_DATA.v.bet}}}""",
       {"items": items, "sp": SPINACH, "sa": SALMON})
     out["p2"] = src
     check("витамин K1: у шпината USDA 483 мкг на 100 г, строка журнала равна сумме по продуктам", src["k1"] == 483 and near(src["v"]["vK1"], src["sumK1"]) and src["v"]["vK1"] >= 483)
     check("цистин лосося USDA (0,213 г) читается как цистеин, и «Метионин + цистеин» из еды USDA — число", src["cys"] == 0.213 and src["cysV"] == 0.213 and src["v"]["met"] is not None and src["v"]["met"] > 1)
     check("альфа-токоферол и витамин A (RAE) из еды — числа", (src["v"]["atoc"] or 0) > 0 and (src["v"]["rae"] or 0) > 0)
     check("пальмитиновая кислота: строка равна сумме по продуктам", src["pal"] is not None and near(src["v"]["pal"], src["sumPal"]) and src["v"]["pal"] > 0)
-    meal.evaluate("()=>{JR_OPEN={vit:true};JR_FA_OPEN=false;renderJournal()}"); meal.wait_for_timeout(400)
+    meal.evaluate("()=>{JR_OPEN={vit:true};JR_SUB_OPEN={};renderJournal()}"); meal.wait_for_timeout(400)
     vit = meal.locator(".jrGroup.open").first.inner_text().replace("\xa0", " ")
-    check("в «Витаминах» есть «Витамин K1 — филлохинон», «Альфа-токоферол» и «Витамин A (RAE)»", all(w in vit for w in ["Витамин K1 — филлохинон", "Альфа-токоферол", "Витамин A (RAE)"]))
-    check("вещества с нулём в съеденном нет строкой: «Фолиевая кислота» скрыта", src["v"]["fola"] == 0 and "Фолиевая кислота" not in vit)
+    check("«Формы витаминов» свёрнуты: заголовок в конце «Витаминов», среди основных строк нового нет",
+          "Формы витаминов" in vit and vit.index("Формы витаминов") > vit.index("Холин") and not meal.locator("#jrSubBody-vit").is_visible()
+          and not any(w in vit for w in ["Витамин K1", "Альфа-токоферол", "Витамин A (RAE)", "Ретинол"]))
+    meal.locator('[data-jr-sub="vit"]').click(); meal.wait_for_timeout(400)
+    forms = meal.locator("#jrSubBody-vit").inner_text().replace("\xa0", " ") if meal.locator("#jrSubBody-vit").is_visible() else ""
+    out["forms"] = forms.replace("\n", " | ")[:600]
+    check("по нажатию открываются «Витамин K1 — филлохинон», «Альфа-токоферол» и «Витамин A (RAE)»", all(w in forms for w in ["Витамин K1 — филлохинон", "Альфа-токоферол", "Витамин A (RAE)"]))
+    check("вещества с нулём в съеденном нет строкой: «Фолиевая кислота» скрыта", src["v"]["fola"] == 0 and "Фолиевая кислота" not in forms)
     check("вещества, которого в съеденном не было, нет строкой: «Таурин» в «Прочем» скрыт", src["v"]["taur"] is None and "Таурин" not in etc)
+    check("одиночное вещество стоит строкой в «Прочем»: «Бетаин» с числом", (src["v"]["bet"] or 0) > 0 and "Бетаин" in etc)
     meal.evaluate("()=>{JR_OPEN={fat:true};renderJournal()}"); meal.wait_for_timeout(400)
     fat = meal.locator(".jrGroup.open").first.inner_text().replace("\xa0", " ")
-    check("«Отдельные жирные кислоты» свёрнуты: заголовок есть, кислот не видно", "Отдельные жирные кислоты" in fat and meal.locator("#jrFaBody").count() == 1 and not meal.locator("#jrFaBody").is_visible())
-    meal.locator("[data-jr-fa-toggle]").click(); meal.wait_for_timeout(400)
-    fa = meal.locator("#jrFaBody").inner_text().replace("\xa0", " ") if meal.locator("#jrFaBody").is_visible() else ""
+    check("«Отдельные жирные кислоты» свёрнуты: заголовок есть, кислот не видно", "Отдельные жирные кислоты" in fat and meal.locator("#jrSubBody-fat").count() == 1 and not meal.locator("#jrSubBody-fat").is_visible())
+    meal.locator('[data-jr-sub="fat"]').click(); meal.wait_for_timeout(400)
+    fa = meal.locator("#jrSubBody-fat").inner_text().replace("\xa0", " ") if meal.locator("#jrSubBody-fat").is_visible() else ""
     out["fa"] = fa.replace("\n", " | ")[:600]
     check("по нажатию список открывается: «Пальмитиновая 16:0» и «Олеиновая 18:1» с числами", "Пальмитиновая 16:0" in fa and "Олеиновая 18:1" in fa)
+    meal.evaluate("()=>{JR_OPEN={phy:true};renderJournal()}"); meal.wait_for_timeout(400)
+    phy = meal.locator(".jrGroup.open").first.inner_text().replace("\xa0", " ")
+    out["phy"] = phy.replace("\n", " | ")[:600]
+    check("«Каротиноиды и стерины» свёрнуты в конце «Фитонутриентов»: стеринов среди основных строк нет",
+          "Каротиноиды и стерины" in phy and not meal.locator("#jrSubBody-phy").is_visible() and "ситостерин" not in phy and "Альфа-каротин" not in phy)
     custom2 = meal.evaluate("()=>{const n=document.getElementById('jrCustomProperties');return n&&!n.hidden?n.innerText:''}")
     check("внизу журнала нет служебных показателей и жирных кислот по-английски (Ash, Energy, Vitamin A, IU, SFA 16:0, Retinol)",
           not any(w in custom2 for w in ["Ash", "Energy", "Carbohydrate, by difference", "Vitamin A, IU", "SFA 16:0", "Retinol", "Cystine", "Зола"]))
