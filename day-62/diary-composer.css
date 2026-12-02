@@ -23,6 +23,7 @@
 }
 .jd-prose {
   flex: 0 0 100%;
+  caret-color: #fff;   /* 02.12.2026 (Астамур): iPhone без этого рисует курсор в тексте записи чёрным; белый, как в «Заголовке» */
   min-height: 26px;
   outline: 0;
   user-select: text;
