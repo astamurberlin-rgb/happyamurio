@@ -5703,6 +5703,10 @@ var JR_GROUPS=[
   {k:'etc',t:'Прочее',rows:['caf','cre','theo','alc','pur']}
 ];
 var JR_OPEN={vit:true}, JR_ROW=null, JR_SWOPEN=null;
+/* порция 2 (Астамур, 02.12.2026): вещества, которые есть в базах, а своей строки не имели. Строка с пометкой opt видна, только если
+   вещество было в съеденном (число больше нуля); отдельные жирные кислоты — свёрнутым списком внутри «Жиров». Список — substances.js, journal */
+var JR_FA=[], JR_FA_OPEN=false;
+function jrFine(v){ return Math.abs(v)<1?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v):jrNum(v) }
 
 /* ── период: сегодня, 7 дней, 30 дней или свой. За несколько дней — в среднем за день ── */
 var JR_PER='today', JR_RNG=null;
@@ -5779,13 +5783,14 @@ function jrRow(id,ctx){
   if(String(id).indexOf('custom:')===0) return window.HappySupplementNutrition&&HappySupplementNutrition.customFavHTML?HappySupplementNutrition.customFavHTML(id,jrRange(),JR_DATA&&JR_DATA.days):'';   // Meal 30: свой микроэлемент в «Избранном»
   var x=JR_N[id]; if(!x) return '';
   var key=ctx+':'+id, v=jrV(x,id), pct=jrPctOf(x,id), hasN=jrHasN(x), chk=jrHasChk(x);
+  if(x.opt&&ctx!=='fav'&&!(v>0)) return '';
   var tap=hasN||chk, open=JR_ROW===key&&tap, fav=jrIsFav(id);
   var slot=x.np||ctx==='aa', ok=chk?jrOk(pct>=100,pct>=100?'норма закрыта':'норма не закрыта'):(slot?'<i class="jrOk none" aria-hidden="true"></i>':'');
   var mark=(fav&&ctx!=='fav')?jrStarSvg(true,'jrFm'):'';
   var h='<div class="jrSw'+(x.ch?' ch':'')+'" data-sw="'+key+'">'+
     '<button class="jrStar'+(fav?' on':'')+'" data-star="'+id+'" aria-label="'+(fav?'Убрать из избранного':'В избранное')+': '+escH(x.t)+'">'+jrStarSvg(fav,'jrSi')+'</button>'+
     '<div class="jrRow'+(x.ch?' ch':'')+(tap?' tap':'')+(open?' open':'')+'"'+(tap?' data-jr="'+key+'" role="button" tabindex="0" aria-expanded="'+open+'"':'')+'>'+
-    '<div class="jrR1"><span class="jrN">'+escH(x.t)+mark+'</span><span class="jrVR"><b class="jrV">'+(v==null?'—':((id==='n3'||id==='ala3')?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v):jrNum(v))+'\u00a0'+x.u)+'</b>'+ok+'</span></div>';
+    '<div class="jrR1"><span class="jrN">'+escH(x.t)+mark+'</span><span class="jrVR"><b class="jrV">'+(v==null?'—':((id==='n3'||id==='ala3')?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v):x.opt?jrFine(v):jrNum(v))+'\u00a0'+x.u)+'</b>'+ok+'</span></div>';
   if(hasN) h+='<div class="jrR2">'+jrMeter(pct,x)+jrCap(x,pct)+'</div>';
   if(open&&chk) h+='<p class="jrDet">Норма '+(x.src||'')+' — '+jrNum(jrNorm(x))+'\u00a0'+x.u+' · '+(pct>=100?'закрыта':'не закрыта')+'</p>';
   else if(open&&hasN) h+='<p class="jrDet">Своя норма — '+(jrOwn(x)!=null?jrNum(jrOwn(x))+'\u00a0'+x.u:'не задана')+' · Рекомендуемая — '+
@@ -5812,7 +5817,14 @@ function jrRows(list,ctx){
     if(ctx==='fat'&&r==='n3')return '<div class="jrOmega" role="group" aria-label="Омега-3">'+jrRow('n3',ctx)+'<div class="jrOmegaParts"><p class="jrOmegaLabel">В том числе</p>'+['ala3','epa','dpa','dha'].map(function(id){return jrRow(id,ctx)}).join('')+'</div></div>';
     if(ctx==='fat'&&omega.includes(r))return '';
     return Array.isArray(r)?'<p class="jrSub">'+escH(r[0])+'</p>':jrRow(r,ctx);
-  }).join('');
+  }).join('')+(ctx==='fat'?jrFaList():'');
+}
+function jrFaList(){
+  var ids=JR_FA.filter(function(id){ return JR_N[id]&&jrV(JR_N[id],id)>0 }); if(!ids.length) return '';
+  var on=JR_FA_OPEN;
+  return '<button class="jrRow jrOmegaFavToggle" data-jr-fa-toggle aria-expanded="'+on+'" aria-controls="jrFaBody"><span class="jrR1"><span class="jrN">Отдельные жирные кислоты</span><span class="jrVR"><b class="jrV">'+ids.length+'</b>'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(on?'M6 15l6-6 6 6':'M6 9l6 6 6-6')+'"/></svg></span></span></button>'+
+    '<div id="jrFaBody" class="jrOmegaParts"'+(on?'':' hidden')+'>'+ids.map(function(id){ return jrRow(id,'fat') }).join('')+'</div>';
 }
 /* сортировка: цели — от дефицита к избытку (меньший процент нормы — выше); пределы — отдельно, ближе к пределу — выше */
 var JR_SORT='grp';
@@ -5965,6 +5977,7 @@ JR_SCR.addEventListener('click',function(e){
   if(Date.now()-JR_EAT<400) return;
   if(JR_SWOPEN){ jrSwClose(); return }      // открыта звёздочка — касание просто закрывает
   if(e.target.closest('[data-jr-omega-toggle]')){JR_OMEGA_FAV_OPEN=!JR_OMEGA_FAV_OPEN;renderJournal();return}
+  if(e.target.closest('[data-jr-fa-toggle]')){JR_FA_OPEN=!JR_FA_OPEN;renderJournal();return}
   var b=e.target.closest('[data-per]');
   if(b){
     var p=b.dataset.per;
