@@ -9,5 +9,10 @@ html.happy-kb [data-happy-kb]{transition:none!important}
 html.happy-kb-back [data-happy-kb="menu"]{animation:happy-kb-in var(--happy-motion-switch) linear backwards}
 html.happy-kb-back [data-happy-kb="button"]{animation:happy-kb-in var(--happy-motion-switch) linear var(--happy-motion-switch) backwards}
 
-/* Слой во весь экран занимает только видимую часть: верх не обрезан, низ — у края клавиатуры. */
+/* Главный экран приложения (пометка data-happy-kb-frame) занимает только видимую часть: верх не обрезан, низ — у края клавиатуры. */
 .happy-kb-frame{top:var(--happy-kb-top,0)!important;bottom:var(--happy-kb-bottom,0)!important;height:auto!important}
+
+/* Полоса цвета низа фона у нижнего края видимой части: по ней iPhone красит зону под страницей (вокруг полоски со стрелками
+   и в углах клавиатуры). Цвет ставит happy-keyboard.js из фона, который сейчас на странице. Лежит поверх экранов, но под
+   строкой ввода и листами: телефон смотрит, что закреплено у самого края. */
+.happy-kb-floor{position:fixed;left:0;right:0;bottom:var(--happy-kb-bottom,0);height:var(--happy-space-12);z-index:1}

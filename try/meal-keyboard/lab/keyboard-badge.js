@@ -17,6 +17,8 @@ function place(el,k){        // где стоит в видимой части: 
  if(c.visibility==='hidden'||+c.opacity<0.02)return 'скрыто';
  return Math.round(r.top-top)+'–'+Math.round(r.bottom-top);
 }
+// Проба «одна полоса»: адрес с ?strip — основной цвет страницы не меняется, цвет под страницей задаёт только полоса.
+if(/[?&]strip\b/.test(location.search))document.documentElement.setAttribute('data-happy-kb-strip-only','');
 function nested(){try{return window.self!==window.top}catch(e){return true}}
 function draw(){
  var k=window.HappyKeyboard&&HappyKeyboard.state();
@@ -27,7 +29,8 @@ function draw(){
   'не видно: сверху '+k.top+' · снизу '+k.bottom+' · часы '+k.safeTop+' из '+k.safeTopRest+'\n'+
   'меню '+place(document.querySelector('.dock'),k)+'\n'+
   'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
-  'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+'\n'+
+  'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+' · экран подогнан: '+(k.held?'да':'нет')+'\n'+
+  'цвет под страницей: '+(k.floor||'нет')+(document.documentElement.hasAttribute('data-happy-kb-strip-only')?' · одна полоса':'')+'\n'+
   (nested()?'во вложенном окне':'страница сама')+(home?' · значок':'')+(k.phone?'':' · не телефон');
 }
 function start(){document.body.appendChild(box);draw();setInterval(draw,250);
