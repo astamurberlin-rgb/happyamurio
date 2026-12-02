@@ -227,20 +227,26 @@ window.addEventListener('click',event=>{if(Date.now()-tpillDragAt<400&&event.tar
 const TPILL_SIDE_KEY='sport-timer-widget-side';
 function tpillSide(){try{return localStorage.getItem(TPILL_SIDE_KEY)==='right'?'right':'left';}catch{return 'left';}}
 function tpillSetSide(side){try{localStorage.setItem(TPILL_SIDE_KEY,side);}catch{}const root=document.getElementById('rest-pill-root');if(root)root.dataset.side=side;}
-// Упражнение на время, которое сейчас больше всего видно на экране тренировки (открытое, не свёрнутое).
-function tpillIdleEi(){
+// Упражнение на время для кружка. Пока кружок не виден — то, которого на экране больше всего (заметная часть карточки).
+// Кружок уже стоит (prev) — он держится за своё упражнение, пока от его карточки видна хоть полоска, потом переходит
+// на любое другое видимое упражнение на время и уходит, только когда на экране не осталось ни одного (Астамур 02.12.2026:
+// при прокрутке тренировки с несколькими такими упражнениями кружок уезжал и выезжал на каждом).
+function tpillIdleEi(prev=null){
   const w=state.active,p=w?.exercisePlayer;if(!w||(p&&!p.finished&&(p.running||p.elapsed>0)))return null;
-  if(!document.querySelector('.active-workout'))return null;
-  if(document.querySelector('#modal-root .td-root,#modal-root .sheet'))return null;
-  const bottom=innerHeight-90;let best=null,most=0;
+  if(document.querySelector('#modal-root .td-root,#modal-root .sheet')||!document.querySelector('.active-workout'))return null;
+  const list=document.querySelector('.active-workout'),top=Math.max(0,list.closest('.panel-body')?.getBoundingClientRect().top||0);
+  const bottom=innerHeight-90,keep=prev!=null,seenBy=new Map();let best=null,most=0;
   document.querySelectorAll('.active-workout [id^="exercise-body-"]').forEach(body=>{
     if(body.hidden||!body.getClientRects().length)return;
     const ei=Number(body.id.slice(14)),e=w.exercises[ei];if(!e||!exerciseMetrics(e).includes('seconds'))return;
-    const r=(body.closest('.set-card')||body).getBoundingClientRect(),seen=Math.min(r.bottom,bottom)-Math.max(r.top,0);
-    if(seen>Math.min(120,r.height/2)&&seen>most){most=seen;best=ei;}
+    const r=(body.closest('.set-card')||body).getBoundingClientRect(),seen=Math.min(r.bottom,bottom)-Math.max(r.top,top);
+    seenBy.set(ei,seen);
+    if(seen>(keep?TPILL_KEEP_SEEN:Math.min(120,r.height/2))&&seen>most){most=seen;best=ei;}
   });
+  if(keep&&seenBy.get(prev)>TPILL_KEEP_SEEN)return prev;
   return best;
 }
+const TPILL_KEEP_SEEN=24;
 function tpillIdleContext(ei){
   const e=state.active.exercises[ei],pre=playerPreview(ei),down=pre.mode!=='stopwatch',next=e.sets.find(s=>!s.done);
   const value=down?(Number(next?.seconds)||playerProgram(pre)[0]?.workSeconds||0):0;
@@ -263,16 +269,18 @@ function tpillLeave(pill,side){
   const shown=updateFloatingSetBeforeIdle(root);
   if(shown)return true;
   // Идёт перерыв — виден зелёный виджет перерыва, а не кружок таймера (Астамур 29.11.2026).
-  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi();
+  const prevEi=wasIdle?Number(was.split(':')[1]):null;
+  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi(prevEi);
   if(ei==null){
     if(wasIdle){const pill=root.querySelector('.td-player-pill');if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);root.innerHTML='';root.dataset.signature='';}
     return false;
   }
   const c=tpillIdleContext(ei),signature='tidle:'+ei+':'+c.down;
   if(was!==signature){
-    if(wasIdle){const old=root.querySelector('.td-player-pill');if(old?.classList.contains('is-mini'))tpillLeave(old,root.dataset.side);}
-    root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(true);
-    const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter');setTimeout(()=>pill.classList.remove('tp-enter'),360);}
+    // Кружок уже стоит и перешёл на другое упражнение — тихо меняем начинку на месте, без ухода и выезда.
+    const old=wasIdle&&root.querySelector('.td-player-pill'),mini=old?old.classList.contains('is-mini'):true;
+    root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(mini);
+    const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.toggle('is-mini',mini);if(old)pill.style.animation='none';else{pill.classList.add('tp-enter');setTimeout(()=>pill.classList.remove('tp-enter'),360);}}
   }
   const input=root.querySelector('[data-tdial-pill-time]');if(input)input.value=playerDisplay(c.value,c.down);
   if(typeof positionFloatingRest==='function')positionFloatingRest(root);return true;
