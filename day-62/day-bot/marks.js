@@ -232,7 +232,7 @@ const DayChatMarks = (() => {
     return {total:tapTotal(DB.days[date],key),undo};
   }
 
-  function addDuration(date, counter, minutes, owner) {
+  function addDuration(date, counter, minutes, owner, span = {}) {
     const key = counter.k;
     function checkCounter() {
       check(date);
@@ -243,7 +243,7 @@ const DayChatMarks = (() => {
     }
     checkCounter();
     if (!Number.isSafeInteger(minutes) || minutes <= 0) throw Error('Укажи время в часах или минутах.');
-    const record = {id:HappyCare.uid(),m:minutes,s:null,e:null};
+    const record = {id:HappyCare.uid(),m:minutes,s:span.s || null,e:span.e || null};
     changeDay(date, () => {
       const entry = day(date);
       const logs = entry.cntLog ||= {};
@@ -336,25 +336,83 @@ const DayChatMarks = (() => {
   }
 
   /* Снимает последнее нажатие счётчика Day. Нажатия Meal убираются на главной. */
-  function removeTap(date, counter) {
+  /* Убрать нажатия с конца: count штук или все («обнули»). Нажатие «+2» при «минус один» становится «+1». */
+  function removeTap(date, counter, count = 1) {
     check(date);
     if (counter.mealCounterId) throw Error('Это счётчик Meal: убрать нажатие можно на главной.');
     const key = counter.k, list = DB.days[date]?.taps?.[key] || [];
     if (!list.length) return {total:0};
-    const record = copy(list.at(-1));
+    const before = copy(list);
+    let removed = 0;
     changeDay(date, () => {
       const taps = day(date).taps, rows = taps[key];
-      rows.pop();
+      const want = count === 'all' ? Infinity : count;
+      while (rows.length && removed < want) {
+        const last = rows.at(-1), n = last.n || 1;
+        if (removed + n <= want) { rows.pop(); removed += n; }
+        else { last.n = n - (want - removed); removed = want; }
+      }
       if (!rows.length) delete taps[key];
     });
-    return {total:tapTotal(DB.days[date], key), removed:record.n || 1, undo() {
+    const after = copy(DB.days[date]?.taps?.[key] || []);
+    return {total:tapTotal(DB.days[date], key), removed, undo() {
       changeDay(date, () => {
         const taps = day(date).taps ||= {};
-        if ((taps[key] || []).some(r => r.id === record.id)) throw Error('Это нажатие уже вернулось.');
-        (taps[key] ||= []).push(copy(record));
+        if (JSON.stringify(taps[key] || []) !== JSON.stringify(after)) throw Error('Это нажатие уже вернулось.');
+        taps[key] = copy(before);
       });
     }};
   }
 
-  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration, marksOf, tagsOf, removeTag, removeTap};
+  /* Тег с временем: строки дня и сумма меняются вместе; «Отменить» возвращает обе как были. */
+  function changeDuration(date, counter, change) {
+    check(date);
+    if (!DB.counters.some(c => c.k === counter.k && c.t === counter.t)) throw Error('Счётчик изменился. Проверь его название на главной.');
+    const key = counter.k, snap = entry => ({v:entry?.cnt?.[key] ?? null, log:copy(entry?.cntLog?.[key] || [])});
+    const before = snap(DB.days[date]);
+    let result = null;
+    changeDay(date, () => {
+      const entry = day(date), rows = copy(cntLogOf(entry,key));
+      result = change(rows, cntVal(entry,key) || 0);
+      if (!result) return;
+      (entry.cntLog ||= {})[key] = rows;
+      if (!rows.length) delete entry.cntLog[key];
+      cntPut(entry,key,result.total);
+    });
+    if (!result) return null;
+    const after = snap(DB.days[date]);
+    return {...result, undo() {
+      changeDay(date, () => {
+        const entry = day(date);
+        if (JSON.stringify(snap(entry)) !== JSON.stringify(after)) throw Error('Эта запись времени уже изменилась.');
+        if (before.log.length) (entry.cntLog ||= {})[key] = copy(before.log);
+        else if (entry.cntLog) delete entry.cntLog[key];
+        cntSet(entry,key,before.v);
+      });
+    }};
+  }
+  const clockMin = hm => { const [h,m] = String(hm).split(':').map(Number); return h*60+m; };
+  const minClock = m => { m = ((m % 1440) + 1440) % 1440; return String(Math.floor(m/60)).padStart(2,'0') + ':' + String(m%60).padStart(2,'0'); };
+  // Убрать последнюю строку или все строки дня.
+  function removeDuration(date, counter, all = false) {
+    return changeDuration(date, counter, (rows, total) => {
+      if (!rows.length) return null;
+      const gone = all ? rows.splice(0) : [rows.pop()];
+      const removed = gone.reduce((sum,row) => sum + (row.m || 0),0);
+      return {removed,total:all ? total - removed : total - removed};
+    });
+  }
+  // «не 2 часа, а 3»: последняя строка с этим временем.
+  function fixDuration(date, counter, from, to) {
+    return changeDuration(date, counter, (rows, total) => {
+      const index = rows.findLastIndex(row => row.m === from);
+      if (index < 0) return null;
+      const row = rows[index];
+      row.m = to;
+      if (row.s && row.e) row.e = minClock(clockMin(row.s) + to);
+      return {total:total - from + to};
+    });
+  }
+
+  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration, marksOf, tagsOf, removeTag, removeTap, removeDuration, fixDuration};
 })();
