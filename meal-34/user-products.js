@@ -10,7 +10,9 @@ function upWhen(at){var d=new Date(at);if(isNaN(d))return '';var M=['январ�
 function e(id){return doc.getElementById(id)}
 function esc(x){return root.escH(x)}
 function num(x){return x==null?'':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:9,useGrouping:false}).format(x)}
-function catalog(){return root.MealReport.fields(root.BLS&&root.BLS.keys)}
+/* Свойства для своего продукта: показатели базы и вещества, которые журнал считает из еды отдельной строкой
+   (кофеин, теобромин, холин, селен и др. — решение Астамура 02.12.2026). Так кофеин своего продукта попадает в журнал */
+function catalog(){return root.MealReport.fields((root.BLS&&root.BLS.keys||[]).concat(Object.keys(P.aliases||{})))}
 function pro(){return !!session.pro}
 function error(text){var el=e('upStatus');if(el){el.textContent=text;el.classList.toggle('happy-error',!!text)}}
 function label(text,control){return '<label class="up-label">'+text+control+'</label>'}

@@ -4,7 +4,8 @@
 В дневнике: эспрессо, тёмный шоколад и бразильский орех USDA, чай сэнтя MEXT, хлеб BLS. Проверяется: строки журнала
 «Кофеин», «Теобромин», «Селен» — числа базы на порцию; внизу, в «Пользовательских свойствах», тех же веществ нет
 по-английски; карточка шоколада показывает «Кофеин» строкой в своей группе; калории и БЖУ продукта BLS — числа базы
-без округления. Американо («Домашние блюда» 1.2) проверяется, только если он есть в каталоге. Без ошибок на странице."""
+без округления. Американо («Домашние блюда» 1.2) проверяется, только если он есть в каталоге. Свой продукт: поле
+«Кофеин» из редактора идёт в строку журнала. Без ошибок на странице."""
 from common import *
 
 out, errors, checks = {}, [], []
@@ -74,6 +75,24 @@ with sync_playwright() as p:
         am = meal.evaluate("()=>({k:FOODS['bls:ZCF01'].k,caf:blsVal('ZCF01','caf'),theo:blsVal('ZCF01','theo')})")
         out["americano"] = am
         check("американо: 0,34 ккал и 36,3 мг кофеина на 100 г — стакан 350 г даёт 1 ккал, а не 0", near(am["k"], 0.3429, 0.001) and am["caf"] == 36.3 and am["theo"] == 0)
+    # свой продукт: «Кофеин» добавляется полем в редакторе, и число идёт в строку журнала (решение Астамура 02.12.2026:
+    # кофеин не присваиваем — показываем там, где он есть в источнике; у своего продукта источник — сам человек)
+    meal.evaluate("()=>MealProductEditor.create('Мой энергетик')"); meal.wait_for_timeout(800)
+    meal.locator('[data-up="library"]').click(); meal.wait_for_timeout(500)
+    meal.fill('#upLibraryQ', 'кофеин'); meal.wait_for_timeout(500)
+    found = meal.locator('#upLibraryResults').inner_text().replace("\xa0", " ")
+    check("редактор своего продукта: в свойствах находится «Кофеин», мг", "Кофеин" in found and "мг" in found)
+    meal.locator('#upLibraryResults [data-up="add-property"]').first.click(); meal.wait_for_timeout(600)
+    meal.evaluate("""()=>{const n=[...document.querySelectorAll('[data-field]')].find(x=>/Кофеин/.test(x.innerText));const i=n.querySelector('input[data-row="value"]');
+      i.value='32';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}""")
+    meal.wait_for_timeout(300); meal.locator('[data-up="save"]').last.click(); meal.wait_for_timeout(1500)
+    own = meal.evaluate("""()=>{const f=(DB.foods||[]).find(x=>x.n==='Мой энергетик');if(!f)return null;
+      day(curDate).items.push({id:'i'+MealData.id(),sec:'am',fid:f.id,q:250,u:'г',g:250,t:'09:30'});save();jrRefresh();
+      return {per100:MealProducts.value(f,'caf',blsVal),journal:JR_DATA.v.caf}}""")
+    out["own"] = own
+    check("свой продукт с кофеином 32 мг на 100 г: 250 г прибавляют к строке журнала 80 мг", bool(own) and own["per100"] == 32 and near(own["journal"], caf + 80))
+    custom = meal.evaluate("()=>{const n=document.getElementById('jrCustomProperties');return n&&!n.hidden?n.innerText:''}")
+    check("кофеин своего продукта не повторяется внизу, в «Пользовательских свойствах»", "Кофеин" not in custom and "Caffeine" not in custom)
     check("на странице нет ошибок", not errors)
     out["errors"] = errors
     b.close()
