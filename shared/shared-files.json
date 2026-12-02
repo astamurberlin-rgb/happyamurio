@@ -340,6 +340,22 @@
       ]
     },
     {
+      "name": "happy-keyboard.js",
+      "reference": "shared/happy-keyboard.js",
+      "apps": [
+        "day",
+        "meal"
+      ]
+    },
+    {
+      "name": "happy-keyboard.css",
+      "reference": "shared/happy-keyboard.css",
+      "apps": [
+        "day",
+        "meal"
+      ]
+    },
+    {
       "name": "happy-energy-ring.js",
       "reference": "shared/happy-energy-ring.js",
       "apps": [

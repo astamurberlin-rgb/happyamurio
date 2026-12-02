@@ -13,45 +13,9 @@
 Во всех случаях смотрим, где меню и строка ввода ВИДНЫ на экране, а не где они стоят внутри страницы.
 Только придуманные записи. Последнее слово — за пробой на iPhone."""
 from common import *
+from keyboard_host import *
 
 out, errors, checks = {}, [], []
-PANEL, WINDOW, KEYBOARD, SCREEN = 113, 739, 327, 852   # панель Claude, окно страницы, клавиатура, экран iPhone
-HOST = BASE + "__keyboard-host.html"
-HOST_HTML = """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#123}
-#bar{position:fixed;left:0;right:0;top:0;height:113px;background:rgba(120,180,240,.8);z-index:5}
-#wrap{position:absolute;left:0;right:0;top:113px;height:739px;transition:transform .25s ease}
-iframe{border:0;width:100%;height:100%;display:block}
-#kb{position:fixed;left:0;right:0;bottom:0;height:327px;background:#1d2f44;z-index:6;transform:translateY(100%);transition:transform .25s ease}
-#kb.on{transform:none}</style></head><body>
-<div id="bar"></div><div id="wrap"><iframe id="f"></iframe></div><div id="kb"></div>
-<script>
-// Хозяин окна ведёт себя как WebKit на iPhone: поле видно над клавиатурой целиком — страницу не трогает; иначе ставит
-// поле по центру видимой части, но не дальше высоты клавиатуры. Странице ничего не сообщает.
-const f=document.getElementById('f'),wrap=document.getElementById('wrap'),kb=document.getElementById('kb');
-const TOP=113,KB=327,SCREEN=852;let pan=0,timer=0;
-function editable(el){return el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&!['button','checkbox','radio','range','file','submit'].includes(el.type))||el.isContentEditable)}
-function reveal(){const el=f.contentDocument.activeElement;
- if(!editable(el)){pan=0;kb.classList.remove('on');wrap.style.transform='';return}
- kb.classList.add('on');const r=el.getBoundingClientRect(),top=TOP-pan+r.top,bottom=TOP-pan+r.bottom;
- if(top>=TOP&&bottom<=SCREEN-KB)return;
- pan=Math.max(0,Math.min(KB,Math.round(r.top+r.height/2-(SCREEN-KB-TOP)/2)));wrap.style.transform='translateY('+(-pan)+'px)'}
-window.hostState=()=>({wrapTop:wrap.getBoundingClientRect().top,keyboardTop:kb.getBoundingClientRect().top,pan});
-f.addEventListener('load',()=>{const d=f.contentDocument;
- for(const name of ['focusin','focusout'])d.addEventListener(name,()=>{clearTimeout(timer);timer=setTimeout(reveal,60)})});
-f.src=new URLSearchParams(location.search).get('src');
-</script></body></html>"""
-# Safari: настоящий visualViewport в облаке клавиатуру не знает — подменяем его управляемым.
-FAKE_VIEWPORT = """(()=>{const fake=new EventTarget(),st={cut:0,top:0,win:0},layout=()=>document.documentElement.clientHeight;
- Object.defineProperties(fake,{height:{get:()=>layout()-st.cut},width:{get:()=>innerWidth},offsetTop:{get:()=>st.top},
-  offsetLeft:{get:()=>0},pageTop:{get:()=>st.top},pageLeft:{get:()=>0},scale:{get:()=>1}});
- Object.defineProperty(window,'visualViewport',{get:()=>fake});
- window.__keyboard=(cut,top)=>{st.cut=cut;st.top=top||0;fake.dispatchEvent(new Event('resize'));fake.dispatchEvent(new Event('scroll'))};
- // iOS 26: клавиатура сжимает ещё и само окно (innerHeight), а страница остаётся прежней высоты
- const real=Object.getOwnPropertyDescriptor(window,'innerHeight');
- Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>st.win||real.get.call(window)});
- window.__window=(height)=>{st.win=height||0;window.dispatchEvent(new Event('resize'))};})()"""
-AWAY = 9999   # скрыто: на экране нет нигде
 TEXT = "#mlText"
 # где что стоит внутри страницы; у скрытого — AWAY
 PLACES = """()=>{const seen=e=>{const c=getComputedStyle(e);return c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>0.02};
@@ -75,13 +39,8 @@ def check(title, ok):
     checks.append((title, bool(ok)))
 
 
-def touch_phone(browser, touch=True):
-    ctx = browser.new_context(viewport={"width": 393, "height": SCREEN}, device_scale_factor=1, locale="ru-RU",
-                              timezone_id="Europe/Moscow", has_touch=touch, is_mobile=touch)
-    ctx.route(BACKEND + "/**", lambda route, request: handle(route, request, "A"))
-    ctx.add_init_script(GUEST)
-    libraries(ctx)
-    return ctx
+def meal_phone(browser, touch=True):
+    return touch_phone(browser, touch, with_libraries=True)
 
 
 def open_meal(page):
@@ -97,15 +56,6 @@ def open_chat(view, page, messages=12):
     wait_for(page, lambda: view.evaluate("()=>+getComputedStyle(document.querySelector('.dock')).opacity>0.99"), 10, 100)
 
 
-def samples(page, read, ms, step=40):
-    """Что видно на экране каждые step мс: клавиатура выезжает около четверти секунды."""
-    got = []
-    for _ in range(ms // step):
-        got.append(read())
-        page.wait_for_timeout(step)
-    return got
-
-
 def type_lines(page, first, last):
     """Несколько коротких строк в строке ввода: Enter отправляет, перенос — Shift+Enter."""
     for i in range(first, last + 1):
@@ -118,7 +68,7 @@ with sync_playwright() as p:
     b = launch(p)
 
     # ── 1. Окно просмотра Claude: страницу поднимает само приложение ──
-    ctx = touch_phone(b)
+    ctx = meal_phone(b)
     ctx.route(lambda url: url.startswith(HOST), lambda route, request: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=HOST_HTML))
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
@@ -234,7 +184,7 @@ with sync_playwright() as p:
     ctx.close()
 
     # ── 2. Safari и значок «Домой»: клавиатура накрывает страницу, сжимается только видимая часть ──
-    ctx = touch_phone(b)
+    ctx = meal_phone(b)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.add_init_script(FAKE_VIEWPORT)
@@ -338,7 +288,7 @@ with sync_playwright() as p:
     # ── 2-26. Safari и значок на iOS 26 (пробы Астамура 02.12.2026): клавиатура сжимает и само окно («окно 365 · видно 365 ·
     #        сдвиг 330»), а когда уходит, окно возвращается сразу, видимая же часть ещё сообщает старые числа («окно 695 ·
     #        видно 365 · сдвиг 12»). В этот миг экран уже не должен быть сжат, а меню — пропадать ──
-    ctx = touch_phone(b)
+    ctx = meal_phone(b)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.add_init_script(FAKE_VIEWPORT)
@@ -384,7 +334,7 @@ with sync_playwright() as p:
 
     # ── 2а. Страницы с кнопками у низа — вход, профиль, цели (Астамур, 02.12.2026: «было ровно, а сейчас все кнопки
     #       наверх поднимаются»): под клавиатуру они не сжимаются и сами не прокручиваются, скрыто только меню ──
-    ctx = touch_phone(b)
+    ctx = meal_phone(b)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.add_init_script(FAKE_VIEWPORT)
@@ -410,7 +360,7 @@ with sync_playwright() as p:
     # ── 2б. Значок на экране «Домой»: страница идёт под полосу с часами (безопасная зона сверху 59). При клавиатуре
     #       телефон сдвигает видимую часть, и безопасная зона у страницы обнуляется, хотя часы на месте (проба Астамура
     #       02.12.2026: окно 456, сдвиг 337, заголовок чата заехал под часы) ──
-    ctx = touch_phone(b)
+    ctx = meal_phone(b)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.add_init_script(FAKE_VIEWPORT)
@@ -452,7 +402,7 @@ with sync_playwright() as p:
     except ImportError:
         Image = None
     if Image:
-        ctx = touch_phone(b)
+        ctx = meal_phone(b)
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)[:300]))
         page.add_init_script(FAKE_VIEWPORT)
@@ -490,7 +440,7 @@ with sync_playwright() as p:
         ctx.close()
 
     # ── 3. Встроенное окно другого приложения: клавиатура сжимает само окно ──
-    ctx = touch_phone(b)
+    ctx = meal_phone(b)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     open_meal(page)
@@ -512,7 +462,7 @@ with sync_playwright() as p:
     ctx.close()
 
     # ── 4. Компьютер: экранной клавиатуры нет ──
-    ctx = touch_phone(b, touch=False)
+    ctx = meal_phone(b, touch=False)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     open_meal(page)
