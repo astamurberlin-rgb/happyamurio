@@ -1,0 +1,17 @@
+/* Клавиатура телефона (happy-keyboard.js). Общее для трёх приложений: названий экранов здесь нет, только пометки. */
+
+/* Курсор в поле на телефоне: нижняя зона скрыта сразу и никуда не едет. Как бы телефон ни двигал страницу — над клавиатурой её нет. */
+html.happy-kb :is([data-happy-kb], [data-happy-kb] *){visibility:hidden!important}
+html.happy-kb [data-happy-kb]{transition:none!important}
+
+/* Клавиатура ушла: всё на своём месте, сначала проявляется меню, за ним круглая кнопка (иначе видна половина круга). */
+@keyframes happy-kb-in{from{opacity:0}}
+html.happy-kb-back [data-happy-kb="menu"]{animation:happy-kb-in var(--happy-motion-switch) linear backwards}
+html.happy-kb-back [data-happy-kb="button"]{animation:happy-kb-in var(--happy-motion-switch) linear var(--happy-motion-switch) backwards}
+
+/* Слой во весь экран занимает только видимую часть: верх не обрезан, низ — у края клавиатуры. */
+.happy-kb-frame{top:var(--happy-kb-top,0)!important;bottom:var(--happy-kb-bottom,0)!important;height:auto!important}
+
+/* Полоса цвета низа фона у нижнего края видимой части: по ней iPhone красит зону под страницей (вокруг полоски со стрелками
+   и в углах клавиатуры). Цвет ставит happy-keyboard.js из фона, который сейчас на странице. */
+.happy-kb-floor{position:fixed;left:0;right:0;bottom:var(--happy-kb-bottom,0);height:var(--happy-space-12);pointer-events:none}
