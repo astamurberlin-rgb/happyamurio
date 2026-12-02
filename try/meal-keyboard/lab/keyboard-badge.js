@@ -23,6 +23,9 @@ function nested(){try{return window.self!==window.top}catch(e){return true}}
 function draw(){
  var k=window.HappyKeyboard&&HappyKeyboard.state();
  if(!k){box.textContent='клавиатура: кода нет';return}
+ // Плашка стоит над клавиатурой и там, где числа --happy-kb-* на страницу не пишутся (нет главного экрана с пометкой — Sport).
+ var framed=!!document.querySelector('[data-happy-kb-frame]');
+ box.style.bottom='calc(var(--happy-kb-bottom,'+k.bottom+'px) + 150px)';
  var home=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
  box.textContent=
   'окно '+k.window+' · видно '+k.visible+' · сдвиг '+k.shift+'\n'+
@@ -30,7 +33,7 @@ function draw(){
   'меню '+place(document.querySelector('.dock'),k)+'\n'+
   'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
   'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+'\n'+
-  'экран подогнан: '+(k.held?'да':'нет')+' · поправка '+k.nudge[0]+' / '+k.nudge[1]+'\n'+
+  'экран подогнан: '+(framed?(k.held?'да':'нет'):'здесь не нужно')+' · поправка '+k.nudge[0]+' / '+k.nudge[1]+'\n'+
   'цвет под страницей: '+(k.floor||'нет')+(document.documentElement.hasAttribute('data-happy-kb-strip-only')?' · одна полоса':'')+'\n'+
   (nested()?'во вложенном окне':'страница сама')+(home?' · значок':'')+(k.phone?'':' · не телефон');
 }
