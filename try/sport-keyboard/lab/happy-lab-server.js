@@ -43,7 +43,7 @@ var memoryOnly=false;
 })();
 
 /* ── данные поддельного сервера ── */
-var DEMO={email:'alexey@example.com',password:'Happy-7496!',name:'Алексей Миронов'};
+var DEMO={email:'alexey@example.com',password:'Happy-2820!',name:'Алексей Миронов'};
 function blank(){return {users:[{id:'00000000-0000-4000-8000-00000000a001',email:DEMO.email,password:DEMO.password,confirmed:true,name:DEMO.name,newEmail:''}],tokens:{},mails:[]}}
 var db,rows;
 try{db=JSON.parse(localStorage.getItem(KEY))}catch(e){}

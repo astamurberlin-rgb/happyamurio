@@ -56,7 +56,7 @@ if(!ok){
 }
 })();
 </script>
-<script>window.HAPPY_TRIAL_LOGIN={"email": "alexey@example.com", "password": "Happy-7496!"}</script>
+<script>window.HAPPY_TRIAL_LOGIN={"email": "alexey@example.com", "password": "Happy-2820!"}</script>
 <script src="../lab/happy-lab-server.js"></script>
 <script src="../lab/app-autologin.js" defer></script>
 <script src="../lab/keyboard-badge.js" defer></script><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; media-src 'self' blob: data:; connect-src 'self' https://geqziziycpclhnucnsyx.supabase.co; form-action 'none'; object-src 'none'; base-uri 'none'; script-src 'self' 'unsafe-inline'; worker-src 'self'; frame-src 'self'; img-src 'self' data: blob:"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#8E75E1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Sport проба"><title>Лаборатория · Happy Sport</title>
@@ -3714,6 +3714,8 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
    · основной цвет страницы на это время — тот же цвет низа (проба Астамура в Safari 02.12.2026: одной полосы, лежавшей
      под экранами, телефону не хватило — зона осталась основного цвета). Пометка data-happy-kb-strip-only на <html>
      оставляет одну полосу — так пробуют, хватает ли её.
+   Так только на главном экране. Когда поверх открыт лист или другой слой, и там, где главного экрана с пометкой нет
+   (Sport), цвет не трогаем: зону красит сам телефон.
    Цвет считается из фона, который сейчас на странице (свой у приложения или выбранная тема), — настраивать нечего.
    Градиент туда продлить нельзя. */
 (() => {
@@ -3832,7 +3834,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   // ── цвет под страницей ──
   let strip = null, painted = [];
   function floor(on) {
-    const color = on && document.body ? floorColor() : '';
+    const color = on && document.body && bare() ? floorColor() : '';
     if (strip && color === strip.style.backgroundColor) return;
     // Полоса ставится заново при каждой смене цвета: цвет у неё телефон читает в момент появления.
     strip?.remove();
@@ -3856,6 +3858,21 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     strip.setAttribute('aria-hidden', 'true');
     strip.style.backgroundColor = color;
     document.body.prepend(strip);
+  }
+  // Цвет подкладываем, только когда у нижнего края видимой части виден сам фон приложения — открыт главный экран.
+  // Поверх лежит лист или другой слой (у него свой цвет), либо главного экрана с пометкой у приложения нет (Sport) —
+  // не трогаем: полоса цвета фона легла бы поперёк листа (проба Астамура 02.12.2026, Sport, лист замеров: «странный
+  // синий зазор» и в Safari, и со значка). Там зону под страницей телефон красит сам.
+  function bare() {
+    const main = layers()[0];
+    if (!main) return false;
+    const box = main.getBoundingClientRect();
+    let covered = 0;
+    for (const x of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      const top = document.elementsFromPoint(box.left + box.width * x, box.bottom - 2).find(el => el !== strip);
+      if (top && top !== root && top !== document.body && !main.contains(top)) covered++;
+    }
+    return covered < 3;
   }
   function floorColor() {          // цвет фона страницы у нижнего края видимой части: среднее по пяти точкам
     const hidden = inset ? inset.bottom : 0;                     // клавиатура накрыла низ страницы — берём цвет там, где страница кончается на экране
@@ -3968,6 +3985,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     clearTimeout(releaseTimer);
     fit(event.target);
     if (activeEditor()) begin();
+    if (lowered) floor(true);      // курсор перешёл в другое поле — оно может быть уже в листе
     schedule();
   });
   document.addEventListener('focusout', () => {
