@@ -3843,6 +3843,11 @@ var MealBot=(function(){
     /* блюда «А с Б» нет в базе, а части понятны: не спрашиваю «что именно?» — предлагаю записать по отдельности; пока человек не ответил, ничего не пишу */
     if(m.kind!=='photo'){
       var allEn=ready.concat(asks), cpL=[]; allEn.forEach(function(en){ var cp=en.line.comp; if(cp&&!cp.ok&&cpL.indexOf(cp)<0) cpL.push(cp) });
+      /* Meal 34.52 · «фасоль с киноа 200 г» — у части нет обычной меры («фасоль»), но вес всего блюда назван: часть делит его с остальными,
+         а не уходит в вопрос «сколько?», пока весь вес достаётся второй части (Астамур, 02.12.2026) */
+      if(!m.noAsk) cpL.forEach(function(cp){ if(!cp.total||cp.totDone||cp.lines.length<2) return;
+        var qa=cp.lines.filter(function(l){ return l.ask==='qty'&&l.fid&&l.g>0&&!l.count&&!l.explicit });
+        if(qa.length&&qa.length<cp.lines.length&&cp.lines.every(function(l){ return qa.indexOf(l)>=0||l.fid&&l.g>0&&(!l.ask||l.ask==='meal') })) qa.forEach(function(l){ l.ask=null }) });
       var cp0=cpL.filter(function(cp){ return cp.lines.length>1&&cp.lines.every(function(l){ return l.fid&&l.g>0&&(!l.ask||l.ask==='meal') }) })[0];
       if(cp0) splitTotal(cp0);   // части стали понятны только сейчас («творог» — какой?): названный вес всего блюда — тот же
       if(cp0&&m.noAsk) cp0=null;   // старая диктовка шортката: не предлагать, части уйдут в «не записал» (30.11.2026)
