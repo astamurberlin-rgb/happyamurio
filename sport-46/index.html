@@ -3550,7 +3550,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
    Здесь: пока палец ведёт по слою поверх страницы (лист, затемнение, окно), прокручивается только то,
    что внутри слоя и само умеет прокручиваться, и только пока ему есть куда; дальше жест гасится и
    страница под слоем стоит. Касания вне таких слоёв не трогаем — обычные экраны прокручиваются как раньше.
-   Слои перечислены ниже: листы Day и Meal (.imp), окна Day (.jDlgW, .icLayer), листы и окна Sport (.overlay,
+   Слои перечислены ниже (полный проход по Day, Meal и Sport 02.12.2026 — все слои с position:fixed поверх страницы): листы Day и Meal (.imp), окна Day (.jDlgW, .icLayer), листы и окна Sport (.overlay,
    .exercise-ask, .workout-pop) и лист-раздел Sport (.panel-screen: тренировка, упражнение — Астамур 02.12.2026:
    «по пустому месту вожу вниз-вверх — прокручивается экран за открытой страницей»), общие экраны (.hs-sheet-layer, .hm-dialog-shade), окна Meal (.meal-modal).
    — Claude · 21.11.2026 */
@@ -3558,7 +3558,9 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
  'use strict';
  if(!root.document||root.HappyScrollLock)return;
  const doc=root.document;
- const LAYERS='.imp.on,.jDlgW,.icLayer,.overlay,.panel-screen,.exercise-ask,.workout-pop,.hs-sheet-layer,.hm-dialog-shade,.meal-modal';
+ const LAYERS='.imp.on,.jDlgW,.icLayer,.overlay,.panel-screen,.exercise-ask,.workout-pop,.hs-sheet-layer,.hm-dialog-shade,.meal-modal'
+  // проход по трём приложениям 02.12.2026: остальные слои поверх страницы
+  +',.hs-page,.hm-dialog,.hs-delete-dialog,.hsel-layer,.hm-menu,.ask,.food-counter-editor,.jShot,.jd-dialog,.mlFanScrim,.meal-report,.up-editor,.set-name-menu,.wf-ex-menu';
  let y0=0,x0=0,layer=null;
  function scrollsY(el){
   if(el.scrollHeight<=el.clientHeight+1)return false;
