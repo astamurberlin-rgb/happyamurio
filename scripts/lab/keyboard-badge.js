@@ -28,6 +28,7 @@ function draw(){
   'меню '+place(document.querySelector('.dock'),k)+'\n'+
   'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
   'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+'\n'+
+  'цвет под страницей: '+(k.floor||'нет')+'\n'+
   (nested()?'во вложенном окне':'страница сама')+(home?' · значок':'')+(k.phone?'':' · не телефон');
 }
 function start(){document.body.appendChild(box);draw();setInterval(draw,250);

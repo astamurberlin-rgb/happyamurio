@@ -348,6 +348,52 @@ with sync_playwright() as p:
         out["home_icon"] = "безопасная зона в этом Chromium не подменяется — случай не проверен"
     ctx.close()
 
+    # ── 2в. Цвет под страницей (Астамур, 02.12.2026: «бледно-бордовый фон, который сам Safari дорисовывает… выглядит
+    #       ужасно»; «да, если при разных цветовых темах будет правильно работать»). Пока курсор в поле, у нижнего края
+    #       видимой части лежит полоса цвета низа фона: по ней iPhone красит зону под страницей. Здесь сверяем цвет полосы
+    #       с тем, что на самом деле нарисовано внизу страницы, — без темы и на каждой теме. Берёт ли телефон этот цвет,
+    #       видно только на iPhone ──
+    try:
+        import io
+        from PIL import Image
+    except ImportError:
+        Image = None
+    if Image:
+        ctx = touch_phone(b)
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+        page.add_init_script(FAKE_VIEWPORT)
+        open_meal(page)
+        themes = [["", "без темы"]] + page.evaluate("()=>HappyAppearance.themes.map(t=>[t.id,t.name])")
+        off, floors = [], {}
+        for theme, name in themes:
+            page.evaluate("id=>{HappyAppearance.skin(id);setChat('meal');go('chat')}", theme)
+            page.wait_for_timeout(300)
+            page.locator(TEXT).tap()
+            page.wait_for_timeout(200)
+            page.evaluate("()=>__keyboard(327,327)")
+            page.wait_for_timeout(300)
+            strip = page.evaluate("""()=>{const s=document.querySelector('.happy-kb-floor'),r=s&&s.getBoundingClientRect();
+             return s?{color:s.style.backgroundColor,bottom:r.bottom,width:r.width,height:r.height,first:document.body.firstElementChild===s}:null}""")
+            # что нарисовано внизу страницы: всё, что лежит поверх фона, на миг прячем
+            page.evaluate("()=>{const st=document.createElement('style');st.id='kbBare';st.textContent='body>*:not(.bg){visibility:hidden!important}';document.head.append(st)}")
+            page.wait_for_timeout(60)
+            shot = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
+            page.evaluate("()=>{document.getElementById('kbBare').remove();document.activeElement.blur();__keyboard(0,0)}")
+            page.wait_for_timeout(650)
+            drawn = [shot.getpixel((int(393 * x), SCREEN - 1)) for x in (0.1, 0.3, 0.5, 0.7, 0.9)]
+            drawn = [round(sum(p[i] for p in drawn) / 5) for i in range(3)]
+            said = [int(v) for v in __import__("re").findall(r"\d+", strip["color"])][:3] if strip else []
+            gone = page.evaluate("()=>!document.querySelector('.happy-kb-floor')")
+            floors[name] = {"полоса": said, "нарисовано": drawn}
+            if not (strip and len(said) == 3 and max(abs(a - c) for a, c in zip(said, drawn)) <= 3 and abs(strip["bottom"] - SCREEN) < 1
+                    and strip["width"] == 393 and strip["height"] >= 11 and strip["first"] and gone):
+                off.append(name)
+        out["floor"] = floors
+        check("цвет под страницей: без темы и на каждой из %d тем полоса — цвета низа фона, у нижнего края, после клавиатуры убрана%s"
+              % (len(themes) - 1, "" if not off else " — не так: " + ", ".join(off)), not off and len(themes) > 5)
+        ctx.close()
+
     # ── 3. Встроенное окно другого приложения: клавиатура сжимает само окно ──
     ctx = touch_phone(b)
     page = ctx.new_page()
