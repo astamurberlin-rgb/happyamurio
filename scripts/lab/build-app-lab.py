@@ -8,6 +8,14 @@
 Четвёртое слово --sample-measurements добавляет в лабораторию пример замеров тела (scripts/lab/sample-measurements.js):
 таблица замеров открывается сразу с историей. Тоже только в лабораторной копии.
 
+Слово --keyboard-badge добавляет плашку с цифрами клавиатуры (scripts/lab/keyboard-badge.js) — для пробы на iPhone.
+
+Слово --site-trial делает из лаборатории пробную копию для сайта amurio.app (scripts/lab/site-trial.js): её кладут
+отдельной папкой на сайт, когда нужно проверить то, что видно только настоящей странице в Safari и со значка «Домой».
+Памятью браузера такая копия не пользуется совсем — вход и записи придуманного аккаунта живут до закрытия страницы,
+настоящие приложения на том же сайте она не задевает. Скрипт вставляется в саму страницу, первым. На сайт — по слову
+Астамура; после приёмки папку убрать.
+
 Решение Астамура 17.11.2026: в лаборатории — одно приложение, без выбора из трёх и без входа руками.
 
 ВАЖНО. Вход сам по себе делает только лабораторная копия: скрипт lab/app-autologin.js вставляется в страницу
@@ -21,6 +29,8 @@ import json, os, re, shutil, sys
 NAMES = {'day': 'Day', 'meal': 'Meal', 'sport': 'Sport'}
 app, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
 sample = '--sample-measurements' in sys.argv[4:]
+badge = '--keyboard-badge' in sys.argv[4:]
+trial = '--site-trial' in sys.argv[4:]
 assert app in NAMES, 'приложение: day, meal или sport'
 repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 folder = json.load(open(os.path.join(src, 'shared', 'apps.json'), encoding='utf-8'))[app]['entry'].split('/')[0]
@@ -33,6 +43,8 @@ for part in parts:
 shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'app-autologin.js'), os.path.join(out, 'lab', 'app-autologin.js'))
 if sample:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-measurements.js'), os.path.join(out, 'lab', 'sample-measurements.js'))
+if badge:
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'keyboard-badge.js'), os.path.join(out, 'lab', 'keyboard-badge.js'))
 
 title = 'Лаборатория · Happy ' + NAMES[app]
 page = os.path.join(out, folder, 'index.html')
@@ -40,7 +52,15 @@ s = open(page, encoding='utf-8').read()
 tag = '<script src="../lab/happy-lab-server.js"></script>'
 assert s.count(tag) == 1, 'в странице нет поддельного сервера лаборатории'
 s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script>'
-              + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else ''))
+              + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
+              + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else ''))
+if trial:
+    # Первым в странице и прямо в ней: файл рядом мог бы не загрузиться, и тогда копия работала бы с памятью настоящего сайта.
+    guard = open(os.path.join(repo, 'scripts', 'lab', 'site-trial.js'), encoding='utf-8').read()
+    assert '</script' not in guard
+    head = re.search(r'<head[^>]*>', s)
+    assert head, 'в странице нет <head>'
+    s = s[:head.end()] + '\n<meta name="robots" content="noindex,nofollow">\n<script>' + guard + '</script>' + s[head.end():]
 s = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', s, count=1)
 open(page, 'w', encoding='utf-8').write(s)
 
