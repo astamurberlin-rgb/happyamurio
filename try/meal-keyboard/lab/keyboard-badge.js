@@ -29,7 +29,7 @@ function draw(){
   'не видно: сверху '+k.top+' · снизу '+k.bottom+' · часы '+k.safeTop+' из '+k.safeTopRest+'\n'+
   'меню '+place(document.querySelector('.dock'),k)+'\n'+
   'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
-  'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+' · экран подогнан: '+(k.held&&(k.top||k.bottom)?'да':'нет')+'\n'+
+  'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+' · экран подогнан: '+(k.held?'да':'нет')+'\n'+
   'цвет под страницей: '+(k.floor||'нет')+(document.documentElement.hasAttribute('data-happy-kb-strip-only')?' · одна полоса':'')+'\n'+
   (nested()?'во вложенном окне':'страница сама')+(home?' · значок':'')+(k.phone?'':' · не телефон');
 }

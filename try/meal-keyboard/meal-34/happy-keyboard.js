@@ -48,7 +48,9 @@
   let sighted = navigator.standalone === true || !!window.matchMedia?.('(display-mode: standalone)').matches || remembered();
   let framed = [];               // слои, подогнанные под видимую часть
   let box = null;                // сколько окна не видно: {top, bottom}
-  let held = false;              // идёт работа с полем: экран подогнан под видимую часть
+  let held = false;              // идёт работа с полем: экран можно подгонять под видимую часть
+  let inset = null;              // под что экран подогнан сейчас: {top, bottom} или ничего
+  let windowTells = false;       // здесь клавиатура сжимает само окно
 
   function remembered() { try { return localStorage.getItem(SEEN_KEY) === '1'; } catch (_) { return false; } }
   function remember() {
@@ -103,7 +105,7 @@
     // ещё уходит, когда страница уже открывается заново, — и тогда экран стоит как стоял (Астамур, 02.12.2026:
     // «пляшет даже смайлик загрузки»).
     if (lowered) held = true; else if (!keyboardSeen()) held = false;
-    const fit = held ? box : null;
+    const fit = inset = held && keyboardSeen() ? box : null;
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (fit) {
       root.style.setProperty('--happy-kb-top', fit.top + lost + 'px');
@@ -114,8 +116,14 @@
     }
     root.classList.toggle('happy-kb-seen', held && keyboardSeen());
   }
-  function keyboardSeen() {      // страница видит клавиатуру: сжалась видимая часть или само окно
-    return (!!box && box.top + box.bottom > KEYBOARD_MIN) || tallest - window.innerHeight > KEYBOARD_MIN;
+  function keyboardSeen() {      // страница видит клавиатуру: сжалось само окно или видимая часть
+    // Где клавиатура сжимает само окно (Safari и значок на iOS 26: окно 695 → 365), верим окну: когда клавиатура
+    // уходит, окно возвращается сразу, а видимая часть ещё какое-то время сообщает старые числа (проба Астамура
+    // 02.12.2026: «окно 695 · видно 365» — экран на миг оставался сжатым, внизу была видна полоска).
+    const shrunk = tallest - window.innerHeight > KEYBOARD_MIN;
+    if (shrunk) windowTells = true;
+    if (windowTells) return shrunk;
+    return !!box && box.top + box.bottom > KEYBOARD_MIN;
   }
 
   // ── нижняя зона: скрыта, пока курсор в поле ──
@@ -157,7 +165,7 @@
     document.body.prepend(strip);
   }
   function floorColor() {          // цвет фона страницы у нижнего края видимой части: среднее по пяти точкам
-    const hidden = box && held ? box.bottom : 0;                     // клавиатура накрыла низ страницы — берём цвет там, где страница кончается на экране
+    const hidden = inset ? inset.bottom : 0;                     // клавиатура накрыла низ страницы — берём цвет там, где страница кончается на экране
     for (const el of [document.body, root]) {
       const image = getComputedStyle(el).backgroundImage, w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
       const sum = [0, 0, 0];
@@ -314,7 +322,7 @@
   // «было ровно, а сейчас все кнопки наверх поднимаются»). Поле на таких экранах телефон показывает сам.
   function layers() { return [...document.querySelectorAll('[data-happy-kb-frame]')]; }
   function frame() {
-    const list = box && held ? layers() : [];
+    const list = inset ? layers() : [];
     for (const el of framed) if (!list.includes(el)) el.classList.remove('happy-kb-frame');
     for (const el of list) el.classList.add('happy-kb-frame');
     framed = list;
@@ -372,7 +380,7 @@
     // Подтягиваем поле только на главном экране (он подогнан под видимую часть) и растущее поле; на листах и страницах
     // входа, профиля и целей поле показывает сам телефон, как и раньше.
     const ours = !!field.closest('[data-happy-kb-frame]');
-    if ((ours && (box || tallest - window.innerHeight > 120)) || grows(field)) { const [top, bottom] = visible(); reveal(field, top, bottom, instant); }
+    if ((ours && (inset || tallest - window.innerHeight > 120)) || grows(field)) { const [top, bottom] = visible(); reveal(field, top, bottom, instant); }
   }
   function schedule() { if (!pending) pending = requestAnimationFrame(update); }
 
@@ -447,7 +455,7 @@
   function state() {               // цифры для пробы на телефоне (плашка лаборатории)
     return { open: lowered, seen: keyboardSeen(), trusted: sighted, phone: phone(),
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
-      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held,
+      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset,
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
       safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '' };
   }
