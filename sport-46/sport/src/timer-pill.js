@@ -230,17 +230,20 @@ function tpillSetSide(side){try{localStorage.setItem(TPILL_SIDE_KEY,side);}catch
 // Упражнение на время для кружка — то, до которого докрутили: карточка, что стоит на уровне кружка (последняя, чей
 // верх выше середины кружка). Она на время — кружок виден, нет — спрятан. Между упражнениями на время кружок стоит,
 // меняются только значения (Астамур 02.12.2026: на «Подтягивании» кружок от «Прыжка» выше смотрелся чужим и мигал).
-function tpillIdleEi(){
+function tpillIdleEi(prev=null){
   const w=state.active,p=w?.exercisePlayer;if(!w||(p&&!p.finished&&(p.running||p.elapsed>0)))return null;
   if(document.querySelector('#modal-root .td-root,#modal-root .sheet')||!document.querySelector('.active-workout'))return null;
-  const line=innerHeight-TPILL_LINE_FROM_BOTTOM;
-  let at=null;
-  document.querySelectorAll('.active-workout [data-exercise-card]').forEach(card=>{const r=card.getBoundingClientRect();if(r.height&&r.top<=line)at=card;});
-  if(!at||at.getBoundingClientRect().bottom<0)return null;
-  const ei=Number(at.dataset.exerciseCard),e=w.exercises[ei],body=document.getElementById('exercise-body-'+ei);
-  if(!e||!body||body.hidden||!body.getClientRects().length||!exerciseMetrics(e).includes('seconds'))return null;
-  return ei;
+  const cards=[...document.querySelectorAll('.active-workout [data-exercise-card]')].map(card=>({card,r:card.getBoundingClientRect()})).filter(c=>c.r.height);
+  const timedAt=y=>{let at=null;for(const c of cards)if(c.r.top<=y)at=c;if(!at||at.r.bottom<0)return null;
+    const ei=Number(at.card.dataset.exerciseCard),e=w.exercises[ei],body=document.getElementById('exercise-body-'+ei);
+    return e&&body&&!body.hidden&&body.getClientRects().length&&exerciseMetrics(e).includes('seconds')?ei:null;};
+  // Запас у стыка карточек: решение меняется, только когда стык ушёл от кружка на TPILL_EDGE в любую сторону, —
+  // палец, замерший у стыка, не заставляет кружок мигать (Астамур 02.12.2026).
+  const line=innerHeight-TPILL_LINE_FROM_BOTTOM,above=timedAt(line-TPILL_EDGE),below=timedAt(line+TPILL_EDGE);
+  if((above==null)===(below==null))return below;
+  return prev!=null?(below??above):null;
 }
+const TPILL_EDGE=40;
 // Середина кружка от низа экрана (он стоит над нижней панелью). Число постоянное: если брать место самого кружка,
 // граница сдвигается, когда он появляется, и он мигает.
 const TPILL_LINE_FROM_BOTTOM=136;
@@ -276,7 +279,8 @@ function tpillLeave(pill,side){
   const shown=updateFloatingSetBeforeIdle(root);
   if(shown)return true;
   // Идёт перерыв — виден зелёный виджет перерыва, а не кружок таймера (Астамур 29.11.2026).
-  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi();
+  const prevEi=wasIdle?Number(was.split(':')[1]):null;
+  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi(prevEi);
   if(ei==null){
     if(wasIdle){const pill=root.querySelector('.td-player-pill');if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);root.innerHTML='';root.dataset.signature='';}
     return false;
@@ -289,7 +293,7 @@ function tpillLeave(pill,side){
     if(old){const t=document.createElement('div');t.innerHTML=tdialPlayerPillMarkup(c);tpillMorph(old,t.firstElementChild,true);root.dataset.signature=signature;}
     else{
       root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(true);
-      const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter');setTimeout(()=>pill.classList.remove('tp-enter'),360);}
+      const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter','tp-still');setTimeout(()=>pill.classList.remove('tp-enter'),360);}
     }
   }
   const input=root.querySelector('[data-tdial-pill-time]');if(input)input.value=playerDisplay(c.value,c.down);
