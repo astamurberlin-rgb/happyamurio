@@ -4,7 +4,7 @@
   const field=chat.querySelector('input');
   const send=chat.querySelector('[type=submit]');
   const clear=chat.querySelector('.dc-clear');
-  let pending=null, turn=0, lastMark=null;
+  let pending=null, turn=0, lastMark=null, saidDay=null;
   const copy=x=>JSON.parse(JSON.stringify(x));
   function bubble(content,mine=false){
     const box=document.createElement('div');box.className=mine?'dc-msg dc-mine':'dc-msg';box.textContent=content;
@@ -50,7 +50,7 @@
     ask(ruDate(date) + ' · ' + prompt, [
       {name:'В заметку дня',run:() => {
         if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
-        DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble);
+        DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble, null, null, button);
         done();
       }},
       {name:'Пропустить',run:() => { bubble('Фраза осталась в чате.'); done(); }}
@@ -686,6 +686,18 @@
         else bubble('Не нашёл раздел с этой шкалой. Ничего не записано.');
       } else if (parsed.section && parsed.intents) {
         choose({date, section:parsed.section}, copy(parsed.intents),done);
+      } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
+          !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
+        // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
+        const own = saidDay || original;
+        ask('Записать это в дневник?', [
+          {name:'Да',run:() => {
+            if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+            DayChatText.diary(date,own,{ask,bubble,button});
+            done();
+          }},
+          {name:'Нет',run:() => { bubble('Фраза осталась в чате.'); done(); }}
+        ]);
       } else {
         bubble('Не разобрал, какую отметку поставить. Фраза осталась в чате.');
       }
@@ -841,7 +853,6 @@
     if (found.length > 1) return {message:'Ты назвал два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.'};
     const [f] = found;
     if (f.iso > today) return {message:'Будущий день отметить нельзя. Фраза осталась в чате.'};
-    if (DayChatText.isCommand(answer)) return {text:answer.slice(0, f.start) + ' за ' + f.iso + ' ' + answer.slice(f.end), command:true};
     return {...said(f, f.iso), iso:f.iso};
   }
 
@@ -860,7 +871,7 @@
     clear.hidden = false; field.value = ''; send.disabled = true;
     bubble(answer, true);
     let day = null;
-    if (!chosen && !answer.endsWith('?')) {
+    if (!chosen && !answer.endsWith('?') && !DayChatText.isCommand(answer)) {
       try { day = otherDay(answer); } catch (e) { day = null; }
     }
     if (day?.message) { bubble(day.message); return; }
@@ -869,15 +880,20 @@
       return;
     }
     try {
-      if (DayChatText.handle(day?.command ? day.text : text,ask,bubble,prior,chosen)) { lastCounter=null; return; }
+      if (DayChatText.handle(text,ask,bubble,prior,chosen,button)) { lastCounter=null; return; }
     } catch (e) { bubble(e.message); return; }
     if (DayScaleWords.distress.test(answer)) {
-      bubble('Мне жаль, что тебе сейчас так тяжело. Если есть риск навредить себе, позвони в местную экстренную службу или попроси кого-то рядом побыть с тобой. Твои слова пока в чате.');
+      bubble(DayScaleWords.help + ' Твои слова пока в чате.');
       return;
     }
     try {
       if (chosen && prior?.includes(chosen)) { chosen.run(); return; }
-      if (day?.clock) { processPhrase(day.text, day.clock); return; }
+      if (day?.clock) {
+        // Другой день идёт как «вчера»; в дневник уходят слова человека, а не подставленные.
+        saidDay = answer;
+        try { processPhrase(day.text, day.clock); } finally { saidDay = null; }
+        return;
+      }
       const spoken = DaySpeech.clean(answer);
       if (/^(?:что ты умеешь|помощь)$/u.test(spoken)) {
         const box = bubble('Могу отметить самочувствие, записать текст в дневник или показать сегодняшние отметки.');
@@ -899,17 +915,6 @@
       if (!answer.endsWith('?') && editPhrase(answer)) return;
       if (spoken === 'ты можешь записать настроение') {
         askMood(text,todayISO());
-        return;
-      }
-      if (spoken === 'сегодня был тяжелый день поругался с мамой' && !answer.endsWith('?')) {
-        const owner = DayData.account.current()?.uid, date = todayISO();
-        ask('Записать это в дневник?', [
-          {name:'Да',run:() => {
-            if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
-            DayChatText.handle('Запиши в дневник ' + date + ': ' + text,ask,bubble);
-          }},
-          {name:'Нет',run:() => bubble('Фраза осталась в чате.')}
-        ]);
         return;
       }
       const countDate = spokenDate(DaySpeech.dateHints(answer,DayScaleWords)[0]);
