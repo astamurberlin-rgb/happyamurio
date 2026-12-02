@@ -1,7 +1,7 @@
 """Раздел дня и кнопка «Отметить самочувствие» (с Day 57.6) на настоящей странице Day. Один телефон, придуманный аккаунт.
-Раздел, открытый с экрана дня, сохраняется сам, у шкал и тегов своё время; новое значение шкалы — новая отметка,
-прежнее остаётся в журнале; кнопка «Отметить самочувствие» — каждое «Сохранить» новая запись, раздел не меняется.
-Day 60.3: кнопка сразу открывает раздел «Сейчас», колеса разделов нет — одно «Сохранить» сохраняет и возвращает на главную.
+Раздел, открытый с экрана дня: с Day 62.6–62.7 отметки лежат черновиком, пока не нажат диск «Сохранить в» (раньше раздел
+сохранялся сам); у шкал и тегов своё время; новое значение шкалы — новая отметка, прежнее остаётся в журнале; кнопка «Отметить самочувствие» — каждое «Сохранить» новая запись, раздел не меняется.
+Day 60.3: кнопка сразу открывает раздел «Сейчас»; с Day 62.6 диск «Сохранить в журнал» сохраняет, экран остаётся в «Сейчас».
 Начало Завтрака — время первого продукта из сводки Meal; ручное время Day главнее.
 Day 59: записывать можно после входа; раздел лежит в общем модуле хранения по отметкам (шкала, тег — отдельные записи);
 сводка Meal приходит из его витрины в общем модуле — её пишет настоящий Meal 32 на том же телефоне (вход общий).
@@ -14,6 +14,20 @@ TAG, TAG2 = "Проверка-умывание", "Проверка-устал"
 
 def check(title, ok):
     checks.append((title, bool(ok)))
+
+
+def press_disc(page):
+    """Нажать диск «Сохранить в» как пальцем — в его середину: там поверх диска стоит круглая кнопка меню, она и сохраняет."""
+    at = page.evaluate("()=>{const r=document.getElementById('nowSave').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
+    page.mouse.click(at[0], at[1])
+    page.wait_for_timeout(1200)
+
+
+def wait_disc(page):
+    """Дождаться, пока диск станет «Сохранить…» и поднимется на своё место: он появляется после отметки и выезжает 0,7 с."""
+    ready = wait_for(page, lambda: page.locator("#nowSave").get_attribute("data-dirty") == "true", 5, 100)
+    page.wait_for_timeout(900)
+    return ready
 
 
 with sync_playwright() as p:
@@ -46,18 +60,27 @@ with sync_playwright() as p:
     out["metric"] = metric
     AM = "()=>JSON.parse(JSON.stringify((DB.days[todayISO()]||{}).cp?.am||null))"
 
-    # ── 1. Первый заход через раздел: тег и шкала, без «Сохранить» ──
+    # ── 1. Первый заход через раздел: тег и шкала — черновик, диск «Сохранить в» записывает их в день ──
     page.evaluate("()=>{curDate=todayISO();SelfCare.openSection('am')}")
     page.wait_for_timeout(700)
     page.locator('[data-tag="%s"]' % TAG).first.click()
     page.evaluate("(k)=>{SelfCare.checkinDay().cp.care_current[k]=3;SelfCare.saveCheckin()}", metric)
     page.wait_for_timeout(900)
+    DRAFT = "()=>JSON.parse(JSON.stringify(SelfCare.data().wheelDrafts?.[todayISO()]?.am||null))"
+    draft = page.evaluate(DRAFT)
+    out["draft_before_save"] = draft
+    check("отметки лежат черновиком, в день ещё не записаны",
+          draft and draft.get("dirty") and draft["checkpoint"].get(metric) == 3 and draft["checkpoint"].get("tags", {}).get(TAG) and page.evaluate(AM) is None)
+    check("диск внизу — «Сохранить в»", page.locator("#nowSave").get_attribute("data-dirty") == "true" and page.locator("#nowSave").get_attribute("aria-label") == "Сохранить в")
+    press_disc(page)
     am1 = page.evaluate(AM)
     out["am_after_first_visit"] = am1
-    check("раздел сохранился сам: тег и шкала на месте", am1 and am1.get("tags", {}).get(TAG) and am1.get(metric) == 3)
+    check("диск сохранил раздел: тег и шкала на месте", am1 and am1.get("tags", {}).get(TAG) and am1.get(metric) == 3)
     check("у тега и шкалы время 09:00", am1 and am1.get("tagAt", {}).get(TAG) == "09:00" and (am1.get("at", {}).get(metric) or {}).get("t") == "09:00")
-    check("кнопка внизу — диктовка, а не «Сохранить»", page.locator("#nowSave").get_attribute("data-dirty") == "false")
-    check("черновика нет", not page.evaluate("()=>JSON.stringify(SelfCare.data().wheelDrafts?.[todayISO()]?.am||null)!=='null'"))
+    out["after_first_save"] = {"disc": page.locator("#nowSave").get_attribute("data-dirty"), "draft": page.evaluate(DRAFT),
+                               "screen": page.evaluate("()=>document.querySelector('.screen.on')?.dataset.screen")}
+    check("после сохранения черновика нет, диск снова не «Сохранить»",
+          out["after_first_save"]["draft"] is None and out["after_first_save"]["disc"] == "false")
     page.evaluate("()=>SelfCare.closeCurrent()")
     page.wait_for_timeout(500)
 
@@ -69,6 +92,7 @@ with sync_playwright() as p:
     page.evaluate("(k)=>{const c=SelfCare.checkinDay().cp.care_current;c[k]=2;SelfCare.saveCheckin();c[k]=1;SelfCare.saveCheckin()}", metric)
     page.locator('[data-tag="%s"]' % TAG2).first.click()
     page.wait_for_timeout(900)
+    press_disc(page)
     am2 = page.evaluate(AM)
     out["am_after_second_visit"] = am2
     check("новое значение шкалы 1 со временем 14:05", am2[metric] == 1 and am2["at"][metric]["t"] == "14:05")
@@ -90,9 +114,8 @@ with sync_playwright() as p:
     check("форма кнопки открывается пустой", empty)
     for i in range(2):
         page.evaluate("(k)=>{const c=SelfCare.checkinDay().cp.care_current;c[k]=4;SelfCare.saveCheckin()}", metric)
-        page.wait_for_timeout(200)
-        page.click("#nowSave")          # Day 60.3: колеса разделов нет — одно нажатие сохраняет и возвращает на главную
-        page.wait_for_timeout(1200)
+        wait_disc(page)
+        press_disc(page)                # диск «Сохранить в журнал»: одно нажатие — одна запись
         if i == 0:
             page.evaluate("()=>{window.__hm='15:10';SelfCare.open('mood')}")
             page.wait_for_timeout(700)
@@ -100,7 +123,8 @@ with sync_playwright() as p:
     recs = page.evaluate("()=>(DB.days[todayISO()].care?.checkins||[]).map(x=>({time:x.time,key:x.sectionKey||null}))")
     out["button_records"] = recs
     check("два «Сохранить» — две новые записи в журнале", after_n == before_n + 2)
-    check("после «Сохранить» — главная", page.evaluate("()=>document.querySelector('.screen.on')?.dataset.screen") == "day")
+    check("после «Сохранить» экран остаётся в «Сейчас», диск снова не «Сохранить»",
+          page.evaluate("()=>document.getElementById('cpName').textContent") == "Сейчас" and page.locator("#nowSave").get_attribute("data-dirty") == "false")
     check("записи кнопки — раздел «Сейчас», а не раздел по времени суток", all(r["key"] in (None, "care_current") for r in recs[-2:]))
     check("в «Ленте дня» — «Отметка дня»", page.evaluate("()=>SelfCare.journalEvents(todayISO()).filter(e=>e.title==='Отметка дня').length") >= 2)
     check("значения разделов кнопка не меняла", page.evaluate("()=>JSON.stringify(DB.days[todayISO()].cp)") == before_cp)
@@ -124,8 +148,11 @@ with sync_playwright() as p:
     meal.evaluate("()=>{day(curDate).items.find(x=>x.id==='i-am-1').t='08:05';save();renderAll()}")
     wait_for(page, lambda: page.evaluate("()=>secTime(todayISO(),'am').t") == "08:05" and page.inner_text("#cpTimeTxt") == "08:05", 8, 200)
     check("в Meal поменяли время — в Day сразу 08:05, без перезагрузки", page.evaluate("()=>secTime(todayISO(),'am').t") == "08:05" and page.inner_text("#cpTimeTxt") == "08:05")
+    page.bring_to_front()      # диск выезжает анимацией, а она идёт только в открытой вкладке (последней открыта вкладка Meal)
     page.evaluate("()=>{const i=document.getElementById('cpTimeIn');i.value='07:45';i.dispatchEvent(new Event('change',{bubbles:true}))}")
     page.wait_for_timeout(900)
+    check("своё время раздела — тоже черновик до диска «Сохранить в»", wait_disc(page))
+    press_disc(page)
     page.evaluate("()=>SelfCare.closeCurrent()")
     page.wait_for_timeout(500)
     st = page.evaluate("()=>secTime(todayISO(),'am')")
