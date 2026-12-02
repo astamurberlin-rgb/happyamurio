@@ -152,6 +152,10 @@ with sync_playwright() as p:
     check("окно Claude: переписка прокручена к последнему сообщению, оно над строкой ввода",
           opened_kb["end"] <= 2 and opened_kb["last"][1] <= opened_kb["comp"][0] + 1)
     page.screenshot(path=SHOTS + "meal_keyboard_claude.png")
+    frame.evaluate("()=>toast('придуманная подсказка')")
+    page.wait_for_timeout(400)
+    tip = frame.evaluate("()=>{const r=document.querySelector('.toast').getBoundingClientRect(),c=document.querySelector('.mlCompRow').getBoundingClientRect();return [r.bottom,c.top]}")
+    check("окно Claude: подсказка при клавиатуре встаёт над строкой ввода, а не поверх неё", tip[0] <= tip[1])
     page.keyboard.type("проверка")
     page.wait_for_timeout(2500)   # дольше любых ожиданий: меню не должно вернуться само, пока курсор в поле
     typed = on_screen()
@@ -249,6 +253,10 @@ with sync_playwright() as p:
     check("Safari: переписка занимает всё место до строки ввода и прокручена к последнему сообщению",
           covered["end"] <= 2 and covered["last"][1] <= covered["comp"][0] + 1 and covered["comp"][0] - covered["log"][1] <= 24)
     page.screenshot(path=SHOTS + "meal_keyboard_safari.png")
+    page.evaluate("()=>toast('придуманная подсказка')")
+    page.wait_for_timeout(400)
+    tip = page.evaluate("()=>{const r=document.querySelector('.toast').getBoundingClientRect();return [r.top,r.bottom]}")
+    check("Safari: подсказка при клавиатуре встаёт над строкой ввода, а не поверх неё", 0 <= tip[0] and tip[1] <= covered["row"][0])
     page.evaluate("k=>__keyboard(k,250)", KEYBOARD)   # телефон сдвинул видимую часть на 250
     page.wait_for_timeout(400)
     panned = visible()

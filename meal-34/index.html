@@ -3840,9 +3840,9 @@ function erSigned(d){ d=Math.round(d); return d>0?'+'+d:d<0?'−'+(-d):'0' }
    разбор на правилах: что понял, что поправил, что уточнить. «Подобрать» в конце —
    всё сказанное разом уходит в шторку «Подобрано». Окна ввода на главном больше нет. */
 var TA=document.getElementById('mlText'), PH=document.getElementById('mlPhoto');
-var composer=document.getElementById('mlComp'), chatLog=document.getElementById('mlChat');
+var composer=document.getElementById('mlComp');
 new ResizeObserver(function(){
-  if(composer.offsetHeight)chatLog.style.setProperty('--composer-height',composer.offsetHeight+'px');
+  if(composer.offsetHeight)document.documentElement.style.setProperty('--composer-height',composer.offsetHeight+'px');   // на всей странице: по нему встают и переписка, и подсказка над строкой ввода
 }).observe(composer);
 /* два разговора в одной шторке: «Что съел» (еда в дневник) и «Рецепт» (совет или свой рецепт) */
 function newChat(kind){ return kind==='recipe'?{kind:'recipe',msgs:[],draft:{name:'',lines:[]},busy:0,seq:0,shown:[],ask:''}:
