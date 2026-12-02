@@ -68,6 +68,21 @@
     return r.width > 0 || r.height > 0;
   }
 
+  // ── полоса с часами ──
+  // У значка на экране «Домой» страница идёт под полосу с часами, и экраны отступают сверху на безопасную зону.
+  // При клавиатуре телефон сдвигает видимую часть, и безопасная зона сверху у страницы обнуляется, хотя часы на месте
+  // (проба Астамура со значка 02.12.2026: заголовок чата заехал под часы). Помним зону в покое и возвращаем потерянное.
+  let gauge = null, restSafeTop = 0, lost = 0;
+  function safeTop() {
+    if (!gauge && document.body) {
+      gauge = document.createElement('div');
+      gauge.setAttribute('aria-hidden', 'true');
+      gauge.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+      document.body.appendChild(gauge);
+    }
+    return gauge ? parseFloat(getComputedStyle(gauge).paddingTop) || 0 : 0;
+  }
+
   // ── видимая часть окна ──
   function measure() {
     if (window.innerWidth !== tallestWidth) { tallestWidth = window.innerWidth; tallest = window.innerHeight; }   // повернули телефон
@@ -78,8 +93,11 @@
       const bottom = Math.max(0, Math.round(root.clientHeight - viewport.offsetTop - viewport.height));
       if (top + bottom > 1) box = { top, bottom };
     }
+    const safe = safeTop();
+    if (!box) restSafeTop = safe;
+    lost = box ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (box) {
-      root.style.setProperty('--happy-kb-top', box.top + 'px');
+      root.style.setProperty('--happy-kb-top', box.top + lost + 'px');
       root.style.setProperty('--happy-kb-bottom', box.bottom + 'px');
     } else {
       root.style.removeProperty('--happy-kb-top');
@@ -172,7 +190,7 @@
   function visible() {
     if (!viewport) return [0, window.innerHeight];
     const top = viewport.pageTop + root.getBoundingClientRect().top;
-    return [top, top + viewport.height];
+    return [top + lost, top + viewport.height];
   }
 
   // ── слои под видимую часть ──
@@ -318,7 +336,8 @@
     return { open: lowered, seen: keyboardSeen(), trusted: sighted, phone: phone(),
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
       shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0,
-      seenAt: visible().map(Math.round) };   // seenAt — верх и низ видимой части в числах страницы
+      seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
+      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop) };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };

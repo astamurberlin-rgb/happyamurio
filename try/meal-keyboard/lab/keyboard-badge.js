@@ -24,7 +24,7 @@ function draw(){
  var home=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
  box.textContent=
   'окно '+k.window+' · видно '+k.visible+' · сдвиг '+k.shift+'\n'+
-  'не видно: сверху '+k.top+' · снизу '+k.bottom+'\n'+
+  'не видно: сверху '+k.top+' · снизу '+k.bottom+' · часы '+k.safeTop+' из '+k.safeTopRest+'\n'+
   'меню '+place(document.querySelector('.dock'),k)+'\n'+
   'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
   'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+'\n'+
