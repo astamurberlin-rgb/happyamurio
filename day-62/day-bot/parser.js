@@ -66,7 +66,7 @@ const DaySpeech=(()=>{
     const matches=[];
     const namesOf=metric=>[metric.t,...(w.metrics[metric.k]||[])];
     const namedMetrics=metrics.filter(m=>namesOf(m).some(n=>has(text,n)));
-    const known=w.knownScales.find(item=>[item.name,...item.aliases].some(n=>has(text,n)));
+    const known=w.knownScales.find(item=>[item.name,...item.aliases].some(n=>has(text,n))||item.pattern?.test(text));
     if(known&&!namedMetrics.length)return {unconfigured:known.name};
     if(namedMetrics.length===1){
       const metric=namedMetrics[0], rest=without(without(text,namesOf(metric)),w.fillers);

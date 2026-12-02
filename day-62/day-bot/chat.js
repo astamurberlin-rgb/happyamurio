@@ -1003,6 +1003,27 @@
     return 'За сегодня в журнале пока нет отметок';
   }
 
+  /* 02.12 (Астамур): голое «мне плохо» — что именно плохо, кнопками по шкалам «Сейчас», и путь к специалисту. */
+  function askUnwell(answer) {
+    const date = todayISO(), now = DayChatMarks.current();
+    const scales = DB.metrics.filter(m => now.scales?.includes(m.k));
+    ask(DayScaleWords.unwellAsk, [
+      ...scales.map(m => ({name:m.t, run:() => processPhrase(m.t)})),
+      {name:'В дневник', run:() => DayChatText.diary(date, answer, {ask,bubble,button})}
+    ]);
+  }
+  /* «Что делать с тревогой?» — советов нет; шкалу из фразы можно отметить. */
+  function noAdvice(spoken) {
+    const metric = DB.metrics.find(m => [m.t,...(DayScaleWords.metrics[m.k] || [])]
+      .some(n => new RegExp('(?:^|\\s)' + DaySpeech.clean(n) + '(?=\\s|$)','u').test(spoken)));
+    const tail = ' Если есть риск для жизни или здоровья, обратись к специалисту. Экстренная помощь: 112.';
+    if (!metric) { bubble('Советов не даю.' + tail); return; }
+    ask('Советов не даю. Отметить «' + metric.t + '»?' + tail, [
+      {name:'Отметить', run:() => processPhrase(metric.t)},
+      {name:'Не надо', run:() => bubble('Ничего не записал.')}
+    ]);
+  }
+
   function askMood(text, date) {
     const owner = DayData.account.current()?.uid;
     const current = DayChatMarks.current();
@@ -1106,13 +1127,26 @@
         return;
       }
       if (/^(?:привет|здравствуй|добрый день)$/u.test(spoken)) { bubble('Привет! Расскажи, как ты. Например: «нет сил» или «выпил кофе».'); return; }
-      if (/^(?:какая погода|какая сегодня погода|покажи погоду)$/u.test(spoken)) {
+      if (DayScaleWords.askHelp.test(spoken)) {
+        const box = bubble('Чем помочь? Например: «нет сил» или «выпил кофе».');
+        button(box,'Примеры фраз',() => go('day-chat-rules'));
+        return;
+      }
+      if (DayScaleWords.unwell.test(spoken)) { askUnwell(answer); return; }
+      if (DayScaleWords.advice.test(spoken)) { noAdvice(spoken); return; }
+      if (DayScaleWords.wellNote.test(spoken)) {
+        DayChatText.handle('Запиши в заметку дня ' + todayISO() + ': ' + answer, ask, bubble, null, null, button);
+        lastSaved = {kind:'text'};
+        return;
+      }
+      if (DayScaleWords.weatherSaid.test(spoken)) { bubble('Я помогаю вести дневник самочувствия.'); return; }
+      if (DayScaleWords.weather.test(spoken)) {
         bubble('Я помогаю вести дневник самочувствия. Погоду здесь посмотреть нельзя.');
         return;
       }
       if (!answer.endsWith('?') && fixDurationPhrase(answer)) return;
       if (!answer.endsWith('?') && editPhrase(answer)) return;
-      if (spoken === 'ты можешь записать настроение') {
+      if (DayScaleWords.moodAsk.test(spoken)) {
         askMood(text,todayISO());
         return;
       }
