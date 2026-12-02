@@ -556,6 +556,9 @@ var MealBot=(function(){
       if(recent) candidate=FOODS[recent.fid];
       if(!candidate||norm(candidate.n)!==norm(hit.insteadOf)) return;
     }
+    if(hit.keepIf&&l.st==='ok'&&FOODS[l.fid]&&actRx(hit.keepIf).test(norm(FOODS[l.fid].n))){
+      l.fixedDish=!!hit.fixedDish; l.bls=0; l.pin=hit.rule; return;
+    }
     var id=pinFid(hit.name)||(hit.fallback&&pinFid(hit.fallback)); if(!id) return;
     if(hit.fixedDish) l.fixedDish=true;
     if(l.fid===id&&l.st==='ok'&&!l.bls) return;
@@ -3571,7 +3574,12 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var kq=knowAsk(raw); if(kq) return kq }   // «суп третий день ещё годится», «где хранить бананы» — справочник без «как / почему»
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var fa=fruitAsk(raw); if(fa) return fa }   // «сочная ягодка с одной косточкой» — по описанию не угадывать (словарь unknown_fruit, 27.11.2026)
     if(SP&&m.kind!=='photo'&&!asked){
+      var beforePortion=raw;
       portionForms.forEach(function(rule){ raw=String(raw).replace(rule.pattern,rule.to) });
+      if(raw!==beforePortion&&portionData.portion_names){
+        if(typeof MealBotWords!=='undefined') raw=MealBotWords.apply(' '+raw+' ').trim();
+        raw=raw.replace(/[а-яё]+/gi,function(word){ return portionData.portion_names[word.toLowerCase()]||word });
+      }
       var cooked=cookedPortion&&cookedPortion.exec(nrm(raw).trim());
       if(cooked&&sim(cooked[1].split(' ')[0],cooked[4])>=1.8) raw=cooked[2]+' '+cooked[1]+' '+cooked[3];
       var attached=attachedWaste&&attachedWaste.exec(raw);
