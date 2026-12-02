@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days');
-const sequential=editing||otherDays||process.argv.includes('--user50');
-const setName=editing?'edit':otherDays?'days':'user50';
+const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), notes=process.argv.includes('--notes');
+const sequential=editing||otherDays||notes||process.argv.includes('--user50');
+const setName=editing?'edit':otherDays?'days':notes?'notes':'user50';
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
 const html=read('index.html');
@@ -125,7 +125,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
       for(const [key,minutes] of Object.entries(day.cnt||{})){if(minutes>0)events.push([date,'Счётчики',result.counters.find(t=>t.k===key).t,minutes]);}
       if(day.note)events.push([date,'День','Заметка',day.note]);
     }
-    for(const e of result.selfCare?.entries||[])events.push([e.date||e.d,'Дневник',e.text]);
+    for(const e of result.selfCare?.entries||[]){events.push([e.date||e.d,'Дневник',e.text]);for(const a of e.additions||[])events.push([a.date,'Дневник · дописано',a.text]);}
     return events;
   }
   if(sequence){
@@ -138,8 +138,14 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
       const first={reply:grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
       const id=index+1;
       const result={...changes(before,first),wrote:first.wrote};
-      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=editing?[3,12,18,20]:otherDays?[9,10]:[50];
+      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const undone=editing?[3,12,18,20]:otherDays?[9,10]:notes?[1,6,8,10,11,12,13]:[50];
+      // Ответ текстом на вопрос бота: «Хочу записать в дневник» → следующее сообщение.
+      const typed=notes?{13:'Сходил в бассейн'}:{};
+      if(typed[id]){
+        await respond(typed[id]);
+        result.then=changes(first.saved,{reply:grab().at(-1),saved:persisted()});
+      }
       const choice=options[id];
       if(choice){
         await press(choice);
@@ -177,7 +183,7 @@ try{
     const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
     const ids=await trial([setName],phrases);
     assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
-    console.log(`${editing?'Поправки записей':otherDays?'Другой день':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
+    console.log(`${editing?'Поправки записей':otherDays?'Другой день':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;
