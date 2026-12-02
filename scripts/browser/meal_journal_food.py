@@ -4,12 +4,19 @@
 В дневнике: эспрессо, тёмный шоколад и бразильский орех USDA, чай сэнтя MEXT, хлеб BLS. Проверяется: строки журнала
 «Кофеин», «Теобромин», «Селен» — числа базы на порцию; внизу, в «Пользовательских свойствах», тех же веществ нет
 по-английски; карточка шоколада показывает «Кофеин» строкой в своей группе; калории и БЖУ продукта BLS — числа базы
-без округления. Американо («Домашние блюда» 1.2) проверяется, только если он есть в каталоге. Без ошибок на странице."""
+без округления. Американо («Домашние блюда» 1.2) проверяется, только если он есть в каталоге. Свой продукт: поле
+«Кофеин» из редактора идёт в строку журнала.
+Порция 2 (02.12.2026): вещества баз без своей строки — витамин K1, альфа-токоферол, витамин A (RAE), цистин в «Метионин + цистеин»,
+отдельные жирные кислоты. Новое не стоит вперемешку с основными строками (слова Астамура 02.12.2026): в конце группы — свёрнутые
+списки «Формы витаминов», «Отдельные жирные кислоты», «Каротиноиды и стерины», одиночные вещества — в «Прочем». Строка видна, только
+если вещество было в съеденном; служебные показатели (зола, кДж, МЕ) в журнал не идут и остаются в карточке продукта. Без ошибок
+на странице."""
 from common import *
 
 out, errors, checks = {}, [], []
 ESPRESSO, CHOCOLATE, BRAZIL, SENCHA, BREAD = "usda:171891", "usda:170273", "usda:170569", "mext:16037", "bls:B121000"
-ITEMS = [[ESPRESSO, 60], [CHOCOLATE, 30], [BRAZIL, 10], [SENCHA, 200], [BREAD, 60]]
+SALMON, SPINACH = "usda:173686", "usda:168462"   # лосось и шпинат USDA: жирные кислоты, цистин, витамин K1 (порция 2)
+ITEMS = [[ESPRESSO, 60], [CHOCOLATE, 30], [BRAZIL, 10], [SENCHA, 200], [BREAD, 60], [SALMON, 150], [SPINACH, 100]]
 
 
 def check(title, ok):
@@ -33,7 +40,7 @@ with sync_playwright() as p:
     if not meal.evaluate("()=>MealSources.enabled(DB,'USDA')"):
         meal.evaluate("()=>go('settings')"); meal.wait_for_timeout(500)
         meal.evaluate("()=>document.getElementById('mealSource-USDA').click()"); meal.wait_for_timeout(700)
-    check("каталоги USDA и MEXT открылись", wait_for(meal, lambda: meal.evaluate("(ids)=>ids.every(id=>!!FOODS[id])", [ESPRESSO, CHOCOLATE, BRAZIL, SENCHA]), 60))
+    check("каталоги USDA и MEXT открылись", wait_for(meal, lambda: meal.evaluate("(ids)=>ids.every(id=>!!FOODS[id])", [ESPRESSO, CHOCOLATE, BRAZIL, SENCHA, SALMON, SPINACH]), 60))
     wait_for(meal, lambda: meal.evaluate("()=>typeof HOME!=='undefined'&&HOME&&HOME.done"), 20, 300)
     meal.wait_for_timeout(800)
     americano = meal.evaluate("()=>!!BLS_BY['ZCF01']")
@@ -58,6 +65,49 @@ with sync_playwright() as p:
     out["custom_len"] = len(custom)
     check("внизу нет тех же веществ по-английски (Caffeine, Theobromine, Selenium, Choline, Lycopene, Phytosterols)",
           not any(w in custom for w in ["Caffeine", "Theobromine", "Selenium", "Choline", "Lycopene", "Lutein", "Phytosterols", "Селен\n", "Ниациновые эквиваленты"]))
+    # порция 2: вещества баз без своей строки журнала
+    src = meal.evaluate("""(a)=>{const raw=(id,k)=>{const f=FOODS[id].composition.fields.find(x=>x.key===k);return f&&f.status==='value'?f.value:null};
+      const sum=(key)=>a.items.reduce((s,[id,g])=>{const v=MealProducts.value(FOODS[id],key,blsVal);return v==null?s:s+v*g/100},0);
+      return {k1:raw(a.sp,'prop:usda:1185'),cys:raw(a.sa,'prop:usda:1216'),cysV:MealProducts.value(FOODS[a.sa],'cys_',blsVal),pal:raw(a.sa,'prop:usda:1265'),
+        sumK1:sum('vK1'),sumPal:sum('fa16_0'),v:{vK1:JR_DATA.v.vK1,pal:JR_DATA.v.fa16_0,atoc:JR_DATA.v.atoc,rae:JR_DATA.v.vArae,met:JR_DATA.v.met,fola:JR_DATA.v.fola,taur:JR_DATA.v.taur,bet:JR_DATA.v.bet}}}""",
+      {"items": items, "sp": SPINACH, "sa": SALMON})
+    out["p2"] = src
+    check("витамин K1: у шпината USDA 483 мкг на 100 г, строка журнала равна сумме по продуктам", src["k1"] == 483 and near(src["v"]["vK1"], src["sumK1"]) and src["v"]["vK1"] >= 483)
+    check("цистин лосося USDA (0,213 г) читается как цистеин, и «Метионин + цистеин» из еды USDA — число", src["cys"] == 0.213 and src["cysV"] == 0.213 and src["v"]["met"] is not None and src["v"]["met"] > 1)
+    check("альфа-токоферол и витамин A (RAE) из еды — числа", (src["v"]["atoc"] or 0) > 0 and (src["v"]["rae"] or 0) > 0)
+    check("пальмитиновая кислота: строка равна сумме по продуктам", src["pal"] is not None and near(src["v"]["pal"], src["sumPal"]) and src["v"]["pal"] > 0)
+    meal.evaluate("()=>{JR_OPEN={vit:true};JR_SUB_OPEN={};renderJournal()}"); meal.wait_for_timeout(400)
+    vit = meal.locator(".jrGroup.open").first.inner_text().replace("\xa0", " ")
+    check("«Формы витаминов» свёрнуты: заголовок в конце «Витаминов», среди основных строк нового нет",
+          "Формы витаминов" in vit and vit.index("Формы витаминов") > vit.index("Холин") and not meal.locator("#jrSubBody-vit").is_visible()
+          and not any(w in vit for w in ["Витамин K1", "Альфа-токоферол", "Витамин A (RAE)", "Ретинол"]))
+    meal.locator('[data-jr-sub="vit"]').click(); meal.wait_for_timeout(400)
+    forms = meal.locator("#jrSubBody-vit").inner_text().replace("\xa0", " ") if meal.locator("#jrSubBody-vit").is_visible() else ""
+    out["forms"] = forms.replace("\n", " | ")[:600]
+    check("по нажатию открываются «Витамин K1 — филлохинон», «Альфа-токоферол» и «Витамин A (RAE)»", all(w in forms for w in ["Витамин K1 — филлохинон", "Альфа-токоферол", "Витамин A (RAE)"]))
+    check("вещества с нулём в съеденном нет строкой: «Фолиевая кислота» скрыта", src["v"]["fola"] == 0 and "Фолиевая кислота" not in forms)
+    check("вещества, которого в съеденном не было, нет строкой: «Таурин» в «Прочем» скрыт", src["v"]["taur"] is None and "Таурин" not in etc)
+    check("одиночное вещество стоит строкой в «Прочем»: «Бетаин» с числом", (src["v"]["bet"] or 0) > 0 and "Бетаин" in etc)
+    meal.evaluate("()=>{JR_OPEN={fat:true};renderJournal()}"); meal.wait_for_timeout(400)
+    fat = meal.locator(".jrGroup.open").first.inner_text().replace("\xa0", " ")
+    check("«Отдельные жирные кислоты» свёрнуты: заголовок есть, кислот не видно", "Отдельные жирные кислоты" in fat and meal.locator("#jrSubBody-fat").count() == 1 and not meal.locator("#jrSubBody-fat").is_visible())
+    meal.locator('[data-jr-sub="fat"]').click(); meal.wait_for_timeout(400)
+    fa = meal.locator("#jrSubBody-fat").inner_text().replace("\xa0", " ") if meal.locator("#jrSubBody-fat").is_visible() else ""
+    out["fa"] = fa.replace("\n", " | ")[:600]
+    check("по нажатию список открывается: «Пальмитиновая 16:0» и «Олеиновая 18:1» с числами", "Пальмитиновая 16:0" in fa and "Олеиновая 18:1" in fa)
+    meal.evaluate("()=>{JR_OPEN={phy:true};renderJournal()}"); meal.wait_for_timeout(400)
+    phy = meal.locator(".jrGroup.open").first.inner_text().replace("\xa0", " ")
+    out["phy"] = phy.replace("\n", " | ")[:600]
+    check("«Каротиноиды и стерины» свёрнуты в конце «Фитонутриентов»: стеринов среди основных строк нет",
+          "Каротиноиды и стерины" in phy and not meal.locator("#jrSubBody-phy").is_visible() and "ситостерин" not in phy and "Альфа-каротин" not in phy)
+    custom2 = meal.evaluate("()=>{const n=document.getElementById('jrCustomProperties');return n&&!n.hidden?n.innerText:''}")
+    check("внизу журнала нет служебных показателей и жирных кислот по-английски (Ash, Energy, Vitamin A, IU, SFA 16:0, Retinol)",
+          not any(w in custom2 for w in ["Ash", "Energy", "Carbohydrate, by difference", "Vitamin A, IU", "SFA 16:0", "Retinol", "Cystine", "Зола"]))
+    meal.evaluate("(fid)=>MealControls.product({fid:fid,g:100})", SALMON); meal.wait_for_timeout(800)
+    cards2 = meal.evaluate("()=>[...document.querySelectorAll('.happy-card')].map(x=>x.innerText.replace(/\\u00a0/g,' '))")
+    extra2 = [c for c in cards2 if c.startswith("Дополнительные показатели источника")]
+    check("карточка лосося: «Пальмитиновая 16:0» в своей группе, зола осталась в «Дополнительных показателях источника»",
+          any("Пальмитиновая 16:0" in c for c in cards2 if not c.startswith("Дополнительные")) and bool(extra2) and "Ash" in extra2[0] and "SFA 16:0" not in extra2[0])
     # карточка продукта: кофеин — строкой в «Других веществах», а не в «Дополнительных показателях источника»
     meal.evaluate("(fid)=>MealControls.product({fid:fid,g:100})", CHOCOLATE); meal.wait_for_timeout(800)
     cards = meal.evaluate("()=>[...document.querySelectorAll('.happy-card')].map(x=>x.innerText.replace(/\\u00a0/g,' '))")
@@ -74,6 +124,24 @@ with sync_playwright() as p:
         am = meal.evaluate("()=>({k:FOODS['bls:ZCF01'].k,caf:blsVal('ZCF01','caf'),theo:blsVal('ZCF01','theo')})")
         out["americano"] = am
         check("американо: 0,34 ккал и 36,3 мг кофеина на 100 г — стакан 350 г даёт 1 ккал, а не 0", near(am["k"], 0.3429, 0.001) and am["caf"] == 36.3 and am["theo"] == 0)
+    # свой продукт: «Кофеин» добавляется полем в редакторе, и число идёт в строку журнала (решение Астамура 02.12.2026:
+    # кофеин не присваиваем — показываем там, где он есть в источнике; у своего продукта источник — сам человек)
+    meal.evaluate("()=>MealProductEditor.create('Мой энергетик')"); meal.wait_for_timeout(800)
+    meal.locator('[data-up="library"]').click(); meal.wait_for_timeout(500)
+    meal.fill('#upLibraryQ', 'кофеин'); meal.wait_for_timeout(500)
+    found = meal.locator('#upLibraryResults').inner_text().replace("\xa0", " ")
+    check("редактор своего продукта: в свойствах находится «Кофеин», мг", "Кофеин" in found and "мг" in found)
+    meal.locator('#upLibraryResults [data-up="add-property"]').first.click(); meal.wait_for_timeout(600)
+    meal.evaluate("""()=>{const n=[...document.querySelectorAll('[data-field]')].find(x=>/Кофеин/.test(x.innerText));const i=n.querySelector('input[data-row="value"]');
+      i.value='32';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}""")
+    meal.wait_for_timeout(300); meal.locator('[data-up="save"]').last.click(); meal.wait_for_timeout(1500)
+    own = meal.evaluate("""()=>{const f=(DB.foods||[]).find(x=>x.n==='Мой энергетик');if(!f)return null;
+      day(curDate).items.push({id:'i'+MealData.id(),sec:'am',fid:f.id,q:250,u:'г',g:250,t:'09:30'});save();jrRefresh();
+      return {per100:MealProducts.value(f,'caf',blsVal),journal:JR_DATA.v.caf}}""")
+    out["own"] = own
+    check("свой продукт с кофеином 32 мг на 100 г: 250 г прибавляют к строке журнала 80 мг", bool(own) and own["per100"] == 32 and near(own["journal"], caf + 80))
+    custom = meal.evaluate("()=>{const n=document.getElementById('jrCustomProperties');return n&&!n.hidden?n.innerText:''}")
+    check("кофеин своего продукта не повторяется внизу, в «Пользовательских свойствах»", "Кофеин" not in custom and "Caffeine" not in custom)
     check("на странице нет ошибок", not errors)
     out["errors"] = errors
     b.close()

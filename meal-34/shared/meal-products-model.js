@@ -19,10 +19,39 @@ var ALIAS={
  se:['мкг',[['prop:usda:1103'],['prop:kfct:B11000'],['prop:mext:selenium']]],
  trans:['г',[['prop:usda:1257'],['prop:kfct:E10900'],['prop:dessert:trans_fat']]],
  lyc:['мг',[['prop:usda:1122']]],lut:['мг',[['prop:usda:1123']]],phst:['мг',[['prop:usda:1283']]],
- b3ne:['мг',[['prop:kfct:C20301'],['prop:mext:niacin_equiv',1]]]
+ b3ne:['мг',[['prop:kfct:C20301'],['prop:mext:niacin_equiv',1]]],
+ /* порция 2 (02.12.2026): вещества без своей строки журнала — витамеры, жирные кислоты, стерины; цистин USDA и MEXT идёт в «Метионин + цистеин» (как цистеин KFCT и BLS) */
+ vArae:['мкг',[['prop:usda:1106'],['prop:kfct:C10100'],['prop:mext:vitamin_a_rae',1]]],
+ ret:['мкг',[['prop:usda:1105'],['prop:kfct:C10102'],['prop:mext:retinol']]],vD2:['мкг',[['prop:usda:1111'],['prop:kfct:C10201']]],
+ vD3:['мкг',[['prop:usda:1112'],['prop:kfct:C10202']]],atoc:['мг',[['prop:usda:1109'],['prop:kfct:C10301'],['prop:mext:alpha_tocopherol']]],
+ btoc:['мг',[['prop:usda:1125'],['prop:mext:beta_tocopherol']]],gtoc:['мг',[['prop:usda:1126'],['prop:mext:gamma_tocopherol']]],
+ dtoc:['мг',[['prop:usda:1127'],['prop:mext:delta_tocopherol']]],at3:['мг',[['prop:usda:1128']]],bt3:['мг',[['prop:usda:1129']]],
+ gt3:['мг',[['prop:usda:1130']]],dt3:['мг',[['prop:usda:1131']]],vK1:['мкг',[['prop:usda:1185'],['prop:kfct:C10401']]],
+ vK2:['мкг',[['prop:usda:1183'],['prop:kfct:C10402']]],vKd:['мкг',[['prop:usda:1184']]],fdfe:['мкг',[['prop:usda:1190'],['prop:kfct:C20900']]],
+ ffood:['мкг',[['prop:usda:1187']]],fola:['мкг',[['prop:usda:1186'],['prop:kfct:C20902'],['prop:dessert:folic_acid']]],hyp:['г',[['prop:usda:1228']]],
+ acar:['мг',[['prop:usda:1108'],['prop:mext:alpha_carotene']]],bcry:['мг',[['prop:usda:1120'],['prop:mext:beta_cryptoxanthin']]],
+ bceq:['мг',[['prop:mext:beta_carotene_equiv']]],camp:['мг',[['prop:usda:1286']]],stig:['мг',[['prop:usda:1285']]],bsit:['мг',[['prop:usda:1288']]],
+ adds:['г',[['prop:dessert:added_sugars']]],pol:['г',[['prop:mext:polyols']]],
+ orga:['г',[['prop:mext:organic_acids'],['prop:preserve:organic_acids_source_g']]],taur:['мг',[['prop:kfct:D10309']]],bet:['мг',[['prop:usda:1198']]],
+ fa4_0:['г',[['prop:usda:1259']]],fa6_0:['г',[['prop:usda:1260']]],fa8_0:['г',[['prop:usda:1261']]],fa10_0:['г',[['prop:usda:1262']]],
+ fa12_0:['г',[['prop:usda:1263']]],fa13_0:['г',[['prop:usda:1332']]],fa14_0:['г',[['prop:usda:1264']]],fa15_0:['г',[['prop:usda:1299']]],
+ fa16_0:['г',[['prop:usda:1265']]],fa17_0:['г',[['prop:usda:1300']]],fa18_0:['г',[['prop:usda:1266']]],fa20_0:['г',[['prop:usda:1267']]],
+ fa22_0:['г',[['prop:usda:1273']]],fa24_0:['г',[['prop:usda:1301']]],fa14_1:['г',[['prop:usda:1274']]],fa15_1:['г',[['prop:usda:1333']]],
+ fa16_1:['г',[['prop:usda:1275']]],fa16_1c:['г',[['prop:usda:1314']]],fa17_1:['г',[['prop:usda:1323']]],fa18_1:['г',[['prop:usda:1268']]],
+ fa18_1c:['г',[['prop:usda:1315']]],fa20_1:['г',[['prop:usda:1277']]],fa22_1:['г',[['prop:usda:1279']]],fa22_1c:['г',[['prop:usda:1317']]],
+ fa24_1c:['г',[['prop:usda:1312']]],fa18_2:['г',[['prop:usda:1269']]],fa18_2cla:['г',[['prop:usda:1311']]],fa18_2i:['г',[['prop:usda:1307']]],
+ fa18_3:['г',[['prop:usda:1270']]],fa18_3n6:['г',[['prop:usda:1321']]],fa18_3i:['г',[['prop:usda:1409']]],fa18_4:['г',[['prop:usda:1276']]],
+ fa20_2n6:['г',[['prop:usda:1313']]],fa20_3:['г',[['prop:usda:1325']]],fa20_3n3:['г',[['prop:usda:1405']]],fa20_3n6:['г',[['prop:usda:1406']]],
+ fa20_4:['г',[['prop:usda:1271']]],fa20_4n6:['г',[['prop:usda:1408']]],fa21_5:['г',[['prop:usda:1410']]],fa22_4:['г',[['prop:usda:1411']]],
+ fat1m:['г',[['prop:usda:1329']]],fat1p:['г',[['prop:usda:1331']]],fa16_1t:['г',[['prop:usda:1303']]],fa18_1t:['г',[['prop:usda:1304']]],
+ fa18_1t11:['г',[['prop:usda:1412']]],fa22_1t:['г',[['prop:usda:1305']]],fa18_2t:['г',[['prop:usda:1306']]],fa18_2tt:['г',[['prop:usda:1310']]],
+ cys_:['г',[['prop:usda:1216'],['prop:mext:cystine']]]
 },ALIAS_OF={};
 Object.keys(ALIAS).forEach(function(k){ALIAS[k][1].forEach(function(x){ALIAS_OF[x[0]]=k})});
 function aliasOf(customKey){return ALIAS_OF[customKey]||null}
+/* Те же показатели в других единицах и служебные суммы каталогов (кДж, зола, углеводы «по разности», МЕ): в журнал не выносятся, остаются в карточке продукта */
+var TECH={};["prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
+function technical(customKey){return !!TECH[customKey]}
 function aliasField(c,key){
  var a=ALIAS[key];if(!a)return null;
  for(var i=0;i<a[1].length;i++){
@@ -149,5 +178,5 @@ function exchange(db,foods,fields,readBls){
    });days[date]={standard:standard,custom:Object.values(custom)};
  });return {schema:'happy.meal.nutrition.v1',products:Object.values(products),days:days};
 }
-root.MealProducts={version:1,macro:MACRO,origins:ORIGINS,clone:clone,uid:uid,norm:norm,number:number,unitFactor:unitFactor,canonical:canonical,fieldFor:fieldFor,aliases:ALIAS,aliasOf:aliasOf,value:value,fromFood:fromFood,project:project,rebase:rebase,validate:validate,changes:changes,upsert:upsert,coefficient:coefficient,snapshot:snapshot,forItem:forItem,snapshotItems:snapshotItems,migrate:migrate,exchange:exchange};
+root.MealProducts={version:1,macro:MACRO,origins:ORIGINS,clone:clone,uid:uid,norm:norm,number:number,unitFactor:unitFactor,canonical:canonical,fieldFor:fieldFor,aliases:ALIAS,aliasOf:aliasOf,technical:technical,value:value,fromFood:fromFood,project:project,rebase:rebase,validate:validate,changes:changes,upsert:upsert,coefficient:coefficient,snapshot:snapshot,forItem:forItem,snapshotItems:snapshotItems,migrate:migrate,exchange:exchange};
 })(globalThis);

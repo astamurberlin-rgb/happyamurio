@@ -26,8 +26,8 @@
   },
   "meal": {
     "entry": "meal-34/index.html",
-    "version": "34.49",
-    "name": "Happy Meal · Update 34.49",
+    "version": "34.50",
+    "name": "Happy Meal · Update 34.50",
     "sharedDirectory": "meal-34/shared",
     "settingsSections": [
       "account",
@@ -48,8 +48,8 @@
   },
   "sport": {
     "entry": "sport-46/index.html",
-    "version": "46.3",
-    "name": "Happy Sport · Update 46.3",
+    "version": "46.4",
+    "name": "Happy Sport · Update 46.4",
     "sharedDirectory": "sport-46/shared",
     "sourceDirectory": "sport-46/sport/src",
     "sourceRelease": "sport-45",

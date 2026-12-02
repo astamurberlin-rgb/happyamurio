@@ -227,24 +227,42 @@ window.addEventListener('click',event=>{if(Date.now()-tpillDragAt<400&&event.tar
 const TPILL_SIDE_KEY='sport-timer-widget-side';
 function tpillSide(){try{return localStorage.getItem(TPILL_SIDE_KEY)==='right'?'right':'left';}catch{return 'left';}}
 function tpillSetSide(side){try{localStorage.setItem(TPILL_SIDE_KEY,side);}catch{}const root=document.getElementById('rest-pill-root');if(root)root.dataset.side=side;}
-// Упражнение на время, которое сейчас больше всего видно на экране тренировки (открытое, не свёрнутое).
-function tpillIdleEi(){
+// Упражнение на время для кружка — то, до которого докрутили: карточка, что стоит на уровне кружка (последняя, чей
+// верх выше середины кружка). Она на время — кружок виден, нет — спрятан. Между упражнениями на время кружок стоит,
+// меняются только значения (Астамур 02.12.2026: на «Подтягивании» кружок от «Прыжка» выше смотрелся чужим и мигал).
+function tpillIdleEi(prev=null){
   const w=state.active,p=w?.exercisePlayer;if(!w||(p&&!p.finished&&(p.running||p.elapsed>0)))return null;
-  if(!document.querySelector('.active-workout'))return null;
-  if(document.querySelector('#modal-root .td-root,#modal-root .sheet'))return null;
-  const bottom=innerHeight-90;let best=null,most=0;
-  document.querySelectorAll('.active-workout [id^="exercise-body-"]').forEach(body=>{
-    if(body.hidden||!body.getClientRects().length)return;
-    const ei=Number(body.id.slice(14)),e=w.exercises[ei];if(!e||!exerciseMetrics(e).includes('seconds'))return;
-    const r=(body.closest('.set-card')||body).getBoundingClientRect(),seen=Math.min(r.bottom,bottom)-Math.max(r.top,0);
-    if(seen>Math.min(120,r.height/2)&&seen>most){most=seen;best=ei;}
-  });
-  return best;
+  if(document.querySelector('#modal-root .td-root,#modal-root .sheet')||!document.querySelector('.active-workout'))return null;
+  const cards=[...document.querySelectorAll('.active-workout [data-exercise-card]')].map(card=>({card,r:card.getBoundingClientRect()})).filter(c=>c.r.height);
+  const timedAt=y=>{let at=null;for(const c of cards)if(c.r.top<=y)at=c;if(!at||at.r.bottom<0)return null;
+    const ei=Number(at.card.dataset.exerciseCard),e=w.exercises[ei],body=document.getElementById('exercise-body-'+ei);
+    return e&&body&&!body.hidden&&body.getClientRects().length&&exerciseMetrics(e).includes('seconds')?ei:null;};
+  // Запас у стыка карточек: решение меняется, только когда стык ушёл от кружка на TPILL_EDGE в любую сторону, —
+  // палец, замерший у стыка, не заставляет кружок мигать (Астамур 02.12.2026).
+  const line=innerHeight-TPILL_LINE_FROM_BOTTOM,above=timedAt(line-TPILL_EDGE),below=timedAt(line+TPILL_EDGE);
+  if((above==null)===(below==null))return below;
+  return prev!=null?(below??above):null;
 }
+const TPILL_EDGE=40;
+// Раскрытая плашка кружка ушла с экрана раскрытой (вернётся раскрытой); сворачивание перед уходом — по времени clip-path.
+let tpillIdleOpen=false,tpillIdleFoldTimer=0;const TPILL_FOLD_MS=340;
+// Середина кружка от низа экрана (он стоит над нижней панелью). Число постоянное: если брать место самого кружка,
+// граница сдвигается, когда он появляется, и он мигает.
+const TPILL_LINE_FROM_BOTTOM=136;
 function tpillIdleContext(ei){
   const e=state.active.exercises[ei],pre=playerPreview(ei),down=pre.mode!=='stopwatch',next=e.sets.find(s=>!s.done);
   const value=down?(Number(next?.seconds)||playerProgram(pre)[0]?.workSeconds||0):0;
   return {p:null,e,ei,down,running:false,value,progress:0};
+}
+// Переносит в живой элемент a атрибуты и текст из такого же по устройству элемента b; у корня class и style не трогает.
+function tpillMorph(a,b,top){
+  for(const {name,value} of [...b.attributes])if(!(top&&(name==='class'||name==='style'))&&a.getAttribute(name)!==value)a.setAttribute(name,value);
+  for(const {name} of [...a.attributes])if(!(top&&(name==='class'||name==='style'))&&!b.hasAttribute(name))a.removeAttribute(name);
+  if(a.tagName==='INPUT'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value')||'';
+  const ac=a.childNodes,bc=b.childNodes;
+  const same=ac.length===bc.length&&[...ac].every((n,i)=>n.nodeType===bc[i].nodeType&&n.nodeName===bc[i].nodeName);
+  if(!same){a.replaceChildren(...[...bc].map(n=>n.cloneNode(true)));return;}
+  ac.forEach((n,i)=>{if(n.nodeType===3){if(n.nodeValue!==bc[i].nodeValue)n.nodeValue=bc[i].nodeValue;}else if(n.nodeType===1)tpillMorph(n,bc[i],false);});
 }
 // Уезжает копия: сам виджет освобождает место сразу, копия доезжает до края и исчезает.
 function tpillLeave(pill,side){
@@ -263,16 +281,37 @@ function tpillLeave(pill,side){
   const shown=updateFloatingSetBeforeIdle(root);
   if(shown)return true;
   // Идёт перерыв — виден зелёный виджет перерыва, а не кружок таймера (Астамур 29.11.2026).
-  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi();
+  const prevEi=wasIdle?Number(was.split(':')[1]):null;
+  const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi(prevEi);
   if(ei==null){
-    if(wasIdle){const pill=root.querySelector('.td-player-pill');if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);root.innerHTML='';root.dataset.signature='';}
-    return false;
+    if(!wasIdle)return false;
+    const pill=root.querySelector('.td-player-pill');
+    // Раскрытая плашка уходит в два шага: сначала сворачивается в кружок на месте, потом кружок уезжает.
+    // Вернётся — выедет кружком и снова раскроется (Астамур 02.12.2026).
+    if(pill&&!pill.classList.contains('is-mini')&&!tpillCalm()){
+      if(!root.dataset.tpFolding){root.dataset.tpFolding='1';tpillIdleOpen=true;pill.classList.add('is-mini');
+        tpillIdleFoldTimer=setTimeout(()=>{tpillIdleFoldTimer=0;if(!root.dataset.tpFolding)return;delete root.dataset.tpFolding;const p=root.querySelector('.td-player-pill');if(p)tpillLeave(p,root.dataset.side);root.innerHTML='';root.dataset.signature='';tpillMini=true;},TPILL_FOLD_MS);}
+      return true;
+    }
+    if(root.dataset.tpFolding)return true;
+    if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);
+    if(pill)tpillIdleOpen=!pill.classList.contains('is-mini');
+    root.innerHTML='';root.dataset.signature='';return false;
   }
+  // Пока плашка сворачивалась, упражнение снова на месте — разворачиваем обратно, без ухода.
+  if(root.dataset.tpFolding){delete root.dataset.tpFolding;clearTimeout(tpillIdleFoldTimer);tpillIdleFoldTimer=0;tpillIdleOpen=false;root.querySelector('.td-player-pill')?.classList.remove('is-mini');tpillMini=false;}
   const c=tpillIdleContext(ei),signature='tidle:'+ei+':'+c.down;
   if(was!==signature){
-    if(wasIdle){const old=root.querySelector('.td-player-pill');if(old?.classList.contains('is-mini'))tpillLeave(old,root.dataset.side);}
-    root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(true);
-    const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter');setTimeout(()=>pill.classList.remove('tp-enter'),360);}
+    // Кружок уже стоит и перешёл на другое упражнение — это тот же самый кружок: меняются только значения внутри,
+    // сам элемент не пересоздаётся (новый элемент со стеклом в Safari заметно мигал — Астамур 02.12.2026, v112).
+    const old=wasIdle&&root.querySelector('.td-player-pill');
+    if(old){const t=document.createElement('div');t.innerHTML=tdialPlayerPillMarkup(c);tpillMorph(old,t.firstElementChild,true);root.dataset.signature=signature;}
+    else{
+      root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(true);
+      const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter','tp-still');setTimeout(()=>{pill.classList.remove('tp-enter');
+        // Уезжала раскрытой — выехала кружком и раскрывается обратно.
+        if(tpillIdleOpen&&pill.isConnected){tpillIdleOpen=false;tpillSetMini(false);}},360);}
+    }
   }
   const input=root.querySelector('[data-tdial-pill-time]');if(input)input.value=playerDisplay(c.value,c.down);
   if(typeof positionFloatingRest==='function')positionFloatingRest(root);return true;
