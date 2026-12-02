@@ -3253,7 +3253,7 @@ body.tp-stretching #dock{z-index:90}
 .td-tbtn,.td-tbtn.td-tbtn-right{align-items:center}
 .td-tbtn-ic,.td-tbtn-ic svg{width:38px;height:38px}
 /* Круглый виджет у правого края (смахнули вправо) и его въезд/выезд сбоку (Астамур 28.11.2026). */
-#rest-pill-root .td-player-pill.is-mini{transition:transform .25s ease}
+#rest-pill-root .td-player-pill.is-mini{transition:transform .25s ease,clip-path .32s var(--happy-ease-sheet)}
 #rest-pill-root[data-side=right] .td-player-pill.is-mini,.td-player-pill.tp-ghost.tp-out-r{transform:translateX(calc(100% - var(--happy-size-list-row)))}
 #rest-pill-root .td-player-pill.is-mini.tp-enter{animation:tp-in-l .3s ease-out}
 #rest-pill-root[data-side=right] .td-player-pill.is-mini.tp-enter{animation:tp-in-r .3s ease-out}
@@ -11580,6 +11580,8 @@ function tpillIdleEi(prev=null){
   return prev!=null?(below??above):null;
 }
 const TPILL_EDGE=40;
+// Раскрытая плашка кружка ушла с экрана раскрытой (вернётся раскрытой); сворачивание перед уходом — по времени clip-path.
+let tpillIdleOpen=false,tpillIdleFoldTimer=0;const TPILL_FOLD_MS=340;
 // Середина кружка от низа экрана (он стоит над нижней панелью). Число постоянное: если брать место самого кружка,
 // граница сдвигается, когда он появляется, и он мигает.
 const TPILL_LINE_FROM_BOTTOM=136;
@@ -11618,9 +11620,22 @@ function tpillLeave(pill,side){
   const prevEi=wasIdle?Number(was.split(':')[1]):null;
   const ei=typeof tdialRestVisible==='function'&&tdialRestVisible()?null:tpillIdleEi(prevEi);
   if(ei==null){
-    if(wasIdle){const pill=root.querySelector('.td-player-pill');if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);root.innerHTML='';root.dataset.signature='';}
-    return false;
+    if(!wasIdle)return false;
+    const pill=root.querySelector('.td-player-pill');
+    // Раскрытая плашка уходит в два шага: сначала сворачивается в кружок на месте, потом кружок уезжает.
+    // Вернётся — выедет кружком и снова раскроется (Астамур 02.12.2026).
+    if(pill&&!pill.classList.contains('is-mini')&&!tpillCalm()){
+      if(!root.dataset.tpFolding){root.dataset.tpFolding='1';tpillIdleOpen=true;pill.classList.add('is-mini');
+        tpillIdleFoldTimer=setTimeout(()=>{tpillIdleFoldTimer=0;if(!root.dataset.tpFolding)return;delete root.dataset.tpFolding;const p=root.querySelector('.td-player-pill');if(p)tpillLeave(p,root.dataset.side);root.innerHTML='';root.dataset.signature='';tpillMini=true;},TPILL_FOLD_MS);}
+      return true;
+    }
+    if(root.dataset.tpFolding)return true;
+    if(pill?.classList.contains('is-mini'))tpillLeave(pill,root.dataset.side);
+    if(pill)tpillIdleOpen=!pill.classList.contains('is-mini');
+    root.innerHTML='';root.dataset.signature='';return false;
   }
+  // Пока плашка сворачивалась, упражнение снова на месте — разворачиваем обратно, без ухода.
+  if(root.dataset.tpFolding){delete root.dataset.tpFolding;clearTimeout(tpillIdleFoldTimer);tpillIdleFoldTimer=0;tpillIdleOpen=false;root.querySelector('.td-player-pill')?.classList.remove('is-mini');tpillMini=false;}
   const c=tpillIdleContext(ei),signature='tidle:'+ei+':'+c.down;
   if(was!==signature){
     // Кружок уже стоит и перешёл на другое упражнение — это тот же самый кружок: меняются только значения внутри,
@@ -11629,7 +11644,9 @@ function tpillLeave(pill,side){
     if(old){const t=document.createElement('div');t.innerHTML=tdialPlayerPillMarkup(c);tpillMorph(old,t.firstElementChild,true);root.dataset.signature=signature;}
     else{
       root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(true);
-      const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter','tp-still');setTimeout(()=>pill.classList.remove('tp-enter'),360);}
+      const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter','tp-still');setTimeout(()=>{pill.classList.remove('tp-enter');
+        // Уезжала раскрытой — выехала кружком и раскрывается обратно.
+        if(tpillIdleOpen&&pill.isConnected){tpillIdleOpen=false;tpillSetMini(false);}},360);}
     }
   }
   const input=root.querySelector('[data-tdial-pill-time]');if(input)input.value=playerDisplay(c.value,c.down);
