@@ -4,7 +4,8 @@
 html.happy-kb :is([data-happy-kb], [data-happy-kb] *){visibility:hidden!important}
 html.happy-kb [data-happy-kb]{transition:none!important}
 
-/* Клавиатура ушла: всё на своём месте, сначала проявляется меню, за ним круглая кнопка (иначе видна половина круга). */
+/* Клавиатура ушла: всё на своём месте. Сначала проявляется меню вместе с микрофоном, за ним — то, что рисуется поверх
+   меню (в Day диск «Сохранить» и колесо): иначе видна половина круга. */
 @keyframes happy-kb-in{from{opacity:0}}
 html.happy-kb-back [data-happy-kb="menu"]{animation:happy-kb-in var(--happy-motion-switch) linear backwards}
 html.happy-kb-back [data-happy-kb="button"]{animation:happy-kb-in var(--happy-motion-switch) linear var(--happy-motion-switch) backwards}

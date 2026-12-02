@@ -30,7 +30,7 @@ HOME = "()=>document.querySelector('.dock').getBoundingClientRect().top"
 # как возвращаются меню и круглая кнопка: насколько каждый виден и где стоит меню, каждые 16 мс
 RETURN_LOG = """()=>{window.__back=[];const d=document.querySelector('.dock'),n=document.getElementById('fab'),t0=performance.now();
  const seen=e=>{const c=getComputedStyle(e);return c.visibility==='hidden'||c.display==='none'?0:+c.opacity};
- const id=setInterval(()=>{window.__back.push([seen(d),seen(d)*seen(n),d.getBoundingClientRect().top]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""
+ const id=setInterval(()=>{window.__back.push([seen(d),seen(n),d.getBoundingClientRect().top]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""   # меню, сам микрофон в нём, место меню
 FILL = """(n)=>{for(let i=1;i<=n;i++){D.msgs.push({id:'m'+(++D.seq),who:'me',kind:'text',text:'придуманное сообщение '+i});
  D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p>придуманный ответ '+i+'</p>'})}renderChat()}"""
 
@@ -151,8 +151,9 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     back = frame.evaluate("()=>window.__back")
     out["claude_return"] = {"samples": len(back), "fab": back[-1][1], "dock": back[-1][0]}
-    check("окно Claude: возврат — сначала проявляется меню, круглая кнопка только за ним",
-          back[-1][0] >= 0.99 and back[-1][1] >= 0.99 and all(fab <= 0.02 or dock >= 0.99 for dock, fab, _ in back))
+    # Астамур, 03.12.2026: «микрофончик позже сильно появляется… сперва меню и микрофон, потом диски»
+    check("окно Claude: возврат — микрофон проявляется вместе с меню, без своей задержки",
+          back[-1][0] >= 0.99 and all(fab >= 0.99 for dock, fab, _ in back if dock > 0.02))
     check("окно Claude: возврат — меню не едет: внутри страницы оно всё время на одном месте",
           max(top for _, _, top in back) - min(top for _, _, top in back) < 1)
     # Астамур, 02.12.2026: «на какой-то момент его просто нет, и это смущает… чтобы уже начинался возврат футера» —
@@ -275,8 +276,8 @@ with sync_playwright() as p:
     page.evaluate("()=>__keyboard(0,0)")
     track = samples(page, visible, 900)
     back = page.evaluate("()=>window.__back")
-    check("Safari: клавиатура уехала — меню на месте, круглая кнопка за ним",
-          abs(visible()["dock"][0] - home["dock"][0]) < 1 and back[-1][1] >= 0.99 and all(fab <= 0.02 or dock >= 0.99 for dock, fab, _ in back)
+    check("Safari: клавиатура уехала — меню на месте, микрофон вместе с ним",
+          abs(visible()["dock"][0] - home["dock"][0]) < 1 and back[-1][1] >= 0.99 and all(fab >= 0.99 for dock, fab, _ in back if dock > 0.02)
           and all(s["dock"][0] >= AWAY or abs(s["dock"][0] - home["dock"][0]) < 1 for s in track))
     page.locator(TEXT).tap()                          # внешняя клавиатура: экранная не выезжает
     page.wait_for_timeout(1600)
