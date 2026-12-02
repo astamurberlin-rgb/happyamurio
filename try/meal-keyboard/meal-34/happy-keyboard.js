@@ -165,6 +165,22 @@
   viewport?.addEventListener('scroll', changed);
   window.addEventListener('resize', changed);
 
+  // ── видимая часть в числах страницы ──
+  // Safari на iPhone меряет элементы от верха видимой части, остальные браузеры — от верха окна. Чтобы не гадать,
+  // в странице стоит невидимый щуп, закреплённый по тем же числам, что и слои: где он, там и видимая часть
+  // (проба Астамура в Safari 02.12.2026: окно 365, сдвиг 330, а строка ввода у страницы «на −31»).
+  let probe = null;
+  function visible() {
+    if (!probe && document.body) {
+      probe = document.createElement('div');
+      probe.setAttribute('aria-hidden', 'true');
+      probe.style.cssText = 'position:fixed;left:0;width:0;top:var(--happy-kb-top,0px);bottom:var(--happy-kb-bottom,0px);visibility:hidden;pointer-events:none';
+      document.body.appendChild(probe);
+    }
+    const r = probe && probe.getBoundingClientRect();
+    return r && r.height ? [r.top, r.bottom] : [0, window.innerHeight];
+  }
+
   // ── слои под видимую часть ──
   function layers(field) {
     const list = [...document.querySelectorAll('[data-happy-kb-frame]')];
@@ -230,10 +246,9 @@
     frame();
     if (!field) return;
     fit(field);
-    const top = viewport ? viewport.offsetTop : 0, height = viewport ? viewport.height : window.innerHeight;
     // Страница клавиатуры не видит (окно Claude): двигать нечего — кроме растущего поля, его держим в окне целиком:
     // низ окна там как раз и есть край клавиатуры.
-    if (box || tallest - window.innerHeight > 120 || grows(field)) reveal(field, top, top + height, instant);
+    if (box || tallest - window.innerHeight > 120 || grows(field)) { const [top, bottom] = visible(); reveal(field, top, bottom, instant); }
   }
   function schedule() { if (!pending) pending = requestAnimationFrame(update); }
 
@@ -308,7 +323,8 @@
   function state() {               // цифры для пробы на телефоне (плашка лаборатории)
     return { open: lowered, seen: keyboardSeen(), trusted: sighted, phone: phone(),
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
-      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0 };
+      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0,
+      seenAt: visible().map(Math.round) };   // seenAt — верх и низ видимой части в числах страницы
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };
