@@ -56,7 +56,7 @@ function factsHTML(f,grams,caption){
  (own.length?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+own.map(x=>'<div><dt>'+root.escH(x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
  
  (root.MealCatalog?root.MealCatalog.infoHTML(f):'')+
- '<p class="happy-note mc-source-attribution">'+root.escH(root.MealCatalog&&root.MealCatalog.sourceFooter(f)|| (f.composition?'Свой продукт':f.b?'BLS 4.0 · Max Rubner-Institut (2025)':f.src==='этикетка'?'По этикетке производителя':f.src==='оценка'?'Оценка Happy Meal':f.src||'Источник не указан'))+(f.b&&root.blsMoreNote&&root.blsMoreNote(f.b)?root.escH(' · '+root.blsMoreNote(f.b)):'')+
+ '<p class="happy-note mc-source-attribution">'+root.escH(root.MealCatalog&&root.MealCatalog.sourceFooter(f)|| (f.composition?'Свой продукт':f.b?'BLS 4.0 · Max Rubner-Institut (2025)':f.src==='этикетка'?'По этикетке производителя':f.src==='оценка'?'Оценка Happy Meal':f.src||'Источник не указан'))+
  (!f.catalogSource&&f.b?' <a href="https://www.blsdb.de/" target="_blank" rel="noopener noreferrer">BLS ↗</a>':'')+'</p>';
 }
 function paintFavorite(){

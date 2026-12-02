@@ -3016,8 +3016,8 @@ var MealBot=(function(){
         no=c.names.slice(0,3).map(function(n){ return '«'+esc(n)+'»' }).join(', ')+(c.names.length>3?' и др.':'');
       if(x.v==null) return s+(c.names.length?'посчитать не из чего. У '+(one?'записи ':'записей ')+no+' в базе нет этого показателя.':'в базе нет данных ни у одной записи.');
       s+=nutrNum(x.v)+' '+x.m.u;
-      if(x.m.norm&&x.m.lim&&x.v>0){ var src=typeof JR_N!=='undefined'&&JR_N[x.e.id]&&JR_N[x.e.id].src; s+='. Верхняя граница для взрослых — '+fmt(x.m.norm)+' '+x.m.u+' в день'+(src?' ('+esc(src)+')':'') }
-      else if(x.m.norm&&!x.m.lim) s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %)';
+      if(x.m.norm&&x.m.lim){ var src=typeof JR_N!=='undefined'&&JR_N[x.e.id]&&JR_N[x.e.id].src; s+='. Верхняя граница для взрослых — '+fmt(x.m.norm)+' '+x.m.u+' в день'+(src?' ('+esc(src)+')':'') }
+      else if(x.m.norm) s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %)';
       s+='.';
       if(c.names.length) s+=' Не '+(one?'посчитана запись ':'посчитаны записи ')+no+': в базе у '+(one?'неё':'них')+' нет этого показателя, так что на самом деле больше.';
       else if(!x.e.likely&&c.known<c.all) s+=' Данные есть у '+c.known+' из '+c.all+' записей еды, остальные не посчитаны — на самом деле может быть больше.';

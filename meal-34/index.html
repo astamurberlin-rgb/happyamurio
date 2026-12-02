@@ -6016,7 +6016,7 @@ function jrFileStem(){ var r=jrRange(); return 'happy-meal-zhurnal-'+(r.a===r.b?
    Продукт из базы, который хоть раз выбрали, запоминается в DB.bls: дневник показывает его и без файла. */
 var BLS=null, BLS_ST='idle', BLS_KI={}, BLS_BY={}, BLS_W=[], BLS_X=[];
 /* показатели каталогов «Кавказ» и «Домашние блюда», которых нет среди столбцов BLS (кофеин и теобромин у американо): код → {caf:36.3} */
-var BLS_MORE={}, BLS_MORE_NOTE={};   // BLS_MORE_NOTE — откуда взят показатель, которого нет в самой BLS (подпись источника в карточке)
+var BLS_MORE={};
 /* синонимы по началу слова: «помидоры» находят «томаты», «картошка» — «картофель» */
 var BLS_SYN=[['помидор','томат'],['томат','помидор'],['картошк','картофел'],['куриц','курин'],['курин','куриц'],['гречк','гречнев'],
   ['гречнев','гречк'],['говядин','говяж'],['говяж','говядин'],['свинин','свин'],['телятин','теляч'],['теляч','телятин'],
@@ -6041,7 +6041,7 @@ function blsLoad(){
 }
 function blsReady(d){
     if(!d||!Array.isArray(d.f)||!Array.isArray(d.keys)) throw new Error('format');
-    BLS=d; BLS_KI={}; BLS_BY={}; BLS_W=[]; BLS_X=[]; BLS_MORE={}; BLS_MORE_NOTE={};
+    BLS=d; BLS_KI={}; BLS_BY={}; BLS_W=[]; BLS_X=[]; BLS_MORE={};
     /* B3 (решение Астамура 24.11.2026): строка BLS — ниациновый эквивалент, а не ниацин. Своей строкой b3ne,
        чтобы не складываться с ниацином USDA, MEXT и KFCT; «Кавказская кухня» и «Домашние блюда» посчитаны по BLS — туда же (kavMerge) */
     var b3i=d.keys.indexOf('b3'); if(b3i>=0&&d.keys.indexOf('b3ne')<0) d.keys[b3i]='b3ne';
@@ -6107,16 +6107,8 @@ function homeMerge(){
   var save=KAV; KAV={f:HOME.f,keys:HOME.keys,m:{}};
   Object.keys(HOME.m||{}).forEach(function(c){ KAV.m[c]=Object.assign({src:HOME.src,ver:HOME.v},HOME.m[c]) });
   homeMerging=true; try{ kavMerge() } finally { KAV=save; homeMerging=false }
-  /* «Домашние блюда» 1.3 (решение Астамура 02.12.2026): блок more — показатели, которых нет в столбцах BLS, для строк самой BLS.
-     Сейчас это кофеин и теобромин напитков (кофе, чай, кола) по тем же напиткам USDA. Число базы не трогаем: дополняем только пустое */
-  var mo=HOME.more;
-  if(mo&&Array.isArray(mo.keys)&&mo.rows) Object.keys(mo.rows).forEach(function(code){
-    var a=mo.rows[code]; if(!BLS_BY[code]||!Array.isArray(a)) return;
-    mo.keys.forEach(function(k,j){ if(a[j]==null||BLS_KI[k]!=null) return; var m=BLS_MORE[code]=BLS_MORE[code]||{}; if(m[k]==null){ m[k]=a[j]; if(mo.note) BLS_MORE_NOTE[code]=mo.note } });
-  });
   HOME.done=1;
 }
-function blsMoreNote(code){ return code&&BLS_MORE_NOTE[code]||'' }
 function kavMerge(){
   if(!KAV||KAV.done||BLS_ST!=='ok') return;
   var nk=BLS.keys.length; blsVocBuild();
