@@ -55,9 +55,9 @@ AWAY = 9999   # скрыто: на экране нет нигде
 TEXT = "#mlText"
 # где что стоит внутри страницы; у скрытого — AWAY
 PLACES = """()=>{const seen=e=>{const c=getComputedStyle(e);return c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>0.02};
- const box=(e)=>{if(!e||!seen(e))return [9999,9999];const r=e.getBoundingClientRect();return [r.top,r.bottom]};
+ const box=(e)=>{if(!e||!seen(e))return [9999,9999];const r=e.getBoundingClientRect();return r.width||r.height?[r.top,r.bottom]:[9999,9999]};   // спрятано вместе с родителем — тоже «нигде»
  const q=s=>document.querySelector(s),log=q('#mlChat'),last=log.querySelector('.mlMsg:last-of-type'),lr=log.getBoundingClientRect();
- return {dock:box(q('.dock')),fab:box(q('#fab')),comp:box(q('#mlComp')),row:box(q('.mlCompRow')),app:box(q('.app')),title:box(q('#chatTitle')),
+ return {dock:box(q('.dock')),fab:box(q('#fab')),comp:box(q('#mlComp')),row:box(q('.mlCompRow')),app:box(q('.app')),title:box(q('#chatTitle')),meals:box(q('#chatMeals')),
   log:[lr.top,lr.bottom],last:last?box(last):null,end:log.scrollHeight-log.clientHeight-log.scrollTop,
   field:q('#mlText').getBoundingClientRect().height,inner:q('#mlText').scrollTop,
   hidden:q('#mlText').scrollHeight-q('#mlText').clientHeight-q('#mlText').scrollTop,
@@ -136,7 +136,7 @@ with sync_playwright() as p:
         """Те же места, но на экране телефона: страницу двигает хозяин окна."""
         host, at = page.evaluate("()=>hostState()"), frame.evaluate(PLACES)
         lift = lambda pair: pair if pair is None or pair[0] >= AWAY else [host["wrapTop"] + pair[0], host["wrapTop"] + pair[1]]
-        return {**at, **{k: lift(at[k]) for k in ("dock", "fab", "comp", "row", "app", "title", "log", "last")}, "keyboard": host["keyboardTop"], "pan": host["pan"]}
+        return {**at, **{k: lift(at[k]) for k in ("dock", "fab", "comp", "row", "app", "title", "meals", "log", "last")}, "keyboard": host["keyboardTop"], "pan": host["pan"]}
 
     open_chat(frame, page)
     home = on_screen()
@@ -246,7 +246,7 @@ with sync_playwright() as p:
         """Места на экране: видимая часть сдвинута на visualViewport.offsetTop."""
         at, top = page.evaluate(PLACES), page.evaluate("()=>visualViewport.offsetTop")
         drop = lambda pair: pair if pair is None or pair[0] >= AWAY else [pair[0] - top, pair[1] - top]
-        return {**at, **{k: drop(at[k]) for k in ("dock", "fab", "comp", "row", "app", "title", "log", "last")}}
+        return {**at, **{k: drop(at[k]) for k in ("dock", "fab", "comp", "row", "app", "title", "meals", "log", "last")}}
     # Видимая часть сжимается и без курсора в поле: системный лист паролей, панели браузера, клавиатура, которая ещё
     # уходит, пока страница открывается заново. Экран при этом стоит как стоял (Астамур, 02.12.2026: «пляшет даже
     # смайлик загрузки»)
@@ -266,8 +266,8 @@ with sync_playwright() as p:
     covered = visible()
     out["safari_cover"] = covered
     check("Safari: клавиатура выезжает — меню и круглая кнопка не видны ни на миг", all(s["dock"][0] >= AWAY and s["fab"][0] >= AWAY for s in track))
-    check("Safari: экран занимает ровно видимую часть — верх не обрезан, низ у края клавиатуры",
-          abs(covered["app"][0]) < 1 and abs(covered["app"][1] - edge) < 1 and 0 <= covered["title"][0] < 120)
+    check("Safari: экран занимает ровно видимую часть — заголовок скрыт, ряд приёмов у самого верха, низ у края клавиатуры",
+          abs(covered["app"][0]) < 1 and abs(covered["app"][1] - edge) < 1 and covered["title"][0] >= AWAY and 0 <= covered["meals"][0] < 40)
     check("Safari: строка ввода прямо над клавиатурой, зазор 8", abs(edge - covered["row"][1] - 8) < 1.5)
     check("Safari: переписка занимает всё место до строки ввода и прокручена к последнему сообщению",
           covered["end"] <= 2 and covered["last"][1] <= covered["comp"][0] + 1 and covered["comp"][0] - covered["log"][1] <= 24)
@@ -280,8 +280,8 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     panned = visible()
     out["safari_pan"] = panned
-    check("Safari: видимая часть сдвинута — экран снова ровно в ней: заголовок сверху, строка ввода над клавиатурой",
-          abs(panned["app"][0]) < 1 and abs(panned["app"][1] - edge) < 1 and 0 <= panned["title"][0] < 120
+    check("Safari: видимая часть сдвинута — экран снова ровно в ней: ряд приёмов сверху, строка ввода над клавиатурой",
+          abs(panned["app"][0]) < 1 and abs(panned["app"][1] - edge) < 1 and panned["title"][0] >= AWAY and 0 <= panned["meals"][0] < 40
           and abs(edge - panned["row"][1] - 8) < 1.5 and panned["dock"][0] >= AWAY and panned["end"] <= 2)
     type_lines(page, 1, 8)
     page.wait_for_timeout(500)
@@ -307,6 +307,7 @@ with sync_playwright() as p:
     page.wait_for_timeout(1500)
     idle = visible()
     out["safari_keyboard_gone"] = idle
+    check("Safari: клавиатуры нет — заголовок «Что съел» снова на своём месте", abs(idle["title"][0] - home["title"][0]) < 1)
     check("Safari: клавиатуры нет, курсор ещё в поле — меню и строка ввода на своих местах",
           idle["focus"] == "mlText" and abs(idle["dock"][0] - home["dock"][0]) < 1 and abs(idle["row"][1] - home["row"][1]) < 1
           and abs(idle["app"][1] - SCREEN) < 1)
@@ -374,9 +375,9 @@ with sync_playwright() as p:
     page.evaluate("()=>{__window(522);__keyboard(330,330)}")
     page.wait_for_timeout(700)
     moved = visible()
-    out["ios26_offset_layer"] = {"app": moved["app"], "title": moved["title"], "nudge": moved["state"]["nudge"]}
+    out["ios26_offset_layer"] = {"app": moved["app"], "meals": moved["meals"], "nudge": moved["state"]["nudge"]}
     check("iOS 26: слой встал мимо видимой части — модуль замечает и ставит его ровно в неё",
-          abs(moved["app"][0]) < 1.5 and abs(moved["app"][1] - 522) < 1.5 and moved["title"][0] >= 0 and abs(522 - moved["row"][1] - 8) < 1.5)
+          abs(moved["app"][0]) < 1.5 and abs(moved["app"][1] - 522) < 1.5 and 0 <= moved["meals"][0] < 40 and abs(522 - moved["row"][1] - 8) < 1.5)
     page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(0,0)}")
     page.wait_for_timeout(700)
     ctx.close()
@@ -426,8 +427,8 @@ with sync_playwright() as p:
         page.wait_for_timeout(600)
         icon = visible()
         out["home_icon"] = icon
-        check("значок «Домой»: при клавиатуре экран начинается под полосой с часами, а не под ней",
-              abs(icon["app"][0] - 59) < 1 and icon["title"][0] >= 59 and abs(icon["app"][1] - 456) < 1)
+        check("значок «Домой»: при клавиатуре экран начинается под полосой с часами: заголовок скрыт, ряд приёмов сразу под ней",
+              abs(icon["app"][0] - 59) < 1 and icon["title"][0] >= AWAY and 59 <= icon["meals"][0] < 100 and abs(icon["app"][1] - 456) < 1)
         check("значок «Домой»: строка ввода над клавиатурой, переписка у последнего сообщения, меню скрыто",
               abs(456 - icon["row"][1] - 8) < 1.5 and icon["end"] <= 2 and icon["dock"][0] >= AWAY)
         page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")

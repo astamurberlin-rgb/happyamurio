@@ -973,6 +973,11 @@ body.chatOn .toast{bottom:calc(160px + env(safe-area-inset-bottom))}
    меню скрыто, строка ввода встаёт к нижнему краю видимой части, переписка — всё место над ней. */
 html.happy-kb .mlComp{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-8))}
 html.happy-kb-back .mlComp{transition:bottom var(--happy-motion-switch) ease}   /* клавиатура уходит: строка ввода плавно встаёт над меню, пока оно проявляется */
+/* При клавиатуре заголовок «Что съел» с «Очистить» и чёрточка скрыты сразу, как нижнее меню: места над клавиатурой мало.
+   Ряд приёмов остаётся сверху, под часами — он нужен во время записи (Астамур, 02.12.2026: «он много места занимает…
+   аккуратно сделать»; выбор «Только приёмы»). Клавиатура ушла — заголовок проявляется на месте. */
+html.happy-kb .screen[data-screen="chat"]>:is(.grip,.top){display:none}
+html.happy-kb-back .screen[data-screen="chat"]>:is(.grip,.top){animation:happy-kb-in var(--happy-motion-switch) linear backwards}
 html.happy-kb .screen[data-screen="chat"] #mlChat{margin-bottom:calc(var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body.chatOn .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body:not(.chatOn) .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-16))}
