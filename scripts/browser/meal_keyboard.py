@@ -243,6 +243,18 @@ with sync_playwright() as p:
         at, top = page.evaluate(PLACES), page.evaluate("()=>visualViewport.offsetTop")
         drop = lambda pair: pair if pair is None or pair[0] >= AWAY else [pair[0] - top, pair[1] - top]
         return {**at, **{k: drop(at[k]) for k in ("dock", "fab", "comp", "row", "app", "title", "log", "last")}}
+    # Видимая часть сжимается и без курсора в поле: системный лист паролей, панели браузера, клавиатура, которая ещё
+    # уходит, пока страница открывается заново. Экран при этом стоит как стоял (Астамур, 02.12.2026: «пляшет даже
+    # смайлик загрузки»)
+    page.evaluate("k=>__keyboard(k,200)", KEYBOARD)
+    page.wait_for_timeout(400)
+    idle = page.evaluate(PLACES)
+    check("без курсора в поле: видимая часть сжалась — экран, меню и строка ввода стоят как стояли",
+          abs(idle["app"][0] - home["app"][0]) < 1 and abs(idle["app"][1] - home["app"][1]) < 1 and abs(idle["dock"][0] - home["dock"][0]) < 1
+          and abs(idle["row"][1] - home["row"][1]) < 1 and "happy-kb" not in idle["kb"]
+          and page.evaluate("()=>!document.querySelector('.happy-kb-frame,.happy-kb-floor')"))
+    page.evaluate("()=>__keyboard(0,0)")
+    page.wait_for_timeout(300)
     page.locator(TEXT).tap()
     track = samples(page, visible, 250)            # клавиатура ещё выезжает, страница о ней не знает
     page.evaluate("k=>__keyboard(k,0)", KEYBOARD)

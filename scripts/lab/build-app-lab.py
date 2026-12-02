@@ -68,6 +68,11 @@ if trial:
     json.dump(data, open(card, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
     s, n = re.subn(r'(<meta name="apple-mobile-web-app-title" content=")[^"]*(")', r'\g<1>' + NAMES[app] + ' проба' + r'\g<2>', s, count=1)
     assert n == 1, 'в странице нет названия для значка'
+    # Вход без экрана «Войти» (lab/app-autologin.js): почта и пароль придуманного аккаунта — те же, что у поддельного сервера.
+    server = open(os.path.join(out, 'lab', 'happy-lab-server.js'), encoding='utf-8').read()
+    demo = re.search(r"var DEMO=\{email:'([^']+)',password:'([^']+)'", server)
+    assert demo, 'в поддельном сервере нет придуманного аккаунта'
+    s = s.replace(tag, '<script>window.HAPPY_TRIAL_LOGIN=' + json.dumps({'email': demo.group(1), 'password': demo.group(2)}) + '</script>\n' + tag, 1)
     # Первым в странице и прямо в ней: файл рядом мог бы не загрузиться, и тогда копия работала бы с памятью настоящего сайта.
     guard = open(os.path.join(repo, 'scripts', 'lab', 'site-trial.js'), encoding='utf-8').read()
     assert '</script' not in guard
