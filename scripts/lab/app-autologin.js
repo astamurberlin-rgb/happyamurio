@@ -15,8 +15,11 @@ function quick(){
  if(d&&d.signedIn&&d.signedIn()){clearInterval(timer);return}
  if(Date.now()-started>6000){clearInterval(timer);timer=setInterval(step,250);return}
  if(asked||!d||!d.account||document.readyState!=='complete')return;
+ // приложение уже решило, что входа нет, и показало первый экран — раньше входить рано
+ var welcome=document.querySelector('[data-hw="to-login"]');
+ if(!welcome||!welcome.offsetParent)return;
  asked=true;
- try{Promise.resolve(d.account.signIn(direct.email,direct.password)).catch(function(){})}catch(e){}
+ try{Promise.resolve(d.account.signIn(direct.email,direct.password)).catch(function(){asked=false})}catch(e){asked=false}   // не вышло — пробуем ещё
 }
 function step(){
  if(++tries>80){clearInterval(timer);return}
