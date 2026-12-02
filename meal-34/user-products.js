@@ -10,7 +10,9 @@ function upWhen(at){var d=new Date(at);if(isNaN(d))return '';var M=['январ�
 function e(id){return doc.getElementById(id)}
 function esc(x){return root.escH(x)}
 function num(x){return x==null?'':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:9,useGrouping:false}).format(x)}
-function catalog(){return root.MealReport.fields(root.BLS&&root.BLS.keys)}
+/* Свойства для своего продукта: показатели базы и вещества, которые журнал считает из еды отдельной строкой
+   (кофеин, теобромин, холин, селен и др. — решение Астамура 02.12.2026). Так кофеин своего продукта попадает в журнал */
+function catalog(food){var more=Object.keys(P.aliases||{});if(food)more=more.filter(function(k){return P.value(food,k,root.blsVal)!=null});return root.MealReport.fields((root.BLS&&root.BLS.keys||[]).concat(more))}
 function pro(){return !!session.pro}
 function error(text){var el=e('upStatus');if(el){el.textContent=text;el.classList.toggle('happy-error',!!text)}}
 function label(text,control){return '<label class="up-label">'+text+control+'</label>'}
@@ -42,7 +44,7 @@ async function open(food,options){
  if(food&&food.b&&root.BLS_ST!=='ok'){root.toast('Дождись загрузки каталога состава, чтобы скопировать все нутриенты');return}
  var draft,sourceInfo=food&&food.sourceInfo||null;
  if(food&&food.b){var kav=root.kavOf&&root.kavOf(food.b),bls=root.BLS;sourceInfo=kav?{source:kav.src||root.KAV&&root.KAV.src||'Happy Meal · Кавказская кухня',record:P.clone(kav),version:kav.ver||root.KAV&&root.KAV.v,code:food.b}:{source:bls&&bls.src||food.src,url:bls&&bls.url,version:bls&&bls.v,note:bls&&bls.note,code:food.b}}
- try{draft=P.fromFood(food,food?catalog():null,root.blsVal,{copy:!!options.copy,name:options.name||'',sourceInfo:sourceInfo});if(food&&options.copy){draft.por=Object.assign({},draft.por,(root.DB.units||{})[food.id]||{});draft.drink=!!root.isDrink(food.id);draft.por=usdaNames(food,draft.por)}}
+ try{draft=P.fromFood(food,food?catalog(food):null,root.blsVal,{copy:!!options.copy,name:options.name||'',sourceInfo:sourceInfo});if(food&&options.copy){draft.por=Object.assign({},draft.por,(root.DB.units||{})[food.id]||{});draft.drink=!!root.isDrink(food.id);draft.por=usdaNames(food,draft.por)}}
  catch(ex){root.toast(ex.message);return}
  session={draft:draft,initial:P.clone(draft),original:options.copy?null:food,expected:draft.revision||0,cb:options.onSave,pro:!!root.DB.productToolsPro,view:'edit',query:'',filter:'',selected:[],open:{main:true},undo:null,saving:false};
  draft.por=Object.assign({},draft.por,(root.DB.units||{})[draft.id]||{});draft.porG=1;delete draft.porOwn;delete draft.own;session.initial=P.clone(draft);
@@ -99,7 +101,7 @@ function copyComposition(){
  var food=session.copySelected;if(!food)throw Error('Выбери исходный продукт');if(food.b&&root.BLS_ST!=='ok')throw Error('Дождись загрузки каталога состава');
  var info=food.sourceInfo||food.copiedFrom&&food.copiedFrom.sourceInfo;
  if(food.b){var kav=root.kavOf&&root.kavOf(food.b);info=kav?{source:kav.src||root.KAV&&root.KAV.src,record:P.clone(kav),code:food.b}:{source:root.BLS&&root.BLS.src,url:root.BLS&&root.BLS.url,version:root.BLS&&root.BLS.v,code:food.b}}
- var copied=P.fromFood(food,catalog(),root.blsVal,{copy:true,sourceInfo:info});session.draft.composition=copied.composition;session.draft.copiedFrom=copied.copiedFrom;P.project(session.draft);session.view='edit';session.filter='';session.selected=[];render();
+ var copied=P.fromFood(food,catalog(food),root.blsVal,{copy:true,sourceInfo:info});session.draft.composition=copied.composition;session.draft.copiedFrom=copied.copiedFrom;P.project(session.draft);session.view='edit';session.filter='';session.selected=[];render();
 }
 function reportBody(){var f=session.draft;return '<h1>'+esc(f.n||'Свой продукт')+'</h1><p>'+[f.variety,f.region,f.state].filter(Boolean).map(esc).join(' · ')+'</p>'+(f.description?'<h2>Описание</h2><p>'+esc(f.description)+'</p>':'')+(f.notes?'<h2>Заметки</h2><p>'+esc(f.notes)+'</p>':'')+'<h2>Порции</h2><p>'+Object.keys(f.por).map(function(k){return esc(k)+' = '+num(f.por[k])+' г'}).join('; ')+'</p><h2>Состав на '+num(f.composition.basisGrams)+' г</h2><table><thead><tr><th>Показатель</th><th>Значение</th><th>Происхождение и источник</th></tr></thead><tbody>'+f.composition.fields.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+(x.status==='value'?num(x.value)+' '+esc(x.unit):esc(STATUS[x.status]))+'</td><td>'+esc(ORIGIN[x.origin])+(x.source?'<br>'+esc(x.source):'')+(x.measuredAt?'<br>'+esc(x.measuredAt):'')+(x.lab?'<br>'+esc(x.lab):'')+(x.method?'<br>'+esc(x.method):'')+(x.notes?'<br>'+esc(x.notes):'')+'</td></tr>'}).join('')+'</tbody></table><p>Happy Meal · '+(dirty()?'Черновик, изменения не сохранены':'Сохранённая карточка')+'</p>'}
 function reportDocument(){return '<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(session.draft.n)+'</title><style>body{font:16px system-ui,sans-serif;color:#222;max-width:900px;margin:24px auto;padding:16px}h1{overflow-wrap:anywhere}p{white-space:pre-wrap}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{text-align:left;vertical-align:top;padding:10px 5px;border-bottom:1px solid #ddd;overflow-wrap:anywhere}th:nth-child(2){width:22%}thead{display:table-header-group}tr{break-inside:avoid}@page{size:A4;margin:14mm}</style><body>'+reportBody()+'</body></html>'}
@@ -202,7 +204,7 @@ function quick(spec){
  var from=spec.from||null,info=null;
  if(from&&from.b&&root.BLS_ST!=='ok')throw Error('Дождись загрузки каталога состава');
  if(from&&from.b){var bls=root.BLS;info={source:bls&&bls.src||from.src,url:bls&&bls.url,version:bls&&bls.v,note:bls&&bls.note,code:from.b}}
- var draft=P.fromFood(from,from?catalog():null,root.blsVal,{copy:!!from,name:spec.name,sourceInfo:info});
+ var draft=P.fromFood(from,from?catalog(from):null,root.blsVal,{copy:!!from,name:spec.name,sourceInfo:info});
  draft.n=String(spec.name||'').trim();
  if(from){draft.por=usdaNames(from,Object.assign({},draft.por,(root.DB.units||{})[from.id]||{}));draft.drink=!!root.isDrink(from.id)}
  Object.keys(spec.per100||{}).forEach(function(k){var f=draft.composition.fields.find(function(x){return x.key===k});var v=spec.per100[k];if(!f||v==null)return;f.value=v;f.status='value';f.origin='user';delete f.copiedFrom});
@@ -219,7 +221,7 @@ function quickEdit(id,per100){
  root.adoptRemote(true);
  var stored=(root.DB.foods||[]).find(function(f){return f.id===id}),food=root.FOODS[id];
  if(!stored||!food)throw Error('Этого продукта уже нет в «Мои продукты».');
- var draft=P.fromFood(food,catalog(),root.blsVal,{copy:false,name:'',sourceInfo:food.sourceInfo||null});
+ var draft=P.fromFood(food,catalog(food),root.blsVal,{copy:false,name:'',sourceInfo:food.sourceInfo||null});
  draft.por=Object.assign({},draft.por,(root.DB.units||{})[draft.id]||{});delete draft.porG;delete draft.porOwn;delete draft.own;
  Object.keys(per100||{}).forEach(function(k){var f=draft.composition.fields.find(function(x){return x.key===k});if(!f)return;var v=per100[k];
    if(v==null){f.value=null;f.status='missing'}else{f.value=v;f.status='value'}f.origin='user';delete f.copiedFrom;delete f.sourceQualifier});
@@ -293,7 +295,8 @@ function renderJournalProperties(){
  var node=e('jrCustomProperties');if(!node)return;var range=root.jrRange(),db={days:{},productSnapshots:root.DB.productSnapshots};
  Object.keys(root.DB.days||{}).forEach(function(d){if(d>=range.a&&d<=range.b)db.days[d]=root.DB.days[d]});
  var exchange=P.exchange(db,root.FOODS,[],root.blsVal),sums={},days=root.JR_DATA&&root.JR_DATA.days||1;
- Object.values(exchange.days).forEach(function(day){day.custom.forEach(function(p){var key=p.id+'|'+p.unit,a=sums[key]||(sums[key]={name:p.name,unit:p.unit,value:null,known:0,missing:0,notDetected:0,mapsTo:p.mapsTo});if(p.value!=null)a.value=(a.value||0)+p.value;a.known+=p.known;a.missing+=p.missing;a.notDetected+=p.notDetected})});
+ Object.values(exchange.days).forEach(function(day){day.custom.forEach(function(p){if(p.aliasOf||P.technical&&P.technical(p.id))return;   // вещество уже считается своей строкой журнала (кофеин USDA → «Кофеин»)
+  var key=p.id+'|'+p.unit,a=sums[key]||(sums[key]={name:p.name,unit:p.unit,value:null,known:0,missing:0,notDetected:0,mapsTo:p.mapsTo});if(p.value!=null)a.value=(a.value||0)+p.value;a.known+=p.known;a.missing+=p.missing;a.notDetected+=p.notDetected})});
  var list=Object.values(sums);node.hidden=!list.length;
  node.innerHTML=list.length?'<div class="eyebrow"><span>Пользовательские свойства</span></div><section class="happy-card"><p class="happy-note">'+(range.a===range.b?'За день':'В среднем за день с записями')+' · свойства учитываются отдельно. Частичный итог включает только известные значения.</p>'+list.map(function(p){return '<div class="up-journal-property"><span>'+esc(p.name)+'<small>'+(p.mapsTo?'Сопоставлено: '+esc(p.mapsTo):'Без сопоставления')+(p.missing?' · нет данных: '+p.missing+' порц.':'')+(p.notDetected?' · не обнаружено: '+p.notDetected+' порц.':'')+'</small></span><b>'+(p.value==null?p.notDetected?'Не обнаружено':'—':num(p.value/days)+' '+esc(p.unit))+'</b></div>'}).join('')+'</section>':'';
 }
