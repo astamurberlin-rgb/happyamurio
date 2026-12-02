@@ -55,17 +55,6 @@ function theme(name){
  if(rootEl)rootEl.dataset.app=name;
 }
 /* Подложка листа — фон приложения: выбранное оформление или цвета приложения по умолчанию. */
-// Ручка листа стоит сама по себе (Астамур, 02.12.2026): прокрученное уходит под ручку, а не просвечивает сквозь неё.
-// Ручка «липкая» и получает ровно тот кусок фона листа, что под ней, — полосы не видно.
-function fitHandle(card){
- try{
-  const h=card.querySelector(':scope>.hs-page-handle');if(!h)return;
-  card.style.backgroundAttachment='scroll'; // как на iPhone: там fixed-фон и так считается от листа
-  const cs=getComputedStyle(card);
-  Object.assign(h.style,{backgroundColor:cs.backgroundColor,backgroundImage:cs.backgroundImage,backgroundRepeat:'no-repeat',
-   backgroundSize:card.clientWidth+'px '+card.clientHeight+'px',backgroundPosition:(-h.offsetLeft)+'px 0'});
- }catch(e){}
-}
 function paintSheet(el){
  try{
   if(!doc.documentElement.hasAttribute('data-happy-appearance'))return;
@@ -101,7 +90,7 @@ function page(o){
  el.innerHTML=(asSheet?'<div class="hs-page-backdrop" aria-hidden="true"></div>':'')+'<div class="hs-scroll">'+(o.handle?'<div class="hs-handle-zone hs-page-handle" aria-hidden="true"><div class="hs-handle"></div></div>':'')+'<main class="hs-main '+esc(o.className||'')+'"></main></div>';
  host.appendChild(el);
  let removeTimer=0,initial=null;
- const card=el.querySelector('.hs-scroll');if(asSheet){paintSheet(card);fitHandle(card);if(root.ResizeObserver)new ResizeObserver(()=>fitHandle(card)).observe(card);}
+ const card=el.querySelector('.hs-scroll');if(asSheet)paintSheet(card);
  const handle={el,main:el.querySelector('.hs-main'),scroller:card,closed:false,sheet:asSheet,
   close(){if(handle.closed)return;handle.closed=true;const i=pages.indexOf(handle);if(i>=0)pages.splice(i,1);
    el.classList.remove('hs-in');blur();syncBody();removeTimer=setTimeout(()=>el.remove(),o.instant?0:230);if(o.onClose)try{o.onClose()}catch(e){}},
