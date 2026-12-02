@@ -543,6 +543,12 @@ var MealBot=(function(){
   function pinLine(l,c){
     if(!SP||!SP.pin||c.memPart||l.ofp) return;
     var hit=SP.pin(tokensOf(c.text),c.text,l.u,!!(c.vague||l.vague),!l.explicit); if(!hit) return;
+    if(hit.insteadOf){
+      var candidate=FOODS[l.fid||l.alts[0]];
+      var recent=lastOf(tokensOf(c.text)[0]);
+      if(recent) candidate=FOODS[recent.fid];
+      if(!candidate||norm(candidate.n)!==norm(hit.insteadOf)) return;
+    }
     var id=pinFid(hit.name)||(hit.fallback&&pinFid(hit.fallback)); if(!id||l.fid===id&&l.st==='ok'&&!l.bls) return;
     l.alts=[id].concat((l.alts||[]).filter(function(x){ return x!==id })).slice(0,4); l.fid=id; l.st='ok'; l.bls=0; l.pin=hit.rule;
     if(!l.explicit){ var f=FOODS[id], u=defUnit(f); l.u=u; l.q=u==='г'?100:1 }

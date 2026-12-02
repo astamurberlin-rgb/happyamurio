@@ -106,7 +106,7 @@ var MealSpeech=(function(){
       if(!T.every(function(t){ return all.concat(opt).some(function(re){ return re.test(t) }) })) return false;
       if(e.unit&&!(new RegExp(e.unit).test(String(unit||''))||(e.vague&&vague))) return false;
       if(e.bare&&!bare) return false;
-      hit={name:e.name,fallback:e.fallback,rule:e.id}; return true });
+      hit={name:e.name,fallback:e.fallback,insteadOf:e.instead_of,rule:e.id}; return true });
     return hit;
   }
   /* сказано «съел», «поел» — и не сказано «взвесил», «сырой»: речь о готовой еде */
