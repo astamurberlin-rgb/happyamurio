@@ -314,6 +314,40 @@ with sync_playwright() as p:
           hard["focus"] == "mlText" and abs(hard["dock"][0] - home["dock"][0]) < 1)
     ctx.close()
 
+    # ── 2б. Значок на экране «Домой»: страница идёт под полосу с часами (безопасная зона сверху 59). При клавиатуре
+    #       телефон сдвигает видимую часть, и безопасная зона у страницы обнуляется, хотя часы на месте (проба Астамура
+    #       02.12.2026: окно 456, сдвиг 337, заголовок чата заехал под часы) ──
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    cdp = ctx.new_cdp_session(page)
+    open_meal(page)
+    cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 59, "bottom": 34}})
+    open_chat(page, page)
+    rest = page.evaluate(PLACES)
+    if rest["state"]["safeTop"] == 59:   # этот Chromium умеет подменять безопасную зону
+        page.locator(TEXT).tap()
+        page.wait_for_timeout(250)
+        cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 0, "bottom": 0}})
+        page.evaluate("()=>__keyboard(396,396)")      # видно 456 внизу окна, сдвиг 396
+        page.wait_for_timeout(600)
+        icon = visible()
+        out["home_icon"] = icon
+        check("значок «Домой»: при клавиатуре экран начинается под полосой с часами, а не под ней",
+              abs(icon["app"][0] - 59) < 1 and icon["title"][0] >= 59 and abs(icon["app"][1] - 456) < 1)
+        check("значок «Домой»: строка ввода над клавиатурой, переписка у последнего сообщения, меню скрыто",
+              abs(456 - icon["row"][1] - 8) < 1.5 and icon["end"] <= 2 and icon["dock"][0] >= AWAY)
+        page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+        cdp.send("Emulation.setSafeAreaInsetsOverride", {"insets": {"top": 59, "bottom": 34}})
+        page.wait_for_timeout(1300)
+        back_home = page.evaluate(PLACES)
+        check("значок «Домой»: клавиатура ушла — экран и меню на своих местах",
+              abs(back_home["app"][0]) < 1 and abs(back_home["dock"][0] - rest["dock"][0]) < 1 and abs(back_home["title"][0] - rest["title"][0]) < 1)
+    else:
+        out["home_icon"] = "безопасная зона в этом Chromium не подменяется — случай не проверен"
+    ctx.close()
+
     # ── 3. Встроенное окно другого приложения: клавиатура сжимает само окно ──
     ctx = touch_phone(b)
     page = ctx.new_page()
