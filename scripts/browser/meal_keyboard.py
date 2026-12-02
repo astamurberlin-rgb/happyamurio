@@ -366,6 +366,19 @@ with sync_playwright() as p:
     page.wait_for_timeout(400)
     done = page.evaluate(PLACES)
     check("iOS 26: видимая часть догнала — всё на своих местах", abs(done["app"][1] - SCREEN) < 1 and abs(done["dock"][0] - home["dock"][0]) < 1)
+    # Значок на iOS 26: закреплённые слои телефон считает от другой высоты, чем сообщает странице, — экран встаёт выше
+    # видимой части на высоту полосы с часами (проба Астамура 02.12.2026). Повторяем сдвигом слоя на 59 вверх.
+    page.evaluate("()=>{const st=document.createElement('style');st.textContent='.app.happy-kb-frame{margin-top:-59px}';document.head.append(st)}")
+    page.locator(TEXT).tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>{__window(522);__keyboard(330,330)}")
+    page.wait_for_timeout(700)
+    moved = visible()
+    out["ios26_offset_layer"] = {"app": moved["app"], "title": moved["title"], "nudge": moved["state"]["nudge"]}
+    check("iOS 26: слой встал мимо видимой части — модуль замечает и ставит его ровно в неё",
+          abs(moved["app"][0]) < 1.5 and abs(moved["app"][1] - 522) < 1.5 and moved["title"][0] >= 0 and abs(522 - moved["row"][1] - 8) < 1.5)
+    page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(0,0)}")
+    page.wait_for_timeout(700)
     ctx.close()
 
     # ── 2а. Страницы с кнопками у низа — вход, профиль, цели (Астамур, 02.12.2026: «было ровно, а сейчас все кнопки
