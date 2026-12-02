@@ -51,6 +51,8 @@
   let held = false;              // идёт работа с полем: экран можно подгонять под видимую часть
   let inset = null;              // под что экран подогнан сейчас: {top, bottom} или ничего
   let windowTells = false;       // здесь клавиатура сжимает само окно
+  const nudge = { top: 0, bottom: 0 };   // поправка: на сколько слой встал мимо видимой части
+  let nudges = 0;                // сколько раз поправляли за эту клавиатуру (чтобы не гоняться за числами без конца)
 
   function remembered() { try { return localStorage.getItem(SEEN_KEY) === '1'; } catch (_) { return false; } }
   function remember() {
@@ -107,14 +109,18 @@
     if (lowered) held = true; else if (!keyboardSeen()) held = false;
     const fit = inset = held && keyboardSeen() ? box : null;
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
-    if (fit) {
-      root.style.setProperty('--happy-kb-top', fit.top + lost + 'px');
-      root.style.setProperty('--happy-kb-bottom', fit.bottom + 'px');
+    if (!fit) { nudge.top = nudge.bottom = 0; nudges = 0; }
+    place();
+    root.classList.toggle('happy-kb-seen', held && keyboardSeen());
+  }
+  function place() {             // числа, по которым встают слои, строка ввода и полоса
+    if (inset) {
+      root.style.setProperty('--happy-kb-top', inset.top + lost + nudge.top + 'px');
+      root.style.setProperty('--happy-kb-bottom', inset.bottom + nudge.bottom + 'px');
     } else {
       root.style.removeProperty('--happy-kb-top');
       root.style.removeProperty('--happy-kb-bottom');
     }
-    root.classList.toggle('happy-kb-seen', held && keyboardSeen());
   }
   function keyboardSeen() {      // страница видит клавиатуру: сжалось само окно или видимая часть
     // Где клавиатура сжимает само окно (Safari и значок на iOS 26: окно 695 → 365), верим окну: когда клавиатура
@@ -326,6 +332,17 @@
     for (const el of framed) if (!list.includes(el)) el.classList.remove('happy-kb-frame');
     for (const el of list) el.classList.add('happy-kb-frame');
     framed = list;
+    // Сверяем: слой и правда встал в видимую часть? У значка на экране «Домой» iOS 26 считает закреплённые слои от другой
+    // высоты, чем сообщает странице (проба Астамура 02.12.2026: экран встал на высоту полосы с часами выше, заголовок чата
+    // оказался под ней). Числа телефона не угадываем — меряем, куда слой встал, и сдвигаем на разницу.
+    if (!inset || !list.length || nudges >= 4) return;
+    const at = list[0].getBoundingClientRect(), [top, bottom] = visible();
+    const up = Math.round(top - at.top), down = Math.round(at.bottom - bottom);
+    if (Math.abs(up) <= 1 && Math.abs(down) <= 1) return;
+    nudge.top += up;
+    nudge.bottom += down;
+    nudges++;
+    place();
   }
 
   // ── поле видно над клавиатурой ──
@@ -455,7 +472,7 @@
   function state() {               // цифры для пробы на телефоне (плашка лаборатории)
     return { open: lowered, seen: keyboardSeen(), trusted: sighted, phone: phone(),
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
-      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset,
+      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset, nudge: [nudge.top, nudge.bottom],
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
       safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '' };
   }
