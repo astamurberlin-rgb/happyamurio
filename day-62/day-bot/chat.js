@@ -45,9 +45,9 @@
     });
   }
 
-  function offerNote(name, date, answer, done) {
+  function offerNote(name, date, answer, done, prompt = 'В твоих разделах нет шкалы «' + name + '». Сохранить фразу в заметку дня?') {
     const owner = DayData.account.current()?.uid;
-    ask(ruDate(date) + ' · В твоих разделах нет шкалы «' + name + '». Сохранить фразу в заметку дня?', [
+    ask(ruDate(date) + ' · ' + prompt, [
       {name:'В заметку дня',run:() => {
         if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
         DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble);
@@ -368,12 +368,13 @@
     const swap = e.swap.exec(raw), oops = e.oops.test(raw);
     let text = clean(raw.replace(e.oops, ''));
     const verb = e.verbs.find(v => DaySpeech.has(text, v));
-    const removing = e.remove.some(v => DaySpeech.has(text, v));
+    const zero = e.zero.some(v => DaySpeech.has(text, v));
+    const removing = zero || e.remove.some(v => DaySpeech.has(text, v));
     if (!swap && !oops && !verb && !removing) return false;
     const yesterday = e.yesterday.some(v => DaySpeech.has(text, v));
     const date = spokenDate(yesterday ? 'yesterday' : null);
     const dayName = yesterday ? 'Вчера' : 'Сегодня';
-    text = DaySpeech.without(text, [...e.verbs, ...e.remove, ...e.absent, ...e.yesterday, ...w.introductions]);
+    text = DaySpeech.without(text, [...e.verbs, ...e.remove, ...e.zero, ...e.absent, ...e.yesterday, ...w.introductions]);
     const route = DaySpeech.target(text, DB.sections, w);
     if (route.targets.length > 1) return false;
     const place = route.targets[0] || null;
@@ -389,7 +390,7 @@
       return same.length === 1 ? same[0] : null;
     };
 
-    if (removing) return removeByPhrase(text, date, dayName);
+    if (removing) return removeByPhrase(text, date, dayName, zero);
 
     let metric = null, option = null, from = null;
     if (swap) {
@@ -455,17 +456,36 @@
     return true;
   }
 
-  function removeByPhrase(text, date, dayName) {
+  function removeByPhrase(text, date, dayName, zero = false) {
     const e = DayScaleWords.edit, clean = DaySpeech.clean;
     const stem = word => word.length > 4 ? word.slice(0, -1) : word;
     const stems = phrase => clean(phrase).split(' ').filter(Boolean).map(stem);
-    const wanted = stems(DaySpeech.without(text, e.fillers));
-    if (!wanted.length) return false;
+    // «кофе минус два»: число — сколько убрать, а не часть названия.
+    const tokens = clean(text).split(' ').filter(Boolean);
+    const amounts = tokens.filter(t => !e.fillers.includes(t) && DayQuantity.number(t) > 0);
+    const count = zero ? 'all' : amounts.length === 1 ? DayQuantity.number(amounts[0]) : 1;
+    const wanted = stems(DaySpeech.without(DaySpeech.without(text, amounts), e.fillers));
+    if (!wanted.length || amounts.length > 1) return false;
     const fits = name => { const own = stems(name); return wanted.every(s => own.includes(s)); };
+    const timed = DB.counters.filter(c => fits(c.t));
     const counters = DayChatMarks.counters().filter(c => fits(c.t));
+    if (timed.length === 1 && !counters.length && !amounts.length) {
+      const counter = timed[0];
+      const receipt = DayChatMarks.removeDuration(date, counter, zero);
+      if (!receipt) { bubble('«' + counter.t + '»: ' + dayName.toLowerCase() + ' нет записей времени.'); return true; }
+      const box = bubble('Сохранено · ' + ruDate(date));
+      const line = document.createElement('strong');
+      line.textContent = counter.t + ' −' + durRu(receipt.removed) + ' · всего ' + durRu(receipt.total);
+      box.append(line);
+      button(box, 'Отменить', () => {
+        try { receipt.undo(); box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + counter.t; }
+        catch (err) { bubble(err.message); }
+      });
+      return true;
+    }
     if (counters.length === 1) {
       const counter = counters[0];
-      const receipt = DayChatMarks.removeTap(date, counter);
+      const receipt = DayChatMarks.removeTap(date, counter, count);
       if (!receipt.undo) { bubble(dayName + ' «' + counter.t + '» ещё не отмечен.'); return true; }
       const box = bubble('Сохранено · ' + ruDate(date));
       const line = document.createElement('strong');
@@ -502,6 +522,25 @@
     };
     if (tags.length === 1) { drop(tags[0]); return true; }
     ask('Какой снять?', tags.map(row => ({name:row.section.t + ' → ' + row.tag, run:() => drop(row)})));
+    return true;
+  }
+
+  /* «работал не 2 часа, а 3»: меняется последняя строка с этим временем за сегодня. */
+  function fixDurationPhrase(answer) {
+    const date = todayISO();
+    const found = DayQuantity.durationSwap(answer, DB.counters, DayChatMarks.sections(date));
+    if (!found) return false;
+    const {counter, from, to} = found;
+    const receipt = DayChatMarks.fixDuration(date, counter, from, to);
+    if (!receipt) { bubble('«' + counter.t + '»: сегодня нет записи на ' + durRu(from) + '. Ничего не изменено.'); return true; }
+    const box = bubble('Сохранено · ' + ruDate(date));
+    const line = document.createElement('strong');
+    line.textContent = counter.t + ': ' + durRu(from) + ' → ' + durRu(to) + ' · всего ' + durRu(receipt.total);
+    box.append(line);
+    button(box, 'Отменить', () => {
+      try { receipt.undo(); box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + counter.t; }
+      catch (err) { bubble(err.message); }
+    });
     return true;
   }
 
@@ -564,11 +603,11 @@
       }
       const durations = DayQuantity.duration(answer,DB.counters,sections);
       if (durations) {
-        function saveDuration({counter,minutes}) {
-          const receipt = DayChatMarks.addDuration(date,counter,minutes,owner);
+        function saveDuration({counter,minutes,s,e}) {
+          const receipt = DayChatMarks.addDuration(date,counter,minutes,owner,{s,e});
           const box = bubble('Сохранено · ' + ruDate(date));
           const line = document.createElement('strong');
-          line.textContent = counter.t + ' +' + durRu(minutes) + ' · всего ' + durRu(receipt.total);
+          line.textContent = counter.t + ' +' + durRu(minutes) + (s ? ' (' + s + '–' + e + ')' : '') + ' · всего ' + durRu(receipt.total);
           box.append(line);
           button(box,'Отменить',() => {
             try { receipt.undo(); box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + counter.t; }
@@ -579,6 +618,8 @@
         else ask('В какой счётчик записать время?',durations.map(item=>({name:item.counter.t,run:()=>saveDuration(item)})));
         return;
       }
+      const activity = DayQuantity.missingActivity(answer,DB.counters,sections);
+      if (activity) { offerNote(activity,date,original,done,'Тега с временем «' + activity + '» нет. В заметку дня?'); return; }
     }
 
     function offerSections(metricName, eligible, from = null) {
@@ -850,6 +891,7 @@
         button(box,'Открыть журнал',() => go('trends'));
         return;
       }
+      if (!answer.endsWith('?') && fixDurationPhrase(answer)) return;
       if (!answer.endsWith('?') && editPhrase(answer)) return;
       if (spoken === 'ты можешь записать настроение') {
         askMood(text,todayISO());
@@ -868,6 +910,12 @@
       }
       const countDate = spokenDate(DaySpeech.dateHints(answer,DayScaleWords)[0]);
       const countSections = DayChatMarks.sections(countDate);
+      const timed = DayQuantity.durationQuestion(answer,DB.counters);
+      if (timed) {
+        const minutes = cntVal(DB.days[countDate] || {},timed.k) || 0;
+        bubble(ruDate(countDate) + ' · ' + timed.t + ': ' + (minutes ? durRu(minutes) : 'не отмечено'));
+        return;
+      }
       const count = DayQuantity.countQuestion(answer,DayChatMarks.counters(),countSections);
       if (count?.missingDrink) {
         bubble('На главной нет подходящего счётчика для «' + count.missingDrink + '».');

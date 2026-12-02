@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days');
-const sequential=editing||otherDays||process.argv.includes('--user50');
-const setName=editing?'edit':otherDays?'days':'user50';
+const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), timed=process.argv.includes('--time');
+const sequential=editing||otherDays||timed||process.argv.includes('--user50');
+const setName=editing?'edit':otherDays?'days':timed?'time':'user50';
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
 const html=read('index.html');
@@ -130,16 +130,20 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
   }
   if(sequence){
     const results=[];
-    for(const [index,input] of sequence.entries()){
+    let id=0;
+    // Строка «= фраза» готовит записи и в счёт не входит.
+    for(const [index,line] of sequence.entries()){
       offset=index*60000;
+      const setup=line.startsWith('= '), input=setup?line.slice(2):line;
       dom.querySelector('.dc-clear').onclick();
       const before=persisted(), snapshot=JSON.stringify(docs);
       await respond(input);
       const first={reply:grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
-      const id=index+1;
+      if(setup)continue;
+      id++;
       const result={...changes(before,first),wrote:first.wrote};
-      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=editing?[3,12,18,20]:otherDays?[9,10]:[50];
+      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:timed?{11:'В заметку дня'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const undone=editing?[3,12,18,20]:otherDays?[9,10]:timed?[5,9,10,13,14]:[50];
       const choice=options[id];
       if(choice){
         await press(choice);
@@ -150,7 +154,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
         assert.deepEqual(persisted(),before,'отмена · '+input);
         result.undoRestored=true;
       }
-      assert.deepEqual(result,expected[setName][id],id+' · '+input);
+      if(process.env.DAY_BOT_DUMP){(globalThis.dump||={})[id]=result;}
+      else assert.deepEqual(result,expected[setName][id],id+' · '+input);
       results.push(id);
     }
     return results;
@@ -174,10 +179,12 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
 }
 try{
   if(sequential){
-    const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
-    const ids=await trial([setName],phrases);
-    assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
-    console.log(`${editing?'Поправки записей':otherDays?'Другой день':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
+    const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n').filter(line=>!line.startsWith('= '));
+    const lines=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
+    const ids=await trial([setName],lines);
+    if(process.env.DAY_BOT_DUMP)fs.writeFileSync(process.env.DAY_BOT_DUMP,JSON.stringify(globalThis.dump,null,1));
+    else assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
+    console.log(`${editing?'Поправки записей':otherDays?'Другой день':timed?'Счётчики и время':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;
