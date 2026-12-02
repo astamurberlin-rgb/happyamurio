@@ -344,7 +344,8 @@
       "reference": "shared/happy-keyboard.js",
       "apps": [
         "day",
-        "meal"
+        "meal",
+        "sport"
       ]
     },
     {
@@ -352,7 +353,8 @@
       "reference": "shared/happy-keyboard.css",
       "apps": [
         "day",
-        "meal"
+        "meal",
+        "sport"
       ]
     },
     {

@@ -1,5 +1,5 @@
 /* Клавиатура телефона — один код для Day, Meal и Sport (Астамур, 02.12.2026: «как в обычных чатах… всё на своём месте»).
-   Общий файл: названий экранов приложений в нём нет. Эталон принят в Meal, подключён в Meal и Day; Sport — следующим.
+   Общий файл: названий экранов приложений в нём нет. Эталон принят в Meal; подключён в Meal, Day и Sport.
    Раздел в дизайн-системе — «Клавиатура телефона».
 
    Что делает:
@@ -174,7 +174,8 @@
   }
   function floorColor() {          // цвет фона страницы у нижнего края видимой части: среднее по пяти точкам
     const hidden = inset ? inset.bottom : 0;                     // клавиатура накрыла низ страницы — берём цвет там, где страница кончается на экране
-    for (const el of [document.body, root]) {
+    // Фон лежит на <body>, на слое .bg сразу под ним (так в Sport и у тем) или на <html>.
+    for (const el of [document.body, document.querySelector('body > .bg'), root].filter(Boolean)) {
       const image = getComputedStyle(el).backgroundImage, w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
       const sum = [0, 0, 0];
       let n = 0;
