@@ -369,7 +369,9 @@
     let text = clean(raw.replace(e.oops, ''));
     const verb = e.verbs.find(v => DaySpeech.has(text, v));
     const removing = e.remove.some(v => DaySpeech.has(text, v));
-    if (!swap && !oops && !verb && !removing) return false;
+    // «Прогулки не было» снимает тег. Про шкалу («сил не было») это не поправка.
+    const absent = !removing && !swap && !oops && !verb && e.absent.some(v => DaySpeech.has(text, v));
+    if (!swap && !oops && !verb && !removing && !absent) return false;
     const yesterday = e.yesterday.some(v => DaySpeech.has(text, v));
     const date = spokenDate(yesterday ? 'yesterday' : null);
     const dayName = yesterday ? 'Вчера' : 'Сегодня';
@@ -389,7 +391,7 @@
       return same.length === 1 ? same[0] : null;
     };
 
-    if (removing) return removeByPhrase(text, date, dayName);
+    if (removing || absent) return removeByPhrase(text, date, dayName, absent);
 
     let metric = null, option = null, from = null;
     if (swap) {
@@ -455,14 +457,15 @@
     return true;
   }
 
-  function removeByPhrase(text, date, dayName) {
+  function removeByPhrase(text, date, dayName, marksOnly = false) {
     const e = DayScaleWords.edit, clean = DaySpeech.clean;
     const stem = word => word.length > 4 ? word.slice(0, -1) : word;
     const stems = phrase => clean(phrase).split(' ').filter(Boolean).map(stem);
     const wanted = stems(DaySpeech.without(text, e.fillers));
     if (!wanted.length) return false;
     const fits = name => { const own = stems(name); return wanted.every(s => own.includes(s)); };
-    const counters = DayChatMarks.counters().filter(c => fits(c.t));
+    // «Кофе не было» без «убери» счётчик не трогает.
+    const counters = marksOnly ? [] : DayChatMarks.counters().filter(c => fits(c.t));
     if (counters.length === 1) {
       const counter = counters[0];
       const receipt = DayChatMarks.removeTap(date, counter);
@@ -482,6 +485,7 @@
     const configured = [...DayChatMarks.sections(date), DayChatMarks.current()].some(s => (s.tags || []).some(exact));
     if (!tags.length) {
       if (configured) { bubble(dayName + ' этот тег не отмечен.'); return true; }
+      if (marksOnly) return false;
       if (DB.metrics.some(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => DaySpeech.has(text, n)))) {
         const box = bubble('Удаление отметки по сообщению пока недоступно. Свежую отметку можно отменить кнопкой рядом с ней.');
         button(box, 'Открыть журнал', () => go('trends'));

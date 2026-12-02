@@ -79,8 +79,17 @@ const DayTagSpeech = (() => {
     return raw.replace(dict.quote,' ');
   }
 
+  // Устойчивые обороты с «не» («не спал всю ночь») — название тега, а не отрицание.
+  const negated = aliases.filter(([form]) => form.startsWith('не '));
+  function settled(text) {
+    let spaced = ' ' + text + ' ';
+    for (const [from, to] of negated) spaced = spaced.replaceAll(' ' + from + ' ', ' ' + to + ' ');
+    return spaced.trim();
+  }
+
   function parse(raw, sections, current) {
     if (raw.includes('?')) return null;
+    raw = raw.replace(dict.clock, ' ').replace(/\s+/g, ' ').trim();
     const all = [...sections, current].filter(Boolean);
     const allRows = all.flatMap(section => (section.tags || []).map(tag => ({section,tag})));
     const past = DaySpeech.dateHints(outsideTagName(raw,allRows),DayScaleWords).includes('yesterday');
@@ -129,7 +138,7 @@ const DayTagSpeech = (() => {
     }
     const groups = [];
     for (const clause of clauses) {
-      if (dict.noFact.test(clean(clause)) || (!command && dict.infinitive.test(clean(clause)) && !dict.completed.test(clean(clause)))) {
+      if (dict.noFact.test(settled(clean(clause))) || (!command && dict.infinitive.test(clean(clause)) && !dict.completed.test(clean(clause)))) {
         continue;
       }
       let text = strip(clause);

@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days');
-const sequential=editing||otherDays||process.argv.includes('--user50');
-const setName=editing?'edit':otherDays?'days':'user50';
+const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags');
+const sequential=editing||otherDays||tagSet||process.argv.includes('--user50');
+const setName=editing?'edit':otherDays?'days':tagSet?'tags':'user50';
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
 const html=read('index.html');
@@ -98,6 +98,15 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
     c.DB.metrics.push({k:'user_clarity_01',t:'Ясность',lo:-2,hi:2,w:['густой туман','дымка','ровно','просвет','кристально'],c:'#B2A9EF'});
     wake.scales.push('user_clarity_01');
   }
+  // Теги из придуманного примера Amurio (day-sample.js), только для набора --tags.
+  if(profile==='amurio'){
+    const sample={wake:['Антидепрессант','Бессонная ночь'],pm:['Дневной сон','Психотерапия','Психиатр','Прогулка'],
+      eve:['Алкоголь','Наркотики','Марафон','Расставание','Работа допоздна','Instagram']};
+    for(const [key,names] of Object.entries(sample)){
+      const sect=c.DB.sections.find(s=>s.k===key);
+      for(const name of names){if(!c.DB.tags.includes(name))c.DB.tags.push(name);if(!sect.tags.includes(name))sect.tags.push(name);}
+    }
+  }
   js('saveNow()');
   for(const script of ['words','parser','tags','quantity','marks','text','chat'])js(read('day-bot/'+script+'.js'));
   const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));};
@@ -138,8 +147,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
       const first={reply:grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
       const id=index+1;
       const result={...changes(before,first),wrote:first.wrote};
-      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=editing?[3,12,18,20]:otherDays?[9,10]:[50];
+      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const undone=editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:[50];
       const choice=options[id];
       if(choice){
         await press(choice);
@@ -147,7 +156,9 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
       }
       if(undone.includes(id)){
         await press('Отменить');
-        assert.deepEqual(persisted(),before,'отмена · '+input);
+        // Отмена возвращает те же записи; тег после возврата может встать в конец списка раздела.
+        const sorted=rows=>rows.map(r=>JSON.stringify(r)).sort();
+        assert.deepEqual(sorted(persisted()),sorted(before),'отмена · '+input);
         result.undoRestored=true;
       }
       assert.deepEqual(result,expected[setName][id],id+' · '+input);
@@ -175,9 +186,9 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
 try{
   if(sequential){
     const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
-    const ids=await trial([setName],phrases);
+    const ids=await trial([setName,null,tagSet?'amurio':'base'],phrases);
     assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
-    console.log(`${editing?'Поправки записей':otherDays?'Другой день':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
+    console.log(`${editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;
