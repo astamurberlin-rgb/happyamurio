@@ -261,11 +261,13 @@ function wfPlanRender(){const sc=document.querySelector('#panel-root .panel-scro
 // Перерыв в карточке — только если он правда есть в подходах (Астамур 29.11.2026: «везде должно быть одинаково»).
 function wfPlanRest(t,item){const sets=workoutFlowItemSets(t,item);return sets.map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function wfPlanPic(eid){const d=exercise(eid);const pic=d&&typeof exerciseSportIcon==='function'?sportIconMarkup(exerciseSportIcon(d)):'';return `<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`;}
+// Строка «1 подход · 2:00» под названием остаётся и в раскрытой карточке: шапка не меняется, ничего не дёргается (Астамур 01.12.2026).
+function wfPlanSummary(t,item){const v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);return `${v.count} ${v.count===1?'подход':v.count<5?'подхода':'подходов'}${v.text?' · '+v.text:''}${rest?' · перерыв '+sportDurationValue(rest):''}`;}
 function wfPlanCard(t,item,i){
  const d=exercise(item[0]),name=item[3]?.name||d?.name||item[0],open=wfPlanOpen?.id===t.id&&wfPlanOpen.i===i&&!wfPlanReorder,v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);
- const plan=`${v.count} ${v.count===1?'подход':v.count<5?'подхода':'подходов'}${v.text?' · '+v.text:''}${rest?' · перерыв '+sportDurationValue(rest):''}`;
+ const plan=wfPlanSummary(t,item);
  const right=wfPlanReorder===t.id?`<span class="wf-plan-handle" data-wf-drag="${i}" aria-label="Перетащить: ${esc(name)}" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>`:`<button type="button" class="exercise-menu-button wf-plan-more" data-action="wf-plan-menu" data-id="${esc(t.id)}" data-i="${i}" aria-haspopup="menu" aria-label="Ещё: ${esc(name)}">${EXERCISE_DOTS}</button>`;
- const head=`<div class="wf-plan-head"><button type="button" class="wf-plan-toggle" data-action="wf-plan-toggle" data-id="${esc(t.id)}" data-i="${i}" aria-expanded="${open}">${wfPlanPic(item[0])}<span class="wf-plan-text"><b>${esc(name)}</b>${open?'':`<small>${esc(plan)}</small>`}</span></button>${right}</div>`;
+ const head=`<div class="wf-plan-head"><button type="button" class="wf-plan-toggle" data-action="wf-plan-toggle" data-id="${esc(t.id)}" data-i="${i}" aria-expanded="${open}">${wfPlanPic(item[0])}<span class="wf-plan-text"><b>${esc(name)}</b><small>${esc(plan)}</small></span></button>${right}</div>`;
  let body='';
  // Раскрытая карточка — те же строки подходов и перерывов, что в редакторе программы и в «Настроить» (29.11.2026).
  if(open){const it=clone(item);it[3]={...(it[3]||{}),sets:clone(workoutFlowItemSets(t,item)).map(x=>{const c={...x};delete c.done;return c;})};const draft=setPlanFromItem(it);
@@ -489,7 +491,7 @@ function wfPlanSyncCard(box){
  const [id,i]=box.dataset.wfPlanSync.split(','),t=clone(wfPlanTemplate(id));if(!t||t.recommended||!t.items[i])return;
  const item=t.items[i];item[3]=item[3]&&typeof item[3]==='object'?item[3]:{};item[3].sets=clone(draft.sets).map(x=>{const c={...x};delete c.done;return c;});item[2]=draft.sets.length;
  storeSportTemplate(t);persist();
- const small=document.querySelector(`[data-wf-plan-id="${id}"] [data-wf-item="${i}"] .wf-plan-text small`);if(small)small.remove();
+ const small=document.querySelector(`[data-wf-plan-id="${id}"] [data-wf-item="${i}"] .wf-plan-text small`);if(small)small.textContent=wfPlanSummary(t,item);
 }
 for(const type of ['click','change','input','pointerup'])window.addEventListener(type,ev=>{const box=ev.target.closest?.('[data-wf-plan-sync]');if(box)setTimeout(()=>wfPlanSyncCard(box),60);},true);
 
@@ -772,6 +774,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('#wf-tpl-form [
   const fit=()=>{q=0;document.querySelectorAll('.wf-plan-head').forEach(h=>{
     const b=h.querySelector('.wf-plan-text b'),m=h.querySelector('.wf-plan-more'),s=m&&m.querySelector('svg');
     if(!b||!s||!b.offsetParent)return;
+    if(h.closest('.wf-plan-card')?.getAnimations?.({subtree:true}).length){setTimeout(()=>{if(!q)q=requestAnimationFrame(fit);},WF_FLIP_MS+40);return;}   // посреди раскрытия не мерим
     const cs=getComputedStyle(b),c=document.createElement('canvas').getContext('2d');
     c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const t=c.measureText('Р'),r=b.getClientRects()[0];if(!r)return;
@@ -894,30 +897,32 @@ function wfTplViewWrap(html,id){
  const title=root.querySelector('.wf-plan-title');if(title&&!title.querySelector('.wf-detail-done'))title.insertAdjacentHTML('beforeend','<button type="button" class="text-btn wf-plan-edit wf-detail-done">Готово</button>');
  return root.innerHTML;};}
 
-/* 21. Плавное раскрытие карточек (Астамур 01.12.2026: при «Редактировать» иконки, текст и ⋯ прыгали).
- *     Перед перерисовкой запоминаем высоты карточек и места картинки, названия и ⋯; после — плавно ведём из старого в новое. */
+/* 21. Плавное раскрытие карточек (Астамур 01.12.2026). Шапка карточки (картинка, название, строка подходов, ⋯) одинакова
+ *     в свёрнутой, раскрытой карточке и в правке, поэтому внутри карточки ничего не двигаем: растёт только высота карточки,
+ *     нижняя часть с подходами проявляется, карточки ниже едут целиком. Части шапки по отдельности не «доводим»: замер их мест
+ *     в момент тапа ловил сжатие нажатой кнопки, и картинка с названием дёргались на 3–4 px (снимки с iPhone 01.12.2026). */
 const WF_FLIP_MS=380,WF_FLIP_EASE='cubic-bezier(.25,.8,.3,1)';
 function wfFlipSnap(){
- const root=document.getElementById('panel-root');if(!root)return null;const snap={cards:new Map(),parts:new Map()};
- root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,r=c.getBoundingClientRect();snap.cards.set(key,{h:r.height,open:c.classList.contains('is-open')});
-  for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']]){const e=c.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set(key+'|'+k,{x:q.left,y:q.top});}}});
- for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']]){const e=root.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set('head|'+k,{x:q.left,y:q.top});}}
+ const root=document.getElementById('panel-root');if(!root)return null;const snap={cards:new Map()};
+ root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem;snap.cards.set(key,{h:c.getBoundingClientRect().height,open:c.classList.contains('is-open'),dy:c.querySelector('.wf-plan-more')?.style.getPropertyValue('--wf-dots-dy')||''});});
+ snap.imgs=[...root.querySelectorAll('img')];   // уже раскрашенные картинки: после перерисовки ставим их же, Safari не рисует их заново (мигали)
  return snap;
 }
+function wfFlipKeepImgs(snap,root){
+ if(!snap?.imgs?.length)return;const pool=new Map();for(const im of snap.imgs){if(!im.complete||im.isConnected)continue;const k=im.getAttribute('src');if(!pool.has(k))pool.set(k,[]);pool.get(k).push(im);}
+ root.querySelectorAll('img').forEach(im=>{const old=pool.get(im.getAttribute('src'))?.shift();if(old){old.className=im.className;im.replaceWith(old);}});
+}
 function wfFlipPlay(snap){
- if(!snap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.getElementById('panel-root');if(!root)return;
- let changed=false;root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem);if(b&&b.open!==c.classList.contains('is-open'))changed=true;});
- if(!changed)return;
- const move=(e,old)=>{if(!e||!old||!e.animate)return;const q=e.getBoundingClientRect(),dx=old.x-q.left,dy=old.y-q.top;if(Math.abs(dx)<.5&&Math.abs(dy)<.5)return;
-  const base=getComputedStyle(e).transform;const end=base&&base!=='none'?base:'';e.animate([{transform:`translate(${dx}px,${dy}px) ${end}`},{transform:end||'none'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});};
+ const root=document.getElementById('panel-root');if(!snap||!root)return;wfFlipKeepImgs(snap,root);
+ // ⋯ сразу на прежней высоте: подгонка по первой строке названия не начинается заново с нуля (и при «уменьшении движения» тоже).
+ root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem),m=c.querySelector('.wf-plan-more');if(b?.dy&&m)m.style.setProperty('--wf-dots-dy',b.dy);});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{
-  const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,b=snap.cards.get(key);if(!b)return;
-  const h=c.getBoundingClientRect().height;if(Math.abs(h-b.h)>.5&&c.animate)c.animate([{height:b.h+'px'},{height:h+'px'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});
-  const body=c.querySelector('.wf-plan-body');if(body&&!b.open&&body.animate)body.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
-  for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']])move(c.querySelector(sel),snap.parts.get(key+'|'+k));
-  const small=c.querySelector('.wf-plan-text small');if(small&&b.open&&small.animate)small.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
+  const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem);if(!b||!c.animate)return;
+  const h=c.getBoundingClientRect().height;if(Math.abs(h-b.h)<.5)return;
+  c.animate([{height:b.h+'px'},{height:h+'px'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});
+  const body=c.querySelector('.wf-plan-body');if(body&&!b.open)body.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
  });
- for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']])move(root.querySelector(sel),snap.parts.get('head|'+k));
 }
 {const renderBeforeFlip=wfPlanRender;wfPlanRender=function(){const s=wfFlipSnap();const r=renderBeforeFlip.apply(this,arguments);wfFlipPlay(s);return r;};}
 

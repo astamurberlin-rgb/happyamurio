@@ -1,0 +1,19 @@
+/* Расписание сериями (Астамур, 02.12.2026): бирочка дней справа на строке «Сегодня, 07:30», неделя полосой в Журнале. */
+.sched-card .sched-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.sched-card .sched-text b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched-card .sched-text small{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-schedule-tag)}
+.sched-card .sched-text small>span:first-child{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sched-hot{color:var(--happy-ink);font-weight:var(--happy-type-row-weight)}
+.sched-tag{flex:none;display:inline-flex;align-items:center;height:var(--happy-size-schedule-tag);padding:0 var(--happy-space-8);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-tab-label-size);font-weight:var(--happy-type-row-weight);line-height:1;white-space:nowrap}
+.section-title .sched-all{display:inline-flex;align-items:center;gap:var(--happy-space-4);white-space:nowrap;min-height:var(--happy-size-pill)}
+.section-title .sched-all .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
+.sched-week{display:grid!important;grid-template-columns:repeat(7,1fr);padding:var(--happy-space-10) var(--happy-space-8)!important;margin:0 0 var(--happy-space-10)}
+.sched-wd{display:flex;flex-direction:column;align-items:center;gap:var(--happy-space-4);font-size:var(--happy-type-tab-label-size);color:var(--happy-muted)}
+.sched-wd b{width:var(--happy-size-pill-inner);height:var(--happy-size-pill-inner);border-radius:var(--happy-radius-pill);display:grid;place-items:center;font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sched-wd.is-today b{background:var(--happy-ink);color:var(--happy-accent-ink)}
+.sched-dots{display:flex;gap:var(--happy-space-3);height:var(--happy-space-4)}
+.sched-dots i{width:var(--happy-space-4);height:var(--happy-space-4);border-radius:var(--happy-radius-pill);background:var(--happy-ink)}
+.sched-list{margin-top:0}
+/* Высота как у «Моих тренировок» (Астамур 02.12.2026: «такого же размера, как и везде»): бирочка не раздвигает строку. */
+.sched-card{height:var(--happy-size-list-row);min-height:var(--happy-size-list-row)!important;padding-top:0!important;padding-bottom:0!important}
+.sched-card .sched-text small{min-height:0;margin-top:var(--happy-space-3)}
