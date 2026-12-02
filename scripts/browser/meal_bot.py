@@ -124,6 +124,8 @@ with sync_playwright() as p:
             html = r["html"]; asked = asked or bool(r.get("pend")) or "Пока так не умею" in html or "В базе нет" in html or "Не нашёл" in html
         page.wait_for_timeout(100)
         recs = page.evaluate(RECS)
+        if s.get("rendered_reply"):
+            html = page.evaluate("(h)=>MealBot.renderGroups(D,h)", html)
         verdict, why = judge(s, recs, asked, html)
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})
         if verdict == "ошибка": bad.append("%s: %s — %s" % (s["id"], why, "; ".join(out["rows"][-1]["records"])[:160]))
