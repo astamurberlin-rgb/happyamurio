@@ -318,6 +318,31 @@ with sync_playwright() as p:
           hard["focus"] == "mlText" and abs(hard["dock"][0] - home["dock"][0]) < 1)
     ctx.close()
 
+    # ── 2а. Страницы с кнопками у низа — вход, профиль, цели (Астамур, 02.12.2026: «было ровно, а сейчас все кнопки
+    #       наверх поднимаются»): под клавиатуру они не сжимаются и сами не прокручиваются, скрыто только меню ──
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    open_meal(page)
+    page.evaluate("()=>{go('settings');document.querySelector('[data-hp=goals]').click()}")
+    page.wait_for_timeout(900)
+    SHEET = """()=>{const p=document.querySelector('#happy-screens .hs-page'),r=p.getBoundingClientRect();
+     const sc=[...p.querySelectorAll('*')].filter(e=>e.scrollHeight>e.clientHeight+1&&/auto|scroll/.test(getComputedStyle(e).overflowY)).map(e=>e.scrollTop);
+     return {top:r.top,bottom:r.bottom,scroll:sc,dock:getComputedStyle(document.querySelector('.dock')).visibility,fitted:p.classList.contains('happy-kb-frame')}}"""
+    still = page.evaluate(SHEET)
+    page.locator("#happy-screens input >> nth=1").tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(327,262)")          # телефон сам сдвинул видимую часть к полю
+    page.wait_for_timeout(900)
+    typing_goal = page.evaluate(SHEET)
+    out["goals_page"] = {"до": still, "с клавиатурой": typing_goal}
+    check("страница целей: при клавиатуре слой не сжимается и сам не прокручивается — кнопки у низа остаются на месте",
+          abs(typing_goal["top"] - still["top"]) < 1 and abs(typing_goal["bottom"] - still["bottom"]) < 1
+          and typing_goal["scroll"] == still["scroll"] and not typing_goal["fitted"])
+    check("страница целей: меню при клавиатуре скрыто", typing_goal["dock"] == "hidden")
+    ctx.close()
+
     # ── 2б. Значок на экране «Домой»: страница идёт под полосу с часами (безопасная зона сверху 59). При клавиатуре
     #       телефон сдвигает видимую часть, и безопасная зона у страницы обнуляется, хотя часы на месте (проба Астамура
     #       02.12.2026: окно 456, сдвиг 337, заголовок чата заехал под часы) ──
