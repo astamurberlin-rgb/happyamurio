@@ -1,0 +1,4 @@
+/* Черточка листа тренировки — как у остальных листов (Астамур, 02.12.2026): прозрачная, прокрученное уходит под неё
+   и видно сквозь неё, без полосы фона сверху. Ручка лежит поверх прокрутки, место под неё — отступом сверху. */
+.panel-screen:not(.exercise-panel)>.grip{position:absolute;top:0;left:0;right:0;z-index:3;background:transparent}
+.panel-screen:not(.exercise-panel)>.panel-body{padding-top:30px}
