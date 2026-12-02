@@ -107,7 +107,21 @@ function auditExerciseForm(form){
   if(actions&&!actions.dataset.bottom){actions.dataset.bottom='1';const err=form.querySelector('#exercise-config-error');if(err)form.append(err);form.append(actions);}
  }
 }
-new MutationObserver(()=>{const f=document.getElementById('exercise-config-form');if(f)auditExerciseForm(f);
+// Кнопка всегда видна (Астамур, 02.12.2026: в низком окне Safari «Добавить упражнение» срезал нижний край листа).
+// Поля листаются в своей области, а блок действий («Куда добавить» и «Добавить упражнение», «Сохранить») стоит внизу
+// листа и не уезжает. Сообщение об ошибке — сразу над ним, пояснение мелким шрифтом — в области полей. Правило 18.11 «при длинном содержимом кнопка после всех
+// полей» этим заменено. Зовётся при каждой перемене формы: всё, что оказалось в форме вне области, уходит в неё.
+function pinExerciseActions(form){
+ // Только лист с вкладками «Инструкции · История · Настроить»: там форма занимает остаток листа. Лист без вкладок
+ // («Создать упражнение», «Изменить упражнение») листается целиком — его не трогаем.
+ if(!form.parentElement?.querySelector(':scope>.exercise-context-tabs'))return;
+ let scroll=form.querySelector(':scope>.exercise-config-scroll');
+ const stray=[...form.children].filter(el=>el!==scroll&&!el.matches('.exercise-save-actions,#exercise-config-error'));
+ if(scroll&&!stray.length)return;
+ if(!scroll){scroll=document.createElement('div');scroll.className='exercise-config-scroll';form.prepend(scroll);}
+ scroll.append(...stray);
+}
+new MutationObserver(()=>{const f=document.getElementById('exercise-config-form');if(f){auditExerciseForm(f);pinExerciseActions(f);}
  const t=document.getElementById('template-form');
  if(t&&!t.dataset.audit){t.dataset.audit='1';
   if(!t.dataset.id){{const k=t.querySelector('select[name=kind]')?.closest('label');if(k)k.style.display='none';};for(const row of t.querySelectorAll('.template-item'))if(!row.querySelector('[name=exerciseId]')?.value)row.remove();}

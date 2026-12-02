@@ -191,10 +191,17 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 .exercise-ask-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 /* В форме и инструкции добавление упражнения использует выбранный акцент кнопок. */
 #exercise-config-form[data-scope=add] .exercise-save-actions .button.primary{background:var(--happy-accent)!important;color:var(--happy-on-accent)!important;border:1px solid #ffffff33!important}
-/* Аудит единообразия 18.11.2026 · настройки упражнения: «Сохранить» / «Добавить» всегда в конце, внизу листа —
-   короткое содержимое прижимает кнопку к низу, длинное — кнопка после всех полей. */
-.sheet:has(.exercise-context-tabs)>form#exercise-config-form:not([hidden]){display:flex!important;flex-direction:column}
-#exercise-config-form>.exercise-save-actions{margin-top:auto!important;padding-top:16px}
+/* Настройки упражнения: «Сохранить» / «Добавить» всегда внизу листа и всегда видны (Астамур, 02.12.2026: в низком окне
+   Safari кнопку срезал нижний край). Поля листаются в своей области (.exercise-config-scroll, её собирает
+   audit-simplify.js), края области растворяются; блок действий стоит под ней и не уезжает. Заменяет правило 18.11
+   «длинное содержимое — кнопка после всех полей». */
+.sheet:has(.exercise-context-tabs)>form#exercise-config-form:not([hidden]){display:flex!important;flex-direction:column;overflow:visible;padding-top:0;-webkit-mask-image:none;mask-image:none}
+#exercise-config-form>.exercise-config-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 calc(-1*var(--happy-space-20));padding:var(--happy-space-12) var(--happy-space-20);scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 var(--happy-space-12),#000 calc(100% - var(--happy-space-12)),transparent);mask-image:linear-gradient(transparent,#000 var(--happy-space-12),#000 calc(100% - var(--happy-space-12)),transparent)}
+#exercise-config-form>.exercise-config-scroll::-webkit-scrollbar{display:none}
+#exercise-config-form[data-scope=add]>.exercise-config-scroll>:first-child{border-top:0!important;margin-top:0!important}
+#exercise-config-form>:is(.exercise-save-actions,#exercise-config-error){flex:none}
+#exercise-config-form>.exercise-save-actions{margin-top:0!important;padding-top:var(--happy-space-4)}
 #exercise-config-form>.exercise-save-actions .button{width:100%}
 /* редактор тренировки и расписание: «Сохранить» последней кнопкой листа */
 #template-form>.template-save,#schedule-form>.schedule-save{width:100%;margin-top:16px}

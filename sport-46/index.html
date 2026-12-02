@@ -2222,10 +2222,17 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 .exercise-ask-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 /* В форме и инструкции добавление упражнения использует выбранный акцент кнопок. */
 #exercise-config-form[data-scope=add] .exercise-save-actions .button.primary{background:var(--happy-accent)!important;color:var(--happy-on-accent)!important;border:1px solid #ffffff33!important}
-/* Аудит единообразия 18.11.2026 · настройки упражнения: «Сохранить» / «Добавить» всегда в конце, внизу листа —
-   короткое содержимое прижимает кнопку к низу, длинное — кнопка после всех полей. */
-.sheet:has(.exercise-context-tabs)>form#exercise-config-form:not([hidden]){display:flex!important;flex-direction:column}
-#exercise-config-form>.exercise-save-actions{margin-top:auto!important;padding-top:16px}
+/* Настройки упражнения: «Сохранить» / «Добавить» всегда внизу листа и всегда видны (Астамур, 02.12.2026: в низком окне
+   Safari кнопку срезал нижний край). Поля листаются в своей области (.exercise-config-scroll, её собирает
+   audit-simplify.js), края области растворяются; блок действий стоит под ней и не уезжает. Заменяет правило 18.11
+   «длинное содержимое — кнопка после всех полей». */
+.sheet:has(.exercise-context-tabs)>form#exercise-config-form:not([hidden]){display:flex!important;flex-direction:column;overflow:visible;padding-top:0;-webkit-mask-image:none;mask-image:none}
+#exercise-config-form>.exercise-config-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 calc(-1*var(--happy-space-20));padding:var(--happy-space-12) var(--happy-space-20);scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 var(--happy-space-12),#000 calc(100% - var(--happy-space-12)),transparent);mask-image:linear-gradient(transparent,#000 var(--happy-space-12),#000 calc(100% - var(--happy-space-12)),transparent)}
+#exercise-config-form>.exercise-config-scroll::-webkit-scrollbar{display:none}
+#exercise-config-form[data-scope=add]>.exercise-config-scroll>:first-child{border-top:0!important;margin-top:0!important}
+#exercise-config-form>:is(.exercise-save-actions,#exercise-config-error){flex:none}
+#exercise-config-form>.exercise-save-actions{margin-top:0!important;padding-top:var(--happy-space-4)}
 #exercise-config-form>.exercise-save-actions .button{width:100%}
 /* редактор тренировки и расписание: «Сохранить» последней кнопкой листа */
 #template-form>.template-save,#schedule-form>.schedule-save{width:100%;margin-top:16px}
@@ -3631,7 +3638,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
    Как приложение подключает (всё — пометками в разметке, своего кода не нужно):
      data-happy-kb="menu"      — скрыть при клавиатуре, вернуть первым (нижнее меню вместе с микрофоном, полосы над ним);
      data-happy-kb="button"    — скрыть при клавиатуре, вернуть вторым (то, что рисуется поверх меню: в Day диск
-                                 «Сохранить» и колесо; Астамур, 03.12.2026: «сперва меню и микрофон, потом диски»);
+                                 «Сохранить» и колесо; Астамур, 02.12.2026: «сперва меню и микрофон, потом диски»);
      data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Остальные слои (листы,
                                  вход, профиль, цели) не сжимаются: поле на них телефон показывает сам;
      data-happy-grow           — поле растёт с текстом до max-height из стилей;
@@ -9161,7 +9168,21 @@ function auditExerciseForm(form){
   if(actions&&!actions.dataset.bottom){actions.dataset.bottom='1';const err=form.querySelector('#exercise-config-error');if(err)form.append(err);form.append(actions);}
  }
 }
-new MutationObserver(()=>{const f=document.getElementById('exercise-config-form');if(f)auditExerciseForm(f);
+// Кнопка всегда видна (Астамур, 02.12.2026: в низком окне Safari «Добавить упражнение» срезал нижний край листа).
+// Поля листаются в своей области, а блок действий («Куда добавить» и «Добавить упражнение», «Сохранить») стоит внизу
+// листа и не уезжает. Сообщение об ошибке — сразу над ним, пояснение мелким шрифтом — в области полей. Правило 18.11 «при длинном содержимом кнопка после всех
+// полей» этим заменено. Зовётся при каждой перемене формы: всё, что оказалось в форме вне области, уходит в неё.
+function pinExerciseActions(form){
+ // Только лист с вкладками «Инструкции · История · Настроить»: там форма занимает остаток листа. Лист без вкладок
+ // («Создать упражнение», «Изменить упражнение») листается целиком — его не трогаем.
+ if(!form.parentElement?.querySelector(':scope>.exercise-context-tabs'))return;
+ let scroll=form.querySelector(':scope>.exercise-config-scroll');
+ const stray=[...form.children].filter(el=>el!==scroll&&!el.matches('.exercise-save-actions,#exercise-config-error'));
+ if(scroll&&!stray.length)return;
+ if(!scroll){scroll=document.createElement('div');scroll.className='exercise-config-scroll';form.prepend(scroll);}
+ scroll.append(...stray);
+}
+new MutationObserver(()=>{const f=document.getElementById('exercise-config-form');if(f){auditExerciseForm(f);pinExerciseActions(f);}
  const t=document.getElementById('template-form');
  if(t&&!t.dataset.audit){t.dataset.audit='1';
   if(!t.dataset.id){{const k=t.querySelector('select[name=kind]')?.closest('label');if(k)k.style.display='none';};for(const row of t.querySelectorAll('.template-item'))if(!row.querySelector('[name=exerciseId]')?.value)row.remove();}
