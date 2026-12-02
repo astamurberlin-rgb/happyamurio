@@ -43,6 +43,8 @@ try{
   window.indexedDB===(bases||undefined)&&indexedDB===(bases||undefined)&&window.caches===undefined&&typeof caches==='undefined'&&
   window.BroadcastChannel===Silent&&(!('serviceWorker' in navigator)||navigator.serviceWorker===worker);
 }catch(e){ok=false}
+// правки памяти настоящими приложениями в соседних вкладках до пробной копии не доходят
+window.addEventListener('storage',function(e){e.stopImmediatePropagation()},true);
 window.HAPPY_SITE_TRIAL=ok;
 if(!ok){
  try{window.stop()}catch(e){}
