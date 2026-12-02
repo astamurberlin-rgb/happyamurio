@@ -1,7 +1,7 @@
 {
   "day": {
     "entry": "day-62/index.html",
-    "version": "62.8",
+    "version": "62.9",
     "sharedDirectory": "day-62/shared",
     "links": {
       "meal": "meal-34/",
@@ -13,7 +13,7 @@
       "version": "61.24",
       "sourceCommit": "87dafacbab066738c6419ac2e160413f61fba198"
     },
-    "name": "Happy Day · Update 62.8",
+    "name": "Happy Day · Update 62.9",
     "settingsSections": [
       "account",
       "links",
@@ -26,8 +26,8 @@
   },
   "meal": {
     "entry": "meal-34/index.html",
-    "version": "34.46",
-    "name": "Happy Meal · Update 34.46",
+    "version": "34.47",
+    "name": "Happy Meal · Update 34.47",
     "sharedDirectory": "meal-34/shared",
     "settingsSections": [
       "account",
@@ -48,8 +48,8 @@
   },
   "sport": {
     "entry": "sport-46/index.html",
-    "version": "46.2",
-    "name": "Happy Sport · Update 46.2",
+    "version": "46.3",
+    "name": "Happy Sport · Update 46.3",
     "sharedDirectory": "sport-46/shared",
     "sourceDirectory": "sport-46/sport/src",
     "sourceRelease": "sport-45",
