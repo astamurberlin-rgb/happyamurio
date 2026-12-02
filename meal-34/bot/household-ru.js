@@ -7616,7 +7616,7 @@ window.HappyMealSpeechData={
   }
  ],
  "generic_defaults": [
-  {"id": "porridge_in_vessel", "said": "^кашей$", "history": "^каша ", "ask": true, "ask_options": ["каша гречневая на молоке", "манная каша на воде", "каша овсяная"]},
+  {"id": "porridge_in_vessel", "said": "^кашей$", "history": "^каша ", "ask": true},
   {
    "id": "horn",
    "said": "^рож(ок|ка|ки|ков|ками)$",
