@@ -192,6 +192,7 @@ window.HappyMealSpeechData={
  "number_restart": "\\b\\d+(?:[.,]\\d+)?\\s*[,]?\\s*ой[,\\s]+(?=\\d)",
  "past_replacement": "^([а-яё]+)\\s+был[аои]?\\s+на самом деле\\s+(.+)$",
  "answer_correct_undo": "Отменил поправку: вернул прежнюю запись.",
+ "instead_hint": "Записал отдельно. Если это вместо другого продукта — нажми, вместо какого.",
  "sugar_item": "^сахар(?:\\s|$)",
  "answer_sugar_removed": "Убрал сахар",
  "answer_sugar_template": "Убрал сахар, {food} оставил",
