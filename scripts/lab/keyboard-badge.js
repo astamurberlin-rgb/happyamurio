@@ -10,12 +10,12 @@ var box=document.createElement('div');
 box.setAttribute('aria-hidden','true');
 box.style.cssText='position:fixed;left:8px;bottom:calc(var(--happy-kb-bottom,0px) + 150px);z-index:2147483647;pointer-events:none;'+
  'padding:6px 8px;border-radius:10px;background:rgba(0,0,0,.72);color:#fff;font:600 11px/1.35 ui-monospace,Menlo,monospace;white-space:pre;max-width:60vw';
-function place(el){          // где стоит в видимой части: от её верха
+function place(el,k){        // где стоит в видимой части: от её верха
  if(!el)return 'нет';
- var c=getComputedStyle(el),r=el.getBoundingClientRect(),shift=window.visualViewport?visualViewport.offsetTop:0;
+ var c=getComputedStyle(el),r=el.getBoundingClientRect(),top=k.seenAt?k.seenAt[0]:0;
  if(c.display==='none'||!r.height)return 'нет на экране';
  if(c.visibility==='hidden'||+c.opacity<0.02)return 'скрыто';
- return Math.round(r.top-shift)+'–'+Math.round(r.bottom-shift);
+ return Math.round(r.top-top)+'–'+Math.round(r.bottom-top);
 }
 function nested(){try{return window.self!==window.top}catch(e){return true}}
 function draw(){
@@ -25,8 +25,8 @@ function draw(){
  box.textContent=
   'окно '+k.window+' · видно '+k.visible+' · сдвиг '+k.shift+'\n'+
   'не видно: сверху '+k.top+' · снизу '+k.bottom+'\n'+
-  'меню '+place(document.querySelector('.dock'))+'\n'+
-  'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'))+'\n'+
+  'меню '+place(document.querySelector('.dock'),k)+'\n'+
+  'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
   'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+'\n'+
   (nested()?'во вложенном окне':'страница сама')+(home?' · значок':'')+(k.phone?'':' · не телефон');
 }
