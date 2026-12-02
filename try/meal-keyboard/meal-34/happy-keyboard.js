@@ -166,19 +166,13 @@
   window.addEventListener('resize', changed);
 
   // ── видимая часть в числах страницы ──
-  // Safari на iPhone меряет элементы от верха видимой части, остальные браузеры — от верха окна. Чтобы не гадать,
-  // в странице стоит невидимый щуп, закреплённый по тем же числам, что и слои: где он, там и видимая часть
-  // (проба Астамура в Safari 02.12.2026: окно 365, сдвиг 330, а строка ввода у страницы «на −31»).
-  let probe = null;
+  // Safari на iPhone меряет элементы от верха видимой части, остальные браузеры — от верха окна (проба Астамура
+  // в Safari 02.12.2026: окно 365, сдвиг 330, а строка ввода у страницы «на −31»). Чтобы не гадать, считаем от самой
+  // страницы: где её начало в этих числах, там и точка отсчёта. Своих элементов в страницу модуль не добавляет.
   function visible() {
-    if (!probe && document.body) {
-      probe = document.createElement('div');
-      probe.setAttribute('aria-hidden', 'true');
-      probe.style.cssText = 'position:fixed;left:0;width:0;top:var(--happy-kb-top,0px);bottom:var(--happy-kb-bottom,0px);visibility:hidden;pointer-events:none';
-      document.body.appendChild(probe);
-    }
-    const r = probe && probe.getBoundingClientRect();
-    return r && r.height ? [r.top, r.bottom] : [0, window.innerHeight];
+    if (!viewport) return [0, window.innerHeight];
+    const top = viewport.pageTop + root.getBoundingClientRect().top;
+    return [top, top + viewport.height];
   }
 
   // ── слои под видимую часть ──
