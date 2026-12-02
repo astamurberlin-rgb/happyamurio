@@ -1430,11 +1430,13 @@ html[data-happy-appearance-app="sport"] .happy-card{border-radius:24px}
 /* Под клавиатурой уменьшается видимая область, а высота CSS-окна может остаться прежней. */
 html.happy-viewport > body{overflow:clip}
 .day-keyboard-frame{top:var(--day-visible-top);bottom:var(--day-visible-bottom)}
-/* 01.12.2026 (Астамур): курсор в поле на телефоне — меню, диск «Сохранить» и колесо разделов уходят вниз на высоту клавиатуры и остаются под ней, как бы телефон ни двигал страницу (day-keyboard.js) */
-body.day-kb-pinned :is(.dock, #nowSave, #sectionWheel){translate:0 var(--day-kb-shift,0px)!important}
-body.day-kb-slide :is(.dock, #nowSave, #sectionWheel){transition:translate var(--happy-motion-sheet) var(--happy-ease-sheet)!important}
-/* страховка: когда меню доехало вниз, оно ещё и невидимо — над клавиатурой не покажется, даже если телефон поднимет страницу выше ожидаемого */
-body.day-kb-pinned:not(.day-kb-slide) :is(.dock, .dock *, #fab, #nowSave, #nowSave *, #sectionWheel){visibility:hidden!important}
+/* 01–02.12.2026 (Астамур): курсор в поле на телефоне — меню, диск «Сохранить» и колесо разделов скрыты, пока открыта клавиатура: как бы телефон ни двигал страницу, над клавиатурой их нет (day-keyboard.js).
+   «Не нравится… диск, половина, и за ним футер обратно въезжает» — поэтому ничего не едет: скрываются сразу, возвращаются на своём месте. */
+html body.day-kb-pinned :is(.dock, .dock *, #fab, #nowSave, #nowSave *, #sectionWheel){visibility:hidden!important}
+html body.day-kb-pinned :is(.dock, #nowSave, #sectionWheel){opacity:0!important;transition:none!important}
+/* клавиатура ушла: «сперва футер и диск потом, иначе иллюзия его круга теряется» — проявляется меню, и только за ним диск и колесо */
+html body.day-kb-back .dock{transition:opacity var(--happy-motion-switch) linear!important}
+html body.day-kb-back :is(#nowSave, #sectionWheel){transition:opacity var(--happy-motion-switch) linear var(--happy-motion-switch)!important}
 .hs-sheet-layer.day-keyboard-frame{bottom:var(--day-visible-bottom)!important}
 .day-keyboard-frame.ask.card.on{padding-bottom:var(--happy-space-12)}
 .day-keyboard-frame .askBox{max-height:100%;overflow-y:auto}

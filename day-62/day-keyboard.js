@@ -17,13 +17,14 @@
   // меню) там сработать не могли. В Safari клавиатура накрывает страницу и может сдвинуть видимую часть; во встроенных
   // окнах других приложений — сжимает окно.
   // Поэтому правило без замеров, одно на все случаи: на телефоне курсор встал в поле — меню, диск «Сохранить» и колесо
-  // разделов уходят вниз на высоту клавиатуры (с запасом). Что бы телефон ни сделал со страницей — накрыл, сжал или
-  // поднял, — выше высоты клавиатуры он меню не поднимет, значит над клавиатурой оно не покажется.
+  // разделов скрыты. Что бы телефон ни сделал со страницей — накрыл, сжал или поднял, — над клавиатурой их нет.
   // Возврат: курсор ушёл из поля; поле спрятано вместе с листом (тогда курсор убираем сами); а там, где страница
   // клавиатуру видит (Safari), — ещё и когда клавиатуры на самом деле нет, хотя курсор в поле.
-  // CSS: body.day-kb-pinned и body.day-kb-slide в index.html.
+  // 02.12.2026 (Астамур: «диск, половина, и за ним футер обратно въезжает… сперва футер и диск потом»): ничего не едет.
+  // Скрываются сразу, возвращаются на своём месте: сначала проявляется меню, за ним диск и колесо.
+  // CSS: body.day-kb-pinned и body.day-kb-back в index.html.
   const touch = window.matchMedia?.('(pointer: coarse)');
-  const SLIDE_MS = 500;          // с запасом на скорость листа (--happy-motion-sheet)
+  const BACK_MS = 500;           // меню и за ним диск проявились (два раза по --happy-motion-switch, с запасом)
   const SETTLE_MS = 900;         // за это время клавиатура успевает выехать и сообщить о себе
   const LEAVE_MS = 400;          // и уехать: раньше меню не возвращаем, иначе оно мелькнёт над уходящей клавиатурой
   let lowered = false, watch = 0, slideTimer = 0, releaseTimer = 0, tappedAt = 0, leftAt = 0;
@@ -31,9 +32,6 @@
   let seenThisTime = false;      // и видела её с тех пор, как курсор встал в это поле
 
   function phone() { return !!touch?.matches && navigator.maxTouchPoints > 0; }
-  function keyboardDrop() {      // высота клавиатуры с запасом: больше настоящей — не страшно, меню всё равно под ней
-    return Math.max(320, Math.round(Math.max(window.screen?.height || 0, tallest) / 2));
-  }
   function keyboardSeen() {      // страница видит клавиатуру: сжалась видимая часть или само окно
     if (Math.abs(viewport.scale - 1) > 0.01) return false;
     const layout = document.body.getBoundingClientRect().height;
@@ -50,13 +48,9 @@
     lowered = on;
     clearTimeout(slideTimer);
     const body = document.body;
-    body.classList.add('day-kb-slide');
-    if (on) body.style.setProperty('--day-kb-shift', keyboardDrop() + 'px');
     body.classList.toggle('day-kb-pinned', on);
-    slideTimer = setTimeout(() => {
-      body.classList.remove('day-kb-slide');
-      if (!lowered) body.style.removeProperty('--day-kb-shift');
-    }, SLIDE_MS);
+    body.classList.toggle('day-kb-back', !on);
+    if (!on) slideTimer = setTimeout(() => body.classList.remove('day-kb-back'), BACK_MS);
   }
   function settle() {
     const now = performance.now(), field = activeEditor();

@@ -9,7 +9,11 @@
      ещё и сдвигает видимую часть. Клавиатуру могут закрыть, не убирая курсор из поля.
   3. Встроенное окно другого приложения: клавиатура сжимает само окно.
   4. Компьютер: клавиатуры на экране нет, меню не двигается.
-Во всех случаях смотрим на положение меню НА ЭКРАНЕ, а не внутри страницы. Только придуманные записи.
+Во всех случаях смотрим, где меню ВИДНО на экране, а не где оно стоит внутри страницы. Только придуманные записи.
+
+02.12.2026 (Астамур: «диск, половина, и за ним футер обратно въезжает… сперва футер и диск потом, иначе иллюзия его
+круга теряется»): меню, диск «Сохранить» и колесо не ездят. Пока открыта клавиатура, они скрыты (в проверках место
+скрытого меню — AWAY, «нигде»); потом появляются на своём месте: сначала меню, за ним диск.
 
 Поле заметки (Астамур, 02.12.2026: «когда текста много, он прячется за границы окна… было бы неплохо, если бы окно вниз
 раскрывалось»): заметка раздела и «Заметка дня» растут вниз вместе с текстом, строка с курсором остаётся над
@@ -50,7 +54,14 @@ FAKE_VIEWPORT = """(()=>{const fake=new EventTarget(),st={cut:0,top:0};
  Object.defineProperty(window,'visualViewport',{get:()=>fake});
  window.__keyboard=(cut,top)=>{st.cut=cut;st.top=top||0;fake.dispatchEvent(new Event('resize'));fake.dispatchEvent(new Event('scroll'))};})()"""
 NOTE = 'textarea[placeholder="Заметка к этому разделу"]'
-DOCK = "()=>{const r=document.querySelector('.dock').getBoundingClientRect();return [r.top,r.bottom]}"
+AWAY = 9999   # меню скрыто: на экране его нет нигде
+DOCK = """()=>{const d=document.querySelector('.dock'),c=getComputedStyle(d),r=d.getBoundingClientRect();
+ return c.visibility==='hidden'||+c.opacity<0.02?[9999,9999]:[r.top,r.bottom]}"""
+HOME = "()=>document.querySelector('.dock').getBoundingClientRect().top"   # своё место меню; сразу после загрузки оно ещё проявляется
+# как возвращаются меню и диск «Сохранить»: насколько каждый виден и где стоит меню, каждые 16 мс
+RETURN_LOG = """()=>{window.__back=[];const d=document.querySelector('.dock'),n=document.getElementById('nowSave'),t0=performance.now();
+ const seen=e=>{if(!e)return -1;const c=getComputedStyle(e);return c.visibility==='hidden'||c.display==='none'?0:+c.opacity};
+ const id=setInterval(()=>{window.__back.push([seen(d),seen(n),d.getBoundingClientRect().top]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""
 CLEAR = "()=>{const f=document.activeElement;f.value='';f.dispatchEvent(new Event('input',{bubbles:true}))}"
 LINES = lambda first, last: "".join("строка %d придуманной заметки\n" % i for i in range(first, last + 1))
 FIELD = """()=>{const f=document.activeElement,r=f.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,
@@ -110,6 +121,8 @@ with sync_playwright() as p:
 
     def on_screen():
         host, dock = page.evaluate("()=>hostState()"), frame.evaluate(DOCK)
+        if dock[0] >= AWAY:
+            return {"top": AWAY, "bottom": AWAY, "keyboard": host["keyboardTop"], "pan": host["pan"]}
         return {"top": host["wrapTop"] + dock[0], "bottom": host["wrapTop"] + dock[1], "keyboard": host["keyboardTop"], "pan": host["pan"]}
 
     # окно просмотра бывает во весь экран и обратно: это не клавиатура, верить такому сжатию нельзя
@@ -136,17 +149,25 @@ with sync_playwright() as p:
     out["claude_typed"] = {**typed, "dock": hidden}
     check("окно Claude: печатаем три секунды — меню всё так же под клавиатурой", typed["top"] >= SCREEN - KEYBOARD and typed["pan"] == KEYBOARD)
     check("окно Claude: под клавиатурой меню ещё и невидимо (страховка)", hidden == "hidden")
+    frame.evaluate(RETURN_LOG)
     frame.evaluate("()=>document.activeElement.blur()")
     track = samples(page, on_screen, 1400)
     after = on_screen()
+    page.wait_for_timeout(400)
+    back = frame.evaluate("()=>window.__back")
+    out["claude_return"] = {"samples": len(back), "disc": back[-1][1], "dock": back[-1][0]}
+    check("окно Claude: возврат — сначала проявляется меню, диск «Сохранить» только за ним",
+          back[-1][0] >= 0.99 and back[-1][1] > 0.5 and all(disc <= 0.02 or dock >= 0.99 for dock, disc, _ in back))
+    check("окно Claude: возврат — меню не едет: внутри страницы оно всё время на одном месте",
+          max(top for _, _, top in back) - min(top for _, _, top in back) < 1)
     for shift in (70, 140):    # меню следит за полем пять раз в секунду: уходим из поля в разные моменты между проверками
         frame.locator(NOTE).first.tap()
         page.wait_for_timeout(1200 + shift)
         frame.evaluate("()=>document.activeElement.blur()")
         track += samples(page, on_screen, 1400, 20)
     out["claude_after"] = {**after, "highest": min(s["top"] for s in track)}
-    check("окно Claude: пока клавиатура уезжает, меню ни разу не поднялось выше своего места",
-          min(s["top"] for s in track) >= home["top"] - 1)
+    check("окно Claude: пока клавиатура уезжает, меню видно только на своём месте — ни выше, ни ниже",
+          all(s["top"] >= AWAY or abs(s["top"] - home["top"]) < 1 for s in track))
     check("окно Claude: клавиатура закрыта — меню на своём месте и видно", abs(after["top"] - home["top"]) < 1 and after["pan"] == 0
           and frame.evaluate("()=>getComputedStyle(document.querySelector('.dock')).visibility") == "visible")
     # ушли из приложения с открытой клавиатурой: по возвращении меню на месте, даже если телефон клавиатуру не вернул
@@ -219,9 +240,9 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.add_init_script(FAKE_VIEWPORT)
     open_day(page)
-    screen_top = lambda: page.evaluate("()=>document.querySelector('.dock').getBoundingClientRect().top-visualViewport.offsetTop")
+    screen_top = lambda: (lambda top: top if top >= AWAY else top - page.evaluate("()=>visualViewport.offsetTop"))(page.evaluate(DOCK)[0])
     open_section(page, page)
-    home_top = screen_top()
+    home_top = page.evaluate(HOME)
     page.locator(NOTE).first.tap()
     page.wait_for_timeout(250)
     page.evaluate("k=>__keyboard(k,0)", KEYBOARD)
@@ -265,7 +286,7 @@ with sync_playwright() as p:
     open_day(page)
     dock_top = lambda: page.evaluate(DOCK)[0]
     open_section(page, page)
-    home_top = dock_top()
+    home_top = page.evaluate(HOME)
     page.locator(NOTE).first.tap()
     page.wait_for_timeout(250)
     page.set_viewport_size({"width": 393, "height": SCREEN - KEYBOARD})
@@ -284,7 +305,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     open_day(page)
     open_section(page, page)
-    home_top = page.evaluate(DOCK)[0]
+    home_top = page.evaluate(HOME)
     page.locator(NOTE).first.click()
     track = samples(page, lambda: page.evaluate(DOCK)[0], 600)
     out["desktop"] = {"home": home_top, "lowest": max(track)}
@@ -298,7 +319,7 @@ with sync_playwright() as p:
     page.add_init_script(FAKE_VIEWPORT)
     open_day(page)
     open_section(page, page)
-    home_top = page.evaluate(DOCK)[0]
+    home_top = page.evaluate(HOME)
     page.locator(NOTE).first.tap()
     page.wait_for_timeout(250)
     page.evaluate("k=>__keyboard(k,0)", KEYBOARD)
