@@ -11,9 +11,32 @@ function finite(x){return typeof x==='number'&&Number.isFinite(x)?x:null}
 function number(s){var t=String(s).trim().replace(',','.');if(!/^\d+(?:\.\d+)?$/.test(t))throw Error('Введи неотрицательное число');var n=Number(t);if(!Number.isFinite(n))throw Error('Число слишком большое');return n}
 function unitFactor(from,to){if(from===to)return 1;if(UNITS[from]&&UNITS[to])return UNITS[from]/UNITS[to];return null}
 function canonical(field){if(field.status!=='value')return null;var n=finite(field.value),factor=unitFactor(field.unit,field.canonicalUnit||field.unit);return n==null||factor==null?null:n*factor}
+/* Вещества, которые каталог отдаёт «своим» свойством (prop:usda:1057 — кофеин USDA), а журнал ведёт обычной строкой (Астамур, 02.12.2026).
+   Одна таблица: строка журнала → её единица и свойства каталогов; третьим числом — множитель, если единицу источника не перевести обычным образом («мг NE» у MEXT).
+   Читается при расчёте, а не при загрузке каталога, поэтому работает и на записях дневника, сделанных раньше. Числа берутся из базы как есть. */
+var ALIAS={
+ caf:['мг',[['prop:usda:1057']]],theo:['мг',[['prop:usda:1058']]],cho:['мг',[['prop:usda:1180']]],
+ se:['мкг',[['prop:usda:1103'],['prop:kfct:B11000'],['prop:mext:selenium']]],
+ trans:['г',[['prop:usda:1257'],['prop:kfct:E10900'],['prop:dessert:trans_fat']]],
+ lyc:['мг',[['prop:usda:1122']]],lut:['мг',[['prop:usda:1123']]],phst:['мг',[['prop:usda:1283']]],
+ b3ne:['мг',[['prop:kfct:C20301'],['prop:mext:niacin_equiv',1]]]
+},ALIAS_OF={};
+Object.keys(ALIAS).forEach(function(k){ALIAS[k][1].forEach(function(x){ALIAS_OF[x[0]]=k})});
+function aliasOf(customKey){return ALIAS_OF[customKey]||null}
+function aliasField(c,key){
+ var a=ALIAS[key];if(!a)return null;
+ for(var i=0;i<a[1].length;i++){
+   var src=a[1][i],f=c.fields.find(function(x){return x.kind==='custom'&&x.key===src[0]});if(!f||f.status==='missing')continue;
+   var factor=unitFactor(f.unit,a[0]);if(factor==null)factor=src[1]==null?null:src[1];if(factor==null)continue;
+   var out=clone(f);out.aliasOf=f.key;out.unit=a[0];out.canonicalUnit=a[0];if(out.status==='value')out.value=Number((out.value*factor).toPrecision(12));return out;
+ }
+ return null;
+}
 function fieldFor(food,key){
  var c=food&&food.composition;if(!c||c.version!==1)return null;
- return c.fields.find(function(f){return f.kind==='standard'&&f.key===key})||c.fields.find(function(f){return f.kind==='custom'&&f.mapsTo===key})||null;
+ var own=c.fields.find(function(f){return f.kind==='standard'&&f.key===key})||c.fields.find(function(f){return f.kind==='custom'&&f.mapsTo===key})||null;
+ if(own&&own.status!=='missing')return own;
+ return aliasField(c,key)||own;
 }
 function value(food,key,readBls){
  if(!food)return null;
@@ -120,11 +143,11 @@ function exchange(db,foods,fields,readBls){
      fields.forEach(function(def){var a=standard[def.key],v=value(food,def.key,readBls),f=fieldFor(food,def.key);if(v!=null&&mass!=null){a.value=(a.value||0)+v*mass/100;a.known++}else if(f&&f.status==='not_detected')a.notDetected++;else a.missing++});
      if(food&&food.composition)food.composition.fields.filter(function(f){return f.kind==='custom'}).forEach(function(f){
        // Same property may use different display units; exchange uses its definition unit.
-       var key=f.key+'|'+f.unit,a=custom[key]||(custom[key]={id:f.key,name:f.name,unit:f.unit,category:f.category,mapsTo:f.mapsTo||null,value:null,known:0,missing:items.length,notDetected:0});
+       var key=f.key+'|'+f.unit,a=custom[key]||(custom[key]={id:f.key,name:f.name,unit:f.unit,category:f.category,mapsTo:f.mapsTo||null,aliasOf:aliasOf(f.key),value:null,known:0,missing:items.length,notDetected:0});
        if(f.status==='value'&&mass!=null){a.value=(a.value||0)+f.value*mass/food.composition.basisGrams;a.known++;a.missing--}else if(f.status==='not_detected'){a.notDetected++;a.missing--}
      });
    });days[date]={standard:standard,custom:Object.values(custom)};
  });return {schema:'happy.meal.nutrition.v1',products:Object.values(products),days:days};
 }
-root.MealProducts={version:1,macro:MACRO,origins:ORIGINS,clone:clone,uid:uid,norm:norm,number:number,unitFactor:unitFactor,canonical:canonical,fieldFor:fieldFor,value:value,fromFood:fromFood,project:project,rebase:rebase,validate:validate,changes:changes,upsert:upsert,coefficient:coefficient,snapshot:snapshot,forItem:forItem,snapshotItems:snapshotItems,migrate:migrate,exchange:exchange};
+root.MealProducts={version:1,macro:MACRO,origins:ORIGINS,clone:clone,uid:uid,norm:norm,number:number,unitFactor:unitFactor,canonical:canonical,fieldFor:fieldFor,aliases:ALIAS,aliasOf:aliasOf,value:value,fromFood:fromFood,project:project,rebase:rebase,validate:validate,changes:changes,upsert:upsert,coefficient:coefficient,snapshot:snapshot,forItem:forItem,snapshotItems:snapshotItems,migrate:migrate,exchange:exchange};
 })(globalThis);

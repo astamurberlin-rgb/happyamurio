@@ -293,7 +293,8 @@ function renderJournalProperties(){
  var node=e('jrCustomProperties');if(!node)return;var range=root.jrRange(),db={days:{},productSnapshots:root.DB.productSnapshots};
  Object.keys(root.DB.days||{}).forEach(function(d){if(d>=range.a&&d<=range.b)db.days[d]=root.DB.days[d]});
  var exchange=P.exchange(db,root.FOODS,[],root.blsVal),sums={},days=root.JR_DATA&&root.JR_DATA.days||1;
- Object.values(exchange.days).forEach(function(day){day.custom.forEach(function(p){var key=p.id+'|'+p.unit,a=sums[key]||(sums[key]={name:p.name,unit:p.unit,value:null,known:0,missing:0,notDetected:0,mapsTo:p.mapsTo});if(p.value!=null)a.value=(a.value||0)+p.value;a.known+=p.known;a.missing+=p.missing;a.notDetected+=p.notDetected})});
+ Object.values(exchange.days).forEach(function(day){day.custom.forEach(function(p){if(p.aliasOf)return;   // вещество уже считается своей строкой журнала (кофеин USDA → «Кофеин»)
+  var key=p.id+'|'+p.unit,a=sums[key]||(sums[key]={name:p.name,unit:p.unit,value:null,known:0,missing:0,notDetected:0,mapsTo:p.mapsTo});if(p.value!=null)a.value=(a.value||0)+p.value;a.known+=p.known;a.missing+=p.missing;a.notDetected+=p.notDetected})});
  var list=Object.values(sums);node.hidden=!list.length;
  node.innerHTML=list.length?'<div class="eyebrow"><span>Пользовательские свойства</span></div><section class="happy-card"><p class="happy-note">'+(range.a===range.b?'За день':'В среднем за день с записями')+' · свойства учитываются отдельно. Частичный итог включает только известные значения.</p>'+list.map(function(p){return '<div class="up-journal-property"><span>'+esc(p.name)+'<small>'+(p.mapsTo?'Сопоставлено: '+esc(p.mapsTo):'Без сопоставления')+(p.missing?' · нет данных: '+p.missing+' порц.':'')+(p.notDetected?' · не обнаружено: '+p.notDetected+' порц.':'')+'</small></span><b>'+(p.value==null?p.notDetected?'Не обнаружено':'—':num(p.value/days)+' '+esc(p.unit))+'</b></div>'}).join('')+'</section>':'';
 }
