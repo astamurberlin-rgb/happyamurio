@@ -19,7 +19,7 @@
   function fields(keys,extended){
     var out=extended&&root.HappySubstances&&root.HappySubstances.fields?root.HappySubstances.fields.map(function(f){return {key:f.key,title:f.title,unit:f.unit,group:f.group}}):CATALOG.map(function(x){return {key:x[0],title:x[1],unit:x[2],group:x[3]}}),known={};
     out.forEach(function(x){known[x.key]=1});
-    (keys||[]).forEach(function(k){if(!known[k])out.push({key:k,title:k,unit:'ед. базы',group:'etc'})});
+    (keys||[]).forEach(function(k){if(known[k])return;var s=root.HappySubstances&&root.HappySubstances.get?root.HappySubstances.get(k):null;out.push(s?{key:k,title:s.title,unit:s.unit,group:s.group}:{key:k,title:k,unit:'ед. базы',group:'etc'})});
     return out;
   }
   function rDay(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s||''));return m?(+m[3])+' '+['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][+m[2]-1]+(m[1]!==String(new Date().getFullYear())?' '+m[1]:''):String(s||'')}   /* «24 ноября» в заголовках PDF (24.11.2026); CSV остаётся 2026-11-24 */
