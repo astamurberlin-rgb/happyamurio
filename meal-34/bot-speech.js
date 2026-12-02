@@ -191,6 +191,9 @@ var MealSpeech=(function(){
   function prepare(raw){
     if(!D) return raw;
     var s=' '+nz(raw).replace(/[«»"“”]/g,' ').replace(/\s+/g,' ').trim()+' ', keep=[], NV=D.named_volumes||{}, N=D.numbers||{};
+    /* дробь цифрами: «кефир 2/3 стакана» — 0,67 стакана, «1 1/2 стакана» — 1,5; только правильная дробь со знаменателем 2–10 (03.12.2026) */
+    s=s.replace(/(^|\s)(?:(\d{1,2})\s+)?(\d)\s*\/\s*(\d{1,2})(?=\s|[,.;!?]|$)(?!\s*\/)/g,function(m,a,w,n,d){ n=+n; d=+d; if(!(d>=2&&d<=10&&n>=1&&n<d)) return m;
+      var v=(w?+w:0)+n/d; return a+String(Math.round(v*100)/100).replace('.',',') });
     /* ранние искажения речи (speech_fixes с early): до разбора блюд и мер — «макароны с курицей сливочном соусе» → «… в сливочном соусе» (22.11.2026) */
     (D.speech_fixes||[]).forEach(function(e){ if(e.early) s=s.replace(new RegExp(e.match,'g'),e.to) });
     /* личные слова человека (bot-words.js, 27.11.2026): «пышка» у этого человека — «пончик»; раньше общего словаря */
