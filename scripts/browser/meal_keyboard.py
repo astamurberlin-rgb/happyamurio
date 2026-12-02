@@ -438,6 +438,21 @@ with sync_playwright() as p:
         out["floor"] = floors
         check("цвет под страницей: без темы и на каждой из %d тем полоса и основной цвет страницы — цвета низа фона; полоса у нижнего края поверх экрана; после клавиатуры всё как было%s"
               % (len(themes) - 1, "" if not off else " — не так: " + ", ".join(off)), not off and len(themes) > 5)
+        # Поверх главного экрана открыт слой со своим цветом (диалог с полем) — полосу не кладём и цвет страницы не
+        # трогаем (Астамур, 02.12.2026, лист замеров в Sport: «странный синий зазор» — полоса цвета фона поперёк листа).
+        page.evaluate("()=>{HappyAppearance.skin('');go('day');ask('Название','проба')}")
+        page.wait_for_timeout(500)
+        page.locator("#askInput").tap()
+        page.wait_for_timeout(200)
+        page.evaluate("()=>__keyboard(327,327)")
+        page.wait_for_timeout(400)
+        layer = page.evaluate("""()=>({strip:!!document.querySelector('.happy-kb-floor'),page:document.documentElement.style.backgroundColor,
+          body:document.body.style.backgroundColor,kb:document.documentElement.className,dock:getComputedStyle(document.querySelector('.dock')).visibility})""")
+        out["floor_layer"] = layer
+        check("цвет под страницей: курсор в поле диалога поверх экрана — полосы нет, цвет страницы не тронут, меню скрыто",
+              not layer["strip"] and not layer["page"] and not layer["body"] and "happy-kb" in layer["kb"] and layer["dock"] == "hidden")
+        page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+        page.wait_for_timeout(400)
         ctx.close()
 
     # ── 3. Встроенное окно другого приложения: клавиатура сжимает само окно ──

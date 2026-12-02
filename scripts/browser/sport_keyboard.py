@@ -3,7 +3,7 @@
 Астамур, 02.12.2026: «там всё хорошо, пока текст наверху, а когда клавиатуре нужно подтолкнуть, вылезает футер». Sport —
 страница с обычной прокруткой: к полю её подводит сам телефон, и вместе со страницей вверх ехало закреплённое нижнее
 меню. Теперь, пока курсор в поле, меню скрыто; клавиатура ушла — проявляется на своём месте вместе с микрофоном.
-Листы и саму страницу код не сжимает и не прокручивает.
+Листы и саму страницу код не сжимает и не прокручивает, цвет под страницей не трогает.
 
 Настоящей клавиатуры iPhone в облаке нет — сценарий повторяет то, что телефон делает со страницей (keyboard_host.py):
 Safari и значок на iOS 26, окно просмотра Claude, компьютер. Только придуманные записи. Последнее слово — за iPhone."""
@@ -55,6 +55,8 @@ with sync_playwright() as p:
     check("лист «Записать словами»: курсор в поле — нижнее меню не видно ни на миг", "voice-text" in typing["focus"] and all(s["dock"][0] >= AWAY for s in track))
     check("лист и страницу код не сжимает и не прокручивает: их показывает сам телефон",
           typing["frames"] == 0 and abs(typing["sheet"][0] - opened["sheet"][0]) < 1 and abs(typing["sheet"][1] - opened["sheet"][1]) < 1 and typing["scroll"] == opened["scroll"])
+    paint = page.evaluate("()=>[!!document.querySelector('.happy-kb-floor'),document.documentElement.style.backgroundColor,document.body.style.backgroundColor]")
+    check("цвет под страницей в Sport код не трогает: полосы цвета фона поперёк листа нет", paint == [False, "", ""])
     page.keyboard.type("жим лёжа 3 по 10")
     page.evaluate(RETURN_LOG)
     page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(330,12)}")   # окно вернулось раньше видимой части
