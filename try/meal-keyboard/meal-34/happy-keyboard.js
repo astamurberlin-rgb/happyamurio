@@ -1,0 +1,345 @@
+/* Клавиатура телефона — один код для Day, Meal и Sport (Астамур, 02.12.2026: «как в обычных чатах… всё на своём месте»).
+   Эталон живёт в Meal; после приёмки на iPhone файл переезжает в shared/ без переделки: названий экранов Meal в нём нет.
+
+   Что делает:
+   1. Курсор встал в поле на телефоне — нижняя зона (меню, круглая кнопка, полосы над меню) скрыта сразу и никуда не едет.
+      Клавиатура ушла — всё проявляется на своём месте: сначала меню, за ним кнопка.
+   2. Экран подгоняется под видимую часть: верх не обрезан, строка ввода чата стоит прямо над клавиатурой.
+   3. Поле подтягивается ровно настолько, чтобы его было видно. Поля в верхней части экран не двигают.
+   4. Поле с пометкой растёт вместе с текстом до своего предела, дальше текст прокручивается внутри.
+   5. Переписка с пометкой остаётся на последнем сообщении, когда место над клавиатурой меняется.
+
+   Как приложение подключает (всё — пометками в разметке, своего кода не нужно):
+     data-happy-kb="menu"      — скрыть при клавиатуре, вернуть первым (нижнее меню, полосы над ним);
+     data-happy-kb="button"    — скрыть при клавиатуре, вернуть вторым (круглая кнопка; может лежать внутри меню);
+     data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Слои во весь экран,
+                                 в которых стоит поле, подгоняются сами, без пометки;
+     data-happy-grow           — поле растёт с текстом до max-height из стилей;
+     data-happy-kb-end         — переписка: держать у последнего сообщения.
+   На <html>: класс happy-kb — курсор в поле на телефоне; happy-kb-seen — страница видит клавиатуру;
+   happy-kb-back — нижняя зона возвращается; --happy-kb-top и --happy-kb-bottom — сколько окна сверху и снизу не видно.
+   Стили — happy-keyboard.css.
+
+   Что известно про iPhone (проверено на телефоне Астамура 01–02.12.2026):
+   · Safari и значок на экране «Домой»: клавиатура накрывает страницу. Высота окна прежняя, меняется только видимая
+     часть (visualViewport: высота и сдвиг). Телефон сам поднимает страницу к полю.
+   · Окно просмотра Claude (лаборатория): страницу целиком поднимает само приложение и ей ничего не сообщает. Мерить
+     изнутри нечего, поэтому правило 1 — без замеров: курсор в поле на телефоне — нижняя зона скрыта.
+   · Встроенные окна других приложений: клавиатура сжимает само окно.
+   Основа — day-keyboard.js из ветки бота Day (правила без замеров и возврата проверены там Астамуром). */
+(() => {
+  if (window.HappyKeyboard) return;
+  const root = document.documentElement;
+  const viewport = window.visualViewport;
+  const textInputTypes = new Set(['text', 'search', 'email', 'password', 'tel', 'url', 'number']);
+  const touch = window.matchMedia?.('(pointer: coarse)');
+  const SEEN_KEY = 'happy-keyboard-seen';
+  const SETTLE_MS = 900;         // за это время клавиатура успевает выехать и сообщить о себе
+  const LEAVE_MS = 400;          // и уехать — там, где страница её не видит: раньше меню не возвращаем, иначе мелькнёт над ней
+  const KEYBOARD_MIN = 150;      // меньшее сжатие — не клавиатура (панели браузера, окно просмотра во весь экран и обратно)
+
+  let lowered = false, watch = 0, releaseTimer = 0, tappedAt = 0, leftAt = 0, pending = 0, typing = false;
+  let tallest = window.innerHeight, tallestWidth = window.innerWidth;
+  let seenThisTime = false;      // страница видела клавиатуру с тех пор, как курсор встал в это поле
+  // Странице можно верить, если она хоть раз видела, как после касания поля выехала клавиатура, или открыта значком
+  // с экрана «Домой». Иначе считаем, что клавиатура есть, а страница её не видит (окно Claude).
+  let sighted = navigator.standalone === true || !!window.matchMedia?.('(display-mode: standalone)').matches || remembered();
+  let framed = [];               // слои, подогнанные под видимую часть
+  let box = null;                // сколько окна не видно: {top, bottom}
+
+  function remembered() { try { return localStorage.getItem(SEEN_KEY) === '1'; } catch (_) { return false; } }
+  function remember() {
+    if (sighted) return;
+    sighted = true;
+    try { localStorage.setItem(SEEN_KEY, '1'); } catch (_) {}
+  }
+  function phone() { return !!touch?.matches && navigator.maxTouchPoints > 0; }
+
+  function activeEditor() {
+    const field = document.activeElement;
+    if (!field || field.matches(':disabled, [readonly], [inputmode="none"]')) return null;
+    if (field instanceof HTMLInputElement) return textInputTypes.has(field.type) ? field : null;
+    return field instanceof HTMLTextAreaElement || field.isContentEditable ? field : null;
+  }
+  function shown(field) {        // поле не спрятано вместе со своим листом
+    if (!field.isConnected) return false;
+    if (field.checkVisibility && !field.checkVisibility({ visibilityProperty: true, opacityProperty: true })) return false;
+    const r = field.getBoundingClientRect();
+    return r.width > 0 || r.height > 0;
+  }
+
+  // ── полоса с часами ──
+  // У значка на экране «Домой» страница идёт под полосу с часами, и экраны отступают сверху на безопасную зону.
+  // При клавиатуре телефон сдвигает видимую часть, и безопасная зона сверху у страницы обнуляется, хотя часы на месте
+  // (проба Астамура со значка 02.12.2026: заголовок чата заехал под часы). Помним зону в покое и возвращаем потерянное.
+  let gauge = null, restSafeTop = 0, lost = 0;
+  function safeTop() {
+    if (!gauge && document.body) {
+      gauge = document.createElement('div');
+      gauge.setAttribute('aria-hidden', 'true');
+      gauge.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+      document.body.appendChild(gauge);
+    }
+    return gauge ? parseFloat(getComputedStyle(gauge).paddingTop) || 0 : 0;
+  }
+
+  // ── видимая часть окна ──
+  function measure() {
+    if (window.innerWidth !== tallestWidth) { tallestWidth = window.innerWidth; tallest = window.innerHeight; }   // повернули телефон
+    tallest = Math.max(tallest, window.innerHeight);
+    box = null;
+    if (viewport && Math.abs(viewport.scale - 1) <= 0.01) {
+      const top = Math.max(0, Math.round(viewport.offsetTop));
+      const bottom = Math.max(0, Math.round(root.clientHeight - viewport.offsetTop - viewport.height));
+      if (top + bottom > 1) box = { top, bottom };
+    }
+    const safe = safeTop();
+    if (!box) restSafeTop = safe;
+    lost = box ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
+    if (box) {
+      root.style.setProperty('--happy-kb-top', box.top + lost + 'px');
+      root.style.setProperty('--happy-kb-bottom', box.bottom + 'px');
+    } else {
+      root.style.removeProperty('--happy-kb-top');
+      root.style.removeProperty('--happy-kb-bottom');
+    }
+    root.classList.toggle('happy-kb-seen', keyboardSeen());
+  }
+  function keyboardSeen() {      // страница видит клавиатуру: сжалась видимая часть или само окно
+    return (!!box && box.top + box.bottom > KEYBOARD_MIN) || tallest - window.innerHeight > KEYBOARD_MIN;
+  }
+
+  // ── нижняя зона: скрыта, пока курсор в поле ──
+  function slide(on) {
+    if (on === lowered) return;
+    lowered = on;
+    root.classList.toggle('happy-kb', on);
+    root.classList.toggle('happy-kb-back', !on);
+    if (on) toEnd();
+  }
+  // Возврат закончен, когда проявилось всё (кнопка идёт второй); длительности — только в стилях.
+  document.addEventListener('animationend', event => {
+    if (event.animationName !== 'happy-kb-in' || !root.classList.contains('happy-kb-back')) return;
+    const going = document.getAnimations?.().some(a => a.animationName === 'happy-kb-in' && a.playState !== 'finished');
+    if (!going) root.classList.remove('happy-kb-back');
+  });
+  function settle() {
+    const now = performance.now(), field = activeEditor();
+    if (!field || !phone()) {
+      // Курсор ушёл из поля. Если страница видит клавиатуру, ждём, пока та уедет (но не дольше секунды с небольшим).
+      // Где не видит (окно Claude) — клавиатура уезжает ещё LEAVE_MS.
+      if (lowered && now - leftAt < LEAVE_MS - 20) return;
+      if (lowered && keyboardSeen() && now - leftAt < 1200) return;
+      return rest();
+    }
+    // Лист закрыли, а курсор остался в спрятанном поле (на iPhone кнопка курсор не забирает) — убираем курсор сами.
+    if (!shown(field)) { field.blur(); return rest(); }
+    const seen = keyboardSeen(), early = now - tappedAt < SETTLE_MS;
+    if (seen) { seenThisTime = true; if (now - tappedAt < 1500) remember(); }
+    // Нижняя зона возвращается при курсоре в поле только когда странице можно верить: клавиатура была и уехала
+    // (её закрыли, не убирая курсор) или страница клавиатуры видит, а эта не выехала (внешняя).
+    const gone = !seen && !early && (seenThisTime || sighted);
+    slide(!gone);
+    if (!watch) watch = setInterval(settle, 200);
+  }
+  function rest() {
+    clearInterval(watch); watch = 0;
+    slide(false);
+  }
+  function begin() { tappedAt = performance.now(); seenThisTime = false; settle(); }
+
+  document.addEventListener('focusin', event => {
+    clearTimeout(releaseTimer);
+    fit(event.target);
+    if (activeEditor()) begin();
+    schedule();
+  });
+  document.addEventListener('focusout', () => {
+    clearTimeout(releaseTimer);
+    leftAt = performance.now();
+    releaseTimer = setTimeout(settle, LEAVE_MS);   // переход между полями — без рывка
+    schedule();
+  });
+  // Курсор уже в поле, клавиатуру закрыли и снова коснулись поля — она выезжает опять. Ждём конца касания (click):
+  // строка ввода при этом переезжает, и если сдвинуть её раньше, конец касания придётся мимо поля и заберёт курсор.
+  document.addEventListener('click', event => {
+    const field = activeEditor();
+    if (field && event.target instanceof Node && field.contains(event.target)) begin();
+  }, true);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) { if (watch) settle(); return; }
+    // Ушли из приложения с открытой клавиатурой, а страница её не видит: убираем курсор, чтобы по возвращении
+    // меню стояло на месте, даже если телефон клавиатуру не вернёт.
+    if (lowered && !sighted) activeEditor()?.blur();
+  });
+  // Видимая часть изменилась: числа, нижняя зона и слои меняются в одном кадре.
+  function changed() {
+    measure();
+    if (watch) settle();
+    frame();
+    schedule();
+  }
+  viewport?.addEventListener('resize', changed);
+  viewport?.addEventListener('scroll', changed);
+  window.addEventListener('resize', changed);
+
+  // ── видимая часть в числах страницы ──
+  // Safari на iPhone меряет элементы от верха видимой части, остальные браузеры — от верха окна (проба Астамура
+  // в Safari 02.12.2026: окно 365, сдвиг 330, а строка ввода у страницы «на −31»). Чтобы не гадать, считаем от самой
+  // страницы: где её начало в этих числах, там и точка отсчёта. Своих элементов в страницу модуль не добавляет.
+  function visible() {
+    if (!viewport) return [0, window.innerHeight];
+    const top = viewport.pageTop + root.getBoundingClientRect().top;
+    return [top + lost, top + viewport.height];
+  }
+
+  // ── слои под видимую часть ──
+  function layers(field) {
+    const list = [...document.querySelectorAll('[data-happy-kb-frame]')];
+    // Слой во весь экран, в котором стоит поле (страница, лист, редактор), подгоняется без пометки.
+    for (let el = field?.parentElement; el && el !== document.body; el = el.parentElement) {
+      if (list.includes(el)) break;
+      if (getComputedStyle(el).position !== 'fixed') continue;
+      if (framed.includes(el) || el.offsetHeight >= root.clientHeight - 2) { list.push(el); break; }
+    }
+    return list;
+  }
+  function frame() {
+    const list = box ? layers(activeEditor()) : [];
+    for (const el of framed) if (!list.includes(el)) el.classList.remove('happy-kb-frame');
+    for (const el of list) el.classList.add('happy-kb-frame');
+    framed = list;
+  }
+
+  // ── поле видно над клавиатурой ──
+  function editorRect(field, availableHeight) {
+    const rect = field.getBoundingClientRect();
+    if (!field.isContentEditable || rect.height <= availableHeight) return rect;
+    // Длинную запись можно прокрутить до курсора, даже если весь редактор в окно не влезает.
+    const selection = document.getSelection();
+    if (!selection?.rangeCount || !field.contains(selection.focusNode)) return rect;
+    const caret = document.createRange();
+    caret.setStart(selection.focusNode, selection.focusOffset);
+    const point = caret.getBoundingClientRect();
+    return point.height ? point : rect;
+  }
+  function reveal(field, visibleTop, visibleBottom, instant) {
+    const gap = space(field);
+    // Прокручиваем открытый экран или содержимое листа. Остальное окно остаётся на месте.
+    for (let scroller = field.parentElement; scroller && scroller !== root; scroller = scroller.parentElement) {
+      if (scroller.scrollHeight <= scroller.clientHeight ||
+          !['auto', 'scroll'].includes(getComputedStyle(scroller).overflowY)) continue;
+      const edge = scroller.getBoundingClientRect().top + scroller.clientTop;
+      const top = Math.max(edge, visibleTop) + gap;
+      const bottom = Math.min(edge + scroller.clientHeight, visibleBottom) - gap;
+      if (bottom <= top) continue;
+      const rect = editorRect(field, bottom - top);
+      if (rect.top >= top && rect.bottom <= bottom) continue;
+      // Поле не ставим в центр рывком, а мягко доводим ровно до видимого края (Астамур, 01.12.2026).
+      const shift = rect.height > bottom - top || rect.top < top ? rect.top - top : rect.bottom - bottom;
+      const to = Math.max(0, Math.min(scroller.scrollHeight - scroller.clientHeight, scroller.scrollTop + shift));
+      if (Math.abs(to - scroller.scrollTop) < 2) continue;
+      // Поле выросло на строку под пальцами — экран сдвигается на ту же строку сразу, без догоняющей прокрутки.
+      if (instant) { scroller._happyKbTo = null; scroller.scrollTop = to; continue; }
+      if (scroller._happyKbTo != null && Math.abs(scroller._happyKbTo - to) < 2) continue;   // уже едем туда — не дёргать заново
+      scroller._happyKbTo = to;
+      try { scroller.scrollTo({ top: to, behavior: 'smooth' }); } catch (_) { scroller.scrollTop = to; }
+      setTimeout(() => { if (scroller._happyKbTo === to) scroller._happyKbTo = null; }, 400);
+    }
+  }
+  function space(el) { return parseFloat(getComputedStyle(el).getPropertyValue('--happy-space-16')) || 0; }
+
+  function update() {
+    pending = 0;
+    const instant = typing;
+    typing = false;
+    const field = activeEditor();
+    measure();
+    frame();
+    if (!field) return;
+    fit(field);
+    // Страница клавиатуры не видит (окно Claude): двигать нечего — кроме растущего поля, его держим в окне целиком:
+    // низ окна там как раз и есть край клавиатуры.
+    if (box || tallest - window.innerHeight > 120 || grows(field)) { const [top, bottom] = visible(); reveal(field, top, bottom, instant); }
+  }
+  function schedule() { if (!pending) pending = requestAnimationFrame(update); }
+
+  // ── поле растёт вместе с текстом ──
+  const fitted = new WeakMap();    // поле → ширина, под которую подогнана высота
+  const widths = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      // поле показали или изменилась ширина строки; свою же смену высоты не слушаем
+      if (target.clientWidth && target.clientWidth !== fitted.get(target)) requestAnimationFrame(() => fit(target));
+    }
+  });
+  function grows(field) { return field instanceof HTMLTextAreaElement && field.hasAttribute('data-happy-grow'); }
+  function fit(field) {
+    if (!grows(field)) return;
+    if (!fitted.has(field)) { fitted.set(field, 0); widths?.observe(field); }
+    if (!field.clientWidth) return;                          // поле спрятано: подгоним, когда покажут
+    const style = getComputedStyle(field);
+    const edges = style.boxSizing === 'border-box'
+      ? field.offsetHeight - field.clientHeight
+      : -(parseFloat(style.paddingTop) + parseFloat(style.paddingBottom));
+    const limit = parseFloat(style.maxHeight);               // предел — в стилях поля
+    const room = (viewport ? viewport.height : window.innerHeight) - 2 * space(field);
+    const cap = Math.min(Number.isFinite(limit) ? limit : Infinity, room);
+    // Чтобы узнать высоту текста, поле на миг сжимается: экран под ним при этом не должен прыгнуть.
+    const scrollers = [];
+    for (let el = field.parentElement; el; el = el.parentElement) if (el.scrollTop) scrollers.push([el, el.scrollTop]);
+    const inner = field.scrollTop;
+    field.style.resize = 'none';
+    field.style.height = 'auto';
+    const need = field.scrollHeight + edges;
+    field.style.height = Math.min(need, cap) + 'px';
+    field.style.overflowY = need > cap ? 'auto' : 'hidden';
+    if (field.scrollTop !== inner) field.scrollTop = inner;
+    for (const [el, top] of scrollers) {
+      if (el.scrollTop === top) continue;
+      el.scrollTop = top;
+      el._happyKbTo = null;                                  // плавная прокрутка к полю прервана — пусть начнётся заново
+    }
+    fitted.set(field, field.clientWidth);
+  }
+  document.addEventListener('input', event => {
+    if (grows(event.target)) { fit(event.target); typing = true; schedule(); }
+    else if (box && event.target.isContentEditable) schedule();
+  });
+
+  // ── переписка остаётся на последнем сообщении ──
+  const logs = new Map();          // переписка → что было видно до перемены: {content, top, height}
+  const atEnd = was => was.content - was.top - was.height < 8;
+  const heights = window.ResizeObserver && new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      // Изменилось место для переписки, а до этого был виден её конец — держим конец.
+      if (atEnd(logs.get(target))) target.scrollTop = target.scrollHeight;
+      note(target);
+    }
+  });
+  function note(log) { logs.set(log, { content: log.scrollHeight, top: log.scrollTop, height: log.clientHeight }); }
+  function follow() {
+    for (const log of document.querySelectorAll('[data-happy-kb-end]')) {
+      if (logs.has(log)) continue;
+      note(log);
+      heights?.observe(log);
+      log.addEventListener('scroll', () => note(log), { passive: true });
+      // переписку перерисовали, оставив место чтения, — запоминаем, виден ли теперь конец
+      new MutationObserver(() => note(log)).observe(log, { childList: true, subtree: true });
+    }
+  }
+  function toEnd() {               // клавиатура открывается — переписка у последнего сообщения
+    follow();
+    for (const log of logs.keys()) if (log.clientHeight) { log.scrollTop = log.scrollHeight; note(log); }
+  }
+
+  function state() {               // цифры для пробы на телефоне (плашка лаборатории)
+    return { open: lowered, seen: keyboardSeen(), trusted: sighted, phone: phone(),
+      window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
+      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0,
+      seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
+      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop) };
+  }
+  window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
+  const start = () => { follow(); measure(); schedule(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
