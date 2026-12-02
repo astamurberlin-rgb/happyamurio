@@ -264,8 +264,10 @@ a.btn.care-external{display:inline-flex;align-items:center;justify-content:cente
 body:not(.wheel-editing) #sectionWheel{display:none!important}
 
 @media (prefers-reduced-motion:no-preference){
- body.wheel-editing .now-save[data-dirty="true"]{animation:saveDiskRise .68s cubic-bezier(.22,.7,.28,1) both}
- #sectionWheel{animation:sectionBandRise .68s cubic-bezier(.22,.7,.28,1) .12s both}
+ /* Своё появление записано в --own-rise: возврат после клавиатуры (index.html, html.happy-kb-back) добавляет к нему
+    проявление, а не заменяет его — иначе после возврата диск и колесо выезжали второй раз (Астамур, 02.12.2026). */
+ body.wheel-editing .now-save[data-dirty="true"]{--own-rise:saveDiskRise .68s cubic-bezier(.22,.7,.28,1) both;animation:var(--own-rise)}
+ #sectionWheel{--own-rise:sectionBandRise .68s cubic-bezier(.22,.7,.28,1) .12s both;animation:var(--own-rise)}
  @keyframes saveDiskRise{
   from{translate:0 calc(var(--disk) * .29);clip-path:inset(-100% -100% max(0px,calc(var(--disk) * 1.04 - var(--dock-height))) -100%)}
   to{translate:0 0}

@@ -21,7 +21,10 @@ PLACES = """()=>{const seen=e=>{const c=getComputedStyle(e);return c.visibility!
   kb:document.documentElement.className,state:HappyKeyboard.state()}}"""
 RETURN_LOG = """()=>{window.__back=[];const d=document.querySelector('.dock'),n=document.getElementById('nowSave'),t0=performance.now();
  const seen=e=>{if(!e)return -1;const c=getComputedStyle(e);return c.visibility==='hidden'||c.display==='none'?0:+c.opacity};
- const id=setInterval(()=>{window.__back.push([seen(d),seen(n),d.getBoundingClientRect().top]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""
+ const rising=()=>!!n&&n.getAnimations().some(a=>a.animationName==='saveDiskRise'&&a.playState==='running');
+ window.__disc={dirty:!!n&&n.dataset.dirty==='true',rise:!!n&&getComputedStyle(n).animationName.includes('saveDiskRise'),moves:[]};
+ const id=setInterval(()=>{window.__back.push([seen(d),seen(n),d.getBoundingClientRect().top]);
+  if(n)window.__disc.moves.push([n.getBoundingClientRect().top,rising()]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""
 
 
 def check(title, ok):
@@ -107,6 +110,21 @@ with sync_playwright() as p:
         check("поле выше клавиатуры: экран не прокручивается", abs(page.evaluate(PLACES)["scroll"] - before) < 2)
         page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(0,0)}")
         page.wait_for_timeout(700)
+    # Астамур, 02.12.2026: «диск в Day выезжает дважды». Диск уже на экране (после своего тега есть несохранённое), у него
+    # своё появление выездом; возврат после клавиатуры его заменял, и по окончании возврата выезд запускался заново.
+    page.locator(".screen.on [data-newtag]").tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>{__window(522);__keyboard(330,330)}")
+    page.wait_for_timeout(700)
+    page.evaluate(RETURN_LOG)
+    page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(0,0)}")
+    page.wait_for_timeout(1800)
+    disc, back = page.evaluate("()=>window.__disc"), page.evaluate("()=>window.__back")
+    tops = [t for t, _ in disc["moves"]]
+    out["disc_return"] = {"dirty": disc["dirty"], "rise": disc["rise"], "top": [min(tops), max(tops)], "opacity": [back[0][1], back[-1][1]]}
+    check("клавиатура ушла: диск «Сохранить» проявляется на месте один раз — свой выезд заново не запускается",
+          disc["dirty"] and disc["rise"] and not any(r for _, r in disc["moves"]) and max(tops) - min(tops) < 1
+          and back[0][1] <= 0.02 and back[-1][1] >= 0.99 and all(b[1] >= a[1] - 0.01 for a, b in zip(back, back[1:])))
     ctx.close()
 
     # ── 2. Окно просмотра Claude: страницу поднимает само приложение и ей не сообщает ──
