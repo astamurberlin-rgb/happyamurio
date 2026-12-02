@@ -971,6 +971,7 @@ body.chatOn .toast{bottom:calc(160px + env(safe-area-inset-bottom))}
 /* Клавиатура телефона (happy-keyboard.js; Астамур, 02.12.2026: «поле ввода — прямо над клавиатурой… всё на своём месте»):
    меню скрыто, строка ввода встаёт к нижнему краю видимой части, переписка — всё место над ней. */
 html.happy-kb .mlComp{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-8))}
+html.happy-kb-back .mlComp{transition:bottom var(--happy-motion-switch) ease}   /* клавиатура уходит: строка ввода плавно встаёт над меню, пока оно проявляется */
 html.happy-kb .screen[data-screen="chat"] #mlChat{margin-bottom:calc(var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body.chatOn .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body:not(.chatOn) .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-16))}

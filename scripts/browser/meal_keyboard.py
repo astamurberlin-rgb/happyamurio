@@ -201,8 +201,11 @@ with sync_playwright() as p:
           back[-1][0] >= 0.99 and back[-1][1] >= 0.99 and all(fab <= 0.02 or dock >= 0.99 for dock, fab, _ in back))
     check("окно Claude: возврат — меню не едет: внутри страницы оно всё время на одном месте",
           max(top for _, _, top in back) - min(top for _, _, top in back) < 1)
-    check("окно Claude: пока клавиатура уезжает, меню видно только на своём месте — ни выше, ни ниже",
-          all(s["dock"][0] >= AWAY or abs(s["dock"][0] - home["dock"][0]) < 1 for s in track))
+    # Астамур, 02.12.2026: «на какой-то момент его просто нет, и это смущает… чтобы уже начинался возврат футера» —
+    # меню начинает проявляться, не дожидаясь, пока уедет клавиатура
+    first = next((i for i, (dock, _, _) in enumerate(back) if dock > 0.02), None)
+    out["claude_return"]["starts_ms"] = None if first is None else first * 16
+    check("окно Claude: курсор ушёл — меню начинает проявляться не позже чем через 0,3 с", first is not None and first * 16 <= 300)
     check("окно Claude: клавиатура закрыта — меню и строка ввода на своих местах",
           abs(after["dock"][0] - home["dock"][0]) < 1 and abs(after["row"][1] - home["row"][1]) < 1 and after["pan"] == 0
           and "happy-kb" not in after["kb"])
@@ -300,7 +303,8 @@ with sync_playwright() as p:
     page.evaluate(RETURN_LOG)
     page.evaluate("()=>document.activeElement.blur()")   # курсор ушёл; о том, что клавиатура уехала, телефон сообщает позже
     track = samples(page, visible, 600)
-    check("Safari: курсор ушёл, клавиатура ещё на экране — меню не появляется над ней", all(s["dock"][0] >= AWAY for s in track))
+    check("Safari: курсор ушёл — меню возвращается сразу, не дожидаясь, пока телефон сообщит, что клавиатура уехала",
+          track[-1]["dock"][0] < AWAY and "happy-kb " not in track[-1]["kb"] + " ")
     page.evaluate("()=>__keyboard(0,0)")
     track = samples(page, visible, 900)
     back = page.evaluate("()=>window.__back")
@@ -374,7 +378,9 @@ with sync_playwright() as p:
             page.evaluate("()=>__keyboard(327,327)")
             page.wait_for_timeout(300)
             strip = page.evaluate("""()=>{const s=document.querySelector('.happy-kb-floor'),r=s&&s.getBoundingClientRect();
-             return s?{color:s.style.backgroundColor,bottom:r.bottom,width:r.width,height:r.height,first:document.body.firstElementChild===s}:null}""")
+             return s?{color:s.style.backgroundColor,bottom:r.bottom,width:r.width,height:r.height,
+              page:document.documentElement.style.backgroundColor,
+              top:document.elementFromPoint(196,innerHeight-2)===s}:null}""")
             # что нарисовано внизу страницы: всё, что лежит поверх фона, на миг прячем
             page.evaluate("()=>{const st=document.createElement('style');st.id='kbBare';st.textContent='body>*:not(.bg){visibility:hidden!important}';document.head.append(st)}")
             page.wait_for_timeout(60)
@@ -384,13 +390,13 @@ with sync_playwright() as p:
             drawn = [shot.getpixel((int(393 * x), SCREEN - 1)) for x in (0.1, 0.3, 0.5, 0.7, 0.9)]
             drawn = [round(sum(p[i] for p in drawn) / 5) for i in range(3)]
             said = [int(v) for v in __import__("re").findall(r"\d+", strip["color"])][:3] if strip else []
-            gone = page.evaluate("()=>!document.querySelector('.happy-kb-floor')")
+            gone = page.evaluate("()=>!document.querySelector('.happy-kb-floor')&&!document.documentElement.style.backgroundColor&&!document.body.style.backgroundColor")
             floors[name] = {"полоса": said, "нарисовано": drawn}
             if not (strip and len(said) == 3 and max(abs(a - c) for a, c in zip(said, drawn)) <= 3 and abs(strip["bottom"] - SCREEN) < 1
-                    and strip["width"] == 393 and strip["height"] >= 11 and strip["first"] and gone):
+                    and strip["width"] == 393 and strip["height"] >= 11 and strip["top"] and strip["page"] == strip["color"] and gone):
                 off.append(name)
         out["floor"] = floors
-        check("цвет под страницей: без темы и на каждой из %d тем полоса — цвета низа фона, у нижнего края, после клавиатуры убрана%s"
+        check("цвет под страницей: без темы и на каждой из %d тем полоса и основной цвет страницы — цвета низа фона; полоса у нижнего края поверх экрана; после клавиатуры всё как было%s"
               % (len(themes) - 1, "" if not off else " — не так: " + ", ".join(off)), not off and len(themes) > 5)
         ctx.close()
 
