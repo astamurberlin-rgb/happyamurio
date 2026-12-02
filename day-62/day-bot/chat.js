@@ -4,7 +4,7 @@
   const field=chat.querySelector('input');
   const send=chat.querySelector('[type=submit]');
   const clear=chat.querySelector('.dc-clear');
-  let pending=null, turn=0, lastMark=null, saidDay=null;
+  let pending=null, turn=0, lastMark=null, saidDay=null, lastSaved=null;
   const copy=x=>JSON.parse(JSON.stringify(x));
   function bubble(content,mine=false){
     const box=document.createElement('div');box.className=mine?'dc-msg dc-mine':'dc-msg';box.textContent=content;
@@ -27,6 +27,8 @@
     const receipt = DayChatMarks.save(date, section, rows, context.moment);
     if (receipt.moment) context.moment = receipt.moment;
     if (receipt.undo && rows.length === 1) lastMark = {date, key:rows[0].metric.k, section:section.k};
+    if (receipt.undo) lastSaved = {kind:'marks', date, section, moment:receipt.moment ? copy(receipt.moment) : null,
+      rows:rows.map(r => ({key:r.metric.k, value:r.value}))};
     const box = bubble((receipt.undo ? 'Сохранено' : 'Уже отмечено') + ' · ' + ruDate(date));
     for (const {metric, label} of rows) {
       const line = document.createElement('strong');
@@ -178,6 +180,7 @@
       if (!group) {
         const rows = picked.filter((r,i) => !picked.slice(0,i).some(p => p.section.k === r.section.k && p.tag === r.tag));
         const receipt = DayChatMarks.saveTags(date,rows);
+        if (receipt.undo) lastSaved = {kind:'tags', date, rows:rows.map(({section,tag}) => ({section,tag}))};
         const box = bubble((receipt.undo ? 'Отмечено' : 'Уже отмечено') + ' · ' + ruDate(date));
         for (const {section,tag} of rows) {
           const line=document.createElement('strong');
@@ -230,6 +233,7 @@
         if (!active()) return;
         const reference = {key:counter.k,name:counter.t,date:day,owner};
         lastCounter = reference;
+        lastSaved = {kind:'tap', date:day, counter:{...counter}, count, total:receipt.total};
         const box = bubble('Сохранено · ' + ruDate(day));
         const line = document.createElement('strong');
         line.textContent = counter.t + ' +' + count + ' · стало ' + receipt.total;
@@ -392,7 +396,7 @@
       return same.length === 1 ? same[0] : null;
     };
 
-    if (removing || absent) return removeByPhrase(text, date, dayName, absent, zero);
+    if (removing || absent) return removeByPhrase(text, date, dayName, absent, zero, place);
 
     let metric = null, option = null, from = null;
     if (swap) {
@@ -438,6 +442,7 @@
       if (mark.value === option.value) { bubble('Уже так и отмечено · ' + nameOf(mark) + ' → ' + live.t + ' → ' + option.label); return; }
       const receipt = DayChatMarks.save(date, mark.section, [option], mark.moment);
       if (!mark.moment) lastMark = {date, key:live.k, section:mark.section.k};
+      if (receipt.undo) lastSaved = {kind:'marks', date, section:mark.section, moment:receipt.moment ? copy(receipt.moment) : null, rows:[{key:live.k, value:option.value}]};
       const box = bubble('Исправлено · ' + ruDate(date));
       const line = document.createElement('strong');
       line.textContent = nameOf(mark) + ' → ' + live.t + ': ' + labelOf(mark.value) + ' → ' + option.label;
@@ -458,7 +463,7 @@
     return true;
   }
 
-  function removeByPhrase(text, date, dayName, marksOnly = false, zero = false) {
+  function removeByPhrase(text, date, dayName, marksOnly = false, zero = false, place = null) {
     const e = DayScaleWords.edit, clean = DaySpeech.clean;
     const stem = word => word.length > 4 ? word.slice(0, -1) : word;
     const stems = phrase => clean(phrase).split(' ').filter(Boolean).map(stem);
@@ -506,9 +511,16 @@
     if (!tags.length) {
       if (configured) { bubble(dayName + ' этот тег не отмечен.'); return true; }
       if (marksOnly) return false;
-      if (DB.metrics.some(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => DaySpeech.has(text, n)))) {
-        const box = bubble('Удаление отметки по сообщению пока недоступно. Свежую отметку можно отменить кнопкой рядом с ней.');
-        button(box, 'Открыть журнал', () => go('trends'));
+      const named = DB.metrics.filter(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => DaySpeech.has(text, n)));
+      if (named.length === 1) {
+        const metric = named[0];
+        const marks = DayChatMarks.allMarks(date).filter(m => m.metric.k === metric.k && (!place || m.section.k === place.k));
+        if (!marks.length) {
+          bubble(dayName + (place ? ' в разделе «' + place.t + '»' : '') + ' отметки «' + metric.t + '» нет. Ничего не удалил.');
+          return true;
+        }
+        if (marks.length === 1) { dropMarks(date, marks[0], [marks[0]]); return true; }
+        askMark('Какую удалить?', marks, mark => dropMarks(date, mark, [mark]), false);
         return true;
       }
       return false;
@@ -527,6 +539,191 @@
     if (tags.length === 1) { drop(tags[0]); return true; }
     ask('Какой снять?', tags.map(row => ({name:row.section.t + ' → ' + row.tag, run:() => drop(row)})));
     return true;
+  }
+
+  /* Удалить и перенести запись. «Последняя» — последнее, что бот записал в этом чате.
+     Непонятно, какую запись трогать, — вопрос кнопками. После удаления и переноса всегда «Отменить». */
+  const labelOf = (metric, value) => DaySpeech.choices(metric).find(o => o.value === value)?.label ?? String(value);
+  const placeOf = (mark, list = []) => mark.section.t + (mark.moment && list.filter(m => m.moment).length > 1 ? ' ' + mark.moment.time : '');
+  function undoButton(box, receipts, done) {
+    button(box, 'Отменить', () => {
+      try { for (const r of [...receipts].reverse()) r.undo(); box.textContent = done; }
+      catch (err) { bubble(err.message); }
+    });
+  }
+  function openDiary(box) {
+    button(box, 'Открыть дневник', () => { if (window.SelfCare?.open) SelfCare.open('diary'); else go('day'); });
+  }
+  function askMark(prompt, marks, action, withMetric = true) {
+    const owner = DayData.account.current()?.uid;
+    ask(prompt, marks.map(mark => ({
+      name:placeOf(mark, marks) + (withMetric ? ' → ' + mark.metric.t : '') + ' · ' + labelOf(mark.metric, mark.value),
+      run:() => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        action(mark);
+      }
+    })).concat([{name:'Не надо', run:() => bubble('Ничего не изменил.')}]));
+  }
+  /* Удалить отметки одного места (раздела или отметки «Сейчас»). */
+  function dropMarks(date, mark, marks) {
+    const receipt = DayChatMarks.removeMarks(date, mark, marks.map(m => m.metric.k));
+    const box = bubble('Удалено · ' + ruDate(date));
+    for (const m of marks) {
+      const line = document.createElement('strong');
+      line.textContent = placeOf(m) + ' → ' + m.metric.t + ' → ' + labelOf(m.metric, m.value);
+      box.append(line);
+    }
+    undoButton(box, [receipt], 'Отменено · ' + ruDate(date) + ' · ' + placeOf(mark));
+  }
+  /* Отметки последней записи бота, если они ещё на месте. */
+  function savedMarks(item) {
+    if (item?.kind !== 'marks') return [];
+    const all = DayChatMarks.allMarks(item.date);
+    const found = item.rows.map(r => all.find(m => m.metric.k === r.key && m.value === r.value &&
+      m.section.k === item.section.k && (item.moment ? m.moment?.id === item.moment.id : !m.moment)));
+    return found.every(Boolean) ? found : [];
+  }
+  function fresh(item) {
+    if (!item) return false;
+    const entry = DB.days[item.date] || {};
+    if (item.kind === 'marks') return savedMarks(item).length > 0;
+    if (item.kind === 'tags') return item.rows.every(r => DayChatMarks.tagsOf(item.date).some(x => x.section.k === r.section.k && x.tag === r.tag));
+    if (item.kind === 'tap') return tapTotal(entry, item.counter.k) === item.total;
+    if (item.kind === 'time') return cntVal(entry, item.counter.k) === item.total;
+    return item.kind === 'text';
+  }
+  function removeLast() {
+    const item = fresh(lastSaved) ? lastSaved : null;
+    if (item?.kind === 'text') {
+      const box = bubble('Запись дневника удаляется в самом дневнике.');
+      openDiary(box);
+      return;
+    }
+    if (item?.kind === 'marks') { const marks = savedMarks(item); dropMarks(item.date, marks[0], marks); return; }
+    if (item?.kind === 'tags') {
+      const receipts = [], date = item.date;
+      const rows = DayChatMarks.tagsOf(date).filter(x => item.rows.some(r => r.section.k === x.section.k && r.tag === x.tag));
+      for (const row of rows) receipts.push(DayChatMarks.removeTag(date, row));
+      const box = bubble('Снято · ' + ruDate(date));
+      for (const row of rows) { const line = document.createElement('strong'); line.textContent = row.section.t + ' → ' + row.tag; box.append(line); }
+      undoButton(box, receipts, 'Отменено · ' + ruDate(date));
+      return;
+    }
+    if (item?.kind === 'tap') {
+      const {date, counter} = item;
+      const receipt = DayChatMarks.removeTap(date, counter, item.count);
+      const box = bubble('Удалено · ' + ruDate(date));
+      const line = document.createElement('strong');
+      line.textContent = counter.t + ' −' + receipt.removed + ' · стало ' + receipt.total;
+      box.append(line);
+      undoButton(box, [receipt], 'Отменено · ' + ruDate(date) + ' · ' + counter.t);
+      return;
+    }
+    if (item?.kind === 'time') {
+      const {date, counter} = item;
+      const receipt = DayChatMarks.removeDuration(date, counter);
+      const box = bubble('Удалено · ' + ruDate(date));
+      const line = document.createElement('strong');
+      line.textContent = counter.t + ' −' + durRu(receipt.removed) + ' · всего ' + durRu(receipt.total);
+      box.append(line);
+      undoButton(box, [receipt], 'Отменено · ' + ruDate(date) + ' · ' + counter.t);
+      return;
+    }
+    const date = todayISO(), marks = DayChatMarks.allMarks(date).slice(0, 3);
+    if (!marks.length) { bubble('Сегодня записей нет. Удалять нечего.'); return; }
+    askMark('Какую удалить?', marks, mark => dropMarks(date, mark, [mark]));
+  }
+  /* Перенос: в другой раздел («на вечер», «это было утром») или на вчера. */
+  function movePhrase(spoken) {
+    const x = DayScaleWords.erase, w = DayScaleWords;
+    const was = x.was.exec(spoken);
+    let text = was ? was[1] : DaySpeech.without(spoken, x.move);
+    const fromText = was?.[2] || '';
+    if (!was && !x.move.some(v => DaySpeech.has(spoken, v))) return false;
+    const toYesterday = x.yesterday.some(v => DaySpeech.has(text, v));
+    text = DaySpeech.without(text, [...x.yesterday, ...x.today]);
+    const namesOf = m => [m.t, ...(w.metrics[m.k] || [])];
+    const named = DB.metrics.filter(m => namesOf(m).some(n => DaySpeech.has(text, n)));
+    text = DaySpeech.without(text, named.flatMap(namesOf));
+    const date = todayISO(), toDate = toYesterday ? spokenDate('yesterday') : date;
+    const to = DaySpeech.target(text, DayChatMarks.sections(toDate), w);
+    const from = fromText ? DaySpeech.target(fromText, DayChatMarks.sections(date), w) : {targets:[], text:''};
+    const rest = DaySpeech.without(to.text, x.fillers);
+    // «это было тяжело» — не перенос: после «это было» должны быть только день или раздел.
+    if (was && (rest || (!to.targets.length && !toYesterday) || from.text && DaySpeech.without(from.text, x.fillers))) return false;
+    if (rest || named.length > 1 || to.targets.length > 1 || from.targets.length > 1) {
+      bubble('Не понял, что и куда перенести. Например: «перенеси энергию на вечер».');
+      return true;
+    }
+    const toSection = to.targets[0] || null, fromSection = from.targets[0] || null;
+    let marks = DayChatMarks.allMarks(date);
+    if (named.length) marks = marks.filter(m => m.metric.k === named[0].k);
+    if (fromSection) marks = marks.filter(m => m.section.k === fromSection.k && !m.moment);
+    if (toSection && !toYesterday) marks = marks.filter(m => m.moment || m.section.k !== toSection.k);
+    if (!named.length && !fromSection) {
+      const last = fresh(lastSaved) ? savedMarks(lastSaved) : [];
+      marks = marks.filter(m => last.some(l => l.metric.k === m.metric.k && l.section.k === m.section.k && l.moment?.id === m.moment?.id));
+    }
+    if (!marks.length) {
+      const what = named.length ? 'отметки «' + named[0].t + '»' : 'такой отметки';
+      bubble('Сегодня ' + (fromSection ? 'в разделе «' + fromSection.t + '» ' : '') + 'нет ' + what + '. Ничего не перенёс.');
+      return true;
+    }
+    const pick = mark => moveTo(date, mark, toDate, toSection || (mark.moment ? null : mark.section));
+    if (marks.length === 1) pick(marks[0]);
+    else askMark('Какую перенести?', marks.slice(0, 4), pick);
+    return true;
+  }
+  function moveTo(date, mark, toDate, toSection, replace = false) {
+    const metric = mark.metric;
+    if (!toSection) { bubble('Отметку «Сейчас» перенести на другой день не могу. Ничего не перенёс.'); return; }
+    if (date === toDate && !mark.moment && mark.section.k === toSection.k) { bubble('Отметка уже в разделе «' + toSection.t + '».'); return; }
+    const live = DayChatMarks.sections(toDate).find(s => s.k === toSection.k);
+    if (!live?.scales.includes(metric.k)) {
+      bubble('В разделе «' + toSection.t + '» нет шкалы «' + metric.t + '». Ничего не перенёс.');
+      return;
+    }
+    const blocked = DayChatMarks.available(toDate);
+    if (blocked) { bubble(ruDate(toDate) + ' · ' + blocked); return; }
+    const receipt = DayChatMarks.moveMark(date, mark, metric.k, toDate, live, replace);
+    if (receipt.taken !== undefined) {
+      const where = date === toDate ? 'В разделе «' + live.t + '»' : (toDate === spokenDate('yesterday') ? 'Вчера' : ruDate(toDate));
+      const owner = DayData.account.current()?.uid;
+      ask(where + ' уже «' + labelOf(metric, receipt.taken) + '». Заменить?', [
+        {name:'Заменить', run:() => {
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          moveTo(date, mark, toDate, toSection, true);
+        }},
+        {name:'Не надо', run:() => bubble('Ничего не перенёс.')}
+      ]);
+      return;
+    }
+    const box = bubble('Перенесено');
+    const line = document.createElement('strong');
+    line.textContent = date === toDate
+      ? metric.t + ': ' + placeOf(mark) + ' → ' + live.t
+      : live.t + ' → ' + metric.t + ' → ' + labelOf(metric, mark.value) + ': ' + ruDate(date) + ' → ' + ruDate(toDate);
+    box.append(line);
+    lastSaved = {kind:'marks', date:toDate, section:live, moment:null, rows:[{key:metric.k, value:mark.value}]};
+    undoButton(box, [receipt], 'Отменено · перенос «' + metric.t + '»');
+  }
+  /* Ранний разбор: «удали последнюю запись», «удали из дневника», «удали всё», перенос. Остальное «удали …» — в editPhrase. */
+  function eraseOrMove(answer) {
+    const x = DayScaleWords.erase;
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    const erasing = x.verbs.some(v => DaySpeech.has(spoken, v));
+    if (erasing) {
+      if (x.last.test(spoken)) { removeLast(); return true; }
+      if (x.diary.test(spoken)) {
+        const box = bubble('Запись дневника удаляется в самом дневнике.');
+        openDiary(box);
+        return true;
+      }
+      const rest = DaySpeech.without(spoken, [...x.verbs, ...x.today, ...x.fillers, 'за', 'записи', 'отметки']);
+      if (x.all.includes(rest)) { bubble('Удалять всё сразу не умею. Скажи, что именно: например, «удали энергию».'); return true; }
+      return false;
+    }
+    return movePhrase(spoken);
   }
 
   /* «работал не 2 часа, а 3»: меняется последняя строка с этим временем за сегодня. */
@@ -609,6 +806,7 @@
       if (durations) {
         function saveDuration({counter,minutes,s,e}) {
           const receipt = DayChatMarks.addDuration(date,counter,minutes,owner,{s,e});
+          lastSaved = {kind:'time', date, counter:{...counter}, total:receipt.total};
           const box = bubble('Сохранено · ' + ruDate(date));
           const line = document.createElement('strong');
           line.textContent = counter.t + ' +' + durRu(minutes) + (s ? ' (' + s + '–' + e + ')' : '') + ' · всего ' + durRu(receipt.total);
@@ -872,6 +1070,7 @@
     bubble(answer, true);
     let day = null;
     if (!chosen && !answer.endsWith('?') && !DayChatText.isCommand(answer)) {
+      try { if (eraseOrMove(answer)) return; } catch (e) { bubble(e.message); return; }
       try { day = otherDay(answer); } catch (e) { day = null; }
     }
     if (day?.message) { bubble(day.message); return; }
@@ -880,7 +1079,12 @@
       return;
     }
     try {
-      if (DayChatText.handle(text,ask,bubble,prior,chosen,button)) { lastCounter=null; return; }
+      if (DayChatText.handle(text,ask,bubble,prior,chosen,button)) {
+        lastCounter=null;
+        const reply = thread.children.at(-1);
+        if (reply?.querySelectorAll('button').some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'};
+        return;
+      }
     } catch (e) { bubble(e.message); return; }
     if (DayScaleWords.distress.test(answer)) {
       bubble(DayScaleWords.help + ' Твои слова пока в чате.');
@@ -904,11 +1108,6 @@
       if (/^(?:привет|здравствуй|добрый день)$/u.test(spoken)) { bubble('Привет! Расскажи, как ты. Например: «нет сил» или «выпил кофе».'); return; }
       if (/^(?:какая погода|какая сегодня погода|покажи погоду)$/u.test(spoken)) {
         bubble('Я помогаю вести дневник самочувствия. Погоду здесь посмотреть нельзя.');
-        return;
-      }
-      if (/^(?:удали|удалить) последнюю (?:запись|отметку)$/u.test(spoken)) {
-        const box = bubble('Удаление по сообщению пока недоступно. Свежую отметку можно отменить кнопкой рядом с ней.');
-        button(box,'Открыть журнал',() => go('trends'));
         return;
       }
       if (!answer.endsWith('?') && fixDurationPhrase(answer)) return;
@@ -967,16 +1166,16 @@
   chat.querySelector('.dc-rules').onclick=()=>go('day-chat-rules');
   function greet(){bubble('Это публичная бета. Для пробы используй вымышленные фразы. Например: «Утром было хорошее настроение».');}
   function reset(){
-    lastCounter=null;lastMark=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
+    lastCounter=null;lastMark=null;lastSaved=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
   }
   clear.onclick=()=>{
-    const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSession=chatSession;
+    const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession;
     if(savingQuantity)return;
     reset();greet();
     const clearedAt=turn;
     toast('Переписка очищена',()=>{
       if(turn!==clearedAt)return;
-      turn=previousTurn;pending=question;lastCounter=previousCounter;chatSession=previousSession;thread.replaceChildren(...messages);
+      turn=previousTurn;pending=question;lastCounter=previousCounter;lastSaved=previousSaved;chatSession=previousSession;thread.replaceChildren(...messages);
       clear.hidden=false;thread.scrollTop=thread.scrollHeight;
     });
   };

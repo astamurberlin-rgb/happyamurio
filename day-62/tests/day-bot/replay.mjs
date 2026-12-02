@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes');
-const sequential=editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
-const setName=editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
+const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes'), deleting=process.argv.includes('--delete');
+const sequential=deleting||editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
+const setName=deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
 const html=read('index.html');
@@ -63,7 +63,7 @@ class Element {
   }
   querySelector(s){return this.querySelectorAll(s)[0]??null;}
 }
-async function trial([id,phrase,profile='base',choice], sequence=null){
+async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('input'),send=new Element('button');
   send.type='submit';form.append(field,send);
   dom.append(thread,form,new Element('button','dc-clear'),new Element('button','dc-rules'));
@@ -139,20 +139,22 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
   }
   if(sequence){
     const results=[];
-    let id=0;
-    // Строка «= фраза» готовит записи и в счёт не входит.
+    let id=base;
+    // Строка «= фраза» готовит записи и в счёт не входит. В наборе --delete записи и чат общие внутри блока, «= ~» очищает чат.
     for(const [index,line] of sequence.entries()){
       offset=index*60000;
       const setup=line.startsWith('= '), input=setup?line.slice(2):line;
-      dom.querySelector('.dc-clear').onclick();
+      if(input==='~'){dom.querySelector('.dc-clear').onclick();continue;}
+      if(!deleting)dom.querySelector('.dc-clear').onclick();
       const before=persisted(), snapshot=JSON.stringify(docs);
+      const shown=grab().length;
       await respond(input);
-      const first={reply:grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
+      const first={reply:deleting?grab().slice(shown):grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
       if(setup)continue;
       id++;
       const result={...changes(before,first),wrote:first.wrote};
-      const options=editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
+      const options=deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const undone=deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
       // Ответ текстом на вопрос бота: «Хочу записать в дневник» → следующее сообщение.
       const typed=notes?{13:'Сходил в бассейн'}:{};
       if(typed[id]){
@@ -168,7 +170,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null){
         await press('Отменить');
         // Отмена возвращает те же записи; тег после возврата может встать в конец списка раздела.
         const sorted=rows=>rows.map(r=>JSON.stringify(r)).sort();
-        assert.deepEqual(sorted(persisted()),sorted(before),'отмена · '+input);
+        if(process.env.DAY_BOT_DUMP)result.undoReply=grab().at(-1);else assert.deepEqual(sorted(persisted()),sorted(before),'отмена · '+input);
         result.undoRestored=true;
       }
       if(process.env.DAY_BOT_DUMP){(globalThis.dump||={})[id]=result;}
@@ -198,10 +200,15 @@ try{
   if(sequential){
     const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n').filter(line=>!line.startsWith('= '));
     const lines=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
-    const ids=await trial([setName,null,tagSet?'amurio':'base'],lines);
+    let ids=[];
+    if(deleting){
+      // Каждый блок «= …» + фраза — свой чистый аккаунт и свой чат.
+      let block=[];
+      for(const line of lines){block.push(line);if(!line.startsWith('= ')){ids.push(...await trial([setName+ids.length,null,'base'],block,ids.length));block=[];}}
+    }else ids=await trial([setName,null,tagSet?'amurio':'base'],lines);
     if(process.env.DAY_BOT_DUMP)fs.writeFileSync(process.env.DAY_BOT_DUMP,JSON.stringify(globalThis.dump,null,1));
     else assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
-    console.log(`${editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
+    console.log(`${deleting?'Удалить и перенести':editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;

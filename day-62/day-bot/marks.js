@@ -264,6 +264,96 @@ const DayChatMarks = (() => {
     }};
   }
 
+  /* Удалить и перенести отметку шкалы. Меняются только «места» отметки: раздел дня или список «Сейчас».
+     «Отменить» возвращает их прежними, если с тех пор там ничего не поменялось. */
+  const slotOf = (date, mark) => mark.moment ? {date, care:true} : {date, key:mark.section.k};
+  function slotGet(slot) {
+    return slot.care ? HappyCare.readDay(DB, slot.date).checkins || [] : DB.days[slot.date]?.cp?.[slot.key];
+  }
+  function slotSet(slot, value) {
+    if (slot.care) { HappyCare.dayData(DB, slot.date).checkins = value || []; return; }
+    if (value === undefined) { if (DB.days[slot.date]?.cp) delete DB.days[slot.date].cp[slot.key]; }
+    else day(slot.date).cp[slot.key] = value;
+  }
+  function changeDays(dates, change) {
+    dates = [...new Set(dates)];
+    dates.forEach(check);
+    const originals = dates.map(d => [d, DB.days[d]]);
+    for (const [d, o] of originals) if (o) DB.days[d] = copy(o);
+    try {
+      change();
+      if (!saveNow()) throw Error('Не удалось сохранить отметку.');
+    } catch (e) {
+      for (const [d, o] of originals) { if (o) DB.days[d] = o; else delete DB.days[d]; }
+      throw e;
+    }
+    renderDay();
+  }
+  const keep = v => v === undefined ? undefined : copy(v);
+  function changeSlots(slots, change) {
+    const before = slots.map(s => keep(slotGet(s)));
+    changeDays(slots.map(s => s.date), change);
+    const after = slots.map(s => keep(slotGet(s)));
+    const owner = DayData.account.current()?.uid;
+    return {undo() {
+      if (DayData.account.current()?.uid !== owner) throw Error('Эта отметка принадлежит другому аккаунту.');
+      changeDays(slots.map(s => s.date), () => {
+        if (slots.some((s, i) => !same(slotGet(s), after[i]))) throw Error('Эта отметка уже изменилась.');
+        slots.forEach((s, i) => slotSet(s, keep(before[i])));
+      });
+    }};
+  }
+  const meaningful = c => Object.keys(c).some(k => !['time','tm','t0','at','tagAt','tags','log','note'].includes(k) && Number.isFinite(c[k])) ||
+    Object.values(c.tags || {}).some(Boolean) || String(c.note || '').trim() || c.log?.length;
+  /* Снять из раздела или из отметки «Сейчас» шкалы keys. Пустой раздел или пустая отметка «Сейчас» исчезают. */
+  function cut(date, mark, keys) {
+    if (mark.moment) {
+      const list = HappyCare.dayData(DB, date).checkins, index = list.findIndex(m => m.id === mark.moment.id);
+      const live = list[index];
+      if (!live || keys.some(k => !Number.isFinite(live.metricValues?.[k]))) throw Error('Эта отметка уже изменилась.');
+      for (const k of keys) { delete live.metricValues[k]; if (live.metricDefs) delete live.metricDefs[k]; }
+      if (!Object.keys(live.metricValues).length && !Object.values(live.tags || {}).some(Boolean) && !String(live.note || '').trim()) list.splice(index, 1);
+      return;
+    }
+    const cp = day(date).cp, live = cp[mark.section.k];
+    if (!live || keys.some(k => !Number.isFinite(live[k]))) throw Error('Эта отметка уже изменилась.');
+    for (const k of keys) { delete live[k]; if (live.at) { delete live.at[k]; if (!Object.keys(live.at).length) delete live.at; } }
+    if (!meaningful(live)) delete cp[mark.section.k];
+  }
+  function removeMarks(date, mark, keys) {
+    check(date);
+    return changeSlots([slotOf(date, mark)], () => cut(date, mark, keys));
+  }
+  /* Перенести одну отметку в другой раздел или день. Занято там — {taken}, ничего не меняется, пока не replace. */
+  function moveMark(date, mark, key, toDate, toSection, replace = false) {
+    check(date); check(toDate);
+    const live = sections(toDate).find(s => s.k === toSection.k);
+    if (!live || !live.scales.includes(key)) throw Error('В разделе «' + toSection.t + '» нет этой шкалы.');
+    const there = DB.days[toDate]?.cp?.[toSection.k]?.[key];
+    if (Number.isFinite(there) && !replace) return {taken:there};
+    const at = mark.moment ? {t:mark.moment.time, ms:mark.moment.createdAt || Date.now()}
+      : copy(DB.days[date]?.cp?.[mark.section.k]?.at?.[key] || {t:DB.days[date]?.cp?.[mark.section.k]?.time || nowHM(), ms:Date.now()});
+    const target = {date:toDate, key:toSection.k};
+    return changeSlots([slotOf(date, mark), target], () => {
+      cut(date, mark, [key]);
+      const cp = day(toDate).cp, c = cp[toSection.k] || (cp[toSection.k] = {});
+      c[key] = mark.value;
+      c.at = {...c.at, [key]:at};
+      if (!c.time) c.time = at.t;
+    });
+  }
+  /* Все отметки шкал за день, свежие первыми. */
+  function allMarks(date) {
+    const found = [];
+    for (const metric of DB.metrics) {
+      for (const mark of marksOf(date, metric.k)) {
+        const ms = mark.moment ? mark.moment.createdAt || 0 : DB.days[date]?.cp?.[mark.section.k]?.at?.[metric.k]?.ms || 0;
+        found.push({...mark, metric, ms});
+      }
+    }
+    return found.sort((a, b) => b.ms - a.ms);
+  }
+
   /* Уже сохранённые отметки шкалы за день: разделы и отметки «Сейчас». */
   function marksOf(date, key) {
     const found = [];
@@ -414,5 +504,5 @@ const DayChatMarks = (() => {
     });
   }
 
-  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration, marksOf, tagsOf, removeTag, removeTap, removeDuration, fixDuration};
+  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
 })();
