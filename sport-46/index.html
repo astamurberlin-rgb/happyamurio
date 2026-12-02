@@ -2833,7 +2833,6 @@ body:has(#rest-pill-root:not(:empty)) :is(.panel-body,.page){padding-bottom:calc
 
 /* §19 Астамур 26.11.2026: ⋯ в карточке листа тренировки — напротив первой строки (названия), а не по центру */
 .wf-plan-more,.wf-plan-handle{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
-.wf-plan-card.is-open .wf-plan-more{align-self:center;margin-top:0}
 
 /* §20 Подпись «Упражнения» над карточками упражнений и «Расписание» — 16, белым (Астамур 27.11.2026: карточки упражнений
    путались с карточками целых тренировок на главной). */
@@ -3005,8 +3004,11 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .set-line:not(.set-two) .set-x{transform:translateY(2px)}
 /* Край листа — как блик на стекле (Астамур 29.11.2026): ярче всего по верхней дуге, по бокам плавно гаснет,
    без резкой сплошной линии до низа. Цвет — тот же белый, что был у рамки. */
-.panel-screen:not(.active-panel){border-color:transparent!important}
-.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:60;
+/* 02.12.2026 (Астамур: «смущает непрозрачность этой линии»): блик лежал под прозрачной рамкой, где его срезал overflow листа,
+   а в самой рамке повторялся низ фона листа — выходила плотная синяя линия. Теперь фон листа начинается от рамки (без повтора),
+   а блик идёт по внутреннему краю листа. */
+.panel-screen:not(.active-panel){border-color:transparent!important;background-origin:border-box!important}
+.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:0;border-radius:calc(var(--happy-radius-sheet) - 1px) calc(var(--happy-radius-sheet) - 1px) 0 0;padding:1px;pointer-events:none;z-index:60;
  background:linear-gradient(180deg,#ffffff5c 0,#ffffff3b 28px,#ffffff14 120px,transparent 220px);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* Название в правке итога — без рамки и черты, тем же шрифтом, что в просмотре; признак правки — мигающий курсор при тапе (Астамур 29.11.2026). */
@@ -3055,7 +3057,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Перерыв последним в списке не лежит на линии «+ Перерыв | + Подход» (Астамур 30.11.2026). */
 .plan-set-list>.wf-rest-row:last-child{margin-bottom:var(--happy-space-16,16px)!important}
 /* «⋯» по верху заглавной буквы названия (сдвиг считает workout-flow.js, 30.11.2026). */
-.wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px))}
+.wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px));transition:none!important}
+/* Шапка карточки упражнения — не кнопка, а строка: при нажатии не сжимается (Астамур 01.12.2026, снимки с телефона:
+   общее button:active{scale(.975)} сдвигало картинку вправо на 4 px, название на 2,5 px, а ⋯ стоял). Реакция на тап — само раскрытие. */
+.wf-plan-toggle,.wf-plan-toggle:active{transform:none;transition:none}
 /* 01.12.2026 (Астамур, снимки с телефона): правка тренировки в листе. */
 /* Поле названия без черты — только белая мигающая каретка. */
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border-bottom:0!important;caret-color:#fff!important}
@@ -3105,7 +3110,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-plan-title .wf-plan-edit{min-height:44px;padding:0;font-size:16px;font-weight:400;color:var(--happy-muted)}
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{font-size:20px!important;line-height:23.6px!important;letter-spacing:-.9px!important}
 /* 21. ⋯ в раскрытой карточке там же, где в свёрнутой: по первой строке названия (не прыгает при «Редактировать», 01.12.2026). */
-.wf-plan-card.is-open .wf-plan-more{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
 /* 22. Три значения: единицы рядом с каждым числом, без подписей сверху (Астамур 01.12.2026). */
 .set-two.wf-u3>.set-vals{display:flex!important;justify-content:flex-end;align-items:baseline;column-gap:16px;white-space:nowrap}
 .set-two.wf-u3 .set-vals>.set-metric,.set-two.wf-u3 .set-vals>.td-time,.set-two.wf-u3 .set-vals>.td-time .set-metric{width:auto!important;min-width:0;justify-self:auto;min-height:0}
@@ -3125,6 +3129,12 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* §24 Идёт перерыв: плашка и дуга зелёные (Астамур 01.12.2026) */
 .wf-rest-line.wf-rest-live>span,.wf-rest-line.wf-rest-live[aria-expanded="true"]>span{background:var(--sport-rest-green,var(--happy-success))!important;color:var(--happy-ink)!important}
 .set-ring-fill.set-ring-fill{stroke:var(--sport-rest-green,var(--happy-success));stroke-width:3}
+/* §25 Шапка листа в просмотре и в правке — одна и та же коробка до пикселя (Астамур 01.12.2026: «чуть-чуть прыгают иконки и заглавие»).
+   Значок: в правке это кнопка — снимаем отступы и рамку, которые Safari даёт кнопкам. Название: поле ввода той же высоты, что и заголовок. */
+.training-heading.wf-detail-heading>.wf-detail-icon{-webkit-appearance:none;appearance:none;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+.training-heading.wf-detail-heading>.view-title{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:24px!important;min-height:0!important;line-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-indent:0}
+#wf-tpl-form .training-heading>.wf-tpl-title,#wf-tpl-form .training-heading>.wf-tpl-title:focus{height:24px!important;line-height:24px!important;padding:0!important}
+.training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -10277,11 +10287,13 @@ function wfPlanRender(){const sc=document.querySelector('#panel-root .panel-scro
 // Перерыв в карточке — только если он правда есть в подходах (Астамур 29.11.2026: «везде должно быть одинаково»).
 function wfPlanRest(t,item){const sets=workoutFlowItemSets(t,item);return sets.map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function wfPlanPic(eid){const d=exercise(eid);const pic=d&&typeof exerciseSportIcon==='function'?sportIconMarkup(exerciseSportIcon(d)):'';return `<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`;}
+// Строка «1 подход · 2:00» под названием остаётся и в раскрытой карточке: шапка не меняется, ничего не дёргается (Астамур 01.12.2026).
+function wfPlanSummary(t,item){const v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);return `${v.count} ${v.count===1?'подход':v.count<5?'подхода':'подходов'}${v.text?' · '+v.text:''}${rest?' · перерыв '+sportDurationValue(rest):''}`;}
 function wfPlanCard(t,item,i){
  const d=exercise(item[0]),name=item[3]?.name||d?.name||item[0],open=wfPlanOpen?.id===t.id&&wfPlanOpen.i===i&&!wfPlanReorder,v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);
- const plan=`${v.count} ${v.count===1?'подход':v.count<5?'подхода':'подходов'}${v.text?' · '+v.text:''}${rest?' · перерыв '+sportDurationValue(rest):''}`;
+ const plan=wfPlanSummary(t,item);
  const right=wfPlanReorder===t.id?`<span class="wf-plan-handle" data-wf-drag="${i}" aria-label="Перетащить: ${esc(name)}" role="button" tabindex="0"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 9h14M5 15h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>`:`<button type="button" class="exercise-menu-button wf-plan-more" data-action="wf-plan-menu" data-id="${esc(t.id)}" data-i="${i}" aria-haspopup="menu" aria-label="Ещё: ${esc(name)}">${EXERCISE_DOTS}</button>`;
- const head=`<div class="wf-plan-head"><button type="button" class="wf-plan-toggle" data-action="wf-plan-toggle" data-id="${esc(t.id)}" data-i="${i}" aria-expanded="${open}">${wfPlanPic(item[0])}<span class="wf-plan-text"><b>${esc(name)}</b>${open?'':`<small>${esc(plan)}</small>`}</span></button>${right}</div>`;
+ const head=`<div class="wf-plan-head"><button type="button" class="wf-plan-toggle" data-action="wf-plan-toggle" data-id="${esc(t.id)}" data-i="${i}" aria-expanded="${open}">${wfPlanPic(item[0])}<span class="wf-plan-text"><b>${esc(name)}</b><small>${esc(plan)}</small></span></button>${right}</div>`;
  let body='';
  // Раскрытая карточка — те же строки подходов и перерывов, что в редакторе программы и в «Настроить» (29.11.2026).
  if(open){const it=clone(item);it[3]={...(it[3]||{}),sets:clone(workoutFlowItemSets(t,item)).map(x=>{const c={...x};delete c.done;return c;})};const draft=setPlanFromItem(it);
@@ -10505,7 +10517,7 @@ function wfPlanSyncCard(box){
  const [id,i]=box.dataset.wfPlanSync.split(','),t=clone(wfPlanTemplate(id));if(!t||t.recommended||!t.items[i])return;
  const item=t.items[i];item[3]=item[3]&&typeof item[3]==='object'?item[3]:{};item[3].sets=clone(draft.sets).map(x=>{const c={...x};delete c.done;return c;});item[2]=draft.sets.length;
  storeSportTemplate(t);persist();
- const small=document.querySelector(`[data-wf-plan-id="${id}"] [data-wf-item="${i}"] .wf-plan-text small`);if(small)small.remove();
+ const small=document.querySelector(`[data-wf-plan-id="${id}"] [data-wf-item="${i}"] .wf-plan-text small`);if(small)small.textContent=wfPlanSummary(t,item);
 }
 for(const type of ['click','change','input','pointerup'])window.addEventListener(type,ev=>{const box=ev.target.closest?.('[data-wf-plan-sync]');if(box)setTimeout(()=>wfPlanSyncCard(box),60);},true);
 
@@ -10788,6 +10800,7 @@ window.addEventListener('click',ev=>{const b=ev.target.closest?.('#wf-tpl-form [
   const fit=()=>{q=0;document.querySelectorAll('.wf-plan-head').forEach(h=>{
     const b=h.querySelector('.wf-plan-text b'),m=h.querySelector('.wf-plan-more'),s=m&&m.querySelector('svg');
     if(!b||!s||!b.offsetParent)return;
+    if(h.closest('.wf-plan-card')?.getAnimations?.({subtree:true}).length){setTimeout(()=>{if(!q)q=requestAnimationFrame(fit);},WF_FLIP_MS+40);return;}   // посреди раскрытия не мерим
     const cs=getComputedStyle(b),c=document.createElement('canvas').getContext('2d');
     c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const t=c.measureText('Р'),r=b.getClientRects()[0];if(!r)return;
@@ -10910,30 +10923,32 @@ function wfTplViewWrap(html,id){
  const title=root.querySelector('.wf-plan-title');if(title&&!title.querySelector('.wf-detail-done'))title.insertAdjacentHTML('beforeend','<button type="button" class="text-btn wf-plan-edit wf-detail-done">Готово</button>');
  return root.innerHTML;};}
 
-/* 21. Плавное раскрытие карточек (Астамур 01.12.2026: при «Редактировать» иконки, текст и ⋯ прыгали).
- *     Перед перерисовкой запоминаем высоты карточек и места картинки, названия и ⋯; после — плавно ведём из старого в новое. */
+/* 21. Плавное раскрытие карточек (Астамур 01.12.2026). Шапка карточки (картинка, название, строка подходов, ⋯) одинакова
+ *     в свёрнутой, раскрытой карточке и в правке, поэтому внутри карточки ничего не двигаем: растёт только высота карточки,
+ *     нижняя часть с подходами проявляется, карточки ниже едут целиком. Части шапки по отдельности не «доводим»: замер их мест
+ *     в момент тапа ловил сжатие нажатой кнопки, и картинка с названием дёргались на 3–4 px (снимки с iPhone 01.12.2026). */
 const WF_FLIP_MS=380,WF_FLIP_EASE='cubic-bezier(.25,.8,.3,1)';
 function wfFlipSnap(){
- const root=document.getElementById('panel-root');if(!root)return null;const snap={cards:new Map(),parts:new Map()};
- root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,r=c.getBoundingClientRect();snap.cards.set(key,{h:r.height,open:c.classList.contains('is-open')});
-  for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']]){const e=c.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set(key+'|'+k,{x:q.left,y:q.top});}}});
- for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']]){const e=root.querySelector(sel);if(e){const q=e.getBoundingClientRect();snap.parts.set('head|'+k,{x:q.left,y:q.top});}}
+ const root=document.getElementById('panel-root');if(!root)return null;const snap={cards:new Map()};
+ root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem;snap.cards.set(key,{h:c.getBoundingClientRect().height,open:c.classList.contains('is-open'),dy:c.querySelector('.wf-plan-more')?.style.getPropertyValue('--wf-dots-dy')||''});});
+ snap.imgs=[...root.querySelectorAll('img')];   // уже раскрашенные картинки: после перерисовки ставим их же, Safari не рисует их заново (мигали)
  return snap;
 }
+function wfFlipKeepImgs(snap,root){
+ if(!snap?.imgs?.length)return;const pool=new Map();for(const im of snap.imgs){if(!im.complete||im.isConnected)continue;const k=im.getAttribute('src');if(!pool.has(k))pool.set(k,[]);pool.get(k).push(im);}
+ root.querySelectorAll('img').forEach(im=>{const old=pool.get(im.getAttribute('src'))?.shift();if(old){old.className=im.className;im.replaceWith(old);}});
+}
 function wfFlipPlay(snap){
- if(!snap||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const root=document.getElementById('panel-root');if(!root)return;
- let changed=false;root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem);if(b&&b.open!==c.classList.contains('is-open'))changed=true;});
- if(!changed)return;
- const move=(e,old)=>{if(!e||!old||!e.animate)return;const q=e.getBoundingClientRect(),dx=old.x-q.left,dy=old.y-q.top;if(Math.abs(dx)<.5&&Math.abs(dy)<.5)return;
-  const base=getComputedStyle(e).transform;const end=base&&base!=='none'?base:'';e.animate([{transform:`translate(${dx}px,${dy}px) ${end}`},{transform:end||'none'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});};
+ const root=document.getElementById('panel-root');if(!snap||!root)return;wfFlipKeepImgs(snap,root);
+ // ⋯ сразу на прежней высоте: подгонка по первой строке названия не начинается заново с нуля (и при «уменьшении движения» тоже).
+ root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem),m=c.querySelector('.wf-plan-more');if(b?.dy&&m)m.style.setProperty('--wf-dots-dy',b.dy);});
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  root.querySelectorAll('.wf-plan-card[data-wf-item]').forEach(c=>{
-  const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,key=pid+':'+c.dataset.wfItem,b=snap.cards.get(key);if(!b)return;
-  const h=c.getBoundingClientRect().height;if(Math.abs(h-b.h)>.5&&c.animate)c.animate([{height:b.h+'px'},{height:h+'px'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});
-  const body=c.querySelector('.wf-plan-body');if(body&&!b.open&&body.animate)body.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
-  for(const [k,sel] of [['pic','.wf-ex-pic'],['name','.wf-plan-text b'],['dots','.wf-plan-more']])move(c.querySelector(sel),snap.parts.get(key+'|'+k));
-  const small=c.querySelector('.wf-plan-text small');if(small&&b.open&&small.animate)small.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
+  const pid=c.closest('[data-wf-plan-id]')?.dataset.wfPlanId,b=snap.cards.get(pid+':'+c.dataset.wfItem);if(!b||!c.animate)return;
+  const h=c.getBoundingClientRect().height;if(Math.abs(h-b.h)<.5)return;
+  c.animate([{height:b.h+'px'},{height:h+'px'}],{duration:WF_FLIP_MS,easing:WF_FLIP_EASE});
+  const body=c.querySelector('.wf-plan-body');if(body&&!b.open)body.animate([{opacity:0},{opacity:1}],{duration:WF_FLIP_MS,easing:'ease-out'});
  });
- for(const [k,sel] of [['icon','.training-heading .wf-detail-icon'],['title','.training-heading .view-title'],['ex','.wf-plan-title h2']])move(root.querySelector(sel),snap.parts.get('head|'+k));
 }
 {const renderBeforeFlip=wfPlanRender;wfPlanRender=function(){const s=wfFlipSnap();const r=renderBeforeFlip.apply(this,arguments);wfFlipPlay(s);return r;};}
 

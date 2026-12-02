@@ -158,7 +158,6 @@ body:has(#rest-pill-root:not(:empty)) :is(.panel-body,.page){padding-bottom:calc
 
 /* §19 Астамур 26.11.2026: ⋯ в карточке листа тренировки — напротив первой строки (названия), а не по центру */
 .wf-plan-more,.wf-plan-handle{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
-.wf-plan-card.is-open .wf-plan-more{align-self:center;margin-top:0}
 
 /* §20 Подпись «Упражнения» над карточками упражнений и «Расписание» — 16, белым (Астамур 27.11.2026: карточки упражнений
    путались с карточками целых тренировок на главной). */
@@ -330,8 +329,11 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .set-line:not(.set-two) .set-x{transform:translateY(2px)}
 /* Край листа — как блик на стекле (Астамур 29.11.2026): ярче всего по верхней дуге, по бокам плавно гаснет,
    без резкой сплошной линии до низа. Цвет — тот же белый, что был у рамки. */
-.panel-screen:not(.active-panel){border-color:transparent!important}
-.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;z-index:60;
+/* 02.12.2026 (Астамур: «смущает непрозрачность этой линии»): блик лежал под прозрачной рамкой, где его срезал overflow листа,
+   а в самой рамке повторялся низ фона листа — выходила плотная синяя линия. Теперь фон листа начинается от рамки (без повтора),
+   а блик идёт по внутреннему краю листа. */
+.panel-screen:not(.active-panel){border-color:transparent!important;background-origin:border-box!important}
+.panel-screen:not(.active-panel)::after{content:"";position:absolute;inset:0;border-radius:calc(var(--happy-radius-sheet) - 1px) calc(var(--happy-radius-sheet) - 1px) 0 0;padding:1px;pointer-events:none;z-index:60;
  background:linear-gradient(180deg,#ffffff5c 0,#ffffff3b 28px,#ffffff14 120px,transparent 220px);
  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 /* Название в правке итога — без рамки и черты, тем же шрифтом, что в просмотре; признак правки — мигающий курсор при тапе (Астамур 29.11.2026). */
@@ -380,7 +382,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Перерыв последним в списке не лежит на линии «+ Перерыв | + Подход» (Астамур 30.11.2026). */
 .plan-set-list>.wf-rest-row:last-child{margin-bottom:var(--happy-space-16,16px)!important}
 /* «⋯» по верху заглавной буквы названия (сдвиг считает workout-flow.js, 30.11.2026). */
-.wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px))}
+.wf-plan-head .wf-plan-more{transform:translateY(var(--wf-dots-dy,0px));transition:none!important}
+/* Шапка карточки упражнения — не кнопка, а строка: при нажатии не сжимается (Астамур 01.12.2026, снимки с телефона:
+   общее button:active{scale(.975)} сдвигало картинку вправо на 4 px, название на 2,5 px, а ⋯ стоял). Реакция на тап — само раскрытие. */
+.wf-plan-toggle,.wf-plan-toggle:active{transform:none;transition:none}
 /* 01.12.2026 (Астамур, снимки с телефона): правка тренировки в листе. */
 /* Поле названия без черты — только белая мигающая каретка. */
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{border-bottom:0!important;caret-color:#fff!important}
@@ -430,7 +435,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-plan-title .wf-plan-edit{min-height:44px;padding:0;font-size:16px;font-weight:400;color:var(--happy-muted)}
 #wf-tpl-form .wf-tpl-title,#wf-tpl-form .wf-tpl-title:focus{font-size:20px!important;line-height:23.6px!important;letter-spacing:-.9px!important}
 /* 21. ⋯ в раскрытой карточке там же, где в свёрнутой: по первой строке названия (не прыгает при «Редактировать», 01.12.2026). */
-.wf-plan-card.is-open .wf-plan-more{align-self:flex-start;margin-top:calc(-1 * var(--happy-space-8))}
 /* 22. Три значения: единицы рядом с каждым числом, без подписей сверху (Астамур 01.12.2026). */
 .set-two.wf-u3>.set-vals{display:flex!important;justify-content:flex-end;align-items:baseline;column-gap:16px;white-space:nowrap}
 .set-two.wf-u3 .set-vals>.set-metric,.set-two.wf-u3 .set-vals>.td-time,.set-two.wf-u3 .set-vals>.td-time .set-metric{width:auto!important;min-width:0;justify-self:auto;min-height:0}
@@ -450,3 +454,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* §24 Идёт перерыв: плашка и дуга зелёные (Астамур 01.12.2026) */
 .wf-rest-line.wf-rest-live>span,.wf-rest-line.wf-rest-live[aria-expanded="true"]>span{background:var(--sport-rest-green,var(--happy-success))!important;color:var(--happy-ink)!important}
 .set-ring-fill.set-ring-fill{stroke:var(--sport-rest-green,var(--happy-success));stroke-width:3}
+/* §25 Шапка листа в просмотре и в правке — одна и та же коробка до пикселя (Астамур 01.12.2026: «чуть-чуть прыгают иконки и заглавие»).
+   Значок: в правке это кнопка — снимаем отступы и рамку, которые Safari даёт кнопкам. Название: поле ввода той же высоты, что и заголовок. */
+.training-heading.wf-detail-heading>.wf-detail-icon{-webkit-appearance:none;appearance:none;padding:0!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;border-radius:0}
+.training-heading.wf-detail-heading>.view-title{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:24px!important;min-height:0!important;line-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-indent:0}
+#wf-tpl-form .training-heading>.wf-tpl-title,#wf-tpl-form .training-heading>.wf-tpl-title:focus{height:24px!important;line-height:24px!important;padding:0!important}
+.training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}
