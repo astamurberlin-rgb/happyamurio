@@ -2289,6 +2289,25 @@ var MealBot=(function(){
     var D=window.HappyMealSpeechData; NUTR=((D&&D.nutrient_sources)||[]).map(function(e){ try{ return {id:e.id,title:e.title,gen:e.gen||e.title,group:e.group,re:new RegExp('(?:^|[^а-яa-z])(?:'+e.said+')'),sources:e.sources||[]} }catch(x){ return null } }).filter(Boolean);
     return NUTR;
   }
+  /* вещества только для вопроса «сколько X за день» (словарь nutrient_day_only): кофеин, теобромин, селен, холин (Астамур, 02.12.2026).
+     Их указывают не все базы, поэтому «нет данных у N % еды» здесь обманывает: у хлеба кофеина и не должно быть.
+     likely — слова в названиях продуктов, где вещество ждут (кофе, чай, шоколад), целиком; unless — где его всё же нет (травяной чай, цикорий):
+     бот называет только такие записи без данных.
+     Нет likely — честное «данные есть у N из M записей». В «где много», сравнения и «чего не хватает» эти вещества не входят. */
+  var NUTR_X=null;
+  function nutrDayOnly(){
+    if(NUTR_X) return NUTR_X;
+    var D=window.HappyMealSpeechData; NUTR_X=((D&&D.nutrient_day_only)||[]).map(function(e){ try{ return {id:e.id,title:e.title,gen:e.gen||e.title,group:'etc',dayOnly:true,re:new RegExp('(?:^|[^а-яa-z])(?:'+e.said+')'),likely:e.likely?new RegExp('(?:^|[^а-яa-z])(?:'+e.likely+')(?=[^а-яa-z]|$)'):null,unless:e.unless?new RegExp(e.unless):null,sources:[]} }catch(x){ return null } }).filter(Boolean);
+    return NUTR_X;
+  }
+  function nutrCover(r,e){
+    var known=0, all=0, names=[], key=typeof JR_BLS!=='undefined'?JR_BLS[e.id]:null;
+    Object.keys(DB.days||{}).forEach(function(d){ if(d<r.a||d>r.b) return; ((DB.days[d]||{}).items||[]).forEach(function(x){
+      var f=MealProducts.forItem(x,FOODS,DB); if(!f||f.supplement) return; all++;
+      if(key&&!Array.isArray(key)&&MealProducts.value(f,key,blsVal)!=null){ known++; return }
+      var nm=nrm(f.n); if(e.likely&&e.likely.test(nm)&&!(e.unless&&e.unless.test(nm))&&names.indexOf(f.n)<0) names.push(f.n) }) });
+    return {known:known,all:all,names:names};
+  }
   function nutrMeta(id){
     var mac=(typeof JR_MAC!=='undefined'?JR_MAC:[]).filter(function(x){ return x.id===id })[0];
     if(mac){ var own=parseFloat(String((DB.goals||{})[id]||'').replace(',','.')); return {u:mac.u,norm:own>0?own:mac.rec,own:own>0,lim:false} }
@@ -2956,7 +2975,7 @@ var MealBot=(function(){
   function nutrAsk(o){
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
     var L=nutrList(); if(!L.length) return null;
-    var hit=L.filter(function(e){ return e.re.test(o) }), grp=null;
+    var hit=L.filter(function(e){ return e.re.test(o) }).concat(nutrDayOnly().filter(function(e){ return e.re.test(o) })), grp=null;
     if(!hit.length){ if(/(^|\s)витамин(ы|ов|ами)?(\s|$)/.test(o)) grp='vit'; else if(/(^|\s)минерал\S*/.test(o)) grp='min' }
     var gap=/(не\s+хвата\S*|не\s+хватило|недобрал\S*|недостаточно|добрать|доесть|дефицит)/.test(o)&&!/(баз[еаы]|продукт|недостающ|не\s+наш[её]л|ненайден|список)/.test(o);
     var self=/(^|\s)(я|мне|меня|у меня|сегодня|вчера|за\s+(?:день|сегодня|вчера|неделю|7 дней|семь дней|последн\S* неделю)|съел\S*|поел\S*|получил\S*|набрал\S*|хватает|хватило|достаточно)(\s|$)/.test(o);
@@ -2991,9 +3010,22 @@ var MealBot=(function(){
       if(x.miss>=0.05) s+='. Нет данных у '+Math.round(x.miss*100)+' % еды'+(x.who.length?' ('+esc(x.who.slice(0,3).join(', '))+(x.who.length>3?' и др.':'')+')':'')+' — на самом деле больше';
       return s+'.';
     }
+    /* вещество из nutrient_day_only: без доли «нет данных у N % еды», см. nutrDayOnly */
+    function lineX(x){
+      var s='<b>'+esc(x.e.title)+'</b>: ', c=nutrCover(r,x.e), one=c.names.length===1,
+        no=c.names.slice(0,3).map(function(n){ return '«'+esc(n)+'»' }).join(', ')+(c.names.length>3?' и др.':'');
+      if(x.v==null) return s+(c.names.length?'посчитать не из чего. У '+(one?'записи ':'записей ')+no+' в базе нет этого показателя.':'в базе нет данных ни у одной записи.');
+      s+=nutrNum(x.v)+' '+x.m.u;
+      if(x.m.norm&&x.m.lim){ var src=typeof JR_N!=='undefined'&&JR_N[x.e.id]&&JR_N[x.e.id].src; s+='. Верхняя граница для взрослых — '+fmt(x.m.norm)+' '+x.m.u+' в день'+(src?' ('+esc(src)+')':'') }
+      else if(x.m.norm) s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %)';
+      s+='.';
+      if(c.names.length) s+=' Не '+(one?'посчитана запись ':'посчитаны записи ')+no+': в базе у '+(one?'неё':'них')+' нет этого показателя, так что на самом деле больше.';
+      else if(!x.e.likely&&c.known<c.all) s+=' Данные есть у '+c.known+' из '+c.all+' записей еды, остальные не посчитаны — на самом деле может быть больше.';
+      return s;
+    }
     if(hit.length){
       var rows=hit.map(row).filter(Boolean); if(!rows.length) return null;
-      return p(head+':')+rows.map(function(x){ var src=x.pct!=null&&x.pct<100?nutrSources(x.e,x.m.u,3):''; return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail;
+      return p(head+':')+rows.map(function(x){ if(x.e.dayOnly) return p(lineX(x)); var src=x.pct!=null&&x.pct<100?nutrSources(x.e,x.m.u,3):''; return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail;
     }
     var all=L.filter(function(e){ return !grp||e.group===grp }).map(row).filter(function(x){ return x&&x.pct!=null&&!x.m.lim&&x.miss<0.3 });
     if(!all.length) return p('Посчитать не из чего: у записей '+(when==='сегодня'?'за сегодня ':'')+'нет данных о составе.')+tail;

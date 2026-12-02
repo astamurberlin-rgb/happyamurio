@@ -45,10 +45,15 @@ function openPeriod(){draft=root.MealReport.copyRange(root.jrRange());edge='a';m
 /* Meal 31.1 (поручение Астамура 13.11, доска «Проверить карточки ⓘ»): в карточке — состав и коротко, откуда он; методика, исследовательские пояснения
    и служебные сведения остаются в данных каталога, на экран не выводятся. Без легенды значков: ≈ и «следы» понятны сами. */
 function factsHTML(f,grams,caption){
- var fs=root.MealReport.fields(root.BLS&&root.BLS.keys),groups=[['main','Калории и БЖУ']].concat(root.MealReport.groups);
+ var fs=root.MealReport.fields(root.BLS&&root.BLS.keys),groups=[['main','Калории и БЖУ']].concat(root.MealReport.groups),P=root.MealProducts;
+ /* вещества сверх обычного списка (кофеин, теобромин, холин, селен…) — строкой в своей группе, но только у продукта, где база их указала;
+    своё свойство каталога с тем же веществом ниже не повторяется (Астамур, 02.12.2026) */
+ if(root.HappySubstances&&!f.supplement){var seen={};fs.forEach(function(x){seen[x.key]=1});
+  root.HappySubstances.fields.forEach(function(x){if(seen[x.key])return;var field=P.fieldFor(f,x.key);if(P.value(f,x.key,root.blsVal)!=null||field&&field.status==='not_detected')fs.push({key:x.key,title:x.title,unit:x.unit,group:x.group})})}
+ var own=f.composition?f.composition.fields.filter(function(x){return x.kind==='custom'&&!(P.aliasOf&&P.aliasOf(x.key))}):[];
  function amount(v,unit,status,field){if(root.MealCatalog)return root.MealCatalog.amount(v,unit,field);return status==='not_detected'?'Не обнаружено':v==null?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v)+' '+root.escH(unit)}
  return (root.MealCatalog?root.MealCatalog.variantHTML(f,true):'')+'<p class="happy-note">'+root.escH(caption||'На 100 г')+'</p>'+(root.MealUSDA?root.MealUSDA.carbHTML(f,grams):'')+groups.map(g=>'<section class="happy-card"><h3>'+g[1]+'</h3><dl>'+fs.filter(x=>x.group===g[0]).map(x=>{var n=root.MealProducts.value(f,x.key,root.blsVal),field=root.MealProducts.fieldFor(f,x.key);return '<div><dt>'+root.escH(x.title)+'</dt><dd>'+amount(n==null?null:n*grams/100,x.unit,field&&field.status,field)+'</dd></div>'}).join('')+'</dl></section>').join('')+
- (f.composition&&f.composition.fields.some(x=>x.kind==='custom')?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+f.composition.fields.filter(x=>x.kind==='custom').map(x=>'<div><dt>'+root.escH(x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
+ (own.length?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+own.map(x=>'<div><dt>'+root.escH(x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
  
  (root.MealCatalog?root.MealCatalog.infoHTML(f):'')+
  '<p class="happy-note mc-source-attribution">'+root.escH(root.MealCatalog&&root.MealCatalog.sourceFooter(f)|| (f.composition?'Свой продукт':f.b?'BLS 4.0 · Max Rubner-Institut (2025)':f.src==='этикетка'?'По этикетке производителя':f.src==='оценка'?'Оценка Happy Meal':f.src||'Источник не указан'))+
