@@ -252,6 +252,16 @@ function tpillIdleContext(ei){
   const value=down?(Number(next?.seconds)||playerProgram(pre)[0]?.workSeconds||0):0;
   return {p:null,e,ei,down,running:false,value,progress:0};
 }
+// Переносит в живой элемент a атрибуты и текст из такого же по устройству элемента b; у корня class и style не трогает.
+function tpillMorph(a,b,top){
+  for(const {name,value} of [...b.attributes])if(!(top&&(name==='class'||name==='style'))&&a.getAttribute(name)!==value)a.setAttribute(name,value);
+  for(const {name} of [...a.attributes])if(!(top&&(name==='class'||name==='style'))&&!b.hasAttribute(name))a.removeAttribute(name);
+  if(a.tagName==='INPUT'&&a.value!==b.getAttribute('value'))a.value=b.getAttribute('value')||'';
+  const ac=a.childNodes,bc=b.childNodes;
+  const same=ac.length===bc.length&&[...ac].every((n,i)=>n.nodeType===bc[i].nodeType&&n.nodeName===bc[i].nodeName);
+  if(!same){a.replaceChildren(...[...bc].map(n=>n.cloneNode(true)));return;}
+  ac.forEach((n,i)=>{if(n.nodeType===3){if(n.nodeValue!==bc[i].nodeValue)n.nodeValue=bc[i].nodeValue;}else if(n.nodeType===1)tpillMorph(n,bc[i],false);});
+}
 // Уезжает копия: сам виджет освобождает место сразу, копия доезжает до края и исчезает.
 function tpillLeave(pill,side){
   if(!pill?.isConnected||tpillCalm())return;
@@ -277,10 +287,14 @@ function tpillLeave(pill,side){
   }
   const c=tpillIdleContext(ei),signature='tidle:'+ei+':'+c.down;
   if(was!==signature){
-    // Кружок уже стоит и перешёл на другое упражнение — тихо меняем начинку на месте, без ухода и выезда.
-    const old=wasIdle&&root.querySelector('.td-player-pill'),mini=old?old.classList.contains('is-mini'):true;
-    root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(mini);
-    const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.toggle('is-mini',mini);if(old)pill.style.animation='none';else{pill.classList.add('tp-enter');setTimeout(()=>pill.classList.remove('tp-enter'),360);}}
+    // Кружок уже стоит и перешёл на другое упражнение — это тот же самый кружок: меняются только значения внутри,
+    // сам элемент не пересоздаётся (новый элемент со стеклом в Safari заметно мигал — Астамур 02.12.2026, v112).
+    const old=wasIdle&&root.querySelector('.td-player-pill');
+    if(old){const t=document.createElement('div');t.innerHTML=tdialPlayerPillMarkup(c);tpillMorph(old,t.firstElementChild,true);root.dataset.signature=signature;}
+    else{
+      root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;tpillSetMini(true);
+      const pill=root.querySelector('.td-player-pill');if(pill){pill.classList.add('is-mini','tp-enter');setTimeout(()=>pill.classList.remove('tp-enter'),360);}
+    }
   }
   const input=root.querySelector('[data-tdial-pill-time]');if(input)input.value=playerDisplay(c.value,c.down);
   if(typeof positionFloatingRest==='function')positionFloatingRest(root);return true;
