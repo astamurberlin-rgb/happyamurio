@@ -114,6 +114,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 #modal-root .sheet:has(.exercise-context-tabs){padding-bottom:0!important}
 .sheet:has(.exercise-context-tabs)>:is(form,section):not([hidden]){padding-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-12) + var(--happy-space-sheet-bottom) + env(safe-area-inset-bottom))}
 #exercise-config-form[data-scope=add]>:first-child{border-top:0!important;margin-top:0!important}
+/* Тренировка открыта во весь экран — главная под ней не рисуется (Астамур, 03.12.2026, снимок из Safari: под пилюлей адреса и
+   клавиатурой проступали карточки «Моих тренировок»). Safari на iOS 26 рисует под своими панелями обычную страницу, а закреплённые
+   слои туда не продлевает: экран тренировки кончался у края окна, ниже была видна главная. Теперь там ровный цвет страницы.
+   Главная прячется, когда экран тренировки проявился (та же скорость, что у его появления), и возвращается сразу, как только
+   раздел потянули за ручку или закрыли. Пометки на <body> ставит refinements.js (renderPanel, wireGrip). */
+body.panel-full:not(.panel-drag) .app{visibility:hidden;transition:visibility 0s linear var(--happy-motion-screen)}
 
 /* ── Настройки: действия внутри карточки — строки, как «Настроить профиль / цели», без рамки в рамке (Астамур 17.11.2026) ── */
 .happy-settings .happy-card:has(>.happy-button),.happy-settings .happy-card:has(>.happy-actions>.happy-button:only-child){padding:0 17px!important;display:block}

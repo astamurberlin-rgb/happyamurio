@@ -43,6 +43,9 @@ const refinements=await read('src/refinements.js');
 runInContext(refinements.slice(refinements.indexOf('function wireGrip'),refinements.indexOf('function assignExercise')),c);
 runInContext(`var handlers={},closed=0;var handle={dataset:{},setPointerCapture(){},addEventListener(n,f){handlers[n]=f}},card={style:{}};wireGrip(handle,card,()=>closed++,true);handlers.pointerdown({clientY:10,pointerId:1});handlers.pointermove({clientY:40});handlers.pointercancel();handlers.pointerdown({clientY:10,pointerId:1});handlers.pointermove({clientY:100});handlers.pointerup({});`,c);
 assert.equal(c.closed,1);assert.equal(c.handle.dataset.swiped,'1');
+// Раздел во весь экран узнаёт, что его тянут за ручку (пока тянут, главная под ним видна): начало — да, отмена и короткий жест — нет.
+runInContext(`var log=[],setTimeout=f=>f();handlers={};wireGrip(handle,card,()=>closed++,{drag:on=>log.push(on)});handlers.pointerdown({clientY:10,pointerId:1});handlers.pointermove({clientY:40});handlers.pointercancel();handlers.pointerdown({clientY:10,pointerId:1});handlers.pointermove({clientY:40});handlers.pointerup({});`,c);
+assert.deepEqual([...c.log],[true,false,true,false]);
 console.log('Passed: pointer swipe/cancel behavior.');
 // Calendar and planning coverage lives in the recurrence regression suite.
 // Sport 43: замеры тела — общий экран; его формат и схему тела смотрит scripts/check-measurements.mjs в корне репозитория.

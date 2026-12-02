@@ -4,6 +4,8 @@
 страница с обычной прокруткой: к полю её подводит сам телефон, и вместе со страницей вверх ехало закреплённое нижнее
 меню. Теперь, пока курсор в поле, меню скрыто; клавиатура ушла — проявляется на своём месте вместе с микрофоном.
 Листы и саму страницу код не сжимает и не прокручивает, цвет под страницей не трогает.
+Экран тренировки (часть 4): пока он открыт во весь экран, главная под ним не рисуется; телефон то сжимает окно, то нет —
+меню при клавиатуре не возвращается; числа видимой части в Sport на страницу не пишутся.
 
 Настоящей клавиатуры iPhone в облаке нет — сценарий повторяет то, что телефон делает со страницей (keyboard_host.py):
 Safari и значок на iOS 26, окно просмотра Claude, компьютер. Только придуманные записи. Последнее слово — за iPhone."""
@@ -20,6 +22,16 @@ PLACES = """()=>{const seen=e=>{const c=getComputedStyle(e);return c.visibility!
 RETURN_LOG = """()=>{window.__back=[];const d=document.querySelector('.dock'),t0=performance.now();
  const seen=e=>{const c=getComputedStyle(e);return c.visibility==='hidden'||c.display==='none'?0:+c.opacity};
  const id=setInterval(()=>{window.__back.push([seen(d),d.getBoundingClientRect().top]);if(performance.now()-t0>1200)clearInterval(id)},16)}"""
+
+
+# Что из главной страницы сейчас рисуется: всего и в полосе под нижним краем окна; где стоит открытый раздел.
+HOME_SEEN = """()=>{const seen=[...document.querySelectorAll('#page *')].filter(e=>{const r=e.getBoundingClientRect();
+  return e.children.length===0&&e.textContent.trim()&&r.height>0&&getComputedStyle(e).visibility!=='hidden'});
+ const p=document.querySelector('.panel-screen'),r=p&&p.getBoundingClientRect();
+ return {seen:seen.length,below:seen.filter(e=>{const y=e.getBoundingClientRect().top;return y>=innerHeight&&y<innerHeight+120}).length,
+  panel:r?[Math.round(r.top),Math.round(r.bottom)]:null,scroll:Math.round(scrollY)}}"""
+WORKOUT = {"id": "t-check", "title": "Проверка тренировки", "kind": "gym", "description": "",
+           "items": [["barbell-bench-press", "main", 4], ["forearm-plank", "main", 1]]}
 
 
 def check(title, ok):
@@ -121,6 +133,62 @@ with sync_playwright() as p:
     page.locator(VOICE).click()
     track = samples(page, lambda: page.evaluate(PLACES), 600)
     check("компьютер: курсор в поле — меню не двигается и не пропадает", all(abs(s["dock"][0] - home["dock"][0]) < 1 for s in track))
+    ctx.close()
+
+    # ── 4. Тренировка во весь экран, поле подхода (снимки Астамура из Safari 03.12.2026) ──
+    # Safari на iOS 26 рисует под своими панелями и клавиатурой обычную страницу, а закреплённые слои туда не продлевает:
+    # под краем экрана тренировки проступали карточки главной. Пока тренировка открыта, главная не рисуется.
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    open_sport(page)
+    cdp = ctx.new_cdp_session(page)
+    page.evaluate("()=>scrollTo(0,140)")
+    page.wait_for_timeout(200)
+    page.evaluate("t=>{storeSportTemplate(t);persist();startWorkout(t.id)}", WORKOUT)
+    wait_for(page, lambda: page.evaluate("()=>!!document.querySelector('.panel-screen input[type=number]')"), 8, 200)
+    page.wait_for_timeout(700)
+    full = page.evaluate(HOME_SEEN)
+    check("тренировка во весь экран: главная под ней не рисуется, под краем окна ничего не проступает", full["seen"] == 0 and full["below"] == 0 and full["panel"] == [0, SCREEN])
+    grip = page.evaluate("()=>{const r=document.querySelector('.panel-screen .grip').getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}")
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": grip[0], "y": grip[1], "id": 1}]})
+    for i in range(1, 6):
+        page.wait_for_timeout(16)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchMove", "touchPoints": [{"x": grip[0], "y": grip[1] + 10 * i, "id": 1}]})
+    page.wait_for_timeout(80)
+    pulled = page.evaluate(HOME_SEEN)
+    cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+    page.wait_for_timeout(700)
+    released = page.evaluate(HOME_SEEN)
+    check("раздел тянут за ручку — главная за ним видна, как раньше; отпустили — снова не рисуется",
+          pulled["seen"] > 0 and pulled["panel"][0] > 30 and released["seen"] == 0 and released["panel"][0] == 0)
+    field = page.locator(".panel-screen input[type=number]").nth(1)
+    field.tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>{__window(365);__keyboard(330,330)}")      # клавиатура сжала само окно
+    page.wait_for_timeout(1300)
+    shrunk = page.evaluate(PLACES)
+    numbers = page.evaluate("()=>document.documentElement.getAttribute('style')||''")
+    page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(0,0)}")
+    page.wait_for_timeout(1300)
+    field.tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(304,304)")                      # окно прежнее (695 на снимке), сжалась только видимая часть
+    track = samples(page, lambda: page.evaluate(PLACES), 2400, 200)
+    typing = page.evaluate(PLACES)
+    out["workout_field"] = {"окно сжалось": shrunk["state"], "окно прежнее": typing["state"]}
+    check("телефон сначала сжал окно, потом только видимую часть: клавиатуру страница видит, меню при ней не возвращается",
+          shrunk["dock"][0] >= AWAY and typing["state"]["seen"] and all(s["dock"][0] >= AWAY for s in track))
+    numbers += page.evaluate("()=>document.documentElement.getAttribute('style')||''")
+    check("числа видимой части в Sport на страницу не пишутся: главного экрана с пометкой нет, читать их некому", "--happy-kb" not in numbers)
+    check("курсор в поле подхода: под краем окна главная не проступает", page.evaluate(HOME_SEEN)["below"] == 0)
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(900)
+    page.evaluate("()=>closePanel()")
+    page.wait_for_timeout(100)
+    closed = page.evaluate(HOME_SEEN)
+    check("тренировку закрыли: главная сразу на месте, там же, где была", closed["seen"] > 0 and closed["scroll"] == 140 and closed["panel"] is None)
     ctx.close()
     b.close()
 
