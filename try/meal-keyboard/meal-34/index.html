@@ -57,6 +57,7 @@ if(!ok){
 }
 })();
 </script>
+<script>window.HAPPY_TRIAL_LOGIN={"email": "alexey@example.com", "password": "Happy-4371!"}</script>
 <script src="../lab/happy-lab-server.js"></script>
 <script src="../lab/app-autologin.js" defer></script>
 <script src="../lab/keyboard-badge.js" defer></script>
@@ -65,7 +66,7 @@ if(!ok){
 <meta name="theme-color" content="#A13E65">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Meal">
+<meta name="apple-mobile-web-app-title" content="Meal проба">
 <title>Лаборатория · Happy Meal</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-meal-20261125-banana-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-meal-20261125-banana-glass-48.png">
@@ -1030,6 +1031,7 @@ body.chatOn .toast{bottom:calc(160px + env(safe-area-inset-bottom))}
 /* Клавиатура телефона (happy-keyboard.js; Астамур, 02.12.2026: «поле ввода — прямо над клавиатурой… всё на своём месте»):
    меню скрыто, строка ввода встаёт к нижнему краю видимой части, переписка — всё место над ней. */
 html.happy-kb .mlComp{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-8))}
+html.happy-kb-back .mlComp{transition:bottom var(--happy-motion-switch) ease}   /* клавиатура уходит: строка ввода плавно встаёт над меню, пока оно проявляется */
 html.happy-kb .screen[data-screen="chat"] #mlChat{margin-bottom:calc(var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body.chatOn .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body:not(.chatOn) .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-16))}

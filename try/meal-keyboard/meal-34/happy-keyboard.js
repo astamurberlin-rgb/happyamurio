@@ -4,29 +4,31 @@
    Что делает:
    1. Курсор встал в поле на телефоне — нижняя зона (меню, круглая кнопка, полосы над меню) скрыта сразу и никуда не едет.
       Клавиатура ушла — всё проявляется на своём месте: сначала меню, за ним кнопка.
-   2. Экран подгоняется под видимую часть: верх не обрезан, строка ввода чата стоит прямо над клавиатурой.
-   3. Поле подтягивается ровно настолько, чтобы его было видно. Поля в верхней части экран не двигают.
+   2. Главный экран подгоняется под видимую часть: верх не обрезан, строка ввода чата стоит прямо над клавиатурой.
+   3. Поле на главном экране подтягивается ровно настолько, чтобы его было видно. Поля в верхней части экран не двигают.
    4. Поле с пометкой растёт вместе с текстом до своего предела, дальше текст прокручивается внутри.
    5. Переписка с пометкой остаётся на последнем сообщении, когда место над клавиатурой меняется.
 
    Как приложение подключает (всё — пометками в разметке, своего кода не нужно):
      data-happy-kb="menu"      — скрыть при клавиатуре, вернуть первым (нижнее меню, полосы над ним);
      data-happy-kb="button"    — скрыть при клавиатуре, вернуть вторым (круглая кнопка; может лежать внутри меню);
-     data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Слои во весь экран,
-                                 в которых стоит поле, подгоняются сами, без пометки;
+     data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Остальные слои (листы,
+                                 вход, профиль, цели) не сжимаются: поле на них телефон показывает сам;
      data-happy-grow           — поле растёт с текстом до max-height из стилей;
      data-happy-kb-end         — переписка: держать у последнего сообщения.
    На <html>: класс happy-kb — курсор в поле на телефоне; happy-kb-seen — страница видит клавиатуру;
    happy-kb-back — нижняя зона возвращается; --happy-kb-top и --happy-kb-bottom — сколько окна сверху и снизу не видно.
    Стили — happy-keyboard.css.
 
-   Что известно про iPhone (проверено на телефоне Астамура 01–02.12.2026):
-   · Safari и значок на экране «Домой»: клавиатура накрывает страницу. Высота окна прежняя, меняется только видимая
-     часть (visualViewport: высота и сдвиг). Телефон сам поднимает страницу к полю.
-   · Окно просмотра Claude (лаборатория): страницу целиком поднимает само приложение и ей ничего не сообщает. Мерить
-     изнутри нечего, поэтому правило 1 — без замеров: курсор в поле на телефоне — нижняя зона скрыта.
-   · Встроенные окна других приложений: клавиатура сжимает само окно.
-   Основа — day-keyboard.js из ветки бота Day (правила без замеров и возврата проверены там Астамуром). */
+   Цвет под страницей. Зону вокруг полоски со стрелками и в углах клавиатуры iPhone закрашивает сам, ровным цветом:
+   Safari 26 берёт его у закреплённой полосы, которая касается нижнего края страницы, иначе — основной цвет страницы
+   (так описывают разработчики; официального описания Apple нет). Поэтому, пока курсор в поле:
+   · у нижнего края видимой части лежит полоса цвета низа нашего фона, поверх экранов;
+   · основной цвет страницы на это время — тот же цвет низа (проба Астамура в Safari 02.12.2026: одной полосы, лежавшей
+     под экранами, телефону не хватило — зона осталась основного цвета). Пометка data-happy-kb-strip-only на <html>
+     оставляет одну полосу — так пробуют, хватает ли её.
+   Цвет считается из фона, который сейчас на странице (свой у приложения или выбранная тема), — настраивать нечего.
+   Градиент туда продлить нельзя. */
 (() => {
   if (window.HappyKeyboard) return;
   const root = document.documentElement;
@@ -35,7 +37,7 @@
   const touch = window.matchMedia?.('(pointer: coarse)');
   const SEEN_KEY = 'happy-keyboard-seen';
   const SETTLE_MS = 900;         // за это время клавиатура успевает выехать и сообщить о себе
-  const LEAVE_MS = 400;          // и уехать — там, где страница её не видит: раньше меню не возвращаем, иначе мелькнёт над ней
+  const LEAVE_MS = 150;          // курсор ушёл из поля — нижняя зона начинает возвращаться почти сразу; пауза только на переход между полями
   const KEYBOARD_MIN = 150;      // меньшее сжатие — не клавиатура (панели браузера, окно просмотра во весь экран и обратно)
 
   let lowered = false, watch = 0, releaseTimer = 0, tappedAt = 0, leftAt = 0, pending = 0, typing = false;
@@ -46,6 +48,9 @@
   let sighted = navigator.standalone === true || !!window.matchMedia?.('(display-mode: standalone)').matches || remembered();
   let framed = [];               // слои, подогнанные под видимую часть
   let box = null;                // сколько окна не видно: {top, bottom}
+  let held = false;              // идёт работа с полем: экран можно подгонять под видимую часть
+  let inset = null;              // под что экран подогнан сейчас: {top, bottom} или ничего
+  let windowTells = false;       // здесь клавиатура сжимает само окно
 
   function remembered() { try { return localStorage.getItem(SEEN_KEY) === '1'; } catch (_) { return false; } }
   function remember() {
@@ -68,6 +73,21 @@
     return r.width > 0 || r.height > 0;
   }
 
+  // ── полоса с часами ──
+  // У значка на экране «Домой» страница идёт под полосу с часами, и экраны отступают сверху на безопасную зону.
+  // При клавиатуре телефон сдвигает видимую часть, и безопасная зона сверху у страницы обнуляется, хотя часы на месте
+  // (проба Астамура со значка 02.12.2026: заголовок чата заехал под часы). Помним зону в покое и возвращаем потерянное.
+  let gauge = null, restSafeTop = 0, lost = 0;
+  function safeTop() {
+    if (!gauge && document.body) {
+      gauge = document.createElement('div');
+      gauge.setAttribute('aria-hidden', 'true');
+      gauge.style.cssText = 'position:absolute;left:0;top:0;width:0;height:0;padding-top:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none';
+      document.body.appendChild(gauge);
+    }
+    return gauge ? parseFloat(getComputedStyle(gauge).paddingTop) || 0 : 0;
+  }
+
   // ── видимая часть окна ──
   function measure() {
     if (window.innerWidth !== tallestWidth) { tallestWidth = window.innerWidth; tallest = window.innerHeight; }   // повернули телефон
@@ -78,17 +98,32 @@
       const bottom = Math.max(0, Math.round(root.clientHeight - viewport.offsetTop - viewport.height));
       if (top + bottom > 1) box = { top, bottom };
     }
-    if (box) {
-      root.style.setProperty('--happy-kb-top', box.top + 'px');
-      root.style.setProperty('--happy-kb-bottom', box.bottom + 'px');
+    const safe = safeTop();
+    if (!box) restSafeTop = safe;
+    // Экран трогаем только во время работы с полем: с момента, когда курсор встал в поле, и до тех пор, пока клавиатура
+    // не уедет совсем. Видимая часть сжимается и без нас — системный лист паролей, панели браузера, клавиатура, которая
+    // ещё уходит, когда страница уже открывается заново, — и тогда экран стоит как стоял (Астамур, 02.12.2026:
+    // «пляшет даже смайлик загрузки»).
+    if (lowered) held = true; else if (!keyboardSeen()) held = false;
+    const fit = inset = held && keyboardSeen() ? box : null;
+    lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
+    if (fit) {
+      root.style.setProperty('--happy-kb-top', fit.top + lost + 'px');
+      root.style.setProperty('--happy-kb-bottom', fit.bottom + 'px');
     } else {
       root.style.removeProperty('--happy-kb-top');
       root.style.removeProperty('--happy-kb-bottom');
     }
-    root.classList.toggle('happy-kb-seen', keyboardSeen());
+    root.classList.toggle('happy-kb-seen', held && keyboardSeen());
   }
-  function keyboardSeen() {      // страница видит клавиатуру: сжалась видимая часть или само окно
-    return (!!box && box.top + box.bottom > KEYBOARD_MIN) || tallest - window.innerHeight > KEYBOARD_MIN;
+  function keyboardSeen() {      // страница видит клавиатуру: сжалось само окно или видимая часть
+    // Где клавиатура сжимает само окно (Safari и значок на iOS 26: окно 695 → 365), верим окну: когда клавиатура
+    // уходит, окно возвращается сразу, а видимая часть ещё какое-то время сообщает старые числа (проба Астамура
+    // 02.12.2026: «окно 695 · видно 365» — экран на миг оставался сжатым, внизу была видна полоска).
+    const shrunk = tallest - window.innerHeight > KEYBOARD_MIN;
+    if (shrunk) windowTells = true;
+    if (windowTells) return shrunk;
+    return !!box && box.top + box.bottom > KEYBOARD_MIN;
   }
 
   // ── нижняя зона: скрыта, пока курсор в поле ──
@@ -97,7 +132,113 @@
     lowered = on;
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
+    floor(on);
     if (on) toEnd();
+  }
+
+  // ── цвет под страницей ──
+  let strip = null, painted = [];
+  function floor(on) {
+    const color = on && document.body ? floorColor() : '';
+    if (strip && color === strip.style.backgroundColor) return;
+    // Полоса ставится заново при каждой смене цвета: цвет у неё телефон читает в момент появления.
+    strip?.remove();
+    strip = null;
+    for (const [el, value, priority] of painted) {            // основной цвет страницы — как был
+      if (value) el.style.setProperty('background-color', value, priority); else el.style.removeProperty('background-color');
+    }
+    painted = [];
+    if (!color) return;
+    if (!root.hasAttribute('data-happy-kb-strip-only')) {
+      // Цвет кладётся под картинку фона, поэтому на вид страница не меняется. Где фон задан одним цветом без картинки
+      // (у <body> при выбранной теме он прозрачный), не трогаем — иначе закрасили бы сам фон.
+      for (const el of [root, document.body]) {
+        if (el === document.body && getComputedStyle(el).backgroundImage === 'none') continue;
+        painted.push([el, el.style.getPropertyValue('background-color'), el.style.getPropertyPriority('background-color')]);
+        el.style.setProperty('background-color', color, 'important');
+      }
+    }
+    strip = document.createElement('div');
+    strip.className = 'happy-kb-floor';
+    strip.setAttribute('aria-hidden', 'true');
+    strip.style.backgroundColor = color;
+    document.body.prepend(strip);
+  }
+  function floorColor() {          // цвет фона страницы у нижнего края видимой части: среднее по пяти точкам
+    const hidden = inset ? inset.bottom : 0;                     // клавиатура накрыла низ страницы — берём цвет там, где страница кончается на экране
+    for (const el of [document.body, root]) {
+      const image = getComputedStyle(el).backgroundImage, w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
+      const sum = [0, 0, 0];
+      let n = 0;
+      for (const x of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+        const c = colorAt(image, w, h, w * x, h - hidden - 0.5);
+        if (!c) break;
+        for (let i = 0; i < 3; i++) sum[i] += c[i];
+        n++;
+      }
+      if (n === 5) return 'rgb(' + sum.map(v => Math.round(v / n)).join(', ') + ')';
+    }
+    for (const el of [document.body, root]) {                // фон без градиента — его цвет
+      const color = getComputedStyle(el).backgroundColor;
+      if (channels(color)?.[3] > 0.99) return color;
+    }
+    return '';
+  }
+  function channels(color) {       // «rgb(70, 39, 71)» → [70, 39, 71, 1]
+    if (/^\s*transparent\s*$/.test(color || '')) return [0, 0, 0, 0];
+    const m = /rgba?\(([^)]+)\)/.exec(color || '');
+    if (!m) return null;
+    const v = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+    return v.length >= 3 && v.every(Number.isFinite) ? [v[0], v[1], v[2], v.length > 3 ? v[3] : 1] : null;
+  }
+  function layersOf(image) {       // слои фона: запятые внутри скобок не делят
+    const list = [];
+    let depth = 0, from = 0;
+    for (let i = 0; i < image.length; i++) {
+      const ch = image[i];
+      if (ch === '(') depth++; else if (ch === ')') depth--;
+      else if (ch === ',' && !depth) { list.push(image.slice(from, i).trim()); from = i + 1; }
+    }
+    list.push(image.slice(from).trim());
+    return list;
+  }
+  function stopsOf(text) {
+    const stops = [...text.matchAll(/(rgba?\([^)]+\)|transparent)(?:\s+(-?[\d.]+)%)?/g)].map(m => ({ color: channels(m[1]), at: m[2] === undefined ? null : +m[2] }));
+    if (!stops.length || stops.some(s => !s.color)) return null;
+    stops.forEach((s, i) => { if (s.at === null) s.at = stops.length > 1 ? i * 100 / (stops.length - 1) : 0; });
+    return stops;
+  }
+  function along(stops, t) {       // цвет на линии градиента; прозрачность смешивается, как в CSS
+    let lo = stops[0], hi = stops[stops.length - 1];
+    if (t <= lo.at) hi = lo; else if (t >= hi.at) lo = hi;
+    else for (let i = 1; i < stops.length; i++) if (t <= stops[i].at) { lo = stops[i - 1]; hi = stops[i]; break; }
+    const k = hi.at > lo.at ? (t - lo.at) / (hi.at - lo.at) : 0;
+    const alpha = lo.color[3] + (hi.color[3] - lo.color[3]) * k;
+    const part = i => lo.color[i] * lo.color[3] + (hi.color[i] * hi.color[3] - lo.color[i] * lo.color[3]) * k;
+    return alpha > 0 ? [part(0) / alpha, part(1) / alpha, part(2) / alpha, alpha] : [0, 0, 0, 0];
+  }
+  function colorAt(image, w, h, x, y) {
+    // Фон — основа (линейный градиент, последний слой) и свечения поверх неё (радиальные). Слой, который не разобрать,
+    // пропускаем; без основы цвета нет.
+    let color = null;
+    for (const layer of layersOf(image || '').reverse()) {
+      const stops = stopsOf(layer);
+      if (!stops) continue;
+      let over = null;
+      if (layer.startsWith('linear-gradient(')) {
+        const deg = /^linear-gradient\(\s*(-?[\d.]+)deg/.exec(layer);
+        const a = (deg ? +deg[1] : 180) * Math.PI / 180;     // без угла градиент идёт сверху вниз
+        const length = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+        over = along(stops, length ? (0.5 + ((x - w / 2) * Math.sin(a) - (y - h / 2) * Math.cos(a)) / length) * 100 : 100);
+      } else {
+        const m = /^radial-gradient\(\s*(?:ellipse\s+)?([\d.]+)%\s+([\d.]+)%\s+at\s+(-?[\d.]+)%\s+(-?[\d.]+)%/.exec(layer);
+        if (!m || !+m[1] || !+m[2]) continue;
+        over = along(stops, Math.hypot((x - w * m[3] / 100) / (w * m[1] / 100), (y - h * m[4] / 100) / (h * m[2] / 100)) * 100);
+      }
+      if (!color) { if (over[3] > 0.99) color = over.slice(0, 3); continue; }
+      color = color.map((v, i) => v + (over[i] - v) * over[3]);
+    }
+    return color;
   }
   // Возврат закончен, когда проявилось всё (кнопка идёт второй); длительности — только в стилях.
   document.addEventListener('animationend', event => {
@@ -108,10 +249,9 @@
   function settle() {
     const now = performance.now(), field = activeEditor();
     if (!field || !phone()) {
-      // Курсор ушёл из поля. Если страница видит клавиатуру, ждём, пока та уедет (но не дольше секунды с небольшим).
-      // Где не видит (окно Claude) — клавиатура уезжает ещё LEAVE_MS.
+      // Курсор ушёл из поля — нижняя зона возвращается, не дожидаясь, пока уедет клавиатура (Астамур, 02.12.2026:
+      // «на какой-то момент его просто нет, и это смущает… чтобы уже начинался возврат футера»).
       if (lowered && now - leftAt < LEAVE_MS - 20) return;
-      if (lowered && keyboardSeen() && now - leftAt < 1200) return;
       return rest();
     }
     // Лист закрыли, а курсор остался в спрятанном поле (на iPhone кнопка курсор не забирает) — убираем курсор сами.
@@ -159,25 +299,30 @@
     measure();
     if (watch) settle();
     frame();
+    if (lowered) floor(true);      // видимая часть сдвинулась — цвет у её нижнего края мог стать другим
     schedule();
   }
   viewport?.addEventListener('resize', changed);
   viewport?.addEventListener('scroll', changed);
   window.addEventListener('resize', changed);
 
-  // ── слои под видимую часть ──
-  function layers(field) {
-    const list = [...document.querySelectorAll('[data-happy-kb-frame]')];
-    // Слой во весь экран, в котором стоит поле (страница, лист, редактор), подгоняется без пометки.
-    for (let el = field?.parentElement; el && el !== document.body; el = el.parentElement) {
-      if (list.includes(el)) break;
-      if (getComputedStyle(el).position !== 'fixed') continue;
-      if (framed.includes(el) || el.offsetHeight >= root.clientHeight - 2) { list.push(el); break; }
-    }
-    return list;
+  // ── видимая часть в числах страницы ──
+  // Safari на iPhone меряет элементы от верха видимой части, остальные браузеры — от верха окна (проба Астамура
+  // в Safari 02.12.2026: окно 365, сдвиг 330, а строка ввода у страницы «на −31»). Чтобы не гадать, считаем от самой
+  // страницы: где её начало в этих числах, там и точка отсчёта. Своих элементов в страницу модуль не добавляет.
+  function visible() {
+    if (!viewport) return [0, window.innerHeight];
+    const top = viewport.pageTop + root.getBoundingClientRect().top;
+    return [top + lost, top + viewport.height];
   }
+
+  // ── слои под видимую часть ──
+  // Под видимую часть подгоняется только то, что приложение пометило само (главный экран с чатом). Листы, страницы
+  // входа, профиля и целей не трогаем: у них кнопки стоят у низа и поднялись бы вместе с краем (Астамур, 02.12.2026:
+  // «было ровно, а сейчас все кнопки наверх поднимаются»). Поле на таких экранах телефон показывает сам.
+  function layers() { return [...document.querySelectorAll('[data-happy-kb-frame]')]; }
   function frame() {
-    const list = box ? layers(activeEditor()) : [];
+    const list = inset ? layers() : [];
     for (const el of framed) if (!list.includes(el)) el.classList.remove('happy-kb-frame');
     for (const el of list) el.classList.add('happy-kb-frame');
     framed = list;
@@ -230,10 +375,12 @@
     frame();
     if (!field) return;
     fit(field);
-    const top = viewport ? viewport.offsetTop : 0, height = viewport ? viewport.height : window.innerHeight;
     // Страница клавиатуры не видит (окно Claude): двигать нечего — кроме растущего поля, его держим в окне целиком:
     // низ окна там как раз и есть край клавиатуры.
-    if (box || tallest - window.innerHeight > 120 || grows(field)) reveal(field, top, top + height, instant);
+    // Подтягиваем поле только на главном экране (он подогнан под видимую часть) и растущее поле; на листах и страницах
+    // входа, профиля и целей поле показывает сам телефон, как и раньше.
+    const ours = !!field.closest('[data-happy-kb-frame]');
+    if ((ours && (inset || tallest - window.innerHeight > 120)) || grows(field)) { const [top, bottom] = visible(); reveal(field, top, bottom, instant); }
   }
   function schedule() { if (!pending) pending = requestAnimationFrame(update); }
 
@@ -308,7 +455,9 @@
   function state() {               // цифры для пробы на телефоне (плашка лаборатории)
     return { open: lowered, seen: keyboardSeen(), trusted: sighted, phone: phone(),
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
-      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0 };
+      shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset,
+      seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
+      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '' };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };
