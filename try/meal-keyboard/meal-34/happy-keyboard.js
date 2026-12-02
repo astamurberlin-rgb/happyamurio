@@ -20,6 +20,12 @@
    happy-kb-back — нижняя зона возвращается; --happy-kb-top и --happy-kb-bottom — сколько окна сверху и снизу не видно.
    Стили — happy-keyboard.css.
 
+   Цвет под страницей. Зону вокруг полоски со стрелками и в углах клавиатуры iPhone закрашивает сам, ровным цветом.
+   Safari 26 берёт этот цвет у закреплённой полосы, которая касается нижнего края страницы (так описывают разработчики;
+   официального описания Apple нет), иначе — основной цвет страницы. Поэтому, пока курсор в поле, внизу видимой части лежит
+   полоса цвета низа нашего фона: низ страницы и зона под ней одного цвета. Цвет считается из фона, который сейчас на
+   странице (свой у приложения или выбранная тема), — ничего настраивать не нужно. Градиент туда продлить нельзя.
+
    Что известно про iPhone (проверено на телефоне Астамура 01–02.12.2026):
    · Safari и значок на экране «Домой»: клавиатура накрывает страницу. Высота окна прежняя, меняется только видимая
      часть (visualViewport: высота и сдвиг). Телефон сам поднимает страницу к полю.
@@ -115,7 +121,100 @@
     lowered = on;
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
+    floor(on);
     if (on) toEnd();
+  }
+
+  // ── цвет под страницей ──
+  let strip = null;
+  function floor(on) {
+    const color = on && document.body ? floorColor() : '';
+    if (strip && color === strip.style.backgroundColor) return;
+    // Полоса ставится заново при каждой смене цвета: цвет у неё телефон читает в момент появления.
+    strip?.remove();
+    strip = null;
+    if (!color) return;
+    strip = document.createElement('div');
+    strip.className = 'happy-kb-floor';
+    strip.setAttribute('aria-hidden', 'true');
+    strip.style.backgroundColor = color;
+    document.body.prepend(strip);                            // первой в странице: под экранами и строкой ввода
+  }
+  function floorColor() {          // цвет фона страницы у нижнего края видимой части: среднее по пяти точкам
+    const hidden = box ? box.bottom : 0;                     // клавиатура накрыла низ страницы — берём цвет там, где страница кончается на экране
+    for (const el of [document.body, root]) {
+      const image = getComputedStyle(el).backgroundImage, w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
+      const sum = [0, 0, 0];
+      let n = 0;
+      for (const x of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+        const c = colorAt(image, w, h, w * x, h - hidden - 0.5);
+        if (!c) break;
+        for (let i = 0; i < 3; i++) sum[i] += c[i];
+        n++;
+      }
+      if (n === 5) return 'rgb(' + sum.map(v => Math.round(v / n)).join(', ') + ')';
+    }
+    for (const el of [document.body, root]) {                // фон без градиента — его цвет
+      const color = getComputedStyle(el).backgroundColor;
+      if (channels(color)?.[3] > 0.99) return color;
+    }
+    return '';
+  }
+  function channels(color) {       // «rgb(70, 39, 71)» → [70, 39, 71, 1]
+    if (/^\s*transparent\s*$/.test(color || '')) return [0, 0, 0, 0];
+    const m = /rgba?\(([^)]+)\)/.exec(color || '');
+    if (!m) return null;
+    const v = m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);
+    return v.length >= 3 && v.every(Number.isFinite) ? [v[0], v[1], v[2], v.length > 3 ? v[3] : 1] : null;
+  }
+  function layersOf(image) {       // слои фона: запятые внутри скобок не делят
+    const list = [];
+    let depth = 0, from = 0;
+    for (let i = 0; i < image.length; i++) {
+      const ch = image[i];
+      if (ch === '(') depth++; else if (ch === ')') depth--;
+      else if (ch === ',' && !depth) { list.push(image.slice(from, i).trim()); from = i + 1; }
+    }
+    list.push(image.slice(from).trim());
+    return list;
+  }
+  function stopsOf(text) {
+    const stops = [...text.matchAll(/(rgba?\([^)]+\)|transparent)(?:\s+(-?[\d.]+)%)?/g)].map(m => ({ color: channels(m[1]), at: m[2] === undefined ? null : +m[2] }));
+    if (!stops.length || stops.some(s => !s.color)) return null;
+    stops.forEach((s, i) => { if (s.at === null) s.at = stops.length > 1 ? i * 100 / (stops.length - 1) : 0; });
+    return stops;
+  }
+  function along(stops, t) {       // цвет на линии градиента; прозрачность смешивается, как в CSS
+    let lo = stops[0], hi = stops[stops.length - 1];
+    if (t <= lo.at) hi = lo; else if (t >= hi.at) lo = hi;
+    else for (let i = 1; i < stops.length; i++) if (t <= stops[i].at) { lo = stops[i - 1]; hi = stops[i]; break; }
+    const k = hi.at > lo.at ? (t - lo.at) / (hi.at - lo.at) : 0;
+    const alpha = lo.color[3] + (hi.color[3] - lo.color[3]) * k;
+    const part = i => lo.color[i] * lo.color[3] + (hi.color[i] * hi.color[3] - lo.color[i] * lo.color[3]) * k;
+    return alpha > 0 ? [part(0) / alpha, part(1) / alpha, part(2) / alpha, alpha] : [0, 0, 0, 0];
+  }
+  function colorAt(image, w, h, x, y) {
+    // Фон — основа (линейный градиент, последний слой) и свечения поверх неё (радиальные). Слой, который не разобрать,
+    // пропускаем; без основы цвета нет.
+    let color = null;
+    for (const layer of layersOf(image || '').reverse()) {
+      const stops = stopsOf(layer);
+      if (!stops) continue;
+      let over = null;
+      if (layer.startsWith('linear-gradient(')) {
+        const deg = /^linear-gradient\(\s*(-?[\d.]+)deg/.exec(layer);
+        const a = (deg ? +deg[1] : 180) * Math.PI / 180;     // без угла градиент идёт сверху вниз
+        const length = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a));
+        over = along(stops, length ? (0.5 + ((x - w / 2) * Math.sin(a) - (y - h / 2) * Math.cos(a)) / length) * 100 : 100);
+      } else {
+        const m = /^radial-gradient\(\s*(?:ellipse\s+)?([\d.]+)%\s+([\d.]+)%\s+at\s+(-?[\d.]+)%\s+(-?[\d.]+)%/.exec(layer);
+        if (!m || !+m[1] || !+m[2]) continue;
+        over = along(stops, Math.hypot((x - w * m[3] / 100) / (w * m[1] / 100), (y - h * m[4] / 100) / (h * m[2] / 100)) * 100);
+      }
+      if (!color) { if (over[3] > 0.99) color = over.slice(0, 3); continue; }
+      color = color.map((v, i) => v + (over[i] - v) * over[3]);
+    }
+    return color;
   }
   // Возврат закончен, когда проявилось всё (кнопка идёт второй); длительности — только в стилях.
   document.addEventListener('animationend', event => {
@@ -177,6 +276,7 @@
     measure();
     if (watch) settle();
     frame();
+    if (lowered) floor(true);      // видимая часть сдвинулась — цвет у её нижнего края мог стать другим
     schedule();
   }
   viewport?.addEventListener('resize', changed);
@@ -337,7 +437,7 @@
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
       shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0,
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
-      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop) };
+      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '' };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };
