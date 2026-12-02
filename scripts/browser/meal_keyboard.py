@@ -42,11 +42,15 @@ f.addEventListener('load',()=>{const d=f.contentDocument;
 f.src=new URLSearchParams(location.search).get('src');
 </script></body></html>"""
 # Safari: настоящий visualViewport в облаке клавиатуру не знает — подменяем его управляемым.
-FAKE_VIEWPORT = """(()=>{const fake=new EventTarget(),st={cut:0,top:0};
- Object.defineProperties(fake,{height:{get:()=>innerHeight-st.cut},width:{get:()=>innerWidth},offsetTop:{get:()=>st.top},
+FAKE_VIEWPORT = """(()=>{const fake=new EventTarget(),st={cut:0,top:0,win:0},layout=()=>document.documentElement.clientHeight;
+ Object.defineProperties(fake,{height:{get:()=>layout()-st.cut},width:{get:()=>innerWidth},offsetTop:{get:()=>st.top},
   offsetLeft:{get:()=>0},pageTop:{get:()=>st.top},pageLeft:{get:()=>0},scale:{get:()=>1}});
  Object.defineProperty(window,'visualViewport',{get:()=>fake});
- window.__keyboard=(cut,top)=>{st.cut=cut;st.top=top||0;fake.dispatchEvent(new Event('resize'));fake.dispatchEvent(new Event('scroll'))};})()"""
+ window.__keyboard=(cut,top)=>{st.cut=cut;st.top=top||0;fake.dispatchEvent(new Event('resize'));fake.dispatchEvent(new Event('scroll'))};
+ // iOS 26: клавиатура сжимает ещё и само окно (innerHeight), а страница остаётся прежней высоты
+ const real=Object.getOwnPropertyDescriptor(window,'innerHeight');
+ Object.defineProperty(window,'innerHeight',{configurable:true,get:()=>st.win||real.get.call(window)});
+ window.__window=(height)=>{st.win=height||0;window.dispatchEvent(new Event('resize'))};})()"""
 AWAY = 9999   # скрыто: на экране нет нигде
 TEXT = "#mlText"
 # где что стоит внутри страницы; у скрытого — AWAY
@@ -328,6 +332,40 @@ with sync_playwright() as p:
     hard = visible()
     check("Safari: экранная клавиатура не выехала — меню на месте, хотя курсор в поле",
           hard["focus"] == "mlText" and abs(hard["dock"][0] - home["dock"][0]) < 1)
+    ctx.close()
+
+    # ── 2-26. Safari и значок на iOS 26 (пробы Астамура 02.12.2026): клавиатура сжимает и само окно («окно 365 · видно 365 ·
+    #        сдвиг 330»), а когда уходит, окно возвращается сразу, видимая же часть ещё сообщает старые числа («окно 695 ·
+    #        видно 365 · сдвиг 12»). В этот миг экран уже не должен быть сжат, а меню — пропадать ──
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    open_meal(page)
+    open_chat(page, page)
+    home = page.evaluate(PLACES)
+    page.locator(TEXT).tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>{__window(522);__keyboard(330,330)}")
+    page.wait_for_timeout(1100)
+    up = visible()
+    check("iOS 26: клавиатура сжала окно и видимую часть — экран ровно в видимой части, строка ввода над клавиатурой",
+          abs(up["app"][0]) < 1 and abs(up["app"][1] - 522) < 1 and abs(522 - up["row"][1] - 8) < 1.5 and up["dock"][0] >= AWAY)
+    page.evaluate("()=>{__window(0);__keyboard(330,12)}")   # клавиатура ушла: окно вернулось, видимая часть ещё «сжата»; курсор в поле
+    page.wait_for_timeout(120)
+    late = page.evaluate(PLACES)
+    out["ios26_late_viewport"] = late
+    check("iOS 26: окно вернулось раньше видимой части — экран сразу во всю высоту, полосы посреди экрана нет",
+          abs(late["app"][0]) < 1 and abs(late["app"][1] - SCREEN) < 1
+          and page.evaluate("()=>{const s=document.querySelector('.happy-kb-floor');return !s||innerHeight-s.getBoundingClientRect().bottom<1}"))
+    page.wait_for_timeout(500)
+    soon = page.evaluate(PLACES)
+    check("iOS 26: клавиатура ушла, курсор ещё в поле — меню и строка ввода вернулись, не дожидаясь видимой части",
+          abs(soon["dock"][0] - home["dock"][0]) < 1 and abs(soon["row"][1] - home["row"][1]) < 1 and "happy-kb " not in soon["kb"] + " ")
+    page.evaluate("()=>__keyboard(0,0)")
+    page.wait_for_timeout(400)
+    done = page.evaluate(PLACES)
+    check("iOS 26: видимая часть догнала — всё на своих местах", abs(done["app"][1] - SCREEN) < 1 and abs(done["dock"][0] - home["dock"][0]) < 1)
     ctx.close()
 
     # ── 2а. Страницы с кнопками у низа — вход, профиль, цели (Астамур, 02.12.2026: «было ровно, а сейчас все кнопки
