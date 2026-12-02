@@ -55,6 +55,19 @@ s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script
               + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else ''))
 if trial:
+    # Значок на экране «Домой» у пробной копии создаётся так же, как у настоящего приложения: с описанием приложения
+    # (manifest) и иконками — лаборатория для claude.ai их не берёт. Название своё, чтобы значки не путались.
+    shutil.copy2(os.path.join(repo, folder, 'manifest.webmanifest'), os.path.join(out, folder, 'manifest.webmanifest'))
+    card = os.path.join(out, folder, 'manifest.webmanifest')
+    used = set(re.findall(r'app-icons/([\w.-]+\.png)', s + open(card, encoding='utf-8').read()))
+    os.makedirs(os.path.join(out, folder, 'app-icons'), exist_ok=True)
+    for name in sorted(used):
+        shutil.copy2(os.path.join(repo, folder, 'app-icons', name), os.path.join(out, folder, 'app-icons', name))
+    data = json.load(open(card, encoding='utf-8'))
+    data['name'] = data['short_name'] = NAMES[app] + ' проба'
+    json.dump(data, open(card, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
+    s, n = re.subn(r'(<meta name="apple-mobile-web-app-title" content=")[^"]*(")', r'\g<1>' + NAMES[app] + ' проба' + r'\g<2>', s, count=1)
+    assert n == 1, 'в странице нет названия для значка'
     # Первым в странице и прямо в ней: файл рядом мог бы не загрузиться, и тогда копия работала бы с памятью настоящего сайта.
     guard = open(os.path.join(repo, 'scripts', 'lab', 'site-trial.js'), encoding='utf-8').read()
     assert '</script' not in guard
