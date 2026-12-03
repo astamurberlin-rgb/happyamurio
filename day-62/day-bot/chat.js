@@ -1422,7 +1422,29 @@
           if (w.sayKeep.includes(DaySpeech.clean(text))) { pending = null; askSections(); return true; }
           const words = readLabels(text);
           if (!words) return false;
-          pending = null; spec.words = words; askSections(); return true;
+          pending = null;
+          if (Array.isArray(words)) fitLabels(words); else { spec.words = words; askSections(); }
+          return true;
+        });
+    }
+    // Подписей меньше или больше, чем делений (Астамур, 03.12.2026): попросить назвать ещё или выбрать, какую убрать.
+    function fitLabels(list) {
+      const n = spec.hi - spec.lo + 1, span = ' (от ' + String(spec.lo).replace('-', '−') + ' до ' + spec.hi + ')';
+      const save = () => { spec.words = Object.fromEntries(list.slice(0, n).map((x, i) => [spec.lo + i, x])); askSections(); };
+      if (list.length === n) { save(); return; }
+      if (list.length > n) {
+        step('Подписей ' + list.length + ', а делений ' + n + span + '. Какую подпись убрать? Скажи или выбери.',
+          list.map((x, i) => ({name:x, run:same(() => fitLabels(list.filter((_, j) => j !== i)))})).concat([no]), 'Не понял.');
+        return;
+      }
+      const left = Array.from({length:n - list.length}, (_, i) => String(spec.lo + list.length + i).replace('-', '−'));
+      const one = left.length === 1;
+      step('Делений ' + n + span + ', а подписей ' + list.length + '. Назови ещё ' + (one ? 'одну, для ' + left[0] : left.length + ', для ' + left.join(', ')) +
+        ', или оставь там ' + (one ? 'цифру' : 'цифры') + '.', [{name:one ? w.keepNumber : w.keepNumbers, run:same(save)}, no], 'Не понял.', text => {
+          if (w.sayKeep.includes(DaySpeech.clean(text))) { pending = null; save(); return true; }
+          const more = text.split(/[,;\n]+/u).map(x => x.trim().slice(0, 28)).filter(Boolean);
+          if (!more.length || more.some(x => x.split(/\s+/u).length > 5)) return false;
+          pending = null; fitLabels(list.concat(more)); return true;
         });
     }
     // «от нуля до пяти», «с 1 до 10», «до семи» (от нуля), «от середины» — любое число до 10.
@@ -1440,6 +1462,8 @@
     function readLabels(text) {
       const parts = text.split(/[,;\n]+/u).map(x => x.trim()).filter(Boolean);
       if (parts.length < 2) return null;
+      // Без чисел — подписи по порядку: число подписей сверяем с делениями.
+      if (!parts.some(part => part.match(w.labelItem)?.[2])) return parts.map(x => x.slice(0, 28));
       const words = {};
       parts.forEach((part, i) => {
         const m = part.match(w.labelItem);
