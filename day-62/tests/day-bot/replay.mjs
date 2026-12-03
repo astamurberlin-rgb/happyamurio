@@ -158,6 +158,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       offset=index*60000;
       const setup=line.startsWith('= '), input=setup?line.slice(2):line;
       if(input==='~'){dom.querySelector('.dc-clear').onclick();continue;}
+      // «= !Кнопка» — нажать кнопку в подготовке (набор --scales: сначала создать шкалу).
+      if(setup&&input.startsWith('!')){await press(input.slice(1));continue;}
       // «= @am» — чат открыт из раздела am сегодня, «= @am вчера» — за вчера, «= @сейчас» — из «Сейчас», «= @-» — с главной.
       if(input.startsWith('@')){
         const [key,when]=input.slice(1).split(' ');
@@ -175,8 +177,9 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       id++;
       const result={...changes(before,first),wrote:first.wrote};
       // Шкала, которой нет в разделе (Астамур, 03.12.2026): «Добавить в раздел».
-      const options=scaling?{1:'Добавить в «Утро»',3:'Добавить в «Утро»',11:'Добавить в «Утро»'}:listing?{}:homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=scaling?[1,6,7,12]:listing?[]:homing?[1,2]:helping?[10,21]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
+      const create=['Создать в «Утро»','Да','5','от 0','Меньше лучше'];
+      const options=scaling?{1:'Добавить в «Утро»',3:'Добавить в «Утро»',11:'Добавить в «Утро»',13:create,14:create,15:['Создать в «Утро»','Другое название','>Мигрень','7','от середины','Баланс','Посередине'],16:['Создать','Обед','Да','Плавно, 5 слов','Больше лучше'],17:'В заметку дня',18:'Пропустить'}:listing?{}:homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const undone=scaling?[1,6,7,12,14,17,19,22]:listing?[]:homing?[1,2]:helping?[10,21]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
       // Ответ текстом на вопрос бота: «Хочу записать в дневник» → следующее сообщение.
       const typed=notes?{13:'Сходил в бассейн'}:{};
       if(typed[id]){
@@ -185,7 +188,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       }
       const choice=options[id];
       if(choice){
-        await press(choice);
+        // Несколько шагов подряд; «>текст» — ответ текстом.
+        for(const step of [].concat(choice)){if(step.startsWith('>'))await respond(step.slice(1));else await press(step);}
         result.then=changes(first.saved,{reply:grab().at(-1),saved:persisted()});
       }
       if(undone.includes(id)){
