@@ -4217,10 +4217,10 @@ var MealBot=(function(){
       var portion=big&&FOODS[big.line.fid];
       var namedAsDrunk=portion&&actRx(speech.quantity_phrases.beer_catalogue).test(portion.b||'')&&speech.other_eater.drank.some(function(verb){return ORIG.trim().startsWith(verb+' ')});
       if(big&&!EATEN&&!namedAsDrunk) return p('Похоже, это для готовки, а не съедено: '+esc(String(foodName(big.line)).split(/[,(—]/)[0].trim().toLowerCase())+' '+fmt(big.line.g)+' г. В дневник ничего не записал.')+'<p class="mlHint">Если это съел ты — скажи: «съел …». Или скажи, сколько съел ты.</p>';
-      if(LEFT&&LEFT.k&&!LEFT.target&&ready.length===0&&asks.length===1&&asks[0].line.ask==='pick'){
+      if(LEFT&&LEFT.k&&!LEFT.target&&ready.length===0&&asks.length===1){
         var pending=asks[0].line;
-        if(!pending.explicit) pending.portionShare=LEFT.k;
-        else {pending.q=Math.round(pending.q*LEFT.k*100)/100; pending.g=gramsFor(pending.alts[0],pending.q,pending.u)}
+        if(pending.ask==='qty'||pending.ask==='pick'&&!pending.explicit) pending.portionShare=LEFT.k;
+        else if(pending.ask==='pick'){pending.q=Math.round(pending.q*LEFT.k*100)/100; pending.g=gramsFor(pending.alts[0],pending.q,pending.u)}
       }
       /* «не доела, половину оставила» */
       if(LEFT&&LEFT.minus){ var lr=ready.filter(function(en){ return en.line.fid&&(en.tap||en.line.g>0) }).pop(), ll=lr&&lr.line;
