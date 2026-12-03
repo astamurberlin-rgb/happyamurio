@@ -104,7 +104,9 @@ window.addEventListener('pointermove',()=>{const g=setSwipeGesture,ed=setNameEdi
 // «＋ Подход» добавляет обычный подход, даже если у последней строки своё название.
 const addWorkoutSetBeforeLabel=addWorkoutSet;
 // «+ Подход» добавляет только подход: перерыв есть лишь там, где его добавили (Астамур 28.11.2026).
-addWorkoutSet=function(ei){const e=state.active?.exercises[ei],added=addWorkoutSetBeforeLabel(ei);if(added){const s=e.sets.at(-1);delete s.label;delete s.restSeconds;delete s.restDone;delete s.restActualSeconds;}return added;};
+addWorkoutSet=function(ei){const e=state.active?.exercises[ei],added=addWorkoutSetBeforeLabel(ei);if(added){const s=e.sets.at(-1);delete s.label;delete s.restSeconds;delete s.restDone;delete s.restActualSeconds;delete s.restAfter;}return added;};
+// Новый подход не забирает перерыв у прежнего последнего: «перерыв после последнего» (restAfter) не копируется,
+// перерыв остаётся там, где его поставили (Астамур 03.12.2026: перерыв переезжал на каждый новый последний подход).
 const addPlanSetBeforeLabel=addPlanSet;
 addPlanSet=function(draft){const added=addPlanSetBeforeLabel(draft);if(added)delete draft.sets.at(-1)?.label;return added;};
 

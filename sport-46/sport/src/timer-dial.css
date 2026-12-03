@@ -19,6 +19,8 @@
 .td-hands text{fill:var(--happy-warning);font-size:14px;font-weight:700;text-anchor:middle;font-family:inherit}
 .td-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
 .td-center strong{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--happy-ink)}
+/* С часами (1:05:00) цифры мельче — помещаются в кольцо, не наезжают на деления (Астамур 03.12.2026). */
+.td-center strong[data-hours="true"]{font-size:40px}
 .td-sub{margin-top:8px;font-size:14px;color:var(--happy-dim)}
 .td-switches{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;min-width:0}
 .td-split{position:relative;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:14px;color:var(--happy-ink);min-height:40px;cursor:pointer;white-space:nowrap}
@@ -43,10 +45,8 @@
 .td-time.live,.td-set .td-time input,.td-set .set-metric input{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
 .td-set .set-x{text-align:center;font-size:14px;color:var(--happy-dim)}
 .td-set .set-metric{justify-self:end}
-.td-check{justify-self:end;width:36px;height:36px;border-radius:50%;border:2px solid var(--happy-muted);background:none;color:var(--happy-ink);display:grid;place-items:center;padding:0;cursor:pointer;position:relative}
-.td-check::after{content:"";position:absolute;inset:-4px}
-.td-check svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.td-check.done{background:var(--happy-success);border-color:var(--happy-success);color:#0d3c35}
+/* Птичка подхода — та же, что в списке тренировки (set-check: кружок 30 в зоне нажатия 44), Астамур 03.12.2026. */
+.td-check.set-check{justify-self:end;justify-content:flex-end;margin:0}
 .td-set .sport-metric-input{border-bottom-color:transparent!important;justify-content:flex-end}
 .td-set .sport-metric-input:focus-within{border-bottom-color:var(--happy-ink)!important}
 .td-set .sport-metric-input input{text-align:right}

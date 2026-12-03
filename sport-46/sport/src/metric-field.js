@@ -8,5 +8,6 @@ function sportMetricError(input,message){
 }
 function clearSportMetricError(input){input?.removeAttribute?.('aria-invalid');input?.closest?.('.sport-metric-input')?.querySelector('.sport-metric-error')?.remove();}
 /* Время в полях — минуты:секунды без сотых: 0:58, 2:00, 12:34 (пункт 7, Астамур 15.11.2026). */
-function sportDurationValue(seconds){const whole=Math.floor(Math.max(0,Number(seconds)||0)+1e-7);return Math.floor(whole/60)+':'+String(whole%60).padStart(2,'0');}
+// От часа — ч:мм:сс, как крупное время на циферблате (Астамур 03.12.2026: было «955:47» при «15:55:47» на циферблате).
+function sportDurationValue(seconds){const whole=Math.floor(Math.max(0,Number(seconds)||0)+1e-7),pad=x=>String(x).padStart(2,'0'),h=Math.floor(whole/3600);return h?h+':'+pad(Math.floor(whole/60)%60)+':'+pad(whole%60):Math.floor(whole/60)+':'+pad(whole%60);}
 document.addEventListener('input',event=>clearSportMetricError(event.target));

@@ -8,15 +8,16 @@ function isQuickValueInput(el){if(el?.closest?.('.hm-form'))return false;return 
    видно «0:00» и цифровая клавиатура. Цифры заполняют время справа, как на таймере: 1 → 0:01, 13 → 0:13, 130 → 1:30,
    1300 → 13:00; лишние секунды пересчитываются (1:90 → 2:30). Ушёл, ничего не набрав, — вернулось старое. */
 function isTimeValueInput(el){return isQuickValueInput(el)&&(el.dataset?.timeMask!=null||el.getAttribute?.('inputmode')==='text');}
-function maskTimeDigits(value){const d=String(value).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(-5);if(!d)return '';const p=d.padStart(3,'0');return Number(p.slice(0,-2))+':'+p.slice(-2);}
-function normalTime(value){const m=/^(\d+):(\d\d)$/.exec(value);if(!m)return value;const t=Number(m[1])*60+Number(m[2]);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+// 5–6 цифр — уже с часами: 13000 → 1:30:00 (Астамур 03.12.2026).
+function maskTimeDigits(value){const d=String(value).replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(-6);if(!d)return '';if(d.length>4)return Number(d.slice(0,-4))+':'+d.slice(-4,-2)+':'+d.slice(-2);const p=d.padStart(3,'0');return Number(p.slice(0,-2))+':'+p.slice(-2);}
+function normalTime(value){const m=/^(?:(\d+):)?(\d+):(\d\d)$/.exec(value);if(!m)return value;return (t=>{const p=x=>String(x).padStart(2,'0'),h=Math.floor(t/3600);return h?h+':'+p(Math.floor(t/60)%60)+':'+p(t%60):Math.floor(t/60)+':'+p(t%60)})(Number(m[1]||0)*3600+Number(m[2])*60+Number(m[3]));}
 function prepareTimeInput(el){if(!el||el.dataset?.timeMask!=null||!isTimeValueInput(el))return;el.dataset.timeMask='';el.setAttribute('inputmode','numeric');el.setAttribute('autocomplete','off');if(!el.placeholder)el.placeholder='0:00';}
 function prepareTimeInputs(root){if(root?.nodeType!==1)return;if(root.matches('input'))prepareTimeInput(root);else root.querySelectorAll('input[inputmode="text"]').forEach(prepareTimeInput);}
 if(typeof MutationObserver==='function'&&document.documentElement){new MutationObserver(list=>{for(const m of list)m.addedNodes.forEach(prepareTimeInputs)}).observe(document.documentElement,{childList:true,subtree:true});prepareTimeInputs(document.body);}
 for(const type of ['pointerdown','touchstart'])document.addEventListener(type,e=>{const t=e.target;prepareTimeInput(t?.closest?.('input')||t?.closest?.('label')?.querySelector?.('input'));},{capture:true,passive:true});
 /* Пока вводишь время, вместо мигающей черты мигает двоеточие, а ненабранные цифры «0:00» бледные: набрал 1 и 3 —
    «0:» бледно, «13» ярко (Астамур, 15.11.2026 16:08). Само поле прозрачное, цифры рисует наложенная строка. */
-function timeMaskMarkup(value){const d=String(value).replace(/\D/g,'').replace(/^0+/,'').slice(-5),shown=maskTimeDigits(d)||'0:00',total=shown.replace(':','').length,lit=Math.min(d.length,total);let i=0;
+function timeMaskMarkup(value){const d=String(value).replace(/\D/g,'').replace(/^0+/,'').slice(-6),shown=maskTimeDigits(d)||'0:00',total=shown.replace(/:/g,'').length,lit=Math.min(d.length,total);let i=0;
  return [...shown].map(ch=>ch===':'?'<b class="tm-colon">:</b>':`<b class="${i++>=total-lit?'tm-on':'tm-off'}">${ch}</b>`).join('');}
 function showTimeMask(el){if(el?.dataset?.timeMask==null||!el.isConnected||typeof getComputedStyle!=='function')return;let view=el.parentElement?.querySelector(':scope>.time-mask-view');
  if(!view){const cs=getComputedStyle(el);view=document.createElement('span');view.className='time-mask-view';view.setAttribute('aria-hidden','true');

@@ -72,7 +72,7 @@ function tdialRows(e,ei,p,status){
     const time=isLive?`<b class="td-time live" data-tdial-live="${si}">${playerDisplay(tdialLiveSeconds(e,p,status),p.mode!=='stopwatch')}</b>`:`<span class="td-time">${setTimeInput(e,ei,si,s)}</span>`;
     const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?time:setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:999,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
     const rest=setRestSeconds(s)!=null||(si===e.sets.length-1&&s.restAfter)?(typeof wfRestRow==='function'?wfRestRow(e,ei,si,setRestSeconds(s)??60):''):'';
-    return `<div class="td-set${isLive?' is-live':''}${s.done?' is-done':''}"${cols?` style="grid-template-columns:${cols}"`:''}><span class="td-name${isLive?' is-live':''}">${esc(name)}</span>${cells}<button type="button" class="td-check${s.done?' done':''}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}">${TDIAL_ICON.check}</button></div>${rest}`;
+    return `<div class="td-set${isLive?' is-live':''}${s.done?' is-done':''}"${cols?` style="grid-template-columns:${cols}"`:''}><span class="td-name${isLive?' is-live':''}">${esc(name)}</span>${cells}<button type="button" class="td-check set-check${s.done?' complete':''}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}">${setCheckDot(0)}</button></div>${rest}`;
   }).join('');
   return typeof setValuesLookHtml==='function'?setValuesLookHtml(html):html;
 }
@@ -93,7 +93,7 @@ function tdialBody(ei){
 <div class="td-top">
  <div class="td-name-row"><h3>${esc(e.name)}</h3><button type="button" class="exercise-menu-button td-more" data-action="tdial-settings" data-ei="${ei}" aria-label="Настроить: ${esc(e.name)}">${EXERCISE_DOTS}</button></div>
  <div class="td-dial"><svg viewBox="0 0 270 270" aria-hidden="true"><g class="td-ticks">${tdialTicks()}</g><circle class="td-ring" cx="135" cy="135" r="107"/><g class="td-hands">${tdialHands(p,s)}</g></svg>
-  <div class="td-center"><strong data-player-time role="timer">${playerDisplay(big,down)}</strong>${sub}</div></div>
+  <div class="td-center"><strong data-player-time role="timer" data-hours="${big>=3600}">${playerDisplay(big,down)}</strong>${sub}</div></div>
  <div class="td-controls">${left}${mid}${right}</div>
 </div>
 <div class="td-sets" role="list" aria-label="Подходы: ${esc(e.name)}">${tdialRows(e,ei,p,s)}${tdialAddRow(e,ei)}</div>
@@ -158,7 +158,7 @@ function tdialRefresh(){
   if(root.dataset.tdialSign!==tdialSign(e,p)){if(!root.contains(document.activeElement)||document.activeElement.tagName==='BUTTON')renderExercisePlayerView(ei);return;}
   const hands=root.querySelector('.td-hands');if(hands)hands.innerHTML=tdialHands(p,s);
   const live=root.querySelector('[data-tdial-live]');if(live)live.textContent=playerDisplay(tdialLiveSeconds(e,p,s),p.mode!=='stopwatch');
-  const big=root.querySelector('[data-player-time]');if(big)big.textContent=playerDisplay(p.mode!=='stopwatch'?s.remaining:s.elapsed,p.mode!=='stopwatch');
+  const big=root.querySelector('[data-player-time]');if(big){const n=p.mode!=='stopwatch'?s.remaining:s.elapsed;big.textContent=playerDisplay(n,p.mode!=='stopwatch');big.dataset.hours=String(n>=3600);}
 }
 setInterval(tdialRefresh,100);
 
