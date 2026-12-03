@@ -18,7 +18,7 @@
                                  вход, профиль, цели) не сжимаются: поле на них телефон показывает сам;
      data-happy-grow           — поле растёт с текстом до max-height из стилей;
      data-happy-kb-end         — переписка: держать у последнего сообщения;
-     data-happy-kb-frame="under" + data-happy-kb-bar на строке ввода — проба (чат Meal): пока курсор в строке ввода,
+     data-happy-kb-frame="under" + data-happy-kb-bar на строке ввода — чат Meal: пока курсор в строке ввода,
                                  главный экран не сжимается и уходит под клавиатуру, строка ввода стоит над ней;
      data-happy-kb-under       — раздел с прокруткой внутри, который остаётся под клавиатурой целиком: телефон страницу
                                  не толкает, строку с полем поднимает над клавиатурой сам код (Sport: карточка и экран
@@ -129,8 +129,10 @@
     // «пляшет даже смайлик загрузки»).
     if (lowered) held = true; else if (!keyboardSeen()) held = false;
     const fit = inset = held && keyboardSeen() ? box : null;
+    const was = beneath;
     stay = stays();
     beneath = stay || underNow();
+    if (was !== beneath && lowered) floor(true);   // телефон сдвинул страницу, вернуть не вышло — прежний порядок, с цветом под страницей
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (!fit) { nudge.top = nudge.bottom = 0; nudges = 0; }
     place();
@@ -141,7 +143,8 @@
     if (stay) {
       // Главный экран остаётся под клавиатурой: верх на месте, строка ввода встаёт над клавиатурой. Пока клавиатура не
       // сообщила о себе, берём её прошлую высоту (в первый раз — 45 % окна), чтобы строка ехала вверх вместе с ней.
-      const waiting = !inset && performance.now() - loweredAt < GUESS_MS;
+      // Клавиатура сжала само окно (встроенное окно другого приложения) — строка ввода уже у его нижнего края, угадывать нечего.
+      const waiting = !inset && performance.now() - loweredAt < GUESS_MS && tallest - window.innerHeight <= KEYBOARD_MIN;
       const bottom = inset ? inset.bottom : waiting ? cutSeen || Math.round(root.clientHeight * 0.45) : 0;
       root.style.setProperty('--happy-kb-top', '0px');
       root.style.setProperty('--happy-kb-bottom', bottom + 'px');
@@ -517,7 +520,7 @@
     window.scrollTo(window.scrollX, restY);
     schedule();
   }
-  // Главный экран с пометкой data-happy-kb-frame="under" (чат Meal — проба, Астамур 03.12.2026: «чтобы под клавиатуру
+  // Главный экран с пометкой data-happy-kb-frame="under" (чат Meal, Астамур 03.12.2026: «чтобы под клавиатуру
   // страница заходила без перекрывающей полоски»): пока курсор в строке ввода (data-happy-kb-bar), экран не сжимаем и
   // цвет под страницей не кладём — переписка уходит под строку ввода и клавиатуру. Телефон страницу сдвинул и вернуть
   // её не вышло — прежний порядок.
