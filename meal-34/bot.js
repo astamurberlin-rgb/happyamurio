@@ -2969,7 +2969,17 @@ var MealBot=(function(){
     }
     o=o.replace(actRx(C.polite),'рецепт ').replace(actRx(C.modal_end),'рецепт $1');
     var ingredients=actRx(C.ingredients_lead).exec(o)||actRx(C.ingredients_end).exec(o);
-    if(ingredients)o='рецепт '+ingredients[1];
+    if(ingredients){
+      // «Состав кефира» относится к самому продукту. Одного совпадения в начинке или гарнире недостаточно.
+      var dishName=rcpWords(ingredients[1]).map(recipeTerm);
+      var knownDish=dishName.some(function(w){return KINDHEAD.test(w)||actRx(C.dish).test(w)});
+      if(!knownDish&&!rcpPool().some(function(x){
+        return [x.t].concat(x.alias||[]).some(function(title){
+          return rcpWords(title).map(recipeTerm).join(' ')===dishName.join(' ')
+        })
+      }))return null;
+      o='рецепт '+ingredients[1]
+    }
     var composition=new RegExp('(?:^| )'+C.composition+' (.+)$').exec(o);
     var postfix=new RegExp('^(.+?) как (?:их |его |ее )?(?:'+C.ask_cook+')$').exec(o);
     var request=new RegExp('^(.+?) (?:'+C.request+') (?:его )?рецепт(?: (.+))?$').exec(o);
