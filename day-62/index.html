@@ -6185,7 +6185,9 @@ document.getElementById('fab').addEventListener('click',function(){
     if(SelfCare.closeCurrent())return;
     if(document.body.classList.contains('sheet')){ go('day'); renderDay(); renderLinks(); return }
   }
-  if(window.DayBotSwitch&&DayBotSwitch.on()&&document.querySelector('[data-screen="day"].on')){ go('day-chat'); return }
+  /* 03.12.2026 (Астамур, «Да»): бот включён — микрофон открывает «Чат дня» с любого экрана (День, Журнал, Связи, Настройки).
+     В открытом разделе дня и в дневнике кнопка работает как раньше (проверки выше и diaryScreen). */
+  if(window.DayBotSwitch&&DayBotSwitch.on()&&!diaryScreen){ go('day-chat'); return }
   /* аудит 20.11.2026, п. 37: микрофон — сразу «Отметить самочувствие» и слушает заметку (прежде «+» открывал
      «Загрузить отчёты», а разбор отчётов выключен) */
   SelfCare.open('mood',null,diaryScreen); SelfCare.dictate();
