@@ -176,15 +176,14 @@ body.panel-open:not(.panel-peek) .app{visibility:hidden;transition:visibility 0s
    Раньше карточка рисовала весь фон темы у себя внутри (background-attachment:fixed): iPhone это не умеет, а на широком окне
    фон растянут на всё окно — и в карточке видна вся тема от и до. Теперь карточка — стекло, которое высветляет то, что под ним:
    экран тренировки затемнён на 28 %, brightness 1,38 это затемнение снимает. Исключение в правилах (§9). */
-/* Фон тренировки = фон до старта (Астамур 03.12.2026, вариант 12): затемнение 28 % убрано. Карточка повторяет прежний вид
-   по пробам цвета: светлее сверху, к низу темнее, тонкая светлая рамка; выпуклость даёт мягкая тень вокруг. */
-.active-workout>.set-card{background:linear-gradient(180deg,rgba(255,255,255,.06) 0%,rgba(255,255,255,.06) 30%,rgba(255,255,255,.10) 62%,rgba(60,50,110,.10) 100%)!important;border-color:rgba(255,255,255,.47)!important;
- -webkit-backdrop-filter:blur(18px) brightness(1.055) saturate(1.12)!important;backdrop-filter:blur(18px) brightness(1.055) saturate(1.12)!important;box-shadow:0 1px 3px rgba(20,24,60,.10),0 6px 16px rgba(20,24,60,.16)!important}
-/* Верхняя плашка идущей тренировки (пауза, время, ⋯, «Завершить») — цвета карточки упражнения, почти непрозрачная, чтобы
-   при прокрутке сквозь неё не читались подходы; рамка и тень как у карточки (Астамур 03.12.2026: «раньше не таким тусклым был»,
-   тень вокруг карточек сделать меньше). Было: сплошной var(--happy-base), на ярком фоне сливался с ним. */
-.workout-overview>.current-bar,.active-workout>.current-bar{background:linear-gradient(180deg,rgba(146,140,255,.94),rgba(128,138,250,.94))!important;border-color:rgba(255,255,255,.47)!important;
- -webkit-backdrop-filter:blur(24px) saturate(1.2)!important;backdrop-filter:blur(24px) saturate(1.2)!important;box-shadow:0 1px 3px rgba(20,24,60,.10),0 6px 16px rgba(20,24,60,.16)!important}
+/* Фон тренировки = фон до старта (Астамур 03.12.2026): затемнение 28 % убрано. Карточка упражнения и верхняя плашка
+   (пауза, время, ⋯, «Завершить») — матовое стекло как у виджета калорий на главной: стекло 16 %, рамка 34 %, за стеклом
+   размытие и насыщенность ×1,4, тень как у виджета (Астамур 03.12.2026: «как матовое стекло виджет»). У плашки размытие
+   сильнее и стекло плотнее: при прокрутке под ней идут подходы, их текст не должен читаться. */
+.active-workout>.set-card{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.34)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.10)!important}
+.workout-overview>.current-bar,.active-workout>.current-bar{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.34)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(1.4)!important;backdrop-filter:blur(30px) saturate(1.4)!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.10)!important}
 .active-workout .exercise-name-info{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:0;width:100%;margin-right:-10px} /* птичка раскрытия убрана (Астамур 26.11.2026): сворачивание — нажатием на название */
 .active-workout .exercise-name-info>h3{grid-column:1;margin:0;min-width:0;position:static}
 .active-workout .exercise-collapse{position:static!important;display:block!important;width:100%;text-align:left;padding:9px 0 0!important;margin:0!important;min-height:44px;
