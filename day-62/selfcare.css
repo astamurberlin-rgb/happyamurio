@@ -260,7 +260,7 @@ a.btn.care-external{display:inline-flex;align-items:center;justify-content:cente
 #sectionWheel circle,#sectionWheel text{pointer-events:visiblePainted}
 #sectionWheel:focus:not(:focus-visible){outline:none}
 #sectionWheel circle{fill-opacity:.9}
-#sectionWheel text{font:700 15px ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;fill:#6250bf;stroke:#6250bf;stroke-width:.55;stroke-linejoin:round;paint-order:stroke}
+#sectionWheel text{font:700 15px ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;fill:var(--wheel-ink);stroke:var(--wheel-ink);stroke-width:.55;stroke-linejoin:round;paint-order:stroke}
 body:not(.wheel-editing) #sectionWheel{display:none!important}
 
 @media (prefers-reduced-motion:no-preference){
