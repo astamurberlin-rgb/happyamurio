@@ -436,3 +436,8 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .plan-wheel .hf-drum-cell:empty,.plan-wheel .hf-drum-cap{display:none}
 .plan-wheel .hf-drum-col[data-name="r"]{width:100%}
 .plan-wheel .hf-drum-col[data-name="r"] .hf-drum-item{font-variant-numeric:normal}
+/* Свёрнутая карточка упражнения: название в 2–3 строки стоит по центру по высоте, как в одну (Астамур 03.12.2026).
+   У кнопки названия отступ 9 был только сверху, у карточки 14 сверху и 10 снизу — длинное название садилось ниже центра. */
+.active-workout .set-card.is-collapsed{padding-top:12px!important;padding-bottom:12px!important}
+.active-workout .set-card.is-collapsed .exercise-collapse{padding-bottom:9px!important}
+.active-workout .set-card.is-collapsed .exercise-name-info>h3{align-self:center}
