@@ -119,12 +119,12 @@
       "firstReader": "Happy Meal 33.4 and later (kfct.js)"
     },
     "cooking": {
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/049c0e0e844a2ff6aa69b84b8e0175dba528f7e2/data/cooking-1.8.4.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/b2a8dd1a2af09aa0281fb5b42c7ed53067edf6ab/data/cooking-1.8.5.json",
       "encoding": "json",
-      "bytes": 347966,
-      "sha256": "bf051c3521ed62715ea6645f2812e5e1908d935d15e7d9d21bf7b93bbee32990",
-      "version": "1.8.4",
-      "cardCount": 284
+      "bytes": 351532,
+      "sha256": "12b7fddeb1eebb36eb6488ce97cf275d1e4b5087713fa44d98f7e76918331700",
+      "version": "1.8.5",
+      "cardCount": 286
     },
     "home": {
       "version": "1.2",
