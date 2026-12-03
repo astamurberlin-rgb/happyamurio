@@ -160,6 +160,10 @@ const DaySpeech=(()=>{
       if (keys.size === 1 && (global.pastDuration || !section?.scales?.includes(key))) {
         const eligible = [...sections,...(yesterday ? [] : [current])]
           .filter(s=>s.scales?.includes(key));
+        // Чат открыт из раздела, а шкалы в нём нет: показать, где она есть, и предложить добавить сюда (03.12.2026).
+        if (home && section === home && !home.scales?.includes(key)) {
+          return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,metricKey:key,missingHere:home};
+        }
         if (eligible.length === 1) section = eligible[0];
         if (eligible.length > 1) {
           return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,shortSectionQuestion:true};

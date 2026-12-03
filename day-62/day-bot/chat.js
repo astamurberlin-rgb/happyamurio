@@ -32,16 +32,20 @@
     if (receipt.undo && rows.length === 1) lastMark = {date, key:rows[0].metric.k, section:section.k};
     if (receipt.undo) lastSaved = {kind:'marks', date, section, moment:receipt.moment ? copy(receipt.moment) : null,
       rows:rows.map(r => ({key:r.metric.k, value:r.value}))};
-    const box = bubble((receipt.undo ? 'Сохранено' : 'Уже отмечено') + ' · ' + ruDate(date));
+    const added = context.added;
+    if (added) { context.added = null; context.addedNote = null; }
+    const box = bubble((added ? 'Шкала «' + rows[0].metric.t + '» добавлена в «' + section.t + '». ' : '') +
+      (receipt.undo ? 'Сохранено' : 'Уже отмечено') + ' · ' + ruDate(date));
     for (const {metric, label} of rows) {
       const line = document.createElement('strong');
       line.textContent = section.t + ' → ' + metric.t + ' → ' + label;
       box.append(line);
     }
-    if (receipt.undo) button(box, 'Отменить', () => {
+    if (receipt.undo || added) button(box, 'Отменить', () => {
       try {
-        receipt.undo();
-        box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + section.t;
+        receipt.undo?.();
+        added?.undo();
+        box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + section.t + (added ? ' · шкала убрана из раздела' : '');
         if (pending?.context === context) {
           pending = null;
           thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
@@ -99,7 +103,7 @@
       function select(list) {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
         if (list.length === 1 && !intent.needsValue) { commit(context, list); next(); return; }
-        const prompt = ruDate(context.date) + ' · ' + context.section.t + '. Как отметить шкалу «' + list[0].metric.t + '»?';
+        const prompt = (context.addedNote ? context.addedNote + ' ' : '') + ruDate(context.date) + ' · ' + context.section.t + '. Как отметить шкалу «' + list[0].metric.t + '»?';
         const actions = list.map(o => ({
           name:o.label, run:() => {
             if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
@@ -829,18 +833,27 @@
       if (activity) { offerNote(activity,date,original,done,'Тега с временем «' + activity + '» нет. В заметку дня?'); return; }
     }
 
-    function offerSections(metricName, eligible, from = null) {
+    function offerSections(metricName, eligible, from = null, metricKey = null) {
       const names = eligible.map(s => '«' + s.t + '»').join(', ');
       const prefix = from ? 'В разделе «' + from.t + '» нет шкалы «' + metricName + '». ' : '';
-      const prompt = ruDate(date) + ' · ' + prefix + 'Шкала «' + metricName + '» есть здесь: ' + names + '. ' +
-        (eligible.length === 1 ? 'Отметить там?' : 'Где отметить?');
-      ask(prompt,eligible.map(s=>({name:s.t,run:() => {
+      // Шаг 1 (Астамур, 03.12.2026): шкалу можно добавить в этот раздел готовой — с её настройками.
+      const addable = from && metricKey && DB.sections.some(s => s.k === from.k);
+      const where = eligible.length ? 'Шкала «' + metricName + '» есть здесь: ' + names + '. ' : 'Шкала «' + metricName + '» не стоит ни в одном разделе. ';
+      const prompt = ruDate(date) + ' · ' + prefix + where +
+        (addable ? (eligible.length ? 'Добавить её сюда или отметить там?' : 'Добавить её сюда?') :
+          eligible.length === 1 ? 'Отметить там?' : 'Где отметить?');
+      const add = addable ? [{name:'Добавить в «' + from.t + '»',run:() => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        const added = DayChatMarks.addScale(from.k, metricKey);
+        route(DB.sections.find(s => s.k === from.k), {added, addedNote:'Шкала «' + metricName + '» добавлена в «' + from.t + '».'});
+      }}] : [];
+      ask(prompt,add.concat(eligible.map(s=>({name:s.t,run:() => {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
         route(s);
-      }})).concat([{name:'Не записывать',run:() => { bubble('Этот вариант пропущен.'); done(); } }]));
+      }}))).concat([{name:'Не записывать',run:() => { bubble('Этот вариант пропущен.'); done(); } }]));
     }
 
-    function route(selected = null) {
+    function route(selected = null, extra = null) {
       const tag = selected || scalesOnly ? null : DayTagSpeech.parse(answer,sections,DayChatMarks.current());
       if (tag?.exact) {
         lastCounter = null;
@@ -859,7 +872,7 @@
       if (missing) {
         const eligible = yesterday ? sections : [...sections,DayChatMarks.current()];
         const alternatives = eligible.filter(s => s.k !== parsed.section.k && s.scales?.includes(missing.missingKey));
-        if (alternatives.length) { offerSections(missing.missing,alternatives,parsed.section); return; }
+        if (alternatives.length || DB.sections.some(s => s.k === parsed.section.k)) { offerSections(missing.missing,alternatives,parsed.section,missing.missingKey); return; }
         offerNote(missing.missing,date,original,done); return;
       }
       const plans = !selected && !tag?.groups && DaySpeech.periods(answer,sections,DB.metrics,DayScaleWords);
@@ -875,6 +888,8 @@
         chooseTags(date,tag,sections);
       } else if (parsed.conflict) {
         bubble('Ты назвал несколько разделов. Пришли отдельную фразу для каждого. Ничего не записано.');
+      } else if (parsed.missingHere) {
+        offerSections(parsed.metricName,parsed.sectionChoices,parsed.missingHere,parsed.metricKey);
       } else if (parsed.needsSection) {
         const eligible = parsed.sectionChoices ?? sections;
         if (eligible.length && parsed.shortSectionQuestion) {
@@ -888,7 +903,7 @@
         else if (eligible.length) ask(ruDate(date) + ' · В каком разделе отметить?', eligible.map(s => ({name:s.t, run:() => route(s)})));
         else bubble('Не нашёл раздел с этой шкалой. Ничего не записано.');
       } else if (parsed.section && parsed.intents) {
-        choose({date, section:parsed.section}, copy(parsed.intents),done);
+        choose({date, section:parsed.section, ...(extra || {})}, copy(parsed.intents),done);
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.

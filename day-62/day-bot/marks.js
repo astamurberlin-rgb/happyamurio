@@ -504,5 +504,32 @@ const DayChatMarks = (() => {
     });
   }
 
-  return {available, sections, current, save, saveTags, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
+  // Шаг 1 «шкалы нет в разделе» (Астамур, 03.12.2026): готовая шкала добавляется в раздел со всеми настройками,
+  // как кнопка «Или взять готовую» в окне «Новая шкала». Отмена убирает её из раздела, если раздел не менялся.
+  function addScale(sectionKey, metricKey) {
+    const section = DB.sections.find(s => s.k === sectionKey), metric = DB.metrics.find(m => m.k === metricKey);
+    if (!section || !metric) throw Error('Раздел или шкала не найдены.');
+    if (!DayData.signedIn() || RO || DayData.outdated()) throw Error('Для изменения разделов нужен доступ к аккаунту в текущей версии Day.');
+    if (section.scales?.includes(metricKey)) return {undo() {}};
+    const before = copy(section.scales || []);
+    section.scales = [...before, metricKey];
+    const refresh = () => {
+      if (typeof renderSections === 'function') renderSections();
+      if (typeof refreshRing === 'function') refreshRing();
+      if (typeof renderTrends === 'function') renderTrends();
+      if (typeof renderLinks === 'function') renderLinks();
+      renderDay();
+    };
+    if (!saveNow()) { section.scales = before; throw Error('Не удалось сохранить раздел.'); }
+    refresh();
+    return {undo() {
+      const live = DB.sections.find(s => s.k === sectionKey);
+      if (!live || !same(live.scales, [...before, metricKey])) throw Error('Шкалы раздела уже изменились.');
+      live.scales = before;
+      if (!saveNow()) { live.scales = [...before, metricKey]; throw Error('Не удалось сохранить раздел.'); }
+      refresh();
+    }};
+  }
+
+  return {available, sections, current, save, saveTags, addScale, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
 })();
