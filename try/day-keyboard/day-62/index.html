@@ -1493,6 +1493,9 @@ html.happy-viewport > body{overflow:clip}
 /* Клавиатура телефона — общий код shared/happy-keyboard.js и .css (с Day 62.10; прежний day-keyboard.js убран: на iOS 26
    он сжимал и прокручивал экран не туда). Меню и микрофон помечены в разметке; диск «Сохранить» и колесо разделов
    рисует selfcare-ui.js — они скрываются и возвращаются по тем же правилам: сначала меню с микрофоном, за ним диск и колесо. */
+/* Экраны Day помечены data-happy-kb-under (Астамур, 03.12.2026: «А другие приложения так можно?» — как в Sport): экран остаётся
+   под клавиатурой целиком и уходит под неё, строку с полем код поднимает прокруткой внутри экрана, телефон страницу не толкает.
+   Если телефон всё-таки вытолкнул страницу до упора — прежний порядок: экран подгоняется под видимую часть. */
 html.happy-kb :is(#nowSave,#nowSave *,#sectionWheel,#sectionWheel *){visibility:hidden!important}
 html.happy-kb :is(#nowSave,#sectionWheel){transition:none!important}
 html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),happy-kb-in var(--happy-motion-switch) linear var(--happy-motion-switch) backwards}
@@ -1522,7 +1525,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 
 
   <!-- ДЕНЬ -->
-  <div class="screen on" data-screen="day">
+  <div class="screen on" data-screen="day" data-happy-kb-under>
     <div class="top">
       <h1>HappyDay</h1>
       <div class="dateRow">
@@ -1552,7 +1555,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
   </div>
 
   <!-- ЧЕКПОИНТ -->
-  <div class="screen" data-screen="ring">
+  <div class="screen" data-screen="ring" data-happy-kb-under>
     <div class="grip" id="cpGrip" role="button" tabindex="0" aria-label="Свернуть"><i></i></div>
     <div class="top">
       <h1 id="cpName">Утро</h1>
@@ -1573,7 +1576,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
   </div>
 
   <!-- ТРЕНДЫ -->
-  <div class="screen" data-screen="trends">
+  <div class="screen" data-screen="trends" data-happy-kb-under>
     <!-- 21.11.2026 (Астамур: «в Meal это элегантнее»): выбор периода — общий shared/happy-period.js, как в Meal:
          полоска «Сегодня · Неделя · Месяц · календарик», рядом «Поделиться», ниже строка с датой;
          свой период — лист с календарём -->
@@ -1587,7 +1590,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
   </div>
 
   <!-- СВЯЗИ -->
-  <div class="screen" data-screen="links">
+  <div class="screen" data-screen="links" data-happy-kb-under>
     <div class="top"><h1>Связи</h1></div>
 
     <div class="card filters" id="lkFilters">
@@ -1661,7 +1664,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
   </div>
 
   <!-- ДАННЫЕ -->
-  <div class="screen" data-screen="data">
+  <div class="screen" data-screen="data" data-happy-kb-under>
     <div class="top"><h1>Данные</h1><button class="mini" data-go-screen="settings">назад</button></div>
     <div class="eyebrow"><span>Сводка</span></div>
     <div class="card" id="summaryBox"></div>
@@ -1672,7 +1675,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 
   <!-- НАСТРОЙКИ -->
   <!-- старые списки (разделы, шкалы, теги, теги с временем): на экран больше не выводятся, их обработчики остаются — лаборатория 22.11.2026 -->
-  <div class="screen happy-settings" data-screen="sections" hidden>
+  <div class="screen happy-settings" data-screen="sections" hidden data-happy-kb-under>
     <div class="top"><h1>Разделы дня</h1><button class="mini" data-go-screen="settings">назад</button></div>
     <div class="hp-seg dp-tabs" id="daySecTabs" role="group" aria-label="Разделы или периоды"><button type="button" class="on" data-tab="sections" aria-pressed="true">Разделы</button><button type="button" data-tab="periods" aria-pressed="false">Периоды</button></div>
     <div data-tab-pane="sections">
@@ -1690,17 +1693,17 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <div data-tab-pane="periods" hidden></div>
   </div>
   <!-- «Настроить отметки» (лаборатория 22.11.2026, day-periods.js): периоды → страница периода -->
-  <div class="screen happy-settings" data-screen="marks">
+  <div class="screen happy-settings" data-screen="marks" data-happy-kb-under>
     <div class="grip dp-grip" data-back="settings" role="button" tabindex="0" aria-label="Назад, в настройки"><i></i></div>
     <div class="top"><h1>Разделы главного экрана</h1></div>
     <div id="dayPeriods"></div>
   </div>
-  <div class="screen happy-settings" data-screen="mark-period">
+  <div class="screen happy-settings" data-screen="mark-period" data-happy-kb-under>
     <div class="grip dp-grip" data-back="marks" role="button" tabindex="0" aria-label="Назад, к разделам главного экрана"><i></i></div>
     <div class="top"><h1 id="dayPeriodTitle">Период</h1></div>
     <div id="dayPeriod"></div>
   </div>
-  <div class="screen happy-settings" data-screen="settings">
+  <div class="screen happy-settings" data-screen="settings" data-happy-kb-under>
     <!-- Одна структура настроек Happy: аккаунт (аватар, имя, «Настроить профиль / цели») → «Связка с» → Приложение → Для разработчика (скрыт, долгое нажатие на строку версии) → версия → «Выйти» и строка синхронизации. По прототипу Day v2 (16.11.2026): верх и низ аккаунта рисует shared/happy-person.js. -->
     <section class="happy-section" data-happy-section="account"><div id="happy-account-top"></div></section>
     <section class="happy-section happy-app-links-section hs-links" data-happy-section="links"><h3 class="hs-links-title">Связка с</h3><div class="happy-card happy-app-links" role="group" aria-label="Связь с другими приложениями Happy">
@@ -1913,7 +1916,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./diary-pdf.js?v=3"></script>
 <script src="./diary.js?v=62.4"></script>
 <script src="./selfcare-ui.js?v=62.8"></script>
-<link rel="stylesheet" href="./shared/happy-keyboard.css?v=62.9"><script src="./shared/happy-keyboard.js?v=62.10"></script>
+<link rel="stylesheet" href="./shared/happy-keyboard.css?v=62.9"><script src="./shared/happy-keyboard.js?v=62.12"></script>
 <script src="./name-caret.js?v=62.8"></script>
 <script>
 /* ═══════════ ХРАНИЛИЩЕ ═══════════

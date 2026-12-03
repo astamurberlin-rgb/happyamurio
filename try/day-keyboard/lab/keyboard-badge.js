@@ -33,7 +33,7 @@ function draw(){
   'меню '+place(document.querySelector('.dock'),k)+'\n'+
   'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
   'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+'\n'+
-  'экран подогнан: '+(framed?(k.held?'да':'нет'):'здесь не нужно')+' · поправка '+k.nudge[0]+' / '+k.nudge[1]+'\n'+
+  'экран подогнан: '+(!framed?'здесь не нужно':document.querySelector('.happy-kb-frame')?'да':k.seen?'нет, он под клавиатурой':'нет')+' · поправка '+k.nudge[0]+' / '+k.nudge[1]+'\n'+
   'цвет под страницей: '+(k.floor||'нет')+(document.documentElement.hasAttribute('data-happy-kb-strip-only')?' · одна полоса':'')+'\n'+
   (nested()?'во вложенном окне':'страница сама')+(home?' · значок':'')+(k.phone?'':' · не телефон');
 }
