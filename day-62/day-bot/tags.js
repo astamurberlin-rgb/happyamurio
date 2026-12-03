@@ -87,6 +87,78 @@ const DayTagSpeech = (() => {
     return spaced.trim();
   }
 
+
+  /* Несколько тегов одной фразой: «отметь А, Б и В», «сними А и Б», «замени А на Б», «не А, а Б».
+     Названия берутся только из тегов человека; длинные названия раньше коротких («холодный душ» раньше «душ»).
+     Остаток фразы, который не тег и не служебное слово, отклоняет разбор: тогда работают прежние правила. */
+  const list = DayScaleWords.tagList;
+  const skip = new Set([...list.fillers, ...dict.fillers, ...dict.actions, ...dict.relation].flatMap(w => clean(w).split(' ')));
+  // Для списка тегов окончания срезаются шире: «медитацию» = «Медитация», «воду» = «Вода».
+  function stem(word) {
+    if (word.length < 4) return word;
+    const cut = word.replace(/(?:ами|ями|ию|ия|ие|ий|ью|ья|ая|ую|ой|ей|ые|ый|ое|ом|ем|ам|ах|ях|[ауыеияьюо])$/u, '');
+    return cut.length >= 3 ? cut : word;
+  }
+  function segment(text, rows) {
+    const raw = tokens(text), words = raw.map(stem);
+    if (!words.length) return null;
+    const names = new Map();
+    for (const row of rows) {
+      const parts = tokens(row.tag);
+      const key = parts.map(stem).join(' ');
+      if (!key) continue;
+      if (!names.has(key)) names.set(key, {parts, rows:[]});
+      names.get(key).rows.push(row);
+    }
+    // Тег «Покормить кота» и отчёт «покормила кота»: прошедшее время глагола из названия.
+    const same = (part, i) => words[i] === stem(part) ||
+      (dict.regularVerb.test(part) && dict.pastEndings.some(end => raw[i] === part.slice(0, -2) + end));
+    const ordered = [...names.values()].sort((a, b) => b.parts.length - a.parts.length);
+    const groups = [];
+    for (let i = 0; i < words.length;) {
+      const hit = ordered.find(n => n.parts.every((p, j) => i + j < words.length && same(p, i + j)));
+      if (hit) {
+        if (!groups.includes(hit.rows)) groups.push(hit.rows);
+        i += hit.parts.length;
+      } else if (skip.has(raw[i])) i++;
+      else return null;
+    }
+    return groups.length ? groups : null;
+  }
+  function lead(text, verbs) {
+    const verb = verbs.map(clean).sort((a, b) => b.length - a.length).find(v => text === v || text.startsWith(v + ' '));
+    return verb ? text.slice(verb.length).trim() : null;
+  }
+  function command(text, rows) {
+    text = clean(text);
+    if (list.marked.test(text)) return {action:'marked'};
+    if (list.available.test(text)) return {action:'available'};
+    for (const [pattern, flip] of [[list.swap, false], [list.instead, false]]) {
+      const m = text.match(pattern);
+      if (!m) continue;
+      const remove = segment(m[1], rows), add = segment(m[2], rows);
+      if (remove && add) return {action:'swap', remove, add};
+    }
+    const off = lead(text, list.unmark);
+    if (off !== null) {
+      const then = off.match(list.then);
+      if (then) {
+        const remove = segment(then[1], rows), add = segment(then[2], rows);
+        if (remove && add) return {action:'swap', remove, add};
+      }
+      if (list.all.includes(off)) return {action:'clear'};
+      const groups = segment(off, rows);
+      return groups ? {action:'unmark', groups} : null;
+    }
+    const on = lead(text, list.mark);
+    if (on !== null) {
+      const groups = segment(on, rows);
+      return groups ? {action:'mark', groups} : null;
+    }
+    const groups = segment(text, rows);
+    return groups && groups.length > 1 ? {action:'mark', groups} : null;
+  }
+
   function parse(raw, sections, current) {
     if (raw.includes('?')) return null;
     raw = raw.replace(dict.clock, ' ').replace(/\s+/g, ' ').trim();
@@ -173,5 +245,5 @@ const DayTagSpeech = (() => {
     }
     return {groups};
   }
-  return {parse,outsideTagName};
+  return {parse,outsideTagName,command};
 })();
