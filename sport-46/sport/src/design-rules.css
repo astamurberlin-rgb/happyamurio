@@ -446,3 +446,9 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .active-workout .set-card.is-collapsed{padding-top:12px!important;padding-bottom:12px!important}
 .active-workout .set-card.is-collapsed .exercise-collapse{padding-bottom:9px!important}
 .active-workout .set-card.is-collapsed .exercise-name-info>h3{align-self:center}
+
+/* Карточки тренировок на главной и упражнений в листе тренировки — как виджет калорий (Астамур 03.12.2026: «как виджет делаем»):
+   то же стекло 16 %, но за ним размытие 18 и насыщенность ×1,4, тень как у виджета. Было: размытие 12 без насыщенности —
+   карточки бледнее виджета. Пунктирные кнопки («Запланировать», «Добавить упражнение») не трогаем. */
+#page .card.section-row:not(.create-workout),#page .card.home-favorite,.panel-body .card.wf-plan-card,.panel-body .card.section-row:not(.create-workout){
+ -webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.10)!important}
