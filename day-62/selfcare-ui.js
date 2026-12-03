@@ -442,13 +442,11 @@ function sectionWheelInk(disc){
  if(deep&&contrast(disc,deep)>=4.5)return deep;
  return [WHEEL_INK,deep,'#ffffff'].filter(Boolean).sort((x,y)=>contrast(disc,y)-contrast(disc,x))[0];
 }
-/* Внутренний диск «Сохранить в» (цвет и текст) и значок «+» на кнопке — свои из темы (state.dayArc.saveDisc / .saveInk / .plus),
-   иначе как кнопка темы (Астамур, 03.12.2026). */
+/* Внутренний диск «Сохранить в», значок «+», непрозрачность дуги и дисков — свои из темы (state.dayArc), правила — общие:
+   HappyEnergyRing.dayPartsCSS (shared/happy-energy-ring.js). Нет своих — как кнопка темы (Астамур, 03.12.2026). */
 function paintSaveParts(){
- const own=typeof root.themeDayArc==='function'&&root.themeDayArc()||{},ok=k=>HEX6.test(own[k]||'');let css='';
- if(ok('saveDisc'))css+='html body.wheel-editing #nowSave.now-save[data-dirty="true"]{background:radial-gradient(circle at 35% 25%,color-mix(in srgb,'+own.saveDisc+' 50%,#fff),color-mix(in srgb,'+own.saveDisc+' 75%,#fff) 43%,'+own.saveDisc+' 76%)!important}';
- if(ok('saveInk'))css+='html body.wheel-editing #nowSave.now-save svg.ns-arc g,html body.wheel-editing #nowSave.now-save svg.ns-arc [stroke]{stroke:'+own.saveInk+'!important}html body.wheel-editing #nowSave.now-save{color:'+own.saveInk+'!important}';
- if(ok('plus'))css+='html body.wheel-editing.now-dirty #fab svg.fabX,html body.wheel-editing.now-dirty #fab svg.fabX [stroke]{stroke:'+own.plus+'!important}';
+ const A=root.HappyAppearance,t=A&&A.themes&&A.themes.find(x=>x.id===A.selected),own=t&&t.state&&t.state.dayArc;
+ const css=own&&root.HappyEnergyRing&&HappyEnergyRing.dayPartsCSS?HappyEnergyRing.dayPartsCSS(Object.assign({},own,{_btn:t.state.buttonColor})):'';
  let el=document.getElementById('dayArcParts');
  if(!css){if(el)el.remove();return}
  if(!el){el=document.createElement('style');el.id='dayArcParts';document.head.append(el)}

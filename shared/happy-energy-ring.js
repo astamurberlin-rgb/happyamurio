@@ -129,5 +129,23 @@
  /* смена темы: приложения перерисовывают кольцо (подписываются через onTheme) */
  const subs=[]; let last=doc.documentElement.dataset.happyAppearance||'';
  if(root.MutationObserver)new MutationObserver(()=>{ const id=doc.documentElement.dataset.happyAppearance||''; if(id===last)return; last=id; subs.forEach(f=>{try{f(id)}catch(e){}}) }).observe(doc.documentElement,{attributes:true,attributeFilter:['data-happy-appearance']});
- root.HappyEnergyRing={version:1,arcHTML,draw,palette,themes:THEMES,onTheme:f=>subs.push(f)};
+ /* Экран правки Day: свои цвета и непрозрачность дуги, внешнего диска с разделами (и букв), внутреннего диска «Сохранить в»
+    (и текста) и значка «+» — из темы, state.dayArc (Color Studio, раздел «Дуга, диски и кнопка · Day»; Астамур, 03.12.2026).
+    Один код для Day (selfcare-ui.js) и превью Color Studio. a._btn — цвет кнопки темы: из него внутренний диск, если своего цвета нет. */
+ function dayPartsCSS(a){
+  a=a||{};const H=/^#[0-9a-f]{6}$/i,col=k=>H.test(a[k]||'')?a[k]:null;
+  const al=k=>{const v=Number(a[k]);return a[k]!==''&&a[k]!=null&&Number.isFinite(v)&&v>=0&&v<100?Math.round(v)/100:null};
+  const E='html body.wheel-editing',see=(x,o)=>o===null?x:'color-mix(in srgb,'+x+' '+Math.round(o*100)+'%,transparent)';let css='';
+  const arc=al('arcA');if(arc!==null)css+='html .ringWrap circle.fill{stroke-opacity:'+arc+'!important}';
+  const disc=al('discA');if(disc!==null)css+='html #sectionWheel circle{fill-opacity:'+disc+'!important}';
+  const ink=al('inkA');if(ink!==null)css+='html #sectionWheel text{fill-opacity:'+ink+'!important;stroke-opacity:'+ink+'!important}';
+  const sc=col('saveDisc'),sa=al('saveDiscA');
+  if(sc||sa!==null){const c=sc||(H.test(a._btn||'')?a._btn:'var(--fab)');css+=E+' #nowSave.now-save[data-dirty="true"]{background:radial-gradient(circle at 35% 25%,'+see('color-mix(in srgb,'+c+' 50%,#fff)',sa)+','+see('color-mix(in srgb,'+c+' 75%,#fff)',sa)+' 43%,'+see(c,sa)+' 76%)!important}'}
+  const tk=col('saveInk'),ta=al('saveInkA');
+  if(tk||ta!==null)css+=E+' #nowSave.now-save svg.ns-arc g,'+E+' #nowSave.now-save svg.ns-arc [stroke]{'+(tk?'stroke:'+tk+'!important;':'')+(ta!==null?'stroke-opacity:'+ta+'!important':'')+'}';
+  const pk=col('plus'),pa=al('plusA');
+  if(pk||pa!==null)css+=E+'.now-dirty #fab svg.fabX,'+E+'.now-dirty #fab svg.fabX [stroke]{'+(pk?'stroke:'+pk+'!important;':'')+(pa!==null?'stroke-opacity:'+pa+'!important':'')+'}';
+  return css;
+ }
+ root.HappyEnergyRing={version:1,arcHTML,draw,palette,themes:THEMES,dayPartsCSS,onTheme:f=>subs.push(f)};
 })(typeof window!=='undefined'?window:globalThis);
