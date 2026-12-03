@@ -1,5 +1,5 @@
 /* Клавиатура телефона — один код для Day, Meal и Sport (Астамур, 02.12.2026: «как в обычных чатах… всё на своём месте»).
-   Общий файл: названий экранов приложений в нём нет. Эталон принят в Meal, подключён в Meal и Day; Sport — следующим.
+   Общий файл: названий экранов приложений в нём нет. Эталон принят в Meal; подключён в Meal, Day и Sport.
    Раздел в дизайн-системе — «Клавиатура телефона».
 
    Что делает:
@@ -13,13 +13,18 @@
    Как приложение подключает (всё — пометками в разметке, своего кода не нужно):
      data-happy-kb="menu"      — скрыть при клавиатуре, вернуть первым (нижнее меню вместе с микрофоном, полосы над ним);
      data-happy-kb="button"    — скрыть при клавиатуре, вернуть вторым (то, что рисуется поверх меню: в Day диск
-                                 «Сохранить» и колесо; Астамур, 03.12.2026: «сперва меню и микрофон, потом диски»);
+                                 «Сохранить» и колесо; Астамур, 02.12.2026: «сперва меню и микрофон, потом диски»);
      data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Остальные слои (листы,
                                  вход, профиль, цели) не сжимаются: поле на них телефон показывает сам;
      data-happy-grow           — поле растёт с текстом до max-height из стилей;
-     data-happy-kb-end         — переписка: держать у последнего сообщения.
+     data-happy-kb-end         — переписка: держать у последнего сообщения;
+     data-happy-kb-under       — раздел с прокруткой внутри, который остаётся под клавиатурой целиком: телефон страницу
+                                 не толкает, строку с полем поднимает над клавиатурой сам код (Sport: карточка и экран
+                                 тренировки).
    На <html>: класс happy-kb — курсор в поле на телефоне; happy-kb-seen — страница видит клавиатуру;
    happy-kb-back — нижняя зона возвращается; --happy-kb-top и --happy-kb-bottom — сколько окна сверху и снизу не видно.
+   Числа пишутся, только если у приложения есть главный экран с пометкой data-happy-kb-frame: без него их некому читать
+   (Sport), а каждая запись числа на <html> заставляет телефон заново считать стили всей страницы.
    Стили — happy-keyboard.css (общее); своё у приложения — в его стилях, по тем же классам на <html>.
 
    Цвет под страницей. Зону вокруг полоски со стрелками и в углах клавиатуры iPhone закрашивает сам, ровным цветом:
@@ -29,6 +34,8 @@
    · основной цвет страницы на это время — тот же цвет низа (проба Астамура в Safari 02.12.2026: одной полосы, лежавшей
      под экранами, телефону не хватило — зона осталась основного цвета). Пометка data-happy-kb-strip-only на <html>
      оставляет одну полосу — так пробуют, хватает ли её.
+   Так только на главном экране. Когда поверх открыт лист или другой слой, и там, где главного экрана с пометкой нет
+   (Sport), цвет не трогаем: зону красит сам телефон.
    Цвет считается из фона, который сейчас на странице (свой у приложения или выбранная тема), — настраивать нечего.
    Градиент туда продлить нельзя. */
 (() => {
@@ -53,6 +60,7 @@
   let held = false;              // идёт работа с полем: экран можно подгонять под видимую часть
   let inset = null;              // под что экран подогнан сейчас: {top, bottom} или ничего
   let windowTells = false;       // здесь клавиатура сжимает само окно
+  let beneath = false;           // курсор в поле раздела, который остаётся под клавиатурой (data-happy-kb-under): экран не сжимаем
   const nudge = { top: 0, bottom: 0 };   // поправка: на сколько слой встал мимо видимой части
   let nudges = 0;                // сколько раз поправляли за эту клавиатуру (чтобы не гоняться за числами без конца)
 
@@ -104,19 +112,26 @@
     }
     const safe = safeTop();
     if (!box) restSafeTop = safe;
+    if (box && box.top + box.bottom > KEYBOARD_MIN) cutSeen = box.top + box.bottom;
+    // Клавиатуры нет совсем — и окно, и видимая часть в покое: при следующем открытии заново решаем, чему верить (keyboardSeen).
+    // Телефон в одной и той же странице ведёт себя по-разному: то сжимает само окно, то только видимую часть (снимки Астамура
+    // из Safari 03.12.2026: окно 695 при «видно 391», позже — окно 570). Раз и навсегда запомненное «верим окну» во второй раз
+    // прятало бы клавиатуру от страницы: в облачной пробе меню через секунду возвращалось при открытой клавиатуре.
+    if (windowTells && tallest - window.innerHeight <= KEYBOARD_MIN && !(box && box.top + box.bottom > KEYBOARD_MIN)) windowTells = false;
     // Экран трогаем только во время работы с полем: с момента, когда курсор встал в поле, и до тех пор, пока клавиатура
     // не уедет совсем. Видимая часть сжимается и без нас — системный лист паролей, панели браузера, клавиатура, которая
     // ещё уходит, когда страница уже открывается заново, — и тогда экран стоит как стоял (Астамур, 02.12.2026:
     // «пляшет даже смайлик загрузки»).
     if (lowered) held = true; else if (!keyboardSeen()) held = false;
     const fit = inset = held && keyboardSeen() ? box : null;
+    beneath = underNow();
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (!fit) { nudge.top = nudge.bottom = 0; nudges = 0; }
     place();
     root.classList.toggle('happy-kb-seen', held && keyboardSeen());
   }
   function place() {             // числа, по которым встают слои, строка ввода и полоса
-    if (inset) {
+    if (inset && !beneath && layers().length) {
       root.style.setProperty('--happy-kb-top', inset.top + lost + nudge.top + 'px');
       root.style.setProperty('--happy-kb-bottom', inset.bottom + nudge.bottom + 'px');
     } else {
@@ -129,7 +144,7 @@
     // уходит, окно возвращается сразу, а видимая часть ещё какое-то время сообщает старые числа (проба Астамура
     // 02.12.2026: «окно 695 · видно 365» — экран на миг оставался сжатым, внизу была видна полоска).
     const shrunk = tallest - window.innerHeight > KEYBOARD_MIN;
-    if (shrunk) windowTells = true;
+    if (shrunk) windowTells = true;   // на время этой клавиатуры; сбрасывается в measure(), когда клавиатуры нет совсем
     if (windowTells) return shrunk;
     return !!box && box.top + box.bottom > KEYBOARD_MIN;
   }
@@ -138,16 +153,18 @@
   function slide(on) {
     if (on === lowered) return;
     lowered = on;
+    if (on) restY = window.scrollY; else backFor = null;
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
+    beneath = underNow();
     floor(on);
-    if (on) toEnd();
+    if (on) toEnd(); else unpad();
   }
 
   // ── цвет под страницей ──
   let strip = null, painted = [];
   function floor(on) {
-    const color = on && document.body ? floorColor() : '';
+    const color = on && document.body && !beneath && bare() ? floorColor() : '';
     if (strip && color === strip.style.backgroundColor) return;
     // Полоса ставится заново при каждой смене цвета: цвет у неё телефон читает в момент появления.
     strip?.remove();
@@ -172,9 +189,25 @@
     strip.style.backgroundColor = color;
     document.body.prepend(strip);
   }
+  // Цвет подкладываем, только когда у нижнего края видимой части виден сам фон приложения — открыт главный экран.
+  // Поверх лежит лист или другой слой (у него свой цвет), либо главного экрана с пометкой у приложения нет (Sport) —
+  // не трогаем: полоса цвета фона легла бы поперёк листа (проба Астамура 02.12.2026, Sport, лист замеров: «странный
+  // синий зазор» и в Safari, и со значка). Там зону под страницей телефон красит сам.
+  function bare() {
+    const main = layers()[0];
+    if (!main) return false;
+    const box = main.getBoundingClientRect();
+    let covered = 0;
+    for (const x of [0.1, 0.3, 0.5, 0.7, 0.9]) {
+      const top = document.elementsFromPoint(box.left + box.width * x, box.bottom - 2).find(el => el !== strip);
+      if (top && top !== root && top !== document.body && !main.contains(top)) covered++;
+    }
+    return covered < 3;
+  }
   function floorColor() {          // цвет фона страницы у нижнего края видимой части: среднее по пяти точкам
     const hidden = inset ? inset.bottom : 0;                     // клавиатура накрыла низ страницы — берём цвет там, где страница кончается на экране
-    for (const el of [document.body, root]) {
+    // Фон лежит на <body>, на слое .bg сразу под ним (так в Sport и у тем) или на <html>.
+    for (const el of [document.body, document.querySelector('body > .bg'), root].filter(Boolean)) {
       const image = getComputedStyle(el).backgroundImage, w = el.clientWidth || window.innerWidth, h = el.clientHeight || window.innerHeight;
       const sum = [0, 0, 0];
       let n = 0;
@@ -282,6 +315,7 @@
     clearTimeout(releaseTimer);
     fit(event.target);
     if (activeEditor()) begin();
+    if (lowered) floor(true);      // курсор перешёл в другое поле — оно может быть уже в листе
     schedule();
   });
   document.addEventListener('focusout', () => {
@@ -330,7 +364,7 @@
   // «было ровно, а сейчас все кнопки наверх поднимаются»). Поле на таких экранах телефон показывает сам.
   function layers() { return [...document.querySelectorAll('[data-happy-kb-frame]')]; }
   function frame() {
-    const list = inset ? layers() : [];
+    const list = inset && !beneath ? layers() : [];
     for (const el of framed) if (!list.includes(el)) el.classList.remove('happy-kb-frame');
     for (const el of list) el.classList.add('happy-kb-frame');
     framed = list;
@@ -394,6 +428,7 @@
     frame();
     if (!field) return;
     fit(field);
+    if (under(field, instant)) return;
     // Страница клавиатуры не видит (окно Claude): двигать нечего — кроме растущего поля, его держим в окне целиком:
     // низ окна там как раз и есть край клавиатуры.
     // Подтягиваем поле только на главном экране (он подогнан под видимую часть) и растущее поле; на листах и страницах
@@ -402,6 +437,115 @@
     if ((ours && (inset || tallest - window.innerHeight > 120)) || grows(field)) { const [top, bottom] = visible(); reveal(field, top, bottom, instant); }
   }
   function schedule() { if (!pending) pending = requestAnimationFrame(update); }
+
+  // ── раздел, который остаётся под клавиатурой (data-happy-kb-under) ──
+  // Раздел с прокруткой внутри — в Sport карточка тренировки и экран тренировки. Астамур, 03.12.2026, снимки из Safari:
+  // «если поле ввода внизу — некрасиво… если вверху, то всё норм». Поле внизу телефон сам толкает вверх до упора, раздел
+  // кончается ровно у края клавиатуры, а дальше Safari наши закреплённые слои не рисует. Поле вверху телефон почти не
+  // двигает — и раздел красиво уходит под пилюлю адреса и клавиатуру.
+  // Поэтому здесь телефон страницу не толкает совсем: курсор в поле ставим сами, с пометкой preventScroll (с ней Safari
+  // к полю не подъезжает — так в коде его движка, WKContentView _zoomToRevealFocusedElement; официального описания нет),
+  // а строку с полем поднимаем над клавиатурой прокруткой внутри раздела. Чтобы поднять можно было и последние строки, на
+  // время клавиатуры у области прокрутки добавляется место снизу — на ту высоту, что закрыта клавиатурой. Пока клавиатура
+  // не сообщила о себе, берём её прошлую высоту (в первый раз — 45 % окна): строка едет вверх вместе с клавиатурой.
+  // Во вложенном окне (окно просмотра Claude) страницу поднимает само приложение — там всё по-старому.
+  const direct = (() => { try { return window.self === window.top; } catch (_) { return false; } })();
+  let cutSeen = 0;                 // сколько окна закрыла клавиатура в прошлый раз
+  const padded = new Map();        // область прокрутки → как у неё было записано место снизу
+  function underOf(el) { return el?.closest?.('[data-happy-kb-under]') || null; }
+  function scrollerOf(field, area) {   // что прокручивается вокруг поля внутри раздела
+    for (let el = field.parentElement; el; el = el.parentElement) {
+      if (['auto', 'scroll'].includes(getComputedStyle(el).overflowY)) return el;
+      if (el === area) break;
+    }
+    return null;
+  }
+  function pad(scroller, extra) {
+    let was = padded.get(scroller);
+    if (!was) {
+      if (!extra) return;
+      was = { value: scroller.style.getPropertyValue('padding-bottom'), priority: scroller.style.getPropertyPriority('padding-bottom'),
+        base: parseFloat(getComputedStyle(scroller).paddingBottom) || 0, room: scroller.clientHeight };
+      padded.set(scroller, was);
+    }
+    // Место снизу не больше самой области: иначе область в гибкой раскладке вытянулась бы за свой раздел.
+    const value = was.base + Math.max(0, Math.min(extra, was.room - was.base - space(scroller))) + 'px';
+    if (scroller.style.getPropertyValue('padding-bottom') !== value) scroller.style.setProperty('padding-bottom', value, 'important');
+  }
+  function unpad(keep) {
+    for (const [scroller, was] of padded) {
+      if (scroller === keep) continue;
+      if (was.value) scroller.style.setProperty('padding-bottom', was.value, was.priority); else scroller.style.removeProperty('padding-bottom');
+      padded.delete(scroller);
+    }
+  }
+  // Телефон всё-таки вытолкнул страницу до упора (низ экрана — у самого края клавиатуры): так бывает, когда к полю
+  // перешли стрелками на полоске над клавиатурой, и может быть у значка на экране «Домой». Тогда раздел под клавиатурой
+  // не остаётся, и действует прежний порядок: главный экран подгоняется под видимую часть, зона под ним — цвета низа фона.
+  function pushed() { return !!inset && inset.bottom < 1 && inset.top >= 1; }
+  // Телефон страницу всё-таки сдвинул, хотя его просили не подъезжать (Sport, экран тренировки и лист упражнения —
+  // снимки Астамура 03.12.2026: «сдвиг 304 · снизу 0»). Возвращаем страницу на место, где она стояла до клавиатуры:
+  // раздел снова лежит под клавиатурой, а строку поднимаем прокруткой внутри него. Не больше трёх раз на одно поле,
+  // чтобы не спорить с телефоном без конца; не помогло — действует прежний порядок (pushed).
+  let restY = 0, backs = 0, backFor = null;
+  function back(field) {
+    if (backFor !== field) { backFor = field; backs = 0; }
+    if (!inset || inset.top < 1 || backs >= 3) return;
+    backs++;
+    window.scrollTo(window.scrollX, restY);
+    schedule();
+  }
+  function underNow() {            // курсор в поле такого раздела, и телефон страницу до упора не вытолкнул
+    if (!direct || !lowered || pushed()) return false;
+    const field = activeEditor(), area = field && underOf(field);
+    return !!area && !!scrollerOf(field, area);
+  }
+  function under(field, instant) {     // поле в таком разделе: место снизу и подъём над клавиатурой
+    const area = direct && lowered ? underOf(field) : null, scroller = area && scrollerOf(field, area);
+    if (!scroller) { unpad(); return false; }
+    back(field);
+    if (pushed()) {
+      unpad();
+      // Экрана с пометкой у приложения нет (Sport), а поле телефон не показал — просим показать его обычным способом.
+      if (!layers().length) {
+        const [top, bottom] = visible(), rect = field.getBoundingClientRect();
+        if (rect.top < top || rect.bottom > bottom) field.scrollIntoView({ block: 'nearest' });
+      }
+      return false;
+    }
+    unpad(scroller);
+    const [top, bottom] = visible();
+    // Сколько низа окна закрыто: клавиатура уже сообщила — берём её число; ещё нет — прошлую высоту (в первый раз 45 % окна).
+    const cut = inset ? inset.bottom : cutSeen || Math.round(root.clientHeight * 0.45);
+    pad(scroller, cut);
+    reveal(field, top, inset ? bottom : bottom - cut, instant);
+    return true;
+  }
+  // Курсор в поле такого раздела ставим сами — до того, как это сделает телефон. Поле уже с курсором не трогаем:
+  // второе касание ставит курсор в нужное место текста, как обычно.
+  document.addEventListener('mousedown', event => {
+    if (!direct || !phone() || event.button) return;
+    const target = event.target instanceof Element ? event.target : null;
+    const field = target && (target.closest('input, textarea') || target.closest('label')?.control);
+    if (!liftable(field) || field === document.activeElement) return;
+    event.preventDefault();
+    field.focus({ preventScroll: true });
+  }, true);
+  function liftable(field) {       // поле для текста в области прокрутки такого раздела
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return false;
+    if (field instanceof HTMLInputElement && !textInputTypes.has(field.type)) return false;
+    if (field.matches(':disabled, [readonly], [inputmode="none"]')) return false;
+    const area = underOf(field);
+    return !!area && !!scrollerOf(field, area);
+  }
+  // Курсор в такое поле ставит и само приложение (нажал «Свой тег» — появилось поле с курсором). Чтобы телефон не толкал
+  // страницу и тогда, просьба «не подъезжать» добавляется к любой постановке курсора в поле такого раздела — в одном
+  // месте, а не в каждом приложении. Где приложение само сказало, подъезжать или нет, — как оно сказало.
+  const focusField = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (options) {
+    if (direct && phone() && !(options && 'preventScroll' in options) && liftable(this)) return focusField.call(this, { ...options, preventScroll: true });
+    return focusField.apply(this, arguments);
+  };
 
   // ── поле растёт вместе с текстом ──
   const fitted = new WeakMap();    // поле → ширина, под которую подогнана высота
@@ -476,7 +620,8 @@
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
       shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset, nudge: [nudge.top, nudge.bottom],
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
-      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '' };
+      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '',
+      beneath, pageY: Math.round(window.scrollY), restY: Math.round(restY), backs };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };

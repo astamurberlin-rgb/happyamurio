@@ -19,10 +19,19 @@ function place(el,k){        // где стоит в видимой части: 
 }
 // Проба «одна полоса»: адрес с ?strip — основной цвет страницы не меняется, цвет под страницей задаёт только полоса.
 if(/[?&]strip\b/.test(location.search))document.documentElement.setAttribute('data-happy-kb-strip-only','');
+// Как курсор попал в поле и что было после: «мы» — курсор поставил общий код (телефон не должен подъезжать),
+// «телефон» — сам телефон; дальше — сколько раз после этого телефон сдвигал страницу.
+var how='—',ours=false,moves=0;
+document.addEventListener('mousedown',function(e){ours=e.defaultPrevented},false);
+document.addEventListener('focusin',function(e){var t=e.target;moves=0;how=(ours?'мы':'телефон')+' '+(t.type||t.tagName.toLowerCase())+(t.closest&&t.closest('[data-happy-kb-under]')?' в разделе':' вне раздела');ours=false},true);
+if(window.visualViewport)visualViewport.addEventListener('scroll',function(){if(visualViewport.offsetTop>1){moves++;how=how.replace(/ · сдвигов \d+$/,'')+' · сдвигов '+moves}});
 function nested(){try{return window.self!==window.top}catch(e){return true}}
 function draw(){
  var k=window.HappyKeyboard&&HappyKeyboard.state();
  if(!k){box.textContent='клавиатура: кода нет';return}
+ // Плашка стоит над клавиатурой и там, где числа --happy-kb-* на страницу не пишутся (нет главного экрана с пометкой — Sport).
+ var framed=!!document.querySelector('[data-happy-kb-frame]');
+ box.style.bottom='calc(var(--happy-kb-bottom,'+k.bottom+'px) + 150px)';
  var home=navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
  box.textContent=
   'окно '+k.window+' · видно '+k.visible+' · сдвиг '+k.shift+'\n'+
@@ -30,8 +39,9 @@ function draw(){
   'меню '+place(document.querySelector('.dock'),k)+'\n'+
   'строка ввода '+place(document.querySelector('.mlCompRow,.dc-compose'),k)+' из '+(k.seenAt?k.seenAt[1]-k.seenAt[0]:k.visible)+'\n'+
   'поле: '+(k.open?'да':'нет')+' · клавиатуру вижу: '+(k.seen?'да':'нет')+' · верю: '+(k.trusted?'да':'нет')+'\n'+
-  'экран подогнан: '+(k.held?'да':'нет')+' · поправка '+k.nudge[0]+' / '+k.nudge[1]+'\n'+
+  'экран подогнан: '+(!framed?'здесь не нужно':document.querySelector('.happy-kb-frame')?'да':k.seen?'нет, он под клавиатурой':'нет')+' · поправка '+k.nudge[0]+' / '+k.nudge[1]+'\n'+
   'цвет под страницей: '+(k.floor||'нет')+(document.documentElement.hasAttribute('data-happy-kb-strip-only')?' · одна полоса':'')+'\n'+
+  'под клавиатурой: '+(k.beneath?'да':'нет')+' · страница '+k.pageY+' из '+k.restY+' · возвращал '+k.backs+' · '+how+'\n'+
   (nested()?'во вложенном окне':'страница сама')+(home?' · значок':'')+(k.phone?'':' · не телефон');
 }
 function start(){document.body.appendChild(box);draw();setInterval(draw,250);
