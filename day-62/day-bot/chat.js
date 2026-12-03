@@ -946,8 +946,21 @@
           }},
           {name:'Нет',run:() => { bubble('Фраза осталась в чате.'); done(); }}
         ]);
+      } else if (DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
+        // Про будущее ничего не создаём и не пишем — только просим уточнить.
+        bubble('Не разобрал, какую отметку поставить. Уточни, пожалуйста.');
       } else {
-        bubble('Не разобрал, какую отметку поставить. Фраза осталась в чате.');
+        // Тупика нет (Астамур, 03.12.2026): уточнить или создать новую отметку.
+        const w = DayScaleWords.newScale;
+        const section = parsed.section || (home?.key ? DayChatMarks.sections(date).find(s => s.k === home.key) : null);
+        ask('Не разобрал, какую отметку поставить. Уточни, пожалуйста. Или хочешь создать новую отметку?', [
+          {name:w.createNew, run:() => {
+            if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+            createFlow({name:'', value:null, date, section, original, scaleFirst:false, tagAllowed:true});
+          }},
+          {name:w.note, run:() => DayChatText.handle('Запиши в заметку дня ' + date + ': ' + original, ask, bubble, null, null, button)},
+          {name:w.no, run:() => bubble('Хорошо, фраза осталась в чате.')}
+        ]);
       }
     }
     if (spoken === 'голова болит') {
@@ -1338,14 +1351,19 @@
         return true;
       };
     }
-    const scale = {name:w.kinds.scale, run:same(() => askName('шкалу', askRange))};
-    const tag = {name:w.kinds.tag, run:same(() => askName('отметку', () => plan.section ? makeTag(plan.section) : askTagSection()))};
+    // Название уже спросили в начале (фраза без зацепки) — второй раз не спрашиваем.
+    const named = !plan.name;
+    const toTag = () => plan.section ? makeTag(plan.section) : askTagSection();
+    const scale = {name:w.kinds.scale, run:same(() => named ? askRange() : askName('шкалу', askRange))};
+    const tag = {name:w.kinds.tag, run:same(() => named ? toTag() : askName('отметку', toTag))};
     // Название не пропускаем молча (Астамур, 03.12.2026): «Как назовём? Скажи название».
     function askName(what, then) {
       const keep = {name:'Оставить «' + spec.t + '»', run:same(then)};
-      step('Как назовём ' + what + '? Предлагаю «' + spec.t + '». Напиши или продиктуй своё название, или оставь это.', [keep, no], 'Не понял.', text => {
+      const prompt = spec.t ? 'Как назовём ' + what + '? Предлагаю «' + spec.t + '». Напиши или продиктуй своё название, или оставь это.' :
+        'Как назовём ' + what + '? Напиши или продиктуй название.';
+      step(prompt, spec.t ? [keep, no] : [no], 'Не понял.', text => {
         const said = DaySpeech.clean(text);
-        if (['да','оставь','так','так и назови','пусть так'].includes(said)) { pending = null; then(); return true; }
+        if (spec.t && ['да','оставь','так','так и назови','пусть так'].includes(said)) { pending = null; then(); return true; }
         if (w.sayNo.includes(said)) { pending = null; no.run(); return true; }
         let t = text.trim().replace(/^(?:назови|название|пусть будет|давай)\s+/iu, '').replace(/^[«"]|[»"]$/gu, '').trim();
         if (!t || t.split(/\s+/u).length > 4) return false;
@@ -1362,14 +1380,17 @@
     const offer = !plan.tagAllowed ? 'Можно создать шкалу «' + plan.name + '», она покажет, насколько сильно. Создать? Скажи «да» или выбери.' :
       'Можно создать новую отметку «' + plan.name + '»: шкалу — насколько сильно, или просто отметку — было или нет. Предлагаю ' +
       (plan.scaleFirst ? 'шкалу' : 'просто отметку') + '. Скажи «шкала» или «отметка», или выбери.';
-    step(ruDate(plan.date) + ' · Не нашёл, где это отметить. ' + offer, kinds.concat([note, no]),
+    const offerKinds = (intro, text) => step(intro + text, kinds.concat(named ? [no] : [note, no]),
       'Не понял.', text => {
         const said = DaySpeech.clean(text);
         const pick = w.sayScale.includes(said) || (!plan.tagAllowed && said === 'да') ? scale : plan.tagAllowed && w.sayTag.includes(said) ? tag :
-          w.sayNote.includes(said) ? note : w.sayNo.includes(said) ? no : null;
+          !named && w.sayNote.includes(said) ? note : w.sayNo.includes(said) ? no : null;
         if (!pick) return false;
         pending = null; pick.run(); return true;
       });
+    if (named) askName('новую отметку', () => offerKinds('', '«' + plan.name + '» можно сделать шкалой — насколько сильно, или просто отметкой — было или нет. ' +
+      'Предлагаю просто отметку. Скажи «шкала» или «отметка», или выбери.'));
+    else offerKinds(ruDate(plan.date) + ' · Не нашёл, где это отметить. ', offer);
     function askTagSection() {
       ask('В какой раздел её добавить?', DayChatMarks.sections(plan.date).map(s => ({name:s.t, run:same(() => makeTag(s))})).concat([no]));
     }
@@ -1595,7 +1616,8 @@
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
   field.oninput=()=>{send.disabled=!field.value.trim();};
   chat.querySelector('.dc-rules').onclick=()=>go('day-chat-rules');
-  function greet(){bubble('Это публичная бета. Для пробы используй вымышленные фразы. Например: «Утром было хорошее настроение».');}
+  // Приветствие убрано (Астамур, 03.12.2026): занимало пол экрана.
+  function greet(){}
   function reset(){
     lastCounter=null;lastMark=null;lastSaved=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
   }

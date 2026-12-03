@@ -172,7 +172,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       const before=persisted(), snapshot=JSON.stringify(docs);
       const shown=grab().length;
       await respond(input);
-      const first={reply:scaling||listing||deleting||helping?grab().slice(shown):grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
+      const first={reply:grab().slice(shown),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
       if(setup)continue;
       id++;
       const result={...changes(before,first),wrote:first.wrote};
