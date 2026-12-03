@@ -1086,6 +1086,116 @@
     processPhrase(text, iso === todayISO() ? new Date() : clock);
   }
 
+
+  /* Несколько тегов одной фразой, снять, заменить, «какие теги отмечены» (Астамур, 03.12.2026).
+     Чат открыт из раздела — теги этого раздела; раздел назван во фразе — его теги; иначе теги всех разделов дня. */
+  function tagList(answer) {
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    if (DaySpeech.dateHints(spoken, DayScaleWords).some(h => h !== 'today')) return false;
+    const date = home?.date || todayISO();
+    if (DayChatMarks.available(date)) return false;
+    const all = [...DayChatMarks.sections(date), DayChatMarks.current()];
+    const route = DaySpeech.target(spoken, DayChatMarks.sections(date), DayScaleWords);
+    if (route.targets.length > 1 || (route.targets.length && !route.targets[0])) return false;
+    const place = route.targets[0] || (home ? (home.key ? all.find(s => s.k === home.key) : DayChatMarks.current()) : null);
+    const scope = place ? [place] : all;
+    const rows = scope.flatMap(section => (section.tags || []).map(tag => ({section, tag})));
+    const text = DaySpeech.without(route.text, DayScaleWords.dates.today);
+    const plan = DayTagSpeech.command(text, rows);
+    if (!plan) return false;
+    if (answer.trim().endsWith('?') && !['marked','available'].includes(plan.action)) return false;
+    const owner = DayData.account.current()?.uid;
+    const marked = DayChatMarks.tagsOf(date).filter(r => scope.some(s => s.k === r.section.k));
+    const isOn = row => marked.filter(m => m.section.k === row.section.k && m.tag === row.tag);
+    const lines = (box, list, prefix = '') => {
+      for (const row of list) { const line = document.createElement('strong'); line.textContent = prefix + row.section.t + ' → ' + row.tag; box.append(line); }
+    };
+    if (plan.action === 'marked') {
+      if (!marked.length) { bubble(ruDate(date) + ' · ' + (place ? '«' + place.t + '»: теги' : 'Теги') + ' не отмечены.'); return true; }
+      const box = bubble('Отмечено · ' + ruDate(date));
+      lines(box, marked);
+      return true;
+    }
+    if (plan.action === 'available') {
+      if (!rows.length) { bubble(place ? 'В «' + place.t + '» нет тегов.' : 'Тегов в разделах нет.'); return true; }
+      const free = rows.filter(r => !isOn(r).length);
+      const names = rows.map(r => (place ? '' : r.section.t + ' → ') + r.tag + (isOn(r).length ? ' ✓' : ''));
+      const prompt = (place ? 'Теги «' + place.t + '»: ' : 'Теги: ') + names.join(', ') + '.' + (free.length ? ' Нажми, чтобы отметить.' : '');
+      if (!free.length) { bubble(prompt); return true; }
+      ask(prompt, free.map(row => ({name:place ? row.tag : row.section.t + ' → ' + row.tag, run:() => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        chooseTags(date, {groups:[{choices:[row]}]}, DayChatMarks.sections(date));
+      }})));
+      return true;
+    }
+    // Одно название в нескольких разделах без открытого раздела — прежние правила с вопросом.
+    const pick = (groups, onlyMarked) => {
+      const out = [];
+      for (const group of groups) {
+        const list = onlyMarked ? group.filter(r => isOn(r).length) : group;
+        if (list.length > 1 || (!onlyMarked && group.length > 1)) return null;
+        if (list.length) out.push(list[0]);
+      }
+      return out;
+    };
+    if (!place) {
+      const counters = [...DayChatMarks.counters(), ...DB.counters].map(c => DaySpeech.clean(c.t));
+      if (plan.action !== 'mark' && rows.some(r => counters.some(c => c.includes(DaySpeech.clean(r.tag)) && DaySpeech.has(text, r.tag)))) return false;
+    }
+    const drop = list => {
+      const receipts = [];
+      for (const row of list) for (const one of isOn(row)) receipts.push(DayChatMarks.removeTag(date, one));
+      return receipts;
+    };
+    if (plan.action === 'mark') {
+      const list = pick(plan.groups, false);
+      if (!list) return false;
+      lastCounter = null;
+      chooseTags(date, {groups:list.map(row => ({choices:[row]}))}, DayChatMarks.sections(date));
+      return true;
+    }
+    if (plan.action === 'unmark' || plan.action === 'clear') {
+      const list = plan.action === 'clear' ? marked : pick(plan.groups, true);
+      if (!list) return false;
+      const missing = plan.action === 'clear' ? [] : plan.groups.filter(g => !g.some(r => isOn(r).length)).map(g => g[0].tag);
+      if (!list.length) {
+        bubble(plan.action === 'clear' ? ruDate(date) + ' · ' + (place ? '«' + place.t + '»: теги' : 'Теги') + ' не отмечены.' :
+          'Сегодня ' + (missing.length > 1 ? 'не отмечены: ' : 'не отмечен тег ') + missing.map(t => '«' + t + '»').join(', ') + '. Ничего не снял.');
+        return true;
+      }
+      const receipts = plan.action === 'clear' ? list.map(row => DayChatMarks.removeTag(date, row)) : drop(list);
+      lastSaved = null;
+      const box = bubble('Снято · ' + ruDate(date));
+      lines(box, list);
+      if (missing.length) { const line = document.createElement('strong'); line.textContent = 'Не было отмечено: ' + missing.join(', '); box.append(line); }
+      undoButton(box, receipts, 'Отменено · ' + ruDate(date));
+      return true;
+    }
+    if (plan.action === 'swap') {
+      const off = pick(plan.remove, true), on = pick(plan.add, false);
+      if (!off || !on) return false;
+      if (!off.length) {
+        ask('Сегодня не отмечено: ' + plan.remove.map(g => '«' + g[0].tag + '»').join(', ') + '. Отметить ' + on.map(r => '«' + r.tag + '»').join(', ') + '?', [
+          {name:'Отметить', run:() => chooseTags(date, {groups:on.map(row => ({choices:[row]}))}, DayChatMarks.sections(date))},
+          {name:'Не надо', run:() => bubble('Ничего не записал.')}
+        ]);
+        return true;
+      }
+      const receipts = drop(off);
+      try {
+        const saved = DayChatMarks.saveTags(date, on);
+        if (saved.undo) receipts.push(saved);
+      } catch (e) { for (const r of [...receipts].reverse()) r.undo(); throw e; }
+      lastSaved = {kind:'tags', date, rows:on.map(({section,tag}) => ({section,tag}))};
+      const box = bubble('Заменено · ' + ruDate(date));
+      lines(box, off, 'Снято: ');
+      lines(box, on, 'Отмечено: ');
+      undoButton(box, receipts, 'Отменено · ' + ruDate(date));
+      return true;
+    }
+    return false;
+  }
+
   function submit(text, chosen = null) {
     const answer = text.trim();
     if (!answer || savingQuantity) return;
@@ -1095,6 +1205,9 @@
     clear.hidden = false; field.value = ''; send.disabled = true;
     bubble(answer, true);
     let day = null;
+    if (!chosen) {
+      try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
+    }
     if (!chosen && !answer.endsWith('?') && !DayChatText.isCommand(answer)) {
       try { if (eraseOrMove(answer)) return; } catch (e) { bubble(e.message); return; }
       try { day = otherDay(answer); } catch (e) { day = null; }
