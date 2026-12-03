@@ -62,7 +62,7 @@ window.MealBotWords=(function(){
     var strong=hasMk||hasRem||hasPl, m;
     /* «пышка — это пончик», «пышка значит пончик» */
     m=new RegExp('^([а-яё-]+(?: [а-яё-]+)?) (?:— )?(?:'+D.is_words+')(?: — )?(?: это)? (.+)$').exec(s);
-    if(m&&m[1]!=='это'&&!/\d/.test(m[2])) return {x:m[1],y:m[2],strong:strong,mk:hasMk,how:'is'};
+    if(m&&m[1]!=='это'&&!/\d/.test(m[2])&&(strong||words(m[2]).length<=(D.max_words_y||2))) return {x:m[1],y:m[2],strong:strong,mk:hasMk,how:'is'};
     /* «пышкой я называю пончик», «я называю курицу курой», «обычно я курицу называю курой» */
     var C=D.call;
     m=new RegExp('^(?:(?:я|мы) )?(?:обычно |всегда |так )?(?:(?:я|мы) )?'+C+' ([а-яё-]+) ([а-яё-]+)$').exec(s)

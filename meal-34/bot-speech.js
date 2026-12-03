@@ -191,6 +191,7 @@ var MealSpeech=(function(){
   function prepare(raw){
     if(!D) return raw;
     var s=' '+nz(raw).replace(/[«»"“”]/g,' ').replace(/\s+/g,' ').trim()+' ', keep=[], NV=D.named_volumes||{}, N=D.numbers||{};
+    s=s.replace(new RegExp(D.weighed_join,'g'),'$1 с ');
     /* дробь цифрами: «кефир 2/3 стакана» — 0,67 стакана, «1 1/2 стакана» — 1,5; только правильная дробь со знаменателем 2–10 (03.12.2026) */
     s=s.replace(/(^|\s)(?:(\d{1,2})\s+)?(\d)\s*\/\s*(\d{1,2})(?=\s|[,.;!?]|$)(?!\s*\/)/g,function(m,a,w,n,d){ n=+n; d=+d; if(!(d>=2&&d<=10&&n>=1&&n<d)) return m;
       var v=(w?+w:0)+n/d; return a+String(Math.round(v*100)/100).replace('.',',') });
@@ -459,6 +460,37 @@ var MealSpeech=(function(){
       r.forms.forEach(function(f){ var k=f.split(' ').length, h=w.slice(0,k).join(' '); if(k<=w.length&&w.length-k<=1&&sameWords(f,h)&&hit.indexOf(h)<0) hit.push(h) }) });
     return hit.length?hit:null;
   }
+  var CI=D&&D.cooked_intake, methods={};
+  if(CI) Object.keys(CI.methods).forEach(function(method){
+    CI.methods[method].forEach(function(verb){ methods[nz(verb)]=method })
+  });
+  // Only a short description of the dish and a distinct personal portion.
+  // Another food after the intake verb belongs to the ordinary dictation parser.
+  function cookedIntake(raw){
+    if(!CI) return null;
+    var t=nz(raw).trim().replace(/[.!]+$/,'');
+    if(/[?;:]/.test(t)) return null;
+    var ate=new RegExp('(?:^|[, ]+)(?:и +)?(?:я +)?('+CI.intake+')(?=$|[, ])');
+    var done=ate.exec(t), condition=new RegExp(' '+CI.condition+'(?=$|[, ])');
+    if(done&&condition.test(t)) return {text:t.replace(condition,'')};
+    var left=(done?t.slice(0,done.index):t).replace(/^я /,'').trim().split(/ +/);
+    var method=methods[left[0]]?methods[left.shift()]:methods[left[left.length-1]]?methods[left.pop()]:null;
+    if(!method||!left.length||left.length>5) return null;
+    var food=left.join(' '), amount=done?t.slice(done.index+done[0].length).trim():'';
+    var count=function(s){return CARDRE?s.replace(CARDRE,function(m,a,n){return a+numberRun(n)}):s};
+    var measured=count(' '+amount+' ').trim().split(/ +/);
+    if(!done&&(left.length>2||/\d/.test(count(' '+food+' ')))) return null;
+    if(!/^[-а-я0-9 ]+$/.test(food)||/(?:^| )(?:и|не|на|для|в)(?: |$)/.test(food)) return null;
+    var share=new RegExp(CI.fraction).test(amount);
+    if(amount&&!share&&!measured.every(function(w){return /^\d+(?:[.,]\d+)?$/.test(w)||/^(?:г|гр|мл|кг|грамм[а-я]*)$/.test(w)||!!U2[w]})) return null;
+    var genericFood=generic(food), implied=new RegExp(CI.self_prepared).test(food)||
+      genericFood&&genericFood.search&&nz(genericFood.search).includes(nz(method).slice(0,4));
+    if(done&&method==='запечённый'&&implied) return null;
+    var counted=count(' '+food+' ').trim().match(/^(\d+) (.+)$/);
+    var dish=implied||method==='готовый'?food:counted?counted[1]+' '+method+' '+counted[2]:method+' '+food;
+    if(!done||share) return {food:dish,prompt:share?CI.fraction_prompt:CI.quantity_prompt};
+    return {text:(dish+' '+amount).trim()};
+  }
   /* «готовлю суп на четверых» — рецепт, а не съеденная порция */
   function recipe(raw){
     if(!D) return null;
@@ -471,7 +503,7 @@ var MealSpeech=(function(){
     return e?{id:e.id,history:new RegExp(e.history),search:e.default_search||null,ask:!!e.ask,options:e.ask_options||(e.first_search?[e.first_search]:[])}:null;
   }
   build();
-  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
+  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, cookedIntake:cookedIntake, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
     wordForms:function(){ return (D&&D.dish_word_forms)||[] }, advice:function(){ return (D&&D.dish_advice)||null }, recipe:recipe, generic:generic, composite:composite, partAs:partAs, missing:missing, similarKind:similarKind, pin:pin, eaten:eaten, weighed:weighed, cooked:cooked, unitKnown:function(t){ return U2[t]||null }, choice:function(){ return CHOICE },
     otherEater:function(){ return D&&D.other_eater },
     on:function(v){ active=!!v }, isOn:function(){ return active },
