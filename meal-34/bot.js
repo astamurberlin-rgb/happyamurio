@@ -2954,7 +2954,19 @@ var MealBot=(function(){
     var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'').replace(/,/g,' ').replace(/\s+/g,' ');
     var C=recipeQuestion, pantryText=o.replace(actRx(C.pantry_clause),'');
     var suggestion=actRx(C.from_pantry).exec(pantryText)||actRx(C.from_ingredient).exec(pantryText)||actRx(C.pantry_order).exec(pantryText);
-    if(suggestion) return advice(S,'что приготовить из '+suggestion[1]+(suggestion[2]||''));
+    if(suggestion){
+      var previousMenu=S.adv;
+      var offer=advice(S,'что приготовить из '+suggestion[1]+(suggestion[2]||''));
+      var menu=S.adv, ingredients=menu&&menu.want&&menu.want.ings;
+      if(!offer||menu===previousMenu||!ingredients||ingredients.length<2)return offer;
+      var settings=SP.advice();
+      menu.list=menu.list.filter(function(dish){
+        var known=ingsIn(settings,(dish.comps||[]).join(' '));
+        return ingredients.every(function(ingredient){return known.includes(ingredient)})
+      });
+      menu.shown=0;
+      return advShow(S,settings,true)
+    }
     o=o.replace(actRx(C.polite),'рецепт ').replace(actRx(C.modal_end),'рецепт $1');
     var ingredients=actRx(C.ingredients_lead).exec(o)||actRx(C.ingredients_end).exec(o);
     if(ingredients)o='рецепт '+ingredients[1];
