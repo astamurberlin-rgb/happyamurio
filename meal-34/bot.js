@@ -3573,6 +3573,9 @@ var MealBot=(function(){
       else { var cust=String(raw).replace(/^\s*(нет|не|неа)[,.!\s]+/i,'').replace(/^\s*(давай|лучше|пусть|запиши)\s+/i,''); if(SP) cust=SP.prepare(cust);
         OFP=ofr.parts; var cu=core(cust), good=cu.lines.filter(function(l){ return l.fid&&l.explicit&&!l.ask&&l.g>0 });
         if(good.length&&good.length===cu.lines.length) memSet(ofr.key,good.map(function(l){ return {fid:l.fid,q:l.q,u:l.u,g:l.g} }),ofr.n);
+        /* Meal 34.52 · «фасоль с киноа 200 г» → «нет, с рисом» — меняется только часть после «с»: фасоль с рисом (Астамур, 02.12.2026) */
+        var withP=/^\s*(?:с|со)\s+\S/i.test(cust)&&/\s(?:с|со)\s+\S/.test(ofr.src)&&ofr.raw.indexOf(ofr.src)>=0?ofr.src.replace(/\s(?:с|со)\s+[^\d,]*?(?=\s*\d|\s*$)/,' '+cust.trim()):null;
+        if(withP){ OFP=null; return handle(chat,S,{kind:'text',text:ofr.raw.replace(ofr.src,withP),eaten:ofr.eaten||undefined,calendarMeal:ofr.meal||undefined}) }
         raw=ofr.raw.indexOf(ofr.src)>=0?ofr.raw.replace(ofr.src,cust.trim()):cust; if(ofr.meal&&!hasMeal(raw)) raw='на '+sec(ofr.meal).t+' '+raw; prepped=true; EATEN=!!ofr.eaten; WEIGHED=!!ofr.weighed; LEFT=ofr.left||null }
     }
     if(m.kind!=='photo'&&!prepped){
@@ -3674,6 +3677,10 @@ var MealBot=(function(){
     var opq=typeof MealOwnProduct!=='undefined'&&!m.inbox&&MealOwnProduct.request(bare);
     if(opq&&opq.dish) return p('Своё блюдо собирается в чате «Рецепт»: продиктуй состав, например «салат: огурец 150 г, помидоры 200 г, ложка масла», и сохрани в «Мои рецепты».')+chips([['recipechat:x','Открыть «Рецепт»']]);
     if(opq&&opq.how&&typeof MealOwnProductFlow!=='undefined'&&MealOwnProductFlow) return p('Могу завести прямо здесь: спрошу название, калории и БЖУ с упаковки и вес штуки. Ещё — в «Библиотеке», кнопка «Создать свой продукт».')+chips([['st:own:@start','Завести продукт']]);
+    /* Meal 34.52 · «рис вместо гречки», «да не, рис вместо гречки, гречки не было» — новое названо первым; если рис только что добавлен
+       поправкой «нет, рис», эта порция убирается, а рис встаёт на место гречки с её весом (Астамур, 02.12.2026) */
+    var rv=!m.inbox&&bare.match(/^(?:(?:да|ну|ой|нет|не|так)[\s,.!]+)*([а-яё][^,]*?)\s+вместо\s+([а-яё][^,]*?)(?:\s*[,.!].*)?$/);
+    if(rv&&!/\?/.test(raw)&&!/(^|\s)(можно|могу|нельзя|чем|что|какой|какая|какое|лучше)(\s|$)/.test(rv[1])&&findItem(rv[2])){ var ri=insteadText(S,rv[1],rv[2]); if(ri) return ri }
     var rp=bare.match(/^(?:замени|поменяй|исправь|перепиши|переделай)\s+(.+?)\s+на\s+(.+)$/)||bare.match(/^вместо\s+(.+?)\s+(?:запиши\s+|был[аио]?\s+|пил\S*\s+|ел\S*\s+)?(.+)$/)||bare.match(/^(?:нет\s*,?\s*)?не\s+(.+?)\s*,?\s+а\s+(.+)$/)||bare.match(/^(?:у\s+)?(.+?)\s+(?:было\s+|была\s+)?не\s+[\d.,]+\s*[а-я]*\s*,?\s+а\s+(.+)$/);
     if(rp){ var rr=replaceCmd(S,rp[1],rp[2]); if(rr) return rr }
     var del=bare.match(/^(удали|убери|сотри)\s+(.+)$/);
@@ -3843,6 +3850,11 @@ var MealBot=(function(){
     /* блюда «А с Б» нет в базе, а части понятны: не спрашиваю «что именно?» — предлагаю записать по отдельности; пока человек не ответил, ничего не пишу */
     if(m.kind!=='photo'){
       var allEn=ready.concat(asks), cpL=[]; allEn.forEach(function(en){ var cp=en.line.comp; if(cp&&!cp.ok&&cpL.indexOf(cp)<0) cpL.push(cp) });
+      /* Meal 34.52 · «фасоль с киноа 200 г» — у части нет обычной меры («фасоль»), но вес всего блюда назван: часть делит его с остальными,
+         а не уходит в вопрос «сколько?», пока весь вес достаётся второй части (Астамур, 02.12.2026) */
+      if(!m.noAsk) cpL.forEach(function(cp){ if(!cp.total||cp.totDone||cp.lines.length<2) return;
+        var qa=cp.lines.filter(function(l){ return l.ask==='qty'&&l.fid&&l.g>0&&!l.count&&!l.explicit });
+        if(qa.length&&qa.length<cp.lines.length&&cp.lines.every(function(l){ return qa.indexOf(l)>=0||l.fid&&l.g>0&&(!l.ask||l.ask==='meal') })) qa.forEach(function(l){ l.ask=null }) });
       var cp0=cpL.filter(function(cp){ return cp.lines.length>1&&cp.lines.every(function(l){ return l.fid&&l.g>0&&(!l.ask||l.ask==='meal') }) })[0];
       if(cp0) splitTotal(cp0);   // части стали понятны только сейчас («творог» — какой?): названный вес всего блюда — тот же
       if(cp0&&m.noAsk) cp0=null;   // старая диктовка шортката: не предлагать, части уйдут в «не записал» (30.11.2026)
@@ -5174,6 +5186,9 @@ var MealBot=(function(){
       /* «нет, гречки 150» после «гречка и масло» — поправка той записи, о которой сказано, а не последней */
       var cL=S.commits.filter(function(c){ return !c.undone&&c.add.indexOf(ad)>=0 })[0], rt=tokensOf(r);
       var named=cL&&fid&&cL.add.filter(function(a){ return a!==ad&&day(a.date).items.indexOf(a.item)>=0&&(a.item.fid===fid||rt.length&&headOk(a.item.fid,rt)) })[0];
+      /* Meal 34.52 · «нет, рис» после «200 г гречки и два яйца» — не сказано, что менять: рис добавляется, кнопки «Вместо: …» (Астамур, 02.12.2026) */
+      var live=cL?cL.add.filter(function(a){ return !a.hide&&day(a.date).items.indexOf(a.item)>=0 }):[];
+      if(!named&&fid&&live.length>1&&!(x.fid===fid||rt.length&&headOk(x.fid,rt))) return addInstead(S,live,rest);
       if(named&&!(x.fid===fid||rt.length&&headOk(x.fid,rt))){
         ad=named; l=ad.line; x=ad.item;
         if(n.explicit){ if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
@@ -5191,6 +5206,30 @@ var MealBot=(function(){
     return null;
   }
 
+  /* Meal 34.52 · «нет, рис» после нескольких продуктов — рис отдельной записью, а под ней кнопки «Вместо: гречка 200 г», «Вместо: яйцо 2 шт» */
+  function addInstead(S,live,txt){
+    var n0=S.commits.length, h; NEST++; try{ h=handle(CH.meal,S,{kind:'text',text:txt,eaten:true}) } finally { NEST-- }
+    var c=S.commits.length>n0?S.commits[S.commits.length-1]:null, a=c&&!c.undone&&c.add.length===1?c.add[0]:null;
+    if(!a) return h;
+    var t0=live[0].item; if(a.date===live[0].date){ ['sec','t','tm'].forEach(function(k){ if(t0[k]!=null) a.item[k]=t0[k]; else delete a.item[k] }); touch() }
+    S.instead={commit:c.id,fid:a.item.fid,targets:live};
+    return h+p(window.HappyMealSpeechData.diary_corrections.instead_hint)+chips(live.map(function(t,i){ var nm=String(foodName(t.line)).split(/,\s|\(|—/)[0].trim().toLowerCase(), k=(S.commits.filter(function(cc){ return cc.add.indexOf(t)>=0 })[0]||{add:[]}).add.filter(function(b){ return b.line===t.line&&day(b.date).items.indexOf(b.item)>=0 }).length;
+      var q=t.item.u==='г'||t.item.u==='мл'?fmt(t.item.g)+' г':fmt(t.item.q*k)+' '+t.item.u; return ['instead:'+i,'Вместо: '+nm+' '+q] }));
+  }
+  /* кнопка «Вместо: гречка» или «рис вместо гречки» после addInstead: добавленная порция убирается, рис встаёт на место гречки с её весом */
+  function insteadDo(S,target,qty){
+    var st=S.instead; S.instead=null;
+    if(st&&st.fid===qty.fid){ var c=S.commits.filter(function(x){ return x.id===st.commit })[0]; if(c&&!c.undone) undo(S,c) }
+    if(!target||day(target.date).items.indexOf(target.item)<0) return p('Этой записи уже нет. Ничего не менял.');
+    var x=target.item; if(!qty.explicit&&x.u!=='г'&&x.u!=='мл'){ x.q=x.g; x.u='г' } else if(qty.explicit){ x.q=qty.q; x.u=qty.u }
+    return swapTo(S,target,qty.fid);
+  }
+  function insteadText(S,to,what){
+    var u=understand(fixes(' '+to+' ')), n=u.lines.length===1?u.lines[0]:null, nf=n&&(n.fid||n.alts[0]); if(!nf) return null;
+    var st=S.instead, tg=st&&st.targets.filter(function(t){ return day(t.date).items.indexOf(t.item)>=0&&headOk(t.item.fid,tokensOf(what)) })[0];
+    if(tg) return insteadDo(S,tg,{fid:nf,explicit:n.explicit,q:n.q,u:n.u});
+    return replaceCmd(S,what,to);
+  }
   /* поправка части блюда «А с Б» запоминается: в следующий раз блюдо запишется уже с ней */
   function learn(l){
     var cp=l&&l.comp; if(!cp||!cp.key||!cp.lines) return;
@@ -5287,6 +5326,7 @@ var MealBot=(function(){
       return nightTime(S,nc,nt);
     }
     if(a[0]==='sugar') return removeCoffeeSugar(S,{text:'нет, не надо сахар'},a.slice(1).join(':'));
+    if(a[0]==='instead'){ var st=S.instead, tg=st&&st.targets[+a[1]]; if(!tg) return p('Эту запись уже не поменять. Скажи, например: «рис вместо гречки».'); return insteadDo(S,tg,{fid:st.fid,explicit:false}) }
     if(a[0]==='rmi'){ var rx=(S.rmList||[])[+a[1]]; if(!rx||day(cd()).items.indexOf(rx)<0) return p('Этой записи уже нет.'); S.rmList=null; return removeItem(S,rx) }
     if(a[0]==='undo'){ var c=S.commits.filter(function(x){ return x.id===a[1] })[0]; if(!c||c.undone) return;
       h=undo(S,c)?p(c.msg||(c.del?'Вернул запись.':'Отменил. Этих записей в дневнике больше нет.')):null }
