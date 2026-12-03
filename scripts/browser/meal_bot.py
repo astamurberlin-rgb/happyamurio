@@ -114,7 +114,10 @@ with sync_playwright() as p:
         if s.get("fav"): page.evaluate(FAV, s["fav"])
         if s.get("chip"): page.evaluate(CHIP, s["chip"])
         html, asked = "", False
-        for m in s["msgs"]:
+        before_question = None
+        for step_index, m in enumerate(s["msgs"]):
+            if s.get("read_only") and step_index == len(s["msgs"]) - 1:
+                before_question = page.evaluate(RECS)
             if isinstance(m, dict):
                 r = page.evaluate(TAP, [m["tap"], m.get("rendered", False)])
                 if r.get("missing"): continue
@@ -127,6 +130,8 @@ with sync_playwright() as p:
         if s.get("rendered_reply"):
             html = page.evaluate("(h)=>MealBot.renderGroups(D,h)", html)
         verdict, why = judge(s, recs, asked, html)
+        if before_question is not None and (before_question != recs or r.get("pend") or r.get("ask")):
+            verdict, why = "ошибка", "вопрос изменил дневник или открыл черновик"
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})
         if verdict == "ошибка": bad.append("%s: %s — %s" % (s["id"], why, "; ".join(out["rows"][-1]["records"])[:160]))
         if own_units is not None: page.evaluate("(u)=>{DB.units=JSON.parse(u);rebuildLib();return true}", own_units)
