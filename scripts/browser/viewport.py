@@ -3,7 +3,7 @@ import sys
 
 from common import BASE, finish, launch, phone, sync_playwright
 
-FULL_HEIGHT, TOP_INSET, BOTTOM_INSET = 852, 59, 34
+FULL_HEIGHT, TOP_INSET, BOTTOM_INSET, DOCK_INSET_MAX = 852, 59, 34, 23
 results, checks = {}, []
 with sync_playwright() as playwright:
     browser = launch(playwright)
@@ -23,8 +23,10 @@ with sync_playwright() as playwright:
                 "titleTop": title.evaluate("el => el.getBoundingClientRect().top"),
                 "dockGap": dock.evaluate("el => visualViewport.offsetTop + visualViewport.height - el.getBoundingClientRect().bottom"),
             }
-            checks.append((f"{app} ({name}): под меню 8 пикселей плюс безопасная зона",
-                           abs(measurements[name]["dockGap"] - (8 + bottom)) < 1))
+            # Меню на iPhone с полоской «домой» опущено: безопасной зоны берётся не больше 23 (Day 61.24 · Meal 34.27 ·
+            # Sport 45.19, 26.11.2026) — снизу 31, без полоски 8.
+            checks.append((f"{app} ({name}): под меню 8 пикселей плюс безопасная зона, но зоны не больше 23",
+                           abs(measurements[name]["dockGap"] - (8 + min(DOCK_INSET_MAX, bottom))) < 1))
         shift = measurements["full"]["titleTop"] - measurements["tab"]["titleTop"]
         checks.append((f"{app}: верхний край заголовка смещается на одну безопасную зону", abs(shift - TOP_INSET) < 1))
         if app in ("day", "meal"):
@@ -35,7 +37,7 @@ with sync_playwright() as playwright:
             gap = dock.evaluate("el => visualViewport.height - el.getBoundingClientRect().bottom")
             measurements["shortRoot"] = {"appBottom": app_bottom, "dockGap": gap}
             checks.append((f"{app}: экран и меню доходят до своих мест в видимом окне",
-                           abs(app_bottom - FULL_HEIGHT) < 1 and abs(gap - (8 + BOTTOM_INSET)) < 1))
+                           abs(app_bottom - FULL_HEIGHT) < 1 and abs(gap - (8 + min(DOCK_INSET_MAX, BOTTOM_INSET))) < 1))
         if app == "meal":
             paint = page.evaluate("""() => ({
                 root: getComputedStyle(document.documentElement).backgroundColor,
