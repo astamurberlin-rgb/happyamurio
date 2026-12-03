@@ -18,6 +18,8 @@
                                  вход, профиль, цели) не сжимаются: поле на них телефон показывает сам;
      data-happy-grow           — поле растёт с текстом до max-height из стилей;
      data-happy-kb-end         — переписка: держать у последнего сообщения;
+     data-happy-kb-frame="under" + data-happy-kb-bar на строке ввода — чат Meal: пока курсор в строке ввода,
+                                 главный экран не сжимается и уходит под клавиатуру, строка ввода стоит над ней;
      data-happy-kb-under       — раздел с прокруткой внутри, который остаётся под клавиатурой целиком: телефон страницу
                                  не толкает, строку с полем поднимает над клавиатурой сам код (Sport: карточка и экран
                                  тренировки).
@@ -60,6 +62,9 @@
   let held = false;              // идёт работа с полем: экран можно подгонять под видимую часть
   let inset = null;              // под что экран подогнан сейчас: {top, bottom} или ничего
   let windowTells = false;       // здесь клавиатура сжимает само окно
+  let stay = false;              // главный экран с пометкой data-happy-kb-frame="under" остаётся под клавиатурой, курсор в строке ввода
+  let loweredAt = 0;             // когда курсор встал в поле
+  const GUESS_MS = 1500;         // столько ждём числа клавиатуры, пока строка ввода стоит по прошлой высоте
   let beneath = false;           // курсор в поле раздела, который остаётся под клавиатурой (data-happy-kb-under): экран не сжимаем
   const nudge = { top: 0, bottom: 0 };   // поправка: на сколько слой встал мимо видимой части
   let nudges = 0;                // сколько раз поправляли за эту клавиатуру (чтобы не гоняться за числами без конца)
@@ -124,14 +129,26 @@
     // «пляшет даже смайлик загрузки»).
     if (lowered) held = true; else if (!keyboardSeen()) held = false;
     const fit = inset = held && keyboardSeen() ? box : null;
-    beneath = underNow();
+    const was = beneath;
+    stay = stays();
+    beneath = stay || underNow();
+    if (was !== beneath && lowered) floor(true);   // телефон сдвинул страницу, вернуть не вышло — прежний порядок, с цветом под страницей
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (!fit) { nudge.top = nudge.bottom = 0; nudges = 0; }
     place();
     root.classList.toggle('happy-kb-seen', held && keyboardSeen());
   }
   function place() {             // числа, по которым встают слои, строка ввода и полоса
-    if (inset && !beneath && layers().length) {
+    root.classList.toggle('happy-kb-under', stay);
+    if (stay) {
+      // Главный экран остаётся под клавиатурой: верх на месте, строка ввода встаёт над клавиатурой. Пока клавиатура не
+      // сообщила о себе, берём её прошлую высоту (в первый раз — 45 % окна), чтобы строка ехала вверх вместе с ней.
+      // Клавиатура сжала само окно (встроенное окно другого приложения) — строка ввода уже у его нижнего края, угадывать нечего.
+      const waiting = !inset && performance.now() - loweredAt < GUESS_MS && tallest - window.innerHeight <= KEYBOARD_MIN;
+      const bottom = inset ? inset.bottom : waiting ? cutSeen || Math.round(root.clientHeight * 0.45) : 0;
+      root.style.setProperty('--happy-kb-top', '0px');
+      root.style.setProperty('--happy-kb-bottom', bottom + 'px');
+    } else if (inset && !beneath && layers().length) {
       root.style.setProperty('--happy-kb-top', inset.top + lost + nudge.top + 'px');
       root.style.setProperty('--happy-kb-bottom', inset.bottom + nudge.bottom + 'px');
     } else {
@@ -156,7 +173,10 @@
     if (on) restY = window.scrollY; else backFor = null;
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
-    beneath = underNow();
+    if (on) { loweredAt = performance.now(); setTimeout(schedule, GUESS_MS + 50); }
+    stay = stays();
+    beneath = stay || underNow();
+    place();
     floor(on);
     if (on) toEnd(); else unpad();
   }
@@ -428,6 +448,11 @@
     frame();
     if (!field) return;
     fit(field);
+    if (direct && barOf(field)) {
+      back(field);
+      // место под перепиской выросло на высоту клавиатуры — держим её конец
+      if (stay) for (const [log, was] of logs) if (log.clientHeight && atEnd(was)) { log.scrollTop = log.scrollHeight; note(log); }
+    }
     if (under(field, instant)) return;
     // Страница клавиатуры не видит (окно Claude): двигать нечего — кроме растущего поля, его держим в окне целиком:
     // низ окна там как раз и есть край клавиатуры.
@@ -495,6 +520,20 @@
     window.scrollTo(window.scrollX, restY);
     schedule();
   }
+  // Главный экран с пометкой data-happy-kb-frame="under" (чат Meal, Астамур 03.12.2026: «чтобы под клавиатуру
+  // страница заходила без перекрывающей полоски»): пока курсор в строке ввода (data-happy-kb-bar), экран не сжимаем и
+  // цвет под страницей не кладём — переписка уходит под строку ввода и клавиатуру. Телефон страницу сдвинул и вернуть
+  // её не вышло — прежний порядок.
+  function barOf(field) {
+    const main = layers()[0];
+    return main && main.getAttribute('data-happy-kb-frame') === 'under' ? field?.closest?.('[data-happy-kb-bar]') || null : null;
+  }
+  function stays() {
+    if (!direct || !lowered) return false;
+    const field = activeEditor();
+    if (!field || !barOf(field)) return false;
+    return !(inset && inset.top >= 1 && backFor === field && backs >= 3);
+  }
   function underNow() {            // курсор в поле такого раздела, и телефон страницу до упора не вытолкнул
     if (!direct || !lowered || pushed()) return false;
     const field = activeEditor(), area = field && underOf(field);
@@ -535,6 +574,7 @@
     if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return false;
     if (field instanceof HTMLInputElement && !textInputTypes.has(field.type)) return false;
     if (field.matches(':disabled, [readonly], [inputmode="none"]')) return false;
+    if (barOf(field)) return true;
     const area = underOf(field);
     return !!area && !!scrollerOf(field, area);
   }
@@ -621,7 +661,7 @@
       shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset, nudge: [nudge.top, nudge.bottom],
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
       safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '',
-      beneath, pageY: Math.round(window.scrollY), restY: Math.round(restY), backs };
+      beneath, stay, pageY: Math.round(window.scrollY), restY: Math.round(restY), backs };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };

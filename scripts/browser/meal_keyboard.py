@@ -217,8 +217,11 @@ with sync_playwright() as p:
     covered = visible()
     out["safari_cover"] = covered
     check("Safari: клавиатура выезжает — меню и круглая кнопка не видны ни на миг", all(s["dock"][0] >= AWAY and s["fab"][0] >= AWAY for s in track))
-    check("Safari: экран занимает ровно видимую часть — заголовок скрыт, ряд приёмов у самого верха, низ у края клавиатуры",
-          abs(covered["app"][0]) < 1 and abs(covered["app"][1] - edge) < 1 and covered["title"][0] >= AWAY and 0 <= covered["meals"][0] < 40)
+    # Астамур, 03.12.2026 («Оставляем как есть», проба на iPhone): в чате экран не сжимается — переписка уходит под строку
+    # ввода и клавиатуру, цвета под страницей нет.
+    check("Safari: экран остаётся под клавиатурой целиком — заголовок скрыт, ряд приёмов у самого верха, полосы цвета нет",
+          abs(covered["app"][0]) < 1 and abs(covered["app"][1] - home["app"][1]) < 1 and covered["title"][0] >= AWAY and 0 <= covered["meals"][0] < 40
+          and abs(covered["log"][1] - home["app"][1]) < 40 and page.evaluate("()=>!document.querySelector('.happy-kb-frame,.happy-kb-floor')"))
     check("Safari: строка ввода прямо над клавиатурой, зазор 8", abs(edge - covered["row"][1] - 8) < 1.5)
     check("Safari: переписка занимает всё место до строки ввода и прокручена к последнему сообщению",
           covered["end"] <= 2 and covered["last"][1] <= covered["comp"][0] + 1 and covered["comp"][0] - covered["log"][1] <= 24)
@@ -436,7 +439,7 @@ with sync_playwright() as p:
                     and strip["width"] == 393 and strip["height"] >= 11 and strip["top"] and strip["page"] == strip["color"] and gone):
                 off.append(name)
         out["floor"] = floors
-        check("цвет под страницей: без темы и на каждой из %d тем полоса и основной цвет страницы — цвета низа фона; полоса у нижнего края поверх экрана; после клавиатуры всё как было%s"
+        check("цвет под страницей: без темы и на каждой из %d тем полоса и основной цвет страницы — цвета низа фона; полоса у нижнего края поверх экрана; после клавиатуры всё как было (телефон сдвинул страницу до упора, вернуть не вышло — прежний порядок)%s"
               % (len(themes) - 1, "" if not off else " — не так: " + ", ".join(off)), not off and len(themes) > 5)
         # Поверх главного экрана открыт слой со своим цветом (диалог с полем) — полосу не кладём и цвет страницы не
         # трогаем (Астамур, 02.12.2026, лист замеров в Sport: «странный синий зазор» — полоса цвета фона поперёк листа).
