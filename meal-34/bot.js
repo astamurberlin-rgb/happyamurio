@@ -2942,7 +2942,10 @@ var MealBot=(function(){
         return rcpHead(name).map(recipeTerm).some(function(w){return heads.includes(w)})
       });
       if(!named)return false;
-      dish=true;
+      // Одно общее слово в длинном названии не превращает продукт в название самостоятельного блюда.
+      if(!dish) dish=names.some(function(name){
+        return rcpWords(name).map(recipeTerm).join(' ')===heads.join(' ')
+      });
       if(excluded&&!nrm(x.t).includes(' без '+excluded[1]+' '))return false;
       var words=rcpWords(names.join(' ')).map(recipeTerm);
       if(x.lib) words=words.concat(rcpWords(x.lib.lines.map(function(l){return l.n}).join(' ')).map(recipeTerm));
@@ -2982,7 +2985,7 @@ var MealBot=(function(){
     }
     var composition=new RegExp('(?:^| )'+C.composition+' (.+)$').exec(o);
     var postfix=new RegExp('^(.+?) как (?:их |его |ее )?(?:'+C.ask_cook+')$').exec(o);
-    var request=new RegExp('^(.+?) (?:'+C.request+') (?:его )?рецепт(?: (.+))?$').exec(o);
+    var request=new RegExp('^(.+?) (?:'+C.request+') (?:его )?рецепт(?: ('+C.recipe_qualifier+' .+))?$').exec(o);
     if(composition&&actRx(C.meal_target).test(composition[1]))return null;
     if(composition){o='рецепт '+composition[1].replace(actRx(C.presentation_end),'');}
     else if(request){
@@ -3015,6 +3018,15 @@ var MealBot=(function(){
     if(list.length) return rcpShow(S,list);
     var byDish=recipeByDish(q,rcpPool());
     if(byDish.list.length) return rcpShow(S,byDish.list);
+    if(mh&&!postfix){
+      var fullCard=L&&L.state==='ok'&&L.find(o);
+      var parts=q.split(actRx(C.dish_relation));
+      if(fullCard&&(parts.length===1||actRx(C.ready_component).test(q)||actRx(C.heat_method).test(q))){
+        var nouns=parts[0].split(/ +/).filter(function(w){return w&&!ADJ.test(w)&&!ADJF.test(w)&&!RCP_STOP.test(w)});
+        if(nouns.some(function(w){return L.find('как '+mh[1]+' '+w)===fullCard}))return null
+      }
+      if(!fullCard&&rcpWords(q).length===1)return null;
+    }
     if(mh&&!byDish.dish){
       if(/^сдела/.test(mh[1])&&rcpFind(q).length){var ck=cookAsk('как приготовить '+q,false);if(ck)return ck}
       return null
@@ -3821,7 +3833,7 @@ var MealBot=(function(){
         return sources||deferred('вопрос о питании');
       }
       var remaining=actRx(portionData.diary_question.remaining).exec(question);
-      if(remaining){
+      if(remaining&&!goalKey(remaining[1])){
         var nutrient=nutrList().find(function(e){return e.re.test(remaining[1])});
         if(nutrient){
           var summary=jrCompute({a:curDate,b:curDate}), meta=nutrMeta(nutrient.id);
