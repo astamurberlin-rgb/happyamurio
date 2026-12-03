@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes'), deleting=process.argv.includes('--delete'), helping=process.argv.includes('--help'), homing=process.argv.includes('--home'), listing=process.argv.includes('--taglist');
-const sequential=listing||homing||helping||deleting||editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
-const setName=listing?'taglist':homing?'home':helping?'help':deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
+const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes'), deleting=process.argv.includes('--delete'), helping=process.argv.includes('--help'), homing=process.argv.includes('--home'), listing=process.argv.includes('--taglist'), scaling=process.argv.includes('--scales');
+const sequential=scaling||listing||homing||helping||deleting||editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
+const setName=scaling?'scales':listing?'taglist':homing?'home':helping?'help':deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
 const html=read('index.html');
@@ -170,12 +170,13 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       const before=persisted(), snapshot=JSON.stringify(docs);
       const shown=grab().length;
       await respond(input);
-      const first={reply:listing||deleting||helping?grab().slice(shown):grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
+      const first={reply:scaling||listing||deleting||helping?grab().slice(shown):grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
       if(setup)continue;
       id++;
       const result={...changes(before,first),wrote:first.wrote};
-      const options=listing?{}:homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=listing?[]:homing?[1,2]:helping?[10,21]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
+      // Шкала, которой нет в разделе (Астамур, 03.12.2026): «Добавить в раздел».
+      const options=scaling?{1:'Добавить в «Утро»',3:'Добавить в «Утро»',11:'Добавить в «Утро»'}:listing?{}:homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
+      const undone=scaling?[1,6,7,12]:listing?[]:homing?[1,2]:helping?[10,21]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
       // Ответ текстом на вопрос бота: «Хочу записать в дневник» → следующее сообщение.
       const typed=notes?{13:'Сходил в бассейн'}:{};
       if(typed[id]){
@@ -228,14 +229,14 @@ try{
       const flush=async()=>{if(block)ids.push(...await trial([setName+ids.length,null,who],block,ids.length));};
       for(const line of lines){if(line.startsWith('= #')){await flush();who=line.slice(3);block=[];}else block.push(line);}
       await flush();
-    }else if(deleting||helping){
+    }else if(scaling||deleting||helping){
       // Каждый блок «= …» + фраза — свой чистый аккаунт и свой чат.
       let block=[];
       for(const line of lines){block.push(line);if(!line.startsWith('= ')){ids.push(...await trial([setName+ids.length,null,'base'],block,ids.length));block=[];}}
     }else ids=await trial([setName,null,tagSet?'amurio':'base'],lines);
     if(process.env.DAY_BOT_DUMP)fs.writeFileSync(process.env.DAY_BOT_DUMP,JSON.stringify(globalThis.dump,null,1));
     else assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
-    console.log(`${listing?'Теги списком, вымышленные люди':homing?'Раздел, из которого открыт чат':helping?'Помощь при «плохо»':deleting?'Удалить и перенести':editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
+    console.log(`${scaling?'Шкалы нет в разделе':listing?'Теги списком, вымышленные люди':homing?'Раздел, из которого открыт чат':helping?'Помощь при «плохо»':deleting?'Удалить и перенести':editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;

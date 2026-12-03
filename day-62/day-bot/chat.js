@@ -68,10 +68,11 @@
 
   function choose(context, intents, done = () => {}) {
     const owner = DayData.account.current()?.uid;
-    const groups = new Map(), questions = [];
+    const groups = new Map(), questions = [], missings = [];
     for (const intent of intents) {
       if (intent.unconfigured) { bubble('В профиле нет шкалы «' + intent.unconfigured + '».'); continue; }
       if (intent.missing) {
+        if (intent.phrase && intent.missingKey && DB.sections.some(s => s.k === context.section.k) && !context.moment) { missings.push(intent); continue; }
         bubble('В разделе «' + context.section.t + '» нет шкалы «' + intent.missing + '». Это ощущение осталось в чате.');
         continue;
       }
@@ -91,9 +92,29 @@
     }
     if (ready.length) commit(context, ready);
 
+    // Шкалы нет в этом разделе, остальное из фразы уже записано: предложить добавить её сюда (03.12.2026).
+    function offerMissing(intent) {
+      const {date, section} = context;
+      const others = [...DayChatMarks.sections(date), ...(date === todayISO() ? [DayChatMarks.current()] : [])]
+        .filter(s => s.k !== section.k && s.scales?.includes(intent.missingKey));
+      const where = others.length ? 'Шкала «' + intent.missing + '» есть здесь: ' + others.map(s => '«' + s.t + '»').join(', ') + '. ' : '';
+      const read = target => DaySpeech.parse(intent.phrase, DayChatMarks.sections(date), DayChatMarks.current(), DB.metrics, DayScaleWords, {selected:target}).intents;
+      ask(ruDate(date) + ' · В разделе «' + section.t + '» нет шкалы «' + intent.missing + '». ' + where +
+        (others.length ? 'Добавить её сюда или отметить там?' : 'Добавить её сюда?'),
+        [{name:'Добавить в «' + section.t + '»',run:() => {
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          const added = DayChatMarks.addScale(section.k, intent.missingKey);
+          const live = DB.sections.find(s => s.k === section.k);
+          choose({date, section:live, added, addedNote:'Шкала «' + intent.missing + '» добавлена в «' + section.t + '».'}, read(live) || [], next);
+        }}].concat(others.map(s => ({name:s.t,run:() => {
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          choose({date, section:s}, read(s) || [], next);
+        }}))).concat([{name:'Не записывать',run:() => { bubble('Этот вариант пропущен.'); next(); }}]));
+    }
+
     function next() {
       const intent = questions.shift();
-      if (!intent) { done(); return; }
+      if (!intent) { const left = missings.shift(); if (left) offerMissing(left); else done(); return; }
       const options = intent.options;
       const metrics = new Map(options.map(o => [o.metric.k, o.metric]));
       function show(prompt, actions) {
@@ -872,7 +893,7 @@
       if (missing) {
         const eligible = yesterday ? sections : [...sections,DayChatMarks.current()];
         const alternatives = eligible.filter(s => s.k !== parsed.section.k && s.scales?.includes(missing.missingKey));
-        if (alternatives.length || DB.sections.some(s => s.k === parsed.section.k)) { offerSections(missing.missing,alternatives,parsed.section,missing.missingKey); return; }
+        if (alternatives.length) { offerSections(missing.missing,alternatives,parsed.section,missing.missingKey); return; }
         offerNote(missing.missing,date,original,done); return;
       }
       const plans = !selected && !tag?.groups && DaySpeech.periods(answer,sections,DB.metrics,DayScaleWords);
@@ -1211,6 +1232,33 @@
     return false;
   }
 
+  // «добавь энергию в утро», «добавь сюда фокус»: готовая шкала встаёт в раздел без отметки (Астамур, 03.12.2026).
+  function scaleAdd(answer) {
+    const w = DayScaleWords.scaleAdd, spoken = DaySpeech.clean(answer);
+    const verb = w.verbs.find(v => spoken.startsWith(v + ' '));
+    if (!verb) return false;
+    const date = home?.date || todayISO(), sections = DayChatMarks.sections(date);
+    const routed = DaySpeech.target(DaySpeech.without(spoken.slice(verb.length), w.extra), sections, DayScaleWords);
+    const rest = DaySpeech.clean(routed.text || '');
+    const metric = DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => DaySpeech.clean(n) === rest));
+    if (!metric || routed.targets.length > 1) return false;
+    const section = routed.targets[0] || (home?.key ? sections.find(s => s.k === home.key) : null);
+    const put = s => {
+      if (s.scales?.includes(metric.k)) { bubble('Шкала «' + metric.t + '» уже есть в разделе «' + s.t + '».'); return; }
+      const added = DayChatMarks.addScale(s.k, metric.k);
+      const box = bubble('Шкала «' + metric.t + '» добавлена в «' + s.t + '».');
+      button(box, 'Отменить', () => {
+        try { added.undo(); box.textContent = 'Отменено · шкала «' + metric.t + '» убрана из раздела «' + s.t + '»'; }
+        catch (e) { bubble(e.message); }
+      });
+    };
+    if (section) { put(section); return true; }
+    const free = sections.filter(s => !s.scales?.includes(metric.k));
+    if (!free.length) { bubble('Шкала «' + metric.t + '» уже есть во всех разделах.'); return true; }
+    ask('В какой раздел добавить шкалу «' + metric.t + '»?', free.map(s => ({name:s.t, run:() => put(s)})));
+    return true;
+  }
+
   function submit(text, chosen = null) {
     const answer = text.trim();
     if (!answer || savingQuantity) return;
@@ -1222,6 +1270,7 @@
     let day = null;
     if (!chosen) {
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
     }
     if (!chosen && !answer.endsWith('?') && !DayChatText.isCommand(answer)) {
       try { if (eraseOrMove(answer)) return; } catch (e) { bubble(e.message); return; }

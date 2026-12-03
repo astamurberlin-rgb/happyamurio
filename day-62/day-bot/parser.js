@@ -178,7 +178,8 @@ const DaySpeech=(()=>{
     }
     const read=text=>interpret(text,section,metrics,w);
     const joined=read(parts.join(' '));
-    let intents=joined?[joined]:parts.map(read);
+    // Кусок фразы при «шкалы нет в разделе» — чтобы после «Добавить» прочитать его ещё раз (03.12.2026).
+    let intents=joined?[joined.missing?{...joined,phrase:parts.join(' ')}:joined]:parts.map(p=>{const i=read(p);return i?.missing?{...i,phrase:p}:i;});
     if(intents.some(i=>!i))return {};
     if(correction.length===2){
       const rest = without(clean(correction[1]),w.introductions);
