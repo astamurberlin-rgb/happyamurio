@@ -34,7 +34,9 @@
       rows:rows.map(r => ({key:r.metric.k, value:r.value}))};
     const added = context.added;
     if (added) { context.added = null; context.addedNote = null; }
-    const box = bubble((added ? 'Шкала «' + rows[0].metric.t + '» добавлена в «' + section.t + '». ' : '') +
+    const addedText = context.addedText;
+    if (added) context.addedText = null;
+    const box = bubble((added ? (addedText || 'Шкала «' + rows[0].metric.t + '» добавлена в «' + section.t + '».') + ' ' : '') +
       (receipt.undo ? 'Сохранено' : 'Уже отмечено') + ' · ' + ruDate(date));
     for (const {metric, label} of rows) {
       const line = document.createElement('strong');
@@ -45,7 +47,7 @@
       try {
         receipt.undo?.();
         added?.undo();
-        box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + section.t + (added ? ' · шкала убрана из раздела' : '');
+        box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + section.t + (added ? (added.metric ? ' · шкала «' + added.metric.t + '» удалена' : ' · шкала убрана из раздела') : '');
         if (pending?.context === context) {
           pending = null;
           thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
@@ -1259,6 +1261,118 @@
     return true;
   }
 
+  // Шаг 2 (Астамур, 03.12.2026): шкалы нет совсем — создать её по шагам, на тех же настройках, что окно «Новая шкала».
+  function newScale(answer) {
+    const w = DayScaleWords.newScale, spoken = DaySpeech.clean(answer);
+    const command = w.commands.find(c => spoken.startsWith(c + ' '));
+    if (!command || /[?]/u.test(answer)) return false;
+    let rest = spoken.slice(command.length).trim();
+    if (Object.values(DayScaleWords.dates).flat().some(d => DaySpeech.has(rest, d)) || DayScaleWords.blocked.test(rest)) return false;
+    const date = home?.date || todayISO(), sections = DayChatMarks.sections(date);
+    const routed = DaySpeech.target(rest, sections, DayScaleWords);
+    if (routed.targets.length > 1) return false;
+    rest = DaySpeech.clean(routed.text || '');
+    let value = null;
+    const number = rest.match(w.value);
+    if (number) { value = {number:+number[1]}; rest = rest.slice(0, number.index).trim(); }
+    else {
+      const words = rest.split(' '), last = words.at(-1);
+      const degree = DayScaleWords.degreeForms.find(forms => forms.includes(last));
+      if (degree && words.length > 1) { value = {word:degree[0]}; rest = words.slice(0, -1).join(' '); }
+    }
+    const named = w.named.some(n => command.includes(n));
+    if (!rest || (!named && !value) || rest.split(' ').length > 3) return false;
+    // Своё человека важнее: шкала, тег или счётчик с таким словом — не новая шкала.
+    const own = [...DB.metrics.flatMap(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])]), ...(DB.tags || []),
+      ...DayChatMarks.counters().map(c => c.t), ...DayScaleWords.knownScales.flatMap(k => [k.name, ...k.aliases])];
+    if (own.some(n => { const x = DaySpeech.clean(n); return x && (DaySpeech.has(rest, x) || DaySpeech.has(x, rest)); })) return false;
+    const message = DayChatMarks.available(date);
+    if (message) { bubble(message + ' Фраза осталась в чате.'); return true; }
+    const words = rest.split(' ');
+    const adjective = words.map(x => w.accusative.find(([from]) => x.endsWith(from)));
+    const nominative = words.map((x, i) => {
+      const a = adjective[i];
+      if (a) return x.slice(0, -a[0].length) + a[1];
+      const n = (i > 0 && adjective[i - 1]) || words.length === 1 ? w.nounAccusative.find(([from]) => x.endsWith(from) && x.length > 3) : null;
+      return n ? x.slice(0, -n[0].length) + n[1] : x;
+    }).join(' ');
+    const name = nominative[0].toLocaleUpperCase('ru') + nominative.slice(1);
+    const section = routed.targets[0] || (home?.key ? sections.find(s => s.k === home.key) : null);
+    createFlow({name, value, date, section, original:answer});
+    return true;
+  }
+
+  function createFlow(plan) {
+    const w = DayScaleWords.newScale, owner = DayData.account.current()?.uid, spec = {t:plan.name};
+    const same = run => () => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      run();
+    };
+    const skip = {name:'Пропустить', run:() => bubble('Фраза осталась в чате.')};
+    const where = plan.section ? ' в «' + plan.section.t + '»' : '', inSection = plan.section ? ' в разделе «' + plan.section.t + '»' : '';
+    ask(ruDate(plan.date) + ' · Шкалы «' + plan.name + '» нет. Создать её' + inSection + '?', [
+      {name:'Создать' + where, run:same(() => plan.section ? askName() : askSection())},
+      {name:'В заметку дня', run:same(() => DayChatText.handle('Запиши в заметку дня ' + plan.date + ': ' + plan.original, ask, bubble, null, null, button))},
+      skip
+    ]);
+    function askSection() {
+      const free = DayChatMarks.sections(plan.date);
+      ask('В какой раздел добавить шкалу «' + plan.name + '»?', free.map(s => ({name:s.t, run:same(() => { plan.section = s; askName(); })})).concat([skip]));
+    }
+    function askName() {
+      ask('Назвать шкалу «' + spec.t + '»?', [
+        {name:'Да', run:same(askSteps)},
+        {name:'Другое название', run:same(() => {
+          ask('Напиши название шкалы.', [skip]);
+          pending.reply = function typed(text) {
+            const t = text.trim().replace(/^[«"]|[»"]$/gu, '');
+            if (!t) return false;
+            pending = null;
+            if (DB.metrics.some(m => String(m.t).trim().toLowerCase() === t.toLowerCase())) {
+              bubble('Шкала «' + t + '» уже есть. Назови иначе.');
+              ask('Напиши название шкалы.', [skip]); pending.reply = typed; return true;
+            }
+            spec.t = t[0].toLocaleUpperCase('ru') + t.slice(1); askSteps(); return true;
+          };
+        })},
+        skip
+      ]);
+    }
+    function askSteps() {
+      ask('Сколько делений?', w.steps.map(([label, n]) => ({name:label, run:same(() => { spec.kind = 'step'; spec.top = n; askOrigin(); })}))
+        .concat([{name:w.smooth, run:same(() => { spec.kind = 'smooth'; askGood(); })}, skip]));
+    }
+    function askOrigin() {
+      ask('Откуда отсчёт?', w.origins.map(([label, origin]) => ({name:label, run:same(() => {
+        if (origin === 'mid') { const k = Math.max(1, Math.floor(spec.top / 2)); spec.lo = -k; spec.hi = k; }
+        else { spec.lo = +origin; spec.hi = Math.max(spec.top, spec.lo + 1); }
+        askGood();
+      })})).concat([skip]));
+    }
+    function askGood() {
+      ask('Что хорошо?', w.good.map(([label, good]) => ({name:label, run:same(() => {
+        spec.good = good;
+        if (good === 'mid') ask('Где баланс?', w.balance.map(([name, mid]) => ({name, run:same(() => { spec.mid = mid; create(); })})).concat([skip]));
+        else create();
+      })})).concat([skip]));
+    }
+    function rangeText() {
+      if (spec.kind !== 'step') return '5 слов';
+      return spec.lo < 0 ? '−' + spec.hi + '…+' + spec.hi : spec.lo + '–' + spec.hi;
+    }
+    function create() {
+      const made = DayChatMarks.createScale(plan.section.k, spec);
+      const section = DB.sections.find(s => s.k === plan.section.k);
+      const goodText = {less:'меньше лучше', mid:'баланс', more:'больше лучше'}[spec.good];
+      const text = 'Шкала «' + made.metric.t + '» создана в «' + section.t + '»: ' + rangeText() + ', ' + goodText + '.';
+      const options = DaySpeech.choices(made.metric);
+      const exact = plan.value?.number != null ? options.filter(o => o.value === plan.value.number) : [];
+      const context = {date:plan.date, section, added:made, addedText:text, addedNote:text};
+      if (exact.length === 1) { choose(context, [{options:exact}]); return; }
+      choose(context, [{options, needsValue:true}]);
+    }
+  }
+
   function submit(text, chosen = null) {
     const answer = text.trim();
     if (!answer || savingQuantity) return;
@@ -1271,6 +1385,7 @@
     if (!chosen) {
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (newScale(answer)) return; } catch (e) { bubble(e.message); return; }
     }
     if (!chosen && !answer.endsWith('?') && !DayChatText.isCommand(answer)) {
       try { if (eraseOrMove(answer)) return; } catch (e) { bubble(e.message); return; }

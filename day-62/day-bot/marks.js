@@ -513,13 +513,7 @@ const DayChatMarks = (() => {
     if (section.scales?.includes(metricKey)) return {undo() {}};
     const before = copy(section.scales || []);
     section.scales = [...before, metricKey];
-    const refresh = () => {
-      if (typeof renderSections === 'function') renderSections();
-      if (typeof refreshRing === 'function') refreshRing();
-      if (typeof renderTrends === 'function') renderTrends();
-      if (typeof renderLinks === 'function') renderLinks();
-      renderDay();
-    };
+    const refresh = refreshScales;
     if (!saveNow()) { section.scales = before; throw Error('Не удалось сохранить раздел.'); }
     refresh();
     return {undo() {
@@ -531,5 +525,48 @@ const DayChatMarks = (() => {
     }};
   }
 
-  return {available, sections, current, save, saveTags, addScale, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
+  // Шаг 2 «шкалы нет совсем» (Астамур, 03.12.2026): новая шкала на тех же настройках, что окно «Новая шкала»:
+  // spec = {t, kind:'step'|'smooth', lo, hi, good:'less'|'mid'|'more', mid}. Отмена убирает шкалу целиком, если её не отмечали.
+  function createScale(sectionKey, spec) {
+    const section = DB.sections.find(s => s.k === sectionKey);
+    if (!section) throw Error('Раздел не найден.');
+    if (!DayData.signedIn() || RO || DayData.outdated()) throw Error('Для изменения разделов нужен доступ к аккаунту в текущей версии Day.');
+    const name = String(spec.t || '').trim();
+    if (!name) throw Error('Нет названия шкалы.');
+    if (DB.metrics.some(m => String(m.t).trim().toLowerCase() === name.toLowerCase())) throw Error('Шкала «' + name + '» уже есть.');
+    const palette = typeof PALETTE !== 'undefined' ? PALETTE : ['#FFD166'];
+    const metric = {k:'u' + Date.now(), t:name, built:false, c:palette[DB.metrics.length % palette.length]};
+    metric.good = spec.good || 'more'; metric.neg = metric.good === 'less';
+    if (metric.good === 'mid') metric.mid = typeof spec.mid === 'number' ? spec.mid : .5;
+    if (spec.kind === 'step') { metric.lo = spec.lo; metric.hi = spec.hi; metric.w = Array(spec.hi - spec.lo + 1).fill(''); }
+    else metric.w = (typeof DEFAULT_W !== 'undefined' ? DEFAULT_W : ['совсем нет','мало','средне','заметно','очень']).slice();
+    const before = copy(section.scales || []);
+    DB.metrics.push(metric);
+    section.scales = [...before, metric.k];
+    if (!saveNow()) {
+      DB.metrics.splice(DB.metrics.indexOf(metric), 1); section.scales = before;
+      throw Error('Не удалось сохранить шкалу.');
+    }
+    refreshScales();
+    return {metric, undo() {
+      const live = DB.sections.find(s => s.k === sectionKey), at = DB.metrics.findIndex(m => m.k === metric.k);
+      if (!live || at < 0 || !same(live.scales, [...before, metric.k])) throw Error('Шкалы раздела уже изменились.');
+      const used = Object.values(DB.days || {}).some(day => Object.values(day?.cp || {}).some(c => c && (Object.hasOwn(c, metric.k) || (c.log || []).some(x => x?.k === metric.k))));
+      if (used) throw Error('Шкалу «' + name + '» уже отметили. Убрать её можно в настройках.');
+      live.scales = before;
+      DB.metrics.splice(at, 1);
+      if (!saveNow()) { DB.metrics.splice(at, 0, metric); live.scales = [...before, metric.k]; throw Error('Не удалось сохранить раздел.'); }
+      refreshScales();
+    }};
+  }
+
+  function refreshScales() {
+    if (typeof renderSections === 'function') renderSections();
+    if (typeof refreshRing === 'function') refreshRing();
+    if (typeof renderTrends === 'function') renderTrends();
+    if (typeof renderLinks === 'function') renderLinks();
+    renderDay();
+  }
+
+  return {available, sections, current, save, saveTags, addScale, createScale, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
 })();
