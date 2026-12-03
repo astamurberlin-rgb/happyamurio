@@ -1396,7 +1396,7 @@
     }
     function askLabels() {
       const example = spec.lo === 0 ? '«0 не болит, 1 чуть-чуть, 2 терпимо…»' : spec.lo < 0 ? '«−2 очень плохо, −1 плохо, 0 нормально…»' : '«1 чуть-чуть, 2 терпимо, 3 мешает…»';
-      step('Каждое деление можно подписать словами, например: ' + example + '. Перечисли свои по порядку через запятую или оставь цифры.', [{name:w.keepNumbers, run:same(askSections)}, no],
+      step('Каждое деление можно подписать словами, например: ' + example + '. Перечисли свои по порядку через запятую или оставь цифры. Изменить можно потом на странице «Настройки», в разделе «Разделы дня».', [{name:w.keepNumbers, run:same(askSections)}, no],
         'Не понял.', text => {
           if (w.sayKeep.includes(DaySpeech.clean(text))) { pending = null; askSections(); return true; }
           const words = readLabels(text);
@@ -1459,7 +1459,7 @@
       const undoAll = {metric:made.metric, undo() { for (const x of [...extra].reverse()) x.undo(); made.undo(); }};
       const section = DB.sections.find(s => s.k === first.k);
       const names = targets.length === DayChatMarks.sections(plan.date).length ? 'во всех разделах' : 'в ' + targets.map(s => '«' + s.t + '»').join(', ');
-      const text = 'Готово, «' + made.metric.t + '» есть ' + names + '. Название и деления можно поправить в настройках разделов дня.';
+      const text = 'Готово, «' + made.metric.t + '» есть ' + names + '. Название и деления можно поправить в «Настройках» → «Разделы дня».';
       const options = DaySpeech.choices(made.metric);
       const said = plan.value?.number != null ? options.filter(o => o.value === plan.value.number) :
         plan.value?.word ? options.filter(o => DaySpeech.clean(o.label) === plan.value.word) : [];
