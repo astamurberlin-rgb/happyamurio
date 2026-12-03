@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
   "revision": "2026-12-02.1",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -119,12 +119,12 @@
       "firstReader": "Happy Meal 33.4 and later (kfct.js)"
     },
     "cooking": {
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/18442a256a7c688d4ef16407dc6416338ce32948/data/cooking-1.7.0.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/0e1caf212a31496eb7fa3f93d2e4543dfd72e9ae/data/cooking-1.8.2.json",
       "encoding": "json",
-      "bytes": 318321,
-      "sha256": "61bdd7454c21882cfbc9f06dbca9fa3dca5f326d8ebc4fa87db69e7d9ebaedf2",
-      "version": "1.7.0",
-      "cardCount": 266
+      "bytes": 334736,
+      "sha256": "56ccf53fd44890037319f2fda24209bf4fb341f7a421f0d6313e0ba8dc006947",
+      "version": "1.8.2",
+      "cardCount": 274
     },
     "home": {
       "version": "1.2",
