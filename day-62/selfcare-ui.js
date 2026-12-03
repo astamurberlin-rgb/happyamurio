@@ -292,7 +292,7 @@ async function activateDisk(){
 }
 async function submitNow(){
  if(busy||!session||session.readOnly)return;
- if(!session.dirty){dictateWheel();return;}
+ if(!session.dirty){if(window.DayBotSwitch?.on()&&window.DayScaleChat){const home={date:session.date,key:session.target||null};go('day-chat');DayScaleChat.from(home);return;}dictateWheel();return;}   /* 03.12.2026: бот включён — микрофон-диск в разделе открывает «Чат дня» с этим разделом и днём */
  if(!guard(session.date))return;
  if(session.sectionEdit){await saveSectionDraft();return;}
  if(session.travelling){await saveTravellingCheckin();return;}
