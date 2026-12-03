@@ -2884,7 +2884,7 @@ var MealBot=(function(){
     var L=typeof HappyCookingLibrary!=='undefined'?HappyCookingLibrary:null;
     if(!isQ&&(!L||L.state!=='ok')) return null;   // без вопроса справочник не ждём и не перечитываем: запись еды идёт, как раньше
     if(!L||L.state!=='ok'){ if(L&&L.state!=='loading') L.load(); return null }   // справочник не готов — дальше «как готовить» скажет, что с ним
-    if (prepQuestion(o)&&/(к ножу|кружочк|на тарелке|гнездо|гнездышк)/.test(o)) return cookMissing(o);
+    if (prepQuestion(o)&&/(к ножу|кружочк|на тарелке|гнездо|гнездышк|брикет|спрессован)/.test(o)) return cookMissing(o);
     var c=L.find(o,'tip');
     if(!isQ){ var al=c&&c.always, hit=false; try{ hit=!!al&&new RegExp(al).test(' '+o+' ') }catch(e){} if(!hit) return null }   // без вопроса отвечает только карточка с always, и только на свои слова
     if(!c){   // «когда солить суп» — приём, которого ещё нет: честно «пока не знаю», в список «без ответа», а не в недостающие продукты
@@ -2995,7 +2995,7 @@ var MealBot=(function(){
     if (part&&remove) return true;
     var cooked=/(уже (?:свар|запек)|сварил|запекла|сваренн|вчерашн)/.test(s);
     return cooked&&/(нарезать|свернуть|закрутить|подсушить|очистить)/.test(s)||
-      /в пасту|жидкую пасту|пасту из брикета/.test(s)&&/(развести|сделать|приготовить)/.test(s);
+      /паст[ау]/.test(s)&&/(брикет|спрессован)/.test(s)&&/(развести|сделать|приготовить)/.test(s);
   }
   function knowAsk(raw){
     var o=nrm(raw).trim().replace(/[!.,…\s]+$/,''), q=/\?$/.test(o); o=o.replace(/\?+$/,'').replace(/,/g,' ').replace(/\s+/g,' ').trim();
