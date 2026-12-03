@@ -3784,6 +3784,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   function slide(on) {
     if (on === lowered) return;
     lowered = on;
+    if (on) restY = window.scrollY; else backFor = null;
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
     beneath = underNow();
@@ -4113,6 +4114,18 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   // перешли стрелками на полоске над клавиатурой, и может быть у значка на экране «Домой». Тогда раздел под клавиатурой
   // не остаётся, и действует прежний порядок: главный экран подгоняется под видимую часть, зона под ним — цвета низа фона.
   function pushed() { return !!inset && inset.bottom < 1 && inset.top >= 1; }
+  // Телефон страницу всё-таки сдвинул, хотя его просили не подъезжать (Sport, экран тренировки и лист упражнения —
+  // снимки Астамура 03.12.2026: «сдвиг 304 · снизу 0»). Возвращаем страницу на место, где она стояла до клавиатуры:
+  // раздел снова лежит под клавиатурой, а строку поднимаем прокруткой внутри него. Не больше трёх раз на одно поле,
+  // чтобы не спорить с телефоном без конца; не помогло — действует прежний порядок (pushed).
+  let restY = 0, backs = 0, backFor = null;
+  function back(field) {
+    if (backFor !== field) { backFor = field; backs = 0; }
+    if (!inset || inset.top < 1 || backs >= 3) return;
+    backs++;
+    window.scrollTo(window.scrollX, restY);
+    schedule();
+  }
   function underNow() {            // курсор в поле такого раздела, и телефон страницу до упора не вытолкнул
     if (!direct || !lowered || pushed()) return false;
     const field = activeEditor(), area = field && underOf(field);
@@ -4121,6 +4134,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   function under(field, instant) {     // поле в таком разделе: место снизу и подъём над клавиатурой
     const area = direct && lowered ? underOf(field) : null, scroller = area && scrollerOf(field, area);
     if (!scroller) { unpad(); return false; }
+    back(field);
     if (pushed()) {
       unpad();
       // Экрана с пометкой у приложения нет (Sport), а поле телефон не показал — просим показать его обычным способом.
@@ -4237,7 +4251,8 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
       shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset, nudge: [nudge.top, nudge.bottom],
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
-      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '' };
+      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '',
+      beneath, pageY: Math.round(window.scrollY), restY: Math.round(restY), backs };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };
@@ -6279,7 +6294,7 @@ function openExerciseEditor(id,ei=null,source=null){
   const e=exercise(id),active=Number.isInteger(ei)?state.active?.exercises[ei]:source||null,scope=source?'template':Number.isInteger(ei)&&active?'active':'library';
   const metrics=exerciseMetrics(active||e||{profile:'reps'}),timer=exerciseTimerConfig(active||e),original=exerciseOriginalName(e);
   const draft=createSetPlan(e?.id,active?.phase||'main',active?.sets||e?.defaultSets||null,metrics);
-  openSheet(e?'Настроить упражнение':'Создать упражнение',`<form id="exercise-config-form" data-id="${esc(e?.id||'')}" data-ei="${ei??''}" data-initial-plan="${esc(JSON.stringify(draft.sets))}" data-add-active="${addToActive}" data-scope="${scope}" data-workout-id="${scope==='active'?esc(state.active.id):''}">
+  openSheet(e?'Настроить упражнение':'Создать упражнение',`<form id="exercise-config-form" data-happy-kb-under data-id="${esc(e?.id||'')}" data-ei="${ei??''}" data-initial-plan="${esc(JSON.stringify(draft.sets))}" data-add-active="${addToActive}" data-scope="${scope}" data-workout-id="${scope==='active'?esc(state.active.id):''}">
     <div class="exercise-title-row"><label class="exercise-title-label"><span>Название</span><input class="exercise-title-input" name="name" required maxlength="120" value="${esc(active?.name||e?.name||'')}" placeholder="Название упражнения"></label></div>
     ${scope==='active'?`<nav class="local-exercise-links" aria-label="Об этом упражнении"><button type="button" class="text-btn" data-action="local-exercise-history" data-id="${esc(id)}">История</button><button type="button" class="text-btn" data-action="local-exercise-instructions" data-id="${esc(id)}">Инструкция</button></nav>`:''}
     ${scope==='active'&&exerciseHandles(active).length?`<label class="field exercise-handle-field">Рукоять<select name="handle" aria-label="Рукоять"><option value="">Не указана</option>${exerciseHandles(active).map(h=>`<option value="${esc(h)}" ${exerciseHandle(active)===h?'selected':''}>${esc(h)}</option>`).join('')}${exerciseHandle(active)&&!exerciseHandles(active).includes(exerciseHandle(active))?`<option value="${esc(exerciseHandle(active))}" selected>${esc(exerciseHandle(active))}</option>`:''}</select></label><p class="fineprint">Рукоять — пометка для этой тренировки и истории. Подходы и нагрузка не пересчитываются.</p>`:''}

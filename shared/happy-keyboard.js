@@ -153,6 +153,7 @@
   function slide(on) {
     if (on === lowered) return;
     lowered = on;
+    if (on) restY = window.scrollY; else backFor = null;
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
     beneath = underNow();
@@ -482,6 +483,18 @@
   // перешли стрелками на полоске над клавиатурой, и может быть у значка на экране «Домой». Тогда раздел под клавиатурой
   // не остаётся, и действует прежний порядок: главный экран подгоняется под видимую часть, зона под ним — цвета низа фона.
   function pushed() { return !!inset && inset.bottom < 1 && inset.top >= 1; }
+  // Телефон страницу всё-таки сдвинул, хотя его просили не подъезжать (Sport, экран тренировки и лист упражнения —
+  // снимки Астамура 03.12.2026: «сдвиг 304 · снизу 0»). Возвращаем страницу на место, где она стояла до клавиатуры:
+  // раздел снова лежит под клавиатурой, а строку поднимаем прокруткой внутри него. Не больше трёх раз на одно поле,
+  // чтобы не спорить с телефоном без конца; не помогло — действует прежний порядок (pushed).
+  let restY = 0, backs = 0, backFor = null;
+  function back(field) {
+    if (backFor !== field) { backFor = field; backs = 0; }
+    if (!inset || inset.top < 1 || backs >= 3) return;
+    backs++;
+    window.scrollTo(window.scrollX, restY);
+    schedule();
+  }
   function underNow() {            // курсор в поле такого раздела, и телефон страницу до упора не вытолкнул
     if (!direct || !lowered || pushed()) return false;
     const field = activeEditor(), area = field && underOf(field);
@@ -490,6 +503,7 @@
   function under(field, instant) {     // поле в таком разделе: место снизу и подъём над клавиатурой
     const area = direct && lowered ? underOf(field) : null, scroller = area && scrollerOf(field, area);
     if (!scroller) { unpad(); return false; }
+    back(field);
     if (pushed()) {
       unpad();
       // Экрана с пометкой у приложения нет (Sport), а поле телефон не показал — просим показать его обычным способом.
@@ -606,7 +620,8 @@
       window: window.innerHeight, layout: root.clientHeight, visible: viewport ? Math.round(viewport.height) : null,
       shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset, nudge: [nudge.top, nudge.bottom],
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
-      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '' };
+      safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '',
+      beneath, pageY: Math.round(window.scrollY), restY: Math.round(restY), backs };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };
