@@ -3691,6 +3691,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   let held = false;              // идёт работа с полем: экран можно подгонять под видимую часть
   let inset = null;              // под что экран подогнан сейчас: {top, bottom} или ничего
   let windowTells = false;       // здесь клавиатура сжимает само окно
+  let beneath = false;           // курсор в поле раздела, который остаётся под клавиатурой (data-happy-kb-under): экран не сжимаем
   const nudge = { top: 0, bottom: 0 };   // поправка: на сколько слой встал мимо видимой части
   let nudges = 0;                // сколько раз поправляли за эту клавиатуру (чтобы не гоняться за числами без конца)
 
@@ -3754,13 +3755,14 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     // «пляшет даже смайлик загрузки»).
     if (lowered) held = true; else if (!keyboardSeen()) held = false;
     const fit = inset = held && keyboardSeen() ? box : null;
+    beneath = underNow();
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (!fit) { nudge.top = nudge.bottom = 0; nudges = 0; }
     place();
     root.classList.toggle('happy-kb-seen', held && keyboardSeen());
   }
   function place() {             // числа, по которым встают слои, строка ввода и полоса
-    if (inset && layers().length) {
+    if (inset && !beneath && layers().length) {
       root.style.setProperty('--happy-kb-top', inset.top + lost + nudge.top + 'px');
       root.style.setProperty('--happy-kb-bottom', inset.bottom + nudge.bottom + 'px');
     } else {
@@ -3784,6 +3786,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     lowered = on;
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
+    beneath = underNow();
     floor(on);
     if (on) toEnd(); else unpad();
   }
@@ -3791,7 +3794,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   // ── цвет под страницей ──
   let strip = null, painted = [];
   function floor(on) {
-    const color = on && document.body && bare() ? floorColor() : '';
+    const color = on && document.body && !beneath && bare() ? floorColor() : '';
     if (strip && color === strip.style.backgroundColor) return;
     // Полоса ставится заново при каждой смене цвета: цвет у неё телефон читает в момент появления.
     strip?.remove();
@@ -3991,7 +3994,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   // «было ровно, а сейчас все кнопки наверх поднимаются»). Поле на таких экранах телефон показывает сам.
   function layers() { return [...document.querySelectorAll('[data-happy-kb-frame]')]; }
   function frame() {
-    const list = inset ? layers() : [];
+    const list = inset && !beneath ? layers() : [];
     for (const el of framed) if (!list.includes(el)) el.classList.remove('happy-kb-frame');
     for (const el of list) el.classList.add('happy-kb-frame');
     framed = list;
@@ -4106,9 +4109,27 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
       padded.delete(scroller);
     }
   }
+  // Телефон всё-таки вытолкнул страницу до упора (низ экрана — у самого края клавиатуры): так бывает, когда к полю
+  // перешли стрелками на полоске над клавиатурой, и может быть у значка на экране «Домой». Тогда раздел под клавиатурой
+  // не остаётся, и действует прежний порядок: главный экран подгоняется под видимую часть, зона под ним — цвета низа фона.
+  function pushed() { return !!inset && inset.bottom < 1 && inset.top >= 1; }
+  function underNow() {            // курсор в поле такого раздела, и телефон страницу до упора не вытолкнул
+    if (!direct || !lowered || pushed()) return false;
+    const field = activeEditor(), area = field && underOf(field);
+    return !!area && !!scrollerOf(field, area);
+  }
   function under(field, instant) {     // поле в таком разделе: место снизу и подъём над клавиатурой
-    const area = lowered && underOf(field), scroller = area && scrollerOf(field, area);
+    const area = direct && lowered ? underOf(field) : null, scroller = area && scrollerOf(field, area);
     if (!scroller) { unpad(); return false; }
+    if (pushed()) {
+      unpad();
+      // Экрана с пометкой у приложения нет (Sport), а поле телефон не показал — просим показать его обычным способом.
+      if (!layers().length) {
+        const [top, bottom] = visible(), rect = field.getBoundingClientRect();
+        if (rect.top < top || rect.bottom > bottom) field.scrollIntoView({ block: 'nearest' });
+      }
+      return false;
+    }
     unpad(scroller);
     const [top, bottom] = visible();
     // Сколько низа окна закрыто: клавиатура уже сообщила — берём её число; ещё нет — прошлую высоту (в первый раз 45 % окна).
@@ -4123,14 +4144,25 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     if (!direct || !phone() || event.button) return;
     const target = event.target instanceof Element ? event.target : null;
     const field = target && (target.closest('input, textarea') || target.closest('label')?.control);
-    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) || field === document.activeElement) return;
-    if (field instanceof HTMLInputElement && !textInputTypes.has(field.type)) return;
-    if (field.matches(':disabled, [readonly], [inputmode="none"]')) return;
-    const area = underOf(field);
-    if (!area || !scrollerOf(field, area)) return;
+    if (!liftable(field) || field === document.activeElement) return;
     event.preventDefault();
     field.focus({ preventScroll: true });
   }, true);
+  function liftable(field) {       // поле для текста в области прокрутки такого раздела
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)) return false;
+    if (field instanceof HTMLInputElement && !textInputTypes.has(field.type)) return false;
+    if (field.matches(':disabled, [readonly], [inputmode="none"]')) return false;
+    const area = underOf(field);
+    return !!area && !!scrollerOf(field, area);
+  }
+  // Курсор в такое поле ставит и само приложение (нажал «Свой тег» — появилось поле с курсором). Чтобы телефон не толкал
+  // страницу и тогда, просьба «не подъезжать» добавляется к любой постановке курсора в поле такого раздела — в одном
+  // месте, а не в каждом приложении. Где приложение само сказало, подъезжать или нет, — как оно сказало.
+  const focusField = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (options) {
+    if (direct && phone() && !(options && 'preventScroll' in options) && liftable(this)) return focusField.call(this, { ...options, preventScroll: true });
+    return focusField.apply(this, arguments);
+  };
 
   // ── поле растёт вместе с текстом ──
   const fitted = new WeakMap();    // поле → ширина, под которую подогнана высота

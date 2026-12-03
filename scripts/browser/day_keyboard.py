@@ -4,6 +4,8 @@
 системная полоса. Прежний код сжимал и прокручивал экран по числам, которые iOS 26 сообщает иначе. Теперь: курсор в поле —
 меню, микрофон, диск «Сохранить» и колесо разделов скрыты и не ездят; экран занимает ровно видимую часть; поле подтянуто
 ровно настолько, чтобы его было видно; клавиатура ушла — всё на своих местах, сначала меню, за ним диск.
+С 03.12.2026 это запасной случай (телефон вытолкнул страницу до упора). Основной — часть 1б: телефон страницу не толкает,
+экран остаётся под клавиатурой целиком, строку с полем код поднимает прокруткой внутри экрана.
 
 Настоящей клавиатуры iPhone в облаке нет — сценарий повторяет то, что телефон делает со страницей (keyboard_host.py):
 Safari и значок на iOS 26, окно просмотра Claude, компьютер. Только придуманные записи. Последнее слово — за iPhone."""
@@ -25,6 +27,16 @@ RETURN_LOG = """()=>{window.__back=[];const d=document.querySelector('.dock'),n=
  window.__disc={dirty:!!n&&n.dataset.dirty==='true',rise:!!n&&getComputedStyle(n).animationName.includes('saveDiskRise'),moves:[]};
  const id=setInterval(()=>{window.__back.push([seen(d),seen(n),d.getBoundingClientRect().top]);
   if(n)window.__disc.moves.push([n.getBoundingClientRect().top,rising()]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""
+
+
+# Кто ставил курсор из кода и просил ли телефон не подъезжать к полю (preventScroll).
+FOCUS_SPY = """(()=>{const f=HTMLElement.prototype.focus;window.__focus=[];
+ HTMLElement.prototype.focus=function(o){window.__focus.push(!!(o&&o.preventScroll));return f.apply(this,arguments)}})()"""
+# Экран, который остаётся под клавиатурой: где стоят экран и поле, сколько места снизу, не подогнан ли экран, нет ли цвета под страницей.
+UNDER = """()=>{const a=document.activeElement,r=a&&a!==document.body?a.getBoundingClientRect():null,q=document.querySelector('.app').getBoundingClientRect(),s=document.querySelector('.screen.on');
+ return {focus:a?(a.id||a.className||a.tagName):'',field:r?[r.top,r.bottom]:null,app:[Math.round(q.top),Math.round(q.bottom)],frames:document.querySelectorAll('.happy-kb-frame').length,
+  scroll:Math.round(s.scrollTop),room:parseFloat(getComputedStyle(s).paddingBottom),inline:s.style.paddingBottom,strip:!!document.querySelector('.happy-kb-floor'),
+  painted:!!document.documentElement.style.backgroundColor,asked:window.__focus.slice()}}"""
 
 
 def check(title, ok):
@@ -125,6 +137,48 @@ with sync_playwright() as p:
     check("клавиатура ушла: диск «Сохранить» проявляется на месте один раз — свой выезд заново не запускается",
           disc["dirty"] and disc["rise"] and not any(r for _, r in disc["moves"]) and max(tops) - min(tops) < 1
           and back[0][1] <= 0.02 and back[-1][1] >= 0.99 and all(b[1] >= a[1] - 0.01 for a, b in zip(back, back[1:])))
+    ctx.close()
+
+    # ── 1б. Телефон страницу не толкнул: экран остаётся под клавиатурой целиком (Астамур, 03.12.2026, после Sport:
+    #        «А другие приложения так можно?»). Экраны Day помечены data-happy-kb-under: курсор в поле ставится с просьбой
+    #        к телефону не подъезжать, строку с полем код поднимает прокруткой внутри экрана. Часть 1 выше — запасной
+    #        случай: телефон всё-таки вытолкнул страницу до упора, и экран, как раньше, подогнан под видимую часть. ──
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    page.add_init_script(FOCUS_SPY)
+    open_day(page)
+    open_section(page, page)
+    rest = page.evaluate(UNDER)
+    tag = page.evaluate("()=>{const r=document.querySelector('.screen.on [data-newtag]').getBoundingClientRect();return [r.top,r.bottom]}")
+    page.evaluate("()=>{window.__focus.length=0}")
+    page.locator(".screen.on [data-newtag]").tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(330,0)")                        # видно 522 сверху, сдвига нет
+    track = samples(page, lambda: page.evaluate(PLACES), 900)
+    typing = page.evaluate(UNDER)
+    out["under_tag"] = {"кнопка": tag, "до": rest, "с клавиатурой": typing}
+    check("телефон не толкнул, «Свой тег»: экран остаётся под клавиатурой целиком — не сжат, не сдвинут, цвет под страницей не нужен",
+          typing["app"] == rest["app"] and typing["frames"] == 0 and not typing["strip"] and not typing["painted"])
+    check("телефон не толкнул, «Свой тег»: строка с полем поднята над клавиатурой прокруткой внутри экрана",
+          tag[1] > 522 and typing["field"][0] >= 0 and typing["field"][1] <= 522 - 15 and typing["scroll"] > rest["scroll"] and typing["asked"] == [True])
+    check("телефон не толкнул: меню, микрофон и диск «Сохранить» при клавиатуре не видны ни на миг",
+          all(s["dock"][0] >= AWAY and s["fab"][0] >= AWAY and s["disc"][0] >= AWAY for s in track))
+    check("на время клавиатуры у экрана есть место снизу на её высоту", abs(typing["room"] - rest["room"] - 330) < 2)
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(1500)
+    after = page.evaluate(UNDER)
+    check("клавиатура ушла: место снизу как было, меню на своём месте", after["room"] == rest["room"] and after["inline"] == "" and abs(page.evaluate(PLACES)["dock"][0] - home["dock"][0]) < 1)
+    # заметка: касание самого поля — курсор ставит код и просит телефон не подъезжать
+    page.evaluate("()=>{window.__focus.length=0}")
+    page.locator(NOTE).tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(330,0)")
+    page.wait_for_timeout(900)
+    note = page.evaluate(UNDER)
+    check("телефон не толкнул, заметка: курсор ставит код, поле видно над клавиатурой, экран не сжат",
+          "wheelNote" in note["focus"] and note["asked"] == [True] and note["field"][0] >= 0 and note["field"][1] <= 522 - 15 and note["app"] == rest["app"])
     ctx.close()
 
     # ── 2. Окно просмотра Claude: страницу поднимает само приложение и ей не сообщает ──
