@@ -473,23 +473,35 @@ var MealSpeech=(function(){
     var ate=new RegExp('(?:^|[, ]+)(?:и +)?(?:я +)?('+CI.intake+')(?=$|[, ])');
     var done=ate.exec(t), condition=new RegExp(' '+CI.condition+'(?=$|[, ])');
     if(done&&condition.test(t)) return {text:t.replace(condition,'')};
-    var left=(done?t.slice(0,done.index):t).replace(/^я /,'').trim().split(/ +/);
+    var story=(done?t.slice(0,done.index):t).replace(/^я /,'').trim();
+    var prefix=done&&Object.keys(CI.meal_prefixes).find(function(k){return story.indexOf(k+' ')===0});
+    var meal=prefix?CI.meal_prefixes[prefix]:'';
+    if(prefix)story=story.slice(prefix.length).trim();
+    var left=(done?story.replace(new RegExp(CI.story_lead),''):story).split(/ +/);
     var method=methods[left[0]]?methods[left.shift()]:methods[left[left.length-1]]?methods[left.pop()]:null;
     if(!method||!left.length||left.length>5) return null;
     var food=left.join(' '), amount=done?t.slice(done.index+done[0].length).trim():'';
+    if(done&&CI.locations[method])food=food.replace(new RegExp(CI.locations[method]),'');
+    var when=done&&new RegExp(CI.meal_at).exec(amount);
+    if(when){
+      if(meal&&meal!==when[1])return null;
+      meal=when[1];amount=amount.slice(when[0].length)
+    }
+    if(done)amount=amount.replace(new RegExp(CI.my_amount),'').replace(new RegExp(CI.weighed_cooked),'');
     var count=function(s){return CARDRE?s.replace(CARDRE,function(m,a,n){return a+numberRun(n)}):s};
     var measured=count(' '+amount+' ').trim().split(/ +/);
     if(!done&&(left.length>2||/\d/.test(count(' '+food+' ')))) return null;
     if(!/^[-а-я0-9 ]+$/.test(food)||/(?:^| )(?:и|не|на|для|в)(?: |$)/.test(food)) return null;
     var share=new RegExp(CI.fraction).test(amount);
     if(amount&&!share&&!measured.every(function(w){return /^\d+(?:[.,]\d+)?$/.test(w)||/^(?:г|гр|мл|кг|грамм[а-я]*)$/.test(w)||!!U2[w]})) return null;
-    var genericFood=generic(food), implied=new RegExp(CI.self_prepared).test(food)||
-      genericFood&&genericFood.search&&nz(genericFood.search).includes(nz(method).slice(0,4));
+    var genericFood=generic(food), implied=new RegExp(CI.self_prepared).test(food);
+    var prepared=genericFood&&genericFood.search&&nz(genericFood.search).includes(nz(method).slice(0,4))?genericFood.search:null;
     if(done&&method==='запечённый'&&implied) return null;
     var counted=count(' '+food+' ').trim().match(/^(\d+) (.+)$/);
-    var dish=implied||method==='готовый'?food:counted?counted[1]+' '+method+' '+counted[2]:method+' '+food;
+    var adj=/[ыи]$/.test(food)?method.replace(/ый$/,'ые'):method;
+    var dish=prepared||(implied||method==='готовый'?food:counted?counted[1]+' '+method+' '+counted[2]:adj+' '+food);
     if(!done||share) return {food:dish,prompt:share?CI.fraction_prompt:CI.quantity_prompt};
-    return {text:(dish+' '+amount).trim()};
+    return {text:(dish+' '+amount+' '+meal).trim()};
   }
   /* «готовлю суп на четверых» — рецепт, а не съеденная порция */
   function recipe(raw){

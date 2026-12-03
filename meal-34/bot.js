@@ -2086,7 +2086,7 @@ var MealBot=(function(){
       if(pq2&&!/\d\s*(?:г|гр|грамм\S*|мл|кг|шт\S*)?\s*$/.test(pq2[2])&&/^(калори|ккал|белк|белок|жир|углевод|клетчатк|сахар|кальци|желез|калий|магни|витамин)/.test(pq2[1])){pk=substanceOf(pq2[1]);if(pk)pq=pq2} }
     if(pk){
       var l=S.ask&&S.ask.q.line, selected=l&&l.fid&&actRx(dialogueData().reference).test(pq[2])&&headOk(l.fid,tokensOf(pq[2]))?l.fid:null;
-      var pi=productInfo(pq[2],pk,selected);if(pi)QSET={kind:'info',parts:[pq[2]],key:pk,word:pq[1]};return pi||notSure(pq[2]);
+      var pi=productInfo(pq[2],pk,selected);if(pi)QSET={kind:'info',parts:[pq[2]],key:pk,word:pq[1],fid:selected};return pi||notSure(pq[2]);
     }
     var pc=bare.match(/^(?:а\s+)?(?:что\s+(?:входит\s+)?в\s+состав[еа]?|какой\s+состав\s+(?:у|в)|состав|кбжу|бжу|пищевая\s+ценность)\s+(.+)$/)||bare.match(/^(?:а\s+)?(?:какая\s+|какова\s+)?(?:калорийность|энергетическая\s+ценность)\s+(?:у\s+)?(.+)$/);
     if(pc){pc[1]=pc[1].replace(actRx(dialogueData().card_request_tail),'').trim();var pci=productInfo(pc[1],'all');if(pci)QSET={kind:'info',parts:[pc[1]],key:'all'};return pci||notSure(pc[1])}
@@ -2263,7 +2263,7 @@ var MealBot=(function(){
   function subAmount(v,unit){ return fmt(v)+' '+unit }
   /* продукт в вопросе не узнан однозначно: ничего не записываем и в недостающее не кладём */
   function notSure(text){ return p('Не понял, какой продукт: «'+esc(String(text).trim())+'». Скажи точнее, например «говяжья печень» или «молочный шоколад».')+'<p class="mlHint">Это вопрос о составе. В дневник ничего не записал.</p>' }
-  function productInfo(text,key,selected,portionGrams){
+  function infoPortion(text,selected,portionGrams){
     var C=window.HappyMealSpeechData.question_wording, serving=nrm(text).trim();
     var one=actRx(C.single_piece).exec(serving), rest=one?one[1]:serving;
     var measure=Object.keys(C.measures).find(function(w){return rest.indexOf(w+' ')===0});
@@ -2275,7 +2275,13 @@ var MealBot=(function(){
     }
     var reference=portionData.diary_question.reference_foods[serving];
     if(!selected&&reference&&BLS_BY[reference]) selected=bindTmp(reference);
-    if(selected)pf={id:selected,f:(typeof MealProducts!=='undefined'&&MealProducts.forItem?MealProducts.forItem({fid:selected},FOODS,DB):null)||FOODS[selected],g:portionGrams||(pf?pf.g:100)}; if(!pf) return null;
+    if(!selected)return pf;
+    var selectedFood=(typeof MealProducts!=='undefined'&&MealProducts.forItem?MealProducts.forItem({fid:selected},FOODS,DB):null)||FOODS[selected];
+    return selectedFood?{id:selected,f:selectedFood,g:portionGrams||(pf?pf.g:100)}:null;
+  }
+  function productInfo(text,key,selected,portionGrams){
+    var C=window.HappyMealSpeechData.question_wording, serving=nrm(text).trim();
+    var pf=infoPortion(text,selected,portionGrams);if(!pf)return null;
     var title=nrm(FOODS[pf.id].n).trim(), ingredient=actRx(C.dish_ingredient).exec(serving);
     if(ingredient){
       var head=title.split(/[,;(]/)[0].trim(), stem=stemOf(ingredient[1]);
@@ -2295,6 +2301,13 @@ var MealBot=(function(){
       var v=subVal(f,key), lab=sx.title.replace(/,\s*всего$/,''); lab=lab.charAt(0).toLowerCase()+lab.slice(1);
       if(v==null) return p(name+': '+esc(lab)+' — в базе нет данных для этого продукта.')+HINT;
       return p(name+': '+esc(lab)+' <b>'+subAmount(v*g/100,sx.unit)+'</b>')+HINT;
+    }
+    if(portionGrams&&key&&key!=='all'){
+      var macro={kcal:['калории','ккал'],prot:['белок','г'],fat:['жир','г'],carb:['углеводы','г']}[key];
+      if(macro){
+        var per100=subVal(f,key);
+        return p(name+': '+macro[0]+' — '+(per100==null?'в базе нет данных для этого продукта':subAmount(key==='kcal'?Math.round(per100*g/100):per100*g/100,macro[1]))+'.')+HINT
+      }
     }
     var s=sumOf([{fid:pf.id,g:g,q:g,u:'г'}]); if(!(s.k>0)&&!(s.p>0)&&!(s.c>0)) return null;
     var more='';
@@ -2914,22 +2927,21 @@ var MealBot=(function(){
   var recipeQuestion=portionData.recipe_question;
   function recipeTerm(w){
     var form=recipeQuestion.variants.find(function(pair){return actRx(pair[0]).test(w)});
-    return form?form[1]:rcpStem(w)
+    return form?form[1]:w
   }
   // Check the dish name first. A title can identify the dish, ingredients only qualify it.
   function recipeByDish(q,pool){
     var C=recipeQuestion, before=q.split(/\s(?:из|с|со|без|на|для|к)\s/)[0];
-    var heads=rcpWords(before).filter(function(w){return !ADJ.test(w)&&!actRx(C.soft).test(w)});
+    var heads=before.split(/[^а-яa-z-]+/).filter(function(w){return w&&!ADJ.test(w)&&!ADJF.test(w)&&!RCP_STOP.test(w)&&!actRx(C.soft).test(w)}).map(rcpStem).map(recipeTerm);
     var dish=heads.some(function(w){return KINDHEAD.test(w)||actRx(C.dish).test(w)});
     var want=rcpWords(q).filter(function(w){return !actRx(C.soft).test(w)}).map(recipeTerm);
     if(!want.length)return {dish:false,list:[]};
     var excluded=actRx(C.excluded).exec(q);
     var list=pool.filter(function(x){
-      var names=[x.t].concat(x.alias||[]), titleHeads=rcpHead(x.t).map(recipeTerm);
-      var named=heads.some(function(w){return titleHeads.indexOf(recipeTerm(w))>=0});
+      var names=[x.t].concat(x.alias||[]), named=names.some(function(name){
+        return rcpHead(name).map(recipeTerm).some(function(w){return heads.includes(w)})
+      });
       if(!named)return false;
-      // A single shared adjective ("куриную грудку") does not identify a soup or pilaf.
-      if(!dish&&!heads.some(function(w){return !/(?:ин|енн|ов|ев|н)$/.test(w)&&titleHeads.indexOf(recipeTerm(w))>=0}))return false;
       dish=true;
       if(excluded&&!nrm(x.t).includes(' без '+excluded[1]+' '))return false;
       var words=rcpWords(names.join(' ')).map(recipeTerm);
@@ -2940,12 +2952,17 @@ var MealBot=(function(){
   }
   function rcpAsk(S,raw){
     var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'').replace(/,/g,' ').replace(/\s+/g,' ');
-    var C=recipeQuestion, suggestion=actRx(C.from_pantry).exec(o);
+    var C=recipeQuestion, pantryText=o.replace(actRx(C.pantry_clause),'');
+    var suggestion=actRx(C.from_pantry).exec(pantryText)||actRx(C.from_ingredient).exec(pantryText)||actRx(C.pantry_order).exec(pantryText);
     if(suggestion) return advice(S,'что приготовить из '+suggestion[1]+(suggestion[2]||''));
+    o=o.replace(actRx(C.polite),'рецепт ').replace(actRx(C.modal_end),'рецепт $1');
+    var ingredients=actRx(C.ingredients_lead).exec(o)||actRx(C.ingredients_end).exec(o);
+    if(ingredients)o='рецепт '+ingredients[1];
     var composition=new RegExp('(?:^| )'+C.composition+' (.+)$').exec(o);
     var postfix=new RegExp('^(.+?) как (?:их |его |ее )?(?:'+C.ask_cook+')$').exec(o);
     var request=new RegExp('^(.+?) (?:'+C.request+') (?:его )?рецепт(?: (.+))?$').exec(o);
-    if(composition){o='рецепт '+composition[1];}
+    if(composition&&actRx(C.meal_target).test(composition[1]))return null;
+    if(composition){o='рецепт '+composition[1].replace(actRx(C.presentation_end),'');}
     else if(request){
       var subject=request[1].replace(new RegExp('^(?:хочу|хотелось бы) (?:'+C.ask_cook+') '),'')
         .replace(new RegExp(' хочу (?:'+C.ask_cook+')$'),'');
@@ -2957,11 +2974,12 @@ var MealBot=(function(){
     }
     o=o.replace(new RegExp('^(?:'+C.request+') (?:домашний )?рецепт '),'рецепт ')
       .replace(new RegExp('^(рецепт .+?) '+C.suffix+'$'),'$1');
+    if(/(?:^| )рецепт /.test(o))o=o.replace(actRx(C.presentation),'');
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
     o=o.replace(/^(дай|покажи|скажи|подскажи) пожалуйста /,'$1 ')
        .replace(/^что (?:нужно|надо) из продуктов для /,'рецепт ');
     var lead='^(?:а\\s+)?(?:(?:скажи|подскажи|дай|покажи|напиши|пришли|скинь|знаешь|нужен|есть|хочу|можно|мне бы)\\s+)?(?:мне\\s+)?(?:у тебя\\s+)?(?:(?:какой-нибудь|какой|хороший|простой)\\s+)?';
-    var mr=o.match(new RegExp(lead+'рецепт(?:ы|ик)?\\s+(.+)$')), mh=!mr&&o.match(/^(?:а\s+)?(?:(?:скажи|подскажи)\s+)?(?:мне\s+)?как\s+(?:(?:правильно|лучше|вкусно|быстро)\s+)?(приготовить|сделать|испечь|готовить|готовится|готовят|делают|сварить|варить|пожарить|запечь|замесить)\s+(.+)$/);
+    var mr=o.match(new RegExp(lead+'рецепт(?:ы|ик)?\\s+(.+)$')), mh=!mr&&o.match(new RegExp('^(?:а )?(?:(?:скажи|подскажи) )?(?:мне )?как (?:(?:правильно|лучше|вкусно|быстро) )?('+C.ask_cook+') (.+)$'));
     if(!mr&&!mh) return null;
     var q=(mr?mr[1]:mh[2]).replace(/\s+на\s+(\S+\s+)?(человек\S*|персон\S*|четверых|двоих|троих|семью|всех|компанию)(\s|$).*/,'').trim();
     if(/^(сохран|добав|созда|запис|удал|измен|поменя|отред|свой|своего|мой|моего|мои|в приложени|в дневник)/.test(q)) return null;
@@ -2969,7 +2987,7 @@ var MealBot=(function(){
     if(/^(из|с|со)\s/.test(q)){ var av=advice(S,'что приготовить '+q); if(av) return av; q=q.replace(/^\S+\s+/,'') }   // «рецепт с курицей» — тоже совет: что приготовить с курицей   // «рецепт — как сохранить свой» — справка о приложении
     if(mh&&/^(отч|цел|напомин|шорткат|экспорт|импорт|скрин|фото|голос|диктов|аккаунт|вход|норм)/.test(q)) return null;
     var L=typeof HappyCookingLibrary!=='undefined'?HappyCookingLibrary:null;
-    if(mh&&L&&L.state==='ok'&&L.find(o)&&rcpWords(q).length<2&&!actRx(C.dish).test(q)&&!KINDHEAD.test(q)) return null;   // «как приготовить гречку» — карточка «как готовить»
+    if(mh&&L&&L.state==='ok'&&L.find(o)&&rcpWords(q).length<2&&!(postfix&&rcpFind(q,true).length)) return null;   // «как приготовить гречку» — карточка «как готовить»
     var list=rcpFind(q,!!mh), neg=actRx(C.excluded).exec(q);
     if(neg) list=list.filter(function(x){return nrm(x.t).includes(' без '+neg[1]+' ')});
     if(list.length) return rcpShow(S,list);
@@ -3654,7 +3672,7 @@ var MealBot=(function(){
     var q=S.q, target=null;
     var ref=actRx(portionData.diary_question.reference).exec(original), key=ref&&substanceOf(ref[1]||ref[2]);
     if(key&&key!=='kcal'){
-      var named=q&&q.kind==='info'&&q.parts.length===1&&productFood(q.parts[0]);
+      var named=q&&q.kind==='info'&&q.parts.length===1&&infoPortion(q.parts[0],q.fid,q.grams);
       var last=!named&&lastAdd(S), fid=named?named.id:last&&last.item.fid;
       if(fid&&FOODS[fid])return Object.assign({},m,{referenceFood:fid,referenceKey:key,referenceGrams:named?named.g:last.item.g});
     }
@@ -3795,7 +3813,7 @@ var MealBot=(function(){
       if(actRx(portionData.diary_question.meal_time).test(question)) return deferred('вопрос о времени приёма пищи');
       if(m.referenceFood){
         var detail=productInfo('',m.referenceKey,m.referenceFood,m.referenceGrams);
-        if(detail) QSET={kind:'info',parts:[FOODS[m.referenceFood].n],key:m.referenceKey};
+        if(detail) QSET={kind:'info',parts:[FOODS[m.referenceFood].n],key:m.referenceKey,fid:m.referenceFood,grams:m.referenceGrams};
         return detail||notSure(question)
       }
       var mealQuery=m.questionReworded&&/^что я ел (?:(сегодня|вчера) )?на (завтрак|обед|ужин)$/.exec(question);
