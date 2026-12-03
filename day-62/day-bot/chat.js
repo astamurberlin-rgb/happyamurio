@@ -1213,6 +1213,16 @@
       clear.hidden=false;thread.scrollTop=thread.scrollHeight;
     });
   };
+  // Клавиатура открылась, а до этого был виден конец переписки — держим последнее сообщение над строкой ввода.
+  // (Общий код клавиатуры делает то же, но в Day экран сжимается раньше, чем он успевает это заметить.)
+  let stickToEnd=false;
+  const atEnd=()=>thread.scrollHeight-thread.scrollTop-thread.clientHeight<8;
+  if(field.addEventListener&&window.ResizeObserver){
+    field.addEventListener('focus',()=>{stickToEnd=atEnd();});
+    field.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==field)stickToEnd=false;},1500));
+    for(const name of ['touchmove','wheel'])thread.addEventListener(name,()=>{stickToEnd=false;},{passive:true});
+    new ResizeObserver(()=>{if(stickToEnd)thread.scrollTop=thread.scrollHeight;}).observe(thread);
+  }
   function navigate(name,previous){
     const inChat=name==='day-chat',inRules=name==='day-chat-rules';
     // Клавиатура телефона — общий shared/happy-keyboard.js (с Day 62.10): главный экран подогнан под видимую часть,
