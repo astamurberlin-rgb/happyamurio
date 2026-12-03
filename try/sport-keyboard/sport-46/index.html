@@ -3708,7 +3708,10 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
      data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Остальные слои (листы,
                                  вход, профиль, цели) не сжимаются: поле на них телефон показывает сам;
      data-happy-grow           — поле растёт с текстом до max-height из стилей;
-     data-happy-kb-end         — переписка: держать у последнего сообщения.
+     data-happy-kb-end         — переписка: держать у последнего сообщения;
+     data-happy-kb-under       — раздел с прокруткой внутри, который остаётся под клавиатурой целиком: телефон страницу
+                                 не толкает, строку с полем поднимает над клавиатурой сам код (Sport: карточка и экран
+                                 тренировки).
    На <html>: класс happy-kb — курсор в поле на телефоне; happy-kb-seen — страница видит клавиатуру;
    happy-kb-back — нижняя зона возвращается; --happy-kb-top и --happy-kb-bottom — сколько окна сверху и снизу не видно.
    Числа пишутся, только если у приложения есть главный экран с пометкой data-happy-kb-frame: без него их некому читать
@@ -3799,6 +3802,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     }
     const safe = safeTop();
     if (!box) restSafeTop = safe;
+    if (box && box.top + box.bottom > KEYBOARD_MIN) cutSeen = box.top + box.bottom;
     // Клавиатуры нет совсем — и окно, и видимая часть в покое: при следующем открытии заново решаем, чему верить (keyboardSeen).
     // Телефон в одной и той же странице ведёт себя по-разному: то сжимает само окно, то только видимую часть (снимки Астамура
     // из Safari 03.12.2026: окно 695 при «видно 391», позже — окно 570). Раз и навсегда запомненное «верим окну» во второй раз
@@ -3841,7 +3845,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     root.classList.toggle('happy-kb', on);
     root.classList.toggle('happy-kb-back', !on);
     floor(on);
-    if (on) toEnd();
+    if (on) toEnd(); else unpad();
   }
 
   // ── цвет под страницей ──
@@ -4111,6 +4115,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     frame();
     if (!field) return;
     fit(field);
+    if (under(field, instant)) return;
     // Страница клавиатуры не видит (окно Claude): двигать нечего — кроме растущего поля, его держим в окне целиком:
     // низ окна там как раз и есть край клавиатуры.
     // Подтягиваем поле только на главном экране (он подогнан под видимую часть) и растущее поле; на листах и страницах
@@ -4119,6 +4124,73 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     if ((ours && (inset || tallest - window.innerHeight > 120)) || grows(field)) { const [top, bottom] = visible(); reveal(field, top, bottom, instant); }
   }
   function schedule() { if (!pending) pending = requestAnimationFrame(update); }
+
+  // ── раздел, который остаётся под клавиатурой (data-happy-kb-under) ──
+  // Раздел с прокруткой внутри — в Sport карточка тренировки и экран тренировки. Астамур, 03.12.2026, снимки из Safari:
+  // «если поле ввода внизу — некрасиво… если вверху, то всё норм». Поле внизу телефон сам толкает вверх до упора, раздел
+  // кончается ровно у края клавиатуры, а дальше Safari наши закреплённые слои не рисует. Поле вверху телефон почти не
+  // двигает — и раздел красиво уходит под пилюлю адреса и клавиатуру.
+  // Поэтому здесь телефон страницу не толкает совсем: курсор в поле ставим сами, с пометкой preventScroll (с ней Safari
+  // к полю не подъезжает — так в коде его движка, WKContentView _zoomToRevealFocusedElement; официального описания нет),
+  // а строку с полем поднимаем над клавиатурой прокруткой внутри раздела. Чтобы поднять можно было и последние строки, на
+  // время клавиатуры у области прокрутки добавляется место снизу — на ту высоту, что закрыта клавиатурой. Пока клавиатура
+  // не сообщила о себе, берём её прошлую высоту (в первый раз — 45 % окна): строка едет вверх вместе с клавиатурой.
+  // Во вложенном окне (окно просмотра Claude) страницу поднимает само приложение — там всё по-старому.
+  const direct = (() => { try { return window.self === window.top; } catch (_) { return false; } })();
+  let cutSeen = 0;                 // сколько окна закрыла клавиатура в прошлый раз
+  const padded = new Map();        // область прокрутки → как у неё было записано место снизу
+  function underOf(el) { return el?.closest?.('[data-happy-kb-under]') || null; }
+  function scrollerOf(field, area) {   // что прокручивается вокруг поля внутри раздела
+    for (let el = field.parentElement; el; el = el.parentElement) {
+      if (['auto', 'scroll'].includes(getComputedStyle(el).overflowY)) return el;
+      if (el === area) break;
+    }
+    return null;
+  }
+  function pad(scroller, extra) {
+    let was = padded.get(scroller);
+    if (!was) {
+      if (!extra) return;
+      was = { value: scroller.style.getPropertyValue('padding-bottom'), priority: scroller.style.getPropertyPriority('padding-bottom'),
+        base: parseFloat(getComputedStyle(scroller).paddingBottom) || 0, room: scroller.clientHeight };
+      padded.set(scroller, was);
+    }
+    // Место снизу не больше самой области: иначе область в гибкой раскладке вытянулась бы за свой раздел.
+    const value = was.base + Math.max(0, Math.min(extra, was.room - was.base - space(scroller))) + 'px';
+    if (scroller.style.getPropertyValue('padding-bottom') !== value) scroller.style.setProperty('padding-bottom', value, 'important');
+  }
+  function unpad(keep) {
+    for (const [scroller, was] of padded) {
+      if (scroller === keep) continue;
+      if (was.value) scroller.style.setProperty('padding-bottom', was.value, was.priority); else scroller.style.removeProperty('padding-bottom');
+      padded.delete(scroller);
+    }
+  }
+  function under(field, instant) {     // поле в таком разделе: место снизу и подъём над клавиатурой
+    const area = lowered && underOf(field), scroller = area && scrollerOf(field, area);
+    if (!scroller) { unpad(); return false; }
+    unpad(scroller);
+    const [top, bottom] = visible();
+    // Сколько низа окна закрыто: клавиатура уже сообщила — берём её число; ещё нет — прошлую высоту (в первый раз 45 % окна).
+    const cut = inset ? inset.bottom : cutSeen || Math.round(root.clientHeight * 0.45);
+    pad(scroller, cut);
+    reveal(field, top, inset ? bottom : bottom - cut, instant);
+    return true;
+  }
+  // Курсор в поле такого раздела ставим сами — до того, как это сделает телефон. Поле уже с курсором не трогаем:
+  // второе касание ставит курсор в нужное место текста, как обычно.
+  document.addEventListener('mousedown', event => {
+    if (!direct || !phone() || event.button) return;
+    const target = event.target instanceof Element ? event.target : null;
+    const field = target && (target.closest('input, textarea') || target.closest('label')?.control);
+    if (!(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) || field === document.activeElement) return;
+    if (field instanceof HTMLInputElement && !textInputTypes.has(field.type)) return;
+    if (field.matches(':disabled, [readonly], [inputmode="none"]')) return;
+    const area = underOf(field);
+    if (!area || !scrollerOf(field, area)) return;
+    event.preventDefault();
+    field.focus({ preventScroll: true });
+  }, true);
 
   // ── поле растёт вместе с текстом ──
   const fitted = new WeakMap();    // поле → ширина, под которую подогнана высота
@@ -4630,7 +4702,7 @@ function renderTemplateItems(t){return Object.entries(phaseNames).map(([p,n])=>`
 function renderTemplateCard(id){const t=templates().find(t=>t.id===id);return `<div class="training-heading"><h1 class="view-title">${esc(t.title)}</h1><button class="text-btn" data-action="edit-template" data-id="${esc(id)}">Редактировать</button></div><button class="button primary" style="margin-top:16px" data-action="start" data-id="${esc(id)}">${icon('play')} Начать тренировку</button>${renderTemplateItems(t)}`}
 
 function genericExercise(id){const e=exercise(id);return `<div style="padding:8px 20px 30px;overflow:auto;height:100%"><div class="skeleton-hero">${icon('image')}<span>Визуализация пока не добавлена</span><div class="skeleton-steps"><span>01 · Старт</span><span>02 · Движение</span><span>03 · Завершение</span></div></div><div class="card" style="margin-bottom:16px"><h3>Варианты</h3><p class="sheet-info">Варианты ещё не добавлены.</p></div><div class="card"><h3>Техника</h3><p class="sheet-info">Описание ещё не заполнено.</p></div><button class="button" data-action="exercise-stats" data-id="${id}" style="margin-top:15px">${icon('chart-line-up')} Моя динамика</button>${e.scope==='user'?`<button class="button" data-action="custom-exercise" data-id="${id}" style="margin-top:10px">${icon('pencil-simple')} Изменить упражнение</button>`:''}</div>`}
-function renderPanel(){const p=activePanel(),root=$('#panel-root');document.querySelector('.app').inert=!!p;const panelKey=p?`${p.type}:${p.id}`:'';const isNew=root.dataset.panelKey!==panelKey;root.dataset.panelKey=panelKey;if(!p){root.innerHTML='';document.body.classList.remove('panel-open','panel-peek');return}document.body.classList.add('panel-open');document.body.classList.toggle('panel-peek',isNew);if(isNew)requestAnimationFrame(()=>document.body.classList.remove('panel-peek'));let content='',extra='';if(p.type==='exercise'){currentExerciseId=p.exerciseId||p.id;extra=' exercise-panel';content=pullVariantIds.includes(p.id)?`<iframe class="exercise-frame" title="Подтягивания: техника и варианты хвата" src="${pullFrameUrl(currentExerciseId)+'&context=library'}"></iframe>`:genericExercise(p.id)}else if(p.type==='section')content=renderSection(p.id);else if(p.type==='template')content=renderTemplateCard(p.id);else if(p.type==='active')content=renderActive();else if(p.type==='detail'){detailId=p.id;content=renderDetail()}root.innerHTML=`<section class="panel-screen${extra}${isNew?' entering':''}" aria-label="Карточка ${p.type==='exercise'?'упражнения':'тренировки'}">${gripButton('close-panel')}${p.type==='exercise'?exerciseActions():''}<div class="panel-body">${content}</div></section>`;if(p.type==='active'){const screen=root.querySelector('.panel-screen');screen.classList.add('active-panel');screen.insertAdjacentHTML('beforeend',exerciseClockFab())}wireGrip(root.querySelector('.grip'),root.querySelector('.panel-screen'),closePanel,{drag:on=>document.body.classList.toggle('panel-peek',on)})}
+function renderPanel(){const p=activePanel(),root=$('#panel-root');document.querySelector('.app').inert=!!p;const panelKey=p?`${p.type}:${p.id}`:'';const isNew=root.dataset.panelKey!==panelKey;root.dataset.panelKey=panelKey;if(!p){root.innerHTML='';document.body.classList.remove('panel-open','panel-peek');return}document.body.classList.add('panel-open');document.body.classList.toggle('panel-peek',isNew);if(isNew)requestAnimationFrame(()=>document.body.classList.remove('panel-peek'));let content='',extra='';if(p.type==='exercise'){currentExerciseId=p.exerciseId||p.id;extra=' exercise-panel';content=pullVariantIds.includes(p.id)?`<iframe class="exercise-frame" title="Подтягивания: техника и варианты хвата" src="${pullFrameUrl(currentExerciseId)+'&context=library'}"></iframe>`:genericExercise(p.id)}else if(p.type==='section')content=renderSection(p.id);else if(p.type==='template')content=renderTemplateCard(p.id);else if(p.type==='active')content=renderActive();else if(p.type==='detail'){detailId=p.id;content=renderDetail()}root.innerHTML=`<section class="panel-screen${extra}${isNew?' entering':''}" aria-label="Карточка ${p.type==='exercise'?'упражнения':'тренировки'}">${gripButton('close-panel')}${p.type==='exercise'?exerciseActions():''}<div class="panel-body"${p.type==='exercise'?'':' data-happy-kb-under'}>${content}</div></section>`;if(p.type==='active'){const screen=root.querySelector('.panel-screen');screen.classList.add('active-panel');screen.insertAdjacentHTML('beforeend',exerciseClockFab())}wireGrip(root.querySelector('.grip'),root.querySelector('.panel-screen'),closePanel,{drag:on=>document.body.classList.toggle('panel-peek',on)})}
 render=function(){const samePanel=$('#panel-root').dataset.panelKey===(activePanel()?`${activePanel().type}:${activePanel().id}`:'');const pos=samePanel?$('.panel-body')?.scrollTop||0:0;$('#page').innerHTML=({diary:renderDiary,library:renderLibrary,journal:renderJournal,profile:renderProfile}[baseView]||renderDiary)();renderPanel();if($('.panel-body'))$('.panel-body').scrollTop=pos;nav();updateClock();if(typeof paintHappyAccount==='function')paintHappyAccount()};
 openSheet=function(title,html,kind=''){priorFocus=document.activeElement;sheetKind=kind;$('#modal-root').innerHTML=`<div class="overlay" id="overlay"><section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">${gripButton('close')}<div class="sheet-top"><h2 id="sheet-title">${esc(title)}</h2>${kind==='assign'?exerciseFavoriteButton():''}</div>${html}</section></div>`;document.body.style.overflow='hidden';$('.sheet .grip').focus();wireGrip($('.sheet .grip'),$('.sheet'),closeSheet,false);$('#overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeSheet()})};
 function exerciseFavoriteButton(){const selected=(state.favoriteExercises||[]).includes(currentExerciseId);return `<button type="button" class="favorite-star ${selected?'selected':''}" data-action="favorite-exercise" aria-label="${selected?'Убрать упражнение из избранного':'Добавить упражнение в избранное'}" aria-pressed="${selected}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.3.9-4.55 4.43 1.07 6.27L12 17.34l-5.62 2.96 1.07-6.27L2.9 9.6l6.3-.9Z"/></svg></button>`}
