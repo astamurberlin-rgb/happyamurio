@@ -2661,7 +2661,7 @@ var MealBot=(function(){
     }
     var linked=lead&&lead.test(o), b=lead?o.replace(lead,'').trim():o;
     if(q.kind==='where'&&/^сколько .+ осталось(?: сегодня)?$/.test(b)) return nutrAsk(b+' сегодня');
-    if(q.kind==='where'&&(/^кроме /.test(b)||/^а без /.test(o))) return deferred('вопрос о питании');
+    if(q.kind==='where'&&(/^кроме /.test(b)||/^а без /.test(o))) return deferred('подбор продуктов с исключением');
     if(q.kind==='where'&&/^(?:сколько |(?:во?|у) .+ сколько )/.test(b)) return null;
     if(!b||b.split(' ').length>6) return null;
     if(more&&more.test(b)) return q.kind==='where'?whereMore(q):null;
@@ -3531,6 +3531,40 @@ var MealBot=(function(){
 
   // Только распознанный вопрос получает другую формулировку. Исходный текст записи
   // остаётся у обычного обработчика, в том числе при открытом уточнении порции.
+  // Формулировку нормы и наличие значения берём у того же показателя журнала.
+  function questionDetails(S,t){
+    var C=window.HappyMealSpeechData.question_details;
+    if(actRx(C.norm).test(t)){
+      var substance=nutrList().find(function(e){return e.re.test(t)});
+      var meta=substance&&nutrMeta(substance.id);
+      if(meta&&meta.norm!=null) return p(esc(substance.title)+': '+fmt(meta.norm)+' '+esc(meta.u)+' в день.');
+    }
+    if(actRx(C.last).test(t)){
+      var added=lastAdd(S), item=added&&added.item;
+      var entry=item&&MealProducts.forItem(item,FOODS,DB);
+      if(entry&&Number.isFinite(entry.k)&&item.g>0){
+        var sum=sumOf([item]);
+        return p(esc(entry.n)+', '+fmt(item.g)+' г: '+Math.round(sum.k)+' ккал.');
+      }
+      return notSure(t);
+    }
+    var weight=actRx(C.weight).exec(t);
+    if(weight){
+      var food=productFood(weight[1]);
+      if(!food) return notSure(weight[1]);
+      var f=FOODS[food.id], u=defUnit(f), grams=f.por&&f.por[u];
+      return p(esc(f.n)+': '+(grams>0&&u!=='г'?'1 '+esc(uLab(food.id,1,u))+' — '+fmt(grams)+' г.':'в базе нет веса одной меры.'));
+    }
+    if(actRx(C.gluten).test(t)) return p(C.no_gluten);
+    if(actRx(C.index).test(t)) return p(C.no_index);
+    if(actRx(C.breakfast).test(t)){
+      var breakfast=actItems(todayISO()).filter(function(x){return x.sec==='am'&&x.t});
+      var times=Array.from(new Set(breakfast.map(function(x){return x.t}))).sort();
+      return p(times.length?'Завтрак в дневнике за сегодня: '+esc(times.join(', '))+'.':'За сегодня время завтрака в дневнике не записано.');
+    }
+    return null;
+  }
+
   function questionWording(S,m){
     if(S.steps||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return m;
     var C=window.HappyMealSpeechData.question_wording, original=nrm(m.text).trim().replace(/[?!.…]+$/,'').trim();
@@ -3653,8 +3687,9 @@ var MealBot=(function(){
     var asked=/\?\s*$/.test(String(raw).trim());
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var question=nrm(raw).trim().replace(/[?!.]+$/,''), wording=window.HappyMealSpeechData.question_wording;
+      var detail=questionDetails(S,question);if(detail!=null) return detail;
       if(actRx(wording.empty_product).test(question)) return notSure(question);
-      if(actRx(wording.except_source).test(question)) return deferred('вопрос о питании');
+      if(actRx(wording.except_source).test(question)) return deferred('подбор продуктов с исключением');
       var mealQuery=m.questionReworded&&/^что я ел (?:(сегодня|вчера) )?на (завтрак|обед|ужин)$/.exec(question);
       if(mealQuery){
         var date=mealQuery[1]==='вчера'?hisIso(-1):curDate, section=mealIn(mealQuery[2]).mk;

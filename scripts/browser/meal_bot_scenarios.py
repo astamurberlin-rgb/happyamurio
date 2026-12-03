@@ -3570,7 +3570,7 @@ question_variants = [
     dict(id='Кс1-224', clock=D, mode='none', msgs=['сколько калорий я съел сегодня', 'а за вчера скажи'], reply='вчера', want=[], read_only=True),
     dict(id='Кс1-249', clock=D, mode='none', msgs=['сколько калорий я съел сегодня', 'а за вчера?'], reply='вчера', want=[], read_only=True),
     dict(id='Кс1-226', clock=D, mode='none', msgs=['а в груше сколько белка?'], reply='Груша', want=[], read_only=True),
-    dict(id='Кс1-254', clock=D, mode='none', msgs=['где кроме рыбы есть витамин D'], reply='Пока так не умею', want=[], read_only=True),
+    dict(id='Кс1-254', clock=D, mode='none', msgs=['где кроме рыбы есть витамин D'], reply='с исключением', want=[], read_only=True),
     dict(id='Кс1-255', clock=D, mode='none', msgs=['сколько витамина С содержит один апельсин'], reply='Апельсин', want=[], read_only=True),
     dict(id='Кс1-268', clock=D, mode='none', msgs=['если будет время сравни белок яйца и желток по белку'], reply='Белки', want=[], read_only=True),
     dict(id='Кс1-221', clock=D, mode='none', msgs=['что калорийнее рис или булгур', 'а без риса, возьми кускус'], reply='Кускус', want=[], read_only=True),
@@ -3583,9 +3583,9 @@ question_variants = [
     dict(id='Кс6-46', clock=D, mode='rec', msgs=['на завтрак груша 175 г', 'какие продукты я сегодня записал'], reply='Груша', want=[('груш', 175)], read_only=True),
     dict(id='Кс6-63', clock=D, mode='none', msgs=['я про завтрак, сколько в твороге белка'], reply='Творог', want=[], read_only=True),
     dict(id='Кс6-65', clock=D, mode='none', msgs=['где много железа', 'а сколько в гречке'], reply='Гречка', want=[], read_only=True),
-    dict(id='Кс6-67', clock=D, mode='none', msgs=['где много кальция', 'а кроме молочных продуктов'], reply='Пока так не умею', want=[], read_only=True),
+    dict(id='Кс6-67', clock=D, mode='none', msgs=['где много кальция', 'а кроме молочных продуктов'], reply='с исключением', want=[], read_only=True),
     dict(id='Кс6-68', clock=D, mode='none', msgs=['я про грушу, сколько калорий в груше'], reply='Груша', want=[], read_only=True),
-    dict(id='Кс6-74', clock=D, mode='none', msgs=['где много кальция кроме молочных продуктов'], reply='Пока так не умею', want=[], read_only=True),
+    dict(id='Кс6-74', clock=D, mode='none', msgs=['где много кальция кроме молочных продуктов'], reply='с исключением', want=[], read_only=True),
     dict(id='Кс6-75', clock=D, mode='none', msgs=['сколько в молоке белка'], reply='Молоко', want=[], read_only=True),
     dict(id='Кс6-76', clock=D, mode='none', msgs=['где много железа', 'а в гречке сколько железа'], reply='Гречка', want=[], read_only=True),
     dict(id='Кс7-42', clock=D, mode='rec', msgs=['на завтрак груша 175 г', 'покажи мой итог дня по калориям'], reply='102 ккал', want=[('груш', 175)], read_only=True),
@@ -3613,6 +3613,7 @@ for scenario in question_variants:
     nearby = 'что я ел за сегодняшний день?' if scenario['want'] else 'сколько белка в твороге'
     S.append(dict(id=scenario['id']+'-рядом', clock=D, mode='none', msgs=[nearby],
                   reply='не записано' if scenario['want'] else 'Творог', want=[], read_only=True))
+
 
 S += [
     dict(id='Кс-незапись-белок-штуками', rendered_reply=True, clock=D, mode='rec', msgs=['яичный белок 2 штуки'], reply='Белок', want=[('белок', None, {'q': 2})]),
@@ -3648,8 +3649,34 @@ S += [
     dict(id="Кс6-72-рядом", clock=D, mode="rec", msgs=["сколько белка в твороге", "кефир 120 г"], want=[("кефир",120)]),
 ]
 
+
 S += [
     dict(id="Кс1-156", clock=D, mode="none", msgs=["назови пищевые источники железа", "а сколько железа осталось?"], want=[], reply="ничего не записано", read_only=True),
     dict(id="Кс1-156-рядом", clock=D, mode="none", msgs=["где много железа", "а кальция?"], want=[], reply="Где много кальция", read_only=True),
     dict(id="Кс-незапись-банан-после-запроса", clock=D, mode="rec", msgs=["сколько калорий в банане", "банан 120 г", "запиши банан"], want=[("банан",120),("банан",118)]),
 ]
+
+# --- Codex: новые ответы, ждут «да» ---
+S += [
+    dict(id='Кс-новое-норма', clock=D, mode='none', msgs=['железа мне сколько положено в день'], reply='в день.', want=[], read_only=True),
+    dict(id='Кс-новое-норма-железа', clock=D, mode='none', msgs=['какая суточная норма железа у меня'], reply='Железо', want=[], read_only=True),
+    dict(id='Кс-новое-последняя', clock=D, mode='rec', msgs=['рис 200 г', 'сколько в нём калорий'], reply='234 ккал', want=[('рис', 200)], read_only=True),
+    dict(id='Кс-новое-мера', clock=D, mode='none', msgs=['сколько весит банан'], reply='118 г', want=[], read_only=True),
+    dict(id='Кс-новое-глютен', clock=D, mode='none', msgs=['есть ли глютен в гречке'], reply='нет данных о глютене', want=[], read_only=True),
+    dict(id='Кс-новое-индекс', clock=D, mode='none', msgs=['гликемический индекс риса'], reply='нет данных о гликемическом индексе', want=[], read_only=True),
+    dict(id='Кс-новое-завтрак', clock=D, mode='none', msgs=['во сколько я завтракал'], reply='время завтрака', want=[], read_only=True),
+]
+
+for finding, wording in [
+    ('Кс1-158', 'железа мне сколько положено в день?'),
+    ('Кс1-181', 'сколько железа по дневной норме положено?'),
+    ('Кс1-182', 'какая суточная норма железа у меня?'),
+]:
+    S.append(dict(id=finding, clock=D, mode='none', msgs=[wording],
+                  reply='Железо: 11 мг в день.', want=[], read_only=True))
+    S.append(dict(id=finding+'-рядом', clock=D, mode='none', msgs=['где много железа'],
+                  reply='Где много железа', want=[], read_only=True))
+
+S.append(dict(id='Кс-новое-время-записи', clock=D, mode='rec',
+              msgs=['в 08:15 на завтрак груша 175 г', 'во сколько я завтракал'],
+              reply='08:15', want=[('груш', 175)], read_only=True))
