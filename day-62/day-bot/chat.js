@@ -5,6 +5,9 @@
   const send=chat.querySelector('[type=submit]');
   const clear=chat.querySelector('.dc-clear');
   let pending=null, turn=0, lastMark=null, saidDay=null, lastSaved=null;
+  // Раздел и день, из которых открыт чат (микрофон в открытом разделе, Астамур 03.12.2026): фраза без раздела и дня
+  // пишется туда. Раздел, названный во фразе, главнее; шкалы в разделе нет — прежние правила.
+  let home=null;
   const copy=x=>JSON.parse(JSON.stringify(x));
   function bubble(content,mine=false){
     const box=document.createElement('div');box.className=mine?'dc-msg dc-mine':'dc-msg';box.textContent=content;
@@ -780,8 +783,10 @@
       bubble('Ты назвал два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.');
       return;
     }
-    const yesterday = hints.includes('yesterday');
-    const date = spokenDate(hints[0],clock), sections = DayChatMarks.sections(date);
+    const atHome = !!home && !hints.length && !saidDay;
+    const date = atHome ? home.date : spokenDate(hints[0],clock), sections = DayChatMarks.sections(date);
+    const homeSection = atHome && home.key ? sections.find(s => s.k === home.key) || null : null;
+    const yesterday = hints.includes('yesterday') || (atHome && date !== todayISO());
     const quantity = scalesOnly ? null : DayQuantity.read(answer,counters,sections);
     const continues = quantity?.pick && quantity.again && !hints.length &&
       lastCounter && lastCounter.owner === DayData.account.current()?.uid && counters.some(c => c.k === lastCounter.key && c.t === lastCounter.name);
@@ -842,7 +847,7 @@
         chooseTags(date,tag,sections);
         return;
       }
-      const parsed = DaySpeech.parse(answer, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday, selected});
+      const parsed = DaySpeech.parse(answer, sections, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday, selected, home:homeSection});
       if (!selected && quantity) {
         routeQuantity(date,quantity,tag,sections,hints.length > 0);
         return;
@@ -1100,10 +1105,10 @@
       return;
     }
     try {
-      if (DayChatText.handle(text,ask,bubble,prior,chosen,button)) {
+      if (DayChatText.handle(text,ask,bubble,prior,chosen,button,home)) {
         lastCounter=null;
-        const reply = thread.children.at(-1);
-        if (reply?.querySelectorAll('button').some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'};
+        const reply = Array.from(thread.children).at(-1);   // HTMLCollection и NodeList в браузере без .at/.some
+        if (reply && Array.from(reply.querySelectorAll('button')).some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'};
         return;
       }
     } catch (e) { bubble(e.message); return; }
@@ -1233,7 +1238,7 @@
       if(!thread.childElementCount)greet();
       if(inChat)thread.scrollTop=thread.scrollHeight;
     }else if(previous==='day-chat'||previous==='day-chat-rules'){
-      reset();
+      reset();from(null);
     }
   }
   document.addEventListener('keydown',e=>{
@@ -1241,5 +1246,16 @@
     if(chat.classList.contains('on'))go('day');
     else if(document.querySelector('[data-screen="day-chat-rules"].on'))go('day-chat');
   });
-  window.DayScaleChat={navigate,focusInput(){field.focus();}};
+  const homeLine=document.createElement('p');homeLine.className='dc-home';homeLine.hidden=true;
+  const tools=chat.querySelector('.dc-tools');if(tools?.after)tools.after(homeLine);
+  function from(context){
+    home=context&&context.date?{date:context.date,key:context.key||null}:null;
+    if(home){
+      const section=home.key?DayChatMarks.sections(home.date).find(s=>s.k===home.key):null;
+      if(home.key&&!section)home=null;
+      else homeLine.textContent='Пишу в «'+(section?section.t:'Сейчас')+'» · '+ruDate(home.date);
+    }
+    homeLine.hidden=!home;
+  }
+  window.DayScaleChat={navigate,from,focusInput(){field.focus();}};
 })();

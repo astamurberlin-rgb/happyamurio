@@ -1716,6 +1716,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <p>«Запиши в дневник: …», «Дневник: …», «Заметка: …», «Добавь заметку к утру: …» сохранят текст слово в слово. Двоеточие можно не ставить. «Допиши к последней записи: …» добавит текст к последней записи дневника. Раздел дневника можно назвать: «в блокнот Сны». Если такого нет, предложу основной.</p>
     <p>Если в рассказе нет шкалы, тега или счётчика, спрошу, записать ли его в дневник. «Хочу записать в дневник» — следующее сообщение уйдёт в дневник. «Что я писал в дневнике?» и «Покажи заметку дня» только покажут записи.</p>
     <p>«Мне плохо, помоги» или «что делать, мне плохо» — покажу, куда обратиться: экстренная помощь — 112. На «мне плохо» без подробностей спрошу, что именно, и тоже покажу этот номер. «Плохо спал» — обычная отметка.</p>
+    <p>Если открыть чат микрофоном из раздела, например из «Утра», без названного раздела и дня запишу туда и за тот день: «энергия бодро» — в «Утро», «заметка: …» — заметка к «Утру». Раздел во фразе главнее: «энергия бодро вечером» — в «Вечер». Если такой шкалы в разделе нет, спрошу, куда записать.</p>
     <p>Фразы разбираются на устройстве. Отметка сохраняется в аккаунт Day.</p>
   </section>
 
@@ -6179,6 +6180,10 @@ document.getElementById('fab').addEventListener('click',function(){
   if(jrSheetClose())return;
   if(closeCard())return;
   if(document.getElementById('day-chat').classList.contains('on')){ DayScaleChat.focusInput(); return }
+  /* 03.12.2026 (Астамур, «Да»): бот включён — микрофон в открытом разделе открывает «Чат дня», и бот пишет в этот раздел
+     и за этот день. Есть несохранённые отметки — сначала сохраняет их, как раньше; чат откроет следующее нажатие. */
+  if(window.DayBotSwitch&&DayBotSwitch.on()&&SelfCare.moodDiskActive()&&!SelfCare.sessionDirty()){
+    var homeKey=SelfCare.sessionTarget(); go('day-chat'); DayScaleChat.from({date:curDate,key:homeKey}); return }
   if(SelfCare.moodDiskActive()){ SelfCare.activateDisk(); return }
   var diaryScreen=document.body.classList.contains('diary-open')?document.querySelector('.care-screen.on').dataset.screen:null;
   if(!diaryScreen){
@@ -6187,7 +6192,7 @@ document.getElementById('fab').addEventListener('click',function(){
   }
   /* 03.12.2026 (Астамур, «Да»): бот включён — микрофон открывает «Чат дня» с любого экрана (День, Журнал, Связи, Настройки).
      В открытом разделе дня и в дневнике кнопка работает как раньше (проверки выше и diaryScreen). */
-  if(window.DayBotSwitch&&DayBotSwitch.on()&&!diaryScreen){ go('day-chat'); return }
+  if(window.DayBotSwitch&&DayBotSwitch.on()&&!diaryScreen){ go('day-chat'); DayScaleChat.from(null); return }
   /* аудит 20.11.2026, п. 37: микрофон — сразу «Отметить самочувствие» и слушает заметку (прежде «+» открывал
      «Загрузить отчёты», а разбор отчётов выключен) */
   SelfCare.open('mood',null,diaryScreen); SelfCare.dictate();
