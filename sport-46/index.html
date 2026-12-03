@@ -2833,8 +2833,10 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 .wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
 .wf-plan-card.is-dragging{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
 .wf-plan-body{padding:0 var(--happy-space-15) var(--happy-space-8)}
-.wf-plan-add{display:flex;align-items:center;gap:var(--happy-space-12);min-height:var(--happy-size-list-row);padding:0 var(--happy-space-15);border:1px dashed var(--happy-stepper-line);border-radius:var(--happy-radius-card-sport);background:none;color:var(--happy-ink);font:inherit;font-size:16px}
-.wf-plan-add b{font-weight:700}
+/* «Добавить упражнение» в листе тренировки и в правке — как в идущей тренировке (.button.dashed): пилюля 48 по центру,
+   14 · 600, пунктир, стекло 6 % (Астамур 03.12.2026: «везде привести к единому виду»). */
+.wf-plan-add{display:flex;align-items:center;justify-content:center;gap:var(--happy-space-8);box-sizing:border-box;width:100%;min-height:var(--happy-size-button);height:var(--happy-size-button);padding:0 var(--happy-space-20);border:1px dashed var(--line);border-radius:var(--happy-radius-pill);background:rgba(255,255,255,.06);color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600}
+.wf-plan-add b{font-weight:600}
 .wf-plan-empty{margin:var(--happy-space-8) 0 0;font-size:16px;color:var(--happy-muted)}
 .wf-plan-bar{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--happy-muted)}
 .wf-plan-menu .danger{color:var(--happy-danger-soft)}
