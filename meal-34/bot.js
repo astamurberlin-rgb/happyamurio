@@ -3061,8 +3061,15 @@ var MealBot=(function(){
   }
   function prepQuestion(s,q){
     if(!(q||KQ_W.test(s)||KQ_P.test(s)||/есть (?:способ|прием)/.test(s))) return false;
+    if(/(?:не хочу|не буду|не собираюсь)/.test(s)&&/(?:целая|целиком|цельным|одним .{0,12}куском)/.test(s)&&/(?:сколько|дольше|быстрее)/.test(s)) return false;
+    if(/(?:сколько|дольше|быстрее)/.test(s)&&(
+        /(?:всплы|закип|покип)/.test(s)&&/(?:вынимать|вытаскивать|снимать с огня)/.test(s)||
+        /(?:забыл[аи]?|не успел[аи]?) (?:вынуть|достать|разморозить)/.test(s)&&COOK_V.test(s))) return false;
+    if(/(?:термометр|щуп|градус|температур|из духовки|после запекания)/.test(s)&&/(?:выждать|дать отдохнуть|минуты отдыха|отлежаться|сколько минут (?:можно )?резать)/.test(s)) return false;
+    if(/(?:делать|сделать|получить|превратить)/.test(s)&&/(?:пасту|пюре|порошок|крошку|стружку|лепестки|пену|экстракт)/.test(s)&&/(?:из |в |для подачи)/.test(s)) return true;
+    if(/(?:како[йею]|какую|чем) (?:\\S+ ){0,2}(?:маринад|заливк|панировк|глазур|начинк|соус)/.test(s)&&/(?:сделать|подобрать|выбрать|залить|замариновать)/.test(s)) return true;
     if(s.split(/\s+/).some(function(word){
-      return !/^(?:чист(?:ый|ая|ое|ые|ого|ой|ую|ом|о)|результат|резерв|резин)/.test(word)&&PREP_V.test(word)&&!/(?:л[аи]?|нн(?:ый|ая|ое|ые|ую|ого|ых|ыми|ом)|тая|тый|тые)$/.test(word);
+      return PREP_V.test(word)&&/(?:ть(?:ся)?|ти|чь|[аеияую]т(?:ся)?|[еия]шь(?:ся)?|[еи]м(?:ся)?|[еи]те(?:сь)?|аю|яю|ирую|иную|й(?:те)?)$/.test(word);
     })) return true;
     if(/(?:гореч|горчит|горчило|запах|пахнет|волокн|кожиц|скорлуп|хвостик|нитк|волоск|кожур|шкурк|слой|жир|горьк|пузырь воздуха|оболочк|бородк|завитк)/.test(s)&&/(?:убрат|убира|смягч|сним|сня|сделать|уменьш|избав|отдел|не горчил|до варки|насып|стряхн)/.test(s)) return true;
     if(/(?:проверить|оценить|определить) (?:силу|густоту|крепость)|как (?:сделать|получить) из (?:них|нее|него|этого)/.test(s)) return true;
@@ -3071,6 +3078,17 @@ var MealBot=(function(){
       /(?:порошок|порошка|концентрат|паст[ау]|сухую смесь)/.test(s)&&/(?:развести|развед|развод|разбав|сколько воды)/.test(s);
   }
   // Вопрос о пропорции может содержать вес ингредиента, как «вместо 30 г».
+  function coversPrep(s,answer){
+    var a=nrm(answer), w=s.split(/\s+/);
+    if(/(?:как|чем) подготовить .*к (?:варке|запеканию|жарке)/.test(s)&&/(?:замоч|промо|обсуш|вымо|очист)/.test(a)) return true;
+    if(COOK_V.test(s)&&/(?:резать.*или .*оставить|целиком.*или .*резать)/.test(s)&&/(?:целыми|целиком|половинками|кусочками|нареж)/.test(a)) return true;
+    // Требуем и действие, и его объект в самом тексте карточки.
+    return w.some(function(v,i){
+      var object=w[i+1];
+      return object&&object.length>=4&&(PREP_V.test(v)||/^(?:снять|снимать|убрать)$/.test(v))&&
+        /^[а-я]+$/.test(v+object)&&a.indexOf(v+' '+object.slice(0,4))!==-1;
+    });
+  }
   function swapWeight(s){
     return /(?:^|\s)вместо\s+\d+(?:[.,]\d+)?\s*(?:г|гр|грамм\S*|мл|кг)(?:\s|$)/.test(s)&&/(?:сколько|чем|можно ли|в какой пропорции)/.test(s);
   }
@@ -3082,13 +3100,13 @@ var MealBot=(function(){
     if(!L||L.state!=='ok') return null;
     var original=o;
     speechFixes().forEach(function(r){ o=o.replace(r[0],r[1]) });
-    var b=o.replace(KQ_LEAD,'').trim(), weighted=swapWeight(original);
+    var b=o.replace(KQ_LEAD,'').trim(), weighted=swapWeight(nrm(raw).replace(/[!?]/g,' '));
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(b)&&!weighted) return null;
     var storage=STORE_Q.test(b)&&(q||KQ_W.test(b)||/^срок|^хранить|^хранение/.test(b));
     var prep=prepQuestion(original,q);
-    var technicalCompare=/(?:в чем разница|чем отлич|сравни)/.test(b)&&/(?:варк|бульон|прожарк|обжарк|готовност)/.test(b);
+    var technicalCompare=/(?:в чем разница|чем отлич|сравни)/.test(b)&&/(?:варк|бульон|прожарк|обжарк|готовност)/.test(b)||/(?:быстрее|дольше)/.test(b)&&/ или /.test(b)&&COOK_V.test(b);
     var comparingIngredients=/(?:по рецепту|в рецепте|в рецепт)(?:\s|$)/.test(original)&&/(?:вместо|замен|а у меня|а есть|столько же|разводить|крепост)/.test(original);
-    var recipeConversion=/по количеству/.test(b)&&/(?:замен|вместо)/.test(b)||/рецепт/.test(b)&&(/пересчит/.test(b)&&/ с .+ на /.test(b)||/сколько|по количеству/.test(b)&&/замен|вместо|а у меня/.test(b));
+    var recipeConversion=/по количеству/.test(b)&&/(?:замен|вместо)/.test(b)||/рецепт/.test(b)&&(/пересчит/.test(b)&&/(?: с .+ на |вместо|замен|а у меня)/.test(b)||/сколько|по количеству/.test(b)&&/замен|вместо|а у меня/.test(b));
     // При норме за день спрашивают, входит ли продукт в лимит, а не о его составе.
     var allowance=/(?:считается|считаешь|входит|идет в|засчита|учитыва)/.test(original)&&/(?:дневн|за день|лимит|норму)/.test(original);
     if(early&&!(storage||prep||weighted||technicalCompare||comparingIngredients||recipeConversion||allowance)) return null;
@@ -3099,22 +3117,31 @@ var MealBot=(function(){
       if(limit) return libReply(L,limit);
     }
     if(weighted){
-      var replacement=L.find(b,'swap')||L.find(b,'tip');
+      var ingredient=b.replace(/(вместо)\s+\d+(?:[., ]\d+)?\s*(?:грамм\S*|гр|г|мл|кг)(?=\s|$)/,'$1');
+      var replacement=L.find(ingredient,'swap')||L.find(ingredient,'tip');
       if(replacement&&/(?:замен|вместо)/.test(replacement.answer.toLowerCase())) return libReply(L,replacement);
       return null;
     }
     if(storage||prep){
+      if(prep&&!storage&&/(?:вместо|заменить|заменя)/.test(original)){
+        var swap=L.find(original,'swap');
+        if(swap) return early?null:libReply(L,swap);
+      }
       if(kitchenFood(b,L)){
         var technique=L.find(b,'tip');
         // Вопрос о хранении требует срока или условий хранения прямо в ответе.
-        if(technique&&(!storage||/(хран|холодильник|морозил|при комнатной температуре|в сухом|в темном шкафу)/.test(technique.answer.toLowerCase().replace(/ё/g,'е')))) { return early?null:libReply(L,technique) }
+        if(technique&&(!storage||/(хран|холодильник|морозил|при комнатной температуре|в сухом|в темном шкафу|прохладном|держи |после покупки|в течение \d+ (?:дней|суток))/.test(technique.answer.toLowerCase().replace(/ё/g,'е')))) { return early?null:libReply(L,technique) }
+        if(prep&&!storage){
+          var basic=L.find(original,'cook');
+          if(basic&&coversPrep(original,basic.answer)) return early?null:libReply(L,basic);
+        }
         return cookMissing(original,storage);
       }
       if(early) return null;
       prep=false;
     }
     var detail=cookingDetail(original)||cookingDetail(b);
-    var ingredientShortage=/(?:без|нет|не хватил\S*|кончил\S*)\s+\S+/.test(original)&&/(?:можно|вместо|чем|только|пойдет|сгодит|загустит|замен)/.test(original);
+    var ingredientShortage=/(?:без|нет|не хватил\S*|кончил\S*)\s+\S+/.test(original)&&/(?:можно|вместо|чем|только|пойдет|сгодит|загустит|замен|не развал|получится|получатся)/.test(original);
     if(!b||!(ingredientShortage||recipeConversion||detail||q||KQ_W.test(b)||KQ_P.test(b)||KQ_N.test(b))) return null;
     /* карточки готовки и замен широки («гречк», «сахар»): они отвечают, только если в вопросе есть готовка или замена, и после
        приёмов и советов («уйти с сахара на сахарозаменитель» — совет, а не замена в выпечке);
@@ -3126,7 +3153,12 @@ var MealBot=(function(){
         advOk=!/(^|\s)во?\s+(?!день|сутки|неделю|обед|ужин|завтрак|возрасте|целом|среднем|норме|жару|течение|этом|том)\S/.test(b)||/(на ночь|перед сном|завтрак)/.test(b);
     if(ingredientShortage||comparingIngredients||/(?:нет|кончил\S*|без)\s+\S+/.test(b)&&/(?:можно|загустит|получится|что|сколько)/.test(b)||
        /(?:сколько|соотношени|выход|как развести)/.test(b)&&/(?:вместо|для панировки|панировочн|для выпечки|без сахара)/.test(b)) swapW=true;
-    var c=(ingredientShortage||comparingIngredients)&&swapW&&L.find(original,'swap');
+    if(/(?:ложек|ложки|стакан|частей)/.test(original)&&/ а .+ сколько/.test(original)) swapW=true;
+    var c=(ingredientShortage||comparingIngredients)&&swapW&&(L.find(original,'tip')||L.find(original,'swap'));
+    if(!c&&/(?:что|какие|чего).*(?:не класть|не добавлять|не брать)/.test(original)){
+      var avoid=L.find(original,'cook');
+      if(avoid&&/(?:не класть|не добавлять|не брать)/.test(avoid.answer)) c=avoid;
+    }
     if(c) return libReply(L,c);
     [['tip',true],['advice',advOk],['cook',cookW&&!prep],['swap',swapW]].some(function(k){ if(!k[1]) return false; c=L.find(b,k[0])||L.find(original,k[0]); return !!c });
     if(!c){
