@@ -1281,7 +1281,13 @@
       if (degree && words.length > 1) { value = {word:degree[0]}; rest = words.slice(0, -1).join(' '); }
     }
     const named = w.named.some(n => command.includes(n));
-    if (!rest || (!named && !value) || rest.split(' ').length > 3) return false;
+    if (!rest || rest.split(' ').length > 3) return false;
+    // Без отметки и без слова «шкала» — только если такого тега нет: тогда развилка «тег или шкала».
+    if (!named && !value) {
+      if (w.noTag.test(rest)) return false;
+      const tag = DayTagSpeech.parse(answer, DayChatMarks.sections(home?.date || todayISO()), DayChatMarks.current());
+      if (tag && !tag.unknown) return false;
+    }
     // Своё человека важнее: шкала, тег или счётчик с таким словом — не новая шкала.
     const own = [...DB.metrics.flatMap(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])]), ...(DB.tags || []),
       ...DayChatMarks.counters().map(c => c.t), ...DayScaleWords.knownScales.flatMap(k => [k.name, ...k.aliases])];
@@ -1298,7 +1304,7 @@
     }).join(' ');
     const name = nominative[0].toLocaleUpperCase('ru') + nominative.slice(1);
     const section = routed.targets[0] || (home?.key ? sections.find(s => s.k === home.key) : null);
-    createFlow({name, value, date, section, original:answer});
+    createFlow({name, value, date, section, original:answer, scaleFirst:named || !!value, tagAllowed:!named});
     return true;
   }
 
@@ -1309,15 +1315,30 @@
       run();
     };
     const skip = {name:'Пропустить', run:() => bubble('Фраза осталась в чате.')};
-    const where = plan.section ? ' в «' + plan.section.t + '»' : '', inSection = plan.section ? ' в разделе «' + plan.section.t + '»' : '';
-    ask(ruDate(plan.date) + ' · Шкалы «' + plan.name + '» нет. Создать её' + inSection + '?', [
-      {name:'Создать' + where, run:same(() => plan.section ? askName() : askSection())},
+    const inSection = plan.section ? ' в «' + plan.section.t + '»' : '';
+    // Развилка (Астамур, 03.12.2026): шкала с делениями или тег-галочка; с отметкой во фразе шкала первая.
+    const scale = {name:w.kinds.scale, run:same(() => plan.section ? askName() : askSection(askName))};
+    const tag = {name:w.kinds.tag, run:same(() => plan.section ? makeTag() : askSection(makeTag))};
+    const kinds = !plan.tagAllowed ? [scale] : plan.scaleFirst ? [scale, tag] : [tag, scale];
+    ask(ruDate(plan.date) + ' · ' + (plan.tagAllowed ? 'Нет ни шкалы, ни тега «' + plan.name + '». Что создать' + inSection + '?' : 'Шкалы «' + plan.name + '» нет. Создать её' + inSection + '?'), kinds.concat([
       {name:'В заметку дня', run:same(() => DayChatText.handle('Запиши в заметку дня ' + plan.date + ': ' + plan.original, ask, bubble, null, null, button))},
       skip
-    ]);
-    function askSection() {
+    ]));
+    function askSection(then) {
       const free = DayChatMarks.sections(plan.date);
-      ask('В какой раздел добавить шкалу «' + plan.name + '»?', free.map(s => ({name:s.t, run:same(() => { plan.section = s; askName(); })})).concat([skip]));
+      ask('В какой раздел добавить «' + plan.name + '»?', free.map(s => ({name:s.t, run:same(() => { plan.section = s; then(); })})).concat([skip]));
+    }
+    function makeTag() {
+      const made = DayChatMarks.createTag(plan.section.k, plan.name);
+      const section = DB.sections.find(s => s.k === plan.section.k);
+      let marked;
+      try { marked = DayChatMarks.saveTags(plan.date, [{section, tag:made.tag}]); }
+      catch (e) { made.undo(); throw e; }
+      const box = bubble('Тег «' + made.tag + '» создан в «' + section.t + '» и отмечен · ' + ruDate(plan.date));
+      button(box, 'Отменить', () => {
+        try { marked.undo?.(); made.undo(); box.textContent = 'Отменено · тег «' + made.tag + '» удалён из «' + section.t + '»'; }
+        catch (e) { bubble(e.message); }
+      });
     }
     function askName() {
       ask('Назвать шкалу «' + spec.t + '»?', [
@@ -1338,16 +1359,17 @@
         skip
       ]);
     }
+    // Порядок как в окне шкалы (Астамур, 03.12.2026): откуда отсчёт → до скольки → что хорошо.
     function askSteps() {
-      ask('Сколько делений?', w.steps.map(([label, n]) => ({name:label, run:same(() => { spec.kind = 'step'; spec.top = n; askOrigin(); })}))
+      ask('Откуда отсчёт?', w.origins.map(([label, origin]) => ({name:label, run:same(() => { spec.kind = 'step'; askTop(origin); })}))
         .concat([{name:w.smooth, run:same(() => { spec.kind = 'smooth'; askGood(); })}, skip]));
     }
-    function askOrigin() {
-      ask('Откуда отсчёт?', w.origins.map(([label, origin]) => ({name:label, run:same(() => {
-        if (origin === 'mid') { const k = Math.max(1, Math.floor(spec.top / 2)); spec.lo = -k; spec.hi = k; }
-        else { spec.lo = +origin; spec.hi = Math.max(spec.top, spec.lo + 1); }
-        askGood();
-      })})).concat([skip]));
+    function askTop(origin) {
+      if (origin === 'mid') {
+        ask('Сколько делений в каждую сторону?', w.sides.map(([label, k]) => ({name:label, run:same(() => { spec.lo = -k; spec.hi = k; askGood(); })})).concat([skip]));
+        return;
+      }
+      ask('До скольки?', w.tops.map(([label, n]) => ({name:label, run:same(() => { spec.lo = +origin; spec.hi = Math.max(n, spec.lo + 1); askGood(); })})).concat([skip]));
     }
     function askGood() {
       ask('Что хорошо?', w.good.map(([label, good]) => ({name:label, run:same(() => {

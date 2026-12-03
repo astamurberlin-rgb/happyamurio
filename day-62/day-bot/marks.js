@@ -560,6 +560,30 @@ const DayChatMarks = (() => {
     }};
   }
 
+  // Развилка «тег или шкала» (Астамур, 03.12.2026): новый тег в раздел, как «＋ Тег» в настройках раздела.
+  function createTag(sectionKey, name) {
+    const section = DB.sections.find(s => s.k === sectionKey);
+    if (!section) throw Error('Раздел не найден.');
+    if (!DayData.signedIn() || RO || DayData.outdated()) throw Error('Для изменения разделов нужен доступ к аккаунту в текущей версии Day.');
+    const t = String(name || '').trim().slice(0, 40);
+    if (!t) throw Error('Нет названия тега.');
+    const known = (DB.tags || []).find(x => x.toLowerCase() === t.toLowerCase()) || t;
+    if ((section.tags || []).some(x => x.toLowerCase() === t.toLowerCase())) throw Error('Тег «' + known + '» в разделе уже есть.');
+    const beforeTags = copy(DB.tags || []), before = copy(section.tags || []);
+    if (!DB.tags.includes(known)) DB.tags.push(known);
+    section.tags = [...before, known];
+    if (!saveNow()) { DB.tags = beforeTags; section.tags = before; throw Error('Не удалось сохранить тег.'); }
+    refreshScales();
+    return {tag:known, section, undo() {
+      const live = DB.sections.find(s => s.k === sectionKey);
+      if (!live || !same(live.tags, [...before, known])) throw Error('Теги раздела уже изменились.');
+      live.tags = before;
+      if (!beforeTags.includes(known) && !DB.sections.some(s => s.tags?.includes(known))) DB.tags = DB.tags.filter(x => x !== known);
+      if (!saveNow()) throw Error('Не удалось сохранить раздел.');
+      refreshScales();
+    }};
+  }
+
   function refreshScales() {
     if (typeof renderSections === 'function') renderSections();
     if (typeof refreshRing === 'function') refreshRing();
@@ -568,5 +592,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
 })();
