@@ -979,6 +979,9 @@ html.happy-kb-back .mlComp{transition:bottom var(--happy-motion-switch) ease}   
 html.happy-kb .screen[data-screen="chat"]>:is(.grip,.top){display:none}
 html.happy-kb-back .screen[data-screen="chat"]>:is(.grip,.top){animation:happy-kb-in var(--happy-motion-switch) linear backwards}
 html.happy-kb .screen[data-screen="chat"] #mlChat{margin-bottom:calc(var(--composer-height,0px) + var(--happy-space-16))}
+/* Проба (Астамур, 03.12.2026): переписка уходит под строку ввода и клавиатуру, ровного обреза над строкой нет. */
+html.happy-kb-under .screen[data-screen="chat"] #mlChat{margin-bottom:0;padding-bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16) + var(--happy-space-8))}
+html.happy-kb-under .mlComp{transition:bottom var(--happy-motion-switch) ease}
 html.happy-kb body.chatOn .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body:not(.chatOn) .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-16))}
 .mlComp .mlSug{margin:0 2px 8px}
@@ -1508,7 +1511,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <script src="./shared/happy-input.js?v=34.52"></script>
 <script src="./shared/happy-period.js?v=34.52"></script>
 <script src="./shared/happy-scroll-lock.js?v=34.52"></script>
-<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.52"><script src="./shared/happy-keyboard.js?v=34.55"></script>
+<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.52"><script src="./shared/happy-keyboard.js?v=34.56"></script>
 <script src="./shared/happy-select.js?v=34.52"></script>
 <script src="./shared/happy-store.js?v=34.52"></script>
 <script src="./shared/happy-app-links.js?v=34.52"></script>
@@ -1656,7 +1659,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 </div>
 
 
-<div class="app" data-happy-kb-frame>
+<div class="app" data-happy-kb-frame="under">
 
   <!-- ДЕНЬ -->
   <div class="screen on" data-screen="day">
@@ -2167,7 +2170,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <input type="file" id="mlPhoto" class="vh" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">
 
 <!-- строка ввода диалога: вне прокрутки, как полоса «Подобрано» -->
-<div class="mlComp" id="mlComp">
+<div class="mlComp" id="mlComp" data-happy-kb-bar>
   <div class="mlSug" id="mlSug" aria-label="Подсказки"></div>
   <div class="mlCompRow">
     <button class="mlCB mlCam" id="mlCam" aria-label="Фото еды"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>
