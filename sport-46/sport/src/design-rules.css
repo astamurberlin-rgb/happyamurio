@@ -449,7 +449,7 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 /* Карточки тренировок на главной и упражнений в листе тренировки — как виджет калорий (Астамур 03.12.2026: «как виджет делаем»):
    то же стекло 16 %, но за ним размытие 18 и насыщенность ×1,4, тень как у виджета. Было: размытие 12 без насыщенности —
    карточки бледнее виджета. Пунктирные кнопки («Запланировать», «Добавить упражнение») не трогаем. */
-#page .card.section-row:not(.create-workout),#page .card.home-favorite,.panel-body .card.wf-plan-card,.panel-body .card.section-row:not(.create-workout){
+#page .card.section-row:not(.create-workout),#page .card.home-favorite,#page #sport-food-counters>.card,.panel-body .card.wf-plan-card,.panel-body .card.section-row:not(.create-workout){
  -webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.10)!important}
 /* Виджеты таймеров — цветное матовое стекло (Астамур 03.12.2026): перерыв зелёный, подход фиолетовый; у кружка тонкий контур, кольцо ▶ по центру */
 #rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill,.floating-rest-pill.tp-ghost{background:linear-gradient(180deg,rgba(110,230,205,.86),rgba(60,190,170,.86))!important;border:1px solid rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(30px) saturate(1.4)!important;backdrop-filter:blur(30px) saturate(1.4)!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.14)!important}
