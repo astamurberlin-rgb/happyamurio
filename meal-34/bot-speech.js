@@ -100,12 +100,13 @@ var MealSpeech=(function(){
     if(!T.length) return null;
     P.some(function(e){
       var all=(e.all||[]).map(function(x){ return new RegExp(x) }), opt=(e.opt||[]).map(function(x){ return new RegExp(x) });
+      if(e.when&&!new RegExp(e.when).test(full)) return false;
       if(e.not&&new RegExp(e.not).test(full)) return false;
       if(!all.every(function(re){ return T.some(function(t){ return re.test(t) }) })) return false;
       if(!T.every(function(t){ return all.concat(opt).some(function(re){ return re.test(t) }) })) return false;
       if(e.unit&&!(new RegExp(e.unit).test(String(unit||''))||(e.vague&&vague))) return false;
       if(e.bare&&!bare) return false;
-      hit={name:e.name,rule:e.id}; return true });
+      hit={name:e.name,fallback:e.fallback,insteadOf:e.instead_of,rule:e.id,fixedDish:e.fixed_dish,keepIf:e.keep_if}; return true });
     return hit;
   }
   /* сказано «съел», «поел» — и не сказано «взвесил», «сырой»: речь о готовой еде */
@@ -190,6 +191,9 @@ var MealSpeech=(function(){
   function prepare(raw){
     if(!D) return raw;
     var s=' '+nz(raw).replace(/[«»"“”]/g,' ').replace(/\s+/g,' ').trim()+' ', keep=[], NV=D.named_volumes||{}, N=D.numbers||{};
+    /* дробь цифрами: «кефир 2/3 стакана» — 0,67 стакана, «1 1/2 стакана» — 1,5; только правильная дробь со знаменателем 2–10 (03.12.2026) */
+    s=s.replace(/(^|\s)(?:(\d{1,2})\s+)?(\d)\s*\/\s*(\d{1,2})(?=\s|[,.;!?]|$)(?!\s*\/)/g,function(m,a,w,n,d){ n=+n; d=+d; if(!(d>=2&&d<=10&&n>=1&&n<d)) return m;
+      var v=(w?+w:0)+n/d; return a+String(Math.round(v*100)/100).replace('.',',') });
     /* ранние искажения речи (speech_fixes с early): до разбора блюд и мер — «макароны с курицей сливочном соусе» → «… в сливочном соусе» (22.11.2026) */
     (D.speech_fixes||[]).forEach(function(e){ if(e.early) s=s.replace(new RegExp(e.match,'g'),e.to) });
     /* личные слова человека (bot-words.js, 27.11.2026): «пышка» у этого человека — «пончик»; раньше общего словаря */
@@ -295,7 +299,7 @@ var MealSpeech=(function(){
         return a+c.parts.map(function(x){ return x.search+' ≈ '+out(Math.round(x.g*k))+' г' }).join(', ')+',' });
     });
     /* «2 банки по 250 г»; «полпачки творога, пачка 180 г» */
-    var PK='(пачк|пачеч|банк|баноч|бутыл|упаков|плитк|пакет|коробк)', UN='(г|гр|грам+[а-я]*|мл|мил+илитр[а-я]*|л|литр[а-я]*|кг|кило[а-я]*)';
+    var PK='(пачк|пачеч|банк|баноч|бутыл|упаков|плитк|пакет|коробк|кружк)', UN='(г|гр|грам+[а-я]*|мл|мил+илитр[а-я]*|л|литр[а-я]*|кг|кило[а-я]*)';
     function grams(v,u){ v=num(v); return /^(кг|кило)/.test(u)||/^(л|литр)/.test(u)?v*1000:v }
     function unitWord(u){ return /^(мл|миллилитр|л$|литр)/.test(u)?'мл':'г' }
     s=s.replace(new RegExp('(\\d+(?:,\\d+)?)\\s+'+PK+'[а-я]*\\s+по\\s+(\\d+(?:,\\d+)?)\\s*'+UN+B1,'g'),function(m,n,pk,v,u){ return out(num(n)*grams(v,u))+' '+unitWord(u) });
@@ -310,6 +314,24 @@ var MealSpeech=(function(){
        «сыр был 160 г, … у оставшегося куска 117» — 43 г; «две горстки по 20» — 40 г, «от пачки в 120 г» — откуда взято, не съедено;
        «тарелка пустая 180 г, с кашей 480, после еды с остатком 230» — 250 г */
     var FR={'0,67':2/3,'0,33':1/3};
+    var vessel='(?:'+(D.weighing?D.weighing.vessel:'(?!)')+')', weight='(\\d+(?:,\\d+)?)\\s*(?:грамм[а-я]*|гр|г)?', sep='\\s*,?\\s+';
+    // Два показания весов с одной посудой. После еды вычитается вес с остатком.
+    function net(match,food,total,tare){
+      return num(total)>num(tare)?' '+food+' '+out(num(total)-num(tare))+' г ':match;
+    }
+    s=s.replace(new RegExp('(?:взвесил[аи]?\\s+)?('+vessel+') с ([а-я]+) '+weight+sep+'(?:пуст[а-я]+ )?('+vessel+') (?:весит )?'+weight+B1,'g'),
+      function(m,v,food,total,empty,tare){ return v.slice(0,4)===empty.slice(0,4)?net(m,food,total,tare):m });
+    s=s.replace(new RegExp(weight+' (?:вместе )?с ('+vessel+')'+sep+'(?:пуст[а-я]+ )?('+vessel+') (?:весит )?'+weight+B1,'g'),
+      function(m,total,v,empty,tare){ return v.slice(0,4)===empty.slice(0,4)?net(m,'',total,tare):m });
+    s=s.replace(new RegExp(vessel+' пуст[а-я]+ '+weight+sep+'с ([а-я]+) '+weight+'(?:'+sep+'(?:после еды )?с остатком '+weight+')?'+B1,'g'),
+      function(m,tare,food,total,remaining){ return net(m,food,total,remaining||tare) });
+    s=s.replace(/(?:отпил[аи]?\s+)?(0,\d+)\s+от\s+(\d+(?:,\d+)?)\s*(мл|г)(?=\s)/g,function(m,f,total,u){
+      return out(Math.round(num(total)*(FR[f]||num(f))))+' '+u });
+    s=s.replace(/(\d+(?:,\d+)?)\s*(мл|г)\s+([^,.;!?\d]+?)\s+но\s+(?:выпил[аи]?|съел[аи]?)\s+(?:ровно\s+)?(0,\d+)(?=[\s,.!?]|$)/g,function(m,total,u,food,f){
+      return food+' '+out(Math.round(num(total)*(FR[f]||num(f))))+' '+u });
+    // Указанная доля относится к взвешенной упаковке, в том числе после запятой.
+    s=s.replace(/(\d+(?:,\d+)?)\s*(г|мл)\s*,?\s+(?:я\s+)?(?:(?:съел[аи]?|выпил[аи]?)\s+(0,\d+)|(0,\d+)\s+(?:съел[аи]?|выпил[аи]?))(?=[\s,.!?]|$)/g,
+      function(m,total,u,after,before){ var f=after||before;return out(Math.round(num(total)*(FR[f]||num(f))))+' '+u });
     /* «киви четыре, хотя одно ещё лежит, съела три» — три: лежит, осталось — не съедено */
     s=s.replace(/(^|\s)(\d+)\s*,?\s+(?:хотя\s+|но\s+)?(\d+)\s+(?:еще|ещё)\s+(?:лежит|лежат|осталось|остался|осталась|остались)(?:\s*,?\s+(?:съел[аи]?|съели)\s+(\d+))?(?=[\s,.;!?]|$)/g,function(m,a,n,k,e){
       var v=num(n)-num(k); if(!(v>0)) return m; return a+(e&&num(e)!==v?e:out(v)) });

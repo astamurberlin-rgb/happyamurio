@@ -17,8 +17,8 @@ def look(page, js, arg=None):
 
 
 def library(page, query):
-    """Открыть «Библиотеку», набрать запрос, вернуть найденные карточки: 'id|название'."""
-    page.get_by_text("Библиотека", exact=True).last.click()
+    """Открыть «Каталог» (до Sport 46 — «Библиотека»), набрать запрос, вернуть найденные карточки: 'id|название'."""
+    page.get_by_text("Каталог", exact=True).last.click()
     page.wait_for_timeout(300)
     page.fill("#library-search", query)
     page.wait_for_timeout(400)

@@ -261,7 +261,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .floating-rest-pill{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .active-banner{background:#5b50d7!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 /* Кружок — это обрезанная плашка, поэтому её контур был виден только слева. Рисуем контур кружка целиком. */
-#rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini{border-color:transparent!important;background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px))!important;background-origin:border-box!important}
+#rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini,.floating-rest-pill.tp-ghost.is-mini{border-color:transparent!important;background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px))!important;background-origin:border-box!important}
 /* Подход после перерыва на 2 px ниже — не прилипает к плашке «перерыв» (Астамур 29.11.2026). Тренировка, таймер, «Настроить», редактор. */
 .wf-rest-row+.set-swipe,.wf-rest-row+.td-set{margin-top:2px}
 /* Сделанный подход в «Настроить»: его значения яркие, как в тренировке (Астамур 29.11.2026). Тускло — только значение с прошлого раза (set-prev). */

@@ -20,7 +20,5 @@
 #day-chat .dc-compose button{background:var(--happy-accent);font-size:var(--happy-type-sheet-title-size);padding:0;width:var(--happy-size-chat-control)}
 #day-chat button:disabled{opacity:.55}
 
-.dc-writing .app{bottom:var(--dc-keyboard,0px)}
-.dc-writing .dock{margin-bottom:var(--dc-keyboard,0px)}
-/* 01.12.2026 (Астамур): меню под клавиатурой (day-keyboard.js) — строка ввода встаёт прямо над клавиатурой, без пустого места под меню */
-body.day-kb-pinned .dc-screen{padding-bottom:var(--happy-space-12)}
+/* 01.12.2026 (Астамур): меню при клавиатуре скрыто (общий shared/happy-keyboard.js) — строка ввода встаёт прямо над клавиатурой, без пустого места под меню */
+html.happy-kb .dc-screen{padding-bottom:var(--happy-space-12)}

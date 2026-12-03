@@ -1213,26 +1213,12 @@
       clear.hidden=false;thread.scrollTop=thread.scrollHeight;
     });
   };
-  // iOS может уменьшить только видимую область страницы при появлении клавиатуры.
-  const viewport=window.visualViewport;
-  function fitKeyboard(){
-    const inset=viewport?.scale===1?Math.max(0,window.innerHeight-viewport.height-viewport.offsetTop):0;
-    document.body.style.setProperty('--dc-keyboard',inset+'px');
-  }
   function navigate(name,previous){
     const inChat=name==='day-chat',inRules=name==='day-chat-rules';
-    document.body.classList.toggle('dc-writing',inChat);
-    if(inChat){
-      // После входа фокус мог прокрутить внешнюю страницу под закреплённым чатом.
-      document.body.scrollTo(0,0);
-      fitKeyboard();
-      viewport?.addEventListener('resize',fitKeyboard);
-      viewport?.addEventListener('scroll',fitKeyboard);
-    }else if(previous==='day-chat'){
-      viewport?.removeEventListener('resize',fitKeyboard);
-      viewport?.removeEventListener('scroll',fitKeyboard);
-      document.body.style.removeProperty('--dc-keyboard');
-    }
+    // Клавиатура телефона — общий shared/happy-keyboard.js (с Day 62.10): главный экран подогнан под видимую часть,
+    // строка ввода стоит над клавиатурой, переписка (data-happy-kb-end) держится у последнего сообщения.
+    // После входа фокус мог прокрутить внешнюю страницу под закреплённым чатом.
+    if(inChat)document.body.scrollTo(0,0);
     if(inChat||inRules){
       if(!thread.childElementCount)greet();
       if(inChat)thread.scrollTop=thread.scrollHeight;

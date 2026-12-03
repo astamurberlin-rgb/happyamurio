@@ -8,11 +8,9 @@ Sport 15.11.2026 (список «Sport: что осталось», пункты 
 тренировки), отменённое не показано; лист занятия — «Перенести» и «Отменить».
 Придуманный аккаунт, поддельный сервер, снимки экрана в HAPPY_OUT. — Claude · 16.11.2026"""
 import re
-from datetime import datetime, timezone
 from common import *
 
 out, errors = {}, []
-visual_mode = os.environ.get("HAPPY_SPORT_VISUAL")
 TEMPLATE = {"id": "t-check", "title": "Проверка тренировки", "kind": "gym", "description": "",
             "items": [["barbell-bench-press", "main", 2], ["forearm-plank", "main", 1]]}
 
@@ -33,8 +31,6 @@ with sync_playwright() as p:
     b = launch(p)
     ctx = phone(b, "A")
     page = ctx.new_page()
-    if visual_mode:
-        page.clock.install(time=datetime(2026, 11, 25, 12, tzinfo=timezone.utc))
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.goto(BASE + SPORT)
     out["signed_in"] = enter(page, "sport")
@@ -49,28 +45,34 @@ with sync_playwright() as p:
     out["ms_text"] = "м:с" in page.inner_text("#page")
     out["plate"] = page.locator(".timed-exercise-widget").count()
     out["circles"] = page.locator('[data-action=set-done][data-ei="0"]').count()
-    out["play"] = page.locator('[data-action=set-play][data-ei="1"][data-si="0"]').count()
+    out["play"] = page.locator('[data-action=player-toggle][data-ei="1"]').count()
     rows0 = page.locator("#exercise-body-0 .set-row.set-line")
     add0 = box(page, "#exercise-body-0 .set-add")
     out["add_under_sets"] = bool(add0) and add0["y"] >= rows0.nth(1).bounding_box()["y"] + rows0.nth(1).bounding_box()["height"] - 1
     page.screenshot(path=SHOTS + "sport_workout-1-workout.png")
-    if visual_mode:
-        from sport_set_visual import check_set_picture
-        out["set_picture"] = check_set_picture(
-            page, rows0.last, page.locator("#exercise-body-0 .set-add"), OUT
-        )
 
-    # кружок: подход отмечен, пошёл перерыв, кольцо на кружке
+    # кружок: подход отмечен; после подхода стоит строка перерыва — пошёл перерыв, кольцо на кружке.
+    # Перерыв — отдельная строка после подхода («+ Перерыв»), а не одно число на упражнение (Sport 46).
+    look(page, "()=>{Object.assign(state.active.exercises[0].sets[0],{restAfter:true,restSeconds:3});persist();render()}")
     page.click('[data-action=set-done][data-ei="0"][data-si="0"]')
     out["first_done"] = bool(until(page, "()=>state.active.exercises[0].sets[0].done===true"))
     out["rest_started"] = bool(until(page, "()=>state.active.countdown&&state.active.countdown.kind==='rest'"))
     out["ring"] = bool(until(page, "()=>!!document.querySelector('[data-action=set-done][data-ei=\"0\"][data-si=\"0\"].resting')"))
     page.screenshot(path=SHOTS + "sport_workout-2-rest.png")
+    # перерыв 3 с закончился: плашка ждёт «Дальше»; нажал — её сменяет кружок таймера упражнения на время
+    out["rest_over"] = bool(until(page, "()=>!!(state.active.countdown&&state.active.countdown.kind==='rest'&&state.active.countdown.finished)", seconds=10))
+    page.click(".floating-rest-finish")
+    out["rest_closed"] = bool(until(page, "()=>!document.querySelector('.floating-rest-finish')&&!!document.querySelector('[data-action=player-toggle][data-ei=\"1\"]')", seconds=6))
 
-    # планка на время: ▶ в строке, время вышло — подход отмечен сам; это последний подход последнего упражнения — перерыва нет
+    # планка на время: кружок таймера раскрывается в плашку, ▶ на ней запускает время; время вышло — подход отмечен сам; это последний подход последнего упражнения — перерыва нет
     look(page, "()=>{state.active.exercises[1].sets[0].seconds=2;persist();render()}")
-    page.click('[data-action=set-play][data-ei="1"][data-si="0"]')
-    out["set_clock"] = look(page, "()=>state.active.countdown&&state.active.countdown.kind")
+    toggle = page.locator('[data-action=player-toggle][data-ei="1"]')
+    for _ in range(2):                    # первое нажатие раскрывает плашку, второе запускает время
+        if toggle.get_attribute("aria-label") == "Пауза":
+            break
+        toggle.click()
+        page.wait_for_timeout(500)
+    out["set_clock"] = toggle.get_attribute("aria-label")
     out["timed_done"] = bool(until(page, "()=>state.active.exercises[1].sets[0].done===true", seconds=8))
     out["timed_seconds"] = look(page, "()=>state.active.exercises[1].sets[0].seconds")
     out["timed_no_rest"] = look(page, "()=>!(state.active.countdown&&state.active.countdown.kind==='rest')")
@@ -86,16 +88,11 @@ with sync_playwright() as p:
     page.click('[data-action=collapse-exercise][data-ei="0"]')
     out["expanded"] = bool(until(page, "()=>document.getElementById('exercise-body-0')?.hidden===false"))
 
-    # «Настроить»: один «Перерыв» на упражнение; у планки — «Большой таймер»
-    page.click('[data-action=configure-exercise][data-ei="0"]')
-    until(page, "()=>!!document.querySelector('.sheet')")
-    out["rest_fields"] = page.locator('.sheet input[data-plan-rest="all"]').count()
-    out["rest_rows_per_set"] = page.locator(".sheet .plan-rest-row:not(.plan-rest-one)").count()
+    # «Настроить» открывается из «⋯» у названия упражнения → «Настройки упражнения»
+    page.click('[data-action=wf-ex-menu][data-ei="0"]')
+    page.click('[data-wf-menu=settings][data-ei="0"]')
+    out["settings_sheet"] = bool(until(page, "()=>!!document.querySelector('.sheet #exercise-config-form')"))
     page.screenshot(path=SHOTS + "sport_workout-3-settings.png")
-    look(page, "()=>closeSheet()")
-    page.wait_for_timeout(400)
-    page.click('[data-action=configure-exercise][data-ei="1"]')
-    out["big_timer"] = bool(until(page, "()=>!!document.querySelector('.sheet .exercise-big-timer')"))
     look(page, "()=>closeSheet()")
     page.wait_for_timeout(400)
 
@@ -137,18 +134,18 @@ checks = [
     ("подход — одна строка (высота строк %s)" % out["row_heights"], all(h <= 60 for h in out["row_heights"])),
     ("зелёной плашки таймера над подходами нет", out["plate"] == 0),
     ("у жима — кружок в каждой строке", out["circles"] == 2),
-    ("у планки на время — ▶ в строке подхода", out["play"] == 1),
+    ("у планки на время — кружок таймера", out["play"] == 1),
     ("«＋ Подход» — под подходами", out["add_under_sets"]),
     ("кружок отмечает подход", out["first_done"]),
-    ("после подхода пошёл перерыв", out["rest_started"]),
+    ("после подхода со строкой перерыва пошёл перерыв", out["rest_started"]),
     ("перерыв идёт кольцом на кружке", out["ring"]),
-    ("▶ запускает время подхода", out["set_clock"] == "set"),
+    ("перерыв закончился — плашка ждёт «Дальше»; после него снова кружок таймера", out["rest_over"] and out["rest_closed"]),
+    ("▶ на плашке таймера запускает время подхода", out["set_clock"] == "Пауза"),
     ("время вышло — подход отмечен сам, записано 2 с", out["timed_done"] and out["timed_seconds"] == 2),
     ("после последнего подхода последнего упражнения перерыва нет", out["timed_no_rest"]),
     ("последний неотмеченный подход тренировки — перерыв не идёт и не записан", out["last_no_rest"]),
     ("стрелка сворачивает и разворачивает упражнение", out["collapsed"] and out["expanded"]),
-    ("в «Настроить» один «Перерыв» на упражнение, без перерыва у каждого подхода", out["rest_fields"] == 1 and out["rest_rows_per_set"] == 0),
-    ("у упражнения на время в «Настроить» — «Большой таймер»", out["big_timer"]),
+    ("«⋯» у названия → «Настройки упражнения» открывает «Настроить»", out["settings_sheet"]),
     ("в журнале каждое прошедшее занятие без тренировки — «Пропущено», перенесённое — «Перенесено» на старом месте и «Пропущено» на новом", marks["marks"] == marks["want"]),
     ("на экране журнала столько же пометок: «Пропущено» — %d, «Перенесено» — 1" % (len(marks["want"]) - 1), out["tags"] == {"Пропущено": len(marks["want"]) - 1, "Перенесено": 1}),
     ("отменённое занятие (%s) в журнале не показано" % marks["cancelled"], not any(m.endswith(marks["cancelled"] + "T19:00") for m in marks["marks"])),
@@ -157,6 +154,4 @@ checks = [
     ("«Отменить» отменяет занятие", out["cancelled"]),
     ("без ошибок на странице", not errors),
 ]
-if visual_mode:
-    checks.append((out["set_picture"]["message"], out["set_picture"]["matches"]))
 sys.exit(finish("sport_workout", out, checks))

@@ -413,14 +413,44 @@ function sectionWheelItems(){
  items.push({key:CURRENT,title:'Сейчас',min:hmMin(session.checkpoint.time||nowHM())});
  return items.sort((a,b)=>a.min-b.min);
 }
+/* Диск разделов в цвет темы (Астамур, 03.12.2026): цвет диска — проба в начале дуги шкалы на главной (снизу слева).
+   Дуга — линейный градиент по диагонали её квадрата; дуга начинается там, где градиент прошёл 3/4 пути.
+   Буквы — прежние лиловые, если читаются (контраст от 4,5). Иначе цвет из палитры темы: самый тёмный цвет её фона, а если и он
+   не читается — белый. */
+const WHEEL_INK='#6250bf';
+const hexRgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+function sectionWheelColor(){
+ const stops=(typeof root.ringColors==='function'&&root.ringColors())||['#FD93FD','#BC61FE','#46FDFC','#7CE3C9'];
+ const at=(root.RING_AT||['0','30%','62%','100%']).map(o=>parseFloat(o)/(String(o).includes('%')?100:1));
+ const t=.75,i=at.findIndex(x=>x>=t);if(i<=0)return stops[Math.max(0,i)];
+ const f=(t-at[i-1])/(at[i]-at[i-1]),a=hexRgb(stops[i-1]),b=hexRgb(stops[i]);
+ return '#'+a.map((v,k)=>Math.round(v+(b[k]-v)*f).toString(16).padStart(2,'0')).join('');
+}
+function contrast(x,y){
+ const lum=h=>{const c=hexRgb(h).map(v=>v/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+ const p=lum(x),q=lum(y);return (Math.max(p,q)+.05)/(Math.min(p,q)+.05);
+}
+function sectionWheelInk(disc){
+ if(contrast(disc,WHEEL_INK)>=4.5)return WHEEL_INK;
+ const A=root.HappyAppearance,G=root.HappyGradients,theme=A&&A.themes&&A.themes.find(x=>x.id===A.selected);
+ const bg=theme&&G?(G.normalize(theme.state.backgroundGradient).stops||[]).map(x=>x.color):[];
+ const deep=bg.sort((x,y)=>contrast(disc,y)-contrast(disc,x))[0];
+ if(deep&&contrast(disc,deep)>=4.5)return deep;
+ return [WHEEL_INK,deep,'#ffffff'].filter(Boolean).sort((x,y)=>contrast(disc,y)-contrast(disc,x))[0];
+}
+function paintSectionWheel(wheel){
+ if(!wheel)return;const disc=sectionWheelColor();
+ wheel.querySelector('circle').setAttribute('fill',disc);wheel.style.setProperty('--wheel-ink',sectionWheelInk(disc));
+}
+if(root.HappyEnergyRing)HappyEnergyRing.onTheme(()=>paintSectionWheel($('sectionWheel')));
 function createSectionWheel(){
  const wheel=document.createElementNS('http://www.w3.org/2000/svg','svg');
  wheel.id='sectionWheel';wheel.setAttribute('viewBox','0 0 240 120');
  wheel.setAttribute('role','slider');wheel.setAttribute('tabindex','0');wheel.setAttribute('aria-label','Раздел для сохранения');
  wheel.setAttribute('aria-valuemin','0');
  const label='<text dy="5" text-anchor="middle" aria-hidden="true"><title></title><textPath href="#sectionTitleArc" startOffset="50%"></textPath></text>';
- wheel.innerHTML='<defs><path id="sectionTitleArc" d="M 25 120 A 95 95 0 0 1 215 120"/></defs><circle cx="120" cy="120" r="109" fill="#69efd2" stroke="var(--happy-line)" stroke-width="1" vector-effect="non-scaling-stroke"/><g>'+label.repeat(4)+'</g>';
- document.body.append(wheel);
+ wheel.innerHTML='<defs><path id="sectionTitleArc" d="M 25 120 A 95 95 0 0 1 215 120"/></defs><circle cx="120" cy="120" r="109" fill="none" stroke="var(--happy-line)" stroke-width="1" vector-effect="non-scaling-stroke"/><g>'+label.repeat(4)+'</g>';
+ document.body.append(wheel);paintSectionWheel(wheel);
 
  const labels=Array.from(wheel.querySelectorAll('text')),stepAngle=62;
  const style=getComputedStyle(labels[0]);
@@ -550,7 +580,7 @@ function renderNote(){
    action.style.bottom=(dockTop-cy-30)+'px';
   }
  }
- let note=$('wheelNote');if(!note){note=document.createElement('textarea');note.id='wheelNote';note.placeholder='Заметка к этому разделу';note.setAttribute('aria-label','Заметка к выбранному разделу');$('cpTags').after(note);note.addEventListener('input',()=>{if(session&&!session.readOnly){session.checkpoint.note=note.value;saveCheckin();}});}if(document.activeElement!==note)note.value=session.checkpoint.note||'';window.DayKeyboard?.fit(note);
+ let note=$('wheelNote');if(!note){note=document.createElement('textarea');note.id='wheelNote';note.setAttribute('data-happy-grow','');note.placeholder='Заметка к этому разделу';note.setAttribute('aria-label','Заметка к выбранному разделу');$('cpTags').after(note);note.addEventListener('input',()=>{if(session&&!session.readOnly){session.checkpoint.note=note.value;saveCheckin();}});}if(document.activeElement!==note)note.value=session.checkpoint.note||'';window.HappyKeyboard?.fit(note);
 }
 function dictateWheel(){
  const Speech=root.SpeechRecognition||root.webkitSpeechRecognition;if(!Speech){toastLong('Диктовка здесь не работает. Отметь шкалу или тег — появится «Сохранить».');return;}

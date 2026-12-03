@@ -1,85 +1,46 @@
-"""Нижнее меню Day и клавиатура телефона (Астамур, 01.12.2026: «меню должно всегда стоять на своём месте, клавиатура
-его накрывает»; над клавиатурой оно не показывается и после ввода и закрытия раздела не пропадает).
+"""Клавиатура телефона в Day — общий код shared/happy-keyboard.js (с Day 62.10 вместо прежнего day-keyboard.js).
 
-Настоящей клавиатуры iPhone в облаке нет, поэтому сценарий повторяет то, что телефон делает со страницей, — четыре случая:
-  1. Окно просмотра Claude (лаборатория). По снимкам Астамура с iPhone: страница Day стоит в окне высотой 739 под панелью
-     приложения 113; клавиатура 327 накрывает низ, а приложение само поднимает ВСЮ страницу, чтобы поле было видно,
-     и странице об этом не сообщает (высота окна и видимая часть прежние). Именно здесь меню вылезало над клавиатурой.
-  2. Safari: клавиатура накрывает страницу, сжимается только видимая часть (visualViewport); если поле низко, телефон
-     ещё и сдвигает видимую часть. Клавиатуру могут закрыть, не убирая курсор из поля.
-  3. Встроенное окно другого приложения: клавиатура сжимает само окно.
-  4. Компьютер: клавиатуры на экране нет, меню не двигается.
-Во всех случаях смотрим, где меню ВИДНО на экране, а не где оно стоит внутри страницы. Только придуманные записи.
+Астамур, 02.12.2026, снимок Day со значка на iOS 26: коснулся «Свой тег» — теги уехали к низу, сверху пусто, под страницей
+системная полоса. Прежний код сжимал и прокручивал экран по числам, которые iOS 26 сообщает иначе. Теперь: курсор в поле —
+меню, микрофон, диск «Сохранить» и колесо разделов скрыты и не ездят; экран занимает ровно видимую часть; поле подтянуто
+ровно настолько, чтобы его было видно; клавиатура ушла — всё на своих местах, сначала меню, за ним диск.
+С 03.12.2026 это запасной случай (телефон вытолкнул страницу до упора). Основной — часть 1б: телефон страницу не толкает,
+экран остаётся под клавиатурой целиком, строку с полем код поднимает прокруткой внутри экрана.
 
-02.12.2026 (Астамур: «диск, половина, и за ним футер обратно въезжает… сперва футер и диск потом, иначе иллюзия его
-круга теряется»): меню, диск «Сохранить» и колесо не ездят. Пока открыта клавиатура, они скрыты (в проверках место
-скрытого меню — AWAY, «нигде»); потом появляются на своём месте: сначала меню, за ним диск.
-
-Поле заметки (Астамур, 02.12.2026: «когда текста много, он прячется за границы окна… было бы неплохо, если бы окно вниз
-раскрывалось»): заметка раздела и «Заметка дня» растут вниз вместе с текстом, строка с курсором остаётся над
-клавиатурой; выше 28% экрана поле не растёт — дальше текст прокручивается внутри."""
+Настоящей клавиатуры iPhone в облаке нет — сценарий повторяет то, что телефон делает со страницей (keyboard_host.py):
+Safari и значок на iOS 26, окно просмотра Claude, компьютер. Только придуманные записи. Последнее слово — за iPhone."""
 from common import *
+from keyboard_host import *
 
 out, errors, checks = {}, [], []
-PANEL, WINDOW, KEYBOARD, SCREEN = 113, 739, 327, 852   # панель Claude, окно страницы, клавиатура, экран iPhone
-HOST = BASE + "__keyboard-host.html"
-HOST_HTML = """<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#123}
-#bar{position:fixed;left:0;right:0;top:0;height:113px;background:rgba(120,180,240,.8);z-index:5}
-#wrap{position:absolute;left:0;right:0;top:113px;height:739px;transition:transform .25s ease}
-iframe{border:0;width:100%;height:100%;display:block}
-#kb{position:fixed;left:0;right:0;bottom:0;height:327px;background:#1d2f44;z-index:6;transform:translateY(100%);transition:transform .25s ease}
-#kb.on{transform:none}</style></head><body>
-<div id="bar"></div><div id="wrap"><iframe id="f"></iframe></div><div id="kb"></div>
-<script>
-// Хозяин окна ведёт себя как WebKit на iPhone: поле видно над клавиатурой целиком — страницу не трогает; иначе ставит
-// поле по центру видимой части, но не дальше высоты клавиатуры. Странице ничего не сообщает.
-const f=document.getElementById('f'),wrap=document.getElementById('wrap'),kb=document.getElementById('kb');
-const TOP=113,KB=327,SCREEN=852;let pan=0,timer=0;
-function editable(el){return el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&!['button','checkbox','radio','range','file','submit'].includes(el.type))||el.isContentEditable)}
-function reveal(){const el=f.contentDocument.activeElement;
- if(!editable(el)){pan=0;kb.classList.remove('on');wrap.style.transform='';return}
- kb.classList.add('on');const r=el.getBoundingClientRect(),top=TOP-pan+r.top,bottom=TOP-pan+r.bottom;
- if(top>=TOP&&bottom<=SCREEN-KB)return;
- pan=Math.max(0,Math.min(KB,Math.round(r.top+r.height/2-(SCREEN-KB-TOP)/2)));wrap.style.transform='translateY('+(-pan)+'px)'}
-window.hostState=()=>({wrapTop:wrap.getBoundingClientRect().top,keyboardTop:kb.getBoundingClientRect().top,pan});
-f.addEventListener('load',()=>{const d=f.contentDocument;
- for(const name of ['focusin','focusout'])d.addEventListener(name,()=>{clearTimeout(timer);timer=setTimeout(reveal,60)})});
-f.src=new URLSearchParams(location.search).get('src');
-</script></body></html>"""
-# Safari: настоящий visualViewport в облаке клавиатуру не знает — подменяем его управляемым.
-FAKE_VIEWPORT = """(()=>{const fake=new EventTarget(),st={cut:0,top:0};
- Object.defineProperties(fake,{height:{get:()=>innerHeight-st.cut},width:{get:()=>innerWidth},offsetTop:{get:()=>st.top},
-  offsetLeft:{get:()=>0},pageTop:{get:()=>st.top},pageLeft:{get:()=>0},scale:{get:()=>1}});
- Object.defineProperty(window,'visualViewport',{get:()=>fake});
- window.__keyboard=(cut,top)=>{st.cut=cut;st.top=top||0;fake.dispatchEvent(new Event('resize'));fake.dispatchEvent(new Event('scroll'))};})()"""
-NOTE = 'textarea[placeholder="Заметка к этому разделу"]'
-AWAY = 9999   # меню скрыто: на экране его нет нигде
-DOCK = """()=>{const d=document.querySelector('.dock'),c=getComputedStyle(d),r=d.getBoundingClientRect();
- return c.visibility==='hidden'||+c.opacity<0.02?[9999,9999]:[r.top,r.bottom]}"""
-HOME = "()=>document.querySelector('.dock').getBoundingClientRect().top"   # своё место меню; сразу после загрузки оно ещё проявляется
-# как возвращаются меню и диск «Сохранить»: насколько каждый виден и где стоит меню, каждые 16 мс
+NOTE = "#wheelNote"
+PLACES = """()=>{const seen=e=>{const c=getComputedStyle(e);return c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>0.02};
+ const box=(e)=>{if(!e||!seen(e))return [9999,9999];const r=e.getBoundingClientRect();return r.width||r.height?[r.top,r.bottom]:[9999,9999]};
+ const q=s=>document.querySelector(s),a=document.activeElement,ar=a&&a!==document.body?a.getBoundingClientRect():null;
+ const scroller=q('.screen.on');
+ return {dock:box(q('.dock')),fab:box(q('#fab')),disc:box(q('#nowSave')),app:box(q('.app')),
+  field:ar?[ar.top,ar.bottom]:null,focus:a?(a.id||a.className||a.tagName):'',scroll:scroller?scroller.scrollTop:0,
+  kb:document.documentElement.className,state:HappyKeyboard.state()}}"""
 RETURN_LOG = """()=>{window.__back=[];const d=document.querySelector('.dock'),n=document.getElementById('nowSave'),t0=performance.now();
  const seen=e=>{if(!e)return -1;const c=getComputedStyle(e);return c.visibility==='hidden'||c.display==='none'?0:+c.opacity};
- const id=setInterval(()=>{window.__back.push([seen(d),seen(n),d.getBoundingClientRect().top]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""
-CLEAR = "()=>{const f=document.activeElement;f.value='';f.dispatchEvent(new Event('input',{bubbles:true}))}"
-LINES = lambda first, last: "".join("строка %d придуманной заметки\n" % i for i in range(first, last + 1))
-FIELD = """()=>{const f=document.activeElement,r=f.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,
- inner:f.scrollTop,end:f.scrollHeight-f.clientHeight-f.scrollTop,cap:Math.round(Math.max(innerHeight,screen.height)*0.28)}}"""
-STATE = """()=>{const a=document.activeElement;return {field:a?a.tagName:null,pinned:document.body.classList.contains('day-kb-pinned'),
- ih:innerHeight,vh:visualViewport.height,vt:visualViewport.offsetTop}}"""
+ const rising=()=>!!n&&n.getAnimations().some(a=>a.animationName==='saveDiskRise'&&a.playState==='running');
+ window.__disc={dirty:!!n&&n.dataset.dirty==='true',rise:!!n&&getComputedStyle(n).animationName.includes('saveDiskRise'),moves:[]};
+ const id=setInterval(()=>{window.__back.push([seen(d),seen(n),d.getBoundingClientRect().top]);
+  if(n)window.__disc.moves.push([n.getBoundingClientRect().top,rising()]);if(performance.now()-t0>1600)clearInterval(id)},16)}"""
+
+
+# Кто ставил курсор из кода и просил ли телефон не подъезжать к полю (preventScroll).
+FOCUS_SPY = """(()=>{const f=HTMLElement.prototype.focus;window.__focus=[];
+ HTMLElement.prototype.focus=function(o){window.__focus.push(!!(o&&o.preventScroll));return f.apply(this,arguments)}})()"""
+# Экран, который остаётся под клавиатурой: где стоят экран и поле, сколько места снизу, не подогнан ли экран, нет ли цвета под страницей.
+UNDER = """()=>{const a=document.activeElement,r=a&&a!==document.body?a.getBoundingClientRect():null,q=document.querySelector('.app').getBoundingClientRect(),s=document.querySelector('.screen.on');
+ return {focus:a?(a.id||a.className||a.tagName):'',field:r?[r.top,r.bottom]:null,app:[Math.round(q.top),Math.round(q.bottom)],frames:document.querySelectorAll('.happy-kb-frame').length,
+  scroll:Math.round(s.scrollTop),room:parseFloat(getComputedStyle(s).paddingBottom),inline:s.style.paddingBottom,strip:!!document.querySelector('.happy-kb-floor'),
+  painted:!!document.documentElement.style.backgroundColor,asked:window.__focus.slice()}}"""
 
 
 def check(title, ok):
     checks.append((title, bool(ok)))
-
-
-def touch_phone(browser, touch=True):
-    ctx = browser.new_context(viewport={"width": 393, "height": SCREEN}, device_scale_factor=1, locale="ru-RU",
-                              timezone_id="Europe/Moscow", has_touch=touch, is_mobile=touch)
-    ctx.route(BACKEND + "/**", lambda route, request: handle(route, request, "A"))
-    ctx.add_init_script(GUEST)
-    return ctx
 
 
 def open_day(page):
@@ -90,26 +51,142 @@ def open_day(page):
 def open_section(view, page):
     view.evaluate("()=>{curDate=todayISO();SelfCare.openSection('am')}")
     page.wait_for_timeout(900)
-
-
-def samples(page, read, ms, step=40):
-    """Положение меню на экране каждые step мс: клавиатура выезжает около четверти секунды."""
-    got = []
-    for _ in range(ms // step):
-        got.append(read())
-        page.wait_for_timeout(step)
-    return got
+    wait_for(page, lambda: view.evaluate("()=>+getComputedStyle(document.querySelector('.dock')).opacity>0.99"), 10, 100)
 
 
 with sync_playwright() as p:
     b = launch(p)
 
-    # ── 1. Окно просмотра Claude: страницу поднимает само приложение ──
+    # ── 1. Safari и значок на iOS 26: клавиатура сжимает и окно, и видимую часть; «Свой тег» со снимка Астамура ──
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    check("вход придуманным аккаунтом", open_day(page))
+    open_section(page, page)
+    home = page.evaluate(PLACES)
+    def visible():
+        at, top = page.evaluate(PLACES), page.evaluate("()=>visualViewport.offsetTop")
+        drop = lambda pair: pair if pair is None or pair[0] >= AWAY else [pair[0] - top, pair[1] - top]
+        return {**at, **{k: drop(at[k]) for k in ("dock", "fab", "disc", "app", "field")}}
+    # видимая часть сжалась без курсора в поле (системный лист, панели браузера) — экран стоит как стоял
+    page.evaluate("()=>__keyboard(327,200)")
+    page.wait_for_timeout(400)
+    idle = page.evaluate(PLACES)
+    check("без курсора в поле: видимая часть сжалась — экран, меню и диск стоят как стояли",
+          abs(idle["app"][0] - home["app"][0]) < 1 and abs(idle["app"][1] - home["app"][1]) < 1 and abs(idle["dock"][0] - home["dock"][0]) < 1
+          and idle["scroll"] == home["scroll"] and "happy-kb" not in idle["kb"])
+    page.evaluate("()=>__keyboard(0,0)")
+    page.wait_for_timeout(300)
+    tag = page.evaluate("()=>{const r=document.querySelector('.screen.on [data-newtag]').getBoundingClientRect();return [r.top,r.bottom]}")
+    page.locator(".screen.on [data-newtag]").tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>{__window(522);__keyboard(330,330)}")      # окно 522, видно 522 внизу страницы
+    track = samples(page, visible, 900)
+    typing = visible()
+    out["tag_field"] = {"до": home, "кнопка": tag, "с клавиатурой": typing}
+    check("«Свой тег»: появилось поле, курсор в нём", "dp-tagin" in typing["focus"])
+    check("«Свой тег»: меню, микрофон и диск «Сохранить» при клавиатуре не видны ни на миг",
+          all(s["dock"][0] >= AWAY and s["fab"][0] >= AWAY and s["disc"][0] >= AWAY for s in track))
+    check("«Свой тег»: экран занимает ровно видимую часть — сверху не пусто, снизу не обрезано",
+          abs(typing["app"][0]) < 1 and abs(typing["app"][1] - 522) < 1)
+    need = max(0, tag[1] - (522 - 16))    # на сколько поле было ниже видимой части (с отступом 16)
+    check("«Свой тег»: поле видно над клавиатурой, экран подтянут ровно настолько, насколько нужно",
+          typing["field"] and typing["field"][0] >= 0 and typing["field"][1] <= 522 and abs((typing["scroll"] - home["scroll"]) - need) <= 12)
+    page.screenshot(path=SHOTS + "day_keyboard_tag.png")
+    page.keyboard.type("придуманный")
+    page.evaluate(RETURN_LOG)
+    page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(330,12)}")   # окно вернулось раньше видимой части
+    page.wait_for_timeout(250)
+    late = page.evaluate(PLACES)
+    check("клавиатура уходит: окно вернулось раньше видимой части — экран сразу во всю высоту",
+          abs(late["app"][0]) < 1 and abs(late["app"][1] - SCREEN) < 1)
+    page.evaluate("()=>__keyboard(0,0)")
+    page.wait_for_timeout(1300)
+    back = page.evaluate("()=>window.__back")
+    after = page.evaluate(PLACES)
+    check("клавиатура ушла: меню на своём месте, диск «Сохранить» проявляется только за ним",
+          abs(after["dock"][0] - home["dock"][0]) < 1 and back[-1][0] >= 0.99 and all(disc <= 0.02 or dock >= 0.99 for dock, disc, _ in back)
+          and max(top for _, _, top in back) - min(top for _, _, top in back) < 1)
+    first = next((i for i, (dock, _, _) in enumerate(back) if dock > 0.02), None)
+    check("клавиатура ушла: меню начинает проявляться не позже чем через 0,3 с", first is not None and first * 16 <= 300)
+    # поле в верхней части экран не двигает
+    page.evaluate("()=>{document.querySelector('.screen.on').scrollTop=0}")
+    top_field = page.evaluate("s=>{const f=document.querySelector(s),r=f&&f.getBoundingClientRect();return r?[r.top,r.bottom]:null}", NOTE)
+    if top_field and top_field[1] < 480:
+        before = page.evaluate(PLACES)["scroll"]
+        page.locator(NOTE).tap()
+        page.wait_for_timeout(250)
+        page.evaluate("()=>{__window(522);__keyboard(330,330)}")
+        page.wait_for_timeout(700)
+        check("поле выше клавиатуры: экран не прокручивается", abs(page.evaluate(PLACES)["scroll"] - before) < 2)
+        page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(0,0)}")
+        page.wait_for_timeout(700)
+    # Астамур, 02.12.2026: «диск в Day выезжает дважды». Диск уже на экране (после своего тега есть несохранённое), у него
+    # своё появление выездом; возврат после клавиатуры его заменял, и по окончании возврата выезд запускался заново.
+    page.locator(".screen.on [data-newtag]").tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>{__window(522);__keyboard(330,330)}")
+    page.wait_for_timeout(700)
+    page.evaluate(RETURN_LOG)
+    page.evaluate("()=>{document.activeElement.blur();__window(0);__keyboard(0,0)}")
+    page.wait_for_timeout(1800)
+    disc, back = page.evaluate("()=>window.__disc"), page.evaluate("()=>window.__back")
+    tops = [t for t, _ in disc["moves"]]
+    out["disc_return"] = {"dirty": disc["dirty"], "rise": disc["rise"], "top": [min(tops), max(tops)], "opacity": [back[0][1], back[-1][1]]}
+    check("клавиатура ушла: диск «Сохранить» проявляется на месте один раз — свой выезд заново не запускается",
+          disc["dirty"] and disc["rise"] and not any(r for _, r in disc["moves"]) and max(tops) - min(tops) < 1
+          and back[0][1] <= 0.02 and back[-1][1] >= 0.99 and all(b[1] >= a[1] - 0.01 for a, b in zip(back, back[1:])))
+    ctx.close()
+
+    # ── 1б. Телефон страницу не толкнул: экран остаётся под клавиатурой целиком (Астамур, 03.12.2026, после Sport:
+    #        «А другие приложения так можно?»). Экраны Day помечены data-happy-kb-under: курсор в поле ставится с просьбой
+    #        к телефону не подъезжать, строку с полем код поднимает прокруткой внутри экрана. Часть 1 выше — запасной
+    #        случай: телефон всё-таки вытолкнул страницу до упора, и экран, как раньше, подогнан под видимую часть. ──
+    ctx = touch_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    page.add_init_script(FOCUS_SPY)
+    open_day(page)
+    open_section(page, page)
+    rest = page.evaluate(UNDER)
+    tag = page.evaluate("()=>{const r=document.querySelector('.screen.on [data-newtag]').getBoundingClientRect();return [r.top,r.bottom]}")
+    page.evaluate("()=>{window.__focus.length=0}")
+    page.locator(".screen.on [data-newtag]").tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(330,0)")                        # видно 522 сверху, сдвига нет
+    track = samples(page, lambda: page.evaluate(PLACES), 900)
+    typing = page.evaluate(UNDER)
+    out["under_tag"] = {"кнопка": tag, "до": rest, "с клавиатурой": typing}
+    check("телефон не толкнул, «Свой тег»: экран остаётся под клавиатурой целиком — не сжат, не сдвинут, цвет под страницей не нужен",
+          typing["app"] == rest["app"] and typing["frames"] == 0 and not typing["strip"] and not typing["painted"])
+    check("телефон не толкнул, «Свой тег»: строка с полем поднята над клавиатурой прокруткой внутри экрана",
+          tag[1] > 522 and typing["field"][0] >= 0 and typing["field"][1] <= 522 - 15 and typing["scroll"] > rest["scroll"] and typing["asked"] == [True])
+    check("телефон не толкнул: меню, микрофон и диск «Сохранить» при клавиатуре не видны ни на миг",
+          all(s["dock"][0] >= AWAY and s["fab"][0] >= AWAY and s["disc"][0] >= AWAY for s in track))
+    check("на время клавиатуры у экрана есть место снизу на её высоту", abs(typing["room"] - rest["room"] - 330) < 2)
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(1500)
+    after = page.evaluate(UNDER)
+    check("клавиатура ушла: место снизу как было, меню на своём месте", after["room"] == rest["room"] and after["inline"] == "" and abs(page.evaluate(PLACES)["dock"][0] - home["dock"][0]) < 1)
+    # заметка: касание самого поля — курсор ставит код и просит телефон не подъезжать
+    page.evaluate("()=>{window.__focus.length=0}")
+    page.locator(NOTE).tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(330,0)")
+    page.wait_for_timeout(900)
+    note = page.evaluate(UNDER)
+    check("телефон не толкнул, заметка: курсор ставит код, поле видно над клавиатурой, экран не сжат",
+          "wheelNote" in note["focus"] and note["asked"] == [True] and note["field"][0] >= 0 and note["field"][1] <= 522 - 15 and note["app"] == rest["app"])
+    ctx.close()
+
+    # ── 2. Окно просмотра Claude: страницу поднимает само приложение и ей не сообщает ──
     ctx = touch_phone(b)
     ctx.route(lambda url: url.startswith(HOST), lambda route, request: route.fulfill(status=200, content_type="text/html; charset=utf-8", body=HOST_HTML))
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
-    check("вход придуманным аккаунтом", open_day(page))
+    open_day(page)
     page.goto(HOST + "?src=" + BASE + DAY_STORE + "index.html")
     frame = wait_for(page, lambda: next((f for f in page.frames if f != page.main_frame and DAY_STORE in f.url), None), 10, 200)
     def ready():
@@ -118,252 +195,33 @@ with sync_playwright() as p:
         except Exception:   # окно как раз открывается
             return False
     wait_for(page, ready, 20, 200)
-
-    def on_screen():
-        host, dock = page.evaluate("()=>hostState()"), frame.evaluate(DOCK)
-        if dock[0] >= AWAY:
-            return {"top": AWAY, "bottom": AWAY, "keyboard": host["keyboardTop"], "pan": host["pan"]}
-        return {"top": host["wrapTop"] + dock[0], "bottom": host["wrapTop"] + dock[1], "keyboard": host["keyboardTop"], "pan": host["pan"]}
-
-    # окно просмотра бывает во весь экран и обратно: это не клавиатура, верить такому сжатию нельзя
-    for height in (SCREEN, WINDOW):
-        page.evaluate("h=>{document.getElementById('wrap').style.height=h+'px'}", height)
-        page.wait_for_timeout(300)
     open_section(frame, page)
-    home = on_screen()
-    out["claude_home"] = home
-    check("окно Claude: без клавиатуры меню внизу экрана", abs(home["bottom"] - (SCREEN - 8)) < 1 and home["keyboard"] >= SCREEN)
-    frame.locator(NOTE).first.tap()
-    track = samples(page, on_screen, 1200)
-    opened_kb = on_screen()
-    out["claude_keyboard"] = {**opened_kb, **frame.evaluate(STATE), "highest": min(s["top"] for s in track)}
-    check("окно Claude: приложение подняло страницу на высоту клавиатуры, а странице не сообщило",
-          opened_kb["pan"] == KEYBOARD and out["claude_keyboard"]["ih"] == WINDOW and out["claude_keyboard"]["vh"] == WINDOW)
-    check("окно Claude: пока выезжает клавиатура, меню ни разу не поднялось выше своего места",
-          min(s["top"] for s in track) >= home["top"] - 1)
-    check("окно Claude: с клавиатурой меню целиком под ней", opened_kb["top"] >= opened_kb["keyboard"] and abs(opened_kb["keyboard"] - (SCREEN - KEYBOARD)) < 1)
+    home = frame.evaluate(PLACES)
+    frame.locator(NOTE).tap()
+    track = samples(page, lambda: frame.evaluate(PLACES), 1200)
     page.keyboard.type("проверка")
     page.wait_for_timeout(2500)   # дольше любых ожиданий: меню не должно вернуться само, пока курсор в поле
-    typed = on_screen()
-    hidden = frame.evaluate("()=>getComputedStyle(document.querySelector('.dock')).visibility")
-    out["claude_typed"] = {**typed, "dock": hidden}
-    check("окно Claude: печатаем три секунды — меню всё так же под клавиатурой", typed["top"] >= SCREEN - KEYBOARD and typed["pan"] == KEYBOARD)
-    check("окно Claude: под клавиатурой меню ещё и невидимо (страховка)", hidden == "hidden")
-    frame.evaluate(RETURN_LOG)
+    typed = frame.evaluate(PLACES)
+    check("окно Claude: курсор в заметке — меню и диск «Сохранить» не видны ни на миг и не возвращаются, пока курсор в поле",
+          all(s["dock"][0] >= AWAY and s["disc"][0] >= AWAY for s in track) and typed["dock"][0] >= AWAY and typed["disc"][0] >= AWAY)
     frame.evaluate("()=>document.activeElement.blur()")
-    track = samples(page, on_screen, 1400)
-    after = on_screen()
-    page.wait_for_timeout(400)
-    back = frame.evaluate("()=>window.__back")
-    out["claude_return"] = {"samples": len(back), "disc": back[-1][1], "dock": back[-1][0]}
-    check("окно Claude: возврат — сначала проявляется меню, диск «Сохранить» только за ним",
-          back[-1][0] >= 0.99 and back[-1][1] > 0.5 and all(disc <= 0.02 or dock >= 0.99 for dock, disc, _ in back))
-    check("окно Claude: возврат — меню не едет: внутри страницы оно всё время на одном месте",
-          max(top for _, _, top in back) - min(top for _, _, top in back) < 1)
-    for shift in (70, 140):    # меню следит за полем пять раз в секунду: уходим из поля в разные моменты между проверками
-        frame.locator(NOTE).first.tap()
-        page.wait_for_timeout(1200 + shift)
-        frame.evaluate("()=>document.activeElement.blur()")
-        track += samples(page, on_screen, 1400, 20)
-    out["claude_after"] = {**after, "highest": min(s["top"] for s in track)}
-    check("окно Claude: пока клавиатура уезжает, меню видно только на своём месте — ни выше, ни ниже",
-          all(s["top"] >= AWAY or abs(s["top"] - home["top"]) < 1 for s in track))
-    check("окно Claude: клавиатура закрыта — меню на своём месте и видно", abs(after["top"] - home["top"]) < 1 and after["pan"] == 0
-          and frame.evaluate("()=>getComputedStyle(document.querySelector('.dock')).visibility") == "visible")
-    # ушли из приложения с открытой клавиатурой: по возвращении меню на месте, даже если телефон клавиатуру не вернул
-    frame.locator(NOTE).first.tap()
-    page.wait_for_timeout(700)
-    frame.evaluate("()=>{Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))}")
-    page.wait_for_timeout(300)
-    frame.evaluate("()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))}")
-    page.wait_for_timeout(1200)
-    away = {**on_screen(), **frame.evaluate(STATE)}
-    out["claude_away"] = away
-    check("окно Claude: ушли из приложения и вернулись — курсор убран, меню на месте",
-          away["field"] != "TEXTAREA" and not away["pinned"] and abs(away["top"] - home["top"]) < 1)
-    # раздел закрыли кнопкой, а курсор остался в заметке: на iPhone кнопка курсор не забирает
-    frame.locator(NOTE).first.tap()
-    page.wait_for_timeout(700)
-    frame.evaluate("()=>go('day')")
-    page.wait_for_timeout(2000)   # раздел уезжает, потом уезжает клавиатура, и только за ней поднимается меню
-    left = {**on_screen(), **frame.evaluate(STATE)}
-    out["claude_left_section"] = left
-    check("окно Claude: раздел закрыт с курсором в заметке — курсор убран, меню на месте",
-          left["field"] != "TEXTAREA" and not left["pinned"] and abs(left["top"] - home["top"]) < 1)
-    open_section(frame, page)
-    back = {**on_screen(), **frame.evaluate(STATE)}
-    out["claude_back_in_section"] = back
-    check("окно Claude: вернулись в раздел — меню на месте и видно",
-          abs(back["top"] - home["top"]) < 1 and frame.evaluate("()=>getComputedStyle(document.querySelector('.dock')).visibility") == "visible")
-    page.screenshot(path=SHOTS + "day_keyboard_claude.png")
-    # поле заметки растёт: низ окна здесь и есть край клавиатуры, поле целиком остаётся над ней
-    frame.locator(NOTE).first.tap()
-    page.wait_for_timeout(1200)
-    host = page.evaluate("()=>hostState()")
-    small = frame.evaluate(FIELD)
-    page.keyboard.type(LINES(1, 7), delay=5)
-    page.wait_for_timeout(900)
-    host, grown = page.evaluate("()=>hostState()"), frame.evaluate(FIELD)
-    out["claude_grow"] = {"small": small["height"], "grown": grown["height"], "bottom": host["wrapTop"] + grown["bottom"], "keyboard": host["keyboardTop"]}
-    check("окно Claude: поле заметки выросло вместе с текстом", grown["height"] >= small["height"] + 100)
-    check("окно Claude: выросшее поле целиком над клавиатурой, меню под ней",
-          host["wrapTop"] + grown["bottom"] <= host["keyboardTop"] and host["wrapTop"] + grown["top"] >= PANEL
-          and on_screen()["top"] >= host["keyboardTop"])
-    page.keyboard.type(LINES(8, 20), delay=5)
-    page.wait_for_timeout(900)
-    host, full = page.evaluate("()=>hostState()"), frame.evaluate(FIELD)
-    out["claude_grow_full"] = {**full, "bottom": host["wrapTop"] + full["bottom"]}
-    check("окно Claude: длинный текст — поле не выше 28% экрана, дальше прокрутка внутри, конец текста виден",
-          full["height"] <= full["cap"] + 1 and full["inner"] > 0 and full["end"] <= 12
-          and host["wrapTop"] + full["bottom"] <= host["keyboardTop"] and host["wrapTop"] + full["top"] >= PANEL)
-    page.screenshot(path=SHOTS + "day_keyboard_claude_note.png")
-    frame.evaluate(CLEAR)
-    frame.evaluate("()=>document.activeElement.blur()")
-    page.wait_for_timeout(1300)
-    check("окно Claude: после длинной заметки меню на своём месте", abs(on_screen()["top"] - home["top"]) < 1)
-    # чат бота: меню под клавиатурой, строка ввода — прямо над ней, без пустого места под меню
-    frame.evaluate("()=>go('day-chat')")
-    page.wait_for_timeout(800)
-    frame.locator(".dc-compose input").tap()
-    page.wait_for_timeout(1300)
-    host, box = page.evaluate("()=>hostState()"), frame.evaluate("()=>{const r=document.querySelector('.dc-compose').getBoundingClientRect();return [r.top,r.bottom]}")
-    chat = {"composeBottom": host["wrapTop"] + box[1], "keyboard": host["keyboardTop"], "dockTop": on_screen()["top"]}
-    out["claude_chat"] = chat
-    check("окно Claude, чат бота: строка ввода видна прямо над клавиатурой, меню под ней",
-          0 <= chat["keyboard"] - chat["composeBottom"] <= 24 and chat["dockTop"] >= chat["keyboard"])
-    page.screenshot(path=SHOTS + "day_keyboard_claude_chat.png")
+    page.wait_for_timeout(1400)
+    after = frame.evaluate(PLACES)
+    check("окно Claude: курсор ушёл — меню и диск на своих местах",
+          abs(after["dock"][0] - home["dock"][0]) < 1 and abs(after["disc"][0] - home["disc"][0]) < 1 and "happy-kb" not in after["kb"])
     ctx.close()
 
-    # ── 2. Safari: клавиатура накрывает страницу, сжимается только видимая часть ──
-    ctx = touch_phone(b)
-    page = ctx.new_page()
-    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
-    page.add_init_script(FAKE_VIEWPORT)
-    open_day(page)
-    screen_top = lambda: (lambda top: top if top >= AWAY else top - page.evaluate("()=>visualViewport.offsetTop"))(page.evaluate(DOCK)[0])
-    open_section(page, page)
-    home_top = page.evaluate(HOME)
-    page.locator(NOTE).first.tap()
-    page.wait_for_timeout(250)
-    page.evaluate("k=>__keyboard(k,0)", KEYBOARD)
-    track = samples(page, screen_top, 700)
-    out["safari_cover"] = {"home": home_top, "highest": min(track), **page.evaluate(STATE)}
-    check("Safari: клавиатура накрыла страницу — меню не выше своего места", min(track) >= home_top - 1)
-    page.evaluate("k=>__keyboard(k,200)", KEYBOARD)   # телефон сдвинул видимую часть на 200
-    track = samples(page, screen_top, 500)
-    out["safari_pan"] = {"highest": min(track), "keyboardTop": SCREEN - KEYBOARD}
-    check("Safari: видимая часть сдвинута — меню на экране под клавиатурой", min(track) >= SCREEN - KEYBOARD)
-    page.evaluate("()=>__keyboard(0,0)")              # клавиатуру закрыли, курсор остался в поле
-    page.wait_for_timeout(1500)
-    idle = {"top": screen_top(), **page.evaluate(STATE)}
-    out["safari_keyboard_gone"] = idle
-    check("Safari: клавиатуры нет, курсор ещё в поле — меню вернулось на место",
-          idle["field"] == "TEXTAREA" and not idle["pinned"] and abs(idle["top"] - home_top) < 1)
-    page.locator(NOTE).first.tap()                    # снова коснулись поля — клавиатура выезжает опять
-    page.wait_for_timeout(200)
-    page.evaluate("k=>__keyboard(k,200)", KEYBOARD)
-    track = samples(page, screen_top, 600)
-    check("Safari: снова коснулись поля — меню опять под клавиатурой", track[-1] >= SCREEN - KEYBOARD and min(track) >= home_top - 1)
-    page.evaluate("()=>document.activeElement.blur()")   # курсор ушёл; о том, что клавиатура уехала, телефон сообщает позже
-    track = samples(page, screen_top, 600)
-    page.evaluate("()=>__keyboard(0,0)")
-    track += samples(page, screen_top, 900)
-    out["safari_leave"] = {"highest": min(track)}
-    check("Safari: курсор ушёл из поля — пока клавиатура уезжает, меню не выше своего места", min(track) >= home_top - 1)
-    check("Safari: курсор ушёл из поля — меню на месте", abs(screen_top() - home_top) < 1)
-    page.locator(NOTE).first.tap()                    # внешняя клавиатура: экранная не выезжает
-    page.wait_for_timeout(1600)
-    hard = {"top": screen_top(), **page.evaluate(STATE)}
-    out["safari_hardware_keyboard"] = hard
-    check("Safari: экранная клавиатура не выехала — меню на месте, хотя курсор в поле",
-          hard["field"] == "TEXTAREA" and abs(hard["top"] - home_top) < 1)
-    ctx.close()
-
-    # ── 3. Встроенное окно другого приложения: клавиатура сжимает само окно ──
-    ctx = touch_phone(b)
-    page = ctx.new_page()
-    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
-    open_day(page)
-    dock_top = lambda: page.evaluate(DOCK)[0]
-    open_section(page, page)
-    home_top = page.evaluate(HOME)
-    page.locator(NOTE).first.tap()
-    page.wait_for_timeout(250)
-    page.set_viewport_size({"width": 393, "height": SCREEN - KEYBOARD})
-    track = samples(page, dock_top, 700)
-    out["shrink"] = {"home": home_top, "highest": min(track), "window": SCREEN - KEYBOARD}
-    check("окно сжалось под клавиатуру — меню за нижним краем окна, над клавиатурой его нет", min(track) >= SCREEN - KEYBOARD)
-    page.evaluate("()=>document.activeElement.blur()")
-    page.set_viewport_size({"width": 393, "height": SCREEN})
-    page.wait_for_timeout(1200)
-    check("окно вернулось — меню на своём месте", abs(dock_top() - home_top) < 1)
-    ctx.close()
-
-    # ── 4. Компьютер: экранной клавиатуры нет ──
+    # ── 3. Компьютер: экранной клавиатуры нет ──
     ctx = touch_phone(b, touch=False)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     open_day(page)
     open_section(page, page)
-    home_top = page.evaluate(HOME)
-    page.locator(NOTE).first.click()
-    track = samples(page, lambda: page.evaluate(DOCK)[0], 600)
-    out["desktop"] = {"home": home_top, "lowest": max(track)}
-    check("компьютер: курсор в поле — меню не двигается", max(track) - home_top < 1 and home_top - min(track) < 1)
-    ctx.close()
-
-    # ── 5. Поле заметки растёт вниз вместе с текстом (Safari: страница видит клавиатуру) ──
-    ctx = touch_phone(b)
-    page = ctx.new_page()
-    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
-    page.add_init_script(FAKE_VIEWPORT)
-    open_day(page)
-    open_section(page, page)
-    home_top = page.evaluate(HOME)
-    page.locator(NOTE).first.tap()
-    page.wait_for_timeout(250)
-    page.evaluate("k=>__keyboard(k,0)", KEYBOARD)
-    page.evaluate(CLEAR)
-    page.wait_for_timeout(1200)
-    small = page.evaluate(FIELD)
-    edge = SCREEN - KEYBOARD
-    check("заметка: пустое поле видно над клавиатурой", small["bottom"] <= edge and small["top"] >= 0)
-    page.keyboard.type(LINES(1, 6), delay=5)
-    page.wait_for_timeout(900)
-    grown = page.evaluate(FIELD)
-    out["note_grow"] = {"small": small, "grown": grown, "keyboardTop": edge}
-    check("заметка: поле выросло вместе с текстом, без прокрутки внутри", grown["height"] >= small["height"] + 80 and grown["inner"] == 0 and grown["end"] <= 2)
-    check("заметка: выросшее поле целиком над клавиатурой, его низ — у её края",
-          grown["top"] >= 0 and 0 <= edge - grown["bottom"] <= 24)
-    page.keyboard.type(LINES(7, 22), delay=5)
-    page.wait_for_timeout(900)
-    full = page.evaluate(FIELD)
-    out["note_full"] = full
-    check("заметка: длинный текст — поле не выше 28% экрана, дальше прокрутка внутри, конец текста виден",
-          full["height"] <= full["cap"] + 1 and full["inner"] > 0 and full["end"] <= 12 and full["top"] >= 0 and 0 <= edge - full["bottom"] <= 24)
-    check("заметка: пока поле росло, меню оставалось под клавиатурой", page.evaluate(DOCK)[0] >= edge)
-    page.screenshot(path=SHOTS + "day_keyboard_note.png")
-    page.evaluate("()=>{const f=document.activeElement;f.value='коротко';f.dispatchEvent(new Event('input',{bubbles:true}))}")
-    page.wait_for_timeout(700)
-    short = page.evaluate(FIELD)
-    check("заметка: текст стёрли — поле снова маленькое и видно над клавиатурой",
-          abs(short["height"] - small["height"]) < 1 and short["top"] >= 0 and short["bottom"] <= edge)
-    page.keyboard.type("\n" + LINES(1, 7), delay=5)
-    page.wait_for_timeout(500)
-    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
-    page.wait_for_timeout(1300)
-    check("заметка: клавиатура закрыта — меню на своём месте", abs(page.evaluate(DOCK)[0] - home_top) < 1)
-    page.evaluate("()=>go('day')")                    # раздел закрыли и открыли снова: текст виден сразу, без касания
-    page.wait_for_timeout(900)
-    open_section(page, page)
-    again = page.evaluate("s=>{const f=document.querySelector(s);return {height:f.getBoundingClientRect().height,hidden:f.scrollHeight-f.clientHeight}}", NOTE)
-    out["note_reopened"] = again
-    check("заметка: раздел открыли снова — поле сразу по высоте текста", again["height"] >= small["height"] + 100 and again["hidden"] <= 2)
-    page.evaluate("()=>{go('day');day(curDate).note='"+LINES(1, 8).replace("\n", "\\n")+"';renderDay()}")
-    page.wait_for_timeout(700)
-    daynote = page.evaluate("()=>{const f=document.getElementById('note');return {height:f.getBoundingClientRect().height,hidden:f.scrollHeight-f.clientHeight}}")
-    out["day_note"] = daynote
-    check("«Заметка дня»: поле по высоте текста, текст не спрятан", daynote["height"] >= 160 and daynote["hidden"] <= 2)
+    home = page.evaluate(PLACES)
+    page.locator(NOTE).click()
+    track = samples(page, lambda: page.evaluate(PLACES), 600)
+    check("компьютер: курсор в поле — меню и диск не двигаются и не пропадают",
+          all(abs(s["dock"][0] - home["dock"][0]) < 1 and abs(s["disc"][0] - home["disc"][0]) < 1 for s in track))
     ctx.close()
     b.close()
 

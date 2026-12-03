@@ -108,7 +108,20 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 .sheet:has(.exercise-context-tabs)>.grip,.sheet:has(.exercise-context-tabs)>.sheet-top,.sheet:has(.exercise-context-tabs)>.exercise-context-tabs{flex:none;position:relative!important;top:auto!important}
 .sheet:has(.exercise-context-tabs)>.exercise-context-tabs{margin-bottom:12px!important}
 .sheet:has(.exercise-context-tabs)>:is(form,section):not([hidden]){flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:12px 20px 24px;-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
+/* Содержимое листа листается за нижним меню, как страница на главной (Астамур, 02.12.2026: «меню зафиксировано, остальное
+   за ним» — раньше область обрывалась над меню ровным краем и в низком окне Safari срезала кнопку). Место под меню лежит
+   внутри области прокрутки: долистав до конца, последнюю кнопку видно целиком над меню. */
+#modal-root .sheet:has(.exercise-context-tabs){padding-bottom:0!important}
+.sheet:has(.exercise-context-tabs)>:is(form,section):not([hidden]){padding-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-12) + var(--happy-space-sheet-bottom) + env(safe-area-inset-bottom))}
 #exercise-config-form[data-scope=add]>:first-child{border-top:0!important;margin-top:0!important}
+/* Раздел открыт (тренировка, карточка тренировки или упражнения) — главная под ним не рисуется (Астамур, 03.12.2026, снимки из
+   Safari: под пилюлей адреса и клавиатурой проступали «Теннис» и «Счётчики» с главной — «отпечаток даже от страницы главной,
+   очень странно»). Safari на iOS 26 рисует под своими панелями обычную страницу, а закреплённые слои туда не продлевает:
+   когда раздел кончался ровно у края окна, ниже была видна главная, которая лежит под ним. Теперь там ровный цвет страницы.
+   Главная прячется, когда раздел встал на место, и видна, пока он выезжает или его тянут за ручку (пометка panel-peek),
+   и сразу после закрытия. Над карточкой, в полосе у верхнего края, вместо обрезков главной — фон. Пометки на <body> ставит
+   refinements.js (renderPanel, wireGrip). Под листами главная остаётся: она видна за ними. */
+body.panel-open:not(.panel-peek) .app{visibility:hidden;transition:visibility 0s linear var(--happy-motion-sheet)}
 
 /* ── Настройки: действия внутри карточки — строки, как «Настроить профиль / цели», без рамки в рамке (Астамур 17.11.2026) ── */
 .happy-settings .happy-card:has(>.happy-button),.happy-settings .happy-card:has(>.happy-actions>.happy-button:only-child){padding:0 17px!important;display:block}
