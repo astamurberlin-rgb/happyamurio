@@ -35,7 +35,7 @@ f.src=new URLSearchParams(location.search).get('src');
 # Safari: настоящий visualViewport в облаке клавиатуру не знает — подменяем его управляемым.
 FAKE_VIEWPORT = """(()=>{const fake=new EventTarget(),st={cut:0,top:0,win:0},layout=()=>document.documentElement.clientHeight;
  Object.defineProperties(fake,{height:{get:()=>layout()-st.cut},width:{get:()=>innerWidth},offsetTop:{get:()=>st.top},
-  offsetLeft:{get:()=>0},pageTop:{get:()=>st.top},pageLeft:{get:()=>0},scale:{get:()=>1}});
+  offsetLeft:{get:()=>0},pageTop:{get:()=>st.top+window.scrollY},pageLeft:{get:()=>0},scale:{get:()=>1}});
  Object.defineProperty(window,'visualViewport',{get:()=>fake});
  window.__keyboard=(cut,top)=>{st.cut=cut;st.top=top||0;fake.dispatchEvent(new Event('resize'));fake.dispatchEvent(new Event('scroll'))};
  // iOS 26: клавиатура сжимает ещё и само окно (innerHeight), а страница остаётся прежней высоты

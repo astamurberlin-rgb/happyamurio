@@ -5,7 +5,8 @@
 меню. Теперь, пока курсор в поле, меню скрыто; клавиатура ушла — проявляется на своём месте вместе с микрофоном.
 Листы и саму страницу код не сжимает и не прокручивает, цвет под страницей не трогает.
 Открытый раздел (часть 4: экран тренировки и карточка тренировки): главная под ним не рисуется; телефон то сжимает окно,
-то нет — меню при клавиатуре не возвращается; числа видимой части в Sport на страницу не пишутся.
+то нет — меню при клавиатуре не возвращается; числа видимой части в Sport на страницу не пишутся; поле внизу раздела
+поднимает сам код прокруткой внутри, телефон страницу не толкает, раздел остаётся под клавиатурой.
 
 Настоящей клавиатуры iPhone в облаке нет — сценарий повторяет то, что телефон делает со страницей (keyboard_host.py):
 Safari и значок на iOS 26, окно просмотра Claude, компьютер. Только придуманные записи. Последнее слово — за iPhone."""
@@ -31,7 +32,14 @@ HOME_SEEN = """()=>{const seen=[...document.querySelectorAll('#page *')].filter(
  return {seen:seen.length,below:seen.filter(e=>{const y=e.getBoundingClientRect().top;return y>=innerHeight&&y<innerHeight+120}).length,
   panel:r?[Math.round(r.top),Math.round(r.bottom)]:null,scroll:Math.round(scrollY)}}"""
 WORKOUT = {"id": "t-check", "title": "Проверка тренировки", "kind": "gym", "description": "",
-           "items": [["barbell-bench-press", "main", 4], ["forearm-plank", "main", 1]]}
+           "items": [["barbell-bench-press", "main", 7], ["forearm-plank", "main", 1]]}
+# Кто и как ставил курсор: страница сама (focus) и просила ли телефон не подъезжать к полю (preventScroll).
+FOCUS_SPY = """(()=>{const f=HTMLElement.prototype.focus;window.__focus=[];
+ HTMLElement.prototype.focus=function(o){window.__focus.push(!!(o&&o.preventScroll));return f.apply(this,arguments)}})()"""
+# Поле с курсором и раздел: где стоят; сколько места снизу у области прокрутки.
+FIELD_SEEN = """()=>{const a=document.activeElement,r=a.getBoundingClientRect(),p=document.querySelector('.panel-screen'),b=p.querySelector('.panel-body'),q=p.getBoundingClientRect();
+ return {field:[r.top,r.bottom],panel:[Math.round(q.top),Math.round(q.bottom)],room:parseFloat(getComputedStyle(b).paddingBottom),input:a.tagName==='INPUT',
+  asked:window.__focus.slice(),shift:Math.round(scrollY)}}"""
 
 
 def check(title, ok):
@@ -142,6 +150,7 @@ with sync_playwright() as p:
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.add_init_script(FAKE_VIEWPORT)
+    page.add_init_script(FOCUS_SPY)
     open_sport(page)
     cdp = ctx.new_cdp_session(page)
     page.evaluate("()=>scrollTo(0,140)")
@@ -198,6 +207,35 @@ with sync_playwright() as p:
     card = page.evaluate(HOME_SEEN)
     check("карточка тренировки: пока выезжает — главная за ней видна; встала — главная не рисуется, под краем окна ничего не проступает",
           arriving["seen"] > 0 and card["seen"] == 0 and card["below"] == 0 and card["panel"][0] > 0)
+    # Поле внизу карточки (Астамур, 03.12.2026: «если поле ввода внизу — некрасиво… если вверху, то всё норм»). Телефон
+    # страницу не толкает: курсор ставит сам код и просит телефон к полю не подъезжать, а строку с полем поднимает над
+    # клавиатурой прокруткой внутри карточки. Карточка остаётся под клавиатурой целиком.
+    page.locator(".panel-screen [data-wf-item]").first.tap()
+    page.wait_for_timeout(700)
+    fields = page.locator(".panel-screen input[type=number]")
+    low = fields.nth(fields.count() - 1)
+    before = low.bounding_box()
+    rest_room = page.evaluate("()=>parseFloat(getComputedStyle(document.querySelector('.panel-screen .panel-body')).paddingBottom)")
+    page.evaluate("()=>{window.__focus.length=0}")
+    low.tap()
+    page.wait_for_timeout(900)
+    early = page.evaluate(FIELD_SEEN)                             # клавиатура ещё не сообщила о себе
+    page.evaluate("()=>__keyboard(330,0)")                        # телефон страницу не толкнул: видно 522 сверху, сдвига нет
+    page.wait_for_timeout(900)
+    typing = page.evaluate(FIELD_SEEN)
+    out["low_field"] = {"до": [before["y"], before["y"] + before["height"]], "сразу": early, "с клавиатурой": typing}
+    check("поле внизу карточки: курсор ставит сам код и просит телефон не подъезжать к полю",
+          typing["input"] and typing["asked"] == [True])
+    # до сообщения клавиатуры — по её прошлой высоте (выше в этой части она закрывала 304), потом — по настоящей (330)
+    check("поле внизу карточки: строка едет вверх сразу, по прошлой высоте клавиатуры, и встаёт над настоящей",
+          before["y"] + before["height"] > 522 and early["field"][1] <= SCREEN - 304 - 15 and 0 <= typing["field"][0] and typing["field"][1] <= 522 - 15)
+    check("карточка остаётся под клавиатурой целиком: её не сжимают и не двигают, страница не прокручена",
+          typing["panel"] == card["panel"] and typing["panel"][1] == SCREEN and typing["shift"] == card["scroll"])
+    check("на время клавиатуры у области прокрутки есть место снизу — на высоту клавиатуры", abs(typing["room"] - rest_room - 330) < 2)
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(900)
+    after = page.evaluate("()=>[parseFloat(getComputedStyle(document.querySelector('.panel-screen .panel-body')).paddingBottom),document.querySelector('.panel-screen .panel-body').style.paddingBottom]")
+    check("клавиатура ушла: место снизу у области прокрутки как было", after == [rest_room, ""])
     page.evaluate("()=>closePanel()")
     page.wait_for_timeout(100)
     check("карточку закрыли: главная сразу на месте", page.evaluate(HOME_SEEN)["seen"] > 0)
