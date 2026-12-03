@@ -55,7 +55,7 @@
   function reorderAt(y){if(!drag)return;const id=drag.panel.dataset.panel,others=drag.pending.filter(k=>k!==id);const index=others.findIndex(k=>{const r=panels.get(k).getBoundingClientRect();return y<r.top+Math.min(r.height,80)/2;});others.splice(index<0?others.length:index,0,id);drag.pending=others;others.forEach((k,i)=>panels.get(k).style.order=String(i));}
   function tick(){if(!drag?.started)return;const top=document.querySelector('.preview-dock').getBoundingClientRect().bottom+35,bottom=innerHeight-65;const speed=drag.y<top?-Math.min(18,(top-drag.y)/5):drag.y>bottom?Math.min(18,(drag.y-bottom)/5):0;if(speed){window.scrollBy({top:speed,behavior:'instant'});reorderAt(drag.y)}drag.frame=requestAnimationFrame(tick);}
   const source=[...container.querySelectorAll(':scope > details > .group-body > .panel')];
-  const ids=['background','wallpapers','presets','glass','opacity','button','fonts'];
+  const ids=['background','wallpapers','presets','glass','opacity','button','arc','fonts']; // 'arc' — «Дуга и диск · Day» (Астамур, 03.12.2026)
   source.forEach((panel,i)=>{const title=panel.querySelector('h2');wrap(panel,ids[i],title,ids[i]==='background');const head=panel.querySelector('.panel-head');if(head&&!head.children.length)head.remove();});
   container.querySelectorAll(':scope > details[data-group]').forEach(n=>n.remove());
   const references=document.getElementById('referenceThemes');wrap(references,'reference-themes','Общие темы · '+((window.HappyReferenceThemes&&window.HappyReferenceThemes.themes.length)||10)+' вариантов',true);

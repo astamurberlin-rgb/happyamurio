@@ -414,12 +414,15 @@ function sectionWheelItems(){
  return items.sort((a,b)=>a.min-b.min);
 }
 /* Диск разделов в цвет темы (Астамур, 03.12.2026): цвет диска — проба в начале дуги шкалы на главной (снизу слева).
+   Свой цвет диска и букв из темы (Color Studio, «Дуга и диск»: state.dayArc.disc / .ink) — вместо пробы и подбора.
    Дуга — линейный градиент по диагонали её квадрата; дуга начинается там, где градиент прошёл 3/4 пути.
    Буквы — прежние лиловые, если читаются (контраст от 4,5). Иначе цвет из палитры темы: самый тёмный цвет её фона, а если и он
    не читается — белый. */
 const WHEEL_INK='#6250bf';
 const hexRgb=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16));
+const HEX6=/^#[0-9a-f]{6}$/i;
 function sectionWheelColor(){
+ const own=typeof root.themeDayArc==='function'&&root.themeDayArc();if(own&&HEX6.test(own.disc||''))return own.disc;
  const stops=(typeof root.ringColors==='function'&&root.ringColors())||['#FD93FD','#BC61FE','#46FDFC','#7CE3C9'];
  const at=(root.RING_AT||['0','30%','62%','100%']).map(o=>parseFloat(o)/(String(o).includes('%')?100:1));
  const t=.75,i=at.findIndex(x=>x>=t);if(i<=0)return stops[Math.max(0,i)];
@@ -431,6 +434,7 @@ function contrast(x,y){
  const p=lum(x),q=lum(y);return (Math.max(p,q)+.05)/(Math.min(p,q)+.05);
 }
 function sectionWheelInk(disc){
+ const own=typeof root.themeDayArc==='function'&&root.themeDayArc();if(own&&HEX6.test(own.ink||''))return own.ink;
  if(contrast(disc,WHEEL_INK)>=4.5)return WHEEL_INK;
  const A=root.HappyAppearance,G=root.HappyGradients,theme=A&&A.themes&&A.themes.find(x=>x.id===A.selected);
  const bg=theme&&G?(G.normalize(theme.state.backgroundGradient).stops||[]).map(x=>x.color):[];

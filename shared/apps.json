@@ -1,7 +1,7 @@
 {
   "day": {
     "entry": "day-62/index.html",
-    "version": "62.11",
+    "version": "62.12",
     "sharedDirectory": "day-62/shared",
     "links": {
       "meal": "meal-34/",
@@ -13,7 +13,7 @@
       "version": "61.24",
       "sourceCommit": "87dafacbab066738c6419ac2e160413f61fba198"
     },
-    "name": "Happy Day · Update 62.11",
+    "name": "Happy Day · Update 62.12",
     "settingsSections": [
       "account",
       "links",
@@ -74,7 +74,7 @@
   },
   "colorStudio": {
     "entry": "prototypes/happy-family-color-studio-v12.html",
-    "version": "12.12",
+    "version": "12.14",
     "kind": "studio",
     "storageKey": "happy-family-color-studio-v11"
   },

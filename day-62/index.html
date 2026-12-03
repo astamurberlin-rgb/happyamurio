@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Day">
-<title>Happy Day · Update 62.11</title>
+<title>Happy Day · Update 62.12</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-day-20261125-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-day-20261125-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-day-20261125-glass-152.png">
@@ -1679,7 +1679,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     </section>
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="update-history-link" data-care-open="updates"><span>История обновлений</span><small>Что нового в Happy Day · версии и изменения</small></button></div>
-    <footer class="app-version happy-version" data-app-version="62.11" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.11</div><small>Обновлено 03.12.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="62.12" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.12</div><small>Обновлено 03.12.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -1839,12 +1839,12 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-energy-ring.js?v=61.6"></script>
 <script src="./energy-widget.js?v=61.6"></script>
 <script src="./shared/release-notes.js?v=61"></script>
-<script src="./release-notes.js?v=62.11"></script>
+<script src="./release-notes.js?v=62.12"></script>
 <script src="./shared/happy-links.js?v=61"></script>
 <script src="./shared/happy-settings-developer.js?v=61"></script>
 <script src="./shared/happy-sample.js?v=62"></script>
 <script src="./day-sample.js?v=62"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.11')}catch(e){}</script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.12')}catch(e){}</script>
 <link rel="stylesheet" href="./diary.css?v=62.2">
 <link rel="stylesheet" href="./diary-navigation.css?v=1">
 <link rel="stylesheet" href="./diary-composer.css?v=62.2">
@@ -1855,7 +1855,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./diary-vendor/pdf-lib.min.js"></script>
 <script src="./diary-pdf.js?v=3"></script>
 <script src="./diary.js?v=62.4"></script>
-<script src="./selfcare-ui.js?v=62.11"></script>
+<script src="./selfcare-ui.js?v=62.12"></script>
 <link rel="stylesheet" href="./shared/happy-keyboard.css?v=62.10"><script src="./shared/happy-keyboard.js?v=62.14"></script>
 <script src="./name-caret.js?v=62.8"></script>
 <script>
@@ -3300,7 +3300,9 @@ function segLayout(m){
 }
 /* 23.11.2026: цвета кольца прогресса — у ночных тем и Бордо свои (Студия градиентов), иначе исходные */
 var RING_STOPS0=['#FD93FD','#BC61FE','#46FDFC','#7CE3C9'], RING_AT=['0','30%','62%','100%'];
-function ringColors(){ var P=window.HappyEnergyRing&&HappyEnergyRing.palette(); return P&&P.day&&P.day.progress||RING_STOPS0 }
+/* Цвета дуги: свои из темы (Color Studio, раздел «Дуга и диск» — state.dayArc.progress), иначе набор темы в happy-energy-ring.js (Астамур, 03.12.2026) */
+function themeDayArc(){ var A=window.HappyAppearance, t=A&&A.themes&&A.themes.find(function(x){return x.id===A.selected}); return t&&t.state&&t.state.dayArc||null }
+function ringColors(){ var arc=themeDayArc(); if(arc&&Array.isArray(arc.progress)&&arc.progress.length===4)return arc.progress; var P=window.HappyEnergyRing&&HappyEnergyRing.palette(); return P&&P.day&&P.day.progress||RING_STOPS0 }
 function ringStops(){ var c=ringColors(); return RING_AT.map(function(o,i){return '<stop offset="'+o+'" stop-color="'+c[i]+'"/>'}).join('') }
 if(window.HappyEnergyRing) HappyEnergyRing.onTheme(function(){ var c=ringColors(); document.querySelectorAll('.ringWrap linearGradient').forEach(function(g){ g.querySelectorAll('stop').forEach(function(st,i){ if(c[i])st.setAttribute('stop-color',c[i]) }) }) });
 function ringSvg(m,gid){
