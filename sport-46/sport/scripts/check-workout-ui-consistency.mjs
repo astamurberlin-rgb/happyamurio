@@ -117,9 +117,9 @@ console.log('Passed: active editor isolation from library/history/templates/same
 }
 
 // One field wrapper and one visible duration format; stored units remain seconds.
-for(const [value,expected] of [[0,'0:00'],[90,'1:30'],[12.35,'0:12'],[3600.01,'60:00'],[86400,'1440:00']])assert.equal(run('sportDurationValue('+value+')'),expected);
-for(const [value,expected] of [['0:00',0],['1:30',90],['0:12.35',12.35],['90',90],['1440:00',86400]]){c.value=value;assert.equal(run('parseSetTime(value)'),expected);}
-for(const value of ['-1','0:60','1:99','1:2','abc','NaN','1:30:20']){c.value=value;assert.equal(run('parseSetTime(value)'),null);}
+for(const [value,expected] of [[0,'0:00'],[90,'1:30'],[12.35,'0:12'],[3599,'59:59'],[3600.01,'1:00:00'],[57347,'15:55:47'],[86400,'24:00:00']])assert.equal(run('sportDurationValue('+value+')'),expected);
+for(const [value,expected] of [['0:00',0],['1:30',90],['0:12.35',12.35],['90',90],['1440:00',86400],['1:30:20',5420],['15:55:47',57347]]){c.value=value;assert.equal(run('parseSetTime(value)'),expected);}
+for(const value of ['-1','0:60','1:99','1:2','abc','NaN','1:60:20','1:30:2']){c.value=value;assert.equal(run('parseSetTime(value)'),null);}
 for(const [value,expected] of [['0:12.35',12.35],['1:30.25',90.25],['01:00:00.01',3600.01]]){c.value=value;assert.equal(run('parsePlayerResultTime(value)'),expected);}
 for(const value of ['0:60.10','-1','NaN']){c.value=value;assert.equal(run('parsePlayerResultTime(value)'),null);}
 assert.match(run('sportMetricInput(\'type="number" value="20"\',"кг")'),/class="sport-metric-input"><input.*sport-metric-unit.*кг/);
