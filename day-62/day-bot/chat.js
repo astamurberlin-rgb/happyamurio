@@ -1287,6 +1287,129 @@
       return {kind:null, rest:text};
     };
 
+    /* Подписи шкалы, шаг 2 (Астамур, 04.12.2026): переименовать подпись, выбрать её кнопкой, вернуть обычные.
+       Число делений — только в «Настройках»: новое деление сдвинуло бы прошлые отметки. */
+    function labels() {
+      const L = DayScaleWords.labelEdit;
+      const toks = split(spoken);
+      const metricIn = list => { for (let n = 2; n >= 1; n--) for (let i = 0; i + n <= list.length; i++) { const m = metricOf(list.slice(i, i + n).join(' ')); if (m) return {m, i, n}; } return null; };
+      const names = metric => DaySpeech.choices(metric).map(o => o.label);
+      const of = metric => {
+        const t = String(metric.t), x = t.toLocaleLowerCase('ru');
+        if (/\s/u.test(t)) return 'шкалы «' + t + '»';
+        const g = /ия$/u.test(x) ? t.slice(0, -1) + 'и' : /ь$/u.test(x) ? t.slice(0, -1) + 'и' : /[гкхжшчщ]а$/u.test(x) ? t.slice(0, -1) + 'и' :
+          /а$/u.test(x) ? t.slice(0, -1) + 'ы' : /я$/u.test(x) ? t.slice(0, -1) + 'и' : /[бвгджзклмнпрстфхцчшщ]$/u.test(x) ? t + 'а' : null;
+        return g ? '«' + g + '»' : 'шкалы «' + t + '»';
+      };
+      const settingsButton = (box, metric) => button(box, 'Открыть настройки', () => {
+        if (typeof openScaleEd === 'function') openScaleEd(metric.k); else if (typeof go === 'function') go('settings');
+      });
+      const write = (metric, i, name) => {
+        const list = names(metric), old = list[i];
+        if (list.some((l, j) => j !== i && clean(l) === clean(name))) { bubble('У ' + of(metric) + ' уже есть подпись «' + name + '».'); return; }
+        const next = list.slice(); next[i] = name;
+        const receipt = DayChatMarks.setLabels(metric.k, next);
+        const box = bubble('У ' + of(metric) + ' подпись «' + old + '» теперь «' + name + '».');
+        button(box, 'Отменить', () => {
+          try { receipt.undo(); box.textContent = 'Отменено · снова «' + old + '»'; }
+          catch (e) { bubble(e.message); }
+        });
+      };
+      // Новое название без кнопок: ответ текстом или голосом, вопрос и новая просьба — не название.
+      const askNew = (metric, i) => {
+        ask('Как назвать «' + names(metric)[i] + '»? Напиши или продиктуй.', [{name:'Не надо', run:() => bubble('Хорошо, подпись не меняю.')}]);
+        pending.flow = true;
+        pending.reply = text => {
+          const said = clean(text);
+          if (w.keep.includes(said)) { pending = null; bubble('Хорошо, подпись не меняю.'); return true; }
+          if (!said || said.split(' ').length > 4 || /\?/u.test(text) || w.notName.includes(said.split(' ')[0])) return false;
+          pending = null; same(() => write(metric, i, said))(); return true;
+        };
+      };
+
+      let m = L.reset.exec(spoken);
+      if (m) {
+        const metric = metricOf(m[1]);
+        if (!metric) return false;
+        const base = typeof DB_DEFAULTS === 'string' ? JSON.parse(DB_DEFAULTS).metrics?.find(x => x.k === metric.k)?.w : null;
+        if (!base) { bubble('У ' + of(metric) + ' нет обычных подписей: это твоя шкала. Подписи меняются в «Настройках».'); return true; }
+        if (base.join('|') === (metric.w || []).join('|')) { bubble('У ' + of(metric) + ' и так обычные подписи: ' + base.join(', ') + '.'); return true; }
+        ask('Вернуть обычные подписи ' + of(metric) + ': ' + base.join(', ') + '?', [
+          {name:'Вернуть', run:same(() => {
+            const receipt = DayChatMarks.setLabels(metric.k, base);
+            const box = bubble('Подписи ' + of(metric) + ' снова обычные: ' + base.join(', ') + '.');
+            button(box, 'Отменить', () => { try { receipt.undo(); box.textContent = 'Отменено · подписи как были'; } catch (e) { bubble(e.message); } });
+          })},
+          {name:'Не надо', run:() => bubble('Хорошо, подписи не меняю.')}
+        ]);
+        return true;
+      }
+      if (L.count.test(spoken) || L.change.test(spoken)) {
+        const hit = metricIn(toks);
+        if (!hit) return false;
+        settingsButton(bubble('Число делений пока меняется только в «Настройках».'), hit.m);
+        return true;
+      }
+      m = L.pick.exec(spoken);
+      if (m) {
+        const metric = metricOf(m[1]);
+        if (!metric) return false;
+        ask('Какую подпись поменять?', names(metric).map((label, i) => ({name:label, run:same(() => askNew(metric, i))})));
+        return true;
+      }
+
+      // Старая подпись, новое название и шкала, если названа.
+      let scaleText = null, old = null, name = null;
+      m = L.instead.exec(spoken);
+      if (m) { scaleText = m[1] || m[4] || null; old = m[2]; name = m[3]; }
+      else {
+        // «поменяй бодро на средне» — поправка отметки, не подписи: нужно слово «подпись» или «переименуй», «назови».
+        if (!toks.some(t => L.verbs.includes(t)) || !toks.some(t => L.word.includes(t) || L.strong.includes(t))) return false;
+        let rest = toks.filter(t => !L.verbs.includes(t) && !L.word.includes(t));
+        // «у энергии» в любом месте фразы
+        for (let i = 0; i < rest.length; i++) {
+          if (!L.of.includes(rest[i])) continue;
+          for (const n of [2, 1]) {
+            const part = rest.slice(i + 1, i + 1 + n);
+            if (part.length === n && metricOf(part.join(' '))) { scaleText = part.join(' '); rest = [...rest.slice(0, i), ...rest.slice(i + 1 + n)]; i = rest.length; break; }
+          }
+        }
+        // старая подпись (или «верх», «низ») → [шкала] → [в/на] → новое название
+        for (let i = 1; i < rest.length && !old; i++) {
+          const head = rest.slice(0, i).join(' ');
+          let j = i, sc = scaleText;
+          if (!sc && j < rest.length && metricOf(rest[j])) { sc = rest[j]; j++; }
+          if (j < rest.length && L.into.includes(rest[j])) j++;
+          const tail = rest.slice(j).join(' ');
+          if (!tail) continue;
+          const pos = L.top.includes(head) ? 'top' : L.bottom.includes(head) ? 'bottom' : null;
+          const hasLabel = DB.metrics.some(x => (!sc || x === metricOf(sc)) && names(x).some(l => clean(l) === head));
+          if (pos || hasLabel) { old = pos || head; name = tail; scaleText = sc; }
+        }
+        if (!old) return false;
+      }
+      const metric = scaleText ? metricOf(scaleText) : null;
+      if (scaleText && !metric) return false;
+      if (old === 'top' || old === 'bottom') {
+        if (!metric) return false;
+        const i = old === 'top' ? names(metric).length - 1 : 0;
+        same(() => write(metric, i, name))();
+        return true;
+      }
+      const owners = (metric ? [metric] : DB.metrics).filter(x => names(x).some(l => clean(l) === clean(old)));
+      if (!owners.length) {
+        if (!metric) return false;
+        bubble('У ' + of(metric) + ' нет подписи «' + old + '». Подписи: ' + names(metric).join(', ') + '.');
+        return true;
+      }
+      const run = x => same(() => write(x, names(x).findIndex(l => clean(l) === clean(old)), name));
+      if (owners.length === 1) { run(owners[0])(); return true; }
+      ask('У какой шкалы?', owners.map(x => ({name:x.t, run:run(x)})));
+      return true;
+    }
+
+    if (labels()) return true;
+
     let m = w.scalesAsk.exec(spoken);
     if (m) {
       const s = sectionOf(m[1]);

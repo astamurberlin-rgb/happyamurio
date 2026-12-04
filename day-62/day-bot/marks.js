@@ -614,6 +614,11 @@ const DayChatMarks = (() => {
     if (taken(name)) throw Error('«' + name + '» уже есть.');
     return changeSettings(['metrics'], () => { DB.metrics.find(m => m.k === key).t = name; });
   }
+  /* Подписи шкалы (шаг 2, Астамур, 04.12.2026): отметка хранится числом, поэтому прошлые отметки не меняются. */
+  function setLabels(key, labels) {
+    if (!DB.metrics.some(m => m.k === key)) throw Error('Шкала не найдена.');
+    return changeSettings(['metrics'], () => { DB.metrics.find(m => m.k === key).w = labels.slice(); });
+  }
   // Тег хранится названием: переименование идёт по каталогу, разделам и всем записям, как в настройках Day.
   function renameTag(old, name) {
     if (taken(name)) throw Error('«' + name + '» уже есть.');
@@ -653,5 +658,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
 })();
