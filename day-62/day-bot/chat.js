@@ -1350,7 +1350,7 @@
         pending.reply = text => {
           const said = clean(text);
           if (w.keep.includes(said)) { pending = null; bubble('Хорошо, название не меняю.'); return true; }
-          if (!said || said.split(' ').length > 4) return false;
+          if (!said || said.split(' ').length > 4 || /\?/u.test(text) || w.notName.includes(said.split(' ')[0])) return false;
           pending = null; same(() => rename(said))(); return true;
         };
       }
