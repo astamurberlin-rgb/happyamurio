@@ -291,7 +291,7 @@
     }
     function waterStep(list, count, day, note = '') {
       if (!active()) throw Error('Аккаунт изменился. Повтори фразу.');
-      if (!list.length) { lastCounter = null; bubble('На главной нет счётчика воды.'); done(); return; }
+      if (!list.length) { lastCounter = null; toApp('meal', DayScaleWords.mealSport.water); done(); return; }
       if (count !== null && (!Number.isInteger(count) || count < 1 || count > 99)) {
         count = null;
         note = 'Можно добавить от 1 до 99. ';
@@ -327,7 +327,7 @@
       } else waterStep(result.counters,null,day,'Такой единицы на главной нет. ');
     }
     if (result.waterVolume) {
-      if (!result.counters.length) { bubble('На главной нет счётчика воды.'); done(); }
+      if (!result.counters.length) { toApp('meal', DayScaleWords.mealSport.water); done(); }
       else waterStep(result.counters,null,date,'Объём в литрах не определяет число порций. ');
     } else if (result.water) {
       resolveWater(result.water.unit,result.water.count,date,result.counters);
@@ -1338,6 +1338,34 @@
 
   /* Новый счётчик и тег с временем из чата (Астамур, 04.12.2026). Названия форм — из словаря; нет в словаре — спросить.
      Таймера в Day пока нет: на «засекай» честно сказать и предложить записывать время словами. */
+  /* Еду ведёт Meal, тренировки — Sport (Астамур, 04.12.2026): бот не пишет их в Day, а говорит, куда идти,
+     и даёт кнопку «Открыть». Своё человека во фразе (тег, счётчик, шкала, подпись) главнее — фраза идёт дальше. */
+  function openApp(box, app) {
+    const A = DayScaleWords.mealSport.apps[app];
+    return button(box, 'Открыть ' + A.name, () => { if (typeof window.open === 'function') window.open(A.href, '_blank', 'noopener'); });
+  }
+  function toApp(app, text) { const box = bubble(text); openApp(box, app); return box; }
+  function mealSport(answer) {
+    const W = DayScaleWords.mealSport, clean = DaySpeech.clean;
+    const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    const rule = W.rules.find(r => r.re.test(spoken));
+    if (!rule) return false;
+    const has = name => name && (' ' + spoken + ' ').includes(' ' + clean(name) + ' ');
+    const own = [...(DB.tags || []), ...(DB.taps || []).map(c => c.t), ...(DB.counters || []).map(c => c.t),
+      ...(DB.metrics || []).flatMap(m => [m.t, ...(m.w || [])]),
+      ...(DB.tags || []).flatMap(t => DayScaleWords.tags.forms[clean(t)] || [])];
+    if (!rule.ask && own.some(has)) return false;   // вопрос «сколько» о еде и тренировках — всегда Meal или Sport
+    if (!rule.note) { toApp(rule.app, rule.say); return true; }
+    const owner = DayData.account.current()?.uid, date = todayISO();
+    ask(rule.say, [{name:'В заметку дня', run:() => {
+      if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
+      DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble, null, null, button);
+      lastSaved = {kind:'text'};
+    }}]);
+    openApp(thread.children[thread.children.length - 1], rule.app);
+    return true;
+  }
+
   function counterAdd(answer) {
     const W = DayScaleWords.counterAdd, S = DayScaleWords.settings, clean = DaySpeech.clean;
     const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
@@ -2221,6 +2249,7 @@
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (counterAdd(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (sectionSpan(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (mealSport(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (newScale(answer)) return; } catch (e) { bubble(e.message); return; }

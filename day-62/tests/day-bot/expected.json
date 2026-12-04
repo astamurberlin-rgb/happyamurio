@@ -112,8 +112,8 @@
     "44": {"reply":[{"text":"Сохранено · 30 ноября / Шот кофе +2 · стало 4","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Шот кофе",4]],"removed":[["2026-11-30","Счётчики","Шот кофе",2]],"wrote":true},
     "45": {"reply":[{"text":"Сохранено · 30 ноября / Шот кофе +2 · стало 6","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Шот кофе",6]],"removed":[["2026-11-30","Счётчики","Шот кофе",4]],"wrote":true},
     "46": {"reply":[{"text":"Сохранено · 29 ноября / Шот кофе +3 · стало 3","buttons":["Отменить"]}],"added":[["2026-11-29","Счётчики","Шот кофе",3]],"removed":[],"wrote":true},
-    "47": {"reply":[{"text":"На главной нет счётчика воды.","buttons":[]},{"text":"Сохранено · 30 ноября / Шот кофе +1 · стало 7","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Шот кофе",7]],"removed":[["2026-11-30","Счётчики","Шот кофе",6]],"wrote":true},
-    "48": {"reply":[{"text":"На главной нет счётчика воды.","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "47": {"reply":[{"text":"Воду ведёт Meal.","buttons":["Открыть Meal"]},{"text":"Сохранено · 30 ноября / Шот кофе +1 · стало 7","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Шот кофе",7]],"removed":[["2026-11-30","Счётчики","Шот кофе",6]],"wrote":true},
+    "48": {"reply":[{"text":"Воду ведёт Meal.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
     "49": {"reply":[{"text":"30 ноября · Шот кофе: 7","buttons":[]}],"added":[],"removed":[],"wrote":false},
     "50": {"reply":[{"text":"Сохранено · 30 ноября / Работа +2 ч · всего 2 ч","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Работа",120]],"removed":[],"wrote":true,"undoRestored":true}
   },
@@ -386,5 +386,21 @@
     "16": {"reply":[{"text":"Сохранено · 30 ноября / Работа +4 ч (14:00–18:00) · всего 4 ч","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Работа",240]],"removed":[],"wrote":true,"undoRestored":true},
     "17": {"reply":[{"text":"Утро сегодня ещё не отмечено. С какого времени работал? Напиши, например: «с 9».","buttons":["Не надо"]}],"added":[],"removed":[],"wrote":false,"then":{"reply":{"text":"Сохранено · 30 ноября / Работа +5 ч (09:00–14:00) · всего 5 ч","buttons":["Отменить"]},"added":[["2026-11-30","Счётчики","Работа",300]],"removed":[]},"undoRestored":true},
     "18": {"reply":[{"text":"Сохранено · 30 ноября / Работа +2 ч · всего 2 ч","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Работа",120]],"removed":[],"wrote":true,"undoRestored":true}
+  },
+  "apps": {
+    "1": {"reply":[{"text":"Еду ведёт Meal, там и запиши.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
+    "2": {"reply":[{"text":"Еду ведёт Meal, там и запиши.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
+    "3": {"reply":[{"text":"Еду ведёт Meal, там и запиши.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
+    "4": {"reply":[{"text":"Калории считает Meal.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
+    "5": {"reply":[{"text":"Калории считает Meal.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
+    "6": {"reply":[{"text":"Отсюда в Meal записать не могу.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
+    "7": {"reply":[{"text":"Воду ведёт Meal.","buttons":["Открыть Meal"]}],"added":[],"removed":[],"wrote":false},
+    "8": {"reply":[{"text":"Еду ведёт Meal. В заметку дня?","buttons":["В заметку дня","Открыть Meal"]}],"added":[],"removed":[],"wrote":false,"then":{"reply":{"text":"Сохранено · 30 ноября · Заметка дня","buttons":["Отменить"]},"added":[["2026-11-30","День","Заметка","переел вечером"]],"removed":[]},"undoRestored":true},
+    "9": {"reply":[{"text":"Тренировки ведёт Sport, там и запиши.","buttons":["Открыть Sport"]}],"added":[],"removed":[],"wrote":false},
+    "10": {"reply":[{"text":"Тренировки ведёт Sport, там и запиши.","buttons":["Открыть Sport"]}],"added":[],"removed":[],"wrote":false},
+    "11": {"reply":[{"text":"Тренировки ведёт Sport, там и запиши.","buttons":["Открыть Sport"]}],"added":[],"removed":[],"wrote":false},
+    "12": {"reply":[{"text":"Тренировки считает Sport.","buttons":["Открыть Sport"]}],"added":[],"removed":[],"wrote":false},
+    "13": {"reply":[{"text":"Сохранено · 30 ноября / Шот кофе +1 · стало 1","buttons":["Отменить"]}],"added":[["2026-11-30","Счётчики","Шот кофе",1]],"removed":[],"wrote":true,"undoRestored":true},
+    "14": {"reply":[{"text":"Отмечено · 30 ноября / Вечер → Тренировка","buttons":["Отменить"]}],"added":[["2026-11-30","Вечер","Тег","Тренировка"]],"removed":[],"wrote":true,"undoRestored":true}
   }
 }
