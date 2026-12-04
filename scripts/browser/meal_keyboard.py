@@ -458,6 +458,51 @@ with sync_playwright() as p:
         page.wait_for_timeout(400)
         ctx.close()
 
+    # ── 2г. Экраны Meal остаются под клавиатурой целиком, как в Sport и Day (Астамур, 04.12.2026, снимок замеров тела:
+    #       «На фото Meal как не должно быть… Важно привести все к единому виду»). Экраны помечены data-happy-kb-under:
+    #       курсор ставит код с просьбой к телефону не подъезжать, строку с полем поднимает прокрутка внутри экрана;
+    #       экран не обрезан по краю клавиатуры и полосы цвета под ним нет ──
+    ctx = meal_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    page.add_init_script("""(()=>{const f=HTMLElement.prototype.focus;window.__focus=[];
+     HTMLElement.prototype.focus=function(o){window.__focus.push(!!(o&&o.preventScroll));return f.apply(this,arguments)}})()""")
+    open_meal(page)
+    page.evaluate("()=>go('journal')")
+    page.wait_for_timeout(400)
+    page.locator(".happy-measurement-tabs button").nth(1).tap()
+    page.wait_for_timeout(600)
+    page.locator('.meal-measurements [data-hm="add"]').tap()
+    page.wait_for_timeout(600)
+    UNDER = """()=>{const a=document.activeElement,r=a&&a!==document.body?a.getBoundingClientRect():null,q=document.querySelector('.app').getBoundingClientRect(),s=document.querySelector('.screen.on');
+     return {focus:a?(a.name||a.id||a.tagName):'',field:r?[r.top,r.bottom]:null,app:[Math.round(q.top),Math.round(q.bottom)],frames:document.querySelectorAll('.happy-kb-frame').length,
+      scroll:Math.round(s.scrollTop),room:parseFloat(getComputedStyle(s).paddingBottom),strip:!!document.querySelector('.happy-kb-floor'),
+      painted:!!document.documentElement.style.backgroundColor,asked:window.__focus.slice(),
+      dock:getComputedStyle(document.querySelector('.dock')).visibility}}"""
+    rest = page.evaluate(UNDER)
+    # поле, которое без клавиатуры стоит ниже её края: его телефон толкнул бы вверх
+    pick = page.evaluate("""()=>{const all=[...document.querySelectorAll('.hm-add .hm-in')];
+      const i=all.findIndex(e=>e.getBoundingClientRect().top>560&&e.getBoundingClientRect().bottom<840);return i}""")
+    field = page.locator(".hm-add .hm-in").nth(max(pick, 0))
+    page.evaluate("()=>{window.__focus.length=0}")
+    field.tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(330,0)")
+    page.wait_for_timeout(900)
+    typing = page.evaluate(UNDER)
+    out["measure_under"] = {"поле": pick, "до": rest, "с клавиатурой": typing}
+    check("замеры тела: экран остаётся под клавиатурой целиком — не обрезан по её краю, полосы цвета под ним нет",
+          pick >= 0 and typing["app"] == rest["app"] and typing["frames"] == 0 and not typing["strip"] and not typing["painted"])
+    check("замеры тела: курсор ставит код, строка с полем поднята над клавиатурой прокруткой внутри экрана, меню скрыто",
+          typing["asked"] == [True] and typing["field"] and typing["field"][0] >= 0 and typing["field"][1] <= 522 - 15
+          and typing["scroll"] > rest["scroll"] and typing["dock"] == "hidden")
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(1500)
+    after = page.evaluate(UNDER)
+    check("замеры тела: клавиатура ушла — место снизу как было, меню на месте", after["room"] == rest["room"] and after["dock"] == "visible")
+    ctx.close()
+
     # ── 3. Встроенное окно другого приложения: клавиатура сжимает само окно ──
     ctx = meal_phone(b)
     page = ctx.new_page()
