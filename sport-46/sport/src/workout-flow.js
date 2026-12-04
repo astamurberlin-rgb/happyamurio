@@ -979,3 +979,5 @@ setInterval(()=>{
  const c=typeof engineRestContext==='function'&&state.active?engineRestContext():null,key=c?`${c.ei},${c.si}`:'';
  document.querySelectorAll('.wf-rest-line[data-rest-drum]').forEach(b=>b.classList.toggle('wf-rest-live',!!key&&b.dataset.restDrum===key));
 },200);
+// §26 Просмотр листа: все упражнения сразу раскрыты, вид тот же; «+ Подход» и «+ Перерыв» — только в «Редактировать» (Астамур 04.12.2026).
+{const cardBeforeAllOpen=wfPlanCard;wfPlanCard=function(t,item,i){if(wfPlanReorder)return cardBeforeAllOpen(t,item,i);const keep=wfPlanOpen;wfPlanOpen={id:t.id,i};try{return cardBeforeAllOpen(t,item,i);}finally{wfPlanOpen=keep;}};}
