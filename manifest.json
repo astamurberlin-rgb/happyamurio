@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
   "revision": "2026-12-02.1",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -119,11 +119,11 @@
       "firstReader": "Happy Meal 33.4 and later (kfct.js)"
     },
     "cooking": {
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/e73a8b3efd507a2a3defc5d3ffe5192612130f70/data/cooking-1.9.0.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/035c426b6753644be3d059c9eb5933007ba5b2a8/data/cooking-1.9.2.json",
       "encoding": "json",
-      "bytes": 366504,
-      "sha256": "24bacf01d9e706c5cc6d2ed6e99dbc622d225e3331f40589169774fb488bca70",
-      "version": "1.9.0",
+      "bytes": 386527,
+      "sha256": "72215801dc366738582973811f568c69a6d513838a060b2b2c22f775fad6d406",
+      "version": "1.9.2",
       "cardCount": 286
     },
     "home": {
@@ -136,11 +136,11 @@
       "notes": "data/HOME.md"
     },
     "recipes": {
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/128362f2b7ae98698a4043b65cd17900b045927d/data/recipes-1.0.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/035c426b6753644be3d059c9eb5933007ba5b2a8/data/recipes-1.0.1.json",
       "encoding": "json",
-      "bytes": 90623,
-      "sha256": "d5dc9fa6e9ae8171732fc863f1870926284b21b86b3fb69761adfb5620c33867",
-      "version": "1.0.0",
+      "bytes": 90896,
+      "sha256": "be0d71e3eee2c051f42877e7b46a0951760215ef2055d20a869b834b7d76de0d",
+      "version": "1.0.1",
       "recipeCount": 22
     }
   }
