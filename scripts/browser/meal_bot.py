@@ -1,7 +1,8 @@
 """Meal: бот записи еды (bot.js) — проверочный набор фраз из meal_bot_scenarios.py на придуманном аккаунте.
 Сверяет, что попало в дневник: продукт, граммы, время, дата, раздел, отметка счётчика. Бот включается переключателем
 «Для разработчика» (на устройстве). С Meal 33.9 — ещё своя мера человека первой и совпадение весов мер со словарём bot/household-ru.js. Отдельно: с выключенным ботом диалог отвечает по-прежнему и сам ничего не записывает."""
-import datetime, json, re, sys
+import datetime, json, re, subprocess, sys, tempfile
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 from common import *
 from meal_bot_scenarios import S, GOALS, OWN, ACTS, D as D0
@@ -25,7 +26,7 @@ OLD = """(text)=>{const r=parseText(text);return r.lines.map(l=>({n:l.fid&&FOODS
 def nm(s): return s.lower().replace("ё", "е").replace("\xa0", " ")
 def name_ok(spec, name):
     name = nm(name or "")
-    for w in spec.split():
+    for w in nm(spec).split():
         if w.startswith("!"):
             if w[1:] in name: return False
         elif not any(a in name for a in w.split("|")): return False
@@ -75,6 +76,13 @@ def judge(s, recs, asked, html):
 checks, out, errors = [], {"rows": []}, []
 def check(name, ok, detail=""):
     checks.append((name + ((" — " + str(detail)) if detail and not ok else ""), bool(ok)))
+
+# У отдельного процесса свой поддельный сервер данных и новый профиль браузера.
+# Это сохраняет историю старого набора и даёт новым сценариям исходный каталог.
+fresh_only = "--fresh-catalog" in sys.argv
+all_cases = len(S)
+fresh_cases = [s for s in S if s.get("fresh_catalog")]
+S = fresh_cases if fresh_only else [s for s in S if not s.get("fresh_catalog")]
 
 with sync_playwright() as p:
     b = launch(p)
@@ -138,9 +146,20 @@ with sync_playwright() as p:
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})
         if verdict == "ошибка": bad.append("%s: %s — %s" % (s["id"], why, "; ".join(out["rows"][-1]["records"])[:160]))
         if own_units is not None: page.evaluate("(u)=>{DB.units=JSON.parse(u);rebuildLib();return true}", own_units)
+    if fresh_only:
+        Path(sys.argv[-1]).write_text(json.dumps(out["rows"], ensure_ascii=False), encoding="utf-8")
+        b.close()
+        sys.exit(0)
+    if fresh_cases:
+        with tempfile.TemporaryDirectory() as directory:
+            result_path = Path(directory) / "rows.json"
+            subprocess.run([sys.executable, __file__, "--fresh-catalog", str(result_path)], check=True)
+            fresh_rows = json.loads(result_path.read_text(encoding="utf-8"))
+        out["rows"].extend(fresh_rows)
+        bad.extend(r["id"] + ": " + r["why"] for r in fresh_rows if r["now"] == "ошибка")
     n_ok = sum(1 for r in out["rows"] if r["now"] == "записал верно")
-    out["summary"] = {"всего": len(S), "записал верно": n_ok, "спросил или отложил": len(S) - n_ok - len(bad), "ошибка": len(bad)}
-    check("ошибочных записей нет (%d фраз, верно %d)" % (len(S), n_ok), not bad, " | ".join(bad[:6]))
+    out["summary"] = {"всего": all_cases, "записал верно": n_ok, "спросил или отложил": all_cases - n_ok - len(bad), "ошибка": len(bad)}
+    check("ошибочных записей нет (%d фраз, верно %d)" % (all_cases, n_ok), not bad, " | ".join(bad[:6]))
     # Meal 33.37 · мастер целей в чате: шаги кнопками и словами, назад, отмена, поправка, еда посреди вопросов, возраст вне расчёта
     gbad = []
     for s in GOALS:
