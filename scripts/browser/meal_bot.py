@@ -33,6 +33,9 @@ def name_ok(spec, name):
 def rec_ok(want, r, check_time=True):
     spec, g = want[0], want[1]; extra = want[2] if len(want) > 2 else {}
     if not name_ok(spec, r["n"]): return False
+    if "grams_by_unit" in extra:
+        if r.get("u") not in extra["grams_by_unit"]: return False
+        g = extra["grams_by_unit"][r["u"]]
     if g is not None and abs((r["g"] or 0) - g) > 0.01: return False
     if "q" in extra and r["q"] != extra["q"]: return False
     if "sec" in extra and r.get("sec") != extra["sec"]: return False
