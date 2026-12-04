@@ -113,8 +113,10 @@
 .wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
 .wf-plan-card.is-dragging{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
 .wf-plan-body{padding:0 var(--happy-space-15) var(--happy-space-8)}
-.wf-plan-add{display:flex;align-items:center;gap:var(--happy-space-12);min-height:var(--happy-size-list-row);padding:0 var(--happy-space-15);border:1px dashed var(--happy-stepper-line);border-radius:var(--happy-radius-card-sport);background:none;color:var(--happy-ink);font:inherit;font-size:16px}
-.wf-plan-add b{font-weight:700}
+/* «Добавить упражнение» в листе тренировки и в правке — как в идущей тренировке (.button.dashed): пилюля 48 по центру,
+   14 · 600, пунктир, стекло 6 % (Астамур 03.12.2026: «везде привести к единому виду»). */
+.wf-plan-add{display:flex;align-items:center;justify-content:center;gap:var(--happy-space-8);box-sizing:border-box;width:100%;min-height:var(--happy-size-button);height:var(--happy-size-button);padding:0 var(--happy-space-20);border:1px dashed var(--line);border-radius:var(--happy-radius-pill);background:rgba(255,255,255,.06);color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600}
+.wf-plan-add b{font-weight:600}
 .wf-plan-empty{margin:var(--happy-space-8) 0 0;font-size:16px;color:var(--happy-muted)}
 .wf-plan-bar{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--happy-muted)}
 .wf-plan-menu .danger{color:var(--happy-danger-soft)}
@@ -460,3 +462,8 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .training-heading.wf-detail-heading>.view-title{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:24px!important;min-height:0!important;line-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-indent:0}
 #wf-tpl-form .training-heading>.wf-tpl-title,#wf-tpl-form .training-heading>.wf-tpl-title:focus{height:24px!important;line-height:24px!important;padding:0!important}
 .training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}
+/* Просмотр листа (не «Редактировать»): в раскрытой карточке нет «+ Подход» и «+ Перерыв» (Астамур 04.12.2026) */
+.wf-plan-body.wf-plan-view .plan-add-bar,.wf-plan-body.wf-plan-view .plan-add-actions{display:none!important}
+/* §27 Просмотр листа: подходы только для чтения (Астамур 04.12.2026) */
+.wf-plan-body.wf-plan-view *{pointer-events:none!important;-webkit-user-select:none;user-select:none}
+.wf-plan-body.wf-plan-view input{caret-color:transparent}

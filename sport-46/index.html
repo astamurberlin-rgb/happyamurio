@@ -551,7 +551,7 @@ body{width:100%;max-width:100%;overflow-x:clip}
 .he-arcs{position:absolute;pointer-events:none;isolation:isolate}.he-arcs .he-layer{position:absolute;inset:0}
 
 /* 25.11.2026 (Астамур): карточка виджета как в Day/Meal и образце — скругление 26 и та же двойная тень, что у Meal */
-.card.happy-energy{border-radius:26px!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.10)!important}
+.card.happy-energy{border-radius:26px!important;box-shadow:0 1px 2px rgba(4,40,80,.05),0 8px 22px rgba(4,40,80,.06)!important}
 /* Shared Happy controls. Happy Meal is the visual reference. */
 .happy-settings{--happy-line:rgba(255,255,255,.36);--happy-glass:rgba(255,255,255,.17);--happy-muted:rgba(255,255,255,.82);font-size:16px;line-height:1.5}
 .happy-section{margin:0 0 24px;min-width:0}
@@ -2202,13 +2202,19 @@ body.panel-open:not(.panel-peek) .app{visibility:hidden;transition:visibility 0s
 /* ── Идущая тренировка, «Как лист» (Астамур 17.11.2026, прототип «рамка упражнения ярче»): в рамке — сам фон темы,
    панель за карточками чуть притемнена, тень едва заметная. Шапка: название слева, справа всегда «Настроить» и правее
    «Свернуть»; длинное название переносится только слева, значки стоят на уровне первой строки ── */
-.panel-screen:has(.active-workout){background:linear-gradient(rgba(20,24,60,.28),rgba(20,24,60,.28)),var(--sport-background)!important;background-attachment:fixed!important}
+.panel-screen:has(.active-workout){background:var(--sport-background)!important;background-attachment:fixed!important}
 /* Карточка упражнения в тренировке — яркая, как раньше, но без своей копии фона темы (Астамур 26.11.2026: «как тема в теме»).
    Раньше карточка рисовала весь фон темы у себя внутри (background-attachment:fixed): iPhone это не умеет, а на широком окне
    фон растянут на всё окно — и в карточке видна вся тема от и до. Теперь карточка — стекло, которое высветляет то, что под ним:
    экран тренировки затемнён на 28 %, brightness 1,38 это затемнение снимает. Исключение в правилах (§9). */
-.active-workout>.set-card{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.4)!important;
- -webkit-backdrop-filter:blur(18px) brightness(1.38) saturate(1.12)!important;backdrop-filter:blur(18px) brightness(1.38) saturate(1.12)!important;box-shadow:0 3px 10px rgba(30,20,90,.12)!important}
+/* Фон тренировки = фон до старта (Астамур 03.12.2026): затемнение 28 % убрано. Карточка упражнения и верхняя плашка
+   (пауза, время, ⋯, «Завершить») — матовое стекло как у виджета калорий на главной: стекло 16 %, рамка 34 %, за стеклом
+   размытие и насыщенность ×1,4, тень как у виджета (Астамур 03.12.2026: «как матовое стекло виджет»). У плашки размытие
+   сильнее и стекло плотнее: при прокрутке под ней идут подходы, их текст не должен читаться. */
+.active-workout>.set-card{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.34)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;box-shadow:0 1px 2px rgba(4,40,80,.05),0 8px 22px rgba(4,40,80,.06)!important}
+.workout-overview>.current-bar,.active-workout>.current-bar{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.34)!important;
+ -webkit-backdrop-filter:blur(30px) saturate(1.4)!important;backdrop-filter:blur(30px) saturate(1.4)!important;box-shadow:0 1px 2px rgba(4,40,80,.05),0 8px 22px rgba(4,40,80,.06)!important}
 .active-workout .exercise-name-info{position:relative;display:grid!important;grid-template-columns:minmax(0,1fr) 44px;align-items:start;gap:0;width:100%;margin-right:-10px} /* птичка раскрытия убрана (Астамур 26.11.2026): сворачивание — нажатием на название */
 .active-workout .exercise-name-info>h3{grid-column:1;margin:0;min-width:0;position:static}
 .active-workout .exercise-collapse{position:static!important;display:block!important;width:100%;text-align:left;padding:9px 0 0!important;margin:0!important;min-height:44px;
@@ -2465,6 +2471,25 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .plan-wheel .hf-drum-cell:empty,.plan-wheel .hf-drum-cap{display:none}
 .plan-wheel .hf-drum-col[data-name="r"]{width:100%}
 .plan-wheel .hf-drum-col[data-name="r"] .hf-drum-item{font-variant-numeric:normal}
+/* Свёрнутая карточка упражнения: название в 2–3 строки стоит по центру по высоте, как в одну (Астамур 03.12.2026).
+   У кнопки названия отступ 9 был только сверху, у карточки 14 сверху и 10 снизу — длинное название садилось ниже центра. */
+.active-workout .set-card.is-collapsed{padding-top:12px!important;padding-bottom:12px!important}
+.active-workout .set-card.is-collapsed .exercise-collapse{padding-bottom:9px!important}
+.active-workout .set-card.is-collapsed .exercise-name-info>h3{align-self:center}
+
+/* Карточки тренировок на главной и упражнений в листе тренировки — как виджет калорий (Астамур 03.12.2026: «как виджет делаем»):
+   то же стекло 16 %, но за ним размытие 18 и насыщенность ×1,4, тень как у виджета. Было: размытие 12 без насыщенности —
+   карточки бледнее виджета. Пунктирные кнопки («Запланировать», «Добавить упражнение») не трогаем. */
+#page .card.section-row:not(.create-workout),#page .card.home-favorite,#page #sport-food-counters>.card,.panel-body .card.wf-plan-card,.panel-body .card.section-row:not(.create-workout){
+ -webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;box-shadow:0 1px 2px rgba(4,40,80,.05),0 8px 22px rgba(4,40,80,.06)!important}
+/* Виджеты таймеров — цветное матовое стекло (Астамур 03.12.2026): перерыв зелёный, подход фиолетовый; у кружка тонкий контур, кольцо ▶ по центру */
+#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill,.floating-rest-pill.tp-ghost{background:linear-gradient(180deg,rgba(110,230,205,.86),rgba(60,190,170,.86))!important;border:1px solid rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(30px) saturate(1.4)!important;backdrop-filter:blur(30px) saturate(1.4)!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.14)!important}
+#rest-pill-root .floating-rest-pill.floating-set-pill,#free-timer-root .floating-rest-pill.floating-set-pill,.floating-rest-pill.floating-set-pill.tp-ghost{background:linear-gradient(180deg,rgba(130,110,240,.86),rgba(95,80,210,.86))!important}
+#rest-pill-root .floating-rest-pill.is-mini,#free-timer-root .floating-rest-pill.is-mini,.floating-rest-pill.tp-ghost.is-mini{--mini-r:calc(var(--happy-size-list-row) / 2);border-color:transparent!important;background-origin:border-box!important;background-clip:border-box!important;
+ background-image:radial-gradient(circle at var(--mini-r) 50%,transparent calc(var(--mini-r) - 2px),rgba(255,255,255,.55) calc(var(--mini-r) - 1.5px),rgba(255,255,255,.55) calc(var(--mini-r) - .5px),transparent var(--mini-r)),linear-gradient(180deg,rgba(110,230,205,.86),rgba(60,190,170,.86))!important}
+#rest-pill-root .floating-rest-pill.floating-set-pill.is-mini,#free-timer-root .floating-rest-pill.floating-set-pill.is-mini,.floating-rest-pill.floating-set-pill.tp-ghost.is-mini{
+ background-image:radial-gradient(circle at var(--mini-r) 50%,transparent calc(var(--mini-r) - 2px),rgba(255,255,255,.55) calc(var(--mini-r) - 1.5px),rgba(255,255,255,.55) calc(var(--mini-r) - .5px),transparent var(--mini-r)),linear-gradient(180deg,rgba(130,110,240,.86),rgba(95,80,210,.86))!important}
+.floating-rest-pill.is-mini .wf-ring-box{translate:-1px 0}
 /* Sport 44.5 · «Настроить тему»: раскрытие карточки и две ленты (геометрия и стеклянные состояния — макет Михалыча, версия 6). */
 .hs-group .appearance-trigger{width:100%}
 .happy-settings [data-happy-appearance-slot]:empty {
@@ -2821,8 +2846,10 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 .wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
 .wf-plan-card.is-dragging{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
 .wf-plan-body{padding:0 var(--happy-space-15) var(--happy-space-8)}
-.wf-plan-add{display:flex;align-items:center;gap:var(--happy-space-12);min-height:var(--happy-size-list-row);padding:0 var(--happy-space-15);border:1px dashed var(--happy-stepper-line);border-radius:var(--happy-radius-card-sport);background:none;color:var(--happy-ink);font:inherit;font-size:16px}
-.wf-plan-add b{font-weight:700}
+/* «Добавить упражнение» в листе тренировки и в правке — как в идущей тренировке (.button.dashed): пилюля 48 по центру,
+   14 · 600, пунктир, стекло 6 % (Астамур 03.12.2026: «везде привести к единому виду»). */
+.wf-plan-add{display:flex;align-items:center;justify-content:center;gap:var(--happy-space-8);box-sizing:border-box;width:100%;min-height:var(--happy-size-button);height:var(--happy-size-button);padding:0 var(--happy-space-20);border:1px dashed var(--line);border-radius:var(--happy-radius-pill);background:rgba(255,255,255,.06);color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600}
+.wf-plan-add b{font-weight:600}
 .wf-plan-empty{margin:var(--happy-space-8) 0 0;font-size:16px;color:var(--happy-muted)}
 .wf-plan-bar{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--happy-muted)}
 .wf-plan-menu .danger{color:var(--happy-danger-soft)}
@@ -3168,6 +3195,11 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .training-heading.wf-detail-heading>.view-title{-webkit-appearance:none;appearance:none;box-sizing:border-box;height:24px!important;min-height:0!important;line-height:24px!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;text-indent:0}
 #wf-tpl-form .training-heading>.wf-tpl-title,#wf-tpl-form .training-heading>.wf-tpl-title:focus{height:24px!important;line-height:24px!important;padding:0!important}
 .training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}
+/* Просмотр листа (не «Редактировать»): в раскрытой карточке нет «+ Подход» и «+ Перерыв» (Астамур 04.12.2026) */
+.wf-plan-body.wf-plan-view .plan-add-bar,.wf-plan-body.wf-plan-view .plan-add-actions{display:none!important}
+/* §27 Просмотр листа: подходы только для чтения (Астамур 04.12.2026) */
+.wf-plan-body.wf-plan-view *{pointer-events:none!important;-webkit-user-select:none;user-select:none}
+.wf-plan-body.wf-plan-view input{caret-color:transparent}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -6073,9 +6105,9 @@ async function downloadData(){
   }catch(e){toast(e.name==='AbortError'?'Сохранение отменено':e.message)}
 }
 const sportTransferProfile=renderProfile;
-renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.7">${sportVersionFooter()}</footer>`};
+renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.8">${sportVersionFooter()}</footer>`};
 // Update 38.3: version line comes from the shared release-notes module (date, time, author of the latest entry); plain label if the module is absent.
-function sportVersionFooter(){const label='Happy Sport · Update 46.7';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
+function sportVersionFooter(){const label='Happy Sport · Update 46.8';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
 
 /* One set at a time, shared by exercise settings and workout templates. */
 const setPlanDrafts=new Map();let setPlanSerial=0;
@@ -7501,7 +7533,7 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "46.7", "date": "2026-12-03", "author": "Claude", "changes": ["Птичка подхода в таймере такого же размера, как в списке тренировки.", "Время от часа пишется с часами: 15:55:47, а не 955:47; на циферблате такое время помещается в круг. Пять-шесть цифр при вводе сразу читаются с часами.", "«+ Подход» больше не переносит перерыв на новый последний подход: перерыв остаётся там, где его поставили."]},
+const sportReleases=[{"version": "46.8", "date": "2026-12-04", "author": "Claude", "changes": ["Лист тренировки: в просмотре все упражнения сразу раскрыты и только для чтения; «+ Подход», «+ Перерыв» и правка чисел — после «Редактировать».", "Фон идущей тренировки как до старта; карточки, плашка тренировки и виджеты таймеров — матовое стекло как виджет калорий, тени мягче.", "Таймер: «Дальше» на плашке не пропадает после полного отсчёта; свёрнутый таймер сразу сжимается в плашку.", "Длинное название в свёрнутой карточке упражнения стоит по центру по высоте."]},{"version": "46.7", "date": "2026-12-03", "author": "Claude", "changes": ["Птичка подхода в таймере такого же размера, как в списке тренировки.", "Время от часа пишется с часами: 15:55:47, а не 955:47; на циферблате такое время помещается в круг. Пять-шесть цифр при вводе сразу читаются с часами.", "«+ Подход» больше не переносит перерыв на новый последний подход: перерыв остаётся там, где его поставили."]},
  {"version": "46.6", "date": "2026-12-03", "author": "Claude", "changes": ["Копия Sport для работы без сети снова обновляется вместе с приложением: с версии 46.3 она оставалась прежней."]},
  {"version": "46.5", "date": "2026-12-03", "author": "Claude", "changes": ["Клавиатура на телефоне ведёт себя как в обычных чатах: экран остаётся на месте и уходит под клавиатуру, строка с полем поднимается над ней, нижнее меню на время ввода прячется.", "Лист упражнения: содержимое листается за нижним меню, кнопка внизу не закреплена.", "В листах больше нет цветной полосы над клавиатурой."]},
  {"version": "46.4", "date": "2026-12-02", "author": "Claude", "changes": ["Кружок таймера в идущей тренировке больше не дёргается при прокрутке: между упражнениями на время стоит на месте, меняются только значения; прячется у упражнений без времени и не мигает на стыке карточек.", "Раскрытая плашка таймера при прокрутке сначала сворачивается в кружок и уезжает, а вернувшись — выезжает кружком и раскрывается. Идущий таймер виден всегда и не останавливается.", "«Настроить» внутри тренировки: у строки подхода снова есть место под кружок с птичкой — он больше не налезает на «м:с».", "Черточка листа тренировки прозрачная, как у остальных листов: прокрученное уходит под неё."]},{"version": "46.3", "date": "2026-12-02", "author": "Claude", "changes": ["Расписание на главной: одна карточка на тренировку вместо строки на каждый день, не больше трёх. Под названием — когда ближайшая («Сегодня, 18:00»), справа бирочка дней: «Каждый день», «По субботам» или «Ср · Пт».", "«Всё ›» открывает новую вкладку «Расписание» в Журнале (Журнал · Расписание · Замеры): неделя полосой, «Повторяются», «Разово».", "Открытый лист тренировки и другие окна больше не тянут за собой экран под ними.", "Лист тренировки: карточки упражнений не дёргаются при нажатии, верхний край листа — мягкий блик вместо синей линии.", "Замеры: пока записей нет, столбец «Значение» обычной ширины, а не на весь экран."]},{"version": "46.2", "date": "2026-12-01", "author": "Claude", "changes": ["«Для разработчика» в настройках: карточки больше не слипаются. «История Strong» под своей подписью одной строкой, «Заполнить примером» и «Убрать пример» — строками, «Скрыть раздел» отделена от карточки."]},{"version": "46.1", "date": "2026-12-01", "author": "Claude", "changes": ["Итог тренировки, запись журнала и таймер упражнения показывают подход той же строкой, что и тренировка: 16, единицы рядом с числом, без переноса.", "В ⋯ упражнения появились «Инструкции» и «История»: карточка упражнения открывается сразу на нужном разделе.", "Лист тренировки: значок тренировки перед названием; «Редактировать» справа в строке «Упражнения», в правке там же «Готово» вместо ✓ в круге.", "Карточки упражнений раскрываются и сворачиваются плавно, картинки, названия и ⋯ больше не прыгают.", "Между числом, «×» и следующим числом одинаковый небольшой отступ: у времени «10:00» больше нет пустоты перед числом.", "Три и четыре значения: единицы рядом с каждым числом («60 кг × 10 повт.  0:45 м:с»), без подписей над столбцами.", "Числа подходов одного упражнения стоят ровно в столбик: кг под кг, повторы под повторами; длинное значение просто раздвигает строку.", "Пока идёт перерыв, его плашка «перерыв 1:00» и дуга времени вокруг галочки зелёные, как виджет перерыва."]},
@@ -11019,7 +11051,7 @@ function wfPlanCard(t,item,i){
  let body='';
  // Раскрытая карточка — те же строки подходов и перерывов, что в редакторе программы и в «Настроить» (29.11.2026).
  if(open){const it=clone(item);it[3]={...(it[3]||{}),sets:clone(workoutFlowItemSets(t,item)).map(x=>{const c={...x};delete c.done;return c;})};const draft=setPlanFromItem(it);
-  body=`<div class="wf-plan-body" data-wf-plan-sync="${esc(t.id)},${i}">${setPlanMarkup(draft)}</div>`;}
+  body=`<div class="wf-plan-body${wfTplEditing(t.id)?'':' wf-plan-view'}" data-wf-plan-sync="${esc(t.id)},${i}">${setPlanMarkup(draft)}</div>`;}
  return `<div class="card wf-plan-card${open?' is-open':''}" data-wf-item="${i}"><div class="wf-plan-swipe"><button type="button" class="wf-plan-kill" data-action="wf-plan-remove" data-id="${esc(t.id)}" data-i="${i}" tabindex="-1">Убрать</button>${head}</div>${body}</div>`;
 }
 workoutFlowPreview=function(t){
@@ -11727,6 +11759,11 @@ setInterval(()=>{
  const c=typeof engineRestContext==='function'&&state.active?engineRestContext():null,key=c?`${c.ei},${c.si}`:'';
  document.querySelectorAll('.wf-rest-line[data-rest-drum]').forEach(b=>b.classList.toggle('wf-rest-live',!!key&&b.dataset.restDrum===key));
 },200);
+// §26 Просмотр листа: все упражнения сразу раскрыты, вид тот же; «+ Подход» и «+ Перерыв» — только в «Редактировать» (Астамур 04.12.2026).
+{const cardBeforeAllOpen=wfPlanCard;wfPlanCard=function(t,item,i){if(wfPlanReorder)return cardBeforeAllOpen(t,item,i);const keep=wfPlanOpen;wfPlanOpen={id:t.id,i};try{return cardBeforeAllOpen(t,item,i);}finally{wfPlanOpen=keep;}};}
+// §27 Просмотр листа — только чтение: числа и названия подходов не правятся, клавиатура не открывается, строки не смахиваются; правка — после «Редактировать» (Астамур 04.12.2026).
+{let q=0;const lock=()=>{q=0;document.querySelectorAll('.wf-plan-body.wf-plan-view input,.wf-plan-body.wf-plan-view textarea').forEach(i=>{if(!i.readOnly){i.readOnly=true;i.tabIndex=-1;i.dataset.wfViewLock='1';}});};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(lock);}).observe(document.documentElement,{childList:true,subtree:true});}
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
@@ -11916,7 +11953,11 @@ function tdialPlayerPillContext(){
   return {p,e,ei:p.ei,down,running,value:down?s.remaining:s.elapsed,progress:down&&whole>0?Math.max(0,Math.min(100,(1-s.remaining/whole)*100)):0};
 }
 function tdialPlayerPillMarkup(c){
-  const right=!c.down&&c.running?`<button type="button" class="floating-rest-finish" data-action="player-new-round" data-ei="${c.ei}">+ Круг</button>`:'';
+  // Таймер (обратный отсчёт) — справа «Дальше», как у плашки подхода: после полного таймера и обратно кнопка не пропадает
+  // (Астамур 03.12.2026). Отмечает идущий подход тем, что прошло, и ведёт дальше.
+  const live=c.down&&c.p?tdialLiveSet(c.e,c.ei,c.p,exercisePlayerStatus(c.p)):null;
+  const right=!c.down&&c.running?`<button type="button" class="floating-rest-finish" data-action="player-new-round" data-ei="${c.ei}">+ Круг</button>`
+    :Number.isInteger(live)?`<button type="button" class="floating-rest-finish" data-tdial-next="${c.ei},${live}">Дальше</button>`:'';
   return `<section class="floating-rest-pill floating-set-pill td-player-pill" role="region" tabindex="0" data-tdial-ei="${c.ei}" aria-label="${c.down?'Таймер':'Секундомер'}: ${esc(c.e.name)}" style="--rest-fill:${c.progress}%;--rest-ring:${c.progress}"><span class="floating-rest-progress" aria-hidden="true"></span><span class="wf-ring-box"><span class="wf-ring" aria-hidden="true"><svg viewBox="0 0 52 52"><circle class="wf-ring-track" cx="26" cy="26" r="23"/><circle class="wf-ring-fill" cx="26" cy="26" r="23" pathLength="100"/></svg></span><button type="button" class="floating-rest-toggle" data-action="player-toggle" data-ei="${c.ei}" aria-label="${c.running?'Пауза':'Продолжить'}">${icon(c.running?'pause':'play')}</button></span><div class="floating-rest-mid wf-mid"><label class="floating-rest-clock"><span>${c.down?'Таймер':'Секундомер'} · ${esc(c.e.name)}</span><span class="sport-metric-input"><input type="text" readonly tabindex="-1" data-tdial-pill-time value="${playerDisplay(c.value,c.down)}" aria-label="${c.down?'Осталось':'Прошло'}"></span></label></div>${right}</section>`;
 }
 // Встраивается в общий показ виджетов: подход главнее, потом таймер, потом перерыв.
@@ -11926,12 +11967,15 @@ updateFloatingSet=function(root){
   if(updateFloatingSetBeforeDial(root))return true;
   const c=tdialPlayerPillContext();
   if(!c||tdialRestVisible()){if(root.dataset.signature?.startsWith('tdial:')){root.innerHTML='';root.dataset.signature='';}return false;}
-  const signature=['tdial',c.ei,c.down,c.running].join(':');
+  const signature=['tdial',c.ei,c.down,c.running,c.down?tdialLiveSet(c.e,c.ei,c.p,exercisePlayerStatus(c.p)):''].join(':');
   if(root.dataset.signature!==signature){root.innerHTML=tdialPlayerPillMarkup(c);root.dataset.signature=signature;}
   const pill=root.querySelector('.td-player-pill');if(pill){pill.style.setProperty('--rest-fill',c.progress+'%');pill.style.setProperty('--rest-ring',String(c.progress));}
   const input=root.querySelector('[data-tdial-pill-time]');if(input)input.value=playerDisplay(c.value,c.down);
   if(typeof positionFloatingRest==='function')positionFloatingRest(root);return true;
 };
+// «Дальше» на плашке таймера — то же, что ✓ у идущего подхода: подход записан, дальше перерыв или следующий подход.
+window.addEventListener('click',event=>{const b=event.target.closest?.('[data-tdial-next]');if(!b)return;event.preventDefault();event.stopImmediatePropagation();
+  const [ei,si]=b.dataset.tdialNext.split(',').map(Number);if(toggleWorkoutSetDone(ei,si)){persist();const y=window.scrollY;render();window.scrollTo(0,y);updateFloatingRest();}},true);
 // Кнопки виджета таймера: после них обновить виджет (вид таймера закрыт).
 window.addEventListener('click',event=>{if(event.target.closest?.('.td-player-pill [data-action]'))setTimeout(()=>{persist();updateFloatingRest();},0);},true);
 // ⋯ в таймере — сразу страница настроек упражнения во весь экран; смахнул вниз — снова таймер (Астамур 28.11.2026).
@@ -12281,7 +12325,11 @@ function tpillSetSide(side){try{localStorage.setItem(TPILL_SIDE_KEY,side);}catch
 // меняются только значения (Астамур 02.12.2026: на «Подтягивании» кружок от «Прыжка» выше смотрелся чужим и мигал).
 function tpillIdleEi(prev=null){
   const w=state.active,p=w?.exercisePlayer;if(!w||(p&&!p.finished&&(p.running||p.elapsed>0)))return null;
-  if(document.querySelector('#modal-root .td-root,#modal-root .sheet')||!document.querySelector('.active-workout'))return null;
+  // Открыт таймер этого упражнения — его плашка остаётся под ним (не прячется): свернул таймер — он сжимается сразу в неё,
+  // без кружка, который потом раскрывается (Астамур 03.12.2026).
+  const open=document.querySelector('#modal-root .td-root');
+  if(open){const ei=Number(open.dataset.playerEi),e=w.exercises[ei];return e&&exerciseHasMetric(e,'seconds')?ei:null;}
+  if(document.querySelector('#modal-root .sheet')||!document.querySelector('.active-workout'))return null;
   const cards=[...document.querySelectorAll('.active-workout [data-exercise-card]')].map(card=>({card,r:card.getBoundingClientRect()})).filter(c=>c.r.height);
   const timedAt=y=>{let at=null;for(const c of cards)if(c.r.top<=y)at=c;if(!at||at.r.bottom<0)return null;
     const ei=Number(at.card.dataset.exerciseCard),e=w.exercises[ei],body=document.getElementById('exercise-body-'+ei);
