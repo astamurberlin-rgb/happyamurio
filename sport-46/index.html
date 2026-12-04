@@ -3795,7 +3795,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     const fit = inset = held && keyboardSeen() ? box : null;
     const was = beneath;
     stay = stays();
-    beneath = stay || underNow();
+    beneath = stay || keeps();
     if (was !== beneath && lowered) floor(true);   // телефон сдвинул страницу, вернуть не вышло — прежний порядок, с цветом под страницей
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (!fit) { nudge.top = nudge.bottom = 0; nudges = 0; }
@@ -3839,7 +3839,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     root.classList.toggle('happy-kb-back', !on);
     if (on) { loweredAt = performance.now(); setTimeout(schedule, GUESS_MS + 50); }
     stay = stays();
-    beneath = stay || underNow();
+    beneath = stay || keeps();
     place();
     floor(on);
     if (on) toEnd(); else unpad();
@@ -3981,11 +3981,11 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     }
     // Лист закрыли, а курсор остался в спрятанном поле (на iPhone кнопка курсор не забирает) — убираем курсор сами.
     if (!shown(field)) { field.blur(); return rest(); }
-    const seen = keyboardSeen(), early = now - tappedAt < SETTLE_MS;
+    const seen = keyboardSeen(), soon = now - tappedAt < SETTLE_MS;
     if (seen) { seenThisTime = true; if (now - tappedAt < 1500) remember(); }
     // Нижняя зона возвращается при курсоре в поле только когда странице можно верить: клавиатура была и уехала
     // (её закрыли, не убирая курсор) или страница клавиатуры видит, а эта не выехала (внешняя).
-    const gone = !seen && !early && (seenThisTime || sighted);
+    const gone = !seen && !soon && (seenThisTime || sighted);
     slide(!gone);
     if (!watch) watch = setInterval(settle, 200);
   }
@@ -4171,7 +4171,29 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   // Телефон всё-таки вытолкнул страницу до упора (низ экрана — у самого края клавиатуры): так бывает, когда к полю
   // перешли стрелками на полоске над клавиатурой, и может быть у значка на экране «Домой». Тогда раздел под клавиатурой
   // не остаётся, и действует прежний порядок: главный экран подгоняется под видимую часть, зона под ним — цвета низа фона.
-  function pushed() { return !!inset && inset.bottom < 1 && inset.top >= 1; }
+  // Считается только то, что телефон сделал сам, пока клавиатура выезжает или курсор переходит в другое поле (PUSH_MS).
+  // Позже видимую часть двигает уже палец — человек листает страницу при открытой клавиатуре, и порядок на ходу не меняем
+  // (Астамур, 04.12.2026, замеры тела в Meal: «когда прокручиваешь таблицу… часть её пропадает, потом появляется»).
+  const PUSH_MS = 1500;
+  let pushedField = null;
+  document.addEventListener('focusin', () => { pushedField = null; }, true);
+  function early() { return performance.now() - tappedAt < PUSH_MS; }   // tappedAt: курсор встал в поле или поля коснулись снова
+  function pushed() {
+    const now = !!inset && inset.bottom < 1 && inset.top >= 1;
+    if (!now) return false;
+    const field = activeEditor();
+    if (early()) pushedField = field;
+    return !!field && pushedField === field;
+  }
+  // Курсор ушёл из поля такого раздела, а клавиатура ещё уезжает: экран не сжимаем и в эти мгновения — иначе он на миг
+  // обрезается по краю клавиатуры, которой уже почти нет (тот же снимок Астамура 04.12.2026: меню вернулось, таблица
+  // обрезана посреди экрана).
+  let underHeld = false;
+  function keeps() {
+    if (underNow()) return underHeld = true;
+    if (!held || activeEditor()) underHeld = false;
+    return underHeld;
+  }
   // Телефон страницу всё-таки сдвинул, хотя его просили не подъезжать (Sport, экран тренировки и лист упражнения —
   // снимки Астамура 03.12.2026: «сдвиг 304 · снизу 0»). Возвращаем страницу на место, где она стояла до клавиатуры:
   // раздел снова лежит под клавиатурой, а строку поднимаем прокруткой внутри него. Не больше трёх раз на одно поле,
@@ -4179,7 +4201,7 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   let restY = 0, backs = 0, backFor = null;
   function back(field) {
     if (backFor !== field) { backFor = field; backs = 0; }
-    if (!inset || inset.top < 1 || backs >= 3) return;
+    if (!inset || inset.top < 1 || backs >= 3 || !early()) return;
     backs++;
     window.scrollTo(window.scrollX, restY);
     schedule();
@@ -4219,7 +4241,8 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
     unpad(scroller);
     const [top, bottom] = visible();
     // Сколько низа окна закрыто: клавиатура уже сообщила — берём её число; ещё нет — прошлую высоту (в первый раз 45 % окна).
-    const cut = inset ? inset.bottom : cutSeen || Math.round(root.clientHeight * 0.45);
+    // Видимую часть сдвинули пальцем — место снизу то же: иначе содержимое раздела прыгает на каждый сдвиг.
+    const cut = inset ? inset.top + inset.bottom : cutSeen || Math.round(root.clientHeight * 0.45);
     pad(scroller, cut);
     reveal(field, top, inset ? bottom : bottom - cut, instant);
     return true;
@@ -6105,9 +6128,9 @@ async function downloadData(){
   }catch(e){toast(e.name==='AbortError'?'Сохранение отменено':e.message)}
 }
 const sportTransferProfile=renderProfile;
-renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.8">${sportVersionFooter()}</footer>`};
+renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.10">${sportVersionFooter()}</footer>`};
 // Update 38.3: version line comes from the shared release-notes module (date, time, author of the latest entry); plain label if the module is absent.
-function sportVersionFooter(){const label='Happy Sport · Update 46.9';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
+function sportVersionFooter(){const label='Happy Sport · Update 46.10';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
 
 /* One set at a time, shared by exercise settings and workout templates. */
 const setPlanDrafts=new Map();let setPlanSerial=0;
@@ -7533,7 +7556,8 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "46.9", "date": "2026-12-04", "author": "Claude", "changes": ["Виджет калорий на главной насыщеннее: стекло тоньше, цвет фона под ним сочнее, белый текст читается лучше."]},
+const sportReleases=[{"version": "46.10", "date": "2026-12-04", "time": "16:40", "author": "Claude", "changes": ["Клавиатура: если листаешь страницу пальцем при открытой клавиатуре, лист тренировки не прыгает."]},
+ {"version": "46.9", "date": "2026-12-04", "author": "Claude", "changes": ["Виджет калорий на главной насыщеннее: стекло тоньше, цвет фона под ним сочнее, белый текст читается лучше."]},
  {"version": "46.8", "date": "2026-12-04", "author": "Claude", "changes": ["Лист тренировки: в просмотре все упражнения сразу раскрыты и только для чтения; «+ Подход», «+ Перерыв» и правка чисел — после «Редактировать».", "Фон идущей тренировки как до старта; карточки, плашка тренировки и виджеты таймеров — матовое стекло как виджет калорий, тени мягче.", "Таймер: «Дальше» на плашке не пропадает после полного отсчёта; свёрнутый таймер сразу сжимается в плашку.", "Длинное название в свёрнутой карточке упражнения стоит по центру по высоте."]},{"version": "46.7", "date": "2026-12-03", "author": "Claude", "changes": ["Птичка подхода в таймере такого же размера, как в списке тренировки.", "Время от часа пишется с часами: 15:55:47, а не 955:47; на циферблате такое время помещается в круг. Пять-шесть цифр при вводе сразу читаются с часами.", "«+ Подход» больше не переносит перерыв на новый последний подход: перерыв остаётся там, где его поставили."]},
  {"version": "46.6", "date": "2026-12-03", "author": "Claude", "changes": ["Копия Sport для работы без сети снова обновляется вместе с приложением: с версии 46.3 она оставалась прежней."]},
  {"version": "46.5", "date": "2026-12-03", "author": "Claude", "changes": ["Клавиатура на телефоне ведёт себя как в обычных чатах: экран остаётся на месте и уходит под клавиатуру, строка с полем поднимается над ней, нижнее меню на время ввода прячется.", "Лист упражнения: содержимое листается за нижним меню, кнопка внизу не закреплена.", "В листах больше нет цветной полосы над клавиатурой."]},

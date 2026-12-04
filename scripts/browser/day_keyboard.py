@@ -179,6 +179,16 @@ with sync_playwright() as p:
     note = page.evaluate(UNDER)
     check("телефон не толкнул, заметка: курсор ставит код, поле видно над клавиатурой, экран не сжат",
           "wheelNote" in note["focus"] and note["asked"] == [True] and note["field"][0] >= 0 and note["field"][1] <= 522 - 15 and note["app"] == rest["app"])
+    # Курсор ушёл, клавиатура ещё уезжает (Астамур, 04.12.2026, замеры в Meal: меню вернулось, а экран на миг обрезан по
+    # краю клавиатуры) — экран и в эти мгновения не сжимается.
+    page.evaluate("()=>{document.activeElement.blur()}")
+    leaving = []
+    for _ in range(4):
+        page.wait_for_timeout(120)
+        leaving.append(page.evaluate(UNDER))
+    check("курсор ушёл, клавиатура ещё уезжает — экран не обрезан по её краю", all(s["app"] == rest["app"] and s["frames"] == 0 for s in leaving))
+    page.evaluate("()=>__keyboard(0,0)")
+    page.wait_for_timeout(600)
     ctx.close()
 
     # ── 2. Окно просмотра Claude: страницу поднимает само приложение и ей не сообщает ──

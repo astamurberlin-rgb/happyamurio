@@ -131,7 +131,7 @@
     const fit = inset = held && keyboardSeen() ? box : null;
     const was = beneath;
     stay = stays();
-    beneath = stay || underNow();
+    beneath = stay || keeps();
     if (was !== beneath && lowered) floor(true);   // телефон сдвинул страницу, вернуть не вышло — прежний порядок, с цветом под страницей
     lost = fit ? Math.max(0, Math.round(restSafeTop - safe)) : 0;
     if (!fit) { nudge.top = nudge.bottom = 0; nudges = 0; }
@@ -175,7 +175,7 @@
     root.classList.toggle('happy-kb-back', !on);
     if (on) { loweredAt = performance.now(); setTimeout(schedule, GUESS_MS + 50); }
     stay = stays();
-    beneath = stay || underNow();
+    beneath = stay || keeps();
     place();
     floor(on);
     if (on) toEnd(); else unpad();
@@ -317,11 +317,11 @@
     }
     // Лист закрыли, а курсор остался в спрятанном поле (на iPhone кнопка курсор не забирает) — убираем курсор сами.
     if (!shown(field)) { field.blur(); return rest(); }
-    const seen = keyboardSeen(), early = now - tappedAt < SETTLE_MS;
+    const seen = keyboardSeen(), soon = now - tappedAt < SETTLE_MS;
     if (seen) { seenThisTime = true; if (now - tappedAt < 1500) remember(); }
     // Нижняя зона возвращается при курсоре в поле только когда странице можно верить: клавиатура была и уехала
     // (её закрыли, не убирая курсор) или страница клавиатуры видит, а эта не выехала (внешняя).
-    const gone = !seen && !early && (seenThisTime || sighted);
+    const gone = !seen && !soon && (seenThisTime || sighted);
     slide(!gone);
     if (!watch) watch = setInterval(settle, 200);
   }
@@ -507,7 +507,29 @@
   // Телефон всё-таки вытолкнул страницу до упора (низ экрана — у самого края клавиатуры): так бывает, когда к полю
   // перешли стрелками на полоске над клавиатурой, и может быть у значка на экране «Домой». Тогда раздел под клавиатурой
   // не остаётся, и действует прежний порядок: главный экран подгоняется под видимую часть, зона под ним — цвета низа фона.
-  function pushed() { return !!inset && inset.bottom < 1 && inset.top >= 1; }
+  // Считается только то, что телефон сделал сам, пока клавиатура выезжает или курсор переходит в другое поле (PUSH_MS).
+  // Позже видимую часть двигает уже палец — человек листает страницу при открытой клавиатуре, и порядок на ходу не меняем
+  // (Астамур, 04.12.2026, замеры тела в Meal: «когда прокручиваешь таблицу… часть её пропадает, потом появляется»).
+  const PUSH_MS = 1500;
+  let pushedField = null;
+  document.addEventListener('focusin', () => { pushedField = null; }, true);
+  function early() { return performance.now() - tappedAt < PUSH_MS; }   // tappedAt: курсор встал в поле или поля коснулись снова
+  function pushed() {
+    const now = !!inset && inset.bottom < 1 && inset.top >= 1;
+    if (!now) return false;
+    const field = activeEditor();
+    if (early()) pushedField = field;
+    return !!field && pushedField === field;
+  }
+  // Курсор ушёл из поля такого раздела, а клавиатура ещё уезжает: экран не сжимаем и в эти мгновения — иначе он на миг
+  // обрезается по краю клавиатуры, которой уже почти нет (тот же снимок Астамура 04.12.2026: меню вернулось, таблица
+  // обрезана посреди экрана).
+  let underHeld = false;
+  function keeps() {
+    if (underNow()) return underHeld = true;
+    if (!held || activeEditor()) underHeld = false;
+    return underHeld;
+  }
   // Телефон страницу всё-таки сдвинул, хотя его просили не подъезжать (Sport, экран тренировки и лист упражнения —
   // снимки Астамура 03.12.2026: «сдвиг 304 · снизу 0»). Возвращаем страницу на место, где она стояла до клавиатуры:
   // раздел снова лежит под клавиатурой, а строку поднимаем прокруткой внутри него. Не больше трёх раз на одно поле,
@@ -515,7 +537,7 @@
   let restY = 0, backs = 0, backFor = null;
   function back(field) {
     if (backFor !== field) { backFor = field; backs = 0; }
-    if (!inset || inset.top < 1 || backs >= 3) return;
+    if (!inset || inset.top < 1 || backs >= 3 || !early()) return;
     backs++;
     window.scrollTo(window.scrollX, restY);
     schedule();
@@ -555,7 +577,8 @@
     unpad(scroller);
     const [top, bottom] = visible();
     // Сколько низа окна закрыто: клавиатура уже сообщила — берём её число; ещё нет — прошлую высоту (в первый раз 45 % окна).
-    const cut = inset ? inset.bottom : cutSeen || Math.round(root.clientHeight * 0.45);
+    // Видимую часть сдвинули пальцем — место снизу то же: иначе содержимое раздела прыгает на каждый сдвиг.
+    const cut = inset ? inset.top + inset.bottom : cutSeen || Math.round(root.clientHeight * 0.45);
     pad(scroller, cut);
     reveal(field, top, inset ? bottom : bottom - cut, instant);
     return true;
