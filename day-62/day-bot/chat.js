@@ -1254,6 +1254,233 @@
     return false;
   }
 
+  /* Сводка за период и сравнение дней (Астамур, 04.12.2026): только чтение, сухие цифры из записей, без оценок.
+     «На этой неделе» — с понедельника по сегодня, «за неделю» — последние 7 дней. Период всегда в ответе. */
+  function periodAsk(answer) {
+    const P = DayScaleWords.period, clean = DaySpeech.clean;
+    const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    const today = isoOf(new Date());
+    const shift = (iso, n) => { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return isoOf(d); };
+    const days = (from, to) => { const out = []; for (let d = from; d <= to; d = shift(d, 1)) out.push(d); return out; };
+    const weekday = iso => new Date(iso + 'T12:00:00').getDay();
+    const monday = iso => shift(iso, -((weekday(iso) + 6) % 7));
+    const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+    const SHORT = ['вс','пн','вт','ср','чт','пт','сб'], WD = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+    const plural = (n, f) => { const a = n % 10, b = n % 100; return f[a === 1 && b !== 11 ? 0 : a >= 2 && a <= 4 && (b < 10 || b >= 20) ? 1 : 2]; };
+    const count = n => n + ' ' + plural(n, ['отметка','отметки','отметок']);
+    const dayWord = n => plural(n, ['день','дня','дней']);
+    const span = (a, b) => {
+      if (a === b) return ruDate(a);
+      const [ya, ma, da] = a.split('-').map(Number), [yb, mb, db] = b.split('-').map(Number);
+      return ya === yb && ma === mb ? da + '–' + db + ' ' + MONTHS[mb - 1] : ruDate(a) + ' – ' + ruDate(b);
+    };
+    const cap = s => s[0].toLocaleUpperCase('ru') + s.slice(1);
+    const has = (text, list) => list.find(x => (' ' + text + ' ').includes(' ' + x + ' '));
+    const cut = (text, part) => (' ' + text + ' ').replace(' ' + part + ' ', ' ').trim();
+    // Одно слово в другой форме: «энергией» = «Энергия», «работал» = «Работа».
+    const word = (a, b) => {
+      if (a === b) return true;
+      if (Math.min(a.length, b.length) < 4) return false;
+      let n = 0; while (n < a.length && a[n] === b[n]) n++;
+      return n >= Math.max(a.length, b.length) - 2;
+    };
+    const mentions = (text, name) => {
+      const said = text.split(' ');
+      return clean(name).split(' ').filter(w => w.length >= 4).some(w => said.some(t => word(t, w)));
+    };
+    const metricIn = text => DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => mentions(text, n))) || null;
+    const allTags = () => [...new Set([...(DB.tags || []), ...DB.sections.flatMap(s => s.tags || []), ...(DayChatMarks.current().tags || [])])];
+    const tagIn = text => allTags().find(t => mentions(text, t) || (DayScaleWords.tags.forms[clean(t)] || []).some(f => (' ' + text + ' ').includes(' ' + f + ' '))) || null;
+
+    // Записи дня: шкалы по порядку, теги, нажатия, минуты.
+    const marks = (date, metric) => DayChatMarks.allMarks(date).filter(r => !metric || r.metric.k === metric.k).reverse()
+      .map(r => ({...r, label:jWord(markM(r.metric, date), r.value)}));
+    const tagsOn = date => new Set(DayChatMarks.tagsOf(date).map(r => r.tag));
+    const entry = date => { const e = DB.days[date] || {}; return {...e, screen:e.screen || {}}; };
+    const taps = (date, c) => tapTotal(DB.days[date] || {}, c.k);
+    const minutes = (date, c) => { const v = cntVal(entry(date), c.k); return Number.isFinite(v) ? v : 0; };
+    const top = labels => {
+      const n = new Map(); for (const l of labels) n.set(l, (n.get(l) || 0) + 1);
+      const max = Math.max(...n.values()), win = [...n].filter(([, v]) => v === max).map(([l]) => '«' + l + '»');
+      return {text:win.join(' и '), full:win.join(' и ') + ': ' + (win.length > 1 ? 'по ' : '') + max + ' из ' + labels.length};
+    };
+
+    const often = ls => (ls.length > 1 ? ', чаще ' : ', ') + top(ls).text;
+
+    function periodOf(text) {
+      let x;
+      if ((x = has(text, P.month))) return {from:shift(today, -29), to:today, kind:'month', said:x, name:'месяц'};
+      if ((x = has(text, P.sevenDays))) return {from:shift(today, -6), to:today, kind:'week', said:x, name:'последние 7 дней'};
+      if ((x = has(text, P.lastWeek))) { const m = shift(monday(today), -7); return {from:m, to:shift(m, 6), kind:'week', said:x, name:'прошлая неделя'}; }
+      if ((x = has(text, P.thisWeek))) return {from:monday(today), to:today, kind:'week', said:x, name:'эта неделя'};
+      return null;
+    }
+    function dayOf(text) {
+      text = text.trim();
+      if (P.today.includes(text)) return {date:today, name:'сегодня'};
+      if (P.yesterday.includes(text)) return {date:shift(today, -1), name:'вчера'};
+      if (P.beforeYesterday.includes(text)) return {date:shift(today, -2), name:'позавчера'};
+      const m = P.weekday.exec(text);
+      if (!m) return null;
+      const wd = WD.indexOf(m[2].replace(/у$/u, 'а'));
+      if (wd < 0) return null;
+      let date;
+      if (m[1]) date = shift(shift(monday(today), -7), (wd + 6) % 7);
+      else { date = shift(today, -1); while (weekday(date) !== wd) date = shift(date, -1); }
+      return {date, name:ruDate(date)};
+    }
+
+    // Шкала за период: неделя — по дням, месяц — по неделям.
+    function scaleSpan(metric, p) {
+      const list = days(p.from, p.to), labels = d => marks(d, metric).map(r => r.label);
+      const all = list.flatMap(labels), head = metric.t + ', ' + span(p.from, p.to) + ': ';
+      if (!all.length) return head + 'отметок нет.';
+      const parts = [];
+      if (p.kind === 'month') {
+        for (let i = 0; i < list.length; i += 7) {
+          const chunk = list.slice(i, i + 7), ls = chunk.flatMap(labels);
+          parts.push(span(chunk[0], chunk.at(-1)) + ' — ' + (ls.length ? count(ls.length) + often(ls) : 'нет отметок'));
+        }
+      } else for (const d of list) parts.push(SHORT[weekday(d)] + ' — ' + (labels(d).join(', ') || 'нет отметок'));
+      return head + parts.join(' · ') + (all.length > 1 ? '. Чаще всего ' + top(all).full : '') + '.';
+    }
+    // По строке на шкалу, тег и счётчик.
+    function overview(p) {
+      const list = days(p.from, p.to), lines = [];
+      for (const metric of DB.metrics) {
+        const ls = list.flatMap(d => marks(d, metric).map(r => r.label));
+        if (ls.length) lines.push(metric.t + ' — ' + count(ls.length) + often(ls));
+      }
+      const tagDays = new Map();
+      for (const d of list) for (const t of tagsOn(d)) tagDays.set(t, (tagDays.get(t) || 0) + 1);
+      for (const [t, n] of tagDays) lines.push(t + ' — ' + n + ' ' + dayWord(n) + ' из ' + list.length);
+      for (const c of DB.taps) { const n = list.reduce((s, d) => s + taps(d, c), 0); if (n) lines.push(c.t + ' — ' + n); }
+      for (const c of DB.counters || []) { const n = list.reduce((s, d) => s + minutes(d, c), 0); if (n) lines.push(c.t + ' — ' + durRu(n)); }
+      return lines.length ? cap(p.kind === 'month' ? 'месяц' : 'неделя') + ', ' + span(p.from, p.to) + ':\n' + lines.join('\n') : 'За ' + span(p.from, p.to) + ' отметок нет.';
+    }
+    function compareDays(a, b) {
+      const lines = [];
+      for (const metric of DB.metrics) {
+        const la = marks(a.date, metric).at(-1)?.label, lb = marks(b.date, metric).at(-1)?.label;
+        if (la || lb) lines.push(metric.t + ': ' + a.name + ' — ' + (la || 'нет') + ', ' + b.name + ' — ' + (lb || 'нет'));
+      }
+      const ta = tagsOn(a.date), tb = tagsOn(b.date);
+      for (const t of new Set([...ta, ...tb])) lines.push(t + ': ' + a.name + ' — ' + (ta.has(t) ? 'да' : 'нет') + ', ' + b.name + ' — ' + (tb.has(t) ? 'да' : 'нет'));
+      for (const c of DB.taps) { const x = taps(a.date, c), y = taps(b.date, c); if (x || y) lines.push(c.t + ': ' + a.name + ' ' + x + ', ' + b.name + ' ' + y); }
+      for (const c of DB.counters || []) { const x = minutes(a.date, c), y = minutes(b.date, c); if (x || y) lines.push(c.t + ': ' + a.name + ' ' + (x ? durRu(x) : '0') + ', ' + b.name + ' ' + (y ? durRu(y) : '0')); }
+      const head = cap(a.name) + (a.name === ruDate(a.date) ? '' : ' (' + ruDate(a.date) + ')') + ' и ' + b.name + (b.name === ruDate(b.date) ? '' : ' (' + ruDate(b.date) + ')');
+      return lines.length ? head + ':\n' + lines.join('\n') : head + ': отметок нет.';
+    }
+    function compareSpans(a, b) {
+      const la = days(a.from, a.to), lb = days(b.from, b.to), lines = [];
+      const scale = (list, m) => { const ls = list.flatMap(d => marks(d, m).map(r => r.label)); return ls.length ? count(ls.length) + often(ls) : 'нет отметок'; };
+      for (const m of DB.metrics) {
+        if (![...la, ...lb].some(d => marks(d, m).length)) continue;
+        lines.push(m.t + ': ' + a.name + ' — ' + scale(la, m) + '; ' + b.name + ' — ' + scale(lb, m));
+      }
+      const tagDays = list => { const n = new Map(); for (const d of list) for (const t of tagsOn(d)) n.set(t, (n.get(t) || 0) + 1); return n; };
+      const ta = tagDays(la), tb = tagDays(lb);
+      for (const t of new Set([...ta.keys(), ...tb.keys()])) { const x = ta.get(t) || 0, y = tb.get(t) || 0; lines.push(t + ': ' + a.name + ' — ' + x + ' ' + dayWord(x) + ', ' + b.name + ' — ' + y + ' ' + dayWord(y)); }
+      for (const c of DB.taps) { const x = la.reduce((s, d) => s + taps(d, c), 0), y = lb.reduce((s, d) => s + taps(d, c), 0); if (x || y) lines.push(c.t + ': ' + a.name + ' ' + x + ', ' + b.name + ' ' + y); }
+      for (const c of DB.counters || []) { const x = la.reduce((s, d) => s + minutes(d, c), 0), y = lb.reduce((s, d) => s + minutes(d, c), 0); if (x || y) lines.push(c.t + ': ' + a.name + ' ' + (x ? durRu(x) : '0') + ', ' + b.name + ' ' + (y ? durRu(y) : '0')); }
+      const head = cap(a.name) + ' (' + span(a.from, a.to) + ') и ' + b.name + ' (' + span(b.from, b.to) + ')';
+      return lines.length ? head + ':\n' + lines.join('\n') : head + ': отметок нет.';
+    }
+    // Последний день с тегом или отметкой шкалы, не дальше года назад.
+    const lastDay = (has, from = today) => { for (let d = from, i = 0; i < 400; d = shift(d, -1), i++) if (has(d)) return d; return null; };
+
+    let m = P.compare.exec(spoken);
+    if (m) {
+      const a = dayOf(m[1]), b = dayOf(m[2]);
+      if (a && b) { bubble(compareDays(a, b)); return true; }
+      const pa = periodOf(m[1]), pb = periodOf(m[2]);
+      if (pa && pb) { bubble(compareSpans(pa, pb)); return true; }
+      return false;
+    }
+    m = P.last.exec(spoken);
+    if (m) {
+      const tag = tagIn(m[1]), metric = !tag && metricIn(m[1]);
+      if (tag) {
+        const d = lastDay(x => tagsOn(x).has(tag));
+        if (!d) { bubble('Отметок «' + tag + '» пока нет.'); return true; }
+        const row = DayChatMarks.tagsOf(d).filter(r => r.tag === tag).at(-1);
+        bubble(tag + ' — ' + (d === today ? 'сегодня' : ruDate(d)) + ', «' + row.section.t + '».');
+        return true;
+      }
+      if (metric) {
+        const d = lastDay(x => marks(x, metric).length);
+        if (!d) { bubble('Отметок «' + metric.t + '» пока нет.'); return true; }
+        const row = marks(d, metric).at(-1);
+        bubble(metric.t + ' — ' + (d === today ? 'сегодня' : ruDate(d)) + ', «' + row.section.t + '»: ' + row.label + '.');
+        return true;
+      }
+      return false;
+    }
+    m = P.streak.exec(spoken);
+    if (m) {
+      const tag = tagIn(m[1]), metric = !tag && metricIn(m[1]);
+      if (!tag && !metric) return false;
+      const name = tag || metric.t, on = d => tag ? tagsOn(d).has(tag) : marks(d, metric).length > 0;
+      const end = on(today) ? today : shift(today, -1);
+      let n = 0, start = end;
+      while (on(start) && n < 400) { n++; start = shift(start, -1); }
+      start = shift(start, 1);
+      if (!n) {
+        const last = lastDay(on, shift(today, -2));
+        bubble(name + ': вчера и сегодня не отмечено.' + (last ? ' Последний раз — ' + ruDate(last) + '.' : ''));
+        return true;
+      }
+      const [, ma, da] = start.split('-').map(Number), [, mb] = end.split('-').map(Number);
+      const range = n === 1 ? ruDate(end) : ma === mb ? 'с ' + da + ' по ' + ruDate(end) : 'с ' + ruDate(start) + ' по ' + ruDate(end);
+      bubble(name + ' — ' + n + ' ' + dayWord(n) + ' подряд, ' + range + '.' + (end === today ? '' : ' Сегодня ещё нет.'));
+      return true;
+    }
+    m = P.dayAsk.exec(spoken);
+    if (m) {
+      const d = dayOf(m[1]);
+      if (!d || d.date === today) return false;
+      const text = todayMarks(d.date, {});
+      bubble(text.startsWith('За сегодня') ? 'За ' + ruDate(d.date) + ' отметок нет.' : text);
+      return true;
+    }
+    m = P.overview.exec(spoken);
+    if (m) {
+      const month = (m[1] || m[2] || m[3]).startsWith('месяц');
+      bubble(overview(month ? {from:shift(today, -29), to:today, kind:'month'} : {from:monday(today), to:today, kind:'week'}));
+      return true;
+    }
+    const p = periodOf(spoken);
+    if (!p) return false;
+    const rest = cut(spoken, p.said);
+    m = P.howMuch.exec(rest);
+    if (m) {
+      const text = m[1], list = days(p.from, p.to);
+      const tap = DB.taps.find(c => mentions(text, c.t)), timed = !tap && (DB.counters || []).find(c => mentions(text, c.t));
+      if (tap) {
+        const per = list.map(d => taps(d, tap)), sum = per.reduce((s, x) => s + x, 0), on = per.filter(Boolean).length;
+        bubble(tap.t + ', ' + span(p.from, p.to) + ': ' + (sum ? sum + ', в ' + on + ' ' + plural(on, ['дне','днях','днях']) + ' из ' + list.length + '.' : 'не отмечено.'));
+        return true;
+      }
+      if (timed) {
+        const sum = list.reduce((s, d) => s + minutes(d, timed), 0);
+        bubble(timed.t + ', ' + span(p.from, p.to) + ': ' + (sum ? durRu(sum) : 'не отмечено') + '.');
+        return true;
+      }
+      return false;
+    }
+    m = P.howScale.exec(rest);
+    if (!m) return false;
+    const metric = metricIn(m[1]);
+    if (metric) { bubble(scaleSpan(metric, p)); return true; }
+    if (m[1].split(' ').some(w => P.sleep.includes(w))) {
+      const scales = P.sleepScales.map(k => DB.metrics.find(x => x.k === k)).filter(Boolean);
+      if (!scales.length) return false;
+      ask('Шкалы «Сон» нет. Есть ' + scales.map(x => '«' + x.t + '»').join(' и ') + '.', scales.map(x => ({name:x.t, run:() => bubble(scaleSpan(x, p))})));
+      return true;
+    }
+    return false;
+  }
+
   /* Поменять настройки из чата, шаг 1 (Астамур, 04.12.2026): переименовать шкалу и тег, убрать их из раздела,
      спросить, какие шкалы в разделе и какие подписи у шкалы. Раздел переименовать пока нельзя. Прошлые отметки остаются. */
   function settings(answer) {
@@ -1819,6 +2046,7 @@
     }
     if (!chosen) {
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (newScale(answer)) return; } catch (e) { bubble(e.message); return; }
