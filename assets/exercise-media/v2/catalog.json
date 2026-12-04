@@ -21,15 +21,20 @@
   {
    "id": "barbell-back-squat",
    "cover": {
-    "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "status": "frame",
+    "file": "barbell-back-squat/cover.jpg",
+    "fromVideoSec": 2,
+    "size": "512x512"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "ready",
     "file": "barbell-back-squat/video.mp4",
     "license": "ymove-free",
-    "sourceUrl": "https://ymove.app/mkt/tim-barbell-back-squat.mp4"
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-back-squat.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 14,
+    "receivedFrom": "Астамур, 04.12.2026"
    }
   },
   {
