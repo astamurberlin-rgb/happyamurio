@@ -145,7 +145,7 @@ function bindKeyboard(){
 }
 function sheet(o){
  o=o||{};const host=mount();bindKeyboard();blur();
- const layer=doc.createElement('div');layer.className='hs-sheet-layer';
+ const layer=doc.createElement('div');layer.className='hs-sheet-layer';layer.setAttribute('data-happy-kb-own','');   // лист сам встаёт над клавиатурой (bindKeyboard)
  layer.innerHTML='<div class="hs-backdrop"></div><div class="hs-sheet" role="dialog" aria-modal="true"><div class="hs-handle-zone"><div class="hs-handle"></div></div>'+
   '<div class="hs-sheet-head"><h2 class="hs-sheet-title">'+esc(o.title||'')+'</h2>'+(o.description?'<p class="hs-sheet-desc">'+esc(o.description)+'</p>':'')+'</div>'+
   '<div class="hs-sheet-body"></div></div>';
