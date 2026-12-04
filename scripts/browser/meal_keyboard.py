@@ -497,7 +497,28 @@ with sync_playwright() as p:
     check("замеры тела: курсор ставит код, строка с полем поднята над клавиатурой прокруткой внутри экрана, меню скрыто",
           typing["asked"] == [True] and typing["field"] and typing["field"][0] >= 0 and typing["field"][1] <= 522 - 15
           and typing["scroll"] > rest["scroll"] and typing["dock"] == "hidden")
-    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    # Астамур, 04.12.2026, с iPhone: «когда прокручиваешь таблицу, когда открыта клавиатура… часть её пропадает, потом
+    # появляется». Палец сдвигает видимую часть уже после того, как клавиатура встала: порядок на ходу не меняется —
+    # экран не сжимается, место снизу то же. И когда курсор ушёл, а клавиатура ещё уезжает, экран по её краю не обрезан.
+    WRAP = "()=>{const w=document.querySelector('.hm-grid-wrap');return [w.style.paddingBottom,w.scrollHeight]}"
+    room = page.evaluate(WRAP)
+    page.wait_for_timeout(1700)                                   # клавиатура давно встала
+    moved = []
+    for top in (60, 200, 330, 120, 0):
+        page.evaluate("t=>__keyboard(330,t)", top)
+        page.wait_for_timeout(150)
+        moved.append([page.evaluate(UNDER), page.evaluate(WRAP)])
+    out["measure_pan"] = [[m[0]["app"], m[0]["frames"], m[1]] for m in moved]
+    check("замеры тела: видимую часть сдвигают пальцем — экран не сжимается, таблица не обрезается, место снизу то же",
+          all(m[0]["app"] == rest["app"] and m[0]["frames"] == 0 and not m[0]["strip"] and m[1] == room for m in moved))
+    page.evaluate("()=>{document.activeElement.blur()}")          # курсор ушёл, клавиатура ещё на экране
+    leaving = []
+    for _ in range(4):
+        page.wait_for_timeout(120)
+        leaving.append(page.evaluate(UNDER))
+    check("замеры тела: курсор ушёл, клавиатура ещё уезжает — экран не обрезан по её краю",
+          all(s["app"] == rest["app"] and s["frames"] == 0 for s in leaving))
+    page.evaluate("()=>__keyboard(0,0)")
     page.wait_for_timeout(1500)
     after = page.evaluate(UNDER)
     check("замеры тела: клавиатура ушла — место снизу как было, меню на месте", after["room"] == rest["room"] and after["dock"] == "visible")
