@@ -1,0 +1,146 @@
+{
+ "schema": "happy.exercise-media.v2",
+ "generated": "2026-12-04",
+ "about": "Видео и обложки упражнений. Вставлять в приложение можно только то, у чего есть license из списка licenses.",
+ "licenses": {
+  "ymove-free": {
+   "owner": "Your Move (YMove)",
+   "credit": "Exercise video by Your Move",
+   "creditUrl": "https://ymove.app",
+   "where": "подпись у видео и на экране авторов",
+   "allowed": "в приложении, в том числе платном",
+   "forbidden": "продавать ролики отдельно",
+   "terms": "../licenses/ymove-free-videos-terms-2026-11-19.pdf",
+   "page": "https://ymove.app/free-exercise-videos"
+  }
+ },
+ "placeholder": {
+  "cover": "placeholder.png"
+ },
+ "items": [
+  {
+   "id": "barbell-back-squat",
+   "cover": {
+    "status": "frame",
+    "file": "barbell-back-squat/cover.jpg",
+    "fromVideoSec": 2,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "barbell-back-squat/video.mp4",
+    "license": "ymove-free",
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-back-squat.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 14,
+    "receivedFrom": "Астамур, 04.12.2026"
+   }
+  },
+  {
+   "id": "barbell-front-squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-deadlift",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "barbell-deadlift/video.mp4",
+    "license": "ymove-free",
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-deadlift.mp4"
+   }
+  },
+  {
+   "id": "barbell-sumo-deadlift",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-rdl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-hip-thrust",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-bench-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "barbell-bench-press/video.mp4",
+    "license": "ymove-free",
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-bench-press.mp4"
+   }
+  },
+  {
+   "id": "barbell-incline-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-close-grip-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-overhead-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "ez-triceps-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "trap-bar-deadlift",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  }
+ ]
+}
