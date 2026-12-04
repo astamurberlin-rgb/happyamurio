@@ -1,7 +1,7 @@
 {
   "day": {
     "entry": "day-62/index.html",
-    "version": "62.12",
+    "version": "62.13",
     "sharedDirectory": "day-62/shared",
     "links": {
       "meal": "meal-34/",
@@ -13,7 +13,7 @@
       "version": "61.24",
       "sourceCommit": "87dafacbab066738c6419ac2e160413f61fba198"
     },
-    "name": "Happy Day · Update 62.12",
+    "name": "Happy Day · Update 62.13",
     "settingsSections": [
       "account",
       "links",
@@ -26,8 +26,8 @@
   },
   "meal": {
     "entry": "meal-34/index.html",
-    "version": "34.54",
-    "name": "Happy Meal · Update 34.54",
+    "version": "34.56",
+    "name": "Happy Meal · Update 34.56",
     "sharedDirectory": "meal-34/shared",
     "settingsSections": [
       "account",

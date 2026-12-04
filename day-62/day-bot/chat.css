@@ -22,3 +22,5 @@
 
 /* 01.12.2026 (Астамур): меню при клавиатуре скрыто (общий shared/happy-keyboard.js) — строка ввода встаёт прямо над клавиатурой, без пустого места под меню */
 html.happy-kb .dc-screen{padding-bottom:var(--happy-space-12)}
+.dc-home{margin:0 0 var(--happy-space-12);font-size:var(--happy-type-button-size);color:var(--happy-ink)}
+.dc-home[hidden]{display:none}

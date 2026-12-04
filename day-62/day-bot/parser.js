@@ -131,7 +131,7 @@ const DaySpeech=(()=>{
     }
     return null;
   }
-  function parse(raw,sections,current,metrics,w,{yesterday=false,selected=null}={}){
+  function parse(raw,sections,current,metrics,w,{yesterday=false,selected=null,home=null}={}){
     if(/[?«»"]/u.test(raw)||w.blocked.test(clean(raw))||w.replies.includes(clean(raw)))return {};
     const correction=raw.toLowerCase().split(w.correction);
     if(correction.length>2)return {};
@@ -150,7 +150,8 @@ const DaySpeech=(()=>{
     if(!parts.length)return {};
     const explicitNow = w.now.some(hint=>has(clean(raw),hint));
     const unqualified = !selected && !targets.length && !explicitNow;
-    let section = selected || targets[0] || (yesterday ? null : current);
+    // home — раздел, из которого открыт чат: без раздела во фразе пишем туда, «сейчас» во фразе — в «Сейчас».
+    let section = selected || targets[0] || (explicitNow && !yesterday ? current : home || (yesterday ? null : current));
     if (unqualified && parts.length === 1 && correction.length === 1) {
       const phrase = parts[0];
       const global = interpret(phrase,{scales:metrics.map(m=>m.k)},metrics,w);

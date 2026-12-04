@@ -114,7 +114,7 @@ const DayChatText = (() => {
     return true;
   }
 
-  function handle(raw, ask, bubble, prior, chosen, button) {
+  function handle(raw, ask, bubble, prior, chosen, button, home = null) {
     const p = read(raw);
     if (!p) {
       if (answer(raw, bubble)) return true;
@@ -126,7 +126,9 @@ const DayChatText = (() => {
       return true;
     }
     const ui = {ask, bubble, button};
-    const day = dayOf(p, new Date());
+    // Чат открыт из раздела (03.12.2026): без названного дня — день раздела; «заметка: …» — заметка этого раздела.
+    const unsaid = ![p.preDay, p.dayText].some(t => t && t.trim());
+    const day = home && unsaid ? {iso:home.date} : dayOf(p, new Date());
     if (day.message) { bubble(day.message); return true; }
     const date = day.iso;
     const blocked = DayChatMarks.available(date);
@@ -176,6 +178,10 @@ const DayChatText = (() => {
         else bubble('Такого раздела нет. Ничего не записано.');
       });
       return true;
+    }
+    if (home?.key && date === home.date && !/заметк[уаи]\s+дня/iu.test(raw)) {
+      const section = DayChatMarks.sections(date).find(s => s.k === home.key);
+      if (section) { withText({kind:'section', date, section}); return true; }
     }
     withText({kind:'note', date});
     return true;
