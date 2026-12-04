@@ -63,9 +63,9 @@
     }
   }
 
-  function offerNote(name, date, answer, done, prompt = 'В твоих разделах нет шкалы «' + name + '». Сохранить фразу в заметку дня?') {
+  function offerNote(name, date, answer, done, prompt = 'В твоих разделах нет шкалы «' + name + '». Сохранить фразу в заметку дня?', first = []) {
     const owner = DayData.account.current()?.uid;
-    ask(ruDate(date) + ' · ' + prompt, [
+    ask(ruDate(date) + ' · ' + prompt, [...first,
       {name:'В заметку дня',run:() => {
         if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
         DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble, null, null, button);
@@ -860,7 +860,26 @@
         return;
       }
       const activity = DayQuantity.missingActivity(answer,DB.counters,sections);
-      if (activity) { offerNote(activity,date,original,done,'Тега с временем «' + activity + '» нет. В заметку дня?'); return; }
+      if (activity) {
+        // Новый тег с временем (Астамур, 04.12.2026): создать и сразу записать минуты; одна «Отменить» убирает и то, и другое.
+        const probe = DayQuantity.duration(answer,[...DB.counters,{k:'?',t:activity}],sections)?.find(x => x.counter.k === '?');
+        if (!probe) { offerNote(activity,date,original,done,'Тега с временем «' + activity + '» нет. В заметку дня?'); return; }
+        offerNote(activity,date,original,done,'Тега с временем «' + activity + '» нет. Создать и записать ' + durRu(probe.minutes) + '?',[{name:'Создать «' + activity + '»',run:() => {
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          const made = DayChatMarks.createCounter('time',activity);
+          let receipt;
+          try { receipt = DayChatMarks.addDuration(date,made.counter,probe.minutes,owner,{s:probe.s,e:probe.e}); }
+          catch (e) { made.undo(); throw e; }
+          lastSaved = {kind:'time', date, counter:{...made.counter}, total:receipt.total};
+          const box = bubble('Создал «' + activity + '» на главной. Записано: ' + activity + ' +' + durRu(probe.minutes) + '.');
+          button(box,'Отменить',() => {
+            try { receipt.undo(); made.undo(); box.textContent = 'Отменено · «' + activity + '» больше нет на главной'; }
+            catch (e) { bubble(e.message); }
+          });
+          done();
+        }}]);
+        return;
+      }
     }
 
     function offerSections(metricName, eligible, from = null, metricKey = null) {
@@ -1249,6 +1268,96 @@
       lines(box, off, 'Снято: ');
       lines(box, on, 'Отмечено: ');
       undoButton(box, receipts, 'Отменено · ' + ruDate(date));
+      return true;
+    }
+    return false;
+  }
+
+  /* Новый счётчик и тег с временем из чата (Астамур, 04.12.2026). Названия форм — из словаря; нет в словаре — спросить.
+     Таймера в Day пока нет: на «засекай» честно сказать и предложить записывать время словами. */
+  function counterAdd(answer) {
+    const W = DayScaleWords.counterAdd, S = DayScaleWords.settings, clean = DaySpeech.clean;
+    const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    const owner = DayData.account.current()?.uid, date = todayISO();
+    const same = run => () => { if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.'); run(); };
+    const cap = t => t[0].toLocaleUpperCase('ru') + t.slice(1);
+    const word = (a, b) => {
+      if (a === b) return true;
+      if (Math.min(a.length, b.length) < 4) return false;
+      let n = 0; while (n < a.length && a[n] === b[n]) n++;
+      return n >= Math.max(a.length, b.length) - 2;
+    };
+    const listOf = kind => kind === 'time' ? DB.counters || [] : DB.taps;
+    const existing = (kind, text) => {
+      const said = clean(text).split(' ');
+      return listOf(kind).find(c => clean(c.t) === clean(text) || clean(c.t).split(' ').some(w => w.length >= 4 && said.some(x => word(x, w)))) || null;
+    };
+    const kindName = kind => kind === 'time' ? 'Тег с временем' : 'Счётчик';
+    const already = (kind, c) => {
+      const say = W.already[clean(c.t)];
+      bubble(kindName(kind) + ' «' + c.t + '» уже есть.' + (say ? ' Говори, например: «' + say + '».' : ''));
+    };
+    const create = (kind, name) => {
+      const made = DayChatMarks.createCounter(kind, name), say = W.say[clean(name)];
+      const box = bubble((kind === 'time' ? 'Создал «' : 'Создал счётчик «') + name + '» на главной.' + (say ? ' Говори, например: «' + say + '».' : ''));
+      button(box, 'Отменить', () => {
+        try { made.undo(); box.textContent = 'Отменено · «' + name + '» больше нет на главной'; }
+        catch (e) { bubble(e.message); }
+      });
+    };
+    const start = (kind, name) => { const old = existing(kind, name); if (old) already(kind, old); else create(kind, name); };
+    const askName = kind => {
+      ask('Как назвать ' + (kind === 'time' ? 'тег с временем' : 'счётчик') + '? Напиши или продиктуй.', [{name:'Не надо', run:() => bubble('Хорошо, ничего не создаю.')}]);
+      pending.flow = true;
+      pending.reply = text => {
+        const said = clean(text);
+        if (S.keep.includes(said)) { pending = null; bubble('Хорошо, ничего не создаю.'); return true; }
+        if (!said || said.split(' ').length > 4 || /\?/u.test(text) || S.notName.includes(said.split(' ')[0])) return false;
+        pending = null; same(() => start(kind, W.names[said] || cap(text.trim().replace(/[.!]+$/u, ''))))(); return true;
+      };
+    };
+
+    for (const [kind, re] of [['tap', W.tap], ['time', W.time]]) {
+      const m = re.exec(spoken);
+      if (!m) continue;
+      if (!m[1]) { askName(kind); return true; }
+      const old = existing(kind, m[1]) || (W.names[m[1]] && existing(kind, W.names[m[1]]));
+      if (old) { already(kind, old); return true; }
+      if (W.names[m[1]]) { same(() => create(kind, W.names[m[1]]))(); return true; }
+      askName(kind);
+      return true;
+    }
+    let m = W.timer.exec(spoken);
+    if (m) {
+      const name = W.names[m[1]] || null, old = existing('time', m[1]) || (name && existing('time', name));
+      const say = W.say[clean(old?.t || name || '')] || 'читал полчаса';
+      if (old || !name) { bubble('Секундомера у меня нет. Время записывай словами, например: «' + say + '».'); return true; }
+      ask('Секундомера у меня нет. Создать «' + name + '», чтобы записывать время словами: «' + say + '»?', [
+        {name:'Создать «' + name + '»', run:same(() => create('time', name))},
+        {name:'Не надо', run:() => bubble('Хорошо, ничего не создаю.')}
+      ]);
+      return true;
+    }
+    for (const entry of W.missing) {
+      m = entry.re.exec(spoken);
+      if (!m || existing('tap', entry.name)) continue;
+      const n = m[1] ? DayQuantity.number(m[1]) : 1;
+      if (!Number.isInteger(n) || n < 1) return false;
+      ask('Счётчика «' + entry.name + '» нет. Создать и прибавить ' + n + '?', [
+        {name:'Создать «' + entry.name + '»', run:same(() => {
+          const made = DayChatMarks.createCounter('tap', entry.name);
+          DayChatMarks.addQuantity(date, {...made.counter}, n, owner).then(receipt => {
+            lastSaved = {kind:'tap', date, counter:{...made.counter}, count:n, total:receipt.total};
+            const box = bubble('Создал счётчик «' + entry.name + '» на главной. Сохранено · ' + entry.name + ' +' + n + ' · стало ' + receipt.total);
+            button(box, 'Отменить', async () => {
+              try { await receipt.undo(); made.undo(); box.textContent = 'Отменено · «' + entry.name + '» больше нет на главной'; }
+              catch (e) { bubble(e.message); }
+            });
+          }, e => { try { made.undo(); } catch (x) { /* счётчик уже изменён */ } bubble(e.message + ' Фраза осталась в чате.'); });
+        })},
+        {name:'В заметку дня', run:same(() => DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble, null, null, button))},
+        {name:'Не надо', run:() => bubble('Хорошо, фраза осталась в чате.')}
+      ]);
       return true;
     }
     return false;
@@ -2047,6 +2156,7 @@
     if (!chosen) {
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (counterAdd(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (newScale(answer)) return; } catch (e) { bubble(e.message); return; }

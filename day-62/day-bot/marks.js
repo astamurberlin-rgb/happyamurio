@@ -614,6 +614,22 @@ const DayChatMarks = (() => {
     if (taken(name)) throw Error('«' + name + '» уже есть.');
     return changeSettings(['metrics'], () => { DB.metrics.find(m => m.k === key).t = name; });
   }
+  /* Новый счётчик (сколько раз) или тег с временем (сколько минут) из чата, как «＋» на главной (Астамур, 04.12.2026). */
+  const redraw = () => {
+    for (const name of ['renderTaps', 'renderCounters', 'renderDay', 'renderLinks']) {
+      if (typeof globalThis[name] === 'function') try { globalThis[name](); } catch (e) { /* экран обновится при следующем открытии */ }
+    }
+  };
+  function createCounter(kind, name) {
+    const t = String(name || '').trim().slice(0, 40);
+    if (!t) throw Error('Нет названия.');
+    const field = kind === 'time' ? 'counters' : 'taps';
+    if ((DB[field] || []).some(c => String(c.t).toLowerCase() === t.toLowerCase())) throw Error('«' + t + '» уже есть.');
+    const counter = kind === 'time' ? {k:'n' + Date.now(), t, max:4} : {k:'p' + Date.now().toString(36), t, step:1};
+    const receipt = changeSettings([field], () => { DB[field] = [...(DB[field] || []), counter]; });
+    redraw();
+    return {counter, undo() { receipt.undo(); redraw(); }};
+  }
   /* Подписи шкалы (шаг 2, Астамур, 04.12.2026): отметка хранится числом, поэтому прошлые отметки не меняются. */
   function setLabels(key, labels) {
     if (!DB.metrics.some(m => m.k === key)) throw Error('Шкала не найдена.');
@@ -658,5 +674,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
 })();
