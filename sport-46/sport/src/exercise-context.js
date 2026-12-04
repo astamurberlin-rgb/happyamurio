@@ -5,7 +5,11 @@ function exerciseContextInstructions(id,context='library'){
  const own=exercise(id),base=own?.basedOn&&exercise(own.basedOn)?own.basedOn:null;if(base&&!own.description)id=base;
  const e=exercise(id);
  // Lab 10.11.2026: in the library the page reports the chosen variant and offers «Добавить в тренировку»; inside a workout it only shows.
- return typeof pullVariantIds!=='undefined'&&pullVariantIds.includes(id)?`<iframe class="exercise-frame local-instruction-frame" title="Инструкции: ${esc(e?.name||'упражнение')}" src="${pullFrameUrl(id)+'&context='+(context==='library'?'library':'active')}"></iframe>`:`<p class="sheet-info">${esc(e?.description||'Инструкция для этого упражнения ещё не добавлена в библиотеку.')}</p>`;
+ if(typeof pullVariantIds!=='undefined'&&pullVariantIds.includes(id))return `<iframe class="exercise-frame local-instruction-frame" title="Инструкции: ${esc(e?.name||'упражнение')}" src="${pullFrameUrl(id)+'&context='+(context==='library'?'library':'active')}"></iframe>`;
+ // Sport 46.10 (Астамур, 04.12.2026): ролик сверху во всю ширину, ниже техника шаг за шагом из справочника (exercise-technique.js);
+ // техники нет — прежнее описание из каталога.
+ const technique=typeof exerciseTechniqueHtml==='function'?exerciseTechniqueHtml(id):'',video=typeof exerciseVideoHtml==='function'?exerciseVideoHtml(id):'';
+ return `<div class="ex-instructions">${video}${technique||`<p class="sheet-info">${esc(e?.description||'Инструкция для этого упражнения ещё не добавлена в библиотеку.')}</p>`}</div>`;
 }
 function mountExerciseContext(id,ei=null,context='active'){
  const form=document.getElementById('exercise-config-form'),sheet=document.querySelector('#overlay .sheet'),definition=exercise(id);if(!form||!sheet||!definition)return false;

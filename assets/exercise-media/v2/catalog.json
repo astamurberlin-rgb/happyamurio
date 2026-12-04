@@ -1,0 +1,251 @@
+{
+ "schema": "happy.exercise-media.v2",
+ "generated": "2026-12-04",
+ "about": "Видео и обложки упражнений. Вставлять в приложение можно только то, у чего есть license из списка licenses.",
+ "licenses": {
+  "ymove-free": {
+   "owner": "Your Move (YMove)",
+   "credit": "Exercise video by Your Move",
+   "creditUrl": "https://ymove.app",
+   "where": "подпись у видео и на экране авторов",
+   "allowed": "в приложении, в том числе платном",
+   "forbidden": "продавать ролики отдельно",
+   "terms": "../licenses/ymove-free-videos-terms-2026-11-19.pdf",
+   "page": "https://ymove.app/free-exercise-videos"
+  }
+ },
+ "placeholder": {
+  "cover": "placeholder.png"
+ },
+ "items": [
+  {
+   "id": "barbell-back-squat",
+   "cover": {
+    "status": "frame",
+    "file": "barbell-back-squat/cover.jpg",
+    "fromVideoSec": 2,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "barbell-back-squat/video.mp4",
+    "license": "ymove-free",
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-back-squat.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 14,
+    "receivedFrom": "Астамур, 04.12.2026"
+   }
+  },
+  {
+   "id": "barbell-front-squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-deadlift",
+   "cover": {
+    "status": "frame",
+    "file": "barbell-deadlift/cover.jpg",
+    "fromVideoSec": 7,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "barbell-deadlift/video.mp4",
+    "license": "ymove-free",
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-deadlift.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 20.0,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "note": "присланный файл обрывался в конце; пересобран без звука, ролик целиком"
+   }
+  },
+  {
+   "id": "barbell-sumo-deadlift",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-rdl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-hip-thrust",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-bench-press",
+   "cover": {
+    "status": "frame",
+    "file": "barbell-bench-press/cover.jpg",
+    "fromVideoSec": 2,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "barbell-bench-press/video.mp4",
+    "license": "ymove-free",
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-bench-press.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 14.8,
+    "receivedFrom": "Астамур, 04.12.2026"
+   }
+  },
+  {
+   "id": "barbell-incline-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-close-grip-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-overhead-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "barbell-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "ez-triceps-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "trap-bar-deadlift",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-goblet-squat",
+   "cover": {
+    "status": "frame",
+    "file": "dumbbell-goblet-squat/cover.jpg",
+    "fromVideoSec": 5,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "dumbbell-goblet-squat/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 19.1,
+    "receivedFrom": "Астамур, 04.12.2026"
+   }
+  },
+  {
+   "id": "dumbbell-single-arm-row",
+   "cover": {
+    "status": "frame",
+    "file": "dumbbell-single-arm-row/cover.jpg",
+    "fromVideoSec": 5,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "dumbbell-single-arm-row/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 12.8,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "note": "присланный файл обрывался в конце; пересобран без звука, ролик целиком"
+   }
+  },
+  {
+   "id": "dumbbell-curl",
+   "cover": {
+    "status": "frame",
+    "file": "dumbbell-curl/cover.jpg",
+    "fromVideoSec": 4,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "dumbbell-curl/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 13.1,
+    "receivedFrom": "Астамур, 04.12.2026"
+   }
+  },
+  {
+   "id": "kettlebell-swing",
+   "cover": {
+    "status": "frame",
+    "file": "kettlebell-swing/cover.jpg",
+    "fromVideoSec": 0.75,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "kettlebell-swing/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 8.8,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "note": "присланный файл обрывался в конце; пересобран без звука, ролик целиком"
+   }
+  },
+  {
+   "id": "cable-woodchop",
+   "cover": {
+    "status": "frame",
+    "file": "cable-woodchop/cover.jpg",
+    "fromVideoSec": 3,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "cable-woodchop/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 16.7,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "focus": "bottom"
+   },
+   "note": "упражнения нет в справочнике v2: ролик лежит про запас"
+  }
+ ]
+}

@@ -210,7 +210,8 @@ with sync_playwright() as p:
     # Поле внизу карточки (Астамур, 03.12.2026: «если поле ввода внизу — некрасиво… если вверху, то всё норм»). Телефон
     # страницу не толкает: курсор ставит сам код и просит телефон к полю не подъезжать, а строку с полем поднимает над
     # клавиатурой прокруткой внутри карточки. Карточка остаётся под клавиатурой целиком.
-    page.locator(".panel-screen [data-wf-item]").first.tap()
+    # С Sport 46.8 лист тренировки открывается для чтения: все упражнения раскрыты, поля — после «Редактировать».
+    page.locator('.panel-screen [data-action="edit-template"]').first.tap()
     page.wait_for_timeout(700)
     fields = page.locator(".panel-screen input[type=number]")
     low = fields.nth(fields.count() - 1)

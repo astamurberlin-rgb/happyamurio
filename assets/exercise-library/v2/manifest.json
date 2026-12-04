@@ -1,0 +1,44 @@
+{
+ "schema": "happy.exercise-library.v2",
+ "version": "2.0",
+ "generated": "2026-12-04",
+ "source": "v1 1.1 без изменений + technique.json (техника упражнений, раздел «Штанга»)",
+ "counts": {
+  "exercises": 137,
+  "equipment": 23,
+  "muscleEntries": 137,
+  "withHandles": 8,
+  "families": 1,
+  "familyCards": 1,
+  "technique": 14,
+  "techniqueSources": 10
+ },
+ "files": [
+  {
+   "path": "exercises.json",
+   "size": 48512,
+   "sha256": "e4f7862d26b8eb493be1ec16bbb2e0282e7319256efc0e4774a920606af99a06"
+  },
+  {
+   "path": "equipment.json",
+   "size": 976,
+   "sha256": "5082160d28bd6d6a56e8141302d5078e1cca8362c9e665bc583a0a81d0e978f8"
+  },
+  {
+   "path": "exercise-muscles.json",
+   "size": 6515,
+   "sha256": "2177220ddbfd1b4d6121f889a179db98b196629d08ec681bd3aeb4f044ddb8b7"
+  },
+  {
+   "path": "families.json",
+   "size": 3124,
+   "sha256": "4267b5c0c0d0900d7cb8cfc35cb362c73622603f722df58c9944af9dd1d79636"
+  },
+  {
+   "path": "technique.json",
+   "size": 74993,
+   "sha256": "f578e9973390661b99a3864706842285891eb7d48c926b17fb2c6ccbfcb318c9"
+  }
+ ],
+ "rules": "ids are stable and never removed or renamed; technique items are keyed by exercise id; every technique point carries a tag (Н/М/З/Т) and source keys"
+}
