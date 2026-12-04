@@ -4981,6 +4981,7 @@ S += [
     dict(id='Кс1-78-неда-рядом', clock=D, mode='none', msgs=['купил кефир'], want=[], reply='Не записал — это не съедено тобой: «купил кефир»', rendered_reply=True),
     dict(id='Кс-неда-закажи-пиццу', clock=D, mode='none', msgs=['закажи пиццу'], want=[], reply='Нет, заказывать еду не умею', rendered_reply=True, read_only=True),
     dict(id='Кс-неда-закажи-пиццу-рядом', clock=D, mode='none', msgs=['купил кефир'], want=[], reply='Не записал — это не съедено тобой: «купил кефир»', rendered_reply=True),
+    dict(id='Кс-неда-закажи-и-запиши', clock=D, mode='rec', msgs=['закажи пиццу и запиши банан 100 г'], want=[('Банан', 100, {'q': 100, 'sec': 'am', 'date': '2026-11-13'})]),   # сверка задания 23: отказ от заказа не выбрасывает еду
     dict(id='Кс-неда-хочу-заказать-пиццу', clock=D, mode='none', msgs=['хочу заказать пиццу'], want=[], reply='Нет, заказывать еду не умею', rendered_reply=True, read_only=True),
     dict(id='Кс-неда-хочу-заказать-пиццу-рядом', clock=D, mode='none', msgs=['купил кефир'], want=[], reply='Не записал — это не съедено тобой: «купил кефир»', rendered_reply=True),
     dict(id='Кс1-79-неда', clock=D, mode='none', msgs=['В каком кафе в Сочи взять сегодня хороший хачапури'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),

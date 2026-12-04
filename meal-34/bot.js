@@ -4673,7 +4673,7 @@ var MealBot=(function(){
   function canMenu(){ var H=typeof helpData==='function'&&helpData(); return H&&H.menu?chips(H.menu.buttons.map(function(id){ var e=helpEntry(id); return e?['go:'+e.id,e.title]:null }).filter(Boolean)):'' }
   function unsupportedRequest(C,t){
     var direct=C.never.find(function(rule){return rule.direct&&actRx(rule.direct).test(t)});
-    if(!direct||SP&&SP.eaten(t))return null;
+    if(!direct||SP&&SP.eaten(t)||C.direct_keep&&actRx(C.direct_keep).test(t))return null;
     return direct.answer?p(esc(direct.answer)):offTopic();
   }
   function canAct(text){
