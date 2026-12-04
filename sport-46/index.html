@@ -3697,15 +3697,15 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
      data-happy-kb="menu"      — скрыть при клавиатуре, вернуть первым (нижнее меню вместе с микрофоном, полосы над ним);
      data-happy-kb="button"    — скрыть при клавиатуре, вернуть вторым (то, что рисуется поверх меню: в Day диск
                                  «Сохранить» и колесо; Астамур, 02.12.2026: «сперва меню и микрофон, потом диски»);
-     data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Остальные слои (листы,
-                                 вход, профиль, цели) не сжимаются: поле на них телефон показывает сам;
+     data-happy-kb-frame       — главный экран приложения: подгоняется под видимую часть. Нижние листы не сжимаются:
+                                 они сами встают над клавиатурой (data-happy-kb-own);
      data-happy-grow           — поле растёт с текстом до max-height из стилей;
      data-happy-kb-end         — переписка: держать у последнего сообщения;
      data-happy-kb-frame="under" + data-happy-kb-bar на строке ввода — чат Meal: пока курсор в строке ввода,
                                  главный экран не сжимается и уходит под клавиатуру, строка ввода стоит над ней;
-     data-happy-kb-under       — раздел с прокруткой внутри, который остаётся под клавиатурой целиком: телефон страницу
-                                 не толкает, строку с полем поднимает над клавиатурой сам код (Sport: карточка и экран
-                                 тренировки).
+     Без пометок: любое поле в области с прокруткой (экран, страница, лист, карточка) остаётся под клавиатурой
+                                 вместе с ней: телефон страницу не толкает, строку с полем поднимает сам код.
+     data-happy-kb-own         — исключение: слой ведёт себя при клавиатуре сам, общий код его поля не трогает.
    На <html>: класс happy-kb — курсор в поле на телефоне; happy-kb-seen — страница видит клавиатуру;
    happy-kb-back — нижняя зона возвращается; --happy-kb-top и --happy-kb-bottom — сколько окна сверху и снизу не видно.
    Числа пишутся, только если у приложения есть главный экран с пометкой data-happy-kb-frame: без него их некому читать
@@ -4160,9 +4160,18 @@ document.addEventListener('input',event=>clearSportMetricError(event.target));
   const direct = (() => { try { return window.self === window.top; } catch (_) { return false; } })();
   let cutSeen = 0;                 // сколько окна закрыла клавиатура в прошлый раз
   const padded = new Map();        // область прокрутки → как у неё было записано место снизу
-  function underOf(el) { return el?.closest?.('[data-happy-kb-under]') || null; }
+  // Правило одно на все экраны, страницы и листы (Астамур, 04.12.2026: «логичнее сделать все, а если надо какую-то
+  // по другому то исключения. Иначе они будут вылазить: на одной есть, на другой нет»): любое поле в области с
+  // прокруткой остаётся под клавиатурой вместе с ней. Пометка data-happy-kb-under больше не нужна (старые не мешают).
+  // Исключения — пометка data-happy-kb-own на слое, который ведёт себя при клавиатуре сам (нижние листы встают над
+  // ней), и строка ввода чата (data-happy-kb-bar). Страница, которая прокручивается целиком (body), — как раньше.
+  function underOf(el) {
+    if (!el?.closest || el.closest('[data-happy-kb-own]') || el.closest('[data-happy-kb-bar]')) return null;
+    return el.closest('[data-happy-kb-under]') || document.body;
+  }
   function scrollerOf(field, area) {   // что прокручивается вокруг поля внутри раздела
     for (let el = field.parentElement; el; el = el.parentElement) {
+      if (el === document.body) break;
       if (['auto', 'scroll'].includes(getComputedStyle(el).overflowY)) return el;
       if (el === area) break;
     }
@@ -6147,9 +6156,9 @@ async function downloadData(){
   }catch(e){toast(e.name==='AbortError'?'Сохранение отменено':e.message)}
 }
 const sportTransferProfile=renderProfile;
-renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.11">${sportVersionFooter()}</footer>`};
+renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.12">${sportVersionFooter()}</footer>`};
 // Update 38.3: version line comes from the shared release-notes module (date, time, author of the latest entry); plain label if the module is absent.
-function sportVersionFooter(){const label='Happy Sport · Update 46.11';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
+function sportVersionFooter(){const label='Happy Sport · Update 46.12';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
 
 /* One set at a time, shared by exercise settings and workout templates. */
 const setPlanDrafts=new Map();let setPlanSerial=0;
@@ -7575,7 +7584,8 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "46.11", "date": "2026-12-04", "time": "17:10", "author": "Claude", "changes": ["Клавиатура: если листаешь страницу пальцем при открытой клавиатуре, лист тренировки не прыгает."]},
+const sportReleases=[{"version": "46.12", "date": "2026-12-04", "time": "22:20", "author": "Claude", "changes": ["Клавиатура ведёт себя одинаково на всех экранах и страницах: экран уходит под неё, поле поднимается над ней. Теперь так же в замерах тела, целях и профиле."]},
+ {"version": "46.11", "date": "2026-12-04", "time": "17:10", "author": "Claude", "changes": ["Клавиатура: если листаешь страницу пальцем при открытой клавиатуре, лист тренировки не прыгает."]},
  {"version": "46.10", "date": "2026-12-04", "author": "Claude", "changes": ["Карточка упражнения открывается на весь экран, как отдельная страница: без скруглённых углов, шапка с названием и вкладками листается вместе со всем.", "«Инструкции»: ролик упражнения во всю ширину (вертикальный — крупно, в окне 3:4) с подписью Your Move, под ним техника шаг за шагом линией с кружками, как в Журнале, — с источником у каждого шага, потом дыхание, ошибки, безопасность и список источников.", "Ролики пока у восьми упражнений, техника — у упражнений со штангой; у остальных прежнее описание."]},
  {"version": "46.9", "date": "2026-12-04", "author": "Claude", "changes": ["Виджет калорий на главной насыщеннее: стекло тоньше, цвет фона под ним сочнее, белый текст читается лучше."]},
  {"version": "46.8", "date": "2026-12-04", "author": "Claude", "changes": ["Лист тренировки: в просмотре все упражнения сразу раскрыты и только для чтения; «+ Подход», «+ Перерыв» и правка чисел — после «Редактировать».", "Фон идущей тренировки как до старта; карточки, плашка тренировки и виджеты таймеров — матовое стекло как виджет калорий, тени мягче.", "Таймер: «Дальше» на плашке не пропадает после полного отсчёта; свёрнутый таймер сразу сжимается в плашку.", "Длинное название в свёрнутой карточке упражнения стоит по центру по высоте."]},{"version": "46.7", "date": "2026-12-03", "author": "Claude", "changes": ["Птичка подхода в таймере такого же размера, как в списке тренировки.", "Время от часа пишется с часами: 15:55:47, а не 955:47; на циферблате такое время помещается в круг. Пять-шесть цифр при вводе сразу читаются с часами.", "«+ Подход» больше не переносит перерыв на новый последний подход: перерыв остаётся там, где его поставили."]},
@@ -15412,7 +15422,7 @@ function bindKeyboard(){
 }
 function sheet(o){
  o=o||{};const host=mount();bindKeyboard();blur();
- const layer=doc.createElement('div');layer.className='hs-sheet-layer';
+ const layer=doc.createElement('div');layer.className='hs-sheet-layer';layer.setAttribute('data-happy-kb-own','');   // лист сам встаёт над клавиатурой (bindKeyboard)
  layer.innerHTML='<div class="hs-backdrop"></div><div class="hs-sheet" role="dialog" aria-modal="true"><div class="hs-handle-zone"><div class="hs-handle"></div></div>'+
   '<div class="hs-sheet-head"><h2 class="hs-sheet-title">'+esc(o.title||'')+'</h2>'+(o.description?'<p class="hs-sheet-desc">'+esc(o.description)+'</p>':'')+'</div>'+
   '<div class="hs-sheet-body"></div></div>';

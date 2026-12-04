@@ -337,7 +337,8 @@ with sync_playwright() as p:
     ctx.close()
 
     # ── 2а. Страницы с кнопками у низа — вход, профиль, цели (Астамур, 02.12.2026: «было ровно, а сейчас все кнопки
-    #       наверх поднимаются»): под клавиатуру они не сжимаются и сами не прокручиваются, скрыто только меню ──
+    #       наверх поднимаются»): под клавиатуру они не сжимаются, скрыто только меню. С 04.12.2026 правило одно на все
+    #       экраны и страницы: поле поднимает прокрутка внутри страницы (проверка 2д) ──
     ctx = meal_phone(b)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
@@ -355,9 +356,8 @@ with sync_playwright() as p:
     page.wait_for_timeout(900)
     typing_goal = page.evaluate(SHEET)
     out["goals_page"] = {"до": still, "с клавиатурой": typing_goal}
-    check("страница целей: при клавиатуре слой не сжимается и сам не прокручивается — кнопки у низа остаются на месте",
-          abs(typing_goal["top"] - still["top"]) < 1 and abs(typing_goal["bottom"] - still["bottom"]) < 1
-          and typing_goal["scroll"] == still["scroll"] and not typing_goal["fitted"])
+    check("страница целей: при клавиатуре слой не сжимается — кнопки у низа наверх не поднимаются",
+          abs(typing_goal["top"] - still["top"]) < 1 and abs(typing_goal["bottom"] - still["bottom"]) < 1 and not typing_goal["fitted"])
     check("страница целей: меню при клавиатуре скрыто", typing_goal["dock"] == "hidden")
     ctx.close()
 
@@ -522,6 +522,37 @@ with sync_playwright() as p:
     page.wait_for_timeout(1500)
     after = page.evaluate(UNDER)
     check("замеры тела: клавиатура ушла — место снизу как было, меню на месте", after["room"] == rest["room"] and after["dock"] == "visible")
+    ctx.close()
+
+    # ── 2д. Страницы на весь экран (цели, профиль, вход) — тот же порядок, что у экранов (Астамур, 04.12.2026, снимок
+    #       целей в Meal, обрезанных по краю клавиатуры: «Кое где нормально а кое где нет»): страницу телефон не толкает,
+    #       курсор ставит код, поле поднято над клавиатурой прокруткой внутри страницы ──
+    ctx = meal_phone(b)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: errors.append(str(e)[:300]))
+    page.add_init_script(FAKE_VIEWPORT)
+    page.add_init_script("""(()=>{const f=HTMLElement.prototype.focus;window.__focus=[];
+     HTMLElement.prototype.focus=function(o){window.__focus.push(!!(o&&o.preventScroll));return f.apply(this,arguments)}})()""")
+    open_meal(page)
+    page.evaluate("()=>{go('settings');MealAccount.openGoals()}")
+    page.wait_for_timeout(900)
+    GOALS = """()=>{const s=document.querySelector('.hs-page[data-page="goals"] .hs-scroll'),a=document.activeElement,r=a&&a!==document.body?a.getBoundingClientRect():null,q=s.getBoundingClientRect();
+     return {focus:a?(a.name||a.id||a.tagName):'',field:r?[r.top,r.bottom]:null,page:[Math.round(q.top),Math.round(q.bottom)],scroll:Math.round(s.scrollTop),
+      room:parseFloat(getComputedStyle(s).paddingBottom),y:scrollY,asked:window.__focus.slice()}}"""
+    rest = page.evaluate(GOALS)
+    page.evaluate("()=>{window.__focus.length=0}")
+    page.locator('.hs-page[data-page="goals"] input[name="calories"]').tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(330,0)")
+    page.wait_for_timeout(900)
+    typing = page.evaluate(GOALS)
+    out["goals_under"] = {"до": rest, "с клавиатурой": typing}
+    check("цели: страница остаётся под клавиатурой целиком, курсор ставит код, поле «Калории» видно над клавиатурой",
+          typing["page"] == rest["page"] and typing["asked"][:1] == [True] and typing["focus"] == "calories"
+          and typing["field"] and typing["field"][0] >= 0 and typing["field"][1] <= 522 - 15 and typing["room"] > rest["room"])
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(1500)
+    check("цели: клавиатура ушла — место снизу как было", page.evaluate(GOALS)["room"] == rest["room"])
     ctx.close()
 
     # ── 3. Встроенное окно другого приложения: клавиатура сжимает само окно ──
