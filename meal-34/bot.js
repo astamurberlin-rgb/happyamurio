@@ -2987,7 +2987,14 @@ var MealBot=(function(){
     var postfix=new RegExp('^(.+?) как (?:их |его |ее )?(?:'+C.ask_cook+')$').exec(o);
     var request=new RegExp('^(.+?) (?:'+C.request+') (?:его )?рецепт(?: ('+C.recipe_qualifier+' .+))?$').exec(o);
     if(composition&&actRx(C.meal_target).test(composition[1]))return null;
-    if(composition){o='рецепт '+composition[1].replace(actRx(C.presentation_end),'');}
+    if(composition){
+      o='рецепт '+composition[1].replace(actRx(C.presentation_end),'');
+      // «Из чего делают сыр» — вопрос о продукте, а не о сырниках: рецепт, только если названо само блюдо.
+      var asked=rcpWords(o.slice(7)).map(recipeTerm);
+      var shown=rcpFind(o.slice(7))[0];
+      if(!shown&&!asked.some(function(w){return KINDHEAD.test(w)||actRx(C.dish).test(w)}))return null;
+      if(shown&&![shown.t].concat(shown.alias||[]).some(function(title){ return asked.includes(rcpWords(title).map(recipeTerm)[0]) }))return null;
+    }
     else if(request){
       var subject=request[1].replace(new RegExp('^(?:хочу|хотелось бы) (?:'+C.ask_cook+') '),'')
         .replace(new RegExp(' хочу (?:'+C.ask_cook+')$'),'');
@@ -3025,7 +3032,10 @@ var MealBot=(function(){
         var nouns=parts[0].split(/ +/).filter(function(w){return w&&!ADJ.test(w)&&!ADJF.test(w)&&!RCP_STOP.test(w)});
         if(nouns.some(function(w){return L.find('как '+mh[1]+' '+w)===fullCard}))return null
       }
-      if(!fullCard&&rcpWords(q).length===1)return null;
+      if(!fullCard&&rcpWords(q).length===1){   // «как сделать яичницу»: блюдо с ней есть, а самой нет — ответ справочника готовки (29.11.2026)
+        if(/^сдела/.test(mh[1])&&rcpFind(q).length){var ck0=cookAsk('как приготовить '+q,false);if(ck0)return ck0}
+        return null
+      }
     }
     if(mh&&!byDish.dish){
       if(/^сдела/.test(mh[1])&&rcpFind(q).length){var ck=cookAsk('как приготовить '+q,false);if(ck)return ck}

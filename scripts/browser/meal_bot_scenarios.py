@@ -2990,8 +2990,8 @@ S += [
  dict(id="Кс-карточка-еда-51", clock=D, mode="rec", msgs=["съел жареную картошку 200 г"], want=[('картофель жареный без лука', 200)], exclude_reply="Источник:"),
  dict(id="Кс-карточка-еда-52", clock=D, mode="rec", msgs=["варёная гречка 150 г"], want=[('гречка вареная', 150)], exclude_reply="Источник:"),
  dict(id="Кс-карточка-еда-53", clock=D, mode="rec", msgs=["на обед была запечённая курица 180 г"], want=[('курица, для запекания, только мясо, приготовленная, запеченная', 180)], exclude_reply="Источник:"),
- dict(id="Кс-карточка-еда-54", clock=D, mode="none", msgs=["гречку сварил и съел 200 г"], want=[], exclude_reply="Источник:"),
- dict(id="Кс-карточка-еда-56", clock=D, mode="none", msgs=["сварила овсянку съела тарелку"], want=[], exclude_reply="Источник:"),
+ dict(id="Кс-карточка-еда-54", clock=D, mode="rec", msgs=["гречку сварил и съел 200 г"], want=[('гречка вареная', 200)], exclude_reply="Источник:"),
+ dict(id="Кс-карточка-еда-56", clock=D, mode="rec", msgs=["сварила овсянку съела тарелку"], want=[('овсяные хлопья вареные (овсянка, каша)', 300)], exclude_reply="Источник:"),
  dict(id="Кс-карточка-еда-57", clock=D, mode="rec", msgs=["запечённая картошка две штуки"], want=[('картофель очищенный, запеченный', 200)], exclude_reply="Источник:"),
  dict(id="Кс-карточка-еда-58", clock=D, mode="none", msgs=["пельмени варёные 15 штук"], want=[], exclude_reply="Источник:"),
  dict(id="Кс-карточка-еда-59", clock=D, mode="none", msgs=["жареная рыба 150 г"], want=[], exclude_reply="Источник:"),
@@ -4111,6 +4111,17 @@ S += [
 S += [
     dict(id="Кс1-156", clock=D, mode="none", msgs=["назови пищевые источники железа", "а сколько железа осталось?"], want=[], reply="ничего не записано", read_only=True),
     dict(id="Кс1-156-рядом", clock=D, mode="none", msgs=["где много железа", "а кальция?"], want=[], reply="Где много кальция", read_only=True),
+    dict(id="Пс22-01", clock=D, mode="none", msgs=["сварила суп съела тарелку"], want=[]),
+    dict(id="Пс22-02", clock=D, mode="none", msgs=["испекла пирог съела кусок"], want=[]),
+    dict(id="Пс22-03", clock=D, mode="none", msgs=["сварил кашу съел тарелку"], want=[]),
+    dict(id="Пс22-04", clock=D, mode="none", msgs=["сварил какао выпил кружку"], want=[]),
+    dict(id="Пс22-05", clock=D, mode="none", msgs=["сварил куриный суп съел тарелку"], want=[]),
+    dict(id="Пс22-06", clock=D, mode="none", msgs=["из чего делают сыр"], want=[], exclude_reply="Сырники"),
+    dict(id="Пс22-07", clock=D, mode="none", msgs=["из чего состоит кефир"], want=[], exclude_reply="Оладьи"),
+    dict(id="Пс22-08", clock=D, mode="none", msgs=["из чего делают творог"], want=[], exclude_reply="запеканка"),
+    dict(id="Пс22-09", clock=D, mode="none", msgs=["из чего делают сырники"], want=[], reply="Сырники"),
+    dict(id="Пс22-10", clock=D, mode="none", msgs=["что нужно для блинов"], want=[], reply="Блины на молоке"),
+    dict(id="Пс22-11", clock=D, mode="none", msgs=["из чего салат оливье"], want=[], reply="Оливье"),
     dict(id="Кс-незапись-банан-после-запроса", clock=D, mode="rec", msgs=["сколько калорий в банане", "банан 120 г", "запиши банан"], want=[("банан",120),("банан",120)]),
 ]
 

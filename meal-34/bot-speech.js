@@ -480,7 +480,10 @@ var MealSpeech=(function(){
     var left=(done?story.replace(new RegExp(CI.story_lead),''):story).split(/ +/);
     var method=methods[left[0]]?methods[left.shift()]:methods[left[left.length-1]]?methods[left.pop()]:null;
     if(!method||!left.length||left.length>5) return null;
-    var food=left.join(' '), amount=done?t.slice(done.index+done[0].length).trim():'';
+    var food=left.join(' ');
+    // «Сварила суп», «испекла пирог»: глагол не говорит, какой это суп или пирог, — вид спросит обычный разбор.
+    if(CI.generic_dish&&new RegExp(CI.generic_dish).test(' '+food+' '))return null;
+    var amount=done?t.slice(done.index+done[0].length).trim():'';
     if(done&&CI.locations[method])food=food.replace(new RegExp(CI.locations[method]),'');
     var when=done&&new RegExp(CI.meal_at).exec(amount);
     if(when){
