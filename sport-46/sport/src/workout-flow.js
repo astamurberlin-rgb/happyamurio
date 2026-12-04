@@ -271,7 +271,7 @@ function wfPlanCard(t,item,i){
  let body='';
  // Раскрытая карточка — те же строки подходов и перерывов, что в редакторе программы и в «Настроить» (29.11.2026).
  if(open){const it=clone(item);it[3]={...(it[3]||{}),sets:clone(workoutFlowItemSets(t,item)).map(x=>{const c={...x};delete c.done;return c;})};const draft=setPlanFromItem(it);
-  body=`<div class="wf-plan-body" data-wf-plan-sync="${esc(t.id)},${i}">${setPlanMarkup(draft)}</div>`;}
+  body=`<div class="wf-plan-body${wfTplEditing(t.id)?'':' wf-plan-view'}" data-wf-plan-sync="${esc(t.id)},${i}">${setPlanMarkup(draft)}</div>`;}
  return `<div class="card wf-plan-card${open?' is-open':''}" data-wf-item="${i}"><div class="wf-plan-swipe"><button type="button" class="wf-plan-kill" data-action="wf-plan-remove" data-id="${esc(t.id)}" data-i="${i}" tabindex="-1">Убрать</button>${head}</div>${body}</div>`;
 }
 workoutFlowPreview=function(t){
