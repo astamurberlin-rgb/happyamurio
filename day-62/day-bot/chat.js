@@ -1377,6 +1377,9 @@
     const said = (can || let_)?.[1];
     const metric = said && scaleOf(said);
     if (metric) return askScale(metric, (can ? 'Да. ' : '') + which(metric), date);
+    // Такой шкалы у человека нет («Настроение» в демо-аккаунте): прежний путь «отметь …» скажет об этом прямо.
+    const known = said && (DayScaleWords.knownScales || []).find(k => clean(k.name) === said || (k.aliases || []).includes(said));
+    if (known) { processPhrase('Отметь ' + known.name.toLocaleLowerCase('ru')); return true; }
     if (W.tags.test(spoken)) return tagList('какие у меня теги', W.tagsPrompt);
     if (W.start.test(spoken)) {
       const current = DayChatMarks.current();
