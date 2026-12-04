@@ -1254,6 +1254,173 @@
     return false;
   }
 
+  /* Поменять настройки из чата, шаг 1 (Астамур, 04.12.2026): переименовать шкалу и тег, убрать их из раздела,
+     спросить, какие шкалы в разделе и какие подписи у шкалы. Раздел переименовать пока нельзя. Прошлые отметки остаются. */
+  function settings(answer) {
+    const w = DayScaleWords.settings, clean = DaySpeech.clean;
+    const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    const date = home?.date || todayISO(), owner = DayData.account.current()?.uid;
+    const same = run => () => { if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.'); run(); };
+    const split = x => clean(x).split(' ').filter(Boolean);
+    // Одно слово в другой форме: «энергию» = «Энергия», «подъёма» = «Подъём».
+    const like = (a, b) => {
+      const x = split(a), y = split(b);
+      return x.length === y.length && x.every((p, i) => {
+        const q = y[i];
+        if (p === q) return true;
+        if (Math.min(p.length, q.length) < 4) return false;
+        let n = 0; while (n < p.length && p[n] === q[n]) n++;
+        return n >= Math.max(p.length, q.length) - 2;
+      });
+    };
+    // «утро» → «утра», «утре», «утром»; «завтрак» → «завтрака», «завтраке».
+    const forms = s => {
+      const t = clean(s.t), soft = /[ое]$/u.test(t), stem = soft ? t.slice(0, -1) : t;
+      return [t, s.w, stem + 'а', stem + 'е'].filter(Boolean).map(clean);
+    };
+    const sectionOf = text => DB.sections.find(s => forms(s).includes(clean(text))) || null;
+    const metricOf = text => text ? DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => like(n, text))) || null : null;
+    const allTags = () => [...new Set([...(DB.tags || []), ...DB.sections.flatMap(s => s.tags || [])])];
+    const tagOf = (text, list = allTags()) => text ? list.find(t => like(t, text)) || null : null;
+    const lead = (text, list) => {
+      for (const x of list) if (text.startsWith(x + ' ')) return {kind:x, rest:text.slice(x.length + 1)};
+      return {kind:null, rest:text};
+    };
+
+    let m = w.scalesAsk.exec(spoken);
+    if (m) {
+      const s = sectionOf(m[1]);
+      if (!s) return false;
+      const names = (s.scales || []).map(k => DB.metrics.find(x => x.k === k)?.t).filter(Boolean);
+      bubble('В «' + s.t + '»: ' + (names.length ? names.join(', ') : 'шкал нет') + '.' + (s.tags?.length ? ' Теги: ' + s.tags.join(', ') + '.' : ''));
+      return true;
+    }
+    m = w.labelsAsk.exec(spoken);
+    if (m) {
+      const metric = metricOf(m[1]);
+      if (!metric) return false;
+      bubble(metric.t + ': ' + DaySpeech.choices(metric).map(o => o.label).join(', ') + '.');
+      return true;
+    }
+
+    const verb = w.rename.find(v => spoken === v || spoken.startsWith(v + ' '));
+    if (verb) {
+      const {kind, rest} = lead(spoken.slice(verb.length).trim(), [...w.scale, ...w.tag, ...w.section]);
+      const resolve = text => {
+        if (w.section.includes(kind)) { const s = sectionOf(text); return s && {section:s}; }
+        const metric = !w.tag.includes(kind) && metricOf(text);
+        if (metric) return {metric};
+        const tag = !w.scale.includes(kind) && tagOf(text);
+        if (tag) return {tag};
+        const s = !kind && sectionOf(text);
+        return s ? {section:s} : null;
+      };
+      const toks = rest.split(' ').filter(Boolean);
+      let found = null;
+      for (let i = 1; i <= toks.length && !found; i++) {
+        const right = toks.slice(i);
+        if (right.length && !w.into.includes(right[0])) continue;
+        const target = resolve(toks.slice(0, i).join(' '));
+        if (target) found = {target, name:right.slice(1).join(' ')};
+      }
+      if (!found) return false;
+      const {target} = found;
+      if (target.section) {
+        const box = bubble('Раздел переименовать пока не умею. Это в «Настройки» → «Разделы дня».');
+        button(box, 'Открыть настройки', () => { if (typeof go === 'function') go('sections'); });
+        return true;
+      }
+      const what = target.metric ? 'шкалу «' + target.metric.t + '»' : 'тег «' + target.tag + '»';
+      const rename = name => {
+        const t = name[0].toLocaleUpperCase('ru') + name.slice(1);
+        const clash = DB.metrics.some(x => clean(x.t) === clean(t)) ? 'Шкала' : allTags().some(x => clean(x) === clean(t)) ? 'Тег' : null;
+        if (clash) { askName(clash + ' «' + t + '» уже есть. Как назвать иначе?'); return; }
+        const old = target.metric ? target.metric.t : target.tag;
+        const receipt = target.metric ? DayChatMarks.renameMetric(target.metric.k, t) : DayChatMarks.renameTag(target.tag, t);
+        const box = bubble(target.metric ? 'Шкала «' + old + '» теперь «' + t + '». Отметки остались.' : 'Тег «' + old + '» теперь «' + t + '». Отметки перенесены.');
+        button(box, 'Отменить', () => {
+          try { receipt.undo(); box.textContent = 'Отменено · снова «' + old + '»'; }
+          catch (e) { bubble(e.message); }
+        });
+      };
+      // Без нового названия — спросить; ответ текстом или голосом.
+      function askName(prompt) {
+        ask(prompt, [{name:'Не надо', run:() => bubble('Хорошо, название не меняю.')}]);
+        pending.flow = true;
+        pending.reply = text => {
+          const said = clean(text);
+          if (w.keep.includes(said)) { pending = null; bubble('Хорошо, название не меняю.'); return true; }
+          if (!said || said.split(' ').length > 4) return false;
+          pending = null; same(() => rename(said))(); return true;
+        };
+      }
+      if (!found.name) { askName('Как назвать ' + what + '? Напиши или продиктуй.'); return true; }
+      rename(found.name);
+      return true;
+    }
+
+    const rm = w.remove.find(v => spoken.startsWith(v + ' '));
+    if (!rm) return false;
+    const toks = spoken.slice(rm.length + 1).split(' ');
+    let at = -1, section = null;
+    for (let i = toks.length - 2; i >= 1 && !section; i--) {
+      if (w.from.includes(toks[i])) { section = sectionOf(toks.slice(i + 1).join(' ')); at = i; }
+    }
+    if (!section) return false;
+    const {kind, rest} = lead(toks.slice(0, at).join(' '), [...w.scale, ...w.tag]);
+    const metric = !w.tag.includes(kind) ? metricOf(rest) : null;
+    const tag = !metric && !w.scale.includes(kind) ? tagOf(rest, section.tags || []) : null;
+    const no = {name:'Не надо', run:() => bubble('Хорошо, ничего не меняю.')};
+    if (metric) {
+      if (!section.scales?.includes(metric.k)) { bubble('Шкалы «' + metric.t + '» в «' + section.t + '» нет.'); return true; }
+      const drop = () => {
+        const receipt = DayChatMarks.dropScale(section.k, metric.k);
+        const box = bubble('Шкала «' + metric.t + '» убрана из «' + section.t + '». Прошлые отметки остались.');
+        button(box, 'Отменить', () => {
+          try { receipt.undo(); box.textContent = 'Отменено · шкала «' + metric.t + '» снова в «' + section.t + '»'; }
+          catch (e) { bubble(e.message); }
+        });
+      };
+      if (kind) { drop(); return true; }
+      const marked = DayChatMarks.marksOf(date, metric.k).some(x => x.section.k === section.k);
+      if (!marked) {
+        ask('Сегодня отметки «' + metric.t + '» нет. Убрать шкалу из «' + section.t + '»?', [{name:'Убрать из «' + section.t + '»', run:same(drop)}, no]);
+        return true;
+      }
+      ask('Убрать сегодняшнюю отметку или саму шкалу из «' + section.t + '»?', [
+        {name:'Удалить отметку', run:same(() => { if (!editPhrase('удали ' + clean(metric.t) + ' ' + (section.w || clean(section.t)))) bubble('Не нашёл отметку. Ничего не удалил.'); })},
+        {name:'Убрать шкалу', run:same(drop)}, no]);
+      return true;
+    }
+    if (!tag) {
+      if (w.tag.includes(kind)) { bubble('Тега «' + rest + '» в «' + section.t + '» нет.'); return true; }
+      return false;
+    }
+    const drop = () => {
+      const receipt = DayChatMarks.dropTag(section.k, tag);
+      const box = bubble('Тег «' + tag + '» убран из «' + section.t + '». Прошлые отметки остались.');
+      button(box, 'Отменить', () => {
+        try { receipt.undo(); box.textContent = 'Отменено · тег «' + tag + '» снова в «' + section.t + '»'; }
+        catch (e) { bubble(e.message); }
+      });
+    };
+    if (kind) { drop(); return true; }
+    const row = DayChatMarks.tagsOf(date).find(r => r.section.k === section.k && r.tag === tag);
+    if (!row) {
+      ask('Сегодня тег «' + tag + '» не отмечен. Убрать его из «' + section.t + '»?', [{name:'Убрать из «' + section.t + '»', run:same(drop)}, no]);
+      return true;
+    }
+    ask('Снять сегодняшнюю отметку или убрать тег из «' + section.t + '»?', [
+      {name:'Снять отметку', run:same(() => {
+        const receipt = DayChatMarks.removeTag(date, row);
+        const box = bubble('Снято · ' + ruDate(date));
+        const line = document.createElement('strong'); line.textContent = section.t + ' → ' + tag; box.append(line);
+        undoButton(box, [receipt], 'Отменено · ' + ruDate(date));
+      })},
+      {name:'Убрать тег', run:same(drop)}, no]);
+    return true;
+  }
+
   // «добавь энергию в утро», «добавь сюда фокус»: готовая шкала встаёт в раздел без отметки (Астамур, 03.12.2026).
   function scaleAdd(answer) {
     const w = DayScaleWords.scaleAdd, spoken = DaySpeech.clean(answer);
@@ -1528,6 +1695,7 @@
       try { if (prior.reply(answer)) return; } catch (e) { bubble(e.message); return; }
     }
     if (!chosen) {
+      try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (newScale(answer)) return; } catch (e) { bubble(e.message); return; }

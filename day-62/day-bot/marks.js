@@ -584,6 +584,67 @@ const DayChatMarks = (() => {
     }};
   }
 
+  /* Поменять настройки из чата (шаг 1, Астамур, 04.12.2026). Снимок затронутых частей: отмена возвращает его,
+     если с тех пор ничего не менялось. Прошлые отметки не удаляются. */
+  function changeSettings(fields, change) {
+    if (!DayData.signedIn() || RO || DayData.outdated()) throw Error('Для изменения настроек нужен доступ к аккаунту в текущей версии Day.');
+    const now = DB.selfCare?.checkinSection;
+    const take = () => ({...Object.fromEntries(fields.map(f => [f, DB[f] === undefined ? undefined : copy(DB[f])])), now:copy(now?.tags || [])});
+    const put = snap => { for (const f of fields) { if (snap[f] === undefined) delete DB[f]; else DB[f] = copy(snap[f]); } if (now) now.tags = copy(snap.now); };
+    const before = take();
+    try { change(); if (!saveNow()) throw Error('Не удалось сохранить настройки.'); }
+    catch (e) { put(before); throw e; }
+    const after = take(), owner = DayData.account.current()?.uid;
+    refreshScales();
+    return {undo() {
+      if (DayData.account.current()?.uid !== owner) throw Error('Эти настройки принадлежат другому аккаунту.');
+      if (!same(take(), after)) throw Error('Настройки уже изменились. Поправь их на странице «Настройки».');
+      put(before);
+      if (!saveNow()) { put(after); throw Error('Не удалось сохранить настройки.'); }
+      refreshScales();
+    }};
+  }
+  const taken = name => {
+    const x = String(name).trim().toLowerCase();
+    return DB.metrics.some(m => String(m.t).trim().toLowerCase() === x) || (DB.tags || []).some(t => t.toLowerCase() === x);
+  };
+  function renameMetric(key, name) {
+    const metric = DB.metrics.find(m => m.k === key);
+    if (!metric) throw Error('Шкала не найдена.');
+    if (taken(name)) throw Error('«' + name + '» уже есть.');
+    return changeSettings(['metrics'], () => { DB.metrics.find(m => m.k === key).t = name; });
+  }
+  // Тег хранится названием: переименование идёт по каталогу, разделам и всем записям, как в настройках Day.
+  function renameTag(old, name) {
+    if (taken(name)) throw Error('«' + name + '» уже есть.');
+    const swap = obj => { if (obj && Object.hasOwn(obj, old)) { obj[name] = obj[old]; delete obj[old]; } };
+    return changeSettings(['tags', 'sections', 'tagIc', 'days'], () => {
+      DB.tags = (DB.tags || []).map(t => t === old ? name : t);
+      for (const s of DB.sections) if (s.tags) s.tags = s.tags.map(t => t === old ? name : t);
+      const now = DB.selfCare?.checkinSection;
+      if (now?.tags) now.tags = now.tags.map(t => t === old ? name : t);
+      if (DB.tagIc) swap(DB.tagIc);
+      for (const d of Object.values(DB.days || {})) {
+        for (const c of Object.values(d?.cp || {})) { swap(c?.tags); swap(c?.tagAt); }
+        for (const m of d?.care?.checkins || []) swap(m?.tags);
+      }
+    });
+  }
+  function dropScale(sectionKey, key) {
+    return changeSettings(['sections'], () => {
+      const s = DB.sections.find(x => x.k === sectionKey);
+      if (!s?.scales?.includes(key)) throw Error('Шкалы в разделе уже нет.');
+      s.scales = s.scales.filter(k => k !== key);
+    });
+  }
+  function dropTag(sectionKey, tag) {
+    return changeSettings(['sections'], () => {
+      const s = DB.sections.find(x => x.k === sectionKey);
+      if (!s?.tags?.includes(tag)) throw Error('Тега в разделе уже нет.');
+      s.tags = s.tags.filter(t => t !== tag);
+    });
+  }
+
   function refreshScales() {
     if (typeof renderSections === 'function') renderSections();
     if (typeof refreshRing === 'function') refreshRing();
@@ -592,5 +653,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
 })();
