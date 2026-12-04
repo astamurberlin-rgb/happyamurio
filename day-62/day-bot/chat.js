@@ -1273,6 +1273,69 @@
     return false;
   }
 
+  /* «Работал с 10 до обеда», «с обеда до 18» (Астамур, 04.12.2026): у разделов нет своих часов, поэтому время раздела —
+     его отметка сегодня. Нет отметки — спросить время. Дальше фраза идёт как «с 10 до 13:20». */
+  function sectionSpan(answer) {
+    if (answer.includes('?')) return false;
+    const W = DayScaleWords.sectionSpan, clean = DaySpeech.clean, date = todayISO();
+    const text = clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    const m = W.span.exec(text);
+    if (!m) return false;
+    const forms = s => {
+      const t = clean(s.t), soft = /[ое]$/u.test(t), stem = soft ? t.slice(0, -1) : t;
+      return [t, stem + 'а', stem + 'е'].map(clean);
+    };
+    const sectionOf = w => w ? DB.sections.find(s => forms(s).includes(w.replace(/^(?:самого|раннего) /u, ''))) || null : null;
+    const from = sectionOf(m[1]), to = sectionOf(m[2]);
+    if (!from && !to) return false;
+    const sections = DayChatMarks.sections(date);
+    const build = (a, b) => text.replace(m[0], (m[0].startsWith(' ') ? ' ' : '') + 'с ' + a + ' до ' + b);
+    if (!DayQuantity.duration(build('10', '12'), DB.counters, sections)) return false;
+    const hm = t => /^\d{1,2}:\d{2}$/u.test(t || '') ? t : null;
+    const timeOf = s => {
+      const day = DB.days[date] || {};
+      const times = [hm(day.cp?.[s.k]?.time), ...(day.care?.checkins || []).filter(c => (c.sectionKey || c.sourceSectionKey) === s.k).map(c => hm(c.time))].filter(Boolean);
+      return times.sort((a, b) => a.padStart(5, '0').localeCompare(b.padStart(5, '0')))[0] || null;
+    };
+    const marked = s => /[ое]$/u.test(clean(s.t)) ? 'отмечено' : /[ая]$/u.test(clean(s.t)) ? 'отмечена' : 'отмечен';
+    const verb = W.verbs.exec(text)?.[1] || 'занимался';
+    const clockOf = reply => {
+      const said = clean(reply), c = W.clock.exec(said);
+      if (c) return +c[1] < 24 && (!c[2] || +c[2] < 60) ? c[1] + (c[2] ? ':' + c[2] : '') : null;
+      const n = DayQuantity.number(said.replace(/^(?:с|до|в) /u, ''));
+      return Number.isInteger(n) && n >= 0 && n < 24 ? String(n) : null;
+    };
+    const run = (a, b) => processPhrase(build(a, b));
+    const askTime = (prompt, then) => {
+      ask(prompt, [{name:'Не надо', run:() => bubble('Хорошо, фраза осталась в чате.')}]);
+      pending.flow = true;
+      pending.reply = reply => {
+        const t = clockOf(reply);
+        if (!t) return false;
+        pending = null; then(t); return true;
+      };
+    };
+    const start = m[1] ? (from ? timeOf(from) : m[1]) : null;
+    const end = to ? timeOf(to) : m[2];
+    if (to && !end) {
+      askTime(to.t + ' сегодня ещё не ' + marked(to) + '. До скольки ' + verb + '? Напиши, например: «до 13».', t => {
+        if (start) run(start, t);
+        else askTime('С какого времени ' + verb + '? Напиши, например: «с 9».', a => run(a, t));
+      });
+      return true;
+    }
+    if (!m[1]) {
+      askTime('С какого времени ' + verb + '? ' + to.t + ' ' + marked(to) + ' в ' + end + '.', a => run(a, end));
+      return true;
+    }
+    if (from && !start) {
+      askTime(from.t + ' сегодня ещё не ' + marked(from) + '. С какого времени ' + verb + '? Напиши, например: «с 9».', a => run(a, end));
+      return true;
+    }
+    run(start, end);
+    return true;
+  }
+
   /* Новый счётчик и тег с временем из чата (Астамур, 04.12.2026). Названия форм — из словаря; нет в словаре — спросить.
      Таймера в Day пока нет: на «засекай» честно сказать и предложить записывать время словами. */
   function counterAdd(answer) {
@@ -2157,6 +2220,7 @@
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (counterAdd(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (sectionSpan(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (scaleAdd(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (newScale(answer)) return; } catch (e) { bubble(e.message); return; }
