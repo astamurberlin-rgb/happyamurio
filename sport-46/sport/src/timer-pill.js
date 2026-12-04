@@ -232,7 +232,11 @@ function tpillSetSide(side){try{localStorage.setItem(TPILL_SIDE_KEY,side);}catch
 // меняются только значения (Астамур 02.12.2026: на «Подтягивании» кружок от «Прыжка» выше смотрелся чужим и мигал).
 function tpillIdleEi(prev=null){
   const w=state.active,p=w?.exercisePlayer;if(!w||(p&&!p.finished&&(p.running||p.elapsed>0)))return null;
-  if(document.querySelector('#modal-root .td-root,#modal-root .sheet')||!document.querySelector('.active-workout'))return null;
+  // Открыт таймер этого упражнения — его плашка остаётся под ним (не прячется): свернул таймер — он сжимается сразу в неё,
+  // без кружка, который потом раскрывается (Астамур 03.12.2026).
+  const open=document.querySelector('#modal-root .td-root');
+  if(open){const ei=Number(open.dataset.playerEi),e=w.exercises[ei];return e&&exerciseHasMetric(e,'seconds')?ei:null;}
+  if(document.querySelector('#modal-root .sheet')||!document.querySelector('.active-workout'))return null;
   const cards=[...document.querySelectorAll('.active-workout [data-exercise-card]')].map(card=>({card,r:card.getBoundingClientRect()})).filter(c=>c.r.height);
   const timedAt=y=>{let at=null;for(const c of cards)if(c.r.top<=y)at=c;if(!at||at.r.bottom<0)return null;
     const ei=Number(at.card.dataset.exerciseCard),e=w.exercises[ei],body=document.getElementById('exercise-body-'+ei);

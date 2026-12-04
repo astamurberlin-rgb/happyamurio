@@ -191,6 +191,7 @@ var MealSpeech=(function(){
   function prepare(raw){
     if(!D) return raw;
     var s=' '+nz(raw).replace(/[«»"“”]/g,' ').replace(/\s+/g,' ').trim()+' ', keep=[], NV=D.named_volumes||{}, N=D.numbers||{};
+    s=s.replace(new RegExp(D.weighed_join,'g'),'$1 с ');
     /* дробь цифрами: «кефир 2/3 стакана» — 0,67 стакана, «1 1/2 стакана» — 1,5; только правильная дробь со знаменателем 2–10 (03.12.2026) */
     s=s.replace(/(^|\s)(?:(\d{1,2})\s+)?(\d)\s*\/\s*(\d{1,2})(?=\s|[,.;!?]|$)(?!\s*\/)/g,function(m,a,w,n,d){ n=+n; d=+d; if(!(d>=2&&d<=10&&n>=1&&n<d)) return m;
       var v=(w?+w:0)+n/d; return a+String(Math.round(v*100)/100).replace('.',',') });
@@ -459,6 +460,112 @@ var MealSpeech=(function(){
       r.forms.forEach(function(f){ var k=f.split(' ').length, h=w.slice(0,k).join(' '); if(k<=w.length&&w.length-k<=1&&sameWords(f,h)&&hit.indexOf(h)<0) hit.push(h) }) });
     return hit.length?hit:null;
   }
+  var CI=D&&D.cooked_intake, methods={};
+  if(CI) Object.keys(CI.methods).forEach(function(method){
+    CI.methods[method].forEach(function(verb){ methods[nz(verb)]=method })
+  });
+  // Снимаем только распознанное обстоятельство. Неизвестное название и
+  // количество перед глаголом остаются у обычного разбора продуктов.
+  var story=D&&D.intake_story, storyRx={};
+  if(story) Object.keys(story).forEach(function(k){
+    if(typeof story[k]==='string') storyRx[k]=new RegExp(story[k]);
+  });
+  var qualifiers=story?story.qualifiers.map(function(r){return [new RegExp(r[0]),r[1]]}):[];
+  function storyFoodLookup(raw){
+    var text=nz(raw).trim(), source=storyRx.recipe.exec(text);
+    return !storyRx.comparison.test(text)&&!storyRx.provided.test(text)&&!(source&&source.index===0);
+  }
+  function intakeStory(raw){
+    if(!story||typeof raw!=='string'||/[?;:<>\n]/.test(raw)) return raw;
+    var R=storyRx, original=nz(raw).trim().replace(/[.!]+$/,'').replace(/\s+/g,' '), t=original;
+    if(R.empty_command.test(t))return t.split(' ')[0];
+    t=t.replace(R.lead,'');
+    var guardText=t.replace(R.guard_exception,'');
+    if(R.guard.test(guardText))return raw;
+    if(R.ate.test(t))t=t.replace(R.recall_lead,'');
+    var negative=R.negative_ate.exec(t), offset=negative?negative[0].length:0;
+    var ate=R.ate.exec(t.slice(offset));
+    if(ate)ate.index+=offset;
+    // Действие другого человека допускается лишь в конструкции «мама
+    // приготовила … я съел». Съевший и его порция должны быть однозначны.
+    var supplied=ate&&R.provided.exec(t);
+    if(supplied){
+      var prefix=t.slice(supplied[0].length,ate.index).trim().replace(R.supply_connector,'').replace(/[,.]+$/,'');
+      var verb=ate[1], amount=t.slice(ate.index+ate[0].length).trim().replace(R.my_share,'');
+      if(R.provider_subject.test(t)&&!ate[0].trim().includes(' ')&&R.same_gender.test(supplied[0].trim()+' '+verb))return raw;
+      if(R.foreign.test(prefix+' '+amount))return raw;
+      var food=prefix.replace(R.group_share,'');
+      if(!R.food_head.test(food))return raw;
+      if(!amount||amount.split(' ').every(function(w){return R.measure.test(w)})) t=food+' '+verb+' '+amount;
+      else return raw;
+    }else if(ate){
+      var before=t.slice(0,ate.index)+ ' ', after=t.slice(ate.index).trim().replace(/^[,.]\s*/,'');
+      if((R.cook_aside.test(before)||R.intention.test(before))&&!R.foreign.test(after)&&
+         !R.refers_back.test(t.slice(ate.index+ate[0].length).trim()))t=after;
+    }
+    if(R.foreign.test(t))return raw;
+    var place=R.place.exec(t);
+    if(place){
+      var rest=t.slice(place.index+place[0].length), head=t.slice(0,place.index);
+      if(ate&&(place.index===0||R.place_end.test(rest))||!rest&&R.bare_place.test(head))
+        t=(head+' '+rest).trim();
+    }
+    if(ate){
+      t=t.replace(R.recipe,' ').replace(R.norm_first,'$2 $3 $1');
+      t=t.replace(R.unspecified,function(original,food,verb,amount){
+        return generic(food)?food+' ⁇⁇ '+verb+' '+amount:original;
+      }).replace(R.recall_type,'$2 $3');
+    }
+    t=t.replace(R.trial,' ');
+    if(!R.comparison.test(t)||ate&&!R.unnamed.test(t)) t=t.replace(R.tail,'');
+    qualifiers.forEach(function(r){t=t.replace(r[0],r[1])});
+    if(t===original)return raw;
+    t=t.replace(/^[,\s]+|[,\s]+$/g,'').replace(/\s+/g,' ').trim();
+    return t&&t!==original?t:raw;
+  }
+
+  // Only a short description of the dish and a distinct personal portion.
+  // Another food after the intake verb belongs to the ordinary dictation parser.
+  function cookedIntake(raw){
+    if(!CI) return null;
+    var t=nz(raw).trim().replace(/[.!]+$/,'');
+    if(/[?;:]/.test(t)) return null;
+    var ate=new RegExp('(?:^|[, ]+)(?:и +)?(?:я +)?('+CI.intake+')(?=$|[, ])');
+    var done=ate.exec(t), condition=new RegExp(' '+CI.condition+'(?=$|[, ])');
+    if(done&&condition.test(t)) return {text:t.replace(condition,'')};
+    var story=(done?t.slice(0,done.index):t).replace(/^я /,'').trim();
+    var prefix=done&&Object.keys(CI.meal_prefixes).find(function(k){return story.indexOf(k+' ')===0});
+    var meal=prefix?CI.meal_prefixes[prefix]:'';
+    if(prefix)story=story.slice(prefix.length).trim();
+    var left=(done?story.replace(new RegExp(CI.story_lead),''):story).split(/ +/);
+    var method=methods[left[0]]?methods[left.shift()]:methods[left[left.length-1]]?methods[left.pop()]:null;
+    if(!method||!left.length||left.length>5) return null;
+    var food=left.join(' ');
+    // «Сварила суп», «испекла пирог»: глагол не говорит, какой это суп или пирог, — вид спросит обычный разбор.
+    if(CI.generic_dish&&new RegExp(CI.generic_dish).test(' '+food+' '))return null;
+    var amount=done?t.slice(done.index+done[0].length).trim():'';
+    if(done&&CI.locations[method])food=food.replace(new RegExp(CI.locations[method]),'');
+    var when=done&&new RegExp(CI.meal_at).exec(amount);
+    if(when){
+      if(meal&&meal!==when[1])return null;
+      meal=when[1];amount=amount.slice(when[0].length)
+    }
+    if(done)amount=amount.replace(new RegExp(CI.my_amount),'').replace(new RegExp(CI.weighed_cooked),'');
+    var count=function(s){return CARDRE?s.replace(CARDRE,function(m,a,n){return a+numberRun(n)}):s};
+    var measured=count(' '+amount+' ').trim().split(/ +/);
+    if(!done&&(left.length>2||/\d/.test(count(' '+food+' ')))) return null;
+    if(!/^[-а-я0-9 ]+$/.test(food)||/(?:^| )(?:и|не|на|для|в)(?: |$)/.test(food)) return null;
+    var share=new RegExp(CI.fraction).test(amount);
+    if(amount&&!share&&!measured.every(function(w){return /^\d+(?:[.,]\d+)?$/.test(w)||/^(?:г|гр|мл|кг|грамм[а-я]*)$/.test(w)||!!U2[w]})) return null;
+    var genericFood=generic(food), implied=new RegExp(CI.self_prepared).test(food);
+    var prepared=genericFood&&genericFood.search&&nz(genericFood.search).includes(nz(method).slice(0,4))?genericFood.search:null;
+    if(done&&method==='запечённый'&&implied) return null;
+    var counted=count(' '+food+' ').trim().match(/^(\d+) (.+)$/);
+    var adj=/[ыи]$/.test(food)?method.replace(/ый$/,'ые'):method;
+    var dish=prepared||(implied||method==='готовый'?food:counted?counted[1]+' '+method+' '+counted[2]:adj+' '+food);
+    if(!done||share) return {food:dish,prompt:share?CI.fraction_prompt:CI.quantity_prompt};
+    return {text:(dish+' '+amount+' '+meal).trim()};
+  }
   /* «готовлю суп на четверых» — рецепт, а не съеденная порция */
   function recipe(raw){
     if(!D) return null;
@@ -471,7 +578,7 @@ var MealSpeech=(function(){
     return e?{id:e.id,history:new RegExp(e.history),search:e.default_search||null,ask:!!e.ask,options:e.ask_options||(e.first_search?[e.first_search]:[])}:null;
   }
   build();
-  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
+  return {ready:function(){ return !!D }, version:function(){ return D?D.dictionary_version:'' }, prepare:prepare, intakeStory:intakeStory, storyFoodLookup:storyFoodLookup, cookedIntake:cookedIntake, numbers:function(t){ if(!CARDRE) return String(t); var s0=' '+String(t)+' '; return s0.replace(CARDRE,function(m,a,run){ return a+numberRun(run) }).trim() }, group:group, weight:weight, usdaUnit:usdaUnit, usual:usual, ownUnit:ownUnit,
     wordForms:function(){ return (D&&D.dish_word_forms)||[] }, advice:function(){ return (D&&D.dish_advice)||null }, recipe:recipe, generic:generic, composite:composite, partAs:partAs, missing:missing, similarKind:similarKind, pin:pin, eaten:eaten, weighed:weighed, cooked:cooked, unitKnown:function(t){ return U2[t]||null }, choice:function(){ return CHOICE },
     otherEater:function(){ return D&&D.other_eater },
     on:function(v){ active=!!v }, isOn:function(){ return active },
