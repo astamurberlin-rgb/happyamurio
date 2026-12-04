@@ -2011,6 +2011,7 @@ var MealBot=(function(){
     }
     var refined=pendingRefinement(S,text,message);if(refined!=null)return refined;
     var C=dialogueData(), a=S.ask, t=nrm(text).trim().replace(/[.!?]+$/,''); if(!a) return null;
+    if(actRx(portionData.conversation_signals.pause).test(t))return p(esc(C.wait_answer))+askHTML(S);
     if(actRx(C.decline).test(t)){
       var targets=S.pend.filter(function(q){ var id=q.line.fid||(q.line.alts||[])[0]; return id&&headOk(id,tokensOf(t.replace(new RegExp(C.decline,'g'),' '))) });
       if(!targets.length) targets=[a.q];
@@ -3791,7 +3792,7 @@ var MealBot=(function(){
   function reply(chat,m){
     boot();
     m=diaryWording(state(chat),questionWording(state(chat),m));
-    var S=state(chat), h, st, prevQ=S.q||null;
+    var S=state(chat), h, st, prevQ=S.q||null, previousJoke=S.joke;
     if(!m.inbox&&!m.dry){ S.q=null; QSET=null }
     if(SP) SP.on(true);
     try{
@@ -3830,6 +3831,7 @@ var MealBot=(function(){
       var dayQuestion=/^(сколько (?:калорий|белка) я съел|что я ел) (сегодня|вчера|позавчера)$/.exec(nrm(m.text).trim().replace(/[?!.]+$/,''));
       if(dayQuestion&&!S.pend.length) QSET={kind:'dayQuestion',base:dayQuestion[1],day:dayQuestion[2]};
       S.q=QSET; QSET=null;
+      if(previousJoke&&S.joke===previousJoke)S.joke=0;
     }
     syncLines(chat);
     if(typeof MealInbox!=='undefined') MealInbox.settle();
@@ -3849,6 +3851,10 @@ var MealBot=(function(){
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!m.dialogueCounted) S.turn=(S.turn||0)+1;   // счёт сообщений человека в диалоге
     /* Meal 33.9: живая речь → понятный разбору вид (числа словами, диапазон, «полбанана», поправки, пустышки, другие названия) */
     var asked=/\?\s*$/.test(String(raw).trim());
+    if(m.inbox&&m.kind!=='photo'){
+      var direct=unsupportedRequest(canData(),nrm(raw).trim().replace(/[?!.…]+$/,''));
+      if(direct)return m.dry?{dry:1,clean:true,n:0}:direct;
+    }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var question=nrm(raw).trim().replace(/[?!.]+$/,''), wording=window.HappyMealSpeechData.question_wording;
       if(actRx(portionData.diary_question.causal).test(question))
@@ -4022,8 +4028,10 @@ var MealBot=(function(){
     if(m.inbox&&hisSaid(bare)) return m.dry?{dry:1,clean:true,n:0}:p(esc(hisData().answer_inbox));   // Meal 34.12: «повтори вчерашний ужин» из шортката не выполняется
     if(m.inbox&&/^(отмени|отменить|убери|удали|сотри|замени|поменяй|перепиши|вместо|перенеси|перемести|верни|не записывай|не надо|стоп)(\s|$)/.test(bare))
       return m.dry?{dry:1,clean:true,n:0}:p('Это похоже на поправку, а не на еду. Из диктовок шортката поправки не выполняю — скажи это здесь, в диалоге.');
-    /* служебные фразы */
-    if(/^тест(\s|$|овая|овое|овый)/.test(bare)) return p('Это тест. В дневник ничего не добавляю.');
+    /* Проверяем исходные слова: подготовка еды уже могла заменить «одну» числом. */
+    var signals=window.HappyMealSpeechData.conversation_signals, signalText=nrm(m.text).trim().replace(/[?!.…]+$/,'');
+    if(actRx(signals.pause).test(signalText))return p(esc(dialogueData().wait_answer));
+    if(/^тест(\s|$|овая|овое|овый)/.test(bare)||actRx(signals.test).test(signalText)) return p('Это тест. В дневник ничего не добавляю.');
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var ac=appAct(S,m.text); if(ac) return ac+(S.pend.length?askHTML(S):'') }   // Meal 33.37: короткие команды «внеси за меня»
     /* Meal 34.13 · уточнение вторым сообщением и команды «отмени последнюю», «удали вчерашний», «убери изюм, оставь орехи» (Т4, Т8) */
     if(!m.inbox&&!m.dry&&m.kind!=='photo'&&!NEST){ var fu=followUp(chat,S,m,bare); if(fu!=null) return fu+(S.pend.length?askHTML(S):'') }
@@ -4557,12 +4565,21 @@ var MealBot=(function(){
   function canBtn(id){ var e=id&&typeof helpEntry==='function'&&helpEntry(id); return e?chips([['go:'+e.id,e.button]]):'' }
   /* {html} — ответ; {text} — просьба без «можешь», дальше как обычная фраза; null — не вопрос-умение */
   function canMenu(){ var H=typeof helpData==='function'&&helpData(); return H&&H.menu?chips(H.menu.buttons.map(function(id){ var e=helpEntry(id); return e?['go:'+e.id,e.title]:null }).filter(Boolean)):'' }
+  function unsupportedRequest(C,t){
+    var direct=C.never.find(function(rule){return rule.direct&&actRx(rule.direct).test(t)});
+    if(!direct||SP&&SP.eaten(t))return null;
+    return direct.answer?p(esc(direct.answer)):offTopic();
+  }
   function canAct(text){
     var C=canData(); if(!C) return null;
-    var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' '), m0=t.match(actRx(C.ask)); if(!m0) return null;
+    var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' '), m0=t.match(actRx(C.ask));
+    if(!m0){
+      var unavailable=unsupportedRequest(C,t);
+      return unavailable?{html:unavailable}:null;
+    }
     var rest=m0[1].trim(), w=rest.split(' '), able=actRx(C.capability).test(' '+t.slice(0,t.length-rest.length)+' ');
     if(C.verbs[w[0]]) w[0]=C.verbs[w[0]]; var cmd=w.join(' ');
-    for(var i=0;i<C.never.length;i++) if(actRx(C.never[i].said).test(' '+rest+' ')) return {html:p(esc(C.never[i].answer))+canBtn(C.never[i].help)};
+    for(var i=0;i<C.never.length;i++) if(actRx(C.never[i].said).test(' '+rest+' ')) return {html:C.never[i].answer?p(esc(C.never[i].answer))+canBtn(C.never[i].help):offTopic()};
     if(actRx(C.concrete).test(' '+rest+' ')) return {text:cmd};   // «можешь записать банан 120 г» — просто просьба
     var sk=null; for(var j=0;j<C.skills.length&&!sk;j++) if(actRx(C.skills[j].said).test(' '+rest+' ')||actRx(C.skills[j].said).test(' '+cmd+' ')) sk=C.skills[j];   // «повторять» → «повтори»
     if(!able){   // «можешь …» с чем-то кроме слов умения — просьба: «можешь удалить мой продукт сырники»
@@ -5117,7 +5134,7 @@ var MealBot=(function(){
     var J=(typeof window!=='undefined'&&window.HappyMealSpeechData||{}).jokes; if(!J||!(J.items||[]).length){ S.joke=0; return null }
     var t=nrm(raw).replace(/[?!.,…]+/g,' ').replace(/\s+/g,' ').trim();
     var ask=!/\d/.test(t)&&(J.ask||[]).some(function(w){ return new RegExp('(^|\\s)'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(t) });
-    var more=!ask&&S.joke>0&&(J.more||[]).some(function(w){ return t===w||t===w+' анекдот'||t===w+' шутку' });
+    var more=!ask&&S.joke>0&&(actRx(J.follow).test(t)||(J.more||[]).some(function(w){ return t===w||t===w+' анекдот'||t===w+' шутку' }));
     if(!ask&&!more){ S.joke=0; return null }
     S.joke=(S.joke||0)+1;
     if(S.joke>J.items.length) return p(esc(J.enough));

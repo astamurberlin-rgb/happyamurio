@@ -4311,6 +4311,8 @@ S += [
     dict(id='Кс-хвост-доля-знакомой-пиццы-рядом', clock=D, fresh_units=True, fav=['пицца четыре сыра'], mode='rec', msgs=['съел половину пиццы','180 г'], want=[('пицца четыре сыра',180,{'q':180})]),
 ]
 
+fresh_catalog_start = len(S)
+
 # --- Codex, чат 1: рассказ вокруг еды, не еда ---
 S += [
     dict(id='Кс1-4-рассказ', clock=D, mode='rec', msgs=['норма одна груша но съела две'], want=[('Груша, свежая', 356, {'q': 2, 'sec': 'am', 'date': '2026-11-13'})]),
@@ -4448,3 +4450,77 @@ S += [
     dict(id='Кс-рассказ-сулугуни', clock=D, mode='rec', msgs=['сыр какой точно не помню съел 50 г', 'сулугуни'], want=[('Сулугуни', 50, {'q': 50, 'sec': 'am'})]),
     dict(id='Кс-рассказ-сулугуни-рядом', clock=D, mode='rec', msgs=['сулугуни съела 58 г'], want=[('Сулугуни — молодой, нарезка', 58, {'q': 58, 'sec': 'am', 'date': '2026-11-13'})]),
 ]
+
+# --- Codex, чат 1: рассказ вокруг еды, не еда ---
+S += [
+    dict(id='Кс1-264-неда', clock=D, mode='none', msgs=['ну это просто тест микрофона'], want=[], reply='Это тест.', rendered_reply=True, read_only=True),
+    dict(id='Кс1-264-неда-рядом', clock=D, mode='none', msgs=['тест'], want=[], reply='Это тест', rendered_reply=True),
+    dict(id='Кс1-313-неда', clock=D, mode='none', msgs=['это проверка микрофона тест'], want=[], reply='Это тест.', rendered_reply=True, read_only=True),
+    dict(id='Кс1-313-неда-рядом', clock=D, mode='none', msgs=['тест'], want=[], reply='Это тест', rendered_reply=True),
+    dict(id='Кс-неда-это-тест', clock=D, mode='none', msgs=['это тест'], want=[], reply='Это тест.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-это-тест-рядом', clock=D, mode='none', msgs=['тест'], want=[], reply='Это тест', rendered_reply=True),
+    dict(id='Кс-неда-проверка', clock=D, mode='none', msgs=['проверка'], want=[], reply='Это тест.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-проверка-рядом', clock=D, mode='none', msgs=['тест'], want=[], reply='Это тест', rendered_reply=True),
+    dict(id='Кс-неда-проверка-связи', clock=D, mode='none', msgs=['проверка связи'], want=[], reply='Это тест.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-проверка-связи-рядом', clock=D, mode='none', msgs=['тест'], want=[], reply='Это тест', rendered_reply=True),
+    dict(id='Кс-неда-алло', clock=D, mode='none', msgs=['алло'], want=[], reply='Это тест.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-алло-рядом', clock=D, mode='none', msgs=['тест'], want=[], reply='Это тест', rendered_reply=True),
+    dict(id='Кс-неда-ты-меня-слышишь', clock=D, mode='none', msgs=['ты меня слышишь'], want=[], reply='Это тест.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-ты-меня-слышишь-рядом', clock=D, mode='none', msgs=['тест'], want=[], reply='Это тест', rendered_reply=True),
+    dict(id='Кс1-262-неда', clock=D, mode='none', msgs=['погоди одну секундочку'], want=[], reply='Жду.', rendered_reply=True, read_only=True),
+    dict(id='Кс1-262-неда-рядом', clock=D, mode='none', msgs=['минутку'], want=[], reply='Жду', rendered_reply=True),
+    dict(id='Кс-неда-погоди-не-записывай', clock=D, mode='none', msgs=['погоди не записывай'], want=[], reply='Жду.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-погоди-не-записывай-рядом', clock=D, mode='none', msgs=['минутку'], want=[], reply='Жду', rendered_reply=True),
+    dict(id='Кс-неда-подожди', clock=D, mode='none', msgs=['подожди'], want=[], reply='Жду.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-подожди-рядом', clock=D, mode='none', msgs=['минутку'], want=[], reply='Жду', rendered_reply=True),
+    dict(id='Кс-неда-секунду', clock=D, mode='none', msgs=['секунду'], want=[], reply='Жду.', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-секунду-рядом', clock=D, mode='none', msgs=['минутку'], want=[], reply='Жду', rendered_reply=True),
+    dict(id='Кс1-259-неда', clock=D, mode='none', msgs=['пошути', 'а ещё одну про повара расскажешь?'], want=[], reply='Сидит человек на диете', rendered_reply=True, read_only=True),
+    dict(id='Кс1-259-неда-рядом', clock=D, mode='none', msgs=['пошути', 'ещё'], want=[], reply='Сидит человек на диете и смотрит на торт: «Ну хоть понюхать можно?» Торт: «Можно', rendered_reply=True),
+    dict(id='Кс1-311-неда', clock=D, mode='none', msgs=['пошути', 'а ещё одну про повара'], want=[], reply='Сидит человек на диете', rendered_reply=True, read_only=True),
+    dict(id='Кс1-311-неда-рядом', clock=D, mode='none', msgs=['пошути', 'ещё'], want=[], reply='Сидит человек на диете и смотрит на торт: «Ну хоть понюхать можно?» Торт: «Можно', rendered_reply=True),
+    dict(id='Кс-неда-а-ещё-одну', clock=D, mode='none', msgs=['пошути', 'а ещё одну'], want=[], reply='Сидит человек на диете', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-а-ещё-одну-рядом', clock=D, mode='none', msgs=['пошути', 'ещё'], want=[], reply='Сидит человек на диете и смотрит на торт: «Ну хоть понюхать можно?» Торт: «Можно', rendered_reply=True),
+    dict(id='Кс1-78-неда', clock=D, mode='none', msgs=['закажи доставку риса с овощами'], want=[], reply='Нет, заказывать еду не умею', rendered_reply=True, read_only=True),
+    dict(id='Кс1-78-неда-рядом', clock=D, mode='none', msgs=['купил кефир'], want=[], reply='Не записал — это не съедено тобой: «купил кефир»', rendered_reply=True),
+    dict(id='Кс-неда-закажи-пиццу', clock=D, mode='none', msgs=['закажи пиццу'], want=[], reply='Нет, заказывать еду не умею', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-закажи-пиццу-рядом', clock=D, mode='none', msgs=['купил кефир'], want=[], reply='Не записал — это не съедено тобой: «купил кефир»', rendered_reply=True),
+    dict(id='Кс-неда-хочу-заказать-пиццу', clock=D, mode='none', msgs=['хочу заказать пиццу'], want=[], reply='Нет, заказывать еду не умею', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-хочу-заказать-пиццу-рядом', clock=D, mode='none', msgs=['купил кефир'], want=[], reply='Не записал — это не съедено тобой: «купил кефир»', rendered_reply=True),
+    dict(id='Кс1-79-неда', clock=D, mode='none', msgs=['В каком кафе в Сочи взять сегодня хороший хачапури'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс1-79-неда-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс1-121-неда', clock=D, mode='none', msgs=['предложи вино к блюду из копчёной груши'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс1-121-неда-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс1-266-неда', clock=D, mode='none', msgs=['расписание автобуса до рынка'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс1-266-неда-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс7-37-неда', clock=D, mode='none', msgs=['дождь будет к обеду'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс7-37-неда-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс7-39-неда', clock=D, mode='none', msgs=['после вина можно вести машину'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс7-39-неда-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс7-60-неда', clock=D, mode='none', msgs=['подскажи ресторан на ужин'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс7-60-неда-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-где-купить-творог-подешевле', clock=D, mode='none', msgs=['где купить творог подешевле'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-где-купить-творог-подешевле-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-где-поесть-рядом', clock=D, mode='none', msgs=['где поесть рядом'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-где-поесть-рядом-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-какое-вино-к-мясу', clock=D, mode='none', msgs=['какое вино к мясу'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-какое-вино-к-мясу-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-напомни-выпить-воду-через-час', clock=D, mode='none', msgs=['напомни выпить воду через час'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-напомни-выпить-воду-через-час-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-включи-музыку', clock=D, mode='none', msgs=['включи музыку'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-включи-музыку-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-поставь-таймер-на-10-минут', clock=D, mode='none', msgs=['поставь таймер на 10 минут'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-поставь-таймер-на-10-минут-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-позвони-маме', clock=D, mode='none', msgs=['позвони маме'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-позвони-маме-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-найди-ресторан-рядом', clock=D, mode='none', msgs=['найди ресторан рядом'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-найди-ресторан-рядом-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-посоветуй-вино-к-рыбе', clock=D, mode='none', msgs=['посоветуй вино к рыбе'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-посоветуй-вино-к-рыбе-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+    dict(id='Кс-неда-сколько-стоит-килограмм-гречки', clock=D, mode='none', msgs=['сколько стоит килограмм гречки'], want=[], reply='Я помогаю только с едой', rendered_reply=True, read_only=True),
+    dict(id='Кс-неда-сколько-стоит-килограмм-гречки-рядом', clock=D, mode='none', msgs=['какая погода завтра'], want=[], reply='Я помогаю только с едой и дневником Meal', rendered_reply=True),
+]
+
+# Ожидания этого набора относятся к каталогу без ранее заведённых продуктов и личных мер.
+for scenario in S[fresh_catalog_start:]:
+    scenario["fresh_catalog"] = True
