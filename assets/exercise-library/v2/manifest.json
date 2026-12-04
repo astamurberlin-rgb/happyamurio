@@ -1,8 +1,8 @@
 {
  "schema": "happy.exercise-library.v2",
- "version": "2.0",
+ "version": "2.1",
  "generated": "2026-12-04",
- "source": "v1 1.1 без изменений + technique.json (техника упражнений, раздел «Штанга»)",
+ "source": "v1 1.1 без изменений + technique.json (техника: «Штанга», «Гантели и гири»)",
  "counts": {
   "exercises": 137,
   "equipment": 23,
@@ -10,8 +10,8 @@
   "withHandles": 8,
   "families": 1,
   "familyCards": 1,
-  "technique": 14,
-  "techniqueSources": 10
+  "technique": 37,
+  "techniqueSources": 14
  },
  "files": [
   {
@@ -36,8 +36,8 @@
   },
   {
    "path": "technique.json",
-   "size": 74993,
-   "sha256": "f578e9973390661b99a3864706842285891eb7d48c926b17fb2c6ccbfcb318c9"
+   "size": 158462,
+   "sha256": "5e5e2719d06c9337fed976f7b80c4fed8c036948d8994125221205dbb4be14b8"
   }
  ],
  "rules": "ids are stable and never removed or renamed; technique items are keyed by exercise id; every technique point carries a tag (Н/М/З/Т) and source keys"
