@@ -981,3 +981,6 @@ setInterval(()=>{
 },200);
 // §26 Просмотр листа: все упражнения сразу раскрыты, вид тот же; «+ Подход» и «+ Перерыв» — только в «Редактировать» (Астамур 04.12.2026).
 {const cardBeforeAllOpen=wfPlanCard;wfPlanCard=function(t,item,i){if(wfPlanReorder)return cardBeforeAllOpen(t,item,i);const keep=wfPlanOpen;wfPlanOpen={id:t.id,i};try{return cardBeforeAllOpen(t,item,i);}finally{wfPlanOpen=keep;}};}
+// §27 Просмотр листа — только чтение: числа и названия подходов не правятся, клавиатура не открывается, строки не смахиваются; правка — после «Редактировать» (Астамур 04.12.2026).
+{let q=0;const lock=()=>{q=0;document.querySelectorAll('.wf-plan-body.wf-plan-view input,.wf-plan-body.wf-plan-view textarea').forEach(i=>{if(!i.readOnly){i.readOnly=true;i.tabIndex=-1;i.dataset.wfViewLock='1';}});};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(lock);}).observe(document.documentElement,{childList:true,subtree:true});}

@@ -3197,6 +3197,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}
 /* Просмотр листа (не «Редактировать»): в раскрытой карточке нет «+ Подход» и «+ Перерыв» (Астамур 04.12.2026) */
 .wf-plan-body.wf-plan-view .plan-add-bar,.wf-plan-body.wf-plan-view .plan-add-actions{display:none!important}
+/* §27 Просмотр листа: подходы только для чтения (Астамур 04.12.2026) */
+.wf-plan-body.wf-plan-view *{pointer-events:none!important;-webkit-user-select:none;user-select:none}
+.wf-plan-body.wf-plan-view input{caret-color:transparent}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -11758,6 +11761,9 @@ setInterval(()=>{
 },200);
 // §26 Просмотр листа: все упражнения сразу раскрыты, вид тот же; «+ Подход» и «+ Перерыв» — только в «Редактировать» (Астамур 04.12.2026).
 {const cardBeforeAllOpen=wfPlanCard;wfPlanCard=function(t,item,i){if(wfPlanReorder)return cardBeforeAllOpen(t,item,i);const keep=wfPlanOpen;wfPlanOpen={id:t.id,i};try{return cardBeforeAllOpen(t,item,i);}finally{wfPlanOpen=keep;}};}
+// §27 Просмотр листа — только чтение: числа и названия подходов не правятся, клавиатура не открывается, строки не смахиваются; правка — после «Редактировать» (Астамур 04.12.2026).
+{let q=0;const lock=()=>{q=0;document.querySelectorAll('.wf-plan-body.wf-plan-view input,.wf-plan-body.wf-plan-view textarea').forEach(i=>{if(!i.readOnly){i.readOnly=true;i.tabIndex=-1;i.dataset.wfViewLock='1';}});};
+ new MutationObserver(()=>{if(!q)q=requestAnimationFrame(lock);}).observe(document.documentElement,{childList:true,subtree:true});}
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,

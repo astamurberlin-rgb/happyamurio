@@ -464,3 +464,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .training-heading.wf-detail-heading>h1.view-title{height:24px!important;line-height:24px!important}
 /* Просмотр листа (не «Редактировать»): в раскрытой карточке нет «+ Подход» и «+ Перерыв» (Астамур 04.12.2026) */
 .wf-plan-body.wf-plan-view .plan-add-bar,.wf-plan-body.wf-plan-view .plan-add-actions{display:none!important}
+/* §27 Просмотр листа: подходы только для чтения (Астамур 04.12.2026) */
+.wf-plan-body.wf-plan-view *{pointer-events:none!important;-webkit-user-select:none;user-select:none}
+.wf-plan-body.wf-plan-view input{caret-color:transparent}
