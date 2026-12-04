@@ -47,15 +47,21 @@
   {
    "id": "barbell-deadlift",
    "cover": {
-    "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "status": "frame",
+    "file": "barbell-deadlift/cover.jpg",
+    "fromVideoSec": 7,
+    "size": "512x512"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "ready",
     "file": "barbell-deadlift/video.mp4",
     "license": "ymove-free",
-    "sourceUrl": "https://ymove.app/mkt/tim-barbell-deadlift.mp4"
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-deadlift.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 20.0,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "note": "присланный файл обрывался в конце; пересобран без звука, ролик целиком"
    }
   },
   {
@@ -82,15 +88,20 @@
   {
    "id": "barbell-bench-press",
    "cover": {
-    "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "status": "frame",
+    "file": "barbell-bench-press/cover.jpg",
+    "fromVideoSec": 2,
+    "size": "512x512"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "ready",
     "file": "barbell-bench-press/video.mp4",
     "license": "ymove-free",
-    "sourceUrl": "https://ymove.app/mkt/tim-barbell-bench-press.mp4"
+    "sourceUrl": "https://ymove.app/mkt/tim-barbell-bench-press.mp4",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 14.8,
+    "receivedFrom": "Астамур, 04.12.2026"
    }
   },
   {
@@ -141,6 +152,100 @@
     "status": "placeholder",
     "file": "placeholder.png"
    }
+  },
+  {
+   "id": "dumbbell-goblet-squat",
+   "cover": {
+    "status": "frame",
+    "file": "dumbbell-goblet-squat/cover.jpg",
+    "fromVideoSec": 5,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "dumbbell-goblet-squat/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 19.1,
+    "receivedFrom": "Астамур, 04.12.2026"
+   }
+  },
+  {
+   "id": "dumbbell-single-arm-row",
+   "cover": {
+    "status": "frame",
+    "file": "dumbbell-single-arm-row/cover.jpg",
+    "fromVideoSec": 5,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "dumbbell-single-arm-row/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 12.8,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "note": "присланный файл обрывался в конце; пересобран без звука, ролик целиком"
+   }
+  },
+  {
+   "id": "dumbbell-curl",
+   "cover": {
+    "status": "frame",
+    "file": "dumbbell-curl/cover.jpg",
+    "fromVideoSec": 4,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "dumbbell-curl/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 13.1,
+    "receivedFrom": "Астамур, 04.12.2026"
+   }
+  },
+  {
+   "id": "kettlebell-swing",
+   "cover": {
+    "status": "frame",
+    "file": "kettlebell-swing/cover.jpg",
+    "fromVideoSec": 0.75,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "kettlebell-swing/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 8.8,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "note": "присланный файл обрывался в конце; пересобран без звука, ролик целиком"
+   }
+  },
+  {
+   "id": "cable-woodchop",
+   "cover": {
+    "status": "frame",
+    "file": "cable-woodchop/cover.jpg",
+    "fromVideoSec": 3,
+    "size": "512x512"
+   },
+   "video": {
+    "status": "ready",
+    "file": "cable-woodchop/video.mp4",
+    "license": "ymove-free",
+    "width": 720,
+    "height": 1280,
+    "durationSec": 16.7,
+    "receivedFrom": "Астамур, 04.12.2026",
+    "focus": "bottom"
+   },
+   "note": "упражнения нет в справочнике v2: ролик лежит про запас"
   }
  ]
 }

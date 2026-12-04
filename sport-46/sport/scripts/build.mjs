@@ -4,7 +4,7 @@
  * Проверки берут собранное из памяти: import {files} from './build.mjs' — при импорте на диск ничего не пишется. */
 import { readFile, mkdir, writeFile, cp } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { loadSeed, loadLibrary, loadMedia, loadMediaPlaceholder, EXERCISE_LIBRARY_URL, EXERCISE_MEDIA_VERSION } from './seed.mjs';
+import { loadSeed, loadLibrary, loadMedia, loadMediaPlaceholder, loadVideos, loadTechnique, EXERCISE_LIBRARY_URL, EXERCISE_MEDIA_VERSION, EXERCISE_VIDEO_VERSION } from './seed.mjs';
 
 const root = new URL('../', import.meta.url);
 const [template, app, license] = await Promise.all([
@@ -20,7 +20,8 @@ const seed=await loadSeed(),exerciseLibrary=await loadLibrary();
 const LAB=process.env.HAPPY_SPORT_LAB==='1',assetBase=LAB?'./assets/':'../assets/';
 const EXERCISE_MEDIA_LIBRARY=assetBase+'exercise-media/'+EXERCISE_MEDIA_VERSION+'/';
 const exerciseMediaItems=await loadMedia(),exerciseMediaPlaceholder=await loadMediaPlaceholder();
-const seedText=JSON.stringify({...seed,exerciseLibrary:{url:EXERCISE_LIBRARY_URL,version:exerciseLibrary.manifest.version,generated:exerciseLibrary.manifest.generated},exerciseFamilies:exerciseLibrary.families,exerciseCards:exerciseLibrary.cards,exerciseMedia:{base:EXERCISE_MEDIA_LIBRARY,items:exerciseMediaItems,placeholder:exerciseMediaPlaceholder&&{...exerciseMediaPlaceholder,cover:EXERCISE_MEDIA_LIBRARY+exerciseMediaPlaceholder.cover}}});
+const exerciseVideos=await loadVideos(),exerciseTechnique=await loadTechnique();
+const seedText=JSON.stringify({...seed,exerciseVideos:{items:Object.fromEntries(Object.entries(exerciseVideos).map(([id,v])=>{const base=assetBase+'exercise-media/'+EXERCISE_VIDEO_VERSION+'/';return [id,{...v,video:base+v.video,cover:v.cover&&base+v.cover}]}))},exerciseTechnique,exerciseLibrary:{url:EXERCISE_LIBRARY_URL,version:exerciseLibrary.manifest.version,generated:exerciseLibrary.manifest.generated},exerciseFamilies:exerciseLibrary.families,exerciseCards:exerciseLibrary.cards,exerciseMedia:{base:EXERCISE_MEDIA_LIBRARY,items:exerciseMediaItems,placeholder:exerciseMediaPlaceholder&&{...exerciseMediaPlaceholder,cover:EXERCISE_MEDIA_LIBRARY+exerciseMediaPlaceholder.cover}}});
 for (const field of ['workouts','measurements','rawMeasurements']) {
   if (seed[field]?.length) throw new Error('Публичная сборка не должна содержать личные записи: '+field);
 }
@@ -93,7 +94,7 @@ const sharedCss=await readShared('happy-ui.css'),measurementsCss=await readShare
 const sportAppLinks=await read('src/app-links.js');
 const sportFoodCounters=await read('src/food-counters.js');
 const workoutInteractions=await read('src/workout-interactions.js');
-const exerciseContext=await read('src/exercise-context.js')+'\n'+await read('src/exercise-families.js'),exerciseContextCss=await read('src/exercise-context.css');
+const exerciseContext=await read('src/exercise-context.js')+'\n'+await read('src/exercise-families.js')+'\n'+await read('src/exercise-technique.js'),exerciseContextCss=await read('src/exercise-context.css')+'\n'+await read('src/exercise-technique.css');
 const timerActions=await read('src/timer-actions.js'),timerActionsCss=await read('src/timer-actions.css');
 const metricField=await read('src/metric-field.js'),metricCss=await read('src/metric-field.css');
 const appearanceCss=await readShared('happy-appearance.css');
@@ -130,7 +131,7 @@ const strongNativeCore=await read('src/strong-native-core.js'),strongNativeMappi
 // Lab 10.11.2026: a lab copy says so in its title and version line and lists its own note first in the update history;
 // links to the neighbouring apps point at the published site, because the lab copy lives elsewhere.
 const labNote=LAB?JSON.parse(await readFile(new URL('../LAB-NOTES.json',root),'utf8')):null;
-const labText=text=>!LAB?text:text.replaceAll("'Happy Sport · Update 46.9'",()=>JSON.stringify(labNote.label)).replace('const sportReleases=[',()=>'const sportReleases=['+JSON.stringify(labNote.release)+',');
+const labText=text=>!LAB?text:text.replaceAll("'Happy Sport · Update 46.10'",()=>JSON.stringify(labNote.label)).replace('const sportReleases=[',()=>'const sportReleases=['+JSON.stringify(labNote.release)+',');
 // Some viewers frame a hosted page without storage access (localStorage throws). The lab copy then keeps its journal
 // in memory for the visit instead of stopping at «Журнал защищён». Release builds are not touched.
 const labStorageShim=`<script>(function(){try{window.localStorage.getItem('happy-lab-probe');return}catch(e){}

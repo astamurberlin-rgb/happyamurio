@@ -102,17 +102,15 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select,.
 .sheet:has(.exercise-context-tabs) .sheet-top{box-sizing:border-box;min-height:44px;height:auto;align-items:center}
 /* на других вкладках карандаш невидим, но место держит: длинное название переносится одинаково на всех вкладках */
 
-/* карточка упражнения: шапка (ручка, название, вкладки) стоит на месте, прокручивается только содержимое вкладки;
-   у каждой вкладки своя прокрутка — при переключении ничего не прыгает (Астамур 17.11.2026) */
-.sheet:has(.exercise-context-tabs){display:flex!important;flex-direction:column;overflow:hidden!important;overscroll-behavior:contain}
+/* Карточка упражнения — отдельная страница (Астамур, 04.12.2026): выезжает снизу и раскрывается на весь экран, без
+   скруглённых углов и полосы сверху. Шапка (ручка, название, вкладки) не закреплена: листается весь лист вместе с ней,
+   так вертикальное видео помещается по высоте. Вкладка, которая короче экрана, тянется до низа — «Сохранить» остаётся
+   внизу. Место под нижним меню лежит внутри прокрутки: долистав до конца, последнюю кнопку видно целиком над меню. */
+#modal-root .sheet:has(.exercise-context-tabs){height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;margin-top:0!important;border-radius:0!important;border-width:0!important;padding-top:max(var(--happy-space-8),env(safe-area-inset-top))!important;padding-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-12) + var(--happy-space-sheet-bottom) + env(safe-area-inset-bottom))!important}
+.sheet:has(.exercise-context-tabs){display:flex!important;flex-direction:column;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .sheet:has(.exercise-context-tabs)>.grip,.sheet:has(.exercise-context-tabs)>.sheet-top,.sheet:has(.exercise-context-tabs)>.exercise-context-tabs{flex:none;position:relative!important;top:auto!important}
-.sheet:has(.exercise-context-tabs)>.exercise-context-tabs{margin-bottom:12px!important}
-.sheet:has(.exercise-context-tabs)>:is(form,section):not([hidden]){flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 -20px;padding:12px 20px 24px;-webkit-mask-image:linear-gradient(transparent,#000 12px);mask-image:linear-gradient(transparent,#000 12px)}
-/* Содержимое листа листается за нижним меню, как страница на главной (Астамур, 02.12.2026: «меню зафиксировано, остальное
-   за ним» — раньше область обрывалась над меню ровным краем и в низком окне Safari срезала кнопку). Место под меню лежит
-   внутри области прокрутки: долистав до конца, последнюю кнопку видно целиком над меню. */
-#modal-root .sheet:has(.exercise-context-tabs){padding-bottom:0!important}
-.sheet:has(.exercise-context-tabs)>:is(form,section):not([hidden]){padding-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-12) + var(--happy-space-sheet-bottom) + env(safe-area-inset-bottom))}
+.sheet:has(.exercise-context-tabs)>.exercise-context-tabs{margin-bottom:var(--happy-space-12)!important}
+.sheet:has(.exercise-context-tabs)>:is(form,section):not([hidden]){flex:1 0 auto;min-height:0;overflow:visible}
 #exercise-config-form[data-scope=add]>:first-child{border-top:0!important;margin-top:0!important}
 /* Раздел открыт (тренировка, карточка тренировки или упражнения) — главная под ним не рисуется (Астамур, 03.12.2026, снимки из
    Safari: под пилюлей адреса и клавиатурой проступали «Теннис» и «Счётчики» с главной — «отпечаток даже от страницы главной,
