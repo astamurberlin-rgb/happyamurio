@@ -3,4 +3,4 @@
 .he-arcs{position:absolute;pointer-events:none;isolation:isolate}.he-arcs .he-layer{position:absolute;inset:0}
 
 /* 25.11.2026 (Астамур): карточка виджета как в Day/Meal и образце — скругление 26 и та же двойная тень, что у Meal */
-.card.happy-energy{border-radius:26px!important;box-shadow:0 1px 2px rgba(4,40,80,.05),0 8px 22px rgba(4,40,80,.06)!important}
+.card.happy-energy{border-radius:26px!important;background:rgba(255,255,255,.10)!important;-webkit-backdrop-filter:blur(18px) saturate(1.8)!important;backdrop-filter:blur(18px) saturate(1.8)!important;box-shadow:0 1px 2px rgba(4,40,80,.05),0 8px 22px rgba(4,40,80,.06)!important}
