@@ -69,3 +69,26 @@ export async function loadSeed(){
   return {...base,exercises:library.exercises,equipment:library.equipment};
 }
 export async function loadMuscles(){return (await loadLibrary()).muscles}
+/* Sport 46.10 (Астамур, 04.12.2026): вкладка «Инструкции» — ролик упражнения и техника шаг за шагом.
+   Ролики и обложки — assets/exercise-media/v2/ (в приложение идёт только то, у чего есть лицензия из catalog.licenses);
+   техника — assets/exercise-library/v2/technique.json. Остальной справочник упражнений приложение пока берёт из v1. */
+export const EXERCISE_VIDEO_VERSION='v2';
+const videoRoot=new URL('../../assets/exercise-media/'+EXERCISE_VIDEO_VERSION+'/',sportRoot);
+export async function loadVideos(){
+  const catalog=await json(new URL('catalog.json',videoRoot)),out={};
+  for(const item of catalog.items||[]){
+    const v=item.video;if(v?.status!=='ready')continue;
+    const license=catalog.licenses?.[v.license];if(!license?.credit||!license.creditUrl)throw new Error('Exercise video without a known license: '+item.id);
+    for(const path of [v.file,item.cover?.status==='frame'?item.cover.file:null].filter(Boolean)){
+      if(!/^[a-z0-9-]+\/[a-z0-9-]+\.(mp4|jpg)$/.test(path))throw new Error('Exercise video path is not allowed: '+path);
+      await readFile(new URL(path,videoRoot));
+    }
+    out[item.id]={video:v.file,cover:item.cover?.status==='frame'?item.cover.file:'',portrait:v.height>v.width,focus:v.focus==='bottom'?'bottom':'top',owner:license.owner.split(' (')[0],creditUrl:license.creditUrl};
+  }
+  return out;
+}
+export async function loadTechnique(){
+  const t=await json(new URL('../../assets/exercise-library/v2/technique.json',sportRoot));
+  for(const [id,item] of Object.entries(t.items||{}))if(!Array.isArray(item.start)||!Array.isArray(item.phases))throw new Error('Technique item is incomplete: '+id);
+  return {version:t.version,sources:Object.fromEntries(Object.entries(t.sources||{}).map(([k,s])=>[k,{org:s.org,title:s.title,url:s.url}])),items:t.items||{}};
+}

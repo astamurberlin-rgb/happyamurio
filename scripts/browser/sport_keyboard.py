@@ -210,7 +210,8 @@ with sync_playwright() as p:
     # Поле внизу карточки (Астамур, 03.12.2026: «если поле ввода внизу — некрасиво… если вверху, то всё норм»). Телефон
     # страницу не толкает: курсор ставит сам код и просит телефон к полю не подъезжать, а строку с полем поднимает над
     # клавиатурой прокруткой внутри карточки. Карточка остаётся под клавиатурой целиком.
-    page.locator(".panel-screen [data-wf-item]").first.tap()
+    # С Sport 46.8 лист тренировки открывается для чтения: все упражнения раскрыты, поля — после «Редактировать».
+    page.locator('.panel-screen [data-action="edit-template"]').first.tap()
     page.wait_for_timeout(700)
     fields = page.locator(".panel-screen input[type=number]")
     low = fields.nth(fields.count() - 1)
@@ -239,6 +240,25 @@ with sync_playwright() as p:
     page.evaluate("()=>closePanel()")
     page.wait_for_timeout(100)
     check("карточку закрыли: главная сразу на месте", page.evaluate(HOME_SEEN)["seen"] > 0)
+    # Замеры тела в журнале — без всяких пометок (Астамур, 04.12.2026, снимок замеров Sport, поднятых телефоном:
+    # «Чинили в meal а тут нет… логичнее сделать все, а если надо какую-то по другому то исключения»): любое поле в области
+    # с прокруткой остаётся под клавиатурой вместе с ней, курсор ставит код, поле поднимает прокрутка.
+    page.evaluate("()=>{journalTab='measurements';goto('journal')}")
+    page.wait_for_timeout(700)
+    page.locator('#happy-measurements [data-hm="add"]').tap()
+    page.wait_for_timeout(600)
+    pick = page.evaluate("""()=>[...document.querySelectorAll('.hm-add .hm-in')].findIndex(e=>e.getBoundingClientRect().top>560&&e.getBoundingClientRect().bottom<840)""")
+    page.evaluate("()=>{window.__focus.length=0}")
+    page.locator(".hm-add .hm-in").nth(max(pick, 0)).tap()
+    page.wait_for_timeout(250)
+    page.evaluate("()=>__keyboard(330,0)")
+    page.wait_for_timeout(900)
+    seen = page.evaluate("""()=>{const a=document.activeElement,r=a.getBoundingClientRect();return {field:[r.top,r.bottom],asked:window.__focus.slice(),y:scrollY,hm:!!a.closest('.hm-add')}}""")
+    out["measurements"] = {"поле": pick, "с клавиатурой": seen}
+    check("замеры тела: курсор ставит код, страницу телефон не толкает, поле видно над клавиатурой",
+          pick >= 0 and seen["hm"] and seen["asked"] == [True] and seen["field"][0] >= 0 and seen["field"][1] <= 522 - 15)
+    page.evaluate("()=>{document.activeElement.blur();__keyboard(0,0)}")
+    page.wait_for_timeout(700)
     ctx.close()
     b.close()
 
