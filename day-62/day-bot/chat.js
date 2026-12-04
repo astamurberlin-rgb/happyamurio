@@ -1166,7 +1166,7 @@
 
   /* Несколько тегов одной фразой, снять, заменить, «какие теги отмечены» (Астамур, 03.12.2026).
      Чат открыт из раздела — теги этого раздела; раздел назван во фразе — его теги; иначе теги всех разделов дня. */
-  function tagList(answer) {
+  function tagList(answer, title = '') {
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords));
     if (DaySpeech.dateHints(spoken, DayScaleWords).some(h => h !== 'today')) return false;
     const date = home?.date || todayISO();
@@ -1199,7 +1199,7 @@
       const names = rows.map(r => (place ? '' : r.section.t + ' → ') + r.tag + (isOn(r).length ? ' ✓' : ''));
       const prompt = (place ? 'Теги «' + place.t + '»: ' : 'Теги: ') + names.join(', ') + '.' + (free.length ? ' Нажми, чтобы отметить.' : '');
       if (!free.length) { bubble(prompt); return true; }
-      ask(prompt, free.map(row => ({name:place ? row.tag : row.section.t + ' → ' + row.tag, run:() => {
+      ask(title || prompt, free.map(row => ({name:place ? row.tag : row.section.t + ' → ' + row.tag, run:() => {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
         chooseTags(date, {groups:[{choices:[row]}]}, DayChatMarks.sections(date));
       }})));
@@ -1338,6 +1338,59 @@
 
   /* Новый счётчик и тег с временем из чата (Астамур, 04.12.2026). Названия форм — из словаря; нет в словаре — спросить.
      Таймера в Day пока нет: на «засекай» честно сказать и предложить записывать время словами. */
+  /* Вводные фразы (Астамур, 04.12.2026): «Запишешь настроение?» → «Да. Какое настроение?» и подписи; «привет, запишем
+     настроение» — приветствие не мешает; «отметь теги дня» → теги кнопками; «сделаем запись» → «Что записать?». */
+  function askScale(metric, prompt, date) {
+    const owner = DayData.account.current()?.uid, current = DayChatMarks.current();
+    const sections = [current, ...DayChatMarks.sections(date)].filter(s => s.scales?.includes(metric.k));
+    const options = DaySpeech.choices(metric);
+    if (!sections.length || !options.length) return false;
+    const W = DayScaleWords.intro, skip = {name:W.skip, run:() => bubble('Отметка пропущена.')};
+    ask(prompt, [...options.map(option => ({name:option.label, run:() => {
+      const save = section => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        commit({date, section}, [option]);
+      };
+      if (sections.length === 1 || sections[0].k === current.k) save(sections[0]);
+      else ask('В каком разделе отметить «' + metric.t + '»?', [...sections.map(section => ({name:section.t, run:() => save(section)})), skip]);
+    }})), skip]);
+    return true;
+  }
+  function intro(answer) {
+    const W = DayScaleWords.intro, clean = DaySpeech.clean;
+    let spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    const hello = spoken.match(W.greeting);
+    if (hello) spoken = spoken.slice(hello[0].length).trim();
+    if (hello && W.smalltalk.test(spoken)) { bubble(W.morning.test(hello[0]) ? W.helloMorning : W.hello); return true; }
+    const date = todayISO();
+    const scaleOf = said => DB.metrics.find(m => {
+      const name = clean(m.t);
+      return name === said || (name.length > 4 && said.length === name.length && said.slice(0, -1) === name.slice(0, -1));
+    });
+    const which = metric => {
+      const first = clean(metric.t).split(' ')[0];
+      const kind = /(?:ая|яя)$/u.test(first) ? 'f' : /(?:ое|ее)$/u.test(first) ? 'n' : /(?:ые|ие)$/u.test(first) && first !== clean(metric.t) ? 'p'
+        : /(?:ый|ий|ой)$/u.test(first) ? 'm' : /[ая]$/u.test(first) ? 'f' : /[еоё]$/u.test(first) ? 'n' : /[иы]$/u.test(first) ? 'p' : 'm';
+      return W.which[kind] + ' ' + metric.t.toLocaleLowerCase('ru') + '?';
+    };
+    const can = spoken.match(W.can), let_ = spoken.match(W.let);
+    const said = (can || let_)?.[1];
+    const metric = said && scaleOf(said);
+    if (metric) return askScale(metric, (can ? 'Да. ' : '') + which(metric), date);
+    if (W.tags.test(spoken)) return tagList('какие у меня теги', W.tagsPrompt);
+    if (W.start.test(spoken)) {
+      const current = DayChatMarks.current();
+      const scales = (current.scales || []).map(k => DB.metrics.find(m => m.k === k)).filter(Boolean);
+      ask(W.whatPrompt, [
+        ...scales.map(m => ({name:m.t, run:() => { if (!askScale(m, which(m), date)) bubble('Шкалы «' + m.t + '» нет в разделах.'); }})),
+        {name:W.tagsButton, run:() => { if (!tagList('какие у меня теги', W.tagsPrompt)) bubble('Тегов в разделах нет.'); }},
+        {name:W.diaryButton, run:() => DayChatText.handle('Хочу записать в дневник', ask, bubble, null, null, button, home)}
+      ]);
+      return true;
+    }
+    return false;
+  }
+
   /* Еду ведёт Meal, тренировки — Sport (Астамур, 04.12.2026): бот не пишет их в Day, а говорит, куда идти,
      и даёт кнопку «Открыть». Своё человека во фразе (тег, счётчик, шкала, подпись) главнее — фраза идёт дальше. */
   function openApp(box, app) {
@@ -2245,6 +2298,7 @@
       try { if (prior.reply(answer)) return; } catch (e) { bubble(e.message); return; }
     }
     if (!chosen) {
+      try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (counterAdd(answer)) return; } catch (e) { bubble(e.message); return; }
