@@ -17,21 +17,31 @@ PH = re.compile(r"\{[^{}]*\}")
 os.makedirs(os.path.join(release, "i18n"), exist_ok=True)
 for lang in ("en", "de", "es"):
     tr = json.load(open(f"i18n/{lang}.json", encoding="utf-8"))
-    exact, tpl = {}, []
+    exact, tpl, derived = {}, [], []
+    EMPTY = re.compile(r"^\s*<(\w+)[^>]*></\1>\s*")   # «<i></i> Совпадает»: точка-значок отдельным узлом, на экране текст «Совпадает»
     for s in strings:
         out = tr.get(s["key"], "").strip()
         if not out:
             continue
-        if PH.search(s["ru"]):
-            tpl.append([s["ru"], out])
+        ru = s["ru"]
+        if EMPTY.match(ru) and EMPTY.match(out):
+            ru, out = EMPTY.sub("", ru), EMPTY.sub("", out)
+        if PH.search(ru):
+            tpl.append([ru, out])
             # значок или число отдельным узлом: «{icon} Пустая тренировка» на экране — текст «Пустая тренировка»
-            m, n = re.fullmatch(r"(\{[^{}]*\})\s*([^{}]+)", s["ru"]), re.fullmatch(r"([^{}]+?)\s*(\{[^{}]*\})", s["ru"])
+            m, n = re.fullmatch(r"(\{[^{}]*\})\s*([^{}]+)", ru), re.fullmatch(r"([^{}]+?)\s*(\{[^{}]*\})", ru)
             if m and out.startswith(m.group(1)):
-                exact.setdefault(m.group(2).strip(), out[len(m.group(1)):].strip())
+                derived.append((m.group(2).strip(), out[len(m.group(1)):].strip()))
             elif n and out.endswith(n.group(2)):
-                exact.setdefault(n.group(1).strip(), out[:-len(n.group(2))].strip())
+                derived.append((n.group(1).strip(), out[:-len(n.group(2))].strip()))
+            # «Было · {дата}»: на экране части через « · » переводятся по одной — слову нужна своя строка
+            rp, op = ru.split(" · "), out.split(" · ")
+            if len(rp) > 1 and len(rp) == len(op):
+                derived += [(a.strip(), b.strip()) for a, b in zip(rp, op) if not PH.search(a) and a.strip()]
         else:
-            exact.setdefault(s["ru"], out)
+            exact.setdefault(ru, out)
+    for a, b in derived:   # после настоящих строк: выведенная не заменяет точную
+        exact.setdefault(a, b)
     path = os.path.join(release, "i18n", f"{lang}.json")
     json.dump({"v": 1, "lang": lang, "app": app, "exact": exact, "tpl": tpl}, open(path, "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
