@@ -6,8 +6,9 @@
  *
  * Вход для модели: функция пускает только аккаунт Астамура. Пробная копия берёт из настоящего входа Meal на этом устройстве
  * один временный пропуск (access token, живёт около часа) — до того, как site-trial.js отделит память (window.HaikuPass).
- * Ключ дневника и пропуск для продления она не читает, сама ничего не пишет и вход не продлевает: пропуск истёк —
- * открыть настоящий Meal на минуту и обновить эту страницу.
+ * Ключ дневника и пропуск для продления она не читает, сама ничего не пишет и вход не продлевает.
+ * Нет пропуска (в этом браузере нет входа в Meal или он устарел) — можно войти прямо в копии почтой и паролем: это отдельный
+ * вход только для Haiku, живёт в памяти страницы до её закрытия, нигде не сохраняется и настоящий вход Meal не трогает.
  *
  * Вопросы (05.12.2026, «да» Астамура): вопрос о своих записях, продукте или готовке сначала получает бот приложения — его
  * справочник «Как готовить» и данные. Нет ответа в базе — Haiku ищет в интернете (функция, mode "web": до 2 поисков на вопрос,
@@ -22,6 +23,25 @@
 var FN='https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model';
 var pass=window.HaikuPass;
 if(!pass||typeof MealBot==='undefined')return;
+var AUTH='https://geqziziycpclhnucnsyx.supabase.co/auth/v1/token?grant_type=',KEY='sb_publishable_I8tmZHGlz7CJn9SavbApCg_gg1G890r';
+var own=null, waiting=null;   // свой вход для Haiku: только в памяти страницы
+async function grant(type,body){
+ var r=await pass.fetch(AUTH+type,{method:'POST',headers:{apikey:KEY,'content-type':'application/json'},body:JSON.stringify(body)});
+ var j=await r.json().catch(function(){return {}});
+ if(!r.ok||!j.access_token)throw new Error(r.status===400?'Почта или пароль не подходят.':'Не получилось войти.');
+ return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};
+}
+async function token(){
+ var t=pass.token();if(t)return t;
+ if(!own)return null;
+ if(Date.now()<own.exp-60000)return own.at;
+ try{own=await grant('refresh_token',{refresh_token:own.rt});return own.at}catch(e){own=null;return null}
+}
+function loginHTML(){return '<p>Haiku не видит входа в Meal в этом браузере. Войди здесь — это вход только для Haiku: он живёт, пока открыта страница, записи остаются в придуманном дневнике.</p>'+
+ '<form data-haiku-login><input class="happy-input" type="email" name="e" autocomplete="username" placeholder="Почта" required> '+
+ '<input class="happy-input" type="password" name="p" autocomplete="current-password" placeholder="Пароль" required> '+
+ '<div class="mbChips"><button type="submit" class="chip">Войти для Haiku</button></div></form>'+
+ '<p class="mlHint">Входишь через Google? Тогда открой amurio.app/meal/ в этом браузере, войди и обнови эту страницу.</p>'}
 var ADDED={}, lastQA=null, prev=null, pending=null, spent=0, count=0, asks={}, askSeq=0;
 function pad(n){return String(n).padStart(2,'0')}
 function localNow(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
@@ -138,15 +158,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 async function turn(chat,text,ctx,m){
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Haiku думает'};
  chat.msgs.push(slot);chat.busy++;ctx.render();
- var at=pass.token();
- if(!at){show(chat,slot,'<p>Нет входа для Haiku: открой настоящий Meal на этом телефоне на минуту, потом обнови эту страницу.</p>',ctx);return}
+ var at=await token();
+ if(!at){waiting={text:text,m:m};show(chat,slot,loginHTML(),ctx);return}
  var t=localNow(),nowMs=Date.parse(t+'Z'),body={text:text,now:t,source:'chat',records:records(t.slice(0,10))};
  if(pending)body.pending=pending;
  if(prev&&nowMs-prev.ms<600e3)body.previous={text:prev.text,seconds_ago:(nowMs-prev.ms)/1000};
  var j;
  try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
- if(j.http===401){show(chat,slot,'<p>Сервер не пустил: вход устарел. Открой настоящий Meal на минуту и обнови эту страницу.</p>',ctx);return}
+ if(j.http===401){own=null;waiting={text:text,m:m};show(chat,slot,'<p>Сервер не пустил этот вход.</p>'+loginHTML(),ctx);return}
  if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
  pending=null;prev={ms:nowMs,text:text};count++;spent+=j.cost_usd||0;
  var res=j.result,h='',ask=null,wrote=false;
@@ -175,6 +195,18 @@ async function turn(chat,text,ctx,m){
  show(chat,slot,h+meta(j),ctx);
 }
 var CTX=null;
+document.addEventListener('submit',async function(e){
+ var f=e.target.closest&&e.target.closest('[data-haiku-login]');if(!f)return;
+ e.preventDefault();e.stopPropagation();
+ var b=f.querySelector('button');b.disabled=true;b.textContent='Вхожу…';
+ try{own=await grant('password',{email:f.e.value.trim(),password:f.p.value})}
+ catch(err){b.disabled=false;b.textContent='Войти для Haiku';
+  var n=f.querySelector('.mlHint')||f.appendChild(Object.assign(document.createElement('p'),{className:'mlHint'}));n.textContent=err.message;return}
+ f.p.value='';
+ var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Haiku на связи.</p>'});
+ CTX=CTX||DEF();CTX.render();
+ if(waiting){var w=waiting;waiting=null;turn(chat,w.text,CTX,w.m)}
+},true);
 document.addEventListener('click',function(e){
  var b=e.target.closest&&e.target.closest('[data-haiku-ask]');if(!b||!CTX)return;
  e.preventDefault();e.stopPropagation();
