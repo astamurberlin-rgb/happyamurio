@@ -1,15 +1,15 @@
 {
  "id": "msgbatch_01Qy6KJCpPMtrf7AFfGWFaVB",
- "processing_status": "in_progress",
+ "processing_status": "ended",
  "request_counts": {
-  "processing": 93,
-  "succeeded": 0,
+  "processing": 0,
+  "succeeded": 93,
   "errored": 0,
   "canceled": 0,
   "expired": 0
  },
  "created_at": "2026-12-05T18:59:42.920728+00:00",
- "ended_at": null,
+ "ended_at": "2026-12-05T19:02:08.121895+00:00",
  "expires_at": "2026-12-06T18:59:42.920728+00:00",
  "worst_usd": 28.76,
  "sha": "461989b605c13f9ee6fe2ea927bfd92b17d06964",
