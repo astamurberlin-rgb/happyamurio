@@ -3831,7 +3831,7 @@ var MealBot=(function(){
     t=t.replace(/стограммовой порции /,'100 г ').replace(/^(если взять )не всю пачку, а /,'$1');
     var q=S.q, target=null;
     var ref=actRx(portionData.diary_question.reference).exec(original), key=ref&&substanceOf(ref[1]||ref[2]);
-    if(key&&key!=='kcal'){
+    if(key&&(key!=='kcal'||/(?:^| )(?:в )?(?:нем|ней)(?: |$)/.test(original))){   // «сколько в нём калорий» — о последней записи (05.12.2026)
       var named=q&&q.kind==='info'&&q.parts.length===1&&infoPortion(q.parts[0],q.fid,q.grams);
       var last=!named&&lastAdd(S), fid=named?named.id:last&&last.item.fid;
       if(fid&&FOODS[fid])return Object.assign({},m,{referenceFood:fid,referenceKey:key,referenceGrams:named?named.g:last.item.g});
@@ -3942,6 +3942,67 @@ var MealBot=(function(){
     if(typeof MealInbox!=='undefined') MealInbox.settle();
     return h;
   }
+  /* Справочные вопросы о еде (Астамур 05.12.2026 «да», вместо второго коммита Codex З19): норма вещества, вес одной штуки,
+     глютен и гликемический индекс, во сколько был приём пищи, сколько воды выпито. Ответ — только из базы и дневника,
+     в дневник ничего не идёт и в «список недостающего» тоже (это не нехватка продукта). Слова вопросов — в словаре (food_facts). */
+  function foodFacts(S,t){
+    var C=(window.HappyMealSpeechData||{}).food_facts; if(!C) return null;
+    var HINT='<p class="mlHint">Это справка. В дневник ничего не записал.</p>';
+    if(actRx(C.gluten).test(t)) return p(esc(C.no_gluten))+HINT;
+    if(actRx(C.insulin).test(t)) return p(esc(C.no_insulin))+HINT;
+    if(actRx(C.index).test(t)) return p(esc(C.no_index))+HINT;
+    if(actRx(C.water).test(t)) return factWater(C,t);
+    var mt=actRx(C.meal_time).exec(t); if(mt) return factMealTime(C,mt);
+    if(actRx(C.last_meal).test(t)) return factMealTime(C,null);
+    var n=actRx(C.norm).exec(t), word=n&&(n[1]||n[2]||n[3]||n[4]||'').trim();
+    if(word&&!actRx(C.norm_skip).test(word)){ var nr=factNorm(C,word); if(nr) return nr }
+    var w=actRx(C.weight).exec(t); if(w) return factWeight((w[1]||w[2]||w[3]||'').trim())+HINT;
+    return null;
+  }
+  function factDate(t){ return /(^| )вчера( |$)/.test(t)?hisIso(-1):curDate }
+  function factWhen(iso){ return iso===todayISO()?'Сегодня':iso===hisIso(-1)&&curDate===todayISO()?'Вчера':cap(hisWhen(iso)) }
+  function factWater(C,t){
+    var iso=factDate(t), rx=actRx(C.water_food), ml=0, n=0;
+    actItems(iso).forEach(function(x){ var f=FOODS[x.fid]; if(f&&rx.test(nrm(f.n))&&x.g>0){ ml+=x.g; n++ } });
+    if(!n) return p(esc(factWhen(iso))+' воды в дневнике нет.')+'<p class="mlHint">'+esc(C.water_hint)+'</p>';
+    return p(esc(factWhen(iso))+' по дневнику воды — <b>'+(ml>=1000?fmt(Math.round(ml/100)/10)+' л':fmt(Math.round(ml))+' мл')+'</b>.')+'<p class="mlHint">Считаю только записи воды, без чая, кофе и других напитков. В дневник ничего не записал.</p>';
+  }
+  function factMealTime(C,mt){
+    var iso=mt?factDate((mt[1]||'')+' '+(mt[3]||'')):curDate, items=actItems(iso), when=factWhen(iso);
+    if(!mt){
+      var timed=items.filter(function(x){ return x.t }).sort(function(a,b){ return String(a.t).localeCompare(String(b.t)) });
+      if(!timed.length) return p(items.length?when+' еда записана без времени.':when+' в дневнике пока ничего нет.');
+      var last=timed[timed.length-1];
+      return p(when+' последняя запись — в <b>'+esc(last.t)+'</b>.')+hisRows(timed.filter(function(x){ return x.t===last.t }));
+    }
+    var noun=C.meal_nouns[mt[2].replace(/^по/,'').replace(/(ал|ил)$/,'')]||'завтрак', sk=mealIn(noun).mk, name=hisSecName(sk);
+    var list=items.filter(function(x){ return x.sec===sk });
+    if(!list.length) return p(esc(when)+' «'+esc(name)+'» в дневнике не записан.');
+    var times=Array.from(new Set(list.map(function(x){ return x.t }).filter(Boolean))).sort();
+    if(!times.length) return p(esc(when)+' «'+esc(name)+'» записан без времени.')+hisRows(list);
+    return p(esc(when)+' «'+esc(name)+'» — в <b>'+esc(times.join(', '))+'</b>.')+hisRows(list);
+  }
+  function factNorm(C,word){
+    var e=nutrList().filter(function(x){ return x.re.test(' '+word+' ') })[0]; if(!e) return null;
+    var m=nutrMeta(e.id); if(!m) return null;
+    var head='<b>'+esc(e.title)+'</b>';
+    if(!m.norm) return p(head+': общей нормы в день в Meal нет.')+p(esc(C.norm_note));
+    var t=head+(m.lim?': не больше ':': норма в день — ')+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель).':' (общий ориентир для здоровых взрослых).');
+    try{ var d=typeof jrCompute==='function'?jrCompute({a:curDate,b:curDate}):null;
+      if(d&&!d.empty){ var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id];
+        if(v!=null) t+=' '+(curDate===todayISO()?'Сегодня':'За этот день')+' по дневнику — '+nutrNum(v)+' '+esc(m.u)+' ('+Math.round(v/m.norm*100)+' %).' } }catch(x){}
+    return p(t)+p(esc(C.norm_note))+'<p class="mlHint">В дневник ничего не записал.</p>';
+  }
+  function factWeight(txt){
+    var u; FILLOK=true; try{ u=understand(SP?SP.prepare(txt):txt) }catch(e){ u=null } finally{ FILLOK=false }   // обычный вариант из словаря, как при записи: «ложка сахара» — белый сахар
+    var l=u&&u.lines.length===1?u.lines[0]:null, id=l&&(l.fid||(l.ask==='pick'&&!l.noAuto?l.alts[0]:null));
+    if(!id||!FOODS[id]) return notSure(txt);
+    var f=FOODS[id], q=1, un=defUnit(f), g;
+    if(l.explicit&&l.u&&l.u!=='г'&&l.u!=='мл'){ q=l.q>0?l.q:1; un=l.u }
+    g=un==='г'||un==='мл'?0:gramsFor(id,q,un);
+    if(!(g>0)) return p(esc(f.n)+(l.explicit&&l.u&&l.u!=='г'&&l.u!=='мл'?': в базе нет веса меры «'+esc(l.u)+'».':': в базе нет веса одной штуки.'));
+    return p(esc(f.n)+', '+fmt(q)+' '+esc(uLab(id,q,un))+' — в среднем <b>'+fmt(Math.round(g))+' г</b>.');
+  }
   /* ответ «да» или свои граммы на предложение по диктовке шортката — тоже в момент той диктовки */
   function handle(chat,S,m){
     var at=m.at||(S.offer&&S.offer.at&&m.kind!=='photo'&&!m.inbox?S.offer.at:null);
@@ -3962,6 +4023,7 @@ var MealBot=(function(){
     }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var question=nrm(raw).trim().replace(/[?!.]+$/,''), wording=window.HappyMealSpeechData.question_wording;
+      var fact=foodFacts(S,question); if(fact) return fact;
       if(actRx(portionData.diary_question.causal).test(question))
         return tipAsk(raw)||knowAsk(raw)||deferred('вопрос о приготовлении');
       if(actRx(wording.empty_product).test(question)) return notSure(question);
