@@ -26,6 +26,8 @@ BLS attribution: Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS),
 
 **Home dishes 1.3 and desserts 1.3 (prepared 2026-12-05, not published)** follow the same rule: `home2` → `data/home-1.3.json` (347 values, keys listed in `m[code].pt`; recalculation restored from the recipes and checked against every value of 1.2, see data/HOME.md); `desserts3` → `data/desserts-1.3.json.gz` (two assembled models, 29 values, see data/DESSERTS.md). The Caucasian catalog `kav` is not changed: its recipes are not in this repository.
 
+**Caucasian cuisine 1.1 (prepared 2026-12-05, not published):** `kav2` → `data/kav-1.1.json`. The Abkhaz part (59 dishes ZA) is filled from the recipes found on 2026-12-05 (`sources/kav/`): 528 empty values became known-ingredient sums (keys in `m[code].pt`), every value of 1.0 kept; red adjika stays at 30 % salt (owner's decision 2026-12-05). The other cuisines are unchanged. Details: `data/KAV.md`; build: `tools/kav_build.py`. The entry `kav` stays at 1.0 for older releases.
+
 — Claude · 05.12.2026
 
 ## Desserts library 1.0 (2026-11-09)

@@ -1,6 +1,6 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-05.1",
+  "revision": "2026-12-05.2",
   "updated": "2026-12-05",
   "libraries": {
     "bls": {
@@ -178,6 +178,16 @@
       "date": "2026-12-05",
       "notes": "data/DESSERTS.md",
       "firstReader": "Happy Meal 34.61 and later (partial sums); older releases keep desserts2 1.2"
+    },
+    "kav2": {
+      "version": "1.1",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/0f83aff46a87ea1892e8974f6a31c8f178e591f8/data/kav-1.1.json",
+      "encoding": "json",
+      "bytes": 75673,
+      "sha256": "382f7ddfda6174daf840546901d3f912752072c2008903e51f0e9cb0e9073900",
+      "foodCount": 103,
+      "notes": "data/KAV.md",
+      "firstReader": "Happy Meal 34.61 and later (m[code].pt); older releases keep kav 1.0"
     }
   }
 }
