@@ -28,7 +28,7 @@ function counterSheet(kind,k){
   var list=kind==='tap'?DB.taps:DB.counters, i=-1; list.forEach(function(c,j){ if(c.k===k) i=j }); var c=list[i]; if(!c) return;
   var tap=kind==='tap', sh=S().sheet({title:tap?'Счётчик':'Счётчик времени'});
   sh.body.innerHTML='<form novalidate>'+S().field({label:'Название',name:'name',value:c.t,maxlength:40,autocomplete:'off'})+
-    S().field(tap?{label:'По сколько прибавлять',name:'num',value:String(c.step||1),inputmode:'numeric',maxlength:3}:{label:'Потолок',name:'num',value:String(c.max||4),inputmode:'decimal',suffix:'ч',maxlength:4})+
+    S().field(tap?{label:'Шаг',name:'num',value:String(c.step||1),inputmode:'numeric',maxlength:3}:{label:'Потолок',name:'num',value:String(c.max||4),inputmode:'decimal',suffix:'ч',maxlength:4})+
     '<p class="hs-error" role="alert" hidden></p>'+S().actions({label:'Сохранить',action:'save',submit:true},{label:'Отмена',action:'cancel'})+
     '<button type="button" class="dm-remove" data-dm="remove">Убрать счётчик</button></form>';
   var form=sh.body.querySelector('form'), err=sh.body.querySelector('.hs-error');

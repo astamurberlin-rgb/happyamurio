@@ -9,7 +9,7 @@ window.HappyDiaryPDF = (() => {
       const script=document.createElement('script');
       script.src='./diary-vendor/pdf-lib.min.js';
       script.onload=()=>resolve(window.PDFLib);
-      script.onerror=()=>{loading=null;script.remove();reject(new Error('Не удалось загрузить модуль PDF'));};
+      script.onerror=()=>{loading=null;script.remove();reject(new Error('Не удалось подготовить PDF'));};
       document.head.append(script);
     });
     return loading;

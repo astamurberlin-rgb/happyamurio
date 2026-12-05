@@ -1729,7 +1729,7 @@ var MealBot=(function(){
       var options=similarFoods(l.spoken||l.name,l.formContext);
       var kindQ=SP&&SP.similarKind?SP.similarKind(String(l.name||'')):null;   // напиток того же вида: похожие из поиска — только того же вида, остальное из словаря (missing_similar, 24.11.2026)
       if(kindQ) options=options.filter(function(f){ return kindQ.kind.test(norm(f.n)) }).concat(kindQ.options.map(function(sx){ var r=parseText(sx).lines[0], id=r&&(r.fid||r.alts[0]); return id&&FOODS[id]?{id:id,n:FOODS[id].n}:null })).filter(function(f,i,a){ return f&&a.findIndex(function(x){ return x.id===f.id })===i }).slice(0,3);
-      var message=options.length?'К сожалению, в базе отсутствует «'+esc(heard)+'». Предлагаю на замену:':
+      var message=options.length?'В базе нет «'+esc(heard)+'». Похожее:':
         'Не нашёл «'+esc(heard)+'» в подключённых базах.';
       return p(message)+'<div data-replacement-slot="'+id+'">'+(options.length?
         '<div class="mbChips mrOptions">'+options.map(function(f){return '<button type="button" class="chip" data-replacement-food="'+esc(f.id)+'">'+esc(f.n)+'</button>'}).join('')+'</div>':'')+'</div>'+own+skip;
@@ -2618,7 +2618,7 @@ var MealBot=(function(){
       var dl=p(esc(Math.abs(df)<(m0[0]==='k'?20:0.5)?'Почти одинаково.':a.P.label+(avg?' в среднем':'')+' на '+fmt(r1)+' '+m0[2]+' '+(df>0?'больше':'меньше')+', чем '+cmpLow(b.P.label)+'.')), sb='<div class="mbChips"><button class="chip mbShare"';
       h=one||h.indexOf(sb)<0?h+dl:h.replace(sb,dl+sb) }
     if(res.some(function(r){ return r.d&&!r.d.empty&&r.d.energyCoverage&&r.d.energyCoverage.missing })) h+='<p class="mlHint">У части записей нет данных — на самом деле чуть больше.</p>';
-    return h+'<p class="mlHint">Из дневника, тем же расчётом, что «Журнал». В дневник ничего не записал.</p>';
+    return h+'<p class="mlHint">Из дневника, считаю так же, как в «Журнале». В дневник ничего не записал.</p>';
   }
   function cmpMeals(text,kw){
     var ms=hisMeals(text); if(ms.length<2) return null;
@@ -2681,7 +2681,7 @@ var MealBot=(function(){
     var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'');
     if(!/^(?:а\s+)?(?:где|в\s+ч[её]м|в\s+каких|какие|что|какой|чего)(\s|$)/.test(o)||!R.least.test(o)||/\d+\s*(г|гр|мл|шт|кг)(\s|$)/.test(o)) return null;
     missLog('вопросы без ответа (не продукты)',o,o);
-    return p('Подобрать продукты, где меньше всего чего-то, пока не умею: сортировка всей базы даёт сушёные приправы и прочее, что столько не едят. Вопрос записал.')+p('Могу сравнить продукты, которые ты назовёшь: «что калорийнее банан или яблоко».')+'<p class="mlHint">В дневник ничего не записал.</p>';
+    return p('Подобрать продукты, где меньше всего чего-то, пока не умею: сортировка всей базы даёт сушёные приправы и прочее, что столько не едят. Вопрос записал.')+p('Могу сравнить продукты, которые ты назовёшь: «что калорийнее: банан или яблоко».')+'<p class="mlHint">В дневник ничего не записал.</p>';
   }
   function cmpShare(id){
     var t=CMP_T[id]; if(!t) return;
@@ -2791,7 +2791,7 @@ var MealBot=(function(){
     if(typeof jrCompute!=='function'||typeof JR_N==='undefined') return null;
     if(BLS_ST!=='ok'){ try{ blsLoad() }catch(x){} return p('Загружаю базу продуктов, без неё не посчитать. Спроси ещё раз через пару секунд.') }
     var d=null; try{ d=jrCompute(r) }catch(e){}
-    var rt=typeof jrRangeTxt==='function'?jrRangeTxt(r):r.a+' – '+r.b, HINT='<p class="mlHint">Из дневника, тем же расчётом, что «Журнал». В дневник ничего не записал.</p>';
+    var rt=typeof jrRangeTxt==='function'?jrRangeTxt(r):r.a+' – '+r.b, HINT='<p class="mlHint">Из дневника, считаю так же, как в «Журнале». В дневник ничего не записал.</p>';
     QSET={kind:'review',r:r};
     if(!d||d.empty) return p('За '+esc(rt)+' в дневнике нет записей.')+HINT;
     var n=Math.round((new Date(r.b+'T12:00:00')-new Date(r.a+'T12:00:00'))/864e5)+1, one=n===1;
@@ -2808,7 +2808,7 @@ var MealBot=(function(){
     var over=rows.filter(function(x){ return x.lim&&x.pct>100 }).sort(function(a,b){ return b.pct-a.pct }).slice(0,3);
     if(low.length) h+=p('Меньше всего от нормы: '+low.map(function(x){ return esc(cmpLow(x.t))+' '+Math.round(x.pct)+' %' }).join(', ')+'.');
     else if(rows.length) h+=p('Главные вещества — не меньше 80 % нормы.');
-    if(over.length) h+=p('Больше нормы (это стоит ограничивать): '+over.map(function(x){ return esc(cmpLow(x.t))+' '+Math.round(x.pct)+' %' }).join(', ')+'.');
+    if(over.length) h+=p('Больше нормы: '+over.map(function(x){ return esc(cmpLow(x.t))+' '+Math.round(x.pct)+' %' }).join(', ')+'.');
     /* CSV: все вещества журнала */
     var csvq=function(s){ s=String(s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s }, lines=[['Вещество','Ед.','В среднем в день','Норма','% нормы']];
     lines.push(['Калории','ккал',d.mac.k!=null?String(Math.round(d.mac.k)):'нет данных',kn>0?String(kn):'',d.mac.k!=null&&kn>0?String(Math.round(d.mac.k/kn*100)):'']);
@@ -3130,7 +3130,7 @@ var MealBot=(function(){
     if(v==null) return '';
     var n=nutrNum(v);
     if(key==='sug') return 'Сегодня по дневнику у тебя '+n+' г всех сахаров — вместе с сахаром фруктов и молока, так что свободного из них меньше.';
-    if(key==='salt') return 'Сегодня по дневнику около '+n+' г соли — без той, что ты досаливал сам.';
+    if(key==='salt') return 'Сегодня по дневнику около '+n+' г соли — без той, что добавлена при еде.';
     if(key==='fib') return 'Сегодня по дневнику у тебя '+n+' г клетчатки.';
     if(key==='caf') return 'Сегодня по дневнику у тебя '+n+' мг кофеина.';
     if(key==='prot'){ var kg=null; try{ var pd=window.HappyPerson&&HappyPerson.data(); kg=pd&&pd.latest&&pd.latest.kg }catch(x){}
@@ -3852,7 +3852,7 @@ var MealBot=(function(){
       if(source&&next) target='сколько '+source.gen+' в '+next[1];
     }
     if(q&&q.kind==='dayQuestion'){
-      if(/^(?:за вчера скажи калории|а сколько вчера калорий было)$/.test(t)) target='сколько калорий я съел вчера';
+      if(/^(?:за вчера скажи калории|а сколько вчера калорий было)$/.test(t)) target='сколько калорий вчера';
       var nextDay=/^а (?:за )?(сегодня|вчера|позавчера)$/.exec(t);
       if(nextDay) target=q.base+' '+nextDay[1];
       if(/^а белка$/.test(t)) target='сколько белка я съел '+q.day;
@@ -4107,7 +4107,7 @@ var MealBot=(function(){
       LEFT=null; var lf=leftTarget(takeLeft(raw)); if(lf&&tokensOf(lf.text).length){ LEFT=lf; raw=lf.text }
     }
     var ORIG=nrm(String(raw)).trim().replace(/[?!.,…\s]+$/,'');
-    if(SP&&m.kind!=='photo'&&!S.ask&&/(получил(ось|ась|ись|ся)|вышло)\s+\S+\s+(штук\S*|шт)(\s|,|$)/.test(ORIG)) return p('Похоже, это готовка: сколько получилось штук. В дневник не записал. Скажи, сколько съел ты.');   // как сказано, до разбора речи: по этому тексту узнаются вопросы «что я съел», «сколько я съел»
+    if(SP&&m.kind!=='photo'&&!S.ask&&/(получил(ось|ась|ись|ся)|вышло)\s+\S+\s+(штук\S*|шт)(\s|,|$)/.test(ORIG)) return p('Похоже, это готовка: сколько получилось штук. В дневник не записал. Скажи, какая порция твоя.');   // как сказано, до разбора речи: по этому тексту узнаются вопросы «что я съел», «сколько я съел»
     /* Meal 34.45 · дата числом и в диктовке из очереди («10 ноября в 08:15: банан»); спросить там нельзя — при неясной дате текст остаётся как был (Астамур 01.12.2026) */
     if(m.kind!=='photo'&&!NEST&&(m.inbox||!m.dry)){
       var calendar=calendarData(), ct=nrm(raw).trim();
@@ -4373,7 +4373,7 @@ var MealBot=(function(){
       var speech=window.HappyMealSpeechData;
       var portion=big&&FOODS[big.line.fid];
       var namedAsDrunk=portion&&actRx(speech.quantity_phrases.beer_catalogue).test(portion.b||'')&&speech.other_eater.drank.some(function(verb){return ORIG.trim().startsWith(verb+' ')});
-      if(big&&!EATEN&&!namedAsDrunk) return p('Похоже, это для готовки, а не съедено: '+esc(String(foodName(big.line)).split(/[,(—]/)[0].trim().toLowerCase())+' '+fmt(big.line.g)+' г. В дневник ничего не записал.')+'<p class="mlHint">Если это съел ты — скажи: «съел …». Или скажи, сколько съел ты.</p>';
+      if(big&&!EATEN&&!namedAsDrunk) return p('Похоже, это для готовки, а не съедено: '+esc(String(foodName(big.line)).split(/[,(—]/)[0].trim().toLowerCase())+' '+fmt(big.line.g)+' г. В дневник ничего не записал.')+'<p class="mlHint">Если это твоя порция — скажи вес. Или скажи, сколько из этого досталось тебе.</p>';
       if(LEFT&&LEFT.k&&!LEFT.target&&ready.length===0&&asks.length===1){
         var pending=asks[0].line;
         if(pending.ask==='qty'||pending.ask==='pick'&&!pending.explicit) pending.portionShare=LEFT.k;
@@ -5417,7 +5417,7 @@ var MealBot=(function(){
     return null;
   }
   function deferred(why){
-    return p('Пока так не умею — '+esc(why)+'. Ничего не записал.')+'<p class="mlHint">Это разберёт модель (этап 2). Сейчас можно сказать проще: продукт и вес.</p>';
+    return p('Пока так не умею — '+esc(why)+'. Ничего не записал.')+'<p class="mlHint">Пока так не умею. Скажи проще: продукт и вес.</p>';
   }
 
   /* ── поправка уже записанного: кнопкой или словом («нет, 200 г», «нет, баранина», «нет, второй») ── */
@@ -5615,7 +5615,7 @@ var MealBot=(function(){
     var gv=S.given&&(S.turn||0)-S.given.turn<=2?S.given:null, gm=gv&&/(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*|мл)?(?:\s|$)/.exec(gv.t);
     if(gv&&gm&&ad&&/(?:^|\s)(?:всю\s+)?(?:ее|её|его|их)\s+порци\S*/.test(t)){ var x9=ad.item, l9=ad.line, gw=num9(gm[1]); if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
       x9.q=gw; x9.u='г'; x9.g=gw; l9.q=gw; l9.u='г'; l9.g=gw; l9.explicit=true; touch(); S.given=null;
-      return p('Поправил — записал ту порцию, что съел ты:')+'<div class="mlRows">'+row(l9,true)+'</div>' }
+      return p('Поправил — записал твою порцию:')+'<div class="mlRows">'+row(l9,true)+'</div>' }
     if(gv&&gm&&(mm=/(?:^|\s)было\s+(\d+(?:,\d+)?)\s*(?:г|гр|грам\S*|мл)?\s.*(?:остальн\S*|остаток)\s*(?:я\s+)?(?:⊙|доел\S*|съел\S*|выпил\S*)?/.exec(t))){
       var tot=num9(mm[1]), gave=num9(gm[1]), food9=tokensOf(gv.t.replace(/(^|\s)(дал\S*|попробовать|свой|свою|свое|своё|отдал\S*|угостил\S*|брату|сестре|мужу|жене|сыну|дочке|дочери|маме|папе|другу|подруге|детям|ребенку)(?=\s|$)/g,' ')).join(' ');
       if(tot>gave&&food9){ S.given=null; var h9; NEST++; try{ h9=handle0(chat,S,Object.assign({},m,{text:food9+' '+fmt(tot-gave)+' г',eaten:true})) } finally { NEST-- } return p('Записал твою долю: '+fmt(tot)+' − '+fmt(gave)+' = '+fmt(tot-gave)+' г.')+h9 } }
