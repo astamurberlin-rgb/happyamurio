@@ -173,16 +173,24 @@ function addRecipes(){
  ];
  definitions.forEach(d=>{
    var ingredients=d[4].map(i=>({food:foods['mext:'+i[0]],grams:i[1]}));if(ingredients.some(i=>!i.food))return;
-   var mass=ingredients.reduce((s,i)=>s+i.grams,0), fields=root.MealReport.fields().map(def=>{
-     var vals=ingredients.map(i=>P.value(i.food,def.key)),known=vals.every(v=>v!=null),v=known?vals.reduce((s,v,j)=>s+v*ingredients[j].grams,0)/mass:null;
-     return {key:def.key,kind:'standard',name:def.title,unit:def.unit,canonicalUnit:def.unit,category:def.group,value:v,status:known?'value':'missing',origin:'calculated',source:'Happy Meal · рецепт 1 · ингредиенты MEXT',notes:known?'Расчёт по массам готовых ингредиентов.':'Нет результата по одному или нескольким ингредиентам.'};
-   });
-   ingredients[0].food.composition.fields.filter(x=>x.kind==='custom').forEach(def=>{
-     var parts=ingredients.map(i=>i.food.composition.fields.find(x=>x.key===def.key&&x.unit===def.unit)),known=parts.every(x=>x&&x.status==='value');
-     fields.push({key:def.key,kind:'custom',name:def.name,unit:def.unit,category:def.category,value:known?parts.reduce((sum,x,j)=>sum+x.value*ingredients[j].grams,0)/mass:null,status:known?'value':'missing',origin:'calculated',source:'Happy Meal · рецепт 1 · ингредиенты MEXT',notes:known?'Расчёт по готовым съедобным ингредиентам.':'Нет результата по одному или нескольким ингредиентам.'});
-   });
-   // Meal 31.1: названия без «— рецепт» (Астамур 13.11 00:22); revision 2 — новые записи берут новое название, старые хранят прежнее
-   var f={id:'hmjp:'+d[0],n:d[2].ru,names:d[2],catalogSource:'HM-JP',catalogFamily:d[1],catalogVariant:d[3],catalogCode:d[0],revision:2,src:'Happy Meal · расчёт',por:{'порция':mass},porG:1,composition:{version:1,basisGrams:100,fields:fields},sourceInfo:{source:'Happy Meal · расчёт по MEXT',version:1},sourceNotes:'Пример рецепта Happy Meal. Масса готовых съедобных ингредиентов; состав рассчитан, не измерен в лаборатории.',recipe:{yieldGrams:mass,ingredients:ingredients.map(i=>({id:i.food.id,name:i.food.names.ru,grams:i.grams,source:i.food.sourceInfo}))}};
+   var grams=ingredients.map(i=>i.grams),mass=grams.reduce((s,g)=>s+g,0);
+   /* Правило Астамура 05.12.2026 (было: пусто хоть у одного ингредиента — у блюда «нет данных»). Теперь «нет данных» — только если показателя
+      нет ни у одного ингредиента. Есть хотя бы у одного — сумма известных; у кого-то пусто — поле помечено partial, в карточке под числом
+      подпись «неполные данные»: это не полный итог. Пустое у ингредиента — не ноль. Сам расчёт — MealProducts.sumKnown. */
+   function field(base,values,full){
+     var s=P.sumKnown(values,grams),lack=s.missing.map(j=>ingredients[j].food.names.ru);
+     var f=Object.assign(base,{value:s.value==null?null:s.value/mass,status:s.value==null?'missing':'value',origin:'calculated',source:'Happy Meal · рецепт 1 · ингредиенты MEXT',
+       notes:s.value==null?'Нет данных ни у одного ингредиента.':s.partial?'Неполные данные: сумма известных значений. Нет данных: '+lack.join('; ')+'.':full});
+     if(s.partial)f.partial=true;
+     return f;
+   }
+   var fields=root.MealReport.fields().map(def=>field({key:def.key,kind:'standard',name:def.title,unit:def.unit,canonicalUnit:def.unit,category:def.group},ingredients.map(i=>P.value(i.food,def.key)),'Расчёт по массам готовых ингредиентов.'));
+   // свои показатели источника — те, что есть хотя бы у одного ингредиента (раньше — только у первого и только если есть у всех)
+   var custom=[];ingredients.forEach(i=>i.food.composition.fields.forEach(x=>{if(x.kind==='custom'&&!custom.some(c=>c.key===x.key))custom.push(x)}));
+   custom.forEach(def=>fields.push(field({key:def.key,kind:'custom',name:def.name,unit:def.unit,category:def.category},ingredients.map(i=>{var x=i.food.composition.fields.find(y=>y.key===def.key&&y.unit===def.unit);return x&&x.status==='value'?x.value:null}),'Расчёт по готовым съедобным ингредиентам.')));
+   // Meal 31.1: названия без «— рецепт» (Астамур 13.11 00:22); revision 2 — новые записи берут новое название, старые хранят прежнее.
+   // revision 3 — состав по правилу 05.12.2026 (сумма известных); записи дневника, сделанные раньше, хранят свой снимок
+   var f={id:'hmjp:'+d[0],n:d[2].ru,names:d[2],catalogSource:'HM-JP',catalogFamily:d[1],catalogVariant:d[3],catalogCode:d[0],revision:3,src:'Happy Meal · расчёт',por:{'порция':mass},porG:1,composition:{version:1,basisGrams:100,fields:fields},sourceInfo:{source:'Happy Meal · расчёт по MEXT',version:1},sourceNotes:'Пример рецепта Happy Meal. Масса готовых съедобных ингредиентов; состав рассчитан, не измерен в лаборатории.',recipe:{yieldGrams:mass,ingredients:ingredients.map(i=>({id:i.food.id,name:i.food.names.ru,grams:i.grams,source:i.food.sourceInfo}))}};
    P.project(f);f.w=norm(Object.values(f.names).join(' ')).split(/[^\p{L}\p{N}]+/u).filter(Boolean);foods[f.id]=f;
  });
 }

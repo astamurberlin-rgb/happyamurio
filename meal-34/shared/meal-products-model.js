@@ -74,6 +74,17 @@ function value(food,key,readBls){
  if(MACRO[key])return finite(food[MACRO[key]]);
  return food.b&&readBls?finite(readBls(food.b,key)):null;
 }
+/* Сумма по ингредиентам блюда — правило Астамура 05.12.2026 (AGENTS.md, «Состав продуктов и своих блюд Meal»).
+   values — показатель у каждого ингредиента (null — в базе пусто), weights — с каким весом он входит в сумму.
+   Пусто у всех — value null: «нет данных». Есть хотя бы у одного — сумма известных; partial — у кого-то пусто, это не полный итог,
+   рядом с числом ставится «неполные данные». Пустое — не ноль: в сумму не входит, номера таких ингредиентов — в missing. */
+function sumKnown(values,weights){
+ var sum=0,known=0,missing=[];
+ values.forEach(function(v,i){if(finite(v)==null)missing.push(i);else{sum+=v*weights[i];known++}});
+ return {value:known?sum:null,known:known,missing:missing,partial:known>0&&missing.length>0};
+}
+/* Число показателя — неполная сумма блюда. Отметку partial ставит расчёт блюда; её хранят копия продукта и снимок записи дневника. */
+function partial(food,key){var f=fieldFor(food,key);return !!(f&&f.partial&&f.status==='value')}
 function fromFood(food,fields,readBls,options){
  options=options||{};var at=options.at||new Date().toISOString(),out=clone(food||{}),copy=!!options.copy;
  if(out.composition&&out.composition.version!==1)throw Error('Эта версия состава новее редактора. Обнови Happy Meal.');
@@ -178,5 +189,5 @@ function exchange(db,foods,fields,readBls){
    });days[date]={standard:standard,custom:Object.values(custom)};
  });return {schema:'happy.meal.nutrition.v1',products:Object.values(products),days:days};
 }
-root.MealProducts={version:1,macro:MACRO,origins:ORIGINS,clone:clone,uid:uid,norm:norm,number:number,unitFactor:unitFactor,canonical:canonical,fieldFor:fieldFor,aliases:ALIAS,aliasOf:aliasOf,technical:technical,value:value,fromFood:fromFood,project:project,rebase:rebase,validate:validate,changes:changes,upsert:upsert,coefficient:coefficient,snapshot:snapshot,forItem:forItem,snapshotItems:snapshotItems,migrate:migrate,exchange:exchange};
+root.MealProducts={version:1,macro:MACRO,origins:ORIGINS,clone:clone,uid:uid,norm:norm,number:number,unitFactor:unitFactor,canonical:canonical,fieldFor:fieldFor,aliases:ALIAS,aliasOf:aliasOf,technical:technical,value:value,sumKnown:sumKnown,partial:partial,fromFood:fromFood,project:project,rebase:rebase,validate:validate,changes:changes,upsert:upsert,coefficient:coefficient,snapshot:snapshot,forItem:forItem,snapshotItems:snapshotItems,migrate:migrate,exchange:exchange};
 })(globalThis);
