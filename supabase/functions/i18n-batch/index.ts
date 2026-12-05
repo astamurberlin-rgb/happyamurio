@@ -18,7 +18,7 @@ const VERSION = "2023-06-01";
 // цены пакета за 1 млн токенов (platform.claude.com/docs/en/about-claude/pricing, 05.12.2026)
 const PRICE: Record<string, { input: number; output: number }> = { "claude-opus-5-5": { input: 2, output: 10 } };
 const MAX_REQUESTS = 400;
-const MAX_TOKENS = 24000;
+const MAX_TOKENS = 64000;
 const MAX_WORST_USD = 20;
 const PARAMS = new Set(["model", "max_tokens", "system", "messages", "output_config"]);
 const ID = /^[a-zA-Z0-9_-]{1,64}$/;
