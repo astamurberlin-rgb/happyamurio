@@ -4146,7 +4146,7 @@ function sendText(){
     }
     setTimeout(resume,200);return;
   }
-  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat}))return;   // пробная копия: фраза идёт к Haiku (lab/haiku-chat.js)
+  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // пробная копия: фраза идёт к Haiku (lab/haiku-chat.js)
   botSay(respond(m),420);
 }
 function goMatch(){
