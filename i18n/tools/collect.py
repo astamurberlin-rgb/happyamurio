@@ -186,6 +186,12 @@ def build():
     strings = json.load(open(f"{WORK}/strings.json", encoding="utf-8"))
     gloss = json.load(open("i18n/glossary.json", encoding="utf-8"))
     tr, notes, broken = load_translations()
+    # ручные решения после сверки: термин глоссария важнее краткости, если фразы ссылаются на этот раздел (overrides.json)
+    if os.path.exists(f"{WORK}/overrides.json"):
+        for k, o in json.load(open(f"{WORK}/overrides.json", encoding="utf-8")).items():
+            for l in LANGS:
+                if l in o and k in tr:
+                    tr[k][l] = o[l]
     issues = check(strings, tr, notes, gloss)
     for l in LANGS:
         json.dump({s["key"]: tr[s["key"]][l] for s in strings if s["key"] in tr},
