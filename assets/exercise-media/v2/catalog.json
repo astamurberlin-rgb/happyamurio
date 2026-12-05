@@ -1079,6 +1079,27 @@
     "status": "placeholder",
     "file": "placeholder.png"
    }
+  },
+  {
+   "id": "bar-pullover",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "bar-muscle-up-one-arm-transition",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "bar-muscle-up-two-arm",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
   }
  ]
 }
