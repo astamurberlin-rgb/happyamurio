@@ -99,11 +99,11 @@ assert.equal(cap([{fid:'spice',g:5}]),'нет данных');assert.equal((dots(
 assert.deepEqual(sum([{fid:'tuna',g:100}]),{k:102,p:24.4,f:0.5,c:null},'углеводов нет ни у одного — у них «нет данных», остальное полное');
 assert.equal(sum([{fid:null,g:50},{fid:'beet',g:100}]).k,42,'строка без продукта — сумма известных');
 
-// 7. Наши каталоги блюд по рецепту (05.12.2026): новые записи манифеста для 34.61 — uzbek2, home2, desserts3; прежние — для старых Meal
+// 7. Наши каталоги блюд по рецепту (05.12.2026): новые записи манифеста для 34.61 — uzbek2, home2, desserts3, kav2; прежние — для старых Meal
 const L=manifest.libraries,fileOf=e=>{const b=show('data/'+e.url.split('/data/')[1]);return JSON.parse((e.encoding==='gzip'?gunzipSync(b):b).toString('utf8'))};
-for(const id of ['uzbek2','home2','desserts3'])assert.ok(L[id],'в манифесте есть '+id+' (ветка '+REF+')');
+for(const id of ['uzbek2','home2','desserts3','kav2'])assert.ok(L[id],'в манифесте есть '+id+' (ветка '+REF+')');
 const libsCode=await readFile(new URL('food-libraries.js',app),'utf8'),ed=vm.runInNewContext(libsCode.slice(libsCode.indexOf("const PRESERVE="),libsCode.indexOf('let manifestPending'))+';edition');
-assert.equal(ed('uzbek',L),'uzbek2');assert.equal(ed('home',L),'home2');assert.equal(ed('desserts2',L),'desserts3');assert.equal(ed('kav',L),'kav');
+assert.equal(ed('uzbek',L),'uzbek2');assert.equal(ed('home',L),'home2');assert.equal(ed('desserts2',L),'desserts3');assert.equal(ed('kav',L),'kav2');
 assert.equal(ed('uzbek',{uzbek:{}}),'uzbek','новой записи нет — читаем прежнюю');
 const near=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b));
 // 7a. Узбекская кухня: каждая сумма известных пересчитана здесь заново из ингредиентов самого файла
@@ -144,11 +144,25 @@ const soupHtml=V.factsHTML(soupFood,300,'Тарелка'),soupRows=[...soupHtml.
 assert.match(soupRows.find(x=>x.title==='Железо').value,/^[\d,]+ мг$/,'карточка супа: железо — число без пометки');assert.ok(!/неполные|≈/.test(soupHtml));
 const soupRec=R.records({sections:[{k:'am',t:'Обед'}],days:{'2026-12-05':{items:[{id:'s',sec:'am',fid:'bls:ZRU51',g:300,q:1,u:'тарелка'}]}}},{'bls:ZRU51':soupFood},{a:'2026-12-05',b:'2026-12-05'},win.blsVal)[0];
 assert.ok(soupRec.values.fe>0,'отчёт: железо супа — сумма известных');
+// 7d. Кавказская кухня 1.1: абхазская часть ZA по найденным рецептам; прежние числа те же, другие кухни не тронуты
+const kv=fileOf(L.kav2),kvOld=fileOf(L.kav),KK=kv.keys,kOld=Object.fromEntries(kvOld.f.map(r=>[r[0],r])),kNew=Object.fromEntries(kv.f.map(r=>[r[0],r]));let kavFilled=0;
+for(const r of kv.f){const o=kOld[r[0]];KK.forEach((k,i)=>{const was=o[4+i],now=r[4+i];
+ if(was!=null)assert.equal(now,was,'прежнее число не тронуто: '+r[0]+' '+k);
+ else if(now!=null){kavFilled++;assert.ok(r[0].startsWith('ZA'),'заполнены только абхазские блюда: '+r[0]);assert.ok(Number.isFinite(now))}});
+ if(!r[0].startsWith('ZA'))assert.deepEqual(kv.m[r[0]],kvOld.m[r[0]],'мета других кухонь та же: '+r[0]);}
+assert.equal(kavFilled,528,'кавказская кухня: 528 пустых стали суммой известных');
+const BLS=JSON.parse(show('data/bls40.json').toString('utf8')),BK=Object.fromEntries(BLS.keys.map((k,i)=>[k,i])),bls=(c,k)=>BLS.f.find(r=>r[0]===c)[4+BK[k]],kn=(c,k)=>kNew[c][4+KK.indexOf(k)];
+assert.ok(near(kn('ZA39','fe'),+((bls('G554100','fe')*5+bls('G490100','fe')*0.5)/666.6*100).toPrecision(4)),'железо аджики: перец и чеснок (у соли и трав — нет данных)');
+assert.equal(bls('G480100','ala'),null,'у лука в BLS нет аланина');
+assert.ok(near(kn('ZA34A','ala'),+((bls('V122100','ala')*10+bls('Q320000','ala')*0.3+bls('N110000','ala')*3+kn('ZA39','ala')*0.3)/920*100).toPrecision(4)),'аланин тура тушёного: сумма известных без лука');
+assert.ok(kv.m.ZA34A.pt.includes('ala')&&!kv.m.ZA34A.pt.includes('kcal'),'пометка — только у неполных сумм');
+const kavCtx=vm.createContext({KAV_M:{ZA34A:kv.m.ZA34A},Object});vm.runInContext(page7.slice(page7.indexOf('function kavOf('),page7.indexOf('function blsVal(')),kavCtx);
+assert.ok(vm.runInContext("kavPor({id:'bls:ZA34A',b:'ZA34A',por:{}})",kavCtx).pt.includes('ala'),'приложение переносит пометку кавказской кухни в продукт');
 // 7c. Десерты: две сборки из готовых компонентов — сумма известных компонентов
 const ds=fileOf(L.desserts3),dsCode=await readFile(new URL('desserts.js',app),'utf8'),dwin={...win};dwin.window=dwin;dwin.globalThis=dwin;const dctx=vm.createContext(dwin);
 for(const f of ['shared/meal-products-model.js','report.js','sources.js'])vm.runInContext(await readFile(new URL(f,app),'utf8'),dctx,{filename:f});vm.runInContext(dsCode,dctx,{filename:'desserts.js'});
 dwin.MealDesserts.ingest(structuredClone(ds));const cake=dwin.MealDesserts.foods().find(f=>f.id==='hmdessert:cheesecake-strawberry-90-10');
 const cakePartial=cake.composition.fields.filter(x=>x.partial);assert.ok(cakePartial.length>0&&cakePartial.every(x=>x.status==='value'&&/^Неполные данные/.test(x.notes)),'чизкейк: суммы известных, пометка — в данных');
 assert.equal(ds.foods.flatMap(r=>r.nutrients.filter(n=>n.partial)).length,29,'десерты: 29 сумм известных');
-console.log('Passed: catalogs by recipe — Uzbek '+uzPartial+', home dishes '+homePartial+' and desserts 29 known-ingredient sums (marked partial in the data, not on screen), recomputed here, earlier values unchanged; Meal 34.61 reads uzbek2, home2, desserts3, older releases keep the previous entries.');
+console.log('Passed: catalogs by recipe — Uzbek '+uzPartial+', home dishes '+homePartial+', Caucasian (Abkhaz part) '+kavFilled+' and desserts 29 known-ingredient sums (marked partial in the data, not on screen), recomputed here, earlier values unchanged; Meal 34.61 reads uzbek2, home2, desserts3, kav2, older releases keep the previous entries.');
 console.log('Passed: dish composition by ingredients — '+count.full+' complete, '+count.partial+' partial sums (flag in the data, plain numbers on screen), '+count.none+' «нет данных» across 9 Happy Meal dishes on real MEXT; card, diary snapshot, own copy, period report and own-recipe totals follow the same rule, no quality marks on screen.');

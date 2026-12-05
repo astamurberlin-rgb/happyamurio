@@ -15,7 +15,7 @@ const CATALOGS={BLS:['bls'],USDA:['usda'],MEXT:['mext'],KFCT:['kfct'],HM:['kav',
 /* Не заменяем прежние записи: их читают старые Meal. sweet-preserves2 — новые нутриенты; uzbek2, home2, desserts3 (05.12.2026) —
    суммы известных ингредиентов (пометка partial — в данных, на экране её нет): новые числа приходят вместе с выпуском Meal, а не раньше. Новой записи нет — читаем прежнюю. */
 const PRESERVE='sweet-preserves',PRESERVE_NEXT='sweet-preserves2';
-const NEXT={[PRESERVE]:PRESERVE_NEXT,uzbek:'uzbek2',home:'home2',desserts2:'desserts3'};
+const NEXT={[PRESERVE]:PRESERVE_NEXT,uzbek:'uzbek2',home:'home2',desserts2:'desserts3',kav:'kav2'};   // kav2 — абхазская часть по найденным рецептам (05.12.2026)
 function edition(id,libraries){return NEXT[id]&&libraries[NEXT[id]]?NEXT[id]:id}
 let manifestPending;const pending=new Map();
 function checkManifest(m){
