@@ -25,6 +25,11 @@ const TEMPERATURE: number | null = null; // Haiku 5.5 не принимает te
 const PRICE = { input: 0.10, cacheWrite: 0.125, cacheRead: 0.01, output: 0.50 };
 const ALLOWED_USERS = new Set(["26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"]);
 const TRIAL_KEY_SHA256 = ""; // прогон пробы закрыт 05.12.2026 после замеров
+// Ключ копии amurio.app/try/meal-haiku/ (06.12.2026, выбор Астамура): копия пускает к Haiku без второго входа. Ключ виден
+// в коде страницы, поэтому по нему — не больше COPY_PER_DAY разборов в день (≈$0,2), поиск и голос — со своими пределами.
+const COPY_KEY_SHA256 = "9ef2b8f5b7c01e7f47817cc42ed1af1e6992bfdf4ca5467a09242e2077cf2ac9";
+const COPY_UID = "26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"; // журнал копии — как у Астамура: копию проверяет он
+const COPY_PER_DAY = 300;
 const ORIGINS = new Set(["https://amurio.app", "https://astamurberlin-rgb.github.io"]);
 const WEB_PER_QUESTION = 2;
 const WEB_PER_DAY = 30;
@@ -49,7 +54,7 @@ function headers(origin: string | null) {
     "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store",
     "Access-Control-Allow-Origin": origin && ORIGINS.has(origin) ? origin : "https://amurio.app", "Vary": "Origin",
     "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-trial-key",
+    "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info, x-trial-key, x-copy-key",
   };
 }
 
@@ -63,6 +68,8 @@ async function allowed(req: Request) {
   callerId = null;
   const trial = req.headers.get("x-trial-key") || "";
   if (trial && TRIAL_KEY_SHA256 && trial.length < 200 && await sha256(trial) === TRIAL_KEY_SHA256) return "trial";
+  const copy = req.headers.get("x-copy-key") || "";
+  if (copy && copy.length < 200 && await sha256(copy) === COPY_KEY_SHA256) { callerId = COPY_UID; return "copy"; }
   const auth = req.headers.get("authorization") || "";
   if (!auth.startsWith("Bearer ") || auth.length > 4096) return null;
   try {
@@ -275,6 +282,11 @@ Deno.serve(async (req) => {
     catch { return reply({ ok: false }); }
   }
 
+  if (who === "copy") {   // предел разборов по ключу копии
+    let n = 0;
+    try { n = Number(await rpc("meal_haiku_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
+    if (n >= COPY_PER_DAY) return reply({ error: "copy_limit", today: n }, 429);
+  }
   const message = buildMessage(b);
   const t0 = Date.now();
   let r: Response;

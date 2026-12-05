@@ -31,11 +31,15 @@ async function grant(type,body){
  if(!r.ok||!j.access_token)throw new Error(r.status===400?'Почта или пароль не подходят.':'Не получилось войти.');
  return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};
 }
+/* ключ копии (06.12.2026, выбор Астамура «Ключ копии + предел»): без входа в настоящий Meal копия пускает к Haiku сама,
+   без второй формы входа. Ключ виден в коде страницы — поэтому сервер даёт по нему не больше 300 разборов в день */
+var COPY_KEY='mhc_WtM3hzXKA7k3riPLBVq1PMSAm7Zc0w8U';
+function hdr(at){var h={'content-type':'application/json'};if(at===COPY_KEY)h['x-copy-key']=COPY_KEY;else h.authorization='Bearer '+at;return h}
 async function token(){
  var t=pass.token();if(t)return t;
- if(!own)return null;
+ if(!own)return COPY_KEY;
  if(Date.now()<own.exp-60000)return own.at;
- try{own=await grant('refresh_token',{refresh_token:own.rt});return own.at}catch(e){own=null;return null}
+ try{own=await grant('refresh_token',{refresh_token:own.rt});return own.at}catch(e){own=null;return COPY_KEY}
 }
 function loginHTML(){return '<p>Haiku не видит входа в Meal в этом браузере. Войди здесь — это вход только для Haiku: он живёт, пока открыта страница, записи остаются в придуманном дневнике.</p>'+
  '<form data-haiku-login><input class="happy-input" type="email" name="e" autocomplete="username" placeholder="Почта" required> '+
@@ -91,7 +95,7 @@ async function webTurn(chat,text,ctx,slot,at,t){
  var nowMs=Date.parse(t+'Z'),body={mode:'web',text:text,now:t};
  if(lastQA&&nowMs-lastQA.ms<600e3)body.previous={text:lastQA.text,answer:lastQA.answer};
  var j;
- try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body)});
+ try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
  if(j.http===429){show(chat,slot,'<p>В базе ответа нет, а поиски в интернете на сегодня кончились (30 в день). Вопрос можно задать завтра.</p>',ctx);return}
  if(j.http!==200||!j.answer){show(chat,slot,'<p>В базе ответа нет, и найти в интернете не получилось ('+esc(j.error||'нет связи')+').</p>',ctx);return}
@@ -106,7 +110,7 @@ function outcome(tr,html){
  d.querySelectorAll('.mlHint,button,form').forEach(function(x){x.remove()});
  var t=(NOTE.length?NOTE.join('; ')+(plain(d.innerHTML)?' · ':''):'')+plain(d.innerHTML);NOTE=[];
  t=t.slice(0,1200)||'(пусто)';
- try{pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tr.at},
+ try{pass.fetch(FN,{method:'POST',headers:hdr(tr.at),
   body:JSON.stringify({mode:'outcome',id:tr.id,text:t,now:localNow()})}).catch(function(){})}catch(e){}
 }
 function show(chat,slot,html,ctx){
@@ -168,7 +172,7 @@ async function preloadVoice(){
  if(preloaded||ttsMode()!=='google')return;
  var at=await token();if(!at)return;
  preloaded=true;
- try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},
+ try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),
    body:JSON.stringify({mode:'tts',text:'batch',batch:dutyPhrases(),voice:'Aoede',now:localNow()})});
   var j=await r.json().catch(function(){return {}});
   if(j.audios)for(var k in j.audios)SAID[k]=j.audios[k];else preloaded=false}catch(e){preloaded=false}
@@ -177,7 +181,7 @@ async function googleSay(text,next){
  var done=false,fin=function(){if(done)return;done=true;next&&next()};
  var at=await token(),j={};
  if(SAID[text])j={audio:SAID[text]};   // короткие повторяющиеся фразы («Да, слушаю.») — один раз с сервера
- else if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},
+ else if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),
    body:JSON.stringify({mode:'tts',text:text,voice:'Aoede',now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}}
  else j={error:'нет входа'};
  if(j.audio&&text.length<=40)SAID[text]=j.audio;
@@ -271,7 +275,7 @@ async function turn(chat,text,ctx,m){
  if(pending)body.pending=pending;
  if(prev&&nowMs-prev.ms<600e3)body.previous={text:prev.text,seconds_ago:(nowMs-prev.ms)/1000};
  var j;
- try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body)});
+ try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
  if(j.http===401){own=null;waiting={text:text,m:m};show(chat,slot,'<p>Сервер не пустил этот вход.</p>'+loginHTML(),ctx);return}
  if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
