@@ -201,8 +201,11 @@ def _look(page, js, arg=None):
         return None
 
 
+# Meal рисует пустой дневник со счётчиками ещё под заставкой, до того как открылось хранилище, и убирает заставку, только
+# когда дневник собран из хранилища. Поэтому «открылся» для Meal — заставки уже нет: иначе сценарий успевал спросить вход
+# раньше, чем Meal его прочитал, и падал примерно в каждом третьем прогоне (offline_accounts, 05.12.2026).
 APP_READY = {
-    "meal": "()=>typeof MealData!=='undefined'&&typeof HappyMealCounters!=='undefined'&&!!document.querySelector('#mlTaps .tpItem')",
+    "meal": "()=>typeof MealData!=='undefined'&&typeof HappyMealCounters!=='undefined'&&!!document.querySelector('#mlTaps .tpItem')&&!document.body.classList.contains('loading')",
     "day": "()=>typeof DayData!=='undefined'&&typeof MEAL_READY!=='undefined'&&MEAL_READY&&!!document.querySelector('#tapBox .tpItem')",
     "sport": "()=>typeof SportData!=='undefined'&&typeof state!=='undefined'&&!!document.querySelector('#page>*')",
 }

@@ -87,7 +87,7 @@
           unresolved.push({workoutId: workout.id, index, sourceId: original.id, sourceName: original.name, reason: error.message}); continue;
         }
         exercise.id = target.id; exercise.name = target.name;
-        const basisLabels = {total_external: 'Вес указан общий', per_hand: 'Вес каждой гантели; не сумма', plates_only: 'Только добавленные блины; без массы тела и рычага', machine_display: 'Вес как на шкале тренажёра', assistance: 'Вес помощи, не внешняя нагрузка'};
+        const basisLabels = {total_external: 'Вес указан общий', per_hand: 'Вес каждой гантели, не сумма', plates_only: 'Только добавленные блины, без массы тела и рычага', machine_display: 'Вес как на шкале тренажёра', assistance: 'Вес помощи, не внешняя нагрузка'};
         const semanticNote = [basisLabels[decision.loadBasis], decision.semanticLabel].filter(Boolean).join('. ');
         const annotations = [original.name !== target.name ? 'Название в источнике: ' + original.name : null, semanticNote].filter(Boolean);
         if (decision.semanticLabel !== undefined && (typeof decision.semanticLabel !== 'string' || decision.semanticLabel.length > 500)) throw Error('Invalid occurrence semantic label');

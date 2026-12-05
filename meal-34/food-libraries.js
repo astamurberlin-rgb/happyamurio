@@ -19,7 +19,7 @@ const NEXT={[PRESERVE]:PRESERVE_NEXT,uzbek:'uzbek2',home:'home2',desserts2:'dess
 function edition(id,libraries){return NEXT[id]&&libraries[NEXT[id]]?NEXT[id]:id}
 let manifestPending;const pending=new Map();
 function checkManifest(m){
- if(!m||m.schema!=='happy.food-libraries.v1'||!m.libraries||typeof m.libraries!=='object')throw Error('Несовместимый каталог библиотек');
+ if(!m||m.schema!=='happy.food-libraries.v1'||!m.libraries||typeof m.libraries!=='object')throw Error('Каталог библиотек не подходит к этой версии. Обнови приложение.');
  return m;
 }
 function validEntry(entry){
@@ -71,7 +71,7 @@ async function decode(entry,raw){
  }
  if(bytes.length!==entry.bytes)throw Error('Библиотека загружена не полностью');
  const hash=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
- if(hash!==entry.sha256)throw Error('Библиотека не прошла проверку целостности');
+ if(hash!==entry.sha256)throw Error('Библиотека загрузилась с ошибкой. Загрузи её снова.');
  return bytes;
 }
 const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes));
@@ -83,7 +83,7 @@ async function getJson(id){
  if(pending.has(id))return pending.get(id);
  const work=(async()=>{
   const m=await manifest(),selected=edition(id,m.libraries),entry=m.libraries[selected];
-  if(!validEntry(entry))throw Error('Неверное описание библиотеки');
+  if(!validEntry(entry))throw Error('Библиотека повреждена. Загрузи её снова.');
   const saved=await fromSaved(entry);if(saved)return saved;
   try{
    const r=await root.fetch(entry.url,{cache:'force-cache',credentials:'omit',mode:'cors'});
@@ -138,7 +138,7 @@ async function download(catalog,onProgress,signal){
  const ids=librariesOf(catalog);if(!ids.length)throw Error('Этот каталог уже на устройстве');
  if(!available())throw Error('Это устройство не даёт сохранять каталоги');
  const m=await liveManifest(),entries=ids.filter(id=>id!=='home'||m.libraries[id]).map(id=>edition(id,m.libraries)).map(id=>[id,m.libraries[id]]);   // «Домашние блюда» (23.11.2026): пока их нет в описании каталогов — каталог Happy Meal скачивается без них
- if(entries.some(([,e])=>!validEntry(e)))throw Error('Неверное описание библиотеки');
+ if(entries.some(([,e])=>!validEntry(e)))throw Error('Библиотека повреждена. Загрузи её снова.');
  const weight=entries.reduce((s,[,e])=>s+e.bytes,0),share={};
  const tell=()=>{if(onProgress)onProgress(entries.reduce((s,[id,e])=>s+e.bytes*(share[id]||0),0)/weight)};
  const ready=[];
