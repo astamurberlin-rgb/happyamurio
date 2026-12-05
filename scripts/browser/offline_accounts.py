@@ -23,7 +23,11 @@ with sync_playwright() as pw:
         page = ctx.new_page()
         page.goto(BASE + apps[app]['entry'])
         assert enter(page, app), app + ': вход'
-        page.wait_for_function('() => !!navigator.serviceWorker.controller', timeout=60000)
+        # Копия для работы без сети готова, когда у страницы есть рабочий service worker. Ждать, что он ещё и подхватит
+        # эту вкладку (controller), нельзя: Meal докачивает копию дольше, вход перезагружает страницу, и если копия
+        # дособралась как раз во время перезагрузки, вкладка остаётся без него до следующего открытия. Человеку это
+        # не мешает — новая вкладка без сети открывается из копии, это и проверяется ниже (05.12.2026).
+        assert page.evaluate("() => Promise.race([navigator.serviceWorker.ready.then(r => !!r.active), new Promise(r => setTimeout(() => r(false), 60000))])"), app + ': копия для работы без сети'
         assert page.evaluate(f'() => {APP_DATA[app]}.account.current().keyVersion === 2')
         page.evaluate('() => HappyPerson.update({heightCm:173})')
         assert page.evaluate(f'() => {APP_DATA[app]}.store.flush(12000)')
