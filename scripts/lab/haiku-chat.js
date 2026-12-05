@@ -309,5 +309,27 @@ document.addEventListener('click',function(e){
  }
  turn(chat,opt,CTX,mo);
 },true);
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}turn(chat,m.text,ctx,m);return true}};
+/* приветствия и простые реплики (словарь small_talk, Meal 34.64): фраза целиком из таких слов — отвечают правила бота, Haiku не зовём */
+var TALK=null;
+function isTalk(t){
+ var T=((window.HappyMealSpeechData||{}).small_talk)||null;if(!T||!T.groups)return false;
+ if(!TALK){var all=[];T.groups.forEach(function(g){g.words.forEach(function(w){all.push(w.toLowerCase().replace(/ё/g,'е'))})});
+  all.sort(function(a,b){return b.length-a.length});
+  TALK={one:new RegExp('^[\\s,.!?…;:—-]*('+all.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')}).join('|')+')(?=[\\s,.!?…;:—-]|$)'),
+   fill:T.fillers?new RegExp(T.fillers):null,ack:T.ack&&T.ack.words?new RegExp(T.ack.words):null}}
+ var s=String(t||'').toLowerCase().replace(/ё/g,'е').trim(),seen=0,mm;
+ if(TALK.ack&&TALK.ack.test(s.replace(/[\s,!?.…]+$/,'')))return !pending;
+ while(/[а-яa-z]/.test(s)){
+  mm=TALK.one.exec(s);if(mm){seen++;s=s.slice(mm[0].length);continue}
+  var fw=/^[\s,.!?…;:—-]*([а-яa-z]+)/.exec(s);if(fw&&TALK.fill&&TALK.fill.test(fw[1])){s=s.slice(fw[0].length);continue}
+  return false}
+ return seen>0;
+}
+function talkTurn(chat,m,ctx){
+ var h='';try{h=ctx.respond(m)||''}catch(e){h=''}
+ if(!h)return false;
+ NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
+ show(chat,slot,h,ctx);return true;
+}
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
 })();
