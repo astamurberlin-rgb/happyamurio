@@ -1,0 +1,495 @@
+[
+ {
+  "key": "day.balans",
+  "ru": "Баланс",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/day-periods.js:29",
+   "day-62/index.html:5945",
+   "day-62/selfcare-ui.js:843"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop mid",
+   "call options(), in renderSettingsPage"
+  ],
+  "prev": {
+   "en": "Balance",
+   "de": "Ausgeglichen",
+   "es": "Equilibrio"
+  },
+  "fix": "de: glossary says “Bilanz”; es: glossary says “Balance”"
+ },
+ {
+  "key": "common.szhech",
+  "ru": "Сжечь",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "day-62/energy-widget.js:135",
+   "meal-34/index.html:3366",
+   "sport-46/sport/src/energy-widget.js:153"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call rowHTML(), in widget",
+   "call erRowHTML(), in kbjuHTML"
+  ],
+  "prev": {
+   "en": "To burn",
+   "de": "Zu verbrennen",
+   "es": "Por quemar"
+  },
+  "fix": "de: too long (13 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "day.svyazi",
+  "ru": "Связи",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/index.html:1535",
+   "day-62/index.html:1734",
+   "day-62/index.html:4946"
+  ],
+  "kind": [
+   "h1",
+   "span",
+   "js"
+  ],
+  "ctx": [
+   "set textContent, in paint"
+  ],
+  "prev": {
+   "en": "Correlations",
+   "de": "Zusammenhänge",
+   "es": "Relaciones"
+  },
+  "fix": "de: too long (13 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "common.voyti",
+  "ru": "Войти",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "day-62/index.html:1725",
+   "shared/happy-person.js:134 (day, meal, sport)",
+   "shared/happy-welcome.js:163 (day, meal, sport)",
+   "shared/happy-welcome.js:177 (day, meal, sport)",
+   "shared/happy-welcome.js:179 (day, meal, sport)",
+   "shared/happy-welcome.js:188 (day, meal, sport)",
+   "shared/happy-welcome.js:193 (day, meal, sport)",
+   "shared/happy-welcome.js:403 (day, meal, sport)",
+   "meal-34/index.html:2164",
+   "sport-46/sport/src/sport-signin.js:6"
+  ],
+  "kind": [
+   "button",
+   "js"
+  ],
+  "ctx": [
+   "set bottomBox.innerHTML, in bottom",
+   "return, in welcomeOptions",
+   "call title(), in html"
+  ],
+  "prev": {
+   "en": "Sign in",
+   "de": "Anmelden",
+   "es": "Iniciar sesión"
+  },
+  "fix": "es: too long (14 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "common.obed",
+  "ru": "Обед",
+  "apps": [
+   "day",
+   "meal"
+  ],
+  "where": [
+   "day-62/index.html:1986",
+   "meal-34/index.html:2613"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop sections.t"
+  ],
+  "prev": {
+   "en": "Lunch",
+   "de": "Mittagessen",
+   "es": "Almuerzo"
+  },
+  "fix": "de: too long (11 chars vs 4 in Russian) — shorten"
+ },
+ {
+  "key": "day.fokus",
+  "ru": "Фокус",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/index.html:2003"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop metrics.t"
+  ],
+  "prev": {
+   "en": "Focus",
+   "de": "Fokus",
+   "es": "Concentración"
+  },
+  "fix": "es: too long (13 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "day.fokus_2",
+  "ru": "фокус",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/index.html:2003"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop metrics.a"
+  ],
+  "prev": {
+   "en": "focus",
+   "de": "Fokus",
+   "es": "concentración"
+  },
+  "fix": "es: too long (13 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "common.vyyti",
+  "ru": "Выйти",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-person.js:134 (day, meal, sport)",
+   "shared/happy-welcome.js:182 (day, meal, sport)"
+  ],
+  "kind": [
+   "button",
+   "js"
+  ],
+  "ctx": [
+   "set bottomBox.innerHTML, in bottom",
+   "call btn(), in html"
+  ],
+  "prev": {
+   "en": "Sign out",
+   "de": "Abmelden",
+   "es": "Cerrar sesión"
+  },
+  "fix": "es: too long (13 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "meal.bazy",
+  "ru": "Базы",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-guide-steps.js:246"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop steps.label"
+  ],
+  "prev": {
+   "en": "Databases",
+   "de": "Datenbanken",
+   "es": "Bases"
+  },
+  "fix": "de: too long (11 chars vs 4 in Russian) — shorten"
+ },
+ {
+  "key": "meal.pozavchera",
+  "ru": "Позавчера",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:2590"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set label, in cmpPeriod"
+  ],
+  "prev": {
+   "en": "Day before yesterday",
+   "de": "Vorgestern",
+   "es": "Anteayer"
+  },
+  "fix": "en: too long (20 chars vs 9 in Russian) — shorten"
+ },
+ {
+  "key": "meal.norma_2",
+  "ru": "Норма",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:2812"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "var lines, in reviewAsk"
+  ],
+  "prev": {
+   "en": "Daily value",
+   "de": "Tagesbedarf",
+   "es": "Ingesta diaria"
+  },
+  "fix": "es: too long (14 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "meal.v_baze_net_predlagayu",
+  "ru": "{esc} в базе нет. Предлагаю",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:4405"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in handle0"
+  ],
+  "prev": {
+   "en": "{esc} isn't in the database. I suggest",
+   "de": "{esc} fehlt in der Datenbank. Vorschlag:",
+   "es": "{esc} no está en la base. Propongo"
+  },
+  "fix": "de: too long (40 chars vs 27 in Russian) — shorten"
+ },
+ {
+  "key": "meal.bady",
+  "ru": "БАДы",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/collections.js:26",
+   "meal-34/collections.js:90",
+   "meal-34/index.html:4725",
+   "meal-34/sources.js:13",
+   "meal-34/supplements.js:36",
+   "meal-34/supplements.js:120",
+   "meal-34/supplements.js:124"
+  ],
+  "kind": [
+   "js",
+   "h1",
+   "div"
+  ],
+  "ctx": [
+   "prop name",
+   "call resultButton(), in render",
+   "prop SUPP, in catLabel"
+  ],
+  "prev": {
+   "en": "Supplements",
+   "de": "Supplements",
+   "es": "Suplementos"
+  },
+  "fix": "en: too long (11 chars vs 4 in Russian) — shorten; de: too long (11 chars vs 4 in Russian) — shorten; es: too long (11 chars vs 4 in Russian) — shorten"
+ },
+ {
+  "key": "meal.chto_sel",
+  "ru": "Что съел",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1691",
+   "meal-34/index.html:2194",
+   "meal-34/index.html:3911"
+  ],
+  "kind": [
+   "h1",
+   "label",
+   "js"
+  ],
+  "ctx": [
+   "set textContent, in setChat"
+  ],
+  "prev": {
+   "en": "What you ate",
+   "de": "Was du gegessen hast",
+   "es": "Lo que has comido"
+  },
+  "fix": "de: too long (20 chars vs 8 in Russian) — shorten; es: too long (17 chars vs 8 in Russian) — shorten"
+ },
+ {
+  "key": "meal.na_pervoe_borshch_na_vtoroe",
+  "ru": "«На первое борщ, на второе гречка» — две еды; «первое» и «второе» в дневник не идут.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1961"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "“Borscht for the first course, buckwheat for the second” — two foods; “first” and “second” don't go into the diary.",
+   "de": "„Als Vorspeise Borschtsch, als Hauptgang Buchweizen“ — zwei Lebensmittel; „Vorspeise“ und „Hauptgang“ kommen nicht ins Tagebuch.",
+   "es": "«De primero borsch, de segundo alforfón» — dos comidas; «primero» y «segundo» no van al diario."
+  },
+  "fix": "de: too long (128 chars vs 84 in Russian) — shorten"
+ },
+ {
+  "key": "common.izmenit",
+  "ru": "Изменить",
+  "apps": [
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "meal-34/index.html:5482",
+   "sport-46/sport/src/catalog-groups.js:32",
+   "sport-46/sport/src/exercise-context.js:90"
+  ],
+  "kind": [
+   "button",
+   "js"
+  ],
+  "ctx": [
+   "set h, in renderMine",
+   "return, in openGroupManager",
+   "call items.push(), in exerciseMenuItems"
+  ],
+  "prev": {
+   "en": "Edit",
+   "de": "Bearbeiten",
+   "es": "Editar"
+  },
+  "fix": "en: glossary says “Change”; de: glossary says “Ändern”; es: glossary says “Cambiar”"
+ },
+ {
+  "key": "sport.sbros_taymer_dlya_novoy_zapisi",
+  "ru": "Сбрось таймер для новой записи",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/free-timer.js:25"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call toast(), in toggleFreeTimer"
+  ],
+  "prev": {
+   "en": "Reset the timer for a new entry",
+   "de": "Für neuen Eintrag Timer zurücksetzen",
+   "es": "Restablece el temporizador para otra entrada"
+  },
+  "fix": "es: too long (44 chars vs 30 in Russian) — shorten"
+ },
+ {
+  "key": "sport.po_planu",
+  "ru": "По плану",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/planning.js:3"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop planned"
+  ],
+  "prev": {
+   "en": "As planned",
+   "de": "Wie geplant",
+   "es": "Según lo previsto"
+  },
+  "fix": "es: too long (17 chars vs 8 in Russian) — shorten"
+ },
+ {
+  "key": "sport.zaplyv",
+  "ru": "Заплыв",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/workout-flow.js:827",
+   "sport-46/sport/src/workout-flow.js:847"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set s.label, in wfSwimLabel",
+   "var want, in wfSwimWorkoutAdd"
+  ],
+  "prev": {
+   "en": "Swim",
+   "de": "Schwimmabschnitt",
+   "es": "Tramo de nado"
+  },
+  "fix": "de: too long (16 chars vs 6 in Russian) — shorten"
+ },
+ {
+  "key": "sport.podem_nog_lezha",
+  "ru": "Подъём ног лёжа",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "assets/exercise-library/v1/exercises.json"
+  ],
+  "kind": [
+   "exercise name"
+  ],
+  "ctx": [
+   "flat-leg-raise (en in library: Flat Leg Raise)"
+  ],
+  "prev": {
+   "en": "Flat leg raise",
+   "de": "Beinheben liegend",
+   "es": "Elevación de piernas en suelo"
+  },
+  "fix": "es: too long (29 chars vs 15 in Russian) — shorten"
+ }
+]

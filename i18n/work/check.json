@@ -1,0 +1,234 @@
+{
+ "report": {
+  "strings": 5667,
+  "translated": 5681,
+  "with_issues": 20,
+  "issue_kinds": [
+   [
+    "too long",
+    21
+   ],
+   [
+    "glossary says “Bilanz”",
+    1
+   ],
+   [
+    "glossary says “Balance”",
+    1
+   ],
+   [
+    "glossary says “Change”",
+    1
+   ],
+   [
+    "glossary says “Ändern”",
+    1
+   ],
+   [
+    "glossary says “Cambiar”",
+    1
+   ]
+  ],
+  "broken_requests": [
+   {
+    "request": "t043",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 20,
+    "stage": "translate"
+   },
+   {
+    "request": "t047",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 16,
+    "stage": "translate"
+   },
+   {
+    "request": "t048",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 11,
+    "stage": "translate"
+   },
+   {
+    "request": "t040",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 23,
+    "stage": "translate"
+   },
+   {
+    "request": "t050",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 34,
+    "stage": "translate"
+   },
+   {
+    "request": "t051",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 27,
+    "stage": "translate"
+   },
+   {
+    "request": "t046",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 15,
+    "stage": "translate"
+   },
+   {
+    "request": "t039",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 35,
+    "stage": "translate"
+   }
+  ],
+  "notes": 772,
+  "cost": {
+   "stages": {
+    "fix1": {
+     "input": 38042,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 170248,
+     "output": 58577,
+     "thinking": 32262,
+     "requests": 8,
+     "usd": 0.6789
+    },
+    "glossary": {
+     "input": 86486,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 48000,
+     "thinking": 40739,
+     "requests": 1,
+     "usd": 0.653
+    },
+    "glossary2": {
+     "input": 94715,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 42583,
+     "thinking": 24128,
+     "requests": 1,
+     "usd": 0.6153
+    },
+    "pilot": {
+     "input": 3555,
+     "cache_1h": 21230,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 5161,
+     "thinking": 1826,
+     "requests": 1,
+     "usd": 0.1436
+    },
+    "ping": {
+     "input": 372,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 76,
+     "thinking": 0,
+     "requests": 1,
+     "usd": 0.0015
+    },
+    "translate": {
+     "input": 321592,
+     "cache_1h": 21281,
+     "cache_5m": 0,
+     "cache_read": 1702480,
+     "output": 874496,
+     "thinking": 405076,
+     "requests": 81,
+     "usd": 9.6435
+    }
+   },
+   "total": {
+    "input": 544762,
+    "cache_1h": 42511,
+    "cache_5m": 0,
+    "cache_read": 1872728,
+    "output": 1028893,
+    "thinking": 504031,
+    "requests": 93,
+    "usd": 11.7358
+   }
+  }
+ },
+ "issues": {
+  "day.balans": [
+   "de: glossary says “Bilanz”",
+   "es: glossary says “Balance”"
+  ],
+  "common.szhech": [
+   "de: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "day.svyazi": [
+   "de: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "common.voyti": [
+   "es: too long (14 chars vs 5 in Russian) — shorten"
+  ],
+  "common.obed": [
+   "de: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "day.fokus": [
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "day.fokus_2": [
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "common.vyyti": [
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "meal.bazy": [
+   "de: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "meal.pozavchera": [
+   "en: too long (20 chars vs 9 in Russian) — shorten"
+  ],
+  "meal.norma_2": [
+   "es: too long (14 chars vs 5 in Russian) — shorten"
+  ],
+  "meal.v_baze_net_predlagayu": [
+   "de: too long (40 chars vs 27 in Russian) — shorten"
+  ],
+  "meal.bady": [
+   "en: too long (11 chars vs 4 in Russian) — shorten",
+   "de: too long (11 chars vs 4 in Russian) — shorten",
+   "es: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "meal.chto_sel": [
+   "de: too long (20 chars vs 8 in Russian) — shorten",
+   "es: too long (17 chars vs 8 in Russian) — shorten"
+  ],
+  "meal.na_pervoe_borshch_na_vtoroe": [
+   "de: too long (128 chars vs 84 in Russian) — shorten"
+  ],
+  "common.izmenit": [
+   "en: glossary says “Change”",
+   "de: glossary says “Ändern”",
+   "es: glossary says “Cambiar”"
+  ],
+  "sport.sbros_taymer_dlya_novoy_zapisi": [
+   "es: too long (44 chars vs 30 in Russian) — shorten"
+  ],
+  "sport.po_planu": [
+   "es: too long (17 chars vs 8 in Russian) — shorten"
+  ],
+  "sport.zaplyv": [
+   "de: too long (16 chars vs 6 in Russian) — shorten"
+  ],
+  "sport.podem_nog_lezha": [
+   "es: too long (29 chars vs 15 in Russian) — shorten"
+  ]
+ }
+}

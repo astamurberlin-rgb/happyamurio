@@ -1,0 +1,1017 @@
+[
+ {
+  "ru": "Сохранить",
+  "en": "Save",
+  "de": "Speichern",
+  "es": "Guardar",
+  "note": ""
+ },
+ {
+  "ru": "Добавить",
+  "en": "Add",
+  "de": "Hinzufügen",
+  "es": "Añadir",
+  "note": ""
+ },
+ {
+  "ru": "Удалить",
+  "en": "Delete",
+  "de": "Löschen",
+  "es": "Eliminar",
+  "note": "Permanent deletion. Убрать is a different term (Remove)."
+ },
+ {
+  "ru": "Убрать",
+  "en": "Remove",
+  "de": "Entfernen",
+  "es": "Quitar",
+  "note": "Take off a list, screen or schedule; not Удалить (Delete)."
+ },
+ {
+  "ru": "Отмена",
+  "en": "Cancel",
+  "de": "Abbrechen",
+  "es": "Cancelar",
+  "note": "Dismisses a dialog."
+ },
+ {
+  "ru": "Отменить",
+  "en": "Undo",
+  "de": "Rückgängig",
+  "es": "Deshacer",
+  "note": "Undo in a toast or bubble right after a change. With an object (Отменить занятие, Отменить смену) use Cancel …, … absagen / … abbrechen, Cancelar …."
+ },
+ {
+  "ru": "Вернуть",
+  "en": "Undo",
+  "de": "Rückgängig",
+  "es": "Deshacer",
+  "note": "Toast action after a removal; same term as Отменить (undo)."
+ },
+ {
+  "ru": "Восстановить",
+  "en": "Restore",
+  "de": "Wiederherstellen",
+  "es": "Restaurar",
+  "note": ""
+ },
+ {
+  "ru": "Редактировать",
+  "en": "Edit",
+  "de": "Bearbeiten",
+  "es": "Editar",
+  "note": ""
+ },
+ {
+  "ru": "Изменить",
+  "en": "Change",
+  "de": "Ändern",
+  "es": "Cambiar",
+  "note": "Russian uses Изменить and Редактировать loosely; for entries, workouts and exercises Edit/Bearbeiten/Editar is fine."
+ },
+ {
+  "ru": "Поправить",
+  "en": "Correct",
+  "de": "Korrigieren",
+  "es": "Corregir",
+  "note": "Voice-bot correction of something just logged."
+ },
+ {
+  "ru": "Правка",
+  "en": "Edit",
+  "de": "Änderung",
+  "es": "Cambio",
+  "note": "Noun."
+ },
+ {
+  "ru": "Закрыть",
+  "en": "Close",
+  "de": "Schließen",
+  "es": "Cerrar",
+  "note": ""
+ },
+ {
+  "ru": "Готово",
+  "en": "Done",
+  "de": "Fertig",
+  "es": "OK",
+  "note": "es follows iOS (Done = OK); avoids gendered listo/lista."
+ },
+ {
+  "ru": "Продолжить",
+  "en": "Continue",
+  "de": "Weiter",
+  "es": "Continuar",
+  "note": "For a paused timer, set or rest use Resume / Fortsetzen / Reanudar."
+ },
+ {
+  "ru": "Назад",
+  "en": "Back",
+  "de": "Zurück",
+  "es": "Atrás",
+  "note": ""
+ },
+ {
+  "ru": "Дальше",
+  "en": "Next",
+  "de": "Weiter",
+  "es": "Siguiente",
+  "note": ""
+ },
+ {
+  "ru": "Пропустить",
+  "en": "Skip",
+  "de": "Überspringen",
+  "es": "Omitir",
+  "note": ""
+ },
+ {
+  "ru": "Повторить",
+  "en": "Try again",
+  "de": "Wiederholen",
+  "es": "Reintentar",
+  "note": "After an error. Повторить тренировку = Repeat workout / Training wiederholen / Repetir entrenamiento."
+ },
+ {
+  "ru": "Поделиться",
+  "en": "Share",
+  "de": "Teilen",
+  "es": "Compartir",
+  "note": ""
+ },
+ {
+  "ru": "Скачать",
+  "en": "Download",
+  "de": "Herunterladen",
+  "es": "Descargar",
+  "note": ""
+ },
+ {
+  "ru": "Выгрузка",
+  "en": "Export",
+  "de": "Export",
+  "es": "Exportación",
+  "note": "Verb Выгрузить = Export / Exportieren / Exportar."
+ },
+ {
+  "ru": "Скопировать",
+  "en": "Copy",
+  "de": "Kopieren",
+  "es": "Copiar",
+  "note": ""
+ },
+ {
+  "ru": "Вставить",
+  "en": "Paste",
+  "de": "Einfügen",
+  "es": "Pegar",
+  "note": ""
+ },
+ {
+  "ru": "Выбрать",
+  "en": "Select",
+  "de": "Auswählen",
+  "es": "Seleccionar",
+  "note": ""
+ },
+ {
+  "ru": "Отменить выбор",
+  "en": "Deselect",
+  "de": "Auswahl aufheben",
+  "es": "Deseleccionar",
+  "note": ""
+ },
+ {
+  "ru": "Применить",
+  "en": "Apply",
+  "de": "Anwenden",
+  "es": "Aplicar",
+  "note": ""
+ },
+ {
+  "ru": "Сбросить",
+  "en": "Reset",
+  "de": "Zurücksetzen",
+  "es": "Restablecer",
+  "note": ""
+ },
+ {
+  "ru": "Очистить",
+  "en": "Clear",
+  "de": "Leeren",
+  "es": "Borrar",
+  "note": ""
+ },
+ {
+  "ru": "Открыть",
+  "en": "Open",
+  "de": "Öffnen",
+  "es": "Abrir",
+  "note": ""
+ },
+ {
+  "ru": "Свернуть",
+  "en": "Collapse",
+  "de": "Einklappen",
+  "es": "Contraer",
+  "note": "For a timer panel: Minimize / Minimieren / Minimizar."
+ },
+ {
+  "ru": "Развернуть",
+  "en": "Expand",
+  "de": "Ausklappen",
+  "es": "Expandir",
+  "note": ""
+ },
+ {
+  "ru": "Найти",
+  "en": "Search",
+  "de": "Suchen",
+  "es": "Buscar",
+  "note": ""
+ },
+ {
+  "ru": "Фильтры",
+  "en": "Filters",
+  "de": "Filter",
+  "es": "Filtros",
+  "note": ""
+ },
+ {
+  "ru": "Создать",
+  "en": "Create",
+  "de": "Erstellen",
+  "es": "Crear",
+  "note": ""
+ },
+ {
+  "ru": "Переименовать",
+  "en": "Rename",
+  "de": "Umbenennen",
+  "es": "Renombrar",
+  "note": ""
+ },
+ {
+  "ru": "Перенести",
+  "en": "Move",
+  "de": "Verschieben",
+  "es": "Mover",
+  "note": ""
+ },
+ {
+  "ru": "Заменить",
+  "en": "Replace",
+  "de": "Ersetzen",
+  "es": "Reemplazar",
+  "note": ""
+ },
+ {
+  "ru": "Оставить",
+  "en": "Keep",
+  "de": "Behalten",
+  "es": "Mantener",
+  "note": ""
+ },
+ {
+  "ru": "Показать больше",
+  "en": "Show more",
+  "de": "Mehr anzeigen",
+  "es": "Ver más",
+  "note": "Показать меньше = Show less / Weniger anzeigen / Ver menos."
+ },
+ {
+  "ru": "Подробнее",
+  "en": "Details",
+  "de": "Details",
+  "es": "Detalles",
+  "note": ""
+ },
+ {
+  "ru": "Позже",
+  "en": "Later",
+  "de": "Später",
+  "es": "Más tarde",
+  "note": ""
+ },
+ {
+  "ru": "Понятно",
+  "en": "Got it",
+  "de": "Verstanden",
+  "es": "Entendido",
+  "note": ""
+ },
+ {
+  "ru": "Да",
+  "en": "Yes",
+  "de": "Ja",
+  "es": "Sí",
+  "note": ""
+ },
+ {
+  "ru": "Нет",
+  "en": "No",
+  "de": "Nein",
+  "es": "No",
+  "note": ""
+ },
+ {
+  "ru": "Печать",
+  "en": "Print",
+  "de": "Drucken",
+  "es": "Imprimir",
+  "note": "Распечатать and Напечатать use the same verb."
+ },
+ {
+  "ru": "Сохранено",
+  "en": "Saved",
+  "de": "Gespeichert",
+  "es": "Guardado",
+  "note": ""
+ },
+ {
+  "ru": "Изменения сохранены",
+  "en": "Changes saved",
+  "de": "Änderungen gespeichert",
+  "es": "Cambios guardados",
+  "note": ""
+ },
+ {
+  "ru": "Правки не сохранены",
+  "en": "Edits not saved",
+  "de": "Änderungen nicht gespeichert",
+  "es": "Cambios sin guardar",
+  "note": ""
+ },
+ {
+  "ru": "Не удалось сохранить",
+  "en": "Couldn't save",
+  "de": "Speichern fehlgeschlagen",
+  "es": "No se pudo guardar",
+  "note": "Pattern for all «Не удалось …» errors: Couldn't … / … fehlgeschlagen / No se pudo …."
+ },
+ {
+  "ru": "Ничего не найдено.",
+  "en": "Nothing found.",
+  "de": "Nichts gefunden.",
+  "es": "No se ha encontrado nada.",
+  "note": ""
+ },
+ {
+  "ru": "Нет данных",
+  "en": "No data",
+  "de": "Keine Daten",
+  "es": "Sin datos",
+  "note": ""
+ },
+ {
+  "ru": "Не указано",
+  "en": "Not set",
+  "de": "Nicht angegeben",
+  "es": "Sin indicar",
+  "note": "Gendered variants (Не указан, Не указана, Не выбрана) use the same wording."
+ },
+ {
+  "ru": "Аккаунт",
+  "en": "Account",
+  "de": "Konto",
+  "es": "Cuenta",
+  "note": ""
+ },
+ {
+  "ru": "Войти",
+  "en": "Sign in",
+  "de": "Anmelden",
+  "es": "Iniciar sesión",
+  "note": ""
+ },
+ {
+  "ru": "Выйти",
+  "en": "Sign out",
+  "de": "Abmelden",
+  "es": "Cerrar sesión",
+  "note": "Account sign-out only."
+ },
+ {
+  "ru": "Создать аккаунт",
+  "en": "Create account",
+  "de": "Konto erstellen",
+  "es": "Crear cuenta",
+  "note": ""
+ },
+ {
+  "ru": "Продолжить с Google",
+  "en": "Continue with Google",
+  "de": "Weiter mit Google",
+  "es": "Continuar con Google",
+  "note": ""
+ },
+ {
+  "ru": "Почта",
+  "en": "Email",
+  "de": "E-Mail",
+  "es": "Correo",
+  "note": ""
+ },
+ {
+  "ru": "Пароль",
+  "en": "Password",
+  "de": "Passwort",
+  "es": "Contraseña",
+  "note": ""
+ },
+ {
+  "ru": "Не помню пароль",
+  "en": "Forgot password",
+  "de": "Passwort vergessen",
+  "es": "He olvidado la contraseña",
+  "note": ""
+ },
+ {
+  "ru": "Проверь почту",
+  "en": "Check your email",
+  "de": "Prüf deine E-Mails",
+  "es": "Revisa tu correo",
+  "note": ""
+ },
+ {
+  "ru": "Нет связи с сервером",
+  "en": "Can't reach the server",
+  "de": "Keine Verbindung zum Server",
+  "es": "Sin conexión con el servidor",
+  "note": ""
+ },
+ {
+  "ru": "нет связи",
+  "en": "no connection",
+  "de": "keine Verbindung",
+  "es": "sin conexión",
+  "note": ""
+ },
+ {
+  "ru": "Синхронизировано",
+  "en": "Synced",
+  "de": "Synchronisiert",
+  "es": "Sincronizado",
+  "note": ""
+ },
+ {
+  "ru": "Удалить аккаунт",
+  "en": "Delete account",
+  "de": "Konto löschen",
+  "es": "Eliminar cuenta",
+  "note": ""
+ },
+ {
+  "ru": "Политика конфиденциальности",
+  "en": "Privacy policy",
+  "de": "Datenschutzerklärung",
+  "es": "Política de privacidad",
+  "note": ""
+ },
+ {
+  "ru": "Гость",
+  "en": "Guest",
+  "de": "Gast",
+  "es": "Visitante",
+  "note": "es Visitante is gender-neutral."
+ },
+ {
+  "ru": "Профиль",
+  "en": "Profile",
+  "de": "Profil",
+  "es": "Perfil",
+  "note": ""
+ },
+ {
+  "ru": "Мой профиль",
+  "en": "My profile",
+  "de": "Mein Profil",
+  "es": "Mi perfil",
+  "note": ""
+ },
+ {
+  "ru": "Личные данные",
+  "en": "Personal info",
+  "de": "Persönliche Daten",
+  "es": "Datos personales",
+  "note": ""
+ },
+ {
+  "ru": "Единицы измерения",
+  "en": "Units",
+  "de": "Einheiten",
+  "es": "Unidades",
+  "note": ""
+ },
+ {
+  "ru": "Настройки",
+  "en": "Settings",
+  "de": "Einstellungen",
+  "es": "Ajustes",
+  "note": ""
+ },
+ {
+  "ru": "Настроить",
+  "en": "Set up",
+  "de": "Einrichten",
+  "es": "Configurar",
+  "note": "Titles «Настроить X» may be rendered as “X settings” / „X anpassen“ / «Configurar X»."
+ },
+ {
+  "ru": "Приложение",
+  "en": "App",
+  "de": "App",
+  "es": "App",
+  "note": ""
+ },
+ {
+  "ru": "Оформление",
+  "en": "Appearance",
+  "de": "Darstellung",
+  "es": "Apariencia",
+  "note": ""
+ },
+ {
+  "ru": "Тема",
+  "en": "Theme",
+  "de": "Theme",
+  "es": "Tema",
+  "note": "Colour theme. Тема as an observation topic (Своя тема) = topic / Thema / tema."
+ },
+ {
+  "ru": "Темы наблюдений",
+  "en": "Topics to track",
+  "de": "Beobachtungsthemen",
+  "es": "Temas a observar",
+  "note": ""
+ },
+ {
+  "ru": "Главная",
+  "en": "Home",
+  "de": "Start",
+  "es": "Inicio",
+  "note": "Home tab/screen."
+ },
+ {
+  "ru": "Разделы главного экрана",
+  "en": "Home screen sections",
+  "de": "Bereiche auf Start",
+  "es": "Secciones de inicio",
+  "note": ""
+ },
+ {
+  "ru": "Для разработчика",
+  "en": "Developer",
+  "de": "Entwickler",
+  "es": "Desarrollo",
+  "note": "Section title."
+ },
+ {
+  "ru": "История обновлений",
+  "en": "Update history",
+  "de": "Versionsverlauf",
+  "es": "Historial de versiones",
+  "note": ""
+ },
+ {
+  "ru": "Данные",
+  "en": "Data",
+  "de": "Daten",
+  "es": "Datos",
+  "note": ""
+ },
+ {
+  "ru": "Скачать данные",
+  "en": "Download data",
+  "de": "Daten herunterladen",
+  "es": "Descargar datos",
+  "note": ""
+ },
+ {
+  "ru": "Резервная копия",
+  "en": "Backup",
+  "de": "Backup",
+  "es": "Copia de seguridad",
+  "note": ""
+ },
+ {
+  "ru": "Связанные приложения",
+  "en": "Linked apps",
+  "de": "Verknüpfte Apps",
+  "es": "Apps vinculadas",
+  "note": ""
+ },
+ {
+  "ru": "Подключения",
+  "en": "Connections",
+  "de": "Verbindungen",
+  "es": "Conexiones",
+  "note": "Devices and services (sensors, Apple Health)."
+ },
+ {
+  "ru": "Связь с Happy Meal",
+  "en": "Link with Happy Meal",
+  "de": "Mit Happy Meal verbinden",
+  "es": "Vincular con Happy Meal",
+  "note": "App link toggle; same pattern for Happy Day / Happy Sport. Not Связи (correlations)."
+ },
+ {
+  "ru": "Apple Здоровье",
+  "en": "Apple Health",
+  "de": "Apple Health",
+  "es": "app Salud",
+  "note": "Official local name of Apple's Health app."
+ },
+ {
+  "ru": "Дневник",
+  "en": "Diary",
+  "de": "Tagebuch",
+  "es": "Diario",
+  "note": "Day's written diary and the daily food/workout diary. Different from Журнал."
+ },
+ {
+  "ru": "Журнал",
+  "en": "Log",
+  "de": "Journal",
+  "es": "Registro",
+  "note": "Tab/list of past days, workouts and measurements. Different from Дневник."
+ },
+ {
+  "ru": "Запись",
+  "en": "Entry",
+  "de": "Eintrag",
+  "es": "Entrada",
+  "note": "Diary/food/workout entry. As audio (Запись, Остановить запись) = recording / Aufnahme / grabación."
+ },
+ {
+  "ru": "Аудиозапись",
+  "en": "Audio recording",
+  "de": "Audioaufnahme",
+  "es": "Grabación de audio",
+  "note": ""
+ },
+ {
+  "ru": "Записать",
+  "en": "Log",
+  "de": "Eintragen",
+  "es": "Anotar",
+  "note": "Put into the diary/log. Записать голос = Record voice / Sprache aufnehmen / Grabar voz. en shares “Log” with Отметить; de/es differ."
+ },
+ {
+  "ru": "Отметка",
+  "en": "Check-in",
+  "de": "Check-in",
+  "es": "Check-in",
+  "note": "A value recorded on a scale, tag or counter in Day. es: el check-in, plural los check-ins."
+ },
+ {
+  "ru": "Отметки",
+  "en": "Check-ins",
+  "de": "Check-ins",
+  "es": "Check-ins",
+  "note": ""
+ },
+ {
+  "ru": "Отметить",
+  "en": "Log",
+  "de": "Erfassen",
+  "es": "Registrar",
+  "note": "Record a check-in. Different de/es verb from Записать."
+ },
+ {
+  "ru": "Отмечено",
+  "en": "Logged",
+  "de": "Erfasst",
+  "es": "Registrado",
+  "note": ""
+ },
+ {
+  "ru": "Заметка",
+  "en": "Note",
+  "de": "Notiz",
+  "es": "Nota",
+  "note": ""
+ },
+ {
+  "ru": "Заметка дня",
+  "en": "Day note",
+  "de": "Tagesnotiz",
+  "es": "Nota del día",
+  "note": ""
+ },
+ {
+  "ru": "Лента дня",
+  "en": "Day timeline",
+  "de": "Tagesverlauf",
+  "es": "Cronología del día",
+  "note": ""
+ },
+ {
+  "ru": "Раздел",
+  "en": "Section",
+  "de": "Bereich",
+  "es": "Sección",
+  "note": ""
+ },
+ {
+  "ru": "Разделы дня",
+  "en": "Day sections",
+  "de": "Tagesbereiche",
+  "es": "Secciones del día",
+  "note": ""
+ },
+ {
+  "ru": "Утро",
+  "en": "Morning",
+  "de": "Morgen",
+  "es": "Mañana",
+  "note": ""
+ },
+ {
+  "ru": "Вечер",
+  "en": "Evening",
+  "de": "Abend",
+  "es": "Noche",
+  "note": ""
+ },
+ {
+  "ru": "Период",
+  "en": "Period",
+  "de": "Zeitraum",
+  "es": "Periodo",
+  "note": "In Day a named time span with tags; elsewhere a date range."
+ },
+ {
+  "ru": "Свой период",
+  "en": "Custom",
+  "de": "Eigener Zeitraum",
+  "es": "Personalizado",
+  "note": ""
+ },
+ {
+  "ru": "Всё время",
+  "en": "All time",
+  "de": "Gesamte Zeit",
+  "es": "Todo",
+  "note": ""
+ },
+ {
+  "ru": "Шкала",
+  "en": "Scale",
+  "de": "Skala",
+  "es": "Escala",
+  "note": ""
+ },
+ {
+  "ru": "Ступени",
+  "en": "Levels",
+  "de": "Stufen",
+  "es": "Niveles",
+  "note": "Steps of a scale; not Шаги (steps walked)."
+ },
+ {
+  "ru": "Количество делений",
+  "en": "Number of ticks",
+  "de": "Anzahl Teilstriche",
+  "es": "Número de divisiones",
+  "note": "Деление = tick / Teilstrich / división."
+ },
+ {
+  "ru": "Плавно",
+  "en": "Smooth",
+  "de": "Stufenlos",
+  "es": "Continua",
+  "note": "Scale style; es agrees with escala."
+ },
+ {
+  "ru": "По делениям",
+  "en": "Stepped",
+  "de": "In Stufen",
+  "es": "Por pasos",
+  "note": ""
+ },
+ {
+  "ru": "Меньше лучше",
+  "en": "Lower is better",
+  "de": "Weniger ist besser",
+  "es": "Menos es mejor",
+  "note": ""
+ },
+ {
+  "ru": "Больше лучше",
+  "en": "Higher is better",
+  "de": "Mehr ist besser",
+  "es": "Más es mejor",
+  "note": ""
+ },
+ {
+  "ru": "Тег",
+  "en": "Tag",
+  "de": "Label",
+  "es": "Etiqueta",
+  "note": "de Label avoids a clash with Tag (day). es etiqueta is reserved for tags; a food label (Этикетка) = envase."
+ },
+ {
+  "ru": "Теги с временем",
+  "en": "Timed tags",
+  "de": "Labels mit Uhrzeit",
+  "es": "Etiquetas con hora",
+  "note": ""
+ },
+ {
+  "ru": "Счётчик",
+  "en": "Counter",
+  "de": "Zähler",
+  "es": "Contador",
+  "note": ""
+ },
+ {
+  "ru": "Счётчик времени",
+  "en": "Time counter",
+  "de": "Zeitzähler",
+  "es": "Contador de tiempo",
+  "note": ""
+ },
+ {
+  "ru": "Потолок",
+  "en": "Limit",
+  "de": "Obergrenze",
+  "es": "Límite",
+  "note": "Counter maximum."
+ },
+ {
+  "ru": "По сколько прибавлять",
+  "en": "Step",
+  "de": "Schrittweite",
+  "es": "Incremento",
+  "note": ""
+ },
+ {
+  "ru": "Снять нажатие",
+  "en": "Undo tap",
+  "de": "Tippen zurücknehmen",
+  "es": "Deshacer toque",
+  "note": "Нажатие = tap / Tippen / toque."
+ },
+ {
+  "ru": "Самочувствие",
+  "en": "Wellbeing",
+  "de": "Befinden",
+  "es": "Bienestar",
+  "note": ""
+ },
+ {
+  "ru": "Отметить самочувствие",
+  "en": "Log how you feel",
+  "de": "Befinden erfassen",
+  "es": "Registrar cómo te sientes",
+  "note": ""
+ },
+ {
+  "ru": "Как ты сейчас",
+  "en": "How are you now",
+  "de": "Wie geht's dir jetzt",
+  "es": "Cómo estás ahora",
+  "note": ""
+ },
+ {
+  "ru": "Сейчас",
+  "en": "Now",
+  "de": "Jetzt",
+  "es": "Ahora",
+  "note": ""
+ },
+ {
+  "ru": "Настроение",
+  "en": "Mood",
+  "de": "Stimmung",
+  "es": "Ánimo",
+  "note": ""
+ },
+ {
+  "ru": "Энергия",
+  "en": "Energy",
+  "de": "Energie",
+  "es": "Energía",
+  "note": "Wellbeing scale in Day; also kcal energy (ring, balance)."
+ },
+ {
+  "ru": "Кольцо энергии",
+  "en": "Energy ring",
+  "de": "Energiering",
+  "es": "Anillo de energía",
+  "note": ""
+ },
+ {
+  "ru": "Радость",
+  "en": "Joy",
+  "de": "Freude",
+  "es": "Alegría",
+  "note": ""
+ },
+ {
+  "ru": "Напряжение",
+  "en": "Tension",
+  "de": "Anspannung",
+  "es": "Tensión",
+  "note": ""
+ },
+ {
+  "ru": "Тревожность",
+  "en": "Anxiety",
+  "de": "Angst",
+  "es": "Ansiedad",
+  "note": "Тревога is the same term."
+ },
+ {
+  "ru": "Тревога",
+  "en": "Anxiety",
+  "de": "Angst",
+  "es": "Ansiedad",
+  "note": "Same as Тревожность."
+ },
+ {
+  "ru": "Сонливость",
+  "en": "Sleepiness",
+  "de": "Schläfrigkeit",
+  "es": "Somnolencia",
+  "note": ""
+ },
+ {
+  "ru": "Мотивация",
+  "en": "Motivation",
+  "de": "Motivation",
+  "es": "Motivación",
+  "note": ""
+ },
+ {
+  "ru": "Фокус",
+  "en": "Focus",
+  "de": "Fokus",
+  "es": "Concentración",
+  "note": ""
+ },
+ {
+  "ru": "Ощущение",
+  "en": "Feeling",
+  "de": "Gefühl",
+  "es": "Sensación",
+  "note": ""
+ },
+ {
+  "ru": "Осознанность",
+  "en": "Mindfulness",
+  "de": "Achtsamkeit",
+  "es": "Atención plena",
+  "note": ""
+ },
+ {
+  "ru": "Практика",
+  "en": "Practice",
+  "de": "Praxis",
+  "es": "Práctica",
+  "note": "Mindfulness practice (meditation, breathing); not Упражнение."
+ },
+ {
+  "ru": "Дыхание",
+  "en": "Breathing",
+  "de": "Atmung",
+  "es": "Respiración",
+  "note": ""
+ },
+ {
+  "ru": "оценка",
+  "en": "rating",
+  "de": "Bewertung",
+  "es": "valoración",
+  "note": "Plural forms оценка/оценки/оценок; code must use locale plural rules."
+ },
+ {
+  "ru": "Сон",
+  "en": "Sleep",
+  "de": "Schlaf",
+  "es": "Sueño",
+  "note": ""
+ },
+ {
+  "ru": "Качество сна",
+  "en": "Sleep quality",
+  "de": "Schlafqualität",
+  "es": "Calidad del sueño",
+  "note": ""
+ },
+ {
+  "ru": "Подъём",
+  "en": "Waking up",
+  "de": "Aufstehen",
+  "es": "Despertar",
+  "note": "Day metric. In exercise names Подъём = raise / Heben / elevación."
+ },
+ {
+  "ru": "Бодрствование",
+  "en": "Awake",
+  "de": "Wach",
+  "es": "Vigilia",
+  "note": "Sleep stage; es avoids gendered despierto/a."
+ }
+]
