@@ -1002,6 +1002,83 @@
     "status": "placeholder",
     "file": "placeholder.png"
    }
+  },
+  {
+   "id": "cat-cow",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hip-90-90",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "ankle-knee-to-wall",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "thoracic-rotation",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hip-flexor-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hamstring-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "quadriceps-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "calf-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "chest-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "shoulder-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "single-leg-balance",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
   }
  ]
 }
