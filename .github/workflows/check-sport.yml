@@ -1,9 +1,12 @@
-# Проверки Sport (05.12.2026, по слову Астамура). Те же проверки, что исполнитель запускает руками
-# (npm --prefix sport-NN/sport run check), идут около двух секунд. Главное в них: страница Sport в папке выпуска —
-# ровно то, что сборка даёт из исходников сейчас. Так ручную правку страницы и забытую пересборку нельзя пропустить случайно.
-# Срабатывает, когда меняется Sport или то, что сборка встраивает в его страницу. Ничего не правит и не пишет в репозиторий.
-# Долгие сценарии в браузере сюда не входят: их запускает исполнитель.
-name: Проверки Sport
+# Sport: пересборка и проверки (05.12.2026, по слову Астамура). Справочник упражнений меняется по нескольку раз в день,
+# а страницу Sport после этого забывали пересобрать.
+# В рабочей ветке GitHub сам собирает Sport (node sport-NN/sport/scripts/build.mjs) и, если страница изменилась, добавляет
+# в ту же ветку коммит «Sport пересобран». Потом — те же проверки, что исполнитель запускает руками
+# (npm --prefix sport-NN/sport run check): главное в них — страница в папке выпуска ровно та, что даёт сборка сейчас.
+# В main и в запросах на слияние — только проверки: в main ничего не пишется, на сайт Sport попадает с выпуском,
+# после слова Астамура «выпускай». Сборка и проверки в одном файле: коммит от GitHub не запускает проверки заново.
+# Папка текущего выпуска Sport — из shared/apps.json. Долгие сценарии в браузере сюда не входят: их запускает исполнитель.
+name: Sport — сборка и проверки
 on:
   push:
     paths:
@@ -22,16 +25,41 @@ on:
       - 'shared/apps.json'
       - '.github/workflows/check-sport.yml'
 permissions:
-  contents: read
+  contents: write
+# Запуски в одной ветке идут по очереди, и каждый берёт последний коммит ветки: два быстрых коммита подряд не спорят за неё.
+concurrency:
+  group: sport-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   sport:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || '' }}
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Проверки текущего выпуска Sport
+      - name: Папка текущего выпуска Sport
+        run: echo "SPORT=$(node -e "console.log(require('./shared/apps.json').sport.entry.split('/')[0])")" >> "$GITHUB_ENV"
+      - name: Сборка и коммит в рабочую ветку
+        if: github.event_name == 'push' && github.ref != 'refs/heads/main'
         run: |
-          sport=$(node -e "console.log(require('./shared/apps.json').sport.entry.split('/')[0])")
-          npm --prefix "$sport/sport" run check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          # Собрать и закоммитить; ничего не изменилось — вернуть 1. Ошибка сборки останавливает шаг.
+          build() {
+            node "$SPORT/sport/scripts/build.mjs" || exit 1
+            git add -A -- "$SPORT"
+            if git diff --cached --quiet; then echo "Sport уже собран."; return 1; fi
+            git commit -m "Sport пересобран" || exit 1
+          }
+          build || exit 0
+          if ! git push origin "HEAD:$GITHUB_REF_NAME"; then
+            # Пока шла сборка, в ветку пришёл другой коммит (например, «Стили собраны из tokens.json»): собрать поверх него.
+            git fetch origin "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            if build; then git push origin "HEAD:$GITHUB_REF_NAME"; fi
+          fi
+      - name: Проверки Sport
+        run: npm --prefix "$SPORT/sport" run check
