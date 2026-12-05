@@ -13,7 +13,7 @@ const STORE='happy-meal-libraries-v1',INDEX=manifestURL+'?happy-saved=1',LOCK='h
 /* каталог в настройках → его библиотеки */
 const CATALOGS={BLS:['bls'],USDA:['usda'],MEXT:['mext'],KFCT:['kfct'],HM:['kav','uzbek','home'],DESSERT:['desserts2'],PRESERVE:['sweet-preserves'],SUPP:['supplements']};   // Meal 29: каталог БАДов
 /* Не заменяем прежние записи: их читают старые Meal. sweet-preserves2 — новые нутриенты; uzbek2, home2, desserts3 (05.12.2026) —
-   суммы известных ингредиентов с пометкой «неполные данные», которую старые Meal не показали бы. Новой записи нет — читаем прежнюю. */
+   суммы известных ингредиентов (пометка partial — в данных, на экране её нет): новые числа приходят вместе с выпуском Meal, а не раньше. Новой записи нет — читаем прежнюю. */
 const PRESERVE='sweet-preserves',PRESERVE_NEXT='sweet-preserves2';
 const NEXT={[PRESERVE]:PRESERVE_NEXT,uzbek:'uzbek2',home:'home2',desserts2:'desserts3'};
 function edition(id,libraries){return NEXT[id]&&libraries[NEXT[id]]?NEXT[id]:id}

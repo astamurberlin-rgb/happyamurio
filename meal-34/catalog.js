@@ -175,8 +175,8 @@ function addRecipes(){
    var ingredients=d[4].map(i=>({food:foods['mext:'+i[0]],grams:i[1]}));if(ingredients.some(i=>!i.food))return;
    var grams=ingredients.map(i=>i.grams),mass=grams.reduce((s,g)=>s+g,0);
    /* Правило Астамура 05.12.2026 (было: пусто хоть у одного ингредиента — у блюда «нет данных»). Теперь «нет данных» — только если показателя
-      нет ни у одного ингредиента. Есть хотя бы у одного — сумма известных; у кого-то пусто — поле помечено partial, в карточке под числом
-      подпись «неполные данные»: это не полный итог. Пустое у ингредиента — не ноль. Сам расчёт — MealProducts.sumKnown. */
+      нет ни у одного ингредиента. Есть хотя бы у одного — сумма известных; у кого-то пусто — поле помечено partial (это не полный итог;
+      пометка — в данных и во внутренней библиотеке, на экране её нет — решение Астамура 05.12.2026). Пустое у ингредиента — не ноль. Сам расчёт — MealProducts.sumKnown. */
    function field(base,values,full){
      var s=P.sumKnown(values,grams),lack=s.missing.map(j=>ingredients[j].food.names.ru);
      var f=Object.assign(base,{value:s.value==null?null:s.value/mass,status:s.value==null?'missing':'value',origin:'calculated',source:'Happy Meal · рецепт 1 · ингредиенты MEXT',
