@@ -48,8 +48,8 @@
   },
   "sport": {
     "entry": "sport-46/index.html",
-    "version": "46.13",
-    "name": "Happy Sport · Update 46.13",
+    "version": "46.14",
+    "name": "Happy Sport · Update 46.14",
     "sharedDirectory": "sport-46/shared",
     "sourceDirectory": "sport-46/sport/src",
     "sourceRelease": "sport-45",
