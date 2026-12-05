@@ -744,6 +744,51 @@
     lastSaved = {kind:'marks', date:toDate, section:live, moment:null, rows:[{key:metric.k, value:mark.value}]};
     undoButton(box, [receipt], 'Отменено · перенос «' + metric.t + '»');
   }
+  /* «Удали всё за сегодня», «очисти день», «удали все отметки утра», «удали все теги», «обнули все счётчики»
+     (Астамур, 05.12.2026): показать, что удалится, спросить, удалить с «Отменить». Дневник и заметки не трогаем. */
+  function wipePhrase(spoken) {
+    const W = DayScaleWords.erase.wipe;
+    if (W.many.test(spoken)) { bubble(W.many_say); return true; }
+    let m, scope = null, section = null, when = null;
+    if ((m = spoken.match(W.all))) { scope = 'all'; when = m[1] || m[2]; }
+    else if ((m = spoken.match(W.tags))) { scope = 'tags'; when = m[1]; }
+    else if ((m = spoken.match(W.counters))) { scope = 'counters'; when = m[1]; }
+    else if ((m = spoken.match(W.section))) {
+      const word = m[1], all = [...DB.sections, DayChatMarks.current()];
+      section = all.find(s => { const t = DaySpeech.clean(s.t); return t === word || (t.length > 3 && word.slice(0, t.length - 1) === t.slice(0, t.length - 1)); });
+      if (!section) return false;
+      scope = 'section'; when = m[2];
+    }
+    if (!scope) return false;
+    const back = W.days[when || 'сегодня'] || 0, clock = new Date();
+    clock.setDate(clock.getDate() - back);
+    const date = isoOf(clock), owner = DayData.account.current()?.uid;
+    const what = DayChatMarks.wipeWhat(date, scope, section?.k);
+    const parts = [];
+    const n = (k, one, few, many) => k + ' ' + (k % 10 === 1 && k % 100 !== 11 ? one : k % 10 >= 2 && k % 10 <= 4 && (k % 100 < 10 || k % 100 >= 20) ? few : many);
+    if (what.scales) parts.push(n(what.scales, 'отметка шкалы', 'отметки шкал', 'отметок шкал'));
+    if (what.tags) parts.push(n(what.tags, 'тег', 'тега', 'тегов'));
+    for (const t of what.taps) parts.push(t.t + ' — ' + t.n);
+    for (const t of what.times) parts.push(t.t + ' — ' + durRu(t.m));
+    const place = section ? '«' + section.t + '»: ' : '';
+    if (!parts.length) { bubble((date === todayISO() ? 'Сегодня ' : ruDate(date) + ': ') + (section ? 'в «' + section.t + '» ' : '') + W.empty); return true; }
+    const head = ruDate(date) + ' · ' + (section ? 'В ' + place.slice(0, -2) + ' отмечено: ' : 'Записано: ') + parts.join(', ') + '. ';
+    ask(head + (scope === 'all' ? W.ask : 'Удалить?'), [
+      {name:scope === 'all' ? W.yes : W.yesPart, run:() => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        const receipt = DayChatMarks.wipeDay(date, scope, section?.k);
+        lastSaved = null;
+        const box = bubble((scope === 'all' ? 'Удалено всё' : scope === 'tags' ? 'Удалены все теги' : scope === 'counters' ? 'Удалены все счётчики' : 'Удалено всё в «' + section.t + '»') + ' за ' + ruDate(date) + '.');
+        button(box, 'Отменить', () => {
+          try { receipt.undo(); box.textContent = 'Отменено · ' + ruDate(date) + ' · всё вернул как было'; }
+          catch (e) { bubble(e.message); }
+        });
+      }},
+      {name:W.no, run:() => bubble(W.kept)}
+    ]);
+    return true;
+  }
+
   /* Ранний разбор: «удали последнюю запись», «удали из дневника», «удали всё», перенос. Остальное «удали …» — в editPhrase. */
   function eraseOrMove(answer) {
     const x = DayScaleWords.erase;
@@ -2406,6 +2451,7 @@
     if (!chosen) {
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (!answer.trim().endsWith('?') && wipePhrase(DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)))) return; } catch (e) { bubble(e.message); return; }
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (counterAdd(answer)) return; } catch (e) { bubble(e.message); return; }

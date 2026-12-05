@@ -324,6 +324,67 @@ const DayChatMarks = (() => {
     check(date);
     return changeSlots([slotOf(date, mark)], () => cut(date, mark, keys));
   }
+  /* «Удали всё за сегодня» (Астамур, 05.12.2026): шкалы, теги, счётчики и время дня. Заметки и дневник остаются.
+     scope: all | section | tags | counters. Отмена возвращает день, если его не меняли после удаления. */
+  function wipeWhat(date, scope, sectionKey) {
+    const e = DB.days[date] || {}, out = {scales:0, tags:0, taps:[], times:[]};
+    const metricKeys = new Set(DB.metrics.map(m => m.k));
+    const inScope = k => scope !== 'section' || k === sectionKey;
+    if (scope !== 'counters') {
+      for (const [k, c] of Object.entries(e.cp || {})) {
+        if (!inScope(k) || !c) continue;
+        if (scope !== 'tags') out.scales += Object.keys(c).filter(x => metricKeys.has(x) && Number.isFinite(c[x])).length;
+        out.tags += Object.values(c.tags || {}).filter(Boolean).length;
+      }
+      if (inScope('care_current')) for (const m of e.care?.checkins || []) {
+        if (scope !== 'tags') out.scales += Object.values(m.metricValues || {}).filter(Number.isFinite).length;
+        out.tags += Object.values(m.tags || {}).filter(Boolean).length;
+      }
+    }
+    if (scope === 'all' || scope === 'counters') {
+      for (const c of DB.taps) if (!c.mealCounterId && tapTotal(e, c.k)) out.taps.push({t:c.t, n:tapTotal(e, c.k)});
+      for (const c of DB.counters || []) { let v = 0; try { v = cntVal(e, c.k) || 0; } catch (err) { v = 0; } if (v) out.times.push({t:c.t, m:v}); }
+    }
+    return out;
+  }
+  function wipeDay(date, scope, sectionKey) {
+    check(date);
+    const before = copy(DB.days[date] || null), owner = DayData.account.current()?.uid;
+    const metricKeys = new Set(DB.metrics.map(m => m.k));
+    const inScope = k => scope !== 'section' || k === sectionKey;
+    changeDay(date, () => {
+      const e = day(date);
+      if (scope !== 'counters') {
+        for (const [k, c] of Object.entries(e.cp || {})) {
+          if (!inScope(k) || !c) continue;
+          if (scope !== 'tags') for (const x of Object.keys(c)) if (metricKeys.has(x)) delete c[x];
+          if (scope !== 'tags' && c.at) delete c.at;
+          if (c.tags) delete c.tags;
+          if (c.tagAt) delete c.tagAt;
+          if (!meaningful(c) && !String(c.note || '').trim()) delete e.cp[k];
+        }
+        if (inScope('care_current') && e.care?.checkins) {
+          e.care.checkins = e.care.checkins.filter(m => {
+            if (scope !== 'tags') { m.metricValues = {}; if (m.metricDefs) m.metricDefs = {}; }
+            m.tags = {};
+            return Object.keys(m.metricValues || {}).length || String(m.note || '').trim();
+          });
+        }
+      }
+      if (scope === 'all' || scope === 'counters') {
+        for (const c of DB.taps) if (!c.mealCounterId && e.taps) delete e.taps[c.k];
+        for (const c of DB.counters || []) { cntSet(e, c.k, null); if (e.cntLog) delete e.cntLog[c.k]; }
+      }
+    });
+    const after = copy(DB.days[date] || null);
+    return {undo() {
+      if (DayData.account.current()?.uid !== owner) throw Error('Эти записи принадлежат другому аккаунту.');
+      changeDay(date, () => {
+        if (!same(DB.days[date] || null, after)) throw Error('День уже изменился после удаления.');
+        if (before) DB.days[date] = copy(before); else delete DB.days[date];
+      });
+    }};
+  }
   /* Перенести одну отметку в другой раздел или день. Занято там — {taken}, ничего не меняется, пока не replace. */
   function moveMark(date, mark, key, toDate, toSection, replace = false) {
     check(date); check(toDate);
@@ -691,5 +752,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
 })();
