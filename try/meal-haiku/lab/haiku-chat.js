@@ -144,7 +144,7 @@ function voiceNote(){
 }
 if(window.speechSynthesis&&'onvoiceschanged' in speechSynthesis)try{speechSynthesis.addEventListener('voiceschanged',function(){})}catch(e){}
 /* кто читает вслух: голос телефона (бесплатно) или Google Chirp 3 HD через функцию (ключ только на сервере) */
-function ttsMode(){try{return localStorage.getItem('meal-haiku-tts')==='google'?'google':'phone'}catch(e){return 'phone'}}
+function ttsMode(){try{return localStorage.getItem('meal-haiku-tts')==='phone'?'phone':'google'}catch(e){return 'google'}}   // по умолчанию Google (Астамур 06.12: «намного лучше» голоса телефона); копия без памяти браузера — иначе выбор терялся бы при каждой загрузке
 function setTts(m){try{localStorage.setItem('meal-haiku-tts',m)}catch(e){}if(vbtn)vbtn.textContent=m==='google'?'Голос: Google':'Голос: телефон'}
 var AUD=null,gWarn=false,vbtn=null;
 function unlockAudio(){   // iOS даёт играть звук только после касания: заводим один плеер прямо в нажатии
@@ -155,12 +155,15 @@ function speakThen(text,next){
  if(ttsMode()==='google'){googleSay(text,next);return}
  phoneSay(text,next);
 }
+var SAID={};
 async function googleSay(text,next){
  var done=false,fin=function(){if(done)return;done=true;next&&next()};
  var at=await token(),j={};
- if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},
+ if(SAID[text])j={audio:SAID[text]};   // короткие повторяющиеся фразы («Да, слушаю.») — один раз с сервера
+ else if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},
    body:JSON.stringify({mode:'tts',text:text,voice:'Aoede',now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}}
  else j={error:'нет входа'};
+ if(j.audio&&text.length<=40)SAID[text]=j.audio;
  if(!j.audio){
   if(!gWarn){gWarn=true;note('Голос Google не ответил ('+(j.error==='no_tts_key'?'ключ Google ещё не подключён':j.error==='tts_limit'?'дневной предел 30 000 знаков':esc(String(j.error||'ошибка')))+'). Читаю голосом телефона.')}
   phoneSay(text,next);return;
@@ -226,7 +229,8 @@ function startTalk(){
  if(!SR){note(NOSR);return}
  setTalk(true);unlockAudio();
  note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить. '+voiceNote());
- phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
+ if(ttsMode()==='google')googleSay('Да, слушаю.',listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
+ else phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
 }
 function addButton(){
  var clear=document.getElementById('chatClear');if(!clear||btn)return;
@@ -309,5 +313,27 @@ document.addEventListener('click',function(e){
  }
  turn(chat,opt,CTX,mo);
 },true);
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}turn(chat,m.text,ctx,m);return true}};
+/* приветствия и простые реплики (словарь small_talk, Meal 34.64): фраза целиком из таких слов — отвечают правила бота, Haiku не зовём */
+var TALK=null;
+function isTalk(t){
+ var T=((window.HappyMealSpeechData||{}).small_talk)||null;if(!T||!T.groups)return false;
+ if(!TALK){var all=[];T.groups.forEach(function(g){g.words.forEach(function(w){all.push(w.toLowerCase().replace(/ё/g,'е'))})});
+  all.sort(function(a,b){return b.length-a.length});
+  TALK={one:new RegExp('^[\\s,.!?…;:—-]*('+all.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')}).join('|')+')(?=[\\s,.!?…;:—-]|$)'),
+   fill:T.fillers?new RegExp(T.fillers):null,ack:T.ack&&T.ack.words?new RegExp(T.ack.words):null}}
+ var s=String(t||'').toLowerCase().replace(/ё/g,'е').trim(),seen=0,mm;
+ if(TALK.ack&&TALK.ack.test(s.replace(/[\s,!?.…]+$/,'')))return !pending;
+ while(/[а-яa-z]/.test(s)){
+  mm=TALK.one.exec(s);if(mm){seen++;s=s.slice(mm[0].length);continue}
+  var fw=/^[\s,.!?…;:—-]*([а-яa-z]+)/.exec(s);if(fw&&TALK.fill&&TALK.fill.test(fw[1])){s=s.slice(fw[0].length);continue}
+  return false}
+ return seen>0;
+}
+function talkTurn(chat,m,ctx){
+ var h='';try{h=ctx.respond(m)||''}catch(e){h=''}
+ if(!h)return false;
+ NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
+ show(chat,slot,h,ctx);return true;
+}
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
 })();
