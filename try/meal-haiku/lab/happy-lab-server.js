@@ -161,8 +161,8 @@ var INBOX='happy-lab-inbox-v1',SAMPLES=['Груша 200 г','Два мандар
 try{box=JSON.parse(localStorage.getItem(INBOX))}catch(e){}
 if(!box||!Array.isArray(box.rows))box={rows:[],next:0};
 /* в лаборатории выключатель «Диктовки с шортката» включён сразу; на сайте он выключен, пока человек сам не включит */
-try{var mi=JSON.parse(localStorage.getItem('happy-meal-inbox')||'{}');if(!mi.lab){mi.on=1;mi.lab=1;localStorage.setItem('happy-meal-inbox',JSON.stringify(mi))}}catch(e){}
-(function(){var n=box.rows.length?1:4,now=Date.now();
+try{var mi=JSON.parse(localStorage.getItem('happy-meal-inbox')||'{}');if(!mi.lab){mi.on=0;mi.lab=1;localStorage.setItem('happy-meal-inbox',JSON.stringify(mi))}}catch(e){}
+(function(){var n=0,now=Date.now();
  for(var i=0;i<n;i++){box.rows.push({id:1000+box.next,created_at:new Date(now-(n-i)*7*60000).toISOString(),raw_text:SAMPLES[box.next%SAMPLES.length],by:null,done:false});box.next++}
  try{localStorage.setItem(INBOX,JSON.stringify(box))}catch(e){}})();
 function inbox(name,body){
