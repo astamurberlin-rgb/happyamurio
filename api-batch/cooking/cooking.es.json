@@ -1,0 +1,3277 @@
+{
+ "schema": "happy.cooking.i18n.v1",
+ "lang": "es",
+ "of": "data/cooking-1.9.2.json",
+ "cards": [
+  {
+   "id": "tip-kvashenaya-kapusta-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-botulizm",
+   "answer": ""
+  },
+  {
+   "id": "tip-griby-zakatka",
+   "answer": ""
+  },
+  {
+   "id": "tip-zasol-isportilos",
+   "answer": ""
+  },
+  {
+   "id": "tip-zasol-sol",
+   "answer": ""
+  },
+  {
+   "id": "tip-kapusta-kvashenie",
+   "answer": ""
+  },
+  {
+   "id": "tip-ogurcy-zasol",
+   "answer": ""
+  },
+  {
+   "id": "tip-marinad-ovoshchi",
+   "answer": ""
+  },
+  {
+   "id": "tip-ryba-zasol",
+   "answer": ""
+  },
+  {
+   "id": "tip-marinad-myaso",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-sup",
+   "answer": ""
+  },
+  {
+   "id": "tip-ovoshchi-sup",
+   "answer": ""
+  },
+  {
+   "id": "tip-voda-myaso",
+   "answer": ""
+  },
+  {
+   "id": "tip-pena",
+   "answer": ""
+  },
+  {
+   "id": "tip-prozrachnyj",
+   "answer": ""
+  },
+  {
+   "id": "tip-ulybaetsya",
+   "answer": ""
+  },
+  {
+   "id": "tip-bulon-svetlyj",
+   "answer": ""
+  },
+  {
+   "id": "tip-bulon-kosti",
+   "answer": ""
+  },
+  {
+   "id": "tip-demiglas",
+   "answer": ""
+  },
+  {
+   "id": "tip-bulon-tajskij",
+   "answer": ""
+  },
+  {
+   "id": "tip-blansh",
+   "answer": ""
+  },
+  {
+   "id": "tip-tushit",
+   "answer": ""
+  },
+  {
+   "id": "tip-konvekciya",
+   "answer": ""
+  },
+  {
+   "id": "tip-biskvit-opal",
+   "answer": ""
+  },
+  {
+   "id": "tip-rukav",
+   "answer": ""
+  },
+  {
+   "id": "fry-maslo-k",
+   "answer": ""
+  },
+  {
+   "id": "fry-temp-k",
+   "answer": ""
+  },
+  {
+   "id": "zapek-zapekanka",
+   "answer": ""
+  },
+  {
+   "id": "zapek-kurica",
+   "answer": ""
+  },
+  {
+   "id": "zapek-svinina",
+   "answer": ""
+  },
+  {
+   "id": "zapek-ryba",
+   "answer": ""
+  },
+  {
+   "id": "zapek-kartofel",
+   "answer": ""
+  },
+  {
+   "id": "zapek-ovoshchi",
+   "answer": ""
+  },
+  {
+   "id": "zapek-hleb",
+   "answer": ""
+  },
+  {
+   "id": "grechka",
+   "answer": ""
+  },
+  {
+   "id": "ris",
+   "answer": ""
+  },
+  {
+   "id": "psheno",
+   "answer": ""
+  },
+  {
+   "id": "bulgur",
+   "answer": ""
+  },
+  {
+   "id": "perlovka",
+   "answer": ""
+  },
+  {
+   "id": "kinoa",
+   "answer": ""
+  },
+  {
+   "id": "chechevica",
+   "answer": ""
+  },
+  {
+   "id": "nut",
+   "answer": ""
+  },
+  {
+   "id": "fasol-krasnaya",
+   "answer": ""
+  },
+  {
+   "id": "fasol-chernaya",
+   "answer": ""
+  },
+  {
+   "id": "fasol-belaya",
+   "answer": ""
+  },
+  {
+   "id": "fasol-pinto",
+   "answer": ""
+  },
+  {
+   "id": "fasol-lima",
+   "answer": ""
+  },
+  {
+   "id": "fasol",
+   "answer": ""
+  },
+  {
+   "id": "vigna",
+   "answer": ""
+  },
+  {
+   "id": "gorokh",
+   "answer": ""
+  },
+  {
+   "id": "mash",
+   "answer": ""
+  },
+  {
+   "id": "soya",
+   "answer": ""
+  },
+  {
+   "id": "boby",
+   "answer": ""
+  },
+  {
+   "id": "yaica",
+   "answer": ""
+  },
+  {
+   "id": "farsh",
+   "answer": ""
+  },
+  {
+   "id": "bulon-kurinyj",
+   "answer": ""
+  },
+  {
+   "id": "kurica-varka",
+   "answer": ""
+  },
+  {
+   "id": "yazyk",
+   "answer": ""
+  },
+  {
+   "id": "govyadina-varka",
+   "answer": ""
+  },
+  {
+   "id": "krevetki",
+   "answer": ""
+  },
+  {
+   "id": "kalmary",
+   "answer": ""
+  },
+  {
+   "id": "kukuruza",
+   "answer": ""
+  },
+  {
+   "id": "kurica",
+   "answer": ""
+  },
+  {
+   "id": "govyadina",
+   "answer": ""
+  },
+  {
+   "id": "svinina",
+   "answer": ""
+  },
+  {
+   "id": "ryba",
+   "answer": ""
+  },
+  {
+   "id": "ovsyanka",
+   "answer": ""
+  },
+  {
+   "id": "makarony",
+   "answer": ""
+  },
+  {
+   "id": "kartofel",
+   "answer": ""
+  },
+  {
+   "id": "brokkoli",
+   "answer": ""
+  },
+  {
+   "id": "morkov",
+   "answer": ""
+  },
+  {
+   "id": "svekla",
+   "answer": ""
+  },
+  {
+   "id": "mannaya",
+   "answer": ""
+  },
+  {
+   "id": "kuskus",
+   "answer": ""
+  },
+  {
+   "id": "polenta",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-ris",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-makarony",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-kartofel",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-griby",
+   "answer": ""
+  },
+  {
+   "id": "fry-pozhar",
+   "answer": ""
+  },
+  {
+   "id": "fry-slivochnoe",
+   "answer": ""
+  },
+  {
+   "id": "fry-prigoraet",
+   "answer": ""
+  },
+  {
+   "id": "tip-ne-tushit",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-luk",
+   "answer": ""
+  },
+  {
+   "id": "tip-chesnok",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-myaso",
+   "answer": ""
+  },
+  {
+   "id": "tip-sol-fasol",
+   "answer": ""
+  },
+  {
+   "id": "tip-otdyh-myasa",
+   "answer": ""
+  },
+  {
+   "id": "tip-promyt-ris",
+   "answer": ""
+  },
+  {
+   "id": "tip-yaica-voda",
+   "answer": ""
+  },
+  {
+   "id": "tip-krem-chiz",
+   "answer": ""
+  },
+  {
+   "id": "tip-zavarnoy-krem",
+   "answer": ""
+  },
+  {
+   "id": "tip-ganash-rassloilsya",
+   "answer": ""
+  },
+  {
+   "id": "tip-ganash",
+   "answer": ""
+  },
+  {
+   "id": "tip-maslyanyy-krem-rassloilsya",
+   "answer": ""
+  },
+  {
+   "id": "tip-maslyanyy-krem",
+   "answer": ""
+  },
+  {
+   "id": "tip-slivki-stabil",
+   "answer": ""
+  },
+  {
+   "id": "tip-slivki-vzbit",
+   "answer": ""
+  },
+  {
+   "id": "vr-plesen",
+   "answer": ""
+  },
+  {
+   "id": "vr-zasaharilos",
+   "answer": ""
+  },
+  {
+   "id": "vr-zhidkoe",
+   "answer": ""
+  },
+  {
+   "id": "vr-pena",
+   "answer": ""
+  },
+  {
+   "id": "vr-pektin",
+   "answer": ""
+  },
+  {
+   "id": "vr-pyatiminutka",
+   "answer": ""
+  },
+  {
+   "id": "vr-raznica",
+   "answer": ""
+  },
+  {
+   "id": "vr-gotovnost",
+   "answer": ""
+  },
+  {
+   "id": "vr-sahar",
+   "answer": ""
+  },
+  {
+   "id": "vr-zakatka",
+   "answer": ""
+  },
+  {
+   "id": "vr-hranenie",
+   "answer": ""
+  },
+  {
+   "id": "vr-kak",
+   "answer": ""
+  },
+  {
+   "id": "tip-shokolad-shvatilsya",
+   "answer": ""
+  },
+  {
+   "id": "tip-shokolad-temperirovat",
+   "answer": ""
+  },
+  {
+   "id": "tip-shokolad-rastopit",
+   "answer": ""
+  },
+  {
+   "id": "tip-shokolad-nalet",
+   "answer": ""
+  },
+  {
+   "id": "tip-shokolad-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-kakao-vmesto-shokolada",
+   "answer": ""
+  },
+  {
+   "id": "tip-hranit-muku",
+   "answer": ""
+  },
+  {
+   "id": "tip-hranit-krupy",
+   "answer": ""
+  },
+  {
+   "id": "tip-zhuki",
+   "answer": ""
+  },
+  {
+   "id": "tip-hranit-orehi",
+   "answer": ""
+  },
+  {
+   "id": "tip-obzharit-orehi",
+   "answer": ""
+  },
+  {
+   "id": "tip-hranit-specii",
+   "answer": ""
+  },
+  {
+   "id": "tip-hranit-sahar-sol",
+   "answer": ""
+  },
+  {
+   "id": "tip-promyt-kinoa",
+   "answer": ""
+  },
+  {
+   "id": "tip-hranit-suhofrukty",
+   "answer": ""
+  },
+  {
+   "id": "fry-ryba",
+   "answer": ""
+  },
+  {
+   "id": "fry-pristaet",
+   "answer": ""
+  },
+  {
+   "id": "fry-maslo-gotovo",
+   "answer": ""
+  },
+  {
+   "id": "fry-maslo-povtor",
+   "answer": ""
+  },
+  {
+   "id": "fry-maslo",
+   "answer": ""
+  },
+  {
+   "id": "fry-temp",
+   "answer": ""
+  },
+  {
+   "id": "fry-panirovka",
+   "answer": ""
+  },
+  {
+   "id": "fry-steyk-perevorot",
+   "answer": ""
+  },
+  {
+   "id": "fry-luk",
+   "answer": ""
+  },
+  {
+   "id": "swap-muka-syrniki",
+   "answer": ""
+  },
+  {
+   "id": "swap-yaica-syrniki",
+   "answer": ""
+  },
+  {
+   "id": "swap-yaica",
+   "answer": ""
+  },
+  {
+   "id": "swap-saxar-med",
+   "answer": ""
+  },
+  {
+   "id": "swap-smetana",
+   "answer": ""
+  },
+  {
+   "id": "swap-mayonez",
+   "answer": ""
+  },
+  {
+   "id": "swap-maslo-slivochnoe",
+   "answer": ""
+  },
+  {
+   "id": "swap-slivki",
+   "answer": ""
+  },
+  {
+   "id": "swap-moloko",
+   "answer": ""
+  },
+  {
+   "id": "swap-pahta",
+   "answer": ""
+  },
+  {
+   "id": "swap-razryhlitel",
+   "answer": ""
+  },
+  {
+   "id": "swap-krahmal",
+   "answer": ""
+  },
+  {
+   "id": "swap-suhari",
+   "answer": ""
+  },
+  {
+   "id": "adv-noch",
+   "answer": ""
+  },
+  {
+   "id": "adv-zavtrak",
+   "answer": ""
+  },
+  {
+   "id": "adv-sahar",
+   "answer": ""
+  },
+  {
+   "id": "adv-sol",
+   "answer": ""
+  },
+  {
+   "id": "adv-voda",
+   "answer": ""
+  },
+  {
+   "id": "adv-belok",
+   "answer": ""
+  },
+  {
+   "id": "adv-kletchatka",
+   "answer": ""
+  },
+  {
+   "id": "adv-ovoshi",
+   "answer": ""
+  },
+  {
+   "id": "adv-kofe",
+   "answer": ""
+  },
+  {
+   "id": "tip-zelen-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-sup-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-tvorog-zamorozit",
+   "answer": ""
+  },
+  {
+   "id": "tip-myaso-zamorozit-snova",
+   "answer": ""
+  },
+  {
+   "id": "tip-myaso-razmorozit",
+   "answer": ""
+  },
+  {
+   "id": "tip-yaica-varenye-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-moloko-posle-vskrytiya",
+   "answer": ""
+  },
+  {
+   "id": "tip-farsh-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-ryba-svezhaya-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-hleb-zamorozit",
+   "answer": ""
+  },
+  {
+   "id": "tip-banany-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-kartofel-rostki",
+   "answer": ""
+  },
+  {
+   "id": "tip-kartofel-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-morkov-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-ris-gotovyj-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-syr-zamorozit",
+   "answer": ""
+  },
+  {
+   "id": "tip-luk-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-hleb-plesen",
+   "answer": ""
+  },
+  {
+   "id": "tip-syr-plesen",
+   "answer": ""
+  },
+  {
+   "id": "tip-testo-syroe",
+   "answer": ""
+  },
+  {
+   "id": "tip-yaica-syrye",
+   "answer": ""
+  },
+  {
+   "id": "tip-kurica-rozovaya",
+   "answer": ""
+  },
+  {
+   "id": "tip-eda-noch-na-plite",
+   "answer": ""
+  },
+  {
+   "id": "tip-yaico-treshchina",
+   "answer": ""
+  },
+  {
+   "id": "tip-svet-holodilnik",
+   "answer": ""
+  },
+  {
+   "id": "tip-kuricu-myt",
+   "answer": ""
+  },
+  {
+   "id": "tip-tarelka-syroe-myaso",
+   "answer": ""
+  },
+  {
+   "id": "tip-picca-rastyanut",
+   "answer": ""
+  },
+  {
+   "id": "tip-testo-ne-podnimaetsya",
+   "answer": ""
+  },
+  {
+   "id": "tip-testo-rasstojka",
+   "answer": ""
+  },
+  {
+   "id": "tip-drozhzhi-proverit",
+   "answer": ""
+  },
+  {
+   "id": "tip-bliny-rvutsya",
+   "answer": ""
+  },
+  {
+   "id": "tip-bliny-komki",
+   "answer": ""
+  },
+  {
+   "id": "tip-syrniki-razval",
+   "answer": ""
+  },
+  {
+   "id": "tip-pirog-yagody-gotov",
+   "answer": ""
+  },
+  {
+   "id": "tip-pesochnaya-osnova-gruz",
+   "answer": ""
+  },
+  {
+   "id": "tip-zavarnoe-yaica",
+   "answer": ""
+  },
+  {
+   "id": "tip-beze-belki",
+   "answer": ""
+  },
+  {
+   "id": "tip-pesochnoe-otdyh",
+   "answer": ""
+  },
+  {
+   "id": "tip-sdoba-maslo",
+   "answer": ""
+  },
+  {
+   "id": "tip-beze-vysushit",
+   "answer": ""
+  },
+  {
+   "id": "cook-yaica-vsmyatku",
+   "answer": ""
+  },
+  {
+   "id": "cook-yaico-pashot",
+   "answer": ""
+  },
+  {
+   "id": "tip-pyure-bez-komkov",
+   "answer": ""
+  },
+  {
+   "id": "tip-beshamel-moloko",
+   "answer": ""
+  },
+  {
+   "id": "tip-majonez-rassloilsya",
+   "answer": ""
+  },
+  {
+   "id": "cook-vareniki",
+   "answer": ""
+  },
+  {
+   "id": "cvetnaya-kapusta",
+   "answer": ""
+  },
+  {
+   "id": "bryusselskaya",
+   "answer": ""
+  },
+  {
+   "id": "kapusta-belaya",
+   "answer": ""
+  },
+  {
+   "id": "kabachok",
+   "answer": ""
+  },
+  {
+   "id": "tykva",
+   "answer": ""
+  },
+  {
+   "id": "baklazhan",
+   "answer": ""
+  },
+  {
+   "id": "struchkovaya-fasol",
+   "answer": ""
+  },
+  {
+   "id": "zelenyj-goroshek",
+   "answer": ""
+  },
+  {
+   "id": "zamorozh-ovoshchi",
+   "answer": ""
+  },
+  {
+   "id": "shpinat",
+   "answer": ""
+  },
+  {
+   "id": "sparzha",
+   "answer": ""
+  },
+  {
+   "id": "pasternak",
+   "answer": ""
+  },
+  {
+   "id": "perec-sladkij",
+   "answer": ""
+  },
+  {
+   "id": "griby",
+   "answer": ""
+  },
+  {
+   "id": "pelmeni",
+   "answer": ""
+  },
+  {
+   "id": "hinkali",
+   "answer": ""
+  },
+  {
+   "id": "ravioli",
+   "answer": ""
+  },
+  {
+   "id": "nyokki",
+   "answer": ""
+  },
+  {
+   "id": "udon",
+   "answer": ""
+  },
+  {
+   "id": "funchoza",
+   "answer": ""
+  },
+  {
+   "id": "sosiski",
+   "answer": ""
+  },
+  {
+   "id": "pechen",
+   "answer": ""
+  },
+  {
+   "id": "baranina",
+   "answer": ""
+  },
+  {
+   "id": "krolik",
+   "answer": ""
+  },
+  {
+   "id": "utka",
+   "answer": ""
+  },
+  {
+   "id": "holodec",
+   "answer": ""
+  },
+  {
+   "id": "midii",
+   "answer": ""
+  },
+  {
+   "id": "raki",
+   "answer": ""
+  },
+  {
+   "id": "osminog",
+   "answer": ""
+  },
+  {
+   "id": "yaica-perepelinye",
+   "answer": ""
+  },
+  {
+   "id": "yachnevaya",
+   "answer": ""
+  },
+  {
+   "id": "polba",
+   "answer": ""
+  },
+  {
+   "id": "kakao",
+   "answer": ""
+  },
+  {
+   "id": "kompot",
+   "answer": ""
+  },
+  {
+   "id": "zhelatin",
+   "answer": ""
+  },
+  {
+   "id": "pizza",
+   "answer": ""
+  },
+  {
+   "id": "bulon-ovoshchnoj",
+   "answer": ""
+  },
+  {
+   "id": "tip-belye-griby-zamochit",
+   "answer": ""
+  },
+  {
+   "id": "tip-kartofel-dlya-salata",
+   "answer": ""
+  },
+  {
+   "id": "tip-sous-krahmal",
+   "answer": ""
+  },
+  {
+   "id": "tip-deglazirovat",
+   "answer": ""
+  },
+  {
+   "id": "tip-zapravka-emulsiya",
+   "answer": ""
+  },
+  {
+   "id": "swap-drozhzhi-svezhie",
+   "answer": ""
+  },
+  {
+   "id": "swap-limon-salat",
+   "answer": ""
+  },
+  {
+   "id": "swap-tomatnaya-pasta",
+   "answer": ""
+  },
+  {
+   "id": "swap-rikotta-nachinka",
+   "answer": ""
+  },
+  {
+   "id": "swap-slivochnyj-syr",
+   "answer": ""
+  },
+  {
+   "id": "swap-zhelatin-agar",
+   "answer": ""
+  },
+  {
+   "id": "swap-vanilnyj-sahar",
+   "answer": ""
+  },
+  {
+   "id": "swap-soevyj-sous",
+   "answer": ""
+  },
+  {
+   "id": "swap-muka-celnozernovaya",
+   "answer": ""
+  },
+  {
+   "id": "adv-yaica-kazhdyj-den",
+   "answer": ""
+  },
+  {
+   "id": "adv-ris-grechka",
+   "answer": ""
+  },
+  {
+   "id": "adv-orehi-porciya",
+   "answer": ""
+  },
+  {
+   "id": "adv-ryba-nedelya",
+   "answer": ""
+  },
+  {
+   "id": "adv-myaso-krasnoe",
+   "answer": ""
+  },
+  {
+   "id": "adv-napitki-zamena",
+   "answer": ""
+  },
+  {
+   "id": "adv-podslastiteli",
+   "answer": ""
+  },
+  {
+   "id": "adv-hleb-celnozernovoj",
+   "answer": ""
+  },
+  {
+   "id": "adv-chastota-edy",
+   "answer": ""
+  },
+  {
+   "id": "adv-sok-porciya",
+   "answer": ""
+  },
+  {
+   "id": "adv-zavtrak-sostav",
+   "answer": ""
+  },
+  {
+   "id": "adv-pered-trenirovkoj",
+   "answer": ""
+  },
+  {
+   "id": "adv-posle-trenirovki",
+   "answer": ""
+  },
+  {
+   "id": "tip-salat-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-molochnoe-otkrytoe-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-konservy-otkrytye-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-kolbasa-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-yaica-syrye-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-myaso-syroe-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-ostatki-hranit",
+   "answer": ""
+  },
+  {
+   "id": "tip-krolik-temp",
+   "answer": ""
+  },
+  {
+   "id": "tip-baranina-temp",
+   "answer": ""
+  },
+  {
+   "id": "tip-razogrev-ostatkov",
+   "answer": ""
+  },
+  {
+   "id": "tip-midii-ne-raskrylis",
+   "answer": ""
+  },
+  {
+   "id": "tip-holodilnik-temp",
+   "answer": ""
+  },
+  {
+   "id": "tip-eda-na-stole",
+   "answer": ""
+  },
+  {
+   "id": "tip-syroe-moloko",
+   "answer": ""
+  },
+  {
+   "id": "tip-rostki",
+   "answer": ""
+  },
+  {
+   "id": "tip-myt-ovoshchi",
+   "answer": ""
+  },
+  {
+   "id": "tip-razdelochnye-doski",
+   "answer": ""
+  },
+  {
+   "id": "tip-abrikos-yadra",
+   "answer": ""
+  },
+  {
+   "id": "tip-data-na-upakovke",
+   "answer": ""
+  }
+ ],
+ "sources": [
+  {
+   "id": "foodsafety",
+   "title": "FoodSafety.gov: безопасные температуры (США)"
+  },
+  {
+   "id": "illinois",
+   "title": "Университет Иллинойса: температуры готовности"
+  },
+  {
+   "id": "hc_temp",
+   "title": "Health Canada: безопасные температуры готовки"
+  },
+  {
+   "id": "hc_beans",
+   "title": "Health Canada: лектины в бобовых"
+  },
+  {
+   "id": "wgc",
+   "title": "Whole Grains Council: как варить цельные злаки"
+  },
+  {
+   "id": "almanac",
+   "title": "Old Farmer’s Almanac: таблица варки круп"
+  },
+  {
+   "id": "betty",
+   "title": "Betty Crocker: время варки риса и круп"
+  },
+  {
+   "id": "ndsu",
+   "title": "Университет Северной Дакоты: как готовить бобовые"
+  },
+  {
+   "id": "umaine",
+   "title": "Университет Мэна: как варить сухие бобовые"
+  },
+  {
+   "id": "unl",
+   "title": "Университет Небраски: как варить яйца"
+  },
+  {
+   "id": "quaker",
+   "title": "Quaker Oats: как варить овсяные хлопья"
+  },
+  {
+   "id": "kstate_pasta",
+   "title": "Университет Канзаса: как варить макароны"
+  },
+  {
+   "id": "oldways",
+   "title": "Oldways (Ассоциация пасты США): советы по варке пасты"
+  },
+  {
+   "id": "msu",
+   "title": "Университет Миссисипи: как варить пасту"
+  },
+  {
+   "id": "montana",
+   "title": "Университет Монтаны: картофель"
+  },
+  {
+   "id": "foodnetwork",
+   "title": "Food Network: как варить картофель"
+  },
+  {
+   "id": "kstate_veg",
+   "title": "Universidad de Kansas: cómo cocinar verduras"
+  },
+  {
+   "id": "va",
+   "title": "Departamento de Asuntos de Veteranos de EE. UU.: guía sencilla de verduras"
+  },
+  {
+   "id": "usu",
+   "title": "Universidad de Utah: remolacha"
+  },
+  {
+   "id": "atk_rice",
+   "title": "America’s Test Kitchen: arroz hervido"
+  },
+  {
+   "id": "vkusvill_rice",
+   "title": "VkusVill: cómo cocer bien el arroz"
+  },
+  {
+   "id": "tj_salt",
+   "title": "T—Zh: cuánta sal echar"
+  },
+  {
+   "id": "lh_potato",
+   "title": "Lifehacker: cómo freír patatas"
+  },
+  {
+   "id": "popsci_salt",
+   "title": "Popular Science: cuándo salar la comida"
+  },
+  {
+   "id": "atk_steak",
+   "title": "America’s Test Kitchen: cómo salar un filete"
+  },
+  {
+   "id": "fn_salt",
+   "title": "Food Network: cuándo salar"
+  },
+  {
+   "id": "splendid",
+   "title": "The Splendid Table: cebolla y ajo"
+  },
+  {
+   "id": "atk_garlic",
+   "title": "America’s Test Kitchen: cuándo añadir el ajo"
+  },
+  {
+   "id": "scifocus",
+   "title": "BBC Science Focus: cuándo salar un filete"
+  },
+  {
+   "id": "atk_beans",
+   "title": "America’s Test Kitchen: remojar alubias en agua con sal"
+  },
+  {
+   "id": "ranchogordo",
+   "title": "Rancho Gordo: cuándo salar las alubias"
+  },
+  {
+   "id": "atk_rest",
+   "title": "America’s Test Kitchen: dejar reposar la carne tras cocinarla"
+  },
+  {
+   "id": "amazingribs",
+   "title": "AmazingRibs: ¿hay que dejar reposar la carne?"
+  },
+  {
+   "id": "ci_rinse",
+   "title": "Cook’s Illustrated: por qué lavar el arroz"
+  },
+  {
+   "id": "conv_rice",
+   "title": "The Conversation: ¿hay que lavar el arroz?"
+  },
+  {
+   "id": "fn_eggs",
+   "title": "Food Network: huevos duros"
+  },
+  {
+   "id": "milkstreet",
+   "title": "Milk Street: cómo cocer huevos para que se pelen fácil"
+  },
+  {
+   "id": "fda_toxins",
+   "title": "FDA: toxinas naturales en los alimentos (alubias)"
+  },
+  {
+   "id": "kstate_beans",
+   "title": "Universidad de Kansas: cómo cocer alubias"
+  },
+  {
+   "id": "uaf_beans",
+   "title": "Universidad de Alaska: alubias, guisantes y lentejas secos"
+  },
+  {
+   "id": "utk_beans",
+   "title": "Universidad de Tennessee: cómo cocer legumbres secas"
+  },
+  {
+   "id": "fn_lentils",
+   "title": "Food Network: cómo cocer lentejas"
+  },
+  {
+   "id": "wf_lentils",
+   "title": "Whole Foods: guisantes partidos y lentejas"
+  },
+  {
+   "id": "illinois_mung",
+   "title": "Universidad de Illinois: judías mungo"
+  },
+  {
+   "id": "uaex_soy",
+   "title": "Universidad de Arkansas: cómo cocer soja"
+  },
+  {
+   "id": "brm_fava",
+   "title": "Bob’s Red Mill: cómo cocer habas"
+  },
+  {
+   "id": "mc_fava",
+   "title": "MasterClass: habas"
+  },
+  {
+   "id": "fsis_chicken",
+   "title": "USDA FSIS: el pollo de la granja a la mesa (tiempos de horno)"
+  },
+  {
+   "id": "fsis_pork",
+   "title": "USDA FSIS: el cerdo de la granja a la mesa (tiempos de horno)"
+  },
+  {
+   "id": "fs_roast",
+   "title": "FoodSafety.gov: tabla de asado al horno de carne y aves"
+  },
+  {
+   "id": "fs_min",
+   "title": "FoodSafety.gov: temperaturas internas seguras"
+  },
+  {
+   "id": "clemson_fish",
+   "title": "Universidad de Clemson: cómo cocinar pescado"
+  },
+  {
+   "id": "ncsu_fish",
+   "title": "NC Sea Grant (Universidad de Carolina del Norte): formas de cocinar pescado"
+  },
+  {
+   "id": "fn_potato",
+   "title": "Food Network: cómo asar patatas al horno"
+  },
+  {
+   "id": "wca_potato",
+   "title": "What's Cooking America: patatas asadas"
+  },
+  {
+   "id": "uky_veg",
+   "title": "Universidad de Kentucky: verduras al horno"
+  },
+  {
+   "id": "idaho_veg",
+   "title": "Departamento de Salud de Idaho: verduras al horno"
+  },
+  {
+   "id": "kaf_conv",
+   "title": "King Arthur Baking: hornear con convección"
+  },
+  {
+   "id": "kitchenaid_conv",
+   "title": "KitchenAid: convección o modo convencional"
+  },
+  {
+   "id": "atk_conv",
+   "title": "America’s Test Kitchen: cocinar con convección"
+  },
+  {
+   "id": "kaf_bread",
+   "title": "King Arthur Baking: termómetro para pan"
+  },
+  {
+   "id": "thermoworks_bread",
+   "title": "ThermoWorks: temperatura del pan hecho"
+  },
+  {
+   "id": "nigella_cake",
+   "title": "Nigella Lawson: por qué el bizcocho se hunde en el centro"
+  },
+  {
+   "id": "kitchenaid_cake",
+   "title": "KitchenAid: por qué la tarta se hunde en el centro"
+  },
+  {
+   "id": "reynolds_bag",
+   "title": "Reynolds: pollo en bolsa para asar"
+  },
+  {
+   "id": "cooksinfo_bag",
+   "title": "CooksInfo: bolsa para asar"
+  },
+  {
+   "id": "lh_kurica",
+   "title": "Lifehacker.ru: cómo y cuánto tiempo cocer el pollo"
+  },
+  {
+   "id": "fn_chicken",
+   "title": "Food Network: cómo cocer pollo"
+  },
+  {
+   "id": "lh_bulon",
+   "title": "Lifehacker.ru: caldo de pollo"
+  },
+  {
+   "id": "jbeard",
+   "title": "James Beard Foundation: caldo de pollo"
+  },
+  {
+   "id": "rouxbe",
+   "title": "Rouxbe: fondo blanco de pollo"
+  },
+  {
+   "id": "atk_stock",
+   "title": "America’s Test Kitchen: agua fría o caliente para el caldo"
+  },
+  {
+   "id": "lh_govyadina",
+   "title": "Lifehacker.ru: cómo y cuánto tiempo cocer la ternera"
+  },
+  {
+   "id": "rbc_govyadina",
+   "title": "RBC: cuánto tiempo cocer la ternera"
+  },
+  {
+   "id": "lh_yazyk",
+   "title": "Lifehacker.ru: cómo y cuánto tiempo cocer la lengua de ternera"
+  },
+  {
+   "id": "tj_yazyk",
+   "title": "T—Zh: cómo cocer lengua de ternera"
+  },
+  {
+   "id": "tj_shrimp",
+   "title": "T—Zh: cómo cocer gambas"
+  },
+  {
+   "id": "lh_shrimp",
+   "title": "Lifehacker.ru: cómo cocer gambas"
+  },
+  {
+   "id": "fn_shrimp",
+   "title": "Food Network: cómo cocer gambas"
+  },
+  {
+   "id": "tj_squid",
+   "title": "T—Zh: cómo cocer calamares"
+  },
+  {
+   "id": "lh_squid",
+   "title": "Lifehacker.ru: cómo cocer calamares"
+  },
+  {
+   "id": "tt_squid",
+   "title": "Tasting Table: cómo evitar que los calamares queden duros"
+  },
+  {
+   "id": "healthline_corn",
+   "title": "Healthline: cuánto tiempo cocer el maíz"
+  },
+  {
+   "id": "fdl_corn",
+   "title": "Fine Dining Lovers: cómo cocer mazorcas de maíz"
+  },
+  {
+   "id": "vv_corn",
+   "title": "VkusVill: cuánto tiempo cocer el maíz"
+  },
+  {
+   "id": "aif_corn",
+   "title": "AiF: cómo cocer maíz tierno"
+  },
+  {
+   "id": "nchfp_blanch",
+   "title": "NCHFP (Universidad de Georgia): escaldar verduras"
+  },
+  {
+   "id": "umn_blanch",
+   "title": "Universidad de Minnesota: cómo escaldar verduras"
+  },
+  {
+   "id": "umaine_blanch",
+   "title": "Universidad de Maine: congelar verduras, tiempos de escaldado"
+  },
+  {
+   "id": "fn_braise",
+   "title": "Food Network: cómo guisar carne"
+  },
+  {
+   "id": "kitchn_braise",
+   "title": "The Kitchn: qué es estofar"
+  },
+  {
+   "id": "gbc_stock",
+   "title": "Great British Chefs: fondo oscuro de ternera"
+  },
+  {
+   "id": "libre_stock",
+   "title": "Manual para cocineros (LibreTexts): fondos oscuros y demi-glace"
+  },
+  {
+   "id": "britannica_demi",
+   "title": "Britannica: demi-glace"
+  },
+  {
+   "id": "htk_stock",
+   "title": "Hot Thai Kitchen: caldo tailandés de huesos de cerdo"
+  },
+  {
+   "id": "htk_lengsaeb",
+   "title": "Hot Thai Kitchen: sopa leng saeb"
+  },
+  {
+   "id": "hit_lengsaeb",
+   "title": "Hungry in Thailand: leng saeb"
+  },
+  {
+   "id": "gbc_white",
+   "title": "Great British Chefs: fondo blanco de ternera"
+  },
+  {
+   "id": "libre_light",
+   "title": "Manual para cocineros (LibreTexts): fondos blancos"
+  },
+  {
+   "id": "aif_soup",
+   "title": "AiF: siete errores que arruinan tu sopa"
+  },
+  {
+   "id": "tj_soup",
+   "title": "T—Zh: cómo hacer sopa"
+  },
+  {
+   "id": "azbyka_soup",
+   "title": "Azbuka Vkusa (según un libro soviético): reglas de las sopas sustanciosas"
+  },
+  {
+   "id": "nchfp_pickle",
+   "title": "NCHFP (Universidad de Georgia): normas generales para encurtir y salar"
+  },
+  {
+   "id": "umn_ferment",
+   "title": "Universidad de Minnesota: cómo fermentar verduras"
+  },
+  {
+   "id": "ucmfp_dill",
+   "title": "Universidad de California (Master Food Preserver): pepinos fermentados"
+  },
+  {
+   "id": "newsru_ogurcy",
+   "title": "News.ru: cómo salar bien los pepinos"
+  },
+  {
+   "id": "vkusvill_malosol",
+   "title": "VkusVill: pepinos poco salados"
+  },
+  {
+   "id": "csu_kraut",
+   "title": "Universidad Estatal de Colorado: chucrut"
+  },
+  {
+   "id": "clemson_kraut",
+   "title": "Universidad de Clemson: chucrut"
+  },
+  {
+   "id": "rpn_botulizm",
+   "title": "Rospotrebnadzor: conservas caseras y botulismo"
+  },
+  {
+   "id": "cdc_canning",
+   "title": "CDC (EE. UU.): botulismo y conservas caseras"
+  },
+  {
+   "id": "nchfp_mushrooms",
+   "title": "NCHFP: setas encurtidas en tarro"
+  },
+  {
+   "id": "uk_fsa_fish",
+   "title": "FSA (Reino Unido): congelar el pescado contra los parásitos"
+  },
+  {
+   "id": "fss_fish",
+   "title": "Food Standards Scotland: congelación del pescado"
+  },
+  {
+   "id": "fda_fish",
+   "title": "FDA (EE. UU.): parásitos en el pescado, capítulo 5"
+  },
+  {
+   "id": "illinois_marinade",
+   "title": "Universidad de Illinois: cómo marinar carne"
+  },
+  {
+   "id": "tamu_marinade",
+   "title": "Universidad Texas A&M: marinado seguro"
+  },
+  {
+   "id": "fsis_jerky",
+   "title": "USDA FSIS: adobos y cecina (jerky)"
+  },
+  {
+   "id": "kr_browneyed",
+   "title": "Brown Eyed Baker: cómo hacer crema pastelera"
+  },
+  {
+   "id": "kr_joepastry",
+   "title": "Joe Pastry: la enzima de las yemas"
+  },
+  {
+   "id": "kr_atk_pc",
+   "title": "America’s Test Kitchen: crema pastelera"
+  },
+  {
+   "id": "kr_sally_pc",
+   "title": "Sally’s Baking Addiction: crema pastelera"
+  },
+  {
+   "id": "kr_ka_whip",
+   "title": "King Arthur Baking: cómo montar nata"
+  },
+  {
+   "id": "kr_bakeschool",
+   "title": "The Bake School: nata montada"
+  },
+  {
+   "id": "kr_sugarologie_whip",
+   "title": "Sugarologie: comparativa de estabilizantes para nata"
+  },
+  {
+   "id": "kr_ka_butter",
+   "title": "King Arthur Baking: cómo salvar la crema de mantequilla"
+  },
+  {
+   "id": "kr_sugarologie_butter",
+   "title": "Sugarologie: crema de mantequilla cortada o líquida"
+  },
+  {
+   "id": "kr_sally_smbc",
+   "title": "Sally’s Baking Addiction: crema de mantequilla suiza"
+  },
+  {
+   "id": "kr_atk_butter",
+   "title": "America’s Test Kitchen: crema de mantequilla"
+  },
+  {
+   "id": "kr_sally_cc",
+   "title": "Sally’s Baking Addiction: crema de queso"
+  },
+  {
+   "id": "kr_sugargeek_cc",
+   "title": "Sugar Geek Show: crema de queso"
+  },
+  {
+   "id": "kr_preppy_cc",
+   "title": "Preppy Kitchen: crema de queso"
+  },
+  {
+   "id": "kr_sparrow_cc",
+   "title": "Sugar & Sparrow: crema de queso estable"
+  },
+  {
+   "id": "kr_sugargeek_gan",
+   "title": "Sugar Geek Show: ganache y proporciones"
+  },
+  {
+   "id": "kr_baran_gan",
+   "title": "Baran Bakery: proporciones del ganache"
+  },
+  {
+   "id": "kr_rte_gan",
+   "title": "RecipeTin Eats: ganache de chocolate"
+  },
+  {
+   "id": "kr_ka_gan",
+   "title": "King Arthur Baking: cómo salvar una ganache"
+  },
+  {
+   "id": "nchfp_test",
+   "title": "NCHFP (Universidad de Georgia): cómo comprobar el punto de la mermelada sin pectina"
+  },
+  {
+   "id": "nchfp_jam_problems",
+   "title": "NCHFP: problemas con mermeladas y jaleas: causas y soluciones"
+  },
+  {
+   "id": "ndsu_remake",
+   "title": "Universidad de Dakota del Norte: cómo volver a cocer una mermelada líquida"
+  },
+  {
+   "id": "osu_jam",
+   "title": "Universidad Estatal de Oregón: mermeladas, jaleas y pastas de fruta"
+  },
+  {
+   "id": "umn_jam",
+   "title": "Universidad de Minnesota: consejos para la mermelada casera"
+  },
+  {
+   "id": "ohio_jam",
+   "title": "Universidad Estatal de Ohio: cómo hacer mermelada y jalea"
+  },
+  {
+   "id": "illinois_jam",
+   "title": "Universidad de Illinois: preguntas sobre mermeladas y jaleas"
+  },
+  {
+   "id": "nchfp_jars",
+   "title": "NCHFP: ¿hay que esterilizar los tarros?"
+  },
+  {
+   "id": "fsis_mold",
+   "title": "USDA FSIS: moho en los alimentos"
+  },
+  {
+   "id": "kstate_mold",
+   "title": "Universidad Estatal de Kansas: moho en las conservas caseras"
+  },
+  {
+   "id": "isu_jam",
+   "title": "Universidad Estatal de Iowa: problemas con mermeladas y jaleas"
+  },
+  {
+   "id": "ucanr_jam",
+   "title": "Universidad de California: errores con mermeladas y jaleas"
+  },
+  {
+   "id": "gost_varenie",
+   "title": "GOST 34113-2017 «Varenie (fruta en almíbar)»"
+  },
+  {
+   "id": "gost_dzhem",
+   "title": "GOST 31712-2012 «Mermeladas»"
+  },
+  {
+   "id": "eu_jam",
+   "title": "Directiva UE 2001/113: confitura, confitura extra, jalea"
+  },
+  {
+   "id": "tj_pyatiminutka",
+   "title": "T—Zh: varenie de fresa de cinco minutos"
+  },
+  {
+   "id": "halva_malina",
+   "title": "Halva Media: varenie de frambuesa de cinco minutos y mermelada"
+  },
+  {
+   "id": "lh_pyatiminutka",
+   "title": "Lifehacker: varenie de fresa de cinco minutos"
+  },
+  {
+   "id": "vkusvill_varenie",
+   "title": "VkusVill: varenie para el invierno en varias cocciones"
+  },
+  {
+   "id": "nur_vishnya",
+   "title": "NUR.KZ: varenie de cereza en varias cocciones"
+  },
+  {
+   "id": "callebaut_temper",
+   "title": "Callebaut: métodos de templado (temperaturas)"
+  },
+  {
+   "id": "guittard_temper",
+   "title": "Guittard: templado por siembra"
+  },
+  {
+   "id": "wca_choc",
+   "title": "What's Cooking America: cómo fundir y templar chocolate"
+  },
+  {
+   "id": "gavin_choc",
+   "title": "Jessica Gavin (tecnóloga de alimentos): cómo fundir chocolate"
+  },
+  {
+   "id": "hotelchoc_seize",
+   "title": "Hotel Chocolat: chocolate cortado, cómo salvarlo"
+  },
+  {
+   "id": "atk_seize",
+   "title": "America's Test Kitchen: cómo salvar un chocolate cortado"
+  },
+  {
+   "id": "cfia_bloom",
+   "title": "Agencia Canadiense de Inspección de Alimentos: manchas blancas en el chocolate"
+  },
+  {
+   "id": "atk_cocoa",
+   "title": "America's Test Kitchen: cacao en lugar de chocolate"
+  },
+  {
+   "id": "wikibooks_griess",
+   "title": "Wikibooks (Kochbuch): Grießbrei"
+  },
+  {
+   "id": "lecker_griess",
+   "title": "Lecker.de: Grießbrei — Omas Grundrezept"
+  },
+  {
+   "id": "lh_manka",
+   "title": "Lifehacker: cómo hacer gachas de sémola"
+  },
+  {
+   "id": "fn_couscous",
+   "title": "Food Network: how to cook couscous"
+  },
+  {
+   "id": "ll_couscous",
+   "title": "Love and Lemons: how to cook couscous"
+  },
+  {
+   "id": "saga_couscous",
+   "title": "Saga: how to cook couscous"
+  },
+  {
+   "id": "atk_polenta",
+   "title": "America's Test Kitchen: basic polenta"
+  },
+  {
+   "id": "leites_polenta",
+   "title": "Leite's Culinaria: basic polenta"
+  },
+  {
+   "id": "ws_polenta",
+   "title": "Williams-Sonoma: all about polenta"
+  },
+  {
+   "id": "clemson_pantry",
+   "title": "Universidad de Clemson: conservación de alimentos en la despensa"
+  },
+  {
+   "id": "ksu_cupboard",
+   "title": "Universidad Estatal de Kansas: conservación en la despensa (MF3131)"
+  },
+  {
+   "id": "osu_pantry",
+   "title": "Universidad Estatal de Ohio: conservación en la despensa (HYG-5401)"
+  },
+  {
+   "id": "ka_flour",
+   "title": "King Arthur Baking: cómo conservar la harina"
+  },
+  {
+   "id": "usarice_store",
+   "title": "USA Rice: cómo conservar el arroz"
+  },
+  {
+   "id": "ufl_pests",
+   "title": "Universidad de Florida: insectos en la despensa (IG095)"
+  },
+  {
+   "id": "oregon_pests",
+   "title": "Universidad Estatal de Oregón: plagas en los alimentos"
+  },
+  {
+   "id": "uaex_pests",
+   "title": "Universidad de Arkansas: insectos en los alimentos (FSA-7024)"
+  },
+  {
+   "id": "ucdavis_nuts",
+   "title": "Universidad de California en Davis: conservación de frutos secos"
+  },
+  {
+   "id": "food52_nuts",
+   "title": "Food52: cómo conservar frutos secos y semillas"
+  },
+  {
+   "id": "unl_toast",
+   "title": "Universidad de Nebraska: cómo tostar frutos secos y semillas"
+  },
+  {
+   "id": "atk_toast",
+   "title": "America's Test Kitchen: cómo tostar frutos secos"
+  },
+  {
+   "id": "mccormick_spices",
+   "title": "McCormick: cuánto duran las especias"
+  },
+  {
+   "id": "tamu_spices",
+   "title": "Universidad Texas A&M: cómo conservar hierbas secas y especias"
+  },
+  {
+   "id": "rouxbe_quinoa",
+   "title": "Rouxbe: por qué lavar la quinoa"
+  },
+  {
+   "id": "fn_quinoa",
+   "title": "Food Network: how to rinse quinoa"
+  },
+  {
+   "id": "atk_oil",
+   "title": "America’s Test Kitchen: los mejores aceites para freír"
+  },
+  {
+   "id": "msu_fryer",
+   "title": "Universidad de Míchigan: seguridad al freír en abundante aceite"
+  },
+  {
+   "id": "okstate_fry",
+   "title": "Universidad de Oklahoma: nociones básicas de la fritura en abundante aceite"
+  },
+  {
+   "id": "atk_shimmer",
+   "title": "America’s Test Kitchen: ¿está listo el aceite?"
+  },
+  {
+   "id": "takeout_oil",
+   "title": "The Takeout: la temperatura del aceite sin termómetro"
+  },
+  {
+   "id": "fr_spoon",
+   "title": "Food Republic: comprobar el aceite con una cuchara de madera"
+  },
+  {
+   "id": "idaho_oil",
+   "title": "Idaho Potato Commission: ¿está listo el aceite? Sin termómetro"
+  },
+  {
+   "id": "food52_oil",
+   "title": "Food52: cuántas veces se puede freír con el mismo aceite"
+  },
+  {
+   "id": "ew_oil",
+   "title": "EatingWell: ¿se puede reutilizar el aceite?"
+  },
+  {
+   "id": "isu_stick",
+   "title": "Universidad de Iowa: para que no se pegue a la sartén"
+  },
+  {
+   "id": "takeout_stick",
+   "title": "The Takeout: por qué la comida se pega a la sartén"
+  },
+  {
+   "id": "fn_butter",
+   "title": "Food Network: para que la mantequilla no se queme"
+  },
+  {
+   "id": "ar_ghee",
+   "title": "AmazingRibs: mantequilla clarificada y ghee"
+  },
+  {
+   "id": "atk_breading",
+   "title": "America’s Test Kitchen: cómo empanar filetes"
+  },
+  {
+   "id": "gavin_breading",
+   "title": "Jessica Gavin: empanado clásico"
+  },
+  {
+   "id": "ar_flip",
+   "title": "AmazingRibs: por qué dar la vuelta a la carne"
+  },
+  {
+   "id": "madein_flip",
+   "title": "Made In: dar la vuelta al filete una vez o a menudo"
+  },
+  {
+   "id": "chow_flip",
+   "title": "Chowhound: el mito del filete al que se da la vuelta una sola vez"
+  },
+  {
+   "id": "rte_fish",
+   "title": "RecipeTin Eats: pescado frito con costra"
+  },
+  {
+   "id": "nigella_fish",
+   "title": "Nigella Lawson: piel de pescado crujiente"
+  },
+  {
+   "id": "ba_fish",
+   "title": "Blue Apron: piel de pescado crujiente"
+  },
+  {
+   "id": "atk_onion",
+   "title": "America’s Test Kitchen: las fases al sofreír la cebolla"
+  },
+  {
+   "id": "mc_onion",
+   "title": "MasterClass: cómo sofreír la cebolla"
+  },
+  {
+   "id": "food52_onion",
+   "title": "Food52: cuánto tarda de verdad en caramelizarse la cebolla"
+  },
+  {
+   "id": "cpsc_fire",
+   "title": "CPSC (EE. UU.): cocinar con seguridad, incendios en la cocina"
+  },
+  {
+   "id": "longmont_fire",
+   "title": "Bomberos de Longmont: si algo se incendia mientras cocinas"
+  },
+  {
+   "id": "edmonton_fire",
+   "title": "Bomberos de Edmonton: cocina con cuidado"
+  },
+  {
+   "id": "nmsu_subs",
+   "title": "NMSU: sustituciones de ingredientes «In a Pinch»"
+  },
+  {
+   "id": "illinois_subs",
+   "title": "Universidad de Illinois: sustituciones en recetas"
+  },
+  {
+   "id": "usu_subs",
+   "title": "Universidad de Utah: lista de sustituciones para cocinar y hornear"
+  },
+  {
+   "id": "ndsu_subs",
+   "title": "Universidad de Dakota del Norte: sustituciones de ingredientes"
+  },
+  {
+   "id": "csu_subs",
+   "title": "Universidad de Colorado: sustituciones de ingredientes"
+  },
+  {
+   "id": "illinois_eggs",
+   "title": "Universidad de Illinois: cómo sustituir los huevos en repostería"
+  },
+  {
+   "id": "wisc_eggs",
+   "title": "Universidad de Wisconsin: sustitutos del huevo en repostería"
+  },
+  {
+   "id": "cc_eggs",
+   "title": "Cleveland Clinic: 16 sustitutos del huevo"
+  },
+  {
+   "id": "tj_syrniki",
+   "title": "Т—Ж: syrniki con sémola"
+  },
+  {
+   "id": "mel_syrniki",
+   "title": "Mel: syrniki con sémola y sin huevo"
+  },
+  {
+   "id": "lh_syrniki",
+   "title": "Lifehacker: 20 recetas de syrniki"
+  },
+  {
+   "id": "who_diet",
+   "title": "OMS: alimentación saludable"
+  },
+  {
+   "id": "who_sodium",
+   "title": "OMS: menos sal"
+  },
+  {
+   "id": "nhs_sugar",
+   "title": "NHS: el azúcar en la dieta"
+  },
+  {
+   "id": "nhs_salt",
+   "title": "NHS: la sal en la dieta"
+  },
+  {
+   "id": "nhs_5aday",
+   "title": "NHS: 5 raciones de fruta y verdura"
+  },
+  {
+   "id": "nhs_water",
+   "title": "NHS: agua y bebidas"
+  },
+  {
+   "id": "nhs_fibre",
+   "title": "NHS: fibra"
+  },
+  {
+   "id": "mayo_water",
+   "title": "Clínica Mayo: cuánta agua beber"
+  },
+  {
+   "id": "efsa_caf",
+   "title": "EFSA: cafeína"
+  },
+  {
+   "id": "fda_caf",
+   "title": "FDA: cuánta cafeína es demasiada"
+  },
+  {
+   "id": "dge_fibre",
+   "title": "DGE (Alemania): fibra"
+  },
+  {
+   "id": "dge_protein",
+   "title": "DGE (Alemania): proteínas"
+  },
+  {
+   "id": "harvard_protein",
+   "title": "Harvard: proteínas"
+  },
+  {
+   "id": "sleepf_bed",
+   "title": "Sleep Foundation: ¿comer antes de dormir?"
+  },
+  {
+   "id": "harvard_late",
+   "title": "Harvard: por qué comer tarde aumenta el riesgo de sobrepeso"
+  },
+  {
+   "id": "niddk_gerd",
+   "title": "NIDDK (EE. UU.): alimentación y ardor de estómago"
+  },
+  {
+   "id": "mayo_heartburn",
+   "title": "Clínica Mayo: picar entre horas y ardor de estómago"
+  },
+  {
+   "id": "bmj_breakfast",
+   "title": "BMJ, 2019: desayuno y peso, revisión de 13 ensayos"
+  },
+  {
+   "id": "bmj_spector",
+   "title": "BMJ, Tim Spector: ¿es el desayuno la comida más importante del día?"
+  },
+  {
+   "id": "foodcom_cocoa",
+   "title": "Food.com: chocolate a partir de cacao"
+  },
+  {
+   "id": "franz_iodized",
+   "title": "Franz et al., Food Microbiology (2018): sal yodada y chucrut"
+  },
+  {
+   "id": "umn_fermentation",
+   "title": "Universidad de Minnesota: fermentación casera"
+  },
+  {
+   "id": "cargill_temper",
+   "title": "Cargill: templado del chocolate y eflorescencia"
+  },
+  {
+   "id": "nchfp_jam",
+   "title": "NCHFP: mermelada sin pectina, tiempos de procesado de tarros según la altitud"
+  },
+  {
+   "id": "fsai_jam",
+   "title": "FSAI (Irlanda): mermelada según la Directiva (UE) 2024/1438"
+  },
+  {
+   "id": "fda_seafood",
+   "title": "FDA: cómo elegir y preparar pescado y marisco"
+  },
+  {
+   "id": "oldways_truth",
+   "title": "Oldways: The Truth About Pasta, pág. 23"
+  },
+  {
+   "id": "chelsweets_cake",
+   "title": "Chelsweets: por qué un pastel se hunde en el centro"
+  },
+  {
+   "id": "c6-extension-umaine-edu-1",
+   "title": "Universidad de Maine: hierbas frescas (EE. UU.)"
+  },
+  {
+   "id": "c6-uaf-edu-1",
+   "title": "Universidad de Alaska: conservar hierbas frescas (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-1",
+   "title": "Ministerio de Sanidad de Canadá: tiempos de conservación de platos cocinados"
+  },
+  {
+   "id": "c6-foodsafety-gov-1",
+   "title": "FoodSafety.gov: tiempos de conservación de la sopa (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-2",
+   "title": "Ministerio de Sanidad de Canadá: enfriar la comida cocinada"
+  },
+  {
+   "id": "c6-ira-agroscope-ch-1",
+   "title": "Agroscope: congelar requesón (Suiza)"
+  },
+  {
+   "id": "c6-halbeportion-hamburg-de-1",
+   "title": "Centro Federal de Nutrición: congelar requesón (Alemania)"
+  },
+  {
+   "id": "c6-efsa-europa-eu-1",
+   "title": "Agencia europea EFSA: descongelación"
+  },
+  {
+   "id": "c6-nhs-uk-1",
+   "title": "Servicio Nacional de Salud: congelar carne (Reino Unido)"
+  },
+  {
+   "id": "c6-extension-illinois-edu-1",
+   "title": "Universidad de Illinois: volver a congelar carne (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-3",
+   "title": "Ministerio de Sanidad de Canadá: descongelar carne"
+  },
+  {
+   "id": "c6-fda-gov-1",
+   "title": "FDA: huevos cocidos (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-4",
+   "title": "Ministerio de Sanidad de Canadá: conservar huevos cocidos"
+  },
+  {
+   "id": "c6-ask-gov-sg-1",
+   "title": "Agencia de Alimentación de Singapur: leche abierta (Singapur)"
+  },
+  {
+   "id": "c6-cfs-gov-hk-1",
+   "title": "Centro de Seguridad Alimentaria: duración tras abrir (Hong Kong)"
+  },
+  {
+   "id": "c6-asi-k-state-edu-1",
+   "title": "Universidad Estatal de Kansas: conservar la carne (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-5",
+   "title": "Ministerio de Sanidad de Canadá: temperatura del frigorífico y pescado fresco"
+  },
+  {
+   "id": "c6-agrilifeextension-tamu-e-1",
+   "title": "Universidad Texas A&M: plazos para la carne picada cruda (EE. UU.)"
+  },
+  {
+   "id": "c6-extension-store-montana--1",
+   "title": "Universidad Estatal de Montana: envasar el pan (EE. UU.)"
+  },
+  {
+   "id": "c6-milton-keynes-gov-uk-1",
+   "title": "Ayuntamiento de Milton Keynes: congelar pan (Reino Unido)"
+  },
+  {
+   "id": "c6-nutritionsource-hsph-har-1",
+   "title": "Universidad de Harvard: cómo conservar los plátanos (EE. UU.)"
+  },
+  {
+   "id": "c6-extension-usu-edu-1",
+   "title": "Universidad Estatal de Utah: maduración de los plátanos (EE. UU.)"
+  },
+  {
+   "id": "c6-bfr-bund-de-1",
+   "title": "BfR: patatas germinadas y verdes (Alemania)"
+  },
+  {
+   "id": "c6-canada-ca-6",
+   "title": "Ministerio de Sanidad de Canadá: brotes en las patatas"
+  },
+  {
+   "id": "c6-bfr-bund-de-2",
+   "title": "BfR: conservar patatas (Alemania)"
+  },
+  {
+   "id": "c6-gardening-usask-ca-1",
+   "title": "Universidad de Saskatchewan: por qué las patatas se ponen verdes (Canadá)"
+  },
+  {
+   "id": "c6-extension-missouri-edu-1",
+   "title": "Universidad de Misuri: zanahorias con hojas (EE. UU.)"
+  },
+  {
+   "id": "c6-extension-colostate-edu-1",
+   "title": "Universidad Estatal de Colorado: conservar zanahorias (EE. UU.)"
+  },
+  {
+   "id": "c6-foodstandards-gov-scot-1",
+   "title": "Food Standards Scotland: arroz cocido"
+  },
+  {
+   "id": "c6-extension-usu-edu-2",
+   "title": "Universidad Estatal de Utah: conservar el arroz (EE. UU.)"
+  },
+  {
+   "id": "c6-extension-colostate-edu-2",
+   "title": "Universidad Estatal de Colorado: conservar el arroz (EE. UU.)"
+  },
+  {
+   "id": "c6-nchfp-uga-edu-1",
+   "title": "National Center for Home Food Preservation: congelar queso (EE. UU.)"
+  },
+  {
+   "id": "c6-ucanr-edu-1",
+   "title": "Universidad Estatal de Dakota del Norte: congelar lácteos (EE. UU.)"
+  },
+  {
+   "id": "c6-yardandgarden-extension--1",
+   "title": "Universidad Estatal de Iowa: conservar cebollas (EE. UU.)"
+  },
+  {
+   "id": "c6-gardening-usask-ca-2",
+   "title": "Universidad de Saskatchewan: conservar cebollas (Canadá)"
+  },
+  {
+   "id": "c6-bfr-bund-de-3",
+   "title": "BfR: moho en el pan (Alemania)"
+  },
+  {
+   "id": "c6-ucfoodsafety-ucdavis-edu-1",
+   "title": "Departamento de Agricultura de EE. UU. (USDA): qué hacer con alimentos con moho"
+  },
+  {
+   "id": "c6-hpepublichealth-ca-1",
+   "title": "Ministerio de Salud de Ontario: alimentos con moho (Canadá)"
+  },
+  {
+   "id": "c6-mayoclinic-org-1",
+   "title": "Clínica Mayo: moho en el queso (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-7",
+   "title": "Ministerio de Sanidad de Canadá: harina y masa crudas"
+  },
+  {
+   "id": "c6-gov-uk-1",
+   "title": "Agencia de Normas Alimentarias británica (FSA): harina cruda"
+  },
+  {
+   "id": "c6-cdc-gov-1",
+   "title": "Centros para el Control de Enfermedades de EE. UU. (CDC): huevos en platos sin cocinar"
+  },
+  {
+   "id": "c6-gov-uk-2",
+   "title": "Agencia de Normas Alimentarias británica (FSA): etiquetado de huevos"
+  },
+  {
+   "id": "c6-gov-uk-3",
+   "title": "Agencia de Normas Alimentarias británica (FSA): excepciones para huevos crudos"
+  },
+  {
+   "id": "c6-govinfo-gov-1",
+   "title": "Departamento de Agricultura de EE. UU. (USDA): color de las aves cocinadas"
+  },
+  {
+   "id": "c6-canada-ca-8",
+   "title": "Ministerio de Sanidad de Canadá: dónde introducir el termómetro"
+  },
+  {
+   "id": "c6-foodsafety-gov-2",
+   "title": "FoodSafety.gov: alimentos a temperatura ambiente (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-9",
+   "title": "Ministerio de Sanidad de Canadá: alimentos perecederos fuera del frigorífico"
+  },
+  {
+   "id": "c6-nea-gov-sg-1",
+   "title": "Agencia Nacional de Medio Ambiente: huevos agrietados (Singapur)"
+  },
+  {
+   "id": "c6-foodauthority-nsw-gov-au-1",
+   "title": "Autoridad Alimentaria de Nueva Gales del Sur: huevos (Australia)"
+  },
+  {
+   "id": "c6-healthlinkbc-ca-1",
+   "title": "Servicio de Salud de Columbia Británica: el frigorífico (Canadá)"
+  },
+  {
+   "id": "c6-cdc-gov-2",
+   "title": "Centros para el Control y la Prevención de Enfermedades de EE. UU.: alimentos sin electricidad"
+  },
+  {
+   "id": "c6-cdc-gov-3",
+   "title": "Centros para el Control y la Prevención de Enfermedades de EE. UU.: pollo crudo"
+  },
+  {
+   "id": "c6-canada-ca-10",
+   "title": "Ministerio de Sanidad de Canadá: platos para carne cruda y cocinada"
+  },
+  {
+   "id": "c6-fda-gov-2",
+   "title": "FDA: vajilla limpia para la carne cocinada (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-1",
+   "title": "King Arthur Baking: cómo estirar la masa de pizza (EE. UU.)"
+  },
+  {
+   "id": "c6-foodnetwork-com-1",
+   "title": "Food Network: cómo estirar la masa en la bandeja de horno (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-2",
+   "title": "King Arthur Baking: dónde dejar levar la masa (EE. UU.)"
+  },
+  {
+   "id": "c6-blogs-extension-iastate--1",
+   "title": "Universidad Estatal de Iowa: cómo leva la masa de pan (EE. UU.)"
+  },
+  {
+   "id": "c6-americastestkitchen-com-1",
+   "title": "America’s Test Kitchen: cuándo está lista la masa para hornear (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-3",
+   "title": "King Arthur Baking: cómo comprobar si la masa ha levado (EE. UU.)"
+  },
+  {
+   "id": "c6-fleischmannsyeast-com-1",
+   "title": "Fleischmann’s: cómo comprobar si la levadura está activa (EE. UU.)"
+  },
+  {
+   "id": "c6-redstaryeast-com-1",
+   "title": "Red Star: cómo probar la levadura seca (EE. UU.)"
+  },
+  {
+   "id": "c6-gastronom-ru-1",
+   "title": "Gastronom: por qué se rompe una crepe fina (Rusia)"
+  },
+  {
+   "id": "c6-foodnetwork-com-2",
+   "title": "Food Network Kitchen: cuándo dar la vuelta a una crepe fina (EE. UU.)"
+  },
+  {
+   "id": "c6-greatbritishchefs-com-1",
+   "title": "Great British Chefs: masa para crepes finas (Reino Unido)"
+  },
+  {
+   "id": "c6-bbcgoodfood-com-1",
+   "title": "Good Food: cómo preparar la masa de crepes finas (Reino Unido)"
+  },
+  {
+   "id": "c6-lifehacker-ru-1",
+   "title": "Los chefs S. Postnikov y S. Filippov: requesón (tvorog) para syrniki (Rusia)"
+  },
+  {
+   "id": "c6-klopotenko-com-1",
+   "title": "Yevhen Klopotenko: por qué se desparraman los syrniki (Ucrania)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-4",
+   "title": "King Arthur Baking: cómo comprobar el relleno de un pastel (EE. UU.)"
+  },
+  {
+   "id": "c6-bonappetit-com-1",
+   "title": "Bon Appétit: señales de que un pastel de fruta está hecho (EE. UU.)"
+  },
+  {
+   "id": "c6-cordonbleu-edu-1",
+   "title": "Le Cordon Bleu: hornear la base de una tarta (Francia)"
+  },
+  {
+   "id": "c6-ciaconsulting-org-1",
+   "title": "Culinary Institute of America: base de masa quebrada (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-5",
+   "title": "King Arthur Baking: masa choux (EE. UU.)"
+  },
+  {
+   "id": "c6-escoffier-edu-1",
+   "title": "Escuela Escoffier: masa choux (EE. UU.)"
+  },
+  {
+   "id": "c6-iastate-pressbooks-pub-1",
+   "title": "Universidad Estatal de Iowa: por qué se montan las claras (EE. UU.)"
+  },
+  {
+   "id": "c6-seriouseats-com-1",
+   "title": "Serious Eats: cómo afecta la yema al montar las claras (EE. UU.)"
+  },
+  {
+   "id": "c6-greatbritishchefs-com-2",
+   "title": "Great British Chefs: cómo trabajar la masa quebrada (Reino Unido)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-6",
+   "title": "King Arthur Baking: enfriar la masa de pastel (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-7",
+   "title": "King Arthur Baking: cuándo añadir la mantequilla al brioche (EE. UU.)"
+  },
+  {
+   "id": "c6-bbcgoodfood-com-2",
+   "title": "Good Food: brioche con la mantequilla añadida poco a poco (Reino Unido)"
+  },
+  {
+   "id": "c6-bbcgoodfood-com-3",
+   "title": "Good Food: brioche de Pascua con la mantequilla frotada en la harina (Reino Unido)"
+  },
+  {
+   "id": "c6-epicurious-com-1",
+   "title": "Epicurious: señales de que los merengues pequeños están hechos (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-8",
+   "title": "King Arthur Baking: cómo comprobar si el merengue se ha secado (EE. UU.)"
+  },
+  {
+   "id": "c6-students-duke-edu-1",
+   "title": "Universidad Duke: huevos pasados por agua (EE. UU.)"
+  },
+  {
+   "id": "c6-usu-edu-1",
+   "title": "Universidad Estatal de Utah: huevos pasados por agua (EE. UU.)"
+  },
+  {
+   "id": "c6-ams-usda-gov-1",
+   "title": "Departamento de Agricultura de EE. UU.: huevos con la yema blanda"
+  },
+  {
+   "id": "c6-uaex-uada-edu-1",
+   "title": "Universidad de Arkansas: cómo hacer un huevo escalfado (EE. UU.)"
+  },
+  {
+   "id": "c6-extension-purdue-edu-1",
+   "title": "Universidad de Illinois: huevos escalfados (EE. UU.)"
+  },
+  {
+   "id": "c6-ext-vt-edu-1",
+   "title": "Virginia Tech: puré de patatas (EE. UU.)"
+  },
+  {
+   "id": "c6-greatbritishchefs-com-3",
+   "title": "Great British Chefs: cómo machacar patatas (Reino Unido)"
+  },
+  {
+   "id": "c6-bbcgoodfood-com-4",
+   "title": "Good Food: puré de patatas sin grumos (Reino Unido)"
+  },
+  {
+   "id": "c6-bbcgoodfood-com-5",
+   "title": "Good Food: cómo hacer bechamel (Reino Unido)"
+  },
+  {
+   "id": "c6-ciachef-edu-1",
+   "title": "Culinary Institute of America: salsa bechamel (EE. UU.)"
+  },
+  {
+   "id": "c6-seriouseats-com-2",
+   "title": "Serious Eats: cómo recuperar una mayonesa cortada (EE. UU.)"
+  },
+  {
+   "id": "c6-americastestkitchen-com-2",
+   "title": "America’s Test Kitchen: mayonesa cortada (EE. UU.)"
+  },
+  {
+   "id": "c6-klopotenko-com-2",
+   "title": "Yevhen Klopotenko: varéniki de patata (Ucrania)"
+  },
+  {
+   "id": "c6-shop-kingarthurbaking-co-1",
+   "title": "Escuela King Arthur: varéniki de patata y queso (EE. UU.)"
+  },
+  {
+   "id": "c6-bonappetit-com-2",
+   "title": "Bon Appétit: boletus secos (EE. UU.)"
+  },
+  {
+   "id": "c6-rolandfoods-com-1",
+   "title": "Roland Foods: cómo preparar boletus secos (EE. UU.)"
+  },
+  {
+   "id": "c6-nutritionsource-hsph-har-2",
+   "title": "Escuela de Salud Pública de Harvard: variedades de patata (EE. UU.)"
+  },
+  {
+   "id": "c6-bbcgoodfood-com-6",
+   "title": "Good Food: cocer patatas para ensalada (Reino Unido)"
+  },
+  {
+   "id": "c6-resources-escoffier-edu-1",
+   "title": "Manual de Wayne Gisslen: almidón en salsas (EE. UU.)"
+  },
+  {
+   "id": "c6-fcs-osu-edu-1",
+   "title": "Universidad Estatal de Ohio: cómo espesar la salsa de asado (EE. UU.)"
+  },
+  {
+   "id": "c6-greatbritishchefs-com-4",
+   "title": "Great British Chefs: salsa en la sartén (Reino Unido)"
+  },
+  {
+   "id": "c6-seriouseats-com-3",
+   "title": "Serious Eats: base de salsa tras dorar (EE. UU.)"
+  },
+  {
+   "id": "c6-resources-escoffier-edu-2",
+   "title": "Manual de Wayne Gisslen: aliño de aceite y vinagre (EE. UU.)"
+  },
+  {
+   "id": "c6-food-unl-edu-1",
+   "title": "Universidad de Nebraska: aliño para ensalada (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-9",
+   "title": "Panaderos de King Arthur: conversión de levadura (EE. UU.)"
+  },
+  {
+   "id": "c6-ihmnotes-in-1",
+   "title": "Manual de Wayne Gisslen: tipos de levadura (EE. UU.)"
+  },
+  {
+   "id": "c6-bda-uk-com-1",
+   "title": "Asociación Británica de Dietistas: aliño con vinagre de vino (Reino Unido)"
+  },
+  {
+   "id": "c6-extension-umd-edu-1",
+   "title": "Universidad de Maryland: aliño para ensalada (EE. UU.)"
+  },
+  {
+   "id": "c6-foodnetwork-com-3",
+   "title": "Food Network Kitchen: salsa en lugar de concentrado de tomate (EE. UU.)"
+  },
+  {
+   "id": "c6-thepioneerwoman-com-1",
+   "title": "Cocina de The Pioneer Woman: cómo reducir la salsa de tomate (EE. UU.)"
+  },
+  {
+   "id": "c6-bettycrocker-com-1",
+   "title": "Cocina de pruebas de Betty Crocker: queso para lasaña (EE. UU.)"
+  },
+  {
+   "id": "c6-foodhero-org-1",
+   "title": "Universidad Estatal de Oregón: ricotta y requesón en la lasaña (EE. UU.)"
+  },
+  {
+   "id": "c6-foodnetwork-com-4",
+   "title": "Food Network Kitchen: tarta de queso con mascarpone (EE. UU.)"
+  },
+  {
+   "id": "c6-nigella-com-1",
+   "title": "La cocina de Nigella Lawson: mascarpone en la tarta de queso (Reino Unido)"
+  },
+  {
+   "id": "c6-en-rapunzel-de-1",
+   "title": "Rapunzel: dosificación del agar en polvo (Alemania)"
+  },
+  {
+   "id": "c6-sosa-cat-1",
+   "title": "Sosa: cómo disolver el agar (España)"
+  },
+  {
+   "id": "c6-oetker-de-1",
+   "title": "Dr. Oetker: extracto y azúcar avainillado (Alemania)"
+  },
+  {
+   "id": "c6-azafran-de-1",
+   "title": "Azafran: cómo sustituir un sobre de azúcar avainillado (Alemania)"
+  },
+  {
+   "id": "c6-uhs-berkeley-edu-1",
+   "title": "Universidad de California en Berkeley: tamari en la marinada (EE. UU.)"
+  },
+  {
+   "id": "c6-thekitchn-com-1",
+   "title": "The Kitchn: tamari y salsa de soja en el teriyaki (EE. UU.)"
+  },
+  {
+   "id": "c6-extension-umaine-edu-2",
+   "title": "Universidad de Maine: cómo sustituir la harina en recetas (EE. UU.)"
+  },
+  {
+   "id": "c6-kingarthurbaking-com-10",
+   "title": "Panaderos de King Arthur: sustituir harina blanca por integral (EE. UU.)"
+  },
+  {
+   "id": "c6-heart-org-1",
+   "title": "Asociación Americana del Corazón: los huevos en la dieta (EE. UU.)"
+  },
+  {
+   "id": "c6-bhf-org-uk-1",
+   "title": "Fundación Británica del Corazón: los huevos en la dieta (Reino Unido)"
+  },
+  {
+   "id": "c6-blsdb-de-1",
+   "title": "Base de datos alemana BLS: trigo sarraceno cocido (Alemania)"
+  },
+  {
+   "id": "c6-blsdb-de-2",
+   "title": "Base de datos alemana BLS: arroz blanco cocido (Alemania)"
+  },
+  {
+   "id": "c6-ars-usda-gov-1",
+   "title": "Departamento de Agricultura de EE. UU. (USDA): trigo sarraceno tostado cocido (EE. UU.)"
+  },
+  {
+   "id": "c6-ars-usda-gov-2",
+   "title": "Departamento de Agricultura de EE. UU. (USDA): arroz blanco de grano largo cocido (EE. UU.)"
+  },
+  {
+   "id": "c6-dge-de-1",
+   "title": "Sociedad Alemana de Nutrición (DGE): una ración de frutos secos (Alemania)"
+  },
+  {
+   "id": "c6-eatforhealth-gov-au-1",
+   "title": "Programa gubernamental Eat for Health: raciones para adultos (Australia)"
+  },
+  {
+   "id": "c6-nhs-uk-2",
+   "title": "Servicio de salud NHS: el pescado en la dieta (Reino Unido)"
+  },
+  {
+   "id": "c6-anses-fr-1",
+   "title": "Agencia ANSES: con qué frecuencia comer pescado (Francia)"
+  },
+  {
+   "id": "c6-pub-norden-org-1",
+   "title": "Consejo Nórdico de Ministros: carne roja"
+  },
+  {
+   "id": "c6-wcrf-org-1",
+   "title": "Fondo Mundial para la Investigación del Cáncer: raciones de carne roja"
+  },
+  {
+   "id": "c6-canada-ca-11",
+   "title": "Ministerio de Sanidad de Canadá: cómo elegir bebidas"
+  },
+  {
+   "id": "c6-cdc-gov-4",
+   "title": "Agencia de salud CDC: cómo sustituir las bebidas azucaradas (EE. UU.)"
+  },
+  {
+   "id": "c6-who-int-1",
+   "title": "OMS: edulcorantes y control del peso a largo plazo"
+  },
+  {
+   "id": "c6-canada-ca-12",
+   "title": "Ministerio de Sanidad de Canadá: cómo reducir el azúcar"
+  },
+  {
+   "id": "c6-nutritionletter-tufts-ed-1",
+   "title": "Universidad Tufts: composición del pan integral (EE. UU.)"
+  },
+  {
+   "id": "c6-canada-ca-13",
+   "title": "Ministerio de Sanidad de Canadá: cómo reconocer un producto integral"
+  },
+  {
+   "id": "c6-pub-norden-org-2",
+   "title": "Consejo Nórdico de Ministros: pautas de comidas"
+  },
+  {
+   "id": "c6-dge-de-2",
+   "title": "Sociedad Alemana de Nutrición (DGE): frecuencia de las comidas (Alemania)"
+  },
+  {
+   "id": "c6-nhs-uk-3",
+   "title": "NHS británico: qué cuenta como una ración de fruta (Reino Unido)"
+  },
+  {
+   "id": "c6-ameli-fr-1",
+   "title": "Seguro público de salud Ameli: el zumo y la ración de fruta (Francia)"
+  },
+  {
+   "id": "c6-albertahealthservices-ca-1",
+   "title": "Servicio de salud Alberta Health Services: ideas para el desayuno (Canadá)"
+  },
+  {
+   "id": "c6-nutrition-va-gov-1",
+   "title": "Departamento de Asuntos de Veteranos de EE. UU.: opciones de desayuno con pan (EE. UU.)"
+  },
+  {
+   "id": "c6-bhf-org-uk-2",
+   "title": "Fundación Británica del Corazón: qué comer antes de entrenar (Reino Unido)"
+  },
+  {
+   "id": "c6-albertahealthservices-ca-2",
+   "title": "Servicio de salud Alberta Health Services: tentempié antes de entrenar (Canadá)"
+  },
+  {
+   "id": "c6-nswis-com-au-1",
+   "title": "Instituto del Deporte de Nueva Gales del Sur: qué comer después del entrenamiento (Australia)"
+  },
+  {
+   "id": "c6-heart-org-2",
+   "title": "Asociación Americana del Corazón: qué comer después de entrenar (EE. UU.)"
+  },
+  {
+   "id": "dummies_veg",
+   "title": "Dummies: cómo hervir y cocinar al vapor 12 verduras"
+  },
+  {
+   "id": "fdl_veg",
+   "title": "Fine Dining Lovers: tiempos de cocción de las verduras"
+  },
+  {
+   "id": "lh_cvetnaya",
+   "title": "Lifehacker: cómo y cuánto tiempo hervir la coliflor"
+  },
+  {
+   "id": "rbc_cvetnaya",
+   "title": "RBC Life: cuánto tiempo hervir la coliflor"
+  },
+  {
+   "id": "lh_kabachki",
+   "title": "Lifehacker: cómo y cuánto tiempo hervir el calabacín"
+  },
+  {
+   "id": "fb_zamorozh",
+   "title": "FB.ru: cuánto tiempo hervir las verduras congeladas"
+  },
+  {
+   "id": "lh_tykva",
+   "title": "Lifehacker: cómo y cuánto tiempo hervir la calabaza"
+  },
+  {
+   "id": "aif_ovoshchi",
+   "title": "Argumenty i Fakty (AiF): variaciones sobre el tema de las verduras"
+  },
+  {
+   "id": "lh_pelmeni",
+   "title": "Lifehacker: cómo cocer pelmeni"
+  },
+  {
+   "id": "halva_pelmeni",
+   "title": "Halva Media: cómo cocer pelmeni"
+  },
+  {
+   "id": "vv_pelmeni",
+   "title": "VkusVill: cuánto tiempo cocer los pelmeni"
+  },
+  {
+   "id": "lady_hinkali",
+   "title": "Lady Mail.ru: cómo cocer khinkali"
+  },
+  {
+   "id": "kp_hinkali",
+   "title": "Komsomólskaya Pravda: cómo cocer khinkali"
+  },
+  {
+   "id": "foodess_ravioli",
+   "title": "Foodess: cuánto tiempo cocer los raviolis frescos"
+  },
+  {
+   "id": "foodrepublic_pasta",
+   "title": "Food Republic: cuánto tiempo cocer la pasta fresca"
+  },
+  {
+   "id": "atk_noodles",
+   "title": "America’s Test Kitchen: tipos de fideos"
+  },
+  {
+   "id": "food52_noodles",
+   "title": "Food52: 12 tipos de fideos asiáticos"
+  },
+  {
+   "id": "tj_noodles",
+   "title": "T—Zh: tipos de fideos asiáticos"
+  },
+  {
+   "id": "lh_funchoza",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer los fideos de cristal (funchoza)"
+  },
+  {
+   "id": "lh_sosiski",
+   "title": "Lifehacker: cómo cocer salchichas"
+  },
+  {
+   "id": "lh_sardelki",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer salchichas gruesas (sardelki)"
+  },
+  {
+   "id": "lh_pechen",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer hígado de ternera"
+  },
+  {
+   "id": "fb_myaso",
+   "title": "FB.ru: cómo cocer carne rápidamente"
+  },
+  {
+   "id": "lh_baranina",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer cordero"
+  },
+  {
+   "id": "ti_myaso",
+   "title": "Techinsider: cómo saber si la carne está hecha"
+  },
+  {
+   "id": "halva_utka",
+   "title": "Halva Media: cómo cocinar pato"
+  },
+  {
+   "id": "vikna_bulon",
+   "title": "Vikna: caldo de pollo, de pato y de pescado"
+  },
+  {
+   "id": "lady_holodec",
+   "title": "Lady Mail.ru: cómo preparar gelatina de carne (kholodets)"
+  },
+  {
+   "id": "halva_holodec",
+   "title": "Halva Media: receta de gelatina de carne (kholodets)"
+  },
+  {
+   "id": "lh_midii",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer mejillones"
+  },
+  {
+   "id": "dailymeal_midii",
+   "title": "The Daily Meal: cuánto tiempo cocinar mejillones al vapor"
+  },
+  {
+   "id": "rm_raki",
+   "title": "Recepty.mobi: cómo cocer cangrejos de río"
+  },
+  {
+   "id": "lady_raki",
+   "title": "Lady Mail.ru: cómo y cuánto tiempo cocer cangrejos de río"
+  },
+  {
+   "id": "lh_osminog",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer pulpo"
+  },
+  {
+   "id": "marx_osminog",
+   "title": "Marx Foods: cómo cocinar pulpo"
+  },
+  {
+   "id": "lh_perepel",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer huevos de codorniz"
+  },
+  {
+   "id": "tj_perepel",
+   "title": "T—Zh: cuánto tiempo cocer huevos de codorniz"
+  },
+  {
+   "id": "tj_krupy",
+   "title": "T—Zh: tipos de cereales, proporciones y tiempos de cocción"
+  },
+  {
+   "id": "lady_kashi",
+   "title": "Lady Mail.ru: cómo preparar gachas con cualquier cereal"
+  },
+  {
+   "id": "lh_polba",
+   "title": "Lifehacker: cómo cocer espelta"
+  },
+  {
+   "id": "lh_kakao",
+   "title": "Lifehacker: cómo preparar cacao"
+  },
+  {
+   "id": "kp_kakao",
+   "title": "Komsomólskaya Pravda: cómo preparar cacao"
+  },
+  {
+   "id": "nur_kompot",
+   "title": "NUR.KZ: cuánto tiempo cocer el kompot (bebida de fruta)"
+  },
+  {
+   "id": "halva_kompot",
+   "title": "Halva Media: recetas de kompot (bebida de fruta)"
+  },
+  {
+   "id": "rbc_zhelatin",
+   "title": "RBC Life: cómo disolver la gelatina"
+  },
+  {
+   "id": "ka_zhelatin",
+   "title": "KitchenAid: cómo hidratar la gelatina"
+  },
+  {
+   "id": "tj_pizza",
+   "title": "T—Zh: cuánto cuesta hacer pizza en casa"
+  },
+  {
+   "id": "aif_duhovka",
+   "title": "AiF: tiempos y temperaturas del horno"
+  },
+  {
+   "id": "kitchn_veg_stock",
+   "title": "The Kitchn: cómo preparar caldo de verduras"
+  },
+  {
+   "id": "ll_veg_stock",
+   "title": "Love and Lemons: caldo de verduras"
+  },
+  {
+   "id": "lady_griby",
+   "title": "Lady Mail.ru: cómo y cuánto tiempo cocer setas"
+  },
+  {
+   "id": "lh_belye",
+   "title": "Lifehacker: cómo y cuánto tiempo cocer boletus"
+  },
+  {
+   "id": "bfr_vorkochen",
+   "title": "BfR (Alemania): cuánto tiempo conservar la comida cocinada"
+  },
+  {
+   "id": "bfr_kuehlen",
+   "title": "BfR (Alemania): cómo guardar correctamente los alimentos en la nevera"
+  },
+  {
+   "id": "fda_storage_chart",
+   "title": "FDA (EE. UU.): tabla de conservación en nevera y congelador"
+  },
+  {
+   "id": "hc_storage_chart",
+   "title": "Ministerio de Sanidad de Canadá: tabla de conservación en nevera y congelador"
+  },
+  {
+   "id": "hc_leftovers",
+   "title": "Ministerio de Sanidad de Canadá: cómo conservar las sobras"
+  },
+  {
+   "id": "nchfp_kraut",
+   "title": "National Center for Home Food Preservation (EE. UU.): chucrut"
+  },
+  {
+   "id": "bzfe_lagern",
+   "title": "BZfE (Alemania): cómo conservar los alimentos en casa"
+  },
+  {
+   "id": "fda_cold_facts",
+   "title": "FDA (EE. UU.): termómetro de nevera y la regla de las 2 horas"
+  },
+  {
+   "id": "bfr_rohmilch",
+   "title": "BfR (Alemania): leche cruda"
+  },
+  {
+   "id": "fda_raw_milk",
+   "title": "FDA (EE. UU.): por qué es peligrosa la leche cruda"
+  },
+  {
+   "id": "hc_sprouts",
+   "title": "Ministerio de Sanidad de Canadá: brotes"
+  },
+  {
+   "id": "hc_produce",
+   "title": "Ministerio de Sanidad de Canadá: seguridad de frutas y verduras"
+  },
+  {
+   "id": "fda_produce",
+   "title": "FDA (EE. UU.): cómo elegir y lavar frutas y verduras"
+  },
+  {
+   "id": "efsa_apricot",
+   "title": "EFSA (Europa): semillas de albaricoque y cianuro"
+  },
+  {
+   "id": "efsa_dates",
+   "title": "EFSA (Europa): qué significan «use by» y «best before»"
+  },
+  {
+   "id": "hc_dates",
+   "title": "Ministerio de Sanidad de Canadá: cómo leer las fechas del envase"
+  },
+  {
+   "id": "hc_apricot",
+   "title": "Ministerio de Sanidad de Canadá: cianuro en las semillas de albaricoque"
+  },
+  {
+   "id": "fda_defrost_meat",
+   "title": "FDA (EE. UU.): descongelación segura y la regla de las dos horas"
+  },
+  {
+   "id": "fss_quail_eggs",
+   "title": "Food Standards Scotland: cómo cocinar huevos"
+  },
+  {
+   "id": "fda_egg_safety",
+   "title": "FDA (EE. UU.): manipulación segura de los huevos"
+  },
+  {
+   "id": "oregon_wild_jam",
+   "title": "Universidad Estatal de Oregón: mermelada de frutos del bosque"
+  },
+  {
+   "id": "usda_beef_internal",
+   "title": "Servicio de Inocuidad e Inspección de los Alimentos (FSIS, EE. UU.): temperaturas de la carne de vacuno y las vísceras"
+  },
+  {
+   "id": "quebec_offal",
+   "title": "Quebec: temperatura de cocción del hígado y otras vísceras"
+  },
+  {
+   "id": "osu_internal_temp_units",
+   "title": "Universidad Estatal de Ohio: tabla de temperaturas de cocción"
+  },
+  {
+   "id": "gastronom_boiled_liver",
+   "title": "Gastronom: cómo cocer hígado de vacuno"
+  },
+  {
+   "id": "rpn_canning_safety",
+   "title": "Rospotrebnadzor: prevención del botulismo"
+  },
+  {
+   "id": "fda_stuffed_pasta",
+   "title": "FDA (EE. UU.): temperatura para productos de masa rellenos"
+  },
+  {
+   "id": "wa_stuffed_pasta",
+   "title": "Estado de Washington: temperatura de cocción de alimentos rellenos"
+  },
+  {
+   "id": "bfr_green_beans",
+   "title": "BfR alemán: cómo cocer judías verdes y legumbres"
+  },
+  {
+   "id": "dk_green_beans",
+   "title": "Administración Veterinaria y Alimentaria de Dinamarca: tiempos de cocción de las legumbres"
+  },
+  {
+   "id": "fs_frozen_pack",
+   "title": "FoodSafety.gov (EE. UU.): cómo cocinar alimentos congelados"
+  },
+  {
+   "id": "fsanz_fish_raw",
+   "title": "Food Standards Australia New Zealand: pescado para platos sin cocción"
+  },
+  {
+   "id": "fs_temp_chart",
+   "title": "FoodSafety.gov (EE. UU.): temperaturas de cocción seguras"
+  },
+  {
+   "id": "usda_rabbit_cooking",
+   "title": "Servicio de Inocuidad e Inspección de los Alimentos (FSIS, EE. UU.): cómo cocinar conejo"
+  },
+  {
+   "id": "efsa_legume_boiling",
+   "title": "EFSA (Europa): cómo cocer legumbres secas para neutralizar las lectinas"
+  },
+  {
+   "id": "uc_ferment_faults",
+   "title": "Universidad de California: moho y levaduras en la fermentación de verduras"
+  },
+  {
+   "id": "fda_store_food",
+   "title": "FDA (EE. UU.): cómo conservar los alimentos de forma segura"
+  },
+  {
+   "id": "nchfp_remake_jelly",
+   "title": "National Center for Home Food Preservation (EE. UU.): cómo volver a cocer una jalea que no ha cuajado"
+  },
+  {
+   "id": "psu_open_kettle",
+   "title": "Universidad Estatal de Pensilvania: tratamiento térmico de los tarros llenos"
+  },
+  {
+   "id": "osu_jam_cooling",
+   "title": "Universidad Estatal de Oregón: conservar mermelada sin baño maría"
+  },
+  {
+   "id": "fda_rice_arsenic",
+   "title": "FDA (EE. UU.): lavar y cocer el arroz, y el arsénico"
+  },
+  {
+   "id": "canada_shellfish_boiling",
+   "title": "Ministerio de Pesca y Océanos de Canadá: cómo cocer moluscos con concha"
+  },
+  {
+   "id": "fss_store_eggs",
+   "title": "Food Standards Scotland: cuánto duran los huevos cocidos"
+  },
+  {
+   "id": "cdc_crayfish_cook",
+   "title": "CDC (EE. UU.): temperatura segura para cangrejos de río"
+  },
+  {
+   "id": "nchfp_jam_store",
+   "title": "National Center for Home Food Preservation (EE. UU.): conservación de la mermelada"
+  },
+  {
+   "id": "nchfp_berry_jam_raw",
+   "title": "National Center for Home Food Preservation (EE. UU.): mermelada de bayas sin cocción"
+  },
+  {
+   "id": "psu_frying_oil",
+   "title": "Universidad Estatal de Pensilvania: conservación del aceite usado"
+  },
+  {
+   "id": "cfs_frying_oil",
+   "title": "Centro de Seguridad Alimentaria (Hong Kong): aceite para freír"
+  },
+  {
+   "id": "joc_udon",
+   "title": "Namiko Hirasawa Chen: cómo cocinar udon fresco"
+  },
+  {
+   "id": "wellesley_udon_recipe",
+   "title": "Wellesley College: cómo preparar udon casero"
+  },
+  {
+   "id": "rpn_fungi_cook",
+   "title": "Rospotrebnadzor: elección y cocción de setas silvestres"
+  },
+  {
+   "id": "rpn_fungi_safety",
+   "title": "Rospotrebnadzor de la región de Kostromá: prevención de intoxicaciones por setas"
+  },
+  {
+   "id": "nchfp_dill_pickles",
+   "title": "National Center for Home Food Preservation (EE. UU.): pepinillos fermentados"
+  },
+  {
+   "id": "oregon_pickles_fridge",
+   "title": "Universidad Estatal de Oregón: pepinillos rápidos en la nevera"
+  },
+  {
+   "id": "umaine_cabbage_steam",
+   "title": "Universidad de Maine: repollo al vapor"
+  },
+  {
+   "id": "umaine_squash_steam",
+   "title": "Universidad de Maine: calabacín al vapor"
+  },
+  {
+   "id": "purdue_green_peas",
+   "title": "Universidad Purdue: cómo cocinar guisantes"
+  },
+  {
+   "id": "nchfp_frozen_veg",
+   "title": "National Center for Home Food Preservation (EE. UU.): cómo cocinar verduras congeladas"
+  },
+  {
+   "id": "nchfp_lower_sugar",
+   "title": "National Center for Home Food Preservation (EE. UU.): conservas de fruta con menos azúcar"
+  },
+  {
+   "id": "oregon_potato_mash",
+   "title": "Universidad Estatal de Oregón: cocción de patatas para puré"
+  },
+  {
+   "id": "libre_dark_stock_section",
+   "title": "LibreTexts: fondo oscuro y demi-glace"
+  },
+  {
+   "id": "cia_demi_glace",
+   "title": "Culinary Institute of America: demi-glace clásica"
+  },
+  {
+   "id": "libre_light_stock_section",
+   "title": "LibreTexts: fondos blancos"
+  },
+  {
+   "id": "oldways_pasta_tips",
+   "title": "Oldways: cómo cocer pasta, pág. 23"
+  },
+  {
+   "id": "fn_salt_browned_mushrooms",
+   "title": "Food Network: cuándo salar las setas salteadas"
+  },
+  {
+   "id": "fn_salt_onion_early",
+   "title": "Food Network: la sal al sofreír cebolla"
+  },
+  {
+   "id": "umaine_pan_oil",
+   "title": "Universidad de Maine: preparar la sartén con aceite"
+  },
+  {
+   "id": "blueapron_salmon_crust",
+   "title": "Blue Apron: cómo freír pescado con la piel hacia abajo"
+  },
+  {
+   "id": "umass_tamari_marinade",
+   "title": "Facultad de Medicina de la Universidad de Massachusetts: tamari en lugar de salsa de soja en el adobo"
+  }
+ ]
+}

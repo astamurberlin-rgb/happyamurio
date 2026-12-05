@@ -468,6 +468,26 @@ def cooking():
     return [write("cooking", "cooking", reqs)]
 
 
+def cooking_retry():
+    """Ответы, чей запрос оборвался на потолке (много размышлений над лимитом 400 знаков): мелкими кусками."""
+    mp = json.load(open(f"{OUT}/cooking/map.json", encoding="utf-8"))
+    cut = {json.loads(l)["custom_id"] for l in open(f"{OUT}/cooking/cooking.results.jsonl", encoding="utf-8")
+           if json.loads(l).get("stop_reason") != "end_turn"}
+    src = json.loads(subprocess.check_output(["git", "show", f"origin/meal-libraries:{mp['version']}"]))
+    ans = {c["id"]: c["answer"] for c in src["cards"]}
+    todo = [{"kind": k, "key": key, "ru": ans[key]} for ref, (k, key) in mp["items"].items() if ref.split(":")[0] in cut and k == "answer"]
+    reqs = []
+    for n, ch in enumerate(chunks(todo, 12, 3200)):
+        payload = []
+        for j, x in enumerate(ch):
+            payload.append({"id": f"c{j + 1}", "kind": x["kind"], "ru": x["ru"]})
+            mp["items"][f"h{n + 1:02d}:c{j + 1}"] = [x["kind"], x["key"]]
+        reqs.append(req(f"h{n + 1:02d}", OPUS, COOK_RULES, "Items (JSON: id, kind = answer | source, ru):\n\n" + lines(payload),
+                        MR.OUT_SCHEMA, 20000, cache=True))
+    json.dump(mp, open(f"{OUT}/cooking/map.json", "w", encoding="utf-8"), ensure_ascii=False)
+    print(len(todo), "ответов заново")
+    return [write("cooking", "cooking-2", reqs)]
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what == "all":   # первая волна; редактура перевода (дороже, Fable) — второй волной, когда виден расход первой
@@ -482,4 +502,6 @@ if __name__ == "__main__":
         stages = bot_judge()
     elif what == "cooking":
         stages = cooking()
+    elif what == "cooking-retry":
+        stages = cooking_retry()
     json.dump({"stages": stages}, open(f"{OUT}/run-stages.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

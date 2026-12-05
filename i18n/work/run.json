@@ -1,1 +1,8 @@
-{"stage": "gap2", "requests": "i18n/work/gap2.requests.jsonl"}
+{
+ "stages": [
+  {
+   "stage": "cooking-2",
+   "requests": "api-batch/cooking/cooking-2.requests.jsonl"
+  }
+ ]
+}

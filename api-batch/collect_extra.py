@@ -4,13 +4,16 @@
   python3 api-batch/collect_extra.py     — всё, что уже пришло
 Claude · 05.12.2026
 """
-import collections, csv, glob, json, os, re
+import subprocess, collections, csv, glob, json, os, re
 
 OUT = "api-batch"
 CYR = re.compile(r"[А-Яа-яЁё]")
 # цены пакета за 1 млн токенов: вход, запись в кэш на час (×2) и на 5 минут (×1.25), чтение кэша, ответ
 PRICE = {"claude-opus-5-5": (2, 4, 2.5, 0.10, 10), "claude-fable-5-2": (4, 8, 5, 0.10, 20), "claude-haiku-5-5": (0.05, 0.10, 0.0625, 0.005, 0.25)}
 strings = {s["key"]: s for s in json.load(open("i18n/work/strings.json", encoding="utf-8"))}
+# строки, которые видели аудит и редактура (до правки русских текстов 05.12.2026): ключи прежних формулировок
+for s in json.load(open(f"{OUT}/strings-audited.json", encoding="utf-8")):
+    strings.setdefault(s["key"], s)
 
 
 def results(path):
@@ -171,17 +174,18 @@ def review():
     mp = json.load(open(f"{OUT}/tr-review/map.json", encoding="utf-8"))
     cur = {l: json.load(open(f"i18n/{l}.json", encoding="utf-8")) for l in ("en", "de", "es")}
     # «было» — перевод до редактуры: при повторной сборке файлы уже исправлены, поэтому берём его из прошлого changes.csv
-    old_before = {}
+    old_before, old_ru = {}, {}
     if os.path.exists(f"{OUT}/tr-review/changes.csv"):
         for r in csv.DictReader(open(f"{OUT}/tr-review/changes.csv", encoding="utf-8")):
             old_before[(r["key"], r["lang"])] = r["before"]
+            old_ru[r["key"]] = r["ru"]   # русский текст мог измениться после аудита (05.12.2026): строка остаётся в отчёте
     accepted, rows, rejected = {}, [], 0
     for cid, d in data.items():
         for c in d.get("changes", []):
             k = mp.get(f"{cid}:{c['id']}")
             if not k or c["lang"] not in cur:
                 continue
-            ru, new = strings[k]["ru"], c["text"].strip()
+            ru, new = (strings.get(k) or {}).get("ru") or old_ru.get(k, ""), c["text"].strip()
             before = old_before.get((k, c["lang"]), cur[c["lang"]].get(k, ""))
             ok = (sorted(PH.findall(new)) == sorted(PH.findall(ru)) and sorted(t.lower() for t in TAG.findall(new)) == sorted(t.lower() for t in TAG.findall(ru))
                   and not CYR.search(new) and new and not (c["lang"] == "de" and re.search(r"\bIhnen\b|[a-zäöüß,] (Sie|Ihre?[mnrs]?)\b", new))
@@ -204,6 +208,52 @@ def review():
             "examples": random.sample(good, min(10, len(good)))}
 
 
+def cooking():
+    """Справочник «Как готовить»: файлы того же вида, что каталог cooking, с переведёнными ответами и подписями источников."""
+    data, broken = parsed(f"{OUT}/cooking/cooking.results.jsonl")
+    if not data:
+        return None
+    more, _ = parsed(f"{OUT}/cooking/cooking-2.results.jsonl")
+    data.update(more)
+    mp = json.load(open(f"{OUT}/cooking/map.json", encoding="utf-8"))
+    src = json.loads(subprocess.check_output(["git", "show", f"origin/meal-libraries:{mp['version']}"]))
+    got = {}
+    for cid, d in data.items():
+        for it in d.get("items", []):
+            ref = mp["items"].get(f"{cid}:{it['id']}")
+            if ref:
+                got[tuple(ref)] = it
+    NUM = re.compile(r"\d+(?:[.,]\d+)?")
+    issues, out = [], {}
+    for lang in ("en", "de", "es"):
+        cards, sources = [], []
+        for c in src["cards"]:
+            t = (got.get(("answer", c["id"])) or {}).get(lang, "").strip()
+            nums_ru = sorted(x.replace(",", ".") for x in NUM.findall(c["answer"]))
+            nums_tr = sorted(x.replace(",", ".") for x in NUM.findall(t))
+            if not t:
+                issues.append([lang, c["id"], "нет перевода"])
+            elif len(t) > 400:
+                issues.append([lang, c["id"], f"длиннее 400 знаков ({len(t)})"])
+            elif CYR.search(t):
+                issues.append([lang, c["id"], "кириллица"])
+            elif nums_ru != nums_tr:
+                issues.append([lang, c["id"], f"числа {nums_ru} → {nums_tr}"])
+            cards.append({"id": c["id"], "answer": t})
+        for x in src["sources"]:
+            t = (got.get(("source", x["id"])) or {}).get(lang, "").strip() if CYR.search(x["title"]) else x["title"]
+            sources.append({"id": x["id"], "title": t or x["title"]})
+        out[lang] = {"schema": "happy.cooking.i18n.v1", "lang": lang, "of": mp["version"], "cards": cards, "sources": sources}
+        json.dump(out[lang], open(f"{OUT}/cooking/cooking.{lang}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(f"{OUT}/cooking/issues.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["lang", "id", "issue"])
+        w.writerows(issues)
+    import collections
+    return {"cards": len(src["cards"]), "sources": sum(1 for x in src["sources"] if CYR.search(x["title"])), "broken": broken,
+            "issues": len(issues), "issue_kinds": collections.Counter(i[2].split(" ")[0] for i in issues).most_common(),
+            "example": {"ru": src["cards"][0]["answer"], **{l: out[l]["cards"][0]["answer"] for l in out}}}
+
 def bot():
     res = {}
     cases = os.path.exists(f"{OUT}/bot-test/cases.json") and json.load(open(f"{OUT}/bot-test/cases.json", encoding="utf-8"))
@@ -225,7 +275,7 @@ def bot():
 
 
 if __name__ == "__main__":
-    summary = {"cost": cost(), "audit": audit(), "review": review(), "technique": technique(), "db_names": db_names(), "store": store(), "bot": bot()}
+    summary = {"cost": cost(), "audit": audit(), "review": review(), "cooking": cooking(), "technique": technique(), "db_names": db_names(), "store": store(), "bot": bot()}
     summary["cost_total"] = round(sum(summary["cost"].values()), 2)
     json.dump(summary, open(f"{OUT}/summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({k: (v if k != "store" or not v else {x: y for x, y in v.items() if x in ("texts", "broken", "over_limit")}) for k, v in summary.items()},
