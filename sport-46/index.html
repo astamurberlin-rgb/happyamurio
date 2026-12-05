@@ -12712,7 +12712,8 @@ function many(word){
 }
 function fromNumber(text){
  const d=fromDate(text);if(d)return d;
- let m=/^([−+\-]?\d[\d\s.,:]*)\s*(\S[\s\S]*)$/.exec(text);
+ // «0/62 г» — съедено из нормы: число через дробь и единица
+ let m=/^([−+\-]?\d[\d\s.,:]*(?:\/\s*\d[\d\s.,]*)?)\s*(\S[\s\S]*)$/.exec(text);
  if(m&&CYR.test(m[2])){
   const n=parseFloat(m[1].replace(/\s/g,'').replace(',','.')),w=norm(m[2]);
   const x=(n!==1&&/^[а-яё]+[аяиы]$/i.test(w)&&many(w))||tr(w);
@@ -12802,6 +12803,8 @@ function doInline(el){
 function walk(node){
  if(node.nodeType===3){doText(node);return}
  if(node.nodeType!==1&&node.nodeType!==9&&node.nodeType!==11)return;
+ // поле ввода: текст внутри — то, что пишет человек, а подсказка-образец (placeholder) — интерфейс
+ if(node.nodeName==='TEXTAREA'){if(!skipped(node.parentNode))doAttrs(node);return}
  if(node.nodeType===1){if(skipped(node))return;doAttrs(node);if(doInline(node))return}
  for(let c=node.firstChild;c;c=c.nextSibling)walk(c);
 }
