@@ -1,8 +1,1 @@
-{
- "stages": [
-  {
-   "stage": "cooking",
-   "requests": "api-batch/cooking/cooking.requests.jsonl"
-  }
- ]
-}
+{"stage": "gap2", "requests": "i18n/work/gap2.requests.jsonl"}
