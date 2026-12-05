@@ -81,7 +81,8 @@ function value(food,key,readBls){
 function sumKnown(values,weights){
  var sum=0,known=0,missing=[];
  values.forEach(function(v,i){if(finite(v)==null)missing.push(i);else{sum+=v*weights[i];known++}});
- return {value:known?sum:null,known:known,missing:missing,partial:known>0&&missing.length>0};
+ var zero=known>0&&missing.length>0&&sum===0;   // известна только нулевая часть (вода, соль) — сумма 0 не показывается: «нет данных» (Астамур 05.12.2026)
+ return {value:known&&!zero?sum:null,known:known,missing:missing,partial:known>0&&missing.length>0&&!zero};
 }
 /* Число показателя — неполная сумма блюда. Отметку partial ставит расчёт блюда; её хранят копия продукта и снимок записи дневника. */
 function partial(food,key){var f=fieldFor(food,key);if(f)return !!(f.partial&&f.status==='value');return !!(food&&Array.isArray(food.pt)&&food.pt.indexOf(key)>=0)}   // строка каталога по рецепту (домашние блюда): ключи неполных сумм — в pt
