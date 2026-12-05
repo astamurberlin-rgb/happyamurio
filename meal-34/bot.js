@@ -4051,6 +4051,12 @@ var MealBot=(function(){
         if(spoken!==m.text)m=Object.assign({},m,{text:spoken,storyOriginal:m.text});
       }
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&(S.ask||S.pend.length||S.offer||S.steps&&S.steps.id==='unit')){ var beforeTurn=S.turn||0;S.turn=beforeTurn+1;st=infoReply(S,m.text); if(st!=null){ if(S.ask)st+=askHTML(S);if(S.steps&&S.steps.id==='unit')st+=MealBotSteps.again(S) } else st=dialogueAnswer(S,m.text,m);if(st==null)S.turn=beforeTurn }
+      /* Meal 34 · приветствия и простые реплики — словарь small_talk (решение Астамура 05.12.2026): «привет» → «Привет! Что запишем?»,
+         «спасибо» → «Пожалуйста!», «пока» → «Пока!»; приветствие в начале диктовки срезается и идёт первым в ответе, «спасибо»/«пока» в конце — молча */
+      var talkLead='';
+      if(st==null&&m.kind!=='photo'&&typeof m.text==='string'){ var tk=smallTalk(S,m,m.storyOriginal);
+        if(tk&&tk.html!=null) st=tk.html;
+        else if(tk&&tk.text){ talkLead=tk.lead||''; m=Object.assign({},m,{text:tk.text}) } }
       if(st==null){
         var turn=S.turn||0;
         st=diaryFollowup(chat,S,m);
@@ -4074,6 +4080,7 @@ var MealBot=(function(){
       if(st==null)st=closedChoiceReply(S,m);
       if(st!=null) h=st;
       else { h=withSwap(chat,S,m); if(typeof MealBotSteps!=='undefined'&&MealBotSteps.active(S)&&!m.inbox) h+=MealBotSteps.again(S) }
+      if(talkLead&&typeof h==='string') h=p(esc(talkLead))+h;
     } finally { if(SP) SP.on(false) }
     if(!m.inbox&&!m.dry){
       var dayQuestion=/^(сколько (?:калорий|белка) я съел|что я ел) (сегодня|вчера|позавчера)$/.exec(nrm(m.text).trim().replace(/[?!.]+$/,''));
@@ -4444,7 +4451,7 @@ var MealBot=(function(){
       if(f0){ ad0.line.alts=r0.alts.length?r0.alts:[f0]; var sw0=swapTo(S,ad0,f0); if(sw0) return sw0 }
     }
     if(ORD[bare]!=null&&!S.ask&&lastAdd(S)&&lastAdd(S).line.picked){ var sw1=swapTo(S,lastAdd(S),lastAdd(S).line.alts[ORD[bare]]); if(sw1) return sw1 }
-    if(/^(ага|угу|да|ок|окей|хорошо|ладно|спасибо|понял|ясно|привет)[.!]*$/.test(bare)) return p('Ок.')+(S.pend.length?askHTML(S):'');
+    var ACK=(window.HappyMealSpeechData.small_talk||{}).ack; if(ACK&&actRx(ACK.words).test(bare)) return p(esc(ACK.reply))+(S.pend.length?askHTML(S):'');   // «ага», «ок», «понял» — словарь small_talk.ack
     if(m.kind!=='photo'&&!S.ask){ var sa=suppAsk(chat,S,m,bare); if(sa) return sa }   // БАДы голосом
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var hp=appHelp(m.text); if(hp) return hp+(S.pend.length?askHTML(S):'') }   // справка о приложении — после ответов из данных
     if(m.calendarRecordText!=null){raw=SP?SP.prepare(m.calendarRecordText):m.calendarRecordText;RAW0=raw;t=nrm(raw);}
@@ -5464,6 +5471,51 @@ var MealBot=(function(){
     (t.match(UFR.describe)||[]).forEach(function(w){ d[w.slice(0,4)]=1 }); var nd=Object.keys(d).length;
     var hit=UFR.compare_strong.test(t)?!(qty&&name):!qty&&(subj&&!name&&(nd||weak)||subj&&name&&(nd>=2||weak)||name&&nd>=3||name&&weak&&nd>=1);
     return hit?p(esc(U.reply_ru))+(U.warn_ru?'<p class="mlHint">'+esc(U.warn_ru)+'</p>':''):null;
+  }
+  /* приветствия и простые реплики из словаря (small_talk, 05.12.2026). Вернёт {html} — фраза целиком реплика; {text, lead} — реплика срезана с краёв диктовки; null — не реплика */
+  var STK=null;
+  function smallTalk(S,m,orig){
+    var T=(window.HappyMealSpeechData||{}).small_talk; if(!T||!T.groups) return null;
+    if(!STK){ var by={}, all=[];
+      T.groups.forEach(function(g){ g.words.forEach(function(w){ var k=w.toLowerCase().replace(/ё/g,'е'); by[k]=g; all.push(k) }) });
+      all.sort(function(a,b){ return b.length-a.length });
+      var alt=all.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+') }).join('|'), E='(?=[\\s,.!?…;:—-]|$)';
+      STK={by:by, one:new RegExp('^[\\s,.!?…;:—-]*('+alt+')'+E), fill:actRx(T.fillers), poke:actRx(T.poke_after),
+           tail:new RegExp('[\\s,.!?…;:—-]+('+alt+')[\\s,.!?…;:—-]*$') } }
+    var src=String(orig||m.text), s0=src.toLowerCase().replace(/ё/g,'е'), pos=0, seen=[], mm;   // фраза целиком — по исходным словам: разбор рассказа уже срезал «спасибо» в конце
+    function key(x){ return x.replace(/\s+/g,' ').trim() }
+    /* фраза целиком: только реплики и пустые слова («ну», «ой») */
+    var whole=true;
+    while(pos<s0.length){
+      var rest=s0.slice(pos); if(!/[а-яa-z]/.test(rest)) break;
+      mm=STK.one.exec(rest);
+      if(mm){ var g=STK.by[key(mm[1])]; if(seen.indexOf(g)<0) seen.push(g); pos+=mm[0].length; continue }
+      var fw=/^[\s,.!?…;:—-]*([а-яa-z]+)/.exec(rest);
+      if(fw&&STK.fill&&STK.fill.test(fw[1])){ pos+=fw[0].length; continue }
+      whole=false; break }
+    if(whole&&seen.length){
+      var rr=seen.filter(function(g){ return g.rerun })[0];
+      if(rr&&seen.every(function(g){ return g===rr||g.lead&&g.ask })) return {text:rr.rerun, lead:seen.filter(function(g){ return g.lead&&g.ask }).map(function(g){ return g.reply }).join(' ')};
+      if(m.dry) return {html:{dry:1,clean:true,n:0}};
+      var out=[]; seen.forEach(function(g){ if(g.reply&&out.indexOf(g.reply)<0) out.push(g.reply) });
+      var waiting=!m.inbox&&(S.ask||S.pend.length);
+      if(!m.inbox&&!waiting&&seen.some(function(g){ return g.ask })&&!seen.some(function(g){ return g.trail&&!g.lead||g.id==='done'||g.id==='full' })) out.push(T.ask);
+      return {html:p(esc(out.join(' ')))+(waiting?askHTML(S):'')} }
+    /* края диктовки: приветствие и «спасибо» в начале, «спасибо», «пока», «отлично» в конце */
+    src=String(m.text); s0=src.toLowerCase().replace(/ё/g,'е'); pos=0; var lead=[], cut=false;
+    while(true){ var r2=s0.slice(pos); mm=STK.one.exec(r2); var g2=mm&&STK.by[key(mm[1])];
+      if(g2&&g2.lead){ if(g2.ask&&lead.indexOf(g2.reply)<0) lead.push(g2.reply); pos+=mm[0].length; cut=true; continue }
+      /* «пока, ещё яблоко» — «пока» в начале не еда; «пока с лососем» — блюдо поке */
+      if(g2&&g2.id==='bye'&&key(mm[1])==='пока'&&!(STK.poke&&STK.poke.test(r2.slice(mm[0].length).replace(/^[\s,]+/,'')))){ pos+=mm[0].length; cut=true; continue }
+      break }
+    var end=s0.length;
+    for(var k=0;k<3;k++){ var tm=STK.tail.exec(s0.slice(pos,end)), g3=tm&&STK.by[key(tm[1])]; if(!g3||!g3.trail) break;
+      if(g3.id==='bye'&&key(tm[1])==='пока'&&/(^|\s)(поке|пока)\s*$/.test(s0.slice(pos,end-tm[0].length))) break;
+      end-=tm[0].length; cut=true }
+    if(!cut) return null;
+    var left=src.slice(pos,end).replace(/^[\s,.!?…;:—-]+/,'').trim();
+    if(!/[а-яa-z0-9]/i.test(left)) return null;
+    return {text:left, lead:m.inbox?'':lead.join(' ')};
   }
   function offTopic(){ return p('Я помогаю только с едой и дневником Meal. Ничего не записал.') }
 
