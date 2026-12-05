@@ -1,0 +1,29 @@
+# Перевод текстов Day, Meal и Sport пакетом Claude (05.12.2026, по слову Астамура). Живёт только в ветке i18n-translations.
+# Срабатывает, когда меняется i18n/work/run.json: отправляет пакет через функцию Supabase i18n-batch (ключ модели — в её
+# секрете), ждёт ответы и коммитит их в эту же ветку. Доступ к функции — токен OIDC самого запуска; секретов в репозитории нет.
+# Claude · 05.12.2026
+name: Перевод — пакет Claude
+on:
+  push:
+    branches: [i18n-translations]
+    paths:
+      - 'i18n/work/run.json'
+permissions:
+  contents: write
+  id-token: write
+concurrency:
+  group: i18n-batch
+  cancel-in-progress: false
+jobs:
+  batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: i18n-translations
+      - name: Пакет
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          python3 i18n/tools/batch_runner.py
