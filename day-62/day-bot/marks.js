@@ -736,6 +736,13 @@ const DayChatMarks = (() => {
       s.scales = s.scales.filter(k => k !== key);
     });
   }
+  // «Удалить шкалу совсем» (Астамур, 05.12.2026): шкала уходит из всех разделов, прошлые отметки остаются в Журнале.
+  function dropScaleAll(key) {
+    const from = DB.sections.filter(s => s.scales?.includes(key));
+    if (!from.length) throw Error('Шкалы нет ни в одном разделе.');
+    const receipt = changeSettings(['sections'], () => { for (const s of from) s.scales = s.scales.filter(k => k !== key); });
+    return {...receipt, from:from.map(s => s.t)};
+  }
   function dropTag(sectionKey, tag) {
     return changeSettings(['sections'], () => {
       const s = DB.sections.find(x => x.k === sectionKey);
@@ -752,5 +759,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
 })();

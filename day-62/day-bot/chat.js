@@ -2041,6 +2041,67 @@
 
     if (labels()) return true;
 
+    /* «Удалить шкалу совсем» (Астамур, 05.12.2026): прошлые отметки не стираем — шкала уходит из всех разделов. */
+    function gone() {
+      const G = DayScaleWords.scaleGone, T = G.texts;
+      const say = (t, name, list = '') => t.replace(/%s/g, name).replace(/%l/g, list);
+      const cap = x => x ? x[0].toLocaleUpperCase('ru') + x.slice(1) : x;
+      const no = {name:T.no, run:() => bubble(T.keep)};
+      let m = G.back.exec(spoken);
+      if (m) {
+        const metric = metricOf(m[1]);
+        if (!metric) return false;
+        const free = DB.sections.filter(s => !s.scales?.includes(metric.k));
+        if (!free.length) { bubble(say(T.full, metric.t)); return true; }
+        ask(say(T.where, metric.t), free.map(s => ({name:s.t, run:same(() => {
+          const receipt = DayChatMarks.addScale(s.k, metric.k);
+          const box = bubble(say(T.back, metric.t, s.t));
+          button(box, 'Отменить', () => { try { receipt.undo(); box.textContent = say(T.backUndone, metric.t, s.t); } catch (e) { bubble(e.message); } });
+        })})).concat([no]));
+        return true;
+      }
+      let mode = null, rest;
+      m = G.notNeeded.exec(spoken);
+      if (m) { mode = 'forever'; rest = m[1]; }
+      else {
+        m = G.verb.exec(spoken);
+        if (!m) return false;
+        rest = m[1];
+        for (const k of ['all', 'forever', 'withMarks']) if (G[k].test(rest)) { mode = k; rest = rest.replace(G[k], ''); break; }
+      }
+      const word = G.word.test(rest + ' ');
+      rest = (rest + ' ').replace(G.word, '').trim();
+      if (!mode && !word) return false;
+      // «… из утра» — убрать из одного раздела, как раньше.
+      if (!mode && G.from.test(' ' + rest + ' ')) return false;
+      const metric = metricOf(rest);
+      if (!metric) {
+        if (!word || !rest) return false;
+        bubble(say(T.none, cap(rest)));
+        return true;
+      }
+      if (!DB.sections.some(s => s.scales?.includes(metric.k))) { bubble(say(T.nowhere, metric.t)); return true; }
+      const drop = () => {
+        const receipt = DayChatMarks.dropScaleAll(metric.k), list = receipt.from.join(', ');
+        const box = bubble(say(T.done, metric.t, list));
+        button(box, 'Отменить', () => { try { receipt.undo(); box.textContent = say(T.undone, metric.t, list); } catch (e) { bubble(e.message); } });
+      };
+      const all = {name:T.all, run:same(drop)};
+      if (mode === 'all') { same(drop)(); return true; }
+      if (mode === 'forever') { ask(say(T.ask, metric.t), [all, no]); return true; }
+      if (mode === 'withMarks') { ask(say(T.keepMarks, metric.t), [all, no]); return true; }
+      // «удали шкалу сонливость» без раздела: есть отметка сегодня — что убрать; нет — убрать ли шкалу отовсюду.
+      if (DayChatMarks.marksOf(date, metric.k).length) {
+        ask(T.which, [
+          {name:T.mark, run:same(() => { if (!editPhrase('удали ' + clean(metric.t))) bubble('Не нашёл отметку. Ничего не удалил.'); })},
+          {name:T.scale, run:same(drop)}, no]);
+        return true;
+      }
+      ask(say(T.noMark, metric.t), [all, no]);
+      return true;
+    }
+    if (gone()) return true;
+
     let m = w.scalesAsk.exec(spoken);
     if (m) {
       const s = sectionOf(m[1]);
