@@ -2,6 +2,8 @@
 // Ключ модели — только в секрете функции ANTHROPIC_API_KEY. Модель, усилие, потолок ответа и предел фразы задаёт сервер.
 // Проба 05.12.2026: в приложение не подключена. Вызывать может только владелец шортката «Еда» (вход в аккаунт)
 // или прогон пробы по отдельному ключу (хранится только его отпечаток SHA-256; пустой — прогон закрыт).
+// Замок (05.12.2026): исправить или удалить модель может только запись последних 5 минут (поле added у записи).
+// Иначе change становится add, а delete — вопросом «Удалить …?»: удаляет приложение после ответа человека.
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 
@@ -10,6 +12,9 @@ const EFFORT = "low";
 const MAX_TOKENS = 1200;
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;
+const MAX_WORDS = 40;
+const FRESH_SECONDS = 300; // замок: правка и удаление — только записи не старше 5 минут
+const TEMPERATURE: number | null = null; // Haiku 5.5 не принимает temperature, кроме значения по умолчанию (проверено 05.12.2026)
 // цены Haiku 5.5 за 1 млн токенов при запросе до 100 тыс. токенов (platform.claude.com, 05.12.2026)
 const PRICE = { input: 0.10, cacheWrite: 0.125, cacheRead: 0.01, output: 0.50 };
 const ALLOWED_USERS = new Set(["26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"]);
@@ -48,17 +53,56 @@ async function allowed(req: Request) {
 }
 
 const clean = (v: unknown, n: number) => String(v ?? "").replace(/[\u0000-\u001f]+/g, " ").trim().slice(0, n);
+const localMs = (t: unknown) => { const d = new Date(String(t ?? "").slice(0, 19) + "Z"); return isNaN(d.getTime()) ? NaN : d.getTime(); };
+
+// запись «только что»: сделана не раньше чем 5 минут назад (по местному времени фразы)
+function fresh(r: any, now: string) {
+  const age = (localMs(now) - localMs(r?.added)) / 1000;
+  return age >= -60 && age <= FRESH_SECONDS;
+}
+
+// Замок на сервере: модель могла ошибиться — проверяем каждую правку и удаление по самим записям.
+function guard(result: any, b: any) {
+  const recs = Array.isArray(b.records) ? b.records : [];
+  const out: any[] = [];
+  let guarded = 0;
+  for (const c of Array.isArray(result?.commands) ? result.commands : []) {
+    if (c.op !== "change" && c.op !== "delete") { out.push(c); continue; }
+    const r = recs.find((x: any) => String(x.id) === String(c.target));
+    if (r && fresh(r, b.now)) { out.push(c); continue; }
+    guarded++;
+    if (c.op === "change") {
+      const product = c.product || r?.product;
+      if (!product) continue;
+      const n: any = { op: "add", product, guard: "old_record" };
+      const same = !c.product || c.product === r?.product;
+      if (c.amount != null) { n.amount = c.amount; if (c.unit) n.unit = c.unit; else if (same && r?.unit) n.unit = r.unit; }
+      else if (same && r?.amount != null) { n.amount = Number(r.amount); if (r.unit) n.unit = r.unit; }
+      for (const k of ["time", "date", "approx", "parts"]) if (c[k] != null) n[k] = c[k];
+      out.push(n);
+    } else if (r) {
+      out.push({ op: "ask", target: String(r.id), guard: "old_record",
+        question: `Удалить «${clean(r.product, 80)}» из ${clean(r.time, 5)}?`, options: ["Удалить", "Оставить"] });
+    }
+  }
+  if (guarded) result.commands = out.length ? out : [{ op: "none" }];
+  if (guarded && out.some((c) => c.op === "ask") && !result.reply) result.reply = out.find((c) => c.op === "ask").question;
+  return guarded;
+}
 
 function buildMessage(b: any) {
   const now = new Date(String(b.now) + "Z");
   const day = isNaN(now.getTime()) ? "" : DAYS[now.getUTCDay()];
   const recs = (Array.isArray(b.records) ? b.records : []).slice(-MAX_RECORDS).map((r: any) =>
-    `${clean(r.id, 12)} · ${clean(r.date, 10)} ${clean(r.time, 5)} · ${clean(r.product, 80)}${r.amount != null ? " · " + clean(r.amount, 10) + " " + clean(r.unit, 20) : ""}`);
+    `${clean(r.id, 12)} · ${clean(r.date, 10)} ${clean(r.time, 5)} · ${clean(r.product, 80)}${r.amount != null ? " · " + clean(r.amount, 10) + " " + clean(r.unit, 20) : ""}${fresh(r, b.now) ? " · только что" : ""}`);
+  const words = (Array.isArray(b.words) ? b.words : []).slice(0, MAX_WORDS)
+    .filter((w: any) => w && w.w && w.to).map((w: any) => `${clean(w.w, 40)} = ${clean(w.to, 60)}`);
   const lines = [
     `Сейчас: ${clean(b.now, 19).replace("T", " ").slice(0, 16)}, ${day}`,
     `Источник: ${b.source === "chat" ? "чат" : "шорткат «Еда»"}`,
     `Записи дня:${recs.length ? "\n" + recs.join("\n") : " нет"}`,
   ];
+  if (words.length) lines.push(`Слова человека: ${words.join("; ")}`);
   if (b.pending) lines.push(`Бот спросил: ${clean(b.pending, 300)}`);
   if (b.previous && b.previous.text) lines.push(`Предыдущая фраза (${Math.round(Number(b.previous.seconds_ago) || 0)} с назад): ${clean(b.previous.text, MAX_TEXT)}`);
   lines.push(`Фраза: ${clean(b.text, MAX_TEXT)}`);
@@ -90,6 +134,8 @@ Deno.serve(async (req) => {
         max_tokens: MAX_TOKENS,
         thinking: { type: "disabled" },
         output_config: { effort: EFFORT, format: { type: "json_schema", schema: SCHEMA } },
+        ...(TEMPERATURE != null ? { temperature: TEMPERATURE } : {}),
+        ...(who === "trial" && typeof b.temperature === "number" ? { temperature: b.temperature } : {}),
         system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
         messages: [{ role: "user", content: message }],
       }),
@@ -105,8 +151,10 @@ Deno.serve(async (req) => {
   const text = (data.content || []).find((c: any) => c.type === "text")?.text ?? "";
   let result = null;
   try { result = JSON.parse(text); } catch { /* ответ не по схеме — отдаём как есть для разбора */ }
+  const model_commands = result && who === "trial" ? JSON.parse(JSON.stringify(result.commands ?? [])) : undefined;
+  const guarded = result ? guard(result, b) : 0;
   return reply({
-    ok: !!result, result, raw: result ? undefined : text.slice(0, 2000), stop: data.stop_reason,
+    ok: !!result, result, guarded, ...(guarded && model_commands ? { model_commands } : {}), raw: result ? undefined : text.slice(0, 2000), stop: data.stop_reason,
     model: data.model, usage: u, cost_usd: Number(cost.toFixed(7)), ms_model: ms, via: who,
     ...(b.debug && who === "trial" ? { message } : {}),
   });
