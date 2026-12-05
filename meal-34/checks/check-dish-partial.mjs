@@ -101,7 +101,7 @@ assert.equal(cap([{fid:'spice',g:5}]),'нет данных');assert.equal((dots(
 assert.deepEqual(sum([{fid:'tuna',g:100}]),{k:102,p:24.4,f:0.5,c:null},'углеводов нет ни у одного — у них «нет данных», остальное полное');
 assert.equal(sum([{fid:null,g:50},{fid:'beet',g:100}]).k,42,'строка без продукта — сумма известных');
 
-// 7. Наши каталоги блюд по рецепту (05.12.2026): новые записи манифеста для 34.61 — uzbek2, home2, desserts3, kav2; прежние — для старых Meal
+// 7. Наши каталоги блюд по рецепту (05.12.2026): новые записи манифеста для 34.63 — uzbek2, home2, desserts3, kav2; прежние — для старых Meal
 const L=manifest.libraries,fileOf=e=>{const b=show('data/'+e.url.split('/data/')[1]);return JSON.parse((e.encoding==='gzip'?gunzipSync(b):b).toString('utf8'))};
 for(const id of ['uzbek2','home2','desserts3','kav2'])assert.ok(L[id],'в манифесте есть '+id+' (ветка '+REF+')');
 const libsCode=await readFile(new URL('food-libraries.js',app),'utf8'),ed=vm.runInNewContext(libsCode.slice(libsCode.indexOf("const PRESERVE="),libsCode.indexOf('let manifestPending'))+';edition');
@@ -166,5 +166,5 @@ for(const f of ['shared/meal-products-model.js','report.js','sources.js'])vm.run
 dwin.MealDesserts.ingest(structuredClone(ds));const cake=dwin.MealDesserts.foods().find(f=>f.id==='hmdessert:cheesecake-strawberry-90-10');
 const cakePartial=cake.composition.fields.filter(x=>x.partial);assert.ok(cakePartial.length>0&&cakePartial.every(x=>x.status==='value'&&/^Неполные данные/.test(x.notes)),'чизкейк: суммы известных, пометка — в данных');
 assert.ok(ds.foods.flatMap(r=>r.nutrients.filter(n=>n.partial)).every(n=>n.value!==0),'десерты: неполная сумма 0 — «нет данных»');assert.equal(ds.foods.flatMap(r=>r.nutrients.filter(n=>n.partial)).length,13,'десерты: 13 сумм известных');
-console.log('Passed: catalogs by recipe — Uzbek '+uzPartial+', home dishes '+homePartial+', Caucasian (Abkhaz part) '+kavFilled+' and desserts 13 known-ingredient sums (marked partial in the data, not on screen), recomputed here, earlier values unchanged; Meal 34.61 reads uzbek2, home2, desserts3, kav2, older releases keep the previous entries.');
+console.log('Passed: catalogs by recipe — Uzbek '+uzPartial+', home dishes '+homePartial+', Caucasian (Abkhaz part) '+kavFilled+' and desserts 13 known-ingredient sums (marked partial in the data, not on screen), recomputed here, earlier values unchanged; Meal 34.63 reads uzbek2, home2, desserts3, kav2, older releases keep the previous entries.');
 console.log('Passed: dish composition by ingredients — '+count.full+' complete, '+count.partial+' partial sums (flag in the data, plain numbers on screen), '+count.none+' «нет данных» across 9 Happy Meal dishes on real MEXT; card, diary snapshot, own copy, period report and own-recipe totals follow the same rule, no quality marks on screen.');
