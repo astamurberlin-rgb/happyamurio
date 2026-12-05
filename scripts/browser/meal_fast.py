@@ -173,8 +173,10 @@ with sync_playwright() as p:
     page.fill("#mlFindQ", "протеин"); page.wait_for_timeout(700)
     page.locator('.sp-search-results [data-sp="search-template"][data-id="protein-whey-concentrate"]').click(); page.wait_for_timeout(500)
     page.fill("#spDose", "30"); page.fill("#spIntakeTime", "07:25"); page.dispatch_event("#spIntakeTime", "input")
-    page.locator('.sp-dialog [data-sp="log"]').click(); page.wait_for_timeout(900)
-    t = page.evaluate(TOAST); sp = page.evaluate("()=>!!document.querySelector('.sp-toast')"); out["supp"] = [t, sp]
+    page.locator('.sp-dialog [data-sp="log"]').click()
+    # сообщение появляется, когда приём записан; на медленной машине — позже чем через секунду: ждать его, а не секунду
+    t = wait_for(page, lambda: page.evaluate(TOAST), 6, 150) or page.evaluate(TOAST)
+    sp = page.evaluate("()=>!!document.querySelector('.sp-toast')"); out["supp"] = [t, sp]
     check("БАД в разделе: протеин 30 г в окне — «Фастинг прерван · Отменить запись» вместо «Приём записан»", t == FAST_TOAST and not sp, [t, sp])
     mark = page.evaluate("()=>{const e=document.getElementById('mlFast');return e&&!e.hidden?e.textContent:null}")
     check("отметка дня: прерван в 07:25 приёмом БАДа", bool(mark) and mark.startswith("Фастинг прерван в 07:25 · "), mark)

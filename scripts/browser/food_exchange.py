@@ -136,6 +136,10 @@ with sync_playwright() as p:
     check("Day: вход тем же аккаунтом", enter(dayp, "day"))
     out["day_rows"] = wait_for(dayp, lambda: len(dayp.evaluate(DAY_ROWS)) == 2 and dayp.evaluate(DAY_ROWS), 10, 200)
     check("Day: счётчики Meal — «Рыбий жир · 2 капсулы» и «Яйцо»", bool(out["day_rows"]) and out["day_rows"][0].startswith("Рыбий жир") and "2 капсулы" in out["day_rows"][0] and out["day_rows"][1].startswith("Яйцо"))
+    # Day 62: страница «Активность» скрыта, включается в «Для разработчика» (переключатель «Страница «Активность»»).
+    # «Съедено» в Day показывает только она, поэтому сценарий включает её так же, как человек.
+    dayp.evaluate("()=>{const s=document.getElementById('devActivityPage');s.checked=true;s.dispatchEvent(new Event('change',{bubbles:true}))}")
+    check("Day: страница «Активность» включается в «Для разработчика»", bool(wait_for(dayp, lambda: dayp.evaluate("()=>DB.selfCare?.settings?.activityPageEnabled===true"), 10, 200)))
     dayp.evaluate("()=>SelfCare.open('activity')")
     dayp.wait_for_timeout(1500)
     out["day_eaten_0"] = day_eaten(dayp)
@@ -251,8 +255,18 @@ with sync_playwright() as p:
     check("порции, записанные раньше, остались в дневнике Meal и в «съедено»", sorted(meal.evaluate(NB)) == ["day:supp:1", "sport:supp:1"] and meal.evaluate(EATEN_MEAL) == base + 40)
 
     # ── 8. счётчик убрали со страницы Day — в Meal он остался, показ в Day выключился; включили в Meal — вернулся ──
-    egg_i = dayp.evaluate("()=>{renderTaps();return DB.taps.findIndex(c=>c.mealCounterId==='egg')}")
-    dayp.evaluate("i=>document.querySelector('#tapList [data-del=\"p'+i+'\"]').click()", egg_i)
+    # Day 62: списка счётчиков в настройках нет — счётчик убирают свайпом влево на главной (Астамур 16.11.2026).
+    dayp.evaluate("()=>go('day')")
+    egg_k = dayp.evaluate("()=>DB.taps.find(c=>c.mealCounterId==='egg').k")
+    row = dayp.locator("#tapBox .tpItem", has=dayp.locator("[data-tplus='%s']" % egg_k))
+    row.scroll_into_view_if_needed()
+    box = row.bounding_box()
+    y = box["y"] + box["height"] / 2
+    dayp.mouse.move(box["x"] + box["width"] - 20, y)
+    dayp.mouse.down()
+    for step in range(1, 13):
+        dayp.mouse.move(box["x"] + box["width"] - 20 - step * 25, y)
+    dayp.mouse.up()
     # Day 60.10 (аудит, решение Астамура 20.11.2026): без вопроса — сразу убран, в сообщении «Вернуть»
     dayp.wait_for_selector("#toast.on.tAct")
     said = dayp.inner_text("#toast")
