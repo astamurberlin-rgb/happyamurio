@@ -2567,6 +2567,13 @@ var MealBot=(function(){
       if(id&&FOODS[id]){ var f=(typeof MealProducts!=='undefined'&&MealProducts.forItem)?(MealProducts.forItem({fid:id},FOODS,DB)||FOODS[id]):FOODS[id]; return {pf:{id:id,f:f,g:100}} } }
     return {miss:{t:t,x:x,kinds:K}};
   }
+  /* «Творога 10% в базе нет»: продукт — первое слово самого короткого названия из базы, в родительном падеже */
+  function cmpGen(K){
+    var n=K.map(function(k){ return k.n }).sort(function(a,b){ return a.length-b.length })[0]||'', w=(n.match(/^[А-ЯЁа-яё]+/)||[''])[0];
+    if(/[гкхжшчщ]а$/.test(w)) return w.slice(0,-1)+'и'; if(/а$/.test(w)) return w.slice(0,-1)+'ы'; if(/я$/.test(w)) return w.slice(0,-1)+'и';
+    if(/о$/.test(w)) return w.slice(0,-1)+'а'; if(/[ьй]$/.test(w)) return w.slice(0,-1)+'я'; if(/[бвгдзклмнпрстфхцжшчщ]$/.test(w)) return w+'а';
+    return w;
+  }
   function cmpFoods(parts){
     var got=[], bad=[], miss=[];
     parts.forEach(function(t){ var r=cmpPctFood(t,productFood(t)); if(r.miss){ miss.push(r.miss); return } var pf=r.pf; if(pf) got.push({t:t,pf:pf,name:FOODS[pf.id].n}); else bad.push(t) });
@@ -2694,7 +2701,7 @@ var MealBot=(function(){
       var fix=parts.map(function(t){ return t===ms.t?t.replace(CMP_PCT,cmpPctTxt(near.x)):t }), id='t'+(++CMP_N), same=fix.filter(function(t,i){ return fix.indexOf(t)!==i }).length;
       CMP_T[id]={parts:fix,key:key,less:less};
       QSET={kind:'cmpbad',parts:parts,bad:parts.indexOf(ms.t),key:key,less:less};
-      return p('В базе нет: «'+esc(ms.t)+'». '+(ms.kinds.length>5?'Ближе всего есть ':'Есть ')+esc(ks.length>1?ks.slice(0,-1).join(', ')+' и '+ks[ks.length-1]:ks[0])+'.')+
+      return p(esc(cmpGen(ms.kinds)+' '+cmpPctTxt(ms.x))+' в базе нет. '+(ms.kinds.length>5?'Ближе всего есть ':'Есть ')+esc(ks.length>1?ks.slice(0,-1).join(', ')+' и '+ks[ks.length-1]:ks[0])+'.')+
         (same?'':'<div class="mbChips"><button class="chip" data-bot="cmpre:'+id+'">Сравнить с '+esc(cmpPctTxt(near.x))+'</button></div>')+'<p class="mlHint">Это вопрос-сравнение. В дневник ничего не записал.</p>';
     }
     if(!F.got.length||F.bad.length===parts.length) return null;
