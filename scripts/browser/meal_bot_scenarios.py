@@ -5139,3 +5139,21 @@ S += [
     dict(id='Кс-две-открыть', clock=D, mode='rec', msgs=['запиши банан 100 г и удали аккаунт'], want=[('Банан', 100, {'q': 100})], reply='Открыть настройки', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
     dict(id='Кс-две-открыть-рядом', clock=D, mode='rec', msgs=['съел банан 100 г'], want=[('Банан', 100, {'q': 100})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
 ]
+
+# --- Codex, чат 1: две просьбы в одной фразе ---
+S += [
+    dict(id='Кс-хвост-алло', clock=D, mode='rec', msgs=['алло, запиши кефир 200 мл'], want=[('Кефир 2,5%', 200, {'q': 200})], reply='Записал:', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-алло-рядом', clock=D, mode='rec', msgs=['запиши кефир 200 мл'], want=[('Кефир 2,5%', 200, {'q': 200})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-проверка-связи', clock=D, mode='rec', msgs=['проверка связи, запиши кефир 200 мл'], want=[('Кефир 2,5%', 200, {'q': 200})], reply='Записал:', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-проверка-связи-рядом', clock=D, mode='rec', msgs=['запиши кефир 200 мл'], want=[('Кефир 2,5%', 200, {'q': 200})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-слышишь', clock=D, mode='rec', msgs=['ты меня слышишь, съел банан 100 г'], want=[('Банан', 100, {'q': 100})], reply='Записал:', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-слышишь-рядом', clock=D, mode='rec', msgs=['съел банан 100 г'], want=[('Банан', 100, {'q': 100})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-было-вкусно', clock=D, mode='rec', msgs=['съел творог 200 г было вкусно'], want=[('Творог 5%', 200, {'q': 200})], reply='Записал:', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-было-вкусно-рядом', clock=D, mode='rec', msgs=['съел творог 200 г'], want=[('Творог 5%', 200, {'q': 200})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-проверка', clock=D, mode='rec', msgs=['проверка, съел яблоко 150 г'], want=[('Яблоко', 150, {'q': 150})], reply='Записал:', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-проверка-рядом', clock=D, mode='rec', msgs=['съел яблоко 150 г'], want=[('Яблоко', 150, {'q': 150})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-погоди', clock=D, mode='rec', msgs=['погоди, съел яблоко 150 г'], want=[('Яблоко', 150, {'q': 150})], reply='Записал:', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-погоди-рядом', clock=D, mode='rec', msgs=['съел яблоко 150 г'], want=[('Яблоко', 150, {'q': 150})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-тест', clock=D, mode='rec', msgs=['тест, съел банан 100 г'], want=[('Банан', 100, {'q': 100})], reply='Записал:', exclude_reply='Какую порцию записать', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс-хвост-тест-рядом', clock=D, mode='rec', msgs=['съел банан 100 г'], want=[('Банан', 100, {'q': 100})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+]
