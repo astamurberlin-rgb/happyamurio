@@ -8,6 +8,8 @@
 // Поиск в интернете (05.12.2026, «да» Астамура): mode "web" — вопрос о еде и готовке, на который в базе знаний Meal нет
 // ответа. Haiku ищет (не больше 2 поисков на вопрос, 30 в день на всех), отвечает коротко со ссылками; каждый случай —
 // в журнал ai_shared.meal_web_questions (обратная связь: что спрашивают и чего нет в базе). В дневник ничего не пишет.
+// Журнал разговоров (05.12.2026, «давай» Астамура): каждая фраза с разбором — в ai_shared.meal_haiku_turns на 30 дней;
+// mode "outcome" дописывает, что копия в итоге показала. Пишет только сервер.
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 
@@ -141,7 +143,8 @@ async function rpc(name: string, args: unknown) {
     body: JSON.stringify(args ?? {}), signal: AbortSignal.timeout(8000),
   });
   if (!r.ok) throw new Error(`rpc ${name} ${r.status}`);
-  return await r.json();
+  const t = await r.text();
+  return t ? JSON.parse(t) : null;
 }
 
 async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) => Response) {
@@ -213,6 +216,11 @@ Deno.serve(async (req) => {
   const key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) return reply({ error: "no_model_key" }, 500);
   if (b.mode === "web") return webAnswer(b, key, reply);
+  if (b.mode === "outcome") {   // журнал разговоров: что приложение в итоге ответило и записало
+    if (!callerId || !Number.isInteger(b.id)) return reply({ error: "invalid" }, 400);
+    try { await rpc("meal_haiku_outcome", { p: { id: b.id, uid: callerId, outcome: clean(b.text, 1200) } }); return reply({ ok: true }); }
+    catch { return reply({ ok: false }); }
+  }
 
   const message = buildMessage(b);
   const t0 = Date.now();
@@ -245,8 +253,18 @@ Deno.serve(async (req) => {
   try { result = JSON.parse(text); } catch { /* ответ не по схеме — отдаём как есть для разбора */ }
   const model_commands = result && who === "trial" ? JSON.parse(JSON.stringify(result.commands ?? [])) : undefined;
   const guarded = result ? guard(result, b) : 0;
+  let turn_id: number | null = null;
+  if (callerId) {   // журнал разговоров (30 дней): фраза, разбор, ответ; итог присылает копия отдельно
+    try {
+      turn_id = Number(await rpc("meal_haiku_log", { p: {
+        uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: clean(b.text, MAX_TEXT), local_time: clean(b.now, 40),
+        pending: b.pending ? clean(b.pending, 300) : null, kind: result?.kind ?? "invalid", commands: result?.commands ?? [],
+        reply: result?.reply ?? text.slice(0, 500), guarded, cost_usd: Number(cost.toFixed(7)), ms,
+      } })) || null;
+    } catch { turn_id = null; }
+  }
   return reply({
-    ok: !!result, result, guarded, ...(guarded && model_commands ? { model_commands } : {}), raw: result ? undefined : text.slice(0, 2000), stop: data.stop_reason,
+    ok: !!result, result, guarded, turn_id, ...(guarded && model_commands ? { model_commands } : {}), raw: result ? undefined : text.slice(0, 2000), stop: data.stop_reason,
     model: data.model, usage: u, cost_usd: Number(cost.toFixed(7)), ms_model: ms, via: who,
     ...(b.debug && who === "trial" ? { message } : {}),
   });

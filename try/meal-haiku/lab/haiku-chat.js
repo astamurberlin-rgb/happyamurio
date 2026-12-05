@@ -42,7 +42,7 @@ function loginHTML(){return '<p>Haiku не видит входа в Meal в эт
  '<input class="happy-input" type="password" name="p" autocomplete="current-password" placeholder="Пароль" required> '+
  '<div class="mbChips"><button type="submit" class="chip">Войти для Haiku</button></div></form>'+
  '<p class="mlHint">Входишь через Google? Тогда открой amurio.app/meal/ в этом браузере, войди и обнови эту страницу.</p>'}
-var ADDED={}, lastQA=null, prev=null, pending=null, spent=0, count=0, asks={}, askSeq=0;
+var NOTE=[],ADDED={}, lastQA=null, prev=null, pending=null, spent=0, count=0, asks={}, askSeq=0;
 function pad(n){return String(n).padStart(2,'0')}
 function localNow(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -67,10 +67,11 @@ function write(chat,c,t){
  var today=t.slice(0,10),before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};
  if(c.date&&c.date!==today)m.at=new Date(c.date+'T12:00:00');
  var h='';try{h=MealBot.feed(chat,m)||''}catch(e){h='<p>Не получилось записать «'+esc(m.text)+'».</p>'}
- var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1}});
+ var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
+  var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
  return h;
 }
-function remove(id){var f=findItem(id);if(!f)return null;DB.days[f.date].items=DB.days[f.date].items.filter(function(x){return x.id!==id});refresh();return f}
+function remove(id){var f=findItem(id);if(!f)return null;NOTE.push('Убрал: '+nameOf(f.item)+(f.item.t?' из '+f.item.t:''));DB.days[f.date].items=DB.days[f.date].items.filter(function(x){return x.id!==id});refresh();return f}
 function change(chat,c,t){
  var f=findItem(c.target);if(!f)return '<p>Не нашёл запись, которую надо поправить.</p>';
  var x=f.item,merged={product:c.product||nameOf(x),amount:c.amount!=null?c.amount:x.q,unit:c.amount!=null?c.unit:x.u,time:c.time||x.t||'',date:c.date||f.date};
@@ -94,13 +95,23 @@ async function webTurn(chat,text,ctx,slot,at,t){
  if(j.http!==200||!j.answer){show(chat,slot,'<p>В базе ответа нет, и найти в интернете не получилось ('+esc(j.error||'нет связи')+').</p>',ctx);return}
  spent+=j.cost_usd||0;lastQA={ms:nowMs,text:text,answer:j.answer};
  show(chat,slot,'<p>'+esc(j.answer)+'</p>'+sourcesHTML(j.sources)+
-  '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'В базе ответа нет — ответила Haiku без поиска')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
+  '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'Ответ без источника: Haiku не искала, в базу знаний не берём, вопрос записан как пробел')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
   ' · поисков сегодня '+(j.used_today||0)+' из '+(j.limit||30)+(j.logged===false?' · в журнал не записалось':'')+'</p>',ctx);
+}
+/* журнал разговоров: что копия в итоге показала (текст ответа без кнопок и подписи) */
+function outcome(tr,html){
+ var d=document.createElement('div');d.innerHTML=html;
+ d.querySelectorAll('.mlHint,button,form').forEach(function(x){x.remove()});
+ var t=(NOTE.length?NOTE.join('; ')+(plain(d.innerHTML)?' · ':''):'')+plain(d.innerHTML);NOTE=[];
+ t=t.slice(0,1200)||'(пусто)';
+ try{pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tr.at},
+  body:JSON.stringify({mode:'outcome',id:tr.id,text:t,now:localNow()})}).catch(function(){})}catch(e){}
 }
 function show(chat,slot,html,ctx){
  chat.busy--;
  var i=chat.msgs.indexOf(slot);if(i<0)return;
  chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};
+ if(slot.turn)outcome(slot.turn,html);
  if(chat===D)ctx.render();
  if(talk)speakThen(spoken(html),listen);
 }
@@ -135,7 +146,7 @@ function listen(){
   var t=String(e.results[0][0].transcript||'').trim();if(!t)return;got=true;quiet=0;
   if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){rec=null;setTalk(false,'Разговор голосом выключен.');return}
   if(btn)btn.textContent='Стоп';
-  var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t};chat.msgs.push(m);
+  var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
   CTX=CTX||DEF();turn(chat,t,CTX,m);
  };
  r.onerror=function(e){if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed')){rec=null;setTalk(false,'Нет доступа к микрофону или распознаванию речи: разреши их Safari в настройках телефона.')}};
@@ -160,7 +171,7 @@ async function turn(chat,text,ctx,m){
  chat.msgs.push(slot);chat.busy++;ctx.render();
  var at=await token();
  if(!at){waiting={text:text,m:m};show(chat,slot,loginHTML(),ctx);return}
- var t=localNow(),nowMs=Date.parse(t+'Z'),body={text:text,now:t,source:'chat',records:records(t.slice(0,10))};
+ var t=localNow(),nowMs=Date.parse(t+'Z'),body={text:text,now:t,source:'chat',via:m&&m.voice?'voice':'chat',records:records(t.slice(0,10))};
  if(pending)body.pending=pending;
  if(prev&&nowMs-prev.ms<600e3)body.previous={text:prev.text,seconds_ago:(nowMs-prev.ms)/1000};
  var j;
@@ -169,6 +180,7 @@ async function turn(chat,text,ctx,m){
  if(j.http===401){own=null;waiting={text:text,m:m};show(chat,slot,'<p>Сервер не пустил этот вход.</p>'+loginHTML(),ctx);return}
  if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
  pending=null;prev={ms:nowMs,text:text};count++;spent+=j.cost_usd||0;
+ NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
  var res=j.result,h='',ask=null,wrote=false;
  var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
  if(QUESTION[res.kind]&&!acts.length&&ctx.respond&&m){
