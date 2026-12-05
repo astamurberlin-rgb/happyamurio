@@ -228,6 +228,157 @@
    }
   },
   {
+   "id": "dumbbell-split-squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-reverse-lunge",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-step-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-rdl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-bench-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-incline-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-seated-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-standing-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-chest-supported-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-fly",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-lateral-raise",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "dumbbell-lateral-raise/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "dumbbell-rear-fly",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-hammer-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "dumbbell-hammer-curl/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "dumbbell-overhead-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-farmer-carry",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "kettlebell-goblet-squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "kettlebell-goblet-squat/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "kettlebell-deadlift",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-bilateral-simultaneous-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dumbbell-incline-chest-supported-reverse-fly",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
    "id": "cable-woodchop",
    "cover": {
     "status": "frame",

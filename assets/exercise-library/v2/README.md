@@ -37,7 +37,7 @@ items.<id упражнения из exercises.json>:
 ## Правила
 
 - Источники: NSCA, ACSM, NASM, ГТО и методички Минспорта РФ, Минспорт Беларуси / БГУФК, BASPO, «Русский силомер»,
-  NHS, TK, AOK, British Heart Foundation, Harvard Health; нормативы федераций (IPF). Армейские материалы не используются.
+  NHS, TK, AOK, British Heart Foundation, Harvard Health; нормативы федераций (IPF). Армейские и тактические материалы не используются (в том числе NSCA TSAC) — список в `excludedSources`.
 - MuscleWiki, ExRx и подобные — только для сверки (`crossCheck`), в приложение не попадают.
 - Тренер подтвердил пункт — `tag` остаётся «Т», у упражнения `trainerReview: done`; когда подтверждено всё — `status: reviewed`.
 
@@ -46,3 +46,4 @@ items.<id упражнения из exercises.json>:
 | Раздел | Упражнений | Дата |
 |---|---|---|
 | Штанга | 14 | 04.12.2026 |
+| Гантели и гири | 23 | 04.12.2026 |
