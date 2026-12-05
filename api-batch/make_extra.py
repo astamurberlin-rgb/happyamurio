@@ -436,6 +436,38 @@ def technique_retry():
     return [write("technique", "technique-2", reqs)] if reqs else []
 
 
+# ── G. справочник «Как готовить» (карточки бота Meal из ветки meal-libraries): ответы и подписи источников ──
+COOK_RULES = ("You translate the answers of the Happy Meal bot's cooking reference from Russian into English, German and Spanish (Spain). "
+              "Each answer is a short spoken-style reply to a cooking or food-storage question. Keep the meaning exactly: every number, "
+              "temperature, time, range, caution and every named source (organisation, university, ministry) stays; do not add, soften or "
+              "drop advice; where the Russian gives two versions from different sources, keep both. Address the person informally "
+              "(you / du / tú). Use metric units and °C as in the source. Name organisations by their usual name in the target language "
+              "(e.g. Health Canada / Gesundheitsministerium Kanadas / Ministerio de Sanidad de Canadá; National Center for Home Food "
+              "Preservation). Every answer must stay at most 400 characters including spaces; if a literal translation is longer, "
+              "rephrase more tightly without losing any fact. Source titles: translate the Russian part, keep proper names, keep "
+              "the country in brackets. Return every id with en, de, es.")
+
+
+def cooking():
+    ver = sorted((f for f in subprocess.check_output(["git", "ls-tree", "-r", "--name-only", "origin/meal-libraries"], text=True).split()
+                  if re.fullmatch(r"data/cooking-[0-9.]+\.json", f)), key=lambda f: [int(x) for x in re.findall(r"\d+", f)])[-1]
+    d = json.loads(subprocess.check_output(["git", "show", f"origin/meal-libraries:{ver}"]))
+    items = [{"kind": "answer", "key": c["id"], "ru": c["answer"]} for c in d["cards"]] + \
+            [{"kind": "source", "key": x["id"], "ru": x["title"]} for x in d["sources"] if re.search(r"[А-Яа-яЁё]", x["title"])]
+    reqs, mp = [], {"version": ver, "items": {}}
+    for n, ch in enumerate(chunks(items, 40, 9000)):
+        payload = []
+        for j, x in enumerate(ch):
+            payload.append({"id": f"c{j + 1}", "kind": x["kind"], "ru": x["ru"]})
+            mp["items"][f"g{n + 1:02d}:c{j + 1}"] = [x["kind"], x["key"]]
+        reqs.append(req(f"g{n + 1:02d}", OPUS, COOK_RULES, "Items (JSON: id, kind = answer | source, ru):\n\n" + lines(payload),
+                        MR.OUT_SCHEMA, 24000, cache=True))
+    os.makedirs(f"{OUT}/cooking", exist_ok=True)
+    json.dump(mp, open(f"{OUT}/cooking/map.json", "w", encoding="utf-8"), ensure_ascii=False)
+    print(ver, len(items), "строк")
+    return [write("cooking", "cooking", reqs)]
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what == "all":   # первая волна; редактура перевода (дороже, Fable) — второй волной, когда виден расход первой
@@ -448,4 +480,6 @@ if __name__ == "__main__":
         stages = bot_run()
     elif what == "bot-judge":
         stages = bot_judge()
+    elif what == "cooking":
+        stages = cooking()
     json.dump({"stages": stages}, open(f"{OUT}/run-stages.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)

@@ -1,8 +1,8 @@
 {
  "stages": [
   {
-   "stage": "bot-judge",
-   "requests": "api-batch/bot-test/bot-judge.requests.jsonl"
+   "stage": "cooking",
+   "requests": "api-batch/cooking/cooking.requests.jsonl"
   }
  ]
 }
