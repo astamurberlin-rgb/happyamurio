@@ -1,0 +1,25 @@
+# Размер файла правил (05.12.2026). AGENTS.md должен целиком помещаться в то, что читает Codex: первые 32 768 байт.
+# Срабатывает, когда меняется AGENTS.md или сама проверка, в любой ветке и в запросах на слияние.
+# Ничего не правит и не пишет в репозиторий, только сверяет размер с потолком из начала файла правил.
+name: Размер AGENTS.md
+on:
+  push:
+    paths:
+      - 'AGENTS.md'
+      - 'scripts/check-agents-size.mjs'
+  pull_request:
+    paths:
+      - 'AGENTS.md'
+      - 'scripts/check-agents-size.mjs'
+permissions:
+  contents: read
+jobs:
+  size:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Сверка размера
+        run: node scripts/check-agents-size.mjs

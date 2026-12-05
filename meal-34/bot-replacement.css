@@ -36,3 +36,85 @@
 #mlChat .portionField input{flex:1;min-width:0;width:100%;height:44px;padding:0;border:0;outline:0;box-shadow:none;background:transparent;color:inherit;font:inherit;font-size:16px}
 .portionField input::placeholder{color:#386781}
 .portionForm .chip:disabled{opacity:.5}
+
+/* ── Ответы бота: стили перенесены из bot.js на токены дизайн-системы (задание «Д3», 05.12.2026).
+   Строку CSS в начале bot.js проект бота уберёт; до этого правила здесь сильнее за счёт #mlChat. ── */
+#mlChat .mbChips{display:flex;flex-wrap:wrap;gap:var(--happy-space-8);margin-top:var(--happy-space-10)}
+#mlChat .mbChips .chip{flex:none;display:inline-flex;align-items:center;min-height:var(--happy-size-chat-control);padding:0 var(--happy-space-16);font-size:var(--happy-type-caption-size)}
+#mlChat .mlB .mbSum{margin-top:var(--happy-space-8);font-size:var(--happy-type-caption-size);opacity:1}
+#mlChat .mlB .mbSum + p{margin-top:var(--happy-space-8)}
+#mlChat .mlB .mbAdv{margin-top:var(--happy-space-12)}
+#mlChat .mlB .mbAdv .mbSum{margin-top:0}
+#mlChat .mlB .mbAdv .mbChips{margin-top:var(--happy-space-8)}
+/* «Чего не хватает в базе»: текст, который копируют; шрифт обычный, не моноширинный */
+#mlChat .mlB .mbMiss{white-space:pre-wrap;overflow-wrap:anywhere;margin:var(--happy-space-8) 0 0;padding:var(--happy-space-10) var(--happy-space-12);
+  border-radius:var(--happy-radius-field);background:rgba(0,0,0,.14);font-family:inherit;font-size:var(--happy-type-caption-size);
+  line-height:var(--happy-type-chat-hint-line);user-select:text;-webkit-user-select:text}
+/* Списки в ответе («мои счётчики», итог своего продукта): строки через тонкую линию, как строки еды в чате */
+#mlChat .mlB .mlHintList{list-style:none;margin:var(--happy-space-8) 0 0;padding:0;font-size:var(--happy-type-caption-size)}
+#mlChat .mlB .mlHintList li{padding:var(--happy-space-8) 0;border-top:var(--happy-size-select-rule) solid var(--happy-row-divider)}
+#mlChat .mlB .mlHintList li:first-child{padding-top:0;border-top:0}
+#mlChat .mlB .mlHintList + p{margin-top:var(--happy-space-4)}
+
+/* ── Сравнение таблицей и значок «Поделиться» (задание «Д1», 05.12.2026).
+   Разметка для бота — <table class="mbCmp">: строка подписей показателей сверху, у каждой строки сравнения
+   своя группа (tbody): название во всю ширину, под ним числа в столбцах. Числа и слова — от бота. ── */
+#mlChat .mlB .mbCmp{width:100%;margin-top:var(--happy-space-8);border-collapse:collapse;font-size:var(--happy-type-caption-size);
+  line-height:var(--happy-type-chat-message-line);font-variant-numeric:tabular-nums}
+#mlChat .mbCmp th,#mlChat .mbCmp td{padding:0 var(--happy-space-8) 0 0;text-align:left;vertical-align:bottom;font-weight:var(--happy-type-caption-weight);overflow-wrap:normal}
+#mlChat .mbCmp :is(th,td):last-child{padding-right:0}
+#mlChat .mbCmp thead th{padding-bottom:var(--happy-space-8);font-size:var(--happy-type-chat-hint-size);line-height:var(--happy-type-chat-hint-line);color:var(--happy-muted)}
+#mlChat .mbCmp thead th small{display:block;font-size:inherit}
+#mlChat .mbCmp tbody{border-top:var(--happy-size-select-rule) solid var(--happy-row-divider)}
+#mlChat .mbCmp tbody th{padding:var(--happy-space-8) 0 0;font-weight:var(--happy-type-small-heading-weight);vertical-align:top;overflow-wrap:anywhere}
+#mlChat .mbCmp td{padding-top:var(--happy-space-4);padding-bottom:var(--happy-space-8)}
+#mlChat .mbCmp .mbNo{font-size:var(--happy-type-chat-hint-size);color:var(--happy-muted)}
+#mlChat .mbCmp tbody.mbEmpty th{padding-bottom:var(--happy-space-8);color:var(--happy-muted)}
+/* Облачко с таблицей — широкое, как облачко с перечнем еды (96 %): названиям и столбцам больше места */
+#mlChat .mlB:has(.mbCmp){width:100%;max-width:var(--happy-size-chat-bubble-wide)}
+/* Шесть столбцов (с названным веществом): поля между столбцами 4 — так подписи входят и на 375 */
+#mlChat .mbCmp:has(thead th:nth-child(6)) :is(th,td){padding-right:var(--happy-space-4)}
+/* Прежняя разметка (абзац mbCmp), пока бот её не сменил: строки сравнения отделены линией */
+#mlChat p.mbCmp br{display:none}
+#mlChat p.mbCmp b{display:block;margin-top:var(--happy-space-8);padding-top:var(--happy-space-8);border-top:var(--happy-size-select-rule) solid var(--happy-row-divider)}
+#mlChat p.mbCmp b:first-child{margin-top:0;padding-top:0;border-top:0}
+/* «Поделиться» — круглая кнопка-значок 44, значок 22, стекло 9 % и рамка 38 %, как в журнале */
+#mlChat .mbChips .chip.mbShare{display:grid;place-items:center;width:var(--happy-size-icon-button);height:var(--happy-size-icon-button);
+  min-height:var(--happy-size-icon-button);padding:0;border-radius:var(--happy-radius-pill);background:rgba(255,255,255,.09);
+  border:var(--happy-size-select-rule) solid rgba(255,255,255,.38);color:var(--happy-ink)}
+#mlChat .mbShare svg{width:var(--happy-size-icon);height:var(--happy-size-icon)}
+#mlChat .mbShare:active{transform:scale(var(--happy-press-scale))}
+
+/* ── «Мои слова» в Настройках → Приложение (задание «Д2», 05.12.2026): строка «слово → что значит» и «Забыть» ── */
+#setWords .mwList{padding:var(--happy-space-4) 0}
+#setWords .mwRow{display:flex;align-items:center;gap:var(--happy-space-8);min-height:var(--happy-size-pill);padding-left:var(--happy-space-16);
+  border-top:var(--happy-size-select-rule) solid var(--happy-row-divider)}
+#setWords .mwRow:first-child{border-top:0}
+#setWords .mwText{flex:1;min-width:0;padding-block:var(--happy-space-8);font-size:var(--happy-type-body-size);line-height:var(--happy-type-section-title-line);overflow-wrap:anywhere}
+#setWords .mwText b{font-weight:var(--happy-type-section-title-weight)}
+#setWords .mwArrow{color:var(--happy-muted)}
+#setWords .mwForget{flex:none;min-height:var(--happy-size-text-button-zone);padding:0 var(--happy-space-16);border:0;background:none;color:var(--happy-ink);
+  font:inherit;font-size:var(--happy-type-button-size);font-weight:var(--happy-type-button-weight);cursor:pointer}
+#setWords .mwForget:active{transform:scale(var(--happy-press-scale))}
+
+/* ── Полный состав на отдельном листе (решение Астамура 05.12.2026, compare-sheet.js): таблица по образцу таблицы замеров —
+   те же классы и размеры (shared/happy-measurements.css), столбцы — продукты, строки — показатели. Лист тянется на всю
+   высоту, таблица листается внутри него: строка продуктов и столбец названий стоят на месте. ── */
+.mbFullSheet .hs-sheet-body{display:flex;flex-direction:column;overflow:hidden}
+.mbFull{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.mbFull .hm-grid-wrap{flex:0 1 auto;min-height:0;max-height:none;margin-top:0;--hm-pinned-width:90px}
+.mbFull .hm-output{flex:none}
+/* закреплён только столбец названий: первый столбец продуктов — первая остановка прокрутки вбок */
+.mbFull .hm-grid thead th:nth-child(2){scroll-snap-align:none start;scroll-snap-stop:always}
+/* полосы: светлая, тёмная, светлая… — как «Последние» и даты у замеров */
+.mbFull .hm-grid tr>:nth-child(2){background-color:var(--hm-stripe-light);color:var(--hm-stripe-light-ink)}
+.mbFull .hm-grid tr>:nth-child(2n+3){background-color:var(--hm-stripe-dark);color:var(--hm-stripe-dark-ink)}
+.mbFull .hm-grid tr>:nth-child(2n+4){background-color:var(--hm-stripe-light);color:var(--hm-stripe-light-ink)}
+.mbFull .hm-grid thead th{vertical-align:top;overflow-wrap:normal}
+.mbFull .hm-grid thead .hm-label{font-weight:var(--happy-type-caption-weight)}
+.mbFull .hm-grid .hm-label small{font-weight:var(--happy-type-caption-weight)}
+.mbFull .hm-grid td small{margin-top:0}
+.mbFull .hm-grid tr.mbGrp>*{height:auto;padding:var(--happy-space-16) var(--happy-space-8) var(--happy-space-4)}
+.mbFull .hm-grid tr.mbGrp .hm-label{font-size:var(--happy-type-small-heading-size);font-weight:var(--happy-type-small-heading-weight)}
+/* лист живёт в общем слое экранов (#happy-screens), где у кнопок сброшены фон и рамка: «Поделиться» — пилюля, как у замеров */
+#happy-screens .mbFull .hm-output .hm-button{margin-top:var(--happy-space-12);background:var(--hm-glass);border:var(--happy-size-select-rule) solid var(--hm-line)}

@@ -562,6 +562,544 @@
     "status": "placeholder",
     "file": "placeholder.png"
    }
+  },
+  {
+   "id": "cable-lat-pulldown",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-lat-pulldown/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-seated-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-seated-row/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-chest-fly",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-chest-fly/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-straight-arm-pulldown",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "cable-face-pull",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-face-pull/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-triceps-pushdown",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-triceps-pushdown/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-overhead-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-overhead-extension/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-curl/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-lateral-raise",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-lateral-raise/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-hip-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "cable-pallof-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "cable-crunch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-overhead-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-lateral-walk",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-pull-apart",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "forward-lunge",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "reverse-lunge",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "side-lunge",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "split-squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "glute-bridge",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "single-leg-bridge",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "push-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "knee-push-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "calf-raise",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "single-leg-calf-raise",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "crunch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "reverse-crunch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dead-bug",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "bird-dog",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "forearm-plank",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "side-plank",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "mountain-climber",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "jumping-jack",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "burpee",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "chair-stand",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "wall-push-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "incline-push-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "step-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "wall-sit",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "pull-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "chin-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "neutral-pull-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "weighted-pull-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-pull-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "inverted-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "suspension-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dip",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "weighted-dip",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hanging-knee-raise",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hanging-leg-raise",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "dead-hang",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "back-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "ab-wheel",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "cat-cow",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hip-90-90",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "ankle-knee-to-wall",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "thoracic-rotation",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hip-flexor-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "hamstring-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "quadriceps-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "calf-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "chest-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "shoulder-stretch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "single-leg-balance",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "bar-pullover",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "bar-muscle-up-one-arm-transition",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "bar-muscle-up-two-arm",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
   }
  ]
 }
