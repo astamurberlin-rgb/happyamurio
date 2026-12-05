@@ -2705,7 +2705,7 @@ var MealBot=(function(){
     var isQ=asked||!!(ask&&ask.test(s)), hasCue=!!(cue&&cue.test(s));
     if(!isQ||L.find(o,'tip')) return null;   // «тыкву в холодную или кипящую воду?» — вопрос целиком, ответит обычный путь
     var both=o+' '+q.q, c;
-    if(hasCue&&!L.find(o,'cook')&&(c=L.find(both,'tip'))){ QSET={kind:'cook',q:both,id:c.id}; return libReply(L,c) }
+    if(hasCue&&!L.find(o,'cook')&&(c=L.find(both,'tip'))){ QSET=q; return libReply(L,c) }   // уточнения ищутся к самому первому вопросу: «как понять, что сварилась» не мешает следующему «воду слить?»
     var own=L.find(o,'cook');
     if(own&&!(own.id!==q.id&&lead&&lead.test(o)&&!hasCue)) return null;   // «сколько минут варить картошку» — свой вопрос со своим продуктом, не уточнение
     if(own){   // «а гречку?» — тот же вопрос о другом продукте
@@ -2715,11 +2715,11 @@ var MealBot=(function(){
     }
     if(!hasCue) return null;
     c=L.find(both,'cook');
-    if(c&&c.id!==q.id){ QSET={kind:'cook',q:both,id:c.id}; return libReply(L,c) }
+    if(c&&c.id!==q.id){ QSET=q; return libReply(L,c) }
     if(c){   // ответ уже в этой карточке («а замороженную?» после брокколи) — повторить её; иначе честно «пока не знаю»
-      var ans=' '+c.answer.toLowerCase().replace(/ё/g,'е'), done=followRx('cook_done'), doneA=followRx('cook_done_answer'),
-          hit=done&&doneA&&done.test(s)&&doneA.test(ans)||o.split(' ').some(function(w){ if(!cue.test(' '+w+' ')) return false; var st=w.slice(0,Math.max(3,Math.min(5,w.length-2))); return ans.indexOf(' '+st)>=0 });   // «как понять, что сварилась?» — у картошки «проверь мягкость вилкой»
-      if(hit){ QSET={kind:'cook',q:both,id:c.id}; return libReply(L,c) }
+      var ans=' '+c.answer.toLowerCase().replace(/ё/g,'е'), done=followRx('cook_done'), doneA=followRx('cook_done_answer'), weak=followRx('cook_weak'),
+          hit=done&&doneA&&done.test(s)&&doneA.test(ans)||o.split(' ').some(function(w){ if(!cue.test(' '+w+' ')||weak&&weak.test(w)) return false; var st=w.slice(0,Math.max(3,Math.min(5,w.length-2))); return ans.indexOf(' '+st)>=0 });   // «как понять, что сварилась?» — у картошки «проверь мягкость вилкой»
+      if(hit){ QSET=q; return libReply(L,c) }
     }
     QSET=q;   // «а как понять, что готово?» — следующее уточнение всё ещё к той же карточке
     return cookMissing(both);
