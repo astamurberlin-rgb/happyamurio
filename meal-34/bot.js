@@ -2245,6 +2245,7 @@ var MealBot=(function(){
     /* «витамина с», «витамин д3» → «Витамин C», «Витамин D» */
     w=w.replace(/(\s)(б|b)\s+(\d{1,2})$/,'$1$2$3').replace(/^(витамин\S*\s+)(?:пп|pp)$/,'$1b3');   // «витамина б 3», «витамин PP» — B3 (24.11.2026)
     var vm=w.match(/^витамин\S*\s+([а-яa-z])(\d*)$/);
+    if(vm&&VIT_LETTER[vm[1]]==='B'&&vm[2]&&HS.get('b'+vm[2])) return 'b'+vm[2];   // «витамин B1» — в списке «B1 — тиамин» (05.12.2026)
     if(vm&&VIT_LETTER[vm[1]]){ var vx=HS.exact('Витамин '+VIT_LETTER[vm[1]]+(VIT_LETTER[vm[1]]==='B'?vm[2]:'')); if(vx) return vx.key }
     var ex=HS.exact(w); if(ex) return ex.key;
     /* «железа», «магния», «омеги 3»: каждое слово — начало слова в названии вещества */
@@ -2306,7 +2307,7 @@ var MealBot=(function(){
       if(key==='b3'){ var b3=[['b3','ниацин'],['b3ne','ниациновый эквивалент']].map(function(x){ var y=subVal(f,x[0]); return y==null?null:x[1]+' <b>'+subAmount(y*g/100,x[0]==='b3ne'?'мг НЭ':'мг')+'</b>' }).filter(Boolean);
         if(!b3.length) return p(name+': витамин B3 — в базе нет данных для этого продукта.')+HINT;
         return p(name+': витамин B3 — '+b3.join('; '))+HINT }
-      var v=subVal(f,key), lab=sx.title.replace(/,\s*всего$/,''); lab=lab.charAt(0).toLowerCase()+lab.slice(1);
+      var v=subVal(f,key), lab=sx.title.replace(/,\s*всего$/,''); if(!/^[A-Z]\d/.test(lab)) lab=lab.charAt(0).toLowerCase()+lab.slice(1);
       if(v==null) return p(name+': '+esc(lab)+' — в базе нет данных для этого продукта.')+HINT;
       return p(name+': '+esc(lab)+' <b>'+subAmount(v*g/100,sx.unit)+'</b>')+HINT;
     }
@@ -2510,12 +2511,22 @@ var MealBot=(function(){
   function cmpKey(w){
     w=String(w||'').replace(/^(?:количеству|содержанию|количество|содержание)\s+/,'').trim(); if(!w) return null;
     if(/^(?:составу|кбжу|бжу|пищевой ценности|всему|всем)$/.test(w)) return 'all';
+    var dw=cmpWord(w); if(dw) return dw;
     var k=substanceOf(w); if(k) return k;
     // «По кальцию / магнию»: название показателя в дательном падеже.
     if(/ию$/.test(w)){k=substanceOf(w.replace(/ию$/,'ия'));if(k) return k}
     if(/\s/.test(w)) return null;
     var g=goalKey(w); return g?{k:'kcal',p:'prot',f:'fat',c:'carb',fib:'fib'}[g]:null;
   }
+  /* слова веществ, которые поиск по названию не узнаёт («калию», «марганца», «насыщенных жиров», «B1»), и группы vit/min/vm/full —
+     словарь nutrient_compare.words (05.12.2026) */
+  var CMP_W=null;
+  function cmpWord(w){
+    if(!CMP_W){ CMP_W=[]; (((window.HappyMealSpeechData||{}).nutrient_compare||{}).words||[]).forEach(function(x){ try{ CMP_W.push([new RegExp('^(?:'+x.said+')$'),x.key]) }catch(e){} }) }
+    w=String(w||'').trim(); for(var i=0;i<CMP_W.length;i++) if(CMP_W[i][0].test(w)) return CMP_W[i][1];
+    return null;
+  }
+  var CMP_SHEET={vit:1,min:1,vm:1,full:1};
   function cmpVal(pf,key){
     if(CMP_MAC[key]){ var s=sumOf([{fid:pf.id,g:100,q:100,u:'г'}]); return s[CMP_MAC[key][0]] }
     return subVal(pf.f,key);
@@ -2525,14 +2536,14 @@ var MealBot=(function(){
     var sx=typeof HappySubstances!=='undefined'?HappySubstances.get(key):null; if(!sx) return null;
     return {title:sx.title.replace(/,\s*всего$/,''),unit:sx.unit};
   }
-  function cmpNum(v){ return v<1&&v>0?String(Math.round(v*100)/100).replace('.',','):fmt(v<100?v:Math.round(v)) }
+  function cmpNum(v){ return v<0.1&&v>0?String(+v.toPrecision(2)).replace('.',','):v<1&&v>0?String(Math.round(v*100)/100).replace('.',','):fmt(v<100?v:Math.round(v)) }   // меньше 0,1 — две значащие цифры, а не «0» (05.12.2026)
   function cmpFoods(parts){
     var got=[], bad=[];
     parts.forEach(function(t){ var pf=productFood(t); if(pf) got.push({t:t,pf:pf,name:FOODS[pf.id].n}); else bad.push(t) });
     return {got:got,bad:bad};
   }
   /* одно вещество — текстом: по убыванию (или по возрастанию для «меньше»), строка итога */
-  function cmpOne(list,key,less){
+  function cmpOne(list,key,less,bare){
     var M=cmpMeta(key); if(!M) return null;
     var rows=list.map(function(x){ return {name:x.name,v:cmpVal(x.pf,key)} }), known=rows.filter(function(r){ return r.v!=null });
     known.sort(function(a,b){ return less?a.v-b.v:b.v-a.v });
@@ -2546,11 +2557,26 @@ var MealBot=(function(){
         t=(less?'Меньше':'Больше')+(known.length>2?' всего':'')+' — в «'+hi.name+'», '+k+(known.length>2?', чем в «'+lo.name+'»':'')+'.' }
       h+=p(esc(t));
     }
+    if(bare) return h;
     if(no.length) h+='<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>';
     return h+CMP_HINT;
   }
+  /* формы одного вещества — каждая своей строкой, не складываем (задание дизайна 05.12.2026): ниацин и ниациновый эквивалент — всегда обе;
+     у витамина A и фолата формы — только если число есть хотя бы у одного продукта */
+  var CMP_FORMS={b3:['b3','b3ne'],vA:['vA','vArae','ret'],b9:['b9','fdfe','ffood','fola']};
+  function cmpForms(list,key,less){
+    var h='', no=false;
+    CMP_FORMS[key].forEach(function(k,i){
+      var v=list.map(function(x){ return cmpVal(x.pf,k) });
+      if(i>0&&key!=='b3'&&v.every(function(x){ return x==null })) return;
+      var one=cmpOne(list,k,less,true); if(!one) return; h+=one; if(v.some(function(x){ return x==null })) no=true;
+    });
+    if(!h) return null;
+    return h+(no?'<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>':'')+CMP_HINT;
+  }
   /* таблица: калории, БЖУ, клетчатка (+ названное вещество); значок «Поделиться» — CSV */
-  function cmpShareBtn(id){ return '<div class="mbChips"><button class="chip mbShare" data-bot="cmpshare:'+id+'" aria-label="Поделиться таблицей" title="Поделиться таблицей"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>' }
+  function cmpShareChip(id){ return '<button class="chip mbShare" data-bot="cmpshare:'+id+'" aria-label="Поделиться таблицей" title="Поделиться таблицей"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>' }
+  function cmpShareBtn(id){ return '<div class="mbChips">'+cmpShareChip(id)+'</div>' }
   function cmpTable(title,cols,rows,note){
     var id='t'+(++CMP_N), csvq=function(s){ s=String(s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s };
     CMP_T[id]={title:title,csv:'﻿'+[[''].concat(cols.map(function(c){ return c[0]+(c[1]?', '+c[1]:'') }))].concat(rows.map(function(r){ return [r.name].concat(r.v.map(function(v){ return v==null?'нет данных':String(cmpNum(v)) })) })).map(function(r){ return r.map(csvq).join(';') }).join('\r\n')};
@@ -2568,6 +2594,58 @@ var MealBot=(function(){
     var note=order.length?(rows.length>2?'Больше всего ':'Больше ')+order.map(function(n){ var w=win[n]; return (w.length>1?w.slice(0,-1).join(', ')+' и '+w[w.length-1]:w[0])+' — в «'+n+'»' }).join('; ')+'.':'';
     return cmpTable('Состав на 100 г:',cols,rows,note)+(rows.some(function(r){ return r.v.some(function(v){ return v==null }) })?'<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>':'')+CMP_HINT;
   }
+  /* Полный состав, витамины, минералы — таблица на отдельном листе (решение Астамура 05.12.2026, лист — compare-sheet.js):
+     в чате строка итога и чипы «Открыть таблицу» и «Поделиться». Строка вещества — только если число есть хотя бы у одного продукта
+     (числа — из источника самого продукта, ничего не подставляем); формы витаминов — своими строками после основного. */
+  var CMP_PARENT={vArae:'vA',ret:'vA',vD2:'vD',vD3:'vD',atoc:'vE',btoc:'vE',gtoc:'vE',dtoc:'vE',at3:'vE',bt3:'vE',gt3:'vE',dt3:'vE',vK1:'vK',vK2:'vK',vKd:'vK',fdfe:'b9',ffood:'b9',fola:'b9'};
+  function cmpSheetKeys(grp){
+    var HS=typeof HappySubstances!=='undefined'?HappySubstances:null; if(!HS) return [];
+    if(grp==='main') return ['kcal','prot','fat','sfa','carb','sug','fib','salt'];
+    if(grp==='min') return HS.fields.filter(function(f){ return f.group==='min'&&f.key!=='salt' }).map(function(f){ return f.key });
+    var out=[], J=(HS.journal||[]).filter(function(j){ return j.group==='vit'&&CMP_PARENT[j.key] });
+    HS.fields.filter(function(f){ return f.group==='vit' }).forEach(function(f){ out.push(f.key); J.forEach(function(j){ if(CMP_PARENT[j.key]===f.key) out.push(j.key) }) });
+    return out;
+  }
+  function cmpCount(n){ return n%10===1&&n%100!==11?'показатель':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'показателя':'показателей' }
+  function cmpSheet(list,kind){
+    if(BLS_ST!=='ok'){ try{ blsLoad() }catch(x){} return p('Загружаю базу продуктов, без неё не ответить. Спроси ещё раз через пару секунд.')+'<p class="mlHint">В дневник ничего не записал.</p>' }
+    var G={vit:[['Витамины','vit']],min:[['Минералы','min']],vm:[['Витамины','vit'],['Минералы','min']],full:[['Основное','main'],['Витамины','vit'],['Минералы','min']]}[kind];
+    var names=list.map(function(x){ return x.name }), n=0, csv=[[''].concat(names)];
+    var groups=G.map(function(g){
+      var rows=cmpSheetKeys(g[1]).map(function(k){ var M=cmpMeta(k); if(!M) return null; var v=list.map(function(x){ return cmpVal(x.pf,k) });
+        if(v.every(function(x){ return x==null })) return null;
+        return {name:M.title,unit:M.unit,values:v.map(function(x){ return x==null?null:String(cmpNum(x)) })} }).filter(Boolean);
+      n+=rows.length; rows.forEach(function(r){ csv.push([r.name+', '+r.unit].concat(r.values.map(function(x){ return x==null?'нет данных':x }))) });
+      return {title:g[0],rows:rows};
+    }).filter(function(g){ return g.rows.length });
+    QSET={kind:'cmp',parts:list.map(function(x){ return x.t }),key:kind,less:false};
+    var what={vit:'витаминах',min:'минералах',vm:'витаминах и минералах'}[kind], who=list.length>1?'у этих продуктов':'у этого продукта';
+    if(!n) return p('В базе '+who+' нет данных о '+what+'.')+CMP_HINT;
+    var title={vit:'Витамины',min:'Минералы',vm:'Витамины и минералы',full:'Полный состав'}[kind];
+    var id='t'+(++CMP_N), csvq=function(s){ s=String(s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s };
+    CMP_T[id]={title:title,csv:'\ufeff'+csv.map(function(r){ return r.map(csvq).join(';') }).join('\r\n'),
+      sheet:{title:(kind==='vit'?'Витамины':kind==='min'?'Минералы':'Состав')+' на 100 г',description:names.join(', '),products:names,groups:groups}};
+    var said=names.map(function(x){ return '«'+x+'»' }), lst=said.length>1?said.slice(0,-1).join(', ')+' и '+said[said.length-1]:said[0];
+    return p('<b>'+esc(title)+'</b> на 100 г: '+esc(lst)+' — '+n+' '+cmpCount(n)+' в таблице.')+'<div class="mbChips"><button class="chip" data-bot="cmpfull:'+id+'">Открыть таблицу</button>'+cmpShareChip(id)+'</div>'+CMP_HINT;
+  }
+  function cmpFull(id){
+    var t=CMP_T[id]; if(!t||!t.sheet||typeof MealCompareSheet==='undefined') return;
+    MealCompareSheet.open(Object.assign({},t.sheet,{share:function(){ cmpShare(id) }}));
+  }
+  /* «полный состав гречки и риса», «какие витамины в гречке», «минералы в овсянке» — без «сравни», тот же лист (словарь nutrient_compare.full_ask) */
+  var CMP_FA=null;
+  function fullAsk(raw){
+    if(CMP_FA===null){ var s=((window.HappyMealSpeechData||{}).nutrient_compare||{}).full_ask; try{ CMP_FA=s?new RegExp(s):false }catch(e){ CMP_FA=false } }
+    if(!CMP_FA) return null;
+    var o=nrm(raw).trim().replace(/[?!.…\s]+$/,'').replace(/[?!:]/g,' ').replace(/\s+/g,' ');
+    if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
+    var m=o.match(CMP_FA); if(!m) return null;
+    var kind=cmpWord(m[1]); if(!CMP_SHEET[kind]) return null;
+    var parts=cmpParts(m[2],false); if(!parts.length) return null; if(parts.length>6) parts=parts.slice(0,6);
+    var F=cmpFoods(parts); if(!F.got.length) return null;
+    if(F.bad.length) return p('Не понял, какой продукт: «'+esc(F.bad[0])+'». Скажи точнее, например «полный состав гречки и риса».')+'<p class="mlHint">Это вопрос о составе. В дневник ничего не записал.</p>';
+    return cmpSheet(F.got,kind);
+  }
   function cmpProducts(parts,key,less){
     if(parts.length<2) return null;
     if(parts.length>6) parts=parts.slice(0,6);
@@ -2575,8 +2653,9 @@ var MealBot=(function(){
     if(!F.got.length||F.bad.length===parts.length) return null;
     if(F.bad.length) return p('Не понял, какой продукт: «'+esc(F.bad[0])+'». Скажи точнее, например «сравни гречку и рис по белку».')+'<p class="mlHint">Это вопрос-сравнение. В дневник ничего не записал.</p>';
     if(BLS_ST!=='ok'&&key&&!CMP_MAC[key]){ try{ blsLoad() }catch(x){} }
+    if(CMP_SHEET[key]) return cmpSheet(F.got,key);
     QSET={kind:'cmp',parts:F.got.map(function(x){ return x.t }),key:key,less:less};
-    if(key&&key!=='all'&&key!=='b3') return cmpOne(F.got,key,less);
+    if(key&&key!=='all') return CMP_FORMS[key]?cmpForms(F.got,key,less):cmpOne(F.got,key,less);
     return cmpAll(F.got,null);
   }
   /* дневник: периоды и приёмы */
@@ -2641,14 +2720,18 @@ var MealBot=(function(){
     if(pre&&(preKey=cmpKey(pre[1]))&&R.verb.test(pre[2])) o=pre[2]; else preKey=null;
     if((m=o.match(R.verb))){ body=o.slice(m[0].length).trim().replace(/^(?:между|мне|пожалуйста|продукт\S*)\s+/,'').trim(); withToo=true;
       var pb=body.match(/^по\s+([а-яё]+)\s+(.+)$/), kb0=pb&&cmpKey(pb[1]); if(kb0){ preKey=kb0; body=pb[2] }
-      if(preKey) key=preKey }
+      if(preKey) key=preKey;
+      var gb=!key&&body.match(/^((?:\S+\s+){0,3}?\S+)\s+(?:во?|у)\s+(.+)$/), kg=gb&&cmpKey(gb[1]); if(kg&&kg!=='all'){ key=kg; body=gb[2] } }
     else if((m=o.match(R.differ))||R.diff2&&(m=o.match(R.diff2))){ body=m[1]+' , '+m[2]; key='all' }
     else if((m=o.match(R.adj))){ key=CMP.adjKey[Object.keys(CMP.adjKey).filter(function(k){ return m[1].indexOf(k)===0 })[0]]||null; body=m[2]; if(!key) return null }
     else if((m=o.match(R.more))){
       less=m[1]==='меньше';
       var ws=m[2].split(' '), cut=0;
       for(var i=Math.min(3,ws.length-1);i>=1&&!cut;i--){ var k1=cmpKey(ws.slice(0,i).join(' ')); if(k1&&k1!=='all'){ key=k1; cut=i } }
-      if(!cut) return null;
+      if(!cut){ var unk=m[2].match(/^(.+?)\s+(?:во?|у)\s+(.+\s(?:или|либо)\s.+)$/);
+        if(!unk||/^(?:всего|всех)(?:\s|$)/.test(unk[1])) return null;
+        missLog('вопросы без ответа (не продукты)',o,o);
+        return p('Не знаю такого показателя: «'+esc(unk[1])+'». Спроси, например: «где больше железа в гречке или в рисе».')+'<p class="mlHint">Это вопрос-сравнение. В дневник ничего не записал.</p>' }
       body=ws.slice(cut).join(' ');
       if(!/(^|\s)(или|либо|и)(\s|$)|,/.test(body)) return null;
     }
@@ -4033,7 +4116,7 @@ var MealBot=(function(){
       if(wd){ if(m.dry) return {dry:1,clean:true,n:0}; if(wd.rerun){ NEST++; var rh; try{ rh=handle0(chat,S,Object.assign({},m,{text:wd.rerun})) } finally { NEST-- } return wd.html+rh } return wd.html+(S.pend.length&&!m.inbox?askHTML(S):'') } }
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof MealBotMine!=='undefined'){ var mn=MealBotMine.say(chat,S,raw); if(mn) return mn+(S.pend.length?askHTML(S):'') }   // Meal 34 · счётчик голосом, «мои счётчики», правка и удаление своего продукта (bot-mine.js, 24.11.2026)
     if(m.kind!=='photo'&&!m.inbox&&!m.eaten&&!m.dry&&!NEST){ var kitchen=knowAsk(raw,true); if(kitchen) return kitchen }
-    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var ls=leastAsk(raw); if(ls) return ls; var cq=compareAsk(raw); if(cq) return cq; var rv=reviewAsk(raw); if(rv) return rv }   // «сравни гречку и рис», «где больше кальция: в X или Y» (27.11.2026)
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var ls=leastAsk(raw); if(ls) return ls; var fa=fullAsk(raw); if(fa) return fa; var cq=compareAsk(raw); if(cq) return cq; var rv=reviewAsk(raw); if(rv) return rv }   // «сравни гречку и рис», «где больше кальция: в X или Y» (27.11.2026)
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var wh=whereAsk(raw); if(wh) return wh }   // «где много железа» — обычные источники из словаря, числа из базы
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var sw=swapAsk(raw); if(sw) return sw }   // «чем заменить муку в сырниках» — замена из справочника
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var tq=tipAsk(raw); if(tq) return tq }   // «когда солить рис» — кулинарный приём
@@ -5852,6 +5935,7 @@ var MealBot=(function(){
     if(a[0]==='cancelPhrase'){cancelPhrase(chat,S,a[1]);return}
     if(a[0]==='go'){ helpOpen(a[1]); return }
     if(a[0]==='cmpshare'){ cmpShare(a[1]); return }
+    if(a[0]==='cmpfull'){ cmpFull(a[1]); return }   // «Открыть таблицу» — полный состав на отдельном листе (05.12.2026)
     if(a[0]==='jrreport'){ rvReport(a[1],a[2]); return }   // «Отчёт за период» под обзором — отчёт журнала на эти даты   // таблица сравнения — «Поделиться» (CSV)
     if(a[0]==='act'&&a[1]==='day'){ actTap(S,a); return }
     if(a[0]==='help'){ var he=helpEntry(a[1]); if(!he) return; chat.msgs.push({id:'m'+(++chat.seq),who:'me',kind:'text',text:label,tapped:1}); botSay(helpReply(he),260); return }
