@@ -2540,6 +2540,7 @@ var MealBot=(function(){
   /* «творог 5%», «кефир 2,5%»: жирность в названии (05.12.2026, снимок Астамура «творога 5% и 10%»).
      cmpPct — число процентов в тексте; cmpKinds — какие проценты этого продукта есть в базе (названия начинаются с того же слова) */
   var CMP_PCT=/(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*%/;
+  var CMP_DRY=/сух\S*\s+веществ|(?:^|[^н][^е]\s)менее\s/;
   function cmpPct(t){ var m=String(t||'').match(CMP_PCT); return m?parseFloat(m[1].replace(',','.')):null }
   function cmpPctTxt(x){ return String(x).replace('.',',')+'%' }
   function cmpKinds(t){
@@ -2551,7 +2552,7 @@ var MealBot=(function(){
   function cmpKindsOf(w){
     var st=String(w||'').replace(/(?:ами|ями|ом|ем|ой|ей|ою|ах|ях|а|я|у|ю|ы|и|е)$/,'');
     if(st.length<4) return null;
-    var seen={}, out=[], add=function(n,id,code){ var nn=nrm(n).trim(); if(nn.indexOf(st)!==0||/сух\S*\s+веществ|(?:^|[^н][^е]\s)менее\s/.test(nn)) return; var x=cmpPct(n); if(x==null) return; if(!seen[x]){ seen[x]=1; out.push({x:x,id:id,code:code,n:n}) } };
+    var seen={}, out=[], add=function(n,id,code){ var nn=nrm(n).trim(); if(nn.indexOf(st)!==0||CMP_DRY.test(nn)) return; var x=cmpPct(n); if(x==null) return; if(!seen[x]){ seen[x]=1; out.push({x:x,id:id,code:code,n:n}) } };
     (typeof LIST!=='undefined'?LIST:[]).forEach(function(f){ add(f.n,f.id,null) });
     if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ add(r[1],null,r[0]) });
     return out.sort(function(a,b){ return a.x-b.x });
@@ -2559,7 +2560,7 @@ var MealBot=(function(){
   /* продукт с жирностью: та же жирность — берём; такой нет — «в базе нет, есть …» (miss) */
   function cmpPctFood(t,pf){
     var x=cmpPct(t); if(x==null) return {pf:pf};
-    if(pf&&cmpPct(FOODS[pf.id].n)===x) return {pf:pf};
+    if(pf&&cmpPct(FOODS[pf.id].n)===x&&!CMP_DRY.test(nrm(FOODS[pf.id].n))) return {pf:pf};
     var K=cmpKinds(t); if(!K||!K.length) return {pf:pf};
     var hit=K.filter(function(k){ return k.x===x })[0];
     if(hit){ var id=hit.id||(hit.code&&typeof bindTmp==='function'?bindTmp(hit.code):null);
