@@ -32,7 +32,8 @@ RULES = """TRANSLATION RULES (binding)
 10. Fragments: some strings are pieces that code glues into a sentence (they start or end with a comma, a space or a placeholder), single word forms (a month in genitive like "сентября", one of the Russian plural forms like "дня"/"дней"), or column words. Translate so the piece works in the same position; for plural forms give the form that fits that number category (e.g. "дня" for 2–4 → "days"); add a short note ("plural form", "fragment").
 11. Phrases the person would say to the voice bot (often quoted examples like «съел 200 г творога») — translate as a speaker of that language would naturally say it.
 12. note: empty in most cases. Write a short English note only when a developer will need to change code for this language: plural or gender handling, a dropped placeholder, word order that the code assembles, a term with no good equivalent.
-13. Return every input id exactly once, in the same order, with all three languages."""
+13. The same Russian string can be used in several places (see where). Choose the meaning that fits most of them; if another place clearly needs a different word, mention it in note.
+14. Return every input id exactly once, in the same order, with all three languages."""
 
 ITEM_SCHEMA = {"type": "object", "properties": {"id": {"type": "string"}, "en": {"type": "string"}, "de": {"type": "string"},
                                                 "es": {"type": "string"}, "note": {"type": "string"}},
@@ -48,9 +49,10 @@ PH = re.compile(r"\{[^{}]*\}")
 
 
 def where(s):
-    kind = s["kind"][0] if s["kind"] else ""
-    ctx = (s["ctx"][0] if s["ctx"] else "")[:60]
-    return " · ".join(x for x in ["/".join(s["apps"]), kind, ctx] if x)
+    n = len(s["where"])
+    kinds = "; ".join(s["kind"][:2])
+    ctx = "; ".join(c[:50] for c in s["ctx"][:2])
+    return " · ".join(x for x in ["/".join(s["apps"]), f"{n} places" if n > 1 else "", kinds, ctx] if x)
 
 
 def write(path, reqs):
