@@ -1,6 +1,6 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-05.2",
+  "revision": "2026-12-05.3",
   "updated": "2026-12-05",
   "libraries": {
     "bls": {
@@ -146,30 +146,30 @@
     "uzbek2": {
       "version": "1.10.5",
       "deliveryRevision": "1.10.5-meal23.2",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/731c22a2a2b81c4c1823635c8109b7ec181e1159/data/uzbek-recipes-1.10.5-meal23.2.json.gz",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/c5fe2af25dd0cbb40b43027de67aa2b6e9026e99/data/uzbek-recipes-1.10.5-meal23.2.json.gz",
       "encoding": "gzip",
-      "bytes": 6051021,
-      "sha256": "6aba7fa5e901e3f9f6adf1fff74bdc36b56f213f1085420c6718a4a10344c82a",
+      "bytes": 6019463,
+      "sha256": "252c9ee33f7f9d8e1e0c4dbae359ba15d3b21509a75904ea4d237be5c3f65638",
       "foodCount": 60,
       "firstReader": "Happy Meal 34.61 and later (partial sums «неполные данные»); older releases keep uzbek 1.10.4",
       "notes": "README.md, section 1.10.5"
     },
     "home2": {
       "version": "1.3",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/731c22a2a2b81c4c1823635c8109b7ec181e1159/data/home-1.3.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/c5fe2af25dd0cbb40b43027de67aa2b6e9026e99/data/home-1.3.json",
       "encoding": "json",
-      "bytes": 13913,
-      "sha256": "ff7681168868fc82f4889de8dd7997fa0271cf5017979c8fb7be9f1463cb8475",
+      "bytes": 13820,
+      "sha256": "93b790190850e00f66a208412a64a48d584d3fd2c4441fda2209866db18ef59d",
       "foodCount": 13,
       "notes": "data/HOME.md",
       "firstReader": "Happy Meal 34.61 and later (m[code].pt — «неполные данные»); older releases keep home 1.2"
     },
     "desserts3": {
       "version": "1.3.0",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/731c22a2a2b81c4c1823635c8109b7ec181e1159/data/desserts-1.3.json.gz",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/c5fe2af25dd0cbb40b43027de67aa2b6e9026e99/data/desserts-1.3.json.gz",
       "encoding": "gzip",
-      "bytes": 2001417,
-      "sha256": "b765910e1c85dd350c3d6fec592a111fab6d33a0de6bf55ae3df77984d725706",
+      "bytes": 1998729,
+      "sha256": "cb6171126c4a844f585362c45a03deb39991862aaae2af5310fafd8e6910b185",
       "foodCount": 103,
       "ownCards": 34,
       "collectionMarks": 69,
@@ -181,10 +181,10 @@
     },
     "kav2": {
       "version": "1.1",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/0f83aff46a87ea1892e8974f6a31c8f178e591f8/data/kav-1.1.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/c5fe2af25dd0cbb40b43027de67aa2b6e9026e99/data/kav-1.1.json",
       "encoding": "json",
-      "bytes": 75673,
-      "sha256": "382f7ddfda6174daf840546901d3f912752072c2008903e51f0e9cb0e9073900",
+      "bytes": 75195,
+      "sha256": "a39aec4e8e7546d37fc49f7526179c245b3315c936322480e5488bdf4a60497c",
       "foodCount": 103,
       "notes": "data/KAV.md",
       "firstReader": "Happy Meal 34.61 and later (m[code].pt); older releases keep kav 1.0"
