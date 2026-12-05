@@ -111,9 +111,10 @@ function show(chat,slot,html,ctx){
  chat.busy--;
  var i=chat.msgs.indexOf(slot);if(i<0)return;
  chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};
+ var say=NOTE.length?NOTE.join('. ').replace(/ в \d\d:\d\d/g,'')+'.':'';
  if(slot.turn)outcome(slot.turn,html);
  if(chat===D)ctx.render();
- if(talk)speakThen(spoken(html),listen);
+ if(talk)speakThen(say&&!/<button|data-haiku-ask/.test(html)?say:spoken(html),listen);
 }
 /* ── разговор голосом ── */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition, talk=false, rec=null, quiet=0, btn=null;
@@ -124,22 +125,28 @@ function spoken(html){
  if(!t&&/data-food-receipt/.test(html))t='Записал.';
  return t.slice(0,320);
 }
+var heard=false;   // голос телефона хоть раз зазвучал (onstart) — иначе подскажем про беззвучный режим
+function ruVoice(){try{var v=speechSynthesis.getVoices();return v.filter(function(x){return /^ru/i.test(x.lang)})[0]||null}catch(e){return null}}
 function speakThen(text,next){
  if(!text||!window.speechSynthesis){next&&next();return}
- try{speechSynthesis.cancel()}catch(e){}
- var u=new SpeechSynthesisUtterance(text),done=false;u.lang='ru-RU';
+ try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}   // cancel прямо перед speak на iOS иногда глушит фразу
+ var u=new SpeechSynthesisUtterance(text),done=false,started=false;u.lang='ru-RU';var v=ruVoice();if(v)u.voice=v;
  var fin=function(){if(done)return;done=true;next&&next()};
+ u.onstart=function(){started=true;heard=true};
  u.onend=fin;u.onerror=fin;setTimeout(fin,Math.min(20000,1500+text.length*90));   // iOS иногда не присылает onend
+ setTimeout(function(){if(!started&&!heard&&talk)note('Не слышно голоса? Проверь беззвучный режим (переключатель сбоку iPhone) и громкость. Голос — это озвучка самого телефона, не Haiku.')},3000);
  try{speechSynthesis.speak(u)}catch(e){fin()}
 }
-function setTalk(on,note){
+function note(t){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(t)+'</p>'});(CTX||DEF()).render()}
+var NOSR='Распознавание речи в этом окне недоступно. На iPhone открой amurio.app/try/meal-haiku/ в Safari (не с иконки на экране «Домой») и проверь, что включена Диктовка: Настройки → Основные → Клавиатура → Диктовка.';
+function setTalk(on,msg){
  talk=on;quiet=0;
  if(btn)btn.textContent=on?'Стоп':'Голосом';
- if(!on){try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}
-  if(note){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(note)+'</p>'});(CTX||DEF()).render()}}
+ if(!on){try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}if(msg)note(msg)}
 }
 function listen(){
- if(!talk||!SR||rec)return;
+ if(!talk||rec)return;
+ if(!SR){setTalk(false,NOSR);return}
  var r=new SR(),got=false;rec=r;r.lang='ru-RU';r.interimResults=false;r.maxAlternatives=1;
  if(btn)btn.textContent='Слушаю… Стоп';
  r.onresult=function(e){
@@ -149,21 +156,30 @@ function listen(){
   var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
   CTX=CTX||DEF();turn(chat,t,CTX,m);
  };
- r.onerror=function(e){if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed')){rec=null;setTalk(false,'Нет доступа к микрофону или распознаванию речи: разреши их Safari в настройках телефона.')}};
+ r.onerror=function(e){var c=e&&e.error;
+  if(c==='not-allowed')setTalk(false,'Нет доступа к микрофону: разреши его для amurio.app (Safari → значок «аА» в адресной строке → Настройки веб-сайта → Микрофон).');
+  else if(c==='service-not-allowed')setTalk(false,NOSR);
+  else if(c==='audio-capture')setTalk(false,'Микрофон занят или не найден.')};
  r.onend=function(){rec=null;if(!talk||got)return;if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else listen()};
  try{r.start()}catch(e){rec=null;setTalk(false,'Не получилось включить микрофон.')}
 }
 function DEF(){return {render:renderChat,respond:respond}}
+/* начать разговор — только прямо из нажатия: iOS разрешает голос и микрофон лишь от касания */
+function startTalk(){
+ if(talk){setTalk(false,'Разговор голосом выключен.');return}
+ CTX=CTX||DEF();
+ if(!SR){note(NOSR);return}
+ setTalk(true);
+ note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить.');
+ speakThen('Слушаю.',listen);
+}
 function addButton(){
  var clear=document.getElementById('chatClear');if(!clear||btn)return;
  btn=document.createElement('button');btn.type='button';btn.className='mini';btn.id='haikuTalk';btn.textContent='Голосом';
- if(!SR){btn.disabled=true;btn.title='Этот браузер не умеет распознавать речь'}
- btn.addEventListener('click',function(){
-  if(talk){setTalk(false);return}
-  setTalk(true);
-  speakThen('Слушаю.',listen);   // первый звук — в нажатии: iOS разрешает голос только после касания
- });
+ btn.addEventListener('click',startTalk);
  clear.insertAdjacentElement('afterend',btn);
+ /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
+ if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(window.MealBot&&MealBot.on&&MealBot.on()&&D&&D.kind==='meal')startTalk();else orig()}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
 async function turn(chat,text,ctx,m){
