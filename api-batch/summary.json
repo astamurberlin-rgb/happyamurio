@@ -3,6 +3,7 @@
   "bot-cases": 0.649,
   "bot-judge": 0.347,
   "bot-run": 0.013,
+  "cooking-2": 2.171,
   "cooking": 2.806,
   "db-names-1": 7.341,
   "db-names-2": 8.95,
@@ -15,6 +16,7 @@
   "tr-review": 7.085,
   "fix1": 0.679,
   "gap1": 0.024,
+  "gap2": 0.829,
   "glossary": 0.653,
   "glossary2": 0.615,
   "pilot": 0.144,
@@ -196,18 +198,18 @@
   "cards": 286,
   "sources": 522,
   "broken": 8,
-  "issues": 858,
+  "issues": 53,
   "issue_kinds": [
    [
-    "нет",
-    858
+    "числа",
+    53
    ]
   ],
   "example": {
    "ru": "Готовую квашеную капусту держи в холодильнике в плотно закрытой банке, под рассолом. Так она хранится несколько месяцев: об этом пишут Национальный центр домашних заготовок (США) и Университет штата Колорадо, точного числа дней они не дают. Если сомневаешься, выбрось: по виду и запаху безопасность не определить, напоминает Минздрав Канады.",
-   "en": "",
-   "de": "",
-   "es": ""
+   "en": "Keep finished sauerkraut in the fridge in a tightly closed jar, covered with brine. That way it keeps for several months, according to the National Center for Home Food Preservation (USA) and Colorado State University; they give no exact number of days. If in doubt, throw it out: you can't judge safety by look or smell, Health Canada reminds us.",
+   "de": "Fertiges Sauerkraut gehört in den Kühlschrank, in ein fest verschlossenes Glas, unter Lake. So hält es sich mehrere Monate, schreiben das National Center for Home Food Preservation (USA) und die Colorado State University; eine genaue Tageszahl nennen sie nicht. Im Zweifel wegwerfen: Ob es sicher ist, erkennt man nicht an Aussehen oder Geruch, erinnert das Gesundheitsministerium Kanadas.",
+   "es": "Guarda el chucrut ya hecho en la nevera, en un tarro bien cerrado y cubierto de salmuera. Así aguanta varios meses, según el National Center for Home Food Preservation (EE. UU.) y la Universidad Estatal de Colorado, que no dan un número exacto de días. Si dudas, tíralo: ni el aspecto ni el olor indican si es seguro, recuerda el Ministerio de Sanidad de Canadá."
   }
  },
  "technique": {
@@ -368,5 +370,5 @@
    ]
   ]
  },
- "cost_total": 47.72
+ "cost_total": 50.72
 }

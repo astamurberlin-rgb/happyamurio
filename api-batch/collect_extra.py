@@ -224,6 +224,7 @@ def cooking():
             if ref:
                 got[tuple(ref)] = it
     NUM = re.compile(r"\d+(?:[.,]\d+)?")
+    overrides = json.load(open(f"{OUT}/cooking/overrides.json", encoding="utf-8")) if os.path.exists(f"{OUT}/cooking/overrides.json") else {}
     issues, out = [], {}
     for lang in ("en", "de", "es"):
         cards, sources = [], []
@@ -239,6 +240,10 @@ def cooking():
                 issues.append([lang, c["id"], "кириллица"])
             elif nums_ru != nums_tr:
                 issues.append([lang, c["id"], f"числа {nums_ru} → {nums_tr}"])
+            ov = (overrides.get(lang) or {}).get(c["id"])
+            if ov and ov[0] in t:   # ручная правка длины (05.12.2026): переживает пересборку
+                t = t.replace(ov[0], ov[1])
+                issues[:] = [i for i in issues if not (i[0] == lang and i[1] == c["id"] and "длиннее" in i[2])]
             cards.append({"id": c["id"], "answer": t})
         for x in src["sources"]:
             t = (got.get(("source", x["id"])) or {}).get(lang, "").strip() if CYR.search(x["title"]) else x["title"]

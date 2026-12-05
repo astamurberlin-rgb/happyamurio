@@ -5,1147 +5,1147 @@
  "cards": [
   {
    "id": "tip-kvashenaya-kapusta-hranit",
-   "answer": ""
+   "answer": "Keep finished sauerkraut in the fridge in a tightly closed jar, covered with brine. That way it keeps for several months, according to the National Center for Home Food Preservation (USA) and Colorado State University; they give no exact number of days. If in doubt, throw it out: you can't judge safety by look or smell, Health Canada reminds us."
   },
   {
    "id": "tip-botulizm",
-   "answer": ""
+   "answer": "If you don't know how home-canned food was made, or the jar has bulged, throw it out and don't taste it. For home-canned tomatoes and low-acid foods, the CDC (USA) advises boiling the contents for 10 minutes below 1000 feet above sea level, adding 1 minute for every additional 1000 feet. Rospotrebnadzor advises boiling home preserves in a water bath for 15–20 minutes."
   },
   {
    "id": "tip-griby-zakatka",
-   "answer": ""
+   "answer": "Rospotrebnadzor advises against sealing mushrooms in airtight jars at home: botulism can develop in them. Salt or pickle them without sealing and keep them cold. In the USA there's a tested recipe for pickled mushrooms in jars: store-bought button mushrooms, 5% vinegar strictly as the recipe says, and boiling the jars for 20 minutes or longer."
   },
   {
    "id": "tip-zasol-isportilos",
-   "answer": ""
+   "answer": "A flat white film on brine can be yeast. On sauerkraut, this film is skimmed off. If there's mould on the vegetables or brine, throw out the whole batch. Do the same if the cucumbers have gone soft, slimy or smell bad. Don't taste a suspicious batch."
   },
   {
    "id": "tip-zasol-sol",
-   "answer": ""
+   "answer": "For salting and fermenting, use salt without additives: coarse rock salt or special canning salt. Anti-caking agents make the brine cloudy. Sources differ on iodine: the University of Minnesota advises non-iodized salt, but in a sauerkraut experiment iodized salt didn't hinder fermentation."
   },
   {
    "id": "tip-kapusta-kvashenie",
-   "answer": ""
+   "answer": "For sauerkraut, use 2–2.5% salt by weight: 20–25 g per kilogram of shredded cabbage. One source says it ferments at 20–22 °C for about 1–2 weeks; another says 3–4 weeks at 21–24 °C, and 5–6 weeks somewhere cooler, at 16–18 °C. Above 24 °C the cabbage turns soft."
   },
   {
    "id": "tip-ogurcy-zasol",
-   "answer": ""
+   "answer": "For fermenting, follow a tested recipe in full. In the US National Center for Home Food Preservation's recipe, cucumbers ferment for 3–4 weeks at 70–75 °F. Make the brine as the recipe says. For a quick version, Oregon State University pours a vinegar brine over cucumbers and keeps them in the fridge 1–3 days, to taste. Store them in the fridge."
   },
   {
    "id": "tip-marinad-ovoshchi",
-   "answer": ""
+   "answer": "In a marinade, stick to the recipe: use vinegar of the stated strength (5% in tested American recipes), don't reduce the vinegar or water, and don't dilute beyond the recipe. Acidity determines whether the preserve is safe. Salt in a vinegar marinade affects flavour and can be reduced. In fermented vegetables, don't reduce the salt."
   },
   {
    "id": "tip-ryba-zasol",
-   "answer": ""
+   "answer": "For lightly salted or marinated fish, use fish the supplier has prepared to be eaten without cooking. Salting or marinating alone doesn't protect against parasites. If the package has cooking instructions or you're not sure the fish can be eaten raw, cook it."
   },
   {
    "id": "tip-marinad-myaso",
-   "answer": ""
+   "answer": "Marinate meat and chicken in the fridge, not on the counter. Don't use a marinade that held raw meat as a sauce; if needed, bring it to the boil. Better to set aside some marinade for the sauce beforehand."
   },
   {
    "id": "tip-sol-sup",
-   "answer": ""
+   "answer": "It's safer to salt soup and broth at the end, a few minutes before it's done: liquid boils off, and salting at the start makes it easy to oversalt. You can also salt at the start, then taste at the end and add more. If you're cooking chicken for the meat rather than the broth, salt it right away."
   },
   {
    "id": "tip-ovoshchi-sup",
-   "answer": ""
+   "answer": "Add vegetables to the boiling broth so everything is done at the same time: what takes longest goes in first. Grains and pulses before the potatoes, then diced potatoes and carrots, shredded winter cabbage 10–15 minutes before the end if your recipe says so, sautéed onion and carrot near the end, herbs just before serving."
   },
   {
    "id": "tip-voda-myaso",
-   "answer": ""
+   "answer": "For broth, cover meat and bones with cold water and heat slowly: the broth comes out richer and clearer. If you want juicy boiled meat and the broth doesn't matter, put the meat into boiling water."
   },
   {
    "id": "tip-pena",
-   "answer": ""
+   "answer": "Skim the foam with a skimmer as soon as the broth comes to the boil, then whenever it appears: most of it forms in the first hour. That keeps the broth clearer. Once it boils, turn the heat down so it doesn't boil hard."
   },
   {
    "id": "tip-prozrachnyj",
-   "answer": ""
+   "answer": "For a clear broth: cover the meat with cold water, bring it to the boil slowly, skim the foam and cook so the broth 'smiles' — barely trembling, not boiling. Strain it at the end. Hard boiling, starting in hot water and unskimmed foam make it cloudy."
   },
   {
    "id": "tip-ulybaetsya",
-   "answer": ""
+   "answer": "'The broth is smiling' means it isn't boiling but barely simmering: the surface trembles slightly and small bubbles occasionally rise from the bottom. That's about 85 °C. Bring it to the boil, then immediately lower the heat to this point. A hard boil makes the broth cloudy."
   },
   {
    "id": "tip-bulon-svetlyj",
-   "answer": ""
+   "answer": "Light stock: don't roast the bones, blanch them — cover with cold water, bring to the boil, drain and rinse the bones. Then cover them with cold water again and add onion, leek and celery. Simmer 3–4 hours per a British recipe or 6–8 per a chefs' textbook, on heat that keeps the stock 'smiling' — barely trembling, not boiling. Skim the foam; don't salt."
   },
   {
    "id": "tip-bulon-kosti",
-   "answer": ""
+   "answer": "For brown stock, don't wash the bones; roast them for about an hour at 190–200 °C. Cover with cold water, add carrot, onion, celery and herbs. Simmer on low heat 4–6 hours per a British recipe or 6–8 hours per a textbook. Skim the foam and don't salt. For light stock, cover the bones with cold water, bring to the boil, drain and rinse the bones."
   },
   {
    "id": "tip-demiglas",
-   "answer": ""
+   "answer": "Demi-glace is brown stock from beef or veal bones reduced by about half: the base for meat sauces. For the classic version, mix brown stock and espagnole sauce in equal parts, then reduce by half. Reduce even further, to a syrup, and you get glace (glace de viande): 1–2 cups from 4 l of stock, which takes 8–12 hours on very low heat."
   },
   {
    "id": "tip-bulon-tajskij",
-   "answer": ""
+   "answer": "Thai broth is usually made with pork bones, neck or backbone. Cover the bones with cold water, bring to the boil and skim the foam. Then add garlic, coriander root, white pepper, daikon or onion and simmer on low heat for about 2 hours. It's used for the spicy soup leng saeb: broth with lime, chilli, fish sauce and coriander."
   },
   {
    "id": "tip-blansh",
-   "answer": ""
+   "answer": "Blanching means putting vegetables in boiling water briefly — time it from when the water boils again — then straight into ice water for the same time. Use about 8 l of water per 1 kg of vegetables. Broccoli, cauliflower, green beans: 3 minutes; spinach and greens: 2; peas: 1.5–2.5; asparagus: 2–4. Steaming takes 1.5 times longer."
   },
   {
    "id": "tip-tushit",
-   "answer": ""
+   "answer": "To braise meat: brown the pieces to a dark crust, add stock or water to about halfway up the meat, bring to the boil, cover and keep on low heat or in the oven at 175 °C until tender — usually 1.5–3 hours. If the liquid cooks away, top it up."
   },
   {
    "id": "tip-konvekciya",
-   "answer": ""
+   "answer": "With convection (fan), set the temperature about 15 °C lower than the recipe says and check for doneness earlier, when 20–25% of the time is still left. KitchenAid advises baking sponge cake, cupcakes and custard in the regular mode: the airflow dries them out and can blow runny batter around."
   },
   {
    "id": "tip-biskvit-opal",
-   "answer": ""
+   "answer": "Most often a sponge cake sinks because it's underbaked: check with a skewer in the centre. Other causes: opening the oven too early (cold air), too much baking powder, an oven hotter or cooler than needed, overbeaten batter, or the wrong pan size."
   },
   {
    "id": "tip-rukav",
-   "answer": ""
+   "answer": "Shake a tablespoon of flour in the roasting bag so it doesn't burst, and cut a few slits on top for steam. Oven: max 200 °C, or as the package says. For a whole chicken, check the temperature in the thickest part of the breast, the inner thigh and wing. US agencies say 74 °C, Health Canada 82 °C; for poultry parts, both say 74 °C."
   },
   {
    "id": "fry-maslo-k",
-   "answer": ""
+   "answer": "For frying and deep-frying, use refined vegetable oil: corn, peanut or sunflower. It only starts to smoke above 200 °C, and frying is done at lower temperatures. If the oil smokes, it's overheated: turn off the burner and let it cool."
   },
   {
    "id": "fry-temp-k",
-   "answer": ""
+   "answer": "Sources differ slightly. America's Test Kitchen: heat deep-frying oil to 175–190 °C. University of Oklahoma: usually 165–190 °C, with 175 °C a handy starting point. Food cools the oil, so fry in small batches and let the oil heat up again between them."
   },
   {
    "id": "zapek-zapekanka",
-   "answer": ""
+   "answer": "Bake a casserole until the centre reaches 74 °C: this rule applies to all casseroles, with or without meat. Time depends on the recipe and the dish, so measure with a thermometer in the middle."
   },
   {
    "id": "zapek-kurica",
-   "answer": ""
+   "answer": "Roast a whole unstuffed chicken at 177 °C. US guidance: 3–4 lb bird, 1¼–1½ hours; 5–7 lb, 2–2¼ hours. Check the temperature in the thickest part of the breast, the inner thigh and wing. For a whole bird the US says 74 °C, Health Canada 82 °C. For poultry parts and the centre of the stuffing, both say 74 °C."
   },
   {
    "id": "zapek-svinina",
-   "answer": ""
+   "answer": "Roast a 2–5 lb pork loin at 177 °C, about 20 minutes per pound. A ½–1½ lb tenderloin: 218–232 °C, 20–27 minutes in total. Check the internal temperature. For a whole cut the US says 63 °C plus 3 minutes' rest, Health Canada 71 °C."
   },
   {
    "id": "zapek-ryba",
-   "answer": ""
+   "answer": "For baking, use North Carolina State University's guide: 10 minutes per inch of thickness at the thickest part of the fish, at 450 °F. In sauce or foil, add 5 minutes; cook frozen fish twice as long. Check the internal temperature. US agencies say 63 °C, Health Canada 70 °C."
   },
   {
    "id": "zapek-kartofel",
-   "answer": ""
+   "answer": "Bake whole potatoes at 200 °C: about 45 minutes for medium ones, about an hour for large. Wedges at 220 °C: 30–45 minutes. They're done when a knife goes in easily."
   },
   {
    "id": "zapek-ovoshchi",
-   "answer": ""
+   "answer": "Roast vegetables at 220 °C (425 °F). Courgettes and peppers: 10–20 minutes; cauliflower and Brussels sprouts: 15–25; squash: 20–60 (depending on the cut); onions: 30–45."
   },
   {
    "id": "zapek-hleb",
-   "answer": ""
+   "answer": "Check bread for doneness with a thermometer in the middle. According to King Arthur, almost any bread is done at 88 °C. ThermoWorks (citing America's Test Kitchen) advises 93–99 °C for lean bread, and less for enriched bread."
   },
   {
    "id": "grechka",
-   "answer": ""
+   "answer": "Simmer buckwheat for about 20 minutes on low heat with the lid on. Use twice as much water as groats: two cups of water per cup of buckwheat."
   },
   {
    "id": "ris",
-   "answer": ""
+   "answer": "Simmer white rice for 15–20 minutes on low heat with the lid on, using twice as much water as rice. Brown rice takes longer: 25–45 minutes, or up to an hour according to other sources; check the package."
   },
   {
    "id": "psheno",
-   "answer": ""
+   "answer": "Cook millet for 20–25 minutes in three times its volume of water, or for 25–35 minutes in two and a half times its volume."
   },
   {
    "id": "bulgur",
-   "answer": ""
+   "answer": "Cook bulgur for 10–12 minutes, or 5 according to other sources, with twice as much water as bulgur. You can skip cooking: pour over 1.5 times as much boiling water and leave covered for 20 minutes. Or pour over 3 times as much boiling water, leave for 30–60 minutes and drain off the excess."
   },
   {
    "id": "perlovka",
-   "answer": ""
+   "answer": "Cook pearl barley for 45–60 minutes. Use three times as much water as barley."
   },
   {
    "id": "kinoa",
-   "answer": ""
+   "answer": "Rinse quinoa first, then cook it for 15–20 minutes. Use twice as much water as quinoa."
   },
   {
    "id": "chechevica",
-   "answer": ""
+   "answer": "Lentils don't need soaking; add salt at the end. Red lentils cook fastest and fall apart: 5–10 minutes, or about 25 according to other sources. Green, brown, French and black (beluga) lentils hold their shape: 25–30 minutes, or 35–45 according to other sources."
   },
   {
    "id": "nut",
-   "answer": ""
+   "answer": "Soak chickpeas for 6–8 hours or overnight in the fridge, then drain off the water. Cook until tender: 30–60 minutes according to some sources, 1.5–2 hours according to others — taste to check."
   },
   {
    "id": "fasol-krasnaya",
-   "answer": ""
+   "answer": "Soak dried red kidney beans overnight in the fridge, 6–8 hours, in 3–5 cups of cold water per cup of beans. Drain, rinse, cover with fresh water in a pot, bring to a rolling boil and boil at least 30 minutes: this destroys the lectin that's harmful in raw beans. Then lower the heat and simmer until soft; check after an hour: they should mash easily with a fork. Canned beans are already cooked."
   },
   {
    "id": "fasol-chernaya",
-   "answer": ""
+   "answer": "Soak black beans for 6–8 hours or overnight. Drain the soaking water and cook them in fresh water. Boil hard for the first 30 minutes, then lower the heat. Total cooking time is 1–1.5 hours, or up to 2 hours according to other sources."
   },
   {
    "id": "fasol-belaya",
-   "answer": ""
+   "answer": "Soak white beans for 6–8 hours or overnight. Drain the soaking water and cook them in fresh water. Boil hard for the first 30 minutes, then lower the heat. Small ones take 1.5–2 hours in total (1–1.5 according to other sources), large ones 45–60 minutes."
   },
   {
    "id": "fasol-pinto",
-   "answer": ""
+   "answer": "Soak pinto beans for 6–8 hours or overnight. Drain the soaking water and cook them in fresh water. Boil hard for the first 30 minutes, then lower the heat. Total cooking time is 1.5–2 hours, or 1–1.5 according to other sources."
   },
   {
    "id": "fasol-lima",
-   "answer": ""
+   "answer": "Soak lima beans overnight. Drain the soaking water and cook them in fresh water. Boil hard for the first 30 minutes, then lower the heat. Large ones cook about an hour in total (other sources say up to 1.5 hours), small ones 45–60 minutes."
   },
   {
    "id": "fasol",
-   "answer": ""
+   "answer": "Soak dried beans overnight in the fridge, 6–8 hours, with 3–5 cups of cold water per cup of beans. Drain, rinse, cover with fresh water in a pot, bring to a rolling boil and boil at least 30 minutes: this destroys lectin, harmful in raw beans, especially red ones. Then lower the heat and simmer until tender. Check after an hour: they mash easily with a fork. Canned beans are already cooked."
   },
   {
    "id": "vigna",
-   "answer": ""
+   "answer": "Black-eyed peas don't need soaking. Cook them for 30 minutes to an hour, until tender."
   },
   {
    "id": "gorokh",
-   "answer": ""
+   "answer": "Split peas don't need soaking: cook them 35–40 minutes, other sources say up to an hour; they break down. Whole dried peas are soaked like beans and cooked longer, until tender."
   },
   {
    "id": "mash",
-   "answer": ""
+   "answer": "You can skip soaking mung beans; soaked ones cook faster. Cook them 30–40 minutes, other sources say about an hour, until the beans start to burst."
   },
   {
    "id": "soya",
-   "answer": ""
+   "answer": "Soybeans must be soaked 6–8 hours or overnight, preferably in the fridge: soy ferments quickly. Quick soaking doesn't work well with them. They take a long time to cook: from 3 hours, other sources say 5–6, skimming off the grey foam and topping up the water."
   },
   {
    "id": "boby",
-   "answer": ""
+   "answer": "Dried broad beans (fava) are usually soaked overnight, after which you can peel off the skins; some producers say soaking isn't needed, so check the packet. Cook them 40–45 minutes, other sources say 1.5–2 hours; they fall apart as they cook."
   },
   {
    "id": "yaica",
-   "answer": ""
+   "answer": "There are two ways to hard-boil eggs. Start in cold water, bring to a boil, take off the heat and leave covered: medium eggs 9 minutes, large 12, extra-large 15. For large eggs from the fridge put into boiling water, Food Network gives 12 minutes at a gentle boil, Milk Street 12½–13 minutes. Then straight into ice water: Milk Street suggests 3 minutes, Food Network 10."
   },
   {
    "id": "farsh",
-   "answer": ""
+   "answer": "Patties and anything made from ground beef or pork are done at 71 °C inside. From ground chicken or turkey, 74 °C."
   },
   {
    "id": "bulon-kurinyj",
-   "answer": ""
+   "answer": "Simmer chicken broth over low heat so it 'smiles' – barely trembling, not boiling – and skim off the foam. With a whole chicken: 1–1.5 hours after it comes to the boil, longer for a farm hen. With bones only: 2 hours per James Beard's recipe, or 3–4 hours per Rouxbe."
   },
   {
    "id": "kurica-varka",
-   "answer": ""
+   "answer": "Once it boils, lower the heat. As a guide: breast fillet 15–20 minutes, bone-in breast 20–30 minutes, whole chicken about 1–1.5 hours depending on size. For a whole bird, the US gives 74 °C inside, Health Canada 82 °C. For chicken pieces, both agencies give 74 °C. For broth, start with cold water."
   },
   {
    "id": "yazyk",
-   "answer": ""
+   "answer": "Beef tongue is cooked 2–4 hours, until a knife goes in easily; a 1–1.5 kg tongue takes about 2.5–3 hours. Skim off the foam. Right after cooking, put it in cold water for a few minutes and peel off the skin while it's hot."
   },
   {
    "id": "govyadina-varka",
-   "answer": ""
+   "answer": "Simmer beef over low heat and skim off the foam: in pieces 1–1.5 hours, a whole piece about 2 hours, a large piece over 2 kg up to 4 hours. It's done when tender. For stock, start the meat in cold water."
   },
   {
    "id": "krevetki",
-   "answer": ""
+   "answer": "Check the package to see whether the shrimp are raw or cooked-frozen. Raw shells can be reddish. Boil raw ones in salted water until the flesh is firm, opaque and pearly, as the FDA advises. Prepare cooked-frozen ones following the package instructions."
   },
   {
    "id": "kalmary",
-   "answer": ""
+   "answer": "Put cleaned squid into boiling salted water for 1–2 minutes, until it turns white. Any longer and it gets tough and rubbery. There's also a long method: stew it for 30 minutes or more, and it softens again."
   },
   {
    "id": "kukuruza",
-   "answer": ""
+   "answer": "Sources differ. Husked sweet corn is boiled 2–5 minutes (Healthline) or 5–7 (Fine Dining Lovers). Regular young corn: 15 minutes (VkusVill) or 20–30 covered (AiF); mature corn: 40 minutes or longer. Better not to salt the water: the kernels get tougher."
   },
   {
    "id": "kurica",
-   "answer": ""
+   "answer": "Chicken and turkey are done at 74 °C inside: measure with a thermometer at the thickest part. Under Canadian guidelines, a whole bird is cooked to 82 °C."
   },
   {
    "id": "govyadina",
-   "answer": ""
+   "answer": "A piece of beef is safe from 63 °C inside, then let it rest for 3 minutes — that's medium-rare. Medium is 71 °C, well done is 77 °C."
   },
   {
    "id": "svinina",
-   "answer": ""
+   "answer": "A piece of pork is done at 63 °C inside plus 3 minutes of rest under US guidelines, or at 71 °C under Canadian ones. Ground pork and patties: 71 °C."
   },
   {
    "id": "ryba",
-   "answer": ""
+   "answer": "Fish is done when the flesh turns opaque and flakes easily with a fork. Inside: 63 °C under US guidelines; Canadian ones recommend 70 °C."
   },
   {
    "id": "ovsyanka",
-   "answer": ""
+   "answer": "Rolled oats cook in about 5 minutes with twice as much liquid; for very soft porridge, up to 15 minutes and three times as much liquid. Quick oats: 1 minute."
   },
   {
    "id": "makarony",
-   "answer": ""
+   "answer": "About a litre of water per 100 g of pasta. The time depends a lot on the shape, so check the package."
   },
   {
    "id": "kartofel",
-   "answer": ""
+   "answer": "According to Montana State University, put 1–2-inch potato cubes into boiling water and cook 20–30 minutes, whole potatoes 30–40 minutes. For mash from small cubes you can start in cold water. Oregon State University's recipe gives about 15 minutes after boiling. Check tenderness with a fork."
   },
   {
    "id": "brokkoli",
-   "answer": ""
+   "answer": "Boil broccoli florets in boiling water for 4–6 minutes, frozen ones 5–10. Steamed: 5–6 minutes. In the oven: 15–18 minutes at 220 °C or about 20 at 245 °C."
   },
   {
    "id": "morkov",
-   "answer": ""
+   "answer": "Boil carrot rounds in boiling water for 5–10 minutes; other sources say 12–15. Whole carrots take about 20 minutes. Steamed rounds take 4–8 minutes. In the oven: 20–30 minutes at 200 °C, or about 30 at 245 °C."
   },
   {
    "id": "svekla",
-   "answer": ""
+   "answer": "Boil or steam whole beetroot for 25–30 minutes or more; large ones take longer. It's done when a knife goes in easily. Wedges in the oven: 30–40 minutes at 200 °C, or about 30 at 245 °C."
   },
   {
    "id": "mannaya",
-   "answer": ""
+   "answer": "Pour the semolina into boiling milk in a thin stream, whisking all the time, so no lumps form. German recipe: 100 g semolina per litre of milk, bring to the boil and leave covered for 5 minutes (Lecker). Russian one: about 6 level tablespoons per litre, simmer 3–4 minutes on low heat, stirring (Lifehacker)."
   },
   {
    "id": "kuskus",
-   "answer": ""
+   "answer": "Couscous isn't boiled: pour boiling water over it, cover, take it off the heat and fluff it with a fork after 5 minutes. Use as much water as couscous (Food Network, Love and Lemons). Saga uses one and a half times as much water and leaves it 10 minutes. Large 'Israeli' couscous is boiled in salted water like pasta, 7–10 minutes."
   },
   {
    "id": "polenta",
-   "answer": ""
+   "answer": "Pour cornmeal into boiling salted water in a thin stream, whisking. America's Test Kitchen: 4 times as much water as cornmeal, about 30 minutes on the lowest heat, covered, stirring every 5 minutes. Leite's Culinaria: 3.5 times as much water, 25–30 minutes, stirring constantly. Quick polenta: about 15 minutes (Williams-Sonoma) or as on the packet."
   },
   {
    "id": "tip-sol-ris",
-   "answer": ""
+   "answer": "Salt rice at the start: add the salt to the water before the rice goes in, or right after. As the rice cooks, it absorbs the salt and gets evenly seasoned."
   },
   {
    "id": "tip-sol-makarony",
-   "answer": ""
+   "answer": "Salt the water before you put the pasta into the boiling water. Use about 1 l of water per 100 g of pasta. Oldways recommends 10 g of salt per litre, while T—Zh cites a packet example of 7 g per litre."
   },
   {
    "id": "tip-sol-kartofel",
-   "answer": ""
+   "answer": "Salt fried potatoes at the end. Salt draws moisture out of the potatoes: they start to stew, stick together and don't get a crust."
   },
   {
    "id": "tip-sol-griby",
-   "answer": ""
+   "answer": "If you want your mushrooms browned, salt them at the end of frying. Salted early, they can release moisture and brown less well."
   },
   {
    "id": "fry-pozhar",
-   "answer": ""
+   "answer": "If oil catches fire, don't pour water on it! Turn off the heat and cover the pan with a lid, sliding it on from the side. Don't carry the pan or lift the lid until it has cooled. If you can't put it out, get out and call the fire service."
   },
   {
    "id": "fry-slivochnoe",
-   "answer": ""
+   "answer": "Butter burns sooner than vegetable oil: it contains milk protein, which darkens and turns black. Fry with it over medium heat. For high heat use clarified butter (ghee): it has no protein and can take more heat. Food Network also suggests adding a little vegetable oil to the butter."
   },
   {
    "id": "fry-prigoraet",
-   "answer": ""
+   "answer": "If it's burnt outside but raw inside, the heat is too high: the crust is done before the middle. Turn it down to medium. Once thick pieces have a crust, finish them on low heat or in the oven. Food burns faster in butter than in vegetable oil."
   },
   {
    "id": "tip-ne-tushit",
-   "answer": ""
+   "answer": "To fry rather than stew: pat the food dry with a paper towel and put it in well-heated oil in a single layer. If it doesn't all fit, fry in two batches. Don't stir potatoes for the first 4–5 minutes, and salt them at the end."
   },
   {
    "id": "tip-sol-luk",
-   "answer": ""
+   "answer": "When frying onions, salt them right away: salt draws out moisture, so the onions soften and turn golden faster."
   },
   {
    "id": "tip-chesnok",
-   "answer": ""
+   "answer": "Add garlic at the end, when the onions and everything else are almost soft, and keep it on the heat for 30–60 seconds. Finely chopped garlic burns quickly and turns bitter."
   },
   {
    "id": "tip-sol-myaso",
-   "answer": ""
+   "answer": "It's better to salt meat for frying ahead of time, at least 40–45 minutes before (up to a day in the fridge): the salt has time to penetrate. You can also salt it right before frying, but then only the surface gets seasoned. Pat the meat dry before frying."
   },
   {
    "id": "tip-sol-fasol",
-   "answer": ""
+   "answer": "Opinions differ here. America's Test Kitchen recommends soaking beans in salted water (3 tbsp salt per 4 L, 8–24 hours) and then rinsing: the skins turn out softer and burst less. Traditionally, beans are salted when almost cooked, but in Rancho Gordo's experience early salting doesn't ruin them."
   },
   {
    "id": "tip-otdyh-myasa",
-   "answer": ""
+   "answer": "Opinions differ here. In America's Test Kitchen's tests, letting meat rest for 10 minutes means 60% less juice runs out when you slice it. AmazingRibs considers the difference small: what matters more is cooking the meat to the right temperature."
   },
   {
    "id": "tip-promyt-ris",
-   "answer": ""
+   "answer": "You can rinse rice to wash off dust and husks. According to the FDA, rinsing has little effect on the arsenic content of cooked rice. Cooking in excess water and draining it lowers inorganic arsenic. Studies on rinsing and the bioavailable fraction measure a different indicator. In one experiment, stickiness depended on the rice variety."
   },
   {
    "id": "tip-yaica-voda",
-   "answer": ""
+   "answer": "There are two ways to hard-boil eggs. Start in cold water, bring to a boil, take off the heat and leave covered: medium 9 min, large 12, extra-large 15. For large fridge-cold eggs put into boiling water, Food Network gives 12 min at a gentle simmer, Milk Street 12½–13 min. Then straight into ice water: Milk Street says 3 min, Food Network 10."
   },
   {
    "id": "tip-krem-chiz",
-   "answer": ""
+   "answer": "For cream cheese frosting, use full-fat block cream cheese. Soft tub cheese makes a runny frosting. Bring the butter and cheese to room temperature. Don't beat for long. If the frosting is a bit soft, chill it for 10–15 minutes and stir again. Keep the finished frosting in the fridge and check the storage time for your recipe."
   },
   {
    "id": "tip-zavarnoy-krem",
-   "answer": ""
+   "answer": "Once pastry cream made with starch or flour thickens, bring it to a boil and keep it there for about a minute, stirring constantly. Otherwise an enzyme from the yolks will thin it later, a common cause of runny cream. Some recipes need just 20 seconds of boiling. Sieve out lumps. Cool with plastic wrap right on the surface, then refrigerate."
   },
   {
    "id": "tip-ganash-rassloilsya",
-   "answer": ""
+   "answer": "Ganache splits and fat seeps out when it's overheated or has too little liquid. To rescue it: stir in warm water, milk or cream a teaspoon at a time until it's smooth again. You can also blitz it with an immersion blender."
   },
   {
    "id": "tip-ganash",
-   "answer": ""
+   "answer": "Heat the cream until steaming, don't boil it, pour it over chopped chocolate, wait 5 minutes and stir from the center until smooth. Chocolate to cream by weight: dark 1:1 for glaze and soft frosting, 2:1 for truffles and firm filling. Milk and white chocolate need less cream: about 2–3 parts milk chocolate per part cream, white 3–4."
   },
   {
    "id": "tip-maslyanyy-krem-rassloilsya",
-   "answer": ""
+   "answer": "Buttercream is sensitive to temperature. If it curdles into flakes, it's too cold: gently warm the bowl over steam or with a hair dryer and beat again. If it turns runny, it's too warm: put the bowl in the fridge for 5–10 minutes and beat again; repeat if needed. Some recipes chill it for 20 minutes straight away."
   },
   {
    "id": "tip-maslyanyy-krem",
-   "answer": ""
+   "answer": "Simple buttercream is soft butter beaten with icing sugar. Swiss: egg whites and sugar are heated over a water bath to 71 °C, whipped into a meringue and cooled to room temperature. Then soft but cool butter is beaten in piece by piece."
   },
   {
    "id": "tip-slivki-stabil",
-   "answer": ""
+   "answer": "To help whipped cream hold its shape, add gelatine, mascarpone or cream cheese, milk powder or a starch-based cream stabiliser; which is best depends on what the cream is for. And keep it cold: any whipped cream collapses in the warmth."
   },
   {
    "id": "tip-slivki-vzbit",
-   "answer": ""
+   "answer": "For whipping you need cream with at least 30 % fat, ideally 35 % or more. Chill the cream, bowl and whisk beforehand. Lift the whisk: a soft peak bends over. For frosting, whip until the peaks hold their shape. Don't overwhip: the cream turns grainy, then becomes butter. If grainy, fold in a couple of spoonfuls of cold liquid cream by hand; once butter has separated, that won't help."
   },
   {
    "id": "vr-plesen",
-   "answer": ""
+   "answer": "If there's mould on preserves or jam, throw away the whole jar. Scooping off the mould and eating the rest isn't advised: under the film it has already grown deeper."
   },
   {
    "id": "vr-zasaharilos",
-   "answer": ""
+   "answer": "Preserves crystallise from too much sugar, from undissolved sugar stuck to the sides of the pan, and from cooking too long or too slowly. To prevent it: dissolve all the sugar before boiling, wipe the pan sides, and take it off the heat as soon as it's ready. Crystallised preserves are safe to eat."
   },
   {
    "id": "vr-zhidkoe",
-   "answer": ""
+   "answer": "Let the jam stand for at least 12 hours after processing. Some jams take up to 2 weeks to set. If you decide to recook it, work in batches of 4 cups and follow a tested recipe with lemon juice or pectin. To store jam in the cupboard, fill sterile jars, close with new lids and process in boiling water according to the table for your jar size and altitude."
   },
   {
    "id": "vr-pena",
-   "answer": ""
+   "answer": "Skim off the foam with a spoon before filling the jars: it's air bubbles, and they make the preserves cloudy."
   },
   {
    "id": "vr-pektin",
-   "answer": ""
+   "answer": "Tart apples, quince, currants, gooseberries, cranberries and citrus fruit set well on their own: they're high in pectin. Strawberries, cherries, apricots, peaches, blueberries and rhubarb are low in pectin. Add lemon juice, tart apples or store-bought pectin to them."
   },
   {
    "id": "vr-pyatiminutka",
-   "answer": ""
+   "answer": "Five-minute jam: cover the berries with sugar, wait for the juice, bring to the boil and cook for 5 minutes. Take the sugar-to-berry ratio from the recipe. If the filled jar isn't processed, keep it in the fridge and eat it soon. Some also boil it for 5 minutes three times, cooling in between. For cupboard storage, use a tested recipe and process the filled jars as it says."
   },
   {
    "id": "vr-raznica",
-   "answer": ""
+   "answer": "In varenye (Russian preserves), the fruit is whole or in pieces in syrup. Jam is cooked down to a jelly-like thickness, with the fruit in pieces or cooked down. Under the Russian GOST standard, jam must contain at least 35 % fruit; in the EU, from June 2026, at least 45 %."
   },
   {
    "id": "vr-gotovnost",
-   "answer": ""
+   "answer": "Drop some hot preserves onto a cold plate: if the drop doesn't spread and sets, it's ready. With a thermometer: about 104 °C, which is 4–5 °C above the boiling point of water; less at altitude. Finished preserves have almost no foam, and the berries sink to the bottom."
   },
   {
    "id": "vr-sahar",
-   "answer": ""
+   "answer": "Some recipes use 1 kg of sugar per 1 kg of berries. Sugar helps jam thicken and keep longer. For a lower-sugar preserve, use a tested recipe. Special pectin is needed where the recipe calls for it. If you want to replace the sugar, look for a tested recipe that uses a sweetener."
   },
   {
    "id": "vr-zakatka",
-   "answer": ""
+   "answer": "For jam without added pectin following the recipe of the US National Center for Home Food Preservation, take sterilised half-pint or pint jars. Pour in the hot jam, close the jars and process them in boiling water. Up to 1,000 ft above sea level boil 5 minutes, 1,001 to 6,000 ft 10 minutes, above 6,000 ft 15 minutes. For another recipe, follow its timing."
   },
   {
    "id": "vr-hranenie",
-   "answer": ""
+   "answer": "Jam processed in sealed jars from a tested recipe: keep it in a dry, dark, cool place. It keeps its flavour best for up to a year. Put an opened jar in the fridge. For uncooked berry jam, the US National Center for Home Food Preservation gives up to 3 weeks in the fridge; Ohio State University says up to 4 weeks for uncooked jams. In the freezer, both say up to a year."
   },
   {
    "id": "vr-kak",
-   "answer": ""
+   "answer": "For varenye (whole-berry preserves), berries are covered with sugar, usually 1:1, and left overnight to release juice. Then they're cooked in 2–3 rounds: bring to the boil, boil 5 minutes and cool for several hours. That way the berries stay whole. Jam is cooked once, until thick: a drop on a cold plate doesn't spread."
   },
   {
    "id": "tip-shokolad-shvatilsya",
-   "answer": ""
+   "answer": "Chocolate seizes into lumps if water or steam gets into it. It can be saved, but it won't make a glossy glaze any more: use it for a sauce, add it to hot chocolate or drizzle it over a dessert. Stir in boiling water 1 teaspoon at a time, mixing well each time. Or warm cream, melted butter or vegetable oil: about 1 tablespoon per 170 g of chocolate."
   },
   {
    "id": "tip-shokolad-temperirovat",
-   "answer": ""
+   "answer": "Tempering makes chocolate set glossy and snappy. The easiest way is seeding: melt it, then stir in finely chopped solid chocolate bit by bit until it cools to working temperature. Dark 31–32 °C, milk 29–30 °C, white 28–29 °C (Callebaut); Guittard gives 30–31 °C for milk and white. Test: a drop on a knife sets with an even shine within a couple of minutes."
   },
   {
    "id": "tip-shokolad-rastopit",
-   "answer": ""
+   "answer": "Melt chocolate in a bain-marie or the microwave. Bain-marie: the water barely simmers and doesn't touch the bowl; stir until smooth. Microwave: medium power, 15–30 seconds at a time, stirring after each. Keep the bowl and spoon dry: a drop of water makes chocolate seize into lumps. Don't overheat: dark no higher than 45–50 °C, milk and white about 45 °C."
   },
   {
    "id": "tip-shokolad-nalet",
-   "answer": ""
+   "answer": "A white or grey coating on chocolate isn't mould. A smooth grey one comes from heat: cocoa butter has risen to the surface. Dry white specks come from moisture: sugar has crystallised, often after the fridge. You can eat such chocolate and bake with it; only the taste and look change. For glazes and sweets, it has to be melted and tempered again."
   },
   {
    "id": "tip-shokolad-hranit",
-   "answer": ""
+   "answer": "Store chocolate in a cool, dry, dark place away from odours, for example a cupboard. Best is about 15–18 °C; Jessica Gavin advises 13–16 °C. You don't need the fridge: moisture and temperature swings cause a white coating. If you do put it there, wrap it tightly or put it in a closed container."
   },
   {
    "id": "tip-kakao-vmesto-shokolada",
-   "answer": ""
+   "answer": "Yes. For every 30 g of chocolate, melt 1 tablespoon of butter or vegetable oil, stir in 3 tablespoons of unsweetened cocoa and mix to a smooth paste. Then add it to the batter instead of melted chocolate. This replaces unsweetened chocolate: if the recipe calls for dark or sweet chocolate, add sugar to taste."
   },
   {
    "id": "tip-hranit-muku",
-   "answer": ""
+   "answer": "Keep flour in a tightly closed jar or container in a cool, dark place. White flour keeps 6–8 months (University of Kansas) or 10–15 months (Clemson University). Whole-grain and nut flours spoil faster, so they're best kept in the fridge or freezer (King Arthur)."
   },
   {
    "id": "tip-hranit-krupy",
-   "answer": ""
+   "answer": "Keep grains in a tightly closed jar in a dry, cool place. White rice keeps a very long time: 'almost indefinitely' (USA Rice), 1 year (Clemson University), 1–2 years (University of Kansas). Brown rice spoils faster, about 6 months (USA Rice, Clemson); it keeps longer in the fridge or freezer."
   },
   {
    "id": "tip-zhuki",
-   "answer": ""
+   "answer": "Food with bugs is best thrown out. If you'd rather keep it, freezing kills them: put it in the freezer at −18 °C for 4 days (University of Florida) or 3–4 days (University of Oregon); the University of Arkansas advises 7 days. Keep grains and flour in glass or sturdy plastic jars with tight lids: bags and cardboard don't keep insects out."
   },
   {
    "id": "tip-hranit-orehi",
-   "answer": ""
+   "answer": "Nuts go rancid because of their oil, especially in warmth and light. Keep them in a tightly closed jar in the fridge or freezer (University of California, University of Kansas). Food52: a few months in the cupboard, up to six months in the fridge, up to a year in the freezer. Whole nuts keep longer than chopped or roasted ones."
   },
   {
    "id": "tip-obzharit-orehi",
-   "answer": ""
+   "answer": "Toast nuts without oil. A small amount: in a dry pan over medium heat, stirring constantly, 2–5 minutes (America's Test Kitchen). A lot: in the oven at 175 °C in a single layer, 5–10 minutes, shaking them (ATK, University of Nebraska). Take them off as soon as they smell fragrant and turn golden."
   },
   {
    "id": "tip-hranit-specii",
-   "answer": ""
+   "answer": "Keep spices in tightly closed jars in a dark cupboard, away from the stove, sink and dishwasher. They don't spoil, they lose flavour: whole spices keep their taste 3–4 years, ground ones 2–4 years, dried herbs 1–3 years (McCormick, Texas A&M University). If they smell strong and the colour is bright, they're still good."
   },
   {
    "id": "tip-hranit-sahar-sol",
-   "answer": ""
+   "answer": "White sugar and salt barely spoil if kept in a tightly closed container in a dry place; otherwise they clump. Clemson University says 'indefinitely' for both, and McCormick says the same for salt; the University of Kansas gives sugar 2 years. Brown sugar keeps about a year and a half, and only in an airtight jar, otherwise it hardens."
   },
   {
    "id": "tip-promyt-kinoa",
-   "answer": ""
+   "answer": "Rinse quinoa unless the package says it's already rinsed. The grains can carry saponin, which tastes bitter and soapy. Put the quinoa in a fine sieve and rinse it under cold water for about a minute, stirring with your hand, until the water runs clear with no foam."
   },
   {
    "id": "tip-hranit-suhofrukty",
-   "answer": ""
+   "answer": "Keep dried fruit in a tightly closed jar in a cool place, ideally the fridge: about 6 months (Universities of Kansas and Ohio). Clemson University: raisins and prunes 9 months, dried apricots 3 months; once the pack is opened, into the fridge."
   },
   {
    "id": "fry-ryba",
-   "answer": ""
+   "answer": "Pat the fish dry with paper towels. Heat a pan with a thin layer of oil and lay the fish skin-side down, not crowded. Don't move it: once the crust sets, the fish releases from the pan on its own; then flip it. A thick fillet can be finished in the oven after searing."
   },
   {
    "id": "fry-pristaet",
-   "answer": ""
+   "answer": "Food sticks when the pan or oil isn't hot yet, the food is wet, or you start moving it too soon. Heat the pan, add a little oil and let it heat up, and pat the food dry. Add it in batches, not all at once. Don't touch it until a crust forms: then it will release from the bottom on its own."
   },
   {
    "id": "fry-maslo-gotovo",
-   "answer": ""
+   "answer": "Without a thermometer: dip a wooden spoon or chopstick into the oil. If small bubbles rise steadily around it, the oil is ready; if it bubbles hard and spits, it's too hot; no bubbles, it's still cold. Another test: a cube of bread should brown in about a minute, which is around 175–185 °C."
   },
   {
    "id": "fry-maslo-povtor",
-   "answer": ""
+   "answer": "You can reuse deep-frying oil several more times. Let it cool completely, strain it through a fine sieve, seal it in a container and keep it in the fridge. Throw the oil out if its colour or smell has changed, or if it starts to smoke or foam."
   },
   {
    "id": "fry-maslo",
-   "answer": ""
+   "answer": "For frying and deep-frying, use refined vegetable oil: corn, peanut or sunflower. It only starts to smoke above 200 °C, and frying is done at lower temperatures. If the oil starts smoking, it has overheated: turn off the burner and let it cool."
   },
   {
    "id": "fry-temp",
-   "answer": ""
+   "answer": "Sources differ slightly. America's Test Kitchen: heat deep-frying oil to 175–190 °C. University of Oklahoma: usually 165–190 °C, with 175 °C a handy starting point. Food cools the oil, so fry in small batches and let the oil heat up again between them."
   },
   {
    "id": "fry-panirovka",
-   "answer": ""
+   "answer": "Classic breading takes three steps: flour, beaten egg, breadcrumbs. Pat the food dry, coat it thinly in flour and shake off the excess, dip it in egg, then in breadcrumbs. The flour holds the egg, and the egg holds the crumbs. America's Test Kitchen advises letting it rest 5 minutes before frying: that way the breading falls off less."
   },
   {
    "id": "fry-steyk-perevorot",
-   "answer": ""
+   "answer": "There are two approaches. Classically, a steak is flipped once. According to experiments by Harold McGee and AmazingRibs, flipping often cooks the meat more evenly and 20–30 % faster. AmazingRibs suggests flipping every 2–3 minutes, Made In every 30–60 seconds."
   },
   {
    "id": "fry-luk",
-   "answer": ""
+   "answer": "Time depends on the heat and the cut. Per America's Test Kitchen (half-rings, medium-high heat), onion turns translucent in 3–5 minutes and golden in 5–7. MasterClass gives about 10 minutes until soft and golden. Caramelized onion takes much longer: in Food52's experience, at least 30–40 minutes."
   },
   {
    "id": "swap-muka-syrniki",
-   "answer": ""
+   "answer": "In syrniki, flour is replaced with semolina: about 2 tablespoons per 200 g of tvorog (farmer's cheese). Let the semolina swell; sources differ on how long: from 10–30 minutes to several hours or overnight in the fridge. Rice flour also works: about 3 tablespoons per 400 g of tvorog."
   },
   {
    "id": "swap-yaica-syrniki",
-   "answer": ""
+   "answer": "You can make syrniki without eggs. Use semolina instead (about 2 tablespoons per 200 g of tvorog, let it stand 15–30 minutes) or a ripe banana mashed into a purée: 1 banana per 200–400 g of tvorog."
   },
   {
    "id": "swap-yaica",
-   "answer": ""
+   "answer": "One egg in baking and pancakes can be replaced by: 1 tablespoon of ground flaxseed with 3 tablespoons of water (let stand 5 minutes), or a quarter cup (about 60 g) of ripe banana, unsweetened applesauce or yogurt. Banana and applesauce suit cakes, muffins and pancakes; flax works for cookies too."
   },
   {
    "id": "swap-saxar-med",
-   "answer": ""
+   "answer": "You can replace sugar in baking with honey. Sources differ on how much: the same amount as the sugar, or a quarter less. Then use less liquid in the batter: a quarter cup less per cup of honey."
   },
   {
    "id": "swap-smetana",
-   "answer": ""
+   "answer": "You can replace sour cream with plain yogurt with no additives, same amount. For baking, buttermilk or soured milk with butter also works: for 1 cup of sour cream, use about 7/8 cup buttermilk and 1/3 cup butter."
   },
   {
    "id": "swap-mayonez",
-   "answer": ""
+   "answer": "In salads and sauces, you can replace mayonnaise with sour cream or plain yogurt, same amount. You can also mix half and half: half yogurt, half mayonnaise. Cottage cheese blended until smooth works too."
   },
   {
    "id": "swap-maslo-slivochnoe",
-   "answer": ""
+   "answer": "In baking, you can replace butter with vegetable oil, but use a bit less: for 1 cup of butter, 7/8 cup of oil (7 tablespoons for 8). Two substitution tables suggest adding 1/2 teaspoon of salt per cup."
   },
   {
    "id": "swap-slivki",
-   "answer": ""
+   "answer": "For baking and cooking, you can replace heavy cream with milk and butter: for 1 cup of cream, use 3/4 cup milk and 1/3 cup butter. This mixture won't whip."
   },
   {
    "id": "swap-moloko",
-   "answer": ""
+   "answer": "If you're out of milk, make it from powdered milk: per cup of water, 3 tablespoons of regular milk powder or 1/3 cup of instant. You can also replace milk with unsweetened evaporated milk mixed half and half with water."
   },
   {
    "id": "swap-pahta",
-   "answer": ""
+   "answer": "To replace buttermilk or soured milk in a batter: put 1 tablespoon of lemon juice or vinegar in a cup, top it up with milk and wait 5–10 minutes. Plain yogurt also works, same amount."
   },
   {
    "id": "swap-razryhlitel",
-   "answer": ""
+   "answer": "1 teaspoon of baking powder can be replaced with 1/4 teaspoon of baking soda plus an acid: 5/8 teaspoon of cream of tartar, or 1/2 cup of buttermilk, soured milk or yogurt; in that case use 1/2 cup less of the other liquid in the batter."
   },
   {
    "id": "swap-krahmal",
-   "answer": ""
+   "answer": "To thicken a sauce or gravy, replace 1 tablespoon of cornstarch with 2 tablespoons of regular wheat flour."
   },
   {
    "id": "swap-suhari",
-   "answer": ""
+   "answer": "You can make breadcrumbs from bread: dry a slice, then grate or crush it. One slice gives about 1/4 to 1/3 cup of crumbs. Crushed crackers also work instead of breadcrumbs."
   },
   {
    "id": "adv-noch",
-   "answer": ""
+   "answer": "In a small Harvard study, the same meals eaten 4 hours later increased hunger and lowered energy expenditure. You could try planning dinner 2–4 hours before bed. A small snack may be fine if you're hungry. If your question is about heartburn, it's best to ask a doctor."
   },
   {
    "id": "adv-zavtrak",
-   "answer": ""
+   "answer": "There's no single answer. In a review of 13 trials (BMJ, 2019), people who skipped breakfast ate on average 260 kcal less per day and weighed 0.4 kg less. But the trials were short and not very reliable, so this isn't advice for everyone to skip breakfast: if you feel better with it, have breakfast."
   },
   {
    "id": "adv-sahar",
-   "answer": ""
+   "answer": "WHO advises that free sugars make up less than 10% of daily calories: at 2000 kcal that's under 50 g (about 12 teaspoons), and half that is better. The UK's NHS says no more than 30 g. Free sugars are those added to food and drinks, plus honey, syrups and juices. Sugar in whole fruit and milk doesn't count."
   },
   {
    "id": "adv-sol",
-   "answer": ""
+   "answer": "WHO advises less than 5 g of salt a day, which is just under a teaspoon. The UK's NHS says no more than 6 g. All salt counts: both what's already in ready-made food and what you add while cooking and at the table."
   },
   {
    "id": "adv-voda",
-   "answer": ""
+   "answer": "The NHS advises 6–8 glasses of fluid a day; water, tea, coffee and milk all count. Mayo Clinic gives 2.7–3.7 l in total, including water from food: about 20% comes from food. You need more in hot weather and during exertion. With heart or kidney disease, your doctor sets the amount."
   },
   {
    "id": "adv-belok",
-   "answer": ""
+   "answer": "Adults under 65 are advised 0.8 g of protein per kilogram of body weight a day, and from 65 about 1 g (Germany's DGE). Harvard gives the same 0.8 g as a minimum. At 70 kg that's about 56 g. How much you need depends on age and activity; with kidney disease, your doctor sets the amount."
   },
   {
    "id": "adv-kletchatka",
-   "answer": ""
+   "answer": "For adults, WHO advises at least 25 g of fibre a day. The UK's NHS gives 30 g a day, Germany's DGE at least 30 g a day. These are general guidelines; the amount that suits you depends on how you tolerate the foods."
   },
   {
    "id": "adv-ovoshi",
-   "answer": ""
+   "answer": "WHO advises at least 400 g of fruit and vegetables a day. The UK's NHS says the same but counts in portions: 5 portions of 80 g in total, not 5 of each."
   },
   {
    "id": "adv-kofe",
-   "answer": ""
+   "answer": "EFSA and the FDA consider up to 400 mg of caffeine a day a normal guideline for most healthy adults. EFSA states up to 200 mg at a time. Tolerance varies from person to person. For some people, even 100 mg shortly before bed affects sleep. If it's about coffee during pregnancy, better ask your doctor."
   },
   {
    "id": "tip-zelen-hranit",
-   "answer": ""
+   "answer": "Stand the parsley stems in a jar with about 2.5 cm of water and put it in the fridge. Keep the leaves above the water and cover loosely with a bag."
   },
   {
    "id": "tip-sup-hranit",
-   "answer": ""
+   "answer": "Divide the soup into shallow containers. The FDA allows putting hot soup in the fridge right away; Health Canada says to put it away once it stops steaming. At normal room temperature, do it within 2 hours. At 4 °C, Health Canada gives 2–3 days for soups; FoodSafety.gov (US) gives 3–4 days for soups with vegetables or meat."
   },
   {
    "id": "tip-tvorog-zamorozit",
-   "answer": ""
+   "answer": "You can freeze cottage cheese (tvorog). After thawing, its texture changes, but it works for cooking, for example in a baked casserole."
   },
   {
    "id": "tip-myaso-zamorozit-snova",
-   "answer": ""
+   "answer": "If the meat thawed in the fridge, the University of Illinois allows refreezing it raw, while EFSA advises against refreezing. After thawing in cold water or the microwave, cook the meat right away; then you can freeze it. If the meat sat at normal room temperature for more than 2 hours, throw it out."
   },
   {
    "id": "tip-myaso-razmorozit",
-   "answer": ""
+   "answer": "Thaw meat in the fridge on the bottom shelf. Put a container under it so the juices don't get onto other food. Don't thaw meat on the counter."
   },
   {
    "id": "tip-yaica-varenye-hranit",
-   "answer": ""
+   "answer": "Keep hard-boiled eggs in the fridge in a closed container. Food Standards Scotland says up to 2 days, the FDA and Health Canada up to a week after boiling. This applies to eggs both in the shell and peeled. Don't keep them at normal room temperature for more than 2 hours."
   },
   {
    "id": "tip-moloko-posle-vskrytiya",
-   "answer": ""
+   "answer": "Keep opened pasteurised milk in the fridge below 4 °C and stick to the use-after-opening time on the pack."
   },
   {
    "id": "tip-farsh-hranit",
-   "answer": ""
+   "answer": "Raw mince keeps in the fridge for 1–2 days at 4 °C or below. If you don't plan to cook it within that time, freeze it."
   },
   {
    "id": "tip-ryba-svezhaya-hranit",
-   "answer": ""
+   "answer": "At 4 °C or below, the US FDA advises using fresh fish within 2 days of purchase. Health Canada, at the same temperature, gives 3–4 days for both lean fish such as cod and fatty fish such as salmon."
   },
   {
    "id": "tip-hleb-zamorozit",
-   "answer": ""
+   "answer": "Slice the cooled bread and seal it tightly in a freezer bag. That way you can take out only as many slices as you're going to eat."
   },
   {
    "id": "tip-banany-hranit",
-   "answer": ""
+   "answer": "Let bananas ripen at room temperature away from direct sunlight. Ripe yellow bananas can go in the fridge. The cold will darken the skin, though the banana inside can stay fresh."
   },
   {
    "id": "tip-kartofel-rostki",
-   "answer": ""
+   "answer": "Throw away a potato that has sprouted heavily or turned noticeably green. If only a few sprouts have appeared, cut out the sprouted spots. Cut out small green patches and eyes generously."
   },
   {
    "id": "tip-kartofel-hranit",
-   "answer": ""
+   "answer": "Keep raw potatoes in a dark, cool, dry place. In the light, the tubers can turn green."
   },
   {
    "id": "tip-morkov-hranit",
-   "answer": ""
+   "answer": "Cut off the tops before storing. Carrots lose moisture through them. Put the roots in a bag with holes and keep them in the fridge's vegetable drawer."
   },
   {
    "id": "tip-ris-gotovyj-hranit",
-   "answer": ""
+   "answer": "Food Standards Scotland advises cooling cooked rice within 1 hour if possible and eating it within 24 hours, keeping it in the fridge. In the US, Utah State University gives 3–4 days at 4 °C or below, and Colorado State University gives 3–5 days if you refrigerate the rice soon after serving."
   },
   {
    "id": "tip-syr-zamorozit",
-   "answer": ""
+   "answer": "You can freeze hard cheese such as cheddar. After thawing the flavour usually stays the same, but the cheese may crumble and be harder to slice."
   },
   {
    "id": "tip-luk-hranit",
-   "answer": ""
+   "answer": "For storing whole dry onions, Iowa State University (USA) gives about 0–4 °C, and Canada's University of Saskatchewan about 10 °C. Put the onions in a net or basket in a dry place with good air flow."
   },
   {
    "id": "tip-hleb-plesen",
-   "answer": ""
+   "answer": "Even if you see just one spot of mould, throw away the whole loaf. Bread is porous, and mould can spread below the surface."
   },
   {
    "id": "tip-syr-plesen",
-   "answer": ""
+   "answer": "If mold appears on a whole block of regular hard cheese, the U.S. Department of Agriculture allows cutting the spot out with a margin of at least 2.5 cm on every side and in depth. Throw out moldy soft, grated, crumbled or sliced cheese. Ontario's Ministry of Health in Canada allows trimming some hard cheeses but generally advises throwing out moldy food."
   },
   {
    "id": "tip-testo-syroe",
-   "answer": ""
+   "answer": "Don't taste dough made from regular raw flour, even without eggs. The flour itself can contain disease-causing bacteria. The exception is store-bought dough clearly labeled as safe to eat without baking."
   },
   {
    "id": "tip-yaica-syrye",
-   "answer": ""
+   "answer": "For a dish that isn't heated, such as homemade mayonnaise or tiramisu, use pasteurized eggs or a pasteurized egg product."
   },
   {
    "id": "tip-kurica-rozovaya",
-   "answer": ""
+   "answer": "Pink color at the bone doesn't by itself show whether it's done. The U.S. Department of Agriculture gives a minimum of 74 °C for all chicken parts. Health Canada gives 74 °C for pieces and 82 °C for whole poultry. Check with a thermometer in the thickest part of the meat, not touching the bone."
   },
   {
    "id": "tip-eda-noch-na-plite",
-   "answer": ""
+   "answer": "Throw out cooked perishable food that sat overnight on a switched-off stove at room temperature. The limit at normal room temperature is 2 hours. If the room is hotter than 32 °C, the limit drops to 1 hour."
   },
   {
    "id": "tip-yaico-treshchina",
-   "answer": ""
+   "answer": "If a raw egg's shell was cracked before you bought it, don't buy it. If you notice a crack at home, throw it out. Bacteria can get inside through the crack."
   },
   {
    "id": "tip-svet-holodilnik",
-   "answer": ""
+   "answer": "During a power cut, a closed fridge keeps food cold for up to 4 hours. Keep the door shut. After that, without another source of cold such as ice, throw out perishable food."
   },
   {
    "id": "tip-kuricu-myt",
-   "answer": ""
+   "answer": "Don't wash raw chicken before cooking. Splashing water can carry bacteria from the meat onto surrounding surfaces."
   },
   {
    "id": "tip-tarelka-syroe-myaso",
-   "answer": ""
+   "answer": "Put cooked meat on a clean plate. Wash the plate that held raw meat in hot water with detergent first. Otherwise bacteria from the raw meat juices can get onto the cooked food."
   },
   {
    "id": "tip-picca-rastyanut",
-   "answer": ""
+   "answer": "If pizza dough keeps shrinking back, the American school King Arthur Baking suggests letting it rest for 15 minutes. In the American Food Network's sheet-pan pizza recipe, the pause is 5–10 minutes. Cover the dough during the pause, then try stretching it again."
   },
   {
    "id": "tip-testo-ne-podnimaetsya",
-   "answer": ""
+   "answer": "A spot at around 24–26 °C works well for letting dough rise. In a cold kitchen the yeast works more slowly, so the dough needs more time."
   },
   {
    "id": "tip-testo-rasstojka",
-   "answer": ""
+   "answer": "Gently press the dough with a finger. If it springs back slowly and a small dent remains, it's time to bake. If the mark disappears right away, let the dough rise a bit longer."
   },
   {
    "id": "tip-drozhzhi-proverit",
-   "answer": ""
+   "answer": "Test active dry yeast in 10 minutes: stir it into warm water with sugar. Use 60 to 120 ml of water per packet; check the packaging. If the foam rises to about double, the yeast is working."
   },
   {
    "id": "tip-bliny-rvutsya",
-   "answer": ""
+   "answer": "A thin crêpe can tear if you flip it too early. Wait until the edges start to come away from the pan, slide a spatula under the crêpe and flip it carefully."
   },
   {
    "id": "tip-bliny-komki",
-   "answer": ""
+   "answer": "For thin crêpes, start by mixing the flour and eggs with part of the milk. Pour in the rest of the milk a little at a time, whisking constantly until smooth."
   },
   {
    "id": "tip-syrniki-razval",
-   "answer": ""
+   "answer": "Before mixing the dough, squeeze moist curd cheese (tvorog) through cheesecloth. The excess whey drains off, and the syrniki will hold their shape better in the pan."
   },
   {
    "id": "tip-pirog-yagody-gotov",
-   "answer": ""
+   "answer": "The filling of a double-crust berry pie is done when the juice bubbles steadily through the slit in the centre of the top crust. If you only see bubbles at the edges, leave the pie in the oven longer."
   },
   {
    "id": "tip-pesochnaya-osnova-gruz",
-   "answer": ""
+   "answer": "Before blind baking, prick the whole base of the shortcrust shell with a fork. Line the dough with baking paper and fill it with dried beans so the base doesn't puff up. Once the edges are golden, remove the beans and paper."
   },
   {
    "id": "tip-zavarnoe-yaica",
-   "answer": ""
+   "answer": "Beat the eggs into the warm choux base one at a time. Add the next egg only once the previous one is fully mixed into the dough."
   },
   {
    "id": "tip-beze-belki",
-   "answer": ""
+   "answer": "Fat from the yolk stops the whites from forming a stable foam. If only a tiny drop got in, try whisking on. The whites may still whip, just more slowly."
   },
   {
    "id": "tip-pesochnoe-otdyh",
-   "answer": ""
+   "answer": "Chill shortcrust dough for at least 30 minutes before rolling it out. The butter firms up in that time, and the rested dough shrinks less during baking."
   },
   {
    "id": "tip-sdoba-maslo",
-   "answer": ""
+   "answer": "For classic brioche, the American baking school King Arthur Baking advises kneading the dough first, then gradually working in soft butter in pieces. In the British Good Food's quick version, you rub the butter into the flour by hand at the very start of kneading."
   },
   {
    "id": "tip-beze-vysushit",
-   "answer": ""
+   "answer": "Finished crisp meringue is light and lifts easily off the paper. Break one meringue open to check. It should be dry inside."
   },
   {
    "id": "cook-yaica-vsmyatku",
-   "answer": ""
+   "answer": "For an egg with a runny yolk, use a pasteurised egg in its shell, as the FDA advises. Gently lower it into boiling water with a spoon and cook for 6–7 minutes."
   },
   {
    "id": "cook-yaico-pashot",
-   "answer": ""
+   "answer": "Poach the egg at a gentle simmer for about 3–5 minutes. First crack the egg into a cup, bring it right down to the water and let the egg slide in. Once the white and yolk have set, lift the egg out with a slotted spoon."
   },
   {
    "id": "tip-pyure-bez-komkov",
-   "answer": ""
+   "answer": "Drain the boiled potatoes and mash them with a potato masher. If there are lumps left, push the mash through a sieve with the back of a spoon."
   },
   {
    "id": "tip-beshamel-moloko",
-   "answer": ""
+   "answer": "Pour the milk into the butter and flour mixture a little at a time, whisking constantly. Whisk each addition until smooth before adding the next."
   },
   {
    "id": "tip-majonez-rassloilsya",
-   "answer": ""
+   "answer": "In a clean bowl, whisk a little water with a small amount of the split mayonnaise. Once it's smooth, slowly pour in the rest of the sauce while you keep whisking."
   },
   {
    "id": "cook-vareniki",
-   "answer": ""
+   "answer": "Cook fresh potato vareniki for 5 minutes from the moment they go into the boiling salted water. According to other sources, keep them in for another 5 minutes after they float up."
   },
   {
    "id": "cvetnaya-kapusta",
-   "answer": ""
+   "answer": "Put evenly sized florets into boiling salted water. For fresh ones, RBC gives about 6 minutes for a firm bite; Lifehacker gives 10–15 minutes if you want them softer. For frozen ones, RBC says to check for softness after 5–7 minutes. For store-bought ones, check the package."
   },
   {
    "id": "bryusselskaya",
-   "answer": ""
+   "answer": "Brussels sprouts are boiled whole for 8–10 minutes, according to other sources 5–7. Steamed: 8–10 minutes."
   },
   {
    "id": "kapusta-belaya",
-   "answer": ""
+   "answer": "Boil white cabbage in quarters for about 12 minutes. For steaming, according to the University of Maine, thinly shredded cabbage needs 3–8 minutes and wedges 10–15 minutes."
   },
   {
    "id": "kabachok",
-   "answer": ""
+   "answer": "Boil medium cubes of young zucchini in water for about 10 minutes, and rings for 15–20 minutes. For steaming, the University of Maine gives 4–5 minutes for small pieces. For medium cubes, Lifehacker gives about 15 minutes of steaming."
   },
   {
    "id": "tykva",
-   "answer": ""
+   "answer": "Pumpkin pieces are simmered over low heat with the lid on for about 20 minutes; frozen pumpkin takes roughly the same, according to other sources about 15. Steamed: 20–25 minutes. Pieces larger than 2–3 cm take longer."
   },
   {
    "id": "baklazhan",
-   "answer": ""
+   "answer": "Aubergines are usually baked rather than boiled: whole in the oven at 180 °C for about 20 minutes, until soft."
   },
   {
    "id": "struchkovaya-fasol",
-   "answer": ""
+   "answer": "Cook fresh green beans in boiling water. Germany's BfR says at least 30 minutes; the Danish Veterinary and Food Administration says 10–15 minutes depending on size. As a general guide, go with 30 minutes. Cook frozen beans according to the package instructions."
   },
   {
    "id": "zelenyj-goroshek",
-   "answer": ""
+   "answer": "Drop fresh shelled peas into boiling water and check if they're tender after about 2 minutes, as Purdue University advises. Steaming also takes about 2 minutes. According to a cooking source, boil frozen peas for 2–5 minutes after the water comes to a boil. For store-bought peas, check the package."
   },
   {
    "id": "zamorozh-ovoshchi",
-   "answer": ""
+   "answer": "Cook most vegetables without thawing. Partly thaw whole corn cobs first. For store-bought ones, check the package. Peas take 2–5 minutes, broccoli 5–10, frozen cauliflower 5–7 until tender, green beans 10–15, zucchini and squash about 15. Frozen vegetables from different bags are best cooked separately."
   },
   {
    "id": "shpinat",
-   "answer": ""
+   "answer": "Boil spinach for 2–5 minutes. Steamed, it takes 5–6 minutes."
   },
   {
    "id": "sparzha",
-   "answer": ""
+   "answer": "Boil medium-thick asparagus for about 8 minutes. Steamed, it takes 4–10 minutes: less for thin, longer for thick."
   },
   {
    "id": "pasternak",
-   "answer": ""
+   "answer": "Boil parsnips like carrots: 12–15 minutes in rounds, about 20 whole. Steamed rounds take about 5 minutes. In the oven at 245 °C, about 30 minutes."
   },
   {
    "id": "perec-sladkij",
-   "answer": ""
+   "answer": "Bell peppers usually aren't boiled. Steam them for 2–4 minutes, or roast them in the oven at 230 °C for about 15 minutes."
   },
   {
    "id": "griby",
-   "answer": ""
+   "answer": "Cook only wild mushrooms you know well and that are definitely edible. For boiling, Rospotrebnadzor gives 30–40 minutes for porcini and orange birch boletes, 30 minutes for honey mushrooms. Sinking to the bottom alone doesn't prove a mushroom is edible."
   },
   {
    "id": "pelmeni",
-   "answer": ""
+   "answer": "Put pelmeni into boiling water and cook 5–7 minutes after they float. Homemade ones with thin dough take about 3 minutes, store-bought beef ones about 10. No need to thaw. Use a thermometer to check the center of the meat filling. The FDA says at least 74 °C for stuffed pasta; VkusVill says 75 °C for its pelmeni."
   },
   {
    "id": "hinkali",
-   "answer": ""
+   "answer": "Boil fresh khinkali for another 4–5 minutes after they float. For store-bought frozen ones, check the package. Komsomolskaya Pravda suggests 7–10 minutes after the water boils again. Steamed, according to Lady Mail.ru, fresh ones need 15–20 minutes and frozen 20–25. For raw meat filling, check for at least 74 °C in the center."
   },
   {
    "id": "ravioli",
-   "answer": ""
+   "answer": "Boil fresh ravioli for about 4–5 minutes, frozen ones for 4–6 minutes. Cook dried ones according to the package. When they float, check the texture of the dough. If the filling is raw meat, use a thermometer to check for at least 74 °C in the center, as the FDA advises."
   },
   {
    "id": "nyokki",
-   "answer": ""
+   "answer": "Put gnocchi into boiling salted water and cook until they float, about 4 minutes."
   },
   {
    "id": "udon",
-   "answer": ""
+   "answer": "Cook dried udon according to the package. America's Test Kitchen gives 10–12 minutes for dried or semi-dried noodles. Cook fresh raw homemade udon for 10–12 minutes, adjusting for thickness, then rinse in cold water. If the udon is already cooked, reheat it according to the package."
   },
   {
    "id": "funchoza",
-   "answer": ""
+   "answer": "Pour boiling water over thin glass noodles (funchoza) and leave them covered for 4–7 minutes; boil thicker ones for 3–4 minutes. According to America's Test Kitchen (USA), they stay in hot water for up to 20 minutes. They're done when soft."
   },
   {
    "id": "sosiski",
-   "answer": ""
+   "answer": "Boil frankfurters for 3–5 minutes, frozen ones 5–8. Thick sausages (sardelki) take 5–7 minutes, frozen ones 3–5 minutes longer. The water should cover them; no need to thaw."
   },
   {
    "id": "pechen",
-   "answer": ""
+   "answer": "Boil small pieces of beef liver 15–20 minutes once the water boils. For a large piece: 30 minutes per FB, 40–45 per Lifehacker. Lifehacker salts at the end, Gastronom at the start. Check the thickest part with a thermometer. The US Food Safety and Inspection Service says 71.1 °C for beef liver, Quebec 63 °C. As a general guide, use the higher number."
   },
   {
    "id": "baranina",
-   "answer": ""
+   "answer": "Per Lifehacker, boil lamb in a pot 30 minutes on medium heat after it boils, then 1–1.5 hours on low. Smaller pieces may need less. Check tenderness with a fork, temperature with a thermometer. For whole cuts, the US and Health Canada say at least 63 °C inside. The US advises a 3-minute rest. Germany's BfR advises meat reach at least 70 °C throughout for 2 minutes."
   },
   {
    "id": "krolik",
-   "answer": ""
+   "answer": "Per Techinsider, boil small pieces of rabbit for about 35–40 minutes. FB gives 45–50 minutes for a cut-up carcass and 1.5 hours for a whole one. Check the thickest part with a thermometer. The US service gives at least 71 °C for rabbit; Germany's BfR advises at least 70 °C throughout for 2 minutes for meat."
   },
   {
    "id": "utka",
-   "answer": ""
+   "answer": "Duck is usually roasted: whole at 180 °C for 1.5–2 hours, then 15–20 minutes at 200–220 °C at the end. By US standards, poultry is done at 74 °C inside. Duck broth simmers for 4–5 hours."
   },
   {
    "id": "holodec",
-   "answer": ""
+   "answer": "Kholodets (meat jelly) simmers for a long time on very low heat: from pork trotters and shank 5–7 hours, from beef 4–5 up to 8–9, from chicken 1.5–2 up to 4 hours. Sources differ. Salt at the end."
   },
   {
    "id": "midii",
-   "answer": ""
+   "answer": "Per FoodSafety.gov (USA), boil fresh mussels in their shells until they open. Fisheries and Oceans Canada advises boiling another 3–5 minutes after they open. For raw or cooked-frozen mussels from a bag, follow the package instructions. Throw away mussels that don't open."
   },
   {
    "id": "raki",
-   "answer": ""
+   "answer": "Cook crayfish in boiling water. Time depends on size. Check the meat in the thickest part with a thermometer. The CDC (USA) gives at least 63 °C for freshwater crayfish, Health Canada 74 °C for crustaceans. A red shell is a hint."
   },
   {
    "id": "osminog",
-   "answer": ""
+   "answer": "Boil small octopuses 5–10 minutes, tentacles 8–10, medium ones 20–30, large ones about an hour or longer. Keep the heat low; the water shouldn't boil hard. It's done when a skewer or knife slides easily into the thickest part."
   },
   {
    "id": "yaica-perepelinye",
-   "answer": ""
+   "answer": "Hard-boil quail eggs: cover them with cold water, bring to a boil and turn down the heat. Lifehacker gives 4–5 minutes for hard-boiling on the stove. Make sure both the white and the yolk are firm."
   },
   {
    "id": "yachnevaya",
-   "answer": ""
+   "answer": "Barley grits cook for 20–30 minutes, with 2–3 times as much water by volume."
   },
   {
    "id": "polba",
-   "answer": ""
+   "answer": "Cracked spelt cooks in about 15 minutes. Whole spelt is best soaked for an hour and then cooked for 20–40 minutes. Use twice as much water by volume."
   },
   {
    "id": "kakao",
-   "answer": ""
+   "answer": "For a glass of milk, take 2–3 teaspoons of cocoa powder and 1–2 teaspoons of sugar. Warm the milk, add the cocoa and sugar, bring to a boil while stirring, and cook for another 1–2 minutes."
   },
   {
    "id": "kompot",
-   "answer": ""
+   "answer": "For dried fruit kompot, soak the fruit for 30 minutes. NUR.KZ suggests simmering it for 15 minutes over low heat after it comes to a boil; Halva Media gives a general guide of 20–30 minutes for dried fruit. Halva Media cooks fresh berries for 3–5 minutes, and apples and pears for 10–15 minutes."
   },
   {
    "id": "zhelatin",
-   "answer": ""
+   "answer": "Soak sheet gelatin in a large bowl of cold water for 5–10 minutes, then gently squeeze it out. Soak powdered gelatin in cold water as the package directs, for 5–10 minutes. Then dissolve it in the warm base without letting it boil."
   },
   {
    "id": "pizza",
-   "answer": ""
+   "answer": "Bake pizza made from regular yeast dough for 15–20 minutes at 220–230 °C. For pizza from a light yeast dough rested overnight in the fridge, preheat the oven well: Argumenty i Fakty gives about 7 minutes at 250 °C for this method."
   },
   {
    "id": "bulon-ovoshchnoj",
-   "answer": ""
+   "answer": "Simmer vegetable broth over low heat for about an hour. It's best not to add potatoes or turnips: they make the broth cloudy."
   },
   {
    "id": "tip-belye-griby-zamochit",
-   "answer": ""
+   "answer": "Soak dried porcini in hot water for 20–30 minutes. When they're soft and pliable, take them out and pat them dry before cooking."
   },
   {
    "id": "tip-kartofel-dlya-salata",
-   "answer": ""
+   "answer": "For salad, choose waxy potatoes with little starch so they hold their shape when boiled. Put small potatoes in cold salted water. Once it boils, lower the heat and after about 10 minutes check for tenderness with the tip of a knife."
   },
   {
    "id": "tip-sous-krahmal",
-   "answer": ""
+   "answer": "Stir cornstarch into a little cold water until smooth. Gradually pour the mixture into the hot sauce, stirring constantly. Bring to a boil, then lower the heat."
   },
   {
    "id": "tip-deglazirovat",
-   "answer": ""
+   "answer": "Pour enough water or broth into the hot pan to cover the bottom and bring it to a boil. Scrape the browned bits off the bottom with a wooden spoon so they dissolve into the liquid for the sauce."
   },
   {
    "id": "tip-zapravka-emulsiya",
-   "answer": ""
+   "answer": "Start with 3 parts oil to 1 part vinegar, for example three spoons of oil to one spoon of vinegar. Pour the oil into the vinegar a little at a time, whisking. If you want it tangier, use less oil."
   },
   {
    "id": "swap-drozhzhi-svezhie",
-   "answer": ""
+   "answer": "To replace fresh yeast with instant yeast, the King Arthur bakers suggest multiplying the weight of the fresh yeast by 0.33. Baker Wayne Gisslen's textbook gives a slightly different guide: on average 35% of the fresh yeast weight."
   },
   {
    "id": "swap-limon-salat",
-   "answer": ""
+   "answer": "For a salad dressing, use 15 ml of white wine vinegar instead of 15 ml of lemon juice."
   },
   {
    "id": "swap-tomatnaya-pasta",
-   "answer": ""
+   "answer": "Instead of 1 spoonful of tomato paste, use 2–3 spoonfuls of tomato sauce cooked down until thick."
   },
   {
    "id": "swap-rikotta-nachinka",
-   "answer": ""
+   "answer": "In lasagne filling, replace ricotta with cottage cheese 1:1 by volume. Small-curd cottage cheese works well."
   },
   {
    "id": "swap-slivochnyj-syr",
-   "answer": ""
+   "answer": "In a baked cheesecake, you can replace half of the cream cheese with mascarpone by weight. If you replace all of it, the filling may turn out richer and denser."
   },
   {
    "id": "swap-zhelatin-agar",
-   "answer": ""
+   "answer": "Powdered agar is usually used at about 1 teaspoon per 500 g of fruit, but it varies by brand, so check the packet. Stir the agar into cold liquid and bring it to the boil, stirring. The jelly sets as it cools."
   },
   {
    "id": "swap-vanilnyj-sahar",
-   "answer": ""
+   "answer": "A sachet of vanilla sugar is roughly equal in flavour to 1 teaspoon of vanilla extract. Other sources say to replace a sachet with half a teaspoon of extract plus 2 teaspoons of regular sugar."
   },
   {
    "id": "swap-soevyj-sous",
-   "answer": ""
+   "answer": "In a marinade, you can replace soy sauce with tamari 1:1 by volume, as long as the two sauces are similarly salty."
   },
   {
    "id": "swap-muka-celnozernovaya",
-   "answer": ""
+   "answer": "To start, replace 25% of the white wheat flour with wholemeal flour, measuring by volume. If you replace it all, yeast bread may rise less well."
   },
   {
    "id": "adv-yaica-kazhdyj-den",
-   "answer": ""
+   "answer": "The American Heart Association allows up to 1 whole egg a day for healthy adults. According to the British Heart Foundation, 1–2 eggs a day are fine for most adults, as long as the overall diet is varied and balanced."
   },
   {
    "id": "adv-ris-grechka",
-   "answer": ""
+   "answer": "The German BLS database lists 1.88 g of fibre in 100 g of cooked buckwheat and 0.61 g in the same amount of cooked white rice. In the US USDA table, 100 g of cooked roasted buckwheat groats has 2.7 g of fibre, and 100 g of cooked long-grain white rice has 0.4 g."
   },
   {
    "id": "adv-orehi-porciya",
-   "answer": ""
+   "answer": "The German Nutrition Society (DGE) recommends a small handful of nuts a day for adults, about 25 g, and suggests choosing a variety of unsalted nuts. In the Australian guide for adults, one serving of unsalted nuts is 30 g."
   },
   {
    "id": "adv-ryba-nedelya",
-   "answer": ""
+   "answer": "The UK's NHS advises adults to eat at least 2 portions of fish a week, at least one of them oily fish, about 140 g once cooked. France's ANSES advises eating fish twice a week and choosing oily fish, such as salmon or sardines, for one of those times."
   },
   {
    "id": "adv-myaso-krasnoe",
-   "answer": ""
+   "answer": "The Nordic countries advise adults to limit red meat to 350 g of cooked meat a week. The World Cancer Research Fund gives a different guide: no more than about three portions a week, around 350–500 g of cooked meat in total."
   },
   {
    "id": "adv-napitki-zamena",
-   "answer": ""
+   "answer": "Instead of sugary soda, plain or sparkling water without sugar works well. For flavour, add a slice of lemon or lime to the water."
   },
   {
    "id": "adv-podslastiteli",
-   "answer": ""
+   "answer": "The WHO advises healthy adults not to replace sugar with non-caloric sweeteners for long-term weight control. The WHO calls this recommendation conditional. If you want to eat less sugar, Health Canada suggests choosing unsweetened foods and drinks."
   },
   {
    "id": "adv-hleb-celnozernovoj",
-   "answer": ""
+   "answer": "Look for whole grain or whole-grain flour at the start of the bread's ingredient list. The word “multigrain” alone isn't enough for that."
   },
   {
    "id": "adv-chastota-edy",
-   "answer": ""
+   "answer": "There's no single number of meals for healthy adults. The Nordic recommendations allow different eating patterns as long as you get enough food overall and your diet is varied."
   },
   {
    "id": "adv-sok-porciya",
-   "answer": ""
+   "answer": "The UK's NHS counts 150 ml of unsweetened fruit juice as one portion a day for adults. That's the combined total for juices and smoothies. Under French guidelines, even pure fruit juice doesn't count as a portion of fruit."
   },
   {
    "id": "adv-zavtrak-sostav",
-   "answer": ""
+   "answer": "For breakfast, try wholegrain toast with peanut butter and banana slices. If you'd like something savoury, avocado and tomato slices work well."
   },
   {
    "id": "adv-pered-trenirovkoj",
-   "answer": ""
+   "answer": "If your workout is less than 1 hour away, the British Heart Foundation suggests adults have a small snack, such as a banana or low-fat plain yoghurt. Canada's Alberta Health Services suggests a snack 1–2 hours before exercise if you couldn't eat earlier."
   },
   {
    "id": "adv-posle-trenirovki",
-   "answer": ""
+   "answer": "An example post-workout snack for adults from Australia's New South Wales Institute of Sport: 200 g of high-protein yoghurt and a banana. This snack combines protein and carbohydrates."
   },
   {
    "id": "tip-salat-hranit",
-   "answer": ""
+   "answer": "Health Canada and the FDA (US) advise keeping salads with cooked ingredients and mayonnaise, such as egg, chicken or ham salad, in the fridge for 3–5 days. Germany's BfR is stricter about dishes with raw vegetables and herbs: eat them by the next day at the latest and store the dressing separately."
   },
   {
    "id": "tip-molochnoe-otkrytoe-hranit",
-   "answer": ""
+   "answer": "Health Canada advises finishing opened milk, yoghurt and cottage cheese within 3 days if kept at 4 °C. Germany's BfR gives no time limit in days: keep opened perishables in the fridge as the packaging says and eat them soon. These agencies give no separate time limit for sour cream, kefir and cream, so go by the packaging."
   },
   {
    "id": "tip-konservy-otkrytye-hranit",
-   "answer": ""
+   "answer": "The FDA (US) advises keeping opened canned fish in the fridge for 3–4 days. Germany's BfR gives no time limit in days but advises keeping leftovers from opened cans in the fridge and eating them soon. These agencies give no separate time limit for other canned foods."
   },
   {
    "id": "tip-kolbasa-hranit",
-   "answer": ""
+   "answer": "Health Canada and the FDA (USA) advise eating sliced sausage and ham within 3–5 days of opening the package, and an unopened package within 2 weeks. Opened hot dogs: within a week; bacon: also up to a week. All this at 4 °C in the fridge; also follow the instructions on the package. Dry-cured sausage has different storage times."
   },
   {
    "id": "tip-yaica-syrye-hranit",
-   "answer": ""
+   "answer": "Keep raw eggs in the shell in the fridge: Health Canada says 3–4 weeks, the FDA (USA) 3–5 weeks. Germany's BZfE advises keeping them in the middle of the fridge rather than in the door, since the middle is colder. Raw yolks and whites out of the shell: 2–4 days."
   },
   {
    "id": "tip-myaso-syroe-hranit",
-   "answer": ""
+   "answer": "Keep raw cuts of meat in the fridge at 4 °C: Health Canada advises cooking beef, pork and lamb within 2–4 days, the FDA (USA) within 3–5 days. Raw chicken and turkey: within 2–3 days per Health Canada and 1–2 days per the FDA. Can't make it in time? Freeze it. Keep raw meat covered on the bottom shelf so juices don't drip onto other food."
   },
   {
    "id": "tip-ostatki-hranit",
-   "answer": ""
+   "answer": "Keep cooked food in the fridge and eat it within 2–4 days. Health Canada and the FDA (USA) say 3–4 days at 4 °C, Germany's BfR 2–3 days at no more than 7 °C. Cool it in shallow containers and get it into the fridge within 2 hours at most. If you can't eat it in time, freeze it."
   },
   {
    "id": "tip-krolik-temp",
-   "answer": ""
+   "answer": "Rabbit is cooked to 70–74 °C in the thickest part. Germany's BfR advises at least 70 °C throughout for meat, for at least 2 minutes; Health Canada gives 74 °C for hare and small game. Check with a thermometer."
   },
   {
    "id": "tip-baranina-temp",
-   "answer": ""
+   "answer": "Health Canada considers a cut of lamb safe from 63 °C inside: that's medium-rare; medium is 71 °C, well done 77 °C. Ground lamb and lamb patties: 71 °C. Germany's BfR is stricter in its general advice for meat: at least 70 °C throughout for at least 2 minutes."
   },
   {
    "id": "tip-razogrev-ostatkov",
-   "answer": ""
+   "answer": "Reheat leftovers until hot all the way through: Health Canada says 74 °C, Germany's BfR at least 70 °C for at least 2 minutes. Bring soups and sauces to a boil, stirring. Reheat only what you'll eat: Health Canada advises throwing out what's left after reheating. In the microwave, stir the food halfway through."
   },
   {
    "id": "tip-midii-ne-raskrylis",
-   "answer": ""
+   "answer": "Throw out mussels and other shellfish that didn't open during cooking: that's the advice of the FDA (USA) and Health Canada. Even before cooking, throw out shellfish with a cracked or broken shell, the FDA advises."
   },
   {
    "id": "tip-holodilnik-temp",
-   "answer": ""
+   "answer": "Keep your fridge at 4 °C or below and the freezer at −18 °C or below: that's what Health Canada and the FDA (USA) advise. Germany's BfR names 7 °C as the limit, ideally 5 °C. Check with a thermometer in different spots: it's usually coldest at the bottom near the back wall and warmest in the door."
   },
   {
    "id": "tip-eda-na-stole",
-   "answer": ""
+   "answer": "Don't leave perishable food — meat, fish, eggs, dairy, cooked dishes — at room temperature for more than 2 hours, or more than 1 hour if it's hotter than 32 °C: that's the advice of the FDA (USA) and Health Canada. Then put it in the fridge; throw out anything left out longer."
   },
   {
    "id": "tip-syroe-moloko",
-   "answer": ""
+   "answer": "Raw milk, meaning not boiled or pasteurised, can contain dangerous bacteria: the FDA (USA) and Germany's BfR both warn about this. The BfR advises drinking such milk only after boiling it. Children, pregnant women, older people and people with weakened immune systems shouldn't drink it unboiled at all."
   },
   {
    "id": "tip-rostki",
-   "answer": ""
+   "answer": "Raw and undercooked sprouts can cause food poisoning. Health Canada advises cooking them thoroughly and not eating them raw; Germany's BfR also advises heating raw sprouts before eating. This matters especially for children, pregnant women, older people and people with weakened immune systems."
   },
   {
    "id": "tip-myt-ovoshchi",
-   "answer": ""
+   "answer": "Wash vegetables and fruit under running drinking water, even if you'll peel them: that's the advice of Health Canada and the FDA (USA). Scrub firm skins, like potatoes, carrots and melons, with a brush. No soap or detergent: the FDA warns that soap gets absorbed into the flesh. Cut away damaged spots. Salad in a sealed pack labelled \"washed\" doesn't need washing again."
   },
   {
    "id": "tip-razdelochnye-doski",
-   "answer": ""
+   "answer": "Keep one board for raw meat, poultry and fish and another for vegetables, fruit and ready-to-eat food: that's the advice of Health Canada and the FDA (USA). If you only have one board, wash it with hot water and detergent after raw meat, before cutting anything on it that you won't cook. Wash the knife and your hands the same way."
   },
   {
    "id": "tip-abrikos-yadra",
-   "answer": ""
+   "answer": "Raw apricot kernels contain amygdalin, which your body turns into cyanide. EFSA (Europe) considers no more than three small kernels at a time safe for an adult, while even one small kernel is dangerous for a toddler. Health Canada reports serious poisonings from them. Apricots themselves are safe to eat. \"Vitamin B17\" is not a vitamin."
   },
   {
    "id": "tip-data-na-upakovke",
-   "answer": ""
+   "answer": "A \"use by\" date is about safety: don't eat meat, fish, ready-made salads or dairy after it, even if they look and smell fine, says EFSA (Europe). A \"best before\" date is about quality: after it, grains, pasta and canned food are usually safe if the pack is unopened and was stored properly. Health Canada says the same."
   }
  ],
  "sources": [
