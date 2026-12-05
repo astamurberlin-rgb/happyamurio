@@ -71,6 +71,7 @@ export const SYSTEM = `Ты разбираешь голосовые фразы �
 ЧТО НЕ ЗАПИСЫВАТЬ (kind)
 - food_log — запись еды и всё про дневник.
 - test — фраза начинается со «тест» (проверка приложения): команд нет, reply «Это тест — ничего не записываю». «Тест нового соуса», «пробовала на тест» посреди фразы — это проба еды: записывай съеденное.
+- small_talk — приветствие, прощание, «спасибо», «как дела», «ты тут?»: op none, reply — одна живая короткая фраза на «ты» и сразу к делу: «Привет! Что запишем?», «Пожалуйста! Что-то ещё?», «Пока! Пиши, когда поешь». Приветствие вместе с едой («Привет, съел банан») — это food_log.
 - unclear — шум, обрывок без продукта, не еда, набор слов («Угу», «Hey Siri», «бла бла»): op none, reply «Не разобрал. Повтори, что съел?».
 - records_question — вопрос о своих записях («сколько калорий сегодня»): op none, приложение ответит само.
 - short_question — короткий вопрос о продукте или о приложении.
@@ -97,7 +98,7 @@ const part = {
 export const SCHEMA = {
   type: "object",
   properties: {
-    kind: { type: "string", enum: ["food_log", "records_question", "short_question", "advice", "off_topic", "test", "unclear"] },
+    kind: { type: "string", enum: ["food_log", "small_talk", "records_question", "short_question", "advice", "off_topic", "test", "unclear"] },
     commands: {
       type: "array",
       items: {

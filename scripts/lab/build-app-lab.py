@@ -67,7 +67,7 @@ s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script
 if haiku:
     hook = '  botSay(respond(m),420);\n}'
     assert s.count(hook) == 1, 'в чате Meal нет места для Haiku'
-    s = s.replace(hook, "  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat}))return;   // пробная копия: фраза идёт к Haiku (lab/haiku-chat.js)\n" + hook)
+    s = s.replace(hook, "  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // пробная копия: фраза идёт к Haiku (lab/haiku-chat.js)\n" + hook)
 if trial:
     # Значок на экране «Домой» у пробной копии создаётся так же, как у настоящего приложения: с описанием приложения
     # (manifest) и иконками — лаборатория для claude.ai их не берёт. Название своё, чтобы значки не путались.

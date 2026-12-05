@@ -5,6 +5,9 @@
 // Замок (05.12.2026): исправить или удалить модель может только запись последних 5 минут (поле added у записи).
 // Иначе change того же продукта с новым весом становится add (новая порция); замена продукта, времени или дня — вопросом
 // «Заменить …?», а delete — вопросом «Удалить …?»: меняет и удаляет приложение после ответа человека.
+// Поиск в интернете (05.12.2026, «да» Астамура): mode "web" — вопрос о еде и готовке, на который в базе знаний Meal нет
+// ответа. Haiku ищет (не больше 2 поисков на вопрос, 30 в день на всех), отвечает коротко со ссылками; каждый случай —
+// в журнал ai_shared.meal_web_questions (обратная связь: что спрашивают и чего нет в базе). В дневник ничего не пишет.
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 
@@ -21,6 +24,15 @@ const PRICE = { input: 0.10, cacheWrite: 0.125, cacheRead: 0.01, output: 0.50 };
 const ALLOWED_USERS = new Set(["26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"]);
 const TRIAL_KEY_SHA256 = ""; // прогон пробы закрыт 05.12.2026 после замеров
 const ORIGINS = new Set(["https://amurio.app", "https://astamurberlin-rgb.github.io"]);
+const WEB_PER_QUESTION = 2;
+const WEB_PER_DAY = 30;
+const WEB_PRICE = 0.01; // $10 за 1000 поисков
+const WEB_SYSTEM = `Ты помощник приложения Happy Meal: еда, готовка, продукты, хранение, питание.
+Человек спросил то, на что в базе знаний приложения нет ответа. Ответь по-русски, на «ты», 1–3 коротких предложения, без рода в прошедшем времени.
+Если не уверена — найди в интернете (лучше 1 поиск, максимум 2) и опирайся на найденное; предпочитай надёжные кулинарные и пищевые источники.
+Если вопрос не про еду, готовку или питание — ответь ровно «Я только про еду и дневник» и не ищи.
+О здоровье — мягко и с оговоркой: польза и вред у всех разные, лучше спросить врача. Ничего не придумывай; не знаешь — так и скажи.
+Ссылки в текст не вставляй: приложение покажет источники само.`;
 const DAYS = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
 
 function headers(origin: string | null) {
@@ -37,7 +49,9 @@ async function sha256(text: string) {
   return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+let callerId: string | null = null;
 async function allowed(req: Request) {
+  callerId = null;
   const trial = req.headers.get("x-trial-key") || "";
   if (trial && TRIAL_KEY_SHA256 && trial.length < 200 && await sha256(trial) === TRIAL_KEY_SHA256) return "trial";
   const auth = req.headers.get("authorization") || "";
@@ -49,7 +63,8 @@ async function allowed(req: Request) {
     });
     if (!r.ok) return null;
     const u = await r.json();
-    return u && ALLOWED_USERS.has(u.id) ? "user" : null;
+    if (u && ALLOWED_USERS.has(u.id)) { callerId = u.id; return "user"; }
+    return null;
   } catch { return null; }
 }
 
@@ -119,6 +134,72 @@ function buildMessage(b: any) {
   return lines.join("\n");
 }
 
+async function rpc(name: string, args: unknown) {
+  const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? "";
+  const r = await fetch(`${url}/rest/v1/rpc/${name}`, {
+    method: "POST", headers: { apikey: key, authorization: `Bearer ${key}`, "content-type": "application/json" },
+    body: JSON.stringify(args ?? {}), signal: AbortSignal.timeout(8000),
+  });
+  if (!r.ok) throw new Error(`rpc ${name} ${r.status}`);
+  return await r.json();
+}
+
+async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) => Response) {
+  let used = 0;
+  try { used = Number(await rpc("meal_web_searches_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
+  if (used >= WEB_PER_DAY) return reply({ error: "web_limit", used }, 429);
+  const question = clean(b.text, MAX_TEXT);
+  const context = b.previous && b.previous.text ? `Перед этим человек спросил: ${clean(b.previous.text, MAX_TEXT)}` +
+    (b.previous.answer ? `\nПриложение ответило: ${clean(b.previous.answer, 600)}` : "") : "";
+  const messages: any[] = [{ role: "user", content: (context ? context + "\n\n" : "") + `Вопрос: ${question}` }];
+  const usage = { input: 0, cacheWrite: 0, cacheRead: 0, output: 0, searches: 0 };
+  const content: any[] = [];
+  const t0 = Date.now();
+  let stop = "";
+  for (let step = 0; step < 3; step++) {
+    let r: Response;
+    try {
+      r = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
+        body: JSON.stringify({
+          model: MODEL, max_tokens: 800, thinking: { type: "disabled" }, output_config: { effort: EFFORT },
+          system: WEB_SYSTEM, messages,
+          tools: [{ type: "web_search_20250305", name: "web_search", max_uses: WEB_PER_QUESTION }],
+        }),
+        signal: AbortSignal.timeout(45000),
+      });
+    } catch { return reply({ error: "model_unreachable", ms: Date.now() - t0 }, 502); }
+    const data = await r.json().catch(() => null);
+    if (!r.ok || !data) return reply({ error: "model", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);
+    const u = data.usage || {};
+    usage.input += u.input_tokens || 0; usage.cacheWrite += u.cache_creation_input_tokens || 0;
+    usage.cacheRead += u.cache_read_input_tokens || 0; usage.output += u.output_tokens || 0;
+    usage.searches += u.server_tool_use?.web_search_requests || 0;
+    content.push(...(data.content || []));
+    stop = data.stop_reason;
+    if (stop !== "pause_turn") break;
+    messages.push({ role: "assistant", content: data.content });
+  }
+  const queries = content.filter((c) => c.type === "server_tool_use" && c.name === "web_search").map((c) => clean(c.input?.query, 200));
+  const seen = new Set<string>(), sources: { title: string; url: string }[] = [];
+  const addSrc = (url: unknown, title: unknown) => {
+    const u = String(url || "");
+    if (!/^https:\/\//.test(u) || seen.has(u) || sources.length >= 3) return;
+    seen.add(u); sources.push({ url: u.slice(0, 500), title: clean(title || u, 160) });
+  };
+  for (const c of content) if (c.type === "text") for (const ci of c.citations || []) addSrc(ci.url, ci.title);
+  if (!sources.length) for (const c of content) if (c.type === "web_search_tool_result" && Array.isArray(c.content)) for (const x of c.content.slice(0, 2)) addSrc(x.url, x.title);
+  const answer = content.filter((c) => c.type === "text").map((c) => c.text).join("").replace(/\s+/g, " ").trim().slice(0, 1200);
+  const cost = (usage.input * PRICE.input + usage.cacheWrite * PRICE.cacheWrite + usage.cacheRead * PRICE.cacheRead + usage.output * PRICE.output) / 1e6 + usage.searches * WEB_PRICE;
+  const status = !answer ? "empty" : usage.searches ? "searched" : "no_search";
+  let logged = true;
+  try { await rpc("meal_web_log", { p: { uid: callerId, question, context, queries, sources: usage.searches ? sources : [], answer, searches: usage.searches, cost_usd: Number(cost.toFixed(6)), status } }); }
+  catch { logged = false; }
+  return reply({ ok: !!answer, answer, sources: usage.searches ? sources : [], queries, searches: usage.searches, used_today: used + usage.searches,
+    limit: WEB_PER_DAY, cost_usd: Number(cost.toFixed(6)), ms_model: Date.now() - t0, stop, logged });
+}
+
 Deno.serve(async (req) => {
   const h = headers(req.headers.get("origin"));
   const reply = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: h });
@@ -131,6 +212,7 @@ Deno.serve(async (req) => {
   if (!b || typeof b.text !== "string" || !b.text.trim() || b.text.length > MAX_TEXT || typeof b.now !== "string") return reply({ error: "invalid" }, 400);
   const key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) return reply({ error: "no_model_key" }, 500);
+  if (b.mode === "web") return webAnswer(b, key, reply);
 
   const message = buildMessage(b);
   const t0 = Date.now();

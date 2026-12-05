@@ -8,13 +8,21 @@
  * один временный пропуск (access token, живёт около часа) — до того, как site-trial.js отделит память (window.HaikuPass).
  * Ключ дневника и пропуск для продления она не читает, сама ничего не пишет и вход не продлевает: пропуск истёк —
  * открыть настоящий Meal на минуту и обновить эту страницу.
+ *
+ * Вопросы (05.12.2026, «да» Астамура): вопрос о своих записях, продукте или готовке сначала получает бот приложения — его
+ * справочник «Как готовить» и данные. Нет ответа в базе — Haiku ищет в интернете (функция, mode "web": до 2 поисков на вопрос,
+ * 30 в день); каждый такой случай сервер пишет в журнал ai_shared.meal_web_questions — что спрашивают и чего нет в базе.
+ *
+ * Разговор голосом (05.12.2026, просьба Астамура): кнопка «Голосом» в шапке чата — слушает фразу (распознавание речи
+ * телефона), отправляет, читает ответ встроенным голосом телефона и снова слушает. «Хватит» или «стоп», кнопка «Стоп»
+ * или две паузы подряд без слов — разговор выключается. Голос и распознавание бесплатные, платится только Haiku.
  * — Claude · 05.12.2026 */
 (function(){
 'use strict';
 var FN='https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model';
 var pass=window.HaikuPass;
 if(!pass||typeof MealBot==='undefined')return;
-var ADDED={}, prev=null, pending=null, spent=0, count=0, asks={}, askSeq=0;
+var ADDED={}, lastQA=null, prev=null, pending=null, spent=0, count=0, asks={}, askSeq=0;
 function pad(n){return String(n).padStart(2,'0')}
 function localNow(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -51,13 +59,83 @@ function change(chat,c,t){
 }
 function meta(j){return '<p class="mlHint">Haiku · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
 function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
+var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «/;
+var QUESTION={short_question:1,advice:1,records_question:1};
+function plain(h){return String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
+function sourcesHTML(list){return list&&list.length?'<p class="mlHint">Источники: '+list.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>'}).join(', ')+'</p>':''}
+/* вопрос, на который в базе нет ответа: Haiku ищет в интернете; случай пишется в журнал на сервере */
+async function webTurn(chat,text,ctx,slot,at,t){
+ var nowMs=Date.parse(t+'Z'),body={mode:'web',text:text,now:t};
+ if(lastQA&&nowMs-lastQA.ms<600e3)body.previous={text:lastQA.text,answer:lastQA.answer};
+ var j;
+ try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body)});
+  j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
+ if(j.http===429){show(chat,slot,'<p>В базе ответа нет, а поиски в интернете на сегодня кончились (30 в день). Вопрос можно задать завтра.</p>',ctx);return}
+ if(j.http!==200||!j.answer){show(chat,slot,'<p>В базе ответа нет, и найти в интернете не получилось ('+esc(j.error||'нет связи')+').</p>',ctx);return}
+ spent+=j.cost_usd||0;lastQA={ms:nowMs,text:text,answer:j.answer};
+ show(chat,slot,'<p>'+esc(j.answer)+'</p>'+sourcesHTML(j.sources)+
+  '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'В базе ответа нет — ответила Haiku без поиска')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
+  ' · поисков сегодня '+(j.used_today||0)+' из '+(j.limit||30)+(j.logged===false?' · в журнал не записалось':'')+'</p>',ctx);
+}
 function show(chat,slot,html,ctx){
  chat.busy--;
  var i=chat.msgs.indexOf(slot);if(i<0)return;
  chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};
  if(chat===D)ctx.render();
+ if(talk)speakThen(spoken(html),listen);
 }
-async function turn(chat,text,ctx){
+/* ── разговор голосом ── */
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition, talk=false, rec=null, quiet=0, btn=null;
+function spoken(html){
+ var d=document.createElement('div');d.innerHTML=html;
+ d.querySelectorAll('.mlHint,.mbChips,button').forEach(function(x){x.remove()});
+ var t=plain(d.innerHTML);
+ if(!t&&/data-food-receipt/.test(html))t='Записал.';
+ return t.slice(0,320);
+}
+function speakThen(text,next){
+ if(!text||!window.speechSynthesis){next&&next();return}
+ try{speechSynthesis.cancel()}catch(e){}
+ var u=new SpeechSynthesisUtterance(text),done=false;u.lang='ru-RU';
+ var fin=function(){if(done)return;done=true;next&&next()};
+ u.onend=fin;u.onerror=fin;setTimeout(fin,Math.min(20000,1500+text.length*90));   // iOS иногда не присылает onend
+ try{speechSynthesis.speak(u)}catch(e){fin()}
+}
+function setTalk(on,note){
+ talk=on;quiet=0;
+ if(btn)btn.textContent=on?'Стоп':'Голосом';
+ if(!on){try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}
+  if(note){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(note)+'</p>'});(CTX||DEF()).render()}}
+}
+function listen(){
+ if(!talk||!SR||rec)return;
+ var r=new SR(),got=false;rec=r;r.lang='ru-RU';r.interimResults=false;r.maxAlternatives=1;
+ if(btn)btn.textContent='Слушаю… Стоп';
+ r.onresult=function(e){
+  var t=String(e.results[0][0].transcript||'').trim();if(!t)return;got=true;quiet=0;
+  if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){rec=null;setTalk(false,'Разговор голосом выключен.');return}
+  if(btn)btn.textContent='Стоп';
+  var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t};chat.msgs.push(m);
+  CTX=CTX||DEF();turn(chat,t,CTX,m);
+ };
+ r.onerror=function(e){if(e&&(e.error==='not-allowed'||e.error==='service-not-allowed')){rec=null;setTalk(false,'Нет доступа к микрофону или распознаванию речи: разреши их Safari в настройках телефона.')}};
+ r.onend=function(){rec=null;if(!talk||got)return;if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else listen()};
+ try{r.start()}catch(e){rec=null;setTalk(false,'Не получилось включить микрофон.')}
+}
+function DEF(){return {render:renderChat,respond:respond}}
+function addButton(){
+ var clear=document.getElementById('chatClear');if(!clear||btn)return;
+ btn=document.createElement('button');btn.type='button';btn.className='mini';btn.id='haikuTalk';btn.textContent='Голосом';
+ if(!SR){btn.disabled=true;btn.title='Этот браузер не умеет распознавать речь'}
+ btn.addEventListener('click',function(){
+  if(talk){setTalk(false);return}
+  setTalk(true);
+  speakThen('Слушаю.',listen);   // первый звук — в нажатии: iOS разрешает голос только после касания
+ });
+ clear.insertAdjacentElement('afterend',btn);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
+async function turn(chat,text,ctx,m){
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Haiku думает'};
  chat.msgs.push(slot);chat.busy++;ctx.render();
  var at=pass.token();
@@ -72,6 +150,15 @@ async function turn(chat,text,ctx){
  if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
  pending=null;prev={ms:nowMs,text:text};count++;spent+=j.cost_usd||0;
  var res=j.result,h='',ask=null,wrote=false;
+ var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
+ if(QUESTION[res.kind]&&!acts.length&&ctx.respond&&m){
+  /* вопрос — сначала бот приложения: «Как готовить», состав, записи дневника */
+  var bh='';try{bh=ctx.respond(m)||''}catch(e){bh=''}
+  var bt=plain(bh);
+  if(bh&&!NOANS.test(bt)){lastQA={ms:nowMs,text:text,answer:bt.slice(0,600)};show(chat,slot,bh+meta(j),ctx);return}
+  if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
+  show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
+ }
  (res.commands||[]).forEach(function(c){
   if(c.op==='ask'){ask=c;return}
   if(c.op==='add'&&c.product){h+=write(chat,c,t);wrote=true}
@@ -93,7 +180,7 @@ document.addEventListener('click',function(e){
  e.preventDefault();e.stopPropagation();
  var ask=asks[b.getAttribute('data-haiku-ask')],opt=ask&&ask.options[+b.getAttribute('data-haiku-opt')];if(!ask||!opt)return;
  delete asks[b.getAttribute('data-haiku-ask')];
- var chat=D;chat.msgs.push({id:'m'+(++chat.seq),who:'me',kind:'text',text:opt});
+ var chat=D,mo={id:'m'+(++chat.seq),who:'me',kind:'text',text:opt};chat.msgs.push(mo);
  if(ask.guard==='old_record'){
   pending=null;
   var yes=opt==='Удалить'||opt==='Заменить',h;
@@ -102,7 +189,7 @@ document.addEventListener('click',function(e){
   else{var f=remove(ask.target);h=f?'<p>Удалил «'+esc(nameOf(f.item))+'».</p>':'<p>Запись уже убрана.</p>'}
   chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:h});CTX.render();return;
  }
- turn(chat,opt,CTX);
+ turn(chat,opt,CTX,mo);
 },true);
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;turn(chat,m.text,ctx);return true}};
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;turn(chat,m.text,ctx,m);return true}};
 })();
