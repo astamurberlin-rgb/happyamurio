@@ -1,7 +1,7 @@
 {
  "report": {
-  "strings": 5667,
-  "translated": 5681,
+  "strings": 5676,
+  "translated": 5696,
   "with_issues": 20,
   "issue_kinds": [
    [
@@ -87,7 +87,7 @@
     "stage": "translate"
    }
   ],
-  "notes": 772,
+  "notes": 773,
   "cost": {
    "stages": {
     "fix1": {
@@ -99,6 +99,16 @@
      "thinking": 32262,
      "requests": 8,
      "usd": 0.6789
+    },
+    "gap1": {
+     "input": 835,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 21281,
+     "output": 2069,
+     "thinking": 956,
+     "requests": 1,
+     "usd": 0.0245
     },
     "glossary": {
      "input": 86486,
@@ -152,14 +162,14 @@
     }
    },
    "total": {
-    "input": 544762,
+    "input": 545597,
     "cache_1h": 42511,
     "cache_5m": 0,
-    "cache_read": 1872728,
-    "output": 1028893,
-    "thinking": 504031,
-    "requests": 93,
-    "usd": 11.7358
+    "cache_read": 1894009,
+    "output": 1030962,
+    "thinking": 504987,
+    "requests": 94,
+    "usd": 11.7603
    }
   }
  },
