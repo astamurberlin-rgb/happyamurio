@@ -1,0 +1,521 @@
+{
+"catalog": "kav",
+"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+"names": {
+"ZMAD04": {
+"en": "Adyghe cheese, fried, in butter",
+"de": "Adygejski-Käse, gebraten, in Butter",
+"es": "Queso adigué, frito, en mantequilla"
+},
+"ZP01": {
+"en": "Corn, white, cooked",
+"de": "Mais, weiß, gekocht",
+"es": "Maíz blanco, cocido"
+},
+"ZP02": {
+"en": "Corn, white, fresh",
+"de": "Mais, weiß, frisch",
+"es": "Maíz blanco, fresco"
+},
+"ZA01A": {
+"en": "Abysta, plain, without salt and butter",
+"de": "Abysta, pur, ohne Salz und Butter",
+"es": "Abysta, sola, sin sal ni mantequilla"
+},
+"ZA01B": {
+"en": "Abysta with suluguni, cheese slices on top",
+"de": "Abysta mit Suluguni, Käsescheiben obenauf",
+"es": "Abysta con suluguni, lonchas de queso por encima"
+},
+"ZA02": {
+"en": "Ailadzh, cornmeal porridge with cheese",
+"de": "Ailadsch, Maisbrei mit Käse",
+"es": "Ailadzh, gachas de maíz con queso"
+},
+"ZA03": {
+"en": "Amgyal, corn flatbread with cheese",
+"de": "Amgjal, Maisfladen mit Käse",
+"es": "Amgyal, torta de maíz con queso"
+},
+"ZA04": {
+"en": "Khachapuri, closed, round, Imeretian style, with young suluguni",
+"de": "Chatschapuri, geschlossen, rund, imeretische Art, mit jungem Suluguni",
+"es": "Jachapuri, cerrado, redondo, al estilo imeretio, con suluguni joven"
+},
+"ZA05": {
+"en": "Khachapuri, open, Megrelian style, cheese inside and on top",
+"de": "Chatschapuri, offen, megrelische Art, Käse innen und obenauf",
+"es": "Jachapuri, abierto, al estilo megrelio, queso dentro y por encima"
+},
+"ZA08": {
+"en": "Cheese boat, butter and egg",
+"de": "Käseschiffchen, Butter und Ei",
+"es": "Barquita de queso, mantequilla y huevo"
+},
+"ZA06": {
+"en": "Cheese boat, butter, without egg",
+"de": "Käseschiffchen, Butter, ohne Ei",
+"es": "Barquita de queso, mantequilla, sin huevo"
+},
+"ZA07": {
+"en": "Cheese boat, egg, without butter",
+"de": "Käseschiffchen, Ei, ohne Butter",
+"es": "Barquita de queso, huevo, sin mantequilla"
+},
+"ZA08A": {
+"en": "Cheese boat, lard and egg",
+"de": "Käseschiffchen, Speck und Ei",
+"es": "Barquita de queso, tocino y huevo"
+},
+"ZA08B": {
+"en": "Cheese boat, lard, without egg",
+"de": "Käseschiffchen, Speck, ohne Ei",
+"es": "Barquita de queso, tocino, sin huevo"
+},
+"ZA08C": {
+"en": "Cheese boat, without butter and egg",
+"de": "Käseschiffchen, ohne Butter und Ei",
+"es": "Barquita de queso, sin mantequilla ni huevo"
+},
+"ZA09": {
+"en": "Achma, layered cheese pie",
+"de": "Atschma, geschichteter Käsekuchen",
+"es": "Achma, pastel de queso en capas"
+},
+"ZA10A": {
+"en": "Suluguni, soft, sliced",
+"de": "Suluguni, weich, in Scheiben",
+"es": "Suluguni, blando, en lonchas"
+},
+"ZA10B": {
+"en": "Suluguni, young, sliced",
+"de": "Suluguni, jung, in Scheiben",
+"es": "Suluguni, joven, en lonchas"
+},
+"ZA10C": {
+"en": "Suluguni, hard, sliced",
+"de": "Suluguni, hart, in Scheiben",
+"es": "Suluguni, duro, en lonchas"
+},
+"ZA10D": {
+"en": "Suluguni, smoked, sliced",
+"de": "Suluguni, geräuchert, in Scheiben",
+"es": "Suluguni, ahumado, en lonchas"
+},
+"ZA11A": {
+"en": "Suluguni, fried, hard, in a dry pan",
+"de": "Suluguni, gebraten, hart, in trockener Pfanne",
+"es": "Suluguni, frito, duro, en sartén sin aceite"
+},
+"ZA11B": {
+"en": "Suluguni, fried, smoked, in a dry pan",
+"de": "Suluguni, gebraten, geräuchert, in trockener Pfanne",
+"es": "Suluguni, frito, ahumado, en sartén sin aceite"
+},
+"ZA12": {
+"en": "Akud, thick Abkhazian lobio",
+"de": "Akud, dickes Lobio nach abchasischer Art",
+"es": "Akud, lobio espeso al estilo abjasio"
+},
+"ZA13": {
+"en": "Akudrtsa, spicy red bean soup",
+"de": "Akudrza, würzige Suppe aus roten Bohnen",
+"es": "Akudrtsa, sopa picante de alubias rojas"
+},
+"ZA14": {
+"en": "Ajapsandali, Abkhazian style, stewed vegetables",
+"de": "Adschapsandali, abchasische Art, geschmortes Gemüse",
+"es": "Ajapsandali, al estilo abjasio, verduras guisadas"
+},
+"ZA15": {
+"en": "Achapa, green bean, with walnut paste",
+"de": "Atschapa aus grünen Bohnen, mit Walnusspaste",
+"es": "Achapa de judías verdes, con pasta de nueces"
+},
+"ZA16": {
+"en": "Achapa, spinach, with walnut paste",
+"de": "Atschapa aus Spinat, mit Walnusspaste",
+"es": "Achapa de espinacas, con pasta de nueces"
+},
+"ZA17A": {
+"en": "Achapa, beetroot, with walnut paste",
+"de": "Atschapa aus Roter Bete, mit Walnusspaste",
+"es": "Achapa de remolacha, con pasta de nueces"
+},
+"ZA17B": {
+"en": "Achapa, cabbage, white cabbage, with walnuts",
+"de": "Atschapa aus Kohl, Weißkohl, mit Walnüssen",
+"es": "Achapa de col, col blanca, con nueces"
+},
+"ZA18": {
+"en": "Eggplant rolls with walnuts, Abaklazhanchapa",
+"de": "Auberginenröllchen mit Walnüssen, Abaklashantschapa",
+"es": "Rollitos de berenjena con nueces, Abaklazhanchapa"
+},
+"ZA19": {
+"en": "Peppers with walnuts, Apyrpylchapa, rolls",
+"de": "Paprika mit Walnüssen, Apyrpyltschapa, Röllchen",
+"es": "Pimientos con nueces, Apyrpylchapa, rollitos"
+},
+"ZA20": {
+"en": "Cucumbers, salted with elderberry, fermented",
+"de": "Gurken, gesalzen mit Holunder, milchsauer vergoren",
+"es": "Pepinos salados con saúco, fermentados"
+},
+"ZA21": {
+"en": "Cabbage, salted, Abkhazian style, with beetroot and adjika",
+"de": "Kohl, gesalzen, abchasische Art, mit Roter Bete und Adschika",
+"es": "Col salada al estilo abjasio, con remolacha y adjika"
+},
+"ZA22": {
+"en": "Tsitsak, salted peppers",
+"de": "Zizak, gesalzene Paprika",
+"es": "Tsitsak, pimientos salados"
+},
+"ZA23": {
+"en": "Khash, Caucasian",
+"de": "Chasch, kaukasisch",
+"es": "Jash, caucásico"
+},
+"ZA24": {
+"en": "Solyanka, Sukhumi style, Caucasian, meat with pickles",
+"de": "Soljanka nach Suchumi-Art, kaukasisch, Fleisch mit Gurken",
+"es": "Solianka al estilo de Sujumi, caucásica, carne con pepinos"
+},
+"ZA25": {
+"en": "Arashykh, walnut sauce",
+"de": "Araschych, Walnusssoße",
+"es": "Arashyj, salsa de nueces"
+},
+"ZA26A": {
+"en": "Chicken in Arashykh sauce, boiled",
+"de": "Hähnchen in Araschych-Soße, gekocht",
+"es": "Pollo en salsa arashyj, cocido"
+},
+"ZA26B": {
+"en": "Turkey in Arashykh sauce, boiled",
+"de": "Pute in Araschych-Soße, gekocht",
+"es": "Pavo en salsa arashyj, cocido"
+},
+"ZA27": {
+"en": "Kharcho, Abkhazian style, beef in thick walnut sauce",
+"de": "Chartscho, abchasische Art, Rindfleisch in dicker Walnusssoße",
+"es": "Jarcho al estilo abjasio, ternera en salsa espesa de nueces"
+},
+"ZA28": {
+"en": "Kuchmachi, Abkhazian style, offal with pomegranate",
+"de": "Kutschmatschi, abchasische Art, Innereien mit Granatapfel",
+"es": "Kuchmachi al estilo abjasio, casquería con granada"
+},
+"ZA29": {
+"en": "Kaurma, Abkhazian style, Akurma, lamb in its own fat",
+"de": "Kaurma, abchasische Art, Akurma, Lamm im eigenen Fett",
+"es": "Kaurma al estilo abjasio, Akurma, cordero en su propia grasa"
+},
+"ZA30": {
+"en": "Azhy dzny, smoked meat, sliced",
+"de": "Ashy dsny, Räucherfleisch, in Scheiben",
+"es": "Azhy dzny, carne ahumada, en lonchas"
+},
+"ZA31": {
+"en": "Azhy dzny, pan-fried, smoked meat with onion and adjika",
+"de": "Ashy dsny aus der Pfanne, Räucherfleisch mit Zwiebeln und Adschika",
+"es": "Azhy dzny a la sartén, carne ahumada con cebolla y adjika"
+},
+"ZA32A": {
+"en": "Quail, wild, fried, pan-fried, in butter",
+"de": "Wachtel, wild, gebraten, in der Pfanne, in Butter",
+"es": "Codorniz salvaje, frita, a la sartén, con mantequilla"
+},
+"ZA32B": {
+"en": "Quail, wild, spit-roasted",
+"de": "Wachtel, wild, am Spieß",
+"es": "Codorniz salvaje, al espetón"
+},
+"ZA33A": {
+"en": "Duck, wild, with adjika, fried",
+"de": "Ente, wild, mit Adschika, gebraten",
+"es": "Pato salvaje con adjika, frito"
+},
+"ZA33B": {
+"en": "Duck, wild, in walnut sauce",
+"de": "Ente, wild, in Walnusssoße",
+"es": "Pato salvaje en salsa de nueces"
+},
+"ZA34A": {
+"en": "Caucasian tur, stewed, with adjika and onion",
+"de": "Kaukasischer Tur, geschmort, mit Adschika und Zwiebeln",
+"es": "Tur del Cáucaso, guisado, con adjika y cebolla"
+},
+"ZA34B": {
+"en": "Caucasian tur, shashlik",
+"de": "Kaukasischer Tur, Schaschlik",
+"es": "Tur del Cáucaso, shashlik"
+},
+"ZA35": {
+"en": "Akuats, boiled wedding meat",
+"de": "Akuaz, gekochtes Hochzeitsfleisch",
+"es": "Akuats, carne cocida de boda"
+},
+"ZA36": {
+"en": "Azhvtsa, boiled tripe with adjika and savory",
+"de": "Ashwza, gekochter Pansen mit Adschika und Bohnenkraut",
+"es": "Azhvtsa, callos cocidos con adjika y ajedrea"
+},
+"ZA37": {
+"en": "Kid goat, spit-roasted, Ashchytsra, with adjika",
+"de": "Zicklein am Spieß, Aschtschyzra, mit Adschika",
+"es": "Cabrito al espetón, Ashchytsra, con adjika"
+},
+"ZA38": {
+"en": "Adzhindzhukh, Abkhazian churchkhela",
+"de": "Adschindschuch, abchasische Tschurtschchela",
+"es": "Adzhindzhuj, churchjela abjasia"
+},
+"ZA39": {
+"en": "Adjika, red, Apyrpyl-dzhika, classic",
+"de": "Adschika, rot, Apyrpyl-Dschika, klassisch",
+"es": "Adjika roja, Apyrpyl-dzhika, clásica"
+},
+"ZA40": {
+"en": "Adjika, green, \"Amtsa\"",
+"de": "Adschika, grün, „Amza“",
+"es": "Adjika verde, «Amtsa»"
+},
+"ZA41": {
+"en": "Asydzbal, cherry plum sauce",
+"de": "Asydsbal, Kirschpflaumensoße",
+"es": "Asydzbal, salsa de ciruela cereza"
+},
+"ZA42": {
+"en": "Adzyrdz, matsoni-based sauce",
+"de": "Adsyrds, Soße auf Mazoni-Basis",
+"es": "Adzyrdz, salsa a base de matsoni"
+},
+"ZA43C": {
+"en": "Churchkhela, with walnuts",
+"de": "Tschurtschchela, mit Walnüssen",
+"es": "Churchjela, con nueces"
+},
+"ZA43A": {
+"en": "Churchkhela, with walnuts and hazelnuts",
+"de": "Tschurtschchela, mit Walnüssen und Haselnüssen",
+"es": "Churchjela, con nueces y avellanas"
+},
+"ZA43B": {
+"en": "Churchkhela, with hazelnuts",
+"de": "Tschurtschchela, mit Haselnüssen",
+"es": "Churchjela, con avellanas"
+},
+"ZA44": {
+"en": "Akalmysh, grape jelly with cornmeal",
+"de": "Akalmysch, Traubengelee mit Maismehl",
+"es": "Akalmysh, gelatina de uva con harina de maíz"
+},
+"ZG01": {
+"en": "Khinkali with beef and pork, boiled",
+"de": "Chinkali mit Rind- und Schweinefleisch, gekocht",
+"es": "Jinkali de ternera y cerdo, cocidos"
+},
+"ZG02": {
+"en": "Khinkali with lamb and beef, boiled",
+"de": "Chinkali mit Lamm- und Rindfleisch, gekocht",
+"es": "Jinkali de cordero y ternera, cocidos"
+},
+"ZG03": {
+"en": "Khinkali with cheese, suluguni and cottage cheese",
+"de": "Chinkali mit Käse, Suluguni und Quark",
+"es": "Jinkali de queso, suluguni y requesón"
+},
+"ZG04": {
+"en": "Chakhokhbili, chicken with tomatoes",
+"de": "Tschachochbili, Hähnchen mit Tomaten",
+"es": "Chajojbili, pollo con tomates"
+},
+"ZG05": {
+"en": "Chkmeruli, chicken in creamy garlic sauce",
+"de": "Tschkmeruli, Hähnchen in Sahne-Knoblauch-Soße",
+"es": "Chkmeruli, pollo en salsa de nata y ajo"
+},
+"ZG06": {
+"en": "Ojakhuri, pork with potatoes",
+"de": "Odschachuri, Schweinefleisch mit Kartoffeln",
+"es": "Ojajuri, cerdo con patatas"
+},
+"ZG07": {
+"en": "Chashushuli, beef with tomatoes and peppers",
+"de": "Tschaschuschuli, Rindfleisch mit Tomaten und Paprika",
+"es": "Chashushuli, ternera con tomates y pimientos"
+},
+"ZG08": {
+"en": "Chikhirtma, chicken soup with egg",
+"de": "Tschichirtma, Hühnersuppe mit Ei",
+"es": "Chijirtma, sopa de pollo con huevo"
+},
+"ZG09": {
+"en": "Kharcho soup, beef with rice",
+"de": "Chartscho-Suppe, Rindfleisch mit Reis",
+"es": "Sopa jarcho, ternera con arroz"
+},
+"ZG10": {
+"en": "Mtsvadi, pork neck, shashlik",
+"de": "Mzwadi aus Schweinenacken, Schaschlik",
+"es": "Mtsvadi de aguja de cerdo, shashlik"
+},
+"ZG11": {
+"en": "Mtsvadi, lamb, rack shashlik",
+"de": "Mzwadi aus Lamm, Schaschlik vom Kotelettstrang",
+"es": "Mtsvadi de cordero, shashlik de costillar"
+},
+"ZG12": {
+"en": "Kupaty, pork, fried",
+"de": "Kupaty, Schwein, gebraten",
+"es": "Kupaty de cerdo, fritas"
+},
+"ZG13": {
+"en": "Lobiani, bean-filled flatbread",
+"de": "Lobiani, Fladenbrot mit Bohnen",
+"es": "Lobiani, pan plano relleno de alubias"
+},
+"ZG14": {
+"en": "Kubdari, Svan meat pie",
+"de": "Kubdari, swanische Fleischpastete",
+"es": "Kubdari, empanada esvana de carne"
+},
+"ZG15": {
+"en": "Penovani, puff pastry khachapuri with suluguni",
+"de": "Penowani, Blätterteig-Chatschapuri mit Suluguni",
+"es": "Penovani, jachapuri de hojaldre con suluguni"
+},
+"ZG24": {
+"en": "Mchadi, corn flatbreads",
+"de": "Mtschadi, Maisfladen",
+"es": "Mchadi, tortas de maíz"
+},
+"ZG25": {
+"en": "Shoti, Georgian bread",
+"de": "Schoti, georgisches Brot",
+"es": "Shoti, pan georgiano"
+},
+"ZG16": {
+"en": "Satsivi, chicken in walnut sauce",
+"de": "Saziwi, Hähnchen in Walnusssoße",
+"es": "Satsivi, pollo en salsa de nueces"
+},
+"ZG18": {
+"en": "Chicken tabaka, pressed and fried",
+"de": "Hähnchen Tabaka, unter der Presse gebraten",
+"es": "Pollo tabaka, frito bajo prensa"
+},
+"ZG17": {
+"en": "Lobio with walnuts, red beans",
+"de": "Lobio mit Walnüssen, rote Bohnen",
+"es": "Lobio con nueces, alubias rojas"
+},
+"ZG21": {
+"en": "Georgian salad, tomatoes, cucumbers, walnut dressing",
+"de": "Georgischer Salat, Tomaten, Gurken, Walnussdressing",
+"es": "Ensalada georgiana, tomates, pepinos, aliño de nueces"
+},
+"ZG19": {
+"en": "Chanakhi, beef with vegetables in a clay pot",
+"de": "Tschanachi, Rindfleisch mit Gemüse im Tontopf",
+"es": "Chanají, ternera con verduras en cazuela de barro"
+},
+"ZG20": {
+"en": "Chakapuli, lamb with tarragon and cherry plums",
+"de": "Tschakapuli, Lamm mit Estragon und Kirschpflaumen",
+"es": "Chakapuli, cordero con estragón y ciruelas cereza"
+},
+"ZG22": {
+"en": "Pelamushi, grape dessert",
+"de": "Pelamuschi, Traubendessert",
+"es": "Pelamushi, postre de uva"
+},
+"ZG23": {
+"en": "Gozinaki, walnuts in honey",
+"de": "Gosinaki, Walnüsse in Honig",
+"es": "Gozinaki, nueces con miel"
+},
+"ZMAM01": {
+"en": "Tolma, in grape leaves, pork and beef",
+"de": "Tolma, in Weinblättern, Schweine- und Rindfleisch",
+"es": "Tolma, en hojas de parra, cerdo y ternera"
+},
+"ZMAM02": {
+"en": "Khashlama, beef in beer with vegetables",
+"de": "Chaschlama, Rindfleisch in Bier mit Gemüse",
+"es": "Jashlama, ternera en cerveza con verduras"
+},
+"ZMAM03": {
+"en": "Bozbash, lamb soup with chickpeas",
+"de": "Bosbasch, Lammsuppe mit Kichererbsen",
+"es": "Bozbash, sopa de cordero con garbanzos"
+},
+"ZMAM04": {
+"en": "Spas, matsoni soup with wheat groats",
+"de": "Spas, Mazoni-Suppe mit Weizengrütze",
+"es": "Spas, sopa de matsoni con trigo partido"
+},
+"ZMAM05": {
+"en": "Zhingyalov hats, flatbread with herbs",
+"de": "Schingjalow Chaz, Fladenbrot mit Kräutern",
+"es": "Zhingyalov jats, pan plano con hierbas"
+},
+"ZMAM06": {
+"en": "Gata, layered pastry with nuts",
+"de": "Gata, geschichtetes Gebäck mit Nüssen",
+"es": "Gata, pastel en capas con nueces"
+},
+"ZMAM07": {
+"en": "Harissa, chicken with bulgur",
+"de": "Harissa, Hähnchen mit Bulgur",
+"es": "Harisa, pollo con bulgur"
+},
+"ZMAM08": {
+"en": "Kololak, boiled turkey meatballs",
+"de": "Kololak, gekochte Putenfleischbällchen",
+"es": "Kololak, albóndigas de pavo cocidas"
+},
+"ZMAM09": {
+"en": "Lahmajoun, thin flatbread with minced meat",
+"de": "Lahmadschun, dünnes Fladenbrot mit Hackfleisch",
+"es": "Lahmacun, pan plano fino con carne picada"
+},
+"ZMDG01": {
+"en": "Avar khinkal, dumplings with meat and sauce, without broth",
+"de": "Awarischer Chinkal, Teigstücke mit Fleisch und Soße, ohne Brühe",
+"es": "Jinkal avar, ñoquis de masa con carne y salsa, sin caldo"
+},
+"ZMDG02": {
+"en": "Kurze with meat, boiled",
+"de": "Kurse mit Fleisch, gekocht",
+"es": "Kurze de carne, cocidos"
+},
+"ZMDG03": {
+"en": "Chudu with meat, thin pie in a dry pan",
+"de": "Tschudu mit Fleisch, dünne Pastete in trockener Pfanne",
+"es": "Chudu de carne, empanada fina en sartén sin aceite"
+},
+"ZMDG04": {
+"en": "Chudu with cottage cheese and herbs",
+"de": "Tschudu mit Quark und Kräutern",
+"es": "Chudu con requesón y hierbas"
+},
+"ZMAD01": {
+"en": "Adyghe cheese",
+"de": "Adygejischer Käse",
+"es": "Queso adigué"
+},
+"ZMAD02": {
+"en": "Gedlibzhe, chicken in sour cream sauce",
+"de": "Gedlibshe, Hähnchen in Sauerrahmsoße",
+"es": "Gedlibzhe, pollo en salsa de nata agria"
+},
+"ZMAD03": {
+"en": "Guubaty, puff pastry pies with Adyghe cheese",
+"de": "Guubaty, Blätterteigtaschen mit adygejischem Käse",
+"es": "Guubaty, empanadillas de hojaldre con queso adigué"
+}
+}
+}

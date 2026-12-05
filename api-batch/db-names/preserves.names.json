@@ -1,0 +1,156 @@
+{
+"catalog": "preserves",
+"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+"names": {
+"hmpreserve:cornelian-cherry-preserve": {
+"en": "Cornelian cherry preserve",
+"de": "Kornelkirschenkonfitüre",
+"es": "Confitura de cornejo"
+},
+"hmpreserve:raspberry-preserve-skurikhin": {
+"en": "Raspberry preserve",
+"de": "Himbeerkonfitüre",
+"es": "Confitura de frambuesa"
+},
+"hmpreserve:blackcurrant-jam-skurikhin": {
+"en": "Blackcurrant jam",
+"de": "Konfitüre aus schwarzen Johannisbeeren",
+"es": "Mermelada de grosella negra"
+},
+"hmpreserve:cherry-preserve-gost": {
+"en": "Sour cherry preserve",
+"de": "Sauerkirschkonfitüre",
+"es": "Confitura de guinda"
+},
+"hmpreserve:blackcurrant-preserve-gost": {
+"en": "Blackcurrant preserve, with whole berries",
+"de": "Konfitüre aus schwarzen Johannisbeeren, mit ganzen Beeren",
+"es": "Confitura de grosella negra, con bayas enteras"
+},
+"hmpreserve:gooseberry-blackcurrant-compote": {
+"en": "Gooseberry and blackcurrant compote",
+"de": "Kompott aus Stachelbeeren und schwarzen Johannisbeeren",
+"es": "Compota de grosella espinosa y grosella negra"
+},
+"hmpreserve:apple-compote-skurikhin-reference": {
+"en": "Apple compote, with fruit",
+"de": "Apfelkompott, mit Früchten",
+"es": "Compota de manzana, con fruta"
+},
+"usda:170645": {
+"en": "Apricot preserve / jam",
+"de": "Aprikosenkonfitüre",
+"es": "Confitura / mermelada de albaricoque"
+},
+"usda:168819": {
+"en": "Orange jam",
+"de": "Orangenkonfitüre",
+"es": "Mermelada de naranja"
+},
+"bls:S135000": {
+"en": "Citrus marmalade",
+"de": "Zitrusmarmelade",
+"es": "Mermelada de cítricos"
+},
+"bls:S161000": {
+"en": "Plum butter",
+"de": "Pflaumenmus",
+"es": "Crema de ciruela"
+},
+"bls:S132000": {
+"en": "Jam, extra",
+"de": "Konfitüre extra",
+"es": "Confitura extra"
+},
+"bls:S132100": {
+"en": "Jam, extra, with fructose and sweeteners",
+"de": "Konfitüre extra, mit Fruktose und Süßstoffen",
+"es": "Confitura extra, con fructosa y edulcorantes"
+},
+"usda:167706": {
+"en": "Jam, reduced sugar",
+"de": "Konfitüre, zuckerreduziert",
+"es": "Mermelada, reducida en azúcar"
+},
+"usda:169641": {
+"en": "Preserve / jam, generic",
+"de": "Konfitüre, allgemein",
+"es": "Confitura / mermelada, genérica"
+},
+"bls:Y841363": {
+"en": "Sour cherry compote, with berries",
+"de": "Sauerkirschkompott, mit Früchten",
+"es": "Compota de guinda, con frutos"
+},
+"usda:173956": {
+"en": "Sour cherries, in light syrup",
+"de": "Sauerkirschen, in leichtem Sirup",
+"es": "Guindas, en almíbar ligero"
+},
+"usda:171716": {
+"en": "Sour cherries, in heavy syrup",
+"de": "Sauerkirschen, in schwerem Sirup",
+"es": "Guindas, en almíbar denso"
+},
+"usda:173960": {
+"en": "Sweet cherries, in heavy syrup",
+"de": "Süßkirschen, in schwerem Sirup",
+"es": "Cerezas, en almíbar denso"
+},
+"usda:167770": {
+"en": "Sweet cherries, from heavy syrup, drained",
+"de": "Süßkirschen, aus schwerem Sirup, abgetropft",
+"es": "Cerezas, de almíbar denso, escurridas"
+},
+"bls:F606902": {
+"en": "Mandarin segments, from syrup, drained",
+"de": "Mandarinenspalten, aus Sirup, abgetropft",
+"es": "Gajos de mandarina, de almíbar, escurridos"
+},
+"bls:R381100": {
+"en": "Candied orange peel",
+"de": "Orangeat",
+"es": "Piel de naranja confitada"
+},
+"bls:R381200": {
+"en": "Candied lemon peel",
+"de": "Zitronat",
+"es": "Piel de limón confitada"
+},
+"bls:S475100": {
+"en": "Candied pineapple",
+"de": "Kandierte Ananas",
+"es": "Piña confitada"
+},
+"bls:S478100": {
+"en": "Candied ginger",
+"de": "Kandierter Ingwer",
+"es": "Jengibre confitado"
+},
+"bls:S472200": {
+"en": "Candied cocktail cherries",
+"de": "Kandierte Cocktailkirschen",
+"es": "Cerezas de cóctel confitadas"
+},
+"usda:167781": {
+"en": "Candied fruit, generic",
+"de": "Kandierte Früchte, allgemein",
+"es": "Fruta confitada, genérica"
+},
+"hmpreserve:feijoa-compote-whole": {
+"en": "Feijoa compote, homemade, with fruit",
+"de": "Feijoa-Kompott, hausgemacht, mit Früchten",
+"es": "Compota de feijoa, casera, con fruta"
+},
+"hmpreserve:feijoa-compote-drink": {
+"en": "Feijoa compote, without fruit",
+"de": "Feijoa-Kompott, ohne Früchte",
+"es": "Compota de feijoa, sin fruta"
+},
+"hmpreserve:feijoa-compote-fruit": {
+"en": "Feijoa, from compote",
+"de": "Feijoa, aus Kompott",
+"es": "Feijoa, de compota"
+}
+}
+}

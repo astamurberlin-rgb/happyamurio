@@ -1,0 +1,116 @@
+{
+"catalog": "recipes",
+"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+"names": {
+"bliny": {
+"en": "Pancakes (blini), made with milk",
+"de": "Pfannkuchen (Blini), mit Milch",
+"es": "Crepes (blinis), con leche"
+},
+"oladi": {
+"en": "Fritters (oladyi), made with kefir",
+"de": "Kleine Pfannkuchen (Oladji), mit Kefir",
+"es": "Tortitas (oladyi), con kéfir"
+},
+"syrniki": {
+"en": "Cottage cheese pancakes (syrniki)",
+"de": "Quarkpfannkuchen (Syrniki)",
+"es": "Tortitas de requesón (syrniki)"
+},
+"omlet": {
+"en": "Omelette",
+"de": "Omelett",
+"es": "Tortilla francesa"
+},
+"zapekanka": {
+"en": "Cottage cheese casserole",
+"de": "Quarkauflauf",
+"es": "Pastel de requesón al horno"
+},
+"draniki": {
+"en": "Potato pancakes (draniki)",
+"de": "Kartoffelpuffer (Draniki)",
+"es": "Tortitas de patata (draniki)"
+},
+"hleb": {
+"en": "Bread, wheat, yeast",
+"de": "Brot, Weizen, mit Hefe",
+"es": "Pan de trigo, con levadura"
+},
+"pizza-testo": {
+"en": "Pizza dough",
+"de": "Pizzateig",
+"es": "Masa de pizza"
+},
+"hachapuri": {
+"en": "Khachapuri, Imeretian style",
+"de": "Chatschapuri, imeretische Art",
+"es": "Jachapuri, estilo imeretiano"
+},
+"sharlotka": {
+"en": "Charlotte (sponge cake), with apples",
+"de": "Charlotte (Biskuitkuchen), mit Äpfeln",
+"es": "Charlotte (bizcocho), con manzanas"
+},
+"biskvit": {
+"en": "Sponge cake, classic",
+"de": "Biskuit, klassisch",
+"es": "Bizcocho, clásico"
+},
+"medovik": {
+"en": "Honey cake (medovik)",
+"de": "Honigtorte (Medowik)",
+"es": "Tarta de miel (medovik)"
+},
+"borshch": {
+"en": "Borscht",
+"de": "Borschtsch",
+"es": "Borsch"
+},
+"shchi": {
+"en": "Cabbage soup (shchi), with fresh cabbage",
+"de": "Kohlsuppe (Schtschi), mit frischem Kohl",
+"es": "Sopa de col (schi), con col fresca"
+},
+"sup-lapsha": {
+"en": "Chicken noodle soup",
+"de": "Hühnersuppe mit Nudeln",
+"es": "Sopa de pollo con fideos"
+},
+"olivye": {
+"en": "Olivier salad",
+"de": "Olivier-Salat",
+"es": "Ensaladilla Olivier"
+},
+"vinegret": {
+"en": "Vinegret (beet salad)",
+"de": "Vinegret (Rote-Bete-Salat)",
+"es": "Vinegret (ensalada de remolacha)"
+},
+"shuba": {
+"en": "Herring under a fur coat (layered salad)",
+"de": "Hering im Pelzmantel (Schichtsalat)",
+"es": "Arenque bajo abrigo de piel (ensalada en capas)"
+},
+"kotlety": {
+"en": "Meat patties (kotlety), homemade",
+"de": "Frikadellen (Kotlety), hausgemacht",
+"es": "Filetes rusos (kotlety), caseros"
+},
+"golubcy": {
+"en": "Cabbage rolls, stuffed (golubtsy)",
+"de": "Kohlrouladen (Golubzy)",
+"es": "Rollitos de col rellenos (golubtsí)"
+},
+"mayonez": {
+"en": "Mayonnaise, homemade",
+"de": "Mayonnaise, hausgemacht",
+"es": "Mayonesa, casera"
+},
+"pyure": {
+"en": "Mashed potatoes",
+"de": "Kartoffelpüree",
+"es": "Puré de patatas"
+}
+}
+}

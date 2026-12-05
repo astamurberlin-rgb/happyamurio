@@ -9,7 +9,7 @@
 Каталоги продуктов берутся из ветки meal-libraries (git show), файлы переводов кладутся сюда, каталоги не меняются.
 Claude · 05.12.2026
 """
-import gzip, json, os, re, subprocess, sys
+import glob, gzip, json, os, re, subprocess, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "i18n", "tools"))
 import make_requests as MR  # noqa: E402  (правила и глоссарий перевода)
@@ -329,7 +329,7 @@ NAMES_SCHEMA = schema({"id": {"type": "string"}, "en": {"type": "string"}, "de":
                       ["id"], "items")
 
 
-def libs():
+def libs(only=None, stage="db-names", size=100, max_tokens=10000):
     m = json.loads(subprocess.run(["git", "show", "origin/meal-libraries:manifest.json"], capture_output=True, check=True).stdout)["libraries"]
 
     def load(k):
@@ -379,6 +379,8 @@ def libs():
             if not src:
                 continue
         need = [l for l in want if l not in names]
+        if only is not None:
+            need = [l for l in need if (cat, fid, l) in only]
         if need:
             items.append({"cat": cat, "fid": fid, "src": src, "names": names, "need": need})
     by_cat = {}
@@ -386,8 +388,8 @@ def libs():
         by_cat.setdefault(it["cat"], []).append(it)
     reqs, mp, total = [], {}, 0
     for cat, lst in by_cat.items():
-        for i, ch in enumerate(chunks(lst, 100, 10 ** 9)):
-            cid = f"n-{cat}-{i + 1:03d}"[:64]
+        for i, ch in enumerate(chunks(lst, size, 10 ** 9)):
+            cid = (f"n-{cat}-{i + 1:03d}" if only is None else f"m-{cat}-{i + 1:03d}")[:64]
             payload = []
             for j, it in enumerate(ch):
                 x = {"id": f"f{j + 1}", "source": f'{it["src"]}: {it["names"][it["src"]]}',
@@ -395,12 +397,43 @@ def libs():
                 payload.append(x)
                 mp[f"{cid}:f{j + 1}"] = [it["cat"], it["fid"], it["need"]]
                 total += len(it["need"])
-            reqs.append(req(cid, OPUS, NAMES_RULES, f"Database: {cat}. Items (JSON):\n\n" + lines(payload), NAMES_SCHEMA, 10000, effort="low", cache=True))
+            reqs.append(req(cid, OPUS, NAMES_RULES, f"Database: {cat}. Items (JSON):\n\n" + lines(payload), NAMES_SCHEMA, max_tokens, effort="low", cache=True))
     os.makedirs(f"{OUT}/db-names", exist_ok=True)
-    json.dump(mp, open(f"{OUT}/db-names/map.json", "w", encoding="utf-8"), ensure_ascii=False)
     print("названий к переводу:", total, {c: len(v) for c, v in by_cat.items()})
+    if only is not None:   # дозапрос: своя карта, прежняя остаётся
+        json.dump(mp, open(f"{OUT}/db-names/map-{stage}.json", "w", encoding="utf-8"), ensure_ascii=False)
+        return [write("db-names", stage, reqs)]
+    json.dump(mp, open(f"{OUT}/db-names/map.json", "w", encoding="utf-8"), ensure_ascii=False)
     half = len(reqs) // 2
     return [write("db-names", "db-names-1", reqs[:half]), write("db-names", "db-names-2", reqs[half:])]
+
+
+def names_missing():
+    """Что не дошло в первом заходе (ответ оборвался на потолке): (каталог, id, язык)."""
+    mp = json.load(open(f"{OUT}/db-names/map.json", encoding="utf-8"))
+    have = {}
+    for p in glob.glob(f"{OUT}/db-names/*.names.json"):
+        d = json.load(open(p, encoding="utf-8"))
+        have[d["catalog"]] = d["names"]
+    miss = set()
+    for cat, fid, need in mp.values():
+        for l in need:
+            if l not in have.get(cat, {}).get(fid, {}):
+                miss.add((cat, fid, l))
+    return miss
+
+
+def technique_retry():
+    """Упражнения, чей ответ оборвался: тот же запрос с большим потолком."""
+    cut = {json.loads(l)["custom_id"] for l in open(f"{OUT}/technique/technique.results.jsonl", encoding="utf-8")
+           if json.loads(l).get("stop_reason") == "max_tokens"}
+    reqs = []
+    for l in open(f"{OUT}/technique/technique.requests.jsonl", encoding="utf-8"):
+        r = json.loads(l)
+        if r["custom_id"] in cut:
+            r["params"]["max_tokens"] = 20000
+            reqs.append(r)
+    return [write("technique", "technique-2", reqs)] if reqs else []
 
 
 if __name__ == "__main__":
@@ -409,6 +442,8 @@ if __name__ == "__main__":
         stages = ru_audit() + bot_cases() + store() + technique() + libs()
     elif what == "review":
         stages = tr_review()
+    elif what == "wave2":   # редактура перевода, проба бота (шаг 2), дозапросы баз и техники
+        stages = tr_review() + bot_run() + libs(only=names_missing(), stage="db-names-3", size=40, max_tokens=12000) + technique_retry()
     elif what == "bot-run":
         stages = bot_run()
     elif what == "bot-judge":

@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""Собирает ответы второго пакета в файлы и короткую сводку (api-batch/summary.json).
+
+  python3 api-batch/collect_extra.py     — всё, что уже пришло
+Claude · 05.12.2026
+"""
+import collections, csv, glob, json, os, re
+
+OUT = "api-batch"
+CYR = re.compile(r"[А-Яа-яЁё]")
+# цены пакета за 1 млн токенов: вход, запись в кэш на час (×2) и на 5 минут (×1.25), чтение кэша, ответ
+PRICE = {"claude-opus-5-5": (2, 4, 2.5, 0.10, 10), "claude-fable-5-2": (4, 8, 5, 0.10, 20), "claude-haiku-5-5": (0.05, 0.10, 0.0625, 0.005, 0.25)}
+strings = {s["key"]: s for s in json.load(open("i18n/work/strings.json", encoding="utf-8"))}
+
+
+def results(path):
+    if not os.path.exists(path):
+        return None
+    return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+
+
+def parsed(path):
+    out, broken = {}, 0
+    for r in results(path) or []:
+        try:
+            out[r["custom_id"]] = json.loads(r["text"])
+        except Exception:
+            broken += 1
+    return out, broken
+
+
+def cost():
+    per = {}
+    for p in sorted(glob.glob(f"{OUT}/*/*.results.jsonl")) + sorted(glob.glob("i18n/work/*.results.jsonl")):
+        usd = 0
+        for r in results(p):
+            u, pr = r.get("usage") or {}, PRICE.get(r.get("model") or "", PRICE["claude-opus-5-5"])
+            cc = u.get("cache_creation") or {}
+            usd += (u.get("input_tokens", 0) * pr[0] + cc.get("ephemeral_1h_input_tokens", 0) * pr[1]
+                    + cc.get("ephemeral_5m_input_tokens", 0) * pr[2] + u.get("cache_read_input_tokens", 0) * pr[3]
+                    + u.get("output_tokens", 0) * pr[4]) / 1e6
+        per[os.path.basename(p).split(".")[0]] = round(usd, 3)
+    return per
+
+
+def audit():
+    data, broken = parsed(f"{OUT}/ru-audit/ru-audit.results.jsonl")
+    if not data:
+        return None
+    mp = json.load(open(f"{OUT}/ru-audit/map.json", encoding="utf-8"))
+    rows = []
+    for cid, d in data.items():
+        for f in d.get("findings", []):
+            k = mp.get(f"{cid}:{f['id']}")
+            if not k:
+                continue
+            s = strings[k]
+            rows.append({"key": k, "app": "/".join(s["apps"]), "rule": f["rule"], "ru": s["ru"], "problem": f["problem"], "fix": f["fix"],
+                         "where": "; ".join(s["where"][:3])})
+    with open(f"{OUT}/ru-audit/findings.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["rule", "app", "ru", "problem", "fix", "key", "where"])
+        w.writeheader()
+        w.writerows(sorted(rows, key=lambda r: (r["rule"], r["app"], r["key"])))
+    terms, _ = parsed(f"{OUT}/ru-audit/ru-terms.results.jsonl")
+    groups = (terms.get("terms") or {}).get("groups", []) if terms else []
+    json.dump(groups, open(f"{OUT}/ru-audit/terms.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return {"findings": len(rows), "by_rule": collections.Counter(r["rule"] for r in rows).most_common(),
+            "by_app": collections.Counter(r["app"] for r in rows).most_common(), "term_groups": len(groups), "broken": broken}
+
+
+def technique():
+    data, broken = parsed(f"{OUT}/technique/technique.results.jsonl")
+    if not data:
+        return None
+    again, _ = parsed(f"{OUT}/technique/technique-2.results.jsonl")
+    data.update(again)
+    mp = json.load(open(f"{OUT}/technique/map.json", encoding="utf-8"))
+    src = json.load(open("assets/exercise-library/v2/technique.json", encoding="utf-8"))
+    got = {}
+    for cid, d in data.items():
+        for it in d.get("items", []):
+            p = mp.get(f"{cid}:{it['id']}")
+            if p:
+                got[p] = it
+    stats = {"strings": len(mp), "translated": len(got), "broken": broken, "cyrillic_left": 0}
+    for lang in ("en", "de", "es"):
+        t = json.loads(json.dumps(src))
+        for p, it in got.items():
+            keys = p.split(".")
+            node = t["items"]
+            for k in keys[:-1]:
+                node = node[int(k)] if isinstance(node, list) else node[k]
+            last = keys[-1]
+            val = it[lang].strip()
+            if CYR.search(val):
+                stats["cyrillic_left"] += 1
+            if isinstance(node, list):
+                node[int(last)] = val
+            else:
+                node[last] = val
+        t["language"] = lang
+        t["translatedFrom"] = "ru · Claude Opus 5.5, пакет 05.12.2026 · статус пунктов как в русском (черновик, ждёт тренера)"
+        json.dump(t, open(f"{OUT}/technique/technique.{lang}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    return stats
+
+
+def db_names():
+    mp = json.load(open(f"{OUT}/db-names/map.json", encoding="utf-8"))
+    out, total, done, bad, broken = {}, 0, 0, 0, 0
+    extra = {}
+    for f in glob.glob(f"{OUT}/db-names/map-*.json"):
+        extra.update(json.load(open(f, encoding="utf-8")))
+    for part in ("db-names-1", "db-names-2", "db-names-3"):
+        data, b = parsed(f"{OUT}/db-names/{part}.results.jsonl")
+        broken += b
+        if part == "db-names-3":
+            mp = {**mp, **extra}
+        for cid, d in data.items():
+            for it in d.get("items", []):
+                ref = mp.get(f"{cid}:{it['id']}")
+                if not ref:
+                    continue
+                cat, fid, need = ref
+                rec = out.setdefault(cat, {}).setdefault(fid, {})
+                for l in need:
+                    v = (it.get(l) or "").strip()
+                    if v and (l == "ru" or not CYR.search(v)):
+                        rec[l] = v
+                        done += 1
+                    else:
+                        bad += 1
+    total = sum(len(v[2]) for k, v in mp.items() if not k.startswith("m-"))
+    if not out:
+        return None
+    for cat, recs in out.items():
+        json.dump({"catalog": cat, "note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+                   "names": recs}, open(f"{OUT}/db-names/{cat}.names.json", "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    return {"needed": total, "translated": done, "missing_or_bad": total - done, "broken_requests": broken,
+            "by_catalog": {c: len(v) for c, v in out.items()}}
+
+
+def store():
+    data, broken = parsed(f"{OUT}/store/store.results.jsonl")
+    if not data:
+        return None
+    res = {"broken": broken}
+    if "privacy" in data:
+        for l in ("en", "de", "es"):
+            open(f"{OUT}/store/privacy.{l}.html", "w", encoding="utf-8").write(data["privacy"][l])
+        res["privacy_notes"] = data["privacy"]["notes"]
+    if "store" in data:
+        s = data["store"]
+        json.dump(s, open(f"{OUT}/store/app-store.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        res["texts"] = len(s["apps"])
+        res["policy_gaps"] = s["policy_gaps"]
+        res["store_risks"] = s["store_risks"]
+        over = [f'{a["app"]}/{a["lang"]}: {f}' for a in s["apps"] for f, lim in (("name", 30), ("subtitle", 30), ("promo", 170), ("keywords", 100))
+                if len(a[f]) > lim]
+        res["over_limit"] = over
+    return res
+
+
+def bot():
+    res = {}
+    cases = os.path.exists(f"{OUT}/bot-test/cases.json") and json.load(open(f"{OUT}/bot-test/cases.json", encoding="utf-8"))
+    if cases:
+        res["cases"] = len(cases)
+    data, broken = parsed(f"{OUT}/bot-test/bot-judge.results.jsonl")
+    if data:
+        verdicts = [v for d in data.values() for v in d.get("verdicts", [])]
+        res["verdicts"] = collections.Counter(v["verdict"] for v in verdicts).most_common()
+        res["patterns"] = collections.Counter(v["pattern"].strip().lower() for v in verdicts if v["verdict"] != "ok" and v["pattern"].strip()).most_common(15)
+        by = {re.sub(r"[^A-Za-z0-9_-]", "_", c["id"])[:60]: c for c in cases or []}
+        with open(f"{OUT}/bot-test/verdicts.csv", "w", encoding="utf-8", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["verdict", "pattern", "phrase", "expected", "problem", "id"])
+            for v in sorted(verdicts, key=lambda v: (v["verdict"] == "ok", v["pattern"])):
+                c = by.get(v["id"], {})
+                w.writerow([v["verdict"], v["pattern"], c.get("text", ""), c.get("expected", ""), v["problem"], v["id"]])
+    return res or None
+
+
+if __name__ == "__main__":
+    summary = {"cost": cost(), "audit": audit(), "technique": technique(), "db_names": db_names(), "store": store(), "bot": bot()}
+    summary["cost_total"] = round(sum(summary["cost"].values()), 2)
+    json.dump(summary, open(f"{OUT}/summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(json.dumps({k: (v if k != "store" or not v else {x: y for x, y in v.items() if x in ("texts", "broken", "over_limit")}) for k, v in summary.items()},
+                     ensure_ascii=False, indent=1)[:3000])
