@@ -82,7 +82,7 @@ var MealData=(()=>{
   const docs=records();remember(docs);memo=new Map();initial(defaults);return MealDocs.build(docs,defaults);
  }
  /* Записи, которые ещё идут на устройство. written() ждёт их: диктовки шортката закрываются на сервере только после того,
-    как записанное из них легло на устройство (Meal 34.64, 05.12.2026) — иначе закрытое приложение теряло диктовку навсегда. */
+    как записанное из них легло на устройство (Meal 34.65, 05.12.2026) — иначе закрытое приложение теряло диктовку навсегда. */
  const writing=new Set();
  function track(p){writing.add(p);const done=()=>writing.delete(p);p.then(done,done);return p}
  function written(){return Promise.all([...writing].map(p=>p.then(()=>true,()=>false))).then(r=>r.every(Boolean))}

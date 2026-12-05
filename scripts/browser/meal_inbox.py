@@ -44,7 +44,7 @@ def ready(page):
         n = page.evaluate("()=>LIST.length"); same = same + 1 if n == last else 0; last = n
         if same >= 3: break
         page.wait_for_timeout(500)
-# Meal 34.64: диктовку Meal закрывает на сервере, только когда записанное из неё уже лежит на устройстве, — на долю
+# Meal 34.65: диктовку Meal закрывает на сервере, только когда записанное из неё уже лежит на устройстве, — на долю
 # секунды позже разбора. Сценарий ждёт закрытия, а не считает его мгновенным.
 def closed(page, ids, seconds=10):
     return wait_for(page, lambda: set(ids) <= done, seconds, 200)
