@@ -188,7 +188,7 @@ const DayChatText = (() => {
   }
 
   function where(t, into = false) {
-    if (t.kind === 'append') return into ? 'к записи «' + t.entry.title + '»' : 'к записи «' + t.entry.title + '»';
+    if (t.kind === 'append') return 'к записи «' + t.entry.title + '»' + (t.book ? ' в «' + t.book.name + '»' : '');
     if (t.kind === 'section') return into ? 'в заметку раздела «' + t.section.t + '»' : t.section.t;
     if (t.kind === 'note') return into ? 'в заметку дня' : 'Заметка дня';
     const own = books().length > 1 ? ' «' + t.book.name + '»' : '';
@@ -273,9 +273,9 @@ const DayChatText = (() => {
     const undo = store(t, text);
     renderDay();
     const label = where(t);
-    const box = bubble((t.kind === 'append' ? 'Дописано · ' : 'Сохранено · ') + ruDate(t.date) + ' · ' + label);
+    const box = bubble(t.kind === 'append' && t.book ? fill(B().texts.appended, {t:t.entry.title, s:t.book.name}) : (t.kind === 'append' ? 'Дописано · ' : 'Сохранено · ') + ruDate(t.date) + ' · ' + label);
     if (button) button(box, 'Отменить', () => {
-      try { undo(); box.textContent = 'Отменено · ' + ruDate(t.date) + ' · ' + label; }
+      try { undo(); if (t.onUndo) t.onUndo(); box.textContent = 'Отменено · ' + ruDate(t.date) + ' · ' + label; }
       catch (e) { bubble(e.message); }
     });
     // Запись сохранена словами человека; если ему, по его словам, очень плохо — показать, куда обратиться.
@@ -285,5 +285,196 @@ const DayChatText = (() => {
   /* Свободный рассказ без зацепки: chat.js спрашивает «Записать это в дневник?» и зовёт сюда. */
   function diary(date, text, ui) { write({kind:'diary', date, book:mainBook()}, text, ui); }
 
-  return {handle, isCommand, diary};
+  /* ── Свой блокнот по названию (Астамур, 05.12.2026). Слова — DayScaleWords.book. ── */
+  const B = () => DayScaleWords.book;
+  const fill = (t, v) => t.replace(/%s/g, v.s ?? '').replace(/%m/g, v.m ?? '').replace(/%t/g, v.t ?? '').replace(/%n/g, v.n ?? '');
+  const words = s => clean(s).split(/\s+/).filter(Boolean);
+  function nameForms(last) {
+    const stem = last.replace(/[аяоеыиуюь]$/u, '');
+    return new Set([last, ...B().endings.map(e => stem + e)]);
+  }
+  /* Блокнот в начале текста: все слова названия, последнее — в любой форме. */
+  function bookAt(text) {
+    const said = text.match(/^[^\s:,.!?]+(?:\s+[^\s:,.!?]+)*/u)?.[0] || '';
+    const have = said.split(/\s+/);
+    let best = null;
+    for (const b of books()) {
+      const w = words(b.name);
+      if (!w.length || have.length < w.length) continue;
+      const head = have.slice(0, w.length).map(clean);
+      if (!head.slice(0, -1).every((x, i) => x === w[i]) || !nameForms(w.at(-1)).has(head.at(-1))) continue;
+      if (!best || w.length > best.n) best = {book:b, n:w.length};
+    }
+    if (!best) return null;
+    const m = text.match(new RegExp('^(?:\\S+\\s+){' + (best.n - 1) + '}[^\\s:,.!?]+', 'u'));
+    return {book:best.book, end:m[0].length};
+  }
+  /* Название совпадает со своей шкалой, тегом, счётчиком или разделом дня. */
+  function taken(name) {
+    const x = clean(name);
+    const own = [...DB.metrics.flatMap(m => [m.t, ...(DayScaleWords.metrics?.[m.k] || [])]), ...(DB.tags || []),
+      ...DayChatMarks.counters().map(c => c.t), ...(DB.counters || []).map(c => c.t), ...DB.sections.map(s => s.t)];
+    return own.some(n => clean(n) === x || nameForms(clean(n)).has(x));
+  }
+  const entriesOf = book => (DB.selfCare.entries || []).filter(e => (e.bookId || books()[0]?.id) === book.id);
+  const byTime = (a, b) => (a.createdAt || 0) - (b.createdAt || 0);
+
+  function book(raw, ui, fallback) {
+    const {ask, bubble, button} = ui;
+    const T = B().texts, text0 = raw.trim();
+    const owner = DayData.account.current()?.uid;
+    const same = run => (...args) => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      return run(...args);
+    };
+    const skip = {name:'Не записывать', run:() => bubble('Ничего не записано.')};
+    // «Заведи блокнот X».
+    const made = text0.match(B().create);
+    if (made) {
+      const name = (made[1] || made[2] || '').trim().replace(/^./u, c => c.toLocaleUpperCase('ru'));
+      const has = books().find(b => clean(b.name) === clean(name));
+      if (has) { bubble(fill(T.exists, {s:has.name})); return true; }
+      const blocked = DayChatMarks.available(todayISO());
+      if (blocked) { bubble(blocked); return true; }
+      const undo = addBook(name);
+      const box = bubble(fill(T.made, {s:name}));
+      button(box, 'Отменить', () => { try { undo(); box.textContent = 'Отменено · блокнот «' + name + '»'; } catch (e) { bubble(e.message); } });
+      return true;
+    }
+    // «Какие у меня блокноты».
+    if (B().list.test(text0)) { bubble(fill(T.list, {s:books().map(b => b.name).join(', ')})); return true; }
+    // «Что я писал в блокноте сны», «покажи блокнот сны» — ничего не пишет.
+    const asked = text0.match(B().read) || text0.match(B().show);
+    if (asked) {
+      let rest = text0.slice(asked[0].length);
+      const w = rest.match(B().word); if (w) rest = rest.slice(w[0].length);
+      const hit = bookAt(rest);
+      if (!hit || (!w && rest.slice(hit.end).replace(/[\s?.!]/g, ''))) return false;
+      const list = entriesOf(hit.book).filter(e => e.date === todayISO()).sort((a, b) => a.time < b.time ? -1 : a.time > b.time ? 1 : 0);
+      if (!list.length) { bubble(fill(T.none, {s:hit.book.name})); return true; }
+      const box = bubble(fill(T.read, {s:hit.book.name, n:list.length + ' ' + plural(list.length, 'запись', 'записи', 'записей')}));
+      for (const e of list) { const line = document.createElement('strong'); line.textContent = e.time + ' «' + e.title + '»'; box.append(line); }
+      return true;
+    }
+    // «Перенеси последнюю запись в блокнот сны».
+    const moving = text0.match(B().move);
+    if (moving) {
+      let rest = text0.slice(moving[0].length);
+      const w = rest.match(B().word); if (w) rest = rest.slice(w[0].length);
+      const hit = bookAt(rest);
+      if (!hit || rest.slice(hit.end).replace(/[\s?.!]/g, '')) return false;
+      const last = [...(DB.selfCare.entries || [])].sort(byTime).at(-1);
+      if (!last) { bubble(T.noEntries); return true; }
+      if ((last.bookId || books()[0]?.id) === hit.book.id) { bubble(fill(T.already, {t:last.title, s:hit.book.name})); return true; }
+      const blocked = DayChatMarks.available(last.date);
+      if (blocked) { bubble(blocked); return true; }
+      const was = last.bookId;
+      last.bookId = hit.book.id;
+      if (!saveNow()) { last.bookId = was; throw Error('Не удалось сохранить.'); }
+      renderDay();
+      const box = bubble(fill(T.moved, {t:last.title, s:hit.book.name}));
+      button(box, 'Отменить', () => {
+        try {
+          const e = DB.selfCare.entries.find(x => x.id === last.id);
+          if (!e || e.bookId !== hit.book.id) throw Error('Запись уже изменилась. Отменить нельзя.');
+          e.bookId = was;
+          if (!saveNow()) throw Error('Не удалось отменить.');
+          renderDay(); box.textContent = 'Отменено · запись «' + last.title + '» осталась на месте';
+        } catch (e) { bubble(e.message); }
+      });
+      return true;
+    }
+    // Запись в свой блокнот по названию.
+    let at = 0, preDay = '';
+    const pre = text0.match(simpleDay);
+    if (pre) { preDay = pre[1]; at = pre[0].length; }
+    const verb = W().verbs.map(v => new RegExp('^\\s*' + esc(v) + '(?![\\p{L}\\d])\\s*', 'iu').exec(text0.slice(at))).find(Boolean);
+    const appending = !!verb && B().appendVerb.test(verb[0].trim());
+    if (verb) at += verb[0].length;
+    let rest = text0.slice(at);
+    const prep = rest.match(B().prep); if (prep) rest = rest.slice(prep[0].length);
+    const word = rest.match(B().word); if (word) rest = rest.slice(word[0].length);
+    const hit = bookAt(rest);
+    if (!hit) {
+      // «в блокнот Путешествия: …» — такого нет: в основной или завести.
+      if (!word || appending) return false;
+      const q = rest.match(/^[«"„“](.+?)[»"“”]/u), name = q ? q[1] : rest.match(/^[^\s:,]+/u)?.[0];
+      if (!name) return false;
+      const after = rest.slice(q ? q[0].length : name.length);
+      const colon = after.match(/^\s*:/);
+      if (!colon && !verb) return false;
+      const p = {preDay, dayText:'', text:after.slice(colon ? colon[0].length : 0).replace(W().that, '').replace(/^[\s,—–-]+/u, '')};
+      const day = dayOf(p, new Date()); if (day.message) { bubble(day.message); return true; }
+      const main = mainBook(), Name = name.replace(/^./u, c => c.toLocaleUpperCase('ru'));
+      const go = target => {
+        if (p.text.trim()) { write(target, p.text, ui); return; }
+        const choices = [skip]; choices.textReply = same(text => write(target, text, ui));
+        ask('Напиши или продиктуй текст — сохраню ' + where(target, true) + '.', choices);
+      };
+      const choices = [
+        {name:fill(T.toMain, {m:main.name}), run:same(() => go({kind:'diary', date:day.iso, book:main}))},
+        {name:fill(T.make, {s:Name}), run:same(() => {
+          const blocked = DayChatMarks.available(day.iso); if (blocked) { bubble(blocked); return; }
+          const drop = addBook(Name);
+          go({kind:'diary', date:day.iso, book:books().find(b => b.name === Name), onUndo:drop});
+        })},
+        skip];
+      choices.textReply = () => bubble('Ничего не записано.');
+      ask(fill(T.missing, {s:name, m:main.name}), choices);
+      return true;
+    }
+    const after = rest.slice(hit.end);
+    const colon = after.match(/^\s*:/);
+    // Без двоеточия: нужен глагол и «в»/«блокнот» («запиши во сны что летал»), либо слово «блокнот».
+    if (!colon && !word && !(verb && prep)) return false;
+    if (!colon && !after.trim() && !verb) return false;
+    const text = after.slice(colon ? colon[0].length : 0).replace(W().that, '').replace(/^[\s,—–-]+/u, '');
+    const p = {preDay, dayText:'', text};
+    const day = dayOf(p, new Date());
+    if (day.message) { bubble(day.message); return true; }
+    const target = appending ? null : {kind:'diary', date:day.iso, book:hit.book};
+    const run = () => {
+      if (appending) {
+        const last = entriesOf(hit.book).sort(byTime).at(-1);
+        if (!last) {
+          const choices = [{name:'Записать в «' + hit.book.name + '»', run:same(() => write({kind:'diary', date:day.iso, book:hit.book}, text, ui))}, skip];
+          choices.textReply = () => bubble('Ничего не записано.');
+          ask(fill(T.bookEmpty, {s:hit.book.name}), choices);
+          return;
+        }
+        if (!text.trim()) return bubble('Что дописать? Скажи, например: «допиши в ' + hit.book.name.toLocaleLowerCase('ru') + ': …».');
+        write({kind:'append', date:day.iso, entry:last, book:hit.book}, text, ui);
+        return;
+      }
+      if (text.trim()) { write(target, text, ui); return; }
+      const choices = [skip]; choices.textReply = same(t => write(target, t, ui));
+      ask('Напиши или продиктуй текст — сохраню ' + where(target, true) + '.', choices);
+    };
+    // Название как у шкалы или тега и нет «в … :» или слова «блокнот» — спросить.
+    if (!word && !(prep && colon) && taken(hit.book.name)) {
+      const choices = [{name:fill(T.yes, {s:hit.book.name}), run:same(run)}, {name:T.no, run:() => fallback(raw)}];
+      choices.textReply = () => bubble('Ничего не записано.');
+      ask(fill(T.both, {s:hit.book.name}), choices);
+      return true;
+    }
+    run();
+    return true;
+  }
+  /* Новый блокнот; отмена убирает его, пока в нём нет записей. */
+  function addBook(name) {
+    const id = HappyCare.uid();
+    DB.selfCare.books = books();
+    DB.selfCare.books.push({id, name});
+    if (!saveNow()) { DB.selfCare.books = DB.selfCare.books.filter(b => b.id !== id); throw Error('Не удалось сохранить.'); }
+    renderDay();
+    return () => {
+      if ((DB.selfCare.entries || []).some(e => e.bookId === id)) throw Error('В блокноте уже есть записи. Удалить его можно в дневнике.');
+      DB.selfCare.books = books().filter(b => b.id !== id);
+      if (DB.selfCare.lastDiaryBook === id) DB.selfCare.lastDiaryBook = books()[0]?.id;
+      if (!saveNow()) throw Error('Не удалось отменить.');
+      renderDay();
+    };
+  }
+
+  return {handle, isCommand, diary, book};
 })();

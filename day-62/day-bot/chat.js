@@ -2435,14 +2435,15 @@
     }
   }
 
-  function submit(text, chosen = null) {
+  function submit(text, chosen = null, again = false) {
     const answer = text.trim();
     if (!answer || savingQuantity) return;
-    const prior = pending;
+    const prior = again ? null : pending;
     pending = null; turn++;
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
     clear.hidden = false; field.value = ''; send.disabled = true;
-    bubble(answer, true);
+    // again — та же фраза ещё раз, мимо блокнотов («Нет, это отметка»).
+    if (!again) bubble(answer, true);
     let day = null;
     // Идёт диалог создания отметки: сначала ответ на его вопрос.
     if (!chosen && prior?.flow) {
@@ -2456,6 +2457,8 @@
     if (!chosen) {
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
+      // Свой блокнот по названию (05.12.2026): «запиши в сны: …», «какие у меня блокноты».
+      try { if (!again && DayChatText.book(answer, {ask, bubble, button}, raw => submit(raw, null, true))) { const r = Array.from(thread.children).at(-1); if (r && Array.from(r.querySelectorAll('button')).some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'}; return; } } catch (e) { bubble(e.message); return; }
       try { if (!answer.trim().endsWith('?') && wipePhrase(DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)))) return; } catch (e) { bubble(e.message); return; }
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
