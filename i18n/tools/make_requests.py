@@ -7,7 +7,7 @@
 
 Claude · 05.12.2026
 """
-import json, re, sys
+import json, os, re, sys
 
 MODEL = "claude-opus-5-5"
 WORK = "i18n/work"
@@ -71,12 +71,23 @@ def glossary():
             "actions (save, add, remove, undo, edit, close …). Where Russian uses two words for one thing, or one word for two things "
             "in different apps, decide and say so in note. Choose short iPhone-style wording; English (US), German (Germany), "
             "Spanish (Spain). Russian in ru exactly as it appears in the list (base form).\n\n" + "\n".join(lines))
-    req = {"custom_id": "glossary", "params": {
+    part = f"{WORK}/glossary-part1.json"
+    cid, effort = "glossary", "high"
+    if os.path.exists(part):
+        # продолжение: первая попытка упёрлась в потолок ответа, её готовые термины даём как начало
+        done = json.load(open(part, encoding="utf-8"))
+        user = ("The glossary has been started; these terms are final (JSON):\n" + json.dumps(done, ensure_ascii=False)
+                + "\n\nAdd 180–260 MORE terms that are not in it yet, mostly from Meal (nutrition, nutrients, catalogs, portions, measures, "
+                "supplements, fasting, meals, recipes, report) and Sport (exercises, sets, reps, weight, time, timers, rest, templates, "
+                "schedule, journal, equipment, muscles), plus shared parts (goals, body measurements, themes, counters, sync). "
+                "Return only the new terms. Keep notes short.\n\n" + user)
+        cid, effort = "glossary2", "medium"
+    req = {"custom_id": cid, "params": {
         "model": MODEL, "max_tokens": 48000,
-        "output_config": {"effort": "high", "format": {"type": "json_schema", "schema": GLOSSARY_SCHEMA}},
+        "output_config": {"effort": effort, "format": {"type": "json_schema", "schema": GLOSSARY_SCHEMA}},
         "system": [{"type": "text", "text": APPS + "\n\n" + RULES}],
         "messages": [{"role": "user", "content": user}]}}
-    write(f"{WORK}/glossary.requests.jsonl", [req])
+    write(f"{WORK}/{cid}.requests.jsonl", [req])
     print("candidates", len(cand), "chars", len(user))
 
 
