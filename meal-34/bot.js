@@ -35,6 +35,7 @@ var MealBot=(function(){
 
   function boot(){
     if(booted) return; booted=true;
+    try{ smallTalkInit() }catch(e){}   // словарь реплик — заранее, чтобы первая фраза не ждала сборки
     try{ if(typeof HappyCookingLibrary!=='undefined') HappyCookingLibrary.load() }catch(e){}   // справочник «как готовить» — заранее, файл маленький
     try{ if(typeof HappyRecipesLibrary!=='undefined') HappyRecipesLibrary.load() }catch(e){}   // справочник рецептов (Meal 34.30)
     /* меры, которых не было в разборе: шот (эспрессо), миска и пиала как тарелка, бокал как стакан */
@@ -5474,14 +5475,18 @@ var MealBot=(function(){
   }
   /* приветствия и простые реплики из словаря (small_talk, 05.12.2026). Вернёт {html} — фраза целиком реплика; {text, lead} — реплика срезана с краёв диктовки; null — не реплика */
   var STK=null;
-  function smallTalk(S,m,orig){
-    var T=(window.HappyMealSpeechData||{}).small_talk; if(!T||!T.groups) return null;
-    if(!STK){ var by={}, all=[];
+  function smallTalkInit(){
+    var T=(window.HappyMealSpeechData||{}).small_talk; if(!T||!T.groups||STK) return T;
+    { var by={}, all=[];
       T.groups.forEach(function(g){ g.words.forEach(function(w){ var k=w.toLowerCase().replace(/ё/g,'е'); by[k]=g; all.push(k) }) });
       all.sort(function(a,b){ return b.length-a.length });
       var alt=all.map(function(w){ return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+') }).join('|'), E='(?=[\\s,.!?…;:—-]|$)';
       STK={by:by, one:new RegExp('^[\\s,.!?…;:—-]*('+alt+')'+E), fill:actRx(T.fillers), poke:actRx(T.poke_after),
            tail:new RegExp('[\\s,.!?…;:—-]+('+alt+')[\\s,.!?…;:—-]*$') } }
+    return T;
+  }
+  function smallTalk(S,m,orig){
+    var T=smallTalkInit(); if(!T||!T.groups||!STK) return null;
     var src=String(orig||m.text), s0=src.toLowerCase().replace(/ё/g,'е'), pos=0, seen=[], mm;   // фраза целиком — по исходным словам: разбор рассказа уже срезал «спасибо» в конце
     function key(x){ return x.replace(/\s+/g,' ').trim() }
     /* фраза целиком: только реплики и пустые слова («ну», «ой») */
