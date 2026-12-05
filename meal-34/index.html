@@ -263,6 +263,7 @@
   --happy-size-avatar:80px;
   --happy-size-text-button-zone:44px;
   --happy-size-chat-bubble-max:86%;
+  --happy-size-chat-bubble-wide:96%;
   --happy-size-chat-control:44px;
   --happy-size-chat-field-max:126px;
   --happy-size-typing-dot:7px;
@@ -2093,7 +2094,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>Слова живут в твоём аккаунте Meal, на всех твоих устройствах. Другим людям они не видны и в общий словарь не попадают.</li>
       <li>Твоё слово понимаю в любой форме («две булки», «булку») и раньше общего словаря: у тебя булка — белый хлеб, у других — как в словаре. Дальше всё как обычно: твой продукт и мера, как записывал раньше, избранное.</li>
       <li>Не запоминаю, если не знаю и обычное название, если слово — мера или команда («ложка», «удали»), и из диктовок шортката: скажи это здесь, в диалоге.</li>
-      <li>«Мои слова» — список и кнопки «Забыть». «Забудь булку», «удали слово булка» — убрать одно; «забудь мои слова» — все. Под ответом — «Отменить».</li>
+      <li>«Мои слова» — список и кнопки «Забыть». «Забудь булку», «удали слово булка» — убрать одно; «забудь мои слова» — все. Под ответом — «Отменить». Тот же список — в Настройках, раздел «Приложение» → «Мои слова».</li>
     </ul></article>
     <!-- Meal 34 · свой продукт через чат: те же правила, что в bot-own-product.js и словаре (own_product) — поменял правило, поправь и текст -->
     <article class="card release-card"><h2>Завести свой продукт в чате</h2><ul>
@@ -2124,6 +2125,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <div class="happy-actions" style="margin-bottom:12px"><button class="happy-button" id="addOwnProduct">Создать свой продукт</button></div>
     <div id="setFoods" class="mlSet"></div>
     <p class="note">Создай свой продукт с нуля или копию из карточки продукта. Карандаш открывает состав, название и свойства. Приём пищи открывает запись больше 4 ккал; продукт не больше 4 ккал на 100 г или 100 мл — никогда; если калорийность не указана — еда открывает, напиток нет. Источники встроенных продуктов указаны ниже и в карточках.</p>
+
+    <div class="eyebrow"><span>Мои слова</span></div>
+    <div id="setWords"></div>
 
     <div class="eyebrow"><span>Каталоги</span></div>
     <div id="mealSources"><p class="note">Источники: BLS 4.0 · MEXT · расчёты Happy Meal.</p></div>
@@ -3669,8 +3673,27 @@ function renderSettings(){
     if(f.supplement) return '';   // Meal 29: добавки — в «Мои добавки»
     return rowCard(minusBtn('f'+i)+'<span class="nm"><b>'+escH(f.n)+'</b><small>'+(f.drink?'напиток · ':'')+'на 100 г: '+(f.k==null?'—':Math.round(f.k))+' ккал · Б '+(f.p==null?'—':fmt(f.p))+' · Ж '+(f.f==null?'—':fmt(f.f))+' · У '+(f.c==null?'—':fmt(f.c))+'</small></span>'+penBtn('f'+i));
   }).join(''):'<p class="mlEmpty">Своих продуктов пока нет.</p>';
+  renderWordsSet();
   paintAccount();
 }
+/* «Мои слова» (Meal 34 · задание «Д2», 05.12.2026): слова, которым человек научил бота, — MealBotWords.list().
+   Добавлять с экрана не нужно: учат голосом или в чате. «Забыть» — MealBotWords.forget(слово) от проекта бота:
+   убирает слово и отдаёт функцию «Вернуть»; пока её нет, кнопки не показываются. */
+function renderWordsSet(){
+  var el=document.getElementById('setWords'), W=window.MealBotWords; if(!el) return;
+  var L=W&&W.list?W.list().slice():[], can=!!(W&&typeof W.forget==='function');
+  if(!L.length){ el.innerHTML='<p class="mlEmpty">Скажи боту: «булка — это белый хлеб»</p>'; return }
+  L.sort(function(a,b){ return a.word.localeCompare(b.word,'ru') });
+  el.innerHTML='<div class="card mwList">'+L.map(function(x){
+    return '<div class="mwRow"><span class="mwText"><b>'+escH(x.word)+'</b> <span class="mwArrow" aria-label="значит">→</span> '+escH(x.to)+'</span>'+
+      (can?'<button type="button" class="mwForget" data-word-forget="'+escH(x.word)+'" aria-label="Забыть «'+escH(x.word)+'»">Забыть</button>':'')+'</div>';
+  }).join('')+'</div>';
+}
+document.getElementById('setWords').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-word-forget]'), W=window.MealBotWords; if(!b||!W||typeof W.forget!=='function') return;
+  var w=b.dataset.wordForget, undo=W.forget(w), D=(window.HappyMealSpeechData||{}).my_words||{};
+  if(typeof undo==='function') toast(String(D.forgot||'Забыл «{x}».').replace('{x}',w),undo,'Вернуть');
+});
 document.querySelector('[data-screen="settings"]').addEventListener('click',function(ev){
   var r=ev.target.closest('[data-ren]'), d=ev.target.closest('[data-del]');
   var id=(r&&r.dataset.ren)||(d&&d.dataset.del); if(!id) return;
