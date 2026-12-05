@@ -397,6 +397,171 @@
     "focus": "bottom"
    },
    "note": "упражнения нет в справочнике v2: ролик лежит про запас"
+  },
+  {
+   "id": "machine-leg-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "machine-leg-press/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "machine-hack-squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "smith-squat",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "smith-bench-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-leg-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "machine-leg-extension/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "machine-seated-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-lying-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-hip-abduction",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-hip-adduction",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-standing-calf",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-seated-calf",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-chest-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "machine-chest-press/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "machine-shoulder-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-chest-fly",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-reverse-fly",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-assisted-pull-up",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-assisted-dip",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-crunch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-plate-loaded-seated-calf",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "machine-independent-lever-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
   }
  ]
 }
