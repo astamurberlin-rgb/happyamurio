@@ -2721,6 +2721,7 @@ var MealBot=(function(){
           hit=done&&doneA&&done.test(s)&&doneA.test(ans)||o.split(' ').some(function(w){ if(!cue.test(' '+w+' ')) return false; var st=w.slice(0,Math.max(3,Math.min(5,w.length-2))); return ans.indexOf(' '+st)>=0 });   // «как понять, что сварилась?» — у картошки «проверь мягкость вилкой»
       if(hit){ QSET={kind:'cook',q:both,id:c.id}; return libReply(L,c) }
     }
+    QSET=q;   // «а как понять, что готово?» — следующее уточнение всё ещё к той же карточке
     return cookMissing(both);
   }
   function followAsk(q,text){
