@@ -562,6 +562,173 @@
     "status": "placeholder",
     "file": "placeholder.png"
    }
+  },
+  {
+   "id": "cable-lat-pulldown",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-lat-pulldown/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-seated-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-seated-row/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-chest-fly",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-chest-fly/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-straight-arm-pulldown",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "cable-face-pull",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-face-pull/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-triceps-pushdown",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-triceps-pushdown/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-overhead-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-overhead-extension/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-curl/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-lateral-raise",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png",
+    "next": "кадр из ролика YMove, когда файл будет в папке"
+   },
+   "video": {
+    "status": "awaiting-file",
+    "file": "cable-lateral-raise/video.mp4",
+    "license": "ymove-free"
+   }
+  },
+  {
+   "id": "cable-hip-extension",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "cable-pallof-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "cable-crunch",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-row",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-overhead-press",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-curl",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-lateral-walk",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
+  },
+  {
+   "id": "band-pull-apart",
+   "cover": {
+    "status": "placeholder",
+    "file": "placeholder.png"
+   }
   }
  ]
 }
