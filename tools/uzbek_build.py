@@ -57,7 +57,7 @@ for f in u['foods']:
         if k=='salt' and sodium_salt:
             na,m=known_sum(f,'na',denom); v=None if na is None else na*2.5/1000
         else: v,m=known_sum(f,k,denom)
-        if v is None or not m: continue          # нет ни у одного — «нет данных»; ничего не пропало — пусто по методике (вода после варки)
+        if v is None or not m or (v==0 and not partial_existing): continue   # сумма 0 при неполных — «нет данных» (Астамур 05.12.2026); нет ни у одного — «нет данных»; ничего не пропало — пусто по методике (вода после варки)
         if k=='water' and not (calc.get('fields') or []): continue   # готовая влажность горячей модели неизвестна по методике файла, сумма сырой воды её не даёт
         if partial_existing and not close(v,x['value']): skipped.append((f['id'],'nishalda',k,x['value'],v)); continue
         lack=sorted(set(m))

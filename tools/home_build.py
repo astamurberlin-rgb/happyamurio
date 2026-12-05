@@ -30,6 +30,7 @@ for r in new['f']:
         if r[4+i] is not None or k not in cv: continue
         full,val,miss=cv[k]
         if val is None: continue          # нет ни у одного ингредиента
+        if val==0 and miss: continue   # сумма известных = 0 (известна только нулевая часть: вода, соль) — «нет данных» (Астамур 05.12.2026)
         r[4+i]=r4(val); pt.append(k)
         for m in miss: lack_names.setdefault(c,set()).add(m)
     if pt: new['m'][c]['pt']=pt; filled[c]=len(pt)

@@ -55,7 +55,9 @@ for c in ['ZA39','ZA25','ZA41']+[c for c in PAGE if c not in ('ZA39','ZA25','ZA4
             continue
         known=[(r[k],g,ck) for n,kind,r,g,ck in ings if kind!='unknown' and r.get(k) is not None]
         if not known: continue
-        row[k]=sig4(sum(v*g/100*(RET[METHOD[c]].get(k,1) if ck else 1) for v,g,ck in known)/y*100); FILLED+=1
+        s=sum(v*g/100*(RET[METHOD[c]].get(k,1) if ck else 1) for v,g,ck in known)
+        if s==0 and len(known)<len(ings): continue   # сумма известных = 0 (известна только нулевая часть: вода, соль) — «нет данных» (Астамур 05.12.2026)
+        row[k]=sig4(s/y*100); FILLED+=1
         if len(known)<len(ings): pt.append(k)
     if pt: PT[c]=pt
 out=json.loads(json.dumps(KAV)); out['v']='kav-1.1'; out['date']='2026-12-05'

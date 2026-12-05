@@ -32,6 +32,7 @@ for r in new['foods']:
         if not n['key'].startswith('usda:') or n['status']=='value': continue
         v,miss=part(n['key'][5:])
         if v is None or not miss: continue
+        if v==0: continue   # сумма известных = 0 (известна только нулевая часть: вода, соль) — «нет данных» (Астамур 05.12.2026)
         names=[U[m]['names'].get('ru') or U[m]['names']['en'] for m in miss]
         n.update({'value':v,'status':'value','partial':True,'note':'Неполные данные: сумма известных компонентов. Нет данных: '+'; '.join(names)+'.'})
         ch+=1
