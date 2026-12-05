@@ -4,8 +4,8 @@ function exerciseContextInstructions(id,context='library'){
  // Своё упражнение, сделанное из библиотечного («Сделать своим»), показывает инструкцию исходного (аудит 18.11.2026).
  const own=exercise(id),base=own?.basedOn&&exercise(own.basedOn)?own.basedOn:null;if(base&&!own.description)id=base;
  const e=exercise(id);
- // Lab 10.11.2026: in the library the page reports the chosen variant and offers «Добавить в тренировку»; inside a workout it only shows.
- if(typeof pullVariantIds!=='undefined'&&pullVariantIds.includes(id))return `<iframe class="exercise-frame local-instruction-frame" title="Инструкции: ${esc(e?.name||'упражнение')}" src="${pullFrameUrl(id)+'&context='+(context==='library'?'library':'active')}"></iframe>`;
+ // Sport 46.14 (05.12.2026): подтягивания — как все упражнения, техника из справочника; хват — чипами над ней (exercise-families.js).
+ const family=typeof familyInstructionsHtml==='function'?familyInstructionsHtml(id,context):null;if(family)return family;
  // Sport 46.10 (Астамур, 04.12.2026): ролик сверху во всю ширину, ниже техника шаг за шагом из справочника (exercise-technique.js);
  // техники нет — прежнее описание из каталога.
  const technique=typeof exerciseTechniqueHtml==='function'?exerciseTechniqueHtml(id):'',video=typeof exerciseVideoHtml==='function'?exerciseVideoHtml(id):'';
