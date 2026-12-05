@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Тыква: в какую воду класть (05.12.2026, «да» Астамура).
+"""Тыква: в какую воду класть и как понять, что сварилась (05.12.2026, «да» Астамура; правило: карточка отвечает «сколько, в какую воду, как проверить готовность»).
 Дописывает в карточку tykva, что тыкву кладут в кипящую воду, и добавляет карточку tip-tykva-voda
 (ответ на «в холодную или кипящую воду класть тыкву») первой среди tip. Ложится на любую версию cooking.
 Запуск: python3 cooking-tykva-voda.py data/cooking-X.json data/cooking-Y.json Y"""
@@ -7,6 +7,7 @@ import json, sys
 
 SOURCES = [
  {"id": "illinois_pumpkin", "title": "Университет Иллинойса: как готовить тыкву", "url": "https://extension.illinois.edu/gardening/preparing-pumpkin"},
+ {"id": "diabetes_au_pumpkin", "title": "Diabetes Australia: как готовить тыкву", "url": "https://www.diabetesaustralia.com.au/blog/cooking-with-pumpkin/"},
  {"id": "smi24_tykva", "title": "24СМИ: как правильно варить тыкву", "url": "https://24smi.org/article/440818-miagkaia-aromatnaia-ne-kasha-kak-pravilno-varit-ty.html"},
 ]
 TIP = {"id": "tip-tykva-voda", "kind": "tip",
@@ -15,7 +16,13 @@ TIP = {"id": "tip-tykva-voda", "kind": "tip",
  "answer": "Тыкву кладут в уже кипящую воду: в холодной она теряет сок. Посолить можно сразу. Дальше вари на слабом огне под крышкой около 20 минут, до мягкости.",
  "sources": ["lh_tykva", "illinois_pumpkin", "smi24_tykva"],
  "checked": "2026-12-05"}
-TYKVA = "Тыкву кусками кладут в кипящую воду и варят на слабом огне под крышкой около 20 минут, замороженную — примерно столько же, по другим данным около 15. На пару — 20–25 минут. Куски больше 2–3 см варятся дольше."
+TYKVA = "Тыкву кусками кладут в кипящую воду и варят на слабом огне под крышкой около 20 минут, замороженную — примерно столько же, по другим данным около 15. На пару — 20–25 минут. Куски больше 2–3 см варятся дольше. Готова, когда стала мягкой и вилка или нож легко входит в кусок."
+TIP2 = {"id": "tip-tykva-gotovnost", "kind": "tip",
+ "said": r"(?=.*тыкв)(?=.*(готовност|готова(\s|$)|сварил(ась|а)?(\s|$)|проверить|как понять|как узнать|вилк|проткн|недоварил|не сварил))",
+ "not": r"калори|ккал|бжу|белк|углевод|(^|\s)съел|(^|\s)поел|запиш|(^|\s)запис|(^|\s)удали|добав|семечк|семен|(^|\s)сок|запек|запеч|духовк|жар|хран|холодильн|созрел|спел|убирать|грядк",
+ "answer": "Тыква сварилась, когда стала мягкой: вилка или нож легко входит в кусок. Обычно это около 20 минут после закипания, крупные куски — дольше.",
+ "sources": ["lh_tykva", "diabetes_au_pumpkin", "illinois_pumpkin"],
+ "checked": "2026-12-05"}
 
 src, out, ver = sys.argv[1], sys.argv[2], sys.argv[3]
 d = json.load(open(src, encoding="utf-8"))
@@ -25,11 +32,14 @@ cards = d["cards"]
 for c in cards:
     if c["id"] == "tykva":
         c["answer"] = TYKVA
-        c["sources"] = c["sources"] + [s for s in ["illinois_pumpkin"] if s not in c["sources"]]
+        c["sources"] = c["sources"] + [s for s in ["illinois_pumpkin", "diabetes_au_pumpkin"] if s not in c["sources"]]
         c["checked"] = "2026-12-05"
 if not any(c["id"] == TIP["id"] for c in cards):
     i = next(i for i, c in enumerate(cards) if c["kind"] == "tip")
     cards.insert(i, TIP)
+if not any(c["id"] == TIP2["id"] for c in cards):
+    i = next(i for i, c in enumerate(cards) if c["kind"] == "tip")
+    cards.insert(i, TIP2)
 for c in cards:
     assert len(c["answer"]) <= 400 and len(c["said"]) <= 400 and len(c.get("not") or "") <= 400, c["id"]
 d["version"] = ver
