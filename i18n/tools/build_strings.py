@@ -16,6 +16,11 @@ def drop(o):
         return 'product names'
     if 'missLog()' in ctx:
         return 'internal log'
+    if re.match(r'^\^', t) or re.search(r'\(\?|\$$', t):
+        return 'search pattern'
+    # окончания, которые код приклеивает к русскому слову (род, число): переводить нечего
+    if t in ('а', 'о', 'ы', 'ся', 'сь', 'ась', 'ось', 'ая', 'ое', 'ые', 'ий', 'ой'):
+        return 'Russian word ending'
     m = re.match(r'prop ([^,]+)', ctx)
     if m and CYR.search(m.group(1).split('.')[-1]):
         return 'measure word forms (keyed by Russian word)'

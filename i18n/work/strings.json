@@ -19739,43 +19739,6 @@
   ]
  },
  {
-  "key": "day.as",
-  "ru": "ась",
-  "apps": [
-   "day"
-  ],
-  "where": [
-   "day-62/index.html:4831",
-   "day-62/index.html:5242"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "prop f.r",
-   "set lead, in storyHtml"
-  ]
- },
- {
-  "key": "common.a",
-  "ru": "а",
-  "apps": [
-   "day",
-   "sport"
-  ],
-  "where": [
-   "day-62/index.html:4831",
-   "sport-46/sport/src/app.js:25"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "prop f.p",
-   "return, in plural"
-  ]
- },
- {
   "key": "day.ona",
   "ru": "она",
   "apps": [
@@ -19792,40 +19755,6 @@
   ]
  },
  {
-  "key": "day.os",
-  "ru": "ось",
-  "apps": [
-   "day"
-  ],
-  "where": [
-   "day-62/index.html:4831",
-   "day-62/index.html:5242"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "prop n.r",
-   "set lead, in storyHtml"
-  ]
- },
- {
-  "key": "day.o",
-  "ru": "о",
-  "apps": [
-   "day"
-  ],
-  "where": [
-   "day-62/index.html:4831"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "prop n.p"
-  ]
- },
- {
   "key": "day.ono",
   "ru": "оно",
   "apps": [
@@ -19839,22 +19768,6 @@
   ],
   "ctx": [
    "prop n.o"
-  ]
- },
- {
-  "key": "day.sya",
-  "ru": "ся",
-  "apps": [
-   "day"
-  ],
-  "where": [
-   "day-62/index.html:4831"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "prop m.r"
   ]
  },
  {
@@ -57919,150 +57832,6 @@
   ],
   "ctx": [
    "var PORW"
-  ]
- },
- {
-  "key": "meal.malin",
-  "ru": "^малин",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2877"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.ezhevik",
-  "ru": "^ежевик",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2877"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.smorodin",
-  "ru": "^смородин",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2877"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.kryzhovn",
-  "ru": "^крыжовн",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2878"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.vishn",
-  "ru": "^вишн",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2878"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.chereshn",
-  "ru": "^черешн",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2878"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.klyukv",
-  "ru": "^клюкв",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2878"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.brusnik",
-  "ru": "^брусник",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2878"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
-  ]
- },
- {
-  "key": "meal.shelkovits",
-  "ru": "^шелковиц",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:2878"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var PORB"
   ]
  },
  {

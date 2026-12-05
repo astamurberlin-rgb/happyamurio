@@ -64,8 +64,17 @@ def parsed(stage):
         try:
             data = json.loads(r["text"])
         except Exception:
-            broken.append({"request": r["custom_id"], "why": "json", "stop": r.get("stop_reason")})
-            continue
+            # ответ оборвался на потолке: берём целиком дописанные строки, остальные уйдут в пакет исправлений
+            items = []
+            for m in re.finditer(r'\{"id":\s*"k\d+".*?"note":\s*"(?:[^"\\]|\\.)*"\}', r.get("text") or ""):
+                try:
+                    items.append(json.loads(m.group()))
+                except Exception:
+                    pass
+            broken.append({"request": r["custom_id"], "why": "json", "stop": r.get("stop_reason"), "salvaged": len(items)})
+            if not items:
+                continue
+            data = {"items": items}
         out[r["custom_id"]] = data
     return out, broken
 
@@ -123,7 +132,7 @@ def load_translations():
 
 
 def check(strings, tr, notes, gloss):
-    gmap = {g["ru"].strip().lower(): g for g in gloss}
+    gmap = {g["ru"].strip(): g for g in gloss if len(g["ru"].strip()) > 2}
     issues = {}
     for s in strings:
         k, ru = s["key"], s["ru"]
@@ -134,7 +143,7 @@ def check(strings, tr, notes, gloss):
             continue
         ph_ru = collections.Counter(PH.findall(ru))
         tags_ru = collections.Counter(x.lower() for x in TAG.findall(ru))
-        g = gmap.get(ru.strip().rstrip(".:").lower())
+        g = gmap.get(ru.strip().rstrip(".:"))
         for l in LANGS:
             x = t[l]
             if not x:
@@ -151,12 +160,13 @@ def check(strings, tr, notes, gloss):
                     bad.append(f"{l}: placeholders differ (source {sorted(ph_ru.elements())}, got {sorted(ph.elements())})")
             if collections.Counter(y.lower() for y in TAG.findall(x)) != tags_ru:
                 bad.append(f"{l}: HTML tags differ from source")
-            if l == "de" and re.search(r"\b(Sie|Ihnen|Ihre?[mnrs]?)\b", x):
+            # «Sie»/«Ihr» в начале фразы — это «она/они/её»; вежливое обращение выдаёт «Ihnen» или «Sie» посреди фразы
+            if l == "de" and (re.search(r"\bIhnen\b", x) or re.search(r"[a-zäöüß,] (Sie|Ihre?[mnrs]?)\b", x)):
                 bad.append("de: formal address (Sie/Ihr) — must be du")
             if l == "es" and re.search(r"\b(usted|ustedes)\b", x, re.I):
                 bad.append("es: formal address (usted) — must be tú")
             n, m = len(ru), len(x)
-            if n >= 4 and ((n <= 25 and m > n * 1.4 + 3) or (n > 25 and m > n * 1.5)):
+            if n >= 4 and ((n <= 25 and m > n * 1.6 + 4) or (n > 25 and m > n * 1.45)):
                 bad.append(f"{l}: too long ({m} chars vs {n} in Russian) — shorten")
             if g and x.strip().rstrip(".:").lower() != g[l].strip().rstrip(".:").lower():
                 bad.append(f"{l}: glossary says “{g[l]}”")

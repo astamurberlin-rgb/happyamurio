@@ -120,10 +120,10 @@ def order_key(s):
     return (["common", "day", "meal", "sport"].index(scope), f, int(line.group()) if line else 0)
 
 
-def make(items, prefix, extra=""):
+def make(items, prefix, extra="", max_items=80, max_chars=5500, reserve=9000):
     system = [{"type": "text", "text": system_with_glossary(), "cache_control": {"type": "ephemeral", "ttl": "1h"}}]
     reqs = []
-    for i, ch in enumerate(chunks(sorted(items, key=order_key) if prefix == "t" else items)):
+    for i, ch in enumerate(chunks(sorted(items, key=order_key) if prefix == "t" else items, max_items, max_chars)):
         payload = [{"id": f"k{j + 1}", "where": where(s), "ru": s["ru"], **{k: s[k] for k in ("prev", "fix") if k in s}} for j, s in enumerate(ch)]
         chars = sum(len(s["ru"]) for s in ch)
         est = chars * 3 * 1.15 / 3.0 + len(ch) * 30
@@ -131,7 +131,7 @@ def make(items, prefix, extra=""):
                 + (", prev (previous translation), fix (what was wrong with it)" if extra else "") + ".\n\n"
                 + "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in payload) + "\n]")
         reqs.append({"custom_id": f"{prefix}{i + 1:03d}", "params": {
-            "model": MODEL, "max_tokens": min(30000, int(est * 1.3) + 9000),
+            "model": MODEL, "max_tokens": min(30000, int(est * 1.3) + reserve),
             "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": OUT_SCHEMA}},
             "system": system, "messages": [{"role": "user", "content": user}]}})
         for j, s in enumerate(ch):
@@ -151,7 +151,12 @@ if __name__ == "__main__":
         todo = json.load(open(f"{WORK}/fix.todo.json", encoding="utf-8"))  # [{key, ru, where…, fix}]
         stage = sys.argv[2] if len(sys.argv) > 2 else "fix"
         extra = ("These strings were translated before; an automatic check found problems, listed in fix. "
-                 "Give corrected translations for all three languages (keep what was fine).\n")
-        reqs = make(todo, "f", extra)
+                 "Give corrected translations for all three languages and keep what was fine. "
+                 "\"too long\": make it shorter but still natural and complete (drop filler, use the shorter common word, "
+                 "a German compound or a noun phrase instead of a clause); if the usual iPhone wording is simply longer "
+                 "(e.g. Iniciar sesión), keep it and write \"kept: standard wording\" in note. "
+                 "\"missing\" (prev is empty): translate from scratch. \"glossary says\": use the glossary term unless "
+                 "this place clearly needs another meaning, then explain in note.\n")
+        reqs = make(todo, "f", extra, max_items=30, max_chars=3000, reserve=14000)
         write(f"{WORK}/{stage}.requests.jsonl", reqs)
         json.dump({s["key"]: [s["_req"], s["_id"]] for s in todo}, open(f"{WORK}/{stage}.map.json", "w"), ensure_ascii=False)

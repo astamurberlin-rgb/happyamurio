@@ -1,0 +1,833 @@
+{
+ "report": {
+  "strings": 5667,
+  "translated": 5650,
+  "with_issues": 212,
+  "issue_kinds": [
+   [
+    "too long",
+    211
+   ],
+   [
+    "missing",
+    31
+   ],
+   [
+    "glossary says “Bilanz”",
+    1
+   ],
+   [
+    "glossary says “Balance”",
+    1
+   ],
+   [
+    "glossary says “Change”",
+    1
+   ],
+   [
+    "glossary says “Ändern”",
+    1
+   ],
+   [
+    "glossary says “Cambiar”",
+    1
+   ]
+  ],
+  "broken_requests": [
+   {
+    "request": "t043",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 20,
+    "stage": "translate"
+   },
+   {
+    "request": "t047",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 16,
+    "stage": "translate"
+   },
+   {
+    "request": "t048",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 11,
+    "stage": "translate"
+   },
+   {
+    "request": "t040",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 23,
+    "stage": "translate"
+   },
+   {
+    "request": "t050",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 34,
+    "stage": "translate"
+   },
+   {
+    "request": "t051",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 27,
+    "stage": "translate"
+   },
+   {
+    "request": "t046",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 15,
+    "stage": "translate"
+   },
+   {
+    "request": "t039",
+    "why": "json",
+    "stop": "max_tokens",
+    "salvaged": 35,
+    "stage": "translate"
+   }
+  ],
+  "notes": 761,
+  "cost": {
+   "stages": {
+    "glossary": {
+     "input": 86486,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 48000,
+     "thinking": 40739,
+     "requests": 1,
+     "usd": 0.653
+    },
+    "glossary2": {
+     "input": 94715,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 42583,
+     "thinking": 24128,
+     "requests": 1,
+     "usd": 0.6153
+    },
+    "pilot": {
+     "input": 3555,
+     "cache_1h": 21230,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 5161,
+     "thinking": 1826,
+     "requests": 1,
+     "usd": 0.1436
+    },
+    "ping": {
+     "input": 372,
+     "cache_1h": 0,
+     "cache_5m": 0,
+     "cache_read": 0,
+     "output": 76,
+     "thinking": 0,
+     "requests": 1,
+     "usd": 0.0015
+    },
+    "translate": {
+     "input": 321592,
+     "cache_1h": 21281,
+     "cache_5m": 0,
+     "cache_read": 1702480,
+     "output": 874496,
+     "thinking": 405076,
+     "requests": 81,
+     "usd": 9.6435
+    }
+   },
+   "total": {
+    "input": 506720,
+    "cache_1h": 42511,
+    "cache_5m": 0,
+    "cache_read": 1702480,
+    "output": 970316,
+    "thinking": 471769,
+    "requests": 85,
+    "usd": 11.0569
+   }
+  }
+ },
+ "issues": {
+  "day.akkaunt_izmenilsya_povtori_frazu": [
+   "de: too long (49 chars vs 33 in Russian) — shorten"
+  ],
+  "day.v_profile_net_shkaly": [
+   "de: too long (54 chars vs 37 in Russian) — shorten"
+  ],
+  "day.ne_nashel_podkhodyashchiy_teg_sredi": [
+   "es: too long (93 chars vs 59 in Russian) — shorten"
+  ],
+  "day.otmetka_uzhe_v_razdele": [
+   "en: too long (45 chars vs 28 in Russian) — shorten"
+  ],
+  "day.ponyal_eto_plan_na_zavtra": [
+   "de: too long (40 chars vs 26 in Russian) — shorten"
+  ],
+  "day.chem_pomoch_naprimer_net_sil": [
+   "de: too long (75 chars vs 49 in Russian) — shorten"
+  ],
+  "day.akkaunt_izmenilsya_povtori_vopros": [
+   "de: too long (54 chars vs 34 in Russian) — shorten"
+  ],
+  "day.budushchiy_den_poka_nelzya_otmetit": [
+   "de: too long (51 chars vs 34 in Russian) — shorten"
+  ],
+  "day.eta_otmetka_uzhe_izmenilas": [
+   "de: too long (42 chars vs 27 in Russian) — shorten"
+  ],
+  "day.tegi_v_nastroykakh_izmenilis_povtori": [
+   "de: too long (73 chars vs 44 in Russian) — shorten"
+  ],
+  "day.eto_nazhatie_uzhe_vernulos": [
+   "de: too long (43 chars vs 26 in Russian) — shorten"
+  ],
+  "day.zametka_uzhe_izmenilas_otmenit_nelzya": [
+   "de: too long (60 chars vs 40 in Russian) — shorten"
+  ],
+  "day.balans": [
+   "de: glossary says “Bilanz”",
+   "es: glossary says “Balance”"
+  ],
+  "day.mikrofon_prerval_zapis": [
+   "de: too long (42 chars vs 23 in Russian) — shorten"
+  ],
+  "common.szhech": [
+   "de: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "common.belka_do_tseli": [
+   "es: too long (27 chars vs 13 in Russian) — shorten"
+  ],
+  "day.svyazi": [
+   "de: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "common.voyti": [
+   "es: too long (14 chars vs 5 in Russian) — shorten"
+  ],
+  "day.utrom": [
+   "en: too long (14 chars vs 5 in Russian) — shorten",
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "common.obed": [
+   "de: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "day.rvus": [
+   "de: too long (17 chars vs 5 in Russian) — shorten",
+   "es: too long (16 chars vs 5 in Russian) — shorten"
+  ],
+  "day.fokus": [
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "day.fokus_2": [
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "day.plyvu": [
+   "de: too long (14 chars vs 5 in Russian) — shorten"
+  ],
+  "day.voydi_v_akkaunt_happy_blok": [
+   "de: too long (111 chars vs 76 in Russian) — shorten"
+  ],
+  "common.palatka": [
+   "es: too long (17 chars vs 7 in Russian) — shorten"
+  ],
+  "common.dvoe": [
+   "de: too long (13 chars vs 4 in Russian) — shorten",
+   "es: too long (12 chars vs 4 in Russian) — shorten"
+  ],
+  "common.zont": [
+   "de: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "day.valyus": [
+   "es: too long (17 chars vs 6 in Russian) — shorten"
+  ],
+  "day.raznitsa_slabaya_ili_dney_s": [
+   "en: too long (67 chars vs 45 in Russian) — shorten",
+   "de: too long (70 chars vs 45 in Russian) — shorten"
+  ],
+  "day.kak_obychno": [
+   "de: too long (21 chars vs 10 in Russian) — shorten",
+   "es: too long (21 chars vs 10 in Russian) — shorten"
+  ],
+  "day.vneshniy_api_i_sokhranenie_klyucha": [
+   "es: too long (62 chars vs 42 in Russian) — shorten"
+  ],
+  "day.slovo_sleva": [
+   "es: too long (22 chars vs 11 in Russian) — shorten"
+  ],
+  "day.slovo_sleva_2": [
+   "es: too long (22 chars vs 11 in Russian) — shorten"
+  ],
+  "day.bez_stupeney_pyat_slov_po": [
+   "es: too long (48 chars vs 32 in Russian) — shorten"
+  ],
+  "day.slova_po_krugu": [
+   "es: too long (29 chars vs 14 in Russian) — shorten"
+  ],
+  "day.budushchie_sobytiya_poka_ne_otmechaem": [
+   "de: too long (53 chars vs 32 in Russian) — shorten"
+  ],
+  "day.trenirovki_i_planovye_zanyatiya_prikhody": [
+   "es: too long (87 chars vs 59 in Russian) — shorten"
+  ],
+  "day.poryadok_sleva_napravo_sverkhu_vniz": [
+   "de: too long (85 chars vs 58 in Russian) — shorten"
+  ],
+  "day.vyberi_dni_nedeli": [
+   "es: too long (32 chars vs 17 in Russian) — shorten"
+  ],
+  "common.vkhod_ustarel_voydi_zanovo": [
+   "de: too long (40 chars vs 27 in Russian) — shorten",
+   "es: too long (47 chars vs 27 in Russian) — shorten"
+  ],
+  "common.server_vremenno_nedostupen_povtori_pozzh": [
+   "de: too long (64 chars vs 42 in Russian) — shorten"
+  ],
+  "common.net_svyazi_s_serverom_podklyuchis": [
+   "de: too long (82 chars vs 55 in Russian) — shorten"
+  ],
+  "common.vkhod_izmenilsya_povtori": [
+   "de: too long (47 chars vs 24 in Russian) — shorten",
+   "es: too long (53 chars vs 24 in Russian) — shorten"
+  ],
+  "common.server_ne_podtverdil_udalenie_akkaunta": [
+   "de: too long (80 chars vs 54 in Russian) — shorten"
+  ],
+  "common.vvedi_tekushchiy_parol_happy": [
+   "es: too long (40 chars vs 27 in Russian) — shorten"
+  ],
+  "common.ssylka_vkhoda_istekla_vyberi_google": [
+   "es: too long (66 chars vs 44 in Russian) — shorten"
+  ],
+  "common.perenos_eshche_ne_zavershen_povtori": [
+   "de: too long (56 chars vs 33 in Russian) — shorten",
+   "es: too long (58 chars vs 33 in Russian) — shorten"
+  ],
+  "common.mezhdu_kakimi_nablyudeniyami_khochetsya": [
+   "de: too long (69 chars vs 46 in Russian) — shorten"
+  ],
+  "common.chto_khochetsya_luchshe_ponyat_o": [
+   "en: too long (56 chars vs 32 in Russian) — shorten"
+  ],
+  "common.obshchenie": [
+   "de: too long (16 chars vs 7 in Russian) — shorten"
+  ],
+  "common.vyberi_tsel": [
+   "es: too long (22 chars vs 11 in Russian) — shorten"
+  ],
+  "common.vyberi_aktivnost_na_ekrane_tseley": [
+   "es: too long (51 chars vs 33 in Russian) — shorten"
+  ],
+  "common.zamer_ne_nayden": [
+   "es: too long (32 chars vs 16 in Russian) — shorten"
+  ],
+  "common.zamer_ne_nayden_2": [
+   "es: too long (31 chars vs 15 in Russian) — shorten"
+  ],
+  "common.vyyti": [
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "common.obnovi_brauzer_dokument_v_oblake": [
+   "de: too long (70 chars vs 38 in Russian) — shorten",
+   "es: too long (63 chars vs 38 in Russian) — shorten"
+  ],
+  "common.dlya_etogo_akkaunta_obnovilsya_klyuch": [
+   "de: too long (50 chars vs 34 in Russian) — shorten"
+  ],
+  "common.dokument_v_oblake_povrezhden_on": [
+   "de: too long (65 chars vs 43 in Russian) — shorten"
+  ],
+  "common.dokument_v_oblake_drugogo_formata": [
+   "en: too long (89 chars vs 59 in Russian) — shorten",
+   "de: too long (93 chars vs 59 in Russian) — shorten"
+  ],
+  "common.nuzhen_obshchiy_vkhod_happyaccount": [
+   "es: too long (49 chars vs 31 in Russian) — shorten"
+  ],
+  "common.dokument_soseda_ne_obshchiy": [
+   "de: too long (45 chars vs 31 in Russian) — shorten",
+   "es: too long (47 chars vs 31 in Russian) — shorten"
+  ],
+  "common.dokument_soseda_ne_nazvan": [
+   "es: too long (38 chars vs 26 in Russian) — shorten"
+  ],
+  "common.dlya_pervogo_otkrytiya_zagruzi_zapisi": [
+   "es: too long (112 chars vs 75 in Russian) — shorten"
+  ],
+  "common.vvedi_prezhniy_parol_happy": [
+   "es: too long (42 chars vs 27 in Russian) — shorten"
+  ],
+  "common.voydi_v_akkaunt": [
+   "de: too long (29 chars vs 15 in Russian) — shorten"
+  ],
+  "meal.nastroim_tsel_eto_zaymet_minutu": [
+   "de: too long (49 chars vs 33 in Russian) — shorten",
+   "es: too long (48 chars vs 33 in Russian) — shorten"
+  ],
+  "meal.pol_on_nuzhen_dlya_formuly": [
+   "de: too long (55 chars vs 34 in Russian) — shorten"
+  ],
+  "meal.norma": [
+   "es: too long (16 chars vs 7 in Russian) — shorten"
+  ],
+  "meal.khorosho_kalorii_zadash_vruchnuyu": [
+   "de: too long (45 chars vs 31 in Russian) — shorten"
+  ],
+  "meal.pokaz": [
+   "es: too long (13 chars vs 5 in Russian) — shorten"
+  ],
+  "meal.khorosho_vremya_priemov_ne_menyal": [
+   "es: too long (46 chars vs 31 in Russian) — shorten"
+  ],
+  "meal.bazy": [
+   "de: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "meal.vozmu_sostav_u_pokhozhego_produkta": [
+   "de: too long (119 chars vs 78 in Russian) — shorten"
+  ],
+  "meal.zavedu_svoy_produkt_v_moi": [
+   "de: too long (85 chars vs 56 in Russian) — shorten"
+  ],
+  "meal.zavedu_svoy_produkt_v_moi_2": [
+   "de: too long (61 chars vs 37 in Russian) — shorten"
+  ],
+  "meal.v_forme": [
+   "es: too long (16 chars vs 7 in Russian) — shorten"
+  ],
+  "meal.otkryl_formu_svoego_produkta": [
+   "de: too long (43 chars vs 29 in Russian) — shorten",
+   "es: too long (45 chars vs 29 in Russian) — shorten"
+  ],
+  "meal.iz_blyuda": [
+   "de: too long (17 chars vs 8 in Russian) — shorten"
+  ],
+  "meal.otmenil_zamenu_prezhnyuyu_zapis_vernul": [
+   "de: too long (66 chars vs 38 in Russian) — shorten"
+  ],
+  "meal.takoy_zhirnosti_v_baze_net": [
+   "de: too long (95 chars vs 60 in Russian) — shorten"
+  ],
+  "meal.khorosho_povtor_ne_zapisyvayu": [
+   "de: too long (43 chars vs 28 in Russian) — shorten"
+  ],
+  "meal.eto_spravka_iz_bazy_v": [
+   "de: too long (73 chars vs 49 in Russian) — shorten"
+  ],
+  "meal.ne_ponyal_kakoy_produkt_skazhi_2": [
+   "es: too long (131 chars vs 88 in Russian) — shorten"
+  ],
+  "meal.pozavchera": [
+   "en: too long (20 chars vs 9 in Russian) — shorten"
+  ],
+  "meal.menshe_vsego_ot_normy": [
+   "es: too long (44 chars vs 30 in Russian) — shorten"
+  ],
+  "meal.glavnye_veshchestva_ne_menshe_80": [
+   "es: too long (62 chars vs 40 in Russian) — shorten"
+  ],
+  "meal.norma_2": [
+   "es: too long (14 chars vs 5 in Russian) — shorten"
+  ],
+  "meal.po_shagam": [
+   "de: too long (21 chars vs 10 in Russian) — shorten"
+  ],
+  "meal.po_glavnym_veshchestvam_vse_ne": [
+   "es: too long (89 chars vs 56 in Russian) — shorten"
+  ],
+  "meal.menshe_vsego_ot_normy_2": [
+   "es: too long (44 chars vs 29 in Russian) — shorten"
+  ],
+  "meal.priem_viden_v_dne_i": [
+   "de: too long (78 chars vs 53 in Russian) — shorten"
+  ],
+  "meal.skolko_kaloriy_ya_sel_vchera": [
+   "de: too long (43 chars vs 28 in Russian) — shorten"
+  ],
+  "meal.skolko_belka_ya_sel": [
+   "de: too long (38 chars vs 26 in Russian) — shorten"
+  ],
+  "meal.vyberi_zamenu_v_stroke_produkta": [
+   "de: too long (53 chars vs 32 in Russian) — shorten",
+   "es: too long (48 chars vs 32 in Russian) — shorten"
+  ],
+  "meal.prezhnyuyu_zapis_poka_ostavil_uberu": [
+   "de: too long (85 chars vs 55 in Russian) — shorten"
+  ],
+  "meal.v_baze_net_predlagayu": [
+   "de: too long (49 chars vs 27 in Russian) — shorten"
+  ],
+  "meal.spisok_nedostayushchego_pust_poka_vse": [
+   "es: too long (67 chars vs 43 in Russian) — shorten"
+  ],
+  "meal.pozavchera_2": [
+   "en: too long (20 chars vs 9 in Russian) — shorten"
+  ],
+  "meal.otmenil_perenos_zapisi_tam_gde": [
+   "de: too long (72 chars vs 38 in Russian) — shorten"
+  ],
+  "meal.zapisal_priem_on_viden_v": [
+   "de: too long (70 chars vs 48 in Russian) — shorten"
+  ],
+  "meal.po_prezhnemu_vesu_ne_udalos": [
+   "de: too long (103 chars vs 71 in Russian) — shorten"
+  ],
+  "meal.bady": [
+   "en: too long (11 chars vs 4 in Russian) — shorten",
+   "de: too long (11 chars vs 4 in Russian) — shorten",
+   "es: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "meal.dobavka_iz_moi_dobavki_sostav": [
+   "es: too long (79 chars vs 53 in Russian) — shorten"
+  ],
+  "meal.svyaz_s_happy_vyklyuchena_v": [
+   "es: too long (60 chars vs 40 in Russian) — shorten"
+  ],
+  "meal.chto_sel": [
+   "de: too long (20 chars vs 8 in Russian) — shorten",
+   "es: too long (17 chars vs 8 in Russian) — shorten"
+  ],
+  "meal.povtori_bez_otkrytogo_voprosa_srazu": [
+   "missing"
+  ],
+  "meal.yabloko_minus_50_g_ili": [
+   "missing"
+  ],
+  "meal.grechka_350_minus_125_g": [
+   "missing"
+  ],
+  "meal.verni_ovsyanku_vernet_to_chto": [
+   "de: too long (203 chars vs 131 in Russian) — shorten"
+  ],
+  "meal.priem_ne_nazvan_po_vremeni": [
+   "es: too long (124 chars vs 83 in Russian) — shorten"
+  ],
+  "meal.varene_i_dzhem_kak_varit": [
+   "missing"
+  ],
+  "meal.priemy_kotorykh_eshche_net_kogda": [
+   "de: too long (140 chars vs 91 in Russian) — shorten"
+  ],
+  "meal.vopros_pro_prikorm_pitanie_rebenka": [
+   "es: too long (251 chars vs 172 in Russian) — shorten"
+  ],
+  "meal.kusok_khleba_syra_kolbasy_lomtik": [
+   "missing"
+  ],
+  "meal.yaponskie_portsii_dlya_yaponskikh_blyud": [
+   "missing"
+  ],
+  "meal.koreyskie_miska_risa_210_g": [
+   "missing"
+  ],
+  "meal.produkty_amerikanskoy_bazy_svoimi_merami": [
+   "missing"
+  ],
+  "meal.buterbrod_s_syrom_50_g": [
+   "missing"
+  ],
+  "meal.esli_bot_sprashivaet_ves_odnoy": [
+   "de: too long (135 chars vs 86 in Russian) — shorten"
+  ],
+  "meal.kompot_starka_moloko_starka_tak": [
+   "en: too long (141 chars vs 92 in Russian) — shorten",
+   "de: too long (146 chars vs 92 in Russian) — shorten",
+   "es: too long (142 chars vs 92 in Russian) — shorten"
+  ],
+  "meal.chisla_lovushki_kilogramm_bez_sta": [
+   "missing"
+  ],
+  "meal.baranina_250_g_eto_ne": [
+   "missing"
+  ],
+  "meal.na_pervoe_borshch_na_vtoroe": [
+   "missing"
+  ],
+  "meal.bez_nozhek_bez_kocheryzhki_bez": [
+   "missing"
+  ],
+  "meal.net_grechki_150_posle_grechka": [
+   "es: too long (122 chars vs 84 in Russian) — shorten"
+  ],
+  "meal.esli_poslednim_soobshcheniem_zapisano_ne": [
+   "missing"
+  ],
+  "meal.fasol_s_kinoa_200_g": [
+   "missing"
+  ],
+  "meal.chislo_bez_g_i_sht": [
+   "missing"
+  ],
+  "meal.kruzhka_chaya_50_g_syra": [
+   "missing"
+  ],
+  "meal.rasskazhi_anekdot_poshuti_rasskazhu_kuli": [
+   "missing"
+  ],
+  "meal.perepishi_zameni_na_prezhnyaya_zapis": [
+   "missing"
+  ],
+  "meal.posle_zapisi_banan_mozhno_sprosit": [
+   "missing"
+  ],
+  "meal.skolko_kaloriy_v_100_g": [
+   "missing"
+  ],
+  "meal.kakaya_u_menya_tsel_skolko": [
+   "missing"
+  ],
+  "meal.odna_tret_stakana_odna_polovina": [
+   "missing"
+  ],
+  "meal.omega_3_tri_kapsuly_dve": [
+   "missing"
+  ],
+  "meal.polovina_i_poltora_polbanana_0": [
+   "missing"
+  ],
+  "meal.chuzhie_portsii_ne_zapisyvayutsya_polozh": [
+   "de: too long (258 chars vs 174 in Russian) — shorten"
+  ],
+  "meal.gde_posmotret_sostav_grechki_pokazhu": [
+   "es: too long (148 chars vs 100 in Russian) — shorten"
+  ],
+  "meal.vklyuchi_amerikanskuyu_bazu_vyklyuchi_ya": [
+   "de: too long (233 chars vs 160 in Russian) — shorten"
+  ],
+  "meal.pod_kazhdym_izmeneniem_otmenit_vernet": [
+   "de: too long (78 chars vs 52 in Russian) — shorten"
+  ],
+  "meal.pervaya_nastroyka_tsepochkoy_posle_tseli": [
+   "missing"
+  ],
+  "meal.sozday_retsept_sproshu_nazvanie_i": [
+   "missing"
+  ],
+  "meal.dobav_bad_omega_3_svoya": [
+   "de: too long (196 chars vs 132 in Russian) — shorten"
+  ],
+  "meal.posle_sokhranit_otmenit_vernet_kak": [
+   "de: too long (72 chars vs 48 in Russian) — shorten"
+  ],
+  "meal.pomenyay_kalorii_u_syrnikov_na": [
+   "de: too long (310 chars vs 207 in Russian) — shorten"
+  ],
+  "meal.ne_zapominayu_esli_ne_znayu": [
+   "missing"
+  ],
+  "meal.moi_slova_spisok_i_knopki": [
+   "missing"
+  ],
+  "meal.zavesti_svoy_produkt_v_chate": [
+   "missing"
+  ],
+  "meal.zavedi_produkt_dobav_svoy_produkt": [
+   "missing"
+  ],
+  "meal.produkt_est_v_dnevnike_schetchike": [
+   "de: too long (89 chars vs 61 in Russian) — shorten"
+  ],
+  "meal.ubrat_iz_svoikh_produktov": [
+   "de: too long (49 chars vs 32 in Russian) — shorten"
+  ],
+  "meal.net_v_biblioteke_katalog_bls": [
+   "de: too long (93 chars vs 61 in Russian) — shorten"
+  ],
+  "meal.zvezdochka_u_produkta_v_spiske": [
+   "de: too long (67 chars vs 46 in Russian) — shorten"
+  ],
+  "meal.vyberi_produkt_iz_biblioteki": [
+   "de: too long (41 chars vs 28 in Russian) — shorten"
+  ],
+  "meal.gorst_mindalya_i_para_dolek": [
+   "en: too long (58 chars vs 37 in Russian) — shorten",
+   "es: too long (54 chars vs 37 in Russian) — shorten"
+  ],
+  "common.izmenit": [
+   "en: glossary says “Change”",
+   "de: glossary says “Ändern”",
+   "es: glossary says “Cambiar”"
+  ],
+  "meal.zdes_fayl_ne_sokhranit_eto": [
+   "de: too long (101 chars vs 69 in Russian) — shorten"
+  ],
+  "meal.zhirnost": [
+   "es: too long (18 chars vs 8 in Russian) — shorten"
+  ],
+  "meal.norma_svoya_iz_nastroek_inache": [
+   "en: too long (78 chars vs 49 in Russian) — shorten"
+  ],
+  "meal.est_vopros_otkroy_chto_sel": [
+   "de: too long (51 chars vs 33 in Russian) — shorten"
+  ],
+  "meal.ty_nazval_priem_on_vazhnee": [
+   "de: too long (71 chars vs 46 in Russian) — shorten"
+  ],
+  "meal.sostav_dobavki_snimok_json": [
+   "es: too long (46 chars vs 28 in Russian) — shorten"
+  ],
+  "common.eta_versiya_sostava_novee_redaktora": [
+   "es: too long (83 chars vs 54 in Russian) — shorten"
+  ],
+  "common.produkt_izmenen_v_drugom_okne": [
+   "de: too long (74 chars vs 49 in Russian) — shorten"
+  ],
+  "meal.transzhiry_polienovye_vsego": [
+   "de: too long (40 chars vs 27 in Russian) — shorten"
+  ],
+  "meal.veshchestvo_ne_naydeno_v_kataloge": [
+   "es: too long (47 chars vs 30 in Russian) — shorten"
+  ],
+  "meal.mera_ne_naydena": [
+   "es: too long (29 chars vs 15 in Russian) — shorten"
+  ],
+  "meal.massa_poroshka_ne_ravna_kolichestvu": [
+   "es: too long (114 chars vs 76 in Russian) — shorten"
+  ],
+  "meal.zapis_dobavki_bez_sostava": [
+   "es: too long (38 chars vs 26 in Russian) — shorten"
+  ],
+  "meal.mera_priema_ne_naydena_v": [
+   "es: too long (60 chars vs 32 in Russian) — shorten"
+  ],
+  "meal.katalog_badov_seychas_ne_otkrylsya": [
+   "de: too long (215 chars vs 145 in Russian) — shorten"
+  ],
+  "meal.priem_zapisan_sostav_sokhranen_snimkom": [
+   "de: too long (61 chars vs 39 in Russian) — shorten"
+  ],
+  "meal.sokhranennyy_variant_dobavki_ne_nayden": [
+   "es: too long (55 chars vs 37 in Russian) — shorten"
+  ],
+  "meal.vyberi_veshchestvo_iz_podskazok": [
+   "es: too long (43 chars vs 28 in Russian) — shorten"
+  ],
+  "meal.variant_dobavki_ne_nayden": [
+   "es: too long (46 chars vs 25 in Russian) — shorten"
+  ],
+  "meal.po_dobavke_uzhe_est_priemy": [
+   "de: too long (93 chars vs 60 in Russian) — shorten"
+  ],
+  "meal.obnovi_poisk_i_vyberi_produkt": [
+   "de: too long (53 chars vs 29 in Russian) — shorten",
+   "es: too long (46 chars vs 29 in Russian) — shorten"
+  ],
+  "meal.eto_svoystvo_uzhe_dobavleno": [
+   "de: too long (41 chars vs 26 in Russian) — shorten"
+  ],
+  "meal.etogo_produkta_uzhe_net_v": [
+   "de: too long (59 chars vs 40 in Russian) — shorten"
+  ],
+  "meal.produkt_udalen_v_drugom_okne": [
+   "de: too long (102 chars vs 66 in Russian) — shorten"
+  ],
+  "sport.turniki": [
+   "es: too long (19 chars vs 7 in Russian) — shorten"
+  ],
+  "sport.ves_tela_zdes_ne_uchityvaetsya": [
+   "de: too long (45 chars vs 30 in Russian) — shorten"
+  ],
+  "sport.kadry_poka_obshchie_dlya_variantov": [
+   "es: too long (62 chars vs 37 in Russian) — shorten"
+  ],
+  "sport.kadry_poka_obshchie_s_podtyagivaniyami": [
+   "de: too long (53 chars vs 34 in Russian) — shorten"
+  ],
+  "sport.vremya_mozhno_popravit_lishnee_snyat": [
+   "de: too long (76 chars vs 49 in Russian) — shorten"
+  ],
+  "sport.sbros_taymer_dlya_novoy_zapisi": [
+   "de: too long (45 chars vs 30 in Russian) — shorten",
+   "es: too long (49 chars vs 30 in Russian) — shorten"
+  ],
+  "sport.po_planu": [
+   "es: too long (17 chars vs 8 in Russian) — shorten"
+  ],
+  "sport.za_chas": [
+   "de: too long (15 chars vs 6 in Russian) — shorten"
+  ],
+  "sport.ya_sokhranil_nyneshniy_dnevnik_vne": [
+   "de: too long (64 chars vs 37 in Russian) — shorten"
+  ],
+  "sport.vse_polya_podkhodov": [
+   "es: too long (41 chars vs 28 in Russian) — shorten"
+  ],
+  "sport.svayp_vlevo_udalit_2": [
+   "es: too long (43 chars vs 28 in Russian) — shorten"
+  ],
+  "sport.sbrosit_taymery_uprazhneniya": [
+   "es: too long (46 chars vs 28 in Russian) — shorten"
+  ],
+  "sport.zaplyv": [
+   "de: too long (16 chars vs 6 in Russian) — shorten"
+  ],
+  "sport.zaplyv_2": [
+   "de: too long (18 chars vs 8 in Russian) — shorten"
+  ],
+  "sport.vypad_nazad": [
+   "de: too long (24 chars vs 11 in Russian) — shorten"
+  ],
+  "sport.bokovoy_vypad": [
+   "de: too long (25 chars vs 13 in Russian) — shorten"
+  ],
+  "sport.zhim_shtangi_stoya_vverkh": [
+   "de: too long (38 chars vs 21 in Russian) — shorten"
+  ],
+  "sport.ganteli_i_giri": [
+   "de: too long (27 chars vs 14 in Russian) — shorten"
+  ],
+  "sport.rumynskaya_tyaga_s_gantelyami": [
+   "de: too long (38 chars vs 26 in Russian) — shorten"
+  ],
+  "sport.podem_na_noski_sidya_v": [
+   "es: too long (49 chars vs 32 in Russian) — shorten"
+  ],
+  "sport.razgibanie_ruk_vniz_na_bloke": [
+   "es: too long (41 chars vs 28 in Russian) — shorten"
+  ],
+  "sport.rastyazhka_sgibateley_bedra_s_kolena": [
+   "es: too long (62 chars vs 34 in Russian) — shorten"
+  ],
+  "sport.podem_nog_lezha": [
+   "es: too long (32 chars vs 15 in Russian) — shorten"
+  ],
+  "sport.povisni_na_pryamykh_rukakh_nogi": [
+   "de: too long (110 chars vs 74 in Russian) — shorten",
+   "es: too long (114 chars vs 74 in Russian) — shorten"
+  ],
+  "sport.tyani_lokti_vniz_k_bokam": [
+   "de: too long (75 chars vs 49 in Russian) — shorten",
+   "es: too long (84 chars vs 49 in Russian) — shorten"
+  ],
+  "sport.plavno_opustis_do_pryamykh_ruk": [
+   "en: too long (53 chars vs 30 in Russian) — shorten",
+   "de: too long (55 chars vs 30 in Russian) — shorten",
+   "es: too long (50 chars vs 30 in Russian) — shorten"
+  ],
+  "sport.ladoni_ot_sebya_shire_plech": [
+   "de: too long (48 chars vs 25 in Russian) — shorten",
+   "es: too long (49 chars vs 25 in Russian) — shorten"
+  ],
+  "sport.ladoni_ot_sebya_uzhe_plech": [
+   "de: too long (46 chars vs 24 in Russian) — shorten",
+   "es: too long (49 chars vs 24 in Russian) — shorten"
+  ],
+  "sport.shire_plech_etim_khvatom_ne": [
+   "en: too long (50 chars vs 32 in Russian) — shorten",
+   "de: too long (55 chars vs 32 in Russian) — shorten",
+   "es: too long (53 chars vs 32 in Russian) — shorten"
+  ],
+  "sport.ladoni_k_sebe_uzhe_plech": [
+   "en: too long (41 chars vs 23 in Russian) — shorten",
+   "de: too long (43 chars vs 23 in Russian) — shorten",
+   "es: too long (44 chars vs 23 in Russian) — shorten"
+  ]
+ }
+}
