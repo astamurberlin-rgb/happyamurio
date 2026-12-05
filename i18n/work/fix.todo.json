@@ -87,7 +87,7 @@
   ],
   "where": [
    "day-62/index.html:1725",
-   "shared/happy-person.js:134 (day, meal, sport)",
+   "shared/happy-person.js:139 (day, meal, sport)",
    "shared/happy-welcome.js:163 (day, meal, sport)",
    "shared/happy-welcome.js:177 (day, meal, sport)",
    "shared/happy-welcome.js:179 (day, meal, sport)",
@@ -190,7 +190,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:134 (day, meal, sport)",
+   "shared/happy-person.js:139 (day, meal, sport)",
    "shared/happy-welcome.js:182 (day, meal, sport)"
   ],
   "kind": [
@@ -237,7 +237,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2590"
+   "meal-34/bot.js:2591"
   ],
   "kind": [
    "js"
@@ -259,7 +259,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2812"
+   "meal-34/bot.js:2813"
   ],
   "kind": [
    "js"
@@ -281,7 +281,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4405"
+   "meal-34/bot.js:4406"
   ],
   "kind": [
    "js"
@@ -382,7 +382,7 @@
    "sport"
   ],
   "where": [
-   "meal-34/index.html:5482",
+   "meal-34/index.html:5492",
    "sport-46/sport/src/catalog-groups.js:32",
    "sport-46/sport/src/exercise-context.js:90"
   ],
