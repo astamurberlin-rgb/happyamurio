@@ -51,35 +51,43 @@ def commit(paths, msg):
     sys.exit(1)
 
 
+# run.json: {"stage", "requests"} или {"stages": [{"stage", "requests"}, …]} — несколько пакетов сразу, параллельно.
+# Состояние и ответы лежат рядом с файлом запросов: <имя>.batch.json, <имя>.results.jsonl.
 run = json.load(open(f"{WORK}/run.json"))
-stage = run["stage"]
-state_path = f"{WORK}/{stage}.batch.json"
-results_path = f"{WORK}/{stage}.results.jsonl"
-if os.path.exists(results_path):
-    print("Ответы этого пакета уже есть:", results_path)
-    sys.exit(0)
-if os.path.exists(state_path):
-    state = json.load(open(state_path))  # пакет уже отправлен прошлым запуском — только ждём
-else:
-    requests = [json.loads(line) for line in open(run["requests"], encoding="utf-8") if line.strip()]
-    state = call({"action": "submit", "requests": requests})
-    state["requests"] = len(requests)
-    json.dump(state, open(state_path, "w"), indent=1)
-    commit([state_path], f"Перевод: пакет «{stage}» отправлен")
-print(json.dumps(state), flush=True)
+stages = run.get("stages") or [{"stage": run["stage"], "requests": run["requests"]}]
+todo = []
+for st in stages:
+    folder = os.path.dirname(st["requests"])
+    state_path, results_path = f"{folder}/{st['stage']}.batch.json", f"{folder}/{st['stage']}.results.jsonl"
+    if os.path.exists(results_path):
+        print("Ответы уже есть:", results_path)
+        continue
+    if os.path.exists(state_path):
+        state = json.load(open(state_path))   # пакет уже отправлен прошлым запуском — только ждём
+    else:
+        requests = [json.loads(line) for line in open(st["requests"], encoding="utf-8") if line.strip()]
+        state = call({"action": "submit", "requests": requests})
+        state["requests"] = len(requests)
+        json.dump(state, open(state_path, "w"), indent=1)
+        commit([state_path], f"Пакет «{st['stage']}» отправлен")
+    print(st["stage"], json.dumps(state), flush=True)
+    todo.append((st["stage"], state, state_path, results_path))
 
 deadline = time.time() + 5.5 * 3600
-while True:
-    st = call({"action": "status", "id": state["id"]})
-    print(time.strftime("%H:%M:%S"), st["processing_status"], json.dumps(st["request_counts"]), flush=True)
-    if st["processing_status"] == "ended":
-        break
-    if time.time() > deadline:
-        sys.exit(1)
-    time.sleep(30)
-
-text = call({"action": "results", "id": state["id"]}, raw=True)
-open(results_path, "w", encoding="utf-8").write(text)
-state.update(st)
-json.dump(state, open(state_path, "w"), indent=1)
-commit([results_path, state_path], f"Перевод: ответы пакета «{stage}»")
+while todo:
+    for item in list(todo):
+        stage, state, state_path, results_path = item
+        st = call({"action": "status", "id": state["id"]})
+        print(time.strftime("%H:%M:%S"), stage, st["processing_status"], json.dumps(st["request_counts"]), flush=True)
+        if st["processing_status"] != "ended":
+            continue
+        text = call({"action": "results", "id": state["id"]}, raw=True)
+        open(results_path, "w", encoding="utf-8").write(text)
+        state.update(st)
+        json.dump(state, open(state_path, "w"), indent=1)
+        commit([results_path, state_path], f"Ответы пакета «{stage}»")
+        todo.remove(item)
+    if todo:
+        if time.time() > deadline:
+            sys.exit(1)
+        time.sleep(30)

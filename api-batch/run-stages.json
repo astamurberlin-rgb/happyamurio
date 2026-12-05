@@ -1,0 +1,32 @@
+{
+ "stages": [
+  {
+   "stage": "ru-audit",
+   "requests": "api-batch/ru-audit/ru-audit.requests.jsonl"
+  },
+  {
+   "stage": "ru-terms",
+   "requests": "api-batch/ru-audit/ru-terms.requests.jsonl"
+  },
+  {
+   "stage": "bot-cases",
+   "requests": "api-batch/bot-test/bot-cases.requests.jsonl"
+  },
+  {
+   "stage": "store",
+   "requests": "api-batch/store/store.requests.jsonl"
+  },
+  {
+   "stage": "technique",
+   "requests": "api-batch/technique/technique.requests.jsonl"
+  },
+  {
+   "stage": "db-names-1",
+   "requests": "api-batch/db-names/db-names-1.requests.jsonl"
+  },
+  {
+   "stage": "db-names-2",
+   "requests": "api-batch/db-names/db-names-2.requests.jsonl"
+  }
+ ]
+}

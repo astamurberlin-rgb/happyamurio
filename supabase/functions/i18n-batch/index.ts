@@ -2,7 +2,7 @@
 // Ключ модели — только в секрете функции ANTHROPIC_API_KEY, наружу не уходит.
 // Вызывать может только GitHub Actions: файл .github/workflows/i18n-batch.yml в ветке i18n-translations этого репозитория.
 // Проверка — по токену OIDC, который GitHub выдаёт самому запуску; общих паролей и секретов в репозитории нет.
-// Потолки: только claude-opus-5-5, без инструментов, худший расход одного пакета — не больше $20.
+// Потолки: только модели из PRICE, без инструментов, худший расход одного пакета — не больше $45.
 // Действия: submit (отправить пакет), status (как идёт), results (ответы без размышлений модели), cancel.
 // Claude со слов Астамура · 05.12.2026
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
@@ -16,11 +16,15 @@ const JWKS = createRemoteJWKSet(new URL(`${ISSUER}/.well-known/jwks`));
 const API = "https://api.anthropic.com/v1/messages/batches";
 const VERSION = "2023-06-01";
 // цены пакета за 1 млн токенов (platform.claude.com/docs/en/about-claude/pricing, 05.12.2026)
-const PRICE: Record<string, { input: number; output: number }> = { "claude-opus-5-5": { input: 2, output: 10 } };
+const PRICE: Record<string, { input: number; output: number }> = {
+  "claude-opus-5-5": { input: 2, output: 10 },
+  "claude-fable-5-2": { input: 4, output: 20 },   // редактура переводов (05.12.2026)
+  "claude-haiku-5-5": { input: 0.05, output: 0.25 },   // проба бота Meal на той же модели, что у бота
+};
 const MAX_REQUESTS = 400;
 const MAX_TOKENS = 64000;
-const MAX_WORST_USD = 20;
-const PARAMS = new Set(["model", "max_tokens", "system", "messages", "output_config"]);
+const MAX_WORST_USD = 45;
+const PARAMS = new Set(["model", "max_tokens", "system", "messages", "output_config", "thinking"]);
 const ID = /^[a-zA-Z0-9_-]{1,64}$/;
 const BATCH = /^msgbatch_[A-Za-z0-9]{8,64}$/;
 
