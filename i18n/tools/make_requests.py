@@ -127,9 +127,9 @@ def make(items, prefix, extra=""):
         est = chars * 3 * 1.15 / 3.0 + len(ch) * 30
         user = (extra + "Translate these strings. Input is JSON: id, where (apps · kind · code context), ru"
                 + (", prev (previous translation), fix (what was wrong with it)" if extra else "") + ".\n\n"
-                + json.dumps(payload, ensure_ascii=False, indent=0))
+                + "[\n" + ",\n".join(json.dumps(x, ensure_ascii=False) for x in payload) + "\n]")
         reqs.append({"custom_id": f"{prefix}{i + 1:03d}", "params": {
-            "model": MODEL, "max_tokens": min(24000, int(est * 1.4) + 4000),
+            "model": MODEL, "max_tokens": min(30000, int(est * 1.3) + 9000),
             "output_config": {"effort": "medium", "format": {"type": "json_schema", "schema": OUT_SCHEMA}},
             "system": system, "messages": [{"role": "user", "content": user}]}})
         for j, s in enumerate(ch):

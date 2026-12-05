@@ -1,0 +1,514 @@
+ru,en,de,es,note
+Сохранить,Save,Speichern,Guardar,
+Добавить,Add,Hinzufügen,Añadir,
+Удалить,Delete,Löschen,Eliminar,Permanent deletion. Убрать is a different term (Remove).
+Убрать,Remove,Entfernen,Quitar,"Take off a list, screen or schedule; not Удалить (Delete)."
+Отмена,Cancel,Abbrechen,Cancelar,Dismisses a dialog.
+Отменить,Undo,Rückgängig,Deshacer,"Undo in a toast or bubble right after a change. With an object (Отменить занятие, Отменить смену) use Cancel …, … absagen / … abbrechen, Cancelar …."
+Вернуть,Undo,Rückgängig,Deshacer,Toast action after a removal; same term as Отменить (undo).
+Восстановить,Restore,Wiederherstellen,Restaurar,
+Редактировать,Edit,Bearbeiten,Editar,
+Изменить,Change,Ändern,Cambiar,"Russian uses Изменить and Редактировать loosely; for entries, workouts and exercises Edit/Bearbeiten/Editar is fine."
+Поправить,Correct,Korrigieren,Corregir,Voice-bot correction of something just logged.
+Правка,Edit,Änderung,Cambio,Noun.
+Закрыть,Close,Schließen,Cerrar,
+Готово,Done,Fertig,OK,es follows iOS (Done = OK); avoids gendered listo/lista.
+Продолжить,Continue,Weiter,Continuar,"For a paused timer, set or rest use Resume / Fortsetzen / Reanudar."
+Назад,Back,Zurück,Atrás,
+Дальше,Next,Weiter,Siguiente,
+Пропустить,Skip,Überspringen,Omitir,
+Повторить,Try again,Wiederholen,Reintentar,After an error. Повторить тренировку = Repeat workout / Training wiederholen / Repetir entrenamiento.
+Поделиться,Share,Teilen,Compartir,
+Скачать,Download,Herunterladen,Descargar,
+Выгрузка,Export,Export,Exportación,Verb Выгрузить = Export / Exportieren / Exportar.
+Скопировать,Copy,Kopieren,Copiar,
+Вставить,Paste,Einfügen,Pegar,
+Выбрать,Select,Auswählen,Seleccionar,
+Отменить выбор,Deselect,Auswahl aufheben,Deseleccionar,
+Применить,Apply,Anwenden,Aplicar,
+Сбросить,Reset,Zurücksetzen,Restablecer,
+Очистить,Clear,Leeren,Borrar,
+Открыть,Open,Öffnen,Abrir,
+Свернуть,Collapse,Einklappen,Contraer,For a timer panel: Minimize / Minimieren / Minimizar.
+Развернуть,Expand,Ausklappen,Expandir,
+Найти,Search,Suchen,Buscar,
+Фильтры,Filters,Filter,Filtros,
+Создать,Create,Erstellen,Crear,
+Переименовать,Rename,Umbenennen,Renombrar,
+Перенести,Move,Verschieben,Mover,
+Заменить,Replace,Ersetzen,Reemplazar,
+Оставить,Keep,Behalten,Mantener,
+Показать больше,Show more,Mehr anzeigen,Ver más,Показать меньше = Show less / Weniger anzeigen / Ver menos.
+Подробнее,Details,Details,Detalles,
+Позже,Later,Später,Más tarde,
+Понятно,Got it,Verstanden,Entendido,
+Да,Yes,Ja,Sí,
+Нет,No,Nein,No,
+Печать,Print,Drucken,Imprimir,Распечатать and Напечатать use the same verb.
+Сохранено,Saved,Gespeichert,Guardado,
+Изменения сохранены,Changes saved,Änderungen gespeichert,Cambios guardados,
+Правки не сохранены,Edits not saved,Änderungen nicht gespeichert,Cambios sin guardar,
+Не удалось сохранить,Couldn't save,Speichern fehlgeschlagen,No se pudo guardar,Pattern for all «Не удалось …» errors: Couldn't … / … fehlgeschlagen / No se pudo ….
+Ничего не найдено.,Nothing found.,Nichts gefunden.,No se ha encontrado nada.,
+Нет данных,No data,Keine Daten,Sin datos,
+Не указано,Not set,Nicht angegeben,Sin indicar,"Gendered variants (Не указан, Не указана, Не выбрана) use the same wording."
+Аккаунт,Account,Konto,Cuenta,
+Войти,Sign in,Anmelden,Iniciar sesión,
+Выйти,Sign out,Abmelden,Cerrar sesión,Account sign-out only.
+Создать аккаунт,Create account,Konto erstellen,Crear cuenta,
+Продолжить с Google,Continue with Google,Weiter mit Google,Continuar con Google,
+Почта,Email,E-Mail,Correo,
+Пароль,Password,Passwort,Contraseña,
+Не помню пароль,Forgot password,Passwort vergessen,He olvidado la contraseña,
+Проверь почту,Check your email,Prüf deine E-Mails,Revisa tu correo,
+Нет связи с сервером,Can't reach the server,Keine Verbindung zum Server,Sin conexión con el servidor,
+нет связи,no connection,keine Verbindung,sin conexión,
+Синхронизировано,Synced,Synchronisiert,Sincronizado,
+Удалить аккаунт,Delete account,Konto löschen,Eliminar cuenta,
+Политика конфиденциальности,Privacy policy,Datenschutzerklärung,Política de privacidad,
+Гость,Guest,Gast,Visitante,es Visitante is gender-neutral.
+Профиль,Profile,Profil,Perfil,
+Мой профиль,My profile,Mein Profil,Mi perfil,
+Личные данные,Personal info,Persönliche Daten,Datos personales,
+Единицы измерения,Units,Einheiten,Unidades,
+Настройки,Settings,Einstellungen,Ajustes,
+Настроить,Set up,Einrichten,Configurar,Titles «Настроить X» may be rendered as “X settings” / „X anpassen“ / «Configurar X».
+Приложение,App,App,App,
+Оформление,Appearance,Darstellung,Apariencia,
+Тема,Theme,Theme,Tema,Colour theme. Тема as an observation topic (Своя тема) = topic / Thema / tema.
+Темы наблюдений,Topics to track,Beobachtungsthemen,Temas a observar,
+Главная,Home,Start,Inicio,Home tab/screen.
+Разделы главного экрана,Home screen sections,Bereiche auf Start,Secciones de inicio,
+Для разработчика,Developer,Entwickler,Desarrollo,Section title.
+История обновлений,Update history,Versionsverlauf,Historial de versiones,
+Данные,Data,Daten,Datos,
+Скачать данные,Download data,Daten herunterladen,Descargar datos,
+Резервная копия,Backup,Backup,Copia de seguridad,
+Связанные приложения,Linked apps,Verknüpfte Apps,Apps vinculadas,
+Подключения,Connections,Verbindungen,Conexiones,"Devices and services (sensors, Apple Health)."
+Связь с Happy Meal,Link with Happy Meal,Mit Happy Meal verbinden,Vincular con Happy Meal,App link toggle; same pattern for Happy Day / Happy Sport. Not Связи (correlations).
+Apple Здоровье,Apple Health,Apple Health,app Salud,Official local name of Apple's Health app.
+Дневник,Diary,Tagebuch,Diario,Day's written diary and the daily food/workout diary. Different from Журнал.
+Журнал,Log,Journal,Registro,"Tab/list of past days, workouts and measurements. Different from Дневник."
+Запись,Entry,Eintrag,Entrada,"Diary/food/workout entry. As audio (Запись, Остановить запись) = recording / Aufnahme / grabación."
+Аудиозапись,Audio recording,Audioaufnahme,Grabación de audio,
+Записать,Log,Eintragen,Anotar,Put into the diary/log. Записать голос = Record voice / Sprache aufnehmen / Grabar voz. en shares “Log” with Отметить; de/es differ.
+Отметка,Check-in,Check-in,Check-in,"A value recorded on a scale, tag or counter in Day. es: el check-in, plural los check-ins."
+Отметки,Check-ins,Check-ins,Check-ins,
+Отметить,Log,Erfassen,Registrar,Record a check-in. Different de/es verb from Записать.
+Отмечено,Logged,Erfasst,Registrado,
+Заметка,Note,Notiz,Nota,
+Заметка дня,Day note,Tagesnotiz,Nota del día,
+Лента дня,Day timeline,Tagesverlauf,Cronología del día,
+Раздел,Section,Bereich,Sección,
+Разделы дня,Day sections,Tagesbereiche,Secciones del día,
+Утро,Morning,Morgen,Mañana,
+Вечер,Evening,Abend,Noche,
+Период,Period,Zeitraum,Periodo,In Day a named time span with tags; elsewhere a date range.
+Свой период,Custom,Eigener Zeitraum,Personalizado,
+Всё время,All time,Gesamte Zeit,Todo,
+Шкала,Scale,Skala,Escala,
+Ступени,Levels,Stufen,Niveles,Steps of a scale; not Шаги (steps walked).
+Количество делений,Number of ticks,Anzahl Teilstriche,Número de divisiones,Деление = tick / Teilstrich / división.
+Плавно,Smooth,Stufenlos,Continua,Scale style; es agrees with escala.
+По делениям,Stepped,In Stufen,Por pasos,
+Меньше лучше,Lower is better,Weniger ist besser,Menos es mejor,
+Больше лучше,Higher is better,Mehr ist besser,Más es mejor,
+Тег,Tag,Label,Etiqueta,de Label avoids a clash with Tag (day). es etiqueta is reserved for tags; a food label (Этикетка) = envase.
+Теги с временем,Timed tags,Labels mit Uhrzeit,Etiquetas con hora,
+Счётчик,Counter,Zähler,Contador,
+Счётчик времени,Time counter,Zeitzähler,Contador de tiempo,
+Потолок,Limit,Obergrenze,Límite,Counter maximum.
+По сколько прибавлять,Step,Schrittweite,Incremento,
+Снять нажатие,Undo tap,Tippen zurücknehmen,Deshacer toque,Нажатие = tap / Tippen / toque.
+Самочувствие,Wellbeing,Befinden,Bienestar,
+Отметить самочувствие,Log how you feel,Befinden erfassen,Registrar cómo te sientes,
+Как ты сейчас,How are you now,Wie geht's dir jetzt,Cómo estás ahora,
+Сейчас,Now,Jetzt,Ahora,
+Настроение,Mood,Stimmung,Ánimo,
+Энергия,Energy,Energie,Energía,"Wellbeing scale in Day; also kcal energy (ring, balance)."
+Кольцо энергии,Energy ring,Energiering,Anillo de energía,
+Радость,Joy,Freude,Alegría,
+Напряжение,Tension,Anspannung,Tensión,
+Тревожность,Anxiety,Angst,Ansiedad,Тревога is the same term.
+Тревога,Anxiety,Angst,Ansiedad,Same as Тревожность.
+Сонливость,Sleepiness,Schläfrigkeit,Somnolencia,
+Мотивация,Motivation,Motivation,Motivación,
+Фокус,Focus,Fokus,Concentración,
+Ощущение,Feeling,Gefühl,Sensación,
+Осознанность,Mindfulness,Achtsamkeit,Atención plena,
+Практика,Practice,Praxis,Práctica,"Mindfulness practice (meditation, breathing); not Упражнение."
+Дыхание,Breathing,Atmung,Respiración,
+оценка,rating,Bewertung,valoración,Plural forms оценка/оценки/оценок; code must use locale plural rules.
+Сон,Sleep,Schlaf,Sueño,
+Качество сна,Sleep quality,Schlafqualität,Calidad del sueño,
+Подъём,Waking up,Aufstehen,Despertar,Day metric. In exercise names Подъём = raise / Heben / elevación.
+Бодрствование,Awake,Wach,Vigilia,Sleep stage; es avoids gendered despierto/a.
+Цель,Goal,Ziel,Objetivo,
+Цели,Goals,Ziele,Objetivos,
+Настроить цели,Goal settings,Ziele anpassen,Configurar objetivos,
+Без цели,No goal,Kein Ziel,Sin objetivo,
+Своя цель,Custom goal,Eigenes Ziel,Objetivo propio,Pattern Свой/Своя/Своё X = Custom X / Eigene(r/s) X / X propio(a).
+Снижение веса,Weight loss,Abnehmen,Pérdida de peso,Meal bot chip Снизить вес = Lose weight / Abnehmen / Perder peso.
+Поддержание веса,Weight maintenance,Gewicht halten,Mantenimiento del peso,Держать вес = Maintain weight / Gewicht halten / Mantener el peso.
+Набор веса,Weight gain,Zunehmen,Aumento de peso,Набрать вес = Gain weight / Zunehmen / Ganar peso.
+Рекомпозиция тела,Body recomposition,Körperrekomposition,Recomposición corporal,
+Цель по весу,Weight goal,Gewichtsziel,Objetivo de peso,Цель веса is the same term.
+Желаемый вес,Target weight,Zielgewicht,Peso objetivo,
+Вес,Weight,Gewicht,Peso,Body weight and weight lifted in a set.
+Вес сейчас,Current weight,Aktuelles Gewicht,Peso actual,
+Рост,Height,Größe,Altura,
+Пол,Sex,Geschlecht,Sexo,
+Мужской,Male,Männlich,Masculino,Short segment М = M / M / H.
+Женский,Female,Weiblich,Femenino,Short segment Ж = F / W / M.
+Дата рождения,Date of birth,Geburtsdatum,Fecha de nacimiento,
+Уровень активности,Activity level,Aktivitätslevel,Nivel de actividad,
+Активность,Activity,Aktivität,Actividad,Also a sport activity type (Другая активность = Other activity).
+Фокус тренировок,Training focus,Trainingsfokus,Enfoque del entrenamiento,
+Калории,Calories,Kalorien,Calorías,Калорийность is the same term.
+Калории в день,Calories per day,Kalorien pro Tag,Calorías al día,
+Распределение калорий,Calorie split,Kalorienverteilung,Reparto de calorías,
+Поправка к калориям,Calorie adjustment,Kalorienkorrektur,Ajuste de calorías,Поправка alone = Adjustment / Korrektur / Ajuste.
+1. Расход в покое,1. Resting burn,1. Ruheumsatz,1. Gasto en reposo,Расход = burn / Verbrauch / gasto.
+2. Расход за день,2. Daily burn,2. Tagesumsatz,2. Gasto diario,
+Покой,Resting,Ruhe,Reposo,Energy row: kcal burned at rest.
+Съедено,Eaten,Gegessen,Consumido,Energy ring caption; lowercase variant съедено same.
+Потрачено,Burned,Verbraucht,Gastado,Energy ring caption.
+Баланс,Balance,Bilanz,Balance,Energy balance. Day scale zone Баланс (middle) = Balance / Ausgeglichen / Equilibrio.
+Баланс энергии,Energy balance,Energiebilanz,Balance energético,
+Сжечь,To burn,Zu verbrennen,Por quemar,Widget row label.
+Запас,Margin,Puffer,Margen,Widget row label.
+Осталось,Left,Übrig,Restante,
+Шаги,Steps,Schritte,Pasos,Steps walked; not Ступени (scale levels).
+Шаги до цели,Steps to goal,Schritte bis Ziel,Pasos hasta el objetivo,
+Ходьба,Walking,Gehen,Caminar,
+Замеры тела,Body measurements,Körpermaße,Medidas corporales,
+Замер,Measurement,Messung,Medición,Замеры = Measurements / Messungen / Mediciones.
+Дата замера,Measurement date,Messdatum,Fecha de medición,
+Мой замер,My measurement,Meine Messung,Mi medición,
+Удалённые замеры,Deleted measurements,Gelöschte Messungen,Mediciones eliminadas,
+Шея,Neck,Hals,Cuello,
+Плечи,Shoulders,Schultern,Hombros,
+Грудь,Chest,Brust,Pecho,Body measurement and muscle group.
+Под грудью,Underbust,Unterbrust,Bajo el pecho,
+Бицепс,Biceps,Bizeps,Bíceps,
+Предплечье,Forearm,Unterarm,Antebrazo,
+Верх живота,Upper abdomen,Oberbauch,Abdomen superior,
+Талия,Waist,Taille,Cintura,
+Низ живота,Lower abdomen,Unterbauch,Abdomen inferior,
+Бёдра,Hips,Hüfte,Cadera,Hip circumference; not Бедро (thigh).
+Бедро,Thigh,Oberschenkel,Muslo,
+Голень,Calf,Wade,Pantorrilla,
+левая,left,links,izquierda,Gendered in ru (левый/левая/левое); es must agree with the body part (izquierdo/izquierda).
+правая,right,rechts,derecha,Same as левая: es agrees with the body part (derecho/derecha).
+Л,L,L,I,Left column; П = R / R / D.
+Единицы веса,Weight units,Gewichtseinheit,Unidades de peso,Единицы роста / еды follow the same pattern.
+фунты,pounds,Pfund,libras,
+футы,feet,Fuß,pies,
+унции,ounces,Unzen,onzas,
+Граммы и миллилитры,Grams and milliliters,Gramm und Milliliter,Gramos y mililitros,
+По умолчанию · исходное,Default · original,Standard · Original,Predeterminado · original,
+Главная кнопка,Main button,Hauptbutton,Botón principal,
+Ночная,Night,Nacht,Nocturno,Theme badge; es agrees with tema.
+Как у темы,Match theme,Wie Theme,Como el tema,
+"Подожди, идёт синхронизация…","Wait, syncing…","Moment, Synchronisierung läuft…","Espera, sincronizando…",Синхронизация = Sync / Synchronisierung / Sincronización.
+Ожидает подтверждения,Pending confirmation,Wartet auf Bestätigung,Pendiente de confirmar,
+Еда,Food,Essen,Comida,Food in general (Это еда / Это напиток). es comida also used for a meal.
+Напиток,Drink,Getränk,Bebida,
+Питание,Nutrition,Ernährung,Nutrición,
+Приём пищи,Meal,Mahlzeit,Comida,For supplements приём = intake / Einnahme / toma.
+Приёмы пищи,Meals,Mahlzeiten,Comidas,
+Время приёма пищи,Meal time,Essenszeit,Hora de la comida,Время еды is the same term.
+Завтрак,Breakfast,Frühstück,Desayuno,
+Обед,Lunch,Mittagessen,Almuerzo,es Almuerzo avoids a clash with comida (meal).
+Ужин,Dinner,Abendessen,Cena,
+Перекус,Snack,Snack,Tentempié,
+приём,meal,Mahlzeit,comida,Plural forms приём/приёма/приёмов; use locale plural rules.
+Добавить приём,Add meal,Mahlzeit hinzufügen,Añadir comida,
+Записать приём,Log intake,Einnahme eintragen,Anotar toma,Supplement intake.
+Время приёма,Intake time,Einnahmezeit,Hora de la toma,Supplement intake.
+Без привязки к еде,Not tied to a meal,Unabhängig vom Essen,Sin relación con comidas,
+Продукт,Food,Lebensmittel,Alimento,Food item from catalogs; en shares “Food” with Еда.
+Продукты,Foods,Lebensmittel,Alimentos,Plural forms продукта/продуктов via locale rules.
+Мои продукты,My foods,Meine Lebensmittel,Mis alimentos,
+Свой продукт,Custom food,Eigenes Lebensmittel,Alimento propio,
+Создать продукт,Create food,Lebensmittel erstellen,Crear alimento,
+Найти продукт,Find food,Lebensmittel suchen,Buscar alimento,
+Заменить продукт,Replace food,Lebensmittel ersetzen,Reemplazar alimento,
+Домашние блюда,Home-style dishes,Hausmannskost,Platos caseros,Блюдо = dish / Gericht / plato.
+Рецепт,Recipe,Rezept,Receta,
+Мои рецепты,My recipes,Meine Rezepte,Mis recetas,
+Мой рецепт,My recipe,Mein Rezept,Mi receta,
+Состав,Ingredients,Zutaten,Ingredientes,Recipe/supplement contents. Nutrient sense (Состав на 100 г) = Nutrients per 100 g / Nährwerte pro 100 g / Composición por 100 g.
+Ингредиенты,Ingredients,Zutaten,Ingredientes,Same as Состав (recipe).
+Порция,Serving,Portion,Ración,
+Порции,Servings,Portionen,Raciones,
+Вес порции,Serving size,Portionsgröße,Tamaño de ración,
+Свои порции,Custom servings,Eigene Portionen,Raciones propias,
+Мера,Measure,Maß,Medida,"Household unit (cup, spoon)."
+Своя мера,Custom measure,Eigenes Maß,Medida propia,
+Свои меры,Custom measures,Eigene Maße,Medidas propias,
+Количество,Amount,Menge,Cantidad,
+Граммы,Grams,Gramm,Gramos,
+На 100 г,Per 100 g,Pro 100 g,Por 100 g,
+На штуку,Per piece,Pro Stück,Por unidad,
+Вес штуки,Piece weight,Stückgewicht,Peso por unidad,
+шт,pcs,Stk.,ud.,
+ч. л.,tsp,TL,cdta.,
+ст. л.,tbsp,EL,cda.,
+щепотка,pinch,Prise,pizca,
+горсть,handful,Handvoll,puñado,
+чашка,cup,Tasse,taza,
+стакан,glass,Glas,vaso,
+тарелка,plate,Teller,plato,
+ломтик,slice,Scheibe,loncha,
+долька,wedge,Spalte,gajo,
+зубчик,clove,Zehe,diente,
+пучок,bunch,Bund,manojo,
+мерка,scoop,Messlöffel,cacito,
+капсула,capsule,Kapsel,cápsula,
+Белки,Protein,Eiweiß,Proteínas,Macro; белок/протеин same term.
+Жиры,Fat,Fett,Grasas,
+Углеводы,Carbs,Kohlenhydrate,Carbohidratos,
+Клетчатка,Fiber,Ballaststoffe,Fibra,
+Калории и БЖУ,Calories and macros,Kalorien und Makros,Calorías y macros,БЖУ = macros / Makros / macros.
+"Белки, жиры и углеводы","Protein, fat and carbs","Eiweiß, Fett und Kohlenhydrate","Proteínas, grasas y carbohidratos",
+Б,P,E,P,Macro abbreviation; Ж = F / F / G.
+У,C,KH,C,Macro abbreviation (carbs).
+Нутриенты,Nutrients,Nährstoffe,Nutrientes,
+Витамины,Vitamins,Vitamine,Vitaminas,
+Минералы,Minerals,Mineralstoffe,Minerales,
+Макроэлементы,Macrominerals,Mengenelemente,Macrominerales,
+Микроэлементы,Trace elements,Spurenelemente,Oligoelementos,
+Аминокислоты,Amino acids,Aminosäuren,Aminoácidos,
+Незаменимые,Essential,Essenziell,Esenciales,
+Заменимые,Non-essential,Nicht essenziell,No esenciales,
+Фитонутриенты,Phytonutrients,Pflanzenstoffe,Fitonutrientes,
+Сахара,Sugars,Zucker,Azúcares,
+Добавленные сахара,Added sugars,Zugesetzter Zucker,Azúcares añadidos,
+Крахмал,Starch,Stärke,Almidón,
+Насыщенные жирные кислоты,Saturated fatty acids,Gesättigte Fettsäuren,Ácidos grasos saturados,Short Насыщенные = Saturated / Gesättigt / Saturadas.
+Мононенасыщенные жирные кислоты,Monounsaturated fatty acids,Einfach ungesättigte Fettsäuren,Ácidos grasos monoinsaturados,
+Полиненасыщенные жирные кислоты,Polyunsaturated fatty acids,Mehrfach ungesättigte Fettsäuren,Ácidos grasos poliinsaturados,
+Трансжиры,Trans fats,Transfette,Grasas trans,
+Холестерин,Cholesterol,Cholesterin,Colesterol,
+Соль,Salt,Salz,Sal,
+Натрий,Sodium,Natrium,Sodio,
+Вода,Water,Wasser,Agua,
+Кофеин,Caffeine,Koffein,Cafeína,
+Алкоголь,Alcohol,Alkohol,Alcohol,
+Омега-3,Omega-3,Omega-3,Omega-3,
+Норма,Daily value,Tagesbedarf,Ingesta diaria,Recommended daily amount.
+% нормы,% DV,% Bedarf,% IDR,
+норма закрыта,target met,Bedarf gedeckt,necesidad cubierta,не закрыта = not met / nicht gedeckt / no cubierta; не задана = not set / nicht festgelegt / sin definir.
+Источник,Source,Quelle,Fuente,
+Каталог,Catalog,Katalog,Catálogo,
+Каталоги,Catalogs,Kataloge,Catálogos,
+Основной каталог,Main catalog,Hauptkatalog,Catálogo principal,
+Дополнительный каталог,Add-on catalog,Zusatzkatalog,Catálogo adicional,
+Базы продуктов,Food databases,Lebensmitteldatenbanken,Bases de alimentos,Базы alone = Databases / Datenbanken / Bases.
+Библиотека,Library,Bibliothek,Biblioteca,Food library and exercise library.
+Сборники,Collections,Sammlungen,Colecciones,
+Подборка,Selection,Auswahl,Selección,
+Кухни мира,World cuisines,Weltküche,Cocinas del mundo,
+Десерты,Desserts,Desserts,Postres,
+Магазин,Store,Store,Tienda,
+Куплено,Purchased,Gekauft,Comprado,
+Избранное,Favorites,Favoriten,Favoritos,
+В избранное,Add to favorites,Zu Favoriten,Añadir a favoritos,
+Убрать из избранного,Remove from favorites,Aus Favoriten entfernen,Quitar de favoritos,
+По этикетке,From label,Laut Etikett,Según el envase,Этикетка = label / Etikett / envase (not Тег).
+Добавка,Supplement,Supplement,Suplemento,БАД is the same term.
+БАДы,Supplements,Supplements,Suplementos,Same as Добавки.
+Мои добавки,My supplements,Meine Supplements,Mis suplementos,
+Своя добавка,Custom supplement,Eigenes Supplement,Suplemento propio,
+шаблон,template,Vorlage,plantilla,Supplement label template. Plural forms шаблон/шаблона/шаблонов via locale rules.
+Вещество,Substance,Stoff,Sustancia,
+Подобрать действующее вещество,Find active ingredient,Wirkstoff suchen,Buscar principio activo,Действующее вещество = active ingredient / Wirkstoff / principio activo.
+Фастинг,Fasting,Fasten,Ayuno,
+Дни фастинга,Fasting days,Fastentage,Días de ayuno,
+Часы без еды,Fasting hours,Fastenstunden,Horas de ayuno,
+Первая еда,First meal,Erste Mahlzeit,Primera comida,
+Сбрасывает окно голодания,Resets fasting window,Setzt Fastenfenster zurück,Reinicia la ventana de ayuno,Окно голодания = fasting window / Fastenfenster / ventana de ayuno.
+Включить фастинг,Turn on fasting,Fasten einschalten,Activar ayuno,
+Фастинг выдержан,Fast completed,Fasten abgeschlossen,Ayuno completado,
+Фастинг прерван,Fast broken,Fasten unterbrochen,Ayuno interrumpido,
+Фастинг отменён,Fasting canceled,Fasten abgebrochen,Ayuno cancelado,
+Отчёт о питании,Nutrition report,Ernährungsbericht,Informe nutricional,
+Отчёт за период,Period report,Bericht für Zeitraum,Informe del periodo,
+Отчёты,Reports,Berichte,Informes,
+Показатель,Metric,Kennwert,Indicador,
+Показатели,Metrics,Kennwerte,Indicadores,
+Значение,Value,Wert,Valor,
+Единица,Unit,Einheit,Unidad,Единица измерения is the same term.
+Свой показатель,Custom metric,Eigener Kennwert,Indicador propio,
+Добавить свойство,Add property,Eigenschaft hinzufügen,Añadir propiedad,Свойство = property / Eigenschaft / propiedad.
+Рассчитать,Calculate,Berechnen,Calcular,
+Установить вручную,Set manually,Manuell festlegen,Fijar a mano,вручную = manually / manuell / a mano.
+Пересчитать,Recalculate,Neu berechnen,Recalcular,
+Корректировка,Adjustment,Anpassung,Ajuste,Product correction sheet.
+Варианты,Options,Varianten,Variantes,Food variants; exercise variants (Вариант упражнения) = Variation / Variante / Variante.
+Как приготовлено,How it's cooked,Zubereitung,Preparación,
+Бот записи еды,Food logging bot,Essens-Bot,Bot de comidas,
+Правила бота,Bot rules,Bot-Regeln,Reglas del bot,
+Диктовки с шортката «Еда»,Dictations from the “Food” shortcut,Diktate vom Kurzbefehl „Essen“,Dictados del atajo «Comida»,Шорткат = iOS Shortcut / Kurzbefehl / atajo.
+Мои слова,My words,Meine Wörter,Mis palabras,
+Что съел,What you ate,Was du gegessen hast,Lo que has comido,
+Советы ИИ,AI tips,KI-Tipps,Consejos de IA,
+Идеи,Ideas,Ideen,Ideas,
+Отключено,Off,Aus,Desactivado,Выключен / выключена same; включена = On / An / Activado.
+Подключено,Connected,Verbunden,Conectado,Не подключено = Not connected / Nicht verbunden / No conectado.
+Скачано,Downloaded,Heruntergeladen,Descargado,
+Обновить,Update,Aktualisieren,Actualizar,
+Предпросмотр,Preview,Vorschau,Vista previa,
+Черновик удалён,Draft deleted,Entwurf gelöscht,Borrador eliminado,Черновик = draft / Entwurf / borrador.
+Копия дневника,Diary backup,Tagebuch-Backup,Copia del diario,
+Выгрузить отчёт,Export report,Bericht exportieren,Exportar informe,
+Выгрузить CSV,Export CSV,CSV exportieren,Exportar CSV,
+Счётчики,Counters,Zähler,Contadores,
+Новый счётчик,New counter,Neuer Zähler,Nuevo contador,
+Экранное время,Screen Time,Bildschirmzeit,Tiempo de uso,iOS names.
+Тренировка,Workout,Training,Entrenamiento,Also a saved workout template (Мои тренировки).
+Тренировки,Workouts,Trainings,Entrenamientos,Plural forms тренировка/тренировки/тренировок via locale rules.
+Мои тренировки,My workouts,Meine Trainings,Mis entrenamientos,
+Начать тренировку,Start workout,Training starten,Empezar entrenamiento,
+Завершить тренировку,Finish workout,Training beenden,Terminar entrenamiento,
+Продолжить тренировку,Resume workout,Training fortsetzen,Reanudar entrenamiento,
+Свободная тренировка,Free workout,Freies Training,Entrenamiento libre,
+Текущая тренировка,Current workout,Aktuelles Training,Entrenamiento actual,
+Рекомендуемые тренировки,Recommended workouts,Empfohlene Trainings,Entrenamientos recomendados,
+Упражнение,Exercise,Übung,Ejercicio,Not Практика (mindfulness).
+Упражнения,Exercises,Übungen,Ejercicios,Plural forms упражнение/упражнения/упражнений via locale rules.
+Мои упражнения,My exercises,Meine Übungen,Mis ejercicios,
+Моё упражнение,My exercise,Meine Übung,Mi ejercicio,
+Добавить упражнение,Add exercise,Übung hinzufügen,Añadir ejercicio,
+Создать упражнение,Create exercise,Übung erstellen,Crear ejercicio,
+Заменить упражнение,Replace exercise,Übung ersetzen,Reemplazar ejercicio,
+Скрытые упражнения,Hidden exercises,Ausgeblendete Übungen,Ejercicios ocultos,
+Избранные упражнения,Favorite exercises,Lieblingsübungen,Ejercicios favoritos,
+Подход,Set,Satz,Serie,
+Подходы,Sets,Sätze,Series,Plural forms подход/подхода/подходов via locale rules; подх. = sets / Sätze / series.
+Добавить подход,Add set,Satz hinzufügen,Añadir serie,
+Повторения,Reps,Wiederholungen,Repeticiones,Short повт. = reps / Wdh. / rep.
+Повтор,Repeat,Wiederholen,Repetir,Schedule recurrence (iOS Calendar wording); not reps.
+Изменить серию,Edit series,Serie bearbeiten,Editar recurrencia,Серия = recurring schedule; es avoids serie (= set).
+С весом,Weighted,Mit Gewicht,Con peso,Exercise mode. На повторы = Reps / Wiederholungen / Repeticiones; На время = Timed / Auf Zeit / Por tiempo; На дистанцию = Distance / Distanz / Distancia.
+Собственный вес,Bodyweight,Eigengewicht,Peso corporal,
+Перерыв,Rest,Pause,Descanso,Rest between sets.
+Пауза,Pause,Pause,Pausa,Media/workout pause; de shares Pause with Перерыв.
+Время перерыва,Rest time,Pausenzeit,Tiempo de descanso,
+Перерыв окончен,Rest over,Pause vorbei,Descanso terminado,Перерыв завершён is the same.
+Таймер,Timer,Timer,Temporizador,
+Секундомер,Stopwatch,Stoppuhr,Cronómetro,
+Обратный отсчёт,Countdown,Countdown,Cuenta atrás,
+Отдельный таймер,Standalone timer,Separater Timer,Temporizador aparte,
+Круг,Lap,Runde,Vuelta,Timer lap. As an icon name = Circle / Kreis / Círculo.
+Старт,Start,Start,Inicio,Запустить = Start / Starten / Iniciar.
+Стоп,Stop,Stopp,Parar,
+Приостановить,Pause,Pausieren,Pausar,
+Сброс,Reset,Zurücksetzen,Restablecer,Same as Сбросить.
+Длительность,Duration,Dauer,Duración,Продолжительность is the same term.
+Дистанция,Distance,Distanz,Distancia,
+Тоннаж,Volume,Volumen,Volumen,Total weight lifted.
+Пульс,Heart rate,Puls,Pulso,
+уд/мин,bpm,bpm,lpm,
+Датчик пульса,Heart rate sensor,Pulssensor,Sensor de pulso,
+Разминка,Warm-up,Aufwärmen,Calentamiento,
+Основная часть,Main part,Hauptteil,Parte principal,
+Заминка,Cool-down,Cool-down,Enfriamiento,
+Техника,Technique,Technik,Técnica,
+Исходное положение,Starting position,Ausgangsposition,Posición inicial,
+Частые ошибки,Common mistakes,Häufige Fehler,Errores comunes,
+Оборудование,Equipment,Ausrüstung,Equipamiento,
+Без оборудования,No equipment,Ohne Ausrüstung,Sin equipamiento,
+Группы мышц,Muscle groups,Muskelgruppen,Grupos musculares,
+Группа упражнений,Exercise group,Übungsgruppe,Grupo de ejercicios,
+Ноги,Legs,Beine,Piernas,
+Спина,Back,Rücken,Espalda,
+Руки,Arms,Arme,Brazos,
+Ягодицы,Glutes,Gesäß,Glúteos,
+Пресс,Abs,Bauch,Abdominales,
+Штанга,Barbell,Langhantel,Barra,
+Гантели,Dumbbells,Kurzhanteln,Mancuernas,
+Гиря,Kettlebell,Kettlebell,Pesa rusa,
+Тренажёры,Machines,Geräte,Máquinas,Силовой тренажёр = Machine / Kraftgerät / Máquina.
+Блочный тренажёр,Cable machine,Kabelzug,Polea,
+Перекладина,Pull-up bar,Klimmzugstange,Barra de dominadas,Турник is the same.
+Брусья,Parallel bars,Barren,Paralelas,
+Скамья,Bench,Bank,Banco,
+Эластичная лента,Resistance band,Widerstandsband,Banda elástica,Резинка is the same.
+Вариант хвата,Grip type,Griffvariante,Tipo de agarre,Хват = grip / Griff / agarre.
+Прямой,Overhand,Obergriff,Prono,Grip pill. Обратный = Underhand / Untergriff / Supino; нейтральный = neutral / Neutralgriff / neutro.
+Подтягивания,Pull-ups,Klimmzüge,Dominadas,
+Отжимание от пола,Push-up,Liegestütz,Flexión,
+Приседание,Squat,Kniebeuge,Sentadilla,
+Становая тяга со штангой,Barbell deadlift,Kreuzheben mit Langhantel,Peso muerto con barra,Становая тяга = deadlift / Kreuzheben / peso muerto; тяга alone = row / Rudern / remo.
+Жим штанги лёжа,Barbell bench press,Bankdrücken mit Langhantel,Press de banca con barra,Жим = press / Drücken / press.
+Планка на предплечьях,Forearm plank,Unterarmstütz,Plancha de antebrazos,Планка = plank / Stütz / plancha.
+Выпад вперёд,Forward lunge,Ausfallschritt vorwärts,Zancada adelante,Выпад = lunge / Ausfallschritt / zancada.
+Скручивание лёжа,Crunch,Crunch,Crunch abdominal,
+Сгибание рук с гантелями,Dumbbell curl,Kurzhantel-Curls,Curl con mancuernas,Сгибание рук = curl / Curls / curl.
+Расписание,Schedule,Zeitplan,Agenda,
+Занятие не найдено.,Session not found.,Einheit nicht gefunden.,No se ha encontrado la sesión.,Занятие = session / Einheit / sesión (scheduled workout or practice).
+Запланировать тренировку,Schedule workout,Training planen,Programar entrenamiento,
+Разовое занятие,One-time session,Einzeltermin,Sesión única,
+Добавить в расписание,Add to schedule,Zum Zeitplan hinzufügen,Añadir a la agenda,
+Убрать из расписания,Remove from schedule,Aus Zeitplan entfernen,Quitar de la agenda,
+Отменить занятие,Cancel session,Einheit absagen,Cancelar sesión,
+Напоминание,Reminder,Erinnerung,Recordatorio,
+Часовой пояс,Time zone,Zeitzone,Zona horaria,
+Один раз,Once,Einmal,Una vez,
+По дням недели,By weekday,An Wochentagen,Por días de la semana,
+Каждый день,Every day,Jeden Tag,Todos los días,
+План,Plan,Plan,Plan,
+Факт,Actual,Ist,Real,
+Выполнено,Completed,Erledigt,Completado,Not Готово (Done).
+Пропущено,Skipped,Übersprungen,Omitido,
+Частично,Partly,Teilweise,En parte,
+По плану,As planned,Wie geplant,Según lo previsto,
+Идёт сейчас,In progress,Läuft gerade,En curso,
+Связать с расписанием,Link to schedule,Mit Zeitplan verknüpfen,Vincular a la agenda,
+История,History,Verlauf,Historial,
+История упражнения,Exercise history,Übungsverlauf,Historial del ejercicio,
+Динамика,Progress,Fortschritt,Progreso,
+Лучшее значение,Best result,Bestwert,Mejor marca,
+Макс. вес,Max weight,Max. Gewicht,Peso máx.,
+Вид спорта,Sport,Sportart,Deporte,
+Кардио,Cardio,Cardio,Cardio,
+История Strong,Strong history,Strong-Verlauf,Historial de Strong,
+Автопереход,Auto-advance,Auto-Weiter,Avance automático,
+Заплыв,Swim,Schwimmabschnitt,Tramo de nado,One swim segment in a workout.
+Значок тренировки,Workout icon,Trainingssymbol,Icono del entrenamiento,Значок = Иконка.
+Иконка,Icon,Symbol,Icono,
+Название,Name,Name,Nombre,
+Описание,Description,Beschreibung,Descripción,
+Заметки,Notes,Notizen,Notas,
+Дата,Date,Datum,Fecha,
+Время,Time,Zeit,Tiempo,Time spent. Clock time = Time / Uhrzeit / Hora.
+Дата и время,Date and time,Datum und Uhrzeit,Fecha y hora,
+Часы,Hours,Stunden,Horas,Picker column. Watch (device) = Watch / Uhr / reloj.
+Минуты,Minutes,Minuten,Minutos,
+День,Day,Tag,Día,Plural forms день/дня/дней via locale plural rules.
+Неделя,Week,Woche,Semana,
+Месяц,Month,Monat,Mes,
+Год,Year,Jahr,Año,Age forms год/года/лет = year(s) / Jahr(e) / año(s); use locale plural rules.
+Сегодня,Today,Heute,Hoy,
+Вчера,Yesterday,Gestern,Ayer,
+Позавчера,Day before yesterday,Vorgestern,Anteayer,
+Эта неделя,This week,Diese Woche,Esta semana,
+Прошлая неделя,Last week,Letzte Woche,Semana pasada,
+Дни недели,Days of the week,Wochentage,Días de la semana,
+по будням,on weekdays,werktags,entre semana,Fragment.
+по выходным,on weekends,am Wochenende,los fines de semana,Fragment.
+Пн,Mon,Mo,lun,Short weekday; lowercase пн (WD_S) uses the same.
+Вт,Tue,Di,mar,
+Ср,Wed,Mi,mié,
+Чт,Thu,Do,jue,
+Пт,Fri,Fr,vie,
+Сб,Sat,Sa,sáb,
+Вс,Sun,So,dom,
+января,January,Januar,enero,"Genitive month in dates; en needs “January 5” order, de “5. Januar”, es “5 de enero” — code must format per locale."
+Все,All,Alle,Todo,Filter option.
+Ещё,More,Mehr,Más,
+Статус,Status,Status,Estado,
+Подсказки,Suggestions,Vorschläge,Sugerencias,
