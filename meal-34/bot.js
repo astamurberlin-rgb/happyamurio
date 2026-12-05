@@ -2537,10 +2537,46 @@ var MealBot=(function(){
     return {title:sx.title.replace(/,\s*всего$/,''),unit:sx.unit};
   }
   function cmpNum(v){ return v<0.1&&v>0?String(+v.toPrecision(2)).replace('.',','):v<1&&v>0?String(Math.round(v*100)/100).replace('.',','):fmt(v<100?v:Math.round(v)) }   // меньше 0,1 — две значащие цифры, а не «0» (05.12.2026)
+  /* «творог 5%», «кефир 2,5%»: жирность в названии (05.12.2026, снимок Астамура «творога 5% и 10%»).
+     cmpPct — число процентов в тексте; cmpKinds — какие проценты этого продукта есть в базе (названия начинаются с того же слова) */
+  var CMP_PCT=/(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*\d+(?:[.,]\d+)?)?\s*%/;
+  function cmpPct(t){ var m=String(t||'').match(CMP_PCT); return m?parseFloat(m[1].replace(',','.')):null }
+  function cmpPctTxt(x){ return String(x).replace('.',',')+'%' }
+  function cmpKinds(t){
+    var ws=nrm(String(t||'').replace(CMP_PCT,' ')).trim().split(/\s+/);
+    for(var i=0;i<ws.length;i++){ var r=cmpKindsOf(ws[i]); if(r&&r.length) return r }
+    return null;
+  }
+  /* «менее 10 % жира в сухом веществе» — не жирность продукта: такие названия не берём */
+  function cmpKindsOf(w){
+    var st=String(w||'').replace(/(?:ами|ями|ом|ем|ой|ей|ою|ах|ях|а|я|у|ю|ы|и|е)$/,'');
+    if(st.length<4) return null;
+    var seen={}, out=[], add=function(n,id,code){ var nn=nrm(n).trim(); if(nn.indexOf(st)!==0||/сух\S*\s+веществ|(?:^|[^н][^е]\s)менее\s/.test(nn)) return; var x=cmpPct(n); if(x==null) return; if(!seen[x]){ seen[x]=1; out.push({x:x,id:id,code:code,n:n}) } };
+    (typeof LIST!=='undefined'?LIST:[]).forEach(function(f){ add(f.n,f.id,null) });
+    if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ add(r[1],null,r[0]) });
+    return out.sort(function(a,b){ return a.x-b.x });
+  }
+  /* продукт с жирностью: та же жирность — берём; такой нет — «в базе нет, есть …» (miss) */
+  function cmpPctFood(t,pf){
+    var x=cmpPct(t); if(x==null) return {pf:pf};
+    if(pf&&cmpPct(FOODS[pf.id].n)===x) return {pf:pf};
+    var K=cmpKinds(t); if(!K||!K.length) return {pf:pf};
+    var hit=K.filter(function(k){ return k.x===x })[0];
+    if(hit){ var id=hit.id||(hit.code&&typeof bindTmp==='function'?bindTmp(hit.code):null);
+      if(id&&FOODS[id]){ var f=(typeof MealProducts!=='undefined'&&MealProducts.forItem)?(MealProducts.forItem({fid:id},FOODS,DB)||FOODS[id]):FOODS[id]; return {pf:{id:id,f:f,g:100}} } }
+    return {miss:{t:t,x:x,kinds:K}};
+  }
   function cmpFoods(parts){
-    var got=[], bad=[];
-    parts.forEach(function(t){ var pf=productFood(t); if(pf) got.push({t:t,pf:pf,name:FOODS[pf.id].n}); else bad.push(t) });
-    return {got:got,bad:bad};
+    var got=[], bad=[], miss=[];
+    parts.forEach(function(t){ var r=cmpPctFood(t,productFood(t)); if(r.miss){ miss.push(r.miss); return } var pf=r.pf; if(pf) got.push({t:t,pf:pf,name:FOODS[pf.id].n}); else bad.push(t) });
+    return {got:got,bad:bad,miss:miss};
+  }
+  /* «творога 5% и 10%», «кефир 1% и 2,5%»: вторая часть — только жирность, продукт тот же */
+  function cmpElide(parts){
+    return parts.map(function(t,i){
+      if(i&&/^\d+(?:[.,]\d+)?\s*%(?:\s+жирност\S*)?$/.test(t)){ var head=parts[i-1].replace(/\s*\d+(?:[.,]\d+)?\s*%.*$/,'').trim(); if(head) return head+' '+t }
+      return t;
+    });
   }
   /* одно вещество — текстом: по убыванию (или по возрастанию для «меньше»), строка итога */
   function cmpOne(list,key,less,bare){
@@ -2649,8 +2685,19 @@ var MealBot=(function(){
   function cmpProducts(parts,key,less){
     if(parts.length<2) return null;
     if(parts.length>6) parts=parts.slice(0,6);
+    parts=cmpElide(parts);
     var F=cmpFoods(parts);
+    if(F.miss.length){
+      var ms=F.miss[0], ks=ms.kinds.map(function(k){ return cmpPctTxt(k.x) }), byNear=ms.kinds.slice().sort(function(a,b){ return Math.abs(a.x-ms.x)-Math.abs(b.x-ms.x)||b.x-a.x }), near=byNear.filter(function(k){ return !parts.some(function(t){ return t!==ms.t&&cmpPct(t)===k.x }) })[0]||byNear[0];
+      if(ks.length>5){ ks=byNear.slice(0,4).sort(function(a,b){ return a.x-b.x }).map(function(k){ return cmpPctTxt(k.x) }) }
+      var fix=parts.map(function(t){ return t===ms.t?t.replace(CMP_PCT,cmpPctTxt(near.x)):t }), id='t'+(++CMP_N), same=fix.filter(function(t,i){ return fix.indexOf(t)!==i }).length;
+      CMP_T[id]={parts:fix,key:key,less:less};
+      QSET={kind:'cmpbad',parts:parts,bad:parts.indexOf(ms.t),key:key,less:less};
+      return p('В базе нет: «'+esc(ms.t)+'». '+(ms.kinds.length>5?'Ближе всего есть ':'Есть ')+esc(ks.length>1?ks.slice(0,-1).join(', ')+' и '+ks[ks.length-1]:ks[0])+'.')+
+        (same?'':'<div class="mbChips"><button class="chip" data-bot="cmpre:'+id+'">Сравнить с '+esc(cmpPctTxt(near.x))+'</button></div>')+'<p class="mlHint">Это вопрос-сравнение. В дневник ничего не записал.</p>';
+    }
     if(!F.got.length||F.bad.length===parts.length) return null;
+    if(F.bad.length) QSET={kind:'cmpbad',parts:parts,bad:parts.indexOf(F.bad[0]),key:key,less:less};
     if(F.bad.length) return p('Не понял, какой продукт: «'+esc(F.bad[0])+'». Скажи точнее, например «сравни гречку и рис по белку».')+'<p class="mlHint">Это вопрос-сравнение. В дневник ничего не записал.</p>';
     if(BLS_ST!=='ok'&&key&&!CMP_MAC[key]){ try{ blsLoad() }catch(x){} }
     if(CMP_SHEET[key]) return cmpSheet(F.got,key);
@@ -2721,6 +2768,7 @@ var MealBot=(function(){
     if((m=o.match(R.verb))){ body=o.slice(m[0].length).trim().replace(/^(?:между|мне|пожалуйста|продукт\S*)\s+/,'').trim(); withToo=true;
       var pb=body.match(/^по\s+([а-яё]+)\s+(.+)$/), kb0=pb&&cmpKey(pb[1]); if(kb0){ preKey=kb0; body=pb[2] }
       if(preKey) key=preKey;
+      body=body.replace(/^состав\S*\s+(?!по\s)/,'');   // «сравни состав творога 5% и 10%» — то же, что «сравни творог 5% и 10%»
       var gb=!key&&body.match(/^((?:\S+\s+){0,3}?\S+)\s+(?:во?|у)\s+(.+)$/), kg=gb&&cmpKey(gb[1]); if(kg&&kg!=='all'){ key=kg; body=gb[2] } }
     else if((m=o.match(R.differ))||R.diff2&&(m=o.match(R.diff2))){ body=m[1]+' , '+m[2]; key='all' }
     else if((m=o.match(R.adj))){ key=CMP.adjKey[Object.keys(CMP.adjKey).filter(function(k){ return m[1].indexOf(k)===0 })[0]]||null; body=m[2]; if(!key) return null }
@@ -2780,6 +2828,9 @@ var MealBot=(function(){
     if(!q||typeof text!=='string') return null;
     var o=nrm(text).trim().replace(/[?!.…\s]+$/,'').replace(/[?!,:]/g,' ').replace(/\s+/g,' ');
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
+    /* ответ на «Не понял, какой продукт» в сравнении — уточнение, а не запись (снимок Астамура 05.12.2026): «творог» → сравниваем дальше */
+    if(q.kind==='cmpbad'&&q.bad>=0&&o&&o.split(' ').length<=5&&!/(^|\s)(съел\S*|выпил\S*|поел\S*|запиши|записать|добавь|на\s+(?:завтрак|обед|ужин|перекус))(\s|$)/.test(o)&&!/^(?:нет|не\s+надо|отмена|ладно|спасибо|ок|ясно|понятно)$/.test(o)){
+      var fixed=q.parts.slice(); fixed[q.bad]=o.replace(/^(?:а\s+|это\s+|я\s+про\s+)/,''); var r0=cmpProducts(fixed,q.key,q.less); if(r0) return r0 }
     var lead=followRx('lead'), more=followRx('more'), add=followRx('add'), rm=followRx('remove'), m;
     var replacement=q.kind==='cmp'&&actRx(window.HappyMealSpeechData.question_wording.replace_compared).exec(o);
     if(replacement){
@@ -5991,6 +6042,7 @@ var MealBot=(function(){
     else if(a[0]==='rcpshow'){ var rk=String(a[1]||'').split('.'), rl=S.adv&&S.adv.seq===+rk[0]?S.adv.list:null, rx=rl&&rl[+rk[1]]; if(!rx) return;
       h=rcpShow(S,[rx].concat(rl.filter(function(y){ return y!==rx }))) }   // «Есть ещё: плов с говядиной» — показать этот рецепт
     else if(/^adv/.test(a[0])){ h=advTap(S,a); if(h==='') return }
+    else if(a[0]==='cmpre'){ var ct=CMP_T[a[1]]; if(!ct||!ct.parts) return; h=cmpProducts(ct.parts,ct.key,ct.less); if(!h) return }   // «Сравнить с 9%» — ближайшая жирность из базы
     else if(a[0]==='nwhere'){ var ne=nutrList().filter(function(e){ return e.id===a[1] })[0]; if(!ne) return; h=whereReply([ne]); if(!h) return }   // кнопка «какой витамин»
     else if(a[0]==='sheet'){ openSheet(chat); return }
     else if(a[0]==='st'){ h=typeof MealBotSteps!=='undefined'?MealBotSteps.tap(chat,S,a):null }
