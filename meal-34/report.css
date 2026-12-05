@@ -56,6 +56,3 @@ body.meal-report-open{overflow:hidden}
 /* Ссылка на источник: цвет текста приложения вместо синего браузерного, без подчёркивания — на ссылку указывает ↗.
    Тот же вид у ссылок в карточках каталогов в Настройках и в «О каталоге» (catalog.css). */
 .mc-source-attribution a{color:var(--happy-ink);font-weight:600;text-decoration:none;white-space:nowrap}
-/* «неполные данные» под числом в карточке блюда: сумма известных значений, у части ингредиентов показателя нет (правило Астамура 05.12.2026).
-   Мелкая подпись дизайн-системы — 12 · 400, цвет подписей; новых значений нет. Тот же класс — в окне «Корректировка» и в «Скопировать свойства из…». */
-.mc-partial{display:block;font-size:var(--happy-type-tab-label-size);font-weight:var(--happy-type-tab-label-weight);line-height:var(--happy-type-tab-label-line);color:var(--happy-muted)}

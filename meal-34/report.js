@@ -47,7 +47,7 @@
         fs.forEach(function(f){
           var v=null;
           if(food){v=root.MealProducts?root.MealProducts.value(food,f.key,readValue):macro[f.key]?finite(food[macro[f.key]]):food.b?finite(readValue(food.b,f.key)):null}
-          var field=root.MealProducts&&root.MealProducts.fieldFor(food,f.key);statuses[f.key]=field&&field.sourceQualifier&&field.sourceQualifier.state==='trace'&&field.status!=='value'?'trace':field&&field.partial&&field.status==='value'||!field&&v!=null&&root.MealProducts&&root.MealProducts.partial(food,f.key)?'partial':field?field.status:v==null?'missing':'value';   // partial — неполная сумма блюда (правило Астамура 05.12.2026): число есть, но состав известен не весь
+          var field=root.MealProducts&&root.MealProducts.fieldFor(food,f.key);statuses[f.key]=field&&field.sourceQualifier&&field.sourceQualifier.state==='trace'&&field.status!=='value'?'trace':field?field.status:v==null?'missing':'value';
           values[f.key]=v==null||grams==null?null:v*grams/100;
         });
         out.push({date:d,section:names[item.sec]||item.sec||'Без раздела',sectionKey:item.sec||'',id:item.id||'',foodId:item.fid||'',name:food?food.n:(item.name||item.fid||'Неизвестный продукт'),grams:grams,quantity:finite(item.q),unit:item.u||'',time:/^([01]\d|2[0-3]):[0-5]\d$/.test(item.t||'')?item.t:'',manual:!!item.tm,source:food?(food.src||''):'нет данных',nutrientSource:nativeReference?(nativeReference.kind==='KAV'?'Happy Meal · Кавказская кухня':'BLS 4.0'):food&&food.catalogSource?(food.catalogSource==='USDA'?'USDA · SR Legacy · апрель 2018':food.catalogSource==='MEXT'?'MEXT · 2023, исправления 27.03.2026':food.catalogSource==='HM-UZ'&&food.sourceInfo?food.sourceInfo.source+' · оценка без калибровки потерь':'Happy Meal · расчёт по MEXT'):food&&food.composition?'Пользовательский состав · версия '+(food.revision||0):food&&food.b?(String(food.b).charAt(0)==='Z'?'Happy Meal · Кавказская кухня':'BLS 4.0'):'нет данных',code:food&&(food.catalogCode||food.b)||'',values:values,statuses:statuses,index:index});
@@ -61,7 +61,7 @@
     return out.sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||'99:99').localeCompare(b.time||'99:99')||a.index-b.index});
   }
   function aggregate(rows,fs){
-    var out={};fs.forEach(function(f){var sum=0,known=0,any=0;rows.forEach(function(r){var n=finite(r.values[f.key]);if(n!=null){sum+=n;any++;if(!(r.statuses&&r.statuses[f.key]==='partial'))known++}});out[f.key]={value:any?sum:null,known:known,total:rows.length}});return out;
+    var out={};fs.forEach(function(f){var sum=0,known=0;rows.forEach(function(r){var n=finite(r.values[f.key]);if(n!=null){sum+=n;known++}});out[f.key]={value:known?sum:null,known:known,total:rows.length}});return out;
   }
   function aggregateText(total,format){var f=format||function(n){return n==null?'—':String(n)};return (total.value!=null&&total.known<total.total?'':'')+f(total.value);}
   function csvCell(value){
@@ -70,11 +70,9 @@
     if(typeof value!=='number'&&/^[\s]*[=+@\-]/.test(s))s="'"+s;
     return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
   }
-  /* Последняя колонка — показатели, у которых число записи — неполная сумма блюда (правило Астамура 05.12.2026):
-     числа остаются числами, а пометка стоит рядом, чтобы сумму не приняли за полный итог. Прежние колонки на своих местах. */
   function csv(rows,fs){
-    var columns=['Дата','Приём пищи','Продукт','Масса, г','Количество','Мера','Время','Время вручную','Источник калорий и БЖУ','Источник остальных нутриентов','Код состава','ID записи','ID продукта'].concat(fs.map(function(f){return f.title+', '+f.unit+' ['+f.key+']'})).concat(['Тип записи','Состав добавки (снимок JSON)','Неполные данные (сумма известных)']);
-    return '\uFEFF'+[columns.map(csvCell).join(';')].concat(rows.map(function(r){return [r.date,r.section,r.name,r.grams,r.quantity,r.unit,r.time,r.manual?'да':'нет',r.source,r.nutrientSource,r.code,r.id,r.foodId].concat(fs.map(function(f){return r.statuses&&r.statuses[f.key]==='not_detected'?'не обнаружено':r.statuses&&r.statuses[f.key]==='trace'?'Tr':r.kind==='supplement'&&r.statuses[f.key]==='conflict'?'конфликт':r.kind==='supplement'&&r.values[f.key]==null?'нет данных':r.values[f.key]})).concat([r.kind==='supplement'?'Добавка':'Еда',r.kind==='supplement'?JSON.stringify(r.components||[]):'',fs.filter(function(f){return r.statuses&&r.statuses[f.key]==='partial'}).map(function(f){return f.title}).join('; ')]).map(csvCell).join(';')})).join('\r\n')+'\r\n';
+    var columns=['Дата','Приём пищи','Продукт','Масса, г','Количество','Мера','Время','Время вручную','Источник калорий и БЖУ','Источник остальных нутриентов','Код состава','ID записи','ID продукта'].concat(fs.map(function(f){return f.title+', '+f.unit+' ['+f.key+']'})).concat(['Тип записи','Состав добавки (снимок JSON)']);
+    return '\uFEFF'+[columns.map(csvCell).join(';')].concat(rows.map(function(r){return [r.date,r.section,r.name,r.grams,r.quantity,r.unit,r.time,r.manual?'да':'нет',r.source,r.nutrientSource,r.code,r.id,r.foodId].concat(fs.map(function(f){return r.statuses&&r.statuses[f.key]==='not_detected'?'не обнаружено':r.statuses&&r.statuses[f.key]==='trace'?'Tr':r.kind==='supplement'&&r.statuses[f.key]==='conflict'?'конфликт':r.kind==='supplement'&&r.values[f.key]==null?'нет данных':r.values[f.key]})).concat([r.kind==='supplement'?'Добавка':'Еда',r.kind==='supplement'?JSON.stringify(r.components||[]):'']).map(csvCell).join(';')})).join('\r\n')+'\r\n';
   }
   function wrap(text,max){
     var out=[],line='';String(text).split(/\s+/).forEach(function(word){
@@ -173,8 +171,7 @@
     function say(text){el('mealExportStatus').textContent=text}
     try{
       var needsFoodBase=Object.keys(root.DB.days||{}).some(function(d){return d>=r.a&&d<=r.b&&((root.DB.days[d]||{}).items||[]).length}),tries=0;while(needsFoodBase&&(root.BLS_ST==='loading'||root.BLS_ST==='idle')){if(job!==state.csvJob)return;if(tries++>100)throw new Error('Каталог состава ещё загружается. Повтори выбор периода через несколько секунд.');say('Загружается каталог состава для CSV…');await new Promise(function(resolve){setTimeout(resolve,100)})}
-      if(job!==state.csvJob)return;var rows=currentRows(r);if(!rows.length){say('За выбранный период нет записей для CSV');return}var fs=currentFields(),link=el('mealCsvExport');fileLink('mealCsvExport','happy-meal-'+r.a+'_'+r.b+'.csv',new Blob([csv(rows,fs)],{type:'text/csv;charset=utf-8'}));link.dataset.from=r.a;link.dataset.to=r.b;link.title='Еда, добавки и нутриенты: '+root.jrRangeTxt(r);var partial=rows.some(function(x){return x.statuses&&fs.some(function(f){return x.statuses[f.key]==='partial'})});   // есть блюда с неполной суммой — сказать, где это видно в файле
-      say('CSV за выбранный период: '+rows.length+' записей. Пустая ячейка — нет данных. Добавки содержат значения и статусы состава сохранённой порции.'+(partial?' Неполные данные блюд названы в последней колонке.':'')+(needsFoodBase&&root.BLS_ST!=='ok'?' Каталог недоступен: используется доступный сохранённый состав.':''));
+      if(job!==state.csvJob)return;var rows=currentRows(r);if(!rows.length){say('За выбранный период нет записей для CSV');return}var fs=currentFields(),link=el('mealCsvExport');fileLink('mealCsvExport','happy-meal-'+r.a+'_'+r.b+'.csv',new Blob([csv(rows,fs)],{type:'text/csv;charset=utf-8'}));link.dataset.from=r.a;link.dataset.to=r.b;link.title='Еда, добавки и нутриенты: '+root.jrRangeTxt(r);say('CSV за выбранный период: '+rows.length+' записей. Пустая ячейка — нет данных. Добавки содержат значения и статусы состава сохранённой порции.'+(needsFoodBase&&root.BLS_ST!=='ok'?' Каталог недоступен: используется доступный сохранённый состав.':''));
     }catch(e){if(job===state.csvJob)say(e.message)}
   }
   var W=1240,H=1754;
@@ -201,9 +198,8 @@
       if(b.kind==='food'){
         card(y,b.h-8);b.lines.forEach(function(line,i){text(line,92,y+39+i*35,29,650)});
         var yy=y+b.lines.length*35+36,row=b.row,metaLines=b.metaLines||[portionText(row,fmt)];
-        var star=function(k){return row.statuses&&row.statuses[k]==='partial'?' *':''};   // неполная сумма блюда — со звёздочкой, как неполный итог
-        metaLines.forEach(function(line,i){text(line,92,yy+i*29,25,500,'#756573')});if(b.energy)text(fmt(row.values.kcal)+' ккал'+star('kcal'),1146,yy,26,700,'#77334f','right');
-        if(b.macros)text('Б '+fmt(row.values.prot)+' г'+star('prot')+'    Ж '+fmt(row.values.fat)+' г'+star('fat')+'    У '+fmt(row.values.carb)+' г'+star('carb'),92,yy+(metaLines.length-1)*29+37,24,500,'#756573');return;
+        metaLines.forEach(function(line,i){text(line,92,yy+i*29,25,500,'#756573')});if(b.energy)text(fmt(row.values.kcal)+' ккал',1146,yy,26,700,'#77334f','right');
+        if(b.macros)text('Б '+fmt(row.values.prot)+' г    Ж '+fmt(row.values.fat)+' г    У '+fmt(row.values.carb)+' г',92,yy+(metaLines.length-1)*29+37,24,500,'#756573');return;
       }
       if(b.kind==='supplement-component'){card(y,b.h-4);b.lines.forEach(function(line,i){text(line,108,y+31+i*29,22,500,'#756573')});return;}
       if(b.kind==='nutrient'){
@@ -214,7 +210,7 @@
     });
     c.fillStyle='#d9ccd2';c.fillRect(72,1596,W-144,2);
     text('Итоги за период, не среднее за день. — нет данных; 1/3 — состав известен у 1 из 3 записей.',72,1636,20,500,'#796674');
-    text('* — неполные данные. BLS 4.0 · Max Rubner-Institut (2025); БАДы — по этикеткам.',72,1667,20,500,'#796674');   // Meal 29: ссылка на BLS остаётся
+    text('Суммы могут быть неполными. BLS 4.0 · Max Rubner-Institut (2025); БАДы — по этикеткам.',72,1667,20,500,'#796674');   // Meal 29: ссылка на BLS остаётся
     text('Happy Meal',72,1710,20,600,'#77334f');text((index+1)+' / '+count,W-72,1710,20,600,'#77334f','right');return cv;
   }
   function canvasBlob(cv,type,quality){return new Promise(function(resolve,reject){cv.toBlob(function(blob){blob?resolve(blob):reject(new Error('Не удалось собрать изображение'))},type,quality)})}

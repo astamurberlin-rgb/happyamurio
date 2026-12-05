@@ -1982,7 +1982,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>«Расскажи анекдот», «пошути» — расскажу кулинарный анекдот, на «ещё» или «а ещё одну про повара?» сразу после шутки — следующий. На четвёртую просьбу подряд напомню, что у нас серьёзная программа, и предложу записать еду.</li>
       <li>«Перепиши: …», «замени на …» — прежняя запись убирается только после того, как записана новая. Новую не понял — прежняя остаётся.</li>
       <li>После записи «банан» можно спросить «сколько в нём белка». Бот возьмёт вес записанной порции. «Где много кальция кроме молочных» покажет источники кальция без молочных продуктов.</li>
-      <li>«Сколько калорий в 100 г риса?», «сколько сахара в шоколаде?», «калорийность гречки», «что в составе сникерса?» — справка из карточки продукта; в дневник ничего не идёт. Нет данных о веществе — так и скажу, а не «0». У блюда, сложенного из ингредиентов, показателя может не быть у части из них: тогда назову сумму известных и добавлю «Неполные данные». «Сколько калорий я съел?» — итог дня.</li>
+      <li>«Сколько калорий в 100 г риса?», «сколько сахара в шоколаде?», «калорийность гречки», «что в составе сникерса?» — справка из карточки продукта; в дневник ничего не идёт. Нет данных о веществе — так и скажу, а не «0». «Сколько калорий я съел?» — итог дня.</li>
       <li>«Сколько клетчатки я сегодня съел?», «хватает ли мне железа?» — сколько съедено за день и сколько это от нормы: твоей из «Целей на день» или рекомендуемой, как в журнале. Можно «вчера» и «за неделю». Если нормы не хватает — пара обычных продуктов, где этого много. «Чего мне не хватает?» — три вещества, которых меньше всего от нормы. В дневник ничего не идёт. Список недостающих продуктов — «чего не хватает в базе».</li>
       <li>«Сколько кофеина сегодня?» — так же из дневника: кофеин, теобромин, селен и холин считаются из еды и добавок, как в журнале. Эти вещества указаны не во всех базах: если у кофе, чая или шоколада в базе кофеина нет, бот назовёт такую запись и скажет, что на самом деле больше.</li>
       <li>«Где много железа?», «чем добрать белок?», «что богато витамином C?», «источники витамина D» — короткий список обычных продуктов, где этого много, с числами на 100 г из базы. Продукт без данных не показывается. Ниже — норма в день и, если за день есть записи, сколько уже съедено. «Где много витаминов?» — бот спросит, какого. Вещества нет в списке (сахар, калории) — честное «пока не подскажу», вопрос записывается. «Что есть при анемии» — это к врачу. «Много ли железа в гречке?» — как «сколько железа в гречке». В дневник ничего не идёт.</li>
@@ -5412,24 +5412,19 @@ function recipeLinesAny(r){
   return (r.lines||[]).filter(function(l){ return FOODS[l.fid] }).map(function(l){ return {id:'l'+(++SEQ),raw:'',q:l.q,u:l.u,g:l.g,fid:l.fid,alts:[],st:'ok',name:''} });
 }
 /* КБЖУ рецепта — правило Астамура 05.12.2026, то же, что у блюда каталога (MealProducts.sumKnown): пустое у продукта — не ноль.
-   Показателя нет ни у одной строки — null («нет данных»). Есть хотя бы у одной — сумма известных, а part помечает, что она неполная:
-   у какой-то строки пусто, продукт строки не найден или его собственное число уже неполное. В карточке — подпись «неполные данные». */
+   Показателя нет ни у одной строки — null («нет данных»). Есть хотя бы у одной — сумма известных. Что сумма неполная, знаем мы,
+   а на экране пометки нет (решение Астамура 05.12.2026: значки качества данных — во внутренней библиотеке, не в интерфейсе). */
 function recipeSum(list){
-  var foods=list.map(function(x){ return x.fid?MealProducts.forItem(x,FOODS,DB):null }), w=list.map(function(x){ return (x.g||0)/100 }), o={part:{}};
-  [['k','kcal'],['p','prot'],['f','fat'],['c','carb']].forEach(function(m){
-    var s=MealProducts.sumKnown(foods.map(function(f){ return f?f[m[0]]:null }),w);
-    o[m[0]]=s.value;
-    if(s.partial||s.value!=null&&foods.some(function(f){ return f&&MealProducts.partial(f,m[1]) })) o.part[m[0]]=true;
-  });
+  var foods=list.map(function(x){ return x.fid?MealProducts.forItem(x,FOODS,DB):null }), w=list.map(function(x){ return (x.g||0)/100 }), o={};
+  [['k','kcal'],['p','prot'],['f','fat'],['c','carb']].forEach(function(m){ o[m[0]]=MealProducts.sumKnown(foods.map(function(f){ return f?f[m[0]]:null }),w).value });
   return o;
 }
-function recipePartial(n){ var t=n.part||{}; return !!(t.k||t.p||t.f||t.c) }
-/* подпись карточки рецепта: «320 ккал», «10 мин · 320 ккал · неполные данные», «нет данных» */
-function recipeCap(n,min){ return (min?min+' мин · ':'')+(n.k==null?'нет данных':Math.round(n.k)+' ккал')+(recipePartial(n)?' · неполные данные':'') }
+/* подпись карточки рецепта: «320 ккал», «10 мин · 320 ккал», «нет данных» */
+function recipeCap(n,min){ return (min?min+' мин · ':'')+(n.k==null?'нет данных':Math.round(n.k)+' ккал') }
 function recipeNutAny(r){
   if(r.x) return recipeNut(r);
   var ls=recipeLinesAny(r), s=recipeSum(ls);
-  return {lines:ls,k:s.k,p:s.p,f:s.f,c:s.c,part:s.part};
+  return {lines:ls,k:s.k,p:s.p,f:s.f,c:s.c};
 }
 /* КБЖУ рецепта — тем же разбором, что и голос: состав строкой → продукты библиотеки */
 function recipeNut(r){
@@ -5438,7 +5433,7 @@ function recipeNut(r){
      пока база не загрузилась и строка не нашлась совсем, результат не запоминается — посчитаем заново */
   var res=parseText(r.x), miss=false;
   res.lines.forEach(function(l){ if(!l.fid&&l.alts&&l.alts[0]&&FOODS[l.alts[0]]){ l.fid=l.alts[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u) } if(!l.fid) miss=true });
-  var s=recipeSum(res.lines.map(function(l){ return {fid:l.fid,g:l.g} })), n={lines:res.lines,k:s.k,p:s.p,f:s.f,c:s.c,part:s.part};
+  var s=recipeSum(res.lines.map(function(l){ return {fid:l.fid,g:l.g} })), n={lines:res.lines,k:s.k,p:s.p,f:s.f,c:s.c};
   if(!miss) r._n=n;
   return n;
 }
@@ -6579,7 +6574,7 @@ function jrBlsOf(code,id){
    Поэтому для каждого показателя — доля еды без данных: сколько калорий периода пришлось на такие продукты
    (по калориям, чтобы вода, кофе и чай без калорий долю не раздували), и какие это продукты (25 октября, просьба Астамура) */
 function jrCompute(r){
-  var days=0,mac={p:0,f:0,c:0,fib:0},v={},has={},noBls=0,all=0,ids=Object.keys(JR_N),totK=0,foodK=0,knownK=0,missingK=0,miss={},missN={},part={},partN={},kav=0,sources={},knownMacros={p:0,f:0,c:0},missingMacros={p:0,f:0,c:0},supplementMissing={},supplementCount=0,omegaCoverage={known:0,missing:0};
+  var days=0,mac={p:0,f:0,c:0,fib:0},v={},has={},noBls=0,all=0,ids=Object.keys(JR_N),totK=0,foodK=0,knownK=0,missingK=0,miss={},missN={},kav=0,sources={},knownMacros={p:0,f:0,c:0},missingMacros={p:0,f:0,c:0},supplementMissing={},supplementCount=0,omegaCoverage={known:0,missing:0};
   var supplements=window.HappySupplementNutrition?HappySupplementNutrition.nutritionRows(r):[],byDate={};
   supplements.forEach(function(row){(byDate[row.date]||(byDate[row.date]=[])).push(row)});
   var dates=Array.from(new Set(Object.keys(DB.days).concat(Object.keys(byDate)))).filter(function(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&d>=r.a&&d<=r.b}).sort();
@@ -6591,18 +6586,15 @@ function jrCompute(r){
       var m=(x.g||0)/100,energyKnown=typeof f.k==='number'&&Number.isFinite(f.k)&&f.k>=0&&typeof x.g==='number'&&Number.isFinite(x.g)&&x.g>=0&&Number.isFinite(f.k*m),kc=energyKnown?f.k*m:0;if(energyKnown){totK+=kc;if(!f.supplement)foodK+=kc;knownK++}else missingK++;
         ['p','f','c'].forEach(function(k){if(f[k]!=null)knownMacros[k]++;else missingMacros[k]++});
       mac.p+=(f.p||0)*m;mac.f+=(f.f||0)*m;mac.c+=(f.c||0)*m;
-      /* incomplete — у блюда неполная сумма (правило Астамура 05.12.2026): число в итог вошло, но итог не полный. Такая еда тоже в доле miss
-         (по ней бот решает, можно ли верить итогу), а отдельно — в part и partN, чтобы сказать «неполные данные», а не «нет данных» */
-      function lack(id,incomplete){if(f.supplement){if(id==='fib'||JR_BLS[id])supplementMissing[id]=(supplementMissing[id]||0)+1;return}   // Meal 29: счётчик добавки — как приём добавки
-        if(!kc||(id!=='fib'&&!JR_BLS[id]))return;miss[id]=(miss[id]||0)+kc;if(incomplete)part[id]=(part[id]||0)+kc;var N=incomplete?partN:missN,L=N[id]=N[id]||[];if(L.indexOf(f.n)<0)L.push(f.n)}
+      function lack(id){if(f.supplement){if(id==='fib'||JR_BLS[id])supplementMissing[id]=(supplementMissing[id]||0)+1;return}   // Meal 29: счётчик добавки — как приём добавки
+        if(!kc||(id!=='fib'&&!JR_BLS[id]))return;miss[id]=(miss[id]||0)+kc;var L=missN[id]=missN[id]||[];if(L.indexOf(f.n)<0)L.push(f.n)}
       var code=f.b;if(!f.composition&&!f.supplement&&(!code||BLS_ST!=='ok'||!BLS_BY[code]))noBls++;if(code&&code.charAt(0)==='Z')kav++;
-        var dish=!!(f.composition?f.composition.fields.some(function(x){return x.partial}):f.pt&&f.pt.length),sumPart=function(k){return dish&&MealProducts.partial(f,k)};
-        var fb=MealProducts.value(f,'fib',blsVal);if(fb!=null){mac.fib+=fb*m;has.fib=1;if(sumPart('fib'))lack('fib',true)}else lack('fib');
+        var fb=MealProducts.value(f,'fib',blsVal);if(fb!=null){mac.fib+=fb*m;has.fib=1}else lack('fib');
       ids.forEach(function(id){var key=JR_BLS[id],val=null;
           if(Array.isArray(key)){var vals=key.map(function(k){return MealProducts.value(f,k,blsVal)});if(vals.every(function(v){return v!=null}))val=vals.reduce(function(a,b){return a+b},0)}
           else if(key)val=MealProducts.value(f,key,blsVal);
         if(id==='n3')omegaCoverage[val==null?'missing':'known']++;
-          if(val!=null){v[id]=(v[id]||0)+val*m;has[id]=1;if(dish&&[].concat(key).some(sumPart))lack(id,true)}else lack(id);
+          if(val!=null){v[id]=(v[id]||0)+val*m;has[id]=1}else lack(id);
         });
       });
     rows.forEach(function(row){
@@ -6616,10 +6608,10 @@ function jrCompute(r){
       });
     });
   });
-  if(!days)return {days:0,items:0,empty:true,sources:[],missingMacros:{},mac:{k:0,p:0,f:0,c:0,fib:0},v:{},miss:{},missN:{},part:{},partN:{}};
-  var o={days:days,items:all,noBls:noBls,kav:kav,sources:Object.keys(sources),missingMacros:missingMacros,energyCoverage:{known:knownK,missing:missingK,total:knownK+missingK},supplementCount:supplementCount,supplementMissing:supplementMissing,mac:{k:knownK?totK/days:null,p:knownMacros.p?mac.p/days:null,f:knownMacros.f?mac.f/days:null,c:knownMacros.c?mac.c/days:null,fib:has.fib?mac.fib/days:null},v:{},miss:{},missN:missN,part:{},partN:partN};
+  if(!days)return {days:0,items:0,empty:true,sources:[],missingMacros:{},mac:{k:0,p:0,f:0,c:0,fib:0},v:{},miss:{},missN:{}};
+  var o={days:days,items:all,noBls:noBls,kav:kav,sources:Object.keys(sources),missingMacros:missingMacros,energyCoverage:{known:knownK,missing:missingK,total:knownK+missingK},supplementCount:supplementCount,supplementMissing:supplementMissing,mac:{k:knownK?totK/days:null,p:knownMacros.p?mac.p/days:null,f:knownMacros.f?mac.f/days:null,c:knownMacros.c?mac.c/days:null,fib:has.fib?mac.fib/days:null},v:{},miss:{},missN:missN};
   o.omegaCoverage=omegaCoverage;
-  ids.forEach(function(id){o.v[id]=has[id]?v[id]/days:null});Object.keys(miss).forEach(function(id){o.miss[id]=foodK>0?miss[id]/foodK:0});Object.keys(part).forEach(function(id){o.part[id]=foodK>0?part[id]/foodK:0});return o;
+  ids.forEach(function(id){o.v[id]=has[id]?v[id]/days:null});Object.keys(miss).forEach(function(id){o.miss[id]=foodK>0?miss[id]/foodK:0});return o;
 }
 function jrRefresh(){ JR_DATA=jrCompute(jrRange()) }
 /* своя норма: пока только Б, Ж, У и клетчатка из «Целей на день»; в примере — как в макете */

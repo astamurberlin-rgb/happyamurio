@@ -2269,12 +2269,6 @@ var MealBot=(function(){
     var M={kcal:'k',prot:'p',fat:'f',carb:'c'}; return M[key]&&typeof f[M[key]]==='number'?f[M[key]]:null;
   }
   function subAmount(v,unit){ return fmt(v)+' '+unit }
-  /* Число блюда — неполная сумма: показатель есть не у всех ингредиентов (правило Астамура 05.12.2026). Бот называет число и строкой ниже говорит,
-     что данные неполные, — за полный итог сумму не выдаёт. pairs — [[ключ, как назвать]]; one — в ответе один показатель, называть его незачем */
-  function subPart(f,key){ try{ return typeof MealProducts!=='undefined'&&typeof MealProducts.partial==='function'&&MealProducts.partial(f,key) }catch(e){ return false } }
-  function partKeys(f,pairs){ return pairs.filter(function(x){ return subVal(f,x[0])!=null&&subPart(f,x[0]) }).map(function(x){ return x[1] }) }
-  var PART_WHY=': у части ингредиентов блюда показателя нет, это сумма известных.';
-  function partHint(labels,one){ return labels.length?'<p class="mlHint">Неполные данные'+(one?'':' — '+esc(labels.join(', ')))+PART_WHY+'</p>':'' }
   /* продукт в вопросе не узнан однозначно: ничего не записываем и в недостающее не кладём */
   function notSure(text){ return p('Не понял, какой продукт: «'+esc(String(text).trim())+'». Скажи точнее, например «говяжья печень» или «молочный шоколад».')+'<p class="mlHint">Это вопрос о составе. В дневник ничего не записал.</p>' }
   function infoPortion(text,selected,portionGrams){
@@ -2311,16 +2305,16 @@ var MealBot=(function(){
       /* B3 (Астамур 24.11.2026): ниацин и ниациновый эквивалент — разные показатели; у продукта — тот, что есть в его базе, оба — двумя строками */
       if(key==='b3'){ var b3=[['b3','ниацин'],['b3ne','ниациновый эквивалент']].map(function(x){ var y=subVal(f,x[0]); return y==null?null:x[1]+' <b>'+subAmount(y*g/100,x[0]==='b3ne'?'мг НЭ':'мг')+'</b>' }).filter(Boolean);
         if(!b3.length) return p(name+': витамин B3 — в базе нет данных для этого продукта.')+HINT;
-        return p(name+': витамин B3 — '+b3.join('; '))+partHint(partKeys(f,[['b3','ниацин'],['b3ne','ниациновый эквивалент']]))+HINT }
+        return p(name+': витамин B3 — '+b3.join('; '))+HINT }
       var v=subVal(f,key), lab=sx.title.replace(/,\s*всего$/,''); lab=lab.charAt(0).toLowerCase()+lab.slice(1);
       if(v==null) return p(name+': '+esc(lab)+' — в базе нет данных для этого продукта.')+HINT;
-      return p(name+': '+esc(lab)+' <b>'+subAmount(v*g/100,sx.unit)+'</b>')+partHint(partKeys(f,[[key,lab]]),true)+HINT;
+      return p(name+': '+esc(lab)+' <b>'+subAmount(v*g/100,sx.unit)+'</b>')+HINT;
     }
     if(portionGrams&&key&&key!=='all'){
       var macro={kcal:['калории','ккал'],prot:['белок','г'],fat:['жир','г'],carb:['углеводы','г']}[key];
       if(macro){
         var per100=subVal(f,key);
-        return p(name+': '+macro[0]+' — '+(per100==null?'в базе нет данных для этого продукта':subAmount(key==='kcal'?Math.round(per100*g/100):per100*g/100,macro[1]))+'.')+partHint(partKeys(f,[[key,macro[0]]]),true)+HINT
+        return p(name+': '+macro[0]+' — '+(per100==null?'в базе нет данных для этого продукта':subAmount(key==='kcal'?Math.round(per100*g/100):per100*g/100,macro[1]))+'.')+HINT
       }
     }
     var s=sumOf([{fid:pf.id,g:g,q:g,u:'г'}]); if(!(s.k>0)&&!(s.p>0)&&!(s.c>0)) return null;
@@ -2330,8 +2324,8 @@ var MealBot=(function(){
     }
     /* пустое в базе — «нет данных», а не 0: раньше «У 0 г» выходило и там, где углеводов в базе просто нет (0 — только где в базе стоит 0) */
     function mac(k,t){ var v=subVal(f,k); return t+' '+(v==null?'нет данных':fmt(v*(g/100))+' г') }
-    var kc=subVal(f,'kcal'), parts=[['kcal','калории'],['prot','белки'],['fat','жиры'],['carb','углеводы']].concat(key==='all'?[['sug','сахара'],['fib','клетчатка'],['salt','соль']]:[]);
-    return p(name+': <b>'+(kc==null?'калории — нет данных':Math.round(kc*(g/100))+' ккал')+'</b>')+'<p class="mbSum">'+mac('prot','Б')+' · '+mac('fat','Ж')+' · '+mac('carb','У')+more+'</p>'+partHint(partKeys(f,parts))+HINT;
+    var kc=subVal(f,'kcal');
+    return p(name+': <b>'+(kc==null?'калории — нет данных':Math.round(kc*(g/100))+' ккал')+'</b>')+'<p class="mbSum">'+mac('prot','Б')+' · '+mac('fat','Ж')+' · '+mac('carb','У')+more+'</p>'+HINT;
   }
   /* цель и остаток за день — из «Целей на день» и записей дня, как кольцо на главном экране. Тема «цель и остаток», ступень 1 (Астамур 22.11.2026) */
   var GOAL_M=[['k','Калории','ккал'],['p','Белки','г'],['f','Жиры','г'],['c','Углеводы','г'],['fib','Клетчатка','г']];
@@ -2446,8 +2440,8 @@ var MealBot=(function(){
     var t='';
     if(m.norm) t='Норма в день — '+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель)':exclude?' (общий ориентир для здоровых взрослых)':'')+'.';
     if(typeof jrCompute==='function'){ var d=null; try{ d=jrCompute({a:curDate,b:curDate}) }catch(x){}
-      if(d&&!d.empty){ var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id], miss=(d.miss&&d.miss[e.id])||0, part=(d.part&&d.part[e.id])||0, wd=curDate===todayISO()?'Сегодня':'За этот день';   // part — еда с неполной суммой блюда; она входит в miss
-        if(v!=null) t+=' '+wd+' по дневнику у тебя '+nutrNum(v)+' '+esc(m.u)+(m.norm?' ('+Math.round(v/m.norm*100)+' %)':'')+(miss-part>=0.05?', но у части еды нет данных — на самом деле больше':part>=0.05?', но у части еды данные неполные — на самом деле больше':'')+'.' } }
+      if(d&&!d.empty){ var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id], miss=(d.miss&&d.miss[e.id])||0, wd=curDate===todayISO()?'Сегодня':'За этот день';
+        if(v!=null) t+=' '+wd+' по дневнику у тебя '+nutrNum(v)+' '+esc(m.u)+(m.norm?' ('+Math.round(v/m.norm*100)+' %)':'')+(miss>=0.05?', но у части еды нет данных — на самом деле больше':'')+'.' } }
     if(off) return h;
     if(n>top) h+='<p class="mlHint">В моём списке для '+esc(e.gen)+' пока '+top+' '+esc(whereProd(top))+'.</p>';
     if(n>0) h+='<p class="mlHint">Это обычные продукты, а не верх всей базы: там первыми идут сушёные приправы, которые столько не едят.</p>';
@@ -2527,11 +2521,6 @@ var MealBot=(function(){
   }
   /* калории и БЖУ — как остальные вещества: пустое в базе — «нет данных», а не 0 («в суши по базе 0 углеводов» было неправдой) */
   function cmpVal(pf,key){ return subVal(pf.f,key) }
-  /* в сравнении у кого-то неполная сумма блюда: называем, у кого и что */
-  function cmpPartHint(list,pairs){
-    var one=pairs.length===1, who=list.map(function(x){ var k=partKeys(x.pf.f,pairs); return k.length?'«'+x.name+'»'+(one?'':' ('+k.join(', ')+')'):null }).filter(Boolean);
-    return partHint(who,false);
-  }
   function cmpMeta(key){
     if(CMP_MAC[key]) return {title:CMP_MAC[key][1],unit:CMP_MAC[key][2]};
     var sx=typeof HappySubstances!=='undefined'?HappySubstances.get(key):null; if(!sx) return null;
@@ -2559,7 +2548,7 @@ var MealBot=(function(){
       h+=p(esc(t));
     }
     if(no.length) h+='<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>';
-    return h+cmpPartHint(list,[[key,M.title]])+CMP_HINT;
+    return h+CMP_HINT;
   }
   /* таблица: калории, БЖУ, клетчатка (+ названное вещество); значок «Поделиться» — CSV */
   function cmpShareBtn(id){ return '<div class="mbChips"><button class="chip mbShare" data-bot="cmpshare:'+id+'" aria-label="Поделиться таблицей" title="Поделиться таблицей"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button></div>' }
@@ -2578,7 +2567,7 @@ var MealBot=(function(){
     [[0,'калорий'],[1,'белка'],[2,'жиров'],[3,'углеводов']].forEach(function(c){ var k=rows.filter(function(r){ return r.v[c[0]]!=null }).sort(function(a,b){ return b.v[c[0]]-a.v[c[0]] });
       if(k.length>=2&&k[0].v[c[0]]>k[1].v[c[0]]*1.1){ var n=k[0].name; if(!win[n]){ win[n]=[]; order.push(n) } win[n].push(c[1]) } });
     var note=order.length?(rows.length>2?'Больше всего ':'Больше ')+order.map(function(n){ var w=win[n]; return (w.length>1?w.slice(0,-1).join(', ')+' и '+w[w.length-1]:w[0])+' — в «'+n+'»' }).join('; ')+'.':'';
-    return cmpTable('Состав на 100 г:',cols,rows,note)+(rows.some(function(r){ return r.v.some(function(v){ return v==null }) })?'<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>':'')+cmpPartHint(list,cols.map(function(c){ return [c[2],cmpLow(c[0])] }))+CMP_HINT;
+    return cmpTable('Состав на 100 г:',cols,rows,note)+(rows.some(function(r){ return r.v.some(function(v){ return v==null }) })?'<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>':'')+CMP_HINT;
   }
   function cmpProducts(parts,key,less){
     if(parts.length<2) return null;
@@ -3354,7 +3343,7 @@ var MealBot=(function(){
     function row(e){
       var m=nutrMeta(e.id); if(!m) return null;
       var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id], miss=(d.miss&&d.miss[e.id])||0;
-      return {e:e,m:m,v:v,pct:v!=null&&m.norm?v/m.norm*100:null,miss:miss,who:(d.missN&&d.missN[e.id])||[],part:(d.part&&d.part[e.id])||0,whoPart:(d.partN&&d.partN[e.id])||[]};
+      return {e:e,m:m,v:v,pct:v!=null&&m.norm?v/m.norm*100:null,miss:miss,who:(d.missN&&d.missN[e.id])||[]};
     }
     var head=when==='week'?'В среднем за день (дней с записями: '+d.days+')':when==='вчера'?'Вчера':when==='сегодня'?'Сегодня':'За этот день';
     if(/(^|\s)(в|на|за)\s+(обед|завтрак|ужин|перекус)/.test(o)) head+=' за весь день (по приёмам пищи пока не считаю)';
@@ -3364,11 +3353,7 @@ var MealBot=(function(){
       if(x.v==null) return s+'в базе нет данных ни у одной записи.';
       s+=nutrNum(x.v)+' '+x.m.u;
       if(x.m.norm) s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %'+(x.m.own?', твоя цель':'')+')';
-      /* доля miss — вся еда, по которой итог не полный; из неё part — блюда с неполной суммой: их число в итог вошло (правило Астамура 05.12.2026) */
-      var none=x.miss-x.part, names=function(w){ return w.length?' ('+esc(w.slice(0,3).join(', '))+(w.length>3?' и др.':'')+')':'' };
-      if(none>=0.05) s+='. Нет данных у '+Math.round(none*100)+' % еды'+names(x.who);
-      if(x.part>=0.05) s+='. Неполные данные у '+Math.round(x.part*100)+' % еды'+names(x.whoPart);
-      if(none>=0.05||x.part>=0.05) s+=' — на самом деле больше';
+      if(x.miss>=0.05) s+='. Нет данных у '+Math.round(x.miss*100)+' % еды'+(x.who.length?' ('+esc(x.who.slice(0,3).join(', '))+(x.who.length>3?' и др.':'')+')':'')+' — на самом деле больше';
       return s+'.';
     }
     /* вещество из nutrient_day_only: без доли «нет данных у N % еды», см. nutrDayOnly */
@@ -5359,7 +5344,7 @@ var MealBot=(function(){
     var ls=r.x?parseText(r.x).lines:recipeLinesAny(r), items=[];
     ls.forEach(function(l){ var id=l.fid||(l.alts&&l.alts[0]); if(!id||!FOODS[id]) return;
       var g=l.fid&&l.g>0?l.g:gramsFor(id,l.q,l.u); if(g>0) items.push({fid:id,g:g}) });
-    return recipeSum(items);   // пустое у продукта — не ноль; неполная сумма помечена (правило Астамура 05.12.2026)
+    return recipeSum(items);   // пустое у продукта — не ноль (правило Астамура 05.12.2026)
   }
   function recComps(r){
     if(r.x) return parseText(r.x).lines.map(function(l){ var id=l.fid||(l.alts&&l.alts[0]); return l.raw||(id&&FOODS[id]?FOODS[id].n:'') });
@@ -5372,7 +5357,7 @@ var MealBot=(function(){
         if(w.meal&&(w.meal.collections||[]).indexOf(c.k)<0) return;
         c.items.forEach(function(r){ out.push({kind:'col',r:r,col:c,t:r.t,min:r.min,text:r.x}) }) });
       if(!w.meal&&w.max==null) (DB.recipes||[]).forEach(function(r){ out.push({kind:'mine',r:r,col:null,t:r.t,min:null,mine:true,text:(r.lines||[]).map(function(l){ return FOODS[l.fid]?FOODS[l.fid].n:'' }).join(' ')}) });
-      out.forEach(function(x){ var n=advNut(x.r); x.k=n.k||0; x.p=n.p||0; x.part=!!(n.part&&(n.part.k||n.part.p)) });
+      out.forEach(function(x){ var n=advNut(x.r); x.k=n.k||0; x.p=n.p||0 });
     }
     /* блюда каталогов кухонь: по кухне, а в «из курицы и риса» — тоже, если приём пищи не назван или это обед и ужин */
     if((w.cui||ings.length)&&w.max==null&&catOn()&&(!w.meal||(A.catalog_meals||[]).indexOf(w.meal.id)>=0)) out=out.concat(catDishes(A,w.cui));
@@ -5402,7 +5387,7 @@ var MealBot=(function(){
     var h=(w.note?p(esc(w.note)):'')+p(first?(bits.length?'Вот что подойдёт ('+esc(bits.join(', '))+'):':'Вот что можно:'):'Ещё варианты:');
     h+=part.map(function(x,j){
       var key=a.seq+'.'+(from+j), cat=x.kind==='kav'||x.kind==='uz', por=cat?(x.u==='г'?Math.round(x.g)+' г':'1 '+x.u+' '+Math.round(x.g)+' г'):'';
-      var meta=[por, x.min!=null?x.min+' мин':'', Math.round(x.k)+' ккал', 'белок '+Math.round(x.p)+' г', x.part?'неполные данные':'', x.mine?'мой рецепт':'', cat&&!w.cui?x.cui+' кухня':''].filter(Boolean).join(' · ');
+      var meta=[por, x.min!=null?x.min+' мин':'', Math.round(x.k)+' ккал', 'белок '+Math.round(x.p)+' г', x.mine?'мой рецепт':'', cat&&!w.cui?x.cui+' кухня':''].filter(Boolean).join(' · ');
       var need=(w.ings||[]).length&&x.kind!=='kav'&&x.need?(x.need.length?(R.need||'нужно ещё')+': '+x.need.slice(0,4).join(', ')+(x.need.length>4?' и ещё '+(x.need.length-4):''):(R.have_all||'')):'';
       return '<div class="mbAdv"><b>'+esc(x.t)+'</b><div class="mbSum">'+esc(meta)+'</div>'+(need?'<div class="mbSum">'+esc(need)+'</div>':'')+
         chips((x.col||cat?[['advopen:'+key,'Открыть']]:[]).concat([['advlog:'+key,'Записать']]))+'</div>' }).join('');

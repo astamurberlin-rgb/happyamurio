@@ -1,6 +1,7 @@
 /* Состав блюда по ингредиентам — правило Астамура 05.12.2026 (AGENTS.md, «Состав продуктов и своих блюд Meal»).
    «Нет данных» — только если показателя нет ни у одного ингредиента. Есть хотя бы у одного — сумма известных с пометкой
-   «неполные данные» (поле partial); за полный итог она не выдаётся. Пустое у ингредиента — не ноль.
+   «неполные данные» (поле partial в данных). На экране пометки нет: значки качества данных — для нас, во внутренней библиотеке
+   (решение Астамура 05.12.2026). Пустое у ингредиента — не ноль.
    Проверяется на настоящем каталоге MEXT (девять блюд Happy Meal: рамен, суши, поке — их состав считает само приложение),
    на карточке блюда, на отчёте за период и на своём рецепте с продуктом без состава. Числа пересчитываются здесь заново,
    независимо от кода приложения. Каталог — из ветки библиотек (HAPPY_LIBRARIES_REF, по умолчанию origin/meal-libraries). */
@@ -63,34 +64,22 @@ assert.equal(carb.partial,true);assert.equal(Math.round(carb.value*100)/100,22.3
 assert.equal(nigiri.c,carb.value,'углеводы карточки — та же сумма');assert.equal(P.partial(nigiri,'carb'),true);assert.equal(P.partial(nigiri,'kcal'),false,'калории известны у всех — без пометки');
 assert.equal(nigiri.composition.fields.find(f=>f.key==='vA').status,'missing','витамина A (RE) нет ни у одного ингредиента MEXT — «нет данных»');
 
-// 3. Карточка блюда: под неполной суммой — подпись «неполные данные», у полного числа и у прочерка её нет
+// 3. Карточка блюда: неполная сумма — обычным числом, без пометок и «≈»; где данных нет ни у одного ингредиента — прочерк
 const html=V.factsHTML(nigiri,100,'На 100 г'),rows=[...html.matchAll(/<div><dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)].map(m=>({title:m[1],value:m[2]}));
-const row=t=>rows.find(r=>r.title===t),MARK='<small class="mc-partial">неполные данные</small>';
-assert.ok(row('Углеводы').value.endsWith(MARK)&&/^22,4 г/.test(row('Углеводы').value),'углеводы: число и подпись: '+row('Углеводы').value);
-assert.ok(!row('Калории').value.includes('mc-partial'),'калории — без подписи');assert.equal(row('Витамин A').value,'—','нет данных — прочерк без подписи');
-const shown=nigiri.composition.fields.filter(f=>f.partial&&(f.kind==='standard'||!P.aliasOf(f.key))).length;
-assert.equal(rows.filter(r=>r.value.includes('mc-partial')).length,shown,'подпись — у каждого неполного показателя карточки и только у них');
-assert.equal((html.match(/mc-partial/g)||[]).length,shown);
+const row=t=>rows.find(r=>r.title===t);
+assert.equal(row('Углеводы').value,'22,4 г','углеводы — число без пометки: '+row('Углеводы').value);assert.equal(row('Витамин A').value,'—','нет данных — прочерк');
+assert.ok(!/неполные|mc-partial|≈/.test(html),'на экране нет пометок качества данных');
 
 // 4. Снимок записи дневника и своя копия блюда хранят пометку; число, вписанное человеком, — уже не сумма блюда
 assert.equal(P.snapshot(nigiri).composition.fields.find(f=>f.key==='carb').partial,true,'снимок записи');
 const copy=P.fromFood(nigiri,null,null,{copy:true});P.validate(copy);assert.equal(P.partial(copy,'carb'),true,'копия в «Мои продукты»');assert.equal(copy.c,carb.value);
 
-// 5. Отчёт за период: неполная сумма входит в итог, но запись не считается «состав известен»
+// 5. Отчёт за период: неполная сумма входит в итог обычным числом; в CSV и PDF пометок нет
 const db={sections:[{k:'am',t:'Завтрак'}],days:{'2026-12-05':{items:[{id:'a',sec:'am',fid:nigiri.id,g:124,q:2,u:'порция'},{id:'b',sec:'am',fid:'mext:01088',g:100,q:100,u:'г'}]}}};
 const fs=R.fields(),recs=R.records(db,dict,{a:'2026-12-05',b:'2026-12-05'},()=>null),dishRow=recs.find(r=>r.foodId===nigiri.id),riceRow=recs.find(r=>r.foodId==='mext:01088');
-assert.equal(dishRow.statuses.carb,'partial');assert.equal(dishRow.statuses.kcal,'value');assert.equal(dishRow.statuses.vA,'missing');
-assert.ok(Math.abs(dishRow.values.carb-carb.value*1.24)<1e-9);assert.equal(riceRow.statuses.carb,'value');
-const totals=R.aggregate(recs,fs);
-assert.equal(totals.carb.known,1,'углеводы: состав известен у одной записи из двух');assert.equal(totals.carb.total,2);assert.ok(Math.abs(totals.carb.value-(dishRow.values.carb+riceRow.values.carb))<1e-9,'а в сумму вошли обе');
-assert.equal(totals.kcal.known,2);assert.equal(totals.vA.value,null,'нет ни у одной записи — пусто');
-assert.equal(R.aggregate([dishRow],fs).carb.value,dishRow.values.carb,'одна неполная запись — число есть');assert.equal(R.aggregate([dishRow],fs).carb.known,0);
-// CSV: число остаётся числом, а в последней колонке названы показатели с неполной суммой; у обычного продукта она пустая
-const table=R.csv(recs,fs).replace(/^﻿/,'').trim().split('\r\n').map(line=>line.match(/("(?:[^"]|"")*"|[^;]*)(;|$)/g).map(c=>c.replace(/;$/,'').replace(/^"|"$/g,'').replace(/""/g,'"'))),head=table[0],col=n=>head.indexOf(n);
-const note=col('Неполные данные (сумма известных)'),carbCol=head.findIndex(h=>h.endsWith('[carb]')),dishLine=table.find(l=>l[col('ID продукта')]===nigiri.id),riceLine=table.find(l=>l[col('ID продукта')]==='mext:01088');
-assert.equal(note,col('Состав добавки (снимок JSON)')+1,'новая колонка — в конце, прежние на своих местах');
-assert.equal(dishLine[carbCol],String(Math.round(dishRow.values.carb*1e6)/1e6).replace('.',','),'в колонке углеводов — число');
-assert.ok(dishLine[note].split('; ').includes('Углеводы'),'углеводы названы неполными');assert.ok(!dishLine[note].split('; ').includes('Калории'),'калории — нет');assert.equal(riceLine[note],'','у риса колонка пустая');
+assert.equal(dishRow.statuses.carb,'value');assert.equal(dishRow.statuses.vA,'missing');assert.ok(Math.abs(dishRow.values.carb-carb.value*1.24)<1e-9);
+const totals=R.aggregate(recs,fs);assert.ok(Math.abs(totals.carb.value-(dishRow.values.carb+riceRow.values.carb))<1e-9,'в сумму вошли обе записи');assert.equal(totals.vA.value,null,'нет ни у одной записи — пусто');
+const csvText=R.csv(recs,fs);assert.ok(!/неполн/i.test(csvText),'CSV без пометок');
 
 // 6. Свой рецепт («Мои рецепты»): калории и БЖУ по тому же правилу — настоящий код страницы
 const page=await readFile(new URL('index.html',app),'utf8'),cut=(a,b)=>{const i=page.indexOf(a),j=page.indexOf(b,i);assert.ok(i>0&&j>i,a);return page.slice(i,j)};
@@ -100,16 +89,15 @@ const rc=vm.createContext({MealProducts:P,FOODS:foods,DB:{},Math,Object});
 vm.runInContext(cut('function recipeSum(','function recipeNutAny(')+cut('function macroDots(','function renderCol('),rc);
 const tidy=o=>{for(const k of ['k','p','f','c'])if(o[k]!=null)o[k]=Math.round(o[k]*1e6)/1e6;return o},sum=lines=>tidy(plain(vm.runInContext('recipeSum('+JSON.stringify(lines)+')',rc))),cap=(lines,min)=>vm.runInContext('recipeCap(recipeSum('+JSON.stringify(lines)+')'+(min?','+min:'')+')',rc),dots=lines=>vm.runInContext('macroDots(recipeSum('+JSON.stringify(lines)+'))',rc);
 const borsch=[{fid:'beet',g:300},{fid:'beef',g:400},{fid:'water',g:1500}];
-assert.deepEqual(sum(borsch),{part:{},k:606,p:88.5,f:16.3,c:25.2},'все продукты известны — полный итог, вода с нулём входит');assert.equal(cap(borsch),'606 ккал');assert.equal(cap(borsch,25),'25 мин · 606 ккал');
+assert.deepEqual(sum(borsch),{k:606,p:88.5,f:16.3,c:25.2},'все продукты известны — полный итог, вода с нулём входит');assert.equal(cap(borsch),'606 ккал');assert.equal(cap(borsch,25),'25 мин · 606 ккал');
 const spiced=borsch.concat([{fid:'spice',g:5}]);
-assert.deepEqual(sum(spiced),{part:{k:true,p:true,f:true,c:true},k:606,p:88.5,f:16.3,c:25.2},'у приправы пусто — те же суммы известных, все четыре неполные');
-assert.equal(cap(spiced),'606 ккал · неполные данные');assert.ok(!dots(spiced).includes('—'));
-assert.deepEqual(sum([{fid:'tuna',g:100},{fid:'beet',g:100}]).part,{c:true},'углеводов нет у одного продукта — неполные только углеводы');
-assert.deepEqual(sum([{fid:'spice',g:5}]),{part:{},k:null,p:null,f:null,c:null},'пусто у всех — «нет данных», не ноль');
+assert.deepEqual(sum(spiced),{k:606,p:88.5,f:16.3,c:25.2},'у приправы пусто — те же суммы известных, без нуля и без пометки');
+assert.equal(cap(spiced),'606 ккал');assert.ok(!dots(spiced).includes('—'));
+assert.equal(sum([{fid:'tuna',g:100},{fid:'beet',g:100}]).c,8.4,'углеводов нет у тунца — сумма известных (свёкла)');
+assert.deepEqual(sum([{fid:'spice',g:5}]),{k:null,p:null,f:null,c:null},'пусто у всех — «нет данных», не ноль');
 assert.equal(cap([{fid:'spice',g:5}]),'нет данных');assert.equal((dots([{fid:'spice',g:5}]).match(/—/g)||[]).length,3,'БЖУ — прочерки, не нули');assert.match(dots([{fid:'spice',g:5}]),/белки нет данных, жиры нет данных, углеводы нет данных/);
-assert.deepEqual(sum([{fid:'tuna',g:100}]),{part:{},k:102,p:24.4,f:0.5,c:null},'углеводов нет ни у одного — у них «нет данных», остальное полное');
-assert.deepEqual(sum([{fid:null,g:50},{fid:'beet',g:100}]).part,{k:true,p:true,f:true,c:true},'строка без продукта — сумма неполная');
-assert.deepEqual(sum([{fid:nigiri.id,g:62},{fid:'beet',g:100}]).part,{c:true},'в рецепте блюдо с неполными углеводами — сумма рецепта тоже неполная');
+assert.deepEqual(sum([{fid:'tuna',g:100}]),{k:102,p:24.4,f:0.5,c:null},'углеводов нет ни у одного — у них «нет данных», остальное полное');
+assert.equal(sum([{fid:null,g:50},{fid:'beet',g:100}]).k,42,'строка без продукта — сумма известных');
 
 // 7. Наши каталоги блюд по рецепту (05.12.2026): новые записи манифеста для 34.61 — uzbek2, home2, desserts3; прежние — для старых Meal
 const L=manifest.libraries,fileOf=e=>{const b=show('data/'+e.url.split('/data/')[1]);return JSON.parse((e.encoding==='gzip'?gunzipSync(b):b).toString('utf8'))};
@@ -153,14 +141,14 @@ win.blsVal=(code,key)=>{const r=homeRow[code],i=HKI[key==='b3ne'?'b3':key];retur
 const soupFood={...plain(soup),n:'Суп с фрикадельками',src:'BLS',k:win.blsVal('ZRU51','kcal'),p:win.blsVal('ZRU51','prot'),f:win.blsVal('ZRU51','fat'),c:win.blsVal('ZRU51','carb')};
 assert.equal(P.partial(soupFood,'fe'),true);assert.equal(P.partial(soupFood,'kcal'),false);
 const soupHtml=V.factsHTML(soupFood,300,'Тарелка'),soupRows=[...soupHtml.matchAll(/<div><dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)].map(m=>({title:m[1],value:m[2]}));
-assert.ok(soupRows.find(x=>x.title==='Железо').value.endsWith(MARK),'карточка супа: железо с подписью');assert.ok(!soupRows.find(x=>x.title==='Калории').value.includes('mc-partial'));
+assert.match(soupRows.find(x=>x.title==='Железо').value,/^[\d,]+ мг$/,'карточка супа: железо — число без пометки');assert.ok(!/неполные|≈/.test(soupHtml));
 const soupRec=R.records({sections:[{k:'am',t:'Обед'}],days:{'2026-12-05':{items:[{id:'s',sec:'am',fid:'bls:ZRU51',g:300,q:1,u:'тарелка'}]}}},{'bls:ZRU51':soupFood},{a:'2026-12-05',b:'2026-12-05'},win.blsVal)[0];
-assert.equal(soupRec.statuses.fe,'partial','отчёт: железо супа — неполная сумма');assert.equal(soupRec.statuses.kcal,'value');
+assert.ok(soupRec.values.fe>0,'отчёт: железо супа — сумма известных');
 // 7c. Десерты: две сборки из готовых компонентов — сумма известных компонентов
 const ds=fileOf(L.desserts3),dsCode=await readFile(new URL('desserts.js',app),'utf8'),dwin={...win};dwin.window=dwin;dwin.globalThis=dwin;const dctx=vm.createContext(dwin);
 for(const f of ['shared/meal-products-model.js','report.js','sources.js'])vm.runInContext(await readFile(new URL(f,app),'utf8'),dctx,{filename:f});vm.runInContext(dsCode,dctx,{filename:'desserts.js'});
 dwin.MealDesserts.ingest(structuredClone(ds));const cake=dwin.MealDesserts.foods().find(f=>f.id==='hmdessert:cheesecake-strawberry-90-10');
-const cakePartial=cake.composition.fields.filter(x=>x.partial);assert.ok(cakePartial.length>0&&cakePartial.every(x=>x.status==='value'&&/^Неполные данные/.test(x.notes)),'чизкейк: суммы известных с пометкой');
+const cakePartial=cake.composition.fields.filter(x=>x.partial);assert.ok(cakePartial.length>0&&cakePartial.every(x=>x.status==='value'&&/^Неполные данные/.test(x.notes)),'чизкейк: суммы известных, пометка — в данных');
 assert.equal(ds.foods.flatMap(r=>r.nutrients.filter(n=>n.partial)).length,29,'десерты: 29 сумм известных');
-console.log('Passed: catalogs by recipe — Uzbek '+uzPartial+', home dishes '+homePartial+' and desserts 29 known-ingredient sums marked «неполные данные», recomputed here, earlier values unchanged; Meal 34.61 reads uzbek2, home2, desserts3, older releases keep the previous entries.');
-console.log('Passed: dish composition by ingredients — '+count.full+' complete, '+count.partial+' partial sums marked «неполные данные», '+count.none+' «нет данных» across 9 Happy Meal dishes on real MEXT; card caption, diary snapshot, own copy, period report (with the CSV column) and own-recipe totals follow the same rule.');
+console.log('Passed: catalogs by recipe — Uzbek '+uzPartial+', home dishes '+homePartial+' and desserts 29 known-ingredient sums (marked partial in the data, not on screen), recomputed here, earlier values unchanged; Meal 34.61 reads uzbek2, home2, desserts3, older releases keep the previous entries.');
+console.log('Passed: dish composition by ingredients — '+count.full+' complete, '+count.partial+' partial sums (flag in the data, plain numbers on screen), '+count.none+' «нет данных» across 9 Happy Meal dishes on real MEXT; card, diary snapshot, own copy, period report and own-recipe totals follow the same rule, no quality marks on screen.');

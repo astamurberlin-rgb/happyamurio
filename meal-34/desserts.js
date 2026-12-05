@@ -70,8 +70,8 @@ function fields(r){
  r.nutrients.forEach(function(n){
   var t=target(r,n),v=finite(n.value),field={value:v==null?null:(t.factor&&t.factor!==1?v*t.factor:v),status:v==null?'missing':'value',origin:origin,source:label,notes:noteFor(r,n,t)};
   if(n.qualifier==='less_than'&&v!=null)field.sourceQualifier={state:'less_than',bound:field.value};
-  if(n.partial&&v!=null){field.partial=true;field.notes=String(n.note||'Неполные данные: сумма известных компонентов.')}   // 1.3: сумма известных компонентов сборки (правило Астамура 05.12.2026)
-  /* С 1.2: оценка по близкому продукту (B2 чизкейка «Нью-Йорк» — USDA 172711): в карточке «≈», источник поля — сама оценка */
+  if(n.partial&&v!=null){field.partial=true;field.notes=String(n.note||'Неполные данные: сумма известных компонентов.')}   // 1.3: сумма известных компонентов сборки (правило Астамура 05.12.2026); отметка — в данных, на экране её нет
+  /* С 1.2: оценка по близкому продукту (B2 чизкейка «Нью-Йорк» — USDA 172711): отметка estimated — в данных (на экране без «≈», решение Астамура 05.12.2026), источник поля — сама оценка */
   if(/^estimated/.test(n.qualifier||'')&&v!=null)field.sourceQualifier={estimated:true,basis:n.qualifier};
   if(n.estimate&&n.estimate.source)field.source=n.estimate.source+(n.estimate.fdcId?' · FDC '+n.estimate.fdcId:'')+' · оценка по близкому продукту';
   if(t.kind==='standard'){if(std[t.key])throw Error('Dessert nutrient mapped twice: '+t.key);std[t.key]=field}
