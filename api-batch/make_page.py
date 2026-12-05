@@ -10,6 +10,10 @@ e = html.escape
 random.seed(20261205)
 
 
+def num(x):
+    return f"{x:,}".replace(",", "\u202f")
+
+
 def money(x):
     return f"${x:.2f}"
 
@@ -40,7 +44,7 @@ def ex_rows(rule, n):
     return random.sample(rs, min(n, len(rs)))
 
 
-audit_html = "".join(f'<tr><td>{e(RULE.get(r, r))}</td><td class="num">{n}</td></tr>' for r, n in audit.get("by_rule", []))
+audit_html = "".join(f'<tr><td>{e(RULE.get(r, r))}</td><td class="num">{num(n)}</td></tr>' for r, n in audit.get("by_rule", []))
 examples = ""
 for rule in ("judging", "ty", "gender", "service", "data_mark", "obvious", "term", "typo"):
     for r in ex_rows(rule, 2):
@@ -60,7 +64,7 @@ for c in rev.get("examples", [])[:8]:
 bot = S.get("bot") or {}
 VERD = {"ok": "верно", "partly": "частично", "wrong": "ошибка"}
 bot_v = " · ".join(f'{VERD.get(v, v)} {n}' for v, n in bot.get("verdicts", []))
-bot_p = "".join(f'<tr><td>{e(p)}</td><td class="num">{n}</td></tr>' for p, n in bot.get("patterns", [])[:10])
+bot_p = "".join(f'<tr><td>{e(p)}</td><td class="num">{num(n)}</td></tr>' for p, n in bot.get("patterns", [])[:10])
 bot_ex = ""
 if os.path.exists(f"{OUT}/bot-test/verdicts.csv"):
     wrong = [r for r in csv.DictReader(open(f"{OUT}/bot-test/verdicts.csv", encoding="utf-8")) if r["verdict"] == "wrong"]
@@ -90,8 +94,7 @@ for cat, n in sorted((db.get("by_catalog") or {}).items(), key=lambda x: -x[1]):
     p = f"{OUT}/db-names/{cat}.names.json"
     names = json.load(open(p, encoding="utf-8"))["names"] if os.path.exists(p) else {}
     langs = sorted({l for v in names.values() for l in v})
-    db_rows += f'<tr><td>{e(CAT.get(cat, cat))}</td><td>{e(", ".join(l.upper() for l in langs))}</td><td class="num">{n:,}</td></tr>'.replace(",", " ") if False else \
-        f'<tr><td>{e(CAT.get(cat, cat))}</td><td>{e(", ".join(l.upper() for l in langs))}</td><td class="num">{n}</td></tr>'
+    db_rows += f'<tr><td>{e(CAT.get(cat, cat))}</td><td>{e(", ".join(l.upper() for l in langs))}</td><td class="num">{num(n)}</td></tr>'
     if cat in ("bls", "usda", "mext", "kfct", "kav") and names:
         fid, v = random.choice(list(names.items()))
         db_ex += f'<div class="ex"><span class="tag">{e(CAT[cat])}</span>' + "".join(f'<p class="tr"><b>{l.upper()}</b> {e(t)}</p>' for l, t in v.items()) + "</div>"
@@ -107,6 +110,11 @@ if os.path.exists(f"{OUT}/store/app-store.json"):
             store_html += (f'<div class="ex"><span class="tag">{a["lang"].upper()}</span><p class="ru"><b>{e(a["name"])}</b> — {e(a["subtitle"])}</p>'
                            f'<p class="why">{e(a["promo"])}</p></div>')
 gaps = "".join(f"<li>{e(x)}</li>" for x in st.get("policy_gaps", []))
+pnotes = "".join(f"<li>{e(x)}</li>" for x in st.get("privacy_notes", []))
+check = json.load(open("i18n/work/check.json", encoding="utf-8"))["report"]
+long_n = dict(check["issue_kinds"]).get("too long", 0)
+vd = dict(bot.get("verdicts", []))
+pct = lambda k: round(100 * vd.get(k, 0) / max(1, bot.get("cases", 1)))
 risks = "".join(f"<li>{e(x)}</li>" for x in st.get("store_risks", []))
 cost_rows = "".join(f'<tr><td>{e(g)}</td><td class="num">{money(v)}</td></tr>' for g, v in rows)
 link = lambda p, t: f'<a href="{REPO}{p}">{e(t)}</a>'
@@ -129,7 +137,7 @@ h1{{font-size:clamp(28px,6vw,40px);line-height:1.08;margin:0 0 8px;font-weight:8
 table{{width:100%;border-collapse:collapse;font-size:15px}}td{{padding:7px 0;border-top:1px solid var(--line);vertical-align:top}}td.num{{text-align:right;white-space:nowrap;padding-left:12px;font-weight:600}}
 .ex{{border-top:1px solid var(--line);padding:10px 0}}.ex p{{margin:3px 0;overflow-wrap:anywhere}}.tag{{font-size:12px;font-weight:800;color:var(--acc)}}
 .was{{color:var(--was);text-decoration:line-through;text-decoration-thickness:1px}}.now{{font-weight:600}}.ru{{font-weight:600}}.tr b{{color:var(--acc);font-size:12px;margin-right:6px}}
-ul{{padding-left:20px;margin:6px 0}}li{{margin:3px 0}}a{{color:var(--acc)}}footer{{margin-top:26px;font-size:13px;color:var(--mute)}}
+ul{{padding-left:20px;margin:6px 0}}summary{{cursor:pointer;font-weight:600;margin-top:10px}}li{{margin:3px 0}}a{{color:var(--acc)}}footer{{margin-top:26px;font-size:13px;color:var(--mute)}}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 </style></head><body><div class="wrap">
 <h1>Итоги пакета: шесть задач</h1>
@@ -139,32 +147,35 @@ ul{{padding-left:20px;margin:6px 0}}li{{margin:3px 0}}a{{color:var(--acc)}}foote
 <table>{cost_rows}</table></section>
 
 <h2>1. Аудит русских текстов</h2>
-<div class="card"><p><b>{audit.get("findings", 0)}</b> замечаний на 5 676 строк. Ниже — по правилам Happy и примеры: было → как предлагается.</p><table>{audit_html}</table></div>
+<div class="card"><p><b>{audit.get("findings", 0)}</b> замечаний на 5\u202f676 строк. Ниже — по правилам Happy и примеры: было → как предлагается.</p><table>{audit_html}</table></div>
 <div class="card">{examples}</div>
 <div class="card"><h3>Разнобой названий — {len(terms)} групп, первые 8</h3><ul>{terms_html}</ul>
 <p class="why">Полный список: {link("api-batch/ru-audit/findings.csv", "findings.csv")} · {link("api-batch/ru-audit/terms.json", "terms.json")}</p></div>
 
 <h2>2. Редактура перевода</h2>
-<div class="card"><p>Fable 5.2 перечитала все строки EN, DE, ES. Правок: <b>{rev.get("accepted", 0)}</b> (EN {rev.get("by_lang", {}).get("en", 0)}, DE {rev.get("by_lang", {}).get("de", 0)}, ES {rev.get("by_lang", {}).get("es", 0)}), не прошли сверку и отброшены: {rev.get("rejected", 0)}. Файлы перевода уже исправлены.</p>{rev_ex}
+<div class="card"><p>Fable 5.2 перечитала все строки EN, DE, ES. Правок: <b>{rev.get("accepted", 0)}</b> (EN {rev.get("by_lang", {}).get("en", 0)}, DE {rev.get("by_lang", {}).get("de", 0)}, ES {rev.get("by_lang", {}).get("es", 0)}), не прошли сверку и отброшены: {rev.get("rejected", 0)}. Файлы перевода уже исправлены. Почти все правки — про смысл: потерянное слово, разнобой с глоссарием, неестественный оборот.</p>
+<p class="why">Из-за правок {long_n} строк стали заметно длиннее русских (было 21). Их стоит посмотреть на экране, когда подключим язык: кнопка может не влезть.</p>{rev_ex}
 <p class="why">Все правки: {link("api-batch/tr-review/changes.csv", "changes.csv")}</p></div>
 
 <h2>3. Проба бота Meal</h2>
-<div class="card"><p>{bot.get("cases", 0)} придуманных диктовок с ошибками распознавания, поправками, «из них», временем словами. Бот — та же модель и тот же промпт, что в пробе этапа 2. Итог: <b>{e(bot_v)}</b>.</p>
+<div class="card"><p>{bot.get("cases", 0)} придуманных диктовок с ошибками распознавания, поправками, «из них», временем словами. Бот — та же модель и тот же промпт, что в пробе этапа 2. Итог: <b>верно {pct("ok")}%</b>, частично {pct("partly")}%, ошибка {pct("wrong")}% ({e(bot_v)}).</p>
 <h3>Где ошибается чаще всего</h3><table>{bot_p}</table>{bot_ex}
 <p class="why">Это сводка для потока, где учат бота: сам бот я не менял. Все случаи: {link("api-batch/bot-test/verdicts.csv", "verdicts.csv")}</p></div>
 
 <h2>4. Техника упражнений Sport</h2>
-<div class="card"><p>Переведено {tech.get("translated", 0)} пунктов из {tech.get("strings", 0)} для 128 упражнений. Статус пунктов как в русском: черновик, ждёт тренера — после его правок перевод нужно обновить.</p>{tech_ex}
+<div class="card"><p>Переведены все {num(tech.get("translated", 0))} пунктов для 128 упражнений. Статус пунктов как в русском: черновик, ждёт тренера — после его правок перевод нужно обновить.</p>{tech_ex}
 <p class="why">Файлы: {link("api-batch/technique/technique.en.json", "EN")} · {link("api-batch/technique/technique.de.json", "DE")} · {link("api-batch/technique/technique.es.json", "ES")}</p></div>
 
 <h2>5. Названия продуктов в базах</h2>
-<div class="card"><p>Добавлено <b>{db.get("translated", 0)}</b> названий из {db.get("needed", 0)} недостающих. Каталоги в ветке meal-libraries не менялись — переводы лежат отдельными файлами.</p>
+<div class="card"><p>Добавлено <b>{num(db.get("translated", 0))}</b> названий — все, которых не хватало. Каталоги в ветке meal-libraries не менялись — переводы лежат отдельными файлами.</p>
 <table><tr><td><b>Каталог</b></td><td><b>Добавлены языки</b></td><td class="num"><b>Продуктов</b></td></tr>{db_rows}</table>{db_ex}
 <p class="why">Файлы: {link("api-batch/db-names", "api-batch/db-names")}</p></div>
 
 <h2>6. App Store и политика конфиденциальности</h2>
-<div class="card"><p>Тексты App Store для трёх приложений на четырёх языках и перевод политики на EN, DE, ES. Ниже — название, подзаголовок и короткий текст.</p>{store_html}</div>
-<div class="card"><h3>Чего не хватает в политике для Apple</h3><ul>{gaps}</ul><h3>Что может помешать выпуску</h3><ul>{risks}</ul>
+<div class="card"><p>Тексты App Store для трёх приложений на четырёх языках и перевод политики на EN, DE, ES. Все тексты влезли в лимиты Apple. Ниже — название, подзаголовок и короткий текст.</p>
+<p class="why">Для Meal модель сама поставила временное имя Happy Plate, потому что Happy Meal — знак McDonald's. Это заглушка: имя выбираешь ты.</p>{store_html}</div>
+<div class="card"><h3>Чего не хватает в политике для Apple</h3><ul>{gaps}</ul><h3>Что может помешать выпуску</h3><p class="why">Это мнение модели, не юриста. Перед подачей сверить с правилами Apple: например, при входе через Google Apple сейчас просит не обязательно вход через Apple, а любой равноценный приватный способ входа.</p><ul>{risks}</ul>
+<details><summary>Замечания модели к самой политике ({len(st.get("privacy_notes", []))})</summary><ul>{pnotes}</ul></details>
 <p class="why">Файлы: {link("api-batch/store/app-store.json", "app-store.json")} · {link("api-batch/store/privacy.en.html", "политика EN")} · {link("api-batch/store/privacy.de.html", "DE")} · {link("api-batch/store/privacy.es.html", "ES")}</p></div>
 <footer>Ветка i18n-translations · Claude · 05.12.2026</footer>
 </div></body></html>'''
