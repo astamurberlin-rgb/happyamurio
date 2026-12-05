@@ -2702,13 +2702,13 @@ var MealBot=(function(){
     if(!L||L.state!=='ok'||!o||o.split(' ').length>9) return null;
     var cue=followRx('cook_cue'), ask=followRx('cook_ask'), no=followRx('cook_not'), lead=followRx('lead'), s=' '+o+' ';
     if(no&&no.test(s)) return null;
-    var isQ=asked||!!(ask&&ask.test(s)), hasCue=!!(cue&&cue.test(s)), c=L.find(o,'tip');
-    if(c&&isQ){ QSET={kind:'cook',q:o,id:c.id}; return libReply(L,c) }   // «тыкву в холодную или кипящую воду?» — вопрос целиком
-    if(!isQ) return null;
-    var both=o+' '+q.q;
-    if(hasCue&&(c=L.find(both,'tip'))){ QSET={kind:'cook',q:both,id:c.id}; return libReply(L,c) }
+    var isQ=asked||!!(ask&&ask.test(s)), hasCue=!!(cue&&cue.test(s));
+    if(!isQ||L.find(o,'tip')) return null;   // «тыкву в холодную или кипящую воду?» — вопрос целиком, ответит обычный путь
+    var both=o+' '+q.q, c;
+    if(hasCue&&!L.find(o,'cook')&&(c=L.find(both,'tip'))){ QSET={kind:'cook',q:both,id:c.id}; return libReply(L,c) }
     var own=L.find(o,'cook');
-    if(own&&own.id!==q.id&&lead&&lead.test(o)&&!hasCue){   // «а гречку?» — тот же вопрос о другом продукте
+    if(own&&!(own.id!==q.id&&lead&&lead.test(o)&&!hasCue)) return null;   // «сколько минут варить картошку» — свой вопрос со своим продуктом, не уточнение
+    if(own){   // «а гречку?» — тот же вопрос о другом продукте
       var verb=(q.q.match(/^.*?(?:^|\s)(?:с|по|от|за|при|до|у|об|пере)?(?:вар|жар|запек|запечь|печь|пек|туш|готов|приготов|коптить|замач|замоч)\S*/)||[''])[0];
       var nq=(verb?verb+' ':'')+o.replace(lead,'').trim(), r=cookAsk(nq,true); if(r) return r;
       QSET={kind:'cook',q:o,id:own.id}; return libReply(L,own);
