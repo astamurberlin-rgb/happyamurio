@@ -113,7 +113,9 @@ def fix_quotes(lang, s):
 def load_translations():
     """Перевод каждого ключа: сначала основной пакет, поверх — пакеты исправлений по порядку."""
     tr, notes, broken = {}, {}, []
-    stages = ["translate"] + sorted(os.path.basename(p).split(".")[0] for p in glob.glob(f"{WORK}/fix*.map.json"))
+    # основной пакет, потом исправления (fix…) и новые строки (gap…) — по порядку имён
+    stages = ["translate"] + sorted(os.path.basename(p).split(".")[0] for p in glob.glob(f"{WORK}/*.map.json")
+                                    if not os.path.basename(p).startswith("translate"))
     for stage in stages:
         mp = f"{WORK}/{stage}.map.json"
         if not os.path.exists(mp) or not os.path.exists(f"{WORK}/{stage}.results.jsonl"):

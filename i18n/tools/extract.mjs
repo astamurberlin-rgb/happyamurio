@@ -26,7 +26,7 @@ function listFiles(dir) {
 }
 
 const COMMON_EXCL = [/\/tests\//, /\/checks\//, /\/diary-vendor\//, /\/app-icons\//, /\/meal-img\//, /\/images\//, /\/assets\//,
-  /\/shared\/happy-sample\.js$/, /\/shared\/happy-colors\.css$/];
+  /\/shared\/happy-sample\.js$/, /\/shared\/happy-colors\.css$/, /\/shared\/happy-i18n\.js$/];   // сам переводчик: названия языков не переводятся
 const SETS = [
   { app: 'day', base: 'day-62', excl: [/^day-62\/Happy-Day-62\.html$/, /^day-62\/day-sample\.js$/, /^day-62\/release-notes\.js$/, /^day-62\/day-bot\/words\.js$/] },
   { app: 'meal', base: 'meal-34', excl: [/^meal-34\/bot\/household-ru\.js$/, /^meal-34\/portions\.js$/, /^meal-34\/usda-measures\.js$/, /^meal-34\/search-names\.js$/,
@@ -194,6 +194,8 @@ function classify(parents) {
       if (name === 'RegExp' || name === 'new RegExp') return 'vocab';
       if (p.type === 'NewExpression' && /^(Set|Map|WeakMap|WeakSet)$/.test(name)) return 'vocab';
       const prop = lastPart(name);
+      // .replace('<h2>Настройки</h2>', `<h2>Таймер</h2>…`): Sport так вставляет разметку — её текст интерфейсный
+      if (prop === 'replace' || prop === 'replaceAll') return 'replace';
       if (EXCL_METHODS.has(prop)) return 'method';
       if (/^(toLocaleLowerCase|toLocaleUpperCase|toLocaleString|toLocaleDateString|toLocaleTimeString|Intl\.)/.test(prop)) return 'method';
       break; // аргумент обычной функции — текст
@@ -272,7 +274,7 @@ function extractJs(code, file, app, lineOffset = 0, kindPrefix = '') {
   const consumed = new Set();
   const handle = (node, parents, text) => {
     const cls = classify(parents);
-    if (cls !== 'ok') { skipped[cls] = (skipped[cls] || 0) + 1; return; }
+    if (cls !== 'ok' && !(cls === 'replace' && looksHtml(text))) { skipped[cls] = (skipped[cls] || 0) + 1; return; }
     if (regexLike(text)) { skipped.regexLike++; return; }
     const line = lineOffset + node.loc.start.line;
     const ctx = [kindPrefix, describe(parents), funcName(parents) && 'in ' + funcName(parents)].filter(Boolean).join(', ');
