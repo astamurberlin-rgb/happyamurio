@@ -39,6 +39,6 @@ for r in new['foods']:
     r['revision']=20261205; total+=ch
     print(r['id'],'чисел стало суммой известных:',ch,'осталось пустых:',sum(1 for n in r['nutrients'] if n['status']!='value'))
 new['version']='1.3.0'; new['date']='2026-12-05'
-new['readerRequirements']['partialSums']='С 1.3: у сборок из готовых компонентов показатель без данных у части компонентов — сумма известных (nutrients[].partial=true, nutrients[].note). Читает Meal 34.61 и новее (запись манифеста desserts3); прежняя запись desserts2 — для старых Meal без пометки.'
+new['readerRequirements']['partialSums']='С 1.3: у сборок из готовых компонентов показатель без данных у части компонентов — сумма известных (nutrients[].partial=true, nutrients[].note). Читает Meal 34.63 и новее (запись манифеста desserts3); прежняя запись desserts2 — для старых Meal без пометки.'
 json.dump(new,open(_os.path.join(OUT,'desserts-1.3.json'),'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
 print('всего',total)

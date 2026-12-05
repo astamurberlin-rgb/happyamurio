@@ -151,7 +151,7 @@
       "bytes": 6019463,
       "sha256": "252c9ee33f7f9d8e1e0c4dbae359ba15d3b21509a75904ea4d237be5c3f65638",
       "foodCount": 60,
-      "firstReader": "Happy Meal 34.61 and later (partial sums «неполные данные»); older releases keep uzbek 1.10.4",
+      "firstReader": "Happy Meal 34.63 and later (partial sums «неполные данные»); older releases keep uzbek 1.10.4",
       "notes": "README.md, section 1.10.5"
     },
     "home2": {
@@ -162,7 +162,7 @@
       "sha256": "93b790190850e00f66a208412a64a48d584d3fd2c4441fda2209866db18ef59d",
       "foodCount": 13,
       "notes": "data/HOME.md",
-      "firstReader": "Happy Meal 34.61 and later (m[code].pt — «неполные данные»); older releases keep home 1.2"
+      "firstReader": "Happy Meal 34.63 and later (m[code].pt — «неполные данные»); older releases keep home 1.2"
     },
     "desserts3": {
       "version": "1.3.0",
@@ -177,7 +177,7 @@
       "author": "ChatGPT; 1.3 — Claude",
       "date": "2026-12-05",
       "notes": "data/DESSERTS.md",
-      "firstReader": "Happy Meal 34.61 and later (partial sums); older releases keep desserts2 1.2"
+      "firstReader": "Happy Meal 34.63 and later (partial sums); older releases keep desserts2 1.2"
     },
     "kav2": {
       "version": "1.1",
@@ -187,7 +187,7 @@
       "sha256": "a39aec4e8e7546d37fc49f7526179c245b3315c936322480e5488bdf4a60497c",
       "foodCount": 103,
       "notes": "data/KAV.md",
-      "firstReader": "Happy Meal 34.61 and later (m[code].pt); older releases keep kav 1.0"
+      "firstReader": "Happy Meal 34.63 and later (m[code].pt); older releases keep kav 1.0"
     }
   }
 }
