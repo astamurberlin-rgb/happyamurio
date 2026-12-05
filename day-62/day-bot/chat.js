@@ -16,8 +16,10 @@
   function button(box,text,action){
     const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;let group=box.querySelector('.dc-options');if(!group){group=document.createElement('div');group.className='dc-options';box.append(group);}group.append(b);thread.scrollTop=thread.scrollHeight;return b;
   }
-  function ask(prompt, options) {
+  function ask(prompt, options, lines = []) {
     const box = bubble(prompt);
+    // Строки пояснения под вопросом, до кнопок (удалить шкалу: два варианта).
+    for (const t of lines) { const line = document.createElement('strong'); line.textContent = t; box.append(line); }
     pending = options;
     const marker = turn;
     for (const opt of options) {
@@ -2081,23 +2083,39 @@
         return true;
       }
       if (!DB.sections.some(s => s.scales?.includes(metric.k))) { bubble(say(T.nowhere, metric.t)); return true; }
+      const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
+      const n3 = (n, forms) => n + ' ' + plural(n, ...forms);
       const drop = () => {
         const receipt = DayChatMarks.dropScaleAll(metric.k), list = receipt.from.join(', ');
         const box = bubble(say(T.done, metric.t, list));
         button(box, 'Отменить', () => { try { receipt.undo(); box.textContent = say(T.undone, metric.t, list); } catch (e) { bubble(e.message); } });
       };
-      const all = {name:T.all, run:same(drop)};
+      // Удалить с историей: шкала уходит из разделов и все её отметки стираются; одна «Отменить» возвращает всё.
+      const dropAll = () => {
+        const first = DayChatMarks.dropScaleAll(metric.k);
+        let second;
+        try { second = DayChatMarks.eraseScaleHistory(metric.k); } catch (e) { first.undo(); throw e; }
+        const k = second.count, done = n3(k, ['отметка', 'отметки', 'отметок']) + (k % 10 === 1 && k % 100 !== 11 ? ' удалена' : ' удалены');
+        const box = bubble(say(T.erased, metric.t).replace('%n', done));
+        button(box, 'Отменить', () => { try { second.undo(); first.undo(); box.textContent = say(T.eraseUndone, metric.t); } catch (e) { bubble(e.message); } });
+      };
+      // Один вопрос, два варианта: убрать с экрана или удалить с историей (Астамур, 05.12.2026).
+      const askHow = (extra = []) => {
+        const h = DayChatMarks.scaleHistory(metric.k);
+        if (!h.count) { ask(say(T.howNone, metric.t), [...extra, {name:T.screen, run:same(drop)}, no]); return; }
+        const marks = n3(h.count, ['отметка', 'отметки', 'отметок']);
+        const one = h.count === 1, days = n3(h.days.length, ['день', 'дня', 'дней']);
+        const lines = [
+          T.howScreen.replace('а %n останутся', one ? 'а её отметка останется' : 'а ' + n3(h.count, ['прошлая отметка', 'прошлые отметки', 'прошлых отметок']) + ' останутся'),
+          (one ? T.howErase.replace('все %n за %d пропадут', 'её отметка пропадёт').replace('не будут', 'не будет') : T.howErase.replace('%n', marks).replace('%d', days)) +
+            (h.locked.length ? T.locked.replace('%d', h.locked.length) : '')];
+        ask(say(T.how, metric.t), [...extra, {name:T.screen, run:same(drop)}, {name:T.withHistory, run:same(dropAll)}, no], lines);
+      };
       if (mode === 'all') { same(drop)(); return true; }
-      if (mode === 'forever') { ask(say(T.ask, metric.t), [all, no]); return true; }
-      if (mode === 'withMarks') { ask(say(T.keepMarks, metric.t), [all, no]); return true; }
-      // «удали шкалу сонливость» без раздела: есть отметка сегодня — что убрать; нет — убрать ли шкалу отовсюду.
-      if (DayChatMarks.marksOf(date, metric.k).length) {
-        ask(T.which, [
-          {name:T.mark, run:same(() => { if (!editPhrase('удали ' + clean(metric.t))) bubble('Не нашёл отметку. Ничего не удалил.'); })},
-          {name:T.scale, run:same(drop)}, no]);
-        return true;
-      }
-      ask(say(T.noMark, metric.t), [all, no]);
+      if (mode === 'forever' || mode === 'withMarks') { askHow(); return true; }
+      // «удали шкалу сонливость» без раздела: есть отметка сегодня — ещё кнопка «Удалить сегодняшнюю отметку».
+      const today = DayChatMarks.marksOf(date, metric.k).length ? [{name:T.today, run:same(() => { if (!editPhrase('удали ' + clean(metric.t))) bubble('Не нашёл отметку. Ничего не удалил.'); })}] : [];
+      askHow(today);
       return true;
     }
     if (gone()) return true;

@@ -743,6 +743,56 @@ const DayChatMarks = (() => {
     const receipt = changeSettings(['sections'], () => { for (const s of from) s.scales = s.scales.filter(k => k !== key); });
     return {...receipt, from:from.map(s => s.t)};
   }
+  /* Отметки шкалы за все дни (Астамур, 05.12.2026): сколько и где. Закрытые замком дни не трогаем. */
+  function scaleHistory(key) {
+    let count = 0; const days = [], locked = [];
+    for (const [d, e] of Object.entries(DB.days || {})) {
+      let n = 0;
+      for (const c of Object.values(e?.cp || {})) {
+        if (!c) continue;
+        if (Number.isFinite(c[key])) n++;
+        n += (c.log || []).filter(x => x.k === key && Number.isFinite(x.v)).length;
+      }
+      for (const m of e?.care?.checkins || []) if (Number.isFinite(m.metricValues?.[key])) n++;
+      if (!n) continue;
+      if (e.locked) { locked.push(d); continue; }
+      count += n; days.push(d);
+    }
+    return {count, days, locked};
+  }
+  /* Стереть все отметки шкалы из истории — только после вопроса с предупреждением. Теги, заметки, дневник не трогаем. */
+  function eraseScaleHistory(key) {
+    const {count, days} = scaleHistory(key);
+    if (!days.length) throw Error('Отметок этой шкалы нет.');
+    const before = Object.fromEntries(days.map(d => [d, copy(DB.days[d])]));
+    changeDays(days, () => {
+      for (const d of days) {
+        const e = DB.days[d];
+        for (const [k, c] of Object.entries(e.cp || {})) {
+          if (!c) continue;
+          delete c[key];
+          if (c.at) { delete c.at[key]; if (!Object.keys(c.at).length) delete c.at; }
+          if (c.log) { c.log = c.log.filter(x => x.k !== key); if (!c.log.length) delete c.log; }
+          if (!meaningful(c) && !Object.values(c.tags || {}).some(Boolean) && !String(c.note || '').trim()) delete e.cp[k];
+        }
+        if (e.care?.checkins) e.care.checkins = e.care.checkins.filter(m => {
+          if (m.metricValues) delete m.metricValues[key];
+          if (m.metricDefs) delete m.metricDefs[key];
+          return Object.keys(m.metricValues || {}).length || Object.values(m.tags || {}).some(Boolean) || String(m.note || '').trim();
+        });
+      }
+    });
+    refreshScales();
+    const after = Object.fromEntries(days.map(d => [d, copy(DB.days[d])])), owner = DayData.account.current()?.uid;
+    return {count, days:days.length, undo() {
+      if (DayData.account.current()?.uid !== owner) throw Error('Эти записи принадлежат другому аккаунту.');
+      changeDays(days, () => {
+        if (days.some(d => !same(DB.days[d] || null, after[d] || null))) throw Error('Записи уже изменились после удаления. Отменить нельзя.');
+        for (const d of days) DB.days[d] = copy(before[d]);
+      });
+      refreshScales();
+    }};
+  }
   function dropTag(sectionKey, tag) {
     return changeSettings(['sections'], () => {
       const s = DB.sections.find(x => x.k === sectionKey);
@@ -759,5 +809,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
 })();
