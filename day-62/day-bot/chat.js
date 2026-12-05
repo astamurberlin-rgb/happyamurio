@@ -2448,6 +2448,11 @@
     if (!chosen && prior?.flow) {
       try { if (prior.reply(answer)) return; } catch (e) { bubble(e.message); return; }
     }
+    // Ответ голосом ровно названием кнопки («Удалить всё», «Не надо») — это нажатие, а не новая просьба.
+    if (!chosen && Array.isArray(prior)) {
+      const hit = prior.filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer));
+      if (hit.length === 1) { try { hit[0].run(); } catch (e) { bubble(e.message); } return; }
+    }
     if (!chosen) {
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
