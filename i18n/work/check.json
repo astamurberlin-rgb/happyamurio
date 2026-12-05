@@ -1,12 +1,12 @@
 {
  "report": {
-  "strings": 5676,
-  "translated": 5696,
-  "with_issues": 68,
+  "strings": 5674,
+  "translated": 5841,
+  "with_issues": 78,
   "issue_kinds": [
    [
     "too long",
-    73
+    80
    ],
    [
     "glossary says “Bilanz”",
@@ -14,6 +14,18 @@
    ],
    [
     "glossary says “Balance”",
+    1
+   ],
+   [
+    "glossary says “Entrenamientos”",
+    1
+   ],
+   [
+    "glossary says “Einstellungen”",
+    1
+   ],
+   [
+    "glossary says “Sammlungen”",
     1
    ],
    [
@@ -87,7 +99,7 @@
     "stage": "translate"
    }
   ],
-  "notes": 773,
+  "notes": 784,
   "cost": {
    "stages": {
     "fix1": {
@@ -109,6 +121,16 @@
      "thinking": 956,
      "requests": 1,
      "usd": 0.0245
+    },
+    "gap2": {
+     "input": 14305,
+     "cache_1h": 21281,
+     "cache_5m": 0,
+     "cache_read": 106405,
+     "output": 70462,
+     "thinking": 34329,
+     "requests": 6,
+     "usd": 0.829
     },
     "glossary": {
      "input": 86486,
@@ -162,19 +184,19 @@
     }
    },
    "total": {
-    "input": 545597,
-    "cache_1h": 42511,
+    "input": 559902,
+    "cache_1h": 63792,
     "cache_5m": 0,
-    "cache_read": 1894009,
-    "output": 1030962,
-    "thinking": 504987,
-    "requests": 94,
-    "usd": 11.7603
+    "cache_read": 2000414,
+    "output": 1101424,
+    "thinking": 539316,
+    "requests": 100,
+    "usd": 12.5893
    }
   }
  },
  "issues": {
-  "day.chem_pomoch_naprimer_net_sil": [
+  "day.chem_pomoch_naprimer_net_sil_2": [
    "de: too long (75 chars vs 49 in Russian) — shorten"
   ],
   "day.eta_otmetka_uzhe_izmenilas": [
@@ -187,17 +209,20 @@
    "de: glossary says “Bilanz”",
    "es: glossary says “Balance”"
   ],
+  "common.trenirovki": [
+   "es: glossary says “Entrenamientos”"
+  ],
   "common.szhech": [
    "de: too long (13 chars vs 5 in Russian) — shorten"
   ],
   "common.belka_do_tseli": [
    "es: too long (27 chars vs 13 in Russian) — shorten"
   ],
-  "day.svyazi": [
-   "de: too long (13 chars vs 5 in Russian) — shorten"
-  ],
   "common.voyti": [
    "es: too long (14 chars vs 5 in Russian) — shorten"
+  ],
+  "common.nastroyki": [
+   "de: glossary says “Einstellungen”"
   ],
   "day.utrom": [
    "en: too long (14 chars vs 5 in Russian) — shorten",
@@ -214,6 +239,9 @@
   ],
   "common.palatka": [
    "es: too long (17 chars vs 7 in Russian) — shorten"
+  ],
+  "day.za_etot_period_zametnoy_svyazi": [
+   "de: too long (100 chars vs 61 in Russian) — shorten"
   ],
   "day.slovo_sleva": [
    "es: too long (22 chars vs 11 in Russian) — shorten"
@@ -264,11 +292,17 @@
   "meal.v_forme": [
    "es: too long (16 chars vs 7 in Russian) — shorten"
   ],
+  "meal.v_baze_net_pokhozhee": [
+   "de: too long (44 chars vs 28 in Russian) — shorten"
+  ],
   "meal.pozavchera": [
    "en: too long (20 chars vs 9 in Russian) — shorten"
   ],
   "meal.menshe_vsego_ot_normy": [
    "es: too long (44 chars vs 30 in Russian) — shorten"
+  ],
+  "meal.bolshe_normy": [
+   "es: too long (40 chars vs 21 in Russian) — shorten"
   ],
   "meal.norma_2": [
    "es: too long (14 chars vs 5 in Russian) — shorten"
@@ -285,17 +319,35 @@
   "meal.pozavchera_2": [
    "en: too long (20 chars vs 9 in Russian) — shorten"
   ],
+  "meal.poka_tak_ne_umeyu_skazhi": [
+   "de: too long (68 chars vs 45 in Russian) — shorten"
+  ],
   "meal.bady": [
    "en: too long (11 chars vs 4 in Russian) — shorten",
    "de: too long (11 chars vs 4 in Russian) — shorten",
    "es: too long (11 chars vs 4 in Russian) — shorten"
   ],
+  "meal.sborniki": [
+   "de: glossary says “Sammlungen”"
+  ],
   "meal.chto_sel": [
    "de: too long (20 chars vs 8 in Russian) — shorten",
    "es: too long (17 chars vs 8 in Russian) — shorten"
   ],
+  "meal.esli_v_profile_vozrast_do": [
+   "de: too long (280 chars vs 193 in Russian) — shorten"
+  ],
+  "meal.grammy_ili_millilitry_glavnee_kuska": [
+   "es: too long (90 chars vs 62 in Russian) — shorten"
+  ],
   "meal.na_pervoe_borshch_na_vtoroe": [
    "de: too long (128 chars vs 84 in Russian) — shorten"
+  ],
+  "meal.chuzhie_portsii_ne_zapisyvayutsya_polozh_2": [
+   "de: too long (266 chars vs 178 in Russian) — shorten"
+  ],
+  "meal.zamer_na_etot_den_uzhe_2": [
+   "de: too long (199 chars vs 137 in Russian) — shorten"
   ],
   "meal.net_v_biblioteke_katalog_bls": [
    "de: too long (93 chars vs 61 in Russian) — shorten"
@@ -314,9 +366,6 @@
   "meal.sostav_dobavki_snimok_json": [
    "es: too long (46 chars vs 28 in Russian) — shorten"
   ],
-  "common.eta_versiya_sostava_novee_redaktora": [
-   "es: too long (80 chars vs 54 in Russian) — shorten"
-  ],
   "meal.transzhiry_polienovye_vsego": [
    "de: too long (40 chars vs 27 in Russian) — shorten"
   ],
@@ -328,9 +377,6 @@
   ],
   "meal.mera_priema_ne_naydena_v": [
    "es: too long (60 chars vs 32 in Russian) — shorten"
-  ],
-  "meal.priem_zapisan_sostav_sokhranen_snimkom": [
-   "de: too long (61 chars vs 39 in Russian) — shorten"
   ],
   "meal.sokhranennyy_variant_dobavki_ne_nayden": [
    "es: too long (55 chars vs 37 in Russian) — shorten"
@@ -353,6 +399,12 @@
   ],
   "sport.vyberi_dni_nedeli": [
    "es: too long (33 chars vs 18 in Russian) — shorten"
+  ],
+  "sport.ves_kazhdoy_ganteli_ne_summa_2": [
+   "de: too long (41 chars vs 28 in Russian) — shorten"
+  ],
+  "sport.nyneshniy_dnevnik_sokhranen_vne_sayta": [
+   "de: too long (54 chars vs 35 in Russian) — shorten"
   ],
   "sport.zaplyv": [
    "de: too long (16 chars vs 6 in Russian) — shorten"

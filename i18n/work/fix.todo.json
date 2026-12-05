@@ -1,7 +1,7 @@
 [
  {
-  "key": "day.chem_pomoch_naprimer_net_sil",
-  "ru": "Чем помочь? Например: «нет сил» или «выпил кофе».",
+  "key": "day.chem_pomoch_naprimer_net_sil_2",
+  "ru": "Чем помочь? Например: «нет сил» или «кофе утром».",
   "apps": [
    "day"
   ],
@@ -15,9 +15,9 @@
    "call bubble(), in submit"
   ],
   "prev": {
-   "en": "How can I help? For example: “no energy” or “had coffee”.",
-   "de": "Wobei kann ich helfen? Zum Beispiel: „keine Kraft“ oder „Kaffee getrunken“.",
-   "es": "¿En qué te ayudo? Por ejemplo: «sin fuerzas» o «he tomado café»."
+   "en": "How can I help? For example: “no energy” or “coffee in the morning”.",
+   "de": "Wobei kann ich helfen? Zum Beispiel: „keine Kraft“ oder „Kaffee am Morgen“.",
+   "es": "¿En qué te ayudo? Por ejemplo: «sin fuerzas» o «café por la mañana»."
   },
   "fix": "de: too long (75 chars vs 49 in Russian) — shorten"
  },
@@ -84,7 +84,7 @@
   ],
   "where": [
    "day-62/day-periods.js:29",
-   "day-62/index.html:5945",
+   "day-62/index.html:5946",
    "day-62/selfcare-ui.js:843"
   ],
   "kind": [
@@ -102,6 +102,48 @@
   "fix": "de: glossary says “Bilanz”; es: glossary says “Balance”"
  },
  {
+  "key": "common.trenirovki",
+  "ru": "Тренировки",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "day-62/energy-widget.js:135",
+   "day-62/index.html:3920",
+   "day-62/index.html:4084",
+   "day-62/index.html:4171",
+   "day-62/index.html:4175",
+   "day-62/index.html:4231",
+   "day-62/index.html:4320",
+   "meal-34/index.html:3362",
+   "sport-46/sport/src/app.js:35",
+   "sport-46/sport/src/app.js:49",
+   "sport-46/sport/src/energy-widget.js:153",
+   "sport-46/sport/src/planning.js:6",
+   "sport-46/sport/src/refinements.js:25",
+   "sport-46/sport/src/refinements.js:32",
+   "sport-46/sport/src/refinements.js:74"
+  ],
+  "kind": [
+   "js",
+   "button",
+   "b"
+  ],
+  "ctx": [
+   "call metricRow(), in widget",
+   "call jBars(), in woPerHTML",
+   "call jrSec(), in renderTrends"
+  ],
+  "prev": {
+   "en": "Workouts",
+   "de": "Trainings",
+   "es": "Entrenos"
+  },
+  "fix": "es: glossary says “Entrenamientos”"
+ },
+ {
   "key": "common.szhech",
   "ru": "Сжечь",
   "apps": [
@@ -111,7 +153,7 @@
   ],
   "where": [
    "day-62/energy-widget.js:135",
-   "meal-34/index.html:3366",
+   "meal-34/index.html:3367",
    "sport-46/sport/src/energy-widget.js:153"
   ],
   "kind": [
@@ -138,7 +180,7 @@
   ],
   "where": [
    "day-62/energy-widget.js:135",
-   "meal-34/index.html:3369",
+   "meal-34/index.html:3370",
    "sport-46/sport/src/energy-widget.js:153"
   ],
   "kind": [
@@ -154,32 +196,6 @@
    "es": "Proteínas hasta el objetivo"
   },
   "fix": "es: too long (27 chars vs 13 in Russian) — shorten"
- },
- {
-  "key": "day.svyazi",
-  "ru": "Связи",
-  "apps": [
-   "day"
-  ],
-  "where": [
-   "day-62/index.html:1535",
-   "day-62/index.html:1734",
-   "day-62/index.html:4946"
-  ],
-  "kind": [
-   "h1",
-   "span",
-   "js"
-  ],
-  "ctx": [
-   "set textContent, in paint"
-  ],
-  "prev": {
-   "en": "Correlations",
-   "de": "Zusammenhänge",
-   "es": "Relaciones"
-  },
-  "fix": "de: too long (13 chars vs 5 in Russian) — shorten"
  },
  {
   "key": "common.voyti",
@@ -198,7 +214,7 @@
    "shared/happy-welcome.js:188 (day, meal, sport)",
    "shared/happy-welcome.js:193 (day, meal, sport)",
    "shared/happy-welcome.js:403 (day, meal, sport)",
-   "meal-34/index.html:2164",
+   "meal-34/index.html:2165",
    "sport-46/sport/src/sport-signin.js:6"
   ],
   "kind": [
@@ -218,14 +234,36 @@
   "fix": "es: too long (14 chars vs 5 in Russian) — shorten"
  },
  {
+  "key": "common.nastroyki",
+  "ru": "Настройки",
+  "apps": [
+   "day",
+   "meal"
+  ],
+  "where": [
+   "day-62/index.html:1735",
+   "meal-34/index.html:2176"
+  ],
+  "kind": [
+   "span"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "Settings",
+   "de": "Optionen",
+   "es": "Ajustes"
+  },
+  "fix": "de: glossary says “Einstellungen”"
+ },
+ {
   "key": "day.utrom",
   "ru": "утром",
   "apps": [
    "day"
   ],
   "where": [
-   "day-62/index.html:1982",
-   "day-62/index.html:4604"
+   "day-62/index.html:1983",
+   "day-62/index.html:4605"
   ],
   "kind": [
    "js"
@@ -249,8 +287,8 @@
    "meal"
   ],
   "where": [
-   "day-62/index.html:1986",
-   "meal-34/index.html:2613"
+   "day-62/index.html:1987",
+   "meal-34/index.html:2614"
   ],
   "kind": [
    "js"
@@ -272,7 +310,7 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:2003"
+   "day-62/index.html:2004"
   ],
   "kind": [
    "js"
@@ -294,7 +332,7 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:2003"
+   "day-62/index.html:2004"
   ],
   "kind": [
    "js"
@@ -317,8 +355,8 @@
    "meal"
   ],
   "where": [
-   "day-62/index.html:2479",
-   "meal-34/index.html:2405"
+   "day-62/index.html:2480",
+   "meal-34/index.html:2406"
   ],
   "kind": [
    "js"
@@ -334,13 +372,35 @@
   "fix": "es: too long (17 chars vs 7 in Russian) — shorten"
  },
  {
+  "key": "day.za_etot_period_zametnoy_svyazi",
+  "ru": "За этот период заметной связи отметки с этими ощущениями нет.",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/index.html:5008"
+  ],
+  "kind": [
+   "small"
+  ],
+  "ctx": [
+   "set html, in paintOut"
+  ],
+  "prev": {
+   "en": "No noticeable link between this check-in and these feelings in this period.",
+   "de": "In diesem Zeitraum gibt es keinen merklichen Zusammenhang zwischen dem Check-in und diesen Gefühlen.",
+   "es": "En este periodo no hay una relación apreciable entre el check-in y estas sensaciones."
+  },
+  "fix": "de: too long (100 chars vs 61 in Russian) — shorten"
+ },
+ {
   "key": "day.slovo_sleva",
   "ru": "слово слева",
   "apps": [
    "day"
   ],
   "where": [
-   "day-62/index.html:5951"
+   "day-62/index.html:5952"
   ],
   "kind": [
    "input[placeholder]"
@@ -362,7 +422,7 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:5951"
+   "day-62/index.html:5952"
   ],
   "kind": [
    "input[aria-label]"
@@ -709,6 +769,28 @@
   "fix": "es: too long (16 chars vs 7 in Russian) — shorten"
  },
  {
+  "key": "meal.v_baze_net_pokhozhee",
+  "ru": "В базе нет «{esc}». Похожее:",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1732"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "var message, in questionHTML"
+  ],
+  "prev": {
+   "en": "“{esc}” isn't in the database. Similar:",
+   "de": "„{esc}“ ist nicht in der Datenbank. Ähnlich:",
+   "es": "«{esc}» no está en la base. Parecidos:"
+  },
+  "fix": "de: too long (44 chars vs 28 in Russian) — shorten"
+ },
+ {
   "key": "meal.pozavchera",
   "ru": "Позавчера",
   "apps": [
@@ -751,6 +833,28 @@
    "es": "Más por debajo de la ingesta diaria: {join}."
   },
   "fix": "es: too long (44 chars vs 30 in Russian) — shorten"
+ },
+ {
+  "key": "meal.bolshe_normy",
+  "ru": "Больше нормы: {join}.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:2811"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in reviewAsk"
+  ],
+  "prev": {
+   "en": "Above daily value: {join}.",
+   "de": "Über dem Tagesbedarf: {join}.",
+   "es": "Por encima de la ingesta diaria: {join}."
+  },
+  "fix": "es: too long (40 chars vs 21 in Russian) — shorten"
  },
  {
   "key": "meal.norma_2",
@@ -863,6 +967,28 @@
   "fix": "en: too long (20 chars vs 9 in Russian) — shorten"
  },
  {
+  "key": "meal.poka_tak_ne_umeyu_skazhi",
+  "ru": "Пока так не умею. Скажи проще: продукт и вес.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:5420"
+  ],
+  "kind": [
+   "p"
+  ],
+  "ctx": [
+   "return, in deferred"
+  ],
+  "prev": {
+   "en": "I can't do that yet. Say it more simply: food and weight.",
+   "de": "Das kann ich noch nicht. Sag es einfacher: Lebensmittel und Gewicht.",
+   "es": "Aún no sé hacerlo. Dilo más sencillo: alimento y peso."
+  },
+  "fix": "de: too long (68 chars vs 45 in Russian) — shorten"
+ },
+ {
   "key": "meal.bady",
   "ru": "БАДы",
   "apps": [
@@ -871,7 +997,7 @@
   "where": [
    "meal-34/collections.js:26",
    "meal-34/collections.js:90",
-   "meal-34/index.html:4725",
+   "meal-34/index.html:4726",
    "meal-34/sources.js:13",
    "meal-34/supplements.js:36",
    "meal-34/supplements.js:120",
@@ -895,15 +1021,37 @@
   "fix": "en: too long (11 chars vs 4 in Russian) — shorten; de: too long (11 chars vs 4 in Russian) — shorten; es: too long (11 chars vs 4 in Russian) — shorten"
  },
  {
+  "key": "meal.sborniki",
+  "ru": "Сборники",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/collections.js:157"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set dock.textContent, in mount"
+  ],
+  "prev": {
+   "en": "Collections",
+   "de": "Sammlung",
+   "es": "Colecciones"
+  },
+  "fix": "de: glossary says “Sammlungen”"
+ },
+ {
   "key": "meal.chto_sel",
   "ru": "Что съел",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:1691",
-   "meal-34/index.html:2194",
-   "meal-34/index.html:3911"
+   "meal-34/index.html:1692",
+   "meal-34/index.html:2195",
+   "meal-34/index.html:3912"
   ],
   "kind": [
    "h1",
@@ -921,13 +1069,53 @@
   "fix": "de: too long (20 chars vs 8 in Russian) — shorten; es: too long (17 chars vs 8 in Russian) — shorten"
  },
  {
+  "key": "meal.esli_v_profile_vozrast_do",
+  "ru": "Если в профиле возраст до 18 лет, бот направляет к педиатру при попытке задать цель 900 ккал в день или ниже. На вопрос о личной дозе витамина D он предлагает обратиться к врачу или фармацевту.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1842"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "If the profile age is under 18, the bot refers you to a pediatrician when you try to set a goal of 900 kcal a day or less. When asked about a personal vitamin D dose, it suggests seeing a doctor or pharmacist.",
+   "de": "Ist im Profil ein Alter unter 18 Jahren angegeben, verweist der Bot an die Kinderarztpraxis, wenn du ein Ziel von 900 kcal pro Tag oder weniger festlegen willst. Bei der Frage nach einer persönlichen Vitamin-D-Dosis schlägt er vor, ärztlichen oder pharmazeutischen Rat einzuholen.",
+   "es": "Si en el perfil la edad es menor de 18 años, el bot remite a pediatría al intentar fijar un objetivo de 900 kcal al día o menos. Ante una pregunta sobre la dosis personal de vitamina D, propone consultar con personal médico o farmacéutico."
+  },
+  "fix": "de: too long (280 chars vs 193 in Russian) — shorten"
+ },
+ {
+  "key": "meal.grammy_ili_millilitry_glavnee_kuska",
+  "ru": "Граммы или миллилитры главнее куска, штуки и любой меры рядом.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1887"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "Grams or milliliters take priority over a piece, a count or any measure next to them.",
+   "de": "Gramm oder Milliliter haben Vorrang vor Stück, Anzahl und jedem Maß daneben.",
+   "es": "Los gramos o mililitros tienen prioridad sobre trozo, unidades y cualquier medida al lado."
+  },
+  "fix": "es: too long (90 chars vs 62 in Russian) — shorten"
+ },
+ {
   "key": "meal.na_pervoe_borshch_na_vtoroe",
   "ru": "«На первое борщ, на второе гречка» — две еды; «первое» и «второе» в дневник не идут.",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:1961"
+   "meal-34/index.html:1962"
   ],
   "kind": [
    "li"
@@ -941,13 +1129,53 @@
   "fix": "de: too long (128 chars vs 84 in Russian) — shorten"
  },
  {
+  "key": "meal.chuzhie_portsii_ne_zapisyvayutsya_polozh_2",
+  "ru": "Чужие порции не записываются: «положила детям…», «ребёнок съел…», «мужу три котлеты». «Мужу три котлеты, мне две» — запишутся твои две. Упавшее и пролитое — тоже не записывается.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2006"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "Other people's servings aren't logged: “gave the kids…”, “my child ate…”, “three patties for my husband”. “Three patties for my husband, two for me” — your two are logged. Dropped or spilled food isn't logged either.",
+   "de": "Fremde Portionen werden nicht eingetragen: „den Kindern aufgetan…“, „das Kind hat … gegessen“, „meinem Mann drei Frikadellen“. „Meinem Mann drei Frikadellen, mir zwei“ – eingetragen werden deine zwei. Heruntergefallenes und Verschüttetes wird auch nicht eingetragen.",
+   "es": "Las raciones de otros no se anotan: «les he servido a los niños…», «el niño se ha comido…», «tres albóndigas para mi marido». «Tres albóndigas para mi marido, dos para mí»: se anotan tus dos. Lo que se cae o se derrama tampoco se anota."
+  },
+  "fix": "de: too long (266 chars vs 178 in Russian) — shorten"
+ },
+ {
+  "key": "meal.zamer_na_etot_den_uzhe_2",
+  "ru": "Замер на этот день уже есть — дополняю его: чего нет в сообщении, не трогаю. Изменилось — покажу, сколько было. Под записью — «Отменить».",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2049"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "There's already a measurement for this day — I add to it: what isn't in the message stays untouched. If something changed, I'll show what it was. Below the entry — “Undo”.",
+   "de": "Für diesen Tag gibt es schon eine Messung – ich ergänze sie: Was nicht in der Nachricht steht, bleibt unverändert. Hat sich etwas geändert, zeige ich den alten Wert. Unter dem Eintrag – „Rückgängig“.",
+   "es": "Ya hay una medición de este día: la completo; lo que no está en el mensaje no lo toco. Si algo cambia, mostraré el valor anterior. Debajo de la entrada, «Deshacer»."
+  },
+  "fix": "de: too long (199 chars vs 137 in Russian) — shorten"
+ },
+ {
   "key": "meal.net_v_biblioteke_katalog_bls",
   "ru": "Нет в библиотеке. Каталог BLS здесь не открылся — он на сайте",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:4241"
+   "meal-34/index.html:4242"
   ],
   "kind": [
    "js"
@@ -969,7 +1197,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:4895"
+   "meal-34/index.html:4896"
   ],
   "kind": [
    "js"
@@ -992,7 +1220,7 @@
    "sport"
   ],
   "where": [
-   "meal-34/index.html:5492",
+   "meal-34/index.html:5493",
    "sport-46/sport/src/catalog-groups.js:32",
    "sport-46/sport/src/exercise-context.js:90"
   ],
@@ -1055,28 +1283,6 @@
    "es": "Ingredientes del suplemento (instantánea JSON)"
   },
   "fix": "es: too long (46 chars vs 28 in Russian) — shorten"
- },
- {
-  "key": "common.eta_versiya_sostava_novee_redaktora",
-  "ru": "Эта версия состава новее редактора. Обнови Happy Meal.",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "shared/meal-products-model.js:91 (meal)"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "call Error(), in fromFood"
-  ],
-  "prev": {
-   "en": "This nutrient data version is newer than the editor. Update Happy Meal.",
-   "de": "Diese Version der Nährwerte ist neuer als der Editor. Aktualisiere Happy Meal.",
-   "es": "Esta versión de la composición es más nueva que el editor. Actualiza Happy Meal."
-  },
-  "fix": "es: too long (80 chars vs 54 in Russian) — shorten"
  },
  {
   "key": "meal.transzhiry_polienovye_vsego",
@@ -1165,28 +1371,6 @@
    "es": "No se ha encontrado la medida de la toma en los ingredientes"
   },
   "fix": "es: too long (60 chars vs 32 in Russian) — shorten"
- },
- {
-  "key": "meal.priem_zapisan_sostav_sokhranen_snimkom",
-  "ru": "Приём записан. Состав сохранён снимком.",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/supplements.js:99"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "call notify(), in log"
-  ],
-  "prev": {
-   "en": "Intake logged. Ingredients saved as a snapshot.",
-   "de": "Einnahme eingetragen. Zutaten als Momentaufnahme gespeichert.",
-   "es": "Toma anotada. Ingredientes guardados como instantánea."
-  },
-  "fix": "de: too long (61 chars vs 39 in Russian) — shorten"
  },
  {
   "key": "meal.sokhranennyy_variant_dobavki_ne_nayden",
@@ -1349,6 +1533,50 @@
    "es": "Selecciona los días de la semana."
   },
   "fix": "es: too long (33 chars vs 18 in Russian) — shorten"
+ },
+ {
+  "key": "sport.ves_kazhdoy_ganteli_ne_summa_2",
+  "ru": "Вес каждой гантели, не сумма",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/strong-native-core.js:90"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop per_hand, in planNativeImport"
+  ],
+  "prev": {
+   "en": "Weight of each dumbbell, not the total",
+   "de": "Gewicht jeder Kurzhantel, nicht die Summe",
+   "es": "Peso de cada mancuerna, no la suma"
+  },
+  "fix": "de: too long (41 chars vs 28 in Russian) — shorten"
+ },
+ {
+  "key": "sport.nyneshniy_dnevnik_sokhranen_vne_sayta",
+  "ru": "Нынешний дневник сохранён вне сайта",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/strong-native-ui.js:38"
+  ],
+  "kind": [
+   "label"
+  ],
+  "ctx": [
+   "set target.innerHTML, in sportStrongBuildPreview"
+  ],
+  "prev": {
+   "en": "Current diary is saved outside the site",
+   "de": "Aktuelles Tagebuch ist außerhalb der Website gesichert",
+   "es": "El diario actual está guardado fuera del sitio"
+  },
+  "fix": "de: too long (54 chars vs 35 in Russian) — shorten"
  },
  {
   "key": "sport.zaplyv",

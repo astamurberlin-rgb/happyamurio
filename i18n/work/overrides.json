@@ -34,5 +34,30 @@
   "ru": "Заплыв",
   "de": "Schwimmabschnitt",
   "why": "glossary term kept for consistency (shortened variant reverted)"
+ },
+ "common.nastroyki": {
+  "ru": "Настройки",
+  "de": "Optionen",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+ },
+ "day.svyazi": {
+  "ru": "Связи",
+  "de": "Bezüge",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+ },
+ "meal.sborniki": {
+  "ru": "Сборники",
+  "de": "Sammlung",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+ },
+ "common.ne_ukazan_2": {
+  "ru": "Не указан",
+  "de": "k. A.",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+ },
+ "common.trenirovki": {
+  "ru": "Тренировки",
+  "es": "Entrenos",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
  }
 }
