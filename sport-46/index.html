@@ -264,6 +264,7 @@
   --happy-size-avatar:80px;
   --happy-size-text-button-zone:44px;
   --happy-size-chat-bubble-max:86%;
+  --happy-size-chat-bubble-wide:96%;
   --happy-size-chat-control:44px;
   --happy-size-chat-field-max:126px;
   --happy-size-typing-dot:7px;
@@ -6156,9 +6157,9 @@ async function downloadData(){
   }catch(e){toast(e.name==='AbortError'?'Сохранение отменено':e.message)}
 }
 const sportTransferProfile=renderProfile;
-renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.12">${sportVersionFooter()}</footer>`};
+renderProfile=function(){return sportTransferProfile().replace('__HAPPY_SPORT_BACKUP__',`<div class="happy-card"><div class="happy-actions"><button class="happy-button" data-action="export">Выгрузить дневник</button></div><p class="happy-note">Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.</p></div>`)+`<div class="happy-card"><button class="happy-button" style="width:100%;text-align:left;display:block" data-action="release-history"><b>История обновлений</b><small style="display:block;font-size:14px;opacity:.75;margin-top:6px">Что нового в Happy Sport · версии и изменения</small></button></div><footer class="app-version happy-version" data-app-version="46.13">${sportVersionFooter()}</footer>`};
 // Update 38.3: version line comes from the shared release-notes module (date, time, author of the latest entry); plain label if the module is absent.
-function sportVersionFooter(){const label='Happy Sport · Update 46.12';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
+function sportVersionFooter(){const label='Happy Sport · Update 46.13';try{return HappyReleaseNotes.footer(sportReleases,label)}catch(e){return '<div>'+label+'</div>'}}
 
 /* One set at a time, shared by exercise settings and workout templates. */
 const setPlanDrafts=new Map();let setPlanSerial=0;
@@ -7584,7 +7585,8 @@ const SportTaps=(()=>{
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Add newest releases first; also update the daily briefing. */
-const sportReleases=[{"version": "46.12", "date": "2026-12-04", "time": "22:20", "author": "Claude", "changes": ["Клавиатура ведёт себя одинаково на всех экранах и страницах: экран уходит под неё, поле поднимается над ней. Теперь так же в замерах тела, целях и профиле."]},
+const sportReleases=[{"version": "46.13", "date": "2026-12-05", "time": "17:40", "author": "Claude", "changes": ["«Инструкции»: техника шаг за шагом теперь у 125 упражнений вместо 14 — гантели и гири, тренажёры, блоки и ленты, без оборудования, с опорой и перекладиной, растяжка, гимнастика.", "Приседание со штангой на спине: техника расписана подробнее.", "Из источников техники убрана программа NSCA TSAC."]},
+ {"version": "46.12", "date": "2026-12-04", "time": "22:20", "author": "Claude", "changes": ["Клавиатура ведёт себя одинаково на всех экранах и страницах: экран уходит под неё, поле поднимается над ней. Теперь так же в замерах тела, целях и профиле."]},
  {"version": "46.11", "date": "2026-12-04", "time": "17:10", "author": "Claude", "changes": ["Клавиатура: если листаешь страницу пальцем при открытой клавиатуре, лист тренировки не прыгает."]},
  {"version": "46.10", "date": "2026-12-04", "author": "Claude", "changes": ["Карточка упражнения открывается на весь экран, как отдельная страница: без скруглённых углов, шапка с названием и вкладками листается вместе со всем.", "«Инструкции»: ролик упражнения во всю ширину (вертикальный — крупно, в окне 3:4) с подписью Your Move, под ним техника шаг за шагом линией с кружками, как в Журнале, — с источником у каждого шага, потом дыхание, ошибки, безопасность и список источников.", "Ролики пока у восьми упражнений, техника — у упражнений со штангой; у остальных прежнее описание."]},
  {"version": "46.9", "date": "2026-12-04", "author": "Claude", "changes": ["Виджет калорий на главной насыщеннее: стекло тоньше, цвет фона под ним сочнее, белый текст читается лучше."]},
