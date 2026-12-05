@@ -1,0 +1,37 @@
+# Проверки Sport (05.12.2026, по слову Астамура). Те же проверки, что исполнитель запускает руками
+# (npm --prefix sport-NN/sport run check), идут около двух секунд. Главное в них: страница Sport в папке выпуска —
+# ровно то, что сборка даёт из исходников сейчас. Так ручную правку страницы и забытую пересборку нельзя пропустить случайно.
+# Срабатывает, когда меняется Sport или то, что сборка встраивает в его страницу. Ничего не правит и не пишет в репозиторий.
+# Долгие сценарии в браузере сюда не входят: их запускает исполнитель.
+name: Проверки Sport
+on:
+  push:
+    paths:
+      - 'sport-*/**'
+      - 'assets/exercise-library/**'
+      - 'assets/exercise-media/**'
+      - 'assets/sport-icons/**'
+      - 'shared/apps.json'
+      - '.github/workflows/check-sport.yml'
+  pull_request:
+    paths:
+      - 'sport-*/**'
+      - 'assets/exercise-library/**'
+      - 'assets/exercise-media/**'
+      - 'assets/sport-icons/**'
+      - 'shared/apps.json'
+      - '.github/workflows/check-sport.yml'
+permissions:
+  contents: read
+jobs:
+  sport:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Проверки текущего выпуска Sport
+        run: |
+          sport=$(node -e "console.log(require('./shared/apps.json').sport.entry.split('/')[0])")
+          npm --prefix "$sport/sport" run check
