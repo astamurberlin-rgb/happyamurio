@@ -36,8 +36,8 @@
   },
   {
    "path": "technique.json",
-   "size": 302542,
-   "sha256": "0b0b59d788d4dc1c798b3ad6a04c6272c49e2936dae0d53586094e412a9549dd"
+   "size": 302537,
+   "sha256": "60fab8c1d9ab83660c42cbf209f73d893390558a5f9e6ad3c3e85d766119f46d"
   }
  ],
  "rules": "ids are stable and never removed or renamed; technique items are keyed by exercise id; every technique point carries a tag (Н/М/З/Т) and source keys"
