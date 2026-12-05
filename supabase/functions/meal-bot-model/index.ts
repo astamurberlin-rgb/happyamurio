@@ -37,6 +37,8 @@ const WEB_SYSTEM = `Ты помощник приложения Happy Meal: ед�
 Ссылки в текст не вставляй: приложение покажет источники само.`;
 // Голос Google (05.12.2026, «давай оба» Астамура): mode "tts" — текст ответа → mp3, голос Chirp 3 HD. Ключ — только в секрете
 // функции GOOGLE_TTS_KEY. Не больше 400 знаков за раз и 30 000 в день (бесплатно у Google 1 млн в месяц).
+// Озвученное запоминается (ai_shared.meal_tts_cache, 06.12.2026, «да» Астамура): повтор фразы к Google не идёт;
+// batch — дежурные фразы разом для копии.
 const TTS_MAX = 400;
 const TTS_PER_DAY = 30000;
 const TTS_VOICES = new Set(["Aoede", "Kore", "Leda", "Charon", "Puck", "Orus"]);
@@ -208,14 +210,18 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
     limit: WEB_PER_DAY, cost_usd: Number(cost.toFixed(6)), ms_model: Date.now() - t0, stop, logged });
 }
 
-async function tts(b: any, reply: (d: unknown, s?: number) => Response) {
-  const gkey = Deno.env.get("GOOGLE_TTS_KEY");
-  if (!gkey) return reply({ error: "no_tts_key" }, 501);
-  const text = clean(b.text, TTS_MAX);
+async function sha(t: string) {
+  const d = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)));
+  return Array.from(d, (x) => x.toString(16).padStart(2, "0")).join("");
+}
+
+/* один текст → mp3 base64. Сначала кэш озвученного (ai_shared.meal_tts_cache): повтор фразы к Google не идёт и в дневной счётчик не входит (06.12.2026) */
+async function say(gkey: string, text: string, voice: string): Promise<{ audio?: string; cached?: boolean; err?: any }> {
+  const k = await sha(voice + "|" + text);
+  try { const a = await rpc("meal_tts_cache_get", { k }); if (typeof a === "string" && a) return { audio: a, cached: true }; } catch { /* кэш недоступен — идём к Google */ }
   let today = 0;
-  try { today = Number(await rpc("meal_tts_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
-  if (today + text.length > TTS_PER_DAY) return reply({ error: "tts_limit", today }, 429);
-  const voice = TTS_VOICES.has(b.voice) ? b.voice : "Aoede";
+  try { today = Number(await rpc("meal_tts_today", {})) || 0; } catch { return { err: { error: "journal_unreachable", s: 503 } }; }
+  if (today + text.length > TTS_PER_DAY) return { err: { error: "tts_limit", today, s: 429 } };
   let r: Response;
   try {
     r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(gkey)}`, {
@@ -223,11 +229,30 @@ async function tts(b: any, reply: (d: unknown, s?: number) => Response) {
       body: JSON.stringify({ input: { text }, voice: { languageCode: "ru-RU", name: `ru-RU-Chirp3-HD-${voice}` }, audioConfig: { audioEncoding: "MP3" } }),
       signal: AbortSignal.timeout(15000),
     });
-  } catch { return reply({ error: "tts_unreachable" }, 502); }
+  } catch { return { err: { error: "tts_unreachable", s: 502 } }; }
   const data = await r.json().catch(() => null);
-  if (!r.ok || !data?.audioContent) return reply({ error: "tts", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);
-  try { today = Number(await rpc("meal_tts_add", { n: text.length })) || today; } catch { /* счётчик не записался — звук всё равно отдаём */ }
-  return reply({ ok: true, audio: data.audioContent, voice, chars: text.length, today, limit: TTS_PER_DAY });
+  if (!r.ok || !data?.audioContent) return { err: { error: "tts", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null, s: 502 } };
+  try { await rpc("meal_tts_add", { n: text.length }); } catch { /* счётчик не записался — звук всё равно отдаём */ }
+  try { await rpc("meal_tts_cache_put", { k, v: voice, t: text, a: data.audioContent }); } catch { /* не запомнили — не беда */ }
+  return { audio: data.audioContent };
+}
+
+async function tts(b: any, reply: (d: unknown, s?: number) => Response) {
+  const gkey = Deno.env.get("GOOGLE_TTS_KEY");
+  if (!gkey) return reply({ error: "no_tts_key" }, 501);
+  const voice = TTS_VOICES.has(b.voice) ? b.voice : "Aoede";
+  if (Array.isArray(b.batch)) {   // дежурные фразы разом: копия берёт их при загрузке, почти всегда из кэша
+    const out: Record<string, string> = {};
+    for (const t0 of b.batch.slice(0, 60)) {
+      const t = clean(t0, 120); if (!t) continue;
+      const r = await say(gkey, t, voice); if (r.audio) out[t] = r.audio; else if (r.err?.error === "tts_limit") break;
+    }
+    return reply({ ok: true, voice, audios: out });
+  }
+  const text = clean(b.text, TTS_MAX);
+  const r = await say(gkey, text, voice);
+  if (!r.audio) { const { s, ...e } = r.err ?? { error: "tts", s: 502 }; return reply(e, s); }
+  return reply({ ok: true, audio: r.audio, voice, chars: text.length, cached: !!r.cached });
 }
 
 Deno.serve(async (req) => {
