@@ -1486,6 +1486,17 @@
     return false;
   }
 
+  /* Не по теме (Астамур, 05.12.2026): короткий ответ без записи. «Не ко мне», «о боте» и «пока не умею» — разные. */
+  function offTopic(answer) {
+    const W = DayScaleWords.offTopic;
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    const rule = W.rules.find(r => r.re.test(spoken));
+    if (!rule) return false;
+    const box = bubble(W.say[rule.kind]);
+    if (rule.kind === 'about') button(box, 'Примеры фраз', () => go('day-chat-rules'));
+    return true;
+  }
+
   /* Еду ведёт Meal, тренировки — Sport (Астамур, 04.12.2026): бот не пишет их в Day, а говорит, куда идти,
      и даёт кнопку «Открыть». Своё человека во фразе (тег, счётчик, шкала, подпись) главнее — фраза идёт дальше. */
   function openApp(box, app) {
@@ -2394,6 +2405,7 @@
     }
     if (!chosen) {
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (counterAdd(answer)) return; } catch (e) { bubble(e.message); return; }
