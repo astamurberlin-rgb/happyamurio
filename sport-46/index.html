@@ -12646,15 +12646,20 @@ function remember(chosen){try{chosen?root.localStorage.setItem(CACHE,chosen):roo
 function compile(d){
  const tpl=[];
  for(const [ru,out] of d.tpl||[]){
-  const parts=ru.split(/(\{[^{}]*\})/),names=[];let re='^',longest='';
-  for(const p of parts){
-   if(/^\{[^{}]*\}$/.test(p)){names.push(p);re+='([\\s\\S]+?)'}
+  // подстановка сразу за русской буквой («подход{x2}», «стал{p}») — русское окончание: ловим 0–3 буквы,
+  // в переводе её нет или она станет окончанием множественного числа (ending); перед буквой («{n}к») — не берём
+  if(/\}[A-Za-zА-Яа-яЁё]/.test(ru))continue;
+  const parts=ru.split(/(\{[^{}]*\})/),names=[],ends=new Set();let re='^',longest='';
+  parts.forEach((p,i)=>{
+   if(/^\{[^{}]*\}$/.test(p)){
+    names.push(p);
+    if(i>0&&/[А-Яа-яЁё]$/.test(parts[i-1])){ends.add(p);re+='([а-яё]{0,3})'}else re+='([\\s\\S]+?)';
+   }
    else{re+=p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');if(p.length>longest.length)longest=p}
-  }
-  // шаблон без русского «якоря» хотя бы из трёх букв ловил бы что угодно («{x} на {y}» превращал «на» внутри любой фразы);
-  // подстановка, приклеенная к букве («стал{p}», «{n}к»), — русское окончание или сокращение: такие шаблоны не берём
-  if((longest.match(/[А-Яа-яЁё]/g)||[]).length<3||/[A-Za-zА-Яа-яЁё]\{|\}[A-Za-zА-Яа-яЁё]/.test(ru))continue;
-  tpl.push({re:new RegExp(re+'$'),names,out,longest});
+  });
+  // шаблон без русского «якоря» хотя бы из трёх букв ловил бы что угодно («{x} на {y}» превращал «на» внутри любой фразы)
+  if((longest.match(/[А-Яа-яЁё]/g)||[]).length<3)continue;
+  tpl.push({re:new RegExp(re+'$'),names,ends,out,longest});
  }
  tpl.sort((a,b)=>b.longest.length-a.longest.length);
  return {exact:new Map(Object.entries(d.exact||{})),tpl};
@@ -12671,7 +12676,9 @@ function fromTemplate(text){
   const m=t.re.exec(text);if(!m)continue;
   let out=t.out;
   t.names.forEach((name,i)=>{
-   let v=m[i+1];if(CYR.test(v)){const x=tr(norm(v));if(x!==null)v=x}
+   let v=m[i+1];
+   if(t.ends.has(name))v=v&&lang!=='de'?'s':'';   // русское окончание: в английском и испанском множественное — «s»
+   else if(CYR.test(v)){const x=tr(norm(v));if(x!==null)v=x}
    out=out.split(name).join(v);
   });
   return out;
@@ -12687,9 +12694,30 @@ function fromParts(text){
  }
  return null;
 }
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const SHORT=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+function fromDate(text){
+ const m=/^(\d{1,2}) ([а-яё]+)\.?(?: (\d{4}))?$/.exec(text);if(!m)return null;
+ let mon=MONTHS.indexOf(m[2]),style='long';
+ if(mon<0){mon=SHORT.findIndex(s=>m[2].startsWith(s)&&m[2].length<=4);style='short'}
+ if(mon<0)return null;
+ const y=m[3]?+m[3]:2000,o={day:'numeric',month:style};if(m[3])o.year='numeric';
+ try{return new Intl.DateTimeFormat(lang,o).format(new Date(Date.UTC(y,mon,+m[1],12)))}catch(e){return null}
+}
+/* у числа не 1 в английском, немецком и испанском — множественное: «3 подхода» → форма «подходов» */
+function many(word){
+ const w=word.toLowerCase(),stem=w.slice(0,-1),list=[stem+'ов',stem+'ей',stem+'ев',stem+'й',stem+'ь',stem,w.slice(0,-2)+'ок',w.slice(0,-2)+'ек'];
+ for(const c of list)if(c!==w&&dict.exact.has(c))return dict.exact.get(c);
+ return null;
+}
 function fromNumber(text){
+ const d=fromDate(text);if(d)return d;
  let m=/^([−+\-]?\d[\d\s.,:]*)\s*(\S[\s\S]*)$/.exec(text);
- if(m&&CYR.test(m[2])){const x=tr(norm(m[2]));if(x!==null)return m[1].trim()+(/^[%°]/.test(x)?'':' ')+x}
+ if(m&&CYR.test(m[2])){
+  const n=parseFloat(m[1].replace(/\s/g,'').replace(',','.')),w=norm(m[2]);
+  const x=(n!==1&&/^[а-яё]+[аяиы]$/i.test(w)&&many(w))||tr(w);
+  if(x!==null)return m[1].trim()+(/^[%°]/.test(x)?'':' ')+x;
+ }
  m=/^([\s\S]*\S)\s+([−+\-]?\d[\d.,:]*)$/.exec(text);
  if(m&&CYR.test(m[1])){const x=tr(norm(m[1]));if(x!==null)return x+' '+m[2]}
  return null;
@@ -12708,9 +12736,11 @@ function tr(text){
  memo.set(text,null);   // защита от круга
  let out=dict.exact.has(text)?dict.exact.get(text):null;
  if(out===null)out=caseless(text);
- if(out===null)out=fromTemplate(text);
+ // «3 подхода · 10 повт.» — сначала по частям, чтобы число осталось со своим словом;
+ // «3 подхода» — число и слово из словаря надёжнее шаблона «{n} подхода» (там это мог быть «подход номер n»)
  if(out===null)out=fromParts(text);
  if(out===null)out=fromNumber(text);
+ if(out===null)out=fromTemplate(text);
  memo.set(text,out);
  return out;
 }
@@ -12763,7 +12793,9 @@ function doInline(el){
  if(rec&&el.innerHTML===rec.out)return true;
  if(lang==='ru')return false;
  const f=inlineForm(el);if(!f||!f.hasTag||!f.hasText)return false;
- const x=tr(norm(f.s));if(x===null)return false;
+ // абзац с тегами — только точная строка словаря: шаблон с подстановками мог бы переставить теги и числа;
+ // нет точной — переводим кусочки текста по одному, как обычно
+ const k=norm(f.s),x=dict.exact.has(k)?dict.exact.get(k):null;if(x===null)return false;
  const before=el.innerHTML;el.innerHTML=x;inlines.set(el,{ru:before,out:el.innerHTML});
  return true;
 }
