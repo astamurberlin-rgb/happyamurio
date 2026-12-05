@@ -78,6 +78,8 @@
       "name": "happy-i18n.js",
       "reference": "shared/happy-i18n.js",
       "apps": [
+        "day",
+        "meal",
         "sport"
       ]
     },
