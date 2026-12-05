@@ -147,6 +147,15 @@ if __name__ == "__main__":
         reqs = make(strings, "t")
         write(f"{WORK}/translate.requests.jsonl", reqs)
         json.dump({s["key"]: [s["_req"], s["_id"]] for s in strings}, open(f"{WORK}/translate.map.json", "w"), ensure_ascii=False)
+    elif what == "gap":
+        # строки без перевода (новые или найденные позже): переводятся тем же запросом, что и основной пакет
+        stage = sys.argv[2]
+        done = set(json.load(open("i18n/en.json", encoding="utf-8")))
+        todo = [s for s in strings if s["key"] not in done]
+        reqs = make(todo, "g", max_items=60, max_chars=4000, reserve=12000)
+        write(f"{WORK}/{stage}.requests.jsonl", reqs)
+        json.dump({s["key"]: [s["_req"], s["_id"]] for s in todo}, open(f"{WORK}/{stage}.map.json", "w"), ensure_ascii=False)
+        print("новых строк", len(todo))
     elif what == "fix":
         todo = json.load(open(f"{WORK}/fix.todo.json", encoding="utf-8"))  # [{key, ru, where…, fix}]
         stage = sys.argv[2] if len(sys.argv) > 2 else "fix"

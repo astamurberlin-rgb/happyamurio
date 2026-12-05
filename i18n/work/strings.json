@@ -321,10 +321,10 @@
    "shared/happy-measurements.js:429 (day, meal, sport)",
    "day-62/tap-swipe.js:21",
    "day-62/tap-swipe.js:29",
-   "meal-34/bot.js:3519",
-   "meal-34/bot.js:5593",
-   "meal-34/bot.js:5604",
-   "meal-34/bot.js:5698",
+   "meal-34/bot.js:3520",
+   "meal-34/bot.js:5594",
+   "meal-34/bot.js:5605",
+   "meal-34/bot.js:5699",
    "meal-34/index.html:2332",
    "meal-34/index.html:3695",
    "meal-34/meal-periods.js:256",
@@ -444,12 +444,12 @@
    "shared/happy-goals.js:422 (day, meal, sport)",
    "meal-34/bot.js:1383",
    "meal-34/bot.js:1621",
-   "meal-34/bot.js:3697",
-   "meal-34/bot.js:4491",
-   "meal-34/bot.js:4561",
-   "meal-34/bot.js:5063",
-   "meal-34/bot.js:5105",
-   "meal-34/bot.js:5711",
+   "meal-34/bot.js:3698",
+   "meal-34/bot.js:4492",
+   "meal-34/bot.js:4562",
+   "meal-34/bot.js:5064",
+   "meal-34/bot.js:5106",
+   "meal-34/bot.js:5712",
    "meal-34/catalog-offline.js:32",
    "meal-34/meal-fast.js:275",
    "meal-34/user-products.js:62"
@@ -1083,9 +1083,9 @@
    "shared/happy-goals.js:310 (day, meal, sport)",
    "shared/happy-goals.js:415 (day, meal, sport)",
    "shared/happy-measurements.js:364 (day, meal, sport)",
-   "shared/happy-person.js:198 (day, meal, sport)",
-   "shared/happy-person.js:253 (day, meal, sport)",
-   "shared/happy-person.js:286 (day, meal, sport)",
+   "shared/happy-person.js:205 (day, meal, sport)",
+   "shared/happy-person.js:261 (day, meal, sport)",
+   "shared/happy-person.js:294 (day, meal, sport)",
    "shared/happy-screens.js:237 (day, meal, sport)",
    "shared/happy-welcome.js:82 (day, meal, sport)",
    "shared/happy-welcome.js:116 (day, meal, sport)",
@@ -1108,7 +1108,7 @@
    "meal-34/index.html:2224",
    "meal-34/index.html:4318",
    "meal-34/index.html:4757",
-   "meal-34/index.html:6955",
+   "meal-34/index.html:6969",
    "meal-34/meal-periods.js:271",
    "meal-34/meal-periods.js:332",
    "meal-34/meal-periods.js:364",
@@ -1513,8 +1513,8 @@
    "day-62/day-bot/chat.js:693",
    "day-62/day-bot/chat.js:765",
    "day-62/day-bot/text.js:92",
-   "meal-34/bot.js:2590",
-   "meal-34/bot.js:3347",
+   "meal-34/bot.js:2591",
+   "meal-34/bot.js:3348",
    "sport-46/sport/src/sport-journal.js:2"
   ],
   "kind": [
@@ -1541,9 +1541,9 @@
    "day-62/index.html:3909",
    "day-62/index.html:3938",
    "shared/happy-period.js:50 (day, meal, sport)",
-   "meal-34/bot.js:2440",
-   "meal-34/bot.js:2590",
-   "meal-34/bot.js:3347",
+   "meal-34/bot.js:2443",
+   "meal-34/bot.js:2591",
+   "meal-34/bot.js:3348",
    "sport-46/sport/src/sport-journal.js:2"
   ],
   "kind": [
@@ -1629,9 +1629,9 @@
    "day-62/day-bot/chat.js:437",
    "day-62/day-bot/chat.js:1066",
    "day-62/day-bot/chat.js:1075",
-   "meal-34/bot.js:3337",
-   "meal-34/bot.js:4638",
-   "meal-34/bot.js:5600",
+   "meal-34/bot.js:3338",
+   "meal-34/bot.js:4639",
+   "meal-34/bot.js:5601",
    "meal-34/meal-fast.js:214"
   ],
   "kind": [
@@ -2296,7 +2296,7 @@
    "day-62/index.html:4066",
    "day-62/index.html:4141",
    "day-62/index.html:4349",
-   "meal-34/bot.js:3362"
+   "meal-34/bot.js:3363"
   ],
   "kind": [
    "js"
@@ -3082,13 +3082,13 @@
   "where": [
    "day-62/day-bot/chat.js:1066",
    "day-62/day-bot/chat.js:1075",
-   "meal-34/bot.js:2348",
-   "meal-34/bot.js:2628",
-   "meal-34/bot.js:3339",
-   "meal-34/bot.js:3341",
-   "meal-34/bot.js:3453",
+   "meal-34/bot.js:2351",
+   "meal-34/bot.js:2629",
+   "meal-34/bot.js:3340",
+   "meal-34/bot.js:3342",
    "meal-34/bot.js:3454",
-   "meal-34/bot.js:5017",
+   "meal-34/bot.js:3455",
+   "meal-34/bot.js:5018",
    "meal-34/meal-fast.js:209"
   ],
   "kind": [
@@ -4026,7 +4026,7 @@
   ],
   "where": [
    "day-62/day-bot/quantity.js:62",
-   "meal-34/bot.js:3376"
+   "meal-34/bot.js:3377"
   ],
   "kind": [
    "js"
@@ -4046,7 +4046,7 @@
   "where": [
    "day-62/day-bot/quantity.js:67",
    "day-62/day-bot/quantity.js:268",
-   "meal-34/index.html:5825"
+   "meal-34/index.html:5838"
   ],
   "kind": [
    "js"
@@ -4450,7 +4450,7 @@
    "day-62/index.html:4066",
    "day-62/index.html:4141",
    "day-62/index.html:4349",
-   "meal-34/bot.js:4185"
+   "meal-34/bot.js:4186"
   ],
   "kind": [
    "js"
@@ -4473,7 +4473,7 @@
    "day-62/index.html:4066",
    "day-62/index.html:4141",
    "day-62/index.html:4349",
-   "meal-34/bot.js:3362"
+   "meal-34/bot.js:3363"
   ],
   "kind": [
    "js"
@@ -4576,8 +4576,8 @@
   ],
   "where": [
    "day-62/day-bot/text.js:162",
-   "meal-34/index.html:5482",
-   "meal-34/index.html:5668"
+   "meal-34/index.html:5492",
+   "meal-34/index.html:5681"
   ],
   "kind": [
    "js",
@@ -5196,7 +5196,7 @@
    "shared/happy-goals.js:231 (day, meal, sport)",
    "shared/happy-goals.js:415 (day, meal, sport)",
    "shared/happy-measurements.js:365 (day, meal, sport)",
-   "shared/happy-person.js:198 (day, meal, sport)",
+   "shared/happy-person.js:205 (day, meal, sport)",
    "shared/happy-screens.js:236 (day, meal, sport)",
    "meal-34/bot-own-product.js:207",
    "meal-34/bot-steps.js:100",
@@ -7258,7 +7258,7 @@
    "meal-34/index.html:3711",
    "meal-34/index.html:3720",
    "meal-34/index.html:4244",
-   "meal-34/index.html:5482",
+   "meal-34/index.html:5492",
    "sport-46/sport/src/app.js:47",
    "sport-46/sport/src/audit-simplify.css:107",
    "sport-46/sport/src/delete-rules.js:33",
@@ -7545,7 +7545,7 @@
   ],
   "where": [
    "day-62/diary-wave.js:47",
-   "meal-34/bot.js:3527"
+   "meal-34/bot.js:3528"
   ],
   "kind": [
    "span",
@@ -7690,7 +7690,7 @@
   "where": [
    "day-62/diary.js:66",
    "day-62/diary.js:71",
-   "shared/happy-person.js:180 (day, meal, sport)"
+   "shared/happy-person.js:185 (day, meal, sport)"
   ],
   "kind": [
    "div[aria-label]",
@@ -8311,7 +8311,7 @@
    "meal-34/index.html:1698",
    "meal-34/index.html:1709",
    "meal-34/index.html:1732",
-   "meal-34/index.html:5922",
+   "meal-34/index.html:5935",
    "meal-34/report.js:150",
    "meal-34/supplements.js:55",
    "meal-34/supplements.js:92",
@@ -8557,7 +8557,7 @@
    "day-62/energy-widget.js:119",
    "day-62/energy-widget.js:136",
    "meal-34/index.html:3349",
-   "meal-34/index.html:5959",
+   "meal-34/index.html:5972",
    "sport-46/sport/src/energy-widget.js:125",
    "sport-46/sport/src/energy-widget.js:154"
   ],
@@ -8642,14 +8642,14 @@
    "day-62/energy-widget.js:135",
    "meal-34/bot-own-product.js:134",
    "meal-34/bot-own-product.js:183",
-   "meal-34/bot.js:2328",
-   "meal-34/bot.js:2500",
-   "meal-34/bot.js:2561",
-   "meal-34/bot.js:2602",
-   "meal-34/bot.js:2629",
-   "meal-34/bot.js:2631",
+   "meal-34/bot.js:2331",
+   "meal-34/bot.js:2503",
+   "meal-34/bot.js:2562",
+   "meal-34/bot.js:2603",
+   "meal-34/bot.js:2630",
+   "meal-34/bot.js:2632",
    "meal-34/index.html:3357",
-   "meal-34/index.html:5693",
+   "meal-34/index.html:5706",
    "meal-34/report.js:6",
    "meal-34/report.js:195",
    "shared/meal-products-model.js:6 (meal)",
@@ -8698,26 +8698,25 @@
    "meal-34/bot.js:2007",
    "meal-34/bot.js:2314",
    "meal-34/bot.js:2320",
-   "meal-34/bot.js:2328",
-   "meal-34/bot.js:2500",
-   "meal-34/bot.js:2520",
-   "meal-34/bot.js:2561",
-   "meal-34/bot.js:2602",
-   "meal-34/bot.js:2629",
-   "meal-34/bot.js:2631",
-   "meal-34/bot.js:2908",
-   "meal-34/bot.js:3780",
-   "meal-34/bot.js:4532",
-   "meal-34/bot.js:4575",
-   "meal-34/bot.js:4587",
-   "meal-34/bot.js:5301",
-   "meal-34/bot.js:5432",
-   "meal-34/bot.js:5514",
-   "meal-34/bot.js:5538",
-   "meal-34/bot.js:5616",
-   "meal-34/bot.js:5638",
-   "meal-34/bot.js:5790",
-   "meal-34/catalog.js:207",
+   "meal-34/bot.js:2331",
+   "meal-34/bot.js:2503",
+   "meal-34/bot.js:2562",
+   "meal-34/bot.js:2603",
+   "meal-34/bot.js:2630",
+   "meal-34/bot.js:2632",
+   "meal-34/bot.js:2909",
+   "meal-34/bot.js:3781",
+   "meal-34/bot.js:4533",
+   "meal-34/bot.js:4576",
+   "meal-34/bot.js:4588",
+   "meal-34/bot.js:5302",
+   "meal-34/bot.js:5433",
+   "meal-34/bot.js:5515",
+   "meal-34/bot.js:5539",
+   "meal-34/bot.js:5617",
+   "meal-34/bot.js:5639",
+   "meal-34/bot.js:5791",
+   "meal-34/catalog.js:215",
    "meal-34/controls.js:78",
    "meal-34/counters.js:198",
    "meal-34/counters.js:221",
@@ -8742,24 +8741,24 @@
    "meal-34/index.html:4353",
    "meal-34/index.html:4378",
    "meal-34/index.html:4388",
-   "meal-34/index.html:5693",
-   "meal-34/index.html:5694",
-   "meal-34/index.html:5695",
-   "meal-34/index.html:5696",
-   "meal-34/index.html:5716",
-   "meal-34/index.html:5717",
-   "meal-34/index.html:5718",
-   "meal-34/index.html:5719",
-   "meal-34/index.html:5720",
-   "meal-34/index.html:5721",
-   "meal-34/index.html:5722",
-   "meal-34/index.html:5724",
-   "meal-34/index.html:5725",
-   "meal-34/index.html:5727",
+   "meal-34/index.html:5706",
+   "meal-34/index.html:5707",
+   "meal-34/index.html:5708",
+   "meal-34/index.html:5709",
    "meal-34/index.html:5729",
    "meal-34/index.html:5730",
-   "meal-34/index.html:5736",
+   "meal-34/index.html:5731",
+   "meal-34/index.html:5732",
+   "meal-34/index.html:5733",
+   "meal-34/index.html:5734",
+   "meal-34/index.html:5735",
    "meal-34/index.html:5737",
+   "meal-34/index.html:5738",
+   "meal-34/index.html:5740",
+   "meal-34/index.html:5742",
+   "meal-34/index.html:5743",
+   "meal-34/index.html:5749",
+   "meal-34/index.html:5750",
    "meal-34/report.js:6",
    "meal-34/report.js:7",
    "meal-34/report.js:11",
@@ -8913,15 +8912,15 @@
    "day-62/energy-widget.js:135",
    "meal-34/bot-own-product.js:134",
    "meal-34/bot-own-product.js:185",
-   "meal-34/bot.js:2328",
-   "meal-34/bot.js:2500",
-   "meal-34/bot.js:2561",
-   "meal-34/bot.js:2602",
-   "meal-34/bot.js:2629",
-   "meal-34/bot.js:2631",
+   "meal-34/bot.js:2331",
+   "meal-34/bot.js:2503",
+   "meal-34/bot.js:2562",
+   "meal-34/bot.js:2603",
+   "meal-34/bot.js:2630",
+   "meal-34/bot.js:2632",
    "meal-34/index.html:3357",
-   "meal-34/index.html:5694",
-   "meal-34/index.html:5760",
+   "meal-34/index.html:5707",
+   "meal-34/index.html:5773",
    "meal-34/report.js:6",
    "meal-34/report.js:195",
    "shared/meal-products-model.js:6 (meal)",
@@ -8949,15 +8948,15 @@
    "day-62/energy-widget.js:135",
    "meal-34/bot-own-product.js:134",
    "meal-34/bot-own-product.js:186",
-   "meal-34/bot.js:2328",
-   "meal-34/bot.js:2500",
-   "meal-34/bot.js:2561",
-   "meal-34/bot.js:2602",
-   "meal-34/bot.js:2629",
-   "meal-34/bot.js:2631",
+   "meal-34/bot.js:2331",
+   "meal-34/bot.js:2503",
+   "meal-34/bot.js:2562",
+   "meal-34/bot.js:2603",
+   "meal-34/bot.js:2630",
+   "meal-34/bot.js:2632",
    "meal-34/index.html:3358",
-   "meal-34/index.html:5695",
-   "meal-34/index.html:5761",
+   "meal-34/index.html:5708",
+   "meal-34/index.html:5774",
    "meal-34/report.js:6",
    "meal-34/report.js:195",
    "shared/meal-products-model.js:6 (meal)",
@@ -8983,13 +8982,13 @@
   ],
   "where": [
    "day-62/energy-widget.js:135",
-   "meal-34/bot.js:2328",
-   "meal-34/bot.js:2561",
-   "meal-34/bot.js:2602",
+   "meal-34/bot.js:2331",
+   "meal-34/bot.js:2562",
+   "meal-34/bot.js:2603",
    "meal-34/catalog-preview.js:6",
    "meal-34/catalog-preview.js:12",
    "meal-34/index.html:3358",
-   "meal-34/index.html:5696",
+   "meal-34/index.html:5709",
    "meal-34/report.js:7",
    "meal-34/substances.js:30",
    "sport-46/sport/src/energy-widget.js:153"
@@ -9563,7 +9562,7 @@
   "where": [
    "day-62/index.html:1529",
    "day-62/index.html:4181",
-   "shared/happy-person.js:199 (day, meal, sport)"
+   "shared/happy-person.js:206 (day, meal, sport)"
   ],
   "kind": [
    "button",
@@ -10350,16 +10349,20 @@
   "ru": "Выгрузить дневник",
   "apps": [
    "day",
-   "meal"
+   "meal",
+   "sport"
   ],
   "where": [
    "day-62/index.html:1668",
-   "meal-34/index.html:2143"
+   "meal-34/index.html:2143",
+   "sport-46/sport/src/data-transfer.js:48"
   ],
   "kind": [
    "button"
   ],
-  "ctx": []
+  "ctx": [
+   "call replace(), in renderProfile"
+  ]
  },
  {
   "key": "common.vygruzit_csv",
@@ -11134,7 +11137,7 @@
   ],
   "where": [
    "day-62/index.html:1725",
-   "shared/happy-person.js:134 (day, meal, sport)",
+   "shared/happy-person.js:139 (day, meal, sport)",
    "shared/happy-welcome.js:163 (day, meal, sport)",
    "shared/happy-welcome.js:177 (day, meal, sport)",
    "shared/happy-welcome.js:179 (day, meal, sport)",
@@ -12245,7 +12248,7 @@
    "day-62/index.html:4711",
    "day-62/index.html:4717",
    "day-62/index.html:4772",
-   "meal-34/index.html:5858",
+   "meal-34/index.html:5871",
    "sport-46/sport/src/planning.js:39",
    "sport-46/sport/src/planning.js:44"
   ],
@@ -12986,7 +12989,7 @@
   ],
   "where": [
    "day-62/index.html:2211",
-   "meal-34/bot.js:2896"
+   "meal-34/bot.js:2897"
   ],
   "kind": [
    "js"
@@ -13006,7 +13009,7 @@
   ],
   "where": [
    "day-62/index.html:2211",
-   "meal-34/bot.js:2896",
+   "meal-34/bot.js:2897",
    "sport-46/sport/src/app.js:14"
   ],
   "kind": [
@@ -13248,8 +13251,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13279,8 +13282,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13310,8 +13313,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13341,8 +13344,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13373,8 +13376,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13404,8 +13407,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13435,8 +13438,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13466,8 +13469,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13497,8 +13500,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13528,8 +13531,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13559,8 +13562,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -13590,8 +13593,8 @@
    "shared/happy-screens.js:201 (day, meal, sport)",
    "shared/release-notes.js:9 (day, meal, sport)",
    "meal-34/bot.js:1297",
-   "meal-34/bot.js:4639",
-   "meal-34/bot.js:4655",
+   "meal-34/bot.js:4640",
+   "meal-34/bot.js:4656",
    "meal-34/index.html:2361",
    "meal-34/meal-inbox.js:41",
    "meal-34/report.js:25",
@@ -14957,7 +14960,7 @@
   ],
   "where": [
    "day-62/index.html:2652",
-   "meal-34/bot.js:5390"
+   "meal-34/bot.js:5391"
   ],
   "kind": [
    "li",
@@ -15467,7 +15470,7 @@
   ],
   "where": [
    "day-62/index.html:2955",
-   "meal-34/bot.js:2896",
+   "meal-34/bot.js:2897",
    "sport-46/sport/src/planning.js:40"
   ],
   "kind": [
@@ -16902,20 +16905,19 @@
   "where": [
    "day-62/index.html:3955",
    "meal-34/bot.js:1316",
-   "meal-34/bot.js:2325",
-   "meal-34/bot.js:3455",
-   "meal-34/bot.js:4644",
-   "meal-34/bot.js:4656",
-   "meal-34/bot.js:5026",
-   "meal-34/bot.js:5165",
-   "meal-34/index.html:5479",
-   "meal-34/index.html:5956"
+   "meal-34/bot.js:2328",
+   "meal-34/bot.js:3456",
+   "meal-34/bot.js:4645",
+   "meal-34/bot.js:4657",
+   "meal-34/bot.js:5027",
+   "meal-34/bot.js:5166",
+   "meal-34/index.html:5446",
+   "meal-34/index.html:5969"
   ],
   "kind": [
    "js",
    "b",
-   "p",
-   "small"
+   "p"
   ],
   "ctx": [
    "prop sub, in jEvents",
@@ -17841,7 +17843,7 @@
   "where": [
    "day-62/index.html:4214",
    "day-62/index.html:5387",
-   "meal-34/index.html:6083"
+   "meal-34/index.html:6096"
   ],
   "kind": [
    "js"
@@ -17908,7 +17910,7 @@
   ],
   "where": [
    "day-62/index.html:4218",
-   "meal-34/index.html:5746",
+   "meal-34/index.html:5759",
    "meal-34/user-products.js:106",
    "sport-46/sport/src/exercise-history.js:25"
   ],
@@ -18096,7 +18098,7 @@
   "where": [
    "day-62/index.html:4227",
    "day-62/index.html:4244",
-   "meal-34/bot.js:2545",
+   "meal-34/bot.js:2546",
    "sport-46/sport/src/food-counters.js:55"
   ],
   "kind": [
@@ -18195,13 +18197,13 @@
    "meal-34/bot-own-product.js:134",
    "meal-34/bot-own-product.js:173",
    "meal-34/bot.js:2314",
-   "meal-34/bot.js:2328",
-   "meal-34/bot.js:2500",
-   "meal-34/bot.js:2561",
-   "meal-34/bot.js:2602",
-   "meal-34/bot.js:2629",
-   "meal-34/bot.js:2631",
-   "meal-34/bot.js:2813",
+   "meal-34/bot.js:2331",
+   "meal-34/bot.js:2503",
+   "meal-34/bot.js:2562",
+   "meal-34/bot.js:2603",
+   "meal-34/bot.js:2630",
+   "meal-34/bot.js:2632",
+   "meal-34/bot.js:2814",
    "meal-34/collections.js:105",
    "meal-34/meal-periods.js:267",
    "meal-34/report.js:6",
@@ -18290,7 +18292,7 @@
   ],
   "where": [
    "day-62/index.html:4259",
-   "meal-34/bot.js:2688"
+   "meal-34/bot.js:2689"
   ],
   "kind": [
    "js"
@@ -19101,8 +19103,8 @@
   ],
   "where": [
    "day-62/index.html:4628",
-   "meal-34/bot.js:2611",
-   "meal-34/bot.js:5053"
+   "meal-34/bot.js:2612",
+   "meal-34/bot.js:5054"
   ],
   "kind": [
    "js"
@@ -19122,7 +19124,7 @@
   ],
   "where": [
    "day-62/index.html:4628",
-   "meal-34/bot.js:2611"
+   "meal-34/bot.js:2612"
   ],
   "kind": [
    "js"
@@ -19141,7 +19143,7 @@
   ],
   "where": [
    "day-62/index.html:4628",
-   "meal-34/bot.js:2611"
+   "meal-34/bot.js:2612"
   ],
   "kind": [
    "js"
@@ -19708,7 +19710,7 @@
   "where": [
    "day-62/index.html:4800",
    "day-62/index.html:5289",
-   "meal-34/index.html:5956"
+   "meal-34/index.html:5969"
   ],
   "kind": [
    "js"
@@ -19728,7 +19730,7 @@
   ],
   "where": [
    "day-62/index.html:4827",
-   "meal-34/bot.js:2568"
+   "meal-34/bot.js:2569"
   ],
   "kind": [
    "js"
@@ -21478,7 +21480,7 @@
   ],
   "where": [
    "day-62/index.html:5376",
-   "meal-34/index.html:6073"
+   "meal-34/index.html:6086"
   ],
   "kind": [
    "js"
@@ -21497,7 +21499,7 @@
   ],
   "where": [
    "day-62/index.html:5377",
-   "meal-34/index.html:6074"
+   "meal-34/index.html:6087"
   ],
   "kind": [
    "js"
@@ -21516,7 +21518,7 @@
   ],
   "where": [
    "day-62/index.html:5378",
-   "meal-34/index.html:6075"
+   "meal-34/index.html:6088"
   ],
   "kind": [
    "js"
@@ -22507,7 +22509,7 @@
   "where": [
    "day-62/index.html:6368",
    "shared/happy-gradients.js:56 (day, meal, sport)",
-   "meal-34/index.html:6723"
+   "meal-34/index.html:6737"
   ],
   "kind": [
    "js"
@@ -22527,7 +22529,7 @@
   "where": [
    "day-62/index.html:6402",
    "shared/happy-reference-themes.js:31 (day, meal, sport)",
-   "meal-34/index.html:6757"
+   "meal-34/index.html:6771"
   ],
   "kind": [
    "js"
@@ -22547,7 +22549,7 @@
   "where": [
    "day-62/index.html:6402",
    "shared/happy-reference-themes.js:31 (day, meal, sport)",
-   "meal-34/index.html:6757"
+   "meal-34/index.html:6771"
   ],
   "kind": [
    "js"
@@ -22567,7 +22569,7 @@
   "where": [
    "day-62/index.html:6405",
    "shared/happy-reference-themes.js:34 (day, meal, sport)",
-   "meal-34/index.html:6760"
+   "meal-34/index.html:6774"
   ],
   "kind": [
    "js"
@@ -22587,7 +22589,7 @@
   "where": [
    "day-62/index.html:6405",
    "shared/happy-reference-themes.js:34 (day, meal, sport)",
-   "meal-34/index.html:6760"
+   "meal-34/index.html:6774"
   ],
   "kind": [
    "js"
@@ -22607,7 +22609,7 @@
   "where": [
    "day-62/index.html:6408",
    "shared/happy-reference-themes.js:37 (day, meal, sport)",
-   "meal-34/index.html:6763"
+   "meal-34/index.html:6777"
   ],
   "kind": [
    "js"
@@ -22627,7 +22629,7 @@
   "where": [
    "day-62/index.html:6408",
    "shared/happy-reference-themes.js:37 (day, meal, sport)",
-   "meal-34/index.html:6763"
+   "meal-34/index.html:6777"
   ],
   "kind": [
    "js"
@@ -22647,7 +22649,7 @@
   "where": [
    "day-62/index.html:6412",
    "shared/happy-reference-themes.js:41 (day, meal, sport)",
-   "meal-34/index.html:6767"
+   "meal-34/index.html:6781"
   ],
   "kind": [
    "js"
@@ -22667,7 +22669,7 @@
   "where": [
    "day-62/index.html:6412",
    "shared/happy-reference-themes.js:41 (day, meal, sport)",
-   "meal-34/index.html:6767"
+   "meal-34/index.html:6781"
   ],
   "kind": [
    "js"
@@ -22687,7 +22689,7 @@
   "where": [
    "day-62/index.html:6415",
    "shared/happy-reference-themes.js:44 (day, meal, sport)",
-   "meal-34/index.html:6770"
+   "meal-34/index.html:6784"
   ],
   "kind": [
    "js"
@@ -22707,7 +22709,7 @@
   "where": [
    "day-62/index.html:6415",
    "shared/happy-reference-themes.js:44 (day, meal, sport)",
-   "meal-34/index.html:6770"
+   "meal-34/index.html:6784"
   ],
   "kind": [
    "js"
@@ -22727,7 +22729,7 @@
   "where": [
    "day-62/index.html:6418",
    "shared/happy-reference-themes.js:47 (day, meal, sport)",
-   "meal-34/index.html:6773"
+   "meal-34/index.html:6787"
   ],
   "kind": [
    "js"
@@ -22747,7 +22749,7 @@
   "where": [
    "day-62/index.html:6418",
    "shared/happy-reference-themes.js:47 (day, meal, sport)",
-   "meal-34/index.html:6773"
+   "meal-34/index.html:6787"
   ],
   "kind": [
    "js"
@@ -22767,7 +22769,7 @@
   "where": [
    "day-62/index.html:6422",
    "shared/happy-reference-themes.js:51 (day, meal, sport)",
-   "meal-34/index.html:6777"
+   "meal-34/index.html:6791"
   ],
   "kind": [
    "js"
@@ -22787,7 +22789,7 @@
   "where": [
    "day-62/index.html:6422",
    "shared/happy-reference-themes.js:51 (day, meal, sport)",
-   "meal-34/index.html:6777"
+   "meal-34/index.html:6791"
   ],
   "kind": [
    "js"
@@ -22807,7 +22809,7 @@
   "where": [
    "day-62/index.html:6425",
    "shared/happy-reference-themes.js:54 (day, meal, sport)",
-   "meal-34/index.html:6780"
+   "meal-34/index.html:6794"
   ],
   "kind": [
    "js"
@@ -22827,7 +22829,7 @@
   "where": [
    "day-62/index.html:6425",
    "shared/happy-reference-themes.js:54 (day, meal, sport)",
-   "meal-34/index.html:6780"
+   "meal-34/index.html:6794"
   ],
   "kind": [
    "js"
@@ -22847,7 +22849,7 @@
   "where": [
    "day-62/index.html:6428",
    "shared/happy-reference-themes.js:57 (day, meal, sport)",
-   "meal-34/index.html:6783"
+   "meal-34/index.html:6797"
   ],
   "kind": [
    "js"
@@ -22867,7 +22869,7 @@
   "where": [
    "day-62/index.html:6428",
    "shared/happy-reference-themes.js:57 (day, meal, sport)",
-   "meal-34/index.html:6783"
+   "meal-34/index.html:6797"
   ],
   "kind": [
    "js"
@@ -22887,7 +22889,7 @@
   "where": [
    "day-62/index.html:6431",
    "shared/happy-reference-themes.js:60 (day, meal, sport)",
-   "meal-34/index.html:6786"
+   "meal-34/index.html:6800"
   ],
   "kind": [
    "js"
@@ -22907,7 +22909,7 @@
   "where": [
    "day-62/index.html:6431",
    "shared/happy-reference-themes.js:60 (day, meal, sport)",
-   "meal-34/index.html:6786"
+   "meal-34/index.html:6800"
   ],
   "kind": [
    "js"
@@ -22927,7 +22929,7 @@
   "where": [
    "day-62/index.html:6434",
    "shared/happy-reference-themes.js:63 (day, meal, sport)",
-   "meal-34/index.html:6789"
+   "meal-34/index.html:6803"
   ],
   "kind": [
    "js"
@@ -22947,7 +22949,7 @@
   "where": [
    "day-62/index.html:6434",
    "shared/happy-reference-themes.js:63 (day, meal, sport)",
-   "meal-34/index.html:6789"
+   "meal-34/index.html:6803"
   ],
   "kind": [
    "js"
@@ -22967,7 +22969,7 @@
   "where": [
    "day-62/index.html:6456",
    "shared/happy-reference-themes.js:85 (day, meal, sport)",
-   "meal-34/index.html:6811"
+   "meal-34/index.html:6825"
   ],
   "kind": [
    "js"
@@ -22987,7 +22989,7 @@
   "where": [
    "day-62/index.html:6457",
    "shared/happy-reference-themes.js:86 (day, meal, sport)",
-   "meal-34/index.html:6812"
+   "meal-34/index.html:6826"
   ],
   "kind": [
    "js"
@@ -23007,7 +23009,7 @@
   "where": [
    "day-62/index.html:6457",
    "shared/happy-reference-themes.js:86 (day, meal, sport)",
-   "meal-34/index.html:6812"
+   "meal-34/index.html:6826"
   ],
   "kind": [
    "js"
@@ -23027,7 +23029,7 @@
   "where": [
    "day-62/index.html:6457",
    "shared/happy-reference-themes.js:86 (day, meal, sport)",
-   "meal-34/index.html:6812"
+   "meal-34/index.html:6826"
   ],
   "kind": [
    "js"
@@ -23047,7 +23049,7 @@
   "where": [
    "day-62/index.html:6462",
    "shared/happy-reference-themes.js:91 (day, meal, sport)",
-   "meal-34/index.html:6817"
+   "meal-34/index.html:6831"
   ],
   "kind": [
    "js"
@@ -23067,7 +23069,7 @@
   "where": [
    "day-62/index.html:6464",
    "shared/happy-reference-themes.js:93 (day, meal, sport)",
-   "meal-34/index.html:6819"
+   "meal-34/index.html:6833"
   ],
   "kind": [
    "js"
@@ -23087,7 +23089,7 @@
   "where": [
    "day-62/index.html:6472",
    "shared/happy-reference-themes.js:101 (day, meal, sport)",
-   "meal-34/index.html:6827"
+   "meal-34/index.html:6841"
   ],
   "kind": [
    "js"
@@ -23110,8 +23112,8 @@
    "shared/happy-appearance.js:18 (day, meal, sport)",
    "shared/happy-appearance.js:123 (day, meal, sport)",
    "shared/happy-theme-picker.js:116 (day, meal)",
-   "meal-34/index.html:6850",
-   "meal-34/index.html:6955",
+   "meal-34/index.html:6864",
+   "meal-34/index.html:6969",
    "sport-46/sport/src/appearance-carousels.js:103"
   ],
   "kind": [
@@ -23137,8 +23139,8 @@
    "day-62/index.html:6600",
    "shared/happy-appearance.js:83 (day, meal, sport)",
    "shared/happy-appearance.js:123 (day, meal, sport)",
-   "meal-34/index.html:6915",
-   "meal-34/index.html:6955"
+   "meal-34/index.html:6929",
+   "meal-34/index.html:6969"
   ],
   "kind": [
    "js",
@@ -23160,7 +23162,7 @@
   "where": [
    "day-62/index.html:6593",
    "shared/happy-appearance.js:116 (day, meal, sport)",
-   "meal-34/index.html:6948"
+   "meal-34/index.html:6962"
   ],
   "kind": [
    "js"
@@ -23180,7 +23182,7 @@
   "where": [
    "day-62/index.html:6593",
    "shared/happy-appearance.js:116 (day, meal, sport)",
-   "meal-34/index.html:6948"
+   "meal-34/index.html:6962"
   ],
   "kind": [
    "js"
@@ -23200,7 +23202,7 @@
   "where": [
    "day-62/index.html:6600",
    "shared/happy-appearance.js:123 (day, meal, sport)",
-   "meal-34/index.html:6955"
+   "meal-34/index.html:6969"
   ],
   "kind": [
    "p"
@@ -23220,7 +23222,7 @@
   "where": [
    "day-62/index.html:6600",
    "shared/happy-appearance.js:123 (day, meal, sport)",
-   "meal-34/index.html:6955"
+   "meal-34/index.html:6969"
   ],
   "kind": [
    "legend"
@@ -23243,7 +23245,7 @@
    "shared/happy-goals.js:310 (day, meal, sport)",
    "meal-34/controls.js:41",
    "meal-34/controls.js:83",
-   "meal-34/index.html:6955"
+   "meal-34/index.html:6969"
   ],
   "kind": [
    "button",
@@ -23266,7 +23268,7 @@
   "where": [
    "day-62/index.html:6617",
    "shared/happy-appearance.js:140 (day, meal, sport)",
-   "meal-34/index.html:6972"
+   "meal-34/index.html:6986"
   ],
   "kind": [
    "js"
@@ -23286,7 +23288,7 @@
   "where": [
    "day-62/index.html:6634",
    "shared/happy-appearance.js:157 (day, meal, sport)",
-   "meal-34/index.html:6989"
+   "meal-34/index.html:7003"
   ],
   "kind": [
    "js"
@@ -24856,7 +24858,7 @@
   ],
   "where": [
    "day-62/selfcare-ui.js:843",
-   "meal-34/index.html:5956"
+   "meal-34/index.html:5969"
   ],
   "kind": [
    "js"
@@ -27496,12 +27498,12 @@
    "shared/happy-goals.js:324 (day, meal, sport)",
    "shared/happy-measurements.js:356 (day, meal, sport)",
    "shared/happy-measurements.js:394 (day, meal, sport)",
-   "shared/happy-person.js:167 (day, meal, sport)",
-   "shared/happy-person.js:194 (day, meal, sport)",
+   "shared/happy-person.js:172 (day, meal, sport)",
+   "shared/happy-person.js:201 (day, meal, sport)",
    "shared/happy-screens.js:305 (day, meal, sport)",
-   "meal-34/bot.js:4709",
-   "meal-34/bot.js:4865",
-   "meal-34/bot.js:4940",
+   "meal-34/bot.js:4710",
+   "meal-34/bot.js:4866",
+   "meal-34/bot.js:4941",
    "meal-34/index.html:2821",
    "sport-46/sport/src/app.js:47",
    "sport-46/sport/src/app.js:61",
@@ -27644,7 +27646,7 @@
   "where": [
    "shared/happy-goals.js:218 (day, meal, sport)",
    "shared/happy-goals.js:411 (day, meal, sport)",
-   "shared/happy-person.js:124 (day, meal, sport)"
+   "shared/happy-person.js:129 (day, meal, sport)"
   ],
   "kind": [
    "h1",
@@ -27780,7 +27782,7 @@
    "shared/happy-goals.js:229 (day, meal, sport)",
    "shared/happy-measurements.js:25 (day, meal, sport)",
    "shared/happy-measurements.js:30 (day, meal, sport)",
-   "shared/happy-person.js:180 (day, meal, sport)",
+   "shared/happy-person.js:185 (day, meal, sport)",
    "sport-46/sport/src/exercise-config.js:3",
    "sport-46/sport/src/exercise-config.js:6"
   ],
@@ -28150,7 +28152,7 @@
   ],
   "where": [
    "shared/happy-goals.js:322 (day, meal, sport)",
-   "shared/happy-person.js:188 (day, meal, sport)",
+   "shared/happy-person.js:193 (day, meal, sport)",
    "meal-34/bot-goals.js:126"
   ],
   "kind": [
@@ -28172,7 +28174,7 @@
   ],
   "where": [
    "shared/happy-goals.js:322 (day, meal, sport)",
-   "shared/happy-person.js:188 (day, meal, sport)",
+   "shared/happy-person.js:193 (day, meal, sport)",
    "sport-46/sport/src/exercise-config.js:140"
   ],
   "kind": [
@@ -28195,8 +28197,8 @@
   ],
   "where": [
    "shared/happy-goals.js:323 (day, meal, sport)",
-   "shared/happy-person.js:180 (day, meal, sport)",
-   "shared/happy-person.js:189 (day, meal, sport)",
+   "shared/happy-person.js:185 (day, meal, sport)",
+   "shared/happy-person.js:194 (day, meal, sport)",
    "meal-34/bot-goals.js:137"
   ],
   "kind": [
@@ -28221,11 +28223,11 @@
    "shared/happy-goals.js:323 (day, meal, sport)",
    "shared/happy-measurements.js:356 (day, meal, sport)",
    "shared/happy-measurements.js:394 (day, meal, sport)",
-   "shared/happy-person.js:168 (day, meal, sport)",
-   "shared/happy-person.js:195 (day, meal, sport)",
-   "meal-34/bot.js:4709",
-   "meal-34/bot.js:4865",
-   "meal-34/bot.js:4940"
+   "shared/happy-person.js:173 (day, meal, sport)",
+   "shared/happy-person.js:202 (day, meal, sport)",
+   "meal-34/bot.js:4710",
+   "meal-34/bot.js:4866",
+   "meal-34/bot.js:4941"
   ],
   "kind": [
    "js"
@@ -28246,7 +28248,7 @@
   ],
   "where": [
    "shared/happy-goals.js:324 (day, meal, sport)",
-   "shared/happy-person.js:191 (day, meal, sport)",
+   "shared/happy-person.js:196 (day, meal, sport)",
    "meal-34/bot-goals.js:140"
   ],
   "kind": [
@@ -28268,8 +28270,8 @@
   ],
   "where": [
    "shared/happy-goals.js:325 (day, meal, sport)",
-   "shared/happy-person.js:180 (day, meal, sport)",
-   "shared/happy-person.js:190 (day, meal, sport)",
+   "shared/happy-person.js:185 (day, meal, sport)",
+   "shared/happy-person.js:195 (day, meal, sport)",
    "meal-34/bot-goals.js:122"
   ],
   "kind": [
@@ -28292,7 +28294,7 @@
   ],
   "where": [
    "shared/happy-goals.js:325 (day, meal, sport)",
-   "shared/happy-person.js:190 (day, meal, sport)",
+   "shared/happy-person.js:195 (day, meal, sport)",
    "meal-34/bot-goals.js:123",
    "meal-34/bot-goals.js:173"
   ],
@@ -28315,7 +28317,7 @@
   ],
   "where": [
    "shared/happy-goals.js:325 (day, meal, sport)",
-   "shared/happy-person.js:190 (day, meal, sport)",
+   "shared/happy-person.js:195 (day, meal, sport)",
    "meal-34/bot-goals.js:123",
    "meal-34/bot-goals.js:173"
   ],
@@ -28393,7 +28395,8 @@
   "where": [
    "shared/happy-goals.js:334 (day, meal, sport)",
    "meal-34/bot.js:1524",
-   "meal-34/bot.js:5783",
+   "meal-34/bot.js:2326",
+   "meal-34/bot.js:5784",
    "meal-34/index.html:3228",
    "meal-34/index.html:4315",
    "meal-34/report.js:85"
@@ -28406,7 +28409,7 @@
   "ctx": [
    "return, in sh.preview",
    "call tap(), in wireSavedRows",
-   "var q, in addInstead"
+   "return, in mac"
   ]
  },
  {
@@ -30421,7 +30424,7 @@
   ],
   "where": [
    "shared/happy-measurements.js:81 (day, meal, sport)",
-   "shared/happy-person.js:82 (day, meal, sport)"
+   "shared/happy-person.js:87 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -30868,7 +30871,7 @@
   ],
   "where": [
    "shared/happy-measurements.js:372 (day, meal, sport)",
-   "shared/happy-person.js:192 (day, meal, sport)"
+   "shared/happy-person.js:197 (day, meal, sport)"
   ],
   "kind": [
    "input[aria-label]",
@@ -31702,8 +31705,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:64 (day, meal, sport)",
-   "shared/happy-person.js:299 (day, meal, sport)"
+   "shared/happy-person.js:68 (day, meal, sport)",
+   "shared/happy-person.js:307 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31722,8 +31725,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:65 (day, meal, sport)",
-   "shared/happy-person.js:298 (day, meal, sport)"
+   "shared/happy-person.js:69 (day, meal, sport)",
+   "shared/happy-person.js:306 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31742,7 +31745,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:69 (day, meal, sport)"
+   "shared/happy-person.js:73 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31760,7 +31763,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:79 (day, meal, sport)"
+   "shared/happy-person.js:84 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31778,7 +31781,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:80 (day, meal, sport)"
+   "shared/happy-person.js:85 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31796,9 +31799,9 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:101 (day, meal, sport)",
-   "shared/happy-person.js:107 (day, meal, sport)",
-   "shared/happy-person.js:112 (day, meal, sport)"
+   "shared/happy-person.js:106 (day, meal, sport)",
+   "shared/happy-person.js:112 (day, meal, sport)",
+   "shared/happy-person.js:117 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31818,9 +31821,9 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:102 (day, meal, sport)",
-   "shared/happy-person.js:108 (day, meal, sport)",
-   "shared/happy-person.js:160 (day, meal, sport)"
+   "shared/happy-person.js:107 (day, meal, sport)",
+   "shared/happy-person.js:113 (day, meal, sport)",
+   "shared/happy-person.js:165 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31840,8 +31843,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:116 (day, meal, sport)",
-   "shared/happy-person.js:285 (day, meal, sport)"
+   "shared/happy-person.js:121 (day, meal, sport)",
+   "shared/happy-person.js:293 (day, meal, sport)"
   ],
   "kind": [
    "img[alt]",
@@ -31861,7 +31864,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:122 (day, meal, sport)"
+   "shared/happy-person.js:127 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31879,7 +31882,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:122 (day, meal, sport)"
+   "shared/happy-person.js:127 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -31897,7 +31900,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:124 (day, meal, sport)"
+   "shared/happy-person.js:129 (day, meal, sport)"
   ],
   "kind": [
    "h3"
@@ -31915,7 +31918,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:124 (day, meal, sport)"
+   "shared/happy-person.js:129 (day, meal, sport)"
   ],
   "kind": [
    "span"
@@ -31933,7 +31936,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:128 (day, meal, sport)",
+   "shared/happy-person.js:133 (day, meal, sport)",
    "shared/happy-welcome.js:151 (day, meal, sport)"
   ],
   "kind": [
@@ -31954,7 +31957,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:134 (day, meal, sport)",
+   "shared/happy-person.js:139 (day, meal, sport)",
    "shared/happy-welcome.js:182 (day, meal, sport)"
   ],
   "kind": [
@@ -31975,7 +31978,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:135 (day, meal, sport)"
+   "shared/happy-person.js:140 (day, meal, sport)"
   ],
   "kind": [
    "a"
@@ -31993,7 +31996,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:146 (day, meal, sport)"
+   "shared/happy-person.js:151 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32011,7 +32014,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:147 (day, meal, sport)"
+   "shared/happy-person.js:152 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32029,8 +32032,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:150 (day, meal, sport)",
-   "shared/happy-person.js:334 (day, meal, sport)"
+   "shared/happy-person.js:155 (day, meal, sport)",
+   "shared/happy-person.js:348 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32049,7 +32052,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:151 (day, meal, sport)"
+   "shared/happy-person.js:156 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32067,7 +32070,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:165 (day, meal, sport)",
+   "shared/happy-person.js:170 (day, meal, sport)",
    "sport-46/sport/src/app.js:20",
    "sport-46/sport/src/app.js:49"
   ],
@@ -32089,8 +32092,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:167 (day, meal, sport)",
-   "shared/happy-person.js:194 (day, meal, sport)"
+   "shared/happy-person.js:172 (day, meal, sport)",
+   "shared/happy-person.js:201 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32109,8 +32112,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:168 (day, meal, sport)",
-   "shared/happy-person.js:195 (day, meal, sport)"
+   "shared/happy-person.js:173 (day, meal, sport)",
+   "shared/happy-person.js:202 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32129,7 +32132,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:171 (day, meal, sport)"
+   "shared/happy-person.js:176 (day, meal, sport)"
   ],
   "kind": [
    "span"
@@ -32147,7 +32150,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:171 (day, meal, sport)",
+   "shared/happy-person.js:176 (day, meal, sport)",
    "shared/happy-welcome.js:196 (day, meal, sport)"
   ],
   "kind": [
@@ -32168,7 +32171,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:171 (day, meal, sport)"
+   "shared/happy-person.js:176 (day, meal, sport)"
   ],
   "kind": [
    "button"
@@ -32186,7 +32189,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:175 (day, meal, sport)"
+   "shared/happy-person.js:180 (day, meal, sport)"
   ],
   "kind": [
    "span"
@@ -32204,7 +32207,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:176 (day, meal, sport)",
+   "shared/happy-person.js:181 (day, meal, sport)",
    "shared/happy-welcome.js:151 (day, meal, sport)"
   ],
   "kind": [
@@ -32225,7 +32228,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)"
+   "shared/happy-person.js:185 (day, meal, sport)"
   ],
   "kind": [
    "h2"
@@ -32243,7 +32246,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)",
+   "shared/happy-person.js:185 (day, meal, sport)",
    "shared/happy-welcome.js:98 (day, meal, sport)"
   ],
   "kind": [
@@ -32264,7 +32267,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)"
+   "shared/happy-person.js:185 (day, meal, sport)"
   ],
   "kind": [
    "span"
@@ -32282,7 +32285,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)"
+   "shared/happy-person.js:185 (day, meal, sport)"
   ],
   "kind": [
    "h2"
@@ -32300,7 +32303,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)"
+   "shared/happy-person.js:185 (day, meal, sport)"
   ],
   "kind": [
    "h2"
@@ -32318,7 +32321,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)",
+   "shared/happy-person.js:185 (day, meal, sport)",
    "meal-34/index.html:1671",
    "meal-34/report.js:75"
   ],
@@ -32341,7 +32344,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)"
+   "shared/happy-person.js:185 (day, meal, sport)"
   ],
   "kind": [
    "button"
@@ -32359,7 +32362,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:180 (day, meal, sport)"
+   "shared/happy-person.js:185 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32377,7 +32380,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:184 (day, meal, sport)",
+   "shared/happy-person.js:189 (day, meal, sport)",
    "shared/happy-welcome.js:193 (day, meal, sport)",
    "shared/happy-welcome.js:200 (day, meal, sport)"
   ],
@@ -32400,7 +32403,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:187 (day, meal, sport)"
+   "shared/happy-person.js:192 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32418,7 +32421,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:187 (day, meal, sport)"
+   "shared/happy-person.js:192 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32436,9 +32439,9 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:189 (day, meal, sport)",
-   "shared/happy-person.js:190 (day, meal, sport)",
-   "shared/happy-person.js:191 (day, meal, sport)"
+   "shared/happy-person.js:194 (day, meal, sport)",
+   "shared/happy-person.js:195 (day, meal, sport)",
+   "shared/happy-person.js:196 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32457,7 +32460,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:190 (day, meal, sport)"
+   "shared/happy-person.js:195 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32475,7 +32478,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:190 (day, meal, sport)",
+   "shared/happy-person.js:195 (day, meal, sport)",
+   "meal-34/bot.js:2328",
    "meal-34/user-products.js:118"
   ],
   "kind": [
@@ -32483,7 +32487,44 @@
   ],
   "ctx": [
    "call segment(), in render",
+   "call mac(), in productInfo",
    "return, in macroText"
+  ]
+ },
+ {
+  "key": "common.yazyk",
+  "ru": "Язык",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-person.js:200 (day, meal, sport)"
+  ],
+  "kind": [
+   "h2"
+  ],
+  "ctx": [
+   "set main.innerHTML, in render"
+  ]
+ },
+ {
+  "key": "common.yazyk_interfeysa",
+  "ru": "Язык интерфейса",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-person.js:200 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call segment(), in render"
   ]
  },
  {
@@ -32495,7 +32536,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:194 (day, meal, sport)"
+   "shared/happy-person.js:201 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32513,7 +32554,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:195 (day, meal, sport)"
+   "shared/happy-person.js:202 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32531,7 +32572,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:196 (day, meal, sport)"
+   "shared/happy-person.js:203 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32549,7 +32590,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:196 (day, meal, sport)"
+   "shared/happy-person.js:203 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32567,7 +32608,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:196 (day, meal, sport)"
+   "shared/happy-person.js:203 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32585,7 +32626,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:196 (day, meal, sport)"
+   "shared/happy-person.js:203 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32603,7 +32644,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:196 (day, meal, sport)"
+   "shared/happy-person.js:203 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32621,7 +32662,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:240 (day, meal, sport)",
+   "shared/happy-person.js:248 (day, meal, sport)",
    "shared/happy-welcome.js:335 (day, meal, sport)",
    "shared/happy-welcome.js:347 (day, meal, sport)"
   ],
@@ -32642,7 +32683,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:241 (day, meal, sport)"
+   "shared/happy-person.js:249 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32660,7 +32701,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:249 (day, meal, sport)"
+   "shared/happy-person.js:257 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32678,7 +32719,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:253 (day, meal, sport)"
+   "shared/happy-person.js:261 (day, meal, sport)"
   ],
   "kind": [
    "h2"
@@ -32696,7 +32737,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:253 (day, meal, sport)"
+   "shared/happy-person.js:261 (day, meal, sport)"
   ],
   "kind": [
    "p (with inline tags)"
@@ -32714,8 +32755,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:253 (day, meal, sport)",
-   "shared/happy-person.js:277 (day, meal, sport)"
+   "shared/happy-person.js:261 (day, meal, sport)",
+   "shared/happy-person.js:285 (day, meal, sport)"
   ],
   "kind": [
    "button",
@@ -32735,7 +32776,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:271 (day, meal, sport)"
+   "shared/happy-person.js:279 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32753,7 +32794,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:278 (day, meal, sport)"
+   "shared/happy-person.js:286 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32771,7 +32812,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:286 (day, meal, sport)"
+   "shared/happy-person.js:294 (day, meal, sport)"
   ],
   "kind": [
    "button"
@@ -32789,7 +32830,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:286 (day, meal, sport)"
+   "shared/happy-person.js:294 (day, meal, sport)"
   ],
   "kind": [
    "button"
@@ -32807,7 +32848,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:300 (day, meal, sport)"
+   "shared/happy-person.js:308 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32825,7 +32866,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:301 (day, meal, sport)"
+   "shared/happy-person.js:309 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32843,7 +32884,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:306 (day, meal, sport)"
+   "shared/happy-person.js:315 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32861,7 +32902,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:307 (day, meal, sport)"
+   "shared/happy-person.js:316 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32879,7 +32920,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:307 (day, meal, sport)"
+   "shared/happy-person.js:316 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32897,7 +32938,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:315 (day, meal, sport)"
+   "shared/happy-person.js:324 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32915,8 +32956,8 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:322 (day, meal, sport)",
-   "shared/happy-person.js:323 (day, meal, sport)"
+   "shared/happy-person.js:331 (day, meal, sport)",
+   "shared/happy-person.js:332 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32935,7 +32976,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:333 (day, meal, sport)"
+   "shared/happy-person.js:347 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32953,7 +32994,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:335 (day, meal, sport)"
+   "shared/happy-person.js:349 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32971,7 +33012,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:336 (day, meal, sport)"
+   "shared/happy-person.js:350 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -32989,7 +33030,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-person.js:337 (day, meal, sport)"
+   "shared/happy-person.js:351 (day, meal, sport)"
   ],
   "kind": [
    "js"
@@ -35686,13 +35727,13 @@
    "meal-34/bot-goals.js:114",
    "meal-34/bot-own-product.js:134",
    "meal-34/bot-own-product.js:180",
-   "meal-34/bot.js:2328",
-   "meal-34/bot.js:2500",
-   "meal-34/bot.js:2561",
-   "meal-34/bot.js:2602",
-   "meal-34/bot.js:2629",
-   "meal-34/bot.js:2631",
-   "meal-34/bot.js:2813",
+   "meal-34/bot.js:2331",
+   "meal-34/bot.js:2503",
+   "meal-34/bot.js:2562",
+   "meal-34/bot.js:2603",
+   "meal-34/bot.js:2630",
+   "meal-34/bot.js:2632",
+   "meal-34/bot.js:2814",
    "meal-34/meal-periods.js:267",
    "meal-34/report.js:6",
    "shared/meal-products-model.js:6 (meal)",
@@ -36878,7 +36919,7 @@
    "meal-34/controls.js:85",
    "meal-34/index.html:4196",
    "meal-34/report.js:74",
-   "shared/meal-products-model.js:88 (meal)"
+   "shared/meal-products-model.js:100 (meal)"
   ],
   "kind": [
    "js"
@@ -37003,9 +37044,9 @@
   "where": [
    "meal-34/bot-guide-steps.js:154",
    "meal-34/bot.js:2169",
-   "meal-34/bot.js:2447",
-   "meal-34/bot.js:3491",
-   "meal-34/bot.js:5740",
+   "meal-34/bot.js:2450",
+   "meal-34/bot.js:3492",
+   "meal-34/bot.js:5741",
    "meal-34/index.html:3397",
    "meal-34/index.html:4401"
   ],
@@ -37042,8 +37083,8 @@
   ],
   "where": [
    "meal-34/bot-guide-steps.js:154",
-   "meal-34/bot.js:5297",
-   "meal-34/bot.js:5301",
+   "meal-34/bot.js:5298",
+   "meal-34/bot.js:5302",
    "meal-34/counters.js:253"
   ],
   "kind": [
@@ -37309,7 +37350,7 @@
    "meal-34/bot-guide-steps.js:284",
    "meal-34/collections.js:91",
    "meal-34/index.html:4173",
-   "meal-34/index.html:5501"
+   "meal-34/index.html:5511"
   ],
   "kind": [
    "js"
@@ -37552,24 +37593,24 @@
   "where": [
    "meal-34/bot-guide-steps.js:361",
    "meal-34/bot.js:2306",
-   "meal-34/index.html:5701",
-   "meal-34/index.html:5702",
-   "meal-34/index.html:5703",
-   "meal-34/index.html:5704",
-   "meal-34/index.html:5706",
-   "meal-34/index.html:5708",
-   "meal-34/index.html:5709",
-   "meal-34/index.html:5710",
-   "meal-34/index.html:5711",
-   "meal-34/index.html:5712",
    "meal-34/index.html:5714",
-   "meal-34/index.html:5726",
+   "meal-34/index.html:5715",
+   "meal-34/index.html:5716",
+   "meal-34/index.html:5717",
+   "meal-34/index.html:5719",
+   "meal-34/index.html:5721",
+   "meal-34/index.html:5722",
+   "meal-34/index.html:5723",
+   "meal-34/index.html:5724",
+   "meal-34/index.html:5725",
    "meal-34/index.html:5727",
-   "meal-34/index.html:5732",
-   "meal-34/index.html:5733",
-   "meal-34/index.html:5734",
-   "meal-34/index.html:5736",
-   "meal-34/index.html:5737",
+   "meal-34/index.html:5739",
+   "meal-34/index.html:5740",
+   "meal-34/index.html:5745",
+   "meal-34/index.html:5746",
+   "meal-34/index.html:5747",
+   "meal-34/index.html:5749",
+   "meal-34/index.html:5750",
    "meal-34/report.js:8",
    "meal-34/report.js:9",
    "meal-34/report.js:10",
@@ -37664,12 +37705,12 @@
   ],
   "where": [
    "meal-34/bot-guide-steps.js:361",
-   "meal-34/index.html:5700",
-   "meal-34/index.html:5701",
-   "meal-34/index.html:5704",
-   "meal-34/index.html:5705",
    "meal-34/index.html:5713",
    "meal-34/index.html:5714",
+   "meal-34/index.html:5717",
+   "meal-34/index.html:5718",
+   "meal-34/index.html:5726",
+   "meal-34/index.html:5727",
    "meal-34/report.js:8",
    "meal-34/report.js:9",
    "meal-34/report.js:10",
@@ -37864,8 +37905,8 @@
    "meal-34/bot.js:2153",
    "meal-34/bot.js:2214",
    "meal-34/bot.js:2228",
-   "meal-34/bot.js:3439",
-   "meal-34/bot.js:4482"
+   "meal-34/bot.js:3440",
+   "meal-34/bot.js:4483"
   ],
   "kind": [
    "js"
@@ -37885,25 +37926,30 @@
   "where": [
    "meal-34/bot-mine.js:170",
    "meal-34/bot-own-product.js:204",
-   "meal-34/bot.js:2540",
-   "meal-34/bot.js:2556",
+   "meal-34/bot.js:2326",
+   "meal-34/bot.js:2541",
    "meal-34/bot.js:2557",
-   "meal-34/bot.js:2611",
-   "meal-34/bot.js:2813",
+   "meal-34/bot.js:2558",
+   "meal-34/bot.js:2612",
    "meal-34/bot.js:2814",
-   "meal-34/index.html:5939",
-   "meal-34/index.html:5957",
+   "meal-34/bot.js:2815",
+   "meal-34/compare-sheet.js:33",
+   "meal-34/index.html:5446",
+   "meal-34/index.html:5630",
+   "meal-34/index.html:5952",
+   "meal-34/index.html:5970",
    "meal-34/report.js:53",
    "meal-34/report.js:75",
    "meal-34/report.js:90"
   ],
   "kind": [
-   "js"
+   "js",
+   "small"
   ],
   "ctx": [
    "call ch.push(), in editSay",
    "call rows.push(), in summary",
-   "return, in cmpOne"
+   "return, in mac"
   ]
  },
  {
@@ -38114,7 +38160,7 @@
   "where": [
    "meal-34/bot-own-product.js:173",
    "meal-34/bot.js:2314",
-   "meal-34/bot.js:5676",
+   "meal-34/bot.js:5677",
    "meal-34/substances.js:642"
   ],
   "kind": [
@@ -39264,7 +39310,7 @@
   ],
   "where": [
    "meal-34/bot-speech.js:382",
-   "meal-34/bot.js:5181"
+   "meal-34/bot.js:5182"
   ],
   "kind": [
    "js"
@@ -40074,7 +40120,7 @@
   ],
   "where": [
    "meal-34/bot.js:456",
-   "meal-34/bot.js:5547"
+   "meal-34/bot.js:5548"
   ],
   "kind": [
    "js"
@@ -40404,7 +40450,7 @@
   ],
   "where": [
    "meal-34/bot.js:1279",
-   "meal-34/bot.js:5898"
+   "meal-34/bot.js:5899"
   ],
   "kind": [
    "js"
@@ -40786,7 +40832,7 @@
   ],
   "where": [
    "meal-34/bot.js:1638",
-   "meal-34/bot.js:2546",
+   "meal-34/bot.js:2547",
    "meal-34/index.html:4309",
    "meal-34/supplements.js:105"
   ],
@@ -40808,8 +40854,8 @@
   ],
   "where": [
    "meal-34/bot.js:1638",
-   "meal-34/bot.js:2546",
-   "meal-34/bot.js:2568",
+   "meal-34/bot.js:2547",
+   "meal-34/bot.js:2569",
    "meal-34/index.html:4309",
    "meal-34/supplements.js:105"
   ],
@@ -40927,7 +40973,7 @@
   ],
   "where": [
    "meal-34/bot.js:1726",
-   "meal-34/bot.js:4554"
+   "meal-34/bot.js:4555"
   ],
   "kind": [
    "js"
@@ -41025,7 +41071,7 @@
   ],
   "where": [
    "meal-34/bot.js:1749",
-   "meal-34/bot.js:3830"
+   "meal-34/bot.js:3831"
   ],
   "kind": [
    "js"
@@ -41351,9 +41397,9 @@
   ],
   "where": [
    "meal-34/bot.js:1763",
-   "meal-34/bot.js:2925",
-   "meal-34/bot.js:2933",
-   "meal-34/bot.js:5392"
+   "meal-34/bot.js:2926",
+   "meal-34/bot.js:2934",
+   "meal-34/bot.js:5393"
   ],
   "kind": [
    "button",
@@ -41394,8 +41440,8 @@
    "meal-34/bot.js:2154",
    "meal-34/bot.js:2219",
    "meal-34/bot.js:2280",
-   "meal-34/bot.js:4371",
-   "meal-34/bot.js:5937",
+   "meal-34/bot.js:4372",
+   "meal-34/bot.js:5938",
    "meal-34/index.html:2615",
    "meal-34/index.html:2824",
    "meal-34/index.html:2882",
@@ -41473,7 +41519,7 @@
   ],
   "where": [
    "meal-34/bot.js:2082",
-   "meal-34/bot.js:4242"
+   "meal-34/bot.js:4243"
   ],
   "kind": [
    "js"
@@ -41651,7 +41697,7 @@
   ],
   "where": [
    "meal-34/bot.js:2306",
-   "meal-34/index.html:5703"
+   "meal-34/index.html:5716"
   ],
   "kind": [
    "js"
@@ -41790,19 +41836,57 @@
   ]
  },
  {
-  "key": "meal.b_g_zh_g_u_2",
-  "ru": "Б {fmt} г · Ж {fmt2} г · У {fmt3} г{more}",
+  "key": "meal.kalorii_net_dannykh",
+  "ru": "калории — нет данных",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2325"
+   "meal-34/bot.js:2328",
+   "meal-34/bot.js:2800"
   ],
   "kind": [
-   "p"
+   "js"
   ],
   "ctx": [
-   "return, in productInfo"
+   "call p(), in productInfo",
+   "var h, in reviewAsk"
+  ]
+ },
+ {
+  "key": "meal.b_2",
+  "ru": "Б",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:2328",
+   "meal-34/user-products.js:118"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call mac(), in productInfo",
+   "return, in macroText"
+  ]
+ },
+ {
+  "key": "meal.u_2",
+  "ru": "У",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:2328",
+   "meal-34/user-products.js:118"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call mac(), in productInfo",
+   "return, in macroText"
   ]
  },
  {
@@ -41812,7 +41896,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2333"
+   "meal-34/bot.js:2336"
   ],
   "kind": [
    "js"
@@ -41828,7 +41912,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2335"
+   "meal-34/bot.js:2338"
   ],
   "kind": [
    "p"
@@ -41844,7 +41928,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2337",
+   "meal-34/bot.js:2340",
    "meal-34/index.html:2068"
   ],
   "kind": [
@@ -41862,8 +41946,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2340",
-   "meal-34/bot.js:2347"
+   "meal-34/bot.js:2343",
+   "meal-34/bot.js:2350"
   ],
   "kind": [
    "p"
@@ -41880,7 +41964,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2340"
+   "meal-34/bot.js:2343"
   ],
   "kind": [
    "js"
@@ -41896,7 +41980,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2340"
+   "meal-34/bot.js:2343"
   ],
   "kind": [
    "js"
@@ -41912,7 +41996,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2341"
+   "meal-34/bot.js:2344"
   ],
   "kind": [
    "text"
@@ -41928,7 +42012,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2341"
+   "meal-34/bot.js:2344"
   ],
   "kind": [
    "js"
@@ -41944,7 +42028,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2341"
+   "meal-34/bot.js:2344"
   ],
   "kind": [
    "js"
@@ -41960,7 +42044,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2342"
+   "meal-34/bot.js:2345"
   ],
   "kind": [
    "js"
@@ -41976,7 +42060,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2347"
+   "meal-34/bot.js:2350"
   ],
   "kind": [
    "js"
@@ -41992,9 +42076,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2348",
-   "meal-34/bot.js:3339",
-   "meal-34/bot.js:3453"
+   "meal-34/bot.js:2351",
+   "meal-34/bot.js:3340",
+   "meal-34/bot.js:3454"
   ],
   "kind": [
    "js"
@@ -42012,7 +42096,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2350"
+   "meal-34/bot.js:2353"
   ],
   "kind": [
    "js"
@@ -42028,7 +42112,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2352"
+   "meal-34/bot.js:2355"
   ],
   "kind": [
    "js"
@@ -42045,7 +42129,7 @@
    "sport"
   ],
   "where": [
-   "meal-34/bot.js:2353",
+   "meal-34/bot.js:2356",
    "sport-46/sport/src/free-dial.js:104",
    "sport-46/sport/src/rest-pill.js:68",
    "sport-46/sport/src/timer-dial.js:194"
@@ -42067,7 +42151,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2353"
+   "meal-34/bot.js:2356"
   ],
   "kind": [
    "b"
@@ -42083,7 +42167,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2415"
+   "meal-34/bot.js:2418"
   ],
   "kind": [
    "js"
@@ -42099,7 +42183,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2436"
+   "meal-34/bot.js:2439"
   ],
   "kind": [
    "b"
@@ -42115,7 +42199,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2436"
+   "meal-34/bot.js:2439"
   ],
   "kind": [
    "text"
@@ -42131,7 +42215,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2436"
+   "meal-34/bot.js:2439"
   ],
   "kind": [
    "b"
@@ -42147,7 +42231,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2436"
+   "meal-34/bot.js:2439"
   ],
   "kind": [
    "b"
@@ -42163,7 +42247,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2438"
+   "meal-34/bot.js:2441"
   ],
   "kind": [
    "js"
@@ -42179,7 +42263,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2438"
+   "meal-34/bot.js:2441"
   ],
   "kind": [
    "js"
@@ -42195,7 +42279,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2438"
+   "meal-34/bot.js:2441"
   ],
   "kind": [
    "js"
@@ -42211,8 +42295,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2440",
-   "meal-34/bot.js:3347"
+   "meal-34/bot.js:2443",
+   "meal-34/bot.js:3348"
   ],
   "kind": [
    "js"
@@ -42229,7 +42313,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2441"
+   "meal-34/bot.js:2444"
   ],
   "kind": [
    "js"
@@ -42245,7 +42329,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2441"
+   "meal-34/bot.js:2444"
   ],
   "kind": [
    "js"
@@ -42261,7 +42345,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2443"
+   "meal-34/bot.js:2446"
   ],
   "kind": [
    "p"
@@ -42277,7 +42361,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2444"
+   "meal-34/bot.js:2447"
   ],
   "kind": [
    "p"
@@ -42293,7 +42377,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2447",
+   "meal-34/bot.js:2450",
    "meal-34/index.html:3397"
   ],
   "kind": [
@@ -42311,7 +42395,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2447",
+   "meal-34/bot.js:2450",
    "meal-34/index.html:3397"
   ],
   "kind": [
@@ -42329,8 +42413,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2457",
-   "meal-34/bot.js:2759"
+   "meal-34/bot.js:2460",
+   "meal-34/bot.js:2760"
   ],
   "kind": [
    "p"
@@ -42347,9 +42431,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2457",
-   "meal-34/bot.js:3162",
-   "meal-34/bot.js:3176"
+   "meal-34/bot.js:2460",
+   "meal-34/bot.js:3163",
+   "meal-34/bot.js:3177"
   ],
   "kind": [
    "p"
@@ -42367,22 +42451,22 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2469",
-   "meal-34/bot.js:2607",
-   "meal-34/bot.js:2627",
-   "meal-34/bot.js:2683",
-   "meal-34/bot.js:2757",
-   "meal-34/bot.js:2844",
-   "meal-34/bot.js:2853",
-   "meal-34/bot.js:2920",
-   "meal-34/bot.js:3066",
-   "meal-34/bot.js:3089",
-   "meal-34/bot.js:3110",
-   "meal-34/bot.js:3115",
-   "meal-34/bot.js:3151",
+   "meal-34/bot.js:2472",
+   "meal-34/bot.js:2608",
+   "meal-34/bot.js:2628",
+   "meal-34/bot.js:2684",
+   "meal-34/bot.js:2758",
+   "meal-34/bot.js:2845",
+   "meal-34/bot.js:2854",
+   "meal-34/bot.js:2921",
+   "meal-34/bot.js:3067",
+   "meal-34/bot.js:3090",
+   "meal-34/bot.js:3111",
+   "meal-34/bot.js:3116",
    "meal-34/bot.js:3152",
-   "meal-34/bot.js:3159",
-   "meal-34/bot.js:3307"
+   "meal-34/bot.js:3153",
+   "meal-34/bot.js:3160",
+   "meal-34/bot.js:3308"
   ],
   "kind": [
    "p",
@@ -42401,7 +42485,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2470"
+   "meal-34/bot.js:2473"
   ],
   "kind": [
    "js"
@@ -42417,7 +42501,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2472"
+   "meal-34/bot.js:2475"
   ],
   "kind": [
    "js"
@@ -42433,7 +42517,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2475"
+   "meal-34/bot.js:2478"
   ],
   "kind": [
    "js"
@@ -42449,7 +42533,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2480"
+   "meal-34/bot.js:2483"
   ],
   "kind": [
    "js"
@@ -42465,7 +42549,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2480"
+   "meal-34/bot.js:2483"
   ],
   "kind": [
    "js"
@@ -42481,7 +42565,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2482"
+   "meal-34/bot.js:2485"
   ],
   "kind": [
    "js"
@@ -42497,7 +42581,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2501"
+   "meal-34/bot.js:2504"
   ],
   "kind": [
    "p"
@@ -42513,7 +42597,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2540"
+   "meal-34/bot.js:2541"
   ],
   "kind": [
    "text"
@@ -42529,8 +42613,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2543",
-   "meal-34/bot.js:2617"
+   "meal-34/bot.js:2544",
+   "meal-34/bot.js:2618"
   ],
   "kind": [
    "js"
@@ -42547,7 +42631,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2544"
+   "meal-34/bot.js:2545"
   ],
   "kind": [
    "js"
@@ -42563,7 +42647,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2544"
+   "meal-34/bot.js:2545"
   ],
   "kind": [
    "js"
@@ -42579,7 +42663,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2545"
+   "meal-34/bot.js:2546"
   ],
   "kind": [
    "js"
@@ -42595,7 +42679,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2545"
+   "meal-34/bot.js:2546"
   ],
   "kind": [
    "js"
@@ -42611,7 +42695,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2545"
+   "meal-34/bot.js:2546"
   ],
   "kind": [
    "js"
@@ -42627,7 +42711,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2546"
+   "meal-34/bot.js:2547"
   ],
   "kind": [
    "js"
@@ -42643,7 +42727,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2546"
+   "meal-34/bot.js:2547"
   ],
   "kind": [
    "js"
@@ -42659,7 +42743,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2546"
+   "meal-34/bot.js:2547"
   ],
   "kind": [
    "js"
@@ -42675,8 +42759,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2549",
-   "meal-34/bot.js:2569"
+   "meal-34/bot.js:2550",
+   "meal-34/bot.js:2570"
   ],
   "kind": [
    "p"
@@ -42693,7 +42777,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2553"
+   "meal-34/bot.js:2554"
   ],
   "kind": [
    "button[aria-label]",
@@ -42710,8 +42794,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2566",
-   "meal-34/bot.js:3859"
+   "meal-34/bot.js:2567",
+   "meal-34/bot.js:3860"
   ],
   "kind": [
    "js"
@@ -42728,7 +42812,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2566"
+   "meal-34/bot.js:2567"
   ],
   "kind": [
    "js"
@@ -42744,7 +42828,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2566"
+   "meal-34/bot.js:2567"
   ],
   "kind": [
    "js"
@@ -42760,7 +42844,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2566"
+   "meal-34/bot.js:2567"
   ],
   "kind": [
    "js"
@@ -42776,7 +42860,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2568"
+   "meal-34/bot.js:2569"
   ],
   "kind": [
    "js"
@@ -42792,7 +42876,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2568"
+   "meal-34/bot.js:2569"
   ],
   "kind": [
    "js"
@@ -42808,7 +42892,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2569"
+   "meal-34/bot.js:2570"
   ],
   "kind": [
    "js"
@@ -42824,7 +42908,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2576"
+   "meal-34/bot.js:2577"
   ],
   "kind": [
    "p"
@@ -42840,7 +42924,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2576"
+   "meal-34/bot.js:2577"
   ],
   "kind": [
    "js"
@@ -42856,7 +42940,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2590"
+   "meal-34/bot.js:2591"
   ],
   "kind": [
    "js"
@@ -42873,7 +42957,7 @@
    "sport"
   ],
   "where": [
-   "meal-34/bot.js:2591",
+   "meal-34/bot.js:2592",
    "sport-46/sport/src/schedule-home.js:61"
   ],
   "kind": [
@@ -42892,7 +42976,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2591"
+   "meal-34/bot.js:2592"
   ],
   "kind": [
    "js"
@@ -42908,7 +42992,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2592"
+   "meal-34/bot.js:2593"
   ],
   "kind": [
    "js"
@@ -42924,7 +43008,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2592"
+   "meal-34/bot.js:2593"
   ],
   "kind": [
    "js"
@@ -42940,7 +43024,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2607"
+   "meal-34/bot.js:2608"
   ],
   "kind": [
    "js"
@@ -42956,7 +43040,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2611"
+   "meal-34/bot.js:2612"
   ],
   "kind": [
    "js"
@@ -42972,7 +43056,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2611"
+   "meal-34/bot.js:2612"
   ],
   "kind": [
    "js"
@@ -42988,7 +43072,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2611"
+   "meal-34/bot.js:2612"
   ],
   "kind": [
    "js"
@@ -43004,8 +43088,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2613",
-   "meal-34/bot.js:2812"
+   "meal-34/bot.js:2614",
+   "meal-34/bot.js:2813"
   ],
   "kind": [
    "js"
@@ -43022,7 +43106,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2613"
+   "meal-34/bot.js:2614"
   ],
   "kind": [
    "js"
@@ -43038,7 +43122,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2613"
+   "meal-34/bot.js:2614"
   ],
   "kind": [
    "js"
@@ -43054,8 +43138,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2613",
-   "meal-34/bot.js:2626"
+   "meal-34/bot.js:2614",
+   "meal-34/bot.js:2627"
   ],
   "kind": [
    "js"
@@ -43072,7 +43156,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2617"
+   "meal-34/bot.js:2618"
   ],
   "kind": [
    "js"
@@ -43088,8 +43172,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2617",
-   "meal-34/index.html:5959"
+   "meal-34/bot.js:2618",
+   "meal-34/index.html:5972"
   ],
   "kind": [
    "js"
@@ -43106,8 +43190,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2617",
-   "meal-34/bot.js:5181"
+   "meal-34/bot.js:2618",
+   "meal-34/bot.js:5182"
   ],
   "kind": [
    "js"
@@ -43124,7 +43208,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2617"
+   "meal-34/bot.js:2618"
   ],
   "kind": [
    "js"
@@ -43140,8 +43224,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2619",
-   "meal-34/bot.js:2817"
+   "meal-34/bot.js:2620",
+   "meal-34/bot.js:2818"
   ],
   "kind": [
    "p"
@@ -43158,8 +43242,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2620",
-   "meal-34/bot.js:2793"
+   "meal-34/bot.js:2621",
+   "meal-34/bot.js:2794"
   ],
   "kind": [
    "p"
@@ -43176,7 +43260,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2627"
+   "meal-34/bot.js:2628"
   ],
   "kind": [
    "js"
@@ -43192,8 +43276,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2630",
-   "meal-34/bot.js:2631"
+   "meal-34/bot.js:2631",
+   "meal-34/bot.js:2632"
   ],
   "kind": [
    "p"
@@ -43209,7 +43293,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2683"
+   "meal-34/bot.js:2684"
   ],
   "kind": [
    "js"
@@ -43225,7 +43309,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2683"
+   "meal-34/bot.js:2684"
   ],
   "kind": [
    "js"
@@ -43241,7 +43325,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2708"
+   "meal-34/bot.js:2709"
   ],
   "kind": [
    "js"
@@ -43257,12 +43341,12 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2714",
-   "meal-34/bot.js:3972",
-   "meal-34/bot.js:4019",
-   "meal-34/bot.js:4023",
-   "meal-34/bot.js:4028",
-   "meal-34/bot.js:4272"
+   "meal-34/bot.js:2715",
+   "meal-34/bot.js:3973",
+   "meal-34/bot.js:4020",
+   "meal-34/bot.js:4024",
+   "meal-34/bot.js:4029",
+   "meal-34/bot.js:4273"
   ],
   "kind": [
    "js"
@@ -43279,7 +43363,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2727"
+   "meal-34/bot.js:2728"
   ],
   "kind": [
    "js"
@@ -43295,7 +43379,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2733"
+   "meal-34/bot.js:2734"
   ],
   "kind": [
    "js"
@@ -43311,7 +43395,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2738"
+   "meal-34/bot.js:2739"
   ],
   "kind": [
    "js"
@@ -43327,7 +43411,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2757"
+   "meal-34/bot.js:2758"
   ],
   "kind": [
    "js"
@@ -43343,7 +43427,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2782"
+   "meal-34/bot.js:2783"
   ],
   "kind": [
    "js"
@@ -43359,7 +43443,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2782"
+   "meal-34/bot.js:2783"
   ],
   "kind": [
    "js"
@@ -43375,8 +43459,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2791",
-   "meal-34/bot.js:3335"
+   "meal-34/bot.js:2792",
+   "meal-34/bot.js:3336"
   ],
   "kind": [
    "js"
@@ -43393,7 +43477,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2795"
+   "meal-34/bot.js:2796"
   ],
   "kind": [
    "js"
@@ -43409,7 +43493,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2798"
+   "meal-34/bot.js:2799"
   ],
   "kind": [
    "b"
@@ -43425,7 +43509,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2798"
+   "meal-34/bot.js:2799"
   ],
   "kind": [
    "js"
@@ -43441,7 +43525,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2798"
+   "meal-34/bot.js:2799"
   ],
   "kind": [
    "js"
@@ -43457,7 +43541,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2799",
+   "meal-34/bot.js:2800",
    "meal-34/report.js:201",
    "meal-34/supplement-counters.js:64",
    "meal-34/supplements.js:103"
@@ -43480,23 +43564,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2799"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "var h, in reviewAsk"
-  ]
- },
- {
-  "key": "meal.kalorii_net_dannykh",
-  "ru": "калории — нет данных",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/bot.js:2799"
+   "meal-34/bot.js:2800"
   ],
   "kind": [
    "js"
@@ -43512,7 +43580,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2808"
+   "meal-34/bot.js:2809"
   ],
   "kind": [
    "js"
@@ -43528,7 +43596,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2809"
+   "meal-34/bot.js:2810"
   ],
   "kind": [
    "js"
@@ -43544,7 +43612,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2810"
+   "meal-34/bot.js:2811"
   ],
   "kind": [
    "js"
@@ -43560,7 +43628,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2812"
+   "meal-34/bot.js:2813"
   ],
   "kind": [
    "js"
@@ -43576,7 +43644,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2812"
+   "meal-34/bot.js:2813"
   ],
   "kind": [
    "js"
@@ -43592,7 +43660,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2812"
+   "meal-34/bot.js:2813"
   ],
   "kind": [
    "js"
@@ -43608,7 +43676,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2812"
+   "meal-34/bot.js:2813"
   ],
   "kind": [
    "js"
@@ -43624,7 +43692,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2815"
+   "meal-34/bot.js:2816"
   ],
   "kind": [
    "js"
@@ -43640,7 +43708,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2815"
+   "meal-34/bot.js:2816"
   ],
   "kind": [
    "js"
@@ -43656,7 +43724,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2815"
+   "meal-34/bot.js:2816"
   ],
   "kind": [
    "js"
@@ -43672,7 +43740,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2816"
+   "meal-34/bot.js:2817"
   ],
   "kind": [
    "button"
@@ -43688,7 +43756,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2844"
+   "meal-34/bot.js:2845"
   ],
   "kind": [
    "js"
@@ -43704,7 +43772,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2844"
+   "meal-34/bot.js:2845"
   ],
   "kind": [
    "js"
@@ -43720,7 +43788,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2844"
+   "meal-34/bot.js:2845"
   ],
   "kind": [
    "js"
@@ -43736,7 +43804,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2854"
+   "meal-34/bot.js:2855"
   ],
   "kind": [
    "js"
@@ -43752,7 +43820,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2855"
+   "meal-34/bot.js:2856"
   ],
   "kind": [
    "js"
@@ -43768,12 +43836,12 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2859",
-   "meal-34/bot.js:3091",
-   "meal-34/bot.js:3117",
-   "meal-34/bot.js:3162",
-   "meal-34/bot.js:3174",
-   "meal-34/bot.js:3176"
+   "meal-34/bot.js:2860",
+   "meal-34/bot.js:3092",
+   "meal-34/bot.js:3118",
+   "meal-34/bot.js:3163",
+   "meal-34/bot.js:3175",
+   "meal-34/bot.js:3177"
   ],
   "kind": [
    "p"
@@ -43791,7 +43859,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2901"
+   "meal-34/bot.js:2902"
   ],
   "kind": [
    "js"
@@ -43807,7 +43875,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2909"
+   "meal-34/bot.js:2910"
   ],
   "kind": [
    "js"
@@ -43823,7 +43891,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2914"
+   "meal-34/bot.js:2915"
   ],
   "kind": [
    "text"
@@ -43839,7 +43907,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2917"
+   "meal-34/bot.js:2918"
   ],
   "kind": [
    "p"
@@ -43855,7 +43923,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2917"
+   "meal-34/bot.js:2918"
   ],
   "kind": [
    "js"
@@ -43871,7 +43939,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2924"
+   "meal-34/bot.js:2925"
   ],
   "kind": [
    "p"
@@ -43887,7 +43955,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2924"
+   "meal-34/bot.js:2925"
   ],
   "kind": [
    "js"
@@ -43903,8 +43971,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2924",
-   "meal-34/bot.js:2933"
+   "meal-34/bot.js:2925",
+   "meal-34/bot.js:2934"
   ],
   "kind": [
    "js"
@@ -43920,10 +43988,10 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2925",
-   "meal-34/bot.js:2939",
-   "meal-34/bot.js:4595",
-   "meal-34/bot.js:5392"
+   "meal-34/bot.js:2926",
+   "meal-34/bot.js:2940",
+   "meal-34/bot.js:4596",
+   "meal-34/bot.js:5393"
   ],
   "kind": [
    "js"
@@ -43941,7 +44009,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2928"
+   "meal-34/bot.js:2929"
   ],
   "kind": [
    "js"
@@ -43957,7 +44025,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2929"
+   "meal-34/bot.js:2930"
   ],
   "kind": [
    "js"
@@ -43973,8 +44041,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2929",
-   "meal-34/bot.js:2939"
+   "meal-34/bot.js:2930",
+   "meal-34/bot.js:2940"
   ],
   "kind": [
    "js"
@@ -43990,8 +44058,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2930",
-   "meal-34/bot.js:2940"
+   "meal-34/bot.js:2931",
+   "meal-34/bot.js:2941"
   ],
   "kind": [
    "text"
@@ -44007,7 +44075,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2932"
+   "meal-34/bot.js:2933"
   ],
   "kind": [
    "js"
@@ -44023,7 +44091,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2933"
+   "meal-34/bot.js:2934"
   ],
   "kind": [
    "p"
@@ -44039,7 +44107,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2933"
+   "meal-34/bot.js:2934"
   ],
   "kind": [
    "text"
@@ -44055,7 +44123,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2936"
+   "meal-34/bot.js:2937"
   ],
   "kind": [
    "js"
@@ -44071,7 +44139,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2938"
+   "meal-34/bot.js:2939"
   ],
   "kind": [
    "text"
@@ -44087,7 +44155,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2938"
+   "meal-34/bot.js:2939"
   ],
   "kind": [
    "js"
@@ -44103,9 +44171,10 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2938",
-   "meal-34/bot.js:5178",
-   "meal-34/bot.js:5388"
+   "meal-34/bot.js:2939",
+   "meal-34/bot.js:5179",
+   "meal-34/bot.js:5389",
+   "meal-34/index.html:5630"
   ],
   "kind": [
    "js",
@@ -44124,7 +44193,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2938"
+   "meal-34/bot.js:2939"
   ],
   "kind": [
    "js"
@@ -44140,7 +44209,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2938"
+   "meal-34/bot.js:2939"
   ],
   "kind": [
    "js"
@@ -44156,7 +44225,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2940"
+   "meal-34/bot.js:2941"
   ],
   "kind": [
    "js"
@@ -44172,7 +44241,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2943"
+   "meal-34/bot.js:2944"
   ],
   "kind": [
    "js"
@@ -44188,7 +44257,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2982"
+   "meal-34/bot.js:2983"
   ],
   "kind": [
    "js"
@@ -44204,7 +44273,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3004"
+   "meal-34/bot.js:3005"
   ],
   "kind": [
    "js"
@@ -44220,7 +44289,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3011"
+   "meal-34/bot.js:3012"
   ],
   "kind": [
    "js"
@@ -44236,7 +44305,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3021"
+   "meal-34/bot.js:3022"
   ],
   "kind": [
    "js"
@@ -44252,7 +44321,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3024"
+   "meal-34/bot.js:3025"
   ],
   "kind": [
    "js"
@@ -44268,7 +44337,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3025"
+   "meal-34/bot.js:3026"
   ],
   "kind": [
    "js"
@@ -44284,7 +44353,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3039"
+   "meal-34/bot.js:3040"
   ],
   "kind": [
    "js"
@@ -44300,7 +44369,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3053"
+   "meal-34/bot.js:3054"
   ],
   "kind": [
    "js"
@@ -44316,8 +44385,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3056",
-   "meal-34/bot.js:3061"
+   "meal-34/bot.js:3057",
+   "meal-34/bot.js:3062"
   ],
   "kind": [
    "js"
@@ -44333,7 +44402,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3064"
+   "meal-34/bot.js:3065"
   ],
   "kind": [
    "js"
@@ -44349,7 +44418,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3066"
+   "meal-34/bot.js:3067"
   ],
   "kind": [
    "js"
@@ -44365,7 +44434,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3089"
+   "meal-34/bot.js:3090"
   ],
   "kind": [
    "js"
@@ -44381,7 +44450,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3110"
+   "meal-34/bot.js:3111"
   ],
   "kind": [
    "js"
@@ -44397,7 +44466,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3115"
+   "meal-34/bot.js:3116"
   ],
   "kind": [
    "js"
@@ -44413,7 +44482,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3131"
+   "meal-34/bot.js:3132"
   ],
   "kind": [
    "js"
@@ -44429,7 +44498,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3132"
+   "meal-34/bot.js:3133"
   ],
   "kind": [
    "js"
@@ -44445,7 +44514,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3133"
+   "meal-34/bot.js:3134"
   ],
   "kind": [
    "js"
@@ -44461,7 +44530,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3134"
+   "meal-34/bot.js:3135"
   ],
   "kind": [
    "js"
@@ -44477,7 +44546,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3136"
+   "meal-34/bot.js:3137"
   ],
   "kind": [
    "js"
@@ -44493,7 +44562,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3136"
+   "meal-34/bot.js:3137"
   ],
   "kind": [
    "js"
@@ -44509,8 +44578,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3151",
-   "meal-34/bot.js:3307"
+   "meal-34/bot.js:3152",
+   "meal-34/bot.js:3308"
   ],
   "kind": [
    "js"
@@ -44527,7 +44596,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3152"
+   "meal-34/bot.js:3153"
   ],
   "kind": [
    "js"
@@ -44543,7 +44612,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3156"
+   "meal-34/bot.js:3157"
   ],
   "kind": [
    "p"
@@ -44559,7 +44628,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3159"
+   "meal-34/bot.js:3160"
   ],
   "kind": [
    "js"
@@ -44575,7 +44644,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3341"
+   "meal-34/bot.js:3342"
   ],
   "kind": [
    "js"
@@ -44591,7 +44660,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3341"
+   "meal-34/bot.js:3342"
   ],
   "kind": [
    "js"
@@ -44607,8 +44676,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3341",
-   "meal-34/bot.js:3454"
+   "meal-34/bot.js:3342",
+   "meal-34/bot.js:3455"
   ],
   "kind": [
    "js"
@@ -44625,9 +44694,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3341",
-   "meal-34/bot.js:3454",
-   "meal-34/bot.js:5600"
+   "meal-34/bot.js:3342",
+   "meal-34/bot.js:3455",
+   "meal-34/bot.js:5601"
   ],
   "kind": [
    "js"
@@ -44645,7 +44714,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3347"
+   "meal-34/bot.js:3348"
   ],
   "kind": [
    "js"
@@ -44661,7 +44730,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3348"
+   "meal-34/bot.js:3349"
   ],
   "kind": [
    "js"
@@ -44677,7 +44746,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3349"
+   "meal-34/bot.js:3350"
   ],
   "kind": [
    "text"
@@ -44693,7 +44762,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3349"
+   "meal-34/bot.js:3350"
   ],
   "kind": [
    "p"
@@ -44709,7 +44778,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3352"
+   "meal-34/bot.js:3353"
   ],
   "kind": [
    "js"
@@ -44725,7 +44794,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3354"
+   "meal-34/bot.js:3355"
   ],
   "kind": [
    "js"
@@ -44741,7 +44810,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3354"
+   "meal-34/bot.js:3355"
   ],
   "kind": [
    "js"
@@ -44757,7 +44826,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3355"
+   "meal-34/bot.js:3356"
   ],
   "kind": [
    "js"
@@ -44773,8 +44842,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3355",
-   "meal-34/bot.js:3361"
+   "meal-34/bot.js:3356",
+   "meal-34/bot.js:3362"
   ],
   "kind": [
    "js"
@@ -44791,7 +44860,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3362"
+   "meal-34/bot.js:3363"
   ],
   "kind": [
    "js"
@@ -44807,7 +44876,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3362"
+   "meal-34/bot.js:3363"
   ],
   "kind": [
    "js"
@@ -44823,7 +44892,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3364"
+   "meal-34/bot.js:3365"
   ],
   "kind": [
    "js"
@@ -44839,7 +44908,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3365"
+   "meal-34/bot.js:3366"
   ],
   "kind": [
    "js"
@@ -44855,7 +44924,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3367"
+   "meal-34/bot.js:3368"
   ],
   "kind": [
    "js"
@@ -44871,7 +44940,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3367"
+   "meal-34/bot.js:3368"
   ],
   "kind": [
    "js"
@@ -44887,7 +44956,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3367"
+   "meal-34/bot.js:3368"
   ],
   "kind": [
    "js"
@@ -44903,7 +44972,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3367"
+   "meal-34/bot.js:3368"
   ],
   "kind": [
    "js"
@@ -44919,7 +44988,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3367"
+   "meal-34/bot.js:3368"
   ],
   "kind": [
    "js"
@@ -44935,7 +45004,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3368"
+   "meal-34/bot.js:3369"
   ],
   "kind": [
    "js"
@@ -44951,7 +45020,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3376"
+   "meal-34/bot.js:3377"
   ],
   "kind": [
    "js"
@@ -44967,7 +45036,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3378"
+   "meal-34/bot.js:3379"
   ],
   "kind": [
    "js"
@@ -44983,7 +45052,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3378"
+   "meal-34/bot.js:3379"
   ],
   "kind": [
    "js"
@@ -44999,7 +45068,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3378"
+   "meal-34/bot.js:3379"
   ],
   "kind": [
    "js"
@@ -45015,7 +45084,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3379"
+   "meal-34/bot.js:3380"
   ],
   "kind": [
    "js"
@@ -45031,7 +45100,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3433"
+   "meal-34/bot.js:3434"
   ],
   "kind": [
    "js"
@@ -45047,7 +45116,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3435"
+   "meal-34/bot.js:3436"
   ],
   "kind": [
    "js"
@@ -45063,7 +45132,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3436"
+   "meal-34/bot.js:3437"
   ],
   "kind": [
    "js"
@@ -45079,7 +45148,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3444"
+   "meal-34/bot.js:3445"
   ],
   "kind": [
    "js"
@@ -45095,7 +45164,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3445"
+   "meal-34/bot.js:3446"
   ],
   "kind": [
    "js"
@@ -45111,7 +45180,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3450"
+   "meal-34/bot.js:3451"
   ],
   "kind": [
    "p"
@@ -45127,8 +45196,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3455",
-   "meal-34/bot.js:4644"
+   "meal-34/bot.js:3456",
+   "meal-34/bot.js:4645"
   ],
   "kind": [
    "p"
@@ -45145,7 +45214,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3455"
+   "meal-34/bot.js:3456"
   ],
   "kind": [
    "p"
@@ -45161,7 +45230,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3455"
+   "meal-34/bot.js:3456"
   ],
   "kind": [
    "text"
@@ -45177,7 +45246,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3459"
+   "meal-34/bot.js:3460"
   ],
   "kind": [
    "js"
@@ -45193,8 +45262,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3462",
-   "meal-34/bot.js:4647"
+   "meal-34/bot.js:3463",
+   "meal-34/bot.js:4648"
   ],
   "kind": [
    "js"
@@ -45211,7 +45280,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3464"
+   "meal-34/bot.js:3465"
   ],
   "kind": [
    "p"
@@ -45227,7 +45296,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3487"
+   "meal-34/bot.js:3488"
   ],
   "kind": [
    "js"
@@ -45243,24 +45312,24 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3492",
-   "meal-34/bot.js:3515",
-   "meal-34/bot.js:3690",
-   "meal-34/bot.js:5426",
-   "meal-34/bot.js:5453",
-   "meal-34/bot.js:5480",
-   "meal-34/bot.js:5512",
-   "meal-34/bot.js:5537",
-   "meal-34/bot.js:5590",
-   "meal-34/bot.js:5601",
-   "meal-34/bot.js:5615",
-   "meal-34/bot.js:5637",
-   "meal-34/bot.js:5656",
-   "meal-34/bot.js:5674",
-   "meal-34/bot.js:5692",
-   "meal-34/bot.js:5741",
-   "meal-34/bot.js:5749",
-   "meal-34/bot.js:5760"
+   "meal-34/bot.js:3493",
+   "meal-34/bot.js:3516",
+   "meal-34/bot.js:3691",
+   "meal-34/bot.js:5427",
+   "meal-34/bot.js:5454",
+   "meal-34/bot.js:5481",
+   "meal-34/bot.js:5513",
+   "meal-34/bot.js:5538",
+   "meal-34/bot.js:5591",
+   "meal-34/bot.js:5602",
+   "meal-34/bot.js:5616",
+   "meal-34/bot.js:5638",
+   "meal-34/bot.js:5657",
+   "meal-34/bot.js:5675",
+   "meal-34/bot.js:5693",
+   "meal-34/bot.js:5742",
+   "meal-34/bot.js:5750",
+   "meal-34/bot.js:5761"
   ],
   "kind": [
    "js"
@@ -45278,14 +45347,14 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3494",
-   "meal-34/bot.js:5639",
-   "meal-34/bot.js:5658",
-   "meal-34/bot.js:5743",
-   "meal-34/bot.js:5751",
-   "meal-34/bot.js:5762",
+   "meal-34/bot.js:3495",
+   "meal-34/bot.js:5640",
+   "meal-34/bot.js:5659",
+   "meal-34/bot.js:5744",
+   "meal-34/bot.js:5752",
+   "meal-34/bot.js:5763",
    "meal-34/index.html:4050",
-   "meal-34/index.html:5605"
+   "meal-34/index.html:5615"
   ],
   "kind": [
    "js",
@@ -45304,7 +45373,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3496"
+   "meal-34/bot.js:3497"
   ],
   "kind": [
    "js"
@@ -45320,7 +45389,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3511"
+   "meal-34/bot.js:3512"
   ],
   "kind": [
    "js"
@@ -45336,8 +45405,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3519",
-   "meal-34/bot.js:5604"
+   "meal-34/bot.js:3520",
+   "meal-34/bot.js:5605"
   ],
   "kind": [
    "js"
@@ -45354,7 +45423,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3525"
+   "meal-34/bot.js:3526"
   ],
   "kind": [
    "js"
@@ -45370,7 +45439,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3527"
+   "meal-34/bot.js:3528"
   ],
   "kind": [
    "js"
@@ -45386,7 +45455,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3527"
+   "meal-34/bot.js:3528"
   ],
   "kind": [
    "js"
@@ -45402,8 +45471,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3580",
-   "meal-34/bot.js:4136"
+   "meal-34/bot.js:3581",
+   "meal-34/bot.js:4137"
   ],
   "kind": [
    "js"
@@ -45420,7 +45489,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3580"
+   "meal-34/bot.js:3581"
   ],
   "kind": [
    "js"
@@ -45436,7 +45505,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3583"
+   "meal-34/bot.js:3584"
   ],
   "kind": [
    "js"
@@ -45452,7 +45521,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3644"
+   "meal-34/bot.js:3645"
   ],
   "kind": [
    "js"
@@ -45468,7 +45537,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3664"
+   "meal-34/bot.js:3665"
   ],
   "kind": [
    "js"
@@ -45484,7 +45553,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3672"
+   "meal-34/bot.js:3673"
   ],
   "kind": [
    "js"
@@ -45500,7 +45569,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3684"
+   "meal-34/bot.js:3685"
   ],
   "kind": [
    "js"
@@ -45516,9 +45585,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3839",
    "meal-34/bot.js:3840",
-   "meal-34/bot.js:3845"
+   "meal-34/bot.js:3841",
+   "meal-34/bot.js:3846"
   ],
   "kind": [
    "js"
@@ -45534,8 +45603,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3840",
-   "meal-34/bot.js:3845"
+   "meal-34/bot.js:3841",
+   "meal-34/bot.js:3846"
   ],
   "kind": [
    "js"
@@ -45551,7 +45620,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3842"
+   "meal-34/bot.js:3843"
   ],
   "kind": [
    "js"
@@ -45567,7 +45636,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3842"
+   "meal-34/bot.js:3843"
   ],
   "kind": [
    "js"
@@ -45583,8 +45652,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3846",
-   "meal-34/bot.js:3888"
+   "meal-34/bot.js:3847",
+   "meal-34/bot.js:3889"
   ],
   "kind": [
    "js"
@@ -45600,7 +45669,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3851"
+   "meal-34/bot.js:3852"
   ],
   "kind": [
    "js"
@@ -45616,7 +45685,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3854"
+   "meal-34/bot.js:3855"
   ],
   "kind": [
    "js"
@@ -45632,7 +45701,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3857"
+   "meal-34/bot.js:3858"
   ],
   "kind": [
    "js"
@@ -45648,7 +45717,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3859"
+   "meal-34/bot.js:3860"
   ],
   "kind": [
    "js"
@@ -45664,8 +45733,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3864",
-   "meal-34/bot.js:3866"
+   "meal-34/bot.js:3865",
+   "meal-34/bot.js:3867"
   ],
   "kind": [
    "js"
@@ -45681,7 +45750,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3880"
+   "meal-34/bot.js:3881"
   ],
   "kind": [
    "js"
@@ -45697,7 +45766,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3966"
+   "meal-34/bot.js:3967"
   ],
   "kind": [
    "js"
@@ -45713,7 +45782,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3971"
+   "meal-34/bot.js:3972"
   ],
   "kind": [
    "js"
@@ -45729,7 +45798,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3979"
+   "meal-34/bot.js:3980"
   ],
   "kind": [
    "js"
@@ -45745,7 +45814,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3982"
+   "meal-34/bot.js:3983"
   ],
   "kind": [
    "js"
@@ -45761,7 +45830,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3982"
+   "meal-34/bot.js:3983"
   ],
   "kind": [
    "js"
@@ -45777,7 +45846,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3982"
+   "meal-34/bot.js:3983"
   ],
   "kind": [
    "js"
@@ -45793,7 +45862,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3983"
+   "meal-34/bot.js:3984"
   ],
   "kind": [
    "js"
@@ -45809,7 +45878,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:3986"
+   "meal-34/bot.js:3987"
   ],
   "kind": [
    "js"
@@ -45825,7 +45894,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4023"
+   "meal-34/bot.js:4024"
   ],
   "kind": [
    "js"
@@ -45841,7 +45910,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4026"
+   "meal-34/bot.js:4027"
   ],
   "kind": [
    "js"
@@ -45857,7 +45926,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4057"
+   "meal-34/bot.js:4058"
   ],
   "kind": [
    "js"
@@ -45873,8 +45942,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4076",
-   "meal-34/bot.js:4176"
+   "meal-34/bot.js:4077",
+   "meal-34/bot.js:4177"
   ],
   "kind": [
    "js"
@@ -45890,7 +45959,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4087"
+   "meal-34/bot.js:4088"
   ],
   "kind": [
    "js"
@@ -45906,7 +45975,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4101"
+   "meal-34/bot.js:4102"
   ],
   "kind": [
    "js"
@@ -45922,7 +45991,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4109"
+   "meal-34/bot.js:4110"
   ],
   "kind": [
    "js"
@@ -45938,7 +46007,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4116"
+   "meal-34/bot.js:4117"
   ],
   "kind": [
    "p"
@@ -45954,7 +46023,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4140"
+   "meal-34/bot.js:4141"
   ],
   "kind": [
    "js"
@@ -45970,7 +46039,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4158"
+   "meal-34/bot.js:4159"
   ],
   "kind": [
    "js"
@@ -45986,7 +46055,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4167"
+   "meal-34/bot.js:4168"
   ],
   "kind": [
    "js"
@@ -46002,7 +46071,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4168"
+   "meal-34/bot.js:4169"
   ],
   "kind": [
    "p"
@@ -46018,7 +46087,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4169"
+   "meal-34/bot.js:4170"
   ],
   "kind": [
    "js"
@@ -46034,7 +46103,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4182"
+   "meal-34/bot.js:4183"
   ],
   "kind": [
    "js"
@@ -46050,7 +46119,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4183"
+   "meal-34/bot.js:4184"
   ],
   "kind": [
    "js"
@@ -46066,7 +46135,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4185"
+   "meal-34/bot.js:4186"
   ],
   "kind": [
    "js"
@@ -46082,7 +46151,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4186"
+   "meal-34/bot.js:4187"
   ],
   "kind": [
    "js"
@@ -46098,7 +46167,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4189"
+   "meal-34/bot.js:4190"
   ],
   "kind": [
    "js"
@@ -46114,7 +46183,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4199"
+   "meal-34/bot.js:4200"
   ],
   "kind": [
    "js"
@@ -46130,7 +46199,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4199"
+   "meal-34/bot.js:4200"
   ],
   "kind": [
    "js"
@@ -46146,7 +46215,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4200"
+   "meal-34/bot.js:4201"
   ],
   "kind": [
    "js"
@@ -46162,7 +46231,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4200"
+   "meal-34/bot.js:4201"
   ],
   "kind": [
    "js"
@@ -46178,7 +46247,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4214"
+   "meal-34/bot.js:4215"
   ],
   "kind": [
    "js"
@@ -46194,8 +46263,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4238",
-   "meal-34/bot.js:5734"
+   "meal-34/bot.js:4239",
+   "meal-34/bot.js:5735"
   ],
   "kind": [
    "js"
@@ -46212,7 +46281,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4261"
+   "meal-34/bot.js:4262"
   ],
   "kind": [
    "p"
@@ -46228,7 +46297,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4375"
+   "meal-34/bot.js:4376"
   ],
   "kind": [
    "p"
@@ -46244,7 +46313,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4375"
+   "meal-34/bot.js:4376"
   ],
   "kind": [
    "js"
@@ -46256,24 +46325,6 @@
  {
   "key": "meal.ne_doedeno_zapisal_sedennuyu_chast",
   "ru": "не доедено — записал съеденную часть",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/bot.js:4384",
-   "meal-34/bot.js:4387"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "set ll.left, in handle0",
-   "set l.left, in handle0"
-  ]
- },
- {
-  "key": "meal.ne_doedeno_skolko_ostalos_menshe",
-  "ru": "не доедено — сколько осталось? «Меньше» — половина",
   "apps": [
    "meal"
   ],
@@ -46290,13 +46341,31 @@
   ]
  },
  {
+  "key": "meal.ne_doedeno_skolko_ostalos_menshe",
+  "ru": "не доедено — сколько осталось? «Меньше» — половина",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:4386",
+   "meal-34/bot.js:4389"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set ll.left, in handle0",
+   "set l.left, in handle0"
+  ]
+ },
+ {
   "key": "meal.zapisat_po_otdelnosti",
   "ru": "{x} записать по отдельности: {join}.",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4405"
+   "meal-34/bot.js:4406"
   ],
   "kind": [
    "js"
@@ -46312,7 +46381,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4405"
+   "meal-34/bot.js:4406"
   ],
   "kind": [
    "js"
@@ -46328,7 +46397,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4405"
+   "meal-34/bot.js:4406"
   ],
   "kind": [
    "js"
@@ -46344,7 +46413,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4406"
+   "meal-34/bot.js:4407"
   ],
   "kind": [
    "js"
@@ -46360,9 +46429,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4406",
+   "meal-34/bot.js:4407",
    "meal-34/counters.js:138",
-   "meal-34/index.html:5501"
+   "meal-34/index.html:5511"
   ],
   "kind": [
    "js"
@@ -46380,7 +46449,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4407"
+   "meal-34/bot.js:4408"
   ],
   "kind": [
    "js"
@@ -46396,7 +46465,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4407"
+   "meal-34/bot.js:4408"
   ],
   "kind": [
    "js"
@@ -46412,7 +46481,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4407"
+   "meal-34/bot.js:4408"
   ],
   "kind": [
    "p"
@@ -46428,7 +46497,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4407"
+   "meal-34/bot.js:4408"
   ],
   "kind": [
    "js"
@@ -46444,7 +46513,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4407"
+   "meal-34/bot.js:4408"
   ],
   "kind": [
    "js"
@@ -46460,7 +46529,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4421"
+   "meal-34/bot.js:4422"
   ],
   "kind": [
    "js"
@@ -46476,7 +46545,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4428",
+   "meal-34/bot.js:4429",
    "meal-34/index.html:4051"
   ],
   "kind": [
@@ -46494,7 +46563,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4430"
+   "meal-34/bot.js:4431"
   ],
   "kind": [
    "p"
@@ -46510,9 +46579,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4430",
+   "meal-34/bot.js:4431",
    "meal-34/index.html:4049",
-   "meal-34/index.html:5604"
+   "meal-34/index.html:5614"
   ],
   "kind": [
    "js"
@@ -46530,7 +46599,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4433"
+   "meal-34/bot.js:4434"
   ],
   "kind": [
    "p"
@@ -46546,7 +46615,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4436"
+   "meal-34/bot.js:4437"
   ],
   "kind": [
    "js"
@@ -46562,7 +46631,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4437"
+   "meal-34/bot.js:4438"
   ],
   "kind": [
    "js"
@@ -46578,7 +46647,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4444"
+   "meal-34/bot.js:4445"
   ],
   "kind": [
    "p"
@@ -46594,7 +46663,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4485"
+   "meal-34/bot.js:4486"
   ],
   "kind": [
    "js"
@@ -46610,7 +46679,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4490"
+   "meal-34/bot.js:4491"
   ],
   "kind": [
    "p"
@@ -46626,7 +46695,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4510"
+   "meal-34/bot.js:4511"
   ],
   "kind": [
    "js"
@@ -46642,7 +46711,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4511"
+   "meal-34/bot.js:4512"
   ],
   "kind": [
    "js"
@@ -46658,7 +46727,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4511"
+   "meal-34/bot.js:4512"
   ],
   "kind": [
    "js"
@@ -46674,7 +46743,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4511"
+   "meal-34/bot.js:4512"
   ],
   "kind": [
    "js"
@@ -46690,7 +46759,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4523"
+   "meal-34/bot.js:4524"
   ],
   "kind": [
    "p"
@@ -46706,7 +46775,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4588"
+   "meal-34/bot.js:4589"
   ],
   "kind": [
    "p"
@@ -46722,7 +46791,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4588"
+   "meal-34/bot.js:4589"
   ],
   "kind": [
    "js"
@@ -46738,7 +46807,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4611",
+   "meal-34/bot.js:4612",
    "meal-34/meal-periods.js:252"
   ],
   "kind": [
@@ -46757,7 +46826,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4626"
+   "meal-34/bot.js:4627"
   ],
   "kind": [
    "js"
@@ -46773,7 +46842,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4635"
+   "meal-34/bot.js:4636"
   ],
   "kind": [
    "js"
@@ -46789,7 +46858,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4635"
+   "meal-34/bot.js:4636"
   ],
   "kind": [
    "js"
@@ -46805,7 +46874,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4635"
+   "meal-34/bot.js:4636"
   ],
   "kind": [
    "js"
@@ -46821,7 +46890,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4638"
+   "meal-34/bot.js:4639"
   ],
   "kind": [
    "js"
@@ -46837,7 +46906,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4656"
+   "meal-34/bot.js:4657"
   ],
   "kind": [
    "p"
@@ -46853,7 +46922,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4789"
+   "meal-34/bot.js:4790"
   ],
   "kind": [
    "p"
@@ -46869,8 +46938,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4866",
-   "meal-34/bot.js:4941"
+   "meal-34/bot.js:4867",
+   "meal-34/bot.js:4942"
   ],
   "kind": [
    "js"
@@ -46887,8 +46956,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4871",
-   "meal-34/bot.js:4929"
+   "meal-34/bot.js:4872",
+   "meal-34/bot.js:4930"
   ],
   "kind": [
    "js"
@@ -46906,7 +46975,7 @@
    "sport"
   ],
   "where": [
-   "meal-34/bot.js:4928",
+   "meal-34/bot.js:4929",
    "sport-46/sport/src/app.js:35",
    "sport-46/sport/src/app.js:49",
    "sport-46/sport/src/refinements.js:74",
@@ -46930,7 +46999,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4934"
+   "meal-34/bot.js:4935"
   ],
   "kind": [
    "js"
@@ -46946,7 +47015,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4934"
+   "meal-34/bot.js:4935"
   ],
   "kind": [
    "js"
@@ -46962,7 +47031,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4934"
+   "meal-34/bot.js:4935"
   ],
   "kind": [
    "js"
@@ -46978,7 +47047,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4934"
+   "meal-34/bot.js:4935"
   ],
   "kind": [
    "js"
@@ -46994,7 +47063,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4934"
+   "meal-34/bot.js:4935"
   ],
   "kind": [
    "js"
@@ -47010,7 +47079,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4968"
+   "meal-34/bot.js:4969"
   ],
   "kind": [
    "js"
@@ -47026,7 +47095,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4968"
+   "meal-34/bot.js:4969"
   ],
   "kind": [
    "js"
@@ -47042,7 +47111,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5077"
+   "meal-34/bot.js:5078"
   ],
   "kind": [
    "js"
@@ -47058,7 +47127,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5082"
+   "meal-34/bot.js:5083"
   ],
   "kind": [
    "js"
@@ -47074,7 +47143,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5102"
+   "meal-34/bot.js:5103"
   ],
   "kind": [
    "js"
@@ -47090,7 +47159,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5118"
+   "meal-34/bot.js:5119"
   ],
   "kind": [
    "js"
@@ -47106,8 +47175,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5165",
-   "meal-34/bot.js:5178"
+   "meal-34/bot.js:5166",
+   "meal-34/bot.js:5179"
   ],
   "kind": [
    "p"
@@ -47123,7 +47192,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5181"
+   "meal-34/bot.js:5182"
   ],
   "kind": [
    "js"
@@ -47139,7 +47208,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5196"
+   "meal-34/bot.js:5197"
   ],
   "kind": [
    "js"
@@ -47155,7 +47224,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5230"
+   "meal-34/bot.js:5231"
   ],
   "kind": [
    "js"
@@ -47171,7 +47240,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5247"
+   "meal-34/bot.js:5248"
   ],
   "kind": [
    "p"
@@ -47187,7 +47256,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5263"
+   "meal-34/bot.js:5264"
   ],
   "kind": [
    "js"
@@ -47203,7 +47272,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5302"
+   "meal-34/bot.js:5303"
   ],
   "kind": [
    "js"
@@ -47219,7 +47288,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5386"
+   "meal-34/bot.js:5387"
   ],
   "kind": [
    "js"
@@ -47235,7 +47304,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5386"
+   "meal-34/bot.js:5387"
   ],
   "kind": [
    "js"
@@ -47251,7 +47320,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5386"
+   "meal-34/bot.js:5387"
   ],
   "kind": [
    "js"
@@ -47267,7 +47336,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5388"
+   "meal-34/bot.js:5389"
   ],
   "kind": [
    "js"
@@ -47283,7 +47352,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5390"
+   "meal-34/bot.js:5391"
   ],
   "kind": [
    "js"
@@ -47299,7 +47368,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5393"
+   "meal-34/bot.js:5394"
   ],
   "kind": [
    "js"
@@ -47315,7 +47384,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5412"
+   "meal-34/bot.js:5413"
   ],
   "kind": [
    "js"
@@ -47331,7 +47400,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5419"
+   "meal-34/bot.js:5420"
   ],
   "kind": [
    "p"
@@ -47347,7 +47416,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5419"
+   "meal-34/bot.js:5420"
   ],
   "kind": [
    "js"
@@ -47363,7 +47432,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5438"
+   "meal-34/bot.js:5439"
   ],
   "kind": [
    "js"
@@ -47379,7 +47448,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5439"
+   "meal-34/bot.js:5440"
   ],
   "kind": [
    "js"
@@ -47395,7 +47464,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5441"
+   "meal-34/bot.js:5442"
   ],
   "kind": [
    "js"
@@ -47411,8 +47480,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5463",
-   "meal-34/bot.js:5486"
+   "meal-34/bot.js:5464",
+   "meal-34/bot.js:5487"
   ],
   "kind": [
    "js"
@@ -47429,7 +47498,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5511"
+   "meal-34/bot.js:5512"
   ],
   "kind": [
    "js"
@@ -47445,7 +47514,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5515"
+   "meal-34/bot.js:5516"
   ],
   "kind": [
    "js"
@@ -47461,7 +47530,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5522"
+   "meal-34/bot.js:5523"
   ],
   "kind": [
    "js"
@@ -47477,7 +47546,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5527"
+   "meal-34/bot.js:5528"
   ],
   "kind": [
    "js"
@@ -47493,7 +47562,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5528"
+   "meal-34/bot.js:5529"
   ],
   "kind": [
    "js"
@@ -47509,7 +47578,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5539"
+   "meal-34/bot.js:5540"
   ],
   "kind": [
    "js"
@@ -47525,9 +47594,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5543",
-   "meal-34/bot.js:5559",
-   "meal-34/bot.js:5566"
+   "meal-34/bot.js:5544",
+   "meal-34/bot.js:5560",
+   "meal-34/bot.js:5567"
   ],
   "kind": [
    "js"
@@ -47543,7 +47612,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5547"
+   "meal-34/bot.js:5548"
   ],
   "kind": [
    "js"
@@ -47559,7 +47628,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5547"
+   "meal-34/bot.js:5548"
   ],
   "kind": [
    "js"
@@ -47575,8 +47644,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5551",
-   "meal-34/bot.js:5562"
+   "meal-34/bot.js:5552",
+   "meal-34/bot.js:5563"
   ],
   "kind": [
    "js"
@@ -47592,7 +47661,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5563"
+   "meal-34/bot.js:5564"
   ],
   "kind": [
    "js"
@@ -47608,7 +47677,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5569"
+   "meal-34/bot.js:5570"
   ],
   "kind": [
    "js"
@@ -47624,7 +47693,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5571"
+   "meal-34/bot.js:5572"
   ],
   "kind": [
    "js"
@@ -47640,7 +47709,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5572"
+   "meal-34/bot.js:5573"
   ],
   "kind": [
    "js"
@@ -47656,7 +47725,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5589"
+   "meal-34/bot.js:5590"
   ],
   "kind": [
    "js"
@@ -47672,7 +47741,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5593"
+   "meal-34/bot.js:5594"
   ],
   "kind": [
    "js"
@@ -47688,7 +47757,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5600"
+   "meal-34/bot.js:5601"
   ],
   "kind": [
    "js"
@@ -47704,7 +47773,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5607"
+   "meal-34/bot.js:5608"
   ],
   "kind": [
    "js"
@@ -47720,8 +47789,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5609",
-   "meal-34/bot.js:5621"
+   "meal-34/bot.js:5610",
+   "meal-34/bot.js:5622"
   ],
   "kind": [
    "js"
@@ -47737,7 +47806,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5610"
+   "meal-34/bot.js:5611"
   ],
   "kind": [
    "js"
@@ -47753,7 +47822,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5611"
+   "meal-34/bot.js:5612"
   ],
   "kind": [
    "js"
@@ -47769,7 +47838,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5612"
+   "meal-34/bot.js:5613"
   ],
   "kind": [
    "js"
@@ -47785,7 +47854,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5617"
+   "meal-34/bot.js:5618"
   ],
   "kind": [
    "js"
@@ -47801,7 +47870,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5620"
+   "meal-34/bot.js:5621"
   ],
   "kind": [
    "js"
@@ -47817,7 +47886,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5620"
+   "meal-34/bot.js:5621"
   ],
   "kind": [
    "js"
@@ -47833,7 +47902,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5632"
+   "meal-34/bot.js:5633"
   ],
   "kind": [
    "js"
@@ -47849,7 +47918,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5646"
+   "meal-34/bot.js:5647"
   ],
   "kind": [
    "js"
@@ -47865,7 +47934,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5651"
+   "meal-34/bot.js:5652"
   ],
   "kind": [
    "js"
@@ -47881,7 +47950,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5669"
+   "meal-34/bot.js:5670"
   ],
   "kind": [
    "js"
@@ -47897,7 +47966,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5671"
+   "meal-34/bot.js:5672"
   ],
   "kind": [
    "js"
@@ -47913,7 +47982,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5676"
+   "meal-34/bot.js:5677"
   ],
   "kind": [
    "js"
@@ -47929,7 +47998,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5676"
+   "meal-34/bot.js:5677"
   ],
   "kind": [
    "js"
@@ -47945,7 +48014,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5677"
+   "meal-34/bot.js:5678"
   ],
   "kind": [
    "js"
@@ -47961,7 +48030,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5698"
+   "meal-34/bot.js:5699"
   ],
   "kind": [
    "js"
@@ -47977,7 +48046,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5720"
+   "meal-34/bot.js:5721"
   ],
   "kind": [
    "js"
@@ -47993,7 +48062,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5727"
+   "meal-34/bot.js:5728"
   ],
   "kind": [
    "js"
@@ -48009,7 +48078,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5728"
+   "meal-34/bot.js:5729"
   ],
   "kind": [
    "js"
@@ -48025,7 +48094,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5729"
+   "meal-34/bot.js:5730"
   ],
   "kind": [
    "js"
@@ -48041,7 +48110,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5736"
+   "meal-34/bot.js:5737"
   ],
   "kind": [
    "js"
@@ -48057,7 +48126,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5767"
+   "meal-34/bot.js:5768"
   ],
   "kind": [
    "js"
@@ -48073,7 +48142,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5783"
+   "meal-34/bot.js:5784"
   ],
   "kind": [
    "js"
@@ -48089,7 +48158,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5789"
+   "meal-34/bot.js:5790"
   ],
   "kind": [
    "js"
@@ -48105,7 +48174,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5847"
+   "meal-34/bot.js:5848"
   ],
   "kind": [
    "js"
@@ -48121,7 +48190,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5894"
+   "meal-34/bot.js:5895"
   ],
   "kind": [
    "js"
@@ -48137,7 +48206,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5895"
+   "meal-34/bot.js:5896"
   ],
   "kind": [
    "js"
@@ -48153,7 +48222,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5896"
+   "meal-34/bot.js:5897"
   ],
   "kind": [
    "js"
@@ -48169,7 +48238,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5898"
+   "meal-34/bot.js:5899"
   ],
   "kind": [
    "js"
@@ -48185,8 +48254,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5905",
-   "meal-34/bot.js:5906"
+   "meal-34/bot.js:5906",
+   "meal-34/bot.js:5907"
   ],
   "kind": [
    "js"
@@ -48202,7 +48271,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5920"
+   "meal-34/bot.js:5921"
   ],
   "kind": [
    "js"
@@ -48218,7 +48287,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5920"
+   "meal-34/bot.js:5921"
   ],
   "kind": [
    "js"
@@ -48234,7 +48303,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5921"
+   "meal-34/bot.js:5922"
   ],
   "kind": [
    "js"
@@ -48250,7 +48319,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:6018"
+   "meal-34/bot.js:6019"
   ],
   "kind": [
    "js"
@@ -48266,7 +48335,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:6018"
+   "meal-34/bot.js:6019"
   ],
   "kind": [
    "js"
@@ -48575,7 +48644,7 @@
   "where": [
    "meal-34/catalog-preview.js:6",
    "meal-34/catalog-preview.js:12",
-   "meal-34/index.html:5729"
+   "meal-34/index.html:5742"
   ],
   "kind": [
    "js"
@@ -48595,7 +48664,7 @@
   "where": [
    "meal-34/catalog-preview.js:6",
    "meal-34/catalog-preview.js:12",
-   "meal-34/index.html:5757",
+   "meal-34/index.html:5770",
    "meal-34/report.js:15",
    "meal-34/substances.js:641",
    "meal-34/supplements.js:8"
@@ -49651,14 +49720,45 @@
    "meal"
   ],
   "where": [
-   "meal-34/catalog.js:178",
    "meal-34/catalog.js:182"
   ],
   "kind": [
    "js"
   ],
   "ctx": [
-   "prop source, in addRecipes"
+   "prop source, in field"
+  ]
+ },
+ {
+  "key": "meal.net_dannykh_ni_u_odnogo",
+  "ru": "Нет данных ни у одного ингредиента.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/catalog.js:183"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop notes, in field"
+  ]
+ },
+ {
+  "key": "meal.nepolnye_dannye_summa_izvestnykh_znachen",
+  "ru": "Неполные данные: сумма известных значений. Нет данных: {join}.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/catalog.js:183"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop notes, in field"
   ]
  },
  {
@@ -49668,30 +49768,13 @@
    "meal"
   ],
   "where": [
-   "meal-34/catalog.js:178"
+   "meal-34/catalog.js:187"
   ],
   "kind": [
    "js"
   ],
   "ctx": [
-   "prop notes, in addRecipes"
-  ]
- },
- {
-  "key": "meal.net_rezultata_po_odnomu_ili",
-  "ru": "Нет результата по одному или нескольким ингредиентам.",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/catalog.js:178",
-   "meal-34/catalog.js:182"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "prop notes, in addRecipes"
+   "call field(), in addRecipes"
   ]
  },
  {
@@ -49701,13 +49784,13 @@
    "meal"
   ],
   "where": [
-   "meal-34/catalog.js:182"
+   "meal-34/catalog.js:190"
   ],
   "kind": [
    "js"
   ],
   "ctx": [
-   "prop notes, in addRecipes"
+   "call field(), in addRecipes"
   ]
  },
  {
@@ -49717,7 +49800,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/catalog.js:185"
+   "meal-34/catalog.js:193"
   ],
   "kind": [
    "js"
@@ -49733,7 +49816,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/catalog.js:185",
+   "meal-34/catalog.js:193",
    "meal-34/report.js:53"
   ],
   "kind": [
@@ -49751,7 +49834,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/catalog.js:185"
+   "meal-34/catalog.js:193"
   ],
   "kind": [
    "js"
@@ -49767,7 +49850,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/catalog.js:194"
+   "meal-34/catalog.js:202"
   ],
   "kind": [
    "js"
@@ -50822,6 +50905,54 @@
   ]
  },
  {
+  "key": "meal.na_100_g_5",
+  "ru": "на 100 г",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/compare-sheet.js:27"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call esc(), in html"
+  ]
+ },
+ {
+  "key": "meal.podelitsya",
+  "ru": "{SHARE} Поделиться",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/compare-sheet.js:37"
+  ],
+  "kind": [
+   "button"
+  ],
+  "ctx": [
+   "set h, in html"
+  ]
+ },
+ {
+  "key": "meal.sostav_na_100_g_2",
+  "ru": "Состав на 100 г",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/compare-sheet.js:44"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop title, in open"
+  ]
+ },
+ {
   "key": "meal.zakryt_kartochku_otmeniv_nesokhranennye",
   "ru": "Закрыть карточку, отменив несохранённые изменения",
   "apps": [
@@ -50999,8 +51130,8 @@
    "meal-34/index.html:4664",
    "meal-34/index.html:4676",
    "meal-34/index.html:4733",
-   "meal-34/index.html:5650",
-   "meal-34/index.html:5852",
+   "meal-34/index.html:5663",
+   "meal-34/index.html:5865",
    "meal-34/supplement-nutrition.js:67",
    "meal-34/supplements.js:103"
   ],
@@ -51024,8 +51155,8 @@
    "meal-34/index.html:4664",
    "meal-34/index.html:4676",
    "meal-34/index.html:4733",
-   "meal-34/index.html:5650",
-   "meal-34/index.html:5852",
+   "meal-34/index.html:5663",
+   "meal-34/index.html:5865",
    "meal-34/supplement-nutrition.js:67",
    "meal-34/supplements.js:103"
   ],
@@ -51789,19 +51920,21 @@
   ],
   "where": [
    "meal-34/counters.js:238",
+   "sport-46/sport/src/catalog-groups.js:35",
    "sport-46/sport/src/delete-rules.js:66",
    "sport-46/sport/src/food-counters.js:70",
    "sport-46/sport/src/settings-layout.js:68"
   ],
   "kind": [
    "js",
+   "h2",
    "div",
    "button"
   ],
   "ctx": [
    "set dialog.innerHTML, in render",
-   "var label, in renderProfile",
-   "call openSheet()"
+   "call replace(), in renderProfile",
+   "var label, in renderProfile"
   ]
  },
  {
@@ -52090,7 +52223,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:20"
+   "meal-34/food-libraries.js:22"
   ],
   "kind": [
    "js"
@@ -52106,7 +52239,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:28"
+   "meal-34/food-libraries.js:30"
   ],
   "kind": [
    "js"
@@ -52122,8 +52255,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:33",
-   "meal-34/food-libraries.js:137"
+   "meal-34/food-libraries.js:35",
+   "meal-34/food-libraries.js:139"
   ],
   "kind": [
    "js"
@@ -52140,7 +52273,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:67"
+   "meal-34/food-libraries.js:69"
   ],
   "kind": [
    "js"
@@ -52156,7 +52289,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:70"
+   "meal-34/food-libraries.js:72"
   ],
   "kind": [
    "js"
@@ -52172,7 +52305,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:72"
+   "meal-34/food-libraries.js:74"
   ],
   "kind": [
    "js"
@@ -52188,8 +52321,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:84",
-   "meal-34/food-libraries.js:139"
+   "meal-34/food-libraries.js:86",
+   "meal-34/food-libraries.js:141"
   ],
   "kind": [
    "js"
@@ -52206,8 +52339,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:88",
-   "meal-34/food-libraries.js:148"
+   "meal-34/food-libraries.js:90",
+   "meal-34/food-libraries.js:150"
   ],
   "kind": [
    "js"
@@ -52225,9 +52358,9 @@
    "sport"
   ],
   "where": [
-   "meal-34/food-libraries.js:129",
-   "meal-34/food-libraries.js:144",
-   "meal-34/food-libraries.js:152",
+   "meal-34/food-libraries.js:131",
+   "meal-34/food-libraries.js:146",
+   "meal-34/food-libraries.js:154",
    "sport-46/sport/src/planning.js:3"
   ],
   "kind": [
@@ -52246,7 +52379,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/food-libraries.js:136"
+   "meal-34/food-libraries.js:138"
   ],
   "kind": [
    "js"
@@ -52502,7 +52635,7 @@
   ],
   "where": [
    "meal-34/index.html:1742",
-   "meal-34/index.html:5967"
+   "meal-34/index.html:5980"
   ],
   "kind": [
    "button[aria-label]",
@@ -57506,7 +57639,7 @@
   ],
   "where": [
    "meal-34/index.html:2759",
-   "shared/meal-products-model.js:92 (meal)"
+   "shared/meal-products-model.js:104 (meal)"
   ],
   "kind": [
    "js"
@@ -58994,7 +59127,7 @@
   ],
   "where": [
    "meal-34/index.html:4054",
-   "meal-34/index.html:5608"
+   "meal-34/index.html:5618"
   ],
   "kind": [
    "js"
@@ -59489,8 +59622,8 @@
   ],
   "where": [
    "meal-34/index.html:4268",
-   "meal-34/index.html:6284",
-   "meal-34/index.html:6285"
+   "meal-34/index.html:6298",
+   "meal-34/index.html:6299"
   ],
   "kind": [
    "js"
@@ -59818,8 +59951,8 @@
   "where": [
    "meal-34/index.html:4517",
    "meal-34/index.html:4794",
-   "meal-34/index.html:5656",
-   "meal-34/index.html:5749"
+   "meal-34/index.html:5669",
+   "meal-34/index.html:5762"
   ],
   "kind": [
    "js"
@@ -61682,13 +61815,29 @@
   ]
  },
  {
+  "key": "meal.min_2",
+  "ru": "{min} мин ·",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:5446"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in recipeCap"
+  ]
+ },
+ {
   "key": "meal.sovety_ii",
   "ru": "Советы ИИ",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5459"
+   "meal-34/index.html:5469"
   ],
   "kind": [
    "b"
@@ -61704,7 +61853,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5466"
+   "meal-34/index.html:5476"
   ],
   "kind": [
    "js"
@@ -61721,7 +61870,7 @@
    "sport"
   ],
   "where": [
-   "meal-34/index.html:5482",
+   "meal-34/index.html:5492",
    "sport-46/sport/src/catalog-groups.js:32",
    "sport-46/sport/src/exercise-context.js:90"
   ],
@@ -61742,7 +61891,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5496"
+   "meal-34/index.html:5506"
   ],
   "kind": [
    "js"
@@ -61758,7 +61907,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5515"
+   "meal-34/index.html:5525"
   ],
   "kind": [
    "js"
@@ -61768,29 +61917,13 @@
   ]
  },
  {
-  "key": "meal.kkal_8",
-  "ru": "{x}{round} ккал",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:5555"
-  ],
-  "kind": [
-   "small"
-  ],
-  "ctx": [
-   "return, in sugHTML"
-  ]
- },
- {
   "key": "meal.vzyat",
   "ru": "Взять",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5555"
+   "meal-34/index.html:5565"
   ],
   "kind": [
    "button"
@@ -61800,31 +61933,13 @@
   ]
  },
  {
-  "key": "meal.min_2",
-  "ru": "{min} мин ·",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:5555",
-   "meal-34/index.html:5666"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "return, in sugHTML",
-   "var h, in renderFavs"
-  ]
- },
- {
   "key": "meal.bolshe_idey_po_etomu_zaprosu",
   "ru": "Больше идей по этому запросу нет. Спроси по-другому — например, «ужин с рыбой».",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5562"
+   "meal-34/index.html:5572"
   ],
   "kind": [
    "p"
@@ -61840,7 +61955,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5564"
+   "meal-34/index.html:5574"
   ],
   "kind": [
    "p"
@@ -61856,7 +61971,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5564"
+   "meal-34/index.html:5574"
   ],
   "kind": [
    "js"
@@ -61872,7 +61987,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5564"
+   "meal-34/index.html:5574"
   ],
   "kind": [
    "js"
@@ -61888,7 +62003,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5569"
+   "meal-34/index.html:5579"
   ],
   "kind": [
    "js"
@@ -61904,7 +62019,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5571"
+   "meal-34/index.html:5581"
   ],
   "kind": [
    "p"
@@ -61920,7 +62035,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5571"
+   "meal-34/index.html:5581"
   ],
   "kind": [
    "p"
@@ -61936,7 +62051,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5603"
+   "meal-34/index.html:5613"
   ],
   "kind": [
    "p"
@@ -61952,7 +62067,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5604"
+   "meal-34/index.html:5614"
   ],
   "kind": [
    "js"
@@ -61968,7 +62083,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5606"
+   "meal-34/index.html:5616"
   ],
   "kind": [
    "p"
@@ -61984,7 +62099,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5607"
+   "meal-34/index.html:5617"
   ],
   "kind": [
    "p"
@@ -62000,7 +62115,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5609"
+   "meal-34/index.html:5619"
   ],
   "kind": [
    "js"
@@ -62010,13 +62125,13 @@
   ]
  },
  {
-  "key": "meal.belki_g_zhiry_g_uglevody",
-  "ru": "белки {round} г, жиры {round2} г, углеводы {round3} г",
+  "key": "meal.belki_zhiry_uglevody",
+  "ru": "белки {say}, жиры {say2}, углеводы {say3}",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5618"
+   "meal-34/index.html:5631"
   ],
   "kind": [
    "span[aria-label]"
@@ -62026,30 +62141,14 @@
   ]
  },
  {
-  "key": "meal.min_kkal",
-  "ru": "{min} мин · {round} ккал",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:5626"
-  ],
-  "kind": [
-   "small"
-  ],
-  "ctx": [
-   "var h, in renderCol"
-  ]
- },
- {
   "key": "meal.dobavit_v_moi_retsepty",
   "ru": "Добавить в мои рецепты",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5629",
-   "meal-34/index.html:5670"
+   "meal-34/index.html:5642",
+   "meal-34/index.html:5683"
   ],
   "kind": [
    "button"
@@ -62066,8 +62165,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5657",
-   "meal-34/index.html:5750"
+   "meal-34/index.html:5670",
+   "meal-34/index.html:5763"
   ],
   "kind": [
    "js"
@@ -62078,29 +62177,13 @@
   ]
  },
  {
-  "key": "meal.kkal_9",
-  "ru": "{x2}{round} ккал",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/index.html:5665"
-  ],
-  "kind": [
-   "small"
-  ],
-  "ctx": [
-   "var h, in renderFavs"
-  ]
- },
- {
   "key": "meal.vitamin_a",
   "ru": "Витамин A",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5700",
+   "meal-34/index.html:5713",
    "meal-34/report.js:8",
    "meal-34/substances.js:54"
   ],
@@ -62120,7 +62203,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5700",
+   "meal-34/index.html:5713",
    "meal-34/report.js:8",
    "meal-34/substances.js:60"
   ],
@@ -62140,7 +62223,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5701",
+   "meal-34/index.html:5714",
    "meal-34/report.js:8",
    "meal-34/substances.js:66"
   ],
@@ -62160,7 +62243,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5701",
+   "meal-34/index.html:5714",
    "meal-34/report.js:8",
    "meal-34/substances.js:72"
   ],
@@ -62180,7 +62263,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5702",
+   "meal-34/index.html:5715",
    "meal-34/report.js:9",
    "meal-34/substances.js:78"
   ],
@@ -62200,7 +62283,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5702",
+   "meal-34/index.html:5715",
    "meal-34/report.js:9",
    "meal-34/substances.js:84"
   ],
@@ -62220,7 +62303,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5703",
+   "meal-34/index.html:5716",
    "meal-34/report.js:9",
    "meal-34/substances.js:90"
   ],
@@ -62240,7 +62323,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5703"
+   "meal-34/index.html:5716"
   ],
   "kind": [
    "js"
@@ -62256,7 +62339,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5703",
+   "meal-34/index.html:5716",
    "meal-34/report.js:9",
    "meal-34/substances.js:102"
   ],
@@ -62276,7 +62359,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5704",
+   "meal-34/index.html:5717",
    "meal-34/report.js:9",
    "meal-34/substances.js:114"
   ],
@@ -62296,7 +62379,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5705",
+   "meal-34/index.html:5718",
    "meal-34/report.js:9",
    "meal-34/substances.js:120"
   ],
@@ -62316,7 +62399,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5706",
+   "meal-34/index.html:5719",
    "meal-34/report.js:9",
    "meal-34/substances.js:132"
   ],
@@ -62336,7 +62419,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5706",
+   "meal-34/index.html:5719",
    "meal-34/substances.js:468"
   ],
   "kind": [
@@ -62354,7 +62437,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5708",
+   "meal-34/index.html:5721",
    "meal-34/report.js:10",
    "meal-34/substances.js:138"
   ],
@@ -62374,7 +62457,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5708",
+   "meal-34/index.html:5721",
    "meal-34/report.js:10",
    "meal-34/substances.js:144"
   ],
@@ -62394,7 +62477,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5709",
+   "meal-34/index.html:5722",
    "meal-34/report.js:10",
    "meal-34/substances.js:150",
    "meal-34/supplements.js:8"
@@ -62415,7 +62498,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5709",
+   "meal-34/index.html:5722",
    "meal-34/report.js:10",
    "meal-34/substances.js:156"
   ],
@@ -62435,7 +62518,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5710",
+   "meal-34/index.html:5723",
    "meal-34/report.js:10",
    "meal-34/substances.js:162"
   ],
@@ -62455,14 +62538,14 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5710",
-   "meal-34/index.html:5713",
-   "meal-34/index.html:5716",
-   "meal-34/index.html:5717",
-   "meal-34/index.html:5718",
-   "meal-34/index.html:5719",
-   "meal-34/index.html:5720",
-   "meal-34/index.html:5724"
+   "meal-34/index.html:5723",
+   "meal-34/index.html:5726",
+   "meal-34/index.html:5729",
+   "meal-34/index.html:5730",
+   "meal-34/index.html:5731",
+   "meal-34/index.html:5732",
+   "meal-34/index.html:5733",
+   "meal-34/index.html:5737"
   ],
   "kind": [
    "js"
@@ -62480,7 +62563,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5711",
+   "meal-34/index.html:5724",
    "meal-34/report.js:10",
    "meal-34/substances.js:174"
   ],
@@ -62500,7 +62583,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5711",
+   "meal-34/index.html:5724",
    "meal-34/report.js:10",
    "meal-34/substances.js:180"
   ],
@@ -62520,7 +62603,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5712",
+   "meal-34/index.html:5725",
    "meal-34/report.js:10",
    "meal-34/substances.js:186"
   ],
@@ -62540,7 +62623,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5712",
+   "meal-34/index.html:5725",
    "meal-34/report.js:10",
    "meal-34/substances.js:192"
   ],
@@ -62560,7 +62643,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5713",
+   "meal-34/index.html:5726",
    "meal-34/substances.js:474"
   ],
   "kind": [
@@ -62578,7 +62661,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5713",
+   "meal-34/index.html:5726",
    "meal-34/report.js:10",
    "meal-34/substances.js:204"
   ],
@@ -62598,7 +62681,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5714",
+   "meal-34/index.html:5727",
    "meal-34/report.js:10",
    "meal-34/substances.js:198"
   ],
@@ -62618,7 +62701,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5714",
+   "meal-34/index.html:5727",
    "meal-34/report.js:10",
    "meal-34/substances.js:210"
   ],
@@ -62638,7 +62721,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5716",
+   "meal-34/index.html:5729",
    "meal-34/report.js:11",
    "meal-34/substances.js:222"
   ],
@@ -62658,7 +62741,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5716",
+   "meal-34/index.html:5729",
    "meal-34/report.js:11",
    "meal-34/substances.js:228"
   ],
@@ -62678,7 +62761,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5717",
+   "meal-34/index.html:5730",
    "meal-34/report.js:11",
    "meal-34/substances.js:234"
   ],
@@ -62698,7 +62781,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5717",
+   "meal-34/index.html:5730",
    "meal-34/report.js:11",
    "meal-34/substances.js:240"
   ],
@@ -62718,7 +62801,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5718"
+   "meal-34/index.html:5731"
   ],
   "kind": [
    "js"
@@ -62734,7 +62817,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5718"
+   "meal-34/index.html:5731"
   ],
   "kind": [
    "js"
@@ -62750,7 +62833,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5719",
+   "meal-34/index.html:5732",
    "meal-34/report.js:11",
    "meal-34/substances.js:270"
   ],
@@ -62770,7 +62853,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5719",
+   "meal-34/index.html:5732",
    "meal-34/report.js:11",
    "meal-34/substances.js:276"
   ],
@@ -62790,7 +62873,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5720",
+   "meal-34/index.html:5733",
    "meal-34/report.js:11",
    "meal-34/substances.js:282"
   ],
@@ -62810,7 +62893,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5721",
+   "meal-34/index.html:5734",
    "meal-34/report.js:11",
    "meal-34/substances.js:288"
   ],
@@ -62830,7 +62913,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5721",
+   "meal-34/index.html:5734",
    "meal-34/report.js:11",
    "meal-34/substances.js:294"
   ],
@@ -62850,7 +62933,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5721",
+   "meal-34/index.html:5734",
    "meal-34/report.js:11",
    "meal-34/substances.js:300"
   ],
@@ -62870,7 +62953,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5722",
+   "meal-34/index.html:5735",
    "meal-34/report.js:11",
    "meal-34/substances.js:306"
   ],
@@ -62890,7 +62973,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5722",
+   "meal-34/index.html:5735",
    "meal-34/report.js:11",
    "meal-34/substances.js:312"
   ],
@@ -62910,7 +62993,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5722",
+   "meal-34/index.html:5735",
    "meal-34/report.js:11",
    "meal-34/substances.js:318"
   ],
@@ -62930,7 +63013,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5722",
+   "meal-34/index.html:5735",
    "meal-34/report.js:11",
    "meal-34/substances.js:324"
   ],
@@ -62950,7 +63033,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5724"
+   "meal-34/index.html:5737"
   ],
   "kind": [
    "js"
@@ -62966,7 +63049,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5724"
+   "meal-34/index.html:5737"
   ],
   "kind": [
    "js"
@@ -62982,7 +63065,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5724"
+   "meal-34/index.html:5737"
   ],
   "kind": [
    "js"
@@ -62998,7 +63081,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5725"
+   "meal-34/index.html:5738"
   ],
   "kind": [
    "js"
@@ -63014,7 +63097,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5725"
+   "meal-34/index.html:5738"
   ],
   "kind": [
    "js"
@@ -63030,7 +63113,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5726"
+   "meal-34/index.html:5739"
   ],
   "kind": [
    "js"
@@ -63046,7 +63129,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5726",
+   "meal-34/index.html:5739",
    "meal-34/substances.js:642"
   ],
   "kind": [
@@ -63064,7 +63147,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5726",
+   "meal-34/index.html:5739",
    "meal-34/substances.js:642"
   ],
   "kind": [
@@ -63082,7 +63165,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5727",
+   "meal-34/index.html:5740",
    "meal-34/substances.js:480"
   ],
   "kind": [
@@ -63100,7 +63183,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5727",
+   "meal-34/index.html:5740",
    "meal-34/report.js:12",
    "meal-34/substances.js:390"
   ],
@@ -63120,7 +63203,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5729"
+   "meal-34/index.html:5742"
   ],
   "kind": [
    "js"
@@ -63136,7 +63219,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5729"
+   "meal-34/index.html:5742"
   ],
   "kind": [
    "js"
@@ -63152,7 +63235,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5729"
+   "meal-34/index.html:5742"
   ],
   "kind": [
    "js"
@@ -63168,7 +63251,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5729"
+   "meal-34/index.html:5742"
   ],
   "kind": [
    "js"
@@ -63184,7 +63267,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5730",
+   "meal-34/index.html:5743",
    "meal-34/report.js:13",
    "meal-34/substances.js:438"
   ],
@@ -63204,7 +63287,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5730",
+   "meal-34/index.html:5743",
    "meal-34/report.js:13",
    "meal-34/substances.js:444"
   ],
@@ -63224,7 +63307,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5730",
+   "meal-34/index.html:5743",
    "meal-34/report.js:13",
    "meal-34/substances.js:450"
   ],
@@ -63244,7 +63327,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5732",
+   "meal-34/index.html:5745",
    "meal-34/report.js:13",
    "meal-34/substances.js:456"
   ],
@@ -63264,7 +63347,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5732",
+   "meal-34/index.html:5745",
    "meal-34/substances.js:486"
   ],
   "kind": [
@@ -63282,7 +63365,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5732",
+   "meal-34/index.html:5745",
    "meal-34/substances.js:492"
   ],
   "kind": [
@@ -63300,7 +63383,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5733",
+   "meal-34/index.html:5746",
    "meal-34/substances.js:498"
   ],
   "kind": [
@@ -63318,7 +63401,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5733"
+   "meal-34/index.html:5746"
   ],
   "kind": [
    "js"
@@ -63334,7 +63417,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5733"
+   "meal-34/index.html:5746"
   ],
   "kind": [
    "js"
@@ -63350,7 +63433,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5733"
+   "meal-34/index.html:5746"
   ],
   "kind": [
    "js"
@@ -63366,7 +63449,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5734",
+   "meal-34/index.html:5747",
    "meal-34/substances.js:522"
   ],
   "kind": [
@@ -63384,7 +63467,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5734",
+   "meal-34/index.html:5747",
    "meal-34/substances.js:528"
   ],
   "kind": [
@@ -63402,7 +63485,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5736",
+   "meal-34/index.html:5749",
    "meal-34/substances.js:534"
   ],
   "kind": [
@@ -63420,7 +63503,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5736",
+   "meal-34/index.html:5749",
    "meal-34/substances.js:540"
   ],
   "kind": [
@@ -63438,7 +63521,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5737",
+   "meal-34/index.html:5750",
    "meal-34/substances.js:546"
   ],
   "kind": [
@@ -63456,7 +63539,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5737",
+   "meal-34/index.html:5750",
    "meal-34/report.js:7",
    "meal-34/substances.js:42"
   ],
@@ -63476,7 +63559,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5737",
+   "meal-34/index.html:5750",
    "meal-34/substances.js:552"
   ],
   "kind": [
@@ -63494,7 +63577,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5754"
+   "meal-34/index.html:5767"
   ],
   "kind": [
    "js"
@@ -63510,7 +63593,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5758",
+   "meal-34/index.html:5771",
    "meal-34/report.js:15",
    "meal-34/substances.js:641",
    "meal-34/supplements.js:8"
@@ -63531,7 +63614,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5758"
+   "meal-34/index.html:5771"
   ],
   "kind": [
    "js"
@@ -63547,7 +63630,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5758"
+   "meal-34/index.html:5771"
   ],
   "kind": [
    "js"
@@ -63563,7 +63646,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5759",
+   "meal-34/index.html:5772",
    "meal-34/report.js:15",
    "meal-34/substances.js:641"
   ],
@@ -63583,7 +63666,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5759"
+   "meal-34/index.html:5772"
   ],
   "kind": [
    "js"
@@ -63599,7 +63682,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5759"
+   "meal-34/index.html:5772"
   ],
   "kind": [
    "js"
@@ -63615,7 +63698,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5762",
+   "meal-34/index.html:5775",
    "meal-34/report.js:15",
    "meal-34/user-products.js:7"
   ],
@@ -63635,7 +63718,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5763"
+   "meal-34/index.html:5776"
   ],
   "kind": [
    "js"
@@ -63651,7 +63734,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5769"
+   "meal-34/index.html:5782"
   ],
   "kind": [
    "js"
@@ -63667,7 +63750,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5769"
+   "meal-34/index.html:5782"
   ],
   "kind": [
    "js"
@@ -63683,7 +63766,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5769"
+   "meal-34/index.html:5782"
   ],
   "kind": [
    "js"
@@ -63699,7 +63782,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5790"
+   "meal-34/index.html:5803"
   ],
   "kind": [
    "js"
@@ -63715,7 +63798,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5791"
+   "meal-34/index.html:5804"
   ],
   "kind": [
    "js"
@@ -63731,7 +63814,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5825"
+   "meal-34/index.html:5838"
   ],
   "kind": [
    "js"
@@ -63747,7 +63830,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5849"
+   "meal-34/index.html:5862"
   ],
   "kind": [
    "js"
@@ -63763,7 +63846,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5849"
+   "meal-34/index.html:5862"
   ],
   "kind": [
    "js"
@@ -63779,7 +63862,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5856"
+   "meal-34/index.html:5869"
   ],
   "kind": [
    "p"
@@ -63795,7 +63878,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5856"
+   "meal-34/index.html:5869"
   ],
   "kind": [
    "js"
@@ -63811,7 +63894,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5856"
+   "meal-34/index.html:5869"
   ],
   "kind": [
    "js"
@@ -63827,7 +63910,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5857"
+   "meal-34/index.html:5870"
   ],
   "kind": [
    "p"
@@ -63843,7 +63926,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5857"
+   "meal-34/index.html:5870"
   ],
   "kind": [
    "js"
@@ -63859,7 +63942,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5864",
+   "meal-34/index.html:5877",
    "meal-34/usda.js:78"
   ],
   "kind": [
@@ -63878,7 +63961,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5866",
+   "meal-34/index.html:5879",
    "meal-34/report.js:12",
    "meal-34/substances.js:348",
    "meal-34/supplement-nutrition.js:92"
@@ -63900,7 +63983,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5867"
+   "meal-34/index.html:5880"
   ],
   "kind": [
    "button[aria-label]"
@@ -63916,8 +63999,8 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5869",
-   "meal-34/index.html:5878"
+   "meal-34/index.html:5882",
+   "meal-34/index.html:5891"
   ],
   "kind": [
    "p"
@@ -63934,7 +64017,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5878",
+   "meal-34/index.html:5891",
    "meal-34/supplements.js:8"
   ],
   "kind": [
@@ -63953,7 +64036,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5940"
+   "meal-34/index.html:5953"
   ],
   "kind": [
    "js"
@@ -63969,7 +64052,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5941"
+   "meal-34/index.html:5954"
   ],
   "kind": [
    "js"
@@ -63985,7 +64068,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5956"
+   "meal-34/index.html:5969"
   ],
   "kind": [
    "js"
@@ -64001,7 +64084,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5957"
+   "meal-34/index.html:5970"
   ],
   "kind": [
    "js"
@@ -64017,7 +64100,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5973"
+   "meal-34/index.html:5986"
   ],
   "kind": [
    "p"
@@ -64033,7 +64116,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5974"
+   "meal-34/index.html:5987"
   ],
   "kind": [
    "js"
@@ -64049,7 +64132,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5974"
+   "meal-34/index.html:5987"
   ],
   "kind": [
    "js"
@@ -64065,7 +64148,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:5978"
+   "meal-34/index.html:5991"
   ],
   "kind": [
    "span"
@@ -64081,7 +64164,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6079"
+   "meal-34/index.html:6092"
   ],
   "kind": [
    "js"
@@ -64097,7 +64180,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6127"
+   "meal-34/index.html:6140"
   ],
   "kind": [
    "js"
@@ -64113,7 +64196,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6207"
+   "meal-34/index.html:6220"
   ],
   "kind": [
    "js"
@@ -64129,7 +64212,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6207"
+   "meal-34/index.html:6220"
   ],
   "kind": [
    "js"
@@ -64145,7 +64228,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6233"
+   "meal-34/index.html:6247"
   ],
   "kind": [
    "js"
@@ -64161,7 +64244,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6273"
+   "meal-34/index.html:6287"
   ],
   "kind": [
    "js"
@@ -64177,7 +64260,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6296"
+   "meal-34/index.html:6310"
   ],
   "kind": [
    "js"
@@ -64193,7 +64276,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6296"
+   "meal-34/index.html:6310"
   ],
   "kind": [
    "js"
@@ -64209,7 +64292,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6296"
+   "meal-34/index.html:6310"
   ],
   "kind": [
    "js"
@@ -64225,7 +64308,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6433"
+   "meal-34/index.html:6447"
   ],
   "kind": [
    "js"
@@ -64241,7 +64324,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6433"
+   "meal-34/index.html:6447"
   ],
   "kind": [
    "js"
@@ -64257,7 +64340,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6634"
+   "meal-34/index.html:6648"
   ],
   "kind": [
    "js"
@@ -64273,7 +64356,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6635"
+   "meal-34/index.html:6649"
   ],
   "kind": [
    "js"
@@ -64289,7 +64372,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6635"
+   "meal-34/index.html:6649"
   ],
   "kind": [
    "js"
@@ -64305,7 +64388,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6635"
+   "meal-34/index.html:6649"
   ],
   "kind": [
    "js"
@@ -64321,7 +64404,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6636"
+   "meal-34/index.html:6650"
   ],
   "kind": [
    "js"
@@ -64337,7 +64420,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6637"
+   "meal-34/index.html:6651"
   ],
   "kind": [
    "js"
@@ -64353,7 +64436,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6638"
+   "meal-34/index.html:6652"
   ],
   "kind": [
    "js"
@@ -64369,7 +64452,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6639"
+   "meal-34/index.html:6653"
   ],
   "kind": [
    "js"
@@ -64385,7 +64468,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:6640"
+   "meal-34/index.html:6654"
   ],
   "kind": [
    "js"
@@ -67710,7 +67793,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:79 (meal)"
+   "shared/meal-products-model.js:91 (meal)"
   ],
   "kind": [
    "js"
@@ -67726,7 +67809,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:88 (meal)"
+   "shared/meal-products-model.js:100 (meal)"
   ],
   "kind": [
    "js"
@@ -67742,7 +67825,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:97 (meal)"
+   "shared/meal-products-model.js:109 (meal)"
   ],
   "kind": [
    "js"
@@ -67758,7 +67841,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:102 (meal)"
+   "shared/meal-products-model.js:114 (meal)"
   ],
   "kind": [
    "js"
@@ -67774,7 +67857,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:103 (meal)"
+   "shared/meal-products-model.js:115 (meal)"
   ],
   "kind": [
    "js"
@@ -67790,7 +67873,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:104 (meal)",
+   "shared/meal-products-model.js:116 (meal)",
    "meal-34/user-products.js:82"
   ],
   "kind": [
@@ -67808,7 +67891,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:105 (meal)"
+   "shared/meal-products-model.js:117 (meal)"
   ],
   "kind": [
    "js"
@@ -67824,7 +67907,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:108 (meal)"
+   "shared/meal-products-model.js:120 (meal)"
   ],
   "kind": [
    "js"
@@ -67840,7 +67923,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:109 (meal)"
+   "shared/meal-products-model.js:121 (meal)"
   ],
   "kind": [
    "js"
@@ -67856,7 +67939,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:110 (meal)"
+   "shared/meal-products-model.js:122 (meal)"
   ],
   "kind": [
    "js"
@@ -67872,7 +67955,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:111 (meal)"
+   "shared/meal-products-model.js:123 (meal)"
   ],
   "kind": [
    "js"
@@ -67888,7 +67971,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:112 (meal)"
+   "shared/meal-products-model.js:124 (meal)"
   ],
   "kind": [
    "js"
@@ -67904,7 +67987,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:113 (meal)"
+   "shared/meal-products-model.js:125 (meal)"
   ],
   "kind": [
    "js"
@@ -67920,7 +68003,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:114 (meal)"
+   "shared/meal-products-model.js:126 (meal)"
   ],
   "kind": [
    "js"
@@ -67936,7 +68019,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:116 (meal)"
+   "shared/meal-products-model.js:128 (meal)"
   ],
   "kind": [
    "js"
@@ -67952,7 +68035,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:116 (meal)"
+   "shared/meal-products-model.js:128 (meal)"
   ],
   "kind": [
    "js"
@@ -67968,7 +68051,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:117 (meal)"
+   "shared/meal-products-model.js:129 (meal)"
   ],
   "kind": [
    "js"
@@ -67984,7 +68067,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:129 (meal)"
+   "shared/meal-products-model.js:141 (meal)"
   ],
   "kind": [
    "js"
@@ -68000,7 +68083,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:130 (meal)"
+   "shared/meal-products-model.js:142 (meal)"
   ],
   "kind": [
    "js"
@@ -68016,7 +68099,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:141 (meal)"
+   "shared/meal-products-model.js:153 (meal)"
   ],
   "kind": [
    "js"
@@ -68032,7 +68115,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:142 (meal)"
+   "shared/meal-products-model.js:154 (meal)"
   ],
   "kind": [
    "js"
@@ -68048,7 +68131,7 @@
    "meal"
   ],
   "where": [
-   "shared/meal-products-model.js:145 (meal)"
+   "shared/meal-products-model.js:157 (meal)"
   ],
   "kind": [
    "js"
@@ -74326,38 +74409,6 @@
   ]
  },
  {
-  "key": "meal.b_2",
-  "ru": "Б",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/user-products.js:118"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "return, in macroText"
-  ]
- },
- {
-  "key": "meal.u_2",
-  "ru": "У",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/user-products.js:118"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "return, in macroText"
-  ]
- },
- {
   "key": "meal.udalit_pokazatel",
   "ru": "Удалить показатель {esc3}",
   "apps": [
@@ -79644,13 +79695,15 @@
    "sport"
   ],
   "where": [
-   "sport-46/sport/src/audit-simplify.js:58"
+   "sport-46/sport/src/audit-simplify.js:58",
+   "sport-46/sport/src/workout-flow.js:520"
   ],
   "kind": [
    "button[aria-label]"
   ],
   "ctx": [
-   "call insertAdjacentHTML(), in render"
+   "call insertAdjacentHTML(), in render",
+   "return, in renderDetail"
   ]
  },
  {
@@ -80637,6 +80690,74 @@
   ]
  },
  {
+  "key": "sport.nastroyki_trenirovok",
+  "ru": "Настройки тренировок",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/catalog-groups.js:35",
+   "sport-46/sport/src/free-timer.js:73",
+   "sport-46/sport/src/planning.js:132",
+   "sport-46/sport/src/refinements.js:74",
+   "sport-46/sport/src/settings-layout.js:68"
+  ],
+  "kind": [
+   "h2",
+   "js"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile",
+   "return, in renderProfile",
+   "prop app, in sportSettingsLayout"
+  ]
+ },
+ {
+  "key": "sport.uprazhnenie_4",
+  "ru": "Упражнение",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/catalog-groups.js:35",
+   "sport-46/sport/src/exercise-context.js:74",
+   "sport-46/sport/src/exercise-history.js:25",
+   "sport-46/sport/src/exercises/pull-up.html:191",
+   "sport-46/sport/src/free-timer.js:63",
+   "sport-46/sport/src/strong-native-ui.js:38",
+   "sport-46/sport/src/template-editor.js:16",
+   "sport-46/sport/src/workout-flow.js:313",
+   "sport-46/sport/src/workout-interactions.js:5"
+  ],
+  "kind": [
+   "button",
+   "js",
+   "div",
+   "label"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile",
+   "set heading.textContent",
+   "call esc(), in exerciseHistoryBody"
+  ]
+ },
+ {
+  "key": "sport.gruppu_uprazhneniy",
+  "ru": "Группу упражнений",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/catalog-groups.js:35"
+  ],
+  "kind": [
+   "button"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile"
+  ]
+ },
+ {
   "key": "sport.dobavit_v_trenirovku_2",
   "ru": "Добавить в тренировку",
   "apps": [
@@ -81303,6 +81424,22 @@
   ],
   "ctx": [
    "return, in renderProfile"
+  ]
+ },
+ {
+  "key": "sport.ves_dnevnik_sport_odnim_faylom",
+  "ru": "Весь дневник Sport одним файлом: тренировки, подходы, веса, заметки, замеры и библиотека.",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/data-transfer.js:48"
+  ],
+  "kind": [
+   "p"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile"
   ]
  },
  {
@@ -82512,33 +82649,6 @@
   ]
  },
  {
-  "key": "sport.uprazhnenie_4",
-  "ru": "Упражнение",
-  "apps": [
-   "sport"
-  ],
-  "where": [
-   "sport-46/sport/src/exercise-context.js:74",
-   "sport-46/sport/src/exercise-history.js:25",
-   "sport-46/sport/src/exercises/pull-up.html:191",
-   "sport-46/sport/src/free-timer.js:63",
-   "sport-46/sport/src/strong-native-ui.js:38",
-   "sport-46/sport/src/template-editor.js:16",
-   "sport-46/sport/src/workout-flow.js:313",
-   "sport-46/sport/src/workout-interactions.js:5"
-  ],
-  "kind": [
-   "js",
-   "div",
-   "label"
-  ],
-  "ctx": [
-   "set heading.textContent",
-   "call esc(), in exerciseHistoryBody",
-   "call openSheet(), in openFreeSave"
-  ]
- },
- {
   "key": "sport.eshche_deystviya_s_uprazhneniem",
   "ru": "Ещё действия с упражнением",
   "apps": [
@@ -83227,12 +83337,14 @@
    "sport-46/sport/src/free-dial.js:104",
    "sport-46/sport/src/free-timer.js:42",
    "sport-46/sport/src/free-timer.js:44",
+   "sport-46/sport/src/free-timer.js:73",
    "sport-46/sport/src/settings-layout.js:68",
    "sport-46/sport/src/timer-dial.js:79",
    "sport-46/sport/src/timer-dial.js:194"
   ],
   "kind": [
    "js",
+   "h2",
    "b"
   ],
   "ctx": [
@@ -85101,6 +85213,54 @@
   ]
  },
  {
+  "key": "sport.plavayushchaya_knopka_taymera_na_vsekh",
+  "ru": "Плавающая кнопка таймера<small>На всех экранах приложения</small>",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/free-timer.js:73"
+  ],
+  "kind": [
+   "span (with inline tags)"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile"
+  ]
+ },
+ {
+  "key": "sport.plavayushchaya_knopka_taymera",
+  "ru": "Плавающая кнопка таймера",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/free-timer.js:73"
+  ],
+  "kind": [
+   "input[aria-label]"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile"
+  ]
+ },
+ {
+  "key": "sport.otkryt_taymer",
+  "ru": "Открыть таймер",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/free-timer.js:73"
+  ],
+  "kind": [
+   "button"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile"
+  ]
+ },
+ {
   "key": "sport.ot_0_01_do_1440",
   "ru": "От 0:01 до 1440:00",
   "apps": [
@@ -86935,6 +87095,57 @@
   ]
  },
  {
+  "key": "sport.glavnaya",
+  "ru": "Главная",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/planning.js:132",
+   "sport-46/sport/src/settings-layout.js:68"
+  ],
+  "kind": [
+   "h2",
+   "js"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile",
+   "prop app, in sportSettingsLayout"
+  ]
+ },
+ {
+  "key": "sport.raspisanie_na_glavnoy_blok_raspisanie",
+  "ru": "Расписание на главной<small>Блок «Расписание» на экране «Тренировки»</small>",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/planning.js:132"
+  ],
+  "kind": [
+   "span (with inline tags)"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile"
+  ]
+ },
+ {
+  "key": "sport.raspisanie_na_glavnoy",
+  "ru": "Расписание на главной",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/planning.js:132"
+  ],
+  "kind": [
+   "input[aria-label]"
+  ],
+  "ctx": [
+   "call replace(), in renderProfile"
+  ]
+ },
+ {
   "key": "sport.khvat_3",
   "ru": "{name} · {x} хват",
   "apps": [
@@ -87428,25 +87639,6 @@
   ],
   "ctx": [
    "return, in renderProfile"
-  ]
- },
- {
-  "key": "sport.nastroyki_trenirovok",
-  "ru": "Настройки тренировок",
-  "apps": [
-   "sport"
-  ],
-  "where": [
-   "sport-46/sport/src/refinements.js:74",
-   "sport-46/sport/src/settings-layout.js:68"
-  ],
-  "kind": [
-   "h2",
-   "js"
-  ],
-  "ctx": [
-   "return, in renderProfile",
-   "prop app, in sportSettingsLayout"
   ]
  },
  {
@@ -89254,22 +89446,6 @@
  {
   "key": "sport.oformlenie",
   "ru": "Оформление",
-  "apps": [
-   "sport"
-  ],
-  "where": [
-   "sport-46/sport/src/settings-layout.js:68"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "prop app, in sportSettingsLayout"
-  ]
- },
- {
-  "key": "sport.glavnaya",
-  "ru": "Главная",
   "apps": [
    "sport"
   ],

@@ -18,6 +18,8 @@ def drop(o):
         return 'internal log'
     if re.match(r'^\^', t) or re.search(r'\(\?|\$$', t):
         return 'search pattern'
+    if re.match(r'^>', t) or re.search(r'<$', t):
+        return 'markup fragment'
     # окончания, которые код приклеивает к русскому слову (род, число): переводить нечего
     if t in ('а', 'о', 'ы', 'ся', 'сь', 'ась', 'ось', 'ая', 'ое', 'ые', 'ий', 'ой'):
         return 'Russian word ending'
@@ -81,14 +83,24 @@ def where(os_):
         parts.append(loc)
     return parts
 
-used = set()
+# ключи уже переведённых строк не меняются: третье слово — прежний strings.json
+prev = {}
+if len(sys.argv) > 3:
+    try:
+        prev = {x['ru']: x['key'] for x in json.load(open(sys.argv[3], encoding='utf-8'))}
+    except FileNotFoundError:
+        pass
+used = set(prev.values())
 out = []
 for text, os_ in groups.items():
-    base = scope(os_) + '.' + slug(text)
-    key, i = base, 2
-    while key in used:
-        key = f'{base}_{i}'; i += 1
-    used.add(key)
+    if text in prev:
+        key = prev[text]
+    else:
+        base = scope(os_) + '.' + slug(text)
+        key, i = base, 2
+        while key in used:
+            key = f'{base}_{i}'; i += 1
+        used.add(key)
     kinds, ctxs = [], []
     for o in os_:
         k = o['kind']
