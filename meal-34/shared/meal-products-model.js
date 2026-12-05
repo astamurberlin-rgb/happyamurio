@@ -84,7 +84,7 @@ function sumKnown(values,weights){
  return {value:known?sum:null,known:known,missing:missing,partial:known>0&&missing.length>0};
 }
 /* Число показателя — неполная сумма блюда. Отметку partial ставит расчёт блюда; её хранят копия продукта и снимок записи дневника. */
-function partial(food,key){var f=fieldFor(food,key);return !!(f&&f.partial&&f.status==='value')}
+function partial(food,key){var f=fieldFor(food,key);if(f)return !!(f.partial&&f.status==='value');return !!(food&&Array.isArray(food.pt)&&food.pt.indexOf(key)>=0)}   // строка каталога по рецепту (домашние блюда): ключи неполных сумм — в pt
 function fromFood(food,fields,readBls,options){
  options=options||{};var at=options.at||new Date().toISOString(),out=clone(food||{}),copy=!!options.copy;
  if(out.composition&&out.composition.version!==1)throw Error('Эта версия состава новее редактора. Обнови Happy Meal.');

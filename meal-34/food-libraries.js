@@ -12,9 +12,11 @@ const sourceURL=/^https:\/\/raw\.githubusercontent\.com\/astamurberlin-rgb\/happ
 const STORE='happy-meal-libraries-v1',INDEX=manifestURL+'?happy-saved=1',LOCK='happy-meal-libraries';
 /* каталог в настройках → его библиотеки */
 const CATALOGS={BLS:['bls'],USDA:['usda'],MEXT:['mext'],KFCT:['kfct'],HM:['kav','uzbek','home'],DESSERT:['desserts2'],PRESERVE:['sweet-preserves'],SUPP:['supplements']};   // Meal 29: каталог БАДов
-/* Не заменяем sweet-preserves: его читают старые Meal, которые не знают новые нутриенты. */
+/* Не заменяем прежние записи: их читают старые Meal. sweet-preserves2 — новые нутриенты; uzbek2, home2, desserts3 (05.12.2026) —
+   суммы известных ингредиентов с пометкой «неполные данные», которую старые Meal не показали бы. Новой записи нет — читаем прежнюю. */
 const PRESERVE='sweet-preserves',PRESERVE_NEXT='sweet-preserves2';
-function edition(id,libraries){return id===PRESERVE&&libraries[PRESERVE_NEXT]?PRESERVE_NEXT:id}
+const NEXT={[PRESERVE]:PRESERVE_NEXT,uzbek:'uzbek2',home:'home2',desserts2:'desserts3'};
+function edition(id,libraries){return NEXT[id]&&libraries[NEXT[id]]?NEXT[id]:id}
 let manifestPending;const pending=new Map();
 function checkManifest(m){
  if(!m||m.schema!=='happy.food-libraries.v1'||!m.libraries||typeof m.libraries!=='object')throw Error('Несовместимый каталог библиотек');

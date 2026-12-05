@@ -6203,6 +6203,7 @@ function kavLabel(code){ var m=kavOf(code); return m?(m.lb?m.lb:m.c?m.c+' кух
 /* меры порции блюда и мера по умолчанию: «1 порция», «1 лодочка», у аджики — «1 ч. л.» */
 function kavPor(o){
   var m=kavOf(o.b); if(!m) return o;
+  if(Array.isArray(m.pt)) o.pt=m.pt.map(function(k){ return k==='b3'?'b3ne':k });   // неполные суммы блюда по рецепту (правило Астамура 05.12.2026)
   o.por=Object.assign({},m.por||{},o.por||{}); if(m.du) o.defU=m.du; o.kav=kavLabel(o.b);
   return o;
 }
@@ -6595,7 +6596,7 @@ function jrCompute(r){
       function lack(id,incomplete){if(f.supplement){if(id==='fib'||JR_BLS[id])supplementMissing[id]=(supplementMissing[id]||0)+1;return}   // Meal 29: счётчик добавки — как приём добавки
         if(!kc||(id!=='fib'&&!JR_BLS[id]))return;miss[id]=(miss[id]||0)+kc;if(incomplete)part[id]=(part[id]||0)+kc;var N=incomplete?partN:missN,L=N[id]=N[id]||[];if(L.indexOf(f.n)<0)L.push(f.n)}
       var code=f.b;if(!f.composition&&!f.supplement&&(!code||BLS_ST!=='ok'||!BLS_BY[code]))noBls++;if(code&&code.charAt(0)==='Z')kav++;
-        var dish=!!(f.composition&&f.composition.fields.some(function(x){return x.partial})),sumPart=function(k){return dish&&MealProducts.partial(f,k)};
+        var dish=!!(f.composition?f.composition.fields.some(function(x){return x.partial}):f.pt&&f.pt.length),sumPart=function(k){return dish&&MealProducts.partial(f,k)};
         var fb=MealProducts.value(f,'fib',blsVal);if(fb!=null){mac.fib+=fb*m;has.fib=1;if(sumPart('fib'))lack('fib',true)}else lack('fib');
       ids.forEach(function(id){var key=JR_BLS[id],val=null;
           if(Array.isArray(key)){var vals=key.map(function(k){return MealProducts.value(f,k,blsVal)});if(vals.every(function(v){return v!=null}))val=vals.reduce(function(a,b){return a+b},0)}
