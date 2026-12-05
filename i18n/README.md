@@ -51,7 +51,7 @@
 
 ## Как устроено (для исполнителя)
 
-Ключ модели лежит только в секрете функции Supabase `i18n-batch` (`ANTHROPIC_API_KEY`, проект geqziziycpclhnucnsyx). Функцию вызывает GitHub Actions — `.github/workflows/i18n-batch.yml` в этой ветке, когда меняется `i18n/work/run.json`. Доступ к функции — токен OIDC самого запуска GitHub: только этот файл в этой ветке этого репозитория; секретов в репозитории нет. Потолки функции: только `claude-opus-5-5`, без инструментов, худший расход одного пакета — $20. Таблицы базы не трогались.
+Ключ модели лежит только в секрете функции Supabase `i18n-batch` (`ANTHROPIC_API_KEY`, проект geqziziycpclhnucnsyx). Функцию вызывает GitHub Actions — `.github/workflows/i18n-batch.yml` в этой ветке, когда меняется `i18n/work/run.json`. Доступ к функции — токен OIDC самого запуска GitHub: только этот файл в этой ветке этого репозитория; секретов в репозитории нет. Потолки функции: модели `claude-opus-5-5`, `claude-fable-5-2`, `claude-haiku-5-5`, без инструментов, худший расход одного пакета — $45. Таблицы базы не трогались.
 
 Повторить для новых строк:
 
@@ -59,9 +59,11 @@
 npm --prefix i18n/tools install
 node i18n/tools/extract.mjs . i18n/work/occurrences.json
 python3 i18n/tools/build_strings.py i18n/work/occurrences.json i18n/work/strings.json
-python3 i18n/tools/make_requests.py translate      # запросы с глоссарием
+python3 i18n/tools/build_strings.py i18n/work/occurrences.json i18n/work/strings.json <прежний strings.json>  # ключи прежних строк не меняются
+python3 i18n/tools/make_requests.py gap <имя>       # только строки без перевода (translate — всё заново)
 # в i18n/work/run.json: {"stage": "<имя>", "requests": "i18n/work/<имя>.requests.jsonl"} → push в эту ветку
-python3 i18n/tools/collect.py build                # файлы переводов, сверка, расход
+python3 i18n/tools/collect.py build                # файлы переводов, сверка, расход; ручные решения — i18n/work/overrides.json
+python3 i18n/tools/make_app_dict.py day day-62     # словарь выпуска для shared/happy-i18n.js (так же meal meal-34, sport sport-46)
 ```
 
 — Claude · 05.12.2026

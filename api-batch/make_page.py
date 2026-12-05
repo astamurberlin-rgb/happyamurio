@@ -26,6 +26,8 @@ groups = {
     "Политика и App Store": ["store"],
     "Техника упражнений Sport": ["technique", "technique-2"],
     "Названия продуктов в базах": ["db-names-1", "db-names-2", "db-names-3"],
+    "«Как готовить»": ["cooking", "cooking-2"],
+    "Перевод строк после правки русских текстов": ["gap2"],
 }
 first = sum(cost.get(k, 0) for k in ("ping", "glossary", "glossary2", "pilot", "translate", "fix1", "gap1"))
 rows = [(g, sum(cost.get(k, 0) for k in ks)) for g, ks in groups.items()]
@@ -140,7 +142,7 @@ table{{width:100%;border-collapse:collapse;font-size:15px}}td{{padding:7px 0;bor
 ul{{padding-left:20px;margin:6px 0}}summary{{cursor:pointer;font-weight:600;margin-top:10px}}li{{margin:3px 0}}a{{color:var(--acc)}}footer{{margin-top:26px;font-size:13px;color:var(--mute)}}
 @media (prefers-reduced-motion:reduce){{*,*::before,*::after{{animation:none!important;transition:none!important}}}}
 </style></head><body><div class="wrap">
-<h1>Итоги пакета: шесть задач</h1>
+<h1>Итоги пакета</h1>
 <p class="lead">Всё сделано через кредиты API пакетом. В приложения ничего не подключено и не выпущено, файлы лежат в ветке i18n-translations.</p>
 <section class="card"><div class="big"><b>{money(total)}</b><span class="lead">потрачено всего: перевод {money(first)} + этот пакет {money(second)}</span></div>
 <div class="bar"><i style="width:{min(100, total):.0f}%"></i></div><p class="lead">Шкала — из $100 кредитов, которые сгорают 9.12 в 3:00. Посчитано по счётчикам токенов в ответах API.</p>
@@ -179,6 +181,34 @@ ul{{padding-left:20px;margin:6px 0}}summary{{cursor:pointer;font-weight:600;marg
 <p class="why">Файлы: {link("api-batch/store/app-store.json", "app-store.json")} · {link("api-batch/store/privacy.en.html", "политика EN")} · {link("api-batch/store/privacy.de.html", "DE")} · {link("api-batch/store/privacy.es.html", "ES")}</p></div>
 <footer>Ветка i18n-translations · Claude · 05.12.2026</footer>
 </div></body></html>'''
+applied = json.load(open(f"{OUT}/ru-audit/applied.json", encoding="utf-8"))
+RULE_SHORT = {"gender": "род", "typo": "опечатки", "service": "служебное", "judging": "оценки", "ty": "на «ты»"}
+import collections
+by = collections.Counter(RULE_SHORT.get(a["rule"], "род") for a in applied)
+fix_ex = ""
+for a in random.sample([a for a in applied if len(a["old"]) < 110 and a["rule"] in RULE_SHORT], 10):
+    fix_ex += f'<div class="ex"><span class="tag">{e(RULE_SHORT[a["rule"]])}</span><p class="was">{e(a["old"])}</p><p class="now">{e(a["new"])}</p></div>'
+WAIT = [("«Что съел» — название диалога в Meal, в мужском роде", "Модель предлагает «Еда». Название меняет вид, решаешь ты."),
+        ("«Сжечь» на кольце энергии", "Звучит как совет. Модель предлагает «Расход до цели»."),
+        ("«Закрыть углеводное окно» — плитка в БАДах", "Тоже совет. Модель предлагает «После тренировки»."),
+        ("Демо пульса и энергии в Sport с пометками «демо», «прототип»", "Убрать их в «Для разработчика» — это изменение вида."),
+        ("20 служебных строк на обычных экранах: «API недоступен», «Тестовый доступ», «Включить Pro без оплаты», «Подробности в разработке»", "Их надо убрать с экранов, а не переписать. Это правка вида."),
+        ("Сообщения модуля хранения и входа: «Неизвестная версия шифрования» и подобные", "Понятные формулировки готовы. Но любая правка модуля хранения требует полного набора проверок с двумя устройствами — сделаю отдельно."),
+        ("Разнобой названий (117) и «другое» (39)", "Тут выбор слов: по каждой группе нужно твоё слово.")]
+wait_html = "".join(f"<li><b>{e(a)}</b><br><span class=\"why\">{e(b)}</span></li>" for a, b in WAIT)
+ck = S.get("cooking") or {}
+cook_ex = ""
+if ck.get("example"):
+    x = ck["example"]
+    cook_ex = f'<div class="ex"><p class="ru">{e(x["ru"])}</p>' + "".join(f'<p class="tr"><b>{l.upper()}</b> {e(x[l])}</p>' for l in ("en", "de", "es")) + "</div>"
+page = page.replace("<footer>", f'''<h2>7. Правки русских текстов</h2>
+<div class="card"><p>Внесено <b>{len(applied)}</b> правок в Day, Meal и Sport: {e(" · ".join(f"{k} {v}" for k, v in by.most_common()))}. Ветка ru-texts-audit, на сайт не выпущено.</p>
+<p class="why">Слова шкал Day («собран», «рассеян», «полон сил») оставил: по ним бот Day узнаёт, что ты сказал. Тексты бота поменял вместе с ожиданиями его проверок.</p>{fix_ex}</div>
+<div class="card"><h3>Ждут твоего решения</h3><ul>{wait_html}</ul></div>
+<h2>8. «Как готовить»</h2>
+<div class="card"><p>{ck.get("cards", 0)} ответов бота и {ck.get("sources", 0)} подписи источников на EN, DE, ES. Все ответы не длиннее 400 знаков — столько вмещает карточка. Каталог в ветке meal-libraries не трогал, переводы лежат отдельными файлами.</p>{cook_ex}
+<p class="why">Файлы: {link("api-batch/cooking/cooking.en.json", "EN")} · {link("api-batch/cooking/cooking.de.json", "DE")} · {link("api-batch/cooking/cooking.es.json", "ES")}</p></div>
+<footer>''')
 os.makedirs(f"{OUT}/page", exist_ok=True)
 open(f"{OUT}/page/index.html", "w", encoding="utf-8").write(page)
 print(len(page))
