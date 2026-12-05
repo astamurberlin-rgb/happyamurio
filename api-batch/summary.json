@@ -1,12 +1,16 @@
 {
  "cost": {
   "bot-cases": 0.649,
+  "bot-run": 0.013,
   "db-names-1": 7.341,
   "db-names-2": 8.95,
+  "db-names-3": 2.07,
   "ru-audit": 1.616,
   "ru-terms": 0.271,
   "store": 0.224,
+  "technique-2": 0.079,
   "technique": 4.505,
+  "tr-review": 7.085,
   "fix1": 0.679,
   "gap1": 0.024,
   "glossary": 0.653,
@@ -84,23 +88,125 @@
   "term_groups": 37,
   "broken": 0
  },
+ "review": {
+  "accepted": 358,
+  "rejected": 0,
+  "broken": 0,
+  "by_lang": {
+   "de": 150,
+   "en": 81,
+   "es": 127
+  },
+  "examples": [
+   {
+    "key": "meal.skachivanie_ostanovleno",
+    "lang": "de",
+    "ru": "Скачивание остановлено",
+    "before": "Herunterladen gestoppt",
+    "after": "Download gestoppt",
+    "why": "Matches k60 „Download stoppen“; shorter and more natural",
+    "status": "принято"
+   },
+   {
+    "key": "sport.svernut",
+    "lang": "de",
+    "ru": "↙ Свернуть",
+    "before": "↙ Einklappen",
+    "after": "↙ Verkleinern",
+    "why": "Counterpart of „Vergrößern“ for an enlarged image; „Einklappen“ does not fit an image.",
+    "status": "принято"
+   },
+   {
+    "key": "meal.eto_vopros_sravnenie_v_dnevnik",
+    "lang": "de",
+    "ru": "Это вопрос-сравнение. В дневник ничего не записал.",
+    "before": "Das ist eine Vergleichsfrage. Nichts ins Tagebuch eingetragen.",
+    "after": "Das ist eine Vergleichsfrage. Ins Tagebuch habe ich nichts eingetragen.",
+    "why": "Same wording as k28, k30, k64 and k68 for the identical source sentence",
+    "status": "принято"
+   },
+   {
+    "key": "meal.kak_nazvat_produkt_mozhno_ostavit",
+    "lang": "en",
+    "ru": "Как назвать продукт? Можно оставить, как услышал, или сказать своё название.",
+    "before": "What should I call the food? You can keep it as I heard it or say your own name.",
+    "after": "What should I call the food? You can keep it as I heard it or say a different name.",
+    "why": "'your own name' reads as the person's own name",
+    "status": "принято"
+   },
+   {
+    "key": "meal.net_dannykh_i_ne_obnaruzheno",
+    "lang": "de",
+    "ru": "«Нет данных» и «Не обнаружено» хранятся отдельно и не прибавляются к итогу как ноль.",
+    "before": "„Keine Daten“ und „Nicht nachgewiesen“ werden getrennt gespeichert und nicht als null zur Summe addiert.",
+    "after": "„Keine Daten“ und „Nicht nachgewiesen“ werden getrennt gespeichert und nicht als Null zur Summe addiert.",
+    "why": "Noun „Null“ must be capitalised",
+    "status": "принято"
+   },
+   {
+    "key": "meal.obshchiy_ves_ne_delyu_naugad",
+    "lang": "de",
+    "ru": "Общий вес не делю наугад. Скажи на глаз, сколько одного из них, — второе посчитаю как остаток.",
+    "before": "Das Gesamtgewicht teile ich nicht nach Gefühl auf. Schätz, wie viel es von einem war — das andere rechne ich als Rest.",
+    "after": "Das Gesamtgewicht teile ich nicht auf gut Glück auf. Schätz, wie viel es von einem war — das andere rechne ich als Rest.",
+    "why": "наугад means at random; „nach Gefühl“ means by feel and contradicts the following „Schätz“",
+    "status": "принято"
+   },
+   {
+    "key": "meal.popravku_ne_a_iz_shortkata",
+    "lang": "de",
+    "ru": "Поправку «не {esc}, а {esc2}» из шортката не выполняю. Скажи её здесь, в диалоге.",
+    "before": "Die Korrektur „nicht {esc}, sondern {esc2}“ aus dem Kurzbefehl führe ich nicht aus. Sag sie hier im Dialog.",
+    "after": "Die Korrektur „nicht {esc}, sondern {esc2}“ aus dem Kurzbefehl führe ich nicht aus. Sag sie hier im Chat.",
+    "why": "Same word as elsewhere: „Chat“, not „Dialog“.",
+    "status": "принято"
+   },
+   {
+    "key": "meal.grechka_200_g_kurinaya_grudka",
+    "lang": "en",
+    "ru": "гречка 200 г, куриная грудка 150 г, огурец 1 шт",
+    "before": "buckwheat 200 g, chicken breast 150 g, cucumber 1 pcs",
+    "after": "buckwheat 200 g, chicken breast 150 g, cucumber 1 pc",
+    "why": "Singular: \"1 pc\", not \"1 pcs\"",
+    "status": "принято"
+   },
+   {
+    "key": "common.voydi_v_akkaunt_happy_chtoby",
+    "lang": "es",
+    "ru": "Войди в аккаунт Happy, чтобы записывать",
+    "before": "Inicia sesión en tu cuenta Happy para anotar",
+    "after": "Inicia sesión en tu cuenta de Happy para anotar",
+    "why": "natural Spanish needs \"cuenta de Happy\"",
+    "status": "принято"
+   },
+   {
+    "key": "meal.po_glavnym_veshchestvam_vse_ne",
+    "lang": "es",
+    "ru": "{head} по главным веществам{x} всё не меньше 70 % нормы.",
+    "before": "{head} en nutrientes clave{x} todo al menos al 70 % de la ingesta.",
+    "after": "{head} en nutrientes clave{x} todo al menos al 70 % de la ingesta diaria.",
+    "why": "glossary: Норма = Ingesta diaria",
+    "status": "принято"
+   }
+  ]
+ },
  "technique": {
   "strings": 2378,
-  "translated": 2339,
+  "translated": 2378,
   "broken": 1,
   "cyrillic_left": 6
  },
  "db_names": {
   "needed": 35758,
-  "translated": 32757,
-  "missing_or_bad": 3001,
+  "translated": 35758,
+  "missing_or_bad": 0,
   "broken_requests": 15,
   "by_catalog": {
    "bls": 7140,
-   "usda": 6393,
+   "usda": 7793,
    "supplements": 31,
    "mext": 2538,
-   "kfct": 3266,
+   "kfct": 3366,
    "home": 13,
    "kav": 103,
    "preserves": 30,
@@ -163,6 +269,8 @@
   ],
   "over_limit": []
  },
- "bot": null,
- "cost_total": 35.32
+ "bot": {
+  "cases": 320
+ },
+ "cost_total": 44.56
 }

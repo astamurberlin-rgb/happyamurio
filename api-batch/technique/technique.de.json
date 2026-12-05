@@ -277,66 +277,66 @@
    "start": [
     {
      "tag": "М",
-     "text": "Гриф в стойке на уровне середины груди. Хват замкнутый, сверху, большой палец обхватывает гриф.",
+     "text": "Die Stange liegt im Rack auf Höhe der Brustmitte. Geschlossener Obergriff, der Daumen umschließt die Stange.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Уложи гриф на «полку» из напряжённых трапеций и задней части плеч, не на шейные позвонки. Это вариант «высокий гриф», самый универсальный."
+     "text": "Leg die Stange auf das „Polster“ aus angespanntem Trapezmuskel und hinteren Schultern, nicht auf die Halswirbel. Das ist die High-Bar-Variante, die vielseitigste."
     },
     {
      "tag": "Т",
-     "text": "Хват чуть шире плеч, запястья ровные или почти ровные. Руки только фиксируют гриф, вес на них не лежит."
+     "text": "Griff etwas breiter als schulterbreit, Handgelenke gerade oder fast gerade. Die Hände fixieren nur die Stange, das Gewicht lastet nicht auf ihnen."
     },
     {
      "tag": "М",
-     "text": "Вдохни и напряги корпус ещё до снятия грифа, сделай не больше двух шагов назад.",
+     "text": "Atme ein und spann den Rumpf schon vor dem Ausheben der Stange an; geh höchstens zwei Schritte zurück.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Вдох глубокий, в живот и рёбра. Пресс и спина напряжены как корсет. Гриф снимай двумя ногами сразу, без лишнего топтания."
+     "text": "Tief einatmen, in Bauch und Rippen. Bauch und Rücken angespannt wie ein Korsett. Heb die Stange mit beiden Füßen gleichzeitig aus, ohne unnötiges Herumtrippeln."
     },
     {
      "tag": "Т",
-     "text": "Стопы на ширине плеч или чуть шире, носки развёрнуты наружу примерно на 15–30°. Угол подбирается под строение тазобедренного сустава и длину бедра."
+     "text": "Füße schulterbreit oder etwas breiter, Fußspitzen etwa 15–30° nach außen gedreht. Der Winkel richtet sich nach dem Bau deines Hüftgelenks und der Oberschenkellänge."
     },
     {
      "tag": "Т",
-     "text": "Обувь с плоской жёсткой подошвой или босиком: пятка должна стоять плотно. Мягкие беговые кроссовки не подходят."
+     "text": "Schuhe mit flacher, fester Sohle oder barfuß: Die Ferse muss fest stehen. Weiche Laufschuhe sind ungeeignet."
     }
    ],
    "phases": [
     {
-     "name": "Вниз",
+     "name": "Abwärts",
      "steps": [
       {
        "tag": "Т",
-       "text": "Таз и колени сгибаются одновременно. Не начинай с отведения таза назад, как в наклоне, и не с подачи коленей вперёд."
+       "text": "Hüfte und Knie beugen sich gleichzeitig. Beginne weder damit, die Hüfte wie bei einer Vorbeuge nach hinten zu schieben, noch damit, die Knie nach vorn zu schieben."
       },
       {
        "tag": "Т",
-       "text": "Колени идут по направлению носков. Небольшой выход колена за носок — норма: он помогает держать корпус вертикальнее, особенно при длинном бедре. Главное, чтобы колени не заваливались внутрь."
+       "text": "Die Knie zeigen in Richtung der Fußspitzen. Dass das Knie leicht über die Fußspitze hinausgeht, ist normal: Es hilft, den Oberkörper aufrechter zu halten, besonders bei langen Oberschenkeln. Wichtig ist, dass die Knie nicht nach innen fallen."
       },
       {
        "tag": "Т",
-       "text": "Грудь раскрыта, спина нейтральная: без лишнего прогиба и без округления поясницы."
+       "text": "Brust offen, Rücken neutral: kein übermäßiges Hohlkreuz und kein Rundrücken im unteren Rücken."
       },
       {
        "tag": "Т",
-       "text": "Взгляд вперёд-вниз, на пол примерно в 1,5–2 метрах перед собой. Шея продолжает линию спины."
+       "text": "Blick nach vorn unten, auf den Boden etwa 1,5–2 Meter vor dir. Der Nacken setzt die Linie des Rückens fort."
       },
       {
        "tag": "Т",
-       "text": "Опускайся как минимум до параллели бедра с полом, если поясница при этом остаётся нейтральной."
+       "text": "Geh mindestens so tief, bis die Oberschenkel parallel zum Boden sind, sofern der untere Rücken dabei neutral bleibt."
       },
       {
        "tag": "Н",
-       "text": "На соревнованиях засчитывают, если сгиб бедра в тазобедренном суставе ниже верха колена.",
+       "text": "Im Wettkampf zählt die Kniebeuge, wenn die Hüftbeuge unterhalb der Oberkante des Knies liegt.",
        "refs": [
         "ipf-2026"
        ]
@@ -344,23 +344,23 @@
      ]
     },
     {
-     "name": "Вверх",
+     "name": "Aufwärts",
      "steps": [
       {
        "tag": "Т",
-       "text": "Корпус остаётся жёстким, грудь не опускается. Таз и плечи поднимаются вместе."
+       "text": "Der Rumpf bleibt fest, die Brust sinkt nicht ab. Hüfte und Schultern steigen gemeinsam."
       },
       {
        "tag": "Т",
-       "text": "Дави в пол всей стопой: опора на пятку и середину стопы, пятки не отрываются."
+       "text": "Drück mit dem ganzen Fuß in den Boden: Belastung auf Ferse und Mittelfuß, die Fersen heben nicht ab."
       },
       {
        "tag": "Т",
-       "text": "Вверху выпрямись без резкого «выщёлкивания» коленей и без прогиба в пояснице."
+       "text": "Oben richtest du dich auf, ohne die Knie ruckartig durchzustrecken und ohne Hohlkreuz."
       },
       {
        "tag": "Н",
-       "text": "Вверху колени выпрямлены полностью. Повторное опускание на подъёме — ошибка.",
+       "text": "Oben sind die Knie vollständig gestreckt. Ein erneutes Absinken während des Aufwärtsweges ist ein Fehler.",
        "refs": [
         "ipf-2026"
        ]
@@ -371,7 +371,7 @@
    "breathing": [
     {
      "tag": "З",
-     "text": "Не задерживай дыхание надолго: выдох на усилии, вдох на лёгкой фазе.",
+     "text": "Halte die Luft nicht lange an: Ausatmen bei der Anstrengung, einatmen in der leichten Phase.",
      "refs": [
       "harvard-8tips",
       "bhf-strength"
@@ -379,21 +379,21 @@
     },
     {
      "tag": "М",
-     "text": "Выдох — когда проходишь самый трудный участок подъёма.",
+     "text": "Ausatmen, wenn du den schwersten Abschnitt des Aufwärtswegs überwindest.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "М",
-     "text": "Короткий вдох и задержка перед тяжёлым повтором делают корпус жёстче. Это приём для опытных: от него может закружиться голова, задержка должна быть короткой.",
+     "text": "Kurz einatmen und die Luft vor einer schweren Wiederholung anhalten macht den Rumpf fester. Das ist eine Technik für Erfahrene: Dir kann schwindlig werden, das Anhalten muss kurz bleiben.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "З",
-     "text": "При повышенном давлении или болезнях сердца задержка дыхания на тяжёлом весе опасна: давление резко растёт. Дыши ровно, можно считать вслух.",
+     "text": "Bei Bluthochdruck oder Herzerkrankungen ist Luftanhalten bei schwerem Gewicht gefährlich: Der Blutdruck steigt stark an. Atme gleichmäßig, du kannst laut mitzählen.",
      "refs": [
       "harvard-bp",
       "harvard-8tips"
@@ -403,31 +403,31 @@
    "errors": [
     {
      "tag": "Т",
-     "text": "Таз поднимается заметно быстрее плеч: присед превращается в наклон и грузит поясницу."
+     "text": "Die Hüfte steigt deutlich schneller als die Schultern: Die Kniebeuge wird zur Vorbeuge und belastet den unteren Rücken."
     },
     {
      "tag": "Т",
-     "text": "Поясница подкручивается внизу. Часто это значит, что не хватает подвижности таза или стопы: не опускайся ниже точки, где спина ещё нейтральная."
+     "text": "Der untere Rücken rundet sich unten ein. Oft fehlt es an Beweglichkeit in Hüfte oder Sprunggelenk: Geh nicht tiefer als bis zu dem Punkt, an dem der Rücken noch neutral ist."
     },
     {
      "tag": "Т",
-     "text": "Корпус «клюёт» вперёд. Частые причины — скованный голеностоп, слабый корпус или неудачная постановка стоп. Помогает небольшой подклад под пятки или штангетки."
+     "text": "Der Oberkörper kippt nach vorn. Häufige Ursachen: steifes Sprunggelenk, schwacher Rumpf oder ungünstige Fußstellung. Hilfreich ist eine kleine Erhöhung unter den Fersen oder Gewichtheberschuhe."
     },
     {
      "tag": "Т",
-     "text": "Колени заваливаются внутрь."
+     "text": "Die Knie fallen nach innen."
     },
     {
      "tag": "Т",
-     "text": "Пятки отрываются от пола."
+     "text": "Die Fersen heben vom Boden ab."
     },
     {
      "tag": "Т",
-     "text": "Локти падают, гриф съезжает."
+     "text": "Die Ellbogen sinken ab, die Stange rutscht."
     },
     {
      "tag": "М",
-     "text": "Гриф не по центру спины, слишком много шагов при выходе из стойки.",
+     "text": "Die Stange liegt nicht mittig auf dem Rücken; zu viele Schritte beim Herausgehen aus dem Rack.",
      "refs": [
       "nsca-basics"
      ]
@@ -436,29 +436,29 @@
    "safety": [
     {
      "tag": "М",
-     "text": "Тяжёлый присед — в силовой раме с ограничителями или со страхующими. О сигналах договорись до подхода.",
+     "text": "Schwere Kniebeugen im Power-Rack mit Sicherheitsablagen oder mit Sicherungspartnern. Sprecht die Signale vor dem Satz ab.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Страховочные упоры выставь чуть ниже нижней точки приседа: при отказе штангу можно спокойно опустить на них, а не спасать спиной."
+     "text": "Stell die Sicherheitsablagen etwas unterhalb des tiefsten Punkts deiner Kniebeuge ein: Bei einem Fehlversuch kannst du die Stange ruhig darauf ablegen, statt sie mit dem Rücken zu retten."
     },
     {
      "tag": "Т",
-     "text": "Диски закрепляй замками с обеих сторон."
+     "text": "Sichere die Scheiben auf beiden Seiten mit Verschlüssen."
     },
     {
      "tag": "З",
-     "text": "Начинай с лёгкого веса и добавляй, только когда движение под контролем.",
+     "text": "Beginne mit leichtem Gewicht und steigere erst, wenn du die Bewegung kontrollierst.",
      "refs": [
       "harvard-6tips"
      ]
     },
     {
      "tag": "З",
-     "text": "Поднимай и опускай подконтрольно, без рывков: примерно 2 секунды вверх и 2 вниз.",
+     "text": "Heben und senken kontrolliert, ohne Ruck: etwa 2 Sekunden hoch und 2 runter.",
      "refs": [
       "bhf-strength",
       "acsm-rt-health"
@@ -466,22 +466,22 @@
     },
     {
      "tag": "З",
-     "text": "Если движение вызывает боль — остановись. Тянущая усталость мышц — норма, боль в суставе или спине — нет.",
+     "text": "Wenn die Bewegung Schmerzen verursacht, hör auf. Ziehende Muskelermüdung ist normal, Schmerzen im Gelenk oder Rücken nicht.",
      "refs": [
       "harvard-8tips"
      ]
     },
     {
      "tag": "З",
-     "text": "Если только начинаешь тренироваться или есть болезни сердца, давления, суставов — сначала посоветуйся с врачом.",
+     "text": "Wenn du gerade erst mit dem Training anfängst oder Herz-, Blutdruck- oder Gelenkprobleme hast, sprich vorher mit einem Arzt.",
      "refs": [
       "bhf-strength"
      ]
     }
    ],
    "gaps": [
-    "Положение грифа на спине (высоко или низко) и ширина стойки описаны по тренерской практике — нужно подтверждение тренера.",
-    "Правка 05.12.2026 по тексту, который прислал Астамур (консультация). Пункты остаются «Т», пока их не подтвердит тренер."
+    "Position der Stange auf dem Rücken (hoch oder tief) und Standbreite sind nach Trainerpraxis beschrieben — Bestätigung durch einen Trainer erforderlich.",
+    "Überarbeitung vom 05.12.2026 nach dem von Astamur zugesandten Text (Beratung). Die Punkte bleiben mit „T“ markiert, bis ein Trainer sie bestätigt."
    ],
    "crossCheck": [
     "exrx:GluteusMaximus/BBSquat"

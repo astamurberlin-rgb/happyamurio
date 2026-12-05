@@ -13065,6 +13065,406 @@
 "L013000000Kc": {
 "de": "Wakame, gesalzen, blanchiert",
 "es": "Wakame, salado, escaldado"
+},
+"I027006D800a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rippe (Short Rib, 6.–8. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), costilla (costilla corta, 6.ª–8.ª), cruda"
+},
+"I027006D810a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rippe (Short Rib vom Nacken, 1.–5. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), costilla (costilla corta de aguja, 1.ª–5.ª), cruda"
+},
+"I027006D820a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rippe (Saumfleisch, Outside Skirt), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), costilla (entraña fina), cruda"
+},
+"I027006D830a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rippe (Nackenstrang, Jebichuri), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), costilla (tira del cuello, jebichuri), cruda"
+},
+"I027006D840a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rippe (Short Rib, 9.–13. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), costilla (costilla corta, 9.ª–13.ª), cruda"
+},
+"I027006D850a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rippe (Nierenzapfen, Hanging Tender), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), costilla (solomillo de pobre, entraña gruesa), cruda"
+},
+"I027006D110a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rücken (Deungsim), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), lomo (deungsim), crudo"
+},
+"I027006D860a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rücken (mittlerer Rücken, 6.–9. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), lomo (lomo medio, 6.ª–9.ª costilla), crudo"
+},
+"I027006D870a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rücken (Chuck Flap, Salchisal), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), lomo (tapa de aguja, salchisal), crudo"
+},
+"I027006D880a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rücken (unterer Rücken, 10.–13. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), lomo (lomo bajo, 10.ª–13.ª costilla), crudo"
+},
+"I027006D890a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rücken (oberer Rücken, 1.–5. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), lomo (lomo alto, 1.ª–5.ª costilla), crudo"
+},
+"I027006D130a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Nacken-Schulter-Stück (Moksim), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), aguja (moksim), cruda"
+},
+"I027006D140a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Hesse (Satae), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), morcillo (satae), crudo"
+},
+"I027006D900a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Hesse (Hinterhesse), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), morcillo (morcillo trasero), crudo"
+},
+"I027006D910a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Hesse (Wadenmuskel), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), morcillo (músculo del talón), crudo"
+},
+"I027006D920a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Hesse (kegelförmiger Muskel, Sangbaksal), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), morcillo (músculo cónico, sangbaksal), crudo"
+},
+"I027006D930a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Hesse (Kern des Wadenmuskels, Arongsatae), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), morcillo (centro del músculo del talón, arongsatae), crudo"
+},
+"I027006D940a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Hesse (Vorderhesse), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), morcillo (morcillo delantero), crudo"
+},
+"I027006D170a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Unterschale (Seoldo), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), contra (seoldo), cruda"
+},
+"I027006D950a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Unterschale (Kugel), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), contra (babilla), cruda"
+},
+"I027007D850a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rippe (Nierenzapfen, Tosisal), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), costillas (entraña gruesa, tosisal), cruda"
+},
+"I027007D110a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rücken (Deungsim), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), lomo (deungsim), cruda"
+},
+"I027007D860a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rücken, mittlerer Teil (6.–9. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), lomo, parte media (costillas 6.ª–9.ª), cruda"
+},
+"I027007D870a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rücken (Zungenstück, Salchisal), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), lomo (salchisal), cruda"
+},
+"I027007D880a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rücken, unterer Teil (10.–13. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), lomo, parte baja (costillas 10.ª–13.ª), cruda"
+},
+"I027007D890a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rücken, oberer Teil (1.–5. Rippe), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), lomo, parte alta (costillas 1.ª–5.ª), cruda"
+},
+"I027007D130a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Hochrippe/Nacken (Moksim), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), aguja (moksim), cruda"
+},
+"I027007D140a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Hesse (Satae), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), morcillo (satae), cruda"
+},
+"I027007D900a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Hesse (Hinterhesse), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), morcillo (morcillo trasero), cruda"
+},
+"I027007D910a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Hesse (Wadenmuskel), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), morcillo (músculo del talón), cruda"
+},
+"I027007D920a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Hesse (Sangbaksal), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), morcillo (sangbaksal), cruda"
+},
+"I027007D930a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Hesse (Kern des Wadenmuskels, Aronsatae), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), morcillo (centro del músculo del talón, arongsatae), cruda"
+},
+"I027007D940a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Hesse (Vorderhesse), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), morcillo (morcillo delantero), cruda"
+},
+"I027007D170a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Unterschale (Seoldo), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), contra (seoldo), cruda"
+},
+"I027007D950a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Unterschale (Kugel), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), contra (babilla), cruda"
+},
+"I027007D180a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Unterschale (Hüfte), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), contra (cadera), cruda"
+},
+"I027007D960a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Unterschale (Bürgermeisterstück/Tri-Tip), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), contra (rabillo de cadera), cruda"
+},
+"I027007D970a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Unterschale (Kopf der Unterschale), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), contra (cabeza de contra), cruda"
+},
+"I027007D190a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Unterschale (äußere Unterschale), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), contra (contra exterior), cruda"
+},
+"I027007D200a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Filet (Ansim), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), solomillo (ansim), cruda"
+},
+"I027007D210a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Schulter (Apdari), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), espaldilla (apdari), cruda"
+},
+"I027007D980a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Schulter (Rippendeckel), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), espaldilla (tapa de costilla), cruda"
+},
+"I027007D220a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Schulter (falsches Filet), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), espaldilla (llana), cruda"
+},
+"I027007D990a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Schulter (Deckel des flachen Schaufelstücks), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), espaldilla (tapa de paleta), cruda"
+},
+"I027007D710a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Schulter (flaches Schaufelstück), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), espaldilla (paleta), cruda"
+},
+"I027007D770a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Schulter (dickes Schaufelstück), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), espaldilla (carne de paleta), cruda"
+},
+"I027007D280a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (Yangji), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (yangji), cruda"
+},
+"I027007F010a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (Flanksteak), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (vacío), cruda"
+},
+"I027007D290a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (Brustspitze), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (punta de pecho), cruda"
+},
+"I027007D300a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (Dünnung), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (falda), cruda"
+},
+"I027007F020a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (Saumfleisch innen), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (entraña interior), cruda"
+},
+"I027007F030a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (Chadolbaegi), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (chadolbaegi), cruda"
+},
+"I027007F040a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (innere Flanke, Chimasal), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (vacío interior, chimasal), cruda"
+},
+"I027007F050a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Brust (dünne Flanke), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), pecho (falda delgada), cruda"
+},
+"I027007F070a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Oberschale (Udun), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), tapa (udun), cruda"
+},
+"I027007D260a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Oberschale (Oberschale innen), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), tapa (tapa interior), cruda"
+},
+"I027007D270a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Oberschale (Schwanzstück), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), tapa (redondo), cruda"
+},
+"I027007D320a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Roastbeef (Chaekkeut), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1+), lomo bajo (chaekkeut), cruda"
+},
+"I027006D150a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), mager, roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), magra, cruda"
+},
+"I027006D030a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1), Rippe (Galbi), roh",
+"es": "Carne de vacuno, Hanwoo (grado 1), costillas (galbi), cruda"
+},
+"I027004D890a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Rücken (oberer Rücken, 1.–5. Rippe), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), lomo (lomo alto, 1.ª–5.ª costilla), crudo"
+},
+"I027004D130a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Hochrippe/Nacken (Moksim), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), aguja (moksim), cruda"
+},
+"I027004D140a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Hesse (Satae), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), morcillo (satae), crudo"
+},
+"I027004D900a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Hesse (Hinterhesse), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), morcillo (morcillo trasero), crudo"
+},
+"I027004D910a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Hesse (Fersenmuskel), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), morcillo (músculo del talón), crudo"
+},
+"I027004D920a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Hesse (Kegelmuskel), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), morcillo (músculo cónico), crudo"
+},
+"I027004D930a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Hesse (Kern des Fersenmuskels), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), morcillo (centro del músculo del talón), crudo"
+},
+"I027004D940a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Hesse (Vorderhesse), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), morcillo (morcillo delantero), crudo"
+},
+"I027004D170a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Unterschale (Seoldo), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), contra (seoldo), cruda"
+},
+"I027004D950a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Unterschale (Kugel), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), contra (babilla), cruda"
+},
+"I027004D180a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Unterschale (Hüfte), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), contra (cadera), cruda"
+},
+"I027004D960a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Unterschale (Bürgermeisterstück), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), contra (punta de solomillo/tri-tip), cruda"
+},
+"I027004D970a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Unterschale (Kopf der Unterschale), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), contra (cabeza de la contra), cruda"
+},
+"I027004D190a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Unterschale (äußere Unterschale), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), contra (contra exterior), cruda"
+},
+"I027004D200a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Filet (Ansim), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), solomillo (ansim), crudo"
+},
+"I027004D210a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Schulter (Apdari), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), espaldilla (apdari), cruda"
+},
+"I027004D980a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Schulter (Rippenblatt), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), espaldilla (tapa de costilla), cruda"
+},
+"I027004D220a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Schulter (falsches Filet), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), espaldilla (falso solomillo), cruda"
+},
+"I027004D990a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Schulter (Schulterdeckel), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), espaldilla (tapa de la paleta), cruda"
+},
+"I027004D710a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Schulter (flaches Schulterfilet), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), espaldilla (marucha), cruda"
+},
+"I027004D770a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Schulter (dickes Schulterstück), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), espaldilla (carne de paleta), cruda"
+},
+"I027004D280a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (Yangji), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (yangji), crudo"
+},
+"I027004F010a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (Flankensteak), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (vacío), crudo"
+},
+"I027004D290a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (Brustspitze), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (punta de pecho), crudo"
+},
+"I027004D300a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (Dünnung), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (falda), crudo"
+},
+"I027004F020a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (innerer Saumfleisch), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (entraña interior), crudo"
+},
+"I027004F030a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (Brustspitze ohne Deckel, Chadolbagi), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (punta de pecho sin tapa, chadolbagi), crudo"
+},
+"I027004F040a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (innere Flanke), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (falda interior), crudo"
+},
+"I027004F050a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Brust (dünne Flanke), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), pecho (falda fina), crudo"
+},
+"I027004F070a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Oberschale (Udun), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), tapa (udun), cruda"
+},
+"I027004D260a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Oberschale (obere Innenkeule), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), tapa (tapa interior superior), cruda"
+},
+"I027004D270a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Oberschale (Schwanzstück), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), tapa (redondo), cruda"
+},
+"I027004D320a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1++), Roastbeef (Chaekkeut), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1++), lomo bajo (chaekkeut), crudo"
+},
+"I027007D150a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), mager, roh",
+"es": "Carne de vacuno, hanwoo (categoría 1+), magra, cruda"
+},
+"I027007D030a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rippen (Galbi), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1+), costillas (galbi), crudas"
+},
+"I027007D800a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rippen (Short Rib, 6.–8. Rippe), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1+), costillas (costilla corta, 6.ª–8.ª), crudas"
+},
+"I027007D810a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rippen (Nacken-Short-Rib, 1.–5. Rippe), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1+), costillas (costilla corta de aguja, 1.ª–5.ª), crudas"
+},
+"I027007D820a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rippen (äußeres Saumfleisch), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1+), costillas (entraña exterior), crudas"
+},
+"I027007D830a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rippen (Nackenstrang), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1+), costillas (cordón del cuello), crudas"
+},
+"I027007D840a": {
+"de": "Rindfleisch, Hanwoo (Klasse 1+), Rippen (Short Rib, 9.–13. Rippe), roh",
+"es": "Carne de vacuno, hanwoo (categoría 1+), costillas (costilla corta, 9.ª–13.ª), crudas"
 }
 }
 }

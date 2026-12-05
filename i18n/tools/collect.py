@@ -188,6 +188,11 @@ def build():
     strings = json.load(open(f"{WORK}/strings.json", encoding="utf-8"))
     gloss = json.load(open("i18n/glossary.json", encoding="utf-8"))
     tr, notes, broken = load_translations()
+    # редактура Fable 5.2 (05.12.2026): правки, прошедшие сверку подстановок, тегов и обращения
+    if os.path.exists("api-batch/tr-review/accepted.json"):
+        for k, o in json.load(open("api-batch/tr-review/accepted.json", encoding="utf-8")).items():
+            if k in tr:
+                tr[k].update({l: v for l, v in o.items() if l in LANGS})
     # ручные решения после сверки: термин глоссария важнее краткости, если фразы ссылаются на этот раздел (overrides.json)
     if os.path.exists(f"{WORK}/overrides.json"):
         for k, o in json.load(open(f"{WORK}/overrides.json", encoding="utf-8")).items():

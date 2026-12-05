@@ -1,0 +1,938 @@
+{
+ "meal.v_moikh_retseptakh": {
+  "de": "„{t}“ ist in deinen Rezepten"
+ },
+ "sport.osnova_kataloga_121_samostoyatelno_siste": {
+  "en": "Catalog basis: 121 independently classified exercises, 7 cardio activities and 2 exercises from your entries. Icons — Phosphor (MIT). Exercise videos — Your Move (ymove.app)."
+ },
+ "meal.skolko_kletchatki_ya_segodnya_sel": {
+  "en": "“How much fiber did I eat today?”, “Am I getting enough iron?” — how much you've eaten in the day and how much that is of the daily value: yours from “Daily goals” or the recommended one, as in the Log. You can also say “yesterday” and “this week”. If you're below the daily value — a couple of common foods rich in it. “What am I missing?” — the three substances furthest below the daily value. Nothing goes into the diary. For the list of missing foods, say “what's missing from the database”.",
+  "de": "„Wie viele Ballaststoffe habe ich heute gegessen?“, „Bekomme ich genug Eisen?“ — wie viel du am Tag gegessen hast und wie viel das vom Tagesbedarf ist: deinem aus „Tagesziele“ oder dem empfohlenen, wie im Journal. Auch „gestern“ und „diese Woche“ gehen. Reicht es nicht — ein paar übliche Lebensmittel mit viel davon. „Was fehlt mir?“ — die drei Stoffe, die am weitesten unter dem Bedarf liegen. Ins Tagebuch kommt nichts. Liste fehlender Lebensmittel — „was fehlt in der Datenbank“.",
+  "es": "«¿Cuánta fibra he comido hoy?», «¿tomo suficiente hierro?» — cuánto has consumido en el día y qué parte es de la ingesta diaria: la tuya, de «Objetivos diarios», o la recomendada, como en el Registro. También vale «ayer» y «esta semana». Si no llegas a la ingesta diaria, un par de alimentos comunes ricos en eso. «¿Qué me falta?» — las tres sustancias más por debajo de la ingesta diaria. No se anota nada en el diario. La lista de alimentos que faltan: «qué falta en la base»."
+ },
+ "meal.obzor_za_nedelyu_kak_ya": {
+  "de": "„Wochenübersicht“, „wie habe ich mich diesen Monat ernährt“, „Monatsfazit“, „Bericht vom 1. bis 10. November“, „was fehlte mir diesen Monat“ — Übersicht des Tagebuchs für den Zeitraum: an wie vielen Tagen es Einträge gibt, im Schnitt pro Tag Kalorien, Eiweiß, Fett, Kohlenhydrate, Ballaststoffe, welche wichtigen Stoffe am weitesten unter dem Bedarf liegen und welche der eher zu begrenzenden darüber liegen. Woche und Monat — wie im „Journal“: 7 und 30 Tage bis heute. Unter der Übersicht — das Symbol „Teilen“ (Tabelle aller Stoffe, CSV) und „Bericht für Zeitraum“ — derselbe Bericht wie im „Journal“, gleich für diesen Zeitraum. „Wie viele Kalorien im Schnitt diese Woche“ — eine kurze Antwort, wie bisher."
+ },
+ "meal.sravni_zamery_kak_izmenilas_taliya": {
+  "en": "“Compare measurements”, “how has my waist changed this month”, “how much weight have I lost”, “compare October and November measurements” — from “Body measurements”: for each spot, before → after and the difference. Without a period — since the first measurement. It also understands “how much has my waist changed”, “have my biceps grown?”, “how much came off my waist”, “waist difference”; “since last time” — the last two measurements, “since November 1” — from that date."
+ },
+ "day.sredniy_son_i_nochi": {
+  "de": "Schlaf im Schnitt und Nächte"
+ },
+ "day.otboy_podem_3": {
+  "en": "bedtime {b}, waking up {w}, {src}",
+  "es": "hora de dormir {b}, despertar {w}, {src}"
+ },
+ "day.drugoe": {
+  "de": "Sonstiges"
+ },
+ "day.za_takikh_zapisey_net": {
+  "es": "Sin entradas de este tipo en {jrRangeTxt}"
+ },
+ "day.kartinka_peredana": {
+  "de": "Bild geteilt"
+ },
+ "meal.transzhiry_polienovye_vsego": {
+  "de": "Transfette, mehrfach ungesättigt, gesamt"
+ },
+ "meal.ne_udalos_pereschitat_iz": {
+  "en": "Couldn't convert {title} from {unit}",
+  "es": "No se pudo convertir {title} desde {unit}"
+ },
+ "meal.sokhranennyy_sostav_dobavki_versiya": {
+  "es": "Ingredientes guardados del suplemento · versión {x}"
+ },
+ "meal.zavedu_svoy_produkt_v_moi": {
+  "de": "Ich lege ein eigenes Lebensmittel in „Meine Lebensmittel“ an und trage es gleich ein."
+ },
+ "meal.zavedu_svoy_produkt_v_moi_2": {
+  "de": "Ich lege ein eigenes Lebensmittel in „Meine Lebensmittel“ an."
+ },
+ "meal.imya": {
+  "de": "bezeichnung"
+ },
+ "meal.kak_nazvat_produkt_mozhno_ostavit": {
+  "en": "What should I call the food? You can keep it as I heard it or say a different name.",
+  "es": "¿Cómo llamo al alimento? Puedes dejarlo como lo he oído o decir otro nombre."
+ },
+ "meal.da_tak_na_upakovke": {
+  "en": "Yes, as on the package"
+ },
+ "meal.na_100_g_2": {
+  "de": "– pro 100 g:"
+ },
+ "meal.v_forme": {
+  "es": "En el formulario"
+ },
+ "meal.snachala_voydi_v_akkaunt_bez": {
+  "es": "Inicia sesión primero: sin sesión no se puede guardar el alimento."
+ },
+ "meal.teper_ego_mozhno_nazyvat_kogda": {
+  "en": "Now you can say its name when logging food."
+ },
+ "day.vse_uzhe_bylo_na_meste": {
+  "es": "Ya estaba todo"
+ },
+ "day.cherez_polnoch": {
+  "es": "cruzando la medianoche"
+ },
+ "meal.nastroit_po_shagam_v_chate": {
+  "de": "Schrittweise im Chat einrichten"
+ },
+ "meal.zavedi_svoyu_dobavku_magniy_b6": {
+  "en": "“Create my supplement Magnesium B6” (or “Create here” when the supplement isn't anywhere) — I'll ask for the form and ingredients per piece: “magnesium 100 mg, vitamin B6 5 mg”. A substance from the catalog counts toward the day's substances; an unknown one becomes custom and is counted separately. I'll save it to “My supplements” and offer “Log 1 tablet now” and “Undo” (while the supplement has no intakes).",
+  "de": "„Leg mein Supplement Magnesium B6 an“ (oder „Hier anlegen“, wenn es das Supplement nirgends gibt) — ich frage nach Form und Zutaten pro Stück: „Magnesium 100 mg, Vitamin B6 5 mg“. Ein Stoff aus dem Katalog zählt zu den Stoffen des Tages; ein unbekannter wird ein eigener Stoff und separat gezählt. Ich speichere unter „Meine Supplements“ und biete „1 Tablette jetzt eintragen“ und „Rückgängig“ an (solange es keine Einnahmen gibt).",
+  "es": "«Crea mi suplemento Magnesio B6» (o «Crear aquí», cuando el suplemento no está en ningún sitio): te pregunto la forma y los ingredientes por unidad: «magnesio 100 mg, vitamina B6 5 mg». Una sustancia del catálogo cuenta en las sustancias del día; una desconocida queda como propia y se cuenta aparte. Lo guardo en «Mis suplementos» y te doy «Anotar 1 comprimido ahora» y «Deshacer» (mientras no haya tomas del suplemento)."
+ },
+ "meal.eto_pokhozhe_na_popravku_a": {
+  "de": "Das klingt nach einer Korrektur, nicht nach Essen. Korrekturen aus Kurzbefehl-Diktaten führe ich nicht aus – sag es hier im Chat.",
+  "es": "Parece una corrección, no comida. No aplico correcciones de dictados del atajo: dilo aquí, en el chat."
+ },
+ "meal.popravku_ne_a_iz_shortkata": {
+  "de": "Die Korrektur „nicht {esc}, sondern {esc2}“ aus dem Kurzbefehl führe ich nicht aus. Sag sie hier im Chat.",
+  "es": "No aplico la corrección «no {esc}, sino {esc2}» del atajo. Dila aquí, en el chat."
+ },
+ "meal.tvoey_tseli": {
+  "de": "zu deinem Ziel"
+ },
+ "meal.obshchego_orientira_dlya_zdorovykh_vzros": {
+  "de": "zum allgemeinen Richtwert für gesunde Erwachsene"
+ },
+ "meal.vopros_o_vremeni_priema_pishchi": {
+  "en": "meal time question"
+ },
+ "meal.pokhozhe_eto_gotovka_skolko_poluchilos": {
+  "es": "Parece que hablas de cocinar: cuántas unidades han salido. No lo he anotado en el diario. Dime cuántas has comido tú."
+ },
+ "meal.ne_ponyal_datu_v_diktovke": {
+  "es": "No he entendido la fecha del dictado: «{esc}». No anotado: «{esc2}». Dilo aquí con el día."
+ },
+ "meal.vyberi_zamenu_v_stroke_produkta": {
+  "es": "Selecciona el reemplazo en la fila del alimento."
+ },
+ "meal.prezhnyuyu_zapis_poka_ostavil_uberu": {
+  "de": "Vorherigen Eintrag vorerst behalten: Ich entferne ihn, sobald der neue eingetragen ist."
+ },
+ "meal.svoe_blyudo_sobiraetsya_v_chate": {
+  "es": "Tu propio plato se crea en el chat «Receta»: dicta los ingredientes, por ejemplo «ensalada: pepino 150 g, tomates 200 g, una cucharada de aceite», y guárdalo en «Mis recetas»."
+ },
+ "common.dlya_radialnogo_perekhoda_i_svecheniya": {
+  "de": "Bei radialem Verlauf und Leuchten kannst du den Punkt direkt in der Vorschau verschieben."
+ },
+ "common.tsvetovye_tochki": {
+  "en": "Color points"
+ },
+ "common.vybrat_svechenie": {
+  "es": "Seleccionar brillo"
+ },
+ "day.slovo_sleva": {
+  "es": "palabra a la izquierda"
+ },
+ "day.slovo_sleva_2": {
+  "es": "Palabra a la izquierda"
+ },
+ "day.dni_s_otmetkoy": {
+  "en": "days with a check-in"
+ },
+ "meal.otmet_pokazateli_galochkami_pereschityva": {
+  "en": "Select metrics with the checkboxes. Only numeric values are recalculated."
+ },
+ "day.napishi_nazvanie_perioda": {
+  "en": "Enter the period name",
+  "de": "Gib den Namen des Zeitraums ein"
+ },
+ "day.takoe_nazvanie_uzhe_est_2": {
+  "es": "Este nombre ya existe: {t}"
+ },
+ "day.tsel_perioda": {
+  "de": "Zeitraumziel"
+ },
+ "sport.nuzhna_kopiya_happy_sport_versii": {
+  "en": "A Happy Sport version 1 backup is needed. Load JSON from Meal or Day into the matching app."
+ },
+ "common.otslezhivat_emotsii": {
+  "de": "Emotionen beobachten",
+  "es": "Observar las emociones"
+ },
+ "common.chto_khochetsya_luchshe_ponyat_o": {
+  "en": "What would you like to understand better about yourself?"
+ },
+ "common.kak_my_rasschityvaem": {
+  "en": "How do we calculate this?"
+ },
+ "common.vyberi_tsel": {
+  "es": "Selecciona un objetivo"
+ },
+ "sport.vyberi_trenirovku": {
+  "es": "Selecciona un entrenamiento"
+ },
+ "sport.trenirovka_bolshe_nedostupna_vyberi_drug": {
+  "es": "El entrenamiento ya no está disponible. Selecciona otro."
+ },
+ "sport.vyberi_kuda_dobavit_uprazhnenie": {
+  "es": "Selecciona dónde añadir el ejercicio."
+ },
+ "sport.tekushchaya_trenirovka_izmenilas_otkroy": {
+  "en": "The current workout has changed. Open the add screen again."
+ },
+ "common.voydi_v_akkaunt_happy_chtoby": {
+  "de": "Melde dich bei Happy an, um etwas einzutragen",
+  "es": "Inicia sesión en tu cuenta de Happy para anotar"
+ },
+ "sport.vdokh": {
+  "de": "einatmen",
+  "es": "inhalar"
+ },
+ "sport.tyani_lokti_vniz_k_bokam": {
+  "de": "Zieh die Ellbogen nach unten zum Körper. Ohne Ruck und Beinschwung.",
+  "es": "Baja los codos hacia los costados. Sin tirones ni balanceo de piernas."
+ },
+ "sport.ladoni_ot_sebya_shire_plech": {
+  "de": "Handflächen nach vorn, weiter als schulterbreit"
+ },
+ "sport.ladoni_ot_sebya_uzhe_plech": {
+  "de": "Handflächen nach vorn, enger als schulterbreit"
+ },
+ "sport.ladoni_k_sebe_uzhe_plech": {
+  "en": "palms facing you, narrower than shoulders",
+  "de": "Handflächen zu dir, enger als schulterbreit"
+ },
+ "meal.nayti_zamenu_dlya": {
+  "es": "Buscar reemplazo para {esc}"
+ },
+ "meal.zameni_na": {
+  "es": "Reemplaza «{old}» por «{n}»."
+ },
+ "meal.vzyal_samoe_blizkoe_drugoe_nazhmi": {
+  "de": "Das Ähnlichste genommen. Für etwas anderes tipp oder sag: „nein, das zweite“, „nein, {esc}“."
+ },
+ "meal.k_sozhaleniyu_v_baze_otsutstvuet": {
+  "es": "Por desgracia, «{esc}» no está en la base. Te propongo como reemplazo:"
+ },
+ "sport.podem_na_noski_sidya_v": {
+  "es": "Elevación de talones en máquina, posición sentada"
+ },
+ "sport.rastyazhka_sgibateley_bedra_s_kolena": {
+  "es": "Estiramiento de flexores de cadera con una rodilla apoyada"
+ },
+ "meal.poka_nichego_ne_menyal_perekus": {
+  "en": "If you haven't changed anything: snack 00:00–05:00, breakfast 05:00–13:00, lunch 13:00–18:00, dinner 18:00–24:00."
+ },
+ "meal.12_11_za_12_11": {
+  "en": "“12.11”, “for 12.11”, “November 12” or “the twelfth, for dinner” set the entry's day. “Yesterday's potatoes” and “same as yesterday” describe the food; a serving named for today stays on today. In a dictation from the “Food” shortcut I understand a numeric day the same way; a date that doesn't exist or hasn't come yet I don't log to today, I mention it in one line."
+ },
+ "meal.pri_nevozmozhnoy_date_nevozmozhnom_vreme": {
+  "en": "With an impossible date or time, a future day or the words “last year”, the bot asks for clarification and holds the serving until you answer. Until then, the food isn't in the diary."
+ },
+ "meal.zapis_zadnim_chislom_v_10": {
+  "de": "Ein nachträglicher Eintrag („um 10 Uhr morgens Haferbrei“) folgt denselben Schritten: Der Bot schaut auf die früheren Einträge im Zeitraum."
+ },
+ "meal.sostav_dobavki_snimok_json": {
+  "es": "Ingredientes del suplemento (instantánea JSON)"
+ },
+ "meal.dlya_vrachey_i_issledovaniy_vrach": {
+  "de": "Für Ärzte und Forschung: Der Arzt legt fest, was erfasst wird und welcher Tagesbedarf gilt; Patienten ändern das nicht ohne Arzt."
+ },
+ "meal.golos_assistenta_i_personazhi_na": {
+  "en": "Assistant voice and characters to choose from: Italian or French chef, one from the Caucasus and others.",
+  "es": "Voz del asistente y personajes a elegir: cocinero italiano o francés, del Cáucaso y otros."
+ },
+ "meal.dialog_ochishchen": {
+  "de": "Chat geleert"
+ },
+ "meal.yaytso_2_sht_khleb_rzhanoy": {
+  "es": "huevo 2 ud., pan de centeno 1 rebanada, aguacate 70 g, tomates cherry 5 ud."
+ },
+ "meal.grechka_200_g_kurinaya_grudka": {
+  "en": "buckwheat 200 g, chicken breast 150 g, cucumber 1 pc"
+ },
+ "meal.katalog_bls_zdes_ne_otkrylsya": {
+  "de": "Der BLS-Katalog ließ sich hier nicht öffnen. Verwendet werden die verfügbaren gespeicherten Nährwerte, auch eigene."
+ },
+ "meal.norma_svoya_iz_nastroek_inache": {
+  "de": "{t}Tagesbedarf – eigener aus den Einstellungen, sonst der empfohlene."
+ },
+ "meal.chtoby_zapisat_v": {
+  "en": "To log it under “{t}”."
+ },
+ "meal.pervaya_eda_v_etom_periode": {
+  "de": "Die erste Mahlzeit in diesem Zeitraum ist eine Hauptmahlzeit, auch wenn sie wenig Kalorien hat."
+ },
+ "day.fraza_ostalas_v_chate": {
+  "es": "La frase sigue en el chat."
+ },
+ "day.v_razdele_net_shkaly_eto": {
+  "es": "La sección «{t}» no tiene la escala «{missing}». Esta sensación sigue en el chat."
+ },
+ "day.energiya_poka_ne_zapisana": {
+  "de": "{confirm} Energie noch nicht eingetragen.",
+  "es": "{confirm} La energía aún no está anotada."
+ },
+ "meal.sozdannye_mnoy_otdelnyy_pokazatel": {
+  "de": "Von mir erstellt · separater Kennwert"
+ },
+ "meal.izvestnye_veshchestva_vkhodyat_v_obshchi": {
+  "es": "Las sustancias conocidas cuentan en los totales y los informes; las propias, en «Creados por mí». Se guarda una instantánea de la toma: los cambios futuros de la ficha no la recalculan."
+ },
+ "meal.priem_zapisan_sostav_sokhranen_snimkom": {
+  "de": "Einnahme eingetragen. Zutaten als Momentaufnahme gespeichert."
+ },
+ "meal.sokhranennyy_variant_dobavki_ne_nayden": {
+  "es": "No se ha encontrado la variante guardada del suplemento"
+ },
+ "meal.po_etiketke_ili_vzveshivaniyu": {
+  "de": "Laut Etikett oder gewogen"
+ },
+ "common.dlya_etikh_zapisey_nuzhen_prezhniy": {
+  "de": "Für diese Einträge brauchst du dein bisheriges Happy-Passwort."
+ },
+ "common.ne_udalos_proverit_vkhod_v": {
+  "de": "Prüfen der Anmeldung fehlgeschlagen."
+ },
+ "common.dokument_soseda_ne_dlya_chteniya": {
+  "de": "Nachbardokument nicht lesbar: {key}",
+  "es": "Documento vecino no legible: {key}"
+ },
+ "common.prilozhenie_prodolzhit_perenos_s_sokhran": {
+  "en": "The app will continue the migration from saved entries.",
+  "de": "Die App setzt die Migration mit den gespeicherten Einträgen fort.",
+  "es": "La app continuará la migración desde las entradas guardadas."
+ },
+ "common.zatem_ty_vyberesh_google_akkaunt": {
+  "de": "Dann wählst du ein Google-Konto für die Anmeldung in demselben Profil. Die Anmeldung per E-Mail bleibt bestehen.",
+  "es": "Después elegirás una cuenta de Google para iniciar sesión en este mismo perfil. El inicio de sesión con correo se mantiene."
+ },
+ "common.prodolzhit_perenos": {
+  "en": "Continue migration",
+  "de": "Migration fortsetzen",
+  "es": "Continuar migración"
+ },
+ "meal.sedeno_vzyal_gotovoe": {
+  "de": "gegessen – fertig zubereitet"
+ },
+ "meal.kalorii_i_bzhu_mozhno_skazat": {
+  "de": "Kalorien und Makros kannst du beliebig sagen: „pro 100 g 250 kcal, Eiweiß 10, Fett 15, Kohlenhydrate 20“, „Makros 17 5 3“ oder vier Zahlen hintereinander: Kalorien, Eiweiß, Fett, Kohlenhydrate. „Ein Riegel mit 40 g hat 180 kcal“: Der Bot rechnet auf 100 g um."
+ },
+ "meal.nastroim_tsel_eto_zaymet_minutu": {
+  "en": "Let's set up a goal. It takes a minute.",
+  "es": "Configuremos el objetivo. Lleva un minuto."
+ },
+ "meal.znayu_svoi_kalorii": {
+  "es": "Conozco mis calorías"
+ },
+ "sport.demonstratsiya_shkaly_vo_vremya_trenirov": {
+  "de": "Skalen-Demo während des Trainings"
+ },
+ "sport.v_vybrannom_periode_net_zanyatiy": {
+  "de": "Keine Einheiten im gewählten Zeitraum."
+ },
+ "sport.vypad_nazad": {
+  "de": "Ausfallschritt rückwärts"
+ },
+ "sport.otzhimanie_s_kolen": {
+  "es": "Flexión con rodillas apoyadas"
+ },
+ "sport.ganteli_i_giri": {
+  "de": "Kurzhanteln und Kettlebells"
+ },
+ "sport.rumynskaya_tyaga_s_gantelyami": {
+  "de": "Rumänisches Kreuzheben mit Kurzhanteln"
+ },
+ "meal.gost_krasnoy_oblepikhi_pered_edoy": {
+  "en": "“Gost of red sea buckthorn” before a food with no verb is “gorst” (handful); “Elantra” is cilantro. An unfamiliar word in Latin letters next to a recognizable food isn't skipped: the bot asks what it is.",
+  "de": "„Gost roter Sanddorn“ vor einem Essen ohne Verb ist „Gorst“ (Handvoll); „Elantra“ ist Koriander. Ein unbekanntes Wort in lateinischen Buchstaben neben einem erkennbaren Essen wird nicht übersprungen: Der Bot fragt, was es ist.",
+  "es": "«Gost de espino amarillo rojo» antes de una comida sin verbo es «gorst» (puñado); «Elantra» es cilantro. Una palabra desconocida en letras latinas junto a una comida reconocible no se omite: el bot pregunta qué es."
+ },
+ "meal.khlebushek_ogurchik_yaichko_khleb_oguret": {
+  "en": "Pet forms like “breadie”, “cukey”, “eggy” mean bread, cucumber, egg; the weight doesn't change. “Bread with some butter”, “tea with some milk”, “with some sugar” are the same as “with butter”, “with milk”, “with sugar”. An egg boiled, soft-boiled, hard-boiled or medium-boiled is a boiled chicken egg unless the type of egg is named.",
+  "de": "Verniedlichungen wie „Brotscheibchen“, „Eilein“ sind Brot, Ei; das Gewicht ändert sich dadurch nicht. „Brot mit Butterchen“, „Tee mit Milchchen“, „mit Zuckerchen“ sind wie „mit Butter“, „mit Milch“, „mit Zucker“. Ei gekocht, weich, hart oder wachsweich ist ein gekochtes Hühnerei, wenn die Eiart nicht genannt ist."
+ },
+ "meal.turetskiy_gorokh_boby_mung_vinnaya": {
+  "es": "«Judías mungo», «cebolla de verdeo», «camote», «repollo chino», «cheesecake» son soja verde, cebolleta, batata, col china, tarta de queso."
+ },
+ "meal.sladkoe_bez_utochneniya_tryufel_konfeta": {
+  "de": "Süßes ohne Angabe: „Trüffel“ ist eine Praline, kein Pilz; „Fruchtgummi“ — Gelee-Art; „Waffeln“ — Waffelgebäck; „Pryanik“ — der helle; „Konfitüre“ — Standardvariante; „Nüsschen“ — wie „Nüsse“. „Süßes“, „Snacks“, „Bonbon“ — Rückfrage, welches; „zwei Bonbons“ — Schokobonbons, wie der erste Button bei einem. Stückgewicht: Toffee 7 g, Profiterole 15 g, Zefir 35 g, Lutscher 5 g, Waffel 15 g; „ein halbes Snickers“ — halber Riegel. „Die ganze Tafel“ — eine Tafel.",
+  "es": "Dulces sin precisar: «trufa» es un bombón, no un hongo; «gominolas» — de gelatina; «barquillos» — galletas de barquillo; «pryanik» — el blanco; «mermelada» — opción general; «nuececitas» — como «frutos secos». «Algo dulce», «snacks», «caramelo» — pregunta cuál; «dos caramelos» — de chocolate, como el primer botón para uno. Peso por unidad: tofe 7 g, profiterol 15 g, zéfir 35 g, piruleta 5 g, barquillo 15 g; «medio Snickers» — media barrita. «La tableta entera» — una tableta."
+ },
+ "meal.net_interneta_katalog_skachaetsya_kogda": {
+  "de": "Kein Internet. Der Katalog wird heruntergeladen, sobald Verbindung besteht"
+ },
+ "meal.v_skobkakh_v_mext_otsenennoe": {
+  "en": "In parentheses in MEXT: estimated value."
+ },
+ "meal.happy_meal_sostav_po_ingredientam": {
+  "en": "Happy Meal · nutrients from MEXT ingredients"
+ },
+ "meal.standard_tables_of_food_composition": {
+  "en": "Standard Tables of Food Composition in Japan, 2023. Corrections of March 27, 2026. {x}"
+ },
+ "meal.produktov_i_variantov": {
+  "en": "{length} foods and options."
+ },
+ "meal.usda_modul_spravochnika_nedostupen_sokhr": {
+  "de": "USDA: Referenzmodul nicht verfügbar. Gespeicherte Einträge bleiben unverändert."
+ },
+ "meal.i_tvoi_sokhranennye_varianty_sostav": {
+  "en": "{suppCount} and your saved options. Ingredients are filled in from the label. Turning this off hides them from regular search but doesn't delete options or entries."
+ },
+ "meal.posledniy_vklyuchennyy_katalog": {
+  "en": "Last catalog still on",
+  "es": "Único catálogo activo"
+ },
+ "meal.khorosho_povtor_ne_zapisyvayu": {
+  "es": "Vale, no lo anoto otra vez."
+ },
+ "meal.tsel_vesa_ne_vybrana": {
+  "de": "Gewichtsziel nicht angegeben."
+ },
+ "meal.tsel_vesa_menyaet_tolko_normu": {
+  "en": "The weight goal only changes the daily value for calories. Bar colors don't depend on it: a bar darkens as what you've eaten approaches the daily value, and the ⚠ icon in the nutrient log appears only for things worth limiting (sugar, salt, etc.) when they go above the daily value.",
+  "de": "Das Gewichtsziel ändert nur den Kalorienbedarf. Die Balkenfarbe hängt nicht davon ab: Ein Balken wird dunkler, wenn sich das Gegessene dem Tagesbedarf nähert, und das Symbol ⚠ im Nährstoff-Journal steht nur bei dem, was zu begrenzen ist (Zucker, Salz usw.), wenn es über dem Tagesbedarf liegt.",
+  "es": "El objetivo de peso solo cambia la ingesta diaria de calorías. El color de las barras no depende de él: la barra se oscurece cuando lo consumido se acerca a la ingesta diaria, y el icono ⚠ del registro de nutrientes solo aparece en lo que conviene limitar (azúcar, sal, etc.) cuando supera la ingesta diaria."
+ },
+ "meal.gde_mnogo_2": {
+  "es": "Alimentos ricos en {esc}"
+ },
+ "meal.poka_ne_znayu_gde_mnogo": {
+  "es": "Aún no sé qué alimentos son ricos en {esc}: todavía no hay lista de alimentos. He guardado la pregunta."
+ },
+ "meal.poka_podskazhu_gde_mnogo_tolko": {
+  "de": "Wo viel drinsteckt, kann ich bisher nur für diese Stoffe sagen: Eiweiß, Ballaststoffe, Vitamine A, D, E, C, B3, B9, B12, Eisen, Calcium, Magnesium, Kalium, Zink, Jod, Omega-3. Frage notiert, um sie zu ergänzen."
+ },
+ "meal.chem_v": {
+  "en": "than in “{name}”",
+  "de": "als in „{name}“",
+  "es": "que en «{name}»"
+ },
+ "day.bez_daty_otmechu_za_segodnya": {
+  "es": "Sin fecha, lo registro para hoy. Si en «Ahora» no está la escala que necesitas, te propondré una sección que la tenga. Si dices que una sensación pasó rápido pero no nombras la sección, o hablas de ayer sin sección, te preguntaré dónde anotarlo."
+ },
+ "meal.obshchiy_ves_ne_delyu_naugad": {
+  "de": "Das Gesamtgewicht teile ich nicht auf gut Glück auf. Schätz, wie viel es von einem war — das andere rechne ich als Rest."
+ },
+ "meal.ubrat_s_telefona": {
+  "de": "Vom Telefon entfernen"
+ },
+ "meal.skachivanie": {
+  "de": "Wird geladen · {percent} %"
+ },
+ "meal.skachivanie_ostanovleno": {
+  "de": "Download gestoppt"
+ },
+ "sport.sotsialnye_tantsy": {
+  "es": "Baile social"
+ },
+ "sport.vse": {
+  "es": "Todos {icon5}"
+ },
+ "sport.turniki": {
+  "es": "Barras de dominadas"
+ },
+ "meal.kakaya_mera_obychnaya_snachala_tvoya": {
+  "es": "Qué medida es la «habitual»: primero tu medida propia del alimento; luego tu ración de siempre, la que tú indicaste en las últimas cinco entradas de ese alimento; luego la ración del diccionario."
+ },
+ "meal.shtuchnoe_syrnik_50_g_blin": {
+  "de": "Stückware: Syrnik — 50 g, Blin — 50 g, Oladja — 35 g, Pirogge — 75 g, Würstchen — 50 g, Bockwurst — 100 g, Kohlroulade — 150 g, Fleischbällchen — 50 g, Keks und Praline — 12 g, Croissant, Donut, Brötchen — 60 g. Ohne Zahl ist es eine Portion, auch bei Einzahl („Syrnik“, „Blin“): Syrniki, Bliny, Oladji, Fleischbällchen — 150 g, Würstchen und Bockwürste — 100 g, Kohlrouladen — 300 g. Für ein Stück sag die Zahl: „ein Syrnik“ — 50 g. Dein eigenes Maß oder das Maß des Gerichts aus der Datenbank (Chinkali, Manti, Chatschapuri) hat Vorrang."
+ },
+ "meal.kompot_iz_feykhoa_katalog_sladkie": {
+  "en": "Feijoa kompot (“Sweet preserves” catalog): just “feijoa kompot” — a glass, a mug, ml, “homemade”, “mom's” — is logged as the whole kompot with the fruit: only that one has ingredients; other homemade kompots are logged the same way. For now “without berries” and “feijoa from the kompot” are also the whole kompot: fruit and liquid aren't separated, these entries have no ingredients yet.",
+  "es": "Kompot de feijoa (catálogo «Conservas dulces»): solo «kompot de feijoa» — un vaso, una taza, ml, «casero», «de mamá» — se anota como el kompot entero con la fruta: solo ese tiene ingredientes; los demás kompots caseros se anotan igual. Por ahora, «sin frutos» y «feijoa del kompot» también son el kompot entero: fruta y líquido no se separan, estas entradas aún no tienen ingredientes."
+ },
+ "meal.solenykh_bochkovykh_pomidorov_v_baze": {
+  "de": "Salztomaten (aus dem Fass) sind auch noch nicht in der Datenbank: Der Bot sagt „nicht in der Datenbank“, statt frische Tomaten oder Tomatenmark anzubieten. Eingelegte und Dosentomaten werden wie üblich eingetragen."
+ },
+ "meal.kompot_starka_moloko_starka_tak": {
+  "en": "“Kompot starka”, “milk starka” are a misheard Russian “stakan” (glass): the bot logs one glass of the drink.",
+  "de": "„Kompott starka“, „Milch starka“ sind falsch erkanntes russisches „stakan“ (Glas): Der Bot trägt ein Glas des Getränks ein.",
+  "es": "«Kompot starka», «leche starka» son «stakan» (vaso en ruso) mal reconocido: el bot anota un vaso de la bebida."
+ },
+ "meal.tonko_narezannaya_govyadina_melko_nareza": {
+  "es": "«Ternera cortada fina», «cebolla cortada fina»: «cortado» solo describe cómo se sirve, así que el bot anota el alimento en sí."
+ },
+ "meal.salat_odna_miska_165_g": {
+  "es": "«Ensalada un bol 165 g de pavo»: tras una medida («bol», «plato», «vaso»), un número con gramos antes de otro alimento empieza un alimento nuevo: ensalada, un bol; pavo, 165 g."
+ },
+ "common.zamer_ne_nayden": {
+  "es": "No se ha encontrado la medición."
+ },
+ "common.esli_akkaunt_s_etoy_pochtoy": {
+  "es": "Si existe una cuenta con este correo, llegará un enlace a esa dirección."
+ },
+ "common.vvedi_prezhniy_parol_happy": {
+  "es": "Introduce tu contraseña anterior de Happy."
+ },
+ "common.eta_versiya_sostava_novee_redaktora": {
+  "es": "Esta versión de la composición es más nueva que el editor. Actualiza Happy Meal."
+ },
+ "meal.odna_tret_stakana_odna_polovina": {
+  "en": "“One third of a glass”, “one half of an apple” — one fraction, not “1 and a third”. “One and a half thousand” — 1500, “half a thousand” — 500. “A glass and another half glass” — one and a half glasses. A fraction in digits is a fraction too: “kefir 2/3 glass” — two thirds of a glass, “1 1/2 glasses” — one and a half, “1/2 banana” — half a banana, not a date. More than ten pieces with a counting word are pieces too: “12 eggs” — 12 pcs, not 12 g. “Americano with two shots” — one cup of americano, “two” isn't a time here."
+ },
+ "meal.chuzhie_portsii_ne_zapisyvayutsya_polozh": {
+  "de": "Fremde Portionen werden nicht eingetragen: „den Kindern gegeben…“, „das Kind hat gegessen…“, „meinem Mann drei Frikadellen“. „Meinem Mann drei, mir zwei“ — deine zwei werden eingetragen. Fallen gelassen, verschüttet — auch nicht."
+ },
+ "meal.svoya_dolya_ryadom_s_chuzhoy": {
+  "en": "Your share next to someone else's: “finished 35 g of rice after my son” — 35 g; “120 g of cottage cheese for my daughter, and I tried a teaspoon of hers” — a teaspoon; “a latte for my brother, an americano for me” — americano; “gave my brother 30 g of yogurt” and then “the cup had 125, I finished the rest” — 95 g; “160 g for my wife, 130 for me” and then “I ate her serving” — 160 g. “Mom had tea, and I had coffee 200 ml” — coffee. “My serving of plov 250 g, my husband ate 400” — plov 250 g; “my coffee” — just coffee. “Soup 300 g, she made it yesterday” — “yesterday” is about the cooking: the soup is today.",
+  "de": "Dein Anteil neben einem fremden: „hab nach meinem Sohn 35 g Reis aufgegessen“ — 35 g; „der Tochter 120 g Quark, und ich hab bei ihr einen Teelöffel probiert“ — ein Teelöffel; „dem Bruder einen Latte, mir einen Americano“ — Americano; „hab meinem Bruder 30 g Joghurt gegeben“ und dann „im Becher waren 125, den Rest hab ich gegessen“ — 95 g; „meiner Frau 160 g, mir 130“ und dann „ich hab ihre Portion gegessen“ — 160 g. „Mama hat Tee getrunken und ich Kaffee 200 ml“ — Kaffee. „Meine Portion Plov 250 g, mein Mann hat 400 gegessen“ — Plov 250 g; „mein Kaffee“ — einfach Kaffee. „Suppe 300 g, sie hat sie gestern gekocht“ — „gestern“ betrifft das Kochen: die Suppe zählt für heute.",
+  "es": "Tu parte junto a la de otra persona: «me terminé 35 g de arroz de mi hijo» — 35 g; «a mi hija 120 g de requesón, y yo probé una cucharadita del suyo» — una cucharadita; «para mi hermano un latte, para mí un americano» — americano; «le di a mi hermano 30 g de yogur» y luego «en el vasito había 125, me terminé el resto» — 95 g; «para mi mujer 160 g, para mí 130» y luego «me comí su ración» — 160 g. «Mamá tomó té y yo café 200 ml» — café. «Mi ración de plov 250 g, mi marido se comió 400» — plov 250 g; «mi café» — solo café. «Sopa 300 g, la hizo ayer» — «ayer» se refiere a la preparación: la sopa se anota hoy."
+ },
+ "meal.plov_manty_samsa_i_domashnie": {
+  "de": "Pilaw, Manti, Samsa und Hausmannskost aus Usbekistan."
+ },
+ "meal.abysta_khinkali_khachapuri_i_domashnie": {
+  "de": "Abysta, Chinkali, Chatschapuri und Hausmannskost aus dem Kaukasus."
+ },
+ "meal.ot_krema_katalana_do_chizkeyka": {
+  "de": "Von Crema catalana bis Käsekuchen. Beliebte Süßspeisen in einer Suche."
+ },
+ "meal.ot_kizilovogo_varenya_do_tsukatov": {
+  "de": "Von Kornelkirschenkonfitüre bis zu kandierten Früchten. Konfitüren, Marmeladen, Kompotte und Obst in Sirup in einer Suche."
+ },
+ "meal.kukhni_narodov_mira": {
+  "es": "Cocinas del mundo"
+ },
+ "meal.produkty_i_pishchevoy_sostav_iz": {
+  "de": "Lebensmittel und Nährwerte aus den Tabellen des Max Rubner-Instituts."
+ },
+ "sport.simuliruet_shkalu_vo_vremya_trenirovki": {
+  "en": "Simulates the scale during a workout",
+  "de": "Simuliert die Skala beim Training"
+ },
+ "sport.fayl_eksportirovan_dobavlenie_v_kalendar": {
+  "es": "Archivo exportado. No se ha confirmado que se añadiera al calendario."
+ },
+ "sport.vremya_mozhno_popravit_lishnee_snyat": {
+  "de": "{date}{x}. Du kannst die Uhrzeit korrigieren und überzähliges Tippen zurücknehmen."
+ },
+ "sport.bez_nazvaniya_prosto_taymer": {
+  "de": "Ohne Namen – einfach „Timer“"
+ },
+ "sport.vremya_zapisyvaetsya_vsegda_zapis_ukhodi": {
+  "de": "Die Zeit wird immer eingetragen. Der Eintrag landet getrennt von den Trainings im Journal.",
+  "es": "El tiempo siempre se anota. La entrada va al registro aparte de los entrenamientos."
+ },
+ "meal.bulgur_kuskus_kinoa_polba_buryy": {
+  "es": "Bulgur, cuscús, quinoa, espelta, arroz integral, basmati — cocidos, salvo que se diga «seco». «Gachas de trigo sarraceno» sin «con leche» — trigo sarraceno cocido; «avena con leche» — gachas con leche. El bot entiende palabras coloquiales («porridge», «tortitas», «pan moreno», «pan blanco» (barra), «lavash georgiano» (shoti), «a la adjaria» (barquita)) y errores de reconocimiento frecuentes como «quínua», «abena». Pan crujiente — 10 g, panqueque — 40 g, plato de cereales secos — 40 g, trozo de tarta — 100 g, baguette — 250 g."
+ },
+ "meal.shokolad_70_dolya_kakao_shokolad": {
+  "en": "“Chocolate 70 %” — cocoa content: dark chocolate 70 %. “72 %”, “85 %” — bitter or dark, as said. “Protein 80 %”, “juice 100 %”, “beer 4.5 %” — the number isn't fat content; the food as named."
+ },
+ "meal.chisla_lovushki_kilogramm_bez_sta": {
+  "de": "Knifflige Zahlen: „ein Kilo minus hundert Gramm“ — 900 g; „zweihundert und ein bisschen, schreib zweihundert“ — 200 g; „vierzig Stück, ach Gott, so vierzig Gramm“ — 40 g; „zwei Stück, je zwölf“ — 24 g; „vier, aber eins liegt noch da“ — drei. Ein Eintrag über 3 kg wird nicht stillschweigend eingetragen: Der Bot fragt „So eintragen?“ — „ja“ oder ein anderes Gewicht."
+ },
+ "meal.na_pervoe_borshch_na_vtoroe": {
+  "es": "«De primero borsch, de segundo trigo sarraceno» — dos alimentos; «primero» y «segundo» no van al diario."
+ },
+ "day.bazovyy": {
+  "es": "Esencial"
+ },
+ "day.vremeni_osoznannosti_net_schitayutsya_so": {
+  "de": "{x} keine Achtsamkeitszeit. Gezählt werden gespeicherte Praxiseinheiten und Sitzungen anderer Apps aus Apple Health."
+ },
+ "sport.takogo_vremeni_net_pri_perekhode": {
+  "en": "This time doesn't exist due to the daylight saving change. Select another.",
+  "es": "Esta hora no existe por el cambio al horario de verano. Selecciona otra."
+ },
+ "sport.vyberi_dni_nedeli": {
+  "en": "Select the days of the week.",
+  "es": "Selecciona los días de la semana."
+ },
+ "sport.ukazhi_dlitelnost_podkhoda": {
+  "en": "Enter the set duration"
+ },
+ "sport.svayp_vlevo_dlya_udaleniya": {
+  "de": "{x} {x2}. Zum Löschen nach links wischen"
+ },
+ "meal.nastroit_tsel_za_minutu": {
+  "es": "Configurar objetivo en un minuto"
+ },
+ "meal.khorosho_fasting_ne_menyal": {
+  "de": "Okay, Fasten nicht geändert."
+ },
+ "meal.khorosho_schetchik_ne_zavel": {
+  "de": "Okay, Zähler nicht angelegt."
+ },
+ "meal.khorosho_vremya_priemov_ne_menyal": {
+  "de": "Okay, Essenszeiten nicht geändert."
+ },
+ "meal.khorosho_bazy_ne_menyal": {
+  "de": "Okay, Datenbanken nicht geändert."
+ },
+ "meal.khorosho_retsept_ne_sokhranil": {
+  "de": "Okay, Rezept nicht gespeichert."
+ },
+ "meal.chtoby_zapisat_voydi_v_akkaunt": {
+  "en": "Sign in to log this."
+ },
+ "common.belka_do_tseli": {
+  "es": "Proteínas hasta el objetivo"
+ },
+ "common.sluzhebnye_bloki_razdel_otkryvaetsya_dol": {
+  "en": "Internal blocks. Long-press the version line at the bottom to open this section."
+ },
+ "common.voydi_chtoby_zapisyvat": {
+  "de": "Zum Eintragen anmelden"
+ },
+ "meal.vyberi_produkt_iz_biblioteki": {
+  "de": "Wähle ein Lebensmittel aus der Bibliothek aus"
+ },
+ "meal.kopiya_dnevnika_peredana": {
+  "de": "Tagebuch-Backup geteilt"
+ },
+ "sport.voydi_v_akkaunt_happy_chtoby": {
+  "de": "Melde dich bei Happy an, um den Verlauf hinzuzufügen"
+ },
+ "sport.dobavlyayutsya_tolko_trenirovki_i_soglas": {
+  "es": "Solo se añaden los entrenamientos y los ejercicios emparejados. El plan actual, las mediciones y el entrenamiento abierto se mantienen. El archivo original sigue en tus archivos y en Strong."
+ },
+ "sport.kopiya_sport_s_istoriey_strong": {
+  "de": "Sport-Backup mit Strong-Verlauf (JSON)"
+ },
+ "sport.otdelnyy_fayl_proverennykh_variantov_esl": {
+  "en": "Separate file of verified variations, if prepared"
+ },
+ "sport.ne_vybran_variant": {
+  "en": "No variation selected"
+ },
+ "meal.produkty_amerikanskoy_bazy_svoimi_merami": {
+  "de": "Lebensmittel aus der US-Datenbank nutzen deren eigene Maße: „eine Scheibe Pepperoni-Salami“ – 9,8 g, „eine Dose Red Bull“ – 258 g, „2 Stücke Domino's Pizza“ – 158 g. „Stück“ ist ein Stück oder eine Scheibe, „Packung“ die Verpackung. Bei mehreren Maßen gilt das übliche ohne Größe."
+ },
+ "meal.sostav_kefira_pokazhi_kartochku_pokazyva": {
+  "de": "„Kefir Nährwerte, zeig die Karte“ zeigt die Nährwerte pro 100 g. Du kannst auch kürzer fragen: „Fett in Milch“ oder „wie viel Eiweiß haben Mandeln“. Nennst du zwei Piroggen mit „oder“, bietet der Bot beide Füllungen an und merkt sich das Gewicht bis zu deiner Antwort. Nur „Makkaroni“ heißt gekochte Makkaroni, auch wenn du vorher Pasta mit Sardellen hattest. Pinienkerne ohne Menge — eine Handvoll, 30 g. Nur „Bauchspeck“ heißt Schweinebauch, „geräucherter Bauchspeck“ — geräucherter Schweinebauch. Nur „Bacon“ heißt normaler Bacon. Die Wörter „geräuchert“ und „gebraten“ präzisieren die Karte. „Pasta mit Thunfisch“ ist ein Nudelgericht, „Thunfischpaste mit Mayonnaise“ ein Aufstrich. Ein Gericht „A mit B“ („Buchweizen mit Butter“, „Quark mit Rosinen“): Gibt es das in der Datenbank oder bei dir, wird es genommen, auch wenn der Name andere Wörter hat: „Buchweizen mit Milch“ — „Buchweizenbrei mit Milch“, „Atschma mit Käse“ — „Atschma — geschichtete Käsepastete“, „Schiffchen mit Butter ohne Ei“ — das Schiffchen aus den Varianten. „Ohne …“ heißt, das ist nicht im Gericht: „Borschtsch ohne Schmand“ ist einfach Borschtsch, nicht Schmand. Gibt es das nicht, fragt der Bot nicht „was genau?“, sondern schlägt vor, die Teile einzeln in üblichen Portionen einzutragen. „Ja“ oder der Button „So eintragen“ trägt es so ein; eigene Gramm („nein, 250 g Buchweizen und 5 g Butter“) — wie du es sagst. Ein Gericht in Soße genauso: „zwei Frikadellen in Sahnesoße“ sind zwei Frikadellen und die Soße extra, 30 g Soße (zwei Esslöffel); sagst du „100 g Soße“, trägt er 100 g ein und merkt es sich. Nur „Frikadelle“ heißt gebraten aus Rind und Schwein, 80 g pro Stück; eine andere benennst du: „Hähnchen“, „Schwein“. „Borschtsch mit Schmand“, „Bliny mit Honig“ — Gericht und Beilage, auch einzeln; „Suppe mit Nudeln“ ist eine Suppensorte und wird nicht geteilt. „Wurst mit Speck“, „Trockenwurst mit Speckstückchen“ — eine Wurst: Der Speck beschreibt sie, er ist kein zweites Lebensmittel. Ein allgemeines Wort und das, was das Gericht unterscheidet („Suppe mit Fleischklößchen“, „Torte mit Kirschen“, „Wareniki mit Kirschen“), und das gibt es nicht in der Datenbank: „Nicht in der Datenbank“ und der Button „Eigenes Lebensmittel anlegen“, nicht andere Suppen, Torten oder die Kirschen selbst. „Suppe mit Erbsen“ ist Erbsensuppe. Das genannte Wort zählt mehr als ein früherer Eintrag: Früher war es Brühwurst, gesagt wird „Trockenwurst“ oder „Rohwurst“ — eingetragen wird Trocken- oder Rohwurst. Auch das genannte Gericht zählt mehr als ein früheres ähnliches: Früher war es Hochzeitssuppe (mit Fleischklößchen), gesagt wird „Brühe mit Fleischklößchen“ oder „Suppe mit Fleischklößchen“ — eingetragen wird das genannte Gericht. Ein Laib Brot — 600 g, „ein halber Laib“ — 300 g; ein Kanten ist wie eine Scheibe; eine Scheibe Wassermelone — 250 g, Melone — 150 g."
+ },
+ "common.vkhod_ustarel_voydi_zanovo": {
+  "es": "Sesión caducada. Vuelve a iniciar sesión."
+ },
+ "common.vvedi_tekushchiy_parol_happy": {
+  "es": "Introduce tu contraseña actual de Happy."
+ },
+ "sport.kadry_poka_obshchie_dlya_variantov": {
+  "es": "Por ahora, mismas imágenes para todos los agarres."
+ },
+ "sport.svernut": {
+  "de": "↙ Verkleinern",
+  "es": "↙ Reducir"
+ },
+ "meal.poka_ne_znayu_chem_eto": {
+  "es": "Aún no sé con qué reemplazar esto: esa sustitución aún no está en la guía. He anotado la pregunta para añadirla."
+ },
+ "meal.spravochnik_sovetov_eshche_zagruzhaetsya": {
+  "en": "The tips guide is still loading. Ask again in a couple of seconds.",
+  "de": "Der Tipp-Ratgeber lädt noch. Frag in ein paar Sekunden noch mal."
+ },
+ "meal.poka_ne_znayu_chto_otvetit": {
+  "en": "I don't know yet what to answer: there's no such tip in the guide yet. I've noted the question so it can be added.",
+  "de": "Ich weiß noch nicht, was ich antworten soll: Diesen Tipp gibt es im Ratgeber noch nicht. Frage notiert, damit er ergänzt wird."
+ },
+ "meal.po_glavnym_veshchestvam_vse_ne": {
+  "es": "{head} en nutrientes clave{x} todo al menos al 70 % de la ingesta diaria."
+ },
+ "sport.ne_zadana": {
+  "de": "Nicht festgelegt",
+  "es": "Sin definir"
+ },
+ "sport.sozdat_svoe": {
+  "es": "{icon2} Crear uno propio"
+ },
+ "sport.zapisat_slovami": {
+  "en": "Log with words"
+ },
+ "day.vechernyaya_otmetka_sravnivaetsya_so_sle": {
+  "en": "An evening check-in is compared with the next morning; a morning rating with the previous day's daytime session hours.",
+  "de": "Ein Abend-Check-in wird mit dem nächsten Morgen verglichen, die Morgenbewertung mit den Stunden der Einheiten vom Vortag.",
+  "es": "El check-in de la noche se compara con la mañana siguiente; la valoración matutina, con las horas de sesiones del día anterior."
+ },
+ "day.pokhozhaya_kartina": {
+  "de": "Ähnliches Muster — {joinRu}."
+ },
+ "day.shkala_sdvigalas_v_tu_zhe": {
+  "de": "Skala ging in dieselbe Richtung"
+ },
+ "common.voydi_v_akkaunt_happy_chtoby_2": {
+  "de": "Melde dich bei deinem Happy-Konto an, um etwas einzutragen."
+ },
+ "common.voydi_v_akkaunt_chtoby_zapisyvat": {
+  "de": "Melde dich an, um etwas einzutragen"
+ },
+ "common.vosstanovlenie_zapisey": {
+  "en": "Restore entries"
+ },
+ "sport.dobavit_eshche": {
+  "de": "Weitere hinzufügen"
+ },
+ "sport.zaplyv_2": {
+  "de": "+ Schwimmabschnitt"
+ },
+ "meal.oy_ris_ili_oy_ne": {
+  "es": "«Uy, arroz» o «uy, no alforfón, arroz» tras «alforfón 200 g» — corrección, como «no, arroz»: cambio el alforfón por arroz y se quedan los 200 g. «Uy, también arroz», «uy, y arroz», «uy, se me olvidó, arroz 100 g» — el arroz se añade aparte."
+ },
+ "meal.esli_poslednim_soobshcheniem_zapisano_ne": {
+  "en": "If your last message logged several foods (“200 g buckwheat and two eggs”) and then you say “no, rice”, I'll log the rice separately and ask with buttons what it replaces. “Rice instead of buckwheat” — I'll remove the buckwheat, the rice takes its weight, and I'll remove the extra rice serving. You can give a different weight too: “rice 150 instead of buckwheat”.",
+  "de": "Wurden mit der letzten Nachricht mehrere Lebensmittel eingetragen („200 g Buchweizen und zwei Eier“) und dann kommt „nein, Reis“, trage ich den Reis separat ein und frage per Buttons, was er ersetzt. „Reis statt Buchweizen“ — ich entferne den Buchweizen, der Reis bekommt dessen Gewicht, die überzählige Portion Reis entferne ich. Ein anderes Gewicht geht auch: „Reis 150 statt Buchweizen“.",
+  "es": "Si el último mensaje anotó varios alimentos («200 g de alforfón y dos huevos») y luego dices «no, arroz», anoto el arroz aparte y te pregunto con botones a qué reemplaza. «Arroz en vez de alforfón»: quito el alforfón, el arroz toma su peso y quito la ración de arroz sobrante. También puedes indicar otro peso: «arroz 150 en vez de alforfón»."
+ },
+ "meal.kak_prigotovit_svarit_pozharit_x": {
+  "de": "„Wie mache / koche / brate ich X“ zeigt ein Rezept nur, wenn X selbst das Gericht ist: „wie mache ich Pilaw“ – Pilaw. „Wie mache ich Hähnchenbrust“ – nicht „Pilaw mit Hähnchenbrust“, sondern die Antwort aus „Wie man kocht“; gibt es dort keine Karte – „weiß ich noch nicht“."
+ },
+ "meal.makarony_s_kuritsey_v_slivochnom": {
+  "en": "“Macaroni with chicken in cream sauce”, “chicken alfredo pasta”, “pasta pollo in cream sauce”, and fettuccine and tagliatelle the same way, are a ready-made dish from the database: pasta with fried chicken fillet and white sauce. “Pasta with chicken”, “spaghetti with chicken” and plain “pasta alfredo” are the same dish. “Macaroni with chicken” is macaroni and chicken logged separately."
+ },
+ "meal.espresso_ristretto_lungo_odin_shot": {
+  "en": "“Espresso”, “ristretto”, “lungo” — one 30 ml shot; “double espresso”, “doppio” — two shots. “Americano” is espresso with water: cup 180 ml, small 250 ml, medium 350 ml, large 450 ml; no size — medium. “Two shots americano” — one americano. “Double americano” — americano made with a double espresso. “Large cappuccino” — 350 ml, “grande” — 470 ml. “Cappu”, “cappy” — cappuccino, “late” — latte, “mocha” — a coffee drink, “milchkaffee” — half coffee, half milk.",
+  "de": "„Espresso“, „Ristretto“, „Lungo“ – ein Shot à 30 ml; „doppelter Espresso“, „Doppio“ – zwei Shots. „Americano“ ist Espresso mit Wasser: Tasse 180 ml, kleiner Becher 250 ml, mittlerer 350 ml, großer 450 ml; ohne Größe – mittlerer. „Zwei Shots Americano“ – ein Americano. „Americano doppelt“ – Americano mit doppeltem Espresso. „Großer Cappuccino“ – 350 ml, „Grande“ – 470 ml. „Cappu“, „Cappi“ – Cappuccino, „Late“ – Latte, „Mokka“ – Kaffeegetränk, „Milchkaffee“ – halb Kaffee, halb Milch."
+ },
+ "meal.seychas_v_spravochnike_krupy_grechka": {
+  "en": "The guide currently covers grains (buckwheat, rice, millet, bulgur, pearl barley, quinoa), rolled oats, pasta, legumes (lentils, chickpeas, peas, mung beans, soybeans, broad beans, cowpeas, beans — red, black, white, pinto and lima separately), hard-boiled eggs, boiled potatoes, broccoli, carrots, beets and doneness temperatures for chicken, ground meat, beef, pork and fish. Boiling: chicken broth, chicken, beef, beef tongue, shrimp, squid, corn.",
+  "de": "Aktuell im Ratgeber: Getreide (Buchweizen, Reis, Hirse, Bulgur, Graupen, Quinoa), Haferflocken, Nudeln, Hülsenfrüchte (Linsen, Kichererbsen, Erbsen, Mungbohnen, Soja, Dicke Bohnen, Augenbohnen, Bohnen – getrennt rote, schwarze, weiße, Pinto- und Limabohnen), hart gekochte Eier, gekochte Kartoffeln, Brokkoli, Karotten, Rote Bete und Gartemperaturen für Hähnchen, Hackfleisch, Rind, Schwein und Fisch. Kochen: Hühnerbrühe, Hähnchen, Rind, Rinderzunge, Garnelen, Tintenfisch, Mais."
+ },
+ "meal.khranenie_i_bezopasnost_skolko_khranyats": {
+  "en": "Storage and safety: how long soup, ground meat, fish, boiled eggs, opened milk and cooked rice keep, plus sauerkraut, salads, opened sour cream, cottage cheese and canned food, sausage, raw eggs, raw meat and cooked food; how to store herbs, bananas, potatoes, onions and carrots; how to thaw meat and whether you can refreeze it; cottage cheese, cheese and bread in the freezer; mold on bread and cheese; raw dough and raw eggs; pink chicken near the bone; food left on the stove overnight; a cracked egg; the fridge during a power outage; whether to wash chicken and which plate to put cooked meat on; what temperature to cook rabbit and lamb to, how many times to reheat leftovers, mussels that didn't open, fridge and freezer temperature, how long food can sit out; raw milk, sprouts, how to wash fruit and vegetables, cutting boards; apricot kernels; “use by” and “best before” dates on packaging."
+ },
+ "meal.mozhno_li_est_syruyu_fasol": {
+  "de": "„Kann ich rohe Bohnen essen“, „kann ich nicht durchgegartes Hähnchen essen“ – der Bot antwortet mit einer Kochkarte, die sagt, wie es sicher geht. „Kindey“ versteht der Bot als „Kidney“."
+ },
+ "common.obnovi_brauzer_dokument_v_oblake": {
+  "de": "Aktualisiere den Browser: Das Cloud-Dokument ist komprimiert",
+  "es": "Actualiza el navegador: el documento en la nube está comprimido"
+ },
+ "day.perezapustit_s_novym_vkhodom": {
+  "es": "Reiniciar con la nueva sesión"
+ },
+ "day.mogu_otmetit_samochuvstvie_zapisat_tekst": {
+  "en": "I can log how you feel, add text to the diary or show today's check-ins. I don't judge or give advice: what you feel is up to you."
+ },
+ "day.chem_pomoch_naprimer_net_sil": {
+  "de": "Wobei kann ich helfen? Zum Beispiel: „keine Kraft“ oder „Kaffee getrunken“."
+ },
+ "day.eta_otmetka_uzhe_izmenilas": {
+  "de": "Dieser Check-in hat sich bereits geändert."
+ },
+ "day.tegi_v_nastroykakh_izmenilis_povtori": {
+  "de": "Die Labels in den Einstellungen haben sich geändert. Wiederhole den Satz."
+ },
+ "day.za_odin_raz_mozhno_pribavit": {
+  "de": "Auf einmal kannst du 1 bis 99 hinzufügen."
+ },
+ "meal.vozrast_vne_19_78_let": {
+  "es": "Con una edad fuera de 19–78 años no hay cálculo: puedes fijar las calorías a mano. «Conozco mis calorías»: un número, sin más preguntas."
+ },
+ "meal.pomenyay_kalorii_u_syrnikov_na": {
+  "de": "„Ändere die Kalorien der Quarkpfannkuchen auf 220“, „meine Quarkpfannkuchen: Eiweiß 16, Fett 9“ — ich korrigiere dein eigenes Lebensmittel pro 100 g wie im Formular. Schon Eingetragenes bleibt. Unter der Antwort: „Rückgängig“. Lebensmittel aus der Datenbank bearbeite ich nicht."
+ },
+ "meal.ne_zapominayu_esli_ne_znayu": {
+  "es": "No memorizo una palabra si tampoco conozco el nombre habitual, si es una medida o una orden («cuchara», «elimina») o si viene de dictados del atajo: dilo aquí, en el chat."
+ },
+ "meal.moi_slova_spisok_i_knopki": {
+  "de": "„Meine Wörter“ — Liste mit „Vergessen“-Buttons. „Vergiss Semmel“, „lösche das Wort Semmel“ — eins entfernen; „vergiss meine Wörter“ — alle. Unter der Antwort: „Rückgängig“. Dieselbe Liste findest du in den Einstellungen, Bereich „App“ → „Meine Wörter“.",
+  "es": "«Mis palabras»: lista con botones «Olvidar». «Olvida barra», «borra la palabra barra»: quita una; «olvida mis palabras»: todas. Bajo la respuesta, «Deshacer». La misma lista está en Ajustes, sección «App» → «Mis palabras»."
+ },
+ "common.palatka": {
+  "es": "Tienda de campaña"
+ },
+ "day.takoy_otmetki": {
+  "es": "ningún check-in así"
+ },
+ "meal.pervaya_eda_v_periode_osnovnoy": {
+  "de": "Die erste Mahlzeit im Zeitraum ist eine Hauptmahlzeit. Bis einschließlich <span>{gap2}</span> Minuten nach dem letzten Eintrag ist es eine Fortsetzung, auch über eine Zeitraumgrenze hinweg. Ein Eintrag genau auf der Grenze gehört zum nächsten Zeitraum. Es zählen die Kalorien des ganzen neuen Eintrags. Nennst du die Mahlzeit selbst, folgt der Bot dir."
+ },
+ "meal.chislo_ot_nulya": {
+  "en": "A number, zero or more.",
+  "es": "Un número a partir de cero."
+ },
+ "meal.na_sutkakh_ne_ostalos_mesta": {
+  "de": "Am Tag ist kein Platz mehr für eine neue Mahlzeit."
+ },
+ "meal.eshche_sovety_yaytsa_kazhdyy_den": {
+  "de": "Weitere Tipps: täglich Eier, eine Portion Nüsse, Fisch und rotes Fleisch pro Woche, Süßstoffe, Saft statt Obst, wie oft am Tag essen, womit man süße Limo ersetzt, wie man Vollkornbrot auswählt, was auf den Frühstückstoast kommt, Buchweizen oder Reis."
+ },
+ "meal.retsept_plova_day_retsept_shurpy": {
+  "de": "„Rezept für Pilaw“, „gib mir ein Rezept für Schurpa“, „wie mache ich Buchweizen mit Hähnchen“, „wie macht man Samsa“ – der Bot sucht nur unter Rezepten, die schon in der App sind: zuerst „Meine Rezepte“, dann Rezepte aus Auswahlen und dem Rezept-Ratgeber, dann usbekische Gerichte."
+ },
+ "meal.ostatok_ili_otkhod_sleduyushchim_soobshc": {
+  "es": "Lo que sobra o se tira, en el siguiente mensaje, corrige la entrada anterior en vez de añadir otra: «requesón 200 g», luego «solo pude con la mitad» — 100 g; «arroz 190 g», luego «pesé lo que sobró, 35 g» — 155 g; «uvas 152 g», luego «tiré el tallo, pesa 9 gramos» — 143 g; «leche 240 ml», luego «me bebí un cuarto» — 60 ml. Dicho sin peso («dejé las dos últimas cucharadas», «con el tallo») — el bot pregunta el peso y lo resta."
+ },
+ "meal.tara_na_vesakh_ne_eda": {
+  "en": "Containers on the scale aren't food: “apple 150 g with a 3 g napkin” — 147 g; “there was also a 3 g napkin on the scale, with the pit it's those 16” — the weight is corrected. A plate in the next message: “empty plate 120” — I'll subtract it from the previous entry; “empty plate 120, with the apple 300” — 180 g; “that's with the plate, without it 180” — 180 g. A jar: “net 185 g, drained 130” — 130 g.",
+  "de": "Was mit auf der Waage liegt, ist kein Essen: „Apfel 150 g mit Serviette 3 g“ — 147 g; „auf der Waage lag noch eine Serviette 3 g, mit Kern sind das die 16“ — das Gewicht wird korrigiert. Teller in der nächsten Nachricht: „Teller leer 120“ — ziehe ich vom letzten Eintrag ab; „Teller leer 120, mit Apfel 300“ — 180 g; „das war mit Teller, ohne 180“ — 180 g. Glas: „netto 185 g, abgetropft 130“ — 130 g.",
+  "es": "Lo que va en la báscula con la comida no es comida: «manzana 150 g con servilleta de 3 g» — 147 g; «en la báscula también había una servilleta de 3 g, con el hueso son esos 16» — se corrige el peso. Plato en el siguiente mensaje: «plato vacío 120» — lo resto de la entrada anterior; «plato vacío 120, con la manzana 300» — 180 g; «eso era con el plato, sin él 180» — 180 g. Lata o tarro: «neto 185 g, escurrido 130» — 130 g."
+ },
+ "meal.gde_posmotret_sostav_grechki_pokazhu": {
+  "es": "«Dónde veo la composición del trigo sarraceno»: te lo muestro en una fila; tócala y se abre la ficha con la composición completa."
+ },
+ "meal.net_v_biblioteke_katalog_bls": {
+  "de": "Nicht in der Bibliothek. Der BLS-Katalog ließ sich hier nicht öffnen – er ist auf der Website"
+ },
+ "meal.iskat_v_poslednikh": {
+  "de": "Letzte durchsuchen…"
+ },
+ "meal.zvezdochka_u_produkta_v_spiske": {
+  "en": "The star next to a food in the list puts it here."
+ },
+ "day.vyshe": {
+  "es": "mayor"
+ },
+ "day.nizhe": {
+  "es": "menor"
+ },
+ "sport.kopiya_happy_sport": {
+  "de": "Backup von Happy Sport"
+ },
+ "sport.otkrepit_zametku": {
+  "de": "Notiz loslösen"
+ },
+ "sport.zakrepit_zametku_dlya_sleduyushchikh_tre": {
+  "en": "Pin note for future workouts"
+ },
+ "sport.zakreplena_dlya_sleduyushchikh_trenirovo": {
+  "en": "Pinned for future workouts · until you unpin it",
+  "de": "Für nächste Trainings angeheftet · bis du sie loslöst"
+ },
+ "sport.rukoyat_pometka_dlya_etoy_trenirovki": {
+  "de": "Griffstück – Markierung für dieses Training und den Verlauf. Sätze und Last werden nicht neu berechnet."
+ },
+ "sport.sozdano_otdelnoe_uprazhnenie_prezhnyaya": {
+  "de": "Separate Übung erstellt. Bisheriger Verlauf bleibt erhalten."
+ },
+ "sport.ya_sokhranil_nyneshniy_dnevnik_vne": {
+  "de": "Ich habe das aktuelle Tagebuch extern gesichert"
+ },
+ "day.vvesti_soobshchenie": {
+  "es": "Escribir mensaje"
+ },
+ "meal.pozavchera_2": {
+  "en": "day before yesterday"
+ },
+ "meal.eshche_odin_skazhi_eshche": {
+  "de": "Noch einer – sag „mehr“."
+ },
+ "meal.poka_tak_ne_umeyu_nichego": {
+  "de": "Das kann ich noch nicht – {esc}. Nichts eingetragen."
+ },
+ "meal.ya_pomogayu_tolko_s_edoy": {
+  "de": "Ich helfe nur bei Essen und Meal-Tagebuch. Nichts eingetragen."
+ },
+ "meal.variant_dobavki_ne_nayden": {
+  "en": "Supplement option not found"
+ },
+ "meal.po_dobavke_uzhe_est_priemy": {
+  "de": "Das Supplement hat schon Einnahmen. Entfernen geht unter „Meine Supplements“."
+ },
+ "meal.net_dannykh_i_ne_obnaruzheno": {
+  "de": "„Keine Daten“ und „Nicht nachgewiesen“ werden getrennt gespeichert und nicht als Null zur Summe addiert."
+ },
+ "meal.vyklyuchi_svyaz_chtoby_skryt_schetchik": {
+  "es": "Desactiva el vínculo para ocultar el contador en la app seleccionada. Las raciones anotadas se mantendrán."
+ },
+ "day.esli_otkryt_chat_mikrofonom_iz": {
+  "en": "If you open the chat with the microphone from a section, e.g. “Morning”, and don't name a section or day, I'll log there and for that day: “energy lively” goes to “Morning”, “note: …” becomes a note for “Morning”. A section named in the phrase takes priority: “energy lively in the evening” goes to “Evening”. If that section has no such scale, I'll ask where to log.",
+  "es": "Si abres el chat con el micrófono desde una sección, por ejemplo «Mañana», sin nombrar sección ni día, lo anoto ahí y en ese día: «energía con brío» va a «Mañana»; «nota: …», a una nota de «Mañana». La sección de la frase manda: «energía con brío por la noche» va a «Noche». Si esa sección no tiene la escala, te pregunto dónde anotarlo."
+ },
+ "day.utrom": {
+  "en": "in the morning",
+  "es": "por la mañana"
+ },
+ "day.komforten_sredniy_diapazon": {
+  "de": "Mittlerer Bereich ist komfortabel"
+ },
+ "day.protsenty_zadayut_polozhenie_komfortnogo": {
+  "de": "Die Prozente legen die Lage des Komfortbereichs auf der Ausgangsskala fest: 0% ist ihr Minimum, 100% ihr Maximum. Innen gilt +100; zu den Rändern sinkt die Bewertung allmählich auf −100."
+ },
+ "day.masshtab_koltsa_kkal": {
+  "de": "Ringmaßstab, kcal"
+ },
+ "day.vyberi_dni_nedeli": {
+  "es": "Selecciona los días de la semana"
+ },
+ "day.nizhnyaya_granitsa_dolzhna_byt_ne": {
+  "en": "The lower bound can't be above the upper bound"
+ },
+ "day.dopolnen_dnevnik": {
+  "en": "Addition to diary"
+ },
+ "day.rasseyan": {
+  "es": "me disperso"
+ },
+ "day.plyvu": {
+  "de": "schweife ab",
+  "es": "divagando"
+ },
+ "day.sobran": {
+  "es": "me concentro"
+ },
+ "day.den_zakryt_2": {
+  "en": "Day locked.",
+  "de": "Tag gesperrt."
+ },
+ "meal.iz_diktovok_shortkata_povtor_i": {
+  "de": "Bei Diktaten per Kurzbefehl funktionieren Wiederholen und Verschieben nicht – der Bot bittet dich, es im Chat zu sagen.",
+  "es": "Desde los dictados del atajo no se puede repetir ni mover: el bot te pedirá que lo digas en el chat."
+ },
+ "meal.diktovki_shortkata_s_voprosom_sprashivay": {
+  "en": "I ask about shortcut dictations with a question one at a time, starting with the most recent. If a dictation is more than three days old, I don’t ask: I log what’s clear on its day and sum up what’s unclear in one line. If a question that old is still open, I drop it.",
+  "de": "Diktate per Kurzbefehl mit einer Frage kläre ich einzeln, beginnend mit dem neuesten. Ist ein Diktat älter als drei Tage, frage ich nicht: Klares trage ich an seinem Tag ein, Unklares fasse ich in einer Zeile zusammen. Ist eine ebenso alte Frage noch offen, nehme ich sie zurück.",
+  "es": "Los dictados del atajo con una pregunta los consulto de uno en uno, empezando por el más reciente. Si un dictado tiene más de tres días, no pregunto: lo que está claro lo anoto en su día y lo que no, lo resumo en una línea. Si una pregunta igual de antigua sigue pendiente, la retiro."
+ },
+ "meal.priem_ne_nazvan_po_vremeni": {
+  "en": "If no meal is named, it goes by time: before 11:00 breakfast, before 16:00 lunch, before 18:00 snack, then dinner.",
+  "es": "Sin comida nombrada, va por la hora: hasta las 11 desayuno, hasta las 16 almuerzo, hasta las 18 tentempié, luego cena."
+ },
+ "meal.obnovi_poisk_i_vyberi_produkt": {
+  "de": "Aktualisiere die Suche und wähle ein Lebensmittel aus",
+  "es": "Actualiza la búsqueda y selecciona un alimento"
+ },
+ "meal.retsept_happy_meal": {
+  "de": "Rezept aus Happy Meal"
+ },
+ "meal.kusok_khleba_syra_kolbasy_lomtik": {
+  "en": "A piece of bread, cheese or sausage is a slice. A piece of meat, cake or pizza is 100 g. If the dish has its own “piece” measure, that one is used. If neither applies (“a small piece of chocolate”, “a piece of pork fat”), the bot asks the piece weight once and remembers it."
+ },
+ "meal.posle_ya_za_vesami_ne": {
+  "de": "Nach „ich hol die Waage“, „weiß nicht mehr, wann“ oder „wiederhol die Frage“ bleibt die offene Frage bestehen. Eine Auskunft zu den Nährwerten eines Lebensmittels behält sowohl den Vorschlag, das Gericht einzutragen, als auch die Einrichtung deiner eigenen Tasse. „In diesem Quark“ bezieht sich auf den Quark, der gerade geklärt wird."
+ },
+ "meal.ukazhi_edinitsu_osnovy": {
+  "de": "Gib die Einheit der Bezugsgröße an"
+ },
+ "meal.svoi_komponenty_uchityvayutsya_otdelno_v": {
+  "de": "Eigene Komponenten werden separat unter „Meine Spurenelemente“ gezählt. Um einen vorhandenen Nährstoff in den Gesamtwert einzubeziehen, wähle ihn aus dem Stoffkatalog."
+ },
+ "meal.rybiy_zhir_vse_omega_3": {
+  "en": "Fish oil, total omega-3, EPA and DHA aren't added together: they're different levels of the composition."
+ },
+ "meal.massa_poroshka_ne_ravna_kolichestvu": {
+  "es": "El peso del polvo no equivale a la cantidad de proteína. Las calorías y los macros se introducen según el envase."
+ },
+ "meal.variant_dobavki_bez_identifikatora": {
+  "es": "Variante de suplemento sin ID"
+ },
+ "meal.zapis_dobavki_bez_sostava": {
+  "es": "Entrada de suplemento sin ingredientes"
+ },
+ "meal.mera_priema_ne_naydena_v": {
+  "es": "No se ha encontrado la medida de la toma en los ingredientes"
+ },
+ "meal.svoi_kontsentratsii_komponenty_i_mery": {
+  "de": "{x}Eigene Konzentrationen, Komponenten und Maße."
+ },
+ "meal.na_kompon": {
+  "de": "Pro {amountText} · {length} Komp."
+ },
+ "meal.bady_ne_podklyucheny_k_biblioteke": {
+  "en": "<b>Supplements aren't connected to the library.</b> After buying the catalog, you can add templates to the diary.",
+  "es": "<b>Los suplementos no están conectados a la biblioteca.</b> Tras comprar el catálogo, podrás añadir plantillas al diario."
+ },
+ "meal.eto_vopros_sravnenie_v_dnevnik": {
+  "en": "This is a comparison question. I didn't log anything to the diary.",
+  "de": "Das ist eine Vergleichsfrage. Ins Tagebuch habe ich nichts eingetragen."
+ },
+ "meal.zapisi_v_iz_v_srednem": {
+  "es": "Entradas en {days} {rvDays} de {n}. Media al día:"
+ },
+ "meal.menshe_vsego_ot_normy": {
+  "es": "Más por debajo de la ingesta diaria: {join}."
+ },
+ "meal.glavnye_veshchestva_ne_menshe_80": {
+  "es": "Sustancias clave: al menos el 80 % de la ingesta diaria."
+ },
+ "meal.po_g": {
+  "en": "{uw}, {x} g each"
+ }
+}

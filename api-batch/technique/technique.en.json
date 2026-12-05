@@ -277,66 +277,66 @@
    "start": [
     {
      "tag": "М",
-     "text": "Гриф в стойке на уровне середины груди. Хват замкнутый, сверху, большой палец обхватывает гриф.",
+     "text": "Set the bar in the rack at mid-chest height. Use a closed overhand grip, with your thumb wrapped around the bar.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Уложи гриф на «полку» из напряжённых трапеций и задней части плеч, не на шейные позвонки. Это вариант «высокий гриф», самый универсальный."
+     "text": "Rest the bar on the 'shelf' formed by your tensed traps and rear delts, not on your neck vertebrae. This is the high-bar position, the most versatile option."
     },
     {
      "tag": "Т",
-     "text": "Хват чуть шире плеч, запястья ровные или почти ровные. Руки только фиксируют гриф, вес на них не лежит."
+     "text": "Grip slightly wider than your shoulders, wrists straight or nearly straight. Your hands only hold the bar in place; no weight rests on them."
     },
     {
      "tag": "М",
-     "text": "Вдохни и напряги корпус ещё до снятия грифа, сделай не больше двух шагов назад.",
+     "text": "Breathe in and brace your core before you unrack the bar; take no more than two steps back.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Вдох глубокий, в живот и рёбра. Пресс и спина напряжены как корсет. Гриф снимай двумя ногами сразу, без лишнего топтания."
+     "text": "Take a deep breath into your belly and ribs. Abs and back tight like a corset. Unrack the bar with both feet under it, no extra shuffling."
     },
     {
      "tag": "Т",
-     "text": "Стопы на ширине плеч или чуть шире, носки развёрнуты наружу примерно на 15–30°. Угол подбирается под строение тазобедренного сустава и длину бедра."
+     "text": "Feet shoulder-width apart or slightly wider, toes turned out about 15–30°. The angle depends on your hip joint structure and thigh length."
     },
     {
      "tag": "Т",
-     "text": "Обувь с плоской жёсткой подошвой или босиком: пятка должна стоять плотно. Мягкие беговые кроссовки не подходят."
+     "text": "Wear shoes with a flat, hard sole or go barefoot: your heel must stay planted firmly. Soft running shoes won't do."
     }
    ],
    "phases": [
     {
-     "name": "Вниз",
+     "name": "Down",
      "steps": [
       {
        "tag": "Т",
-       "text": "Таз и колени сгибаются одновременно. Не начинай с отведения таза назад, как в наклоне, и не с подачи коленей вперёд."
+       "text": "Bend at the hips and knees at the same time. Don't start by pushing your hips back as in a hinge, or by driving your knees forward."
       },
       {
        "tag": "Т",
-       "text": "Колени идут по направлению носков. Небольшой выход колена за носок — норма: он помогает держать корпус вертикальнее, особенно при длинном бедре. Главное, чтобы колени не заваливались внутрь."
+       "text": "Knees track in line with your toes. Knees moving slightly past your toes is normal: it helps keep your torso more upright, especially with long thighs. The key is that your knees don't cave in."
       },
       {
        "tag": "Т",
-       "text": "Грудь раскрыта, спина нейтральная: без лишнего прогиба и без округления поясницы."
+       "text": "Chest open, back neutral: no excessive arch and no rounding of the lower back."
       },
       {
        "tag": "Т",
-       "text": "Взгляд вперёд-вниз, на пол примерно в 1,5–2 метрах перед собой. Шея продолжает линию спины."
+       "text": "Look forward and down, at the floor about 1.5–2 metres in front of you. Your neck continues the line of your back."
       },
       {
        "tag": "Т",
-       "text": "Опускайся как минимум до параллели бедра с полом, если поясница при этом остаётся нейтральной."
+       "text": "Go down at least until your thighs are parallel to the floor, as long as your lower back stays neutral."
       },
       {
        "tag": "Н",
-       "text": "На соревнованиях засчитывают, если сгиб бедра в тазобедренном суставе ниже верха колена.",
+       "text": "In competition, a squat counts if the hip crease is below the top of the knee.",
        "refs": [
         "ipf-2026"
        ]
@@ -344,23 +344,23 @@
      ]
     },
     {
-     "name": "Вверх",
+     "name": "Up",
      "steps": [
       {
        "tag": "Т",
-       "text": "Корпус остаётся жёстким, грудь не опускается. Таз и плечи поднимаются вместе."
+       "text": "Keep your torso rigid and your chest up. Hips and shoulders rise together."
       },
       {
        "tag": "Т",
-       "text": "Дави в пол всей стопой: опора на пятку и середину стопы, пятки не отрываются."
+       "text": "Push into the floor with your whole foot: weight on your heel and midfoot, heels stay down."
       },
       {
        "tag": "Т",
-       "text": "Вверху выпрямись без резкого «выщёлкивания» коленей и без прогиба в пояснице."
+       "text": "At the top, stand up straight without snapping your knees into lockout and without arching your lower back."
       },
       {
        "tag": "Н",
-       "text": "Вверху колени выпрямлены полностью. Повторное опускание на подъёме — ошибка.",
+       "text": "At the top, your knees are fully straight. Dipping down again during the ascent is a fault.",
        "refs": [
         "ipf-2026"
        ]
@@ -371,7 +371,7 @@
    "breathing": [
     {
      "tag": "З",
-     "text": "Не задерживай дыхание надолго: выдох на усилии, вдох на лёгкой фазе.",
+     "text": "Don't hold your breath for long: breathe out on the effort, breathe in on the easy phase.",
      "refs": [
       "harvard-8tips",
       "bhf-strength"
@@ -379,21 +379,21 @@
     },
     {
      "tag": "М",
-     "text": "Выдох — когда проходишь самый трудный участок подъёма.",
+     "text": "Breathe out as you get through the hardest part of the ascent.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "М",
-     "text": "Короткий вдох и задержка перед тяжёлым повтором делают корпус жёстче. Это приём для опытных: от него может закружиться голова, задержка должна быть короткой.",
+     "text": "A short breath and hold before a heavy rep makes your torso more rigid. This is a technique for experienced lifters: it can make you dizzy, so keep the hold short.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "З",
-     "text": "При повышенном давлении или болезнях сердца задержка дыхания на тяжёлом весе опасна: давление резко растёт. Дыши ровно, можно считать вслух.",
+     "text": "If you have high blood pressure or heart disease, holding your breath under heavy weight is dangerous: blood pressure spikes. Breathe steadily; you can count out loud.",
      "refs": [
       "harvard-bp",
       "harvard-8tips"
@@ -403,31 +403,31 @@
    "errors": [
     {
      "tag": "Т",
-     "text": "Таз поднимается заметно быстрее плеч: присед превращается в наклон и грузит поясницу."
+     "text": "Hips rise noticeably faster than shoulders: the squat turns into a good morning and loads the lower back."
     },
     {
      "tag": "Т",
-     "text": "Поясница подкручивается внизу. Часто это значит, что не хватает подвижности таза или стопы: не опускайся ниже точки, где спина ещё нейтральная."
+     "text": "Lower back tucks under at the bottom. This often means you lack hip or ankle mobility: don't go lower than the point where your back is still neutral."
     },
     {
      "tag": "Т",
-     "text": "Корпус «клюёт» вперёд. Частые причины — скованный голеностоп, слабый корпус или неудачная постановка стоп. Помогает небольшой подклад под пятки или штангетки."
+     "text": "Torso pitches forward. Common causes: stiff ankles, a weak core or poor foot placement. A small lift under the heels or weightlifting shoes helps."
     },
     {
      "tag": "Т",
-     "text": "Колени заваливаются внутрь."
+     "text": "Knees cave in."
     },
     {
      "tag": "Т",
-     "text": "Пятки отрываются от пола."
+     "text": "Heels come off the floor."
     },
     {
      "tag": "Т",
-     "text": "Локти падают, гриф съезжает."
+     "text": "Elbows drop and the bar slides down."
     },
     {
      "tag": "М",
-     "text": "Гриф не по центру спины, слишком много шагов при выходе из стойки.",
+     "text": "Bar off-centre on your back; too many steps when walking out of the rack.",
      "refs": [
       "nsca-basics"
      ]
@@ -436,29 +436,29 @@
    "safety": [
     {
      "tag": "М",
-     "text": "Тяжёлый присед — в силовой раме с ограничителями или со страхующими. О сигналах договорись до подхода.",
+     "text": "Do heavy squats in a power rack with safeties or with spotters. Agree on signals before the set.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Страховочные упоры выставь чуть ниже нижней точки приседа: при отказе штангу можно спокойно опустить на них, а не спасать спиной."
+     "text": "Set the safety bars slightly below the bottom of your squat: if you fail, you can lower the bar onto them calmly instead of saving it with your back."
     },
     {
      "tag": "Т",
-     "text": "Диски закрепляй замками с обеих сторон."
+     "text": "Secure the plates with collars on both sides."
     },
     {
      "tag": "З",
-     "text": "Начинай с лёгкого веса и добавляй, только когда движение под контролем.",
+     "text": "Start with a light weight and add more only when the movement is under control.",
      "refs": [
       "harvard-6tips"
      ]
     },
     {
      "tag": "З",
-     "text": "Поднимай и опускай подконтрольно, без рывков: примерно 2 секунды вверх и 2 вниз.",
+     "text": "Lift and lower under control, without jerking: about 2 seconds up and 2 down.",
      "refs": [
       "bhf-strength",
       "acsm-rt-health"
@@ -466,22 +466,22 @@
     },
     {
      "tag": "З",
-     "text": "Если движение вызывает боль — остановись. Тянущая усталость мышц — норма, боль в суставе или спине — нет.",
+     "text": "If the movement causes pain, stop. A pulling muscle fatigue is normal; pain in a joint or your back is not.",
      "refs": [
       "harvard-8tips"
      ]
     },
     {
      "tag": "З",
-     "text": "Если только начинаешь тренироваться или есть болезни сердца, давления, суставов — сначала посоветуйся с врачом.",
+     "text": "If you're just starting to train or have heart, blood pressure or joint conditions, talk to a doctor first.",
      "refs": [
       "bhf-strength"
      ]
     }
    ],
    "gaps": [
-    "Положение грифа на спине (высоко или низко) и ширина стойки описаны по тренерской практике — нужно подтверждение тренера.",
-    "Правка 05.12.2026 по тексту, который прислал Астамур (консультация). Пункты остаются «Т», пока их не подтвердит тренер."
+    "Bar position on the back (high or low) and stance width are described based on coaching practice — needs confirmation by a coach.",
+    "Revision of 05.12.2026 based on the text sent by Astamur (consultation). Items remain marked \"T\" until confirmed by a coach."
    ],
    "crossCheck": [
     "exrx:GluteusMaximus/BBSquat"

@@ -277,66 +277,66 @@
    "start": [
     {
      "tag": "М",
-     "text": "Гриф в стойке на уровне середины груди. Хват замкнутый, сверху, большой палец обхватывает гриф.",
+     "text": "Coloca la barra en el soporte a la altura de la mitad del pecho. Agarre cerrado en pronación, con el pulgar rodeando la barra.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Уложи гриф на «полку» из напряжённых трапеций и задней части плеч, не на шейные позвонки. Это вариант «высокий гриф», самый универсальный."
+     "text": "Apoya la barra sobre el «estante» que forman los trapecios tensos y la parte posterior de los hombros, no sobre las vértebras cervicales. Es la variante de barra alta, la más versátil."
     },
     {
      "tag": "Т",
-     "text": "Хват чуть шире плеч, запястья ровные или почти ровные. Руки только фиксируют гриф, вес на них не лежит."
+     "text": "Agarre algo más ancho que los hombros, muñecas rectas o casi rectas. Las manos solo fijan la barra; el peso no descansa sobre ellas."
     },
     {
      "tag": "М",
-     "text": "Вдохни и напряги корпус ещё до снятия грифа, сделай не больше двух шагов назад.",
+     "text": "Inspira y tensa el core antes de sacar la barra del soporte; da como máximo dos pasos hacia atrás.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Вдох глубокий, в живот и рёбра. Пресс и спина напряжены как корсет. Гриф снимай двумя ногами сразу, без лишнего топтания."
+     "text": "Inspiración profunda, hacia el abdomen y las costillas. Abdomen y espalda tensos como un corsé. Saca la barra con ambos pies a la vez, sin pasos de más."
     },
     {
      "tag": "Т",
-     "text": "Стопы на ширине плеч или чуть шире, носки развёрнуты наружу примерно на 15–30°. Угол подбирается под строение тазобедренного сустава и длину бедра."
+     "text": "Pies a la anchura de los hombros o algo más, puntas giradas hacia fuera unos 15-30°. El ángulo se ajusta a la estructura de tu cadera y a la longitud del fémur."
     },
     {
      "tag": "Т",
-     "text": "Обувь с плоской жёсткой подошвой или босиком: пятка должна стоять плотно. Мягкие беговые кроссовки не подходят."
+     "text": "Calzado de suela plana y rígida o descalzo: el talón debe quedar bien apoyado. Las zapatillas de running blandas no sirven."
     }
    ],
    "phases": [
     {
-     "name": "Вниз",
+     "name": "Bajada",
      "steps": [
       {
        "tag": "Т",
-       "text": "Таз и колени сгибаются одновременно. Не начинай с отведения таза назад, как в наклоне, и не с подачи коленей вперёд."
+       "text": "Flexiona cadera y rodillas a la vez. No empieces llevando la cadera hacia atrás, como en una bisagra, ni adelantando las rodillas."
       },
       {
        "tag": "Т",
-       "text": "Колени идут по направлению носков. Небольшой выход колена за носок — норма: он помогает держать корпус вертикальнее, особенно при длинном бедре. Главное, чтобы колени не заваливались внутрь."
+       "text": "Las rodillas siguen la dirección de las puntas de los pies. Que la rodilla sobrepase un poco la punta del pie es normal: ayuda a mantener el tronco más vertical, sobre todo con fémures largos. Lo importante es que las rodillas no se vayan hacia dentro."
       },
       {
        "tag": "Т",
-       "text": "Грудь раскрыта, спина нейтральная: без лишнего прогиба и без округления поясницы."
+       "text": "Pecho abierto, espalda neutra: sin arquear de más y sin redondear la zona lumbar."
       },
       {
        "tag": "Т",
-       "text": "Взгляд вперёд-вниз, на пол примерно в 1,5–2 метрах перед собой. Шея продолжает линию спины."
+       "text": "Mirada al frente y abajo, al suelo a unos 1,5-2 metros por delante. El cuello prolonga la línea de la espalda."
       },
       {
        "tag": "Т",
-       "text": "Опускайся как минимум до параллели бедра с полом, если поясница при этом остаётся нейтральной."
+       "text": "Baja como mínimo hasta que los muslos queden paralelos al suelo, siempre que la zona lumbar se mantenga neutra."
       },
       {
        "tag": "Н",
-       "text": "На соревнованиях засчитывают, если сгиб бедра в тазобедренном суставе ниже верха колена.",
+       "text": "En competición, la sentadilla es válida si el pliegue de la cadera queda por debajo de la parte superior de la rodilla.",
        "refs": [
         "ipf-2026"
        ]
@@ -344,23 +344,23 @@
      ]
     },
     {
-     "name": "Вверх",
+     "name": "Subida",
      "steps": [
       {
        "tag": "Т",
-       "text": "Корпус остаётся жёстким, грудь не опускается. Таз и плечи поднимаются вместе."
+       "text": "El tronco sigue rígido, el pecho no cae. Cadera y hombros suben a la vez."
       },
       {
        "tag": "Т",
-       "text": "Дави в пол всей стопой: опора на пятку и середину стопы, пятки не отрываются."
+       "text": "Empuja el suelo con todo el pie: apoyo en el talón y el mediopié, los talones no se levantan."
       },
       {
        "tag": "Т",
-       "text": "Вверху выпрямись без резкого «выщёлкивания» коленей и без прогиба в пояснице."
+       "text": "Arriba, estírate sin bloquear las rodillas de golpe y sin arquear la zona lumbar."
       },
       {
        "tag": "Н",
-       "text": "Вверху колени выпрямлены полностью. Повторное опускание на подъёме — ошибка.",
+       "text": "Arriba, las rodillas quedan completamente extendidas. Volver a bajar durante la subida es un error.",
        "refs": [
         "ipf-2026"
        ]
@@ -371,7 +371,7 @@
    "breathing": [
     {
      "tag": "З",
-     "text": "Не задерживай дыхание надолго: выдох на усилии, вдох на лёгкой фазе.",
+     "text": "No aguantes la respiración mucho tiempo: espira en el esfuerzo e inspira en la fase fácil.",
      "refs": [
       "harvard-8tips",
       "bhf-strength"
@@ -379,21 +379,21 @@
     },
     {
      "tag": "М",
-     "text": "Выдох — когда проходишь самый трудный участок подъёма.",
+     "text": "Espira al superar el tramo más difícil de la subida.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "М",
-     "text": "Короткий вдох и задержка перед тяжёлым повтором делают корпус жёстче. Это приём для опытных: от него может закружиться голова, задержка должна быть короткой.",
+     "text": "Una inspiración corta y una apnea antes de una repetición pesada hacen el tronco más rígido. Es una técnica para personas con experiencia: puede marearte, así que la apnea debe ser breve.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "З",
-     "text": "При повышенном давлении или болезнях сердца задержка дыхания на тяжёлом весе опасна: давление резко растёт. Дыши ровно, можно считать вслух.",
+     "text": "Si tienes la tensión alta o alguna enfermedad cardíaca, aguantar la respiración con mucho peso es peligroso: la tensión se dispara. Respira de forma regular; puedes contar en voz alta.",
      "refs": [
       "harvard-bp",
       "harvard-8tips"
@@ -403,31 +403,31 @@
    "errors": [
     {
      "tag": "Т",
-     "text": "Таз поднимается заметно быстрее плеч: присед превращается в наклон и грузит поясницу."
+     "text": "La cadera sube bastante más rápido que los hombros: la sentadilla se convierte en una inclinación y carga la zona lumbar."
     },
     {
      "tag": "Т",
-     "text": "Поясница подкручивается внизу. Часто это значит, что не хватает подвижности таза или стопы: не опускайся ниже точки, где спина ещё нейтральная."
+     "text": "La zona lumbar se redondea abajo. A menudo indica falta de movilidad de cadera o tobillo: no bajes más allá del punto en que la espalda sigue neutra."
     },
     {
      "tag": "Т",
-     "text": "Корпус «клюёт» вперёд. Частые причины — скованный голеностоп, слабый корпус или неудачная постановка стоп. Помогает небольшой подклад под пятки или штангетки."
+     "text": "El tronco se va hacia delante. Causas frecuentes: tobillo rígido, core débil o mala colocación de los pies. Ayuda un pequeño alza bajo los talones o unas zapatillas de halterofilia."
     },
     {
      "tag": "Т",
-     "text": "Колени заваливаются внутрь."
+     "text": "Las rodillas se van hacia dentro."
     },
     {
      "tag": "Т",
-     "text": "Пятки отрываются от пола."
+     "text": "Los talones se despegan del suelo."
     },
     {
      "tag": "Т",
-     "text": "Локти падают, гриф съезжает."
+     "text": "Los codos caen y la barra se desliza."
     },
     {
      "tag": "М",
-     "text": "Гриф не по центру спины, слишком много шагов при выходе из стойки.",
+     "text": "La barra no está centrada en la espalda; demasiados pasos al salir del soporte.",
      "refs": [
       "nsca-basics"
      ]
@@ -436,29 +436,29 @@
    "safety": [
     {
      "tag": "М",
-     "text": "Тяжёлый присед — в силовой раме с ограничителями или со страхующими. О сигналах договорись до подхода.",
+     "text": "Haz la sentadilla pesada en una jaula de potencia con topes de seguridad o con ayudantes. Acordad las señales antes de la serie.",
      "refs": [
       "nsca-basics"
      ]
     },
     {
      "tag": "Т",
-     "text": "Страховочные упоры выставь чуть ниже нижней точки приседа: при отказе штангу можно спокойно опустить на них, а не спасать спиной."
+     "text": "Coloca los topes de seguridad un poco por debajo del punto más bajo de tu sentadilla: si fallas, puedes bajar la barra sobre ellos con calma en lugar de salvarla con la espalda."
     },
     {
      "tag": "Т",
-     "text": "Диски закрепляй замками с обеих сторон."
+     "text": "Fija los discos con cierres en ambos lados."
     },
     {
      "tag": "З",
-     "text": "Начинай с лёгкого веса и добавляй, только когда движение под контролем.",
+     "text": "Empieza con poco peso y añade solo cuando controles el movimiento.",
      "refs": [
       "harvard-6tips"
      ]
     },
     {
      "tag": "З",
-     "text": "Поднимай и опускай подконтрольно, без рывков: примерно 2 секунды вверх и 2 вниз.",
+     "text": "Sube y baja de forma controlada, sin tirones: unos 2 segundos arriba y 2 abajo.",
      "refs": [
       "bhf-strength",
       "acsm-rt-health"
@@ -466,22 +466,22 @@
     },
     {
      "tag": "З",
-     "text": "Если движение вызывает боль — остановись. Тянущая усталость мышц — норма, боль в суставе или спине — нет.",
+     "text": "Si el movimiento te causa dolor, para. La fatiga muscular con sensación de tirantez es normal; el dolor en una articulación o en la espalda, no.",
      "refs": [
       "harvard-8tips"
      ]
     },
     {
      "tag": "З",
-     "text": "Если только начинаешь тренироваться или есть болезни сердца, давления, суставов — сначала посоветуйся с врачом.",
+     "text": "Si acabas de empezar a entrenar o tienes problemas de corazón, de tensión o articulares, consulta antes con un médico.",
      "refs": [
       "bhf-strength"
      ]
     }
    ],
    "gaps": [
-    "Положение грифа на спине (высоко или низко) и ширина стойки описаны по тренерской практике — нужно подтверждение тренера.",
-    "Правка 05.12.2026 по тексту, который прислал Астамур (консультация). Пункты остаются «Т», пока их не подтвердит тренер."
+    "La posición de la barra en la espalda (alta o baja) y la anchura de la postura se describen según la práctica de entrenadores; requiere confirmación de un entrenador.",
+    "Revisión del 05.12.2026 según el texto enviado por Astamur (consulta). Los puntos siguen marcados como «T» hasta que los confirme un entrenador."
    ],
    "crossCheck": [
     "exrx:GluteusMaximus/BBSquat"

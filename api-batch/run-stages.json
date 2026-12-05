@@ -1,20 +1,8 @@
 {
  "stages": [
   {
-   "stage": "tr-review",
-   "requests": "api-batch/tr-review/tr-review.requests.jsonl"
-  },
-  {
-   "stage": "bot-run",
-   "requests": "api-batch/bot-test/bot-run.requests.jsonl"
-  },
-  {
-   "stage": "db-names-3",
-   "requests": "api-batch/db-names/db-names-3.requests.jsonl"
-  },
-  {
-   "stage": "technique-2",
-   "requests": "api-batch/technique/technique-2.requests.jsonl"
+   "stage": "bot-judge",
+   "requests": "api-batch/bot-test/bot-judge.requests.jsonl"
   }
  ]
 }

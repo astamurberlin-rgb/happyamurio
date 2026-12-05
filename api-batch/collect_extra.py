@@ -160,6 +160,50 @@ def store():
     return res
 
 
+PH = re.compile(r"\{[^{}]*\}")
+TAG = re.compile(r"</?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>")
+
+
+def review():
+    data, broken = parsed(f"{OUT}/tr-review/tr-review.results.jsonl")
+    if not data:
+        return None
+    mp = json.load(open(f"{OUT}/tr-review/map.json", encoding="utf-8"))
+    cur = {l: json.load(open(f"i18n/{l}.json", encoding="utf-8")) for l in ("en", "de", "es")}
+    # «было» — перевод до редактуры: при повторной сборке файлы уже исправлены, поэтому берём его из прошлого changes.csv
+    old_before = {}
+    if os.path.exists(f"{OUT}/tr-review/changes.csv"):
+        for r in csv.DictReader(open(f"{OUT}/tr-review/changes.csv", encoding="utf-8")):
+            old_before[(r["key"], r["lang"])] = r["before"]
+    accepted, rows, rejected = {}, [], 0
+    for cid, d in data.items():
+        for c in d.get("changes", []):
+            k = mp.get(f"{cid}:{c['id']}")
+            if not k or c["lang"] not in cur:
+                continue
+            ru, new = strings[k]["ru"], c["text"].strip()
+            before = old_before.get((k, c["lang"]), cur[c["lang"]].get(k, ""))
+            ok = (sorted(PH.findall(new)) == sorted(PH.findall(ru)) and sorted(t.lower() for t in TAG.findall(new)) == sorted(t.lower() for t in TAG.findall(ru))
+                  and not CYR.search(new) and new and not (c["lang"] == "de" and re.search(r"\bIhnen\b|[a-zäöüß,] (Sie|Ihre?[mnrs]?)\b", new))
+                  and not (c["lang"] == "es" and re.search(r"\busted(es)?\b", new, re.I)))
+            rows.append({"key": k, "lang": c["lang"], "ru": ru, "before": before, "after": new, "why": c["why"], "status": "принято" if ok else "отброшено сверкой"})
+            if ok:
+                accepted.setdefault(k, {})[c["lang"]] = new
+            else:
+                rejected += 1
+    json.dump(accepted, open(f"{OUT}/tr-review/accepted.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(f"{OUT}/tr-review/changes.csv", "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["status", "lang", "ru", "before", "after", "why", "key"])
+        w.writeheader()
+        w.writerows(rows)
+    import random
+    random.seed(5)
+    good = [r for r in rows if r["status"] == "принято" and len(r["ru"]) < 120 and r["before"] != r["after"]]
+    return {"accepted": sum(len(v) for v in accepted.values()), "rejected": rejected, "broken": broken,
+            "by_lang": dict(collections.Counter(r["lang"] for r in rows if r["status"] == "принято")),
+            "examples": random.sample(good, min(10, len(good)))}
+
+
 def bot():
     res = {}
     cases = os.path.exists(f"{OUT}/bot-test/cases.json") and json.load(open(f"{OUT}/bot-test/cases.json", encoding="utf-8"))
@@ -181,7 +225,7 @@ def bot():
 
 
 if __name__ == "__main__":
-    summary = {"cost": cost(), "audit": audit(), "technique": technique(), "db_names": db_names(), "store": store(), "bot": bot()}
+    summary = {"cost": cost(), "audit": audit(), "review": review(), "technique": technique(), "db_names": db_names(), "store": store(), "bot": bot()}
     summary["cost_total"] = round(sum(summary["cost"].values()), 2)
     json.dump(summary, open(f"{OUT}/summary.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({k: (v if k != "store" or not v else {x: y for x, y in v.items() if x in ("texts", "broken", "over_limit")}) for k, v in summary.items()},
