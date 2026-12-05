@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-02.1",
-  "updated": "2026-12-04",
+  "revision": "2026-12-05.1",
+  "updated": "2026-12-05",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -142,6 +142,42 @@
       "sha256": "be0d71e3eee2c051f42877e7b46a0951760215ef2055d20a869b834b7d76de0d",
       "version": "1.0.1",
       "recipeCount": 22
+    },
+    "uzbek2": {
+      "version": "1.10.5",
+      "deliveryRevision": "1.10.5-meal23.2",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/731c22a2a2b81c4c1823635c8109b7ec181e1159/data/uzbek-recipes-1.10.5-meal23.2.json.gz",
+      "encoding": "gzip",
+      "bytes": 6051021,
+      "sha256": "6aba7fa5e901e3f9f6adf1fff74bdc36b56f213f1085420c6718a4a10344c82a",
+      "foodCount": 60,
+      "firstReader": "Happy Meal 34.61 and later (partial sums «неполные данные»); older releases keep uzbek 1.10.4",
+      "notes": "README.md, section 1.10.5"
+    },
+    "home2": {
+      "version": "1.3",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/731c22a2a2b81c4c1823635c8109b7ec181e1159/data/home-1.3.json",
+      "encoding": "json",
+      "bytes": 13913,
+      "sha256": "ff7681168868fc82f4889de8dd7997fa0271cf5017979c8fb7be9f1463cb8475",
+      "foodCount": 13,
+      "notes": "data/HOME.md",
+      "firstReader": "Happy Meal 34.61 and later (m[code].pt — «неполные данные»); older releases keep home 1.2"
+    },
+    "desserts3": {
+      "version": "1.3.0",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/731c22a2a2b81c4c1823635c8109b7ec181e1159/data/desserts-1.3.json.gz",
+      "encoding": "gzip",
+      "bytes": 2001417,
+      "sha256": "b765910e1c85dd350c3d6fec592a111fab6d33a0de6bf55ae3df77984d725706",
+      "foodCount": 103,
+      "ownCards": 34,
+      "collectionMarks": 69,
+      "schema": "happy-independent-food-library/1.0",
+      "author": "ChatGPT; 1.3 — Claude",
+      "date": "2026-12-05",
+      "notes": "data/DESSERTS.md",
+      "firstReader": "Happy Meal 34.61 and later (partial sums); older releases keep desserts2 1.2"
     }
   }
 }
