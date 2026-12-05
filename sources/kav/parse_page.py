@@ -1,7 +1,5 @@
 import re, json, sys
 from bs4 import BeautifulSoup
-s=open(sys.argv[1],encoding='utf-8').read()
-soup=BeautifulSoup(s,'html.parser')
 def num(t):
     t=t.replace(' ','').replace(' ','').replace(',','.').replace('−','-')
     m=re.search(r'-?\d+(?:\.\d+)?',t); return float(m.group()) if m else None
@@ -34,15 +32,20 @@ def panel(root,name,syn):
     src=root.select_one('.src'); out['src']=src.get_text(' ',strip=True) if src else ''
     st=root.select_one('.st'); out['grade']=st.get_text() if st else ''
     return out
-dishes=[]
-for a in soup.select('article.dish'):
-    h4=a.select_one('h4'); sm=h4.select_one('small'); base=h4.contents[0].strip() if isinstance(h4.contents[0],str) else h4.get_text()
-    grade=a.select_one('.st').get_text()
-    if 'fam' in a.get('class',[]):
-        for t in a.select('.vcard'):
-            p=a.find(id=t['aria-controls']); d=panel(p,base+' — '+t.select_one('b').get_text(),'')
-            d['grade']=grade; d['no']=a.find_previous('h3').select_one('.no').get_text(); dishes.append(d)
-    else:
-        d=panel(a,base+(' — '+sm.get_text() if sm else ''),''); d['no']=a.find_previous('h3').select_one('.no').get_text(); dishes.append(d)
-json.dump(dishes,open(sys.argv[2],'w',encoding='utf-8'),ensure_ascii=False,indent=1)
-print(len(dishes))
+def parse(path):
+    soup=BeautifulSoup(open(path,encoding='utf-8').read(),'html.parser')
+    dishes=[]
+    for a in soup.select('article.dish'):
+        h4=a.select_one('h4'); sm=h4.select_one('small'); base=h4.contents[0].strip() if isinstance(h4.contents[0],str) else h4.get_text()
+        grade=a.select_one('.st').get_text()
+        if 'fam' in a.get('class',[]):
+            for t in a.select('.vcard'):
+                p=a.find(id=t['aria-controls']); d=panel(p,base+' — '+t.select_one('b').get_text(),'')
+                d['grade']=grade; d['no']=a.find_previous('h3').select_one('.no').get_text(); dishes.append(d)
+        else:
+            d=panel(a,base+(' — '+sm.get_text() if sm else ''),''); d['no']=a.find_previous('h3').select_one('.no').get_text(); dishes.append(d)
+    return dishes
+if __name__=='__main__':
+    dishes=parse(sys.argv[1])
+    json.dump(dishes,open(sys.argv[2],'w',encoding='utf-8'),ensure_ascii=False,indent=1)
+    print(len(dishes))
