@@ -20,6 +20,14 @@ The distribution package adds Nishalda search words derived from its existing na
 
 BLS attribution: Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0 — Deutsche Nährstoffdatenbank. Karlsruhe. DOI [10.25826/Data20251217-134202-0](https://doi.org/10.25826/Data20251217-134202-0) (official citation from https://www.blsdb.de/download, checked 2026-11-21). License: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) — free use, including in apps; Max Rubner-Institut must always be named as the publisher. The product set is unchanged: version 4.0. This does not relicense separate research articles. Source names, public references, calculation assumptions and unknowns are retained. USDA FoodData Central / SR Legacy is public-domain source data; recipe adaptations and translations are Happy Meal.
 
+**Prepared 2026-12-05, not published: 1.10.5** (`data/uzbek-recipes-1.10.5-meal23.2.json.gz`, manifest entry `uzbek2`, read by Happy Meal 34.61 and later; the entry `uzbek` stays at 1.10.4 for older releases). Owner's rule of 2026-12-05 for dishes by recipe: a nutrient is unknown only if no ingredient has it; otherwise the value is the sum of the known ingredient contributions, marked `partial: true` («неполные данные»), never presented as a complete total. 52 recipe cards change, 2170 values; ingredient values, yields and the list of ingredients without data per nutrient are the file's own (`ingredientCatalog`, `calculated.fields[].missingIngredients`, `knownRawSubtotals`). Every previously known value of these cards was reproduced from those inputs and is unchanged. Final water of hot raw-input models and single-line ready products (labels, reference dishes) are unchanged. Changed cards `revision` + 1, so diary entries keep their snapshot.
+
+— Claude · 05.12.2026
+
+**Home dishes 1.3 and desserts 1.3 (prepared 2026-12-05, not published)** follow the same rule: `home2` → `data/home-1.3.json` (347 values, keys listed in `m[code].pt`; recalculation restored from the recipes and checked against every value of 1.2, see data/HOME.md); `desserts3` → `data/desserts-1.3.json.gz` (two assembled models, 29 values, see data/DESSERTS.md). The Caucasian catalog `kav` is not changed: its recipes are not in this repository.
+
+— Claude · 05.12.2026
+
 ## Desserts library 1.0 (2026-11-09)
 
 `desserts` — 97 records selected by ChatGPT (schema `happy-independent-food-library/1.0`): 30 own cards (manufacturer labels, two assembled models, one recipe estimate) and 67 collection marks on records that already exist in BLS, USDA, Caucasian and Uzbek libraries (no duplicate products). Seven draft positions are excluded and not published here. Manifest `bytes`/`sha256` refer to the uncompressed JSON and match the source package `SHA256SUMS.txt`. First compatible reader: Happy Meal Update 25 (`desserts.js`). Details: [data/DESSERTS.md](data/DESSERTS.md). Earlier applications ignore unknown manifest entries.
