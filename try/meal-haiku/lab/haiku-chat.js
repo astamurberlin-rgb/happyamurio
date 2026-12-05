@@ -126,9 +126,49 @@ function spoken(html){
  return t.slice(0,320);
 }
 var heard=false;   // голос телефона хоть раз зазвучал (onstart) — иначе подскажем про беззвучный режим
-function ruVoice(){try{var v=speechSynthesis.getVoices();return v.filter(function(x){return /^ru/i.test(x.lang)})[0]||null}catch(e){return null}}
+/* русские голоса телефона: сначала выбранный человеком, потом улучшенный (Enhanced/Premium), потом любой */
+function ruVoices(){try{return speechSynthesis.getVoices().filter(function(x){return /^ru/i.test(x.lang)})}catch(e){return []}}
+function voiceRank(x){return /premium|высок/i.test(x.name)?2:/enhanced|улучш/i.test(x.name)?1:0}
+function ruVoice(){
+ var v=ruVoices(),pick=null;try{pick=localStorage.getItem('meal-haiku-voice')}catch(e){}
+ for(var i=0;i<v.length;i++)if(v[i].name===pick)return v[i];
+ return v.slice().sort(function(a,b){return voiceRank(b)-voiceRank(a)})[0]||null;
+}
+function voiceNote(){
+ var v=ruVoices(),cur=ruVoice();
+ if(!v.length)return 'Русского голоса в этом браузере нет.';
+ if(ttsMode()==='google')return 'Читает голос Google (Chirp 3 HD). «Голос телефона» — переключить.';
+ return 'Голос телефона: '+(cur?cur.name:'?')+(v.length>1?'; «другой голос» — сменить':'')+'. «Голос Google» — сравнить.';
+}
+if(window.speechSynthesis&&'onvoiceschanged' in speechSynthesis)try{speechSynthesis.addEventListener('voiceschanged',function(){})}catch(e){}
+/* кто читает вслух: голос телефона (бесплатно) или Google Chirp 3 HD через функцию (ключ только на сервере) */
+function ttsMode(){try{return localStorage.getItem('meal-haiku-tts')==='google'?'google':'phone'}catch(e){return 'phone'}}
+function setTts(m){try{localStorage.setItem('meal-haiku-tts',m)}catch(e){}if(vbtn)vbtn.textContent=m==='google'?'Голос: Google':'Голос: телефон'}
+var AUD=null,gWarn=false,vbtn=null;
+function unlockAudio(){   // iOS даёт играть звук только после касания: заводим один плеер прямо в нажатии
+ try{if(!AUD){AUD=new Audio();AUD.preload='auto'}AUD.muted=true;AUD.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=AUD.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
+}
 function speakThen(text,next){
- if(!text||!window.speechSynthesis){next&&next();return}
+ if(!text){next&&next();return}
+ if(ttsMode()==='google'){googleSay(text,next);return}
+ phoneSay(text,next);
+}
+async function googleSay(text,next){
+ var done=false,fin=function(){if(done)return;done=true;next&&next()};
+ var at=await token(),j={};
+ if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},
+   body:JSON.stringify({mode:'tts',text:text,voice:'Aoede',now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}}
+ else j={error:'нет входа'};
+ if(!j.audio){
+  if(!gWarn){gWarn=true;note('Голос Google не ответил ('+(j.error==='no_tts_key'?'ключ Google ещё не подключён':j.error==='tts_limit'?'дневной предел 30 000 знаков':esc(String(j.error||'ошибка')))+'). Читаю голосом телефона.')}
+  phoneSay(text,next);return;
+ }
+ try{if(!AUD)AUD=new Audio();AUD.muted=false;AUD.onended=fin;AUD.onerror=fin;AUD.src='data:audio/mpeg;base64,'+j.audio;
+  setTimeout(fin,Math.min(30000,3000+text.length*120));
+  var p=AUD.play();if(p&&p.catch)p.catch(function(){phoneSay(text,next);done=true})}catch(e){phoneSay(text,next)}
+}
+function phoneSay(text,next){
+ if(!window.speechSynthesis){next&&next();return}
  try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}   // cancel прямо перед speak на iOS иногда глушит фразу
  var u=new SpeechSynthesisUtterance(text),done=false,started=false;u.lang='ru-RU';var v=ruVoice();if(v)u.voice=v;
  var fin=function(){if(done)return;done=true;next&&next()};
@@ -152,6 +192,9 @@ function listen(){
  r.onresult=function(e){
   var t=String(e.results[0][0].transcript||'').trim();if(!t)return;got=true;quiet=0;
   if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){rec=null;setTalk(false,'Разговор голосом выключен.');return}
+  if(/^голос\s+(гугл|google)/i.test(t)){setTts('google');rec=null;note('Читаю голосом Google.');speakThen('Теперь так звучит голос Google.',listen);return}
+  if(/^голос\s+телефона/i.test(t)){setTts('phone');rec=null;note('Читаю голосом телефона.');speakThen('Теперь так звучит голос телефона.',listen);return}
+  if(/^(другой|смени|поменяй)\s+голос/i.test(t)){var vs=ruVoices(),c=ruVoice(),k=vs.indexOf(c);var nx=vs[(k+1)%Math.max(vs.length,1)];if(nx)try{localStorage.setItem('meal-haiku-voice',nx.name)}catch(e){}rec=null;note(voiceNote());speakThen('Так звучит этот голос.',listen);return}
   if(btn)btn.textContent='Стоп';
   var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
   CTX=CTX||DEF();turn(chat,t,CTX,m);
@@ -169,15 +212,18 @@ function startTalk(){
  if(talk){setTalk(false,'Разговор голосом выключен.');return}
  CTX=CTX||DEF();
  if(!SR){note(NOSR);return}
- setTalk(true);
- note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить.');
- speakThen('Слушаю.',listen);
+ setTalk(true);unlockAudio();
+ note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить. '+voiceNote());
+ phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
 }
 function addButton(){
  var clear=document.getElementById('chatClear');if(!clear||btn)return;
  btn=document.createElement('button');btn.type='button';btn.className='mini';btn.id='haikuTalk';btn.textContent='Голосом';
  btn.addEventListener('click',startTalk);
  clear.insertAdjacentElement('afterend',btn);
+ vbtn=document.createElement('button');vbtn.type='button';vbtn.className='mini';vbtn.id='haikuVoice';setTts(ttsMode());
+ vbtn.addEventListener('click',function(){var m=ttsMode()==='google'?'phone':'google';setTts(m);unlockAudio();note(m==='google'?'Ответы читает голос Google.':'Ответы читает голос телефона.')});
+ btn.insertAdjacentElement('afterend',vbtn);
  /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
  if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(window.MealBot&&MealBot.on&&MealBot.on()&&D&&D.kind==='meal')startTalk();else orig()}}
 }

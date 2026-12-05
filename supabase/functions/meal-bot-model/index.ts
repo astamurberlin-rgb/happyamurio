@@ -35,6 +35,11 @@ const WEB_SYSTEM = `Ты помощник приложения Happy Meal: ед�
 Если вопрос не про еду, готовку или питание — ответь ровно «Я только про еду и дневник» и не ищи.
 О здоровье — мягко и с оговоркой: польза и вред у всех разные, лучше спросить врача. Ничего не придумывай; не знаешь — так и скажи.
 Ссылки в текст не вставляй: приложение покажет источники само.`;
+// Голос Google (05.12.2026, «давай оба» Астамура): mode "tts" — текст ответа → mp3, голос Chirp 3 HD. Ключ — только в секрете
+// функции GOOGLE_TTS_KEY. Не больше 400 знаков за раз и 30 000 в день (бесплатно у Google 1 млн в месяц).
+const TTS_MAX = 400;
+const TTS_PER_DAY = 30000;
+const TTS_VOICES = new Set(["Aoede", "Kore", "Leda", "Charon", "Puck", "Orus"]);
 const DAYS = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
 
 function headers(origin: string | null) {
@@ -203,6 +208,28 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
     limit: WEB_PER_DAY, cost_usd: Number(cost.toFixed(6)), ms_model: Date.now() - t0, stop, logged });
 }
 
+async function tts(b: any, reply: (d: unknown, s?: number) => Response) {
+  const gkey = Deno.env.get("GOOGLE_TTS_KEY");
+  if (!gkey) return reply({ error: "no_tts_key" }, 501);
+  const text = clean(b.text, TTS_MAX);
+  let today = 0;
+  try { today = Number(await rpc("meal_tts_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
+  if (today + text.length > TTS_PER_DAY) return reply({ error: "tts_limit", today }, 429);
+  const voice = TTS_VOICES.has(b.voice) ? b.voice : "Aoede";
+  let r: Response;
+  try {
+    r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(gkey)}`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ input: { text }, voice: { languageCode: "ru-RU", name: `ru-RU-Chirp3-HD-${voice}` }, audioConfig: { audioEncoding: "MP3" } }),
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch { return reply({ error: "tts_unreachable" }, 502); }
+  const data = await r.json().catch(() => null);
+  if (!r.ok || !data?.audioContent) return reply({ error: "tts", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);
+  try { today = Number(await rpc("meal_tts_add", { n: text.length })) || today; } catch { /* счётчик не записался — звук всё равно отдаём */ }
+  return reply({ ok: true, audio: data.audioContent, voice, chars: text.length, today, limit: TTS_PER_DAY });
+}
+
 Deno.serve(async (req) => {
   const h = headers(req.headers.get("origin"));
   const reply = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: h });
@@ -216,6 +243,7 @@ Deno.serve(async (req) => {
   const key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) return reply({ error: "no_model_key" }, 500);
   if (b.mode === "web") return webAnswer(b, key, reply);
+  if (b.mode === "tts") return tts(b, reply);
   if (b.mode === "outcome") {   // журнал разговоров: что приложение в итоге ответило и записало
     if (!callerId || !Number.isInteger(b.id)) return reply({ error: "invalid" }, 400);
     try { await rpc("meal_haiku_outcome", { p: { id: b.id, uid: callerId, outcome: clean(b.text, 1200) } }); return reply({ ok: true }); }
