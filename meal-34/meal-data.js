@@ -81,6 +81,11 @@ var MealData=(()=>{
   if(!signedIn())return null;
   const docs=records();remember(docs);memo=new Map();initial(defaults);return MealDocs.build(docs,defaults);
  }
+ /* Записи, которые ещё идут на устройство. written() ждёт их: диктовки шортката закрываются на сервере только после того,
+    как записанное из них легло на устройство (Meal 34.64, 05.12.2026) — иначе закрытое приложение теряло диктовку навсегда. */
+ const writing=new Set();
+ function track(p){writing.add(p);const done=()=>writing.delete(p);p.then(done,done);return p}
+ function written(){return Promise.all([...writing].map(p=>p.then(()=>true,()=>false))).then(r=>r.every(Boolean))}
  function report(e){
   if(failed)return;failed=true;setTimeout(()=>{failed=false},5000);
   const text=e&&e.code==='full'?'На устройстве не хватает места. Записи не сохранены.':(e&&e.message)||'Не удалось сохранить на устройстве';
@@ -102,7 +107,7 @@ var MealData=(()=>{
    }
    for(const rid of before.keys())if(!now.has(rid))list.push({id:rid,deleted:true});
    last.set(name,seen);
-   if(list.length)store().doc(name).putMany(list).catch(report);
+   if(list.length)track(store().doc(name).putMany(list)).catch(report);
   }
   return true;
  }
@@ -115,7 +120,7 @@ var MealData=(()=>{
   for(const [rid,value] of wanted){const text=stable(value);next.set(rid,text);if(have.get(rid)!==text)list.push({id:rid,value})}
   for(const rid of have.keys())if(!next.has(rid))list.push({id:rid,deleted:true});
   sent.set(name,next);
-  if(list.length)doc.putMany(list).catch(report);
+  if(list.length)track(doc.putMany(list)).catch(report);
   return list.length>0;
  }
  /* сколько записей лежит в своём документе */
@@ -129,5 +134,5 @@ var MealData=(()=>{
   for(const name of ['summary','foods'])store().doc(name).subscribe(e=>{if(e.origin!=='local')sent.delete(name)});
  }
  const statusText=()=>HappyPerson.statusText(signedIn()?store():null,MealBoot.error);
- return {load,save,publish,stored:stored_,onRemote,statusText,signedIn,outdated,report,id,get store(){return MealBoot.store},get account(){return MealBoot.account}};
+ return {load,save,written,publish,stored:stored_,onRemote,statusText,signedIn,outdated,report,id,get store(){return MealBoot.store},get account(){return MealBoot.account}};
 })();

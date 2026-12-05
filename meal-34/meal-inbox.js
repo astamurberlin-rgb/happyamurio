@@ -118,8 +118,13 @@ var MealInbox=(function(){
     CH.meal.msgs.push({who:'bot',kind:'reply',html:'<p class="mlHint">Диктовка от '+dm(r.created_at)+hm(r.created_at)+' ждала ответа на другом устройстве, заново её не разбираю: «'+esc(String(r.raw_text).replace(/\s+/g,' ').trim())+'». Если чего-то нет в дневнике, скажи это здесь с весом и днём.</p>'});
     told++;
   }
+  /* Закрыть на сервере — только когда записанное из диктовок уже лежит на устройстве: дневник пишется сейчас, без
+     обычной паузы перед записью, и закрытие ждёт конца записи. Иначе приложение, закрытое в эту секунду, теряло диктовку:
+     сервер её больше не отдаёт, а в дневнике её нет (Meal 34.64, 05.12.2026). Запись не удалась — закрыть в следующий раз. */
   async function flush(){
     if(!confirm.length) return; var ids=confirm.slice();
+    try{ if(typeof saveNow==='function') saveNow() }catch(e){}
+    if(!(await MealData.written())) return;
     try{ await rpc('meal_inbox_done',{p_device:device(),p_ids:ids}); confirm=confirm.filter(function(x){ return ids.indexOf(x)<0 }) }catch(e){}
   }
   async function pull(){
