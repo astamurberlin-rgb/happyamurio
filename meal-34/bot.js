@@ -23,10 +23,6 @@ var MealBot=(function(){
     [/(^|\s)перенеси(\s|$)/,'перенос записи'],
     [/(^|\s)(потом|позже)\s+скажу/,'вес обещан позже'],
     [/(как(ой|ая|ие|их)[- ]то|непонятн|неизвестн)/,'продукт не назван']];
-  var CSS='.mbChips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.mbChips .chip{flex:none;padding:8px 14px;font-size:14px}'+
-    '.mlB .mbSum{margin-top:8px;font-size:14px;opacity:.86}'+
-    '.mlB .mbAdv{margin-top:12px}.mlB .mbAdv .mbSum{margin-top:2px}.mlB .mbAdv .mbChips{margin-top:6px}'+
-    '.mlB .mbMiss{white-space:pre-wrap;font:14px/1.45 inherit;margin:8px 0 0;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.14);user-select:text;-webkit-user-select:text}';
   var booted=false;
   var SP=typeof MealSpeech!=='undefined'&&MealSpeech.ready()?MealSpeech:null, MK=/[≈⊕⊘▽◇△⊙⊚]/g;
 
@@ -46,7 +42,6 @@ var MealBot=(function(){
     /* Meal 33.9: слова-меры (кружка, пиала, бокал, половник, кусок…) и их веса — из словаря bot/household-ru.js (bot-speech.js) */
     if(!SP){ var u0=window.unitOf;
       window.unitOf=function(t){ return /^шот(а|ов|ы)?$/.test(t)?'шот':/^(миск|пиал)/.test(t)?'тарелка':/^бокал/.test(t)?'стакан':u0(t) } }
-    var st=document.createElement('style'); st.textContent=CSS; document.head.appendChild(st);
     document.getElementById('mlChat').addEventListener('click',function(e){ var b=e.target.closest('[data-bot]'); if(b) tap(b.dataset.bot,b.textContent) });
   }
   function state(chat){ return chat.bot||(chat.bot={pend:[],ask:null,commits:[],seq:0,last:null,phrases:{}}) }
@@ -2555,8 +2550,12 @@ var MealBot=(function(){
   function cmpTable(title,cols,rows,note){
     var id='t'+(++CMP_N), csvq=function(s){ s=String(s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s };
     CMP_T[id]={title:title,csv:'﻿'+[[''].concat(cols.map(function(c){ return c[0]+(c[1]?', '+c[1]:'') }))].concat(rows.map(function(r){ return [r.name].concat(r.v.map(function(v){ return v==null?'нет данных':String(cmpNum(v)) })) })).map(function(r){ return r.map(csvq).join(';') }).join('\r\n')};
-    var body=rows.map(function(r){ if(r.empty) return '<b>'+esc(r.name)+'</b>'; return '<b>'+esc(r.name)+'</b><br>'+cols.map(function(c,i){ return esc(c[0])+' '+(r.v[i]==null?'нет данных':cmpNum(r.v[i])+(c[1]?' '+esc(c[1]):'')) }).join(' · ') }).join('<br>');
-    return p(esc(title))+'<p class="mbSum mbCmp">'+body+'</p>'+(note?p(esc(note)):'')+cmpShareBtn(id);
+    /* таблица (задание дизайна «Д1», 05.12.2026): единица — один раз, в подписи столбца; название — строкой над числами; стили — bot-replacement.css */
+    var n=cols.length, head='<thead><tr>'+cols.map(function(c){ return '<th scope="col">'+esc(c[0])+(c[1]?'<small>'+esc(c[1])+'</small>':'')+'</th>' }).join('')+'</tr></thead>';
+    var body=rows.map(function(r){ var th='<tr><th scope="rowgroup" colspan="'+n+'">'+esc(r.name)+'</th></tr>';
+      if(r.empty) return '<tbody class="mbEmpty">'+th+'</tbody>';
+      return '<tbody>'+th+'<tr>'+r.v.map(function(v){ return v==null?'<td class="mbNo">нет данных</td>':'<td>'+cmpNum(v)+'</td>' }).join('')+'</tr></tbody>' }).join('');
+    return p(esc(title))+'<table class="mbCmp">'+head+body+'</table>'+cmpShareBtn(id)+(note?p(esc(note)):'');
   }
   function cmpAll(list,extra){
     var cols=[['Калории','ккал','kcal'],['Белки','г','prot'],['Жиры','г','fat'],['Углеводы','г','carb'],['Клетчатка','г','fib']];
@@ -2615,8 +2614,7 @@ var MealBot=(function(){
     }
     var m0=one||MAC[0], a=res[0], b=res[1], va=val(a.d,m0), vb=b?val(b.d,m0):null;
     if(res.length===2&&va!=null&&vb!=null){ var df=va-vb, r1=m0[0]==='k'?Math.round(Math.abs(df)):Math.round(Math.abs(df)*10)/10;
-      var dl=p(esc(Math.abs(df)<(m0[0]==='k'?20:0.5)?'Почти одинаково.':a.P.label+(avg?' в среднем':'')+' на '+fmt(r1)+' '+m0[2]+' '+(df>0?'больше':'меньше')+', чем '+cmpLow(b.P.label)+'.')), sb='<div class="mbChips"><button class="chip mbShare"';
-      h=one||h.indexOf(sb)<0?h+dl:h.replace(sb,dl+sb) }
+      h+=p(esc(Math.abs(df)<(m0[0]==='k'?20:0.5)?'Почти одинаково.':a.P.label+(avg?' в среднем':'')+' на '+fmt(r1)+' '+m0[2]+' '+(df>0?'больше':'меньше')+', чем '+cmpLow(b.P.label)+'.')) }
     if(res.some(function(r){ return r.d&&!r.d.empty&&r.d.energyCoverage&&r.d.energyCoverage.missing })) h+='<p class="mlHint">У части записей нет данных — на самом деле чуть больше.</p>';
     return h+'<p class="mlHint">Из дневника, тем же расчётом, что «Журнал». В дневник ничего не записал.</p>';
   }
