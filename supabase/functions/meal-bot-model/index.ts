@@ -3,7 +3,8 @@
 // Проба 05.12.2026: в приложение не подключена. Вызывать может только владелец шортката «Еда» (вход в аккаунт)
 // или прогон пробы по отдельному ключу (хранится только его отпечаток SHA-256; пустой — прогон закрыт).
 // Замок (05.12.2026): исправить или удалить модель может только запись последних 5 минут (поле added у записи).
-// Иначе change становится add, а delete — вопросом «Удалить …?»: удаляет приложение после ответа человека.
+// Иначе change того же продукта с новым весом становится add (новая порция); замена продукта, времени или дня — вопросом
+// «Заменить …?», а delete — вопросом «Удалить …?»: меняет и удаляет приложение после ответа человека.
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 
@@ -74,6 +75,15 @@ function guard(result: any, b: any) {
     if (c.op === "change") {
       const product = c.product || r?.product;
       if (!product) continue;
+      // другой продукт, время или день у старой записи — это замена, а не новая порция: спрашиваем (05.12.2026, «да» Астамура)
+      const other = r && c.product && c.product !== r.product;
+      const moved = r && c.amount == null && (c.time != null || c.date != null);
+      if (other || moved) {
+        const what = other ? `на «${clean(c.product, 80)}»` : `на ${clean(c.date ?? "", 10)} ${clean(c.time ?? "", 5)}`.replace(/\s+/g, " ").trim();
+        out.push({ op: "ask", target: String(r.id), guard: "old_record", change: c,
+          question: `Заменить «${clean(r.product, 80)}» из ${clean(r.time, 5)} ${what}?`, options: ["Заменить", "Оставить"] });
+        continue;
+      }
       const n: any = { op: "add", product, guard: "old_record" };
       const same = !c.product || c.product === r?.product;
       if (c.amount != null) { n.amount = c.amount; if (c.unit) n.unit = c.unit; else if (same && r?.unit) n.unit = r.unit; }
