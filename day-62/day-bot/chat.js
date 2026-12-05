@@ -1394,6 +1394,98 @@
     return false;
   }
 
+  /* Время у занятия (Астамур, 05.12.2026): «не с 9, а с 10», «не до 17, а до 18», «поправь работу: с 10 до 17»,
+     «начал в 10, а не в 9», «во сколько я начал работать». Меняется уже записанная строка дня; не ясно какая — вопрос. */
+  function clockFix(answer) {
+    const W = DayScaleWords.clockFix, clean = DaySpeech.clean;
+    let said = String(answer).toLowerCase().replaceAll('ё', 'е').replace(/[!?;«»"]/gu, ' ').replace(/[.]+\s*$/u, '')
+      .replace(/\s*,\s*/gu, ', ').replace(/\s+/gu, ' ').trim().replace(/,$/u, '');
+    const re = r => new RegExp(r.source.replaceAll('T', W.time), 'u');
+    const hm = t => { const [h, m = '0'] = t.split(/[:.]/u); return +h > 23 || +m > 59 ? null : String(+h).padStart(2, '0') + ':' + String(+m).padStart(2, '0'); };
+    const date = todayISO(), names = DayScaleWords.quantity.durationNames;
+    const counterIn = text => {
+      const t = ' ' + clean(text) + ' ';
+      return (DB.counters || []).find(c => {
+        const alias = names.find(x => x.names.includes(clean(c.t)));
+        return [c.t, ...(alias?.forms || [])].some(n => t.includes(' ' + clean(n) + ' '));
+      }) || null;
+    };
+    const span = r => r.s && r.e ? r.s + '–' + r.e : durRu(r.m || 0);
+    const all = () => DayChatMarks.spansOf(date);
+    const apply = (item, start, end) => {
+      const receipt = DayChatMarks.setSpan(date, item.counter, item.row.id, start, end);
+      if (!receipt) { bubble('Эта запись уже изменилась. Ничего не изменено.'); return; }
+      const box = bubble('Сохранено · ' + ruDate(date));
+      const line = document.createElement('strong');
+      line.textContent = item.counter.t + ': ' + (item.row.s && item.row.e ? span(item.row) + ' → ' + start + '–' + end
+        : durRu(receipt.from) + ' → ' + durRu(receipt.to) + ' (' + start + '–' + end + ')') + ' · всего ' + durRu(receipt.total);
+      box.append(line);
+      button(box, 'Отменить', () => {
+        try { receipt.undo(); box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + item.counter.t; }
+        catch (e) { bubble(e.message); }
+      });
+    };
+    const pick = (list, missing, then) => {
+      if (!list.length) { bubble(missing + ' Ничего не изменено.'); return true; }
+      if (list.length === 1) { then(list[0]); return true; }
+      const owner = DayData.account.current()?.uid;
+      ask('Какую запись поправить?', list.map(item => ({name:item.counter.t + ' ' + span(item.row), run:() => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        then(item);
+      }})));
+      return true;
+    };
+    // Начало или конец: «не с 9, а с 10», «с 10, а не с 9», «начал в 10, а не в 9».
+    const edge = (head, kind, was, now) => {
+      const counter = counterIn(head);
+      const end = kind === 'до' || kind === 'end';
+      const list = all().filter(x => (!counter || x.counter === counter) && x.row.s && x.row.e && (end ? x.row.e : x.row.s) === was);
+      const missing = 'Сегодня нет записи, которая ' + (end ? 'заканчивалась' : 'начиналась') + ' в ' + was + '.';
+      return pick(list, missing, item => apply(item, end ? item.row.s : now, end ? now : item.row.e));
+    };
+    const ask_ = said.match(W.ask);
+    if (ask_) {
+      const counter = counterIn(ask_[2] || '');
+      if (!counter) return false;
+      const rows = all().filter(x => x.counter === counter);
+      if (!rows.length) { bubble(ruDate(date) + ' · «' + counter.t + '»: сегодня нет записей.'); return true; }
+      bubble(counter.t + ' сегодня: ' + rows.map(x => span(x.row)).join(', ') + '. Ничего не записываю.');
+      return true;
+    }
+    let m = said.match(re(W.set));
+    if (m) {
+      const counter = counterIn(m[1]), start = hm(m[2]), end = hm(m[3]);
+      if (!counter || !start || !end) return false;
+      const rows = all().filter(x => x.counter === counter);
+      return pick(rows.slice(-1), '«' + counter.t + '»: сегодня нет записей.', item => apply(item, start, end));
+    }
+    m = said.match(re(W.span));
+    if (m) {
+      const head = said.slice(0, m.index), start = hm(m[1]), end = hm(m[2]), was = hm(m[4]);
+      if (!start || !end || !was) return false;
+      const counter = counterIn(head), isEnd = m[3] === 'до';
+      const list = all().filter(x => (!counter || x.counter === counter) && x.row.s && x.row.e && (isEnd ? x.row.e : x.row.s) === was);
+      return pick(list, 'Сегодня нет записи, которая ' + (isEnd ? 'заканчивалась' : 'начиналась') + ' в ' + was + '.', item => apply(item, start, end));
+    }
+    for (const [key, kind] of [['start', 'с'], ['end', 'end']]) {
+      m = said.match(re(W[key]));
+      if (m) { const now = hm(m[1]), was = hm(m[2]); if (!now || !was) return false; return edge(said, kind, was, now); }
+    }
+    m = said.match(re(W.swap));
+    if (m && (m[1] === m[3] || (m[1] === 'в' || m[3] === 'в'))) {
+      const was = hm(m[2]), now = hm(m[4]);
+      if (!was || !now) return false;
+      return edge(said.slice(0, m.index), m[1] === 'в' ? m[3] : m[1], was, now);
+    }
+    m = said.match(re(W.swapBack));
+    if (m && m[1] === m[3]) {
+      const now = hm(m[2]), was = hm(m[4]);
+      if (!was || !now) return false;
+      return edge(said.slice(0, m.index), m[1], was, now);
+    }
+    return false;
+  }
+
   /* Еду ведёт Meal, тренировки — Sport (Астамур, 04.12.2026): бот не пишет их в Day, а говорит, куда идти,
      и даёт кнопку «Открыть». Своё человека во фразе (тег, счётчик, шкала, подпись) главнее — фраза идёт дальше. */
   function openApp(box, app) {
@@ -2305,6 +2397,7 @@
       try { if (settings(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (periodAsk(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (counterAdd(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (clockFix(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (sectionSpan(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (mealSport(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (tagList(answer)) return; } catch (e) { bubble(e.message); return; }

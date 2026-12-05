@@ -504,6 +504,23 @@ const DayChatMarks = (() => {
     });
   }
 
+  // «Не с 9, а с 10» (Астамур, 05.12.2026): у одной строки дня меняются начало, конец и минуты; сумма — вместе с ними.
+  function setSpan(date, counter, id, start, end) {
+    const m = clockMin(end) - clockMin(start);
+    if (!(m > 0)) throw Error('Конец получается раньше начала. Ничего не изменено.');
+    return changeDuration(date, counter, (rows, total) => {
+      const row = rows.find(r => r.id === id);
+      if (!row) return null;
+      const from = row.m || 0;
+      row.m = m; row.s = start; row.e = end;
+      return {total:total - from + m, from, to:m};
+    });
+  }
+  function spansOf(date) {
+    const entry = DB.days[date];
+    return (DB.counters || []).flatMap(counter => cntLogOf(entry || {}, counter.k).map(row => ({counter, row:copy(row)})));
+  }
+
   // Шаг 1 «шкалы нет в разделе» (Астамур, 03.12.2026): готовая шкала добавляется в раздел со всеми настройками,
   // как кнопка «Или взять готовую» в окне «Новая шкала». Отмена убирает её из раздела, если раздел не менялся.
   function addScale(sectionKey, metricKey) {
@@ -674,5 +691,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, removeMarks, moveMark};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark};
 })();
