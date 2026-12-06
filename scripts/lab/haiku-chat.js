@@ -160,8 +160,17 @@ var AUD=null,gWarn=false,vbtn=null;
 function unlockAudio(){   // iOS даёт играть звук только после касания: заводим один плеер прямо в нажатии
  try{if(!AUD){AUD=new Audio();AUD.preload='auto'}AUD.muted=true;AUD.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=AUD.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
 }
+/* меры вслух словами (06.12.2026, Астамур: «150 г» голос читал «150 года»): «150 г» → «150 граммов», «1 шт» → «1 штука» */
+var UNITS={'г':['грамм','грамма','граммов'],'гр':['грамм','грамма','граммов'],'кг':['килограмм','килограмма','килограммов'],'мл':['миллилитр','миллилитра','миллилитров'],
+ 'л':['литр','литра','литров'],'ккал':['килокалория','килокалории','килокалорий'],'шт':['штука','штуки','штук'],'%':['процент','процента','процентов'],
+ 'чл':['чайная ложка','чайные ложки','чайных ложек'],'стл':['столовая ложка','столовые ложки','столовых ложек']};
+function unitWord(n,u){var f=UNITS[u];if(/[.,]/.test(n))return u==='шт'?'штуки':u==='чл'?'чайной ложки':u==='стл'?'столовой ложки':f[1];
+ var k=+n%100,d=k%10;return k>10&&k<20?f[2]:d===1?f[0]:d>=2&&d<=4?f[1]:f[2]}
+function sayUnits(t){return String(t).replace(/(\d+(?:[.,]\d+)?)\s*(ккал|кг|мл|гр|г|л|шт|%|ч\.\s?л\.?|ст\.\s?л\.?)(?=[\s.,;:!?)]|$)/g,function(a,n,u){
+ var k=u.replace(/[.\s]/g,'');return n+' '+unitWord(n,k)})}
 function speakThen(text,next){
  if(!text){next&&next();return}
+ text=sayUnits(text);
  if(talk)stage('Отвечаю…');
  if(ttsMode()==='google'){googleSay(text,next);return}
  phoneSay(text,next);
@@ -444,5 +453,11 @@ function rulesTurn(chat,m,ctx){
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,h+'<p class="mlHint">Правила бота · без Haiku · $0</p>',ctx);return true;
 }
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
+/* «Я съел.» без продолжения — человек замолчал на полуслове, распознавание отдало кусок (06.12.2026): переспросить без Haiku */
+function halfTurn(chat,m,ctx){
+ if(pending||!/^[\s,]*(?:я\s+)?(?:с?ъел[аи]?|поел[аи]?|с?кушал[аи]?|выпил[аи]?|пил[аи]?|запиши)[\s.,!…]*$/i.test(String(m.text||'')))return false;
+ NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
+ show(chat,slot,'<p>Что именно?</p>',ctx);return true;
+}
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
 })();
