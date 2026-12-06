@@ -156,6 +156,7 @@ function unlockAudio(){   // iOS даёт играть звук только п�
 }
 function speakThen(text,next){
  if(!text){next&&next();return}
+ if(talk)stage('Отвечаю…');
  if(ttsMode()==='google'){googleSay(text,next);return}
  phoneSay(text,next);
 }
@@ -205,23 +206,33 @@ function phoneSay(text,next){
 }
 function note(t){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(t)+'</p>'});(CTX||DEF()).render()}
 var NOSR='Распознавание речи в этом окне недоступно. На iPhone открой amurio.app/try/meal-haiku/ в Safari (не с иконки на экране «Домой») и проверь, что включена Диктовка: Настройки → Основные → Клавиатура → Диктовка.';
+/* голосовой режим (06.12.2026, Астамур): микрофон сразу включает разговор; вместо поля — «Слушаю…» с часами, вместо стрелки — «Стоп» (body.rec из самого Meal) */
+var tT=null,t0=0;
+function stage(t){var s=document.querySelector('.mlRec span:not(.mlBars)');if(s)s.textContent=t}
+function recUI(on){
+ document.body.classList.toggle('rec',on);window.REC=on?1:null;clearInterval(tT);
+ if(on){t0=Date.now();stage('Слушаю…');var el=document.getElementById('mlRecT');
+  tT=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);if(el)el.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},1000)}
+}
 function setTalk(on,msg){
- talk=on;quiet=0;
+ talk=on;quiet=0;recUI(on);
  if(btn)btn.textContent=on?'Стоп':'Голосом';
- if(!on){try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}if(msg)note(msg)}
+ if(!on){try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}try{AUD&&AUD.pause()}catch(e){}if(msg)note(msg)}
 }
 function listen(){
  if(!talk||rec)return;
  if(!SR){setTalk(false,NOSR);return}
  var r=new SR(),got=false;rec=r;r.lang='ru-RU';r.interimResults=false;r.maxAlternatives=1;
- if(btn)btn.textContent='Слушаю… Стоп';
+ stage('Слушаю…');
  r.onresult=function(e){
   var t=String(e.results[0][0].transcript||'').trim();if(!t)return;got=true;quiet=0;
-  if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){rec=null;setTalk(false,'Разговор голосом выключен.');return}
+  if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){rec=null;setTalk(false);return}
   if(voiceCmd(t)){rec=null;return}
-  if(btn)btn.textContent='Стоп';
+  stage('Думаю…');
   var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
-  CTX=CTX||DEF();turn(chat,t,CTX,m);
+  CTX=CTX||DEF();
+  if(isTalk(t)&&talkTurn(chat,m,CTX))return;   // «привет», «спасибо» голосом — тоже правилами, как текстом
+  turn(chat,t,CTX,m);
  };
  r.onerror=function(e){var c=e&&e.error;
   if(c==='not-allowed')setTalk(false,'Нет доступа к микрофону: разреши его для amurio.app (Safari → значок «аА» в адресной строке → Настройки веб-сайта → Микрофон).');
@@ -244,25 +255,30 @@ function voiceCmd(t){
 }
 function DEF(){return {render:renderChat,respond:respond}}
 /* начать разговор — только прямо из нажатия: iOS разрешает голос и микрофон лишь от касания */
+var told=false;
 function startTalk(){
- if(talk){setTalk(false,'Разговор голосом выключен.');return}
+ if(talk){setTalk(false);return}
  CTX=CTX||DEF();
  if(!SR){note(NOSR);return}
  setTalk(true);unlockAudio();
- note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить. '+voiceNote());
+ if(!told){told=true;note('Говори — отвечу вслух и снова послушаю. «Хватит» или квадрат справа — выключить.')}
  if(ttsMode()==='google')googleSay('Да, слушаю.',listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
  else phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
 }
 function addButton(){
- var clear=document.getElementById('chatClear');if(!clear||btn)return;
- btn=document.createElement('button');btn.type='button';btn.className='mini';btn.id='haikuTalk';btn.textContent='Голосом';
- btn.addEventListener('click',startTalk);
- clear.insertAdjacentElement('afterend',btn);
+ var clear=document.getElementById('chatClear');if(!clear||vbtn)return;
  vbtn=document.createElement('button');vbtn.type='button';vbtn.className='mini';vbtn.id='haikuVoice';setTts(ttsMode());
  vbtn.addEventListener('click',function(){var m=ttsMode()==='google'?'phone':'google';setTts(m);unlockAudio();if(m==='google')preloadVoice();note(m==='google'?'Ответы читает голос Google.':'Ответы читает голос телефона.')});
- btn.insertAdjacentElement('afterend',vbtn);
+ clear.insertAdjacentElement('afterend',vbtn);
  /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
- if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(window.MealBot&&MealBot.on&&MealBot.on()&&D&&D.kind==='meal')startTalk();else orig()}}
+ var haiku=function(){return window.MealBot&&MealBot.on&&MealBot.on()};
+ if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(haiku()&&D&&D.kind==='meal'){if(!talk)startTalk()}else orig()}}
+ /* «Стоп» на месте стрелки: Meal зовёт stopRec, когда REC задан */
+ if(typeof window.stopRec==='function'){var os=window.stopRec;window.stopRec=function(){if(talk)setTalk(false);else os()}}
+ /* микрофон при закрытом чате: открыть чат сразу в голосовом режиме, без клавиатуры */
+ if(typeof window.openChat==='function'){var oc=window.openChat;window.openChat=function(mode,kind){
+  if(mode==='voice'&&haiku()&&(kind||'meal')==='meal'){oc(null,kind);if(!talk)startTalk();return}
+  return oc(mode,kind)}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
 setTimeout(preloadVoice,3000);
