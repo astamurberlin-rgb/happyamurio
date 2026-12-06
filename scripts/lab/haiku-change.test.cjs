@@ -3,7 +3,7 @@
 
 function between(s,a,b){const i=s.indexOf(a),j=s.indexOf(b,i+a.length);if(i<0||j<=i)throw Error('Не найден участок исходника: '+a);return s.slice(i,j)}
 function runSuite(haiku,bot,test,assert){
- const code=between(haiku,'function esc(s)','function meta(j)')+'\n'+between(bot,'  function undo(S,c)','  function whenText(en)');
+ const code=between(haiku,'function esc(s)','function meta(j)')+'\n'+between(haiku,'function plain(h)','function sourcesHTML(list)')+'\n'+between(bot,'  function undo(S,c)','  function whenText(en)');
  const init=new Function('DB','FOODS','ADDED','NOTE','save','renderDay','MealBot','day','writeGuard',code+'\nreturn {change,write,remove,undo}');
  const today='2026-12-06',past='2026-12-05',now=today+'T16:00:00';
  function setup(mode){
