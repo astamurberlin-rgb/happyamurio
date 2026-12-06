@@ -166,7 +166,7 @@ function voiceNote(){
 /* кто читает вслух: голос телефона (бесплатно) или Google Chirp 3 HD через функцию (ключ только на сервере) */
 var GOOGLE_VOICES=['Aoede','Kore','Leda','Charon','Puck','Orus'];
 var VOICE_MODE_KEY='meal-haiku-amurio-voice-mode'; // прежнее переключение на телефон не переносим в новый выбор
-var selectedTts='google',selectedGoogle=GOOGLE_VOICES[0],selectedPhone=null;
+var selectedTts='google',selectedGoogle='Charon',selectedPhone=null;
 try{
  if(localStorage.getItem(VOICE_MODE_KEY)==='phone')selectedTts='phone';
  var savedGoogle=localStorage.getItem('meal-haiku-google-voice');
