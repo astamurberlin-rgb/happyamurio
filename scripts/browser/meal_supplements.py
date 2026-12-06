@@ -140,6 +140,9 @@ with sync_playwright() as p:
     out["B_day_meal"] = day.evaluate("()=>{const d=DB.mealLink.days[todayISO()];return {k:d.k,food:d.food,am:d.sec&&d.sec.am,state:mealState(todayISO(),'am')}}")
     check("Day: калории Meal с БАДами — 171 + 20", abs(out["B_day_meal"]["k"] - 191) < 0.6)
     check("Day: завтрак отмечен («ate»), начало — 08:15", out["B_day_meal"]["state"] == "ate" and out["B_day_meal"]["am"]["t"] == "08:15")
+    # В Day 62 кольцо находится на странице «Активность», выключенной у нового аккаунта.
+    day.locator("#devActivityPage").evaluate("input => input.click()")
+    day.wait_for_function("() => DB.selfCare?.settings?.activityPageEnabled === true")
     day.evaluate("()=>SelfCare.open('activity')")
     day.wait_for_timeout(2500)
     out["B_day_eaten"] = he(day, "careEnergy", "съедено")
