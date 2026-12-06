@@ -81,8 +81,14 @@ function remove(id){var f=findItem(id);if(!f)return null;NOTE.push('Убрал: 
 function change(chat,c,t){
  var f=findItem(c.target);if(!f)return '<p>Не нашёл запись, которую надо поправить.</p>';
  var x=f.item,merged={product:c.product||nameOf(x),amount:c.amount!=null?c.amount:x.q,unit:c.amount!=null?c.unit:x.u,time:c.time||x.t||'',date:c.date||f.date};
+ /* сначала новое, потом убрать старое (06.12.2026, «да» Астамура): не записалось, бот спросил или сломался — старая запись остаётся */
+ var before=allIds(),h=write(chat,merged,t),after=allIds(),fresh=Object.keys(after).filter(function(id){return !before[id]});
+ if(!fresh.length)return '<p>«'+esc(nameOf(x))+'»'+(x.t?' в '+esc(x.t):'')+' пока оставил.</p>'+(plain(h)?h:'<p>Не нашёл «'+esc(merged.product)+'» в базе.</p>');
  remove(c.target);
- return '<p>Убрал «'+esc(nameOf(x))+'»'+(x.t?' из '+esc(x.t):'')+'.</p>'+write(chat,merged,t);
+ /* «Отменить» под новой записью возвращает и старую: кладём её в ту же запись бота как удалённую */
+ try{var S=chat.bot,cm=S&&S.commits&&S.commits.filter(function(k){return !k.undone&&(k.add||[]).some(function(a){return fresh.indexOf(a.item.id)>=0})}).pop();
+  if(cm){cm.del=(cm.del||[]).concat([{date:f.date,item:x}]);refresh()}}catch(e){}
+ return '<p>Убрал «'+esc(nameOf(x))+'»'+(x.t?' из '+esc(x.t):'')+'.</p>'+h;
 }
 function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
 function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
