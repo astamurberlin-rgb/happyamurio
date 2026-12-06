@@ -1891,7 +1891,7 @@
      спросить, какие шкалы в разделе и какие подписи у шкалы. Раздел переименовать пока нельзя. Прошлые отметки остаются. */
   function settings(answer) {
     const w = DayScaleWords.settings, clean = DaySpeech.clean;
-    const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    let spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords));
     const date = home?.date || todayISO(), owner = DayData.account.current()?.uid;
     const same = run => () => { if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.'); run(); };
     const split = x => clean(x).split(' ').filter(Boolean);
@@ -2062,26 +2062,86 @@
         })})).concat([no]));
         return true;
       }
-      let mode = null, rest;
-      m = G.notNeeded.exec(spoken);
-      if (m) { mode = 'forever'; rest = m[1]; }
-      else {
-        m = G.verb.exec(spoken);
-        if (!m) return false;
-        rest = m[1];
-        for (const k of ['all', 'forever', 'withMarks']) if (G[k].test(rest)) { mode = k; rest = rest.replace(G[k], ''); break; }
+      let text = spoken.replace(/[?!.]+$/u, '').trim(), yes = false, how = false, mode = null, rest;
+      // «ты можешь / можно …?» — «Да.» и сразу к делу; «хочу …», «как удалить …» — то же действие.
+      for (let n = 0; n < 2; n++) {
+        const p = G.polite.exec(text) || G.want.exec(text);
+        if (p) { yes = yes || G.polite.test(text); text = text.slice(p[0].length); }
       }
+      const h = G.howTo.exec(text); if (h) { how = true; text = text.slice(h[0].length); }
+      m = G.notNeeded.exec(text) || G.noLonger.exec(text);
+      if (m) { mode = 'forever'; rest = m[1] || m[2]; }
+      else {
+        m = G.verb.exec(text);
+        if (!m) return false;
+        if (G.hide.test(text)) mode = 'all';
+        rest = m[1];
+        if (G.screen.test(rest)) { mode = 'all'; rest = rest.replace(G.screen, ''); }
+        for (const k of ['all', 'forever', 'withMarks']) if (G[k].test(' ' + rest)) { mode = mode || k; rest = (' ' + rest).replace(G[k], '').trim(); break; }
+        if (G.history.test(rest + ' ')) { mode = mode || 'forever'; rest = (rest + ' ').replace(G.history, '').trim(); }
+      }
+      if (G.tag.test(rest)) { bubble(T.tagHint); return true; }
+      if (rest === 'шкалу' || rest === 'шкала' || rest === 'шкалы') rest = 'шкалу ';
       const word = G.word.test(rest + ' ');
       rest = (rest + ' ').replace(G.word, '').trim();
-      if (!mode && !word) return false;
-      // «… из утра» — убрать из одного раздела, как раньше.
-      if (!mode && G.from.test(' ' + rest + ' ')) return false;
+      // «из утра сонливость» — как «сонливость из утра».
+      const front = /^(?:из|с|со) (\S+(?: \S+)?) (.+)$/u.exec(rest);
+      // «удали из утра сонливость» — дальше как «удали сонливость из утра».
+      if (front && sectionOf(front[1]) && metricOf(front[2]) && !mode && !yes && !how) { spoken = text.slice(0, text.length - m[1].length) + (word ? 'шкалу ' : '') + front[2] + ' из ' + front[1]; return false; }
+      if (front && sectionOf(front[1]) && metricOf(front[2])) { rest = front[2] + ' из ' + front[1]; }
+      const fromM = /^(.*?)\s*(?:^|\s)(?:из|с|со) (.+)$/u.exec(rest);
+      const fromSec = fromM ? (G.general.test(fromM[2]) ? 'any' : sectionOf(fromM[2])) : null;
+      const pre = yes ? T.yes : '';
+      const scaleList = list => list.map(k => DB.metrics.find(x => x.k === k)).filter(Boolean);
+      const allScales = () => DB.metrics.filter(x => DB.sections.some(s => s.scales?.includes(x.k)));
+      // Шкала не названа: кнопки шкал.
+      if (fromM && !fromM[1] && fromSec) {
+        if (fromSec === 'any') {
+          ask(T.yesWhich, allScales().map(x => ({name:x.t, run:same(() => whereFrom(x))})).concat([no]));
+          return true;
+        }
+        const list = scaleList(fromSec.scales || []);
+        if (!list.length) { bubble(say(T.sectionEmpty, '', fromSec.t)); return true; }
+        ask(pre + say(T.whichFrom, '', fromSec.t), list.map(x => ({name:x.t, run:same(() => dropOne(x, fromSec))})).concat([no]));
+        return true;
+      }
+      if (!rest && (word || mode || how || yes)) {
+        ask(how ? T.whichHow : pre + T.which, allScales().map(x => ({name:x.t, run:same(() => act(x, 'forever', ''))})).concat([no]));
+        return true;
+      }
+      if (!mode && !word && !yes && !how) return false;
+      // «… из утра» с названием — убрать из одного раздела, как раньше.
+      if (!mode && fromM && fromSec && fromSec !== 'any') {
+        const x = metricOf(fromM[1]);
+        if (x && (yes || how || front)) { dropOne(x, fromSec); return true; }
+        return false;
+      }
+      if (!mode && fromM && fromSec === 'any') { const x = metricOf(fromM[1]); if (x) { whereFrom(x); return true; } }
       const metric = metricOf(rest);
       if (!metric) {
         if (!word || !rest) return false;
         bubble(say(T.none, cap(rest)));
         return true;
       }
+      act(metric, mode || ((yes || how) ? 'forever' : null), pre);
+      return true;
+
+      function dropOne(x, s) {
+        if (!s.scales?.includes(x.k)) { bubble('Шкалы «' + x.t + '» в «' + s.t + '» нет.'); return; }
+        const receipt = DayChatMarks.dropScale(s.k, x.k);
+        const box = bubble(say(T.sectionDone, x.t, s.t));
+        button(box, 'Отменить', () => { try { receipt.undo(); box.textContent = say(T.sectionUndone, x.t, s.t); } catch (e) { bubble(e.message); } });
+      }
+      function whereFrom(x) {
+        const secs = DB.sections.filter(s => s.scales?.includes(x.k));
+        ask(say(T.fromWhere, x.t), secs.map(s => ({name:s.t, run:same(() => dropOne(x, s))}))
+          .concat([{name:T.fromAll, run:same(() => act(x, 'all', ''))}, no]));
+      }
+    }
+    function act(metric, mode, pre) {
+      const G = DayScaleWords.scaleGone, T = G.texts;
+      const say = (t, name, list = '') => t.replace(/%s/g, name).replace(/%l/g, list);
+      const no = {name:T.no, run:() => bubble(T.keep)};
       if (!DB.sections.some(s => s.scales?.includes(metric.k))) { bubble(say(T.nowhere, metric.t)); return true; }
       const plural = (n, a, b, c) => n % 10 === 1 && n % 100 !== 11 ? a : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? b : c;
       const n3 = (n, forms) => n + ' ' + plural(n, ...forms);
@@ -2102,14 +2162,14 @@
       // Один вопрос, два варианта: убрать с экрана или удалить с историей (Астамур, 05.12.2026).
       const askHow = (extra = []) => {
         const h = DayChatMarks.scaleHistory(metric.k);
-        if (!h.count) { ask(say(T.howNone, metric.t), [...extra, {name:T.screen, run:same(drop)}, no]); return; }
+        if (!h.count) { ask(pre + say(T.howNone, metric.t), [...extra, {name:T.screen, run:same(drop)}, no]); return; }
         const marks = n3(h.count, ['отметка', 'отметки', 'отметок']);
         const one = h.count === 1, days = n3(h.days.length, ['день', 'дня', 'дней']);
         const lines = [
           T.howScreen.replace('а %n останутся', one ? 'а её отметка останется' : 'а ' + n3(h.count, ['прошлая отметка', 'прошлые отметки', 'прошлых отметок']) + ' останутся'),
           (one ? T.howErase.replace('все %n за %d пропадут', 'её отметка пропадёт').replace('не будут', 'не будет') : T.howErase.replace('%n', marks).replace('%d', days)) +
             (h.locked.length ? T.locked.replace('%d', h.locked.length) : '')];
-        ask(say(T.how, metric.t), [...extra, {name:T.screen, run:same(drop)}, {name:T.withHistory, run:same(dropAll)}, no], lines);
+        ask(pre + say(T.how, metric.t), [...extra, {name:T.screen, run:same(drop)}, {name:T.withHistory, run:same(dropAll)}, no], lines);
       };
       if (mode === 'all') { same(drop)(); return true; }
       if (mode === 'forever' || mode === 'withMarks') { askHow(); return true; }
