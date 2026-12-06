@@ -244,6 +244,35 @@ async function say(gkey: string, text: string, voice: string): Promise<{ audio?:
   return { audio: data.audioContent };
 }
 
+/* Распознавание речи Google (06.12.2026, Астамур: «диктовку телефона убираем»): mode "stt" — копия шлёт фразу
+   LINEAR16 16 кГц моно (base64, ≤15 с), сервер отдаёт текст. Ключ тот же GOOGLE_TTS_KEY (разрешён и Speech-to-Text).
+   Предел — 30 минут речи в день (ai_shared.meal_stt_usage). Цена: 60 мин в месяц бесплатно, дальше $0,024/мин. */
+const STT_MAX_SEC = 15;
+const STT_PER_DAY_SEC = 1800;
+async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
+  const gkey = Deno.env.get("GOOGLE_TTS_KEY");
+  if (!gkey) return reply({ error: "no_stt_key" }, 501);
+  const audio = typeof b.audio === "string" ? b.audio : "";
+  const sec = Math.ceil((audio.length * 3 / 4) / 32000);   // 16 000 отсчётов × 2 байта в секунду
+  if (!audio || sec < 1 || sec > STT_MAX_SEC || !/^[A-Za-z0-9+/=]+$/.test(audio)) return reply({ error: "invalid_audio" }, 400);
+  let today = 0;
+  try { today = Number(await rpc("meal_stt_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
+  if (today + sec > STT_PER_DAY_SEC) return reply({ error: "stt_limit", today }, 429);
+  let r: Response;
+  try {
+    r = await fetch(`https://speech.googleapis.com/v1/speech:recognize?key=${encodeURIComponent(gkey)}`, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode: "ru-RU", model: "latest_short", enableAutomaticPunctuation: true }, audio: { content: audio } }),
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch { return reply({ error: "stt_unreachable" }, 502); }
+  const data = await r.json().catch(() => null);
+  if (!r.ok) return reply({ error: "stt", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);
+  try { await rpc("meal_stt_add", { n: sec }); } catch { /* счётчик не записался — текст всё равно отдаём */ }
+  const text = (data?.results ?? []).map((x: any) => x?.alternatives?.[0]?.transcript ?? "").join(" ").replace(/\s+/g, " ").trim();
+  return reply({ ok: true, text, sec });
+}
+
 async function tts(b: any, reply: (d: unknown, s?: number) => Response) {
   const gkey = Deno.env.get("GOOGLE_TTS_KEY");
   if (!gkey) return reply({ error: "no_tts_key" }, 501);
@@ -276,6 +305,7 @@ Deno.serve(async (req) => {
   if (!key) return reply({ error: "no_model_key" }, 500);
   if (b.mode === "web") return webAnswer(b, key, reply);
   if (b.mode === "tts") return tts(b, reply);
+  if (b.mode === "stt") return stt(b, reply);
   if (b.mode === "outcome") {   // журнал разговоров: что приложение в итоге ответило и записало
     if (!callerId || !Number.isInteger(b.id)) return reply({ error: "invalid" }, 400);
     try { await rpc("meal_haiku_outcome", { p: { id: b.id, uid: callerId, outcome: clean(b.text, 1200) } }); return reply({ ok: true }); }
