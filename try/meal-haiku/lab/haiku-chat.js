@@ -175,9 +175,9 @@ try{
 }catch(e){}
 function ttsMode(){return selectedTts}
 function googleVoice(){return selectedGoogle}
-function setTts(mode){selectedTts=mode;try{localStorage.setItem(VOICE_MODE_KEY,mode)}catch(e){}if(vbtn)vbtn.textContent=mode==='google'?'Голос: Google':'Голос: телефон'}
+function setTts(mode){selectedTts=mode;try{localStorage.setItem(VOICE_MODE_KEY,mode)}catch(e){}}
 function setPhoneVoice(voice){selectedPhone=voice;try{localStorage.setItem('meal-haiku-voice',voice)}catch(e){}}
-var AUD=null,gWarn=false,vbtn=null;
+var AUD=null,gWarn=false;
 function unlockAudio(){   // iOS даёт играть звук только после касания: заводим один плеер прямо в нажатии
  try{if(!AUD){AUD=new Audio();AUD.preload='auto'}AUD.muted=true;AUD.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=AUD.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
 }
@@ -410,11 +410,8 @@ function installVoiceMenu(){
  document.head.append(style);
  addVoiceMenu(function(){return MealBot.on()&&chatOpen()&&D.kind==='meal'});
 }
-function addButton(){
- var clear=document.getElementById('chatClear');if(!clear||vbtn)return;
- vbtn=document.createElement('button');vbtn.type='button';vbtn.className='mini';vbtn.id='haikuVoice';setTts(ttsMode());
- vbtn.addEventListener('click',function(){var m=ttsMode()==='google'?'phone':'google';setTts(m);unlockAudio();if(m==='google')preloadVoice();note(m==='google'?'Ответы читает голос Google.':'Ответы читает голос телефона.')});
- clear.insertAdjacentElement('afterend',vbtn);
+function initVoiceChat(){
+ if(document.getElementById('amurioVoiceMenu'))return;
  installVoiceMenu();
  /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
  var haiku=function(){return window.MealBot&&MealBot.on&&MealBot.on()};
@@ -426,7 +423,7 @@ function addButton(){
   if(mode==='voice'&&haiku()&&(kind||'meal')==='meal'){oc(null,kind);if(!talk)startTalk();return}
   return oc(mode,kind)}}
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initVoiceChat);else initVoiceChat();
 setTimeout(preloadVoice,3000);
 async function turn(chat,text,ctx,m){
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};
