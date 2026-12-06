@@ -44,6 +44,11 @@ def ready(page):
         n = page.evaluate("()=>LIST.length"); same = same + 1 if n == last else 0; last = n
         if same >= 3: break
         page.wait_for_timeout(500)
+# Meal 34.65: диктовку Meal закрывает на сервере, только когда записанное из неё уже лежит на устройстве, — на долю
+# секунды позже разбора. Сценарий ждёт закрытия, а не считает его мгновенным.
+def closed(page, ids, seconds=10):
+    return wait_for(page, lambda: set(ids) <= done, seconds, 200)
+
 def has(recs, word, g, date, t): return sum(1 for r in recs if word in r["n"].lower() and abs(r["g"] - g) < 0.01 and r["date"] == date and r["t"] == t)
 
 checks, out, errors = [], {}, []
@@ -67,7 +72,7 @@ with sync_playwright() as p:
     page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(600)
     check("по умолчанию выключено: запросов ко входящим нет", page.evaluate("()=>MealInbox.on()") is False and not calls, calls)
 
-    page.evaluate("()=>{MealInbox.setOn(true)}"); page.wait_for_timeout(1500)
+    page.evaluate("()=>{MealInbox.setOn(true)}"); page.wait_for_timeout(1500); closed(page, {201, 202, 204, 206, 207, 208})
     recs, st = page.evaluate(RECS), page.evaluate(STATE); out["first"] = {"recs": recs, "state": st, "done": sorted(done)}
     check("груша записана временем диктовки — сегодня 09:15", has(recs, "груш", 200, "2026-11-19", "09:15") == 1, recs)
     check("вчерашняя диктовка — во вчерашнем дне, 20:40, курица готовая", has(recs, "курицы без кожи, варён", 175, "2026-11-18", "20:40") == 1, recs)
@@ -105,11 +110,12 @@ with sync_playwright() as p:
     if st["pend"]:
         page.evaluate("""()=>{const m={id:'m'+(++CH.meal.seq),who:'me',kind:'text',text:'пропусти'};CH.meal.msgs.push(m);const h=MealBot.reply(CH.meal,m);CH.meal.msgs.push({who:'bot',kind:'reply',html:h})}""")
         page.wait_for_timeout(1200)
+    closed(page, {r["id"] for r in INBOX})
     recs, st = page.evaluate(RECS), page.evaluate(STATE); out["answered"] = {"recs": recs, "state": st, "done": sorted(done)}
     check("все диктовки закрыты на сервере", done == {r["id"] for r in INBOX}, sorted(done))
 
     # сервер «забыл» подтверждение и выдал диктовку снова — второй записи нет
-    done.discard(201); page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1200)
+    done.discard(201); page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1200); closed(page, {201})
     recs = page.evaluate(RECS)
     check("повторная выдача той же диктовки не даёт второй записи", has(recs, "груш", 200, "2026-11-19", "09:15") == 1 and len(recs) == 5 and 201 in done, recs)
 
@@ -120,12 +126,12 @@ with sync_playwright() as p:
     st = page.evaluate(STATE)
     check("свежая диктовка с вопросом спрошена, вторая ждёт", st["pend"] >= 1 and 210 in st["msgs"] and 209 in st["queue"], st)
     page.clock.fast_forward(96 * 3600 * 1000)
-    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500); closed(page, {209, 210})
     st = page.evaluate(STATE); out["expired"] = {"state": st, "done": sorted(done)}
     check("через четыре дня старый вопрос снят, обе диктовки закрыты без вопросов", st["pend"] == 0 and not st["offer"] and {209, 210} <= done, (st, sorted(done)))
     # диктовку держало другое устройство больше трёх дней — сервер отдал её с from_other: не разбирать заново, назвать и закрыть
     INBOX.append({"id": 211, "created_at": "2026-11-20T09:00:00+00:00", "raw_text": "Гречка 150 г"}); OTHER.add(211)
-    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500); closed(page, {211})
     recs = page.evaluate(RECS)
     check("чужая застрявшая диктовка не записана второй раз и закрыта", not any("греч" in r["n"].lower() for r in recs) and 211 in done, (recs, sorted(done)))
     check("о ней сказано одной строкой", "другом устройстве" in page.evaluate("()=>CH.meal.msgs.filter(m=>m.who==='bot').map(m=>m.html||'').join(' ')"))
@@ -137,14 +143,14 @@ with sync_playwright() as p:
     INBOX.append({"id": 213, "created_at": "2026-11-23T09:01:00+00:00", "raw_text": "Сок 120 г"})
     INBOX.append({"id": 214, "created_at": "2026-11-23T09:02:00+00:00", "raw_text": "10 ноября в 08:15: банан 1 штука"})
     INBOX.append({"id": 215, "created_at": "2026-11-23T09:03:00+00:00", "raw_text": "Замер: бицепс 38 см"})   # свежая — её вопрос первым
-    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500); closed(page, {212, 214})
     BODY = "()=>{const l=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list;const m=l.find(x=>x.date==='2026-11-23');const b=MealBot.state(CH.meal).bodyAsk;return {v:m?m.values:{},ask:b?b.inbox:null,pend:MealBot.state(CH.meal).pend.length}}"
     recs, body = page.evaluate(RECS), page.evaluate(BODY); out["body"] = {"recs": recs, "body": body, "done": sorted(done)}
     check("замер из диктовки записан в «Замеры тела» днём диктовки, в дневник еды не попал", body["v"].get("waist") == 92 and 212 in done and not any("тали" in r["n"].lower() for r in recs), (body, sorted(done)))
     check("дата числом из диктовки: банан записан на 10 ноября, 08:15", has(recs, "банан", 118, "2026-11-10", "08:15") == 1 and 214 in done, recs)
     check("бицепс без стороны: вопрос задан, диктовка не закрыта, сок ждёт", body["ask"] == 215 and 215 not in done and body["pend"] == 0 and 213 not in done, (body, sorted(done)))
     check("кнопка «Левый»", page.evaluate(TAP, "Левый")); page.wait_for_timeout(1500)
-    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500)
+    page.evaluate("()=>MealInbox.pull()"); page.wait_for_timeout(1500); closed(page, {215})
     body = page.evaluate(BODY)
     check("после ответа бицепс левый записан, диктовка закрыта, подан вопрос о соке", body["v"].get("bicepsL") == 38 and 215 in done and body["ask"] is None and body["pend"] >= 1, (body, sorted(done)))
     page.evaluate("""()=>{const m={id:'m'+(++CH.meal.seq),who:'me',kind:'text',text:'пропусти'};CH.meal.msgs.push(m);const h=MealBot.reply(CH.meal,m);CH.meal.msgs.push({who:'bot',kind:'reply',html:h})}""")
