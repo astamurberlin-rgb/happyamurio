@@ -2858,7 +2858,8 @@ var MealBot=(function(){
     if(c&&c.id!==q.id){ QSET=q; return libReply(L,c) }
     if(c){   // ответ уже в этой карточке («а замороженную?» после брокколи) — повторить её; иначе честно «пока не знаю»
       var ans=' '+c.answer.toLowerCase().replace(/ё/g,'е'), done=followRx('cook_done'), doneA=followRx('cook_done_answer'), weak=followRx('cook_weak'),
-          hit=done&&doneA&&done.test(s)&&doneA.test(ans)||o.split(' ').some(function(w){ if(!cue.test(' '+w+' ')||weak&&weak.test(w)) return false; var st=w.slice(0,Math.max(3,Math.min(5,w.length-2))); return ans.indexOf(' '+st)>=0 });   // «как понять, что сварилась?» — у картошки «проверь мягкость вилкой»
+          heat=followRx('cook_heat'), heatA=followRx('cook_heat_answer'), start=followRx('cook_start'), startA=followRx('cook_start_answer'),
+          hit=done&&doneA&&done.test(s)&&doneA.test(ans)||heat&&heatA&&heat.test(s)&&heatA.test(ans)||start&&startA&&start.test(s)&&startA.test(ans)||o.split(' ').some(function(w){ if(!cue.test(' '+w+' ')||weak&&weak.test(w)) return false; var st=w.slice(0,Math.max(3,Math.min(5,w.length-2))); return ans.indexOf(' '+st)>=0 });   // «как понять, что сварилась?» — у картошки «проверь мягкость вилкой»
       if(hit){ QSET=q; return libReply(L,c) }
     }
     QSET=q;   // «а как понять, что готово?» — следующее уточнение всё ещё к той же карточке
