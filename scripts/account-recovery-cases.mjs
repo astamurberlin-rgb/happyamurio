@@ -192,6 +192,25 @@ export async function accountRecoveryCases({check, rejects, makeCloud, makeDevic
  check('возврат из Google после выхода в другой вкладке не обменивает код и не восстанавливает вход',
   (await rejects(callback.finishGoogle()))?.code==='account'&&exchanges===exchangesBefore&&!freshTab.storage.getItem(callback.cell));
  callback.close();normal.close();
+
+ // Finish succeeds on the server after this tab's login has been closed elsewhere.
+ state='legacy';
+ const migratingEmail='migration-race@example.invalid';server.addUser(migratingEmail,originalPassword);
+ const owner=HappyAccount.create({...freshOptions,events:{}});
+ await owner.signIn(migratingEmail,originalPassword);
+ let finishArrived,deliverFinish;
+ const waitingForFinish=new Promise(resolve=>finishArrived=resolve);
+ const finishReply=new Promise(resolve=>deliverFinish=resolve);
+ const busy=HappyAccount.create({...freshOptions,events:{},fetch:async(endpoint,init)=>{
+  const response=await fetch(endpoint,init);
+  if(endpoint.endsWith('/account-key')&&JSON.parse(init.body).action==='finish'){finishArrived();await finishReply}
+  return response;
+ }});
+ await busy.load();const migrating=rejects(busy.beginMigration());await waitingForFinish;
+ await owner.signOut();deliverFinish();
+ check('завершение переноса ключа в другой вкладке после выхода не вернуло ни вход, ни ключ',
+  (await migrating)?.code==='account'&&!freshTab.storage.getItem(owner.cell)&&await fresh.deviceState('day',slot=>!slot.key));
+ busy.close();owner.close();
  await accountDeletionCases({check,rejects,makeCloud,makeDevice,clock,url});
 }
 

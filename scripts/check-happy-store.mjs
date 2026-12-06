@@ -200,7 +200,21 @@ section('Старая вкладка после выхода');
  const login=tab.storage.getItem(account.cell);deliver();
  check('старое обновление токена не переписало повторный вход тем же паролем',
   (await refresh)?.code==='account'&&tab.storage.getItem(account.cell)===login);
- await account.signOut();
+
+ await busy.load();
+ let cloudArrived,deliverCloud;
+ const waitingForCloud=new Promise(resolve=>cloudArrived=resolve);
+ const cloudReply=new Promise(resolve=>deliverCloud=resolve);
+ const store=await HappyStore.open({...options,account:busy,own:['notes'],backend:device.backend,channel:tab.channel,
+  auto:false,fetch:async(...args)=>{
+   const response=await options.fetch(...args);cloudArrived();await cloudReply;return response;
+  }});
+ await store.doc('notes').put('pending',{text:'Перед выходом'});
+ const syncing=store.sync();await waitingForCloud;
+ await account.signOut();deliverCloud();
+ check('обмен из соседней вкладки после выхода не вернул вход и не отправил запись',
+  await syncing===false&&!cloud.row(U1,'day','notes')&&!tab.storage.getItem(account.cell));
+ store.close();
  // Вкладка прежнего выпуска могла успеть сохранить старую ячейку без отметки выхода.
  tab.storage.setItem(account.cell,JSON.stringify(legacy));await account.load();
  check('после выхода перезапуск отбрасывает старую копию входа вместе с ключом',
