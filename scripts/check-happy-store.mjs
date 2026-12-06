@@ -96,8 +96,12 @@ function memoryBackend(){
  };
 }
 function makeDevice(cloud,name,clock){
- const cell=new Map(),tabs=new Set(),ends=new Set();let lockTail=Promise.resolve();
+ const cell=new Map(),tabs=new Set(),ends=new Set(),keys=new Map(),logouts=new Map();let lockTail=Promise.resolve();
  const device={name,offline:false,clock,backend:memoryBackend(),cell,now:()=>clock.t+(device.skew||0),skew:0,
+  async deviceState(app,visit){
+   const logout=logouts.get(app)||0;
+   return visit({logout,key:keys.get(app),put:k=>keys.set(app,k),clear(next){keys.delete(app);logouts.set(app,next)}});
+  },
   locks:{request(_,fn){const run=lockTail.then(fn,fn);lockTail=run.catch(()=>{});return run}}};
  device.tab=()=>{
   const listeners=new Set(),events={addEventListener:(t,fn)=>{if(t==='storage')listeners.add(fn)},removeEventListener:(t,fn)=>listeners.delete(fn)};
@@ -114,7 +118,7 @@ function makeDevice(cloud,name,clock){
 async function enter(h,email='one@example.invalid',password=PW1){await h.account.signIn(email,password);await tick();await h.reopen();return h}
 async function launch(device,app,spec={},who){
  const tab=device.tab(),fetch=cloud.fetchFor(device,who||app);
- const account=HappyAccount.create({app,storage:tab.storage,events:tab.events,fetch,url:URL_BASE,key:'test',now:device.now,locks:device.locks});
+ const account=HappyAccount.create({app,storage:tab.storage,events:tab.events,fetch,url:URL_BASE,key:'test',now:device.now,locks:device.locks,deviceState:device.deviceState});
  await account.load();
  const open=()=>HappyStore.open({app,account,backend:device.backend,channel:device.tab().channel,fetch,url:URL_BASE,key:'test',auto:false,now:device.now,...spec});
  return {account,store:await open(),reopen:async function(){this.store.close();this.store=await open();return this.store}};
@@ -169,6 +173,39 @@ const mealA=await launch(A,'meal',MEAL);
  const fresh=HappyAccount.create({app:'sport',storage:A.tab().storage,events:null,url:URL_BASE,key:'test'});await fresh.load();
  check('прежняя общая ячейка входа удалена, по ней никто не входит',!A.cell.has('happy-account')&&fresh.current()===null);
  fresh.close();
+}
+
+section('Старая вкладка после выхода');
+{
+ const device=makeDevice(cloud,'logout-race',clock),tab=device.tab();
+ const options={app:'day',url:URL_BASE,key:'test',storage:tab.storage,deviceState:device.deviceState,
+  events:{},now:device.now,locks:device.locks,fetch:cloud.fetchFor(device,'logout-race')};
+ const account=HappyAccount.create(options);
+ await account.signIn('one@example.invalid',PW1);
+ const legacy=JSON.parse(tab.storage.getItem(account.cell));
+ delete legacy.s.loginId;delete legacy.s.logoutCount;
+ tab.storage.setItem(account.cell,JSON.stringify(legacy));await account.load();
+ check('сохранённый до обновления вход продолжает работать',account.current()?.uid===U1&&!!account.cipherKey());
+
+ let deliver,arrived;const waiting=new Promise(resolve=>arrived=resolve);
+ const busy=HappyAccount.create({...options,fetch:async(...args)=>{
+  const response=await options.fetch(...args);
+  if(args[0].endsWith('grant_type=refresh_token')){arrived();await new Promise(resolve=>deliver=resolve)}
+  return response;
+ }});
+ await busy.load();
+ const refresh=rejects(busy.token(await busy.token()));
+ await waiting;await account.signOut();
+ await account.signIn('one@example.invalid',PW1);
+ const login=tab.storage.getItem(account.cell);deliver();
+ check('старое обновление токена не переписало повторный вход тем же паролем',
+  (await refresh)?.code==='account'&&tab.storage.getItem(account.cell)===login);
+ await account.signOut();
+ // Вкладка прежнего выпуска могла успеть сохранить старую ячейку без отметки выхода.
+ tab.storage.setItem(account.cell,JSON.stringify(legacy));await account.load();
+ check('после выхода перезапуск отбрасывает старую копию входа вместе с ключом',
+  !tab.storage.getItem(account.cell)&&!account.current()&&!account.cipherKey());
+ account.close();busy.close();
 }
 
 section('Запись без сети, потом в облако');

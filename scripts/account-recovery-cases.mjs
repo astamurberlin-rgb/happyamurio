@@ -6,11 +6,6 @@ export async function accountRecoveryCases({check, rejects, makeCloud, makeDevic
  const basicFetch=server.fetchFor(device,'recovery');
  const keyBytes=crypto.getRandomValues(new Uint8Array(32));
  const managedKey=Buffer.from(keyBytes).toString('base64');
- const wrappingKeys=new Map();
- async function deviceKey(app){
-  if(!wrappingKeys.has(app))wrappingKeys.set(app,crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']));
-  return wrappingKeys.get(app);
- }
  const page={href:'https://happy.invalid/day/'},pending=new Map();
  const history={replaceState(_,__,next){page.href=next}};
  const oauthStorage={setItem:(k,v)=>pending.set(k,v),getItem:k=>pending.get(k),removeItem:k=>pending.delete(k)};
@@ -40,7 +35,7 @@ export async function accountRecoveryCases({check, rejects, makeCloud, makeDevic
   return basicFetch(endpoint,init);
  }
  const options={app:'day',url,key:'test',storage:tab.storage,events:tab.events,fetch,
-  deviceKey,location:page,history,oauthStorage,navigate(){},backend:device.backend};
+  deviceState:device.deviceState,location:page,history,oauthStorage,navigate(){},backend:device.backend};
  let account=HappyAccount.create(options);
  await account.load();
  keyAvailable=false;
@@ -125,11 +120,24 @@ export async function accountRecoveryCases({check, rejects, makeCloud, makeDevic
  sibling.close();
 }
  account.close();
+ // Storage may be temporarily blocked. Drop the grant now and retire its wrapping key on reopen.
+ let blocked=false;
+ const interruptedStore=HappyAccount.create({...options,deviceState:(...args)=>{
+  if(blocked)return Promise.reject(Error('storage unavailable'));
+  return device.deviceState(...args);
+ }});
+ await interruptedStore.load();blocked=true;await interruptedStore.signOut();
+ check('при недоступном IndexedDB выход сразу удаляет ячейку и ключ из памяти',
+  !tab.storage.getItem(interruptedStore.cell)&&!interruptedStore.current()&&!interruptedStore.cipherKey());
+ blocked=false;await interruptedStore.load();
+ check('при следующем открытии недоступный при выходе ключ устройства удалён',
+  await device.deviceState('day',slot=>!slot.key)&&!tab.storage.getItem(interruptedStore.cell+':logout'));
+ interruptedStore.close();
 
  // The confirmed Google identity gets its own Auth session even when the
  // unconfirmed password identity was removed before the callback.
  const fresh=makeDevice(server,'google-recovery',clock),freshTab=fresh.tab();
- const freshOptions={...options,storage:freshTab.storage,backend:fresh.backend,events:freshTab.events};
+ const freshOptions={...options,deviceState:fresh.deviceState,storage:freshTab.storage,backend:fresh.backend,events:freshTab.events};
  let recovering=HappyAccount.create(freshOptions);
  const google=async()=>{
   googleGrant=server.googleSession(email);
@@ -173,6 +181,17 @@ export async function accountRecoveryCases({check, rejects, makeCloud, makeDevic
  check('пустой подтверждённый Google-аккаунт переходит по согласию без старого пароля',
   await recovering.completeRecovery()==='ok'&&recovering.current()?.uid===uid&&recovering.current().google&&actions.includes('begin_empty'));
  recovering.close();
+ // An OAuth tab can return after another tab both signed in and signed out, so the cell is empty again.
+ const callback=HappyAccount.create({...freshOptions,events:{}});
+ const normalTab=fresh.tab(),normal=HappyAccount.create({...freshOptions,storage:normalTab.storage,
+  oauthStorage:{getItem:()=>null,removeItem(){}},events:{}});
+ await normal.load();await normal.signOut();
+ await callback.signInGoogle();
+ await normal.signIn(email,server.users.get(email).password);await normal.signOut();
+ page.href+='?code=late';const exchangesBefore=exchanges;
+ check('возврат из Google после выхода в другой вкладке не обменивает код и не восстанавливает вход',
+  (await rejects(callback.finishGoogle()))?.code==='account'&&exchanges===exchangesBefore&&!freshTab.storage.getItem(callback.cell));
+ callback.close();normal.close();
  await accountDeletionCases({check,rejects,makeCloud,makeDevice,clock,url});
 }
 
@@ -199,7 +218,7 @@ async function accountDeletionCases({check,rejects,makeCloud,makeDevice,clock,ur
    if(mode==='delayed'){start();await new Promise(resolve=>unblock=resolve)}
    return Response.json({deleted:true,uid});
   };
-  const a=HappyAccount.create({app:name,url,key:'test',storage,oauthStorage,events:tab.events,backend:device.backend,fetch});
+  const a=HappyAccount.create({app:name,url,key:'test',storage,oauthStorage,events:tab.events,backend:device.backend,deviceState:device.deviceState,fetch});
   tabs.push(a);return a;
  }
  const day=app('day'),meal=app('meal'),sport=app('sport');

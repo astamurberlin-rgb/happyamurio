@@ -26,9 +26,10 @@ SAVED = """async()=>{const c=await caches.open('happy-meal-libraries-v1');return
 with sync_playwright() as p:
     b = launch(p)
     ctx = phone(b, "offline")
-    # файл узбекской кухни — из манифеста ветки каталогов (было зашито имя 1.10.1; с 1.10.2 удержание не срабатывало)
-    UZ = json.loads(_lib_file("manifest.json"))["libraries"]["uzbek"]["url"].rsplit("/", 1)[1]
-    net = libraries(ctx, hold={UZ})
+    # Удерживаем тот файл узбекской кухни, который запрашивает выпуск, в любой редакции каталога.
+    catalog = json.loads(_lib_file("manifest.json"))["libraries"]
+    uzbek_files = {entry["url"].rsplit("/", 1)[1] for name, entry in catalog.items() if name.startswith("uzbek")}
+    net = libraries(ctx, hold=uzbek_files)
     meal = ctx.new_page()
     meal.on("pageerror", lambda e: errors.append("meal: " + str(e)[:300]))
     meal.goto(BASE + MEAL + "index.html")
