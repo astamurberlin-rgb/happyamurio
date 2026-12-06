@@ -2717,8 +2717,35 @@
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
   field.oninput=()=>{send.disabled=!field.value.trim();};
   chat.querySelector('.dc-rules').onclick=()=>go('day-chat-rules');
-  // Приветствие убрано (Астамур, 03.12.2026): занимало пол экрана.
-  function greet(){}
+  // Приветствие убрано 03.12.2026 (занимало пол экрана); 06.12.2026 Астамур вернул короткое: одна строка и кнопки.
+  function greet(){
+    if(thread.childElementCount||typeof DayChatMarks==='undefined')return;
+    const G=DayScaleWords.greet;let date;
+    try{date=home?.date||todayISO();}catch(e){return;}
+    // Что уже отмечено сегодня: последняя отметка каждой шкалы и теги.
+    let said=[];
+    try{
+      const last={};for(const m of DayChatMarks.allMarks(date))last[m.metric.k]=m;
+      for(const m of Object.values(last)){const w=typeof jWord==='function'?jWord(m.metric,m.value):'';said.push(m.metric.t+(w?' — '+w:''));}
+      for(const t of DayChatMarks.tagsOf(date))if(!said.includes(t.tag))said.push(t.tag);
+    }catch(e){said=[];}
+    const more=said.length>G.max?' и ещё '+(said.length-G.max):'';
+    const prompt=said.length?G.marked.replace('%s',said.slice(0,G.max).join(', ')+more):G.first;
+    const scale=()=>{
+      const cur=DayChatMarks.current(),secs=[cur,...DayChatMarks.sections(date)];
+      const has=k=>secs.some(s=>s.scales?.includes(k));
+      return DB.metrics.find(m=>m.k===G.scale&&has(m.k))||DB.metrics.find(m=>(cur.scales||[]).includes(m.k))||DB.metrics.find(m=>has(m.k));
+    };
+    ask(prompt,[
+      {name:G.now,run:()=>{const m=scale();if(!m||!intro('запишем '+m.t))bubble('Шкал в разделах нет. Скажи своими словами, как ты.');}},
+      {name:G.tags,run:()=>{if(!tagList('какие у меня теги',DayScaleWords.intro.tagsPrompt))bubble('Тегов в разделах нет.');}},
+      {name:G.diary,run:()=>DayChatText.handle('Хочу записать в дневник',ask,bubble,null,null,button,home)},
+      {name:G.can,run:()=>{
+        const box=bubble(G.canPrompt);
+        for(const x of G.examples)button(box,x.endsWith(': ')?x+'…':x,()=>{if(x.endsWith(': '))DayChatText.handle('Хочу записать в дневник',ask,bubble,null,null,button,home);else submit(x);});
+      }}
+    ]);
+  }
   function reset(){
     lastCounter=null;lastMark=null;lastSaved=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
   }
