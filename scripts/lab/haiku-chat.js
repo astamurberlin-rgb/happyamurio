@@ -31,11 +31,15 @@ async function grant(type,body){
  if(!r.ok||!j.access_token)throw new Error(r.status===400?'Почта или пароль не подходят.':'Не получилось войти.');
  return {at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000};
 }
+/* ключ копии (06.12.2026, выбор Астамура «Ключ копии + предел»): без входа в настоящий Meal копия пускает к Haiku сама,
+   без второй формы входа. Ключ виден в коде страницы — поэтому сервер даёт по нему не больше 300 разборов в день */
+var COPY_KEY='mhc_WtM3hzXKA7k3riPLBVq1PMSAm7Zc0w8U';
+function hdr(at){var h={'content-type':'application/json'};if(at===COPY_KEY)h['x-copy-key']=COPY_KEY;else h.authorization='Bearer '+at;return h}
 async function token(){
  var t=pass.token();if(t)return t;
- if(!own)return null;
+ if(!own)return COPY_KEY;
  if(Date.now()<own.exp-60000)return own.at;
- try{own=await grant('refresh_token',{refresh_token:own.rt});return own.at}catch(e){own=null;return null}
+ try{own=await grant('refresh_token',{refresh_token:own.rt});return own.at}catch(e){own=null;return COPY_KEY}
 }
 function loginHTML(){return '<p>Haiku не видит входа в Meal в этом браузере. Войди здесь — это вход только для Haiku: он живёт, пока открыта страница, записи остаются в придуманном дневнике.</p>'+
  '<form data-haiku-login><input class="happy-input" type="email" name="e" autocomplete="username" placeholder="Почта" required> '+
@@ -91,7 +95,7 @@ async function webTurn(chat,text,ctx,slot,at,t){
  var nowMs=Date.parse(t+'Z'),body={mode:'web',text:text,now:t};
  if(lastQA&&nowMs-lastQA.ms<600e3)body.previous={text:lastQA.text,answer:lastQA.answer};
  var j;
- try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body)});
+ try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
  if(j.http===429){show(chat,slot,'<p>В базе ответа нет, а поиски в интернете на сегодня кончились (30 в день). Вопрос можно задать завтра.</p>',ctx);return}
  if(j.http!==200||!j.answer){show(chat,slot,'<p>В базе ответа нет, и найти в интернете не получилось ('+esc(j.error||'нет связи')+').</p>',ctx);return}
@@ -106,7 +110,7 @@ function outcome(tr,html){
  d.querySelectorAll('.mlHint,button,form').forEach(function(x){x.remove()});
  var t=(NOTE.length?NOTE.join('; ')+(plain(d.innerHTML)?' · ':''):'')+plain(d.innerHTML);NOTE=[];
  t=t.slice(0,1200)||'(пусто)';
- try{pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+tr.at},
+ try{pass.fetch(FN,{method:'POST',headers:hdr(tr.at),
   body:JSON.stringify({mode:'outcome',id:tr.id,text:t,now:localNow()})}).catch(function(){})}catch(e){}
 }
 function show(chat,slot,html,ctx){
@@ -144,7 +148,7 @@ function voiceNote(){
 }
 if(window.speechSynthesis&&'onvoiceschanged' in speechSynthesis)try{speechSynthesis.addEventListener('voiceschanged',function(){})}catch(e){}
 /* кто читает вслух: голос телефона (бесплатно) или Google Chirp 3 HD через функцию (ключ только на сервере) */
-function ttsMode(){try{return localStorage.getItem('meal-haiku-tts')==='google'?'google':'phone'}catch(e){return 'phone'}}
+function ttsMode(){try{return localStorage.getItem('meal-haiku-tts')==='phone'?'phone':'google'}catch(e){return 'google'}}   // по умолчанию Google (Астамур 06.12: «намного лучше» голоса телефона); копия без памяти браузера — иначе выбор терялся бы при каждой загрузке
 function setTts(m){try{localStorage.setItem('meal-haiku-tts',m)}catch(e){}if(vbtn)vbtn.textContent=m==='google'?'Голос: Google':'Голос: телефон'}
 var AUD=null,gWarn=false,vbtn=null;
 function unlockAudio(){   // iOS даёт играть звук только после касания: заводим один плеер прямо в нажатии
@@ -155,12 +159,32 @@ function speakThen(text,next){
  if(ttsMode()==='google'){googleSay(text,next);return}
  phoneSay(text,next);
 }
+var SAID={};
+/* дежурные фразы (06.12.2026, «да» Астамура): разом с сервера при входе, дальше звучат сразу. Сервер берёт их из своего кэша — к Google они идут один раз */
+var preloaded=false;
+function dutyPhrases(){
+ var out=['Да, слушаю.','Слушаю.','Записал.','Ничего не записал.','Не разобрал. Повтори, что съел?','Жду'];
+ var T=((window.HappyMealSpeechData||{}).small_talk)||null;
+ if(T&&T.groups){T.groups.forEach(function(g){if(g.reply){out.push(g.reply);if(g.ask&&T.ask)out.push(g.reply+' '+T.ask)}});if(T.ask)out.push(T.ask);if(T.ack&&T.ack.reply)out.push(T.ack.reply)}
+ return out.filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,60);
+}
+async function preloadVoice(){
+ if(preloaded||ttsMode()!=='google')return;
+ var at=await token();if(!at)return;
+ preloaded=true;
+ try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),
+   body:JSON.stringify({mode:'tts',text:'batch',batch:dutyPhrases(),voice:'Aoede',now:localNow()})});
+  var j=await r.json().catch(function(){return {}});
+  if(j.audios)for(var k in j.audios)SAID[k]=j.audios[k];else preloaded=false}catch(e){preloaded=false}
+}
 async function googleSay(text,next){
  var done=false,fin=function(){if(done)return;done=true;next&&next()};
  var at=await token(),j={};
- if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},
+ if(SAID[text])j={audio:SAID[text]};   // короткие повторяющиеся фразы («Да, слушаю.») — один раз с сервера
+ else if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),
    body:JSON.stringify({mode:'tts',text:text,voice:'Aoede',now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}}
  else j={error:'нет входа'};
+ if(j.audio&&text.length<=40)SAID[text]=j.audio;
  if(!j.audio){
   if(!gWarn){gWarn=true;note('Голос Google не ответил ('+(j.error==='no_tts_key'?'ключ Google ещё не подключён':j.error==='tts_limit'?'дневной предел 30 000 знаков':esc(String(j.error||'ошибка')))+'). Читаю голосом телефона.')}
   phoneSay(text,next);return;
@@ -226,7 +250,8 @@ function startTalk(){
  if(!SR){note(NOSR);return}
  setTalk(true);unlockAudio();
  note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить. '+voiceNote());
- phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
+ if(ttsMode()==='google')googleSay('Да, слушаю.',listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
+ else phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
 }
 function addButton(){
  var clear=document.getElementById('chatClear');if(!clear||btn)return;
@@ -234,12 +259,13 @@ function addButton(){
  btn.addEventListener('click',startTalk);
  clear.insertAdjacentElement('afterend',btn);
  vbtn=document.createElement('button');vbtn.type='button';vbtn.className='mini';vbtn.id='haikuVoice';setTts(ttsMode());
- vbtn.addEventListener('click',function(){var m=ttsMode()==='google'?'phone':'google';setTts(m);unlockAudio();note(m==='google'?'Ответы читает голос Google.':'Ответы читает голос телефона.')});
+ vbtn.addEventListener('click',function(){var m=ttsMode()==='google'?'phone':'google';setTts(m);unlockAudio();if(m==='google')preloadVoice();note(m==='google'?'Ответы читает голос Google.':'Ответы читает голос телефона.')});
  btn.insertAdjacentElement('afterend',vbtn);
  /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
  if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(window.MealBot&&MealBot.on&&MealBot.on()&&D&&D.kind==='meal')startTalk();else orig()}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
+setTimeout(preloadVoice,3000);
 async function turn(chat,text,ctx,m){
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Haiku думает'};
  chat.msgs.push(slot);chat.busy++;ctx.render();
@@ -249,7 +275,7 @@ async function turn(chat,text,ctx,m){
  if(pending)body.pending=pending;
  if(prev&&nowMs-prev.ms<600e3)body.previous={text:prev.text,seconds_ago:(nowMs-prev.ms)/1000};
  var j;
- try{var r=await pass.fetch(FN,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+at},body:JSON.stringify(body)});
+ try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
  if(j.http===401){own=null;waiting={text:text,m:m};show(chat,slot,'<p>Сервер не пустил этот вход.</p>'+loginHTML(),ctx);return}
  if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
@@ -289,7 +315,7 @@ document.addEventListener('submit',async function(e){
  catch(err){b.disabled=false;b.textContent='Войти для Haiku';
   var n=f.querySelector('.mlHint')||f.appendChild(Object.assign(document.createElement('p'),{className:'mlHint'}));n.textContent=err.message;return}
  f.p.value='';
- var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Haiku на связи.</p>'});
+ var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Haiku на связи.</p>'});preloadVoice();
  CTX=CTX||DEF();CTX.render();
  if(waiting){var w=waiting;waiting=null;turn(chat,w.text,CTX,w.m)}
 },true);
@@ -309,5 +335,27 @@ document.addEventListener('click',function(e){
  }
  turn(chat,opt,CTX,mo);
 },true);
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}turn(chat,m.text,ctx,m);return true}};
+/* приветствия и простые реплики (словарь small_talk, Meal 34.64): фраза целиком из таких слов — отвечают правила бота, Haiku не зовём */
+var TALK=null;
+function isTalk(t){
+ var T=((window.HappyMealSpeechData||{}).small_talk)||null;if(!T||!T.groups)return false;
+ if(!TALK){var all=[];T.groups.forEach(function(g){g.words.forEach(function(w){all.push(w.toLowerCase().replace(/ё/g,'е'))})});
+  all.sort(function(a,b){return b.length-a.length});
+  TALK={one:new RegExp('^[\\s,.!?…;:—-]*('+all.map(function(w){return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/ /g,'\\s+')}).join('|')+')(?=[\\s,.!?…;:—-]|$)'),
+   fill:T.fillers?new RegExp(T.fillers):null,ack:T.ack&&T.ack.words?new RegExp(T.ack.words):null}}
+ var s=String(t||'').toLowerCase().replace(/ё/g,'е').trim(),seen=0,mm;
+ if(TALK.ack&&TALK.ack.test(s.replace(/[\s,!?.…]+$/,'')))return !pending;
+ while(/[а-яa-z]/.test(s)){
+  mm=TALK.one.exec(s);if(mm){seen++;s=s.slice(mm[0].length);continue}
+  var fw=/^[\s,.!?…;:—-]*([а-яa-z]+)/.exec(s);if(fw&&TALK.fill&&TALK.fill.test(fw[1])){s=s.slice(fw[0].length);continue}
+  return false}
+ return seen>0;
+}
+function talkTurn(chat,m,ctx){
+ var h='';try{h=ctx.respond(m)||''}catch(e){h=''}
+ if(!h)return false;
+ NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
+ show(chat,slot,h,ctx);return true;
+}
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
 })();

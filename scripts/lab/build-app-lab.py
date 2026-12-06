@@ -52,6 +52,13 @@ if sample:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-measurements.js'), os.path.join(out, 'lab', 'sample-measurements.js'))
 if haiku:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'haiku-chat.js'), os.path.join(out, 'lab', 'haiku-chat.js'))
+    # в копии с Haiku придуманных диктовок шортката нет: в чате они мешали (Астамур 06.12.2026)
+    srv = os.path.join(out, 'lab', 'happy-lab-server.js')
+    t = open(srv, encoding='utf-8').read()
+    a, b = "(function(){var n=box.rows.length?1:4,", "if(!mi.lab){mi.on=1;"
+    assert t.count(a) == 1 and t.count(b) == 1, 'в поддельном сервере нет придуманных диктовок'
+    t = t.replace(a, "(function(){var n=0,").replace(b, "if(!mi.lab){mi.on=0;")
+    open(srv, 'w', encoding='utf-8').write(t)
 if badge:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'keyboard-badge.js'), os.path.join(out, 'lab', 'keyboard-badge.js'))
 
