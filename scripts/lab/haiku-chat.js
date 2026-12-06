@@ -41,10 +41,10 @@ async function token(){
  if(Date.now()<own.exp-60000)return own.at;
  try{own=await grant('refresh_token',{refresh_token:own.rt});return own.at}catch(e){own=null;return COPY_KEY}
 }
-function loginHTML(){return '<p>Haiku не видит входа в Meal в этом браузере. Войди здесь — это вход только для Haiku: он живёт, пока открыта страница, записи остаются в придуманном дневнике.</p>'+
+function loginHTML(){return '<p>Amurio не видит входа в Meal в этом браузере. Войди здесь — это вход только для Amurio: он живёт, пока открыта страница, записи остаются в придуманном дневнике.</p>'+
  '<form data-haiku-login><input class="happy-input" type="email" name="e" autocomplete="username" placeholder="Почта" required> '+
  '<input class="happy-input" type="password" name="p" autocomplete="current-password" placeholder="Пароль" required> '+
- '<div class="mbChips"><button type="submit" class="chip">Войти для Haiku</button></div></form>'+
+ '<div class="mbChips"><button type="submit" class="chip">Войти для Amurio</button></div></form>'+
  '<p class="mlHint">Входишь через Google? Тогда открой amurio.app/meal/ в этом браузере, войди и обнови эту страницу.</p>'}
 var NOTE=[],ADDED={}, lastQA=null, prev=null, pending=null, spent=0, count=0, asks={}, askSeq=0;
 function pad(n){return String(n).padStart(2,'0')}
@@ -81,10 +81,16 @@ function remove(id){var f=findItem(id);if(!f)return null;NOTE.push('Убрал: 
 function change(chat,c,t){
  var f=findItem(c.target);if(!f)return '<p>Не нашёл запись, которую надо поправить.</p>';
  var x=f.item,merged={product:c.product||nameOf(x),amount:c.amount!=null?c.amount:x.q,unit:c.amount!=null?c.unit:x.u,time:c.time||x.t||'',date:c.date||f.date};
+ /* сначала новое, потом убрать старое (06.12.2026, «да» Астамура): не записалось, бот спросил или сломался — старая запись остаётся */
+ var before=allIds(),h=write(chat,merged,t),after=allIds(),fresh=Object.keys(after).filter(function(id){return !before[id]});
+ if(!fresh.length)return '<p>«'+esc(nameOf(x))+'»'+(x.t?' в '+esc(x.t):'')+' пока оставил.</p>'+(plain(h)?h:'<p>Не нашёл «'+esc(merged.product)+'» в базе.</p>');
  remove(c.target);
- return '<p>Убрал «'+esc(nameOf(x))+'»'+(x.t?' из '+esc(x.t):'')+'.</p>'+write(chat,merged,t);
+ /* «Отменить» под новой записью возвращает и старую: кладём её в ту же запись бота как удалённую */
+ try{var S=chat.bot,cm=S&&S.commits&&S.commits.filter(function(k){return !k.undone&&(k.add||[]).some(function(a){return fresh.indexOf(a.item.id)>=0})}).pop();
+  if(cm){cm.del=(cm.del||[]).concat([{date:f.date,item:x}]);refresh()}}catch(e){}
+ return '<p>Убрал «'+esc(nameOf(x))+'»'+(x.t?' из '+esc(x.t):'')+'.</p>'+h;
 }
-function meta(j){return '<p class="mlHint">Haiku · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
+function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
 function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
 var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «/;
 var QUESTION={short_question:1,advice:1,records_question:1};
@@ -101,7 +107,7 @@ async function webTurn(chat,text,ctx,slot,at,t){
  if(j.http!==200||!j.answer){show(chat,slot,'<p>В базе ответа нет, и найти в интернете не получилось ('+esc(j.error||'нет связи')+').</p>',ctx);return}
  spent+=j.cost_usd||0;lastQA={ms:nowMs,text:text,answer:j.answer};
  show(chat,slot,'<p>'+esc(j.answer)+'</p>'+sourcesHTML(j.sources)+
-  '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'Ответ без источника: Haiku не искала, в базу знаний не берём, вопрос записан как пробел')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
+  '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'Ответ без источника: Amurio не искал, в базу знаний не берём, вопрос записан как пробел')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
   ' · поисков сегодня '+(j.used_today||0)+' из '+(j.limit||30)+(j.logged===false?' · в журнал не записалось':'')+'</p>',ctx);
 }
 /* журнал разговоров: что копия в итоге показала (текст ответа без кнопок и подписи) */
@@ -156,6 +162,7 @@ function unlockAudio(){   // iOS даёт играть звук только п�
 }
 function speakThen(text,next){
  if(!text){next&&next();return}
+ if(talk)stage('Отвечаю…');
  if(ttsMode()==='google'){googleSay(text,next);return}
  phoneSay(text,next);
 }
@@ -200,28 +207,83 @@ function phoneSay(text,next){
  var fin=function(){if(done)return;done=true;next&&next()};
  u.onstart=function(){started=true;heard=true};
  u.onend=fin;u.onerror=fin;setTimeout(fin,Math.min(20000,1500+text.length*90));   // iOS иногда не присылает onend
- setTimeout(function(){if(!started&&!heard&&talk)note('Не слышно голоса? Проверь беззвучный режим (переключатель сбоку iPhone) и громкость. Голос — это озвучка самого телефона, не Haiku.')},3000);
+ setTimeout(function(){if(!started&&!heard&&talk)note('Не слышно голоса? Проверь беззвучный режим (переключатель сбоку iPhone) и громкость. Голос — это озвучка самого телефона, не Amurio.')},3000);
  try{speechSynthesis.speak(u)}catch(e){fin()}
 }
 function note(t){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(t)+'</p>'});(CTX||DEF()).render()}
 var NOSR='Распознавание речи в этом окне недоступно. На iPhone открой amurio.app/try/meal-haiku/ в Safari (не с иконки на экране «Домой») и проверь, что включена Диктовка: Настройки → Основные → Клавиатура → Диктовка.';
+/* голосовой режим (06.12.2026, Астамур): микрофон сразу включает разговор; вместо поля — «Слушаю…» с часами, вместо стрелки — «Стоп» (body.rec из самого Meal) */
+var tT=null,t0=0;
+function stage(t){var s=document.querySelector('.mlRec span:not(.mlBars)');if(s)s.textContent=t}
+function recUI(on){
+ document.body.classList.toggle('rec',on);window.REC=on?1:null;clearInterval(tT);
+ if(on){t0=Date.now();stage('Слушаю…');var el=document.getElementById('mlRecT');
+  tT=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);if(el)el.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},1000)}
+}
 function setTalk(on,msg){
- talk=on;quiet=0;
+ talk=on;quiet=0;recUI(on);
  if(btn)btn.textContent=on?'Стоп':'Голосом';
- if(!on){try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}if(msg)note(msg)}
+ if(!on){try{rec&&rec.abort&&rec.abort()}catch(e){}micStop();rec=null;try{speechSynthesis.cancel()}catch(e){}try{AUD&&AUD.pause()}catch(e){}if(msg)note(msg)}
+}
+/* ── распознавание Google (06.12.2026, Астамур: «диктовку телефона убираем»): микрофон → 16 кГц → фраза до паузы → функция mode "stt".
+   Пока говорит голос — микрофон выключен (iOS при открытом микрофоне делает звук тише и слышит сам себя). */
+var STT=true,MIC=null;
+function micStop(){if(!MIC)return;try{MIC.proc.disconnect();MIC.src.disconnect()}catch(e){}try{MIC.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}MIC=null}
+function b64pcm(chunks,rate){
+ var n=0;chunks.forEach(function(c){n+=c.length});var all=new Float32Array(n),o=0;chunks.forEach(function(c){all.set(c,o);o+=c.length});
+ var step=rate/16000,len=Math.floor(n/step),buf=new Uint8Array(len*2);
+ for(var i=0;i<len;i++){var v=Math.max(-1,Math.min(1,all[Math.floor(i*step)]||0));var x=v<0?v*0x8000:v*0x7fff;x=x|0;buf[2*i]=x&255;buf[2*i+1]=(x>>8)&255}
+ var str='';for(var k=0;k<buf.length;k+=0x8000)str+=String.fromCharCode.apply(null,buf.subarray(k,k+0x8000));return btoa(str);
+}
+async function gListen(){
+ if(!talk||rec)return;
+ rec={stop:micStop};stage('Слушаю…');
+ var stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+ catch(e){rec=null;setTalk(false,'Нет доступа к микрофону: разреши его для amurio.app (Safari → значок «аА» в адресной строке → Настройки веб-сайта → Микрофон).');return}
+ if(!talk){stream.getTracks().forEach(function(t){t.stop()});rec=null;return}
+ var AC=window.AudioContext||window.webkitAudioContext;if(!window.__hac)window.__hac=new AC();var ac=window.__hac;try{ac.resume()}catch(e){}
+ var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),chunks=[],pre=[],spoke=false,lastV=Date.now(),start=Date.now(),done=false,floor=0.008;
+ MIC={stream:stream,src:src,proc:proc};
+ var finish=async function(heardSpeech){
+  if(done)return;done=true;micStop();rec=null;if(!talk)return;
+  if(!heardSpeech){if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else gListen();return}
+  stage('Распознаю…');
+  var at=await token(),j={};
+  try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify({mode:'stt',text:'stt',audio:b64pcm(chunks,ac.sampleRate),now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}
+  if(!talk)return;
+  if(j.error==='no_stt_key'||(j.error==='stt'&&j.status===403)){STT=false;if(SR){listen();return}setTalk(false,NOSR);return}
+  if(j.error){setTalk(false,'Распознавание не ответило ('+(j.error==='stt_limit'?'дневной предел 30 минут':esc(String(j.error)))+').');return}
+  var t=String(j.text||'').trim();
+  if(!t){speakThen('Не расслышал. Повтори?',gListen);return}
+  heardText(t);
+ };
+ proc.onaudioprocess=function(e){
+  if(done)return;var d=e.inputBuffer.getChannelData(0),sum=0;for(var i=0;i<d.length;i++)sum+=d[i]*d[i];var rms=Math.sqrt(sum/d.length),now=Date.now();
+  var c=new Float32Array(d);
+  if(!spoke){pre.push(c);if(pre.length>3)pre.shift();if(rms>Math.max(0.02,floor*3)){spoke=true;chunks=pre.slice();lastV=now}else floor=floor*0.95+rms*0.05;if(now-start>7000)finish(false);return}
+  chunks.push(c);if(rms>Math.max(0.015,floor*2.2))lastV=now;
+  if(now-lastV>1100||now-start>14000)finish(true);
+ };
+ src.connect(proc);proc.connect(ac.destination);
+}
+function heardText(t){
+ quiet=0;
+ if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){setTalk(false);return}
+ if(voiceCmd(t))return;
+ stage('Думаю…');
+ var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
+ CTX=CTX||DEF();
+ if(isTalk(t)&&talkTurn(chat,m,CTX))return;   // «привет», «спасибо» голосом — тоже правилами, как текстом
+ turn(chat,t,CTX,m);
 }
 function listen(){
  if(!talk||rec)return;
+ if(STT&&navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){gListen();return}
  if(!SR){setTalk(false,NOSR);return}
  var r=new SR(),got=false;rec=r;r.lang='ru-RU';r.interimResults=false;r.maxAlternatives=1;
- if(btn)btn.textContent='Слушаю… Стоп';
+ stage('Слушаю…');
  r.onresult=function(e){
-  var t=String(e.results[0][0].transcript||'').trim();if(!t)return;got=true;quiet=0;
-  if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){rec=null;setTalk(false,'Разговор голосом выключен.');return}
-  if(voiceCmd(t)){rec=null;return}
-  if(btn)btn.textContent='Стоп';
-  var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
-  CTX=CTX||DEF();turn(chat,t,CTX,m);
+  var t=String(e.results[0][0].transcript||'').trim();if(!t)return;got=true;rec=null;heardText(t);
  };
  r.onerror=function(e){var c=e&&e.error;
   if(c==='not-allowed')setTalk(false,'Нет доступа к микрофону: разреши его для amurio.app (Safari → значок «аА» в адресной строке → Настройки веб-сайта → Микрофон).');
@@ -244,30 +306,35 @@ function voiceCmd(t){
 }
 function DEF(){return {render:renderChat,respond:respond}}
 /* начать разговор — только прямо из нажатия: iOS разрешает голос и микрофон лишь от касания */
+var told=false;
 function startTalk(){
- if(talk){setTalk(false,'Разговор голосом выключен.');return}
+ if(talk){setTalk(false);return}
  CTX=CTX||DEF();
- if(!SR){note(NOSR);return}
- setTalk(true);unlockAudio();
- note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить. '+voiceNote());
+ if(!SR&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){note(NOSR);return}
+ setTalk(true);try{var AC=window.AudioContext||window.webkitAudioContext;if(!window.__hac)window.__hac=new AC();window.__hac.resume()}catch(e){}unlockAudio();
+ if(!told){told=true;note('Говори — отвечу вслух и снова послушаю. «Хватит» или квадрат справа — выключить.')}
  if(ttsMode()==='google')googleSay('Да, слушаю.',listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
  else phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
 }
 function addButton(){
- var clear=document.getElementById('chatClear');if(!clear||btn)return;
- btn=document.createElement('button');btn.type='button';btn.className='mini';btn.id='haikuTalk';btn.textContent='Голосом';
- btn.addEventListener('click',startTalk);
- clear.insertAdjacentElement('afterend',btn);
+ var clear=document.getElementById('chatClear');if(!clear||vbtn)return;
  vbtn=document.createElement('button');vbtn.type='button';vbtn.className='mini';vbtn.id='haikuVoice';setTts(ttsMode());
  vbtn.addEventListener('click',function(){var m=ttsMode()==='google'?'phone':'google';setTts(m);unlockAudio();if(m==='google')preloadVoice();note(m==='google'?'Ответы читает голос Google.':'Ответы читает голос телефона.')});
- btn.insertAdjacentElement('afterend',vbtn);
+ clear.insertAdjacentElement('afterend',vbtn);
  /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
- if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(window.MealBot&&MealBot.on&&MealBot.on()&&D&&D.kind==='meal')startTalk();else orig()}}
+ var haiku=function(){return window.MealBot&&MealBot.on&&MealBot.on()};
+ if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(haiku()&&D&&D.kind==='meal'){if(!talk)startTalk()}else orig()}}
+ /* «Стоп» на месте стрелки: Meal зовёт stopRec, когда REC задан */
+ if(typeof window.stopRec==='function'){var os=window.stopRec;window.stopRec=function(){if(talk)setTalk(false);else os()}}
+ /* микрофон при закрытом чате: открыть чат сразу в голосовом режиме, без клавиатуры */
+ if(typeof window.openChat==='function'){var oc=window.openChat;window.openChat=function(mode,kind){
+  if(mode==='voice'&&haiku()&&(kind||'meal')==='meal'){oc(null,kind);if(!talk)startTalk();return}
+  return oc(mode,kind)}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
 setTimeout(preloadVoice,3000);
 async function turn(chat,text,ctx,m){
- var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Haiku думает'};
+ var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};
  chat.msgs.push(slot);chat.busy++;ctx.render();
  var at=await token();
  if(!at){waiting={text:text,m:m};show(chat,slot,loginHTML(),ctx);return}
@@ -278,7 +345,7 @@ async function turn(chat,text,ctx,m){
  try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
  if(j.http===401){own=null;waiting={text:text,m:m};show(chat,slot,'<p>Сервер не пустил этот вход.</p>'+loginHTML(),ctx);return}
- if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
+ if(j.http!==200||!j.result){show(chat,slot,'<p>Amurio не ответил ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
  pending=null;prev={ms:nowMs,text:text};count++;spent+=j.cost_usd||0;
  NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
  var res=j.result,h='',ask=null,wrote=false;
@@ -312,10 +379,10 @@ document.addEventListener('submit',async function(e){
  e.preventDefault();e.stopPropagation();
  var b=f.querySelector('button');b.disabled=true;b.textContent='Вхожу…';
  try{own=await grant('password',{email:f.e.value.trim(),password:f.p.value})}
- catch(err){b.disabled=false;b.textContent='Войти для Haiku';
+ catch(err){b.disabled=false;b.textContent='Войти для Amurio';
   var n=f.querySelector('.mlHint')||f.appendChild(Object.assign(document.createElement('p'),{className:'mlHint'}));n.textContent=err.message;return}
  f.p.value='';
- var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Haiku на связи.</p>'});preloadVoice();
+ var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Amurio на связи.</p>'});preloadVoice();
  CTX=CTX||DEF();CTX.render();
  if(waiting){var w=waiting;waiting=null;turn(chat,w.text,CTX,w.m)}
 },true);

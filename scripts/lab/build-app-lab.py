@@ -37,7 +37,7 @@ badge = '--keyboard-badge' in sys.argv[4:]
 trial = '--site-trial' in sys.argv[4:]
 haiku = '--haiku' in sys.argv[4:]
 assert not haiku or (trial and app == 'meal'), '--haiku — только для Meal и вместе с --site-trial'
-LABEL = ' Haiku' if haiku else ' проба'
+LABEL = ' Amurio' if haiku else ' проба'
 assert app in NAMES, 'приложение: day, meal или sport'
 repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 folder = json.load(open(os.path.join(src, 'shared', 'apps.json'), encoding='utf-8'))[app]['entry'].split('/')[0]
