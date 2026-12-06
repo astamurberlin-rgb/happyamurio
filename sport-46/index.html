@@ -207,6 +207,7 @@
   --happy-space-20:20px;
   --happy-space-sheet-sub:4px;
   --happy-space-sheet-content:18px;
+  --happy-space-sheet-title:14px;
   --happy-space-sheet-buttons:10px;
   --happy-space-sheet-bottom:28px;
   --happy-space-drum-cols:12px;
@@ -3222,6 +3223,12 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* §27 Просмотр листа: подходы только для чтения (Астамур 04.12.2026) */
 .wf-plan-body.wf-plan-view *{pointer-events:none!important;-webkit-user-select:none;user-select:none}
 .wf-plan-body.wf-plan-view input{caret-color:transparent}
+
+/* Лист тренировки — отступы по дизайн-системе (Астамур 06.12.2026): от шапки (значок и название) до «Упражнения» — 14, как содержимое листа без подзаголовка;
+   строка «Упражнения / Редактировать» высотой с текст (нажимаемая зона «Редактировать» 44 остаётся — выходит за строку); до первой карточки — 10, как между карточками Sport. */
+.wf-detail-heading:has(~.wf-plan){margin-bottom:var(--happy-space-sheet-title)}
+.wf-plan>.wf-plan-title{margin:0;min-height:0;align-items:center}
+.wf-plan>.wf-plan-title .wf-plan-edit{margin-block:calc((var(--happy-type-section-title-size) * 1.25 - var(--happy-size-pill)) / 2)}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
