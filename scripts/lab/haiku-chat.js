@@ -67,27 +67,38 @@ function num(v){return String(v).replace('.',',')}
 function phraseOf(c){return [c.product,c.amount!=null?num(c.amount)+(c.unit?' '+c.unit:''):'',c.time?'в '+c.time:''].filter(Boolean).join(' ')}
 function refresh(){try{save()}catch(e){}try{renderDay()}catch(e){}}
 /* строку разбора записывает бот приложения: как фразу, на нужный день */
-function write(chat,c,t){
+function write(chat,c,t,result){
  var today=t.slice(0,10);
  if(!c.time&&(!c.date||c.date===today))c=Object.assign({},c,{time:t.slice(11,16)});   // время не названо — время фразы (иначе бот приложения ставит время приёма)
  var before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};
  if(c.date&&c.date!==today)m.at=new Date(c.date+'T12:00:00');
- var h='';try{h=MealBot.feed(chat,m)||''}catch(e){h='<p>Не получилось записать «'+esc(m.text)+'».</p>'}
- var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
-  var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
+ var h='';try{h=MealBot.feed(chat,m)||'';if(result)result.ok=true}catch(e){h='<p>Не получилось записать «'+esc(m.text)+'».</p>'}
+ var after=allIds(),ids=Object.keys(after).filter(function(id){return !before[id]});
+ if(result)result.ids=ids;
+ ids.forEach(function(id){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
+  var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))});
  return h;
 }
 function remove(id){var f=findItem(id);if(!f)return null;NOTE.push('Убрал: '+nameOf(f.item)+(f.item.t?' из '+f.item.t:''));DB.days[f.date].items=DB.days[f.date].items.filter(function(x){return x.id!==id});refresh();return f}
 function change(chat,c,t){
  var f=findItem(c.target);if(!f)return '<p>Не нашёл запись, которую надо поправить.</p>';
  var x=f.item,merged={product:c.product||nameOf(x),amount:c.amount!=null?c.amount:x.q,unit:c.amount!=null?c.unit:x.u,time:c.time||x.t||'',date:c.date||f.date};
- /* сначала новое, потом убрать старое (06.12.2026, «да» Астамура): не записалось, бот спросил или сломался — старая запись остаётся */
- var before=allIds(),h=write(chat,merged,t),after=allIds(),fresh=Object.keys(after).filter(function(id){return !before[id]});
- if(!fresh.length)return '<p>«'+esc(nameOf(x))+'»'+(x.t?' в '+esc(x.t):'')+' пока оставил.</p>'+(plain(h)?h:'<p>Не нашёл «'+esc(merged.product)+'» в базе.</p>');
+ /* Не отдаём исправление в чужой незаконченный диалог: он может записать другой продукт. */
+ var S=chat.bot;
+ if(S&&((S.pend||[]).length||S.ask||S.offer||S.steps))return '<p>Сначала закончи или отмени предыдущий вопрос. Исходную запись оставил.</p>';
+ var prev=(S&&S.commits||[]).slice(),result={},h=write(chat,merged,t,result);S=chat.bot;
+ var fresh=(S&&S.commits||[]).filter(function(cm){return prev.indexOf(cm)<0}),cm=fresh.length===1?fresh[0]:null;
+ /* Новый ID сам по себе не доказывает успешную запись: исключение, частичный ответ, незакрытый вопрос, иной день или нет commit. */
+ if(!result.ok||!cm||cm.undone||!result.ids.length||!cm.add||cm.add.length!==result.ids.length||
+    !cm.add.every(function(a){return a.date===merged.date&&result.ids.indexOf(a.item.id)>=0})||
+    (S.pend||[]).length||S.ask||S.offer||S.steps||/В базе нет:|не записал|не получилось записать/i.test(h)){
+  var msg='Исходную запись оставил. Замена не завершена.';
+  if(result.ids&&result.ids.length)msg+=' Часть новых записей появилась — проверь дневник перед повтором.';
+  NOTE.push(msg);return '<p>'+esc(msg)+'</p>'+h;
+ }
+ /* Штатная отмена Meal удалит новую запись и вернёт прежнюю со всеми полями и датой. */
+ cm.del=(cm.del||[]).concat([f]);cm.msg='Отменил замену. Прежнюю запись вернул.';
  remove(c.target);
- /* «Отменить» под новой записью возвращает и старую: кладём её в ту же запись бота как удалённую */
- try{var S=chat.bot,cm=S&&S.commits&&S.commits.filter(function(k){return !k.undone&&(k.add||[]).some(function(a){return fresh.indexOf(a.item.id)>=0})}).pop();
-  if(cm){cm.del=(cm.del||[]).concat([{date:f.date,item:x}]);refresh()}}catch(e){}
  return '<p>Убрал «'+esc(nameOf(x))+'»'+(x.t?' из '+esc(x.t):'')+'.</p>'+h;
 }
 function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
