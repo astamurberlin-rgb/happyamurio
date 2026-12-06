@@ -364,7 +364,9 @@ async function turn(chat,text,ctx,m){
   else if(c.op==='change'){h+=change(chat,c,t);wrote=true}
   else if(c.op==='delete'){var f=remove(c.target);if(f){h+='<p>Удалил «'+esc(nameOf(f.item))+'».</p>';wrote=true}}
  });
- if(res.reply&&!(ask&&res.reply===ask.question)&&!wrote)h+='<p>'+esc(res.reply)+'</p>';
+ /* ответ — начало вопроса («Какие орешки?» при вопросе «Какие орешки? Это миндаль?») — не повторяем */
+ var sameQ=function(a,q){a=plain(a).toLowerCase().replace(/[\s.!?…]+$/,'');q=plain(q).toLowerCase();return !!a&&q.indexOf(a)===0};
+ if(res.reply&&!(ask&&sameQ(res.reply,ask.question))&&!wrote)h+='<p>'+esc(res.reply)+'</p>';
  if(ask){
   var key='a'+(++askSeq);asks[key]=ask;
   h+='<p>'+esc(ask.question)+'</p>'+(ask.options&&ask.options.length?buttons(ask.options,key):'');
@@ -424,5 +426,23 @@ function talkTurn(chat,m,ctx){
  NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,h,ctx);return true;
 }
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
+/* сначала правила бота (06.12.2026, «да» Астамура): фразу, которую правила записывают целиком и без вопроса, пишут они — бесплатно и по каталогам
+   приложения («орешки со сгущёнкой» → «Орешки с варёной сгущёнкой»). Ждёт ответа вопрос правил — отвечают они же. Haiku — только для остального. */
+function rulesOwn(chat,m){
+ if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
+ var S=MealBot.state(chat);if(S.ask||(S.pend&&S.pend.length))return true;
+ var r=null;try{r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){r=null}
+ return !!(r&&r.clean&&r.n>0&&!r.miss);   // всё понято: есть запись, нет вопроса и нет «В базе нет: …»
+}
+function rulesTurn(chat,m,ctx){
+ var t=localNow(),today=t.slice(0,10),before=allIds(),h='';
+ NOTE=[];try{h=ctx.respond(m)||''}catch(e){h=''}
+ if(!h)return false;
+ var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
+  var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
+ prev={ms:Date.parse(t+'Z'),text:m.text};
+ var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
+ show(chat,slot,h+'<p class="mlHint">Правила бота · без Haiku · $0</p>',ctx);return true;
+}
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
 })();
