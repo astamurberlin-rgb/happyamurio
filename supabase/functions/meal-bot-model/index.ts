@@ -46,7 +46,7 @@ const WEB_SYSTEM = `Ты помощник приложения Happy Meal: ед�
 // batch — дежурные фразы разом для копии.
 const TTS_MAX = 400;
 const TTS_PER_DAY = 30000;
-const TTS_VOICES = new Set(["Aoede", "Kore", "Leda", "Charon", "Puck", "Orus"]);
+const TTS_VOICES = new Set(["Aoede", "Kore", "Leda", "Charon", "Puck", "Orus", "Wavenet-B"]);
 const DAYS = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
 
 function headers(origin: string | null) {
@@ -233,7 +233,7 @@ async function say(gkey: string, text: string, voice: string): Promise<{ audio?:
   try {
     r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(gkey)}`, {
       method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ input: { text }, voice: { languageCode: "ru-RU", name: `ru-RU-Chirp3-HD-${voice}` }, audioConfig: { audioEncoding: "MP3" } }),
+      body: JSON.stringify({ input: { text }, voice: { languageCode: "ru-RU", name: voice === "Wavenet-B" ? "ru-RU-Wavenet-B" : `ru-RU-Chirp3-HD-${voice}` }, audioConfig: { audioEncoding: "MP3" } }),
       signal: AbortSignal.timeout(15000),
     });
   } catch { return { err: { error: "tts_unreachable", s: 502 } }; }

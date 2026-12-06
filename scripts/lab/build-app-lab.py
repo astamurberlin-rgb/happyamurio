@@ -28,7 +28,8 @@
 
 — Claude · 17.11.2026
 """
-import json, os, re, shutil, sys
+import base64, json, os, re, shutil, sys
+from pathlib import Path
 
 NAMES = {'day': 'Day', 'meal': 'Meal', 'sport': 'Sport'}
 app, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -52,6 +53,14 @@ if sample:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-measurements.js'), os.path.join(out, 'lab', 'sample-measurements.js'))
 if haiku:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'haiku-chat.js'), os.path.join(out, 'lab', 'haiku-chat.js'))
+    # Файлы заранее подготовлены. Сборка не обращается к сервису озвучки.
+    pack = {}
+    for voice in ('Charon', 'Wavenet-B'):
+        source = Path(repo, 'scripts/lab/voice-clips', voice)
+        pack[voice] = {clip.stem: base64.b64encode(clip.read_bytes()).decode('ascii')
+                       for clip in sorted(source.glob('*.mp3'))}
+    Path(out, 'lab/haiku-voice-pack.js').write_text(
+        'window.HaikuVoiceClips=' + json.dumps(pack, separators=(',', ':')) + ';\n', encoding='utf-8')
     # в копии с Haiku придуманных диктовок шортката нет: в чате они мешали (Астамур 06.12.2026)
     srv = os.path.join(out, 'lab', 'happy-lab-server.js')
     t = open(srv, encoding='utf-8').read()
@@ -70,11 +79,14 @@ assert s.count(tag) == 1, 'в странице нет поддельного с�
 s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script>'
               + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
-              + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else ''))
+              + ('\n<script src="../lab/haiku-voice-pack.js" defer></script>\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else ''))
 if haiku:
     hook = '  botSay(respond(m),420);\n}'
     assert s.count(hook) == 1, 'в чате Meal нет места для Haiku'
     s = s.replace(hook, "  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // пробная копия: фраза идёт к Haiku (lab/haiku-chat.js)\n" + hook)
+    wait_hook = 'chat.busy--;pending.html=respond(m);renderChat();'
+    assert s.count(wait_hook) == 1, 'в чате Meal нет обработки загрузки каталогов'
+    s = s.replace(wait_hook, "chat.busy--;\n      if(window.HaikuChat&&chat.kind==='meal'&&MealBot.on()){\n        chat.msgs.splice(chat.msgs.indexOf(pending),1);\n        HaikuChat.take(chat,m,{render:renderChat,respond:respond});return;\n      }\n      pending.html=respond(m);renderChat();")
 if trial:
     # Значок на экране «Домой» у пробной копии создаётся так же, как у настоящего приложения: с описанием приложения
     # (manifest) и иконками — лаборатория для claude.ai их не берёт. Название своё, чтобы значки не путались.

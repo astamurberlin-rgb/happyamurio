@@ -1,6 +1,6 @@
 /* Пробная копия Meal с Haiku в чате (scripts/lab/build-app-lab.py --site-trial --haiku). Только в пробной копии, в выпуски не попадает.
  *
- * Кнопка «Отправить» в чате еды идёт не к правилам, а к языковой модели: фраза → функция meal-bot-model (Haiku 5.5) → разбор.
+ * Микрофон и ввод текста используют один обработчик. Дежурные реплики берутся из словаря Meal, остальные разбирает meal-bot-model.
  * Модель в дневник сама не пишет: каждую строку разбора («гречка 150 г в 13:10») записывает бот приложения — так же, как
  * диктовку шортката, с поиском по каталогам Meal. Дневник — придуманный аккаунт пробной копии.
  *
@@ -16,7 +16,7 @@
  *
  * Разговор голосом (05.12.2026, просьба Астамура): кнопка «Голосом» в шапке чата — слушает фразу (распознавание речи
  * телефона), отправляет, читает ответ встроенным голосом телефона и снова слушает. «Хватит» или «стоп», кнопка «Стоп»
- * или две паузы подряд без слов — разговор выключается. Голос и распознавание бесплатные, платится только Haiku.
+ * или две паузы подряд без слов — разговор выключается. Готовые MP3 играют со страницы. Для произвольной озвучки Google используется сервер.
  * — Claude · 05.12.2026 */
 (function(){
 'use strict';
@@ -105,10 +105,10 @@ async function webTurn(chat,text,ctx,slot,at,t){
   ' · поисков сегодня '+(j.used_today||0)+' из '+(j.limit||30)+(j.logged===false?' · в журнал не записалось':'')+'</p>',ctx);
 }
 /* журнал разговоров: что копия в итоге показала (текст ответа без кнопок и подписи) */
-function outcome(tr,html){
+function outcome(tr,html,notes){
  var d=document.createElement('div');d.innerHTML=html;
  d.querySelectorAll('.mlHint,button,form').forEach(function(x){x.remove()});
- var t=(NOTE.length?NOTE.join('; ')+(plain(d.innerHTML)?' · ':''):'')+plain(d.innerHTML);NOTE=[];
+ var t=(notes.length?notes.join('; ')+(plain(d.innerHTML)?' · ':''):'')+plain(d.innerHTML);
  t=t.slice(0,1200)||'(пусто)';
  try{pass.fetch(FN,{method:'POST',headers:hdr(tr.at),
   body:JSON.stringify({mode:'outcome',id:tr.id,text:t,now:localNow()})}).catch(function(){})}catch(e){}
@@ -117,18 +117,22 @@ function show(chat,slot,html,ctx){
  chat.busy--;
  var i=chat.msgs.indexOf(slot);if(i<0)return;
  chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};
- var say=NOTE.length?NOTE.join('. ').replace(/ в \d\d:\d\d/g,'')+'.':'';
- if(slot.turn)outcome(slot.turn,html);
+ if(slot.turn)outcome(slot.turn,html,slot.notes||[]);
  if(chat===D)ctx.render();
- if(talk)speakThen(say&&!/<button|data-haiku-ask/.test(html)?say:spoken(html),listen);
+ if(talk&&chat===D){
+  var reply=spoken(html);
+  speakThen(slot.speech||(claimsConfirmation(reply)?'Проверь запись в дневнике.':reply),listen);
+ }
 }
 /* ── разговор голосом ── */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition, talk=false, rec=null, quiet=0, btn=null;
+function claimsConfirmation(text){
+ return /(?:^|[.!?]\s*)(?:(?:да|готово)[,.!]?\s+)?(?:я\s+)?(?:записан[оаы]?|записал[аи]?|сохранено|сохранил[аи]?|добавлено|добавил[аи]?)(?=$|[^а-яё])/i.test(String(text||'').trim());
+}
 function spoken(html){
  var d=document.createElement('div');d.innerHTML=html;
  d.querySelectorAll('.mlHint,.mbChips,button').forEach(function(x){x.remove()});
  var t=plain(d.innerHTML);
- if(!t&&/data-food-receipt/.test(html))t='Записал.';
  return t.slice(0,320);
 }
 var heard=false;   // голос телефона хоть раз зазвучал (onstart) — иначе подскажем про беззвучный режим
@@ -141,15 +145,19 @@ function ruVoice(){
  return v.slice().sort(function(a,b){return voiceRank(b)-voiceRank(a)})[0]||null;
 }
 function voiceNote(){
- var v=ruVoices(),cur=ruVoice();
- if(!v.length)return 'Русского голоса в этом браузере нет.';
- if(ttsMode()==='google')return 'Читает голос Google (Chirp 3 HD). «Голос телефона» — переключить.';
- return 'Голос телефона: '+(cur?cur.name:'?')+(v.length>1?'; «другой голос» — сменить':'')+'. «Голос Google» — сравнить.';
+ if(ttsMode()==='google')return 'Голос Amurio — '+googleVoice()+'.';
+ var cur=ruVoice();
+ return cur?'Голос телефона — '+cur.name+'.':'Используется голос телефона.';
 }
 if(window.speechSynthesis&&'onvoiceschanged' in speechSynthesis)try{speechSynthesis.addEventListener('voiceschanged',function(){})}catch(e){}
 /* кто читает вслух: голос телефона (бесплатно) или Google Chirp 3 HD через функцию (ключ только на сервере) */
 function ttsMode(){try{return localStorage.getItem('meal-haiku-tts')==='phone'?'phone':'google'}catch(e){return 'google'}}   // по умолчанию Google (Астамур 06.12: «намного лучше» голоса телефона); копия без памяти браузера — иначе выбор терялся бы при каждой загрузке
-function setTts(m){try{localStorage.setItem('meal-haiku-tts',m)}catch(e){}if(vbtn)vbtn.textContent=m==='google'?'Голос: Google':'Голос: телефон'}
+var voices=['Charon','Wavenet-B'];
+function googleVoice(){try{return localStorage.getItem('meal-haiku-google-voice')==='Wavenet-B'?'Wavenet-B':'Charon'}catch(e){return 'Charon'}}
+function setTts(m,voice){
+ try{localStorage.setItem('meal-haiku-tts',m);if(voice)localStorage.setItem('meal-haiku-google-voice',voice)}catch(e){}
+ if(vbtn)vbtn.textContent='Голос: '+(m==='phone'?'телефон':googleVoice());
+}
 var AUD=null,gWarn=false,vbtn=null;
 function unlockAudio(){   // iOS даёт играть звук только после касания: заводим один плеер прямо в нажатии
  try{if(!AUD){AUD=new Audio();AUD.preload='auto'}AUD.muted=true;AUD.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';var p=AUD.play();if(p&&p.catch)p.catch(function(){})}catch(e){}
@@ -159,39 +167,55 @@ function speakThen(text,next){
  if(ttsMode()==='google'){googleSay(text,next);return}
  phoneSay(text,next);
 }
-var SAID={};
-/* дежурные фразы (06.12.2026, «да» Астамура): разом с сервера при входе, дальше звучат сразу. Сервер берёт их из своего кэша — к Google они идут один раз */
-var preloaded=false;
-function dutyPhrases(){
- var out=['Да, слушаю.','Слушаю.','Записал.','Ничего не записал.','Не разобрал. Повтори, что съел?','Жду'];
- var T=((window.HappyMealSpeechData||{}).small_talk)||null;
- if(T&&T.groups){T.groups.forEach(function(g){if(g.reply){out.push(g.reply);if(g.ask&&T.ask)out.push(g.reply+' '+T.ask)}});if(T.ask)out.push(T.ask);if(T.ack&&T.ack.reply)out.push(T.ack.reply)}
- return out.filter(function(x,i,a){return x&&a.indexOf(x)===i}).slice(0,60);
+// В пакет попадают только готовые MP3. Один и тот же файл служит для ответа и пробы голоса.
+var SAID=new Map(), savedReply='Записано.', listenReply='Да, слушаю.';
+function clipId(text){
+ if(text===listenReply)return 'listen';
+ if(text===savedReply)return 'saved';
+ var t=(window.HappyMealSpeechData||{}).small_talk;
+ if(!t)return '';
+ if(text===t.ask)return 'ask';
+ if(t.ack&&text===t.ack.reply)return 'ack';
+ var group=t.groups.find(function(g){return ['greet','thanks','bye','how'].includes(g.id)&&text===g.reply+(g.ask?' '+t.ask:'')});
+ return group?group.id:'';
 }
-async function preloadVoice(){
- if(preloaded||ttsMode()!=='google')return;
- var at=await token();if(!at)return;
- preloaded=true;
- try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),
-   body:JSON.stringify({mode:'tts',text:'batch',batch:dutyPhrases(),voice:'Aoede',now:localNow()})});
-  var j=await r.json().catch(function(){return {}});
-  if(j.audios)for(var k in j.audios)SAID[k]=j.audios[k];else preloaded=false}catch(e){preloaded=false}
+function packed(voice,id){return ((window.HaikuVoiceClips||{})[voice]||{})[id]||''}
+var playback=0,playTimer,packWarn=false;
+function stopAudio(){
+ playback++;clearTimeout(playTimer);
+ if(AUD){AUD.onended=AUD.onerror=null;AUD.pause()}
+}
+function playMp3(base64,next,failed){
+ stopAudio();var run=playback;
+ function end(cb){if(playback!==run)return;stopAudio();if(cb)cb()}
+ if(!AUD)AUD=new Audio();
+ AUD.muted=false;AUD.onended=function(){end(next)};AUD.onerror=function(){end(failed)};
+ AUD.src='data:audio/mpeg;base64,'+base64;
+ playTimer=setTimeout(function(){end(next)},30000);
+ try{var play=AUD.play();if(play)play.catch(function(){end(failed)})}catch(e){end(failed)}
 }
 async function googleSay(text,next){
- var done=false,fin=function(){if(done)return;done=true;next&&next()};
- var at=await token(),j={};
- if(SAID[text])j={audio:SAID[text]};   // короткие повторяющиеся фразы («Да, слушаю.») — один раз с сервера
- else if(at){try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),
-   body:JSON.stringify({mode:'tts',text:text,voice:'Aoede',now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}}
- else j={error:'нет входа'};
- if(j.audio&&text.length<=40)SAID[text]=j.audio;
- if(!j.audio){
-  if(!gWarn){gWarn=true;note('Голос Google не ответил ('+(j.error==='no_tts_key'?'ключ Google ещё не подключён':j.error==='tts_limit'?'дневной предел 30 000 знаков':esc(String(j.error||'ошибка')))+'). Читаю голосом телефона.')}
-  phoneSay(text,next);return;
+ var voice=googleVoice(),id=clipId(text),key=voice+'|'+text;
+ var audio=packed(voice,id)||SAID.get(key);
+ function phone(){phoneSay(text,next)}
+ if(id&&!audio){
+  if(!packWarn){packWarn=true;note('Для этой реплики пока используется голос телефона.')}
+  phone();return;
  }
- try{if(!AUD)AUD=new Audio();AUD.muted=false;AUD.onended=fin;AUD.onerror=fin;AUD.src='data:audio/mpeg;base64,'+j.audio;
-  setTimeout(fin,Math.min(30000,3000+text.length*120));
-  var p=AUD.play();if(p&&p.catch)p.catch(function(){phoneSay(text,next);done=true})}catch(e){phoneSay(text,next)}
+ var run=playback;
+ if(!audio){
+  try{
+   var at=await token();
+   var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify({mode:'tts',text:text,voice:voice,now:localNow()})});
+   var j=await r.json();
+   if(j.voice===voice)audio=j.audio;
+   if(audio&&text.length<=40)SAID.set(key,audio);
+  }catch(e){}
+ }
+ if(run!==playback)return;
+ if(audio){playMp3(audio,next,phone);return}
+ if(!gWarn){gWarn=true;note('Голос Google недоступен. Читаю голосом телефона.')}
+ phone();
 }
 function phoneSay(text,next){
  if(!window.speechSynthesis){next&&next();return}
@@ -206,40 +230,44 @@ function phoneSay(text,next){
 function note(t){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(t)+'</p>'});(CTX||DEF()).render()}
 var NOSR='Распознавание речи в этом окне недоступно. На iPhone открой amurio.app/try/meal-haiku/ в Safari (не с иконки на экране «Домой») и проверь, что включена Диктовка: Настройки → Основные → Клавиатура → Диктовка.';
 function setTalk(on,msg){
- talk=on;quiet=0;
+ talk=on;quiet=0;resumeListening=false;
  if(btn)btn.textContent=on?'Стоп':'Голосом';
- if(!on){try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}if(msg)note(msg)}
+ if(!on){stopAudio();try{rec&&rec.abort()}catch(e){}rec=null;try{speechSynthesis.cancel()}catch(e){}if(msg)note(msg)}
 }
+var resumeListening=false;
 function listen(){
- if(!talk||rec)return;
+ if(!talk)return;
+ if(rec){resumeListening=true;return}
+ resumeListening=false;
  if(!SR){setTalk(false,NOSR);return}
  var r=new SR(),got=false;rec=r;r.lang='ru-RU';r.interimResults=false;r.maxAlternatives=1;
  if(btn)btn.textContent='Слушаю… Стоп';
  r.onresult=function(e){
   var t=String(e.results[0][0].transcript||'').trim();if(!t)return;got=true;quiet=0;
-  if(/^(хватит|стоп|выключи|закончим)(?=$|[\s,.!?])/i.test(t)){rec=null;setTalk(false,'Разговор голосом выключен.');return}
-  if(voiceCmd(t)){rec=null;return}
+  if(/^(хватит|стоп|выключи|закончим)[.!?…]*$/i.test(t)){rec=null;setTalk(false,'Разговор голосом выключен.');return}
   if(btn)btn.textContent='Стоп';
   var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
-  CTX=CTX||DEF();turn(chat,t,CTX,m);
+  CTX=CTX||DEF();dispatch(chat,m,CTX);
  };
  r.onerror=function(e){var c=e&&e.error;
   if(c==='not-allowed')setTalk(false,'Нет доступа к микрофону: разреши его для amurio.app (Safari → значок «аА» в адресной строке → Настройки веб-сайта → Микрофон).');
   else if(c==='service-not-allowed')setTalk(false,NOSR);
   else if(c==='audio-capture')setTalk(false,'Микрофон занят или не найден.')};
- r.onend=function(){rec=null;if(!talk||got)return;if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else listen()};
+ r.onend=function(){if(rec!==r)return;rec=null;if(!talk)return;if(got){if(resumeListening){resumeListening=false;listen()}return}if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else listen()};
  try{r.start()}catch(e){rec=null;setTalk(false,'Не получилось включить микрофон.')}
 }
 /* команды голоса — и голосом, и текстом в чате */
 function voiceCmd(t){
  var next=talk?listen:null;
- if(/голос[а-яё]*\s+(гугл|google)|(гугл|google)[а-яё]*\s+голос/i.test(t)){setTts('google');note('Читаю голосом Google.');speakThen('Теперь так звучит голос Google.',next);return true}
- if(/голос[а-яё]*\s+телефона|телефонн[а-яё]*\s+голос/i.test(t)){setTts('phone');note('Читаю голосом телефона.');speakThen('Теперь так звучит голос телефона.',next);return true}
- if(/(друг[а-яё]*|смени[а-яё]*|поменя[а-яё]*)\s+голос/i.test(t)){
-  if(ttsMode()==='google')setTts('phone');
-  var vs=ruVoices(),c=ruVoice(),k=vs.indexOf(c),nx=vs[(k+1)%Math.max(vs.length,1)];
-  if(nx)try{localStorage.setItem('meal-haiku-voice',nx.name)}catch(e){}
-  note(voiceNote());speakThen('Так звучит этот голос.',next);return true}
+ t=String(t||'').trim().toLowerCase().replace(/[,.!?…]+$/,'').trim();
+ if(/^(?:голос[а-яё]*\s+(?:гугл|google)|(?:гугл|google)[а-яё]*\s+голос)$/i.test(t)){setTts('google');note('Читаю голосом Google.');speakThen(listenReply,next);return true}
+ if(/^(?:голос[а-яё]*\s+телефона|телефонн[а-яё]*\s+голос)$/i.test(t)){setTts('phone');note('Читаю голосом телефона.');speakThen('Теперь так звучит голос телефона.',next);return true}
+ if(/^(?:друг[а-яё]*|смени[а-яё]*|поменя[а-яё]*)\s+голос$/i.test(t)){
+  var other=googleVoice()===voices[0]?voices[1]:voices[0];
+  setTts('google',other);note('Выбран голос '+other+'.');
+  var sample=packed(other,'listen')||packed(other,'preview');
+  if(sample)playMp3(sample,next,next);else if(next)next();
+  return true}
  return false;
 }
 function DEF(){return {render:renderChat,respond:respond}}
@@ -250,7 +278,7 @@ function startTalk(){
  if(!SR){note(NOSR);return}
  setTalk(true);unlockAudio();
  note('Разговор голосом: говори, я отвечу вслух и снова послушаю. «Хватит» — выключить. '+voiceNote());
- if(ttsMode()==='google')googleSay('Да, слушаю.',listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
+ if(ttsMode()==='google')googleSay(listenReply,listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
  else phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
 }
 function addButton(){
@@ -259,13 +287,44 @@ function addButton(){
  btn.addEventListener('click',startTalk);
  clear.insertAdjacentElement('afterend',btn);
  vbtn=document.createElement('button');vbtn.type='button';vbtn.className='mini';vbtn.id='haikuVoice';setTts(ttsMode());
- vbtn.addEventListener('click',function(){var m=ttsMode()==='google'?'phone':'google';setTts(m);unlockAudio();if(m==='google')preloadVoice();note(m==='google'?'Ответы читает голос Google.':'Ответы читает голос телефона.')});
+ vbtn.setAttribute('aria-haspopup','dialog');
+ vbtn.addEventListener('click',openVoices);
  btn.insertAdjacentElement('afterend',vbtn);
  /* большая кнопка с микрофоном в открытом чате — тоже разговор голосом с Haiku (в Meal она ставит курсор для диктовки клавиатуры) */
  if(typeof window.startRec==='function'){var orig=window.startRec;window.startRec=function(){if(window.MealBot&&MealBot.on&&MealBot.on()&&D&&D.kind==='meal')startTalk();else orig()}}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
-setTimeout(preloadVoice,3000);
+function openVoices(){
+ if(talk)setTalk(false);
+ var dialog=jrPerSheet('Голос Amurio','');
+ function finish(){stopAudio();jrPerSheetClose();vbtn.focus()}
+ voices.concat('телефон').forEach(function(name){
+  var row=document.createElement('p');row.className='happy-actions';
+  var select=document.createElement('button');select.type='button';select.className='happy-button';
+  var selected=ttsMode()==='phone'?name==='телефон':name===googleVoice();
+  select.textContent=(selected?'✓ ':'')+(name==='телефон'?'Голос телефона':name);
+  select.setAttribute('aria-pressed',String(selected));
+  select.onclick=function(){setTts(name==='телефон'?'phone':'google',name==='телефон'?null:name);finish()};
+  row.appendChild(select);
+  if(name!=='телефон'){
+   var sample=packed(name,'listen')||packed(name,'preview');
+   if(sample){
+    var play=document.createElement('button');play.type='button';play.className='mini';
+    play.textContent='▶';play.setAttribute('aria-label','Послушать '+name);
+    play.onclick=function(){playMp3(sample,null,function(){note('Не удалось воспроизвести образец '+name+'.')})};row.appendChild(play);
+   }else{
+    var link=document.createElement('a');link.textContent='Образец Google ↗';link.target='_blank';link.rel='noopener';
+    var code=name==='Charon'?'ru-RU-Chirp3-HD-Charon':'ru-RU-Wavenet-B';
+    link.href='https://docs.cloud.google.com/text-to-speech/docs/list-voices-and-types#list_of_all_supported_languages:~:text='+code;
+    link.setAttribute('aria-label','Послушать '+name+' в каталоге Google');row.appendChild(link);
+   }
+  }
+  dialog.appendChild(row);
+ });
+ var close=document.createElement('button');close.type='button';close.className='mini';close.textContent='Закрыть';
+ close.onclick=function(){finish()};dialog.appendChild(close);
+ close.focus();
+}
 async function turn(chat,text,ctx,m){
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Haiku думает'};
  chat.msgs.push(slot);chat.busy++;ctx.render();
@@ -281,7 +340,8 @@ async function turn(chat,text,ctx,m){
  if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
  pending=null;prev={ms:nowMs,text:text};count++;spent+=j.cost_usd||0;
  NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
- var res=j.result,h='',ask=null,wrote=false;
+ var res=j.result,h='',ask=null,wrote=false,allAdded=true;
+ var before=allIds();
  var acts=(res.commands||[]).filter(function(c){return c.op!=='none'});
  if(QUESTION[res.kind]&&!acts.length&&ctx.respond&&m){
   /* вопрос — сначала бот приложения: «Как готовить», состав, записи дневника */
@@ -293,15 +353,32 @@ async function turn(chat,text,ctx,m){
  }
  (res.commands||[]).forEach(function(c){
   if(c.op==='ask'){ask=c;return}
-  if(c.op==='add'&&c.product){h+=write(chat,c,t);wrote=true}
+  if(c.op==='add'){
+   var notesBefore=NOTE.length;
+   if(c.product){h+=write(chat,c,t);wrote=true}
+   if(NOTE.length===notesBefore)allAdded=false;
+  }
   else if(c.op==='change'){h+=change(chat,c,t);wrote=true}
   else if(c.op==='delete'){var f=remove(c.target);if(f){h+='<p>Удалил «'+esc(nameOf(f.item))+'».</p>';wrote=true}}
  });
- if(res.reply&&!(ask&&res.reply===ask.question)&&!wrote)h+='<p>'+esc(res.reply)+'</p>';
+ // Подтверждение записи выдаёт приложение после записи на устройство.
+ var claimsSave=claimsConfirmation(res.reply);
+ if(res.reply&&!(ask&&res.reply===ask.question)&&!wrote&&!claimsSave)h+='<p>'+esc(res.reply)+'</p>';
  if(ask){
   var key='a'+(++askSeq);asks[key]=ask;
   h+='<p>'+esc(ask.question)+'</p>'+(ask.options&&ask.options.length?buttons(ask.options,key):'');
   if(ask.guard!=='old_record')pending=ask.question+(ask.options?' ('+ask.options.join(' / ')+')':'');
+ }
+ slot.notes=NOTE.slice();NOTE=[];
+ var added=Object.keys(allIds()).filter(function(id){return !before[id]});
+ if(added.length||slot.notes.length){
+  var ok=false;
+  try{ok=MealData.signedIn()&&!MealData.outdated()&&saveNow()&&await MealData.written()}catch(e){}
+  if(!ok){
+   slot.notes=[];show(chat,slot,'<p>Не удалось подтвердить сохранение на телефоне. Проверь дневник.</p>'+meta(j),ctx);return;
+  }
+  var state=MealBot.state(chat);
+  if(allAdded&&added.length&&added.every(findItem)&&!ask&&!state.ask&&!state.pend.length&&!state.offer&&!/[?]/.test(spoken(h)))slot.speech=savedReply;
  }
  if(!h)h='<p>Ничего не записал.</p>';
  show(chat,slot,h+meta(j),ctx);
@@ -315,7 +392,7 @@ document.addEventListener('submit',async function(e){
  catch(err){b.disabled=false;b.textContent='Войти для Haiku';
   var n=f.querySelector('.mlHint')||f.appendChild(Object.assign(document.createElement('p'),{className:'mlHint'}));n.textContent=err.message;return}
  f.p.value='';
- var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Haiku на связи.</p>'});preloadVoice();
+ var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Haiku на связи.</p>'});
  CTX=CTX||DEF();CTX.render();
  if(waiting){var w=waiting;waiting=null;turn(chat,w.text,CTX,w.m)}
 },true);
@@ -345,17 +422,32 @@ function isTalk(t){
    fill:T.fillers?new RegExp(T.fillers):null,ack:T.ack&&T.ack.words?new RegExp(T.ack.words):null}}
  var s=String(t||'').toLowerCase().replace(/ё/g,'е').trim(),seen=0,mm;
  if(TALK.ack&&TALK.ack.test(s.replace(/[\s,!?.…]+$/,'')))return !pending;
- while(/[а-яa-z]/.test(s)){
+ while(/[^\s,.!?…;:—-]/.test(s)){
   mm=TALK.one.exec(s);if(mm){seen++;s=s.slice(mm[0].length);continue}
   var fw=/^[\s,.!?…;:—-]*([а-яa-z]+)/.exec(s);if(fw&&TALK.fill&&TALK.fill.test(fw[1])){s=s.slice(fw[0].length);continue}
   return false}
  return seen>0;
 }
-function talkTurn(chat,m,ctx){
- var h='';try{h=ctx.respond(m)||''}catch(e){h=''}
+function talkTurn(chat,m,ctx,h){
+ if(!h)try{h=ctx.respond(m)||''}catch(e){h=''}
  if(!h)return false;
  NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,h,ctx);return true;
 }
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
+function dispatch(chat,m,ctx){
+ if(voiceCmd(m.text||'')){ctx.render();return}
+ var data=window.HappyMealSpeechData;
+ var command=data&&data.speech_fixes&&data.speech_fixes.find(function(rule){return rule.id==='sf_zapishi_edu'});
+ var text=String(m.text||'').trim().toLowerCase().replace(/[,.!?…]+$/,'').trim();
+ var state=MealBot.state(chat);
+ if(!pending&&!state.ask&&!state.pend.length&&!state.offer&&command&&text&&text.replace(new RegExp(command.match),'').trim()===''){
+  talkTurn(chat,m,ctx,'<p>'+esc(data.small_talk.ask)+'</p>');return;
+ }
+ if(isTalk(m.text)&&talkTurn(chat,m,ctx))return;
+ turn(chat,m.text,ctx,m);
+}
+window.HaikuChat={take:function(chat,m,ctx){
+ if(chat.kind!=='meal'||!MealBot.on())return false;
+ CTX=ctx;dispatch(chat,m,ctx);return true;
+}};
 })();

@@ -60,6 +60,7 @@ if(!ok){
 <script>window.HAPPY_TRIAL_LOGIN={"email": "alexey@example.com", "password": "Happy-6317!"}</script>
 <script src="../lab/happy-lab-server.js"></script>
 <script src="../lab/app-autologin.js" defer></script>
+<script src="../lab/haiku-voice-pack.js" defer></script>
 <script src="../lab/haiku-chat.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -4147,7 +4148,12 @@ function sendText(){
     function resume(){
       if(!chat.msgs.includes(pending))return;
       if(MealReplacement.loading()||cookWait()||D!==chat){setTimeout(resume,200);return}
-      chat.busy--;pending.html=respond(m);renderChat();
+      chat.busy--;
+      if(window.HaikuChat&&chat.kind==='meal'&&MealBot.on()){
+        chat.msgs.splice(chat.msgs.indexOf(pending),1);
+        HaikuChat.take(chat,m,{render:renderChat,respond:respond});return;
+      }
+      pending.html=respond(m);renderChat();
     }
     setTimeout(resume,200);return;
   }
