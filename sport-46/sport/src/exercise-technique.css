@@ -21,5 +21,5 @@
 .ex-stage h4{margin:0;font-size:var(--happy-type-small-heading-size);font-weight:var(--happy-type-small-heading-weight);color:var(--happy-muted)}
 .ex-tech-card{display:grid;gap:var(--happy-space-10);margin:0;padding:var(--happy-space-12) var(--happy-space-16);list-style:none;border:1px solid var(--happy-line);border-radius:var(--happy-radius-list-row);background:var(--happy-glass);font-size:var(--happy-type-caption-size);line-height:var(--happy-type-body-line)}
 .ex-tech-refs a{color:inherit}
-/* Sport 46.14: чипы хвата у подтягиваний — общие чипы Sport (.chips), над техникой. */
+/* Sport 46.16: чипы хвата у подтягиваний — общие чипы Sport (.chips), над техникой. */
 .ex-grip-chips{padding:var(--happy-space-3) 0}
