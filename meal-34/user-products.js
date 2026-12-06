@@ -175,8 +175,8 @@ function change(ev){
  if(key==='selected'){if(ev.type==='change'){session.selected=t.checked?Array.from(new Set(session.selected.concat(f.key))):session.selected.filter(function(k){return k!==f.key});var button=box.querySelector('[data-up="coefficient"]');if(button)button.textContent='Применить к выбранным ('+session.selected.length+')'}return}
  try{
    error('');
-   if(key==='value'){delete f.sourceQualifier;if(!t.value.trim()){f.value=null;f.status='missing'}else{f.value=P.number(t.value);f.status='value'}row.querySelector('[data-row="status"]').value=f.status;if(f.origin==='copied'||f.origin==='calculated')f.origin='user';}
-   else if(key==='status'&&ev.type==='change'){delete f.sourceQualifier;f.status=t.value;f.value=null;if(f.status==='value'){f.value=0;row.querySelector('[data-row="value"]').value='0'}else row.querySelector('[data-row="value"]').value='';row.querySelector('[data-row="value"]').disabled=f.status!=='value';if(f.origin==='copied'||f.origin==='calculated')f.origin='user';}
+   if(key==='value'){delete f.sourceQualifier;delete f.partial;/* число вписано руками — это уже не неполная сумма блюда */if(!t.value.trim()){f.value=null;f.status='missing'}else{f.value=P.number(t.value);f.status='value'}row.querySelector('[data-row="status"]').value=f.status;if(f.origin==='copied'||f.origin==='calculated')f.origin='user';}
+   else if(key==='status'&&ev.type==='change'){delete f.sourceQualifier;delete f.partial;f.status=t.value;f.value=null;if(f.status==='value'){f.value=0;row.querySelector('[data-row="value"]').value='0'}else row.querySelector('[data-row="value"]').value='';row.querySelector('[data-row="value"]').disabled=f.status!=='value';if(f.origin==='copied'||f.origin==='calculated')f.origin='user';}
    else if(key==='unit'&&ev.type==='change'){
      if(f.kind==='standard'){var factor=P.unitFactor(f.unit,t.value);if(f.value!=null&&factor!=null){f.value=Number((f.value*factor).toPrecision(12));row.querySelector('[data-row="value"]').value=num(f.value)}}
      f.unit=t.value;if(f.kind==='custom'&&f.mapsTo&&!P.unitFactor(f.unit,f.canonicalUnit)){f.mapsTo='';delete f.canonicalUnit;error('Сопоставление снято: единицы несовместимы')}
@@ -207,7 +207,7 @@ function quick(spec){
  var draft=P.fromFood(from,from?catalog(from):null,root.blsVal,{copy:!!from,name:spec.name,sourceInfo:info});
  draft.n=String(spec.name||'').trim();
  if(from){draft.por=usdaNames(from,Object.assign({},draft.por,(root.DB.units||{})[from.id]||{}));draft.drink=!!root.isDrink(from.id)}
- Object.keys(spec.per100||{}).forEach(function(k){var f=draft.composition.fields.find(function(x){return x.key===k});var v=spec.per100[k];if(!f||v==null)return;f.value=v;f.status='value';f.origin='user';delete f.copiedFrom});
+ Object.keys(spec.per100||{}).forEach(function(k){var f=draft.composition.fields.find(function(x){return x.key===k});var v=spec.per100[k];if(!f||v==null)return;f.value=v;f.status='value';f.origin='user';delete f.copiedFrom;delete f.partial});
  Object.keys(spec.por||{}).forEach(function(k){draft.por[k]=spec.por[k]});
  P.validate(draft);root.adoptRemote(true);
  var food=commit(draft,0,!!root.DB.productToolsPro,'Не удалось сохранить продукт');
@@ -224,7 +224,7 @@ function quickEdit(id,per100){
  var draft=P.fromFood(food,catalog(food),root.blsVal,{copy:false,name:'',sourceInfo:food.sourceInfo||null});
  draft.por=Object.assign({},draft.por,(root.DB.units||{})[draft.id]||{});delete draft.porG;delete draft.porOwn;delete draft.own;
  Object.keys(per100||{}).forEach(function(k){var f=draft.composition.fields.find(function(x){return x.key===k});if(!f)return;var v=per100[k];
-   if(v==null){f.value=null;f.status='missing'}else{f.value=v;f.status='value'}f.origin='user';delete f.copiedFrom;delete f.sourceQualifier});
+   if(v==null){f.value=null;f.status='missing'}else{f.value=v;f.status='value'}f.origin='user';delete f.copiedFrom;delete f.sourceQualifier;delete f.partial});
  P.validate(draft);
  var saved=commit(draft,stored.revision||0,!!root.DB.productToolsPro,'Не удалось сохранить продукт');
  root.renderAll();return saved;

@@ -14,11 +14,18 @@ Sport, иконок установки и service worker.
 
 Каталоги продуктов Meal — по желанию: HAPPY_LAB_LIBRARIES=1 кладёт их рядом, в `meal-NN/libs/` (страница не может
 ходить на raw.githubusercontent.com). Берутся из `origin/meal-libraries` (`HAPPY_LIBRARIES_REF` — другая ветка); хеши
-в манифесте сверяются с файлами, как это делает сама страница.
+в манифесте сверяются с файлами, как это делает сама страница. Закрытая страница не отдаёт файлы `.gz`, поэтому сжатый
+каталог кладётся текстом base64 (`….json.gz.b64.txt`), а копия `food-libraries.js` в лаборатории превращает текст
+обратно в те же байты; дальше каталог распаковывается и сверяется как обычно.
 
-— Claude · 12.11.2026 (лаборатория Meal), три приложения и поддельный вход — 16.11.2026
+Свои файлы закрытая страница отдаёт только запросу с её пропуском (cookie): запрос «без учётных данных»
+(`credentials:'omit'`) получает отказ 403. Поэтому в копиях лаборатории список приложений и каталоги, лежащие рядом,
+запрашиваются обычным запросом; на сайте эти запросы остаются как были.
+
+— Claude · 12.11.2026 (лаборатория Meal), три приложения и поддельный вход — 16.11.2026, сжатые каталоги текстом и
+обычные запросы своих файлов — 05.12.2026
 """
-import gzip, hashlib, json, os, re, secrets, shutil, subprocess, sys
+import base64, gzip, hashlib, json, os, re, secrets, shutil, subprocess, sys
 
 out = sys.argv[1]
 repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -77,6 +84,8 @@ def edit(path, pairs):
 
 
 names = {'day': 'Happy Day', 'meal': 'Happy Meal', 'sport': 'Happy Sport'}
+# список приложений лежит рядом: обычный запрос, иначе закрытая страница отвечает 403
+apps_request = (r"shared/apps\.json',\{cache:'no-cache',credentials:'omit'\}", "shared/apps.json',{cache:'no-cache'}")
 for app, folder in release.items():
     edit(folder + '/index.html', [
         # сервер лаборатории — раньше всех скриптов страницы
@@ -88,11 +97,13 @@ for app, folder in release.items():
         # короткие адреса соседей (../day/) в лаборатории ведут в папку выпуска: страница открывается по имени файла
         (r'href="\.\./(day|meal|sport)/"', None, None),
         (r"var href=BASE\+key\+'/';", "var href=BASE+dir(cfg.entry)+'/index.html';", None),
+        apps_request + (None,),   # Sport: общий файл ссылок встроен в страницу
     ])
     links = os.path.join(out, folder, 'shared', 'happy-links.js')
     if os.path.exists(links):
         edit(folder + '/shared/happy-links.js', [(r"var BASE=root\.location[^;]*;", "var BASE='../';", 1),
-                                                 (r"var href=BASE\+key\+'/';", "var href=BASE+dir(cfg.entry)+'/index.html';", 1)])
+                                                 (r"var href=BASE\+key\+'/';", "var href=BASE+dir(cfg.entry)+'/index.html';", 1),
+                                                 apps_request + (1,)])
 
 # каталоги Meal — рядом со страницей, если попросили
 meal = release['meal']
@@ -109,6 +120,8 @@ for key, entry in manifest['libraries'].items():
     body = gzip.decompress(data) if entry['encoding'] == 'gzip' else data
     assert hashlib.sha256(body).hexdigest() == entry['sha256'], 'хеш не совпал: ' + name
     os.makedirs(os.path.join(out, meal, 'libs', 'data'), exist_ok=True)
+    if entry['encoding'] == 'gzip':   # закрытая страница не отдаёт .gz: те же байты — текстом base64
+        name, data = name + '.b64.txt', base64.b64encode(data)
     with open(os.path.join(out, meal, 'libs', 'data', name), 'wb') as fh:
         fh.write(data)
     entry['url'] = 'libs/data/' + name
@@ -119,6 +132,13 @@ if manifest['libraries']:
         (r"const manifestURL='https://raw\.githubusercontent\.com/[^']*';",
          "const manifestURL=new URL('libs/manifest.json',location.href).href;   // лаборатория: библиотеки рядом со страницей", 1),
         (r"const sourceURL=/\^https:.*?;\n", "const sourceURL=/^libs\\/data\\/[a-z0-9.-]+$/;\n", 1),
+        # сжатый каталог лежит текстом base64 (gzip в base64 начинается с «H4sI»): вернуть те же байты, дальше — как на сайте
+        (r" let bytes=raw;\n",
+         " let bytes=raw;\n if(bytes[0]===72&&bytes[1]===52&&bytes[2]===115&&bytes[3]===73){"
+         "const text=atob(new TextDecoder().decode(bytes).trim());bytes=new Uint8Array(text.length);"
+         "for(let i=0;i<text.length;i++)bytes[i]=text.charCodeAt(i)}   // лаборатория: base64 → байты\n", 1),
+        # каталоги лежат рядом: обычный запрос, иначе закрытая страница отвечает 403
+        (r"credentials:'omit',", "", 4),
     ])
 
 # первая страница лаборатории

@@ -50,6 +50,15 @@ const library=(await read('src/library-v2.js')).replace('__RECOMMENDED_TEMPLATES
 // 23.11.2026: дуга кольца энергии — общий движок на холсте shared/happy-energy-ring.js (Day, Meal, Sport, Студия градиентов), вшивается перед виджетом.
 const energyJs=(await readShared('happy-energy-ring.js'))+'\n'+(await read('src/energy-widget.js')),energyCss=await read('src/energy-widget.css');
 const dataTransfer=await read('src/data-transfer.js');
+// 05.12.2026 (Астамур: новый выпуск — новый номер): номер выпуска берётся из метки «Happy Sport · Update NN.N» в data-transfer.js.
+// Сборка ставит его в заголовок вкладки и в невидимую отметку перед кодом приложения (после #page, чтобы подвал с версией
+// в настройках шёл в странице раньше неё): по ней shared/happy-welcome.js регистрирует
+// офлайн-копию (sw.js?v=номер), и с новым номером телефон обновляет её. Раньше отметки при запуске не было (подвал с версией
+// рисуется позже, в настройках), копия всегда была «1» и без интернета открывалась та страница, что была при первой установке.
+const sportVersion=(dataTransfer.match(/'Happy Sport · Update (\d+\.\d+)'/)||[])[1];
+if(!sportVersion)throw new Error("No 'Happy Sport · Update NN.N' label in src/data-transfer.js");
+const versionMarkPlace='<div id="toast-root" aria-live="polite"></div>';
+if(!template.includes(versionMarkPlace))throw new Error('No place for the version mark in src/app.template.html');
 // Sport 42: запуск — общий вход, общий модуль хранения и документы Sport; приложение стартует после них (sport-boot.js).
 const sportDocs=await read('src/sport-docs.js'),sportData=await read('src/sport-data.js'),sportSignIn=await read('src/sport-signin.js');
 // Sport 43: форматы витрины — общие файлы: сводка и плановые занятия, замеры тела, свитчи связи.
@@ -131,7 +140,7 @@ const strongNativeCore=await read('src/strong-native-core.js'),strongNativeMappi
 // Lab 10.11.2026: a lab copy says so in its title and version line and lists its own note first in the update history;
 // links to the neighbouring apps point at the published site, because the lab copy lives elsewhere.
 const labNote=LAB?JSON.parse(await readFile(new URL('../LAB-NOTES.json',root),'utf8')):null;
-const labText=text=>!LAB?text:text.replaceAll("'Happy Sport · Update 46.13'",()=>JSON.stringify(labNote.label)).replace('const sportReleases=[',()=>'const sportReleases=['+JSON.stringify(labNote.release)+',');
+const labText=text=>!LAB?text:text.replaceAll("'Happy Sport · Update "+sportVersion+"'",()=>JSON.stringify(labNote.label)).replace('const sportReleases=[',()=>'const sportReleases=['+JSON.stringify(labNote.release)+',');
 // Some viewers frame a hosted page without storage access (localStorage throws). The lab copy then keeps its journal
 // in memory for the visit instead of stopping at «Журнал защищён». Release builds are not touched.
 const labStorageShim=`<script>(function(){try{window.localStorage.getItem('happy-lab-probe');return}catch(e){}
@@ -141,6 +150,8 @@ try{Object.defineProperty(window,'localStorage',{value:memory(),configurable:tru
 const labBar='';
 const labPage=page=>!LAB?page:page.replace(/connect-src [^;]*;/,()=>"connect-src 'none';").replace('<body><div class="bg"></div>',()=>'<body>'+labBar+'<div class="bg"></div>').replace(/<title>[^<]*<\/title>/,()=>'<title>'+labNote.label+'</title>').replaceAll('href="/happyamurio/',()=>'href="https://astamurberlin-rgb.github.io/happyamurio/').replace('<script',()=>labStorageShim+'<script');
 const html = labPage(template
+  .replace(/<title>[^<]*<\/title>/,()=>'<title>Happy Sport · Update '+sportVersion+'</title>')
+  .replace(versionMarkPlace,m=>m+'<span hidden data-app-version="'+sportVersion+'"></span>')
   .replace('</style>',()=>colorsCss+css+energyCss+sharedCss+experienceCss+timerPrototypeCss+metricCss+exerciseContextCss+timerActionsCss+appearanceCss+settingsLayoutCss+auditSimplifyCss+templateEditorCss+setLineCss+sportJournalCss+measurementsCss+measurementsScreenCss+screensCss+drumCss+periodCss+keyboardCss+designRulesCss+appearanceCarouselsCss+designPassCss+workoutFlowCss+timerDialCss+scheduleHomeCss+panelGripOverCss+'\n</style>')
   .replace('__BOOT__',()=>boot)
   .replace('__SEED__', () => seedText.replaceAll('</', '<\\/'))
