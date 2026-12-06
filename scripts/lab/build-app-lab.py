@@ -28,7 +28,7 @@
 
 — Claude · 17.11.2026
 """
-import json, os, re, shutil, sys
+import hashlib, json, os, re, shutil, sys
 
 NAMES = {'day': 'Day', 'meal': 'Meal', 'sport': 'Sport'}
 app, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -72,6 +72,13 @@ s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
               + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else ''))
 if haiku:
+    # У кода чата и истории лаборатории свой выпуск, поэтому и адрес зависит от содержимого.
+    for asset in ('../lab/haiku-chat.js', 'release-notes.js'):
+        with open(os.path.join(out, folder, asset), 'rb') as asset_file:
+            revision = hashlib.sha256(asset_file.read()).hexdigest()[:12]
+        pattern = r'src="' + re.escape(asset) + r'(?:\?[^"\s]*)?"'
+        s, count = re.subn(pattern, 'src="' + asset + '?v=' + revision + '"', s)
+        assert count == 1, 'в странице лаборатории нужна одна ссылка на ' + asset
     hook = '  botSay(respond(m),420);\n}'
     assert s.count(hook) == 1, 'в чате Meal нет места для Haiku'
     s = s.replace(hook, "  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // пробная копия: фраза идёт к Haiku (lab/haiku-chat.js)\n" + hook)
