@@ -59,7 +59,7 @@ def judge(s, recs, asked, html):
     mode = s["mode"]
     if s.get("exclude_reply") and nm(s["exclude_reply"]) in nm(re.sub("<[^>]+>", " ", html)):
         return "ошибка", "лишний ответ «%s»" % s["exclude_reply"]
-    if s.get("reply") and nm(s["reply"]) not in nm(re.sub("<[^>]+>", " ", html)): return "ошибка", "нет ответа «%s»" % s["reply"]
+    if s.get("reply") and nm(s["reply"]) not in nm(re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html))): return "ошибка", "нет ответа «%s»" % s["reply"]
     if mode == "rec": return ("записал верно", "") if exact(s["want"], recs) else ("ошибка", "записано не то")
     if mode == "none":
         if recs: return "ошибка", "записал, хотя не должен"

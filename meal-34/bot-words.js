@@ -128,11 +128,23 @@ window.MealBotWords=(function(){
       +(L.length>top.length?p(esc(T(D.list_more,{n:L.length-top.length}))):'')
       +chips(top.map(function(x){ return ['words:forget:'+x.k,T(D.forget_btn,{x:x.e.w})] }));
   }
+  /* убрать слово по ключу: {was, back} — back возвращает слово и отдаёт true, если вернула */
+  function drop(k){
+    var s=store(), was=s[k]; delete s[k]; RC={}; saveAll();
+    return {was:was,back:function(){ var c=store(); if(guard()||c&&c[k]) return false; DB.words=c||{}; DB.words[k]=was; RC={}; saveAll(); return true }};
+  }
   function forget(D,k,label){
     var s=store(); if(!s||!s[k]) return p(esc(T(D.not_found,{x:label})));
     if(guard()) return p(esc(D.sign_in));
-    var was=s[k]; delete s[k]; RC={}; saveAll();
-    return p(esc(T(D.forgot,{x:was.w})))+undo(function(){ var c=store(); if(guard()||c&&c[k]) return false; DB.words=c||{}; DB.words[k]=was; RC={}; saveAll(); return true });
+    var r=drop(k);
+    return p(esc(T(D.forgot,{x:r.was.w})))+undo(r.back);
+  }
+  /* для экрана «Мои слова» в Настройках (задание дизайна «Д2», 05.12.2026): забыть слово; ответ — функция «Вернуть»; слова нет или не вошёл — null */
+  function forgetWord(x){
+    if(typeof DB==='undefined'||!store()) return null;
+    var k=findKey(String(x||'')); if(!k||!store()[k]) return null;
+    if(guard()) return null;
+    return drop(k).back;
   }
   function findKey(x){ var k=keyOf(x), s=store()||{}; if(s[k]) return k;
     var hit=entries().filter(function(e){ var re=reOf(e.e.w); re.lastIndex=0; return re.test(' '+nz(x)+' ') })[0]; return hit?hit.k:null }
@@ -178,5 +190,5 @@ window.MealBotWords=(function(){
     if(a[1]==='forget'&&a[2]){ var k=a.slice(2).join(':'); return forget(D,k,k) }
     return null;
   }
-  return {apply:apply,say:say,tap:tap,list:function(){ return entries().map(function(x){ return {word:x.e.w,to:x.e.to} }) }};
+  return {apply:apply,say:say,tap:tap,forget:forgetWord,list:function(){ return entries().map(function(x){ return {word:x.e.w,to:x.e.to} }) }};
 })();
