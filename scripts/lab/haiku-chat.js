@@ -212,13 +212,12 @@ function phoneSay(text,next){
 }
 function note(t){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(t)+'</p>'});(CTX||DEF()).render()}
 var NOSR='Распознавание речи в этом окне недоступно. На iPhone открой amurio.app/try/meal-haiku/ в Safari (не с иконки на экране «Домой») и проверь, что включена Диктовка: Настройки → Основные → Клавиатура → Диктовка.';
-/* голосовой режим (06.12.2026, Астамур): микрофон сразу включает разговор; вместо поля — «Слушаю…» с часами, вместо стрелки — «Стоп» (body.rec из самого Meal) */
-var tT=null,t0=0;
+/* Голосовой режим Haiku: оставляем «Слушаю…» и «Стоп», время на экране не показываем. */
 function stage(t){var s=document.querySelector('.mlRec span:not(.mlBars)');if(s)s.textContent=t}
 function recUI(on){
- document.body.classList.toggle('rec',on);window.REC=on?1:null;clearInterval(tT);
- if(on){t0=Date.now();stage('Слушаю…');var el=document.getElementById('mlRecT');
-  tT=setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);if(el)el.textContent=Math.floor(s/60)+':'+('0'+s%60).slice(-2)},1000)}
+ document.body.classList.toggle('rec',on);window.REC=on?1:null;
+ var timer=document.getElementById('mlRecT');if(timer)timer.style.display=on?'none':'';
+ if(on)stage('Слушаю…');
 }
 function setTalk(on,msg){
  talk=on;quiet=0;recUI(on);
