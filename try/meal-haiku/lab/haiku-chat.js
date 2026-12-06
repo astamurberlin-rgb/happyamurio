@@ -41,10 +41,10 @@ async function token(){
  if(Date.now()<own.exp-60000)return own.at;
  try{own=await grant('refresh_token',{refresh_token:own.rt});return own.at}catch(e){own=null;return COPY_KEY}
 }
-function loginHTML(){return '<p>Haiku не видит входа в Meal в этом браузере. Войди здесь — это вход только для Haiku: он живёт, пока открыта страница, записи остаются в придуманном дневнике.</p>'+
+function loginHTML(){return '<p>Amurio не видит входа в Meal в этом браузере. Войди здесь — это вход только для Amurio: он живёт, пока открыта страница, записи остаются в придуманном дневнике.</p>'+
  '<form data-haiku-login><input class="happy-input" type="email" name="e" autocomplete="username" placeholder="Почта" required> '+
  '<input class="happy-input" type="password" name="p" autocomplete="current-password" placeholder="Пароль" required> '+
- '<div class="mbChips"><button type="submit" class="chip">Войти для Haiku</button></div></form>'+
+ '<div class="mbChips"><button type="submit" class="chip">Войти для Amurio</button></div></form>'+
  '<p class="mlHint">Входишь через Google? Тогда открой amurio.app/meal/ в этом браузере, войди и обнови эту страницу.</p>'}
 var NOTE=[],ADDED={}, lastQA=null, prev=null, pending=null, spent=0, count=0, asks={}, askSeq=0;
 function pad(n){return String(n).padStart(2,'0')}
@@ -84,7 +84,7 @@ function change(chat,c,t){
  remove(c.target);
  return '<p>Убрал «'+esc(nameOf(x))+'»'+(x.t?' из '+esc(x.t):'')+'.</p>'+write(chat,merged,t);
 }
-function meta(j){return '<p class="mlHint">Haiku · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
+function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
 function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
 var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «/;
 var QUESTION={short_question:1,advice:1,records_question:1};
@@ -101,7 +101,7 @@ async function webTurn(chat,text,ctx,slot,at,t){
  if(j.http!==200||!j.answer){show(chat,slot,'<p>В базе ответа нет, и найти в интернете не получилось ('+esc(j.error||'нет связи')+').</p>',ctx);return}
  spent+=j.cost_usd||0;lastQA={ms:nowMs,text:text,answer:j.answer};
  show(chat,slot,'<p>'+esc(j.answer)+'</p>'+sourcesHTML(j.sources)+
-  '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'Ответ без источника: Haiku не искала, в базу знаний не берём, вопрос записан как пробел')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
+  '<p class="mlHint">'+(j.searches?'В базе ответа нет — нашла в интернете':'Ответ без источника: Amurio не искал, в базу знаний не берём, вопрос записан как пробел')+' · '+num(((j.ms_model||0)/1000).toFixed(1))+' с · $'+(j.cost_usd||0).toFixed(4)+
   ' · поисков сегодня '+(j.used_today||0)+' из '+(j.limit||30)+(j.logged===false?' · в журнал не записалось':'')+'</p>',ctx);
 }
 /* журнал разговоров: что копия в итоге показала (текст ответа без кнопок и подписи) */
@@ -201,7 +201,7 @@ function phoneSay(text,next){
  var fin=function(){if(done)return;done=true;next&&next()};
  u.onstart=function(){started=true;heard=true};
  u.onend=fin;u.onerror=fin;setTimeout(fin,Math.min(20000,1500+text.length*90));   // iOS иногда не присылает onend
- setTimeout(function(){if(!started&&!heard&&talk)note('Не слышно голоса? Проверь беззвучный режим (переключатель сбоку iPhone) и громкость. Голос — это озвучка самого телефона, не Haiku.')},3000);
+ setTimeout(function(){if(!started&&!heard&&talk)note('Не слышно голоса? Проверь беззвучный режим (переключатель сбоку iPhone) и громкость. Голос — это озвучка самого телефона, не Amurio.')},3000);
  try{speechSynthesis.speak(u)}catch(e){fin()}
 }
 function note(t){D.msgs.push({id:'b'+(++D.seq),who:'bot',kind:'reply',html:'<p class="mlHint">'+esc(t)+'</p>'});(CTX||DEF()).render()}
@@ -328,7 +328,7 @@ function addButton(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addButton);else addButton();
 setTimeout(preloadVoice,3000);
 async function turn(chat,text,ctx,m){
- var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Haiku думает'};
+ var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:'Amurio думает'};
  chat.msgs.push(slot);chat.busy++;ctx.render();
  var at=await token();
  if(!at){waiting={text:text,m:m};show(chat,slot,loginHTML(),ctx);return}
@@ -339,7 +339,7 @@ async function turn(chat,text,ctx,m){
  try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify(body)});
   j=await r.json().catch(function(){return {}});j.http=r.status}catch(e){j={http:0}}
  if(j.http===401){own=null;waiting={text:text,m:m};show(chat,slot,'<p>Сервер не пустил этот вход.</p>'+loginHTML(),ctx);return}
- if(j.http!==200||!j.result){show(chat,slot,'<p>Haiku не ответила ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
+ if(j.http!==200||!j.result){show(chat,slot,'<p>Amurio не ответил ('+esc(j.error||'нет связи')+'). Попробуй ещё раз.</p>',ctx);return}
  pending=null;prev={ms:nowMs,text:text};count++;spent+=j.cost_usd||0;
  NOTE=[];if(j.turn_id)slot.turn={id:j.turn_id,at:at};
  var res=j.result,h='',ask=null,wrote=false;
@@ -373,10 +373,10 @@ document.addEventListener('submit',async function(e){
  e.preventDefault();e.stopPropagation();
  var b=f.querySelector('button');b.disabled=true;b.textContent='Вхожу…';
  try{own=await grant('password',{email:f.e.value.trim(),password:f.p.value})}
- catch(err){b.disabled=false;b.textContent='Войти для Haiku';
+ catch(err){b.disabled=false;b.textContent='Войти для Amurio';
   var n=f.querySelector('.mlHint')||f.appendChild(Object.assign(document.createElement('p'),{className:'mlHint'}));n.textContent=err.message;return}
  f.p.value='';
- var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Haiku на связи.</p>'});preloadVoice();
+ var chat=D;chat.msgs.push({id:'b'+(++chat.seq),who:'bot',kind:'reply',html:'<p>Вошёл. Amurio на связи.</p>'});preloadVoice();
  CTX=CTX||DEF();CTX.render();
  if(waiting){var w=waiting;waiting=null;turn(chat,w.text,CTX,w.m)}
 },true);
