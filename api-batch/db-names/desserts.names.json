@@ -1,521 +1,522 @@
 {
-"catalog": "desserts",
-"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
-"names": {
-"usda:172711": {
-"en": "Cheesecake, commercially prepared",
-"de": "Käsekuchen, industriell hergestellt",
-"es": "Tarta de queso, industrial"
-},
-"usda:172712": {
-"en": "Cheesecake, no-bake, from mix",
-"de": "Käsekuchen ohne Backen, aus Backmischung",
-"es": "Tarta de queso sin horno, de preparado"
-},
-"usda:172713": {
-"en": "Brownie, commercially prepared",
-"de": "Brownie, industriell hergestellt",
-"es": "Brownie, industrial"
-},
-"usda:174949": {
-"en": "Brownie, homemade recipe",
-"de": "Brownie, nach Rezept",
-"es": "Brownie, receta casera"
-},
-"usda:174987": {
-"en": "Croissant, butter",
-"de": "Buttercroissant",
-"es": "Cruasán de mantequilla"
-},
-"usda:174988": {
-"en": "Croissant, apple",
-"de": "Croissant mit Apfel",
-"es": "Cruasán de manzana"
-},
-"usda:172756": {
-"en": "French cruller, glazed",
-"de": "French Cruller, glasiert",
-"es": "Cruller francés, glaseado"
-},
-"usda:172757": {
-"en": "Doughnut, yeast-leavened, with creme filling",
-"de": "Hefe-Donut mit Cremefüllung",
-"es": "Dónut de levadura, relleno de crema"
-},
-"usda:172758": {
-"en": "Doughnut, yeast-leavened, glazed, enriched flour",
-"de": "Hefe-Donut, glasiert, angereichertes Mehl",
-"es": "Dónut de levadura, glaseado, harina enriquecida"
-},
-"usda:172759": {
-"en": "Doughnut, yeast-leavened, with jelly filling",
-"de": "Hefe-Donut mit Geleefüllung",
-"es": "Dónut de levadura, relleno de mermelada"
-},
-"usda:174990": {
-"en": "Doughnut, cake-type, plain, unsugared",
-"de": "Rührteig-Donut, ohne Zuckerbestreuung",
-"es": "Dónut tipo bizcocho, sin azúcar espolvoreado"
-},
-"usda:174991": {
-"en": "Doughnut, cake-type, chocolate-coated",
-"de": "Rührteig-Donut, mit Schokoladenüberzug",
-"es": "Dónut tipo bizcocho, cobertura de chocolate"
-},
-"usda:174992": {
-"en": "Doughnut, cake-type, sugared or glazed",
-"de": "Rührteig-Donut, gezuckert oder glasiert",
-"es": "Dónut tipo bizcocho, azucarado o glaseado"
-},
-"usda:174993": {
-"en": "Doughnut, cake-type, chocolate, sugared or glazed",
-"de": "Schoko-Rührteig-Donut, gezuckert oder glasiert",
-"es": "Dónut tipo bizcocho de chocolate, azucarado o glaseado"
-},
-"bls:Y996440": {
-"en": "Sorbet, lemon",
-"de": "Zitronensorbet",
-"es": "Sorbete de limón"
-},
-"bls:S201000": {
-"en": "Sorbet, fruit",
-"de": "Fruchtsorbet",
-"es": "Sorbete de frutas"
-},
-"bls:D7A5300": {
-"en": "Cinnamon roll, yeast dough",
-"de": "Zimtschnecke, Hefeteig",
-"es": "Rollo de canela, masa de levadura"
-},
-"bls:D770100": {
-"en": "Poppy seed swirls (puff pastry)",
-"de": "Mohnschnecken (Blätterteig)",
-"es": "Caracolas de amapola (hojaldre)"
-},
-"bls:D7A5100": {
-"en": "Nut swirls (yeast dough)",
-"de": "Nussschnecken (Hefeteig)",
-"es": "Caracolas de nueces (masa de levadura)"
-},
-"bls:D7A5200": {
-"en": "Custard swirls (yeast dough)",
-"de": "Puddingschnecken (Hefeteig)",
-"es": "Caracolas de crema pastelera (masa de levadura)"
-},
-"bls:D752100": {
-"en": "Raisin and almond swirls (yeast dough)",
-"de": "Rosinen-Mandel-Schnecken (Hefeteig)",
-"es": "Caracolas de pasas y almendras (masa de levadura)"
-},
-"bls:D7A6000": {
-"en": "Berliner doughnut, unfilled, deep-fried",
-"de": "Berliner ohne Füllung, frittiert",
-"es": "Berlinesa sin relleno, frita"
-},
-"bls:D7A6200": {
-"en": "Berliner doughnut with jam, deep-fried",
-"de": "Berliner mit Konfitüre, frittiert",
-"es": "Berlinesa con mermelada, frita"
-},
-"bls:D7A6400": {
-"en": "Berliner doughnut with plum butter, deep-fried",
-"de": "Berliner mit Pflaumenmus, frittiert",
-"es": "Berlinesa con compota de ciruela, frita"
-},
-"bls:D7A6500": {
-"en": "Berliner doughnut with custard, deep-fried",
-"de": "Berliner mit Vanillecreme, frittiert",
-"es": "Berlinesa con crema pastelera, frita"
-},
-"bls:D7A6300": {
-"en": "Berliner doughnut with nut-chocolate spread, deep-fried",
-"de": "Berliner mit Nuss-Nougat-Creme, frittiert",
-"es": "Berlinesa con crema de cacao y avellanas, frita"
-},
-"bls:D720300": {
-"en": "Eclairs with cream",
-"de": "Eclairs mit Sahne",
-"es": "Lionesas alargadas (éclairs) con nata"
-},
-"bls:D720200": {
-"en": "Profiteroles (choux pastry) with cream",
-"de": "Windbeutel (Brandteig) mit Sahne",
-"es": "Profiteroles (masa choux) con nata"
-},
-"bls:D720500": {
-"en": "Profiteroles (choux pastry) with cream and cherries",
-"de": "Windbeutel (Brandteig) mit Sahne und Kirschen",
-"es": "Profiteroles (masa choux) con nata y cerezas"
-},
-"bls:D540100": {
-"en": "Viennese apple strudel (stretched dough)",
-"de": "Wiener Apfelstrudel (Strudelteig)",
-"es": "Strudel de manzana vienés (masa estirada)"
-},
-"bls:D540200": {
-"en": "Apple strudel (stretched dough)",
-"de": "Apfelstrudel (Strudelteig)",
-"es": "Strudel de manzana (masa estirada)"
-},
-"bls:D4A1000": {
-"en": "Apple strudel (puff pastry)",
-"de": "Apfelstrudel (Blätterteig)",
-"es": "Strudel de manzana (hojaldre)"
-},
-"bls:D483400": {
-"en": "Apple strudel (shortcrust pastry)",
-"de": "Apfelstrudel (Mürbeteig)",
-"es": "Strudel de manzana (masa quebrada)"
-},
-"bls:D540300": {
-"en": "Cherry strudel (stretched dough)",
-"de": "Kirschstrudel (Strudelteig)",
-"es": "Strudel de cerezas (masa estirada)"
-},
-"bls:D4A1100": {
-"en": "Cherry strudel (puff pastry)",
-"de": "Kirschstrudel (Blätterteig)",
-"es": "Strudel de cerezas (hojaldre)"
-},
-"bls:D540400": {
-"en": "Quark strudel (stretched dough)",
-"de": "Topfenstrudel (Strudelteig)",
-"es": "Strudel de requesón (masa estirada)"
-},
-"bls:D3A6000": {
-"en": "No-bake cheesecake (with cream cheese)",
-"de": "Käsekuchen ohne Backen (mit Frischkäse)",
-"es": "Tarta de queso sin horno (con queso crema)"
-},
-"bls:D480200": {
-"en": "Quark cake (shortcrust pastry)",
-"de": "Käsekuchen (Mürbeteig)",
-"es": "Tarta de requesón (masa quebrada)"
-},
-"bls:D4A3000": {
-"en": "Quark cake (cheesecake) without crust",
-"de": "Käsekuchen ohne Boden",
-"es": "Tarta de requesón (tarta de queso) sin base"
-},
-"bls:Y8A5000": {
-"en": "Crème brûlée",
-"de": "Crème brûlée",
-"es": "Crème brûlée"
-},
-"bls:Y8A5020": {
-"en": "Panna cotta",
-"de": "Panna cotta",
-"es": "Panna cotta"
-},
-"bls:Y8D5010": {
-"en": "Tiramisu (egg-free) with liqueur",
-"de": "Tiramisu (ohne Ei) mit Likör",
-"es": "Tiramisú (sin huevo) con licor"
-},
-"bls:Y8D7010": {
-"en": "Tiramisu (egg-free) with liqueur and fruit",
-"de": "Tiramisu (ohne Ei) mit Likör und Früchten",
-"es": "Tiramisú (sin huevo) con licor y fruta"
-},
-"bls:D300600": {
-"en": "Black Forest cherry cake (chocolate sponge) with alcohol",
-"de": "Schwarzwälder Kirschtorte (Schokoladenbiskuit) mit Alkohol",
-"es": "Tarta Selva Negra (bizcocho de chocolate) con alcohol"
-},
-"bls:D300200": {
-"en": "Sachertorte",
-"de": "Sachertorte",
-"es": "Tarta Sacher"
-},
-"bls:D400800": {
-"en": "Muffins, blueberry",
-"de": "Heidelbeermuffins",
-"es": "Magdalenas de arándanos (muffins)"
-},
-"hmuz:halvaytar-flour-sunflower-oil": {
-"en": "Halvaitar: liquid flour halva with sunflower oil",
-"de": "Halwaitar: flüssiges Mehl-Halwa mit Sonnenblumenöl",
-"es": "Halvaitar: halva líquida de harina con aceite de girasol"
-},
-"hmuz:chak-chak-sugar-lemon-syrup": {
-"en": "Chak-chak in sugar-lemon syrup, without honey",
-"de": "Tschak-tschak in Zucker-Zitronen-Sirup, ohne Honig",
-"es": "Chak-chak en almíbar de azúcar y limón, sin miel"
-},
-"hmuz:navat-white-pure-sugar-estimate": {
-"en": "Nabat / navat, white, from pure sugar (approximate model)",
-"de": "Nawat / Nabat, weiß, aus reinem Zucker (Näherungsmodell)",
-"es": "Nabat / navat blanco, de azúcar puro (modelo aproximado)"
-},
-"kav:ZA38": {
-"en": "Adzhindzhukh — Abkhazian churchkhela",
-"de": "Adschindschuch — abchasische Tschurtschchela",
-"es": "Adzhindzhukh — churchjela abjasia"
-},
-"kav:ZA43C": {
-"en": "Churchkhela — with walnuts",
-"de": "Tschurtschchela — mit Walnüssen",
-"es": "Churchjela — con nueces"
-},
-"kav:ZA43A": {
-"en": "Churchkhela — with walnuts and hazelnuts",
-"de": "Tschurtschchela — mit Walnüssen und Haselnüssen",
-"es": "Churchjela — con nueces y avellanas"
-},
-"kav:ZA43B": {
-"en": "Churchkhela — with hazelnuts",
-"de": "Tschurtschchela — mit Haselnüssen",
-"es": "Churchjela — con avellanas"
-},
-"kav:ZG23": {
-"en": "Gozinaki — walnuts in honey",
-"de": "Gosinaki — Walnüsse in Honig",
-"es": "Gozinaki — nueces en miel"
-},
-"usda:167990": {
-"en": "Hard candy, regular",
-"de": "Hartkaramellen, normal",
-"es": "Caramelos duros, normales"
-},
-"bls:S361000": {
-"en": "Fruit gummies, chewy",
-"de": "Fruchtgummi, kaubar",
-"es": "Gominolas de fruta masticables"
-},
-"bls:S440000": {
-"en": "Fruit jelly candy",
-"de": "Fruchtgelee-Konfekt",
-"es": "Gominolas de gelatina de fruta"
-},
-"bls:S491000": {
-"en": "Sesame brittle (kozinak)",
-"de": "Sesamkrokant (Kosinak)",
-"es": "Crocante de sésamo (kozinak)"
-},
-"bls:S492000": {
-"en": "Peanut brittle (kozinak)",
-"de": "Erdnusskrokant (Kosinak)",
-"es": "Crocante de cacahuete (kozinak)"
-},
-"bls:Y846150": {
-"en": "Strawberry mousse (with cream)",
-"de": "Erdbeermousse (mit Sahne)",
-"es": "Mousse de fresa (con nata)"
-},
-"bls:Y855053": {
-"en": "Red berry pudding (rote Grütze)",
-"de": "Rote Grütze",
-"es": "Compota espesada de frutos rojos (rote Grütze)"
-},
-"bls:Y855312": {
-"en": "Red berry pudding, unsweetened",
-"de": "Rote Grütze, ohne Zucker",
-"es": "Compota espesada de frutos rojos, sin azúcar"
-},
-"bls:Y872160": {
-"en": "Strawberry cream (with gelatin)",
-"de": "Erdbeercreme (mit Gelatine)",
-"es": "Crema de fresa (con gelatina)"
-},
-"bls:Y855743": {
-"en": "Red berry pudding with vanilla sauce",
-"de": "Rote Grütze mit Vanillesoße",
-"es": "Compota espesada de frutos rojos con salsa de vainilla"
-},
-"bls:D200300": {
-"en": "Strawberry cake with glaze jelly (sponge batter)",
-"de": "Erdbeerkuchen mit Tortenguss (Rührteig)",
-"es": "Tarta de fresa con gelatina (masa de bizcocho)"
-},
-"bls:D741000": {
-"en": "Doughnut, chocolate-glazed, deep-fried",
-"de": "Donut mit Schokoladenglasur, frittiert",
-"es": "Dónut con glaseado de chocolate, frito"
-},
-"bls:D771700": {
-"en": "Croissant with nut-chocolate spread",
-"de": "Croissant mit Nuss-Nougat-Creme",
-"es": "Cruasán con crema de cacao y avellanas"
-},
-"hmdessert:label:haribo-goldbears-uk": {
-"en": "Gummy bears",
-"de": "Gummibärchen",
-"es": "Ositos de gominola"
-},
-"hmdessert:label:trolli-saure-gluehwuermchen-de": {
-"en": "Sour gummy worms",
-"de": "Saure Fruchtgummi-Würmer",
-"es": "Gusanitos de gominola ácidos"
-},
-"hmdessert:label:haribo-rainbow-strips-zing-uk": {
-"en": "Sour gummy belts",
-"de": "Saure Fruchtgummi-Streifen",
-"es": "Tiras de gominola ácidas"
-},
-"hmdessert:label:chupachups-best-of-uk": {
-"en": "Lollipops, assorted",
-"de": "Lutscher, gemischt",
-"es": "Piruletas, surtidas"
-},
-"hmdessert:label:pastoret-crema-catalana-150g-es": {
-"en": "Crema catalana",
-"de": "Crema catalana",
-"es": "Crema catalana"
-},
-"hmdessert:label:pasquier-pain-au-chocolat-fr": {
-"en": "Pain au chocolat, chocolate puff pastry",
-"de": "Pain au chocolat, Schokoladen-Blätterteiggebäck",
-"es": "Napolitana de chocolate (pain au chocolat)"
-},
-"hmdessert:label:ekler-waffle-condensed-ru": {
-"en": "Wafer roll with cream filling and condensed milk",
-"de": "Waffelröllchen mit Sahnefüllung und Kondensmilch",
-"es": "Barquillo relleno de crema y leche condensada"
-},
-"hmdessert:label:myasnov-custard-white-glaze-ru": {
-"en": "Eclair with custard and white chocolate glaze",
-"de": "Eclair mit Vanillecreme und weißer Schokoladenglasur",
-"es": "Éclair con crema pastelera y glaseado de chocolate blanco"
-},
-"hmdessert:label:myasnov-buttercream-dark-glaze-ru": {
-"en": "Eclair with custard buttercream and chocolate fondant",
-"de": "Eclair mit Pudding-Buttercreme und Schokoladenfondant",
-"es": "Éclair con crema de mantequilla pastelera y fondant de chocolate"
-},
-"hmdessert:label:marr-mini-eclair-37080161-ru": {
-"en": "Mini eclair with vanilla custard and chocolate glaze",
-"de": "Mini-Eclair mit Vanillecreme und Schokoladenglasur",
-"es": "Mini éclair con crema pastelera de vainilla y glaseado de chocolate"
-},
-"hmdessert:label:wienerwald-turtle-ru": {
-"en": "\"Cherepashka\" (turtle) cake with vanilla sour cream frosting and chocolate glaze",
-"de": "Torte „Tscherepaschka“ (Schildkröte) mit Vanille-Schmand-Creme und Schokoladenglasur",
-"es": "Tarta «Cherepashka» (tortuga) con crema de vainilla y nata agria y glaseado de chocolate"
-},
-"hmdessert:label:bonjour-zebra-cream-ru": {
-"en": "\"Zebra\" cake with sour cream frosting",
-"de": "Torte „Zebra“ mit Schmandcreme",
-"es": "Tarta «Cebra» con crema de nata agria"
-},
-"hmdessert:label:domvypechki-zebra-orange-ru": {
-"en": "\"Zebra\" cake, orange, without frosting",
-"de": "Kuchen „Zebra“, Orange, ohne Creme",
-"es": "Bizcocho «Cebra» de naranja, sin crema"
-},
-"hmdessert:label:dartmoor-raspberry-sorbet-uk": {
-"en": "Sorbet, raspberry",
-"de": "Himbeersorbet",
-"es": "Sorbete de frambuesa"
-},
-"hmdessert:label:dartmoor-lemon-sorbet-uk": {
-"en": "Sorbet, lemon",
-"de": "Zitronensorbet",
-"es": "Sorbete de limón"
-},
-"hmdessert:label:cinnabon-classic-us": {
-"en": "Cinnamon roll with cream cheese frosting",
-"de": "Zimtschnecke mit Frischkäse-Glasur",
-"es": "Rollo de canela con glaseado de queso crema"
-},
-"hmdessert:label:cinnabon-minibon-us": {
-"en": "Mini cinnamon roll with cream cheese frosting",
-"de": "Mini-Zimtschnecke mit Frischkäse-Glasur",
-"es": "Mini rollo de canela con glaseado de queso crema"
-},
-"hmdessert:label:cinnabon-caramel-pecanbon-us": {
-"en": "Cinnamon roll with caramel and pecans",
-"de": "Zimtschnecke mit Karamell und Pekannüssen",
-"es": "Rollo de canela con caramelo y pacanas"
-},
-"hmdessert:label:hostess-powdered-donettes-us": {
-"en": "Mini doughnuts with powdered sugar",
-"de": "Mini-Donuts mit Puderzucker",
-"es": "Mini dónuts con azúcar glas"
-},
-"hmdessert:label:cheeseberry-chocolate-correx-ru": {
-"en": "Cheesecake, chocolate",
-"de": "Schokoladen-Käsekuchen",
-"es": "Tarta de queso de chocolate"
-},
-"hmdessert:label:coop-hazelnut-croccante-it": {
-"en": "Hazelnut brittle",
-"de": "Haselnusskrokant",
-"es": "Crocante de avellana"
-},
-"hmdessert:label:brittle-brittle-mixed-nut-us": {
-"en": "Almond, cashew and pecan brittle",
-"de": "Krokant aus Mandeln, Cashews und Pekannüssen",
-"es": "Crocante de almendra, anacardo y pacana"
-},
-"hmdessert:label:chupa-chups-cola-faces-nz": {
-"en": "Flat lollipop, cola flavor",
-"de": "Flacher Lutscher, Colageschmack",
-"es": "Piruleta plana sabor cola"
-},
-"hmdessert:label:trolli-sour-octopus-es": {
-"en": "Sour gummy \"Octopuses\"",
-"de": "Saures Fruchtgummi „Kraken“",
-"es": "Gominolas ácidas «Pulpitos»"
-},
-"hmdessert:label:gyg-churros-chocolate-au": {
-"en": "Churros with chocolate sauce",
-"de": "Churros mit Schokoladensoße",
-"es": "Churros con salsa de chocolate"
-},
-"hmdessert:label:prime-star-mango-plombir-ru": {
-"en": "Mousse cake with mango and passion fruit",
-"de": "Mousse-Törtchen mit Mango und Maracuja",
-"es": "Pastel de mousse de mango y maracuyá"
-},
-"hmdessert:label:farfor-caramel-peanut-ru": {
-"en": "Cheesecake, caramel peanut",
-"de": "Karamell-Käsekuchen mit Erdnüssen",
-"es": "Tarta de queso de caramelo con cacahuetes"
-},
-"hmdessert:cheesecake-strawberry-90-10": {
-"en": "Cheesecake with strawberries: calculated portion 90 + 10 g",
-"de": "Käsekuchen mit Erdbeeren: berechnete Portion 90 + 10 g",
-"es": "Tarta de queso con fresas: ración calculada 90 + 10 g"
-},
-"hmdessert:brownie-icecream-60-40": {
-"en": "Brownie with vanilla ice cream: calculated portion 60 + 40 g",
-"de": "Brownie mit Vanilleeis: berechnete Portion 60 + 40 g",
-"es": "Brownie con helado de vainilla: ración calculada 60 + 40 g"
-},
-"hmdessert:seed-kozinaki-deluxe-440g": {
-"en": "Sunflower seed kozinaki with sesame, sugar and honey",
-"de": "Sonnenblumen-Kosinaki mit Sesam, Zucker und Honig",
-"es": "Kozinaki de pipas de girasol con sésamo, azúcar y miel"
-},
-"hmdessert:label:nuttinelle-klassika-ru": {
-"en": "Oreshki (nut-shaped cookies) with boiled condensed milk",
-"de": "Oreschki (Nussgebäck) mit gekochter Kondensmilch",
-"es": "Oreshki (galletas en forma de nuez) con leche condensada cocida"
-},
-"hmdessert:label:jon-donaire-new-york-25386-us": {
-"en": "New York cheesecake, classic",
-"de": "New York Cheesecake, klassisch",
-"es": "Tarta de queso New York, clásica"
-},
-"hmdessert:label:dukeshill-lemon-posset-uk": {
-"en": "Lemon posset",
-"de": "Zitronen-Posset",
-"es": "Posset de limón"
-},
-"hmdessert:label:kyivbkk-french-eclair-ua": {
-"en": "Eclair with custard and powdered sugar",
-"de": "Eclair mit Vanillecreme und Puderzucker",
-"es": "Éclair con crema pastelera y azúcar glas"
-},
-"hmuz:nishalda-mominova-2006-partial-estimate": {
-"en": "Nishalda (whipped egg white and sugar dessert)",
-"de": "Nischalda (Dessert aus geschlagenem Eiweiß und Zucker)",
-"es": "Nishalda (postre de clara de huevo batida y azúcar)"
-},
-"hmuz:navat-delikateska-grape-juice-27731": {
-"en": "Navat (crystallized sugar) with grape juice and spices",
-"de": "Nawat (Kandiszucker) mit Traubensaft und Gewürzen",
-"es": "Navat (azúcar cristalizado) con zumo de uva y especias"
-}
-}
+ "catalog": "desserts",
+ "note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+ "names": {
+  "usda:172711": {
+   "en": "Cheesecake, commercially prepared",
+   "de": "Käsekuchen, industriell hergestellt",
+   "es": "Tarta de queso, industrial"
+  },
+  "usda:172712": {
+   "en": "Cheesecake, no-bake, from mix",
+   "de": "Käsekuchen ohne Backen, aus Backmischung",
+   "es": "Tarta de queso sin horno, de preparado"
+  },
+  "usda:172713": {
+   "en": "Brownie, commercially prepared",
+   "de": "Brownie, industriell hergestellt",
+   "es": "Brownie, industrial"
+  },
+  "usda:174949": {
+   "en": "Brownie, homemade recipe",
+   "de": "Brownie, nach Rezept",
+   "es": "Brownie, receta casera"
+  },
+  "usda:174987": {
+   "en": "Croissant, butter",
+   "de": "Buttercroissant",
+   "es": "Cruasán de mantequilla"
+  },
+  "usda:174988": {
+   "en": "Croissant, apple",
+   "de": "Croissant mit Apfel",
+   "es": "Cruasán de manzana"
+  },
+  "usda:172756": {
+   "en": "French cruller, glazed",
+   "de": "French Cruller, glasiert",
+   "es": "Cruller francés, glaseado"
+  },
+  "usda:172757": {
+   "en": "Doughnut, yeast-leavened, with creme filling",
+   "de": "Hefe-Donut mit Cremefüllung",
+   "es": "Dónut de levadura, relleno de crema"
+  },
+  "usda:172758": {
+   "en": "Doughnut, yeast-leavened, glazed, enriched flour",
+   "de": "Hefe-Donut, glasiert, angereichertes Mehl",
+   "es": "Dónut de levadura, glaseado, harina enriquecida"
+  },
+  "usda:172759": {
+   "en": "Doughnut, yeast-leavened, with jelly filling",
+   "de": "Hefe-Donut mit Geleefüllung",
+   "es": "Dónut de levadura, relleno de mermelada"
+  },
+  "usda:174990": {
+   "en": "Doughnut, cake-type, plain, unsugared",
+   "de": "Rührteig-Donut, ohne Zuckerbestreuung",
+   "es": "Dónut tipo bizcocho, sin azúcar espolvoreado"
+  },
+  "usda:174991": {
+   "en": "Doughnut, cake-type, chocolate-coated",
+   "de": "Rührteig-Donut, mit Schokoladenüberzug",
+   "es": "Dónut tipo bizcocho, cobertura de chocolate"
+  },
+  "usda:174992": {
+   "en": "Doughnut, cake-type, sugared or glazed",
+   "de": "Rührteig-Donut, gezuckert oder glasiert",
+   "es": "Dónut tipo bizcocho, azucarado o glaseado"
+  },
+  "usda:174993": {
+   "en": "Doughnut, cake-type, chocolate, sugared or glazed",
+   "de": "Schoko-Rührteig-Donut, gezuckert oder glasiert",
+   "es": "Dónut tipo bizcocho de chocolate, azucarado o glaseado"
+  },
+  "bls:Y996440": {
+   "en": "Sorbet, lemon",
+   "de": "Zitronensorbet",
+   "es": "Sorbete de limón"
+  },
+  "bls:S201000": {
+   "en": "Sorbet, fruit",
+   "de": "Fruchtsorbet",
+   "es": "Sorbete de frutas"
+  },
+  "bls:D7A5300": {
+   "en": "Cinnamon roll, yeast dough",
+   "de": "Zimtschnecke, Hefeteig",
+   "es": "Rollo de canela, masa de levadura"
+  },
+  "bls:D770100": {
+   "en": "Poppy seed swirls (puff pastry)",
+   "de": "Mohnschnecken (Blätterteig)",
+   "es": "Caracolas de amapola (hojaldre)"
+  },
+  "bls:D7A5100": {
+   "en": "Nut swirls (yeast dough)",
+   "de": "Nussschnecken (Hefeteig)",
+   "es": "Caracolas de nueces (masa de levadura)"
+  },
+  "bls:D7A5200": {
+   "en": "Custard swirls (yeast dough)",
+   "de": "Puddingschnecken (Hefeteig)",
+   "es": "Caracolas de crema pastelera (masa de levadura)"
+  },
+  "bls:D752100": {
+   "en": "Raisin and almond swirls (yeast dough)",
+   "de": "Rosinen-Mandel-Schnecken (Hefeteig)",
+   "es": "Caracolas de pasas y almendras (masa de levadura)"
+  },
+  "bls:D7A6000": {
+   "en": "Berliner doughnut, unfilled, deep-fried",
+   "de": "Berliner ohne Füllung, frittiert",
+   "es": "Berlinesa sin relleno, frita"
+  },
+  "bls:D7A6200": {
+   "en": "Berliner doughnut with jam, deep-fried",
+   "de": "Berliner mit Konfitüre, frittiert",
+   "es": "Berlinesa con mermelada, frita"
+  },
+  "bls:D7A6400": {
+   "en": "Berliner doughnut with plum butter, deep-fried",
+   "de": "Berliner mit Pflaumenmus, frittiert",
+   "es": "Berlinesa con compota de ciruela, frita"
+  },
+  "bls:D7A6500": {
+   "en": "Berliner doughnut with custard, deep-fried",
+   "de": "Berliner mit Vanillecreme, frittiert",
+   "es": "Berlinesa con crema pastelera, frita"
+  },
+  "bls:D7A6300": {
+   "en": "Berliner doughnut with nut-chocolate spread, deep-fried",
+   "de": "Berliner mit Nuss-Nougat-Creme, frittiert",
+   "es": "Berlinesa con crema de cacao y avellanas, frita"
+  },
+  "bls:D720300": {
+   "en": "Eclairs with cream",
+   "de": "Eclairs mit Sahne",
+   "es": "Éclairs con nata"
+  },
+  "bls:D720200": {
+   "en": "Profiteroles (choux pastry) with cream",
+   "de": "Windbeutel (Brandteig) mit Sahne",
+   "es": "Profiteroles (masa choux) con nata"
+  },
+  "bls:D720500": {
+   "en": "Profiteroles (choux pastry) with cream and cherries",
+   "de": "Windbeutel (Brandteig) mit Sahne und Kirschen",
+   "es": "Profiteroles (masa choux) con nata y cerezas"
+  },
+  "bls:D540100": {
+   "en": "Viennese apple strudel (stretched dough)",
+   "de": "Wiener Apfelstrudel (Strudelteig)",
+   "es": "Strudel de manzana vienés (masa estirada)"
+  },
+  "bls:D540200": {
+   "en": "Apple strudel (stretched dough)",
+   "de": "Apfelstrudel (Strudelteig)",
+   "es": "Strudel de manzana (masa estirada)"
+  },
+  "bls:D4A1000": {
+   "en": "Apple strudel (puff pastry)",
+   "de": "Apfelstrudel (Blätterteig)",
+   "es": "Strudel de manzana (hojaldre)"
+  },
+  "bls:D483400": {
+   "en": "Apple strudel (shortcrust pastry)",
+   "de": "Apfelstrudel (Mürbeteig)",
+   "es": "Strudel de manzana (masa quebrada)"
+  },
+  "bls:D540300": {
+   "en": "Cherry strudel (stretched dough)",
+   "de": "Kirschstrudel (Strudelteig)",
+   "es": "Strudel de cerezas (masa estirada)"
+  },
+  "bls:D4A1100": {
+   "en": "Cherry strudel (puff pastry)",
+   "de": "Kirschstrudel (Blätterteig)",
+   "es": "Strudel de cerezas (hojaldre)"
+  },
+  "bls:D540400": {
+   "en": "Quark strudel (stretched dough)",
+   "de": "Topfenstrudel (Strudelteig)",
+   "es": "Strudel de requesón (masa estirada)"
+  },
+  "bls:D3A6000": {
+   "en": "No-bake cheesecake (with cream cheese)",
+   "de": "Käsekuchen ohne Backen (mit Frischkäse)",
+   "es": "Tarta de queso sin horno (con queso crema)"
+  },
+  "bls:D480200": {
+   "en": "Quark cake (shortcrust pastry)",
+   "de": "Käsekuchen (Mürbeteig)",
+   "es": "Tarta de requesón (masa quebrada)"
+  },
+  "bls:D4A3000": {
+   "en": "Quark cake (cheesecake) without crust",
+   "de": "Käsekuchen ohne Boden",
+   "es": "Tarta de requesón (tarta de queso) sin base"
+  },
+  "bls:Y8A5000": {
+   "en": "Crème brûlée",
+   "de": "Crème brûlée",
+   "es": "Crème brûlée"
+  },
+  "bls:Y8A5020": {
+   "en": "Panna cotta",
+   "de": "Panna cotta",
+   "es": "Panna cotta"
+  },
+  "bls:Y8D5010": {
+   "en": "Tiramisu (egg-free) with liqueur",
+   "de": "Tiramisu (ohne Ei) mit Likör",
+   "es": "Tiramisú (sin huevo) con licor"
+  },
+  "bls:Y8D7010": {
+   "en": "Tiramisu (egg-free) with liqueur and fruit",
+   "de": "Tiramisu (ohne Ei) mit Likör und Früchten",
+   "es": "Tiramisú (sin huevo) con licor y fruta"
+  },
+  "bls:D300600": {
+   "en": "Black Forest cherry cake (chocolate sponge) with alcohol",
+   "de": "Schwarzwälder Kirschtorte (Schokoladenbiskuit) mit Alkohol",
+   "es": "Tarta Selva Negra (bizcocho de chocolate) con alcohol"
+  },
+  "bls:D300200": {
+   "en": "Sachertorte",
+   "de": "Sachertorte",
+   "es": "Tarta Sacher"
+  },
+  "bls:D400800": {
+   "en": "Muffins, blueberry",
+   "de": "Heidelbeermuffins",
+   "es": "Magdalenas de arándanos (muffins)"
+  },
+  "hmuz:halvaytar-flour-sunflower-oil": {
+   "en": "Halvaitar: liquid flour halva with sunflower oil",
+   "de": "Halwaitar: flüssiges Mehl-Halwa mit Sonnenblumenöl",
+   "es": "Halvaitar: halva líquida de harina con aceite de girasol"
+  },
+  "hmuz:chak-chak-sugar-lemon-syrup": {
+   "en": "Chak-chak in sugar-lemon syrup, without honey",
+   "de": "Tschak-tschak in Zucker-Zitronen-Sirup, ohne Honig",
+   "es": "Chak-chak en almíbar de azúcar y limón, sin miel"
+  },
+  "hmuz:navat-white-pure-sugar-estimate": {
+   "en": "Nabat / navat, white, from pure sugar (approximate model)",
+   "de": "Nawat / Nabat, weiß, aus reinem Zucker (Näherungsmodell)",
+   "es": "Nabat / navat blanco, de azúcar puro (modelo aproximado)"
+  },
+  "kav:ZA38": {
+   "en": "Adzhindzhukh — Abkhazian churchkhela",
+   "de": "Adschindschuch — abchasische Tschurtschchela",
+   "es": "Adzhindzhukh — churchjela abjasa"
+  },
+  "kav:ZA43C": {
+   "en": "Churchkhela — with walnuts",
+   "de": "Tschurtschchela — mit Walnüssen",
+   "es": "Churchjela — con nueces"
+  },
+  "kav:ZA43A": {
+   "en": "Churchkhela — with walnuts and hazelnuts",
+   "de": "Tschurtschchela — mit Walnüssen und Haselnüssen",
+   "es": "Churchjela — con nueces y avellanas"
+  },
+  "kav:ZA43B": {
+   "en": "Churchkhela — with hazelnuts",
+   "de": "Tschurtschchela — mit Haselnüssen",
+   "es": "Churchjela — con avellanas"
+  },
+  "kav:ZG23": {
+   "en": "Gozinaki — walnuts in honey",
+   "de": "Gosinaki — Walnüsse in Honig",
+   "es": "Gozinaki — nueces en miel"
+  },
+  "usda:167990": {
+   "en": "Hard candy, regular",
+   "de": "Hartkaramellen, normal",
+   "es": "Caramelos duros, normales"
+  },
+  "bls:S361000": {
+   "en": "Fruit gummies, chewy",
+   "de": "Fruchtgummi, kaubar",
+   "es": "Gominolas de fruta masticables"
+  },
+  "bls:S440000": {
+   "en": "Fruit jelly candy",
+   "de": "Fruchtgelee-Konfekt",
+   "es": "Gominolas de gelatina de fruta"
+  },
+  "bls:S491000": {
+   "en": "Sesame brittle (kozinak)",
+   "de": "Sesamkrokant (Kosinak)",
+   "es": "Crocante de sésamo (kozinak)"
+  },
+  "bls:S492000": {
+   "en": "Peanut brittle (kozinak)",
+   "de": "Erdnusskrokant (Kosinak)",
+   "es": "Crocante de cacahuete (kozinak)"
+  },
+  "bls:Y846150": {
+   "en": "Strawberry mousse (with cream)",
+   "de": "Erdbeermousse (mit Sahne)",
+   "es": "Mousse de fresa (con nata)"
+  },
+  "bls:Y855053": {
+   "en": "Red berry pudding (rote Grütze)",
+   "de": "Rote Grütze",
+   "es": "Compota espesada de frutos rojos (rote Grütze)"
+  },
+  "bls:Y855312": {
+   "en": "Red berry pudding, unsweetened",
+   "de": "Rote Grütze, ohne Zucker",
+   "es": "Compota espesada de frutos rojos, sin azúcar"
+  },
+  "bls:Y872160": {
+   "en": "Strawberry cream (with gelatin)",
+   "de": "Erdbeercreme (mit Gelatine)",
+   "es": "Crema de fresa (con gelatina)"
+  },
+  "bls:Y855743": {
+   "en": "Red berry pudding with vanilla sauce",
+   "de": "Rote Grütze mit Vanillesoße",
+   "es": "Compota espesada de frutos rojos con salsa de vainilla"
+  },
+  "bls:D200300": {
+   "en": "Strawberry cake with glaze jelly (sponge batter)",
+   "de": "Erdbeerkuchen mit Tortenguss (Rührteig)",
+   "es": "Tarta de fresa con gelatina (masa de bizcocho)"
+  },
+  "bls:D741000": {
+   "en": "Doughnut, chocolate-glazed, deep-fried",
+   "de": "Donut mit Schokoladenglasur, frittiert",
+   "es": "Dónut con glaseado de chocolate, frito"
+  },
+  "bls:D771700": {
+   "en": "Croissant with nut-chocolate spread",
+   "de": "Croissant mit Nuss-Nougat-Creme",
+   "es": "Cruasán con crema de cacao y avellanas"
+  },
+  "hmdessert:label:haribo-goldbears-uk": {
+   "en": "Gummy bears",
+   "de": "Gummibärchen",
+   "es": "Ositos de gominola"
+  },
+  "hmdessert:label:trolli-saure-gluehwuermchen-de": {
+   "en": "Sour gummy worms",
+   "de": "Saure Fruchtgummi-Würmer",
+   "es": "Gusanitos de gominola ácidos"
+  },
+  "hmdessert:label:haribo-rainbow-strips-zing-uk": {
+   "en": "Sour gummy belts",
+   "de": "Saure Fruchtgummi-Streifen",
+   "es": "Tiras de gominola ácidas"
+  },
+  "hmdessert:label:chupachups-best-of-uk": {
+   "en": "Lollipops, assorted",
+   "de": "Lutscher, gemischt",
+   "es": "Piruletas, surtidas"
+  },
+  "hmdessert:label:pastoret-crema-catalana-150g-es": {
+   "en": "Crema catalana",
+   "de": "Crema catalana",
+   "es": "Crema catalana"
+  },
+  "hmdessert:label:pasquier-pain-au-chocolat-fr": {
+   "en": "Pain au chocolat, chocolate puff pastry",
+   "de": "Pain au chocolat, Schokoladen-Blätterteiggebäck",
+   "es": "Napolitana de chocolate (pain au chocolat)"
+  },
+  "hmdessert:label:ekler-waffle-condensed-ru": {
+   "en": "Wafer roll with cream filling and condensed milk",
+   "de": "Waffelröllchen mit Sahnefüllung und Kondensmilch",
+   "es": "Barquillo relleno de crema y leche condensada"
+  },
+  "hmdessert:label:myasnov-custard-white-glaze-ru": {
+   "en": "Eclair with custard and white chocolate glaze",
+   "de": "Eclair mit Vanillecreme und weißer Schokoladenglasur",
+   "es": "Éclair con crema pastelera y glaseado de chocolate blanco"
+  },
+  "hmdessert:label:myasnov-buttercream-dark-glaze-ru": {
+   "en": "Eclair with custard buttercream and chocolate fondant",
+   "de": "Eclair mit Pudding-Buttercreme und Schokoladenfondant",
+   "es": "Éclair con crema de mantequilla pastelera y fondant de chocolate"
+  },
+  "hmdessert:label:marr-mini-eclair-37080161-ru": {
+   "en": "Mini eclair with vanilla custard and chocolate glaze",
+   "de": "Mini-Eclair mit Vanillecreme und Schokoladenglasur",
+   "es": "Mini éclair con crema pastelera de vainilla y glaseado de chocolate"
+  },
+  "hmdessert:label:wienerwald-turtle-ru": {
+   "en": "\"Cherepashka\" (turtle) cake with vanilla sour cream frosting and chocolate glaze",
+   "de": "Torte „Tscherepaschka“ (Schildkröte) mit Vanille-Schmand-Creme und Schokoladenglasur",
+   "es": "Tarta «Cherepashka» (tortuga) con crema de vainilla y nata agria y glaseado de chocolate"
+  },
+  "hmdessert:label:bonjour-zebra-cream-ru": {
+   "en": "\"Zebra\" cake with sour cream frosting",
+   "de": "Torte „Zebra“ mit Schmandcreme",
+   "es": "Tarta «Cebra» con crema de nata agria"
+  },
+  "hmdessert:label:domvypechki-zebra-orange-ru": {
+   "en": "\"Zebra\" cake, orange, without frosting",
+   "de": "Kuchen „Zebra“, Orange, ohne Creme",
+   "es": "Bizcocho «Cebra» de naranja, sin crema"
+  },
+  "hmdessert:label:dartmoor-raspberry-sorbet-uk": {
+   "en": "Sorbet, raspberry",
+   "de": "Himbeersorbet",
+   "es": "Sorbete de frambuesa"
+  },
+  "hmdessert:label:dartmoor-lemon-sorbet-uk": {
+   "en": "Sorbet, lemon",
+   "de": "Zitronensorbet",
+   "es": "Sorbete de limón"
+  },
+  "hmdessert:label:cinnabon-classic-us": {
+   "en": "Cinnamon roll with cream cheese frosting",
+   "de": "Zimtschnecke mit Frischkäse-Glasur",
+   "es": "Rollo de canela con glaseado de queso crema"
+  },
+  "hmdessert:label:cinnabon-minibon-us": {
+   "en": "Mini cinnamon roll with cream cheese frosting",
+   "de": "Mini-Zimtschnecke mit Frischkäse-Glasur",
+   "es": "Mini rollo de canela con glaseado de queso crema"
+  },
+  "hmdessert:label:cinnabon-caramel-pecanbon-us": {
+   "en": "Cinnamon roll with caramel and pecans",
+   "de": "Zimtschnecke mit Karamell und Pekannüssen",
+   "es": "Rollo de canela con caramelo y pacanas"
+  },
+  "hmdessert:label:hostess-powdered-donettes-us": {
+   "en": "Mini doughnuts with powdered sugar",
+   "de": "Mini-Donuts mit Puderzucker",
+   "es": "Mini dónuts con azúcar glas"
+  },
+  "hmdessert:label:cheeseberry-chocolate-correx-ru": {
+   "en": "Cheesecake, chocolate",
+   "de": "Schokoladen-Käsekuchen",
+   "es": "Tarta de queso de chocolate"
+  },
+  "hmdessert:label:coop-hazelnut-croccante-it": {
+   "en": "Hazelnut brittle",
+   "de": "Haselnusskrokant",
+   "es": "Crocante de avellana"
+  },
+  "hmdessert:label:brittle-brittle-mixed-nut-us": {
+   "en": "Almond, cashew and pecan brittle",
+   "de": "Krokant aus Mandeln, Cashews und Pekannüssen",
+   "es": "Crocante de almendra, anacardo y pacana"
+  },
+  "hmdessert:label:chupa-chups-cola-faces-nz": {
+   "en": "Flat lollipop, cola flavor",
+   "de": "Flacher Lutscher, Colageschmack",
+   "es": "Piruleta plana sabor cola"
+  },
+  "hmdessert:label:trolli-sour-octopus-es": {
+   "en": "Sour gummy \"Octopuses\"",
+   "de": "Saures Fruchtgummi „Kraken“",
+   "es": "Gominolas ácidas «Pulpitos»"
+  },
+  "hmdessert:label:gyg-churros-chocolate-au": {
+   "en": "Churros with chocolate sauce",
+   "de": "Churros mit Schokoladensoße",
+   "es": "Churros con salsa de chocolate"
+  },
+  "hmdessert:label:prime-star-mango-plombir-ru": {
+   "en": "Mousse cake with mango and passion fruit",
+   "de": "Mousse-Törtchen mit Mango und Maracuja",
+   "es": "Pastel de mousse de mango y maracuyá"
+  },
+  "hmdessert:label:farfor-caramel-peanut-ru": {
+   "en": "Cheesecake, caramel peanut",
+   "de": "Karamell-Käsekuchen mit Erdnüssen",
+   "es": "Tarta de queso de caramelo con cacahuetes"
+  },
+  "hmdessert:cheesecake-strawberry-90-10": {
+   "en": "Cheesecake with strawberries: calculated portion 90 + 10 g",
+   "de": "Käsekuchen mit Erdbeeren: berechnete Portion 90 + 10 g",
+   "es": "Tarta de queso con fresas: ración calculada 90 + 10 g"
+  },
+  "hmdessert:brownie-icecream-60-40": {
+   "en": "Brownie with vanilla ice cream: calculated portion 60 + 40 g",
+   "de": "Brownie mit Vanilleeis: berechnete Portion 60 + 40 g",
+   "es": "Brownie con helado de vainilla: ración calculada 60 + 40 g"
+  },
+  "hmdessert:seed-kozinaki-deluxe-440g": {
+   "en": "Sunflower seed kozinaki with sesame, sugar and honey",
+   "de": "Sonnenblumen-Kosinaki mit Sesam, Zucker und Honig",
+   "es": "Kozinaki de pipas de girasol con sésamo, azúcar y miel"
+  },
+  "hmdessert:label:nuttinelle-klassika-ru": {
+   "en": "Oreshki (nut-shaped cookies) with boiled condensed milk",
+   "de": "Oreschki (Nussgebäck) mit gekochter Kondensmilch",
+   "es": "Oreshki (galletas en forma de nuez) con leche condensada cocida"
+  },
+  "hmdessert:label:jon-donaire-new-york-25386-us": {
+   "en": "New York cheesecake, classic",
+   "de": "New York Cheesecake, klassisch",
+   "es": "Tarta de queso New York, clásica"
+  },
+  "hmdessert:label:dukeshill-lemon-posset-uk": {
+   "en": "Lemon posset",
+   "de": "Zitronen-Posset",
+   "es": "Posset de limón"
+  },
+  "hmdessert:label:kyivbkk-french-eclair-ua": {
+   "en": "Eclair with custard and powdered sugar",
+   "de": "Eclair mit Vanillecreme und Puderzucker",
+   "es": "Éclair con crema pastelera y azúcar glas"
+  },
+  "hmuz:nishalda-mominova-2006-partial-estimate": {
+   "en": "Nishalda (whipped egg white and sugar dessert)",
+   "de": "Nischalda (Dessert aus geschlagenem Eiweiß und Zucker)",
+   "es": "Nishalda (postre de clara de huevo batida y azúcar)"
+  },
+  "hmuz:navat-delikateska-grape-juice-27731": {
+   "en": "Navat (crystallized sugar) with grape juice and spices",
+   "de": "Nawat (Kandiszucker) mit Traubensaft und Gewürzen",
+   "es": "Navat (azúcar cristalizado) con zumo de uva y especias"
+  }
+ },
+ "reviewed": "Fable 5.2 · 08.12.2026"
 }

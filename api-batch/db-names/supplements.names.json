@@ -1,161 +1,162 @@
 {
-"catalog": "supplements",
-"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
-"names": {
-"fish-oil": {
-"en": "Fish oil",
-"de": "Fischöl",
-"es": "Aceite de pescado"
-},
-"omega-3": {
-"en": "Omega-3",
-"de": "Omega-3",
-"es": "Omega-3"
-},
-"magnesium-citrate": {
-"en": "Magnesium, citrate",
-"de": "Magnesium, Citrat",
-"es": "Magnesio, citrato"
-},
-"magnesium-bisglycinate": {
-"en": "Magnesium, bisglycinate",
-"de": "Magnesium, Bisglycinat",
-"es": "Magnesio, bisglicinato"
-},
-"magnesium-malate": {
-"en": "Magnesium, malate",
-"de": "Magnesium, Malat",
-"es": "Magnesio, malato"
-},
-"magnesium-taurate": {
-"en": "Magnesium, taurate",
-"de": "Magnesium, Taurat",
-"es": "Magnesio, taurato"
-},
-"magnesium-threonate": {
-"en": "Magnesium, L-threonate",
-"de": "Magnesium, L-Threonat",
-"es": "Magnesio, L-treonato"
-},
-"magnesium-oxide": {
-"en": "Magnesium, oxide",
-"de": "Magnesium, Oxid",
-"es": "Magnesio, óxido"
-},
-"magnesium-chloride": {
-"en": "Magnesium, chloride",
-"de": "Magnesium, Chlorid",
-"es": "Magnesio, cloruro"
-},
-"creatine-monohydrate": {
-"en": "Creatine monohydrate",
-"de": "Kreatin-Monohydrat",
-"es": "Creatina monohidrato"
-},
-"protein-whey-concentrate": {
-"en": "Whey protein, concentrate",
-"de": "Molkenprotein, Konzentrat",
-"es": "Proteína de suero, concentrado"
-},
-"protein-whey-isolate": {
-"en": "Whey protein, isolate",
-"de": "Molkenprotein, Isolat",
-"es": "Proteína de suero, aislado"
-},
-"protein-whey-hydrolysate": {
-"en": "Whey protein, hydrolysate",
-"de": "Molkenprotein, Hydrolysat",
-"es": "Proteína de suero, hidrolizado"
-},
-"protein-casein": {
-"en": "Casein",
-"de": "Casein",
-"es": "Caseína"
-},
-"protein-soy": {
-"en": "Soy protein",
-"de": "Sojaprotein",
-"es": "Proteína de soja"
-},
-"protein-pea": {
-"en": "Pea protein",
-"de": "Erbsenprotein",
-"es": "Proteína de guisante"
-},
-"protein-rice": {
-"en": "Rice protein",
-"de": "Reisprotein",
-"es": "Proteína de arroz"
-},
-"protein-plant-blend": {
-"en": "Plant protein, blend",
-"de": "Pflanzenprotein, Mischung",
-"es": "Proteína vegetal, mezcla"
-},
-"collagen": {
-"en": "Collagen",
-"de": "Kollagen",
-"es": "Colágeno"
-},
-"vitamin-d3": {
-"en": "Vitamin D3",
-"de": "Vitamin D3",
-"es": "Vitamina D3"
-},
-"vitamin-d2": {
-"en": "Vitamin D2",
-"de": "Vitamin D2",
-"es": "Vitamina D2"
-},
-"vitamin-c": {
-"en": "Vitamin C",
-"de": "Vitamin C",
-"es": "Vitamina C"
-},
-"vitamin-b12": {
-"en": "Vitamin B12",
-"de": "Vitamin B12",
-"es": "Vitamina B12"
-},
-"vitamin-k2": {
-"en": "Vitamin K2",
-"de": "Vitamin K2",
-"es": "Vitamina K2"
-},
-"zinc": {
-"en": "Zinc",
-"de": "Zink",
-"es": "Zinc"
-},
-"calcium": {
-"en": "Calcium",
-"de": "Calcium",
-"es": "Calcio"
-},
-"iron": {
-"en": "Iron",
-"de": "Eisen",
-"es": "Hierro"
-},
-"selenium": {
-"en": "Selenium",
-"de": "Selen",
-"es": "Selenio"
-},
-"electrolytes": {
-"en": "Electrolytes",
-"de": "Elektrolyte",
-"es": "Electrolitos"
-},
-"multivitamin": {
-"en": "Multivitamin complex",
-"de": "Multivitaminkomplex",
-"es": "Complejo multivitamínico"
-},
-"custom": {
-"en": "Custom supplement",
-"de": "Eigenes Nahrungsergänzungsmittel",
-"es": "Suplemento personalizado"
-}
-}
+ "catalog": "supplements",
+ "note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+ "names": {
+  "fish-oil": {
+   "en": "Fish oil",
+   "de": "Fischöl",
+   "es": "Aceite de pescado"
+  },
+  "omega-3": {
+   "en": "Omega-3",
+   "de": "Omega-3",
+   "es": "Omega-3"
+  },
+  "magnesium-citrate": {
+   "en": "Magnesium, citrate",
+   "de": "Magnesium, Citrat",
+   "es": "Magnesio, citrato"
+  },
+  "magnesium-bisglycinate": {
+   "en": "Magnesium, bisglycinate",
+   "de": "Magnesium, Bisglycinat",
+   "es": "Magnesio, bisglicinato"
+  },
+  "magnesium-malate": {
+   "en": "Magnesium, malate",
+   "de": "Magnesium, Malat",
+   "es": "Magnesio, malato"
+  },
+  "magnesium-taurate": {
+   "en": "Magnesium, taurate",
+   "de": "Magnesium, Taurat",
+   "es": "Magnesio, taurato"
+  },
+  "magnesium-threonate": {
+   "en": "Magnesium, L-threonate",
+   "de": "Magnesium, L-Threonat",
+   "es": "Magnesio, L-treonato"
+  },
+  "magnesium-oxide": {
+   "en": "Magnesium, oxide",
+   "de": "Magnesium, Oxid",
+   "es": "Magnesio, óxido"
+  },
+  "magnesium-chloride": {
+   "en": "Magnesium, chloride",
+   "de": "Magnesium, Chlorid",
+   "es": "Magnesio, cloruro"
+  },
+  "creatine-monohydrate": {
+   "en": "Creatine monohydrate",
+   "de": "Kreatin-Monohydrat",
+   "es": "Creatina monohidrato"
+  },
+  "protein-whey-concentrate": {
+   "en": "Whey protein, concentrate",
+   "de": "Molkenprotein, Konzentrat",
+   "es": "Proteína de suero, concentrado"
+  },
+  "protein-whey-isolate": {
+   "en": "Whey protein, isolate",
+   "de": "Molkenprotein, Isolat",
+   "es": "Proteína de suero, aislado"
+  },
+  "protein-whey-hydrolysate": {
+   "en": "Whey protein, hydrolysate",
+   "de": "Molkenprotein, Hydrolysat",
+   "es": "Proteína de suero, hidrolizado"
+  },
+  "protein-casein": {
+   "en": "Casein",
+   "de": "Casein",
+   "es": "Caseína"
+  },
+  "protein-soy": {
+   "en": "Soy protein",
+   "de": "Sojaprotein",
+   "es": "Proteína de soja"
+  },
+  "protein-pea": {
+   "en": "Pea protein",
+   "de": "Erbsenprotein",
+   "es": "Proteína de guisante"
+  },
+  "protein-rice": {
+   "en": "Rice protein",
+   "de": "Reisprotein",
+   "es": "Proteína de arroz"
+  },
+  "protein-plant-blend": {
+   "en": "Plant protein, blend",
+   "de": "Pflanzenprotein, Mischung",
+   "es": "Proteína vegetal, mezcla"
+  },
+  "collagen": {
+   "en": "Collagen",
+   "de": "Kollagen",
+   "es": "Colágeno"
+  },
+  "vitamin-d3": {
+   "en": "Vitamin D3",
+   "de": "Vitamin D3",
+   "es": "Vitamina D3"
+  },
+  "vitamin-d2": {
+   "en": "Vitamin D2",
+   "de": "Vitamin D2",
+   "es": "Vitamina D2"
+  },
+  "vitamin-c": {
+   "en": "Vitamin C",
+   "de": "Vitamin C",
+   "es": "Vitamina C"
+  },
+  "vitamin-b12": {
+   "en": "Vitamin B12",
+   "de": "Vitamin B12",
+   "es": "Vitamina B12"
+  },
+  "vitamin-k2": {
+   "en": "Vitamin K2",
+   "de": "Vitamin K2",
+   "es": "Vitamina K2"
+  },
+  "zinc": {
+   "en": "Zinc",
+   "de": "Zink",
+   "es": "Zinc"
+  },
+  "calcium": {
+   "en": "Calcium",
+   "de": "Calcium",
+   "es": "Calcio"
+  },
+  "iron": {
+   "en": "Iron",
+   "de": "Eisen",
+   "es": "Hierro"
+  },
+  "selenium": {
+   "en": "Selenium",
+   "de": "Selen",
+   "es": "Selenio"
+  },
+  "electrolytes": {
+   "en": "Electrolytes",
+   "de": "Elektrolyte",
+   "es": "Electrolitos"
+  },
+  "multivitamin": {
+   "en": "Multivitamin complex",
+   "de": "Multivitaminkomplex",
+   "es": "Complejo multivitamínico"
+  },
+  "custom": {
+   "en": "Custom supplement",
+   "de": "Eigenes Nahrungsergänzungsmittel",
+   "es": "Suplemento personalizado"
+  }
+ },
+ "reviewed": "Fable 5.2 · 08.12.2026"
 }

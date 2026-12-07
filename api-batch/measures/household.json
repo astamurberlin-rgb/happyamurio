@@ -1,0 +1,787 @@
+{
+ "note": "Бытовые меры Meal: форма после 1 (one) и после других чисел (other), сокращение (abbr). Opus 5.5 · 08.12.2026",
+ "measures": {
+  "банка": {
+   "en": {
+    "one": "can",
+    "other": "cans",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Dose",
+    "other": "Dosen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "lata",
+    "other": "latas",
+    "abbr": ""
+   }
+  },
+  "бокал": {
+   "en": {
+    "one": "wine glass",
+    "other": "wine glasses",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Weinglas",
+    "other": "Weingläser",
+    "abbr": ""
+   },
+   "es": {
+    "one": "copa",
+    "other": "copas",
+    "abbr": ""
+   }
+  },
+  "бутылка": {
+   "en": {
+    "one": "bottle",
+    "other": "bottles",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Flasche",
+    "other": "Flaschen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "botella",
+    "other": "botellas",
+    "abbr": ""
+   }
+  },
+  "буханка": {
+   "en": {
+    "one": "loaf",
+    "other": "loaves",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Laib",
+    "other": "Laibe",
+    "abbr": ""
+   },
+   "es": {
+    "one": "hogaza",
+    "other": "hogazas",
+    "abbr": ""
+   }
+  },
+  "веточка": {
+   "en": {
+    "one": "sprig",
+    "other": "sprigs",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Zweig",
+    "other": "Zweige",
+    "abbr": ""
+   },
+   "es": {
+    "one": "ramita",
+    "other": "ramitas",
+    "abbr": ""
+   }
+  },
+  "г": {
+   "en": {
+    "one": "gram",
+    "other": "grams",
+    "abbr": "g"
+   },
+   "de": {
+    "one": "Gramm",
+    "other": "Gramm",
+    "abbr": "g"
+   },
+   "es": {
+    "one": "gramo",
+    "other": "gramos",
+    "abbr": "g"
+   }
+  },
+  "головка": {
+   "en": {
+    "one": "head",
+    "other": "heads",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Kopf",
+    "other": "Köpfe",
+    "abbr": ""
+   },
+   "es": {
+    "one": "cabeza",
+    "other": "cabezas",
+    "abbr": ""
+   }
+  },
+  "горсть": {
+   "en": {
+    "one": "handful",
+    "other": "handfuls",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Handvoll",
+    "other": "Handvoll",
+    "abbr": ""
+   },
+   "es": {
+    "one": "puñado",
+    "other": "puñados",
+    "abbr": ""
+   }
+  },
+  "дес. л.": {
+   "en": {
+    "one": "dessertspoon",
+    "other": "dessertspoons",
+    "abbr": "dsp"
+   },
+   "de": {
+    "one": "Dessertlöffel",
+    "other": "Dessertlöffel",
+    "abbr": ""
+   },
+   "es": {
+    "one": "cuchara de postre",
+    "other": "cucharas de postre",
+    "abbr": ""
+   }
+  },
+  "долька": {
+   "en": {
+    "one": "wedge",
+    "other": "wedges",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Spalte",
+    "other": "Spalten",
+    "abbr": ""
+   },
+   "es": {
+    "one": "gajo",
+    "other": "gajos",
+    "abbr": ""
+   }
+  },
+  "зубчик": {
+   "en": {
+    "one": "clove",
+    "other": "cloves",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Zehe",
+    "other": "Zehen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "diente",
+    "other": "dientes",
+    "abbr": ""
+   }
+  },
+  "кг": {
+   "en": {
+    "one": "kilogram",
+    "other": "kilograms",
+    "abbr": "kg"
+   },
+   "de": {
+    "one": "Kilogramm",
+    "other": "Kilogramm",
+    "abbr": "kg"
+   },
+   "es": {
+    "one": "kilogramo",
+    "other": "kilogramos",
+    "abbr": "kg"
+   }
+  },
+  "кисть": {
+   "en": {
+    "one": "cluster",
+    "other": "clusters",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Traube",
+    "other": "Trauben",
+    "abbr": ""
+   },
+   "es": {
+    "one": "racimo",
+    "other": "racimos",
+    "abbr": ""
+   }
+  },
+  "кольцо": {
+   "en": {
+    "one": "ring",
+    "other": "rings",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Ring",
+    "other": "Ringe",
+    "abbr": ""
+   },
+   "es": {
+    "one": "aro",
+    "other": "aros",
+    "abbr": ""
+   }
+  },
+  "кончик ножа": {
+   "en": {
+    "one": "knife tip",
+    "other": "knife tips",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Messerspitze",
+    "other": "Messerspitzen",
+    "abbr": "Msp."
+   },
+   "es": {
+    "one": "punta de cuchillo",
+    "other": "puntas de cuchillo",
+    "abbr": ""
+   }
+  },
+  "кочан": {
+   "en": {
+    "one": "whole head",
+    "other": "whole heads",
+    "abbr": ""
+   },
+   "de": {
+    "one": "ganzer Kopf",
+    "other": "ganze Köpfe",
+    "abbr": ""
+   },
+   "es": {
+    "one": "cabeza entera",
+    "other": "cabezas enteras",
+    "abbr": ""
+   }
+  },
+  "кружка": {
+   "en": {
+    "one": "mug",
+    "other": "mugs",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Becher",
+    "other": "Becher",
+    "abbr": ""
+   },
+   "es": {
+    "one": "taza grande",
+    "other": "tazas grandes",
+    "abbr": ""
+   }
+  },
+  "кубик": {
+   "en": {
+    "one": "cube",
+    "other": "cubes",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Würfel",
+    "other": "Würfel",
+    "abbr": ""
+   },
+   "es": {
+    "one": "cubito",
+    "other": "cubitos",
+    "abbr": ""
+   }
+  },
+  "кусок": {
+   "en": {
+    "one": "piece",
+    "other": "pieces",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Stück",
+    "other": "Stücke",
+    "abbr": ""
+   },
+   "es": {
+    "one": "trozo",
+    "other": "trozos",
+    "abbr": ""
+   }
+  },
+  "л": {
+   "en": {
+    "one": "liter",
+    "other": "liters",
+    "abbr": "l"
+   },
+   "de": {
+    "one": "Liter",
+    "other": "Liter",
+    "abbr": "l"
+   },
+   "es": {
+    "one": "litro",
+    "other": "litros",
+    "abbr": "l"
+   }
+  },
+  "лист": {
+   "en": {
+    "one": "leaf",
+    "other": "leaves",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Blatt",
+    "other": "Blätter",
+    "abbr": ""
+   },
+   "es": {
+    "one": "hoja",
+    "other": "hojas",
+    "abbr": ""
+   }
+  },
+  "ломтик": {
+   "en": {
+    "one": "slice",
+    "other": "slices",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Scheibe",
+    "other": "Scheiben",
+    "abbr": ""
+   },
+   "es": {
+    "one": "rebanada",
+    "other": "rebanadas",
+    "abbr": ""
+   }
+  },
+  "мерка": {
+   "en": {
+    "one": "scoop",
+    "other": "scoops",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Messlöffel",
+    "other": "Messlöffel",
+    "abbr": ""
+   },
+   "es": {
+    "one": "cacito",
+    "other": "cacitos",
+    "abbr": ""
+   }
+  },
+  "мл": {
+   "en": {
+    "one": "milliliter",
+    "other": "milliliters",
+    "abbr": "ml"
+   },
+   "de": {
+    "one": "Milliliter",
+    "other": "Milliliter",
+    "abbr": "ml"
+   },
+   "es": {
+    "one": "mililitro",
+    "other": "mililitros",
+    "abbr": "ml"
+   }
+  },
+  "пачка": {
+   "en": {
+    "one": "pack",
+    "other": "packs",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Packung",
+    "other": "Packungen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "paquete",
+    "other": "paquetes",
+    "abbr": ""
+   }
+  },
+  "перо": {
+   "en": {
+    "one": "green onion stalk",
+    "other": "green onion stalks",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Frühlingszwiebelhalm",
+    "other": "Frühlingszwiebelhalme",
+    "abbr": ""
+   },
+   "es": {
+    "one": "tallo de cebolleta",
+    "other": "tallos de cebolleta",
+    "abbr": ""
+   }
+  },
+  "пиала": {
+   "en": {
+    "one": "bowl",
+    "other": "bowls",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Schale",
+    "other": "Schalen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "cuenco",
+    "other": "cuencos",
+    "abbr": ""
+   }
+  },
+  "плитка": {
+   "en": {
+    "one": "bar",
+    "other": "bars",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Tafel",
+    "other": "Tafeln",
+    "abbr": ""
+   },
+   "es": {
+    "one": "tableta",
+    "other": "tabletas",
+    "abbr": ""
+   }
+  },
+  "половник": {
+   "en": {
+    "one": "ladle",
+    "other": "ladles",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Schöpfkelle",
+    "other": "Schöpfkellen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "cucharón",
+    "other": "cucharones",
+    "abbr": ""
+   }
+  },
+  "порция": {
+   "en": {
+    "one": "serving",
+    "other": "servings",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Portion",
+    "other": "Portionen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "ración",
+    "other": "raciones",
+    "abbr": ""
+   }
+  },
+  "початок": {
+   "en": {
+    "one": "ear",
+    "other": "ears",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Kolben",
+    "other": "Kolben",
+    "abbr": ""
+   },
+   "es": {
+    "one": "mazorca",
+    "other": "mazorcas",
+    "abbr": ""
+   }
+  },
+  "пучок": {
+   "en": {
+    "one": "bunch",
+    "other": "bunches",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Bund",
+    "other": "Bund",
+    "abbr": ""
+   },
+   "es": {
+    "one": "manojo",
+    "other": "manojos",
+    "abbr": ""
+   }
+  },
+  "рюмка": {
+   "en": {
+    "one": "shot glass",
+    "other": "shot glasses",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Schnapsglas",
+    "other": "Schnapsgläser",
+    "abbr": ""
+   },
+   "es": {
+    "one": "copita",
+    "other": "copitas",
+    "abbr": ""
+   }
+  },
+  "соцветие": {
+   "en": {
+    "one": "floret",
+    "other": "florets",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Röschen",
+    "other": "Röschen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "ramillete",
+    "other": "ramilletes",
+    "abbr": ""
+   }
+  },
+  "ст. л.": {
+   "en": {
+    "one": "tablespoon",
+    "other": "tablespoons",
+    "abbr": "tbsp"
+   },
+   "de": {
+    "one": "Esslöffel",
+    "other": "Esslöffel",
+    "abbr": "EL"
+   },
+   "es": {
+    "one": "cucharada",
+    "other": "cucharadas",
+    "abbr": "cda."
+   }
+  },
+  "стакан": {
+   "en": {
+    "one": "glass",
+    "other": "glasses",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Glas",
+    "other": "Gläser",
+    "abbr": ""
+   },
+   "es": {
+    "one": "vaso",
+    "other": "vasos",
+    "abbr": ""
+   }
+  },
+  "стаканчик": {
+   "en": {
+    "one": "small cup",
+    "other": "small cups",
+    "abbr": ""
+   },
+   "de": {
+    "one": "kleiner Becher",
+    "other": "kleine Becher",
+    "abbr": ""
+   },
+   "es": {
+    "one": "vasito",
+    "other": "vasitos",
+    "abbr": ""
+   }
+  },
+  "стебель": {
+   "en": {
+    "one": "stalk",
+    "other": "stalks",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Stange",
+    "other": "Stangen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "tallo",
+    "other": "tallos",
+    "abbr": ""
+   }
+  },
+  "стручок": {
+   "en": {
+    "one": "pod",
+    "other": "pods",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Schote",
+    "other": "Schoten",
+    "abbr": ""
+   },
+   "es": {
+    "one": "vaina",
+    "other": "vainas",
+    "abbr": ""
+   }
+  },
+  "тарелка": {
+   "en": {
+    "one": "plate",
+    "other": "plates",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Teller",
+    "other": "Teller",
+    "abbr": ""
+   },
+   "es": {
+    "one": "plato",
+    "other": "platos",
+    "abbr": ""
+   }
+  },
+  "упаковка": {
+   "en": {
+    "one": "package",
+    "other": "packages",
+    "abbr": "pkg"
+   },
+   "de": {
+    "one": "Verpackung",
+    "other": "Verpackungen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "envase",
+    "other": "envases",
+    "abbr": ""
+   }
+  },
+  "ч. л.": {
+   "en": {
+    "one": "teaspoon",
+    "other": "teaspoons",
+    "abbr": "tsp"
+   },
+   "de": {
+    "one": "Teelöffel",
+    "other": "Teelöffel",
+    "abbr": "TL"
+   },
+   "es": {
+    "one": "cucharadita",
+    "other": "cucharaditas",
+    "abbr": "cdta."
+   }
+  },
+  "чашка": {
+   "en": {
+    "one": "cup",
+    "other": "cups",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Tasse",
+    "other": "Tassen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "taza",
+    "other": "tazas",
+    "abbr": ""
+   }
+  },
+  "шот": {
+   "en": {
+    "one": "shot",
+    "other": "shots",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Shot",
+    "other": "Shots",
+    "abbr": ""
+   },
+   "es": {
+    "one": "chupito",
+    "other": "chupitos",
+    "abbr": ""
+   }
+  },
+  "шт": {
+   "en": {
+    "one": "piece",
+    "other": "pieces",
+    "abbr": "pc"
+   },
+   "de": {
+    "one": "Stück",
+    "other": "Stück",
+    "abbr": "Stk."
+   },
+   "es": {
+    "one": "unidad",
+    "other": "unidades",
+    "abbr": "ud."
+   }
+  },
+  "щепотка": {
+   "en": {
+    "one": "pinch",
+    "other": "pinches",
+    "abbr": ""
+   },
+   "de": {
+    "one": "Prise",
+    "other": "Prisen",
+    "abbr": ""
+   },
+   "es": {
+    "one": "pizca",
+    "other": "pizcas",
+    "abbr": ""
+   }
+  }
+ }
+}

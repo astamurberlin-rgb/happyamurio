@@ -1,299 +1,300 @@
 {
-"catalog": "uzbek",
-"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
-"names": {
-"hmuz:plov-mutton": {
-"de": "Usbekischer Plov mit Hammelfleisch",
-"es": "Plov uzbeko con carne de cordero"
-},
-"hmuz:plov-beef": {
-"de": "Usbekischer Plov mit Rindfleisch",
-"es": "Plov uzbeko con ternera"
-},
-"hmuz:shurpa-mutton": {
-"de": "Schurpa mit Hammelfleisch",
-"es": "Shurpa con carne de cordero"
-},
-"hmuz:shurpa-beef": {
-"de": "Schurpa mit Rindfleisch",
-"es": "Shurpa con ternera"
-},
-"hmuz:manty-mutton": {
-"de": "Manty mit Hammelfleisch, ohne Soße",
-"es": "Manti de cordero, sin salsa"
-},
-"hmuz:samsa-mutton-oven": {
-"de": "Samsa mit Hammelfleisch, im Ofen gebacken",
-"es": "Samsa de cordero, al horno"
-},
-"hmuz:mashkichiri-beef": {
-"en": "Mashkichiri with beef",
-"de": "Maschkitschiri mit Rindfleisch",
-"es": "Mashkichiri con ternera"
-},
-"hmuz:mashkhurda-beef": {
-"en": "Mashkhurda with beef, without fermented milk topping",
-"de": "Maschchurda mit Rindfleisch, ohne Sauermilchzugabe",
-"es": "Mashjurda con ternera, sin leche fermentada"
-},
-"hmuz:dimlama-beef": {
-"en": "Dimlama with beef, without corn and added oil",
-"de": "Dimlama mit Rindfleisch, ohne Mais und zugesetztes Öl",
-"es": "Dimlama con ternera, sin maíz ni aceite añadido"
-},
-"hmuz:manty-pumpkin-oil": {
-"en": "Manty with pumpkin and vegetable oil, without egg and tail fat",
-"de": "Manty mit Kürbis und Pflanzenöl, ohne Ei und Fettschwanz",
-"es": "Manti con calabaza y aceite vegetal, sin huevo ni grasa de cola"
-},
-"hmuz:samsa-pumpkin-homemade": {
-"en": "Samsa with pumpkin, homemade dough, oven-baked",
-"de": "Samsa mit Kürbis, aus hausgemachtem Teig, im Ofen gebacken",
-"es": "Samsa de calabaza, con masa casera, al horno"
-},
-"hmuz:non-milk-oil": {
-"en": "Uzbek flatbread with milk and butter, without topping",
-"de": "Usbekisches Fladenbrot mit Milch und Butter, ohne Bestreuung",
-"es": "Pan plano uzbeko con leche y mantequilla, sin cobertura"
-},
-"hmuz:achichuk-no-oil": {
-"en": "Achichuk, tomatoes and onion 4:1, without oil",
-"de": "Atschitschuk, Tomaten und Zwiebeln 4:1, ohne Öl",
-"es": "Achichuk, tomate y cebolla 4:1, sin aceite"
-},
-"hmuz:chalop-yogurt": {
-"en": "Chalop with yogurt 3.5%",
-"de": "Tschalop mit Joghurt 3,5 %",
-"es": "Chalop con yogur 3,5 %"
-},
-"hmuz:mastava-beef": {
-"en": "Mastava with beef, without fermented milk topping",
-"de": "Mastawa mit Rindfleisch, ohne Sauermilchzugabe",
-"es": "Mastava con ternera, sin leche fermentada"
-},
-"hmuz:khanum-potato-no-sauce": {
-"en": "Khanum with potatoes, without sauce",
-"de": "Chanum mit Kartoffeln, ohne Soße",
-"es": "Janum con patata, sin salsa"
-},
-"hmuz:chuchvara-beef-vegetable-broth": {
-"en": "Chuchvara with beef in vegetable broth",
-"de": "Tschutschwara mit Rindfleisch in Gemüsebrühe",
-"es": "Chuchvara con ternera en caldo de verduras"
-},
-"hmuz:samsa-potato-yeast-oven": {
-"en": "Samsa with potatoes, yeast dough, oven-baked",
-"de": "Samsa mit Kartoffeln, Hefeteig, im Ofen gebacken",
-"es": "Samsa de patata, masa de levadura, al horno"
-},
-"hmuz:qozon-kabob-beef-potato": {
-"en": "Kazan kabob with beef and potatoes, in vegetable oil",
-"de": "Kasan-Kabob mit Rindfleisch und Kartoffeln, in Pflanzenöl",
-"es": "Kazán kabob con ternera y patata, con aceite vegetal"
-},
-"hmuz:shashlik-beef-bls-reference": {
-"en": "Beef shashlik, grilled",
-"de": "Rinderschaschlik, gegrillt",
-"es": "Shashlik de ternera, a la parrilla"
-},
-"hmuz:lagman-beef-pulled-noodles": {
-"en": "Homemade lagman with beef, hand-pulled noodles and potatoes",
-"de": "Hausgemachter Lagman mit Rindfleisch, gezogenen Nudeln und Kartoffeln",
-"es": "Lagman casero con ternera, fideos estirados y patata"
-},
-"hmuz:obi-non-sesame-oven": {
-"en": "Obi non with sesame, oven-baked",
-"de": "Obi-Non mit Sesam, im Ofen gebacken",
-"es": "Obi non con sésamo, al horno"
-},
-"hmuz:mampar-beef": {
-"en": "Mampar with beef and egg dough pieces",
-"de": "Mampar mit Rindfleisch und Eierteigstückchen",
-"es": "Mampar con ternera y trozos de masa al huevo"
-},
-"hmuz:ugra-osh-chicken": {
-"en": "Ugra osh with skinless boneless chicken and homemade egg noodles",
-"de": "Ugra-Osch mit Hähnchen ohne Haut und Knochen und hausgemachten Eiernudeln",
-"es": "Ugra osh con pollo sin piel ni hueso y fideos de huevo caseros"
-},
-"hmuz:khanum-beef-potato-carrot-no-sauce": {
-"en": "Khanum with beef, potatoes and carrots, without sauce",
-"de": "Chanum mit Rindfleisch, Kartoffeln und Karotten, ohne Soße",
-"es": "Janum con ternera, patata y zanahoria, sin salsa"
-},
-"hmuz:patyr-butter-sesame": {
-"en": "Patyr with butter and sesame",
-"de": "Patyr mit Butter und Sesam",
-"es": "Patir con mantequilla y sésamo"
-},
-"hmuz:radish-pomegranate-salad": {
-"en": "Anor va turp: green radish salad with pomegranate",
-"de": "Anor wa turp: Salat aus grünem Rettich mit Granatapfel",
-"es": "Anor va turp: ensalada de rábano verde con granada"
-},
-"hmuz:radish-egg-sourcream-salad": {
-"en": "Radish salad with egg, dill and sour cream 20%",
-"de": "Radieschensalat mit Ei, Dill und Schmand 20 %",
-"es": "Ensalada de rabanitos con huevo, eneldo y crema agria 20 %"
-},
-"hmuz:cabbage-bell-pepper-oil-salad": {
-"en": "Cabbage and sweet pepper salad with sunflower oil",
-"de": "Kohl-Paprika-Salat mit Sonnenblumenöl",
-"es": "Ensalada de col y pimiento dulce con aceite de girasol"
-},
-"hmuz:apricot-sour-cherry-compote-with-fruit": {
-"en": "Apricot and cherry compote with sugar, including fruit",
-"de": "Aprikosen-Kirsch-Kompott mit Zucker, mit Früchten",
-"es": "Compota de albaricoque y cereza con azúcar, con la fruta"
-},
-"hmuz:kovurma-lagman-beef-homemade-noodles-omelette": {
-"en": "Kovurma lagman with beef, homemade egg noodles and omelette",
-"de": "Kowurma-Lagman mit Rindfleisch, hausgemachten Eiernudeln und Omelett",
-"es": "Kovurma lagman con ternera, fideos de huevo caseros y tortilla"
-},
-"hmuz:tukhum-barak-egg-milk-butter": {
-"en": "Tukhum barak with egg and milk filling and butter, without sour cream",
-"de": "Tuchum-Barak mit Ei-Milch-Füllung und Butter, ohne Schmand",
-"es": "Tujum barak con relleno de huevo y leche y mantequilla, sin crema agria"
-},
-"hmuz:shivit-oshi-beef-dill-noodles": {
-"en": "Shivit oshi with beef and vegetable gravy, without milk sauce",
-"de": "Schiwit Oschi mit Rindfleisch und Gemüsesoße, ohne Milchsoße",
-"es": "Shivit oshi con ternera y salsa de verduras, sin salsa de leche"
-},
-"hmuz:nohat-shurak-lamb-shoulder": {
-"en": "Nokhat shurak with chickpeas and boneless lamb shoulder, with remaining broth",
-"de": "Nochat-Schurak mit Kichererbsen und Lammschulter ohne Knochen, mit restlicher Brühe",
-"es": "Nojat shurak con garbanzos y paletilla de cordero deshuesada, con el caldo restante"
-},
-"hmuz:dolma-beef-rice-fresh-grape-leaves": {
-"en": "Dolma with beef and rice in fresh grape leaves, without sour cream sauce",
-"de": "Dolma mit Rindfleisch und Reis in frischen Weinblättern, ohne Schmandsoße",
-"es": "Dolma con ternera y arroz en hojas de parra frescas, sin salsa de crema agria"
-},
-"hmuz:kok-somsa-herbs-thin-dough-butter": {
-"en": "Kok somsa with greens, thin homemade dough, with butter",
-"de": "Kok-Somsa mit Kräutern aus dünnem hausgemachtem Teig, mit Butter",
-"es": "Kok somsa con hierbas, de masa casera fina, con mantequilla"
-},
-"hmuz:samsa-chicken-thigh-homemade-butter-dough": {
-"en": "Samsa with skinless boneless chicken thigh, homemade butter dough",
-"de": "Samsa mit Hähnchenschenkel ohne Haut und Knochen, aus hausgemachtem Butterteig",
-"es": "Samsa con muslo de pollo sin piel ni hueso, de masa casera con mantequilla"
-},
-"hmuz:katlama-baked-butter-sesame": {
-"en": "Katlama, oven-baked with butter, with sesame",
-"de": "Katlama, im Ofen mit Butter gebacken, mit Sesam",
-"es": "Katlama al horno con mantequilla, con sésamo"
-},
-"hmuz:lamb-neck-shashlik-prepared-reference": {
-"en": "Lamb shashlik, grilled",
-"de": "Lammschaschlik, gegrillt",
-"es": "Shashlik de cordero, a la parrilla"
-},
-"hmuz:kiyma-lamb-onion-prepared-reference": {
-"en": "Kiyma kabob (lyulya) from lamb with onion",
-"de": "Kijma-Kabob (Ljulja) aus Lammfleisch mit Zwiebeln",
-"es": "Kiyma kabob (liulia) de cordero con cebolla"
-},
-"hmuz:tandyr-gusht-roast-leg-prepared-reference": {
-"en": "Tandir gosht from lamb",
-"de": "Tandir-Goscht aus Lammfleisch",
-"es": "Tandir gosht de cordero"
-},
-"hmuz:naryn-beef-no-kazy-prepared-reference": {
-"en": "Naryn with beef, without kazy",
-"de": "Naryn mit Rindfleisch, ohne Kasy",
-"es": "Naryn con ternera, sin kazy"
-},
-"hmuz:qatiq-kamilka-3pct": {
-"en": "Katyk 3%",
-"de": "Katyk 3 %",
-"es": "Katyk 3 %"
-},
-"hmuz:qaymoq-kamilka-45pct": {
-"en": "Kaymak 45%",
-"de": "Kaimak 45 %",
-"es": "Kaymak 45 %"
-},
-"hmuz:festive-plov-beef-shoulder-chickpeas-raisins": {
-"en": "Festive plov with beef shoulder, chickpeas and raisins, without egg and kazy",
-"de": "Festlicher Plov mit Rinderschulter, Kichererbsen und Rosinen, ohne Ei und Kasy",
-"es": "Plov festivo con paleta de ternera, garbanzos y pasas, sin huevo ni kazy"
-},
-"hmuz:fried-chuchvara-beef-own-retained-oil": {
-"en": "Chuchvara, fried, with ground beef",
-"de": "Tschutschwara, gebraten, mit Rinderhackfleisch",
-"es": "Chuchvara frita con carne picada de ternera"
-},
-"hmuz:gumma-khorezm-potato-onion-herbs": {
-"en": "Khorezm gumma with potatoes, onion and herbs, fried",
-"de": "Choresmische Gumma mit Kartoffeln, Zwiebeln und Kräutern, frittiert",
-"es": "Gumma de Jorezm con patata, cebolla y hierbas, frita"
-},
-"hmuz:halvaytar-flour-sunflower-oil": {
-"en": "Halvaytar: liquid flour halva with sunflower oil",
-"de": "Halwajtar: flüssige Mehlhalwa mit Sonnenblumenöl",
-"es": "Halvaitar: halva líquida de harina con aceite de girasol"
-},
-"hmuz:chicken-breast-plov-cumin-black-pepper": {
-"en": "Plov with chicken breast, cumin and black pepper",
-"de": "Plov mit Hähnchenbrust, Kreuzkümmel und schwarzem Pfeffer",
-"es": "Plov con pechuga de pollo, comino y pimienta negra"
-},
-"hmuz:chak-chak-sugar-lemon-syrup": {
-"en": "Chak-chak in sugar-lemon syrup, without honey",
-"de": "Tschak-Tschak in Zucker-Zitronen-Sirup, ohne Honig",
-"es": "Chak-chak en almíbar de azúcar y limón, sin miel"
-},
-"hmuz:ochik-hasip-beef-baked-no-casing": {
-"en": "Ochik khasip with beef, baked, without casing",
-"de": "Otschik Chasip mit Rindfleisch, gebacken, ohne Hülle",
-"es": "Ochik jasip con ternera, al horno, sin tripa"
-},
-"hmuz:kuksi-boiled-beef-prepared-reference": {
-"en": "Kuksi with boiled beef",
-"de": "Kuksi mit gekochtem Rindfleisch",
-"es": "Kuksi con ternera cocida"
-},
-"hmuz:okroshka-kefir-beef-prepared-reference": {
-"en": "Okroshka with beef on kefir 1.5–1.8%",
-"de": "Okroschka mit Rindfleisch auf Kefir 1,5–1,8 %",
-"es": "Okroshka con ternera con kéfir 1,5–1,8 %"
-},
-"hmuz:suzma-halalmilk-pictured-6pct-270g": {
-"en": "Suzma 6%",
-"de": "Susma 6 %",
-"es": "Suzma 6 %"
-},
-"hmuz:suzma-daymilk-200g": {
-"en": "Suzma 9%",
-"de": "Susma 9 %",
-"es": "Suzma 9 %"
-},
-"hmuz:navat-white-pure-sugar-estimate": {
-"en": "Navat, white, from pure sugar",
-"de": "Nawat, weiß, aus reinem Zucker",
-"es": "Navat blanco de azúcar puro"
-},
-"hmuz:hasyp-lamb-spleen-whole-intestine-with-all-broth": {
-"en": "Khasip from lamb and spleen with all the broth",
-"de": "Chasip aus Lammfleisch und Milz mit der ganzen Brühe",
-"es": "Jasip de cordero y bazo con todo el caldo"
-},
-"hmuz:samanu-hirmand-h2-no-oil-estimate": {
-"en": "Samanu without added oil, Iranian recipe 2:1",
-"de": "Samanu ohne zugesetztes Öl, iranisches Rezept 2:1",
-"es": "Samanu sin aceite añadido, receta iraní 2:1"
-},
-"hmuz:navat-delikateska-grape-juice-27731": {
-"en": "Navat with grape juice and spices",
-"de": "Nawat mit Traubensaft und Gewürzen",
-"es": "Navat con zumo de uva y especias"
-},
-"hmuz:nishalda-mominova-2006-partial-estimate": {
-"de": "Nischalda, Lehrbuchrezept, bekannte Eigenschaften und teilweise Schätzung",
-"es": "Nishalda, receta de manual, propiedades conocidas y estimación parcial"
-}
-}
+ "catalog": "uzbek",
+ "note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+ "names": {
+  "hmuz:plov-mutton": {
+   "de": "Usbekischer Plov mit Hammelfleisch",
+   "es": "Plov uzbeko con carne de cordero"
+  },
+  "hmuz:plov-beef": {
+   "de": "Usbekischer Plov mit Rindfleisch",
+   "es": "Plov uzbeko con ternera"
+  },
+  "hmuz:shurpa-mutton": {
+   "de": "Schurpa mit Hammelfleisch",
+   "es": "Shurpa con carne de cordero"
+  },
+  "hmuz:shurpa-beef": {
+   "de": "Schurpa mit Rindfleisch",
+   "es": "Shurpa con ternera"
+  },
+  "hmuz:manty-mutton": {
+   "de": "Manty mit Hammelfleisch, ohne Soße",
+   "es": "Manti de cordero, sin salsa"
+  },
+  "hmuz:samsa-mutton-oven": {
+   "de": "Samsa mit Hammelfleisch, im Ofen gebacken",
+   "es": "Samsa de cordero, al horno"
+  },
+  "hmuz:mashkichiri-beef": {
+   "en": "Mashkichiri with beef",
+   "de": "Maschkitschiri mit Rindfleisch",
+   "es": "Mashkichiri con ternera"
+  },
+  "hmuz:mashkhurda-beef": {
+   "en": "Mashkhurda with beef, without fermented milk topping",
+   "de": "Maschchurda mit Rindfleisch, ohne Sauermilchzugabe",
+   "es": "Mashjurda con ternera, sin leche fermentada"
+  },
+  "hmuz:dimlama-beef": {
+   "en": "Dimlama with beef, without corn and added oil",
+   "de": "Dimlama mit Rindfleisch, ohne Mais und zugesetztes Öl",
+   "es": "Dimlama con ternera, sin maíz ni aceite añadido"
+  },
+  "hmuz:manty-pumpkin-oil": {
+   "en": "Manty with pumpkin and vegetable oil, without egg and tail fat",
+   "de": "Manty mit Kürbis und Pflanzenöl, ohne Ei und Fettschwanz",
+   "es": "Manti con calabaza y aceite vegetal, sin huevo ni grasa de cola"
+  },
+  "hmuz:samsa-pumpkin-homemade": {
+   "en": "Samsa with pumpkin, homemade dough, oven-baked",
+   "de": "Samsa mit Kürbis, aus hausgemachtem Teig, im Ofen gebacken",
+   "es": "Samsa de calabaza, con masa casera, al horno"
+  },
+  "hmuz:non-milk-oil": {
+   "en": "Uzbek flatbread with milk and butter, without topping",
+   "de": "Usbekisches Fladenbrot mit Milch und Butter, ohne Bestreuung",
+   "es": "Pan plano uzbeko con leche y mantequilla, sin cobertura"
+  },
+  "hmuz:achichuk-no-oil": {
+   "en": "Achichuk, tomatoes and onion 4:1, without oil",
+   "de": "Atschitschuk, Tomaten und Zwiebeln 4:1, ohne Öl",
+   "es": "Achichuk, tomate y cebolla 4:1, sin aceite"
+  },
+  "hmuz:chalop-yogurt": {
+   "en": "Chalop with yogurt 3.5%",
+   "de": "Tschalop mit Joghurt 3,5 %",
+   "es": "Chalop con yogur 3,5 %"
+  },
+  "hmuz:mastava-beef": {
+   "en": "Mastava with beef, without fermented milk topping",
+   "de": "Mastawa mit Rindfleisch, ohne Sauermilchzugabe",
+   "es": "Mastava con ternera, sin leche fermentada"
+  },
+  "hmuz:khanum-potato-no-sauce": {
+   "en": "Khanum with potatoes, without sauce",
+   "de": "Chanum mit Kartoffeln, ohne Soße",
+   "es": "Janum con patata, sin salsa"
+  },
+  "hmuz:chuchvara-beef-vegetable-broth": {
+   "en": "Chuchvara with beef in vegetable broth",
+   "de": "Tschutschwara mit Rindfleisch in Gemüsebrühe",
+   "es": "Chuchvara con ternera en caldo de verduras"
+  },
+  "hmuz:samsa-potato-yeast-oven": {
+   "en": "Samsa with potatoes, yeast dough, oven-baked",
+   "de": "Samsa mit Kartoffeln, Hefeteig, im Ofen gebacken",
+   "es": "Samsa de patata, masa de levadura, al horno"
+  },
+  "hmuz:qozon-kabob-beef-potato": {
+   "en": "Kazan kabob with beef and potatoes, in vegetable oil",
+   "de": "Kasan-Kabob mit Rindfleisch und Kartoffeln, in Pflanzenöl",
+   "es": "Kazán kabob con ternera y patata, con aceite vegetal"
+  },
+  "hmuz:shashlik-beef-bls-reference": {
+   "en": "Beef shashlik, grilled",
+   "de": "Rinderschaschlik, gegrillt",
+   "es": "Shashlik de ternera, a la parrilla"
+  },
+  "hmuz:lagman-beef-pulled-noodles": {
+   "en": "Homemade lagman with beef, hand-pulled noodles and potatoes",
+   "de": "Hausgemachter Lagman mit Rindfleisch, gezogenen Nudeln und Kartoffeln",
+   "es": "Lagman casero con ternera, fideos estirados y patata"
+  },
+  "hmuz:obi-non-sesame-oven": {
+   "en": "Obi non with sesame, oven-baked",
+   "de": "Obi-Non mit Sesam, im Ofen gebacken",
+   "es": "Obi non con sésamo, al horno"
+  },
+  "hmuz:mampar-beef": {
+   "en": "Mampar with beef and egg dough pieces",
+   "de": "Mampar mit Rindfleisch und Eierteigstückchen",
+   "es": "Mampar con ternera y trozos de masa al huevo"
+  },
+  "hmuz:ugra-osh-chicken": {
+   "en": "Ugra osh with skinless boneless chicken and homemade egg noodles",
+   "de": "Ugra-Osch mit Hähnchen ohne Haut und Knochen und hausgemachten Eiernudeln",
+   "es": "Ugra osh con pollo sin piel ni hueso y fideos de huevo caseros"
+  },
+  "hmuz:khanum-beef-potato-carrot-no-sauce": {
+   "en": "Khanum with beef, potatoes and carrots, without sauce",
+   "de": "Chanum mit Rindfleisch, Kartoffeln und Karotten, ohne Soße",
+   "es": "Janum con ternera, patata y zanahoria, sin salsa"
+  },
+  "hmuz:patyr-butter-sesame": {
+   "en": "Patyr with butter and sesame",
+   "de": "Patyr mit Butter und Sesam",
+   "es": "Patir con mantequilla y sésamo"
+  },
+  "hmuz:radish-pomegranate-salad": {
+   "en": "Anor va turp: green radish salad with pomegranate",
+   "de": "Anor wa turp: Salat aus grünem Rettich mit Granatapfel",
+   "es": "Anor va turp: ensalada de rábano verde con granada"
+  },
+  "hmuz:radish-egg-sourcream-salad": {
+   "en": "Radish salad with egg, dill and sour cream 20%",
+   "de": "Radieschensalat mit Ei, Dill und Schmand 20 %",
+   "es": "Ensalada de rabanitos con huevo, eneldo y crema agria 20 %"
+  },
+  "hmuz:cabbage-bell-pepper-oil-salad": {
+   "en": "Cabbage and sweet pepper salad with sunflower oil",
+   "de": "Kohl-Paprika-Salat mit Sonnenblumenöl",
+   "es": "Ensalada de col y pimiento dulce con aceite de girasol"
+  },
+  "hmuz:apricot-sour-cherry-compote-with-fruit": {
+   "en": "Apricot and cherry compote with sugar, including fruit",
+   "de": "Aprikosen-Kirsch-Kompott mit Zucker, mit Früchten",
+   "es": "Compota de albaricoque y cereza con azúcar, con la fruta"
+  },
+  "hmuz:kovurma-lagman-beef-homemade-noodles-omelette": {
+   "en": "Kovurma lagman with beef, homemade egg noodles and omelette",
+   "de": "Kowurma-Lagman mit Rindfleisch, hausgemachten Eiernudeln und Omelett",
+   "es": "Kovurma lagman con ternera, fideos de huevo caseros y tortilla"
+  },
+  "hmuz:tukhum-barak-egg-milk-butter": {
+   "en": "Tukhum barak with egg and milk filling and butter, without sour cream",
+   "de": "Tuchum-Barak mit Ei-Milch-Füllung und Butter, ohne Schmand",
+   "es": "Tujum barak con relleno de huevo y leche y mantequilla, sin crema agria"
+  },
+  "hmuz:shivit-oshi-beef-dill-noodles": {
+   "en": "Shivit oshi with beef and vegetable gravy, without milk sauce",
+   "de": "Schiwit Oschi mit Rindfleisch und Gemüsesoße, ohne Milchsoße",
+   "es": "Shivit oshi con ternera y salsa de verduras, sin salsa de leche"
+  },
+  "hmuz:nohat-shurak-lamb-shoulder": {
+   "en": "Nokhat shurak with chickpeas and boneless lamb shoulder, with remaining broth",
+   "de": "Nochat-Schurak mit Kichererbsen und Lammschulter ohne Knochen, mit restlicher Brühe",
+   "es": "Nojat shurak con garbanzos y paletilla de cordero deshuesada, con el caldo restante"
+  },
+  "hmuz:dolma-beef-rice-fresh-grape-leaves": {
+   "en": "Dolma with beef and rice in fresh grape leaves, without sour cream sauce",
+   "de": "Dolma mit Rindfleisch und Reis in frischen Weinblättern, ohne Schmandsoße",
+   "es": "Dolma con ternera y arroz en hojas de parra frescas, sin salsa de crema agria"
+  },
+  "hmuz:kok-somsa-herbs-thin-dough-butter": {
+   "en": "Kok somsa with greens, thin homemade dough, with butter",
+   "de": "Kok-Somsa mit Kräutern aus dünnem hausgemachtem Teig, mit Butter",
+   "es": "Kok somsa con hierbas, de masa casera fina, con mantequilla"
+  },
+  "hmuz:samsa-chicken-thigh-homemade-butter-dough": {
+   "en": "Samsa with skinless boneless chicken thigh, homemade butter dough",
+   "de": "Samsa mit Hähnchenoberschenkel ohne Haut und Knochen, aus hausgemachtem Butterteig",
+   "es": "Samsa con contramuslo de pollo sin piel ni hueso, de masa casera con mantequilla"
+  },
+  "hmuz:katlama-baked-butter-sesame": {
+   "en": "Katlama, oven-baked with butter, with sesame",
+   "de": "Katlama, im Ofen mit Butter gebacken, mit Sesam",
+   "es": "Katlama al horno con mantequilla, con sésamo"
+  },
+  "hmuz:lamb-neck-shashlik-prepared-reference": {
+   "en": "Lamb shashlik, grilled",
+   "de": "Lammschaschlik, gegrillt",
+   "es": "Shashlik de cordero, a la parrilla"
+  },
+  "hmuz:kiyma-lamb-onion-prepared-reference": {
+   "en": "Kiyma kabob (lyulya) from lamb with onion",
+   "de": "Kijma-Kabob (Ljulja) aus Lammfleisch mit Zwiebeln",
+   "es": "Kiyma kabob (liulia) de cordero con cebolla"
+  },
+  "hmuz:tandyr-gusht-roast-leg-prepared-reference": {
+   "en": "Tandir gosht from lamb",
+   "de": "Tandir-Goscht aus Lammfleisch",
+   "es": "Tandir gosht de cordero"
+  },
+  "hmuz:naryn-beef-no-kazy-prepared-reference": {
+   "en": "Naryn with beef, without kazy",
+   "de": "Naryn mit Rindfleisch, ohne Kasy",
+   "es": "Naryn con ternera, sin kazy"
+  },
+  "hmuz:qatiq-kamilka-3pct": {
+   "en": "Katyk 3%",
+   "de": "Katyk 3 %",
+   "es": "Katyk 3 %"
+  },
+  "hmuz:qaymoq-kamilka-45pct": {
+   "en": "Kaymak 45%",
+   "de": "Kaimak 45 %",
+   "es": "Kaymak 45 %"
+  },
+  "hmuz:festive-plov-beef-shoulder-chickpeas-raisins": {
+   "en": "Festive plov with beef shoulder, chickpeas and raisins, without egg and kazy",
+   "de": "Festlicher Plov mit Rinderschulter, Kichererbsen und Rosinen, ohne Ei und Kasy",
+   "es": "Plov festivo con paleta de ternera, garbanzos y pasas, sin huevo ni kazy"
+  },
+  "hmuz:fried-chuchvara-beef-own-retained-oil": {
+   "en": "Chuchvara, fried, with ground beef",
+   "de": "Tschutschwara, gebraten, mit Rinderhackfleisch",
+   "es": "Chuchvara frita con carne picada de ternera"
+  },
+  "hmuz:gumma-khorezm-potato-onion-herbs": {
+   "en": "Khorezm gumma with potatoes, onion and herbs, fried",
+   "de": "Choresmische Gumma mit Kartoffeln, Zwiebeln und Kräutern, frittiert",
+   "es": "Gumma de Jorezm con patata, cebolla y hierbas, frita"
+  },
+  "hmuz:halvaytar-flour-sunflower-oil": {
+   "en": "Halvaytar: liquid flour halva with sunflower oil",
+   "de": "Halwajtar: flüssige Mehlhalwa mit Sonnenblumenöl",
+   "es": "Halvaitar: halva líquida de harina con aceite de girasol"
+  },
+  "hmuz:chicken-breast-plov-cumin-black-pepper": {
+   "en": "Plov with chicken breast, cumin and black pepper",
+   "de": "Plov mit Hähnchenbrust, Kreuzkümmel und schwarzem Pfeffer",
+   "es": "Plov con pechuga de pollo, comino y pimienta negra"
+  },
+  "hmuz:chak-chak-sugar-lemon-syrup": {
+   "en": "Chak-chak in sugar-lemon syrup, without honey",
+   "de": "Tschak-Tschak in Zucker-Zitronen-Sirup, ohne Honig",
+   "es": "Chak-chak en almíbar de azúcar y limón, sin miel"
+  },
+  "hmuz:ochik-hasip-beef-baked-no-casing": {
+   "en": "Ochik khasip with beef, baked, without casing",
+   "de": "Otschik Chasip mit Rindfleisch, gebacken, ohne Hülle",
+   "es": "Ochik jasip con ternera, al horno, sin tripa"
+  },
+  "hmuz:kuksi-boiled-beef-prepared-reference": {
+   "en": "Kuksi with boiled beef",
+   "de": "Kuksi mit gekochtem Rindfleisch",
+   "es": "Kuksi con ternera cocida"
+  },
+  "hmuz:okroshka-kefir-beef-prepared-reference": {
+   "en": "Okroshka with beef and kefir 1.5–1.8%",
+   "de": "Okroschka mit Rindfleisch und Kefir 1,5–1,8 %",
+   "es": "Okroshka con ternera con kéfir 1,5–1,8 %"
+  },
+  "hmuz:suzma-halalmilk-pictured-6pct-270g": {
+   "en": "Suzma 6%",
+   "de": "Susma 6 %",
+   "es": "Suzma 6 %"
+  },
+  "hmuz:suzma-daymilk-200g": {
+   "en": "Suzma 9%",
+   "de": "Susma 9 %",
+   "es": "Suzma 9 %"
+  },
+  "hmuz:navat-white-pure-sugar-estimate": {
+   "en": "Navat, white, from pure sugar",
+   "de": "Nawat, weiß, aus reinem Zucker",
+   "es": "Navat blanco de azúcar puro"
+  },
+  "hmuz:hasyp-lamb-spleen-whole-intestine-with-all-broth": {
+   "en": "Khasip from lamb and spleen with all the broth",
+   "de": "Chasip aus Lammfleisch und Milz mit der ganzen Brühe",
+   "es": "Jasip de cordero y bazo con todo el caldo"
+  },
+  "hmuz:samanu-hirmand-h2-no-oil-estimate": {
+   "en": "Samanu without added oil, Iranian recipe 2:1",
+   "de": "Samanu ohne zugesetztes Öl, iranisches Rezept 2:1",
+   "es": "Samanu sin aceite añadido, receta iraní 2:1"
+  },
+  "hmuz:navat-delikateska-grape-juice-27731": {
+   "en": "Navat with grape juice and spices",
+   "de": "Nawat mit Traubensaft und Gewürzen",
+   "es": "Navat con zumo de uva y especias"
+  },
+  "hmuz:nishalda-mominova-2006-partial-estimate": {
+   "de": "Nischalda, Lehrbuchrezept, bekannte Eigenschaften und teilweise Schätzung",
+   "es": "Nishalda, receta de manual, propiedades conocidas y estimación parcial"
+  }
+ },
+ "reviewed": "Fable 5.2 · 08.12.2026"
 }

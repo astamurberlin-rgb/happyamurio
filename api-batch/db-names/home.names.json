@@ -1,71 +1,72 @@
 {
-"catalog": "home",
-"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
-"names": {
-"ZRU11": {
-"en": "Pirozhok with cabbage, baked",
-"de": "Piroschki mit Kohl, gebacken",
-"es": "Pirozhok de col, horneado"
-},
-"ZRU12": {
-"en": "Pirozhok with cabbage, fried",
-"de": "Piroschki mit Kohl, frittiert",
-"es": "Pirozhok de col, frito"
-},
-"ZRU13": {
-"en": "Pirozhok with potato, baked",
-"de": "Piroschki mit Kartoffeln, gebacken",
-"es": "Pirozhok de patata, horneado"
-},
-"ZRU14": {
-"en": "Pirozhok with potato, fried",
-"de": "Piroschki mit Kartoffeln, frittiert",
-"es": "Pirozhok de patata, frito"
-},
-"ZRU15": {
-"en": "Pirozhok with liver, baked",
-"de": "Piroschki mit Leber, gebacken",
-"es": "Pirozhok de hígado, horneado"
-},
-"ZRU16": {
-"en": "Pirozhok with liver, fried",
-"de": "Piroschki mit Leber, frittiert",
-"es": "Pirozhok de hígado, frito"
-},
-"ZRU17": {
-"en": "Pirozhok with potato and liver, baked",
-"de": "Piroschki mit Kartoffeln und Leber, gebacken",
-"es": "Pirozhok de patata e hígado, horneado"
-},
-"ZRU18": {
-"en": "Pirozhok with potato and liver, fried",
-"de": "Piroschki mit Kartoffeln und Leber, frittiert",
-"es": "Pirozhok de patata e hígado, frito"
-},
-"ZRU51": {
-"en": "Meatball soup — meat meatballs, potato, carrot",
-"de": "Klößchensuppe — Fleischklößchen, Kartoffeln, Karotten",
-"es": "Sopa de albóndigas — de carne, patata, zanahoria"
-},
-"ZRU52": {
-"en": "Meatball soup — fish balls, potato, carrot",
-"de": "Klößchensuppe — Fischklößchen, Kartoffeln, Karotten",
-"es": "Sopa de albóndigas — de pescado, patata, zanahoria"
-},
-"ZDE01": {
-"en": "Wedding soup — broth, meatballs, egg custard, asparagus",
-"de": "Hochzeitssuppe — Brühe, Fleischklößchen, Eierstich, Spargel",
-"es": "Sopa de boda — caldo, albóndigas, flan de huevo, espárragos"
-},
-"ZDE02": {
-"en": "Broth with meatballs — clear, meat",
-"de": "Brühe mit Fleischklößchen — klar, Fleisch",
-"es": "Caldo con albóndigas — claro, de carne"
-},
-"ZCF01": {
-"en": "Americano",
-"de": "Americano",
-"es": "Americano"
-}
-}
+ "catalog": "home",
+ "note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+ "names": {
+  "ZRU11": {
+   "en": "Pirozhok with cabbage, baked",
+   "de": "Piroschki mit Kohl, gebacken",
+   "es": "Pirozhok de col, horneado"
+  },
+  "ZRU12": {
+   "en": "Pirozhok with cabbage, fried",
+   "de": "Piroschki mit Kohl, frittiert",
+   "es": "Pirozhok de col, frito"
+  },
+  "ZRU13": {
+   "en": "Pirozhok with potato, baked",
+   "de": "Piroschki mit Kartoffeln, gebacken",
+   "es": "Pirozhok de patata, horneado"
+  },
+  "ZRU14": {
+   "en": "Pirozhok with potato, fried",
+   "de": "Piroschki mit Kartoffeln, frittiert",
+   "es": "Pirozhok de patata, frito"
+  },
+  "ZRU15": {
+   "en": "Pirozhok with liver, baked",
+   "de": "Piroschki mit Leber, gebacken",
+   "es": "Pirozhok de hígado, horneado"
+  },
+  "ZRU16": {
+   "en": "Pirozhok with liver, fried",
+   "de": "Piroschki mit Leber, frittiert",
+   "es": "Pirozhok de hígado, frito"
+  },
+  "ZRU17": {
+   "en": "Pirozhok with potato and liver, baked",
+   "de": "Piroschki mit Kartoffeln und Leber, gebacken",
+   "es": "Pirozhok de patata e hígado, horneado"
+  },
+  "ZRU18": {
+   "en": "Pirozhok with potato and liver, fried",
+   "de": "Piroschki mit Kartoffeln und Leber, frittiert",
+   "es": "Pirozhok de patata e hígado, frito"
+  },
+  "ZRU51": {
+   "en": "Meatball soup — meat meatballs, potato, carrot",
+   "de": "Klößchensuppe — Fleischklößchen, Kartoffeln, Karotten",
+   "es": "Sopa de albóndigas — de carne, patata, zanahoria"
+  },
+  "ZRU52": {
+   "en": "Meatball soup — fish balls, potato, carrot",
+   "de": "Klößchensuppe — Fischklößchen, Kartoffeln, Karotten",
+   "es": "Sopa de albóndigas — de pescado, patata, zanahoria"
+  },
+  "ZDE01": {
+   "en": "Wedding soup — broth, meatballs, egg custard, asparagus",
+   "de": "Hochzeitssuppe — Brühe, Fleischklößchen, Eierstich, Spargel",
+   "es": "Sopa de boda — caldo, albóndigas, flan de huevo, espárragos"
+  },
+  "ZDE02": {
+   "en": "Broth with meatballs — clear, meat",
+   "de": "Brühe mit Fleischklößchen — klar, Fleisch",
+   "es": "Caldo con albóndigas — claro, de carne"
+  },
+  "ZCF01": {
+   "en": "Americano",
+   "de": "Americano",
+   "es": "Americano"
+  }
+ },
+ "reviewed": "Fable 5.2 · 08.12.2026"
 }

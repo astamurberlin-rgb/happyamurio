@@ -1,363 +1,364 @@
 {
-"catalog": "uzbek-ingredients",
-"note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
-"names": {
-"bls:C352000": {
-"es": "Arroz blanco, crudo"
-},
-"bls:E111100": {
-"es": "Huevo de gallina, crudo"
-},
-"bls:G250100": {
-"es": "Perejil (hojas), fresco"
-},
-"bls:G342100": {
-"es": "Col blanca, fresca"
-},
-"bls:G480100": {
-"es": "Cebolla, fresca"
-},
-"bls:G520100": {
-"es": "Pepino, fresco"
-},
-"bls:G543100": {
-"es": "Pimiento dulce rojo, fresco"
-},
-"bls:G554100": {
-"es": "Guindilla roja, fresca"
-},
-"bls:G561100": {
-"es": "Tomate, fresco"
-},
-"bls:G614100": {
-"es": "Nabo, fresco"
-},
-"bls:G620100": {
-"es": "Zanahoria, fresca"
-},
-"bls:G691100": {
-"es": "Rabanito, fresco"
-},
-"bls:H770100": {
-"es": "Judía mungo, madura"
-},
-"bls:K110100": {
-"es": "Patata pelada, cruda"
-},
-"bls:M111300": {
-"es": "Leche entera, fresca, 3,5 % de grasa, pasteurizada"
-},
-"bls:M141300": {
-"es": "Yogur suave, mín. 3,5 % de grasa"
-},
-"bls:N110000": {
-"es": "Agua potable"
-},
-"bls:Q320000": {
-"es": "Aceite de girasol"
-},
-"bls:Q611000": {
-"es": "Mantequilla de calidad superior, de nata acidificada"
-},
-"bls:R111000": {
-"es": "Sal común/sal de mesa"
-},
-"bls:S111000": {
-"es": "Azúcar blanco (refinado)"
-},
-"bls:U261100": {
-"es": "Ternera, paletilla, cruda"
-},
-"usda:168448": {
-"de": "Kürbis geschält, frisch",
-"es": "Calabaza pelada, fresca"
-},
-"usda:169230": {
-"de": "Knoblauch, frisch",
-"es": "Ajo, fresco"
-},
-"usda:169761": {
-"de": "Weizenmehl, weiß, Allzweck, nicht angereichert",
-"es": "Harina de trigo, blanca, de uso general, no enriquecida"
-},
-"usda:170427": {
-"de": "Gemüsepaprika grün, frisch",
-"es": "Pimiento dulce verde, fresco"
-},
-"usda:170922": {
-"de": "Koriander, Samen",
-"es": "Cilantro, semillas"
-},
-"usda:170923": {
-"de": "Kreuzkümmel, Samen",
-"es": "Comino, semillas"
-},
-"usda:170931": {
-"de": "Pfeffer schwarz, Gewürz",
-"es": "Pimienta negra, especia"
-},
-"usda:171329": {
-"de": "Paprika, Gewürz",
-"es": "Pimentón, especia"
-},
-"usda:172232": {
-"de": "Basilikum, frisch",
-"es": "Albahaca, fresca"
-},
-"usda:172233": {
-"de": "Dill, frisch",
-"es": "Eneldo, fresco"
-},
-"usda:175043": {
-"de": "Backhefe, aktiv, getrocknet",
-"es": "Levadura de panadería, seca activa"
-},
-"bls:H420100": {
-"es": "Sésamo"
-},
-"bls:Q683000": {
-"es": "Mantequilla clarificada"
-},
-"bls:R160000": {
-"es": "Concentrado de tomate"
-},
-"bls:Y143132": {
-"es": "Brochetas de ternera, a la parrilla"
-},
-"bls:F201100": {
-"es": "Albaricoque, fresco"
-},
-"bls:F506100": {
-"es": "Granada, fresca"
-},
-"bls:R143000": {
-"es": "Salsa de soja"
-},
-"bls:F212100": {
-"es": "Guinda, fresca"
-},
-"bls:G680100": {
-"es": "Rábano, fresco"
-},
-"bls:M172700": {
-"es": "Nata agria, mín. 20 % de grasa"
-},
-"bls:E111132": {
-"es": "Huevo de gallina, cocido"
-},
-"usda:169997": {
-"de": "Koriandergrün, frisch",
-"es": "Cilantro, hojas, fresco"
-},
-"usda:173627": {
-"de": "Hähnchen Oberschenkel, Fleisch ohne Haut und Knochen, roh",
-"es": "Pollo, muslo, carne sin piel ni hueso, cruda"
-},
-"bls:E112100": {
-"es": "Yema de huevo de gallina, cruda"
-},
-"bls:G770400": {
-"es": "Garbanzo, maduro"
-},
-"bls:U867100": {
-"es": "Cordero, paletilla, cruda"
-},
-"bls:G211100": {
-"es": "Espinaca, fresca"
-},
-"bls:G482100": {
-"es": "Cebolleta, fresca"
-},
-"bls:Q6A4000": {
-"es": "Mantequilla con sal"
-},
-"bls:R421100": {
-"es": "Levadura química (polvo de hornear)"
-},
-"bls:G542100": {
-"es": "Pimiento dulce amarillo, fresco"
-},
-"bls:G321100": {
-"es": "Col china, fresca"
-},
-"bls:G220100": {
-"es": "Apio en rama, fresco"
-},
-"bls:G710100": {
-"es": "Judía verde, fresca"
-},
-"usda:168575": {
-"de": "Weinblätter, frisch",
-"es": "Hojas de parra, frescas"
-},
-"usda:173430": {
-"de": "Butter ungesalzen",
-"es": "Mantequilla sin sal"
-},
-"usda:173475": {
-"de": "Grüne Minze, frisch",
-"es": "Hierbabuena, fresca"
-},
-"bls:U831172": {
-"es": "Cordero, cuello, a la parrilla"
-},
-"bls:U882162": {
-"es": "Cordero, pierna, grasa media, asada sin grasa (horno)"
-},
-"bls:G480182": {
-"es": "Cebolla, frita sin grasa (sartén)"
-},
-"bls:U184132": {
-"es": "Ternera para cocer (paletilla), cocida"
-},
-"bls:Y183013": {
-"es": "Caldo de carne (ternera)"
-},
-"bls:M2S8300": {
-"es": "Ayran, bebida de yogur, salada"
-},
-"usda:172544": {
-"de": "Lamm Hackfleisch, gegrillt",
-"es": "Cordero, picado, cocinado, al grill"
-},
-"usda:168926": {
-"de": "Eiernudeln, nicht angereichert, gekocht, ohne Salzzusatz",
-"es": "Fideos de huevo, no enriquecidos, cocidos, sin sal añadida"
-},
-"usda:170932": {
-"de": "Pfeffer rot oder Cayennepfeffer, Gewürz",
-"es": "Pimienta roja o cayena, especia"
-},
-"manufacturer:qatiq-3pct": {
-"de": "Qatiq Kamilka 3 %",
-"es": "Qatiq Kamilka 3 %"
-},
-"manufacturer:qaymoq-45pct": {
-"de": "Qaymoq Kamilka 45 %",
-"es": "Qaymoq Kamilka 45 %"
-},
-"bls:F840100": {
-"es": "Pasa/sultana (uva seca)"
-},
-"bls:U010100": {
-"es": "Ternera, carne picada, cruda"
-},
-"bls:V416100": {
-"es": "Pollo, filete de pechuga, crudo"
-},
-"bls:F601600": {
-"es": "Zumo de limón"
-},
-"bls:N610100": {
-"es": "Té verde (infusión)"
-},
-"bls:N630000": {
-"es": "Té negro (infusión)"
-},
-"bls:D702000": {
-"es": "Baklava, hojaldre relleno"
-},
-"usda:175040": {
-"de": "Natron (Backtriebmittel)",
-"es": "Bicarbonato sódico (gasificante)"
-},
-"bls:E401032": {
-"es": "Pasta sin huevo, cocida"
-},
-"bls:Y730163": {
-"es": "Tortilla francesa, frita"
-},
-"bls:K110132": {
-"es": "Patata pelada, cocida"
-},
-"bls:M130200": {
-"es": "Kéfir bajo en grasa, mín. 1,5 % a máx. 1,8 % de grasa"
-},
-"bls:R121000": {
-"es": "Vinagre de vino"
-},
-"bls:Y921162": {
-"es": "Döner kebab, pan plano relleno de carne de ave a la parrilla, verduras crudas y salsa"
-},
-"bls:Y921062": {
-"es": "Döner kebab, pan plano relleno de carne a la parrilla (ternera/vacuno), verduras crudas y salsa"
-},
-"usda:174036": {
-"de": "Rind Hackfleisch, 80 % mageres Fleisch / 20 % Fett, roh",
-"es": "Ternera, carne picada, 80 % magra / 20 % grasa, cruda"
-},
-"usda:173424": {
-"de": "Ei, ganz, hart gekocht",
-"es": "Huevo, entero, cocido duro"
-},
-"manufacturer:suzma-6pct": {
-"en": "Suzma Halalmilk 6 %, label variant, 270 g",
-"de": "Suzma Halalmilk 6 %, Variante laut Etikett, 270 g",
-"es": "Suzma Halalmilk 6 %, variante según etiqueta, 270 g"
-},
-"manufacturer:suzma-9pct": {
-"en": "Suzma DAYMILK, 200 g",
-"de": "Suzma DAYMILK, 200 g",
-"es": "Suzma DAYMILK, 200 g"
-},
-"bls:E113100": {
-"es": "Clara de huevo de gallina, cruda"
-},
-"bls:R468000": {
-"es": "Gelatina alimentaria"
-},
-"bls:R552000": {
-"es": "Ácido cítrico (E 330)"
-},
-"bls:R258100": {
-"es": "Pimienta negra, seca"
-},
-"bls:U807000": {
-"es": "Cordero, carne muscular, cruda"
-},
-"bls:U807100": {
-"es": "Cordero, tejido graso intermuscular, crudo"
-},
-"bls:V565100": {
-"es": "Cordero, bazo, crudo"
-},
-"study:pretorius2021-lamb-a2-raw-washed-intestine": {
-"en": "Lamb intestine, whole edible, washed and cleaned with water, raw, with residual edible fat",
-"de": "Lamm Darm, ganz essbar, mit Wasser gewaschen und gereinigt, roh, mit restlichem Speisefett",
-"es": "Cordero, intestino entero comestible, lavado y limpiado con agua, crudo, con grasa comestible residual"
-},
-"model:samanu-hirmand-h2-proximate-balance": {
-"de": "Samanu ohne Ölzusatz, iranische Rezeptur 2:1 (berechnete Schätzung)",
-"es": "Samanu sin aceite añadido, receta iraní 2:1 (estimación calculada)"
-},
-"usda:168893": {
-"de": "Weizenmehl, Vollkorn (inkl. Lebensmittel für das USDA-Lebensmittelverteilungsprogramm)",
-"es": "Harina de trigo, integral (incluye alimentos del programa de distribución de alimentos del USDA)",
-"ru": "Мука пшеничная цельнозерновая (включая продукты программы распределения продовольствия USDA)"
-},
-"usda:168890": {
-"de": "Weizen, Hartweizen, roter Winterweizen",
-"es": "Trigo, duro rojo de invierno",
-"ru": "Пшеница, твёрдая красная озимая"
-},
-"usda:168944": {
-"de": "Weizenmehl, Vollkorn, Weichweizen",
-"es": "Harina de trigo, integral, trigo blando",
-"ru": "Мука пшеничная, цельнозерновая, из мягкой пшеницы"
-},
-"retailer:navat-grape-juice": {
-"en": "Navat with grape juice and spices, Delikateska, art. 27731",
-"de": "Nawat mit Traubensaft und Gewürzen, Delikateska, Art. 27731",
-"es": "Navat con zumo de uva y especias, Delikateska, art. 27731"
-},
-"bls:U866100": {
-"es": "Paletilla de carnero (capón), cruda"
-},
-"bls:U805800": {
-"es": "Grasa de oveja intermuscular, cruda"
-},
-"bls:C214100": {
-"es": "Harina de trigo, tipo 405 (calidad superior)"
-}
-}
+ "catalog": "uzbek-ingredients",
+ "note": "Недостающие языки названий · Claude Opus 5.5, пакет 05.12.2026 · каталог в ветке meal-libraries не менялся",
+ "names": {
+  "bls:C352000": {
+   "es": "Arroz blanco, crudo"
+  },
+  "bls:E111100": {
+   "es": "Huevo de gallina, crudo"
+  },
+  "bls:G250100": {
+   "es": "Perejil (hojas), fresco"
+  },
+  "bls:G342100": {
+   "es": "Col blanca, fresca"
+  },
+  "bls:G480100": {
+   "es": "Cebolla, fresca"
+  },
+  "bls:G520100": {
+   "es": "Pepino, fresco"
+  },
+  "bls:G543100": {
+   "es": "Pimiento dulce rojo, fresco"
+  },
+  "bls:G554100": {
+   "es": "Guindilla roja, fresca"
+  },
+  "bls:G561100": {
+   "es": "Tomate, fresco"
+  },
+  "bls:G614100": {
+   "es": "Nabo, fresco"
+  },
+  "bls:G620100": {
+   "es": "Zanahoria, fresca"
+  },
+  "bls:G691100": {
+   "es": "Rabanito, fresco"
+  },
+  "bls:H770100": {
+   "es": "Judía mungo, madura"
+  },
+  "bls:K110100": {
+   "es": "Patata pelada, cruda"
+  },
+  "bls:M111300": {
+   "es": "Leche entera, fresca, 3,5 % de grasa, pasteurizada"
+  },
+  "bls:M141300": {
+   "es": "Yogur suave, mín. 3,5 % de grasa"
+  },
+  "bls:N110000": {
+   "es": "Agua potable"
+  },
+  "bls:Q320000": {
+   "es": "Aceite de girasol"
+  },
+  "bls:Q611000": {
+   "es": "Mantequilla de calidad superior, de nata acidificada"
+  },
+  "bls:R111000": {
+   "es": "Sal común/sal de mesa"
+  },
+  "bls:S111000": {
+   "es": "Azúcar blanco (refinado)"
+  },
+  "bls:U261100": {
+   "es": "Ternera, paletilla, cruda"
+  },
+  "usda:168448": {
+   "de": "Kürbis geschält, frisch",
+   "es": "Calabaza pelada, fresca"
+  },
+  "usda:169230": {
+   "de": "Knoblauch, frisch",
+   "es": "Ajo, fresco"
+  },
+  "usda:169761": {
+   "de": "Weizenmehl, weiß, Allzweck, nicht angereichert",
+   "es": "Harina de trigo, blanca, de uso general, no enriquecida"
+  },
+  "usda:170427": {
+   "de": "Gemüsepaprika grün, frisch",
+   "es": "Pimiento dulce verde, fresco"
+  },
+  "usda:170922": {
+   "de": "Koriander, Samen",
+   "es": "Cilantro, semillas"
+  },
+  "usda:170923": {
+   "de": "Kreuzkümmel, Samen",
+   "es": "Comino, semillas"
+  },
+  "usda:170931": {
+   "de": "Pfeffer schwarz, Gewürz",
+   "es": "Pimienta negra, especia"
+  },
+  "usda:171329": {
+   "de": "Paprika, Gewürz",
+   "es": "Pimentón, especia"
+  },
+  "usda:172232": {
+   "de": "Basilikum, frisch",
+   "es": "Albahaca, fresca"
+  },
+  "usda:172233": {
+   "de": "Dill, frisch",
+   "es": "Eneldo, fresco"
+  },
+  "usda:175043": {
+   "de": "Backhefe, aktiv, getrocknet",
+   "es": "Levadura de panadería, seca activa"
+  },
+  "bls:H420100": {
+   "es": "Sésamo"
+  },
+  "bls:Q683000": {
+   "es": "Mantequilla clarificada"
+  },
+  "bls:R160000": {
+   "es": "Concentrado de tomate"
+  },
+  "bls:Y143132": {
+   "es": "Brochetas de ternera, a la parrilla"
+  },
+  "bls:F201100": {
+   "es": "Albaricoque, fresco"
+  },
+  "bls:F506100": {
+   "es": "Granada, fresca"
+  },
+  "bls:R143000": {
+   "es": "Salsa de soja"
+  },
+  "bls:F212100": {
+   "es": "Guinda, fresca"
+  },
+  "bls:G680100": {
+   "es": "Rábano, fresco"
+  },
+  "bls:M172700": {
+   "es": "Nata agria, mín. 20 % de grasa"
+  },
+  "bls:E111132": {
+   "es": "Huevo de gallina, cocido"
+  },
+  "usda:169997": {
+   "de": "Koriandergrün, frisch",
+   "es": "Cilantro, hojas, fresco"
+  },
+  "usda:173627": {
+   "de": "Hähnchen Oberschenkel, Fleisch ohne Haut und Knochen, roh",
+   "es": "Pollo, contramuslo, carne sin piel ni hueso, cruda"
+  },
+  "bls:E112100": {
+   "es": "Yema de huevo de gallina, cruda"
+  },
+  "bls:G770400": {
+   "es": "Garbanzo, maduro"
+  },
+  "bls:U867100": {
+   "es": "Cordero, paletilla, cruda"
+  },
+  "bls:G211100": {
+   "es": "Espinaca, fresca"
+  },
+  "bls:G482100": {
+   "es": "Cebolleta, fresca"
+  },
+  "bls:Q6A4000": {
+   "es": "Mantequilla con sal"
+  },
+  "bls:R421100": {
+   "es": "Levadura química (polvo de hornear)"
+  },
+  "bls:G542100": {
+   "es": "Pimiento dulce amarillo, fresco"
+  },
+  "bls:G321100": {
+   "es": "Col china, fresca"
+  },
+  "bls:G220100": {
+   "es": "Apio en rama, fresco"
+  },
+  "bls:G710100": {
+   "es": "Judía verde, fresca"
+  },
+  "usda:168575": {
+   "de": "Weinblätter, frisch",
+   "es": "Hojas de parra, frescas"
+  },
+  "usda:173430": {
+   "de": "Butter ungesalzen",
+   "es": "Mantequilla sin sal"
+  },
+  "usda:173475": {
+   "de": "Grüne Minze, frisch",
+   "es": "Hierbabuena, fresca"
+  },
+  "bls:U831172": {
+   "es": "Oveja, cuello, a la parrilla"
+  },
+  "bls:U882162": {
+   "es": "Oveja, pierna, grasa media, asada sin grasa (horno)"
+  },
+  "bls:G480182": {
+   "es": "Cebolla, frita sin grasa (sartén)"
+  },
+  "bls:U184132": {
+   "es": "Ternera para cocer (paletilla), cocida"
+  },
+  "bls:Y183013": {
+   "es": "Caldo de carne (ternera)"
+  },
+  "bls:M2S8300": {
+   "es": "Ayran, bebida de yogur, salada"
+  },
+  "usda:172544": {
+   "de": "Lamm Hackfleisch, gegrillt",
+   "es": "Cordero, picado, cocinado, al grill"
+  },
+  "usda:168926": {
+   "de": "Eiernudeln, nicht angereichert, gekocht, ohne Salzzusatz",
+   "es": "Fideos de huevo, no enriquecidos, cocidos, sin sal añadida"
+  },
+  "usda:170932": {
+   "de": "Pfeffer rot oder Cayennepfeffer, Gewürz",
+   "es": "Pimienta roja o cayena, especia"
+  },
+  "manufacturer:qatiq-3pct": {
+   "de": "Qatiq Kamilka 3 %",
+   "es": "Qatiq Kamilka 3 %"
+  },
+  "manufacturer:qaymoq-45pct": {
+   "de": "Qaymoq Kamilka 45 %",
+   "es": "Qaymoq Kamilka 45 %"
+  },
+  "bls:F840100": {
+   "es": "Pasa/sultana (uva seca)"
+  },
+  "bls:U010100": {
+   "es": "Ternera, carne picada, cruda"
+  },
+  "bls:V416100": {
+   "es": "Pollo, filete de pechuga, crudo"
+  },
+  "bls:F601600": {
+   "es": "Zumo de limón"
+  },
+  "bls:N610100": {
+   "es": "Té verde (infusión)"
+  },
+  "bls:N630000": {
+   "es": "Té negro (infusión)"
+  },
+  "bls:D702000": {
+   "es": "Baklava, hojaldre relleno"
+  },
+  "usda:175040": {
+   "de": "Natron (Backtriebmittel)",
+   "es": "Bicarbonato sódico (gasificante)"
+  },
+  "bls:E401032": {
+   "es": "Pasta sin huevo, cocida"
+  },
+  "bls:Y730163": {
+   "es": "Tortilla francesa, frita"
+  },
+  "bls:K110132": {
+   "es": "Patata pelada, cocida"
+  },
+  "bls:M130200": {
+   "es": "Kéfir bajo en grasa, mín. 1,5 % a máx. 1,8 % de grasa"
+  },
+  "bls:R121000": {
+   "es": "Vinagre de vino"
+  },
+  "bls:Y921162": {
+   "es": "Döner kebab, pan plano relleno de carne de ave a la parrilla, verduras crudas y salsa"
+  },
+  "bls:Y921062": {
+   "es": "Döner kebab, pan plano relleno de carne a la parrilla (ternera/vacuno), verduras crudas y salsa"
+  },
+  "usda:174036": {
+   "de": "Rind Hackfleisch, 80 % mageres Fleisch / 20 % Fett, roh",
+   "es": "Ternera, carne picada, 80 % magra / 20 % grasa, cruda"
+  },
+  "usda:173424": {
+   "de": "Ei, ganz, hart gekocht",
+   "es": "Huevo, entero, cocido duro"
+  },
+  "manufacturer:suzma-6pct": {
+   "en": "Suzma Halalmilk 6 %, label variant, 270 g",
+   "de": "Suzma Halalmilk 6 %, Variante laut Etikett, 270 g",
+   "es": "Suzma Halalmilk 6 %, variante según etiqueta, 270 g"
+  },
+  "manufacturer:suzma-9pct": {
+   "en": "Suzma DAYMILK, 200 g",
+   "de": "Suzma DAYMILK, 200 g",
+   "es": "Suzma DAYMILK, 200 g"
+  },
+  "bls:E113100": {
+   "es": "Clara de huevo de gallina, cruda"
+  },
+  "bls:R468000": {
+   "es": "Gelatina alimentaria"
+  },
+  "bls:R552000": {
+   "es": "Ácido cítrico (E 330)"
+  },
+  "bls:R258100": {
+   "es": "Pimienta negra, seca"
+  },
+  "bls:U807000": {
+   "es": "Cordero, carne muscular, cruda"
+  },
+  "bls:U807100": {
+   "es": "Cordero, tejido graso intermuscular, crudo"
+  },
+  "bls:V565100": {
+   "es": "Cordero, bazo, crudo"
+  },
+  "study:pretorius2021-lamb-a2-raw-washed-intestine": {
+   "en": "Lamb intestine, whole edible, washed and cleaned with water, raw, with residual edible fat",
+   "de": "Lamm Darm, ganz essbar, mit Wasser gewaschen und gereinigt, roh, mit restlichem Speisefett",
+   "es": "Cordero, intestino entero comestible, lavado y limpiado con agua, crudo, con grasa comestible residual"
+  },
+  "model:samanu-hirmand-h2-proximate-balance": {
+   "de": "Samanu ohne Ölzusatz, iranische Rezeptur 2:1 (berechnete Schätzung)",
+   "es": "Samanu sin aceite añadido, receta iraní 2:1 (estimación calculada)"
+  },
+  "usda:168893": {
+   "de": "Weizenmehl, Vollkorn (inkl. Lebensmittel für das USDA-Lebensmittelverteilungsprogramm)",
+   "es": "Harina de trigo, integral (incluye alimentos del programa de distribución de alimentos del USDA)",
+   "ru": "Мука пшеничная цельнозерновая (включая продукты программы распределения продовольствия USDA)"
+  },
+  "usda:168890": {
+   "de": "Weizen, harter roter Winterweizen (Hard Red Winter)",
+   "es": "Trigo, duro rojo de invierno",
+   "ru": "Пшеница, твёрдая красная озимая"
+  },
+  "usda:168944": {
+   "de": "Weizenmehl, Vollkorn, Weichweizen",
+   "es": "Harina de trigo, integral, trigo blando",
+   "ru": "Мука пшеничная, цельнозерновая, из мягкой пшеницы"
+  },
+  "retailer:navat-grape-juice": {
+   "en": "Navat with grape juice and spices, Delikateska, art. 27731",
+   "de": "Nawat mit Traubensaft und Gewürzen, Delikateska, Art. 27731",
+   "es": "Navat con zumo de uva y especias, Delikateska, art. 27731"
+  },
+  "bls:U866100": {
+   "es": "Paletilla de carnero (capón), cruda"
+  },
+  "bls:U805800": {
+   "es": "Grasa de oveja intermuscular, cruda"
+  },
+  "bls:C214100": {
+   "es": "Harina de trigo, tipo 405 (calidad superior)"
+  }
+ },
+ "reviewed": "Fable 5.2 · 08.12.2026"
 }

@@ -1,12 +1,4 @@
 {
- "stages": [
-  {
-   "stage": "db-names-review",
-   "requests": "api-batch/db-names-review/db-names-review.requests.jsonl"
-  },
-  {
-   "stage": "measures",
-   "requests": "api-batch/measures/measures.requests.jsonl"
-  }
- ]
+ "stage": "db-names-retry",
+ "requests": "api-batch/db-names-review/db-names-retry.requests.jsonl"
 }
