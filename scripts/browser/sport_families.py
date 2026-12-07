@@ -5,6 +5,8 @@
 упражнения разминки и заминки.
 Раньше это смотрела отдельная проверка sport-NN/scripts/check-families.mjs; она открывала Sport без входа и с Sport 44
 (первый экран и вход сразу) перестала работать. Перенесена сюда 16.11.2026.
+С Sport 46.14 (05.12.2026) подтягивания открывают не прежнюю страницу семейства, а технику из справочника, как все
+упражнения: хват — чипами над техникой, «Хват и акцент» — карточкой, добавляют во вкладке «Настроить».
 Придуманный аккаунт, поддельный сервер. — Claude · 16.11.2026"""
 import re
 from common import *
@@ -29,8 +31,21 @@ def title(page):
     return page.eval_on_selector(".exercise-context-title", "e=>e.textContent")
 
 
-def frame(page, name):
-    return next((f for f in page.frames if re.search(r"/%s\.html" % name, f.url)), None)
+INSTR = "#exercise-context-instructions"
+
+
+def chips(page):
+    return page.eval_on_selector_all(INSTR + " [data-ex-variant]", "els=>els.map(e=>e.textContent)")
+
+
+def chip_on(page):
+    return page.eval_on_selector(INSTR + " [data-ex-variant][aria-pressed=true]", "e=>e.textContent")
+
+
+def to_add(page):
+    """«Настроить» — вкладка, где упражнение добавляется в тренировку."""
+    page.click('[data-exercise-context-tab="configure"]')
+    page.wait_for_timeout(600)
 
 
 with sync_playwright() as p:
@@ -52,53 +67,47 @@ with sync_playwright() as p:
     page.click('[data-action="exercise-detail"]')
     page.wait_for_timeout(1200)
     out["neutral_title"] = title(page)
-    f = frame(page, "neutral-pull-up")
-    out["neutral_framed"] = f is not None
-    if f:
-        out["neutral_bar_hidden"] = f.eval_on_selector("#variantBar", "e=>e.hidden")
-        out["neutral_heading"] = f.eval_on_selector("#variantsTitle", "e=>e.textContent")
-        out["neutral_explain"] = f.eval_on_selector("#variantExplain", "e=>e.innerText")
-        f.click("#addExercise")
-        page.wait_for_timeout(700)
-        out["neutral_add_tab"] = page.eval_on_selector('[data-exercise-context-tab="configure"]', "e=>e.getAttribute('aria-selected')")
-        out["neutral_add_title"] = title(page)
+    out["neutral_frames"] = page.eval_on_selector_all("iframe", "els=>els.length")
+    out["neutral_chips"] = chips(page)
+    out["neutral_heading"] = page.eval_on_selector(INSTR + " .ex-tech-h", "e=>e.textContent")
+    out["neutral_explain"] = page.eval_on_selector(INSTR + " .ex-grip", "e=>e.innerText")
+    out["neutral_steps"] = page.eval_on_selector_all(INSTR + " .ex-step", "els=>els.length")
+    to_add(page)
+    out["neutral_add_tab"] = page.eval_on_selector('[data-exercise-context-tab="configure"]', "e=>e.getAttribute('aria-selected')")
+    out["neutral_add_title"] = title(page)
     page.keyboard.press("Escape")
     page.wait_for_timeout(300)
 
-    # 3. карточка семейства: пять пилюль, открыта на найденном варианте
+    # 3. карточка семейства: пять чипов хвата, открыта на найденном варианте, ниже техника из справочника
     library(page, "широким")
     out["family_small"] = page.eval_on_selector('[data-action="exercise-detail"] small', "e=>e.textContent")
     page.click('[data-action="exercise-detail"]')
     page.wait_for_timeout(1200)
-    f = frame(page, "pull-up")
-    out["pills"] = f.eval_on_selector_all(".variantChip", "els=>els.map(e=>e.textContent)")
-    out["pill_on"] = f.eval_on_selector("[aria-pressed=true]", "e=>e.textContent")
+    out["pills"] = chips(page)
+    out["pill_on"] = chip_on(page)
+    out["family_frames"] = page.eval_on_selector_all("iframe", "els=>els.length")
+    out["wide_start"] = page.eval_on_selector(INSTR + " .ex-step", "e=>e.innerText")
 
-    # 4. другая пилюля — название следует за ней; фазы движения
-    f.click('[data-variant="chin-up-narrow"]')
+    # 4. другой чип — название и хват следуют за ним; шаги техники на месте
+    page.click(INSTR + ' [data-ex-variant="chin-up-narrow"]')
     page.wait_for_timeout(300)
     out["title_after_pill"] = title(page)
-    f.click('.tip[data-phase="1"]')
-    page.wait_for_timeout(200)
-    out["phase_1"] = f.eval_on_selector("#phaseCaption", "e=>e.textContent")
-    f.click('.tip[data-phase="3"]')
-    out["phase_3"] = f.eval_on_selector("#phaseCaption", "e=>e.textContent")
+    out["grip_after_pill"] = page.eval_on_selector(INSTR + " .ex-grip", "e=>e.innerText")
+    out["stages"] = page.eval_on_selector_all(INSTR + " .ex-stage h4", "els=>els.map(e=>e.textContent)")
 
-    # 5. «История» — у выбранного варианта; назад к инструкции — пилюля та же
+    # 5. «История» — у выбранного варианта; назад к инструкции — чип тот же
     page.click('[data-exercise-context-tab="history"]')
     page.wait_for_timeout(500)
     out["history_title"] = title(page)
     out["history_id"] = look(page, "()=>exerciseContext.id")
     page.click('[data-exercise-context-tab="instructions"]')
-    page.wait_for_timeout(1000)
-    f = frame(page, "pull-up")
-    out["pill_kept"] = f.eval_on_selector("[aria-pressed=true]", "e=>e.textContent")
+    page.wait_for_timeout(600)
+    out["pill_kept"] = chip_on(page)
 
-    # 6. «Добавить в тренировку» на странице упражнения → вкладка «Добавить» для выбранной пилюли → в шаблон «Турники»
-    f.click('[data-variant="wide-pull-up"]')
+    # 6. чип «Прямой широкий» → «Настроить» для выбранного хвата → в шаблон «Турники»
+    page.click(INSTR + ' [data-ex-variant="wide-pull-up"]')
     page.wait_for_timeout(200)
-    f.click("#addExercise")
-    page.wait_for_timeout(700)
+    to_add(page)
     out["add_title"] = title(page)
     out["add_tab"] = page.eval_on_selector('[data-exercise-context-tab="configure"]', "e=>e.getAttribute('aria-selected')")
     options = page.eval_on_selector_all("select[name=addDestination] option", "els=>els.map(o=>o.value+'='+o.textContent)")
@@ -114,10 +123,8 @@ with sync_playwright() as p:
     library(page, "подтяг")
     page.click('[data-action="exercise-detail"][data-id="pull-up"]')
     page.wait_for_timeout(1200)
-    f = frame(page, "pull-up")
-    f.click('[data-variant="pull-up-narrow"]')
-    f.click("#addExercise")
-    page.wait_for_timeout(600)
+    page.click(INSTR + ' [data-ex-variant="pull-up-narrow"]')
+    to_add(page)
     # «Куда добавить» заранее не выбрано — выбираешь сам (аудит единообразия Sport, 18.11.2026)
     page.select_option("select[name=addDestination]", "current")
     page.click("button[name=saveMode][value=add]")
@@ -149,17 +156,18 @@ checks = [
     ("«обратным» находит семейство «Подтягивания» на обратном хвате", out["reverse"] == ["chin-up|Подтягивания"]),
     ("«нейтральным», «параллельных» и похожие находят свою карточку", all(v == NEUTRAL for v in out["neutral"].values())),
     ("«широким» находит семейство на широком хвате", out["wide"] == ["wide-pull-up|Подтягивания"]),
-    ("параллельные рукояти: своя страница без пилюль", out["neutral_framed"] and out.get("neutral_bar_hidden") is True and out["neutral_title"] == "Подтягивание на параллельных рукоятях"),
-    ("параллельные рукояти: «Хват и акцент», ладони друг к другу", out.get("neutral_heading") == "Хват и акцент" and "ладони друг к другу" in out.get("neutral_explain", "")),
-    ("параллельные рукояти: «Добавить в тренировку» открывает «Добавить» для этого упражнения", out.get("neutral_add_tab") == "true" and out.get("neutral_add_title") == "Подтягивание на параллельных рукоятях"),
+    ("параллельные рукояти: своя карточка без чипов и без прежней страницы", out["neutral_frames"] == 0 and out["neutral_chips"] == [] and out["neutral_title"] == "Подтягивание на параллельных рукоятях"),
+    ("параллельные рукояти: «Хват и акцент», ладони друг к другу, техника из справочника", out.get("neutral_heading") == "Хват и акцент" and "ладони друг к другу" in out.get("neutral_explain", "") and out["neutral_steps"] >= 3),
+    ("параллельные рукояти: «Настроить» — для этого упражнения", out.get("neutral_add_tab") == "true" and out.get("neutral_add_title") == "Подтягивание на параллельных рукоятях"),
     ("у карточки семейства написано «5 вариантов хвата»", out["family_small"].startswith("5 вариантов хвата · ")),
-    ("пять пилюль хвата", out["pills"] == ["Прямой", "Прямой широкий", "Прямой узкий", "Обратный", "Обратный узкий"]),
-    ("открыта пилюля найденного варианта", out["pill_on"] == "Прямой широкий"),
-    ("другая пилюля — название меняется", out["title_after_pill"] == "Подтягивание узким обратным хватом"),
-    ("фазы движения подписаны", out["phase_1"] == "Подъём · выдох" and out["phase_3"] == "Вниз · вдох"),
+    ("пять чипов хвата, прежней страницы нет", out["pills"] == ["Прямой", "Прямой широкий", "Прямой узкий", "Обратный", "Обратный узкий"] and out["family_frames"] == 0),
+    ("открыт чип найденного варианта", out["pill_on"] == "Прямой широкий"),
+    ("у широкого хвата исходное положение со своим хватом", "шире плеч" in out["wide_start"]),
+    ("другой чип — название и хват меняются", out["title_after_pill"] == "Подтягивание узким обратным хватом" and "ладони к себе, уже плеч" in out["grip_after_pill"]),
+    ("техника по шагам из справочника", out["stages"][:1] == ["Исходное положение"] and len(out["stages"]) >= 3),
     ("«История» — у выбранного варианта", out["history_title"] == "Подтягивание узким обратным хватом" and out["history_id"] == "chin-up-narrow"),
-    ("назад к инструкции — пилюля та же", out["pill_kept"] == "Обратный узкий"),
-    ("«Добавить в тренировку» открывает «Добавить» для выбранной пилюли", out["add_title"] == "Подтягивание широким хватом" and out["add_tab"] == "true"),
+    ("назад к инструкции — чип тот же", out["pill_kept"] == "Обратный узкий"),
+    ("«Настроить» — для выбранного чипа", out["add_title"] == "Подтягивание широким хватом" and out["add_tab"] == "true"),
     ("выбранный вариант добавлен в шаблон «Турники»", out["bars_offered"] and "wide-pull-up:Подтягивание широким хватом" in out.get("bars_items", [])),
     ("выбранный вариант добавлен в новую текущую тренировку", out["active"] == ["pull-up-narrow:Подтягивание узким хватом"]),
     ("прежний номер-дубль открывается, но в поиске не предлагается", out["old_id"] == "pull-up-wide" and out["wide_grip"] == "wide-pull-up" and out["narrow_grip"] == "chin-up-narrow,pull-up-narrow"),

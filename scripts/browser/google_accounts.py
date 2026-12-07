@@ -2,7 +2,7 @@
 изолированные профили Chromium. Внешнюю страницу выбора аккаунта и ответы Auth/KMS заменяет
 локальная модель. Коды OAuth одноразовые, связаны с выбранным аккаунтом и проверкой PKCE."""
 from common import *
-from account_fixture import (ALICE, BOB, LEGACY, NEW_EMAIL, OTHER_LEGACY, Fixture,
+from account_fixture import (ALICE, BOB, LEGACY, NEW_EMAIL, OTHER_LEGACY, Fixture, apps,
                              flush, google, local_records, note, page_for, signed_in)
 
 fixture = Fixture()
@@ -28,6 +28,54 @@ def check_google_settings(page, app):
     check('после входа Google в настройках ' + app + ' остались профиль и цели без лишней строки',
           page.get_by_role('button', name='Настроить цели', exact=True).is_visible()
           and not page.locator('[data-hp=access]').count())
+
+
+def logout_during_rename(ctx, page):
+    # Вкладка того же приложения: ответ успешен, но сообщение о выходе ещё не доставлено.
+    other = ctx.new_page()
+    other.goto(BASE + "shared/apps.json")
+    other.add_script_tag(url=BASE + apps["day"]["sharedDirectory"] + "/happy-account.js")
+    other.evaluate("""async () => {
+        const account = HappyAccount.create({app:'day', events:new EventTarget(), fetch:async (...args) => {
+            const reply = await fetch(...args);
+            if (args[1].method === 'PUT' && reply.ok)
+                await new Promise(resolve => { window.deliverRename = resolve });
+            return reply;
+        }});
+        await account.load();
+        window.busyAccount = account;
+        window.renameDone = account.rename('Новое имя').catch(() => {});
+    }""")
+    other.wait_for_function("() => !!window.deliverRename")
+    sign_out_settings(page)
+    page.locator("[data-hw=to-login]").wait_for()
+    assert other.evaluate("u => busyAccount.current()?.uid === u && !localStorage.getItem(busyAccount.cell)", ALICE)
+    other.evaluate("() => { deliverRename(); return renameDone }")
+    check("запоздалое сохранение имени в другой вкладке не вернуло вход",
+          other.evaluate("() => localStorage.getItem('happy-account:day') === null"))
+    other.goto(BASE + apps["day"]["entry"])
+    other.locator("[data-hw=to-login]").wait_for()
+    check("после перезагрузки у Day нет ключа записей и своей записи ключа в IndexedDB",
+          other.evaluate("""async () => {
+              await DayBoot.ready;
+              const keys = await new Promise((resolve, reject) => {
+                  const open = indexedDB.open('happy-account-device');
+                  open.onerror = () => reject(open.error);
+                  open.onsuccess = () => {
+                      const db = open.result, req = db.transaction('keys').objectStore('keys').getAllKeys();
+                      req.onsuccess = () => { db.close(); resolve(req.result) };
+                      req.onerror = () => reject(req.error);
+                  };
+              });
+              return !DayData.account.current() && !DayData.account.cipherKey() &&
+                  !keys.includes('happy-account:day') &&
+                  ['meal','sport'].every(app => keys.includes('happy-account:'+app));
+          }"""))
+    other.close()
+    page.close()
+    reopened = page_for(ctx, "day")
+    reopened.locator("[data-hw=to-login]").wait_for()
+    return reopened
 
 
 with sync_playwright() as p:
@@ -66,7 +114,7 @@ with sync_playwright() as p:
     fixture.offline.clear()
     flush(i)
     i.click(".tab[data-go=settings]")
-    sign_out_settings(i)
+    i = logout_during_rename(iphone, i)
     fixture.selected["iphone"] = BOB
     google(i, "day", BOB)
     check("второй Google-аккаунт на том же телефоне получил свой ключ и пустой дневник",

@@ -28,7 +28,7 @@
 
 — Claude · 17.11.2026
 """
-import json, os, re, shutil, sys
+import hashlib, json, os, re, shutil, sys
 
 NAMES = {'day': 'Day', 'meal': 'Meal', 'sport': 'Sport'}
 app, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -37,7 +37,7 @@ badge = '--keyboard-badge' in sys.argv[4:]
 trial = '--site-trial' in sys.argv[4:]
 haiku = '--haiku' in sys.argv[4:]
 assert not haiku or (trial and app == 'meal'), '--haiku — только для Meal и вместе с --site-trial'
-LABEL = ' Haiku' if haiku else ' проба'
+LABEL = ' Amurio' if haiku else ' проба'
 assert app in NAMES, 'приложение: day, meal или sport'
 repo = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 folder = json.load(open(os.path.join(src, 'shared', 'apps.json'), encoding='utf-8'))[app]['entry'].split('/')[0]
@@ -72,6 +72,13 @@ s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
               + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else ''))
 if haiku:
+    # У кода чата и истории лаборатории свой выпуск, поэтому и адрес зависит от содержимого.
+    for asset in ('../lab/haiku-chat.js', 'release-notes.js'):
+        with open(os.path.join(out, folder, asset), 'rb') as asset_file:
+            revision = hashlib.sha256(asset_file.read()).hexdigest()[:12]
+        pattern = r'src="' + re.escape(asset) + r'(?:\?[^"\s]*)?"'
+        s, count = re.subn(pattern, 'src="' + asset + '?v=' + revision + '"', s)
+        assert count == 1, 'в странице лаборатории нужна одна ссылка на ' + asset
     hook = '  botSay(respond(m),420);\n}'
     assert s.count(hook) == 1, 'в чате Meal нет места для Haiku'
     s = s.replace(hook, "  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // пробная копия: фраза идёт к Haiku (lab/haiku-chat.js)\n" + hook)

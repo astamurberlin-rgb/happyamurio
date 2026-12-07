@@ -193,8 +193,12 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       const choice=options[id];
       if(choice){
         // Несколько шагов подряд; «>текст» — ответ текстом.
+        const pressedAt=grab().length;
         for(const step of [].concat(choice)){if(step.startsWith('>'))await respond(step.slice(1));else await press(step);}
         result.then=changes(first.saved,{reply:grab().at(-1),saved:persisted()});
+        // «Что ещё отметим?» (Астамур, 07.12.2026): вопрос идёт следом за ответом о записи — показываем оба.
+        const after=grab().slice(pressedAt),last=after.at(-1);
+        if(after.length>1&&/Что ещё отметим\?/u.test(last?.text||'')){result.then.reply=after.at(-2);result.then.more=last;}
       }
       if(undone.includes(id)){
         await press('Отменить');

@@ -4655,7 +4655,7 @@ var MealBot=(function(){
           p(S.offer.alt?'Записать так? Или '+fmt(cp0.alt.g)+' г — это всё блюдо? Можно сказать и свои граммы.':'Записать так? Или скажи свои граммы.')+(restN?'<p class="mlHint">Остальное из сообщения запишу вместе с этим.</p>':'')+chips([['offer:1','Записать так']].concat(S.offer.alt?[['offer:2',fmt(cp0.alt.g)+' г на всё блюдо']]:[]));
       }
     }
-    if(m.dry) return {dry:1,clean:!asks.length&&!(orphan&&!ready.length),n:ready.length};   // проба: будет ли вопрос; в дневник ничего не идёт
+    if(m.dry) return {dry:1,clean:!asks.length&&!(orphan&&!ready.length),n:ready.length,miss:miss.length};   // miss — чего нет в базе (копия Amurio: такую фразу отдаёт Haiku)   // проба: будет ли вопрос; в дневник ничего не идёт
     if(m.onlyAsk) ready=[];   // диктовка уже записана на этом устройстве, после перезагрузки возвращаются только её вопросы
     /* Meal 33.9: «…и груша» записана обычной мерой (≈), а следом «и груша 200 г» — это уточнение той записи, а не вторая груша */
     var spec=[], lc0=S.commits[S.commits.length-1];

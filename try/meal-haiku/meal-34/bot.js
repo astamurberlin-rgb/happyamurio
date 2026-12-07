@@ -2832,8 +2832,38 @@ var MealBot=(function(){
      «где много», дневник за дни, замеры, обзор) — ровно на одно следующее сообщение. «а по белку?», «а в груше?», «а если добавить
      овсянку», «а магния?», «а ещё?», «а неделю с прошлой», «а талию за месяц?». Еда и запись — как раньше: продолжение только
      со словами-связками и без веса. Слова — словарь nutrient_compare.follow. */
-  var QSET=null;
+  var QSET=null, LIBQ='';
   function followRx(k){ var F=((window.HappyMealSpeechData||{}).nutrient_compare||{}).follow||{}; try{ return F[k]?new RegExp(F[k]):null }catch(e){ return null } }
+  /* Уточнение к ответу «Как готовить» (Астамур 05.12.2026, «да»): после карточки «как варить тыкву» —
+     «в холодную или кипящую воду кладут?» ищется вместе с прошлым вопросом, «а гречку?» — тот же вопрос о гречке.
+     Слова — словарь nutrient_compare.follow (cook_cue, cook_ask, cook_not). Не уточнение — null, фраза идёт как обычно. */
+  function cookFollow(q,o,asked){
+    var L=typeof HappyCookingLibrary!=='undefined'?HappyCookingLibrary:null;
+    if(!L||L.state!=='ok'||!o||o.split(' ').length>9) return null;
+    var cue=followRx('cook_cue'), ask=followRx('cook_ask'), no=followRx('cook_not'), lead=followRx('lead'), s=' '+o+' ';
+    if(no&&no.test(s)) return null;
+    var isQ=asked||!!(ask&&ask.test(s)), hasCue=!!(cue&&cue.test(s));
+    if(!isQ||L.find(o,'tip')) return null;   // «тыкву в холодную или кипящую воду?» — вопрос целиком, ответит обычный путь
+    var both=o+' '+q.q, c;
+    if(hasCue&&!L.find(o,'cook')&&(c=L.find(both,'tip'))){ QSET=q; return libReply(L,c) }   // уточнения ищутся к самому первому вопросу: «как понять, что сварилась» не мешает следующему «воду слить?»
+    var own=L.find(o,'cook');
+    if(own&&!(own.id!==q.id&&lead&&lead.test(o)&&!hasCue)) return null;   // «сколько минут варить картошку» — свой вопрос со своим продуктом, не уточнение
+    if(own){   // «а гречку?» — тот же вопрос о другом продукте
+      var verb=(q.q.match(/^.*?(?:^|\s)(?:с|по|от|за|при|до|у|об|пере)?(?:вар|жар|запек|запечь|печь|пек|туш|готов|приготов|коптить|замач|замоч)\S*/)||[''])[0];
+      var nq=(verb?verb+' ':'')+o.replace(lead,'').trim(), r=cookAsk(nq,true); if(r) return r;
+      QSET={kind:'cook',q:o,id:own.id}; return libReply(L,own);
+    }
+    if(!hasCue) return null;
+    c=L.find(both,'cook');
+    if(c&&c.id!==q.id){ QSET=q; return libReply(L,c) }
+    if(c){   // ответ уже в этой карточке («а замороженную?» после брокколи) — повторить её; иначе честно «пока не знаю»
+      var ans=' '+c.answer.toLowerCase().replace(/ё/g,'е'), done=followRx('cook_done'), doneA=followRx('cook_done_answer'), weak=followRx('cook_weak'),
+          hit=done&&doneA&&done.test(s)&&doneA.test(ans)||o.split(' ').some(function(w){ if(!cue.test(' '+w+' ')||weak&&weak.test(w)) return false; var st=w.slice(0,Math.max(3,Math.min(5,w.length-2))); return ans.indexOf(' '+st)>=0 });   // «как понять, что сварилась?» — у картошки «проверь мягкость вилкой»
+      if(hit){ QSET=q; return libReply(L,c) }
+    }
+    QSET=q;   // «а как понять, что готово?» — следующее уточнение всё ещё к той же карточке
+    return cookMissing(both);
+  }
   function followAsk(q,text){
     if(!q||typeof text!=='string') return null;
     var o=nrm(text).trim().replace(/[?!.…\s]+$/,'').replace(/[?!,:]/g,' ').replace(/\s+/g,' ');
@@ -2841,6 +2871,7 @@ var MealBot=(function(){
     /* ответ на «Не понял, какой продукт» в сравнении — уточнение, а не запись (снимок Астамура 05.12.2026): «творог» → сравниваем дальше */
     if(q.kind==='cmpbad'&&q.bad>=0&&o&&o.split(' ').length<=5&&!/(^|\s)(съел\S*|выпил\S*|поел\S*|запиши|записать|добавь|на\s+(?:завтрак|обед|ужин|перекус))(\s|$)/.test(o)&&!/^(?:нет|не\s+надо|отмена|ладно|спасибо|ок|ясно|понятно)$/.test(o)){
       var fixed=q.parts.slice(); fixed[q.bad]=o.replace(/^(?:а\s+|это\s+|я\s+про\s+)/,''); var r0=cmpProducts(fixed,q.key,q.less); if(r0) return r0 }
+    if(q.kind==='cook') return cookFollow(q,o,/\?\s*$/.test(text));
     var lead=followRx('lead'), more=followRx('more'), add=followRx('add'), rm=followRx('remove'), m;
     var replacement=q.kind==='cmp'&&actRx(window.HappyMealSpeechData.question_wording.replace_compared).exec(o);
     if(replacement){
@@ -2999,6 +3030,7 @@ var MealBot=(function(){
     if(L.state!=='ok'){ L.load(); return p('Справочник готовки ещё загружается. Спроси ещё раз через пару секунд.')+HINT }
     var c=L.find(o);
     if(!c) return cookMissing(o);
+    QSET={kind:'cook',q:o,id:c.id};   // «в холодную или кипящую воду кладут?» — уточнение к этой карточке (05.12.2026)
     var src=c.sources.map(function(id){ var x=L.sources[id]; return x?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':'' }).filter(Boolean).join(', ');
     return p(esc(c.answer))+'<p class="mlHint">Источник: '+src+'. В дневник ничего не записал.</p>';
   }
@@ -3231,6 +3263,7 @@ var MealBot=(function(){
       if(boiled&&/(?:солят|солить|посолить|соли|соль) (?:в конце|в начале|после|перед|сразу)/i.test(boiled.answer)) return libReply(L,boiled);
       missLog('вопросы без ответа (не продукты)',o,o);
       return p('Пока не знаю, когда это солить: такого приёма в справочнике ещё нет. Вопрос записал, чтобы добавить.')+'<p class="mlHint">В дневник ничего не записал.</p>' }
+    QSET={kind:'cook',q:o,id:c.id};
     var src=c.sources.map(function(id){ var x=L.sources[id]; return x?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':'' }).filter(Boolean).join(', ');
     return p(esc(c.answer))+'<p class="mlHint">Источник: '+src+'. В дневник ничего не записал.</p>';
   }
@@ -3314,6 +3347,7 @@ var MealBot=(function(){
       KQ_P=/(^|\s)(годит\S*|годн\S*|пойдет|подойдет|подойдут|можно|нельзя|нормально|выбрасыват\S*|выбросит\S*|съедобн\S*|безопасн\S*|обязательно|пора|получится|спасти|долежит|пролежит|считается|брать|достаточно|смысл|стоит|получается|рано|хватит|скольки|нужн\S*|надо|правильно|опасн\S*)(\s|$)/,
       KQ_N=/(^|\s)(хранени\S*|срок|разморозк\S*|заморозк\S*|пропорци\S*|соотношени\S*|признак\S*|готовност\S*|замачивани\S*|комк\S*|комочк\S*|расслоил\S*|разваливаются|пружинит|рвется|рвутся|проверк\S*|варка|частота)(\s|$)/;
   function libReply(L,c){
+    if(!QSET&&(c.kind==='cook'||c.kind==='tip')&&LIBQ) QSET={kind:'cook',q:LIBQ,id:c.id};   // уточнение к этой карточке — следующим сообщением (05.12.2026)
     var src=c.sources.map(function(id){ var x=L.sources[id]; return x?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.title)+'</a>':'' }).filter(Boolean).join(', ');
     if(c.kind!=='advice') return p(esc(c.answer))+'<p class="mlHint">Источник: '+src+'. В дневник ничего не записал.</p>';
     var mine=advMine(c);
@@ -4043,6 +4077,7 @@ var MealBot=(function(){
     m=diaryWording(state(chat),questionWording(state(chat),m));
     var S=state(chat), h, st, prevQ=S.q||null, previousJoke=S.joke;
     if(!m.inbox&&!m.dry){ S.q=null; QSET=null }
+    LIBQ=!m.inbox&&!m.dry&&typeof m.text==='string'?nrm(m.text).trim().replace(/[?!.…\s]+$/,'').replace(/[?!,:]/g,' ').replace(/\s+/g,' '):'';
     if(SP) SP.on(true);
     try{
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
@@ -4620,7 +4655,7 @@ var MealBot=(function(){
           p(S.offer.alt?'Записать так? Или '+fmt(cp0.alt.g)+' г — это всё блюдо? Можно сказать и свои граммы.':'Записать так? Или скажи свои граммы.')+(restN?'<p class="mlHint">Остальное из сообщения запишу вместе с этим.</p>':'')+chips([['offer:1','Записать так']].concat(S.offer.alt?[['offer:2',fmt(cp0.alt.g)+' г на всё блюдо']]:[]));
       }
     }
-    if(m.dry) return {dry:1,clean:!asks.length&&!(orphan&&!ready.length),n:ready.length};   // проба: будет ли вопрос; в дневник ничего не идёт
+    if(m.dry) return {dry:1,clean:!asks.length&&!(orphan&&!ready.length),n:ready.length,miss:miss.length};   // miss — чего нет в базе (копия Amurio: такую фразу отдаёт Haiku)   // проба: будет ли вопрос; в дневник ничего не идёт
     if(m.onlyAsk) ready=[];   // диктовка уже записана на этом устройстве, после перезагрузки возвращаются только её вопросы
     /* Meal 33.9: «…и груша» записана обычной мерой (≈), а следом «и груша 200 г» — это уточнение той записи, а не вторая груша */
     var spec=[], lc0=S.commits[S.commits.length-1];
