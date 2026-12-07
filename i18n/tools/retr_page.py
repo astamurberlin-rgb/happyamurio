@@ -55,7 +55,7 @@ by_lang = {l: sum(1 for k in changed if before[l].get(k) != after[l].get(k)) for
 random.seed(712)
 pick = [k for k in changed if len(strings[k]["ru"]) < 110]
 pick = random.sample(pick, min(20, len(pick)))
-NAMES = {"approved": "одобрено", "ai": "сделал ИИ", "stale": "устарело", "missing": "нет перевода"}
+NAMES = {"approved": "проверено", "ai": "посмотреть", "stale": "устарело", "missing": "нет перевода"}
 
 cards = ""
 for k in pick:
@@ -101,9 +101,9 @@ footer{{margin-top:24px;font-size:13px;color:var(--mute)}}
 <p class="why">Счёт по счётчикам токенов в ответах API. Точная сумма — в Console → Billing.</p></section>
 
 <h2>Отметки строк</h2>
-<div class="grid"><div class="n approved"><b>{counts.get("approved", 0)}</b><span>одобрено</span></div><div class="n ai"><b>{counts.get("ai", 0)}</b><span>сделал ИИ</span></div><div class="n stale"><b>{counts.get("stale", 0)}</b><span>устарело</span></div></div>
-<div class="card"><p><b>Одобрено</b> — вторая модель прочитала строку на трёх языках и согласилась без правок.</p>
-<p><b>Сделал ИИ</b> — вторая модель нашла ошибку и поправила, или строка длиннее нормы, или есть другое замечание. Эти строки стоит посмотреть человеку.</p>
+<div class="grid"><div class="n approved"><b>{counts.get("approved", 0)}</b><span>проверено</span></div><div class="n ai"><b>{counts.get("ai", 0)}</b><span>посмотреть</span></div><div class="n stale"><b>{counts.get("stale", 0)}</b><span>устарело</span></div></div>
+<div class="card"><p><b>Проверено</b> — перевела одна модель, другая перечитала на трёх языках и согласилась. Две модели сошлись.</p>
+<p><b>Посмотреть</b> — модели не сошлись: вторая поправила, или строка длиннее русской и может не влезть в кнопку. Нужен взгляд человека — твой или носителя языка перед выпуском.</p>
 <p><b>Устарело</b> — русскую фразу поменяли после перевода. Сейчас таких нет: перед переводом было {stale_before} строк с новым или изменённым русским текстом из свежего main, их перевели заново. Если завтра поменяют русскую надпись, строка сама станет «устарело».</p></div>
 
 <h2>Что изменилось</h2>
