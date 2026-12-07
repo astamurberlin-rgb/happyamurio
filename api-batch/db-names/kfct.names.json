@@ -6223,12 +6223,12 @@
    "es": "Coliflor, escaldada"
   },
   "F0310000000a": {
-   "de": "Thesium, frisch",
-   "es": "Thesium, fresco"
+   "de": "Braunelle, frisch",
+   "es": "Prunela, fresca"
   },
   "F0310000001a": {
-   "de": "Thesium, getrocknet",
-   "es": "Thesium, seco"
+   "de": "Braunelle, getrocknet",
+   "es": "Prunela, seca"
   },
   "F0320000580a": {
    "de": "Flügelbohne, unreif, frisch",
@@ -6331,8 +6331,8 @@
    "es": "Codonopsis lanceolada (deodeok), brotes, escaldados"
   },
   "F044000B090a": {
-   "de": "Ballonblume (Doraji), Wurzel, frisch",
-   "es": "Flor globo (doraji), raíz, fresca"
+   "de": "Ballonblume (Doraji), Wurzel, roh",
+   "es": "Flor globo (doraji), raíz, cruda"
   },
   "F044000B099c": {
    "de": "Ballonblume (Doraji), Wurzel, blanchiert",
@@ -6347,60 +6347,60 @@
    "es": "Flor globo (doraji), raíz, en polvo"
   },
   "F044000B110a": {
-   "de": "Ballonblume (Doraji), Blattknospen, frisch",
-   "es": "Flor globo (doraji), brotes, frescos"
+   "de": "Ballonblume (Doraji), Blattknospen, roh",
+   "es": "Flor globo (doraji), brotes, crudos"
   },
   "F044000B119c": {
    "de": "Ballonblume (Doraji), Blattknospen, blanchiert",
    "es": "Flor globo (doraji), brotes, escaldados"
   },
   "F0450000000a": {
-   "de": "Fettblatt-Mauerpfeffer (Dolnamul), frisch",
-   "es": "Uña de gato coreana (dolnamul), fresca"
+   "de": "Ausläufer-Fetthenne (Dolnamul), roh",
+   "es": "Sedum (dolnamul), crudo"
   },
   "F0460000000a": {
-   "de": "Wachskürbis, frisch",
-   "es": "Calabaza de cera, fresca"
+   "de": "Wachskürbis, roh",
+   "es": "Calabaza de cera, cruda"
   },
   "F0460000009c": {
    "de": "Wachskürbis, blanchiert",
    "es": "Calabaza de cera, escaldada"
   },
   "F0470010000a": {
-   "de": "Mandschurische Engelwurz, frisch",
-   "es": "Angélica de Manchuria, fresca"
+   "de": "Udo (Aralia cordata), roh",
+   "es": "Udo (Aralia cordata), crudo"
   },
   "F047001B140a": {
-   "de": "Mandschurische Engelwurz, Blätter, frisch",
-   "es": "Angélica de Manchuria, hojas, frescas"
+   "de": "Udo (Aralia cordata), Blätter, roh",
+   "es": "Udo (Aralia cordata), hojas, crudas"
   },
   "F047001B160a": {
-   "de": "Mandschurische Engelwurz, Stängel, frisch",
-   "es": "Angélica de Manchuria, tallos, frescos"
+   "de": "Udo (Aralia cordata), Stängel, roh",
+   "es": "Udo (Aralia cordata), tallos, crudos"
   },
   "F0470010009c": {
-   "de": "Mandschurische Engelwurz, blanchiert",
-   "es": "Angélica de Manchuria, escaldada"
+   "de": "Udo (Aralia cordata), blanchiert",
+   "es": "Udo (Aralia cordata), escaldado"
   },
   "F047001B149c": {
-   "de": "Mandschurische Engelwurz, Blätter, blanchiert",
-   "es": "Angélica de Manchuria, hojas, escaldadas"
+   "de": "Udo (Aralia cordata), Blätter, blanchiert",
+   "es": "Udo (Aralia cordata), hojas, escaldadas"
   },
   "F047001B169c": {
-   "de": "Mandschurische Engelwurz, Stängel, blanchiert",
-   "es": "Angélica de Manchuria, tallos, escaldados"
+   "de": "Udo (Aralia cordata), Stängel, blanchiert",
+   "es": "Udo (Aralia cordata), tallos, escaldados"
   },
   "F0470000000a": {
-   "de": "Dureup (Aralie), Blattknospen, frisch",
-   "es": "Dureup (aralia), brotes, frescos"
+   "de": "Dureup (Aralie), Blattknospen, roh",
+   "es": "Dureup (aralia), brotes, crudos"
   },
   "F047000B140a": {
-   "de": "Dureup (Aralie), Blätter, frisch",
-   "es": "Dureup (aralia), hojas, frescas"
+   "de": "Dureup (Aralie), Blätter, roh",
+   "es": "Dureup (aralia), hojas, crudas"
   },
   "F047000B160a": {
-   "de": "Dureup (Aralie), Stängel, frisch",
-   "es": "Dureup (aralia), tallos, frescos"
+   "de": "Dureup (Aralie), Stängel, roh",
+   "es": "Dureup (aralia), tallos, crudos"
   },
   "K1340000000a": {
    "de": "Plattkopf (Bartailed flathead), roh",
@@ -6431,8 +6431,8 @@
    "es": "Eomuk, pasta de pescado frita, caldo"
   },
   "K8000001379a": {
-   "de": "Eomuk, frittierte Fischpaste, mit Krabbe",
-   "es": "Eomuk, pasta de pescado frita, con cangrejo"
+   "de": "Eomuk, frittierte Fischpaste, mit Surimi-Stäbchen",
+   "es": "Eomuk, pasta de pescado frita, con palitos de cangrejo"
   },
   "K8000000009f": {
    "de": "Eomuk, geröstete Fischpaste",
@@ -6447,12 +6447,12 @@
    "es": "Eomukguk, sopa de pasta de pescado"
   },
   "K8030000009a": {
-   "de": "Wurst, Fischpaste",
-   "es": "Salchicha, pasta de pescado"
+   "de": "Fischwurst",
+   "es": "Salchicha de pescado"
   },
   "K1350000000a": {
    "de": "Japanischer Sterngucker, roh",
-   "es": "Rata japonesa (pez), cruda"
+   "es": "Miracielo japonés, crudo"
   },
   "K1360000000a": {
    "de": "Morwong (Black-barred morwong), roh",
@@ -6479,15 +6479,15 @@
    "es": "Salmón keta, en conserva"
   },
   "K137000251Ra": {
-   "de": "Ketalachs, Konserve, Feststoff",
-   "es": "Salmón keta, en conserva, sólido"
+   "de": "Ketalachs, Konserve, abgetropft",
+   "es": "Salmón keta, en conserva, escurrido"
   },
   "K138000D590a": {
-   "de": "Ketalachs Innereien, Rogen, roh",
+   "de": "Ketalachs-Innereien, Rogen, roh",
    "es": "Despojos de salmón keta, huevas, crudas"
   },
   "K138000D59Ka": {
-   "de": "Ketalachs Innereien, Rogen, gesalzen",
+   "de": "Ketalachs-Innereien, Rogen, gesalzen",
    "es": "Despojos de salmón keta, huevas, saladas"
   },
   "K1370010000a": {
@@ -6527,11 +6527,11 @@
    "es": "Ayu, salvaje, asado"
   },
   "K145000D370a": {
-   "de": "Ayu Innereien, Wildfang, Eingeweide, roh",
+   "de": "Ayu-Innereien, Wildfang, Eingeweide, roh",
    "es": "Despojos de ayu, salvaje, vísceras, crudas"
   },
   "K145000D379f": {
-   "de": "Ayu Innereien, Wildfang, Eingeweide, gebraten",
+   "de": "Ayu-Innereien, Wildfang, Eingeweide, gebraten",
    "es": "Despojos de ayu, salvaje, vísceras, asadas"
   },
   "K1440010000a": {
@@ -6543,11 +6543,11 @@
    "es": "Ayu, de piscifactoría, asado"
   },
   "K145001D370a": {
-   "de": "Ayu Innereien, Zucht, Eingeweide, roh",
+   "de": "Ayu-Innereien, Zucht, Eingeweide, roh",
    "es": "Despojos de ayu, de piscifactoría, vísceras, crudas"
   },
   "K145001D379f": {
-   "de": "Ayu Innereien, Zucht, Eingeweide, gebraten",
+   "de": "Ayu-Innereien, Zucht, Eingeweide, gebraten",
    "es": "Despojos de ayu, de piscifactoría, vísceras, asadas"
   },
   "K146001000Ia": {
@@ -10168,39 +10168,39 @@
   },
   "F080000B140a": {
    "de": "Basilikum, Blätter, frisch",
-   "es": "Albahaca, hojas, fresco"
+   "es": "Albahaca, hojas, frescas"
   },
   "F080000B149c": {
    "de": "Basilikum, Blätter, blanchiert",
-   "es": "Albahaca, hojas, escaldado"
+   "es": "Albahaca, hojas, escaldadas"
   },
   "F0810000590a": {
    "de": "Flaschenkürbis, Fruchtfleisch, frisch",
-   "es": "Calabaza de peregrino, pulpa, fresco"
+   "es": "Calabaza de peregrino, pulpa, fresca"
   },
   "F081000B040a": {
    "de": "Flaschenkürbis, Fruchtfleisch, mit Samen, frisch",
-   "es": "Calabaza de peregrino, pulpa, con semillas, fresco"
+   "es": "Calabaza de peregrino, pulpa, con semillas, fresca"
   },
   "F0820000001a": {
    "de": "Flaschenkürbis, getrocknet",
-   "es": "Calabaza de peregrino, seco"
+   "es": "Calabaza de peregrino, seca"
   },
   "F083000B140a": {
    "de": "Alangium (dreilappig), Blätter, frisch",
-   "es": "Alangium trilobulado, hojas, fresco"
+   "es": "Alangium trilobulado, hojas, frescas"
   },
   "F0850000000a": {
    "de": "Gänsedistel, frisch",
-   "es": "Cerraja, fresco"
+   "es": "Cerraja, fresca"
   },
   "F0860000000a": {
    "de": "Rosenkohl, frisch",
-   "es": "Coles de Bruselas, fresco"
+   "es": "Coles de Bruselas, frescas"
   },
   "F0860000009c": {
    "de": "Rosenkohl, blanchiert",
-   "es": "Coles de Bruselas, escaldado"
+   "es": "Coles de Bruselas, escaldadas"
   },
   "F0860000009e": {
    "de": "Rosenkohl, gedämpft",
@@ -10208,63 +10208,63 @@
   },
   "F229000B140a": {
    "de": "Plebejischer Salbei, Blätter, frisch",
-   "es": "Salvia plebeia, hojas, fresco"
+   "es": "Salvia plebeia, hojas, frescas"
   },
   "F221000B140a": {
    "de": "Koreanische Minze (Baechohyang), Blätter, frisch",
-   "es": "Menta coreana (baechohyang), hojas, fresco"
+   "es": "Menta coreana (baechohyang), hojas, frescas"
   },
   "F087000B120a": {
    "de": "Chinakohl (Baechu), Sprossen, frisch",
-   "es": "Col china (baechu), brotes, fresco"
+   "es": "Col china (baechu), brotes, frescos"
   },
   "F0870000000a": {
    "de": "Chinakohl (Baechu), frisch",
-   "es": "Col china (baechu), fresco"
+   "es": "Col china (baechu), fresca"
   },
   "F0870002260a": {
    "de": "Chinakohl (Baechu), Frühjahr, frisch",
-   "es": "Col china (baechu), primavera, fresco"
+   "es": "Col china (baechu), primavera, fresca"
   },
   "F0870002270a": {
    "de": "Chinakohl (Baechu), Sommer, frisch",
-   "es": "Col china (baechu), verano, fresco"
+   "es": "Col china (baechu), verano, fresca"
   },
   "F0870002280a": {
    "de": "Chinakohl (Baechu), Herbst, frisch",
-   "es": "Col china (baechu), otoño, fresco"
+   "es": "Col china (baechu), otoño, fresca"
   },
   "F0870000009c": {
    "de": "Chinakohl (Baechu), blanchiert",
-   "es": "Col china (baechu), escaldado"
+   "es": "Col china (baechu), escaldada"
   },
   "F0870000009b": {
    "de": "Chinakohl (Baechu), gekocht",
-   "es": "Col china (baechu), cocido"
+   "es": "Col china (baechu), cocida"
   },
   "F0870002269b": {
    "de": "Chinakohl (Baechu), Frühjahr, gekocht",
-   "es": "Col china (baechu), primavera, cocido"
+   "es": "Col china (baechu), primavera, cocida"
   },
   "F0870002279b": {
    "de": "Chinakohl (Baechu), Sommer, gekocht",
-   "es": "Col china (baechu), verano, cocido"
+   "es": "Col china (baechu), verano, cocida"
   },
   "F0870002289b": {
    "de": "Chinakohl (Baechu), Herbst, gekocht",
-   "es": "Col china (baechu), otoño, cocido"
+   "es": "Col china (baechu), otoño, cocida"
   },
   "F087000000Ia": {
    "de": "Chinakohl (Baechu), gesalzen",
-   "es": "Col china (baechu), salado"
+   "es": "Col china (baechu), salada"
   },
   "F087000226Ia": {
    "de": "Chinakohl (Baechu), Frühjahr, gesalzen",
-   "es": "Col china (baechu), primavera, salado"
+   "es": "Col china (baechu), primavera, salada"
   },
   "F087000227Ia": {
    "de": "Chinakohl (Baechu), Sommer, gesalzen",
-   "es": "Col china (baechu), verano, salado"
+   "es": "Col china (baechu), verano, salada"
   },
   "K0880000000a": {
    "de": "Butterfisch (Tidepool gunnel), roh",
@@ -10280,7 +10280,7 @@
   },
   "K0890000000a": {
    "de": "Groppe (Elegant sculpin), roh",
-   "es": "Cabracho (Elegant sculpin), crudo"
+   "es": "Charrasco (Elegant sculpin), crudo"
   },
   "K0900000000a": {
    "de": "Forellenbarsch, roh",

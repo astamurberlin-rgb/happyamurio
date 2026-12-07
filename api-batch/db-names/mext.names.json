@@ -5787,24 +5787,24 @@
    "es": "Castaña de agua (tobishi), cocida"
   },
   "mext:06001": {
-   "de": "Artischocke, Blütenknospen, frisch",
-   "es": "Alcachofa, botones florales, fresca"
+   "de": "Artischocke, Blütenknospen, roh",
+   "es": "Alcachofa, botones florales, cruda"
   },
   "mext:06002": {
    "de": "Artischocke, Blütenknospen, gekocht",
    "es": "Alcachofa, botones florales, cocida"
   },
   "mext:06003": {
-   "de": "Asatsuki-Schnittlauch, Blätter, frisch",
-   "es": "Cebollino asatsuki, hojas, fresco"
+   "de": "Asatsuki-Schnittlauch, Blätter, roh",
+   "es": "Cebollino asatsuki, hojas, crudo"
   },
   "mext:06004": {
    "de": "Asatsuki-Schnittlauch, Blätter, gekocht",
    "es": "Cebollino asatsuki, hojas, cocido"
   },
   "mext:06005": {
-   "de": "Ashitaba, Stängel und Blätter, frisch",
-   "es": "Ashitaba, tallos y hojas, fresca"
+   "de": "Ashitaba, Stängel und Blätter, roh",
+   "es": "Ashitaba, tallos y hojas, cruda"
   },
   "mext:06006": {
    "de": "Ashitaba, Stängel und Blätter, gekocht",
@@ -5815,8 +5815,8 @@
    "es": "Espárragos, en conserva al natural, escurridos"
   },
   "mext:06012": {
-   "de": "Udo, Stängel, frisch",
-   "es": "Udo, tallos, fresco"
+   "de": "Udo, Stängel, roh",
+   "es": "Udo, tallos, crudo"
   },
   "mext:06013": {
    "de": "Udo, Stängel, in Wasser eingeweicht",
@@ -8155,12 +8155,12 @@
    "es": "Atún rojo del Pacífico, de piscifactoría, carne magra, cocido"
   },
   "mext:06210": {
-   "de": "Gelber gebleichter Schnittknoblauch, Blätter, frisch",
-   "es": "Cebollino chino amarillo blanqueado, hojas, fresco"
+   "de": "Gelber gebleichter Schnittknoblauch, Blätter, roh",
+   "es": "Cebollino chino amarillo blanqueado, hojas, crudo"
   },
   "mext:06211": {
-   "de": "Möhrengrün, Blätter, frisch",
-   "es": "Hojas de zanahoria, hojas, frescas"
+   "de": "Möhrengrün, Blätter, roh",
+   "es": "Hojas de zanahoria, hojas, crudas"
   },
   "mext:06216": {
    "de": "Möhre, Wurzel, tiefgefroren",
@@ -8171,47 +8171,47 @@
    "es": "Zanahoria, zumo, en conserva"
   },
   "mext:06218": {
-   "de": "Rote Kintoki-Möhre, Wurzel, mit Schale, frisch",
-   "es": "Zanahoria roja kintoki, raíz, con piel, fresca"
+   "de": "Rote Kintoki-Möhre, Wurzel, mit Schale, roh",
+   "es": "Zanahoria roja kintoki, raíz, con piel, cruda"
   },
   "mext:06219": {
    "de": "Rote Kintoki-Möhre, Wurzel, mit Schale, gekocht",
    "es": "Zanahoria roja kintoki, raíz, con piel, cocida"
   },
   "mext:06220": {
-   "de": "Rote Kintoki-Möhre, Wurzel, ohne Schale, frisch",
-   "es": "Zanahoria roja kintoki, raíz, sin piel, fresca"
+   "de": "Rote Kintoki-Möhre, Wurzel, ohne Schale, roh",
+   "es": "Zanahoria roja kintoki, raíz, sin piel, cruda"
   },
   "mext:06221": {
    "de": "Rote Kintoki-Möhre, Wurzel, ohne Schale, gekocht",
    "es": "Zanahoria roja kintoki, raíz, sin piel, cocida"
   },
   "mext:06222": {
-   "de": "Mini-Möhren, Wurzel, frisch",
-   "es": "Minizanahorias, raíz, frescas"
+   "de": "Mini-Möhren, Wurzel, roh",
+   "es": "Minizanahorias, raíz, crudas"
   },
   "mext:06224": {
-   "de": "Knoblauchtriebe, Blütenstiele, frisch",
-   "es": "Tallos de ajo, tallos florales, frescos"
+   "de": "Knoblauchtriebe, Blütenstiele, roh",
+   "es": "Tallos de ajo, tallos florales, crudos"
   },
   "mext:06225": {
    "de": "Knoblauchtriebe, Blütenstiele, gekocht",
    "es": "Tallos de ajo, tallos florales, cocidos"
   },
   "mext:06226": {
-   "de": "Winterzwiebel Nebuka, Blätter, beim Anbau gebleicht, frisch",
-   "es": "Cebolleta nebuka, hojas, blanqueadas durante el cultivo, fresca"
+   "de": "Winterzwiebel Nebuka, Blätter, beim Anbau gebleicht, roh",
+   "es": "Cebolleta nebuka, hojas, blanqueadas durante el cultivo, cruda"
   },
   "mext:06228": {
-   "de": "Dünne Frühlingszwiebel Konegi, Blätter, frisch",
-   "es": "Cebolleta fina konegi, hojas, fresca"
+   "de": "Dünne Frühlingszwiebel Konegi, Blätter, roh",
+   "es": "Cebolleta fina konegi, hojas, cruda"
   },
   "mext:06229": {
-   "de": "Nozawana-Rübenblätter, Blätter, frisch",
-   "es": "Hojas de nabo nozawana, hojas, frescas"
+   "de": "Nozawana-Rübenblätter, Blätter, roh",
+   "es": "Hojas de nabo nozawana, hojas, crudas"
   },
   "mext:06230": {
-   "de": "Nozawana-Rübenblätter, eingelegt, salzeingelegt",
+   "de": "Nozawana-Rübenblätter, eingelegt, in Salz eingelegt",
    "es": "Hojas de nabo nozawana, encurtido, en salmuera"
   },
   "mext:06231": {
@@ -8219,8 +8219,8 @@
    "es": "Hojas de nabo nozawana, encurtido, encurtido condimentado"
   },
   "mext:06232": {
-   "de": "Nobiru-Wildzwiebel, Zwiebel und Blätter, frisch",
-   "es": "Cebolla silvestre nobiru, bulbo y hojas, fresca"
+   "de": "Nobiru-Wildzwiebel, Zwiebel und Blätter, roh",
+   "es": "Cebolla silvestre nobiru, bulbo y hojas, cruda"
   },
   "mext:06235": {
    "de": "Chinakohl, eingelegt, salzeingelegt, abgetropft",

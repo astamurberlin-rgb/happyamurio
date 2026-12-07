@@ -15873,7 +15873,7 @@
    "es": "Biscote enriquecido"
   },
   "D7A2300": {
-   "es": "Lazos de chocolate (masa quebrada)"
+   "es": "Pretzels de chocolate (masa quebrada)"
   },
   "C113032": {
    "es": "Copos de trigo, cocidos"
@@ -15921,7 +15921,7 @@
    "es": "Capuchino (bebida) con leche 3,5 % de grasa y azúcar"
   },
   "U831142": {
-   "es": "Cordero cuello, estofado sin grasa"
+   "es": "Cuello de cordero, estofado sin grasa"
   },
   "T204162": {
    "es": "Bacalao, asado sin grasa (horno)"
@@ -15945,16 +15945,16 @@
    "es": "Tofu escalfado"
   },
   "U672172": {
-   "es": "Cerdo codillo delantero, a la parrilla"
+   "es": "Codillo delantero de cerdo, a la parrilla"
   },
   "G343132": {
-   "es": "Col rizada (col de Milán) cocida"
+   "es": "Col de Milán cocida"
   },
   "Y841812": {
    "es": "Compota de melocotón sin azúcar"
   },
   "C235132": {
-   "es": "Espelta sémola integral gruesa, cocida"
+   "es": "Harina gruesa integral de espelta, cocida"
   },
   "T302182": {
    "es": "Rodaballo frito sin grasa (sartén)"
@@ -15972,16 +15972,16 @@
    "es": "Zumo de lichi"
   },
   "U863162": {
-   "es": "Cordero paletilla, grasa, asada sin grasa (horno)"
+   "es": "Paletilla de cordero grasa, asada sin grasa (horno)"
   },
   "V486132": {
-   "es": "Pavo pechuga, sin piel, cocida"
+   "es": "Pechuga de pavo, sin piel, cocida"
   },
   "T208152": {
    "es": "Merlán, rehogado"
   },
   "U532182": {
-   "es": "Cerdo filete de aguja, frito sin grasa (sartén)"
+   "es": "Filete de aguja de cerdo, frito sin grasa (sartén)"
   },
   "N411200": {
    "es": "Espresso (bebida) con azúcar"
@@ -15993,10 +15993,10 @@
    "es": "Níscalo rehogado"
   },
   "U892142": {
-   "es": "Cordero jarrete trasero, semigraso, estofado sin grasa"
+   "es": "Jarrete trasero de cordero, semigraso, estofado sin grasa"
   },
   "V487132": {
-   "es": "Pavo alas, con piel, cocidas"
+   "es": "Alas de pavo, con piel, cocidas"
   },
   "G101162": {
    "es": "Endibia horneada"
@@ -16014,7 +16014,7 @@
    "es": "Guindilla verde, cocida"
   },
   "S551000": {
-   "es": "Chocolate con leche con moca/café"
+   "es": "Chocolate a la nata con moca/café"
   },
   "F304600": {
    "es": "Zumo de arándano"
@@ -16023,10 +16023,10 @@
    "es": "Plátano macho seco"
   },
   "U461162": {
-   "es": "Ternera paletilla, asada sin grasa (horno)"
+   "es": "Paletilla de ternera, asada sin grasa (horno)"
   },
   "V417200": {
-   "es": "Pollo alas, con piel, congeladas"
+   "es": "Alas de pollo, con piel, congeladas"
   },
   "T412182": {
    "es": "Salmón rosado frito sin grasa (sartén)"
@@ -16035,19 +16035,19 @@
    "es": "Palomitas de maíz dulces"
   },
   "V591132": {
-   "es": "Vacuno lengua, cocida"
+   "es": "Lengua de vacuno, cocida"
   },
   "D6A8000": {
    "es": "Base de bizcocho sin gluten"
   },
   "F211152": {
-   "es": "Cereza dulce rehogada"
+   "es": "Cereza dulce cocida a fuego lento"
   },
   "U452142": {
-   "es": "Ternera pecho, estofado sin grasa"
+   "es": "Pecho de ternera, estofado sin grasa"
   },
   "U577162": {
-   "es": "Cerdo aguja para asar, asada sin grasa (horno)"
+   "es": "Aguja de cerdo para asar, asada sin grasa (horno)"
   },
   "T124152": {
    "es": "Rabil (atún de aleta amarilla) rehogado"
@@ -16059,7 +16059,7 @@
    "es": "Espinaca cocida"
   },
   "U522200": {
-   "es": "Cerdo chuleta de lomo, congelada"
+   "es": "Chuleta de lomo de cerdo, congelada"
   },
   "P1A1100": {
    "es": "Cerveza de trigo con cola"
@@ -16068,10 +16068,10 @@
    "es": "Zumo de grosella roja"
   },
   "V476172": {
-   "es": "Ganso carne, sin piel, a la parrilla"
+   "es": "Carne de ganso, sin piel, a la parrilla"
   },
   "E113162": {
-   "es": "Huevo de gallina clara, horneada"
+   "es": "Clara de huevo de gallina, horneada"
   },
   "T104182": {
    "es": "Boquerón frito sin grasa (sartén)"
@@ -16086,13 +16086,13 @@
    "es": "Chayote frito sin grasa (sartén)"
   },
   "U611200": {
-   "es": "Cerdo solomillo, congelado"
+   "es": "Solomillo de cerdo, congelado"
   },
   "T417600": {
    "es": "Salmón salvaje ahumado"
   },
   "V532182": {
-   "es": "Ternera hígado, frito sin grasa (sartén)"
+   "es": "Hígado de ternera, frito sin grasa (sartén)"
   },
   "G322200": {
    "es": "Col rizada (kale) congelada"
@@ -16101,19 +16101,19 @@
    "es": "Cerdo para rollitos (tapa) frito sin grasa (sartén)"
   },
   "V513200": {
-   "es": "Cerdo corazón, congelado"
+   "es": "Corazón de cerdo, congelado"
   },
   "U564132": {
-   "es": "Cerdo costillar grueso cocido"
+   "es": "Costillar grueso de cerdo cocido"
   },
   "G311142": {
    "es": "Coliflor al vapor"
   },
   "V222142": {
-   "es": "Corzo lomo, estofado sin grasa"
+   "es": "Lomo de corzo, estofado sin grasa"
   },
   "C356032": {
-   "es": "Arroz sémola, cocida"
+   "es": "Sémola de arroz, cocida"
   },
   "G490152": {
    "es": "Ajo rehogado"
@@ -16122,16 +16122,16 @@
    "es": "Rabanito rehogado"
   },
   "U452200": {
-   "es": "Ternera pecho, congelado"
+   "es": "Pecho de ternera, congelado"
   },
   "C133032": {
-   "es": "Avena copos, cocidos"
+   "es": "Copos de avena, cocidos"
   },
   "G341132": {
    "es": "Col lombarda cocida"
   },
   "V122142": {
-   "es": "Cabra carne, estofada sin grasa"
+   "es": "Carne de cabra, estofada sin grasa"
   },
   "E606000": {
    "es": "Knödel de pan crudos"
@@ -16140,7 +16140,7 @@
    "es": "Chalota rehogada"
   },
   "U57B162": {
-   "es": "Cerdo panceta para asar, asada sin grasa (horno)"
+   "es": "Panceta de cerdo para asar, asada sin grasa (horno)"
   },
   "F545152": {
    "es": "Plátano macho rehogado"
@@ -16152,19 +16152,19 @@
    "es": "Atún congelado, a la parrilla"
   },
   "U171162": {
-   "es": "Vacuno carne para asar (paletilla) asada sin grasa (horno)"
+   "es": "Carne de vacuno para asar (paletilla), asada sin grasa (horno)"
   },
   "V474200": {
-   "es": "Ganso carne, con piel, congelada"
+   "es": "Carne de ganso, con piel, congelada"
   },
   "V417142": {
-   "es": "Pollo alas, con piel, estofadas sin grasa"
+   "es": "Alas de pollo, con piel, estofadas sin grasa"
   },
   "V111200": {
-   "es": "Caballo carne, congelada"
+   "es": "Carne de caballo, congelada"
   },
   "U892132": {
-   "es": "Cordero jarrete trasero, semigraso, cocido"
+   "es": "Jarrete trasero de cordero, semigraso, cocido"
   },
   "G311152": {
    "es": "Coliflor rehogada"
@@ -16173,10 +16173,10 @@
    "es": "Almendra dulce, molida"
   },
   "C326032": {
-   "es": "Trigo sarraceno sémola, cocida"
+   "es": "Sémola de trigo sarraceno, cocida"
   },
   "U070200": {
-   "es": "Vacuno tartar/carne picada magra, congelada"
+   "es": "Tartar/carne picada magra de vacuno, congelada"
   },
   "T201182": {
    "es": "Brosmio, frito sin grasa (sartén)"
@@ -16185,16 +16185,16 @@
    "es": "Col blanca frita sin grasa (sartén)"
   },
   "V534182": {
-   "es": "Cordero hígado, frito sin grasa (sartén)"
+   "es": "Hígado de cordero, frito sin grasa (sartén)"
   },
   "K701132": {
    "es": "Champiñón cocido"
   },
   "F302152": {
-   "es": "Frambuesa rehogada"
+   "es": "Frambuesa cocida a fuego lento"
   },
   "U831162": {
-   "es": "Cordero cuello, asado sin grasa (horno)"
+   "es": "Cuello de cordero, asado sin grasa (horno)"
   },
   "T501132": {
    "es": "Carpa escalfada"

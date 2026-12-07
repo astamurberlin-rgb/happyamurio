@@ -5420,11 +5420,11 @@
   },
   "usda:170666": {
    "de": "Eisspezialitäten, KLONDIKE, SLIM-A-BEAR, Vanille-Sandwich",
-   "es": "Novedades congeladas, KLONDIKE, SLIM-A-BEAR, sándwich de vainilla"
+   "es": "Postres helados, KLONDIKE, SLIM-A-BEAR, sándwich de vainilla"
   },
   "usda:170667": {
    "de": "Eisspezialitäten, KLONDIKE, SLIM-A-BEAR, ohne Zuckerzusatz, Riegel ohne Stiel",
-   "es": "Novedades congeladas, KLONDIKE, SLIM-A-BEAR, sin azúcar añadido, barrita sin palo"
+   "es": "Postres helados, KLONDIKE, SLIM-A-BEAR, sin azúcar añadido, barrita sin palo"
   },
   "usda:170668": {
    "de": "Speiseeis, BREYERS, ohne Zuckerzusatz, Schokolade-Karamell",
@@ -5432,7 +5432,7 @@
   },
   "usda:170669": {
    "de": "Süßwaren, REESE'S FAST BREAK, Milchschokolade, Erdnussbutter, weicher Nougat, Schokoriegel",
-   "es": "Golosinas, REESE'S FAST BREAK, chocolate con leche, crema de cacahuete, turrón blando, barrita"
+   "es": "Golosinas, REESE'S FAST BREAK, chocolate con leche, crema de cacahuete, nougat blando, chocolatina"
   },
   "usda:170670": {
    "de": "Süßwaren, MARS SNACKFOOD US, COCOAVIA, Schokoladenmandeln",
@@ -5515,7 +5515,7 @@
    "es": "Comida rápida, taco de ternera, queso y lechuga, tortilla crujiente"
   },
   "usda:170690": {
-   "de": "Fast Food, Cheeseburger, einfach, normales Patty, ohne Beilagen",
+   "de": "Fast Food, Cheeseburger, einfach, normales Patty, pur",
    "es": "Comida rápida, hamburguesa con queso, sencilla, carne normal, sin aderezos"
   },
   "usda:170691": {
@@ -5527,7 +5527,7 @@
    "es": "Comida rápida, hamburguesa con queso, sencilla, carne normal, con salsas y verduras"
   },
   "usda:170693": {
-   "de": "Fast Food, Hamburger, einfach, normales Patty, ohne Beilagen",
+   "de": "Fast Food, Hamburger, einfach, normales Patty, pur",
    "es": "Comida rápida, hamburguesa, sencilla, carne normal, sin aderezos"
   },
   "usda:170694": {
@@ -5548,7 +5548,7 @@
   },
   "usda:170698": {
    "de": "Fast Food, Kartoffel, Pommes frites in Pflanzenöl",
-   "es": "Comida rápida, patata, fritas en aceite vegetal"
+   "es": "Comida rápida, patatas fritas en aceite vegetal"
   },
   "usda:170699": {
    "de": "Fast Food, Kartoffel, Püree",
@@ -5603,16 +5603,16 @@
    "es": "SUBWAY, bocadillo de pechuga de pavo en pan blanco con lechuga y tomate"
   },
   "usda:171112": {
-   "de": "Ente, junge Ente, domestiziert, Weiße Peking, Keule, Fleisch und Haut, mit Knochen, gekocht, gebraten",
-   "es": "Pato, patito joven, doméstico, Pekín blanco, muslo, carne y piel, con hueso, cocido, asado"
+   "de": "Ente, junge Ente, domestiziert, Weiße Peking, Keule, Fleisch und Haut, mit Knochen, gegart, gebraten",
+   "es": "Pato, pato joven, doméstico, Pekín blanco, muslo, carne y piel, con hueso, cocinado, asado"
   },
   "usda:171113": {
    "de": "Ente, junge Ente, domestiziert, Weiße Peking, Keule, nur Fleisch, mit Knochen, ohne Haut gegart, geschmort",
-   "es": "Pato, patito joven, doméstico, Pekín blanco, muslo, solo carne, con hueso, cocido sin piel, estofado"
+   "es": "Pato, pato joven, doméstico, Pekín blanco, muslo, solo carne, con hueso, cocinado sin piel, estofado"
   },
   "usda:171114": {
    "de": "Hähnchen, Broiler, Grillhähnchen, BBQ, Unterschenkel, nur Fleisch",
-   "es": "Pollo, broiler, asado al espetón, BBQ, contramuslo inferior, solo carne"
+   "es": "Pollo, de engorde, asado al espetón, BBQ, muslo, solo carne"
   },
   "usda:171115": {
    "de": "Hähnchen, Flügel, tiefgefroren, glasiert, mit Barbecue-Geschmack, erhitzt (Backofen)",
@@ -5623,56 +5623,56 @@
    "es": "Pollo, picado, crudo"
   },
   "usda:171117": {
-   "de": "Hähnchen, Hackfleisch, krümelig, gekocht, in der Pfanne gebräunt",
-   "es": "Pollo, picado, desmenuzado, cocido, dorado en sartén"
+   "de": "Hähnchen, Hackfleisch, krümelig, gegart, in der Pfanne gebräunt",
+   "es": "Pollo, picado, desmenuzado, cocinado, dorado en sartén"
   },
   "usda:171118": {
    "de": "Hähnchen, Broiler, Grillhähnchen, BBQ, Oberschenkel, nur Fleisch",
-   "es": "Pollo, broiler, asado al espetón, BBQ, muslo, solo carne"
+   "es": "Pollo, de engorde, asado al espetón, BBQ, contramuslo, solo carne"
   },
   "usda:171119": {
    "de": "Hähnchen, Füße, gekocht",
    "es": "Pollo, patas, hervidas"
   },
   "usda:171120": {
-   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Oberschenkel, nur Fleisch, gekocht",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, muslo, solo carne, cocido"
+   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Oberschenkel, nur Fleisch, gegart",
+   "es": "Pollo, de engorde, asado al espetón, condimento original, contramuslo, solo carne, cocinado"
   },
   "usda:171121": {
-   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Flügel, nur Fleisch, gekocht",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, ala, solo carne, cocido"
+   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Flügel, nur Fleisch, gegart",
+   "es": "Pollo, de engorde, asado al espetón, condimento original, ala, solo carne, cocinado"
   },
   "usda:171122": {
-   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Rücken, Fleisch und Haut, gekocht",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, espalda, carne y piel, cocido"
+   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Rücken, Fleisch und Haut, gegart",
+   "es": "Pollo, de engorde, asado al espetón, condimento original, espalda, carne y piel, cocinado"
   },
   "usda:171123": {
-   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Brust, Fleisch und Haut, gekocht",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, pechuga, carne y piel, cocido"
+   "de": "Hähnchen, Broiler oder Brathähnchen, Grillhähnchen, Originalgewürz, Brust, Fleisch und Haut, gegart",
+   "es": "Pollo, de engorde, asado al espetón, condimento original, pechuga, carne y piel, cocinado"
   },
   "usda:171124": {
    "de": "Hähnchen, Broiler, Grillhähnchen, BBQ, Rücken, Fleisch und Haut",
-   "es": "Pollo, broiler, asado al espetón, BBQ, espalda, carne y piel"
+   "es": "Pollo, de engorde, asado al espetón, BBQ, espalda, carne y piel"
   },
   "usda:171125": {
    "de": "Hähnchen, Broiler, Grillhähnchen, BBQ, Brust, Fleisch und Haut",
-   "es": "Pollo, broiler, asado al espetón, BBQ, pechuga, carne y piel"
+   "es": "Pollo, de engorde, asado al espetón, BBQ, pechuga, carne y piel"
   },
   "usda:171126": {
    "de": "Hähnchen, Broiler, Grillhähnchen, BBQ, Unterschenkel, Fleisch und Haut",
-   "es": "Pollo, broiler, asado al espetón, BBQ, contramuslo inferior, carne y piel"
+   "es": "Pollo, de engorde, asado al espetón, BBQ, muslo, carne y piel"
   },
   "usda:171127": {
    "de": "Hähnchen, Broiler, Grillhähnchen, BBQ, Oberschenkel, Fleisch und Haut",
-   "es": "Pollo, broiler, asado al espetón, BBQ, muslo, carne y piel"
+   "es": "Pollo, de engorde, asado al espetón, BBQ, contramuslo, carne y piel"
   },
   "usda:171128": {
    "de": "Pute, Unterschenkel, vom ganzen Tier, nur Fleisch, mit zugesetzter Lösung, gebraten",
-   "es": "Pavo, contramuslo inferior, de ave entera, solo carne, con solución añadida, asado"
+   "es": "Pavo, muslo, de ave entera, solo carne, con solución añadida, asado"
   },
   "usda:171129": {
    "de": "Pute, Oberschenkel, vom ganzen Tier, nur Fleisch, mit zugesetzter Lösung, roh",
-   "es": "Pavo, muslo, de ave entera, solo carne, con solución añadida, crudo"
+   "es": "Pavo, contramuslo, de ave entera, solo carne, con solución añadida, crudo"
   },
   "usda:171130": {
    "de": "Pute, Handelsteile, Brust, Fleisch und Haut, mit zugesetzter Lösung, roh",
@@ -5680,31 +5680,31 @@
   },
   "usda:171131": {
    "de": "Pute, Oberschenkel, vom ganzen Tier, nur Fleisch, mit zugesetzter Lösung, gebraten",
-   "es": "Pavo, muslo, de ave entera, solo carne, con solución añadida, asado"
+   "es": "Pavo, contramuslo, de ave entera, solo carne, con solución añadida, asado"
   },
   "usda:171132": {
    "de": "Pute, Handelsteile, Flügel, Fleisch und Haut, roh",
    "es": "Pavo, piezas comerciales, ala, carne y piel, crudo"
   },
   "usda:171133": {
-   "de": "Pute, Handelsteile, Flügel, Fleisch und Haut, gekocht, gebraten",
-   "es": "Pavo, piezas comerciales, ala, carne y piel, cocido, asado"
+   "de": "Pute, Handelsteile, Flügel, Fleisch und Haut, gegart, gebraten",
+   "es": "Pavo, piezas comerciales, ala, carne y piel, cocinado, asado"
   },
   "usda:171134": {
    "de": "Pute, Handelsteile, Unterschenkel, Fleisch und Haut, roh",
-   "es": "Pavo, piezas comerciales, contramuslo inferior, carne y piel, crudo"
+   "es": "Pavo, piezas comerciales, muslo, carne y piel, crudo"
   },
   "usda:171135": {
-   "de": "Pute, Handelsteile, Unterschenkel, Fleisch und Haut, gekocht, gebraten",
-   "es": "Pavo, piezas comerciales, contramuslo inferior, carne y piel, cocido, asado"
+   "de": "Pute, Handelsteile, Unterschenkel, Fleisch und Haut, gegart, gebraten",
+   "es": "Pavo, piezas comerciales, muslo, carne y piel, cocinado, asado"
   },
   "usda:171136": {
    "de": "Pute, Unterschenkel, vom ganzen Tier, nur Fleisch, roh",
-   "es": "Pavo, contramuslo inferior, de ave entera, solo carne, crudo"
+   "es": "Pavo, muslo, de ave entera, solo carne, crudo"
   },
   "usda:171137": {
-   "de": "Pute, Handelsteile, Oberschenkel, Fleisch und Haut, gekocht, gebraten",
-   "es": "Pavo, piezas comerciales, muslo, carne y piel, cocido, asado"
+   "de": "Pute, Handelsteile, Oberschenkel, Fleisch und Haut, gegart, gebraten",
+   "es": "Pavo, piezas comerciales, contramuslo, carne y piel, cocinado, asado"
   },
   "usda:171138": {
    "de": "Pute, Rücken, vom ganzen Tier, Fleisch und Haut, mit zugesetzter Lösung, roh",
@@ -5715,8 +5715,8 @@
    "es": "Pavo, espalda, de ave entera, carne y piel, con solución añadida, asado"
   },
   "usda:171140": {
-   "de": "Hähnchen, Broiler oder Brathähnchen, Brust, ohne Haut, ohne Knochen, nur Fleisch, gekocht, geschmort",
-   "es": "Pollo, broilers o freidores, pechuga, sin piel, sin hueso, solo carne, cocido, estofado"
+   "de": "Hähnchen, Broiler oder Brathähnchen, Brust, ohne Haut, ohne Knochen, nur Fleisch, gegart, geschmort",
+   "es": "Pollo, de engorde o para freír, pechuga, sin piel, sin hueso, solo carne, cocinado, estofado"
   },
   "usda:171141": {
    "de": "Suppe, schwarze Bohnen, Konserve, konzentriert",
@@ -5872,19 +5872,19 @@
   },
   "usda:171179": {
    "de": "Suppe, SWANSON, Rinderbrühe, natriumreduziert",
-   "es": "Sopa, SWANSON, caldo de vacuno, bajo en sodio"
+   "es": "Sopa, SWANSON, caldo de vacuno, reducido en sodio"
   },
   "usda:171180": {
    "de": "Suppe, SWANSON, Gemüsebrühe",
    "es": "Sopa, SWANSON, caldo de verduras"
   },
   "usda:171181": {
-   "de": "SMART SOUP, Indische Bohnen-Masala",
+   "de": "SMART SOUP, Indisches Bohnen-Masala",
    "es": "SMART SOUP, masala india de alubias"
   },
   "usda:171182": {
    "de": "SMART SOUP, Marokkanische Kichererbsen",
-   "es": "SMART SOUP, garbanzos marroquí"
+   "es": "SMART SOUP, garbanzos a la marroquí"
   },
   "usda:171183": {
    "de": "SMART SOUP, Thai-Kokos-Curry",
@@ -6131,7 +6131,7 @@
    "es": "Queso, limburger"
   },
   "usda:171244": {
-   "de": "Käse, Mozzarella, fester Typ, teilentrahmt",
+   "de": "Käse, Mozzarella, geringer Wassergehalt, teilentrahmt",
    "es": "Queso, mozzarella, baja humedad, semidesnatado"
   },
   "usda:171245": {
@@ -11939,11 +11939,11 @@
    "es": "Comida rápida, sándwich de filete de pollo, sin aderezos, con pepinillos"
   },
   "usda:170296": {
-   "de": "Fast Food, Fischsandwich, mit Remoulade",
+   "de": "Fast Food, Fischsandwich, mit Tatarsauce",
    "es": "Comida rápida, sándwich de pescado, con salsa tártara"
   },
   "usda:170297": {
-   "de": "Fast Food, Fischsandwich, mit Remoulade und Käse",
+   "de": "Fast Food, Fischsandwich, mit Tatarsauce und Käse",
    "es": "Comida rápida, sándwich de pescado, con salsa tártara y queso"
   },
   "usda:170298": {
@@ -11979,7 +11979,7 @@
    "es": "Comida escolar, pizza, BIG DADDY'S LS pizza de queso 16\" con borde enrollado, 51 % integral, congelada"
   },
   "usda:170306": {
-   "de": "Fast Food, Sub-Sandwich, Sweet Onion Chicken Teriyaki auf Weißbrot mit Salat, Tomate und süßer Zwiebelsoße",
+   "de": "Fast Food, Sub-Sandwich, Teriyaki-Hähnchen mit süßen Zwiebeln auf Weißbrot mit Salat, Tomate und süßer Zwiebelsoße",
    "es": "Comida rápida, bocadillo submarino, pollo teriyaki con cebolla dulce en pan blanco con lechuga, tomate y salsa de cebolla dulce"
   },
   "usda:170307": {
@@ -12267,7 +12267,7 @@
    "es": "Cerdo, curado, jamón, loncha, con hueso, magro y grasa, sin calentar"
   },
   "usda:169178": {
-   "de": "Schwein, frisch, Spareribs, mageres Fleisch und Fett, gekocht, gebraten",
+   "de": "Schwein, frisch, Spareribs, mageres Fleisch und Fett, gegart, gebraten",
    "es": "Cerdo, fresco, costillas, magro y grasa, cocinado, asado"
   },
   "usda:169179": {
@@ -12275,7 +12275,7 @@
    "es": "Cerdo, fresco, mezcla de grasa separable, con solución añadida, crudo"
   },
   "usda:169180": {
-   "de": "Schwein, frisch, Lende, Filet, nur mageres Fleisch, mit Lakezusatz, gekocht, gebraten",
+   "de": "Schwein, frisch, Lende, Filet, nur mageres Fleisch, mit Lakezusatz, gegart, gebraten",
    "es": "Cerdo, fresco, lomo, solomillo, solo magro, con solución añadida, cocinado, asado"
   },
   "usda:169181": {
@@ -12287,7 +12287,7 @@
    "es": "Cerdo, fresco, lomo, lomo alto (chuletas), deshuesado, magro y grasa, con solución añadida, crudo"
   },
   "usda:169183": {
-   "de": "Schwein, frisch, Lende, Kotelettstrang (Koteletts), ohne Knochen, mageres Fleisch und Fett, mit Lakezusatz, gekocht, gegrillt",
+   "de": "Schwein, frisch, Lende, Kotelettstrang (Koteletts), ohne Knochen, mageres Fleisch und Fett, mit Lakezusatz, gegart, gegrillt",
    "es": "Cerdo, fresco, lomo, lomo alto (chuletas), deshuesado, magro y grasa, con solución añadida, cocinado, a la parrilla"
   },
   "usda:169184": {
@@ -12295,7 +12295,7 @@
    "es": "Cerdo, fresco, lomo, solomillo, magro y grasa, con solución añadida, crudo"
   },
   "usda:169185": {
-   "de": "Schwein, frisch, Lende, Filet, mageres Fleisch und Fett, mit Lakezusatz, gekocht, gebraten",
+   "de": "Schwein, frisch, Lende, Filet, mageres Fleisch und Fett, mit Lakezusatz, gegart, gebraten",
    "es": "Cerdo, fresco, lomo, solomillo, magro y grasa, con solución añadida, cocinado, asado"
   },
   "usda:169186": {
@@ -12307,11 +12307,11 @@
    "es": "Cerdo, pecho de paleta, deshuesado, magro y grasa, crudo"
   },
   "usda:169188": {
-   "de": "Schwein, Schulterbrust, ohne Knochen, mageres Fleisch und Fett, gekocht, gegrillt",
+   "de": "Schwein, Schulterbrust, ohne Knochen, mageres Fleisch und Fett, gegart, gegrillt",
    "es": "Cerdo, pecho de paleta, deshuesado, magro y grasa, cocinado, a la parrilla"
   },
   "usda:169189": {
-   "de": "Schwein, Schulter, Schulterfilet, ohne Knochen, mageres Fleisch und Fett, gekocht, gegrillt",
+   "de": "Schwein, Schulter, Schulterfilet, ohne Knochen, mageres Fleisch und Fett, gegart, gegrillt",
    "es": "Cerdo, paleta, solomillo de paleta, deshuesado, magro y grasa, cocinado, a la parrilla"
   },
   "usda:169190": {
@@ -12319,15 +12319,15 @@
    "es": "Cerdo, picado, 96 % magro / 4 % grasa, crudo"
   },
   "usda:169191": {
-   "de": "Schwein, Hackfleisch, 72 % mager / 28 % Fett, gekocht, krümelig",
+   "de": "Schwein, Hackfleisch, 72 % mager / 28 % Fett, gegart, krümelig",
    "es": "Cerdo, picado, 72 % magro / 28 % grasa, cocinado, desmenuzado"
   },
   "usda:169192": {
-   "de": "Schwein, Hackfleisch, 84 % mager / 16 % Fett, gekocht, krümelig",
+   "de": "Schwein, Hackfleisch, 84 % mager / 16 % Fett, gegart, krümelig",
    "es": "Cerdo, picado, 84 % magro / 16 % grasa, cocinado, desmenuzado"
   },
   "usda:169193": {
-   "de": "Schwein, Hackfleisch, 96 % mager / 4 % Fett, gekocht, krümelig",
+   "de": "Schwein, Hackfleisch, 96 % mager / 4 % Fett, gegart, krümelig",
    "es": "Cerdo, picado, 96 % magro / 4 % grasa, cocinado, desmenuzado"
   },
   "usda:169194": {
@@ -12335,31 +12335,31 @@
    "es": "Cerdo, fresco, lomo, parte de paleta (chuletas o asados), deshuesado, solo magro, crudo"
   },
   "usda:169195": {
-   "de": "Schwein, frisch, Lende, Schulterstück (Braten), ohne Knochen, nur mageres Fleisch, gekocht, gebraten",
+   "de": "Schwein, frisch, Lende, Schulterstück (Braten), ohne Knochen, nur mageres Fleisch, gegart, gebraten",
    "es": "Cerdo, fresco, lomo, parte de paleta (asados), deshuesado, solo magro, cocinado, asado"
   },
   "usda:169196": {
-   "de": "Schwein, frisch, Lende, Schulterstück (Koteletts), ohne Knochen, nur mageres Fleisch, ohne Knochen, gekocht, gegrillt",
+   "de": "Schwein, frisch, Lende, Schulterstück (Koteletts), ohne Knochen, nur mageres Fleisch, ohne Knochen, gegart, gegrillt",
    "es": "Cerdo, fresco, lomo, parte de paleta (chuletas), deshuesado, solo magro, deshuesado, cocinado, a la parrilla"
   },
   "usda:169197": {
-   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, nur mageres Fleisch, ohne Knochen, gekocht, gegrillt",
+   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, nur mageres Fleisch, ohne Knochen, gegart, gegrillt",
    "es": "Cerdo, fresco, lomo, costillas estilo campestre, solo magro, deshuesado, cocinado, a la parrilla"
   },
   "usda:169198": {
-   "de": "Schwein, frisch, Lende, Schulterstück (Braten), ohne Knochen, mageres Fleisch und Fett, gekocht, gebraten",
+   "de": "Schwein, frisch, Lende, Schulterstück (Braten), ohne Knochen, mageres Fleisch und Fett, gegart, gebraten",
    "es": "Cerdo, fresco, lomo, parte de paleta (asados), deshuesado, magro y grasa, cocinado, asado"
   },
   "usda:169199": {
-   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, mageres Fleisch und Fett, ohne Knochen, gekocht, gegrillt",
+   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, mageres Fleisch und Fett, ohne Knochen, gegart, gegrillt",
    "es": "Cerdo, fresco, lomo, costillas estilo campestre, magro y grasa, deshuesado, cocinado, a la parrilla"
   },
   "usda:169200": {
-   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, mageres Fleisch und Fett, mit Knochen, gekocht, gegrillt",
+   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, mageres Fleisch und Fett, mit Knochen, gegart, gegrillt",
    "es": "Cerdo, fresco, lomo, costillas estilo campestre, magro y grasa, con hueso, cocinado, a la parrilla"
   },
   "usda:169201": {
-   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, mageres Fleisch und Fett, ohne Knochen, gekocht, gebraten",
+   "de": "Schwein, frisch, Lende, Country-Style-Rippchen, mageres Fleisch und Fett, ohne Knochen, gegart, gebraten",
    "es": "Cerdo, fresco, lomo, costillas estilo campestre, magro y grasa, deshuesado, cocinado, asado"
   },
   "usda:169202": {
@@ -14471,7 +14471,7 @@
    "es": "Yogur de soja SILK, fresa"
   },
   "usda:175229": {
-   "de": "SILK Sojajoghurt Key Lime",
+   "de": "SILK Sojajoghurt Limette",
    "es": "Yogur de soja SILK, lima"
   },
   "usda:175230": {
@@ -14515,7 +14515,7 @@
    "es": "Judías, negras tipo black turtle, semillas maduras, cocidas, hervidas, con sal"
   },
   "usda:175240": {
-   "de": "Bohnen, Borlotti (Roman), reife Samen, gekocht, mit Salz",
+   "de": "Bohnen, Borlotti (Romano), reife Samen, gekocht, mit Salz",
    "es": "Judías, borlotti (romanas), semillas maduras, cocidas, hervidas, con sal"
   },
   "usda:175241": {
@@ -14564,7 +14564,7 @@
   },
   "usda:175252": {
    "de": "Kuhbohnen, gewöhnlich (Augenbohnen, Crowder, Southern), reife Samen, gekocht, mit Salz",
-   "es": "Caupí, común (frijol de ojo negro, crowder, southern), semillas maduras, cocido, hervido, con sal"
+   "es": "Caupí, común (judía de careta, crowder, southern), semillas maduras, cocido, hervido, con sal"
   },
   "usda:175253": {
    "de": "Helmbohnen, reife Samen, gekocht, mit Salz",
@@ -14700,15 +14700,15 @@
   },
   "usda:175286": {
    "de": "Kalb, Hüfte (Sirloin), Fleisch und Fett, roh",
-   "es": "Ternera, solomillo bajo (sirloin), magro y grasa, cruda"
+   "es": "Ternera, cadera (sirloin), magro y grasa, cruda"
   },
   "usda:175287": {
    "de": "Kalb, Hüfte (Sirloin), Fleisch und Fett, gekocht, geschmort",
-   "es": "Ternera, solomillo bajo (sirloin), magro y grasa, cocida, estofada"
+   "es": "Ternera, cadera (sirloin), magro y grasa, cocida, estofada"
   },
   "usda:175288": {
    "de": "Kalb, Hüfte (Sirloin), Fleisch und Fett, gekocht, gebraten",
-   "es": "Ternera, solomillo bajo (sirloin), magro y grasa, cocida, asada"
+   "es": "Ternera, cadera (sirloin), magro y grasa, cocida, asada"
   },
   "usda:175289": {
    "de": "Kalb, Würfel für Ragout (Keule und Schulter), nur mageres Fleisch, gekocht, geschmort",
@@ -15740,7 +15740,7 @@
   },
   "usda:174853": {
    "de": "Getränke, kohlensäurehaltig, zuckerreduziert, Cola, mit Koffein und Süßstoffen",
-   "es": "Bebidas, carbonatadas, bajas en azúcar, cola, con cafeína y edulcorantes"
+   "es": "Bebidas, carbonatadas, con azúcar reducido, cola, con cafeína y edulcorantes"
   },
   "usda:174854": {
    "de": "Getränke, kohlensäurehaltig, Orange",
@@ -15823,7 +15823,7 @@
    "es": "Bebidas, té, instantáneo, sin azúcar, preparado con agua"
   },
   "usda:174874": {
-   "de": "Lamm, Neuseeland, importiert, gerade geschnittene Schulterkoteletts, Fleisch und Fett, gekocht, geschmort",
+   "de": "Lamm, Neuseeland, importiert, gerade geschnittene Schulterkoteletts, Fleisch und Fett, gegart, geschmort",
    "es": "Cordero, Nueva Zelanda, importado, chuletas de paletilla de corte recto, magro y grasa, cocido, estofado"
   },
   "usda:174875": {
@@ -15831,7 +15831,7 @@
    "es": "Cordero, Nueva Zelanda, importado, chuletas de paletilla de corte recto, magro y grasa, crudo"
   },
   "usda:174876": {
-   "de": "Lamm, Neuseeland, importiert, gerade geschnittene Schulter, Fleisch und Fett, gekocht, langsam gebraten",
+   "de": "Lamm, Neuseeland, importiert, gerade geschnittene Schulter, Fleisch und Fett, gegart, langsam gebraten",
    "es": "Cordero, Nueva Zelanda, importado, paletilla de corte recto, magro y grasa, cocido, asado lento"
   },
   "usda:174877": {
@@ -15843,15 +15843,15 @@
    "es": "Cordero, Nueva Zelanda, importado, solomillo, magro y grasa, crudo"
   },
   "usda:174879": {
-   "de": "Kalb, Hackfleisch, gekocht, in der Pfanne gebraten",
+   "de": "Kalb, Hackfleisch, gegart, in der Pfanne gebraten",
    "es": "Ternera, picada, cocida, frita en sartén"
   },
   "usda:174880": {
-   "de": "Kalb, Keule, Oberschale, ohne Deckel, Schnitzel, ohne Knochen, gekocht, gegrillt",
+   "de": "Kalb, Keule, Oberschale, ohne Deckel, Schnitzel, ohne Knochen, gegart, gegrillt",
    "es": "Ternera, pierna, tapa, sin cubierta, filete, deshuesada, cocida, a la parrilla"
   },
   "usda:174881": {
-   "de": "Kalb, Schulter, Schulterkotelett, nur mageres Fleisch, gekocht, gegrillt",
+   "de": "Kalb, Schulter, Schulterkotelett, nur mageres Fleisch, gegart, gegrillt",
    "es": "Ternera, paletilla, chuleta de paletilla, solo magro, cocida, a la parrilla"
   },
   "usda:174882": {
@@ -15859,7 +15859,7 @@
    "es": "Ternera, solo grasa externa, cruda"
   },
   "usda:174883": {
-   "de": "Kalb, nur Außenfett, gekocht",
+   "de": "Kalb, nur Außenfett, gegart",
    "es": "Ternera, solo grasa externa, cocida"
   },
   "usda:174884": {
@@ -15867,11 +15867,11 @@
    "es": "Ternera, solo grasa intermuscular, cruda"
   },
   "usda:174885": {
-   "de": "Lamm, Australien, importiert, frisch, Keule, Unterschale, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gekocht, gebraten",
+   "de": "Lamm, Australien, importiert, frisch, Keule, Unterschale, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gegart, gebraten",
    "es": "Cordero, Australia, importado, fresco, pierna, parte inferior, deshuesada, solo magro, grasa recortada a 1/8\", cocido, asado"
   },
   "usda:174886": {
-   "de": "Lamm, Australien, importiert, frisch, Keule, Hinterhaxe, mit Ferse, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gekocht, geschmort",
+   "de": "Lamm, Australien, importiert, frisch, Keule, Hinterhaxe, mit Ferse, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gegart, geschmort",
    "es": "Cordero, Australia, importado, fresco, pierna, jarrete trasero, con talón, con hueso, solo magro, grasa recortada a 1/8\", cocido, estofado"
   },
   "usda:174887": {
@@ -15879,19 +15879,19 @@
    "es": "Cordero, Australia, importado, fresco, pierna, jarrete trasero, con talón, con hueso, solo magro, grasa recortada a 1/8\", crudo"
   },
   "usda:174888": {
-   "de": "Lamm, Australien, importiert, frisch, Filet, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gekocht, gebraten",
+   "de": "Lamm, Australien, importiert, frisch, Filet, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gegart, gebraten",
    "es": "Cordero, Australia, importado, fresco, solomillo, deshuesado, solo magro, grasa recortada a 1/8\", cocido, asado"
   },
   "usda:174889": {
-   "de": "Lamm, Australien, importiert, frisch, Karree, Braten, französisch geputzt, pariert, mit Knochen, nur mageres Fleisch, Fett auf 0\" getrimmt, gekocht, gebraten",
+   "de": "Lamm, Australien, importiert, frisch, Karree, Braten, französisch geputzt, pariert, mit Knochen, nur mageres Fleisch, Fett auf 0\" getrimmt, gegart, gebraten",
    "es": "Cordero, Australia, importado, fresco, costillar, para asar, a la francesa, limpio, con hueso, solo magro, grasa recortada a 0\", cocido, asado"
   },
   "usda:174890": {
-   "de": "Lamm, Australien, importiert, frisch, Karree, Braten, französisch geputzt, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gekocht, gebraten",
+   "de": "Lamm, Australien, importiert, frisch, Karree, Braten, französisch geputzt, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" getrimmt, gegart, gebraten",
    "es": "Cordero, Australia, importado, fresco, costillar, para asar, a la francesa, con hueso, solo magro, grasa recortada a 1/8\", cocido, asado"
   },
   "usda:174891": {
-   "de": "Lamm, Australien, importiert, frisch, Außenfett, gekocht",
+   "de": "Lamm, Australien, importiert, frisch, Außenfett, gegart",
    "es": "Cordero, Australia, importado, fresco, grasa externa, cocida"
   },
   "usda:174892": {
@@ -15899,7 +15899,7 @@
    "es": "Cordero, Australia, importado, fresco, grasa externa, cruda"
   },
   "usda:174893": {
-   "de": "Lamm, Australien, importiert, frisch, Keule, Hinterhaxe, mit Ferse, mit Knochen, Fleisch und Fett, Fett auf 1/8\" getrimmt, gekocht, geschmort",
+   "de": "Lamm, Australien, importiert, frisch, Keule, Hinterhaxe, mit Ferse, mit Knochen, Fleisch und Fett, Fett auf 1/8\" getrimmt, gegart, geschmort",
    "es": "Cordero, Australia, importado, fresco, pierna, jarrete trasero, con talón, con hueso, magro y grasa, grasa recortada a 1/8\", cocido, estofado"
   },
   "usda:174894": {
@@ -15907,7 +15907,7 @@
    "es": "Cordero, Australia, importado, fresco, pierna, jarrete trasero, con talón, con hueso, magro y grasa, grasa recortada a 1/8\", crudo"
   },
   "usda:174895": {
-   "de": "Lamm, Australien, importiert, frisch, Keule, ohne Fuß, mit Knochen, Fleisch und Fett, Fett auf 1/8\" getrimmt, gekocht, gebraten",
+   "de": "Lamm, Australien, importiert, frisch, Keule, ohne Fuß, mit Knochen, Fleisch und Fett, Fett auf 1/8\" getrimmt, gegart, gebraten",
    "es": "Cordero, Australia, importado, fresco, pierna, sin pata, con hueso, magro y grasa, grasa recortada a 1/8\", cocido, asado"
   },
   "usda:174896": {
@@ -15915,11 +15915,11 @@
    "es": "Cordero, Australia, importado, fresco, pierna, sin pata, con hueso, magro y grasa, grasa recortada a 1/8\", crudo"
   },
   "usda:174897": {
-   "de": "Lamm, Australien, importiert, frisch, Filet, ohne Knochen, Fleisch und Fett, Fett auf 1/8\" getrimmt, gekocht, gebraten",
+   "de": "Lamm, Australien, importiert, frisch, Filet, ohne Knochen, Fleisch und Fett, Fett auf 1/8\" getrimmt, gegart, gebraten",
    "es": "Cordero, Australia, importado, fresco, solomillo, deshuesado, magro y grasa, grasa recortada a 1/8\", cocido, asado"
   },
   "usda:174898": {
-   "de": "Lamm, Australien, importiert, frisch, Rippenkotelett, französisch geputzt, pariert, mit Knochen, Fleisch und Fett, Fett auf 0\" getrimmt, gekocht, gegrillt",
+   "de": "Lamm, Australien, importiert, frisch, Rippenkotelett, französisch geputzt, pariert, mit Knochen, Fleisch und Fett, Fett auf 0\" getrimmt, gegart, gegrillt",
    "es": "Cordero, Australia, importado, fresco, chuleta de costilla, a la francesa, limpia, con hueso, magro y grasa, grasa recortada a 0\", cocido, a la parrilla"
   },
   "usda:174899": {
@@ -15980,7 +15980,7 @@
   },
   "usda:174213": {
    "de": "Weichtiere, Seeohr (Abalone), gemischte Arten, gegart, frittiert",
-   "es": "Moluscos, oreja de mar (abulón), especies variadas, cocinado, frito"
+   "es": "Moluscos, oreja de mar (abulón), especies variadas, cocinada, frita"
   },
   "usda:174214": {
    "de": "Weichtiere, Venusmuschel, gemischte Arten, roh",
@@ -16079,7 +16079,7 @@
    "es": "Pescado, carbonero, del Atlántico, cocinado, calor seco"
   },
   "usda:174238": {
-   "de": "Fisch, Aalmutter, Ozean-, gegart, trockene Hitze",
+   "de": "Fisch, Amerikanische Aalmutter (Ocean Pout), gegart, trockene Hitze",
    "es": "Pescado, viruela (ocean pout), oceánica, cocinada, calor seco"
   },
   "usda:174239": {
@@ -16179,7 +16179,7 @@
    "es": "Cacahuetes, todas las variedades, tostados en seco, con sal"
   },
   "usda:174263": {
-   "de": "Erdnüsse, Spanish, roh",
+   "de": "Erdnüsse, spanische Sorte, roh",
    "es": "Cacahuetes, españoles, crudos"
   },
   "usda:174264": {
@@ -16859,11 +16859,11 @@
    "es": "Emú, picado, crudo"
   },
   "usda:172833": {
-   "de": "Emu, Hackfleisch, gekocht, in der Pfanne gebraten",
+   "de": "Emu, Hackfleisch, gegart, in der Pfanne gebraten",
    "es": "Emú, picado, cocinado, a la sartén"
   },
   "usda:172834": {
-   "de": "Emu, ganze Hüfte, gekocht, gegrillt",
+   "de": "Emu, ganze Hüfte, gegart, gegrillt",
    "es": "Emú, cadera entera, cocinado, a la parrilla"
   },
   "usda:172835": {
@@ -16871,7 +16871,7 @@
    "es": "Emú, muslo interior, crudo"
   },
   "usda:172836": {
-   "de": "Emu, innere Keulen, gekocht, gegrillt",
+   "de": "Emu, innere Keulen, gegart, gegrillt",
    "es": "Emú, muslos interiores, cocinado, a la parrilla"
   },
   "usda:172837": {
@@ -16887,7 +16887,7 @@
    "es": "Avestruz, pierna interior, cruda"
   },
   "usda:172840": {
-   "de": "Strauß, innere Keule, gekocht",
+   "de": "Strauß, innere Keule, gegart",
    "es": "Avestruz, pierna interior, cocinada"
   },
   "usda:172841": {
@@ -16895,11 +16895,11 @@
    "es": "Avestruz, tira interior, cruda"
   },
   "usda:172842": {
-   "de": "Strauß, innerer Streifen, gekocht",
+   "de": "Strauß, innerer Streifen, gegart",
    "es": "Avestruz, tira interior, cocinada"
   },
   "usda:172843": {
-   "de": "Strauß, Pfaffenstück, gekocht",
+   "de": "Strauß, Pfaffenstück, gegart",
    "es": "Avestruz, ostra, cocinada"
   },
   "usda:172844": {
@@ -16935,15 +16935,15 @@
    "es": "Pavo, picado, 93 % magro, 7 % grasa, desmenuzado a la sartén"
   },
   "usda:172852": {
-   "de": "Hähnchen, Broiler oder Brathähnchen, dunkles Fleisch, Unterschenkel, nur Fleisch, gekocht, geschmort",
-   "es": "Pollo, de engorde o para freír, carne oscura, contramuslo, solo carne, cocinado, estofado"
-  },
-  "usda:172853": {
-   "de": "Hähnchen, Broiler oder Brathähnchen, dunkles Fleisch, Oberschenkel, nur Fleisch, gekocht, geschmort",
+   "de": "Hähnchen, Broiler oder Brathähnchen, dunkles Fleisch, Unterschenkel, nur Fleisch, gegart, geschmort",
    "es": "Pollo, de engorde o para freír, carne oscura, muslo, solo carne, cocinado, estofado"
   },
+  "usda:172853": {
+   "de": "Hähnchen, Broiler oder Brathähnchen, dunkles Fleisch, Oberschenkel, nur Fleisch, gegart, geschmort",
+   "es": "Pollo, de engorde o para freír, carne oscura, contramuslo, solo carne, cocinado, estofado"
+  },
   "usda:172854": {
-   "de": "Hähnchen, Haut (Unter- und Oberschenkel), gekocht, geschmort",
+   "de": "Hähnchen, Haut (Unter- und Oberschenkel), gegart, geschmort",
    "es": "Pollo, piel (contramuslos y muslos), cocinado, estofado"
   },
   "usda:172855": {
@@ -16951,43 +16951,43 @@
    "es": "Pollo, piel (contramuslos y muslos), crudo"
   },
   "usda:172856": {
-   "de": "Hähnchen, dunkles Fleisch, Unterschenkel, nur Fleisch, mit zugesetzter Lösung, gekocht, gebraten",
-   "es": "Pollo, carne oscura, contramuslo, solo carne, con solución añadida, cocinado, asado"
+   "de": "Hähnchen, dunkles Fleisch, Unterschenkel, nur Fleisch, mit zugesetzter Lösung, gegart, gebraten",
+   "es": "Pollo, carne oscura, muslo, solo carne, con solución añadida, cocinado, asado"
   },
   "usda:172857": {
-   "de": "Hähnchen, dunkles Fleisch, Unterschenkel, nur Fleisch, mit zugesetzter Lösung, gekocht, geschmort",
-   "es": "Pollo, carne oscura, contramuslo, solo carne, con solución añadida, cocinado, estofado"
+   "de": "Hähnchen, dunkles Fleisch, Unterschenkel, nur Fleisch, mit zugesetzter Lösung, gegart, geschmort",
+   "es": "Pollo, carne oscura, muslo, solo carne, con solución añadida, cocinado, estofado"
   },
   "usda:172858": {
-   "de": "Hähnchen, dunkles Fleisch, Oberschenkel, nur Fleisch, mit zugesetzter Lösung, gekocht, geschmort",
-   "es": "Pollo, carne oscura, muslo, solo carne, con solución añadida, cocinado, estofado"
+   "de": "Hähnchen, dunkles Fleisch, Oberschenkel, nur Fleisch, mit zugesetzter Lösung, gegart, geschmort",
+   "es": "Pollo, carne oscura, contramuslo, solo carne, con solución añadida, cocinado, estofado"
   },
   "usda:172859": {
    "de": "Hähnchen, dunkles Fleisch, Oberschenkel, nur Fleisch, mit zugesetzter Lösung, roh",
-   "es": "Pollo, carne oscura, muslo, solo carne, con solución añadida, crudo"
+   "es": "Pollo, carne oscura, contramuslo, solo carne, con solución añadida, crudo"
   },
   "usda:172860": {
    "de": "Hähnchen, dunkles Fleisch, Unterschenkel, Fleisch und Haut, mit zugesetzter Lösung, roh",
-   "es": "Pollo, carne oscura, contramuslo, carne y piel, con solución añadida, crudo"
+   "es": "Pollo, carne oscura, muslo, carne y piel, con solución añadida, crudo"
   },
   "usda:172861": {
-   "de": "Hähnchen, dunkles Fleisch, Unterschenkel, Fleisch und Haut, mit zugesetzter Lösung, gekocht, gebraten",
-   "es": "Pollo, carne oscura, contramuslo, carne y piel, con solución añadida, cocinado, asado"
+   "de": "Hähnchen, dunkles Fleisch, Unterschenkel, Fleisch und Haut, mit zugesetzter Lösung, gegart, gebraten",
+   "es": "Pollo, carne oscura, muslo, carne y piel, con solución añadida, cocinado, asado"
   },
   "usda:172862": {
-   "de": "Hähnchen, dunkles Fleisch, Oberschenkel, Fleisch und Haut, mit zugesetzter Lösung, gekocht, geschmort",
-   "es": "Pollo, carne oscura, muslo, carne y piel, con solución añadida, cocinado, estofado"
+   "de": "Hähnchen, dunkles Fleisch, Oberschenkel, Fleisch und Haut, mit zugesetzter Lösung, gegart, geschmort",
+   "es": "Pollo, carne oscura, contramuslo, carne y piel, con solución añadida, cocinado, estofado"
   },
   "usda:172863": {
    "de": "Hähnchen, dunkles Fleisch, Oberschenkel, Fleisch und Haut, mit zugesetzter Lösung, roh",
-   "es": "Pollo, carne oscura, muslo, carne y piel, con solución añadida, crudo"
+   "es": "Pollo, carne oscura, contramuslo, carne y piel, con solución añadida, crudo"
   },
   "usda:172864": {
    "de": "Pute vom Ganzen, helles Fleisch, nur Fleisch, mit zugesetzter Lösung, roh",
    "es": "Pavo entero, carne blanca, solo carne, con solución añadida, crudo"
   },
   "usda:172865": {
-   "de": "Pute vom Ganzen, helles Fleisch, nur Fleisch, mit zugesetzter Lösung, gekocht, gebraten",
+   "de": "Pute vom Ganzen, helles Fleisch, nur Fleisch, mit zugesetzter Lösung, gegart, gebraten",
    "es": "Pavo entero, carne blanca, solo carne, con solución añadida, cocinado, asado"
   },
   "usda:172866": {
@@ -17015,7 +17015,7 @@
    "es": "Pavo, entero, carne y piel, con solución añadida, asado"
   },
   "usda:172872": {
-   "de": "Pute, Handelsteilstücke, Flügel, nur Fleisch, gekocht, gebraten",
+   "de": "Pute, Handelsteilstücke, Flügel, nur Fleisch, gegart, gebraten",
    "es": "Pavo, piezas comerciales, ala, solo carne, cocinado, asado"
   },
   "usda:172873": {
@@ -17023,24 +17023,24 @@
    "es": "Pavo, piel, de piezas comerciales, de carne oscura, cruda"
   },
   "usda:172874": {
-   "de": "Pute, Haut, von Handelsteilstücken, von dunklem Fleisch, gekocht, gebraten",
+   "de": "Pute, Haut, von Handelsteilstücken, von dunklem Fleisch, gegart, gebraten",
    "es": "Pavo, piel, de piezas comerciales, de carne oscura, cocinada, asada"
   },
   "usda:172875": {
    "de": "Pute, Handelsteilstücke, Unterschenkel, nur Fleisch, roh",
-   "es": "Pavo, piezas comerciales, contramuslo, solo carne, crudo"
+   "es": "Pavo, piezas comerciales, muslo, solo carne, crudo"
   },
   "usda:172876": {
    "de": "Pute, Brust, vom ganzen Tier, nur Fleisch, mit zugesetzter Lösung, roh",
    "es": "Pavo, pechuga, de ave entera, solo carne, con solución añadida, cruda"
   },
   "usda:172877": {
-   "de": "Pute, Handelsteilstücke, Oberschenkel, nur Fleisch, gekocht, gebraten",
-   "es": "Pavo, piezas comerciales, muslo, solo carne, cocinado, asado"
+   "de": "Pute, Handelsteilstücke, Oberschenkel, nur Fleisch, gegart, gebraten",
+   "es": "Pavo, piezas comerciales, contramuslo, solo carne, cocinado, asado"
   },
   "usda:172878": {
-   "de": "Pute, Handelsteilstücke, Unterschenkel, nur Fleisch, gekocht, gebraten",
-   "es": "Pavo, piezas comerciales, contramuslo, solo carne, cocinado, asado"
+   "de": "Pute, Handelsteilstücke, Unterschenkel, nur Fleisch, gegart, gebraten",
+   "es": "Pavo, piezas comerciales, muslo, solo carne, cocinado, asado"
   },
   "usda:172879": {
    "de": "Soße, Pflaume, verzehrfertig",
@@ -17076,19 +17076,19 @@
   },
   "usda:172887": {
    "de": "Suppe, Champignoncremesuppe, Konserve, kondensiert, natriumreduziert",
-   "es": "Sopa, crema de champiñones, en conserva, condensada, baja en sodio"
+   "es": "Sopa, crema de champiñones, en conserva, condensada, con contenido reducido de sodio"
   },
   "usda:172888": {
    "de": "Suppe, Hühnerbrühe, natriumreduziert, verzehrfertig",
-   "es": "Sopa, caldo de pollo, bajo en sodio, listo para servir"
+   "es": "Sopa, caldo de pollo, con contenido reducido de sodio, listo para servir"
   },
   "usda:172889": {
    "de": "Suppe, Rinderbrühe, natriumreduziert, verzehrfertig",
-   "es": "Sopa, caldo de ternera, bajo en sodio, listo para servir"
+   "es": "Sopa, caldo de ternera, con contenido reducido de sodio, listo para servir"
   },
   "usda:172890": {
    "de": "Soße, Teriyaki, verzehrfertig, natriumreduziert",
-   "es": "Salsa, teriyaki, lista para servir, baja en sodio"
+   "es": "Salsa, teriyaki, lista para servir, con contenido reducido de sodio"
   },
   "usda:172891": {
    "de": "Suppe, Spargelcremesuppe, Konserve, mit gleicher Menge Milch zubereitet",
@@ -17756,7 +17756,7 @@
   },
   "usda:174557": {
    "de": "Suppe, Rinderbrühe, Bouillon, Consommé, mit gleicher Menge Wasser zubereitet",
-   "es": "Sopa, caldo de ternera, bouillon, consomé, preparado con igual volumen de agua"
+   "es": "Sopa, caldo de ternera, caldo, consomé, preparado con igual volumen de agua"
   },
   "usda:174558": {
    "de": "Suppe, Pilz mit Rinderbrühe, Konserve, mit gleicher Menge Wasser zubereitet",
@@ -17827,7 +17827,7 @@
    "es": "Pastel de carne con pimienta, cerdo, ternera"
   },
   "usda:174575": {
-   "de": "Peperoni-Salami, Rind und Schwein, in Scheiben",
+   "de": "Pepperoni, Rind und Schwein, in Scheiben",
    "es": "Pepperoni, ternera y cerdo, en lonchas"
   },
   "usda:174576": {
@@ -17840,14 +17840,14 @@
   },
   "usda:174578": {
    "de": "Schweinswurst, Würstchen/Patty, gegart, in der Pfanne gebraten",
-   "es": "Salchicha de cerdo, eslabón/hamburguesa, cocinada, frita en sartén"
+   "es": "Salchicha de cerdo, en ristra o en forma de hamburguesa, cocinada, frita en sartén"
   },
   "usda:174579": {
    "de": "Wurst, Schwein und Rind, frisch, gegart",
    "es": "Salchicha, cerdo y ternera, fresca, cocinada"
   },
   "usda:174580": {
-   "de": "Wurst, Pute, fettreduziert, Brown and Serve, gegart",
+   "de": "Wurst, Pute, fettreduziert, zum Anbraten und Servieren, gegart",
    "es": "Salchicha, de pavo, reducida en grasa, para dorar y servir, cocinada"
   },
   "usda:174581": {
@@ -17996,31 +17996,31 @@
   },
   "usda:171517": {
    "de": "Hähnchen, Brat- oder Backhähnchen, vom Spieß, Originalwürzung, Rücken, nur Fleisch, gegart",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, espalda, solo carne, cocido"
+   "es": "Pollo, de engorde o para freír, asado al espetón, condimento original, espalda, solo carne, cocido"
   },
   "usda:171518": {
    "de": "Hähnchen, Brat- oder Backhähnchen, vom Spieß, Originalwürzung, Brust, nur Fleisch, gegart",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, pechuga, solo carne, cocido"
+   "es": "Pollo, de engorde o para freír, asado al espetón, condimento original, pechuga, solo carne, cocido"
   },
   "usda:171519": {
    "de": "Hähnchen, Brat- oder Backhähnchen, Unterschenkel, vom Spieß, Originalwürzung, nur Fleisch, gegart",
-   "es": "Pollo, broilers o freidores, muslo inferior, asado al espetón, condimento original, solo carne, cocido"
+   "es": "Pollo, de engorde o para freír, muslo, asado al espetón, condimento original, solo carne, cocido"
   },
   "usda:171520": {
    "de": "Hähnchen, Brat- oder Backhähnchen, vom Spieß, Originalwürzung, nur Haut, gegart",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, solo piel, cocido"
+   "es": "Pollo, de engorde o para freír, asado al espetón, condimento original, solo piel, cocido"
   },
   "usda:171521": {
    "de": "Hähnchen, Brat- oder Backhähnchen, vom Spieß, Originalwürzung, Unterschenkel, Fleisch und Haut, gegart",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, muslo inferior, carne y piel, cocido"
+   "es": "Pollo, de engorde o para freír, asado al espetón, condimento original, muslo, carne y piel, cocido"
   },
   "usda:171522": {
    "de": "Hähnchen, Brat- oder Backhähnchen, vom Spieß, Originalwürzung, Oberschenkel, Fleisch und Haut, gegart",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, contramuslo, carne y piel, cocido"
+   "es": "Pollo, de engorde o para freír, asado al espetón, condimento original, contramuslo, carne y piel, cocido"
   },
   "usda:171523": {
    "de": "Hähnchen, Brat- oder Backhähnchen, vom Spieß, Originalwürzung, Flügel, Fleisch und Haut, gegart",
-   "es": "Pollo, broilers o freidores, asado al espetón, condimento original, ala, carne y piel, cocido"
+   "es": "Pollo, de engorde o para freír, asado al espetón, condimento original, ala, carne y piel, cocido"
   },
   "usda:171524": {
    "de": "Hähnchen, Broiler, vom Spieß, BBQ, Haut",
@@ -18028,7 +18028,7 @@
   },
   "usda:171525": {
    "de": "Pute, Unterschenkel, vom ganzen Tier, nur Fleisch, mit zugesetzter Lösung, roh",
-   "es": "Pavo, muslo inferior, de ave entera, solo carne, con solución añadida, crudo"
+   "es": "Pavo, muslo, de ave entera, solo carne, con solución añadida, crudo"
   },
   "usda:171526": {
    "de": "Pute, Flügel, vom ganzen Tier, nur Fleisch, mit zugesetzter Lösung, roh",
@@ -18048,7 +18048,7 @@
   },
   "usda:171530": {
    "de": "Pute, Unterschenkel, vom ganzen Tier, nur Fleisch, gebraten",
-   "es": "Pavo, muslo inferior, de ave entera, solo carne, asado"
+   "es": "Pavo, muslo, de ave entera, solo carne, asado"
   },
   "usda:171531": {
    "de": "Pute, Oberschenkel, vom ganzen Tier, nur Fleisch, roh",
@@ -18064,15 +18064,15 @@
   },
   "usda:171534": {
    "de": "Hähnchen, Brat- oder Backhähnchen, Brust, ohne Haut, ohne Knochen, nur Fleisch, gegart, gegrillt",
-   "es": "Pollo, broilers o freidores, pechuga, sin piel, deshuesada, solo carne, cocida, a la parrilla"
+   "es": "Pollo, de engorde o para freír, pechuga, sin piel, deshuesada, solo carne, cocida, a la parrilla"
   },
   "usda:171535": {
    "de": "Hähnchen, Brat- oder Backhähnchen, Brust, ohne Haut, ohne Knochen, nur Fleisch, mit zugesetzter Lösung, gegart, geschmort",
-   "es": "Pollo, broilers o freidores, pechuga, sin piel, deshuesada, solo carne, con solución añadida, cocida, estofada"
+   "es": "Pollo, de engorde o para freír, pechuga, sin piel, deshuesada, solo carne, con solución añadida, cocida, estofada"
   },
   "usda:171536": {
    "de": "Hähnchen, Brat- oder Backhähnchen, Brust, ohne Haut, ohne Knochen, nur Fleisch, mit zugesetzter Lösung, gegart, gegrillt",
-   "es": "Pollo, broilers o freidores, pechuga, sin piel, deshuesada, solo carne, con solución añadida, cocida, a la parrilla"
+   "es": "Pollo, de engorde o para freír, pechuga, sin piel, deshuesada, solo carne, con solución añadida, cocida, a la parrilla"
   },
   "usda:171537": {
    "de": "Suppe, Spargelcremesuppe, Konserve, kondensiert",
@@ -18080,7 +18080,7 @@
   },
   "usda:171538": {
    "de": "Suppe, Rinderbrühe oder Bouillon, Konserve, verzehrfertig",
-   "es": "Sopa, caldo de carne de vacuno o bouillon, en conserva, lista para servir"
+   "es": "Sopa, caldo de carne de vacuno, en conserva, lista para servir"
   },
   "usda:171539": {
    "de": "Suppe, Rindfleisch mit Nudeln, Konserve, kondensiert",
@@ -18120,7 +18120,7 @@
   },
   "usda:171548": {
    "de": "Suppe, Rinderbrühe, Bouillon und Consommé, Konserve, kondensiert",
-   "es": "Sopa, caldo de carne de vacuno, bouillon y consomé, en conserva, condensada"
+   "es": "Sopa, caldo y consomé de carne de vacuno, en conserva, condensada"
   },
   "usda:171549": {
    "de": "Suppe, Linsen mit Schinken, Konserve, verzehrfertig",
@@ -25839,8 +25839,8 @@
    "es": "Lomo de cerdo, fresco, costillas de lomo, con hueso, crudo, solo magro"
   },
   "usda:168377": {
-   "de": "Schweinelende, frisch, Kotelettrippen, mit Knochen, gekocht-gebraten im Ofen, nur Mageres",
-   "es": "Lomo de cerdo, fresco, costillas de lomo, con hueso, cocido-asado, solo magro"
+   "de": "Schweinelende, frisch, Kotelettrippen, mit Knochen, im Ofen gebraten, nur Mageres",
+   "es": "Lomo de cerdo, fresco, costillas de lomo, con hueso, asado, solo magro"
   },
   "usda:168378": {
    "de": "Schweinefleisch, frisch, Lende, Rippchen nach Landart, nur Mageres, mit Knochen, gekocht, gegrillt",
@@ -25911,11 +25911,11 @@
    "es": "Ternera, lomo alto (rib eye), filete o asado, deshuesado, con borde de grasa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, crudo"
   },
   "usda:173395": {
-   "de": "Rind, Steak aus der Dünnung, ohne Knochen, Inside Skirt (innerer Saumfleisch), Muskelfleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitäten, gekocht, gegrillt",
+   "de": "Rind, Steak aus der Dünnung, ohne Knochen, Inside Skirt (inneres Saumfleisch), Muskelfleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitäten, gekocht, gegrillt",
    "es": "Ternera, filete de falda, deshuesado, entraña interior, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocido, a la parrilla"
   },
   "usda:173396": {
-   "de": "Rind, Steak aus der Dünnung, ohne Knochen, Inside Skirt (innerer Saumfleisch), Muskelfleisch und Fett, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, gegrillt",
+   "de": "Rind, Steak aus der Dünnung, ohne Knochen, Inside Skirt (inneres Saumfleisch), Muskelfleisch und Fett, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, gegrillt",
    "es": "Ternera, filete de falda, deshuesado, entraña interior, parte magra y grasa, grasa recortada a 0\", calidad Choice, cocido, a la parrilla"
   },
   "usda:173397": {
@@ -25951,11 +25951,11 @@
    "es": "Ternera, filete de lomo alto (rib eye), deshuesado, sin borde de grasa, parte magra y grasa, grasa recortada a 0\", calidad Select, crudo"
   },
   "usda:173405": {
-   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch und Fett, Fett vollständig entfernt (0\"), Qualität Choice, roh",
+   "de": "Rind, Hochrippe, Rückenrippen, mit Knochen, Muskelfleisch und Fett, Fett vollständig entfernt (0\"), Qualität Choice, roh",
    "es": "Ternera, costillar, costillas de lomo, con hueso, parte magra y grasa, grasa recortada a 0\", calidad Choice, crudo"
   },
   "usda:173406": {
-   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch und Fett, Fett vollständig entfernt (0\"), Qualität Select, roh",
+   "de": "Rind, Hochrippe, Rückenrippen, mit Knochen, Muskelfleisch und Fett, Fett vollständig entfernt (0\"), Qualität Select, roh",
    "es": "Ternera, costillar, costillas de lomo, con hueso, parte magra y grasa, grasa recortada a 0\", calidad Select, crudo"
   },
   "usda:173407": {
@@ -26092,7 +26092,7 @@
   },
   "usda:173940": {
    "de": "Aprikosen, dehydriert (geringe Feuchte), geschwefelt, gedünstet",
-   "es": "Albaricoques, deshidratados (baja humedad), sulfitados, guisados"
+   "es": "Albaricoques, deshidratados (baja humedad), sulfitados, cocidos"
   },
   "usda:173941": {
    "de": "Aprikosen, getrocknet, geschwefelt, ungekocht",
@@ -26100,11 +26100,11 @@
   },
   "usda:173942": {
    "de": "Aprikosen, getrocknet, geschwefelt, gedünstet, ohne Zuckerzusatz",
-   "es": "Albaricoques, secos, sulfitados, guisados, sin azúcar añadido"
+   "es": "Albaricoques, secos, sulfitados, cocidos, sin azúcar añadido"
   },
   "usda:173943": {
    "de": "Aprikosen, getrocknet, geschwefelt, gedünstet, mit Zuckerzusatz",
-   "es": "Albaricoques, secos, sulfitados, guisados, con azúcar añadido"
+   "es": "Albaricoques, secos, sulfitados, cocidos, con azúcar añadido"
   },
   "usda:173944": {
    "de": "Bananen, frisch",
@@ -26183,7 +26183,7 @@
    "es": "Relish de arándano rojo y naranja, en conserva"
   },
   "usda:173963": {
-   "de": "Johannisbeeren, Schwarze, europäisch, frisch",
+   "de": "Johannisbeeren, schwarz, europäisch, frisch",
    "es": "Grosellas, negras europeas, frescas"
   },
   "usda:173964": {
@@ -26212,15 +26212,15 @@
   },
   "usda:173970": {
    "de": "Rindfleisch, australisch, importiert, grasgefüttert, Lende, Roastbeefsteak/-braten, ohne Knochen, nur mageres Fleisch, roh",
-   "es": "Ternera, australiana, importada, alimentada con pasto, lomo, lomo alto en filete/asado, sin hueso, solo parte magra, cruda"
+   "es": "Ternera, australiana, importada, alimentada con pasto, lomo, lomo bajo en filete/asado, sin hueso, solo parte magra, cruda"
   },
   "usda:168312": {
    "de": "Schweinefleisch, frisch, Lende, Filet, mageres Fleisch und Fett, roh",
    "es": "Cerdo, fresco, lomo, solomillo, parte magra y grasa, crudo"
   },
   "usda:168313": {
-   "de": "Schweinefleisch, frisch, Lende, Filet, nur mageres Fleisch, gekocht, gegrillt",
-   "es": "Cerdo, fresco, lomo, solomillo, solo parte magra, cocido, a la parrilla"
+   "de": "Schweinefleisch, frisch, Lende, Filet, nur mageres Fleisch, gegart, gegrillt",
+   "es": "Cerdo, fresco, lomo, solomillo, solo parte magra, cocinado, a la parrilla"
   },
   "usda:168314": {
    "de": "Schweinefleisch, frisch, Lende, Lendenkotelettstück (Braten), ohne Knochen, mageres Fleisch und Fett, roh",
@@ -26251,20 +26251,20 @@
    "es": "HORMEL ALWAYS TENDER, lomo de cerdo deshuesado, cerdo fresco"
   },
   "usda:168321": {
-   "de": "Schweinefleisch, gepökelt, Bacon, gekocht, in der Mikrowelle zubereitet",
-   "es": "Cerdo, curado, beicon, cocido, al microondas"
+   "de": "Schweinefleisch, gepökelt, Bacon, gegart, in der Mikrowelle zubereitet",
+   "es": "Cerdo, curado, beicon, cocinado, al microondas"
   },
   "usda:168322": {
-   "de": "Schweinefleisch, gepökelt, Bacon, vorgeschnitten, gekocht, in der Pfanne gebraten",
-   "es": "Cerdo, curado, beicon, loncheado, cocido, frito en sartén"
+   "de": "Schweinefleisch, gepökelt, Bacon, vorgeschnitten, gegart, in der Pfanne gebraten",
+   "es": "Cerdo, curado, beicon, loncheado, cocinado, frito en sartén"
   },
   "usda:168323": {
-   "de": "Schweinefleisch, frisch, Innereien und Nebenprodukte, Magen, gekocht, geschmort",
+   "de": "Schweinefleisch, frisch, Innereien und Nebenprodukte, Magen, gegart, gekocht",
    "es": "Cerdo, fresco, vísceras y subproductos, estómago, cocido, a fuego lento"
   },
   "usda:168324": {
-   "de": "Schweinefleisch, Bacon, ausgelassenes Fett, gekocht",
-   "es": "Cerdo, beicon, grasa fundida, cocido"
+   "de": "Schweinefleisch, Bacon, ausgelassenes Fett, gegart",
+   "es": "Cerdo, beicon, grasa fundida, cocinado"
   },
   "usda:168325": {
    "de": "Schweinefleisch, gepökelt, Schinken-Wasser-Erzeugnis, Scheibe, mit Knochen, nur mageres Fleisch, erhitzt, in der Pfanne gebraten",
@@ -26535,8 +26535,8 @@
    "es": "Panecillos, para hamburguesa o perrito caliente, integrales"
   },
   "usda:174411": {
-   "de": "Lamm, australisch, importiert, frisch, Keule, Mittelscheibe, mit Knochen, Muskelfleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gegrillt",
-   "es": "Cordero, australiano, importado, fresco, pierna, rodaja central, con hueso, parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocido, a la parrilla"
+   "de": "Lamm, australisch, importiert, frisch, Keule, Mittelscheibe, mit Knochen, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gegart, gegrillt",
+   "es": "Cordero, australiano, importado, fresco, pierna, rodaja central, con hueso, parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocinado, a la parrilla"
   },
   "usda:174612": {
    "de": "Pute, Brust, geräuchert, mit Zitronenpfeffer-Geschmack, 97 % fettfrei",
@@ -26563,8 +26563,8 @@
    "es": "Salchicha, de pavo, fresca, cruda"
   },
   "usda:174618": {
-   "de": "Wurst, Rind, frisch, gekocht",
-   "es": "Salchicha, de vacuno, fresca, cocida"
+   "de": "Wurst, Rind, frisch, gegart",
+   "es": "Salchicha, de vacuno, fresca, cocinada"
   },
   "usda:174619": {
    "de": "Frühstücksflocken, verzehrfertig, MALT-O-MEAL, COCO-ROOS",
@@ -26724,19 +26724,19 @@
   },
   "usda:169538": {
    "de": "Rind, kurzes Lendenstück (Short Loin), Roastbeef (Top Loin), Steak, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, roh",
-   "es": "Ternera, lomo corto (short loin), lomo alto (top loin), filete, magro y grasa, grasa recortada a 1/8\" (3 mm), todos los grados, crudo"
+   "es": "Ternera, lomo corto (short loin), lomo bajo (top loin), filete, magro y grasa, grasa recortada a 1/8\" (3 mm), todos los grados, crudo"
   },
   "usda:169539": {
    "de": "Rind, Lende, Roastbeef (Top Loin), mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, lomo, lomo alto (top loin), magro y grasa, grasa recortada a 1/8\" (3 mm), todos los grados, cocido, a la parrilla"
+   "es": "Ternera, lomo, lomo bajo (top loin), magro y grasa, grasa recortada a 1/8\" (3 mm), todos los grados, cocido, a la parrilla"
   },
   "usda:169540": {
    "de": "Rind, Lende, Roastbeef (Top Loin), mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualitätsstufe Choice, roh",
-   "es": "Ternera, lomo, lomo alto (top loin), magro y grasa, grasa recortada a 1/8\" (3 mm), grado Choice, crudo"
+   "es": "Ternera, lomo, lomo bajo (top loin), magro y grasa, grasa recortada a 1/8\" (3 mm), grado Choice, crudo"
   },
   "usda:169541": {
    "de": "Rind, kurzes Lendenstück (Short Loin), Roastbeef (Top Loin), mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualitätsstufe Prime, gekocht, gegrillt",
-   "es": "Ternera, lomo corto (short loin), lomo alto (top loin), magro y grasa, grasa recortada a 1/8\" (3 mm), grado Prime, cocido, a la parrilla"
+   "es": "Ternera, lomo corto (short loin), lomo bajo (top loin), magro y grasa, grasa recortada a 1/8\" (3 mm), grado Prime, cocido, a la parrilla"
   },
   "usda:169542": {
    "de": "Rind, Filet, Steak, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, roh",
@@ -26747,7 +26747,7 @@
    "es": "Ternera, solomillo, filete, magro y grasa, grasa recortada a 1/8\" (3 mm), todos los grados, cocido, a la parrilla"
   },
   "usda:169544": {
-   "de": "Rind, Filet, Braten, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, gebraten im Ofen",
+   "de": "Rind, Filet, Braten, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, im Ofen gebraten",
    "es": "Ternera, solomillo, asado, magro y grasa, grasa recortada a 1/8\" (3 mm), todos los grados, cocido, asado"
   },
   "usda:169545": {
@@ -26755,7 +26755,7 @@
    "es": "Ternera, solomillo, filete, magro y grasa, grasa recortada a 1/8\" (3 mm), grado Choice, crudo"
   },
   "usda:169546": {
-   "de": "Rind, Filet, Braten, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualitätsstufe Select, gekocht, gebraten im Ofen",
+   "de": "Rind, Filet, Braten, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualitätsstufe Select, gekocht, im Ofen gebraten",
    "es": "Ternera, solomillo, asado, magro y grasa, grasa recortada a 1/8\" (3 mm), grado Select, cocido, asado"
   },
   "usda:169547": {
@@ -26767,7 +26767,7 @@
    "es": "Ternera, solomillo, filete, magro y grasa, grasa recortada a 1/8\" (3 mm), grado Prime, cocido, a la parrilla"
   },
   "usda:169549": {
-   "de": "Rind, Filet, Braten, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualitätsstufe Prime, gekocht, gebraten im Ofen",
+   "de": "Rind, Filet, Braten, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualitätsstufe Prime, gekocht, im Ofen gebraten",
    "es": "Ternera, solomillo, asado, magro y grasa, grasa recortada a 1/8\" (3 mm), grado Prime, cocido, asado"
   },
   "usda:169550": {
@@ -27767,11 +27767,11 @@
    "es": "Ternera, Nueva Zelanda, importada, espaldilla (bolar blade), parte magra y grasa, cruda"
   },
   "usda:173099": {
-   "de": "Rind, Neuseeland, importiert, Hochrippe aus der Schulter (Chuck Eye Roll), mager und fett, gegart, geschmort",
+   "de": "Rind, Neuseeland, importiert, Nacken (Chuck Eye Roll), mager und fett, gegart, geschmort",
    "es": "Ternera, Nueva Zelanda, importada, aguja (chuck eye roll), parte magra y grasa, cocida, estofada"
   },
   "usda:173100": {
-   "de": "Rind, Neuseeland, importiert, Hochrippe aus der Schulter (Chuck Eye Roll), mager und fett, roh",
+   "de": "Rind, Neuseeland, importiert, Nacken (Chuck Eye Roll), mager und fett, roh",
    "es": "Ternera, Nueva Zelanda, importada, aguja (chuck eye roll), parte magra y grasa, cruda"
   },
   "usda:173101": {
@@ -27816,11 +27816,11 @@
   },
   "usda:174691": {
    "de": "Rind, Roastbeef (Top Loin), kleiner Braten/Filet, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, roh",
-   "es": "Ternera, lomo alto (top loin), asado pequeño/filete, deshuesado, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Choice, crudo"
+   "es": "Ternera, lomo bajo (top loin), asado pequeño/filete, deshuesado, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Choice, crudo"
   },
   "usda:174692": {
    "de": "Rind, Roastbeef (Top Loin), kleiner Braten/Filet, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, roh",
-   "es": "Ternera, lomo alto (top loin), asado pequeño/filete, deshuesado, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Select, crudo"
+   "es": "Ternera, lomo bajo (top loin), asado pequeño/filete, deshuesado, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Select, crudo"
   },
   "usda:174693": {
    "de": "Rind, Lende, Hüftfilet (Top Sirloin), ohne Knochen, nur mageres Fleisch, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, gegart, gegrillt",
@@ -27884,31 +27884,31 @@
   },
   "usda:174708": {
    "de": "Rind, kleiner Roastbeefbraten (Top Loin), ohne Knochen, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gegart, gebraten",
-   "es": "Ternera, asado pequeño de lomo alto (top loin), deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocido, asado"
+   "es": "Ternera, asado pequeño de lomo bajo (top loin), deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocido, asado"
   },
   "usda:174709": {
    "de": "Rind, kleiner Roastbeefbraten (Top Loin), ohne Knochen, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gebraten",
-   "es": "Ternera, asado pequeño de lomo alto (top loin), deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, asado"
+   "es": "Ternera, asado pequeño de lomo bajo (top loin), deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, asado"
   },
   "usda:174710": {
    "de": "Rind, kleiner Roastbeefbraten (Top Loin), ohne Knochen, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gegart, gebraten",
-   "es": "Ternera, asado pequeño de lomo alto (top loin), deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocido, asado"
+   "es": "Ternera, asado pequeño de lomo bajo (top loin), deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocido, asado"
   },
   "usda:174711": {
    "de": "Rind, Roastbeef (Top Loin), kleiner Braten/Filet, ohne Knochen, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, roh",
-   "es": "Ternera, lomo alto (top loin), asado pequeño/filete, deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, crudo"
+   "es": "Ternera, lomo bajo (top loin), asado pequeño/filete, deshuesado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, crudo"
   },
   "usda:174712": {
    "de": "Rind, Lende, Roastbeefsteak (Strip Loin), ohne Knochen, mit Fettrand, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gegrillt",
-   "es": "Ternera, lomo, filete de lomo alto (striploin), deshuesado, con cordón de grasa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, a la parrilla"
+   "es": "Ternera, lomo, filete de lomo bajo (striploin), deshuesado, con cordón de grasa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, a la parrilla"
   },
   "usda:174713": {
    "de": "Rind, Lende, Roastbeefsteak (Strip Loin), ohne Knochen, mit Fettrand, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gegart, gegrillt",
-   "es": "Ternera, lomo, filete de lomo alto (striploin), deshuesado, con cordón de grasa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocido, a la parrilla"
+   "es": "Ternera, lomo, filete de lomo bajo (striploin), deshuesado, con cordón de grasa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocido, a la parrilla"
   },
   "usda:174714": {
    "de": "Rind, Lende, Roastbeefsteak (Strip Loin), ohne Knochen, mit Fettrand, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gegart, gegrillt",
-   "es": "Ternera, lomo, filete de lomo alto (striploin), deshuesado, con cordón de grasa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocido, a la parrilla"
+   "es": "Ternera, lomo, filete de lomo bajo (striploin), deshuesado, con cordón de grasa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocido, a la parrilla"
   },
   "usda:174715": {
    "de": "Rind, Neuseeland, importiert, Schulter (Bolar Blade), nur mageres Fleisch, gegart, schnell gebraten",
@@ -27935,11 +27935,11 @@
    "es": "Ternera, Nueva Zelanda, importada, lomo alto (cube roll), solo parte magra, cruda"
   },
   "usda:174721": {
-   "de": "Rind, Neuseeland, importiert, Schwanzstück (Eye Round), nur mageres Fleisch, gegart, langsam gebraten",
+   "de": "Rind, Neuseeland, importiert, Schwanzrolle (Eye Round), nur mageres Fleisch, gegart, langsam gebraten",
    "es": "Ternera, Nueva Zelanda, importada, redondo (eye round), solo parte magra, cocida, asada lentamente"
   },
   "usda:174722": {
-   "de": "Rind, Neuseeland, importiert, Schwanzstück (Eye Round), nur mageres Fleisch, roh",
+   "de": "Rind, Neuseeland, importiert, Schwanzrolle (Eye Round), nur mageres Fleisch, roh",
    "es": "Ternera, Nueva Zelanda, importada, redondo (eye round), solo parte magra, cruda"
   },
   "usda:174723": {
@@ -27975,12 +27975,12 @@
    "es": "Ternera, Nueva Zelanda, importada, carne de ternera para transformación, cocida, hervida"
   },
   "usda:172171": {
-   "de": "Rind, Lende, Hüftdeckelsteak (Picanha), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gegrillt",
+   "de": "Rind, Lende, Hüftdeckelsteak (Picanha), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gegrillt",
    "es": "Ternera, lomo, filete de tapa de cadera (picaña), sin hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, a la parrilla"
   },
   "usda:172172": {
-   "de": "Rind, Lende, Hüftdeckelsteak (Picanha), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, lomo, filete de tapa de cadera (picaña), sin hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Select, cocido, a la parrilla"
+   "de": "Rind, Lende, Hüftdeckelsteak (Picanha), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gegart, gegrillt",
+   "es": "Ternera, lomo, filete de tapa de cadera (picaña), sin hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Select, cocinado, a la parrilla"
   },
   "usda:172173": {
    "de": "Rind, Lende, Hüftdeckelsteak (Picanha), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitäten, roh",
@@ -28031,16 +28031,16 @@
    "es": "Yema de huevo, cruda, fresca"
   },
   "usda:172185": {
-   "de": "Ei, ganz, gekocht, Omelett",
-   "es": "Huevo, entero, cocido, tortilla francesa"
+   "de": "Ei, ganz, gegart, Omelett",
+   "es": "Huevo, entero, cocinado, tortilla francesa"
   },
   "usda:172186": {
-   "de": "Ei, ganz, gekocht, pochiert",
-   "es": "Huevo, entero, cocido, escalfado"
+   "de": "Ei, ganz, gegart, pochiert",
+   "es": "Huevo, entero, cocinado, escalfado"
   },
   "usda:172187": {
-   "de": "Ei, ganz, gekocht, Rührei",
-   "es": "Huevo, entero, cocido, revuelto"
+   "de": "Ei, ganz, gegart, Rührei",
+   "es": "Huevo, entero, cocinado, revuelto"
   },
   "usda:172188": {
    "de": "Ei, ganz, getrocknet",
@@ -28135,24 +28135,24 @@
    "es": "KRAFT BREAKSTONE'S nata agria, reducida en grasa"
   },
   "usda:173351": {
-   "de": "Rind, kurzes Lendenstück, T-Bone-Steak, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, lomo corto, chuletón T-bone, magro y grasa, grasa recortada a 1/8\" (3 mm), todas las categorías, cocido, a la parrilla"
+   "de": "Rind, kurzes Lendenstück, T-Bone-Steak, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gegart, gegrillt",
+   "es": "Ternera, lomo corto, chuletón T-bone, magro y grasa, grasa recortada a 1/8\" (3 mm), todas las categorías, cocinado, a la parrilla"
   },
   "usda:173352": {
    "de": "Rind, kurzes Lendenstück, T-Bone-Steak, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, roh",
    "es": "Ternera, lomo corto, chuletón T-bone, magro y grasa, grasa recortada a 1/8\" (3 mm), categoría Select, crudo"
   },
   "usda:173353": {
-   "de": "Rind, kurzes Lendenstück, T-Bone-Steak, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, lomo corto, chuletón T-bone, magro y grasa, grasa recortada a 1/8\" (3 mm), categoría Select, cocido, a la parrilla"
+   "de": "Rind, kurzes Lendenstück, T-Bone-Steak, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gegart, gegrillt",
+   "es": "Ternera, lomo corto, chuletón T-bone, magro y grasa, grasa recortada a 1/8\" (3 mm), categoría Select, cocinado, a la parrilla"
   },
   "usda:173354": {
    "de": "Rind, Keule (Round), Kugel, Seite der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, roh",
    "es": "Ternera, pierna (round), babilla, lateral de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, crudo"
   },
   "usda:173355": {
-   "de": "Rind, Schulter (Chuck), Schulterstück, Schulterfilet, Medaillon, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, gekocht, gegrillt",
-   "es": "Ternera, aguja (chuck), espaldilla, solomillo de espaldilla, medallón, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, cocido, a la parrilla"
+   "de": "Rind, Schulter (Chuck), Schulterstück, Schulterfilet, Medaillon, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, gegart, gegrillt",
+   "es": "Ternera, aguja (chuck), espaldilla, solomillo de espaldilla, medallón, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, cocinado, a la parrilla"
   },
   "usda:173356": {
    "de": "Rind, Schulter (Chuck), Schulterstück, Schulterfilet, Medaillon, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, roh",
@@ -28163,56 +28163,56 @@
    "es": "Ternera, aguja (chuck), espaldilla, filetes de espaldilla superior y central, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, crudo"
   },
   "usda:173358": {
-   "de": "Rind, Schulter (Chuck), Schulterstück, obere und mittlere Schultersteaks, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, gekocht, gegrillt",
-   "es": "Ternera, aguja (chuck), espaldilla, filetes de espaldilla superior y central, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, cocido, a la parrilla"
+   "de": "Rind, Schulter (Chuck), Schulterstück, obere und mittlere Schultersteaks, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, gegart, gegrillt",
+   "es": "Ternera, aguja (chuck), espaldilla, filetes de espaldilla superior y central, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, cocinado, a la parrilla"
   },
   "usda:173359": {
-   "de": "Rind, Schulter (Chuck), Schulterstück, falsches Filet (Top Blade), Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, roh",
+   "de": "Rind, Schulter (Chuck), Schulterstück, Schaufelstück (Top Blade), Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, roh",
    "es": "Ternera, aguja (chuck), espaldilla, paleta superior (top blade), filete, magro y grasa, grasa totalmente recortada (0\"), categoría Select, crudo"
   },
   "usda:173360": {
-   "de": "Rind, Schulter (Chuck), Schulterstück, falsches Filet (Top Blade), Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, aguja (chuck), espaldilla, paleta superior (top blade), filete, magro y grasa, grasa totalmente recortada (0\"), categoría Select, cocido, a la parrilla"
+   "de": "Rind, Schulter (Chuck), Schulterstück, Schaufelstück (Top Blade), Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, gegart, gegrillt",
+   "es": "Ternera, aguja (chuck), espaldilla, paleta superior (top blade), filete, magro y grasa, grasa totalmente recortada (0\"), categoría Select, cocinado, a la parrilla"
   },
   "usda:173361": {
    "de": "Rind, Keule (Round), Kugel, Mitte der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, roh",
    "es": "Ternera, pierna (round), babilla, centro de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, crudo"
   },
   "usda:173362": {
-   "de": "Rind, Keule (Round), Kugel, Mitte der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, gekocht, gegrillt",
-   "es": "Ternera, pierna (round), babilla, centro de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, cocido, a la parrilla"
+   "de": "Rind, Keule (Round), Kugel, Mitte der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Choice, gegart, gegrillt",
+   "es": "Ternera, pierna (round), babilla, centro de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), categoría Choice, cocinado, a la parrilla"
   },
   "usda:173363": {
    "de": "Rind, Keule (Round), Kugel, Mitte der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, roh",
    "es": "Ternera, pierna (round), babilla, centro de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), categoría Select, crudo"
   },
   "usda:173364": {
-   "de": "Rind, Keule (Round), Unterschale, unteres Stück, Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, pierna (round), contra, contra inferior, filete, magro y grasa, grasa totalmente recortada (0\"), categoría Select, cocido, a la parrilla"
+   "de": "Rind, Keule (Round), Unterschale, unteres Stück, Steak, mager und fett, Fett vollständig getrimmt (0\"), Qualität Select, gegart, gegrillt",
+   "es": "Ternera, pierna (round), contra, contra inferior, filete, magro y grasa, grasa totalmente recortada (0\"), categoría Select, cocinado, a la parrilla"
   },
   "usda:173365": {
    "de": "Rind, Schulter (Chuck), Schulterstück, Schulterfilet, Medaillon, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, roh",
    "es": "Ternera, aguja (chuck), espaldilla, solomillo de espaldilla, medallón, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, crudo"
   },
   "usda:173366": {
-   "de": "Rind, Schulter (Chuck), Schulterstück, Schulterfilet, Medaillon, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, aguja (chuck), espaldilla, solomillo de espaldilla, medallón, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, cocido, a la parrilla"
+   "de": "Rind, Schulter (Chuck), Schulterstück, Schulterfilet, Medaillon, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, gegart, gegrillt",
+   "es": "Ternera, aguja (chuck), espaldilla, solomillo de espaldilla, medallón, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, cocinado, a la parrilla"
   },
   "usda:173367": {
    "de": "Rind, Keule (Round), Kugel, Seite der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, roh",
    "es": "Ternera, pierna (round), babilla, lateral de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, crudo"
   },
   "usda:173368": {
-   "de": "Rind, Schulter (Chuck), Schulterstück, falsches Filet (Top Blade), Steak, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, aguja (chuck), espaldilla, paleta superior (top blade), filete, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, cocido, a la parrilla"
+   "de": "Rind, Schulter (Chuck), Schulterstück, Schaufelstück (Top Blade), Steak, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, gegart, gegrillt",
+   "es": "Ternera, aguja (chuck), espaldilla, paleta superior (top blade), filete, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, cocinado, a la parrilla"
   },
   "usda:173369": {
    "de": "Rind, Keule (Round), Kugel, Mitte der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, roh",
    "es": "Ternera, pierna (round), babilla, centro de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, crudo"
   },
   "usda:173370": {
-   "de": "Rind, Keule (Round), Kugel, Mitte der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, pierna (round), babilla, centro de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, cocido, a la parrilla"
+   "de": "Rind, Keule (Round), Kugel, Mitte der Kugelspitze, Steak, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, gegart, gegrillt",
+   "es": "Ternera, pierna (round), babilla, centro de la punta, filete, magro y grasa, grasa totalmente recortada (0\"), todas las categorías, cocinado, a la parrilla"
   },
   "usda:173371": {
    "de": "Rind, Keule (Round), Unterschale, unteres Stück, Steak, mager und fett, Fett vollständig getrimmt (0\"), alle Qualitätsstufen, roh",
@@ -28448,7 +28448,7 @@
   },
   "usda:173349": {
    "de": "Rindfleisch, Schulter, Schmorbraten oder Steak, ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, roh",
-   "es": "Carne de vacuno, paleta, para asado o filete, sin hueso, magro y grasa, grasa recortada a 0\", todas las categorías, cruda"
+   "es": "Carne de vacuno, paleta, para estofar o filete, sin hueso, magro y grasa, grasa recortada a 0\", todas las categorías, cruda"
   },
   "usda:173350": {
    "de": "Rindfleisch, kurzes Lendenstück, Porterhouse-Steak, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, roh",
@@ -28456,7 +28456,7 @@
   },
   "usda:174011": {
    "de": "Rind, Lende, Roastbeefsteak (Top Loin), ohne Knochen, mit Fettrand, nur mageres Fleisch, Fett auf 1/8\" (3 mm) pariert, alle Qualitätsstufen, roh",
-   "es": "Ternera, lomo, filete de lomo alto (top loin), deshuesado, con borde de grasa, solo parte magra, grasa recortada a 1/8\" (3 mm), todas las calidades, crudo"
+   "es": "Ternera, lomo, filete de lomo bajo (top loin), deshuesado, con borde de grasa, solo parte magra, grasa recortada a 1/8\" (3 mm), todas las calidades, crudo"
   },
   "usda:174012": {
    "de": "Rind, Mischung parierter Einzelhandelsstücke, nur mageres Fleisch, Fett auf 1/8\" (3 mm) pariert, Choice, roh",
@@ -28576,7 +28576,7 @@
   },
   "usda:174041": {
    "de": "Rind, kurze Lende, Roastbeef (Top Loin), Steak, nur mageres Fleisch, Fett auf 1/8\" (3 mm) pariert, Select, roh",
-   "es": "Ternera, lomo corto, lomo alto (top loin), filete, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Select, cruda"
+   "es": "Ternera, lomo corto, lomo bajo (top loin), filete, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Select, cruda"
   },
   "usda:174042": {
    "de": "Rind, Hochrippe, schmales Ende (Rippen 10–12), nur mageres Fleisch, Fett auf 1/8\" (3 mm) pariert, Select, gegart, gegrillt",
@@ -28667,15 +28667,15 @@
    "es": "Carne de vacuno, pierna (round), asado de tapa, deshuesada, parte magra y grasa, grasa recortada a 0\", calidad Choice, cruda"
   },
   "usda:173984": {
-   "de": "Rindfleisch, Keule (Round), Steak aus dem Schwanzstück (Eye of Round), ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitäten, roh",
+   "de": "Rindfleisch, Keule (Round), Steak aus der Schwanzrolle (Eye of Round), ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitäten, roh",
    "es": "Carne de vacuno, pierna (round), filete de redondo, deshuesada, parte magra y grasa, grasa recortada a 0\", todas las calidades, cruda"
   },
   "usda:173985": {
-   "de": "Rindfleisch, Keule (Round), Steak aus dem Schwanzstück (Eye of Round), ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), Qualität Choice, roh",
+   "de": "Rindfleisch, Keule (Round), Steak aus der Schwanzrolle (Eye of Round), ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), Qualität Choice, roh",
    "es": "Carne de vacuno, pierna (round), filete de redondo, deshuesada, parte magra y grasa, grasa recortada a 0\", calidad Choice, cruda"
   },
   "usda:173986": {
-   "de": "Rindfleisch, Keule (Round), Steak aus dem Schwanzstück (Eye of Round), ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), Qualität Select, roh",
+   "de": "Rindfleisch, Keule (Round), Steak aus der Schwanzrolle (Eye of Round), ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), Qualität Select, roh",
    "es": "Carne de vacuno, pierna (round), filete de redondo, deshuesada, parte magra y grasa, grasa recortada a 0\", calidad Select, cruda"
   },
   "usda:173987": {
@@ -28695,7 +28695,7 @@
    "es": "Carne de vacuno, lomo, filete de solomillo, deshuesada, parte magra y grasa, grasa recortada a 0\", calidad Select, cruda"
   },
   "usda:173991": {
-   "de": "Rindfleisch, Lende, Filetbraten, ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitäten, gegart, gebraten im Ofen",
+   "de": "Rindfleisch, Lende, Filetbraten, ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitäten, gegart, im Ofen gebraten",
    "es": "Carne de vacuno, lomo, asado de solomillo, deshuesada, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocinada, asada"
   },
   "usda:173992": {
@@ -28776,15 +28776,15 @@
   },
   "usda:169571": {
    "de": "Rind, Lende, untere Hüfte, Tri-Tip-Braten, nur mageres Fleisch, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, gebraten",
-   "es": "Ternera, lomo, babilla inferior de solomillo, asado tri-tip, solo parte magra, sin grasa (0\"), todas las categorías, cocida, asada"
+   "es": "Carne de vacuno, lomo, parte inferior de la cadera (bottom sirloin), asado tri-tip, solo parte magra, grasa recortada a 0\", todas las calidades, cocinada, asada"
   },
   "usda:169572": {
    "de": "Alkoholisches Getränk, Bier, leicht, BUD LIGHT",
    "es": "Bebida alcohólica, cerveza, light, BUD LIGHT"
   },
   "usda:169573": {
-   "de": "Alkoholisches Getränk, Daiquiri, Konserve",
-   "es": "Bebida alcohólica, daiquiri, en conserva"
+   "de": "Alkoholisches Getränk, Daiquiri, aus der Dose",
+   "es": "Bebida alcohólica, daiquiri, en lata"
   },
   "usda:169574": {
    "de": "Alkoholisches Getränk, Daiquiri, nach Rezept zubereitet",
@@ -28939,7 +28939,7 @@
    "es": "Cordero, lomo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, crudo"
   },
   "usda:172552": {
-   "de": "Lamm, Rippe, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gebraten",
+   "de": "Lamm, Rippe, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gebraten",
    "es": "Cordero, costillar, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, asado"
   },
   "usda:172553": {
@@ -28947,11 +28947,11 @@
    "es": "Cordero, paletilla, entera (brazo y paleta), parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, crudo"
   },
   "usda:172554": {
-   "de": "Lamm, Schulter, ganz (Arm und Blatt), mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, geschmort",
+   "de": "Lamm, Schulter, ganz (Arm und Blatt), mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, geschmort",
    "es": "Cordero, paletilla, entera (brazo y paleta), parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, estofado"
   },
   "usda:172555": {
-   "de": "Lamm, Schulter, ganz (Arm und Blatt), mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gegrillt",
+   "de": "Lamm, Schulter, ganz (Arm und Blatt), mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gegrillt",
    "es": "Cordero, paletilla, entera (brazo y paleta), parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, a la parrilla"
   },
   "usda:172556": {
@@ -28959,15 +28959,15 @@
    "es": "Cordero, paletilla, paleta, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, crudo"
   },
   "usda:172557": {
-   "de": "Lamm, Schulter, Blatt, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, geschmort",
+   "de": "Lamm, Schulter, Blatt, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, geschmort",
    "es": "Cordero, paletilla, paleta, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, estofado"
   },
   "usda:172558": {
-   "de": "Lamm, Schulter, Blatt, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gegrillt",
+   "de": "Lamm, Schulter, Blatt, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gegrillt",
    "es": "Cordero, paletilla, paleta, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, a la parrilla"
   },
   "usda:172559": {
-   "de": "Lamm, Schulter, Blatt, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gebraten",
+   "de": "Lamm, Schulter, Blatt, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gebraten",
    "es": "Cordero, paletilla, paleta, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocido, asado"
   },
   "usda:172560": {
@@ -28975,7 +28975,7 @@
    "es": "Cordero, Nueva Zelanda, importado, congelado, pierna, entera (jarrete y cadera), parte magra y grasa, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172561": {
-   "de": "Lamm, Neuseeland, importiert, tiefgefroren, Keule, ganz (Haxe und Hüfte), mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gebraten",
+   "de": "Lamm, Neuseeland, importiert, tiefgefroren, Keule, ganz (Haxe und Hüfte), mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gegart, gebraten",
    "es": "Cordero, Nueva Zelanda, importado, congelado, pierna, entera (jarrete y cadera), parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocido, asado"
   },
   "usda:172562": {
@@ -28983,7 +28983,7 @@
    "es": "Cordero, Nueva Zelanda, importado, congelado, lomo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172563": {
-   "de": "Lamm, Neuseeland, importiert, tiefgefroren, Lende, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gegrillt",
+   "de": "Lamm, Neuseeland, importiert, tiefgefroren, Lende, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gegart, gegrillt",
    "es": "Cordero, Nueva Zelanda, importado, congelado, lomo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocido, a la parrilla"
   },
   "usda:172564": {
@@ -28999,7 +28999,7 @@
    "es": "Carne de caza, bisonte, espaldilla, solo parte magra, grasa recortada a 0\", crudo"
   },
   "usda:172567": {
-   "de": "Kalb, Brust, nur Fett, gekocht",
+   "de": "Kalb, Brust, nur Fett, gegart",
    "es": "Ternera, pecho, solo grasa, cocida"
   },
   "usda:172568": {
@@ -29007,7 +29007,7 @@
    "es": "Ternera, jarrete (delantero y trasero), parte magra y grasa, cruda"
   },
   "usda:172569": {
-   "de": "Kalb, Haxe (Vorder- und Hinterhaxe), mageres Fleisch und Fett, gekocht, geschmort",
+   "de": "Kalb, Haxe (Vorder- und Hinterhaxe), mageres Fleisch und Fett, gegart, geschmort",
    "es": "Ternera, jarrete (delantero y trasero), parte magra y grasa, cocida, estofada"
   },
   "usda:172570": {
@@ -29015,7 +29015,7 @@
    "es": "Ternera, jarrete (delantero y trasero), solo parte magra, cruda"
   },
   "usda:172571": {
-   "de": "Kalb, Haxe (Vorder- und Hinterhaxe), nur mageres Fleisch, gekocht, geschmort",
+   "de": "Kalb, Haxe (Vorder- und Hinterhaxe), nur mageres Fleisch, gegart, geschmort",
    "es": "Ternera, jarrete (delantero y trasero), solo parte magra, cocida, estofada"
   },
   "usda:172572": {
@@ -29023,7 +29023,7 @@
    "es": "Cordero, australiano, importado, fresco, solo grasa, crudo"
   },
   "usda:172573": {
-   "de": "Lamm, australisch, importiert, frisch, nur Fett, gekocht",
+   "de": "Lamm, australisch, importiert, frisch, nur Fett, gegart",
    "es": "Cordero, australiano, importado, fresco, solo grasa, cocido"
   },
   "usda:172574": {
@@ -29031,7 +29031,7 @@
    "es": "Cordero, australiano, importado, fresco, jarrete delantero, parte magra y grasa, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172575": {
-   "de": "Lamm, australisch, importiert, frisch, Vorderhaxe, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gekocht, geschmort",
+   "de": "Lamm, australisch, importiert, frisch, Vorderhaxe, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gegart, geschmort",
    "es": "Cordero, australiano, importado, fresco, jarrete delantero, parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocido, estofado"
   },
   "usda:172576": {
@@ -29039,7 +29039,7 @@
    "es": "Cordero, australiano, importado, fresco, pierna, entera (jarrete y cadera), solo parte magra, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172577": {
-   "de": "Lamm, australisch, importiert, frisch, Keule, ganz (Haxe und Hüfte), nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gebraten",
+   "de": "Lamm, australisch, importiert, frisch, Keule, ganz (Haxe und Hüfte), nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gegart, gebraten",
    "es": "Cordero, australiano, importado, fresco, pierna, entera (jarrete y cadera), solo parte magra, grasa recortada a 1/8\" (3 mm), cocido, asado"
   },
   "usda:172578": {
@@ -29047,7 +29047,7 @@
    "es": "Cordero, australiano, importado, fresco, pierna, mitad del jarrete, parte magra y grasa, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172579": {
-   "de": "Lamm, australisch, importiert, frisch, Keule, Haxenhälfte, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gebraten",
+   "de": "Lamm, australisch, importiert, frisch, Keule, Haxenhälfte, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gegart, gebraten",
    "es": "Cordero, australiano, importado, fresco, pierna, mitad del jarrete, parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocido, asado"
   },
   "usda:172580": {
@@ -29055,7 +29055,7 @@
    "es": "Cordero, australiano, importado, fresco, pierna, mitad del jarrete, solo parte magra, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172581": {
-   "de": "Lamm, australisch, importiert, frisch, Keule, Hüfthälfte, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gebraten",
+   "de": "Lamm, australisch, importiert, frisch, Keule, Hüfthälfte, ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gegart, gebraten",
    "es": "Cordero, australiano, importado, fresco, pierna, mitad de la cadera, deshuesado, solo parte magra, grasa recortada a 1/8\" (3 mm), cocido, asado"
   },
   "usda:172582": {
@@ -29063,7 +29063,7 @@
    "es": "Cordero, australiano, importado, fresco, pierna, chuletas de cadera, deshuesadas, parte magra y grasa, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172583": {
-   "de": "Lamm, australisch, importiert, frisch, Keule, Hüftkoteletts, ohne Knochen, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gegrillt",
+   "de": "Lamm, australisch, importiert, frisch, Keule, Hüftkoteletts, ohne Knochen, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gegart, gegrillt",
    "es": "Cordero, australiano, importado, fresco, pierna, chuletas de cadera, deshuesadas, parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocido, a la parrilla"
   },
   "usda:172584": {
@@ -29071,7 +29071,7 @@
    "es": "Cordero, australiano, importado, fresco, pierna, chuletas de cadera, deshuesadas, solo parte magra, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172585": {
-   "de": "Lamm, australisch, importiert, frisch, Keule, Mittelscheibe, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gegrillt",
+   "de": "Lamm, australisch, importiert, frisch, Keule, Mittelscheibe, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gegart, gegrillt",
    "es": "Cordero, australiano, importado, fresco, pierna, rodaja central, con hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), cocido, a la parrilla"
   },
   "usda:172586": {
@@ -29079,7 +29079,7 @@
    "es": "Cordero, australiano, importado, fresco, lomo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172587": {
-   "de": "Lamm, australisch, importiert, frisch, Lende, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gegrillt",
+   "de": "Lamm, australisch, importiert, frisch, Lende, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, gegart, gegrillt",
    "es": "Cordero, australiano, importado, fresco, lomo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), cocido, a la parrilla"
   },
   "usda:172588": {
@@ -29087,7 +29087,7 @@
    "es": "Cordero, australiano, importado, fresco, lomo, solo parte magra, grasa recortada a 1/8\" (3 mm), crudo"
   },
   "usda:172589": {
-   "de": "Lamm, australisch, importiert, frisch, Rippenkotelett, French-Cut, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gekocht, gegrillt",
+   "de": "Lamm, australisch, importiert, frisch, Rippenkotelett, French-Cut, mit Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, gegart, gegrillt",
    "es": "Cordero, australiano, importado, fresco, chuleta de costillar, a la francesa, con hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), cocido, a la parrilla"
   },
   "usda:172590": {
@@ -29156,7 +29156,7 @@
   },
   "usda:174666": {
    "de": "Feigen, getrocknet, gedünstet",
-   "es": "Higos, secos, guisados"
+   "es": "Higos, secos, cocidos"
   },
   "usda:174667": {
    "de": "Fruchtcocktail, (Pfirsich, Ananas, Birne, Traube und Kirsche), Konserve, in Wasser, Feststoffe und Flüssigkeit",
@@ -29219,7 +29219,7 @@
    "es": "Zumo de pomelo, blanco, concentrado congelado, sin azúcar, diluido con 3 volúmenes de agua"
   },
   "usda:174682": {
-   "de": "Weintrauben, amerikanischer Typ (lösende Schale), frisch",
+   "de": "Weintrauben, amerikanischer Typ (Schale leicht ablösbar), frisch",
    "es": "Uvas, tipo americano (piel que se desprende), frescas"
   },
   "usda:174683": {
@@ -29243,36 +29243,36 @@
    "es": "Yaca, fresca"
   },
   "usda:174688": {
-   "de": "Rind, Roastbeef-Filet (Top Loin), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, gegrillt",
+   "de": "Rind, Roastbeef-Filet (Top Loin), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gegart, gegrillt",
    "es": "Ternera, filete de lomo alto, sin hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), todas las calidades, cocinado, a la parrilla"
   },
   "usda:174689": {
-   "de": "Rind, Roastbeef-Filet (Top Loin), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gegrillt",
+   "de": "Rind, Roastbeef-Filet (Top Loin), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gegrillt",
    "es": "Ternera, filete de lomo alto, sin hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinado, a la parrilla"
   },
   "usda:174690": {
-   "de": "Rind, Roastbeef-Filet (Top Loin), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gekocht, gegrillt",
+   "de": "Rind, Roastbeef-Filet (Top Loin), ohne Knochen, nur mageres Fleisch, Fett auf 1/8\" (3 mm) getrimmt, Qualität Select, gegart, gegrillt",
    "es": "Ternera, filete de lomo alto, sin hueso, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Select, cocinado, a la parrilla"
   },
   "usda:174771": {
-   "de": "Rind, untere Hüfte (Bottom Sirloin), Tri-Tip-Braten, nur mageres Fleisch, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, gebraten",
-   "es": "Ternera, solomillo inferior (bottom sirloin), asado tri-tip, solo parte magra, grasa recortada a 0\", calidad Choice, cocido, asado"
+   "de": "Rind, untere Hüfte (Bottom Sirloin), Tri-Tip-Braten, nur mageres Fleisch, Fett vollständig entfernt (0\"), Qualität Choice, gegart, gebraten",
+   "es": "Ternera, cadera (bottom sirloin), rabillo de cadera (tri-tip) para asar, solo parte magra, grasa recortada a 0\", calidad Choice, cocinado, asado"
   },
   "usda:174772": {
    "de": "Rind, untere Hüfte (Bottom Sirloin), Tri-Tip-Braten, nur mageres Fleisch, Fett vollständig entfernt (0\"), Qualität Choice, roh",
-   "es": "Ternera, solomillo inferior (bottom sirloin), asado tri-tip, solo parte magra, grasa recortada a 0\", calidad Choice, crudo"
+   "es": "Ternera, cadera (bottom sirloin), rabillo de cadera (tri-tip) para asar, solo parte magra, grasa recortada a 0\", calidad Choice, crudo"
   },
   "usda:174773": {
-   "de": "Rind, untere Hüfte (Bottom Sirloin), Tri-Tip-Braten, nur mageres Fleisch, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gebraten",
-   "es": "Ternera, solomillo inferior (bottom sirloin), asado tri-tip, solo parte magra, grasa recortada a 0\", calidad Select, cocido, asado"
+   "de": "Rind, untere Hüfte (Bottom Sirloin), Tri-Tip-Braten, nur mageres Fleisch, Fett vollständig entfernt (0\"), Qualität Select, gegart, gebraten",
+   "es": "Ternera, cadera (bottom sirloin), rabillo de cadera (tri-tip) para asar, solo parte magra, grasa recortada a 0\", calidad Select, cocinado, asado"
   },
   "usda:174774": {
-   "de": "Rind, Flanke, Steak, nur mageres Fleisch, Fett vollständig entfernt (0\"), alle Qualitäten, gekocht, gegrillt",
-   "es": "Ternera, falda (flank), filete, solo parte magra, grasa recortada a 0\", todas las calidades, cocido, a la parrilla"
+   "de": "Rind, Flanke, Steak, nur mageres Fleisch, Fett vollständig entfernt (0\"), alle Qualitäten, gegart, gegrillt",
+   "es": "Ternera, falda (flank), filete, solo parte magra, grasa recortada a 0\", todas las calidades, cocinado, a la parrilla"
   },
   "usda:174775": {
-   "de": "Rind, Flanke, Steak, nur mageres Fleisch, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, falda (flank), filete, solo parte magra, grasa recortada a 0\", calidad Select, cocido, a la parrilla"
+   "de": "Rind, Flanke, Steak, nur mageres Fleisch, Fett vollständig entfernt (0\"), Qualität Select, gegart, gegrillt",
+   "es": "Ternera, falda (flank), filete, solo parte magra, grasa recortada a 0\", calidad Select, cocinado, a la parrilla"
   },
   "usda:174776": {
    "de": "Rind, Flanke, Steak, nur mageres Fleisch, Fett vollständig entfernt (0\"), alle Qualitäten, roh",
@@ -29291,7 +29291,7 @@
    "es": "Aperitivos, rollitos de golosina, cubiertos de yogur, sabor a fruta, con alto contenido de vitamina C"
   },
   "usda:174780": {
-   "de": "Riegel, MARS SNACKFOOD US, SNICKERS MARATHON, zäher Schokoladen-Erdnuss-Riegel",
+   "de": "Riegel, MARS SNACKFOOD US, SNICKERS MARATHON, weicher Schokoladen-Erdnuss-Riegel",
    "es": "Barrita, MARS SNACKFOOD US, SNICKERS MARATHON, barrita masticable de chocolate y cacahuete"
   },
   "usda:174781": {
@@ -29415,12 +29415,12 @@
    "es": "Bebida alcohólica, whiskey sour, en lata"
   },
   "usda:168631": {
-   "de": "Rind, Lende, Roastbeefsteak (Strip Loin), ohne Knochen, ohne Fettrand, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, lomo, filete de lomo alto (strip loin), deshuesado, sin borde de grasa, parte magra y grasa, grasa recortada totalmente (0\"), calidad Select, cocido, a la parrilla"
+   "de": "Rind, Lende, Roastbeefsteak (Strip Loin), ohne Knochen, ohne Fettrand, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Qualität Select, gegart, gegrillt",
+   "es": "Ternera, lomo, filete de lomo alto (strip loin), deshuesado, sin borde de grasa, parte magra y grasa, grasa recortada totalmente (0\"), calidad Select, cocinado, a la parrilla"
   },
   "usda:168632": {
    "de": "Rind, Lende, Roastbeefsteak (Strip Loin), ohne Knochen, ohne Fettrand, nur Muskelfleisch, Fett vollständig entfernt (0\"), alle Qualitäten, gekocht, gegrillt",
-   "es": "Ternera, lomo, filete de lomo alto (strip loin), deshuesado, sin borde de grasa, solo parte magra, grasa recortada totalmente (0\"), todas las calidades, cocido, a la parrilla"
+   "es": "Ternera, lomo, filete de lomo bajo (strip loin), deshuesado, sin borde de grasa, solo parte magra, grasa recortada totalmente (0\"), todas las calidades, cocido, a la parrilla"
   },
   "usda:168633": {
    "de": "Rind, Hüfte (Top Sirloin), Steak, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gegrillt",
@@ -29484,7 +29484,7 @@
   },
   "usda:168648": {
    "de": "Rind, Rippe, Ribeye, schmales Ende (Rippen 10–12), nur Muskelfleisch, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, costillar, ojo de bife (ribeye), extremo estrecho (costillas 10–12), solo parte magra, grasa recortada totalmente (0\"), calidad Select, cocido, asado al grill"
+   "es": "Ternera, costillar, lomo alto (ribeye), extremo estrecho (costillas 10–12), solo parte magra, grasa recortada totalmente (0\"), calidad Select, cocido, asado al grill"
   },
   "usda:168649": {
    "de": "Rind, Keule (Round), Oberschalensteak (Top Round), ohne Knochen, nur Muskelfleisch, Fett vollständig entfernt (0\"), alle Qualitäten, gekocht, gegrillt",
@@ -29587,7 +29587,7 @@
    "es": "Ternera, aguja (chuck), espaldilla, filetes de espalda superior y central, magro y grasa, grasa recortada a 0\", todas las calidades, cocida, a la parrilla"
   },
   "usda:172134": {
-   "de": "Rind, Schulter (Chuck), Schulterstück, Schulterscherzel (Top Blade), Steak, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, roh",
+   "de": "Rind, Schulter (Chuck), Schulterstück, Schaufelstück (Top Blade), Steak, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, roh",
    "es": "Ternera, aguja (chuck), espaldilla, paleta superior (top blade), filete, magro y grasa, grasa recortada a 0\", todas las calidades, cruda"
   },
   "usda:172135": {
@@ -29632,19 +29632,19 @@
   },
   "usda:172145": {
    "de": "Rind, Hochrippe, Back Ribs, mit Knochen, nur Muskelfleisch, Fett vollständig entfernt (0\"), alle Qualitätsstufen, roh",
-   "es": "Ternera, costillar, costillas traseras, con hueso, solo magro, grasa recortada a 0\", todas las calidades, cruda"
+   "es": "Ternera, costillar, costillas del lomo (back ribs), con hueso, solo magro, grasa recortada a 0\", todas las calidades, cruda"
   },
   "usda:172146": {
    "de": "Rind, Hochrippe, Back Ribs, mit Knochen, nur Muskelfleisch, Fett vollständig entfernt (0\"), Choice, gekocht, geschmort",
-   "es": "Ternera, costillar, costillas traseras, con hueso, solo magro, grasa recortada a 0\", Choice, cocida, estofada"
+   "es": "Ternera, costillar, costillas del lomo (back ribs), con hueso, solo magro, grasa recortada a 0\", Choice, cocida, estofada"
   },
   "usda:172147": {
    "de": "Rind, Hochrippe, Back Ribs, mit Knochen, nur Muskelfleisch, Fett vollständig entfernt (0\"), Choice, roh",
-   "es": "Ternera, costillar, costillas traseras, con hueso, solo magro, grasa recortada a 0\", Choice, cruda"
+   "es": "Ternera, costillar, costillas del lomo (back ribs), con hueso, solo magro, grasa recortada a 0\", Choice, cruda"
   },
   "usda:172148": {
    "de": "Rind, Hochrippe, Back Ribs, mit Knochen, nur Muskelfleisch, Fett vollständig entfernt (0\"), Select, gekocht, geschmort",
-   "es": "Ternera, costillar, costillas traseras, con hueso, solo magro, grasa recortada a 0\", Select, cocida, estofada"
+   "es": "Ternera, costillar, costillas del lomo (back ribs), con hueso, solo magro, grasa recortada a 0\", Select, cocida, estofada"
   },
   "usda:172149": {
    "de": "Rind, Ribeye-Braten, mit Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, Select, gekocht, gebraten",
@@ -29663,24 +29663,24 @@
    "es": "Ternera, lomo alto (ribeye), filete o asado, con hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), Choice, cruda"
   },
   "usda:172153": {
-   "de": "Rind, Ribeye-Braten, ohne Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, gebraten",
-   "es": "Ternera, asado de lomo alto (ribeye), sin hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocida, asada"
+   "de": "Rind, Ribeye-Braten, ohne Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gegart, gebraten",
+   "es": "Ternera, asado de lomo alto (ribeye), sin hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocinada, asada"
   },
   "usda:172154": {
-   "de": "Rind, Ribeye-Braten, ohne Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, Choice, gekocht, gebraten",
-   "es": "Ternera, asado de lomo alto (ribeye), sin hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), Choice, cocida, asada"
+   "de": "Rind, Ribeye-Braten, ohne Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, Choice, gegart, gebraten",
+   "es": "Ternera, asado de lomo alto (ribeye), sin hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), Choice, cocinada, asada"
   },
   "usda:172155": {
-   "de": "Rind, Ribeye-Braten, ohne Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, Select, gekocht, gebraten",
-   "es": "Ternera, asado de lomo alto (ribeye), sin hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), Select, cocida, asada"
+   "de": "Rind, Ribeye-Braten, ohne Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, Select, gegart, gebraten",
+   "es": "Ternera, asado de lomo alto (ribeye), sin hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), Select, cocinada, asada"
   },
   "usda:172156": {
    "de": "Rind, Ribeye, Steak oder Braten, ohne Knochen, mit Fettrand, Muskelfleisch mit Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, roh",
    "es": "Ternera, lomo alto (ribeye), filete o asado, sin hueso, con borde de grasa, magro y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cruda"
   },
   "usda:172157": {
-   "de": "Rind, Bauchlappen-Steak, ohne Knochen, Inside Skirt, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Select, gekocht, gegrillt",
-   "es": "Ternera, filete de falda, sin hueso, entraña interior, magro y grasa, grasa recortada a 0\", Select, cocida, a la parrilla"
+   "de": "Rind, Bauchlappen-Steak, ohne Knochen, Inside Skirt, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Select, gegart, gegrillt",
+   "es": "Ternera, filete de falda, sin hueso, entraña interior, magro y grasa, grasa recortada a 0\", Select, cocinada, a la parrilla"
   },
   "usda:172158": {
    "de": "Rind, Bauchlappen-Steak, ohne Knochen, Inside Skirt, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, roh",
@@ -29695,8 +29695,8 @@
    "es": "Ternera, filete de falda, sin hueso, entraña interior, magro y grasa, grasa recortada a 0\", Select, cruda"
   },
   "usda:172161": {
-   "de": "Rind, Hackfleisch, Fettgehalt nicht angegeben, gekocht",
-   "es": "Ternera, picada, contenido de grasa no especificado, cocida"
+   "de": "Rind, Hackfleisch, Fettgehalt nicht angegeben, gegart",
+   "es": "Ternera, picada, contenido de grasa no especificado, cocinada"
   },
   "usda:172162": {
    "de": "Rind, Bauchlappen-Steak, ohne Knochen, Outside Skirt, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Choice, roh",
@@ -29707,32 +29707,32 @@
    "es": "Ternera, filete de falda, sin hueso, entraña exterior, magro y grasa, grasa recortada a 0\", Select, cruda"
   },
   "usda:172164": {
-   "de": "Rind, Ribeye-Steak, ohne Knochen, ohne Fettrand, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, filete de lomo alto (ribeye), sin hueso, sin borde de grasa, magro y grasa, grasa recortada a 0\", todas las calidades, cocida, a la parrilla"
+   "de": "Rind, Ribeye-Steak, ohne Knochen, ohne Fettrand, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, gegrillt",
+   "es": "Ternera, filete de lomo alto (ribeye), sin hueso, sin borde de grasa, magro y grasa, grasa recortada a 0\", todas las calidades, cocinada, a la parrilla"
   },
   "usda:172165": {
-   "de": "Rind, Ribeye-Steak, ohne Knochen, ohne Fettrand, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Choice, gekocht, gegrillt",
-   "es": "Ternera, filete de lomo alto (ribeye), sin hueso, sin borde de grasa, magro y grasa, grasa recortada a 0\", Choice, cocida, a la parrilla"
+   "de": "Rind, Ribeye-Steak, ohne Knochen, ohne Fettrand, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Choice, gegart, gegrillt",
+   "es": "Ternera, filete de lomo alto (ribeye), sin hueso, sin borde de grasa, magro y grasa, grasa recortada a 0\", Choice, cocinada, a la parrilla"
   },
   "usda:172166": {
-   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, geschmort",
-   "es": "Ternera, costillar, costillas traseras, con hueso, magro y grasa, grasa recortada a 0\", todas las calidades, cocida, estofada"
+   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, geschmort",
+   "es": "Ternera, costillar, costillas traseras, con hueso, magro y grasa, grasa recortada a 0\", todas las calidades, cocinada, estofada"
   },
   "usda:172167": {
-   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Choice, gekocht, geschmort",
-   "es": "Ternera, costillar, costillas traseras, con hueso, magro y grasa, grasa recortada a 0\", Choice, cocida, estofada"
+   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Choice, gegart, geschmort",
+   "es": "Ternera, costillar, costillas traseras, con hueso, magro y grasa, grasa recortada a 0\", Choice, cocinada, estofada"
   },
   "usda:172168": {
-   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Select, gekocht, geschmort",
-   "es": "Ternera, costillar, costillas traseras, con hueso, magro y grasa, grasa recortada a 0\", Select, cocida, estofada"
+   "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), Select, gegart, geschmort",
+   "es": "Ternera, costillar, costillas traseras, con hueso, magro y grasa, grasa recortada a 0\", Select, cocinada, estofada"
   },
   "usda:172169": {
    "de": "Rind, Hochrippe, Back Ribs, mit Knochen, Muskelfleisch mit Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, roh",
    "es": "Ternera, costillar, costillas traseras, con hueso, magro y grasa, grasa recortada a 0\", todas las calidades, cruda"
   },
   "usda:172170": {
-   "de": "Rind, Lende, Tafelspitz-Steak (Picanha), ohne Knochen, nur Muskelfleisch, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, lomo, filete de tapa de cadera (picaña), sin hueso, solo magro, grasa recortada a 1/8\" (3 mm), todas las calidades, cocida, a la parrilla"
+   "de": "Rind, Lende, Tafelspitz-Steak (Picanha), ohne Knochen, nur Muskelfleisch, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gegart, gegrillt",
+   "es": "Ternera, lomo, filete de tapa de cadera (picaña), sin hueso, solo magro, grasa recortada a 1/8\" (3 mm), todas las calidades, cocinada, a la parrilla"
   },
   "usda:174731": {
    "de": "Rind, Neuseeland, importiert, Rippen vorbereitet, roh",
@@ -29864,7 +29864,7 @@
   },
   "usda:174763": {
    "de": "Rind, Hüftsteak (Top Sirloin), Steak, nur mageres Fleisch, Fettauflage 1/8\", Choice, roh",
-   "es": "Ternera, solomillo alto (top sirloin), filete, solo parte magra, grasa recortada a 1/8\", Choice, cruda"
+   "es": "Ternera, cadera (top sirloin), filete, solo parte magra, grasa recortada a 1/8\", Choice, cruda"
   },
   "usda:174764": {
    "de": "Rind, Hochrippe, schmales Ende (Rippen 10-12), nur mageres Fleisch, Fettauflage 1/8\", Choice, gegart, gegrillt",
@@ -29892,7 +29892,7 @@
   },
   "usda:174770": {
    "de": "Rind, untere Hüfte, Tri-Tip-Braten, nur mageres Fleisch, Fettauflage 0\", alle Qualitätsstufen, roh",
-   "es": "Ternera, solomillo bajo, asado tri-tip, solo parte magra, grasa recortada a 0\", todas las categorías, cruda"
+   "es": "Ternera, cadera inferior (bottom sirloin), asado tri-tip, solo parte magra, grasa recortada a 0\", todas las categorías, cruda"
   },
   "usda:173031": {
    "de": "Stachelbeeren, Konserve, in leichtem Sirup, mit Flüssigkeit",
@@ -30067,7 +30067,7 @@
    "es": "Ternera, espaldilla (chuck), asado de paleta, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocida, estofada"
   },
   "usda:168674": {
-   "de": "Rindfleisch, Chuck-Eye-Braten, ohne Knochen, America's Beef Roast, nur mageres Fleisch, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, gebraten im Ofen",
+   "de": "Rindfleisch, Chuck-Eye-Braten, ohne Knochen, America's Beef Roast, nur mageres Fleisch, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, im Ofen gebraten",
    "es": "Ternera, asado de ojo de chuck, sin hueso, America's Beef Roast, solo parte magra, grasa totalmente recortada (0\"), todas las calidades, cocida, asada al horno"
   },
   "usda:168675": {
@@ -30139,8 +30139,8 @@
    "es": "Ternera, costillar, extremo fino (costillas 10–12), parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocido, a la parrilla"
   },
   "usda:168692": {
-   "de": "Rindfleisch, Schulter-Top-Blade-Steak, ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, filete de paleta superior (top blade), sin hueso, parte magra y grasa, grasa totalmente recortada (0\"), calidad Select, cocido, a la parrilla"
+   "de": "Rindfleisch, Schulter-Top-Blade-Steak, ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), Qualität Select, gegart, gegrillt",
+   "es": "Ternera, filete de paleta superior (top blade), sin hueso, parte magra y grasa, grasa totalmente recortada (0\"), calidad Select, cocinado, a la parrilla"
   },
   "usda:168693": {
    "de": "Rindfleisch, Schulter-Top-Blade-Steak, ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, roh",
@@ -30151,24 +30151,24 @@
    "es": "Ternera, pierna (round), corte completo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cruda"
   },
   "usda:168695": {
-   "de": "Rindfleisch, Keule (Round), ganzer Zuschnitt, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gegrillt",
-   "es": "Ternera, pierna (round), corte completo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocida, a la parrilla"
+   "de": "Rindfleisch, Keule (Round), ganzer Zuschnitt, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gegrillt",
+   "es": "Ternera, pierna (round), corte completo, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinada, a la parrilla"
   },
   "usda:168696": {
-   "de": "Rindfleisch, Keule (Round), Unterschale, Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gekocht, im Ofen gebraten",
-   "es": "Ternera, pierna (round), contra, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocida, asada al horno"
+   "de": "Rindfleisch, Keule (Round), Unterschale, Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, gegart, im Ofen gebraten",
+   "es": "Ternera, pierna (round), contra, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), todas las calidades, cocinada, asada al horno"
   },
   "usda:168697": {
    "de": "Rindfleisch, Keule (Round), Unterschale, Steak, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, roh",
    "es": "Ternera, pierna (round), contra, filete, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cruda"
   },
   "usda:168698": {
-   "de": "Rindfleisch, Keule (Round), Unterschale, Steak, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, geschmort",
-   "es": "Ternera, pierna (round), contra, filete, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocida, estofada"
+   "de": "Rindfleisch, Keule (Round), Unterschale, Steak, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, geschmort",
+   "es": "Ternera, pierna (round), contra, filete, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinada, estofada"
   },
   "usda:168699": {
-   "de": "Rindfleisch, Keule (Round), Unterschale, Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, im Ofen gebraten",
-   "es": "Ternera, pierna (round), contra, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocida, asada al horno"
+   "de": "Rindfleisch, Keule (Round), Unterschale, Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, im Ofen gebraten",
+   "es": "Ternera, pierna (round), contra, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinada, asada al horno"
   },
   "usda:168700": {
    "de": "Rindfleisch, Keule (Round), Unterschale, Steak, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Select, roh",
@@ -30179,40 +30179,40 @@
    "es": "Ternera, pierna (round), redondo, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cruda"
   },
   "usda:168702": {
-   "de": "Rindfleisch, Keule (Round), Rolle (Eye of Round), Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, im Ofen gebraten",
-   "es": "Ternera, pierna (round), redondo, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocida, asada al horno"
+   "de": "Rindfleisch, Keule (Round), Rolle (Eye of Round), Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, im Ofen gebraten",
+   "es": "Ternera, pierna (round), redondo, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinada, asada al horno"
   },
   "usda:168703": {
    "de": "Rindfleisch, Keule (Round), Rolle (Eye of Round), Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Select, roh",
    "es": "Ternera, pierna (round), redondo, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cruda"
   },
   "usda:168704": {
-   "de": "Rindfleisch, Keule (Round), Rolle (Eye of Round), Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Select, gekocht, im Ofen gebraten",
-   "es": "Ternera, pierna (round), redondo, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocida, asada al horno"
+   "de": "Rindfleisch, Keule (Round), Rolle (Eye of Round), Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Select, gegart, im Ofen gebraten",
+   "es": "Ternera, pierna (round), redondo, asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocinada, asada al horno"
   },
   "usda:168705": {
    "de": "Rindfleisch, Keule (Round), Kugel (Tip Round), mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Select, roh",
    "es": "Ternera, pierna (round), babilla (tip round), parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cruda"
   },
   "usda:168706": {
-   "de": "Rindfleisch, Keule (Round), Kugel (Tip Round), Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Select, gekocht, im Ofen gebraten",
-   "es": "Ternera, pierna (round), babilla (tip round), asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocida, asada al horno"
+   "de": "Rindfleisch, Keule (Round), Kugel (Tip Round), Braten, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Select, gegart, im Ofen gebraten",
+   "es": "Ternera, pierna (round), babilla (tip round), asado, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Select, cocinada, asada al horno"
   },
   "usda:168707": {
    "de": "Rindfleisch, Schulter-Top-Blade-Steak, ohne Knochen, mageres Fleisch und Fett, Fett vollständig entfernt (0\"), Qualität Choice, roh",
    "es": "Ternera, filete de paleta superior (top blade), sin hueso, parte magra y grasa, grasa totalmente recortada (0\"), calidad Choice, crudo"
   },
   "usda:168708": {
-   "de": "Rindfleisch, Keule (Round), Oberschale, nur mageres Fleisch, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, in der Pfanne gebraten",
-   "es": "Ternera, pierna (round), tapa, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Choice, cocida, frita en sartén"
+   "de": "Rindfleisch, Keule (Round), Oberschale, nur mageres Fleisch, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, in der Pfanne gebraten",
+   "es": "Ternera, pierna (round), tapa, solo parte magra, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinada, frita en sartén"
   },
   "usda:168709": {
-   "de": "Rindfleisch, Keule (Round), Oberschale, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, geschmort",
-   "es": "Ternera, pierna (round), tapa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocida, estofada"
+   "de": "Rindfleisch, Keule (Round), Oberschale, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, geschmort",
+   "es": "Ternera, pierna (round), tapa, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinada, estofada"
   },
   "usda:168710": {
-   "de": "Rindfleisch, Keule (Round), Oberschale, Steak, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gekocht, gegrillt",
-   "es": "Ternera, pierna (round), tapa, filete, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocida, a la parrilla"
+   "de": "Rindfleisch, Keule (Round), Oberschale, Steak, mageres Fleisch und Fett, Fettauflage auf 1/8\" (3 mm) getrimmt, Qualität Choice, gegart, gegrillt",
+   "es": "Ternera, pierna (round), tapa, filete, parte magra y grasa, grasa recortada a 1/8\" (3 mm), calidad Choice, cocinada, a la parrilla"
   },
   "usda:171751": {
    "de": "Rind, Lende, Roastbeef-Steak (Strip Loin), ohne Knochen, ohne Fettrand, Fleisch und Fett, Fett auf 0\" pariert, Qualität Choice, roh",
@@ -30375,7 +30375,7 @@
    "es": "Ternera, picada, 95 % carne magra / 5 % grasa, cruda"
   },
   "usda:169491": {
-   "de": "Rind, Schulter (Chuck), Schmorbraten aus der Schulter, mager und fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, roh",
+   "de": "Rind, Schulter (Chuck), Schmorbraten aus der Schulter, mageres Fleisch und Fett, Fett auf 1/8\" (3 mm) getrimmt, alle Qualitätsstufen, roh",
    "es": "Ternera, aguja (chuck), asado de paletilla para guisar, magro y grasa, grasa recortada a 1/8\" (3 mm), todos los grados, crudo"
   },
   "usda:169492": {
@@ -30548,7 +30548,7 @@
   },
   "usda:174094": {
    "de": "Brötchen, Hamburger, Vollkorn hell, mit Calcium angereichert",
-   "es": "Panecillos, hamburguesa, integral blanco, enriquecido con calcio"
+   "es": "Panecillos, de hamburguesa, integrales blancos, enriquecidos con calcio"
   },
   "usda:174095": {
    "de": "Kekse, Sandwich mit Schokoladenstückchen, mit Cremefüllung",
