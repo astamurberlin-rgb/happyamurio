@@ -329,7 +329,7 @@ NAMES_SCHEMA = schema({"id": {"type": "string"}, "en": {"type": "string"}, "de":
                       ["id"], "items")
 
 
-def libs(only=None, stage="db-names", size=100, max_tokens=10000):
+def libs(only=None, stage="db-names", size=100, max_tokens=10000, rows_only=False):
     m = json.loads(subprocess.run(["git", "show", "origin/meal-libraries:manifest.json"], capture_output=True, check=True).stdout)["libraries"]
 
     def load(k):
@@ -371,6 +371,8 @@ def libs(only=None, stage="db-names", size=100, max_tokens=10000):
         rows.append(("uzbek", f["id"], "ru", f.get("names") or {"ru": f["n"]}))
     for f in d["ingredientCatalog"]["foods"]:
         rows.append(("uzbek-ingredients", f["id"], "ru" if f["names"].get("ru") else "en", f["names"]))
+    if rows_only:
+        return rows
     items = []
     for cat, fid, src, names in rows:
         names = {l: v for l, v in (names or {}).items() if isinstance(v, str) and v.strip()}
@@ -488,10 +490,98 @@ def cooking_retry():
     print(len(todo), "ответов заново")
     return [write("cooking", "cooking-2", reqs)]
 
+# ── H. проверка названий баз второй моделью (08.12.2026): Fable 5.2 читает добавленные переводы рядом с исходными названиями ──
+NAMES_REVIEW_RULES = ("You review translations of food names in nutrition databases for the Happy Meal food diary. Each item has src — the "
+    "names the database already had (the original language and any existing translations) — and new — names another model added in "
+    "English, German, Spanish or Russian. Check every new name against src: same food, same state (raw, cooked, fried, dried, canned…), "
+    "same part and fat level, brand names kept as they are, natural wording a shopper or cook in that country would recognise, the "
+    "target language's usual word order and capitalisation (German nouns capitalised, Spanish of Spain), no words left in another "
+    "language except brands. Return only the names that are wrong or clearly worse than they should be, each with the corrected text "
+    "and a few words why. Return an empty list when everything is fine. Do not rewrite names that are acceptable.")
+NAMES_REVIEW_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["changes"], "properties": {"changes": {"type": "array",
+    "items": {"type": "object", "additionalProperties": False, "required": ["id", "lang", "text", "why"], "properties": {
+        "id": {"type": "string"}, "lang": {"type": "string", "enum": ["en", "de", "es", "ru"]}, "text": {"type": "string"}, "why": {"type": "string"}}}}}}
+
+
+def names_review():
+    src = {(c, str(i)): {l: v for l, v in (n or {}).items() if isinstance(v, str) and v.strip()} for c, i, _, n in libs(rows_only=True)}
+    items = []
+    for f in sorted(os.listdir(f"{OUT}/db-names")):
+        if not f.endswith(".names.json"):
+            continue
+        cat = f.split(".")[0]
+        for fid, new in json.load(open(f"{OUT}/db-names/{f}", encoding="utf-8"))["names"].items():
+            items.append({"cat": cat, "key": fid, "src": src.get((cat, fid), {}), "new": new})
+    reqs, mp = [], {}
+    for n, ch in enumerate(chunks(items, 120, 9000)):
+        payload = []
+        for j, x in enumerate(ch):
+            payload.append({"id": f"n{j + 1}", "src": x["src"], "new": x["new"]})
+            mp[f"v{n + 1:03d}:n{j + 1}"] = [x["cat"], x["key"]]
+        reqs.append(req(f"v{n + 1:03d}", FABLE, NAMES_REVIEW_RULES, "Items (JSON: id, src, new):\n\n" + lines(payload),
+                        NAMES_REVIEW_SCHEMA, 4500, cache=True, effort="medium"))
+    os.makedirs(f"{OUT}/db-names-review", exist_ok=True)
+    json.dump(mp, open(f"{OUT}/db-names-review/map.json", "w", encoding="utf-8"), ensure_ascii=False)
+    print(len(items), "названий,", len(reqs), "запросов")
+    return [write("db-names-review", "db-names-review", reqs)]
+
+
+# ── I. меры (08.12.2026): бытовые меры со всеми формами числа и подписи мер USDA на DE и ES ──
+MEASURE_RULES = ("You translate food measures for the Happy Meal food diary into English, German and Spanish (Spain). "
+    "Kind 'household': a Russian household measure word (with its Russian forms); give for each language the singular and the plural "
+    "form a diary would show after a number (\"1 glass\" / \"2 glasses\", \"1 Glas\" / \"2 Gläser\", \"1 vaso\" / \"2 vasos\") and, "
+    "if the language normally abbreviates it (tbsp, EL, cda.), the abbreviation; the same measure in every language must hold the same amount, "
+    "so a Russian 'стакан' (250 ml glass) is a glass, not a cup. Kind 'usda': an English USDA portion description (for example "
+    "\"cup, chopped\", \"slice (1 oz)\", \"medium (2-1/4\\\" dia)\"); translate it into German and Spanish keeping numbers, units in "
+    "brackets and brand names exactly; a US cup stays a US cup (\"Tasse (US)\", \"taza (EE. UU.)\"). Keep it short like a button label.")
+MEASURE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["items"], "properties": {"items": {"type": "array", "items": {
+    "type": "object", "additionalProperties": False, "required": ["id", "en", "de", "es"], "properties": {"id": {"type": "string"},
+        "en": {"type": "object", "additionalProperties": False, "required": ["one", "other", "abbr"], "properties": {"one": {"type": "string"}, "other": {"type": "string"}, "abbr": {"type": "string"}}},
+        "de": {"type": "object", "additionalProperties": False, "required": ["one", "other", "abbr"], "properties": {"one": {"type": "string"}, "other": {"type": "string"}, "abbr": {"type": "string"}}},
+        "es": {"type": "object", "additionalProperties": False, "required": ["one", "other", "abbr"], "properties": {"one": {"type": "string"}, "other": {"type": "string"}, "abbr": {"type": "string"}}}}}}}}
+
+
+def measures():
+    s = open(os.path.expanduser("/home/claude/wt-lang/meal-34/bot/household-ru.js"), encoding="utf-8").read()
+    h = json.loads(s[s.index("{"):s.rindex("}") + 1])
+    words = {}
+    for m in h.get("measures", []):
+        if m.get("unit"):
+            words.setdefault(m["unit"], set()).update(m.get("forms", []))
+    for u, forms in (h.get("unit_forms") or {}).items():
+        words.setdefault(u, set()).update(forms)
+    for x in (h.get("usual_measures") or []) + (h.get("food_measures") or []):
+        if isinstance(x, dict) and x.get("unit"):
+            words.setdefault(x["unit"], set())
+    for w in ("г", "кг", "мл", "л", "шт", "ст. л.", "ч. л.", "порция", "кусок", "ломтик", "стакан", "чашка", "тарелка", "щепотка"):
+        words.setdefault(w, set())
+    m = json.loads(subprocess.run(["git", "show", "origin/meal-libraries:manifest.json"], capture_output=True, check=True).stdout)["libraries"]
+    path = "data/" + m["usda"]["url"].split("/data/")[-1]
+    raw = subprocess.run(["git", "show", "origin/meal-libraries:" + path], capture_output=True, check=True).stdout
+    d = json.loads(gzip.decompress(raw) if path.endswith(".gz") else raw)
+    mods = sorted({(p.get("modifier") or "").strip() for f in d["foods"] for p in f.get("portions", []) if (p.get("modifier") or "").strip()})
+    items = [{"kind": "household", "key": w, "ru_forms": sorted(f)} for w, f in sorted(words.items())] + \
+            [{"kind": "usda", "key": x} for x in mods]
+    reqs, mp = [], {}
+    for n, ch in enumerate(chunks(items, 60, 4000)):
+        payload = []
+        for j, x in enumerate(ch):
+            payload.append({"id": f"m{j + 1}", "kind": x["kind"], ("ru" if x["kind"] == "household" else "en"): x["key"],
+                            **({"ru_forms": x["ru_forms"]} if x.get("ru_forms") else {})})
+            mp[f"u{n + 1:03d}:m{j + 1}"] = [x["kind"], x["key"]]
+        reqs.append(req(f"u{n + 1:03d}", OPUS, MEASURE_RULES, "Items (JSON). For kind 'usda' put the English text into en.one and en.other, leave abbr empty; for German and Spanish put the label into one and other.\n\n" + lines(payload),
+                        MEASURE_SCHEMA, 16000, cache=True))
+    os.makedirs(f"{OUT}/measures", exist_ok=True)
+    json.dump(mp, open(f"{OUT}/measures/map.json", "w", encoding="utf-8"), ensure_ascii=False)
+    print(len(words), "бытовых мер,", len(mods), "подписей USDA,", len(reqs), "запросов")
+    return [write("measures", "measures", reqs)]
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what == "all":   # первая волна; редактура перевода (дороже, Fable) — второй волной, когда виден расход первой
         stages = ru_audit() + bot_cases() + store() + technique() + libs()
+    elif what == "names-measures":   # 08.12.2026: проверка названий баз (Fable 5.2) и перевод мер (Opus 5.5)
+        stages = names_review() + measures()
     elif what == "review2":   # проверка перевода заново по словарю (07.12.2026): другая модель — Fable 5.2
         stages = tr_review("tr-review-2")
     elif what == "review":

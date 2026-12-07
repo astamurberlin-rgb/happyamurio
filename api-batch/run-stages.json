@@ -1,8 +1,12 @@
 {
  "stages": [
   {
-   "stage": "tr-review-2",
-   "requests": "api-batch/tr-review-2/tr-review-2.requests.jsonl"
+   "stage": "db-names-review",
+   "requests": "api-batch/db-names-review/db-names-review.requests.jsonl"
+  },
+  {
+   "stage": "measures",
+   "requests": "api-batch/measures/measures.requests.jsonl"
   }
  ]
 }
