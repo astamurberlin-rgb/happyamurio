@@ -108,6 +108,8 @@
 .wf-plan-text b{font-size:16px;font-weight:700;line-height:1.25}
 .wf-plan-text small{font-size:14px;font-weight:400;color:var(--happy-muted);line-height:1.35}
 .wf-plan-card.is-open .wf-plan-head{border-bottom:1px solid var(--happy-row-divider)}
+/* Раскрытая карточка: строку «1 подход · 2:00» под названием не показываем — подходы видны ниже (Астамур 06.12.2026). Свёрнутая (режим «Изменить порядок») её сохраняет. */
+.wf-plan-card.is-open .wf-plan-text small{display:none}
 .wf-plan-kill{position:absolute;top:0;right:0;bottom:0;width:var(--wf-kill-w,110px);border:0;border-radius:var(--happy-radius-pill) 0 0 var(--happy-radius-pill);background:var(--happy-danger);color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600}
 .wf-plan-more,.wf-plan-handle{flex:none;width:var(--happy-size-pill);height:var(--happy-size-pill);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink)}
 .wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
@@ -467,3 +469,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* §27 Просмотр листа: подходы только для чтения (Астамур 04.12.2026) */
 .wf-plan-body.wf-plan-view *{pointer-events:none!important;-webkit-user-select:none;user-select:none}
 .wf-plan-body.wf-plan-view input{caret-color:transparent}
+
+/* Лист тренировки — отступы по дизайн-системе (Астамур 06.12.2026): от шапки (значок и название) до «Упражнения» — 14, как содержимое листа без подзаголовка;
+   строка «Упражнения / Редактировать» высотой с текст (нажимаемая зона «Редактировать» 44 остаётся — выходит за строку); до первой карточки — 10, как между карточками Sport. */
+.wf-detail-heading:has(~.wf-plan){margin-bottom:var(--happy-space-sheet-title)}
+.wf-plan>.wf-plan-title{margin:0;min-height:0;align-items:center}
+.wf-plan>.wf-plan-title .wf-plan-edit{margin-block:calc((var(--happy-type-section-title-size) * 1.25 - var(--happy-size-pill)) / 2)}

@@ -50,20 +50,26 @@ async function deriveKey(password,uid){
  return {raw,key:await importKey(raw)};
 }
 
-/* Generate before the transaction; read-or-insert inside one transaction even across tabs. */
-async function deviceWrappingKey(factory, app){
- if(!factory)throw fail('storage','Для сохранения входа нужно разрешить хранилище браузера');
- const candidate=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+/* A readwrite transaction orders all credential writes with logout, even in separate
+   browser processes. The logout counter contains no secret and survives an empty cell.
+   Callbacks are synchronous: network and Web Crypto work happens outside the transaction. */
+function deviceState(factory,cell,visit){
  return new Promise((resolve,reject)=>{
   const open=factory.open('happy-account-device',1);
   open.onupgradeneeded=()=>open.result.createObjectStore('keys');
   open.onerror=()=>reject(open.error);
   open.onsuccess=()=>{
    const db=open.result,tx=db.transaction('keys','readwrite'),store=tx.objectStore('keys');
-   const get=store.get(app);let chosen;
-   get.onsuccess=()=>{chosen=get.result||candidate;if(!get.result)store.add(chosen,app)};
-   tx.oncomplete=()=>{db.close();resolve(chosen)};
-   tx.onabort=()=>{db.close();reject(tx.error||fail('storage','Не удалось сохранить ключ на устройстве'))};
+   const marker=cell+':logout',counter=store.get(marker),key=store.get(cell);
+   let result,error;
+   key.onsuccess=()=>{
+    const logout=counter.result||0;
+    try{result=visit({logout,key:key.result,put:k=>store.put(k,cell),
+     clear(next){store.delete(cell);store.put(next,marker)}})}
+    catch(e){error=e;tx.abort()}
+   };
+   tx.oncomplete=()=>{db.close();resolve(result)};
+   tx.onabort=()=>{db.close();reject(error||tx.error||fail('storage','Не удалось сохранить вход на устройстве'))};
   };
  });
 }
@@ -84,23 +90,47 @@ function create(options){
  const removalKey=uid=>removalPrefix+uid;
  const deletionConfirmed=uid=>['cleanup','done'].includes(storage.getItem(removalKey(uid)));
  let deletionRun=null;
- const deviceKeys=new Map();
- function wrappingKey(app){
-  if(!deviceKeys.has(app)){
-   const promise=Promise.resolve().then(()=>o.deviceKey?o.deviceKey(app):deviceWrappingKey(o.indexedDB||root.indexedDB,cellOf(app)));
-   deviceKeys.set(app,promise);promise.catch(()=>deviceKeys.delete(app));
-  }
-  return deviceKeys.get(app);
+ // A legacy password session can be closed even when IndexedDB is unavailable.
+ // Keep just the logout count until the device key can be removed.
+ function withoutKeyStore(app,visit){
+  const cell=cellOf(app),marker=cell+':logout';
+  const run=()=>visit({logout:Number(storage.getItem(marker))||0,key:null,
+   put(){throw fail('storage','Для сохранения ключа нужно разрешить хранилище браузера')},
+   clear(next){storage.setItem(marker,String(next))}});
+  return locks?locks.request(cell+'-write',run):Promise.resolve().then(run);
  }
+ async function device(app,visit){
+  const factory=o.indexedDB||root.indexedDB,cell=cellOf(app),marker=cell+':logout';
+  if(!o.deviceState&&!factory)return withoutKeyStore(app,visit);
+  let pending;
+  function apply(slot){
+   pending=storage.getItem(marker);
+   const logout=Number(pending)||0;
+   if(logout>slot.logout){slot.clear(logout);slot.logout=logout;slot.key=null}
+   return visit(slot);
+  }
+  const result=o.deviceState?await o.deviceState(app,apply):await deviceState(factory,cell,apply);
+  if(pending&&storage.getItem(marker)===pending)storage.removeItem(marker);
+  return result;
+ }
+ const local=visit=>device(o.app,visit);
+ const logoutCount=()=>local(slot=>slot.logout);
+ function checkLogout(slot,owner){if(slot.logout!==(owner.logoutCount||0))throw changed()}
  const binding=(app,uid,legacy)=>utf(JSON.stringify(['happy-account',url,app,uid,2,legacy||'']));
- async function wrap(uid,raw,app=o.app,legacy){
+ async function wrap(owner,raw,app=o.app,legacy){
+  const candidate=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+  const wrapping=await device(app,slot=>{
+   checkLogout(slot,owner);
+   if(slot.key)return slot.key;
+   slot.put(candidate);return candidate;
+  });
   const iv=crypto.getRandomValues(new Uint8Array(12));
-  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:binding(app,uid,legacy)},await wrappingKey(app),unb64(raw));
+  const data=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:binding(app,owner.uid,legacy)},wrapping,unb64(raw));
   return b64(iv)+'.'+b64(new Uint8Array(data));
  }
  async function unwrap(uid,k,legacy){
-  const [iv,data]=k.split('.');
-  return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv),additionalData:binding(o.app,uid,legacy)},await wrappingKey(o.app),unb64(data));
+  const [iv,data]=k.split('.'),wrapping=await local(slot=>slot.key);
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(iv),additionalData:binding(o.app,uid,legacy)},wrapping,unb64(data));
  }
  async function cachedKey(s,k){
   if((s.keyVersion||1)===1)return importKey(k);
@@ -111,8 +141,8 @@ function create(options){
  const locks=o.locks||(root.navigator&&root.navigator.locks)||null;
  const exclusive=fn=>locks?locks.request(CELL+'-refresh',fn):fn();
  const parse=raw=>{try{const a=JSON.parse(raw||'null');return a&&a.s&&typeof a.s.uid==='string'&&a.s.uid&&typeof a.k==='string'&&a.k?a:null}catch(e){return null}};
- const identity=a=>a?a.s.uid+'|'+a.k:'';
- const mine=()=>session?session.uid+'|'+kraw:'';
+ const identity=a=>a?[a.s.uid,a.s.loginId||'',a.k].join('|'):'';
+ const mine=()=>session?identity({s:session,k:kraw}):'';
  const disk=()=>parse(storage.getItem(CELL));
  const offerCell=app=>cellOf(app)+':key-upgrade';
  // A second app may already be signed in and later reopen offline. Its offer
@@ -120,15 +150,16 @@ function create(options){
  // No session or tokens are copied between apps.
  async function offerToSignedInApps(uid,legacy,raw,previous){
   if(!legacy&&!previous)return;
-  const recipients=[];
-  for(const app of APPS){
-   const a=parse(storage.getItem(cellOf(app)));
-   if(a?.s.uid===uid&&(a.s.keyVersion||1)===1&&(a.k===legacy||a.k===previous))recipients.push([app,a.k]);
-  }
-  if(!recipients.some(([app])=>app!==o.app))return;
-  const offers=await Promise.all(recipients.map(async ([app,k])=>[app,await wrap(uid,raw,app,k)]));
-  if(deletionConfirmed(uid))return;
-  for(const [app,k] of offers)storage.setItem(offerCell(app),JSON.stringify({uid,k}));
+  await Promise.all(APPS.filter(app=>app!==o.app).map(async app=>{
+   const cell=cellOf(app),a=parse(storage.getItem(cell));
+   if(!a||a.s.uid!==uid||(a.s.keyVersion||1)!==1||(a.k!==legacy&&a.k!==previous))return;
+   let k;
+   try{k=await wrap(a.s,raw,app,a.k)}catch(e){if(e.code==='account')return;throw e}
+   await device(app,slot=>{
+    if(slot.logout===(a.s.logoutCount||0)&&!deletionConfirmed(uid)&&identity(parse(storage.getItem(cell)))===identity(a))
+     storage.setItem(offerCell(app),JSON.stringify({uid,k}));
+   });
+  }));
  }
  async function acceptOffer(){
   if(!session||session.keyVersion===2)return false;
@@ -137,32 +168,39 @@ function create(options){
   if(offer.uid!==session.uid)return false;
   let raw;
   try{raw=b64(new Uint8Array(await unwrap(session.uid,offer.k,kraw)))}catch(e){return false}
-  guard(who);const stored=await wrap(session.uid,raw),cipher=await importKey(raw);guard(who);
-  commit({...session,keyVersion:2,migrating:false},stored,cipher);return true;
+  await commit(()=>({...guard(who),keyVersion:2,migrating:false}),raw);return true;
  }
  function emit(){for(const fn of [...listeners]){try{fn(current())}catch(e){}}}
  function current(){return session?{uid:session.uid,email:session.email||'',name:session.name||'',
   keyVersion:session.keyVersion||1,migrating:!!session.migrating,google:!!session.google}:null}
 
- function persist(next,raw){
-  if(next&&deletionConfirmed(next.uid))throw fail('deleted','Этот аккаунт уже удалён.');
-  if(next){const text=JSON.stringify({s:next,k:raw});storage.setItem(CELL,text);if(storage.getItem(CELL)!==text)throw fail('storage','Не удалось сохранить вход на устройстве')}
-  else storage.removeItem(CELL);
+ function persist(slot,next,raw){
+  checkLogout(slot,next);
+  if(deletionConfirmed(next.uid))throw fail('deleted','Этот аккаунт уже удалён.');
+  const text=JSON.stringify({s:next,k:raw});storage.setItem(CELL,text);
+  if(storage.getItem(CELL)!==text)throw fail('storage','Не удалось сохранить вход на устройстве');
  }
  /* Принять то, что лежит в ячейке: при запуске и когда вход поменяло другое окно или приложение. */
  async function adopt(){
   const mark=++generation,before=mine();
-  let a=disk();
-  if(a&&deletionConfirmed(a.s.uid)){storage.removeItem(CELL);a=null}
+  const {a,logout}=await local(slot=>{
+   let a=disk();
+   if(a&&(deletionConfirmed(a.s.uid)||slot.logout!==(a.s.logoutCount||0))){storage.removeItem(CELL);a=null}
+   return {a,logout:slot.logout};
+  });
+  if(stopped||mark!==generation)return;
   if(!a){session=null;kraw=null;key=null}
   else if(identity(a)===before)session=a.s;                       // тот же вход, свежий токен
   else{
    let k;
    try{k=await cachedKey(a.s,a.k)}
    catch(e){if(mark===generation){session=null;kraw=null;key=null;if(before)emit()}throw e}
-   if(mark!==generation)return;session=a.s;kraw=a.k;key=k;
+   if(mark!==generation||stopped)return;
+   const latest=disk();if(identity(latest)!==identity(a))return adopt();
+   session=latest.s;kraw=a.k;key=k;
   }
-  if(session&&readRecovery())await cancelRecovery();
+  const pending=readRecovery();
+  if(pending&&(session||logout!==(pending.s.logoutCount||0)))await cancelRecovery();
   if(mine()!==before)emit();
  }
  async function auth(path,body,token,method){
@@ -210,57 +248,86 @@ function create(options){
   return j;
  }
  function changed(){return fail('account','Вход изменился. Повтори.')}
- function commit(next,stored,cipher){
-  if(next.keyVersion===2)delete next.migrationKey;
-  persist(next,stored);session=next;kraw=stored;key=cipher;
-  if(next.keyVersion===2)storage.removeItem(offerCell(o.app));
-  emit();
+ // nextSession validates the owner again after crypto, inside the transaction that saves the cell.
+ async function commit(nextSession,raw){
+  const next=nextSession(),cipher=await importKey(raw);
+  const stored=next.keyVersion===2?await wrap(next,raw):raw;
+  await local(slot=>{
+   const fresh=nextSession();
+   if(fresh.keyVersion===2)delete fresh.migrationKey;
+   persist(slot,fresh,stored);session=fresh;kraw=stored;key=cipher;
+   if(fresh.keyVersion===2)storage.removeItem(offerCell(o.app));
+  });
+  emit();return cipher;
  }
- async function enter(j,password,expectedUid,mark,previous,signal){
+ async function update(who,edit,notify=true){
+  const saved=await local(slot=>{
+   const next=edit(guard(who));
+   if(!next)return false;
+   persist(slot,next,kraw);session=next;return true;
+  });
+  if(saved&&notify)emit();
+ }
+ async function enter(j,password,expectedUid,mark,previous,logout,signal){
   if(signal?.aborted)throw changed();
   if(!j||!j.access_token)return 'confirm';
-  const next=sessionFrom(j);
+  const next=sessionFrom(j);next.logoutCount=logout;next.loginId=base64url(crypto.getRandomValues(new Uint8Array(16)));
   if(!next.uid||!next.rt||(expectedUid&&next.uid!==expectedUid))throw changed();
   const state=await broker('open',next.at);
   if(signal?.aborted)throw changed();
-  let stored,cipher;
+  let raw;
   if(state.state==='active'){
    const cached=disk();
    const legacy=cached?.s.uid===next.uid&&(cached.s.keyVersion||1)===1?cached.k:null;
    await offerToSignedInApps(next.uid,legacy,state.key);
-   next.keyVersion=2;stored=await wrap(next.uid,state.key);cipher=await importKey(state.key);
+   next.keyVersion=2;raw=state.key;
   }else{
    const saved=disk();
    if(saved&&saved.s.uid===next.uid&&(saved.s.keyVersion||1)===1){
-    stored=saved.k;if(saved.s.migrationKey)next.migrationKey=saved.s.migrationKey;
-   }else if(password)stored=(await deriveKey(password,next.uid)).raw;
-   if(!stored){
-    if(signal?.aborted||stopped||generation!==mark||session||disk()||previous)throw changed();
-    saveRecovery({id:base64url(crypto.getRandomValues(new Uint8Array(24))),url,s:next,migrating:state.state==='migrating'});
+    raw=saved.k;if(saved.s.migrationKey)next.migrationKey=saved.s.migrationKey;
+   }else if(password)raw=(await deriveKey(password,next.uid)).raw;
+   if(!raw){
+    await local(slot=>{
+     checkLogout(slot,next);
+     if(signal?.aborted||stopped||generation!==mark||session||disk()||previous)throw changed();
+     saveRecovery({id:base64url(crypto.getRandomValues(new Uint8Array(24))),url,s:next,migrating:state.state==='migrating'});
+    });
     return 'recovery';
    }
-   next.keyVersion=1;next.migrating=state.state==='migrating';cipher=await importKey(stored);
+   next.keyVersion=1;next.migrating=state.state==='migrating';
   }
-  if(signal?.aborted||stopped||generation!==mark||identity(disk())!==previous)throw changed();
-  commit(next,stored,cipher);
+  await commit(()=>{
+   if(signal?.aborted||stopped||generation!==mark||identity(disk())!==previous)throw changed();
+   return next;
+  },raw);
   if(next.migrating)await beginMigration();
   return 'ok';
  }
  async function passwordEntry(path,body,password,signal){
+  const mark=++generation,previous=identity(disk()),logout=await logoutCount();
   await cancelRecovery();
-  if(signal?.aborted)throw changed();
-  const mark=++generation,previous=identity(disk());
-  return enter(await auth(path,body),password,null,mark,previous,signal);
+  if(signal?.aborted||stopped||generation!==mark)throw changed();
+  return enter(await auth(path,body),password,null,mark,previous,logout,signal);
  }
  const signIn=(email,password,signal)=>passwordEntry('token?grant_type=password',{email,password},password,signal);
  const signUp=(email,password,name)=>passwordEntry(withBack('signup'),{email,password,data:{display_name:String(name||'').trim().slice(0,60),happy_key_mode:'managed-v1'}},password);
  async function signOut(){
-  if(!session&&readRecovery()){await cancelRecovery();return}
-  const token=session&&session.at;++generation;
-  if(session&&storage.getItem(removalKey(session.uid))==='requested')storage.removeItem(removalKey(session.uid));
-  persist(null);storage.removeItem(offerCell(o.app));session=null;kraw=null;key=null;try{oauthStorage().removeItem(oauthCell)}catch(e){}emit();
-  /* scope=local: сервер закрывает только этот вход; входы других приложений и устройств остаются */
-  if(token)logoutToken(token);
+  const owner=session,previous=owner?.logoutCount||readRecovery()?.s.logoutCount||0;++generation;
+  const pending=cancelRecovery();
+  let token;
+  function clear(slot){
+   const saved=disk()?.s;
+   if(saved&&(saved.uid!==owner?.uid||saved.loginId!==owner?.loginId))return false;
+   token=saved?.at||owner?.at;
+   if(owner&&storage.getItem(removalKey(owner.uid))==='requested')storage.removeItem(removalKey(owner.uid));
+   slot.clear(Math.max(slot.logout,previous)+1);storage.removeItem(CELL);storage.removeItem(offerCell(o.app));
+   session=null;kraw=null;key=null;try{oauthStorage().removeItem(oauthCell)}catch(e){}
+   return true;
+  }
+  let cleared;
+  try{cleared=await local(clear)}catch(e){cleared=await withoutKeyStore(o.app,clear)}
+  if(cleared){if(token)logoutToken(token);emit()}else await adopt();
+  await pending;
  }
  // A lost network response is inconclusive. The next explicit confirmation
  // retries against the same UID. Only a matching server receipt permits a wipe.
@@ -337,9 +404,10 @@ function create(options){
  /* Токен доступа. Обновление — одно за раз; если его уже обновило другое окно тем же входом, берём готовый. */
  async function token(refused){   // refused — токен, который сервер только что не принял
   if(!session)throw fail('signin','Нужно войти в аккаунт');
+  const who=mine();guard(who);
   if(refused?session.at!==refused:now()<session.exp-60000)return session.at;
   if(!refreshing){
-   const who=mine(),used=session.rt,old=session;
+   const used=session.rt,old=session;
    const fromOtherWindow=()=>{const a=disk();if(a&&identity(a)===who&&a.s.rt!==used){if(mine()===who)session=a.s;return true}return false};
    const run=refreshing=exclusive(async()=>{
     if(fromOtherWindow())return;
@@ -350,21 +418,19 @@ function create(options){
      if(e.code==='auth'&&mine()===who&&identity(disk())===who)await signOut();
      throw e;
     }
-    if(mine()!==who||identity(disk())!==who)throw changed();
-    const next=sessionFrom(j,session);if(!next.at||next.uid!==old.uid)throw fail('auth','Не удалось обновить вход');
-    persist(next,kraw);session=next;
+    await update(who,s=>{
+     const next=sessionFrom(j,s);if(!next.at||next.uid!==old.uid)throw fail('auth','Не удалось обновить вход');
+     return next;
+    },false);
    });
    const done=()=>{if(refreshing===run)refreshing=null};run.then(done,done);
   }
-  await refreshing;
-  if(!session)throw fail('signin','Нужно войти в аккаунт');
-  return session.at;
+  await refreshing;return guard(who).at;
  }
  async function rename(name){
   const who=mine(),clean=String(name||'').trim().slice(0,60);
   const j=await auth('user',{data:{display_name:clean}},await token(),'PUT');
-  if(mine()!==who)return;
-  session=Object.assign({},session,{name:String(((j&&j.user_metadata)||{}).display_name||clean)});persist(session,kraw);emit();
+  await update(who,s=>({...s,name:String(j?.user_metadata?.display_name||clean)}));
  }
  /* Письма и ссылки (экраны входа — shared/happy-welcome.js, 16.11.2026). Адрес возврата — страница приложения. */
  const back=()=>{try{const b=new URL(location.href);return ['https:','http:'].includes(b.protocol)?b.origin+b.pathname:''}catch(e){return ''}};
@@ -390,7 +456,7 @@ function create(options){
   }catch(e){if(googleLeaving===attempt)googleLeaving=null;throw e}
  }
  async function beginGoogle(link,password,check){
-  check();await cancelRecovery();check();
+  check();const logout=await logoutCount();await cancelRecovery();check();
   if(link&&current()?.keyVersion!==2)
    throw fail('legacy','Сначала включи восстановление ключа в настройках аккаунта.');
   const uid=session?.uid||null,verifier=base64url(crypto.getRandomValues(new Uint8Array(48)));
@@ -415,7 +481,7 @@ function create(options){
    destination=target.href;
   }
   check();if((session?.uid||null)!==uid)throw changed();
-  oauthStorage().setItem(oauthCell,JSON.stringify({uid,link,verifier,redirect,created:now()}));
+  oauthStorage().setItem(oauthCell,JSON.stringify({uid,link,logoutCount:logout,verifier,redirect,created:now()}));
   if(o.navigate)o.navigate(destination);else location.assign(destination);
  }
  async function finishGoogle(){
@@ -434,15 +500,19 @@ function create(options){
   if(!pending||pending.redirect!==back()||now()-pending.created>15*60*1000||!pending.verifier)
    throw fail('auth','Ссылка входа истекла. Выбери Google ещё раз.');
   if(error)throw fail('auth','Вход через Google отменён или недоступен. Попробуй ещё раз.');
-  if((session?.uid||null)!==pending.uid)throw changed();
+  if((session?.uid||null)!==pending.uid||(pending.logoutCount||0)!==await logoutCount())throw changed();
+  if(pending.link)guard(mine());
   const mark=++generation,previous=identity(disk());
   const j=await auth('token?grant_type=pkce',{auth_code:code,code_verifier:pending.verifier});
   if(!j?.access_token)throw fail('auth','Не удалось подтвердить вход через Google.');
-  const result=await enter(j,null,pending.link?pending.uid:null,mark,previous);
+  const result=await enter(j,null,pending.link?pending.uid:null,mark,previous,pending.logoutCount||0);
   return pending.link?'linked':result;
  }
 
- function guard(who){if(stopped||mine()!==who||identity(disk())!==who)throw changed()}
+ function guard(who){
+  const a=disk();if(stopped||!a||mine()!==who||identity(a)!==who)throw changed();
+  return a.s;
+ }
  async function keyRequest(action,accessToken,check){
   check();const access=await accessToken();check();
   let state;
@@ -474,9 +544,8 @@ function create(options){
  async function activate(state,who,previous){
   if(state.state!=='active')throw fail('key-service','Перенос ещё не завершён. Повтори.');
   guard(who);
-  const uid=session.uid,stored=await wrap(uid,state.key),cipher=await importKey(state.key);
-  guard(who);await offerToSignedInApps(uid,kraw,state.key,previous);guard(who);
-  commit({...session,keyVersion:2,migrating:false},stored,cipher);
+  const uid=session.uid;await offerToSignedInApps(uid,kraw,state.key,previous);
+  const cipher=await commit(()=>({...guard(who),keyVersion:2,migrating:false}),state.key);
   await root.HappyStore.prepareLocal({uid,cipherKey:cipher,backend:o.backend,indexedDB:o.indexedDB});
  }
  function beginMigration(previousPassword){
@@ -489,14 +558,13 @@ function create(options){
    const uid=session.uid,purpose='legacy-migration';
    const previous=await recoveryKey(previousPassword,uid,session.migrationKey,purpose);
    const state=await migrateWith(api,action=>ownedRequest(action,who),previous?.key||key,async verified=>{
-    guard(who);
-    const newBox=verified&&previousPassword?await wrap(uid,previous.raw,o.app,purpose):null;
-    guard(who);
-    if(!session.migrating||newBox){
-     const next={...session,migrating:true};
-     if(newBox)next.migrationKey=newBox;
-     persist(next,kraw);session=next;emit();
-    }
+    const saved=guard(who);
+    const newBox=verified&&previousPassword?await wrap(saved,previous.raw,o.app,purpose):null;
+    await update(who,s=>{
+     if(s.migrating&&!newBox)return;
+     const next={...s,migrating:true};if(newBox)next.migrationKey=newBox;
+     return next;
+    });
    });
    await activate(state,who,previous?.raw);
   })();
@@ -519,8 +587,9 @@ function create(options){
   const p=readRecovery();
   return p&&!session&&!disk()?{uid:p.s.uid,email:p.s.email,migrating:!!p.migrating}:null;
  }
- function logoutToken(access){
-  return Promise.resolve().then(()=>request(url+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey,Authorization:'Bearer '+access}})).catch(()=>{});
+ async function logoutToken(access){
+  // Start before listeners reload the page; the request may finish after navigation.
+  try{return await request(url+'/auth/v1/logout?scope=local',{method:'POST',keepalive:true,headers:{apikey,Authorization:'Bearer '+access}})}catch(e){}
  }
  async function cancelRecovery(){
   const p=readRecovery();if(!p)return;
@@ -554,12 +623,12 @@ function create(options){
    let j;
    try{j=await auth('token?grant_type=refresh_token',{refresh_token:old.rt})}
    catch(e){if(e.code==='auth'){record();oauthStorage().removeItem(recoveryCell)}throw e}
-   const s=sessionFrom(j,old),p=record();
+   const s=sessionFrom(j,old);
    if(s.uid!==old.uid||!s.at||!s.rt)throw changed();
-   saveRecovery({...p,s});
+   await local(slot=>{checkLogout(slot,s);saveRecovery({...record(),s})});
   }
   async function accessToken(refused){
-   const old=record().s;
+   const old=record().s;await local(slot=>checkLogout(slot,old));
    if(refused?old.at!==refused:now()<old.exp-60000)return old.at;
    // The display check and the consent action may overlap. Rotate a refresh
    // token only once and re-check which pending account owns the result.
@@ -595,13 +664,11 @@ function create(options){
    const state=await migrateWith(client,action=>keyRequest(action,client.token,record),old?.key||null,async verified=>{
     // Only a verified passphrase is cached for a retry; the passphrase itself
     // never travels to Auth or the key service and is never written to disk.
-    const box=verified?await wrap(uid,old.raw,o.app,purpose):null;
-    saveRecovery({...record(),box,consent:true,migrating:true});
+    const box=verified?await wrap(record().s,old.raw,o.app,purpose):null;
+    await local(slot=>{const p=record();checkLogout(slot,p.s);saveRecovery({...p,box,consent:true,migrating:true})});
    });
-   const stored=await wrap(uid,state.key),cipher=await importKey(state.key);
    record();await offerToSignedInApps(uid,old?.raw,state.key);
-   const s=record().s;
-   commit({...s,keyVersion:2,migrating:false},stored,cipher);
+   const cipher=await commit(()=>({...record().s,keyVersion:2,migrating:false}),state.key);
    oauthStorage().removeItem(recoveryCell);
    await root.HappyStore.prepareLocal({uid,cipherKey:cipher,backend:o.backend,indexedDB:o.indexedDB});
    return 'ok';
@@ -612,8 +679,9 @@ function create(options){
  }
  async function refreshKey(){
   if(!session||session.keyVersion===2)return false;
+  const who=mine();
   if(await acceptOffer())return true;
-  const who=mine(),state=await ownedRequest('open',who);
+  const state=await ownedRequest('open',who);
   if(state.state==='legacy')return false;
   if(state.state==='migrating')await beginMigration();else await activate(state,who);
   return true;
@@ -633,9 +701,11 @@ function create(options){
  /* сведения аккаунта с сервера: почта, ожидающая подтверждения новая почта, имя */
  async function user(){
   const who=mine(),j=await auth('user',null,await token(),'GET');
-  if(mine()===who&&identity(disk())===who&&j&&j.id===session?.uid){
-   const next=Object.assign({},session,{email:j.email||session.email,name:String(((j.user_metadata)||{}).display_name||session.name||''),google:hasGoogle(j,session.google)});
-   if(next.email!==session.email||next.name!==session.name||next.google!==!!session.google){persist(next,kraw);session=next;emit()}
+  if(session&&mine()===who&&identity(disk())===who&&j?.id===session.uid){
+   await update(who,s=>{
+    const next={...s,email:j.email||s.email,name:String(j.user_metadata?.display_name||s.name||''),google:hasGoogle(j,s.google)};
+    if(next.email!==s.email||next.name!==s.name||next.google!==!!s.google)return next;
+   });
   }
   return {email:(j&&j.email)||'',newEmail:(j&&j.new_email)||''};
  }
@@ -652,14 +722,15 @@ function create(options){
   if(e.key===offerCell(o.app)&&e.newValue){acceptOffer().catch(()=>{});return}
   if(e.key===null||e.key===CELL)adopt().catch(()=>{});
  }
- if(events&&events.addEventListener){events.addEventListener('storage',onStorage);events.addEventListener('online',resume);events.addEventListener('pageshow',resume);events.addEventListener('pageshow',()=>{googleLeaving=null})}
+ function onPageShow(e){googleLeaving=null;if(e.persisted)load().catch(()=>{});else resume()}
+ if(events&&events.addEventListener){events.addEventListener('storage',onStorage);events.addEventListener('online',resume);events.addEventListener('pageshow',onPageShow)}
  const api={
   load,current,signInGoogle:()=>startGoogle(false),linkGoogle:(password,signal)=>startGoogle(true,password,signal),finishGoogle,pendingRecovery,recoveryNeedsPassword,completeRecovery,cancelRecovery,beginMigration,refreshKey,signIn,signUp,signOut,deleteAccount,token,rename,resend,recover,user,changeEmail,linkUser,setPassword,
   app:o.app,cell:CELL,
   keyVersion:()=>current()?.keyVersion||0,
   cipherKey:version=>(version===undefined||current()?.keyVersion===version)?key:null,
   onChange(fn){listeners.add(fn);return ()=>listeners.delete(fn)},
-  close(){stopped=true;listeners.clear();if(events&&events.removeEventListener){events.removeEventListener('storage',onStorage);events.removeEventListener('online',resume);events.removeEventListener('pageshow',resume)}}
+  close(){stopped=true;listeners.clear();if(events&&events.removeEventListener){events.removeEventListener('storage',onStorage);events.removeEventListener('online',resume);events.removeEventListener('pageshow',onPageShow)}}
  };
  return api;
 }

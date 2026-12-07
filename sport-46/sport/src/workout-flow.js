@@ -261,7 +261,7 @@ function wfPlanRender(){const sc=document.querySelector('#panel-root .panel-scro
 // Перерыв в карточке — только если он правда есть в подходах (Астамур 29.11.2026: «везде должно быть одинаково»).
 function wfPlanRest(t,item){const sets=workoutFlowItemSets(t,item);return sets.map(s=>setRestSeconds(s)).find(n=>n!=null)??null;}
 function wfPlanPic(eid){const d=exercise(eid);const pic=d&&typeof exerciseSportIcon==='function'?sportIconMarkup(exerciseSportIcon(d)):'';return `<span class="wf-ex-pic" aria-hidden="true">${pic}</span>`;}
-// Строка «1 подход · 2:00» под названием остаётся и в раскрытой карточке: шапка не меняется, ничего не дёргается (Астамур 01.12.2026).
+// Строка «1 подход · 2:00» под названием — только у свёрнутой карточки (режим «Изменить порядок»); в раскрытой её скрывает CSS, чтобы не дублировать подходы (Астамур 06.12.2026).
 function wfPlanSummary(t,item){const v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);return `${v.count} ${v.count===1?'подход':v.count<5?'подхода':'подходов'}${v.text?' · '+v.text:''}${rest?' · перерыв '+sportDurationValue(rest):''}`;}
 function wfPlanCard(t,item,i){
  const d=exercise(item[0]),name=item[3]?.name||d?.name||item[0],open=wfPlanOpen?.id===t.id&&wfPlanOpen.i===i&&!wfPlanReorder,v=workoutFlowItemValues(t,item),rest=wfPlanRest(t,item);

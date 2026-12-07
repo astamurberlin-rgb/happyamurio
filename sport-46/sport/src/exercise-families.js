@@ -61,23 +61,27 @@ selectExerciseContextTab=function(key,focus=false){
  if(c&&c.form.isConnected&&c.context==='library'&&c.variantId&&c.variantId!==c.id&&key!=='instructions')return openExerciseContext(c.variantId,key);
  return selectTabBeforeFamilies(key,focus);
 };
-window.addEventListener('message',e=>{
- const frame=[...document.querySelectorAll('.exercise-frame')].find(f=>f.contentWindow===e.source);
- if(!frame||e.origin!==self.origin||!e.data||typeof e.data.type!=='string')return; // self.origin: also right when the viewer frames the app without an origin
- if(e.data.type==='happy-sport.exercise-height'){const h=Number(e.data.height);if(h>200&&h<6000&&frame.classList.contains('local-instruction-frame'))frame.style.height=Math.ceil(h)+'px';return}
- const c=exerciseContext;
+// Sport 46.16 (Астамур, 05.12.2026): подтягивания показывают технику из справочника, как остальные упражнения, вместо
+// прежней страницы семейства. Хват выбирается чипами над техникой; выбранный чип — то упражнение, что добавляется
+// («Настроить»), и у него своя «История». Карточка на другом снаряде (параллельные рукояти) — без чипов, с «Хват и акцент».
+// У варианта без своей техники (широкий, узкий хваты) — техника основного хвата, исходное положение — со своим хватом.
+const retiredFamilyTarget={'pull-up-wide':'wide-pull-up','chin-up-wide':'chin-up'};
+function familyTechniqueId(id){if(exerciseTechnique.items?.[id])return id;const base=String(id).replace(/^wide-|-(narrow|wide)$/g,'');return exerciseTechnique.items?.[base]?base:null}
+function familyInstructionsHtml(id,context){
+ const family=exerciseFamily(id),card=exerciseCards.find(c=>c.exerciseId===id);if(!family&&!card)return null;
+ const v=family?(family.variants.find(x=>x.exerciseId===id)||family.variants.find(x=>x.exerciseId===retiredFamilyTarget[id])||family.variants[0]):card;
+ const chips=family&&context!=='local'?`<div class="chips ex-grip-chips" role="group" aria-label="Хват">${family.variants.map(x=>`<button type="button" class="${x===v?'selected':''}" data-ex-variant="${esc(x.exerciseId)}" aria-pressed="${x===v}">${esc(x.pill)}</button>`).join('')}</div>`:'';
+ const grip=`<h3 class="ex-tech-h">Хват и акцент</h3><ul class="ex-tech-card ex-grip"><li>Хват: ${esc(v.grip)}</li><li>Акцент: ${esc(v.accent)}</li>${v.note?`<li>${esc(v.note)}</li>`:''}</ul>`;
+ const techId=familyTechniqueId(v.exerciseId),borrowed=techId&&techId!==v.exerciseId;
+ const technique=techId?exerciseTechniqueHtml(techId,borrowed?{start:[{text:'Вис на перекладине, хват: '+v.grip+'. Руки полностью прямые, тело висит свободно.'}]}:null):'';
+ return `<div class="ex-instructions">${chips}${exerciseVideoHtml(v.exerciseId)}${grip}${technique}</div>`;
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('[data-ex-variant]'),c=exerciseContext;if(!b||!c||!c.form.isConnected||!c.panels.instructions.contains(b))return;
+ event.preventDefault();
+ const next=b.dataset.exVariant,family=exerciseFamily(c.id);if(!family||!family.variants.some(v=>v.exerciseId===next)||!exercise(next))return;
  // Аудит единообразия 18.11.2026: в идущей тренировке другой хват — это другое упражнение со своей историей. Приложение
- // спрашивает, заменить ли; «Отмена» возвращает в инструкции прежний хват.
- if(c&&c.form.isConnected&&c.context==='active'&&c.panels.instructions.contains(frame)&&e.data.type==='happy-sport.exercise-variant'){
-  const current=state.active?.exercises[c.ei],next=e.data.exerciseId,family=exerciseFamily(current?.id);
-  if(current&&family&&next!==current.id&&family.variants.some(v=>v.exerciseId===next)&&exercise(next))askExercise('Заменить на «'+exercise(next).name+'»?','Подходы этой тренировки дальше пойдут в историю нового упражнения.','Заменить',()=>replaceWorkoutExercise(c.ei,next),()=>{frame.src=frame.src;});
-  return;
- }
- if(!c||!c.form.isConnected||c.context!=='library'||!c.panels.instructions.contains(frame))return;
- const id=e.data.exerciseId,family=exerciseFamily(c.id);
- // A card of its own has no pills: «Добавить в тренировку» opens Add for this exercise.
- if(!family&&id===c.id&&exerciseCards.some(x=>x.exerciseId===id)){if(e.data.type==='happy-sport.exercise-add')selectExerciseContextTab('configure',true);return}
- if(!family||!family.variants.some(v=>v.exerciseId===id)||!exercise(id))return;
- if(e.data.type==='happy-sport.exercise-variant')selectFamilyVariant(id);
- else if(e.data.type==='happy-sport.exercise-add'){selectFamilyVariant(id);selectExerciseContextTab('configure',true)}
+ // спрашивает, заменить ли; «Отмена» оставляет прежний хват.
+ if(c.context==='active'){const current=state.active?.exercises[c.ei];if(current&&next!==current.id)askExercise('Заменить на «'+exercise(next).name+'»?','Подходы этой тренировки дальше пойдут в историю нового упражнения.','Заменить',()=>replaceWorkoutExercise(c.ei,next));return}
+ selectFamilyVariant(next);c.panels.instructions.innerHTML=exerciseContextInstructions(next,c.context);
 });

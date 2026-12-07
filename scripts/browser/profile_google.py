@@ -60,7 +60,7 @@ def exercise(browser, app):
         "b => !!(b.closest('.hs-profile-account').querySelector('[data-p-email]').compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)"))
     screenshot(page, app, "profile")
     link.click()
-    password = page.locator("[name=linkPassword]")
+    password = page.locator("[name=linkPassword]:visible")
     choose = page.get_by_role("button", name="Выбрать Google-аккаунт", exact=True)
     password.wait_for()
     check(app, "отдельный экран закрывает профиль", not page.locator("[data-page=profile]").is_visible()
