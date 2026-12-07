@@ -100,7 +100,11 @@ with sync_playwright() as p:
     meal.click('[data-sel-act="move"]')
     meal.wait_for_timeout(500)
     check("без выбора приёма «Перенести» не нажать", meal.evaluate("()=>document.getElementById('mcMoveSave').disabled"))
+    meal.evaluate("()=>{const e=day(curDate);e.items.push({id:'tG',sec:'am',fid:e.items[0].fid,q:50,u:'г',g:50,t:'09:10'});save()}")
     meal.click('[data-move-meal="pm"]')
+    meal.locator('#mcMoveTime').tap()
+    meal.keyboard.type("0800", delay=60)
+    check("обед раньше завтрака (08:00 < 09:10) — перенос запрещён", meal.evaluate("()=>document.getElementById('mcMoveSave').disabled&&/не раньше 09:10/.test(document.getElementById('mcMoveError').textContent)"))
     meal.locator('#mcMoveTime').tap()
     meal.keyboard.type("1330", delay=60)
     out["move_title"] = meal.evaluate("()=>document.getElementById('mcTitle').textContent")
@@ -119,7 +123,7 @@ with sync_playwright() as p:
     check("«Удалить» убирает обе отмеченные записи сразу", meal.evaluate("()=>day(curDate).items.filter(x=>['tD','tE'].includes(x.id)).length") == 0)
     meal.evaluate("()=>document.querySelector('#toast button')?.click()"); meal.wait_for_timeout(400)
     check("«Вернуть» возвращает обе", meal.evaluate("()=>day(curDate).items.filter(x=>['tD','tE'].includes(x.id)).length") == 2)
-    meal.evaluate("()=>{day(curDate).items=day(curDate).items.filter(x=>!['tD','tE','tF'].includes(x.id));save();renderSec()}")
+    meal.evaluate("()=>{day(curDate).items=day(curDate).items.filter(x=>!['tD','tE','tF','tG'].includes(x.id));save();renderSec()}")
 
     # ── 5. Day видит то же время ──
     dayp = ctx.new_page()

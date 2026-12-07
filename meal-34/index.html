@@ -1447,10 +1447,14 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .mlSecMenu[aria-disabled=true]>summary{opacity:.55;pointer-events:none}
 .mlSecMenu>[data-happy-menu]{position:absolute;right:0;top:calc(100% + 8px);width:260px;z-index:30}
 [data-screen="sec"]>.mlSecSub{position:relative;z-index:5}
-.mlSecTools [hidden],.mlSelBar[hidden]{display:none!important}
+.mlSecTools [hidden]{display:none!important}
 .mlSecDone{min-height:44px;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600}
 .mlSelAll{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-size:14px}
 .mlSelAll button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--happy-ink);font:inherit;font-weight:600;cursor:pointer}
+.mlSelAll .mlSelMove{padding:0 18px;border-radius:999px;background:rgba(255,255,255,.22)}
+.mlSelAll .mlSelMove:disabled{opacity:.55;cursor:default}
+.mlSelDel{display:block;width:100%;min-height:44px;margin:4px 0 12px;border:0;border-radius:999px;background:none;color:var(--happy-danger-soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mlSelDel:disabled{opacity:.45;cursor:default}
 .mlPickMark{flex:none;width:42px;align-self:center;margin-left:12px;display:grid;place-items:center}
 .mlPickMark i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;box-sizing:border-box}
 .mlPickMark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
@@ -1458,11 +1462,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .mlPicking .mlItem[aria-checked=true]{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.7)}
 .mlPicking .mlItem[aria-checked=true] .mlPickMark i{background:#fff;border-color:#fff;color:#8a2a63}
 .mlPicking .mlItem[aria-checked=true] .mlPickMark svg{visibility:visible}
-.mlSelBar:not([hidden]){position:fixed;left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:8px;padding:8px;border-radius:28px;background:var(--hs-sheet-bg);box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.mlSelBar .happy-button{flex:1;min-height:46px}
-.mlSelBar [data-sel-act=delete]{color:#ffd0d0}
-body.mlSelOn [data-screen="sec"]{padding-bottom:170px}
 .mc-correction .mc-move-time{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-move-tip:empty{display:none}
+.mc-move-tip .happy-button{width:100%;min-height:46px;margin-top:4px}
 .mc-move-time .mlSectionTime{width:96px;box-sizing:border-box;text-align:center;min-height:44px;cursor:text}
 [data-screen="sec"]>.top h1{min-width:0;overflow-wrap:anywhere}
 #mealTimeDialog .askBox{max-width:360px}
@@ -1739,7 +1741,6 @@ body.mlSelOn [data-screen="sec"]{padding-bottom:170px}
     <div class="mlSecSub"><div class="mlTot" id="secTot"></div><span class="mlSecTools"><details class="mlSecMenu" id="secMenu"><summary aria-label="Действия с приёмом пищи"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></summary><div data-happy-menu role="menu"><button type="button" role="menuitem" data-sec-act="select">Выбрать</button><button type="button" role="menuitem" data-sec-act="time">Поменять время</button></div></details><button type="button" class="happy-button mlSecDone" id="secSelDone" hidden>Готово</button></span></div>
     <div id="secFind"></div>
     <div id="secItems"></div>
-    <div class="mlSelBar" id="secSelBar" hidden role="toolbar" aria-label="Действия с выбранными записями"><button type="button" class="happy-button" data-sel-act="delete">Удалить</button><button type="button" class="happy-button" data-sel-act="move">Перенести</button><button type="button" class="happy-button" data-sel-act="time">Время</button></div>
     <div id="mlFindS"></div>
   </div>
 
@@ -4972,18 +4973,17 @@ function renderSec(){
   if(SECSEL&&(SECSEL.key!==SECK||SECSEL.date!==curDate||!it.length)) SECSEL=null;
   if(SECSEL) SECSEL.ids=SECSEL.ids.filter(function(id){ return it.some(function(x){ return x.id===id }) });
   var picking=!!SECSEL,box=document.getElementById('secItems');
-  document.body.classList.toggle('mlSelOn',picking);
   box.classList.toggle('mlPicking',picking);
   document.getElementById('secMenu').hidden=picking;
-  document.getElementById('secSelDone').hidden=!picking; document.getElementById('secSelBar').hidden=!picking;
+  document.getElementById('secSelDone').hidden=!picking;
   if(picking){
     var n=SECSEL.ids.length;
-    box.insertAdjacentHTML('afterbegin','<div class="mlSelAll"><span>Выбрано: '+n+'</span><button type="button" data-sel-all>'+(n===it.length?'Снять все':'Выбрать все')+'</button></div>');
+    box.insertAdjacentHTML('afterbegin','<div class="mlSelAll"><button type="button" class="mlSelMove" data-sel-act="move"'+(n?'':' disabled')+'>Перенести: '+n+'</button><button type="button" data-sel-all>'+(n===it.length?'Снять все':'Выбрать все')+'</button></div>');
+    box.insertAdjacentHTML('beforeend','<button type="button" class="mlSelDel" data-sel-act="delete"'+(n?'':' disabled')+'>Удалить выбранное</button>');
     box.querySelectorAll('.mlItem').forEach(function(row){
       var on=SECSEL.ids.indexOf(row.dataset.id)>=0; row.setAttribute('role','checkbox'); row.setAttribute('aria-checked',String(on));
       var star=row.querySelector('.mlFav'); if(star) star.outerHTML='<span class="mlPickMark" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span>';
     });
-    document.querySelectorAll('#secSelBar button').forEach(function(b){ b.disabled=!n });
     document.getElementById('secFind').innerHTML=''; document.getElementById('mlFindS').innerHTML=''; return;
   }
   if(!FIND||FIND.where!=='s') FIND={where:'s',mode:'add',q:''};
@@ -5008,25 +5008,56 @@ document.getElementById('secSelDone').addEventListener('click',secSelEnd);
 document.getElementById('secItems').addEventListener('click',function(e){
   if(!SECSEL) return;
   e.preventDefault(); e.stopPropagation();
+  var act=e.target.closest('[data-sel-act]'); if(act){ if(!act.disabled) secSelAct(act.dataset.selAct); return }
   if(e.target.closest('[data-sel-all]')){ var all=itemsOf(SECSEL.key).map(function(x){ return x.id }); SECSEL.ids=SECSEL.ids.length===all.length?[]:all; renderSec(); return }
   var row=e.target.closest('.mlItem'); if(!row) return;
   var id=row.dataset.id,k=SECSEL.ids.indexOf(id); if(k<0) SECSEL.ids.push(id); else SECSEL.ids.splice(k,1);
   renderSec();
 },true);
+/* Перенос не ломает порядок дня (просьба Астамура 08.12.2026): основной приём не раньше последней записи прежних
+   основных приёмов и не позже первой записи следующих. Перекусы стоят где угодно и границ не дают. */
+function hmMin(t){ t=mlNormTime(t); return t?+t.slice(0,2)*60+ +t.slice(3):null }
+function moveBounds(ids,to){
+  var list=sectionsForDate(curDate).filter(function(s){ return MealPeriods.kindOf(s)!=='snack' }),i=list.findIndex(function(s){ return s.k===to });
+  var b={lo:null,hi:null}; if(i<0) return b;
+  day(curDate).items.forEach(function(x){
+    if(ids.indexOf(x.id)>=0) return; var j=list.findIndex(function(s){ return s.k===x.sec }),m=hmMin(x.t); if(j<0||m==null||j===i) return;
+    if(j<i&&(b.lo==null||m>b.lo.m)) b.lo={m:m,t:mlNormTime(x.t),s:list[j].t,k:list[j].k};
+    if(j>i&&(b.hi==null||m<b.hi.m)) b.hi={m:m,t:mlNormTime(x.t),s:list[j].t,k:list[j].k};
+  });
+  return b;
+}
+/* Время раньше прежнего приёма — предлагаем записать в него (Астамур 08.12.2026: «завтракал в 12:00, а обед ставит на 11:30»). */
+function moveSuggest(from,ids,to,time){
+  var key=to||from,b=moveBounds(ids,key),t=hmMin(time); if(t==null) return null;
+  if(b.lo&&t<b.lo.m) return {k:b.lo.k,t:b.lo.s};
+  if(b.hi&&t>b.hi.m) return {k:b.hi.k,t:b.hi.s};
+  return null;
+}
+function moveProblem(from,ids,to,time){
+  var key=to||from,b=moveBounds(ids,key),t=hmMin(time);
+  var list=itemsOf(from).filter(function(x){ return ids.indexOf(x.id)>=0 });
+  for(var k=0;k<list.length;k++){
+    var m=t!=null?t:hmMin(list[k].t); if(m==null) continue;
+    if(b.lo&&m<b.lo.m) return 'В этот день уже записан «'+b.lo.s+'» в '+b.lo.t+'. Поставь время не раньше '+b.lo.t+'.';
+    if(b.hi&&m>b.hi.m) return 'В этот день уже записан «'+b.hi.s+'» в '+b.hi.t+'. Поставь время не позже '+b.hi.t+'.';
+  }
+  return '';
+}
 function moveSectionItems(from,ids,to,time){
-  if(!sec(to)) throw new Error('Выбери приём пищи');
+  if(to&&!sec(to)) throw new Error('Выбери приём пищи');
   var t=String(time||'').trim(); if(t&&!mlNormTime(t)) throw new Error('Укажи время полностью: ЧЧ:ММ');
   var list=itemsOf(from).filter(function(x){ return ids.indexOf(x.id)>=0 });
   if(!list.length) throw new Error('Отметь хотя бы одну запись');
-  list.forEach(function(x){ x.sec=to });
+  var bad=moveProblem(from,ids,to,t); if(bad) throw new Error(bad);
+  if(to) list.forEach(function(x){ x.sec=to });
   if(t) mlStamp(list,mlNormTime(t));
   save(); return list.length;
 }
 function recWord(n){ var m=n%10,h=n%100; return n+' '+(m===1&&h!==11?'запись':m>=2&&m<=4&&(h<12||h>14)?'записи':'записей') }
-document.getElementById('secSelBar').addEventListener('click',function(e){
-  var b=e.target.closest('[data-sel-act]'); if(!b||!SECSEL||curDate!==SECSEL.date) return;
+function secSelAct(act){
+  if(!SECSEL||curDate!==SECSEL.date) return;
   var key=SECSEL.key,list=secSelected(); if(!list.length) return;
-  var act=b.dataset.selAct;
   if(act==='delete'){
     var d=day(curDate),kept=d.items.slice();
     d.items=d.items.filter(function(x){ return list.indexOf(x)<0 });
@@ -5034,14 +5065,7 @@ document.getElementById('secSelBar').addEventListener('click',function(e){
     toast('Удалено: '+recWord(list.length),function(){ d.items=kept; save(); renderSec(); renderDay() });
   }
   if(act==='move') MealControls.moveSection(key,list.map(function(x){ return x.id }));
-  if(act==='time'){
-    mealTimeDialog('Время выбранных записей',intakeTime(list,[]),true).then(function(r){
-      if(!r||!SECSEL||curDate!==SECSEL.date) return;
-      mlStamp(list,r.t); SECSEL=null; save(); renderSec(); renderDay(); toast('Время '+recWord(list.length)+': '+r.t);
-    });
-    document.getElementById('mealTimeHint').textContent='Это время будет проставлено только отмеченным записям.';
-  }
-});
+}
 document.getElementById('mlSecs').addEventListener('click',function(e){
   var b=e.target.closest('[data-sec]'); if(b) openSec(b.dataset.sec);
 });
@@ -5049,7 +5073,7 @@ document.getElementById('mlSecs').addEventListener('click',function(e){
 /* ═══════════ НАВИГАЦИЯ ═══════════ */
 function go(name){
   closeFan();
-  if(name!=='sec'&&SECSEL){ SECSEL=null; document.body.classList.remove('mlSelOn') }
+  if(name!=='sec'&&SECSEL) SECSEL=null;
   if(name!=='chat'){ if(REC) stopRec(); if(document.activeElement===TA) TA.blur() }
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on',s.dataset.screen===name) });
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on',t.dataset.go===name) });
