@@ -581,6 +581,8 @@ function talkTurn(chat,m,ctx){
 function rulesOwn(chat,m){
  if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
  var S=MealBot.state(chat);if(S.ask||(S.pend&&S.pend.length))return true;
+ /* идёт настройка (цели, время приёмов, фастинг) или фраза её начинает — отвечают правила, вопрос не теряется (07.12.2026: «24.05 1986» ушло в Haiku) */
+ if(window.MealBotSteps&&(MealBotSteps.active(S)||MealBotSteps.starts&&MealBotSteps.starts(m.text)))return true;
  var r=null;try{r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){r=null}
  return !!(r&&r.clean&&r.n>0&&!r.miss);   // всё понято: есть запись, нет вопроса и нет «В базе нет: …»
 }
