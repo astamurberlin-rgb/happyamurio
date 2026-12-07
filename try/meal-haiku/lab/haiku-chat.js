@@ -245,9 +245,14 @@ function bars(level){
  b.classList.add('live');var w=[.55,.8,1,.8,.55],v=Math.min(1,level*14);
  b.querySelectorAll('i').forEach(function(i,k){i.style.height=Math.round(4+18*v*w[k]*(.75+Math.random()*.5))+'px'});
 }
-function live(t){t=String(t||'').trim();if(!t)return;stage(t.length>34?'…'+t.slice(-33):t)}
+/* слова по ходу речи — сообщением в чате, как будто набираются (в полосе помещается ~12 букв) */
+var LIVE=null;
+function live(t){t=String(t||'').trim();if(!t)return;
+ if(!LIVE){LIVE={id:'m'+(++D.seq),who:'me',kind:'text',text:t,voice:true,live:true};D.msgs.push(LIVE)}else LIVE.text=t;
+ (CTX||DEF()).render()}
+function liveDrop(){if(!LIVE)return;var k=D.msgs.indexOf(LIVE);if(k>=0)D.msgs.splice(k,1);LIVE=null}
 if(!document.getElementById('haikuLiveCss')){var st=document.createElement('style');st.id='haikuLiveCss';
- st.textContent='.mlBars.live i{animation:none!important;transition:height .08s linear}.mlRec span:not(.mlBars){flex:1;min-width:0;overflow:hidden;white-space:nowrap;font-weight:600}';
+ st.textContent='.mlBars.live i{animation:none!important;transition:height .08s linear}';
  (document.head||document.documentElement).appendChild(st)}
 async function gListen(){
  if(!talk||rec)return;
@@ -275,7 +280,7 @@ async function gListen(){
  };
  var finish=async function(heardSpeech){
   if(done)return;done=true;bars(null);
-  var t=srText;srKill();micStop();rec=null;if(!talk)return;
+  var t=srText;srKill();micStop();rec=null;liveDrop();if(!talk){(CTX||DEF()).render();return}
   if(t){quiet=0;heardText(t);return}        // Safari расслышал — Google не нужен
   if(!heardSpeech){if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else gListen();return}
   if(SR&&SAF!==true)SAF=false;              // говорил, а Safari молчал — дальше только Google
