@@ -1819,6 +1819,8 @@
       return {date, name:ruDate(date)};
     }
 
+    // Подряд одинаковые подписи — одной: «полон сил ×4» (07.12.2026).
+    const runs = ls => { const out = []; for (const l of ls) { const last = out.at(-1); if (last && last.l === l) last.n++; else out.push({l, n:1}); } return out.map(x => x.l + (x.n > 1 ? ' ×' + x.n : '')).join(', '); };
     // Шкала за период: неделя — по дням, месяц — по неделям.
     function scaleSpan(metric, p) {
       const list = days(p.from, p.to), labels = d => marks(d, metric).map(r => r.label);
@@ -1830,22 +1832,58 @@
           const chunk = list.slice(i, i + 7), ls = chunk.flatMap(labels);
           parts.push(span(chunk[0], chunk.at(-1)) + ' — ' + (ls.length ? count(ls.length) + often(ls) : 'нет отметок'));
         }
-      } else for (const d of list) parts.push(SHORT[weekday(d)] + ' — ' + (labels(d).join(', ') || 'нет отметок'));
+      } else for (const d of list) parts.push(SHORT[weekday(d)] + ' — ' + (runs(labels(d)) || 'нет отметок'));
       return head + parts.join(' · ') + (all.length > 1 ? '. Чаще всего ' + top(all).full : '') + '.';
     }
-    // По строке на шкалу, тег и счётчик.
+    // Полная сводка (Астамур, 07.12.2026): строка на шкалу, тег, счётчик и дневник; в скобках — такой же период перед ним.
+    // Только цифры и совпадения подписей, без оценок.
+    const avg = (n, k) => { const v = Math.round(n / k * 10) / 10; return String(v).replace('.', ','); };
+    function labelsDesc(ls) {
+      const n = new Map(); for (const l of ls) n.set(l, (n.get(l) || 0) + 1);
+      const sorted = [...n].sort((a, b) => b[1] - a[1]);
+      if (sorted.length === 1) return (ls.length > 1 ? 'все ' : '') + '«' + sorted[0][0] + '»';
+      return 'чаще ' + top(ls).full;
+    }
     function overview(p) {
-      const list = days(p.from, p.to), lines = [];
+      const list = days(p.from, p.to), k = list.length;
+      const before = days(shift(p.from, -k), shift(p.from, -1));
+      const lines = [];
+      const scaleLabels = (ds, metric) => ds.flatMap(d => marks(d, metric).map(r => r.label));
       for (const metric of DB.metrics) {
-        const ls = list.flatMap(d => marks(d, metric).map(r => r.label));
-        if (ls.length) lines.push(metric.t + ' — ' + count(ls.length) + often(ls));
+        const ls = scaleLabels(list, metric), lp = scaleLabels(before, metric);
+        if (!ls.length && !lp.length) continue;
+        let line = metric.t + ' — ' + (ls.length ? count(ls.length) + ', ' + labelsDesc(ls) : 'нет отметок');
+        if (ls.length) {
+          const rest = [...new Set(ls)].filter(l => !top(ls).text.includes('«' + l + '»'));
+          if (rest.length && rest.length <= 3) line += ', ещё ' + rest.map(l => '«' + l + '»').join(', ');
+        }
+        line += ' (' + (lp.length ? lp.length + ', ' + labelsDesc(lp) : 'нет отметок') + ')';
+        lines.push(line);
+        if (p.kind !== 'month') {
+          const per = list.map(d => marks(d, metric).at(-1)?.label || null), seen = per.filter(Boolean);
+          if (new Set(seen).size > 1) lines.push('   по дням: ' + list.map((d, i) => SHORT[weekday(d)] + ' ' + (per[i] || '—')).join(' · '));
+        }
       }
-      const tagDays = new Map();
-      for (const d of list) for (const t of tagsOn(d)) tagDays.set(t, (tagDays.get(t) || 0) + 1);
-      for (const [t, n] of tagDays) lines.push(t + ' — ' + n + ' ' + dayWord(n) + ' из ' + list.length);
-      for (const c of DB.taps) { const n = list.reduce((s, d) => s + taps(d, c), 0); if (n) lines.push(c.t + ' — ' + n); }
-      for (const c of DB.counters || []) { const n = list.reduce((s, d) => s + minutes(d, c), 0); if (n) lines.push(c.t + ' — ' + durRu(n)); }
-      return lines.length ? cap(p.kind === 'month' ? 'месяц' : 'неделя') + ', ' + span(p.from, p.to) + ':\n' + lines.join('\n') : 'За ' + span(p.from, p.to) + ' отметок нет.';
+      const tagDays = ds => { const n = new Map(); for (const d of ds) for (const t of tagsOn(d)) n.set(t, (n.get(t) || 0) + 1); return n; };
+      const ta = tagDays(list), tb = tagDays(before);
+      for (const t of new Set([...ta.keys(), ...tb.keys()])) { const x = ta.get(t) || 0; lines.push(t + ' — ' + x + ' ' + dayWord(x) + ' из ' + k + ' (' + (tb.get(t) || 0) + ')'); }
+      for (const c of DB.taps) {
+        const x = list.reduce((s, d) => s + taps(d, c), 0), y = before.reduce((s, d) => s + taps(d, c), 0);
+        if (x || y) lines.push(c.t + ' — ' + x + (x ? ', в день ' + avg(x, k) : '') + ' (' + y + ')');
+      }
+      for (const c of DB.counters || []) {
+        const x = list.reduce((s, d) => s + minutes(d, c), 0), y = before.reduce((s, d) => s + minutes(d, c), 0);
+        if (x || y) lines.push(c.t + ' — ' + (x ? durRu(x) + ', в день ' + durRu(x / k) : '0') + ' (' + (y ? durRu(y) : '0') + ')');
+      }
+      const entries = ds => (DB.selfCare?.entries || []).filter(e => ds.includes(e.date)).length;
+      const notes = ds => ds.filter(d => DB.days[d]?.note).length;
+      const ex = entries(list), ey = entries(before), nx = notes(list), ny = notes(before);
+      if (ex || ey || nx || ny) lines.push('Дневник — ' + ex + ' ' + plural(ex, ['запись','записи','записей']) + ', заметок дня — ' + nx + ' (' + ey + ' и ' + ny + ')');
+      if (!lines.length) return 'За ' + span(p.from, p.to) + ' отметок нет.';
+      const head = p.kind === 'month'
+        ? 'Последние 30 дней, ' + span(p.from, p.to) + '. В скобках — 30 дней до них, ' + span(before[0], before.at(-1)) + '.'
+        : 'Неделя, ' + span(p.from, p.to) + '. В скобках — прошлая, ' + span(before[0], before.at(-1)) + '.';
+      return head + '\n' + lines.join('\n');
     }
     function compareDays(a, b) {
       const lines = [];
@@ -1935,7 +1973,7 @@
     m = P.overview.exec(spoken);
     if (m) {
       const month = (m[1] || m[2] || m[3]).startsWith('месяц');
-      bubble(overview(month ? {from:shift(today, -29), to:today, kind:'month'} : {from:monday(today), to:today, kind:'week'}));
+      bubble(overview(month ? {from:shift(today, -29), to:today, kind:'month'} : {from:shift(today, -6), to:today, kind:'week'}));
       return true;
     }
     const p = periodOf(spoken);
