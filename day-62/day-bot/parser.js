@@ -108,7 +108,7 @@ const DaySpeech=(()=>{
     if(matches.length)return {options:matches};
     if(!namedMetrics.length){
       const available=metrics.filter(m=>!active.includes(m)).flatMap(m=>choices(m))
-        .filter(o=>clean(o.label)===without(text,w.fillers));
+        .filter(o=>[o.label,...(w.labels[o.label]||[])].some(l=>clean(l)===without(text,w.fillers)));
       if(new Set(available.map(o=>o.metric.k)).size===1){
         const metric=available[0].metric;
         return {missing:metric.t,missingKey:metric.k};
