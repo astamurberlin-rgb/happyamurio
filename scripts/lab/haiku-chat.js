@@ -583,6 +583,8 @@ function rulesOwn(chat,m){
  var S=MealBot.state(chat);if(S.ask||(S.pend&&S.pend.length))return true;
  /* идёт настройка (цели, время приёмов, фастинг) или фраза её начинает — отвечают правила, вопрос не теряется (07.12.2026: «24.05 1986» ушло в Haiku) */
  if(window.MealBotSteps&&(MealBotSteps.active(S)||MealBotSteps.starts&&MealBotSteps.starts(m.text)))return true;
+ /* справка о приложении («цели», «открой настройки») — тоже правила: ответ из приложения, с кнопкой (07.12.2026) */
+ if(MealBot.help&&MealBot.help(m.text))return true;
  var r=null;try{r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){r=null}
  return !!(r&&r.clean&&r.n>0&&!r.miss);   // всё понято: есть запись, нет вопроса и нет «В базе нет: …»
 }
