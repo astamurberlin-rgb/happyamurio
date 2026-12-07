@@ -544,10 +544,10 @@
   ],
   "prev": {
    "en": "Sign-in expired. Sign in again.",
-   "de": "Anmeldung abgelaufen. Neu anmelden.",
+   "de": "Anmeldung abgelaufen. Melde dich erneut an.",
    "es": "Sesión caducada. Vuelve a iniciar sesión."
   },
-  "fix": "es: too long (41 chars vs 27 in Russian) — shorten"
+  "fix": "de: too long (43 chars vs 27 in Russian) — shorten; es: too long (41 chars vs 27 in Russian) — shorten"
  },
  {
   "key": "common.vvedi_tekushchiy_parol_happy",
@@ -937,6 +937,28 @@
    "es": "Bases"
   },
   "fix": "de: too long (11 chars vs 4 in Russian) — shorten"
+ },
+ {
+  "key": "meal.vozmu_sostav_u_pokhozhego_produkta",
+  "ru": "Возьму состав у похожего продукта из базы, название оставлю твоё. Какой ближе?",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-own-product.js:160"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop error, in likeError"
+  ],
+  "prev": {
+   "en": "I'll take the nutrients from a similar food in the database and keep your name. Which one is closest?",
+   "de": "Ich nehme die Nährwerte eines ähnlichen Lebensmittels aus der Datenbank, dein Name bleibt. Welches passt am besten?",
+   "es": "Tomaré la composición de un alimento parecido de la base y mantendré tu nombre. ¿Cuál se parece más?"
+  },
+  "fix": "de: too long (115 chars vs 78 in Russian) — shorten"
  },
  {
   "key": "meal.zavedu_svoy_produkt_v_moi",
@@ -1875,10 +1897,10 @@
   ],
   "prev": {
    "en": "Current diary is saved outside the site",
-   "de": "Aktuelles Tagebuch ist außerhalb der Website gesichert",
+   "de": "Aktuelles Tagebuch ist außerhalb der Website gespeichert",
    "es": "El diario actual está guardado fuera del sitio"
   },
-  "fix": "de: too long (54 chars vs 35 in Russian) — shorten"
+  "fix": "de: too long (56 chars vs 35 in Russian) — shorten"
  },
  {
   "key": "sport.svayp_vlevo_udalit_2",
@@ -1991,6 +2013,28 @@
    "es": "Zancada atrás"
   },
   "fix": "de: too long (24 chars vs 11 in Russian) — shorten"
+ },
+ {
+  "key": "sport.zhim_shtangi_stoya_vverkh",
+  "ru": "Жим штанги стоя вверх",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "assets/exercise-library/v1/exercises.json"
+  ],
+  "kind": [
+   "exercise name"
+  ],
+  "ctx": [
+   "barbell-overhead-press (en in library: Standing barbell overhead press)"
+  ],
+  "prev": {
+   "en": "Standing barbell press",
+   "de": "Schulterdrücken stehend mit Langhantel",
+   "es": "Press militar con barra de pie"
+  },
+  "fix": "de: too long (38 chars vs 21 in Russian) — shorten"
  },
  {
   "key": "sport.ganteli_i_giri",

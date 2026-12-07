@@ -2,11 +2,11 @@
  "report": {
   "strings": 5730,
   "translated": 5906,
-  "with_issues": 93,
+  "with_issues": 95,
   "issue_kinds": [
    [
     "too long",
-    101
+    104
    ],
    [
     "glossary says “Bilanz”",
@@ -272,6 +272,7 @@
    "es: too long (32 chars vs 17 in Russian) — shorten"
   ],
   "common.vkhod_ustarel_voydi_zanovo": [
+   "de: too long (43 chars vs 27 in Russian) — shorten",
    "es: too long (41 chars vs 27 in Russian) — shorten"
   ],
   "common.vvedi_tekushchiy_parol_happy": [
@@ -322,6 +323,9 @@
   ],
   "meal.bazy": [
    "de: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "meal.vozmu_sostav_u_pokhozhego_produkta": [
+   "de: too long (115 chars vs 78 in Russian) — shorten"
   ],
   "meal.zavedu_svoy_produkt_v_moi": [
    "de: too long (85 chars vs 56 in Russian) — shorten"
@@ -456,7 +460,7 @@
    "de: too long (41 chars vs 28 in Russian) — shorten"
   ],
   "sport.nyneshniy_dnevnik_sokhranen_vne_sayta": [
-   "de: too long (54 chars vs 35 in Russian) — shorten"
+   "de: too long (56 chars vs 35 in Russian) — shorten"
   ],
   "sport.svayp_vlevo_udalit_2": [
    "es: too long (43 chars vs 28 in Russian) — shorten"
@@ -472,6 +476,9 @@
   ],
   "sport.vypad_nazad": [
    "de: too long (24 chars vs 11 in Russian) — shorten"
+  ],
+  "sport.zhim_shtangi_stoya_vverkh": [
+   "de: too long (38 chars vs 21 in Russian) — shorten"
   ],
   "sport.ganteli_i_giri": [
    "de: too long (27 chars vs 14 in Russian) — shorten"
