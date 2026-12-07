@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Day">
-<title>Happy Day · Update 62.15</title>
+<title>Happy Day · Update 62.16</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-day-20261125-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-day-20261125-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-day-20261125-glass-152.png">
@@ -207,6 +207,7 @@
   --happy-space-20:20px;
   --happy-space-sheet-sub:4px;
   --happy-space-sheet-content:18px;
+  --happy-space-sheet-title:14px;
   --happy-space-sheet-buttons:10px;
   --happy-space-sheet-bottom:28px;
   --happy-space-drum-cols:12px;
@@ -1681,7 +1682,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     </section>
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="update-history-link" data-care-open="updates"><span>История обновлений</span><small>Что нового в Happy Day · версии и изменения</small></button></div>
-    <footer class="app-version happy-version" data-app-version="62.15" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.15</div><small>Обновлено 03.12.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="62.16" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.16</div><small>Обновлено 06.12.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -1823,7 +1824,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <div class="toast" id="toast"></div>
 
 <!-- Day 59: общий вход, общий модуль хранения и обмена, общие файлы витрины; затем запуск и раскладка Day. -->
-<script src="./shared/happy-account.js?v=62"></script>
+<script src="./shared/happy-account.js?v=62.16"></script>
 <script src="./shared/happy-input.js?v=61"></script>
 <script src="./shared/happy-fields.js?v=61"></script>
 <!-- барабан времени и длительности — общий кусок Day и Sport (21.11.2026) -->
@@ -1876,12 +1877,12 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-energy-ring.js?v=61.6"></script>
 <script src="./energy-widget.js?v=61.6"></script>
 <script src="./shared/release-notes.js?v=61"></script>
-<script src="./release-notes.js?v=62.15"></script>
+<script src="./release-notes.js?v=62.16"></script>
 <script src="./shared/happy-links.js?v=61"></script>
 <script src="./shared/happy-settings-developer.js?v=61"></script>
 <script src="./shared/happy-sample.js?v=62"></script>
 <script src="./day-sample.js?v=62"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.15')}catch(e){}</script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.16')}catch(e){}</script>
 <link rel="stylesheet" href="./diary.css?v=62.9">
 <link rel="stylesheet" href="./diary-navigation.css?v=1">
 <link rel="stylesheet" href="./diary-composer.css?v=62.9">
