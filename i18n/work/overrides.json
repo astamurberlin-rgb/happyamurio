@@ -37,8 +37,8 @@
  },
  "common.nastroyki": {
   "ru": "Настройки",
-  "de": "Optionen",
-  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+  "de": "Einstellungen",
+  "why": "Проверка Миши 08.12.2026, принято"
  },
  "day.svyazi": {
   "ru": "Связи",
@@ -47,8 +47,8 @@
  },
  "meal.sborniki": {
   "ru": "Сборники",
-  "de": "Sammlung",
-  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+  "de": "Sammlungen",
+  "why": "Проверка Миши 08.12.2026, принято"
  },
  "common.ne_ukazan_2": {
   "ru": "Не указан",
@@ -57,7 +57,115 @@
  },
  "common.trenirovki": {
   "ru": "Тренировки",
-  "es": "Entrenos",
-  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+  "es": "Entrenamientos",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "common.regulyarnost_trenirovok": {
+  "de": "Trainingsrhythmus",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "day.diktovka_zdes_ne_rabotaet_otmet": {
+  "en": "Dictation isn't available here. Mark a value on a scale or select a tag to reveal “Save”.",
+  "de": "Diktieren geht hier nicht. Wähl einen Wert auf der Skala oder ein Label aus. Dann erscheint „Speichern“.",
+  "es": "Aquí no puedes dictar. Marca un valor en la escala o elige una etiqueta y aparecerá «Guardar».",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "day.otmeneno_ostalos": {
+  "de": "Rückgängig gemacht · {ruDate} · {t} · jetzt {tapTotal}",
+  "es": "Deshecho · {ruDate} · {t} · ahora {tapTotal}",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.plov_390_g_iz_nikh": {
+  "en": "“Pilaf 390 g, 160 g of it meat, and a glass of juice” — the meat is inside the pilaf, the juice is separate.",
+  "de": "„Pilaw 390 g, davon 160 g Fleisch, und ein Glas Saft“ — das Fleisch steckt im Pilaw, der Saft zählt extra.",
+  "es": "«Pilaf de 390 g, de ellos 160 g de carne, y un vaso de zumo» — la carne va dentro del pilaf, el zumo aparte.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.tvorog_5_200_g_ogurets": {
+  "en": "cottage cheese 5% 200 g, cucumber 1 pc, rye bread 1 slice, Greek yogurt 30 g",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.bazy": {
+  "es": "Bases de datos",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.otkryt_bazy": {
+  "es": "Abrir bases de datos",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.g_vmeste_s_otkhodom_skolko": {
+  "en": "{esc} — {fmt} g including the part you didn't eat. How much does that part weigh? Tell me the weight and I'll subtract it.",
+  "de": "{esc} – {fmt} g insgesamt. Wie viel wiegt der Teil, den du nicht gegessen hast? Nenn mir das Gewicht, dann ziehe ich es ab.",
+  "es": "{esc} — {fmt} g en total. ¿Cuánto pesa la parte que no te has comido? Dime el peso y lo resto.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.koreyskie_miska_risa_210_g": {
+  "de": "Koreanische Portionen: Schale Reis – 210 g, Ramyeon zubereitet – 500 ml, Packung – 120 g, Kimchi – 40 g, Flasche Soju – 360 ml. Mit „Kimchi“ ist das übliche Kimchi aus Chinakohl gemeint.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.otmenil_zamenu_prezhnyuyu_zapis_vernul": {
+  "de": "Ersetzung rückgängig gemacht. Der vorige Eintrag ist wieder da.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.pokhozhe_eto_gotovka_skolko_poluchilos_2": {
+  "en": "Looks like that's how many you made. I didn't log anything. Tell me how much you had.",
+  "de": "Das klingt nach der Menge, die du zubereitet hast. Ich habe nichts eingetragen. Sag mir, wie viel du gegessen hast.",
+  "es": "Parece que es la cantidad que has preparado. No he anotado nada. Dime cuánto has comido.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.skachat_dlya_raboty_bez_interneta": {
+  "de": "Offline verfügbar machen",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.v_baze_net_zapis_ostavil_2": {
+  "de": "„{esc}“ ist nicht in der Datenbank. Eintrag bleibt unverändert; ich habe es zur Liste fehlender Lebensmittel hinzugefügt.",
+  "es": "«{esc}» no está en la base. La entrada se queda como estaba y lo he añadido a la lista de alimentos que faltan.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "common.parol_ne_podkhodit_nuzhno_ne": {
+  "de": "Dein Passwort muss mindestens 8 Zeichen haben",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "common.vkhod_ustarel_voydi_zanovo": {
+  "en": "Session expired. Sign in again.",
+  "de": "Sitzung abgelaufen. Melde dich erneut an.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "common.vklyuchit_i_vybrat_google": {
+  "de": "Aktivieren und Google wählen",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "day.dnevnik_iz_fayla_ne_zagruzhaetsya": {
+  "es": "El diario no se importa desde un archivo: está en tu cuenta de Happy y se sincroniza automáticamente",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "sport.ladoni_k_sebe_uzhe_plech": {
+  "es": "palmas hacia ti, agarre más estrecho que los hombros",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "sport.ladoni_ot_sebya_shire_plech": {
+  "es": "palmas hacia delante, agarre más ancho que los hombros",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "sport.ladoni_ot_sebya_uzhe_plech": {
+  "es": "palmas hacia delante, agarre más estrecho que los hombros",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "sport.nastroyki_otdelnogo_taymera": {
+  "de": "Separater Timer: Einstellungen",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "sport.podem_na_noski_sidya_v": {
+  "en": "Seated calf raise (machine)",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "sport.vremya_mozhno_popravit_lishnee_snyat": {
+  "de": "{date}{x}. Du kannst die Uhrzeit ändern und überzählige Eingaben rückgängig machen.",
+  "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.utochnenie_k_otvetu_kak_gotovit": {
+  "de": "Nachfrage zur Antwort „Zubereitung“: Nach „wie koche ich Kürbis“ kannst du fragen „in kaltes oder kochendes Wasser geben?“ — der Bot sucht die Antwort zur vorigen Frage. „Und Buchweizen?“ — dieselbe Frage zu Buchweizen. Steht die Antwort schon in derselben Karte („und tiefgefroren?“ nach Brokkoli), zeigt der Bot sie noch einmal; wenn nicht, sagt er „weiß ich noch nicht“ und speichert die Frage. „Woran erkenne ich, dass es gar ist?“ — die Garprobe aus derselben Karte. „Wasser abgießen?“ — was nach dem Kochen zu tun ist. „Ich habe gegessen“, „trag ein“, ein Satz mit Gewicht — bleibt ein Eintrag.",
+  "es": "Aclaración a la respuesta «Cómo cocinar»: tras «cómo cocer la calabaza» puedes preguntar «¿se echa en agua fría o hirviendo?» — el bot busca la respuesta según la pregunta anterior. «¿Y el trigo sarraceno?» — la misma pregunta sobre el trigo sarraceno. Si la respuesta ya está en la misma tarjeta («¿y congelado?» después del brócoli), el bot la vuelve a mostrar; si no, dice «aún no lo sé» y guarda la pregunta. «¿Cómo sé que está hecho?» — el punto de cocción, de la misma tarjeta. «¿Escurro el agua?» — qué hacer después de cocer. «He comido», «anota», una frase con peso — sigue siendo una entrada.",
+  "why": "Проверка Миши 08.12.2026, принято"
  }
 }

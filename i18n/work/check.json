@@ -2,11 +2,11 @@
  "report": {
   "strings": 5730,
   "translated": 5906,
-  "with_issues": 95,
+  "with_issues": 94,
   "issue_kinds": [
    [
     "too long",
-    104
+    107
    ],
    [
     "glossary says “Bilanz”",
@@ -14,18 +14,6 @@
    ],
    [
     "glossary says “Balance”",
-    1
-   ],
-   [
-    "glossary says “Entrenamientos”",
-    1
-   ],
-   [
-    "glossary says “Einstellungen”",
-    1
-   ],
-   [
-    "glossary says “Sammlungen”",
     1
    ],
    [
@@ -222,9 +210,6 @@
    "de: glossary says “Bilanz”",
    "es: glossary says “Balance”"
   ],
-  "common.trenirovki": [
-   "es: glossary says “Entrenamientos”"
-  ],
   "common.szhech": [
    "de: too long (13 chars vs 5 in Russian) — shorten"
   ],
@@ -233,9 +218,6 @@
   ],
   "common.voyti": [
    "es: too long (14 chars vs 5 in Russian) — shorten"
-  ],
-  "common.nastroyki": [
-   "de: glossary says “Einstellungen”"
   ],
   "day.utrom": [
    "en: too long (14 chars vs 5 in Russian) — shorten",
@@ -272,7 +254,7 @@
    "es: too long (32 chars vs 17 in Russian) — shorten"
   ],
   "common.vkhod_ustarel_voydi_zanovo": [
-   "de: too long (43 chars vs 27 in Russian) — shorten",
+   "de: too long (41 chars vs 27 in Russian) — shorten",
    "es: too long (41 chars vs 27 in Russian) — shorten"
   ],
   "common.vvedi_tekushchiy_parol_happy": [
@@ -322,7 +304,8 @@
    "es: too long (46 chars vs 31 in Russian) — shorten"
   ],
   "meal.bazy": [
-   "de: too long (11 chars vs 4 in Russian) — shorten"
+   "de: too long (11 chars vs 4 in Russian) — shorten",
+   "es: too long (14 chars vs 4 in Russian) — shorten"
   ],
   "meal.vozmu_sostav_u_pokhozhego_produkta": [
    "de: too long (115 chars vs 78 in Russian) — shorten"
@@ -335,6 +318,9 @@
   ],
   "meal.v_forme": [
    "es: too long (16 chars vs 7 in Russian) — shorten"
+  ],
+  "meal.otmenil_zamenu_prezhnyuyu_zapis_vernul": [
+   "de: too long (63 chars vs 38 in Russian) — shorten"
   ],
   "meal.v_baze_net_pokhozhee": [
    "de: too long (44 chars vs 28 in Russian) — shorten"
@@ -374,13 +360,13 @@
   "meal.poka_tak_ne_umeyu_skazhi": [
    "de: too long (68 chars vs 45 in Russian) — shorten"
   ],
+  "meal.v_baze_net_zapis_ostavil_2": [
+   "de: too long (121 chars vs 81 in Russian) — shorten"
+  ],
   "meal.bady": [
    "en: too long (11 chars vs 4 in Russian) — shorten",
    "de: too long (11 chars vs 4 in Russian) — shorten",
    "es: too long (11 chars vs 4 in Russian) — shorten"
-  ],
-  "meal.sborniki": [
-   "de: glossary says “Sammlungen”"
   ],
   "meal.chto_sel": [
    "de: too long (20 chars vs 8 in Russian) — shorten",
@@ -444,7 +430,7 @@
    "de: too long (59 chars vs 34 in Russian) — shorten"
   ],
   "sport.vremya_mozhno_popravit_lishnee_snyat": [
-   "de: too long (82 chars vs 49 in Russian) — shorten"
+   "de: too long (83 chars vs 49 in Russian) — shorten"
   ],
   "sport.sbros_taymer_dlya_novoy_zapisi": [
    "de: too long (45 chars vs 30 in Russian) — shorten",
@@ -497,16 +483,16 @@
   ],
   "sport.ladoni_ot_sebya_shire_plech": [
    "de: too long (47 chars vs 25 in Russian) — shorten",
-   "es: too long (47 chars vs 25 in Russian) — shorten"
+   "es: too long (54 chars vs 25 in Russian) — shorten"
   ],
   "sport.ladoni_ot_sebya_uzhe_plech": [
    "de: too long (46 chars vs 24 in Russian) — shorten",
-   "es: too long (50 chars vs 24 in Russian) — shorten"
+   "es: too long (57 chars vs 24 in Russian) — shorten"
   ],
   "sport.ladoni_k_sebe_uzhe_plech": [
    "en: too long (41 chars vs 23 in Russian) — shorten",
    "de: too long (43 chars vs 23 in Russian) — shorten",
-   "es: too long (45 chars vs 23 in Russian) — shorten"
+   "es: too long (52 chars vs 23 in Russian) — shorten"
   ]
  }
 }

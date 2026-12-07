@@ -124,48 +124,6 @@
   "fix": "de: glossary says “Bilanz”; es: glossary says “Balance”"
  },
  {
-  "key": "common.trenirovki",
-  "ru": "Тренировки",
-  "apps": [
-   "day",
-   "meal",
-   "sport"
-  ],
-  "where": [
-   "day-62/energy-widget.js:135",
-   "day-62/index.html:3921",
-   "day-62/index.html:4085",
-   "day-62/index.html:4172",
-   "day-62/index.html:4176",
-   "day-62/index.html:4232",
-   "day-62/index.html:4321",
-   "meal-34/index.html:3373",
-   "sport-46/sport/src/app.js:35",
-   "sport-46/sport/src/app.js:49",
-   "sport-46/sport/src/energy-widget.js:153",
-   "sport-46/sport/src/planning.js:6",
-   "sport-46/sport/src/refinements.js:24",
-   "sport-46/sport/src/refinements.js:31",
-   "sport-46/sport/src/refinements.js:73"
-  ],
-  "kind": [
-   "js",
-   "button",
-   "b"
-  ],
-  "ctx": [
-   "call metricRow(), in widget",
-   "call jBars(), in woPerHTML",
-   "call jrSec(), in renderTrends"
-  ],
-  "prev": {
-   "en": "Workouts",
-   "de": "Trainings",
-   "es": "Entrenos"
-  },
-  "fix": "es: glossary says “Entrenamientos”"
- },
- {
   "key": "common.szhech",
   "ru": "Сжечь",
   "apps": [
@@ -254,28 +212,6 @@
    "es": "Iniciar sesión"
   },
   "fix": "es: too long (14 chars vs 5 in Russian) — shorten"
- },
- {
-  "key": "common.nastroyki",
-  "ru": "Настройки",
-  "apps": [
-   "day",
-   "meal"
-  ],
-  "where": [
-   "day-62/index.html:1736",
-   "meal-34/index.html:2187"
-  ],
-  "kind": [
-   "span"
-  ],
-  "ctx": [],
-  "prev": {
-   "en": "Settings",
-   "de": "Optionen",
-   "es": "Ajustes"
-  },
-  "fix": "de: glossary says “Einstellungen”"
  },
  {
   "key": "day.utrom",
@@ -433,7 +369,7 @@
   "prev": {
    "en": "The diary isn't loaded from a file: it's stored in your Happy account and syncs on its own",
    "de": "Das Tagebuch wird nicht aus einer Datei geladen: Es liegt in deinem Happy-Konto und wird von selbst synchronisiert",
-   "es": "El diario no se carga desde un archivo: se guarda en tu cuenta de Happy y llega solo"
+   "es": "El diario no se importa desde un archivo: está en tu cuenta de Happy y se sincroniza automáticamente"
   },
   "fix": "de: too long (114 chars vs 76 in Russian) — shorten"
  },
@@ -543,11 +479,11 @@
    "return, in errorText"
   ],
   "prev": {
-   "en": "Sign-in expired. Sign in again.",
-   "de": "Anmeldung abgelaufen. Melde dich erneut an.",
+   "en": "Session expired. Sign in again.",
+   "de": "Sitzung abgelaufen. Melde dich erneut an.",
    "es": "Sesión caducada. Vuelve a iniciar sesión."
   },
-  "fix": "de: too long (43 chars vs 27 in Russian) — shorten; es: too long (41 chars vs 27 in Russian) — shorten"
+  "fix": "de: too long (41 chars vs 27 in Russian) — shorten; es: too long (41 chars vs 27 in Russian) — shorten"
  },
  {
   "key": "common.vvedi_tekushchiy_parol_happy",
@@ -934,9 +870,9 @@
   "prev": {
    "en": "Databases",
    "de": "Datenbanken",
-   "es": "Bases"
+   "es": "Bases de datos"
   },
-  "fix": "de: too long (11 chars vs 4 in Russian) — shorten"
+  "fix": "de: too long (11 chars vs 4 in Russian) — shorten; es: too long (14 chars vs 4 in Russian) — shorten"
  },
  {
   "key": "meal.vozmu_sostav_u_pokhozhego_produkta",
@@ -1025,6 +961,28 @@
    "es": "En el formulario"
   },
   "fix": "es: too long (16 chars vs 7 in Russian) — shorten"
+ },
+ {
+  "key": "meal.otmenil_zamenu_prezhnyuyu_zapis_vernul",
+  "ru": "Отменил замену. Прежнюю запись вернул.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1272"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set c.msg, in commit"
+  ],
+  "prev": {
+   "en": "Replacement undone. Previous entry restored.",
+   "de": "Ersetzung rückgängig gemacht. Der vorige Eintrag ist wieder da.",
+   "es": "Reemplazo deshecho. Entrada anterior restaurada."
+  },
+  "fix": "de: too long (63 chars vs 38 in Russian) — shorten"
  },
  {
   "key": "meal.v_baze_net_pokhozhee",
@@ -1291,6 +1249,28 @@
   "fix": "de: too long (68 chars vs 45 in Russian) — shorten"
  },
  {
+  "key": "meal.v_baze_net_zapis_ostavil_2",
+  "ru": "В базе нет «{esc}». Запись оставил как была, а это добавил в список недостающего.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:6077"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in correct0"
+  ],
+  "prev": {
+   "en": "“{esc}” isn't in the database. Entry left as it was, and I added it to the missing list.",
+   "de": "„{esc}“ ist nicht in der Datenbank. Eintrag bleibt unverändert; ich habe es zur Liste fehlender Lebensmittel hinzugefügt.",
+   "es": "«{esc}» no está en la base. La entrada se queda como estaba y lo he añadido a la lista de alimentos que faltan."
+  },
+  "fix": "de: too long (121 chars vs 81 in Russian) — shorten"
+ },
+ {
   "key": "meal.bady",
   "ru": "БАДы",
   "apps": [
@@ -1321,28 +1301,6 @@
    "es": "Suplementos"
   },
   "fix": "en: too long (11 chars vs 4 in Russian) — shorten; de: too long (11 chars vs 4 in Russian) — shorten; es: too long (11 chars vs 4 in Russian) — shorten"
- },
- {
-  "key": "meal.sborniki",
-  "ru": "Сборники",
-  "apps": [
-   "meal"
-  ],
-  "where": [
-   "meal-34/collections.js:157"
-  ],
-  "kind": [
-   "js"
-  ],
-  "ctx": [
-   "set dock.textContent, in mount"
-  ],
-  "prev": {
-   "en": "Collections",
-   "de": "Sammlung",
-   "es": "Colecciones"
-  },
-  "fix": "de: glossary says “Sammlungen”"
  },
  {
   "key": "meal.chto_sel",
@@ -1787,10 +1745,10 @@
   ],
   "prev": {
    "en": "{date}{x}. You can correct the time and undo extra taps.",
-   "de": "{date}{x}. Du kannst die Uhrzeit korrigieren und überzähliges Tippen zurücknehmen.",
+   "de": "{date}{x}. Du kannst die Uhrzeit ändern und überzählige Eingaben rückgängig machen.",
    "es": "{date}{x}. Puedes corregir la hora y deshacer los toques de más."
   },
-  "fix": "de: too long (82 chars vs 49 in Russian) — shorten"
+  "fix": "de: too long (83 chars vs 49 in Russian) — shorten"
  },
  {
   "key": "sport.sbros_taymer_dlya_novoy_zapisi",
@@ -2098,7 +2056,7 @@
    "machine-seated-calf (en in library: Machine seated calf raise)"
   ],
   "prev": {
-   "en": "Machine seated calf raise",
+   "en": "Seated calf raise (machine)",
    "de": "Wadenheben sitzend am Gerät",
    "es": "Elevación de talones en máquina, posición sentada"
   },
@@ -2166,9 +2124,9 @@
   "prev": {
    "en": "palms facing away, wider than shoulders",
    "de": "Handflächen nach vorn, weiter als schulterbreit",
-   "es": "palmas hacia delante, más ancho que los hombros"
+   "es": "palmas hacia delante, agarre más ancho que los hombros"
   },
-  "fix": "de: too long (47 chars vs 25 in Russian) — shorten; es: too long (47 chars vs 25 in Russian) — shorten"
+  "fix": "de: too long (47 chars vs 25 in Russian) — shorten; es: too long (54 chars vs 25 in Russian) — shorten"
  },
  {
   "key": "sport.ladoni_ot_sebya_uzhe_plech",
@@ -2188,9 +2146,9 @@
   "prev": {
    "en": "palms facing away, narrower than shoulders",
    "de": "Handflächen nach vorn, enger als schulterbreit",
-   "es": "palmas hacia delante, más estrecho que los hombros"
+   "es": "palmas hacia delante, agarre más estrecho que los hombros"
   },
-  "fix": "de: too long (46 chars vs 24 in Russian) — shorten; es: too long (50 chars vs 24 in Russian) — shorten"
+  "fix": "de: too long (46 chars vs 24 in Russian) — shorten; es: too long (57 chars vs 24 in Russian) — shorten"
  },
  {
   "key": "sport.ladoni_k_sebe_uzhe_plech",
@@ -2210,8 +2168,8 @@
   "prev": {
    "en": "palms facing you, narrower than shoulders",
    "de": "Handflächen zu dir, enger als schulterbreit",
-   "es": "palmas hacia ti, más estrecho que los hombros"
+   "es": "palmas hacia ti, agarre más estrecho que los hombros"
   },
-  "fix": "en: too long (41 chars vs 23 in Russian) — shorten; de: too long (43 chars vs 23 in Russian) — shorten; es: too long (45 chars vs 23 in Russian) — shorten"
+  "fix": "en: too long (41 chars vs 23 in Russian) — shorten; de: too long (43 chars vs 23 in Russian) — shorten; es: too long (52 chars vs 23 in Russian) — shorten"
  }
 ]

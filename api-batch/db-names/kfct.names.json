@@ -51,8 +51,8 @@
    "es": "Almendra, sazonada, tostada"
   },
   "E0210000580a": {
-   "de": "Lotossamen, unreif, frisch",
-   "es": "Semilla de loto, inmadura, fresca"
+   "de": "Lotossamen, unreif, roh",
+   "es": "Semilla de loto, inmadura, cruda"
   },
   "E0220000000a": {
    "de": "Ginkgonuss (Eunhaeng), roh",
@@ -179,16 +179,16 @@
    "es": "Pipas de calabaza, sazonadas, tostadas"
   },
   "F001000B110a": {
-   "de": "Taigawurzel (Gasiogalpi), Blattknospen, frisch",
-   "es": "Ginseng siberiano (Gasiogalpi), brotes, fresco"
+   "de": "Taigawurzel (Gasiogalpi), Blattknospen, roh",
+   "es": "Ginseng siberiano (Gasiogalpi), brotes, crudo"
   },
   "F001000B119c": {
    "de": "Taigawurzel (Gasiogalpi), Blattknospen, blanchiert",
    "es": "Ginseng siberiano (Gasiogalpi), brotes, escaldado"
   },
   "F0030000000a": {
-   "de": "Aubergine (Gaji), frisch",
-   "es": "Berenjena (Gaji), fresca"
+   "de": "Aubergine (Gaji), roh",
+   "es": "Berenjena (Gaji), cruda"
   },
   "F0030000009c": {
    "de": "Aubergine (Gaji), blanchiert",
@@ -203,12 +203,12 @@
    "es": "Berenjena (Gaji), salada"
   },
   "F0040000000a": {
-   "de": "Blattsenf (Gat), frisch",
-   "es": "Mostaza de hoja (Gat), fresca"
+   "de": "Blattsenf (Gat), roh",
+   "es": "Mostaza de hoja (Gat), cruda"
   },
   "F0040010000a": {
-   "de": "Blattsenf (Gat), Dolsan, frisch",
-   "es": "Mostaza de hoja (Gat), Dolsan, fresca"
+   "de": "Blattsenf (Gat), Dolsan, roh",
+   "es": "Mostaza de hoja (Gat), Dolsan, cruda"
   },
   "F0040010009b": {
    "de": "Blattsenf (Gat), Dolsan, gekocht",
@@ -219,32 +219,32 @@
    "es": "Mostaza de hoja (Gat), Dolsan, al vapor"
   },
   "F0930000000a": {
-   "de": "Gemüseamarant (Bireum), frisch",
-   "es": "Amaranto comestible (Bireum), fresco"
+   "de": "Gemüseamarant (Bireum), roh",
+   "es": "Amaranto comestible (Bireum), crudo"
   },
   "F0930000009c": {
    "de": "Gemüseamarant (Bireum), blanchiert",
    "es": "Amaranto comestible (Bireum), escaldado"
   },
   "F0080000000a": {
-   "de": "Japanischer Haarstrang (Gaetgireumnamul), Blatt, frisch",
-   "es": "Peucedano japonés (Gaetgireumnamul), hoja, fresca"
+   "de": "Japanischer Haarstrang (Gaetgireumnamul), Blatt, roh",
+   "es": "Peucedano japonés (Gaetgireumnamul), hoja, cruda"
   },
   "F0080010000a": {
-   "de": "Japanischer Haarstrang (Gaetgireumnamul), Blatt, Freilandanbau, frisch",
-   "es": "Peucedano japonés (Gaetgireumnamul), hoja, cultivo al aire libre, fresca"
+   "de": "Japanischer Haarstrang (Gaetgireumnamul), Blatt, Freilandanbau, roh",
+   "es": "Peucedano japonés (Gaetgireumnamul), hoja, cultivo al aire libre, cruda"
   },
   "F0080011130a": {
-   "de": "Japanischer Haarstrang (Gaetgireumnamul), junges Blatt, Freilandanbau, frisch",
-   "es": "Peucedano japonés (Gaetgireumnamul), hoja joven, cultivo al aire libre, fresca"
+   "de": "Japanischer Haarstrang (Gaetgireumnamul), junges Blatt, Freilandanbau, roh",
+   "es": "Peucedano japonés (Gaetgireumnamul), hoja joven, cultivo al aire libre, cruda"
   },
   "F0080020000a": {
-   "de": "Japanischer Haarstrang (Gaetgireumnamul), Blatt, Gewächshausanbau, frisch",
-   "es": "Peucedano japonés (Gaetgireumnamul), hoja, cultivo en invernadero, fresca"
+   "de": "Japanischer Haarstrang (Gaetgireumnamul), Blatt, Gewächshausanbau, roh",
+   "es": "Peucedano japonés (Gaetgireumnamul), hoja, cultivo en invernadero, cruda"
   },
   "F0080021130a": {
-   "de": "Japanischer Haarstrang (Gaetgireumnamul), junges Blatt, Gewächshausanbau, frisch",
-   "es": "Peucedano japonés (Gaetgireumnamul), hoja joven, cultivo en invernadero, fresca"
+   "de": "Japanischer Haarstrang (Gaetgireumnamul), junges Blatt, Gewächshausanbau, roh",
+   "es": "Peucedano japonés (Gaetgireumnamul), hoja joven, cultivo en invernadero, cruda"
   },
   "F0080000009c": {
    "de": "Japanischer Haarstrang (Gaetgireumnamul), Blatt, blanchiert",
@@ -267,60 +267,60 @@
    "es": "Peucedano japonés (Gaetgireumnamul), hoja joven, cultivo en invernadero, escaldada"
   },
   "F1060000000a": {
-   "de": "Salz-Schuppenmiere (Sebalnamul), frisch",
-   "es": "Espérgula salina (Sebalnamul), fresca"
+   "de": "Salz-Schuppenmiere (Sebalnamul), roh",
+   "es": "Espérgula salina (Sebalnamul), cruda"
   },
   "F1060000009c": {
    "de": "Salz-Schuppenmiere (Sebalnamul), blanchiert",
    "es": "Espérgula salina (Sebalnamul), escaldada"
   },
   "F1790000000a": {
-   "de": "Japanische Strandsode, frisch",
-   "es": "Sosa japonesa, fresca"
+   "de": "Japanische Strandsode, roh",
+   "es": "Sosa japonesa, cruda"
   },
   "F2230010000a": {
-   "de": "Queller, Freilandanbau, frisch",
-   "es": "Salicornia, cultivo al aire libre, fresca"
+   "de": "Queller, Freilandanbau, roh",
+   "es": "Salicornia, cultivo al aire libre, cruda"
   },
   "F2230020000a": {
-   "de": "Queller, Gewächshausanbau, frisch",
-   "es": "Salicornia, cultivo en invernadero, fresca"
+   "de": "Queller, Gewächshausanbau, roh",
+   "es": "Salicornia, cultivo en invernadero, cruda"
   },
   "F2200000009a": {
    "de": "Queller, Pellets",
    "es": "Salicornia, gránulos"
   },
   "F010000B090a": {
-   "de": "Rettich, Gegeol, Wurzel, frisch",
-   "es": "Rábano, Gegeol, raíz, fresca"
+   "de": "Rettich, Gegeol, Wurzel, roh",
+   "es": "Rábano, Gegeol, raíz, cruda"
   },
   "F010000B140a": {
-   "de": "Rettich, Gegeol, Blatt, frisch",
-   "es": "Rábano, Gegeol, hoja, fresca"
+   "de": "Rettich, Gegeol, Blatt, roh",
+   "es": "Rábano, Gegeol, hoja, cruda"
   },
   "F0110020000a": {
-   "de": "Blattsenf (Gyeoja), grün, frisch",
-   "es": "Mostaza de hoja (Gyeoja), verde, fresca"
+   "de": "Blattsenf (Gyeoja), grün, roh",
+   "es": "Mostaza de hoja (Gyeoja), verde, cruda"
   },
   "F0110010000a": {
-   "de": "Blattsenf (Gyeoja), rot, frisch",
-   "es": "Mostaza de hoja (Gyeoja), roja, fresca"
+   "de": "Blattsenf (Gyeoja), rot, roh",
+   "es": "Mostaza de hoja (Gyeoja), roja, cruda"
   },
   "F2360002660a": {
-   "de": "Mizuna (Gyeongsuchae), junges Blatt, frisch",
-   "es": "Mizuna (Gyeongsuchae), hoja joven, fresca"
+   "de": "Mizuna (Gyeongsuchae), junges Blatt, roh",
+   "es": "Mizuna (Gyeongsuchae), hoja joven, cruda"
   },
   "F208000B140a": {
-   "de": "Süßkartoffel (Goguma), Blatt, frisch",
-   "es": "Batata (Goguma), hoja, fresca"
+   "de": "Süßkartoffel (Goguma), Blatt, roh",
+   "es": "Batata (Goguma), hoja, cruda"
   },
   "F208000B149c": {
    "de": "Süßkartoffel (Goguma), Blatt, blanchiert",
    "es": "Batata (Goguma), hoja, escaldada"
   },
   "F208000B160a": {
-   "de": "Süßkartoffel (Goguma), Stängel, frisch",
-   "es": "Batata (Goguma), tallo, fresco"
+   "de": "Süßkartoffel (Goguma), Stängel, roh",
+   "es": "Batata (Goguma), tallo, crudo"
   },
   "F208000B169c": {
    "de": "Süßkartoffel (Goguma), Stängel, blanchiert",
@@ -2003,8 +2003,8 @@
    "es": "Pez hielo, seco, tiras"
   },
   "L013000B160a": {
-   "de": "Wakame, Stiel, frisch",
-   "es": "Wakame, tallo, fresco"
+   "de": "Wakame, Stiel, roh",
+   "es": "Wakame, tallo, crudo"
   },
   "L013000B16Lb": {
    "de": "Wakame, Stiel, entsalzt, gekocht",
@@ -2023,12 +2023,12 @@
    "es": "Campylaephora hypnaeoides (alga roja), seca"
   },
   "L0180000000a": {
-   "de": "Wasserschild (Brasenia schreberi), frisch",
-   "es": "Brasenia schreberi, fresca"
+   "de": "Wasserschild (Brasenia schreberi), roh",
+   "es": "Brasenia schreberi, cruda"
   },
   "L0190000000a": {
-   "de": "Gelidium (Rotalge), frisch",
-   "es": "Gelidium (alga roja), fresca"
+   "de": "Gelidium (Rotalge), roh",
+   "es": "Gelidium (alga roja), cruda"
   },
   "L0200000009a": {
    "de": "Gelidium-Gelee",
@@ -2043,8 +2043,8 @@
    "es": "Musgo de Irlanda (Chondrus), seco"
   },
   "L0230000000a": {
-   "de": "Codium (Grünalge), frisch",
-   "es": "Codium (alga verde), fresca"
+   "de": "Codium (Grünalge), roh",
+   "es": "Codium (alga verde), cruda"
   },
   "L0230000001a": {
    "de": "Codium (Grünalge), getrocknet",
@@ -2055,8 +2055,8 @@
    "es": "Chlorella, seca"
   },
   "L0260000000a": {
-   "de": "Hijiki, frisch",
-   "es": "Hijiki, fresca"
+   "de": "Hijiki, roh",
+   "es": "Hijiki, cruda"
   },
   "L0260000001a": {
    "de": "Hijiki, getrocknet",
@@ -2067,8 +2067,8 @@
    "es": "Hijiki, cocida y seca"
   },
   "L0270000000a": {
-   "de": "Grünalgen (Meersalat), frisch",
-   "es": "Algas verdes (lechuga de mar), frescas"
+   "de": "Grünalgen (Meersalat), roh",
+   "es": "Algas verdes (lechuga de mar), crudas"
   },
   "L0270000001a": {
    "de": "Grünalgen (Meersalat), getrocknet",
@@ -2683,8 +2683,8 @@
    "es": "Salsa pad thai"
   },
   "R0590000000a": {
-   "de": "Pfefferminze, frisch",
-   "es": "Menta piperita, fresca"
+   "de": "Pfefferminze, roh",
+   "es": "Menta piperita, cruda"
   },
   "R0110000009a": {
    "de": "Schnitzelsauce",
@@ -3503,8 +3503,8 @@
    "es": "Lavanda, seca"
   },
   "R0650000000a": {
-   "de": "Zitronengras (Citronella), frisch",
-   "es": "Hierba limón (citronela), fresca"
+   "de": "Zitronengras (Citronella), roh",
+   "es": "Hierba limón (citronela), cruda"
   },
   "R0460000001a": {
    "de": "Rosmarin, getrocknet",
@@ -3551,8 +3551,8 @@
    "es": "Menta, seca"
   },
   "R047001B140a": {
-   "de": "Apfelminze, frisch",
-   "es": "Menta manzana, fresca"
+   "de": "Apfelminze, roh",
+   "es": "Menta manzana, cruda"
   },
   "R0630000009a": {
    "de": "Barbecuesauce",
@@ -3615,8 +3615,8 @@
    "es": "Col china (baechu), seca, cocida"
   },
   "F0870002930a": {
-   "de": "Chinakohl (Baechu), Herzblätter (Albaegi), frisch",
-   "es": "Col china (baechu), parte interior (albaegi), fresca"
+   "de": "Chinakohl (Baechu), Herzblätter (Albaegi), roh",
+   "es": "Col china (baechu), parte interior (albaegi), cruda"
   },
   "F0870002939b": {
    "de": "Chinakohl (Baechu), Herzblätter (Albaegi), gekocht",
@@ -3627,28 +3627,28 @@
    "es": "Col china (baechu), parte interior (albaegi), al vapor"
   },
   "F0870002940a": {
-   "de": "Chinakohl (Baechu), Außenblätter (Ugeoji), frisch",
-   "es": "Col china (baechu), hojas exteriores (ugeoji), frescas"
+   "de": "Chinakohl (Baechu), Außenblätter (Ugeoji), roh",
+   "es": "Col china (baechu), hojas exteriores (ugeoji), crudas"
   },
   "F0870002949b": {
    "de": "Chinakohl (Baechu), Außenblätter (Ugeoji), gekocht",
    "es": "Col china (baechu), hojas exteriores (ugeoji), cocidas"
   },
   "F0870070000a": {
-   "de": "Chinakohl (Baechu), aus biologischem Anbau, frisch",
-   "es": "Col china (baechu), cultivo ecológico, fresca"
+   "de": "Chinakohl (Baechu), aus biologischem Anbau, roh",
+   "es": "Col china (baechu), cultivo ecológico, cruda"
   },
   "F0870030000a": {
-   "de": "Chinakohl, Frühlingsblätter, frisch",
-   "es": "Col china, hojas de primavera, fresca"
+   "de": "Chinakohl, Frühlingsblätter, roh",
+   "es": "Col china, hojas de primavera, cruda"
   },
   "F0870030009c": {
    "de": "Chinakohl, Frühlingsblätter, blanchiert",
    "es": "Col china, hojas de primavera, escaldada"
   },
   "F1360000000a": {
-   "de": "Chinakohl, Winteranbau, frisch",
-   "es": "Col china, cultivo de invierno, fresca"
+   "de": "Chinakohl, Winteranbau, roh",
+   "es": "Col china, cultivo de invierno, cruda"
   },
   "F1360000009c": {
    "de": "Chinakohl, Winteranbau, blanchiert",
@@ -3663,32 +3663,32 @@
    "es": "Hierba alang-alang, raíz, seca"
   },
   "F230000B090a": {
-   "de": "Speiselilienzwiebel, Wurzel, frisch",
-   "es": "Bulbo de lirio comestible, raíz, fresco"
+   "de": "Speiselilienzwiebel, Wurzel, roh",
+   "es": "Bulbo de lirio comestible, raíz, crudo"
   },
   "F213000B115a": {
    "de": "Gerste, junge Gerste, Pulver",
    "es": "Cebada, cebada joven, en polvo"
   },
   "F213001B110a": {
-   "de": "Gerste, Nacktgerste, junge Gerste, frisch",
-   "es": "Cebada, desnuda, cebada joven, fresca"
+   "de": "Gerste, Nacktgerste, junge Gerste, roh",
+   "es": "Cebada, desnuda, cebada joven, cruda"
   },
   "F213002B110a": {
-   "de": "Gerste, Barsoy, junge Gerste, frisch",
-   "es": "Cebada, Barsoy, cebada joven, fresca"
+   "de": "Gerste, Barsoy, junge Gerste, roh",
+   "es": "Cebada, Barsoy, cebada joven, cruda"
   },
   "F213003B110a": {
-   "de": "Gerste, Keunalbori, junge Gerste, frisch",
-   "es": "Cebada, Keunalbori, cebada joven, fresca"
+   "de": "Gerste, Keunalbori, junge Gerste, roh",
+   "es": "Cebada, Keunalbori, cebada joven, cruda"
   },
   "F213003B118a": {
    "de": "Gerste, Keunalbori, junge Gerste, gefriergetrocknet",
    "es": "Cebada, Keunalbori, cebada joven, liofilizada"
   },
   "F2350000000a": {
-   "de": "Maulbeere, Blatt, frisch",
-   "es": "Morera, hoja, fresca"
+   "de": "Maulbeere, Blatt, roh",
+   "es": "Morera, hoja, cruda"
   },
   "F2350000009b": {
    "de": "Maulbeere, Blatt, gekocht",
@@ -3703,8 +3703,8 @@
    "es": "Morera, hoja, cocida y seca, cocida"
   },
   "F0900000000a": {
-   "de": "Ulleungdo-Aster, frisch",
-   "es": "Áster de Ulleungdo, fresco"
+   "de": "Ulleungdo-Aster, roh",
+   "es": "Áster de Ulleungdo, crudo"
   },
   "F0900000009c": {
    "de": "Ulleungdo-Aster, blanchiert",
@@ -3723,40 +3723,40 @@
    "es": "Áster de Ulleungdo, cocido y seco, cocido"
   },
   "F0910010000a": {
-   "de": "Schnittknoblauch, Berg-Lauch, frisch",
-   "es": "Cebollino chino, ajo de montaña, fresco"
+   "de": "Schnittknoblauch, Berg-Lauch, roh",
+   "es": "Cebollino chino, ajo de montaña, crudo"
   },
   "F0910020000a": {
-   "de": "Schnittknoblauch, Thunberg-Lauch, frisch",
-   "es": "Cebollino chino, cebollino de Thunberg, fresco"
+   "de": "Schnittknoblauch, Thunberg-Lauch, roh",
+   "es": "Cebollino chino, cebollino de Thunberg, crudo"
   },
   "F0910060000a": {
-   "de": "Schnittknoblauch (Solbuchu), frisch",
-   "es": "Cebollino chino (solbuchu), fresco"
+   "de": "Schnittknoblauch (Solbuchu), roh",
+   "es": "Cebollino chino (solbuchu), crudo"
   },
   "F0910060009c": {
    "de": "Schnittknoblauch (Solbuchu), blanchiert",
    "es": "Cebollino chino (solbuchu), escaldado"
   },
   "F0910040000a": {
-   "de": "Schnittknoblauch, einheimisch, frisch",
-   "es": "Cebollino chino, autóctono, fresco"
+   "de": "Schnittknoblauch, einheimisch, roh",
+   "es": "Cebollino chino, autóctono, crudo"
   },
   "F0910040009c": {
    "de": "Schnittknoblauch, einheimisch, blanchiert",
    "es": "Cebollino chino, autóctono, escaldado"
   },
   "F0910050000a": {
-   "de": "Schnittknoblauch (Hobuchu), frisch",
-   "es": "Cebollino chino (hobuchu), fresco"
+   "de": "Schnittknoblauch (Hobuchu), roh",
+   "es": "Cebollino chino (hobuchu), crudo"
   },
   "F0910050009c": {
    "de": "Schnittknoblauch (Hobuchu), blanchiert",
    "es": "Cebollino chino (hobuchu), escaldado"
   },
   "F0920000000a": {
-   "de": "Brokkoli, frisch",
-   "es": "Brócoli, fresco"
+   "de": "Brokkoli, roh",
+   "es": "Brócoli, crudo"
   },
   "F0920000009c": {
    "de": "Brokkoli, blanchiert",
@@ -3771,12 +3771,12 @@
    "es": "Brócoli, zumo exprimido directo"
   },
   "F092000B120a": {
-   "de": "Brokkoli, Sprossen, frisch",
-   "es": "Brócoli, brotes, frescos"
+   "de": "Brokkoli, Sprossen, roh",
+   "es": "Brócoli, brotes, crudos"
   },
   "F092000B140a": {
-   "de": "Brokkoli, Blatt, frisch",
-   "es": "Brócoli, hoja, fresca"
+   "de": "Brokkoli, Blatt, roh",
+   "es": "Brócoli, hoja, cruda"
   },
   "F092000B141a": {
    "de": "Brokkoli, Blatt, getrocknet",
@@ -3791,20 +3791,20 @@
    "es": "Brócoli, en polvo"
   },
   "F1590000000a": {
-   "de": "Funkie (Hosta clausa), frisch",
-   "es": "Hosta (Hosta clausa), fresca"
+   "de": "Funkie (Hosta clausa), roh",
+   "es": "Hosta (Hosta clausa), cruda"
   },
   "F0940000000a": {
-   "de": "Tatsoi (Daechae), frisch",
-   "es": "Tatsoi (daechae), fresco"
+   "de": "Tatsoi (Daechae), roh",
+   "es": "Tatsoi (daechae), crudo"
   },
   "F0940002660a": {
-   "de": "Tatsoi (Daechae), junge Blätter, frisch",
-   "es": "Tatsoi (daechae), hojas jóvenes, frescas"
+   "de": "Tatsoi (Daechae), junge Blätter, roh",
+   "es": "Tatsoi (daechae), hojas jóvenes, crudas"
   },
   "F095000B090a": {
-   "de": "Rote Bete, Wurzel, frisch",
-   "es": "Remolacha, raíz, fresca"
+   "de": "Rote Bete, Wurzel, roh",
+   "es": "Remolacha, raíz, cruda"
   },
   "F095000B099c": {
    "de": "Rote Bete, Wurzel, blanchiert",
@@ -3819,28 +3819,28 @@
    "es": "Remolacha, encurtida, en conserva"
   },
   "F095000B140a": {
-   "de": "Rote Bete, Blatt, frisch",
-   "es": "Remolacha, hoja, fresca"
+   "de": "Rote Bete, Blatt, roh",
+   "es": "Remolacha, hoja, cruda"
   },
   "F095000B149c": {
    "de": "Rote Bete, Blatt, blanchiert",
    "es": "Remolacha, hoja, escaldada"
   },
   "F0950002660a": {
-   "de": "Rote Bete, junge Blätter, frisch",
-   "es": "Remolacha, hojas jóvenes, frescas"
+   "de": "Rote Bete, junge Blätter, roh",
+   "es": "Remolacha, hojas jóvenes, crudas"
   },
   "F2090000000a": {
-   "de": "Zuckerrübe, frisch",
-   "es": "Remolacha azucarera, fresca"
+   "de": "Zuckerrübe, roh",
+   "es": "Remolacha azucarera, cruda"
   },
   "F0970000000a": {
-   "de": "Zuckerrohr, frisch",
-   "es": "Caña de azúcar, fresca"
+   "de": "Zuckerrohr, roh",
+   "es": "Caña de azúcar, cruda"
   },
   "F098000B150a": {
-   "de": "Allermannsharnisch, frisch",
-   "es": "Ajo victorial, fresco"
+   "de": "Allermannsharnisch, roh",
+   "es": "Ajo victorial, crudo"
   },
   "F098000B159c": {
    "de": "Allermannsharnisch, blanchiert",
@@ -3855,104 +3855,104 @@
    "es": "Barba de cabra, seca"
   },
   "F2270000000a": {
-   "de": "Sambungnyawa (Gynura procumbens), Blatt, frisch",
-   "es": "Sambungnyawa (Gynura procumbens), hoja, fresca"
+   "de": "Sambungnyawa (Gynura procumbens), Blatt, roh",
+   "es": "Sambungnyawa (Gynura procumbens), hoja, cruda"
   },
   "F217000B090a": {
-   "de": "Hooker-Lauch, Wurzel, frisch",
-   "es": "Cebollino de Hooker, raíz, fresca"
+   "de": "Hooker-Lauch, Wurzel, roh",
+   "es": "Cebollino de Hooker, raíz, cruda"
   },
   "F217000B140a": {
-   "de": "Hooker-Lauch, Blatt, frisch",
-   "es": "Cebollino de Hooker, hoja, fresca"
+   "de": "Hooker-Lauch, Blatt, roh",
+   "es": "Cebollino de Hooker, hoja, cruda"
   },
   "F217000B160a": {
-   "de": "Hooker-Lauch, Stängel, frisch",
-   "es": "Cebollino de Hooker, tallo, fresco"
+   "de": "Hooker-Lauch, Stängel, roh",
+   "es": "Cebollino de Hooker, tallo, crudo"
   },
   "F2170000000a": {
-   "de": "Hooker-Lauch, frisch",
-   "es": "Cebollino de Hooker, fresco"
+   "de": "Hooker-Lauch, roh",
+   "es": "Cebollino de Hooker, crudo"
   },
   "F2170000009c": {
    "de": "Hooker-Lauch, blanchiert",
    "es": "Cebollino de Hooker, escaldado"
   },
   "F1010162490a": {
-   "de": "Salat (Sangchu), Blattsalat, Cheongchima, grün, frisch",
-   "es": "Lechuga (sangchu), de hoja, Cheongchima, verde, fresca"
+   "de": "Salat (Sangchu), Blattsalat, Cheongchima, grün, roh",
+   "es": "Lechuga (sangchu), de hoja, Cheongchima, verde, cruda"
   },
   "F1010172500a": {
-   "de": "Salat (Sangchu), Blattsalat, rot, frisch",
-   "es": "Lechuga (sangchu), de hoja, roja, fresca"
+   "de": "Salat (Sangchu), Blattsalat, rot, roh",
+   "es": "Lechuga (sangchu), de hoja, roja, cruda"
   },
   "F1010020000a": {
-   "de": "Salat (Sangchu), Blattsalat, Ttuksumjeokchukmyeon, rot, frisch",
-   "es": "Lechuga (sangchu), de hoja, Ttuksumjeokchukmyeon, roja, fresca"
+   "de": "Salat (Sangchu), Blattsalat, Ttuksumjeokchukmyeon, rot, roh",
+   "es": "Lechuga (sangchu), de hoja, Ttuksumjeokchukmyeon, roja, cruda"
   },
   "F1010040000a": {
-   "de": "Salat (Sangchu), Blattsalat, Lollo Rosso, rot, frisch",
-   "es": "Lechuga (sangchu), de hoja, Lollo rosso, roja, fresca"
+   "de": "Salat (Sangchu), Blattsalat, Lollo Rosso, rot, roh",
+   "es": "Lechuga (sangchu), de hoja, Lollo rosso, roja, cruda"
   },
   "F1010100000a": {
-   "de": "Salat (Sangchu), Blattsalat, Jeokhakye, rot, frisch",
-   "es": "Lechuga (sangchu), de hoja, Jeokhakye, roja, fresca"
+   "de": "Salat (Sangchu), Blattsalat, Jeokhakye, rot, roh",
+   "es": "Lechuga (sangchu), de hoja, Jeokhakye, roja, cruda"
   },
   "F1010152500a": {
-   "de": "Salat (Sangchu), Blattsalat, Jeokchukmyeon, rot, frisch",
-   "es": "Lechuga (sangchu), de hoja, Jeokchukmyeon, roja, fresca"
+   "de": "Salat (Sangchu), Blattsalat, Jeokchukmyeon, rot, roh",
+   "es": "Lechuga (sangchu), de hoja, Jeokchukmyeon, roja, cruda"
   },
   "F1010162500a": {
-   "de": "Salat (Sangchu), Blattsalat, Jeokchima, rot, frisch",
-   "es": "Lechuga (sangchu), de hoja, Jeokchima, roja, fresca"
+   "de": "Salat (Sangchu), Blattsalat, Jeokchima, rot, roh",
+   "es": "Lechuga (sangchu), de hoja, Jeokchima, roja, cruda"
   },
   "F1010032490a": {
-   "de": "Salat (Sangchu), lockerköpfig, Romana, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo suelto, romana, verde, fresca"
+   "de": "Salat (Sangchu), lockerköpfig, Romana, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo suelto, romana, verde, cruda"
   },
   "F1010182490a": {
-   "de": "Salat (Sangchu), lockerköpfig, Romana, Most cheongssam, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo suelto, romana, Most cheongssam, verde, fresca"
+   "de": "Salat (Sangchu), lockerköpfig, Romana, Most cheongssam, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo suelto, romana, Most cheongssam, verde, cruda"
   },
   "F1010192490a": {
-   "de": "Salat (Sangchu), lockerköpfig, Butterkopf, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo suelto, mantecosa, verde, fresca"
+   "de": "Salat (Sangchu), lockerköpfig, Butterkopf, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo suelto, mantecosa, verde, cruda"
   },
   "F1010060000a": {
-   "de": "Salat (Sangchu), lockerköpfig, BlueCoSeu, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo suelto, BlueCoSeu, verde, fresca"
+   "de": "Salat (Sangchu), lockerköpfig, BlueCoSeu, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo suelto, BlueCoSeu, verde, cruda"
   },
   "F1010110000a": {
-   "de": "Salat (Sangchu), lockerköpfig, Chunsang, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo suelto, Chunsang, verde, fresca"
+   "de": "Salat (Sangchu), lockerköpfig, Chunsang, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo suelto, Chunsang, verde, cruda"
   },
   "F1010032500a": {
-   "de": "Salat (Sangchu), lockerköpfig, Romana, rot, frisch",
-   "es": "Lechuga (sangchu), de cogollo suelto, romana, roja, fresca"
+   "de": "Salat (Sangchu), lockerköpfig, Romana, rot, roh",
+   "es": "Lechuga (sangchu), de cogollo suelto, romana, roja, cruda"
   },
   "F1010142490a": {
-   "de": "Salat (Sangchu), Kopfsalat, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo, verde, fresca"
+   "de": "Salat (Sangchu), Kopfsalat, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo, verde, cruda"
   },
   "F1010142499e": {
    "de": "Salat (Sangchu), Kopfsalat, grün, gedämpft",
    "es": "Lechuga (sangchu), de cogollo, verde, al vapor"
   },
   "F1010050000a": {
-   "de": "Salat (Sangchu), Kopfsalat, Adam, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo, Adam, verde, fresca"
+   "de": "Salat (Sangchu), Kopfsalat, Adam, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo, Adam, verde, cruda"
   },
   "F1010070000a": {
-   "de": "Salat (Sangchu), Kopfsalat, Urekeu, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo, Urekeu, verde, fresca"
+   "de": "Salat (Sangchu), Kopfsalat, Urekeu, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo, Urekeu, verde, cruda"
   },
   "F1010120000a": {
-   "de": "Salat (Sangchu), Kopfsalat, Pungsung, grün, frisch",
-   "es": "Lechuga (sangchu), de cogollo, Pungsung, verde, fresca"
+   "de": "Salat (Sangchu), Kopfsalat, Pungsung, grün, roh",
+   "es": "Lechuga (sangchu), de cogollo, Pungsung, verde, cruda"
   },
   "F101020B160a": {
-   "de": "Spargelsalat, Stängel, frisch",
-   "es": "Lechuga espárrago, tallo, fresco"
+   "de": "Spargelsalat, Stängel, roh",
+   "es": "Lechuga espárrago, tallo, crudo"
   },
   "F101020B169c": {
    "de": "Spargelsalat, Stängel, blanchiert",
@@ -3967,12 +3967,12 @@
    "es": "Lechuga espárrago, tallo, seco, cocido"
   },
   "F102000B100a": {
-   "de": "Ingwer (Saenggang), Knolle, frisch",
-   "es": "Jengibre (saenggang), rizoma, fresco"
+   "de": "Ingwer (Saenggang), Knolle, roh",
+   "es": "Jengibre (saenggang), rizoma, crudo"
   },
   "F102001B100a": {
-   "de": "Ingwer, Knolle, importiert, frisch",
-   "es": "Jengibre, rizoma, importado, fresco"
+   "de": "Ingwer, Knolle, importiert, roh",
+   "es": "Jengibre, rizoma, importado, crudo"
   },
   "F1950000009q": {
    "de": "Ingwerscheiben, kandiert mit Zucker",
@@ -3983,40 +3983,40 @@
    "es": "Jengibre, encurtido"
   },
   "F212001B130a": {
-   "de": "Feigenkaktus (Bogeomseon-injang), Frucht, frisch",
-   "es": "Chumbera (bogeomseon-injang), fruto, fresco"
+   "de": "Feigenkaktus (Bogeomseon-injang), Frucht, roh",
+   "es": "Chumbera (bogeomseon-injang), fruto, crudo"
   },
   "F212001B160a": {
-   "de": "Feigenkaktus (Bogeomseon-injang), Stängel, frisch",
-   "es": "Chumbera (bogeomseon-injang), tallo, fresco"
+   "de": "Feigenkaktus (Bogeomseon-injang), Stängel, roh",
+   "es": "Chumbera (bogeomseon-injang), tallo, crudo"
   },
   "F212003B130a": {
-   "de": "Östlicher Feigenkaktus, Frucht, frisch",
-   "es": "Nopal oriental, fruto, fresco"
+   "de": "Östlicher Feigenkaktus, Frucht, roh",
+   "es": "Nopal oriental, fruto, crudo"
   },
   "F212003B160a": {
-   "de": "Östlicher Feigenkaktus, Stängel, frisch",
-   "es": "Nopal oriental, tallo, fresco"
+   "de": "Östlicher Feigenkaktus, Stängel, roh",
+   "es": "Nopal oriental, tallo, crudo"
   },
   "F1050000000a": {
-   "de": "Koreanische Glockenblume, frisch",
-   "es": "Campanilla coreana, fresca"
+   "de": "Koreanische Glockenblume, roh",
+   "es": "Campanilla coreana, cruda"
   },
   "H0190010000a": {
-   "de": "Erdbeere (Ttalgi), frisch",
-   "es": "Fresa (Ttalgi), fresca"
+   "de": "Erdbeere (Ttalgi), roh",
+   "es": "Fresa (Ttalgi), cruda"
   },
   "H0190020000a": {
-   "de": "Erdbeere (Ttalgi), Seolhyang, frisch",
-   "es": "Fresa (Ttalgi), Seolhyang, fresca"
+   "de": "Erdbeere (Ttalgi), Seolhyang, roh",
+   "es": "Fresa (Ttalgi), Seolhyang, cruda"
   },
   "H0190040000a": {
-   "de": "Erdbeere (Ttalgi), Jukhyang, frisch",
-   "es": "Fresa (Ttalgi), Jukhyang, fresca"
+   "de": "Erdbeere (Ttalgi), Jukhyang, roh",
+   "es": "Fresa (Ttalgi), Jukhyang, cruda"
   },
   "H0190050000a": {
-   "de": "Erdbeere (Ttalgi), Kingsberry, frisch",
-   "es": "Fresa (Ttalgi), Kingsberry, fresca"
+   "de": "Erdbeere (Ttalgi), Kingsberry, roh",
+   "es": "Fresa (Ttalgi), Kingsberry, cruda"
   },
   "H0190010001a": {
    "de": "Erdbeere (Ttalgi), getrocknet",
@@ -4035,8 +4035,8 @@
    "es": "Fresa, mermelada"
   },
   "H0220000000a": {
-   "de": "Limette, frisch",
-   "es": "Lima, fresca"
+   "de": "Limette, roh",
+   "es": "Lima, cruda"
   },
   "H0230000759a": {
    "de": "Limettensaft, naturreiner Fruchtsaft",
@@ -4047,8 +4047,8 @@
    "es": "Zumo de lima, en conserva"
   },
   "H1150000000a": {
-   "de": "Himbeere, frisch",
-   "es": "Frambuesa, fresca"
+   "de": "Himbeere, roh",
+   "es": "Frambuesa, cruda"
   },
   "H1150000007a": {
    "de": "Himbeere, tiefgefroren, ungesüßt",
@@ -4059,8 +4059,8 @@
    "es": "Rambután, en conserva"
   },
   "H0240000000a": {
-   "de": "Zitrone, frisch",
-   "es": "Limón, fresco"
+   "de": "Zitrone, roh",
+   "es": "Limón, crudo"
   },
   "H1300000009a": {
    "de": "Zitrone, Saft aus Konzentrat",
@@ -4071,16 +4071,16 @@
    "es": "Limón, zumo exprimido directo"
   },
   "H0260000000a": {
-   "de": "Longan, frisch",
-   "es": "Longan, fresco"
+   "de": "Longan, roh",
+   "es": "Longan, crudo"
   },
   "H0260000001a": {
    "de": "Longan, getrocknet",
    "es": "Longan, seco"
   },
   "H0270000000a": {
-   "de": "Litschi, frisch",
-   "es": "Lichi, fresco"
+   "de": "Litschi, roh",
+   "es": "Lichi, crudo"
   },
   "H0270000007a": {
    "de": "Litschi, tiefgefroren",
@@ -4091,12 +4091,12 @@
    "es": "Lichi, en conserva"
   },
   "H1250000000a": {
-   "de": "Eberesche, Frucht, frisch",
-   "es": "Serbal, fruto, fresco"
+   "de": "Eberesche, Frucht, roh",
+   "es": "Serbal, fruto, crudo"
   },
   "H0280000000a": {
-   "de": "Mango, frisch",
-   "es": "Mango, fresco"
+   "de": "Mango, roh",
+   "es": "Mango, crudo"
   },
   "H028000E011a": {
    "de": "Mango, getrocknet, gesüßt",
@@ -4107,28 +4107,28 @@
    "es": "Bebida de mango"
   },
   "H0280010000a": {
-   "de": "Mango, Apfelmango, frisch",
-   "es": "Mango, mango manzana, fresco"
+   "de": "Mango, Apfelmango, roh",
+   "es": "Mango, mango manzana, crudo"
   },
   "H1160000000a": {
-   "de": "Mangostane, frisch",
-   "es": "Mangostán, fresco"
+   "de": "Mangostane, roh",
+   "es": "Mangostán, crudo"
   },
   "H0290000000a": {
-   "de": "Japanische Aprikose (Maesil), frisch",
-   "es": "Albaricoque japonés (Maesil), fresco"
+   "de": "Japanische Aprikose (Maesil), roh",
+   "es": "Albaricoque japonés (Maesil), crudo"
   },
   "H0290030000a": {
-   "de": "Japanische Aprikose (Maesil), Namgo, frisch",
-   "es": "Albaricoque japonés (Maesil), Namgo, fresco"
+   "de": "Japanische Aprikose (Maesil), Namgo, roh",
+   "es": "Albaricoque japonés (Maesil), Namgo, crudo"
   },
   "H0290010000a": {
-   "de": "Japanische Aprikose (Maesil), Seonammae, frisch",
-   "es": "Albaricoque japonés (Maesil), Seonammae, fresco"
+   "de": "Japanische Aprikose (Maesil), Seonammae, roh",
+   "es": "Albaricoque japonés (Maesil), Seonammae, crudo"
   },
   "H0290020000a": {
-   "de": "Japanische Aprikose (Maesil), Cheonmae, frisch",
-   "es": "Albaricoque japonés (Maesil), Cheonmae, fresco"
+   "de": "Japanische Aprikose (Maesil), Cheonmae, roh",
+   "es": "Albaricoque japonés (Maesil), Cheonmae, crudo"
   },
   "H030000000Ha": {
    "de": "Japanische Aprikose, in Zucker eingelegt, Flüssigkeit",
@@ -4143,40 +4143,40 @@
    "es": "Albaricoque japonés, salado, sólido"
   },
   "H032000B220a": {
-   "de": "Wilde Weintraube (Meoru), mit Schale und Kernen, frisch",
-   "es": "Uva silvestre (Meoru), con piel y semillas, fresca"
+   "de": "Wilde Weintraube (Meoru), mit Schale und Kernen, roh",
+   "es": "Uva silvestre (Meoru), con piel y semillas, cruda"
   },
   "H0320010000a": {
-   "de": "Wilde Weintraube (Meoru), Zuchtsorte, mit Schale und Kernen, frisch",
-   "es": "Uva silvestre (Meoru), variedad mejorada, con piel y semillas, fresca"
+   "de": "Wilde Weintraube (Meoru), Zuchtsorte, mit Schale und Kernen, roh",
+   "es": "Uva silvestre (Meoru), variedad mejorada, con piel y semillas, cruda"
   },
   "H0320030000a": {
-   "de": "Wilde Weintraube (Meoru), Muscat Bailey A, frisch",
-   "es": "Uva silvestre (Meoru), Muscat Bailey A, fresca"
+   "de": "Wilde Weintraube (Meoru), Muscat Bailey A, roh",
+   "es": "Uva silvestre (Meoru), Muscat Bailey A, cruda"
   },
   "H032004B220a": {
-   "de": "Wilde Weintraube, Wangmeru (groß), mit Schale und Kernen, frisch",
-   "es": "Uva silvestre, Wangmeru (grande), con piel y semillas, fresca"
+   "de": "Wilde Weintraube, Wangmeru (groß), mit Schale und Kernen, roh",
+   "es": "Uva silvestre, Wangmeru (grande), con piel y semillas, cruda"
   },
   "H0340010000a": {
-   "de": "Melone, Honigmelone, frisch",
-   "es": "Melón, melón dulce (honeydew), fresco"
+   "de": "Melone, Honigmelone, roh",
+   "es": "Melón, melón dulce (honeydew), crudo"
   },
   "H0340020000a": {
-   "de": "Melone, Moschusmelone, frisch",
-   "es": "Melón, almizclado, fresco"
+   "de": "Melone, Moschusmelone, roh",
+   "es": "Melón, almizclado, crudo"
   },
   "H0350000000a": {
-   "de": "Chinesische Quitte, frisch",
-   "es": "Membrillo chino, fresco"
+   "de": "Chinesische Quitte, roh",
+   "es": "Membrillo chino, crudo"
   },
   "H0360010000a": {
-   "de": "Feige, Masui Dauphine, frisch",
-   "es": "Higo, Masui Dauphine, fresco"
+   "de": "Feige, Masui Dauphine, roh",
+   "es": "Higo, Masui Dauphine, crudo"
   },
   "H0360020000a": {
-   "de": "Feige, Horaish, frisch",
-   "es": "Higo, Horaish, fresco"
+   "de": "Feige, Horaish, roh",
+   "es": "Higo, Horaish, crudo"
   },
   "H0360000001a": {
    "de": "Feige, importiert, getrocknet",
@@ -4191,8 +4191,8 @@
    "es": "Higo, en conserva"
   },
   "H0370000000a": {
-   "de": "Banane, frisch",
-   "es": "Plátano, fresco"
+   "de": "Banane, roh",
+   "es": "Plátano, crudo"
   },
   "H0370000008a": {
    "de": "Banane, gefriergetrocknet",
@@ -4203,24 +4203,24 @@
    "es": "Chips de plátano, fritos"
   },
   "H0380000000a": {
-   "de": "Birne (Bae), frisch",
-   "es": "Pera (Bae), fresca"
+   "de": "Birne (Bae), roh",
+   "es": "Pera (Bae), cruda"
   },
   "H0380010000a": {
-   "de": "Birne (Bae), Wildbirne, frisch",
-   "es": "Pera (Bae), pera silvestre, fresca"
+   "de": "Birne (Bae), Wildbirne, roh",
+   "es": "Pera (Bae), pera silvestre, cruda"
   },
   "H0380090000a": {
-   "de": "Birne (Bae), Manpung, frisch",
-   "es": "Pera (Bae), Manpung, fresca"
+   "de": "Birne (Bae), Manpung, roh",
+   "es": "Pera (Bae), Manpung, cruda"
   },
   "H0380040000a": {
-   "de": "Birne (Bae), Singo, frisch",
-   "es": "Pera (Bae), Singo, fresca"
+   "de": "Birne (Bae), Singo, roh",
+   "es": "Pera (Bae), Singo, cruda"
   },
   "H0380100000a": {
-   "de": "Birne (Bae), Wonwhang, frisch",
-   "es": "Pera (Bae), Wonwhang, fresca"
+   "de": "Birne (Bae), Wonwhang, roh",
+   "es": "Pera (Bae), Wonwhang, cruda"
   },
   "H1070000619a": {
    "de": "Birnengetränk, in der Dose",
@@ -4235,8 +4235,8 @@
    "es": "Zumo de pera, en bolsa esterilizada"
   },
   "H0960000000a": {
-   "de": "Passionsfrucht, mit Kernen, frisch",
-   "es": "Maracuyá, con semillas, fresco"
+   "de": "Passionsfrucht, mit Kernen, roh",
+   "es": "Maracuyá, con semillas, crudo"
   },
   "H0970000759a": {
    "de": "Passionsfruchtsaft, naturreiner Fruchtsaft",
@@ -4251,20 +4251,20 @@
    "es": "Zumo de maracuyá, pulpa morada"
   },
   "H0410000000a": {
-   "de": "Süßkirsche, frisch",
-   "es": "Cereza dulce, fresca"
+   "de": "Süßkirsche, roh",
+   "es": "Cereza dulce, cruda"
   },
   "H1260000001a": {
    "de": "Vielblütige Ölweide, Frucht, getrocknet",
    "es": "Eleagno, fruto, seco"
   },
   "H0420000000a": {
-   "de": "Koreanische Brombeere (Bokbunja), frisch",
-   "es": "Zarzamora coreana (Bokbunja), fresca"
+   "de": "Koreanische Brombeere (Bokbunja), roh",
+   "es": "Zarzamora coreana (Bokbunja), cruda"
   },
   "H0430020000a": {
-   "de": "Pfirsich (Boksung-a), weiß, frisch",
-   "es": "Melocotón (Boksung-a), blanco, fresco"
+   "de": "Pfirsich (Boksung-a), weiß, roh",
+   "es": "Melocotón (Boksung-a), blanco, crudo"
   },
   "H043003000Ra": {
    "de": "Pfirsich, weiß, Konserve",
@@ -4279,16 +4279,16 @@
    "es": "Melocotón, blanco, en conserva, líquido"
   },
   "H0430070000a": {
-   "de": "Pfirsich (Boksung-a), Nektarine, frisch",
-   "es": "Melocotón (Boksung-a), nectarina, fresca"
+   "de": "Pfirsich (Boksung-a), Nektarine, roh",
+   "es": "Melocotón (Boksung-a), nectarina, cruda"
   },
   "H0430090000a": {
-   "de": "Pfirsich (Boksung-a), Cheonjungdo, frisch",
-   "es": "Melocotón (Boksung-a), Cheonjungdo, fresco"
+   "de": "Pfirsich (Boksung-a), Cheonjungdo, roh",
+   "es": "Melocotón (Boksung-a), Cheonjungdo, crudo"
   },
   "H0430080000a": {
-   "de": "Pfirsich (Boksung-a), gelb, frisch",
-   "es": "Melocotón (Boksung-a), amarillo, fresco"
+   "de": "Pfirsich (Boksung-a), gelb, roh",
+   "es": "Melocotón (Boksung-a), amarillo, crudo"
   },
   "H043008000Ra": {
    "de": "Pfirsich, gelb, Konserve",
@@ -4311,20 +4311,20 @@
    "es": "Melocotón, mermelada"
   },
   "H0460000000a": {
-   "de": "Brombeere, frisch",
-   "es": "Mora, fresca"
+   "de": "Brombeere, roh",
+   "es": "Mora, cruda"
   },
   "H0460000007a": {
    "de": "Brombeere, tiefgefroren",
    "es": "Mora, congelada"
   },
   "H1180000000a": {
-   "de": "Schwarze Johannisbeere, frisch",
-   "es": "Grosella negra, fresca"
+   "de": "Schwarze Johannisbeere, roh",
+   "es": "Grosella negra, cruda"
   },
   "H0470000000a": {
-   "de": "Heidelbeere, frisch",
-   "es": "Arándano, fresco"
+   "de": "Heidelbeere, roh",
+   "es": "Arándano, crudo"
   },
   "H0470000001a": {
    "de": "Heidelbeere, getrocknet",
@@ -4343,40 +4343,40 @@
    "es": "Arándano, en conserva, en almíbar denso"
   },
   "H0490000000a": {
-   "de": "Japanische Wollmispel, frisch",
-   "es": "Níspero, fresco"
+   "de": "Japanische Wollmispel, roh",
+   "es": "Níspero, crudo"
   },
   "H049000000Ra": {
    "de": "Japanische Wollmispel, Konserve",
    "es": "Níspero, en conserva"
   },
   "H0500000000a": {
-   "de": "Apfel (Sagwa), frisch",
-   "es": "Manzana (Sagwa), fresca"
+   "de": "Apfel (Sagwa), roh",
+   "es": "Manzana (Sagwa), cruda"
   },
   "H0500080000a": {
-   "de": "Apfel (Sagwa), Gamhong, frisch",
-   "es": "Manzana (Sagwa), Gamhong, fresca"
+   "de": "Apfel (Sagwa), Gamhong, roh",
+   "es": "Manzana (Sagwa), Gamhong, cruda"
   },
   "H0500020000a": {
-   "de": "Apfel (Sagwa), Busa, frisch",
-   "es": "Manzana (Sagwa), Busa, fresca"
+   "de": "Apfel (Sagwa), Busa, roh",
+   "es": "Manzana (Sagwa), Busa, cruda"
   },
   "H0500090000a": {
-   "de": "Apfel (Sagwa), Yang-gwang, frisch",
-   "es": "Manzana (Sagwa), Yang-gwang, fresca"
+   "de": "Apfel (Sagwa), Yang-gwang, roh",
+   "es": "Manzana (Sagwa), Yang-gwang, cruda"
   },
   "H0500070000a": {
-   "de": "Apfel (Sagwa), Hongok, frisch",
-   "es": "Manzana (Sagwa), Hongok, fresca"
+   "de": "Apfel (Sagwa), Hongok, roh",
+   "es": "Manzana (Sagwa), Hongok, cruda"
   },
   "H050003B020a": {
-   "de": "Apfel (Sagwa), Aorie, ohne Schale, frisch",
-   "es": "Manzana (Sagwa), Aorie, sin piel, fresca"
+   "de": "Apfel (Sagwa), Aorie, ohne Schale, roh",
+   "es": "Manzana (Sagwa), Aorie, sin piel, cruda"
   },
   "H050003B030a": {
-   "de": "Apfel (Sagwa), Aorie, mit Schale, frisch",
-   "es": "Manzana (Sagwa), Aorie, con piel, fresca"
+   "de": "Apfel (Sagwa), Aorie, mit Schale, roh",
+   "es": "Manzana (Sagwa), Aorie, con piel, cruda"
   },
   "H0500000008a": {
    "de": "Apfel, gefriergetrocknet",
@@ -5607,8 +5607,8 @@
    "es": "Campanilla coreana, escaldada"
   },
   "F1070000000a": {
-   "de": "Sellerie, frisch",
-   "es": "Apio, fresco"
+   "de": "Sellerie, roh",
+   "es": "Apio, crudo"
   },
   "F1070000009c": {
    "de": "Sellerie, blanchiert",
@@ -5623,20 +5623,20 @@
    "es": "Romaza rizada, hoja, seca"
   },
   "F110000B090a": {
-   "de": "Pfeilkraut, Wurzel, frisch",
-   "es": "Sagitaria, raíz, fresca"
+   "de": "Pfeilkraut, Wurzel, roh",
+   "es": "Sagitaria, raíz, cruda"
   },
   "F110000B099c": {
    "de": "Pfeilkraut, Wurzel, blanchiert",
    "es": "Sagitaria, raíz, escaldada"
   },
   "F1110000000a": {
-   "de": "Synurus deltoides, frisch",
-   "es": "Synurus deltoides, fresco"
+   "de": "Synurus deltoides, roh",
+   "es": "Synurus deltoides, crudo"
   },
   "F1120000000a": {
-   "de": "Mungbohnensprossen (Sukjunamul), frisch",
-   "es": "Brotes de judía mungo (Sukjunamul), frescos"
+   "de": "Mungbohnensprossen (Sukjunamul), roh",
+   "es": "Brotes de judía mungo (Sukjunamul), crudos"
   },
   "F1120000009c": {
    "de": "Mungbohnensprossen (Sukjunamul), blanchiert",
@@ -5647,56 +5647,56 @@
    "es": "Brotes de judía mungo (Sukjunamul), al vapor"
   },
   "F1130000000a": {
-   "de": "Rübe, Speiserübe, ganz, frisch",
-   "es": "Rábano, nabo, entero, fresco"
+   "de": "Rübe, Speiserübe, ganz, roh",
+   "es": "Rábano, nabo, entero, crudo"
   },
   "F113000B019c": {
    "de": "Rübe, Speiserübe, ganz, blanchiert",
    "es": "Rábano, nabo, entero, escaldado"
   },
   "F113000B090a": {
-   "de": "Rübe, Speiserübe, Wurzel, frisch",
-   "es": "Rábano, nabo, raíz, fresca"
+   "de": "Rübe, Speiserübe, Wurzel, roh",
+   "es": "Rábano, nabo, raíz, cruda"
   },
   "F113000B099c": {
    "de": "Rübe, Speiserübe, Wurzel, blanchiert",
    "es": "Rábano, nabo, raíz, escaldada"
   },
   "F113000B140a": {
-   "de": "Rübe, Speiserübe, Blatt, frisch",
-   "es": "Rábano, nabo, hoja, fresca"
+   "de": "Rübe, Speiserübe, Blatt, roh",
+   "es": "Rábano, nabo, hoja, cruda"
   },
   "F113000B149c": {
    "de": "Rübe, Speiserübe, Blatt, blanchiert",
    "es": "Rábano, nabo, hoja, escaldada"
   },
   "F1140000000a": {
-   "de": "Stevia, frisch",
-   "es": "Estevia, fresca"
+   "de": "Stevia, roh",
+   "es": "Estevia, cruda"
   },
   "F1140000001a": {
    "de": "Stevia, getrocknet",
    "es": "Estevia, seca"
   },
   "F1150000000a": {
-   "de": "Spinat (Sigeumchi), frisch",
-   "es": "Espinaca (Sigeumchi), fresca"
+   "de": "Spinat (Sigeumchi), roh",
+   "es": "Espinaca (Sigeumchi), cruda"
   },
   "F1150010000a": {
-   "de": "Spinat (Sigeumchi), Freiland, frisch",
-   "es": "Espinaca (Sigeumchi), cultivo al aire libre, fresca"
+   "de": "Spinat (Sigeumchi), Freiland, roh",
+   "es": "Espinaca (Sigeumchi), cultivo al aire libre, cruda"
   },
   "F1150030000a": {
-   "de": "Spinat (Sigeumchi), Gewächshausanbau, frisch",
-   "es": "Espinaca (Sigeumchi), cultivo en invernadero, fresca"
+   "de": "Spinat (Sigeumchi), Gewächshausanbau, roh",
+   "es": "Espinaca (Sigeumchi), cultivo en invernadero, cruda"
   },
   "F1150040000a": {
-   "de": "Spinat (Sigeumchi), Seomcho, frisch",
-   "es": "Espinaca (Sigeumchi), Seomcho, fresca"
+   "de": "Spinat (Sigeumchi), Seomcho, roh",
+   "es": "Espinaca (Sigeumchi), Seomcho, cruda"
   },
   "F1150020000a": {
-   "de": "Spinat (Sigeumchi), Pohangcho, frisch",
-   "es": "Espinaca (Sigeumchi), Pohangcho, fresca"
+   "de": "Spinat (Sigeumchi), Pohangcho, roh",
+   "es": "Espinaca (Sigeumchi), Pohangcho, cruda"
   },
   "F1150000009c": {
    "de": "Spinat (Sigeumchi), blanchiert",
@@ -5719,20 +5719,20 @@
    "es": "Espinaca (Sigeumchi), Pohangcho, escaldada"
   },
   "F1160000000a": {
-   "de": "Ashitaba, frisch",
-   "es": "Ashitaba, fresca"
+   "de": "Ashitaba, roh",
+   "es": "Ashitaba, cruda"
   },
   "F1170000000a": {
-   "de": "Koreanischer Kohl (Ssamchu), frisch",
-   "es": "Col coreana (Ssamchu), fresca"
+   "de": "Koreanischer Kohl (Ssamchu), roh",
+   "es": "Col coreana (Ssamchu), cruda"
   },
   "F1170010000a": {
-   "de": "Koreanischer Kohl (Ssamchu), Ssamina, frisch",
-   "es": "Col coreana (Ssamchu), Ssamina, fresca"
+   "de": "Koreanischer Kohl (Ssamchu), Ssamina, roh",
+   "es": "Col coreana (Ssamchu), Ssamina, cruda"
   },
   "F1180000000a": {
-   "de": "Beifuß (Ssuk), frisch",
-   "es": "Artemisa (Ssuk), fresca"
+   "de": "Beifuß (Ssuk), roh",
+   "es": "Artemisa (Ssuk), cruda"
   },
   "F1180000009c": {
    "de": "Beifuß (Ssuk), blanchiert",
@@ -5743,40 +5743,40 @@
    "es": "Artemisa (Ssuk), seca"
   },
   "F1180010000a": {
-   "de": "Beifuß, Sajabalssuk, frisch",
-   "es": "Artemisa, Sajabalssuk, fresca"
+   "de": "Beifuß, Sajabalssuk, roh",
+   "es": "Artemisa, Sajabalssuk, cruda"
   },
   "F1180010009c": {
    "de": "Beifuß, Sajabalssuk, blanchiert",
    "es": "Artemisa, Sajabalssuk, escaldada"
   },
   "F1190000000a": {
-   "de": "Speisechrysantheme (Ssukgat), frisch",
-   "es": "Crisantemo comestible (Ssukgat), fresco"
+   "de": "Speisechrysantheme (Ssukgat), roh",
+   "es": "Crisantemo comestible (Ssukgat), crudo"
   },
   "F1190000009c": {
    "de": "Speisechrysantheme (Ssukgat), blanchiert",
    "es": "Crisantemo comestible (Ssukgat), escaldado"
   },
   "F120000B150a": {
-   "de": "Feldaster, frisch",
-   "es": "Áster de campo, fresco"
+   "de": "Feldaster, roh",
+   "es": "Áster de campo, crudo"
   },
   "F1210000000a": {
-   "de": "Sseumbagwi, frisch",
-   "es": "Sseumbagwi, fresco"
+   "de": "Sseumbagwi, roh",
+   "es": "Sseumbagwi, crudo"
   },
   "F1210000009c": {
    "de": "Sseumbagwi, blanchiert",
    "es": "Sseumbagwi, escaldado"
   },
   "F121000B090a": {
-   "de": "Sseumbagwi, Wurzel, frisch",
-   "es": "Sseumbagwi, raíz, fresca"
+   "de": "Sseumbagwi, Wurzel, roh",
+   "es": "Sseumbagwi, raíz, cruda"
   },
   "F1220000000a": {
-   "de": "Spargel, frisch",
-   "es": "Espárrago, fresco"
+   "de": "Spargel, roh",
+   "es": "Espárrago, crudo"
   },
   "F1220000009c": {
    "de": "Spargel, blanchiert",
@@ -5787,12 +5787,12 @@
    "es": "Espárrago, en conserva"
   },
   "F122000C070a": {
-   "de": "Spargel, weiß, frisch",
-   "es": "Espárrago, blanco, fresco"
+   "de": "Spargel, weiß, roh",
+   "es": "Espárrago, blanco, crudo"
   },
   "F1230000000a": {
-   "de": "Krause Malve (Auk), frisch",
-   "es": "Malva rizada (Auk), fresca"
+   "de": "Krause Malve (Auk), roh",
+   "es": "Malva rizada (Auk), cruda"
   },
   "F1230000009c": {
    "de": "Krause Malve (Auk), blanchiert",
@@ -5807,12 +5807,12 @@
    "es": "Ricino, brote, seco"
   },
   "F125000B140a": {
-   "de": "Rizinus, Blatt, frisch",
-   "es": "Ricino, hoja, fresca"
+   "de": "Rizinus, Blatt, roh",
+   "es": "Ricino, hoja, cruda"
   },
   "F2340000000a": {
-   "de": "Artischocke, frisch",
-   "es": "Alcachofa, fresca"
+   "de": "Artischocke, roh",
+   "es": "Alcachofa, cruda"
   },
   "F2340000000b": {
    "de": "Artischocke, gekocht",
@@ -5827,20 +5827,20 @@
    "es": "Alcachofa, congelada, cocida"
   },
   "F1260000590a": {
-   "de": "Aloe, Fruchtfleisch, frisch",
-   "es": "Aloe, pulpa, fresca"
+   "de": "Aloe, Fruchtfleisch, roh",
+   "es": "Aloe, pulpa, cruda"
   },
   "F2160000009a": {
    "de": "Aloe-Getränk",
    "es": "Bebida de aloe"
   },
   "F127000B120a": {
-   "de": "Alfalfa, Sprossen, frisch",
-   "es": "Alfalfa, brotes, frescos"
+   "de": "Alfalfa, Sprossen, roh",
+   "es": "Alfalfa, brotes, crudos"
   },
   "F1290000000a": {
-   "de": "Weißkohl (Yangbaechu), frisch",
-   "es": "Col (Yangbaechu), fresca"
+   "de": "Weißkohl (Yangbaechu), roh",
+   "es": "Col (Yangbaechu), cruda"
   },
   "F1290000009c": {
    "de": "Weißkohl (Yangbaechu), blanchiert",
@@ -5859,8 +5859,8 @@
    "es": "Col, zumo exprimido"
   },
   "F1290010000a": {
-   "de": "Rotkohl (Yangbaechu), frisch",
-   "es": "Col (Yangbaechu), lombarda, fresca"
+   "de": "Rotkohl (Yangbaechu), roh",
+   "es": "Col (Yangbaechu), lombarda, cruda"
   },
   "F1290010009b": {
    "de": "Rotkohl (Yangbaechu), gekocht",
@@ -5871,16 +5871,16 @@
    "es": "Col (Yangbaechu), lombarda, al vapor"
   },
   "F129001B120a": {
-   "de": "Rotkohl, Sprossen, frisch",
-   "es": "Col, lombarda, brotes, frescos"
+   "de": "Rotkohl, Sprossen, roh",
+   "es": "Col, lombarda, brotes, crudos"
   },
   "F1300010009a": {
    "de": "Krautsalat, Coleslaw",
    "es": "Ensalada de col, coleslaw"
   },
   "F1320000000a": {
-   "de": "Zwiebel (Yangpa), frisch",
-   "es": "Cebolla (Yangpa), fresca"
+   "de": "Zwiebel (Yangpa), roh",
+   "es": "Cebolla (Yangpa), cruda"
   },
   "F1320000009c": {
    "de": "Zwiebel (Yangpa), blanchiert",
@@ -5899,24 +5899,24 @@
    "es": "Zumo de cebolla, en bolsa retort"
   },
   "F1320020000a": {
-   "de": "Zwiebel (Yangpa), rot, frisch",
-   "es": "Cebolla (Yangpa), roja, fresca"
+   "de": "Zwiebel (Yangpa), rot, roh",
+   "es": "Cebolla (Yangpa), roja, cruda"
   },
   "F1320020009c": {
    "de": "Zwiebel (Yangpa), rot, blanchiert",
    "es": "Cebolla (Yangpa), roja, escaldada"
   },
   "F1320030000a": {
-   "de": "Zwiebel (Yangpa), Redprime, frisch",
-   "es": "Cebolla (Yangpa), Redprime, fresca"
+   "de": "Zwiebel (Yangpa), Redprime, roh",
+   "es": "Cebolla (Yangpa), Redprime, cruda"
   },
   "F1320040000a": {
-   "de": "Zwiebel (Yangpa), Sunpower, frisch",
-   "es": "Cebolla (Yangpa), Sunpower, fresca"
+   "de": "Zwiebel (Yangpa), Sunpower, roh",
+   "es": "Cebolla (Yangpa), Sunpower, cruda"
   },
   "F1320050000a": {
-   "de": "Zwiebel, Schalotte, frisch",
-   "es": "Cebolla, chalota, fresca"
+   "de": "Zwiebel, Schalotte, roh",
+   "es": "Cebolla, chalota, cruda"
   },
   "F1330000007a": {
    "de": "Zwiebelringe, paniert, tiefgekühlt",
@@ -5931,20 +5931,20 @@
    "es": "Cebolla, encurtida, Yangpa-Jangajji"
   },
   "F1340000000a": {
-   "de": "Mioga-Ingwer, frisch",
-   "es": "Jengibre mioga, fresco"
+   "de": "Mioga-Ingwer, roh",
+   "es": "Jengibre mioga, crudo"
   },
   "F1350000000a": {
-   "de": "Ostasiatischer Bärenklau, frisch",
-   "es": "Esfondilio de Asia oriental, fresco"
+   "de": "Ostasiatischer Bärenklau, roh",
+   "es": "Esfondilio de Asia oriental, crudo"
   },
   "F135000B140a": {
-   "de": "Ostasiatischer Bärenklau, Blatt, frisch",
-   "es": "Esfondilio de Asia oriental, hoja, fresca"
+   "de": "Ostasiatischer Bärenklau, Blatt, roh",
+   "es": "Esfondilio de Asia oriental, hoja, cruda"
   },
   "F138000B140a": {
-   "de": "Eumnamu, Blatt, frisch",
-   "es": "Eumnamu, hoja, fresca"
+   "de": "Eumnamu, Blatt, roh",
+   "es": "Eumnamu, hoja, cruda"
   },
   "F138000B149c": {
    "de": "Eumnamu, Blatt, blanchiert",
@@ -5959,12 +5959,12 @@
    "es": "Cardo de Ussuri, cocido y seco"
   },
   "F1400000000a": {
-   "de": "Bittermelone, frisch",
-   "es": "Melón amargo, fresco"
+   "de": "Bittermelone, roh",
+   "es": "Melón amargo, crudo"
   },
   "F1410000000a": {
-   "de": "Lotuswurzel (Yeongeun), frisch",
-   "es": "Raíz de loto (Yeongeun), fresca"
+   "de": "Lotuswurzel (Yeongeun), roh",
+   "es": "Raíz de loto (Yeongeun), cruda"
   },
   "F1410000009c": {
    "de": "Lotuswurzel (Yeongeun), blanchiert",
@@ -5975,96 +5975,96 @@
    "es": "Yeongeunjorim, raíz de loto guisada en salsa de soja y azúcar"
   },
   "F1430000000a": {
-   "de": "Amarant, Blatt, frisch",
-   "es": "Amaranto, hoja, fresca"
+   "de": "Amarant, Blatt, roh",
+   "es": "Amaranto, hoja, cruda"
   },
   "F1430002660a": {
-   "de": "Amarant, junges Blatt, frisch",
-   "es": "Amaranto, hoja tierna, fresca"
+   "de": "Amarant, junges Blatt, roh",
+   "es": "Amaranto, hoja tierna, cruda"
   },
   "F1440000000a": {
-   "de": "Rettich, jung, frisch",
-   "es": "Rábano, tierno, fresco"
+   "de": "Rettich, jung, roh",
+   "es": "Rábano, tierno, crudo"
   },
   "F1440000009c": {
    "de": "Rettich, jung, blanchiert",
    "es": "Rábano, tierno, escaldado"
   },
   "F145000B100a": {
-   "de": "Chinesische Zwiebel, Knolle, frisch",
-   "es": "Cebolleta china, bulbo, fresco"
+   "de": "Chinesische Zwiebel, Knolle, roh",
+   "es": "Cebolleta china, bulbo, crudo"
   },
   "F146000000Ja": {
    "de": "Chinesische Zwiebel, eingelegt",
    "es": "Cebolleta china, encurtida"
   },
   "F1470000000a": {
-   "de": "Ostasiatische Glockenblume, frisch",
-   "es": "Campanilla de Asia oriental, fresca"
+   "de": "Ostasiatische Glockenblume, roh",
+   "es": "Campanilla de Asia oriental, cruda"
   },
   "F0160000003a": {
    "de": "Adlerfarn (Gosari), gekocht und getrocknet",
    "es": "Helecho águila (gosari), cocido y seco"
   },
   "F0170000000a": {
-   "de": "Koriander, frisch",
-   "es": "Cilantro, fresco"
+   "de": "Koriander, roh",
+   "es": "Cilantro, crudo"
   },
   "F018000C020a": {
-   "de": "Chili (Gochu), rot, frisch",
-   "es": "Guindilla (gochu), roja, fresca"
+   "de": "Chili (Gochu), rot, roh",
+   "es": "Guindilla (gochu), roja, cruda"
   },
   "F018003C020a": {
-   "de": "Chili (Gochu), rot, Nokkwang, frisch",
-   "es": "Guindilla (gochu), roja, Nokkwang, fresca"
+   "de": "Chili (Gochu), rot, Nokkwang, roh",
+   "es": "Guindilla (gochu), roja, Nokkwang, cruda"
   },
   "F018004C020a": {
-   "de": "Chili (Gochu), rot, Subicho, frisch",
-   "es": "Guindilla (gochu), roja, Subicho, fresca"
+   "de": "Chili (Gochu), rot, Subicho, roh",
+   "es": "Guindilla (gochu), roja, Subicho, cruda"
   },
   "F018000C021a": {
    "de": "Chili (Gochu), rot, getrocknet",
    "es": "Guindilla (gochu), roja, seca"
   },
   "F018005C030a": {
-   "de": "Chili (Gochu), gelbgrün, Sirena, frisch",
-   "es": "Guindilla (gochu), verde amarillenta, Sirena, fresca"
+   "de": "Chili (Gochu), gelbgrün, Sirena, roh",
+   "es": "Guindilla (gochu), verde amarillenta, Sirena, cruda"
   },
   "F018003C050a": {
-   "de": "Chili (Gochu), grün, Nokkwang, frisch",
-   "es": "Guindilla (gochu), verde, Nokkwang, fresca"
+   "de": "Chili (Gochu), grün, Nokkwang, roh",
+   "es": "Guindilla (gochu), verde, Nokkwang, cruda"
   },
   "F018005C050a": {
-   "de": "Chili (Gochu), grün, Sirena, frisch",
-   "es": "Guindilla (gochu), verde, Sirena, fresca"
+   "de": "Chili (Gochu), grün, Sirena, roh",
+   "es": "Guindilla (gochu), verde, Sirena, cruda"
   },
   "F0180000620a": {
-   "de": "Chili (Gochu), grün, frisch",
-   "es": "Guindilla (gochu), verde, fresca"
+   "de": "Chili (Gochu), grün, roh",
+   "es": "Guindilla (gochu), verde, cruda"
   },
   "F0180070620a": {
-   "de": "Chili (Gochu), grün, einheimische Sorte, frisch",
-   "es": "Guindilla (gochu), verde, variedad autóctona, fresca"
+   "de": "Chili (Gochu), grün, einheimische Sorte, roh",
+   "es": "Guindilla (gochu), verde, variedad autóctona, cruda"
   },
   "F0180020000a": {
-   "de": "Chili (Gochu), Shishito, frisch",
-   "es": "Guindilla (gochu), shishito, fresca"
+   "de": "Chili (Gochu), Shishito, roh",
+   "es": "Guindilla (gochu), shishito, cruda"
   },
   "F0180060000a": {
-   "de": "Chili (Gochu), Gilsang, grün, frisch",
-   "es": "Guindilla (gochu), Gilsang, verde, fresca"
+   "de": "Chili (Gochu), Gilsang, grün, roh",
+   "es": "Guindilla (gochu), Gilsang, verde, cruda"
   },
   "F0180080000a": {
-   "de": "Chili (Gochu), Cheongyang, grün, frisch",
-   "es": "Guindilla (gochu), Cheongyang, verde, fresca"
+   "de": "Chili (Gochu), Cheongyang, grün, roh",
+   "es": "Guindilla (gochu), Cheongyang, verde, cruda"
   },
   "F0200000009a": {
    "de": "Chili, eingelegt, Gochu-jangajji",
    "es": "Guindilla, encurtida, gochu-jangajji"
   },
   "F019000B140a": {
-   "de": "Chili, Blätter, frisch",
-   "es": "Guindilla, hojas, frescas"
+   "de": "Chili, Blätter, roh",
+   "es": "Guindilla, hojas, crudas"
   },
   "F019000B149c": {
    "de": "Chili, Blätter, blanchiert",
@@ -6079,32 +6079,32 @@
    "es": "Guindilla, hojas, cocidas y secas, cocidas"
   },
   "F021000B090a": {
-   "de": "Wasabi (Gochunaeng-i), Wurzel, frisch",
-   "es": "Wasabi (gochunaeng-i), raíz, fresca"
+   "de": "Wasabi (Gochunaeng-i), Wurzel, roh",
+   "es": "Wasabi (gochunaeng-i), raíz, cruda"
   },
   "F021000B150a": {
-   "de": "Wasabi (Gochunaeng-i), Stiele und Blätter, frisch",
-   "es": "Wasabi (gochunaeng-i), tallos y hojas, frescos"
+   "de": "Wasabi (Gochunaeng-i), Stiele und Blätter, roh",
+   "es": "Wasabi (gochunaeng-i), tallos y hojas, crudos"
   },
   "F0220000000a": {
-   "de": "Schmalköpfiges Greiskraut, frisch",
-   "es": "Ligularia de cabeza estrecha, fresca"
+   "de": "Schmalköpfiges Greiskraut, roh",
+   "es": "Ligularia de cabeza estrecha, cruda"
   },
   "F0220000009c": {
    "de": "Schmalköpfiges Greiskraut, blanchiert",
    "es": "Ligularia de cabeza estrecha, escaldada"
   },
   "F0240000000a": {
-   "de": "Wasserspinat, Blätter, frisch",
-   "es": "Espinaca de agua, hojas, frescas"
+   "de": "Wasserspinat, Blätter, roh",
+   "es": "Espinaca de agua, hojas, crudas"
   },
   "F0240000009c": {
    "de": "Wasserspinat, Blätter, blanchiert",
    "es": "Espinaca de agua, hojas, escaldadas"
   },
   "F025000B140a": {
-   "de": "Seidenwurmdorn, Blätter, frisch",
-   "es": "Espino de gusano de seda, hojas, frescas"
+   "de": "Seidenwurmdorn, Blätter, roh",
+   "es": "Espino de gusano de seda, hojas, crudas"
   },
   "F025000B149b": {
    "de": "Seidenwurmdorn, Blätter, gekocht",
@@ -6115,16 +6115,16 @@
    "es": "Espino de gusano de seda, hojas, secas"
   },
   "F224001B110a": {
-   "de": "Chinesischer Bocksdorn, Blattknospen, einheimische Sorte, frisch",
-   "es": "Goji chino, brotes, variedad autóctona, frescos"
+   "de": "Chinesischer Bocksdorn, Blattknospen, einheimische Sorte, roh",
+   "es": "Goji chino, brotes, variedad autóctona, crudos"
   },
   "F224001B140a": {
-   "de": "Chinesischer Bocksdorn, Blätter, einheimische Sorte, frisch",
-   "es": "Goji chino, hojas, variedad autóctona, frescas"
+   "de": "Chinesischer Bocksdorn, Blätter, einheimische Sorte, roh",
+   "es": "Goji chino, hojas, variedad autóctona, crudas"
   },
   "F0260000000a": {
-   "de": "Chrysantheme, Blüten, frisch",
-   "es": "Crisantemo, flores, frescas"
+   "de": "Chrysantheme, Blüten, roh",
+   "es": "Crisantemo, flores, crudas"
   },
   "F0260000009c": {
    "de": "Chrysantheme, Blüten, blanchiert",
@@ -6135,8 +6135,8 @@
    "es": "Crisantemo, flores, secas"
   },
   "F0270000000a": {
-   "de": "Mangold (Geundae), frisch",
-   "es": "Acelga (geundae), fresca"
+   "de": "Mangold (Geundae), roh",
+   "es": "Acelga (geundae), cruda"
   },
   "F0270000009c": {
    "de": "Mangold (Geundae), blanchiert",
@@ -6215,60 +6215,60 @@
    "es": "Kimchi, eolgaribaechukimchi, de col china de invierno"
   },
   "F0300000000a": {
-   "de": "Blumenkohl, frisch",
-   "es": "Coliflor, fresca"
+   "de": "Blumenkohl, roh",
+   "es": "Coliflor, cruda"
   },
   "F0300000009c": {
    "de": "Blumenkohl, blanchiert",
    "es": "Coliflor, escaldada"
   },
   "F0310000000a": {
-   "de": "Braunelle, frisch",
-   "es": "Prunela, fresca"
+   "de": "Braunelle, roh",
+   "es": "Prunela, cruda"
   },
   "F0310000001a": {
    "de": "Braunelle, getrocknet",
    "es": "Prunela, seca"
   },
   "F0320000580a": {
-   "de": "Flügelbohne, unreif, frisch",
-   "es": "Judía alada, inmadura, fresca"
+   "de": "Flügelbohne, unreif, roh",
+   "es": "Judía alada, inmadura, cruda"
   },
   "F0330000000a": {
-   "de": "Hirtentäschel (Naeng-i), frisch",
-   "es": "Bolsa de pastor (naeng-i), fresca"
+   "de": "Hirtentäschel (Naeng-i), roh",
+   "es": "Bolsa de pastor (naeng-i), cruda"
   },
   "F0330000009c": {
    "de": "Hirtentäschel (Naeng-i), blanchiert",
    "es": "Bolsa de pastor (naeng-i), escaldada"
   },
   "F0370000000a": {
-   "de": "Losbaum, frisch",
-   "es": "Clerodendro, fresco"
+   "de": "Losbaum, roh",
+   "es": "Clerodendro, crudo"
   },
   "F0380000000a": {
-   "de": "Asiatisches Schaumkraut, frisch",
-   "es": "Cardamine asiática, fresca"
+   "de": "Asiatisches Schaumkraut, roh",
+   "es": "Cardamine asiática, cruda"
   },
   "F0390000000a": {
-   "de": "Wilder Knoblauch (Dallae), frisch",
-   "es": "Ajo silvestre (dallae), fresco"
+   "de": "Wilder Knoblauch (Dallae), roh",
+   "es": "Ajo silvestre (dallae), crudo"
   },
   "F0390000009b": {
    "de": "Wilder Knoblauch (Dallae), gekocht",
    "es": "Ajo silvestre (dallae), cocido"
   },
   "F040001B140a": {
-   "de": "Spitzlappige Engelwurz, Blätter, frisch",
-   "es": "Angélica de lóbulos agudos, hojas, frescas"
+   "de": "Spitzlappige Engelwurz, Blätter, roh",
+   "es": "Angélica de lóbulos agudos, hojas, crudas"
   },
   "F040004B140a": {
-   "de": "Koreanische Engelwurz, Blätter, frisch",
-   "es": "Angélica coreana, hojas, frescas"
+   "de": "Koreanische Engelwurz, Blätter, roh",
+   "es": "Angélica coreana, hojas, crudas"
   },
   "F041000B090a": {
-   "de": "Karotte (Danggeun), Wurzel, frisch",
-   "es": "Zanahoria (danggeun), raíz, fresca"
+   "de": "Karotte (Danggeun), Wurzel, roh",
+   "es": "Zanahoria (danggeun), raíz, cruda"
   },
   "F041000B099c": {
    "de": "Karotte (Danggeun), Wurzel, blanchiert",
@@ -6291,8 +6291,8 @@
    "es": "Zumo de zanahoria, en bolsa retort"
   },
   "F167000B110a": {
-   "de": "Bambussprossen (Juksun), frisch",
-   "es": "Brotes de bambú (juksun), frescos"
+   "de": "Bambussprossen (Juksun), roh",
+   "es": "Brotes de bambú (juksun), crudos"
   },
   "F167000B119b": {
    "de": "Bambussprossen (Juksun), gekocht",
@@ -6311,8 +6311,8 @@
    "es": "Brotes de bambú (juksun), en conserva"
   },
   "F043000B090a": {
-   "de": "Lanzettliche Glockenwinde (Deodeok), Wurzel, frisch",
-   "es": "Codonopsis lanceolada (deodeok), raíz, fresca"
+   "de": "Lanzettliche Glockenwinde (Deodeok), Wurzel, roh",
+   "es": "Codonopsis lanceolada (deodeok), raíz, cruda"
   },
   "F043000B090g": {
    "de": "Lanzettliche Glockenwinde (Deodeok), Wurzel, in der Pfanne gebraten",
@@ -6323,8 +6323,8 @@
    "es": "Codonopsis lanceolada (deodeok), raíz, en polvo"
   },
   "F043000B110a": {
-   "de": "Lanzettliche Glockenwinde (Deodeok), Blattknospen, frisch",
-   "es": "Codonopsis lanceolada (deodeok), brotes, frescos"
+   "de": "Lanzettliche Glockenwinde (Deodeok), Blattknospen, roh",
+   "es": "Codonopsis lanceolada (deodeok), brotes, crudos"
   },
   "F043000B119c": {
    "de": "Lanzettliche Glockenwinde (Deodeok), Blattknospen, blanchiert",
@@ -6807,36 +6807,36 @@
    "es": "Seta oreja de piedra, seca"
   },
   "G0140000000a": {
-   "de": "Matsutake (Songi-beoseot), frisch",
-   "es": "Matsutake (Songi-beoseot), fresco"
+   "de": "Matsutake (Songi-beoseot), roh",
+   "es": "Matsutake (Songi-beoseot), crudo"
   },
   "G0140000009c": {
    "de": "Matsutake (Songi-beoseot), blanchiert",
    "es": "Matsutake (Songi-beoseot), escaldado"
   },
   "G0150000000a": {
-   "de": "Hahnenkamm-Koralle, frisch",
-   "es": "Seta coral (ramaria), fresca"
+   "de": "Hahnenkamm-Koralle, roh",
+   "es": "Seta coral (ramaria), cruda"
   },
   "G0150000001a": {
    "de": "Hahnenkamm-Koralle, getrocknet",
    "es": "Seta coral (ramaria), seca"
   },
   "G0160000000a": {
-   "de": "Pilz, Awi-beoseot (Steppenseitling-Art), frisch",
-   "es": "Seta, Awi-beoseot (seta de cañaheja), fresca"
+   "de": "Pilz, Awi-beoseot (Steppenseitling-Art), roh",
+   "es": "Seta, Awi-beoseot (seta de cañaheja), cruda"
   },
   "G0160000009c": {
    "de": "Pilz, Awi-beoseot (Steppenseitling-Art), blanchiert",
    "es": "Seta, Awi-beoseot (seta de cañaheja), escaldada"
   },
   "G0170000000a": {
-   "de": "Ae-neutari-beoseot (kleiner Austernseitling), frisch",
-   "es": "Ae-neutari-beoseot (seta de ostra pequeña), fresca"
+   "de": "Ae-neutari-beoseot (kleiner Austernseitling), roh",
+   "es": "Ae-neutari-beoseot (seta de ostra pequeña), cruda"
   },
   "G0180000000a": {
-   "de": "Champignon (Yangsongi-beoseot), weiß, frisch",
-   "es": "Champiñón (Yangsongi-beoseot), blanco, fresco"
+   "de": "Champignon (Yangsongi-beoseot), weiß, roh",
+   "es": "Champiñón (Yangsongi-beoseot), blanco, crudo"
   },
   "G0180000009c": {
    "de": "Champignon (Yangsongi-beoseot), weiß, blanchiert",
@@ -6859,8 +6859,8 @@
    "es": "Champiñón (Yangsongi-beoseot), en conserva"
   },
   "G0180010000a": {
-   "de": "Champignon (Yangsongi-beoseot), braun, frisch",
-   "es": "Champiñón (Yangsongi-beoseot), marrón, fresco"
+   "de": "Champignon (Yangsongi-beoseot), braun, roh",
+   "es": "Champiñón (Yangsongi-beoseot), marrón, crudo"
   },
   "G0180010009c": {
    "de": "Champignon (Yangsongi-beoseot), braun, blanchiert",
@@ -6875,16 +6875,16 @@
    "es": "Seta, Yeongji-beoseot (reishi), infusión"
   },
   "G0210000000a": {
-   "de": "Pilz, Ipsae-beoseot (Maitake), frisch",
-   "es": "Seta, Ipsae-beoseot (maitake), fresca"
+   "de": "Pilz, Ipsae-beoseot (Maitake), roh",
+   "es": "Seta, Ipsae-beoseot (maitake), cruda"
   },
   "G0210000009c": {
    "de": "Pilz, Ipsae-beoseot (Maitake), blanchiert",
    "es": "Seta, Ipsae-beoseot (maitake), escaldada"
   },
   "G0230000000a": {
-   "de": "Kräuterseitling (Keunneutari-beoseot), frisch",
-   "es": "Seta de cardo (Keunneutari-beoseot), fresca"
+   "de": "Kräuterseitling (Keunneutari-beoseot), roh",
+   "es": "Seta de cardo (Keunneutari-beoseot), cruda"
   },
   "G0230000009c": {
    "de": "Kräuterseitling (Keunneutari-beoseot), blanchiert",
@@ -6907,8 +6907,8 @@
    "es": "Seta de cardo (Keunneutari-beoseot), en polvo"
   },
   "G0250040000a": {
-   "de": "Samtfußrübling (Paengi-beoseot), frisch",
-   "es": "Seta enoki (Paengi-beoseot), fresca"
+   "de": "Samtfußrübling (Paengi-beoseot), roh",
+   "es": "Seta enoki (Paengi-beoseot), cruda"
   },
   "G0250040009c": {
    "de": "Samtfußrübling (Paengi-beoseot), blanchiert",
@@ -6919,20 +6919,20 @@
    "es": "Seta enoki (Paengi-beoseot), a la sartén"
   },
   "G0250050000a": {
-   "de": "Samtfußrübling (Paengi-beoseot), braun, frisch",
-   "es": "Seta enoki (Paengi-beoseot), marrón, fresca"
+   "de": "Samtfußrübling (Paengi-beoseot), braun, roh",
+   "es": "Seta enoki (Paengi-beoseot), marrón, cruda"
   },
   "G0250050009c": {
    "de": "Samtfußrübling (Paengi-beoseot), braun, blanchiert",
    "es": "Seta enoki (Paengi-beoseot), marrón, escaldada"
   },
   "G0260000000a": {
-   "de": "Portobello, frisch",
-   "es": "Portobello, fresco"
+   "de": "Portobello, roh",
+   "es": "Portobello, crudo"
   },
   "G027000B010a": {
-   "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, frisch",
-   "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, fresco"
+   "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, roh",
+   "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, crudo"
   },
   "G027000B019c": {
    "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, blanchiert",
@@ -6955,8 +6955,8 @@
    "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, seco, cocido"
   },
   "G0270000640a": {
-   "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, Hut, frisch",
-   "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, sombrero, fresco"
+   "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, Hut, roh",
+   "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, sombrero, crudo"
   },
   "G0270000649c": {
    "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, Hut, blanchiert",
@@ -6971,8 +6971,8 @@
    "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, sombrero, seco, cocido"
   },
   "G0270000700a": {
-   "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, Stiel, frisch",
-   "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, pie, fresco"
+   "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, Stiel, roh",
+   "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, pie, crudo"
   },
   "G0270000709c": {
    "de": "Shiitake (Pyogo-beoseot), auf Substrat gezüchtet, Stiel, blanchiert",
@@ -6987,8 +6987,8 @@
    "es": "Shiitake (Pyogo-beoseot), cultivado en sustrato, pie, seco, cocido"
   },
   "G0270020000a": {
-   "de": "Shiitake (Pyogo-beoseot), auf Holzstämmen gezüchtet, frisch",
-   "es": "Shiitake (Pyogo-beoseot), cultivado en troncos, fresco"
+   "de": "Shiitake (Pyogo-beoseot), auf Holzstämmen gezüchtet, roh",
+   "es": "Shiitake (Pyogo-beoseot), cultivado en troncos, crudo"
   },
   "G0270020009c": {
    "de": "Shiitake (Pyogo-beoseot), auf Holzstämmen gezüchtet, blanchiert",
@@ -7007,48 +7007,48 @@
    "es": "Shiitake (Pyogo-beoseot), en polvo"
   },
   "G0280000000a": {
-   "de": "Reisstrohpilz, frisch",
-   "es": "Seta de paja, fresca"
+   "de": "Reisstrohpilz, roh",
+   "es": "Seta de paja, cruda"
   },
   "H0010010000a": {
-   "de": "Kaki (Gam), fest, frisch",
-   "es": "Caqui (Gam), duro, fresco"
+   "de": "Kaki (Gam), fest, roh",
+   "es": "Caqui (Gam), duro, crudo"
   },
   "H0010050000a": {
-   "de": "Kaki (Gam), fest, Buyu, frisch",
-   "es": "Caqui (Gam), duro, Buyu, fresco"
+   "de": "Kaki (Gam), fest, Buyu, roh",
+   "es": "Caqui (Gam), duro, Buyu, crudo"
   },
   "H0010060000a": {
-   "de": "Kaki (Gam), fest, Seochonjosaeng, frisch",
-   "es": "Caqui (Gam), duro, Seochonjosaeng, fresco"
+   "de": "Kaki (Gam), fest, Seochonjosaeng, roh",
+   "es": "Caqui (Gam), duro, Seochonjosaeng, crudo"
   },
   "H0010070000a": {
-   "de": "Kaki (Gam), fest, Charang, frisch",
-   "es": "Caqui (Gam), duro, Charang, fresco"
+   "de": "Kaki (Gam), fest, Charang, roh",
+   "es": "Caqui (Gam), duro, Charang, crudo"
   },
   "H0010080000a": {
-   "de": "Kaki (Gam), fest, Taichu, frisch",
-   "es": "Caqui (Gam), duro, Taichu, fresco"
+   "de": "Kaki (Gam), fest, Taichu, roh",
+   "es": "Caqui (Gam), duro, Taichu, crudo"
   },
   "H0020010009a": {
    "de": "Kaki, fest, Konfitüre",
    "es": "Caqui, duro, mermelada"
   },
   "H0010040000a": {
-   "de": "Kaki (Gam), weich, frisch",
-   "es": "Caqui (Gam), blando, fresco"
+   "de": "Kaki (Gam), weich, roh",
+   "es": "Caqui (Gam), blando, crudo"
   },
   "H0010020000a": {
-   "de": "Kaki (Gam), weich, Gapjubaekmok, frisch",
-   "es": "Caqui (Gam), blando, Gapjubaekmok, fresco"
+   "de": "Kaki (Gam), weich, Gapjubaekmok, roh",
+   "es": "Caqui (Gam), blando, Gapjubaekmok, crudo"
   },
   "H0010090000a": {
-   "de": "Kaki (Gam), weich, Wolhasi, frisch",
-   "es": "Caqui (Gam), blando, Wolhasi, fresco"
+   "de": "Kaki (Gam), weich, Wolhasi, roh",
+   "es": "Caqui (Gam), blando, Wolhasi, crudo"
   },
   "H0010100000a": {
-   "de": "Kaki (Gam), weich, Cheongdobansi, frisch",
-   "es": "Caqui (Gam), blando, Cheongdobansi, fresco"
+   "de": "Kaki (Gam), weich, Cheongdobansi, roh",
+   "es": "Caqui (Gam), blando, Cheongdobansi, crudo"
   },
   "H0010040007a": {
    "de": "Kaki (Gam), weich, tiefgefroren",
@@ -7075,12 +7075,12 @@
    "es": "Zumo de caqui"
   },
   "H1200010000a": {
-   "de": "Gojibeere, Frucht, einheimisch, frisch",
-   "es": "Baya de goji, fruto, autóctona, fresca"
+   "de": "Gojibeere, Frucht, einheimisch, roh",
+   "es": "Baya de goji, fruto, autóctona, cruda"
   },
   "H0070000000a": {
-   "de": "Guave, frisch",
-   "es": "Guayaba, fresca"
+   "de": "Guave, roh",
+   "es": "Guayaba, cruda"
   },
   "H0080000729a": {
    "de": "Guave, Nektar, mit 20 % Fruchtfleisch",
@@ -7091,64 +7091,64 @@
    "es": "Zumo de guayaba, bebida de zumo de fruta (10 %)"
   },
   "H1170000000a": {
-   "de": "Stachelbeere, frisch",
-   "es": "Grosella espinosa, fresca"
+   "de": "Stachelbeere, roh",
+   "es": "Grosella espinosa, cruda"
   },
   "H0100140000a": {
-   "de": "Tangor, Redhyang, frisch",
-   "es": "Tangor, Redhyang, fresco"
+   "de": "Tangor, Redhyang, roh",
+   "es": "Tangor, Redhyang, crudo"
   },
   "H0100160000a": {
-   "de": "Tangor, Sinyegam, frisch",
-   "es": "Tangor, Sinyegam, fresco"
+   "de": "Tangor, Sinyegam, roh",
+   "es": "Tangor, Sinyegam, crudo"
   },
   "H0100060000a": {
-   "de": "Tangor, Cheonhyehyang, frisch",
-   "es": "Tangor, Cheonhyehyang, fresco"
+   "de": "Tangor, Cheonhyehyang, roh",
+   "es": "Tangor, Cheonhyehyang, crudo"
   },
   "H0100010000a": {
-   "de": "Tangor, Hallabong, frisch",
-   "es": "Tangor, Hallabong, fresco"
+   "de": "Tangor, Hallabong, roh",
+   "es": "Tangor, Hallabong, crudo"
   },
   "H0100150000a": {
-   "de": "Tangor, Hwanggeumhyang, frisch",
-   "es": "Tangor, Hwanggeumhyang, fresco"
+   "de": "Tangor, Hwanggeumhyang, roh",
+   "es": "Tangor, Hwanggeumhyang, crudo"
   },
   "H0100020000a": {
-   "de": "Mandarine (Gyul), frisch",
-   "es": "Mandarina (Gyul), fresca"
+   "de": "Mandarine (Gyul), roh",
+   "es": "Mandarina (Gyul), cruda"
   },
   "H0100070000a": {
-   "de": "Mandarine (Gyul), Gungcheonjosaeng, Freilandanbau, frisch",
-   "es": "Mandarina (Gyul), Gungcheonjosaeng, cultivo al aire libre, fresca"
+   "de": "Mandarine (Gyul), Gungcheonjosaeng, Freilandanbau, roh",
+   "es": "Mandarina (Gyul), Gungcheonjosaeng, cultivo al aire libre, cruda"
   },
   "H0100080000a": {
-   "de": "Mandarine (Gyul), Gungcheonjosaeng, Gewächshausanbau, frisch",
-   "es": "Mandarina (Gyul), Gungcheonjosaeng, cultivo en invernadero, fresca"
+   "de": "Mandarine (Gyul), Gungcheonjosaeng, Gewächshausanbau, roh",
+   "es": "Mandarina (Gyul), Gungcheonjosaeng, cultivo en invernadero, cruda"
   },
   "H0100090000a": {
-   "de": "Mandarine (Gyul), Yurajosaeng, Gewächshausanbau, frisch",
-   "es": "Mandarina (Gyul), Yurajosaeng, cultivo en invernadero, fresca"
+   "de": "Mandarine (Gyul), Yurajosaeng, Gewächshausanbau, roh",
+   "es": "Mandarina (Gyul), Yurajosaeng, cultivo en invernadero, cruda"
   },
   "H0100100000a": {
-   "de": "Mandarine (Gyul), Ilnam1ho, frisch",
-   "es": "Mandarina (Gyul), Ilnam1ho, fresca"
+   "de": "Mandarine (Gyul), Ilnam1ho, roh",
+   "es": "Mandarina (Gyul), Ilnam1ho, cruda"
   },
   "H0100110000a": {
-   "de": "Mandarine (Gyul), Haryejosaeng, Freilandanbau, frisch",
-   "es": "Mandarina (Gyul), Haryejosaeng, cultivo al aire libre, fresca"
+   "de": "Mandarine (Gyul), Haryejosaeng, Freilandanbau, roh",
+   "es": "Mandarina (Gyul), Haryejosaeng, cultivo al aire libre, cruda"
   },
   "H0100120000a": {
-   "de": "Mandarine (Gyul), Haryejosaeng, Gewächshausanbau, frisch",
-   "es": "Mandarina (Gyul), Haryejosaeng, cultivo en invernadero, fresca"
+   "de": "Mandarine (Gyul), Haryejosaeng, Gewächshausanbau, roh",
+   "es": "Mandarina (Gyul), Haryejosaeng, cultivo en invernadero, cruda"
   },
   "H0100130000a": {
-   "de": "Mandarine (Gyul), Heungjinjosaeng, frisch",
-   "es": "Mandarina (Gyul), Heungjinjosaeng, fresca"
+   "de": "Mandarine (Gyul), Heungjinjosaeng, roh",
+   "es": "Mandarina (Gyul), Heungjinjosaeng, cruda"
   },
   "H0100030000a": {
-   "de": "Mandarine, mittelfrühe Sorte, frisch",
-   "es": "Mandarina, variedad de media estación, fresca"
+   "de": "Mandarine, mittelfrühe Sorte, roh",
+   "es": "Mandarina, variedad de media estación, cruda"
   },
   "H1270000009a": {
    "de": "Mandarinengetränk",
@@ -7171,24 +7171,24 @@
    "es": "Mandarina, en conserva"
   },
   "H0140000000a": {
-   "de": "Kumquat (Geumgyul), frisch",
-   "es": "Kumquat (Geumgyul), fresco"
+   "de": "Kumquat (Geumgyul), roh",
+   "es": "Kumquat (Geumgyul), crudo"
   },
   "H114000B130a": {
-   "de": "Seidenraupendorn, Frucht, frisch",
-   "es": "Cudrania, fruto, fresco"
+   "de": "Seidenraupendorn, Frucht, roh",
+   "es": "Cudrania, fruto, crudo"
   },
   "H114000B137a": {
    "de": "Seidenraupendorn, Frucht, tiefgefroren",
    "es": "Cudrania, fruto, congelado"
   },
   "H0150000000a": {
-   "de": "Kiwibeere, frisch",
-   "es": "Kiwiño (Actinidia arguta), fresco"
+   "de": "Kiwibeere, roh",
+   "es": "Kiwiño (Actinidia arguta), crudo"
   },
   "H0160000000a": {
-   "de": "Jujube (Daechu), frisch",
-   "es": "Azufaifa (Daechu), fresca"
+   "de": "Jujube (Daechu), roh",
+   "es": "Azufaifa (Daechu), cruda"
   },
   "H0160000001a": {
    "de": "Jujube (Daechu), getrocknet",
@@ -7199,8 +7199,8 @@
    "es": "Dátil, seco"
   },
   "H0180000000a": {
-   "de": "Durian, frisch",
-   "es": "Durián, fresco"
+   "de": "Durian, roh",
+   "es": "Durián, crudo"
   },
   "K0080050000a": {
    "de": "Steinflunder (Platichthys bicoloratus), roh",
@@ -7603,24 +7603,24 @@
    "es": "Pez arena japonés, salado y seco"
   },
   "B0110040000a": {
-   "de": "Yamswurzel (Ma), runde Sorte, frisch",
-   "es": "Ñame (Ma), tipo redondo, fresco"
+   "de": "Yamswurzel (Ma), runde Sorte, roh",
+   "es": "Ñame (Ma), tipo redondo, crudo"
   },
   "B0110030000a": {
-   "de": "Yamswurzel (Ma), lange Sorte, frisch",
-   "es": "Ñame (Ma), tipo alargado, fresco"
+   "de": "Yamswurzel (Ma), lange Sorte, roh",
+   "es": "Ñame (Ma), tipo alargado, crudo"
   },
   "B0110030009b": {
    "de": "Yamswurzel (Ma), lange Sorte, gekocht",
    "es": "Ñame (Ma), tipo alargado, cocido"
   },
   "B0120000000a": {
-   "de": "Erdbirne (Apios), frisch",
-   "es": "Apios, fresco"
+   "de": "Erdbirne (Apios), roh",
+   "es": "Apios, crudo"
   },
   "B018000B090a": {
-   "de": "Yacón, Wurzel, frisch",
-   "es": "Yacón, raíz, fresco"
+   "de": "Yacón, Wurzel, roh",
+   "es": "Yacón, raíz, crudo"
   },
   "B018000B099b": {
    "de": "Yacón, Wurzel, gekocht",
@@ -7659,24 +7659,24 @@
    "es": "Almidón, kudzu (arrurruz asiático), en polvo"
   },
   "B0150000000a": {
-   "de": "Cheonma (Gastrodia elata), frisch",
-   "es": "Cheonma (Gastrodia elata), fresco"
+   "de": "Cheonma (Gastrodia elata), roh",
+   "es": "Cheonma (Gastrodia elata), crudo"
   },
   "B0150000009e": {
    "de": "Cheonma (Gastrodia elata), gedämpft",
    "es": "Cheonma (Gastrodia elata), al vapor"
   },
   "B0160000000a": {
-   "de": "Kudzu (Chik), Wurzel, frisch",
-   "es": "Kudzu (Chik), raíz, fresco"
+   "de": "Kudzu (Chik), Wurzel, roh",
+   "es": "Kudzu (Chik), raíz, crudo"
   },
   "B0190000009a": {
    "de": "Kudzusaft (Chik), im Retortenbeutel",
    "es": "Zumo de kudzu (Chik), en bolsa retort"
   },
   "B0170000000a": {
-   "de": "Taro (Toran), frisch",
-   "es": "Taro (Toran), fresco"
+   "de": "Taro (Toran), roh",
+   "es": "Taro (Toran), crudo"
   },
   "B0170000009b": {
    "de": "Taro (Toran), gekocht",
@@ -7687,8 +7687,8 @@
    "es": "Taro (Toran), al vapor"
   },
   "B0200000000a": {
-   "de": "Yambohne (Jicama), frisch",
-   "es": "Jícama, fresca"
+   "de": "Yambohne (Jicama), roh",
+   "es": "Jícama, cruda"
   },
   "B0200000009b": {
    "de": "Yambohne (Jicama), gekocht",
@@ -8019,40 +8019,40 @@
    "es": "Tomate, en conserva, puré"
   },
   "F1900000000a": {
-   "de": "Toscano-Blattbrokkoli, frisch",
-   "es": "Hoja de brócoli Toscano, fresca"
+   "de": "Toscano-Blattbrokkoli, roh",
+   "es": "Hoja de brócoli Toscano, cruda"
   },
   "F1910000000a": {
-   "de": "Winterzwiebel, frisch",
-   "es": "Cebolleta japonesa, fresca"
+   "de": "Winterzwiebel, roh",
+   "es": "Cebolleta japonesa, cruda"
   },
   "F1910010000a": {
-   "de": "Winterzwiebel, Schnittlauch, frisch",
-   "es": "Cebolleta japonesa, cebollino, fresco"
+   "de": "Winterzwiebel, Schnittlauch, roh",
+   "es": "Cebolleta japonesa, cebollino, crudo"
   },
   "F1910030000a": {
-   "de": "Winterzwiebel, Schalotte, frisch",
-   "es": "Cebolleta japonesa, chalota, fresca"
+   "de": "Winterzwiebel, Schalotte, roh",
+   "es": "Cebolleta japonesa, chalota, cruda"
   },
   "F1910030009b": {
    "de": "Winterzwiebel, Schalotte, gekocht",
    "es": "Cebolleta japonesa, chalota, cocida"
   },
   "F1910040000a": {
-   "de": "Winterzwiebel, Frühlingszwiebel, frisch",
-   "es": "Cebolleta japonesa, cebolla tierna, fresca"
+   "de": "Winterzwiebel, Frühlingszwiebel, roh",
+   "es": "Cebolleta japonesa, cebolla tierna, cruda"
   },
   "F1920000000a": {
-   "de": "Mitsuba (Japanische Petersilie), frisch",
-   "es": "Mitsuba (perejil japonés), fresco"
+   "de": "Mitsuba (Japanische Petersilie), roh",
+   "es": "Mitsuba (perejil japonés), crudo"
   },
   "F1930000000a": {
-   "de": "Petersilie, frisch",
-   "es": "Perejil, fresco"
+   "de": "Petersilie, roh",
+   "es": "Perejil, crudo"
   },
   "F194000C010a": {
-   "de": "Paprika, gelb, frisch",
-   "es": "Pimiento, amarillo, fresco"
+   "de": "Paprika, gelb, roh",
+   "es": "Pimiento, amarillo, crudo"
   },
   "F194000C010b": {
    "de": "Paprika, gelb, blanchiert",
@@ -8063,8 +8063,8 @@
    "es": "Pimiento, amarillo, al vapor"
   },
   "F194000C020a": {
-   "de": "Paprika, rot, frisch",
-   "es": "Pimiento, rojo, fresco"
+   "de": "Paprika, rot, roh",
+   "es": "Pimiento, rojo, crudo"
   },
   "F194000C020b": {
    "de": "Paprika, rot, blanchiert",
@@ -8079,8 +8079,8 @@
    "es": "Pimiento, rojo, zumo exprimido"
   },
   "F194000C040a": {
-   "de": "Paprika, orange, frisch",
-   "es": "Pimiento, naranja, fresco"
+   "de": "Paprika, orange, roh",
+   "es": "Pimiento, naranja, crudo"
   },
   "F194000C040b": {
    "de": "Paprika, orange, blanchiert",
@@ -8091,36 +8091,36 @@
    "es": "Pimiento, naranja, al vapor"
   },
   "F194000C050a": {
-   "de": "Paprika, grün, frisch",
-   "es": "Pimiento, verde, fresco"
+   "de": "Paprika, grün, roh",
+   "es": "Pimiento, verde, crudo"
   },
   "F194000C050b": {
    "de": "Paprika, grün, blanchiert",
    "es": "Pimiento, verde, escaldado"
   },
   "F194002C010a": {
-   "de": "Paprika, klein, Raon yellow, frisch",
-   "es": "Pimiento, pequeño, Raon yellow, fresco"
+   "de": "Paprika, klein, Raon yellow, roh",
+   "es": "Pimiento, pequeño, Raon yellow, crudo"
   },
   "F194003C020a": {
-   "de": "Paprika, klein, Raon red, frisch",
-   "es": "Pimiento, pequeño, Raon red, fresco"
+   "de": "Paprika, klein, Raon red, roh",
+   "es": "Pimiento, pequeño, Raon red, crudo"
   },
   "F194004C040a": {
-   "de": "Paprika, klein, Raon orange, frisch",
-   "es": "Pimiento, pequeño, Raon orange, fresco"
+   "de": "Paprika, klein, Raon orange, roh",
+   "es": "Pimiento, pequeño, Raon orange, crudo"
   },
   "F196000C020a": {
-   "de": "Gemüsepaprika (Piman), rot, frisch",
-   "es": "Pimiento dulce (piman), rojo, fresco"
+   "de": "Gemüsepaprika (Piman), rot, roh",
+   "es": "Pimiento dulce (piman), rojo, crudo"
   },
   "F196000C029c": {
    "de": "Gemüsepaprika (Piman), rot, blanchiert",
    "es": "Pimiento dulce (piman), rojo, escaldado"
   },
   "F196000C050a": {
-   "de": "Gemüsepaprika (Piman), grün, frisch",
-   "es": "Pimiento dulce (piman), verde, fresco"
+   "de": "Gemüsepaprika (Piman), grün, roh",
+   "es": "Pimiento dulce (piman), verde, crudo"
   },
   "F196000C059c": {
    "de": "Gemüsepaprika (Piman), grün, blanchiert",
@@ -8131,8 +8131,8 @@
    "es": "Pimiento, jalapeño, en conserva, sólidos y líquido"
   },
   "F198000B140a": {
-   "de": "Kürbis (Hobak), junge Blätter, frisch",
-   "es": "Calabaza (hobak), hojas tiernas, frescas"
+   "de": "Kürbis (Hobak), junge Blätter, roh",
+   "es": "Calabaza (hobak), hojas tiernas, crudas"
   },
   "F198000B149c": {
    "de": "Kürbis (Hobak), junge Blätter, blanchiert",
@@ -8143,16 +8143,16 @@
    "es": "Calabaza (hobak), hojas tiernas, al vapor"
   },
   "F1980020000a": {
-   "de": "Kürbis, Spaghettikürbis, frisch",
-   "es": "Calabaza, calabaza espagueti, fresca"
+   "de": "Kürbis, Spaghettikürbis, roh",
+   "es": "Calabaza, calabaza espagueti, cruda"
   },
   "F1980020009c": {
    "de": "Kürbis, Spaghettikürbis, blanchiert",
    "es": "Calabaza, calabaza espagueti, escaldada"
   },
   "F1980030000a": {
-   "de": "Kürbis, reif, frisch",
-   "es": "Calabaza, madura, fresca"
+   "de": "Kürbis, reif, roh",
+   "es": "Calabaza, madura, cruda"
   },
   "F1980030009c": {
    "de": "Kürbis, reif, blanchiert",
@@ -8171,8 +8171,8 @@
    "es": "Calabaza, madura, seca"
   },
   "F1980040000a": {
-   "de": "Kürbis, Kabocha, frisch",
-   "es": "Calabaza, kabocha, fresca"
+   "de": "Kürbis, Kabocha, roh",
+   "es": "Calabaza, kabocha, cruda"
   },
   "F1980040009c": {
    "de": "Kürbis, Kabocha, blanchiert",
@@ -8183,8 +8183,8 @@
    "es": "Calabaza, kabocha, al vapor"
   },
   "F1980050000a": {
-   "de": "Kürbis, jung, frisch",
-   "es": "Calabaza, tierna, fresca"
+   "de": "Kürbis, jung, roh",
+   "es": "Calabaza, tierna, cruda"
   },
   "F1980050009c": {
    "de": "Kürbis, jung, blanchiert",
@@ -8199,8 +8199,8 @@
    "es": "Calabaza, tierna, seca, escaldada"
   },
   "F1980060000a": {
-   "de": "Kürbis, Zucchini, frisch",
-   "es": "Calabaza, calabacín, fresco"
+   "de": "Kürbis, Zucchini, roh",
+   "es": "Calabaza, calabacín, crudo"
   },
   "F1980060009c": {
    "de": "Kürbis, Zucchini, blanchiert",
@@ -8211,20 +8211,20 @@
    "es": "Calabaza, calabacín, cocido"
   },
   "F198007C050a": {
-   "de": "Chayote, grün, frisch",
-   "es": "Chayote, verde, fresco"
+   "de": "Chayote, grün, roh",
+   "es": "Chayote, verde, crudo"
   },
   "F198007C070a": {
-   "de": "Chayote, weiß, frisch",
-   "es": "Chayote, blanco, fresco"
+   "de": "Chayote, weiß, roh",
+   "es": "Chayote, blanco, crudo"
   },
   "F2150000759a": {
    "de": "Kürbissaft, im Retortenbeutel",
    "es": "Zumo de calabaza, en bolsa retort"
   },
   "F2030000000a": {
-   "de": "Geflügelter Spindelstrauch (Hotnimnamul), Blattknospen, frisch",
-   "es": "Bonetero alado (hotnimnamul), brotes, frescos"
+   "de": "Geflügelter Spindelstrauch (Hotnimnamul), Blattknospen, roh",
+   "es": "Bonetero alado (hotnimnamul), brotes, crudos"
   },
   "F2030000009c": {
    "de": "Geflügelter Spindelstrauch (Hotnimnamul), Blattknospen, blanchiert",
@@ -9795,8 +9795,8 @@
    "es": "Saururus chinensis, tallo, seco"
   },
   "T0150000000a": {
-   "de": "Kiefernnadeln, frisch",
-   "es": "Agujas de pino, frescas"
+   "de": "Kiefernnadeln, roh",
+   "es": "Agujas de pino, crudas"
   },
   "T015000000Na": {
    "de": "Kiefernnadeln, Extrakt",
@@ -9819,8 +9819,8 @@
    "es": "Ginseng coreano, ginseng blanco, seco"
   },
   "T0210020000a": {
-   "de": "Koreanischer Ginseng, frisch",
-   "es": "Ginseng coreano, fresco"
+   "de": "Koreanischer Ginseng, roh",
+   "es": "Ginseng coreano, crudo"
   },
   "T0210020009b": {
    "de": "Koreanischer Ginseng, gekocht",
@@ -9839,8 +9839,8 @@
    "es": "Escarabajo rinoceronte, larva, seca"
   },
   "T0230000000a": {
-   "de": "Gardenienblüte, frisch",
-   "es": "Flor de gardenia, fresca"
+   "de": "Gardenienblüte, roh",
+   "es": "Flor de gardenia, cruda"
   },
   "T0250010009a": {
    "de": "Backtriebmittel, Backpulver, phosphathaltig",
@@ -9879,20 +9879,20 @@
    "es": "Dureup (aralia), tallos, escaldado"
   },
   "F048000B140a": {
-   "de": "Salomonssiegel, Blätter, frisch",
-   "es": "Sello de Salomón, hojas, fresco"
+   "de": "Salomonssiegel, Blätter, roh",
+   "es": "Sello de Salomón, hojas, crudo"
   },
   "F048000B141a": {
    "de": "Salomonssiegel, Blätter, getrocknet",
    "es": "Sello de Salomón, hojas, seco"
   },
   "F207000B120a": {
-   "de": "Perilla, Sprossen, frisch",
-   "es": "Perilla, brotes, fresca"
+   "de": "Perilla, Sprossen, roh",
+   "es": "Perilla, brotes, cruda"
   },
   "F049000B140a": {
-   "de": "Perillablätter (Deulkkaennip), frisch",
-   "es": "Hojas de perilla (deulkkaennip), frescas"
+   "de": "Perillablätter (Deulkkaennip), roh",
+   "es": "Hojas de perilla (deulkkaennip), crudas"
   },
   "F049000B149c": {
    "de": "Perillablätter (Deulkkaennip), blanchiert",
@@ -9911,20 +9911,20 @@
    "es": "Hojas de perilla, encurtidas, deulkkaennip-jangajji, en conserva"
   },
   "F2320000000a": {
-   "de": "Rucola, frisch",
-   "es": "Rúcula, fresca"
+   "de": "Rucola, roh",
+   "es": "Rúcula, cruda"
   },
   "F0520000000a": {
-   "de": "Lauch, frisch",
-   "es": "Puerro, fresco"
+   "de": "Lauch, roh",
+   "es": "Puerro, crudo"
   },
   "F0520000009c": {
    "de": "Lauch, blanchiert",
    "es": "Puerro, escaldado"
   },
   "F053000B060a": {
-   "de": "Knoblauch (Maneul), frisch",
-   "es": "Ajo (maneul), fresco"
+   "de": "Knoblauch (Maneul), roh",
+   "es": "Ajo (maneul), crudo"
   },
   "F053000B069c": {
    "de": "Knoblauch (Maneul), blanchiert",
@@ -9943,8 +9943,8 @@
    "es": "Ajo (maneul), liofilizado"
   },
   "F053001B060a": {
-   "de": "Knoblauch (Maneul), frühreifende Sorte, frisch",
-   "es": "Ajo (maneul), variedad temprana, fresco"
+   "de": "Knoblauch (Maneul), frühreifende Sorte, roh",
+   "es": "Ajo (maneul), variedad temprana, crudo"
   },
   "F053001B069c": {
    "de": "Knoblauch (Maneul), frühreifende Sorte, blanchiert",
@@ -9959,8 +9959,8 @@
    "es": "Ajo (maneul), variedad temprana, congelado"
   },
   "F053003B060a": {
-   "de": "Knoblauch (Maneul), spätreifende Sorte, frisch",
-   "es": "Ajo (maneul), variedad tardía, fresco"
+   "de": "Knoblauch (Maneul), spätreifende Sorte, roh",
+   "es": "Ajo (maneul), variedad tardía, crudo"
   },
   "F053003B069c": {
    "de": "Knoblauch (Maneul), spätreifende Sorte, blanchiert",
@@ -9975,8 +9975,8 @@
    "es": "Ajo (maneul), variedad tardía, tostado"
   },
   "F053002B060a": {
-   "de": "Knoblauch (Maneul), importiert, frisch",
-   "es": "Ajo (maneul), importado, fresco"
+   "de": "Knoblauch (Maneul), importiert, roh",
+   "es": "Ajo (maneul), importado, crudo"
   },
   "F053002B069c": {
    "de": "Knoblauch (Maneul), importiert, blanchiert",
@@ -9991,8 +9991,8 @@
    "es": "Ajo, encurtido, maneul-jangajji"
   },
   "F055000B080a": {
-   "de": "Knoblauchstängel (Maneuljong), frisch",
-   "es": "Tallos de ajo (maneuljong), fresco"
+   "de": "Knoblauchstängel (Maneuljong), roh",
+   "es": "Tallos de ajo (maneuljong), crudo"
   },
   "F055000B089c": {
    "de": "Knoblauchstängel (Maneuljong), blanchiert",
@@ -10003,20 +10003,20 @@
    "es": "Tallos de ajo, encurtido, maneuljong-jangajji"
   },
   "F054000B150a": {
-   "de": "Grüner Knoblauch (Putmaneul), Triebe, frisch",
-   "es": "Ajo tierno (putmaneul), brotes, fresco"
+   "de": "Grüner Knoblauch (Putmaneul), Triebe, roh",
+   "es": "Ajo tierno (putmaneul), brotes, crudo"
   },
   "F054000B159c": {
    "de": "Grüner Knoblauch (Putmaneul), Triebe, blanchiert",
    "es": "Ajo tierno (putmaneul), brotes, escaldado"
   },
   "F0610000000a": {
-   "de": "Goldbaldrian (Patrinia), frisch",
-   "es": "Patrinia, fresco"
+   "de": "Goldbaldrian (Patrinia), roh",
+   "es": "Patrinia, crudo"
   },
   "F0620000000a": {
-   "de": "Pestwurz (Meowi), Blattstiele, frisch",
-   "es": "Petasites (meowi), pecíolos, fresco"
+   "de": "Pestwurz (Meowi), Blattstiele, roh",
+   "es": "Petasites (meowi), pecíolos, crudo"
   },
   "F0620000009c": {
    "de": "Pestwurz (Meowi), Blattstiele, blanchiert",
@@ -10035,36 +10035,36 @@
    "es": "Petasites, pecíolos, cocido y seco"
   },
   "F211000B120a": {
-   "de": "Buchweizen, Sprossen, frisch",
-   "es": "Trigo sarraceno, brotes, fresco"
+   "de": "Buchweizen, Sprossen, roh",
+   "es": "Trigo sarraceno, brotes, crudo"
   },
   "F225000B140a": {
-   "de": "Moringa (Meerrettichbaum), Blätter, frisch",
-   "es": "Moringa, hojas, fresco"
+   "de": "Moringa (Meerrettichbaum), Blätter, roh",
+   "es": "Moringa, hojas, crudo"
   },
   "F2190000000a": {
-   "de": "Ramie, Blätter, frisch",
-   "es": "Ramio, hojas, fresco"
+   "de": "Ramie, Blätter, roh",
+   "es": "Ramio, hojas, crudo"
   },
   "F219000B149b": {
    "de": "Ramie, Blätter, gekocht",
    "es": "Ramio, hojas, cocido"
   },
   "F219001B140a": {
-   "de": "Ramie, Blätter, Seobangjong, frisch",
-   "es": "Ramio, hojas, Seobangjong, fresco"
+   "de": "Ramie, Blätter, Seobangjong, roh",
+   "es": "Ramio, hojas, Seobangjong, crudo"
   },
   "F065002B090a": {
-   "de": "Rettich (Mu), koreanischer Rettich, Wurzel, frisch",
-   "es": "Rábano (mu), rábano coreano, raíz, fresco"
+   "de": "Rettich (Mu), koreanischer Rettich, Wurzel, roh",
+   "es": "Rábano (mu), rábano coreano, raíz, crudo"
   },
   "F065002B099c": {
    "de": "Rettich (Mu), koreanischer Rettich, Wurzel, gekocht",
    "es": "Rábano (mu), rábano coreano, raíz, cocido"
   },
   "F067002B140a": {
-   "de": "Rettich (Mu), koreanischer Rettich, Blätter, frisch",
-   "es": "Rábano (mu), rábano coreano, hojas, fresco"
+   "de": "Rettich (Mu), koreanischer Rettich, Blätter, roh",
+   "es": "Rábano (mu), rábano coreano, hojas, crudo"
   },
   "F068000B141a": {
    "de": "Rettichblätter, getrocknet",
@@ -10075,8 +10075,8 @@
    "es": "Hojas de rábano, seco, cocido"
   },
   "F066000B120a": {
-   "de": "Rettich, Sprossen, frisch",
-   "es": "Rábano, brotes, fresco"
+   "de": "Rettich, Sprossen, roh",
+   "es": "Rábano, brotes, crudo"
   },
   "F060000B09Ia": {
    "de": "Rettich, eingelegt, gelb, Danmuji",
@@ -10107,28 +10107,28 @@
    "es": "Rábano, caldo"
   },
   "F0750000000a": {
-   "de": "Brunnenkresse, frisch",
-   "es": "Berro, fresco"
+   "de": "Brunnenkresse, roh",
+   "es": "Berro, crudo"
   },
   "F0760000000a": {
-   "de": "Selenga-Beifuß, frisch",
-   "es": "Artemisa de Selenga, fresco"
+   "de": "Selenga-Beifuß, roh",
+   "es": "Artemisa de Selenga, crudo"
   },
   "F0760000009c": {
    "de": "Selenga-Beifuß, blanchiert",
    "es": "Artemisa de Selenga, escaldado"
   },
   "F0770020000a": {
-   "de": "Wasserfenchel (Minari), wild, frisch",
-   "es": "Perejil japonés (minari), silvestre, fresco"
+   "de": "Wasserfenchel (Minari), wild, roh",
+   "es": "Perejil japonés (minari), silvestre, crudo"
   },
   "F0770020009c": {
    "de": "Wasserfenchel (Minari), wild, blanchiert",
    "es": "Perejil japonés (minari), silvestre, escaldado"
   },
   "F0770030000a": {
-   "de": "Wasserfenchel (Minari), ganz, frisch",
-   "es": "Perejil japonés (minari), entero, fresco"
+   "de": "Wasserfenchel (Minari), ganz, roh",
+   "es": "Perejil japonés (minari), entero, crudo"
   },
   "F0770030009c": {
    "de": "Wasserfenchel (Minari), ganz, blanchiert",
@@ -10139,64 +10139,64 @@
    "es": "Perejil japonés (minari), entero, al vapor"
   },
   "F077003B140a": {
-   "de": "Wasserfenchel (Minari), Blätter, frisch",
-   "es": "Perejil japonés (minari), hojas, fresco"
+   "de": "Wasserfenchel (Minari), Blätter, roh",
+   "es": "Perejil japonés (minari), hojas, crudo"
   },
   "F077003B160a": {
-   "de": "Wasserfenchel (Minari), Stängel, frisch",
-   "es": "Perejil japonés (minari), tallos, fresco"
+   "de": "Wasserfenchel (Minari), Stängel, roh",
+   "es": "Perejil japonés (minari), tallos, crudo"
   },
   "F077000000Ma": {
    "de": "Wasserfenchel, mit Zucker eingelegt, Flüssigkeit",
    "es": "Perejil japonés, conservado en azúcar, líquido"
   },
   "F0780000000a": {
-   "de": "Löwenzahn (Mindeulle), frisch",
-   "es": "Diente de león (mindeulle), fresco"
+   "de": "Löwenzahn (Mindeulle), roh",
+   "es": "Diente de león (mindeulle), crudo"
   },
   "F0780000009c": {
    "de": "Löwenzahn (Mindeulle), blanchiert",
    "es": "Diente de león (mindeulle), escaldado"
   },
   "F0790000000a": {
-   "de": "Malabarspinat, frisch",
-   "es": "Espinaca de Malabar, fresco"
+   "de": "Malabarspinat, roh",
+   "es": "Espinaca de Malabar, crudo"
   },
   "F0790000009c": {
    "de": "Malabarspinat, blanchiert",
    "es": "Espinaca de Malabar, escaldado"
   },
   "F080000B140a": {
-   "de": "Basilikum, Blätter, frisch",
-   "es": "Albahaca, hojas, frescas"
+   "de": "Basilikum, Blätter, roh",
+   "es": "Albahaca, hojas, crudas"
   },
   "F080000B149c": {
    "de": "Basilikum, Blätter, blanchiert",
    "es": "Albahaca, hojas, escaldadas"
   },
   "F0810000590a": {
-   "de": "Flaschenkürbis, Fruchtfleisch, frisch",
-   "es": "Calabaza de peregrino, pulpa, fresca"
+   "de": "Flaschenkürbis, Fruchtfleisch, roh",
+   "es": "Calabaza de peregrino, pulpa, cruda"
   },
   "F081000B040a": {
-   "de": "Flaschenkürbis, Fruchtfleisch, mit Samen, frisch",
-   "es": "Calabaza de peregrino, pulpa, con semillas, fresca"
+   "de": "Flaschenkürbis, Fruchtfleisch, mit Samen, roh",
+   "es": "Calabaza de peregrino, pulpa, con semillas, cruda"
   },
   "F0820000001a": {
    "de": "Flaschenkürbis, getrocknet",
    "es": "Calabaza de peregrino, seca"
   },
   "F083000B140a": {
-   "de": "Alangium (dreilappig), Blätter, frisch",
-   "es": "Alangium trilobulado, hojas, frescas"
+   "de": "Alangium (dreilappig), Blätter, roh",
+   "es": "Alangium trilobulado, hojas, crudas"
   },
   "F0850000000a": {
-   "de": "Gänsedistel, frisch",
-   "es": "Cerraja, fresca"
+   "de": "Gänsedistel, roh",
+   "es": "Cerraja, cruda"
   },
   "F0860000000a": {
-   "de": "Rosenkohl, frisch",
-   "es": "Coles de Bruselas, frescas"
+   "de": "Rosenkohl, roh",
+   "es": "Coles de Bruselas, crudas"
   },
   "F0860000009c": {
    "de": "Rosenkohl, blanchiert",
@@ -10207,32 +10207,32 @@
    "es": "Coles de Bruselas, al vapor"
   },
   "F229000B140a": {
-   "de": "Plebejischer Salbei, Blätter, frisch",
-   "es": "Salvia plebeia, hojas, frescas"
+   "de": "Plebejischer Salbei, Blätter, roh",
+   "es": "Salvia plebeia, hojas, crudas"
   },
   "F221000B140a": {
-   "de": "Koreanische Minze (Baechohyang), Blätter, frisch",
-   "es": "Menta coreana (baechohyang), hojas, frescas"
+   "de": "Koreanische Minze (Baechohyang), Blätter, roh",
+   "es": "Menta coreana (baechohyang), hojas, crudas"
   },
   "F087000B120a": {
-   "de": "Chinakohl (Baechu), Sprossen, frisch",
-   "es": "Col china (baechu), brotes, frescos"
+   "de": "Chinakohl (Baechu), Sprossen, roh",
+   "es": "Col china (baechu), brotes, crudos"
   },
   "F0870000000a": {
-   "de": "Chinakohl (Baechu), frisch",
-   "es": "Col china (baechu), fresca"
+   "de": "Chinakohl (Baechu), roh",
+   "es": "Col china (baechu), cruda"
   },
   "F0870002260a": {
-   "de": "Chinakohl (Baechu), Frühjahr, frisch",
-   "es": "Col china (baechu), primavera, fresca"
+   "de": "Chinakohl (Baechu), Frühjahr, roh",
+   "es": "Col china (baechu), primavera, cruda"
   },
   "F0870002270a": {
-   "de": "Chinakohl (Baechu), Sommer, frisch",
-   "es": "Col china (baechu), verano, fresca"
+   "de": "Chinakohl (Baechu), Sommer, roh",
+   "es": "Col china (baechu), verano, cruda"
   },
   "F0870002280a": {
-   "de": "Chinakohl (Baechu), Herbst, frisch",
-   "es": "Col china (baechu), otoño, fresca"
+   "de": "Chinakohl (Baechu), Herbst, roh",
+   "es": "Col china (baechu), otoño, cruda"
   },
   "F0870000009c": {
    "de": "Chinakohl (Baechu), blanchiert",
@@ -10667,20 +10667,20 @@
    "es": "Lanzón (Naked sand lance), seco"
   },
   "H0540000000a": {
-   "de": "Koreanische Himbeere, frisch",
-   "es": "Frambuesa coreana, fresca"
+   "de": "Koreanische Himbeere, roh",
+   "es": "Frambuesa coreana, cruda"
   },
   "H055000B130a": {
-   "de": "Japanische Kornelkirsche, Frucht, frisch",
-   "es": "Cornejo japonés, fruto, fresco"
+   "de": "Japanische Kornelkirsche, Frucht, roh",
+   "es": "Cornejo japonés, fruto, crudo"
   },
   "H0550000590a": {
    "de": "Japanische Kornelkirsche, Fruchtfleisch, getrocknet",
    "es": "Cornejo japonés, pulpa, seca"
   },
   "H0560000000a": {
-   "de": "Aprikose, frisch",
-   "es": "Albaricoque, fresco"
+   "de": "Aprikose, roh",
+   "es": "Albaricoque, crudo"
   },
   "H0560000001a": {
    "de": "Aprikose, getrocknet",
@@ -10695,80 +10695,80 @@
    "es": "Albaricoque, mermelada"
   },
   "H0590000000a": {
-   "de": "Granatapfel, frisch",
-   "es": "Granada, fresca"
+   "de": "Granatapfel, roh",
+   "es": "Granada, cruda"
   },
   "H0600000000a": {
-   "de": "Yangmei (Chinesische Baumerdbeere), Frucht, frisch",
-   "es": "Yangmei (árbol de fresa chino), fruto, fresco"
+   "de": "Yangmei (Chinesische Baumerdbeere), Frucht, roh",
+   "es": "Yangmei (árbol de fresa chino), fruto, crudo"
   },
   "H0610030000a": {
-   "de": "Wassermelone, rotes Fruchtfleisch, frisch",
-   "es": "Sandía, pulpa roja, fresca"
+   "de": "Wassermelone, rotes Fruchtfleisch, roh",
+   "es": "Sandía, pulpa roja, cruda"
   },
   "H0610040000a": {
-   "de": "Wassermelone, gelbes Fruchtfleisch, frisch",
-   "es": "Sandía, pulpa amarilla, fresca"
+   "de": "Wassermelone, gelbes Fruchtfleisch, roh",
+   "es": "Sandía, pulpa amarilla, cruda"
   },
   "H1190010000a": {
-   "de": "Wassermelone, klein, rotes Fruchtfleisch, frisch",
-   "es": "Sandía, pequeña, pulpa roja, fresca"
+   "de": "Wassermelone, klein, rotes Fruchtfleisch, roh",
+   "es": "Sandía, pequeña, pulpa roja, cruda"
   },
   "H1380000009a": {
    "de": "Wassermelone, rotes Fruchtfleisch, Direktsaft",
    "es": "Sandía, pulpa roja, zumo exprimido"
   },
   "H0620000000a": {
-   "de": "Sanddorn, Frucht, frisch",
-   "es": "Espino amarillo, fruto, fresco"
+   "de": "Sanddorn, Frucht, roh",
+   "es": "Espino amarillo, fruto, crudo"
   },
   "H0630000000a": {
-   "de": "Atemoya, frisch",
-   "es": "Atemoya, fresca"
+   "de": "Atemoya, roh",
+   "es": "Atemoya, cruda"
   },
   "H1100010000a": {
-   "de": "Schwarze Apfelbeere (Aronia), Nero, frisch",
-   "es": "Aronia negra, Nero, fresca"
+   "de": "Schwarze Apfelbeere (Aronia), Nero, roh",
+   "es": "Aronia negra, Nero, cruda"
   },
   "H1100020007a": {
    "de": "Schwarze Apfelbeere (Aronia), Viking, tiefgefroren",
    "es": "Aronia negra, Viking, congelada"
   },
   "H0640000000a": {
-   "de": "Avocado, frisch",
-   "es": "Aguacate, fresco"
+   "de": "Avocado, roh",
+   "es": "Aguacate, crudo"
   },
   "H0650010000a": {
-   "de": "Acerola, süße Sorte, frisch",
-   "es": "Acerola, variedad dulce, fresca"
+   "de": "Acerola, süße Sorte, roh",
+   "es": "Acerola, variedad dulce, cruda"
   },
   "H1240000739a": {
    "de": "Acerola, Fruchtsaftgetränk (10 %)",
    "es": "Acerola, bebida de zumo (10 %)"
   },
   "H0660000000a": {
-   "de": "Koreanische Kirsche (Filzkirsche), frisch",
-   "es": "Cereza coreana (cerezo de Nanking), fresca"
+   "de": "Koreanische Kirsche (Filzkirsche), roh",
+   "es": "Cereza coreana (cerezo de Nanking), cruda"
   },
   "H0670000000a": {
-   "de": "Holunderbeere, frisch",
-   "es": "Saúco, bayas, frescas"
+   "de": "Holunderbeere, roh",
+   "es": "Saúco, bayas, crudas"
   },
   "H0680000009a": {
-   "de": "Maulbeere, frisch",
-   "es": "Mora de morera, fresca"
+   "de": "Maulbeere, roh",
+   "es": "Mora de morera, cruda"
   },
   "H0690000000a": {
-   "de": "Orange, frisch",
-   "es": "Naranja, fresca"
+   "de": "Orange, roh",
+   "es": "Naranja, cruda"
   },
   "H0690010000a": {
-   "de": "Orange, Navel, frisch",
-   "es": "Naranja, Navel, fresca"
+   "de": "Orange, Navel, roh",
+   "es": "Naranja, Navel, cruda"
   },
   "H0690020000a": {
-   "de": "Orange, Valencia, frisch",
-   "es": "Naranja, Valencia, fresca"
+   "de": "Orange, Valencia, roh",
+   "es": "Naranja, Valencia, cruda"
   },
   "H0710000009a": {
    "de": "Orange, Marmelade",
@@ -10787,12 +10787,12 @@
    "es": "Naranja, zumo exprimido"
   },
   "H1220000000a": {
-   "de": "Karambole, frisch",
-   "es": "Carambola, fresca"
+   "de": "Karambole, roh",
+   "es": "Carambola, cruda"
   },
   "H0730000000a": {
-   "de": "Chinesisches Spaltkörbchen (Omija), frisch",
-   "es": "Schisandra (omija), fresca"
+   "de": "Chinesisches Spaltkörbchen (Omija), roh",
+   "es": "Schisandra (omija), cruda"
   },
   "H0730000001a": {
    "de": "Chinesisches Spaltkörbchen (Omija), getrocknet",
@@ -10815,52 +10815,52 @@
    "es": "Aceituna, encurtida, aceituna madura"
   },
   "H0770010000a": {
-   "de": "Drachenfrucht, weiß, frisch",
-   "es": "Pitahaya, blanca, fresca"
+   "de": "Drachenfrucht, weiß, roh",
+   "es": "Pitahaya, blanca, cruda"
   },
   "H0770020000a": {
-   "de": "Drachenfrucht, rot, frisch",
-   "es": "Pitahaya, roja, fresca"
+   "de": "Drachenfrucht, rot, roh",
+   "es": "Pitahaya, roja, cruda"
   },
   "H078000B010a": {
-   "de": "Yuzu, ganz, frisch",
-   "es": "Yuzu, entero, fresco"
+   "de": "Yuzu, ganz, roh",
+   "es": "Yuzu, entero, crudo"
   },
   "H0780000590a": {
-   "de": "Yuzu, Fruchtfleisch, frisch",
-   "es": "Yuzu, pulpa, fresca"
+   "de": "Yuzu, Fruchtfleisch, roh",
+   "es": "Yuzu, pulpa, cruda"
   },
   "H078000B050a": {
-   "de": "Yuzu, Schale, frisch",
-   "es": "Yuzu, piel, fresca"
+   "de": "Yuzu, Schale, roh",
+   "es": "Yuzu, piel, cruda"
   },
   "H0810000000a": {
-   "de": "Fingerblättrige Akebie, frisch",
-   "es": "Akebia quinata, fresca"
+   "de": "Fingerblättrige Akebie, roh",
+   "es": "Akebia quinata, cruda"
   },
   "H0820000000a": {
-   "de": "Pflaume (Japanische Pflaume), frisch",
-   "es": "Ciruela (japonesa), fresca"
+   "de": "Pflaume (Japanische Pflaume), roh",
+   "es": "Ciruela (japonesa), cruda"
   },
   "H0820010000a": {
-   "de": "Pflaume (Japanische Pflaume), Daeseok, frisch",
-   "es": "Ciruela (japonesa), Daeseok, fresca"
+   "de": "Pflaume (Japanische Pflaume), Daeseok, roh",
+   "es": "Ciruela (japonesa), Daeseok, cruda"
   },
   "H0820020000a": {
-   "de": "Pflaume (Japanische Pflaume), Soldam, Blutpflaume, frisch",
-   "es": "Ciruela (japonesa), Soldam, ciruela de pulpa roja, fresca"
+   "de": "Pflaume (Japanische Pflaume), Soldam, Blutpflaume, roh",
+   "es": "Ciruela (japonesa), Soldam, ciruela de pulpa roja, cruda"
   },
   "H0820040000a": {
-   "de": "Pflaume (Japanische Pflaume), Pomosa, frisch",
-   "es": "Ciruela (japonesa), Pomosa, fresca"
+   "de": "Pflaume (Japanische Pflaume), Pomosa, roh",
+   "es": "Ciruela (japonesa), Pomosa, cruda"
   },
   "H0820000001a": {
    "de": "Pflaume, Europäische Pflaume, getrocknet (Backpflaume)",
    "es": "Ciruela, ciruela europea, seca (ciruela pasa)"
   },
   "H0840000000a": {
-   "de": "Grapefruit, frisch",
-   "es": "Pomelo, fresco"
+   "de": "Grapefruit, roh",
+   "es": "Pomelo, crudo"
   },
   "H1320000009a": {
    "de": "Grapefruitsaft",
@@ -10871,28 +10871,28 @@
    "es": "Pomelo, zumo exprimido"
   },
   "H1210000000a": {
-   "de": "Jackfrucht, frisch",
-   "es": "Yaca, fresca"
+   "de": "Jackfrucht, roh",
+   "es": "Yaca, cruda"
   },
   "H121000E01Ra": {
    "de": "Jackfrucht, Konserve, Sirup",
    "es": "Yaca, en conserva, en almíbar"
   },
   "H086000B200a": {
-   "de": "Koreanische Melone (Chamoe), ohne Kerne, frisch",
-   "es": "Melón coreano (chamoe), sin semillas, fresco"
+   "de": "Koreanische Melone (Chamoe), ohne Kerne, roh",
+   "es": "Melón coreano (chamoe), sin semillas, crudo"
   },
   "H086000B040a": {
-   "de": "Koreanische Melone (Chamoe), mit Kernen, frisch",
-   "es": "Melón coreano (chamoe), con semillas, fresco"
+   "de": "Koreanische Melone (Chamoe), mit Kernen, roh",
+   "es": "Melón coreano (chamoe), con semillas, crudo"
   },
   "H1390000009a": {
    "de": "Koreanische Melone, Direktsaft",
    "es": "Melón coreano, zumo exprimido"
   },
   "H1110000000a": {
-   "de": "Kirsche, frisch",
-   "es": "Cereza, fresca"
+   "de": "Kirsche, roh",
+   "es": "Cereza, cruda"
   },
   "H112000251Ra": {
    "de": "Kirsche, Konserve, abgetropft, rot",
@@ -10903,8 +10903,8 @@
    "es": "Cereza, en conserva, escurrida, oscura"
   },
   "H0880000000a": {
-   "de": "Cranberry, frisch",
-   "es": "Arándano rojo, fresco"
+   "de": "Cranberry, roh",
+   "es": "Arándano rojo, crudo"
   },
   "H0880000001a": {
    "de": "Cranberry, getrocknet, gesüßt",
@@ -10919,24 +10919,24 @@
    "es": "Zumo de arándano rojo, cóctel"
   },
   "H0900010000a": {
-   "de": "Kiwi, gold, frisch",
-   "es": "Kiwi, amarillo, fresco"
+   "de": "Kiwi, gold, roh",
+   "es": "Kiwi, amarillo, crudo"
   },
   "H0900020000a": {
-   "de": "Kiwi, grün, frisch",
-   "es": "Kiwi, verde, fresco"
+   "de": "Kiwi, grün, roh",
+   "es": "Kiwi, verde, crudo"
   },
   "H1090002449a": {
    "de": "Kiwisaft, Püree 40 %",
    "es": "Zumo de kiwi, puré 40 %"
   },
   "H0910000000a": {
-   "de": "Dreiblättrige Orange, frisch",
+   "de": "Dreiblättrige Orange, roh",
    "es": "Naranja trifoliada, cruda"
   },
   "H0920000000a": {
-   "de": "Ananas, frisch",
-   "es": "Piña, fresca"
+   "de": "Ananas, roh",
+   "es": "Piña, cruda"
   },
   "H0920000009e": {
    "de": "Ananas, gedämpft",
@@ -10967,104 +10967,104 @@
    "es": "Piña, zumo exprimido"
   },
   "H0950000580a": {
-   "de": "Papaya, unreif, frisch",
-   "es": "Papaya, inmadura, fresca"
+   "de": "Papaya, unreif, roh",
+   "es": "Papaya, inmadura, cruda"
   },
   "H0950002540a": {
-   "de": "Papaya, vollreif, frisch",
-   "es": "Papaya, madura, fresca"
+   "de": "Papaya, vollreif, roh",
+   "es": "Papaya, madura, cruda"
   },
   "H0980010000a": {
-   "de": "Weintraube, Kyoho (groß), frisch",
-   "es": "Uva, Kyoho (grande), fresca"
+   "de": "Weintraube, Kyoho (groß), roh",
+   "es": "Uva, Kyoho (grande), cruda"
   },
   "H098001B030a": {
-   "de": "Weintraube, Kyoho (groß), mit Schale, frisch",
-   "es": "Uva, Kyoho (grande), con piel, fresca"
+   "de": "Weintraube, Kyoho (groß), mit Schale, roh",
+   "es": "Uva, Kyoho (grande), con piel, cruda"
   },
   "H098010B030a": {
-   "de": "Weintraube, Narsha, mit Schale, frisch",
-   "es": "Uva, Narsha, con piel, fresca"
+   "de": "Weintraube, Narsha, mit Schale, roh",
+   "es": "Uva, Narsha, con piel, cruda"
   },
   "H0980030000a": {
-   "de": "Weintraube, Delaware, frisch",
-   "es": "Uva, Delaware, fresca"
+   "de": "Weintraube, Delaware, roh",
+   "es": "Uva, Delaware, cruda"
   },
   "H0980110000a": {
-   "de": "Weintraube, Dunuri, frisch",
-   "es": "Uva, Dunuri, fresca"
+   "de": "Weintraube, Dunuri, roh",
+   "es": "Uva, Dunuri, cruda"
   },
   "H098012B030a": {
-   "de": "Weintraube, Red Globe, mit Schale, frisch",
-   "es": "Uva, Red Globe, con piel, fresca"
+   "de": "Weintraube, Red Globe, mit Schale, roh",
+   "es": "Uva, Red Globe, con piel, cruda"
   },
   "H0980040000a": {
-   "de": "Weintraube, Muscat Hamburg, frisch",
-   "es": "Uva, Muscat Hamburg, fresca"
+   "de": "Weintraube, Muscat Hamburg, roh",
+   "es": "Uva, Muscat Hamburg, cruda"
   },
   "H0980130000a": {
-   "de": "Weintraube, Saemaru, frisch",
-   "es": "Uva, Saemaru, fresca"
+   "de": "Weintraube, Saemaru, roh",
+   "es": "Uva, Saemaru, cruda"
   },
   "H0980250000a": {
-   "de": "Weintraube, Shineestar, frisch",
-   "es": "Uva, Shineestar, fresca"
+   "de": "Weintraube, Shineestar, roh",
+   "es": "Uva, Shineestar, cruda"
   },
   "H098009B030a": {
-   "de": "Weintraube, Shine Muscat, mit Schale, frisch",
-   "es": "Uva, Shine Muscat, con piel, fresca"
+   "de": "Weintraube, Shine Muscat, mit Schale, roh",
+   "es": "Uva, Shine Muscat, con piel, cruda"
   },
   "H0980140000a": {
-   "de": "Weintraube, Suok, frisch",
-   "es": "Uva, Suok, fresca"
+   "de": "Weintraube, Suok, roh",
+   "es": "Uva, Suok, cruda"
   },
   "H098015B030a": {
-   "de": "Weintraube, Stellar, mit Schale, frisch",
-   "es": "Uva, Stellar, con piel, fresca"
+   "de": "Weintraube, Stellar, mit Schale, roh",
+   "es": "Uva, Stellar, con piel, cruda"
   },
   "H0980160000a": {
-   "de": "Weintraube, Jinok, frisch",
-   "es": "Uva, Jinok, fresca"
+   "de": "Weintraube, Jinok, roh",
+   "es": "Uva, Jinok, cruda"
   },
   "H0980260000a": {
-   "de": "Weintraube, Chengsu, frisch",
-   "es": "Uva, Chengsu, fresca"
+   "de": "Weintraube, Chengsu, roh",
+   "es": "Uva, Chengsu, cruda"
   },
   "H0980070000a": {
-   "de": "Weintraube, Campbell Early, frisch",
-   "es": "Uva, Campbell Early, fresca"
+   "de": "Weintraube, Campbell Early, roh",
+   "es": "Uva, Campbell Early, cruda"
   },
   "H098007B030a": {
-   "de": "Weintraube, Campbell Early, mit Schale, frisch",
-   "es": "Uva, Campbell Early, con piel, fresca"
+   "de": "Weintraube, Campbell Early, mit Schale, roh",
+   "es": "Uva, Campbell Early, con piel, cruda"
   },
   "H098007B220a": {
-   "de": "Weintraube, Campbell Early, mit Schale und Kernen, frisch",
-   "es": "Uva, Campbell Early, con piel y semillas, fresca"
+   "de": "Weintraube, Campbell Early, mit Schale und Kernen, roh",
+   "es": "Uva, Campbell Early, con piel y semillas, cruda"
   },
   "H0980170000a": {
-   "de": "Weintraube, Tangeumchu, frisch",
-   "es": "Uva, Tangeumchu, fresca"
+   "de": "Weintraube, Tangeumchu, roh",
+   "es": "Uva, Tangeumchu, cruda"
   },
   "H0980180000a": {
-   "de": "Weintraube, Tamnara, frisch",
-   "es": "Uva, Tamnara, fresca"
+   "de": "Weintraube, Tamnara, roh",
+   "es": "Uva, Tamnara, cruda"
   },
   "H0980190000a": {
-   "de": "Weintraube, Hongdan, frisch",
-   "es": "Uva, Hongdan, fresca"
+   "de": "Weintraube, Hongdan, roh",
+   "es": "Uva, Hongdan, cruda"
   },
   "H0980200000a": {
-   "de": "Weintraube, Hongaram, frisch",
-   "es": "Uva, Hongaram, fresca"
+   "de": "Weintraube, Hongaram, roh",
+   "es": "Uva, Hongaram, cruda"
   },
   "H0980210000a": {
-   "de": "Weintraube, Hongiseul, frisch",
-   "es": "Uva, Hongiseul, fresca"
+   "de": "Weintraube, Hongiseul, roh",
+   "es": "Uva, Hongiseul, cruda"
   },
   "H098022B030a": {
-   "de": "Weintraube, Hongju Seedless, mit Schale, frisch",
-   "es": "Uva, Hongju Seedless, con piel, fresca"
+   "de": "Weintraube, Hongju Seedless, mit Schale, roh",
+   "es": "Uva, Hongju Seedless, con piel, cruda"
   },
   "A025012A010a": {
    "de": "Gerste, bespelzt, Sorte „Heuksujeongchal“, poliert, roh",
@@ -11223,20 +11223,20 @@
    "es": "Amaranto, rojo, seco"
   },
   "A0300020000a": {
-   "de": "Mais, Zuckermais, frisch",
-   "es": "Maíz, dulce, fresco"
+   "de": "Mais, Zuckermais, roh",
+   "es": "Maíz, dulce, crudo"
   },
   "A0300240000a": {
-   "de": "Mais, Zuckermais, Sorte „Godangok“, frisch",
-   "es": "Maíz, dulce, variedad «Godangok», fresco"
+   "de": "Mais, Zuckermais, Sorte „Godangok“, roh",
+   "es": "Maíz, dulce, variedad «Godangok», crudo"
   },
   "A0300250000a": {
-   "de": "Mais, Zuckermais, Sorte „Godangok1ho“, frisch",
-   "es": "Maíz, dulce, variedad «Godangok1ho», fresco"
+   "de": "Mais, Zuckermais, Sorte „Godangok1ho“, roh",
+   "es": "Maíz, dulce, variedad «Godangok1ho», crudo"
   },
   "A0300260000a": {
-   "de": "Mais, Zuckermais, Sorte „Danok3ho“, frisch",
-   "es": "Maíz, dulce, variedad «Danok3ho», fresco"
+   "de": "Mais, Zuckermais, Sorte „Danok3ho“, roh",
+   "es": "Maíz, dulce, variedad «Danok3ho», crudo"
   },
   "A0300020009b": {
    "de": "Mais, Zuckermais, gekocht",
@@ -11259,8 +11259,8 @@
    "es": "Maíz, dulce, al vapor"
   },
   "A0300030000a": {
-   "de": "Mais, frisch",
-   "es": "Maíz, fresco"
+   "de": "Mais, roh",
+   "es": "Maíz, crudo"
   },
   "A0300030009b": {
    "de": "Mais, gekocht",
@@ -11331,24 +11331,24 @@
    "es": "Maíz, variedad «Hwangdaok», seco"
   },
   "A0300070000a": {
-   "de": "Mais, Wachsmais, frisch",
-   "es": "Maíz, glutinoso, fresco"
+   "de": "Mais, Wachsmais, roh",
+   "es": "Maíz, glutinoso, crudo"
   },
   "A0300270000a": {
-   "de": "Mais, Wachsmais, Sorte „Daehak“, frisch",
-   "es": "Maíz, glutinoso, variedad «Daehak», fresco"
+   "de": "Mais, Wachsmais, Sorte „Daehak“, roh",
+   "es": "Maíz, glutinoso, variedad «Daehak», crudo"
   },
   "A0300280000a": {
-   "de": "Mais, Wachsmais, Sorte „Ilmichal“, frisch",
-   "es": "Maíz, glutinoso, variedad «Ilmichal», fresco"
+   "de": "Mais, Wachsmais, Sorte „Ilmichal“, roh",
+   "es": "Maíz, glutinoso, variedad «Ilmichal», crudo"
   },
   "A0300290000a": {
-   "de": "Mais, Wachsmais, Sorte „Chalok4ho“, frisch",
-   "es": "Maíz, glutinoso, variedad «Chalok4ho», fresco"
+   "de": "Mais, Wachsmais, Sorte „Chalok4ho“, roh",
+   "es": "Maíz, glutinoso, variedad «Chalok4ho», crudo"
   },
   "A0300300000a": {
-   "de": "Mais, Wachsmais, Sorte „Hwanggeummatchal“, frisch",
-   "es": "Maíz, glutinoso, variedad «Hwanggeummatchal», fresco"
+   "de": "Mais, Wachsmais, Sorte „Hwanggeummatchal“, roh",
+   "es": "Maíz, glutinoso, variedad «Hwanggeummatchal», crudo"
   },
   "A0300070009b": {
    "de": "Mais, Wachsmais, gekocht",
@@ -11467,20 +11467,20 @@
    "es": "Mijo (jo), glutinoso, variedad «Samdachal», pulido, crudo"
   },
   "H0980230000a": {
-   "de": "Weintraube, Heukguseul, frisch",
-   "es": "Uva, Heukguseul, fresca"
+   "de": "Weintraube, Heukguseul, roh",
+   "es": "Uva, Heukguseul, cruda"
   },
   "H0980240000a": {
-   "de": "Weintraube, Heukboseok, frisch",
-   "es": "Uva, Heukboseok, fresca"
+   "de": "Weintraube, Heukboseok, roh",
+   "es": "Uva, Heukboseok, cruda"
   },
   "H0980080000a": {
-   "de": "Weintraube, Himrod Seedless, frisch",
-   "es": "Uva, Himrod Seedless, fresca"
+   "de": "Weintraube, Himrod Seedless, roh",
+   "es": "Uva, Himrod Seedless, cruda"
   },
   "H098008B030a": {
-   "de": "Weintraube, Himrod Seedless, mit Schale, frisch",
-   "es": "Uva, Himrod Seedless, con piel, fresca"
+   "de": "Weintraube, Himrod Seedless, mit Schale, roh",
+   "es": "Uva, Himrod Seedless, con piel, cruda"
   },
   "H0980000001a": {
    "de": "Rosinen",
@@ -11519,8 +11519,8 @@
    "es": "Zumo de uva, en bolsa esterilizada (retort)"
   },
   "H1130000000a": {
-   "de": "Plumcot, frisch",
-   "es": "Plumcot, fresco"
+   "de": "Plumcot, roh",
+   "es": "Plumcot, crudo"
   },
   "H103000000Ra": {
    "de": "Obstsalat, Konserve",
@@ -11875,20 +11875,20 @@
    "es": "Campanilla asiática (yeongaja), seca"
   },
   "F1480020000a": {
-   "de": "Gurke (Oi), Sorte Gyeoulsaricheongjang, frisch",
-   "es": "Pepino (oi), variedad Gyeoulsaricheongjang, fresco"
+   "de": "Gurke (Oi), Sorte Gyeoulsaricheongjang, roh",
+   "es": "Pepino (oi), variedad Gyeoulsaricheongjang, crudo"
   },
   "F1480030000a": {
-   "de": "Gurke (Oi), reif, frisch",
-   "es": "Pepino (oi), maduro, fresco"
+   "de": "Gurke (Oi), reif, roh",
+   "es": "Pepino (oi), maduro, crudo"
   },
   "F1480010000a": {
-   "de": "Gurke (Oi), Sorte Dadagi, frisch",
-   "es": "Pepino (oi), variedad Dadagi, fresco"
+   "de": "Gurke (Oi), Sorte Dadagi, roh",
+   "es": "Pepino (oi), variedad Dadagi, crudo"
   },
   "F1480050000a": {
-   "de": "Gurke (Oi), Sorte Chwicheong, frisch",
-   "es": "Pepino (oi), variedad Chwicheong, fresco"
+   "de": "Gurke (Oi), Sorte Chwicheong, roh",
+   "es": "Pepino (oi), variedad Chwicheong, crudo"
   },
   "F149000000Ja": {
    "de": "Gurke, eingelegt",
@@ -11899,20 +11899,20 @@
    "es": "Pepino, salado"
   },
   "F1510000000a": {
-   "de": "Okra, frisch",
-   "es": "Okra, fresca"
+   "de": "Okra, roh",
+   "es": "Okra, cruda"
   },
   "F1510000009c": {
    "de": "Okra, blanchiert",
    "es": "Okra, blanqueada"
   },
   "F210000B110a": {
-   "de": "Mais, Sprossen, frisch",
-   "es": "Maíz, brotes, frescos"
+   "de": "Mais, Sprossen, roh",
+   "es": "Maíz, brotes, crudos"
   },
   "F1540000000a": {
-   "de": "Klettenwurzel (Ueong), frisch",
-   "es": "Bardana (ueong), fresca"
+   "de": "Klettenwurzel (Ueong), roh",
+   "es": "Bardana (ueong), cruda"
   },
   "F1540000009c": {
    "de": "Klettenwurzel (Ueong), blanchiert",
@@ -11923,108 +11923,108 @@
    "es": "Ueongjorim, guisada en salsa de soja"
   },
   "F228000B100a": {
-   "de": "Kurkuma (Ulgeum), frisch",
-   "es": "Cúrcuma (ulgeum), fresca"
+   "de": "Kurkuma (Ulgeum), roh",
+   "es": "Cúrcuma (ulgeum), cruda"
   },
   "F155000000Ia": {
    "de": "Orientalische Einlegemelone, Narazuke, in Sake-Trester eingelegt",
    "es": "Melón oriental para encurtir, narazuke, encurtido en lías de sake"
   },
   "F1560000000a": {
-   "de": "Gelbrote Taglilie, frisch",
-   "es": "Lirio de día leonado, fresco"
+   "de": "Gelbrote Taglilie, roh",
+   "es": "Lirio de día leonado, crudo"
   },
   "F1560000009c": {
    "de": "Gelbrote Taglilie, blanchiert",
    "es": "Lirio de día leonado, blanqueado"
   },
   "F157000B120a": {
-   "de": "Raps (Yuchae), Sprossen, frisch",
-   "es": "Colza (yuchae), brotes, frescos"
+   "de": "Raps (Yuchae), Sprossen, roh",
+   "es": "Colza (yuchae), brotes, crudos"
   },
   "F157000B140a": {
-   "de": "Raps (Yuchae), Blätter, frisch",
-   "es": "Colza (yuchae), hojas, frescas"
+   "de": "Raps (Yuchae), Blätter, roh",
+   "es": "Colza (yuchae), hojas, crudas"
   },
   "F157000B149c": {
    "de": "Raps (Yuchae), Blätter, blanchiert",
    "es": "Colza (yuchae), hojas, blanqueadas"
   },
   "F1570010000a": {
-   "de": "Raps (Yuchae), junge Blätter, frisch",
-   "es": "Colza (yuchae), hojas tiernas, frescas"
+   "de": "Raps (Yuchae), junge Blätter, roh",
+   "es": "Colza (yuchae), hojas tiernas, crudas"
   },
   "F1570010009c": {
    "de": "Raps (Yuchae), junge Blätter, blanchiert",
    "es": "Colza (yuchae), hojas tiernas, blanqueadas"
   },
   "F157004B150a": {
-   "de": "Raps (Yuchae), Stängel und Blätter, frisch",
-   "es": "Colza (yuchae), tallos y hojas, frescos"
+   "de": "Raps (Yuchae), Stängel und Blätter, roh",
+   "es": "Colza (yuchae), tallos y hojas, crudos"
   },
   "F157004B159c": {
    "de": "Raps (Yuchae), Stängel und Blätter, blanchiert",
    "es": "Colza (yuchae), tallos y hojas, blanqueados"
   },
   "F158000B140a": {
-   "de": "Färberdistel, Blätter, frisch",
-   "es": "Cártamo, hojas, frescas"
+   "de": "Färberdistel, Blätter, roh",
+   "es": "Cártamo, hojas, crudas"
   },
   "F1600000000a": {
-   "de": "Chinesischer Tragant, frisch",
-   "es": "Astrágalo chino, fresco"
+   "de": "Chinesischer Tragant, roh",
+   "es": "Astrágalo chino, crudo"
   },
   "F161000B090a": {
-   "de": "Dreiblättrige Schellenblume, Wurzel, frisch",
-   "es": "Adenófora trifoliada, raíz, fresca"
+   "de": "Dreiblättrige Schellenblume, Wurzel, roh",
+   "es": "Adenófora trifoliada, raíz, cruda"
   },
   "F161000B110a": {
-   "de": "Dreiblättrige Schellenblume, Sprossen, frisch",
-   "es": "Adenófora trifoliada, brotes, frescos"
+   "de": "Dreiblättrige Schellenblume, Sprossen, roh",
+   "es": "Adenófora trifoliada, brotes, crudos"
   },
   "F2370002660a": {
-   "de": "Jeokyangmu, junge Blätter, frisch",
-   "es": "Jeokyangmu, hojas tiernas, frescas"
+   "de": "Jeokyangmu, junge Blätter, roh",
+   "es": "Jeokyangmu, hojas tiernas, crudas"
   },
   "F1630000000a": {
-   "de": "Wiesenkerbel, frisch",
-   "es": "Perifollo silvestre, fresco"
+   "de": "Wiesenkerbel, roh",
+   "es": "Perifollo silvestre, crudo"
   },
   "F1640000000a": {
-   "de": "Japanischer Beifuß, frisch",
-   "es": "Artemisa japonesa, fresca"
+   "de": "Japanischer Beifuß, roh",
+   "es": "Artemisa japonesa, cruda"
   },
   "F1650000000a": {
-   "de": "Ackerkratzdistel, frisch",
-   "es": "Cardo cundidor, fresco"
+   "de": "Ackerkratzdistel, roh",
+   "es": "Cardo cundidor, crudo"
   },
   "F1680000001a": {
    "de": "Nesselblättrige Minze, getrocknet",
    "es": "Menta de hoja de ortiga, seca"
   },
   "F1690000000a": {
-   "de": "Koreanische Rhododendronblüte, frisch",
-   "es": "Flor de rododendro coreano, fresca"
+   "de": "Koreanische Rhododendronblüte, roh",
+   "es": "Flor de rododendro coreano, cruda"
   },
   "F1700000000a": {
-   "de": "Asiatischer Wegerich, frisch",
-   "es": "Llantén asiático, fresco"
+   "de": "Asiatischer Wegerich, roh",
+   "es": "Llantén asiático, crudo"
   },
   "F1700000009c": {
    "de": "Asiatischer Wegerich, blanchiert",
    "es": "Llantén asiático, blanqueado"
   },
   "F1710010000a": {
-   "de": "Chamnamul, wild, frisch",
-   "es": "Chamnamul, silvestre, fresco"
+   "de": "Chamnamul, wild, roh",
+   "es": "Chamnamul, silvestre, crudo"
   },
   "F1710010001a": {
    "de": "Chamnamul, wild, getrocknet",
    "es": "Chamnamul, silvestre, seco"
   },
   "F1710020000a": {
-   "de": "Chamnamul, kultiviert, frisch",
-   "es": "Chamnamul, cultivado, fresco"
+   "de": "Chamnamul, kultiviert, roh",
+   "es": "Chamnamul, cultivado, crudo"
   },
   "F1710020009c": {
    "de": "Chamnamul, kultiviert, blanchiert",
@@ -12039,12 +12039,12 @@
    "es": "Sanícula china, seca"
   },
   "F173000B140a": {
-   "de": "Hamiltons Spindelstrauch, Blätter, frisch",
-   "es": "Bonetero de Hamilton, hojas, frescas"
+   "de": "Hamiltons Spindelstrauch, Blätter, roh",
+   "es": "Bonetero de Hamilton, hojas, crudas"
   },
   "F1740000000a": {
-   "de": "Chinesischer Surenbaum (Chamjuknamul), Blattknospen, frisch",
-   "es": "Cedro chino (chamjuknamul), brotes, frescos"
+   "de": "Chinesischer Surenbaum (Chamjuknamul), Blattknospen, roh",
+   "es": "Cedro chino (chamjuknamul), brotes, crudos"
   },
   "F1740000009c": {
    "de": "Chinesischer Surenbaum (Chamjuknamul), Blattknospen, blanchiert",
@@ -12059,40 +12059,40 @@
    "es": "Cedro chino (chamjuknamul), brotes, blanqueados y secos, cocidos"
   },
   "F1750000000a": {
-   "de": "Pak Choi (Cheonggyeongchae), frisch",
-   "es": "Bok choy (cheonggyeongchae), fresco"
+   "de": "Pak Choi (Cheonggyeongchae), roh",
+   "es": "Bok choy (cheonggyeongchae), crudo"
   },
   "F1750000009c": {
    "de": "Pak Choi (Cheonggyeongchae), blanchiert",
    "es": "Bok choy (cheonggyeongchae), blanqueado"
   },
   "F1750002660a": {
-   "de": "Pak Choi (Cheonggyeongchae), junge Blätter, frisch",
-   "es": "Bok choy (cheonggyeongchae), hojas tiernas, frescas"
+   "de": "Pak Choi (Cheonggyeongchae), junge Blätter, roh",
+   "es": "Bok choy (cheonggyeongchae), hojas tiernas, crudas"
   },
   "F226000B090a": {
-   "de": "Knollenziest, Wurzel, frisch",
-   "es": "Crosne, raíz, fresca"
+   "de": "Knollenziest, Wurzel, roh",
+   "es": "Crosne, raíz, cruda"
   },
   "F1760000000a": {
-   "de": "Rettich, klein, frisch",
-   "es": "Rábano, pequeño, fresco"
+   "de": "Rettich, klein, roh",
+   "es": "Rábano, pequeño, crudo"
   },
   "F176000B090a": {
-   "de": "Rettich, klein, Wurzel, frisch",
-   "es": "Rábano, pequeño, raíz, fresca"
+   "de": "Rettich, klein, Wurzel, roh",
+   "es": "Rábano, pequeño, raíz, cruda"
   },
   "F176000B140a": {
-   "de": "Rettich, klein, Blätter, frisch",
-   "es": "Rábano, pequeño, hojas, frescas"
+   "de": "Rettich, klein, Blätter, roh",
+   "es": "Rábano, pequeño, hojas, crudas"
   },
   "F1770010000a": {
-   "de": "Tatarische Aster, frisch",
-   "es": "Áster tártaro, fresco"
+   "de": "Tatarische Aster, roh",
+   "es": "Áster tártaro, crudo"
   },
   "F0230000000a": {
-   "de": "Fischers Goldkolben (Gomchwi), Blätter, frisch",
-   "es": "Ligularia de Fischer (gomchwi), hojas, frescas"
+   "de": "Fischers Goldkolben (Gomchwi), Blätter, roh",
+   "es": "Ligularia de Fischer (gomchwi), hojas, crudas"
   },
   "F0230000009c": {
    "de": "Fischers Goldkolben (Gomchwi), Blätter, blanchiert",
@@ -12107,8 +12107,8 @@
    "es": "Ligularia de Fischer (gomchwi), hojas, cultivadas, secas"
   },
   "F1770020000a": {
-   "de": "Asiatische Goldrute (Miyeokchwi), frisch",
-   "es": "Vara de oro asiática (miyeokchwi), fresca"
+   "de": "Asiatische Goldrute (Miyeokchwi), roh",
+   "es": "Vara de oro asiática (miyeokchwi), cruda"
   },
   "F1770020003a": {
    "de": "Asiatische Goldrute (Miyeokchwi), gekocht und getrocknet",
@@ -12119,8 +12119,8 @@
    "es": "Vara de oro asiática (miyeokchwi), cocida y seca, cocida"
   },
   "F1770030000a": {
-   "de": "Raue Aster (Chamchwi), frisch",
-   "es": "Áster áspero (chamchwi), fresco"
+   "de": "Raue Aster (Chamchwi), roh",
+   "es": "Áster áspero (chamchwi), crudo"
   },
   "F1770030009c": {
    "de": "Raue Aster (Chamchwi), blanchiert",
@@ -12143,28 +12143,28 @@
    "es": "Áster áspero (chamchwi), cocido y seco, blanqueado"
   },
   "F178000B090a": {
-   "de": "Gemeine Wegwarte, Wurzel, frisch",
-   "es": "Achicoria común, raíz, fresca"
+   "de": "Gemeine Wegwarte, Wurzel, roh",
+   "es": "Achicoria común, raíz, cruda"
   },
   "F178000B140a": {
-   "de": "Gemeine Wegwarte, Blätter, frisch",
-   "es": "Achicoria común, hojas, frescas"
+   "de": "Gemeine Wegwarte, Blätter, roh",
+   "es": "Achicoria común, hojas, crudas"
   },
   "F178001B140a": {
-   "de": "Gemeine Wegwarte, Blätter, rot, frisch",
-   "es": "Achicoria común, hojas, rojas, frescas"
+   "de": "Gemeine Wegwarte, Blätter, rot, roh",
+   "es": "Achicoria común, hojas, rojas, crudas"
   },
   "F1780020000a": {
-   "de": "Gemeine Wegwarte, Chicorée, frisch",
-   "es": "Achicoria común, endibia, fresca"
+   "de": "Gemeine Wegwarte, Chicorée, roh",
+   "es": "Achicoria común, endibia, cruda"
   },
   "F1780030000a": {
-   "de": "Gemeine Wegwarte, Chicorée, rot, frisch",
-   "es": "Achicoria común, endibia, roja, fresca"
+   "de": "Gemeine Wegwarte, Chicorée, rot, roh",
+   "es": "Achicoria común, endibia, roja, cruda"
   },
   "F1800000000a": {
-   "de": "Grünkohl, frisch",
-   "es": "Col rizada (kale), fresca"
+   "de": "Grünkohl, roh",
+   "es": "Col rizada (kale), cruda"
   },
   "F1800000009c": {
    "de": "Grünkohl, blanchiert",
@@ -12175,16 +12175,16 @@
    "es": "Col rizada (kale), zumo exprimido directo"
   },
   "F1810000000a": {
-   "de": "Kohlrabi, frisch",
-   "es": "Colirrábano, fresco"
+   "de": "Kohlrabi, roh",
+   "es": "Colirrábano, crudo"
   },
   "F1810000009c": {
    "de": "Kohlrabi, blanchiert",
    "es": "Colirrábano, blanqueado"
   },
   "F1820000000a": {
-   "de": "Sojasprossen (Kongnamul), frisch",
-   "es": "Brotes de soja (kongnamul), frescos"
+   "de": "Sojasprossen (Kongnamul), roh",
+   "es": "Brotes de soja (kongnamul), crudos"
   },
   "F1820000009b": {
    "de": "Sojasprossen (Kongnamul), gekocht",
@@ -12195,12 +12195,12 @@
    "es": "Brotes de soja, polvo"
   },
   "F183000B140a": {
-   "de": "Sojabohne, Blätter, frisch",
-   "es": "Soja, hojas, frescas"
+   "de": "Sojabohne, Blätter, roh",
+   "es": "Soja, hojas, crudas"
   },
   "F185000B160a": {
-   "de": "Tarostängel (Torandae), frisch",
-   "es": "Tallo de taro (torandae), fresco"
+   "de": "Tarostängel (Torandae), roh",
+   "es": "Tallo de taro (torandae), crudo"
   },
   "F185000B169c": {
    "de": "Tarostängel (Torandae), blanchiert",
@@ -12215,44 +12215,44 @@
    "es": "Tallo de taro (torandae), seco, blanqueado"
   },
   "F1860000000a": {
-   "de": "Tomate, frisch",
-   "es": "Tomate, fresco"
+   "de": "Tomate, roh",
+   "es": "Tomate, crudo"
   },
   "F1860000009c": {
    "de": "Tomate, blanchiert",
    "es": "Tomate, blanqueado"
   },
   "F1860040000a": {
-   "de": "Tomate, Sorte Daejeo, frisch",
-   "es": "Tomate, variedad Daejeo, fresco"
+   "de": "Tomate, Sorte Daejeo, roh",
+   "es": "Tomate, variedad Daejeo, crudo"
   },
   "F1860040009c": {
    "de": "Tomate, Sorte Daejeo, blanchiert",
    "es": "Tomate, variedad Daejeo, blanqueado"
   },
   "F1860050000a": {
-   "de": "Tomate, Datteltomate, frisch",
-   "es": "Tomate, tomate pera mini, fresco"
+   "de": "Tomate, Datteltomate, roh",
+   "es": "Tomate, tomate pera mini, crudo"
   },
   "F1860050009c": {
    "de": "Tomate, Datteltomate, blanchiert",
    "es": "Tomate, tomate pera mini, blanqueado"
   },
   "F1860010000a": {
-   "de": "Tomate, Kirschtomate, frisch",
-   "es": "Tomate, tomate cherry, fresco"
+   "de": "Tomate, Kirschtomate, roh",
+   "es": "Tomate, tomate cherry, crudo"
   },
   "F1860010009c": {
    "de": "Tomate, Kirschtomate, blanchiert",
    "es": "Tomate, tomate cherry, blanqueado"
   },
   "F1860020000a": {
-   "de": "Tomate, aus ökologischem Anbau, frisch",
-   "es": "Tomate, de cultivo ecológico, fresco"
+   "de": "Tomate, aus ökologischem Anbau, roh",
+   "es": "Tomate, de cultivo ecológico, crudo"
   },
   "F1860030000a": {
-   "de": "Tomate, schwarze Tomate, frisch",
-   "es": "Tomate, tomate negro, fresco"
+   "de": "Tomate, schwarze Tomate, roh",
+   "es": "Tomate, tomate negro, crudo"
   },
   "F1860030009c": {
    "de": "Tomate, schwarze Tomate, blanchiert",
@@ -12947,8 +12947,8 @@
    "es": "Medusa, cruda"
   },
   "L0010000000a": {
-   "de": "Alge (Meristotheca papulosa), frisch",
-   "es": "Alga (Meristotheca papulosa), fresca"
+   "de": "Alge (Meristotheca papulosa), roh",
+   "es": "Alga (Meristotheca papulosa), cruda"
   },
   "L0020000001a": {
    "de": "Alge (Ecklonia stolonifera), getrocknet",
@@ -12971,8 +12971,8 @@
    "es": "Nori (gim), sazonado, tostado"
   },
   "L0030090000a": {
-   "de": "Nori (Gim), frisch",
-   "es": "Nori (gim), fresco"
+   "de": "Nori (Gim), roh",
+   "es": "Nori (gim), crudo"
   },
   "L0030090009f": {
    "de": "Nori (Gim), geröstet",
@@ -12987,12 +12987,12 @@
    "es": "Nori (gim), para sushi, seco"
   },
   "L0040000000a": {
-   "de": "Gracilaria, frisch",
-   "es": "Gracilaria, fresca"
+   "de": "Gracilaria, roh",
+   "es": "Gracilaria, cruda"
   },
   "L0050000000a": {
-   "de": "Kombu, frisch",
-   "es": "Kombu, fresco"
+   "de": "Kombu, roh",
+   "es": "Kombu, crudo"
   },
   "L0050000001a": {
    "de": "Kombu, getrocknet",
@@ -13019,16 +13019,16 @@
    "es": "Alga (Pelvetia wrightii), seca"
   },
   "L0110000000a": {
-   "de": "Capsosiphon fulvescens (Maesaengi), frisch",
-   "es": "Capsosiphon fulvescens (maesaengi), fresco"
+   "de": "Capsosiphon fulvescens (Maesaengi), roh",
+   "es": "Capsosiphon fulvescens (maesaengi), crudo"
   },
   "L0110000001a": {
    "de": "Capsosiphon fulvescens (Maesaengi), getrocknet",
    "es": "Capsosiphon fulvescens (maesaengi), seco"
   },
   "L0120000000a": {
-   "de": "Sargassum, frisch",
-   "es": "Sargazo, fresco"
+   "de": "Sargassum, roh",
+   "es": "Sargazo, crudo"
   },
   "L0120000001a": {
    "de": "Sargassum, getrocknet",
@@ -13043,12 +13043,12 @@
    "es": "Sargazo, salado"
   },
   "L0130000000a": {
-   "de": "Wakame, wild, frisch",
-   "es": "Wakame, silvestre, fresco"
+   "de": "Wakame, wild, roh",
+   "es": "Wakame, silvestre, crudo"
   },
   "L0130020000a": {
-   "de": "Wakame, aus Zucht, frisch",
-   "es": "Wakame, de cultivo, fresco"
+   "de": "Wakame, aus Zucht, roh",
+   "es": "Wakame, de cultivo, crudo"
   },
   "L0130000001a": {
    "de": "Wakame, getrocknet",

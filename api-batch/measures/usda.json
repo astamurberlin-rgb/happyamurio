@@ -1514,8 +1514,8 @@
    "es": "taza (EE. UU.) (4.86 huevos grandes)"
   },
   "cup (78 kernels)": {
-   "de": "Tasse (US) (78 Körner)",
-   "es": "taza (EE. UU.) (78 granos)"
+   "de": "Tasse (US) (78 Kerne)",
+   "es": "taza (EE. UU.) (78 semillas)"
   },
   "cup (8 fl oz)": {
    "de": "Tasse (US) (8 fl oz)",
@@ -1598,8 +1598,8 @@
    "es": "taza (EE. UU.) de tomates cherry"
   },
   "cup chips": {
-   "de": "Tasse (US) Chips",
-   "es": "taza (EE. UU.) de chips"
+   "de": "Tasse (US), Drops",
+   "es": "taza (EE. UU.) de gotas de repostería"
   },
   "cup chips (6 oz package)": {
    "de": "Tasse (US) Chips (6-oz-Packung)",
@@ -1835,7 +1835,7 @@
   },
   "cup spaghetti packed": {
    "de": "Tasse (US) Spaghetti, festgedrückt",
-   "es": "taza (EE. UU.) de espaguetis, apretada"
+   "es": "taza (EE. UU.) de espaguetis bien compactados"
   },
   "cup spiral shaped": {
    "de": "Tasse (US) Spiralnudeln",
@@ -1935,7 +1935,7 @@
   },
   "cup, cooked": {
    "de": "Tasse (US), gekocht",
-   "es": "taza (EE. UU.), cocida"
+   "es": "taza (EE. UU.), tras la cocción"
   },
   "cup, crumbled": {
    "de": "Tasse (US), zerbröselt",
@@ -4286,8 +4286,8 @@
    "es": "paquete 34.98 oz pizza"
   },
   "package 4 servings": {
-   "de": "Packung 4 Portionen",
-   "es": "paquete 4 raciones"
+   "de": "Packung mit 4 Portionen",
+   "es": "paquete de 4 raciones"
   },
   "package 7 oz": {
    "de": "Packung 7 oz",
@@ -5295,7 +5295,7 @@
   },
   "roll medium submarine, hoagie": {
    "de": "Brötchen, mittleres Sub, Hoagie",
-   "es": "panecillo de submarino mediano, hoagie"
+   "es": "panecillo mediano para bocadillo (hoagie)"
   },
   "roll, large submarine, hoagie": {
    "de": "Brötchen, großes Sub, Hoagie",
@@ -5967,7 +5967,7 @@
   },
   "serving 6 slices": {
    "de": "Portion 6 Scheiben",
-   "es": "ración 6 rebanadas"
+   "es": "ración de 6 rebanadas"
   },
   "serving 7 pieces": {
    "de": "Portion 7 Stück",
@@ -6987,7 +6987,7 @@
   },
   "tablespoon Ghirardelli label 2011": {
    "de": "Esslöffel Ghirardelli Etikett 2011",
-   "es": "cucharada Ghirardelli etiqueta 2011"
+   "es": "cucharada (según la etiqueta Ghirardelli, 2011)"
   },
   "tablespoon Hershey's label 2011": {
    "de": "Esslöffel Hershey's Etikett 2011",
@@ -7142,8 +7142,8 @@
    "es": "tostada"
   },
   "toast, Gerber Zwieback": {
-   "de": "Toast, Gerber Zwieback",
-   "es": "tostada, Gerber Zwieback"
+   "de": "Zwieback (Gerber)",
+   "es": "biscote (Gerber Zwieback)"
   },
   "tomato": {
    "de": "Tomate",
