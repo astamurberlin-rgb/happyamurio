@@ -1222,7 +1222,9 @@
     let spans = [];
     try { if (window.DayPeriods?.rows) spans = DayPeriods.rows().map(r => ({k:r.s.k, a:r.a, b:r.b})); } catch (e) { spans = []; }
     if (!spans.length) spans = list.filter(s => typeof s.a === 'number' && typeof s.b === 'number').map(s => ({k:s.k, a:s.a, b:s.b}));
-    const hit = spans.find(x => typeof x.a === 'number' && typeof x.b === 'number' && ((x.a <= m && m < x.b) || (x.a <= m + 1440 && m + 1440 < x.b)));
+    // Со связью с Meal окна приёмов пищи лежат поверх своих разделов: берём самое узкое окно, в котором сейчас.
+    const hit = spans.filter(x => typeof x.a === 'number' && typeof x.b === 'number' && ((x.a <= m && m < x.b) || (x.a <= m + 1440 && m + 1440 < x.b)))
+      .sort((x, y) => (x.b - x.a) - (y.b - y.a))[0];
     return hit ? hit.k : null;
   }
   function tagsByParts(date, title = '', key = null, marked = false) {
