@@ -266,6 +266,25 @@ function b64pcm(chunks,rate){
  for(var i=0;i<len;i++){var v=Math.max(-1,Math.min(1,all[Math.floor(i*step)]||0));var x=v<0?v*0x8000:v*0x7fff;x=x|0;buf[2*i]=x&255;buf[2*i+1]=(x>>8)&255}
  var str='';for(var k=0;k<buf.length;k+=0x8000)str+=String.fromCharCode.apply(null,buf.subarray(k,k+0x8000));return btoa(str);
 }
+/* живой текст и живая волна (07.12.2026, Астамур выбрал «iPhone + Google запасным»):
+   микрофон пишет речь всё время; рядом слушает распознавание Safari и показывает слова по ходу речи.
+   Safari 2 с речи не дал ни слова — та же запись уходит в Google, и до конца разговора сразу Google (SAF=false). */
+var SAF=null;   // null — не проверяли, true — Safari слышит, false — только Google
+function bars(level){
+ var b=document.querySelector('.mlRec .mlBars');if(!b)return;
+ if(level==null){b.classList.remove('live');b.querySelectorAll('i').forEach(function(i){i.style.height=''});return}
+ b.classList.add('live');var w=[.55,.8,1,.8,.55],v=Math.min(1,level*14);
+ b.querySelectorAll('i').forEach(function(i,k){i.style.height=Math.round(4+18*v*w[k]*(.75+Math.random()*.5))+'px'});
+}
+/* слова по ходу речи — сообщением в чате, как будто набираются (в полосе помещается ~12 букв) */
+var LIVE=null;
+function live(t){t=String(t||'').trim();if(!t)return;
+ if(!LIVE){LIVE={id:'m'+(++D.seq),who:'me',kind:'text',text:t,voice:true,live:true};D.msgs.push(LIVE)}else LIVE.text=t;
+ (CTX||DEF()).render()}
+function liveDrop(){if(!LIVE)return;var k=D.msgs.indexOf(LIVE);if(k>=0)D.msgs.splice(k,1);LIVE=null}
+if(!document.getElementById('haikuLiveCss')){var st=document.createElement('style');st.id='haikuLiveCss';
+ st.textContent='.mlBars.live i{animation:none!important;transition:height .08s linear}';
+ (document.head||document.documentElement).appendChild(st)}
 async function gListen(){
  if(!talk||rec)return;
  rec={stop:micStop};stage('Слушаю…');
@@ -273,29 +292,50 @@ async function gListen(){
  catch(e){rec=null;setTalk(false,'Нет доступа к микрофону: разреши его для amurio.app (Safari → значок «аА» в адресной строке → Настройки веб-сайта → Микрофон).');return}
  if(!talk){stream.getTracks().forEach(function(t){t.stop()});rec=null;return}
  var AC=window.AudioContext||window.webkitAudioContext;if(!window.__hac)window.__hac=new AC();var ac=window.__hac;try{ac.resume()}catch(e){}
- var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),chunks=[],pre=[],spoke=false,lastV=Date.now(),start=Date.now(),done=false,floor=0.008;
+ var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),chunks=[],pre=[],spoke=false,lastV=Date.now(),start=Date.now(),spokeAt=0,done=false,floor=0.008;
  MIC={stream:stream,src:src,proc:proc};
+ /* Safari рядом с записью */
+ var sr=null,srText='',srFinal=false,srTries=0;
+ var srKill=function(){var r=sr;sr=null;try{r&&r.abort()}catch(e){}};
+ var srStart=function(){
+  if(!SR||SAF===false||done||!talk)return;
+  var r;try{r=new SR()}catch(e){SAF=false;return}
+  sr=r;r.lang='ru-RU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+  r.onresult=function(e){if(sr!==r||done)return;var t='',fin=false;for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true}
+   t=t.trim();if(!t)return;srText=t;SAF=true;live(t);if(fin){srFinal=true;finish(true)}};
+  r.onerror=function(e){if(sr!==r)return;var c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed'||c==='audio-capture'){SAF=false;sr=null}};
+  r.onend=function(){if(sr!==r)return;sr=null;if(done)return;
+   if(srText){finish(true);return}          // Safari закончил фразу — берём его текст
+   if(!spoke&&++srTries<=3)srStart()};      // закончил до начала речи — слушает дальше
+  try{r.start()}catch(e){sr=null;SAF=false}
+ };
  var finish=async function(heardSpeech){
-  if(done)return;done=true;micStop();rec=null;if(!talk)return;
+  if(done)return;done=true;bars(null);
+  var t=srText;srKill();micStop();rec=null;liveDrop();if(!talk){(CTX||DEF()).render();return}
+  if(t){quiet=0;heardText(t);return}        // Safari расслышал — Google не нужен
   if(!heardSpeech){if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else gListen();return}
+  if(SR&&SAF!==true)SAF=false;              // говорил, а Safari молчал — дальше только Google
   stage('Распознаю…');
   var at=await token(),j={};
   try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify({mode:'stt',text:'stt',audio:b64pcm(chunks,ac.sampleRate),now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}
   if(!talk)return;
   if(j.error==='no_stt_key'||(j.error==='stt'&&j.status===403)){STT=false;if(SR){listen();return}setTalk(false,NOSR);return}
   if(j.error){setTalk(false,'Распознавание не ответило ('+(j.error==='stt_limit'?'дневной предел 30 минут':esc(String(j.error)))+').');return}
-  var t=String(j.text||'').trim();
+  t=String(j.text||'').trim();
   if(!t){speakThen('Не расслышал. Повтори?',gListen);return}
   heardText(t);
  };
  proc.onaudioprocess=function(e){
   if(done)return;var d=e.inputBuffer.getChannelData(0),sum=0;for(var i=0;i<d.length;i++)sum+=d[i]*d[i];var rms=Math.sqrt(sum/d.length),now=Date.now();
+  bars(rms);
   var c=new Float32Array(d);
-  if(!spoke){pre.push(c);if(pre.length>3)pre.shift();if(rms>Math.max(0.02,floor*3)){spoke=true;chunks=pre.slice();lastV=now}else floor=floor*0.95+rms*0.05;if(now-start>7000)finish(false);return}
+  if(!spoke){pre.push(c);if(pre.length>3)pre.shift();if(rms>Math.max(0.02,floor*3)){spoke=true;spokeAt=now;chunks=pre.slice();lastV=now}else floor=floor*0.95+rms*0.05;if(now-start>7000)finish(false);return}
   chunks.push(c);if(rms>Math.max(0.015,floor*2.2))lastV=now;
-  if(now-lastV>1100||now-start>14000)finish(true);
+  if(sr&&!srText&&now-spokeAt>2000){SAF=false;srKill()}   // 2 с речи без слов от Safari — дальше пишем для Google
+  if(now-lastV>(srText?1500:1100)||now-start>14000)finish(true);   // Safari даёт слова — чуть дольше ждём его итог
  };
  src.connect(proc);proc.connect(ac.destination);
+ srStart();
 }
 function heardText(t){
  quiet=0;
@@ -343,7 +383,7 @@ function startTalk(){
  CTX=CTX||DEF();
  if(!SR&&!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){note(NOSR);return}
  setTalk(true);try{var AC=window.AudioContext||window.webkitAudioContext;if(!window.__hac)window.__hac=new AC();window.__hac.resume()}catch(e){}unlockAudio();
- if(!told){told=true;note('Говори — отвечу вслух и снова послушаю. «Хватит» или квадрат справа — выключить.')}
+ /* подсказку «Говори — отвечу вслух…» убрали (07.12.2026, Астамур): полоса «Слушаю…» с волной и квадрат «Стоп» говорят сами */
  if(ttsMode()==='google')googleSay('Да, слушаю.',listen);   // в режиме Google и приветствие голосом Google (Астамуру голос телефона здесь «звучит стрёмно», 06.12): плеер уже открыт нажатием
  else phoneSay('Слушаю.',listen);   // первая фраза — голосом телефона прямо в нажатии
 }
