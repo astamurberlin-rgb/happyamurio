@@ -1800,6 +1800,9 @@ var MealBot=(function(){
     var hit=hits.filter(function(x){ return !/USDA|MEXT|KFCT/.test(String(FOODS[x].src||'')) })[0];
     /* продукт ещё не выбран из похожих («три печенья» — овсяное или бисквитное): беру первое и вес штуки из словаря, остальные — кнопками замены;
        штука из большого справочника (USDA, MEXT, KFCT) — только если словарь веса не знает */
+    /* вес штуки знает словарь у продукта основной базы («одна куриная грудка» — филе 200 г): он главнее штуки из большого справочника (стрипсы USDA по 15 г), 07.12.2026 */
+    if(!hit&&SP){ var gh=ids.filter(function(x){ return !/USDA|MEXT|KFCT/.test(String(FOODS[x].src||''))&&!pieceUnit(x)&&SP.group(FOODS[x],'шт')&&nw.length&&nw.every(function(q){ return norm(q).length<4||numOf(norm(q))!==null||coreHas(x,[q]) }) })[0];   // каждое сказанное слово — в названии: «копчёная грудка» не становится просто грудкой
+      if(gh){ l.fid=gh; l.st='ok'; l.u='шт'; l.q=l.count; l.g=gramsFor(gh,l.q,'шт'); l.explicit=true; l.alts=[gh].concat(ids.filter(function(x){ return x!==gh })); l.picked=false; l.ask=null; return true } }
     if(!hit){ var a0=SP&&!l.fid&&(l.alts||[])[0];
       if(a0&&FOODS[a0]&&SP.group(FOODS[a0],'шт')){ l.fid=a0; l.st='ok'; l.u='шт'; l.q=l.count; l.g=gramsFor(a0,l.q,'шт'); l.explicit=true; l.picked=l.alts.length>1; l.ask=null; return true }
       hit=hits[0]; if(!hit) return false }
