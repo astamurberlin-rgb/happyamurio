@@ -1213,6 +1213,59 @@
 
   /* Несколько тегов одной фразой, снять, заменить, «какие теги отмечены» (Астамур, 03.12.2026).
      Чат открыт из раздела — теги этого раздела; раздел назван во фразе — его теги; иначе теги всех разделов дня. */
+
+  /* Теги по частям (Астамур, 07.12.2026): без раздела — сначала теги раздела, который идёт сейчас, короткими пилюлями;
+     после отметки — «Ещё?» с остальными тегами этого раздела, «Другой раздел» и «Хватит». */
+  function nowSectionKey(date, list) {
+    if (date !== todayISO()) return null;
+    const clock = new Date(), m = clock.getHours() * 60 + clock.getMinutes();
+    let spans = [];
+    try { if (window.DayPeriods?.rows) spans = DayPeriods.rows().map(r => ({k:r.s.k, a:r.a, b:r.b})); } catch (e) { spans = []; }
+    if (!spans.length) spans = list.filter(s => typeof s.a === 'number' && typeof s.b === 'number').map(s => ({k:s.k, a:s.a, b:s.b}));
+    const hit = spans.find(x => typeof x.a === 'number' && typeof x.b === 'number' && ((x.a <= m && m < x.b) || (x.a <= m + 1440 && m + 1440 < x.b)));
+    return hit ? hit.k : null;
+  }
+  function tagsByParts(date, title = '', key = null, marked = false) {
+    const owner = DayData.account.current()?.uid, W = DayScaleWords.tagParts;
+    const list = DayChatMarks.sections(date).filter(s => (s.tags || []).length);
+    const on = DayChatMarks.tagsOf(date);
+    const freeOf = s => (s.tags || []).filter(tag => !on.some(r => r.section.k === s.k && r.tag === tag));
+    const open = list.filter(s => freeOf(s).length);
+    if (!open.length) {
+      if (marked) { if (title) more(date); }
+      else bubble(list.length ? W.allDone : 'Тегов в разделах нет.');
+      return;
+    }
+    const nowKey = key || nowSectionKey(date, list);
+    const section = list.find(s => s.k === nowKey) || open[0];
+    const free = freeOf(section), others = open.filter(s => s !== section);
+    const check = () => { if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.'); };
+    const pickSection = () => ask(W.which, others.map(s => ({name:s.t, run:() => { check(); tagsByParts(date, title, s.k); }})));
+    if (!free.length) {
+      if (!marked) { bubble(W.done.replace('%s', section.t)); pickSection(); return; }
+      ask(W.more, [{name:W.other, run:pickSection}, {name:W.enough, run:() => bubble(DayScaleWords.more.bye)}]);
+      return;
+    }
+    const prompt = marked ? W.more : W.title.replace('%s', section.t);
+    ask(prompt, [
+      ...free.map(tag => ({name:tag, run:() => {
+        check();
+        chooseTags(date, {groups:[{choices:[{section, tag}]}]}, DayChatMarks.sections(date));
+        tagsByParts(date, title, section.k, true);
+      }})),
+      ...(others.length ? [{name:W.other, run:pickSection}] : []),
+      ...(marked ? [{name:W.enough, run:() => bubble(DayScaleWords.more.bye)}] : [])
+    ]);
+    if (marked) {
+      const prior = pending;
+      prior.reply = answer => {
+        if (!DayScaleWords.more.stop.test(DaySpeech.clean(answer))) return false;
+        bubble(DayScaleWords.more.bye);
+        return true;
+      };
+    }
+  }
+
   function tagList(answer, title = '') {
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords));
     if (DaySpeech.dateHints(spoken, DayScaleWords).some(h => h !== 'today')) return false;
@@ -1242,11 +1295,12 @@
     }
     if (plan.action === 'available') {
       if (!rows.length) { bubble(place ? 'В «' + place.t + '» нет тегов.' : 'Тегов в разделах нет.'); return true; }
+      if (!place) { tagsByParts(date, title); return true; }
       const free = rows.filter(r => !isOn(r).length);
-      const names = rows.map(r => (place ? '' : r.section.t + ' → ') + r.tag + (isOn(r).length ? ' ✓' : ''));
-      const prompt = (place ? 'Теги «' + place.t + '»: ' : 'Теги: ') + names.join(', ') + '.' + (free.length ? ' Нажми, чтобы отметить.' : '');
+      const names = rows.map(r => r.tag + (isOn(r).length ? ' ✓' : ''));
+      const prompt = 'Теги «' + place.t + '»: ' + names.join(', ') + '.' + (free.length ? ' Нажми, чтобы отметить.' : '');
       if (!free.length) { bubble(prompt); return true; }
-      ask(title || prompt, free.map(row => ({name:place ? row.tag : row.section.t + ' → ' + row.tag, run:() => {
+      ask(title || prompt, free.map(row => ({name:row.tag, run:() => {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
         chooseTags(date, {groups:[{choices:[row]}]}, DayChatMarks.sections(date));
         if (title) more(date);
