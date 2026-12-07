@@ -5138,6 +5138,19 @@ S += [
     dict(id="Сф24", clock=D, mode="rec", msgs=["гречка без глютена"], want=[("гречк", None)]),
 ]
 
+# 07.12.2026 · диктовки в копии Amurio: «часть» грудки, «соус ткемали», «удали свой соус»
+S += [
+    dict(id="Ам1", clock=D, mode="rec", msgs=["Запиши ещё одну часть куриной грудки."], want=[("грудк", 100)]),
+    dict(id="Ам2", clock=D, mode="rec", msgs=["одну часть курицы"], want=[("курицы", 100)]),
+    dict(id="Ам3", clock=D, mode="rec", msgs=["съел часть куриной грудки"], want=[("Куриное филе грудки", 100)]),
+    dict(id="Ам4", clock=D, mode="rec", msgs=["соус ткемали"], want=[("Асыдзбал", 40)]),
+    dict(id="Ам5", clock=D, mode="rec", msgs=["ткемали соус"], want=[("Асыдзбал", 40)]),
+    dict(id="Ам6", clock=D, mode="rec", msgs=["соус аджика"], want=[("Аджика", 18)]),
+    dict(id="Ам7", clock=D, mode="rec", msgs=["соус ацетбал 30 г"], want=[("Асыдзбал", 30)]),
+    dict(id="Ам8", clock=D, mode="none", msgs=["соевый соус", "А ты можешь удалить свой соус соевый?"], reply="Удалил"),
+    dict(id="Ам9", clock=D, mode="rec", msgs=["соус терияки"], want=[("терияки", 30)]),
+]
+
 # Ожидания этого набора относятся к каталогу без ранее заведённых продуктов и личных мер.
 for scenario in S[fresh_catalog_start:]:
     scenario["fresh_catalog"] = True

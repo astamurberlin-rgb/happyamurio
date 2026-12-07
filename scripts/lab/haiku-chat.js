@@ -305,6 +305,8 @@ function heardText(t){
  var chat=D,m={id:'m'+(++chat.seq),who:'me',kind:'text',text:t,voice:true};chat.msgs.push(m);
  CTX=CTX||DEF();
  if(isTalk(t)&&talkTurn(chat,m,CTX))return;   // «привет», «спасибо» голосом — тоже правилами, как текстом
+ if(halfTurn(chat,m,CTX))return;
+ if(rulesOwn(chat,m)&&rulesTurn(chat,m,CTX))return;   // голосом тоже сначала правила (07.12.2026): Haiku — только если они не поняли
  turn(chat,t,CTX,m);
 }
 function listen(){
