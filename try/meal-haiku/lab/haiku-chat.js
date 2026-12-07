@@ -406,6 +406,13 @@ function addVoiceMenu(isMealChat){
 function installVoiceMenu(){
  var style=document.createElement('style');
  style.textContent=`
+  /* Ожидание ответа: только в лаборатории Amurio. Точки не сдвигаются. */
+  #mlChat .mlDots{--lab-reply-cycle:1.65s;--lab-reply-delay-2:.19s;--lab-reply-delay-3:.38s}
+  #mlChat .mlDots i{opacity:.4;animation:amurioReplyFade var(--lab-reply-cycle) ease-in-out infinite}
+  #mlChat .mlDots i:nth-child(2){animation-delay:var(--lab-reply-delay-2)}
+  #mlChat .mlDots i:nth-child(3){animation-delay:var(--lab-reply-delay-3)}
+  @keyframes amurioReplyFade{0%,65%,100%{opacity:.4}22%,37%{opacity:.95}}
+  @media (prefers-reduced-motion:reduce){#mlChat .mlDots i{animation:none;opacity:.72}}
   #amurioVoiceMenu{display:flex;align-items:center;flex-wrap:wrap;gap:var(--happy-space-8);
    margin-bottom:var(--happy-space-8);padding:var(--happy-space-8) var(--happy-space-12);
    border-radius:var(--happy-radius-sheet);background:var(--happy-tab-bar-bg);
