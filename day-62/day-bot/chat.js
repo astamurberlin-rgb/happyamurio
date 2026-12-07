@@ -1965,10 +1965,13 @@
     m = P.dayAsk.exec(spoken);
     if (m) {
       const d = dayOf(m[1]);
-      if (!d || d.date === today) return false;
-      const text = todayMarks(d.date, {});
-      bubble(text.startsWith('За сегодня') ? 'За ' + ruDate(d.date) + ' отметок нет.' : text);
-      return true;
+      if (d && d.date !== today) {
+        const text = todayMarks(d.date, {});
+        bubble(text.startsWith('За сегодня') ? 'За ' + ruDate(d.date) + ' отметок нет.' : text);
+        return true;
+      }
+      // «покажи день» — дальше, к вопросу об одном дне (07.12.2026); остальное — как раньше.
+      if (!P.daySummary.test(spoken)) return false;
     }
     m = P.overview.exec(spoken);
     if (m) {
@@ -1976,6 +1979,40 @@
       bubble(overview(month ? {from:shift(today, -29), to:today, kind:'month'} : {from:shift(today, -6), to:today, kind:'week'}));
       return true;
     }
+    function dayQuestion() {
+      let date = today, rest = spoken;
+      for (const [list, n] of [[P.today, 0], [P.yesterday, -1], [P.beforeYesterday, -2]]) {
+        const x = has(spoken, list);
+        if (x) { date = shift(today, n); rest = cut(spoken, x); break; }
+      }
+      const show = req => {
+        const text = todayMarks(date, req);
+        bubble(text.startsWith('За сегодня') && date !== today ? 'За ' + ruDate(date) + ' отметок нет.' : text);
+        return true;
+      };
+      if (P.daySummary.test(rest)) return show({});
+      let m = P.sectionAsk.exec(rest);
+      if (m) {
+        const section = DB.sections.find(s => [s.t, s.w, ...(DayScaleWords.sections[s.k] || [])].filter(Boolean).some(n => mentions(m[1], n)));
+        if (section) return show({section});
+      }
+      m = P.howScale.exec(rest);
+      if (!m) return false;
+      // «как бодро», «как же я устал» — это не вопрос о записях.
+      const said = m[1].split(' ');
+      if (DB.metrics.some(x => (x.w || []).some(l => l && said.includes(clean(l))))) return false;
+      const metric = metricIn(m[1]);
+      if (metric) return show({metric});
+      if (said.some(w => P.sleep.includes(w))) {
+        const scales = P.sleepScales.map(k => DB.metrics.find(x => x.k === k)).filter(Boolean);
+        if (!scales.length) return false;
+        ask('Шкалы «Сон» нет. Есть ' + scales.map(x => '«' + x.t + '»').join(' и ') + '.', scales.map(x => ({name:x.t, run:() => show({metric:x})})));
+        return true;
+      }
+      return false;
+    }
+    // Вопрос об одном дне (Астамур, 07.12.2026): «как у меня с энергией», «как энергия вчера», «сводка за день». Ничего не пишет.
+    if (!periodOf(spoken) && dayQuestion()) return true;
     const p = periodOf(spoken);
     if (!p) return false;
     const rest = cut(spoken, p.said);

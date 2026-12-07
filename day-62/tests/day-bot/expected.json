@@ -533,5 +533,22 @@
     "3": {"reply":[{"text":"Напиши или продиктуй текст — сохраню в дневник.","buttons":["Не записывать"]}],"added":[],"removed":[],"wrote":false},
     "4": {"reply":[{"text":"Например, нажми или скажи:","buttons":["нет сил","выпил кофе","гулял 30 минут","как прошла неделя?","запиши в дневник: …"]}],"added":[],"removed":[],"wrote":false},
     "5": {"reply":[{"text":"Например, нажми или скажи:","buttons":["нет сил","выпил кофе","гулял 30 минут","как прошла неделя?","запиши в дневник: …"]}],"added":[],"removed":[],"wrote":false,"then":{"reply":{"text":"Сохранено · 30 ноября / Сейчас → Энергия → нет сил","buttons":["Отменить"]},"added":[["2026-11-30","Сейчас","Энергия","нет сил",1]],"removed":[]}}
+  },
+  "dayask": {
+    "1": {"reply":[{"text":"30 ноября\nОбед: энергия — бодро","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "2": {"reply":[{"text":"30 ноября\nОбед: энергия — бодро","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "3": {"reply":[{"text":"30 ноября. Нет отметок по шкале «Тревожность».","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "4": {"reply":[{"text":"29 ноября\nОбед: энергия — вяло","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "5": {"reply":[{"text":"29 ноября\nОбед: энергия — вяло","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "6": {"reply":[{"text":"30 ноября\nУтро: Умывание\nОбед: энергия — бодро\nШот кофе: 1","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "7": {"reply":[{"text":"30 ноября\nОбед: энергия — бодро","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "8": {"reply":[{"text":"30 ноября\nОбед: энергия — бодро","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "9": {"reply":[{"text":"30 ноября\nОбед: энергия — бодро","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "10": {"reply":[{"text":"30 ноября\nОбед: энергия — бодро","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "11": {"reply":[{"text":"29 ноября\nОбед: энергия — вяло","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "12": {"reply":[{"text":"30 ноября\nУтро: Умывание","buttons":[]}],"added":[],"removed":[],"wrote":false},
+    "13": {"reply":[{"text":"Шкалы «Сон» нет. Есть «Подъём» и «Сонливость».","buttons":["Подъём","Сонливость"]}],"added":[],"removed":[],"wrote":false,"then":{"reply":{"text":"30 ноября\nУтро: подъём — тяжёлый","buttons":[]},"added":[],"removed":[]}},
+    "14": {"reply":[{"text":"Шкалы «Сон» нет. Есть «Подъём» и «Сонливость».","buttons":["Подъём","Сонливость"]}],"added":[],"removed":[],"wrote":false,"then":{"reply":{"text":"29 ноября. Нет отметок по шкале «Подъём».","buttons":[]},"added":[],"removed":[]}},
+    "15": {"reply":[{"text":"Записать это в дневник?","buttons":["Да","Нет"]}],"added":[],"removed":[],"wrote":false}
   }
 }
