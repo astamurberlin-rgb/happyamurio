@@ -2341,6 +2341,19 @@
     return true;
   }
 
+  // «от нуля до пяти», «с 1 до 10», «до семи» (от нуля), «от середины» — любое число до 10.
+  function readScaleRange(text) {
+    const w = DayScaleWords.newScale;
+    const said = DaySpeech.clean(text).replace(/[−–—]/gu, '-');
+    if (w.sayMiddle.some(x => DaySpeech.has(said, x))) return [-2, 2];
+    const num = x => /^\d+$/u.test(x) ? +x : w.numbers[x];
+    const m = said.match(/^(?:(?:от|с)\s+(\S+)\s+)?до\s+(\S+)$/u) || said.match(/^(\S+)\s*-\s*(\S+)$/u);
+    if (!m) return null;
+    const lo = m[1] == null ? 0 : num(m[1]), hi = num(m[2]);
+    if (!(lo === 0 || lo === 1) || !Number.isInteger(hi) || hi > 10 || hi <= lo) return null;
+    return [lo, hi];
+  }
+
   // Шаг 2 (Астамур, 03.12.2026): шкалы нет совсем — создать её по шагам, на тех же настройках, что окно «Новая шкала».
   function newScale(answer) {
     const w = DayScaleWords.newScale, spoken = DaySpeech.clean(answer);
@@ -2352,8 +2365,10 @@
     const routed = DaySpeech.target(rest, sections, DayScaleWords);
     if (routed.targets.length > 1) return false;
     rest = DaySpeech.clean(routed.text || '');
-    let value = null;
-    const number = rest.match(w.value);
+    let value = null, range = null;
+    const spanned = rest.match(w.range);
+    if (spanned) { range = readScaleRange(spanned[1]); if (!range) return false; rest = rest.slice(0, spanned.index).trim(); }
+    const number = range ? null : rest.match(w.value);
     if (number) { value = {number:+number[1]}; rest = rest.slice(0, number.index).trim(); }
     else {
       const words = rest.split(' '), last = words.at(-1);
@@ -2368,10 +2383,19 @@
       const tag = DayTagSpeech.parse(answer, DayChatMarks.sections(home?.date || todayISO()), DayChatMarks.current());
       if (tag && !tag.unknown) return false;
     }
+    // Слово из словаря («сна», «настроения») — его обычное название, если такой шкалы у человека нет (07.12.2026).
+    const known = DayScaleWords.knownScales.find(k => [k.name, ...k.aliases].some(n => DaySpeech.clean(n) === rest));
+    if (known) rest = DaySpeech.clean(known.name);
     // Своё человека важнее: шкала, тег или счётчик с таким словом — не новая шкала.
-    const own = [...DB.metrics.flatMap(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])]), ...(DB.tags || []),
-      ...DayChatMarks.counters().map(c => c.t), ...DayScaleWords.knownScales.flatMap(k => [k.name, ...k.aliases])];
-    if (own.some(n => { const x = DaySpeech.clean(n); return x && (DaySpeech.has(rest, x) || DaySpeech.has(x, rest)); })) return false;
+    const hit = n => { const x = DaySpeech.clean(n); return x && (DaySpeech.has(rest, x) || DaySpeech.has(x, rest)); };
+    const mine = DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(hit));
+    // «создай шкалу энергия», а «Энергия» уже есть — сказать и предложить отметить (07.12.2026).
+    if (mine && named && !value && !range) { bubble('Шкала «' + mine.t + '» у тебя уже есть.'); return false; }
+    // Со словом «шкала» тег мешает, только если его название целиком во фразе: тег «Дневной сон» не мешает шкале «Сон».
+    const whole = n => { const x = DaySpeech.clean(n); return x && DaySpeech.has(rest, x); };
+    // Без слова «шкала» слово из словаря («отметь настроение: нет сил») — прежний ответ, не новая шкала.
+    if (!named && DayScaleWords.knownScales.some(k => [k.name, ...k.aliases].some(hit))) return false;
+    if (mine || (DB.tags || []).some(named ? whole : hit) || DayChatMarks.counters().map(c => c.t).some(hit)) return false;
     const message = DayChatMarks.available(date);
     if (message) { bubble(message + ' Фраза осталась в чате.'); return true; }
     const words = rest.split(' ');
@@ -2384,7 +2408,7 @@
     }).join(' ');
     const name = nominative[0].toLocaleUpperCase('ru') + nominative.slice(1);
     const section = routed.targets[0] || (home?.key ? sections.find(s => s.k === home.key) : null);
-    createFlow({name, value, date, section, original:answer, scaleFirst:named || !!value, tagAllowed:!named});
+    createFlow({name, value, range, date, section, original:answer, asked:w.create.some(x => command.includes(x)), scaleFirst:named || !!value || !!range, tagAllowed:!named && !range});
     return true;
   }
 
@@ -2450,7 +2474,8 @@
       });
     if (named) askName('новую отметку', () => offerKinds('', '«' + plan.name + '» можно сделать шкалой — насколько сильно, или просто отметкой — было или нет. ' +
       'Предлагаю просто отметку. Скажи «шкала» или «отметка», или выбери.'));
-    else offerKinds(ruDate(plan.date) + ' · Не нашёл, где это отметить. ', offer);
+    // Сам попросил создать («создай шкалу сон») — без «не нашёл».
+    else offerKinds(ruDate(plan.date) + ' · ' + (plan.asked ? '' : 'Не нашёл, где это отметить. '), offer);
     function askTagSection() {
       ask('В какой раздел её добавить?', DayChatMarks.sections(plan.date).map(s => ({name:s.t, run:same(() => makeTag(s))})).concat([no]));
     }
@@ -2467,6 +2492,7 @@
       });
     }
     function askRange() {
+      if (plan.range) { spec.lo = plan.range[0]; spec.hi = plan.range[1]; askLabels(); return; }
       step('Шкала может начинаться с 0, с 1 или с середины. Предлагаю от 0 до 5. Скажи, например, «от нуля до пяти», или выбери.',
         w.ranges.map(([name, lo, hi]) => ({name, run:same(() => { spec.lo = lo; spec.hi = hi; askLabels(); })})).concat([no]),
         'Не понял.', text => {
@@ -2507,17 +2533,7 @@
           pending = null; fitLabels(list.concat(more)); return true;
         });
     }
-    // «от нуля до пяти», «с 1 до 10», «до семи» (от нуля), «от середины» — любое число до 10.
-    function readRange(text) {
-      const said = DaySpeech.clean(text).replace(/[−–—]/gu, '-');
-      if (w.sayMiddle.some(x => DaySpeech.has(said, x))) return [-2, 2];
-      const num = x => /^\d+$/u.test(x) ? +x : w.numbers[x];
-      const m = said.match(/^(?:(?:от|с)\s+(\S+)\s+)?до\s+(\S+)$/u) || said.match(/^(\S+)\s*-\s*(\S+)$/u);
-      if (!m) return null;
-      const lo = m[1] == null ? 0 : num(m[1]), hi = num(m[2]);
-      if (!(lo === 0 || lo === 1) || !Number.isInteger(hi) || hi > 10 || hi <= lo) return null;
-      return [lo, hi];
-    }
+    const readRange = readScaleRange;
     // «0 не болит, 1 чуть-чуть, 2 терпимо» или просто «не болит, чуть-чуть, терпимо» — по порядку с начала шкалы.
     function readLabels(text) {
       const parts = text.split(/[,;\n]+/u).map(x => x.trim()).filter(Boolean);
