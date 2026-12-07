@@ -2457,7 +2457,8 @@
         const hit = options.find(o => DaySpeech.clean(o.name) === said);
         if (hit) { pending = null; hit.run(); return true; }
         if (read && read(text)) return true;
-        if (missed >= 1) return false;
+        // Новая просьба создать («создай шкалу сон») посреди вопроса — разбираем её заново, без «Не понял».
+        if (missed >= 1 || w.commands.some(c => c.includes('шкал') && said.startsWith(c + ' '))) return false;
         step(hint + ' ' + prompt, options, hint, read, missed + 1);
         return true;
       };
