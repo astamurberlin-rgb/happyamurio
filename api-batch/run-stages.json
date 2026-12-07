@@ -1,8 +1,8 @@
 {
  "stages": [
   {
-   "stage": "cooking-2",
-   "requests": "api-batch/cooking/cooking-2.requests.jsonl"
+   "stage": "tr-review-2",
+   "requests": "api-batch/tr-review-2/tr-review-2.requests.jsonl"
   }
  ]
 }

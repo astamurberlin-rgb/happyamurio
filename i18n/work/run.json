@@ -1,1 +1,8 @@
-{"stage": "retr1", "requests": "i18n/work/retr1.requests.jsonl"}
+{
+ "stages": [
+  {
+   "stage": "tr-review-2",
+   "requests": "api-batch/tr-review-2/tr-review-2.requests.jsonl"
+  }
+ ]
+}

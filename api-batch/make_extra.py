@@ -130,7 +130,7 @@ REVIEW_SCHEMA = schema({"id": {"type": "string"}, "lang": {"type": "string", "en
                         "why": {"type": "string"}}, ["id", "lang", "text", "why"], "changes")
 
 
-def tr_review():
+def tr_review(folder="tr-review"):
     system = MR.system_with_glossary() + "\n\nEDITOR TASK\n" + REVIEW
     items = [s for s in sorted(strings, key=MR.order_key) if s["key"] in tr["en"]]
     reqs, mp = [], {}
@@ -144,9 +144,9 @@ def tr_review():
             payload.append(x)
             mp[f"r{i + 1:03d}:k{j + 1}"] = k
         reqs.append(req(f"r{i + 1:03d}", FABLE, system, "Strings to review (JSON):\n\n" + lines(payload), REVIEW_SCHEMA, 9000, cache=True))
-    os.makedirs(f"{OUT}/tr-review", exist_ok=True)
-    json.dump(mp, open(f"{OUT}/tr-review/map.json", "w", encoding="utf-8"), ensure_ascii=False)
-    return [write("tr-review", "tr-review", reqs)]
+    os.makedirs(f"{OUT}/{folder}", exist_ok=True)
+    json.dump(mp, open(f"{OUT}/{folder}/map.json", "w", encoding="utf-8"), ensure_ascii=False)
+    return [write(folder, folder, reqs)]
 
 
 # ── C. проба бота Meal: придуманные диктовки → бот (та же модель и промпт) → судья ──
@@ -492,6 +492,8 @@ if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "all"
     if what == "all":   # первая волна; редактура перевода (дороже, Fable) — второй волной, когда виден расход первой
         stages = ru_audit() + bot_cases() + store() + technique() + libs()
+    elif what == "review2":   # проверка перевода заново по словарю (07.12.2026): другая модель — Fable 5.2
+        stages = tr_review("tr-review-2")
     elif what == "review":
         stages = tr_review()
     elif what == "wave2":   # редактура перевода, проба бота (шаг 2), дозапросы баз и техники

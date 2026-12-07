@@ -189,8 +189,10 @@ def build():
     gloss = json.load(open("i18n/glossary.json", encoding="utf-8"))
     tr, notes, broken = load_translations()
     # редактура Fable 5.2 (05.12.2026): правки, прошедшие сверку подстановок, тегов и обращения
-    if os.path.exists("api-batch/tr-review/accepted.json"):
-        for k, o in json.load(open("api-batch/tr-review/accepted.json", encoding="utf-8")).items():
+    # перевод заново по словарю (retr…) уже вобрал прежнюю редактуру как память переводов — поверх кладётся только новая проверка
+    layer = "api-batch/tr-review-2/accepted.json" if glob.glob(f"{WORK}/retr*.results.jsonl") else "api-batch/tr-review/accepted.json"
+    if os.path.exists(layer):
+        for k, o in json.load(open(layer, encoding="utf-8")).items():
             if k in tr:
                 tr[k].update({l: v for l, v in o.items() if l in LANGS})
     # ручные решения после сверки: термин глоссария важнее краткости, если фразы ссылаются на этот раздел (overrides.json)

@@ -77,6 +77,28 @@
   "fix": "de: too long (73 chars vs 44 in Russian) — shorten"
  },
  {
+  "key": "day.eto_nazhatie_uzhe_vernulos",
+  "ru": "Это нажатие уже вернулось.",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/day-bot/marks.js:451"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call Error(), in undo"
+  ],
+  "prev": {
+   "en": "This tap has already been undone.",
+   "de": "Dieses Tippen wurde schon zurückgenommen.",
+   "es": "Este toque ya se ha deshecho."
+  },
+  "fix": "de: too long (41 chars vs 26 in Russian) — shorten"
+ },
+ {
   "key": "day.balans",
   "ru": "Баланс",
   "apps": [
@@ -84,7 +106,7 @@
   ],
   "where": [
    "day-62/day-periods.js:29",
-   "day-62/index.html:5946",
+   "day-62/index.html:5947",
    "day-62/selfcare-ui.js:843"
   ],
   "kind": [
@@ -111,20 +133,20 @@
   ],
   "where": [
    "day-62/energy-widget.js:135",
-   "day-62/index.html:3920",
-   "day-62/index.html:4084",
-   "day-62/index.html:4171",
-   "day-62/index.html:4175",
-   "day-62/index.html:4231",
-   "day-62/index.html:4320",
-   "meal-34/index.html:3362",
+   "day-62/index.html:3921",
+   "day-62/index.html:4085",
+   "day-62/index.html:4172",
+   "day-62/index.html:4176",
+   "day-62/index.html:4232",
+   "day-62/index.html:4321",
+   "meal-34/index.html:3373",
    "sport-46/sport/src/app.js:35",
    "sport-46/sport/src/app.js:49",
    "sport-46/sport/src/energy-widget.js:153",
    "sport-46/sport/src/planning.js:6",
-   "sport-46/sport/src/refinements.js:25",
-   "sport-46/sport/src/refinements.js:32",
-   "sport-46/sport/src/refinements.js:74"
+   "sport-46/sport/src/refinements.js:24",
+   "sport-46/sport/src/refinements.js:31",
+   "sport-46/sport/src/refinements.js:73"
   ],
   "kind": [
    "js",
@@ -153,7 +175,7 @@
   ],
   "where": [
    "day-62/energy-widget.js:135",
-   "meal-34/index.html:3367",
+   "meal-34/index.html:3378",
    "sport-46/sport/src/energy-widget.js:153"
   ],
   "kind": [
@@ -180,7 +202,7 @@
   ],
   "where": [
    "day-62/energy-widget.js:135",
-   "meal-34/index.html:3370",
+   "meal-34/index.html:3381",
    "sport-46/sport/src/energy-widget.js:153"
   ],
   "kind": [
@@ -206,7 +228,7 @@
    "sport"
   ],
   "where": [
-   "day-62/index.html:1725",
+   "day-62/index.html:1726",
    "shared/happy-person.js:139 (day, meal, sport)",
    "shared/happy-welcome.js:163 (day, meal, sport)",
    "shared/happy-welcome.js:177 (day, meal, sport)",
@@ -214,7 +236,7 @@
    "shared/happy-welcome.js:188 (day, meal, sport)",
    "shared/happy-welcome.js:193 (day, meal, sport)",
    "shared/happy-welcome.js:403 (day, meal, sport)",
-   "meal-34/index.html:2165",
+   "meal-34/index.html:2176",
    "sport-46/sport/src/sport-signin.js:6"
   ],
   "kind": [
@@ -241,8 +263,8 @@
    "meal"
   ],
   "where": [
-   "day-62/index.html:1735",
-   "meal-34/index.html:2176"
+   "day-62/index.html:1736",
+   "meal-34/index.html:2187"
   ],
   "kind": [
    "span"
@@ -262,8 +284,8 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:1983",
-   "day-62/index.html:4605"
+   "day-62/index.html:1984",
+   "day-62/index.html:4606"
   ],
   "kind": [
    "js"
@@ -287,8 +309,8 @@
    "meal"
   ],
   "where": [
-   "day-62/index.html:1987",
-   "meal-34/index.html:2614"
+   "day-62/index.html:1988",
+   "meal-34/index.html:2625"
   ],
   "kind": [
    "js"
@@ -310,7 +332,7 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:2004"
+   "day-62/index.html:2005"
   ],
   "kind": [
    "js"
@@ -332,7 +354,7 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:2004"
+   "day-62/index.html:2005"
   ],
   "kind": [
    "js"
@@ -355,8 +377,8 @@
    "meal"
   ],
   "where": [
-   "day-62/index.html:2480",
-   "meal-34/index.html:2406"
+   "day-62/index.html:2481",
+   "meal-34/index.html:2417"
   ],
   "kind": [
    "js"
@@ -378,7 +400,7 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:5008"
+   "day-62/index.html:5009"
   ],
   "kind": [
    "small"
@@ -394,13 +416,35 @@
   "fix": "de: too long (100 chars vs 61 in Russian) — shorten"
  },
  {
+  "key": "day.dnevnik_iz_fayla_ne_zagruzhaetsya",
+  "ru": "Дневник из файла не загружается: он хранится в аккаунте Happy и приходит сам",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/index.html:5436"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call toastLong(), in r.onload"
+  ],
+  "prev": {
+   "en": "The diary isn't loaded from a file: it's stored in your Happy account and syncs on its own",
+   "de": "Das Tagebuch wird nicht aus einer Datei geladen: Es liegt in deinem Happy-Konto und wird von selbst synchronisiert",
+   "es": "El diario no se carga desde un archivo: se guarda en tu cuenta de Happy y llega solo"
+  },
+  "fix": "de: too long (114 chars vs 76 in Russian) — shorten"
+ },
+ {
   "key": "day.slovo_sleva",
   "ru": "слово слева",
   "apps": [
    "day"
   ],
   "where": [
-   "day-62/index.html:5952"
+   "day-62/index.html:5953"
   ],
   "kind": [
    "input[placeholder]"
@@ -422,7 +466,7 @@
    "day"
   ],
   "where": [
-   "day-62/index.html:5952"
+   "day-62/index.html:5953"
   ],
   "kind": [
    "input[aria-label]"
@@ -436,6 +480,28 @@
    "es": "Palabra a la izquierda"
   },
   "fix": "es: too long (22 chars vs 11 in Russian) — shorten"
+ },
+ {
+  "key": "day.summa_praktik_v_raspisanii",
+  "ru": "Сумма практик в расписании",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/selfcare-ui.js:848"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call options(), in mindSettings"
+  ],
+  "prev": {
+   "en": "Total of scheduled practices",
+   "de": "Summe der Praxis-Einheiten im Zeitplan",
+   "es": "Suma de prácticas en la agenda"
+  },
+  "fix": "de: too long (38 chars vs 26 in Russian) — shorten"
  },
  {
   "key": "day.vyberi_dni_nedeli",
@@ -492,7 +558,7 @@
    "sport"
   ],
   "where": [
-   "shared/happy-account.js:404 (day, meal, sport)",
+   "shared/happy-account.js:470 (day, meal, sport)",
    "shared/happy-welcome.js:256 (day, meal, sport)"
   ],
   "kind": [
@@ -508,6 +574,32 @@
    "es": "Introduce tu contraseña actual de Happy."
   },
   "fix": "es: too long (40 chars vs 27 in Russian) — shorten"
+ },
+ {
+  "key": "common.perenos_eshche_ne_zavershen_povtori",
+  "ru": "Перенос ещё не завершён. Повтори.",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-account.js:541 (day, meal, sport)",
+   "shared/happy-account.js:545 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call fail(), in migrateWith",
+   "call fail(), in activate"
+  ],
+  "prev": {
+   "en": "Transfer not finished yet. Try again.",
+   "de": "Übertragung nicht fertig. Versuch es erneut.",
+   "es": "Transferencia sin terminar. Vuelve a intentarlo."
+  },
+  "fix": "es: too long (48 chars vs 33 in Russian) — shorten"
  },
  {
   "key": "common.chto_khochetsya_luchshe_ponyat_o",
@@ -558,6 +650,30 @@
   "fix": "es: too long (22 chars vs 11 in Russian) — shorten"
  },
  {
+  "key": "common.vyberi_aktivnost_na_ekrane_tseley",
+  "ru": "Выбери активность на экране целей",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-goals.js:335 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set more.innerHTML, in sh.preview"
+  ],
+  "prev": {
+   "en": "Select your activity on the goals screen",
+   "de": "Wähl deine Aktivität auf dem Ziele-Bildschirm aus",
+   "es": "Selecciona la actividad en Objetivos"
+  },
+  "fix": "de: too long (49 chars vs 33 in Russian) — shorten"
+ },
+ {
   "key": "common.zamer_ne_nayden",
   "ru": "Замер не найден.",
   "apps": [
@@ -604,6 +720,30 @@
    "es": "Inicia sesión en tu cuenta Happy para anotar."
   },
   "fix": "de: too long (59 chars vs 40 in Russian) — shorten"
+ },
+ {
+  "key": "common.zamer_ne_nayden_2",
+  "ru": "Замер не найден",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-measurements.js:682 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call say(), in startEdit"
+  ],
+  "prev": {
+   "en": "Measurement not found",
+   "de": "Messung nicht gefunden",
+   "es": "No se ha encontrado la medición"
+  },
+  "fix": "es: too long (31 chars vs 15 in Russian) — shorten"
  },
  {
   "key": "common.vyyti",
@@ -657,6 +797,58 @@
   "fix": "de: too long (60 chars vs 38 in Russian) — shorten; es: too long (63 chars vs 38 in Russian) — shorten"
  },
  {
+  "key": "common.dlya_etikh_zapisey_nuzhen_prezhniy",
+  "ru": "Для этих записей нужен прежний пароль Happy.",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-store.js:376 (day, meal, sport)",
+   "shared/happy-store.js:391 (day, meal, sport)",
+   "shared/happy-store.js:435 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call fail(), in decrypt",
+   "call fail(), in verifyLegacyKey",
+   "call fail(), in migrate"
+  ],
+  "prev": {
+   "en": "These entries need your previous Happy password.",
+   "de": "Für diese Einträge brauchst du dein bisheriges Happy-Passwort.",
+   "es": "Para estas entradas se necesita tu contraseña anterior de Happy."
+  },
+  "fix": "es: too long (64 chars vs 44 in Russian) — shorten"
+ },
+ {
+  "key": "common.zatem_ty_vyberesh_google_akkaunt",
+  "ru": "Затем ты выберешь Google-аккаунт для входа в этот же профиль. Вход по почте сохранится.",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-welcome.js:140 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set note, in accessHtml"
+  ],
+  "prev": {
+   "en": "Then you'll select a Google account to sign in to this same profile. Email sign-in stays.",
+   "de": "Dann wählst du ein Google-Konto für die Anmeldung in demselben Profil aus. Die Anmeldung per E-Mail bleibt bestehen.",
+   "es": "Después seleccionarás una cuenta de Google para iniciar sesión en este mismo perfil. El inicio de sesión con correo se mantiene."
+  },
+  "fix": "es: too long (128 chars vs 87 in Russian) — shorten"
+ },
+ {
   "key": "common.vvedi_prezhniy_parol_happy",
   "ru": "Введи прежний пароль Happy.",
   "apps": [
@@ -679,6 +871,50 @@
    "es": "Introduce tu contraseña anterior de Happy."
   },
   "fix": "es: too long (42 chars vs 27 in Russian) — shorten"
+ },
+ {
+  "key": "meal.norma",
+  "ru": "Норма —",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:163"
+  ],
+  "kind": [
+   "text"
+  ],
+  "ctx": [
+   "call p(), in summary"
+  ],
+  "prev": {
+   "en": "Daily value —",
+   "de": "Tagesbedarf —",
+   "es": "Ingesta diaria —"
+  },
+  "fix": "es: too long (16 chars vs 7 in Russian) — shorten"
+ },
+ {
+  "key": "meal.khorosho_vremya_priemov_ne_menyal",
+  "ru": "Хорошо, время приёмов не менял.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-guide-steps.js:236"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop cancelled"
+  ],
+  "prev": {
+   "en": "OK, meal times unchanged.",
+   "de": "Okay, Essenszeiten nicht geändert.",
+   "es": "Vale, no he cambiado las horas de las comidas."
+  },
+  "fix": "es: too long (46 chars vs 31 in Russian) — shorten"
  },
  {
   "key": "meal.bazy",
@@ -775,7 +1011,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:1732"
+   "meal-34/bot.js:1743"
   ],
   "kind": [
    "js"
@@ -791,13 +1027,35 @@
   "fix": "de: too long (44 chars vs 28 in Russian) — shorten"
  },
  {
+  "key": "meal.v_baze_net",
+  "ru": "{esc} в базе нет. {x}{esc2}.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:2720"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in cmpProducts"
+  ],
+  "prev": {
+   "en": "{esc} isn't in the database. {x}{esc2}.",
+   "de": "{esc} ist nicht in der Datenbank. {x}{esc2}.",
+   "es": "{esc} no está en la base. {x}{esc2}."
+  },
+  "fix": "de: too long (44 chars vs 28 in Russian) — shorten"
+ },
+ {
   "key": "meal.pozavchera",
   "ru": "Позавчера",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2591"
+   "meal-34/bot.js:2740"
   ],
   "kind": [
    "js"
@@ -819,7 +1077,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2809"
+   "meal-34/bot.js:2996"
   ],
   "kind": [
    "js"
@@ -841,7 +1099,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2811"
+   "meal-34/bot.js:2998"
   ],
   "kind": [
    "js"
@@ -863,7 +1121,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:2813"
+   "meal-34/bot.js:3000"
   ],
   "kind": [
    "js"
@@ -879,13 +1137,35 @@
   "fix": "es: too long (14 chars vs 5 in Russian) — shorten"
  },
  {
+  "key": "meal.v_baze_net_vesa_mery",
+  "ru": ": в базе нет веса меры «{esc}».",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:4202"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in factWeight"
+  ],
+  "prev": {
+   "en": ": the database has no weight for the measure “{esc}”.",
+   "de": ": In der Datenbank fehlt das Gewicht für das Maß „{esc}“.",
+   "es": ": la base no tiene el peso de la medida «{esc}»."
+  },
+  "fix": "en: too long (53 chars vs 31 in Russian) — shorten; de: too long (57 chars vs 31 in Russian) — shorten; es: too long (48 chars vs 31 in Russian) — shorten"
+ },
+ {
   "key": "meal.vyberi_zamenu_v_stroke_produkta",
   "ru": "Выбери замену в строке продукта.",
   "apps": [
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4159"
+   "meal-34/bot.js:4419"
   ],
   "kind": [
    "js"
@@ -895,7 +1175,7 @@
   ],
   "prev": {
    "en": "Select a replacement in the food row.",
-   "de": "Wähl den Ersatz in der Lebensmittelzeile.",
+   "de": "Wähl den Ersatz in der Lebensmittelzeile aus.",
    "es": "Selecciona el reemplazo en la fila del alimento."
   },
   "fix": "es: too long (48 chars vs 32 in Russian) — shorten"
@@ -907,7 +1187,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4169"
+   "meal-34/bot.js:4429"
   ],
   "kind": [
    "p"
@@ -929,7 +1209,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4406"
+   "meal-34/bot.js:4666"
   ],
   "kind": [
    "js"
@@ -951,7 +1231,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:4639"
+   "meal-34/bot.js:4899"
   ],
   "kind": [
    "js"
@@ -973,7 +1253,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/bot.js:5420"
+   "meal-34/bot.js:5729"
   ],
   "kind": [
    "p"
@@ -997,7 +1277,7 @@
   "where": [
    "meal-34/collections.js:26",
    "meal-34/collections.js:90",
-   "meal-34/index.html:4726",
+   "meal-34/index.html:4737",
    "meal-34/sources.js:13",
    "meal-34/supplements.js:36",
    "meal-34/supplements.js:120",
@@ -1049,9 +1329,9 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:1692",
-   "meal-34/index.html:2195",
-   "meal-34/index.html:3912"
+   "meal-34/index.html:1693",
+   "meal-34/index.html:2206",
+   "meal-34/index.html:3923"
   ],
   "kind": [
    "h1",
@@ -1075,7 +1355,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:1842"
+   "meal-34/index.html:1843"
   ],
   "kind": [
    "li"
@@ -1095,7 +1375,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:1887"
+   "meal-34/index.html:1890"
   ],
   "kind": [
    "li"
@@ -1115,7 +1395,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:1962"
+   "meal-34/index.html:1968"
   ],
   "kind": [
    "li"
@@ -1135,7 +1415,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:2006"
+   "meal-34/index.html:2015"
   ],
   "kind": [
    "li"
@@ -1155,7 +1435,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:2049"
+   "meal-34/index.html:2060"
   ],
   "kind": [
    "li"
@@ -1163,7 +1443,7 @@
   "ctx": [],
   "prev": {
    "en": "There's already a measurement for this day — I add to it: what isn't in the message stays untouched. If something changed, I'll show what it was. Below the entry — “Undo”.",
-   "de": "Für diesen Tag gibt es schon eine Messung – ich ergänze sie: Was nicht in der Nachricht steht, bleibt unverändert. Hat sich etwas geändert, zeige ich den alten Wert. Unter dem Eintrag – „Rückgängig“.",
+   "de": "Für diesen Tag gibt es schon eine Messung — ich ergänze sie: Was nicht in der Nachricht steht, bleibt unverändert. Hat sich etwas geändert, zeige ich den alten Wert. Unter dem Eintrag — „Rückgängig“.",
    "es": "Ya hay una medición de este día: la completo; lo que no está en el mensaje no lo toco. Si algo cambia, mostraré el valor anterior. Debajo de la entrada, «Deshacer»."
   },
   "fix": "de: too long (199 chars vs 137 in Russian) — shorten"
@@ -1175,7 +1455,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:4242"
+   "meal-34/index.html:4253"
   ],
   "kind": [
    "js"
@@ -1197,7 +1477,7 @@
    "meal"
   ],
   "where": [
-   "meal-34/index.html:4896"
+   "meal-34/index.html:4907"
   ],
   "kind": [
    "js"
@@ -1220,7 +1500,7 @@
    "sport"
   ],
   "where": [
-   "meal-34/index.html:5493",
+   "meal-34/index.html:5513",
    "sport-46/sport/src/catalog-groups.js:32",
    "sport-46/sport/src/exercise-context.js:90"
   ],
@@ -1447,6 +1727,28 @@
   "fix": "es: too long (19 chars vs 7 in Russian) — shorten"
  },
  {
+  "key": "sport.nelzya_vlozhit_gruppu_v_samu",
+  "ru": "Нельзя вложить группу в саму себя.",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/catalog-groups.js:10"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call Error(), in saveExerciseGroup"
+  ],
+  "prev": {
+   "en": "A group can't be nested in itself.",
+   "de": "Eine Gruppe kann nicht in sich selbst verschachtelt werden.",
+   "es": "Un grupo no puede estar dentro de sí mismo."
+  },
+  "fix": "de: too long (59 chars vs 34 in Russian) — shorten"
+ },
+ {
   "key": "sport.vremya_mozhno_popravit_lishnee_snyat",
   "ru": "{date}{x}. Время можно поправить, лишнее — снять.",
   "apps": [
@@ -1485,10 +1787,10 @@
   ],
   "prev": {
    "en": "Reset the timer for a new entry",
-   "de": "Für neuen Eintrag Timer zurücksetzen",
+   "de": "Setz den Timer für einen neuen Eintrag zurück",
    "es": "Restablece el temporizador para otra entrada"
   },
-  "fix": "es: too long (44 chars vs 30 in Russian) — shorten"
+  "fix": "de: too long (45 chars vs 30 in Russian) — shorten; es: too long (44 chars vs 30 in Russian) — shorten"
  },
  {
   "key": "sport.po_planu",
@@ -1577,6 +1879,50 @@
    "es": "El diario actual está guardado fuera del sitio"
   },
   "fix": "de: too long (54 chars vs 35 in Russian) — shorten"
+ },
+ {
+  "key": "sport.svayp_vlevo_udalit_2",
+  "ru": "{esc}. Свайп влево — удалить",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/template-editor.js:12"
+  ],
+  "kind": [
+   "div[aria-label]"
+  ],
+  "ctx": [
+   "return, in templateEditorSwipe"
+  ],
+  "prev": {
+   "en": "{esc}. Swipe left to delete",
+   "de": "{esc}. Nach links wischen zum Löschen",
+   "es": "{esc}. Desliza a la izquierda para eliminar"
+  },
+  "fix": "es: too long (43 chars vs 28 in Russian) — shorten"
+ },
+ {
+  "key": "sport.sbrosit_taymery_uprazhneniya",
+  "ru": "Сбросить таймеры упражнения?",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/timer-actions.js:112"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "var title, in requestTimerReset"
+  ],
+  "prev": {
+   "en": "Reset exercise timers?",
+   "de": "Übungstimer zurücksetzen?",
+   "es": "¿Restablecer temporizadores del ejercicio?"
+  },
+  "fix": "es: too long (42 chars vs 28 in Russian) — shorten"
  },
  {
   "key": "sport.zaplyv",
@@ -1776,9 +2122,9 @@
   "prev": {
    "en": "palms facing away, wider than shoulders",
    "de": "Handflächen nach vorn, weiter als schulterbreit",
-   "es": "palmas al frente, agarre ancho"
+   "es": "palmas hacia delante, más ancho que los hombros"
   },
-  "fix": "de: too long (47 chars vs 25 in Russian) — shorten"
+  "fix": "de: too long (47 chars vs 25 in Russian) — shorten; es: too long (47 chars vs 25 in Russian) — shorten"
  },
  {
   "key": "sport.ladoni_ot_sebya_uzhe_plech",
@@ -1798,9 +2144,9 @@
   "prev": {
    "en": "palms facing away, narrower than shoulders",
    "de": "Handflächen nach vorn, enger als schulterbreit",
-   "es": "palmas al frente, agarre estrecho"
+   "es": "palmas hacia delante, más estrecho que los hombros"
   },
-  "fix": "de: too long (46 chars vs 24 in Russian) — shorten"
+  "fix": "de: too long (46 chars vs 24 in Russian) — shorten; es: too long (50 chars vs 24 in Russian) — shorten"
  },
  {
   "key": "sport.ladoni_k_sebe_uzhe_plech",
@@ -1820,8 +2166,8 @@
   "prev": {
    "en": "palms facing you, narrower than shoulders",
    "de": "Handflächen zu dir, enger als schulterbreit",
-   "es": "palmas hacia ti, agarre estrecho"
+   "es": "palmas hacia ti, más estrecho que los hombros"
   },
-  "fix": "en: too long (41 chars vs 23 in Russian) — shorten; de: too long (43 chars vs 23 in Russian) — shorten"
+  "fix": "en: too long (41 chars vs 23 in Russian) — shorten; de: too long (43 chars vs 23 in Russian) — shorten; es: too long (45 chars vs 23 in Russian) — shorten"
  }
 ]
