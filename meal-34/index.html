@@ -3974,6 +3974,7 @@ document.getElementById('mlCam').addEventListener('click',function(){ if(REC) st
 
 /* сообщения */
 function msgHTML(m){
+  if(m.kind==='past') return m.html;   // переписка до перезагрузки страницы (chatKeep)
   if(m.who==='bot'){
     if(m.kind==='typing') return '<div class="mlMsg bot"><div class="mlB mlDots" role="status" aria-label="'+escH(m.text||'Отвечаю')+'"><i></i><i></i><i></i>'+
       (m.text?'<span>'+escH(m.text)+'</span>':'')+'</div></div>';
@@ -4012,10 +4013,42 @@ function renderChat(options){
   box.innerHTML=markup;
   if(window.MealReplacement) MealReplacement.mount(box,replacing&&activeAsk.id);
   document.getElementById('chatClear').hidden=!D.msgs.length;
+  if(!rec) chatKeepSoon();
   if(keep){box.scrollTop=top;return}
   /* фото дорисовывается позже — ещё раз вниз, когда оно загрузится */
   box.querySelectorAll('img').forEach(function(im){ if(!im.complete) im.addEventListener('load',toBottom,{once:true}) });
   toBottom();
+}
+/* Переписка чата еды переживает перезагрузку страницы (07.12.2026, «да» Астамура): iPhone выгружает приложение в фоне,
+   смена входа перезапускает Meal — раньше чат при этом пропадал. Последние CHAT_KEEP сообщений сегодняшнего дня лежат
+   полем chat дневника — в зашифрованном хранилище Meal вместе с остальным. Возвращается только текст: кнопки и
+   незаконченные вопросы бота держатся на памяти страницы, после перезагрузки они не работают и убираются. */
+var CHAT_KEEP=40, CHAT_KEEP_MAX=30000, chatKeepT=null, chatRestored=false;
+function chatKeepSoon(){ clearTimeout(chatKeepT); chatKeepT=setTimeout(chatKeep,1500) }
+function chatKeep(){
+  chatKeepT=null;
+  if(!chatRestored||typeof DB==='undefined'||RO) return;   // до загрузки дневника не трогаем сохранённое
+  var box=document.getElementById('mlChat'); if(!box||D.kind!=='meal') return;
+  var list=[].slice.call(box.children).filter(function(el){ return el.classList.contains('mlMsg') }).slice(1)   // первое — приветствие
+    .filter(function(el){ return !el.querySelector('.mlDots')&&!el.classList.contains('live') });
+  var keep=list.map(function(el){
+    var c=el.cloneNode(true);
+    c.querySelectorAll('button.mlHead').forEach(function(x){ var d=document.createElement('div'); d.className='mlHead'; d.innerHTML=x.innerHTML; x.replaceWith(d) });   // название и вес записи остаются
+    c.querySelectorAll('button,form,input,select,textarea,img,video,audio,.mbChips,.draftTrashRail,[data-bot]').forEach(function(x){ x.remove() });
+    [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(x){ [].slice.call(x.attributes).forEach(function(at){ if(/^data-|^aria-(expanded|pressed)$|^inert$/.test(at.name)) x.removeAttribute(at.name) }) });   // старое не отзывается на нажатия
+    c.classList.add('past'); return c.outerHTML;
+  }).filter(function(h){ return h.replace(/<[^>]+>/g,'').trim() }).slice(-CHAT_KEEP);
+  while(keep.length&&keep.join('').length>CHAT_KEEP_MAX) keep.shift();
+  var was=DB.chat&&DB.chat.date===todayISO()?(DB.chat.html||[]).join(''):'';
+  if(keep.join('')===was&&(keep.length||!DB.chat)) return;
+  if(keep.length) DB.chat={date:todayISO(),html:keep}; else delete DB.chat;
+  save();
+}
+function chatRestore(){
+  if(chatRestored) return; chatRestored=true;
+  var c=typeof DB!=='undefined'&&DB.chat;
+  if(!c||c.date!==todayISO()||!Array.isArray(c.html)||!c.html.length) return;
+  CH.meal.msgs.unshift({id:'past',who:'bot',kind:'past',html:c.html.join('')});
 }
 var chatBottomFrame;
 function toBottom(){
@@ -5124,6 +5157,7 @@ document.getElementById('bkOut').addEventListener('click',bkExport);
   var migrated=MealProducts.migrate(DB), changed=migrated.changed;
   if(changed) DB=migrated.db;
   rebuildLib();
+  chatRestore();                      // переписка чата до перезагрузки страницы
   if(!migrated.readOnly&&MealProducts.snapshotItems(DB,FOODS)) changed=true;
   if(window.MealAppLinks) MealAppLinks.start();
   erSportRead();
