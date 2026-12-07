@@ -5138,6 +5138,31 @@ S += [
     dict(id="Сф24", clock=D, mode="rec", msgs=["гречка без глютена"], want=[("гречк", None)]),
 ]
 
+# 07.12.2026 · диктовки в копии Amurio: «часть» грудки, «соус ткемали», «удали свой соус»
+S += [
+    dict(id="Ам1", clock=D, mode="rec", msgs=["Запиши ещё одну часть куриной грудки."], want=[("грудк", 100)]),
+    dict(id="Ам2", clock=D, mode="rec", msgs=["одну часть курицы"], want=[("курицы", 100)]),
+    dict(id="Ам3", clock=D, mode="rec", msgs=["съел часть куриной грудки"], want=[("Куриное филе грудки", 100)]),
+    dict(id="Ам4", clock=D, mode="rec", msgs=["соус ткемали"], want=[("Асыдзбал", 40)]),
+    dict(id="Ам5", clock=D, mode="rec", msgs=["ткемали соус"], want=[("Асыдзбал", 40)]),
+    dict(id="Ам6", clock=D, mode="rec", msgs=["соус аджика"], want=[("Аджика", 18)]),
+    dict(id="Ам7", clock=D, mode="rec", msgs=["соус ацетбал 30 г"], want=[("Асыдзбал", 30)]),
+    dict(id="Ам8", clock=D, mode="none", msgs=["соевый соус", "А ты можешь удалить свой соус соевый?"], reply="Удалил"),
+    dict(id="Ам9", clock=D, mode="rec", msgs=["соус терияки"], want=[("терияки", 30)]),
+]
+
+# Три ошибки правил из копии Amurio (07.12.2026, «да» Астамура): «всего» у одного продукта, «съел на три четверти», орехи со сгущёнкой
+S += [
+    dict(id="Вс01", clock=D, mode="rec", eaten=True, msgs=["рис 120 г, всего 170 г"], want=[("рис", 170)]),
+    dict(id="Вс02", clock=D, mode="rec", eaten=True, msgs=["рис 120 г рису было 170 г всего"], want=[("рис", 170)]),
+    dict(id="Вс03", clock=D, mode="rec", eaten=True, msgs=["рис 200 г, всего 150 г"], want=[("рис", 150)]),
+    dict(id="Вс04", clock=D, mode="rec", eaten=True, msgs=["рис 200 г рис съел на три четверти"], want=[("рис", 150)]),
+    dict(id="Вс05", clock=D, mode="rec", eaten=True, msgs=["рис 200 г съел на четверть"], want=[("рис", 50)]),
+    dict(id="Вс06", clock=D, mode="rec", eaten=True, msgs=["орехи со сгущённым молоком"], want=[("орешки с вар", 20)]),
+    dict(id="Вс07", clock=D, mode="rec", eaten=True, msgs=["орехи со сгущёнкой 2 штуки"], want=[("орешки с вар", 40)]),
+    dict(id="Вс08", clock=D, mode="rec", eaten=True, msgs=["орешки со сгущенкой"], want=[("орешки с вар", 20)]),
+]
+
 # Ожидания этого набора относятся к каталогу без ранее заведённых продуктов и личных мер.
 for scenario in S[fresh_catalog_start:]:
     scenario["fresh_catalog"] = True
