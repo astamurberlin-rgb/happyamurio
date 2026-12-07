@@ -2,7 +2,7 @@
  "report": {
   "strings": 5730,
   "translated": 5906,
-  "with_issues": 94,
+  "with_issues": 97,
   "issue_kinds": [
    [
     "too long",
@@ -14,6 +14,18 @@
    ],
    [
     "glossary says “Balance”",
+    1
+   ],
+   [
+    "glossary says “Entrenamientos”",
+    1
+   ],
+   [
+    "glossary says “Einstellungen”",
+    1
+   ],
+   [
+    "glossary says “Sammlungen”",
     1
    ],
    [
@@ -210,6 +222,9 @@
    "de: glossary says “Bilanz”",
    "es: glossary says “Balance”"
   ],
+  "common.trenirovki": [
+   "es: glossary says “Entrenamientos”"
+  ],
   "common.szhech": [
    "de: too long (13 chars vs 5 in Russian) — shorten"
   ],
@@ -218,6 +233,9 @@
   ],
   "common.voyti": [
    "es: too long (14 chars vs 5 in Russian) — shorten"
+  ],
+  "common.nastroyki": [
+   "de: glossary says “Einstellungen”"
   ],
   "day.utrom": [
    "en: too long (14 chars vs 5 in Russian) — shorten",
@@ -367,6 +385,9 @@
    "en: too long (11 chars vs 4 in Russian) — shorten",
    "de: too long (11 chars vs 4 in Russian) — shorten",
    "es: too long (11 chars vs 4 in Russian) — shorten"
+  ],
+  "meal.sborniki": [
+   "de: glossary says “Sammlungen”"
   ],
   "meal.chto_sel": [
    "de: too long (20 chars vs 8 in Russian) — shorten",

@@ -479,7 +479,7 @@ common.zhiry,проверено,Жиры,Fat,Fett,Grasas
 common.uglevody,проверено,Углеводы,Carbs,Kohlenhydrate,Carbohidratos
 common.kletchatka,проверено,Клетчатка,Fiber,Ballaststoffe,Fibra
 common.pokoy,проверено,Покой,Resting,Ruhe,Reposo
-common.trenirovki,посмотреть,Тренировки,Workouts,Trainings,Entrenamientos
+common.trenirovki,посмотреть,Тренировки,Workouts,Trainings,Entrenos
 common.shagi,проверено,Шаги,Steps,Schritte,Pasos
 common.vremya,проверено,Время,Time,Zeit,Tiempo
 common.min,проверено,мин,min,min,min
@@ -608,7 +608,7 @@ day.frazy_razbirayutsya_na_ustroystve_otmetk,проверено,Фразы ра�
 common.voydi_chtoby_zapisyvat,проверено,"Войди, чтобы записывать",Sign in to log,Zum Eintragen anmelden,Inicia sesión para anotar
 common.voyti,посмотреть,Войти,Sign in,Anmelden,Iniciar sesión
 common.den,проверено,День,Day,Tag,Día
-common.nastroyki,посмотреть,Настройки,Settings,Einstellungen,Ajustes
+common.nastroyki,посмотреть,Настройки,Settings,Optionen,Ajustes
 day.zagruzit_otchety,проверено,Загрузить отчёты,Upload reports,Berichte hochladen,Subir informes
 day.vybrat_fayly,проверено,Выбрать файлы,Select files,Dateien auswählen,Seleccionar archivos
 day.cronometer_sleep_cycle_ekrannoe_vremya,проверено,"Cronometer, Sleep Cycle, Экранное время — PDF или скриншоты, можно несколько сразу.","Cronometer, Sleep Cycle, Screen Time — PDFs or screenshots, several at once.","Cronometer, Sleep Cycle, Bildschirmzeit – PDF oder Screenshots, auch mehrere auf einmal.","Cronometer, Sleep Cycle, Tiempo de uso: PDF o capturas, varios a la vez."
@@ -2926,7 +2926,7 @@ meal.blyuda_kataloga_zagruzhayutsya,проверено,Блюда каталог
 meal.produkty_etogo_kataloga_dostupny_v,проверено,"Продукты этого каталога доступны в обычном поиске при добавлении еды. Подключение каталога — в настройках, раздел «Каталоги».","Foods from this catalog are available in the regular search when you add food. Turn the catalog on in Settings, “Catalogs” section.","Lebensmittel aus diesem Katalog findest du in der normalen Suche beim Hinzufügen von Essen. Katalog aktivieren: Einstellungen, Bereich „Kataloge“.","Los alimentos de este catálogo están en la búsqueda normal al añadir comida. El catálogo se activa en Ajustes, sección «Catálogos»."
 meal.kukhnya_vklyuchaetsya_v_poisk_vmeste,проверено,Кухня включается в поиск вместе с каталогом Happy Meal. Отдельного переключателя нет.,This cuisine is included in search together with the Happy Meal catalog. There's no separate switch.,Die Küche ist zusammen mit dem Happy-Meal-Katalog in der Suche. Einen eigenen Schalter gibt es nicht.,La cocina se incluye en la búsqueda junto con el catálogo de Happy Meal. No tiene interruptor propio.
 meal.poisk_po_vsem_katalogam_i,проверено,Поиск по всем каталогам и моим записям,Search all catalogs and your entries,Alle Kataloge und eigene Einträge durchsuchen,Buscar en todos los catálogos y tus entradas
-meal.sborniki,посмотреть,Сборники,Collections,Sammlungen,Colecciones
+meal.sborniki,посмотреть,Сборники,Collections,Sammlung,Colecciones
 meal.na_100_g_5,проверено,на 100 г,per 100 g,pro 100 g,por 100 g
 meal.podelitsya,проверено,{SHARE} Поделиться,{SHARE} Share,{SHARE} Teilen,{SHARE} Compartir
 meal.sostav_na_100_g_2,проверено,Состав на 100 г,Nutrients per 100 g,Nährwerte pro 100 g,Composición por 100 g

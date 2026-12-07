@@ -124,6 +124,48 @@
   "fix": "de: glossary says “Bilanz”; es: glossary says “Balance”"
  },
  {
+  "key": "common.trenirovki",
+  "ru": "Тренировки",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "day-62/energy-widget.js:135",
+   "day-62/index.html:3921",
+   "day-62/index.html:4085",
+   "day-62/index.html:4172",
+   "day-62/index.html:4176",
+   "day-62/index.html:4232",
+   "day-62/index.html:4321",
+   "meal-34/index.html:3373",
+   "sport-46/sport/src/app.js:35",
+   "sport-46/sport/src/app.js:49",
+   "sport-46/sport/src/energy-widget.js:153",
+   "sport-46/sport/src/planning.js:6",
+   "sport-46/sport/src/refinements.js:24",
+   "sport-46/sport/src/refinements.js:31",
+   "sport-46/sport/src/refinements.js:73"
+  ],
+  "kind": [
+   "js",
+   "button",
+   "b"
+  ],
+  "ctx": [
+   "call metricRow(), in widget",
+   "call jBars(), in woPerHTML",
+   "call jrSec(), in renderTrends"
+  ],
+  "prev": {
+   "en": "Workouts",
+   "de": "Trainings",
+   "es": "Entrenos"
+  },
+  "fix": "es: glossary says “Entrenamientos”"
+ },
+ {
   "key": "common.szhech",
   "ru": "Сжечь",
   "apps": [
@@ -212,6 +254,28 @@
    "es": "Iniciar sesión"
   },
   "fix": "es: too long (14 chars vs 5 in Russian) — shorten"
+ },
+ {
+  "key": "common.nastroyki",
+  "ru": "Настройки",
+  "apps": [
+   "day",
+   "meal"
+  ],
+  "where": [
+   "day-62/index.html:1736",
+   "meal-34/index.html:2187"
+  ],
+  "kind": [
+   "span"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "Settings",
+   "de": "Optionen",
+   "es": "Ajustes"
+  },
+  "fix": "de: glossary says “Einstellungen”"
  },
  {
   "key": "day.utrom",
@@ -1301,6 +1365,28 @@
    "es": "Suplementos"
   },
   "fix": "en: too long (11 chars vs 4 in Russian) — shorten; de: too long (11 chars vs 4 in Russian) — shorten; es: too long (11 chars vs 4 in Russian) — shorten"
+ },
+ {
+  "key": "meal.sborniki",
+  "ru": "Сборники",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/collections.js:157"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set dock.textContent, in mount"
+  ],
+  "prev": {
+   "en": "Collections",
+   "de": "Sammlung",
+   "es": "Colecciones"
+  },
+  "fix": "de: glossary says “Sammlungen”"
  },
  {
   "key": "meal.chto_sel",

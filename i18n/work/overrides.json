@@ -37,8 +37,8 @@
  },
  "common.nastroyki": {
   "ru": "Настройки",
-  "de": "Einstellungen",
-  "why": "Проверка Миши 08.12.2026, принято"
+  "de": "Optionen",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026); возвращено 08.12 после проверки Миши"
  },
  "day.svyazi": {
   "ru": "Связи",
@@ -47,8 +47,8 @@
  },
  "meal.sborniki": {
   "ru": "Сборники",
-  "de": "Sammlungen",
-  "why": "Проверка Миши 08.12.2026, принято"
+  "de": "Sammlung",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026); возвращено 08.12 после проверки Миши"
  },
  "common.ne_ukazan_2": {
   "ru": "Не указан",
@@ -57,8 +57,8 @@
  },
  "common.trenirovki": {
   "ru": "Тренировки",
-  "es": "Entrenamientos",
-  "why": "Проверка Миши 08.12.2026, принято"
+  "es": "Entrenos",
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026); возвращено 08.12 после проверки Миши"
  },
  "common.regulyarnost_trenirovok": {
   "de": "Trainingsrhythmus",
