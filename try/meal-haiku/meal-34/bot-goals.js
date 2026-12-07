@@ -44,17 +44,38 @@ var MealBotGoals=(function(){
     var v=ns[ns.length-1]; if(v>1&&v<2.6) v=Math.round(v*100);
     return v;
   }
+  /* порядковые словами («двадцать четвёртое мая», «восемьдесят шестого года») → количественные: словарь goal_setup.ordinals */
+  function ordinals(t){
+    var O=G().ordinals||{}, E=G().ordinal_endings||[];
+    return t.replace(/[а-я]+/g,function(w){ for(var k in O){ if(w.indexOf(k)===0&&E.indexOf(w.slice(k.length))>=0) return O[k] } return w });
+  }
+  /* «24 мая 1986, нет, 25 мая» — берётся поправка; чего в ней нет (год), — из первой даты (07.12.2026) */
+  var FULL='Нужна полная дата: день, месяц и год. Например: 24.05.1986.';
   function parseDate(text){
-    var t=String(text||'').toLowerCase().replace(/ё/g,'е'), y,m,d,mm;
+    var t=String(text||'').toLowerCase().replace(/ё/g,'е'), parts=t.split(/(?:^|[\s,.;])(?:нет|ой|точнее|вернее|то есть)(?=[\s,.;!]|$)/).map(function(x){ return x.replace(/^[\s,.;!]+|[\s,.;!]+$/g,'') }).filter(Boolean);
+    if(parts.length>1){
+      var last=parts[parts.length-1], first=dateOne(parts.slice(0,-1).join(' ')), r=dateOne(last);
+      if(first&&first.birthday&&(!r||r.error)){ var yr=first.birthday.slice(0,4); if(!/\d{4}|\d{2}\s*$/.test(last.replace(/\d{1,2}\s*[.\/,-]\s*\d{1,2}\s*$/,''))) r=dateOne(last+' '+yr) }
+      if(r) return r;
+      return first;
+    }
+    return dateOne(t);
+  }
+  function dateOne(text){
+    var t=ordinals(String(text||'').toLowerCase().replace(/ё/g,'е')).replace(/(\d+)-?(?:го|ого|ое|е|м|й|ый)(?=[^а-я]|$)/g,'$1').replace(/(\d)\s*г\.?(?=\s|$)/g,'$1'), y,m,d,mm;
     if((mm=t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/))){ y=+mm[1]; m=+mm[2]; d=+mm[3] }
-    else if((mm=t.match(/(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{2,4})/))){ d=+mm[1]; m=+mm[2]; y=+mm[3] }
+    else if((mm=t.match(/(?:^|[^\d])(\d{1,2})\s*[.\/,\s-]\s*(\d{1,2})\s*[.\/,\s-]\s*(\d{4}|\d{2})(?!\d)/))){ d=+mm[1]; m=+mm[2]; y=+mm[3] }
+    else if((mm=t.match(/(?:^|[^\d])(\d{2})(\d{2})(\d{4}|\d{2})(?!\d)/))&&!/\d{4}/.test(t.replace(mm[0],''))){ d=+mm[1]; m=+mm[2]; y=+mm[3] }   // «24051986»
     else {
       var ws=M.words(t), MS=G().months||{}, mi=-1;
       ws.forEach(function(w,i){ Object.keys(MS).forEach(function(k){ if(mi<0&&(/\*$/.test(k)?w.indexOf(k.slice(0,-1))===0:w===k)){ mi=i; m=MS[k] } }) });
-      if(mi<0) return null;
+      if(mi<0){
+        if(/^\D*(\d{4}|в\s+\d{2})\D*$/.test(t)&&!/лет|год/.test(t.replace(/года?\s*$/,''))||/^\s*\d{2}\s*года?\s*$/.test(t)||/^\s*\d{1,2}\s*[.\/]\s*\d{1,2}\s*$/.test(t)) return {error:FULL};   // «1986», «в 86», «24.05»
+        return null;
+      }
       var before=M.numbers(ws.slice(0,mi).join(' ')), after=M.numbers(ws.slice(mi+1).join(' '));
       d=before[before.length-1]; y=after[0];
-      if(d==null||y==null) return {error:'Не разобрал дату. Скажи числами, например 15.05.1990.'};
+      if(d==null||y==null) return {error:FULL};
     }
     if(y<100){ var cy=new Date().getFullYear()%100; y+=y>cy?1900:2000 }
     var dt=new Date(Date.UTC(y,m-1,d));
@@ -126,18 +147,21 @@ var MealBotGoals=(function(){
       {key:'birthday',numeric:true,label:'Дата рождения',when:function(st){ return st.v.kind!=='manual' },
         required:'Без даты рождения не посчитать: в формуле возраст.',
         ask:function(){ return {text:'Дата рождения?',hint:'Например: 15.05.1990 или «15 мая 1990».'} },
+        sure:function(text){ var r=parseDate(text); return !!(r&&r.birthday) },
         parse:function(text,st){ var r=parseDate(text); if(r){
             if(r.birthday||r.minor!==undefined) st.enteredMinor=!!r.minor;
             var warning=r.minor&&minorGoalText(st);
             return warning?Object.assign({},r,{error:esc(warning)}):r;
           }
-          var ws=M.words(text); if(M.numbers(text).length&&ws.some(function(w){ return (G().age_words||[]).indexOf(w)>=0 })||/^\d{1,2}$/.test(String(text).trim()))
+          var ws=M.words(text); if(M.numbers(text).length&&ws.some(function(w){ return (G().age_words||[]).indexOf(w)>=0 })||/^(мне\s+)?\d{1,2}$/i.test(String(text).trim()))
             return {error:'Нужна дата рождения, а не возраст: так расчёт не устареет через год. Например: 15.05.1990.'};
           return null }},
       {key:'height',numeric:true,label:'Рост',when:function(st){ return st.v.kind!=='manual' },
+        required:'Без роста не посчитать: он в формуле.',
         ask:function(){ return {text:'Рост в сантиметрах?',hint:'Например: 175 или «метр семьдесят пять».'} },
         parse:function(text){ var h=parseHeight(text); if(h==null) return null; return h>=100&&h<=250?{height:Math.round(h*10)/10}:{error:'Не похоже на рост. Скажи в сантиметрах, например 175.'} }},
       {key:'weight',numeric:true,label:'Вес сейчас',when:function(st){ return st.v.kind!=='manual' },
+        required:'Без веса не посчитать: он в формуле. Можно примерно.',
         ask:function(){ return {text:'Сколько весишь сейчас, кг?',hint:'Например: 82 или 82,5.'} },
         parse:function(text){ var ns=M.numbers(text); if(!ns.length) return null; var v=ns[ns.length-1]; return v>=30&&v<=300?{weight:Math.round(v*10)/10}:{error:'Не похоже на вес. Скажи в килограммах, например 82.'} }},
       {key:'target',numeric:true,label:'Желаемый вес',optional:true,when:function(st){ return st.v.kind==='loss'||st.v.kind==='gain' },
@@ -173,6 +197,24 @@ var MealBotGoals=(function(){
       var data=(v.sex==='male'?'Мужской':'Женский')+', '+r.age+' '+years(r.age)+', рост '+n1(v.height)+' см, вес '+n1(v.weight)+' кг'+(st.src.weight==='known'&&st.weightDate?' (замер '+st.weightDate.slice(8,10)+'.'+st.weightDate.slice(5,7)+')':'')+', '+actLabel(v.activity)+'.';
       return {text:p('Твоя норма — <b>'+n0(g.calories)+' ккал</b> в день.')+macros(g)+
         '<p class="mlHint">'+esc(goalLine+calcLine+data)+(src.length?' '+esc(cap(src.join(', '))+' — из профиля.'):'')+'</p>'+now+p('Сохранить?')};
+    },
+    /* несколько ответов одной фразой (07.12.2026): части по запятым и перед «рост», «вес», «родился»;
+       каждое поле — только по явному признаку, чтобы не принять число не за то */
+    multi:function(text,st){
+      var g=G(), out={}, t=String(text||'').toLowerCase().replace(/ё/g,'е');
+      var parts=t.replace(/\s+(?=(рост|вес|вешу|родил\S*|дата рождения|день рождения)(\s|$))/g,', ').split(/\s*[,;]\s*(?!\d)/).filter(Boolean);
+      if(parts.length<2) return out;
+      parts.forEach(function(x){
+        var ws=M.words(x);
+        if(out.sex===undefined){ var xs=ws.length===1?x:ws.filter(function(w){ return !/^(м|ж|он|она)$/.test(w) }).join(' '), sx=xs&&M.pick(xs,g.sex); if(sx) out.sex=sx }   // «м» в «1,80 м» — не пол
+        if(out.birthday===undefined){ var r=dateOne(x); if(r&&r.birthday) { out.birthday=r.birthday; return } }
+        if(out.height===undefined&&/рост|см|сантиметр|метр/.test(x)){ var h=parseHeight(x); if(h>=100&&h<=250){ out.height=Math.round(h*10)/10; return } }
+        if(out.weight===undefined&&/вес|вешу|кг|кило/.test(x)&&!/(^|\s)до\s/.test(x)){ var w=lastNum(x,30,300); if(w!=null){ out.weight=Math.round(w*10)/10; return } }
+        if(out.target===undefined&&/(^|\s)до\s/.test(x)&&(st.v.kind==='loss'||st.v.kind==='gain')){ var tg=targetIn(x); if(tg){ out.target=tg; return } }
+        if(out.activity===undefined&&!/\d/.test(x)){ var a=M.pick(x,g.activity); if(a) out.activity=a }
+      });
+      if(st.v.kind==='manual'){ delete out.sex; delete out.birthday; delete out.height; delete out.activity }
+      return out;
     },
     any:function(text,st){
       var g=G(); if(M.find(text,g.manual)) return {set:{kind:'manual'},say:'Хорошо, калории задашь вручную.'};
