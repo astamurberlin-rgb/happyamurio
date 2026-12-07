@@ -3,8 +3,10 @@
 .dc-screen,.dc-rules-screen{padding-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom))}
 .dc-screen>.grip,.dc-rules-screen>.grip{flex:none}
 .dc-screen>.top{min-height:var(--happy-size-chat-control)}
-.dc-tools{margin-bottom:var(--happy-space-16)}
-.dc-screen .dc-clear,.dc-screen .dc-rules{min-height:var(--happy-size-chat-control);padding-inline:var(--happy-space-16);font-size:var(--happy-type-button-size)}
+.dc-screen .dc-clear{min-height:var(--happy-size-chat-control);padding-inline:var(--happy-space-16);font-size:var(--happy-type-button-size)}
+/* «i» рядом с «Чат дня» открывает «Правила бота»: видимый кружок 28 px, нажимать можно на 44 px (Астамур, 07.12.2026). */
+.dc-screen .dc-rules{margin-right:auto;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);flex:none;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--happy-ink);cursor:pointer}
+.dc-screen .dc-rules::after{content:'i';display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:thin solid var(--happy-line);background:var(--happy-glass);font:italic 600 16px/1 Georgia,serif}
 .dc-clear[hidden]{display:none}
 .dc-rules-screen p{font-size:var(--happy-type-chat-message-size);line-height:var(--happy-type-chat-message-line)}
 .dc-thread{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;flex-direction:column;gap:var(--happy-space-chat-messages);padding-bottom:var(--happy-space-12);overscroll-behavior:contain}

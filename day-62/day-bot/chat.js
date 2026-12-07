@@ -2889,7 +2889,8 @@
     else if(document.querySelector('[data-screen="day-chat-rules"].on'))go('day-chat');
   });
   const homeLine=document.createElement('p');homeLine.className='dc-home';homeLine.hidden=true;
-  const tools=chat.querySelector('.dc-tools');if(tools?.after)tools.after(homeLine);
+  // Строку «Правила бота» под заголовком заменил кружок «i» в заголовке (Астамур, 07.12.2026).
+  const head=chat.querySelector('header.top');if(head?.after)head.after(homeLine);
   function from(context){
     home=context&&context.date?{date:context.date,key:context.key||null}:null;
     if(home){
