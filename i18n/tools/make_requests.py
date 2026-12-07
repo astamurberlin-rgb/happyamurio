@@ -156,6 +156,25 @@ if __name__ == "__main__":
         write(f"{WORK}/{stage}.requests.jsonl", reqs)
         json.dump({s["key"]: [s["_req"], s["_id"]] for s in todo}, open(f"{WORK}/{stage}.map.json", "w"), ensure_ascii=False)
         print("новых строк", len(todo))
+    elif what == "retr":
+        # перевод заново по словарю (07.12.2026): все строки, нынешний перевод — как память переводов (prev)
+        stage = sys.argv[2]
+        cur = {l: json.load(open(f"i18n/{l}.json", encoding="utf-8")) for l in ("en", "de", "es")}
+        todo = []
+        for s in strings:
+            x = dict(s)
+            if s["key"] in cur["en"]:
+                x["prev"] = {l: cur[l].get(s["key"], "") for l in ("en", "de", "es")}
+            todo.append(x)
+        extra = ("Re-translate every string so that it follows the glossary and the rules strictly. prev is the current "
+                 "translation (translation memory, may be absent for new strings). Keep prev word for word when it is "
+                 "correct, natural, short and uses the glossary terms; change it only when a glossary term, a rule, "
+                 "the meaning or naturalness requires it. Same Russian term in different strings → same target term. "
+                 "In note write in a few words what you changed and why; leave note empty if prev is kept as is.\n")
+        reqs = make(sorted(todo, key=order_key), "r", extra, max_items=50, max_chars=3200, reserve=12000)
+        write(f"{WORK}/{stage}.requests.jsonl", reqs)
+        json.dump({s["key"]: [s["_req"], s["_id"]] for s in todo}, open(f"{WORK}/{stage}.map.json", "w"), ensure_ascii=False)
+        print("строк", len(todo), "запросов", len(reqs))
     elif what == "fix":
         todo = json.load(open(f"{WORK}/fix.todo.json", encoding="utf-8"))  # [{key, ru, where…, fix}]
         stage = sys.argv[2] if len(sys.argv) > 2 else "fix"
