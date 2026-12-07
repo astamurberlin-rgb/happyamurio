@@ -45,6 +45,14 @@ def names():
         d2, s2 = results(retry)
         stops = {k: v for k, v in stops.items() if k not in cut}
         data.update(d2); stops.update(s2)
+    retry2 = f"{OUT}/db-names-review/db-names-retry2.results.jsonl"
+    if os.path.exists(retry2):   # третий проход: пачки по 20
+        cut = {k for k, v in stops.items() if v != "end_turn"}
+        mp = {k: v for k, v in mp.items() if k.split(":")[0] not in cut}
+        mp.update(json.load(open(f"{OUT}/db-names-review/map-retry2.json", encoding="utf-8")))
+        d3, s3 = results(retry2)
+        stops = {k: v for k, v in stops.items() if k not in cut}
+        data.update(d3); stops.update(s3)
     files = {f.split(".")[0]: json.load(open(f"{OUT}/db-names/{f}", encoding="utf-8"))
              for f in os.listdir(f"{OUT}/db-names") if f.endswith(".names.json")}
     status = {c: {} for c in files}
@@ -82,7 +90,8 @@ def names():
     return {"items": len(mp), "status": cnt, "by_cat": by_cat, "changes": len(rows), "applied": applied,
             "cut": sum(1 for v in stops.values() if v != "end_turn"), "requests": len(stops),
             "usd": cost(f"{OUT}/db-names-review/db-names-review.results.jsonl", "claude-fable-5-2")
-                   + (cost(retry, "claude-fable-5-2") if os.path.exists(retry) else 0)}
+                   + (cost(retry, "claude-fable-5-2") if os.path.exists(retry) else 0)
+                   + (cost(retry2, "claude-fable-5-2") if os.path.exists(retry2) else 0)}
 
 
 def measures():

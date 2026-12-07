@@ -5203,60 +5203,60 @@
    "es": "Vacuno, pecho, mitad gruesa, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocinado, estofado"
   },
   "usda:170612": {
-   "de": "Rind, Brust, ganz, nur magerer Anteil, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, geschmort",
-   "es": "Ternera, pecho, entero, solo parte magra, grasa recortada a 0\", todas las calidades, cocido, estofado"
+   "de": "Rind, Brust, ganz, nur magerer Anteil, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, geschmort",
+   "es": "Vacuno, pecho, entero, solo parte magra, grasa recortada a 0\", todas las calidades, cocinado, estofado"
   },
   "usda:170613": {
-   "de": "Rind, Brust, flache Hälfte, magerer Anteil und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, geschmort",
-   "es": "Ternera, pecho, mitad plana, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocido, estofado"
+   "de": "Rind, Brust, flache Hälfte, magerer Anteil und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, geschmort",
+   "es": "Vacuno, pecho, mitad plana, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocinado, estofado"
   },
   "usda:170614": {
-   "de": "Rind, Schulter (Chuck), Schmorbraten aus dem Bug, magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Select, gekocht, geschmort",
-   "es": "Ternera, aguja (chuck), asado de paleta para estofar, parte magra y grasa, grasa recortada a 0\", calidad Select, cocido, estofado"
+   "de": "Rind, Schulter (Chuck), Schmorbraten aus dem Bug, magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Select, gegart, geschmort",
+   "es": "Vacuno, aguja (chuck), asado de paleta para estofar, parte magra y grasa, grasa recortada a 0\", calidad Select, cocinado, estofado"
   },
   "usda:170615": {
-   "de": "Rind, Schulter (Chuck), Schmorbraten aus dem Bug, nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, geschmort",
-   "es": "Ternera, aguja (chuck), asado de paleta para estofar, solo parte magra, grasa recortada a 0\", calidad Choice, cocido, estofado"
+   "de": "Rind, Schulter (Chuck), Schmorbraten aus dem Bug, nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Choice, gegart, geschmort",
+   "es": "Vacuno, aguja (chuck), asado de paleta para estofar, solo parte magra, grasa recortada a 0\", calidad Choice, cocinado, estofado"
   },
   "usda:170616": {
-   "de": "Rind, Schulter (Chuck), Schmorbraten aus dem Bug, nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Select, gekocht, geschmort",
-   "es": "Ternera, aguja (chuck), asado de paleta para estofar, solo parte magra, grasa recortada a 0\", calidad Select, cocido, estofado"
+   "de": "Rind, Schulter (Chuck), Schmorbraten aus dem Bug, nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Select, gegart, geschmort",
+   "es": "Vacuno, aguja (chuck), asado de paleta para estofar, solo parte magra, grasa recortada a 0\", calidad Select, cocinado, estofado"
   },
   "usda:170617": {
-   "de": "Rind, Schulter (Chuck), Schaufelbraten, magerer Anteil und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, geschmort",
-   "es": "Ternera, aguja (chuck), asado de paletilla, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocido, estofado"
+   "de": "Rind, Schulter (Chuck), Schaufelbraten, magerer Anteil und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, geschmort",
+   "es": "Vacuno, aguja (chuck), asado de paletilla, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocinado, estofado"
   },
   "usda:170618": {
-   "de": "Rind, Schulter (Chuck), Schmorbraten unter der Schaufel, ohne Knochen, magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, geschmort",
-   "es": "Ternera, aguja (chuck), asado bajo la paletilla para estofar, sin hueso, parte magra y grasa, grasa recortada a 0\", calidad Choice, cocido, estofado"
+   "de": "Rind, Schulter (Chuck), Schmorbraten unter der Schaufel, ohne Knochen, magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Choice, gegart, geschmort",
+   "es": "Vacuno, aguja (chuck), asado bajo la paletilla para estofar, sin hueso, parte magra y grasa, grasa recortada a 0\", calidad Choice, cocinado, estofado"
   },
   "usda:170619": {
-   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, gebraten",
-   "es": "Ternera, costillar, extremo grueso (costillas 6-9), parte magra y grasa, grasa recortada a 0\", calidad Choice, cocido, asado"
+   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Choice, gegart, gebraten",
+   "es": "Vacuno, costillar, extremo grueso (costillas 6-9), parte magra y grasa, grasa recortada a 0\", calidad Choice, cocinado, asado"
   },
   "usda:170620": {
-   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gebraten",
-   "es": "Ternera, costillar, extremo grueso (costillas 6-9), parte magra y grasa, grasa recortada a 0\", calidad Select, cocido, asado"
+   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Select, gegart, gebraten",
+   "es": "Vacuno, costillar, extremo grueso (costillas 6-9), parte magra y grasa, grasa recortada a 0\", calidad Select, cocinado, asado"
   },
   "usda:170621": {
-   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), nur magerer Anteil, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, gebraten",
-   "es": "Ternera, costillar, extremo grueso (costillas 6-9), solo parte magra, grasa recortada a 0\", todas las calidades, cocido, asado"
+   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), nur magerer Anteil, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, gebraten",
+   "es": "Vacuno, costillar, extremo grueso (costillas 6-9), solo parte magra, grasa recortada a 0\", todas las calidades, cocinado, asado"
   },
   "usda:170622": {
-   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, gebraten",
-   "es": "Ternera, costillar, extremo grueso (costillas 6-9), solo parte magra, grasa recortada a 0\", calidad Choice, cocido, asado"
+   "de": "Rind, Hochrippe, dickes Ende (Rippen 6–9), nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Choice, gegart, gebraten",
+   "es": "Vacuno, costillar, extremo grueso (costillas 6-9), solo parte magra, grasa recortada a 0\", calidad Choice, cocinado, asado"
   },
   "usda:170623": {
-   "de": "Rind, Hochrippe, dünnes Ende (Rippen 10–12), nur magerer Anteil, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, gegrillt",
-   "es": "Ternera, costillar, extremo fino (costillas 10-12), solo parte magra, grasa recortada a 0\", todas las calidades, cocido, a la parrilla"
+   "de": "Rind, Hochrippe, dünnes Ende (Rippen 10–12), nur magerer Anteil, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gegart, gegrillt",
+   "es": "Vacuno, costillar, extremo fino (costillas 10-12), solo parte magra, grasa recortada a 0\", todas las calidades, cocinado, a la parrilla"
   },
   "usda:170624": {
-   "de": "Rind, Hochrippe, dünnes Ende (Rippen 10–12), nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, gegrillt",
-   "es": "Ternera, costillar, extremo fino (costillas 10-12), solo parte magra, grasa recortada a 0\", calidad Choice, cocido, a la parrilla"
+   "de": "Rind, Hochrippe, dünnes Ende (Rippen 10–12), nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Choice, gegart, gegrillt",
+   "es": "Vacuno, costillar, extremo fino (costillas 10-12), solo parte magra, grasa recortada a 0\", calidad Choice, cocinado, a la parrilla"
   },
   "usda:170625": {
-   "de": "Rind, Hochrippe, dünnes Ende (Rippen 10–12), nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gegrillt",
-   "es": "Ternera, costillar, extremo fino (costillas 10-12), solo parte magra, grasa recortada a 0\", calidad Select, cocido, a la parrilla"
+   "de": "Rind, Hochrippe, dünnes Ende (Rippen 10–12), nur magerer Anteil, Fett vollständig entfernt (0\"), Qualität Select, gegart, gegrillt",
+   "es": "Vacuno, costillar, extremo fino (costillas 10-12), solo parte magra, grasa recortada a 0\", calidad Select, cocinado, a la parrilla"
   },
   "usda:170626": {
    "de": "Rind, Keule, Unterschale, Steak, magerer Anteil und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, geschmort",
@@ -5308,11 +5308,11 @@
   },
   "usda:170638": {
    "de": "Rind, Keule, Oberschale, magerer Anteil und Fett, Fett vollständig entfernt (0\"), alle Qualitätsstufen, gekocht, geschmort",
-   "es": "Ternera, pierna (round), tapa, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocido, estofado"
+   "es": "Ternera, pierna (round), tapa, parte magra y grasa, grasa recortada a 0\", todas las calidades, cocida, estofada"
   },
   "usda:170639": {
    "de": "Rind, Keule, Oberschale, magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Choice, gekocht, geschmort",
-   "es": "Ternera, pierna (round), tapa, parte magra y grasa, grasa recortada a 0\", calidad Choice, cocido, estofado"
+   "es": "Ternera, pierna (round), tapa, parte magra y grasa, grasa recortada a 0\", calidad Choice, cocida, estofada"
   },
   "usda:170640": {
    "de": "Rind, Lende, Filetsteak, ohne Knochen, magerer Anteil und Fett, Fett vollständig entfernt (0\"), Qualität Select, gekocht, gegrillt",
@@ -5380,10 +5380,10 @@
   },
   "usda:170656": {
    "de": "Süßwaren, Zuckermandeln",
-   "es": "Golosinas, peladillas (almendras garrapiñadas con azúcar)"
+   "es": "Golosinas, peladillas (almendras confitadas)"
   },
   "usda:170657": {
-   "de": "Kakao, Trockenpulver, stark entölt nicht, fettreich oder Frühstückskakao, alkalisiert",
+   "de": "Kakao, Trockenpulver, fettreich oder Frühstückskakao, alkalisiert",
    "es": "Cacao, polvo seco, alto en grasa o de desayuno, alcalinizado"
   },
   "usda:170658": {
@@ -5415,8 +5415,8 @@
    "es": "Helados, BREYERS, sin azúcar añadido, vainilla, chocolate y fresa"
   },
   "usda:170665": {
-   "de": "Eisspezialitäten, KLONDIKE, SLIM-A-BEAR, Schokoladenhörnchen",
-   "es": "Novedades congeladas, KLONDIKE, SLIM-A-BEAR, cucurucho de chocolate"
+   "de": "Eisspezialitäten, KLONDIKE, SLIM-A-BEAR, Schoko-Eishörnchen",
+   "es": "Postres helados, KLONDIKE, SLIM-A-BEAR, cucurucho de chocolate"
   },
   "usda:170666": {
    "de": "Eisspezialitäten, KLONDIKE, SLIM-A-BEAR, Vanille-Sandwich",

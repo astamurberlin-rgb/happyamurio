@@ -5843,7 +5843,7 @@
    "es": "Tirabeques, vainas inmaduras, cocidos"
   },
   "mext:06022": {
-   "de": "Zuckerschoten (Snap), unreife Hülsen, frisch",
+   "de": "Knackerbsen, unreife Hülsen, frisch",
    "es": "Guisantes snap, vainas inmaduras, frescos"
   },
   "mext:06027": {
@@ -5855,7 +5855,7 @@
    "es": "Osaka shirona, hojas, cocida"
   },
   "mext:06029": {
-   "de": "Osaka-Shirona, salzeingelegt",
+   "de": "Osaka-Shirona, in Salz eingelegt",
    "es": "Osaka shirona, encurtida en sal"
   },
   "mext:06030": {
@@ -5883,15 +5883,15 @@
    "es": "Nabo, raíz, sin piel, cocido"
   },
   "mext:06040": {
-   "de": "Speiserübe, eingelegt, salzeingelegt, Blätter",
+   "de": "Speiserübe, in Salz eingelegt, Blätter",
    "es": "Nabo, encurtidos, en sal, hojas"
   },
   "mext:06041": {
-   "de": "Speiserübe, eingelegt, salzeingelegt, Wurzel, mit Schale",
+   "de": "Speiserübe, in Salz eingelegt, Wurzel, mit Schale",
    "es": "Nabo, encurtidos, en sal, raíz, con piel"
   },
   "mext:06042": {
-   "de": "Speiserübe, eingelegt, salzeingelegt, Wurzel, ohne Schale",
+   "de": "Speiserübe, in Salz eingelegt, Wurzel, ohne Schale",
    "es": "Nabo, encurtidos, en sal, raíz, sin piel"
   },
   "mext:06043": {
@@ -5907,8 +5907,8 @@
    "es": "Nabo, encurtidos, en salvado de arroz, raíz, sin piel"
   },
   "mext:06046": {
-   "de": "Japanischer Kürbis, Frucht, frisch",
-   "es": "Calabaza japonesa, fruto, fresca"
+   "de": "Japanischer Kürbis, Frucht, roh",
+   "es": "Calabaza japonesa, fruto, cruda"
   },
   "mext:06047": {
    "de": "Japanischer Kürbis, Frucht, gekocht",
@@ -5919,15 +5919,15 @@
    "es": "Calabaza occidental, fruto, congelada"
   },
   "mext:06051": {
-   "de": "Spaghettikürbis, Frucht, frisch",
-   "es": "Calabaza espagueti, fruto, fresca"
+   "de": "Spaghettikürbis, Frucht, roh",
+   "es": "Calabaza espagueti, fruto, cruda"
   },
   "mext:06052": {
-   "de": "Senfkohl, Blätter, frisch",
-   "es": "Mostaza parda, hojas, fresca"
+   "de": "Senfkohl, Blätter, roh",
+   "es": "Mostaza parda, hojas, cruda"
   },
   "mext:06053": {
-   "de": "Senfkohl, salzeingelegt",
+   "de": "Senfkohl, in Salz eingelegt",
    "es": "Mostaza parda, encurtida en sal"
   },
   "mext:06056": {
@@ -5939,8 +5939,8 @@
    "es": "Kanpyo (tiras de calabaza de peregrino), cocido"
   },
   "mext:06058": {
-   "de": "Speisechrysantheme, Blütenblätter, frisch",
-   "es": "Crisantemo comestible, pétalos, fresco"
+   "de": "Speisechrysantheme, Blütenblätter, roh",
+   "es": "Crisantemo comestible, pétalos, crudo"
   },
   "mext:06059": {
    "de": "Speisechrysantheme, Blütenblätter, gekocht",
@@ -5951,11 +5951,11 @@
    "es": "Crisantemo comestible, láminas secas de pétalos de crisantemo"
   },
   "mext:06063": {
-   "de": "Kohl Green Ball, Kopfblätter, frisch",
-   "es": "Col Green Ball, hojas del cogollo, fresca"
+   "de": "Kohl Green Ball, Kopfblätter, roh",
+   "es": "Col Green Ball, hojas del cogollo, cruda"
   },
   "mext:06066": {
-   "de": "Gurke, eingelegt, salzeingelegt",
+   "de": "Gurke, eingelegt, in Salz eingelegt",
    "es": "Pepino, encurtidos, en sal"
   },
   "mext:06067": {
@@ -5975,56 +5975,56 @@
    "es": "Pepino, encurtidos, pepinillos, tipo ácido"
   },
   "mext:06071": {
-   "de": "Gyoja-ninniku (Allermannsharnisch), Blätter, frisch",
-   "es": "Gyoja-ninniku (ajo victorial), hojas, fresco"
+   "de": "Gyoja-ninniku (Allermannsharnisch), Blätter, roh",
+   "es": "Gyoja-ninniku (ajo victorial), hojas, crudo"
   },
   "mext:06072": {
-   "de": "Mizuna, Blätter, frisch",
-   "es": "Mizuna, hojas, fresca"
+   "de": "Mizuna, Blätter, roh",
+   "es": "Mizuna, hojas, cruda"
   },
   "mext:06073": {
    "de": "Mizuna, Blätter, gekocht",
    "es": "Mizuna, hojas, cocida"
   },
   "mext:06074": {
-   "de": "Mizuna, salzeingelegt",
+   "de": "Mizuna, in Salz eingelegt",
    "es": "Mizuna, encurtida en sal"
   },
   "mext:06075": {
-   "de": "Chinesischer Sellerie, Stängel und Blätter, frisch",
-   "es": "Apio chino, tallos y hojas, fresco"
+   "de": "Chinesischer Sellerie, Stängel und Blätter, roh",
+   "es": "Apio chino, tallos y hojas, crudo"
   },
   "mext:06076": {
    "de": "Chinesischer Sellerie, Stängel und Blätter, gekocht",
    "es": "Apio chino, tallos y hojas, cocido"
   },
   "mext:06077": {
-   "de": "Brunnenkresse, Stängel und Blätter, frisch",
-   "es": "Berro, tallos y hojas, fresco"
+   "de": "Brunnenkresse, Stängel und Blätter, roh",
+   "es": "Berro, tallos y hojas, crudo"
   },
   "mext:06213": {
    "de": "Karotte, mit Schale, gekocht",
    "es": "Zanahoria, con piel, cocida"
   },
   "mext:06214": {
-   "de": "Karotte, geschält, frisch",
-   "es": "Zanahoria, pelada, fresca"
+   "de": "Karotte, geschält, roh",
+   "es": "Zanahoria, pelada, cruda"
   },
   "mext:06215": {
    "de": "Karotte, geschält, gekocht",
    "es": "Zanahoria, pelada, cocida"
   },
   "mext:06223": {
-   "de": "Knoblauch, frisch",
-   "es": "Ajo, fresco"
+   "de": "Knoblauch, roh",
+   "es": "Ajo, crudo"
   },
   "mext:06227": {
-   "de": "Frühlingszwiebel, frisch",
-   "es": "Cebolleta, fresca"
+   "de": "Frühlingszwiebel, roh",
+   "es": "Cebolleta, cruda"
   },
   "mext:06233": {
-   "de": "Chinakohl, frisch",
-   "es": "Col china, fresca"
+   "de": "Chinakohl, roh",
+   "es": "Col china, cruda"
   },
   "mext:06234": {
    "de": "Chinakohl, gekocht",
@@ -6035,28 +6035,28 @@
    "es": "Col china, kimchi"
   },
   "mext:06238": {
-   "de": "Basilikum, frisch",
-   "es": "Albahaca, fresca"
+   "de": "Basilikum, roh",
+   "es": "Albahaca, cruda"
   },
   "mext:06239": {
-   "de": "Petersilie, frisch",
-   "es": "Perejil, fresco"
+   "de": "Petersilie, roh",
+   "es": "Perejil, crudo"
   },
   "mext:06240": {
-   "de": "Radieschen, frisch",
-   "es": "Rábano, fresco"
+   "de": "Radieschen, roh",
+   "es": "Rábano, crudo"
   },
   "mext:06243": {
-   "de": "Rote Bete, frisch",
-   "es": "Remolacha, fresca"
+   "de": "Rote Bete, roh",
+   "es": "Remolacha, cruda"
   },
   "mext:06244": {
    "de": "Rote Bete, gekocht",
    "es": "Remolacha, cocida"
   },
   "mext:06245": {
-   "de": "Grüne Paprika, frisch",
-   "es": "Pimiento verde, fresco"
+   "de": "Grüne Paprika, roh",
+   "es": "Pimiento verde, crudo"
   },
   "mext:06246": {
    "de": "Grüne Paprika, in Öl gebraten",
