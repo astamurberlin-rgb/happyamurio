@@ -1437,6 +1437,33 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .mlSectionTime,input.mlSectionTime{flex:none;justify-content:center;min-width:0;height:auto;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.22);color:var(--happy-ink);font-size:14px;font-weight:600;letter-spacing:0;line-height:normal;font-variant-numeric:tabular-nums;cursor:pointer}
 .mlSectionTime svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mlSectionTime:disabled{opacity:.55}
+.mlSecSub{display:flex;align-items:center;gap:8px;margin:-16px 0 12px 2px}
+.mlSecSub>.mlTot{flex:1;min-width:0;margin:0}
+.mlSecTools{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.mlSecMenu{position:relative;flex:none}
+.mlSecMenu>summary{list-style:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.22);color:var(--happy-ink);cursor:pointer}
+.mlSecMenu>summary::-webkit-details-marker{display:none}
+.mlSecMenu>summary svg{width:20px;height:20px;fill:currentColor}
+.mlSecMenu[aria-disabled=true]>summary{opacity:.55;pointer-events:none}
+.mlSecMenu>[data-happy-menu]{position:absolute;right:0;top:calc(100% + 8px);width:260px;z-index:30}
+[data-screen="sec"]>.mlSecSub{position:relative;z-index:5}
+.mlSecTools [hidden],.mlSelBar[hidden]{display:none!important}
+.mlSecDone{min-height:44px;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600}
+.mlSelAll{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-size:14px}
+.mlSelAll button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--happy-ink);font:inherit;font-weight:600;cursor:pointer}
+.mlPickMark{flex:none;width:42px;align-self:center;margin-left:12px;display:grid;place-items:center}
+.mlPickMark i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;box-sizing:border-box}
+.mlPickMark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.mlPicking .mlItem{cursor:pointer}
+.mlPicking .mlItem[aria-checked=true]{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.7)}
+.mlPicking .mlItem[aria-checked=true] .mlPickMark i{background:#fff;border-color:#fff;color:#8a2a63}
+.mlPicking .mlItem[aria-checked=true] .mlPickMark svg{visibility:visible}
+.mlSelBar:not([hidden]){position:fixed;left:14px;right:14px;bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;gap:8px;padding:8px;border-radius:28px;background:var(--hs-sheet-bg);box-shadow:0 10px 28px rgba(0,0,0,.25)}
+.mlSelBar .happy-button{flex:1;min-height:46px}
+.mlSelBar [data-sel-act=delete]{color:#ffd0d0}
+body.mlSelOn [data-screen="sec"]{padding-bottom:170px}
+.mc-correction .mc-move-time{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-move-time .mlSectionTime{width:96px;box-sizing:border-box;text-align:center;min-height:44px;cursor:text}
 [data-screen="sec"]>.top h1{min-width:0;overflow-wrap:anywhere}
 #mealTimeDialog .askBox{max-width:360px}
 #mealTimeInput{font-size:20px;min-height:54px;font-variant-numeric:tabular-nums}
@@ -1709,9 +1736,10 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
   <div class="screen mlSheet" data-screen="sec" data-happy-kb-under>
     <div class="grip" data-grip aria-label="Закрыть"><i></i></div>
     <div class="top"><h1 id="secName">Раздел</h1><button class="datePill mlSectionTime" id="secTimeButton" aria-label="Изменить время всего приёма пищи"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.8v5.6l3.8 2.2"/></svg><b id="secTimeText">—:—</b></button></div>
-    <div class="mlTot" id="secTot"></div>
+    <div class="mlSecSub"><div class="mlTot" id="secTot"></div><span class="mlSecTools"><details class="mlSecMenu" id="secMenu"><summary aria-label="Действия с приёмом пищи"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></summary><div data-happy-menu role="menu"><button type="button" role="menuitem" data-sec-act="select">Выбрать</button><button type="button" role="menuitem" data-sec-act="time">Поменять время</button></div></details><button type="button" class="happy-button mlSecDone" id="secSelDone" hidden>Готово</button></span></div>
     <div id="secFind"></div>
     <div id="secItems"></div>
+    <div class="mlSelBar" id="secSelBar" hidden role="toolbar" aria-label="Действия с выбранными записями"><button type="button" class="happy-button" data-sel-act="delete">Удалить</button><button type="button" class="happy-button" data-sel-act="move">Перенести</button><button type="button" class="happy-button" data-sel-act="time">Время</button></div>
     <div id="mlFindS"></div>
   </div>
 
@@ -4936,16 +4964,84 @@ function renderSec(){
   var it=itemsOf(SECK),supplements=supplementRows(curDate,SECK),s=intakeSum(it,supplements),clock=intakeTime(it,supplements);
   document.getElementById('secTimeText').textContent=clock||'—:—';
   document.getElementById('secTimeButton').disabled=!it.length&&!supplements.length;
+  document.getElementById('secMenu').setAttribute('aria-disabled',String(!it.length&&!supplements.length));
   function total(k,v){return intakeText(it,supplements,k,v)}
   document.getElementById('secTot').innerHTML=it.length||supplements.length?'<span>'+intakeText(it,supplements,'kcal',s.k==null?null:Math.round(s.k))+' ккал</span><span>Б '+total('prot',s.p)+'</span><span>Ж '+total('fat',s.f)+'</span><span>У '+total('carb',s.c)+'</span>':'';
   document.getElementById('secItems').innerHTML=it.length?it.map(function(x){ return lineHTML(x,'s') }).join(''):
     '<p class="mlEmpty">Здесь пока пусто. Найди продукт в строке выше — или нажми микрофон внизу и скажи, что съел.</p>';
+  if(SECSEL&&(SECSEL.key!==SECK||SECSEL.date!==curDate||!it.length)) SECSEL=null;
+  if(SECSEL) SECSEL.ids=SECSEL.ids.filter(function(id){ return it.some(function(x){ return x.id===id }) });
+  var picking=!!SECSEL,box=document.getElementById('secItems');
+  document.body.classList.toggle('mlSelOn',picking);
+  box.classList.toggle('mlPicking',picking);
+  document.getElementById('secMenu').hidden=picking;
+  document.getElementById('secSelDone').hidden=!picking; document.getElementById('secSelBar').hidden=!picking;
+  if(picking){
+    var n=SECSEL.ids.length;
+    box.insertAdjacentHTML('afterbegin','<div class="mlSelAll"><span>Выбрано: '+n+'</span><button type="button" data-sel-all>'+(n===it.length?'Снять все':'Выбрать все')+'</button></div>');
+    box.querySelectorAll('.mlItem').forEach(function(row){
+      var on=SECSEL.ids.indexOf(row.dataset.id)>=0; row.setAttribute('role','checkbox'); row.setAttribute('aria-checked',String(on));
+      var star=row.querySelector('.mlFav'); if(star) star.outerHTML='<span class="mlPickMark" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span>';
+    });
+    document.querySelectorAll('#secSelBar button').forEach(function(b){ b.disabled=!n });
+    document.getElementById('secFind').innerHTML=''; document.getElementById('mlFindS').innerHTML=''; return;
+  }
   if(!FIND||FIND.where!=='s') FIND={where:'s',mode:'add',q:''};
   var top=FIND.mode==='add';
   document.getElementById('secFind').innerHTML=top?findHTML():'';
   document.getElementById('mlFindS').innerHTML=top?'':findHTML();
 }
 document.getElementById('secTimeButton').addEventListener('click',editSectionTime);
+/* «⋯» → «Выбрать»: отметить записи приёма и удалить, перенести или поставить время всем отмеченным (07.12.2026).
+   Добавки остаются на месте: у них своё хранилище. */
+var SECSEL=null;
+document.getElementById('secMenu').addEventListener('click',function(e){
+  var b=e.target.closest('[data-sec-act]'); if(!b) return;
+  this.open=false;
+  if(b.dataset.secAct==='time') editSectionTime();
+  if(b.dataset.secAct==='select'){ SECSEL={key:SECK,date:curDate,ids:[]}; renderSec() }
+});
+document.addEventListener('click',function(e){ var m=document.getElementById('secMenu'); if(m&&m.open&&!m.contains(e.target)) m.open=false });
+function secSelEnd(){ SECSEL=null; renderSec() }
+function secSelected(){ if(!SECSEL) return []; return itemsOf(SECSEL.key).filter(function(x){ return SECSEL.ids.indexOf(x.id)>=0 }) }
+document.getElementById('secSelDone').addEventListener('click',secSelEnd);
+document.getElementById('secItems').addEventListener('click',function(e){
+  if(!SECSEL) return;
+  e.preventDefault(); e.stopPropagation();
+  if(e.target.closest('[data-sel-all]')){ var all=itemsOf(SECSEL.key).map(function(x){ return x.id }); SECSEL.ids=SECSEL.ids.length===all.length?[]:all; renderSec(); return }
+  var row=e.target.closest('.mlItem'); if(!row) return;
+  var id=row.dataset.id,k=SECSEL.ids.indexOf(id); if(k<0) SECSEL.ids.push(id); else SECSEL.ids.splice(k,1);
+  renderSec();
+},true);
+function moveSectionItems(from,ids,to,time){
+  if(!sec(to)) throw new Error('Выбери приём пищи');
+  var t=String(time||'').trim(); if(t&&!mlNormTime(t)) throw new Error('Укажи время полностью: ЧЧ:ММ');
+  var list=itemsOf(from).filter(function(x){ return ids.indexOf(x.id)>=0 });
+  if(!list.length) throw new Error('Отметь хотя бы одну запись');
+  list.forEach(function(x){ x.sec=to });
+  if(t) mlStamp(list,mlNormTime(t));
+  save(); return list.length;
+}
+function recWord(n){ var m=n%10,h=n%100; return n+' '+(m===1&&h!==11?'запись':m>=2&&m<=4&&(h<12||h>14)?'записи':'записей') }
+document.getElementById('secSelBar').addEventListener('click',function(e){
+  var b=e.target.closest('[data-sel-act]'); if(!b||!SECSEL||curDate!==SECSEL.date) return;
+  var key=SECSEL.key,list=secSelected(); if(!list.length) return;
+  var act=b.dataset.selAct;
+  if(act==='delete'){
+    var d=day(curDate),kept=d.items.slice();
+    d.items=d.items.filter(function(x){ return list.indexOf(x)<0 });
+    SECSEL=null; save(); renderSec(); renderDay();
+    toast('Удалено: '+recWord(list.length),function(){ d.items=kept; save(); renderSec(); renderDay() });
+  }
+  if(act==='move') MealControls.moveSection(key,list.map(function(x){ return x.id }));
+  if(act==='time'){
+    mealTimeDialog('Время выбранных записей',intakeTime(list,[]),true).then(function(r){
+      if(!r||!SECSEL||curDate!==SECSEL.date) return;
+      mlStamp(list,r.t); SECSEL=null; save(); renderSec(); renderDay(); toast('Время '+recWord(list.length)+': '+r.t);
+    });
+    document.getElementById('mealTimeHint').textContent='Это время будет проставлено только отмеченным записям.';
+  }
+});
 document.getElementById('mlSecs').addEventListener('click',function(e){
   var b=e.target.closest('[data-sec]'); if(b) openSec(b.dataset.sec);
 });
@@ -4953,6 +5049,7 @@ document.getElementById('mlSecs').addEventListener('click',function(e){
 /* ═══════════ НАВИГАЦИЯ ═══════════ */
 function go(name){
   closeFan();
+  if(name!=='sec'&&SECSEL){ SECSEL=null; document.body.classList.remove('mlSelOn') }
   if(name!=='chat'){ if(REC) stopRec(); if(document.activeElement===TA) TA.blur() }
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on',s.dataset.screen===name) });
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on',t.dataset.go===name) });
