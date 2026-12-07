@@ -1249,6 +1249,7 @@
       ask(title || prompt, free.map(row => ({name:place ? row.tag : row.section.t + ' → ' + row.tag, run:() => {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
         chooseTags(date, {groups:[{choices:[row]}]}, DayChatMarks.sections(date));
+        if (title) more(date);
       }})));
       return true;
     }
@@ -1387,16 +1388,47 @@
      Таймера в Day пока нет: на «засекай» честно сказать и предложить записывать время словами. */
   /* Вводные фразы (Астамур, 04.12.2026): «Запишешь настроение?» → «Да. Какое настроение?» и подписи; «привет, запишем
      настроение» — приветствие не мешает; «отметь теги дня» → теги кнопками; «сделаем запись» → «Что записать?». */
+  // «Какая энергия?», «Какой фокус?» — вопрос по роду названия шкалы.
+  function whichOf(metric) {
+    const W = DayScaleWords.intro, clean = DaySpeech.clean;
+    const first = clean(metric.t).split(' ')[0];
+    const kind = /(?:ая|яя)$/u.test(first) ? 'f' : /(?:ое|ее)$/u.test(first) ? 'n' : /(?:ые|ие)$/u.test(first) && first !== clean(metric.t) ? 'p'
+      : /(?:ый|ий|ой)$/u.test(first) ? 'm' : /[ая]$/u.test(first) ? 'f' : /[еоё]$/u.test(first) ? 'n' : /[иы]$/u.test(first) ? 'p' : 'm';
+    return W.which[kind] + ' ' + metric.t.toLocaleLowerCase('ru') + '?';
+  }
+  /* «Что ещё отметим?» (Астамур, 07.12.2026): после отметки или пропуска в разговоре, который начал вопрос бота,
+     бот предлагает дальше: первую неотмеченную сегодня шкалу «Сейчас» (кроме пропущенной), теги (если есть неотмеченные), дневник, «Хватит».
+     Молчание — ничего; «хватит», «больше не хочу» — короткое «Хорошо»; другая фраза разбирается как обычно. */
+  function more(date, skipped = null) {
+    const W = DayScaleWords.more, current = DayChatMarks.current();
+    const done = new Set(DayChatMarks.allMarks(date).map(m => m.metric.k));
+    const scale = (current.scales || []).map(k => DB.metrics.find(m => m.k === k)).find(m => m && !done.has(m.k) && m.k !== skipped);
+    const on = DayChatMarks.tagsOf(date);
+    const freeTags = [...DayChatMarks.sections(date), current].some(s => (s.tags || []).some(tag => !on.some(r => r.section.k === s.k && r.tag === tag)));
+    const options = [
+      scale && {name:scale.t, run:() => { if (!askScale(scale, whichOf(scale), date)) bubble('Шкалы «' + scale.t + '» нет в разделах.'); }},
+      freeTags && {name:W.tags, run:() => { if (!tagList('какие у меня теги', DayScaleWords.intro.tagsPrompt)) bubble('Тегов в разделах нет.'); }},
+      {name:W.diary, run:() => DayChatText.handle('Хочу записать в дневник', ask, bubble, null, null, button, home)},
+      {name:W.enough, run:() => bubble(W.bye)}
+    ].filter(Boolean);
+    ask((skipped ? W.skipped : '') + W.prompt, options);
+    pending.reply = answer => {
+      if (!W.stop.test(DaySpeech.clean(answer))) return false;
+      bubble(W.bye);
+      return true;
+    };
+  }
   function askScale(metric, prompt, date) {
     const owner = DayData.account.current()?.uid, current = DayChatMarks.current();
     const sections = [current, ...DayChatMarks.sections(date)].filter(s => s.scales?.includes(metric.k));
     const options = DaySpeech.choices(metric);
     if (!sections.length || !options.length) return false;
-    const W = DayScaleWords.intro, skip = {name:W.skip, run:() => bubble('Отметка пропущена.')};
+    const W = DayScaleWords.intro, skip = {name:W.skip, run:() => more(date, metric.k)};
     ask(prompt, [...options.map(option => ({name:option.label, run:() => {
       const save = section => {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
         commit({date, section}, [option]);
+        more(date);
       };
       if (sections.length === 1 || sections[0].k === current.k) save(sections[0]);
       else ask('В каком разделе отметить «' + metric.t + '»?', [...sections.map(section => ({name:section.t, run:() => save(section)})), skip]);
@@ -1414,12 +1446,7 @@
       const name = clean(m.t);
       return name === said || (name.length > 4 && said.length === name.length && said.slice(0, -1) === name.slice(0, -1));
     });
-    const which = metric => {
-      const first = clean(metric.t).split(' ')[0];
-      const kind = /(?:ая|яя)$/u.test(first) ? 'f' : /(?:ое|ее)$/u.test(first) ? 'n' : /(?:ые|ие)$/u.test(first) && first !== clean(metric.t) ? 'p'
-        : /(?:ый|ий|ой)$/u.test(first) ? 'm' : /[ая]$/u.test(first) ? 'f' : /[еоё]$/u.test(first) ? 'n' : /[иы]$/u.test(first) ? 'p' : 'm';
-      return W.which[kind] + ' ' + metric.t.toLocaleLowerCase('ru') + '?';
-    };
+    const which = whichOf;
     const can = spoken.match(W.can), let_ = spoken.match(W.let);
     const said = (can || let_)?.[1];
     const metric = said && scaleOf(said);
