@@ -7,6 +7,9 @@ from playwright.sync_api import sync_playwright
 from common import *
 from meal_bot_scenarios import S, GOALS, OWN, ACTS, D as D0
 
+# Защита замены в Haiku: проверка настоящих функций без сети и аккаунта.
+subprocess.run(['node', '--test', str(Path(__file__).resolve().parents[2] / 'scripts/lab/haiku-change.test.cjs')], check=True)
+
 # сценарии бота идут подряд на одном аккаунте: «правка с другого устройства» (синхронизация хранилища) могла вернуть записи прошлого сценария
 # в уже очищенный дневник. Для проверки бота она не нужна — отключается один раз (25.11.2026)
 RESET = """()=>{if(!window.__noRemote){window.__noRemote=1;try{MealData.onRemote(function(){})}catch(e){}}DB.days={};DB.favs=[];DB.words={};try{localStorage.removeItem('happy-meal-bot-combos')}catch(e){};curDate=todayISO();CH.meal=newChat('meal');D=CH.meal;return true}"""

@@ -18,8 +18,9 @@ function techniqueSource(p){
  if(!p.refs?.length)return p.tag==='Т'?'тренерская практика':'';
  return [...new Set(p.refs.map(k=>String(exerciseTechnique.sources[k]?.org||k).split(' (')[0]))].join(' · ');
 }
-function exerciseTechniqueHtml(id){
- const t=exerciseTechnique.items?.[id];if(!t)return '';
+// change — замена разделов (у варианта хвата без своей техники — своё исходное положение, exercise-families.js).
+function exerciseTechniqueHtml(id,change=null){
+ const own=exerciseTechnique.items?.[id];if(!own)return '';const t={...own,...(change||{})};
  const src=p=>{const s=techniqueSource(p);return s?`<small>${esc(s)}</small>`:''};
  const step=p=>`<li class="feed-item feed-sport"><span class="feed-dot"></span><div class="ex-step">${esc(p.text)}${src(p)}</div></li>`;
  const stage=name=>`<li class="ex-stage"><span class="feed-dot"></span><h4>${esc(name)}</h4></li>`;
