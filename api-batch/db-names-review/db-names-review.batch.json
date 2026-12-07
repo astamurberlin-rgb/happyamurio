@@ -1,0 +1,17 @@
+{
+ "id": "msgbatch_01TRXMF2x5TqKt1trzvqbGHZ",
+ "processing_status": "in_progress",
+ "request_counts": {
+  "processing": 178,
+  "succeeded": 0,
+  "errored": 0,
+  "canceled": 0,
+  "expired": 0
+ },
+ "created_at": "2026-12-07T22:15:22.511977+00:00",
+ "ended_at": null,
+ "expires_at": "2026-12-08T22:15:22.511977+00:00",
+ "worst_usd": 28.72,
+ "sha": "a36d0fbd68a3ddbd69b503bfa0d31fad90d1c3c8",
+ "requests": 178
+}
