@@ -986,8 +986,29 @@
     return true;
   }
 
+  // Один узнаватель своих названий (Астамур, 08.12.2026). Работает, когда обычный разбор ничего не нашёл.
+  let saidOwn = null;
+  function ownNames(original) {
+    if (saidOwn) return false;
+    const O = DayScaleWords.own, now = DayChatMarks.current();
+    const found = DaySpeech.ownNames(DaySpeech.repairDictation(original, DayScaleWords), {
+      scales:DB.metrics, tags:[...DB.sections, now].flatMap(s => s.tags || []), taps:DayChatMarks.counters(), times:DB.counters || [],
+      sections:[...DB.sections, now].flatMap(s => [s.t, s.w, ...(DayScaleWords.sections[s.k] || [])].filter(Boolean))
+    }, DayScaleWords);
+    if (!found) return false;
+    const owner = DayData.account.current()?.uid;
+    const again = text => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      saidOwn = original;
+      try { submit(text, null, true); } finally { saidOwn = null; }
+    };
+    if (found.confirm) ask(O.ask.replace('%s', found.confirm), [{name:O.yes, run:() => again(found.confirm)}, {name:O.no, run:() => bubble(O.left)}]);
+    else again(found.text);
+    return true;
+  }
   function processPhrase(answer, clock = new Date(), retry = null, done = () => {}, scalesOnly = false) {
-    const original = answer;
+    // Фраза с подставленным своим названием: в заметку и дневник идут слова человека.
+    const original = saidOwn || answer;
     answer = DaySpeech.repairDictation(answer,DayScaleWords);
     const spoken = DaySpeech.clean(answer);
     if (/^не (?:записывай|запиши|отмечай|ставь)(?: |$)/u.test(spoken)) { bubble('Хорошо, ничего не записываю.'); done(); return; }
@@ -1157,6 +1178,8 @@
         else bubble('Не нашёл раздел с этой шкалой. Ничего не записано.');
       } else if (parsed.section && parsed.intents) {
         choose({date, section:parsed.section, ...(extra || {})}, copy(parsed.intents),done);
+      } else if (!scalesOnly && !selected && ownNames(original)) {
+        // Своё название в другой форме, по части или с одной неверной буквой — фраза разобрана заново.
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
