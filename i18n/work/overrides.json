@@ -205,5 +205,210 @@
   "ru": "Не указано",
   "de": "k. A.",
   "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
+ },
+ "day.za_segodnya_v_zhurnale_poka": {
+  "ru": "За сегодня в журнале пока нет отметок",
+  "en": "No check-ins in the journal for today yet",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "common.razdel_zhurnala": {
+  "ru": "Раздел журнала",
+  "en": "Journal section",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "common.zhurnal": {
+  "ru": "Журнал",
+  "en": "Journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "day.u_shkaly_uzhe_est_otmetki": {
+  "ru": "У шкалы «{t}» уже есть отметки. Новые настройки применятся только к следующим отметкам. Удалить старые отметки можно в журнале.",
+  "en": "The scale “{t}” already has check-ins. The new settings will apply only to future check-ins. You can delete old check-ins in the journal.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "day.zhurnal_kartinkoy": {
+  "ru": "Журнал картинкой",
+  "en": "Journal as image",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "day.zhurnal_happyday_kartinkoy": {
+  "ru": "Журнал HappyDay картинкой",
+  "en": "HappyDay journal as image",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "day.v_zhurnal": {
+  "ru": "{t} — {x} · в журнал",
+  "en": "{t} — {x} · to the journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "day.v_zhurnal_2": {
+  "ru": "{g} · в журнал",
+  "en": "{g} · to the journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "day.happyday_zhurnal": {
+  "ru": "HappyDay · Журнал",
+  "en": "Happy Day · Journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "common.sokhranit_v_zhurnal": {
+  "ru": "Сохранить в журнал",
+  "en": "Save to journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.tsel_vesa_menyaet_tolko_normu": {
+  "ru": "Цель веса меняет только норму калорий. Цвет полосок от неё не зависит: полоска темнеет, когда съеденное подходит к норме, а значок ⚠ в журнале веществ — только у того, что стоит ограничивать (сахар, соль и т. п.), когда его больше нормы.",
+  "en": "The weight goal only changes the daily value for calories. Bar colors don't depend on it: a bar darkens as what you've eaten approaches the daily value, and the ⚠ icon in the nutrient journal appears only for things worth limiting (sugar, salt, etc.) when they go above the daily value.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.iz_dnevnika_schitayu_tak_zhe": {
+  "ru": "Из дневника, считаю так же, как в «Журнале». В дневник ничего не записал.",
+  "en": "From the diary, calculated the same way as in “Journal”. I didn't log anything to the diary.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.period_zhurnala": {
+  "ru": "Период журнала",
+  "en": "Journal period",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.skolko_kletchatki_segodnya_khvataet_li": {
+  "ru": "«Сколько клетчатки сегодня?», «хватает ли мне железа?» — сколько съедено за день и сколько это от нормы: твоей из «Целей на день» или рекомендуемой, как в журнале. Можно «вчера» и «за неделю». Если до нормы не хватает — пара обычных продуктов, где этого много. «Чего мне не хватает?» — три вещества, которых меньше всего от нормы. В дневник ничего не идёт. Список недостающих продуктов — «чего не хватает в базе».",
+  "en": "“How much fiber today?”, “am I getting enough iron?” — how much you ate that day and what share of the daily value it is: yours from “Daily goals” or the recommended one, as in the journal. You can say “yesterday” and “this week”. If you're short of the daily value — a couple of common foods rich in it. “What am I missing?” — the three substances furthest below the daily value. Nothing goes into the diary. A list of missing foods — “what's missing in the database”.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.skolko_kofeina_segodnya_tak_zhe": {
+  "ru": "«Сколько кофеина сегодня?» — так же из дневника: кофеин, теобромин, селен и холин считаются из еды и добавок, как в журнале. Эти вещества указаны не во всех базах: если у кофе, чая или шоколада в базе кофеина нет, бот назовёт такую запись и скажет, что на самом деле больше.",
+  "en": "“How much caffeine today?” — also from the diary: caffeine, theobromine, selenium and choline are counted from food and supplements, as in the Journal. Not every database lists these substances: if coffee, tea or chocolate has no caffeine in the database, the bot names that entry and says the real amount is higher.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.sravni_segodnya_i_vchera_eta_2": {
+  "ru": "«Сравни сегодня и вчера», «эта неделя по сравнению с прошлой», «сравни завтрак и обед», можно «… по белку» — из дневника, тем же расчётом, что и в «Журнале»; за неделю и месяц — в среднем в день.",
+  "en": "“Compare today and yesterday”, “this week vs last week”, “compare breakfast and lunch”, also “… by protein” — from the diary, calculated the same way as in “Journal”; for a week or month — daily average.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.obzor_za_nedelyu_pitanie_za": {
+  "ru": "«Обзор за неделю», «питание за этот месяц», «итоги за месяц», «отчёт с 1 по 10 ноября», «чего не хватало за месяц» — обзор дневника за период: сколько дней с записями, в среднем в день калории, белки, жиры, углеводы, клетчатка, какие главные вещества меньше всего от нормы и что больше нормы из того, что стоит ограничивать. Неделя и месяц — как в «Журнале»: 7 и 30 дней по сегодня. Под обзором — значок «Поделиться» (таблица всех веществ, CSV) и «Отчёт за период» — тот же отчёт, что в «Журнале», сразу на эти даты. «Сколько в среднем калорий за неделю» — короткий ответ.",
+  "en": "“Weekly overview”, “nutrition this month”, “monthly summary”, “report from November 1 to 10”, “what was I short on this month” — an overview of the diary for a period: how many days have entries, average calories, protein, fat, carbs and fiber per day, which key nutrients are furthest below the daily value and which of those worth limiting are above it. Week and month work as in “Journal”: 7 and 30 days up to today. Below the overview — the “Share” icon (table of all nutrients, CSV) and “Period report” — the same report as in “Journal”, opened right on these dates. “How many calories on average this week” — a short answer.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.bez_gde_i_kak_otvechayu": {
+  "ru": "Без «где» и «как» отвечаю только на короткую фразу без чисел и без еды: «избранное», «журнал». «Целое яблоко» — это еда, её записываю.",
+  "en": "Without “where” and “how”, I only answer a short phrase with no numbers and no food: “favorites”, “journal”. “A whole apple” is food — I log it.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.taliya_82_grud_100_vchera": {
+  "ru": "«Талия 82, грудь 100», «вчера бёдра 98, вес 79,5» — записываю замер на этот день в «Журнал» → «Замеры тела». Он общий: виден и в Happy Day, и в Happy Sport.",
+  "en": "“Waist 82, chest 100”, “yesterday hips 98, weight 79.5” — I log a measurement for that day in “Journal” → “Body measurements”. It's shared: visible in Happy Day and Happy Sport too.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.period_vybiraetsya_v_zhurnale_sostav": {
+  "ru": "Период выбирается в журнале, состав отчёта — перед сохранением. CSV находится в конце журнала. PDF, PNG, печать и полный CSV с продуктами и нутриентами.",
+  "en": "You choose the period in the journal and the report contents before saving. CSV is at the end of the journal. PDF, PNG, print and full CSV with foods and nutrients.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.vremya_priema_v_zhurnale": {
+  "ru": "Время приёма в журнале<span>⌄</span>",
+  "en": "Meal time in the journal<span>⌄</span>",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.vremya_i_kalorii_kazhdogo_priema": {
+  "ru": "Время и калории каждого приёма пищи, включая перекусы и свои приёмы, появляются в журнале Happy Day сами. Время приёма — время первого продукта: продукт раньше сдвигает начало всего приёма. Часы в шапке меняют время всех продуктов раздела, часы в карточке — одного продукта. Приём пищи открывает запись, в которой больше 4 ккал: кофе с молоком, чай с сахаром, компот — да; вода, чёрный кофе, чай без сахара — нет.",
+  "en": "The time and calories of every meal, including snacks and custom meals, appear in the Happy Day journal automatically. A meal's time is the time of its first food: an earlier food moves the start of the whole meal. The clock in the header changes the time of all foods in the section; the clock on a card changes one food. A meal starts with an entry over 4 kcal: coffee with milk, tea with sugar, compote — yes; water, black coffee, tea without sugar — no.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.v_otchet_i_pechat_popadut": {
+  "ru": "В отчёт и печать попадут только отмеченные данные за период журнала. Изменить период можно в журнале. Файлы формируются на устройстве.",
+  "en": "Only the selected data for the journal period goes into the report and print. You can change the period in the journal. Files are created on the device.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.period_zhurnala_2": {
+  "ru": "Период журнала: {jrRangeTxt}",
+  "en": "Journal period: {jrRangeTxt}",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.za_etot_period_net_zapisey": {
+  "ru": "За этот период нет записей. Пример из журнала не выгружается.",
+  "en": "No entries for this period. The journal example isn't exported.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.ne_udalos_podgotovit_vidzhet_otkroy": {
+  "ru": "Не удалось подготовить виджет. Открой журнал и повтори.",
+  "en": "Couldn't prepare the widget. Open the journal and try again.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.zhurnal": {
+  "ru": "Журнал {icon8}",
+  "en": "Journal {icon8}",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.v_zhurnal_popadut_otmechennye_podkhody": {
+  "ru": "В журнал попадут отмеченные подходы: {reduce}. Можно сохранить только время тренировки.",
+  "en": "Checked sets go to the journal: {reduce}. You can save just the workout time.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.odna_trenirovka_odna_zapis_esli": {
+  "ru": "Одна тренировка — одна запись. Если её уже записывает другое приложение, Happy Sport должен связать журнал с этой сессией, чтобы не создавать дубль.",
+  "en": "One workout — one entry. If another app is already recording it, Happy Sport should link the journal to that session so it doesn't create a duplicate.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.trenirovka_sokhranena_v_zhurnale": {
+  "ru": "Тренировка сохранена в журнале",
+  "en": "Workout saved to journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.uprazhnenie_otsutstvuet_v_biblioteke_zap": {
+  "ru": "Упражнение отсутствует в библиотеке. Записи в журнале сохранены.",
+  "en": "This exercise isn't in the library. Journal entries are kept.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.sokhranenie_obnovit_nazvanie_v_bibliotek": {
+  "ru": "Сохранение обновит название в библиотеке и текущей тренировке. История сохранится; изменение названия появится отдельной строкой в журнале.",
+  "en": "Saving updates the name in the library and the current workout. History is kept; the name change appears as a separate line in the journal.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.zapisano_v_zhurnal": {
+  "ru": "записано в журнал",
+  "en": "added to journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.stop_zapisat_v_zhurnal": {
+  "ru": "Стоп, записать в журнал",
+  "en": "Stop and add to journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.zapisano_v_zhurnal_2": {
+  "ru": "Записано в журнал",
+  "en": "Added to journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.vremya_zapisyvaetsya_vsegda_zapis_ukhodi": {
+  "ru": "Время записывается всегда. Запись уходит в журнал отдельно от тренировок.",
+  "en": "Time is always logged. The entry goes to the journal separately from workouts.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.rezultat_uzhe_v_zhurnale": {
+  "ru": "Результат уже в журнале",
+  "en": "Result already in the journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.rezultat_sokhranitsya_otdelnoy_zapisyu_v": {
+  "ru": "Результат сохранится отдельной записью в журнале. Текущая тренировка продолжится без изменений.",
+  "en": "The result will be saved as a separate entry in the journal. The current workout continues unchanged.",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "sport.uprazhnenie_sokhraneno_v_zhurnale": {
+  "ru": "Упражнение сохранено в журнале",
+  "en": "Exercise saved to the journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "meal.vidzhet_kak_v_zhurnale": {
+  "ru": "Виджет как в журнале",
+  "en": "Widget as in the journal",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
+ },
+ "day.podelitsya_zhurnalom_za_period": {
+  "ru": "Поделиться журналом за период",
+  "en": "Share journal for period",
+  "why": "Журнал = Journal во всех трёх приложениях (Астамур, 08.12.2026)"
  }
 }
