@@ -202,6 +202,30 @@ def verify(foods, original_foods, defs):
                 f"{fid}: масса порции расходится с архивом")
 
 
+def search_terms(text):
+    return set(re.findall(r"[^\W_]+", text.casefold().replace("ё", "е")))
+
+
+def search_replacements(foods, sr_foods, matches_by_id):
+    keep = read_table("keep-sr.json")
+    legacy = {food["id"]: food for food in sr_foods}
+    reliable = {match["sr"]: fid for fid, match in matches_by_id.items()
+                if match["by"] in ("link", "ndb")}
+    require(keep.keys() <= reliable.keys() and all(keep.values()), "Исключение без пары или причины")
+    replacements = {old: reliable[old] for old in sorted(reliable) if old not in keep}
+    by_id = {food["id"]: food for food in foods}
+    for old, fid in replacements.items():
+        sr = legacy[old]
+        new = by_id[fid]
+        words = search_terms(" ".join([*new["names"].values(), *new["aliases"]]))
+        for alias in [*sr["names"].values(), *sr["aliases"]]:
+            terms = search_terms(alias)
+            if not terms <= words:
+                new["aliases"].append(alias)
+                words.update(terms)
+    return replacements
+
+
 def build(archive):
     with ZipFile(io.BytesIO(read_pinned(archive, ARCHIVE_SHA256))) as bundle:
         original_json = bundle.read(f"{ARCHIVE_NAME}.json")
@@ -216,6 +240,7 @@ def build(archive):
     foods = [build_food(food, translations[str(food["fdcId"])], defs) for food in originals]
     verify(foods, originals, defs)
     sr_matches = matches(foods, sr["foods"])
+    replacements = search_replacements(foods, sr["foods"], sr_matches)
     return {
         "version": 1, "basisGrams": 100,
         "source": {
@@ -236,7 +261,7 @@ def build(archive):
             "portions": "Масса относится к исходному количеству меры. Поле measure объединяет её название и уточнение.",
             "id": "fdcId сохранился у всех общих записей выпусков 2026-04-30 и 2026-10-29.",
         },
-        "srLegacyMatches": sr_matches, "foods": foods,
+        "srLegacyMatches": sr_matches, "legacySearchReplacements": replacements, "foods": foods,
     }, sr["nutrientDefinitions"]
 
 
@@ -264,6 +289,7 @@ def main():
     print("Продуктов с аминокислотами:", sum(bool(amino_ids & f["sourceNutrients"].keys()) for f in foods),
           "| С отдельными жирными кислотами:", sum(bool(acid_ids & f["sourceNutrients"].keys()) for f in foods))
     print("Пары:", dict(Counter(m["by"] for m in data["srLegacyMatches"].values())))
+    print("Замен в новом поиске:", len(data["legacySearchReplacements"]))
     print("Источники калорий:", dict(Counter(f["nutOrigins"].get("kcal", "нет данных") for f in foods)))
     print("Распакованный файл:", len(raw), "байт, SHA-256", sha256(raw))
 

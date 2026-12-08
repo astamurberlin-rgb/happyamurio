@@ -1,0 +1,1465 @@
+{
+  "usda:167668": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:167724": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:167755": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "pint as purchased, yields",
+      "10 raspberries",
+      "cup"
+    ]
+  },
+  "usda:167762": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup, pureed",
+      "large (1-3/8\" dia)",
+      "cup, sliced",
+      "pint as purchased, yields",
+      "cup, halves",
+      "medium (1-1/4\" dia)",
+      "extra large (1-5/8\" dia)",
+      "NLEA serving",
+      "cup, whole",
+      "small (1\" dia)"
+    ],
+    "collections": [
+      "desserts",
+      "desserts2",
+      "desserts3"
+    ]
+  },
+  "usda:167772": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:167776": {
+    "measures": [
+      "cup, sliced",
+      "large",
+      "small",
+      "medium"
+    ]
+  },
+  "usda:167779": {
+    "measures": [
+      "cup, sliced",
+      "medium",
+      "large",
+      "small"
+    ]
+  },
+  "usda:167793": {
+    "measures": [
+      "large",
+      "medium",
+      "small",
+      "cup, sliced"
+    ]
+  },
+  "usda:167902": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz",
+      "oz"
+    ]
+  },
+  "usda:168013": {
+    "measures": [
+      "slice large",
+      "slice regular",
+      "oz"
+    ]
+  },
+  "usda:168153": {
+    "measures": [
+      "fruit (2\" dia)",
+      "NLEA serving",
+      "cup, sliced"
+    ]
+  },
+  "usda:168162": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "cup, pitted",
+      "prune, pitted"
+    ]
+  },
+  "usda:168164": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "cup (not packed)",
+      "cup, packed"
+    ]
+  },
+  "usda:168165": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "oz (60 raisins)",
+      "miniature box (.5 oz)",
+      "small box (1.5 oz)",
+      "50 raisins",
+      "cup (not packed)",
+      "cup, packed"
+    ]
+  },
+  "usda:168201": {
+    "measures": [
+      "large",
+      "small",
+      "cup, sliced",
+      "medium"
+    ]
+  },
+  "usda:168203": {
+    "measures": [
+      "small",
+      "cup, sliced",
+      "medium",
+      "large"
+    ]
+  },
+  "usda:168204": {
+    "measures": [
+      "large",
+      "medium",
+      "cup, sliced",
+      "small"
+    ]
+  },
+  "usda:168215": {
+    "measures": [
+      "plantain"
+    ]
+  },
+  "usda:168409": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cucumber (8-1/4\")",
+      "0.5 cup slices"
+    ]
+  },
+  "usda:168411": {
+    "nutrients": [
+      "kcal",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:168421": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:168431": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "leaf outer",
+      "leaf inner",
+      "head",
+      "NLEA serving",
+      "cup shredded"
+    ]
+  },
+  "usda:168434": {
+    "measures": [
+      "cup sliced",
+      "cup whole",
+      "piece whole"
+    ]
+  },
+  "usda:168446": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:168462": {
+    "measures": [
+      "bunch",
+      "leaf",
+      "cup",
+      "package (10 oz)"
+    ]
+  },
+  "usda:168472": {
+    "measures": [
+      "cup, cubes",
+      "squash (4 inch dia)"
+    ]
+  },
+  "usda:168558": {
+    "measures": [
+      "cup (about 23 slices)",
+      "large (4\" long)",
+      "slice",
+      "cup, chopped or diced",
+      "spear, small"
+    ]
+  },
+  "usda:168564": {
+    "measures": [
+      "cup, shredded",
+      "leaf"
+    ]
+  },
+  "usda:168568": {
+    "measures": [
+      "NLEA serving",
+      "medium",
+      "large"
+    ]
+  },
+  "usda:168580": {
+    "measures": [
+      "small",
+      "large",
+      "cup sliced"
+    ]
+  },
+  "usda:168596": {
+    "measures": [
+      "oz (22 whole kernels)",
+      "cup whole kernels"
+    ]
+  },
+  "usda:168620": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "steak",
+      "3 oz"
+    ]
+  },
+  "usda:168640": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz",
+      "steak"
+    ]
+  },
+  "usda:168894": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:168898": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:168936": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:169092": {
+    "measures": [
+      "melon, small (about 4-1/4\" dia)",
+      "melon, large (about 6-1/2\" dia)",
+      "NLEA serving",
+      "melon, medium (about 5\" dia)",
+      "cup, balls",
+      "10 cantaloupe balls"
+    ]
+  },
+  "usda:169124": {
+    "measures": [
+      "slice, thin (3-1/2\" dia x 1/2\" thick)",
+      "slice (4-2/3\" dia x 3/4\" thick)",
+      "fruit",
+      "cup, chunks",
+      "slice (3-1/2\" dia x 3/4\" thick)"
+    ]
+  },
+  "usda:169130": {
+    "measures": [
+      "plantain",
+      "cup, sliced"
+    ]
+  },
+  "usda:169143": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup",
+      "10 beans",
+      "can (303 x 406)"
+    ]
+  },
+  "usda:169145": {
+    "measures": [
+      "beet (2\" dia)",
+      "cup"
+    ]
+  },
+  "usda:169228": {
+    "measures": [
+      "eggplant, unpeeled (approx 1-1/4 lb)",
+      "eggplant, peeled (yield from 1-1/4 lb)",
+      "cup, cubes"
+    ]
+  },
+  "usda:169230": {
+    "measures": [
+      "tsp",
+      "clove",
+      "3 cloves",
+      "cup"
+    ]
+  },
+  "usda:169240": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:169242": {
+    "measures": [
+      "piece whole"
+    ]
+  },
+  "usda:169247": {
+    "measures": [
+      "cup shredded",
+      "leaf inner",
+      "head",
+      "leaf outer",
+      "NLEA serving"
+    ]
+  },
+  "usda:169248": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup, chopped (1/2\" pieces, loosely packed)",
+      "head, large",
+      "head, medium (6\" dia)",
+      "leaf, large",
+      "cup shredded",
+      "leaf, small",
+      "head, small",
+      "NLEA Serving",
+      "leaf, medium"
+    ]
+  },
+  "usda:169249": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "head",
+      "leaf inner",
+      "leaf outer",
+      "cup shredded"
+    ]
+  },
+  "usda:169251": {
+    "measures": [
+      "small",
+      "cup, pieces or slices",
+      "slice",
+      "cup, whole",
+      "medium",
+      "large",
+      "0.5 cup pieces"
+    ]
+  },
+  "usda:169295": {
+    "measures": [
+      "cup, cubes"
+    ]
+  },
+  "usda:169382": {
+    "measures": [
+      "large",
+      "medium",
+      "cup sliced",
+      "cup whole"
+    ]
+  },
+  "usda:169383": {
+    "measures": [
+      "10 strips",
+      "pepper, large (3-3/4\" long, 3\" dia)"
+    ]
+  },
+  "usda:169385": {
+    "measures": [
+      "bulb",
+      "cup, sliced"
+    ]
+  },
+  "usda:169403": {
+    "measures": [
+      "cup diced",
+      "piece whole"
+    ]
+  },
+  "usda:169418": {
+    "measures": [
+      "oz"
+    ]
+  },
+  "usda:169655": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "serving 1 cube",
+      "tsp",
+      "serving packet"
+    ],
+    "collections": [
+      "desserts",
+      "desserts2",
+      "desserts3"
+    ]
+  },
+  "usda:169702": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:169703": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:169714": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:169726": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:169756": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:169911": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "melon (6\" - 7\" dia)",
+      "cup, balls",
+      "cup, diced (approx 20 pieces per cup)",
+      "10 honeydew balls",
+      "melon (5-1/4\" dia)",
+      "wedge (1/8 of 5-1/4\" dia melon)",
+      "NLEA serving",
+      "wedge (1/8 of 6\" to 7\" dia melon)"
+    ]
+  },
+  "usda:169914": {
+    "measures": [
+      "medium (2-1/2\" dia)",
+      "cup slices",
+      "NLEA serving",
+      "large (2-3/4\" dia)",
+      "small (2-1/3\" dia)"
+    ]
+  },
+  "usda:169917": {
+    "measures": [
+      "cup sections, without membranes",
+      "fruit (2-7/8\" dia)",
+      "NLEA serving"
+    ]
+  },
+  "usda:169928": {
+    "measures": [
+      "small (2-1/2\" dia)",
+      "NLEA serving",
+      "large (2-3/4\" dia)",
+      "medium (2-2/3\" dia)",
+      "cup slices",
+      "extra large (3\" dia)"
+    ]
+  },
+  "usda:169961": {
+    "measures": [
+      "10 beans (4\" long)",
+      "cup 1/2\" pieces"
+    ]
+  },
+  "usda:169975": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "leaf, large",
+      "head, medium (about 5-3/4\" dia)",
+      "cup, chopped",
+      "cup, shredded",
+      "leaf, medium",
+      "leaf",
+      "head, large (about 7\" dia)",
+      "head, small (about 4-1/2\" dia)"
+    ]
+  },
+  "usda:169977": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup, shredded",
+      "cup, chopped",
+      "leaf",
+      "head, medium (about 5\" dia)",
+      "head, large (about 5-1/2\" dia)",
+      "head, small (4\" dia)"
+    ]
+  },
+  "usda:169983": {
+    "measures": [
+      "0.5 cup slices",
+      "package (10 oz)"
+    ]
+  },
+  "usda:169986": {
+    "measures": [
+      "floweret",
+      "head medium (5-6\" dia.)",
+      "head small (4\" dia.)",
+      "head large (6-7\" dia.)",
+      "cup chopped (1/2\" pieces)"
+    ]
+  },
+  "usda:169988": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "tbsp",
+      "stalk, medium (7-1/2\" - 8\" long)",
+      "stalk, small (5\" long)",
+      "cup chopped",
+      "strip (4\" long)",
+      "NLEA serving",
+      "stalk, large (11\"-12\" long)"
+    ]
+  },
+  "usda:170108": {
+    "measures": [
+      "large (2-1/4 per pound, approx 3-3/4\" long, 3\" dia.)",
+      "tablespoon",
+      "cup, sliced",
+      "cup, chopped",
+      "ring (3\" dia., 1/4\" thick)",
+      "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "small"
+    ]
+  },
+  "usda:170162": {
+    "measures": [
+      "oz"
+    ]
+  },
+  "usda:170178": {
+    "measures": [
+      "cup, whole or halves",
+      "oz (10-12 kernels)"
+    ]
+  },
+  "usda:170182": {
+    "measures": [
+      "oz (19 halves)",
+      "cup, chopped",
+      "cup, halves"
+    ]
+  },
+  "usda:170184": {
+    "measures": [
+      "oz (49 kernels)",
+      "cup",
+      "kernel"
+    ]
+  },
+  "usda:170187": {
+    "measures": [
+      "cup, ground",
+      "cup, chopped",
+      "cup, in shell, edible yield (7 nuts)",
+      "cup pieces or chips",
+      "cup shelled (50 halves)",
+      "oz (14 halves)"
+    ]
+  },
+  "usda:170286": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:170375": {
+    "measures": [
+      "cup",
+      "leaf",
+      "0.5 cup (1\" pieces)"
+    ]
+  },
+  "usda:170379": {
+    "measures": [
+      "bunch",
+      "0.5 cup, chopped or diced",
+      "stalk",
+      "spear (about 5\" long)",
+      "NLEA serving",
+      "cup chopped"
+    ]
+  },
+  "usda:170383": {
+    "measures": [
+      "sprout",
+      "cup"
+    ]
+  },
+  "usda:170390": {
+    "measures": [
+      "head",
+      "leaf",
+      "cup, shredded"
+    ]
+  },
+  "usda:170393": {
+    "measures": [
+      "cup grated",
+      "slice",
+      "strip large (3\" long)",
+      "small (5-1/2\" long)",
+      "medium",
+      "large (7-1/4\" to 8-/1/2\" long)",
+      "cup chopped",
+      "strip medium",
+      "cup strips or slices"
+    ]
+  },
+  "usda:170406": {
+    "measures": [
+      "cup, chopped"
+    ]
+  },
+  "usda:170415": {
+    "measures": [
+      "10 rings, medium (2-3\" dia)",
+      "10 rings, small (1-2\" dia)",
+      "10 rings, large (3-4\" dia)",
+      "cup"
+    ]
+  },
+  "usda:170417": {
+    "measures": [
+      "cup slices"
+    ]
+  },
+  "usda:170427": {
+    "measures": [
+      "cup, chopped",
+      "cup, sliced",
+      "ring (3\" dia, 1/4\" thick)",
+      "10 strips",
+      "large (2-1/4 per lb, approx 3-3/4\" long, 3\" dia)",
+      "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+      "small",
+      "tbsp"
+    ]
+  },
+  "usda:170459": {
+    "measures": [
+      "can (6 oz)",
+      "tbsp",
+      "0.25 cup",
+      "cup"
+    ]
+  },
+  "usda:170465": {
+    "measures": [
+      "medium",
+      "slice",
+      "cup, cubes",
+      "0.5 cup, cubes",
+      "small",
+      "large"
+    ]
+  },
+  "usda:170501": {
+    "measures": [
+      "0.5 cup"
+    ]
+  },
+  "usda:170567": {
+    "measures": [
+      "oz (23 whole kernels)",
+      "almond",
+      "cup, whole",
+      "cup, slivered",
+      "cup, ground",
+      "cup, sliced"
+    ]
+  },
+  "usda:170581": {
+    "measures": [
+      "cup, chopped",
+      "10 nuts",
+      "cup, whole",
+      "cup, ground",
+      "oz (21 whole kernels)"
+    ]
+  },
+  "usda:170688": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:170851": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:170853": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup, shredded",
+      "slice (1 oz)",
+      "cup, diced",
+      "cup, melted",
+      "slice (3/4 oz)",
+      "oz",
+      "cubic inch"
+    ]
+  },
+  "usda:170859": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup, whipped",
+      "cup, fluid (yields 2 cups whipped)",
+      "tbsp",
+      "fl oz"
+    ]
+  },
+  "usda:170872": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "fl oz",
+      "quart"
+    ]
+  },
+  "usda:170874": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "fl oz",
+      "quart",
+      "cup"
+    ]
+  },
+  "usda:170894": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:170901": {
+    "measures": [
+      "container (5.3 oz)"
+    ]
+  },
+  "usda:171019": {
+    "nutrients": [
+      "kcal",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "cup",
+      "tbsp"
+    ]
+  },
+  "usda:171029": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "cup",
+      "tsp",
+      "tbsp"
+    ]
+  },
+  "usda:171140": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "3 oz"
+    ]
+  },
+  "usda:171192": {
+    "measures": [
+      "serving 1/2 cup"
+    ]
+  },
+  "usda:171244": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "oz",
+      "cup, diced",
+      "slice (1 oz)",
+      "cubic inch",
+      "cup, shredded"
+    ]
+  },
+  "usda:171247": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "oz",
+      "cup",
+      "tbsp"
+    ]
+  },
+  "usda:171251": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup, melted",
+      "cup, shredded",
+      "cubic inch",
+      "oz",
+      "cup, diced",
+      "slice (1 oz)"
+    ]
+  },
+  "usda:171257": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "tbsp",
+      "cup"
+    ]
+  },
+  "usda:171265": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "fl oz",
+      "tbsp",
+      "quart"
+    ]
+  },
+  "usda:171267": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "quart",
+      "fl oz"
+    ]
+  },
+  "usda:171269": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "quart",
+      "fl oz"
+    ]
+  },
+  "usda:171275": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "fl oz",
+      "cup"
+    ]
+  },
+  "usda:171284": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "container (8 oz)",
+      "container (6 oz)",
+      "0.5 container (4 oz)",
+      "cup (8 fl oz)"
+    ]
+  },
+  "usda:171304": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:171410": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "tsp",
+      "cup",
+      "tbsp"
+    ]
+  },
+  "usda:171411": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "tbsp",
+      "tsp",
+      "cup"
+    ]
+  },
+  "usda:171412": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup",
+      "tsp",
+      "tbsp"
+    ]
+  },
+  "usda:171697": {
+    "measures": [
+      "apricot",
+      "cup, halves",
+      "cup, sliced"
+    ]
+  },
+  "usda:171711": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup",
+      "50 berries"
+    ]
+  },
+  "usda:171723": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "0.25 cup"
+    ]
+  },
+  "usda:171761": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz",
+      "roast"
+    ]
+  },
+  "usda:171964": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "3 oz"
+    ]
+  },
+  "usda:172012": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "slice",
+      "serving"
+    ]
+  },
+  "usda:172179": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz",
+      "cup, large curd (not packed)",
+      "cup, small curd (not packed)"
+    ]
+  },
+  "usda:172182": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup (not packed)",
+      "4 oz"
+    ]
+  },
+  "usda:172188": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "tbsp"
+    ]
+  },
+  "usda:172202": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:172203": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:172204": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "oz"
+    ]
+  },
+  "usda:172222": {
+    "measures": [
+      "cup grated"
+    ]
+  },
+  "usda:172234": {
+    "measures": [
+      "tsp or 1 packet"
+    ]
+  },
+  "usda:172336": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "tsp",
+      "cup",
+      "tbsp"
+    ]
+  },
+  "usda:172430": {
+    "measures": [
+      "oz",
+      "cup"
+    ]
+  },
+  "usda:172688": {
+    "measures": [
+      "oz",
+      "slice"
+    ]
+  },
+  "usda:172850": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "serving (cooked from 4 oz)",
+      "4 oz",
+      "lb"
+    ]
+  },
+  "usda:172851": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "3 oz"
+    ]
+  },
+  "usda:172852": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "drumstick with skin",
+      "3 oz",
+      "drumstick without skin"
+    ]
+  },
+  "usda:173410": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "carb"
+    ],
+    "measures": [
+      "pat (1\" sq, 1/3\" high)",
+      "stick",
+      "cup",
+      "tbsp"
+    ]
+  },
+  "usda:173414": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup, melted",
+      "slice (1 oz)",
+      "cup, shredded",
+      "oz",
+      "cubic inch",
+      "cup, diced"
+    ]
+  },
+  "usda:173418": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cubic inch",
+      "cup",
+      "tbsp, whipped",
+      "package, small (3 oz)",
+      "tbsp",
+      "oz"
+    ]
+  },
+  "usda:173421": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "0.5 lb"
+    ]
+  },
+  "usda:173428": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "tbsp"
+    ]
+  },
+  "usda:173430": {
+    "nutrients": [
+      "kcal",
+      "prot",
+      "carb"
+    ],
+    "measures": [
+      "pat (1\" sq, 1/3\" high)",
+      "tbsp",
+      "stick",
+      "cup"
+    ]
+  },
+  "usda:173592": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "serving",
+      "tablespoon"
+    ]
+  },
+  "usda:173709": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "3 oz",
+      "can",
+      "can (12.5 oz), drained",
+      "cup, solid or chunks",
+      "oz"
+    ]
+  },
+  "usda:173725": {
+    "measures": [
+      "3 oz"
+    ]
+  },
+  "usda:173862": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "package",
+      "hot dog"
+    ]
+  },
+  "usda:173863": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:173944": {
+    "measures": [
+      "NLEA serving",
+      "extra large (9\" or longer)",
+      "large (8\" to 8-7/8\" long)",
+      "cup, sliced",
+      "small (6\" to 6-7/8\" long)",
+      "extra small (less than 6\" long)",
+      "medium (7\" to 7-7/8\" long)",
+      "cup, mashed"
+    ]
+  },
+  "usda:173946": {
+    "nutrients": [
+      "kcal",
+      "fat",
+      "carb"
+    ],
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:173997": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz",
+      "roast"
+    ]
+  },
+  "usda:174006": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "3 oz",
+      "roast"
+    ]
+  },
+  "usda:174010": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz",
+      "steak"
+    ]
+  },
+  "usda:174030": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz"
+    ]
+  },
+  "usda:174036": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz"
+    ]
+  },
+  "usda:174275": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "cup",
+      "tbsp"
+    ]
+  },
+  "usda:174289": {
+    "measures": [
+      "tbsp",
+      "cup"
+    ]
+  },
+  "usda:174294": {
+    "measures": [
+      "cup",
+      "2 tbsp"
+    ]
+  },
+  "usda:174296": {
+    "measures": [
+      "can",
+      "cup"
+    ]
+  },
+  "usda:174370": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "4 oz",
+      "oz"
+    ]
+  },
+  "usda:174524": {
+    "measures": [
+      "2 tbsp",
+      "cup",
+      "0.5 cup"
+    ]
+  },
+  "usda:174570": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "slice rectangle",
+      "slice oval"
+    ]
+  },
+  "usda:174575": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "piece",
+      "oz",
+      "3 oz"
+    ]
+  },
+  "usda:174586": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "link"
+    ]
+  },
+  "usda:174600": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:174616": {
+    "nutrients": [
+      "carb"
+    ]
+  },
+  "usda:174665": {
+    "measures": [
+      "fig"
+    ]
+  },
+  "usda:174678": {
+    "measures": [
+      "8 fl oz"
+    ]
+  },
+  "usda:174832": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:174924": {
+    "measures": [
+      "slice",
+      "slice crust not eaten",
+      "cup, cubes",
+      "cup, crumbs",
+      "slice, thin",
+      "slice, very thin",
+      "slice (25 g)",
+      "slice, large",
+      "slice thin, crust not eaten",
+      "oz"
+    ]
+  },
+  "usda:175167": {
+    "nutrients": [
+      "carb"
+    ],
+    "measures": [
+      "3 oz",
+      "0.5 fillet"
+    ]
+  },
+  "usda:175182": {
+    "measures": [
+      "cup"
+    ]
+  },
+  "usda:175185": {
+    "measures": [
+      "cup"
+    ]
+  }
+}
