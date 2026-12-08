@@ -1045,3 +1045,61 @@ function wfSearchScore(e,q){
 // Самые точные — первыми; внутри ряда порядок справочника.
 {const resultsBeforeRank=templateExerciseResults;
  templateExerciseResults=function(q=''){const r=resultsBeforeRank(q);if(!String(q).trim())return r;return r.map((e,i)=>[e,wfSearchScore(e,q),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);};}
+
+/* Порядок упражнений долгим нажатием на название (Астамур 08.12.2026, его «да»): задержал палец на названии —
+ * карточка приподнимается, тянешь выше или ниже, отпустил — порядок сохранён. В идущей тренировке это единственный
+ * способ; в программе — вместе с ⋯ → «Изменить порядок». Короткий тап по названию работает как раньше. */
+let wfLift=null,wfLiftClickUntil=0;
+const WF_LIFT_MS=450;
+function wfLiftCards(g){return g.kind==='active'?[...g.list.querySelectorAll(':scope > [data-exercise-card]')]:[...g.list.querySelectorAll(':scope > .wf-plan-card')];}
+document.addEventListener('pointerdown',ev=>{
+ if(ev.button>0||wfLift)return;
+ const t=ev.target.closest?.('.set-card .exercise-collapse,.wf-plan-card .wf-plan-toggle');if(!t)return;
+ const kind=t.matches('.exercise-collapse')?'active':'plan';
+ const card=kind==='active'?t.closest('[data-exercise-card]'):t.closest('.wf-plan-card');const list=card?.parentElement;if(!card||!list)return;
+ if(kind==='plan'&&wfPlanReorder)return;
+ const g={kind,el:t,card,list,x:ev.clientX,y:ev.clientY,pid:ev.pointerId,on:false};
+ if(wfLiftCards(g).length<2)return;
+ g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;g.y0=g.y;card.classList.add('wf-lifting');
+  if(typeof exerciseSwipeGesture!=='undefined')exerciseSwipeGesture=null;wfPlanGesture=null;
+  try{t.setPointerCapture?.(g.pid);}catch{}try{navigator.vibrate?.(12)}catch{}},WF_LIFT_MS);
+ wfLift=g;
+},true);
+document.addEventListener('pointermove',ev=>{
+ const g=wfLift;if(!g||ev.pointerId!==g.pid)return;
+ if(!g.on){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)>8){clearTimeout(g.timer);wfLift=null;}return;}
+ ev.preventDefault();ev.stopImmediatePropagation();
+ const cards=wfLiftCards(g),others=cards.filter(c=>c!==g.card);
+ g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;
+ const r=g.card.getBoundingClientRect(),center=r.top+r.height/2;
+ let target=others.findIndex(c=>{const q=c.getBoundingClientRect();return center<q.top+q.height/2;});if(target<0)target=others.length;
+ if(target!==cards.indexOf(g.card)){const before=g.card.getBoundingClientRect().top;
+  if(others[target])g.list.insertBefore(g.card,others[target]);else others.at(-1).after(g.card);
+  g.y+=g.card.getBoundingClientRect().top-before;g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;try{navigator.vibrate?.(6)}catch{}}
+ // У края экрана страница сама едет, чтобы дотянуть до дальних упражнений.
+ const edge=60;if(ev.clientY<edge)window.scrollBy(0,-12);else if(ev.clientY>innerHeight-edge)window.scrollBy(0,12);
+},{capture:true,passive:false});
+document.addEventListener('touchmove',ev=>{if(wfLift?.on&&ev.cancelable)ev.preventDefault();},{capture:true,passive:false});
+document.addEventListener('contextmenu',ev=>{if(wfLift)ev.preventDefault();},true);
+function wfLiftEnd(ev,cancel){
+ const g=wfLift;if(!g||(ev&&ev.pointerId!==g.pid))return;wfLift=null;clearTimeout(g.timer);if(!g.on)return;
+ wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';
+ const cards=wfLiftCards(g);
+ if(g.kind==='active'){
+  const order=cards.map(c=>Number(c.dataset.exerciseCard));
+  if(cancel||order.every((n,k)=>n===k)||!state.active){render();return;}
+  const old=state.active.exercises,inv=[];order.forEach((n,k)=>{inv[n]=k;});
+  state.active.exercises=order.map(n=>old[n]);
+  if(Number.isInteger(state.active.countdown?.ei))state.active.countdown.ei=inv[state.active.countdown.ei];
+  if(Number.isInteger(state.active.exercisePlayer?.ei))state.active.exercisePlayer.ei=inv[state.active.exercisePlayer.ei];
+  persist();const y=window.scrollY;render();window.scrollTo(0,y);if(typeof updateFloatingRest==='function')updateFloatingRest();
+ }else{
+  const order=cards.map(c=>Number(c.dataset.wfItem)),id=g.card.closest('[data-wf-plan-id]')?.dataset.wfPlanId;
+  if(cancel||!id||order.every((n,k)=>n===k)){wfPlanRender();return;}
+  if(wfPlanOpen?.id===id)wfPlanOpen={id,i:order.indexOf(wfPlanOpen.i)};
+  wfPlanEdit(id,t=>{t.items=order.map(n=>t.items[n]);});
+ }
+}
+document.addEventListener('pointerup',ev=>wfLiftEnd(ev,false),true);
+document.addEventListener('pointercancel',ev=>wfLiftEnd(ev,false),true);
+window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.set-card,.wf-plan-card')){ev.preventDefault();ev.stopImmediatePropagation();}},true);

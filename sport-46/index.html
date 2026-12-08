@@ -2870,7 +2870,7 @@ body.sport-fab-x #sport-fab{transform:translate(-50%,-50%) rotate(45deg)!importa
 .wf-plan-kill{position:absolute;top:0;right:0;bottom:0;width:var(--wf-kill-w,110px);border:0;border-radius:var(--happy-radius-pill) 0 0 var(--happy-radius-pill);background:var(--happy-danger);color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600}
 .wf-plan-more,.wf-plan-handle{flex:none;width:var(--happy-size-pill);height:var(--happy-size-pill);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink)}
 .wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
-.wf-plan-card.is-dragging{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
+.wf-plan-card.is-dragging,.wf-lifting{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
 .wf-plan-body{padding:0 var(--happy-space-15) var(--happy-space-8)}
 /* «Добавить упражнение» в листе тренировки и в правке — как в идущей тренировке (.button.dashed): пилюля 48 по центру,
    14 · 600, пунктир, стекло 6 % (Астамур 03.12.2026: «везде привести к единому виду»). */
@@ -3239,6 +3239,9 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .workout-extra-metrics.wf-one-row .workout-heart{display:block;background:transparent;border:0;padding:0;color:inherit;text-align:left;font:inherit;min-width:0}
 .workout-extra-metrics.wf-one-row .workout-heart strong{display:flex;align-items:center;gap:var(--happy-space-4,4px)}
 .workout-extra-metrics.wf-one-row .workout-heart .icon{width:1em;height:1em}
+/* Перетаскивание долгим нажатием на название (08.12.2026): поднятая карточка — как в режиме порядка. */
+.wf-lifting{position:relative;-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass))}
+.set-card .exercise-collapse,.wf-plan-toggle{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -11953,6 +11956,64 @@ function wfSearchScore(e,q){
 // Самые точные — первыми; внутри ряда порядок справочника.
 {const resultsBeforeRank=templateExerciseResults;
  templateExerciseResults=function(q=''){const r=resultsBeforeRank(q);if(!String(q).trim())return r;return r.map((e,i)=>[e,wfSearchScore(e,q),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);};}
+
+/* Порядок упражнений долгим нажатием на название (Астамур 08.12.2026, его «да»): задержал палец на названии —
+ * карточка приподнимается, тянешь выше или ниже, отпустил — порядок сохранён. В идущей тренировке это единственный
+ * способ; в программе — вместе с ⋯ → «Изменить порядок». Короткий тап по названию работает как раньше. */
+let wfLift=null,wfLiftClickUntil=0;
+const WF_LIFT_MS=450;
+function wfLiftCards(g){return g.kind==='active'?[...g.list.querySelectorAll(':scope > [data-exercise-card]')]:[...g.list.querySelectorAll(':scope > .wf-plan-card')];}
+document.addEventListener('pointerdown',ev=>{
+ if(ev.button>0||wfLift)return;
+ const t=ev.target.closest?.('.set-card .exercise-collapse,.wf-plan-card .wf-plan-toggle');if(!t)return;
+ const kind=t.matches('.exercise-collapse')?'active':'plan';
+ const card=kind==='active'?t.closest('[data-exercise-card]'):t.closest('.wf-plan-card');const list=card?.parentElement;if(!card||!list)return;
+ if(kind==='plan'&&wfPlanReorder)return;
+ const g={kind,el:t,card,list,x:ev.clientX,y:ev.clientY,pid:ev.pointerId,on:false};
+ if(wfLiftCards(g).length<2)return;
+ g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;g.y0=g.y;card.classList.add('wf-lifting');
+  if(typeof exerciseSwipeGesture!=='undefined')exerciseSwipeGesture=null;wfPlanGesture=null;
+  try{t.setPointerCapture?.(g.pid);}catch{}try{navigator.vibrate?.(12)}catch{}},WF_LIFT_MS);
+ wfLift=g;
+},true);
+document.addEventListener('pointermove',ev=>{
+ const g=wfLift;if(!g||ev.pointerId!==g.pid)return;
+ if(!g.on){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)>8){clearTimeout(g.timer);wfLift=null;}return;}
+ ev.preventDefault();ev.stopImmediatePropagation();
+ const cards=wfLiftCards(g),others=cards.filter(c=>c!==g.card);
+ g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;
+ const r=g.card.getBoundingClientRect(),center=r.top+r.height/2;
+ let target=others.findIndex(c=>{const q=c.getBoundingClientRect();return center<q.top+q.height/2;});if(target<0)target=others.length;
+ if(target!==cards.indexOf(g.card)){const before=g.card.getBoundingClientRect().top;
+  if(others[target])g.list.insertBefore(g.card,others[target]);else others.at(-1).after(g.card);
+  g.y+=g.card.getBoundingClientRect().top-before;g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;try{navigator.vibrate?.(6)}catch{}}
+ // У края экрана страница сама едет, чтобы дотянуть до дальних упражнений.
+ const edge=60;if(ev.clientY<edge)window.scrollBy(0,-12);else if(ev.clientY>innerHeight-edge)window.scrollBy(0,12);
+},{capture:true,passive:false});
+document.addEventListener('touchmove',ev=>{if(wfLift?.on&&ev.cancelable)ev.preventDefault();},{capture:true,passive:false});
+document.addEventListener('contextmenu',ev=>{if(wfLift)ev.preventDefault();},true);
+function wfLiftEnd(ev,cancel){
+ const g=wfLift;if(!g||(ev&&ev.pointerId!==g.pid))return;wfLift=null;clearTimeout(g.timer);if(!g.on)return;
+ wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';
+ const cards=wfLiftCards(g);
+ if(g.kind==='active'){
+  const order=cards.map(c=>Number(c.dataset.exerciseCard));
+  if(cancel||order.every((n,k)=>n===k)||!state.active){render();return;}
+  const old=state.active.exercises,inv=[];order.forEach((n,k)=>{inv[n]=k;});
+  state.active.exercises=order.map(n=>old[n]);
+  if(Number.isInteger(state.active.countdown?.ei))state.active.countdown.ei=inv[state.active.countdown.ei];
+  if(Number.isInteger(state.active.exercisePlayer?.ei))state.active.exercisePlayer.ei=inv[state.active.exercisePlayer.ei];
+  persist();const y=window.scrollY;render();window.scrollTo(0,y);if(typeof updateFloatingRest==='function')updateFloatingRest();
+ }else{
+  const order=cards.map(c=>Number(c.dataset.wfItem)),id=g.card.closest('[data-wf-plan-id]')?.dataset.wfPlanId;
+  if(cancel||!id||order.every((n,k)=>n===k)){wfPlanRender();return;}
+  if(wfPlanOpen?.id===id)wfPlanOpen={id,i:order.indexOf(wfPlanOpen.i)};
+  wfPlanEdit(id,t=>{t.items=order.map(n=>t.items[n]);});
+ }
+}
+document.addEventListener('pointerup',ev=>wfLiftEnd(ev,false),true);
+document.addEventListener('pointercancel',ev=>wfLiftEnd(ev,false),true);
+window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.set-card,.wf-plan-card')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
 
 /* Таймер-циферблат (Астамур 27.11.2026, макет «Сейчас» на холсте «Sport: таймер-циферблат»).
  * Таймер — то же упражнение, развёрнутое на весь экран: строки внизу — его подходы, всё, что намерил таймер,
