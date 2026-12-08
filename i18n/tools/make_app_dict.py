@@ -21,6 +21,7 @@ LANGS = ("en", "de", "es")
 strings = json.load(open("i18n/work/strings.json", encoding="utf-8"))
 strings.sort(key=lambda s: app not in s["apps"])   # свои строки — первыми
 PH = re.compile(r"\{[^{}]*\}")
+TAG = re.compile(r"<[^<>]+>")
 TR = {l: json.load(open(f"i18n/{l}.json", encoding="utf-8")) for l in LANGS}
 
 # ── защита подписей по ширине экрана ──
@@ -163,16 +164,30 @@ for lang in LANGS:
                 derived.append((m.group(2).strip(), out[len(m.group(1)):].strip()))
             elif n and out.endswith(n.group(2)):
                 derived.append((n.group(1).strip(), out[:-len(n.group(2))].strip()))
+            # «<b>В остальное время</b> — меньше <b>{kcal}</b> ккал…»: на экране каждый кусок между тегами — свой текст;
+            # кусок к куску, если теги и подстановки стоят на тех же местах (08.12.2026)
+            if TAG.search(ru) and TAG.search(out):
+                rf, of = TAG.split(ru), TAG.split(out)
+                if len(rf) == len(of) and all(bool(PH.fullmatch(a.strip())) == bool(PH.fullmatch(b.strip())) for a, b in zip(rf, of)):
+                    derived += [(a.strip(), b.strip()) for a, b in zip(rf, of)
+                                if a.strip() and not PH.search(a) and re.search("[А-Яа-яЁё]", a)]
             # «Было · {дата}»: на экране части через « · » переводятся по одной — слову нужна своя строка
             rp, op = ru.split(" · "), out.split(" · ")
             if len(rp) > 1 and len(rp) == len(op):
                 derived += [(a.strip(), b.strip()) for a, b in zip(rp, op) if not PH.search(a) and a.strip()]
         else:
             exact.setdefault(ru, out)
+            if TAG.search(ru) and TAG.search(out):   # то же для строк с тегами без подстановок
+                rf, of = TAG.split(ru), TAG.split(out)
+                if len(rf) == len(of):
+                    derived += [(a.strip(), b.strip()) for a, b in zip(rf, of) if a.strip() and re.search("[А-Яа-яЁё]", a)]
     for a, b in derived:   # после настоящих строк: выведенная не заменяет точную
         exact.setdefault(a, b)
     for a, t in json.load(open("i18n/extra-strings.json", encoding="utf-8"))["strings"].items():   # части, собранные кодом
-        exact.setdefault(a, t[lang])
+        if PH.search(a):
+            tpl.append([a, t[lang]])
+        else:
+            exact.setdefault(a, t[lang])
     d = {"v": 2, "lang": lang, "app": app, "exact": exact, "tpl": tpl, "forms": forms[lang]}
     if extra.get(lang):
         d["extra"] = extra[lang]

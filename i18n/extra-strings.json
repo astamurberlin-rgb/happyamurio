@@ -40,6 +40,176 @@
    "en": "2 medium",
    "de": "2 mittelgroße",
    "es": "2 medianos"
+  },
+  "Источник и версия указаны в карточке.": {
+   "en": "The source and version are shown on the card.",
+   "de": "Quelle und Version stehen auf der Karte.",
+   "es": "La fuente y la versión se indican en la ficha."
+  },
+  "Норма — своя из Настроек, иначе рекомендуемая.": {
+   "en": "Target: your own from Settings, otherwise the recommended one.",
+   "de": "Richtwert: dein eigener aus den Einstellungen, sonst der empfohlene.",
+   "es": "Objetivo: el tuyo de Ajustes o, si no, el recomendado."
+  },
+  "{n} продуктов в {g} группах.": {
+   "en": "{n} foods in {g} groups.",
+   "de": "{n} Lebensmittel in {g} Gruppen.",
+   "es": "{n} alimentos en {g} grupos."
+  },
+  "Библиотека десертов.": {
+   "en": "Dessert library.",
+   "de": "Dessert-Bibliothek.",
+   "es": "Biblioteca de postres."
+  },
+  "Загрузка библиотеки…": {
+   "en": "Loading library…",
+   "de": "Bibliothek wird geladen…",
+   "es": "Cargando biblioteca…"
+  },
+  "Библиотека десертов {v} (ChatGPT, {d}).": {
+   "en": "Dessert library {v} (ChatGPT, {d}).",
+   "de": "Dessert-Bibliothek {v} (ChatGPT, {d}).",
+   "es": "Biblioteca de postres {v} (ChatGPT, {d})."
+  },
+  "{n} записей: {a} карточек этикеток и расчётных моделей в этом каталоге и {b} отметок у продуктов BLS, USDA, кавказской и узбекской кухни.": {
+   "en": "{n} items: {a} label cards and calculated models in this catalog and {b} tags on BLS, USDA, Caucasian and Uzbek cuisine foods.",
+   "de": "{n} Einträge: {a} Etikettenkarten und berechnete Modelle in diesem Katalog und {b} Markierungen bei Lebensmitteln aus BLS, USDA, kaukasischer und usbekischer Küche.",
+   "es": "{n} entradas: {a} fichas de etiquetas y modelos calculados en este catálogo y {b} marcas en alimentos de BLS, USDA y de las cocinas caucásica y uzbeka."
+  },
+  "Варенья, джемы, компоты, фрукты в сиропе и цукаты.": {
+   "en": "Preserves, jams, compotes, fruit in syrup and candied fruit.",
+   "de": "Konfitüren, Marmeladen, Kompotte, Früchte in Sirup und kandierte Früchte.",
+   "es": "Confituras, mermeladas, compotas, fruta en almíbar y fruta confitada."
+  },
+  "{n} позиций: {a} карточек по справочникам и {b} отметок у продуктов BLS и USDA.": {
+   "en": "{n} items: {a} cards from reference books and {b} tags on BLS and USDA foods.",
+   "de": "{n} Positionen: {a} Karten aus Nachschlagewerken und {b} Markierungen bei BLS- und USDA-Lebensmitteln.",
+   "es": "{n} elementos: {a} fichas de obras de referencia y {b} marcas en alimentos de BLS y USDA."
+  },
+  "Продукты BLS, USDA и кухонь, входящие в коллекцию, остаются в своих каталогах (без второй карточки): у них появляется слово «десерт» в поиске, у записей USDA — русское название.": {
+   "en": "BLS, USDA and cuisine foods in the collection stay in their own catalogs (no second card): they get the word “dessert” in search, and USDA entries get a Russian name.",
+   "de": "Lebensmittel aus BLS, USDA und den Küchen in der Sammlung bleiben in ihren Katalogen (ohne zweite Karte): Sie bekommen in der Suche das Wort „Dessert“, USDA-Einträge einen russischen Namen.",
+   "es": "Los alimentos de BLS, USDA y de las cocinas que están en la colección se quedan en sus catálogos (sin segunda ficha): en la búsqueda llevan la palabra «postre» y las entradas de USDA, un nombre en ruso."
+  },
+  "Этикетка относится к своему продукту и региону; расчётные модели помечены и не выдаются за измерения. Неизвестные микроэлементы остаются неизвестными — не нулями. «Менее N» на этикетке показывается как граница. Углеводы этикеток США (включая клетчатку) — отдельной строкой, как у USDA.": {
+   "en": "A label applies to its own product and region; calculated models are marked and not presented as measurements. Unknown micronutrients stay unknown, not zero. “Less than N” on a label is shown as a limit. Carbs from US labels (including fiber) are a separate row, as in USDA.",
+   "de": "Ein Etikett gilt für sein Produkt und seine Region; berechnete Modelle sind gekennzeichnet und werden nicht als Messungen ausgegeben. Unbekannte Mikronährstoffe bleiben unbekannt, nicht null. „Weniger als N“ auf dem Etikett wird als Grenze angezeigt. Kohlenhydrate von US-Etiketten (inklusive Ballaststoffe) stehen in einer eigenen Zeile, wie bei USDA.",
+   "es": "Una etiqueta corresponde a su propio producto y región; los modelos calculados están marcados y no se presentan como mediciones. Los micronutrientes desconocidos siguen siendo desconocidos, no cero. «Menos de N» en una etiqueta se muestra como límite. Los carbohidratos de etiquetas de EE. UU. (incluida la fibra) van en una fila aparte, como en USDA."
+  },
+  "Свободный шаблон для состава и собственных мер.": {
+   "en": "A free template for composition and your own measures.",
+   "de": "Eine freie Vorlage für Zusammensetzung und eigene Maße.",
+   "es": "Una plantilla libre para la composición y tus propias medidas."
+  },
+  "CSV за выбранный период: {n} записей.": {
+   "en": "CSV for the selected period: {n} entries.",
+   "de": "CSV für den gewählten Zeitraum: {n} Einträge.",
+   "es": "CSV del periodo seleccionado: {n} entradas."
+  },
+  "Пустая ячейка — нет данных.": {
+   "en": "An empty cell means no data.",
+   "de": "Leere Zelle: keine Daten.",
+   "es": "Celda vacía: sin datos."
+  },
+  "Добавки содержат значения и статусы состава сохранённой порции.": {
+   "en": "Supplements contain the values and composition statuses of the saved portion.",
+   "de": "Supplements enthalten Werte und Zusammensetzungsstatus der gespeicherten Portion.",
+   "es": "Los suplementos contienen los valores y estados de composición de la ración guardada."
+  },
+  "Железо (элементарный)": {
+   "en": "Iron (elemental)",
+   "de": "Eisen (elementar)",
+   "es": "Hierro (elemental)"
+  },
+  "Кальций (элементарный)": {
+   "en": "Calcium (elemental)",
+   "de": "Calcium (elementar)",
+   "es": "Calcio (elemental)"
+  },
+  "Магний (элементарный)": {
+   "en": "Magnesium (elemental)",
+   "de": "Magnesium (elementar)",
+   "es": "Magnesio (elemental)"
+  },
+  "Селен (элементарный)": {
+   "en": "Selenium (elemental)",
+   "de": "Selen (elementar)",
+   "es": "Selenio (elemental)"
+  },
+  "Цинк (элементарный)": {
+   "en": "Zinc (elemental)",
+   "de": "Zink (elementar)",
+   "es": "Zinc (elemental)"
+  },
+  "Компонент": {
+   "en": "Component",
+   "de": "Komponente",
+   "es": "Componente"
+  },
+  "Условия KOGL ↗": {
+   "en": "KOGL terms ↗",
+   "de": "KOGL-Bedingungen ↗",
+   "es": "Condiciones KOGL ↗"
+  },
+  "исходное": {
+   "en": "original",
+   "de": "Original",
+   "es": "original"
+  },
+  "маленькое яйцо": {
+   "en": "small egg",
+   "de": "kleines Ei",
+   "es": "huevo pequeño"
+  },
+  "среднее яйцо": {
+   "en": "medium egg",
+   "de": "mittelgroßes Ei",
+   "es": "huevo mediano"
+  },
+  "мерная ложка": {
+   "en": "scoop",
+   "de": "Messlöffel",
+   "es": "cacito dosificador"
+  },
+  "половинка": {
+   "en": "half",
+   "de": "Hälfte",
+   "es": "mitad"
+  },
+  "таблетка": {
+   "en": "tablet",
+   "de": "Tablette",
+   "es": "comprimido"
+  },
+  "ядро": {
+   "en": "kernel",
+   "de": "Kern",
+   "es": "grano"
+  },
+  "ядер": {
+   "en": "kernels",
+   "de": "Kerne",
+   "es": "granos"
+  },
+  "Источники состава: {x}. Источник и версия указаны в карточке. Норма — своя из Настроек, иначе рекомендуемая.": {
+   "en": "Nutrient sources: {x}. The source and version are shown on the card. Target: your own from Settings, otherwise the recommended one.",
+   "de": "Nährwertquellen: {x}. Quelle und Version stehen auf der Karte. Richtwert: dein eigener aus den Einstellungen, sonst der empfohlene.",
+   "es": "Fuentes de nutrientes: {x}. La fuente y la versión se indican en la ficha. Objetivo: el tuyo de Ajustes o, si no, el recomendado."
+  },
+  "— {x} при любой калорийности.": {
+   "en": "— {x} at any calorie count.",
+   "de": "— {x} bei jeder Kalorienmenge.",
+   "es": ": {x} con cualquier cantidad de calorías."
+  },
+  "Неизвестное значение — не ноль. Доля плодов и добавленный сахар — только если они есть в источнике.": {
+   "en": "An unknown value is not zero. Fruit share and added sugar are shown only if the source has them.",
+   "de": "Ein unbekannter Wert ist nicht null. Fruchtanteil und zugesetzter Zucker nur, wenn die Quelle sie angibt.",
+   "es": "Un valor desconocido no es cero. La proporción de fruta y el azúcar añadido, solo si la fuente los indica."
+  },
+  "нет данных о калориях": {
+   "en": "no calorie data",
+   "de": "keine Kaloriendaten",
+   "es": "sin datos de calorías"
   }
  }
 }
