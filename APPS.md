@@ -1,4 +1,4 @@
-# Карта приложений Happy
+# Карта приложений Amurio
 
 Сайт публикуется из ветки `main` репозитория `astamurberlin-rgb/happyamurio`.
 
@@ -6,9 +6,9 @@
 
 | Приложение | Открыть | Папка |
 | --- | --- | --- |
-| Happy Day | https://amurio.app/day/ | `day-62/` |
-| Happy Meal | https://amurio.app/meal/ | `meal-34/` |
-| Happy Sport | https://amurio.app/sport/ | `sport-46/`, исходники — `sport-46/sport/src/` |
+| Amurio Day | https://amurio.app/day/ | `day-62/` |
+| Amurio Meal | https://amurio.app/meal/ | `meal-34/` |
+| Amurio Sport | https://amurio.app/sport/ | `sport-46/`, исходники — `sport-46/sport/src/` |
 
 Точный номер версии виден внизу настроек приложения. Служебно он записан в `shared/apps.json`: по этому файлу приложения находят друг друга, а проверки узнают, что проверять.
 
@@ -33,7 +33,7 @@
 
 | Страница | Версия | Открыть | Папка |
 | --- | --- | --- | --- |
-| Happy Notes — дневники и заметки | 2.1.1 | https://amurio.app/files-2/ | `files-2/` |
+| Amurio Notes — дневники и заметки | 2.1.1 | https://amurio.app/files-2/ | `files-2/` |
 | Файлы — прежний просмотр тех же документов | 1.7 | https://amurio.app/files/ | `files/` |
 | Дизайн-система — правила стиля и токены | 1.0 | https://amurio.app/design-system/ | `design-system/` |
 | Color Studio — палитры трёх приложений | 12.11 | https://amurio.app/prototypes/studio.html | `prototypes/` |
@@ -41,9 +41,9 @@
 | Студия дуг — дуга кольца энергии Day | 1.2 | https://amurio.app/prototypes/arc-studio/ | `prototypes/arc-studio/` |
 | Советы — какую модель ИИ брать под задачу | 1.4 | https://amurio.app/tips/ | `tips/` |
 
-Ключ доступа к Happy Notes и «Файлам» живёт только в ссылке и в браузере устройства. В репозиторий он не попадает.
+Ключ доступа к Amurio Notes и «Файлам» живёт только в ссылке и в браузере устройства. В репозиторий он не попадает.
 
-Icon Studio собирается в Sites у ChatGPT. При переносе оттуда сохранить файл `icon-studio/happy-studio-account.js` и его подключение в `index.html`: это вход в аккаунт Happy, общий с Color Studio.
+Icon Studio собирается в Sites у ChatGPT. При переносе оттуда сохранить файл `icon-studio/happy-studio-account.js` и его подключение в `index.html`: это вход в аккаунт Amurio, общий с Color Studio.
 
 ## Где что лежит
 
@@ -58,7 +58,7 @@ Icon Studio собирается в Sites у ChatGPT. При переносе о
 | `meal-img/` | Картинки еды для «Сборников» Meal. |
 | `meal-data/` | Справочники продуктов для Color Studio и проверок. |
 | ветка `meal-libraries` | Каталоги продуктов Meal: BLS, USDA, узбекская кухня, десерты, БАДы и другие. Приложение читает их по списку `manifest.json` из этой ветки. |
-| `supabase/` | Серверная часть Happy Notes и обмена студий. |
+| `supabase/` | Серверная часть Amurio Notes и обмена студий. |
 | `prototypes/` | Студии и отдельные прототипы. |
 | `CHANGELOG.md` | Что и когда выпущено. |
 | `DATA-STORAGE.md` | Где хранятся записи пользователей. |
