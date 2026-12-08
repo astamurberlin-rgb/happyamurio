@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Day">
-<title>Happy Day · Update 62.16</title>
+<title>Happy Day · Update 62.17</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-day-20261125-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-day-20261125-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-day-20261125-glass-152.png">
@@ -1463,7 +1463,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 </div>
 
 <div class="app" data-happy-kb-frame>
-<aside id="day-auth-pause" hidden style="padding:12px;background:#fff0d5;color:#4d3000"><b>Вход изменился в другой вкладке. Эта копия приостановлена.</b><p>Экран и незавершённый текст оставлены на месте. Сначала сохрани или скопируй текст из редактора. JSON включает только уже записанные данные. В другой аккаунт ничего не переносится.</p><label><input type="checkbox" id="day-auth-restart-ready"> Я сохранил или скопировал незавершённый текст</label><button type="button" id="day-auth-restart" disabled>Перезапустить с новым входом</button></aside>
+<aside id="day-auth-pause" hidden style="padding:12px;background:#fff0d5;color:#4d3000"><b>Вход изменился в другой вкладке. Эта копия приостановлена.</b><p>Экран и незавершённый текст оставлены на месте. Сначала сохрани или скопируй текст из редактора. В выгрузку попадут только уже сохранённые записи. В другой аккаунт ничего не переносится.</p><label><input type="checkbox" id="day-auth-restart-ready"> Незавершённый текст сохранён или скопирован</label><button type="button" id="day-auth-restart" disabled>Перезапустить с новым входом</button></aside>
 
 
   <!-- ДЕНЬ -->
@@ -1664,7 +1664,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     </section>
     <section class="happy-section" data-happy-section="developer" hidden><h2 class="happy-heading">Для разработчика</h2>
     <label class="happy-app-link" for="devActivityPage"><span class="happy-app-name">Страница «Активность»</span><input class="happy-switch" id="devActivityPage" type="checkbox" role="switch"></label>
-    <div id="devDayBotRow" hidden><label class="happy-app-link" for="devDayBot"><span class="happy-app-name">Бот дня (прототип)</span><input class="happy-switch" id="devDayBot" type="checkbox" role="switch"></label></div>
+    <div id="devDayBotRow" hidden><label class="happy-app-link" for="devDayBot"><span class="happy-app-name">Бот дня</span><input class="happy-switch" id="devDayBot" type="checkbox" role="switch"></label></div>
     <div class="eyebrow"><span>Выгрузка</span></div>
     <div class="happy-card"><div class="happy-actions"><button class="happy-button" id="expJson">Выгрузить дневник</button><button class="happy-button" id="expCsv">Выгрузить CSV</button></div><p class="happy-note">Весь дневник Day одним файлом. На телефоне выбери «Сохранить в Файлы». Загружать его обратно не нужно: дневник хранится в аккаунте и приходит на устройство сам.</p></div>
     <div class="eyebrow"><span>Из трекеров</span></div>
@@ -1682,7 +1682,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     </section>
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="update-history-link" data-care-open="updates"><span>История обновлений</span><small>Что нового в Happy Day · версии и изменения</small></button></div>
-    <footer class="app-version happy-version" data-app-version="62.16" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.16</div><small>Обновлено 06.12.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="62.17" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.17</div><small>Обновлено 06.12.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -1703,7 +1703,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <p>Я помогаю замечать. Замечать, что с тобой происходит, — часто первый шаг к решению. Что ты чувствуешь, решаешь ты, а я записываю это твоими словами. Я не ставлю оценок, не даю советов и не говорю, что делать. Я помощник в ежедневных делах и не заменяю лечение. Отметки можно выгрузить и посмотреть, как одно связано с другим.</p>
     <p>«После обеда» — это «Обед». «До обеда» — предыдущий раздел в твоём порядке на этот день.</p>
     <p>Можно назвать другой день: «позавчера», «28 ноября», «28.11», «28-го», «3 дня назад», «в пятницу». Покажу дату в ответе. Будущий день не отмечаю.</p>
-    <p>Без даты отмечу за сегодня. Если в «Сейчас» нет нужной шкалы, предложу раздел, где она есть. Если говоришь что ощущение быстро прошло, но не называешь раздел или о вчерашнем дне без раздела, уточню, куда записать.</p>
+    <p>Без даты отмечу за сегодня. Если в «Сейчас» нет нужной шкалы, предложу раздел, где она есть. Если скажешь, что ощущение быстро прошло, или расскажешь о вчерашнем дне и не назовёшь раздел, уточню, куда записать.</p>
     <p>«В утро» означает «утром». Для «днём» выберу твой раздел «День» с нужной шкалой или спрошу, куда записать. У каждого ощущения свой раздел. Степень выбираю по твоим подписям шкалы.</p>
     <p>Не нужен особый порядок слов: «Сонливость прошла быстро» и «Быстро прошла сонливость» означают одно и то же. Вопросы и неясные фразы сами ничего не записывают.</p>
     <p>Можно назвать сразу два ощущения. Понятное отмечу по твоим шкалам. Если слово неясно, покажу, что сохранил, и спрошу об остальном.</p>
@@ -1712,13 +1712,13 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <p>Если скажешь «запиши три кофе», прибавлю три к единственному подходящему счётчику. Если видов кофе несколько, покажу их названия. Команда «к счётчику Кофе» выбирает его по имени.</p>
     <p>После прибавки покажу дату, название и новый итог. «Отменить» снимет только нажатия из этой фразы.</p>
     <p>«Поправь энергию после завтрака на бодро», «нет, настроение отлично» или «не нет сил, а бодро» поменяют уже сохранённую отметку. Если подходят две, спрошу, какую поправить. Если отметки ещё нет, сам новую не поставлю, а предложу. «Убери кофе» снимет одно нажатие счётчика, «тренировки не было, убери» или «прогулки не было» — галочку.</p>
-    <p>«Удали последнюю запись» удалит то, что я последним записал в этом чате. Если в чате ещё ничего не записано, спрошу, какую отметку удалить. «Удали энергию» или «удали энергию после обеда» удалит отметку; если их несколько, спрошу какую. «Перенеси на вчера», «перенеси энергию на вечер», «это было утром, а не вечером» перенесут отметку. После удаления и переноса можно нажать «Отменить». Запись дневника удаляется в самом дневнике.</p>
+    <p>«Удали последнюю запись» удалит то, что я последним записал в этом чате. Если в чате ещё ничего не записано, спрошу, какую отметку удалить. «Удали энергию» или «удали энергию после обеда» удалит отметку; если их несколько, спрошу, какую. «Перенеси на вчера», «перенеси энергию на вечер», «это было утром, а не вечером» перенесут отметку. После удаления и переноса можно нажать «Отменить». Запись дневника удаляется в самом дневнике.</p>
     <p>Время занятия: «работал полчаса», «полтора часа работы», «работал с 10 до 12», «сидел в телефоне 3 часа» прибавят строку к тегу с временем. «Сколько я сегодня работал» покажет итог и ничего не запишет. «Убери работу» снимет последнюю строку, «работал не 2 часа, а 3» поправит её. «Кофе минус два» снимет два нажатия, «обнули кофе» — все за день. Если тега с временем нет («медитировал 20 минут»), предложу сохранить фразу в заметку дня.</p>
     <p>После записи покажу дату, раздел и отметку. Кнопка «Отменить» вернёт прежнее значение.</p>
     <p>«Запиши в дневник: …», «Дневник: …», «Заметка: …», «Добавь заметку к утру: …» сохранят текст слово в слово. Двоеточие можно не ставить. «Допиши к последней записи: …» добавит текст к последней записи дневника. Раздел дневника можно назвать: «в блокнот Сны». Если такого нет, предложу основной.</p>
     <p>Если в рассказе нет шкалы, тега или счётчика, спрошу, записать ли его в дневник. «Хочу записать в дневник» — следующее сообщение уйдёт в дневник. «Что я писал в дневнике?» и «Покажи заметку дня» только покажут записи.</p>
     <p>«Мне плохо, помоги» или «что делать, мне плохо» — покажу, куда обратиться: экстренная помощь — 112. На «мне плохо» без подробностей спрошу, что именно, и тоже покажу этот номер. «Плохо спал» — обычная отметка.</p>
-    <p>Если открыть чат микрофоном из раздела, например из «Утра», без названного раздела и дня запишу туда и за тот день: «энергия бодро» — в «Утро», «заметка: …» — заметка к «Утру». Раздел во фразе главнее: «энергия бодро вечером» — в «Вечер». Если такой шкалы в разделе нет, спрошу, куда записать.</p>
+    <p>Если открыть чат микрофоном из раздела, например из «Утра», а во фразе нет раздела и дня, запишу туда и за тот день: «энергия бодро» — в «Утро», «заметка: …» — заметка к «Утру». Раздел во фразе главнее: «энергия бодро вечером» — в «Вечер». Если такой шкалы в разделе нет, спрошу, куда записать.</p>
     <p>Фразы разбираются на устройстве. Отметка сохраняется в аккаунт Day.</p>
   </section>
 
@@ -1824,7 +1824,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <div class="toast" id="toast"></div>
 
 <!-- Day 59: общий вход, общий модуль хранения и обмена, общие файлы витрины; затем запуск и раскладка Day. -->
-<script src="./shared/happy-account.js?v=62.16"></script>
+<script src="./shared/happy-account.js?v=62.17"></script>
 <script src="./shared/happy-input.js?v=61"></script>
 <script src="./shared/happy-fields.js?v=61"></script>
 <!-- барабан времени и длительности — общий кусок Day и Sport (21.11.2026) -->
@@ -1841,6 +1841,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-screens.js?v=62.15"></script>
 <script src="./shared/happy-privacy.js?v=61.6"></script>
 <script src="./shared/happy-welcome.js?v=62"></script>
+<script src="./shared/happy-i18n.js?v=62"></script>
 <script src="./shared/happy-person.js?v=62"></script>
 <script src="./shared/happy-goals.js?v=61"></script>
 <script src="./day-docs.js?v=61"></script>
@@ -1877,12 +1878,12 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-energy-ring.js?v=61.6"></script>
 <script src="./energy-widget.js?v=61.6"></script>
 <script src="./shared/release-notes.js?v=61"></script>
-<script src="./release-notes.js?v=62.16"></script>
+<script src="./release-notes.js?v=62.17"></script>
 <script src="./shared/happy-links.js?v=61"></script>
 <script src="./shared/happy-settings-developer.js?v=61"></script>
 <script src="./shared/happy-sample.js?v=62"></script>
 <script src="./day-sample.js?v=62"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.16')}catch(e){}</script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.17')}catch(e){}</script>
 <link rel="stylesheet" href="./diary.css?v=62.9">
 <link rel="stylesheet" href="./diary-navigation.css?v=1">
 <link rel="stylesheet" href="./diary-composer.css?v=62.9">
@@ -2357,7 +2358,7 @@ function ask2(title, l1, v1, l2, v2){
     document.getElementById('askTitle').textContent=title;
     var i=document.getElementById('askInput'), j=document.getElementById('askInput2'), L=document.getElementById('askL2');
     i.style.display=''; i.value=v1||''; i.placeholder=l1||'';
-    /* вторая подсказка длинная («по сколько прибавлять — по умолчанию 1») — подпись над полем, а не внутри (п. 15) */
+    /* вторая подсказка длинная («шаг — по умолчанию 1») — подпись над полем, а не внутри (п. 15) */
     L.textContent=l2?l2.charAt(0).toUpperCase()+l2.slice(1):''; L.hidden=!l2;
     j.style.display=''; j.value=v2||''; j.placeholder='';
     var a0=i.value, b0=j.value;
@@ -2781,7 +2782,7 @@ function tapUndo(k){
   toast(tapDef(k).t+' −'+(rec.n||1)+(rec.t?' ('+rec.t+')':''));
 }
 function newTap(){
-  ask2('Новый счётчик','например: шот кофе','','по сколько прибавлять — по умолчанию 1','').then(function(r){
+  ask2('Новый счётчик','например: шот кофе','','шаг — по умолчанию 1','').then(function(r){
     if(!r) return;
     var t=(r.a||'').trim(); if(!t) return;
     if(nameTaken(DB.taps,t)){ dupWarn(t); return }
@@ -4265,8 +4266,8 @@ function jrPrintMake(sel){
   function draw(ctx){
     var r=jrRange(), one=JR_PER==='today', y=P+6;
     function font(sz,w){ ctx.font=(w||500)+' '+sz+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif' }
-    function txt(s,x,yy,sz,w,c,al){ font(sz,w); ctx.fillStyle=c||'#fff'; ctx.textAlign=al||'left'; ctx.fillText(s,x,yy) }
-    function wrap(s,sz,w,maxW){ font(sz,w); var out=[], line=''; String(s).split(/\s+/).forEach(function(wd){ var t=line?line+' '+wd:wd;
+    function txt(s,x,yy,sz,w,c,al){ font(sz,w); ctx.fillStyle=c||'#fff'; ctx.textAlign=al||'left'; ctx.fillText(window.HappyI18n&&HappyI18n.text?HappyI18n.text(String(s)):s,x,yy) }   // язык интерфейса (08.12.2026)
+    function wrap(s,sz,w,maxW){ font(sz,w); var out=[], line=''; String(window.HappyI18n&&HappyI18n.text?HappyI18n.text(String(s)):s).split(/\s+/).forEach(function(wd){ var t=line?line+' '+wd:wd;
       if(ctx.measureText(t).width>maxW&&line){ out.push(line); line=wd } else line=t }); if(line) out.push(line); return out }
     function para(s,x,sz,w,c,maxW,lh){ wrap(s,sz,w,maxW).forEach(function(l){ y+=lh||sz*1.35; txt(l,x,y,sz,w,c) }) }
     function rr(x,yy,w,h,rad,fill,stroke){ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,yy,w,h,rad); else ctx.rect(x,yy,w,h); if(fill){ ctx.fillStyle=fill; ctx.fill() } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke() } }
@@ -4457,7 +4458,7 @@ function mindEnd(){
   if(s.m.ss[s.i][1]<5){ s.m.ss.splice(s.i,1); mindTotals(s.m); if(!s.m.ss.length) delete DB.days[MIND.d].mind }
   saveNow();
 }
-/* дневник собран из хранилища заново (правка с другого устройства): идущий заход возвращается на место */
+/* дневник собранно из хранилища заново (правка с другого устройства): идущий заход возвращается на место */
 function mindRebind(){
   if(!MIND.on||mindSession()) return;
   var e=day(MIND.d), m=e.mind||(e.mind={sec:0,n:0,ss:[]});
@@ -4946,7 +4947,7 @@ function paint(){
     $('lkBack').hidden=true;$('lkPair').hidden=true;$('lkListWrap').hidden=false;$('lkListStats').hidden=true;
     $('lkTitle').textContent='Связи';
     $('lkSum').textContent=!ALL.length?'Пока нет записей. Отмечай оценки несколько дней, и здесь появятся связи.'
-      :'Добавь шкалы разделам в настройках — сравнивать пока нечего.';
+      :'Добавь шкалы к разделам в настройках — сравнивать пока нечего.';
     $('lkLists').innerHTML='';
     return;
   }
@@ -5007,7 +5008,7 @@ function paintOut(i0,i1){
   if(res.flat.length)
     html+='<div class="eyebrow"><span>Без заметной разницы</span></div><div class="card flatBox">'+
       cap(res.flat.map(function(f){return esc(title(f)).toLowerCase()}).join(', '))+
-      '<small>Это тоже результат: на эти ощущения отметка за период не повлияла.</small></div>';
+      '<small>За этот период заметной связи отметки с этими ощущениями нет.</small></div>';
   $('lkLists').innerHTML=html;barKeep();
   listStats('По ощущениям',res.all,title,i0,i1,null);
 }
@@ -5300,7 +5301,7 @@ function statsHtml(){
   h+='<h4 class="lkStatHead">Сравнение по дням</h4><dl>'+
     (f.skip||f.r==null?row('Разница','мало дней для сравнения')
       :row(PC.isTag?'С отметкой / без':'Больше обычного / меньше',f1(f.a)+' / '+f1(f.b))+
-       row('Связь по дням (Спирмен)','r = '+String(Math.round(f.r*100)/100).replace('.',',')+' · '+fmtP(f.p)))+'</dl>';
+       row('Связь по дням','r = '+String(Math.round(f.r*100)/100).replace('.',',')+' · '+fmtP(f.p)))+'</dl>';
   if(isStep(m)){
     var lvs=[];for(var q=m.lo;q<=m.hi;q++)lvs.push(q);
     h+='<h4 class="lkStatHead">Деления шкалы</h4><dl>'+lvs.map(function(q){return row(stepWord(m,q),numTxt(m,q))}).join('')+'</dl>';
@@ -5376,7 +5377,7 @@ function download(name,text,type){
   if(f){
     navigator.share({files:[f],title:name}).then(function(){ toast('Файл передан') },function(err){
       if(err&&err.name==='AbortError') toast('Выгрузка отменена — файл не сохранён');
-      else toastLong('«Поделиться» не открылось — файл не сохранён');
+      else toastLong('Окно «Поделиться» не открылось — файл не сохранён');
     });
     return;
   }
@@ -5419,7 +5420,7 @@ document.getElementById('expCsv').addEventListener('click',function(){
       rows.push(r.join(','));
     });
   });
-  Object.keys(DB.days).concat(SelfCare.sportDates()).filter(function(d,i,a){return a.indexOf(d)===i}).sort().forEach(function(d){SelfCare.journalEvents(d).forEach(function(x){var row=Array(head.length).fill('');row[0]=d;row[1]=x.title;row[2]=x.t;row[row.length-1]=x.sub;rows.push(row.map(q).join(','))})});
+  Object.keys(DB.days).concat(SelfCare.sportDates()).filter(function(d,i,a){return a.indexOf(d)===i}).sort().forEach(function(d){SelfCare.journalEvents(d).forEach(function(x){var row=Array(head.length).fill('');row[0]=d;row[1]=window.HappyI18n&&HappyI18n.text?HappyI18n.text(x.title):x.title;row[2]=x.t;row[row.length-1]=x.sub;rows.push(row.map(q).join(','))})});
   download('happyday-'+todayISO()+'.csv', rows.join('\n'), 'text/csv');
 });
 /* ── Файл из трекера ──
@@ -5507,7 +5508,7 @@ function renderTaps(){
 function sectionMarkup(S,si){
     var sc=(S.scales||[]), tg=(S.tags||[]);
     var body =
-      '<div class="subTitle">Шкалы — порядок задаёт порядок колец</div>'+
+      '<div class="subTitle">Шкалы — в этом же порядке идут кольца</div>'+
       (sc.length? '<div class="scaleList">'+sc.map(function(mk,i){
         var m=DB.metrics.filter(function(x){return x.k===mk})[0];
         if(!m) return '';
@@ -5797,7 +5798,7 @@ document.getElementById('addCnt').addEventListener('click',function(){
   var ren=e.target.closest('[data-ren]'), del=e.target.closest('[data-del]');
   if(ren){
     var i=+ren.dataset.ren.slice(1), c=DB.taps[i]; if(!c) return;
-    ask2('Счётчик: название и шаг','название',c.t,'по сколько прибавлять',String(c.step||1)).then(function(r){
+    ask2('Счётчик: название и шаг','название',c.t,'шаг',String(c.step||1)).then(function(r){
       if(!r) return;
       var t=(r.a||'').trim();
       if(t && nameTaken(DB.taps, t, i)){ dupWarn(t); return }
@@ -5939,11 +5940,11 @@ function scPvVal(e,m){
   var j=e.sel&&e.sel[0]==='s'?+e.sel.slice(1):3; e.sel='s'+j;
   return SMIN+(j*20+10)/100*(SMAX-SMIN);
 }
-/* Лаборатория 22.11.2026 (логика настроек Day, п. 6–7): что хорошо у шкалы — «Меньше лучше» | «Баланс» | «Больше лучше».
+/* Лаборатория 22.11.2026 (логика настроек Day, п. 6–7): что хорошо у шкалы — «Меньше — лучше» | «Баланс» | «Больше — лучше».
    Два варианта окна, Астамур выберет глазами: 'seg' — три сегмента и под ними живая полоска; 'zone' — только полоска,
    зона «хорошо» двигается пальцем: у левого края — меньше лучше, у правого — больше лучше, между — баланс. */
 var SC_GOOD_UI='zone';   /* Астамур 22.11.2026 выбрал вариант «Ползунок»: зона «хорошо» двигается прямо по полоске */
-var SC_GOOD={less:'Меньше лучше',mid:'Баланс',more:'Больше лучше'};
+var SC_GOOD={less:'Меньше — лучше',mid:'Баланс',more:'Больше — лучше'};
 function scEdge(e,m,side){ var w=e.kind==='step'?m.w:e.sw; return (w&&w[side==='l'?0:w.length-1])||'' }
 function scZone(e){ var c=e.good==='less'?.2:e.good==='more'?.8:e.mid; return {l:(c-.2)*100,w:40} }
 function scGoodHtml(e,m){
@@ -6134,7 +6135,7 @@ document.getElementById('scEd').addEventListener('click',function(ev){
 /* ═══════════ НАВИГАЦИЯ ═══════════ */
 if(globalThis.SheetFold) SheetFold.prepareHome=function(){ renderNow(); nwSide() };
 function updateDayDiskLabel(name){
-  /* 01.12.2026: на главной кнопка открывает чат, только если включён тумблер «Бот дня (прототип)» (day-bot/switch.js) */
+  /* 01.12.2026: на главной кнопка открывает чат, только если включён тумблер «Бот дня» (day-bot/switch.js) */
   var labels={'day':window.DayBotSwitch&&DayBotSwitch.on()?'Открыть чат дня':'Отметить самочувствие голосом','day-chat':'Ввести сообщение','day-chat-rules':'Назад в чат'};
   if(labels[name])document.getElementById('fab').setAttribute('aria-label',labels[name]);
 }

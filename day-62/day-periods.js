@@ -26,7 +26,7 @@ var LOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="
    нажатие на них показывает ту же плашку вместо строки подсказки под списком */
 var INFO='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle class="dp-idot" cx="12" cy="7.6" r="1.3"/></svg>';
 var TIP_MEAL='Время меняется в Happy Meal';
-var GOOD={less:'Меньше лучше',mid:'Баланс',more:'Больше лучше'};
+var GOOD={less:'Меньше — лучше',mid:'Баланс',more:'Больше — лучше'};
 var hint='', drag=null, cur=null;
 /* дни недели: поле days у раздела — номера дней (0 — вс … 6 — сб); нет поля — каждый день */
 var WD=[[1,'Пн'],[2,'Вт'],[3,'Ср'],[4,'Чт'],[5,'Пт'],[6,'Сб'],[0,'Вс']];
@@ -789,7 +789,7 @@ function renderArcEd(){
     '<span class="dp-grab" data-dp-grab="'+i+'" role="button" aria-label="Перетащить ступень '+(i+1)+'"><i></i><i></i><i></i></span></div>';
   host.innerHTML=
     (others.length?'<p class="dp-also">Ещё есть в разделах: <b>'+esc(others.join(', '))+'</b></p>':'')+
-    '<div class="dp-goodh"><span>Хорошо, когда?..</span></div>'+   // v28 (Астамур 16:11): вопрос вместо «Что хорошо», «Больше лучше» справа убрано — видно по кнопке
+    '<div class="dp-goodh"><span>Хорошо, когда?..</span></div>'+   // v28 (Астамур 16:11): вопрос вместо «Что хорошо», «Больше — лучше» справа убрано — видно по кнопке
     '<div class="dp-zbar" id="dpZBar" role="slider" tabindex="0" aria-label="Зона «хорошо»" aria-valuetext="'+GOOD[z.g]+'" style="--zl:'+(z.l*100)+'%;--zr:'+(z.r*100)+'%'+ringVars()+'">'+
       '<span class="dp-zone" style="left:'+zLeft(z.l)+'"><b>хорошо</b></span></div>'+ticksHtml(m)+
     '<h3 class="dp-lvh">Ступени</h3>'+shapeHtml(m)+'<div class="dp-lvs" id="dpLvs">'+rows+'</div>'+
@@ -921,8 +921,8 @@ function bindArcs(page){
       var hit=l.filter(function(m){ return String(m.t).trim().toLowerCase()===q.toLowerCase() })[0]; if(hit) addArc(hit.k); else newArc(q); return }
     if(ev.target.id==='dpArcName'&&ev.key==='Enter'){ ev.preventDefault(); ev.target.blur(); return }
     var zb=ev.target.id==='dpZBar'; if(!zb||(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')) return; ev.preventDefault();
-    /* v28: шаг 0,1 с округлением; из «Меньше лучше» вправо и из «Больше лучше» влево — сразу в «Баланс»
-       (раньше 0,8 − 0,1 давало 0,7 и снова «Больше лучше»: влево стрелкой было не уйти) */
+    /* v28: шаг 0,1 с округлением; из «Меньше — лучше» вправо и из «Больше — лучше» влево — сразу в «Баланс»
+       (раньше 0,8 − 0,1 давало 0,7 и снова «Больше — лучше»: влево стрелкой было не уйти) */
     var m=M(arcKey), z=zoneOf(m), d=ev.key==='ArrowRight'?.1:-.1, f=Math.round(((z.l+z.r)/2+d)*100)/100;
     if(z.g==='more'&&d<0&&f>=.7) f=.69; if(z.g==='less'&&d>0&&f<=.3) f=.31;
     zoneSet(f); store(); after();

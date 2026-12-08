@@ -178,7 +178,7 @@ window.MealOwnProductFlow=(function(){
           if(M.find(t,C.edit)&&M.find(t,flow.fields.name)) return null;   // «поправь название» — это просьба, а не новое название
           return {name:capf(t).slice(0,200)} }},
       {key:'kcal',label:'Калории',when:function(st){ return !st.v.from },
-        ask:function(){ return {text:'Сколько в нём калорий и БЖУ? Скажи как на упаковке: «на 100 г 250 ккал, белки 10, жиры 15, углеводы 20».',chips:[['@like','Не знаю — возьми похожий'],['@form','Заполню в форме']]} },
+        ask:function(){ return {text:'Сколько в нём калорий и БЖУ? Скажи, как на упаковке: «на 100 г 250 ккал, белки 10, жиры 15, углеводы 20».',chips:[['@like','Не знаю — возьми похожий'],['@form','Заполню в форме']]} },
         parse:nutParse('kcal'),optional:true},
       {key:'prot',label:'Белки',when:function(st){ return !st.v.from },
         ask:function(){ return {text:'А белки, жиры и углеводы? Можно тремя числами: «10 15 20».',chips:[['@nobju','Не знаю']]} },parse:nutParse('prot'),optional:true},

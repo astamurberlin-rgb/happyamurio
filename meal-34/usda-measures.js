@@ -864,7 +864,16 @@ function headText(r,mode,n){
  var w=f?plural(n,f):ru,adj=r.size?(typeof r.size==='string'?r.size:(Math.round(n)!==n?gsg(r.size,r.head.g):plural(n,[0,1,2])===0?r.size[r.head.g]:r.size.gen)):'';
  return count(n)+' '+(adj?adj+' ':'')+w;
 }
+/* Язык интерфейса не русский (HappyI18n, 08.12.2026): подпись USDA как есть — по-английски оригинал, по-немецки и по-испански
+   перевод из словаря выпуска (i18n/<язык>.json, поле usda); числа и oz не пересчитываются. Нет перевода — оригинал USDA. */
+function foreign(p){
+ var I=root.HappyI18n;if(!I||!I.data||I.lang==='ru')return null;
+ var mod=String(p.modifier||'serving').trim(),tr=I.lang==='en'?null:(I.data('usda')||{})[mod];
+ var a=p.amount&&p.amount!==1?count(p.amount):'';if(a&&I.lang==='en')a=a.replace(',','.');
+ return (a?a+' ':'')+(tr||mod);
+}
 function label(p,mode,short){
+ var f=foreign(p);if(f!==null)return f;
  if(short){SHORT.on=true;try{return label(p,mode)}finally{SHORT.on=false}}
  mode=mode==='oz'?'oz':'metric';
  var r=parse(p),h=headText(r,mode,r.amount),rest=restText(r,mode,r.amount!==1,h);
@@ -875,6 +884,7 @@ function label(p,mode,short){
 }
 /* «2 чашки США (237 мл)» — для дневника; null — склонять нечего, тогда «2 × …» */
 function phrase(p,q,mode,short){
+ if(foreign(p)!==null)return null;   // другой язык: склонять по-русски нечего, будет «2 × подпись»
  if(short){SHORT.on=true;try{return phrase(p,q,mode)}finally{SHORT.on=false}}
  mode=mode==='oz'?'oz':'metric';
  var r=parse(p);

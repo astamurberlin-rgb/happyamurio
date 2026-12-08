@@ -1,6 +1,6 @@
 /* Сборка Sport — одна команда из корня репозитория: node sport-NN/sport/scripts/build.mjs
  * Склеивает исходники src/ в одну страницу, встраивает справочник упражнений и общие файлы и пишет результат один раз,
- * в папку выпуска: index.html, exercises/, app-icons/, manifest.webmanifest. Промежуточных копий нет (16.11.2026).
+ * в папку выпуска: index.html, app-icons/, manifest.webmanifest. Промежуточных копий нет (16.11.2026).
  * Проверки берут собранное из памяти: import {files} from './build.mjs' — при импорте на диск ничего не пишется. */
 import { readFile, mkdir, writeFile, cp } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -65,7 +65,8 @@ const sportDocs=await read('src/sport-docs.js'),sportData=await read('src/sport-
 // Sport 43.2: рамка выбора только с клавиатуры и без полос прокрутки — общий файл shared/happy-input.js, один для трёх приложений.
 // Sport 44 (прототип Sport v2): первый экран, вход, профиль и цели — общие экраны shared/happy-screens.js, happy-welcome.js,
 // happy-person.js, happy-goals.js; связь со Sport — src/sport-account.js. Они — часть запуска: первый экран появляется сразу.
-const boot=[await readShared('happy-input.js'),await readShared('happy-account.js'),await readShared('happy-store.js'),await readShared('happy-sport-summary.js'),await readShared('happy-measurements.js'),await readShared('happy-app-links.js'),await readShared('happy-food.js'),
+// 05.12.2026 (проба языков, Астамур: язык — в аккаунте): shared/happy-i18n.js первым, чтобы экран переводился с первой отрисовки.
+const boot=[await readShared('happy-i18n.js'),await readShared('happy-input.js'),await readShared('happy-account.js'),await readShared('happy-store.js'),await readShared('happy-sport-summary.js'),await readShared('happy-measurements.js'),await readShared('happy-app-links.js'),await readShared('happy-food.js'),
  await readShared('happy-screens.js'),await readShared('happy-privacy.js'),await readShared('happy-welcome.js'),await readShared('happy-person.js'),await readShared('happy-goals.js'),sportDocs,
  // Лаборатория (ветка sport-lab-44, 16.11.2026): вместо sport-boot.js — lab-boot.js (вход «Лаборатория», без сервера, пример
  // данных), после sport-account.js — lab-head.js (строка внизу настроек). Выпуск берёт только sport-boot.js.
@@ -126,6 +127,7 @@ const deleteRules=await read('src/delete-rules.js');
 // Проход по Sport под дизайн-систему (25.11.2026): слой стилей и поведения — последним.
 const designPass=await read('src/design-pass.js'),designPassCss=await read('src/design-pass.css');
 // Ввод тренировки (лаборатория 26.11.2026): порядок значений, последние значения, лист тренировки, «Настроить» — последним.
+const activitiesCatalog=await read('src/activities-catalog.js');
 const workoutFlow=await read('src/workout-flow.js'),workoutFlowCss=await read('src/workout-flow.css');
 // Аудит единообразия 18.11.2026: большой таймер — из настроек упражнения, круги = подходы, «Сохранить» отмечает подходы.
 const timerRules=await read('src/timer-rules.js');
@@ -155,26 +157,11 @@ const html = labPage(template
   .replace('</style>',()=>colorsCss+css+energyCss+sharedCss+experienceCss+timerPrototypeCss+metricCss+exerciseContextCss+timerActionsCss+appearanceCss+settingsLayoutCss+auditSimplifyCss+templateEditorCss+setLineCss+sportJournalCss+measurementsCss+measurementsScreenCss+screensCss+drumCss+periodCss+keyboardCss+designRulesCss+appearanceCarouselsCss+designPassCss+workoutFlowCss+timerDialCss+scheduleHomeCss+panelGripOverCss+'\n</style>')
   .replace('__BOOT__',()=>boot)
   .replace('__SEED__', () => seedText.replaceAll('</', '<\\/'))
-  .replace('__APP__', () => [sportAppLinks,sportIcons,metricField,drumJs,periodJs,scrollLockJs,keyboardJs,selectJs,sportData,app,dock,refinements.replace('__NAV_ICONS__',()=>navIcons),scheduleModel,scheduleCalendarJs,planning,library,rests,pause,countdown,setTime,setSwipe,exerciseHistory,workoutIdentity,energyJs,labText(dataTransfer),setPlan,exerciseConfig,exercisePlayer,quickValueInput,restPill,iconStudioBridge,catalogGroups,planFact,freeTimerJs,sportFoodCounters,releaseNotesShared,happyLinks,labText(releaseNotes),templatePicker,workoutInteractions,exerciseContext,timerActions,appearanceJs,strongNativeCore,strongNativeMappings,strongNativeUI,sportSignIn,sportSample,settingsLayout,auditSimplify,templateEditor,setLine,sportJournal,measurementsScreen,timerRules,deleteRules,sheetRules,appearanceCarousels,designPass,workoutFlow,timerDial,scheduleHome].join('\n'))
+  .replace('__APP__', () => [sportAppLinks,sportIcons,metricField,drumJs,periodJs,scrollLockJs,keyboardJs,selectJs,sportData,app,dock,refinements.replace('__NAV_ICONS__',()=>navIcons),scheduleModel,scheduleCalendarJs,planning,library,rests,pause,countdown,setTime,setSwipe,exerciseHistory,workoutIdentity,energyJs,labText(dataTransfer),setPlan,exerciseConfig,exercisePlayer,quickValueInput,restPill,iconStudioBridge,catalogGroups,planFact,freeTimerJs,sportFoodCounters,releaseNotesShared,happyLinks,labText(releaseNotes),templatePicker,workoutInteractions,exerciseContext,timerActions,appearanceJs,strongNativeCore,strongNativeMappings,strongNativeUI,sportSignIn,sportSample,settingsLayout,auditSimplify,templateEditor,setLine,sportJournal,measurementsScreen,timerRules,deleteRules,sheetRules,appearanceCarousels,designPass,workoutFlow,timerDial,scheduleHome,activitiesCatalog].join('\n'))
   .replace('</body>', () => `<!-- Phosphor Icons license\n${license.replaceAll('\r\n', '\n')}\n--></body>`));
 // Всё собранное: путь внутри папки выпуска → текст.
 const files=new Map([['index.html',html]]);
-// Lab 10.11.2026: an exercise page takes its text from the family in the library and its pictures from the media
-// library; both are embedded here, so the page keeps working offline and never carries its own copy of the text.
-// A card of its own (other equipment, families.json «cards») gets a page of its own from the same source: the family's
-// phases and breathing, one variant and no pills; the file is named by the exercise id.
-const cardPages=exerciseLibrary.cards.map(c=>{const family=exerciseLibrary.families.find(f=>f.id===c.techniqueFrom);return {...family,id:c.exerciseId,name:c.name,baseExerciseId:c.exerciseId,single:true,file:c.exerciseId,variants:[{exerciseId:c.exerciseId,pill:'',name:c.name,grip:c.grip,accent:c.accent,...(c.note?{note:c.note}:{})}],retiredExerciseIds:[]}});
-for(const family of [...exerciseLibrary.families.filter(f=>f.page),...cardPages]){
-  const source=await read('src/exercises/'+family.page+'.html');
-  if(!source.includes('__EXERCISE_FAMILY__')||!source.includes('__EXERCISE_MEDIA__'))throw new Error('Exercise page has no places for family data: '+family.page);
-  const pageBase=(LAB?'../assets/':'../../assets/')+'exercise-media/'+EXERCISE_MEDIA_VERSION+'/',media={};
-  for(const v of family.variants){const item=exerciseMediaItems[v.exerciseId];if(item?.frames)media[v.exerciseId]={frames:Object.fromEntries(Object.entries(item.frames).map(([k,path])=>[k,pageBase+path]))}}
-  const inline=value=>JSON.stringify(value).replaceAll('</','<\\/');
-  // The page shows the full name of the chosen variant when it is opened on its own.
-  const {file,...pageSource}=family,pageFamily={...pageSource,variants:family.variants.map(v=>({...v,fullName:v.name||exerciseLibrary.exercises.find(e=>e.id===v.exerciseId)?.name||family.name}))};
-  const page=source.replace('__HAPPY_COLORS__',()=>colorsCss).replace('__EXERCISE_FAMILY__',()=>inline(pageFamily)).replace('__EXERCISE_MEDIA__',()=>inline(media));
-  files.set('exercises/'+(family.file||family.page)+'.html',page);
-}
+// Sport 46.16 (Астамур, 08.12.2026): прежние страницы подтягиваний (exercises/*.html) удалены — техника во вкладке «Инструкции».
 export {files};
 // Запущено командой — записать в папку выпуска (лаборатория — в lab/) вместе со значками и файлом установки.
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){

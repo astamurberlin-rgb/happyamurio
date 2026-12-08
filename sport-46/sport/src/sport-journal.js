@@ -124,9 +124,9 @@ function journalPeriodRange(){return globalThis.HappyPeriod?HappyPeriod.range(jo
 function journalPeriodHead(){return globalThis.HappyPeriod?`<div class="journal-period">${HappyPeriod.html(journalPeriod,{today:dayNow(),share:'Поделиться тренировками за период'})}</div>`:'';}
 async function shareJournalPeriod(r){
  const list=state.workouts.filter(w=>{const d=String(w.start).slice(0,10);return d>=r.a&&d<=r.b;}).sort((a,b)=>a.start.localeCompare(b.start));
- const title='Тренировки · '+HappyPeriod.caption(journalPeriod,dayNow());
+ const title=(typeof i18nText==='function'?i18nText:x=>x)('Тренировки · '+HappyPeriod.caption(journalPeriod,dayNow()));
  if(!list.length){toast('За этот период тренировок нет');return;}
- const text=title+'\n\n'+list.map(w=>`${dateLabel(w.start.slice(0,10))}, ${w.start.slice(11,16)} · ${w.title} · ${durationText(w.duration)}`).join('\n');
+ const text=title+'\n\n'+(typeof i18nText==='function'?i18nText:x=>x)(list.map(w=>`${dateLabel(w.start.slice(0,10))}, ${w.start.slice(11,16)} · ${w.title} · ${durationText(w.duration)}`).join('\n'));
  if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);toast('Тренировки за период скопированы')}catch{openSheet('Поделиться тренировками',`<textarea class="plan-copy" readonly aria-label="Тренировки за период">${esc(text)}</textarea>`)}
 }

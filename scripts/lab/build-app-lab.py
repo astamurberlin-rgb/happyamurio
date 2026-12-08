@@ -62,21 +62,6 @@ if haiku:
 if badge:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'keyboard-badge.js'), os.path.join(out, 'lab', 'keyboard-badge.js'))
 
-def hide_haiku_meal_chips(s):
-    """В пробном чате Amurio приём называют в сообщении, а не в шапке."""
-    def remove_once(pattern, page):
-        page, count = re.subn(pattern, '', page, flags=re.M)
-        assert count == 1, 'не найдено место ряда приёмов пищи в чате Meal: ' + pattern
-        return page
-
-    s = remove_once(r'^    <div class="mlMeals" id="chatMeals"[^\n]*</div>\n', s)
-    s = remove_once(r"^document\.getElementById\('chatMeals'\)\.addEventListener\('click',function\(event\)\{[\s\S]*?^\}\);\n", s)
-    s = remove_once(r"^  var meals=document\.getElementById\('chatMeals'\);\n  meals\.hidden=rec;\n", s)
-    s = remove_once(r"^    meals\.innerHTML=mealChips\(D\.section\);\n", s)
-    s = remove_once(r'^      <li>Нажал кнопку приёма вверху диалога[^\n]*</li>\n', s)
-    return s.replace('// кнопку не нажимали — подсветка идёт за временем', '// текущий приём по времени, если не выбран явно')
-
-
 title = 'Лаборатория · Happy ' + NAMES[app]
 page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()
@@ -87,7 +72,6 @@ s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
               + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else ''))
 if haiku:
-    s = hide_haiku_meal_chips(s)
     # У кода чата и истории лаборатории свой выпуск, поэтому и адрес зависит от содержимого.
     for asset in ('../lab/haiku-chat.js', 'release-notes.js'):
         with open(os.path.join(out, folder, asset), 'rb') as asset_file:

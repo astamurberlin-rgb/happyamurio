@@ -14,12 +14,14 @@
               chip(value, st) → {поле: значение, …},                            // по умолчанию {key: value}
               optional:true,                    // «пропусти» ставит null и идёт дальше
               numeric:true,                     // ответ — число: сообщение с едой («банан 120 г») идёт мимо, в дневник
+              sure(text, st) → bool,            // фраза точно ответ на этот вопрос (дата словами) — еду в ней не ищем
               // parse может вернуть {error, chips:[['@команда','подпись']]} — объяснение и кнопки над повтором вопроса
               noEdit:true }],                   // не показывать в «Поправить»
      summary(st) → {text, chips} ,              // итог: по умолчанию кнопки «Сохранить · Поправить · Отмена»
      save(st) → html | {html, keep:true},       // запись делает сценарий; keep — остаться в итоге (например, нужен вход)
      command(имя, st, S) → html | {set:{…}},    // свои кнопки «@имя»; {set} — поставить поля и идти дальше
      any(text, st) → {set:{…}} | null,          // ответ, который годится на любом шаге (смена цели посреди вопросов)
+     multi(text, st, key) → {поле: значение},   // ответы на следующие вопросы в той же фразе («мужчина, 15 мая 1990, рост 180»)
      loose:true,                                // непонятный ответ — не «Не понял», а выход: фразу разбирает бот как обычно
      quick:true,                                // все шаги известны — сохранить сразу, без итога и «Сохранить»
      next:'id',                                 // после сохранения — кнопка «Дальше: <title>», если такой сценарий есть
@@ -96,6 +98,7 @@ var MealBotSteps=(function(){
     return (pre||'')+p(a.text)+chips((a.chips||[]).map(function(c){ return [c[0].charAt(0)==='@'?'st:'+fl.id+':'+c[0]:'st:'+fl.id+':'+s.key+':'+c[0],c[1]] }).concat(nav))+(hint?'<p class="mlHint">'+hint+'</p>':'');
   }
   function summaryHTML(fl,st,pre){
+    if(st.cur) st.lastAsk=st.cur;   // «назад» на итоге — к последнему вопросу
     st.mode='summary'; st.cur=null;
     var sm=fl.summary(st)||{}, ch=sm.chips||[['@save','Сохранить'],['@edit','Поправить'],['@cancel','Отмена']];
     return (pre||'')+sm.text+chips(ch.map(function(c){ return ['st:'+fl.id+':'+c[0],c[1]] }));
@@ -131,6 +134,8 @@ var MealBotSteps=(function(){
     st.mode='ask'; st.cur=key;
     return askHTML(fl,st,s,pre);
   }
+  /* «давай заново» — те же вопросы с начала; известное из профиля остаётся (07.12.2026) */
+  function restart(S,fl){ return begin(S,fl,{}) }
   function cancel(S,fl){ S.steps=null; return p(fl.cancelled||'Хорошо, ничего не сохранил.') }
   function doSave(S,fl,st){
     var r=fl.save(st), keep=r&&typeof r==='object'&&r.keep, h=r&&typeof r==='object'?r.html:r||'';
@@ -155,6 +160,8 @@ var MealBotSteps=(function(){
       return null;
     }
     if(st.mode==='summary'||st.mode==='edit'){
+      if(find(text,C.restart)) return restart(S,fl);   // до «да»: «давай заново» — не согласие
+      if(only(text,C.back)){ var lk=st.lastAsk||(fl.steps.filter(function(x){ return need(fl,st,x)&&st.src[x.key]==='said' }).pop()||{}).key; if(lk) return reask(fl,st,lk) }
       if(only(text,C.yes)&&st.mode==='summary') return doSave(S,fl,st);
       if(only(text,C.cancel)) return cancel(S,fl);
       var fs=fieldSaid(fl,st,text);
@@ -167,16 +174,21 @@ var MealBotSteps=(function(){
     var s=stepOf(fl,st.cur);
     if(only(text,C.back)) return back(fl,st);
     if(only(text,C.cancel)) return cancel(S,fl);
-    if(s.numeric&&isFood&&extra(text)&&isFood(text)) return null;   // «банан 120 г» на вопрос о весе — это еда, а не ответ
-    var vals=s.parse?s.parse(text,st):null;
-    if(vals&&vals.error) return errHTML(fl,st,s,vals);
-    var any=fl.any&&fl.any(text,st);   // ответ на другой вопрос сценария («не худеть, держать вес» на вопрос о поле)
-    if(any&&any.set&&!(vals&&Object.keys(vals).length)){ setVals(st,any.set); return advance(fl,st,any.say?p(any.say):'') }
-    if(vals&&Object.keys(vals).length){ setVals(st,vals); return advance(fl,st) }
+    if(find(text,C.restart)&&words(text).length<=3) return restart(S,fl);
+    /* «не знаю», «пропусти» — служебные слова, не еда (07.12.2026: «не знаю» уходило в сметану) */
     if(only(text,C.skip)){
       if(s.optional){ st.v[s.key]=null; st.src[s.key]='said'; return advance(fl,st) }
       return p(s.required||'Без этого не посчитать.')+askHTML(fl,st,s);
     }
+    var sure=s.sure&&s.sure(text,st);   // ответ точно на этот вопрос (дата словами) — еду не ищем
+    if(!sure&&s.numeric&&isFood&&extra(text)&&isFood(text)) return null;   // «банан 120 г» на вопрос о весе — это еда, а не ответ
+    var vals=s.parse?s.parse(text,st):null;
+    /* несколько ответов одной фразой («мужчина, 15 мая 1990, рост 180, вес 82») — сценарий берёт и следующие поля */
+    if(fl.multi&&!(vals&&vals.error)){ var more=fl.multi(text,st,s.key)||{}; Object.keys(more).forEach(function(k){ if(k!==s.key&&(st.v[k]===undefined||st.src[k]==='known')){ vals=vals||{}; if(vals[k]===undefined) vals[k]=more[k] } }) }
+    if(vals&&vals.error) return errHTML(fl,st,s,vals);
+    var any=fl.any&&fl.any(text,st);   // ответ на другой вопрос сценария («не худеть, держать вес» на вопрос о поле)
+    if(any&&any.set&&!(vals&&Object.keys(vals).length)){ setVals(st,any.set); return advance(fl,st,any.say?p(any.say):'') }
+    if(vals&&Object.keys(vals).length){ setVals(st,vals); return advance(fl,st) }
     var fs2=fieldSaid(fl,st,text);
     if(fs2&&fs2.key!==s.key&&(find(text,C.edit)||fs2.vals)){ if(fs2.vals){ setVals(st,fs2.vals); return advance(fl,st) } return reask(fl,st,fs2.key) }
     if(isFood&&isFood(text)) return null;
@@ -222,8 +234,10 @@ var MealBotSteps=(function(){
     setVals(st,vals); return advance(fl,st);
   }
   function start(chat,id,init){ var fl=FLOWS[id]; if(!fl) return ''; var S=chat.bot||(window.MealBot&&MealBot.state(chat)); return begin(S,fl,init||{}) }
+  /* какой сценарий начнёт эта фраза (без запуска) — копия Amurio отдаёт такие фразы правилам, а не модели */
+  function starts(text){ for(var i=0;i<ORDER.length;i++){ var f=FLOWS[ORDER[i]]; try{ if(f.start&&f.start(text)) return f.id }catch(e){} } return null }
   function active(S){ return !!(S&&S.steps&&FLOWS[S.steps.id]) }
   function fin(S,h){ if(S&&S.steps&&S.steps.mode==='done') S.steps=null; return h }   // быстрый сценарий сохранил — разговор окончен
   return {define:define,turn:function(chat,S,text,isFood){ return fin(S,turn(chat,S,text,isFood)) },tap:function(chat,S,a){ return fin(S,tap(chat,S,a)) },again:again,
-    start:function(chat,id,init){ var h=start(chat,id,init), S=chat.bot||(window.MealBot&&MealBot.state(chat)); return fin(S,h) },active:active,find:find,pick:pick,only:only,words:words,numbers:numbers,chips:chips,p:p,esc:esc,flow:function(id){ return FLOWS[id] }};
+    start:function(chat,id,init){ var h=start(chat,id,init), S=chat.bot||(window.MealBot&&MealBot.state(chat)); return fin(S,h) },active:active,starts:starts,find:find,pick:pick,only:only,words:words,numbers:numbers,chips:chips,p:p,esc:esc,flow:function(id){ return FLOWS[id] }};
 })();

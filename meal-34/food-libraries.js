@@ -19,7 +19,7 @@ const NEXT={[PRESERVE]:PRESERVE_NEXT,uzbek:'uzbek2',home:'home2',desserts2:'dess
 function edition(id,libraries){return NEXT[id]&&libraries[NEXT[id]]?NEXT[id]:id}
 let manifestPending;const pending=new Map();
 function checkManifest(m){
- if(!m||m.schema!=='happy.food-libraries.v1'||!m.libraries||typeof m.libraries!=='object')throw Error('Несовместимый каталог библиотек');
+ if(!m||m.schema!=='happy.food-libraries.v1'||!m.libraries||typeof m.libraries!=='object')throw Error('Каталог библиотек не подходит к этой версии. Обнови приложение.');
  return m;
 }
 function validEntry(entry){
@@ -71,7 +71,7 @@ async function decode(entry,raw){
  }
  if(bytes.length!==entry.bytes)throw Error('Библиотека загружена не полностью');
  const hash=Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
- if(hash!==entry.sha256)throw Error('Библиотека не прошла проверку целостности');
+ if(hash!==entry.sha256)throw Error('Библиотека загрузилась с ошибкой. Загрузи её снова.');
  return bytes;
 }
 const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes));
@@ -79,11 +79,20 @@ async function fromSaved(entry){
  const raw=await savedBytes(entry);if(!raw)return null;
  try{return parse(await decode(entry,raw))}catch(e){await forget(entry.url);return null}
 }
+/* Русские правки названий поверх каталога (name-fixes.js, решение Астамура 08.12.2026): «обжаренный без жира» → «без масла».
+   Файл каталога не меняется — меняется только прочитанная копия, по id продукта. */
+function overlay(id,d){
+ const fx=root.MealNameFixes;if(!fx||!d)return d;
+ if(id==='bls'&&fx.bls&&Array.isArray(d.f))for(const r of d.f)if(fx.bls[r[0]])r[1]=fx.bls[r[0]];
+ const ui=fx['uzbek-ingredients'],ic=d.ingredientCatalog;
+ if(ui&&ic&&Array.isArray(ic.foods))for(const f of ic.foods)if(ui[f.id]&&f.names)f.names.ru=ui[f.id];
+ return d;
+}
 async function getJson(id){
  if(pending.has(id))return pending.get(id);
  const work=(async()=>{
   const m=await manifest(),selected=edition(id,m.libraries),entry=m.libraries[selected];
-  if(!validEntry(entry))throw Error('Неверное описание библиотеки');
+  if(!validEntry(entry))throw Error('Библиотека повреждена. Загрузи её снова.');
   const saved=await fromSaved(entry);if(saved)return saved;
   try{
    const r=await root.fetch(entry.url,{cache:'force-cache',credentials:'omit',mode:'cors'});
@@ -103,7 +112,7 @@ async function getJson(id){
    }
    throw e;
   }
- })();
+ })().then(d=>overlay(id,d));
  pending.set(id,work);
  /* Meal 33.1: разобранный файл отдаётся модулю каталога и дальше в памяти не держится (полная MEXT — 45 МБ JSON).
     Одновременные запросы ждут одну загрузку; повторный запрос (кнопка «Повторить», включение каталога) читает файл заново. */
@@ -138,7 +147,7 @@ async function download(catalog,onProgress,signal){
  const ids=librariesOf(catalog);if(!ids.length)throw Error('Этот каталог уже на устройстве');
  if(!available())throw Error('Это устройство не даёт сохранять каталоги');
  const m=await liveManifest(),entries=ids.filter(id=>id!=='home'||m.libraries[id]).map(id=>edition(id,m.libraries)).map(id=>[id,m.libraries[id]]);   // «Домашние блюда» (23.11.2026): пока их нет в описании каталогов — каталог Happy Meal скачивается без них
- if(entries.some(([,e])=>!validEntry(e)))throw Error('Неверное описание библиотеки');
+ if(entries.some(([,e])=>!validEntry(e)))throw Error('Библиотека повреждена. Загрузи её снова.');
  const weight=entries.reduce((s,[,e])=>s+e.bytes,0),share={};
  const tell=()=>{if(onProgress)onProgress(entries.reduce((s,[id,e])=>s+e.bytes*(share[id]||0),0)/weight)};
  const ready=[];

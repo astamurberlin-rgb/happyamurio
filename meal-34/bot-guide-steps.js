@@ -377,7 +377,7 @@ var MealBotGuide=(function(){
   }
   function inOne(u){ return (SN().in_one||{})[u]||('в 1 '+u) }
   function variantOf(v){ return {id:(window.crypto&&crypto.randomUUID?crypto.randomUUID():'v'+Date.now().toString(36)),templateId:'custom',name:v.name,form:'',category:'custom',
-    basis:{quantity:1,unit:v.form,gramsPerUnit:null},components:JSON.parse(JSON.stringify(v.comps)),measures:[],notes:'',source:'Этикетка пользователя',revision:0} }
+    basis:{quantity:1,unit:v.form,gramsPerUnit:null},components:JSON.parse(JSON.stringify(v.comps)),measures:[],notes:'',source:'Своя этикетка',revision:0} }
   M.define({
     id:'suppnew', title:'Своя добавка',
     start:function(text){
