@@ -13,7 +13,9 @@ import {loadSeed,loadMuscles} from './seed.mjs';
 const seed=await loadSeed();
 const muscles=await loadMuscles();
 const expectedIds=['machine-plate-loaded-seated-calf','machine-independent-lever-row','dumbbell-bilateral-simultaneous-row','dumbbell-incline-chest-supported-reverse-fly'];
-const old=seed.exercises.slice(0,133),added=seed.exercises.slice(133);
+const old=seed.exercises.slice(0,133),added=seed.exercises.slice(133,137),outdoor=seed.exercises.slice(137);
+// Library 2.8 (Астамур, 08.12.2026): section «Уличные тренажёры» — six outdoor lever machines, checked separately below.
+const outdoorIds=['machine-outdoor-squat','machine-outdoor-leg-press','machine-outdoor-chest-press','machine-outdoor-bench-press','machine-outdoor-lat-pulldown','machine-outdoor-row'];
 // Update 38.2: the only deliberate change to the original definitions is the optional `handles` list (рукоять) on
 // cable exercises in the shared library. Everything else — ids, order, names, profiles, load basis — stays byte-identical.
 const withoutHandles=list=>list.map(({handles,...e})=>e);
@@ -22,11 +24,19 @@ const handled=seed.exercises.filter(e=>e.handles);
 assert.deepEqual(handled.map(e=>e.id).sort(),['cable-crunch','cable-curl','cable-lat-pulldown','cable-overhead-extension','cable-pallof-press','cable-seated-row','cable-straight-arm-pulldown','cable-triceps-pushdown'],'Handles exist only on the reviewed cable exercises');
 for(const e of handled)assert.ok(Array.isArray(e.handles)&&e.handles.length>=2&&e.handles.every(h=>typeof h==='string'&&h.trim()&&h.length<=60)&&new Set(e.handles).size===e.handles.length,'Handle list is a short unique list of labels: '+e.id);
 const {exercises:_x,equipment:_q,...rest}=seed;
-assert.equal(hash({exercises:[],workouts:rest.workouts,measurements:rest.measurements,activities:rest.activities,equipment:seed.equipment,icons:rest.icons,rawMeasurements:rest.rawMeasurements}),'48ee79e10637e19d4bc8b1d0a08a787e31ed5a65188ae08ef58c47e497f9df17','All non-exercise seed content (incl. equipment from the library) remains unchanged');
+assert.equal(seed.equipment.outdoor_machine,'Уличный силовой тренажёр','Library 2.8 adds only the outdoor machine equipment');
+assert.equal(hash({exercises:[],workouts:rest.workouts,measurements:rest.measurements,activities:rest.activities,equipment:Object.fromEntries(Object.entries(seed.equipment).filter(([k])=>k!=='outdoor_machine')),icons:rest.icons,rawMeasurements:rest.rawMeasurements}),'48ee79e10637e19d4bc8b1d0a08a787e31ed5a65188ae08ef58c47e497f9df17','All non-exercise seed content (incl. equipment from the library) remains unchanged');
 assert.deepEqual(added.map(e=>e.id),expectedIds,'Only the four currently approved additions exist');
 assert.equal(hash(added.slice(0,3)),'d484d073dec169e0a4bb726601db54dc2558c42c967cf6f9ee2ddc2571eed7ee','The first three reviewed additions remain exactly unchanged');
-assert.equal(hash(Object.fromEntries(Object.entries(muscles).filter(([id])=>!expectedIds.includes(id)))),'9ab5d6a29681da18df70eb218e63734f7e3921edc08a24b83c803bee387e29b2','All old muscle-map entries remain unchanged');
-assert.deepEqual(Object.keys(muscles).filter(id=>!old.some(e=>e.id===id)),expectedIds);
+assert.equal(hash(Object.fromEntries(Object.entries(muscles).filter(([id])=>!expectedIds.includes(id)&&!outdoorIds.includes(id)))),'9ab5d6a29681da18df70eb218e63734f7e3921edc08a24b83c803bee387e29b2','All old muscle-map entries remain unchanged');
+assert.deepEqual(Object.keys(muscles).filter(id=>!old.some(e=>e.id===id)),[...expectedIds,...outdoorIds]);
+assert.deepEqual(outdoor.map(e=>e.id),outdoorIds,'Only the six outdoor machines follow the four reviewed additions');
+for(const e of outdoor){
+  assert.equal(e.category,'Уличные тренажёры');assert.deepEqual(e.equipment,['outdoor_machine']);assert.deepEqual(e.groupIds,['street-workout']);
+  assert.equal(e.scope,'app');assert.equal(e.profile,'load_reps');assert.equal(e.loadBasis,'machine_display');
+  assert.ok(muscles[e.id]?.length);assert.ok(e.aliases.length>0);assert.match(e.description,/номер ступени или массу дисков/);
+  assert.doesNotMatch(e.name+e.description,/СКИФ|скиф/i,'No manufacturer brand');
+}
 assert.equal(new Set(seed.exercises.map(e=>e.id)).size,seed.exercises.length);
 const normalized=s=>String(s).trim().toLowerCase().replaceAll('ё','е');
 for(const key of ['name','en'])assert.equal(new Set(seed.exercises.map(e=>normalized(e[key]))).size,seed.exercises.length,`Unique ${key}`);
@@ -97,8 +107,8 @@ run(groups.slice(groups.indexOf('const filterBeforeGroups'),groups.indexOf('cons
 run(config.slice(0,config.indexOf('function recordExerciseRename')));
 run(context.slice(context.indexOf('function exerciseContextInstructions'),context.indexOf('function mountExerciseContext')));
 run(line(app,'function volume('));
-assert.equal(run('SEED.exercises.length'),141);
-assert.equal(run('new Set(SEED.exercises.map(e=>e.id)).size'),141);
+assert.equal(run('SEED.exercises.length'),147);
+assert.equal(run('new Set(SEED.exercises.map(e=>e.id)).size'),147);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-single-arm-row').length"),1);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-chest-supported-row').length"),1);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-incline-chest-supported-reverse-fly').length"),1);
@@ -107,7 +117,7 @@ assert.equal(run("allExercises().filter(e=>e.id==='incline-push-up').length"),1)
 // Existing runtime pull variants intentionally share their base English names.
 // None of the new names/aliases may exactly collide with any other runtime entry.
 const runtime=plain(run('SEED.exercises'));
-for(const e of added)for(const term of [e.name,e.en,...e.aliases]){
+for(const e of [...added,...outdoor])for(const term of [e.name,e.en,...e.aliases]){
   const collisions=runtime.filter(other=>other.id!==e.id&&[other.name,other.en,...other.aliases].some(t=>normalized(t)===normalized(term)));
   assert.deepEqual(collisions,[],`Exact runtime name/alias collision: ${term}`);
 }
@@ -140,6 +150,14 @@ for(const e of added){
   assert.deepEqual(plain(c.fixture.sets),fixture.sets,`${e.id}: repeat preparation after JSON roundtrip preserves weight`);
   assert.deepEqual(plain(run('exercise(entry.id).strongIdentity')),e.strongIdentity,`${e.id}: preparation never infers identity metadata`);
 }
+for(const e of outdoor){
+  for(const term of [e.name,e.en,...e.aliases]){c.term=term;run("category='all';librarySport='all';libraryMuscle='all';");assert.ok(plain(run('filteredExercises(term).map(e=>e.id)')).includes(e.id),`Search ${term}`);}
+  c.entry=e;run("query='';librarySport='all';category='machine';libraryMuscle='all';");
+  assert.ok(plain(run('filteredExercises().map(e=>e.id)')).includes(e.id),`${e.id}: under the «Тренажёры» chip`);
+  assert.ok(plain(run('exerciseSports(entry)')).includes('street-workout'));
+  assert.deepEqual(plain(run('exerciseMetrics(entry)')),['reps','weight']);
+  assert.ok(run('exerciseCard(entry)').includes(e.name));
+}
 assert.equal(JSON.stringify(syntheticState),beforeState,'Catalog reads/rendering leave all user state unchanged');
 assert.equal(storageCalls,0);assert.equal(networkCalls,0);assert.equal(persistCalls,0);
-console.log('Passed: exact original 133 definitions/muscle map and first three reviewed additions; only four app-scoped additions; 141 unique runtime IDs; no new name/alias collisions; RU/EN search, equipment/muscle/group filters, stable repeated cards/instructions; unknown row support and explicit incline chest support; unknown incline weight basis remains unknown; unchanged recorded weights/volume across JSON roundtrip; zero storage/network/persistence calls.');
+console.log('Passed: exact original 133 definitions/muscle map and first three reviewed additions; four reviewed additions plus six outdoor machines (library 2.8); 147 unique runtime IDs; no new name/alias collisions; RU/EN search, equipment/muscle/group filters, stable repeated cards/instructions; unknown row support and explicit incline chest support; unknown incline weight basis remains unknown; unchanged recorded weights/volume across JSON roundtrip; zero storage/network/persistence calls.');

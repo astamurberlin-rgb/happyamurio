@@ -540,5 +540,31 @@
  "dumbbell-incline-chest-supported-reverse-fly": [
   "shoulders",
   "back"
+ ],
+ "machine-outdoor-squat": [
+  "legs",
+  "glutes"
+ ],
+ "machine-outdoor-leg-press": [
+  "legs",
+  "glutes"
+ ],
+ "machine-outdoor-chest-press": [
+  "chest",
+  "shoulders",
+  "arms"
+ ],
+ "machine-outdoor-bench-press": [
+  "chest",
+  "shoulders",
+  "arms"
+ ],
+ "machine-outdoor-lat-pulldown": [
+  "back",
+  "arms"
+ ],
+ "machine-outdoor-row": [
+  "back",
+  "arms"
  ]
 }
