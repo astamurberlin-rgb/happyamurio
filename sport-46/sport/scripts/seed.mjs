@@ -1,9 +1,9 @@
-/* Update 38.2: exercises, equipment and muscle groups come from the shared library assets/exercise-library/v1/
+/* Update 38.2: exercises, equipment and muscle groups come from the shared library assets/exercise-library/ (v2 since Sport 46.19: outdoor machines)
    (repository root); the release keeps only app-level seed parts (activities, icon names, empty journals).
    Build and checks compose the full seed through this loader so they never diverge. */
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-export const EXERCISE_LIBRARY_VERSION='v1';
+export const EXERCISE_LIBRARY_VERSION='v2';
 export const EXERCISE_LIBRARY_URL='../assets/exercise-library/'+EXERCISE_LIBRARY_VERSION+'/';
 const sportRoot=new URL('../',import.meta.url);
 export const libraryRoot=new URL('../../assets/exercise-library/'+EXERCISE_LIBRARY_VERSION+'/',sportRoot);

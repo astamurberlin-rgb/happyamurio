@@ -1,0 +1,37 @@
+/* Виды спорта в Каталоге (исследование 08.12.2026, «да» Астамура на правки).
+   57 видов активности давно лежат в SEED.activities, но вкладку «Виды спорта» убрали вместе с вкладками Каталога.
+   Теперь они показываются в Каталоге под упражнениями отдельным разделом теми же карточками; поиск и выбор вида спорта
+   их тоже фильтруют, а фильтры мышц и оборудования прячут (у вида спорта их нет).
+   Нажатие начинает тренировку с названием вида. Если у вида есть пара в справочнике упражнений (бег, ходьба, вело,
+   гребля, плавание), в тренировку сразу добавляется это упражнение с полями «время» и «дистанция»; у остальных видов
+   время берётся из самой тренировки (начало и конец), а упражнения можно добавить внутри, как обычно. */
+const ACTIVITY_EXERCISE={
+ 'walk-outdoor':'walking','walk-treadmill':'walking','nordic-walk':'walking','hike':'walking','wheelchair-walk':'walking',
+ 'run-outdoor':'running','run-treadmill':'running','trail-run':'running','wheelchair-run':'running',
+ 'cycle-outdoor':'cycling','cycle-indoor':'cycling','air-bike':'cycling','hand-cycle':'cycling',
+ 'rowing-indoor':'rowing','rowing-outdoor':'rowing','paddling':'rowing',
+ 'elliptical':'elliptical','step-aerobics':'aerobics',
+ 'swim-pool':'swimming-pool','swim-open-water':'swimming-open-water'
+};
+// Группа Каталога для вида без пары в справочнике; у вида с парой группа берётся у упражнения. Игровые, водные кроме
+// плавания и гребли, зимние и прочие виды видны только при «Все группы».
+const ACTIVITY_SPORT={conditioning:'cardio',cardio:'cardio',mobility:'mobility',recovery:'mobility',strength:'gym'};
+function activityKey(a){return String(a.id).replace(/^hsp\.activity\./,'')}
+function activitySport(a){const ex=ACTIVITY_EXERCISE[activityKey(a)];if(ex){const d=exercise(ex);if(d&&typeof exerciseSports==='function')return exerciseSports(d)[0];}return ACTIVITY_SPORT[a.category]||''}
+function activityMatches(a,q){q=String(q||'').trim().toLowerCase().replaceAll('ё','е');return !q||a.name_ru.toLowerCase().replaceAll('ё','е').includes(q)}
+function visibleActivities(q){
+ if((typeof libraryMuscle!=='undefined'&&libraryMuscle!=='all')||(typeof category!=='undefined'&&category!=='all'))return [];
+ const sport=typeof librarySport==='undefined'?'all':librarySport;
+ return (SEED.activities||[]).filter(a=>activityMatches(a,q)&&(sport==='all'||activitySport(a)===sport));
+}
+function activityHint(a){const ex=ACTIVITY_EXERCISE[activityKey(a)],d=ex&&exercise(ex);return d&&exerciseMetrics(d).includes('distance')?'Время и дистанция':'Время тренировки'}
+function activityCard(a){return `<button class="card exercise-card" data-action="activity-start" data-id="${esc(a.id)}"><span class="placeholder sport-thumbnail">${icon(sportStudioCategoryIcon(namedSportIcon(a.name_ru)||(a.category==='water'?'waves':'person-simple')))}</span><span class="grow"><h3>${esc(a.name_ru)}</h3><small>${activityHint(a)}</small></span>${icon('plus')}</button>`}
+function activitiesMarkup(q){const list=visibleActivities(q);return list.length?`<div class="section-title"><h2>Виды спорта</h2></div><div class="exercise-list activity-list">${list.map(activityCard).join('')}</div>`:''}
+{const libraryResultsBeforeActivities=libraryResults;libraryResults=function(){const html=libraryResultsBeforeActivities.apply(this,arguments);return html+activitiesMarkup(query)};}
+function startActivity(id){
+ const a=(SEED.activities||[]).find(x=>x.id===id);if(!a)return;
+ const had=!!state.active;startWorkout(null,a.name_ru);if(had||!state.active)return;
+ const ex=ACTIVITY_EXERCISE[activityKey(a)];if(!ex||!exercise(ex))return;
+ const n=state.active.exercises.length;pickExercise(ex);
+ const e=state.active.exercises[n];if(e&&e.name!==a.name_ru&&!/^swimming/.test(ex)&&exercise(ex).name!==a.name_ru){e.name=a.name_ru;persist();render();}
+}
