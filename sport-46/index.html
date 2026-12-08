@@ -3242,6 +3242,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Перетаскивание долгим нажатием на название (08.12.2026): поднятая карточка — как в режиме порядка. */
 .wf-lifting{position:relative;-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass))}
 .set-card .exercise-collapse,.wf-plan-toggle{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wf-lift-all .wf-plan-body{display:none}
+.wf-lift-all .wf-plan-card .wf-plan-head{border-bottom:0}
+.wf-lift-all .wf-plan-card .wf-plan-text small{display:block}
+.wf-lift-all>[data-exercise-card] .exercise-content{display:none}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -11969,16 +11973,21 @@ document.addEventListener('pointerdown',ev=>{
  const kind=t.matches('.exercise-collapse')?'active':'plan';
  const card=kind==='active'?t.closest('[data-exercise-card]'):t.closest('.wf-plan-card');const list=card?.parentElement;if(!card||!list)return;
  if(kind==='plan'&&wfPlanReorder)return;
- const g={kind,el:t,card,list,x:ev.clientX,y:ev.clientY,pid:ev.pointerId,on:false};
+ const g={kind,el:t,card,list,x:ev.clientX,y:ev.clientY,lastY:ev.clientY,pid:ev.pointerId,on:false};
  if(wfLiftCards(g).length<2)return;
- g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;g.y0=g.y;card.classList.add('wf-lifting');
+ g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;card.classList.add('wf-lifting');
+  // Все упражнения сворачиваются, тянешь уже свёрнутые (Астамур 08.12.2026). Отпустил — раскрыты как были.
+  if(kind==='active')wfLiftCards(g).forEach(c=>c.classList.add('is-collapsed'));list.classList.add('wf-lift-all');
+  {const r=card.getBoundingClientRect();g.y=r.top+r.height/2;card.style.transform=`translateY(${g.lastY-g.y}px)`;
+   if(r.bottom>innerHeight||r.top<0)window.scrollBy(0,r.top+r.height/2-g.lastY);
+   const q=card.getBoundingClientRect();g.y=q.top+q.height/2;card.style.transform=`translateY(${g.lastY-g.y}px)`;}
   if(typeof exerciseSwipeGesture!=='undefined')exerciseSwipeGesture=null;wfPlanGesture=null;
   try{t.setPointerCapture?.(g.pid);}catch{}try{navigator.vibrate?.(12)}catch{}},WF_LIFT_MS);
  wfLift=g;
 },true);
 document.addEventListener('pointermove',ev=>{
  const g=wfLift;if(!g||ev.pointerId!==g.pid)return;
- if(!g.on){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)>8){clearTimeout(g.timer);wfLift=null;}return;}
+ if(!g.on){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)>8){clearTimeout(g.timer);wfLift=null;}else g.lastY=ev.clientY;return;}
  ev.preventDefault();ev.stopImmediatePropagation();
  const cards=wfLiftCards(g),others=cards.filter(c=>c!==g.card);
  g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;
@@ -11994,7 +12003,7 @@ document.addEventListener('touchmove',ev=>{if(wfLift?.on&&ev.cancelable)ev.preve
 document.addEventListener('contextmenu',ev=>{if(wfLift)ev.preventDefault();},true);
 function wfLiftEnd(ev,cancel){
  const g=wfLift;if(!g||(ev&&ev.pointerId!==g.pid))return;wfLift=null;clearTimeout(g.timer);if(!g.on)return;
- wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';
+ wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';g.list.classList.remove('wf-lift-all');
  const cards=wfLiftCards(g);
  if(g.kind==='active'){
   const order=cards.map(c=>Number(c.dataset.exerciseCard));

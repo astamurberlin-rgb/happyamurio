@@ -485,3 +485,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Перетаскивание долгим нажатием на название (08.12.2026): поднятая карточка — как в режиме порядка. */
 .wf-lifting{position:relative;-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass))}
 .set-card .exercise-collapse,.wf-plan-toggle{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wf-lift-all .wf-plan-body{display:none}
+.wf-lift-all .wf-plan-card .wf-plan-head{border-bottom:0}
+.wf-lift-all .wf-plan-card .wf-plan-text small{display:block}
+.wf-lift-all>[data-exercise-card] .exercise-content{display:none}

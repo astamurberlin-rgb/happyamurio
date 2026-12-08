@@ -1058,16 +1058,21 @@ document.addEventListener('pointerdown',ev=>{
  const kind=t.matches('.exercise-collapse')?'active':'plan';
  const card=kind==='active'?t.closest('[data-exercise-card]'):t.closest('.wf-plan-card');const list=card?.parentElement;if(!card||!list)return;
  if(kind==='plan'&&wfPlanReorder)return;
- const g={kind,el:t,card,list,x:ev.clientX,y:ev.clientY,pid:ev.pointerId,on:false};
+ const g={kind,el:t,card,list,x:ev.clientX,y:ev.clientY,lastY:ev.clientY,pid:ev.pointerId,on:false};
  if(wfLiftCards(g).length<2)return;
- g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;g.y0=g.y;card.classList.add('wf-lifting');
+ g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;card.classList.add('wf-lifting');
+  // Все упражнения сворачиваются, тянешь уже свёрнутые (Астамур 08.12.2026). Отпустил — раскрыты как были.
+  if(kind==='active')wfLiftCards(g).forEach(c=>c.classList.add('is-collapsed'));list.classList.add('wf-lift-all');
+  {const r=card.getBoundingClientRect();g.y=r.top+r.height/2;card.style.transform=`translateY(${g.lastY-g.y}px)`;
+   if(r.bottom>innerHeight||r.top<0)window.scrollBy(0,r.top+r.height/2-g.lastY);
+   const q=card.getBoundingClientRect();g.y=q.top+q.height/2;card.style.transform=`translateY(${g.lastY-g.y}px)`;}
   if(typeof exerciseSwipeGesture!=='undefined')exerciseSwipeGesture=null;wfPlanGesture=null;
   try{t.setPointerCapture?.(g.pid);}catch{}try{navigator.vibrate?.(12)}catch{}},WF_LIFT_MS);
  wfLift=g;
 },true);
 document.addEventListener('pointermove',ev=>{
  const g=wfLift;if(!g||ev.pointerId!==g.pid)return;
- if(!g.on){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)>8){clearTimeout(g.timer);wfLift=null;}return;}
+ if(!g.on){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)>8){clearTimeout(g.timer);wfLift=null;}else g.lastY=ev.clientY;return;}
  ev.preventDefault();ev.stopImmediatePropagation();
  const cards=wfLiftCards(g),others=cards.filter(c=>c!==g.card);
  g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;
@@ -1083,7 +1088,7 @@ document.addEventListener('touchmove',ev=>{if(wfLift?.on&&ev.cancelable)ev.preve
 document.addEventListener('contextmenu',ev=>{if(wfLift)ev.preventDefault();},true);
 function wfLiftEnd(ev,cancel){
  const g=wfLift;if(!g||(ev&&ev.pointerId!==g.pid))return;wfLift=null;clearTimeout(g.timer);if(!g.on)return;
- wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';
+ wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';g.list.classList.remove('wf-lift-all');
  const cards=wfLiftCards(g);
  if(g.kind==='active'){
   const order=cards.map(c=>Number(c.dataset.exerciseCard));
