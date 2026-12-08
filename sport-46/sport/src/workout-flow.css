@@ -476,8 +476,8 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-plan>.wf-plan-title{margin:0;min-height:0;align-items:center}
 .wf-plan>.wf-plan-title .wf-plan-edit{margin-block:calc((var(--happy-type-section-title-size) * 1.25 - var(--happy-size-pill)) / 2)}
 /* «Начать пустую» справа в заголовке новой тренировки (08.12.2026). */
-.sheet-top .wf-start-empty{margin-left:auto}
-.sheet-top .wf-start-empty[hidden]{visibility:hidden}
+.wf-cat .wf-start-empty{margin-bottom:var(--happy-space-8)}
+.wf-cat .wf-start-empty[hidden]{display:none}
 /* Итог одной строкой: время, подходы, пульс, ккал (08.12.2026). */
 .workout-extra-metrics.wf-one-row .workout-heart{display:block;background:transparent;border:0;padding:0;color:inherit;text-align:left;font:inherit;min-width:0}
 .workout-extra-metrics.wf-one-row .workout-heart strong{display:flex;align-items:center;gap:var(--happy-space-4,4px)}
@@ -489,3 +489,4 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-lift-all .wf-plan-card .wf-plan-head{border-bottom:0}
 .wf-lift-all .wf-plan-card .wf-plan-text small{display:block}
 .wf-lift-all>[data-exercise-card] .exercise-content{display:none}
+.wf-rest-line.wf-rest-done>span{background:var(--sport-done-green)!important;color:var(--sport-done-ink)!important}
