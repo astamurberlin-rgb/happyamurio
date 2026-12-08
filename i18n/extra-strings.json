@@ -1,0 +1,45 @@
+{
+ "note": "Короткие подписи, собранные кодом из частей, которых не было в строках перевода (найдены на экранах лабораторий 08.12.2026). Перевод Claude, носителем не вычитан.",
+ "strings": {
+  "Германия": {
+   "en": "Germany",
+   "de": "Deutschland",
+   "es": "Alemania"
+  },
+  "США": {
+   "en": "USA",
+   "de": "USA",
+   "es": "EE. UU."
+  },
+  "Япония": {
+   "en": "Japan",
+   "de": "Japan",
+   "es": "Japón"
+  },
+  "Южная Корея": {
+   "en": "South Korea",
+   "de": "Südkorea",
+   "es": "Corea del Sur"
+  },
+  "рецепты": {
+   "en": "recipes",
+   "de": "Rezepte",
+   "es": "recetas"
+  },
+  "коллекция": {
+   "en": "collection",
+   "de": "Sammlung",
+   "es": "colección"
+  },
+  "Моё": {
+   "en": "Mine",
+   "de": "Meins",
+   "es": "Mío"
+  },
+  "2 средних": {
+   "en": "2 medium",
+   "de": "2 mittelgroße",
+   "es": "2 medianos"
+  }
+ }
+}

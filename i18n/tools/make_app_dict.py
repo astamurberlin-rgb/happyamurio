@@ -159,6 +159,8 @@ for lang in LANGS:
             exact.setdefault(ru, out)
     for a, b in derived:   # после настоящих строк: выведенная не заменяет точную
         exact.setdefault(a, b)
+    for a, t in json.load(open("i18n/extra-strings.json", encoding="utf-8"))["strings"].items():   # части, собранные кодом
+        exact.setdefault(a, t[lang])
     d = {"v": 2, "lang": lang, "app": app, "exact": exact, "tpl": tpl, "forms": forms[lang]}
     if extra.get(lang):
         d["extra"] = extra[lang]

@@ -582,6 +582,26 @@
     "one": "nutriente",
     "other": "nutrientes"
    }
+  },
+  "вариант хвата": {
+   "forms": [
+    "вариант хвата",
+    "варианта хвата",
+    "вариантов хвата",
+    "варианты хвата"
+   ],
+   "en": {
+    "one": "grip variation",
+    "other": "grip variations"
+   },
+   "de": {
+    "one": "Griffvariante",
+    "other": "Griffvarianten"
+   },
+   "es": {
+    "one": "variante de agarre",
+    "other": "variantes de agarre"
+   }
   }
  }
 }
