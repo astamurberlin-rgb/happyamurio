@@ -1,22 +1,139 @@
 #!/usr/bin/env python3
 """Словари языка для одного приложения: <папка выпуска>/i18n/en.json, de.json, es.json.
 
-  python3 i18n/tools/make_app_dict.py sport sport-46
+  python3 i18n/tools/make_app_dict.py sport ../happyamurio/sport-46
+  python3 i18n/tools/make_app_dict.py meal  ../happyamurio/meal-34      # ещё названия продуктов и меры USDA
 
 Берёт строки этого приложения из i18n/work/strings.json и переводы из i18n/en.json, de.json, es.json.
-Формат для shared/happy-i18n.js: {"v":1, "lang", "exact": {русский: перевод}, "tpl": [[русский с {…}, перевод], …]}.
-Claude · 05.12.2026
+Формат для shared/happy-i18n.js: {"v":2, "lang", "exact": {русский: перевод}, "tpl": [[русский с {…}, перевод], …],
+  "forms": {русская форма слова после числа: [после 1, после других чисел]}, "extra": [доп. файлы словаря]}.
+forms — из i18n/plural-nouns.json (слова интерфейса) и api-batch/measures/household.json (бытовые меры; русские формы —
+из <папка>/bot/household-ru.js, если он есть). Для Meal ещё <папка>/i18n/names.<язык>.json — названия продуктов из баз
+(русское название → перевод; своё название базы на её языке — как есть) и "usda": подпись меры USDA → перевод.
+
+Подписи, выбранные по ширине экрана (i18n/work/width-locks.json), сверяются: не совпало — сборка останавливается.
+Claude · 05.12.2026, формы числа, защита ширины, названия и меры — 08.12.2026
 """
-import json, os, re, sys
+import gzip, json, os, re, subprocess, sys
 
 app, release = sys.argv[1], sys.argv[2]
-# все строки трёх приложений: общие экраны и подписи в Sport иногда собраны из тех же слов, что в Day и Meal
+LANGS = ("en", "de", "es")
 strings = json.load(open("i18n/work/strings.json", encoding="utf-8"))
 strings.sort(key=lambda s: app not in s["apps"])   # свои строки — первыми
 PH = re.compile(r"\{[^{}]*\}")
+TR = {l: json.load(open(f"i18n/{l}.json", encoding="utf-8")) for l in LANGS}
+
+# ── защита подписей по ширине экрана ──
+locks = json.load(open("i18n/work/width-locks.json", encoding="utf-8"))["locks"]
+bad = [f"{k} [{l}]: «{TR[l].get(k)}» вместо «{v}»" for k, lock in locks.items() for l, v in lock.items()
+       if l in LANGS and TR[l].get(k) != v]
+if bad:
+    sys.exit("СТОП: подпись, выбранная по ширине экрана, изменилась (менять только по слову Астамура):\n  " + "\n  ".join(bad))
+
+# ── формы числа ──
+ABBR = {"г", "кг", "мл", "л", "шт", "ст. л.", "ч. л.", "дес. л."}
+def plural_forms():
+    out = {l: {} for l in LANGS}
+    for n in json.load(open("i18n/plural-nouns.json", encoding="utf-8"))["nouns"].values():
+        for f in n["forms"]:
+            for l in LANGS:
+                out[l].setdefault(f.lower(), [n[l]["one"], n[l]["other"]])
+    house = json.load(open("api-batch/measures/household.json", encoding="utf-8"))["measures"]
+    ru_forms = {u: {u} for u in house}
+    hp = os.path.join(release, "bot", "household-ru.js")
+    if os.path.exists(hp):
+        s = open(hp, encoding="utf-8").read()
+        h = json.loads(s[s.index("{"):s.rindex("}") + 1])
+        for m in h.get("measures", []):
+            if m.get("unit") in ru_forms:
+                ru_forms[m["unit"]].update(m.get("forms", []))
+        for u, forms in (h.get("unit_forms") or {}).items():
+            if u in ru_forms:
+                ru_forms[u].update(forms)
+    for u, forms in ru_forms.items():
+        for l in LANGS:
+            x = house[u][l]
+            pair = [x["abbr"], x["abbr"], 1] if u in ABBR and x["abbr"] else [x["one"], x["other"], 1]   # 1 — мера: после неё может идти продукт
+            for f in forms:
+                out[l].setdefault(f.lower(), pair)
+    return out
+
+# ── названия продуктов из баз (только Meal) ──
+def git_show(path):
+    return subprocess.run(["git", "show", path], capture_output=True, check=True).stdout
+
+def catalog_rows():
+    """(каталог, id, {язык: название}) — как api-batch/make_extra.py libs(); каталоги из ветки meal-libraries не меняются."""
+    m = json.loads(git_show("origin/meal-libraries:manifest.json"))["libraries"]
+    def load(k):
+        path = "data/" + m[k]["url"].split("/data/")[-1]
+        raw = git_show("origin/meal-libraries:" + path)
+        return json.loads(gzip.decompress(raw) if path.endswith(".gz") else raw)
+    rows = []
+    d = load("bls"); rows += [("bls", f[0], {"de": f[2], "en": f[3], "ru": f[1]}) for f in d["f"]]
+    d = load("usda"); rows += [("usda", str(f["id"]), f["names"]) for f in d["foods"]]
+    d = load("mext"); rows += [("mext", str(f["id"]), f["names"]) for f in d["foods"]]
+    d = load("kfct"); rows += [("kfct", str(f["c"]), f["n"]) for f in d["foods"]]
+    for k in ("kav2", "home2"):
+        d = load(k); rows += [(k.rstrip("2"), f[0], {"ru": f[1]}) for f in d["f"]]
+    d = load("desserts3"); rows += [("desserts", f["id"], {"ru": f["titleRu"]}) for f in d["foods"]]
+    d = load("sweet-preserves"); rows += [("preserves", f["id"], {"ru": f["titleRu"]}) for f in d["foods"]]
+    d = load("supplements"); rows += [("supplements", f["id"], {"ru": f["name"]}) for f in d["templates"]]
+    d = load("recipes"); rows += [("recipes", f["id"], {"ru": f["t"]}) for f in d["recipes"]]
+    d = load("uzbek2")
+    rows += [("uzbek", f["id"], f.get("names") or {"ru": f["n"]}) for f in d["foods"]]
+    rows += [("uzbek-ingredients", f["id"], f["names"]) for f in d["ingredientCatalog"]["foods"]]
+    return rows
+
+def names():
+    tr = {}
+    for p in os.listdir("api-batch/db-names"):
+        if p.endswith(".names.json"):
+            d = json.load(open(f"api-batch/db-names/{p}", encoding="utf-8"))
+            tr[d["catalog"]] = d["names"]
+    fixes = json.load(open("api-batch/ru-fixes/bez-masla.json", encoding="utf-8"))["names"]
+    out, n = {l: {} for l in LANGS}, 0
+    for cat, fid, native in catalog_rows():
+        native = {l: v.strip() for l, v in (native or {}).items() if isinstance(v, str) and v.strip()}
+        t = {**native, **{l: v for l, v in tr.get(cat, {}).get(fid, {}).items() if v and v.strip()}}
+        ru = [x for x in (native.get("ru"), t.get("ru"), fixes.get(cat, {}).get(fid)) if x]
+        if not ru:
+            continue
+        n += 1
+        for l in LANGS:
+            if t.get(l):
+                for r in ru:
+                    out[l].setdefault(r.strip(), t[l].strip())
+    # встроенные продукты Meal, которых нет в базах (i18n/builtin-foods.json) — поверх: у них своё русское название
+    for ru, t in json.load(open("i18n/builtin-foods.json", encoding="utf-8"))["names"].items():
+        for l in LANGS:
+            out[l][ru] = t[l]
+    return out, n
+
+forms = plural_forms()
+extra, usda = {}, {}
+if app == "meal":
+    nm, count = names()
+    for l in LANGS:
+        path = os.path.join(release, "i18n", f"names.{l}.json")
+        json.dump({"v": 1, "lang": l, "exact": nm[l]}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        print(path, len(nm[l]), "названий из", count, "продуктов,", os.path.getsize(path) // 1024, "КБ")
+        extra[l] = ["names"]
+    # русские правки названий поверх каталога (каталоги в meal-libraries не меняются): «обжаренный без жира» → «без масла»
+    fx = json.load(open("api-batch/ru-fixes/bez-masla.json", encoding="utf-8"))
+    path = os.path.join(release, "name-fixes.js")
+    open(path, "w", encoding="utf-8").write(
+        "/* Русские правки названий продуктов поверх каталогов: food-libraries.js меняет название по id при чтении каталога,\n"
+        " * сам каталог (ветка meal-libraries) не меняется. " + fx["note"] + "\n"
+        " * Файл собирает i18n/tools/make_app_dict.py (ветка i18n-translations) — руками не править. */\n"
+        "window.MealNameFixes=" + json.dumps(fx["names"], ensure_ascii=False, separators=(",", ":")) + ";\n")
+    print(path, sum(len(v) for v in fx["names"].values()), "названий")
+    lab = json.load(open("api-batch/measures/usda.json", encoding="utf-8"))["labels"]
+    usda = {l: {k: v[l] for k, v in lab.items() if v.get(l)} for l in ("de", "es")}
+
 os.makedirs(os.path.join(release, "i18n"), exist_ok=True)
-for lang in ("en", "de", "es"):
-    tr = json.load(open(f"i18n/{lang}.json", encoding="utf-8"))
+for lang in LANGS:
+    tr = TR[lang]
     exact, tpl, derived = {}, [], []
     EMPTY = re.compile(r"^\s*<(\w+)[^>]*></\1>\s*")   # «<i></i> Совпадает»: точка-значок отдельным узлом, на экране текст «Совпадает»
     for s in strings:
@@ -42,7 +159,12 @@ for lang in ("en", "de", "es"):
             exact.setdefault(ru, out)
     for a, b in derived:   # после настоящих строк: выведенная не заменяет точную
         exact.setdefault(a, b)
+    d = {"v": 2, "lang": lang, "app": app, "exact": exact, "tpl": tpl, "forms": forms[lang]}
+    if extra.get(lang):
+        d["extra"] = extra[lang]
+    if usda.get(lang):
+        d["usda"] = usda[lang]
     path = os.path.join(release, "i18n", f"{lang}.json")
-    json.dump({"v": 1, "lang": lang, "app": app, "exact": exact, "tpl": tpl}, open(path, "w", encoding="utf-8"),
-              ensure_ascii=False, separators=(",", ":"))
-    print(path, len(exact), "строк,", len(tpl), "с подстановками,", os.path.getsize(path) // 1024, "КБ")
+    json.dump(d, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(path, len(exact), "строк,", len(tpl), "с подстановками,", len(forms[lang]), "форм числа,",
+          os.path.getsize(path) // 1024, "КБ")

@@ -1,0 +1,25 @@
+{
+ "note": "Подписи, выбранные по ширине экрана iPhone (лаборатория 05.12.2026, Астамур). Сборка (collect.py build, make_app_dict.py) останавливается, если перевод этих строк отличается от записанного здесь. Менять — только по слову Астамура, тут же. Claude · 08.12.2026",
+ "locks": {
+  "common.nastroyki": {
+   "ru": "Настройки",
+   "de": "Optionen"
+  },
+  "day.svyazi": {
+   "ru": "Связи",
+   "de": "Bezüge"
+  },
+  "meal.sborniki": {
+   "ru": "Сборники",
+   "de": "Sammlung"
+  },
+  "common.ne_ukazan_2": {
+   "ru": "Не указан",
+   "de": "k. A."
+  },
+  "common.trenirovki": {
+   "ru": "Тренировки",
+   "es": "Entrenos"
+  }
+ }
+}

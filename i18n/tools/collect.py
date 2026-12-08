@@ -184,6 +184,27 @@ def write_csv(path, header, rows):
         w.writerows(rows)
 
 
+def width_guard(tr):
+    """Подписи по ширине экрана iPhone (work/width-locks.json): проверка или новый перевод не должны их менять.
+    Не совпало — сборка останавливается и ничего не пишет. Claude · 08.12.2026"""
+    path = f"{WORK}/width-locks.json"
+    if not os.path.exists(path):
+        return
+    bad = []
+    over = json.load(open(f"{WORK}/overrides.json", encoding="utf-8")) if os.path.exists(f"{WORK}/overrides.json") else {}
+    for k, lock in json.load(open(path, encoding="utf-8"))["locks"].items():
+        for l in LANGS:
+            if l not in lock:
+                continue
+            got = tr.get(k, {}).get(l)
+            if got != lock[l]:
+                bad.append(f"{k} [{l}]: в сборке «{got}», по ширине экрана выбрано «{lock[l]}»")
+            if over.get(k, {}).get(l) != lock[l]:
+                bad.append(f"{k} [{l}]: в overrides.json «{over.get(k, {}).get(l)}», по ширине экрана выбрано «{lock[l]}»")
+    if bad:
+        sys.exit("СТОП: подпись, выбранная по ширине экрана, изменилась (менять только по слову Астамура):\n  " + "\n  ".join(bad))
+
+
 def build():
     strings = json.load(open(f"{WORK}/strings.json", encoding="utf-8"))
     gloss = json.load(open("i18n/glossary.json", encoding="utf-8"))
@@ -201,6 +222,7 @@ def build():
             for l in LANGS:
                 if l in o and k in tr:
                     tr[k][l] = o[l]
+    width_guard(tr)
     issues = check(strings, tr, notes, gloss)
     for l in LANGS:
         json.dump({s["key"]: tr[s["key"]][l] for s in strings if s["key"] in tr},

@@ -1,0 +1,215 @@
+{
+ "note": "Встроенные продукты Meal (список в meal-NN/index.html), которых нет в базах: перевод Claude 08.12.2026, носителем не вычитан. Название в DE и ES — с пробелом перед %, как принято в этих языках.",
+ "names": {
+  "Творог 5%": {
+   "en": "Cottage cheese 5%",
+   "de": "Quark 5 %",
+   "es": "Requesón 5 %"
+  },
+  "Творог 9%": {
+   "en": "Cottage cheese 9%",
+   "de": "Quark 9 %",
+   "es": "Requesón 9 %"
+  },
+  "Яйцо куриное": {
+   "en": "Chicken egg",
+   "de": "Hühnerei",
+   "es": "Huevo de gallina"
+  },
+  "Банан": {
+   "en": "Banana",
+   "de": "Banane",
+   "es": "Plátano"
+  },
+  "Яблоко": {
+   "en": "Apple",
+   "de": "Apfel",
+   "es": "Manzana"
+  },
+  "Томаты": {
+   "en": "Tomatoes",
+   "de": "Tomaten",
+   "es": "Tomates"
+  },
+  "Томаты черри": {
+   "en": "Cherry tomatoes",
+   "de": "Kirschtomaten",
+   "es": "Tomates cherry"
+  },
+  "Огурец": {
+   "en": "Cucumber",
+   "de": "Gurke",
+   "es": "Pepino"
+  },
+  "Брокколи": {
+   "en": "Broccoli",
+   "de": "Brokkoli",
+   "es": "Brócoli"
+  },
+  "Авокадо": {
+   "en": "Avocado",
+   "de": "Avocado",
+   "es": "Aguacate"
+  },
+  "Черника": {
+   "en": "Blueberries",
+   "de": "Heidelbeeren",
+   "es": "Arándanos"
+  },
+  "Гречка варёная": {
+   "en": "Buckwheat, cooked",
+   "de": "Buchweizen, gekocht",
+   "es": "Trigo sarraceno cocido"
+  },
+  "Рис варёный": {
+   "en": "Rice, cooked",
+   "de": "Reis, gekocht",
+   "es": "Arroz cocido"
+  },
+  "Макароны варёные": {
+   "en": "Pasta, cooked",
+   "de": "Nudeln, gekocht",
+   "es": "Pasta cocida"
+  },
+  "Картофель варёный": {
+   "en": "Potatoes, boiled",
+   "de": "Kartoffeln, gekocht",
+   "es": "Patatas cocidas"
+  },
+  "Чечевица варёная": {
+   "en": "Lentils, cooked",
+   "de": "Linsen, gekocht",
+   "es": "Lentejas cocidas"
+  },
+  "Молоко 3,5%": {
+   "en": "Milk 3.5%",
+   "de": "Milch 3,5 %",
+   "es": "Leche 3,5 %"
+  },
+  "Молоко 2,5%": {
+   "en": "Milk 2.5%",
+   "de": "Milch 2,5 %",
+   "es": "Leche 2,5 %"
+  },
+  "Кефир 2,5%": {
+   "en": "Kefir 2.5%",
+   "de": "Kefir 2,5 %",
+   "es": "Kéfir 2,5 %"
+  },
+  "Йогурт греческий 2%": {
+   "en": "Greek yogurt 2%",
+   "de": "Griechischer Joghurt 2 %",
+   "es": "Yogur griego 2 %"
+  },
+  "Сыр фета": {
+   "en": "Feta cheese",
+   "de": "Feta",
+   "es": "Queso feta"
+  },
+  "Куриная грудка": {
+   "en": "Chicken breast",
+   "de": "Hähnchenbrust",
+   "es": "Pechuga de pollo"
+  },
+  "Лосось": {
+   "en": "Salmon",
+   "de": "Lachs",
+   "es": "Salmón"
+  },
+  "Тунец консервированный": {
+   "en": "Canned tuna",
+   "de": "Thunfisch aus der Dose",
+   "es": "Atún en conserva"
+  },
+  "Масло сливочное": {
+   "en": "Butter",
+   "de": "Butter",
+   "es": "Mantequilla"
+  },
+  "Миндаль": {
+   "en": "Almonds",
+   "de": "Mandeln",
+   "es": "Almendras"
+  },
+  "Арахисовая паста": {
+   "en": "Peanut butter",
+   "de": "Erdnussbutter",
+   "es": "Crema de cacahuete"
+  },
+  "Шоколад горький 70%": {
+   "en": "Dark chocolate 70%",
+   "de": "Zartbitterschokolade 70 %",
+   "es": "Chocolate negro 70 %"
+  },
+  "Протеин сывороточный": {
+   "en": "Whey protein",
+   "de": "Molkenprotein",
+   "es": "Proteína de suero"
+  },
+  "Кофе чёрный": {
+   "en": "Black coffee",
+   "de": "Schwarzer Kaffee",
+   "es": "Café solo"
+  },
+  "Чай зелёный": {
+   "en": "Green tea",
+   "de": "Grüner Tee",
+   "es": "Té verde"
+  },
+  "Чай чёрный": {
+   "en": "Black tea",
+   "de": "Schwarzer Tee",
+   "es": "Té negro"
+  },
+  "Мята свежая": {
+   "en": "Fresh mint",
+   "de": "Frische Minze",
+   "es": "Menta fresca"
+  },
+  "Кинза свежая": {
+   "en": "Fresh cilantro",
+   "de": "Frischer Koriander",
+   "es": "Cilantro fresco"
+  },
+  "Шалфей сушёный": {
+   "en": "Dried sage",
+   "de": "Getrockneter Salbei",
+   "es": "Salvia seca"
+  },
+  "Петрушка свежая": {
+   "en": "Fresh parsley",
+   "de": "Frische Petersilie",
+   "es": "Perejil fresco"
+  },
+  "Зелень свежая (укроп, петрушка, кинза)": {
+   "en": "Fresh herbs (dill, parsley, cilantro)",
+   "de": "Frische Kräuter (Dill, Petersilie, Koriander)",
+   "es": "Hierbas frescas (eneldo, perejil, cilantro)"
+  },
+  "Лук зелёный": {
+   "en": "Green onion",
+   "de": "Frühlingszwiebel",
+   "es": "Cebolleta"
+  },
+  "Бульон утиный домашний (с жиром)": {
+   "en": "Homemade duck broth (with fat)",
+   "de": "Hausgemachte Entenbrühe (mit Fett)",
+   "es": "Caldo de pato casero (con grasa)"
+  },
+  "Бульон утиный домашний (жир снят)": {
+   "en": "Homemade duck broth (skimmed)",
+   "de": "Hausgemachte Entenbrühe (entfettet)",
+   "es": "Caldo de pato casero (desgrasado)"
+  },
+  "Бульон говяжий костный домашний (жир снят)": {
+   "en": "Homemade beef bone broth (skimmed)",
+   "de": "Hausgemachte Rinderknochenbrühe (entfettet)",
+   "es": "Caldo de huesos de ternera casero (desgrasado)"
+  },
+  "Батон нарезной": {
+   "en": "Sliced white loaf",
+   "de": "Weißbrot, geschnitten",
+   "es": "Pan de molde blanco"
+  }
+ }
+}

@@ -1,0 +1,587 @@
+{
+ "note": "Слова интерфейса после числа: форма после 1 (one) и после других чисел (other) для EN, DE, ES; forms — русские формы, которые ставит код. Термины — по словарю Happy. Claude · 08.12.2026",
+ "nouns": {
+  "тренировка": {
+   "forms": [
+    "тренировка",
+    "тренировки",
+    "тренировок",
+    "тренировку"
+   ],
+   "en": {
+    "one": "workout",
+    "other": "workouts"
+   },
+   "de": {
+    "one": "Training",
+    "other": "Trainings"
+   },
+   "es": {
+    "one": "entrenamiento",
+    "other": "entrenamientos"
+   }
+  },
+  "запись": {
+   "forms": [
+    "запись",
+    "записи",
+    "записей"
+   ],
+   "en": {
+    "one": "entry",
+    "other": "entries"
+   },
+   "de": {
+    "one": "Eintrag",
+    "other": "Einträge"
+   },
+   "es": {
+    "one": "entrada",
+    "other": "entradas"
+   }
+  },
+  "шаблон": {
+   "forms": [
+    "шаблон",
+    "шаблона",
+    "шаблонов",
+    "шаблоны"
+   ],
+   "en": {
+    "one": "template",
+    "other": "templates"
+   },
+   "de": {
+    "one": "Vorlage",
+    "other": "Vorlagen"
+   },
+   "es": {
+    "one": "plantilla",
+    "other": "plantillas"
+   }
+  },
+  "тег": {
+   "forms": [
+    "тег",
+    "тега",
+    "тегов",
+    "теги"
+   ],
+   "en": {
+    "one": "tag",
+    "other": "tags"
+   },
+   "de": {
+    "one": "Label",
+    "other": "Labels"
+   },
+   "es": {
+    "one": "etiqueta",
+    "other": "etiquetas"
+   }
+  },
+  "сессия": {
+   "forms": [
+    "сессия",
+    "сессии",
+    "сессий"
+   ],
+   "en": {
+    "one": "session",
+    "other": "sessions"
+   },
+   "de": {
+    "one": "Sitzung",
+    "other": "Sitzungen"
+   },
+   "es": {
+    "one": "sesión",
+    "other": "sesiones"
+   }
+  },
+  "продукт": {
+   "forms": [
+    "продукт",
+    "продукта",
+    "продуктов",
+    "продукты"
+   ],
+   "en": {
+    "one": "food",
+    "other": "foods"
+   },
+   "de": {
+    "one": "Lebensmittel",
+    "other": "Lebensmittel"
+   },
+   "es": {
+    "one": "alimento",
+    "other": "alimentos"
+   }
+  },
+  "приём": {
+   "forms": [
+    "приём",
+    "приёма",
+    "приёмов",
+    "приёмы"
+   ],
+   "en": {
+    "one": "meal",
+    "other": "meals"
+   },
+   "de": {
+    "one": "Mahlzeit",
+    "other": "Mahlzeiten"
+   },
+   "es": {
+    "one": "comida",
+    "other": "comidas"
+   }
+  },
+  "ощущение": {
+   "forms": [
+    "ощущение",
+    "ощущения",
+    "ощущений"
+   ],
+   "en": {
+    "one": "feeling",
+    "other": "feelings"
+   },
+   "de": {
+    "one": "Gefühl",
+    "other": "Gefühle"
+   },
+   "es": {
+    "one": "sensación",
+    "other": "sensaciones"
+   }
+  },
+  "оценка": {
+   "forms": [
+    "оценка",
+    "оценки",
+    "оценок"
+   ],
+   "en": {
+    "one": "rating",
+    "other": "ratings"
+   },
+   "de": {
+    "one": "Bewertung",
+    "other": "Bewertungen"
+   },
+   "es": {
+    "one": "valoración",
+    "other": "valoraciones"
+   }
+  },
+  "ночь": {
+   "forms": [
+    "ночь",
+    "ночи",
+    "ночей"
+   ],
+   "en": {
+    "one": "night",
+    "other": "nights"
+   },
+   "de": {
+    "one": "Nacht",
+    "other": "Nächte"
+   },
+   "es": {
+    "one": "noche",
+    "other": "noches"
+   }
+  },
+  "день": {
+   "forms": [
+    "день",
+    "дня",
+    "дней",
+    "дни"
+   ],
+   "en": {
+    "one": "day",
+    "other": "days"
+   },
+   "de": {
+    "one": "Tag",
+    "other": "Tage"
+   },
+   "es": {
+    "one": "día",
+    "other": "días"
+   }
+  },
+  "упражнение": {
+   "forms": [
+    "упражнение",
+    "упражнения",
+    "упражнений"
+   ],
+   "en": {
+    "one": "exercise",
+    "other": "exercises"
+   },
+   "de": {
+    "one": "Übung",
+    "other": "Übungen"
+   },
+   "es": {
+    "one": "ejercicio",
+    "other": "ejercicios"
+   }
+  },
+  "подход": {
+   "forms": [
+    "подход",
+    "подхода",
+    "подходов",
+    "подходы"
+   ],
+   "en": {
+    "one": "set",
+    "other": "sets"
+   },
+   "de": {
+    "one": "Satz",
+    "other": "Sätze"
+   },
+   "es": {
+    "one": "serie",
+    "other": "series"
+   }
+  },
+  "повтор": {
+   "forms": [
+    "повтор",
+    "повтора",
+    "повторов",
+    "повторы",
+    "повторение",
+    "повторения",
+    "повторений"
+   ],
+   "en": {
+    "one": "rep",
+    "other": "reps"
+   },
+   "de": {
+    "one": "Wiederholung",
+    "other": "Wiederholungen"
+   },
+   "es": {
+    "one": "repetición",
+    "other": "repeticiones"
+   }
+  },
+  "раз": {
+   "forms": [
+    "раз",
+    "раза"
+   ],
+   "en": {
+    "one": "time",
+    "other": "times"
+   },
+   "de": {
+    "one": "Mal",
+    "other": "Mal"
+   },
+   "es": {
+    "one": "vez",
+    "other": "veces"
+   }
+  },
+  "отметка": {
+   "forms": [
+    "отметка",
+    "отметки",
+    "отметок"
+   ],
+   "en": {
+    "one": "check-in",
+    "other": "check-ins"
+   },
+   "de": {
+    "one": "Check-in",
+    "other": "Check-ins"
+   },
+   "es": {
+    "one": "check-in",
+    "other": "check-ins"
+   }
+  },
+  "замер": {
+   "forms": [
+    "замер",
+    "замера",
+    "замеров",
+    "замеры"
+   ],
+   "en": {
+    "one": "measurement",
+    "other": "measurements"
+   },
+   "de": {
+    "one": "Messung",
+    "other": "Messungen"
+   },
+   "es": {
+    "one": "medición",
+    "other": "mediciones"
+   }
+  },
+  "блюдо": {
+   "forms": [
+    "блюдо",
+    "блюда",
+    "блюд"
+   ],
+   "en": {
+    "one": "dish",
+    "other": "dishes"
+   },
+   "de": {
+    "one": "Gericht",
+    "other": "Gerichte"
+   },
+   "es": {
+    "one": "plato",
+    "other": "platos"
+   }
+  },
+  "шаг": {
+   "forms": [
+    "шаг",
+    "шага",
+    "шагов",
+    "шаги"
+   ],
+   "en": {
+    "one": "step",
+    "other": "steps"
+   },
+   "de": {
+    "one": "Schritt",
+    "other": "Schritte"
+   },
+   "es": {
+    "one": "paso",
+    "other": "pasos"
+   }
+  },
+  "неделя": {
+   "forms": [
+    "неделя",
+    "недели",
+    "недель"
+   ],
+   "en": {
+    "one": "week",
+    "other": "weeks"
+   },
+   "de": {
+    "one": "Woche",
+    "other": "Wochen"
+   },
+   "es": {
+    "one": "semana",
+    "other": "semanas"
+   }
+  },
+  "месяц": {
+   "forms": [
+    "месяц",
+    "месяца",
+    "месяцев"
+   ],
+   "en": {
+    "one": "month",
+    "other": "months"
+   },
+   "de": {
+    "one": "Monat",
+    "other": "Monate"
+   },
+   "es": {
+    "one": "mes",
+    "other": "meses"
+   }
+  },
+  "год": {
+   "forms": [
+    "год",
+    "года",
+    "лет"
+   ],
+   "en": {
+    "one": "year",
+    "other": "years"
+   },
+   "de": {
+    "one": "Jahr",
+    "other": "Jahre"
+   },
+   "es": {
+    "one": "año",
+    "other": "años"
+   }
+  },
+  "час": {
+   "forms": [
+    "час",
+    "часа",
+    "часов"
+   ],
+   "en": {
+    "one": "hour",
+    "other": "hours"
+   },
+   "de": {
+    "one": "Stunde",
+    "other": "Stunden"
+   },
+   "es": {
+    "one": "hora",
+    "other": "horas"
+   }
+  },
+  "минута": {
+   "forms": [
+    "минута",
+    "минуты",
+    "минут"
+   ],
+   "en": {
+    "one": "minute",
+    "other": "minutes"
+   },
+   "de": {
+    "one": "Minute",
+    "other": "Minuten"
+   },
+   "es": {
+    "one": "minuto",
+    "other": "minutos"
+   }
+  },
+  "секунда": {
+   "forms": [
+    "секунда",
+    "секунды",
+    "секунд"
+   ],
+   "en": {
+    "one": "second",
+    "other": "seconds"
+   },
+   "de": {
+    "one": "Sekunde",
+    "other": "Sekunden"
+   },
+   "es": {
+    "one": "segundo",
+    "other": "segundos"
+   }
+  },
+  "таблетка": {
+   "forms": [
+    "таблетка",
+    "таблетки",
+    "таблеток"
+   ],
+   "en": {
+    "one": "tablet",
+    "other": "tablets"
+   },
+   "de": {
+    "one": "Tablette",
+    "other": "Tabletten"
+   },
+   "es": {
+    "one": "comprimido",
+    "other": "comprimidos"
+   }
+  },
+  "капсула": {
+   "forms": [
+    "капсула",
+    "капсулы",
+    "капсул"
+   ],
+   "en": {
+    "one": "capsule",
+    "other": "capsules"
+   },
+   "de": {
+    "one": "Kapsel",
+    "other": "Kapseln"
+   },
+   "es": {
+    "one": "cápsula",
+    "other": "cápsulas"
+   }
+  },
+  "рецепт": {
+   "forms": [
+    "рецепт",
+    "рецепта",
+    "рецептов"
+   ],
+   "en": {
+    "one": "recipe",
+    "other": "recipes"
+   },
+   "de": {
+    "one": "Rezept",
+    "other": "Rezepte"
+   },
+   "es": {
+    "one": "receta",
+    "other": "recetas"
+   }
+  },
+  "каталог": {
+   "forms": [
+    "каталог",
+    "каталога",
+    "каталогов"
+   ],
+   "en": {
+    "one": "catalog",
+    "other": "catalogs"
+   },
+   "de": {
+    "one": "Katalog",
+    "other": "Kataloge"
+   },
+   "es": {
+    "one": "catálogo",
+    "other": "catálogos"
+   }
+  },
+  "вещество": {
+   "forms": [
+    "вещество",
+    "вещества",
+    "веществ"
+   ],
+   "en": {
+    "one": "nutrient",
+    "other": "nutrients"
+   },
+   "de": {
+    "one": "Nährstoff",
+    "other": "Nährstoffe"
+   },
+   "es": {
+    "one": "nutriente",
+    "other": "nutrientes"
+   }
+  }
+ }
+}
