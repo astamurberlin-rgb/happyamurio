@@ -1170,8 +1170,16 @@
           {name:'Нет',run:() => { bubble('Фраза осталась в чате.'); done(); }}
         ]);
       } else if (DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
-        // Про будущее ничего не создаём и не пишем — только просим уточнить.
-        bubble('Не разобрал, какую отметку поставить. Уточни, пожалуйста.');
+        // Про будущее отметок не ставим; мысль — в дневник словами человека, если он скажет (08.12.2026).
+        const F = DayScaleWords.text.futureAsk, own = saidDay || original;
+        ask(DaySpeech.has(DaySpeech.clean(original), 'завтра') || DaySpeech.has(DaySpeech.clean(original), 'послезавтра') ? F.tomorrow : F.plan, [
+          {name:F.yes,run:() => {
+            if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+            DayChatText.diary(date,own,{ask,bubble,button});
+            done();
+          }},
+          {name:F.no,run:() => { bubble(F.left); done(); }}
+        ]);
       } else {
         // Тупика нет (Астамур, 03.12.2026): уточнить или создать новую отметку.
         const w = DayScaleWords.newScale;
@@ -1784,6 +1792,24 @@
     return true;
   }
 
+  /* «Не умывался», «не пил кофе» (08.12.2026): тег или счётчик назван с «не» — ничего не пишем и говорим это. */
+  function notDone(answer) {
+    const T = DayScaleWords.text, spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[.!]+$/u, '').trim();
+    if (/ а /u.test(' ' + spoken + ' ') || answer.includes('?')) return false;
+    const m = T.notDone.exec(spoken);
+    if (!m) return false;
+    const date = todayISO();
+    const found = DayTagSpeech.parse(m[1], DayChatMarks.sections(date), DayChatMarks.current());
+    const names = [...new Set((found?.groups || []).flatMap(g => g.choices || []).map(r => r.tag))];
+    let name = names.length === 1 ? names[0] : null;
+    if (!name && !names.length) {
+      const taps = DayChatMarks.counters().filter(c => nameScore(m[1], c.t) > 0);
+      if (taps.length === 1) name = taps[0].t;
+    }
+    if (!name) return false;
+    bubble(T.notDoneSay.replace('%s', name));
+    return true;
+  }
   /* Функции Day вне бота (Астамур, 08.12.2026): цели, «Связи», кольцо, время раздела, внешний вид — честный ответ и кнопка. */
   function appInfo(answer) {
     const W = DayScaleWords.appInfo;
@@ -2944,6 +2970,7 @@
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (notDone(answer)) return; } catch (e) { bubble(e.message); return; }
       // Свой блокнот по названию (05.12.2026): «запиши в сны: …», «какие у меня блокноты».
       try { if (!again && DayChatText.book(answer, {ask, bubble, button}, raw => submit(raw, null, true))) { const r = Array.from(thread.children).at(-1); if (r && Array.from(r.querySelectorAll('button')).some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'}; return; } } catch (e) { bubble(e.message); return; }
       try { if (!answer.trim().endsWith('?') && wipePhrase(DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)))) return; } catch (e) { bubble(e.message); return; }
