@@ -1001,3 +1001,45 @@ window.addEventListener('click',ev=>{
  finishFloatingRest();persist();const y=window.scrollY;render();window.scrollTo(0,y);updateFloatingRest();goToNextSet(ei,si);
  try{navigator.vibrate?.(8)}catch{}
 },true);
+
+/* Поиск не только по названию (Астамур 08.12.2026, после живой тренировки: «турник» не находил подтягивания).
+ * У каждого упражнения есть скрытый набор слов (✱ поисковый индекс): оборудование с обиходными синонимами
+ * (перекладина = турник), группы из фильтра (Турники, Тренажёрный зал, свои группы), группы мышц и их синонимы.
+ * Каждое слово запроса должно найтись в названии или в этом наборе; окончания не мешают («на турнике», «ногам»).
+ * Справочник упражнений не меняется: набор собирается в приложении. */
+const wfSearchEquipmentWords={pull_up_bar:['турник','перекладина'],low_bar:['турник','низкая перекладина'],parallel_bars:['брусья'],barbell:['штанга','гриф'],ez_bar:['штанга','гриф'],trap_bar:['гриф'],dumbbell:['гантели','гантель'],kettlebell:['гиря','гири'],machine:['тренажер'],cable_station:['тренажер','блок','кроссовер','трос'],resistance_band:['резинка','лента','эспандер'],bench:['скамья','скамейка','лавка'],suspension_straps:['петли','trx'],ab_wheel:['ролик','колесо'],step_platform:['степ','платформа'],external_load:['отягощение','вес','блин'],dip_belt:['пояс'],rack:['стойка','рама'],chair:['стул'],wall:['стена'],doorway:['дверь','проем'],support:['опора'],back_extension_bench:['гиперэкстензия','скамья']};
+const wfSearchMuscleWords={legs:['ноги','ног','бедра','квадрицепс'],back:['спина','спин','широчайшие'],chest:['грудь','груд'],shoulders:['плечи','плеч','дельты'],arms:['руки','рук','бицепс','трицепс'],glutes:['ягодицы','ягодиц'],core:['пресс','живот','кор']};
+const wfSearchSkip=new Set(['на','с','со','в','во','для','и','по','к','у','от']);
+const wfSearchNorm=s=>String(s||'').toLowerCase().replaceAll('ё','е');
+// Набор слов в два ряда: оборудование и мышцы точнее (ряд 2), группы из фильтра шире (ряд 1): в группу «Турники»
+// входят и приседания, поэтому по «турник» сначала идут упражнения на перекладине, потом остальные из группы.
+function wfSearchWords(e){
+ const eq=Array.isArray(e.equipment)?e.equipment:[],near=[],wide=[];
+ for(const k of eq)near.push(SEED.equipment?.[k]||k,...(wfSearchEquipmentWords[k]||[]));
+ if(!eq.length||e.category==='Без оборудования')near.push('без оборудования','свой вес');
+ try{for(const m of exerciseMuscles(e))near.push(muscleGroups.find(([id])=>id===m)?.[1]||'',...(wfSearchMuscleWords[m]||[]));}catch{}
+ if(e.category)wide.push(e.category);
+ try{for(const g of exerciseSports(e))wide.push(exerciseGroups().find(x=>x.id===g)?.name||'');}catch{}
+ const split=a=>wfSearchNorm(a.join(' ')).split(/[^a-zа-я0-9-]+/).filter(Boolean);
+ return {near:split(near),wide:split(wide)};
+}
+function wfSearchWordHit(word,index){
+ const stem=word.length>=6?word.slice(0,-2):word.length===5?word.slice(0,-1):word;
+ return index.some(x=>x.startsWith(stem)||(x.length>=3&&word.startsWith(x)));
+}
+let wfMatchesByName=null;
+// 3 — нашлось в названии, 2 — по оборудованию или мышцам, 1 — только по группе, 0 — не подходит.
+function wfSearchScore(e,q){
+ if(!String(q||'').trim())return 3;
+ if(wfMatchesByName(e,q))return 3;
+ if(!e?.id||(typeof retiredFamilyIds!=='undefined'&&retiredFamilyIds.has(e.id)))return 0;
+ const words=wfSearchNorm(q).split(/\s+/).filter(w=>w&&!wfSearchSkip.has(w));if(!words.length)return 0;
+ const index=wfSearchWords(e);let score=3;
+ for(const w of words){const r=wfMatchesByName(e,w)?3:w.length<3?0:wfSearchWordHit(w,index.near)?2:wfSearchWordHit(w,index.wide)?1:0;if(!r)return 0;score=Math.min(score,r);}
+ return score;
+}
+{const matchesBeforeIndex=matches;wfMatchesByName=matchesBeforeIndex;
+ matches=function(e,q){return wfSearchScore(e,q)>0;};}
+// Самые точные — первыми; внутри ряда порядок справочника.
+{const resultsBeforeRank=templateExerciseResults;
+ templateExerciseResults=function(q=''){const r=resultsBeforeRank(q);if(!String(q).trim())return r;return r.map((e,i)=>[e,wfSearchScore(e,q),i]).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(x=>x[0]);};}
