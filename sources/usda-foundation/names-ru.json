@@ -1059,17 +1059,23 @@
   "2258588": {
     "en": "Peppers, bell, green, raw",
     "ru": "Перец, сладкий, зелёный, свежий",
-    "aliases": []
+    "aliases": [
+      "sweet green bell pepper"
+    ]
   },
   "2258589": {
     "en": "Peppers, bell, yellow, raw",
     "ru": "Перец, сладкий, жёлтый, свежий",
-    "aliases": []
+    "aliases": [
+      "sweet yellow bell pepper"
+    ]
   },
   "2258590": {
     "en": "Peppers, bell, red, raw",
     "ru": "Перец, сладкий, красный, свежий",
-    "aliases": []
+    "aliases": [
+      "sweet red bell pepper"
+    ]
   },
   "2258591": {
     "en": "Peppers, bell, orange, raw",
