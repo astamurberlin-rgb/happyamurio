@@ -12708,6 +12708,12 @@ function single(out){
  if(!ONE||ONE.d!==dict){ONE={d:dict,m:new Map()};for(const f of dict.forms.values())if(f[0]!==f[1])ONE.m.set(f[1],f[0])}
  return out.replace(/(^|[^\d.,])1 ([\p{L}-]+)/gu,(all,pre,w)=>ONE.m.has(w)?pre+'1 '+ONE.m.get(w):all);
 }
+/* несколько предложений, собранных кодом из разных строк: каждое — по отдельности (08.12.2026) */
+function fromSentences(text){
+ const parts=text.split(/(?<=[.!?…])\s+(?=[А-ЯЁA-Z«"0-9])/);if(parts.length<2)return null;
+ const out=[];for(const p of parts){if(!CYR.test(p)){out.push(p);continue}const x=tr(norm(p));if(x===null)return null;out.push(x)}
+ return out.join(' ');
+}
 function fromTemplate(text){
  for(const t of dict.tpl){
   if(!text.includes(t.longest))continue;
@@ -12729,9 +12735,9 @@ function fromTemplate(text){
 function fromParts(text,seps=[' · ',' — ',' / ',' → ']){
  for(const sep of seps){
   if(!text.includes(sep))continue;
-  const parts=text.split(sep),out=[];
-  for(const p of parts){if(!CYR.test(p)){out.push(p);continue}const x=tr(norm(p));if(x===null)return null;out.push(x)}
-  return out.join(sep);
+  const parts=text.split(sep),out=[];let ok=true;
+  for(const p of parts){if(!CYR.test(p)){out.push(p);continue}const x=tr(norm(p));if(x===null){ok=false;break}out.push(x)}
+  if(ok)return out.join(sep);   // не вышло по этому знаку — пробуем следующий («Тема — По умолчанию · исходное», 08.12.2026)
  }
  return null;
 }
@@ -12773,6 +12779,11 @@ function byNumber(n,w){
 function number(s){return lang==='en'?s.replace(/(\d),(\d)/g,'$1.$2'):s}
 function fromNumber(text){
  const d=fromDate(text);if(d)return d;
+ // «≈ 148 г», «= 20 г» — знак и количество; «Яйцо +1 шт» — счётчик: название и прибавка (08.12.2026)
+ let z=/^([≈=~<>≤≥±]) (\S[\s\S]*)$/.exec(text);
+ if(z){const x=tr(norm(z[2]));if(x!==null)return z[1]+' '+x}
+ z=/^(\S[\s\S]*?) \+(\d[\d.,]*(?: [\s\S]+)?)$/.exec(text);
+ if(z){const a=tr(norm(z[1])),b=tr(norm(z[2]));if(a!==null&&b!==null)return a+' +'+b}
  // «8 декабря, 10:00–11:00» — дата и остаток через запятую; «с 8 декабря» — с предлогом (08.12.2026)
  let q=/^(\d{1,2} [а-яё]+\.?(?: \d{4})?), ([\s\S]+)$/.exec(text);
  if(q){const a=fromDate(q[1]),b=CYR.test(q[2])?tr(norm(q[2])):q[2];if(a&&b!==null)return a+', '+b}
@@ -12826,6 +12837,7 @@ function tr(text){
  if(out===null)out=fromNumber(text);
  if(out===null)out=fromTemplate(text);
  if(out===null)out=fromParts(text,[': ',', ']);
+ if(out===null)out=fromSentences(text);
  memo.set(text,out);
  return out;
 }

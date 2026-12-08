@@ -6017,8 +6017,10 @@ function jrWidgetHTML(){
     var v=jrV(x,x.id), n=jrNorm(x);
     return erRowHTML(ER_HUE[JR_HUE[x.id]],x.t,v==null?'—':gTxt(v)+(n?'/'+gTxt(n):'')+'\u00a0'+x.u,v!=null&&n?v/n:null);
   }).join('');
-  var say=(one?'Съедено ':'В среднем за день ')+(k==null?'нет данных о калориях':Math.round(k)+' ккал')+'; '+JR_MAC.map(function(x){
-    var v=jrV(x,x.id), n=jrNorm(x); return x.t.toLowerCase()+' '+(v==null?'нет данных':gTxt(v)+(n?' из '+gTxt(n):'')+' '+x.u) }).join(', ');
+  /* подпись кольца для экранного диктора — на языке интерфейса (08.12.2026): собрана из частей, переводим части */
+  var T=function(t){ return window.HappyI18n?HappyI18n.t(t):t }, de=window.HappyI18n&&HappyI18n.lang==='de';
+  var say=(one?T('Съедено')+' ':T('В среднем за день')+' ')+(k==null?T('нет данных о калориях'):Math.round(k)+' '+T('ккал'))+'; '+JR_MAC.map(function(x){
+    var v=jrV(x,x.id), n=jrNorm(x), nm=T(x.t); return (de?nm:nm.toLowerCase())+' '+(v==null?T('нет данных'):gTxt(v)+(n?' '+T('из')+' '+gTxt(n):'')+' '+T(x.u)) }).join(', ');
   return '<div class="card erCard"><div class="erRing" role="img" aria-label="'+escH(say)+'">'+
     erRingHTML({eat:k,arcs:['eat'],full:goalOf('k')?goalOf('k')/0.75:3000,big:k==null?'—':Math.round(k),cap:one?'съедено':'в среднем'})+'</div>'+
     '<div class="erRows">'+rows+'</div></div>';
