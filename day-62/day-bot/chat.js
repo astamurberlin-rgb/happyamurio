@@ -988,13 +988,16 @@
 
   // Один узнаватель своих названий (Астамур, 08.12.2026). Работает, когда обычный разбор ничего не нашёл.
   let saidOwn = null;
-  function ownNames(original) {
-    if (saidOwn) return false;
-    const O = DayScaleWords.own, now = DayChatMarks.current();
-    const found = DaySpeech.ownNames(DaySpeech.repairDictation(original, DayScaleWords), {
+  function ownFind(original) {
+    const now = DayChatMarks.current();
+    return DaySpeech.ownNames(DaySpeech.repairDictation(original, DayScaleWords), {
       scales:DB.metrics, tags:[...DB.sections, now].flatMap(s => s.tags || []), taps:DayChatMarks.counters(), times:DB.counters || [],
       sections:[...DB.sections, now].flatMap(s => [s.t, s.w, ...(DayScaleWords.sections[s.k] || [])].filter(Boolean))
     }, DayScaleWords);
+  }
+  function ownNames(original) {
+    if (saidOwn) return false;
+    const O = DayScaleWords.own, found = ownFind(original);
     if (!found) return false;
     const owner = DayData.account.current()?.uid;
     const again = text => {
@@ -1141,12 +1144,15 @@
       }
       lastCounter = null;
       const unconfigured = parsed.unconfigured || parsed.intents?.find(intent=>intent.unconfigured)?.unconfigured;
+      // Своё человека главнее словаря (Астамур, 08.12.2026): «нет сил» при своей шкале «Силы» — это она, а не «Энергия».
+      if (unconfigured && !scalesOnly && !selected && ownNames(original)) return;
       if (unconfigured) { offerNote(unconfigured,date,original,done); return; }
       const missing = !selected && parsed.intents?.length === 1 && parsed.intents[0].missingKey ? parsed.intents[0] : null;
       if (missing) {
         const eligible = yesterday ? sections : [...sections,DayChatMarks.current()];
         const alternatives = eligible.filter(s => s.k !== parsed.section.k && s.scales?.includes(missing.missingKey));
         if (alternatives.length) { offerSections(missing.missing,alternatives,parsed.section,missing.missingKey); return; }
+        if (!scalesOnly && !DB.metrics.some(m => m.k === missing.missingKey) && ownNames(original)) return;
         offerNote(missing.missing,date,original,done); return;
       }
       const plans = !selected && !tag?.groups && DaySpeech.periods(answer,sections,DB.metrics,DayScaleWords);
@@ -1865,6 +1871,8 @@
       ...(DB.metrics || []).flatMap(m => [m.t, ...(m.w || [])]),
       ...(DB.tags || []).flatMap(t => DayScaleWords.tags.forms[clean(t)] || [])];
     if (!rule.ask && own.some(has)) return false;   // вопрос «сколько» о еде и тренировках — всегда Meal или Sport
+    // Свой счётчик или тег в другой форме слова тоже главнее: «съел леденец» при счётчике «Леденцы» (08.12.2026).
+    if (!rule.ask) { const found = ownFind(answer); if (found && !found.confirm) return false; }
     if (!rule.note) { toApp(rule.app, rule.say); return true; }
     const owner = DayData.account.current()?.uid, date = todayISO();
     ask(rule.say, [{name:'В заметку дня', run:() => {
