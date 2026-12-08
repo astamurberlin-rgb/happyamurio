@@ -5407,3 +5407,24 @@ ACTS += [
  dict(id="Цп20", msgs=['почему в гречке так много калорий'], ok=WHYNOREC),
  dict(id="Цп99", setup="()=>{DB.goals={k:'',p:'',f:'',c:'',fib:''};DB.goalVersions=[];return true}", msgs=[], ok="()=>true"),   # цели — пустые, как до блока
 ]
+
+# --- Codex: USDA Foundation ---
+S += [
+    dict(id="Уф-01", clock=D, mode="rec", msgs=["азимина 100 г"],
+         want=[("азимина", 100, {"fid": "usdaf:2727577"})], fresh_catalog=True),
+    dict(id="Уф-02", clock=D, mode="rec", msgs=["100 g pawpaw"],
+         want=[("pawpaw", 100, {"fid": "usdaf:2727577"})], catalog_lang="en", fresh_catalog=True),
+    dict(id="Уф-03", clock=D, mode="rec", msgs=["ломтик ресторанной ветчины"],
+         want=[("ветчина ресторанная", 16.2, {"fid": "usdaf:746952", "grams_by_unit": {"slice": 16.2}})],
+         fresh_catalog=True),
+    dict(id="Уф-04", clock=D, mode="rec", msgs=["ресторанное блюдо латиноамериканское тамале свиное 100 г"],
+         want=[("тамале свиное", 100, {"fid": "usdaf:334628"})], fresh_catalog=True),
+    dict(id="Уф-05", clock=D, mode="none", msgs=["сколько белка в 200 г азимины"],
+         want=[], reply="2,3 г", read_only=True, fresh_catalog=True),
+    dict(id="Уф-06", clock=D, mode="rec", msgs=["укроп свежий 10 г"],
+         want=[("укроп свежий", 10, {"fid": "usda:172233"})], fresh_catalog=True),
+    dict(id="Уф-07", clock=D, mode="rec", msgs=["ломтик пепперони"],
+         want=[("салями сух", 9.8)], fresh_catalog=True),
+    dict(id="Уф-08", clock=D, mode="rec", msgs=["банан 100 г"],
+         want=[("банан", 100, {"fid": "ban"})], fresh_catalog=True),
+]
