@@ -583,18 +583,27 @@ function rulesOwn(chat,m){
  var S=MealBot.state(chat);if(S.ask||(S.pend&&S.pend.length))return true;
  /* идёт настройка (цели, время приёмов, фастинг) или фраза её начинает — отвечают правила, вопрос не теряется (07.12.2026: «24.05 1986» ушло в Haiku) */
  if(window.MealBotSteps&&(MealBotSteps.active(S)||MealBotSteps.starts&&MealBotSteps.starts(m.text)))return true;
+ /* справка о приложении («цели», «открой настройки») — тоже правила: ответ из приложения, с кнопкой (07.12.2026) */
+ if(MealBot.help&&MealBot.help(m.text))return true;
  var r=null;try{r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){r=null}
  return !!(r&&r.clean&&r.n>0&&!r.miss);   // всё понято: есть запись, нет вопроса и нет «В базе нет: …»
 }
-function rulesTurn(chat,m,ctx){
+function rulesTurn(chat,m,ctx,svc){
  var t=localNow(),today=t.slice(0,10),before=allIds(),h='';
- NOTE=[];try{h=ctx.respond(m)||''}catch(e){h=''}
- if(!h)return false;
+ NOTE=[];try{h=ctx.respond(svc?Object.assign({},m,{serviceOnly:true}):m)||''}catch(e){h=''}
+ if(!h||svc&&(NOANS.test(plain(h))||SVCNO.test(plain(h))))return false;
  var after=allIds();Object.keys(after).forEach(function(id){if(!before[id]){ADDED[id]=t;(ADDED.__days=ADDED.__days||{})[after[id]]=1;
   var f=findItem(id);if(f)NOTE.push('Записал: '+nameOf(f.item)+(f.item.q!=null?' '+f.item.q+' '+(f.item.u||''):'')+(f.item.t?' в '+f.item.t:'')+(f.date!==today?' ('+f.date+')':''))}});
  prev={ms:Date.parse(t+'Z'),text:m.text};
  var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,h+'<p class="mlHint">Правила бота · без Haiku · $0</p>',ctx);return true;
+}
+/* бот ответил сам — команда, справка, данные приложения («поставь 1800 калорий», «вес 82», «удали последнее»): отвечают правила (08.12.2026, пачка 3 настроек).
+   Правила тут не разбирают еду и не отказывают (serviceOnly в bot.js): пустой ответ или «пока не умею» — фразу берёт Haiku */
+var SVCNO=/Не нашёл|Отменять пока нечего/;   // правила не нашли запись — пусть Haiku посмотрит записи дня сам
+function svcTurn(chat,m,ctx){
+ if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
+ return rulesTurn(chat,m,ctx,true);
 }
 /* «Я съел.» без продолжения — человек замолчал на полуслове, распознавание отдало кусок (06.12.2026): переспросить без Haiku */
 function halfTurn(chat,m,ctx){
@@ -602,5 +611,5 @@ function halfTurn(chat,m,ctx){
  NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,'<p>Что именно?</p>',ctx);return true;
 }
-window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
+window.HaikuChat={take:function(chat,m,ctx){if(chat.kind!=='meal'||!MealBot.on())return false;CTX=ctx;if(voiceCmd(m.text||'')){ctx.render();return true}if(isTalk(m.text)&&talkTurn(chat,m,ctx))return true;if(halfTurn(chat,m,ctx))return true;if(rulesOwn(chat,m)&&rulesTurn(chat,m,ctx))return true;if(svcTurn(chat,m,ctx))return true;turn(chat,m.text,ctx,m);return true}};
 })();

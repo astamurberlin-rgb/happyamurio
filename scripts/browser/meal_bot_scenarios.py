@@ -2890,6 +2890,15 @@ GOALS = [
  dict(id="Цл18", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["хочу похудеть", "мужской", "15.05.1990", "180", "75", "сижу в офисе", "давай заново"], k="", reply="Какая цель?"),
  dict(id="Цл19", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["хочу похудеть", "мужской", "15.05.1990", "180", "75", "сижу в офисе", "назад"], k="", reply="Сколько движения"),
  dict(id="Цл20", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["хочу похудеть", "мужской", "1986"], k="", reply="Нужна полная дата"),
+ # Meal 34.70 · пачка 2 настроек (07.12.2026): желаемый вес «минус 5», шаги, фразы о себе, «цели» — справка, «помоги похудеть», «настрой время приёмов»
+ dict(id="Цл21", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["хочу похудеть", "мужской", "15.05.1990", "180", "минус 5", "сижу в офисе"], k="", reply="82 → 77 кг"),
+ dict(id="Цл22", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["хочу похудеть на 5 кг", "мужской", "15.05.1990", "180", "сижу в офисе"], k="", reply="82 → 77 кг"),
+ dict(id="Цл23", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["хочу похудеть", "мужской", "15.05.1990", "180", "75", "10 тысяч шагов"], k="", reply="много движения"),
+ dict(id="Цл24", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["мой рост 181", T("Только сохранить в профиль")], k="", prof={"heightCm": 181}, reply="Сохранил в профиль: рост 181 см"),
+ dict(id="Цл25", msgs=["цели"], k="", reply="Цели — в «Настройках»"),
+ dict(id="Цл26", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["помоги похудеть"], k="", reply="Пол?"),
+ dict(id="Цл27", msgs=["настрой время приёмов"], k="", reply="Какой приём пищи поменять?"),
+ dict(id="Цл28", profile={"sex": "", "birthday": "", "heightCm": None}, msgs=["мне 40 лет"], k="", reply="Возраст беру из даты рождения"),
 ]
 
 # Meal 33.37 · свой продукт через чат (bot-own-product.js на bot-steps.js; решение Астамура 22.11.2026 «Да, по плану»).
@@ -5192,6 +5201,23 @@ S += [
     dict(id="Вс06", clock=D, mode="rec", eaten=True, msgs=["орехи со сгущённым молоком"], want=[("орешки с вар", 20)]),
     dict(id="Вс07", clock=D, mode="rec", eaten=True, msgs=["орехи со сгущёнкой 2 штуки"], want=[("орешки с вар", 40)]),
     dict(id="Вс08", clock=D, mode="rec", eaten=True, msgs=["орешки со сгущенкой"], want=[("орешки с вар", 20)]),
+]
+
+# пачка 3 настроек (08.12.2026): короткие команды настроек — «моя норма 2000», «сбрось цели», «покажи настройки», «посчитай калории», «покажи дневник»
+ACTS += [
+ dict(id="Кщ01", msgs=["моя норма 2000"], reply="2000 ккал", ok="()=>DB.goals.k==='2000'"),
+ dict(id="Кщ02", msgs=["лимит 1800"], reply="1800 ккал", ok="()=>DB.goals.k==='1800'"),
+ dict(id="Кщ03", msgs=["сбрось цели"], reply="Сам я их не стираю", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ04", msgs=["удали цели"], reply="Сам я их не стираю", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ05", msgs=["покажи настройки"], reply="Настройки — последняя вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ06", msgs=["покажи мои настройки"], reply="Настройки — последняя вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ07", msgs=["покажи дневник"], reply="Дневник — первая вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ08", msgs=["открой дневник"], reply="Дневник — первая вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ09", msgs=["поставь 1800 калорий", "посчитай калории"], reply="1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ10", msgs=["поставь 1800 калорий", "сколько мне калорий"], reply="1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ11", msgs=["поставь 1800 калорий", "сколько калорий в день"], reply="1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ12", msgs=["сколько калорий в банане"], reply="Банан", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ13", msgs=["съел банан 120 г, норма 2"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).length)"),
 ]
 
 # Ожидания этого набора относятся к каталогу без ранее заведённых продуктов и личных мер.
