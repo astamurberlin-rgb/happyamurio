@@ -1506,7 +1506,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 </style>
 <link rel="stylesheet" href="report.css?v=34.71">
 <link rel="stylesheet" href="user-products.css?v=34.71">
-<script src="food-libraries.js?v=34.71"></script><script src="cooking-library.js?v=34.71"></script><script src="recipes-library.js?v=34.71"></script>
+<script src="name-fixes.js?v=34.71"></script><script src="food-libraries.js?v=34.71"></script><script src="cooking-library.js?v=34.71"></script><script src="recipes-library.js?v=34.71"></script>
 <script src="portions.js?v=34.71"></script>
 <script src="sources.js?v=34.71"></script>
 <script src="./shared/meal-products-model.js?v=34.71"></script>
@@ -5124,6 +5124,8 @@ document.getElementById('dateBtn').addEventListener('change',function(){
 });
 
 /* ═══════════ СТАРТ ═══════════ */
+/* язык сменился (HappyI18n): подписи, которые код пишет сам на языке экрана (меры USDA), — заново (08.12.2026) */
+window.addEventListener('happy-language',function(){try{renderAll()}catch(e){}});
 function renderAll(){
   dockPath();
   renderDay(); renderSettings(); renderRecipes();

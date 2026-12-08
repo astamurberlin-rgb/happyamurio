@@ -53,13 +53,25 @@ function compile(d){
   tpl.push({re:new RegExp(re+'$'),names,ends,out,longest});
  }
  tpl.sort((a,b)=>b.longest.length-a.longest.length);
- return {exact:new Map(Object.entries(d.exact||{})),tpl};
+ // forms: русская форма слова после числа → [после 1, после других чисел] (08.12.2026)
+ return {exact:new Map(Object.entries(d.exact||{})),tpl,forms:new Map(Object.entries(d.forms||{})),usda:d.usda||null};
+}
+/* доп. файлы словаря (Meal: названия продуктов из баз) — после строк интерфейса: точная строка интерфейса важнее */
+function merge(main,extras){
+ for(const x of extras)for(const [k,v] of Object.entries(x.exact||{}))if(!main.exact.has(k))main.exact.set(k,v);
+ return main;
 }
 function load(l){
  if(l==='ru')return Promise.resolve(null);
- if(!loads[l])loads[l]=fetch('i18n/'+l+'.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('словарь '+l+': '+r.status);return r.json()}).then(compile)
+ if(!loads[l])loads[l]=fetch('i18n/'+l+'.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('словарь '+l+': '+r.status);return r.json()})
+  .then(d=>Promise.all((d.extra||[]).map(x=>fetch('i18n/'+x+'.'+l+'.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))))
+   .then(extras=>merge(compile(d),extras)))
   .catch(e=>{delete loads[l];throw e});
  return loads[l];
+}
+function lastNumber(m,i){
+ for(let j=i;j>=1;j--){const x=/([−\-]?\d[\d\s]*(?:[.,]\d+)?)\s*$/.exec(m[j]||'');if(x)return parseFloat(x[1].replace(/\s/g,'').replace(',','.'))}
+ return null;
 }
 function fromTemplate(text){
  for(const t of dict.tpl){
@@ -68,7 +80,9 @@ function fromTemplate(text){
   let out=t.out;
   t.names.forEach((name,i)=>{
    let v=m[i+1];
-   if(t.ends.has(name))v=v&&lang!=='de'?'s':'';   // русское окончание: в английском и испанском множественное — «s»
+   // русское окончание: в английском и испанском множественное — «s»; решает число перед словом, а не русская буква
+   // («21 подход» — по-русски без окончания, по-английски sets)
+   if(t.ends.has(name)){const num=lastNumber(m,i);v=lang==='de'?'':(num===null?(v?'s':''):(num===1?'':'s'))}
    else if(CYR.test(v)){const x=tr(norm(v));if(x!==null)v=x}
    out=out.split(name).join(v);
   });
@@ -101,14 +115,33 @@ function many(word){
  for(const c of list)if(c!==w&&dict.exact.has(c))return dict.exact.get(c);
  return null;
 }
+/* число и слово: форма по числу из словаря (forms) — «2 стакана» → «2 glasses», «1 подход» → «1 Satz» (08.12.2026);
+   «2 стакана воды» — слово меры и остаток фразы по отдельности */
+function byNumber(n,w){
+ if(!dict.forms.size)return null;
+ const pick=f=>{let x=f[n===1?0:1];if(lang!=='de'&&/^[А-ЯЁ]/.test(w))x=x[0].toUpperCase()+x.slice(1);return x};
+ const lw=w.toLowerCase();
+ if(dict.forms.has(lw))return pick(dict.forms.get(lw));
+ // «ст. л. мёда»: самая длинная форма меры в начале, дальше — остаток фразы
+ const words=lw.split(' ');
+ for(let k=Math.min(3,words.length-1);k>=1;k--){
+  const head=words.slice(0,k).join(' ');if(!dict.forms.has(head)||!dict.forms.get(head)[2])continue;   // только меры («3 дня назад» — не мера)
+  const rest=w.split(' ').slice(k).join(' '),r=tr(rest);if(r===null)return null;
+  const unit=pick(dict.forms.get(head));
+  return lang==='en'||lang==='de'?unit+' '+(lang==='en'?'of ':'')+r:unit+' de '+r;
+ }
+ return null;
+}
+/* дробная часть: в английском точка, в немецком и испанском запятая, как по-русски */
+function number(s){return lang==='en'?s.replace(/(\d),(\d)/g,'$1.$2'):s}
 function fromNumber(text){
  const d=fromDate(text);if(d)return d;
  // «0/62 г» — съедено из нормы: число через дробь и единица
  let m=/^([−+\-]?\d[\d\s.,:]*(?:\/\s*\d[\d\s.,]*)?)\s*(\S[\s\S]*)$/.exec(text);
  if(m&&CYR.test(m[2])){
   const n=parseFloat(m[1].replace(/\s/g,'').replace(',','.')),w=norm(m[2]);
-  const x=(n!==1&&/^[а-яё]+[аяиы]$/i.test(w)&&many(w))||tr(w);
-  if(x!==null)return m[1].trim()+(/^[%°]/.test(x)?'':' ')+x;
+  const x=byNumber(n,w)||(n!==1&&/^[а-яё]+[аяиы]$/i.test(w)&&many(w))||tr(w);
+  if(x!==null)return number(m[1].trim())+(/^[%°]/.test(x)?'':' ')+x;
  }
  m=/^([\s\S]*\S)\s+([−+\-]?\d[\d.,:]*)$/.exec(text);
  if(m&&CYR.test(m[1])){const x=tr(norm(m[1]));if(x!==null)return x+' '+m[2]}
@@ -243,7 +276,9 @@ function set(chosen){
  return apply(l).catch(()=>{});
 }
 
-root.HappyI18n={LANGS,NAMES,set,t,effective,phone,
+/* доп. данные словаря для кода приложения: HappyI18n.data('usda') — подписи мер USDA (Meal) */
+function data(name){return dict&&lang!=='ru'?dict[name]||null:null}
+root.HappyI18n={LANGS,NAMES,set,t,effective,phone,data,
  get lang(){return lang},
  missing:()=>[...missing].sort()};
 /* до входа и до загрузки профиля — то, что выбрано на этом устройстве в прошлый раз (или язык телефона) */

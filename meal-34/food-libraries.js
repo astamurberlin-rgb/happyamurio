@@ -79,6 +79,15 @@ async function fromSaved(entry){
  const raw=await savedBytes(entry);if(!raw)return null;
  try{return parse(await decode(entry,raw))}catch(e){await forget(entry.url);return null}
 }
+/* Русские правки названий поверх каталога (name-fixes.js, решение Астамура 08.12.2026): «обжаренный без жира» → «без масла».
+   Файл каталога не меняется — меняется только прочитанная копия, по id продукта. */
+function overlay(id,d){
+ const fx=root.MealNameFixes;if(!fx||!d)return d;
+ if(id==='bls'&&fx.bls&&Array.isArray(d.f))for(const r of d.f)if(fx.bls[r[0]])r[1]=fx.bls[r[0]];
+ const ui=fx['uzbek-ingredients'],ic=d.ingredientCatalog;
+ if(ui&&ic&&Array.isArray(ic.foods))for(const f of ic.foods)if(ui[f.id]&&f.names)f.names.ru=ui[f.id];
+ return d;
+}
 async function getJson(id){
  if(pending.has(id))return pending.get(id);
  const work=(async()=>{
@@ -103,7 +112,7 @@ async function getJson(id){
    }
    throw e;
   }
- })();
+ })().then(d=>overlay(id,d));
  pending.set(id,work);
  /* Meal 33.1: разобранный файл отдаётся модулю каталога и дальше в памяти не держится (полная MEXT — 45 МБ JSON).
     Одновременные запросы ждут одну загрузку; повторный запрос (кнопка «Повторить», включение каталога) читает файл заново. */
