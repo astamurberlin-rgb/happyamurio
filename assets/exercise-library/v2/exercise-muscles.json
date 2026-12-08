@@ -540,5 +540,49 @@
  "dumbbell-incline-chest-supported-reverse-fly": [
   "shoulders",
   "back"
+ ],
+ "swimming-pool": [
+  "back",
+  "shoulders",
+  "chest",
+  "arms",
+  "core",
+  "legs",
+  "glutes"
+ ],
+ "swimming-open-water": [
+  "back",
+  "shoulders",
+  "chest",
+  "arms",
+  "core",
+  "legs",
+  "glutes"
+ ],
+ "machine-outdoor-squat": [
+  "legs",
+  "glutes"
+ ],
+ "machine-outdoor-leg-press": [
+  "legs",
+  "glutes"
+ ],
+ "machine-outdoor-chest-press": [
+  "chest",
+  "shoulders",
+  "arms"
+ ],
+ "machine-outdoor-bench-press": [
+  "chest",
+  "shoulders",
+  "arms"
+ ],
+ "machine-outdoor-lat-pulldown": [
+  "back",
+  "arms"
+ ],
+ "machine-outdoor-row": [
+  "back",
+  "arms"
  ]
 }
