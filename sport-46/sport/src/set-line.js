@@ -60,7 +60,7 @@ function setLineColumns(metrics,sets,last,id){
  if(last)cols.push(last);return cols.join(' ');
 }
 // Аудит единообразия 18.11.2026: у гравитрона вес — это помощь, у гантелей — вес на руку, у подтягиваний с весом — доп. вес.
-function setLineUnit(key,id){const d=exercise(id),p=d?.profile||'',basis=d?.loadBasis||'';if(key==='weight'){if(/assisted/.test(p))return 'помощь';if(/added_load/.test(p))return 'доп. кг';if(basis==='per_hand')return 'кг/рука';}return SET_LINE_UNITS[key];}
+function setLineUnit(key,id){const d=exercise(id),p=d?.profile||'',basis=d?.loadBasis||'';if(key==='weight'){if(/assisted/.test(p))return 'помощь';if(/added_load/.test(p))return 'доп. кг';if(basis==='per_hand')return 'кг/рука';if((typeof isStepLoad==='function'&&isStepLoad(d)))return 'ступ.';}return SET_LINE_UNITS[key];}
 function setLineHead(metrics,cols,last,id){return `<div class="set-head" style="--set-cols:${cols}" aria-hidden="true"><span></span>${metrics.map((key,j)=>(j?'<span class="set-hx">×</span>':'')+`<span class="set-h">${setLineUnit(key,id)}</span>`).join('')}${last?'<span></span>':''}</div>`;}
 function setCheckDot(progress){return `<span class="set-dot" aria-hidden="true"><svg class="set-ring" viewBox="0 0 24 24"><circle class="set-ring-track" cx="12" cy="12" r="11"/><circle class="set-ring-fill" cx="12" cy="12" r="11" stroke-dasharray="${SET_RING_C.toFixed(2)}" style="stroke-dashoffset:${(SET_RING_C*(1-progress)).toFixed(2)}"/></svg><svg class="set-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;}
 // Идёт перерыв после этого подхода — доля прошедшего (0…1), иначе null.
@@ -71,7 +71,7 @@ function activeSetLines(e,ei){
  const metrics=setLineMetrics(exerciseMetrics(e)),cols=setLineColumns(metrics,e.sets,'46px',e.id);
  const rows=e.sets.map((s,si)=>{
   const name=setLabelText(e.sets,si),rest=s.done?setLineRest(ei,si):null,mark=s.done?(rest!=null?'resting':'complete'):'';
-  const fields=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?setTimeInput(e,ei,si,s):setMetricInput(e,ei,si,key,s[key]||'',{weight:'кг',reps:'повт.',distance:'м'}[key],{weight:999,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
+  const fields=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?setTimeInput(e,ei,si,s):setMetricInput(e,ei,si,key,s[key]||'',{weight:(typeof weightUnit==='function'?weightUnit(e):'кг'),reps:'повт.',distance:'м'}[key],{weight:999,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
   return swipeSetRow('set',ei,si,`<div class="set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-set-label="${ei},${si}"`,name,`Название строки ${si+1}, ${e.name}`)}${fields}${`<button type="button" class="set-check ${mark}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}" aria-pressed="${!!s.done}">${setCheckDot(rest||0)}</button>`}</div>`);
  }).join('');
  return setLineHead(metrics,cols,true,e.id)+`<div class="set-rows">${rows}</div>`;

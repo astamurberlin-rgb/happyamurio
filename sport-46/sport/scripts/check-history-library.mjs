@@ -169,7 +169,12 @@ for(const e of outdoor){
   assert.ok(plain(run('exerciseSports(entry)')).includes('street-workout'));
   assert.deepEqual(plain(run('exerciseMetrics(entry)')),['reps','weight']);
   assert.ok(run('exerciseCard(entry)').includes(e.name));
+  // Sport 46.20: the load is a step on the lever scale — unit «ступ.», never counted into tonnage.
+  assert.equal(run('weightUnit(entry)'),'ступ.');assert.equal(run('weightUnit(entry.id)'),'ступ.');
+  c.fixture={id:e.id,name:e.name,phase:'main',sets:[{weight:4,reps:10,done:true}]};
+  assert.equal(run('volume({exercises:[fixture]})'),0,`${e.id}: steps are not tonnage`);
 }
+assert.equal(run("weightUnit('machine-chest-press')"),'кг');
 assert.equal(JSON.stringify(syntheticState),beforeState,'Catalog reads/rendering leave all user state unchanged');
 assert.equal(storageCalls,0);assert.equal(networkCalls,0);assert.equal(persistCalls,0);
 console.log('Passed: exact original 133 definitions/muscle map and first three reviewed additions; four gym and two swimming additions plus six outdoor machines (library 2.9); 149 unique runtime IDs; no new name/alias collisions; RU/EN search, equipment/muscle/group filters, stable repeated cards/instructions; unknown row support and explicit incline chest support; unknown incline weight basis remains unknown; unchanged recorded weights/volume across JSON roundtrip; zero storage/network/persistence calls.');
