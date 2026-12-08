@@ -3791,8 +3791,16 @@ var MealBot=(function(){
     var C=window.HappyMealSpeechData.two_requests, eligible=new Set(day(curDate).items.map(x=>x.id));
     var more=splitRequests(parts[1].text);
     if(more)parts[1]=more[0];
-    var previous=lastAdd(S), firstQ=null;
-    var answers=parts.map(function(part,i){
+    var previous=lastAdd(S), firstQ=null, wrote=[];
+    var answers=parts.map(function(part,i){ var c0=(S.commits||[]).length, h=pairPart(part,i); wrote[i]=(S.commits||[]).slice(c0).some(function(c){ return !c.undone&&c.add&&c.add.length }); return h });
+    /* Meal · две просьбы (сверка З25, 08.12.2026): одна половина записала еду — у другой не пишем «В дневник ничего не записал» */
+    if(wrote.some(Boolean)){
+      var none=actRx(C.nothing_saved);
+      answers=answers.map(function(h,i){ return wrote[i]?h:h.replace(new RegExp(none.source,'g'),function(x){ return x.charAt(0)===','?'.':'' }).replace(/<p[^>]*>\s*<\/p>/g,'') });
+    }
+    if(more)answers.push(pairUnknown(more[1].text));
+    return answers.join('');
+    function pairPart(part,i){
       var raw=part.text, t=nrm(raw).trim();
       var msg=Object.assign({},m,{text:raw});
       if(part.kind==='excluded')return pairUnknown(raw);
@@ -3822,9 +3830,7 @@ var MealBot=(function(){
       var h=replyPart(chat,msg);
       if(!i)firstQ=S.q;
       return h;
-    });
-    if(more)answers.push(pairUnknown(more[1].text));
-    return answers.join('');
+    }
   }
   function probe(m){
     boot(); var r, m2=Object.assign({},m,{dry:1}), miss0=null;

@@ -5359,3 +5359,10 @@ S += [
     dict(id='Кс-хвост-тест', clock=D, mode='rec', msgs=['тест, съел банан 100 г'], want=[('Банан', 100, {'q': 100})], reply='Записал:', exclude_reply='Какую порцию записать', rendered_reply=True, fresh_catalog=True),
     dict(id='Кс-хвост-тест-рядом', clock=D, mode='rec', msgs=['съел банан 100 г'], want=[('Банан', 100, {'q': 100})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
 ]
+
+# --- Claude, сверка З25 (08.12.2026): одна половина записала еду — без «В дневник ничего не записал» ---
+S += [
+    dict(id='Дп-нет-приписки-груша', clock=D, mode='rec', msgs=['сколько калорий в груше 145 г и запиши её'], want=[('Груша, свежая', 145, {'q': 145})], reply='Записал:', exclude_reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
+    dict(id='Дп-нет-приписки-творог', clock=D, mode='rec', msgs=['съел творог 200 г сколько в нём белка'], want=[('Творог 5%', 200, {'q': 200})], reply='белок', exclude_reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
+    dict(id='Дп-нет-приписки-рядом', clock=D, mode='none', msgs=['сколько калорий в груше 145 г'], want=[], reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
+]
