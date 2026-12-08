@@ -210,6 +210,171 @@
    "en": "no calorie data",
    "de": "keine Kaloriendaten",
    "es": "sin datos de calorías"
+  },
+  "Адаптивный спорт": {
+   "en": "Adaptive sports",
+   "de": "Behindertensport",
+   "es": "Deporte adaptado"
+  },
+  "Беговая дорожка": {
+   "en": "Treadmill",
+   "de": "Laufband",
+   "es": "Cinta de correr"
+  },
+  "Биатлон": {
+   "en": "Biathlon",
+   "de": "Biathlon",
+   "es": "Biatlón"
+  },
+  "Верховая езда": {
+   "en": "Horse riding",
+   "de": "Reiten",
+   "es": "Equitación"
+  },
+  "Жим ногами": {
+   "en": "Leg press",
+   "de": "Beinpresse",
+   "es": "Prensa de piernas"
+  },
+  "Йога и пилатес": {
+   "en": "Yoga and Pilates",
+   "de": "Yoga und Pilates",
+   "es": "Yoga y pilates"
+  },
+  "Каяк": {
+   "en": "Kayak",
+   "de": "Kajak",
+   "es": "Kayak"
+  },
+  "Кроссовки": {
+   "en": "Sneakers",
+   "de": "Turnschuhe",
+   "es": "Zapatillas"
+  },
+  "Лыжи": {
+   "en": "Skiing",
+   "de": "Ski",
+   "es": "Esquí"
+  },
+  "Отжимания": {
+   "en": "Push-ups",
+   "de": "Liegestütze",
+   "es": "Flexiones"
+  },
+  "Падел и сквош": {
+   "en": "Padel and squash",
+   "de": "Padel und Squash",
+   "es": "Pádel y squash"
+  },
+  "Парусный спорт": {
+   "en": "Sailing",
+   "de": "Segeln",
+   "es": "Vela"
+  },
+  "Походы": {
+   "en": "Hiking",
+   "de": "Wandern",
+   "es": "Senderismo"
+  },
+  "Резинка": {
+   "en": "Resistance band",
+   "de": "Widerstandsband",
+   "es": "Banda elástica"
+  },
+  "Ролики": {
+   "en": "Inline skating",
+   "de": "Inlineskaten",
+   "es": "Patinaje en línea"
+  },
+  "Рыбалка": {
+   "en": "Fishing",
+   "de": "Angeln",
+   "es": "Pesca"
+  },
+  "Стрельба из лука": {
+   "en": "Archery",
+   "de": "Bogenschießen",
+   "es": "Tiro con arco"
+  },
+  "Танцы": {
+   "en": "Dancing",
+   "de": "Tanzen",
+   "es": "Baile"
+  },
+  "Турник": {
+   "en": "Pull-up bar",
+   "de": "Klimmzugstange",
+   "es": "Barra de dominadas"
+  },
+  "Фигурное катание": {
+   "en": "Figure skating",
+   "de": "Eiskunstlauf",
+   "es": "Patinaje artístico"
+  },
+  "Эллипс": {
+   "en": "Elliptical",
+   "de": "Crosstrainer",
+   "es": "Elíptica"
+  },
+  "женщина": {
+   "en": "woman",
+   "de": "Frau",
+   "es": "mujer"
+  },
+  "мужчина": {
+   "en": "man",
+   "de": "Mann",
+   "es": "hombre"
+  },
+  "светлый оттенок кожи": {
+   "en": "light skin tone",
+   "de": "heller Hautton",
+   "es": "tono de piel claro"
+  },
+  "тёмный оттенок кожи": {
+   "en": "dark skin tone",
+   "de": "dunkler Hautton",
+   "es": "tono de piel oscuro"
+  },
+  "пересмотр {d}": {
+   "en": "reviewed {d}",
+   "de": "überarbeitet {d}",
+   "es": "revisado {d}"
+  },
+  "основы силовой тренировки": {
+   "en": "strength training basics",
+   "de": "Grundlagen des Krafttrainings",
+   "es": "fundamentos del entrenamiento de fuerza"
+  },
+  "плавная": {
+   "en": "smooth",
+   "de": "stufenlos",
+   "es": "continua"
+  },
+  "больше — хуже": {
+   "en": "higher is worse",
+   "de": "mehr ist schlechter",
+   "es": "más es peor"
+  },
+  "по делениям, {r}": {
+   "en": "in steps, {r}",
+   "de": "in Stufen, {r}",
+   "es": "por divisiones, {r}"
+  },
+  "NHS — Strength exercises (пересмотр 28.02.2024)": {
+   "en": "NHS — Strength exercises (reviewed 28.02.2024)",
+   "de": "NHS — Strength exercises (überarbeitet 28.02.2024)",
+   "es": "NHS — Strength exercises (revisado el 28.02.2024)"
+  },
+  "Techniker Krankenkasse — Krafttraining (основы силовой тренировки)": {
+   "en": "Techniker Krankenkasse — Krafttraining (strength training basics)",
+   "de": "Techniker Krankenkasse — Krafttraining (Grundlagen des Krafttrainings)",
+   "es": "Techniker Krankenkasse — Krafttraining (fundamentos del entrenamiento de fuerza)"
+  },
+  "Вымышленная история на 9 месяцев: тренировки, прогулки, плавание и замеры тела. Только для тестового аккаунта и только в пустой журнал.": {
+   "en": "A fictional 9-month story: workouts, walks, swimming and body measurements. For a test account only, and only into an empty log.",
+   "de": "Eine erfundene Geschichte über 9 Monate: Trainings, Spaziergänge, Schwimmen und Körpermaße. Nur für ein Testkonto und nur in ein leeres Journal.",
+   "es": "Una historia inventada de 9 meses: entrenamientos, paseos, natación y medidas corporales. Solo para una cuenta de prueba y solo en un registro vacío."
   }
  }
 }
