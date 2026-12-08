@@ -93,14 +93,15 @@ customExercise=function(id){
   if(!id&&sheetKind==='picker'&&$('#overlay'))return openNestedSheet('active-picker','К выбору упражнения',()=>customExerciseBeforeNest(id));
   return customExerciseBeforeNest(id);
 };
-// Расписание из списка тренировок или из листа занятия («Изменить всю серию»).
+// Расписание из списка тренировок или из листа занятия («Изменить всю серию»). Из занятия — без «← К занятию»:
+// назад к занятию ведёт ручка листа, смахивание (Астамур 08.12.2026).
 const openScheduleBeforeNest=openScheduleSheet;
 openScheduleSheet=function(id){
   const from=$('#modal-root .sheet');
   // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки» и без строки
   // с названием; закрыл или сохранил — снова главный экран.
   if(from?.querySelector('.section-list [data-action="plan-template"]')){const r=openScheduleBeforeNest(id);$('#schedule-form>.sheet-info')?.remove();return r;}
-  if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','К занятию',()=>openScheduleBeforeNest(id));
+  if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','',()=>openScheduleBeforeNest(id));
   return openScheduleBeforeNest(id);
 };
 // Группа из списка групп в Настройках. «Сохранить» и «Удалить» возвращают в обновлённый список.
