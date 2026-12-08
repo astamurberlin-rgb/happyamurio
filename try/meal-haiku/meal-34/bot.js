@@ -3726,12 +3726,13 @@ var MealBot=(function(){
     if(FOODS[x.fid]&&FOODS[nf]&&COOKEDN.test(norm(FOODS[x.fid].n))&&!COOKEDN.test(norm(FOODS[nf].n))&&!Object.keys(statesOf(tokensOf(to))).length){ var ck=cookedId(nf); if(ck) nf=ck }
     return swapTo(S,ad,nf);
   }
-  function removeCmd(S,rest){
+  function removeCmd(S,rest,eligible){
     rest=(' '+rest+' ').replace(/\s(?:из|с|со)\s+(?:дневника|записей|завтрака|обеда|ужина|перекуса|полдника)(?=\s)/g,' ').replace(/\s+/g,' ').trim();
     var u=understand(fixes(rest)), items=day(cd()).items, hitI=null;
     var fids=u.lines.map(function(l){ return l.fid }).filter(Boolean), words=tokensOf(rest);
     for(var i=items.length-1;i>=0&&!hitI;i--){
-      var x=items[i], f=MealProducts.forItem(x,FOODS,DB)||FOODS[x.fid], nw=f?norm(f.n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
+      var x=items[i]; if(eligible&&!eligible.has(x.id))continue;
+      var f=MealProducts.forItem(x,FOODS,DB)||FOODS[x.fid], nw=f?norm(f.n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
       if(fids.indexOf(x.fid)>=0||(words.length&&words.every(function(w){ return nw.some(function(n){ return sim(w,n)>=1.8 }) }))) hitI=x;
     }
     if(!hitI) return p('Не нашёл такой записи за этот день. Ничего не удалил.');
@@ -3760,7 +3761,102 @@ var MealBot=(function(){
     curDate=iso; window.todayISO=function(){ return iso };
     try{ return fn() } finally { curDate=cd0; window.todayISO=t0 }
   }
+  function pairUnknown(text){
+    return p(esc(actT(window.HappyMealSpeechData.two_requests.fallback,{text:text})));
+  }
+  function splitRequests(text){
+    var data=window.HappyMealSpeechData, C=data.two_requests;
+    var head=new RegExp('^(?:'+C.command+'|'+C.question+')(?= |$)','i');
+    var record=new RegExp('^'+C.record,'i'), amount=actRx(C.amount);
+    var cuts=new RegExp('(?:,\\s*|\\s+)(?:(?:'+C.join+')\\s+)|,\\s*(?![0-9])|\\s+','ig');
+    function kind(t,allowBare){
+      var n=nrm(t).trim();
+      if(actRx(C.body_head).test(n)&&bodyParse(n))return 'body';
+      if(actRx(C.dependent).test(n)||actRx(C.incomplete).test(n))return null;
+      if(head.test(n)&&(n.includes(' ')||actRx(C.logout).test(n)))return 'request';
+      if(actRx(C.unsafe_food).test(n)||actRx(data.intake_story.foreign).test(n))return null;
+      if(record.test(n)||actRx(C.food_lead).test(n)||actRx(C.personal).test(n)&&amount.test(n))return 'food';
+      if(amount.test(n)&&hasMeal(n)&&!actRx(C.non_subject).test(n)&&isFood(t))return 'food';
+      if(!actRx(C.non_subject).test(n)&&actRx(C.subject_amount).test(n)&&amount.test(n)&&isFood(t))return 'food';
+      if(allowBare&&actRx(C.bare_food).test(n)){
+        var line=parseText(n).lines[0];
+        if(line&&[line.fid].concat(line.alts||[]).some(id=>id&&words(id)[0]===n))return 'food';
+      }
+      return null;
+    }
+    var match;
+    while((match=cuts.exec(text))){
+      var a=text.slice(0,match.index).trim(), b=text.slice(cuts.lastIndex).trim();
+      var conjunction=!!match[0].replace(/[,\s]/g,''), nb=nrm(b).trim(), na=nrm(a).trim();
+      if(!a||!b)continue;
+      var bodyGap=actRx(C.body_gap).test(na);
+      if(!conjunction&&!head.test(nb)&&!bodyGap)continue;
+      if(!conjunction&&!bodyGap&&!actRx(data.intake_story.ate).test(na)&&!record.test(na)&&!actRx(C.day_question).test(nb))continue;
+      if(!conjunction&&!bodyGap&&!(new RegExp(C.amount+'$')).test(na))continue;
+      var left=kind(a,conjunction), right=left&&kind(b,left==='body');
+      if(!right&&conjunction&&left==='food'&&actRx(C.excluded_request).test(nb))right='excluded';
+      if(!right||left===right&&left!=='request')continue;
+      if(left==='request'&&right==='request'&&actRx(C.shared_question).test(nb))continue;
+      if(left==='request'&&right==='food'&&!record.test(nb)&&!hasMeal(nb))continue;
+      if(!conjunction&&left==='request')continue;
+      if((left==='body'||right==='body')&&bodyParse(text)||bodySplit(text))continue;
+      return [{text:a,kind:left},{text:b,kind:right}];
+    }
+    return null;
+  }
   function feed(chat,m){ return atTime(m,function(){ return reply(chat,m) }) }
+  function reply(chat,m){
+    boot();
+    var S=state(chat);
+    if(m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string'||S.ask||S.pend.length||S.offer||S.steps)return replyPart(chat,m);
+    var parts=splitRequests(m.text);
+    if(!parts)return replyPart(chat,m);
+    var safety=healthReply(chat,S,m);
+    if(safety!=null)return safety;
+    var C=window.HappyMealSpeechData.two_requests, eligible=new Set(day(curDate).items.map(x=>x.id));
+    var more=splitRequests(parts[1].text);
+    if(more)parts[1]=more[0];
+    var previous=lastAdd(S), firstQ=null, wrote=[];
+    var answers=parts.map(function(part,i){ var c0=(S.commits||[]).length, h=pairPart(part,i); wrote[i]=(S.commits||[]).slice(c0).some(function(c){ return !c.undone&&c.add&&c.add.length }); return h });
+    /* Meal · две просьбы (сверка З25, 08.12.2026): одна половина записала еду — у другой не пишем «В дневник ничего не записал» */
+    if(wrote.some(Boolean)){
+      var none=actRx(C.nothing_saved);
+      answers=answers.map(function(h,i){ return wrote[i]?h:h.replace(new RegExp(none.source,'g'),function(x){ return x.charAt(0)===','?'.':'' }).replace(/<p[^>]*>\s*<\/p>/g,'') });
+    }
+    if(more)answers.push(pairUnknown(more[1].text));
+    return answers.join('');
+    function pairPart(part,i){
+      var raw=part.text, t=nrm(raw).trim();
+      var msg=Object.assign({},m,{text:raw});
+      if(part.kind==='excluded')return pairUnknown(raw);
+      if(part.kind==='request'){
+        if(actRx(C.manual_action).test(t)){
+          var action=actRx(C.logout).test(t)?C.logout_word:t;
+          var manual=canData().never.find(rule=>rule.help&&actRx(rule.said).test(action));
+          if(manual)return p(esc(manual.answer))+canBtn(manual.help);
+        }
+        msg.pairRequest=raw;
+        msg.text=t.replace(new RegExp(C.question_lead.replace('{question}',C.question)),'');
+      }
+      if(part.kind==='food')msg.text=t.replace(actRx(C.food_words),'$1 ');
+      if(i){
+        msg.beforePair=eligible;
+        if(actRx(C.log_ref).test(t)){
+          if(!firstQ||firstQ.kind!=='info'||firstQ.parts.length!==1)return pairUnknown(raw);
+          msg.text=firstQ.parts[0];
+        }
+        var ref=actRx(C.info_ref).exec(t);
+        if(ref){
+          var ad=lastAdd(S), key=substanceOf(ref[1]||ref[2]);
+          if(!ad||ad===previous||!key)return pairUnknown(raw);
+          Object.assign(msg,{referenceFood:ad.item.fid,referenceGrams:ad.item.g,referenceKey:key});
+        }
+      }
+      var h=replyPart(chat,msg);
+      if(!i)firstQ=S.q;
+      return h;
+    }
+  }
   function probe(m){
     boot(); var r, m2=Object.assign({},m,{dry:1}), miss0=null;
     try{ miss0=localStorage.getItem(MISSK) }catch(e){}
@@ -4120,7 +4216,7 @@ var MealBot=(function(){
     return target?Object.assign({},m,{text:target,questionFollow:q&&q.kind==='dayQuestion',questionReworded:true}):m;
   }
 
-  function reply(chat,m){
+  function replyPart(chat,m){
     boot();
     m=diaryWording(state(chat),questionWording(state(chat),m));
     var S=state(chat), h, st, prevQ=S.q||null, previousJoke=S.joke;
@@ -4449,7 +4545,7 @@ var MealBot=(function(){
     }
     if(!S.pend.length&&/^(удали|убери|сотри)(\s+(?:запись|записи|что-?нибудь|продукт|еду|что-?то))?$/.test(bare)) return delAsk(S);
     var cx=bare.match(/^(?:отмени|отменить|убери|удали|сотри)\s+(.+)$/);
-    if(cx&&!S.pend.length){ var cr=cx[1].replace(/(^|\s)(последн\S*|запись|записи|это|все|всё|его|ее|её|их)(?=\s|$)/g,' ').trim(); if(tokensOf(cr).length) return removeCmd(S,cr) }
+    if(cx&&!S.pend.length){ var cr=cx[1].replace(/(^|\s)(последн\S*|запись|записи|это|все|всё|его|ее|её|их)(?=\s|$)/g,' ').trim(); if(tokensOf(cr).length) return removeCmd(S,cr,m.beforePair) }
     var rw=bare.match(/^(?:перепиши|запиши заново|заново|переделай)[\s,:]+(.+)$/);
     if(rw&&/\sна\s/.test(' '+rw[1]+' ')) rw=null;                                               // «перепиши грушу на банан» — ниже, заменой
     var rw2=bare.match(/^(?:замени|поменяй|исправь|перепиши|переделай)[\s,:]+на\s+(.+)$/);        // «замени на полбанана» — последнюю запись
@@ -4505,7 +4601,7 @@ var MealBot=(function(){
     var rp=bare.match(/^(?:замени|поменяй|исправь|перепиши|переделай)\s+(.+?)\s+на\s+(.+)$/)||bare.match(/^вместо\s+(.+?)\s+(?:запиши\s+|был[аио]?\s+|пил\S*\s+|ел\S*\s+)?(.+)$/)||bare.match(/^(?:нет\s*,?\s*)?не\s+(.+?)\s*,?\s+а\s+(.+)$/)||bare.match(/^(?:у\s+)?(.+?)\s+(?:было\s+|была\s+)?не\s+[\d.,]+\s*[а-я]*\s*,?\s+а\s+(.+)$/);
     if(rp){ var rr=replaceCmd(S,rp[1],rp[2]); if(rr) return rr }
     var del=bare.match(/^(удали|убери|сотри)\s+(.+)$/);
-    if(del) return removeCmd(S,del[2]);
+    if(del) return removeCmd(S,del[2],m.beforePair);
     /* Meal 34.40 · «мандарин с завтрака убери» — глагол в конце (аудит Codex A1, 29.11.2026) */
     var del2=bare.match(/^(.+?)[\s,]+(удали|убери|сотри)(?:\s+(?:его|её|ее|их|пожалуйста))?$/);
     if(del2&&!/\d/.test(del2[1])&&!/(^|\s)(и|а|оставь|запиши|добавь)(\s|$)/.test(del2[1])){ var d2w=(' '+del2[1]+' ').replace(/[,]+/g,' ').replace(/\s(?:да|ну|не|ел[аи]?|пил[аи]?|съел[аи]?|я|этот|эту|это|эти|его|её|ее|их)(?=\s)/g,' ').replace(/\s+/g,' ').trim(); if(tokensOf(d2w.replace(FILL,' ')).length) return removeCmd(S,d2w) }
@@ -4544,6 +4640,7 @@ var MealBot=(function(){
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var hp=appHelp(m.text); if(hp) return hp+(S.pend.length?askHTML(S):'') }   // справка о приложении — после ответов из данных
     if(m.serviceOnly) return '';   // копия Amurio (08.12.2026): «ответит ли бот сам» — команды, справка, данные; разбор еды и отказы — дальше не идём, фразу берёт Haiku
     if(m.calendarRecordText!=null){raw=SP?SP.prepare(m.calendarRecordText):m.calendarRecordText;RAW0=raw;t=nrm(raw);}
+    if(m.pairRequest)return pairUnknown(m.pairRequest);
     /* время и разбор */
     t=t.replace(/^\s*(да|ага|угу)[\s,]+(?=\S)/,' ');
     if(SP) t=t.replace(/\s(?:а\s+|и\s+)?(?:до этого|перед этим|потом|затем|еще)\s+в\s+\d{1,2}\s*$/,' ');   // Meal 33.12
