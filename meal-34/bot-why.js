@@ -13,6 +13,7 @@ var MealBotWhy=(function(){
   function p(s){ return '<p>'+s+'</p>' }
   function T(key,o){ var s=(W().texts||{})[key]||''; return s.replace(/\{(\w+)\}/g,function(m,k){ return o&&o[k]!=null?o[k]:'' }) }
   function n(v,d){ var f=Math.pow(10,d||0); return String(Math.round(v*f)/f).replace('.',',') }
+  function cf(v){ return (+v).toFixed(1).replace('.',',') }   // коэффициент активности: 1,4 … 2,0
   function num(v){ var x=parseFloat(String(v==null?'':v).replace(',','.')); return x>0?x:0 }
   function today(){ return typeof todayISO==='function'?todayISO():new Date().toISOString().slice(0,10) }
   function day(){ return typeof curDate!=='undefined'&&curDate?curDate:today() }
@@ -20,7 +21,7 @@ var MealBotWhy=(function(){
   function norm(t){ return ' '+String(t||'').toLowerCase().replace(/ё/g,'е').replace(/(\d)[,.](\d)/g,'$1\u0001$2').replace(/[?!.,;:…«»"()]+/g,' ').replace(/\u0001/g,',').replace(/\s+/g,' ').trim()+' ' }
   function chips(list){ return '<div class="mbChips">'+list.map(function(c){ return '<button class="chip" data-bot="'+esc(c[0])+'">'+esc(c[1])+'</button>' }).join('')+'</div>' }
   function hint(set){
-    var S=W().sources||{}, ids=(W().source_sets||{})[set]||[], a=ids.map(function(id){ var s=S[id]; return s?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+'</a>':'' }).filter(Boolean);
+    var S=W().sources||{}, ids=(W().source_sets||{})[set]||[], a=ids.map(function(id){ var s=S[id]; return s?'<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.short||s.title)+'</a>':'' }).filter(Boolean);
     return '<p class="mlHint">'+(a.length?'Источник: '+a.join('; ')+'. ':'')+esc(T('hint'))+'</p>';
   }
   function setChip(){ return typeof MealBotSteps!=='undefined'&&MealBotSteps.flow('goals')?chips([['st:goals:@start',W().buttons.setup]]):'' }
@@ -54,12 +55,12 @@ var MealBotWhy=(function(){
       var h=p(esc(T('k_manual',{k:n(k)}))), pr=prof(), w=weight(), act=g&&g.calc&&g.calc.activity, base=null;
       try{ base=act?H().calculation(pr,w||null,Object.assign({},g.calc,{sex:sexOf(g)}),day()):null }catch(e){ base=null }
       if(base>0){ var kind=g&&g.kind, adjt=kind==='loss'||kind==='gain'?(kind==='loss'?', минус ':', плюс ')+g.calc.adjustment+' %':'';
-        return h+p(esc(T('k_manual_could',{calc:n(withAdj(base,g)),rest:n(base/act),coef:n(act,1),act:actLabel(act),adjterm:adjt})))+chips([['go:goals',W().buttons.open],['why:formula',W().buttons.formula]])+hint('calc') }
+        return h+p(esc(T('k_manual_could',{calc:n(withAdj(base,g)),rest:n(base/act),coef:cf(act),act:actLabel(act),adjterm:adjt})))+chips([['go:goals',W().buttons.open],['why:formula',W().buttons.formula]])+hint('calc') }
       return h+p(esc(T('k_manual_need')))+setChip()+hint('');
     }
     var lines=[], calcK=withAdj(r.base,g);
     lines.push(r.w?T('step_rest',{rest:n(r.rest),w:n(r.w,1),h:n(r.h,1),age:r.age,sexterm:r.sex==='male'?'+ 5':'− 161'}):T('step_rest_old',{rest:n(r.rest),date:goalVersionDate().split('-').reverse().join('.')}));
-    lines.push(T('step_act',{act:actLabel(r.coef),coef:n(r.coef,1),base:n(r.base)}));
+    lines.push(T('step_act',{act:actLabel(r.coef),coef:cf(r.coef),base:n(r.base)}));
     lines.push(g.kind==='loss'?T('step_loss',{adj:g.calc.adjustment,k:n(calcK)}):g.kind==='gain'?T('step_gain',{adj:g.calc.adjustment,k:n(calcK)}):T('step_keep',{kind:(W().labels||{})[g.kind]||'',k:n(calcK)}));
     var head=Math.abs(calcK-k)>=1?T('k_calc_changed',{k:n(k),calc:n(calcK)}):T('k_calc',{k:n(k)});
     return p(esc(head))+'<ol>'+lines.map(function(x){ return '<li>'+esc(x)+'</li>' }).join('')+'</ol>'+p(esc(T('estimate')))+chips([['go:goals',W().buttons.open],['why:formula',W().buttons.formula]])+hint('calc');
@@ -87,9 +88,9 @@ var MealBotWhy=(function(){
   }
   function act(train){
     var g=goalV(), a=g&&g.calc&&g.calc.activity, h=train?p(esc(T('act_train'))):'';
-    h+=p(esc(T('act'))+(a?' '+esc(T('act_mine',{act:actLabel(a),coef:n(a,1)})):''));
+    h+=p(esc(T('act'))+(a?' '+esc(T('act_mine',{act:actLabel(a),coef:cf(a)})):''));
     if(train){ var r=g&&g.method==='calculate'?rest(g):null;
-      if(r) h+=p(esc([1.4,1.6,1.8,2].filter(function(c){ return c!==r.coef }).map(function(c){ return T('train_alt',{act:actLabel(c),coef:n(c,1),k:n(withAdj(r.rest*c,g))}) }).join(' '))) }
+      if(r) h+=p(esc([1.4,1.6,1.8,2].filter(function(c){ return c!==r.coef }).map(function(c){ return T('train_alt',{act:actLabel(c),coef:cf(c),k:n(withAdj(r.rest*c,g))}) }).join(' '))) }
     if(!train) h+=p(esc(T('act_train')));
     return h+p(esc(T('act_where')))+chips([['go:goals',W().buttons.open]])+hint('calc');
   }
