@@ -2794,5 +2794,185 @@
    "es": "Por la mañana, antes de las 12:00, si se nombra una comida sin hora y empieza dentro de más de una hora («на обед…» a las 8), el bot pregunta: «Trigo sarraceno cocido»: el almuerzo aún no ha empezado hoy. ¿Cuándo comiste? — «Ahora», «Almuerzo de ayer» o «Es desayuno». Puedes responder con un botón o con palabras. De día, «на ужин бутерброд» va directo a la cena, sin preguntar."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.allo_zapishi_kefir_200_ml",
+  "ru": "«Алло, запиши кефир 200 мл» — в дневник попадает только кефир.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1792"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Алло, запиши кефир 200 мл» — only the kefir goes into the diary.",
+   "de": "«Алло, запиши кефир 200 мл» — ins Tagebuch kommt nur der Kefir.",
+   "es": "«Алло, запиши кефир 200 мл»: al diario solo va el kéfir."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.mozhno_sovmestit_zapis_i_vopros",
+  "ru": "Можно совместить запись и вопрос: «Запиши кефир 230 г и сколько калорий за сегодня». Бот отвечает по порядку.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1794"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "You can combine an entry and a question: «Запиши кефир 230 г и сколько калорий за сегодня». The bot answers in order.",
+   "de": "Eintrag und Frage lassen sich verbinden: «Запиши кефир 230 г и сколько калорий за сегодня». Der Bot antwortet der Reihe nach.",
+   "es": "Puedes combinar una anotación y una pregunta: «Запиши кефир 230 г и сколько калорий за сегодня». El bot responde por orden."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.pochemu_u_menya_2520_kaloriy",
+  "ru": "«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал» — бот показывает расчёт по шагам твоими числами: расход в покое по формуле, активность, поправка для снижения или набора.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2106"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал» — the bot shows the calculation step by step with your numbers: resting burn by the formula, activity, and the adjustment for weight loss or gain.",
+   "de": "«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал» — der Bot zeigt die Berechnung Schritt für Schritt mit deinen Zahlen: Ruheumsatz nach Formel, Aktivität, Anpassung fürs Ab- oder Zunehmen.",
+   "es": "«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал»: el bot muestra el cálculo paso a paso con tus cifras: gasto en reposo según la fórmula, actividad y ajuste para perder o ganar peso."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.otkuda_157_g_belka_pochemu",
+  "ru": "«Откуда 157 г белка», «почему углеводов так много» — доля калорий и перевод в граммы: 4 ккал в грамме белка и углеводов, 9 — жира. Клетчатку формула не считает: это отдельное поле.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2108"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Откуда 157 г белка», «почему углеводов так много» — the share of calories and its conversion to grams: 4 kcal per gram of protein and carbs, 9 per gram of fat. The formula doesn't calculate fiber: that's a separate field.",
+   "de": "«Откуда 157 г белка», «почему углеводов так много» — Kalorienanteil und Umrechnung in Gramm: 4 kcal pro Gramm Eiweiß und Kohlenhydrate, 9 pro Gramm Fett. Ballaststoffe berechnet die Formel nicht: Das ist ein eigenes Feld.",
+   "es": "«Откуда 157 г белка», «почему углеводов так много»: la parte de calorías y su paso a gramos: 4 kcal por gramo de proteínas y carbohidratos, 9 por gramo de grasas. La fórmula no calcula la fibra: es un campo aparte."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.pochemu_snizhenie_chto_za_diapazon",
+  "ru": "«Почему снижение», «что за диапазон 0,5 кг», «почему минус 10 %», «почему коэффициент 1,6», «зачем указывать пол» — из твоих целей и правил экрана целей.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2109"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Почему снижение», «что за диапазон 0,5 кг», «почему минус 10 %», «почему коэффициент 1,6», «зачем указывать пол» — answered from your goals and the rules of the goals screen.",
+   "de": "«Почему снижение», «что за диапазон 0,5 кг», «почему минус 10 %», «почему коэффициент 1,6», «зачем указывать пол» — Antworten aus deinen Zielen und den Regeln des Ziele-Bildschirms.",
+   "es": "«Почему снижение», «что за диапазон 0,5 кг», «почему минус 10 %», «почему коэффициент 1,6», «зачем указывать пол»: respuestas a partir de tus objetivos y de las reglas de la pantalla de objetivos."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.posle_otveta_o_tseli_mozhno",
+  "ru": "После ответа о цели можно уточнить: «а почему столько?», «по какой формуле?», «а источник?», «это точно?», «а если я тренируюсь?», «а если бы я была женщиной?».",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2110"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "After an answer about a goal you can follow up: «а почему столько?», «по какой формуле?», «а источник?», «это точно?», «а если я тренируюсь?», «а если бы я была женщиной?».",
+   "de": "Nach einer Antwort zum Ziel kannst du nachfragen: «а почему столько?», «по какой формуле?», «а источник?», «это точно?», «а если я тренируюсь?», «а если бы я была женщиной?».",
+   "es": "Tras una respuesta sobre un objetivo puedes preguntar más: «а почему столько?», «по какой формуле?», «а источник?», «это точно?», «а если я тренируюсь?», «а если бы я была женщиной?»."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.kakoy_u_menya_imt_kakoy",
+  "ru": "«Какой у меня ИМТ», «какой вес для меня нормальный» — ИМТ по росту и весу и шкала ВОЗ, с оговоркой: какой вес подходит тебе, лучше обсудить с врачом.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2111"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Какой у меня ИМТ», «какой вес для меня нормальный» — BMI from your height and weight plus the WHO scale, with a caveat: which weight suits you is best discussed with a doctor.",
+   "de": "«Какой у меня ИМТ», «какой вес для меня нормальный» — BMI aus Größe und Gewicht und die WHO-Skala, mit dem Hinweis: Welches Gewicht zu dir passt, besprichst du am besten mit einem Arzt.",
+   "es": "«Какой у меня ИМТ», «какой вес для меня нормальный»: IMC según altura y peso y la escala de la OMS, con una salvedad: qué peso te conviene es mejor hablarlo con un médico."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.chto_znachit_16_8_chto",
+  "ru": "«Что значит 16/8», «что такое своя мера», «что значит треугольник в журнале», «сколько калорий в грамме жира» — коротко, как это устроено в приложении.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2112"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Что значит 16/8», «что такое своя мера», «что значит треугольник в журнале», «сколько калорий в грамме жира» — a short explanation of how it works in the app.",
+   "de": "«Что значит 16/8», «что такое своя мера», «что значит треугольник в журнале», «сколько калорий в грамме жира» — kurz erklärt, wie es in der App funktioniert.",
+   "es": "«Что значит 16/8», «что такое своя мера», «что значит треугольник в журнале», «сколько калорий в грамме жира»: una explicación breve de cómo funciona en la app."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.v_dnevnik_takie_voprosy_nichego",
+  "ru": "В дневник такие вопросы ничего не пишут. Вопрос о продукте («почему в гречке много калорий») сюда не попадает.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2113"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "These questions don't add anything to the diary. A question about a food («почему в гречке много калорий») isn't covered here.",
+   "de": "Solche Fragen schreiben nichts ins Tagebuch. Eine Frage zu einem Lebensmittel («почему в гречке много калорий») gehört nicht hierher.",
+   "es": "Estas preguntas no anotan nada en el diario. Una pregunta sobre un alimento («почему в гречке много калорий») no entra aquí."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  }
 ]

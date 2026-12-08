@@ -1,5 +1,5 @@
 {
- "note": "Строки, найденные 08.12.2026 после починки сборщика (подписи, которые код собирает списком) и новые строки Meal 34.69–34.71. Перевод Claude, не вычитан — в status «посмотреть». Ещё 25 строк Meal 34.72–34.73 и Sport 46.18 — 08.12.2026, при выпуске.",
+ "note": "Строки, найденные 08.12.2026 после починки сборщика (подписи, которые код собирает списком) и новые строки Meal 34.69–34.71. Перевод Claude, не вычитан — в status «посмотреть». Ещё 25 строк Meal 34.72–34.73 и Sport 46.18 — 08.12.2026, при выпуске. Ещё 11 строк Meal 34.76–34.77 (экран «Правила бота») — 08.12.2026, при выпуске техники.",
  "tr": {
   "day.obychnyy_tekst": {
    "en": "Normal text",
@@ -460,6 +460,61 @@
    "en": "In the morning, before 12:00, if a meal is named with no time and it starts more than an hour from now («на обед…» at 8 am), the bot asks: “Buckwheat, cooked” — lunch hasn't started yet today. When did you eat? — “Now”, “Yesterday's lunch” or “It's breakfast”. You can answer with a button or in words. During the day «на ужин бутерброд» goes straight to dinner, without asking.",
    "de": "Morgens vor 12:00, wenn eine Mahlzeit ohne Uhrzeit genannt wird und sie heute erst in mehr als einer Stunde beginnt («на обед…» um 8 Uhr), fragt der Bot: „Buchweizen, gekocht“ — das Mittagessen hat heute noch nicht begonnen. Wann hast du gegessen? — „Jetzt“, „Mittagessen gestern“ oder „Das ist Frühstück“. Antworten kannst du per Taste oder mit Worten. Tagsüber geht «на ужин бутерброд» ohne Frage gleich ins Abendessen.",
    "es": "Por la mañana, antes de las 12:00, si se nombra una comida sin hora y empieza dentro de más de una hora («на обед…» a las 8), el bot pregunta: «Trigo sarraceno cocido»: el almuerzo aún no ha empezado hoy. ¿Cuándo comiste? — «Ahora», «Almuerzo de ayer» o «Es desayuno». Puedes responder con un botón o con palabras. De día, «на ужин бутерброд» va directo a la cena, sin preguntar."
+  },
+  "meal.allo_zapishi_kefir_200_ml": {
+   "en": "«Алло, запиши кефир 200 мл» — only the kefir goes into the diary.",
+   "de": "«Алло, запиши кефир 200 мл» — ins Tagebuch kommt nur der Kefir.",
+   "es": "«Алло, запиши кефир 200 мл»: al diario solo va el kéfir."
+  },
+  "meal.mozhno_sovmestit_zapis_i_vopros": {
+   "en": "You can combine an entry and a question: «Запиши кефир 230 г и сколько калорий за сегодня». The bot answers in order.",
+   "de": "Eintrag und Frage lassen sich verbinden: «Запиши кефир 230 г и сколько калорий за сегодня». Der Bot antwortet der Reihe nach.",
+   "es": "Puedes combinar una anotación y una pregunta: «Запиши кефир 230 г и сколько калорий за сегодня». El bot responde por orden."
+  },
+  "meal.pochemu_takaya_norma": {
+   "en": "Why this daily value",
+   "de": "Warum dieser Tagesbedarf",
+   "es": "Por qué esta ingesta diaria"
+  },
+  "meal.pochemu_u_menya_2520_kaloriy": {
+   "en": "«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал» — the bot shows the calculation step by step with your numbers: resting burn by the formula, activity, and the adjustment for weight loss or gain.",
+   "de": "«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал» — der Bot zeigt die Berechnung Schritt für Schritt mit deinen Zahlen: Ruheumsatz nach Formel, Aktivität, Anpassung fürs Ab- oder Zunehmen.",
+   "es": "«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал»: el bot muestra el cálculo paso a paso con tus cifras: gasto en reposo según la fórmula, actividad y ajuste para perder o ganar peso."
+  },
+  "meal.normu_zadal_vruchnuyu_bot_tak": {
+   "en": "If you set the daily value manually, the bot says so and shows what it would be based on your profile.",
+   "de": "Hast du den Tagesbedarf manuell festgelegt, sagt der Bot das und zeigt, was sich aus deinem Profil ergäbe.",
+   "es": "Si fijaste la ingesta diaria a mano, el bot lo dice y muestra cuánto saldría según tu perfil."
+  },
+  "meal.otkuda_157_g_belka_pochemu": {
+   "en": "«Откуда 157 г белка», «почему углеводов так много» — the share of calories and its conversion to grams: 4 kcal per gram of protein and carbs, 9 per gram of fat. The formula doesn't calculate fiber: that's a separate field.",
+   "de": "«Откуда 157 г белка», «почему углеводов так много» — Kalorienanteil und Umrechnung in Gramm: 4 kcal pro Gramm Eiweiß und Kohlenhydrate, 9 pro Gramm Fett. Ballaststoffe berechnet die Formel nicht: Das ist ein eigenes Feld.",
+   "es": "«Откуда 157 г белка», «почему углеводов так много»: la parte de calorías y su paso a gramos: 4 kcal por gramo de proteínas y carbohidratos, 9 por gramo de grasas. La fórmula no calcula la fibra: es un campo aparte."
+  },
+  "meal.pochemu_snizhenie_chto_za_diapazon": {
+   "en": "«Почему снижение», «что за диапазон 0,5 кг», «почему минус 10 %», «почему коэффициент 1,6», «зачем указывать пол» — answered from your goals and the rules of the goals screen.",
+   "de": "«Почему снижение», «что за диапазон 0,5 кг», «почему минус 10 %», «почему коэффициент 1,6», «зачем указывать пол» — Antworten aus deinen Zielen und den Regeln des Ziele-Bildschirms.",
+   "es": "«Почему снижение», «что за диапазон 0,5 кг», «почему минус 10 %», «почему коэффициент 1,6», «зачем указывать пол»: respuestas a partir de tus objetivos y de las reglas de la pantalla de objetivos."
+  },
+  "meal.posle_otveta_o_tseli_mozhno": {
+   "en": "After an answer about a goal you can follow up: «а почему столько?», «по какой формуле?», «а источник?», «это точно?», «а если я тренируюсь?», «а если бы я была женщиной?».",
+   "de": "Nach einer Antwort zum Ziel kannst du nachfragen: «а почему столько?», «по какой формуле?», «а источник?», «это точно?», «а если я тренируюсь?», «а если бы я была женщиной?».",
+   "es": "Tras una respuesta sobre un objetivo puedes preguntar más: «а почему столько?», «по какой формуле?», «а источник?», «это точно?», «а если я тренируюсь?», «а если бы я была женщиной?»."
+  },
+  "meal.kakoy_u_menya_imt_kakoy": {
+   "en": "«Какой у меня ИМТ», «какой вес для меня нормальный» — BMI from your height and weight plus the WHO scale, with a caveat: which weight suits you is best discussed with a doctor.",
+   "de": "«Какой у меня ИМТ», «какой вес для меня нормальный» — BMI aus Größe und Gewicht und die WHO-Skala, mit dem Hinweis: Welches Gewicht zu dir passt, besprichst du am besten mit einem Arzt.",
+   "es": "«Какой у меня ИМТ», «какой вес для меня нормальный»: IMC según altura y peso y la escala de la OMS, con una salvedad: qué peso te conviene es mejor hablarlo con un médico."
+  },
+  "meal.chto_znachit_16_8_chto": {
+   "en": "«Что значит 16/8», «что такое своя мера», «что значит треугольник в журнале», «сколько калорий в грамме жира» — a short explanation of how it works in the app.",
+   "de": "«Что значит 16/8», «что такое своя мера», «что значит треугольник в журнале», «сколько калорий в грамме жира» — kurz erklärt, wie es in der App funktioniert.",
+   "es": "«Что значит 16/8», «что такое своя мера», «что значит треугольник в журнале», «сколько калорий в грамме жира»: una explicación breve de cómo funciona en la app."
+  },
+  "meal.v_dnevnik_takie_voprosy_nichego": {
+   "en": "These questions don't add anything to the diary. A question about a food («почему в гречке много калорий») isn't covered here.",
+   "de": "Solche Fragen schreiben nichts ins Tagebuch. Eine Frage zu einem Lebensmittel («почему в гречке много калорий») gehört nicht hierher.",
+   "es": "Estas preguntas no anotan nada en el diario. Una pregunta sobre un alimento («почему в гречке много калорий») no entra aquí."
   }
  }
 }

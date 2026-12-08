@@ -23246,5 +23246,89 @@
 "sport.vremya_trenirovki": {
 "status": "ai",
 "ru_sha": "d992981f8b0c"
+},
+"meal.seychas_v": {
+"status": "ai",
+"ru_sha": "9a909fbfa6de"
+},
+"meal.eto": {
+"status": "ai",
+"ru_sha": "757ccdc237a6"
+},
+"meal.segodnya_eshche_ne_nachalsya_kogda": {
+"status": "ai",
+"ru_sha": "80b37ac23bee"
+},
+"meal.vcherashniy_zavtrak": {
+"status": "ai",
+"ru_sha": "56a69f5f6042"
+},
+"meal.vcherashniy_obed": {
+"status": "ai",
+"ru_sha": "8d2a173c83ac"
+},
+"meal.vcherashniy_uzhin": {
+"status": "ai",
+"ru_sha": "b5a9c10fa8e1"
+},
+"meal.segodnya_nochyu_ili_vchera_nochyu_v2": {
+"status": "ai",
+"ru_sha": "ac3ece2b01de"
+},
+"meal.prosto_nochyu_bez_dnya_tozhe": {
+"status": "ai",
+"ru_sha": "f7cfb285075f"
+},
+"meal.nochyu_do_05_00_na_v2": {
+"status": "ai",
+"ru_sha": "fc697c5f698f"
+},
+"meal.utrom_do_12_00_priem": {
+"status": "ai",
+"ru_sha": "10b11496b744"
+},
+"meal.allo_zapishi_kefir_200_ml": {
+"status": "ai",
+"ru_sha": "7cd1ee298c54"
+},
+"meal.mozhno_sovmestit_zapis_i_vopros": {
+"status": "ai",
+"ru_sha": "b4006358485d"
+},
+"meal.pochemu_takaya_norma": {
+"status": "ai",
+"ru_sha": "f805e3621f43"
+},
+"meal.pochemu_u_menya_2520_kaloriy": {
+"status": "ai",
+"ru_sha": "7186b1159479"
+},
+"meal.normu_zadal_vruchnuyu_bot_tak": {
+"status": "ai",
+"ru_sha": "e2a3287924a9"
+},
+"meal.otkuda_157_g_belka_pochemu": {
+"status": "ai",
+"ru_sha": "eb934fdfcbc6"
+},
+"meal.pochemu_snizhenie_chto_za_diapazon": {
+"status": "ai",
+"ru_sha": "bb45a1395278"
+},
+"meal.posle_otveta_o_tseli_mozhno": {
+"status": "ai",
+"ru_sha": "3d648571b107"
+},
+"meal.kakoy_u_menya_imt_kakoy": {
+"status": "ai",
+"ru_sha": "e30564bd5881"
+},
+"meal.chto_znachit_16_8_chto": {
+"status": "ai",
+"ru_sha": "9b6b5a1e3605"
+},
+"meal.v_dnevnik_takie_voprosy_nichego": {
+"status": "ai",
+"ru_sha": "350ebe1b24a2"
 }
 }

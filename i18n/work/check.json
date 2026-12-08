@@ -1,8 +1,8 @@
 {
  "report": {
-  "strings": 5822,
-  "translated": 5993,
-  "with_issues": 123,
+  "strings": 5833,
+  "translated": 6004,
+  "with_issues": 132,
   "issue_kinds": [
    [
     "too long",
@@ -10,7 +10,7 @@
    ],
    [
     "Cyrillic left in translation",
-    66
+    93
    ],
    [
     "glossary says “Bilanz”",
@@ -654,6 +654,51 @@
    "es: Cyrillic left in translation"
   ],
   "meal.utrom_do_12_00_priem": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.allo_zapishi_kefir_200_ml": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.mozhno_sovmestit_zapis_i_vopros": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.pochemu_u_menya_2520_kaloriy": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.otkuda_157_g_belka_pochemu": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.pochemu_snizhenie_chto_za_diapazon": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.posle_otveta_o_tseli_mozhno": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.kakoy_u_menya_imt_kakoy": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.chto_znachit_16_8_chto": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.v_dnevnik_takie_voprosy_nichego": [
    "en: Cyrillic left in translation",
    "de: Cyrillic left in translation",
    "es: Cyrillic left in translation"
