@@ -2839,9 +2839,11 @@ var MealBot=(function(){
     missLog('вопросы без ответа (не продукты)',o,o);
     return p('Подобрать продукты, где меньше всего чего-то, пока не умею: сортировка всей базы даёт сушёные приправы и прочее, что столько не едят. Вопрос записал.')+p('Могу сравнить продукты, которые ты назовёшь: «что калорийнее: банан или яблоко».')+'<p class="mlHint">В дневник ничего не записал.</p>';
   }
+  /* слово в имени файла — на языке интерфейса (08.12.2026); по-русски прежнее */
+  function fileWord(w){ var l=window.HappyI18n&&HappyI18n.lang||'ru'; return ({sravnenie:{en:'comparison',de:'vergleich',es:'comparacion'},obzor:{en:'overview',de:'uebersicht',es:'resumen'}}[w]||{})[l]||w }
   function cmpShare(id){
     var t=CMP_T[id]; if(!t) return;
-    var name=t.name||'happy-meal-sravnenie-'+todayISO()+'.csv';
+    var name=t.name||'happy-meal-'+fileWord('sravnenie')+'-'+todayISO()+'.csv';
     if(typeof jrShareBlob==='function') jrShareBlob(name,new Blob([t.csv],{type:'text/csv'}),'text/csv','Таблица передана');
   }
   /* Meal 34 · продолжение разговора (Астамур 28.11.2026, «Да»): бот помнит прошлый вопрос-справку (сравнение, состав продукта,
@@ -3003,7 +3005,7 @@ var MealBot=(function(){
     var csvq=function(s){ s=String(window.HappyI18n&&window.HappyI18n.text?window.HappyI18n.text(String(s)):s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s }, lines=[['Вещество','Ед.','В среднем в день','Норма','% нормы']];
     lines.push(['Калории','ккал',d.mac.k!=null?String(Math.round(d.mac.k)):'нет данных',kn>0?String(kn):'',d.mac.k!=null&&kn>0?String(Math.round(d.mac.k/kn*100)):'']);
     ALL.forEach(function(x){ lines.push([x.t,x.u,x.v==null?'нет данных':String(cmpNum(x.v)),x.norm?String(x.norm):'',x.v!=null&&x.norm?String(Math.round(x.v/x.norm*100)):'']) });
-    var id='t'+(++CMP_N); CMP_T[id]={title:'Обзор '+rt,csv:'﻿'+csvq('Happy Meal · обзор '+rt+(one?'':' · дней с записями: '+d.days+' из '+n))+'\r\n'+lines.map(function(l){ return l.map(csvq).join(';') }).join('\r\n'),name:'happy-meal-obzor-'+r.a+(r.a===r.b?'':'_'+r.b)+'.csv'};
+    var id='t'+(++CMP_N); CMP_T[id]={title:'Обзор '+rt,csv:'﻿'+csvq('Happy Meal · обзор '+rt+(one?'':' · дней с записями: '+d.days+' из '+n))+'\r\n'+lines.map(function(l){ return l.map(csvq).join(';') }).join('\r\n'),name:'happy-meal-'+fileWord('obzor')+'-'+r.a+(r.a===r.b?'':'_'+r.b)+'.csv'};
     var rep=document.getElementById('mealReportShare')?'<button class="chip" data-bot="jrreport:'+r.a+':'+r.b+'">Отчёт за период</button>':'';
     return h+cmpShareBtn(id).replace('</div>',rep+'</div>')+(d.energyCoverage&&d.energyCoverage.missing?'<p class="mlHint">У части записей нет данных — на самом деле чуть больше.</p>':'')+HINT;
   }
