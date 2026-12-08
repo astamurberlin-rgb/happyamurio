@@ -95,8 +95,8 @@ function correct(where,id){
  };
  box.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
    if(b.dataset.basis){basis=b.dataset.basis;facts()}
-   if(b.dataset.correctionMeal!=null){selected.sec=b.dataset.correctionMeal;box.querySelectorAll('[data-correction-meal]').forEach(n=>{var on=n.dataset.correctionMeal===selected.sec;n.classList.toggle('primary',on);n.setAttribute('aria-pressed',String(on))})}
-   if(b.dataset.correctionFood||b.dataset.catalogPreview){var f=b.dataset.catalogPreview?root.FOODS[b.dataset.catalogPreview]:results.find(f=>f.id===b.dataset.correctionFood);if(!f)return;selected.fid=f.id;line={fid:f.id,g:item.g||100};if(f.id===item.fid){line.productSnapshot=item.productSnapshot;line.productRevision=item.productRevision}facts();e('mcCorrectionPicked').textContent='Выбрано: '+f.n;box.querySelectorAll('[data-correction-food]').forEach(n=>{var on=n.dataset.correctionFood===selected.fid;n.classList.toggle('primary',on);n.setAttribute('aria-pressed',String(on))})}
+   if(b.dataset.correctionMeal!=null){selected.sec=b.dataset.correctionMeal;box.querySelectorAll('[data-correction-meal]').forEach(n=>{var on=n.dataset.correctionMeal===selected.sec;n.setAttribute('aria-pressed',String(on));n.setAttribute('aria-checked',String(on))})}
+   if(b.dataset.correctionFood||b.dataset.catalogPreview){var f=b.dataset.catalogPreview?root.FOODS[b.dataset.catalogPreview]:results.find(f=>f.id===b.dataset.correctionFood);if(!f)return;selected.fid=f.id;line={fid:f.id,g:item.g||100};if(f.id===item.fid){line.productSnapshot=item.productSnapshot;line.productRevision=item.productRevision}facts();e('mcCorrectionPicked').textContent='Выбрано: '+f.n;box.querySelectorAll('[data-correction-food]').forEach(n=>{var on=n.dataset.correctionFood===selected.fid;n.setAttribute('aria-pressed',String(on));n.setAttribute('aria-checked',String(on))})}
  });
  e('mcCorrectionCancel').onclick=close;
  e('mcCorrectionSave').onclick=function(){
@@ -108,9 +108,9 @@ function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(
 function moveSection(from,ids){
  var items=root.itemsOf(from).filter(x=>ids.indexOf(x.id)>=0);if(!items.length)return;
  var date=root.curDate,secs=(root.sectionsForDate?root.sectionsForDate(date):root.DB.sections).filter(s=>s.k!==from),to=null,time=root.intakeTime(items,[])||'',n=items.length;
- modal('Перенести '+n+' '+plural(n,'запись','записи','записей'),
-   '<p class="happy-note">Можно поменять приём, время или и то и другое.</p><section class="happy-card"><h3>Приём пищи</h3><div class="mc-meals" role="group" aria-label="Приём пищи">'+secs.map(s=>'<button class="happy-button" data-move-meal="'+root.escH(s.k)+'" aria-pressed="false">'+root.escH(s.t)+'</button>').join('')+'</div></section>'+
-   '<section class="happy-card mc-move-time"><h3 style="margin:0">Время</h3><input id="mcMoveTime" class="datePill mlSectionTime" type="text" inputmode="numeric" placeholder="ЧЧ:ММ" aria-label="Время перенесённых записей" value="'+root.escH(time)+'"></section>'+
+ modal('Перенести',
+   '<div class="mc-move-list" role="radiogroup" aria-label="Приём пищи">'+secs.map(s=>'<button type="button" class="mc-move-meal" role="radio" data-move-meal="'+root.escH(s.k)+'" aria-pressed="false" aria-checked="false"><span>'+root.escH(s.t)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>').join('')+'</div>'+
+   '<label class="mc-move-time"><span>Время</span><input id="mcMoveTime" class="mc-move-input" type="text" inputmode="numeric" placeholder="ЧЧ:ММ" aria-label="Время перенесённых записей" value="'+root.escH(time)+'"></label>'+
    '<p class="happy-note happy-error" id="mcMoveError" role="status" aria-live="polite"></p><div id="mcMoveTip" class="mc-move-tip"></div><footer class="mc-correction-footer"><button class="happy-button" id="mcMoveCancel">Отмена</button><button class="happy-button primary" id="mcMoveSave" disabled>Перенести</button></footer>',
    'mc-correction');
  var timeInput=e('mcMoveTime'),accepted=time;
@@ -118,7 +118,7 @@ function moveSection(from,ids){
  timeInput.oninput=function(ev){var next=root.mlTimeMask(timeInput.value,String(ev.inputType||'').indexOf('delete')===0);if(next===null){timeInput.value=accepted;e('mcMoveError').textContent='Часы: 00–23, минуты: 00–59'}else{accepted=next;timeInput.value=next;e('mcMoveError').textContent=''}};
  function ready(){var changed=timeInput.value!==time&&root.mlNormTime(timeInput.value),bad=(to||changed)?root.moveProblem(from,ids,to,changed?timeInput.value:''):'',tip=bad&&changed?root.moveSuggest(from,ids,to,timeInput.value):null;if(tip&&tip.k===from)tip=null;e('mcMoveError').textContent=bad;e('mcMoveTip').innerHTML=tip?'<button class="happy-button" data-move-meal="'+root.escH(tip.k)+'" data-move-tip>Записать в «'+root.escH(tip.t)+'»</button>':'';e('mcMoveSave').disabled=!!bad||!to&&!changed}
  timeInput.addEventListener('input',ready);
- box.addEventListener('click',function(ev){var b=ev.target.closest('[data-move-meal]');if(!b)return;to=b.hasAttribute('data-move-tip')?b.dataset.moveMeal:to===b.dataset.moveMeal?null:b.dataset.moveMeal;box.querySelectorAll('[data-move-meal]').forEach(n=>{var on=n.dataset.moveMeal===to;n.classList.toggle('primary',on);n.setAttribute('aria-pressed',String(on))});ready()});
+ box.addEventListener('click',function(ev){var b=ev.target.closest('[data-move-meal]');if(!b)return;to=b.hasAttribute('data-move-tip')?b.dataset.moveMeal:to===b.dataset.moveMeal?null:b.dataset.moveMeal;box.querySelectorAll('[data-move-meal]').forEach(n=>{var on=n.dataset.moveMeal===to;n.setAttribute('aria-pressed',String(on));n.setAttribute('aria-checked',String(on))});ready()});
  e('mcMoveCancel').onclick=close;
  e('mcMoveSave').onclick=function(){
    if(root.curDate!==date){e('mcMoveError').textContent='День изменился. Открой перенос заново.';return}

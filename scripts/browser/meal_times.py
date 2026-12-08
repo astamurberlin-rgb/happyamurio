@@ -1,7 +1,7 @@
 """Meal 27.4 (проверяется на актуальном выпуске Meal — common.MEAL): время продукта и время приёма. Один телефон, придуманный аккаунт, касания как на телефоне.
 В «Корректировке» нажал на поле времени и набрал новое поверх старого — время принято; продукт стал раньше всех —
 время всего приёма сдвинулось на него (раздел, главный экран, сводка для Day, Day); продукт позже — время приёма не
-меняется; напиток раньше еды приём не открывает; время всего приёма набирается так же и проставляется всем продуктам; меню «⋯» → «Выбрать»: отмеченные записи переносятся в другой приём с новым временем, удаляются разом и возвращаются.
+меняется; напиток раньше еды приём не открывает; время всего приёма набирается так же и проставляется всем продуктам; кнопка «Выбрать»: отмеченные записи переносятся в другой приём с новым временем, удаляются разом и возвращаются.
 Только придуманные записи."""
 from common import *
 
@@ -88,10 +88,8 @@ with sync_playwright() as p:
     # ── 4б. Меню «⋯»: перенести записи приёма в другой приём и поставить им время (07.12.2026) ──
     meal.evaluate("()=>{const e=day(curDate),fid=e.items.find(x=>x.sec==='pm').fid;e.items.push({id:'tD',sec:'dn',fid,q:80,u:'г',g:80,t:'18:40'},{id:'tE',sec:'dn',fid,q:60,u:'г',g:60,t:'18:41'},{id:'tF',sec:'dn',fid,q:40,u:'г',g:40,t:'18:42'});save();openSec('dn')}")
     meal.wait_for_timeout(500)
-    meal.click('#secMenu>summary')
-    meal.wait_for_timeout(300)
-    check("меню «⋯» открылось: «Выбрать», «Поменять время»", meal.evaluate("()=>[...document.querySelectorAll('#secMenu [data-sec-act]')].filter(b=>b.offsetParent).map(b=>b.textContent).join('|')") == "Выбрать|Поменять время")
-    meal.click('[data-sec-act="select"]')
+    check("у приёма текстовая кнопка «Выбрать», «⋯» нет", meal.evaluate("()=>document.getElementById('secSelect').textContent==='Выбрать'&&!document.getElementById('secMenu')"))
+    meal.click('#secSelect')
     meal.wait_for_timeout(300)
     check("в режиме выбора ничего не отмечено, кнопки панели не нажать", meal.evaluate("()=>[...document.querySelectorAll('#secSelBar button')].every(b=>b.disabled)"))
     meal.locator('.mlItem[data-id="tD"]').click()
@@ -108,7 +106,7 @@ with sync_playwright() as p:
     meal.locator('#mcMoveTime').tap()
     meal.keyboard.type("1330", delay=60)
     out["move_title"] = meal.evaluate("()=>document.getElementById('mcTitle').textContent")
-    check("в заголовке число отмеченных: «Перенести 2 записи»", out["move_title"] == "Перенести 2 записи")
+    check("заголовок окна — просто «Перенести»", out["move_title"] == "Перенести")
     meal.click('#mcMoveSave')
     meal.wait_for_timeout(700)
     moved = meal.evaluate("()=>day(curDate).items.filter(x=>['tD','tE','tF'].includes(x.id)).map(x=>[x.id,x.sec,x.t])")
@@ -117,7 +115,7 @@ with sync_playwright() as p:
     check("после переноса открыт обед", meal.evaluate("()=>SECK") == "pm" and meal.evaluate("()=>document.getElementById('secName').textContent") == "Обед")
     # удалить несколько сразу и вернуть
     meal.evaluate("()=>openSec('pm')")
-    meal.click('#secMenu>summary'); meal.wait_for_timeout(300); meal.click('[data-sec-act="select"]'); meal.wait_for_timeout(300)
+    meal.click('#secSelect'); meal.wait_for_timeout(300)
     meal.locator('.mlItem[data-id="tD"]').click(); meal.locator('.mlItem[data-id="tE"]').click(); meal.wait_for_timeout(200)
     meal.click('[data-sel-act="delete"]'); meal.wait_for_timeout(500)
     check("«Удалить» убирает обе отмеченные записи сразу", meal.evaluate("()=>day(curDate).items.filter(x=>['tD','tE'].includes(x.id)).length") == 0)

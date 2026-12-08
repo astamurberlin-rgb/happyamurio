@@ -1440,15 +1440,10 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .mlSecSub{display:flex;align-items:center;gap:8px;margin:-16px 0 12px 2px}
 .mlSecSub>.mlTot{flex:1;min-width:0;margin:0}
 .mlSecTools{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
-.mlSecMenu{position:relative;flex:none}
-.mlSecMenu>summary{list-style:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:999px;background:rgba(255,255,255,.22);color:var(--happy-ink);cursor:pointer}
-.mlSecMenu>summary::-webkit-details-marker{display:none}
-.mlSecMenu>summary svg{width:20px;height:20px;fill:currentColor}
-.mlSecMenu[aria-disabled=true]>summary{opacity:.55;pointer-events:none}
-.mlSecMenu>[data-happy-menu]{position:absolute;right:0;top:calc(100% + 8px);width:260px;z-index:30}
+.mlSecText{flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mlSecText:disabled{opacity:.55;cursor:default}
 [data-screen="sec"]>.mlSecSub{position:relative;z-index:5}
 .mlSecTools [hidden]{display:none!important}
-.mlSecDone{min-height:44px;padding:9px 18px;border-radius:999px;font-size:14px;font-weight:600}
 .mlSelAll{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-size:14px}
 .mlSelAll button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--happy-ink);font:inherit;font-weight:600;cursor:pointer}
 .mlSelAll .mlSelMove{padding:0 18px;border-radius:999px;background:rgba(255,255,255,.22)}
@@ -1464,7 +1459,15 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .mlPicking .mlItem[aria-checked=true] .mlPickMark svg{visibility:visible}
 .mc-correction .mc-move-time{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .mc-move-tip:empty{display:none}
-.mc-move-tip .happy-button{width:100%;min-height:46px;margin-top:4px}
+.mc-move-list{display:flex;flex-direction:column;margin:0 0 8px}
+.mc-move-meal{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 4px;border:0;border-top:1px solid rgba(255,255,255,.18);background:none;color:var(--happy-ink);font:inherit;font-size:16px;text-align:left;cursor:pointer}
+.mc-move-meal:first-child{border-top:0}
+.mc-move-meal svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.mc-move-meal[aria-checked=true]{font-weight:600}
+.mc-move-meal[aria-checked=true] svg{visibility:visible}
+label.mc-move-time{display:flex;align-items:center;justify-content:space-between;min-height:48px;padding:0 4px;border-top:1px solid rgba(255,255,255,.18);font-size:16px}
+.mc-move-input{width:84px;min-height:40px;box-sizing:border-box;border:0;border-radius:10px;background:rgba(255,255,255,.18);color:var(--happy-ink);font:inherit;font-size:16px;font-weight:600;text-align:center;font-variant-numeric:tabular-nums}
+.mc-move-tip .happy-button{width:auto;min-height:44px;margin:0;padding:0 4px;border:0;background:none;box-shadow:none;color:var(--happy-ink);font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .mc-move-time .mlSectionTime{width:96px;box-sizing:border-box;text-align:center;min-height:44px;cursor:text}
 [data-screen="sec"]>.top h1{min-width:0;overflow-wrap:anywhere}
 #mealTimeDialog .askBox{max-width:360px}
@@ -1738,7 +1741,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
   <div class="screen mlSheet" data-screen="sec" data-happy-kb-under>
     <div class="grip" data-grip aria-label="Закрыть"><i></i></div>
     <div class="top"><h1 id="secName">Раздел</h1><button class="datePill mlSectionTime" id="secTimeButton" aria-label="Изменить время всего приёма пищи"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.8v5.6l3.8 2.2"/></svg><b id="secTimeText">—:—</b></button></div>
-    <div class="mlSecSub"><div class="mlTot" id="secTot"></div><span class="mlSecTools"><details class="mlSecMenu" id="secMenu"><summary aria-label="Действия с приёмом пищи"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></summary><div data-happy-menu role="menu"><button type="button" role="menuitem" data-sec-act="select">Выбрать</button><button type="button" role="menuitem" data-sec-act="time">Поменять время</button></div></details><button type="button" class="happy-button mlSecDone" id="secSelDone" hidden>Готово</button></span></div>
+    <div class="mlSecSub"><div class="mlTot" id="secTot"></div><span class="mlSecTools"><button type="button" class="mlSecText" id="secSelect">Выбрать</button><button type="button" class="mlSecText" id="secSelDone" hidden>Готово</button></span></div>
     <div id="secFind"></div>
     <div id="secItems"></div>
     <div id="mlFindS"></div>
@@ -4965,7 +4968,7 @@ function renderSec(){
   var it=itemsOf(SECK),supplements=supplementRows(curDate,SECK),s=intakeSum(it,supplements),clock=intakeTime(it,supplements);
   document.getElementById('secTimeText').textContent=clock||'—:—';
   document.getElementById('secTimeButton').disabled=!it.length&&!supplements.length;
-  document.getElementById('secMenu').setAttribute('aria-disabled',String(!it.length&&!supplements.length));
+  document.getElementById('secSelect').disabled=!it.length;
   function total(k,v){return intakeText(it,supplements,k,v)}
   document.getElementById('secTot').innerHTML=it.length||supplements.length?'<span>'+intakeText(it,supplements,'kcal',s.k==null?null:Math.round(s.k))+' ккал</span><span>Б '+total('prot',s.p)+'</span><span>Ж '+total('fat',s.f)+'</span><span>У '+total('carb',s.c)+'</span>':'';
   document.getElementById('secItems').innerHTML=it.length?it.map(function(x){ return lineHTML(x,'s') }).join(''):
@@ -4974,7 +4977,7 @@ function renderSec(){
   if(SECSEL) SECSEL.ids=SECSEL.ids.filter(function(id){ return it.some(function(x){ return x.id===id }) });
   var picking=!!SECSEL,box=document.getElementById('secItems');
   box.classList.toggle('mlPicking',picking);
-  document.getElementById('secMenu').hidden=picking;
+  document.getElementById('secSelect').hidden=picking; document.getElementById('secTimeButton').style.visibility=picking?'hidden':'';
   document.getElementById('secSelDone').hidden=!picking;
   if(picking){
     var n=SECSEL.ids.length;
@@ -4995,13 +4998,7 @@ document.getElementById('secTimeButton').addEventListener('click',editSectionTim
 /* «⋯» → «Выбрать»: отметить записи приёма и удалить, перенести или поставить время всем отмеченным (07.12.2026).
    Добавки остаются на месте: у них своё хранилище. */
 var SECSEL=null;
-document.getElementById('secMenu').addEventListener('click',function(e){
-  var b=e.target.closest('[data-sec-act]'); if(!b) return;
-  this.open=false;
-  if(b.dataset.secAct==='time') editSectionTime();
-  if(b.dataset.secAct==='select'){ SECSEL={key:SECK,date:curDate,ids:[]}; renderSec() }
-});
-document.addEventListener('click',function(e){ var m=document.getElementById('secMenu'); if(m&&m.open&&!m.contains(e.target)) m.open=false });
+document.getElementById('secSelect').addEventListener('click',function(){ SECSEL={key:SECK,date:curDate,ids:[]}; renderSec() });
 function secSelEnd(){ SECSEL=null; renderSec() }
 function secSelected(){ if(!SECSEL) return []; return itemsOf(SECSEL.key).filter(function(x){ return SECSEL.ids.indexOf(x.id)>=0 }) }
 document.getElementById('secSelDone').addEventListener('click',secSelEnd);
