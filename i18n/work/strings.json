@@ -98360,5 +98360,157 @@
   "ctx": [
    "return, in activityHint"
   ]
+ },
+ {
+  "key": "meal.seychas_v",
+  "ru": "Сейчас, в {t}",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1729"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "var ch, in questionHTML"
+  ]
+ },
+ {
+  "key": "meal.eto",
+  "ru": "Это {toLowerCase}",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1730"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call ch.push(), in questionHTML"
+  ]
+ },
+ {
+  "key": "meal.segodnya_eshche_ne_nachalsya_kogda",
+  "ru": "«{esc}» — {esc2} сегодня ещё не начался. Когда ел?",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1731"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in questionHTML"
+  ]
+ },
+ {
+  "key": "meal.vcherashniy_zavtrak",
+  "ru": "Вчерашний завтрак",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1853"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop am"
+  ]
+ },
+ {
+  "key": "meal.vcherashniy_obed",
+  "ru": "Вчерашний обед",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1853"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop pm"
+  ]
+ },
+ {
+  "key": "meal.vcherashniy_uzhin",
+  "ru": "Вчерашний ужин",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:1853"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop dn"
+  ]
+ },
+ {
+  "key": "meal.segodnya_nochyu_ili_vchera_nochyu_v2",
+  "ru": "«Сегодня ночью» или «вчера ночью» без часа — 23:00 указанного дня, ночной перекус, если другой приём не назван. Под записью — «Записал на 23:00. Другое время?» и кнопки 00:00, 02:00, «Отменить». Час меняется у этой записи в том же дне.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1779"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.prosto_nochyu_bez_dnya_tozhe",
+  "ru": "Просто «ночью» без дня — тоже ночной перекус: сказано днём — вчера в 23:00; сказано ночью, до 05:00, — сейчас. «Ночью в 3» — в 03:00.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1780"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.nochyu_do_05_00_na_v2",
+  "ru": "Ночью, до 05:00, «на ужин…» без времени — вчерашний ужин. «Перенеси в ужин» ночью — тоже во вчерашний ужин. Без названного приёма ночью — перекус на это время.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1788"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.utrom_do_12_00_priem",
+  "ru": "Утром, до 12:00, приём назван без времени, а он сегодня начнётся больше чем через час («на обед…» в 8 утра), — бот спросит: «Гречка варёная» — обед сегодня ещё не начался. Когда ел? — «Сейчас», «Вчерашний обед» или «Это завтрак». Ответить можно кнопкой или словами. Днём «на ужин бутерброд» сразу идёт в ужин, без вопроса.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1789"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
  }
 ]

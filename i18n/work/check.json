@@ -1,8 +1,8 @@
 {
  "report": {
-  "strings": 5812,
-  "translated": 5983,
-  "with_issues": 119,
+  "strings": 5822,
+  "translated": 5993,
+  "with_issues": 123,
   "issue_kinds": [
    [
     "too long",
@@ -10,7 +10,7 @@
    ],
    [
     "Cyrillic left in translation",
-    54
+    66
    ],
    [
     "glossary says “Bilanz”",
@@ -634,6 +634,26 @@
    "es: Cyrillic left in translation"
   ],
   "meal.zhelaemyy_ves_mozhno_skazat_ot": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.segodnya_nochyu_ili_vchera_nochyu_v2": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.prosto_nochyu_bez_dnya_tozhe": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.nochyu_do_05_00_na_v2": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.utrom_do_12_00_priem": [
    "en: Cyrillic left in translation",
    "de: Cyrillic left in translation",
    "es: Cyrillic left in translation"

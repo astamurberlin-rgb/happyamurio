@@ -410,6 +410,56 @@
    "en": "Workout time",
    "de": "Trainingszeit",
    "es": "Tiempo de entrenamiento"
+  },
+  "meal.seychas_v": {
+   "en": "Now, at {t}",
+   "de": "Jetzt, um {t}",
+   "es": "Ahora, a las {t}"
+  },
+  "meal.eto": {
+   "en": "It's {toLowerCase}",
+   "de": "Das ist {toLowerCase}",
+   "es": "Es {toLowerCase}"
+  },
+  "meal.segodnya_eshche_ne_nachalsya_kogda": {
+   "en": "“{esc}” — {esc2} hasn't started yet today. When did you eat?",
+   "de": "„{esc}“ — {esc2} hat heute noch nicht begonnen. Wann hast du gegessen?",
+   "es": "«{esc}»: {esc2} aún no ha empezado hoy. ¿Cuándo comiste?"
+  },
+  "meal.vcherashniy_zavtrak": {
+   "en": "Yesterday's breakfast",
+   "de": "Frühstück gestern",
+   "es": "Desayuno de ayer"
+  },
+  "meal.vcherashniy_obed": {
+   "en": "Yesterday's lunch",
+   "de": "Mittagessen gestern",
+   "es": "Almuerzo de ayer"
+  },
+  "meal.vcherashniy_uzhin": {
+   "en": "Yesterday's dinner",
+   "de": "Abendessen gestern",
+   "es": "Cena de ayer"
+  },
+  "meal.segodnya_nochyu_ili_vchera_nochyu_v2": {
+   "en": "«Сегодня ночью» or «вчера ночью» with no hour means 23:00 of that day, a late-night snack, unless another meal is named. Below the entry: “Logged at 23:00. Another time?” with buttons 00:00, 02:00, “Cancel”. The hour changes for this entry on the same day.",
+   "de": "«Сегодня ночью» oder «вчера ночью» ohne Uhrzeit heißt 23:00 an diesem Tag, Nachtsnack, wenn keine andere Mahlzeit genannt ist. Unter dem Eintrag: „Um 23:00 eingetragen. Andere Uhrzeit?“ und die Tasten 00:00, 02:00, „Abbrechen“. Die Uhrzeit ändert sich bei diesem Eintrag am selben Tag.",
+   "es": "«Сегодня ночью» o «вчера ночью» sin hora es a las 23:00 de ese día, tentempié nocturno, si no se nombra otra comida. Debajo de la entrada: «Anotado a las 23:00. ¿Otra hora?» y los botones 00:00, 02:00, «Cancelar». La hora cambia en esta entrada, el mismo día."
+  },
+  "meal.prosto_nochyu_bez_dnya_tozhe": {
+   "en": "Just «ночью» with no day is also a late-night snack: said during the day — yesterday at 23:00; said at night, before 05:00 — now. «Ночью в 3» — at 03:00.",
+   "de": "Einfach «ночью» ohne Tag ist auch ein Nachtsnack: tagsüber gesagt — gestern um 23:00; nachts vor 05:00 gesagt — jetzt. «Ночью в 3» — um 03:00.",
+   "es": "Solo «ночью», sin día, también es tentempié nocturno: dicho de día, ayer a las 23:00; dicho de noche, antes de las 05:00, ahora. «Ночью в 3», a las 03:00."
+  },
+  "meal.nochyu_do_05_00_na_v2": {
+   "en": "At night, before 05:00, «на ужин…» with no time means yesterday's dinner. «Перенеси в ужин» at night also goes to yesterday's dinner. With no meal named at night — a snack at that time.",
+   "de": "Nachts vor 05:00 heißt «на ужин…» ohne Uhrzeit: Abendessen von gestern. «Перенеси в ужин» nachts geht ebenfalls ins Abendessen von gestern. Ohne genannte Mahlzeit nachts — ein Snack zu dieser Zeit.",
+   "es": "De noche, antes de las 05:00, «на ужин…» sin hora es la cena de ayer. «Перенеси в ужин» de noche también va a la cena de ayer. Sin comida nombrada, de noche: un tentempié a esa hora."
+  },
+  "meal.utrom_do_12_00_priem": {
+   "en": "In the morning, before 12:00, if a meal is named with no time and it starts more than an hour from now («на обед…» at 8 am), the bot asks: “Buckwheat, cooked” — lunch hasn't started yet today. When did you eat? — “Now”, “Yesterday's lunch” or “It's breakfast”. You can answer with a button or in words. During the day «на ужин бутерброд» goes straight to dinner, without asking.",
+   "de": "Morgens vor 12:00, wenn eine Mahlzeit ohne Uhrzeit genannt wird und sie heute erst in mehr als einer Stunde beginnt («на обед…» um 8 Uhr), fragt der Bot: „Buchweizen, gekocht“ — das Mittagessen hat heute noch nicht begonnen. Wann hast du gegessen? — „Jetzt“, „Mittagessen gestern“ oder „Das ist Frühstück“. Antworten kannst du per Taste oder mit Worten. Tagsüber geht «на ужин бутерброд» ohne Frage gleich ins Abendessen.",
+   "es": "Por la mañana, antes de las 12:00, si se nombra una comida sin hora y empieza dentro de más de una hora («на обед…» a las 8), el bot pregunta: «Trigo sarraceno cocido»: el almuerzo aún no ha empezado hoy. ¿Cuándo comiste? — «Ahora», «Almuerzo de ayer» o «Es desayuno». Puedes responder con un botón o con palabras. De día, «на ужин бутерброд» va directo a la cena, sin preguntar."
   }
  }
 }
