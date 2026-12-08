@@ -375,6 +375,11 @@
    "en": "A fictional 9-month story: workouts, walks, swimming and body measurements. For a test account only, and only into an empty log.",
    "de": "Eine erfundene Geschichte über 9 Monate: Trainings, Spaziergänge, Schwimmen und Körpermaße. Nur für ein Testkonto und nur in ein leeres Journal.",
    "es": "Una historia inventada de 9 meses: entrenamientos, paseos, natación y medidas corporales. Solo para una cuenta de prueba y solo en un registro vacío."
+  },
+  "Видео: {x} ·": {
+   "en": "Video: {x} ·",
+   "de": "Video: {x} ·",
+   "es": "Vídeo: {x} ·"
   }
  }
 }

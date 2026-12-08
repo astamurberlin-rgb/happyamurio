@@ -1,45 +1,54 @@
 {
- "about": "Перевод техники упражнений Sport v2.9 (assets/exercise-library/v2/technique.json): русская строка → en/de/es. 912 строк взяты из прошлого перевода v2.7 (api-batch/technique), 37 новых переведены 08.12.2026. Статус: не проверено (Opus → Fable → Миша), техника ждёт тренера.",
+ "about": "Перевод техники упражнений Sport v2.9 (assets/exercise-library/v2/technique.json): русская строка → en/de/es. 903 строки взяты из прошлого перевода v2.7 (api-batch/technique), 46 новых переведены (37 строк v2.9 и 9 подписей источников, которых в v2.7 не переводили) 08.12.2026. Статус: не проверено (Opus → Fable → Миша), техника ждёт тренера. Строки «организация — название» источников собраны из уже переведённых частей.",
  "version": "2.9",
  "translator": "Opus 5.5",
  "status": "unreviewed",
  "new": [
-  "Встань под рычаги: упоры на плечах или рукояти в руках, как устроен тренажёр. Стопы на площадке на ширине плеч, носки чуть наружу.",
-  "Спина прямая, взгляд вперёд, корпус напряжён.",
-  "Опускайся, отводя таз назад, колени идут по направлению носков. Пятки прижаты к площадке.",
-  "Опускайся до глубины, где спина остаётся прямой, а пятки не отрываются.",
-  "Вставай, толкаясь всей стопой. Вверху колени не выпрямляй до щелчка.",
-  "Пятки отрываются, вес уходит на носки.",
-  "Спина округляется внизу.",
-  "Рывок вверх с отбивом снизу.",
-  "Перед подходом осмотри тренажёр: рычаг ходит плавно, ничего не шатается, не скрипит и не болтается, крепёж на месте. Если что-то сломано или повреждено — не занимайся на нём.",
-  "После дождя сиденье, упоры и рукояти скользкие: вытри их или подожди. На солнце металл может сильно нагреться, в холод — обжечь холодом: возьми перчатки.",
-  "Сиденье на уличных тренажёрах обычно не регулируется. Если тренажёр не подходит по росту и сустав работает в неудобном положении, сократи амплитуду или выбери другое упражнение.",
-  "Перед подходом поставь нагрузку: груз — на нужный номер шкалы (ближе к оси рычага — легче), диски — до упора и с фиксатором, если он есть. Начинай с самой лёгкой ступени.",
-  "Не бросай рычаг в нижней точке: он должен мягко дойти до упора. Следи, чтобы рядом с ходом рычага не было детей и других людей.",
-  "Перед тренировкой разогрейся: быстрая ходьба, лёгкий бег или разминка суставов.",
-  "Спина и таз прижаты к спинке и сиденью.",
-  "Выжимай платформу, толкая всей стопой.",
+  "Balance exercises (пересмотр 07.11.2023)",
+  "Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения",
+  "Flexibility exercises (пересмотр 20.11.2023)",
+  "IPF (Международная федерация пауэрлифтинга)",
+  "Krafttraining (основы силовой тренировки)",
+  "Strength exercises (пересмотр 28.02.2024)",
+  "Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)",
+  "Stretching exercises (пересмотр 26.04.2011)",
   "Возвращай подконтрольно примерно до прямого угла в коленях.",
-  "Таз отрывается от сиденья в нижней точке.",
-  "Спина прижата к спинке, стопы на земле или на упоре.",
-  "Рукояти примерно на уровне середины груди; если сиденье не регулируется, сядь так, чтобы локти не уходили за линию корпуса.",
-  "Выжимай рукояти вперёд, не выпрямляя локти до упора.",
   "Возвращай подконтрольно, не давая рычагу удариться об упор.",
-  "Спина отрывается от спинки на усилии.",
-  "Пять точек опоры: затылок, плечи с верхом спины и ягодицы на скамье, обе стопы на земле. Все пять сохраняются весь подход.",
-  "Ляг так, чтобы рукояти были над серединой груди. Хват чуть шире плеч.",
-  "Выжимай рукояти вверх до почти прямых рук, локти не замыкай.",
-  "Опускай медленно, пока рукояти не окажутся чуть выше груди. Рычаг не должен падать на упор.",
-  "Лёг не там: рукояти идут к шее или к животу.",
-  "Рывок вверх из нижней точки.",
-  "Локти разведены строго в стороны.",
-  "Сядь лицом к тренажёру, бёдра под упорами, если они есть, стопы на земле.",
   "Возьмись за рукояти над головой, руки прямые, корпус слегка отклонён назад.",
+  "Вставай, толкаясь всей стопой. Вверху колени не выпрямляй до щелчка.",
+  "Встань под рычаги: упоры на плечах или рукояти в руках, как устроен тренажёр. Стопы на площадке на ширине плеч, носки чуть наружу.",
+  "Выжимай платформу, толкая всей стопой.",
+  "Выжимай рукояти вверх до почти прямых рук, локти не замыкай.",
+  "Выжимай рукояти вперёд, не выпрямляя локти до упора.",
+  "Корпус вертикально, спина прямая, руки вытянуты к рукоятям.",
+  "Локти разведены строго в стороны.",
+  "Ляг так, чтобы рукояти были над серединой груди. Хват чуть шире плеч.",
+  "Лёг не там: рукояти идут к шее или к животу.",
+  "Не бросай рычаг в нижней точке: он должен мягко дойти до упора. Следи, чтобы рядом с ходом рычага не было детей и других людей.",
+  "Опускай медленно, пока рукояти не окажутся чуть выше груди. Рычаг не должен падать на упор.",
+  "Опускайся до глубины, где спина остаётся прямой, а пятки не отрываются.",
+  "Опускайся, отводя таз назад, колени идут по направлению носков. Пятки прижаты к площадке.",
   "Опусти плечи вниз и тяни рукояти к верху груди, локти идут вниз и назад.",
   "Отпускай рукояти вверх до прямых рук подконтрольно.",
+  "Перед подходом осмотри тренажёр: рычаг ходит плавно, ничего не шатается, не скрипит и не болтается, крепёж на месте. Если что-то сломано или повреждено — не занимайся на нём.",
+  "Перед подходом поставь нагрузку: груз — на нужный номер шкалы (ближе к оси рычага — легче), диски — до упора и с фиксатором, если он есть. Начинай с самой лёгкой ступени.",
+  "Перед тренировкой разогрейся: быстрая ходьба, лёгкий бег или разминка суставов.",
+  "После дождя сиденье, упоры и рукояти скользкие: вытри их или подожди. На солнце металл может сильно нагреться, в холод — обжечь холодом: возьми перчатки.",
+  "Пятки отрываются, вес уходит на носки.",
+  "Пять точек опоры: затылок, плечи с верхом спины и ягодицы на скамье, обе стопы на земле. Все пять сохраняются весь подход.",
+  "Рукояти примерно на уровне середины груди; если сиденье не регулируется, сядь так, чтобы локти не уходили за линию корпуса.",
+  "Рывок вверх из нижней точки.",
+  "Рывок вверх с отбивом снизу.",
   "Рывок вниз и бросок рычага вверх.",
-  "Корпус вертикально, спина прямая, руки вытянуты к рукоятям.",
+  "Сиденье на уличных тренажёрах обычно не регулируется. Если тренажёр не подходит по росту и сустав работает в неудобном положении, сократи амплитуду или выбери другое упражнение.",
+  "Спина и таз прижаты к спинке и сиденью.",
+  "Спина округляется внизу.",
+  "Спина отрывается от спинки на усилии.",
+  "Спина прижата к спинке, стопы на земле или на упоре.",
+  "Спина прямая, взгляд вперёд, корпус напряжён.",
+  "Сядь лицом к тренажёру, бёдра под упорами, если они есть, стопы на земле.",
+  "Таз отрывается от сиденья в нижней точке.",
+  "Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3",
   "Тяни рукояти к поясу, сводя лопатки, локти идут назад вдоль корпуса."
  ],
  "strings": {
@@ -4744,49 +4753,89 @@
    "es": "Tira de las asas hacia la cintura juntando las escápulas, con los codos hacia atrás junto al tronco."
   },
   "Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения": {
-   "en": "Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения",
-   "de": "Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения",
-   "es": "Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения"
+   "en": "Basics of Strength and Conditioning Manual: grips, breathing, spotting, exercises",
+   "de": "Basics of Strength and Conditioning Manual: Griffe, Atmung, Sicherung, Übungen",
+   "es": "Basics of Strength and Conditioning Manual: agarres, respiración, asistencia, ejercicios"
   },
   "IPF (Международная федерация пауэрлифтинга)": {
-   "en": "IPF (Международная федерация пауэрлифтинга)",
-   "de": "IPF (Международная федерация пауэрлифтинга)",
-   "es": "IPF (Международная федерация пауэрлифтинга)"
+   "en": "IPF (International Powerlifting Federation)",
+   "de": "IPF (Internationaler Kraftdreikampfverband)",
+   "es": "IPF (Federación Internacional de Powerlifting)"
   },
   "Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3": {
-   "en": "Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3",
-   "de": "Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3",
-   "es": "Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3"
+   "en": "IPF Technical Rules, in force from 01.03.2026, sections 4.1–4.3",
+   "de": "IPF Technische Regeln, gültig ab 01.03.2026, Abschnitte 4.1–4.3",
+   "es": "Reglamento técnico de la IPF, vigente desde el 01.03.2026, apartados 4.1–4.3"
   },
   "Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)": {
-   "en": "Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)",
-   "de": "Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)",
-   "es": "Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)"
+   "en": "Strength training exercises (home dumbbell programme, 2008, revised 2011)",
+   "de": "Strength training exercises (Heimprogramm mit Kurzhanteln, 2008, überarbeitet 2011)",
+   "es": "Strength training exercises (programa en casa con mancuernas, 2008, revisado en 2011)"
   },
   "Krafttraining (основы силовой тренировки)": {
-   "en": "Krafttraining (основы силовой тренировки)",
-   "de": "Krafttraining (основы силовой тренировки)",
-   "es": "Krafttraining (основы силовой тренировки)"
+   "en": "Krafttraining (strength training basics)",
+   "de": "Krafttraining (Grundlagen)",
+   "es": "Krafttraining (bases del entrenamiento de fuerza)"
   },
   "Strength exercises (пересмотр 28.02.2024)": {
-   "en": "Strength exercises (пересмотр 28.02.2024)",
-   "de": "Strength exercises (пересмотр 28.02.2024)",
-   "es": "Strength exercises (пересмотр 28.02.2024)"
+   "en": "Strength exercises (revised 28.02.2024)",
+   "de": "Strength exercises (überarbeitet 28.02.2024)",
+   "es": "Strength exercises (revisado el 28.02.2024)"
   },
   "Flexibility exercises (пересмотр 20.11.2023)": {
-   "en": "Flexibility exercises (пересмотр 20.11.2023)",
-   "de": "Flexibility exercises (пересмотр 20.11.2023)",
-   "es": "Flexibility exercises (пересмотр 20.11.2023)"
+   "en": "Flexibility exercises (revised 20.11.2023)",
+   "de": "Flexibility exercises (überarbeitet 20.11.2023)",
+   "es": "Flexibility exercises (revisado el 20.11.2023)"
   },
   "Balance exercises (пересмотр 07.11.2023)": {
-   "en": "Balance exercises (пересмотр 07.11.2023)",
-   "de": "Balance exercises (пересмотр 07.11.2023)",
-   "es": "Balance exercises (пересмотр 07.11.2023)"
+   "en": "Balance exercises (revised 07.11.2023)",
+   "de": "Balance exercises (überarbeitet 07.11.2023)",
+   "es": "Balance exercises (revisado el 07.11.2023)"
   },
   "Stretching exercises (пересмотр 26.04.2011)": {
-   "en": "Stretching exercises (пересмотр 26.04.2011)",
-   "de": "Stretching exercises (пересмотр 26.04.2011)",
-   "es": "Stretching exercises (пересмотр 26.04.2011)"
+   "en": "Stretching exercises (revised 26.04.2011)",
+   "de": "Stretching exercises (überarbeitet 26.04.2011)",
+   "es": "Stretching exercises (revisado el 26.04.2011)"
+  },
+  "NSCA — Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения": {
+   "en": "NSCA — Basics of Strength and Conditioning Manual: grips, breathing, spotting, exercises",
+   "de": "NSCA — Basics of Strength and Conditioning Manual: Griffe, Atmung, Sicherung, Übungen",
+   "es": "NSCA — Basics of Strength and Conditioning Manual: agarres, respiración, asistencia, ejercicios"
+  },
+  "IPF (Международная федерация пауэрлифтинга) — Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3": {
+   "en": "IPF (International Powerlifting Federation) — IPF Technical Rules, in force from 01.03.2026, sections 4.1–4.3",
+   "de": "IPF (Internationaler Kraftdreikampfverband) — IPF Technische Regeln, gültig ab 01.03.2026, Abschnitte 4.1–4.3",
+   "es": "IPF (Federación Internacional de Powerlifting) — Reglamento técnico de la IPF, vigente desde el 01.03.2026, apartados 4.1–4.3"
+  },
+  "Harvard Health Publishing — Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)": {
+   "en": "Harvard Health Publishing — Strength training exercises (home dumbbell programme, 2008, revised 2011)",
+   "de": "Harvard Health Publishing — Strength training exercises (Heimprogramm mit Kurzhanteln, 2008, überarbeitet 2011)",
+   "es": "Harvard Health Publishing — Strength training exercises (programa en casa con mancuernas, 2008, revisado en 2011)"
+  },
+  "Techniker Krankenkasse — Krafttraining (основы силовой тренировки)": {
+   "en": "Techniker Krankenkasse — Krafttraining (strength training basics)",
+   "de": "Techniker Krankenkasse — Krafttraining (Grundlagen)",
+   "es": "Techniker Krankenkasse — Krafttraining (bases del entrenamiento de fuerza)"
+  },
+  "NHS — Strength exercises (пересмотр 28.02.2024)": {
+   "en": "NHS — Strength exercises (revised 28.02.2024)",
+   "de": "NHS — Strength exercises (überarbeitet 28.02.2024)",
+   "es": "NHS — Strength exercises (revisado el 28.02.2024)"
+  },
+  "NHS — Flexibility exercises (пересмотр 20.11.2023)": {
+   "en": "NHS — Flexibility exercises (revised 20.11.2023)",
+   "de": "NHS — Flexibility exercises (überarbeitet 20.11.2023)",
+   "es": "NHS — Flexibility exercises (revisado el 20.11.2023)"
+  },
+  "NHS — Balance exercises (пересмотр 07.11.2023)": {
+   "en": "NHS — Balance exercises (revised 07.11.2023)",
+   "de": "NHS — Balance exercises (überarbeitet 07.11.2023)",
+   "es": "NHS — Balance exercises (revisado el 07.11.2023)"
+  },
+  "Harvard Health Publishing — Stretching exercises (пересмотр 26.04.2011)": {
+   "en": "Harvard Health Publishing — Stretching exercises (revised 26.04.2011)",
+   "de": "Harvard Health Publishing — Stretching exercises (überarbeitet 26.04.2011)",
+   "es": "Harvard Health Publishing — Stretching exercises (revisado el 26.04.2011)"
   }
  }
 }
