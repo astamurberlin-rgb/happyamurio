@@ -125,6 +125,7 @@ with sync_playwright() as p:
         # Ответ о весе проверяется с неизвестной мерой; остальные сценарии сохраняют прежнюю среду.
         own_units = page.evaluate("()=>JSON.stringify(DB.units||{})") if s.get("fresh_units") else None
         if own_units is not None: page.evaluate("()=>{DB.units={};rebuildLib();return true}")
+        if s.get("setup"): page.evaluate(s["setup"])
         if s.get("fav"): page.evaluate(FAV, s["fav"])
         if s.get("chip"): page.evaluate(CHIP, s["chip"])
         html, asked = "", False
@@ -144,6 +145,8 @@ with sync_playwright() as p:
         if s.get("rendered_reply"):
             html = page.evaluate("(h)=>MealBot.renderGroups(D,h)", html)
         verdict, why = judge(s, recs, asked, html)
+        if s.get("want_state") and not page.evaluate(s["want_state"]):
+            verdict, why = "ошибка", "состояние приложения не совпало"
         if before_question is not None and (before_question != recs or r.get("pend") or r.get("ask")):
             verdict, why = "ошибка", "вопрос изменил дневник или открыл черновик"
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})

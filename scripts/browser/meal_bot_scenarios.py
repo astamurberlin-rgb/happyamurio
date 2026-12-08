@@ -5366,3 +5366,49 @@ S += [
     dict(id='Дп-нет-приписки-творог', clock=D, mode='rec', msgs=['съел творог 200 г сколько в нём белка'], want=[('Творог 5%', 200, {'q': 200})], reply='белок', exclude_reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
     dict(id='Дп-нет-приписки-рядом', clock=D, mode='none', msgs=['сколько калорий в груше 145 г'], want=[], reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
 ]
+
+# --- Codex, чат 1: мои данные ---
+# В отдельном проверочном аккаунте сбрасываем замеры перед диалогом.
+EMPTY_BODY = """async()=>{const d=MealData.store.shared('sport','body');
+    const changes=d.all().map(r=>({id:r.id,deleted:true})); if(changes.length)await d.putMany(changes)}"""
+YESTERDAY_WEIGHT = """()=>{const list=HappyMeasurements.read(MealData.store.shared('sport','body').all()).list;
+    return list.length===1 && list[0].date==='2026-11-12' && list[0].values.weight===69}"""
+S += [
+    dict(id='Кс1-214-мое', clock=D, mode='none', want=[], msgs=['вчера обхват шеи 38 см','какая шея была вчера?'], reply='12.11: 38 см', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-214-мое-рядом', clock=D, mode='none', want=[], msgs=['шея 38'], reply='замер тела или еда', fresh_catalog=True),
+    dict(id='Кс1-238-мое', clock=D, mode='none', want=[], msgs=['обхват под грудью 87 см','сколько под грудью по последнему замеру?'], reply='87 см (13.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-238-мое-рядом', clock=D, mode='none', want=[], msgs=['вес 70 кг','какой у меня последний вес'], reply='70 кг (13.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-весил', clock=D, mode='none', want=[], msgs=['вчера вес 71 кг','вес 70 кг','сколько я весил вчера'], reply='12.11: 71 кг', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-весил-рядом', clock=D, mode='none', want=[], msgs=['сколько весит банан'], reply='118 г', read_only=True, fresh_catalog=True),
+    dict(id='Кс1-247-мое', clock=D, mode='none', want=[], msgs=['мои замеры за последний месяц','а что с обхватом шеи?'], reply='Замеров шеи пока нет', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-247-мое-рядом', clock=D, mode='none', want=[], msgs=['мои замеры за последний месяц'], reply='Замеров пока нет', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-248-мое', clock=D, mode='none', want=[], msgs=['мои замеры за последний месяц','а шея?'], reply='Замеров шеи пока нет', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-248-мое-рядом', clock=D, mode='none', want=[], msgs=['покажи мои замеры','а свиная шея?'], reply='Пока так не умею', setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-а-вес', clock=D, mode='none', want=[], msgs=['мои замеры за последний месяц','а шея?','а вес?'], reply='Замеров веса пока нет', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс6-04-мое', clock=D, mode='none', want=[], msgs=['бёдра всё-таки 98 см'], reply='бёдра 98 см', want_state="()=>HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.some(x=>x.date==='2026-11-13'&&x.values.hips===98)", setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-отменить-замер', clock=D, mode='rec', want=[('Груша',127,{'q':127,'sec':'am'})], msgs=['на завтрак груша 127 г','измерила талию 83 см','отмени'], reply='Отменил', want_state="()=>!HappyMeasurements.read(MealData.store.shared('sport','body').all()).list.length", setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-прошлый-после-замера', clock=D, mode='none', want=[], msgs=['вчера талия 81 см','сегодня талия 83 см','а какой у меня был предыдущий?'], reply='81 см (12.11)', setup=EMPTY_BODY, read_only=True, fresh_catalog=True),
+    dict(id='Кс-мое-день-при-черновике', clock=D, mode='none', want=[], msgs=['в среду морковь 65 г','что я ел в четверг','а в среду?'], reply='За среду ничего не записано', want_state="()=>D.bot.ask?.kind==='meal'&&D.bot.pend.length===1", fresh_catalog=True),
+    dict(id='Кс6-04-мое-рядом', clock=D, mode='none', want=[], msgs=['обхват бёдер 98 см'], reply='98 см', setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-весы-половина', clock=D, mode='none', want=[], msgs=['я на весах сейчас 78 с половиной килограммов','какой у меня последний вес'], reply='78,5 кг (13.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-сторона-в-прошлый-раз', clock=D, mode='none', want=[], msgs=['вчера левое бедро 51 см','вчера правое бедро 55,5 см','правое бедро 54,5 см','а сколько было в прошлый раз по замеру правого бедра?'], reply='55,5 см (12.11)', setup=EMPTY_BODY, read_only=True, fresh_catalog=True),
+    dict(id='Кс-мое-сторона-на-дату', clock=D, mode='none', want=[], msgs=['позавчера левое бедро 51 см','позавчера правое бедро 55,5 см','покажи замер правого бедра на 11 ноября'], reply='11.11: 55,5 см', setup=EMPTY_BODY, read_only=True, fresh_catalog=True),
+    dict(id='Кс-мое-сторона-рядом', clock=D, mode='none', want=[], msgs=['бёдра 98 см','покажи последний замер бёдер'], reply='98 см (13.11)', setup=EMPTY_BODY, read_only=True, fresh_catalog=True),
+    dict(id='Кс-мое-когда-измерял-рядом', clock=D, mode='none', want=[], msgs=['вчера талия 85 см бёдра 94 см','покажи последние замеры талии','а бёдра когда измерял?'], reply='94 см (12.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-сохранить-меру-рядом', clock=D, mode='none', want=[], msgs=['вес 70 кг','талия 82','какой у меня последний вес','а по талии?'], reply='82 см (13.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-сохранить-день', clock=D, mode='none', want=[], msgs=['вчера вес 71 кг','вчера талия 85','талия 82','какой вес был вчера?','а талия?'], reply='12.11: 85 см', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс-мое-сохранить-меру', clock=D, mode='none', want=[], msgs=['вчера вес 71 кг','вес 70 кг','сколько я весил вчера','а сегодня?'], reply='13.11: 70 кг', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-215-мое', clock=D, mode='none', want=[], msgs=['талия 82, грудь 100','покажи мои замеры тела целиком'], reply='грудь 100 см талия 82 см', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-215-мое-рядом', clock=D, mode='none', want=[], msgs=['талия 82','как изменилась талия'], reply='хотя бы два замера', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-21-мое', clock=D, mode='none', want=[], msgs=['я на весах 78,5 кг','какой у меня последний вес'], reply='78,5 кг (13.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-21-мое-рядом', clock=D, mode='rec', want=[('Банан',100,{'q':100})], msgs=['вес 70 кг банан 100 г'], reply='вес 70 кг', setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-301-мое', clock=D, mode='none', want=[], msgs=['вчера мой вес был 69 кг и где история веса'], reply='Вес и замеры', want_state=YESTERDAY_WEIGHT, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-301-мое-рядом', clock=D, mode='none', want=[], msgs=['какой вес у яблока'], reply='182 г', read_only=True, fresh_catalog=True),
+    dict(id='Кс1-302-мое', clock=D, mode='none', want=[], msgs=['вчера мой вес был 69 кг','где история веса'], reply='«Журнал» → «Замеры тела»', want_state=YESTERDAY_WEIGHT, read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
+    dict(id='Кс1-302-мое-рядом', clock=D, mode='none', want=[], msgs=['мой вес 80'], reply='Какая цель', want_state="()=>D.bot.steps?.id==='goals'", fresh_catalog=True),
+    dict(id='Кс-мое-вопрос-в-мастере', clock=D, mode='none', want=[], msgs=['мой вес 80','где история веса'], reply='Открыть замеры', want_state="()=>D.bot.steps?.id==='goals'", fresh_catalog=True),
+    dict(id='Кс-мое-вопрос-в-мастере-рядом', clock=D, mode='none', want=[], msgs=['сколько я съел вчера'], reply='За вчера ничего не записано', fresh_catalog=True),
+    dict(id='Кс1-223-мое', clock=D, mode='none', want=[], msgs=['что я ел в четверг','а в среду?'], reply='За среду ничего не записано', read_only=True, fresh_catalog=True),
+    dict(id='Кс-мое-день-недели-с-едой', clock=D, mode='rec', want=[('Морковь',65,{'q':65,'date':'2026-11-11'})], msgs=['в среду на обед морковь 65 г','что я ел в четверг','а в среду?'], reply='Морковь', read_only=True, fresh_catalog=True),
+    dict(id='Кс1-223-мое-рядом', clock=D, mode='none', want=[], msgs=['сколько калорий за сегодня','а вчера?'], reply='Я помогаю только с едой', fresh_catalog=True),
+]
