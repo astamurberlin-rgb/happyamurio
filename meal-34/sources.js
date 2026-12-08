@@ -59,5 +59,18 @@ function compare(a,b,q){
  var match=score(b)-score(a);if(match)return match;
  var order={OWN:-1,BLS:0,USDA:1,MEXT:2,KFCT:2,HM:3,DESSERT:3,PRESERVE:3};return (order[sourceOf(a)]??4)-(order[sourceOf(b)]??4);
 }
-root.MealSources={compare:compare,catalog:catalog,preferences:preferences,enabled:enabled,sourceOf:sourceOf,available:available,codeEnabled:codeEnabled,setEnabled:setEnabled,paid:paid,purchased:purchased};
+function preferFoundation(sorted){
+ if(!root.MealUSDA)return sorted;
+ var positions=new Map(sorted.map(function(food,i){return [food.id,i]}));
+ sorted.forEach(function(food,i){
+  if(food.catalogDataset!=='foundation')return;
+  var match=root.MealUSDA.srMatch(food.id),prior=match&&positions.get(match.sr);
+  if(typeof prior==='number'&&prior<i){
+   sorted[i]=sorted[prior];
+   sorted[prior]=food;
+  }
+ });
+ return sorted;
+}
+root.MealSources={compare:compare,preferFoundation:preferFoundation,catalog:catalog,preferences:preferences,enabled:enabled,sourceOf:sourceOf,available:available,codeEnabled:codeEnabled,setEnabled:setEnabled,paid:paid,purchased:purchased};
 })(typeof window!=='undefined'?window:globalThis);

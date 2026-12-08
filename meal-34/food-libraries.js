@@ -11,7 +11,9 @@ const manifestURL='https://raw.githubusercontent.com/astamurberlin-rgb/happyamur
 const sourceURL=/^https:\/\/raw\.githubusercontent\.com\/astamurberlin-rgb\/happyamurio\/[a-f0-9]{40}\/data\/[a-z0-9.-]+$/;
 const STORE='happy-meal-libraries-v1',INDEX=manifestURL+'?happy-saved=1',LOCK='happy-meal-libraries';
 /* каталог в настройках → его библиотеки */
-const CATALOGS={BLS:['bls'],USDA:['usda'],MEXT:['mext'],KFCT:['kfct'],HM:['kav','uzbek','home'],DESSERT:['desserts2'],PRESERVE:['sweet-preserves'],SUPP:['supplements']};   // Meal 29: каталог БАДов
+const CATALOGS={BLS:['bls'],USDA:['usda','usdaf'],MEXT:['mext'],KFCT:['kfct'],HM:['kav','uzbek','home'],DESSERT:['desserts2'],PRESERVE:['sweet-preserves'],SUPP:['supplements']};   // Meal 29: каталог БАДов
+const OPTIONAL=['home','usdaf'];
+function included(id,libraries){return !OPTIONAL.includes(id)||Object.prototype.hasOwnProperty.call(libraries,id)}
 /* Не заменяем прежние записи: их читают старые Meal. sweet-preserves2 — новые нутриенты; uzbek2, home2, desserts3 (05.12.2026) —
    суммы известных ингредиентов (пометка partial — в данных, на экране её нет): новые числа приходят вместе с выпуском Meal, а не раньше. Новой записи нет — читаем прежнюю. */
 const PRESERVE='sweet-preserves',PRESERVE_NEXT='sweet-preserves2';
@@ -125,6 +127,7 @@ async function status(catalog,live){
  const ids=librariesOf(catalog);if(!ids.length||!available())return {state:'none',size:0,downloadable:!!ids.length&&available()};
  const saved=(await readIndex()).libraries;let size=0,all=true,outdated=false;
  for(const id of ids){
+  if(id==='usdaf'&&!included(id,live?live.libraries:saved))continue;
   const next=edition(id,live?live.libraries:saved),e=saved[next]||saved[id];
   if(!e){if(!(id==='home'&&live&&!live.libraries[id]))all=false;continue}
   size+=e.stored||0;
@@ -146,7 +149,7 @@ async function readBody(response,expected,onBytes,signal){
 async function download(catalog,onProgress,signal){
  const ids=librariesOf(catalog);if(!ids.length)throw Error('Этот каталог уже на устройстве');
  if(!available())throw Error('Это устройство не даёт сохранять каталоги');
- const m=await liveManifest(),entries=ids.filter(id=>id!=='home'||m.libraries[id]).map(id=>edition(id,m.libraries)).map(id=>[id,m.libraries[id]]);   // «Домашние блюда» (23.11.2026): пока их нет в описании каталогов — каталог Happy Meal скачивается без них
+ const m=await liveManifest(),entries=ids.filter(id=>included(id,m.libraries)).map(id=>edition(id,m.libraries)).map(id=>[id,m.libraries[id]]);
  if(entries.some(([,e])=>!validEntry(e)))throw Error('Библиотека повреждена. Загрузи её снова.');
  const weight=entries.reduce((s,[,e])=>s+e.bytes,0),share={};
  const tell=()=>{if(onProgress)onProgress(entries.reduce((s,[id,e])=>s+e.bytes*(share[id]||0),0)/weight)};

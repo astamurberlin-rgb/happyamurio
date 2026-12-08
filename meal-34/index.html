@@ -4683,7 +4683,11 @@ function onGrams(ev){
 /* поиск в библиотеке: заменить строку или добавить своё */
 function searchLib(q){
   var extra=typeof MealCatalog!=='undefined'?MealCatalog.search(q,LIST):[];
-  function combined(rest){var seen=new Set();return extra.concat(rest).filter(function(f){if(seen.has(f.id))return false;seen.add(f.id);return true}).sort(function(a,b){return typeof MealSources==='undefined'?0:MealSources.compare(a,b,q)})}
+  function combined(rest){
+    var seen=new Set(),result=extra.concat(rest).filter(function(f){if(seen.has(f.id))return false;seen.add(f.id);return true});
+    if(typeof MealSources==='undefined')return result;
+    return MealSources.preferFoundation(result.sort(function(a,b){return MealSources.compare(a,b,q)}));
+  }
   q=norm(q||'').trim();
   var mine=LIST.filter(function(f){ return f.src==='Мои' });
   if(!q) return mine.concat(LIST.filter(function(f){ return f.src!=='Мои' })).slice(0,12);
