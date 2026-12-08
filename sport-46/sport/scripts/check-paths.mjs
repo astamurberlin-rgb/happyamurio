@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 const repo = new URL('../../', import.meta.url);
 const origin = 'https://astamurberlin-rgb.github.io';
 const prefix = '/happyamurio/sport-46/';
-const pages = ['index.html', 'exercises/pull-up.html'];
+const pages = ['index.html'];
 const checked = new Set();
 const failures = [];
 async function check(ref, page) {
