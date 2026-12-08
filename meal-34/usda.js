@@ -134,6 +134,15 @@ function carbHTML(f,grams){
  return v==null?'':'<section class="happy-card"><h3>Углеводы с клетчаткой</h3><p><strong>'+new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(v)+' г</strong></p></section>';
 }
 function infoHTML(f){var info=f.sourceInfo||{},names=f.names||{},url=info.url,first=String(f.sourceNotes||'На 100 г съедобной части.').match(/^[^.]*\./);return '<section class="happy-card mc-catalog-info"><span class="mc-source-tag">USDA · США</span>'+(names.ru&&names.en&&names.en!==f.n?'<dl class="mc-names"><div><dt>Оригинал</dt><dd lang="en">'+esc(names.en)+'</dd></div></dl>':'')+'<p class="happy-note">'+esc(first?first[0]:'На 100 г съедобной части.')+'</p>'+(/^https:\/\/fdc\.nal\.usda\.gov\//.test(url||'')?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Запись USDA ↗</a>':'')+'</section>'}
-root.MealUSDA={unitLabel:unitLabel,unitWord:unitWord,amountText:amountText,setUnits:setUnits,units:function(){return UNITS},carbHTML:carbHTML,legacyReplacement:function(id){return data&&data.legacySearchReplacements&&data.legacySearchReplacements[id]||null},srMatch:function(id){return foundation&&foundation.srLegacyMatches&&foundation.srLegacyMatches[id]||null},ingest:ingest,ingestFoundation:ingestFoundation,append:append,load:load,settingsHTML:settingsHTML,infoHTML:infoHTML,count:function(){return records.length},status:function(){return state}};
+function legacyReplacement(id){
+ var legacy=data&&data.legacySearchReplacements, newer=foundation&&foundation.legacySearchReplacements;
+ return legacy&&legacy[id]||newer&&newer[id]||null;
+}
+function srMatch(id){
+ var match=foundation&&foundation.srLegacyMatches&&foundation.srLegacyMatches[id];
+ var replacements=foundation&&foundation.legacySearchReplacements;
+ return match&&(!replacements||replacements[match.sr]===id)?match:null;
+}
+root.MealUSDA={unitLabel:unitLabel,unitWord:unitWord,amountText:amountText,setUnits:setUnits,units:function(){return UNITS},carbHTML:carbHTML,legacyReplacement:legacyReplacement,srMatch:srMatch,ingest:ingest,ingestFoundation:ingestFoundation,append:append,load:load,settingsHTML:settingsHTML,infoHTML:infoHTML,count:function(){return records.length},status:function(){return state}};
 if(root.document)root.document.addEventListener('click',function(ev){if(ev.target.closest('[data-usda-retry]'))load(true)});
 })(typeof window!=='undefined'?window:globalThis);
