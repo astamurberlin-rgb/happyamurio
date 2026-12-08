@@ -1728,7 +1728,7 @@ var MealBot=(function(){
     if(l.ask==='early'){ var eg=S.pend.filter(function(x){ return x.grp&&x.grp===q.grp&&x.line.ask==='early' }), cur=secFor(q.date,q.t,null), mt=sec(q.sec);
       var ch=[['early:'+id+':now','Сейчас, в '+q.t]]; if(EARLY_YDAY[q.sec]) ch.push(['early:'+id+':yday',EARLY_YDAY[q.sec]]);
       if(cur&&cur!==q.sec&&sec(cur)) ch.push(['early:'+id+':'+cur,'Это '+sec(cur).t.toLowerCase()]);
-      return p(esc(cap((eg.length?eg:[q]).map(function(x){ return foodName(x.line) }).join(', ')))+': '+esc(mt?mt.t:'')+' сегодня ещё не начался. Когда ел?')+chips(ch) }
+      return p('«'+esc(cap((eg.length?eg:[q]).map(function(x){ return foodName(x.line) }).join(', ')))+'» — '+esc(mt?mt.t.toLowerCase():'приём')+' сегодня ещё не начался. Когда ел?')+chips(ch) }
     if(l.ask==='meal'){ var grp=S.pend.filter(function(x){ return x.grp&&x.grp===q.grp&&x.line.ask==='meal' }).map(function(x){ return foodName(x.line) });
       return p(esc(cap(grp.join(', ')||foodName(l)))+' за '+esc(q.date.slice(8,10)+'.'+q.date.slice(5,7))+' — в какой приём?')+chips(['am','pm','dn','sn'].filter(function(k){ return sec(k) }).map(function(k){ return ['meal:'+id+':'+k,sec(k).t] })) }
     if(l.ask==='name'){
