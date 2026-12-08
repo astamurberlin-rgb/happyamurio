@@ -23146,5 +23146,105 @@
 "sport.po_date": {
 "status": "ai",
 "ru_sha": "9fb930e47bec"
+},
+"meal.vozrast_beru_iz_daty_rozhdeniya": {
+"status": "ai",
+"ru_sha": "039a595ac70e"
+},
+"meal.mogu_sokhranit_v_profil_ili": {
+"status": "ai",
+"ru_sha": "a5a5519b988d"
+},
+"meal.rost_sm": {
+"status": "ai",
+"ru_sha": "6274d87b82c1"
+},
+"meal.pol_v2": {
+"status": "ai",
+"ru_sha": "36e0ef276c0b"
+},
+"meal.muzhskoy": {
+"status": "ai",
+"ru_sha": "503e2dabea55"
+},
+"meal.zhenskiy": {
+"status": "ai",
+"ru_sha": "7120e5a60748"
+},
+"meal.data_rozhdeniya_v2": {
+"status": "ai",
+"ru_sha": "28e60f7155cc"
+},
+"meal.tolko_sokhranit_v_profil": {
+"status": "ai",
+"ru_sha": "a86ff4058230"
+},
+"meal.ne_pokhozhe_na_ves_skazhi_2_v2": {
+"status": "ai",
+"ru_sha": "8abe3ab01a8f"
+},
+"meal.chtoby_sokhranit_voydi_v_akkaunt_v2": {
+"status": "ai",
+"ru_sha": "c03be0b46fba"
+},
+"meal.sokhranil_v_profil": {
+"status": "ai",
+"ru_sha": "fb85fb4bd2d8"
+},
+"meal.rost_sm_2": {
+"status": "ai",
+"ru_sha": "3ef1f00d3743"
+},
+"meal.data_rozhdeniya_4": {
+"status": "ai",
+"ru_sha": "1e78cc052c31"
+},
+"meal.pol_3": {
+"status": "ai",
+"ru_sha": "a09c1f68e3fa"
+},
+"meal.privet_u_tebya_eshche_ne": {
+"status": "ai",
+"ru_sha": "2677d9af43de"
+},
+"meal.davay_nastroim": {
+"status": "ai",
+"ru_sha": "38a0a2634feb"
+},
+"meal.happy_meal_obzor_v2": {
+"status": "ai",
+"ru_sha": "3ab674d908ad"
+},
+"meal.kakaya_u_menya_tsel_skolko_v2": {
+"status": "ai",
+"ru_sha": "3875a25fefa7"
+},
+"meal.pokazhi_nastroyki_otkroy_dnevnik_otkroyu": {
+"status": "ai",
+"ru_sha": "54a2ae55ba32"
+},
+"meal.postav_1800_kaloriy_norma_2000_v2": {
+"status": "ai",
+"ru_sha": "295aae03d785"
+},
+"meal.poka_tsel_ne_nastroena_pustoy": {
+"status": "ai",
+"ru_sha": "d1640d14e961"
+},
+"meal.ya_veshu_80_kg_bot_v2": {
+"status": "ai",
+"ru_sha": "7d0915d0fa9e"
+},
+"meal.zhelaemyy_ves_mozhno_skazat_ot": {
+"status": "ai",
+"ru_sha": "583f7840166a"
+},
+"sport.vremya_i_distantsiya": {
+"status": "ai",
+"ru_sha": "4f3c540deb0c"
+},
+"sport.vremya_trenirovki": {
+"status": "ai",
+"ru_sha": "d992981f8b0c"
 }
 }

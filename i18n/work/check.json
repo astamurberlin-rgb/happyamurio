@@ -1,8 +1,8 @@
 {
  "report": {
-  "strings": 5787,
-  "translated": 5958,
-  "with_issues": 113,
+  "strings": 5812,
+  "translated": 5983,
+  "with_issues": 119,
   "issue_kinds": [
    [
     "too long",
@@ -10,7 +10,7 @@
    ],
    [
     "Cyrillic left in translation",
-    36
+    54
    ],
    [
     "glossary says “Bilanz”",
@@ -607,6 +607,36 @@
   ],
   "meal.poldnik": [
    "de: too long (16 chars vs 7 in Russian) — shorten"
+  ],
+  "meal.ne_pokhozhe_na_ves_skazhi_2_v2": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.kakaya_u_menya_tsel_skolko_v2": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.pokazhi_nastroyki_otkroy_dnevnik_otkroyu": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.postav_1800_kaloriy_norma_2000_v2": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.ya_veshu_80_kg_bot_v2": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.zhelaemyy_ves_mozhno_skazat_ot": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
   ]
  }
 }

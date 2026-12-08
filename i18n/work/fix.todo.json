@@ -2592,5 +2592,127 @@
    "es": "Merienda"
   },
   "fix": "de: too long (16 chars vs 7 in Russian) — shorten"
+ },
+ {
+  "key": "meal.ne_pokhozhe_na_ves_skazhi_2_v2",
+  "ru": "Не похоже на вес. Скажи в килограммах, например 75, или «минус 5».",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:192"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop steps.parse.error, in parse"
+  ],
+  "prev": {
+   "en": "That doesn't look like a weight. Say it in kilograms, for example 75, or «минус 5».",
+   "de": "Das sieht nicht nach Gewicht aus. Sag es in Kilogramm, zum Beispiel 75, oder «минус 5».",
+   "es": "No parece un peso. Dilo en kilos, por ejemplo 75, o «минус 5»."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.kakaya_u_menya_tsel_skolko_v2",
+  "ru": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — ответ из «Целей на день» и записей дня; в дневник ничего не идёт. Цели не заданы — скажу, где их задать.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2011"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — the answer comes from “Daily goals” and the day's entries; nothing goes into the log. If no goals are set, I'll say where to set them.",
+   "de": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — die Antwort kommt aus „Tagesziele“ und den Einträgen des Tages; ins Journal geht nichts. Sind keine Ziele gesetzt, sage ich, wo man sie setzt.",
+   "es": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день»: la respuesta sale de «Objetivos del día» y de las entradas del día; no se anota nada. Si no hay objetivos, te digo dónde configurarlos."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.pokazhi_nastroyki_otkroy_dnevnik_otkroyu",
+  "ru": "«Покажи настройки», «открой дневник» — открою этот экран. «Сбрось цели» — сам цели не стираю: открою «Настроить цели» или настрою их заново.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2040"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Покажи настройки», «открой дневник» — I'll open that screen. «Сбрось цели» — I don't erase goals myself: I'll open “Set goals” or set them up again.",
+   "de": "«Покажи настройки», «открой дневник» — ich öffne diesen Bildschirm. «Сбрось цели» — Ziele lösche ich nicht selbst: Ich öffne „Ziele einrichten“ oder richte sie neu ein.",
+   "es": "«Покажи настройки», «открой дневник»: abro esa pantalla. «Сбрось цели»: no borro los objetivos yo mismo; abro «Configurar objetivos» o los configuro de nuevo."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.postav_1800_kaloriy_norma_2000_v2",
+  "ru": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000» — норма калорий на кольце, доли белка, жиров и углеводов прежние. «Белка 120 г в день», «жиры 60 г в день» — калории те же, остальное пересчитаю, как экран целей. Без «поставь», «норма», «цель» или «в день» это еда: «белок 120 грамм» — яичный белок.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2049"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000» — the calorie target on the ring; the protein, fat and carb shares stay the same. «Белка 120 г в день», «жиры 60 г в день» — calories stay, the rest is recalculated like on the goals screen. Without «поставь», «норма», «цель» or «в день» it's food: «белок 120 грамм» is egg white.",
+   "de": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000» — der Kalorienrichtwert am Ring; die Anteile von Eiweiß, Fett und Kohlenhydraten bleiben. «Белка 120 г в день», «жиры 60 г в день» — die Kalorien bleiben, der Rest wird wie im Zielbildschirm neu berechnet. Ohne «поставь», «норма», «цель» oder «в день» ist es Essen: «белок 120 грамм» ist Eiklar.",
+   "es": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000»: el objetivo de calorías del anillo; las proporciones de proteínas, grasas y carbohidratos no cambian. «Белка 120 г в день», «жиры 60 г в день»: las calorías se mantienen y el resto se recalcula como en la pantalla de objetivos. Sin «поставь», «норма», «цель» o «в день» es comida: «белок 120 грамм» es clara de huevo."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.ya_veshu_80_kg_bot_v2",
+  "ru": "«Я вешу 80 кг» — бот предложит записать замер или настроить цель. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — сохранить в профиль или настроить цель. «Мне 40 лет» — бот объяснит, что возраст берёт из даты рождения.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2097"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "«Я вешу 80 кг» — the bot offers to log a measurement or set up a goal. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — save to profile or set up a goal. «Мне 40 лет» — the bot explains that it takes age from the birth date.",
+   "de": "«Я вешу 80 кг» — der Bot bietet an, einen Messwert einzutragen oder ein Ziel einzurichten. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — im Profil speichern oder ein Ziel einrichten. «Мне 40 лет» — der Bot erklärt, dass er das Alter aus dem Geburtsdatum nimmt.",
+   "es": "«Я вешу 80 кг»: el bot ofrece anotar una medición o configurar un objetivo. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986»: guardar en el perfil o configurar un objetivo. «Мне 40 лет»: el bot explica que la edad la toma de la fecha de nacimiento."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
+ },
+ {
+  "key": "meal.zhelaemyy_ves_mozhno_skazat_ot",
+  "ru": "Желаемый вес можно сказать от текущего: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Активность — и шагами: «10 тысяч шагов» — много движения.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2098"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": [],
+  "prev": {
+   "en": "You can give your target weight relative to your current one: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Activity can be given in steps too: «10 тысяч шагов» means a lot of movement.",
+   "de": "Das Wunschgewicht kannst du vom aktuellen aus angeben: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Aktivität auch in Schritten: «10 тысяч шагов» heißt viel Bewegung.",
+   "es": "Puedes decir el peso deseado a partir del actual: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». La actividad, también en pasos: «10 тысяч шагов» significa mucho movimiento."
+  },
+  "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  }
 ]

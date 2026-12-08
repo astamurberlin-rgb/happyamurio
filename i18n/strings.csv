@@ -5786,3 +5786,28 @@ sport.na_trenirovke_kkal,sport-46/sport/src/app.js:65,"На тренировке
 sport.aktivnost_min,sport-46/sport/src/app.js:65,"Активность, мин"
 sport.intervaly,sport-46/sport/src/exercise-config.js:142,Интервалы
 sport.po_date,sport-46/sport/src/exercise-history.js:19,По дате
+meal.vozrast_beru_iz_daty_rozhdeniya,meal-34/bot-goals.js:140,"Возраст беру из даты рождения — так он не устареет через год. Спрошу её, когда будем настраивать цель."
+meal.mogu_sokhranit_v_profil_ili,meal-34/bot-goals.js:141,{x} Могу сохранить в профиль или сразу настроить цель.
+meal.rost_sm,meal-34/bot-goals.js:141,Рост {n1} см.
+meal.pol_v2,meal-34/bot-goals.js:141,Пол: {x}.
+meal.muzhskoy,meal-34/bot-goals.js:141; meal-34/bot-goals.js:258,мужской
+meal.zhenskiy,meal-34/bot-goals.js:141; meal-34/bot-goals.js:258,женский
+meal.data_rozhdeniya_v2,meal-34/bot-goals.js:141,Дата рождения: {join}.
+meal.tolko_sokhranit_v_profil,meal-34/bot-goals.js:147,Только сохранить в профиль
+meal.ne_pokhozhe_na_ves_skazhi_2_v2,meal-34/bot-goals.js:192,"Не похоже на вес. Скажи в килограммах, например 75, или «минус 5»."
+meal.chtoby_sokhranit_voydi_v_akkaunt_v2,meal-34/bot-goals.js:254,"Чтобы сохранить, войди в аккаунт. Потом скажи это ещё раз."
+meal.sokhranil_v_profil,meal-34/bot-goals.js:258,Сохранил в профиль: {x}.
+meal.rost_sm_2,meal-34/bot-goals.js:258,рост {n1} см
+meal.data_rozhdeniya_4,meal-34/bot-goals.js:258,дата рождения {join}
+meal.pol_3,meal-34/bot-goals.js:258,пол {x}
+meal.privet_u_tebya_eshche_ne,meal-34/bot-goals.js:300,"Привет! У тебя ещё не настроена цель. Давай настроим, я помогу."
+meal.davay_nastroim,meal-34/bot-goals.js:300,Давай настроим
+meal.happy_meal_obzor_v2,meal-34/bot.js:3012,Happy Meal · обзор {rt}{x}
+meal.kakaya_u_menya_tsel_skolko_v2,meal-34/index.html:2011,"«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — ответ из «Целей на день» и записей дня; в дневник ничего не идёт. Цели не заданы — скажу, где их задать."
+meal.pokazhi_nastroyki_otkroy_dnevnik_otkroyu,meal-34/index.html:2040,"«Покажи настройки», «открой дневник» — открою этот экран. «Сбрось цели» — сам цели не стираю: открою «Настроить цели» или настрою их заново."
+meal.postav_1800_kaloriy_norma_2000_v2,meal-34/index.html:2049,"«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000» — норма калорий на кольце, доли белка, жиров и углеводов прежние. «Белка 120 г в день», «жиры 60 г в день» — калории те же, остальное пересчитаю, как экран целей. Без «поставь», «норма», «цель» или «в день» это еда: «белок 120 грамм» — яичный белок."
+meal.poka_tsel_ne_nastroena_pustoy,meal-34/index.html:2092,"Пока цель не настроена, пустой чат начинается со слов «У тебя ещё не настроена цель. Давай настроим, я помогу» и кнопки «Давай настроим». Настроил — остаётся «Привет, давай запишем еду»."
+meal.ya_veshu_80_kg_bot_v2,meal-34/index.html:2097,"«Я вешу 80 кг» — бот предложит записать замер или настроить цель. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — сохранить в профиль или настроить цель. «Мне 40 лет» — бот объяснит, что возраст берёт из даты рождения."
+meal.zhelaemyy_ves_mozhno_skazat_ot,meal-34/index.html:2098,"Желаемый вес можно сказать от текущего: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Активность — и шагами: «10 тысяч шагов» — много движения."
+sport.vremya_i_distantsiya,sport-46/sport/src/activities-catalog.js:27,Время и дистанция
+sport.vremya_trenirovki,sport-46/sport/src/activities-catalog.js:27,Время тренировки

@@ -1,5 +1,5 @@
 {
- "note": "Строки, найденные 08.12.2026 после починки сборщика (подписи, которые код собирает списком) и новые строки Meal 34.69–34.71. Перевод Claude, не вычитан — в status «посмотреть».",
+ "note": "Строки, найденные 08.12.2026 после починки сборщика (подписи, которые код собирает списком) и новые строки Meal 34.69–34.71. Перевод Claude, не вычитан — в status «посмотреть». Ещё 25 строк Meal 34.72–34.73 и Sport 46.18 — 08.12.2026, при выпуске.",
  "tr": {
   "day.obychnyy_tekst": {
    "en": "Normal text",
@@ -285,6 +285,131 @@
    "en": "Totals for the period",
    "de": "Summen im Zeitraum",
    "es": "Totales del periodo"
+  },
+  "meal.vozrast_beru_iz_daty_rozhdeniya": {
+   "en": "I take your age from your birth date, so it won't go out of date in a year. I'll ask for it when we set up your goal.",
+   "de": "Das Alter nehme ich aus dem Geburtsdatum, so veraltet es nicht nach einem Jahr. Ich frage danach, wenn wir dein Ziel einrichten.",
+   "es": "La edad la saco de tu fecha de nacimiento, así no se queda desfasada en un año. Te la pediré cuando configuremos tu objetivo."
+  },
+  "meal.mogu_sokhranit_v_profil_ili": {
+   "en": "{x} I can save it to your profile or set up your goal right away.",
+   "de": "{x} Ich kann es im Profil speichern oder gleich dein Ziel einrichten.",
+   "es": "{x} Puedo guardarlo en tu perfil o configurar ya tu objetivo."
+  },
+  "meal.rost_sm": {
+   "en": "Height {n1} cm.",
+   "de": "Größe {n1} cm.",
+   "es": "Altura {n1} cm."
+  },
+  "meal.pol_v2": {
+   "en": "Sex: {x}.",
+   "de": "Geschlecht: {x}.",
+   "es": "Sexo: {x}."
+  },
+  "meal.muzhskoy": {
+   "en": "male",
+   "de": "männlich",
+   "es": "hombre"
+  },
+  "meal.zhenskiy": {
+   "en": "female",
+   "de": "weiblich",
+   "es": "mujer"
+  },
+  "meal.data_rozhdeniya_v2": {
+   "en": "Birth date: {join}.",
+   "de": "Geburtsdatum: {join}.",
+   "es": "Fecha de nacimiento: {join}."
+  },
+  "meal.tolko_sokhranit_v_profil": {
+   "en": "Just save to profile",
+   "de": "Nur im Profil speichern",
+   "es": "Solo guardar en el perfil"
+  },
+  "meal.ne_pokhozhe_na_ves_skazhi_2_v2": {
+   "en": "That doesn't look like a weight. Say it in kilograms, for example 75, or «минус 5».",
+   "de": "Das sieht nicht nach Gewicht aus. Sag es in Kilogramm, zum Beispiel 75, oder «минус 5».",
+   "es": "No parece un peso. Dilo en kilos, por ejemplo 75, o «минус 5»."
+  },
+  "meal.chtoby_sokhranit_voydi_v_akkaunt_v2": {
+   "en": "To save, sign in to your account. Then say it again.",
+   "de": "Zum Speichern melde dich an. Dann sag es noch einmal.",
+   "es": "Para guardar, inicia sesión en tu cuenta. Luego dilo otra vez."
+  },
+  "meal.sokhranil_v_profil": {
+   "en": "Saved to your profile: {x}.",
+   "de": "Im Profil gespeichert: {x}.",
+   "es": "Guardado en tu perfil: {x}."
+  },
+  "meal.rost_sm_2": {
+   "en": "height {n1} cm",
+   "de": "Größe {n1} cm",
+   "es": "altura {n1} cm"
+  },
+  "meal.data_rozhdeniya_4": {
+   "en": "birth date {join}",
+   "de": "Geburtsdatum {join}",
+   "es": "fecha de nacimiento {join}"
+  },
+  "meal.pol_3": {
+   "en": "sex {x}",
+   "de": "Geschlecht {x}",
+   "es": "sexo {x}"
+  },
+  "meal.privet_u_tebya_eshche_ne": {
+   "en": "Hi! You haven't set a goal yet. Let's set it up, I'll help.",
+   "de": "Hallo! Du hast noch kein Ziel eingerichtet. Lass es uns einrichten, ich helfe dir.",
+   "es": "¡Hola! Aún no tienes un objetivo configurado. Vamos a configurarlo, te ayudo."
+  },
+  "meal.davay_nastroim": {
+   "en": "Let's set it up",
+   "de": "Einrichten",
+   "es": "Vamos a configurarlo"
+  },
+  "meal.happy_meal_obzor_v2": {
+   "en": "Happy Meal · overview {rt}{x}",
+   "de": "Happy Meal · Übersicht {rt}{x}",
+   "es": "Happy Meal · resumen {rt}{x}"
+  },
+  "meal.kakaya_u_menya_tsel_skolko_v2": {
+   "en": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — the answer comes from “Daily goals” and the day's entries; nothing goes into the log. If no goals are set, I'll say where to set them.",
+   "de": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — die Antwort kommt aus „Tagesziele“ und den Einträgen des Tages; ins Journal geht nichts. Sind keine Ziele gesetzt, sage ich, wo man sie setzt.",
+   "es": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день»: la respuesta sale de «Objetivos del día» y de las entradas del día; no se anota nada. Si no hay objetivos, te digo dónde configurarlos."
+  },
+  "meal.pokazhi_nastroyki_otkroy_dnevnik_otkroyu": {
+   "en": "«Покажи настройки», «открой дневник» — I'll open that screen. «Сбрось цели» — I don't erase goals myself: I'll open “Set goals” or set them up again.",
+   "de": "«Покажи настройки», «открой дневник» — ich öffne diesen Bildschirm. «Сбрось цели» — Ziele lösche ich nicht selbst: Ich öffne „Ziele einrichten“ oder richte sie neu ein.",
+   "es": "«Покажи настройки», «открой дневник»: abro esa pantalla. «Сбрось цели»: no borro los objetivos yo mismo; abro «Configurar objetivos» o los configuro de nuevo."
+  },
+  "meal.postav_1800_kaloriy_norma_2000_v2": {
+   "en": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000» — the calorie target on the ring; the protein, fat and carb shares stay the same. «Белка 120 г в день», «жиры 60 г в день» — calories stay, the rest is recalculated like on the goals screen. Without «поставь», «норма», «цель» or «в день» it's food: «белок 120 грамм» is egg white.",
+   "de": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000» — der Kalorienrichtwert am Ring; die Anteile von Eiweiß, Fett und Kohlenhydraten bleiben. «Белка 120 г в день», «жиры 60 г в день» — die Kalorien bleiben, der Rest wird wie im Zielbildschirm neu berechnet. Ohne «поставь», «норма», «цель» oder «в день» ist es Essen: «белок 120 грамм» ist Eiklar.",
+   "es": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000»: el objetivo de calorías del anillo; las proporciones de proteínas, grasas y carbohidratos no cambian. «Белка 120 г в день», «жиры 60 г в день»: las calorías se mantienen y el resto se recalcula como en la pantalla de objetivos. Sin «поставь», «норма», «цель» o «в день» es comida: «белок 120 грамм» es clara de huevo."
+  },
+  "meal.poka_tsel_ne_nastroena_pustoy": {
+   "en": "Until a goal is set, an empty chat starts with “Hi! You haven't set a goal yet. Let's set it up, I'll help” and the “Let's set it up” button. Once it's set, it's back to “Hi, let's log your food”.",
+   "de": "Solange kein Ziel eingerichtet ist, beginnt ein leerer Chat mit „Hallo! Du hast noch kein Ziel eingerichtet. Lass es uns einrichten, ich helfe dir“ und der Taste „Einrichten“. Danach bleibt „Hallo, lass uns dein Essen eintragen“.",
+   "es": "Mientras no haya objetivo, el chat vacío empieza con «¡Hola! Aún no tienes un objetivo configurado. Vamos a configurarlo, te ayudo» y el botón «Vamos a configurarlo». Una vez configurado, queda «Hola, anotemos tu comida»."
+  },
+  "meal.ya_veshu_80_kg_bot_v2": {
+   "en": "«Я вешу 80 кг» — the bot offers to log a measurement or set up a goal. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — save to profile or set up a goal. «Мне 40 лет» — the bot explains that it takes age from the birth date.",
+   "de": "«Я вешу 80 кг» — der Bot bietet an, einen Messwert einzutragen oder ein Ziel einzurichten. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — im Profil speichern oder ein Ziel einrichten. «Мне 40 лет» — der Bot erklärt, dass er das Alter aus dem Geburtsdatum nimmt.",
+   "es": "«Я вешу 80 кг»: el bot ofrece anotar una medición o configurar un objetivo. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986»: guardar en el perfil o configurar un objetivo. «Мне 40 лет»: el bot explica que la edad la toma de la fecha de nacimiento."
+  },
+  "meal.zhelaemyy_ves_mozhno_skazat_ot": {
+   "en": "You can give your target weight relative to your current one: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Activity can be given in steps too: «10 тысяч шагов» means a lot of movement.",
+   "de": "Das Wunschgewicht kannst du vom aktuellen aus angeben: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Aktivität auch in Schritten: «10 тысяч шагов» heißt viel Bewegung.",
+   "es": "Puedes decir el peso deseado a partir del actual: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». La actividad, también en pasos: «10 тысяч шагов» significa mucho movimiento."
+  },
+  "sport.vremya_i_distantsiya": {
+   "en": "Time and distance",
+   "de": "Zeit und Distanz",
+   "es": "Tiempo y distancia"
+  },
+  "sport.vremya_trenirovki": {
+   "en": "Workout time",
+   "de": "Trainingszeit",
+   "es": "Tiempo de entrenamiento"
   }
  }
 }

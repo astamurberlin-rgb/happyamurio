@@ -97968,5 +97968,397 @@
   "ctx": [
    "var tabs, in exerciseHistoryBody"
   ]
+ },
+ {
+  "key": "meal.vozrast_beru_iz_daty_rozhdeniya",
+  "ru": "Возраст беру из даты рождения — так он не устареет через год. Спрошу её, когда будем настраивать цель.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:140"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in intro"
+  ]
+ },
+ {
+  "key": "meal.mogu_sokhranit_v_profil_ili",
+  "ru": "{x} Могу сохранить в профиль или сразу настроить цель.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:141"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in intro"
+  ]
+ },
+ {
+  "key": "meal.rost_sm",
+  "ru": "Рост {n1} см.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:141"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop intro.height, in intro"
+  ]
+ },
+ {
+  "key": "meal.pol_v2",
+  "ru": "Пол: {x}.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:141"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop intro.sex, in intro"
+  ]
+ },
+ {
+  "key": "meal.muzhskoy",
+  "ru": "мужской",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:141",
+   "meal-34/bot-goals.js:258"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop intro.sex, in intro",
+   "prop command.sex, in command"
+  ]
+ },
+ {
+  "key": "meal.zhenskiy",
+  "ru": "женский",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:141",
+   "meal-34/bot-goals.js:258"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop intro.sex, in intro",
+   "prop command.sex, in command"
+  ]
+ },
+ {
+  "key": "meal.data_rozhdeniya_v2",
+  "ru": "Дата рождения: {join}.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:141"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop intro.birthday, in intro"
+  ]
+ },
+ {
+  "key": "meal.tolko_sokhranit_v_profil",
+  "ru": "Только сохранить в профиль",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:147"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call ch.push(), in ask"
+  ]
+ },
+ {
+  "key": "meal.ne_pokhozhe_na_ves_skazhi_2_v2",
+  "ru": "Не похоже на вес. Скажи в килограммах, например 75, или «минус 5».",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:192"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop steps.parse.error, in parse"
+  ]
+ },
+ {
+  "key": "meal.chtoby_sokhranit_voydi_v_akkaunt_v2",
+  "ru": "Чтобы сохранить, войди в аккаунт. Потом скажи это ещё раз.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:254"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in command"
+  ]
+ },
+ {
+  "key": "meal.sokhranil_v_profil",
+  "ru": "Сохранил в профиль: {x}.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:258"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in command"
+  ]
+ },
+ {
+  "key": "meal.rost_sm_2",
+  "ru": "рост {n1} см",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:258"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop command.height, in command"
+  ]
+ },
+ {
+  "key": "meal.data_rozhdeniya_4",
+  "ru": "дата рождения {join}",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:258"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop command.birthday, in command"
+  ]
+ },
+ {
+  "key": "meal.pol_3",
+  "ru": "пол {x}",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:258"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop command.sex, in command"
+  ]
+ },
+ {
+  "key": "meal.privet_u_tebya_eshche_ne",
+  "ru": "Привет! У тебя ещё не настроена цель. Давай настроим, я помогу.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:300"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call esc(), in hello"
+  ]
+ },
+ {
+  "key": "meal.davay_nastroim",
+  "ru": "Давай настроим",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:300"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call M.chips(), in hello"
+  ]
+ },
+ {
+  "key": "meal.happy_meal_obzor_v2",
+  "ru": "Happy Meal · обзор {rt}{x}",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:3012"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call csvq(), in reviewAsk"
+  ]
+ },
+ {
+  "key": "meal.kakaya_u_menya_tsel_skolko_v2",
+  "ru": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — ответ из «Целей на день» и записей дня; в дневник ничего не идёт. Цели не заданы — скажу, где их задать.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2011"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.pokazhi_nastroyki_otkroy_dnevnik_otkroyu",
+  "ru": "«Покажи настройки», «открой дневник» — открою этот экран. «Сбрось цели» — сам цели не стираю: открою «Настроить цели» или настрою их заново.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2040"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.postav_1800_kaloriy_norma_2000_v2",
+  "ru": "«Поставь 1800 калорий», «норма 2000 ккал», «моя норма 2000» — норма калорий на кольце, доли белка, жиров и углеводов прежние. «Белка 120 г в день», «жиры 60 г в день» — калории те же, остальное пересчитаю, как экран целей. Без «поставь», «норма», «цель» или «в день» это еда: «белок 120 грамм» — яичный белок.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2049"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.poka_tsel_ne_nastroena_pustoy",
+  "ru": "Пока цель не настроена, пустой чат начинается со слов «У тебя ещё не настроена цель. Давай настроим, я помогу» и кнопки «Давай настроим». Настроил — остаётся «Привет, давай запишем еду».",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2092"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.ya_veshu_80_kg_bot_v2",
+  "ru": "«Я вешу 80 кг» — бот предложит записать замер или настроить цель. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — сохранить в профиль или настроить цель. «Мне 40 лет» — бот объяснит, что возраст берёт из даты рождения.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2097"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.zhelaemyy_ves_mozhno_skazat_ot",
+  "ru": "Желаемый вес можно сказать от текущего: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Активность — и шагами: «10 тысяч шагов» — много движения.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2098"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "sport.vremya_i_distantsiya",
+  "ru": "Время и дистанция",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/activities-catalog.js:27"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in activityHint"
+  ]
+ },
+ {
+  "key": "sport.vremya_trenirovki",
+  "ru": "Время тренировки",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/activities-catalog.js:27"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in activityHint"
+  ]
  }
 ]
