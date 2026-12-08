@@ -3850,7 +3850,7 @@ var MealBot=(function(){
       var f=MealProducts.forItem(x,FOODS,DB)||FOODS[x.fid], nw=f?norm(f.n).split(/[^a-zа-я0-9]+/).filter(Boolean):[];
       if(fids.indexOf(x.fid)>=0||(words.length&&words.every(function(w){ return nw.some(function(n){ return sim(w,n)>=1.8 }) }))) hitI=x;
     }
-    if(!hitI) hitI=findItem(rest);                                         // «удали отбивную»: запись сказана как «куриная отбивная» — через словарь (Meal 34.72)
+    if(!hitI){ var fi=findItem(rest); if(fi&&(!eligible||eligible.has(fi.id))) hitI=fi }   // вторая просьба «…и удали X» не трогает только что записанное (Meal 34.77)                                         // «удали отбивную»: запись сказана как «куриная отбивная» — через словарь (Meal 34.72)
     if(!hitI) return p('Не нашёл такой записи за этот день. Ничего не удалил.');
     return removeItem(S,hitI);
   }
