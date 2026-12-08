@@ -4050,7 +4050,7 @@ var HELLO={meal:'Привет, давай запишем еду.',
   recipe:'Подскажу рецепт или соберу твой. Спроси: «быстрый завтрак с творогом» — или продиктуй состав: «салат: огурец 150 г, помидоры 200 г, ложка масла».'};
 function renderChat(options){
   var rec=D.kind==='recipe', n=rec?D.draft.lines.length:D.lines.length, live=D.msgs.some(function(m){ return m.live });
-  var hello='<div class="mlMsg bot"><div class="mlB">'+HELLO[D.kind]+(!rec&&typeof MealBot!=='undefined'&&MealBot.hello?MealBot.hello(D):'')+'</div></div>';
+  var hello='<div class="mlMsg bot"><div class="mlB">'+((!rec&&typeof MealBot!=='undefined'&&MealBot.hello?MealBot.hello(D):'')||HELLO[D.kind])+'</div></div>';
   var activeAsk=!rec&&D.bot&&D.bot.ask;
   var replacing=activeAsk&&(activeAsk.kind==='name'||activeAsk.kind==='pick'||activeAsk.kind==='qty'&&!activeAsk.q.line.count);
   if(!rec){

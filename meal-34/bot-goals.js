@@ -296,7 +296,8 @@ var MealBotGoals=(function(){
   /* первое сообщение пустого чата: целей ещё нет — кнопка «Настроить цель» */
   function hello(chat){
     if(!chat||chat.kind!=='meal'||chat.msgs.length||!signed()||curKcal()>0) return '';
-    return M.chips([['st:goals:@start','Настроить цель за минуту']]);
+    /* целиком заменяет обычное приветствие (index.html renderChat): «У тебя ещё не настроена цель…» (08.12.2026) */
+    return esc(G().hello||'Привет! У тебя ещё не настроена цель. Давай настроим, я помогу.')+M.chips([['st:goals:@start',G().hello_button||'Давай настроим']]);
   }
   return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight,lowCalorieText:lowCalorieText,minorGoalText:minorGoalText};
 })();
