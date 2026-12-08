@@ -7,7 +7,8 @@
   },
   "day.svyazi": {
    "ru": "Связи",
-   "de": "Bezüge"
+   "de": "Bezüge",
+   "en": "Links"
   },
   "meal.sborniki": {
    "ru": "Сборники",
@@ -30,6 +31,26 @@
   "meal.naprimer_tvorog_200_g": {
    "ru": "Например: творог 200 г",
    "es": "P. ej.: requesón 200 g"
+  },
+  "common.shagi_do_tseli": {
+   "ru": "Шаги до цели",
+   "es": "Pasos al objetivo"
+  },
+  "common.belka_do_tseli": {
+   "ru": "Белка до цели",
+   "es": "Proteína al objetivo"
+  },
+  "meal.nazvanie_produkta_ili_dobavki": {
+   "ru": "Название продукта или добавки",
+   "de": "Lebensmittel oder Supplement"
+  },
+  "day.svyaz_mezhdu": {
+   "ru": "Связь между",
+   "de": "Bezug zwischen"
+  },
+  "common.ne_ukazano": {
+   "ru": "Не указано",
+   "de": "k. A."
   }
  }
 }

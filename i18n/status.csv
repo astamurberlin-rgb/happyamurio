@@ -486,12 +486,12 @@ common.min,проверено,мин,min,min,min
 common.szhech,посмотреть,Сжечь,To burn,Zu verbrennen,Por quemar
 common.zapas,проверено,Запас,Margin,Puffer,Margen
 common.kkal,проверено,{number} ккал,{number} kcal,{number} kcal,{number} kcal
-common.shagi_do_tseli,проверено,Шаги до цели,Steps to goal,Schritte bis Ziel,Pasos hasta el objetivo
+common.shagi_do_tseli,посмотреть,Шаги до цели,Steps to goal,Schritte bis Ziel,Pasos al objetivo
 common.est,проверено,есть,reached,erreicht,alcanzado
 common.khodba,проверено,Ходьба,Walking,Gehen,Caminar
 common.min_2,проверено,+{round} мин,+{round} min,+{round} min,+{round} min
 common.ne_nuzhno,проверено,не нужно,not needed,nicht nötig,no hace falta
-common.belka_do_tseli,посмотреть,Белка до цели,Protein to goal,Eiweiß bis Ziel,Proteínas hasta el objetivo
+common.belka_do_tseli,проверено,Белка до цели,Protein to goal,Eiweiß bis Ziel,Proteína al objetivo
 common.g_2,проверено,{number} г,{number} g,{number} g,{number} g
 common.smenit_rezhim_energii_seychas,проверено,Сменить режим энергии. Сейчас: {x},Change energy mode. Now: {x},Energiemodus wechseln. Jetzt: {x},Cambiar modo de energía. Ahora: {x}
 day.vkhod_izmenilsya_v_drugoy_vkladke,проверено,Вход изменился в другой вкладке. Эта копия приостановлена.,Sign-in changed in another tab. This copy is paused.,Anmeldung in einem anderen Tab geändert. Diese Kopie ist pausiert.,El inicio de sesión cambió en otra pestaña. Esta copia está en pausa.
@@ -506,9 +506,9 @@ day.vremya_razdela,проверено,Время раздела,Section time,Uhr
 day.chto_bylo,проверено,Что было,What happened,Was war,Qué pasó
 day.raspechatat,проверено,Распечатать,Print,Drucken,Imprimir
 common.skachat_dannye,проверено,Скачать данные,Download data,Daten herunterladen,Descargar datos
-day.svyazi,посмотреть,Связи,Correlations,Bezüge,Relaciones
+day.svyazi,посмотреть,Связи,Links,Bezüge,Relaciones
 day.vopros,проверено,Вопрос,Question,Frage,Pregunta
-day.svyaz_mezhdu,проверено,Связь между,Link between,Zusammenhang zwischen,Relación entre
+day.svyaz_mezhdu,проверено,Связь между,Link between,Bezug zwischen,Relación entre
 day.na_chto_vliyalo,проверено,На что влияло,What it affected,Worauf es wirkte,En qué influyó
 day.chto_vliyalo_na,проверено,Что влияло на,What affected,Was wirkte auf,Qué influyó en
 day.otmetka,проверено,Отметка,Check-in,Check-in,Check-in
@@ -1487,7 +1487,7 @@ common.otmel,проверено,Отмель,Shallows,Flachwasser,Bajío
 common.izumrud,проверено,Изумруд,Emerald,Smaragd,Esmeralda
 common.moroznoe_utro,проверено,Морозное утро,Frosty morning,Frostiger Morgen,Mañana helada
 common.fuksiya,проверено,Фуксия,Fuchsia,Fuchsie,Fucsia
-common.ne_ukazano,проверено,Не указано,Not set,Nicht angegeben,Sin indicar
+common.ne_ukazano,посмотреть,Не указано,Not set,k. A.,Sin indicar
 common.ne_vybrana,проверено,Не выбрана,Not set,Nicht angegeben,Sin indicar
 common.g_3,проверено,{q} {u} · {g} г,{q} {u} · {g} g,{q} {u} · {g} g,{q} {u} · {g} g
 common.snizhenie_vesa,проверено,Снижение веса,Weight loss,Abnehmen,Pérdida de peso
@@ -2973,7 +2973,7 @@ meal.grammy,проверено,Граммы,Grams,Gramm,Gramos
 meal.g_31,проверено,{num} г,{num} g,{num} g,{num} g
 meal.schetchik_pokazyvaetsya_v_otmechennykh_p_2,проверено,"Счётчик показывается в отмеченных приложениях. Порции, отмеченные там, сами приходят в дневник Meal.",The counter appears in the selected apps. Servings logged there go into the Meal diary automatically.,Der Zähler erscheint in den ausgewählten Apps. Dort erfasste Portionen landen automatisch im Meal-Tagebuch.,El contador aparece en las apps marcadas. Las raciones registradas allí llegan solas al diario de Meal.
 meal.produkt_ili_dobavka,проверено,Продукт или добавка,Food or supplement,Lebensmittel oder Supplement,Alimento o suplemento
-meal.nazvanie_produkta_ili_dobavki,проверено,Название продукта или добавки,Food or supplement name,Name des Lebensmittels oder Supplements,Nombre del alimento o suplemento
+meal.nazvanie_produkta_ili_dobavki,проверено,Название продукта или добавки,Food or supplement name,Lebensmittel oder Supplement,Nombre del alimento o suplemento
 meal.vyberi_tochnyy_produkt_dlya_etogo,проверено,Выбери точный продукт для этого счётчика. Прежние записи сохранятся.,Select the exact food for this counter. Previous entries will be kept.,Wähle das genaue Lebensmittel für diesen Zähler. Bisherige Einträge bleiben erhalten.,Selecciona el alimento exacto para este contador. Las entradas anteriores se mantendrán.
 meal.ves_ili_portsiya,проверено,Вес или порция,Weight or serving,Gewicht oder Portion,Peso o ración
 meal.dobavit_svoyu,проверено,+ Добавить свою,+ Add custom,+ Eigene hinzufügen,+ Añadir propia

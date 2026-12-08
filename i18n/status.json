@@ -1948,7 +1948,7 @@
 "ru_sha": "af9cf077b853"
 },
 "common.shagi_do_tseli": {
-"status": "approved",
+"status": "ai",
 "ru_sha": "d9bfcdcb0103"
 },
 "common.est": {
@@ -1968,7 +1968,7 @@
 "ru_sha": "019a260ce321"
 },
 "common.belka_do_tseli": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "9e983f78cddd"
 },
 "common.g_2": {
@@ -5952,7 +5952,7 @@
 "ru_sha": "0d2e3ef8a4a7"
 },
 "common.ne_ukazano": {
-"status": "approved",
+"status": "ai",
 "ru_sha": "5696d9f05022"
 },
 "common.ne_vybrana": {

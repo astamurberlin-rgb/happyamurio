@@ -193,8 +193,8 @@
   "fix": "de: too long (13 chars vs 5 in Russian) — shorten"
  },
  {
-  "key": "common.belka_do_tseli",
-  "ru": "Белка до цели",
+  "key": "common.shagi_do_tseli",
+  "ru": "Шаги до цели",
   "apps": [
    "day",
    "meal",
@@ -202,7 +202,7 @@
   ],
   "where": [
    "day-62/energy-widget.js:135",
-   "meal-34/index.html:3381",
+   "meal-34/index.html:3379",
    "sport-46/sport/src/energy-widget.js:153"
   ],
   "kind": [
@@ -213,11 +213,11 @@
    "call erRowHTML(), in kbjuHTML"
   ],
   "prev": {
-   "en": "Protein to goal",
-   "de": "Eiweiß bis Ziel",
-   "es": "Proteínas hasta el objetivo"
+   "en": "Steps to goal",
+   "de": "Schritte bis Ziel",
+   "es": "Pasos al objetivo"
   },
-  "fix": "es: too long (27 chars vs 13 in Russian) — shorten"
+  "fix": "es: glossary says “Pasos hasta el objetivo”"
  },
  {
   "key": "common.voyti",
@@ -600,6 +600,35 @@
    "es": "Transferencia sin terminar. Vuelve a intentarlo."
   },
   "fix": "es: too long (48 chars vs 33 in Russian) — shorten"
+ },
+ {
+  "key": "common.ne_ukazano",
+  "ru": "Не указано",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-fields.js:31 (day)",
+   "meal-34/supplements.js:74",
+   "sport-46/sport/src/planning.js:114"
+  ],
+  "kind": [
+   "js",
+   "[placeholder]"
+  ],
+  "ctx": [
+   "return, in text",
+   "call inp(), in componentHTML",
+   "return, in ruFieldText"
+  ],
+  "prev": {
+   "en": "Not set",
+   "de": "k. A.",
+   "es": "Sin indicar"
+  },
+  "fix": "de: glossary says “Nicht angegeben”"
  },
  {
   "key": "common.chto_khochetsya_luchshe_ponyat_o",

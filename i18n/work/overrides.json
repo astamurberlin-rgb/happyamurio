@@ -43,7 +43,8 @@
  "day.svyazi": {
   "ru": "Связи",
   "de": "Bezüge",
-  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)"
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026)",
+  "en": "Links"
  },
  "meal.sborniki": {
   "ru": "Сборники",
@@ -178,6 +179,31 @@
  "meal.naprimer_tvorog_200_g": {
   "ru": "Например: творог 200 г",
   "es": "P. ej.: requesón 200 g",
+  "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
+ },
+ "common.shagi_do_tseli": {
+  "ru": "Шаги до цели",
+  "es": "Pasos al objetivo",
+  "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
+ },
+ "common.belka_do_tseli": {
+  "ru": "Белка до цели",
+  "es": "Proteína al objetivo",
+  "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
+ },
+ "meal.nazvanie_produkta_ili_dobavki": {
+  "ru": "Название продукта или добавки",
+  "de": "Lebensmittel oder Supplement",
+  "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
+ },
+ "day.svyaz_mezhdu": {
+  "ru": "Связь между",
+  "de": "Bezug zwischen",
+  "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
+ },
+ "common.ne_ukazano": {
+  "ru": "Не указано",
+  "de": "k. A.",
   "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
  }
 }

@@ -2,11 +2,11 @@
  "report": {
   "strings": 5787,
   "translated": 5958,
-  "with_issues": 112,
+  "with_issues": 113,
   "issue_kinds": [
    [
     "too long",
-    114
+    113
    ],
    [
     "Cyrillic left in translation",
@@ -25,7 +25,15 @@
     1
    ],
    [
+    "glossary says “Pasos hasta el objetivo”",
+    1
+   ],
+   [
     "glossary says “Einstellungen”",
+    1
+   ],
+   [
+    "glossary says “Nicht angegeben”",
     1
    ],
    [
@@ -236,8 +244,8 @@
   "common.szhech": [
    "de: too long (13 chars vs 5 in Russian) — shorten"
   ],
-  "common.belka_do_tseli": [
-   "es: too long (27 chars vs 13 in Russian) — shorten"
+  "common.shagi_do_tseli": [
+   "es: glossary says “Pasos hasta el objetivo”"
   ],
   "common.voyti": [
    "es: too long (14 chars vs 5 in Russian) — shorten"
@@ -288,6 +296,9 @@
   ],
   "common.perenos_eshche_ne_zavershen_povtori": [
    "es: too long (48 chars vs 33 in Russian) — shorten"
+  ],
+  "common.ne_ukazano": [
+   "de: glossary says “Nicht angegeben”"
   ],
   "common.chto_khochetsya_luchshe_ponyat_o": [
    "en: too long (56 chars vs 32 in Russian) — shorten"
