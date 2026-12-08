@@ -1,0 +1,2722 @@
+{
+  "321358": {
+    "en": "Hummus, commercial",
+    "ru": "Хумус, промышленный",
+    "aliases": []
+  },
+  "321360": {
+    "en": "Tomatoes, grape, raw",
+    "ru": "Помидоры, виноградные, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "321611": {
+    "en": "Beans, snap, green, canned, regular pack, drained solids",
+    "ru": "Фасоль, стручковая, зелёная, консервированная, обычная упаковка, без жидкости",
+    "aliases": [
+      "зелёный",
+      "консервированный"
+    ]
+  },
+  "323121": {
+    "en": "Frankfurter, beef, unheated",
+    "ru": "Сосиска, говяжья, неразогретая",
+    "aliases": [
+      "говяжий"
+    ]
+  },
+  "323294": {
+    "en": "Nuts, almonds, dry roasted, with salt added",
+    "ru": "Орехи, миндаль, обжаренный без масла, с солью",
+    "aliases": []
+  },
+  "323505": {
+    "en": "Kale, raw",
+    "ru": "Капуста кале, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "323604": {
+    "en": "Egg, whole, raw, frozen, pasteurized",
+    "ru": "Яйцо, сырое, замороженное, пастеризованное",
+    "aliases": [
+      "замороженный",
+      "пастеризованный",
+      "сырой"
+    ]
+  },
+  "323697": {
+    "en": "Egg, white, raw, frozen, pasteurized",
+    "ru": "Яичный белок, сырой, замороженный, пастеризованный",
+    "aliases": []
+  },
+  "323793": {
+    "en": "Egg, white, dried",
+    "ru": "Яичный белок, сушёный",
+    "aliases": []
+  },
+  "324317": {
+    "en": "Onion rings, breaded, par fried, frozen, prepared, heated in oven",
+    "ru": "Луковые кольца, в панировке, частично обжаренные, замороженные, приготовленные, разогретые в духовке",
+    "aliases": [
+      "варёный",
+      "замороженный",
+      "обжаренный",
+      "приготовленный"
+    ]
+  },
+  "324653": {
+    "en": "Pickles, cucumber, dill or kosher dill",
+    "ru": "Огурцы маринованные, с укропом или кошерные с укропом",
+    "aliases": []
+  },
+  "325036": {
+    "en": "Cheese, parmesan, grated",
+    "ru": "Сыр, пармезан, тёртый",
+    "aliases": []
+  },
+  "325198": {
+    "en": "Cheese, pasteurized process, American, vitamin D fortified",
+    "ru": "Сыр, плавленый пастеризованный, американский, обогащённый витамином D",
+    "aliases": []
+  },
+  "325287": {
+    "en": "Grapefruit juice, white, canned or bottled, unsweetened",
+    "ru": "Грейпфрутовый сок, белый, консервированный или в бутылках, без сахара",
+    "aliases": []
+  },
+  "325430": {
+    "en": "Peaches, yellow, raw",
+    "ru": "Персики, жёлтые, свежие",
+    "aliases": [
+      "жёлтый",
+      "свежий"
+    ]
+  },
+  "325524": {
+    "en": "Seeds, sunflower seed kernels, dry roasted, with salt added",
+    "ru": "Семена, ядра семян подсолнечника, обжаренные без масла, с солью",
+    "aliases": [
+      "обжаренный"
+    ]
+  },
+  "326196": {
+    "en": "Kale, frozen, cooked, boiled, drained, without salt",
+    "ru": "Капуста кале, замороженная, приготовленная, отварная, без жидкости, без соли",
+    "aliases": [
+      "варёный",
+      "замороженный",
+      "отварной",
+      "приготовленный"
+    ]
+  },
+  "326698": {
+    "en": "Mustard, prepared, yellow",
+    "ru": "Горчица, приготовленная, жёлтая",
+    "aliases": [
+      "варёный",
+      "жёлтый",
+      "приготовленный"
+    ]
+  },
+  "327046": {
+    "en": "Kiwifruit, green, raw",
+    "ru": "Киви, зелёное, свежее",
+    "aliases": [
+      "зелёный",
+      "свежий"
+    ]
+  },
+  "327357": {
+    "en": "Nectarines, raw",
+    "ru": "Нектарины, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "328637": {
+    "en": "Cheese, cheddar",
+    "ru": "Сыр, чеддер",
+    "aliases": []
+  },
+  "328841": {
+    "en": "Cheese, cottage, lowfat, 2% milkfat",
+    "ru": "Творог зернёный (коттедж), нежирный, 2 % жирности",
+    "aliases": []
+  },
+  "329370": {
+    "en": "Cheese, mozzarella, low moisture, part-skim",
+    "ru": "Сыр, моцарелла, низкой влажности, частично обезжиренный",
+    "aliases": []
+  },
+  "329490": {
+    "en": "Egg, whole, dried",
+    "ru": "Яйцо, сушёное",
+    "aliases": [
+      "сушёный"
+    ]
+  },
+  "329596": {
+    "en": "Egg, yolk, raw, frozen, pasteurized",
+    "ru": "Яичный желток, сырой, замороженный, пастеризованный",
+    "aliases": []
+  },
+  "329716": {
+    "en": "Egg, yolk, dried",
+    "ru": "Яичный желток, сушёный",
+    "aliases": []
+  },
+  "330137": {
+    "en": "Yogurt, Greek, plain, nonfat",
+    "ru": "Йогурт, греческий, простой, обезжиренный",
+    "aliases": []
+  },
+  "330415": {
+    "en": "Yogurt, Greek, strawberry, nonfat",
+    "ru": "Йогурт, греческий, клубничный, обезжиренный",
+    "aliases": []
+  },
+  "330458": {
+    "en": "Oil, coconut",
+    "ru": "Масло растительное, кокосовое",
+    "aliases": []
+  },
+  "331897": {
+    "en": "Chicken, broilers or fryers, drumstick, meat only, cooked, braised",
+    "ru": "Курица, бройлеры, голень, только мясо, приготовленная, тушёная",
+    "aliases": [
+      "варёный",
+      "приготовленный",
+      "тушёный"
+    ]
+  },
+  "331960": {
+    "en": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, cooked, braised",
+    "ru": "Курица, бройлеры, грудка, без кожи, без кости, только мясо, приготовленная, тушёная",
+    "aliases": [
+      "варёный",
+      "приготовленный",
+      "тушёный"
+    ]
+  },
+  "332282": {
+    "en": "Sauce, pasta, spaghetti/marinara, ready-to-serve",
+    "ru": "Соус, для макарон, для спагетти / маринара, готовый к употреблению",
+    "aliases": []
+  },
+  "332397": {
+    "en": "Ham, sliced, pre-packaged, deli meat (96%fat free, water added)",
+    "ru": "Ветчина, нарезанная, фасованная, мясная нарезка (96 % без жира, с добавленной водой)",
+    "aliases": []
+  },
+  "332791": {
+    "en": "Olives, green, Manzanilla, stuffed with pimiento",
+    "ru": "Оливки, зелёные, мансанилья, фаршированные перцем пимьенто",
+    "aliases": [
+      "зелёный"
+    ]
+  },
+  "333008": {
+    "en": "Cookies, oatmeal, soft, with raisins",
+    "ru": "Печенье, овсяное, мягкое, с изюмом",
+    "aliases": [
+      "овсяный"
+    ]
+  },
+  "333281": {
+    "en": "Tomatoes, canned, red, ripe, diced",
+    "ru": "Помидоры, консервированные, красные, спелые, кубиками",
+    "aliases": [
+      "консервированный",
+      "красный",
+      "спелый"
+    ]
+  },
+  "333374": {
+    "en": "Fish, haddock, raw",
+    "ru": "Рыба, пикша, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "333476": {
+    "en": "Fish, pollock, raw",
+    "ru": "Рыба, минтай, сырой",
+    "aliases": []
+  },
+  "334194": {
+    "en": "Fish, tuna, light, canned in water, drained solids",
+    "ru": "Рыба, тунец, светлый, консервированный в воде, без жидкости",
+    "aliases": []
+  },
+  "334536": {
+    "en": "Restaurant, Chinese, fried rice, without meat",
+    "ru": "Ресторанное блюдо, китайское, жареный рис, без мяса",
+    "aliases": [
+      "ресторанный"
+    ]
+  },
+  "334628": {
+    "en": "Restaurant, Latino, tamale, pork",
+    "ru": "Ресторанное блюдо, латиноамериканское, тамале, свиное",
+    "aliases": [
+      "ресторанный",
+      "свиной"
+    ]
+  },
+  "334720": {
+    "en": "Restaurant, Latino, pupusas con frijoles (pupusas, bean)",
+    "ru": "Ресторанное блюдо, латиноамериканское, пупусы с фасолью",
+    "aliases": [
+      "ресторанный"
+    ]
+  },
+  "746758": {
+    "en": "Beef, loin, tenderloin roast, separable lean only, boneless, trimmed to 0\" fat, select, cooked, roasted",
+    "ru": "Говядина, корейка, ростбиф из вырезки, только постная часть, без кости, жир срезан полностью, сорт Select, приготовленная, запечённая",
+    "aliases": [
+      "варёный",
+      "запечённый",
+      "постный",
+      "приготовленный"
+    ]
+  },
+  "746759": {
+    "en": "Beef, loin, top loin steak, boneless, lip-on, separable lean only, trimmed to 1/8\" fat, choice, raw",
+    "ru": "Говядина, корейка, стейк стриплойн, без кости, с краевой полоской жира, только постная часть, жир срезан до ⅛ дюйма, сорт Choice, сырая",
+    "aliases": [
+      "постный",
+      "сырой"
+    ]
+  },
+  "746760": {
+    "en": "Beef, round, eye of round roast, boneless, separable lean only, trimmed to 0\" fat, select, raw",
+    "ru": "Говядина, задняя часть ноги, ростбиф из глазка раунда, без кости, только постная часть, жир срезан полностью, сорт Select, сырая",
+    "aliases": [
+      "постный",
+      "сырой"
+    ]
+  },
+  "746761": {
+    "en": "Beef, round, top round roast, boneless, separable lean only, trimmed to 0\" fat, select, raw",
+    "ru": "Говядина, задняя часть ноги, ростбиф из верхнего раунда, без кости, только постная часть, жир срезан полностью, сорт Select, сырая",
+    "aliases": [
+      "постный",
+      "сырой"
+    ]
+  },
+  "746762": {
+    "en": "Beef, short loin, porterhouse steak, separable lean only, trimmed to 1/8\" fat, select, raw",
+    "ru": "Говядина, короткая поясница, стейк портерхаус, только постная часть, жир срезан до ⅛ дюйма, сорт Select, сырая",
+    "aliases": [
+      "постный",
+      "сырой"
+    ]
+  },
+  "746763": {
+    "en": "Beef, short loin, t-bone steak, bone-in, separable lean only, trimmed to 1/8\" fat, choice, cooked, grilled",
+    "ru": "Говядина, короткая поясница, стейк ти-бон, на кости, только постная часть, жир срезан до ⅛ дюйма, сорт Choice, приготовленная, жаренная на гриле",
+    "aliases": [
+      "варёный",
+      "жареный",
+      "постный",
+      "приготовленный"
+    ]
+  },
+  "746764": {
+    "en": "Carrots, frozen, unprepared",
+    "ru": "Морковь, замороженная, неприготовленная",
+    "aliases": [
+      "замороженный",
+      "неприготовленный"
+    ]
+  },
+  "746765": {
+    "en": "Cheese, dry white, queso seco",
+    "ru": "Сыр, сухой белый, кесо секо",
+    "aliases": []
+  },
+  "746766": {
+    "en": "Cheese, ricotta, whole milk",
+    "ru": "Сыр, рикотта, из цельного молока",
+    "aliases": [
+      "целый"
+    ]
+  },
+  "746767": {
+    "en": "Cheese, swiss",
+    "ru": "Сыр, швейцарский",
+    "aliases": []
+  },
+  "746768": {
+    "en": "Figs, dried, uncooked",
+    "ru": "Инжир, сушёный, без тепловой обработки",
+    "aliases": []
+  },
+  "746769": {
+    "en": "Lettuce, cos or romaine, raw",
+    "ru": "Салат-латук, ромэн, свежий",
+    "aliases": []
+  },
+  "746770": {
+    "en": "Melons, cantaloupe, raw",
+    "ru": "Дыни, канталупа, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "746771": {
+    "en": "Oranges, raw, navels",
+    "ru": "Апельсины, свежие, навел",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "746772": {
+    "en": "Milk, lowfat, fluid, 1% milkfat, with added vitamin A and vitamin D",
+    "ru": "Молоко, нежирное, жидкое, 1 % жирности, с добавленными витаминами A и D",
+    "aliases": [
+      "нежирный"
+    ]
+  },
+  "746773": {
+    "en": "Pears, raw, bartlett",
+    "ru": "Груши, свежие, бартлетт",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "746774": {
+    "en": "Restaurant, Chinese, sweet and sour pork",
+    "ru": "Ресторанное блюдо, китайское, кисло-сладкая свинина",
+    "aliases": [
+      "ресторанный",
+      "сладкий"
+    ]
+  },
+  "746775": {
+    "en": "Salt, table, iodized",
+    "ru": "Соль, столовая, йодированная",
+    "aliases": []
+  },
+  "746776": {
+    "en": "Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)",
+    "ru": "Молоко, обезжиренное, жидкое, с добавленными витаминами A и D",
+    "aliases": [
+      "обезжиренный"
+    ]
+  },
+  "746777": {
+    "en": "Sauce, salsa, ready-to-serve",
+    "ru": "Соус, сальса, готовый к употреблению",
+    "aliases": []
+  },
+  "746778": {
+    "en": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D",
+    "ru": "Молоко, пониженной жирности, жидкое, 2 % жирности, с добавленными витаминами A и D",
+    "aliases": []
+  },
+  "746779": {
+    "en": "Sausage, breakfast sausage, beef, pre-cooked, unprepared",
+    "ru": "Колбаса, для завтрака, говяжья, предварительно приготовленная, неприготовленная",
+    "aliases": [
+      "варёный",
+      "говяжий",
+      "неприготовленный",
+      "приготовленный"
+    ]
+  },
+  "746780": {
+    "en": "Sausage, Italian, pork, mild, cooked, pan-fried",
+    "ru": "Колбаса, итальянская, свиная, неострая, приготовленная, жаренная на сковороде",
+    "aliases": [
+      "варёный",
+      "жареный",
+      "приготовленный",
+      "свиной"
+    ]
+  },
+  "746781": {
+    "en": "Sausage, pork, chorizo, link or ground, cooked, pan-fried",
+    "ru": "Колбаса, свиная, чоризо, колбаски или фарш, приготовленная, жаренная на сковороде",
+    "aliases": [
+      "варёный",
+      "жареный",
+      "приготовленный",
+      "свиной"
+    ]
+  },
+  "746782": {
+    "en": "Milk, whole, 3.25% milkfat, with added vitamin D",
+    "ru": "Молоко цельное, 3,25 % жирности, с добавленным витамином D",
+    "aliases": [
+      "целый"
+    ]
+  },
+  "746783": {
+    "en": "Sausage, turkey, breakfast links, mild, raw",
+    "ru": "Колбаса, из индейки, колбаски для завтрака, неострая, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "746784": {
+    "en": "Sugars, granulated",
+    "ru": "Сахар, гранулированный",
+    "aliases": []
+  },
+  "746785": {
+    "en": "Turkey, ground, 93% lean, 7% fat, pan-broiled crumbles",
+    "ru": "Индейка, фарш, 93 % постного мяса, 7 % жира, обжаренная кусочками на сковороде",
+    "aliases": [
+      "обжаренный",
+      "постный"
+    ]
+  },
+  "746952": {
+    "en": "Ham, sliced, restaurant",
+    "ru": "Ветчина, нарезанная, ресторанная",
+    "aliases": [
+      "ресторанный"
+    ]
+  },
+  "747429": {
+    "en": "Cheese, American, restaurant",
+    "ru": "Сыр, американский, ресторанный",
+    "aliases": []
+  },
+  "747430": {
+    "en": "Beans, Dry, Medium Red (0% moisture)",
+    "ru": "Фасоль, сухая, красная среднего оттенка (0 % влажности)",
+    "aliases": [
+      "красный",
+      "сухой"
+    ]
+  },
+  "747431": {
+    "en": "Beans, Dry, Red (0% moisture)",
+    "ru": "Фасоль, сухая, красная (0 % влажности)",
+    "aliases": [
+      "красный",
+      "сухой"
+    ]
+  },
+  "747432": {
+    "en": "Beans, Dry, Flor de Mayo (0% moisture)",
+    "ru": "Фасоль, сухая, флор-де-майо (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747433": {
+    "en": "Beans, Dry, Brown (0% moisture)",
+    "ru": "Фасоль, сухая, коричневая (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747434": {
+    "en": "Beans, Dry, Tan (0% moisture)",
+    "ru": "Фасоль, сухая, бежевая (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747435": {
+    "en": "Beans, Dry, Light Tan (0% moisture)",
+    "ru": "Фасоль, сухая, светло-бежевая (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747436": {
+    "en": "Beans, Dry, Carioca (0% moisture)",
+    "ru": "Фасоль, сухая, кариока (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747437": {
+    "en": "Beans, Dry, Cranberry (0% moisture)",
+    "ru": "Фасоль, сухая, клюквенная (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747438": {
+    "en": "Beans, Dry, Light Red Kidney (0% moisture)",
+    "ru": "Фасоль, сухая, кидни светло-красная (0 % влажности)",
+    "aliases": [
+      "красный",
+      "сухой"
+    ]
+  },
+  "747439": {
+    "en": "Beans, Dry, Pink (0% moisture)",
+    "ru": "Фасоль, сухая, розовая (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747440": {
+    "en": "Beans, Dry, Dark Red Kidney (0% moisture)",
+    "ru": "Фасоль, сухая, кидни тёмно-красная (0 % влажности)",
+    "aliases": [
+      "красный",
+      "сухой"
+    ]
+  },
+  "747441": {
+    "en": "Beans, Dry, Navy (0% moisture)",
+    "ru": "Фасоль, сухая, нэви (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747442": {
+    "en": "Beans, Dry, Small White (0% moisture)",
+    "ru": "Фасоль, сухая, мелкая белая (0 % влажности)",
+    "aliases": [
+      "белый",
+      "сухой"
+    ]
+  },
+  "747443": {
+    "en": "Beans, Dry, Small Red (0% moisture)",
+    "ru": "Фасоль, сухая, мелкая красная (0 % влажности)",
+    "aliases": [
+      "красный",
+      "сухой"
+    ]
+  },
+  "747444": {
+    "en": "Beans, Dry, Black (0% moisture)",
+    "ru": "Фасоль, сухая, чёрная (0 % влажности)",
+    "aliases": [
+      "сухой",
+      "чёрный"
+    ]
+  },
+  "747445": {
+    "en": "Beans, Dry, Pinto (0% moisture)",
+    "ru": "Фасоль, сухая, пинто (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747446": {
+    "en": "Beans, Dry, Great Northern (0% moisture)",
+    "ru": "Фасоль, сухая, грейт нортерн (0 % влажности)",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "747447": {
+    "en": "Broccoli, raw",
+    "ru": "Брокколи, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "747693": {
+    "en": "Ketchup, restaurant",
+    "ru": "Кетчуп, ресторанный",
+    "aliases": []
+  },
+  "747997": {
+    "en": "Eggs, Grade A, Large, egg white",
+    "ru": "Яйца, категория A, крупные, яичный белок",
+    "aliases": []
+  },
+  "748236": {
+    "en": "Eggs, Grade A, Large, egg yolk",
+    "ru": "Яйца, категория A, крупные, яичный желток",
+    "aliases": []
+  },
+  "748278": {
+    "en": "Oil, canola",
+    "ru": "Масло растительное, рапсовое (канола)",
+    "aliases": []
+  },
+  "748323": {
+    "en": "Oil, corn",
+    "ru": "Масло растительное, кукурузное",
+    "aliases": [
+      "кукурузный"
+    ]
+  },
+  "748366": {
+    "en": "Oil, soybean",
+    "ru": "Масло растительное, соевое",
+    "aliases": [
+      "соевый"
+    ]
+  },
+  "748608": {
+    "en": "Oil, olive, extra virgin",
+    "ru": "Масло растительное, оливковое, первого холодного отжима (extra virgin)",
+    "aliases": []
+  },
+  "748967": {
+    "en": "Eggs, Grade A, Large, egg whole",
+    "ru": "Яйца, категория A, крупные",
+    "aliases": []
+  },
+  "749420": {
+    "en": "Pork, cured, bacon, cooked, restaurant",
+    "ru": "Свинина, солёная, бекон, приготовленная, ресторанная",
+    "aliases": [
+      "варёный",
+      "приготовленный",
+      "ресторанный"
+    ]
+  },
+  "789828": {
+    "en": "Butter, stick, unsalted",
+    "ru": "Масло сливочное, бруском, без соли",
+    "aliases": []
+  },
+  "789890": {
+    "en": "Flour, wheat, all-purpose, enriched, bleached",
+    "ru": "Мука, пшеничная, универсальная, обогащённая, отбелённая",
+    "aliases": [
+      "обогащённый",
+      "пшеничный"
+    ]
+  },
+  "789951": {
+    "en": "Flour, wheat, all-purpose, enriched, unbleached",
+    "ru": "Мука, пшеничная, универсальная, обогащённая, неотбелённая",
+    "aliases": [
+      "обогащённый",
+      "пшеничный"
+    ]
+  },
+  "790018": {
+    "en": "Flour, wheat, all-purpose, unenriched, unbleached",
+    "ru": "Мука, пшеничная, универсальная, необогащённая, неотбелённая",
+    "aliases": [
+      "необогащённый",
+      "пшеничный"
+    ]
+  },
+  "790085": {
+    "en": "Flour, whole wheat, unenriched",
+    "ru": "Мука, пшеничная цельнозерновая, необогащённая",
+    "aliases": [
+      "необогащённый",
+      "пшеничный",
+      "цельнозерновой"
+    ]
+  },
+  "790146": {
+    "en": "Flour, bread, white, enriched, unbleached",
+    "ru": "Мука, хлебопекарная, белая, обогащённая, неотбелённая",
+    "aliases": [
+      "белый",
+      "обогащённый"
+    ]
+  },
+  "790214": {
+    "en": "Flour, rice, white, unenriched",
+    "ru": "Мука, рисовая, белая, необогащённая",
+    "aliases": [
+      "белый",
+      "необогащённый",
+      "рисовый"
+    ]
+  },
+  "790276": {
+    "en": "Flour, corn, yellow, fine meal, enriched",
+    "ru": "Мука, кукурузная, жёлтая, мелкого помола, обогащённая",
+    "aliases": [
+      "жёлтый",
+      "кукурузный",
+      "обогащённый"
+    ]
+  },
+  "790508": {
+    "en": "Butter, stick, salted",
+    "ru": "Масло сливочное, бруском, солёное",
+    "aliases": []
+  },
+  "790577": {
+    "en": "Onions, red, raw",
+    "ru": "Лук, красный, свежий",
+    "aliases": []
+  },
+  "790646": {
+    "en": "Onions, yellow, raw",
+    "ru": "Лук, жёлтый, свежий",
+    "aliases": []
+  },
+  "1104647": {
+    "en": "Garlic, raw",
+    "ru": "Чеснок, свежий",
+    "aliases": []
+  },
+  "1104705": {
+    "en": "Flour, soy, defatted",
+    "ru": "Мука, соевая, обезжиренная",
+    "aliases": [
+      "обезжиренный",
+      "соевый"
+    ]
+  },
+  "1104766": {
+    "en": "Flour, soy, full-fat",
+    "ru": "Мука, соевая, полножирная",
+    "aliases": [
+      "полножирный",
+      "соевый"
+    ]
+  },
+  "1104812": {
+    "en": "Flour, rice, brown",
+    "ru": "Мука, рисовая, бурая",
+    "aliases": [
+      "бурый",
+      "рисовый"
+    ]
+  },
+  "1104867": {
+    "en": "Flour, rice, glutinous",
+    "ru": "Мука, рисовая, из клейкого риса",
+    "aliases": [
+      "рисовый"
+    ]
+  },
+  "1104913": {
+    "en": "Flour, pastry, unenriched, unbleached",
+    "ru": "Мука, кондитерская, необогащённая, неотбелённая",
+    "aliases": [
+      "необогащённый"
+    ]
+  },
+  "1104962": {
+    "en": "Onions, white, raw",
+    "ru": "Лук, белый, свежий",
+    "aliases": []
+  },
+  "1105073": {
+    "en": "Bananas, overripe, raw",
+    "ru": "Бананы, перезрелые, свежие",
+    "aliases": [
+      "перезрелый",
+      "свежий"
+    ]
+  },
+  "1105314": {
+    "en": "Bananas, ripe and slightly ripe, raw",
+    "ru": "Бананы, спелые и слегка недозрелые, свежие",
+    "aliases": [
+      "недозрелый",
+      "свежий",
+      "спелый"
+    ]
+  },
+  "1750339": {
+    "en": "Apples, red delicious, with skin, raw",
+    "ru": "Яблоки, ред делишес, с кожицей, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "1750340": {
+    "en": "Apples, fuji, with skin, raw",
+    "ru": "Яблоки, фуджи, с кожицей, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "1750341": {
+    "en": "Apples, gala, with skin, raw",
+    "ru": "Яблоки, гала, с кожицей, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "1750342": {
+    "en": "Apples, granny smith, with skin, raw",
+    "ru": "Яблоки, гренни смит, с кожицей, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "1750343": {
+    "en": "Apples, honeycrisp, with skin, raw",
+    "ru": "Яблоки, ханикрисп, с кожицей, свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "1750348": {
+    "en": "Oil, peanut",
+    "ru": "Масло растительное, арахисовое",
+    "aliases": []
+  },
+  "1750349": {
+    "en": "Oil, sunflower",
+    "ru": "Масло растительное, подсолнечное",
+    "aliases": []
+  },
+  "1750350": {
+    "en": "Oil, safflower",
+    "ru": "Масло растительное, сафлоровое",
+    "aliases": []
+  },
+  "1750351": {
+    "en": "Oil, olive, extra light",
+    "ru": "Масло растительное, оливковое, особо лёгкое (extra light)",
+    "aliases": []
+  },
+  "1999626": {
+    "en": "Mushroom, lion's mane",
+    "ru": "Грибы, ежовик гребенчатый",
+    "aliases": []
+  },
+  "1999627": {
+    "en": "Mushroom, oyster",
+    "ru": "Грибы, вешенка",
+    "aliases": []
+  },
+  "1999628": {
+    "en": "Mushrooms, shiitake",
+    "ru": "Грибы, шиитаке",
+    "aliases": []
+  },
+  "1999629": {
+    "en": "Mushrooms, white button",
+    "ru": "Шампиньоны, белые",
+    "aliases": [
+      "белый"
+    ]
+  },
+  "1999630": {
+    "en": "Soy milk, unsweetened, plain, shelf stable",
+    "ru": "Соевое молоко, без сахара, без вкусовых добавок, длительного хранения",
+    "aliases": [
+      "соевый"
+    ]
+  },
+  "1999631": {
+    "en": "Almond milk, unsweetened, plain, shelf stable",
+    "ru": "Миндальное молоко, без сахара, без вкусовых добавок, длительного хранения",
+    "aliases": []
+  },
+  "1999632": {
+    "en": "Spinach, baby",
+    "ru": "Шпинат, молодой",
+    "aliases": []
+  },
+  "1999633": {
+    "en": "Spinach, mature",
+    "ru": "Шпинат, зрелый",
+    "aliases": []
+  },
+  "1999634": {
+    "en": "Tomato, roma",
+    "ru": "Помидор, рома",
+    "aliases": []
+  },
+  "2003586": {
+    "en": "Flour, 00",
+    "ru": "Мука, типа 00",
+    "aliases": []
+  },
+  "2003587": {
+    "en": "Flour, spelt, whole grain",
+    "ru": "Мука, из полбы, цельнозерновая",
+    "aliases": [
+      "цельнозерновой"
+    ]
+  },
+  "2003588": {
+    "en": "Flour, semolina, coarse and semi-coarse",
+    "ru": "Мука, семолина, грубого и среднего помола",
+    "aliases": []
+  },
+  "2003589": {
+    "en": "Flour, semolina, fine",
+    "ru": "Мука, семолина, мелкого помола",
+    "aliases": []
+  },
+  "2003590": {
+    "en": "Apple juice, with added vitamin C, from concentrate, shelf stable",
+    "ru": "Яблочный сок, с добавленным витамином С, из концентрата, длительного хранения",
+    "aliases": []
+  },
+  "2003591": {
+    "en": "Orange juice, no pulp, not fortified, from concentrate, refrigerated",
+    "ru": "Апельсиновый сок, без мякоти, необогащённый, из концентрата, охлаждённый",
+    "aliases": []
+  },
+  "2003592": {
+    "en": "Grape juice, purple, with added vitamin C, from concentrate, shelf stable",
+    "ru": "Виноградный сок, фиолетовый, с добавленным витамином С, из концентрата, длительного хранения",
+    "aliases": []
+  },
+  "2003593": {
+    "en": "Grape juice, white, with added vitamin C, from concentrate, shelf stable",
+    "ru": "Виноградный сок, белый, с добавленным витамином С, из концентрата, длительного хранения",
+    "aliases": []
+  },
+  "2003594": {
+    "en": "Cranberry juice, not fortified, from concentrate, shelf stable",
+    "ru": "Клюквенный сок, необогащённый, из концентрата, длительного хранения",
+    "aliases": []
+  },
+  "2003595": {
+    "en": "Grapefruit juice, red, not fortified, not from concentrate, refrigerated",
+    "ru": "Грейпфрутовый сок, красный, необогащённый, прямого отжима, охлаждённый",
+    "aliases": []
+  },
+  "2003596": {
+    "en": "Tomato juice, with added ingredients, from concentrate, shelf stable",
+    "ru": "Томатный сок, с добавленными ингредиентами, из концентрата, длительного хранения",
+    "aliases": []
+  },
+  "2003597": {
+    "en": "Orange juice, no pulp, not fortified, not from concentrate, refrigerated",
+    "ru": "Апельсиновый сок, без мякоти, необогащённый, прямого отжима, охлаждённый",
+    "aliases": []
+  },
+  "2003598": {
+    "en": "Mushroom, portabella",
+    "ru": "Грибы, портобелло",
+    "aliases": []
+  },
+  "2003599": {
+    "en": "Mushroom, king oyster",
+    "ru": "Грибы, вешенка королевская",
+    "aliases": []
+  },
+  "2003600": {
+    "en": "Mushroom, enoki",
+    "ru": "Грибы, эноки",
+    "aliases": []
+  },
+  "2003601": {
+    "en": "Mushroom, crimini",
+    "ru": "Грибы, кримини",
+    "aliases": []
+  },
+  "2003602": {
+    "en": "Mushroom, maitake",
+    "ru": "Грибы, майтаке",
+    "aliases": []
+  },
+  "2003603": {
+    "en": "Mushroom, beech",
+    "ru": "Грибы, буковые (шимэдзи)",
+    "aliases": []
+  },
+  "2003604": {
+    "en": "Mushroom, pioppini",
+    "ru": "Грибы, пиоппино",
+    "aliases": []
+  },
+  "2257044": {
+    "en": "Soy milk, sweetened, plain, refrigerated",
+    "ru": "Соевое молоко, подслащённое, без вкусовых добавок, охлаждённое",
+    "aliases": [
+      "охлаждённый",
+      "подслащённый",
+      "соевый"
+    ]
+  },
+  "2257045": {
+    "en": "Almond milk, unsweetened, plain, refrigerated",
+    "ru": "Миндальное молоко, без сахара, без вкусовых добавок, охлаждённое",
+    "aliases": [
+      "охлаждённый"
+    ]
+  },
+  "2257046": {
+    "en": "Oat milk, unsweetened, plain, refrigerated",
+    "ru": "Овсяное молоко, без сахара, без вкусовых добавок, охлаждённое",
+    "aliases": [
+      "овсяный",
+      "охлаждённый"
+    ]
+  },
+  "2258586": {
+    "en": "Carrots, mature, raw",
+    "ru": "Морковь, зрелая, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2258587": {
+    "en": "Carrots, baby, raw",
+    "ru": "Морковь, молодая (бэби), свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2258588": {
+    "en": "Peppers, bell, green, raw",
+    "ru": "Перец, сладкий, зелёный, свежий",
+    "aliases": []
+  },
+  "2258589": {
+    "en": "Peppers, bell, yellow, raw",
+    "ru": "Перец, сладкий, жёлтый, свежий",
+    "aliases": []
+  },
+  "2258590": {
+    "en": "Peppers, bell, red, raw",
+    "ru": "Перец, сладкий, красный, свежий",
+    "aliases": []
+  },
+  "2258591": {
+    "en": "Peppers, bell, orange, raw",
+    "ru": "Перец, сладкий, оранжевый, свежий",
+    "aliases": []
+  },
+  "2259792": {
+    "en": "Buttermilk, low fat",
+    "ru": "Пахта, нежирная",
+    "aliases": [
+      "нежирный"
+    ]
+  },
+  "2259793": {
+    "en": "Yogurt, plain, whole milk",
+    "ru": "Йогурт, простой, из цельного молока",
+    "aliases": [
+      "целый"
+    ]
+  },
+  "2259794": {
+    "en": "Yogurt, Greek, plain, whole milk",
+    "ru": "Йогурт, греческий, простой, из цельного молока",
+    "aliases": [
+      "целый"
+    ]
+  },
+  "2259795": {
+    "en": "Cheese, parmesan, grated, refrigerated",
+    "ru": "Сыр, пармезан, тёртый, охлаждённый",
+    "aliases": []
+  },
+  "2259796": {
+    "en": "Cheese, feta, whole milk, crumbled",
+    "ru": "Сыр, фета, из цельного молока, раскрошенный",
+    "aliases": [
+      "целый"
+    ]
+  },
+  "2261420": {
+    "en": "Flour, almond",
+    "ru": "Мука, миндальная",
+    "aliases": []
+  },
+  "2261421": {
+    "en": "Flour, oat, whole grain",
+    "ru": "Мука, овсяная, цельнозерновая",
+    "aliases": [
+      "овсяный",
+      "цельнозерновой"
+    ]
+  },
+  "2261422": {
+    "en": "Flour, potato",
+    "ru": "Мука, картофельная",
+    "aliases": []
+  },
+  "2262072": {
+    "en": "Peanut butter, creamy",
+    "ru": "Арахисовая паста, однородная",
+    "aliases": []
+  },
+  "2262073": {
+    "en": "Sesame butter, creamy",
+    "ru": "Кунжутная паста (тахини), однородная",
+    "aliases": []
+  },
+  "2262074": {
+    "en": "Almond butter, creamy",
+    "ru": "Миндальная паста, однородная",
+    "aliases": []
+  },
+  "2262075": {
+    "en": "Flaxseed, ground",
+    "ru": "Семена льна, молотые",
+    "aliases": []
+  },
+  "2346384": {
+    "en": "Cottage cheese, full fat, large or small curd",
+    "ru": "Творог зернёный (коттедж), полной жирности, крупного или мелкого зерна",
+    "aliases": []
+  },
+  "2346385": {
+    "en": "Cream cheese, full fat, block",
+    "ru": "Сыр сливочный, полной жирности, бруском",
+    "aliases": []
+  },
+  "2346386": {
+    "en": "Cream, heavy",
+    "ru": "Сливки, жирные",
+    "aliases": []
+  },
+  "2346387": {
+    "en": "Cream, sour, full fat",
+    "ru": "Сметана, полной жирности",
+    "aliases": []
+  },
+  "2346388": {
+    "en": "Lettuce, iceberg, raw",
+    "ru": "Салат-латук, айсберг, свежий",
+    "aliases": []
+  },
+  "2346389": {
+    "en": "Lettuce, romaine, green, raw",
+    "ru": "Салат-латук, ромэн, зелёный, свежий",
+    "aliases": []
+  },
+  "2346390": {
+    "en": "Lettuce, leaf, red, raw",
+    "ru": "Салат-латук, листовой, красный, свежий",
+    "aliases": []
+  },
+  "2346391": {
+    "en": "Lettuce, leaf, green, raw",
+    "ru": "Салат-латук, листовой, зелёный, свежий",
+    "aliases": []
+  },
+  "2346392": {
+    "en": "Nuts, pine nuts, raw",
+    "ru": "Орехи, кедровые, сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2346393": {
+    "en": "Nuts, almonds, whole, raw",
+    "ru": "Орехи, миндаль, целый, сырой",
+    "aliases": []
+  },
+  "2346394": {
+    "en": "Nuts, walnuts, English, halves, raw",
+    "ru": "Орехи, грецкие (английские), половинки, сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2346395": {
+    "en": "Nuts, pecans, halves, raw",
+    "ru": "Орехи, пекан, половинки, сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2346396": {
+    "en": "Oats, whole grain, rolled, old fashioned",
+    "ru": "Овёс, цельнозерновой, плющеный, традиционные хлопья",
+    "aliases": []
+  },
+  "2346397": {
+    "en": "Oats, whole grain, steel cut",
+    "ru": "Овёс, цельнозерновой, дроблёный",
+    "aliases": []
+  },
+  "2346398": {
+    "en": "Pineapple, raw",
+    "ru": "Ананас, свежий",
+    "aliases": []
+  },
+  "2346399": {
+    "en": "Cherries, sweet, dark red, raw",
+    "ru": "Черешня, тёмно-красная, свежая",
+    "aliases": [
+      "красный",
+      "свежий"
+    ]
+  },
+  "2346400": {
+    "en": "Beans, snap, green, raw",
+    "ru": "Фасоль, стручковая, зелёная, свежая",
+    "aliases": [
+      "зелёный",
+      "свежий"
+    ]
+  },
+  "2346401": {
+    "en": "Potatoes, russet, without skin, raw",
+    "ru": "Картофель, рассет, без кожуры, свежий",
+    "aliases": []
+  },
+  "2346402": {
+    "en": "Potatoes, red, without skin, raw",
+    "ru": "Картофель, красный, без кожуры, свежий",
+    "aliases": []
+  },
+  "2346403": {
+    "en": "Potatoes, gold, without skin, raw",
+    "ru": "Картофель, золотистый, без кожуры, свежий",
+    "aliases": []
+  },
+  "2346404": {
+    "en": "Sweet potatoes, orange flesh, without skin, raw",
+    "ru": "Батат, с оранжевой мякотью, без кожуры, свежий",
+    "aliases": []
+  },
+  "2346405": {
+    "en": "Celery, raw",
+    "ru": "Сельдерей, свежий",
+    "aliases": []
+  },
+  "2346406": {
+    "en": "Cucumber, with peel, raw",
+    "ru": "Огурец, с кожурой, свежий",
+    "aliases": []
+  },
+  "2346407": {
+    "en": "Cabbage, green, raw",
+    "ru": "Капуста, зелёная, свежая",
+    "aliases": [
+      "зелёный",
+      "свежий"
+    ]
+  },
+  "2346408": {
+    "en": "Cabbage, red, raw",
+    "ru": "Капуста, красная, свежая",
+    "aliases": [
+      "красный",
+      "свежий"
+    ]
+  },
+  "2346409": {
+    "en": "Strawberries, raw",
+    "ru": "Клубника, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2346410": {
+    "en": "Raspberries, raw",
+    "ru": "Малина, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2346411": {
+    "en": "Blueberries, raw",
+    "ru": "Голубика, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2346412": {
+    "en": "Grapes, red, seedless, raw",
+    "ru": "Виноград, красный, без косточек, свежий",
+    "aliases": []
+  },
+  "2346413": {
+    "en": "Grapes, green, seedless, raw",
+    "ru": "Виноград, зелёный, без косточек, свежий",
+    "aliases": []
+  },
+  "2346414": {
+    "en": "Applesauce, unsweetened, with added vitamin C",
+    "ru": "Яблочное пюре, без сахара, с добавленным витамином С",
+    "aliases": []
+  },
+  "2512371": {
+    "en": "Flour, amaranth",
+    "ru": "Мука, амарантовая",
+    "aliases": []
+  },
+  "2512372": {
+    "en": "Flour, quinoa",
+    "ru": "Мука, из киноа",
+    "aliases": []
+  },
+  "2512373": {
+    "en": "Flour, sorghum",
+    "ru": "Мука, из сорго",
+    "aliases": []
+  },
+  "2512374": {
+    "en": "Flour, buckwheat",
+    "ru": "Мука, гречневая",
+    "aliases": []
+  },
+  "2512375": {
+    "en": "Flour, rye",
+    "ru": "Мука, ржаная",
+    "aliases": []
+  },
+  "2512376": {
+    "en": "Flour, barley",
+    "ru": "Мука, ячменная",
+    "aliases": []
+  },
+  "2512377": {
+    "en": "Flour, cassava",
+    "ru": "Мука, из маниоки",
+    "aliases": []
+  },
+  "2512378": {
+    "en": "Buckwheat, whole grain",
+    "ru": "Гречиха, цельное зерно",
+    "aliases": [
+      "целый"
+    ]
+  },
+  "2512379": {
+    "en": "Millet, whole grain",
+    "ru": "Просо, цельное зерно",
+    "aliases": [
+      "целый"
+    ]
+  },
+  "2512380": {
+    "en": "Rice, brown, long grain, unenriched, raw",
+    "ru": "Рис, бурый, длиннозёрный, необогащённый, сырой",
+    "aliases": []
+  },
+  "2512381": {
+    "en": "Rice, white, long grain, unenriched, raw",
+    "ru": "Рис, белый, длиннозёрный, необогащённый, сырой",
+    "aliases": []
+  },
+  "2514743": {
+    "en": "Beef, ground, 90% lean meat / 10% fat, raw",
+    "ru": "Говядина, фарш, 90 % постного мяса / 10 % жира, сырая",
+    "aliases": [
+      "постный",
+      "сырой"
+    ]
+  },
+  "2514744": {
+    "en": "Beef, ground, 80% lean meat / 20% fat, raw",
+    "ru": "Говядина, фарш, 80 % постного мяса / 20 % жира, сырая",
+    "aliases": [
+      "постный",
+      "сырой"
+    ]
+  },
+  "2514745": {
+    "en": "Pork, ground, raw",
+    "ru": "Свинина, фарш, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2514746": {
+    "en": "Chicken, ground, with additives, raw",
+    "ru": "Курица, фарш, с добавками, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2514747": {
+    "en": "Turkey, ground, 93% lean/ 7% fat, raw",
+    "ru": "Индейка, фарш, 93 % постного мяса / 7 % жира, сырая",
+    "aliases": [
+      "постный",
+      "сырой"
+    ]
+  },
+  "2515373": {
+    "en": "Nuts, brazilnuts, raw",
+    "ru": "Орехи, бразильские, сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2515374": {
+    "en": "Nuts, cashew nuts, raw",
+    "ru": "Орехи, кешью, сырой",
+    "aliases": []
+  },
+  "2515375": {
+    "en": "Nuts, hazelnuts or filberts, raw",
+    "ru": "Орехи, фундук (лещина), сырой",
+    "aliases": []
+  },
+  "2515376": {
+    "en": "Peanuts, raw",
+    "ru": "Арахис, сырой",
+    "aliases": []
+  },
+  "2515377": {
+    "en": "Flour, chestnut",
+    "ru": "Мука, каштановая",
+    "aliases": []
+  },
+  "2515378": {
+    "en": "Nuts, macadamia nuts, raw",
+    "ru": "Орехи, макадамия, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2515379": {
+    "en": "Nuts, pistachio nuts, raw",
+    "ru": "Орехи, фисташки, сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2515380": {
+    "en": "Seeds, pumpkin seeds (pepitas), raw",
+    "ru": "Семена, тыквенные семечки (пепитас), сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2515381": {
+    "en": "Seeds, sunflower seed, kernel, raw",
+    "ru": "Семена, подсолнечника, ядра, сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2515382": {
+    "en": "Flour, coconut",
+    "ru": "Мука, кокосовая",
+    "aliases": []
+  },
+  "2644281": {
+    "en": "Beans, cannellini, dry",
+    "ru": "Фасоль, каннеллини, сухая",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "2644282": {
+    "en": "Chickpeas, (garbanzo beans, bengal gram), dry",
+    "ru": "Нут (турецкий горох, бенгальский горох), сухой",
+    "aliases": []
+  },
+  "2644283": {
+    "en": "Lentils, dry",
+    "ru": "Чечевица, сухая",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "2644284": {
+    "en": "Blackeye pea, dry",
+    "ru": "Вигна (чёрный глаз), сухая",
+    "aliases": [
+      "сухой"
+    ]
+  },
+  "2644285": {
+    "en": "Beans, black, canned, sodium added, drained and rinsed",
+    "ru": "Фасоль, чёрная, консервированная, с добавленным натрием, без жидкости и промытая",
+    "aliases": [
+      "консервированный",
+      "чёрный"
+    ]
+  },
+  "2644286": {
+    "en": "Beans, navy, canned, sodium added, drained and rinsed",
+    "ru": "Фасоль, нэви, консервированная, с добавленным натрием, без жидкости и промытая",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2644287": {
+    "en": "Beans, cannellini, canned, sodium added, drained and rinsed",
+    "ru": "Фасоль, каннеллини, консервированная, с добавленным натрием, без жидкости и промытая",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2644288": {
+    "en": "Chickpeas (garbanzo beans, bengal gram), canned, sodium added, drained and rinsed",
+    "ru": "Нут (турецкий горох, бенгальский горох), консервированный, с добавленным натрием, без жидкости и промытый",
+    "aliases": []
+  },
+  "2644289": {
+    "en": "Beans, kidney, dark red, canned, sodium added, sugar added, drained and rinsed",
+    "ru": "Фасоль, кидни, тёмно-красная, консервированная, с добавленными натрием и сахаром, без жидкости и промытая",
+    "aliases": [
+      "консервированный",
+      "красный"
+    ]
+  },
+  "2644290": {
+    "en": "Beans, kidney, light red, canned, sodium added, sugar added, drained and rinsed",
+    "ru": "Фасоль, кидни, светло-красная, консервированная, с добавленными натрием и сахаром, без жидкости и промытая",
+    "aliases": [
+      "консервированный",
+      "красный"
+    ]
+  },
+  "2644291": {
+    "en": "Peas, green, sweet, canned, sodium added, sugar added, drained and rinsed",
+    "ru": "Горох, зелёный, сладкий, консервированный, с добавленными натрием и сахаром, без жидкости и промытый",
+    "aliases": []
+  },
+  "2644292": {
+    "en": "Beans, pinto, canned, sodium added, drained and rinsed",
+    "ru": "Фасоль, пинто, консервированная, с добавленным натрием, без жидкости и промытая",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2644293": {
+    "en": "Blackeye pea, canned, sodium added, drained and rinsed",
+    "ru": "Вигна (чёрный глаз), консервированная, с добавленным натрием, без жидкости и промытая",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2644294": {
+    "en": "Beans, great northern, canned, sodium added, drained and rinsed",
+    "ru": "Фасоль, грейт нортерн, консервированная, с добавленным натрием, без жидкости и промытая",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2646168": {
+    "en": "Pork, loin, boneless, raw",
+    "ru": "Свинина, корейка, без кости, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2646169": {
+    "en": "Pork, loin, tenderloin, boneless, raw",
+    "ru": "Свинина, корейка, вырезка, без кости, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2646170": {
+    "en": "Chicken, breast, boneless, skinless, raw",
+    "ru": "Курица, грудка, без кости, без кожи, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2646171": {
+    "en": "Chicken, thigh, boneless, skinless, raw",
+    "ru": "Курица, бедро, без кости, без кожи, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2646172": {
+    "en": "Beef, ribeye, steak, boneless, choice, raw",
+    "ru": "Говядина, рибай, стейк, без кости, сорт Choice, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2646173": {
+    "en": "Beef, round, top round, boneless, choice, raw",
+    "ru": "Говядина, задняя часть ноги, верхний раунд, без кости, сорт Choice, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2646174": {
+    "en": "Beef, chuck, roast, boneless, choice, raw",
+    "ru": "Говядина, лопаточная часть, отруб для запекания, без кости, сорт Choice, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2646175": {
+    "en": "Beef, flank, steak, boneless, choice, raw",
+    "ru": "Говядина, пашина, стейк, без кости, сорт Choice, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2647437": {
+    "en": "Yogurt, plain, nonfat",
+    "ru": "Йогурт, простой, обезжиренный",
+    "aliases": []
+  },
+  "2647438": {
+    "en": "Cheese, monterey jack, solid",
+    "ru": "Сыр, монтерей джек, в куске",
+    "aliases": []
+  },
+  "2647439": {
+    "en": "Cheese, pasteurized process cheese food or product, American, singles",
+    "ru": "Сыр плавленый пастеризованный или сырный продукт, американский, отдельными ломтиками",
+    "aliases": []
+  },
+  "2647440": {
+    "en": "Cheese, provolone, sliced",
+    "ru": "Сыр, проволоне, ломтиками",
+    "aliases": []
+  },
+  "2647441": {
+    "en": "Cheese, oaxaca, solid",
+    "ru": "Сыр, оахака, в куске",
+    "aliases": []
+  },
+  "2647442": {
+    "en": "Cheese, queso fresco, solid",
+    "ru": "Сыр, кесо фреско, в куске",
+    "aliases": []
+  },
+  "2647443": {
+    "en": "Cheese, cotija, solid",
+    "ru": "Сыр, котиха, в куске",
+    "aliases": []
+  },
+  "2684440": {
+    "en": "Fish, salmon, sockeye, wild caught, raw",
+    "ru": "Рыба, лосось нерка, дикого вылова, сырой",
+    "aliases": []
+  },
+  "2684441": {
+    "en": "Fish, salmon, Atlantic, farm raised, raw",
+    "ru": "Рыба, лосось, атлантический, выращенный на ферме, сырой",
+    "aliases": []
+  },
+  "2684442": {
+    "en": "Fish, tilapia, farm raised, raw",
+    "ru": "Рыба, тилапия, выращенная на ферме, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2684443": {
+    "en": "Crustaceans, shrimp, farm raised, raw",
+    "ru": "Ракообразные, креветки, выращенные на ферме, сырые",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2684444": {
+    "en": "Fish, cod, Atlantic, wild caught, raw",
+    "ru": "Рыба, треска, атлантическая, дикого вылова, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2684445": {
+    "en": "Fish, catfish, farm raised, raw",
+    "ru": "Рыба, сом, выращенный на ферме, сырой",
+    "aliases": []
+  },
+  "2684446": {
+    "en": "Crustaceans, crab, blue swimming, lump, pasteurized, refrigerated",
+    "ru": "Ракообразные, краб голубой плавунец, мясо крупными кусочками, пастеризованное, охлаждённое",
+    "aliases": [
+      "охлаждённый",
+      "пастеризованный"
+    ]
+  },
+  "2685568": {
+    "en": "Squash, summer, green, zucchini, includes skin, raw",
+    "ru": "Кабачок, летний, зелёный, цукини, с кожицей, свежий",
+    "aliases": []
+  },
+  "2685569": {
+    "en": "Squash, summer, yellow, includes skin, raw",
+    "ru": "Кабачок, летний, жёлтый, с кожицей, свежий",
+    "aliases": []
+  },
+  "2685570": {
+    "en": "Squash, winter, butternut, raw",
+    "ru": "Тыква, зимняя, баттернат, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2685571": {
+    "en": "Squash, winter, acorn, raw",
+    "ru": "Тыква, зимняя, жёлудевидная, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2685572": {
+    "en": "Cabbage, bok choy, raw",
+    "ru": "Капуста, пак-чой, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2685573": {
+    "en": "Cauliflower, raw",
+    "ru": "Капуста цветная, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2685574": {
+    "en": "Collards, raw",
+    "ru": "Капуста листовая (коллард), свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2685575": {
+    "en": "Brussels sprouts, raw",
+    "ru": "Капуста брюссельская, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2685576": {
+    "en": "Beets, raw",
+    "ru": "Свёкла, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2685577": {
+    "en": "Eggplant, raw",
+    "ru": "Баклажан, свежий",
+    "aliases": []
+  },
+  "2685578": {
+    "en": "Tomatoes, whole, canned, solids and liquids, with salt added",
+    "ru": "Помидоры, целые, консервированные, с заливкой, с добавленной солью",
+    "aliases": [
+      "консервированный",
+      "целый"
+    ]
+  },
+  "2685579": {
+    "en": "Tomato, sauce, canned, with salt added",
+    "ru": "Томатный соус, консервированный, с добавленной солью",
+    "aliases": []
+  },
+  "2685580": {
+    "en": "Tomato, paste, canned, without salt added",
+    "ru": "Томатная паста, консервированная, без добавленной соли",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2685581": {
+    "en": "Tomatoes, crushed, canned",
+    "ru": "Помидоры, давленые, консервированные",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2685582": {
+    "en": "Tomato, puree, canned",
+    "ru": "Томатное пюре, консервированное",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2710815": {
+    "en": "Apricot, with skin, raw",
+    "ru": "Абрикос, с кожицей, свежий",
+    "aliases": []
+  },
+  "2710816": {
+    "en": "Melons, honeydew, raw",
+    "ru": "Дыни, медовые (ханидью), свежие",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2710817": {
+    "en": "Plantains, ripe, raw",
+    "ru": "Плантаны (овощные бананы), спелые, свежие",
+    "aliases": [
+      "свежий",
+      "спелый"
+    ]
+  },
+  "2710818": {
+    "en": "Plantains, underripe, raw",
+    "ru": "Плантаны (овощные бананы), недозрелые, свежие",
+    "aliases": [
+      "недозрелый",
+      "свежий"
+    ]
+  },
+  "2710819": {
+    "en": "Chia seeds, dry, raw",
+    "ru": "Семена чиа, сухие, сырые",
+    "aliases": [
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710820": {
+    "en": "Bulgur, dry, raw",
+    "ru": "Булгур, сухой, сырой",
+    "aliases": []
+  },
+  "2710821": {
+    "en": "Wild rice, dry, raw",
+    "ru": "Дикий рис, сухой, сырой",
+    "aliases": []
+  },
+  "2710822": {
+    "en": "Arugula, baby, raw",
+    "ru": "Рукола, молодая, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2710823": {
+    "en": "Asparagus, green, raw",
+    "ru": "Спаржа, зелёная, свежая",
+    "aliases": [
+      "зелёный",
+      "свежий"
+    ]
+  },
+  "2710824": {
+    "en": "Avocado, Hass, peeled, raw",
+    "ru": "Авокадо, хасс, очищенное, свежее",
+    "aliases": [
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2710825": {
+    "en": "Rice, black, unenriched, raw",
+    "ru": "Рис, чёрный, необогащённый, сырой",
+    "aliases": []
+  },
+  "2710826": {
+    "en": "Corn, sweet, yellow and white kernels,  fresh, raw",
+    "ru": "Кукуруза, сладкая, жёлтые и белые зёрна, свежая",
+    "aliases": [
+      "белый",
+      "жёлтый",
+      "свежий",
+      "сладкий"
+    ]
+  },
+  "2710827": {
+    "en": "Einkorn, grain, dry, raw",
+    "ru": "Пшеница однозернянка, зерно, сухое, сырое",
+    "aliases": [
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710828": {
+    "en": "Farro, pearled, dry, raw",
+    "ru": "Фарро, шлифованное, сухое, сырое",
+    "aliases": [
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710829": {
+    "en": "Fonio, grain, dry, raw",
+    "ru": "Фонио, зерно, сухое, сырое",
+    "aliases": [
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710830": {
+    "en": "Khorasan, grain, dry, raw",
+    "ru": "Пшеница хорасан, зерно, сухое, сырое",
+    "aliases": [
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710831": {
+    "en": "Kiwifruit (kiwi), green, peeled, raw",
+    "ru": "Киви, зелёное, очищенное, свежее",
+    "aliases": [
+      "зелёный",
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2710832": {
+    "en": "Mandarin, seedless, peeled, raw",
+    "ru": "Мандарин, без косточек, очищенный, свежий",
+    "aliases": []
+  },
+  "2710833": {
+    "en": "Mango, Tommy Atkins, peeled, raw",
+    "ru": "Манго, томми аткинс, очищенное, свежее",
+    "aliases": [
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2710834": {
+    "en": "Mango, Ataulfo, peeled, raw",
+    "ru": "Манго, атаульфо, очищенное, свежее",
+    "aliases": [
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2710835": {
+    "en": "Corn flour, masa harina, white or yellow, dry, raw",
+    "ru": "Мука кукурузная, маса харина, белая или жёлтая, сухая, сырая",
+    "aliases": [
+      "белый",
+      "жёлтый",
+      "кукурузный",
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710836": {
+    "en": "Pear, Anjou, green, with skin, raw",
+    "ru": "Груша, анжу, зелёная, с кожицей, свежая",
+    "aliases": [
+      "зелёный",
+      "свежий"
+    ]
+  },
+  "2710837": {
+    "en": "Plum, black, with skin, raw",
+    "ru": "Слива, чёрная, с кожицей, свежая",
+    "aliases": [
+      "свежий",
+      "чёрный"
+    ]
+  },
+  "2710838": {
+    "en": "Rice, red, unenriched, dry, raw",
+    "ru": "Рис, красный, необогащённый, сухой, сырой",
+    "aliases": []
+  },
+  "2710839": {
+    "en": "Sorghum bran, white, unenriched, dry, raw",
+    "ru": "Отруби сорго, белые, необогащённые, сухие, сырые",
+    "aliases": [
+      "белый",
+      "необогащённый",
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710840": {
+    "en": "Sorghum flour, white, pearled, unenriched, dry, raw",
+    "ru": "Мука из сорго, белая, из шлифованного зерна, необогащённая, сухая, сырая",
+    "aliases": [
+      "белый",
+      "необогащённый",
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710841": {
+    "en": "Sorghum grain, white, pearled, unenriched, dry, raw",
+    "ru": "Зерно сорго, белое, шлифованное, необогащённое, сухое, сырое",
+    "aliases": [
+      "белый",
+      "необогащённый",
+      "сухой",
+      "сырой"
+    ]
+  },
+  "2710842": {
+    "en": "Sorghum, whole grain, white, dry, raw",
+    "ru": "Сорго, цельное зерно, белое, сухое, сырое",
+    "aliases": [
+      "белый",
+      "сухой",
+      "сырой",
+      "целый"
+    ]
+  },
+  "2710843": {
+    "en": "Plantains, overripe, raw",
+    "ru": "Плантаны (овощные бананы), перезрелые, свежие",
+    "aliases": [
+      "перезрелый",
+      "свежий"
+    ]
+  },
+  "2727566": {
+    "en": "Chicken, drumstick, meat and skin, raw",
+    "ru": "Курица, голень, мясо и кожа, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727567": {
+    "en": "Chicken, thigh, meat and skin, raw",
+    "ru": "Курица, бедро, мясо и кожа, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727568": {
+    "en": "Chicken, wing, meat and skin, raw",
+    "ru": "Курица, крыло, мясо и кожа, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727569": {
+    "en": "Chicken, breast, meat and skin, raw",
+    "ru": "Курица, грудка, мясо и кожа, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727570": {
+    "en": "Lamb, ground, raw",
+    "ru": "Баранина, фарш, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727571": {
+    "en": "Bison, ground, raw",
+    "ru": "Бизонятина, фарш, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727572": {
+    "en": "Beef, short loin (NY strip steak), raw",
+    "ru": "Говядина, короткая поясница (нью-йоркский стриплойн), сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727573": {
+    "en": "Beef, tenderloin steak, raw",
+    "ru": "Говядина, стейк из вырезки, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727574": {
+    "en": "Beef, top sirloin steak, raw",
+    "ru": "Говядина, стейк из верхней части филейного отруба, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727575": {
+    "en": "Pork, chop, center cut, raw",
+    "ru": "Свинина, отбивная из центральной части корейки, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727576": {
+    "en": "Pork, belly, with skin, raw",
+    "ru": "Свинина, грудинка, с кожей, сырая",
+    "aliases": [
+      "сырой"
+    ]
+  },
+  "2727577": {
+    "en": "Pawpaw, peeled, seeded, raw",
+    "ru": "Азимина, очищенная, без семян, свежая",
+    "aliases": [
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2727578": {
+    "en": "Squash, pie pumpkin, peeled, seeded, raw",
+    "ru": "Тыква, для пирогов, очищенная, без семян, свежая",
+    "aliases": [
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2727579": {
+    "en": "Squash, spaghetti, peeled, seeded, raw",
+    "ru": "Тыква, спагетти, очищенная, без семян, свежая",
+    "aliases": [
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2727580": {
+    "en": "Rutabaga, peeled, raw",
+    "ru": "Брюква, очищенная, свежая",
+    "aliases": [
+      "очищенный",
+      "свежий"
+    ]
+  },
+  "2727581": {
+    "en": "Blackberries, raw",
+    "ru": "Ежевика, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2727582": {
+    "en": "Tomatillos, dehusked, raw",
+    "ru": "Томатильо, без оболочки, свежий",
+    "aliases": []
+  },
+  "2727583": {
+    "en": "Cabbage, napa, leaf, destemmed, raw",
+    "ru": "Капуста, пекинская, листья без кочерыжки, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2727584": {
+    "en": "Leeks, bulb and greens, root removed, raw",
+    "ru": "Лук-порей, луковица и зелень, без корней, свежий",
+    "aliases": []
+  },
+  "2727585": {
+    "en": "Green onion, (scallion), bulb and greens, root removed, raw",
+    "ru": "Лук зелёный, луковица и зелень, без корней, свежий",
+    "aliases": []
+  },
+  "2727586": {
+    "en": "Shallots, bulb, peeled, root removed, raw",
+    "ru": "Лук-шалот, луковица, очищенный, без корней, свежий",
+    "aliases": []
+  },
+  "2727587": {
+    "en": "Juice, prune, shelf-stable",
+    "ru": "Сок, из чернослива, длительного хранения",
+    "aliases": []
+  },
+  "2727588": {
+    "en": "Juice, pomegranate, from concentrate, shelf-stable",
+    "ru": "Сок, гранатовый, из концентрата, длительного хранения",
+    "aliases": []
+  },
+  "2727589": {
+    "en": "Juice, tart cherry, from concentrate, shelf-stable",
+    "ru": "Сок, вишнёвый, из концентрата, длительного хранения",
+    "aliases": []
+  },
+  "2747652": {
+    "en": "Anchovies, canned in olive oil, with salt, drained",
+    "ru": "Анчоусы, консервированные в оливковом масле, с солью, без жидкости",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2747653": {
+    "en": "Beet greens, raw",
+    "ru": "Ботва свёклы, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2747654": {
+    "en": "Cod, Pacific or Alaskan, frozen, wild caught",
+    "ru": "Треска, тихоокеанская или аляскинская, замороженная, дикого вылова",
+    "aliases": [
+      "замороженный"
+    ]
+  },
+  "2747655": {
+    "en": "Fennel, bulb, raw",
+    "ru": "Фенхель, луковица, свежий",
+    "aliases": []
+  },
+  "2747656": {
+    "en": "Halibut, frozen, wild caught",
+    "ru": "Палтус, замороженный, дикого вылова",
+    "aliases": []
+  },
+  "2747657": {
+    "en": "Lobster, tail only, frozen, wild caught",
+    "ru": "Омар, только хвост, замороженный, дикого вылова",
+    "aliases": []
+  },
+  "2747658": {
+    "en": "Mahi mahi, frozen, wild caught",
+    "ru": "Корифена (махи-махи), замороженная, дикого вылова",
+    "aliases": [
+      "замороженный"
+    ]
+  },
+  "2747659": {
+    "en": "Parsnips, raw",
+    "ru": "Пастернак, свежий",
+    "aliases": []
+  },
+  "2747660": {
+    "en": "Peppers, banana or Hungarian wax, seeded, raw",
+    "ru": "Перец, банановый или венгерский восковой, без семян, свежий",
+    "aliases": []
+  },
+  "2747661": {
+    "en": "Peppers, jalapeno, seeded, raw",
+    "ru": "Перец, халапеньо, без семян, свежий",
+    "aliases": []
+  },
+  "2747662": {
+    "en": "Peppers, poblano, seeded, raw",
+    "ru": "Перец, поблано, без семян, свежий",
+    "aliases": []
+  },
+  "2747663": {
+    "en": "Peppers, serrano, seeded, raw",
+    "ru": "Перец, серрано, без семян, свежий",
+    "aliases": []
+  },
+  "2747664": {
+    "en": "Radicchio, raw",
+    "ru": "Радиккьо, свежий",
+    "aliases": []
+  },
+  "2747665": {
+    "en": "Radishes, red, raw",
+    "ru": "Редис, красный, свежий",
+    "aliases": []
+  },
+  "2747666": {
+    "en": "Scallops, bay, Patagonian, frozen, wild caught",
+    "ru": "Гребешки, заливные, патагонские, замороженные, дикого вылова",
+    "aliases": [
+      "замороженный"
+    ]
+  },
+  "2747667": {
+    "en": "Scallops, sea, frozen, wild caught",
+    "ru": "Гребешки, морские, замороженные, дикого вылова",
+    "aliases": [
+      "замороженный"
+    ]
+  },
+  "2747668": {
+    "en": "Sea bass, Chilean, frozen, wild caught",
+    "ru": "Морской окунь чилийский (патагонский клыкач), замороженный, дикого вылова",
+    "aliases": []
+  },
+  "2747669": {
+    "en": "Snapper, frozen, wild caught",
+    "ru": "Луциан, замороженный, дикого вылова",
+    "aliases": []
+  },
+  "2747670": {
+    "en": "Snow crab, legs only, frozen  ",
+    "ru": "Краб-стригун, только ноги, замороженный",
+    "aliases": []
+  },
+  "2747671": {
+    "en": "Squid (calamari), frozen, tubes only",
+    "ru": "Кальмар, замороженный, только тушки",
+    "aliases": []
+  },
+  "2747672": {
+    "en": "Swordfish, frozen, wild caught",
+    "ru": "Рыба-меч, замороженная, дикого вылова",
+    "aliases": [
+      "замороженный"
+    ]
+  },
+  "2747673": {
+    "en": "Tuna, ahi or yellowfin, frozen, wild caught",
+    "ru": "Тунец, ахи (желтопёрый), замороженный, дикого вылова",
+    "aliases": []
+  },
+  "2747674": {
+    "en": "Turnips, raw",
+    "ru": "Репа, свежая",
+    "aliases": [
+      "свежий"
+    ]
+  },
+  "2747675": {
+    "en": "Watermelon, seedless, flesh only, raw",
+    "ru": "Арбуз, бессемянный, только мякоть, свежий",
+    "aliases": []
+  },
+  "2747676": {
+    "en": "Watermelon, seedless, rind only, raw",
+    "ru": "Арбуз, бессемянный, только корка, свежий",
+    "aliases": []
+  },
+  "2758975": {
+    "en": "Rhubarb, stalk, raw",
+    "ru": "Ревень, черешок, свежий",
+    "aliases": []
+  },
+  "2758976": {
+    "en": "Cranberries, dried, sweetened",
+    "ru": "Клюква, сушёная, подслащённая",
+    "aliases": [
+      "подслащённый",
+      "сушёный"
+    ]
+  },
+  "2758977": {
+    "en": "Grapefruit, raw",
+    "ru": "Грейпфрут, свежий",
+    "aliases": []
+  },
+  "2758978": {
+    "en": "Plums, dried (prunes), uncooked",
+    "ru": "Сливы, сушёные (чернослив), без тепловой обработки",
+    "aliases": [
+      "сушёный"
+    ]
+  },
+  "2758979": {
+    "en": "Raisins, golden, seedless",
+    "ru": "Изюм, золотистый, без косточек",
+    "aliases": []
+  },
+  "2758980": {
+    "en": "Raisins, dark, seedless",
+    "ru": "Изюм, тёмный, без косточек",
+    "aliases": []
+  },
+  "2758981": {
+    "en": "Edamame, frozen, prepared",
+    "ru": "Эдамаме (молодая соя), замороженная, приготовленная",
+    "aliases": [
+      "варёный",
+      "замороженный",
+      "приготовленный"
+    ]
+  },
+  "2758982": {
+    "en": "Baked beans, Original, canned, with pork",
+    "ru": "Фасоль запечённая, Original, консервированная, со свининой",
+    "aliases": [
+      "запечённый",
+      "консервированный"
+    ]
+  },
+  "2758983": {
+    "en": "Beans, baked, canned, vegetarian",
+    "ru": "Фасоль, запечённая, консервированная, вегетарианская",
+    "aliases": [
+      "запечённый",
+      "консервированный"
+    ]
+  },
+  "2758984": {
+    "en": "Refried beans, canned (pinto)",
+    "ru": "Фасоль пережаренная (рефрито), консервированная (пинто)",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2758985": {
+    "en": "Refried beans, canned, vegetarian",
+    "ru": "Фасоль пережаренная (рефрито), консервированная, вегетарианская",
+    "aliases": [
+      "консервированный"
+    ]
+  },
+  "2758986": {
+    "en": "Mayonnaise, Regular",
+    "ru": "Майонез, обычный",
+    "aliases": []
+  },
+  "2758987": {
+    "en": "Salad dressing, Italian dressing, commercial, regular",
+    "ru": "Заправка для салата, итальянская, промышленная, обычная",
+    "aliases": [
+      "промышленный"
+    ]
+  },
+  "2758988": {
+    "en": "Dressing, Ranch",
+    "ru": "Заправка, ранч",
+    "aliases": []
+  },
+  "2758989": {
+    "en": "Peanut butter, Creamy",
+    "ru": "Арахисовая паста, однородная",
+    "aliases": []
+  },
+  "2758990": {
+    "en": "Sweetened condensed milk",
+    "ru": "Молоко сгущённое с сахаром (сгущёнка)",
+    "aliases": []
+  },
+  "2758991": {
+    "en": "Bologna, beef",
+    "ru": "Колбаса болонская, говяжья",
+    "aliases": [
+      "говяжий"
+    ]
+  },
+  "2758992": {
+    "en": "Bologna, classic",
+    "ru": "Колбаса болонская, классическая",
+    "aliases": []
+  },
+  "2758993": {
+    "en": "Bread, white, commercial",
+    "ru": "Хлеб, белый, промышленный",
+    "aliases": []
+  },
+  "2758994": {
+    "en": "Bread, 100% whole wheat, commercial",
+    "ru": "Хлеб, из 100 % цельнозерновой пшеницы, промышленный",
+    "aliases": []
+  },
+  "2758995": {
+    "en": "Bread, mulitgrain, commercial",
+    "ru": "Хлеб, многозерновой, промышленный",
+    "aliases": []
+  },
+  "2758996": {
+    "en": "Tortilla, wheat flour, shelf stable",
+    "ru": "Тортилья, из пшеничной муки, длительного хранения",
+    "aliases": [
+      "пшеничный"
+    ]
+  },
+  "2758997": {
+    "en": "Tortilla, corn, shelf stable",
+    "ru": "Тортилья, кукурузная, длительного хранения",
+    "aliases": [
+      "кукурузный"
+    ]
+  },
+  "2758998": {
+    "en": "Pasta, dry, enriched, spaghetti",
+    "ru": "Макароны, сухие, обогащённые, спагетти",
+    "aliases": [
+      "обогащённый",
+      "сухой"
+    ]
+  },
+  "2759000": {
+    "en": "Pasta, dry, whole grain, spaghetti ",
+    "ru": "Макароны, сухие, цельнозерновые, спагетти",
+    "aliases": [
+      "сухой",
+      "цельнозерновой"
+    ]
+  },
+  "2759001": {
+    "en": "Lunchmeat, turkey, oven roasted, sliced",
+    "ru": "Мясная нарезка, индейка, запечённая в духовке, ломтиками",
+    "aliases": [
+      "запечённый"
+    ]
+  },
+  "2759002": {
+    "en": "Lunchmeat, ham, black forest, sliced",
+    "ru": "Мясная нарезка, ветчина шварцвальдская, ломтиками",
+    "aliases": []
+  },
+  "2759003": {
+    "en": "Lunchmeat, roast beef, sliced, prepackaged",
+    "ru": "Мясная нарезка, ростбиф, ломтиками, фасованный",
+    "aliases": []
+  },
+  "2759004": {
+    "en": "Lunchmeat, chicken breast, sliced",
+    "ru": "Мясная нарезка, куриная грудка, ломтиками",
+    "aliases": []
+  },
+  "2759005": {
+    "en": "Salami, hard, sliced",
+    "ru": "Салями, твёрдая, нарезанная",
+    "aliases": []
+  },
+  "2759006": {
+    "en": "Pepperoni, beef and pork, sliced",
+    "ru": "Пепперони, говядина и свинина, нарезанная",
+    "aliases": []
+  },
+  "2768188": {
+    "en": "Alaska Pollock, raw",
+    "ru": "Минтай аляскинский, сырой",
+    "aliases": []
+  },
+  "2779240": {
+    "en": "Sorghum, puffed, organic",
+    "ru": "Сорго, воздушное, органическое",
+    "aliases": [
+      "воздушный",
+      "органический"
+    ]
+  },
+  "2779241": {
+    "en": "Quinoa, puffed, organic",
+    "ru": "Киноа, воздушная, органическая",
+    "aliases": [
+      "воздушный",
+      "органический"
+    ]
+  },
+  "2779242": {
+    "en": "Mushroom corn, puffed, organic",
+    "ru": "Кукуруза для шаровидного попкорна, воздушная, органическая",
+    "aliases": [
+      "воздушный",
+      "органический"
+    ]
+  },
+  "2779243": {
+    "en": "Millet, puffed, organic",
+    "ru": "Пшено, воздушное, органическое",
+    "aliases": [
+      "воздушный",
+      "органический"
+    ]
+  },
+  "2779244": {
+    "en": "Khorasan, puffed, organic",
+    "ru": "Пшеница хорасан, воздушная, органическая",
+    "aliases": [
+      "воздушный",
+      "органический"
+    ]
+  },
+  "2779245": {
+    "en": "Kamut, puffed, organic",
+    "ru": "Пшеница Kamut, воздушная, органическая",
+    "aliases": [
+      "воздушный",
+      "органический"
+    ]
+  },
+  "2779246": {
+    "en": "Winter wheat, hard red, puffed, organic",
+    "ru": "Пшеница озимая, твёрдая красная, воздушная, органическая",
+    "aliases": [
+      "воздушный",
+      "красный",
+      "органический"
+    ]
+  },
+  "2779247": {
+    "en": "Buckwheat, puffed, organic",
+    "ru": "Гречиха, воздушная, органическая",
+    "aliases": [
+      "воздушный",
+      "органический"
+    ]
+  },
+  "2779248": {
+    "en": "Brown rice, puffed, organic",
+    "ru": "Рис бурый, воздушный, органический",
+    "aliases": []
+  },
+  "2779249": {
+    "en": "Amaranth, puffed, organic",
+    "ru": "Амарант, воздушный, органический",
+    "aliases": []
+  },
+  "2779250": {
+    "en": "Rice, white, puffed",
+    "ru": "Рис, белый, воздушный",
+    "aliases": []
+  },
+  "2779251": {
+    "en": "Sorghum, puffed",
+    "ru": "Сорго, воздушное",
+    "aliases": [
+      "воздушный"
+    ]
+  },
+  "2779252": {
+    "en": "Quinoa, puffed",
+    "ru": "Киноа, воздушная",
+    "aliases": [
+      "воздушный"
+    ]
+  },
+  "2779253": {
+    "en": "Oats, puffed",
+    "ru": "Овёс, воздушный",
+    "aliases": []
+  },
+  "2779254": {
+    "en": "Wheat, durum, puffed",
+    "ru": "Пшеница, твёрдая, воздушная",
+    "aliases": [
+      "воздушный"
+    ]
+  },
+  "2779255": {
+    "en": "Chickpeas, puffed",
+    "ru": "Нут, воздушный",
+    "aliases": []
+  },
+  "2779256": {
+    "en": "Brown rice, puffed",
+    "ru": "Рис бурый, воздушный",
+    "aliases": []
+  },
+  "2779257": {
+    "en": "Millet, puffed",
+    "ru": "Пшено, воздушное",
+    "aliases": [
+      "воздушный"
+    ]
+  },
+  "2779258": {
+    "en": "Sorghum, flour, pre-gelatinized, organic",
+    "ru": "Сорго, мука, предварительно клейстеризованная, органическая",
+    "aliases": [
+      "органический"
+    ]
+  },
+  "2779259": {
+    "en": "Quinoa flour, pre-gelatinized, organic",
+    "ru": "Мука из киноа, предварительно клейстеризованная, органическая",
+    "aliases": [
+      "органический"
+    ]
+  },
+  "2779260": {
+    "en": "Millet, flour, pre-gelatinized, organic",
+    "ru": "Просо, мука, предварительно клейстеризованная, органическая",
+    "aliases": [
+      "органический"
+    ]
+  },
+  "2779261": {
+    "en": "Brown rice, flour, coarse ground, pre-gelatinized, organic",
+    "ru": "Рис бурый, мука, грубого помола, предварительно клейстеризованная, органическая",
+    "aliases": [
+      "органический"
+    ]
+  },
+  "2779262": {
+    "en": "Amaranth, flour, pre-gelatinized, organic",
+    "ru": "Амарант, мука, предварительно клейстеризованная, органическая",
+    "aliases": [
+      "органический"
+    ]
+  },
+  "2779263": {
+    "en": "White rice, flour, pre-gelatinized",
+    "ru": "Рис белый, мука, предварительно клейстеризованная",
+    "aliases": []
+  },
+  "2779264": {
+    "en": "Sorghum, flour, pre-gelatinized",
+    "ru": "Сорго, мука, предварительно клейстеризованная",
+    "aliases": []
+  },
+  "2779265": {
+    "en": "Millet, flour, pre-gelatinized",
+    "ru": "Просо, мука, предварительно клейстеризованная",
+    "aliases": []
+  },
+  "2779266": {
+    "en": "Corn, flour, pre-gelatinized",
+    "ru": "Кукуруза, мука, предварительно клейстеризованная",
+    "aliases": []
+  },
+  "2779267": {
+    "en": "Chickpea flour, pre-gelatinized",
+    "ru": "Мука нутовая, предварительно клейстеризованная",
+    "aliases": []
+  },
+  "2779268": {
+    "en": "Kernza flour, pre-gelatinized",
+    "ru": "Мука из зерна Kernza, предварительно клейстеризованная",
+    "aliases": []
+  }
+}
