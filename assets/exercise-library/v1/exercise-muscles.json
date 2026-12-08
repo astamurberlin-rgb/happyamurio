@@ -540,5 +540,23 @@
  "dumbbell-incline-chest-supported-reverse-fly": [
   "shoulders",
   "back"
+ ],
+ "swimming-pool": [
+  "back",
+  "shoulders",
+  "chest",
+  "arms",
+  "core",
+  "legs",
+  "glutes"
+ ],
+ "swimming-open-water": [
+  "back",
+  "shoulders",
+  "chest",
+  "arms",
+  "core",
+  "legs",
+  "glutes"
  ]
 }
