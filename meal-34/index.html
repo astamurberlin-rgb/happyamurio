@@ -5047,14 +5047,7 @@ document.getElementById('secItems').addEventListener('click',function(e){
    основных приёмов и не позже первой записи следующих. Перекусы стоят где угодно и границ не дают. */
 function hmMin(t){ t=mlNormTime(t); return t?+t.slice(0,2)*60+ +t.slice(3):null }
 function moveBounds(ids,to){
-  var list=sectionsForDate(curDate).filter(function(s){ return MealPeriods.kindOf(s)!=='snack' }),i=list.findIndex(function(s){ return s.k===to });
-  var b={lo:null,hi:null}; if(i<0) return b;
-  day(curDate).items.forEach(function(x){
-    if(ids.indexOf(x.id)>=0) return; var j=list.findIndex(function(s){ return s.k===x.sec }),m=hmMin(x.t); if(j<0||m==null||j===i) return;
-    if(j<i&&(b.lo==null||m>b.lo.m)) b.lo={m:m,t:mlNormTime(x.t),s:list[j].t,k:list[j].k};
-    if(j>i&&(b.hi==null||m<b.hi.m)) b.hi={m:m,t:mlNormTime(x.t),s:list[j].t,k:list[j].k};
-  });
-  return b;
+  var items=day(curDate).items; return MealPeriods.bounds(sectionsForDate(curDate),items,items.filter(function(x){ return ids.indexOf(x.id)>=0 }),to);
 }
 /* Время раньше прежнего приёма — предлагаем записать в него (Астамур 08.12.2026: «завтракал в 12:00, а обед ставит на 11:30»). */
 function moveSuggest(from,ids,to,time){
@@ -5091,7 +5084,7 @@ function secSelAct(act){
     var d=day(curDate),kept=d.items.slice();
     d.items=d.items.filter(function(x){ return list.indexOf(x)<0 });
     SECSEL=null; save(); renderSec(); renderDay();
-    toast('Удалено: '+recWord(list.length),function(){ d.items=kept; save(); renderSec(); renderDay() });
+    toast('Удалено · '+recWord(list.length),function(){ d.items=kept; save(); renderSec(); renderDay() });
   }
   if(act==='move') MealControls.moveSection(key,list.map(function(x){ return x.id }));
 }

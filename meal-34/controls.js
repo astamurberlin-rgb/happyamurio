@@ -133,7 +133,7 @@ function moveSection(from,ids){
    var t=hm(),changed=t!==time,target=to!==from?to:null,k;
    try{k=root.moveSectionItems(from,ids,target,changed?t:'')}catch(ex){err.textContent=ex.message;return}
    var w=k+' '+plural(k,'запись','записи','записей');sh.close();root.SECSEL=null;root.renderDay();
-   if(target){root.openSec(target);root.toast('Перенесено в «'+root.sec(target).t+'»: '+w+(changed?', '+t:''))}else{root.renderSec();root.toast('Время '+w+': '+t)}
+   if(target){root.openSec(target);root.toast('Перенесено в «'+root.sec(target).t+'» · '+w+(changed?' · '+t:''))}else{root.renderSec();root.toast('Новое время '+t+' · '+w)}
  });
  ready();
 }
