@@ -29,6 +29,10 @@
     1
    ],
    [
+    "glossary says “Colecciones”",
+    1
+   ],
+   [
     "glossary says “Change”",
     1
    ],
@@ -387,7 +391,8 @@
    "es: too long (11 chars vs 4 in Russian) — shorten"
   ],
   "meal.sborniki": [
-   "de: glossary says “Sammlungen”"
+   "de: glossary says “Sammlungen”",
+   "es: glossary says “Colecciones”"
   ],
   "meal.chto_sel": [
    "de: too long (20 chars vs 8 in Russian) — shorten",

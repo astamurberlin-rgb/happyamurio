@@ -48,7 +48,8 @@
  "meal.sborniki": {
   "ru": "Сборники",
   "de": "Sammlung",
-  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026); возвращено 08.12 после проверки Миши"
+  "why": "fits the tab bar / title on iPhone width (lab check 05.12.2026); возвращено 08.12 после проверки Миши; ES Colección — 08.12.2026, Астамур",
+  "es": "Colección"
  },
  "common.ne_ukazan_2": {
   "ru": "Не указан",
@@ -167,5 +168,16 @@
   "de": "Nachfrage zur Antwort „Zubereitung“: Nach „wie koche ich Kürbis“ kannst du fragen „in kaltes oder kochendes Wasser geben?“ — der Bot sucht die Antwort zur vorigen Frage. „Und Buchweizen?“ — dieselbe Frage zu Buchweizen. Steht die Antwort schon in derselben Karte („und tiefgefroren?“ nach Brokkoli), zeigt der Bot sie noch einmal; wenn nicht, sagt er „weiß ich noch nicht“ und speichert die Frage. „Woran erkenne ich, dass es gar ist?“ — die Garprobe aus derselben Karte. „Wasser abgießen?“ — was nach dem Kochen zu tun ist. „Ich habe gegessen“, „trag ein“, ein Satz mit Gewicht — bleibt ein Eintrag.",
   "es": "Aclaración a la respuesta «Cómo cocinar»: tras «cómo cocer la calabaza» puedes preguntar «¿se echa en agua fría o hirviendo?» — el bot busca la respuesta según la pregunta anterior. «¿Y el trigo sarraceno?» — la misma pregunta sobre el trigo sarraceno. Si la respuesta ya está en la misma tarjeta («¿y congelado?» después del brócoli), el bot la vuelve a mostrar; si no, dice «aún no lo sé» y guarda la pregunta. «¿Cómo sé que está hecho?» — el punto de cocción, de la misma tarjeta. «¿Escurro el agua?» — qué hacer después de cocer. «He comido», «anota», una frase con peso — sigue siendo una entrada.",
   "why": "Проверка Миши 08.12.2026, принято"
+ },
+ "meal.poisk_po_vsem_katalogam_i": {
+  "ru": "Поиск по всем каталогам и моим записям",
+  "de": "Alles durchsuchen",
+  "es": "Buscar en todo",
+  "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
+ },
+ "meal.naprimer_tvorog_200_g": {
+  "ru": "Например: творог 200 г",
+  "es": "P. ej.: requesón 200 g",
+  "why": "fits the tab bar / title on iPhone width (lab check 08.12.2026, Астамур)"
  }
 }

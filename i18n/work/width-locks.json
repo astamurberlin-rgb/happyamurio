@@ -11,7 +11,8 @@
   },
   "meal.sborniki": {
    "ru": "Сборники",
-   "de": "Sammlung"
+   "de": "Sammlung",
+   "es": "Colección"
   },
   "common.ne_ukazan_2": {
    "ru": "Не указан",
@@ -20,6 +21,15 @@
   "common.trenirovki": {
    "ru": "Тренировки",
    "es": "Entrenos"
+  },
+  "meal.poisk_po_vsem_katalogam_i": {
+   "ru": "Поиск по всем каталогам и моим записям",
+   "de": "Alles durchsuchen",
+   "es": "Buscar en todo"
+  },
+  "meal.naprimer_tvorog_200_g": {
+   "ru": "Например: творог 200 г",
+   "es": "P. ej.: requesón 200 g"
   }
  }
 }

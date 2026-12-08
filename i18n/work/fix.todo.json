@@ -1384,9 +1384,9 @@
   "prev": {
    "en": "Collections",
    "de": "Sammlung",
-   "es": "Colecciones"
+   "es": "Colección"
   },
-  "fix": "de: glossary says “Sammlungen”"
+  "fix": "de: glossary says “Sammlungen”; es: glossary says “Colecciones”"
  },
  {
   "key": "meal.chto_sel",

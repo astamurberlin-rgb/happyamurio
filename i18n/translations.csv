@@ -2925,8 +2925,8 @@ meal.podrobnosti_v_razrabotke,Подробности в разработке,Det
 meal.blyuda_kataloga_zagruzhayutsya,Блюда каталога загружаются.,Loading catalog dishes.,Gerichte des Katalogs werden geladen.,Cargando los platos del catálogo.,
 meal.produkty_etogo_kataloga_dostupny_v,"Продукты этого каталога доступны в обычном поиске при добавлении еды. Подключение каталога — в настройках, раздел «Каталоги».","Foods from this catalog are available in the regular search when you add food. Turn the catalog on in Settings, “Catalogs” section.","Lebensmittel aus diesem Katalog findest du in der normalen Suche beim Hinzufügen von Essen. Katalog aktivieren: Einstellungen, Bereich „Kataloge“.","Los alimentos de este catálogo están en la búsqueda normal al añadir comida. El catálogo se activa en Ajustes, sección «Catálogos».",
 meal.kukhnya_vklyuchaetsya_v_poisk_vmeste,Кухня включается в поиск вместе с каталогом Happy Meal. Отдельного переключателя нет.,This cuisine is included in search together with the Happy Meal catalog. There's no separate switch.,Die Küche ist zusammen mit dem Happy-Meal-Katalog in der Suche. Einen eigenen Schalter gibt es nicht.,La cocina se incluye en la búsqueda junto con el catálogo de Happy Meal. No tiene interruptor propio.,de: correct compound hyphenation Happy-Meal-Katalog.
-meal.poisk_po_vsem_katalogam_i,Поиск по всем каталогам и моим записям,Search all catalogs and your entries,Alle Kataloge und eigene Einträge durchsuchen,Buscar en todos los catálogos y tus entradas,
-meal.sborniki,Сборники,Collections,Sammlung,Colecciones,de: plural Sammlungen per glossary.
+meal.poisk_po_vsem_katalogam_i,Поиск по всем каталогам и моим записям,Search all catalogs and your entries,Alles durchsuchen,Buscar en todo,
+meal.sborniki,Сборники,Collections,Sammlung,Colección,de: plural Sammlungen per glossary.
 meal.na_100_g_5,на 100 г,per 100 g,pro 100 g,por 100 g,
 meal.podelitsya,{SHARE} Поделиться,{SHARE} Share,{SHARE} Teilen,{SHARE} Compartir,
 meal.sostav_na_100_g_2,Состав на 100 г,Nutrients per 100 g,Nährwerte pro 100 g,Composición por 100 g,
@@ -3387,7 +3387,7 @@ meal.kak_zapisat,Как записать,How to log,Wie eintragen,Cómo anotar,
 meal.napisat,Написать,Type,Schreiben,Escribir,
 meal.foto,Фото,Photo,Foto,Foto,
 meal.foto_edy,Фото еды,Food photo,Foto vom Essen,Foto de comida,
-meal.naprimer_tvorog_200_g,Например: творог 200 г,E.g. cottage cheese 200 g,Z. B. Quark 200 g,Por ejemplo: requesón 200 g,
+meal.naprimer_tvorog_200_g,Например: творог 200 г,E.g. cottage cheese 200 g,Z. B. Quark 200 g,P. ej.: requesón 200 g,
 meal.slushayu,Слушаю…,Listening…,Ich höre zu…,Escuchando…,
 meal.zametka_na_potom_seychas_nichego,Заметка на потом — сейчас ничего не включает.,Note for later: doesn't turn anything on yet.,Notiz für später: schaltet noch nichts ein.,Nota para más adelante: por ahora no activa nada.,
 meal.yaytso,Яйцо,Egg,Ei,Huevo,
