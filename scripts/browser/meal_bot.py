@@ -263,7 +263,7 @@ with sync_playwright() as p:
     page.evaluate("()=>{DB.goals.k='2000';return true}")
     h1 = page.evaluate("()=>MealBot.hello(D)")
     page.evaluate("()=>{DB.goals={k:'',p:'',f:'',c:'',fib:''};DB.goalVersions=[];return true}")
-    check("целей нет — в пустом чате кнопка «Настроить цель за минуту»; цели есть — кнопки нет", "Настроить цель" in h0 and not h1, h0[:80] + " / " + h1[:80])
+    check("целей нет — в пустом чате «У тебя ещё не настроена цель» и кнопка «Давай настроим»; цели есть — кнопки нет", "ещё не настроена цель" in h0 and "Давай настроим" in h0 and not h1, h0[:80] + " / " + h1[:80])
     # Meal 33.9 · своя мера человека — первой (решение Астамура 17.11.2026): у борща своя «тарелка» 500 г, у кефира своя «большая кружка» 450 г
     page.evaluate(RESET)
     own = page.evaluate("""()=>{MealSpeech.on(true);const a=parseText('борщ').lines[0],b=parseText('кефир').lines[0];MealSpeech.on(false);

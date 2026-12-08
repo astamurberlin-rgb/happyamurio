@@ -36,6 +36,11 @@ var MealBotGoals=(function(){
   /* ── разбор ответов ── */
   function lastNum(text,lo,hi){ var ns=M.numbers(text).filter(function(v){ return v>=lo&&v<=hi }); return ns.length?ns[ns.length-1]:null }
   function targetIn(text){ var ws=M.words(text), i=ws.lastIndexOf('до'); if(i<0) return null; var n=M.numbers(ws.slice(i+1).join(' '))[0]; return n>=30&&n<=300?n:null }
+  function deltaSign(text,kind){
+    var g=G(); if(M.find(text,g.delta_minus)) return -1; if(M.find(text,g.delta_plus)) return 1;
+    if(/(^|\s)на\s/.test(' '+String(text).toLowerCase())) return kind==='loss'?-1:kind==='gain'?1:0;   // «на 5 кг» — в сторону цели
+    return 0;
+  }
   function parseHeight(text){
     var ws=M.words(text), mi=-1;
     ws.forEach(function(w,i){ if((G().height_meter_words||[]).indexOf(w)>=0) mi=i });
@@ -116,18 +121,30 @@ var MealBotGoals=(function(){
       var g=G();
       if(M.find(text,g.start)){
         var init={}, k=M.pick(text,g.kinds); if(M.find(text,g.manual)) k='manual';
-        if(k){ init.kind=k; var tg=targetIn(text); if(tg&&(k==='loss'||k==='gain')) init.target=tg }
+        if(k){ init.kind=k; var tg=targetIn(text); if(tg&&(k==='loss'||k==='gain')) init.target=tg;
+          else if(k==='loss'||k==='gain'){ var dm=String(text).toLowerCase().match(/(?:^|\s)на\s+(\d+(?:[.,]\d+)?)\s*(?:кг|кило\S*|килограм\S*)?(?:\s|$)/); if(dm&&+dm[1].replace(',','.')<30) init._delta=+dm[1].replace(',','.') } }
         return init;
       }
       /* «мой вес 80», «я вешу 80 кг» — замер или начало настройки */
       if(M.find(text,g.weight_said)){ var w=lastNum(text,30,300); if(w!=null&&M.words(text).length<=6) return {weight:w,_said:true} }
+      /* «мой рост 180», «я мужчина», «дата рождения 24.05.1986», «мне 40 лет» — профиль: сохранить или сразу настроить цель (07.12.2026) */
+      var t=String(text||'').toLowerCase().replace(/ё/g,'е').replace(/[.!?…]+$/,'').trim(), P=g.profile_said||{}, mm;
+      if(M.words(t).length>8) return null;
+      if(P.height&&(mm=t.match(new RegExp(P.height)))){ var h=parseHeight(mm[1]||mm[2]); if(h>=100&&h<=250) return {height:Math.round(h*10)/10,_prof:'height'} }
+      if(P.birthday&&(mm=t.match(new RegExp(P.birthday)))){ var r=parseDate(mm[1]); if(r&&r.birthday) return {birthday:r.birthday,_prof:'birthday'} }
+      if(P.sex&&(mm=t.match(new RegExp(P.sex)))){ var sx=M.pick(mm[1]||mm[2],g.sex); if(sx) return {sex:sx,_prof:'sex'} }
+      if(P.age&&new RegExp(P.age).test(t)) return {_prof:'age'};
       return null;
     },
-    intro:function(st){ return st.v._said?'Вес '+n1(st.v.weight)+' кг. Могу записать его замером на сегодня или сразу настроить цель.':'Настроим цель. Это займёт минуту.' },
+    intro:function(st){ var pf=st.v._prof;
+      if(pf==='age') return 'Возраст беру из даты рождения — так он не устареет через год. Спрошу её, когда будем настраивать цель.';
+      if(pf) return ({height:'Рост '+n1(st.v.height)+' см.',sex:'Пол: '+(st.v.sex==='male'?'мужской':'женский')+'.',birthday:'Дата рождения: '+String(st.v.birthday).split('-').reverse().join('.')+'.'})[pf]+' Могу сохранить в профиль или сразу настроить цель.';
+      return st.v._said?'Вес '+n1(st.v.weight)+' кг. Могу записать его замером на сегодня или сразу настроить цель.':'Настроим цель. Это займёт минуту.' },
     steps:[
       {key:'kind',label:'Цель',
         ask:function(st){ var ch=Object.keys(KIND_LABEL).map(function(k){ return [k,KIND_LABEL[k]] }).concat([['manual','Знаю свои калории']]);
           if(st.v._said) ch.push(['@weightonly','Только записать вес']);
+          if(st.v._prof&&st.v._prof!=='age') ch.push(['@profileonly','Только сохранить в профиль']);
           return {text:'Какая цель?',chips:ch} },
         chip:function(v){ return v==='manual'||KIND_LABEL[v]?{kind:v}:null },
         parse:function(text){ var g=G(); if(M.find(text,g.manual)) return {kind:'manual'};
@@ -164,10 +181,15 @@ var MealBotGoals=(function(){
         required:'Без веса не посчитать: он в формуле. Можно примерно.',
         ask:function(){ return {text:'Сколько весишь сейчас, кг?',hint:'Например: 82 или 82,5.'} },
         parse:function(text){ var ns=M.numbers(text); if(!ns.length) return null; var v=ns[ns.length-1]; return v>=30&&v<=300?{weight:Math.round(v*10)/10}:{error:'Не похоже на вес. Скажи в килограммах, например 82.'} }},
-      {key:'target',numeric:true,label:'Желаемый вес',optional:true,when:function(st){ return st.v.kind==='loss'||st.v.kind==='gain' },
+      {key:'target',numeric:true,label:'Желаемый вес',optional:true,when:function(st){
+          var on=st.v.kind==='loss'||st.v.kind==='gain';
+          if(on&&st.v._delta&&st.v.target===undefined&&st.v.weight!=null){ st.v.target=Math.round((st.v.weight+(st.v.kind==='loss'?-1:1)*st.v._delta)*10)/10; st.src.target='said' }   // «похудеть на 5 кг» — цель от текущего веса
+          return on },
         ask:function(st){ return {text:'До какого веса '+(st.v.kind==='loss'?'снизить':'набрать')+', кг?',hint:'Можно пропустить.'} },
         parse:function(text,st){ var ns=M.numbers(text); if(!ns.length) return null; var v=ns[ns.length-1];
-          if(!(v>=30&&v<=300)) return {error:'Не похоже на вес. Скажи в килограммах, например 75.'};
+          /* «минус 5», «на 5 кг меньше», «сбросить 7» — от текущего веса (07.12.2026) */
+          if(v>0&&v<30&&st.v.weight!=null){ var sg=deltaSign(text,st.v.kind); if(sg) v=Math.round((st.v.weight+sg*v)*10)/10 }
+          if(!(v>=30&&v<=300)) return {error:'Не похоже на вес. Скажи в килограммах, например 75, или «минус 5».'};
           var cur=st.v.weight, band=.5;
           if(cur!=null&&st.v.kind==='loss'&&v>=cur-band) return {error:'Для снижения нужен вес меньше текущего ('+n1(cur)+' кг). Или скажи «держать вес».'};
           if(cur!=null&&st.v.kind==='gain'&&v<=cur+band) return {error:'Для набора нужен вес больше текущего ('+n1(cur)+' кг). Или скажи «держать вес».'};
@@ -175,7 +197,11 @@ var MealBotGoals=(function(){
       {key:'activity',label:'Активность',when:function(st){ return st.v.kind!=='manual' },
         ask:function(){ return {text:'Сколько движения в обычный день? Тренировки не считай.',chips:ACT} },
         chip:function(v){ return ACT.some(function(r){ return r[0]===v })?{activity:v}:null },
-        parse:function(text){ var a=M.pick(text,G().activity); return a?{activity:a}:null }}
+        parse:function(text){
+          var lt=String(text).toLowerCase();
+          if(/шаг/.test(lt)){ var dm=lt.match(/(\d+(?:[.,]\d+)?)\s*(тыс\S*|к(?=\s|$))?/), n=dm?parseFloat(dm[1].replace(',','.'))*(dm[2]?1000:1):Math.max.apply(null,M.numbers(text).concat([0]));
+            if(n>=500) return {activity:n<5000?'1.4':n<10000?'1.6':n<15000?'1.8':'2'} }   // «10 тысяч шагов», «7к шагов»
+          var a=M.pick(text,G().activity); return a?{activity:a}:null }}
     ],
     summary:function(st){
       var v=st.v, r=plan(st), g=r.g, had=curKcal(), now=had?'<p class="mlHint">Сейчас в целях: '+n0(had)+' ккал.</p>':'';
@@ -224,6 +250,13 @@ var MealBotGoals=(function(){
     },
     command:function(cmd,st,S){
       if(cmd==='manual'){ delete st.v.calories; return {set:{kind:'manual'}} }
+      if(cmd==='profileonly'){
+        if(guard()) return p('Чтобы сохранить, войди в аккаунт. Потом скажи это ещё раз.');
+        var f=st.v._prof, patch={}; S.steps=null;
+        if(f==='height') patch.heightCm=st.v.height; else if(f==='birthday') patch.birthday=st.v.birthday; else if(f==='sex') patch.sex=st.v.sex;
+        HappyPerson.update(patch).catch(fail);
+        return p('Сохранил в профиль: '+({height:'рост '+n1(st.v.height)+' см',birthday:'дата рождения '+String(st.v.birthday).split('-').reverse().join('.'),sex:'пол '+(st.v.sex==='male'?'мужской':'женский')})[f]+'.');
+      }
       if(cmd==='weightonly'){
         if(guard()) return p('Чтобы записать вес, войди в аккаунт. Потом скажи вес ещё раз.');
         var kg=st.v.weight; S.steps=null;
@@ -263,7 +296,8 @@ var MealBotGoals=(function(){
   /* первое сообщение пустого чата: целей ещё нет — кнопка «Настроить цель» */
   function hello(chat){
     if(!chat||chat.kind!=='meal'||chat.msgs.length||!signed()||curKcal()>0) return '';
-    return M.chips([['st:goals:@start','Настроить цель за минуту']]);
+    /* целиком заменяет обычное приветствие (index.html renderChat): «У тебя ещё не настроена цель…» (08.12.2026) */
+    return esc(G().hello||'Привет! У тебя ещё не настроена цель. Давай настроим, я помогу.')+M.chips([['st:goals:@start',G().hello_button||'Давай настроим']]);
   }
   return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight,lowCalorieText:lowCalorieText,minorGoalText:minorGoalText};
 })();
