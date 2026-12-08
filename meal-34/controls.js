@@ -105,27 +105,37 @@ function correct(where,id){
  };
 }
 function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
+/* Перенести отмеченные записи: три барабана — приём, часы, минуты (просьба Астамура 08.12.2026).
+   Приём не начинается раньше конца прежнего и не позже начала следующего — проверка moveProblem в index.html. */
 function moveSection(from,ids){
  var items=root.itemsOf(from).filter(x=>ids.indexOf(x.id)>=0);if(!items.length)return;
- var date=root.curDate,secs=(root.sectionsForDate?root.sectionsForDate(date):root.DB.sections).filter(s=>s.k!==from),to=null,time=root.intakeTime(items,[])||'',n=items.length;
- modal('Перенести',
-   '<div class="mc-move-list" role="radiogroup" aria-label="Приём пищи">'+secs.map(s=>'<button type="button" class="mc-move-meal" role="radio" data-move-meal="'+root.escH(s.k)+'" aria-pressed="false" aria-checked="false"><span>'+root.escH(s.t)+'</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>').join('')+'</div>'+
-   '<label class="mc-move-time"><span>Время</span><input id="mcMoveTime" class="mc-move-input" type="text" inputmode="numeric" placeholder="ЧЧ:ММ" aria-label="Время перенесённых записей" value="'+root.escH(time)+'"></label>'+
-   '<p class="happy-note happy-error" id="mcMoveError" role="status" aria-live="polite"></p><div id="mcMoveTip" class="mc-move-tip"></div><footer class="mc-correction-footer"><button class="happy-button" id="mcMoveCancel">Отмена</button><button class="happy-button primary" id="mcMoveSave" disabled>Перенести</button></footer>',
-   'mc-correction');
- var timeInput=e('mcMoveTime'),accepted=time;
- timeInput.onbeforeinput=function(ev){root.mlTimeRestart(timeInput,ev)};
- timeInput.oninput=function(ev){var next=root.mlTimeMask(timeInput.value,String(ev.inputType||'').indexOf('delete')===0);if(next===null){timeInput.value=accepted;e('mcMoveError').textContent='Часы: 00–23, минуты: 00–59'}else{accepted=next;timeInput.value=next;e('mcMoveError').textContent=''}};
- function ready(){var changed=timeInput.value!==time&&root.mlNormTime(timeInput.value),bad=(to||changed)?root.moveProblem(from,ids,to,changed?timeInput.value:''):'',tip=bad&&changed?root.moveSuggest(from,ids,to,timeInput.value):null;if(tip&&tip.k===from)tip=null;e('mcMoveError').textContent=bad;e('mcMoveTip').innerHTML=tip?'<button class="happy-button" data-move-meal="'+root.escH(tip.k)+'" data-move-tip>Записать в «'+root.escH(tip.t)+'»</button>':'';e('mcMoveSave').disabled=!!bad||!to&&!changed}
- timeInput.addEventListener('input',ready);
- box.addEventListener('click',function(ev){var b=ev.target.closest('[data-move-meal]');if(!b)return;to=b.hasAttribute('data-move-tip')?b.dataset.moveMeal:to===b.dataset.moveMeal?null:b.dataset.moveMeal;box.querySelectorAll('[data-move-meal]').forEach(n=>{var on=n.dataset.moveMeal===to;n.setAttribute('aria-pressed',String(on));n.setAttribute('aria-checked',String(on))});ready()});
- e('mcMoveCancel').onclick=close;
- e('mcMoveSave').onclick=function(){
-   if(root.curDate!==date){e('mcMoveError').textContent='День изменился. Открой перенос заново.';return}
-   var k;try{k=root.moveSectionItems(from,ids,to,timeInput.value!==time?timeInput.value:'')}catch(ex){e('mcMoveError').textContent=ex.message;return}
-   var w=k+' '+plural(k,'запись','записи','записей'),tm=root.mlNormTime(timeInput.value);close();root.SECSEL=null;root.renderDay();
-   if(to){root.openSec(to);root.toast('Перенесено в «'+root.sec(to).t+'»: '+w+(tm&&tm!==time?', '+tm:''))}else{root.renderSec();root.toast('Время '+w+': '+tm)}
- };
+ var H=root.HappyScreens,date=root.curDate,secs=root.sectionsForDate?root.sectionsForDate(date):root.DB.sections,to=from,time=root.intakeTime(items,[])||root.nowHM(),two=n=>('0'+n).slice(-2);
+ var v=+time.slice(0,2)*60+ +time.slice(3);
+ var sh=H.sheet({title:'Перенести'});sh.el.classList.add('mc-move-sheet');
+ sh.body.innerHTML='<div class="mc-move-wheels"><div data-w="s"></div><div data-w="h"></div><div data-w="m"></div></div><p class="happy-note happy-error mc-move-error" role="status" aria-live="polite"></p><div class="mc-move-tip"></div>'+H.actions({label:'Перенести',action:'save'},{label:'Отмена',action:'cancel'});
+ var err=sh.body.querySelector('.mc-move-error'),tipBox=sh.body.querySelector('.mc-move-tip'),save=sh.body.querySelector('[data-hs="save"]');
+ var hh=[],mm=[];for(var h=0;h<24;h++)hh.push({value:h,label:two(h)});for(var m=0;m<60;m++)mm.push({value:m,label:two(m)});
+ var sw=H.wheel(sh.body.querySelector('[data-w="s"]'),{id:'mc-move-sec',label:'Приём',options:secs.map(s=>({value:s.k,label:s.t})),value:from,onChange:function(k){to=k;ready()}});
+ H.wheel(sh.body.querySelector('[data-w="h"]'),{id:'mc-move-h',label:'Часы',options:hh,value:Math.floor(v/60),onChange:function(x){v=x*60+v%60;ready()}});
+ H.wheel(sh.body.querySelector('[data-w="m"]'),{id:'mc-move-m',label:'Минуты',options:mm,value:v%60,onChange:function(x){v=Math.floor(v/60)*60+x;ready()}});
+ function hm(){return two(Math.floor(v/60))+':'+two(v%60)}
+ function ready(){
+   var t=hm(),changed=t!==time,target=to!==from?to:null,bad=(target||changed)?root.moveProblem(from,ids,target,changed?t:''):'',tip=bad&&changed?root.moveSuggest(from,ids,target,t):null;
+   err.textContent=bad;tipBox.innerHTML=tip?'<button type="button" class="mc-move-tiplink" data-tip="'+root.escH(tip.k)+'">Записать в «'+root.escH(tip.t)+'»</button>':'';
+   save.disabled=!!bad||!target&&!changed;
+ }
+ sh.body.addEventListener('click',function(ev){
+   var tb=ev.target.closest('[data-tip]');if(tb){to=tb.dataset.tip;sw.set(to);ready();return}
+   var b=ev.target.closest('[data-hs]');if(!b)return;
+   if(b.dataset.hs==='cancel'){sh.close();return}
+   if(save.disabled)return;
+   if(root.curDate!==date){err.textContent='День изменился. Открой перенос заново.';return}
+   var t=hm(),changed=t!==time,target=to!==from?to:null,k;
+   try{k=root.moveSectionItems(from,ids,target,changed?t:'')}catch(ex){err.textContent=ex.message;return}
+   var w=k+' '+plural(k,'запись','записи','записей');sh.close();root.SECSEL=null;root.renderDay();
+   if(target){root.openSec(target);root.toast('Перенесено в «'+root.sec(target).t+'»: '+w+(changed?', '+t:''))}else{root.renderSec();root.toast('Время '+w+': '+t)}
+ });
+ ready();
 }
 root.MealReport.openPeriod=openPeriod;root.MealControls={product:product,correct:correct,factsHTML:factsHTML,moveSection:moveSection};
 })(window);

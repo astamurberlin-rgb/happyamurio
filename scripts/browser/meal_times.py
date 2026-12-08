@@ -97,17 +97,17 @@ with sync_playwright() as p:
     meal.wait_for_timeout(200)
     meal.click('[data-sel-act="move"]')
     meal.wait_for_timeout(500)
-    check("без выбора приёма «Перенести» не нажать", meal.evaluate("()=>document.getElementById('mcMoveSave').disabled"))
+    SAVE = "()=>document.querySelector('.mc-move-sheet [data-hs=save]').disabled"
+    WHEEL = """([i,label])=>{const w=document.querySelectorAll('.mc-move-wheels .hs-wheel')[i];const cur=()=>w.querySelector('.hs-on').textContent;
+      const opts=[...w.querySelectorAll('.hs-wheel-option')].map(n=>n.textContent);const k=e=>w.dispatchEvent(new KeyboardEvent('keydown',{key:e,bubbles:true}));
+      for(let n=0;n<80&&cur()!==label;n++)k(opts.indexOf(label)>opts.indexOf(cur())?'ArrowDown':'ArrowUp');return cur()}"""
+    check("окно «Перенести» с тремя барабанами: приём, часы, минуты", meal.evaluate("()=>document.querySelector('.mc-move-sheet .hs-sheet-title').textContent==='Перенести'&&document.querySelectorAll('.mc-move-wheels .hs-wheel').length===3"))
+    check("пока ничего не поменял, «Перенести» не нажать", meal.evaluate(SAVE))
     meal.evaluate("()=>{const e=day(curDate);e.items.push({id:'tG',sec:'am',fid:e.items[0].fid,q:50,u:'г',g:50,t:'09:10'});save()}")
-    meal.click('[data-move-meal="pm"]')
-    meal.locator('#mcMoveTime').tap()
-    meal.keyboard.type("0800", delay=60)
-    check("обед раньше завтрака (08:00 < 09:10) — перенос запрещён", meal.evaluate("()=>document.getElementById('mcMoveSave').disabled&&/не раньше 09:10/.test(document.getElementById('mcMoveError').textContent)"))
-    meal.locator('#mcMoveTime').tap()
-    meal.keyboard.type("1330", delay=60)
-    out["move_title"] = meal.evaluate("()=>document.getElementById('mcTitle').textContent")
-    check("заголовок окна — просто «Перенести»", out["move_title"] == "Перенести")
-    meal.click('#mcMoveSave')
+    meal.evaluate(WHEEL, [0, "Обед"]); meal.evaluate(WHEEL, [1, "08"]); meal.evaluate(WHEEL, [2, "00"])
+    check("обед раньше завтрака (08:00 < 09:10) — перенос запрещён, предложен завтрак", meal.evaluate(SAVE) and meal.evaluate("()=>/не раньше 09:10/.test(document.querySelector('.mc-move-error').textContent)&&document.querySelector('[data-tip]')?.textContent==='Записать в «Завтрак»'"))
+    meal.evaluate(WHEEL, [1, "13"]); meal.evaluate(WHEEL, [2, "30"])
+    meal.click('.mc-move-sheet [data-hs="save"]')
     meal.wait_for_timeout(700)
     moved = meal.evaluate("()=>day(curDate).items.filter(x=>['tD','tE','tF'].includes(x.id)).map(x=>[x.id,x.sec,x.t])")
     out["moved"] = moved
