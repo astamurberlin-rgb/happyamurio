@@ -1259,6 +1259,69 @@ var MealBot=(function(){
       var e=day(pa.d); if(e.items.indexOf(x)<0){ var i=e.items.indexOf(pa.x); e.items.splice(i+1,0,x) } });
   }
   function saveB(){ try{ oilFollow() }catch(e){} save() }
+  /* вопросы о масле для жарки: «почему 4 г масла», «сколько масла впитывают грибы», «а на 200 г», «как убрать масло», «жарил без масла»
+     (Астамур 08.12.2026, «Да, делай»). Слова и ответы — словарь fried_oil.ask, числа — fried_oil.groups */
+  function oilGroupOf(F,n){ return F.groups.filter(function(y){ return new RegExp(y.food).test(n) })[0]||null }
+  function oilCtx(S){
+    function alive(a){ return day(a.date).items.indexOf(a.item)>=0 }
+    for(var i=S.commits.length-1;i>=0;i--){ var c=S.commits[i]; if(c.undone) continue;
+      for(var j=c.add.length-1;j>=0;j--){ var a=c.add[j]; if(!alive(a)) continue;
+        if(a.item.of){ var pa=day(a.date).items.filter(function(y){ return y.id===a.item.of })[0]; if(pa) return {oil:a.item,parent:pa,date:a.date} }
+        if(a.line&&a.line.fryFrom) return {swap:a,date:a.date} } }
+    var it=day(cd()).items; for(var k=it.length-1;k>=0;k--){ var x=it[k]; if(!x.of) continue; var p0=it.filter(function(y){ return y.id===x.of })[0]; if(p0) return {oil:x,parent:p0,date:cd()} }
+    return null;
+  }
+  function oilShort(x){ var f=FOODS[x.fid]; return f?String(f.n).split(',')[0].trim():'продукт' }
+  function oilWord(F,x){ var R=new RegExp('^'+F.fry.replace('(^|[^а-я])','')), w=tokensOf(nrm(x.said||'')).filter(function(z){ return R.test(z) })[0]; return w||'жареный' }
+  function oilOff(S,ctx,F){
+    var A=F.ask, date=ctx.date, e=day(date);
+    if(ctx.oil){ var oil=ctx.oil, at=e.items.indexOf(oil); if(at<0) return p(esc(A.answer_none)); if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+      e.items.splice(at,1); touch();
+      var c=hisCommit(S,date,[],{msg:A.answer_undone,del:[{date:date,item:oil}],revert:function(){ var d=day(date); if(d.items.indexOf(oil)<0){ var i=d.items.indexOf(ctx.parent); d.items.splice(i<0?d.items.length:i+1,0,oil) } }});
+      return p(esc(actT(A.answer_removed,{g:fmt(oil.g),parent:oilShort(ctx.parent)})))+chips([['undo:'+c.id,actData().undo_button||'Отменить']]) }
+    var a=ctx.swap, x=a.item, was=x.fid, to=a.line.fryFrom; if(!FOODS[to]) return null; if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
+    x.fid=to; x.g=gramsFor(to,x.q,x.u)||x.g; a.line.fryFrom=null; touch();
+    var c2=hisCommit(S,date,[],{msg:actT(A.answer_undone_swap,{name:FOODS[was].n}),revert:function(){ x.fid=was; x.g=gramsFor(was,x.q,x.u)||x.g; a.line.fryFrom=to }});
+    return p(esc(actT(A.answer_swapped,{name:FOODS[to].n})))+chips([['undo:'+c2.id,actData().undo_button||'Отменить']]);
+  }
+  function oilAsk(S,raw){
+    var F=window.HappyMealSpeechData&&window.HappyMealSpeechData.fried_oil, A=F&&F.ask; if(!A) return null;
+    function rx(r){ return new RegExp(r) }
+    var t=' '+nrm(raw).replace(/[?!.…,;:]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+    function grams(w,rate){ return Math.max(1,Math.round(w*rate/100)) }
+    /* «а на 200 г?» сразу после ответа о масле */
+    var q=S.oilQ; S.oilQ=null;
+    if(q&&q.turn===(S.turn||0)-1){ var fm=rx(A.follow).exec(t.trim()); if(fm) return p(esc(actT(A.answer_weight,{w:fm[3],g:grams(+fm[3],q.rate)}))) }
+    if(!/масл|жир|сухой сковород/.test(t)) return null;
+    /* «жарил без масла» сразу после записи — убрать масло или поменять «в масле» на «без масла» */
+    if(rx(A.no_oil).test(t)){
+      var rest=t.replace(rx(A.no_oil),' ').trim().split(/\s+/).filter(function(w){ return w&&!rx(A.no_oil_filler).test(w) });
+      if(rest.length) return null;
+      var c0=oilCtx(S); if(!c0) return null;
+      return oilOff(S,c0,F) }
+    var ctx;
+    if(rx(A.remove_q).test(t)){
+      ctx=oilCtx(S); if(!ctx) return p(esc(A.answer_none));
+      S.acts=S.acts||[]; S.acts.push(function(){ return oilOff(S,ctx,F) }); var i1=S.acts.length-1;
+      if(ctx.swap) return p(esc(actT(A.answer_why_swap,{word:oilWord(F,ctx.swap.item),name:FOODS[ctx.swap.item.fid].n})))+chips([['act:hisrun:'+i1,A.button_swap]]);
+      return p(esc(actT(A.answer_remove_q,{parent:oilShort(ctx.parent),g:fmt(ctx.oil.g)})))+chips([['act:hisrun:'+i1,A.button_remove]]) }
+    var GG=F.groups.filter(function(y){ return y.said&&rx('(^|\\s)('+y.said+')').test(t) })[0]||(rx('(^|\\s)('+F.other.said+')').test(t)?F.other:null);
+    var hm=rx(A.how_much).test(t)||!!(A.how_much_on&&GG&&rx(A.how_much_on).test(t));
+    if(rx(A.why).test(t)&&!hm){
+      ctx=oilCtx(S); if(!ctx) return p(esc(A.answer_why_none));
+      S.acts=S.acts||[]; S.acts.push(function(){ return oilOff(S,ctx,F) }); var i2=S.acts.length-1;
+      if(ctx.swap) return p(esc(actT(A.answer_why_swap,{word:oilWord(F,ctx.swap.item),name:FOODS[ctx.swap.item.fid].n})))+chips([['act:hisrun:'+i2,A.button_swap]]);
+      var pa=ctx.parent, gr=oilGroupOf(F,norm(FOODS[pa.fid]?FOODS[pa.fid].n:'')), rate=ctx.oil.ofr||(gr?gr.g:F.rate);
+      S.oilQ={turn:S.turn||0,rate:rate};
+      return p(esc(actT(A.answer_why,{short:oilShort(pa),word:oilWord(F,pa),who:(gr||F.other).who,rate:rate,pg:fmt(pa.g),g:fmt(ctx.oil.g)})))+chips([['act:hisrun:'+i2,A.button_remove]]) }
+    if(hm){
+      var G=GG;
+      var wm=/(\d+)\s*(?:г|гр|грамм\S*)(?=\s)/.exec(t);
+      if(!G) return p(esc(A.answer_all))+p(esc(A.answer_sources));
+      var r=G===F.other?F.rate:G.g; S.oilQ={turn:S.turn||0,rate:r};
+      return p(esc(actT(A.answer_group,{who:G.who,range:G.range,rate:r})+(G.extra||'')+(wm?' '+actT(A.answer_weight,{w:wm[1],g:grams(+wm[1],r)}):'')))+p(esc(A.answer_sources)) }
+    return null;
+  }
   /* пилюля «+ Масло · N г» в открытой записи (Астамур 08.12.2026, «да» на вид): та же строка масла, что ставит бот, той же долей */
   function oilData(x){
     var F=window.HappyMealSpeechData&&window.HappyMealSpeechData.fried_oil, f=x&&!x.of&&FOODS[x.fid]; if(!F||!f||!(x.g>0)) return null;
@@ -1287,7 +1350,7 @@ var MealBot=(function(){
       var n=norm(FOODS[l.fid].n), said=nrm(en.fry), how=nrm(l.raw||'');
       if(!rx(F.food).test(n)||!rx(F.fry).test(how)||rx(F.no_oil).test(said)||F.dry&&rx(F.dry).test(n)) return;
       var sw=F.swap.filter(function(x){ return rx(x.food).test(n) })[0], id=sw&&pinFid(sw.to);
-      if(id&&FOODS[id]&&(typeof MealSources==='undefined'||MealSources.available(DB,FOODS[id]))){ en.line=Object.assign({},l,{fid:id,name:FOODS[id].n,alts:[id].concat(l.alts||[])}); return }
+      if(id&&FOODS[id]&&(typeof MealSources==='undefined'||MealSources.available(DB,FOODS[id]))){ en.line=Object.assign({},l,{fid:id,name:FOODS[id].n,alts:[id].concat(l.alts||[]),fryFrom:l.fid}); return }
       var oid=pinFid(F.oil); if(!oid||!FOODS[oid]) return;
       var gr=F.groups.filter(function(x){ return rx(x.food).test(n) })[0], g=Math.max(1,Math.round(l.g*(gr?gr.g:F.rate)/100));
       out.push(Object.assign({},en,{fry:'',oilOf:en,oilRate:gr?gr.g:F.rate,line:{id:'l'+(++SEQ),raw:F.oil_said,q:g,u:'г',g:g,fid:oid,alts:[oid],st:'ok',name:FOODS[oid].n,explicit:true}}));
@@ -4312,6 +4375,7 @@ var MealBot=(function(){
     }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var question=nrm(raw).trim().replace(/[?!.]+$/,''), wording=window.HappyMealSpeechData.question_wording;
+      var oa=oilAsk(S,raw); if(oa) return oa;   // вопросы о масле для жарки (08.12.2026)
       var fact=foodFacts(S,question); if(fact) return fact;
       if(actRx(portionData.diary_question.causal).test(question))
         return tipAsk(raw)||knowAsk(raw)||deferred('вопрос о приготовлении');
