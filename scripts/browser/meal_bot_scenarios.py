@@ -2608,7 +2608,8 @@ FASTON = "()=>!!(DB.mealRules&&DB.mealRules.fast&&DB.mealRules.fast.on)"
 ANY = "()=>Object.values(DB.days).some(d=>(d.items||[]).length>0)"
 OWNSET = "()=>{const v={kcal:200,prot:15,fat:10,carb:18};const old=(DB.foods||[]).find(f=>f.n==='Сырники');if(old)MealProductEditor.quickEdit(old.id,v);else MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}"   # тот же продукт между сценариями: удалить его из хранилища на лету нельзя (adoptRemote)
 # свои продукты для сценариев «свой продукт первым»: «Мои продукты» очищаются и заводятся заново
-OWN1ST = "async()=>{DB.foods=[];rebuildLib();save();saveNow();const doc=MealBoot.store.doc('products');await doc.putMany(doc.all().filter(r=>{const k=JSON.parse(r.id);return k[0]==='l'&&k[1]==='foods'}).map(r=>({id:r.id,deleted:true})));const v={kcal:200,prot:15,fat:10,carb:18};MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}"
+# 08.12.2026: удалённый продукт иногда успевает вернуться из хранилища (adoptRemote в quick) — «уже есть»; тогда удалить ещё раз и повторить, до 10 раз
+OWN1ST = "async()=>{const v={kcal:200,prot:15,fat:10,carb:18};for(let i=0;;i++){DB.foods=[];rebuildLib();save();saveNow();const doc=MealBoot.store.doc('products');await doc.putMany(doc.all().filter(r=>{const k=JSON.parse(r.id);return k[0]==='l'&&k[1]==='foods'}).map(r=>({id:r.id,deleted:true})));try{MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}});return true}catch(e){if(i>=9||!/уже есть/.test(e.message))throw e;await new Promise(r=>setTimeout(r,300))}}}"
 OWN2 = OWN1ST.replace("MealProductEditor.quick({name:'Сырники',per100:v,por:{'шт':60}})", "MealProductEditor.quick({name:'Сырники мамины',per100:v,por:{'шт':60}});MealProductEditor.quick({name:'Сырники бабушкины',per100:v,por:{'шт':60}})")
 LASTFOOD = "()=>{const it=day(curDate).items||[];const x=it[it.length-1];return !!x&&!!FOODS[x.fid]&&FOODS[x.fid].n==='%s'&&Math.round(x.g)===%d}"
 CTRLAST = "()=>{const it=day(curDate).items||[];const x=it.filter(y=>!y.nb).pop();return !!x&&(%s)}"
@@ -5376,4 +5377,33 @@ S += [
     dict(id='Дп-нет-приписки-груша', clock=D, mode='rec', msgs=['сколько калорий в груше 145 г и запиши её'], want=[('Груша, свежая', 145, {'q': 145})], reply='Записал:', exclude_reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
     dict(id='Дп-нет-приписки-творог', clock=D, mode='rec', msgs=['съел творог 200 г сколько в нём белка'], want=[('Творог 5%', 200, {'q': 200})], reply='белок', exclude_reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
     dict(id='Дп-нет-приписки-рядом', clock=D, mode='none', msgs=['сколько калорий в груше 145 г'], want=[], reply='ничего не записал', rendered_reply=True, fresh_catalog=True),
+]
+
+# Amurio Meal 34.74 · «почему у меня N», «откуда цифра», «а источник?» — ответы из данных целей (bot-why.js, Астамур 08.12.2026, пачка 1).
+# Цель — придуманный аккаунт: мужчина, 24.05.1986, 180 см, 82 кг, «Немного движения», снижение −10 % → 2520 ккал; 1800 — вручную. В дневник ничего не пишется.
+WHYG = "async()=>{const H=HappyGoals,date=todayISO(),pr={sex:'male',birthday:'1986-05-24',heightCm:180};await HappyPerson.update(pr);await HappyPerson.addWeight(date,82);let g={kind:'loss',centralKind:'maintain',targetKg:76,anchorKg:82,bandKg:.5,shares:[25,27,48],method:'manual',calories:null,calc:{sex:'male',activity:1.6,adjustment:10}};if(!g.calories)g=H.calculateGoal(g,pr,82,g.calc,date);const gr=H.grams(g),r1=x=>String(Math.round(x*10)/10);MealAccount.saveGoals({versions:H.saveVersion([],g,date),goals:{k:String(g.calories),p:r1(gr[0]),f:r1(gr[1]),c:r1(gr[2]),fib:'25'}});return true}"
+WHYM = "async()=>{const H=HappyGoals,date=todayISO(),pr={sex:'male',birthday:'1986-05-24',heightCm:180};await HappyPerson.update(pr);await HappyPerson.addWeight(date,82);let g={kind:'loss',centralKind:'maintain',targetKg:76,anchorKg:82,bandKg:.5,shares:[25,27,48],method:'manual',calories:1800,calc:{sex:'male',activity:1.6,adjustment:10}};if(!g.calories)g=H.calculateGoal(g,pr,82,g.calc,date);const gr=H.grams(g),r1=x=>String(Math.round(x*10)/10);MealAccount.saveGoals({versions:H.saveVersion([],g,date),goals:{k:String(g.calories),p:r1(gr[0]),f:r1(gr[1]),c:r1(gr[2]),fib:'25'}});return true}"
+WHYNOREC = '()=>!Object.values(DB.days).some(d=>(d.items||[]).length>0)'
+ACTS += [
+ dict(id="Цп01", setup=WHYG, msgs=['почему у меня 2520 калорий'], reply='10 × 82 кг + 6,25 × 180 см − 5 × 40 лет + 5', ok=WHYNOREC),
+ dict(id="Цп02", setup=WHYG, msgs=['какая у меня норма калорий', 'а почему столько?'], reply='минус 10 % — 2520 ккал', ok=WHYNOREC),
+ dict(id="Цп03", setup=WHYG, msgs=['почему у меня 2520 калорий', {'tap': 'Откуда формула?'}, {'tap': 'Источники'}], reply='Mifflin', ok=WHYNOREC),
+ dict(id="Цп04", setup=WHYG, msgs=['по какой формуле считается норма', 'а источник?'], reply='Frankenfield', ok=WHYNOREC),
+ dict(id="Цп05", setup=WHYM, msgs=['откуда у меня 1800 калорий'], reply='ты задал сам, вручную', ok=WHYNOREC),
+ dict(id="Цп06", setup=WHYG, msgs=['откуда у меня 157 г белка'], reply='2520 ккал × 25 % = 630 ккал', ok=WHYNOREC),
+ dict(id="Цп07", setup=WHYG, msgs=['какая у меня норма белка', 'а почему столько?'], reply='157,5 г', ok=WHYNOREC),
+ dict(id="Цп08", setup=WHYG, msgs=['какая у меня цель', 'а почему?'], reply='Режим выбирается по желаемому весу', ok=WHYNOREC),
+ dict(id="Цп09", setup=WHYG, msgs=['какой у меня имт'], reply='25,3', ok=WHYNOREC),
+ dict(id="Цп10", setup=WHYG, msgs=['а если я тренируюсь три раза в неделю, норма другая?'], reply='было бы 2840 ккал', ok=WHYNOREC),
+ dict(id="Цп11", setup=WHYG, msgs=['почему у меня 2520 калорий', 'а если я женщина было бы меньше?'], reply='2280 ккал', ok=WHYNOREC),
+ dict(id="Цп12", setup=WHYG, msgs=['что за диапазон 0,5 кг'], reply='зона поддержания', ok=WHYNOREC),
+ dict(id="Цп13", msgs=['мне 17, почему не считает норму'], reply='19–78 лет', ok=WHYNOREC),
+ dict(id="Цп14", msgs=['что значит 16/8'], reply='16 часов без еды', ok=WHYNOREC),
+ dict(id="Цп15", msgs=['что такое своя мера кружка'], reply='моя кружка 350 мл', ok=WHYNOREC),
+ dict(id="Цп16", msgs=['что значит треугольник в журнале'], reply='Значок ⚠', ok=WHYNOREC),
+ dict(id="Цп17", msgs=['сколько калорий в грамме жира'], reply='в грамме жира — 9 ккал', ok=WHYNOREC),
+ dict(id="Цп18", msgs=['я тренируюсь 3 раза в неделю какую активность ставить'], reply='Тренировки отдельно не прибавляю', ok=WHYNOREC),
+ dict(id="Цп19", msgs=['почему перекус меньше 200 калорий'], reply='перекус', ok=WHYNOREC),
+ dict(id="Цп20", msgs=['почему в гречке так много калорий'], ok=WHYNOREC),
+ dict(id="Цп99", setup="()=>{DB.goals={k:'',p:'',f:'',c:'',fib:''};DB.goalVersions=[];return true}", msgs=[], ok="()=>true"),   # цели — пустые, как до блока
 ]

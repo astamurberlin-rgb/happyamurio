@@ -46,6 +46,11 @@ const WEB_SYSTEM = `Ты помощник приложения Happy Meal: ед�
 // batch — дежурные фразы разом для копии.
 const TTS_MAX = 400;
 const TTS_PER_DAY = 30000;
+// Месячный предел голоса (08.12.2026, Астамур: «30 евро заплатили наперёд — чтобы не превысили, лимит на всякий случай»).
+// Считается по журналам ai_shared.meal_stt_usage / meal_tts_usage за месяц по Москве. Платная часть сверх бесплатного у Google
+// при пределах: распознавание (600 − 60) мин × $0,024 ≈ $13, озвучка (1,4 − 1) млн знаков × $30 ≈ $12 — всего ≈ $25 (≈ 23 €).
+// После предела копия молча переходит на бесплатное: распознавание телефона и голос телефона.
+const TTS_PER_MONTH = 1_400_000;
 const TTS_VOICES = new Set(["Aoede", "Kore", "Leda", "Charon", "Puck", "Orus"]);
 const DAYS = ["воскресенье", "понедельник", "вторник", "среда", "четверг", "пятница", "суббота"];
 
@@ -229,6 +234,9 @@ async function say(gkey: string, text: string, voice: string): Promise<{ audio?:
   let today = 0;
   try { today = Number(await rpc("meal_tts_today", {})) || 0; } catch { return { err: { error: "journal_unreachable", s: 503 } }; }
   if (today + text.length > TTS_PER_DAY) return { err: { error: "tts_limit", today, s: 429 } };
+  let month = 0;
+  try { month = Number(await rpc("meal_tts_month", {})) || 0; } catch { return { err: { error: "journal_unreachable", s: 503 } }; }
+  if (month + text.length > TTS_PER_MONTH) return { err: { error: "tts_month", month, s: 429 } };
   let r: Response;
   try {
     r = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(gkey)}`, {
@@ -249,6 +257,7 @@ async function say(gkey: string, text: string, voice: string): Promise<{ audio?:
    Предел — 30 минут речи в день (ai_shared.meal_stt_usage). Цена: 60 мин в месяц бесплатно, дальше $0,024/мин. */
 const STT_MAX_SEC = 15;
 const STT_PER_DAY_SEC = 1800;
+const STT_PER_MONTH_SEC = 36000;   // 600 минут в месяц — см. месячный предел голоса выше
 async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   const gkey = Deno.env.get("GOOGLE_TTS_KEY");
   if (!gkey) return reply({ error: "no_stt_key" }, 501);
@@ -258,6 +267,9 @@ async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   let today = 0;
   try { today = Number(await rpc("meal_stt_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
   if (today + sec > STT_PER_DAY_SEC) return reply({ error: "stt_limit", today }, 429);
+  let month = 0;
+  try { month = Number(await rpc("meal_stt_month", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
+  if (month + sec > STT_PER_MONTH_SEC) return reply({ error: "stt_month", month }, 429);
   let r: Response;
   try {
     r = await fetch(`https://speech.googleapis.com/v1/speech:recognize?key=${encodeURIComponent(gkey)}`, {
@@ -281,7 +293,7 @@ async function tts(b: any, reply: (d: unknown, s?: number) => Response) {
     const out: Record<string, string> = {};
     for (const t0 of b.batch.slice(0, 60)) {
       const t = clean(t0, 120); if (!t) continue;
-      const r = await say(gkey, t, voice); if (r.audio) out[t] = r.audio; else if (r.err?.error === "tts_limit") break;
+      const r = await say(gkey, t, voice); if (r.audio) out[t] = r.audio; else if (r.err?.error === "tts_limit" || r.err?.error === "tts_month") break;
     }
     return reply({ ok: true, voice, audios: out });
   }
