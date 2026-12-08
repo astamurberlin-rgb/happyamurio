@@ -5237,7 +5237,7 @@ ACTS += [
  dict(id="Цп05", setup=WHYM, msgs=['откуда у меня 1800 калорий'], reply='ты задал сам, вручную', ok=WHYNOREC),
  dict(id="Цп06", setup=WHYG, msgs=['откуда у меня 157 г белка'], reply='2520 ккал × 25 % = 630 ккал', ok=WHYNOREC),
  dict(id="Цп07", setup=WHYG, msgs=['какая у меня норма белка', 'а почему столько?'], reply='157,5 г', ok=WHYNOREC),
- dict(id="Цп08", setup=WHYG, msgs=['какая у меня цель', 'а почему?'], reply='желаемый вес 76 кг', ok=WHYNOREC),
+ dict(id="Цп08", setup=WHYG, msgs=['какая у меня цель', 'а почему?'], reply='Режим выбирается по желаемому весу', ok=WHYNOREC),
  dict(id="Цп09", setup=WHYG, msgs=['какой у меня имт'], reply='25,3', ok=WHYNOREC),
  dict(id="Цп10", setup=WHYG, msgs=['а если я тренируюсь три раза в неделю, норма другая?'], reply='было бы 2840 ккал', ok=WHYNOREC),
  dict(id="Цп11", setup=WHYG, msgs=['почему у меня 2520 калорий', 'а если я женщина было бы меньше?'], reply='2280 ккал', ok=WHYNOREC),

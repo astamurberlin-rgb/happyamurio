@@ -147,7 +147,10 @@ var MealBotWhy=(function(){
     else if(has('formula')&&(why||what)) pick='formula';
     else if(has('band')&&(why||what)) pick='band';
     else if(has('act')&&(why||what)) pick='act';
-    else if(why&&!food){ ['p','f','c','fib','adj','kind','k'].some(function(id){ if(has(id)){ pick=id; return true } return false }); if(!pick&&has('gen')) pick=ctx?ctx.key:'k' }
+    else if(why&&!food){
+      /* калории и БЖУ — только о своей норме: число, «норма», «у меня», «столько»; «почему жир горит на тренировке» — не сюда */
+      var mine=ctx||has('gen')||/\d|(?:^| )(?:норм\S*|цел\S*|у меня|мне|мо[йяеию]\S*|в день|на день|ты|вы)(?= |$)/.test(t);
+      ['p','f','c','fib','adj','kind','k'].some(function(id){ if(has(id)&&(mine||id==='adj'||id==='kind')){ pick=id; return true } return false }); if(!pick&&has('gen')&&ctx) pick=ctx.key }
     if(!pick&&ctx&&rx(D.follow).test(t.trim())) pick=ctx.key;
     if(!pick&&ctx&&why&&!food&&!tops.length) pick=ctx.key;
     if(pick==='src') return src(ctx?ctx.key:'k');
