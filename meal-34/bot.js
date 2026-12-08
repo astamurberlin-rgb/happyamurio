@@ -1988,6 +1988,7 @@ var MealBot=(function(){
       if(!actRx(C.meal_wait_ask).test(t)) return {text:(w.day?w.day+' ':'')+'на '+w.meal+' '+m.text};
     }
     if(!actRx(C.meal_wait_ask).test(t)) return null;
+    if(/^(?:(?:сегодня|вчера)\s+)?на\s/.test(t)&&lastAdd(S)) return null;   // «груша 200 г» → «на ужин» — перенос только что записанного, как раньше
     var meal=(t.match(/(завтрак|обед|ужин|перекус)/)||[])[1], day=(t.match(/(?:^|\s)(вчера)(?=\s|$)/)||[])[1]||'';
     if(!meal) return null;
     S.mealWait={meal:meal,day:day,turn:S.turn||0};
