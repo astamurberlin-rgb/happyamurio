@@ -5203,6 +5203,23 @@ S += [
     dict(id="Вс08", clock=D, mode="rec", eaten=True, msgs=["орешки со сгущенкой"], want=[("орешки с вар", 20)]),
 ]
 
+# пачка 3 настроек (08.12.2026): короткие команды настроек — «моя норма 2000», «сбрось цели», «покажи настройки», «посчитай калории», «покажи дневник»
+ACTS += [
+ dict(id="Кщ01", msgs=["моя норма 2000"], reply="2000 ккал", ok="()=>DB.goals.k==='2000'"),
+ dict(id="Кщ02", msgs=["лимит 1800"], reply="1800 ккал", ok="()=>DB.goals.k==='1800'"),
+ dict(id="Кщ03", msgs=["сбрось цели"], reply="Сам я их не стираю", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ04", msgs=["удали цели"], reply="Сам я их не стираю", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ05", msgs=["покажи настройки"], reply="Настройки — последняя вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ06", msgs=["покажи мои настройки"], reply="Настройки — последняя вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ07", msgs=["покажи дневник"], reply="Дневник — первая вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ08", msgs=["открой дневник"], reply="Дневник — первая вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ09", msgs=["поставь 1800 калорий", "посчитай калории"], reply="Калории: норма 1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ10", msgs=["поставь 1800 калорий", "сколько мне калорий"], reply="Калории: норма 1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ11", msgs=["поставь 1800 калорий", "сколько калорий в день"], reply="Калории: норма 1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ12", msgs=["сколько калорий в банане"], reply="Банан", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ13", msgs=["съел банан 120 г, норма 2"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).length)"),
+]
+
 # Ожидания этого набора относятся к каталогу без ранее заведённых продуктов и личных мер.
 for scenario in S[fresh_catalog_start:]:
     scenario["fresh_catalog"] = True
