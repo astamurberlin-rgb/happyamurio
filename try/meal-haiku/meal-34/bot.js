@@ -4804,7 +4804,7 @@ var MealBot=(function(){
     if(!q&&!bare) return null;
     var hit=(H.entries||[]).filter(function(e){ return (q||e.bare_ok)&&new RegExp(e.said).test(t) })[0];
     if(!hit) return null;
-    if(bare&&(helpFood(t)||(SP&&SP.eaten&&SP.eaten(String(text))))) return null;
+    if(bare&&!(H.not_food&&new RegExp(H.not_food).test(t))&&(helpFood(t)||(SP&&SP.eaten&&SP.eaten(String(text))))) return null;   // «цели» — не «курица целая» (07.12.2026)
     return helpReply(hit);
   }
   function helpOpen(id){
@@ -6390,5 +6390,5 @@ var MealBot=(function(){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
   function hello(chat){ if(!on()||typeof MealBotGoals==='undefined'||!MealBotGoals) return ''; var h=MealBotGoals.hello(chat); if(h) boot(); return h }
-  return {hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
+  return {help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
 })();

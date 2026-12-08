@@ -1,6 +1,6 @@
 /* Сборка Sport — одна команда из корня репозитория: node sport-NN/sport/scripts/build.mjs
  * Склеивает исходники src/ в одну страницу, встраивает справочник упражнений и общие файлы и пишет результат один раз,
- * в папку выпуска: index.html, exercises/, app-icons/, manifest.webmanifest. Промежуточных копий нет (16.11.2026).
+ * в папку выпуска: index.html, app-icons/, manifest.webmanifest. Промежуточных копий нет (16.11.2026).
  * Проверки берут собранное из памяти: import {files} from './build.mjs' — при импорте на диск ничего не пишется. */
 import { readFile, mkdir, writeFile, cp } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
@@ -159,22 +159,7 @@ const html = labPage(template
   .replace('</body>', () => `<!-- Phosphor Icons license\n${license.replaceAll('\r\n', '\n')}\n--></body>`));
 // Всё собранное: путь внутри папки выпуска → текст.
 const files=new Map([['index.html',html]]);
-// Lab 10.11.2026: an exercise page takes its text from the family in the library and its pictures from the media
-// library; both are embedded here, so the page keeps working offline and never carries its own copy of the text.
-// A card of its own (other equipment, families.json «cards») gets a page of its own from the same source: the family's
-// phases and breathing, one variant and no pills; the file is named by the exercise id.
-const cardPages=exerciseLibrary.cards.map(c=>{const family=exerciseLibrary.families.find(f=>f.id===c.techniqueFrom);return {...family,id:c.exerciseId,name:c.name,baseExerciseId:c.exerciseId,single:true,file:c.exerciseId,variants:[{exerciseId:c.exerciseId,pill:'',name:c.name,grip:c.grip,accent:c.accent,...(c.note?{note:c.note}:{})}],retiredExerciseIds:[]}});
-for(const family of [...exerciseLibrary.families.filter(f=>f.page),...cardPages]){
-  const source=await read('src/exercises/'+family.page+'.html');
-  if(!source.includes('__EXERCISE_FAMILY__')||!source.includes('__EXERCISE_MEDIA__'))throw new Error('Exercise page has no places for family data: '+family.page);
-  const pageBase=(LAB?'../assets/':'../../assets/')+'exercise-media/'+EXERCISE_MEDIA_VERSION+'/',media={};
-  for(const v of family.variants){const item=exerciseMediaItems[v.exerciseId];if(item?.frames)media[v.exerciseId]={frames:Object.fromEntries(Object.entries(item.frames).map(([k,path])=>[k,pageBase+path]))}}
-  const inline=value=>JSON.stringify(value).replaceAll('</','<\\/');
-  // The page shows the full name of the chosen variant when it is opened on its own.
-  const {file,...pageSource}=family,pageFamily={...pageSource,variants:family.variants.map(v=>({...v,fullName:v.name||exerciseLibrary.exercises.find(e=>e.id===v.exerciseId)?.name||family.name}))};
-  const page=source.replace('__HAPPY_COLORS__',()=>colorsCss).replace('__EXERCISE_FAMILY__',()=>inline(pageFamily)).replace('__EXERCISE_MEDIA__',()=>inline(media));
-  files.set('exercises/'+(family.file||family.page)+'.html',page);
-}
+// Sport 46.16 (Астамур, 08.12.2026): прежние страницы подтягиваний (exercises/*.html) удалены — техника во вкладке «Инструкции».
 export {files};
 // Запущено командой — записать в папку выпуска (лаборатория — в lab/) вместе со значками и файлом установки.
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
