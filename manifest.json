@@ -1,6 +1,6 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-09.2",
+  "revision": "2026-12-09.3",
   "updated": "2026-12-09",
   "libraries": {
     "bls": {
@@ -191,10 +191,10 @@
     },
     "usdaf": {
       "version": "Foundation Foods · октябрь 2026 · русские названия 2026-12-09",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/bed0f223ed83c90c019b91400bc20afb6fd5ba79/data/usda-foundation-2026-10.json.gz",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/67872d23e77c2c25b18c59c8a4d5061795bf0d74/data/usda-foundation-2026-10.json.gz",
       "encoding": "gzip",
-      "bytes": 835366,
-      "sha256": "3ffabfcbff074e3dc06f528aeaba32e244510cd4e08a6a418729b2aaae1d6650",
+      "bytes": 835440,
+      "sha256": "267e9af1b79a5ebc3b0588a9d33688e7e2fc0caafa66f5ede2b374851492f067",
       "foodCount": 424,
       "notes": "data/USDA-FOUNDATION.md"
     }
