@@ -97068,5 +97068,905 @@
   "ctx": [
    "8.description"
   ]
+ },
+ {
+  "key": "day.obychnyy_tekst",
+  "ru": "Обычный текст",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:70"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.podzagolovok",
+  "ru": "Подзаголовок",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:70"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.poluzhirnyy",
+  "ru": "Полужирный",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:70"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.kursiv",
+  "ru": "Курсив",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:70"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.podcherknutyy",
+  "ru": "Подчёркнутый",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:70"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.numerovannyy",
+  "ru": "Нумерованный",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:76"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.s_tochkami",
+  "ru": "С точками",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:76"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.chek_list",
+  "ru": "Чек-лист",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:76"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in editorMarkup"
+  ]
+ },
+ {
+  "key": "day.s_foto",
+  "ru": "С фото",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:175"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set root.innerHTML, in showDiary"
+  ]
+ },
+ {
+  "key": "day.s_audio",
+  "ru": "С аудио",
+  "apps": [
+   "day"
+  ],
+  "where": [
+   "day-62/diary.js:175"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set root.innerHTML, in showDiary"
+  ]
+ },
+ {
+  "key": "common.raznitsa_v_naturalnuyu_velichinu",
+  "ru": "Разница в натуральную величину",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-measurements.js:347 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in chart"
+  ]
+ },
+ {
+  "key": "common.raznitsa_usilena_v_3_raza",
+  "ru": "Разница усилена в 3 раза",
+  "apps": [
+   "day",
+   "meal",
+   "sport"
+  ],
+  "where": [
+   "shared/happy-measurements.js:347 (day, meal, sport)"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in chart"
+  ]
+ },
+ {
+  "key": "meal.nuzhna_polnaya_data_den_mesyats",
+  "ru": "Нужна полная дата: день, месяц и год. Например: 24.05.1986.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:53"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "var FULL"
+  ]
+ },
+ {
+  "key": "meal.bez_rosta_ne_poschitat_on",
+  "ru": "Без роста не посчитать: он в формуле.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:160"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop steps.required"
+  ]
+ },
+ {
+  "key": "meal.bez_vesa_ne_poschitat_on",
+  "ru": "Без веса не посчитать: он в формуле. Можно примерно.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot-goals.js:164"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "prop steps.required"
+  ]
+ },
+ {
+  "key": "meal.chto_imenno",
+  "ru": "Что именно?",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:4704"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in handle0"
+  ]
+ },
+ {
+  "key": "meal.ne_nashel_v_zapisyakh_eto",
+  "ru": "Не нашёл в записях: «{esc}». Это не трогал.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:5845"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in moveCmd"
+  ]
+ },
+ {
+  "key": "meal.v_drugoy_priem_togo_zhe",
+  "ru": "В другой приём того же дня: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». «Последние N» — последние N записей дня, названный приём без «на» или «в» — весь этот приём, «всё» — весь приём последней записи. «Это был обед» без «всё» переносит, как раньше, только последнее сообщение. Под ответом — «Отменить».",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1792"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.na_drugoy_den_perenesi_kashu",
+  "ru": "На другой день: «перенеси кашу на вчера», «перенеси кашу на вчерашний ужин», «перенеси ужин на вчера», «нет, это было вчера». Приём и время остаются, если не назвал другой приём.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1793"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.povtori_bez_otkrytogo_voprosa_srazu",
+  "ru": "«Повтори» без открытого вопроса сразу записывает последнюю запись ещё раз. С названием повторяется запись этого продукта за сегодня. Если её нет, бот берёт обычную порцию. Повтор можно отменить кнопкой.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1794"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.skazal_ya_sel_ili_zapishi",
+  "ru": "Сказал «я съел» или «запиши» и замолчал — бот спрашивает: «Что именно?»",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1865"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.odna_kurinaya_grudka_file_200",
+  "ru": "Одна куриная грудка — филе, 200 г; «половину куриной грудки» — 100 г, «2 куриные грудки» — 400 г. Вес штуки из словаря главнее штуки американской базы (там «грудка» — стрипс в панировке, 15 г).",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1905"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.sostav_kefira_pokazhi_kartochku_pokazyva",
+  "ru": "«Состав кефира, покажи карточку» показывает состав на 100 г. Можно спросить и короче: «жирность молока» или «сколько в миндале белка». Если названы два пирожка через «или», бот предлагает обе начинки и запоминает вес до ответа. Просто «макароны» — варёные макароны, даже если раньше была паста с анчоусами. Кедровые орешки без количества — горсть 30 г. Просто «грудинка» — свиная, а «копчёная грудинка» — копчёная свиная. Просто «бекон» — обычный бекон. Слова «копчёный» и «жареный» уточняют карточку. «Паста с тунцом» — макаронное блюдо, «паста из тунца с майонезом» — намазка. Блюдо «А с Б» («гречка с маслом», «творог с изюмом»): есть такое в базе или у тебя — берётся оно, даже если в названии другие слова: «гречка с молоком» — «Каша гречневая на молоке», «ачма с сыром» — «Ачма — слоёный сырный пирог», «лодочка с маслом без яйца» — та лодочка из вариантов. «Без …» — этого в блюде нет: «борщ без сметаны» — просто борщ, а не сметана. Нет — бот не спрашивает «что именно?», а предлагает записать по отдельности обычными порциями. «Да» или кнопка «Записать так» — записывает так; свои граммы («нет, гречки 250 г и масла 5 г») — как ты сказал. Блюдо в соусе — так же: «две котлеты в сливочном соусе» — это две котлеты и соус отдельно, соуса 30 г (две столовые ложки); скажешь «соуса 100 г» — запишет 100 г и запомнит. Просто «котлета» — жареная из говядины и свинины, 80 г штука; свою назови — «куриная», «свиная». «Борщ со сметаной», «блины с мёдом» — блюдо и добавка, тоже по отдельности; «суп с лапшой» — вид супа, не делится. «Колбаса с салом», «сухая колбаса с кусочками сала» — одна колбаса: сало её описывает, а не второй продукт. Общее слово и чем блюдо отличается («суп с фрикадельками», «торт с вишней», «вареники с вишней»), а такого в базе нет — «В базе нет» и кнопка «Завести свой продукт», а не другие супы, торты или сама вишня. «Суп с горохом» — гороховый суп. Названное слово важнее прошлой записи: раньше была варёная колбаса, сказано «сухая колбаса» или «сырокопчёная» — пишется сухая или сырокопчёная. Названное блюдо тоже важнее прошлого похожего: раньше был свадебный суп (в нём есть фрикадельки), сказано «бульон с фрикадельками» или «суп с фрикадельками» — пишется названное блюдо. Буханка хлеба — 600 г, «полбуханки» — 300 г; ломоть — тот же ломтик; ломоть арбуза — 250 г, дыни — 150 г.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1906"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.otvet_zapominaetsya_na_etom_ustroystve",
+  "ru": "Ответ запоминается на этом устройстве: в следующий раз то же блюдо запишется так же, без вопроса, со знаком «≈». Поправил потом одну часть («нет, гречки 150») — запомнится с поправкой.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:1907"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.sous_tkemali_adzhika_sous_odin_2",
+  "ru": "«Соус ткемали», «аджика соус» — один соус, а не соевый соус и ещё один. Чесночного соуса в базе нет — бот так и скажет, а не запишет вустерширский. Ткемали в базе нет — записывается асыдзбал, абхазский соус из алычи; «ацетбал» — тоже он.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2034"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.pod_voprosom_knopki_no_mozhno",
+  "ru": "Под вопросом кнопки, но можно ответить словами: «метр восемьдесят», «восемьдесят два с половиной», «15 мая 1990», «сижу в офисе». Сказал два числа — «80, нет, 82» — берётся последнее.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2085"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.datu_rozhdeniya_mozhno_skazat_kak",
+  "ru": "Дату рождения можно сказать как удобно: «24.05.1986», «24.05 1986», «24 05 86», «24 мая 1986», «двадцать четвёртое мая восемьдесят шестого». Поправка «24 мая, нет, 25» — берётся вторая. Только год или только день и месяц — бот попросит полную дату.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2086"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.mozhno_otvetit_na_neskolko_voprosov",
+  "ru": "Можно ответить на несколько вопросов сразу: «мужчина, 15 мая 1990, рост 180, вес 82» — бот спросит только то, чего не хватает.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2087"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.nazad_proshlyy_vopros_i_v",
+  "ru": "«Назад» — прошлый вопрос (и в итоге тоже), «пропусти» или «не знаю» — дальше (только желаемый вес), «давай заново» — те же вопросы с начала, «отмена» — выйти, ничего не сохранив. «Не худеть, держать вес» посреди вопросов меняет цель.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:2089"
+  ],
+  "kind": [
+   "li"
+  ],
+  "ctx": []
+ },
+ {
+  "key": "meal.odno_blyudo",
+  "ru": "Одно блюдо",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:3677"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set el.innerHTML, in renderCoverSet"
+  ]
+ },
+ {
+  "key": "meal.dva_blyuda",
+  "ru": "Два блюда",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/index.html:3677"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set el.innerHTML, in renderCoverSet"
+  ]
+ },
+ {
+  "key": "meal.cherez_10_min",
+  "ru": "Через 10 мин",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/meal-periods.js:266"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set main.innerHTML, in render"
+  ]
+ },
+ {
+  "key": "meal.cherez_30_min",
+  "ru": "Через 30 мин",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/meal-periods.js:266"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set main.innerHTML, in render"
+  ]
+ },
+ {
+  "key": "meal.period_perekusa",
+  "ru": "Период перекуса",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/meal-periods.js:266"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set main.innerHTML, in render"
+  ]
+ },
+ {
+  "key": "meal.vtoroy_zavtrak",
+  "ru": "Второй завтрак",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/meal-periods.js:359"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set sh.body.innerHTML, in nameSheet"
+  ]
+ },
+ {
+  "key": "meal.poldnik",
+  "ru": "Полдник",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/meal-periods.js:359"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set sh.body.innerHTML, in nameSheet"
+  ]
+ },
+ {
+  "key": "meal.nochnoy_perekus",
+  "ru": "Ночной перекус",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/meal-periods.js:359"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set sh.body.innerHTML, in nameSheet"
+  ]
+ },
+ {
+  "key": "meal.vidzhet_kak_v_zhurnale",
+  "ru": "Виджет как в журнале",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/report.js:152"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set overlay.innerHTML, in ensure"
+  ]
+ },
+ {
+  "key": "meal.itogi_za_period_3",
+  "ru": "Итоги за период",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/report.js:152"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set overlay.innerHTML, in ensure"
+  ]
+ },
+ {
+  "key": "meal.eda_dobavki_i_portsii",
+  "ru": "Еда, добавки и порции",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/report.js:152"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set overlay.innerHTML, in ensure"
+  ]
+ },
+ {
+  "key": "meal.vremya_zapisey",
+  "ru": "Время записей",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/report.js:152"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set overlay.innerHTML, in ensure"
+  ]
+ },
+ {
+  "key": "meal.belki_zhiry_uglevody_2",
+  "ru": "Белки, жиры, углеводы",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/report.js:152"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set overlay.innerHTML, in ensure"
+  ]
+ },
+ {
+  "key": "meal.svoystvo",
+  "ru": "Свойство",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/user-products.js:252"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set text, in exportProduct"
+  ]
+ },
+ {
+  "key": "meal.tip",
+  "ru": "Тип",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/user-products.js:252"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set text, in exportProduct"
+  ]
+ },
+ {
+  "key": "meal.sopostavlenie",
+  "ru": "Сопоставление",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/user-products.js:252"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set text, in exportProduct"
+  ]
+ },
+ {
+  "key": "meal.osnova_g",
+  "ru": "Основа, г",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/user-products.js:252"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set text, in exportProduct"
+  ]
+ },
+ {
+  "key": "meal.metod",
+  "ru": "Метод",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/user-products.js:252"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "set text, in exportProduct"
+  ]
+ },
+ {
+  "key": "sport.more",
+  "ru": "Море",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:23",
+   "sport-46/sport/src/app.js:36",
+   "sport-46/sport/src/app.js:64"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in renderDiary",
+   "return, in renderHistory",
+   "call openSheet(), in editTemplate"
+  ]
+ },
+ {
+  "key": "sport.zal",
+  "ru": "Зал",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:23",
+   "sport-46/sport/src/app.js:36",
+   "sport-46/sport/src/app.js:64"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in renderDiary",
+   "return, in renderHistory",
+   "call openSheet(), in editTemplate"
+  ]
+ },
+ {
+  "key": "sport.silovaya",
+  "ru": "Силовая",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:23"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in renderDiary"
+  ]
+ },
+ {
+  "key": "sport.vidy_sporta",
+  "ru": "Виды спорта",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:26"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "return, in renderLibrary"
+  ]
+ },
+ {
+  "key": "sport.obshchiy_raskhod_kkal",
+  "ru": "Общий расход, ккал",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:65"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call openSheet(), in energyForm"
+  ]
+ },
+ {
+  "key": "sport.potrebleno_kkal_2",
+  "ru": "Потреблено, ккал",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:65"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call openSheet(), in energyForm"
+  ]
+ },
+ {
+  "key": "sport.na_trenirovke_kkal",
+  "ru": "На тренировке, ккал",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:65"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call openSheet(), in energyForm"
+  ]
+ },
+ {
+  "key": "sport.aktivnost_min",
+  "ru": "Активность, мин",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/app.js:65"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call openSheet(), in energyForm"
+  ]
+ },
+ {
+  "key": "sport.intervaly",
+  "ru": "Интервалы",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/exercise-config.js:142"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call openSheet(), in openExerciseEditor"
+  ]
+ },
+ {
+  "key": "sport.po_date",
+  "ru": "По дате",
+  "apps": [
+   "sport"
+  ],
+  "where": [
+   "sport-46/sport/src/exercise-history.js:19"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "var tabs, in exerciseHistoryBody"
+  ]
  }
 ]

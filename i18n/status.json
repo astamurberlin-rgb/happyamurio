@@ -22918,5 +22918,233 @@
 "sport.podtyagivaniya_otzhimaniya_i_korpus": {
 "status": "approved",
 "ru_sha": "3cb72db41fbc"
+},
+"day.obychnyy_tekst": {
+"status": "ai",
+"ru_sha": "a08705ee74b5"
+},
+"day.podzagolovok": {
+"status": "ai",
+"ru_sha": "05808b4313ec"
+},
+"day.poluzhirnyy": {
+"status": "ai",
+"ru_sha": "70c49280c18f"
+},
+"day.kursiv": {
+"status": "ai",
+"ru_sha": "846d2f331296"
+},
+"day.podcherknutyy": {
+"status": "ai",
+"ru_sha": "83ec15fd7548"
+},
+"day.numerovannyy": {
+"status": "ai",
+"ru_sha": "6e641f3d1bef"
+},
+"day.s_tochkami": {
+"status": "ai",
+"ru_sha": "fa0d45324fe7"
+},
+"day.chek_list": {
+"status": "ai",
+"ru_sha": "78fdc0aaf0e4"
+},
+"day.s_foto": {
+"status": "ai",
+"ru_sha": "d59d996019db"
+},
+"day.s_audio": {
+"status": "ai",
+"ru_sha": "7490a789e827"
+},
+"common.raznitsa_v_naturalnuyu_velichinu": {
+"status": "ai",
+"ru_sha": "79fdec26c268"
+},
+"common.raznitsa_usilena_v_3_raza": {
+"status": "ai",
+"ru_sha": "828f06b421b1"
+},
+"meal.nuzhna_polnaya_data_den_mesyats": {
+"status": "ai",
+"ru_sha": "e938bf046720"
+},
+"meal.bez_rosta_ne_poschitat_on": {
+"status": "ai",
+"ru_sha": "65e319f807f5"
+},
+"meal.bez_vesa_ne_poschitat_on": {
+"status": "ai",
+"ru_sha": "67a6b7761ad1"
+},
+"meal.chto_imenno": {
+"status": "ai",
+"ru_sha": "07cc3917069e"
+},
+"meal.ne_nashel_v_zapisyakh_eto": {
+"status": "ai",
+"ru_sha": "3813174fafeb"
+},
+"meal.v_drugoy_priem_togo_zhe": {
+"status": "ai",
+"ru_sha": "f025a4f5383c"
+},
+"meal.na_drugoy_den_perenesi_kashu": {
+"status": "ai",
+"ru_sha": "74fac7759e90"
+},
+"meal.povtori_bez_otkrytogo_voprosa_srazu": {
+"status": "ai",
+"ru_sha": "e8527013157e"
+},
+"meal.skazal_ya_sel_ili_zapishi": {
+"status": "ai",
+"ru_sha": "62857aa3a35d"
+},
+"meal.odna_kurinaya_grudka_file_200": {
+"status": "ai",
+"ru_sha": "d191d7ccf1b7"
+},
+"meal.sostav_kefira_pokazhi_kartochku_pokazyva": {
+"status": "ai",
+"ru_sha": "b518d7826587"
+},
+"meal.otvet_zapominaetsya_na_etom_ustroystve": {
+"status": "ai",
+"ru_sha": "b8fb0380e153"
+},
+"meal.sous_tkemali_adzhika_sous_odin_2": {
+"status": "ai",
+"ru_sha": "b7fe34bdbbc3"
+},
+"meal.pod_voprosom_knopki_no_mozhno": {
+"status": "ai",
+"ru_sha": "44316406341f"
+},
+"meal.datu_rozhdeniya_mozhno_skazat_kak": {
+"status": "ai",
+"ru_sha": "ea77f1b86312"
+},
+"meal.mozhno_otvetit_na_neskolko_voprosov": {
+"status": "ai",
+"ru_sha": "9cd176dbeab4"
+},
+"meal.nazad_proshlyy_vopros_i_v": {
+"status": "ai",
+"ru_sha": "822261b1e58a"
+},
+"meal.odno_blyudo": {
+"status": "ai",
+"ru_sha": "8da4e2a31cdd"
+},
+"meal.dva_blyuda": {
+"status": "ai",
+"ru_sha": "3c579a53015e"
+},
+"meal.cherez_10_min": {
+"status": "ai",
+"ru_sha": "3d31e0532b62"
+},
+"meal.cherez_30_min": {
+"status": "ai",
+"ru_sha": "bcc60b622914"
+},
+"meal.period_perekusa": {
+"status": "ai",
+"ru_sha": "442ac89a41ac"
+},
+"meal.vtoroy_zavtrak": {
+"status": "ai",
+"ru_sha": "99eebc89b52b"
+},
+"meal.poldnik": {
+"status": "ai",
+"ru_sha": "eb39d6ba04cf"
+},
+"meal.nochnoy_perekus": {
+"status": "ai",
+"ru_sha": "e810972614fa"
+},
+"meal.vidzhet_kak_v_zhurnale": {
+"status": "ai",
+"ru_sha": "bdc4726e251a"
+},
+"meal.itogi_za_period_3": {
+"status": "ai",
+"ru_sha": "6db9ec015be4"
+},
+"meal.eda_dobavki_i_portsii": {
+"status": "ai",
+"ru_sha": "7c8487487848"
+},
+"meal.vremya_zapisey": {
+"status": "ai",
+"ru_sha": "eda4a82aa110"
+},
+"meal.belki_zhiry_uglevody_2": {
+"status": "ai",
+"ru_sha": "e21fa23ab9b4"
+},
+"meal.svoystvo": {
+"status": "ai",
+"ru_sha": "7fae0cab92b5"
+},
+"meal.tip": {
+"status": "ai",
+"ru_sha": "d25691ca401e"
+},
+"meal.sopostavlenie": {
+"status": "ai",
+"ru_sha": "28beb5f9f5ab"
+},
+"meal.osnova_g": {
+"status": "ai",
+"ru_sha": "dc54eced9639"
+},
+"meal.metod": {
+"status": "ai",
+"ru_sha": "cc9a1c821c58"
+},
+"sport.more": {
+"status": "ai",
+"ru_sha": "ddd13b4c6233"
+},
+"sport.zal": {
+"status": "ai",
+"ru_sha": "e98a0fd5f168"
+},
+"sport.silovaya": {
+"status": "ai",
+"ru_sha": "4e1936db2d01"
+},
+"sport.vidy_sporta": {
+"status": "ai",
+"ru_sha": "b9f10dcb04df"
+},
+"sport.obshchiy_raskhod_kkal": {
+"status": "ai",
+"ru_sha": "a05c0e889695"
+},
+"sport.potrebleno_kkal_2": {
+"status": "ai",
+"ru_sha": "ead71d211379"
+},
+"sport.na_trenirovke_kkal": {
+"status": "ai",
+"ru_sha": "acf7165f86f5"
+},
+"sport.aktivnost_min": {
+"status": "ai",
+"ru_sha": "b2a8580998a8"
+},
+"sport.intervaly": {
+"status": "ai",
+"ru_sha": "3070d74b5697"
+},
+"sport.po_date": {
+"status": "ai",
+"ru_sha": "9fb930e47bec"
 }
 }

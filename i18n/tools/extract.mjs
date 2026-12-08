@@ -187,7 +187,9 @@ function classify(parents) {
       const name = calleeName(p.callee);
       if (k === 'callee') { // ['а','б'].includes(x)
         const prop = lastPart(name);
-        if (ARRAY_EXCL_METHODS.has(prop)) return 'vocab';
+        // [['id','Подпись']].map(f).join(''): .join у результата .map — это сборка разметки, а не словарь (08.12.2026)
+        const chained = node && node.object && /CallExpression$/.test(node.object.type);
+        if (ARRAY_EXCL_METHODS.has(prop) && !chained) return 'vocab';
         continue;
       }
       if (/^console\./.test(name)) return 'console';
@@ -203,6 +205,7 @@ function classify(parents) {
     if ((p.type === 'MemberExpression' || p.type === 'OptionalMemberExpression') && k === 'object') {
       // 'строка'.includes(...) / ['а'].join
       const prop = p.property && (p.property.name || p.property.value);
+      if (/CallExpression$/.test(node.type) && prop === 'join') continue;   // результат .map(...).join — разметка
       if (EXCL_METHODS.has(prop) || ARRAY_EXCL_METHODS.has(prop)) return 'vocab';
       if (p.computed === false && prop === 'length') return 'compare';
       continue;

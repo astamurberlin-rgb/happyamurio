@@ -85,6 +85,9 @@ def catalog_rows():
     rows += [("uzbek-ingredients", f["id"], f["names"]) for f in d["ingredientCatalog"]["foods"]]
     return rows
 
+FRESH = re.compile(r"([,—]\s*)сыр(ой|ая|ое|ые)(?=\s*(?:,|\(|$|ягод|плод|лист))")
+FRESH_NOT = re.compile(r"(картоф|батат|топинамбур|ямс|маниок|кассав|таро|квашен|солен|маринов|сушен|сух|вялен|заморож|консерв|пюре|сок|тест|фарш|мука)")
+
 def names():
     tr = {}
     for p in os.listdir("api-batch/db-names"):
@@ -92,14 +95,23 @@ def names():
             d = json.load(open(f"api-batch/db-names/{p}", encoding="utf-8"))
             tr[d["catalog"]] = d["names"]
     fixes = json.load(open("api-batch/ru-fixes/bez-masla.json", encoding="utf-8"))["names"]
+    # русские названия, которые Meal ставит сам поверх каталога (<папка>/search-names.js): USDA без ru и MEXT
+    sn = os.path.join(release, "search-names.js")
+    local = {"usda": {}, "mext": {}}
+    if os.path.exists(sn):
+        js = "global.window=global;require(process.argv[1]);const M=window.MealSearchNames;console.log(JSON.stringify({usda:M.USDA_RU,mext:M.MEXT_RU}))"
+        local = json.loads(subprocess.run(["node", "-e", js, os.path.abspath(sn)], capture_output=True, check=True, text=True).stdout)
     out, n = {l: {} for l in LANGS}, 0
     for cat, fid, native in catalog_rows():
         native = {l: v.strip() for l, v in (native or {}).items() if isinstance(v, str) and v.strip()}
         t = {**native, **{l: v for l, v in tr.get(cat, {}).get(fid, {}).items() if v and v.strip()}}
-        ru = [x for x in (native.get("ru"), t.get("ru"), fixes.get(cat, {}).get(fid)) if x]
+        ru = [x for x in (native.get("ru"), t.get("ru"), fixes.get(cat, {}).get(fid), local.get(cat, {}).get(str(fid))) if x]
         if not ru:
             continue
         n += 1
+        # Meal показывает фрукты и овощи «свежий», а не «сырой» (index.html freshName, 33.10) — тот же перевод и для этого вида
+        ru += [FRESH.sub(lambda m: m.group(1) + "свеж" + {"ой": "ий", "ая": "ая", "ое": "ее", "ые": "ие"}[m.group(2)], r)
+               for r in ru if not FRESH_NOT.search(r.lower().replace("ё", "е"))]
         for l in LANGS:
             if t.get(l):
                 for r in ru:

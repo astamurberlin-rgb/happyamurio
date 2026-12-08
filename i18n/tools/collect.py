@@ -216,6 +216,10 @@ def build():
         for k, o in json.load(open(layer, encoding="utf-8")).items():
             if k in tr:
                 tr[k].update({l: v for l, v in o.items() if l in LANGS})
+    # строки, переведённые вне пакетного прогона (work/added.json): после принятых правок, до ручных решений (08.12.2026)
+    if os.path.exists(f"{WORK}/added.json"):
+        for k, o in json.load(open(f"{WORK}/added.json", encoding="utf-8"))["tr"].items():
+            tr.setdefault(k, {}).update({l: v for l, v in o.items() if l in LANGS})
     # ручные решения после сверки: термин глоссария важнее краткости, если фразы ссылаются на этот раздел (overrides.json)
     if os.path.exists(f"{WORK}/overrides.json"):
         for k, o in json.load(open(f"{WORK}/overrides.json", encoding="utf-8")).items():

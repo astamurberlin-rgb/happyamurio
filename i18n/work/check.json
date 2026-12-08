@@ -1,12 +1,16 @@
 {
  "report": {
-  "strings": 5730,
-  "translated": 5906,
-  "with_issues": 97,
+  "strings": 5787,
+  "translated": 5958,
+  "with_issues": 112,
   "issue_kinds": [
    [
     "too long",
-    107
+    114
+   ],
+   [
+    "Cyrillic left in translation",
+    36
    ],
    [
     "glossary says “Bilanz”",
@@ -519,6 +523,79 @@
    "en: too long (41 chars vs 23 in Russian) — shorten",
    "de: too long (43 chars vs 23 in Russian) — shorten",
    "es: too long (52 chars vs 23 in Russian) — shorten"
+  ],
+  "meal.bez_rosta_ne_poschitat_on": [
+   "en: too long (62 chars vs 37 in Russian) — shorten",
+   "de: too long (61 chars vs 37 in Russian) — shorten",
+   "es: too long (62 chars vs 37 in Russian) — shorten"
+  ],
+  "meal.bez_vesa_ne_poschitat_on": [
+   "en: too long (86 chars vs 52 in Russian) — shorten",
+   "de: too long (79 chars vs 52 in Russian) — shorten",
+   "es: too long (86 chars vs 52 in Russian) — shorten"
+  ],
+  "meal.v_drugoy_priem_togo_zhe": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.na_drugoy_den_perenesi_kashu": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.povtori_bez_otkrytogo_voprosa_srazu": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.skazal_ya_sel_ili_zapishi": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.odna_kurinaya_grudka_file_200": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.sostav_kefira_pokazhi_kartochku_pokazyva": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.otvet_zapominaetsya_na_etom_ustroystve": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.sous_tkemali_adzhika_sous_odin_2": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.pod_voprosom_knopki_no_mozhno": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.datu_rozhdeniya_mozhno_skazat_kak": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.mozhno_otvetit_na_neskolko_voprosov": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.nazad_proshlyy_vopros_i_v": [
+   "en: Cyrillic left in translation",
+   "de: Cyrillic left in translation",
+   "es: Cyrillic left in translation"
+  ],
+  "meal.poldnik": [
+   "de: too long (16 chars vs 7 in Russian) — shorten"
   ]
  }
 }
