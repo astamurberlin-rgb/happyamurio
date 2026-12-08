@@ -56,6 +56,9 @@ function compile(d){
  // forms: русская форма слова после числа → [после 1, после других чисел] (08.12.2026)
  return {exact:new Map(Object.entries(d.exact||{})),tpl,forms:new Map(Object.entries(d.forms||{})),usda:d.usda||null};
 }
+/* номер выпуска в адресе словаря: новый выпуск — новый словарь, а не старый из кэша браузера (08.12.2026).
+   Берётся из ?v= у этого файла или из заголовка «… · Update 46.20» (в Sport общие файлы встроены в страницу). */
+const VQ=(()=>{try{const src=document.currentScript&&document.currentScript.src||'';const m=/[?&]v=([\w.]+)/.exec(src)||/Update\s+([\d.]+)/.exec(document.title||'');return m?'?v='+m[1]:''}catch(e){return ''}})();
 /* доп. файлы словаря (Meal: названия продуктов из баз) — после строк интерфейса: точная строка интерфейса важнее */
 function merge(main,extras){
  for(const x of extras)for(const [k,v] of Object.entries(x.exact||{}))if(!main.exact.has(k))main.exact.set(k,v);
@@ -63,8 +66,8 @@ function merge(main,extras){
 }
 function load(l){
  if(l==='ru')return Promise.resolve(null);
- if(!loads[l])loads[l]=fetch('i18n/'+l+'.json',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('словарь '+l+': '+r.status);return r.json()})
-  .then(d=>Promise.all((d.extra||[]).map(x=>fetch('i18n/'+x+'.'+l+'.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))))
+ if(!loads[l])loads[l]=fetch('i18n/'+l+'.json'+VQ,{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('словарь '+l+': '+r.status);return r.json()})
+  .then(d=>Promise.all((d.extra||[]).map(x=>fetch('i18n/'+x+'.'+l+'.json'+VQ,{cache:'force-cache'}).then(r=>r.ok?r.json():{}).catch(()=>({}))))
    .then(extras=>merge(compile(d),extras)))
   .catch(e=>{delete loads[l];throw e});
  return loads[l];
