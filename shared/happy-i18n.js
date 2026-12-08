@@ -90,8 +90,9 @@ function fromTemplate(text){
  }
  return null;
 }
-function fromParts(text){
- for(const sep of [' · ',' — ',' / ']){
+// « → » — путь в справочнике; «: » («Завтрак: начало») — только после шаблонов, чтобы не ломать «Записал: «{x}»» (08.12.2026)
+function fromParts(text,seps=[' · ',' — ',' / ',' → ']){
+ for(const sep of seps){
   if(!text.includes(sep))continue;
   const parts=text.split(sep),out=[];
   for(const p of parts){if(!CYR.test(p)){out.push(p);continue}const x=tr(norm(p));if(x===null)return null;out.push(x)}
@@ -155,17 +156,26 @@ function caseless(text){
  if(lang==='de')return x;   // в немецком существительные всегда с большой
  return first===first.toUpperCase()?x[0].toUpperCase()+x.slice(1):x[0].toLowerCase()+x.slice(1);
 }
+/* «Обед» в кавычках: переводится то, что внутри, кавычки — по языку (“…”, „…“, «…») (08.12.2026) */
+const QUOTES={en:['“','”'],de:['„','“'],es:['«','»']};
+function quoted(text){
+ const m=/^«([^«»]+)»$/.exec(text);if(!m)return null;
+ const x=tr(norm(m[1]));if(x===null)return null;
+ const q=QUOTES[lang]||['«','»'];return q[0]+x+q[1];
+}
 function tr(text){
  if(!dict)return null;
  if(memo.has(text))return memo.get(text);
  memo.set(text,null);   // защита от круга
  let out=dict.exact.has(text)?dict.exact.get(text):null;
  if(out===null)out=caseless(text);
+ if(out===null)out=quoted(text);
  // «3 подхода · 10 повт.» — сначала по частям, чтобы число осталось со своим словом;
  // «3 подхода» — число и слово из словаря надёжнее шаблона «{n} подхода» (там это мог быть «подход номер n»)
  if(out===null)out=fromParts(text);
  if(out===null)out=fromNumber(text);
  if(out===null)out=fromTemplate(text);
+ if(out===null)out=fromParts(text,[': ']);
  memo.set(text,out);
  return out;
 }
