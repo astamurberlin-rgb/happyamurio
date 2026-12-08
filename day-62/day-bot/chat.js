@@ -236,6 +236,12 @@
       const {choices} = group;
       if (choices.length === 1 && !group.confirm && !group.elsewhere) { select(choices[0]); return; }
       const sameTag = choices.every(r => r.tag === choices[0].tag);
+      // Как отмечал раньше (08.12.2026): тег в нескольких разделах, раздел не назван — в привычный.
+      if (sameTag && !group.confirm && !group.elsewhere && !group.location) {
+        const usual = DayChatMarks.usualSection({tag:choices[0].tag}, date, choices.map(r => r.section));
+        const row = usual && choices.find(r => r.section.k === usual.k);
+        if (row) { select(row); return; }
+      }
       let prompt = sameTag && !group.confirm ? 'В каком разделе отметить «'+choices[0].tag+'»?' : 'Какой тег отметить?';
       if (group.elsewhere) prompt = 'В разделе «'+group.location.t+'» такого тега нет. Где отметить?';
       const options = choices.map(row => ({
@@ -1172,7 +1178,9 @@
         offerSections(parsed.metricName,parsed.sectionChoices,parsed.missingHere,parsed.metricKey);
       } else if (parsed.needsSection) {
         const eligible = parsed.sectionChoices ?? sections;
-        if (eligible.length && parsed.shortSectionQuestion) {
+        const usual = parsed.shortSectionQuestion && parsed.metricKey ? DayChatMarks.usualSection({key:parsed.metricKey}, date, eligible) : null;
+        if (usual) route(usual);
+        else if (eligible.length && parsed.shortSectionQuestion) {
           const when = eligible.map(s=>s.w || s.t.toLocaleLowerCase('ru')).join(' или ');
           const older = date < spokenDate('yesterday') ? ruDate(date) + '. ' : '';
           ask(older + parsed.metricName + ' — ' + when + '?',eligible.map(s=>({name:s.t,run:() => {

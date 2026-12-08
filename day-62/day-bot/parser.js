@@ -174,7 +174,7 @@ const DaySpeech=(()=>{
         }
         if (eligible.length === 1) section = eligible[0];
         if (eligible.length > 1) {
-          return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,shortSectionQuestion:true};
+          return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,metricKey:key,shortSectionQuestion:true};
         }
       }
     }

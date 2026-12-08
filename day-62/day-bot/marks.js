@@ -429,6 +429,21 @@ const DayChatMarks = (() => {
     return found;
   }
 
+  // Привычный раздел шкалы (key) или тега (tag) среди candidates: по отметкам за последние дни до date включительно.
+  function usualSection(what, date, candidates) {
+    const H = DayScaleWords.own.habit, counts = new Map();
+    const day = new Date(date + 'T12:00:00');
+    for (let i = 0; i < H.days; i++, day.setDate(day.getDate() - 1)) {
+      const iso = isoOf(day);
+      const rows = what.tag ? tagsOf(iso).filter(r => r.tag === what.tag) : marksOf(iso, what.key);
+      for (const r of rows) counts.set(r.section.k, (counts.get(r.section.k) || 0) + 1);
+    }
+    const total = [...counts.values()].reduce((a, b) => a + b, 0);
+    if (total < H.min) return null;
+    const [key, n] = [...counts].sort((a, b) => b[1] - a[1])[0];
+    return n / total >= H.share ? candidates.find(s => s.k === key) || null : null;
+  }
+
   function tagsOf(date) {
     const found = [];
     for (const section of sections(date)) {
@@ -809,5 +824,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
+  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, usualSection, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
 })();
