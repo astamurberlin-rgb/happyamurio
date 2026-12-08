@@ -15,6 +15,9 @@
  * units.food (Meal 33.10, Астамур 18.11.2026): единицы еды — 'metric' (г, мл и русские меры; по умолчанию) или 'oz'
  * (oz и fl oz в подписях мер USDA). Одно на аккаунт, видно и меняется в профиле Day, Meal и Sport. Новое поле — номер прежний;
  * запись без food читается как 'metric'.
+ * language (Астамур 05.12.2026: «в аккаунте»): язык интерфейса — 'ru' | 'en' | 'de' | 'es' | '' (пусто — язык телефона).
+ * Один на аккаунт, меняется в профиле; показывает его shared/happy-i18n.js. Строка «Язык» в профиле есть только там, где
+ * этот модуль подключён (пока — проба в лаборатории Sport). Новое поле — номер прежний.
  *
  * Экраны — по прототипам Михалыча (Meal v7, Sport v2, Day v2, 15.11.2026):
  *   HappyPerson.init({app, account, profileDoc, bodyDoc, openGoals, exportData, features})
@@ -32,13 +35,13 @@
  * — Claude · 16.11.2026 */
 (function(root){
 'use strict';
-const FORMAT=1,DOC={app:'sport',name:'profile'},KEYS=['birthday','height','sex','units','photo','weightGoal'],PHOTO_MAX=300000;
+const FORMAT=1,DOC={app:'sport',name:'profile'},KEYS=['birthday','height','sex','units','photo','weightGoal','language'],LANGS=['ru','en','de','es'],PHOTO_MAX=300000;
 const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 function validDate(d){
  if(typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d))return false;
  const t=new Date(d+'T12:00:00Z');return !isNaN(t)&&t.toISOString().slice(0,10)===d;
 }
-const BLANK=()=>({birthday:'',heightCm:null,sex:'',units:{weight:'kg',height:'cm',food:'metric'},photo:''});
+const BLANK=()=>({birthday:'',heightCm:null,sex:'',units:{weight:'kg',height:'cm',food:'metric'},photo:'',language:''});
 
 /* ── формат: записи документа ↔ профиль ── */
 function read(records){
@@ -50,6 +53,7 @@ function read(records){
  const s=v('sex');if(s==='male'||s==='female')p.sex=s;
  const u=v('units');if(object(u)){if(u.weight==='lb')p.units.weight='lb';if(u.height==='ft')p.units.height='ft';if(u.food==='oz')p.units.food='oz'}
  const ph=v('photo');if(typeof ph==='string'&&/^data:image\/(jpeg|png|webp);base64,/.test(ph)&&ph.length<=PHOTO_MAX)p.photo=ph;
+ const lg=v('language');if(LANGS.includes(lg))p.language=lg;
  return p;
 }
 /* общая цель веса: датированные версии из записи weightGoal */
@@ -67,6 +71,7 @@ function changes(before,after){
  const fa=a.units.food==='oz'?'oz':'metric',fb=b.units.food==='oz'?'oz':'metric';
  if(a.units.weight!==b.units.weight||a.units.height!==b.units.height||fa!==fb)put('units',{weight:b.units.weight==='lb'?'lb':'kg',height:b.units.height==='ft'?'ft':'cm',food:fb});
  if(a.photo!==b.photo){if(b.photo&&b.photo.length>PHOTO_MAX)throw Error('Фото слишком большое');put('photo',b.photo||'')}
+ const la=LANGS.includes(a.language)?a.language:'',lb=LANGS.includes(b.language)?b.language:'';if(la!==lb)put('language',lb);
  return out;
 }
 /* вес из замеров тела: [{date, kg}] по возрастанию даты */
@@ -158,7 +163,7 @@ function open(){
  if(pageH&&!pageH.closed)return;
  const A=cfg.account,who=A.current(),d=data(),fmt=S().fmt,num=S().num,esc=S().esc,today=S().day();
  if(d.newer){S().toast('Профиль сохранён в более новой версии приложения. Открой последнюю версию.');return}
- const draft={name:who.name||'',birthday:d.profile.birthday,heightCm:d.profile.heightCm,sex:d.profile.sex,units:Object.assign({},d.profile.units),photo:d.profile.photo};
+ const draft={name:who.name||'',birthday:d.profile.birthday,heightCm:d.profile.heightCm,sex:d.profile.sex,units:Object.assign({},d.profile.units),photo:d.profile.photo,language:d.profile.language};
  const original=d.latest;let pendingEmail='';
  const shown={weight:original?fmt(S().toUnits(original.kg,draft.units.weight)):'',date:original?original.date:today,
   height:draft.heightCm?(draft.units.height==='cm'?fmt(draft.heightCm,0):fmt(draft.heightCm/30.48,2)):''};
@@ -191,6 +196,8 @@ function open(){
    '<div class="hs-field-pair">'+F({label:'Вес сейчас',name:'weight',inputmode:'decimal',value:shown.weight,suffix:weightLabel(),placeholder:'Не указан',quick:true})+
    F({label:'Дата замера',name:'date',type:'date',max:today,value:shown.date})+'</div>'+
    /* Замеры веса здесь не показываем: для них есть журнал замеров (Астамур 22.11.2026: «в профиле этому не место»). */
+   /* Язык — рядом с единицами (Астамур 05.12.2026). Названия языков — на своём языке, их не переводим (translate=no). */
+   (root.HappyI18n?'<section class="hs-units hs-language"><h2>Язык</h2><div translate="no">'+S().segment('lang',LANGS.map(l=>[l,root.HappyI18n.NAMES[l]]),root.HappyI18n.effective(draft.language),'Язык интерфейса')+'</div></section>':'')+
    '<section class="hs-units"><h2>Единицы измерения</h2><div class="hs-units-row"><span>Вес</span>'+S().segment('wunits',[['kg','кг'],['lb','фунты']],draft.units.weight,'Единицы веса')+'</div>'+
    '<div class="hs-units-row"><span>Рост</span>'+S().segment('hunits',[['cm','см'],['ft','футы']],draft.units.height,'Единицы роста')+'</div>'+
    '<div class="hs-units-row"><span>Еда</span>'+S().segment('funits',[['metric','г и мл','Граммы и миллилитры'],['oz','унции','Унции']],draft.units.food,'Единицы еды')+'</div></section>'+
@@ -227,6 +234,7 @@ function open(){
   if(seg){
    const name=seg.parentElement.dataset.segment,v=seg.dataset.value;readInputs();
    if(name==='sex'){draft.sex=v;S().setSegment(main,'sex',v);return}
+   if(name==='lang'){draft.language=LANGS.includes(v)?v:'';S().setSegment(main,'lang',v);return}
    if(name==='wunits'&&v!==draft.units.weight){const kg=shown.weight?S().fromUnits(num(shown.weight),draft.units.weight):null;draft.units.weight=v;shown.weight=kg&&Number.isFinite(kg)?fmt(S().toUnits(kg,v)):shown.weight;render();return}
    if(name==='funits'){draft.units.food=v==='oz'?'oz':'metric';S().setSegment(main,'funits',draft.units.food);return}
    if(name==='hunits'&&v!==draft.units.height){const cm=shown.height?num(shown.height)*(draft.units.height==='cm'?1:30.48):null;draft.units.height=v;shown.height=cm&&Number.isFinite(cm)?(v==='cm'?fmt(cm,0):fmt(cm/30.48,2)):shown.height;render();return}
@@ -301,7 +309,8 @@ function open(){
   if(draft.name.trim().length>60)throw Error('Имя — не длиннее 60 знаков');
   saving=true;
   try{
-   await update({birthday:draft.birthday,heightCm:cm===null?null:Math.round(cm*10)/10,sex:draft.sex,units:draft.units,photo:draft.photo});
+   await update({birthday:draft.birthday,heightCm:cm===null?null:Math.round(cm*10)/10,sex:draft.sex,units:draft.units,photo:draft.photo,language:draft.language});
+   language();
    if(kg!==null&&(!original||Math.abs(kg-original.kg)>.06||shown.date!==original.date))await addWeight(shown.date,kg);
    let note='Профиль сохранён';
    if(draft.name.trim()!==(who.name||''))try{await A.rename(draft.name.trim())}catch(err){note='Профиль сохранён. Имя не сохранено: '+((err&&err.message)||'нет связи')}
@@ -325,6 +334,11 @@ function photoFrom(file){
  });
 }
 function refresh(){top();bottom()}
+/* язык аккаунта → экран (shared/happy-i18n.js, если подключён) */
+function language(){
+ if(!root.HappyI18n||!signedIn())return;
+ const d=data();if(!d.newer)root.HappyI18n.set(d.profile.language);
+}
 /* Одна строка синхронизации внизу настроек. store — хранилище общего модуля (или null без входа), error — ошибка запуска. */
 function statusText(store,error){
  if(error)return error;
@@ -339,7 +353,8 @@ function statusText(store,error){
 function init(o){
  cfg=Object.assign({features:{}},o);cfg.features=Object.assign({emailChange:false},o.features||{});
  if(offProfile)offProfile();offProfile=null;
- const pd=cfg.profileDoc();if(pd&&pd.subscribe)offProfile=pd.subscribe(()=>top());
+ const pd=cfg.profileDoc();if(pd&&pd.subscribe)offProfile=pd.subscribe(()=>{top();language()});
+ language();
 }
 root.HappyPerson={FORMAT,DOC,KEYS,read,changes,weightsOf,weightChanges,weightGoalOf,ageAt,init,top,bottom,status,statusText,open,data,update,addWeight,setWeightGoal,refresh,
  get isOpen(){return !!(pageH&&!pageH.closed)}};

@@ -1,0 +1,7 @@
+{
+  "name": "happy-i18n-tools",
+  "private": true,
+  "type": "module",
+  "description": "Сбор русских текстов Day, Meal, Sport для перевода. Claude · 05.12.2026",
+  "dependencies": { "@babel/parser": "^7.26.0", "parse5": "^7.2.1" }
+}

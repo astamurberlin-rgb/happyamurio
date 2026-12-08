@@ -1,0 +1,38 @@
+{
+ "common.szhech": {
+  "ru": "Сжечь",
+  "de": "Zu verbrennen",
+  "why": "glossary term kept for consistency (shortened variant reverted)"
+ },
+ "common.obed": {
+  "ru": "Обед",
+  "de": "Mittagessen",
+  "why": "glossary term kept for consistency (shortened variant reverted)"
+ },
+ "meal.pozavchera": {
+  "ru": "Позавчера",
+  "en": "Day before yesterday",
+  "why": "glossary term kept for consistency (shortened variant reverted)"
+ },
+ "meal.norma_2": {
+  "ru": "Норма",
+  "es": "Ingesta diaria",
+  "why": "glossary term kept for consistency (shortened variant reverted)"
+ },
+ "meal.chto_sel": {
+  "ru": "Что съел",
+  "de": "Was du gegessen hast",
+  "es": "Lo que has comido",
+  "why": "glossary term kept for consistency (shortened variant reverted)"
+ },
+ "sport.po_planu": {
+  "ru": "По плану",
+  "es": "Según lo previsto",
+  "why": "glossary term kept for consistency (shortened variant reverted)"
+ },
+ "sport.zaplyv": {
+  "ru": "Заплыв",
+  "de": "Schwimmabschnitt",
+  "why": "glossary term kept for consistency (shortened variant reverted)"
+ }
+}

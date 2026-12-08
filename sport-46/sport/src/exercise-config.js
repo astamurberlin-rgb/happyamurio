@@ -5,7 +5,11 @@ function metricName(key){return {seconds:'Время',distance:'Дистанци
 // по природе; выбранное — светлое, как выбранная вкладка. Внутри — обычные флажки name="metrics", форма читает их как раньше.
 const METRIC_PILL_ORDER=['distance','seconds','reps','weight'],METRIC_SHORT={distance:'Дист.',seconds:'Время',reps:'Повт.',weight:'Вес'};
 // Переноска (прогулка фермера) записывает и дистанцию (аудит единообразия 18.11.2026).
-function metricsAvailable(e){const p=(e&&(exercise(e.id)||e).profile)||'';return /distance_time|swim|ergometer|treadmill/.test(p)?['distance','seconds']:/duration|hold/.test(p)?['seconds','weight']:/loaded_carry/.test(p)?['distance','seconds','weight']:['seconds','reps','weight']}
+// Исследование 08.12.2026 (Астамур, «да» на правки): вес — только там, где его можно взять в руки или надеть.
+// У кардио по времени (аэробика, эллипс) и у растяжек и равновесия поле «Вес» не предлагается; у планки, виса и
+// стульчика у стены остаётся (жилет, блин).
+function metricsWithoutWeight(e){const d=(e&&exercise(e.id))||e;return d?.category==='Мобильность, растяжка и равновесие';}
+function metricsAvailable(e){const p=(e&&(exercise(e.id)||e).profile)||'';return /distance_time|swim|ergometer|treadmill/.test(p)?['distance','seconds']:/duration/.test(p)?['seconds']:/hold/.test(p)?(metricsWithoutWeight(e)?['seconds']:['seconds','weight']):/loaded_carry/.test(p)?['distance','seconds','weight']:['seconds','reps','weight']}
 function metricPill(selected,available,locked){locked=locked||[];const keys=METRIC_PILL_ORDER.filter(k=>available.includes(k)||selected.includes(k)||locked.includes(k));
  return `<fieldset class="metric-pick"><legend>Что записываем</legend><div class="metric-pill" role="group" aria-label="Что записываем">${keys.map(k=>`<label><input type="checkbox" ${locked.includes(k)?'checked disabled':`name="metrics" value="${k}" ${selected.includes(k)?'checked':''}`} aria-label="${metricName(k)}"><span>${METRIC_SHORT[k]}</span></label>`).join('')}</div></fieldset>`}
 function exerciseMetrics(value){
@@ -185,7 +189,7 @@ function saveExerciseEditor(form,mode){
   // Lab 10.11.2026 17:05 (comment «в режиме тренировки … поправить длительность перерыва не могу»): when the only change
   // is the length of the rest that is running now, the running rest takes the new length and keeps going.
   const liveRestOnly=!!(localOnly&&planChanged&&liveCountdown?.kind==='rest'&&liveCountdown.ei===ei&&(()=>{try{const before=JSON.parse(form.dataset.initialPlan||'null');if(!Array.isArray(before)||!before[liveCountdown.si])return false;before[liveCountdown.si].restSeconds=draft.sets[liveCountdown.si]?.restSeconds;return JSON.stringify(before)===JSON.stringify(draft.sets)}catch{return false}})());
-  if(localOnly&&((livePlayer?.ei===ei&&livePlayer.running&&(playerChanged||!metrics.includes('seconds')))||(liveCountdown?.ei===ei&&liveCountdown.running&&planChanged&&!liveRestOnly)))throw new Error('Сначала останови таймер кнопкой «Стоп», затем измени его время или подходы.');
+  if(localOnly&&((livePlayer?.ei===ei&&livePlayer.running&&(playerChanged||!metrics.includes('seconds')))||(liveCountdown?.ei===ei&&liveCountdown.running&&planChanged&&!liveRestOnly)))throw new Error('Сначала останови таймер кнопкой «Стоп», затем меняй время или подходы.');
   if(form.dataset.scope==='add')return addConfiguredExercise(id,entry,String(f.get('addDestination')||''),form);
   // Session settings never write to the catalog, another occurrence, or a completed workout.
   let next;

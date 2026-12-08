@@ -1,12 +1,12 @@
 {
  "schema": "happy.exercise-library.v1",
- "version": "1.1",
- "generated": "2026-11-10",
- "source": "sport-38/sport/data/seed.json + exercise-muscles.json (Happy Sport · Update 38.1); families.json — Sport lab 10.11.2026 (pull-up family, five grip variants; neutral-pull-up is a card of its own)",
+ "version": "1.2",
+ "generated": "2026-12-08",
+ "source": "sport-38/sport/data/seed.json + exercise-muscles.json (Happy Sport · Update 38.1); families.json — Sport lab 10.11.2026 (pull-up family, five grip variants; neutral-pull-up is a card of its own); 1.2 — 08.12.2026: плавание в бассейне и в открытой воде (swimming остаётся для прежних записей)",
  "counts": {
-  "exercises": 137,
+  "exercises": 139,
   "equipment": 23,
-  "muscleEntries": 137,
+  "muscleEntries": 139,
   "withHandles": 8,
   "families": 1,
   "familyCards": 1
@@ -14,8 +14,8 @@
  "files": [
   {
    "path": "exercises.json",
-   "size": 48512,
-   "sha256": "e4f7862d26b8eb493be1ec16bbb2e0282e7319256efc0e4774a920606af99a06"
+   "size": 49107,
+   "sha256": "9d87785f30c6a03884c93ed15379546eb612770482d5cccec1e3137c64dc6654"
   },
   {
    "path": "equipment.json",
@@ -24,8 +24,8 @@
   },
   {
    "path": "exercise-muscles.json",
-   "size": 6515,
-   "sha256": "2177220ddbfd1b4d6121f889a179db98b196629d08ec681bd3aeb4f044ddb8b7"
+   "size": 6723,
+   "sha256": "c641b4b489cb5eafb3dd62568a0261a71a7f8f0fbb74e2eb92f926b6418201da"
   },
   {
    "path": "families.json",

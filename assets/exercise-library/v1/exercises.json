@@ -1934,5 +1934,33 @@
   "groupIds": [
    "gym"
   ]
+ },
+ {
+  "id": "swimming-pool",
+  "name": "Плавание в бассейне",
+  "en": "Pool swimming",
+  "aliases": [
+   "бассейн"
+  ],
+  "category": "Кардио",
+  "equipment": [],
+  "profile": "distance_time",
+  "scope": "app",
+  "loadBasis": null
+ },
+ {
+  "id": "swimming-open-water",
+  "name": "Плавание в открытой воде",
+  "en": "Open water swimming",
+  "aliases": [
+   "море",
+   "озеро",
+   "плавание в море"
+  ],
+  "category": "Кардио",
+  "equipment": [],
+  "profile": "distance_time",
+  "scope": "app",
+  "loadBasis": null
  }
 ]

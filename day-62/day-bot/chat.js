@@ -780,7 +780,7 @@
         next();
         return;
       }
-      bubble('Ты назвал два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.');
+      bubble('Во фразе два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.');
       return;
     }
     const atHome = !!home && !hints.length && !saidDay;
@@ -874,7 +874,7 @@
       if (tag && (hasTag || (!parsed.intents && !parsed.conflict && !parsed.needsSection))) {
         chooseTags(date,tag,sections);
       } else if (parsed.conflict) {
-        bubble('Ты назвал несколько разделов. Пришли отдельную фразу для каждого. Ничего не записано.');
+        bubble('Во фразе несколько разделов. Пришли отдельную фразу для каждого. Ничего не записано.');
       } else if (parsed.needsSection) {
         const eligible = parsed.sectionChoices ?? sections;
         if (eligible.length && parsed.shortSectionQuestion) {
@@ -1074,7 +1074,7 @@
       return {choices:found.map(f => f.iso)
         .map(iso => ({iso, text:(iso === today ? 'сегодня ' : 'вчера ') + plain}))};
     }
-    if (found.length > 1) return {message:'Ты назвал два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.'};
+    if (found.length > 1) return {message:'Во фразе два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.'};
     const [f] = found;
     if (f.iso > today) return {message:'Будущий день отметить нельзя. Фраза осталась в чате.'};
     return {...said(f, f.iso), iso:f.iso};
@@ -1131,9 +1131,9 @@
         button(box,'Отметки за сегодня',() => submit('Покажи отметки за сегодня'));
         return;
       }
-      if (/^(?:привет|здравствуй|добрый день)$/u.test(spoken)) { bubble('Привет! Расскажи, как ты. Например: «нет сил» или «выпил кофе».'); return; }
+      if (/^(?:привет|здравствуй|добрый день)$/u.test(spoken)) { bubble('Привет! Расскажи, как ты. Например: «нет сил» или «кофе утром».'); return; }
       if (DayScaleWords.askHelp.test(spoken)) {
-        const box = bubble('Чем помочь? Например: «нет сил» или «выпил кофе».');
+        const box = bubble('Чем помочь? Например: «нет сил» или «кофе утром».');
         button(box,'Примеры фраз',() => go('day-chat-rules'));
         return;
       }
