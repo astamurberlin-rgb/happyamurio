@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-08.1",
-  "updated": "2026-12-08",
+  "revision": "2026-12-09.1",
+  "updated": "2026-12-09",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -188,6 +188,15 @@
       "foodCount": 103,
       "notes": "data/KAV.md",
       "firstReader": "Happy Meal 34.63 and later (m[code].pt); older releases keep kav 1.0"
+    },
+    "usdaf": {
+      "version": "Foundation Foods · октябрь 2026 · русские названия 2026-12-09",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/9b30a0618d7ff4ebd825b16bf51a2453b924017d/data/usda-foundation-2026-10.json.gz",
+      "encoding": "gzip",
+      "bytes": 835151,
+      "sha256": "b38467cbaf8c06cafc034463f2dda2390985ef9d7319b5bcbfccbc6f3b78cad8",
+      "foodCount": 424,
+      "notes": "data/USDA-FOUNDATION.md"
     }
   }
 }
