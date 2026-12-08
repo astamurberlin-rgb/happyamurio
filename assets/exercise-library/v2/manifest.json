@@ -1,33 +1,33 @@
 {
  "schema": "happy.exercise-library.v2",
- "version": "2.8",
+ "version": "2.9",
  "generated": "2026-12-08",
- "source": "v1 1.2 без изменений + technique.json (техника: «Штанга», «Гантели и гири», «Тренажёры», «Блоки и эластичные ленты», «Без оборудования», «С опорой, перекладиной или петлями», «Мобильность, растяжка и равновесие», «Гимнастика»)",
+ "source": "v1 1.2 + раздел «Уличные тренажёры» (2.9) + technique.json (техника: «Штанга», «Гантели и гири», «Тренажёры», «Блоки и эластичные ленты», «Без оборудования», «С опорой, перекладиной или петлями», «Мобильность, растяжка и равновесие», «Гимнастика», «Уличные тренажёры»)",
  "counts": {
-  "exercises": 139,
-  "equipment": 23,
-  "muscleEntries": 139,
+  "exercises": 145,
+  "equipment": 24,
+  "muscleEntries": 145,
   "withHandles": 8,
   "families": 1,
   "familyCards": 1,
-  "technique": 128,
+  "technique": 134,
   "techniqueSources": 33
  },
  "files": [
   {
    "path": "exercises.json",
-   "size": 49107,
-   "sha256": "9d87785f30c6a03884c93ed15379546eb612770482d5cccec1e3137c64dc6654"
+   "size": 56494,
+   "sha256": "76dbaf9af9eb3c18f0e66dbd3f3ee8e260f06c7a06b6177fe4ff164cd0bbc1c4"
   },
   {
    "path": "equipment.json",
-   "size": 976,
-   "sha256": "5082160d28bd6d6a56e8141302d5078e1cca8362c9e665bc583a0a81d0e978f8"
+   "size": 1046,
+   "sha256": "030f4f44957a7f87c281aacdcb52f2e634bf5a62b13f00a3c6422fc2bd229aa6"
   },
   {
    "path": "exercise-muscles.json",
-   "size": 6723,
-   "sha256": "c641b4b489cb5eafb3dd62568a0261a71a7f8f0fbb74e2eb92f926b6418201da"
+   "size": 7086,
+   "sha256": "9fe9c775560f6afb227430b30326fd02ec7f59d5500a156f660807c17473338d"
   },
   {
    "path": "families.json",
@@ -36,8 +36,8 @@
   },
   {
    "path": "technique.json",
-   "size": 497907,
-   "sha256": "28591e57113fb02ba98d2f608412bb4e488574ee1b9611ac20afc7daa222c4d7"
+   "size": 531098,
+   "sha256": "0f8d0dac574e275db8567bfeafd441d518e2a67f745c12bbecc771b4863af4ba"
   }
  ],
  "rules": "ids are stable and never removed or renamed; technique items are keyed by exercise id; every technique point carries a tag (Н/М/З/Т) and source keys"
