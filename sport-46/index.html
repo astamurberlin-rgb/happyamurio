@@ -12770,6 +12770,15 @@ function fromNumber(text){
   const x=byNumber(n,w)||(n!==1&&/^[а-яё]+[аяиы]$/i.test(w)&&many(w))||tr(w);
   if(x!==null)return number(m[1].trim())+(/^[%°]/.test(x)?'':' ')+x;
  }
+ // «1 из 8», «из 750 мкг», «до 2 л»: короткий предлог, число и единица (у шаблона «из {n}» нет русского «якоря») (08.12.2026)
+ m=/^(\d+) из (\d+)$/.exec(text);
+ if(m){const w=tr('из');if(w!==null)return m[1]+' '+w+' '+m[2]}
+ m=/^(из|до|от|по|около|на|с)\s+([−+\-]?\d[\d\s.,]*)(?:\s+(\S[\s\S]*))?$/.exec(text);
+ if(m){
+  const w=tr(m[1]),n=parseFloat(m[2].replace(/\s/g,'').replace(',','.'));
+  const u=m[3]?(byNumber(n,norm(m[3]))||tr(norm(m[3]))):'';
+  if(w!==null&&u!==null)return w+' '+number(m[2].trim())+(u?' '+u:'');
+ }
  m=/^([\s\S]*\S)\s+([−+\-]?\d[\d.,:]*)$/.exec(text);
  if(m&&CYR.test(m[1])){const x=tr(norm(m[1]));if(x!==null)return x+' '+m[2]}
  return null;
