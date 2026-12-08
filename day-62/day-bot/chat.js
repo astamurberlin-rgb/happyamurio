@@ -1223,23 +1223,23 @@
         ]);
       }
     }
-    if (spoken === 'голова болит') {
-      const headache = DB.metrics.find(m=>['головная боль','голова болит'].includes(DaySpeech.clean(m.t)));
-      if (!headache) { offerNote('Головная боль',date,original,done); return; }
-      answer = headache.t;
+    // Устойчивые фразы — из словаря (Астамур, 08.12.2026): шкала ищется у человека, кнопки — только из его шкал.
+    for (const rule of DayScaleWords.sayings.scale) {
+      if (!rule.re.test(spoken)) continue;
+      const metric = DB.metrics.find(m => rule.names.includes(DaySpeech.clean(m.t)));
+      if (!metric) { offerNote(rule.title,date,original,done); return; }
+      answer = metric.t + (rule.add || '');
     }
-    if (/^(?:спал|спала) плохо$/u.test(spoken)) {
-      const sleep = DB.metrics.find(m=>DaySpeech.clean(m.t)==='качество сна');
-      if (!sleep) { offerNote('Качество сна',date,original,done); return; }
-      answer = sleep.t + ' плохо';
-    }
-    if (/^(?:после обеда вырубило|вырубило после обеда)$/u.test(spoken)) {
-      ask('Что было после обеда?', [
-        {name:'Сонливость',run:() => processPhrase('Сонливость после обеда',clock,null,done,true)},
-        {name:'Сон',run:() => offerNote('Качество сна',date,original,done)},
-        {name:'Упадок сил',run:() => processPhrase('Энергия после обеда',clock,null,done,true)},
-        {name:'Пропустить',run:() => { bubble('Фраза осталась в чате.'); done(); }}
-      ]);
+    for (const rule of DayScaleWords.sayings.choice) {
+      if (!rule.re.test(spoken)) continue;
+      const options = rule.options.map(o => {
+        if (o.note) return {name:o.name, note:true, run:() => offerNote(o.note,date,original,done)};
+        const metric = DB.metrics.find(m => m.k === o.key);
+        return metric ? {name:o.name, run:() => processPhrase(o.say.replace('%s', metric.t),clock,null,done,true)} : null;
+      }).filter(Boolean);
+      // Ни одной подходящей шкалы у человека нет — фраза идёт обычным путём.
+      if (!options.some(o => !o.note)) break;
+      ask(rule.prompt, options.concat([{name:rule.skip,run:() => { bubble(rule.left); done(); }}]));
       return;
     }
     route();

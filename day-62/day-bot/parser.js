@@ -128,7 +128,7 @@ const DaySpeech=(()=>{
       const named=without(text,[definition?.t,...(w.metrics[rule.metric]||[])]);
       if (rule.parts ? !matchesParts(text,rule.parts) : !rule.pattern.test(definition && namedMetrics.includes(definition) ? named : text)) continue;
       const metric=active.find(m=>m.k===rule.metric);
-      if(!metric)return {missing:metrics.find(m=>m.k===rule.metric)?.t||({energy:'Энергия',anx:'Тревожность'})[rule.metric],missingKey:rule.metric};
+      if(!metric)return {missing:metrics.find(m=>m.k===rule.metric)?.t||w.scaleNames[rule.metric],missingKey:rule.metric};
       const all=choices(metric);
       const exact=all.filter(o=>o.label===rule.label);
       return {options:exact.length?exact:all,confirm:rule.confirm,needsValue:exact.length!==1,suggested:rule.suggested};
