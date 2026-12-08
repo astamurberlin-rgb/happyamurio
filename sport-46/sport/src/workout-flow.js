@@ -690,12 +690,12 @@ function wfCatRefresh(form){
 function wfCatInstall(){
  const form=document.getElementById('template-form');if(!form||form.querySelector('.wf-cat'))return;
  const add=form.querySelector(':scope > [data-action="add-template-item"]');
- const html=`<div class="wf-cat"><p class="wf-cat-label"></p><div class="library-search-row picker-search-row wf-cat-searchrow"><label class="search library-search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="template-picker-filters">${pickerFiltersMarkup()}</div><div class="wf-cat-list exercise-list"></div></div>`;
+ const html=`<div class="wf-cat"><p class="wf-cat-label"></p><div class="library-search-row picker-search-row wf-cat-searchrow"><label class="search library-search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Добавить упражнение" aria-label="Добавить упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="template-picker-filters">${pickerFiltersMarkup()}</div><div class="wf-cat-list exercise-list"></div></div>`;
  if(add)add.outerHTML=html;else{const items=form.querySelector('#template-items');if(!items)return;items.insertAdjacentHTML('afterend',html);}
  if(!form.dataset.id){const h=form.closest('.sheet')?.querySelector('.sheet-top h2,.sheet-top h1,.sheet-top .sheet-title');if(h&&/Создать/.test(h.textContent))h.textContent='Новая тренировка';}
  // «Начать пустую» (Астамур 08.12.2026, после живой тренировки), пока упражнений нет.
  // 08.12 вечер: над подписью и поиском, а не в заголовке (его замечание после проверки).
- if(!form.dataset.id){const cat=form.querySelector('.wf-cat');if(cat&&!cat.querySelector('.wf-start-empty'))cat.insertAdjacentHTML('afterbegin',`<button type="button" class="text-btn wf-new wf-start-empty" data-action="wf-start-empty">${icon('play')} Начать пустую</button>`);}
+ if(!form.dataset.id){const cat=form.querySelector('.wf-cat');if(cat&&!cat.querySelector('.wf-start-empty'))cat.insertAdjacentHTML('afterbegin',`<button type="button" class="button wf-start-empty" data-action="wf-start-empty">${icon('play')} Начать тренировку</button>`);}
  // Пока в поиске ничего не набрано, список не показываем (Астамур 08.12.2026).
  form.querySelector('.wf-cat').dataset.open='0';
  const items=form.querySelector('#template-items');if(items)new MutationObserver(()=>wfCatRefresh(form)).observe(items,{childList:true});
@@ -719,7 +719,7 @@ window.addEventListener('click',ev=>{
 wfPlanAddPicker=function(id){
  const ids=()=>(wfPlanTemplate(id)?.items||[]).map(i=>i[0]);
  const list=q=>{const have=ids(),found=wfCatFound(q).slice(0,120);return `<div class="exercise-list">${found.map(e=>wfCatRow(e,have.includes(e.id),'wfd-multi-add')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`;};
- openSheet('Добавить упражнения',`<div class="library-search-row picker-search-row"><label class="search library-search">${icon('magnifying-glass')}<input id="wf-plan-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="picker-filters">${pickerFiltersMarkup()}</div><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
+ openSheet('Добавить упражнения',`<div class="library-search-row picker-search-row"><label class="search library-search">${icon('magnifying-glass')}<input id="wf-plan-search" type="search" placeholder="Добавить упражнение" aria-label="Добавить упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="picker-filters">${pickerFiltersMarkup()}</div><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
  const input=document.getElementById('wf-plan-search');input?.addEventListener('input',()=>{document.getElementById('wf-plan-results').innerHTML=list(input.value);});
  wfPlanMultiList=list;
 };
@@ -987,7 +987,9 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,()=
 // §24 Идёт перерыв — его плашка «перерыв 1:00» и дуга вокруг галочки зелёные, как виджет перерыва (Астамур 01.12.2026).
 setInterval(()=>{
  const c=typeof engineRestContext==='function'&&state.active?engineRestContext():null,key=c?`${c.ei},${c.si}`:'';
- document.querySelectorAll('.wf-rest-line[data-rest-drum]').forEach(b=>b.classList.toggle('wf-rest-live',!!key&&b.dataset.restDrum===key));
+ document.querySelectorAll('.wf-rest-line[data-rest-drum]').forEach(b=>{const on=!!key&&b.dataset.restDrum===key;b.classList.toggle('wf-rest-live',on);
+  // Пилюля перерыва заполняется зелёным постепенно, как индикатор (Астамур 08.12.2026).
+  if(on){const p=c.progress;b.style.setProperty('--wf-rest-p',String(Math.max(0,Math.min(100,Number(p)||0))));}else b.style.removeProperty('--wf-rest-p');});
 },200);
 // §26 Просмотр листа: все упражнения сразу раскрыты, вид тот же; «+ Подход» и «+ Перерыв» — только в «Редактировать» (Астамур 04.12.2026).
 {const cardBeforeAllOpen=wfPlanCard;wfPlanCard=function(t,item,i){if(wfPlanReorder)return cardBeforeAllOpen(t,item,i);const keep=wfPlanOpen;wfPlanOpen={id:t.id,i};try{return cardBeforeAllOpen(t,item,i);}finally{wfPlanOpen=keep;}};}

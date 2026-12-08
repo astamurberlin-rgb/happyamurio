@@ -476,7 +476,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-plan>.wf-plan-title{margin:0;min-height:0;align-items:center}
 .wf-plan>.wf-plan-title .wf-plan-edit{margin-block:calc((var(--happy-type-section-title-size) * 1.25 - var(--happy-size-pill)) / 2)}
 /* «Начать пустую» справа в заголовке новой тренировки (08.12.2026). */
-.wf-cat .wf-start-empty{margin-bottom:var(--happy-space-8)}
+.wf-cat .wf-start-empty{width:100%;margin-bottom:var(--happy-space-16)}
 .wf-cat .wf-start-empty[hidden]{display:none}
 /* Итог одной строкой: время, подходы, пульс, ккал (08.12.2026). */
 .workout-extra-metrics.wf-one-row .workout-heart{display:block;background:transparent;border:0;padding:0;color:inherit;text-align:left;font:inherit;min-width:0}
@@ -490,3 +490,8 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-lift-all .wf-plan-card .wf-plan-text small{display:block}
 .wf-lift-all>[data-exercise-card] .exercise-content{display:none}
 .wf-rest-line.wf-rest-done>span{background:var(--sport-done-green)!important;color:var(--sport-done-ink)!important}
+/* Идущий перерыв: пилюля заполняется слева направо цветом выполненного (08.12.2026). */
+.wf-rest-line.wf-rest-live>span,.wf-rest-line.wf-rest-live[aria-expanded="true"]>span{background:linear-gradient(90deg,var(--sport-done-green) calc(var(--wf-rest-p,0) * 1%),var(--happy-glass) 0)!important;color:var(--happy-ink)!important}
+/* Заметка о тренировке темнее, чтобы текст читался (08.12.2026; отступление: своё значение Sport, токена нет). */
+:root{--sport-note-bg:rgba(4,40,80,.18)}
+#active-note,textarea#active-note,.active-note,[name="active-note"]{background:var(--sport-note-bg)!important}
