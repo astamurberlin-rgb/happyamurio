@@ -98,9 +98,9 @@ customExercise=function(id){
 const openScheduleBeforeNest=openScheduleSheet;
 openScheduleSheet=function(id){
   const from=$('#modal-root .sheet');
-  // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки» и без строки
-  // с названием; закрыл или сохранил — снова главный экран.
-  if(from?.querySelector('.section-list [data-action="plan-template"]')){const r=openScheduleBeforeNest(id);$('#schedule-form>.sheet-info')?.remove();return r;}
+  // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки»; закрыл или
+  // сохранил — снова главный экран. С 08.12.2026 название тренировки — заголовок листа, «Расписание» мелко под ним, везде.
+  if(from?.querySelector('.section-list [data-action="plan-template"]'))return openScheduleBeforeNest(id);
   if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','',()=>openScheduleBeforeNest(id));
   return openScheduleBeforeNest(id);
 };

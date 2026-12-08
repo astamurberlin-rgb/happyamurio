@@ -2487,6 +2487,8 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .happy-button:has(>small)>b,.happy-card>.happy-button[data-action=release-history]>b{font-weight:700}
 /* 24.11.2026 (Астамур): подзаголовок листа — на 4 под заголовком, как во всех листах (было 20) */
 .sheet>.sheet-top+.sheet-info{margin-top:-16px}
+/* То же для листа «Расписание»: подзаголовок лежит внутри формы (Астамур 08.12.2026) */
+.sheet>.sheet-top+#schedule-form>.sheet-info:first-child{margin-top:-16px}
 /* Астамур 26.11.2026 (как «Напоминания» iPhone): строки «Напоминание» и «Длительность» в стеклянной карточке,
    значение справа; нажал — барабан раскрывается под строкой на всю ширину. */
 .plan-wheels{margin:var(--happy-space-12) 0 0;border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);overflow:hidden}
@@ -5025,7 +5027,8 @@ function setPlanMode(form,mode){const input=form.querySelector(`[name=scheduleMo
    открывается с карточки тренировки своим листом; новое расписание по умолчанию — «Один раз». */
 function openScheduleSheet(id){
  const t=templates().find(t=>t.id===id);if(!t)return;const s=templateSchedule(id);
- openSheet('Расписание',`<form id="schedule-form" data-id="${esc(id)}" ${s?`data-schedule-id="${esc(s.id)}"`:''}><p class="sheet-info">${esc(t.title)}</p>${scheduleFields(s)}</form>`);
+ // Астамур 08.12.2026: крупно сверху — название тренировки, как в других листах; «Расписание» — мелко под ним.
+ openSheet(t.title,`<form id="schedule-form" data-id="${esc(id)}" ${s?`data-schedule-id="${esc(s.id)}"`:''}><p class="sheet-info">Расписание</p>${scheduleFields(s)}</form>`);
  const form=$('#schedule-form'),sheet=form?.closest('.sheet');if(!form)return;if(!s)setPlanMode(form,'once');mountPlanDrum(form);
  // Аудит единообразия 18.11.2026: «Сохранить» внизу, после полей, а не ✓ вверху.
  if(!form.querySelector('.schedule-save'))form.insertAdjacentHTML('beforeend','<button type="submit" class="button primary schedule-save">Сохранить</button>');
@@ -10636,9 +10639,9 @@ customExercise=function(id){
 const openScheduleBeforeNest=openScheduleSheet;
 openScheduleSheet=function(id){
   const from=$('#modal-root .sheet');
-  // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки» и без строки
-  // с названием; закрыл или сохранил — снова главный экран.
-  if(from?.querySelector('.section-list [data-action="plan-template"]')){const r=openScheduleBeforeNest(id);$('#schedule-form>.sheet-info')?.remove();return r;}
+  // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки»; закрыл или
+  // сохранил — снова главный экран. С 08.12.2026 название тренировки — заголовок листа, «Расписание» мелко под ним, везде.
+  if(from?.querySelector('.section-list [data-action="plan-template"]'))return openScheduleBeforeNest(id);
   if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','',()=>openScheduleBeforeNest(id));
   return openScheduleBeforeNest(id);
 };
