@@ -988,3 +988,16 @@ setInterval(()=>{
 // §27 Просмотр листа — только чтение: числа и названия подходов не правятся, клавиатура не открывается, строки не смахиваются; правка — после «Редактировать» (Астамур 04.12.2026).
 {let q=0;const lock=()=>{q=0;document.querySelectorAll('.wf-plan-body.wf-plan-view input,.wf-plan-body.wf-plan-view textarea').forEach(i=>{if(!i.readOnly){i.readOnly=true;i.tabIndex=-1;i.dataset.wfViewLock='1';}});};
  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(lock);}).observe(document.documentElement,{childList:true,subtree:true});}
+
+/* Второй тап по птичке (Астамур 08.12.2026, после живой тренировки): первый тап отмечает подход и запускает
+ * перерыв после него; второй тап по той же птичке, пока этот перерыв идёт, прерывает перерыв, а подход остаётся
+ * отмеченным — как «Дальше» на плашке перерыва. Перерыв уже кончился — тап снимает отметку, как раньше. */
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="set-done"]');if(!b||!state.active)return;
+ const ei=Number(b.dataset.ei),si=Number(b.dataset.si),s=state.active.exercises[ei]?.sets[si];if(!s?.done)return;
+ const c=typeof engineRestContext==='function'?engineRestContext():null;
+ if(!c||c.finished||c.ei!==ei||c.si!==si)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ finishFloatingRest();persist();const y=window.scrollY;render();window.scrollTo(0,y);updateFloatingRest();goToNextSet(ei,si);
+ try{navigator.vibrate?.(8)}catch{}
+},true);
