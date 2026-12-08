@@ -4,7 +4,7 @@ const DayChatMarks = (() => {
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
   function available(date) {
-    if (!DayData.signedIn() || RO || DayData.outdated()) return 'Для записи нужен доступ к аккаунту в текущей версии Day.';
+    if (!DayData.signedIn() || RO || DayData.outdated()) return 'Чтобы записывать, войди в аккаунт.';
     if (DB.days[date]?.locked) return 'Этот день закрыт. Открой замок, чтобы изменить отметку.';
     if (date > todayISO()) return 'Будущий день пока нельзя отметить.';
     return '';

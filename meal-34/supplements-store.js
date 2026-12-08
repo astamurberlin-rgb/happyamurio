@@ -20,7 +20,7 @@ const FORMAT=1,DOC='supps',RX=/^[a-z][a-z0-9_]{0,23}:[\x21-\x7e]{1,170}$/,OWN=ne
 const DATE=/^\d{4}-\d{2}-\d{2}$/,TIME=/^([01]\d|2[0-3]):[0-5]\d$/;
 const kindOf=id=>id.slice(0,id.indexOf(':')),tail=id=>id.slice(id.indexOf(':')+1);
 const Model=()=>root.HappySupplementsModel;
-function safe(x){if(!x||typeof x!=='object')return;for(const k of Object.keys(x)){if(['__proto__','constructor','prototype'].includes(k))throw Error('Недопустимое поле в документе добавок');safe(x[k])}}
+function safe(x){if(!x||typeof x!=='object')return;for(const k of Object.keys(x)){if(['__proto__','constructor','prototype'].includes(k))throw Error('Не получилось сохранить добавку');safe(x[k])}}
 /* записи документа (doc.all()) → {номер записи: значение}; негодная запись пропускается одна */
 function visible(records){const out={};for(const r of records||[]){if(!r||typeof r.id!=='string'||!RX.test(r.id)||!object(r.value))continue;try{safe(r.value)}catch(e){continue}out[r.id]=copy(r.value)}return out}
 async function hash(x){const bytes=new TextEncoder().encode(stable(x));return Array.from(new Uint8Array(await root.crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('').slice(0,40)}
@@ -54,7 +54,7 @@ const materialize=vis=>view(vis).state;
 async function flatten(state,previous,hidden){
  const out={},M=Model();
  for(const [id,v] of Object.entries(previous||{}))if(!OWN.has(kindOf(id))||(hidden&&hidden.has(id)))out[id]=v;
- for(const v of state.variants||[]){if(!v||typeof v.id!=='string'||!RX.test('variant:'+v.id))throw Error('Вариант добавки без идентификатора');out['variant:'+v.id]=copy(v)}
+ for(const v of state.variants||[]){if(!v||typeof v.id!=='string'||!RX.test('variant:'+v.id))throw Error('Не получилось найти вариант добавки');out['variant:'+v.id]=copy(v)}
  for(const e of state.entries||[]){
   if(!e||typeof e.id!=='string'||!RX.test('entry:'+e.id)||!e.snapshot||!e.portion)throw Error('Запись добавки без состава');
   if(!DATE.test(e.date)||(e.time&&!TIME.test(e.time)))throw Error('Укажи дату и время приёма');
@@ -100,7 +100,7 @@ function init(){
    Правки идут по одной: следующая видит результат предыдущей. */
 function write(mutator){
  const run=queue.then(async()=>{
-  if(!ready)throw Error('Добавки ещё загружаются. Попробуй через секунду');
+  if(!ready)throw Error('Добавки ещё загружаются. Попробуй через секунду.');
   if(!signedIn()){if(typeof root.askSignIn==='function')root.askSignIn();throw Error('Войди в аккаунт Happy, чтобы записывать')}
   if(data().outdated()||doc().newer)throw Error(root.HappyStore.NEWER);
   const before=visible(doc().all()),seen=view(before),next=seen.state;mutator(next);

@@ -101,7 +101,8 @@ function csv(list){
  const fields=[...new Set(list.flatMap(r=>Object.keys(r.values)))];
  const cell=v=>{let text=String(v==null?'':v);if(typeof v==='string'&&/^[\s\u0000-\u001f]*[=+@-]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"'};
  const head=['Дата'].concat(fields.map(k=>{const f=FIELDS.find(x=>x[0]===k);return f?f[1]+(k==='weight'?', кг':', см'):'Дополнительное поле: '+k}));
- return '﻿'+[head].concat(list.map(r=>[r.date].concat(fields.map(k=>r.values[k])))).map(r=>r.map(cell).join(';')).join('\r\n');
+ const L=x=>globalThis.HappyI18n&&globalThis.HappyI18n.text?globalThis.HappyI18n.text(x):x;   // заголовки файла — на языке интерфейса (08.12.2026)
+ return '﻿'+[head.map(L)].concat(list.map(r=>[r.date].concat(fields.map(k=>r.values[k])))).map(r=>r.map(cell).join(';')).join('\r\n');
 }
 /* С чем сравнивать последний замер: выбранная дата или период. */
 function pair(list,period,chosen){

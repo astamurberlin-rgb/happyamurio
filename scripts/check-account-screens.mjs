@@ -15,7 +15,7 @@ const P=ctx.HappyPerson,G=ctx.HappyGoals,M=ctx.HappyMeasurements,plain=x=>JSON.p
 
 /* ── профиль ── */
 {const before=P.read([]);
- assert.deepEqual(plain(before),{birthday:'',heightCm:null,sex:'',units:{weight:'kg',height:'cm',food:'metric'},photo:''},'пустой профиль');
+ assert.deepEqual(plain(before),{birthday:'',heightCm:null,sex:'',units:{weight:'kg',height:'cm',food:'metric'},photo:'',language:''},'пустой профиль');
  const list=plain(P.changes(before,Object.assign({},before,{birthday:'1990-05-14',heightCm:178,sex:'male'})));
  assert.deepEqual(list.map(x=>x.id),['birthday','height','sex'],'пишутся только изменившиеся поля');
  const after=P.read(list);assert.equal(after.heightCm,178);assert.equal(after.sex,'male');assert.equal(after.birthday,'1990-05-14');

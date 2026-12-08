@@ -2,7 +2,7 @@
 (function(root){
 'use strict';
 var doc=root.document,P=root.MealProducts,box,session,prior,outside=[],urls=[];
-var ORIGIN={copied:'Скопировано из исходного продукта',laboratory:'Измерено лабораторно',calculated:'Рассчитано',user:'Введено пользователем'};
+var ORIGIN={copied:'Скопировано из исходного продукта',laboratory:'Измерено лабораторно',calculated:'Рассчитано',user:'Введено тобой'};
 var STATUS={value:'Числовое значение',missing:'Нет данных',not_detected:'Не обнаружено'};
 var GROUPS=[['main','Калории и БЖУ']].concat(root.MealReport.groups.map(function(g){return g[0]==='phy'?['phy','Фитонутриенты']:g})).concat([['custom','Другие свойства']]);
 /* «24 ноября, 09:05» — дата и время в формате Happy (24.11.2026); год только если не текущий */
@@ -67,7 +67,7 @@ function editorHTML(){
  label('Заметки','<textarea class="happy-input" id="upNotes" rows="3" maxlength="5000" placeholder="Наблюдения, особенности сорта, как измеряли порцию…">'+esc(f.notes||'')+'</textarea>')+
  '<label class="up-check"><input type="checkbox" id="upDrink" '+(f.drink?'checked':'')+'>Это напиток</label>'+
  (f.copiedFrom?'<p class="happy-note">Основа: '+esc(f.copiedFrom.name)+' · '+esc(f.copiedFrom.source)+'<br>Самостоятельная копия. Показатели другого продукта требуют проверки.</p>':'')+'</section>'+
- portionsHTML()+'<button class="happy-button up-wide up-share" data-up="share">Поделиться / печать</button>'+
+ portionsHTML()+'<button class="happy-button up-wide up-share" data-up="share">Поделиться или распечатать</button>'+
  '<section class="happy-card up-card"><h3>Нутриенты и свойства</h3><div class="up-basis">'+label('Масса основы, г',input('upBasis',num(c.basisGrams),'inputmode="decimal"'))+'<button class="happy-button" data-up="basis">Пересчитать</button></div><p class="happy-note">Все значения ниже — на '+esc(num(c.basisGrams))+' г. Смена основы пересчитывает значения, сохраняя состав на 100 г.</p><p class="up-macros" id="upMacros">'+macroText()+'</p>'+
  label('Найти показатель',input('upFilter',s.filter,'type="search" placeholder="Витамин C, белки…"'))+
  '<div id="upFields">'+fieldsHTML()+'</div><button class="happy-button up-wide" data-up="library">+ Добавить свойство</button>'+
@@ -139,7 +139,7 @@ function proHTML(){
  var s=session;
  return '<section class="happy-card up-card"><div class="up-pro-title"><h3>Инструменты Pro</h3><span class="up-tag">Тестовый доступ</span></div><label class="up-check"><input id="upPro" type="checkbox" '+(pro()?'checked':'')+'>Включить Pro без оплаты</label><p class="happy-note">Создание, копирование и редактирование доступны в Free. Pro добавляет коэффициенты, лабораторные метаданные, историю и экспорт.</p>'+
  (pro()?'<div class="up-coefficient"><h4>Массовый коэффициент</h4><p class="happy-note">Отметь показатели галочками. Пересчитываются только числовые значения.</p><div class="happy-actions"><button class="happy-button" data-up="select-all">Выбрать числовые</button><button class="happy-button" data-up="select-none">Снять выбор</button></div>'+label('Коэффициент',input('upFactor','1','inputmode="decimal"'))+'<button class="happy-button up-wide" data-up="coefficient">Применить к выбранным ('+s.selected.length+')</button></div>'+
- '<details class="up-details"><summary>История изменений · '+((s.original&&s.original.history||[]).length)+'</summary>'+historyHTML()+'</details><details class="up-details"><summary>Экспорт продукта</summary><p class="happy-note">Полный JSON и таблица CSV сохранённого продукта, включая состояния, источники и историю в JSON.</p><div class="happy-actions"><button class="happy-button" data-up="export-json" '+(s.original?'':'disabled')+'>JSON</button><button class="happy-button" data-up="export-csv" '+(s.original?'':'disabled')+'>CSV</button></div></details>':'')+'</section>';
+ '<details class="up-details"><summary>История изменений · '+((s.original&&s.original.history||[]).length)+'</summary>'+historyHTML()+'</details><details class="up-details"><summary>Экспорт продукта</summary><p class="happy-note">Файл JSON со всеми данными, включая состояния, источники и историю, и таблица CSV.</p><div class="happy-actions"><button class="happy-button" data-up="export-json" '+(s.original?'':'disabled')+'>JSON</button><button class="happy-button" data-up="export-csv" '+(s.original?'':'disabled')+'>CSV</button></div></details>':'')+'</section>';
 }
 function historyHTML(){
  var history=session.original&&session.original.history||[];
@@ -149,7 +149,7 @@ function historyHTML(){
  return history.slice().reverse().map(function(h){return '<details class="up-history"><summary>Версия '+h.revision+' · '+esc(upWhen(h.at))+'</summary>'+h.changes.map(function(c){return '<p><b>'+esc(names[c.path]||(c.after||c.before||{}).name||c.path)+'</b><br>'+esc(show(c.before))+' → '+esc(show(c.after))+'</p>'}).join('')+'</details>'}).join('');
 }
 function libraryHTML(){
- return '<button class="happy-button" data-up="back">‹ К продукту</button><section class="happy-card up-card">'+label('Поиск в общей библиотеке',input('upLibraryQ',session.query,'type="search" placeholder="Например, антоцианы" autocomplete="off"'))+'<div id="upLibraryResults">'+libraryResults()+'</div></section><section class="happy-card up-card"><h3>Создать новое свойство</h3>'+label('Название',input('upPropertyName',session.query,'maxlength="150"'))+'<div class="up-grid">'+label('Единица измерения',input('upPropertyUnit','мг','maxlength="24" placeholder="мг, мкг, %…"'))+label('Значение на '+num(session.draft.composition.basisGrams)+' г',input('upPropertyValue','','inputmode="decimal" placeholder="Пусто — нет данных"'))+'</div>'+label('Категория','<select class="happy-input" id="upPropertyCategory">'+options(Object.fromEntries(GROUPS),'phy')+'</select>')+'<p class="happy-note">Своё свойство получит отдельный идентификатор. В стандартные нутриенты оно попадёт только после явного сопоставления.</p><button class="happy-button primary up-wide" data-up="new-property">Добавить свойство</button></section>';
+ return '<button class="happy-button" data-up="back">‹ К продукту</button><section class="happy-card up-card">'+label('Поиск в общей библиотеке',input('upLibraryQ',session.query,'type="search" placeholder="Например, антоцианы" autocomplete="off"'))+'<div id="upLibraryResults">'+libraryResults()+'</div></section><section class="happy-card up-card"><h3>Создать новое свойство</h3>'+label('Название',input('upPropertyName',session.query,'maxlength="150"'))+'<div class="up-grid">'+label('Единица измерения',input('upPropertyUnit','мг','maxlength="24" placeholder="мг, мкг, %…"'))+label('Значение на '+num(session.draft.composition.basisGrams)+' г',input('upPropertyValue','','inputmode="decimal" placeholder="Пусто — нет данных"'))+'</div>'+label('Категория','<select class="happy-input" id="upPropertyCategory">'+options(Object.fromEntries(GROUPS),'phy')+'</select>')+'<p class="happy-note">Своё свойство хранится отдельно. В стандартные нутриенты оно попадёт только после сопоставления.</p><button class="happy-button primary up-wide" data-up="new-property">Добавить свойство</button></section>';
 }
 function definitions(){return catalog().map(function(d){return {key:d.key,kind:'standard',name:d.title,unit:d.unit,canonicalUnit:d.unit,category:d.group}}).concat(root.DB.propertyDefs||[])}
 function libraryResults(){
@@ -220,7 +220,7 @@ function quickEdit(id,per100){
  if(root.DB.productsVersion>1)throw Error('Продукты сохранены в более новой версии приложения. Открой последнюю версию.');
  root.adoptRemote(true);
  var stored=(root.DB.foods||[]).find(function(f){return f.id===id}),food=root.FOODS[id];
- if(!stored||!food)throw Error('Этого продукта уже нет в «Мои продукты».');
+ if(!stored||!food)throw Error('Этого продукта уже нет в «Моих продуктах».');
  var draft=P.fromFood(food,catalog(food),root.blsVal,{copy:false,name:'',sourceInfo:food.sourceInfo||null});
  draft.por=Object.assign({},draft.por,(root.DB.units||{})[draft.id]||{});delete draft.porG;delete draft.porOwn;delete draft.own;
  Object.keys(per100||{}).forEach(function(k){var f=draft.composition.fields.find(function(x){return x.key===k});if(!f)return;var v=per100[k];
@@ -247,9 +247,9 @@ async function save(){
 }
 function exportProduct(format){
  var food=session.original;if(!food||!pro())return;
- function cell(v){if(v==null)return '';var s=String(v);if(/^[\s]*[=+@-]/.test(s))s="'"+s;return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+ function cell(v){if(v==null)return '';var s=typeof v==='string'&&root.HappyI18n&&root.HappyI18n.text?root.HappyI18n.text(v):String(v);if(/^[\s]*[=+@-]/.test(s))s="'"+s;return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
  var text,blob;if(format==='json')text=JSON.stringify({schema:'happy.meal.product.v1',product:food},null,2);
- else{text='\uFEFF'+[['ID','Название','Свойство','Тип','Сопоставление','Основа, г','Единица','Значение','Результат','Происхождение','Источник','Дата измерения','Лаборатория','Метод','Примечание']].concat(food.composition.fields.map(function(f){return [food.id,food.n,f.name,f.kind,f.mapsTo||'',food.composition.basisGrams,f.unit,f.value,STATUS[f.status],ORIGIN[f.origin],f.source,f.measuredAt,f.lab,f.method,f.notes]})).map(function(r){return r.map(cell).join(';')}).join('\r\n')}
+ else{text='\uFEFF'+[['ID','Название','Свойство','Тип','Сопоставление','Основа, г','Единица','Значение','Результат','Происхождение','Источник','Дата измерения','Лаборатория','Метод','Примечание'].map(function(h){return root.HappyI18n&&root.HappyI18n.text?root.HappyI18n.text(h):h})].concat(food.composition.fields.map(function(f){return [food.id,food.n,f.name,f.kind,f.mapsTo||'',food.composition.basisGrams,f.unit,f.value,STATUS[f.status],ORIGIN[f.origin],f.source,f.measuredAt,f.lab,f.method,f.notes]})).map(function(r){return r.map(cell).join(';')}).join('\r\n')}
  blob=new Blob([text],{type:format==='json'?'application/json':'text/csv;charset=utf-8'});root.jrShareBlob('happy-meal-product.'+format,blob,blob.type,'Продукт экспортирован');
 }
 function click(ev){

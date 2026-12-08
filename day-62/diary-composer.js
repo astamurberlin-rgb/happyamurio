@@ -59,7 +59,7 @@ window.HappyDiaryComposer = function (api) {
         node.before(group);
       }
       group.append(node);
-      if(group.children.length===2){group.tabIndex=0;group.setAttribute('role','region');group.setAttribute('aria-label','Фотографии, листайте по горизонтали');}
+      if(group.children.length===2){group.tabIndex=0;group.setAttribute('role','region');group.setAttribute('aria-label','Фотографии, листай по горизонтали');}
     }
   }
   function slot(html = '') {
