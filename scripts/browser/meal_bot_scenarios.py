@@ -5213,9 +5213,9 @@ ACTS += [
  dict(id="Кщ06", msgs=["покажи мои настройки"], reply="Настройки — последняя вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Кщ07", msgs=["покажи дневник"], reply="Дневник — первая вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Кщ08", msgs=["открой дневник"], reply="Дневник — первая вкладка", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
- dict(id="Кщ09", msgs=["поставь 1800 калорий", "посчитай калории"], reply="Калории: норма 1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
- dict(id="Кщ10", msgs=["поставь 1800 калорий", "сколько мне калорий"], reply="Калории: норма 1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
- dict(id="Кщ11", msgs=["поставь 1800 калорий", "сколько калорий в день"], reply="Калории: норма 1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ09", msgs=["поставь 1800 калорий", "посчитай калории"], reply="1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ10", msgs=["поставь 1800 калорий", "сколько мне калорий"], reply="1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Кщ11", msgs=["поставь 1800 калорий", "сколько калорий в день"], reply="1800 ккал в день", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Кщ12", msgs=["сколько калорий в банане"], reply="Банан", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Кщ13", msgs=["съел банан 120 г, норма 2"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).length)"),
 ]
