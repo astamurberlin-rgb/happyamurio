@@ -1784,6 +1784,21 @@
     return true;
   }
 
+  /* Функции Day вне бота (Астамур, 08.12.2026): цели, «Связи», кольцо, время раздела, внешний вид — честный ответ и кнопка. */
+  function appInfo(answer) {
+    const W = DayScaleWords.appInfo;
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    if (W.diary.test(spoken)) return false;
+    const tag = W.newTag.exec(spoken);
+    if (tag) return newScale('отметь ' + tag[1]);
+    const rule = W.rules.find(r => r.re.test(spoken));
+    if (!rule) return false;
+    const box = bubble(W.say[rule.kind]);
+    const [label, screen] = W.open[rule.kind];
+    button(box, label, () => { if (typeof go === 'function') go(screen); });
+    return true;
+  }
+
   /* Еду ведёт Meal, тренировки — Sport (Астамур, 04.12.2026): бот не пишет их в Day, а говорит, куда идти,
      и даёт кнопку «Открыть». Своё человека во фразе (тег, счётчик, шкала, подпись) главнее — фраза идёт дальше. */
   function openApp(box, app) {
@@ -2928,6 +2943,7 @@
     if (!chosen) {
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
       // Свой блокнот по названию (05.12.2026): «запиши в сны: …», «какие у меня блокноты».
       try { if (!again && DayChatText.book(answer, {ask, bubble, button}, raw => submit(raw, null, true))) { const r = Array.from(thread.children).at(-1); if (r && Array.from(r.querySelectorAll('button')).some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'}; return; } } catch (e) { bubble(e.message); return; }
       try { if (!answer.trim().endsWith('?') && wipePhrase(DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)))) return; } catch (e) { bubble(e.message); return; }
