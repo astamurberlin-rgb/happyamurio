@@ -4998,8 +4998,11 @@ S += [
     dict(id='Кс7-20-рассказ-рядом', clock=D, mode='rec', msgs=['шоколад 30 г'], want=[('Шоколад горький 70%', 30, {'q': 30, 'sec': 'am', 'date': '2026-11-13'})]),
     dict(id='Кс7-46-рассказ', clock=D, mode='rec', msgs=['после пробежки съела банан 120 грамм'], want=[('Банан', 120, {'q': 120, 'sec': 'am'})]),
     dict(id='Кс7-46-рассказ-рядом', clock=D, mode='rec', msgs=['съел банан 120 г'], want=[('Банан', 120, {'q': 120, 'sec': 'am', 'date': '2026-11-13'})]),
-    dict(id='Кс7-71-рассказ', clock=D, mode='none', msgs=['запиши просто'], want=[], reply='Не нашёл здесь еды', rendered_reply=True),
-    dict(id='Кс7-71-рассказ-рядом', clock=D, mode='none', msgs=['запиши'], want=[], reply='Не нашёл здесь еды', rendered_reply=True),
+    dict(id='Кс7-71-рассказ', clock=D, mode='none', msgs=['запиши просто'], want=[], reply='Что именно?', rendered_reply=True),
+    dict(id='Кс7-71-рассказ-рядом', clock=D, mode='none', msgs=['запиши'], want=[], reply='Что именно?', rendered_reply=True),   # 07.12.2026: «запиши» и тишина — переспросить
+    dict(id='Чи01-я-съел', clock=D, mode='none', msgs=['Я съел.'], want=[], reply='Что именно?', rendered_reply=True),
+    dict(id='Чи02-поел', clock=D, mode='none', msgs=['я поел'], want=[], reply='Что именно?', rendered_reply=True),
+    dict(id='Чи03-выпил', clock=D, mode='none', msgs=['выпила'], want=[], reply='Что именно?', rendered_reply=True),
     dict(id='Кс-рассказ-творог', clock=D, mode='rec', msgs=['после тренировки съел творог 200 г'], want=[('Творог 5%', 200, {'q': 200, 'sec': 'am', 'date': '2026-11-13'})]),
     dict(id='Кс-рассказ-творог-рядом', clock=D, mode='rec', msgs=['творог 200 г'], want=[('Творог 5%', 200, {'q': 200, 'sec': 'am', 'date': '2026-11-13'})]),
     dict(id='Кс-рассказ-дорога', clock=D, mode='rec', msgs=['по дороге домой съел банан'], want=[('Банан', 118, {'q': 1, 'sec': 'am', 'date': '2026-11-13'})]),
