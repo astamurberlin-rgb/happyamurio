@@ -2,7 +2,7 @@
  "about": "Перевод техники упражнений Sport v2.9 (assets/exercise-library/v2/technique.json): русская строка → en/de/es. 903 строки взяты из прошлого перевода v2.7 (api-batch/technique), 46 новых переведены (37 строк v2.9 и 9 подписей источников, которых в v2.7 не переводили) 08.12.2026. Статус: не проверено (Opus → Fable → Миша), техника ждёт тренера. Строки «организация — название» источников собраны из уже переведённых частей.",
  "version": "2.9",
  "translator": "Opus 5.5",
- "status": "unreviewed",
+ "status": "reviewed",
  "new": [
   "Balance exercises (пересмотр 07.11.2023)",
   "Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения",
@@ -59,12 +59,12 @@
   },
   "Уложи гриф на «полку» из напряжённых трапеций и задней части плеч, не на шейные позвонки. Это вариант «высокий гриф», самый универсальный.": {
    "en": "Rest the bar on the 'shelf' formed by your tensed traps and rear delts, not on your neck vertebrae. This is the high-bar position, the most versatile option.",
-   "de": "Leg die Stange auf das „Polster“ aus angespanntem Trapezmuskel und hinteren Schultern, nicht auf die Halswirbel. Das ist die High-Bar-Variante, die vielseitigste.",
-   "es": "Apoya la barra sobre el «estante» que forman los trapecios tensos y la parte posterior de los hombros, no sobre las vértebras cervicales. Es la variante de barra alta, la más versátil."
+   "de": "Leg die Stange auf den angespannten Trapezmuskel und die hinteren Schultern, nicht auf die Halswirbel. Die High-Bar-Variante ist die vielseitigste.",
+   "es": "Apoya la barra sobre los trapecios y deltoides posteriores contraídos, no sobre las cervicales. Es la variante de barra alta, la más versátil."
   },
   "Хват чуть шире плеч, запястья ровные или почти ровные. Руки только фиксируют гриф, вес на них не лежит.": {
    "en": "Grip slightly wider than your shoulders, wrists straight or nearly straight. Your hands only hold the bar in place; no weight rests on them.",
-   "de": "Griff etwas breiter als schulterbreit, Handgelenke gerade oder fast gerade. Die Hände fixieren nur die Stange, das Gewicht lastet nicht auf ihnen.",
+   "de": "Griff etwas weiter als schulterbreit, Handgelenke gerade oder fast gerade. Die Hände halten die Stange nur in Position, sie tragen kein Gewicht.",
    "es": "Agarre algo más ancho que los hombros, muñecas rectas o casi rectas. Las manos solo fijan la barra; el peso no descansa sobre ellas."
   },
   "Вдохни и напряги корпус ещё до снятия грифа, сделай не больше двух шагов назад.": {
@@ -73,9 +73,9 @@
    "es": "Inspira y tensa el core antes de sacar la barra del soporte; da como máximo dos pasos hacia atrás."
   },
   "Вдох глубокий, в живот и рёбра. Пресс и спина напряжены как корсет. Гриф снимай двумя ногами сразу, без лишнего топтания.": {
-   "en": "Take a deep breath into your belly and ribs. Abs and back tight like a corset. Unrack the bar with both feet under it, no extra shuffling.",
-   "de": "Tief einatmen, in Bauch und Rippen. Bauch und Rücken angespannt wie ein Korsett. Heb die Stange mit beiden Füßen gleichzeitig aus, ohne unnötiges Herumtrippeln.",
-   "es": "Inspiración profunda, hacia el abdomen y las costillas. Abdomen y espalda tensos como un corsé. Saca la barra con ambos pies a la vez, sin pasos de más."
+   "en": "Breathe deep into your belly and ribs. Brace abs and back like a corset. Stand up with both legs to unrack, no shuffling.",
+   "de": "Atme tief in Bauch und Rippen. Bauch und Rücken fest wie ein Korsett. Heb die Stange mit beiden Beinen aus, ohne zu trippeln.",
+   "es": "Inspira hondo, hacia el abdomen y las costillas. Abdomen y espalda firmes, como un corsé. Saca la barra al extender ambas piernas, sin pasos de más."
   },
   "Стопы на ширине плеч или чуть шире, носки развёрнуты наружу примерно на 15–30°. Угол подбирается под строение тазобедренного сустава и длину бедра.": {
    "en": "Feet shoulder-width apart or slightly wider, toes turned out about 15–30°. The angle depends on your hip joint structure and thigh length.",
@@ -95,7 +95,7 @@
   "Таз и колени сгибаются одновременно. Не начинай с отведения таза назад, как в наклоне, и не с подачи коленей вперёд.": {
    "en": "Bend at the hips and knees at the same time. Don't start by pushing your hips back as in a hinge, or by driving your knees forward.",
    "de": "Hüfte und Knie beugen sich gleichzeitig. Beginne weder damit, die Hüfte wie bei einer Vorbeuge nach hinten zu schieben, noch damit, die Knie nach vorn zu schieben.",
-   "es": "Flexiona cadera y rodillas a la vez. No empieces llevando la cadera hacia atrás, como en una bisagra, ni adelantando las rodillas."
+   "es": "Flexiona cadera y rodillas a la vez. No empieces echando la cadera atrás, como al inclinarte, ni adelantando las rodillas."
   },
   "Колени идут по направлению носков. Небольшой выход колена за носок — норма: он помогает держать корпус вертикальнее, особенно при длинном бедре. Главное, чтобы колени не заваливались внутрь.": {
    "en": "Knees track in line with your toes. Knees moving slightly past your toes is normal: it helps keep your torso more upright, especially with long thighs. The key is that your knees don't cave in.",
@@ -104,7 +104,7 @@
   },
   "Грудь раскрыта, спина нейтральная: без лишнего прогиба и без округления поясницы.": {
    "en": "Chest open, back neutral: no excessive arch and no rounding of the lower back.",
-   "de": "Brust offen, Rücken neutral: kein übermäßiges Hohlkreuz und kein Rundrücken im unteren Rücken.",
+   "de": "Brust offen, Rücken neutral: kein starkes Hohlkreuz, den unteren Rücken nicht runden.",
    "es": "Pecho abierto, espalda neutra: sin arquear de más y sin redondear la zona lumbar."
   },
   "Взгляд вперёд-вниз, на пол примерно в 1,5–2 метрах перед собой. Шея продолжает линию спины.": {
@@ -148,9 +148,9 @@
    "es": "Arriba, las rodillas quedan completamente extendidas. Volver a bajar durante la subida es un error."
   },
   "Не задерживай дыхание надолго: выдох на усилии, вдох на лёгкой фазе.": {
-   "en": "Don't hold your breath for long: exhale on the effort, inhale on the easy phase.",
+   "en": "Don't hold your breath long: exhale on effort, inhale on the easier part.",
    "de": "Halte die Luft nicht lange an: ausatmen bei der Anstrengung, einatmen in der leichten Phase.",
-   "es": "No aguantes la respiración mucho tiempo: espira en el esfuerzo, inspira en la fase fácil."
+   "es": "No aguantes mucho la respiración: espira al hacer fuerza e inspira en la fase más fácil."
   },
   "Выдох — когда проходишь самый трудный участок подъёма.": {
    "en": "Exhale as you pass the hardest part of the lift.",
@@ -158,9 +158,9 @@
    "es": "Espira cuando pases el tramo más difícil de la subida."
   },
   "Короткий вдох и задержка перед тяжёлым повтором делают корпус жёстче. Это приём для опытных: от него может закружиться голова, задержка должна быть короткой.": {
-   "en": "A short breath in and a hold before a heavy rep make your torso stiffer. This is a technique for experienced lifters: it can make you dizzy, so the hold must be short.",
+   "en": "A quick inhale and breath hold before a heavy rep help brace your torso. Only for experienced lifters: it can make you dizzy, so keep the hold brief.",
    "de": "Kurz einatmen und die Luft vor einer schweren Wiederholung anhalten macht den Rumpf steifer. Das ist eine Technik für Erfahrene: Dir kann davon schwindlig werden, das Anhalten muss kurz sein.",
-   "es": "Una inhalación corta y retener el aire antes de una repetición pesada hacen el tronco más rígido. Es una técnica para personas con experiencia: puede marearte, la retención debe ser corta."
+   "es": "Inspira y aguanta el aire un instante antes de una repetición con mucha carga para estabilizar el tronco. Solo si tienes experiencia: puede marearte, así que hazlo brevemente."
   },
   "При повышенном давлении или болезнях сердца задержка дыхания на тяжёлом весе опасна: давление резко растёт. Дыши ровно, можно считать вслух.": {
    "en": "If you have high blood pressure or heart disease, holding your breath under heavy load is dangerous: blood pressure rises sharply. Breathe evenly; you can count out loud.",
@@ -170,10 +170,10 @@
   "Таз поднимается заметно быстрее плеч: присед превращается в наклон и грузит поясницу.": {
    "en": "Hips rise noticeably faster than shoulders: the squat turns into a good morning and loads the lower back.",
    "de": "Die Hüfte steigt deutlich schneller als die Schultern: Die Kniebeuge wird zur Vorbeuge und belastet den unteren Rücken.",
-   "es": "La cadera sube bastante más rápido que los hombros: la sentadilla se convierte en una inclinación y carga la zona lumbar."
+   "es": "La cadera sube mucho más rápido que los hombros: acabas inclinándote y cargas la zona lumbar."
   },
   "Поясница подкручивается внизу. Часто это значит, что не хватает подвижности таза или стопы: не опускайся ниже точки, где спина ещё нейтральная.": {
-   "en": "Lower back tucks under at the bottom. This often means you lack hip or ankle mobility: don't go lower than the point where your back is still neutral.",
+   "en": "The lower back rounds at the bottom. This often means limited hip or ankle mobility: descend only as far as you can keep your back neutral.",
    "de": "Der untere Rücken rundet sich unten ein. Oft fehlt es an Beweglichkeit in Hüfte oder Sprunggelenk: Geh nicht tiefer als bis zu dem Punkt, an dem der Rücken noch neutral ist.",
    "es": "La zona lumbar se redondea abajo. A menudo indica falta de movilidad de cadera o tobillo: no bajes más allá del punto en que la espalda sigue neutra."
   },
@@ -205,7 +205,7 @@
   "Тяжёлый присед — в силовой раме с ограничителями или со страхующими. О сигналах договорись до подхода.": {
    "en": "Do heavy squats in a power rack with safety bars or with spotters. Agree on signals before the set.",
    "de": "Schwere Kniebeugen nur im Power Rack mit Sicherheitsablagen oder mit Sicherungspartnern. Sprich die Signale vor dem Satz ab.",
-   "es": "La sentadilla pesada, en jaula de potencia con barras de seguridad o con ayudantes. Acuerda las señales antes de la serie."
+   "es": "Haz las sentadillas pesadas en una jaula con barras de seguridad o con ayudantes. Acuerda las señales antes de la serie."
   },
   "Страховочные упоры выставь чуть ниже нижней точки приседа: при отказе штангу можно спокойно опустить на них, а не спасать спиной.": {
    "en": "Set the safety bars slightly below the bottom of your squat: if you fail, you can lower the bar onto them calmly instead of saving it with your back.",
@@ -225,21 +225,21 @@
   "Поднимай и опускай подконтрольно, без рывков: примерно 2 секунды вверх и 2 вниз.": {
    "en": "Lift and lower under control, no jerking: about 2 seconds up and 2 down.",
    "de": "Heb und senk kontrolliert, ohne Rucke: etwa 2 Sekunden hoch und 2 runter.",
-   "es": "Sube y baja de forma controlada, sin tirones: unos 2 segundos arriba y 2 abajo."
+   "es": "Sube y baja con control, sin tirones: unos 2 segundos al subir y 2 al bajar."
   },
   "Если движение вызывает боль — остановись. Тянущая усталость мышц — норма, боль в суставе или спине — нет.": {
-   "en": "If the movement causes pain, stop. A pulling muscle fatigue is normal; pain in a joint or your back is not.",
+   "en": "If a movement hurts, stop. Muscle fatigue is normal; joint or back pain isn't.",
    "de": "Wenn die Bewegung Schmerzen verursacht, hör auf. Ziehende Muskelermüdung ist normal, Schmerzen im Gelenk oder Rücken nicht.",
-   "es": "Si el movimiento te causa dolor, para. La fatiga muscular tirante es normal; el dolor en una articulación o en la espalda, no."
+   "es": "Si el movimiento duele, para. La fatiga muscular es normal; el dolor articular o de espalda, no."
   },
   "Если только начинаешь тренироваться или есть болезни сердца, давления, суставов — сначала посоветуйся с врачом.": {
    "en": "If you're just starting to train or have heart, blood pressure or joint problems, talk to a doctor first.",
    "de": "Wenn du gerade erst mit dem Training anfängst oder Herz-, Blutdruck- oder Gelenkerkrankungen hast, sprich zuerst mit einem Arzt.",
-   "es": "Si acabas de empezar a entrenar o tienes enfermedades del corazón, de la tensión o de las articulaciones, consulta primero con un médico."
+   "es": "Si empiezas a entrenar o tienes problemas de corazón, tensión arterial o articulaciones, consulta antes con un médico."
   },
   "Хват как при взятии на грудь или скрёстный: руки накрест, ладони прижимают гриф к плечам.": {
    "en": "Use a clean grip or a cross-arm grip: arms crossed, palms pressing the bar against your shoulders.",
-   "de": "Griff wie beim Umsetzen oder Kreuzgriff: Arme überkreuzt, die Handflächen drücken die Stange an die Schultern.",
+   "de": "Griff wie beim Umsetzen oder Arme überkreuzt: Die Handflächen drücken die Stange an die Schultern.",
    "es": "Agarre como en la cargada o agarre cruzado: brazos cruzados, las palmas presionan la barra contra los hombros."
   },
   "Гриф лежит на передней части плеч у шеи. Локти высоко и вперёд, плечи почти параллельны полу.": {
@@ -270,7 +270,7 @@
   "Вставай, толкая пол всей стопой, локти ведут вверх.": {
    "en": "Stand up by pushing the floor away with your whole foot, elbows leading upward.",
    "de": "Steh auf, indem du mit dem ganzen Fuß in den Boden drückst, die Ellbogen führen nach oben.",
-   "es": "Sube empujando el suelo con todo el pie, los codos guían hacia arriba."
+   "es": "Sube empujando el suelo con todo el pie y mantén los codos altos."
   },
   "Вверху колени и таз выпрямлены.": {
    "en": "At the top, your knees and hips are fully extended.",
@@ -300,7 +300,7 @@
   "Стопы на ширине таза, гриф над серединой стопы, примерно в 2–3 см от голеней.": {
    "en": "Feet hip-width apart, bar over mid-foot, about 2–3 cm from your shins.",
    "de": "Füße hüftbreit, Stange über der Fußmitte, etwa 2–3 cm von den Schienbeinen entfernt.",
-   "es": "Pies a la anchura de la cadera, barra sobre el medio del pie, a unos 2–3 cm de las espinillas."
+   "es": "Pies al ancho de caderas, barra sobre el centro del pie, a unos 2–3 cm de las espinillas."
   },
   "Хват чуть шире ног: сверху или разнохват (одна ладонь к себе, другая от себя).": {
    "en": "Grip slightly wider than your legs: overhand or mixed grip (one palm facing you, the other facing away).",
@@ -314,7 +314,7 @@
   },
   "Напряги корпус и выбери слабину грифа до отрыва от пола.": {
    "en": "Brace your core and take the slack out of the bar before it leaves the floor.",
-   "de": "Spann den Rumpf an und nimm das Spiel aus der Stange, bevor sie vom Boden abhebt.",
+   "de": "Spann den Rumpf an und bring die Stange auf Zug, bevor sie abhebt.",
    "es": "Activa el core y quita la holgura de la barra antes de despegarla del suelo."
   },
   "Подъём": {
@@ -335,7 +335,7 @@
   "Вверху подай таз вперёд и выпрямись.": {
    "en": "At the top, drive your hips forward and stand tall.",
    "de": "Oben die Hüfte nach vorn schieben und aufrichten.",
-   "es": "Arriba, lleva la cadera hacia delante y ponte erguido."
+   "es": "Arriba, lleva la cadera al frente y enderézate."
   },
   "Засчитывают, когда колени выпрямлены, а плечи отведены назад. Опускать гриф на подъёме и подпирать его бёдрами нельзя.": {
    "en": "The lift counts when your knees are straight and your shoulders are pulled back. Letting the bar drop during the lift or supporting it on your thighs is not allowed.",
@@ -454,7 +454,7 @@
   },
   "Возвращайся, подавая таз вперёд, гриф у ног.": {
    "en": "Come back up by driving your hips forward, bar close to your legs.",
-   "de": "Komm zurück, indem du die Hüfte nach vorne schiebst, Stange nah an den Beinen.",
+   "de": "Richte dich auf, Hüfte nach vorn. Stange nah an den Beinen.",
    "es": "Vuelve arriba llevando la cadera hacia delante, con la barra pegada a las piernas."
   },
   "Поясница округляется ради глубины.": {
@@ -559,12 +559,12 @@
   },
   "Жми до прямых рук, не отрывая затылок, плечи и ягодицы от скамьи.": {
    "en": "Press to straight arms without lifting your head, shoulders or glutes off the bench.",
-   "de": "Drücke bis zu gestreckten Armen, ohne Hinterkopf, Schultern oder Gesäß von der Bank zu lösen.",
+   "de": "Drück hoch, bis die Arme gestreckt sind. Kopf, Schultern und Gesäß bleiben auf der Bank.",
    "es": "Empuja hasta extender los brazos sin despegar la nuca, los hombros ni los glúteos del banco."
   },
   "Отбив грифа от груди.": {
    "en": "Bouncing the bar off your chest.",
-   "de": "Die Stange von der Brust abfedern lassen.",
+   "de": "Stange von der Brust abprallen lassen.",
    "es": "Rebotar la barra en el pecho."
   },
   "Таз или голова отрываются от скамьи.": {
@@ -620,7 +620,7 @@
   "Слишком крутой наклон: работу забирают плечи.": {
    "en": "Incline too steep: the shoulders take over the work.",
    "de": "Zu steile Neigung: Die Schultern übernehmen die Arbeit.",
-   "es": "Inclinación demasiado pronunciada: los hombros se llevan el trabajo."
+   "es": "Banco muy inclinado: trabajan más los hombros."
   },
   "Таз отрывается от скамьи.": {
    "en": "Hips lift off the bench.",
@@ -649,7 +649,7 @@
   },
   "Жми до прямых рук, сохраняя пять точек опоры.": {
    "en": "Press to straight arms, keeping all five points of contact.",
-   "de": "Drück bis zu gestreckten Armen und halte dabei alle fünf Kontaktpunkte.",
+   "de": "Drück bis zur Armstreckung. Halte alle fünf Kontaktpunkte.",
    "es": "Empuja hasta extender los brazos, manteniendo los cinco puntos de apoyo."
   },
   "Слишком узкий хват: запястья заламываются, гриф неустойчив.": {
@@ -685,7 +685,7 @@
   "Вверху руки прямые, гриф над серединой стопы.": {
    "en": "At the top, arms straight, bar over mid-foot.",
    "de": "Oben sind die Arme gestreckt, die Stange über der Fußmitte.",
-   "es": "Arriba, brazos rectos y la barra sobre el medio del pie."
+   "es": "Arriba, brazos rectos y barra sobre el centro del pie."
   },
   "Опускай к груди подконтрольно, тело устойчиво.": {
    "en": "Lower the bar to your chest under control, body stable.",
@@ -814,8 +814,8 @@
   },
   "Разгибай до прямых рук, локти смотрят вверх.": {
    "en": "Extend until your arms are straight, elbows pointing up.",
-   "de": "Strecke bis die Arme gerade sind, die Ellbogen zeigen nach oben.",
-   "es": "Extiende hasta tener los brazos rectos, con los codos apuntando hacia arriba."
+   "de": "Streck die Arme ganz. Die Ellbogen zeigen nach oben.",
+   "es": "Extiende los brazos del todo, con los codos apuntando hacia arriba."
   },
   "Локти расходятся в стороны.": {
    "en": "Elbows flaring out to the sides.",
@@ -830,7 +830,7 @@
   "Движение идёт из плеч, а не из локтей.": {
    "en": "The movement comes from the shoulders, not the elbows.",
    "de": "Die Bewegung kommt aus den Schultern statt aus den Ellbogen.",
-   "es": "El movimiento sale de los hombros y no de los codos."
+   "es": "El movimiento nace de los hombros, no de los codos."
   },
   "Встань в центр грифа, стопы на ширине таза или плеч.": {
    "en": "Stand in the center of the trap bar, feet hip- or shoulder-width apart.",
@@ -855,7 +855,7 @@
   "Вверху выпрямись без отклонения назад.": {
    "en": "At the top, stand tall without leaning back.",
    "de": "Richte dich oben auf, ohne dich nach hinten zu lehnen.",
-   "es": "Arriba, yérguete sin inclinarte hacia atrás."
+   "es": "Arriba, enderézate sin inclinarte atrás."
   },
   "Таз назад, колени по линии носков, гриф опускается ровно, без перекоса.": {
    "en": "Hips back, knees in line with your toes, lower the bar evenly without tilting.",
@@ -933,8 +933,8 @@
    "es": "Colócate de espaldas al banco, con la punta del pie trasero apoyada en el banco."
   },
   "Передняя нога впереди, вес на всей стопе, гантели в опущенных руках.": {
-   "en": "Front foot forward, weight on the whole foot, dumbbells in your hanging arms.",
-   "de": "Vorderes Bein nach vorn, Gewicht auf dem ganzen Fuß, Kurzhanteln in den hängenden Armen.",
+   "en": "Front foot forward, weight over the whole foot, dumbbells at your sides.",
+   "de": "Vorderer Fuß steht vorn, Gewicht auf dem ganzen Fuß, Kurzhanteln seitlich am Körper.",
    "es": "Pierna delantera adelantada, peso en todo el pie, mancuernas con los brazos estirados hacia abajo."
   },
   "Сгибай переднее колено и таз, вес над передней ногой, до параллели переднего бедра с полом.": {
@@ -949,7 +949,7 @@
   },
   "Вставай за счёт передней ноги. Все повторы на одну ногу, потом смена.": {
    "en": "Stand up by driving through your front leg. Do all reps on one leg, then switch.",
-   "de": "Steh aus dem vorderen Bein heraus auf. Alle Wiederholungen auf einem Bein, dann wechseln.",
+   "de": "Drück dich mit dem vorderen Bein hoch. Alle Wiederholungen pro Seite, dann wechseln.",
    "es": "Sube empujando con la pierna delantera. Haz todas las repeticiones con una pierna y luego cambia."
   },
   "Вес слишком большой для равновесия, сильный наклон вперёд.": {
@@ -965,11 +965,11 @@
   "Мелкая глубина, помощь руками для равновесия.": {
    "en": "Shallow depth, using your arms for balance.",
    "de": "Zu geringe Tiefe, Arme werden zum Ausbalancieren benutzt.",
-   "es": "Poca profundidad, ayudarte con los brazos para mantener el equilibrio."
+   "es": "Bajar poco y usar los brazos para mantener el equilibrio."
   },
   "Упражнение среднего и высокого уровня: сначала освой его без гантелей.": {
    "en": "Intermediate to advanced exercise: master it without dumbbells first.",
-   "de": "Übung für Fortgeschrittene und Erfahrene: Lerne sie zuerst ohne Kurzhanteln.",
+   "de": "Mittlerer bis hoher Schwierigkeitsgrad: Üb zuerst ohne Kurzhanteln.",
    "es": "Ejercicio de nivel intermedio y avanzado: domínalo primero sin mancuernas."
   },
   "Если теряешь равновесие, отпусти гантели вниз вдоль тела, а не за спину.": {
@@ -1019,13 +1019,13 @@
   },
   "Встань лицом к устойчивой платформе высотой примерно до середины голени или колена, гантели в опущенных руках.": {
    "en": "Stand facing a stable platform about mid-shin to knee height, dumbbells in your hands with arms hanging down.",
-   "de": "Stell dich vor eine stabile Plattform, etwa bis zur Mitte des Schienbeins oder bis Kniehöhe, die Kurzhanteln in den hängenden Händen.",
-   "es": "Colócate frente a una plataforma estable de una altura aproximada entre media espinilla y la rodilla, con las mancuernas en los brazos extendidos hacia abajo."
+   "de": "Stell dich vor eine stabile Plattform zwischen Schienbeinmitte und Kniehöhe. Halt die Hanteln seitlich.",
+   "es": "Ponte frente a una plataforma estable, entre media espinilla y la rodilla. Sujeta las mancuernas a los lados."
   },
   "Поставь на платформу всю стопу рабочей ноги, пятка не свисает.": {
    "en": "Place the whole foot of your working leg on the platform; don't let your heel hang off.",
-   "de": "Setz den ganzen Fuß des Arbeitsbeins auf die Plattform, die Ferse hängt nicht über.",
-   "es": "Apoya todo el pie de la pierna de trabajo en la plataforma; el talón no debe quedar colgando."
+   "de": "Setz den ganzen Fuß auf die Plattform. Die Ferse darf nicht überstehen.",
+   "es": "Apoya todo el pie con el que vas a subir. No dejes el talón fuera."
   },
   "Поднимайся за счёт ноги на платформе, задней ногой не отталкивайся.": {
    "en": "Drive up with the leg on the platform; don't push off with your back leg.",
@@ -1045,7 +1045,7 @@
   "Опускайся подконтрольно, первой ставь на пол заднюю ногу.": {
    "en": "Lower yourself under control; put your back leg on the floor first.",
    "de": "Senk dich kontrolliert ab und setz zuerst das hintere Bein auf den Boden.",
-   "es": "Baja de forma controlada; apoya primero en el suelo la pierna de atrás."
+   "es": "Baja con control y apoya primero el pie de atrás."
   },
   "Пятка свисает с платформы.": {
    "en": "Heel hanging off the platform.",
@@ -1084,7 +1084,7 @@
   },
   "Возвращайся, подавая таз вперёд.": {
    "en": "Come back up by driving your hips forward.",
-   "de": "Komm zurück nach oben, indem du die Hüfte nach vorne schiebst.",
+   "de": "Richte dich auf, indem du die Hüfte nach vorn schiebst.",
    "es": "Vuelve arriba llevando la cadera hacia delante."
   },
   "Поясница округляется.": {
@@ -1125,7 +1125,7 @@
   "Гантели падают в стороны внизу.": {
    "en": "Dumbbells drift out to the sides at the bottom.",
    "de": "Die Kurzhanteln fallen unten nach außen weg.",
-   "es": "Las mancuernas se caen hacia los lados abajo."
+   "es": "Las mancuernas se van a los lados al bajar."
   },
   "Запястья заламываются назад.": {
    "en": "Wrists bend backward.",
@@ -1159,8 +1159,8 @@
   },
   "Страхующий стоит у изголовья и держит руки у запястий жимущего, повторяя путь гантелей.": {
    "en": "The spotter stands at the head of the bench and keeps their hands near the lifter's wrists, following the path of the dumbbells.",
-   "de": "Der Sicherungspartner steht am Kopfende der Bank und hält die Hände an den Handgelenken des Drückenden, wobei er der Bahn der Kurzhanteln folgt.",
-   "es": "El compañero que asiste se coloca en la cabecera del banco y mantiene las manos junto a las muñecas de quien empuja, siguiendo el recorrido de las mancuernas."
+   "de": "Der Sicherungspartner steht am Kopfende der Bank und folgt den Hanteln mit den Händen nah an deinen Handgelenken.",
+   "es": "Quien te ayuda se coloca en la cabecera del banco y sigue las mancuernas con las manos cerca de tus muñecas."
   },
   "Сидя на скамье со спинкой, ноги на полу.": {
    "en": "Sit on a bench with a backrest, feet on the floor.",
@@ -1219,7 +1219,7 @@
   },
   "Тяни гантель к поясу, локоть идёт вдоль корпуса.": {
    "en": "Pull the dumbbell toward your waist, elbow travels close along your torso.",
-   "de": "Zieh die Kurzhantel zur Taille, der Ellbogen führt dicht am Oberkörper entlang.",
+   "de": "Zieh die Kurzhantel zur Taille und führ den Ellbogen eng am Körper nach hinten.",
    "es": "Tira de la mancuerna hacia la cintura, con el codo pegado al tronco."
   },
   "Опускай до прямой руки.": {
@@ -1238,9 +1238,9 @@
    "es": "El hombro sube hacia la oreja."
   },
   "Ляг грудью на наклонную скамью, стопы на полу, гантели в опущенных руках.": {
-   "en": "Lie chest-down on an incline bench, feet on the floor, dumbbells in your hanging arms.",
-   "de": "Leg dich mit der Brust auf eine Schrägbank, Füße auf dem Boden, Kurzhanteln in den hängenden Armen.",
-   "es": "Túmbate boca abajo con el pecho sobre un banco inclinado, pies en el suelo y mancuernas en los brazos extendidos hacia abajo."
+   "en": "Lie face down on an incline bench, feet planted, dumbbells hanging at arm's length.",
+   "de": "Leg dich bäuchlings auf die Schrägbank. Füße am Boden, Kurzhanteln hängen herab.",
+   "es": "Túmbate boca abajo en un banco inclinado, pies en el suelo y mancuernas colgando."
   },
   "Тяни гантели к поясу, сводя лопатки.": {
    "en": "Pull the dumbbells toward your waist, squeezing your shoulder blades together.",
@@ -1350,7 +1350,7 @@
   "Сгибай руки к верху груди, локти не отходят от тела.": {
    "en": "Curl toward your upper chest; keep your elbows against your body.",
    "de": "Beuge die Arme Richtung obere Brust, die Ellbogen bleiben am Körper.",
-   "es": "Flexiona los brazos hacia la parte alta del pecho, sin separar los codos del cuerpo."
+   "es": "Lleva el peso hacia la parte alta del pecho sin separar los codos del cuerpo."
   },
   "Опускай медленно до прямых рук.": {
    "en": "Lower slowly until your arms are straight.",
@@ -1383,9 +1383,9 @@
    "es": "Baja la mancuerna por detrás de la cabeza doblando solo los codos; no subas los hombros hacia las orejas."
   },
   "Разгибай руки до прямых.": {
-   "en": "Extend your arms until they're straight.",
-   "de": "Strecke die Arme, bis sie gerade sind.",
-   "es": "Extiende los brazos hasta dejarlos rectos."
+   "en": "Straighten your arms.",
+   "de": "Streck die Arme ganz.",
+   "es": "Extiende los brazos del todo."
   },
   "Держи гантель плотно за диск: она проходит над головой.": {
    "en": "Grip the dumbbell firmly by the plate: it passes over your head.",
@@ -1439,17 +1439,17 @@
   },
   "Сгибай колени и таз, грудь вверх, гиря у груди.": {
    "en": "Bend your knees and hips, chest up, kettlebell at your chest.",
-   "de": "Beuge Knie und Hüfte, Brust raus, Kettlebell vor der Brust.",
+   "de": "Beug Knie und Hüfte, Brust hoch, Kettlebell vor der Brust.",
    "es": "Flexiona rodillas y cadera, pecho arriba, kettlebell pegada al pecho."
   },
   "Глубина — до параллели или ниже, если позволяет подвижность.": {
    "en": "Depth: to parallel or below if your mobility allows.",
    "de": "Tiefe: bis zur Parallele oder tiefer, wenn deine Beweglichkeit es zulässt.",
-   "es": "Profundidad: hasta la paralela o más abajo si tu movilidad lo permite."
+   "es": "Muslos en horizontal o más abajo si tu movilidad lo permite."
   },
   "Вставай всей стопой, гиря не отходит от груди.": {
    "en": "Stand up through your whole foot, keep the kettlebell against your chest.",
-   "de": "Steh über den ganzen Fuß auf, die Kettlebell bleibt an der Brust.",
+   "de": "Drück dich über den ganzen Fuß hoch, Kettlebell an der Brust.",
    "es": "Levántate apoyando todo el pie, la kettlebell no se separa del pecho."
   },
   "Наклон вперёд, гиря уходит от тела.": {
@@ -1528,9 +1528,9 @@
    "es": "Pies a la anchura de la cadera, kettlebell entre los pies."
   },
   "Наклон от таза, спина прямая, руки прямые на рукояти.": {
-   "en": "Hinge at the hips, back straight, arms straight on the handle.",
-   "de": "Aus der Hüfte nach vorn beugen, Rücken gerade, Arme gestreckt am Griff.",
-   "es": "Inclínate desde la cadera, espalda recta, brazos estirados en el asa."
+   "en": "Hinge at the hips, back straight. Grip with straight arms.",
+   "de": "Hüfte beugen, Rücken gerade, mit gestreckten Armen greifen.",
+   "es": "Cadera atrás, espalda recta, sujeta el asa con los brazos rectos."
   },
   "Вставай, разгибая колени и таз одновременно, гиря идёт по прямой.": {
    "en": "Stand up, extending your knees and hips at the same time; the kettlebell travels in a straight line.",
@@ -1550,11 +1550,11 @@
   "Колени чуть согнуты, наклон от таза почти параллельно полу, спина прямая.": {
    "en": "Knees slightly bent, hinge at the hips until your torso is almost parallel to the floor, back straight.",
    "de": "Knie leicht gebeugt, aus der Hüfte nach vorne beugen, bis der Oberkörper fast parallel zum Boden ist, Rücken gerade.",
-   "es": "Rodillas ligeramente flexionadas, inclínate desde la cadera hasta quedar casi paralelo al suelo, espalda recta."
+   "es": "Flexiona algo las rodillas e inclínate desde la cadera, espalda recta y tronco casi paralelo al suelo."
   },
   "Гантели в прямых руках, ладони друг к другу.": {
    "en": "Hold the dumbbells with straight arms, palms facing each other.",
-   "de": "Kurzhanteln in gestreckten Armen, Handflächen zeigen zueinander.",
+   "de": "Hanteln mit gestreckten Armen halten, Handflächen zueinander.",
    "es": "Mancuernas con los brazos estirados, palmas enfrentadas."
   },
   "Тяни обе гантели к поясу, локти назад вдоль корпуса.": {
@@ -1568,7 +1568,7 @@
    "es": "Baja hasta estirar los brazos, con el tronco inmóvil."
   },
   "Ляг грудью на наклонную скамью, стопы на полу, гантели под плечами, ладони друг к другу.": {
-   "en": "Lie chest-down on an incline bench, feet on the floor, dumbbells under your shoulders, palms facing each other.",
+   "en": "Lie face down on an incline bench, feet on the floor, dumbbells below your shoulders, palms facing each other.",
    "de": "Leg dich mit der Brust auf eine Schrägbank, Füße auf dem Boden, Kurzhanteln unter den Schultern, Handflächen zueinander.",
    "es": "Túmbate boca abajo en un banco inclinado con el pecho apoyado, pies en el suelo, mancuernas bajo los hombros, palmas enfrentadas."
   },
@@ -1595,7 +1595,7 @@
   "Сними платформу со стопоров и выжимай, разгибая ноги и толкая всей стопой.": {
    "en": "Release the platform from the safety stops and press, straightening your legs and pushing through your whole foot.",
    "de": "Löse die Plattform aus den Sicherungen und drück sie weg, indem du die Beine streckst und mit dem ganzen Fuß drückst.",
-   "es": "Quita los topes de seguridad de la plataforma y empuja extendiendo las piernas y apoyando todo el pie."
+   "es": "Desbloquea la plataforma y empuja con todo el pie mientras extiendes las piernas."
   },
   "Вверху колени не выпрямляй до щелчка.": {
    "en": "At the top, don't straighten your knees until they lock.",
@@ -1625,7 +1625,7 @@
   "После подхода верни стопоры платформы на место, только потом убирай ноги.": {
    "en": "After the set, put the platform safety stops back in place, and only then take your feet off.",
    "de": "Nach dem Satz die Sicherungen der Plattform wieder einlegen, erst dann die Füße abnehmen.",
-   "es": "Después de la serie, vuelve a colocar los topes de seguridad de la plataforma y solo entonces quita los pies."
+   "es": "Al terminar la serie, vuelve a bloquear la plataforma antes de retirar los pies."
   },
   "Перед подходом настрой тренажёр под себя: сиденье, спинку, валики и стопор амплитуды. Ось вращения рычага — напротив работающего сустава.": {
    "en": "Before your set, adjust the machine to your body: seat, back pad, roller pads and range-of-motion stop. The lever's pivot point should line up with the working joint.",
@@ -1633,9 +1633,9 @@
    "es": "Antes de la serie, ajusta la máquina a tu cuerpo: asiento, respaldo, rodillos y tope de recorrido. El eje de giro de la palanca debe quedar alineado con la articulación que trabaja."
   },
   "Штифт веса вставлен до конца. Не отпускай рукояти резко: грузы не должны падать с ударом.": {
-   "en": "The weight pin is fully inserted. Don't let go of the handles abruptly: the weights shouldn't slam down.",
+   "en": "Insert the selector pin fully. Don't release the handles abruptly or let the weights slam down.",
    "de": "Der Gewichtsstift steckt ganz drin. Lass die Griffe nicht abrupt los: Die Gewichte dürfen nicht krachend herunterfallen.",
-   "es": "El pasador de peso debe estar metido hasta el fondo. No sueltes los agarres de golpe: el peso no debe caer con un impacto."
+   "es": "Inserta el pasador hasta el fondo. No sueltes los agarres de golpe ni dejes caer las placas."
   },
   "Спина и плечи плотно под подушками, стопы на платформе на ширине плеч, носки чуть наружу.": {
    "en": "Back and shoulders pressed firmly against the pads, feet on the platform shoulder-width apart, toes turned slightly out.",
@@ -1644,8 +1644,8 @@
   },
   "Сними стопоры и опускайся, колени идут по носкам, спина прижата.": {
    "en": "Release the safety stops and lower yourself, knees tracking over your toes, back pressed against the pad.",
-   "de": "Löse die Sicherungen und geh nach unten, Knie in Richtung der Fußspitzen, Rücken bleibt angedrückt.",
-   "es": "Quita los topes de seguridad y baja; las rodillas siguen la línea de las puntas de los pies y la espalda pegada al respaldo."
+   "de": "Löse die Sicherung und geh runter. Knie in Richtung der Fußspitzen, Rücken am Polster.",
+   "es": "Desbloquea la máquina y baja. Rodillas en línea con las puntas y espalda pegada al respaldo."
   },
   "Вставай, толкая платформу всей стопой, колени не выпрямляй до упора.": {
    "en": "Stand up by pushing the platform with your whole foot; don't lock out your knees.",
@@ -1664,8 +1664,8 @@
   },
   "После подхода закрой стопоры.": {
    "en": "After the set, engage the safety stops.",
-   "de": "Schließe nach dem Satz die Sicherungen.",
-   "es": "Al terminar la serie, cierra los topes de seguridad."
+   "de": "Raste nach dem Satz die Sicherung ein.",
+   "es": "Bloquea la máquina al terminar la serie."
   },
   "Гриф на верхней части спины, стопы чуть впереди линии грифа, на ширине плеч.": {
    "en": "Bar on your upper back, feet slightly in front of the bar line, shoulder-width apart.",
@@ -1709,8 +1709,8 @@
   },
   "Выжимай до прямых рук и вешай гриф на крюки поворотом кистей.": {
    "en": "Press until your arms are straight and hook the bar back on by rotating your wrists.",
-   "de": "Drück bis zu gestreckten Armen und häng die Stange durch Drehen der Handgelenke wieder in die Haken.",
-   "es": "Empuja hasta estirar los brazos y engancha la barra en los ganchos girando las muñecas."
+   "de": "Drück hoch, bis die Arme gestreckt sind. Dreh die Handgelenke, um die Stange wieder einzuhaken.",
+   "es": "Empuja hasta extender los brazos y vuelve a enganchar la barra girando las muñecas."
   },
   "Скамья стоит не там: гриф идёт к шее или животу.": {
    "en": "Bench in the wrong spot: the bar travels toward your neck or belly.",
@@ -1719,7 +1719,7 @@
   },
   "Отбив от груди.": {
    "en": "Bouncing the bar off your chest.",
-   "de": "Stange von der Brust abfedern lassen.",
+   "de": "Stange an der Brust abprallen lassen.",
    "es": "Rebotar la barra en el pecho."
   },
   "Спина прижата к спинке, колено напротив оси тренажёра.": {
@@ -1784,7 +1784,7 @@
   },
   "Возвращай подконтрольно, не выпрямляя ноги до упора.": {
    "en": "Return under control without fully straightening your legs.",
-   "de": "Führe kontrolliert zurück, ohne die Beine ganz durchzustrecken.",
+   "de": "Geh kontrolliert zurück, ohne die Beine ganz zu strecken.",
    "es": "Vuelve de forma controlada, sin estirar del todo las piernas."
   },
   "Слишком большой вес и рывки.": {
@@ -1843,8 +1843,8 @@
    "es": "Ajusta la apertura inicial para que el peso quede ligeramente en tensión."
   },
   "Разведение": {
-   "en": "Pull apart",
-   "de": "Auseinanderziehen",
+   "en": "Open",
+   "de": "Öffnen",
    "es": "Apertura"
   },
   "Разводи колени в стороны до удобного предела.": {
@@ -1890,7 +1890,7 @@
   "Слишком широкий старт: тянет пах.": {
    "en": "Starting too wide: strains the groin.",
    "de": "Zu weite Startposition: zieht in der Leiste.",
-   "es": "Apertura inicial demasiado amplia: tira de la ingle."
+   "es": "Apertura inicial excesiva: tensión en la ingle."
   },
   "Рывки.": {
    "en": "Jerking.",
@@ -1900,7 +1900,7 @@
   "Плечи под подушками, носки на краю платформы, пятки свободно ниже.": {
    "en": "Shoulders under the pads, balls of your feet on the edge of the platform, heels hanging free below.",
    "de": "Schultern unter den Polstern, Fußballen auf der Kante der Plattform, Fersen hängen frei darunter.",
-   "es": "Hombros bajo las almohadillas, puntas de los pies en el borde de la plataforma, talones libres por debajo."
+   "es": "Hombros bajo las almohadillas, antepiés en el borde de la plataforma y talones al aire."
   },
   "Поднимайся на носки как можно выше, колени прямые без замка.": {
    "en": "Rise onto your toes as high as you can, knees straight but not locked.",
@@ -1925,7 +1925,7 @@
   "Сидя, подушка на бёдрах у колен, носки на краю платформы.": {
    "en": "Sit with the pad on your thighs just above the knees and the balls of your feet on the edge of the platform.",
    "de": "Setz dich hin, das Polster liegt auf den Oberschenkeln nahe den Knien, die Fußballen stehen auf der Kante der Plattform.",
-   "es": "Siéntate con el cojín sobre los muslos, cerca de las rodillas, y las puntas de los pies en el borde de la plataforma."
+   "es": "Siéntate con la almohadilla sobre los muslos, cerca de las rodillas, y el antepié en el borde de la plataforma."
   },
   "Поднимай пятки как можно выше.": {
    "en": "Raise your heels as high as possible.",
@@ -1940,7 +1940,7 @@
   "Сними стопор только когда стопы стоят на платформе.": {
    "en": "Release the stop lever only when your feet are on the platform.",
    "de": "Löse die Sperre erst, wenn deine Füße auf der Plattform stehen.",
-   "es": "Quita el tope solo cuando tengas los pies apoyados en la plataforma."
+   "es": "Libera el seguro solo con los pies apoyados en la plataforma."
   },
   "Спина плотно к спинке, стопы на полу.": {
    "en": "Back pressed firmly against the backrest, feet on the floor.",
@@ -1965,16 +1965,16 @@
   "Возвращай подконтрольно, не давая грузам лечь.": {
    "en": "Return under control, without letting the weights touch down.",
    "de": "Führ kontrolliert zurück, ohne die Gewichte aufsetzen zu lassen.",
-   "es": "Vuelve de forma controlada, sin dejar que las placas se apoyen."
+   "es": "Vuelve con control sin dejar que las placas se posen del todo."
   },
   "Слишком большой вес и инерция.": {
    "en": "Too much weight and using momentum.",
    "de": "Zu viel Gewicht und Schwung.",
-   "es": "Demasiado peso e inercia."
+   "es": "Exceso de peso e impulso."
   },
   "Локти слишком широко или слишком узко.": {
    "en": "Elbows too wide or too narrow.",
-   "de": "Ellbogen zu weit oder zu eng.",
+   "de": "Ellbogen zu weit außen/innen.",
    "es": "Codos demasiado abiertos o demasiado cerrados."
   },
   "Неполная амплитуда, замок в локтях.": {
@@ -2025,7 +2025,7 @@
   "Сидя грудью к подушке, рукояти на уровне плеч, руки почти прямые.": {
    "en": "Sit with your chest against the pad, handles at shoulder height, arms almost straight.",
    "de": "Setz dich mit der Brust an das Polster, Griffe auf Schulterhöhe, Arme fast gestreckt.",
-   "es": "Siéntate con el pecho contra el respaldo, agarres a la altura de los hombros, brazos casi rectos."
+   "es": "Siéntate con el pecho contra el apoyo, agarres a la altura de los hombros y brazos casi rectos."
   },
   "Разводи руки назад до линии плеч, сводя лопатки.": {
    "en": "Bring your arms back to shoulder line, squeezing your shoulder blades together.",
@@ -2040,12 +2040,12 @@
   "Грудь отрывается от подушки.": {
    "en": "Chest comes off the pad.",
    "de": "Brust löst sich vom Polster.",
-   "es": "El pecho se separa del respaldo."
+   "es": "El pecho se separa del apoyo."
   },
   "Грудь у подушки, рукояти на расстоянии вытянутых рук, стопы упираются.": {
    "en": "Chest against the pad, handles at arm's length, feet braced.",
    "de": "Brust am Polster, Griffe auf Armlänge, Füße fest abgestützt.",
-   "es": "Pecho contra la almohadilla, agarres a la distancia de los brazos extendidos, pies bien apoyados."
+   "es": "Pecho contra la almohadilla, agarres al alcance de los brazos extendidos, pies bien apoyados."
   },
   "Тяни рукояти к поясу, сводя лопатки, локти назад.": {
    "en": "Pull the handles toward your waist, squeezing your shoulder blades together, elbows back.",
@@ -2053,9 +2053,9 @@
    "es": "Tira de los agarres hacia la cintura juntando las escápulas, codos hacia atrás."
   },
   "Отпускай до прямых рук, плечи тянутся вперёд.": {
-   "en": "Let the handles go forward until your arms are straight, shoulders reaching forward.",
+   "en": "Let the handles move forward, extending your arms and reaching with your shoulders.",
    "de": "Lass die Griffe nach vorn, bis die Arme gestreckt sind, die Schultern gehen nach vorn.",
-   "es": "Deja ir los agarres hasta tener los brazos rectos, los hombros se estiran hacia delante."
+   "es": "Deja que los agarres avancen hasta extender los brazos. Los hombros van hacia delante."
   },
   "Грудь отрывается от подушки, раскачка.": {
    "en": "Chest coming off the pad, swinging.",
@@ -2064,13 +2064,13 @@
   },
   "Выбери вес помощи: чем больше вес, тем легче. Встань коленями или стопами на платформу, хват сверху чуть шире плеч.": {
    "en": "Choose the assist weight: the more weight, the easier it is. Kneel or stand on the platform, overhand grip slightly wider than shoulder-width.",
-   "de": "Wähle das Unterstützungsgewicht: Je mehr Gewicht, desto leichter. Knie oder stell dich auf die Plattform, Obergriff etwas breiter als schulterbreit.",
+   "de": "Wähl das Gegengewicht: Je mehr, desto leichter. Knie oder stell dich auf die Plattform. Obergriff etwas weiter als schulterbreit.",
    "es": "Elige el peso de asistencia: cuanto más peso, más fácil. Apoya las rodillas o los pies en la plataforma, agarre prono algo más ancho que los hombros."
   },
   "Подтягивайся, пока подбородок не окажется над рукоятями, лопатки опускаются вниз.": {
    "en": "Pull yourself up until your chin is above the handles, shoulder blades moving down.",
    "de": "Zieh dich hoch, bis dein Kinn über den Griffen ist, die Schulterblätter gehen nach unten.",
-   "es": "Tira hasta que la barbilla quede por encima de las asas; las escápulas bajan."
+   "es": "Sube hasta que la barbilla quede por encima de las asas; baja las escápulas."
   },
   "Опускайся до почти прямых рук подконтрольно.": {
    "en": "Lower yourself under control until your arms are almost straight.",
@@ -2114,7 +2114,7 @@
   },
   "Сядь, ноги под валиками, руки на рукоятях или подушки на груди.": {
    "en": "Sit down, feet under the rollers, hands on the handles or the pads against your chest.",
-   "de": "Setz dich, Füße unter die Rollen, Hände an die Griffe oder die Polster an die Brust.",
+   "de": "Setz dich, Füße unter die Rollen. Hände an die Griffe oder Polster vor die Brust.",
    "es": "Siéntate, pies bajo los rodillos, manos en las empuñaduras o los cojines contra el pecho."
   },
   "Скручивание": {
@@ -2139,7 +2139,7 @@
   },
   "Сидя, подушка на бёдрах у колен, носки на краю платформы. Блины надевай симметрично.": {
    "en": "Sit with the pad on your thighs just above the knees and the balls of your feet on the edge of the platform. Load the plates evenly on both sides.",
-   "de": "Setz dich hin, das Polster liegt auf den Oberschenkeln knapp über den Knien, die Fußballen stehen auf der Kante der Plattform. Belade die Scheiben auf beiden Seiten gleichmäßig.",
+   "de": "Setz dich hin: Polster knapp über den Knien, Fußballen auf der Plattformkante. Leg auf beiden Seiten das gleiche Gewicht auf.",
    "es": "Siéntate con el rodillo sobre los muslos, junto a las rodillas, y la parte delantera de los pies en el borde de la plataforma. Coloca los discos de forma simétrica."
   },
   "Пружинящие повторы.": {
@@ -2150,12 +2150,12 @@
   "Сними стопор только когда стопы стоят на платформе, в конце верни его.": {
    "en": "Release the safety stop only once your feet are on the platform, and put it back at the end.",
    "de": "Löse die Sicherheitssperre erst, wenn deine Füße auf der Plattform stehen, und setze sie am Ende wieder ein.",
-   "es": "Quita el tope de seguridad solo cuando tengas los pies en la plataforma y vuelve a ponerlo al terminar."
+   "es": "Desbloquea la máquina solo con los pies apoyados en la plataforma. Vuelve a bloquearla al terminar."
   },
   "Грудь у подушки, сиденье настроено так, что рукояти на уровне середины груди.": {
    "en": "Chest against the pad, seat adjusted so the handles are at mid-chest level.",
    "de": "Brust am Polster, Sitz so eingestellt, dass die Griffe auf Höhe der Brustmitte sind.",
-   "es": "Pecho apoyado en el respaldo, asiento ajustado para que los agarres queden a la altura de la mitad del pecho."
+   "es": "Pecho contra el apoyo. Ajusta el asiento para que los agarres queden a media altura del pecho."
   },
   "Тяни рукояти к поясу одновременно или по очереди, сводя лопатки.": {
    "en": "Pull the handles toward your waist, both at once or alternating, squeezing your shoulder blades together.",
@@ -2174,7 +2174,7 @@
   },
   "Блины на рычагах надевай одинаково с обеих сторон.": {
    "en": "Load the same plates on both levers.",
-   "de": "Belade beide Hebel mit gleich vielen Scheiben.",
+   "de": "Belade beide Hebel mit den gleichen Scheiben.",
    "es": "Pon los mismos discos en ambas palancas."
   },
   "Сядь, бёдра плотно под валиками, стопы на полу.": {
@@ -2194,7 +2194,7 @@
   },
   "Отпускай рукоять вверх до прямых рук подконтрольно.": {
    "en": "Let the bar rise under control until your arms are straight.",
-   "de": "Lass die Stange kontrolliert nach oben, bis deine Arme gestreckt sind.",
+   "de": "Führ die Stange kontrolliert nach oben, bis deine Arme gestreckt sind.",
    "es": "Deja subir la barra de forma controlada hasta tener los brazos rectos."
   },
   "Тяга за голову.": {
@@ -2215,7 +2215,7 @@
   "Перед подходом проверь крепление рукояти карабином и высоту блока. Штифт веса вставлен до конца, грузы не бросай.": {
    "en": "Before the set, check that the handle is secured with the carabiner and check the pulley height. Make sure the weight pin is fully inserted, and don't drop the weights.",
    "de": "Prüfe vor dem Satz, ob der Griff mit dem Karabiner gesichert ist, und kontrolliere die Höhe der Rolle. Der Gewichtsstift muss ganz eingesteckt sein, lass die Gewichte nicht fallen.",
-   "es": "Antes de la serie, comprueba que el agarre está sujeto con el mosquetón y la altura de la polea. El pasador del peso debe estar metido hasta el fondo; no dejes caer las placas."
+   "es": "Antes de la serie, comprueba el mosquetón del agarre y la altura de la polea. Inserta el pasador hasta el fondo. No dejes caer las placas."
   },
   "Сядь, стопы на упорах, колени чуть согнуты.": {
    "en": "Sit down, feet on the footrests, knees slightly bent.",
@@ -2234,8 +2234,8 @@
   },
   "Отпускай до прямых рук, корпус остаётся вертикальным.": {
    "en": "Let the handle go forward until your arms are straight; your torso stays upright.",
-   "de": "Lass den Griff nach vorn, bis die Arme gestreckt sind; der Oberkörper bleibt aufrecht.",
-   "es": "Suelta hasta tener los brazos rectos; el torso se mantiene vertical."
+   "de": "Führ den Griff nach vorn, bis die Arme gestreckt sind. Der Oberkörper bleibt aufrecht.",
+   "es": "Deja avanzar el agarre hasta extender los brazos. Tronco vertical."
   },
   "Раскачка корпусом вперёд-назад.": {
    "en": "Rocking your torso back and forth.",
@@ -2245,7 +2245,7 @@
   "Спина округляется в передней точке.": {
    "en": "Back rounds at the front position.",
    "de": "Rücken wird in der vorderen Position rund.",
-   "es": "La espalda se redondea en la posición delantera."
+   "es": "La espalda se redondea con los brazos delante."
   },
   "Блоки примерно на высоте плеч. Встань посередине, стопы на ширине таза, колени чуть согнуты.": {
    "en": "Set the pulleys at about shoulder height. Stand in the middle, feet hip-width apart, knees slightly bent.",
@@ -2300,17 +2300,17 @@
   "Опускай рукоять дугой к бёдрам, руки почти прямые.": {
    "en": "Bring the handle down in an arc to your thighs, arms almost straight.",
    "de": "Führe den Griff in einem Bogen zu den Oberschenkeln, Arme fast gestreckt.",
-   "es": "Baja el maneral en arco hacia los muslos, brazos casi rectos."
+   "es": "Baja el agarre en arco a los muslos, brazos casi estirados."
   },
   "Поднимай рукоять до уровня головы подконтрольно.": {
    "en": "Raise the handle to head height under control.",
    "de": "Führe den Griff kontrolliert bis auf Kopfhöhe zurück.",
-   "es": "Sube el maneral hasta la altura de la cabeza de forma controlada."
+   "es": "Sube el agarre con control hasta la altura de la cabeza."
   },
   "Руки сгибаются: получается тяга, а не опускание дугой.": {
    "en": "Arms bend: it turns into a row instead of an arc-shaped pulldown.",
-   "de": "Arme werden gebeugt: Es wird ein Zug statt einer bogenförmigen Abwärtsbewegung.",
-   "es": "Los brazos se flexionan: se convierte en un remo en vez de un descenso en arco."
+   "de": "Arme beugen: Aus dem Bogen nach unten wird eine Ruderbewegung.",
+   "es": "Flexionar los brazos: se convierte en un remo en vez de bajar en arco."
   },
   "Корпус раскачивается.": {
    "en": "Torso swinging.",
@@ -2334,7 +2334,7 @@
   },
   "Подконтрольно выпрямляй руки, сохраняя напряжение в задней части плеч и верхе спины.": {
    "en": "Straighten your arms under control, keeping tension in your rear delts and upper back.",
-   "de": "Streck die Arme kontrolliert, halte dabei die Spannung in den hinteren Schultern und im oberen Rücken.",
+   "de": "Streck die Arme kontrolliert. Hintere Schultermuskeln und oberer Rücken bleiben angespannt.",
    "es": "Extiende los brazos de forma controlada, manteniendo la tensión en el deltoides posterior y la parte alta de la espalda."
   },
   "Вес слишком большой, страдает техника или амплитуда.": {
@@ -2355,12 +2355,12 @@
   "Бери вес, с которым движение идёт подконтрольно и без инерции.": {
    "en": "Pick a weight you can move under control without momentum.",
    "de": "Wähle ein Gewicht, mit dem die Bewegung kontrolliert und ohne Schwung abläuft.",
-   "es": "Elige un peso con el que el movimiento sea controlado y sin inercia."
+   "es": "Elige un peso que puedas mover con control y sin impulso."
   },
   "Встань лицом к верхнему блоку, хват сверху за рукоять или канат.": {
    "en": "Stand facing the high pulley and take an overhand grip on the handle or rope.",
    "de": "Stell dich mit dem Gesicht zum oberen Kabelzug und greif den Griff oder das Seil im Obergriff.",
-   "es": "Colócate de cara a la polea alta y agarra la barra o la cuerda con agarre prono."
+   "es": "Ponte frente a la polea alta y sujeta el agarre o la cuerda en pronación."
   },
   "Локти прижаты к бокам, предплечья примерно параллельны полу.": {
    "en": "Elbows pinned to your sides, forearms roughly parallel to the floor.",
@@ -2368,14 +2368,14 @@
    "es": "Codos pegados a los costados, antebrazos más o menos paralelos al suelo."
   },
   "Разгибай руки вниз до прямых, локти остаются у корпуса.": {
-   "en": "Push your arms down until they're straight; elbows stay at your sides.",
+   "en": "Push down to straighten your arms. Keep your elbows at your sides.",
    "de": "Streck die Arme nach unten, bis sie gerade sind; die Ellbogen bleiben am Körper.",
-   "es": "Extiende los brazos hacia abajo hasta dejarlos rectos; los codos se quedan pegados al cuerpo."
+   "es": "Empuja hacia abajo hasta extender los brazos, con los codos pegados al cuerpo."
   },
   "Поднимай рукоять до уровня груди подконтрольно.": {
    "en": "Let the handle rise to chest level under control.",
    "de": "Führ den Griff kontrolliert bis auf Brusthöhe zurück.",
-   "es": "Sube la barra hasta la altura del pecho de forma controlada."
+   "es": "Deja subir el agarre con control hasta la altura del pecho."
   },
   "Локти уходят вперёд и назад.": {
    "en": "Elbows drifting forward and back.",
@@ -2384,8 +2384,8 @@
   },
   "Корпус наваливается на рукоять.": {
    "en": "Leaning your body weight onto the handle.",
-   "de": "Oberkörper drückt sich mit seinem Gewicht auf den Griff.",
-   "es": "Echar el peso del cuerpo sobre la barra."
+   "de": "Mit dem Körpergewicht auf den Griff drücken.",
+   "es": "Echar el peso del cuerpo en el agarre."
   },
   "Встань спиной к блоку, канат за головой, локти направлены вверх и вперёд.": {
    "en": "Stand with your back to the cable stack, rope behind your head, elbows pointing up and forward.",
@@ -2394,7 +2394,7 @@
   },
   "Стойка в полушаге, корпус напряжён.": {
    "en": "Split stance with a half step, core braced.",
-   "de": "Halbschritt-Stand, Rumpf angespannt.",
+   "de": "Kleine Schrittstellung, Rumpf angespannt.",
    "es": "Postura con medio paso adelantado, core en tensión."
   },
   "Разгибай руки вперёд и вверх до прямых, локти почти неподвижны.": {
@@ -2424,7 +2424,7 @@
   },
   "Встань боком к нижнему блоку, рукоять в дальней руке, трос проходит перед телом.": {
    "en": "Stand side-on to the low pulley, handle in your far hand, cable running in front of your body.",
-   "de": "Stell dich seitlich zum unteren Seilzug, Griff in der entfernten Hand, das Seil verläuft vor dem Körper.",
+   "de": "Seitlich zum tiefen Kabelzug. Griff in die abgewandte Hand, das Kabel läuft vor dem Körper.",
    "es": "Colócate de lado a la polea baja, con el agarre en la mano más alejada y el cable pasando por delante del cuerpo."
   },
   "Свободной рукой держись за стойку.": {
@@ -2440,7 +2440,7 @@
   "Опускай подконтрольно, не давая грузу дёрнуть руку.": {
    "en": "Lower under control, don't let the weight yank your arm.",
    "de": "Senk kontrolliert ab, lass das Gewicht deinen Arm nicht ruckartig mitreißen.",
-   "es": "Baja de forma controlada, sin dejar que el peso te dé un tirón del brazo."
+   "es": "Baja con control sin dejar que el peso te arrastre el brazo."
   },
   "Рука поднимается выше плеча.": {
    "en": "Arm goes higher than the shoulder.",
@@ -2483,9 +2483,9 @@
    "es": "Arquear la zona lumbar en lugar de trabajar con el glúteo."
   },
   "Махи с инерцией.": {
-   "en": "Swinging with momentum.",
-   "de": "Schwungvolles Pendeln mit Schwung.",
-   "es": "Balancear la pierna con inercia."
+   "en": "Swinging the leg.",
+   "de": "Mit dem Bein Schwung holen.",
+   "es": "Dar impulso con la pierna."
   },
   "Встань боком к блоку на уровне груди, рукоять двумя руками у груди.": {
    "en": "Stand side-on to the cable set at chest height, holding the handle with both hands at your chest.",
@@ -2535,7 +2535,7 @@
   "Движение идёт от таза, а не от корпуса.": {
    "en": "The movement comes from the pelvis instead of the torso.",
    "de": "Die Bewegung kommt aus dem Becken statt aus dem Oberkörper.",
-   "es": "El movimiento sale de la pelvis y no del tronco."
+   "es": "Mover la pelvis en vez del tronco."
   },
   "Тянешь руками.": {
    "en": "Pulling with your arms.",
@@ -2555,7 +2555,7 @@
   "Отпускай подконтрольно до прямых рук.": {
    "en": "Release under control until your arms are straight.",
    "de": "Lass kontrolliert nach, bis die Arme gestreckt sind.",
-   "es": "Suelta de forma controlada hasta tener los brazos rectos."
+   "es": "Guía la banda al volver hasta extender los brazos."
   },
   "Корпус отклоняется назад.": {
    "en": "Leaning the torso back.",
@@ -2564,7 +2564,7 @@
   },
   "Перед подходом осмотри ленту: надрывы, трещины и потёртости — повод её заменить. Закрепляй за устойчивую опору и не направляй натянутую ленту в лицо.": {
    "en": "Check the band before each set: tears, cracks or worn spots mean it's time to replace it. Anchor it to a stable support and never point a stretched band toward your face.",
-   "de": "Prüf das Band vor jedem Satz: Risse, Brüche oder abgeriebene Stellen sind ein Grund, es auszutauschen. Befestige es an einem stabilen Halt und richte das gespannte Band nie auf dein Gesicht.",
+   "de": "Prüf das Band vor jedem Satz. Bei Rissen, Brüchen oder Verschleiß tausche es aus. Befestige es stabil und richte es gespannt nie aufs Gesicht.",
    "es": "Revisa la banda antes de cada serie: si tiene desgarros, grietas o desgaste, cámbiala. Fíjala a un soporte estable y no dirijas la banda tensada hacia la cara."
   },
   "Встань на ленту стопами на ширине таза, концы ленты у плеч.": {
@@ -2580,7 +2580,7 @@
   "Выжимай руки вверх до почти прямых.": {
    "en": "Press your arms up until they're almost straight.",
    "de": "Drück die Arme nach oben, bis sie fast gestreckt sind.",
-   "es": "Empuja los brazos hacia arriba hasta que estén casi rectos."
+   "es": "Empuja hacia arriba hasta casi extender los brazos."
   },
   "Опускай к плечам подконтрольно.": {
    "en": "Lower back to your shoulders under control.",
@@ -2590,7 +2590,7 @@
   "Лента соскальзывает из-под стоп.": {
    "en": "The band slips out from under your feet.",
    "de": "Das Band rutscht unter den Füßen weg.",
-   "es": "La banda se escapa de debajo de los pies."
+   "es": "La banda se desliza bajo los pies."
   },
   "Встань на ленту, концы в руках хватом снизу, локти у корпуса.": {
    "en": "Stand on the band, hold the ends with an underhand grip, elbows at your sides.",
@@ -2600,12 +2600,12 @@
   "Сгибай руки к плечам, локти на месте.": {
    "en": "Curl your hands toward your shoulders, keep your elbows in place.",
    "de": "Beuge die Arme Richtung Schultern, Ellbogen bleiben an ihrem Platz.",
-   "es": "Flexiona los brazos hacia los hombros, sin mover los codos."
+   "es": "Lleva las manos hacia los hombros sin mover los codos."
   },
   "Лента-петля над коленями или у щиколоток, стопы на ширине таза.": {
    "en": "Loop band above your knees or at your ankles, feet hip-width apart.",
    "de": "Mini-Band über den Knien oder an den Knöcheln, Füße hüftbreit.",
-   "es": "Banda elástica de bucle por encima de las rodillas o en los tobillos, pies a la anchura de las caderas."
+   "es": "Minibanda por encima de las rodillas o en los tobillos, pies a la anchura de las caderas."
   },
   "Полуприсед, корпус чуть наклонён, спина прямая.": {
    "en": "Half squat, torso leaning slightly forward, back straight.",
@@ -2630,7 +2630,7 @@
   "Колени сходятся внутрь.": {
    "en": "Knees caving inward.",
    "de": "Knie fallen nach innen.",
-   "es": "Las rodillas se juntan hacia dentro."
+   "es": "Las rodillas se van hacia dentro."
   },
   "Корпус раскачивается из стороны в сторону.": {
    "en": "Torso swaying from side to side.",
@@ -2645,7 +2645,7 @@
   "Стоя, лента в прямых руках перед собой на уровне плеч, хват на ширине плеч.": {
    "en": "Stand holding the band in straight arms in front of you at shoulder height, hands shoulder-width apart.",
    "de": "Stell dich hin, das Band mit gestreckten Armen vor dir auf Schulterhöhe, Griff schulterbreit.",
-   "es": "De pie, con la banda en los brazos estirados delante de ti a la altura de los hombros, agarre a la anchura de los hombros."
+   "es": "De pie, sujeta la banda delante de ti con los brazos extendidos a la altura de los hombros. Manos al ancho de hombros."
   },
   "Разводи руки в стороны до касания лентой груди, сводя лопатки.": {
    "en": "Spread your arms out to the sides until the band touches your chest, squeezing your shoulder blades together.",
@@ -2744,8 +2744,8 @@
   },
   "Сделай широкий шаг в сторону и садись на эту ногу, отводя таз назад.": {
    "en": "Take a wide step to the side and sit down onto that leg, pushing your hips back.",
-   "de": "Mach einen weiten Schritt zur Seite und setz dich auf dieses Bein, schieb dabei die Hüfte nach hinten.",
-   "es": "Da un paso amplio hacia un lado y siéntate sobre esa pierna, llevando la cadera hacia atrás."
+   "de": "Mach einen weiten Schritt zur Seite, beug dieses Bein und schieb die Hüfte nach hinten.",
+   "es": "Da un paso amplio hacia un lado, flexiona esa pierna y lleva la cadera atrás."
   },
   "Вторая нога прямая, обе стопы целиком на полу, носки вперёд.": {
    "en": "Keep the other leg straight, both feet flat on the floor, toes pointing forward.",
@@ -2769,8 +2769,8 @@
   },
   "Стойка в длинном шаге: одна нога впереди, другая сзади на носке. Ноги на ширине таза.": {
    "en": "Stand in a long stride: one foot in front, the other behind on the ball of the foot. Feet hip-width apart.",
-   "de": "Stell dich in einen langen Schritt: ein Fuß vorne, der andere hinten auf dem Fußballen. Füße hüftbreit.",
-   "es": "Colócate en una zancada larga: un pie delante y el otro detrás, apoyado en la punta. Pies a la anchura de la cadera."
+   "de": "Große Schrittstellung: Ein Fuß vorn, der hintere steht auf dem Fußballen. Füße hüftbreit.",
+   "es": "Zancada larga: un pie delante y el otro detrás, apoyado en el antepié. Pies a la anchura de la cadera."
   },
   "Опускайся прямо вниз, пока заднее колено почти не коснётся пола.": {
    "en": "Lower straight down until your back knee almost touches the floor.",
@@ -2800,7 +2800,7 @@
   "Толкаясь стопами, поднимай таз до прямой линии от колен до плеч.": {
    "en": "Pushing through your feet, lift your hips until you form a straight line from knees to shoulders.",
    "de": "Drück dich über die Füße ab und heb das Becken, bis Knie und Schultern eine gerade Linie bilden.",
-   "es": "Empujando con los pies, eleva la cadera hasta formar una línea recta de las rodillas a los hombros."
+   "es": "Empuja con los pies y eleva la cadera hasta formar una línea recta de las rodillas a los hombros."
   },
   "Вверху сожми ягодицы.": {
    "en": "Squeeze your glutes at the top.",
@@ -2829,8 +2829,8 @@
   },
   "Лёжа на спине, одна стопа на полу под коленом, другая нога выпрямлена или согнута и поднята.": {
    "en": "Lie on your back: one foot flat on the floor under your knee, the other leg straight or bent and raised.",
-   "de": "Leg dich auf den Rücken: Ein Fuß steht unter dem Knie auf dem Boden, das andere Bein ist gestreckt oder angewinkelt angehoben.",
-   "es": "Túmbate boca arriba: un pie apoyado en el suelo bajo la rodilla y la otra pierna estirada o flexionada y elevada."
+   "de": "Leg dich auf den Rücken. Ein Fuß steht unter dem Knie, das andere Bein hebst du gestreckt oder gebeugt an.",
+   "es": "Túmbate boca arriba: apoya un pie bajo la rodilla y eleva la otra pierna, extendida o flexionada."
   },
   "Толкаясь опорной стопой, поднимай таз до прямой линии от колена до плеч.": {
    "en": "Push through your planted foot and lift your hips until you form a straight line from knee to shoulders.",
@@ -2965,7 +2965,7 @@
   "Поднимай лопатки от пола, сближая рёбра и таз. Поясница остаётся на полу.": {
    "en": "Lift your shoulder blades off the floor, bringing your ribs and pelvis closer together. Your lower back stays on the floor.",
    "de": "Heb die Schulterblätter vom Boden ab und bring Rippen und Becken näher zusammen. Der untere Rücken bleibt am Boden.",
-   "es": "Despega los omóplatos del suelo, acercando las costillas a la pelvis. La zona lumbar se queda en el suelo."
+   "es": "Despega las escápulas del suelo y acerca las costillas a la pelvis. Mantén la zona lumbar pegada al suelo."
   },
   "Опускайся подконтрольно.": {
    "en": "Lower yourself under control.",
@@ -2989,8 +2989,8 @@
   },
   "Подкручивай таз к рёбрам, отрывая его от пола.": {
    "en": "Curl your pelvis toward your ribs, lifting it off the floor.",
-   "de": "Roll dein Becken Richtung Rippen ein und heb es dabei vom Boden ab.",
-   "es": "Lleva la pelvis hacia las costillas enrollándola y despégala del suelo."
+   "de": "Kipp das Becken zu den Rippen und heb es vom Boden ab.",
+   "es": "Bascula la pelvis hacia las costillas y despégala del suelo."
   },
   "Опускай таз подконтрольно.": {
    "en": "Lower your pelvis under control.",
@@ -3004,8 +3004,8 @@
   },
   "Опора на руки вместо работы пресса.": {
    "en": "Pushing off with your arms instead of working your abs.",
-   "de": "Sich mit den Armen abstützen statt die Bauchmuskeln arbeiten zu lassen.",
-   "es": "Apoyarse en los brazos en lugar de trabajar con el abdomen."
+   "de": "Sich mit den Armen abdrücken, statt die Bauchmuskeln zu nutzen.",
+   "es": "Impulsarte con los brazos en vez de usar el abdomen."
   },
   "Лёжа на спине, руки вытянуты к потолку, колени и таз согнуты под прямым углом.": {
    "en": "Lie on your back, arms extended toward the ceiling, knees and hips bent at a right angle.",
@@ -3024,12 +3024,12 @@
   },
   "Уведи одну руку за голову и одновременно выпрями противоположную ногу. Не касайся ими пола.": {
    "en": "Reach one arm back behind your head while straightening the opposite leg. Don't let them touch the floor.",
-   "de": "Führe einen Arm hinter den Kopf und strecke gleichzeitig das gegenüberliegende Bein. Berühre mit ihnen nicht den Boden.",
-   "es": "Lleva un brazo por detrás de la cabeza y, a la vez, estira la pierna contraria. No toques el suelo con ellos."
+   "de": "Führ einen Arm hinter den Kopf und streck das gegenüberliegende Bein. Beide bleiben über dem Boden.",
+   "es": "Lleva un brazo por detrás de la cabeza y estira la pierna contraria, sin tocar el suelo."
   },
   "Вернись в исходное и повтори другой парой руки и ноги. Движение медленное и подконтрольное.": {
    "en": "Return to the starting position and repeat with the other arm and leg. Move slowly and under control.",
-   "de": "Kehr in die Ausgangsposition zurück und wiederhole mit dem anderen Arm-Bein-Paar. Bewege dich langsam und kontrolliert.",
+   "de": "Kehr zurück und wiederhol die Bewegung mit dem anderen Arm und Bein. Beweg dich langsam und kontrolliert.",
    "es": "Vuelve a la posición inicial y repite con el otro brazo y la otra pierna. Movimiento lento y controlado."
   },
   "Слишком быстро.": {
@@ -3040,7 +3040,7 @@
   "Конечности уходят слишком далеко, корпус теряет напряжение.": {
    "en": "Arms and legs reach too far and the torso loses tension.",
    "de": "Arme und Beine gehen zu weit, der Rumpf verliert die Spannung.",
-   "es": "Las extremidades se alejan demasiado y el tronco pierde tensión."
+   "es": "Extender de más los brazos y las piernas, sin tensión de tronco."
   },
   "Задержка дыхания.": {
    "en": "Holding your breath.",
@@ -3063,9 +3063,9 @@
    "es": "Extiende un brazo hacia delante y la pierna contraria hacia atrás en una sola línea."
   },
   "Вернись на четвереньки подконтрольно и повтори другой парой.": {
-   "en": "Return to all fours under control and repeat with the other pair.",
-   "de": "Kehr kontrolliert in den Vierfüßlerstand zurück und wiederhole mit dem anderen Paar.",
-   "es": "Vuelve a cuatro patas de forma controlada y repite con la otra pareja."
+   "en": "Return to all fours under control and repeat on the other side.",
+   "de": "Kehr kontrolliert in den Vierfüßlerstand zurück und wechsle Arm und Bein.",
+   "es": "Vuelve a cuatro patas con control y cambia de brazo y pierna."
   },
   "Корпус проворачивается или таз уходит в сторону.": {
    "en": "Torso rotates or hips shift to the side.",
@@ -3099,8 +3099,8 @@
   },
   "Дыши ровно всё время удержания, не задерживай дыхание.": {
    "en": "Breathe evenly throughout the hold; don't hold your breath.",
-   "de": "Atme während des gesamten Haltens gleichmäßig, halte die Luft nicht an.",
-   "es": "Respira de forma regular durante todo el aguante; no contengas la respiración."
+   "de": "Atme beim Halten gleichmäßig weiter.",
+   "es": "Respira con normalidad mientras mantienes la postura, sin contener el aire."
   },
   "Таз поднят «домиком».": {
    "en": "Hips raised into an inverted V.",
@@ -3115,7 +3115,7 @@
   "Начинай с коротких удержаний и прибавляй время постепенно.": {
    "en": "Start with short holds and increase the time gradually.",
    "de": "Beginne mit kurzen Haltephasen und steigere die Zeit schrittweise.",
-   "es": "Empieza con mantenimientos cortos y aumenta el tiempo poco a poco."
+   "es": "Mantén poco tiempo al principio y aumenta poco a poco."
   },
   "Лёжа на боку, тело прямое от головы до стоп. Стопы одна на другой или одна перед другой для устойчивости.": {
    "en": "Lie on your side, body straight from head to feet. Stack your feet or place one in front of the other for stability.",
@@ -3145,7 +3145,7 @@
   "Опусти таз и повтори на другом боку.": {
    "en": "Lower your hips and repeat on the other side.",
    "de": "Senk das Becken ab und wiederhole auf der anderen Seite.",
-   "es": "Baja la cadera y repite del otro lado."
+   "es": "Baja la cadera y repite al otro lado."
   },
   "Корпус разворачивается вперёд или назад.": {
    "en": "Torso rotates forward or backward.",
@@ -3160,11 +3160,11 @@
   "Время удержания растёт слишком быстро.": {
    "en": "Hold time increased too quickly.",
    "de": "Die Haltezeit wird zu schnell gesteigert.",
-   "es": "Aumentar el tiempo de mantenimiento demasiado rápido."
+   "es": "Aumentar demasiado rápido la duración."
   },
   "Начинай с удержаний 20–30 секунд и постепенно доводи до 45–60. Качество важнее времени.": {
-   "en": "Start with 20–30-second holds and gradually build up to 45–60. Quality matters more than time.",
-   "de": "Beginne mit 20–30 Sekunden Halten und steigere dich allmählich auf 45–60. Qualität ist wichtiger als Zeit.",
+   "en": "Start with 20–30 seconds; build up to 45–60 seconds. Form matters more than time.",
+   "de": "Halte erst 20–30 Sekunden, später bis zu 45–60 Sekunden. Saubere Haltung geht vor.",
    "es": "Empieza manteniendo 20–30 segundos y ve subiendo poco a poco hasta 45–60. La calidad importa más que el tiempo."
   },
   "Упор лёжа на прямых руках, ладони под плечами, тело прямое.": {
@@ -3175,7 +3175,7 @@
   "По очереди подтягивай колени к груди, таз остаётся на уровне плеч.": {
    "en": "Alternately pull your knees toward your chest; your hips stay level with your shoulders.",
    "de": "Zieh abwechselnd die Knie zur Brust, das Becken bleibt auf Schulterhöhe.",
-   "es": "Lleva alternativamente las rodillas al pecho; la pelvis se mantiene a la altura de los hombros."
+   "es": "Lleva las rodillas al pecho de una en una, con la cadera a la altura de los hombros."
   },
   "Таз поднимается вверх.": {
    "en": "Hips rise up.",
@@ -3205,7 +3205,7 @@
   "В прыжке разведи ноги чуть шире плеч и подними руки через стороны над головой.": {
    "en": "As you jump, spread your feet slightly wider than shoulder-width and raise your arms out to the sides and overhead.",
    "de": "Spring die Beine etwas weiter als schulterbreit auseinander und heb die Arme seitlich über den Kopf.",
-   "es": "Al saltar, separa las piernas un poco más que el ancho de los hombros y sube los brazos por los lados por encima de la cabeza."
+   "es": "Al saltar, abre los pies algo más que los hombros y lleva los brazos por los lados hasta encima de la cabeza."
   },
   "Прыжком верни ноги и руки в исходное. Приземляйся мягко на переднюю часть стопы.": {
    "en": "Jump your feet and arms back to the starting position. Land softly on the balls of your feet.",
@@ -3234,7 +3234,7 @@
   },
   "Присядь, поставь ладони на пол и выставь ноги назад в упор лёжа.": {
    "en": "Squat down, place your palms on the floor and kick your legs back into a plank.",
-   "de": "Geh in die Hocke, setz die Handflächen auf den Boden und bring die Beine nach hinten in den Liegestütz.",
+   "de": "Geh in die Hocke, Hände auf den Boden. Setz die Beine zurück in die Liegestützposition.",
    "es": "Ponte en cuclillas, apoya las palmas en el suelo y lleva las piernas atrás hasta la posición de plancha."
   },
   "Верни ноги к рукам, встань и выпрыгни вверх. Приземляйся мягко.": {
@@ -3244,7 +3244,7 @@
   },
   "Таз провисает в упоре лёжа.": {
    "en": "Hips sag in the plank.",
-   "de": "Das Becken hängt im Liegestütz durch.",
+   "de": "Die Hüfte sackt im Liegestütz ab.",
    "es": "La cadera se hunde en la plancha."
   },
   "Спина округляется при приседе.": {
@@ -3279,7 +3279,7 @@
   },
   "Медленно встань за счёт ног, не отталкиваясь руками. Смотри вперёд, а не вниз.": {
    "en": "Stand up slowly using your legs, without pushing off with your hands. Look forward, not down.",
-   "de": "Steh langsam aus der Kraft der Beine auf, ohne dich mit den Händen abzustoßen. Blick nach vorn, nicht nach unten.",
+   "de": "Steh langsam aus den Beinen auf, ohne dich mit den Händen abzustoßen. Schau nach vorn, nicht nach unten.",
    "es": "Levántate despacio con la fuerza de las piernas, sin empujarte con las manos. Mira al frente, no hacia abajo."
   },
   "Колени смотрят в сторону носков.": {
@@ -3315,7 +3315,7 @@
   "Плюхаешься на стул в конце.": {
    "en": "Plopping down onto the chair at the end.",
    "de": "Du plumpst am Ende auf den Stuhl.",
-   "es": "Te desplomas en la silla al final."
+   "es": "Dejarte caer en la silla al final."
   },
   "Стул устойчивый, без колёсиков, такой высоты, чтобы стопы стояли на полу, а колени были согнуты под прямым углом.": {
    "en": "Use a stable chair without wheels, high enough that your feet rest on the floor and your knees are bent at a right angle.",
@@ -3330,7 +3330,7 @@
   "Встань на расстоянии вытянутой руки от стены.": {
    "en": "Stand an arm's length away from the wall.",
    "de": "Stell dich eine Armlänge von der Wand entfernt hin.",
-   "es": "Colócate a un brazo de distancia de la pared."
+   "es": "Ponte a la distancia de un brazo de la pared."
   },
   "Ладони на стене на уровне груди, пальцы смотрят вверх.": {
    "en": "Palms on the wall at chest height, fingers pointing up.",
@@ -3454,8 +3454,8 @@
   },
   "Новичкам можно держать таз чуть выше прямого угла.": {
    "en": "Beginners can keep their hips slightly above a right angle.",
-   "de": "Als Anfänger kannst du die Hüfte etwas höher als im rechten Winkel halten.",
-   "es": "Si eres principiante, puedes mantener la cadera un poco por encima del ángulo recto."
+   "de": "Wenn du gerade anfängst, darf die Hüfte etwas höher bleiben.",
+   "es": "Si estás empezando, deja la cadera algo más alta."
   },
   "Отожмись стопами от пола и встань.": {
    "en": "Push through your feet and stand up.",
@@ -3470,7 +3470,7 @@
   "При проблемах с давлением не натуживайся, длительные статические удержания — после совета врача.": {
    "en": "If you have blood pressure issues, don't strain; do long static holds only after consulting your doctor.",
    "de": "Bei Blutdruckproblemen nicht pressen; lange statische Halteübungen nur nach Rücksprache mit dem Arzt.",
-   "es": "Si tienes problemas de tensión, no hagas fuerza conteniendo el aire; los mantenimientos estáticos largos, solo tras consultar con tu médico."
+   "es": "Si tienes problemas de tensión, no hagas fuerza sin respirar. Consulta con tu médico antes de mantener posturas estáticas mucho tiempo."
   },
   "При болях в колене — меньший угол сгибания или другое упражнение.": {
    "en": "If your knee hurts, bend your knees less or choose a different exercise.",
@@ -3499,8 +3499,8 @@
   },
   "Тело собрано, без раскачки.": {
    "en": "Keep your body tight, no swinging.",
-   "de": "Körper kompakt, kein Schwingen.",
-   "es": "Cuerpo compacto, sin balanceo."
+   "de": "Körperspannung, kein Schwingen.",
+   "es": "Cuerpo firme, sin balanceo."
   },
   "Своди лопатки и тяни локти вниз, пока подбородок не окажется выше перекладины или грудь не приблизится к ней.": {
    "en": "Squeeze your shoulder blades together and drive your elbows down until your chin is above the bar or your chest gets close to it.",
@@ -3540,7 +3540,7 @@
   "Если подтягиваний пока мало, используй резинку, негативы (медленное опускание), вис и горизонтальные подтягивания.": {
    "en": "If you can only do a few pull-ups so far, use a resistance band, negatives (slow lowering), dead hangs and inverted rows.",
    "de": "Wenn du noch wenige Klimmzüge schaffst, nutze ein Widerstandsband, Negative (langsames Absenken), Hängen an der Stange und horizontale Klimmzüge.",
-   "es": "Si todavía haces pocas dominadas, usa una goma elástica, negativas (bajada lenta), colgarte de la barra y dominadas horizontales."
+   "es": "Si aún haces pocas dominadas, prueba con goma, bajadas lentas, suspensiones o dominadas horizontales."
   },
   "Перед подходом проверь, что перекладина или брусья закреплены надёжно и выдерживают твой вес. Руки сухие, при необходимости — магнезия.": {
    "en": "Before each set, check that the bar or parallel bars are securely fixed and can hold your weight. Keep your hands dry; use chalk if needed.",
@@ -3589,8 +3589,8 @@
   },
   "Опускайся в том же ровном темпе до полного виса.": {
    "en": "Lower yourself at the same steady pace all the way to a full hang.",
-   "de": "Lass dich im gleichen gleichmäßigen Tempo bis in den vollständigen Hang ab.",
-   "es": "Baja al mismo ritmo constante hasta quedar completamente colgado."
+   "de": "Lass dich im selben Tempo ab, bis du mit gestreckten Armen hängst.",
+   "es": "Baja al mismo ritmo hasta quedar en suspensión completa."
   },
   "Вис на параллельных рукоятях, ладони смотрят друг на друга. Руки прямые, тело висит свободно.": {
    "en": "Hang from the parallel handles, palms facing each other. Arms straight, body hanging freely.",
@@ -3614,7 +3614,7 @@
   },
   "Вис хватом сверху чуть шире плеч, руки прямые.": {
    "en": "Hang with an overhand grip slightly wider than shoulder width, arms straight.",
-   "de": "Hang im Obergriff, etwas breiter als schulterbreit, Arme gestreckt.",
+   "de": "Häng im Obergriff, etwas weiter als schulterbreit. Arme gestreckt.",
    "es": "Cuélgate con agarre prono un poco más ancho que los hombros, brazos estirados."
   },
   "Ноги вместе, груз не раскачивается.": {
@@ -3660,7 +3660,7 @@
   "Рывки и инерция.": {
    "en": "Jerking and using momentum.",
    "de": "Rucken und Schwung holen.",
-   "es": "Tirones e inercia."
+   "es": "Tirones e impulso."
   },
   "Резкое опускание.": {
    "en": "Dropping down too fast.",
@@ -3675,7 +3675,7 @@
   "Перед подходом осмотри резинку на надрывы. Ставь стопу в петлю и выходи из неё подконтрольно, чтобы резинка не соскочила.": {
    "en": "Before each set, check the band for tears. Step into and out of the loop under control so the band doesn't slip off.",
    "de": "Prüfe das Band vor jedem Satz auf Risse. Stell den Fuß kontrolliert in die Schlaufe und steig kontrolliert wieder heraus, damit das Band nicht abrutscht.",
-   "es": "Antes de cada serie, revisa la banda por si tiene roturas. Mete y saca el pie del lazo de forma controlada para que la banda no se escape."
+   "es": "Antes de cada serie, revisa si la banda tiene desgarros. Mete y saca el pie del bucle con control para que no se suelte."
   },
   "Низкая перекладина примерно на уровне пояса. Ляг под ней и возьмись хватом сверху чуть шире плеч.": {
    "en": "Set a low bar at about waist height. Lie under it and grab it with an overhand grip slightly wider than shoulder-width.",
@@ -3720,7 +3720,7 @@
   "Своди лопатки и тяни себя к рукоятям, локти идут назад вдоль корпуса.": {
    "en": "Squeeze your shoulder blades together and pull yourself toward the handles, elbows travel back along your torso.",
    "de": "Zieh die Schulterblätter zusammen und zieh dich zu den Griffen, die Ellbogen gehen eng am Körper nach hinten.",
-   "es": "Junta las escápulas y tira de ti hacia las asas; los codos van hacia atrás pegados al torso."
+   "es": "Junta las escápulas y acércate a las asas, con los codos hacia atrás pegados al tronco."
   },
   "Петли провисают и натягиваются рывком.": {
    "en": "The straps go slack and then snap taut with a jerk.",
@@ -3735,7 +3735,7 @@
   "Чем ближе стопы к точке крепления, тем тяжелее. Начинай почти стоя.": {
    "en": "The closer your feet are to the anchor point, the harder it gets. Start almost upright.",
    "de": "Je näher die Füße am Befestigungspunkt sind, desto schwerer wird es. Fang fast aufrecht stehend an.",
-   "es": "Cuanto más cerca estén los pies del punto de anclaje, más difícil. Empieza casi de pie."
+   "es": "Cuanto más cerca estén los pies del anclaje, más difícil. Empieza casi en vertical."
   },
   "Упор на брусьях на прямых руках, плечи опущены вниз, корпус почти вертикально.": {
    "en": "Support yourself on the parallel bars with straight arms, shoulders pressed down, torso almost vertical.",
@@ -3779,8 +3779,8 @@
   },
   "Упор на брусьях на прямых руках, плечи опущены вниз.": {
    "en": "Support yourself on the dip bars with straight arms, shoulders pulled down.",
-   "de": "Stütz am Barren mit gestreckten Armen, Schultern nach unten gezogen.",
-   "es": "Apóyate en las paralelas con los brazos extendidos y los hombros bajados."
+   "de": "Stütz am Barren mit gestreckten Armen, Schultern nach unten.",
+   "es": "Apóyate en las paralelas con los brazos extendidos y baja los hombros."
   },
   "Опускайся подконтрольно до угла в локтях около 90°, локти идут назад.": {
    "en": "Lower yourself under control until your elbows are at about 90°; elbows travel back.",
@@ -3800,12 +3800,12 @@
   "Вис на перекладине хватом сверху на ширине плеч, лопатки слегка опущены, ноги вместе.": {
    "en": "Hang from the pull-up bar with an overhand grip at shoulder width, shoulder blades slightly depressed, legs together.",
    "de": "Häng dich mit Obergriff schulterbreit an die Klimmzugstange, Schulterblätter leicht nach unten gezogen, Beine geschlossen.",
-   "es": "Cuélgate de la barra de dominadas con agarre prono a la anchura de los hombros, escápulas ligeramente deprimidas, piernas juntas."
+   "es": "Cuélgate de la barra con agarre prono al ancho de los hombros, escápulas ligeramente bajas y piernas juntas."
   },
   "Подтягивай колени к груди, подкручивая таз вверх.": {
    "en": "Pull your knees toward your chest, curling your pelvis up.",
    "de": "Zieh die Knie zur Brust und roll dabei das Becken nach oben ein.",
-   "es": "Lleva las rodillas hacia el pecho, enrollando la pelvis hacia arriba."
+   "es": "Lleva las rodillas al pecho y bascula la pelvis hacia arriba."
   },
   "Опускай ноги подконтрольно до прямого виса.": {
    "en": "Lower your legs under control to a straight hang.",
@@ -3815,12 +3815,12 @@
   "Раскачка и подъём за счёт инерции.": {
    "en": "Swinging and lifting with momentum.",
    "de": "Schwingen und Anheben mit Schwung.",
-   "es": "Balancearse y subir por inercia."
+   "es": "Balancearte y subir con impulso."
   },
   "Колени поднимаются только до горизонтали, таз не подкручивается.": {
    "en": "Knees only rise to horizontal; the pelvis doesn't curl up.",
    "de": "Die Knie kommen nur bis zur Waagerechten, das Becken rollt nicht ein.",
-   "es": "Las rodillas solo suben hasta la horizontal y la pelvis no se enrolla."
+   "es": "Las rodillas solo llegan a la horizontal y la pelvis no bascula."
   },
   "Ноги бросаются вниз.": {
    "en": "Dropping the legs.",
@@ -3830,7 +3830,7 @@
   "Вис на перекладине хватом сверху на ширине плеч, лопатки слегка опущены, ноги вместе и прямые.": {
    "en": "Hang from the pull-up bar with an overhand grip at shoulder width, shoulder blades slightly depressed, legs together and straight.",
    "de": "Häng dich mit Obergriff schulterbreit an die Klimmzugstange, Schulterblätter leicht nach unten gezogen, Beine geschlossen und gestreckt.",
-   "es": "Cuélgate de la barra de dominadas con agarre prono a la anchura de los hombros, escápulas ligeramente deprimidas, piernas juntas y rectas."
+   "es": "Cuélgate de la barra con agarre prono al ancho de los hombros, escápulas ligeramente bajas y piernas juntas y extendidas."
   },
   "Поднимай прямые ноги до горизонтали или выше, подкручивая таз.": {
    "en": "Raise your straight legs to horizontal or higher, tilting your pelvis up.",
@@ -3855,7 +3855,7 @@
   "Начинай с подъёма коленей. Переходи к прямым ногам, когда подъём коленей идёт без раскачки.": {
    "en": "Start with knee raises. Move on to straight legs once your knee raises are free of swinging.",
    "de": "Beginne mit Knieheben. Wechsle zu gestreckten Beinen, wenn das Knieheben ohne Schwingen klappt.",
-   "es": "Empieza con elevaciones de rodillas. Pasa a piernas rectas cuando hagas las elevaciones de rodillas sin balanceo."
+   "es": "Empieza elevando las rodillas. Pasa a las piernas extendidas cuando ya no te balancees."
   },
   "Возьмись за перекладину хватом сверху на ширине плеч, при необходимости встав на опору.": {
    "en": "Grip the bar overhand at shoulder width, standing on a support if needed.",
@@ -3884,8 +3884,8 @@
   },
   "Встань на опору или пол подконтрольно.": {
    "en": "Step down onto the support or the floor under control.",
-   "de": "Stell dich kontrolliert auf die Erhöhung oder den Boden.",
-   "es": "Bájate al apoyo o al suelo de forma controlada."
+   "de": "Steig kontrolliert auf die Erhöhung oder zum Boden ab.",
+   "es": "Baja con control al apoyo o al suelo."
   },
   "Раскачка.": {
    "en": "Swinging.",
@@ -3895,12 +3895,12 @@
   "Висишь до полного отказа хвата и срываешься.": {
    "en": "Hanging until your grip fails completely and you drop off.",
    "de": "Du hängst bis zum völligen Versagen des Griffs und rutschst ab.",
-   "es": "Aguantas colgado hasta que el agarre falla del todo y te sueltas de golpe."
+   "es": "Quedarte en suspensión hasta perder el agarre y caer de golpe."
   },
   "Заканчивай подход до того, как хват начнёт соскальзывать.": {
    "en": "End the set before your grip starts to slip.",
    "de": "Beende den Satz, bevor dein Griff zu rutschen beginnt.",
-   "es": "Termina la serie antes de que el agarre empiece a resbalar."
+   "es": "Acaba la serie antes de que te resbalen las manos."
   },
   "Отрегулируй тренажёр: верхний край валика под тазовыми костями, пятки упираются в упоры.": {
    "en": "Adjust the machine: top edge of the pad just below your pelvic bones, heels pressed against the foot stops.",
@@ -3925,7 +3925,7 @@
   "Переразгибание в верхней точке: корпус выше линии ног.": {
    "en": "Overextending at the top: torso rising above the line of the legs.",
    "de": "Überstrecken am oberen Punkt: Oberkörper höher als die Linie der Beine.",
-   "es": "Hiperextender en el punto más alto: el tronco por encima de la línea de las piernas."
+   "es": "Arquearte arriba, con el tronco por encima de la línea de las piernas."
   },
   "Валик стоит слишком высоко и упирается в живот.": {
    "en": "Pad set too high and pressing into your stomach.",
@@ -3948,14 +3948,14 @@
    "es": "Mantén el core en tensión y la pelvis ligeramente en retroversión."
   },
   "Выкатывание": {
-   "en": "Roll-out",
+   "en": "Roll out",
    "de": "Ausrollen",
-   "es": "Rodar hacia delante"
+   "es": "Rodar"
   },
   "Медленно катись вперёд, удерживая корпус напряжённым, а поясницу — без прогиба.": {
    "en": "Roll forward slowly, keeping your core braced and your lower back from arching.",
-   "de": "Roll langsam nach vorn, halte den Rumpf angespannt und den unteren Rücken ohne Hohlkreuz.",
-   "es": "Rueda despacio hacia delante, manteniendo el core en tensión y la zona lumbar sin arquear."
+   "de": "Roll langsam nach vorn. Spann den Rumpf an und vermeide ein Hohlkreuz.",
+   "es": "Rueda hacia delante despacio, con el abdomen firme y sin arquear la zona lumbar."
   },
   "Подтягивай ролик обратно за счёт пресса, а не таза.": {
    "en": "Pull the wheel back using your abs, not your hips.",
@@ -3970,7 +3970,7 @@
   "Слишком далёкое выкатывание для текущего уровня.": {
    "en": "Rolling out too far for your current level.",
    "de": "Zu weit ausrollen für dein aktuelles Niveau.",
-   "es": "Rodar demasiado lejos para tu nivel actual."
+   "es": "Llevar la rueda muy lejos para tu nivel."
   },
   "Возврат за счёт подъёма таза.": {
    "en": "Returning by lifting your hips.",
@@ -3980,7 +3980,7 @@
   "Начинай с короткой амплитуды или выкатывания к стене. Под колени — коврик.": {
    "en": "Start with a short range of motion or roll out toward a wall. Put a mat under your knees.",
    "de": "Beginn mit kurzem Bewegungsumfang oder roll in Richtung einer Wand aus. Leg eine Matte unter die Knie.",
-   "es": "Empieza con un recorrido corto o rodando hacia una pared. Pon una esterilla bajo las rodillas."
+   "es": "Empieza con un recorrido corto o rueda hacia una pared. Pon una esterilla bajo las rodillas."
   },
   "Встань на четвереньки: ладони под плечами, колени под тазом.": {
    "en": "Get on all fours: hands under your shoulders, knees under your hips.",
@@ -4005,7 +4005,7 @@
   "Плавно округли спину вверх, подкручивая таз и опуская голову.": {
    "en": "Slowly round your back up, tucking your pelvis and lowering your head.",
    "de": "Runde langsam den Rücken nach oben, kipp dabei das Becken ein und senk den Kopf.",
-   "es": "Redondea suavemente la espalda hacia arriba, metiendo la pelvis y bajando la cabeza."
+   "es": "Redondea la espalda despacio, bascula la pelvis hacia dentro y baja la cabeza."
   },
   "Ритм": {
    "en": "Rhythm",
@@ -4044,7 +4044,7 @@
   },
   "Двигайся плавно и в комфортной амплитуде, без рывков и боли.": {
    "en": "Move smoothly and within a comfortable range of motion, without jerking or pain.",
-   "de": "Bewege dich fließend und in einem angenehmen Bewegungsumfang, ohne Ruck und ohne Schmerzen.",
+   "de": "Beweg dich fließend, nur so weit, wie es sich gut anfühlt, ohne Rucke oder Schmerzen.",
    "es": "Muévete con suavidad y en un rango de movimiento cómodo, sin tirones ni dolor."
   },
   "Остановись при боли в суставе, онемении, покалывании, резкой или отдающей боли. Если не проходит — к врачу или физиотерапевту.": {
@@ -4080,7 +4080,7 @@
   "В новом положении выпрямись и задержись на 1–2 вдоха.": {
    "en": "In the new position, sit tall and hold for 1–2 breaths.",
    "de": "Richte dich in der neuen Position auf und halte sie 1–2 Atemzüge lang.",
-   "es": "En la nueva posición, estírate y mantén 1–2 respiraciones."
+   "es": "Enderézate y mantén la postura 1–2 respiraciones."
   },
   "Спина сильно округляется.": {
    "en": "Back rounds excessively.",
@@ -4104,8 +4104,8 @@
   },
   "Встань лицом к стене в коротком шаге: передняя стопа в 5–10 см от стены, задняя нога позади.": {
    "en": "Stand facing the wall in a short split stance: front foot 5–10 cm from the wall, back leg behind you.",
-   "de": "Stell dich in einer kurzen Schrittstellung frontal zur Wand: vorderer Fuß 5–10 cm von der Wand entfernt, hinteres Bein hinten.",
-   "es": "Ponte de cara a la pared con un paso corto: el pie delantero a 5–10 cm de la pared y la pierna trasera detrás."
+   "de": "Stell dich in kurzer Schrittstellung vor die Wand, den vorderen Fuß 5–10 cm von der Wand entfernt.",
+   "es": "Ponte frente a la pared, con un pie detrás y el delantero a 5–10 cm de la pared."
   },
   "Движение": {
    "en": "Movement",
@@ -4145,7 +4145,7 @@
   "Под голову — подушка или валик.": {
    "en": "Put a pillow or bolster under your head.",
    "de": "Unter den Kopf ein Kissen oder eine Rolle.",
-   "es": "Bajo la cabeza, una almohada o un rulo."
+   "es": "Pon un cojín o rulo bajo la cabeza."
   },
   "Поворот": {
    "en": "Rotation",
@@ -4155,12 +4155,12 @@
   "Верхнюю руку веди дугой вверх и назад, поворачивая грудную клетку. Взгляд следует за рукой.": {
    "en": "Sweep your top arm in an arc up and back, rotating your chest. Your gaze follows your hand.",
    "de": "Führe den oberen Arm im Bogen nach oben und hinten und drehe dabei den Brustkorb. Dein Blick folgt der Hand.",
-   "es": "Lleva el brazo de arriba en un arco hacia arriba y hacia atrás, girando la caja torácica. La mirada sigue a la mano."
+   "es": "Lleva el brazo de arriba hacia atrás en arco, girando el pecho. Sigue la mano con la mirada."
   },
   "Верни руку плавно на исходную.": {
    "en": "Bring your arm smoothly back to the starting position.",
    "de": "Bring den Arm langsam und gleichmäßig in die Ausgangsposition zurück.",
-   "es": "Devuelve el brazo suavemente a la posición inicial."
+   "es": "Devuelve el brazo al inicio con suavidad."
   },
   "Колени отрываются друг от друга или от пола: поворот идёт из поясницы.": {
    "en": "Knees separate from each other or lift off the floor: the rotation is coming from the lower back.",
@@ -4175,7 +4175,7 @@
   "Встань на одно колено, другая нога впереди, стопа на полу, оба колена согнуты примерно под прямым углом.": {
    "en": "Kneel on one knee with the other foot in front, flat on the floor, both knees bent at roughly a right angle.",
    "de": "Geh auf ein Knie, das andere Bein vorne, Fuß auf dem Boden, beide Knie etwa im rechten Winkel gebeugt.",
-   "es": "Apoya una rodilla en el suelo con la otra pierna delante y el pie en el suelo; ambas rodillas flexionadas aproximadamente en ángulo recto."
+   "es": "Apoya una rodilla en el suelo y el otro pie delante, con ambas rodillas casi en ángulo recto."
   },
   "Растяжка": {
    "en": "Stretch",
@@ -4190,7 +4190,7 @@
   "Подкрути таз и чуть подай его вперёд, пока не почувствуешь натяжение спереди бедра задней ноги.": {
    "en": "Tuck your pelvis under and shift it slightly forward until you feel a stretch in the front of your back leg's thigh.",
    "de": "Kipp das Becken nach hinten und schieb es leicht nach vorne, bis du eine Dehnung vorne am Oberschenkel des hinteren Beins spürst.",
-   "es": "Bascula la pelvis hacia atrás (retroversión) y llévala un poco hacia delante hasta notar tensión en la parte delantera del muslo de la pierna de atrás."
+   "es": "Bascula la pelvis hacia atrás y llévala ligeramente hacia delante hasta notar el estiramiento en la parte delantera del muslo de atrás."
   },
   "Удерживай растяжку 20–30 секунд.": {
    "en": "Hold the stretch for 20–30 seconds.",
@@ -4198,8 +4198,8 @@
    "es": "Mantén el estiramiento 20–30 segundos."
   },
   "Дыши медленно и спокойно, на выдохе чуть глубже расслабляйся. Не задерживай дыхание.": {
-   "en": "Breathe slowly and calmly, relaxing a little deeper as you exhale. Don't hold your breath.",
-   "de": "Atme langsam und ruhig, beim Ausatmen entspannst du dich etwas tiefer. Halte nicht die Luft an.",
+   "en": "Breathe slowly and calmly. Relax a little more as you exhale. Don't hold your breath.",
+   "de": "Atme langsam und ruhig. Entspann dich beim Ausatmen etwas mehr. Halt die Luft nicht an.",
    "es": "Respira lenta y tranquilamente; al exhalar, relájate un poco más. No contengas la respiración."
   },
   "Слишком глубокий выпад вперёд.": {
@@ -4244,8 +4244,8 @@
   },
   "Наклоняйся от таза, сохраняя длинную спину. Не скругляйся к носкам.": {
    "en": "Hinge forward from the hips, keeping your back long. Don't round toward your toes.",
-   "de": "Beuge dich aus der Hüfte nach vorn und halte den Rücken lang. Mach keinen Rundrücken in Richtung Zehen.",
-   "es": "Inclínate desde la cadera manteniendo la espalda larga. No te redondees hacia las puntas de los pies."
+   "de": "Beug dich aus der Hüfte nach vorn. Halt den Rücken lang, ohne ihn beim Vorbeugen zu runden.",
+   "es": "Inclínate desde la cadera, con la espalda recta. No la redondees al acercarte al pie."
   },
   "Спина скругляется, тянешься к носкам любой ценой.": {
    "en": "Rounding your back and reaching for your toes at any cost.",
@@ -4265,7 +4265,7 @@
   "Одна нога прямая. Согни другую, возьмись за щиколотку и подтяни пятку к ягодице.": {
    "en": "Keep one leg straight. Bend the other, grab your ankle and pull your heel toward your glutes.",
    "de": "Ein Bein bleibt gestreckt. Beuge das andere, greif den Knöchel und zieh die Ferse zum Gesäß.",
-   "es": "Una pierna recta. Flexiona la otra, agárrate el tobillo y lleva el talón hacia el glúteo."
+   "es": "Mantén una pierna recta. Flexiona la otra, sujeta el tobillo y lleva el talón al glúteo."
   },
   "Колени рядом, таз слегка подкручен.": {
    "en": "Knees together, pelvis slightly tucked.",
@@ -4290,7 +4290,7 @@
   "Согни переднюю ногу, а заднюю отставь назад минимум на 30 см.": {
    "en": "Bend your front leg and step your back leg back at least 30 cm.",
    "de": "Beug das vordere Bein und stell das hintere mindestens 30 cm nach hinten.",
-   "es": "Flexiona la pierna delantera y lleva la trasera hacia atrás al menos 30 cm."
+   "es": "Flexiona la pierna delantera y retrasa el otro pie al menos 30 cm."
   },
   "Задняя нога прямая, обе стопы полностью на полу, пятка задней ноги прижата.": {
    "en": "Back leg straight, both feet fully on the floor, back heel pressed down.",
@@ -4314,7 +4314,7 @@
   },
   "Встань в дверном проёме, предплечья на косяках, локти примерно на уровне плеч.": {
    "en": "Stand in a doorway with your forearms on the door frame, elbows roughly at shoulder height.",
-   "de": "Stell dich in einen Türrahmen, Unterarme an den Rahmen, Ellbogen etwa auf Schulterhöhe.",
+   "de": "Stell dich in die Tür, Unterarme an den Rahmen, Ellbogen etwa auf Schulterhöhe.",
    "es": "Colócate en el marco de una puerta con los antebrazos apoyados en el marco y los codos más o menos a la altura de los hombros."
   },
   "Сделай небольшой шаг вперёд, пока не почувствуешь натяжение в груди.": {
@@ -4330,7 +4330,7 @@
   "Слишком глубокий шаг: тянет переднюю часть плеча, а не грудь.": {
    "en": "Step too deep: you feel it in the front of the shoulder, not the chest.",
    "de": "Zu großer Schritt: Es zieht vorn in der Schulter statt in der Brust.",
-   "es": "Paso demasiado largo: tira de la parte delantera del hombro, no del pecho."
+   "es": "Paso demasiado largo: notas tensión delante del hombro, no en el pecho."
   },
   "Стоя или сидя, спина прямая.": {
    "en": "Standing or sitting, back straight.",
@@ -4340,7 +4340,7 @@
   "Вытяни одну руку поперёк груди, другой рукой мягко прижми её выше локтя к себе.": {
    "en": "Bring one arm straight across your chest; with your other hand, gently press it toward you just above the elbow.",
    "de": "Strecke einen Arm quer vor der Brust aus und drücke ihn mit der anderen Hand oberhalb des Ellbogens sanft an dich heran.",
-   "es": "Extiende un brazo cruzado sobre el pecho y, con la otra mano, presiónalo suavemente hacia ti por encima del codo."
+   "es": "Cruza un brazo recto por delante del pecho. Con la otra mano, acércalo suavemente por encima del codo."
   },
   "Плечо растягиваемой руки поднимается к уху.": {
    "en": "The shoulder of the arm being stretched rises toward the ear.",
@@ -4364,7 +4364,7 @@
   },
   "Подними одну ногу. Таз держи ровно, опорное колено чуть согнуто.": {
    "en": "Lift one leg. Keep your pelvis level, standing knee slightly bent.",
-   "de": "Heb ein Bein an. Halte das Becken gerade, das Standbein-Knie leicht gebeugt.",
+   "de": "Heb ein Bein. Becken waagerecht, Knie des Standbeins leicht gebeugt.",
    "es": "Levanta una pierna. Mantén la pelvis nivelada y la rodilla de apoyo ligeramente flexionada."
   },
   "Держи 5–10 секунд.": {
@@ -4379,8 +4379,8 @@
   },
   "Дыши ровно всё время удержания.": {
    "en": "Breathe evenly throughout the hold.",
-   "de": "Atme während des gesamten Haltens gleichmäßig.",
-   "es": "Respira de forma regular durante todo el tiempo que mantienes la posición."
+   "de": "Atme beim Halten gleichmäßig weiter.",
+   "es": "Respira con normalidad mientras mantienes la postura."
   },
   "Таз проседает на сторону поднятой ноги.": {
    "en": "Pelvis drops toward the side of the raised leg.",
@@ -4389,8 +4389,8 @@
   },
   "Опорное колено полностью выпрямлено и «заперто».": {
    "en": "Standing knee fully straightened and locked.",
-   "de": "Das Standbein-Knie ist komplett durchgestreckt und „gesperrt“.",
-   "es": "La rodilla de apoyo está totalmente estirada y «bloqueada»."
+   "de": "Das Knie des Standbeins ist ganz durchgedrückt.",
+   "es": "Rodilla de apoyo totalmente extendida y bloqueada."
   },
   "Делай рядом со стеной или устойчивым стулом.": {
    "en": "Do it next to a wall or a sturdy chair.",
@@ -4415,7 +4415,7 @@
   "Подтянись, держа перекладину близко к груди, локти прижаты.": {
    "en": "Pull yourself up, keeping the bar close to your chest, elbows tucked in.",
    "de": "Zieh dich hoch, halte die Stange nah an der Brust, Ellbogen eng am Körper.",
-   "es": "Súbete manteniendo la barra cerca del pecho, codos pegados al cuerpo."
+   "es": "Sube con la barra cerca del pecho y los codos pegados al cuerpo."
   },
   "Заброс ног": {
    "en": "Leg swing-over",
@@ -4430,7 +4430,7 @@
   "Переворот": {
    "en": "Turnover",
    "de": "Umschwung",
-   "es": "Volteo"
+   "es": "Vuelta"
   },
   "Перекатись через перекладину животом, переходя в упор на прямых руках.": {
    "en": "Roll over the bar on your stomach into a straight-arm support.",
@@ -4445,7 +4445,7 @@
   "Из упора опустись назад подконтрольно или сойди вперёд в вис.": {
    "en": "From the support, lower yourself back under control or come forward down into a hang.",
    "de": "Lass dich aus dem Stütz kontrolliert nach hinten ab oder geh nach vorn in den Hang.",
-   "es": "Desde el apoyo, bájate hacia atrás de forma controlada o pasa hacia delante a la suspensión."
+   "es": "Desde el apoyo, baja hacia atrás con control o pasa por delante hasta quedar en suspensión."
   },
   "Руки выпрямляются раньше времени: таз отходит от перекладины.": {
    "en": "Arms straighten too early: hips drift away from the bar.",
@@ -4455,7 +4455,7 @@
   "Сильный мах ногами вместо подтягивания.": {
    "en": "Big leg swing instead of pulling up.",
    "de": "Starkes Beinschwingen statt Hochziehen.",
-   "es": "Balanceo fuerte de piernas en lugar de tirar."
+   "es": "Mucho balanceo, sin tirar hacia arriba."
   },
   "Резкое падение из упора.": {
    "en": "Dropping abruptly from the support.",
@@ -4480,7 +4480,7 @@
   "Мощно подтянись к нижней части груди, корпус немного уходит назад, локти близко.": {
    "en": "Pull up explosively to your lower chest, torso leaning back slightly, elbows close.",
    "de": "Zieh dich kraftvoll bis zur unteren Brust hoch, Oberkörper leicht nach hinten, Ellbogen eng.",
-   "es": "Tira con potencia hasta la parte baja del pecho, con el torso ligeramente hacia atrás y los codos cerca."
+   "es": "Tira fuerte hasta la parte baja del pecho, tronco algo inclinado atrás y codos pegados."
   },
   "Выведи над перекладиной сначала одну руку, переводя локоть вверх, затем вторую.": {
    "en": "Bring one arm over the bar first, driving the elbow up, then the other.",
@@ -4495,12 +4495,12 @@
   "Выжми себя до упора на прямых руках, корпус над перекладиной.": {
    "en": "Press yourself up to support on straight arms, torso above the bar.",
    "de": "Drück dich in den Stütz mit gestreckten Armen hoch, Oberkörper über der Stange.",
-   "es": "Empuja hasta el apoyo con los brazos estirados, con el torso por encima de la barra."
+   "es": "Empuja hasta quedar en apoyo sobre la barra, con los brazos extendidos."
   },
   "Опустись обратно в вис подконтрольно, не обрываясь.": {
    "en": "Lower back into the hang under control, don't drop.",
    "de": "Senk dich kontrolliert zurück in den Hang, ohne dich fallen zu lassen.",
-   "es": "Baja de nuevo a la posición colgada de forma controlada, sin dejarte caer."
+   "es": "Vuelve a la suspensión con control, sin dejarte caer."
   },
   "Подтягивание слишком низкое: не хватает высоты для перехода.": {
    "en": "Pull too low: not enough height for the transition.",
@@ -4514,13 +4514,13 @@
   },
   "Сильный кипп и рывки, которыми гасят нехватку силы.": {
    "en": "Big kip and jerking to make up for a lack of strength.",
-   "de": "Starker Kip und ruckartige Bewegungen, um fehlende Kraft auszugleichen.",
-   "es": "Kipping fuerte y tirones para compensar la falta de fuerza."
+   "de": "Starkes Schwungholen und Reißen, um fehlende Kraft auszugleichen.",
+   "es": "Mucho impulso y tirones para compensar la falta de fuerza."
   },
   "К элементу переходи, когда уверенно делаешь базу: строгие подтягивания и отжимания на брусьях с запасом.": {
    "en": "Move on to this skill once you're confident with the basics: strict pull-ups and parallel bar dips with reps to spare.",
    "de": "Geh erst zu diesem Element über, wenn du die Basis sicher beherrschst: strikte Klimmzüge und Dips am Barren mit Reserve.",
-   "es": "Pasa a este elemento cuando domines con seguridad la base: dominadas estrictas y fondos en paralelas con margen."
+   "es": "Pasa a este ejercicio cuando te sobren repeticiones de dominadas estrictas y fondos en paralelas."
   },
   "Вис хватом сверху на ширине плеч, «глубокий» хват: запястья чуть над перекладиной.": {
    "en": "Hang with an overhand grip at shoulder width, using a \"deep\" grip: wrists slightly above the bar.",
@@ -4540,12 +4540,12 @@
   "Выжми себя до упора на прямых руках.": {
    "en": "Press yourself up into support with straight arms.",
    "de": "Drück dich in den Stütz mit gestreckten Armen.",
-   "es": "Empújate hasta el apoyo con los brazos extendidos."
+   "es": "Sube al apoyo con los brazos extendidos."
   },
   "Опустись обратно в вис подконтрольно.": {
    "en": "Lower back down into the hang under control.",
    "de": "Senk dich kontrolliert zurück in den Hang.",
-   "es": "Baja de nuevo a la posición colgada de forma controlada."
+   "es": "Vuelve a la suspensión con control."
   },
   "Подтягивание слишком низкое: переход не получается.": {
    "en": "Pulling too low: the transition doesn't work.",
@@ -4579,7 +4579,7 @@
   },
   "Опускайся, отводя таз назад, колени идут по направлению носков. Пятки прижаты к площадке.": {
    "en": "Lower by sending your hips back, knees tracking your toes. Heels pressed to the platform.",
-   "de": "Senk dich ab, indem du die Hüfte nach hinten schiebst, die Knie folgen den Zehen. Fersen fest auf der Plattform.",
+   "de": "Schieb beim Absenken die Hüfte zurück. Knie in Richtung Zehen, Fersen fest auf der Plattform.",
    "es": "Baja llevando la cadera atrás, con las rodillas en la dirección de las puntas. Talones pegados a la plataforma."
   },
   "Опускайся до глубины, где спина остаётся прямой, а пятки не отрываются.": {
@@ -4589,7 +4589,7 @@
   },
   "Вставай, толкаясь всей стопой. Вверху колени не выпрямляй до щелчка.": {
    "en": "Stand up pushing through your whole foot. Don't snap your knees straight at the top.",
-   "de": "Steh auf, indem du mit dem ganzen Fuß drückst. Oben die Knie nicht ruckartig durchstrecken.",
+   "de": "Drück dich über den ganzen Fuß hoch. Oben die Knie nicht ruckartig durchstrecken.",
    "es": "Sube empujando con todo el pie. Arriba, no bloquees las rodillas de golpe."
   },
   "Пятки отрываются, вес уходит на носки.": {
@@ -4604,7 +4604,7 @@
   },
   "Рывок вверх с отбивом снизу.": {
    "en": "Jerking up with a bounce out of the bottom.",
-   "de": "Ruckartig hoch mit Abfedern unten.",
+   "de": "Mit Schwung von unten hoch.",
    "es": "Subir de golpe rebotando abajo."
   },
   "Перед подходом осмотри тренажёр: рычаг ходит плавно, ничего не шатается, не скрипит и не болтается, крепёж на месте. Если что-то сломано или повреждено — не занимайся на нём.": {
@@ -4618,24 +4618,24 @@
    "es": "Después de llover, el asiento, los apoyos y las asas resbalan: sécalos o espera. Al sol el metal puede calentarse mucho y con frío puede quemar: lleva guantes."
   },
   "Сиденье на уличных тренажёрах обычно не регулируется. Если тренажёр не подходит по росту и сустав работает в неудобном положении, сократи амплитуду или выбери другое упражнение.": {
-   "en": "Seats on outdoor machines usually can't be adjusted. If the machine doesn't fit your height and a joint works in an awkward position, shorten the range or choose another exercise.",
+   "en": "Outdoor machines usually have fixed seats. If the fit puts a joint at an awkward angle, shorten the range of motion or choose another exercise.",
    "de": "Der Sitz an Outdoor-Geräten ist meist nicht verstellbar. Passt das Gerät nicht zu deiner Größe und ein Gelenk arbeitet in einer ungünstigen Position, verkürze den Bewegungsumfang oder wähle eine andere Übung.",
-   "es": "El asiento de las máquinas al aire libre no suele regularse. Si la máquina no se ajusta a tu altura y una articulación trabaja en mala posición, acorta el recorrido o elige otro ejercicio."
+   "es": "El asiento no suele ser regulable. Si la máquina no se adapta a tu altura y fuerza una articulación, acorta el recorrido o cambia de ejercicio."
   },
   "Перед подходом поставь нагрузку: груз — на нужный номер шкалы (ближе к оси рычага — легче), диски — до упора и с фиксатором, если он есть. Начинай с самой лёгкой ступени.": {
-   "en": "Set the load before the set: the weight on the right scale number (closer to the lever's pivot is lighter), plates pushed all the way on with a collar if there is one. Start at the lightest step.",
-   "de": "Stell vor dem Satz die Last ein: Gewicht auf die passende Skalennummer (näher an der Hebelachse ist leichter), Scheiben bis zum Anschlag und mit Verschluss, falls vorhanden. Beginne mit der leichtesten Stufe.",
-   "es": "Ajusta la carga antes de la serie: el peso en el número adecuado de la escala (más cerca del eje de la palanca es más ligero), discos hasta el tope y con cierre si lo hay. Empieza por el nivel más ligero."
+   "en": "Set the load before your set. Slide the weight to the right mark (closer to the pivot is lighter). Push plates fully on; use a collar if fitted. Start at the lowest setting.",
+   "de": "Stell die Last vor dem Satz ein: Gewicht auf die passende Markierung (näher an der Achse ist leichter). Scheiben ganz aufschieben und ggf. sichern. Fang auf der leichtesten Stufe an.",
+   "es": "Ajusta la carga antes de la serie. Pon el peso en la marca (más cerca del eje, menos carga). Mete los discos hasta el tope y fíjalos si hay cierre. Empieza por el nivel más ligero."
   },
   "Не бросай рычаг в нижней точке: он должен мягко дойти до упора. Следи, чтобы рядом с ходом рычага не было детей и других людей.": {
-   "en": "Don't drop the lever at the bottom: it should come gently to the stop. Make sure no children or other people are near the lever's path.",
+   "en": "Don't drop the lever at the bottom: guide it gently to the stop. Keep children and others clear of its path.",
    "de": "Lass den Hebel unten nicht fallen: Er soll sanft am Anschlag ankommen. Achte darauf, dass keine Kinder oder anderen Personen im Bewegungsbereich des Hebels sind.",
-   "es": "No sueltes la palanca abajo: debe llegar suave al tope. Asegúrate de que no haya niños ni otras personas cerca del recorrido de la palanca."
+   "es": "No sueltes la palanca abajo: llévala con suavidad hasta el tope. Que no haya niños ni otras personas cerca de su recorrido."
   },
   "Перед тренировкой разогрейся: быстрая ходьба, лёгкий бег или разминка суставов.": {
    "en": "Warm up before training: brisk walking, light jogging or joint mobility.",
    "de": "Wärm dich vor dem Training auf: zügiges Gehen, lockeres Laufen oder Gelenkmobilisation.",
-   "es": "Calienta antes de entrenar: caminar rápido, trotar suave o movilidad articular."
+   "es": "Calienta antes: camina deprisa, trota suave o haz movilidad articular."
   },
   "Спина и таз прижаты к спинке и сиденью.": {
    "en": "Back and hips pressed to the backrest and seat.",
@@ -4644,13 +4644,13 @@
   },
   "Выжимай платформу, толкая всей стопой.": {
    "en": "Press the platform away, pushing through your whole foot.",
-   "de": "Drück die Plattform weg, mit dem ganzen Fuß.",
+   "de": "Drück die Plattform mit dem ganzen Fuß weg.",
    "es": "Empuja la plataforma con todo el pie."
   },
   "Возвращай подконтрольно примерно до прямого угла в коленях.": {
-   "en": "Return under control to about a right angle at the knees.",
+   "en": "Return with control to about a right angle at the knees.",
    "de": "Kontrolliert zurück bis etwa zum rechten Winkel in den Knien.",
-   "es": "Vuelve de forma controlada hasta que las rodillas formen más o menos un ángulo recto."
+   "es": "Vuelve con control hasta doblar las rodillas casi en ángulo recto."
   },
   "Таз отрывается от сиденья в нижней точке.": {
    "en": "The hips lift off the seat at the bottom.",
@@ -4663,9 +4663,9 @@
    "es": "Espalda pegada al respaldo, pies en el suelo o en el reposapiés."
   },
   "Рукояти примерно на уровне середины груди; если сиденье не регулируется, сядь так, чтобы локти не уходили за линию корпуса.": {
-   "en": "Handles at about mid-chest height; if the seat doesn't adjust, sit so your elbows don't go behind the line of your torso.",
-   "de": "Griffe etwa auf mittlerer Brusthöhe; ist der Sitz nicht verstellbar, setz dich so, dass die Ellbogen nicht hinter die Körperlinie gehen.",
-   "es": "Asas más o menos a mitad del pecho; si el asiento no se regula, siéntate de forma que los codos no pasen por detrás de la línea del tronco."
+   "en": "Handles at mid-chest. If the seat is fixed, sit so your elbows don't go behind your torso.",
+   "de": "Griffe etwa auf Höhe der Brustmitte. Ist der Sitz fest, setz dich so, dass die Ellbogen nicht hinter den Oberkörper geraten.",
+   "es": "Asas a media altura del pecho. Si el asiento es fijo, siéntate sin llevar los codos por detrás del tronco."
   },
   "Выжимай рукояти вперёд, не выпрямляя локти до упора.": {
    "en": "Press the handles forward without locking your elbows.",
@@ -4683,23 +4683,23 @@
    "es": "La espalda se separa del respaldo al hacer fuerza."
   },
   "Пять точек опоры: затылок, плечи с верхом спины и ягодицы на скамье, обе стопы на земле. Все пять сохраняются весь подход.": {
-   "en": "Five points of contact: head, shoulders with upper back, and glutes on the bench, both feet on the ground. All five stay for the whole set.",
+   "en": "Five points of contact: back of head, shoulders and upper back, and glutes on the bench; both feet down. Keep all five for the set.",
    "de": "Fünf Kontaktpunkte: Hinterkopf, Schultern mit oberem Rücken und Gesäß auf der Bank, beide Füße auf dem Boden. Alle fünf bleiben den ganzen Satz über.",
-   "es": "Cinco puntos de apoyo: cabeza, hombros con la parte alta de la espalda y glúteos en el banco, y los dos pies en el suelo. Los cinco se mantienen toda la serie."
+   "es": "Cinco apoyos: cabeza por detrás, hombros y espalda alta, y glúteos en el banco; ambos pies en el suelo. Mantén los cinco toda la serie."
   },
   "Ляг так, чтобы рукояти были над серединой груди. Хват чуть шире плеч.": {
    "en": "Lie so the handles are above mid-chest. Grip slightly wider than shoulders.",
-   "de": "Leg dich so hin, dass die Griffe über der Brustmitte sind. Griff etwas breiter als schulterbreit.",
+   "de": "Leg dich so hin, dass die Griffe über der Brustmitte sind. Griff etwas weiter als schulterbreit.",
    "es": "Túmbate de forma que las asas queden sobre la mitad del pecho. Agarre algo más ancho que los hombros."
   },
   "Выжимай рукояти вверх до почти прямых рук, локти не замыкай.": {
    "en": "Press the handles up until your arms are almost straight; don't lock your elbows.",
-   "de": "Drück die Griffe nach oben, bis die Arme fast gestreckt sind, Ellbogen nicht blockieren.",
-   "es": "Empuja las asas hacia arriba hasta casi estirar los brazos, sin bloquear los codos."
+   "de": "Drück die Griffe hoch, bis die Arme fast gestreckt sind. Ellbogen nicht durchstrecken.",
+   "es": "Empuja las asas arriba hasta casi extender los brazos, sin bloquear los codos."
   },
   "Опускай медленно, пока рукояти не окажутся чуть выше груди. Рычаг не должен падать на упор.": {
    "en": "Lower slowly until the handles are just above your chest. The lever mustn't drop onto the stop.",
-   "de": "Senk langsam, bis die Griffe knapp über der Brust sind. Der Hebel darf nicht auf den Anschlag fallen.",
+   "de": "Senk die Griffe langsam bis knapp über die Brust. Lass den Hebel nicht auf den Anschlag fallen.",
    "es": "Baja despacio hasta que las asas queden justo encima del pecho. La palanca no debe caer sobre el tope."
   },
   "Лёг не там: рукояти идут к шее или к животу.": {
@@ -4725,22 +4725,22 @@
   "Возьмись за рукояти над головой, руки прямые, корпус слегка отклонён назад.": {
    "en": "Grip the handles overhead, arms straight, torso leaning slightly back.",
    "de": "Greif die Griffe über dem Kopf, Arme gestreckt, Oberkörper leicht nach hinten geneigt.",
-   "es": "Agarra las asas por encima de la cabeza, brazos rectos, tronco algo inclinado hacia atrás."
+   "es": "Agarra las asas sobre la cabeza, brazos extendidos y tronco algo inclinado atrás."
   },
   "Опусти плечи вниз и тяни рукояти к верху груди, локти идут вниз и назад.": {
-   "en": "Pull your shoulders down and pull the handles to your upper chest, elbows going down and back.",
-   "de": "Zieh die Schultern nach unten und die Griffe zur oberen Brust, die Ellbogen gehen nach unten und hinten.",
+   "en": "Lower your shoulders and pull the handles to your upper chest, elbows down and back.",
+   "de": "Senk die Schultern und zieh die Griffe zur oberen Brust. Führ die Ellbogen nach unten und hinten.",
    "es": "Baja los hombros y tira de las asas hacia la parte alta del pecho, con los codos hacia abajo y atrás."
   },
   "Отпускай рукояти вверх до прямых рук подконтрольно.": {
-   "en": "Let the handles go up under control to straight arms.",
-   "de": "Lass die Griffe kontrolliert nach oben bis zu gestreckten Armen.",
+   "en": "Guide the handles up until your arms are straight.",
+   "de": "Führ die Griffe kontrolliert hoch, bis die Arme gestreckt sind.",
    "es": "Deja subir las asas de forma controlada hasta estirar los brazos."
   },
   "Рывок вниз и бросок рычага вверх.": {
    "en": "Jerking down and letting the lever fly up.",
    "de": "Ruckartig nach unten ziehen und den Hebel nach oben schnellen lassen.",
-   "es": "Tirar de golpe hacia abajo y soltar la palanca hacia arriba."
+   "es": "Tirón hacia abajo y vuelta brusca de la palanca."
   },
   "Корпус вертикально, спина прямая, руки вытянуты к рукоятям.": {
    "en": "Torso upright, back straight, arms reaching for the handles.",
@@ -4748,8 +4748,8 @@
    "es": "Tronco vertical, espalda recta, brazos estirados hacia las asas."
   },
   "Тяни рукояти к поясу, сводя лопатки, локти идут назад вдоль корпуса.": {
-   "en": "Pull the handles to your waist, squeezing your shoulder blades, elbows going back along your torso.",
-   "de": "Zieh die Griffe zur Taille, Schulterblätter zusammen, die Ellbogen gehen am Körper entlang nach hinten.",
+   "en": "Pull the handles to your waist, shoulder blades together and elbows back along your sides.",
+   "de": "Zieh die Griffe zur Taille, die Schulterblätter zusammen und die Ellbogen eng am Körper nach hinten.",
    "es": "Tira de las asas hacia la cintura juntando las escápulas, con los codos hacia atrás junto al tronco."
   },
   "Basics of Strength and Conditioning Manual: хваты, дыхание, страховка, упражнения": {
@@ -4764,8 +4764,8 @@
   },
   "Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3": {
    "en": "IPF Technical Rules, in force from 01.03.2026, sections 4.1–4.3",
-   "de": "IPF Technische Regeln, gültig ab 01.03.2026, Abschnitte 4.1–4.3",
-   "es": "Reglamento técnico de la IPF, vigente desde el 01.03.2026, apartados 4.1–4.3"
+   "de": "IPF Technical Rules (gültig ab 01.03.2026, Abschnitte 4.1–4.3)",
+   "es": "IPF Technical Rules (vigente desde el 01.03.2026, apartados 4.1–4.3)"
   },
   "Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)": {
    "en": "Strength training exercises (home dumbbell programme, 2008, revised 2011)",
@@ -4804,8 +4804,8 @@
   },
   "IPF (Международная федерация пауэрлифтинга) — Технические правила IPF, действуют с 01.03.2026, разделы 4.1–4.3": {
    "en": "IPF (International Powerlifting Federation) — IPF Technical Rules, in force from 01.03.2026, sections 4.1–4.3",
-   "de": "IPF (Internationaler Kraftdreikampfverband) — IPF Technische Regeln, gültig ab 01.03.2026, Abschnitte 4.1–4.3",
-   "es": "IPF (Federación Internacional de Powerlifting) — Reglamento técnico de la IPF, vigente desde el 01.03.2026, apartados 4.1–4.3"
+   "de": "IPF (Internationaler Kraftdreikampfverband) — IPF Technical Rules (gültig ab 01.03.2026, Abschnitte 4.1–4.3)",
+   "es": "IPF (Federación Internacional de Powerlifting) — IPF Technical Rules (vigente desde el 01.03.2026, apartados 4.1–4.3)"
   },
   "Harvard Health Publishing — Strength training exercises (домашняя программа с гантелями, 2008, пересмотр 2011)": {
    "en": "Harvard Health Publishing — Strength training exercises (home dumbbell programme, 2008, revised 2011)",
@@ -4837,5 +4837,6 @@
    "de": "Harvard Health Publishing — Stretching exercises (überarbeitet 26.04.2011)",
    "es": "Harvard Health Publishing — Stretching exercises (revisado el 26.04.2011)"
   }
- }
+ },
+ "review": "Миша 08.12.2026: 276 правок в 207 строках; Fable 08.12.2026: 254 приняты, 12 поправлены, 10 отклонены (review/decisions.csv). Носитель языка не вычитывал, техника ждёт тренера."
 }
