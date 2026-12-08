@@ -681,6 +681,7 @@ function wfCatRefresh(form){
  else{const found=wfCatFound(q),all=q.trim()||box.dataset.all==='1',shown=all?found:found.slice(0,12);
   list.innerHTML=found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>';}
  const actions=form.querySelector('.template-actions');if(actions)actions.hidden=!count;
+ const empty=form.closest('.sheet')?.querySelector('.wf-start-empty');if(empty)empty.hidden=!!count;
 }
 function wfCatInstall(){
  const form=document.getElementById('template-form');if(!form||form.querySelector('.wf-cat'))return;
@@ -688,12 +689,15 @@ function wfCatInstall(){
  const html=`<div class="wf-cat"><p class="wf-cat-label"></p><div class="library-search-row picker-search-row wf-cat-searchrow"><label class="search library-search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="template-picker-filters">${pickerFiltersMarkup()}</div><div class="wf-cat-list exercise-list"></div></div>`;
  if(add)add.outerHTML=html;else{const items=form.querySelector('#template-items');if(!items)return;items.insertAdjacentHTML('afterend',html);}
  if(!form.dataset.id){const h=form.closest('.sheet')?.querySelector('.sheet-top h2,.sheet-top h1,.sheet-top .sheet-title');if(h&&/Создать/.test(h.textContent))h.textContent='Новая тренировка';}
+ // «Начать пустую» (Астамур 08.12.2026, после живой тренировки): справа в заголовке новой тренировки, пока упражнений нет.
+ if(!form.dataset.id){const top=form.closest('.sheet')?.querySelector('.sheet-top');if(top&&!top.querySelector('.wf-start-empty'))top.insertAdjacentHTML('beforeend',`<button type="button" class="text-btn wf-new wf-start-empty" data-action="wf-start-empty">${icon('play')} Начать пустую</button>`);}
  form.querySelector('.wf-cat').dataset.open=wfCatFormIds(form).length?'0':'1';
  const items=form.querySelector('#template-items');if(items)new MutationObserver(()=>wfCatRefresh(form)).observe(items,{childList:true});
  wfCatRefresh(form);
 }
 new MutationObserver(()=>wfCatInstall()).observe(document.getElementById('modal-root'),{childList:true,subtree:true});
 document.addEventListener('input',ev=>{if(!ev.target.matches?.('.wf-cat-search'))return;wfCatRefresh(ev.target.closest('#template-form'));});
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-start-empty"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const title=String(document.querySelector('#template-form [name=title]')?.value||'').trim();closeSheet();startWorkout(undefined,title||undefined);},true);
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-cat-more"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const box=b.closest('.wf-cat');box.dataset.all='1';wfCatRefresh(b.closest('#template-form'));},true);
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-cat-add"]');if(!b)return;

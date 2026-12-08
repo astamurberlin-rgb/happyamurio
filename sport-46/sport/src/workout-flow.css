@@ -475,3 +475,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-detail-heading:has(~.wf-plan){margin-bottom:var(--happy-space-sheet-title)}
 .wf-plan>.wf-plan-title{margin:0;min-height:0;align-items:center}
 .wf-plan>.wf-plan-title .wf-plan-edit{margin-block:calc((var(--happy-type-section-title-size) * 1.25 - var(--happy-size-pill)) / 2)}
+/* «Начать пустую» справа в заголовке новой тренировки (08.12.2026). */
+.sheet-top .wf-start-empty{margin-left:auto}
+.sheet-top .wf-start-empty[hidden]{visibility:hidden}
