@@ -1,5 +1,5 @@
 /* RFC 5545 export. Stable UIDs identify updates; importing remains the calendar's job. */
-function calendarEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
+function calendarEscape(s){return String(i18nText(s)).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
 function calendarFold(line){let out='',bytes=0;for(const char of line){const size=new TextEncoder().encode(char).length;if(bytes+size>75){out+='\r\n ';bytes=1;}out+=char;bytes+=size;}return out;}
 function calendarWall(s){return s.slice(0,16).replace(/[-:]/g,'')+'00';}
 function calendarStamp(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}

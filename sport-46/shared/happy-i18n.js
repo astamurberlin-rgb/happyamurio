@@ -73,6 +73,13 @@ function lastNumber(m,i){
  for(let j=i;j>=1;j--){const x=/([−\-]?\d[\d\s]*(?:[.,]\d+)?)\s*$/.exec(m[j]||'');if(x)return parseFloat(x[1].replace(/\s/g,'').replace(',','.'))}
  return null;
 }
+/* «1 Tage», «1 sets» из шаблона с готовым множественным словом → «1 Tag», «1 set»: форма после 1 из forms (08.12.2026) */
+let ONE=null;
+function single(out){
+ if(!dict.forms.size||!/(^|[^\d.,])1 /.test(out))return out;
+ if(!ONE||ONE.d!==dict){ONE={d:dict,m:new Map()};for(const f of dict.forms.values())if(f[0]!==f[1])ONE.m.set(f[1],f[0])}
+ return out.replace(/(^|[^\d.,])1 ([\p{L}-]+)/gu,(all,pre,w)=>ONE.m.has(w)?pre+'1 '+ONE.m.get(w):all);
+}
 function fromTemplate(text){
  for(const t of dict.tpl){
   if(!text.includes(t.longest))continue;
@@ -86,7 +93,7 @@ function fromTemplate(text){
    else if(CYR.test(v)){const x=tr(norm(v));if(x!==null)v=x}
    out=out.split(name).join(v);
   });
-  return out;
+  return single(out);
  }
  return null;
 }
@@ -102,6 +109,7 @@ function fromParts(text,seps=[' · ',' — ',' / ',' → ']){
 }
 const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const SHORT=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const PREP={en:{'с':'from','до':'until','по':'through'},de:{'с':'ab','до':'bis','по':'bis'},es:{'с':'desde el','до':'hasta el','по':'hasta el'}};
 function fromDate(text){
  const m=/^(\d{1,2}) ([а-яё]+)\.?(?: (\d{4}))?$/.exec(text);if(!m)return null;
  let mon=MONTHS.indexOf(m[2]),style='long';
@@ -137,6 +145,11 @@ function byNumber(n,w){
 function number(s){return lang==='en'?s.replace(/(\d),(\d)/g,'$1.$2'):s}
 function fromNumber(text){
  const d=fromDate(text);if(d)return d;
+ // «8 декабря, 10:00–11:00» — дата и остаток через запятую; «с 8 декабря» — с предлогом (08.12.2026)
+ let q=/^(\d{1,2} [а-яё]+\.?(?: \d{4})?), ([\s\S]+)$/.exec(text);
+ if(q){const a=fromDate(q[1]),b=CYR.test(q[2])?tr(norm(q[2])):q[2];if(a&&b!==null)return a+', '+b}
+ q=/^(с|до|по) (\d{1,2} [а-яё]+\.?(?: \d{4})?)$/.exec(text);
+ if(q){const a=fromDate(q[2]),w=(PREP[lang]||{})[q[1]];if(a&&w)return w+' '+a}
  // «0/62 г» — съедено из нормы: число через дробь и единица
  let m=/^([−+\-]?\d[\d\s.,:]*(?:\/\s*\d[\d\s.,]*)?)\s*(\S[\s\S]*)$/.exec(text);
  if(m&&CYR.test(m[2])){
@@ -147,7 +160,7 @@ function fromNumber(text){
  // «1 из 8», «из 750 мкг», «до 2 л»: короткий предлог, число и единица (у шаблона «из {n}» нет русского «якоря») (08.12.2026)
  m=/^(\d+) из (\d+)$/.exec(text);
  if(m){const w=tr('из');if(w!==null)return m[1]+' '+w+' '+m[2]}
- m=/^(из|до|от|по|около|на|с)\s+([−+\-]?\d[\d\s.,]*)(?:\s+(\S[\s\S]*))?$/.exec(text);
+ m=/^(из|до|от|по|около)\s+([−+\-]?\d[\d\s.,]*)(?:\s+(\S[\s\S]*))?$/.exec(text);
  if(m){
   const w=tr(m[1]),n=parseFloat(m[2].replace(/\s/g,'').replace(',','.'));
   const u=m[3]?(byNumber(n,norm(m[3]))||tr(norm(m[3]))):'';
@@ -184,11 +197,24 @@ function tr(text){
  if(out===null)out=fromParts(text);
  if(out===null)out=fromNumber(text);
  if(out===null)out=fromTemplate(text);
- if(out===null)out=fromParts(text,[': ']);
+ if(out===null)out=fromParts(text,[': ',', ']);
  memo.set(text,out);
  return out;
 }
 function t(ru){const x=lang==='ru'?null:tr(norm(ru));return x===null?ru:x}
+/* текст не для экрана — выгрузка, «Поделиться», картинка отчёта, файл календаря (08.12.2026): строка за строкой, как на экране;
+   ЗАГЛАВНЫЕ остаются заглавными. По-русски — как есть. */
+function text(s){
+ if(s==null||lang==='ru'||!dict)return s;
+ return String(s).split('\n').map(line=>{
+  const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(line);if(!m[2]||!CYR.test(m[2]))return line;
+  const caps=/[А-ЯЁ]{2}/.test(m[2])&&!/[а-яё]/.test(m[2]);
+  const low=caps?m[2][0]+m[2].slice(1).toLowerCase():m[2];
+  let x=t(low);if(x===low)x=t(m[2]);
+  if(x!==low&&x!==m[2]&&caps)x=x.toUpperCase();
+  return m[1]+x+m[3];
+ }).join('\n');
+}
 
 /* ── экран ── */
 function skipped(el){
@@ -297,7 +323,7 @@ function set(chosen){
 
 /* доп. данные словаря для кода приложения: HappyI18n.data('usda') — подписи мер USDA (Meal) */
 function data(name){return dict&&lang!=='ru'?dict[name]||null:null}
-root.HappyI18n={LANGS,NAMES,set,t,effective,phone,data,
+root.HappyI18n={LANGS,NAMES,set,t,text,effective,phone,data,
  get lang(){return lang},
  missing:()=>[...missing].sort()};
 /* до входа и до загрузки профиля — то, что выбрано на этом устройстве в прошлый раз (или язык телефона) */

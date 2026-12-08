@@ -64,15 +64,20 @@
     var out={};fs.forEach(function(f){var sum=0,known=0;rows.forEach(function(r){var n=finite(r.values[f.key]);if(n!=null){sum+=n;known++}});out[f.key]={value:known?sum:null,known:known,total:rows.length}});return out;
   }
   function aggregateText(total,format){var f=format||function(n){return n==null?'—':String(n)};return (total.value!=null&&total.known<total.total?'':'')+f(total.value);}
+  /* язык интерфейса (HappyI18n, 08.12.2026): подписи файла и картинки отчёта — на нём; по-английски дробь с точкой */
+  function L(s){return root.HappyI18n&&root.HappyI18n.text?root.HappyI18n.text(s):s}
+  function lang(){return root.HappyI18n&&root.HappyI18n.lang||'ru'}
+  function yesNo(v){var x={en:['yes','no'],de:['ja','nein'],es:['sí','no']}[lang()];return x?x[v?0:1]:(v?'да':'нет')}
   function csvCell(value){
     if(value==null)return '';
-    var s=typeof value==='number'?String(Math.round(value*1e6)/1e6).replace('.',','):String(value);
+    var s=typeof value==='number'?(lang()==='en'?String(Math.round(value*1e6)/1e6):String(Math.round(value*1e6)/1e6).replace('.',',')):String(value);
+    if(typeof value!=='number'&&!/^[\[{]/.test(s))s=L(s);
     if(typeof value!=='number'&&/^[\s]*[=+@\-]/.test(s))s="'"+s;
     return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
   }
   function csv(rows,fs){
     var columns=['Дата','Приём пищи','Продукт','Масса, г','Количество','Мера','Время','Время вручную','Источник калорий и БЖУ','Источник остальных нутриентов','Код состава','ID записи','ID продукта'].concat(fs.map(function(f){return f.title+', '+f.unit+' ['+f.key+']'})).concat(['Тип записи','Состав добавки (снимок JSON)']);
-    return '\uFEFF'+[columns.map(csvCell).join(';')].concat(rows.map(function(r){return [r.date,r.section,r.name,r.grams,r.quantity,r.unit,r.time,r.manual?'да':'нет',r.source,r.nutrientSource,r.code,r.id,r.foodId].concat(fs.map(function(f){return r.statuses&&r.statuses[f.key]==='not_detected'?'не обнаружено':r.statuses&&r.statuses[f.key]==='trace'?'Tr':r.kind==='supplement'&&r.statuses[f.key]==='conflict'?'конфликт':r.kind==='supplement'&&r.values[f.key]==null?'нет данных':r.values[f.key]})).concat([r.kind==='supplement'?'Добавка':'Еда',r.kind==='supplement'?JSON.stringify(r.components||[]):'']).map(csvCell).join(';')})).join('\r\n')+'\r\n';
+    return '\uFEFF'+[columns.map(csvCell).join(';')].concat(rows.map(function(r){return [r.date,r.section,r.name,r.grams,r.quantity,r.unit,r.time,yesNo(r.manual),r.source,r.nutrientSource,r.code,r.id,r.foodId].concat(fs.map(function(f){return r.statuses&&r.statuses[f.key]==='not_detected'?'не обнаружено':r.statuses&&r.statuses[f.key]==='trace'?'Tr':r.kind==='supplement'&&r.statuses[f.key]==='conflict'?'конфликт':r.kind==='supplement'&&r.values[f.key]==null?'нет данных':r.values[f.key]})).concat([r.kind==='supplement'?'Добавка':'Еда',r.kind==='supplement'?JSON.stringify(r.components||[]):'']).map(csvCell).join(';')})).join('\r\n')+'\r\n';
   }
   function wrap(text,max){
     var out=[],line='';String(text).split(/\s+/).forEach(function(word){
@@ -179,7 +184,7 @@
   function renderPage(blocks,index,count,r){
     var cv=doc.createElement('canvas');cv.width=W;cv.height=H;var c=cv.getContext('2d');
     c.fillStyle='#fbf7f6';c.fillRect(0,0,W,H);
-    function text(value,x,y,size,weight,color,align){c.font=(weight||500)+' '+size+'px system-ui,-apple-system,"Segoe UI",sans-serif';c.fillStyle=color||'#382b35';c.textAlign=align||'left';c.fillText(String(value),x,y)}
+    function text(value,x,y,size,weight,color,align){c.font=(weight||500)+' '+size+'px system-ui,-apple-system,"Segoe UI",sans-serif';c.fillStyle=color||'#382b35';c.textAlign=align||'left';c.fillText(L(String(value)),x,y)}
     function card(y,h,color){roundRect(c,64,y,1112,h,22);c.fillStyle=color||'#fff';c.fill()}
     var g=c.createLinearGradient(0,0,W,220);g.addColorStop(0,'#702c4d');g.addColorStop(1,'#ad4a6a');c.fillStyle=g;c.fillRect(0,0,W,222);
     text('HAPPY MEAL',72,65,25,700,'#f3dce5');text('Питание',72,130,52,750,'#fff');
@@ -199,7 +204,7 @@
         card(y,b.h-8);b.lines.forEach(function(line,i){text(line,92,y+39+i*35,29,650)});
         var yy=y+b.lines.length*35+36,row=b.row,metaLines=b.metaLines||[portionText(row,fmt)];
         metaLines.forEach(function(line,i){text(line,92,yy+i*29,25,500,'#756573')});if(b.energy)text(fmt(row.values.kcal)+' ккал',1146,yy,26,700,'#77334f','right');
-        if(b.macros)text('Б '+fmt(row.values.prot)+' г    Ж '+fmt(row.values.fat)+' г    У '+fmt(row.values.carb)+' г',92,yy+(metaLines.length-1)*29+37,24,500,'#756573');return;
+        if(b.macros)text(L('Б')+' '+fmt(row.values.prot)+' '+L('г')+'    '+L('Ж')+' '+fmt(row.values.fat)+' '+L('г')+'    '+L('У')+' '+fmt(row.values.carb)+' '+L('г'),92,yy+(metaLines.length-1)*29+37,24,500,'#756573');return;
       }
       if(b.kind==='supplement-component'){card(y,b.h-4);b.lines.forEach(function(line,i){text(line,108,y+31+i*29,22,500,'#756573')});return;}
       if(b.kind==='nutrient'){
@@ -234,7 +239,7 @@
   function sharePdf(){
     if(!state.pdf)return;var file=new File([state.pdf],stem()+'.pdf',{type:'application/pdf'});
     if(!navigator.share||!navigator.canShare||!navigator.canShare({files:[file]})){status('Отправка файлов здесь недоступна. Сохрани PDF и отправь его из «Файлов».');return}
-    navigator.share({files:[file],title:'Happy Meal — отчёт о питании'}).then(function(){status('Отчёт передан выбранному приложению')},function(e){if(e.name!=='AbortError')status('Не удалось открыть отправку. Можно сохранить PDF и отправить его из «Файлов».')});
+    navigator.share({files:[file],title:L('Happy Meal — отчёт о питании')}).then(function(){status('Отчёт передан выбранному приложению')},function(e){if(e.name!=='AbortError')status('Не удалось открыть отправку. Можно сохранить PDF и отправить его из «Файлов».')});
   }
   async function printReport(){
     if(!state.pages.length)return;var container=el('mrPrintPages');container.replaceChildren();

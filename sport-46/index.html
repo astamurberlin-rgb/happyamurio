@@ -4658,6 +4658,8 @@ if(SportData.signedIn()){
  SportData.store.shared(HappyAppLinks.DOC.app,HappyAppLinks.DOC.name).subscribe(e=>{if(e.origin!=='local')SportData.adopt()});
 }
 
+/* текст не для экрана (поделиться, буфер, файл календаря) — на языке интерфейса (08.12.2026) */
+function i18nText(s){return window.HappyI18n&&HappyI18n.text?HappyI18n.text(s):s}
 'use strict';
 const SEED=JSON.parse(document.getElementById('seed-data').textContent);
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -4771,7 +4773,7 @@ function workoutSummaryMetrics(w){
 function workoutExtraMetrics(w){const v=volume(w),d=workoutDistance(w);if(!(v>0)&&d==null)return '';return `<div class="workout-extra-metrics">${v>0?`<div><strong>${fmt(v>=1000?v/1000:v)} ${v>=1000?'т':'кг'}</strong><small>Тоннаж</small></div>`:''}${d!=null?`<div><strong>${fmt(d>=1000?d/1000:d)} ${d>=1000?'км':'м'}</strong><small>Дистанция</small></div>`:''}</div>`}
 
 function showWorkoutPulse(w){const samples=workoutPulseSamples(w),avg=workoutAveragePulse(w);let chart='';if(samples.length>1){const first=samples[0].elapsedSeconds,last=samples.at(-1).elapsedSeconds,min=Math.max(0,Math.min(...samples.map(s=>s.bpm))-10),max=Math.max(...samples.map(s=>s.bpm))+10;const pts=samples.map(s=>`${12+(s.elapsedSeconds-first)/Math.max(1,last-first)*296},${138-(s.bpm-min)/(max-min)*120}`).join(' ');chart=`<svg class="workout-pulse-chart" viewBox="0 0 320 160" role="img" aria-label="Пульс по ходу тренировки"><path d="M12 138H308" fill="none" stroke="#ffffff40"/><polyline points="${pts}" fill="none" stroke="#ffb9e8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="row between sub"><span>${durationText(first)}</span><span>${durationText(last)}</span></div><p class="fineprint">${Math.round(min)}–${Math.round(max)} уд/мин · ${samples.length} измерений</p>`}else chart='<p class="sheet-info">Для этой тренировки нет серии измерений пульса. График появится после подключения датчика или импорта данных.</p>';openSheet('Пульс тренировки',`${avg==null?'':`<p class="pulse-value">${Math.round(avg)} <small>уд/мин в среднем</small></p>`}${chart}`)}
-async function shareWorkout(w){const v=volume(w),d=workoutDistance(w),p=workoutAveragePulse(w);const text=`${w.title}\n${dateLabel(w.start.slice(0,10))}, ${w.start.slice(11,16)}–${w.end.slice(11,16)}\n${durationText(w.duration)}${v>0?'\nТоннаж: '+fmt(v)+' кг':''}${d!=null?'\nДистанция: '+fmt(d)+' м':''}${p!=null?'\nСредний пульс: '+Math.round(p)+' уд/мин':''}`;if(navigator.share){try{await navigator.share({title:w.title,text});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(text);toast('Сводка тренировки скопирована')}catch{openSheet('Поделиться тренировкой',`<textarea class="plan-copy" readonly aria-label="Сводка тренировки">${esc(text)}</textarea>`)}}
+async function shareWorkout(w){const v=volume(w),d=workoutDistance(w),p=workoutAveragePulse(w);const text0=`${w.title}\n${dateLabel(w.start.slice(0,10))}, ${w.start.slice(11,16)}–${w.end.slice(11,16)}\n${durationText(w.duration)}${v>0?'\nТоннаж: '+fmt(v)+' кг':''}${d!=null?'\nДистанция: '+fmt(d)+' м':''}${p!=null?'\nСредний пульс: '+Math.round(p)+' уд/мин':''}`,text=i18nText(text0);if(navigator.share){try{await navigator.share({title:i18nText(w.title),text});return}catch(e){if(e.name==='AbortError')return}}try{await navigator.clipboard.writeText(text);toast('Сводка тренировки скопирована')}catch{openSheet('Поделиться тренировкой',`<textarea class="plan-copy" readonly aria-label="Сводка тренировки">${esc(text)}</textarea>`)}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||!['workout-pulse','share-workout'].includes(b.dataset.action))return;const w=state.workouts.find(w=>w.id===b.dataset.id);if(!w)return;if(b.dataset.action==='workout-pulse')showWorkoutPulse(w);else shareWorkout(w)});
 
 function shapeDock(){
@@ -4857,7 +4859,7 @@ function wireGrip(handle,card,onClose,panel){
 function exerciseActions(){return `<div class="exercise-heading"><h1 class="view-title">${esc(exercise(currentExerciseId)?.name||'')}</h1><div class="exercise-actions"><button class="text-btn" data-action="assign-exercise">Добавить</button><button class="text-btn" data-action="configure-exercise" data-id="${esc(currentExerciseId)}">Настроить</button><button class="text-btn share-icon" data-action="share-exercise" aria-label="Поделиться упражнением"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button></div></div>`}
 
 function assignExercise(){const e=exercise(currentExerciseId);if(!e)return;const mine=templates().filter(t=>!t.recommended);openSheet('Добавить',`<form id="assign-form" data-id="${esc(e.id)}"><input type="hidden" name="destination" value="current"><div class="assign-options"><button class="button" type="submit">${state.active?'В текущую тренировку':'В новую тренировку'}</button><select name="template" aria-label="Добавить в мою тренировку" ${mine.length?'':'disabled'}><option value="" selected disabled>В мою тренировку</option>${mine.map(t=>`<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('')}</select></div></form>`,'assign')}
-async function shareExercise(){const e=exercise(currentExerciseId);if(!e)return;const url=new URL(location.pathname,location.origin);url.searchParams.set('exercise',e.id);if(navigator.share){try{await navigator.share({title:e.name,url:url.href});return}catch(err){if(err.name==='AbortError')return}}try{await navigator.clipboard.writeText(url.href);toast('Ссылка на упражнение скопирована')}catch{openSheet('Поделиться упражнением',`<label class="field">Ссылка<input readonly aria-label="Ссылка на упражнение" value="${esc(url.href)}"></label>`)}}
+async function shareExercise(){const e=exercise(currentExerciseId);if(!e)return;const url=new URL(location.pathname,location.origin);url.searchParams.set('exercise',e.id);if(navigator.share){try{await navigator.share({title:i18nText(e.name),url:url.href});return}catch(err){if(err.name==='AbortError')return}}try{await navigator.clipboard.writeText(url.href);toast('Ссылка на упражнение скопирована')}catch{openSheet('Поделиться упражнением',`<label class="field">Ссылка<input readonly aria-label="Ссылка на упражнение" value="${esc(url.href)}"></label>`)}}
 document.addEventListener('change',e=>{if(!e.target.matches('#assign-form select[name=template]')||!e.target.value)return;const form=e.target.form;form.elements.destination.value='template';form.requestSubmit()});
 document.addEventListener('click',e=>{if(e.target.closest('[data-action="share-exercise"]'))shareExercise()});
 
@@ -4930,7 +4932,7 @@ function syncCompletedOccurrences(){for(const w of state.workouts){if(!w.occurre
 ensureSportPlanning(state);
 
 /* RFC 5545 export. Stable UIDs identify updates; importing remains the calendar's job. */
-function calendarEscape(s){return String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
+function calendarEscape(s){return String(i18nText(s)).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');}
 function calendarFold(line){let out='',bytes=0;for(const char of line){const size=new TextEncoder().encode(char).length;if(bytes+size>75){out+='\r\n ';bytes=1;}out+=char;bytes+=size;}return out;}
 function calendarWall(s){return s.slice(0,16).replace(/[-:]/g,'')+'00';}
 function calendarStamp(d){return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');}
@@ -5037,9 +5039,9 @@ function nextPlanCard(t){if(!t)return '';const s=templateSchedule(t.id);return `
 const previousSection=renderSection,previousTemplateCard=renderTemplateCard;
 renderSection=function(id){return previousSection(id)+nextPlanCard(templates().find(t=>t.id===id));};
 renderTemplateCard=function(id){return previousTemplateCard(id)+nextPlanCard(templates().find(t=>t.id===id));};
-function planText(t){const s=templateSchedule(t.id);if(!s)return t.title;return `${t.title}\n${s.mode==='weekly'?s.days.map(d=>scheduleWeekdays.find(x=>x[0]===d)[1]).join(', ')+' · с ':''}${ruDateText(s.startDate)} · ${s.time}${s.timeZone&&s.timeZone!==scheduleZone()?' · по времени '+s.timeZone:''}\nДлительность: ${s.minutes} мин${s.note?'\n'+s.note:''}`;}
+function planText(t){const s=templateSchedule(t.id);if(!s)return i18nText(t.title);return i18nText(`${t.title}\n${s.mode==='weekly'?s.days.map(d=>scheduleWeekdays.find(x=>x[0]===d)[1]).join(', ')+' · с ':''}${ruDateText(s.startDate)} · ${s.time}${s.timeZone&&s.timeZone!==scheduleZone()?' · по времени '+s.timeZone:''}\nДлительность: ${s.minutes} мин${s.note?'\n'+s.note:''}`);}
 function downloadPlan(t){const s=templateSchedule(t.id);if(!s)return;try{const u=URL.createObjectURL(new Blob([scheduleCalendar(s)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='happy-sport-plan.ics';a.click();setTimeout(()=>URL.revokeObjectURL(u),10000);s.exportedAt=new Date().toISOString();persist();toast('Файл готов — открой его в календаре');}catch(e){toast(e.message);}}
-async function sharePlan(t){const text=planText(t);if(navigator.share){try{await navigator.share({title:t.title,text});return;}catch(e){if(e.name==='AbortError')return;}}openSheet('Поделиться планом',`<textarea class="plan-copy" readonly aria-label="Текст плана">${esc(text)}</textarea><button class="button" data-action="copy-plan" data-id="${esc(t.id)}">Скопировать</button>`);}
+async function sharePlan(t){const text=planText(t);if(navigator.share){try{await navigator.share({title:i18nText(t.title),text});return;}catch(e){if(e.name==='AbortError')return;}}openSheet('Поделиться планом',`<textarea class="plan-copy" readonly aria-label="Текст плана">${esc(text)}</textarea><button class="button" data-action="copy-plan" data-id="${esc(t.id)}">Скопировать</button>`);}
 function openOccurrence(id){const o=resolveOccurrence(id);if(!o)return;const s=state.schedules.find(s=>s.id===o.scheduleId);openSheet(o.title,`<form id="occurrence-form" data-id="${esc(id)}"><p class="sheet-info">${state.active?.occurrenceId===id?'Тренировка идёт · ':''}${esc(s?.mode==='weekly'?'Изменения только для этого занятия':'Разовое занятие')}${o.timeZone&&o.timeZone!==scheduleZone()?' · по времени '+esc(o.timeZone):''}</p><label class="field">Дата и время<input type="datetime-local" name="start" required value="${esc(o.start)}"></label><label class="field">Статус<select name="status">${['planned','skipped','cancelled'].concat(o.workoutId?['completed','partial']:[]).map(v=>`<option value="${v}" ${o.status===v?'selected':''}>${scheduleStatusNames[v]}</option>`).join('')}</select></label><label class="field">Заметка<textarea name="note">${esc(o.note||'')}</textarea></label><div class="form-error" role="alert"></div><div class="sheet-actions">${state.active?.occurrenceId===id?`<button class="button primary" type="button" data-action="schedule-resume" data-id="${esc(id)}">Вернуться к тренировке</button>`:`<button class="button primary" type="button" data-action="schedule-start" data-id="${esc(id)}" ${o.workoutId?'disabled':''}>Начать тренировку</button>`}<button class="button" type="submit">Сохранить этот день</button>${s?`<button class="text-btn" type="button" data-action="plan-template" data-id="${esc(s.templateId)}">Изменить всю серию</button>`:''}${o.workoutId?`<button class="text-btn" type="button" data-action="open-workout" data-id="${esc(o.workoutId)}">Открыть факт</button>`:''}</div></form>`);}
 function startScheduledWorkout(id){const o=resolveOccurrence(id);if(!o||o.workoutId)return;if(state.active){closeSheet();goto('active');if(state.active.occurrenceId!==id)toast('Сначала заверши текущую тренировку');return;}startWorkout(o.templateId,o.title);if(!state.active)return;state.active.exercises=o.items.map(([id,phase,count,options])=>{const e=exercise(id);return applyStrongOccurrenceSettings(prepareWorkoutExercise({id,name:options?.name||e?.name||id,...(options?.timerConfig?{timerConfig:clone(options.timerConfig)}:{}),phase,notes:'',metrics:options?.metrics||exerciseMetrics(e||{profile:'reps'}),sets:options?.sets?.map(setPlanCopy)||Array.from({length:count},()=>setPlanDefaults(e,phase))},true),strongOccurrenceSnapshot(options));});state.active.templateId=o.templateId;state.active.occurrenceId=id;state.active.plannedStart=o.start;storeOccurrence(o);persist();goto('active');}
 const previousPlanningPersist=persist;
@@ -6162,7 +6164,7 @@ function sportBackupInfo(data){return `${data.workouts.length} трениров�
 async function downloadData(){
   const blob=new Blob([JSON.stringify(sportBackup(),null,2)],{type:'application/json'}),name='happy-sport-backup-'+dayNow()+'.json';
   const file=typeof File==='function'?new File([blob],name,{type:'application/json'}):null;
-  try{if(file&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Копия Happy Sport'});toast('Копия передана');return}
+  try{if(file&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:i18nText('Копия Happy Sport')});toast('Копия передана');return}
   const a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000);toast('Файл копии готов — сохрани его');
   }catch(e){toast(e.name==='AbortError'?'Сохранение отменено':e.message)}
 }
@@ -10234,9 +10236,9 @@ function journalPeriodRange(){return globalThis.HappyPeriod?HappyPeriod.range(jo
 function journalPeriodHead(){return globalThis.HappyPeriod?`<div class="journal-period">${HappyPeriod.html(journalPeriod,{today:dayNow(),share:'Поделиться тренировками за период'})}</div>`:'';}
 async function shareJournalPeriod(r){
  const list=state.workouts.filter(w=>{const d=String(w.start).slice(0,10);return d>=r.a&&d<=r.b;}).sort((a,b)=>a.start.localeCompare(b.start));
- const title='Тренировки · '+HappyPeriod.caption(journalPeriod,dayNow());
+ const title=i18nText('Тренировки · '+HappyPeriod.caption(journalPeriod,dayNow()));
  if(!list.length){toast('За этот период тренировок нет');return;}
- const text=title+'\n\n'+list.map(w=>`${dateLabel(w.start.slice(0,10))}, ${w.start.slice(11,16)} · ${w.title} · ${durationText(w.duration)}`).join('\n');
+ const text=title+'\n\n'+i18nText(list.map(w=>`${dateLabel(w.start.slice(0,10))}, ${w.start.slice(11,16)} · ${w.title} · ${durationText(w.duration)}`).join('\n'));
  if(navigator.share){try{await navigator.share({title,text});return}catch(e){if(e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(text);toast('Тренировки за период скопированы')}catch{openSheet('Поделиться тренировками',`<textarea class="plan-copy" readonly aria-label="Тренировки за период">${esc(text)}</textarea>`)}
 }
@@ -12699,6 +12701,13 @@ function lastNumber(m,i){
  for(let j=i;j>=1;j--){const x=/([−\-]?\d[\d\s]*(?:[.,]\d+)?)\s*$/.exec(m[j]||'');if(x)return parseFloat(x[1].replace(/\s/g,'').replace(',','.'))}
  return null;
 }
+/* «1 Tage», «1 sets» из шаблона с готовым множественным словом → «1 Tag», «1 set»: форма после 1 из forms (08.12.2026) */
+let ONE=null;
+function single(out){
+ if(!dict.forms.size||!/(^|[^\d.,])1 /.test(out))return out;
+ if(!ONE||ONE.d!==dict){ONE={d:dict,m:new Map()};for(const f of dict.forms.values())if(f[0]!==f[1])ONE.m.set(f[1],f[0])}
+ return out.replace(/(^|[^\d.,])1 ([\p{L}-]+)/gu,(all,pre,w)=>ONE.m.has(w)?pre+'1 '+ONE.m.get(w):all);
+}
 function fromTemplate(text){
  for(const t of dict.tpl){
   if(!text.includes(t.longest))continue;
@@ -12712,7 +12721,7 @@ function fromTemplate(text){
    else if(CYR.test(v)){const x=tr(norm(v));if(x!==null)v=x}
    out=out.split(name).join(v);
   });
-  return out;
+  return single(out);
  }
  return null;
 }
@@ -12728,6 +12737,7 @@ function fromParts(text,seps=[' · ',' — ',' / ',' → ']){
 }
 const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const SHORT=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const PREP={en:{'с':'from','до':'until','по':'through'},de:{'с':'ab','до':'bis','по':'bis'},es:{'с':'desde el','до':'hasta el','по':'hasta el'}};
 function fromDate(text){
  const m=/^(\d{1,2}) ([а-яё]+)\.?(?: (\d{4}))?$/.exec(text);if(!m)return null;
  let mon=MONTHS.indexOf(m[2]),style='long';
@@ -12763,6 +12773,11 @@ function byNumber(n,w){
 function number(s){return lang==='en'?s.replace(/(\d),(\d)/g,'$1.$2'):s}
 function fromNumber(text){
  const d=fromDate(text);if(d)return d;
+ // «8 декабря, 10:00–11:00» — дата и остаток через запятую; «с 8 декабря» — с предлогом (08.12.2026)
+ let q=/^(\d{1,2} [а-яё]+\.?(?: \d{4})?), ([\s\S]+)$/.exec(text);
+ if(q){const a=fromDate(q[1]),b=CYR.test(q[2])?tr(norm(q[2])):q[2];if(a&&b!==null)return a+', '+b}
+ q=/^(с|до|по) (\d{1,2} [а-яё]+\.?(?: \d{4})?)$/.exec(text);
+ if(q){const a=fromDate(q[2]),w=(PREP[lang]||{})[q[1]];if(a&&w)return w+' '+a}
  // «0/62 г» — съедено из нормы: число через дробь и единица
  let m=/^([−+\-]?\d[\d\s.,:]*(?:\/\s*\d[\d\s.,]*)?)\s*(\S[\s\S]*)$/.exec(text);
  if(m&&CYR.test(m[2])){
@@ -12773,7 +12788,7 @@ function fromNumber(text){
  // «1 из 8», «из 750 мкг», «до 2 л»: короткий предлог, число и единица (у шаблона «из {n}» нет русского «якоря») (08.12.2026)
  m=/^(\d+) из (\d+)$/.exec(text);
  if(m){const w=tr('из');if(w!==null)return m[1]+' '+w+' '+m[2]}
- m=/^(из|до|от|по|около|на|с)\s+([−+\-]?\d[\d\s.,]*)(?:\s+(\S[\s\S]*))?$/.exec(text);
+ m=/^(из|до|от|по|около)\s+([−+\-]?\d[\d\s.,]*)(?:\s+(\S[\s\S]*))?$/.exec(text);
  if(m){
   const w=tr(m[1]),n=parseFloat(m[2].replace(/\s/g,'').replace(',','.'));
   const u=m[3]?(byNumber(n,norm(m[3]))||tr(norm(m[3]))):'';
@@ -12810,11 +12825,24 @@ function tr(text){
  if(out===null)out=fromParts(text);
  if(out===null)out=fromNumber(text);
  if(out===null)out=fromTemplate(text);
- if(out===null)out=fromParts(text,[': ']);
+ if(out===null)out=fromParts(text,[': ',', ']);
  memo.set(text,out);
  return out;
 }
 function t(ru){const x=lang==='ru'?null:tr(norm(ru));return x===null?ru:x}
+/* текст не для экрана — выгрузка, «Поделиться», картинка отчёта, файл календаря (08.12.2026): строка за строкой, как на экране;
+   ЗАГЛАВНЫЕ остаются заглавными. По-русски — как есть. */
+function text(s){
+ if(s==null||lang==='ru'||!dict)return s;
+ return String(s).split('\n').map(line=>{
+  const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(line);if(!m[2]||!CYR.test(m[2]))return line;
+  const caps=/[А-ЯЁ]{2}/.test(m[2])&&!/[а-яё]/.test(m[2]);
+  const low=caps?m[2][0]+m[2].slice(1).toLowerCase():m[2];
+  let x=t(low);if(x===low)x=t(m[2]);
+  if(x!==low&&x!==m[2]&&caps)x=x.toUpperCase();
+  return m[1]+x+m[3];
+ }).join('\n');
+}
 
 /* ── экран ── */
 function skipped(el){
@@ -12923,7 +12951,7 @@ function set(chosen){
 
 /* доп. данные словаря для кода приложения: HappyI18n.data('usda') — подписи мер USDA (Meal) */
 function data(name){return dict&&lang!=='ru'?dict[name]||null:null}
-root.HappyI18n={LANGS,NAMES,set,t,effective,phone,data,
+root.HappyI18n={LANGS,NAMES,set,t,text,effective,phone,data,
  get lang(){return lang},
  missing:()=>[...missing].sort()};
 /* до входа и до загрузки профиля — то, что выбрано на этом устройстве в прошлый раз (или язык телефона) */
@@ -14669,7 +14697,8 @@ function csv(list){
  const fields=[...new Set(list.flatMap(r=>Object.keys(r.values)))];
  const cell=v=>{let text=String(v==null?'':v);if(typeof v==='string'&&/^[\s\u0000-\u001f]*[=+@-]/.test(text))text="'"+text;return '"'+text.replaceAll('"','""')+'"'};
  const head=['Дата'].concat(fields.map(k=>{const f=FIELDS.find(x=>x[0]===k);return f?f[1]+(k==='weight'?', кг':', см'):'Дополнительное поле: '+k}));
- return '﻿'+[head].concat(list.map(r=>[r.date].concat(fields.map(k=>r.values[k])))).map(r=>r.map(cell).join(';')).join('\r\n');
+ const L=x=>window.HappyI18n&&HappyI18n.text?HappyI18n.text(x):x;   // заголовки файла — на языке интерфейса (08.12.2026)
+ return '﻿'+[head.map(L)].concat(list.map(r=>[r.date].concat(fields.map(k=>r.values[k])))).map(r=>r.map(cell).join(';')).join('\r\n');
 }
 /* С чем сравнивать последний замер: выбранная дата или период. */
 function pair(list,period,chosen){

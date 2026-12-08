@@ -16,7 +16,7 @@ window.HappyDiaryPDF = (() => {
   }
   async function create(articles) {
     const {PDFDocument}=await library();
-    const pdf=await PDFDocument.create();pdf.setTitle('Дневник Happy Day');
+    const pdf=await PDFDocument.create();pdf.setTitle(window.HappyI18n&&HappyI18n.text?HappyI18n.text('Дневник Happy Day'):'Дневник Happy Day');
     const W=595,H=842,M=44,space=W-2*M;
     const canvas=document.createElement('canvas');canvas.width=W*2;canvas.height=H*2;
     const ctx=canvas.getContext('2d');ctx.scale(2,2);

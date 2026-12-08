@@ -4266,8 +4266,8 @@ function jrPrintMake(sel){
   function draw(ctx){
     var r=jrRange(), one=JR_PER==='today', y=P+6;
     function font(sz,w){ ctx.font=(w||500)+' '+sz+'px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif' }
-    function txt(s,x,yy,sz,w,c,al){ font(sz,w); ctx.fillStyle=c||'#fff'; ctx.textAlign=al||'left'; ctx.fillText(s,x,yy) }
-    function wrap(s,sz,w,maxW){ font(sz,w); var out=[], line=''; String(s).split(/\s+/).forEach(function(wd){ var t=line?line+' '+wd:wd;
+    function txt(s,x,yy,sz,w,c,al){ font(sz,w); ctx.fillStyle=c||'#fff'; ctx.textAlign=al||'left'; ctx.fillText(window.HappyI18n&&HappyI18n.text?HappyI18n.text(String(s)):s,x,yy) }   // язык интерфейса (08.12.2026)
+    function wrap(s,sz,w,maxW){ font(sz,w); var out=[], line=''; String(window.HappyI18n&&HappyI18n.text?HappyI18n.text(String(s)):s).split(/\s+/).forEach(function(wd){ var t=line?line+' '+wd:wd;
       if(ctx.measureText(t).width>maxW&&line){ out.push(line); line=wd } else line=t }); if(line) out.push(line); return out }
     function para(s,x,sz,w,c,maxW,lh){ wrap(s,sz,w,maxW).forEach(function(l){ y+=lh||sz*1.35; txt(l,x,y,sz,w,c) }) }
     function rr(x,yy,w,h,rad,fill,stroke){ ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,yy,w,h,rad); else ctx.rect(x,yy,w,h); if(fill){ ctx.fillStyle=fill; ctx.fill() } if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=1; ctx.stroke() } }
@@ -5420,7 +5420,7 @@ document.getElementById('expCsv').addEventListener('click',function(){
       rows.push(r.join(','));
     });
   });
-  Object.keys(DB.days).concat(SelfCare.sportDates()).filter(function(d,i,a){return a.indexOf(d)===i}).sort().forEach(function(d){SelfCare.journalEvents(d).forEach(function(x){var row=Array(head.length).fill('');row[0]=d;row[1]=x.title;row[2]=x.t;row[row.length-1]=x.sub;rows.push(row.map(q).join(','))})});
+  Object.keys(DB.days).concat(SelfCare.sportDates()).filter(function(d,i,a){return a.indexOf(d)===i}).sort().forEach(function(d){SelfCare.journalEvents(d).forEach(function(x){var row=Array(head.length).fill('');row[0]=d;row[1]=window.HappyI18n&&HappyI18n.text?HappyI18n.text(x.title):x.title;row[2]=x.t;row[row.length-1]=x.sub;rows.push(row.map(q).join(','))})});
   download('happyday-'+todayISO()+'.csv', rows.join('\n'), 'text/csv');
 });
 /* ── Файл из трекера ──

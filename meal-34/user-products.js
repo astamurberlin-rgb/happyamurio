@@ -247,9 +247,9 @@ async function save(){
 }
 function exportProduct(format){
  var food=session.original;if(!food||!pro())return;
- function cell(v){if(v==null)return '';var s=String(v);if(/^[\s]*[=+@-]/.test(s))s="'"+s;return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+ function cell(v){if(v==null)return '';var s=typeof v==='string'&&root.HappyI18n&&root.HappyI18n.text?root.HappyI18n.text(v):String(v);if(/^[\s]*[=+@-]/.test(s))s="'"+s;return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
  var text,blob;if(format==='json')text=JSON.stringify({schema:'happy.meal.product.v1',product:food},null,2);
- else{text='\uFEFF'+[['ID','Название','Свойство','Тип','Сопоставление','Основа, г','Единица','Значение','Результат','Происхождение','Источник','Дата измерения','Лаборатория','Метод','Примечание']].concat(food.composition.fields.map(function(f){return [food.id,food.n,f.name,f.kind,f.mapsTo||'',food.composition.basisGrams,f.unit,f.value,STATUS[f.status],ORIGIN[f.origin],f.source,f.measuredAt,f.lab,f.method,f.notes]})).map(function(r){return r.map(cell).join(';')}).join('\r\n')}
+ else{text='\uFEFF'+[['ID','Название','Свойство','Тип','Сопоставление','Основа, г','Единица','Значение','Результат','Происхождение','Источник','Дата измерения','Лаборатория','Метод','Примечание'].map(function(h){return root.HappyI18n&&root.HappyI18n.text?root.HappyI18n.text(h):h})].concat(food.composition.fields.map(function(f){return [food.id,food.n,f.name,f.kind,f.mapsTo||'',food.composition.basisGrams,f.unit,f.value,STATUS[f.status],ORIGIN[f.origin],f.source,f.measuredAt,f.lab,f.method,f.notes]})).map(function(r){return r.map(cell).join(';')}).join('\r\n')}
  blob=new Blob([text],{type:format==='json'?'application/json':'text/csv;charset=utf-8'});root.jrShareBlob('happy-meal-product.'+format,blob,blob.type,'Продукт экспортирован');
 }
 function click(ev){

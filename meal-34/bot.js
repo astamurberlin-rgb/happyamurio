@@ -2637,7 +2637,7 @@ var MealBot=(function(){
   function cmpShareChip(id){ return '<button class="chip mbShare" data-bot="cmpshare:'+id+'" aria-label="Поделиться таблицей" title="Поделиться таблицей"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>' }
   function cmpShareBtn(id){ return '<div class="mbChips">'+cmpShareChip(id)+'</div>' }
   function cmpTable(title,cols,rows,note){
-    var id='t'+(++CMP_N), csvq=function(s){ s=String(s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s };
+    var id='t'+(++CMP_N), csvq=function(s){ s=String(window.HappyI18n&&window.HappyI18n.text?window.HappyI18n.text(String(s)):s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s };
     CMP_T[id]={title:title,csv:'﻿'+[[''].concat(cols.map(function(c){ return c[0]+(c[1]?', '+c[1]:'') }))].concat(rows.map(function(r){ return [r.name].concat(r.v.map(function(v){ return v==null?'нет данных':String(cmpNum(v)) })) })).map(function(r){ return r.map(csvq).join(';') }).join('\r\n')};
     /* таблица (задание дизайна «Д1», 05.12.2026): единица — один раз, в подписи столбца; название — строкой над числами; стили — bot-replacement.css */
     var n=cols.length, head='<thead><tr>'+cols.map(function(c){ return '<th scope="col">'+esc(c[0])+(c[1]?'<small>'+esc(c[1])+'</small>':'')+'</th>' }).join('')+'</tr></thead>';
@@ -2685,7 +2685,7 @@ var MealBot=(function(){
     var what={vit:'витаминах',min:'минералах',vm:'витаминах и минералах'}[kind], who=list.length>1?'у этих продуктов':'у этого продукта';
     if(!n) return p('В базе '+who+' нет данных о '+what+'.')+CMP_HINT;
     var title={vit:'Витамины',min:'Минералы',vm:'Витамины и минералы',full:'Полный состав'}[kind];
-    var id='t'+(++CMP_N), csvq=function(s){ s=String(s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s };
+    var id='t'+(++CMP_N), csvq=function(s){ s=String(window.HappyI18n&&window.HappyI18n.text?window.HappyI18n.text(String(s)):s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s };
     CMP_T[id]={title:title,csv:'\ufeff'+csv.map(function(r){ return r.map(csvq).join(';') }).join('\r\n'),
       sheet:{title:(kind==='vit'?'Витамины':kind==='min'?'Минералы':'Состав')+' на 100 г',description:names.join(', '),products:names,groups:groups}};
     var said=names.map(function(x){ return '«'+x+'»' }), lst=said.length>1?said.slice(0,-1).join(', ')+' и '+said[said.length-1]:said[0];
@@ -3000,10 +3000,10 @@ var MealBot=(function(){
     else if(rows.length) h+=p('Главные вещества — не меньше 80 % нормы.');
     if(over.length) h+=p('Больше нормы: '+over.map(function(x){ return esc(cmpLow(x.t))+' '+Math.round(x.pct)+' %' }).join(', ')+'.');
     /* CSV: все вещества журнала */
-    var csvq=function(s){ s=String(s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s }, lines=[['Вещество','Ед.','В среднем в день','Норма','% нормы']];
+    var csvq=function(s){ s=String(window.HappyI18n&&window.HappyI18n.text?window.HappyI18n.text(String(s)):s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s }, lines=[['Вещество','Ед.','В среднем в день','Норма','% нормы']];
     lines.push(['Калории','ккал',d.mac.k!=null?String(Math.round(d.mac.k)):'нет данных',kn>0?String(kn):'',d.mac.k!=null&&kn>0?String(Math.round(d.mac.k/kn*100)):'']);
     ALL.forEach(function(x){ lines.push([x.t,x.u,x.v==null?'нет данных':String(cmpNum(x.v)),x.norm?String(x.norm):'',x.v!=null&&x.norm?String(Math.round(x.v/x.norm*100)):'']) });
-    var id='t'+(++CMP_N); CMP_T[id]={title:'Обзор '+rt,csv:'﻿'+'Happy Meal · обзор '+rt+(one?'':' · дней с записями: '+d.days+' из '+n)+'\r\n'+lines.map(function(l){ return l.map(csvq).join(';') }).join('\r\n'),name:'happy-meal-obzor-'+r.a+(r.a===r.b?'':'_'+r.b)+'.csv'};
+    var id='t'+(++CMP_N); CMP_T[id]={title:'Обзор '+rt,csv:'﻿'+csvq('Happy Meal · обзор '+rt+(one?'':' · дней с записями: '+d.days+' из '+n))+'\r\n'+lines.map(function(l){ return l.map(csvq).join(';') }).join('\r\n'),name:'happy-meal-obzor-'+r.a+(r.a===r.b?'':'_'+r.b)+'.csv'};
     var rep=document.getElementById('mealReportShare')?'<button class="chip" data-bot="jrreport:'+r.a+':'+r.b+'">Отчёт за период</button>':'';
     return h+cmpShareBtn(id).replace('</div>',rep+'</div>')+(d.energyCoverage&&d.energyCoverage.missing?'<p class="mlHint">У части записей нет данных — на самом деле чуть больше.</p>':'')+HINT;
   }
