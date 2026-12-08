@@ -478,3 +478,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* «Начать пустую» справа в заголовке новой тренировки (08.12.2026). */
 .sheet-top .wf-start-empty{margin-left:auto}
 .sheet-top .wf-start-empty[hidden]{visibility:hidden}
+/* Итог одной строкой: время, подходы, пульс, ккал (08.12.2026). */
+.workout-extra-metrics.wf-one-row .workout-heart{display:block;background:transparent;border:0;padding:0;color:inherit;text-align:left;font:inherit;min-width:0}
+.workout-extra-metrics.wf-one-row .workout-heart strong{display:flex;align-items:center;gap:var(--happy-space-4,4px)}
+.workout-extra-metrics.wf-one-row .workout-heart .icon{width:1em;height:1em}

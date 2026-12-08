@@ -548,7 +548,9 @@ function wfDetailStartEdit(id){
   // Сводка: сверху одной строкой тоннаж, дистанция, время, подходы; ниже пульс и ккал (Астамур 29.11.2026).
   {const top=root.querySelector('.workout-metrics');if(top){const [,dur,sets]=top.children;let extra=root.querySelector('.workout-extra-metrics');if(!extra){extra=document.createElement('div');extra.className='workout-extra-metrics';top.after(extra);}
    const cell=(n,label)=>{if(!n)return;const v=n.querySelector('strong')?.textContent.trim(),u=n.querySelector('small')?.textContent.trim();const d=document.createElement('div');d.innerHTML=`<strong>${esc(label==='Подходы'?v:v+' '+u)}</strong><small>${label}</small>`;extra.append(d);n.remove();};
-   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');top.before(extra);}}
+   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');top.before(extra);
+   // Нет тоннажа и дистанции — пульс и ккал в ту же строку, без второй (Астамур 08.12.2026: «в одну строку уместить»).
+   if(extra.children.length<=2&&top.children.length){extra.append(...top.children);extra.classList.add('wf-one-row');top.remove();}}}
   if(wfDetailEdit?.id!==w.id){
    wfDetailEdit=null;
    head?.classList.add('wf-detail-heading');head?.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span>`);

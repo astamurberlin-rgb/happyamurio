@@ -464,7 +464,7 @@ body{width:100%;max-width:100%;overflow-x:clip}
 .workout-metrics strong{display:flex;align-items:center;justify-content:center;gap:4px;font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap;letter-spacing:-.5px}
 .workout-metrics small{display:block;font-size:12px;line-height:1.4;color:var(--muted);white-space:nowrap}
 .workout-metrics .workout-heart{border-radius:12px;text-align:center}
-.workout-metrics .workout-heart .icon{width:20px;height:20px;color:#ffb9e8;fill:currentColor;stroke:none}
+.workout-metrics .workout-heart .icon,.wf-one-row .workout-heart .icon{width:20px;height:20px;color:#ffb9e8;fill:currentColor;stroke:none}
 .workout-extra-metrics{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:16px;padding-top:14px;border-top:1px solid #ffffff30}
 .workout-extra-metrics strong{display:block;font-size:16px;line-height:1.3}.workout-extra-metrics small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
 .empty+.button{margin-top:var(--content-gap)}
@@ -3235,6 +3235,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* «Начать пустую» справа в заголовке новой тренировки (08.12.2026). */
 .sheet-top .wf-start-empty{margin-left:auto}
 .sheet-top .wf-start-empty[hidden]{visibility:hidden}
+/* Итог одной строкой: время, подходы, пульс, ккал (08.12.2026). */
+.workout-extra-metrics.wf-one-row .workout-heart{display:block;background:transparent;border:0;padding:0;color:inherit;text-align:left;font:inherit;min-width:0}
+.workout-extra-metrics.wf-one-row .workout-heart strong{display:flex;align-items:center;gap:var(--happy-space-4,4px)}
+.workout-extra-metrics.wf-one-row .workout-heart .icon{width:1em;height:1em}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -11452,7 +11456,9 @@ function wfDetailStartEdit(id){
   // Сводка: сверху одной строкой тоннаж, дистанция, время, подходы; ниже пульс и ккал (Астамур 29.11.2026).
   {const top=root.querySelector('.workout-metrics');if(top){const [,dur,sets]=top.children;let extra=root.querySelector('.workout-extra-metrics');if(!extra){extra=document.createElement('div');extra.className='workout-extra-metrics';top.after(extra);}
    const cell=(n,label)=>{if(!n)return;const v=n.querySelector('strong')?.textContent.trim(),u=n.querySelector('small')?.textContent.trim();const d=document.createElement('div');d.innerHTML=`<strong>${esc(label==='Подходы'?v:v+' '+u)}</strong><small>${label}</small>`;extra.append(d);n.remove();};
-   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');top.before(extra);}}
+   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');top.before(extra);
+   // Нет тоннажа и дистанции — пульс и ккал в ту же строку, без второй (Астамур 08.12.2026: «в одну строку уместить»).
+   if(extra.children.length<=2&&top.children.length){extra.append(...top.children);extra.classList.add('wf-one-row');top.remove();}}}
   if(wfDetailEdit?.id!==w.id){
    wfDetailEdit=null;
    head?.classList.add('wf-detail-heading');head?.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span>`);
