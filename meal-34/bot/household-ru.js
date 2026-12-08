@@ -18855,6 +18855,7 @@ window.HappyMealSpeechData={
     "skip": "(?:^|\\s)(?:у|для|последн\\S*|выбранн\\S*|ужина|обеда|завтрака|перекуса|,)(?=\\s|$)",
     "answer_deleted": "Удалил: {n} {word}.",
     "button_restore": "Вернуть",
+    "answer_restored": "Вернул записи.",
     "answer_moved": "Перенёс в {where}: {n} {word}.",
     "answer_moved_day": "Перенёс на {when}, {where}: {n} {word}.",
     "answer_time": "Поставил {time}: {n} {word}.",

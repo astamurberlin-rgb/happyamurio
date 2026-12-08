@@ -5464,7 +5464,7 @@ var MealBot=(function(){
     var n=list.length, word=bulkWord(n,M), missP=miss.length?p(esc(actT(B.answer_miss,{names:miss.join('», «')}))):'';
     if(del){
       var dd=day(selDate), kept=dd.items.slice(); dd.items=dd.items.filter(function(x){ return list.indexOf(x)<0 }); touch();
-      var cD=hisCommit(S,selDate,[],{del:list.map(function(x){ return {date:selDate,item:x} }),revert:function(){ day(selDate).items=kept.concat(day(selDate).items.filter(function(y){ return kept.indexOf(y)<0 })) }});
+      var cD=hisCommit(S,selDate,[],{msg:B.answer_restored,del:list.map(function(x){ return {date:selDate,item:x} }),revert:function(){ day(selDate).items=kept.concat(day(selDate).items.filter(function(y){ return kept.indexOf(y)<0 })) }});
       return p(esc(actT(B.answer_deleted,{n:n,word:word})))+hisRows(list)+missP+chips([['undo:'+cD.id,B.button_restore]]);
     }
     var to=toDay||selDate, plan=list.map(function(x){ return {x:x,sec:tgt||x.sec,t:newT||x.t} });
