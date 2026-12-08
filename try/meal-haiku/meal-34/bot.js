@@ -1725,6 +1725,10 @@ var MealBot=(function(){
     var q=S.pend[0]; S.ask=null; if(!q||q.line.ask==='photo') return '';
     var l=q.line, id='q'+(++S.seq), nm=cap(l.name||''); S.ask={id:id,kind:l.ask,q:q};
     if(l.ask==='what') return p('«'+esc(l.raw)+'» — чего? Назови продукт.');
+    if(l.ask==='early'){ var eg=S.pend.filter(function(x){ return x.grp&&x.grp===q.grp&&x.line.ask==='early' }), cur=secFor(q.date,q.t,null), mt=sec(q.sec);
+      var ch=[['early:'+id+':now','Сейчас, в '+q.t]]; if(EARLY_YDAY[q.sec]) ch.push(['early:'+id+':yday',EARLY_YDAY[q.sec]]);
+      if(cur&&cur!==q.sec&&sec(cur)) ch.push(['early:'+id+':'+cur,'Это '+sec(cur).t.toLowerCase()]);
+      return p('«'+esc(cap((eg.length?eg:[q]).map(function(x){ return foodName(x.line) }).join(', ')))+'» — '+esc(mt?mt.t.toLowerCase():'приём')+' сегодня ещё не начался. Когда ел?')+chips(ch) }
     if(l.ask==='meal'){ var grp=S.pend.filter(function(x){ return x.grp&&x.grp===q.grp&&x.line.ask==='meal' }).map(function(x){ return foodName(x.line) });
       return p(esc(cap(grp.join(', ')||foodName(l)))+' за '+esc(q.date.slice(8,10)+'.'+q.date.slice(5,7))+' — в какой приём?')+chips(['am','pm','dn','sn'].filter(function(k){ return sec(k) }).map(function(k){ return ['meal:'+id+':'+k,sec(k).t] })) }
     if(l.ask==='name'){
@@ -1844,6 +1848,9 @@ var MealBot=(function(){
     if(k==='dn'&&t&&!mealTimes(date,'dn',skip).length&&mins(t)<960) return {t:t,set:false};
     var nt=mealTime(date,k,skip); return {t:nt,set:!!nt};
   }
+  /* Meal 34.72 · начало периода приёма из «Настроить приёмы пищи», в минутах; null — периода нет */
+  function mealStart(k){ try{ var rows=MealPeriods.chain(DB).filter(function(x){ return x.k===k }); return rows.length?rows[0].a:null }catch(e){ return null } }
+  var EARLY_YDAY={am:'Вчерашний завтрак',pm:'Вчерашний обед',dn:'Вчерашний ужин'};
   function timeNote(t){ return '<p class="mlHint">Время поставил сам: '+esc(t)+'. Не так — скажи: «нет, в 9 утра».</p>' }
   function mins(t){ return +t.slice(0,2)*60+(+t.slice(3,5)) }
   /* Meal 33.17 · приём по периодам из «Настроить приёмы пищи» (макет Михалыча и Астамура, 19.11.2026; до этого —
@@ -1887,6 +1894,7 @@ var MealBot=(function(){
   function resolved(S){ var q=S.pend.shift(); S.ask=null; q.line.ask=null; return q }
   function finish(S,q,pre){
     if(q.needMeal&&!q.secSet){ q.line.ask='meal'; S.pend.unshift(q); return (pre||'')+askHTML(S) }
+    if(q.early&&!q.earlySet){ q.line.ask='early'; S.pend.unshift(q); return (pre||'')+askHTML(S) }
     var c=commit(S,[q]);
     if(c===false){ S.pend.unshift(q); return p('Чтобы записывать, войди в аккаунт.') }
     var phrase=inlinePhrase(S,q);
@@ -1934,15 +1942,17 @@ var MealBot=(function(){
     var meal=actRx(C.meal_pattern.replace('{meal}',mealWords)).exec(s);
     if(meal&&count.length===1&&sec(C.meals[meal[1]])){out.meal=C.meals[meal[1]];if(!keepMeal)s=s.replace(meal[0],' ')}
     var parts=Array.from(s.matchAll(new RegExp(C.daypart_pattern.replace('{part}',Object.keys(C.dayparts).join('|')),'g')));
-    if(parts.length===1){if(!count.length&&sec(C.dayparts[parts[0][1]]))out.meal=C.dayparts[parts[0][1]];if(!keepMeal)s=s.replace(parts[0][0],' ')}
+    if(parts.length===1){if(!count.length&&sec(C.dayparts[parts[0][1]])){out.meal=C.dayparts[parts[0][1]];out.daypart=true}if(!keepMeal)s=s.replace(parts[0][0],' ')}
+    s=s.replace(/(^|\s)ночью\s+в\s+(\d{1,2}|час)(?=[\s,;]|$)/,'$1в $2 ночи');   // Meal 34.72: «ночью в 3» — в 3 ночи, а не 3 штуки
     var night=actRx(C.night).exec(s);
     if(night){
       var supplied=takeTimes(nrm(SP?SP.prepare(s):s),new Date()).hits.length;
       if(supplied)s=s.replace(night[0],' ');
       else{
         var dayKnown=out.date||dayWords(nrm(s)).shift||actRx(dialogueData().today).test(raw);
-        if(!dayKnown)return Object.assign(out,{error:'uncertain',fragment:'',injectDate:true});
-        s=s.replace(night[0],C.night_insert);out.meal=out.meal||C.night_meal;out.night=true;
+        /* Meal 34.72 (Астамур 08.12.2026): «ночью» без дня — ночной перекус. Сказано ночью, до 05:00, — сейчас; днём — прошлая ночь, вчера в 23:00 */
+        if(!dayKnown&&new Date().getHours()<5){s=s.replace(night[0],' ');out.meal=out.meal||C.night_meal}
+        else{s=s.replace(night[0],(dayKnown?'':' вчера')+C.night_insert);out.meal=out.meal||C.night_meal;out.night=true}
       }
     }
     out.text=s.replace(/\s+/g,' ').trim();return out;
@@ -2124,6 +2134,12 @@ var MealBot=(function(){
        после любого другого сообщения строка ждёт явной замены («замени на…», кнопка в строке) и чужую еду на себя не берёт */
     if(a.kind==='name'&&inlinePhrase(S,q)&&!explicitReplacement&&q.nameTurn!==(S.turn||0)-1)return null;
     if(a.kind==='meal') return mealAnswer(S,text);
+    if(a.kind==='early'){ var et=t.replace(/[,.!?]+/g,' ').replace(/\s+/g,' ').trim(), emk=mealIn(et).mk, erest=tokensOf(mealIn(et).rest.replace(/(^|\s)(это|был|была|было|да|нет|ну|в|на|сегодня|сейчас|только|что|вчера|вчерашний|вчерашняя|вчерашнее)(?=\s|$)/g,' '));
+      if(erest.length) return null;   // назвал еду — это новое сообщение
+      if(/(^|\s)вчера/.test(et)) return tapDo(S,'early',a.id,'yday');
+      if(emk&&emk!==q.sec&&sec(emk)) return tapDo(S,'early',a.id,emk);
+      if(emk===q.sec||/(^|\s)(сейчас|только что|сегодня|да)(\s|$)/.test(et)) return tapDo(S,'early',a.id,'now');
+      return null }
     if(a.kind==='heavy'&&/^(да|ага|угу|верно|все верно|всё верно|так|записывай|запиши|правильно)[\s,.!]*$/.test(t)) return tapDo(S,'num',a.id,String(l.g));
     if(a.kind==='again'){ if(/^(да|ещ|еще|ага|угу)/.test(t)) return tapDo(S,'again',a.id,'1'); if(/^(нет|не|повтор)/.test(t)) return tapDo(S,'again',a.id,'0'); return null }
     if(a.kind==='pick'){ var tt0=t.replace(/^(да|ну|давай|пусть|будет)\s+/,'').replace(/[,.!]+$/,''); if(ORD[tt0]!=null&&l.alts[ORD[tt0]]) return tapDo(S,'pick',a.id,String(ORD[tt0]));
@@ -2222,6 +2238,15 @@ var MealBot=(function(){
     var a=S.ask; if(!a||a.id!==id) return null;
     var q=a.q, l=q.line;
     if(kind==='skip'){ resolved(S); return p('Пропустил.')+askHTML(S) }
+    if(kind==='early'){
+      var mine0=S.pend.filter(function(x){ return x===q||(x.grp&&x.grp===q.grp&&x.line.ask==='early') }), yd=null, gt0=null;
+      if(arg==='yday'){ var d0=new Date(q.date+'T12:00:00'); d0.setDate(d0.getDate()-1); yd=isoOf(d0); gt0=mealTime(yd,q.sec,null) }
+      else if(arg!=='now'&&!sec(arg)) return null;
+      S.pend=S.pend.filter(function(x){ return mine0.indexOf(x)<0 }); S.ask=null;
+      mine0.forEach(function(x){ x.line.ask=null; x.earlySet=true;
+        if(yd){ x.date=yd; x.t=gt0; x.tm=false } else if(arg!=='now'){ x.sec=arg; x.line.sec=arg; x.line.meal=arg } x.secSet=true });
+      var cm0=commit(S,mine0); if(cm0===false){ mine0.forEach(function(x){ x.line.ask='early'; x.earlySet=false }); S.pend=mine0.concat(S.pend); return p('Чтобы записывать, войди в аккаунт.') }
+      return commitHTML(cm0)+(gt0?timeNote(gt0):'')+askHTML(S) }
     if(kind==='meal'){ if(!sec(arg)) return null;
       var mine=a.mealTargets||S.pend.filter(function(x){ return x===q||(x.grp&&x.grp===q.grp&&x.line.ask==='meal') }), gt=mealTime(q.date,arg,null);
       S.pend=S.pend.filter(function(x){ return mine.indexOf(x)<0 }); S.ask=null;
@@ -4386,7 +4411,7 @@ var MealBot=(function(){
         /* неясная или будущая дата в диктовке из очереди: спросить там нельзя, а писать на сегодня — ошибка; не записать и назвать */
         if(cal.error&&cal.error!=='time'&&cal.fragment&&m.inbox&&isFood(SP?SP.prepare(raw.replace(cal.fragment,' ')):raw.replace(cal.fragment,' '))) return m.dry||m.onlyAsk?'':'<p class="mlHint">Не понял дату в диктовке: «'+esc(cal.fragment)+'». Не записал: «'+esc(String(raw).replace(/\s+/g,' ').trim())+'». Скажи это здесь с днём.</p>';
         if(cal.error&&!m.inbox&&(isFood(SP?SP.prepare(raw.replace(cal.fragment,' ')):raw.replace(cal.fragment,' '))||actRx(calendar.food_quantity).test(SP?SP.numbers(raw):raw))){S.whenAsk={kind:cal.error,raw:cal.raw,fragment:cal.fragment,injectDate:!!cal.injectDate,m:Object.assign({},m)};return calendarQuestion(cal.error)}
-        if(!cal.error){raw=cal.text;if(cal.meal||cal.night)m=Object.assign({},m,{calendarMeal:cal.meal||m.calendarMeal,calendarRecordText:calendarSpec(raw).text,nightDefault:!!cal.night})}
+        if(!cal.error){raw=cal.text;if(cal.meal||cal.night)m=Object.assign({},m,{calendarMeal:cal.meal||m.calendarMeal,calendarDaypart:!!(cal.daypart||cal.night),calendarRecordText:calendarSpec(raw).text,nightDefault:!!cal.night})}
       }
     }
     if(SP&&m.kind!=='photo'&&!prepped){ raw=SP.prepare(vsegoFix(raw));
@@ -4569,24 +4594,30 @@ var MealBot=(function(){
       if(c.hit&&c.hit.amb){ var mk=(u.lines.filter(function(l){ return l.meal })[0]||{}).meal||u.tailMeal, hr=byMeal(c.hit.amb,mk); if(hr!=null) c.hit.t=pad2(hr)+c.hit.t.slice(2) }
       var time=c.hit?c.hit.t:(today&&!shift?hm(now):null);
       if(u.tailMeal) u.lines.forEach(function(l){ if(!l.meal) l.meal=u.tailMeal });
-      var small=kcalOf(u.lines), grp='g'+(++SEQ);
+      var small=kcalOf(u.lines), grp='g'+(++SEQ), ukinds=u.lines.map(function(l){ return l.meal }).filter(function(k,i,a){ return k&&a.indexOf(k)===i }).length+(clauses.length>1?1:0);
       u.lines.forEach(function(l){
         if(m.inbox) l.inbox=m.inbox;
         /* selected — чат открыт: недостающее показывается строкой списка. Приём из кнопки вверху чата берётся, только если кнопку нажал сам человек:
            это то же, что сказать «на завтрак» (время приёма, ночное «на ужин» — по тем же правилам). Кнопку не трогали — приём выбирает бот по времени
            и правилам приёмов, как раньше; для другого дня без времени — спрашивает */
         var selected=!m.inbox&&chat.section&&sec(chat.section)?chat.section:null;
+        var saidMeal=!!l.meal&&!m.calendarDaypart&&ukinds<2;
         if(selected&&chat.sectionPicked&&!l.meal&&!c.hit) l.meal=selected;
         var sk=l.meal||(time?secFor(date,time,small):autoSec()), ld=date, needMeal=!l.meal&&!time;
         /* «на завтрак…», сказанное вечером без времени: время «сейчас» завтраку не ставим — иначе завтрак «начнётся» вечером */
-        var lt=time, own=l.meal&&time?mealTimes(date,l.meal,null):[];
+        var lt=time, own=l.meal&&time?mealTimes(date,l.meal,null):[], en0early=false;
         if(l.meal&&!c.hit&&today&&!shift&&mins(time)<300&&ORDK.indexOf(l.meal)>=0){
           /* ночью «на ужин…» без времени — это про вчерашний ужин */
           var dy=new Date(date+'T12:00:00'); dy.setDate(dy.getDate()-1); ld=isoOf(dy); lt=mealTime(ld,l.meal,null); if(lt) guessed=lt;
         }
+        /* Meal 34.72 (Астамур 08.12.2026): приём назван без времени, а до его начала сегодня больше часа — «на обед» в 8 утра.
+           В разговоре спрашиваем: съел сейчас, это вчерашний приём или это текущий приём. Только утром (до 12:00 и до начала обеда) и только если приём назван
+           словами один: «вечером», кнопка приёма, несколько приёмов в одной фразе и днём «на ужин бутерброд» — сразу в приём, без вопроса. Диктовки шортката — как раньше */
+        else if(saidMeal&&!c.hit&&today&&!shift&&!m.inbox&&ORDK.indexOf(l.meal)>=0&&!own.length&&mealStart(l.meal)!=null&&mealStart(l.meal)-mins(time)>60&&mins(time)<720&&(mealStart('pm')==null||mins(time)<mealStart('pm'))){ en0early=true }
         else if(l.meal&&!c.hit&&own.length&&mins(time)-own[own.length-1]>NEAR){ lt=hmOf(own[own.length-1]); guessed=lt }   // «на ужин ещё…» позже — к тому ужину
         else if(l.meal&&!c.hit&&(!time||secFor(date,time,small)!==l.meal)){ var mt0=time?movedTime(date,l.meal,time,null):{t:mealTime(date,l.meal,null),set:true}; lt=mt0.t; if(mt0.set&&lt) guessed=lt }
         var en={order:order++,line:l,date:ld,t:lt,tm:!!c.hit,approx:!!(c.hit&&c.hit.approx),sec:sk,nightDefault:!!m.nightDefault};
+        if(en0early){ en.early=true; en.grp=grp }
         var name=l.spoken||l.name;
         if(name){
           var at=norm(String(m.text||'')).indexOf(norm(name));
@@ -4629,6 +4660,7 @@ var MealBot=(function(){
         if(m.calculatedWeight&&l.u==='г'&&l.q===m.calculatedWeight)l.g=m.calculatedWeight;
         if(m.kind==='photo'){ l.ask=l.ask||'photo'; asks.push(en) }
         else if(!l.ask&&needMeal){ l.ask='meal'; asks.push(en) }
+        else if(!l.ask&&en.early){ l.ask='early'; asks.push(en) }
         else if(!l.ask) ready.push(en);
         else if(l.ask==='name'&&!/[а-яё]/i.test(String(l.name||''))){ latin.push(en) }   // Meal 33.12: латиница без единого русского слова — не еда, в список недостающего не идёт
         else if(l.ask==='name'&&(!l.explicit||l.km)&&!selected&&!(SP&&SP.similarKind&&SP.similarKind(String(l.name||'')))) miss.push(l);
@@ -5816,6 +5848,14 @@ var MealBot=(function(){
     var hitT=tt.hits[0]||null; if(!mk&&!hitT) return null;
     if(writeGuard()) return p('Чтобы менять записи, войди в аккаунт.');
     var nt=null, guess=null; if(hitT){ nt=hitT.t; if(hitT.amb){ var hr=byMeal(hitT.amb,mk||c.add[0].item.sec); if(hr!=null) nt=pad2(hr)+hitT.t.slice(2) } }
+    /* Meal 34.72 (Астамур 08.12.2026): ночью, до 05:00, «перенеси в ужин» — во вчерашний ужин, как «на ужин…» ночью */
+    if(mk&&!nt&&ORDK.indexOf(mk)>=0&&c.add.every(function(a){ return a.date===todayISO()&&a.item.t&&mins(a.item.t)<300 })){
+      var yd0=new Date(todayISO()+'T12:00:00'); yd0.setDate(yd0.getDate()-1); var yd=isoOf(yd0), yt=mealTime(yd,mk,null);
+      c.add.forEach(function(a){ var e=day(a.date); e.items=e.items.filter(function(x){ return x!==a.item }); a.date=yd; a.en.date=yd; day(yd).items.push(a.item);
+        if(yt){ a.item.t=yt; delete a.item.tm; a.en.t=yt; a.en.tm=false; a.en.approx=false } a.item.sec=mk; a.en.sec=mk; a.line.meal=mk });
+      touch();
+      return p('Перенёс: '+esc(whenText(c.add[0].en)))+'<div class="mlRows">'+c.add.filter(function(a){ return !a.hide }).map(function(a){ return row(a.line,true) }).join('')+'</div>'+(yt?timeNote(yt):'');
+    }
     c.add.forEach(function(a){
       if(nt){ a.item.t=nt; a.item.tm=1; a.en.t=nt; a.en.tm=true; a.en.approx=hitT.approx }
       if(mk){ if(!nt){ var mt=movedTime(a.date,mk,a.item.t,c.add.map(function(z){ return z.item })); if(mt.set){ a.item.t=mt.t; delete a.item.tm; a.en.t=mt.t; a.en.tm=false; a.en.approx=false; guess=mt.t } }
