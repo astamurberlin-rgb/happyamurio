@@ -258,7 +258,7 @@ function setTalk(on,msg){
 }
 /* ── распознавание Google (06.12.2026, Астамур: «диктовку телефона убираем»): микрофон → 16 кГц → фраза до паузы → функция mode "stt".
    Пока говорит голос — микрофон выключен (iOS при открытом микрофоне делает звук тише и слышит сам себя). */
-var STT=false,MIC=null;   // 08.12.2026, Астамур: проверка с иконки «Домой» без Google — распознаёт только телефон (Safari). Вернуть true — снова Google запасным
+var STT=true,MIC=null;
 function micStop(){if(!MIC)return;try{MIC.proc.disconnect();MIC.src.disconnect()}catch(e){}try{MIC.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}MIC=null}
 function b64pcm(chunks,rate){
  var n=0;chunks.forEach(function(c){n+=c.length});var all=new Float32Array(n),o=0;chunks.forEach(function(c){all.set(c,o);o+=c.length});
