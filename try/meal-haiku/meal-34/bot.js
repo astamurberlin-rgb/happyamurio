@@ -2106,6 +2106,7 @@ var MealBot=(function(){
     var bare=nrm(!prepared&&SP?SP.prepare(text):text).trim(), pq=bare.match(/^(?:а\s+)?(?:сколько|какое количество)\s+(.+?)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/), pk=pq&&substanceOf(pq[1]);
     if(!pk){ var pq2=bare.match(/^(?:а\s+)?([а-яё]+)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/);
       if(pq2&&!/\d\s*(?:г|гр|грамм\S*|мл|кг|шт\S*)?\s*$/.test(pq2[2])&&/^(калори|ккал|белк|белок|жир|углевод|клетчатк|сахар|кальци|желез|калий|магни|витамин)/.test(pq2[1])){pk=substanceOf(pq2[1]);if(pk)pq=pq2} }
+    if(pk&&/^(?:день|сутки|неделю|месяц)$/.test(String(pq[2]).trim())) pk=null;   // «сколько калорий в день» — про норму, а не продукт «день» (08.12.2026)
     if(pk){
       var l=S.ask&&S.ask.q.line, selected=l&&l.fid&&actRx(dialogueData().reference).test(pq[2])&&headOk(l.fid,tokensOf(pq[2]))?l.fid:null;
       var pi=productInfo(pq[2],pk,selected);if(pi)QSET={kind:'info',parts:[pq[2]],key:pk,word:pq[1],fid:selected};return pi||notSure(pq[2]);
@@ -2382,7 +2383,10 @@ var MealBot=(function(){
     if(nm&&goalKey(nm[1])) return goalLeft(goalKey(nm[1]));
     if(/^ (?:а )?(?:какая |какова )?(?:дневная |суточная )?норма $/.test(w)) return goalLeft('k');
     /* «какая у меня цель», «какие у меня настройки цели», «похудение или набор», «почему красное» */
-    if(/(^| )(какая|какие|какой|что за|покажи) (цель|цели|настройк\S*)( |$)/.test(w)&&!/(рецепт|готов)/.test(w)) return goalInfo();
+    /* «посчитай калории», «рассчитай мою норму», «сколько мне калорий в день» — норма и остаток; нормы нет — кнопка мастера целей (08.12.2026) */
+    if(/^ (?:а )?(?:посчитай|рассчитай|расчитай|подсчитай|сосчитай) (?:мою )?(?:калории|ккал|норму(?: калорий| ккал)?)(?: на день| в день)? $/.test(w)||/^ (?:а )?сколько (?:нужно |надо )?калорий(?: в день| на день)? $/.test(w)) return goalLeft('k');
+    /* «покажи настройки» — это экран (справка «Настройки»), а не цели (08.12.2026): здесь только «настройки цели» */
+    if(/(^| )(какая|какие|какой|что за|покажи) (цель|цели|настройк\S* цел\S*)( |$)/.test(w)&&!/(рецепт|готов)/.test(w)) return goalInfo();
     if(/настройк|цел[ьи]/.test(w)&&/(похуд|потолст|набор|снижени|рекомпоз|репозиц|поддержан)/.test(w)) return goalInfo();
     if(/(^| )почему .*(красн|оранжев|темн|треугол|значок)/.test(w)) return goalInfo(true);
     return null;
@@ -4375,7 +4379,7 @@ var MealBot=(function(){
     var ORIG=nrm(String(raw)).trim().replace(/[?!.,…\s]+$/,'');
     if(SP&&m.kind!=='photo'&&!S.ask&&/(получил(ось|ась|ись|ся)|вышло)\s+\S+\s+(штук\S*|шт)(\s|,|$)/.test(ORIG)) return p('Похоже, это готовка: сколько получилось штук. В дневник не записал. Скажи, сколько съел ты.');   // как сказано, до разбора речи: по этому тексту узнаются вопросы «что я съел», «сколько я съел»
     /* Meal 34.45 · дата числом и в диктовке из очереди («10 ноября в 08:15: банан»); спросить там нельзя — при неясной дате текст остаётся как был (Астамур 01.12.2026) */
-    if(m.kind!=='photo'&&!NEST&&(m.inbox||!m.dry)){
+    if(m.kind!=='photo'&&!NEST&&!m.serviceOnly&&(m.inbox||!m.dry)){
       var calendar=calendarData(), ct=nrm(raw).trim();
       if(!actRx(calendar.commands).test(ct)&&!hisSaid(ct)&&!actRx(calendar.question).test(ct)&&!/\?/.test(raw)){
         var cal=calendarSpec(raw,true);
@@ -4405,6 +4409,8 @@ var MealBot=(function(){
     var signals=window.HappyMealSpeechData.conversation_signals, signalText=nrm(m.text).trim().replace(/[?!.…]+$/,'');
     if(actRx(signals.pause).test(signalText))return p(esc(dialogueData().wait_answer));
     if(/^тест(\s|$|овая|овое|овый)/.test(bare)||actRx(signals.test).test(signalText)) return p('Это тест. В дневник ничего не добавляю.');
+    /* «удали цели», «сбрось цели» — не удаление записи «цели» и не еда: сразу справка (словарь app_help.not_food, 08.12.2026) */
+    if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var H0=helpData(), b0=nrm(m.text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' '); if(H0&&H0.not_food&&new RegExp(H0.not_food).test(b0)){ var hn=appHelp(m.text); if(hn) return hn } }
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var ac=appAct(S,m.text); if(ac) return ac+(S.pend.length?askHTML(S):'') }   // Meal 33.37: короткие команды «внеси за меня»
     /* Meal 34.13 · уточнение вторым сообщением и команды «отмени последнюю», «удали вчерашний», «убери изюм, оставь орехи» (Т4, Т8) */
     if(!m.inbox&&!m.dry&&m.kind!=='photo'&&!NEST){ var fu=followUp(chat,S,m,bare); if(fu!=null) return fu+(S.pend.length?askHTML(S):'') }
@@ -4509,6 +4515,7 @@ var MealBot=(function(){
     var ACK=(window.HappyMealSpeechData.small_talk||{}).ack; if(ACK&&actRx(ACK.words).test(bare)) return p(esc(ACK.reply))+(S.pend.length?askHTML(S):'');   // «ага», «ок», «понял» — словарь small_talk.ack
     if(m.kind!=='photo'&&!S.ask){ var sa=suppAsk(chat,S,m,bare); if(sa) return sa }   // БАДы голосом
     if(!NEST&&!m.inbox&&!m.dry&&m.kind!=='photo'&&!prepped){ var hp=appHelp(m.text); if(hp) return hp+(S.pend.length?askHTML(S):'') }   // справка о приложении — после ответов из данных
+    if(m.serviceOnly) return '';   // копия Amurio (08.12.2026): «ответит ли бот сам» — команды, справка, данные; разбор еды и отказы — дальше не идём, фразу берёт Haiku
     if(m.calendarRecordText!=null){raw=SP?SP.prepare(m.calendarRecordText):m.calendarRecordText;RAW0=raw;t=nrm(raw);}
     /* время и разбор */
     t=t.replace(/^\s*(да|ага|угу)[\s,]+(?=\S)/,' ');
@@ -5458,7 +5465,9 @@ var MealBot=(function(){
     var A=actData().settings; if(!A) return null;
     var ws=setWords(t), n, v;
     /* норма калорий */
-    if(setHas(ws,A.kcal_words)&&setAll(ws,A.kcal_ok.concat(A.kcal_words,A.anchor,A.per_day))&&(setHas(ws,A.anchor)||/(^|\s)в (день|сутки)(\s|$)/.test(t))){
+    /* «моя норма 2000» — без слова «калории»: голое число при «норма»/«лимит» — калории, если оно в пределах нормы калорий (08.12.2026) */
+    var bareK=!setHas(ws,A.kcal_words)&&A.kcal_bare&&setHas(ws,A.kcal_bare)&&setAll(ws,A.kcal_ok.concat(A.anchor,A.per_day))&&(n=setNum(t))!=null&&n>=A.kcal_min&&n<=A.kcal_max;
+    if(bareK||setHas(ws,A.kcal_words)&&setAll(ws,A.kcal_ok.concat(A.kcal_words,A.anchor,A.per_day))&&(setHas(ws,A.anchor)||/(^|\s)в (день|сутки)(\s|$)/.test(t))){
       n=setNum(t); if(n==null) return null;
       if(!window.HappyGoals||typeof MealAccount==='undefined') return null;
       var warning=typeof MealBotGoals!=='undefined'&&MealBotGoals&&(MealBotGoals.minorGoalText(S.steps&&S.steps.id==='goals'?S.steps:null,Math.round(n))||MealBotGoals.lowCalorieText(Math.round(n)));
