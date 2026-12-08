@@ -125,6 +125,15 @@ def names():
 
 forms = plural_forms()
 extra, usda = {}, {}
+if app == "sport":
+    # техника упражнений (api-batch/technique-v2) — отдельным файлом, грузится только в Sport
+    tech = json.load(open("api-batch/technique-v2/technique.json", encoding="utf-8"))["strings"]
+    for l in LANGS:
+        path = os.path.join(release, "i18n", f"technique.{l}.json")
+        json.dump({"v": 1, "lang": l, "exact": {ru: t[l] for ru, t in tech.items()}}, open(path, "w", encoding="utf-8"),
+                  ensure_ascii=False, separators=(",", ":"))
+        print(path, len(tech), "строк техники,", os.path.getsize(path) // 1024, "КБ")
+        extra[l] = ["technique"]
 if app == "meal":
     nm, count = names()
     for l in LANGS:
