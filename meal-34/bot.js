@@ -1259,6 +1259,22 @@ var MealBot=(function(){
       var e=day(pa.d); if(e.items.indexOf(x)<0){ var i=e.items.indexOf(pa.x); e.items.splice(i+1,0,x) } });
   }
   function saveB(){ try{ oilFollow() }catch(e){} save() }
+  /* пилюля «+ Масло · N г» в открытой записи (Астамур 08.12.2026, «да» на вид): та же строка масла, что ставит бот, той же долей */
+  function oilData(x){
+    var F=window.HappyMealSpeechData&&window.HappyMealSpeechData.fried_oil, f=x&&!x.of&&FOODS[x.fid]; if(!F||!f||!(x.g>0)) return null;
+    var n=norm(f.n); if(!new RegExp(F.food).test(n)||F.dry&&new RegExp(F.dry).test(n)) return null;
+    var gr=F.groups.filter(function(y){ return new RegExp(y.food).test(n) })[0], r=gr?gr.g:F.rate;
+    return {F:F,rate:r,g:Math.max(1,Math.round(x.g*r/100))};
+  }
+  function oilInfo(x,iso){ var o=oilData(x); if(!o) return null; var e=DB.days&&DB.days[iso||curDate], had=(e&&e.items||[]).filter(function(y){ return y.of===x.id })[0];
+    return {g:had?had.g:o.g,on:!!had} }
+  function oilToggle(iso,x){
+    var o=oilData(x); if(!o) return null; var e=day(iso), had=e.items.filter(function(y){ return y.of===x.id });
+    if(had.length){ e.items=e.items.filter(function(y){ return had.indexOf(y)<0 }); return {on:false,items:had} }
+    var oid=pinFid(o.F.oil); if(!oid||!FOODS[oid]) return null;
+    var y={id:'i'+MealData.id(),sec:x.sec,fid:oid,q:o.g,u:'г',g:o.g,t:x.t||null,said:o.F.oil_said,of:x.id,ofr:o.rate}; if(x.tm) y.tm=x.tm;
+    e.items.splice(e.items.indexOf(x)+1,0,y); return {on:true,items:[y]};
+  }
   /* «жареный» без слов «без масла» — жарили на масле (решение Астамура 08.12.2026, смешанный вариант): есть в базе «обжаренный в масле» —
      берём его; нет — продукт «без масла» и масло отдельной строкой, вес — по группе продукта. Слова и числа — словарь fried_oil */
   function fryOil(entries){
@@ -6517,5 +6533,5 @@ var MealBot=(function(){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
   function hello(chat){ if(!on()||typeof MealBotGoals==='undefined'||!MealBotGoals) return ''; var h=MealBotGoals.hello(chat); if(h) boot(); return h }
-  return {hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
+  return {oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
 })();

@@ -3282,6 +3282,7 @@ function persistNow(){
   return ok;
 }
 function save(){
+  try{ if(typeof MealBot!=='undefined'&&MealBot.oil) MealBot.oil.follow() }catch(e){}   // масло для жарки идёт за своим продуктом (bot.js oilFollow)
   if(typeof MealCatalog!=='undefined') MealCatalog.cacheUsed(DB,FOODS); MealProducts.snapshotItems(DB,FOODS);
   if(RO){ roWarn(); return }
   if(!MealData.signedIn()){ persistNow(); return }
@@ -4284,10 +4285,16 @@ function lineHTML(l,where){
       '<button class="chip" data-act="replace">'+(sug.length?'Другое…':'Найти')+'</button>'+
       '<button class="chip" data-act="own">Создать своё</button>'+(where==='m'?'':'<button class="chip" data-act="del">Убрать</button>')+'</div></div>';
   } else {
-    if(where==='m'||open) h+=varHTML(l)+famHTML(l);
+    if(where==='m'||open) h+=varHTML(l)+famHTML(l)+(where!=='m'&&open?oilHTML(l):'');
     if(open) h+=edHTML(l,where);
   }
   return h+'</div>';
+}
+/* масло для жарки: продукт «обжаренный без масла» — пилюля «+ Масло · N г» отдельной строкой; нажал — строка масла под продуктом, ещё раз — убрал.
+   Граммы и строка — те же, что ставит бот (MealBot.oil, словарь fried_oil). Астамур 08.12.2026 */
+function oilHTML(l){
+  var o=typeof MealBot!=='undefined'&&MealBot.oil?MealBot.oil.info(l,curDate):null; if(!o) return '';
+  return '<div class="mlVar mlOil" role="group" aria-label="Масло для жарки"><button class="chip'+(o.on?' on':' add')+'" data-act="oil" aria-pressed="'+o.on+'">'+(o.on?'✓ ':'+ ')+'Масло · '+fmt(o.g)+' г</button></div>';
 }
 /* как приготовлено: тот же продукт из базы — сырой, варёный, на гриле…; нажал — продукт меняется, граммы те же */
 function varHTML(l){
@@ -4564,6 +4571,12 @@ function onAct(ev){
     FIND=null; UFORM=null; rer(w); unitsReveal(); famReveal(); return;
   }
   if(act==='alt'){ var af=b.dataset.fid; if(String(af).indexOf('bls:')===0&&typeof blsUse==='function') blsUse(af); if(!FOODS[af]) return; setFood(l,af); if(w==='m') M.open=id }
+  else if(act==='oil'){ if(typeof MealBot==='undefined'||!MealBot.oil) return; var ro=MealBot.oil.toggle(curDate,l); if(!ro) return;
+    save(); rer(w); renderDay();
+    toast(ro.on?'Добавлено: масло '+fmt(ro.items[0].g)+' г':'Масло убрано',function(){ var e=day(curDate);
+      if(ro.on) e.items=e.items.filter(function(x){ return ro.items.indexOf(x)<0 }); else ro.items.forEach(function(x){ if(e.items.indexOf(x)<0) e.items.splice(e.items.indexOf(l)+1,0,x) });
+      save(); rer(w); renderDay() });
+    return }
   else if(act==='var'){ var vf=varFid(b.dataset.code); if(!vf) return; var sl=b.closest('.mlVar').scrollLeft; setFood(l,vf);
     keep(w); rer(w);
     var nv=document.querySelector('.mlItem[data-w="'+w+'"][data-id="'+id+'"] .mlVar:not(.mlFam)'); if(nv) nv.scrollLeft=sl;
