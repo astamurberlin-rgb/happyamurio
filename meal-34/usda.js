@@ -6,7 +6,7 @@ var foundation=null,foundationState='idle',foundationPending=null;
 function norm(x){return String(x||'').normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim()}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function selectedName(r){var l=root.DB&&root.DB.catalogLang||'ru';return r.names[l]||r.names.ru||r.names.en}
-function displayUnit(u){return ({g:'г',mg:'мг','µg':'мкг',ug:'мкг',kcal:'ккал',kJ:'кДж',IU:'МЕ'})[u]||u}
+function displayUnit(u){return ({g:'г',mg:'мг','µg':'мкг',ug:'мкг',kcal:'ккал',kJ:'кДж',IU:'МЕ','sp gr':'отн.'})[u]||u}
 function finite(x){return typeof x==='number'&&Number.isFinite(x)?x:null}
 /* Meal 33.5 (Астамур 17.11.2026): углеводы для дневника — готовое значение без клетчатки, если оно есть; иначе углеводы по разности
    (USDA 1005, вместе с клетчаткой) минус клетчатка (1079), если известны оба (≈, расчёт; не меньше нуля); иначе прочерк.

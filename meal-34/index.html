@@ -6689,7 +6689,9 @@ function jrCompute(r){
       var code=f.b;if(!f.composition&&!f.supplement&&(!code||BLS_ST!=='ok'||!BLS_BY[code]))noBls++;if(code&&code.charAt(0)==='Z')kav++;
         var fb=MealProducts.value(f,'fib',blsVal);if(fb!=null){mac.fib+=fb*m;has.fib=1}else lack('fib');
       ids.forEach(function(id){var key=JR_BLS[id],val=null;
-          if(Array.isArray(key)){var vals=key.map(function(k){return MealProducts.value(f,k,blsVal)});if(vals.every(function(v){return v!=null}))val=vals.reduce(function(a,b){return a+b},0)}
+          if(Array.isArray(key)){
+            if(f.catalogDataset!=='foundation'){var vals=key.map(function(k){return MealProducts.value(f,k,blsVal)});if(vals.every(function(v){return v!=null}))val=vals.reduce(function(a,b){return a+b},0)}
+          }
           else if(key)val=MealProducts.value(f,key,blsVal);
         if(id==='n3')omegaCoverage[val==null?'missing':'known']++;
           if(val!=null){v[id]=(v[id]||0)+val*m;has[id]=1}else lack(id);
