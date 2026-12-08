@@ -1975,6 +1975,24 @@ var MealBot=(function(){
     S.whenAsk=null;
     return withSwap(chat,S,Object.assign({},pending.m,{id:m.id,text:pending.injectDate?t+' '+pending.raw:pending.raw.replace(pending.fragment,t)}));
   }
+  function mealWait(S,m){
+    var C=dialogueData(); if(!C.meal_wait_ask) return null;
+    var t=nrm(m.text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' ');
+    if(S.mealWait){
+      var w=S.mealWait;
+      if(S.ask||S.pend.length||S.offer||S.steps||(S.turn||0)-w.turn>3){ S.mealWait=null; return null }
+      if(actRx(C.meal_wait_fill).test(t)||actRx(C.meal_wait_ask).test(t)&&t.indexOf(w.meal)>=0) return {html:p(esc(C.meal_wait_listen))};   // «так», «сейчас», ещё раз «на обед» — ждём дальше
+      if(actRx(C.meal_wait_no).test(t)){ S.mealWait=null; return {html:p(esc(C.meal_wait_cancel))} }
+      S.mealWait=null;
+      if(hasMeal(t)&&!actRx(C.meal_wait_ask).test(t)) return null;   // «на ужин суп» — свой приём
+      if(!actRx(C.meal_wait_ask).test(t)) return {text:(w.day?w.day+' ':'')+'на '+w.meal+' '+m.text};
+    }
+    if(!actRx(C.meal_wait_ask).test(t)) return null;
+    var meal=(t.match(/(завтрак|обед|ужин|перекус)/)||[])[1], day=(t.match(/(?:^|\s)(вчера)(?=\s|$)/)||[])[1]||'';
+    if(!meal) return null;
+    S.mealWait={meal:meal,day:day,turn:S.turn||0};
+    return {html:p(esc(actT(C.meal_wait_question,{when:day?day+' ':'',meal:meal})))};
+  }
   function dialogueData(){ return (window.HappyMealSpeechData||{}).dialogue_answers||{} }
   function mealAnswer(S,text){
     var a=S.ask, C=dialogueData(), t=nrm(text).trim(), cal=calendarSpec(text), mk=cal.meal||mealIn(t).mk; if(!mk||cal.error) return null;
@@ -4137,6 +4155,8 @@ var MealBot=(function(){
         if(spoken!==m.text)m=Object.assign({},m,{text:spoken,storyOriginal:m.text});
       }
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&(S.ask||S.pend.length||S.offer||S.steps&&S.steps.id==='unit')){ var beforeTurn=S.turn||0;S.turn=beforeTurn+1;st=infoReply(S,m.text); if(st!=null){ if(S.ask)st+=askHTML(S);if(S.steps&&S.steps.id==='unit')st+=MealBotSteps.again(S) } else st=dialogueAnswer(S,m.text,m);if(st==null)S.turn=beforeTurn }
+      /* «запиши обед», «на обед» без еды → «Что было на обед?»; следующая фраза — в этот приём того же дня (08.12.2026, пачка «обед», словарь dialogue_answers.meal_wait_*) */
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){ var mw=mealWait(S,m); if(mw&&mw.html!=null) st=mw.html; else if(mw&&mw.text) m=Object.assign({},m,{text:mw.text}) }
       /* Meal 34 · приветствия и простые реплики — словарь small_talk (решение Астамура 05.12.2026): «привет» → «Привет! Что запишем?»,
          «спасибо» → «Пожалуйста!», «пока» → «Пока!»; приветствие в начале диктовки срезается и идёт первым в ответе, «спасибо»/«пока» в конце — молча */
       var talkLead='';
@@ -4287,10 +4307,12 @@ var MealBot=(function(){
         if(detail) QSET={kind:'info',parts:[FOODS[m.referenceFood].n],key:m.referenceKey,fid:m.referenceFood,grams:m.referenceGrams};
         return detail||notSure(question)
       }
-      var mealQuery=m.questionReworded&&/^что я ел (?:(сегодня|вчера) )?на (завтрак|обед|ужин)$/.exec(question);
+      /* «что я ел на обед», «сколько калорий я съел на ужин» — только этот приём; перекус тоже (08.12.2026, пачка «обед»: раньше прямой вопрос давал весь день) */
+      var mealQuery=/^(что я ел|сколько калорий я съел) (?:(сегодня|вчера) )?на (завтрак|обед|ужин|перекус)$/.exec(question);
       if(mealQuery){
-        var date=mealQuery[1]==='вчера'?hisIso(-1):curDate, section=mealIn(mealQuery[2]).mk;
+        var date=mealQuery[2]==='вчера'?hisIso(-1):curDate, section=mealIn(mealQuery[3]).mk;
         var entries=actItems(date).filter(function(item){return item.sec===section});
+        if(entries.length&&mealQuery[1]!=='что я ел'){ var ms=sumOf(entries); return p('«'+esc(hisSecName(section))+'» '+esc(hisWhen(date))+': <b>'+Math.round(ms.k)+' ккал</b>')+'<p class="mbSum">Б '+fmt(ms.p)+' г · Ж '+fmt(ms.f)+' г · У '+fmt(ms.c)+' г · записей: '+entries.length+'</p>' }
         if(entries.length) return p('«'+esc(hisSecName(section))+'»')+hisRows(entries);
         return p(esc(actT(hisData().answer_no_source_meal,{When:cap(hisWhen(date)),when:hisWhen(date),meal:hisSecName(section)})));
       }

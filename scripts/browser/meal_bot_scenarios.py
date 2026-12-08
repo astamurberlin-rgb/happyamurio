@@ -5231,6 +5231,23 @@ ACTS += [
  dict(id="Кщ13", msgs=["съел банан 120 г, норма 2"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).length)"),
 ]
 
+# пачка «обед» (08.12.2026): «запиши обед» → «Что было на обед?», ответ на «Записать так?» словами, вопросы о приёме
+ACTS += [
+ dict(id="Об01", msgs=["запиши обед"], reply="Что было на обед?", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Об02", msgs=["запиши мой обед сегодня", "гречка 200 г"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>x.sec==='pm'&&/^Гречка/.test((FOODS[x.fid]||{}).n||'')))"),
+ dict(id="Об03", msgs=["на обед", "так", "котлета 100 г"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>x.sec==='pm'&&/^Котлета/.test((FOODS[x.fid]||{}).n||'')))"),
+ dict(id="Об04", msgs=["запиши обед", "на обед", "гречка 200 г"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>x.sec==='pm'&&/^Гречка/.test((FOODS[x.fid]||{}).n||'')))"),
+ dict(id="Об05", msgs=["запиши обед", "нет"], reply="ничего не записываю", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Об06", msgs=["запиши вчера ужин"], reply="Что было вчера на ужин?", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Об07", msgs=["курица с макаронами в сливочном соусе", "всё правильно"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>/^Макароны/.test((FOODS[x.fid]||{}).n||'')))"),
+ dict(id="Об08", msgs=["курица с макаронами в сливочном соусе", "верно"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>/^Макароны/.test((FOODS[x.fid]||{}).n||'')))"),
+ dict(id="Об09", msgs=["запиши мой обед сегодня", "на обед", "так", "курица с макаронами в сливочном соусе", "всё правильно записал"], ok="()=>Object.values(DB.days).some(d=>(d.items||[]).some(x=>x.sec==='pm'&&/^Макароны/.test((FOODS[x.fid]||{}).n||'')))"),
+ dict(id="Об10", msgs=["на обед гречка 200 г", "на ужин курица 150 г", "сколько калорий в обеде"], reply="«Обед» сегодня: 230 ккал", ok="()=>true"),
+ dict(id="Об11", msgs=["на обед гречка 200 г", "на ужин курица 150 г", "что у меня на обед"], reply="Гречка", ok="()=>true"),
+ dict(id="Об12", msgs=["на обед гречка 200 г", "что я ел на перекус"], reply="«Перекус» в дневнике нет", ok="()=>true"),
+ dict(id="Об13", msgs=["на обед гречка 200 г", "бжу обеда"], reply="«Обед» сегодня: 230 ккал", ok="()=>true"),
+]
+
 # Ожидания этого набора относятся к каталогу без ранее заведённых продуктов и личных мер.
 for scenario in S[fresh_catalog_start:]:
     scenario["fresh_catalog"] = True
