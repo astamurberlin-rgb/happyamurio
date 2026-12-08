@@ -4230,6 +4230,8 @@ var MealBot=(function(){
       var direct=unsupportedRequest(canData(),nrm(raw).trim().replace(/[?!.…]+$/,''));
       if(direct)return m.dry?{dry:1,clean:true,n:0}:direct;
     }
+    /* Amurio Meal 34.74 · «почему у меня 2520 калорий», «откуда 157 г белка», «а источник?» — ответы из данных целей (bot-why.js, Астамур 08.12.2026) */
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&typeof MealBotWhy!=='undefined'){ var wy=MealBotWhy.say(S,raw); if(wy) return wy }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var question=nrm(raw).trim().replace(/[?!.]+$/,''), wording=window.HappyMealSpeechData.question_wording;
       var fact=foodFacts(S,question); if(fact) return fact;
@@ -4464,7 +4466,7 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
     if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq }
     if(m.kind!=='photo'){var info=infoReply(S,bare,true);if(info!=null)return info}
-    if(m.kind!=='photo'){ var ga=goalAsk(bare); if(ga) return ga }
+    if(m.kind!=='photo'){ var ga=goalAsk(bare); if(ga){ if(typeof MealBotWhy!=='undefined'&&!NEST) MealBotWhy.note(S,bare); return ga } }
     if(/сколько\s+(я\s+)?(уже\s+|сегодня\s+|всего\s+)*(калори|ккал|набрал|съел)/.test(ORIG)||/(калори\S*|ккал)\s+(я\s+)?(уже\s+)?(набрал|съел|за сегодня|сегодня)/.test(ORIG)) return todayTotals();
     if(/что\s+(я\s+)?(уже\s+|сегодня\s+)*(записал|записано|съел|ел)(\s|$)/.test(ORIG)||/^(покажи|что)\s+(записи|день|записано|за сегодня)/.test(ORIG)) return todayList();
     if(/(список|чего)\s+(недостающ|не хватает|нет в базе)|что\s+не\s+нашел|ненайденн/.test(bare)) return missShow();
@@ -6292,6 +6294,7 @@ var MealBot=(function(){
     else if(a[0]==='st'){ h=typeof MealBotSteps!=='undefined'?MealBotSteps.tap(chat,S,a):null }
     else if(a[0]==='mine'){ h=typeof MealBotMine!=='undefined'?MealBotMine.tap(chat,S,a):null }
     else if(a[0]==='words'){ h=typeof MealBotWords!=='undefined'?MealBotWords.tap(chat,S,a):null }
+    else if(a[0]==='why'){ h=typeof MealBotWhy!=='undefined'?MealBotWhy.tap(chat,S,a):null }
     else if(a[0]==='ownnew'||a[0]==='ownname'){ if(typeof MealBotSteps==='undefined') return;
       var oq=a[0]==='ownnew'&&S.ask&&S.ask.id===a[1]?S.ask.q:null, onm=oq?(oq.heard||oq.line.spoken||oq.line.name||''):decodeURIComponent(a.slice(1).join(':'));
       if(a[0]==='ownnew'&&!oq) return;

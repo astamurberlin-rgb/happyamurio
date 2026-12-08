@@ -5223,3 +5223,32 @@ ACTS += [
 # Ожидания этого набора относятся к каталогу без ранее заведённых продуктов и личных мер.
 for scenario in S[fresh_catalog_start:]:
     scenario["fresh_catalog"] = True
+
+# Amurio Meal 34.74 · «почему у меня N», «откуда цифра», «а источник?» — ответы из данных целей (bot-why.js, Астамур 08.12.2026, пачка 1).
+# Цель — придуманный аккаунт: мужчина, 24.05.1986, 180 см, 82 кг, «Немного движения», снижение −10 % → 2520 ккал; 1800 — вручную. В дневник ничего не пишется.
+WHYG = "async()=>{const H=HappyGoals,date=todayISO(),pr={sex:'male',birthday:'1986-05-24',heightCm:180};await HappyPerson.update(pr);await HappyPerson.addWeight(date,82);let g={kind:'loss',centralKind:'maintain',targetKg:76,anchorKg:82,bandKg:.5,shares:[25,27,48],method:'manual',calories:null,calc:{sex:'male',activity:1.6,adjustment:10}};if(!g.calories)g=H.calculateGoal(g,pr,82,g.calc,date);const gr=H.grams(g),r1=x=>String(Math.round(x*10)/10);MealAccount.saveGoals({versions:H.saveVersion([],g,date),goals:{k:String(g.calories),p:r1(gr[0]),f:r1(gr[1]),c:r1(gr[2]),fib:'25'}});return true}"
+WHYM = "async()=>{const H=HappyGoals,date=todayISO(),pr={sex:'male',birthday:'1986-05-24',heightCm:180};await HappyPerson.update(pr);await HappyPerson.addWeight(date,82);let g={kind:'loss',centralKind:'maintain',targetKg:76,anchorKg:82,bandKg:.5,shares:[25,27,48],method:'manual',calories:1800,calc:{sex:'male',activity:1.6,adjustment:10}};if(!g.calories)g=H.calculateGoal(g,pr,82,g.calc,date);const gr=H.grams(g),r1=x=>String(Math.round(x*10)/10);MealAccount.saveGoals({versions:H.saveVersion([],g,date),goals:{k:String(g.calories),p:r1(gr[0]),f:r1(gr[1]),c:r1(gr[2]),fib:'25'}});return true}"
+WHYNOREC = '()=>!Object.values(DB.days).some(d=>(d.items||[]).length>0)'
+ACTS += [
+ dict(id="Цп01", setup=WHYG, msgs=['почему у меня 2520 калорий'], reply='10 × 82 кг + 6,25 × 180 см − 5 × 40 лет + 5', ok=WHYNOREC),
+ dict(id="Цп02", setup=WHYG, msgs=['какая у меня норма калорий', 'а почему столько?'], reply='минус 10 % — 2520 ккал', ok=WHYNOREC),
+ dict(id="Цп03", setup=WHYG, msgs=['почему у меня 2520 калорий', {'tap': 'Откуда формула?'}, {'tap': 'Источники'}], reply='Mifflin', ok=WHYNOREC),
+ dict(id="Цп04", setup=WHYG, msgs=['по какой формуле считается норма', 'а источник?'], reply='Frankenfield', ok=WHYNOREC),
+ dict(id="Цп05", setup=WHYM, msgs=['откуда у меня 1800 калорий'], reply='ты задал сам, вручную', ok=WHYNOREC),
+ dict(id="Цп06", setup=WHYG, msgs=['откуда у меня 157 г белка'], reply='2520 ккал × 25 % = 630 ккал', ok=WHYNOREC),
+ dict(id="Цп07", setup=WHYG, msgs=['какая у меня норма белка', 'а почему столько?'], reply='157,5 г', ok=WHYNOREC),
+ dict(id="Цп08", setup=WHYG, msgs=['какая у меня цель', 'а почему?'], reply='желаемый вес 76 кг', ok=WHYNOREC),
+ dict(id="Цп09", setup=WHYG, msgs=['какой у меня имт'], reply='25,3', ok=WHYNOREC),
+ dict(id="Цп10", setup=WHYG, msgs=['а если я тренируюсь три раза в неделю, норма другая?'], reply='было бы 2840 ккал', ok=WHYNOREC),
+ dict(id="Цп11", setup=WHYG, msgs=['почему у меня 2520 калорий', 'а если я женщина было бы меньше?'], reply='2280 ккал', ok=WHYNOREC),
+ dict(id="Цп12", setup=WHYG, msgs=['что за диапазон 0,5 кг'], reply='зона поддержания', ok=WHYNOREC),
+ dict(id="Цп13", msgs=['мне 17, почему не считает норму'], reply='19–78 лет', ok=WHYNOREC),
+ dict(id="Цп14", msgs=['что значит 16/8'], reply='16 часов без еды', ok=WHYNOREC),
+ dict(id="Цп15", msgs=['что такое своя мера кружка'], reply='моя кружка 350 мл', ok=WHYNOREC),
+ dict(id="Цп16", msgs=['что значит треугольник в журнале'], reply='Значок ⚠', ok=WHYNOREC),
+ dict(id="Цп17", msgs=['сколько калорий в грамме жира'], reply='в грамме жира — 9 ккал', ok=WHYNOREC),
+ dict(id="Цп18", msgs=['я тренируюсь 3 раза в неделю какую активность ставить'], reply='Тренировки отдельно не прибавляю', ok=WHYNOREC),
+ dict(id="Цп19", msgs=['почему перекус меньше 200 калорий'], reply='перекус', ok=WHYNOREC),
+ dict(id="Цп20", msgs=['почему в гречке так много калорий'], ok=WHYNOREC),
+ dict(id="Цп99", setup="()=>{DB.goals={k:'',p:'',f:'',c:'',fib:''};DB.goalVersions=[];return true}", msgs=[], ok="()=>true"),   # цели — пустые, как до блока
+]
