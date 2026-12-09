@@ -1145,9 +1145,10 @@ function wfCardWrap(html,id){
  const start=root.querySelector('.card-start [data-action="start"]');if(!start)return html;
  start.remove();
  root.querySelectorAll('[data-action="edit-template"]').forEach(b=>{b.hidden=true;b.classList.add('wf-card-edit-src');});
- root.insertAdjacentHTML('afterbegin',wfCardBar(t));
- // Подписи «Упражнения» нет, как в идущей тренировке (Астамур 09.12.2026: «и так понятно»).
- root.querySelectorAll('.wf-plan-title .wf-card-edit-src').forEach(b=>root.append(b));root.querySelector('.wf-plan-title')?.remove();
+ // 09.12.2026 вечер (Астамур): название сверху, виджет под ним, над упражнениями снова подпись «Упражнения» —
+ // она отделяет список от виджета. Так же в идущей тренировке.
+ const head=root.querySelector('.wf-detail-heading');if(head)head.insertAdjacentHTML('afterend',wfCardBar(t));else root.insertAdjacentHTML('afterbegin',wfCardBar(t));
+ root.querySelectorAll('.wf-plan-title .wf-card-edit-src').forEach(b=>root.append(b));
  return root.innerHTML;
 }
 {const a=renderTemplateCard;renderTemplateCard=function(id){return wfCardWrap(a(id),id);};}
@@ -1156,7 +1157,8 @@ function wfCardWrap(html,id){
 {const a=renderActive;renderActive=function(){
  const html=a();const w=state.active;if(!w)return html;
  const root=document.createElement('div');root.innerHTML=html;const ov=root.querySelector('.active-workout > .workout-overview');
- if(ov&&!root.querySelector('.wf-active-heading'))ov.insertAdjacentHTML('afterend',`<div class="training-heading wf-detail-heading wf-active-heading"><span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span><h1 class="view-title">${esc(w.title||'Тренировка')}</h1></div>`);
+ if(ov&&!root.querySelector('.wf-active-heading')){ov.insertAdjacentHTML('beforebegin',`<div class="training-heading wf-detail-heading wf-active-heading"><span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span><h1 class="view-title">${esc(w.title||'Тренировка')}</h1></div>`);
+  if(w.exercises?.length)ov.insertAdjacentHTML('afterend','<div class="section-title wf-plan-title wf-active-title"><h2>Упражнения</h2></div>');}
  return root.innerHTML;};}
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-card-start"]');if(!b)return;
