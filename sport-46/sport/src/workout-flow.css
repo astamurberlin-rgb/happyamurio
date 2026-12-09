@@ -515,3 +515,5 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .panel-screen:has(.wf-card-bar)>.panel-body{padding-top:8px}
 /* 32. Меню ⋯ виджета — по ширине пунктов, правым краем под ⋯ (Астамур 09.12.2026) */
 .exercise-menu.wf-ex-menu.wf-bar-menu{right:auto;width:max-content;max-width:calc(100vw - 16px)}
+/* 33. Меню ⋯: градиент размером с экран, виден срез под меню (Астамур 09.12.2026) */
+.exercise-menu.wf-ex-menu{background:var(--hs-sheet-bg) var(--wf-menu-x,0) var(--wf-menu-y,0)/100vw 100dvh no-repeat}
