@@ -69,7 +69,9 @@ function checkFoundation() {
         assert.ok(!ids.has(row.id), row.id);
         ids.add(row.id);
         assert.ok(row.names.en && /[а-яё]/i.test(row.names.ru), row.id);
-        assert.equal(list.has(row.id), row.nut.kcal != null, row.id);   // 09.12.2026: без калорий — не в поиске и не у бота
+        const pairSR = foundation.srLegacyMatches[row.id] && d[foundation.srLegacyMatches[row.id].sr];
+        const edible = (row.nut.prot != null || row.nut.fat != null) && row.nut.water !== 0;
+        assert.equal(list.has(row.id), row.nut.kcal != null || (!pairSR && edible), row.id);   // 09.12.2026: без калорий — в поиске, только если нет пары в SR, есть белок или жир и это не сухое вещество
         const food = d[row.id], definitions = foundation.nutrientDefinitions;
         assert.equal(food.catalogDataset, 'foundation', row.id);
         assert.equal(food.revision, foundation.source.revision);
