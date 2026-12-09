@@ -2494,6 +2494,10 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 #schedule-form>.sheet-info+.plan-fields{margin-top:0}
 /* «Расписание» под названием — белым: на листе много разного, бледная подпись теряется. Астамур 09.12.2026 */
 #schedule-form>.sheet-info{color:var(--happy-ink)}
+/* Подписи разделов листа «Расписание» — по образцу «До даты · необязательно»: 14, жирные, 7 до поля. Астамур 09.12.2026 */
+#schedule-form .schedule-weekdays>legend{font-weight:600;padding:0;margin-bottom:7px}
+#schedule-form .schedule-when>.plan-date-label{display:block;margin-bottom:7px}
+#schedule-form .plan-note{line-height:normal}
 /* Астамур 26.11.2026 (как «Напоминания» iPhone): строки «Напоминание» и «Длительность» в стеклянной карточке,
    значение справа; нажал — барабан раскрывается под строкой на всю ширину. */
 .plan-wheels{margin:var(--happy-space-12) 0 0;border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);overflow:hidden}
