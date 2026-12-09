@@ -1230,6 +1230,8 @@
           }},
           {name:F.no,run:() => { bubble(F.left); done(); }}
         ]);
+      } else if (scaleAsked && scaleAsked.turn === turn - 1 && original.trim().split(/\s+/u).length <= 3) {
+        scaleAsked.again();
       } else {
         // Тупика нет (Астамур, 03.12.2026): уточнить или создать новую отметку.
         const w = DayScaleWords.newScale;
@@ -1460,7 +1462,7 @@
     const pickSection = () => ask(W.which, others.map(s => ({name:s.t, run:() => { check(); tagsByParts(date, title, s.k); }})));
     if (!free.length) {
       if (!marked) { bubble(W.done.replace('%s', section.t)); pickSection(); return; }
-      ask(W.more, [{name:W.other, run:pickSection}, {name:W.enough, run:() => bubble(DayScaleWords.more.bye)}]);
+      ask(W.more, [{name:W.other, run:pickSection}, {name:W.enough, run:() => bye()}]);
       return;
     }
     const prompt = marked ? W.more : W.title.replace('%s', section.t);
@@ -1471,13 +1473,13 @@
         tagsByParts(date, title, section.k, true);
       }})),
       ...(others.length ? [{name:W.other, run:pickSection}] : []),
-      ...(marked ? [{name:W.enough, run:() => bubble(DayScaleWords.more.bye)}] : [])
+      ...(marked ? [{name:W.enough, run:() => bye()}] : [])
     ]);
     if (marked) {
       const prior = pending;
       prior.reply = answer => {
         if (!DayScaleWords.more.stop.test(DaySpeech.clean(answer))) return false;
-        bubble(DayScaleWords.more.bye);
+        bye();
         return true;
       };
     }
@@ -1680,16 +1682,25 @@
       scale && {name:scale.t, run:() => { if (!askScale(scale, whichOf(scale), date)) bubble('Шкалы «' + scale.t + '» нет в разделах.'); }},
       freeTags && {name:W.tags, run:() => { if (!tagList('какие у меня теги', DayScaleWords.intro.tagsPrompt)) bubble('Тегов в разделах нет.'); }},
       {name:W.diary, run:() => DayChatText.handle('Хочу записать в дневник', ask, bubble, null, null, button, home)},
-      {name:W.enough, run:() => bubble(W.bye)}
+      {name:W.enough, run:() => bye()}
     ].filter(Boolean);
     ask((skipped ? W.skipped : '') + W.prompt, options);
     pending.reply = answer => {
       if (!W.stop.test(DaySpeech.clean(answer))) return false;
-      bubble(W.bye);
+      bye();
       return true;
     };
   }
+  // «Хватит» (отчёт проверки, 09.12.2026): разговор не обрывается — «Чем ещё помочь?» и кнопки начала.
+  function bye() { ask(DayScaleWords.more.bye, startOptions()); }
+  // Ответ не по подписи на вопрос шкалы («хорошо» на «Какой фокус?») — тот же вопрос с подсказкой, один раз.
+  let scaleAsked = null;
   function askScale(metric, prompt, date) {
+    scaleAsked = {turn, again:() => {
+      const example = DaySpeech.choices(metric)[Math.floor((DaySpeech.choices(metric).length - 1) / 2)]?.label;
+      askScale(metric, DayScaleWords.more.hint.replace('%p', prompt.replace(/^Да\. /u, '')).replace('%e', example || ''), date);
+      scaleAsked = null;
+    }};
     const owner = DayData.account.current()?.uid, current = DayChatMarks.current();
     const sections = [current, ...DayChatMarks.sections(date)].filter(s => s.scales?.includes(metric.k));
     const options = DaySpeech.choices(metric);
@@ -3183,6 +3194,20 @@
   field.oninput=()=>{send.disabled=!field.value.trim();};
   chat.querySelector('.dc-rules').onclick=()=>go('day-chat-rules');
   // Приветствие убрано 03.12.2026 (занимало пол экрана); 06.12.2026 Астамур вернул короткое: одна строка и кнопки.
+  // Кнопки начала разговора: в приветствии и после «Хватит» (09.12.2026).
+  function startOptions(){
+    const G=DayScaleWords.greet,date=home?.date||todayISO();
+    const scale=()=>{
+      const cur=DayChatMarks.current(),secs=[cur,...DayChatMarks.sections(date)];
+      const has=k=>secs.some(s=>s.scales?.includes(k));
+      return DB.metrics.find(m=>m.k===G.scale&&has(m.k))||DB.metrics.find(m=>(cur.scales||[]).includes(m.k))||DB.metrics.find(m=>has(m.k));
+    };
+    return [
+      {name:G.now,run:()=>{const m=scale();if(!m||!intro('запишем '+m.t))bubble('Шкал в разделах нет. Скажи своими словами, как ты.');}},
+      {name:G.tags,run:()=>{if(!tagList('какие у меня теги',DayScaleWords.intro.tagsPrompt))bubble('Тегов в разделах нет.');}},
+      {name:G.diary,run:()=>DayChatText.handle('Хочу записать в дневник',ask,bubble,null,null,button,home)}
+    ];
+  }
   function greet(){
     if(thread.childElementCount||typeof DayChatMarks==='undefined')return;
     const G=DayScaleWords.greet;let date;
@@ -3202,9 +3227,7 @@
       return DB.metrics.find(m=>m.k===G.scale&&has(m.k))||DB.metrics.find(m=>(cur.scales||[]).includes(m.k))||DB.metrics.find(m=>has(m.k));
     };
     ask(prompt,[
-      {name:G.now,run:()=>{const m=scale();if(!m||!intro('запишем '+m.t))bubble('Шкал в разделах нет. Скажи своими словами, как ты.');}},
-      {name:G.tags,run:()=>{if(!tagList('какие у меня теги',DayScaleWords.intro.tagsPrompt))bubble('Тегов в разделах нет.');}},
-      {name:G.diary,run:()=>DayChatText.handle('Хочу записать в дневник',ask,bubble,null,null,button,home)},
+      ...startOptions(),
       {name:G.can,run:()=>{
         const box=bubble(G.canPrompt);
         for(const x of G.examples)button(box,x.endsWith(': ')?x+'…':x,()=>{if(x.endsWith(': '))DayChatText.handle('Хочу записать в дневник',ask,bubble,null,null,button,home);else submit(x);});
@@ -3235,6 +3258,7 @@
     for(const name of ['touchmove','wheel'])thread.addEventListener(name,()=>{stickToEnd=false;},{passive:true});
     new ResizeObserver(()=>{if(stickToEnd)thread.scrollTop=thread.scrollHeight;}).observe(thread);
   }
+  let chatOwner=null;
   function navigate(name,previous){
     const inChat=name==='day-chat',inRules=name==='day-chat-rules';
     // Клавиатура телефона — общий shared/happy-keyboard.js (с Day 62.10): главный экран подогнан под видимую часть,
@@ -3242,10 +3266,15 @@
     // После входа фокус мог прокрутить внешнюю страницу под закреплённым чатом.
     if(inChat)document.body.scrollTo(0,0);
     if(inChat||inRules){
+      // Другой аккаунт или другой день — переписка прежняя не нужна: начинаем заново.
+      let who=null;try{who=(DayData.account.current()?.uid||'')+'|'+todayISO();}catch(e){}
+      if(thread.childElementCount&&who!==chatOwner)reset();
+      chatOwner=who;
       if(!thread.childElementCount)greet();
       if(inChat)thread.scrollTop=thread.scrollHeight;
     }else if(previous==='day-chat'||previous==='day-chat-rules'){
-      reset();from(null);
+      // Ушёл из чата и вернулся — переписка на месте, пока открыта страница; стирает её «Очистить» (09.12.2026).
+      from(null);
     }
   }
   document.addEventListener('keydown',e=>{
