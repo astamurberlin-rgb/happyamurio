@@ -10,14 +10,14 @@ function exerciseHistoryEntries(id){const kind=exerciseHistoryKind(id);return st
  const weight=sets.some(s=>Number.isFinite(s.weight))?(kind==='assisted'?Math.min(...sets.filter(s=>Number.isFinite(s.weight)).map(s=>s.weight)):Math.max(...sets.filter(s=>Number.isFinite(s.weight)).map(s=>s.weight))):null;
  const best=kind==='weight'||kind==='assisted'?weight:kind==='distance'?max('distance'):kind==='time'?max('seconds'):max('reps');
  const handles=[...new Set(w.exercises.filter(e=>exerciseHistoryMatches(w,e,id)&&typeof e.handle==='string'&&e.handle.trim()).map(e=>e.handle.trim()))];
- return [{id:w.id,start:w.start,warnings:w.warnings||[],handles,sets,best,score:best==null?null:kind==='assisted'?-best:best,duration,distance,reps:sum('reps'),volume:sets.reduce((n,s)=>n+(Number.isFinite(s.weight)&&s.weight>0&&Number.isFinite(s.reps)&&s.reps>0?s.weight*s.reps:0),0)}];
+ return [{id:w.id,start:w.start,warnings:w.warnings||[],handles,sets,best,score:best==null?null:kind==='assisted'?-best:best,duration,distance,reps:sum('reps'),volume:((step)=>sets.reduce((n,s)=>n+(Number.isFinite(s.weight)&&s.weight>0&&Number.isFinite(s.reps)&&s.reps>0?(step?stepLoadKg(id,s.weight):s.weight)*s.reps:0),0))(typeof isStepLoad==='function'&&isStepLoad(id))}];
 })}
 function sortedExerciseHistory(entries,mode){return [...entries].sort((a,b)=>{if(mode==='date')return b.start.localeCompare(a.start);const k=mode==='best'?'score':'duration',x=a[k],y=b[k];if(x==null&&y!=null)return 1;if(y==null&&x!=null)return -1;return (y??0)-(x??0)||b.start.localeCompare(a.start)})}
-function exerciseHistoryBest(entry,kind){if(entry.best==null)return '—';return kind==='time'?durationText(entry.best):fmt(entry.best)+' '+({weight:'кг',assisted:'кг помощи',distance:'м',reps:'повт.'}[kind])}
+function exerciseHistoryBest(entry,kind,id){if(entry.best==null)return '—';return kind==='time'?durationText(entry.best):fmt(entry.best)+' '+({weight:(typeof weightUnit==='function'?weightUnit(id):'кг'),assisted:'кг помощи',distance:'м',reps:'повт.'}[kind])}
 function exerciseHistoryBody(id,mode){const all=exerciseHistoryEntries(id),entries=sortedExerciseHistory(all,mode),kind=exerciseHistoryKind(id),timed=isTimed({id});
  if(!entries.length)return '<p class="history-empty">Записей пока нет.</p>';
  const tabs=entries.length<2?'':`<div class="segmented history-modes" role="group" aria-label="Порядок истории">${[['date','По дате'],['best','Результат'],['duration','Длительность']].map(([k,t])=>`<button data-action="sort-exercise-history" data-mode="${k}" class="${mode===k?'selected':''}" aria-pressed="${mode===k}">${t}</button>`).join('')}</div>`;
- const rows=[['Подходы',r=>String(r.sets.length)],[(kind==='weight'?'Макс. вес':kind==='assisted'?'Мин. помощь':kind==='distance'?'Макс. дистанция':kind==='time'?'Макс. время':'Макс. повторения'),r=>exerciseHistoryBest(r,kind)]];
+ const rows=[['Подходы',r=>String(r.sets.length)],[(kind==='weight'?'Макс. вес':kind==='assisted'?'Мин. помощь':kind==='distance'?'Макс. дистанция':kind==='time'?'Макс. время':'Макс. повторения'),r=>exerciseHistoryBest(r,kind,id)]];
  if(all.some(r=>r.duration!=null))rows.push(['Общее время',r=>r.duration==null?'—':durationText(r.duration)]);
  if(all.some(r=>r.distance!=null))rows.push(['Дистанция',r=>r.distance==null?'—':fmt(r.distance)+' м']);
  if(all.some(r=>r.volume>0))rows.push(['Тоннаж',r=>r.volume>0?fmt(r.volume)+' кг':'—']);

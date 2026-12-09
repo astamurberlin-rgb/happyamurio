@@ -114,7 +114,7 @@ function updatePinnedExerciseNote(ei,value){
 function pinNoteIcon(){return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 3 6 0-1 6 4 4H6l4-4-1-6Zm3 10v8"/></svg>'}
 function exerciseNoteMarkup(e,ei){const pinned=exercisePinnedNote(e.id)!=null;return `<div class="exercise-note-row"><textarea class="set-note" rows="1" data-ex-note="${ei}" maxlength="4000" placeholder="Добавить заметку…" aria-label="Заметка: ${esc(e.name)}">${esc(e.notes||'')}</textarea><button class="note-pin ${pinned?'selected':''}" data-action="pin-exercise-note" data-ei="${ei}" aria-label="${pinned?'Открепить заметку':'Закрепить заметку для следующих тренировок'}" aria-pressed="${pinned}">${pinNoteIcon()}</button></div>${pinned?'<p class="pinned-note-caption">Закреплена для следующих тренировок · пока не открепишь</p>':''}`}
 
-function readExerciseSet(e,s,index){return `<div class="read-set custom-metrics" style="--read-fields:${exerciseMetrics(e).length}"><span class="type">${index+1}</span>${exerciseMetrics(e).map(key=>`<span>${Number(s[key])>0?(key==='seconds'?sportDurationValue(s[key]):fmt(s[key])+' '+({distance:'м',reps:'повт.',weight:'кг'}[key])):key==='weight'?'0 кг':'—'}</span>`).join('')}</div>`}
+function readExerciseSet(e,s,index){return `<div class="read-set custom-metrics" style="--read-fields:${exerciseMetrics(e).length}"><span class="type">${index+1}</span>${exerciseMetrics(e).map(key=>`<span>${Number(s[key])>0?(key==='seconds'?sportDurationValue(s[key]):fmt(s[key])+' '+({distance:'м',reps:'повт.',weight:(typeof weightUnit==='function'?weightUnit(e):'кг')}[key])):key==='weight'?'0 '+(typeof weightUnit==='function'?weightUnit(e):'кг'):'—'}</span>`).join('')}</div>`}
 
 function exerciseModeLabel(key){return {seconds:'На время',distance:'На дистанцию',weight:'С весом',reps:'На повторы'}[key]}
 function exerciseModeSwitches(e,ei){return `<div class="exercise-mode-stack">${['seconds','distance','weight','reps'].map(key=>`<label class="exercise-mode-row"><small>${exerciseModeLabel(key)}</small><input class="toggle" type="checkbox" role="switch" data-exercise-metric="${key}" data-ei="${ei}" aria-label="${exerciseModeLabel(key)}: ${esc(e.name)}" ${exerciseHasMetric(e,key)?'checked':''}></label>`).join('')}</div>`}
@@ -133,6 +133,19 @@ function editorMetricInput(key,value){return `<label class="editor-value" data-e
 // source — упражнение в редакторе тренировки (аудит 18.11.2026): те же настройки, что в идущей тренировке; «Сохранить»
 // кладёт их в строку редактора, тренировка сохраняется её кнопкой «Сохранить».
 let templateExerciseApply=null;
+/* Sport 46.20 (Астамур, 08.12.2026): уличный тренажёр со шкалой — нагрузка в ступенях («ступ.»). Под подходами в «Настроить»
+   блок «Ступени»: «− N +» задаёт число делений шкалы, у каждой ступени свой вес в кг — он разный из-за радиуса рычага.
+   Тоннаж подхода = вес его ступени × повторы; ступень без веса в тоннаж не входит. Относится к упражнению в Каталоге. */
+function stepWeightRows(list){return list.map((w,i)=>`<label class="step-weight-row"><span>Ступень ${i+1}</span>${sportMetricInput(`type="text" inputmode="decimal" name="stepWeight" value="${w??''}" placeholder="—" aria-label="Вес ступени ${i+1}, кг"`,'кг')}</label>`).join('')}
+function stepWeightsField(e){const list=stepWeights(e);return `<section class="step-weights" data-step-weights><div class="sport-food-row"><div><b>Ступени</b><small>Сколько делений на шкале рычага</small></div><div class="sport-food-pill" role="group" aria-label="Число ступеней"><button type="button" class="text-btn" data-step-count="-1" aria-label="Убрать ступень" ${list.length?'':'disabled'}>−</button><strong data-step-total>${list.length}</strong><button type="button" class="text-btn" data-step-count="1" aria-label="Добавить ступень">＋</button></div></div><div class="step-weight-list">${stepWeightRows(list)}</div><p class="fineprint">Вес у каждой ступени свой: чем дальше груз от оси рычага, тем тяжелее. Ступень без веса в тоннаж не входит.</p></section>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-step-count]');if(!b)return;const box=b.closest('[data-step-weights]');if(!box)return;ev.preventDefault();
+  const list=[...box.querySelectorAll('[name=stepWeight]')].map(x=>x.value.trim()),next=Math.max(0,Math.min(30,list.length+Number(b.dataset.stepCount)));
+  while(list.length<next)list.push('');list.length=next;box.querySelector('.step-weight-list').innerHTML=stepWeightRows(list.map(x=>x===''?null:x));
+  box.querySelector('[data-step-total]').textContent=next;box.querySelector('[data-step-count="-1"]').disabled=!next;});
+function saveStepWeights(form,id){const box=form.querySelector('[data-step-weights]');if(!box)return;
+  const list=[...box.querySelectorAll('[name=stepWeight]')].map((x,i)=>{const raw=x.value.replace(',','.').trim();if(raw==='')return null;const k=Number(raw);if(!(Number.isFinite(k)&&k>0&&k<=500))throw new Error(`Вес ступени ${i+1} — число больше 0 и до 500 кг.`);return k;});
+  const custom=state.customExercises.find(x=>x.id===id),target=custom||(state.exerciseOverrides??={})[id]||(state.exerciseOverrides[id]=clone(exercise(id)));
+  if(list.length)target.stepWeights=list;else delete target.stepWeights;}
 function openExerciseEditor(id,ei=null,source=null){
   const addToActive=!id&&sheetKind==='picker'&&!!state.active;
   const e=exercise(id),active=Number.isInteger(ei)?state.active?.exercises[ei]:source||null,scope=source?'template':Number.isInteger(ei)&&active?'active':'library';
@@ -146,6 +159,7 @@ function openExerciseEditor(id,ei=null,source=null){
     <section class="exercise-timer-settings"><div class="segmented timer-mode-options" role="radiogroup" aria-label="Режим отсчёта времени">${[['countdown','Таймер'],['intervals','Интервалы'],['stopwatch','Секундомер']].map(([key,name])=>`<label><input type="radio" name="timerMode" value="${key}" ${timer.mode===key?'checked':''}><span>${name}</span></label>`).join('')}</div>
     </section>
     ${setPlanMarkup(draft)}
+    ${e&&typeof isStepLoad==='function'&&isStepLoad(e)?stepWeightsField(e):''}
     <details class="exercise-extra"><summary>Оборудование и группы мышц</summary><label class="field">Оборудование<input name="equipment" value="${esc(e?.equipment?.join(', ')||'')}" placeholder="Через запятую"></label><label class="field">Другие названия<input name="aliases" value="${esc(e?.aliases?.join(', ')||'')}"></label><div class="muscle-options">${muscleGroups.filter(([key])=>key!=='all').map(([key,name])=>`<label><input type="checkbox" name="muscleGroups" value="${key}" ${(e?exerciseMuscles(e):[]).includes(key)?'checked':''}>${name}</label>`).join('')}</div></details>
     <div id="exercise-config-error" class="form-error" role="alert"></div><div class="exercise-save-actions">
     <button class="button primary" type="submit" name="saveMode" value="replace">${active?'Сохранить':e?'Сохранить в библиотеке':'Создать упражнение'}</button>
@@ -174,6 +188,7 @@ function saveExerciseEditor(form,mode){
   const metrics=metricOrder().filter(key=>f.getAll('metrics').includes(key));
   if(!name)throw new Error('Укажи название упражнения.');if(!metrics.length)throw new Error('Выбери хотя бы один показатель.');
   const draft=readSetPlanInputs(form.querySelector('[data-set-plan]'));if(!draft?.sets.length)throw new Error('Добавь хотя бы один подход.');
+  if(e&&typeof saveStepWeights==='function')saveStepWeights(form,id);
   const defaults=Object.fromEntries(metrics.map(key=>[key,Number(draft.sets.find(s=>!s.done)?.[key]??draft.sets[0][key]??0)]));
   // В «Плеере» только режим: время, перерыв и число кругов таймер берёт у подходов (аудит 18.11.2026).
   const contextExercise=ei==null?e:state.active?.exercises[ei],modeValue=String(f.get('timerMode')||'countdown'),timer={...exerciseTimerConfig(contextExercise||e),mode:['countdown','intervals','stopwatch'].includes(modeValue)?modeValue:'countdown'};
