@@ -21,3 +21,5 @@ HAPPY_REPO=/путь/к/happyamurio HAPPY_OUT=out python3 -I desserts_build.py
 | `uzbek_check.py` | Проверка, что каждое прежнее число воспроизводится из входных данных файла |
 | `desserts_build.py` | Две сборки USDA: чизкейк с клубникой 90 + 10 г и брауни с мороженым 60 + 40 г |
 | `usda_foundation_build.py` | Снимок USDA Foundation Foods из проверенного ZIP. Запуск `python3 -I tools/usda_foundation_build.py --archive <zip> --out <папка>` из корня |
+
+`cofid_build.py` — CoFID 2021, чтение официальной книги с проверкой SHA-256 и счётчиков исходных ячеек каждого показателя. Запуск: `python3 -I tools/cofid_build.py --book книга.xlsx --out папка`.
