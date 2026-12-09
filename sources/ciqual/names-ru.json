@@ -1,0 +1,522 @@
+[
+  {
+    "code": "10999",
+    "en": "Chervil, dried",
+    "fr": "Cerfeuil, séché",
+    "ru": "Кервель, сушёный",
+    "aliases": [
+      "cerfeuil, seche"
+    ]
+  },
+  {
+    "code": "11000",
+    "en": "Garlic, raw",
+    "fr": "Ail, cru",
+    "ru": "Чеснок, свежий",
+    "aliases": [
+      "ail, cru"
+    ]
+  },
+  {
+    "code": "11002",
+    "en": "Chervil, raw",
+    "fr": "Cerfeuil, frais",
+    "ru": "Кервель, свежий",
+    "aliases": [
+      "cerfeuil, frais"
+    ]
+  },
+  {
+    "code": "11003",
+    "en": "Chive or spring onion, fresh",
+    "fr": "Ciboule ou ciboulette, fraîche",
+    "ru": "Лук-батун или шнитт-лук, свежий",
+    "aliases": [
+      "ciboule ou ciboulette, fraiche"
+    ]
+  },
+  {
+    "code": "11014",
+    "en": "Parsley, fresh",
+    "fr": "Persil, frais",
+    "ru": "Петрушка, свежая",
+    "aliases": [
+      "persil, frais",
+      "свежий"
+    ]
+  },
+  {
+    "code": "11016",
+    "en": "Horseradish, raw",
+    "fr": "Raifort, frais",
+    "ru": "Хрен, свежий",
+    "aliases": [
+      "raifort, frais"
+    ]
+  },
+  {
+    "code": "11023",
+    "en": "Garlic, dried, powder",
+    "fr": "Ail séché, poudre",
+    "ru": "Чеснок сушёный, порошок",
+    "aliases": [
+      "ail seche, poudre"
+    ]
+  },
+  {
+    "code": "11024",
+    "en": "Parsley, dried",
+    "fr": "Persil, séché",
+    "ru": "Петрушка, сушёная",
+    "aliases": [
+      "persil, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "11027",
+    "en": "Mint, fresh",
+    "fr": "Menthe, fraîche",
+    "ru": "Мята, свежая",
+    "aliases": [
+      "menthe, fraiche",
+      "свежий"
+    ]
+  },
+  {
+    "code": "11029",
+    "en": "Mint, dried",
+    "fr": "Menthe, séchée",
+    "ru": "Мята, сушёная",
+    "aliases": [
+      "menthe, sechee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "11032",
+    "en": "Basil, dried",
+    "fr": "Basilic, séché",
+    "ru": "Базилик, сушёный",
+    "aliases": [
+      "basilic, seche"
+    ]
+  },
+  {
+    "code": "11033",
+    "en": "Basil, fresh",
+    "fr": "Basilic, frais",
+    "ru": "Базилик, свежий",
+    "aliases": [
+      "basilic, frais"
+    ]
+  },
+  {
+    "code": "11034",
+    "en": "Marjoram, dried",
+    "fr": "Marjolaine, séchée",
+    "ru": "Майоран, сушёный",
+    "aliases": [
+      "marjolaine, sechee"
+    ]
+  },
+  {
+    "code": "11035",
+    "en": "Oregano, dried",
+    "fr": "Origan, séché",
+    "ru": "Душица, сушёная",
+    "aliases": [
+      "origan, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "11036",
+    "en": "Rosemary, dried",
+    "fr": "Romarin, séché",
+    "ru": "Розмарин, сушёный",
+    "aliases": [
+      "romarin, seche"
+    ]
+  },
+  {
+    "code": "11037",
+    "en": "Sage, dried",
+    "fr": "Sauge, séchée",
+    "ru": "Шалфей, сушёный",
+    "aliases": [
+      "sauge, sechee"
+    ]
+  },
+  {
+    "code": "11038",
+    "en": "Thyme, dried",
+    "fr": "Thym, séché",
+    "ru": "Тимьян, сушёный",
+    "aliases": [
+      "thym, seche"
+    ]
+  },
+  {
+    "code": "11050",
+    "en": "Tarragon, dried",
+    "fr": "Estragon, séché",
+    "ru": "Эстрагон, сушёный",
+    "aliases": [
+      "estragon, seche"
+    ]
+  },
+  {
+    "code": "11060",
+    "en": "Herbes de Provence, dried",
+    "fr": "Herbes de Provence, séchées",
+    "ru": "Прованские травы, сушёные",
+    "aliases": [
+      "herbes de provence, sechees",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "11062",
+    "en": "Savory, dried",
+    "fr": "Sarriette, séchée",
+    "ru": "Чабер, сушёный",
+    "aliases": [
+      "sarriette, sechee"
+    ]
+  },
+  {
+    "code": "11063",
+    "en": "Dill, dried",
+    "fr": "Aneth, séché",
+    "ru": "Укроп, сушёный",
+    "aliases": [
+      "aneth, seche"
+    ]
+  },
+  {
+    "code": "11068",
+    "en": "Rosemary, fresh",
+    "fr": "Romarin, frais",
+    "ru": "Розмарин, свежий",
+    "aliases": [
+      "romarin, frais"
+    ]
+  },
+  {
+    "code": "11069",
+    "en": "Sage, fresh",
+    "fr": "Sauge, fraîche",
+    "ru": "Шалфей, свежий",
+    "aliases": [
+      "sauge, fraiche"
+    ]
+  },
+  {
+    "code": "11070",
+    "en": "Thyme, fresh",
+    "fr": "Thym, frais",
+    "ru": "Тимьян, свежий",
+    "aliases": [
+      "thym, frais"
+    ]
+  },
+  {
+    "code": "11080",
+    "en": "Herbs, fresh (average)",
+    "fr": "Herbes aromatiques fraîches (aliment moyen)",
+    "ru": "Пряные травы, свежие (усреднённые данные)",
+    "aliases": [
+      "herbes aromatiques fraiches (aliment moyen)"
+    ]
+  },
+  {
+    "code": "11092",
+    "en": "Tarragon, fresh",
+    "fr": "Estragon, frais",
+    "ru": "Эстрагон, свежий",
+    "aliases": [
+      "estragon, frais"
+    ]
+  },
+  {
+    "code": "11093",
+    "en": "Dill, fresh",
+    "fr": "Aneth, frais",
+    "ru": "Укроп, свежий",
+    "aliases": [
+      "aneth, frais"
+    ]
+  },
+  {
+    "code": "11094",
+    "en": "Coriander, fresh",
+    "fr": "Coriandre, fraiche",
+    "ru": "Кинза, свежая",
+    "aliases": [
+      "coriandre, fraiche",
+      "свежий"
+    ]
+  },
+  {
+    "code": "11095",
+    "en": "Chive, dried",
+    "fr": "Ciboulette, séchée",
+    "ru": "Шнитт-лук, сушёный",
+    "aliases": [
+      "ciboulette, sechee"
+    ]
+  },
+  {
+    "code": "11306",
+    "en": "Garlic, roasted/baked",
+    "fr": "Ail, rôti/cuit au four",
+    "ru": "Чеснок, запечённый в духовке",
+    "aliases": [
+      "ail, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "11307",
+    "en": "Garlic, grilled/pan-fried, without fat",
+    "fr": "Ail, grillé/poêlé, sans matière grasse",
+    "ru": "Чеснок, приготовленный на гриле или сковороде без добавления жира",
+    "aliases": [
+      "ail, grille/poele, sans matiere grasse",
+      "варёный"
+    ]
+  },
+  {
+    "code": "22000",
+    "en": "Egg, raw",
+    "fr": "Oeuf cru",
+    "ru": "Яйцо, сырое",
+    "aliases": [
+      "oeuf cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "22001",
+    "en": "Egg white, raw",
+    "fr": "Oeuf, blanc (blanc d'oeuf), cru",
+    "ru": "Яичный белок, сырой",
+    "aliases": [
+      "oeuf, blanc (blanc d'oeuf), cru"
+    ]
+  },
+  {
+    "code": "22002",
+    "en": "Egg yolk, raw",
+    "fr": "Oeuf, jaune (jaune d'oeuf), cru",
+    "ru": "Яичный желток, сырой",
+    "aliases": [
+      "oeuf, jaune (jaune d'oeuf), cru"
+    ]
+  },
+  {
+    "code": "22003",
+    "en": "Egg yolk, powder",
+    "fr": "Oeuf, jaune (jaune d'oeuf), en poudre",
+    "ru": "Яичный желток, порошок",
+    "aliases": [
+      "oeuf, jaune (jaune d'oeuf), en poudre"
+    ]
+  },
+  {
+    "code": "22004",
+    "en": "Egg white, powder",
+    "fr": "Oeuf, blanc (blanc d'oeuf), en poudre",
+    "ru": "Яичный белок, порошок",
+    "aliases": [
+      "oeuf, blanc (blanc d'oeuf), en poudre"
+    ]
+  },
+  {
+    "code": "22008",
+    "en": "Egg white, cooked",
+    "fr": "Oeuf, blanc (blanc d'oeuf), cuit",
+    "ru": "Яичный белок, приготовленный",
+    "aliases": [
+      "oeuf, blanc (blanc d'oeuf), cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "22009",
+    "en": "Egg yolk, cooked",
+    "fr": "Oeuf, jaune (jaune d'oeuf), cuit",
+    "ru": "Яичный желток, приготовленный",
+    "aliases": [
+      "oeuf, jaune (jaune d'oeuf), cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "22010",
+    "en": "Egg, hard-boiled",
+    "fr": "Oeuf dur",
+    "ru": "Яйцо вкрутую",
+    "aliases": [
+      "oeuf dur"
+    ]
+  },
+  {
+    "code": "22011",
+    "en": "Egg, poached",
+    "fr": "Oeuf poché",
+    "ru": "Яйцо пашот",
+    "aliases": [
+      "oeuf poche"
+    ]
+  },
+  {
+    "code": "22013",
+    "en": "Egg, powder",
+    "fr": "Oeuf, en poudre",
+    "ru": "Яичный порошок",
+    "aliases": [
+      "oeuf, en poudre"
+    ]
+  },
+  {
+    "code": "22014",
+    "en": "Egg, soft-boiled",
+    "fr": "Oeuf à la coque",
+    "ru": "Яйцо всмятку",
+    "aliases": [
+      "oeuf a la coque"
+    ]
+  },
+  {
+    "code": "22050",
+    "en": "Quail egg, raw",
+    "fr": "Oeuf de caille, cru",
+    "ru": "Перепелиное яйцо, сырое",
+    "aliases": [
+      "oeuf de caille, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "22060",
+    "en": "Duck egg, raw",
+    "fr": "Oeuf de cane, cru",
+    "ru": "Утиное яйцо, сырое",
+    "aliases": [
+      "oeuf de cane, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "22070",
+    "en": "Goose egg, raw",
+    "fr": "Oeuf d'oie, cru",
+    "ru": "Гусиное яйцо, сырое",
+    "aliases": [
+      "oeuf d'oie, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "22080",
+    "en": "Turkey egg, raw",
+    "fr": "Oeuf de dinde, cru",
+    "ru": "Индюшиное яйцо, сырое",
+    "aliases": [
+      "oeuf de dinde, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "22500",
+    "en": "Omelette, plain, homemade",
+    "fr": "Omelette nature, faite maison",
+    "ru": "Омлет без добавок, домашний",
+    "aliases": [
+      "omelette nature, faite maison"
+    ]
+  },
+  {
+    "code": "22502",
+    "en": "Egg, scrambled, with added fat",
+    "fr": "Oeuf brouillé, avec matière grasse",
+    "ru": "Яичница-болтунья с добавлением жира",
+    "aliases": [
+      "oeuf brouille, avec matiere grasse"
+    ]
+  },
+  {
+    "code": "22505",
+    "en": "Egg, fried, without added fat",
+    "fr": "Oeuf au plat, sans matière grasse",
+    "ru": "Яичница-глазунья без добавления жира",
+    "aliases": [
+      "oeuf au plat, sans matiere grasse"
+    ]
+  },
+  {
+    "code": "22506",
+    "en": "Omelette with cheese, homemade",
+    "fr": "Omelette au fromage, faite maison",
+    "ru": "Омлет с сыром, домашний",
+    "aliases": [
+      "omelette au fromage, faite maison"
+    ]
+  },
+  {
+    "code": "22507",
+    "en": "Omelette with lardoons, homemade",
+    "fr": "Omelette aux lardons, faite maison",
+    "ru": "Омлет с кусочками грудинки, домашний",
+    "aliases": [
+      "omelette aux lardons, faite maison"
+    ]
+  },
+  {
+    "code": "22508",
+    "en": "Omelette with mushrooms, homemade",
+    "fr": "Omelette aux champignons, faite maison",
+    "ru": "Омлет с грибами, домашний",
+    "aliases": [
+      "omelette aux champignons, faite maison"
+    ]
+  },
+  {
+    "code": "22509",
+    "en": "Omelette with herbs, homemade",
+    "fr": "Omelette à la ciboulette, faite maison",
+    "ru": "Омлет со шнитт-луком, домашний",
+    "aliases": [
+      "omelette a la ciboulette, faite maison"
+    ]
+  },
+  {
+    "code": "22510",
+    "en": "Spanish-style tortilla with onions (omelette with potatoes and onions), prepacked",
+    "fr": "Tortilla espagnole aux oignons (omelette aux pommes de terre et oignons), préemballée",
+    "ru": "Испанская тортилья с луком (омлет с картофелем и луком), в заводской упаковке",
+    "aliases": [
+      "tortilla espagnole aux oignons (omelette aux pommes de terre et oignons), preemballee"
+    ]
+  },
+  {
+    "code": "22511",
+    "en": "Omelette with vegetables, cheese or meat (average)",
+    "fr": "Omelette, garnitures diverses : légumes, fromages, viandes... (aliment moyen)",
+    "ru": "Омлет с разными начинками из овощей, сыра или мяса (усреднённые данные)",
+    "aliases": [
+      "omelette, garnitures diverses : legumes, fromages, viandes... (aliment moyen)"
+    ]
+  },
+  {
+    "code": "51500",
+    "en": "Molokhia powder (dried jute leaves)",
+    "fr": "Meloukhia, feuilles de corète séchées, en poudre",
+    "ru": "Молохея, сушёные листья джута в порошке",
+    "aliases": [
+      "meloukhia, feuilles de corete sechees, en poudre",
+      "сушёный"
+    ]
+  }
+]
