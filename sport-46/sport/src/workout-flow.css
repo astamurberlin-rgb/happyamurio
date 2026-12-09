@@ -502,7 +502,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-card-busy{display:grid;min-width:0;padding-left:var(--happy-space-8)}
 .wf-card-busy small{opacity:.75;font-size:12px}
 .wf-card-busy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.active-workout>.wf-active-heading{margin:var(--happy-space-8) 0}
 .active-workout>.workout-overview .current-bar>[data-action="finish"]{width:150px!important}
 .wf-from-card .active-workout>:not(.workout-overview){animation:wf-from-card .35s ease-out both}
 @keyframes wf-from-card{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -517,3 +516,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .exercise-menu.wf-ex-menu.wf-bar-menu{right:auto;width:max-content;max-width:calc(100vw - 16px)}
 /* 33. Меню ⋯: градиент размером с экран, виден срез под меню (Астамур 09.12.2026) */
 .exercise-menu.wf-ex-menu{background:var(--hs-sheet-bg) var(--wf-menu-x,0) var(--wf-menu-y,0)/100vw 100dvh no-repeat}
+/* Вечер 09.12: название → виджет → «Упражнения» (Астамур) */
+.wf-detail-heading+.wf-card-bar{margin:0 0 var(--happy-space-16)}
+.active-workout>.wf-active-heading{margin:0 0 -2px}
+.active-workout>.wf-active-title{margin:0 0 -6px}   /* отступы как в карточке программы: у тренировки зазор 16 между блоками */
