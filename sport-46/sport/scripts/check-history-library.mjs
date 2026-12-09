@@ -37,9 +37,11 @@ assert.deepEqual(Object.keys(muscles).filter(id=>!old.some(e=>e.id===id)),[...ex
 assert.deepEqual(combat.map(e=>e.id),combatIds,'Only the eight combat exercises follow the outdoor machines');
 for(const e of combat){
   assert.equal(e.category,'Единоборства');assert.deepEqual(e.groupIds,['combat']);assert.equal(e.scope,'app');assert.equal(e.profile,'duration');assert.equal(e.loadBasis,null);
-  assert.ok(e.equipment.every(k=>Object.hasOwn(seed.equipment,k)));assert.ok(muscles[e.id]?.length);assert.ok(e.aliases.length>0);assert.match(e.description,/3 раунда по 3:00 с отдыхом 1:00/);
-  assert.deepEqual(e.defaultSets.map(s=>[s.seconds,s.restSeconds,s.type]),[[180,60,'main'],[180,60,'main'],[180,60,'main']],'Three rounds of 3:00 with 1:00 rest');
-  assert.deepEqual(e.timerConfig,{mode:'intervals',workSeconds:180,restSeconds:60,rounds:3},'Rounds open with the interval timer');
+  assert.ok(e.equipment.every(k=>Object.hasOwn(seed.equipment,k)));assert.ok(muscles[e.id]?.length);assert.ok(e.aliases.length>0);assert.match(e.description,e.id==='combat-sparring'?/один раунд 3:00 с отдыхом 1:00/:/3 раунда по 3:00 с отдыхом 1:00/);
+  // Library 2.11 (Астамур, 10.12.2026): sparring opens with one round, the other seven keep three.
+  const rounds=e.id==='combat-sparring'?1:3;
+  assert.deepEqual(e.defaultSets.map(s=>[s.seconds,s.restSeconds,s.type]),Array.from({length:rounds},()=>[180,60,'main']),'Rounds of 3:00 with 1:00 rest: '+e.id);
+  assert.deepEqual(e.timerConfig,{mode:'intervals',workSeconds:180,restSeconds:60,rounds},'Rounds open with the interval timer');
 }
 assert.deepEqual(outdoor.map(e=>e.id),outdoorIds,'Only the six outdoor machines follow the reviewed additions');
 for(const e of outdoor){
