@@ -2816,10 +2816,8 @@ function rebuildLib(){
   if(DB.catalogLang!=='en') freshCatalogNames();
   // Retain legacy IDs for old entries; offer verified FDC replacements only for new search.
   if(typeof MealUSDA!=='undefined') LIST=LIST.filter(function(f){var replacement=MealUSDA.legacyReplacement(f.id);return !replacement||!FOODS[replacement]});
-  /* карточка Foundation без калорий (масла, изюм, майонез — USDA не дал энергию), у которой есть пара в SR Legacy, — не в поиске и не у бота:
-     пара даёт запись с калориями. Тоже скрыта карточка, где нет ни белка, ни жира (масла extra virgin, подсолнечное: запись была бы пустой),
-     и сухое вещество «0 % влажности» (так не едят). Без пары, с белком (азимина, брюква) — остаётся, калории «нет данных».
-     Карточка открывается по id, записи с ней целы (09.12.2026) */
+  /* карточка Foundation без калорий (USDA не дал энергию: азимина, масла, изюм) — не в поиске и не у бота; открывается по id,
+     записи с ней целы (решение Астамура 09.12.2026: калории — минимум) */
   LIST=LIST.filter(function(f){ return f.catalogDataset!=='foundation'||f.k!=null });   // 09.12.2026, Астамур: карточки Foundation без калорий в поиск и боту не идут, в базе остаются
   if(typeof MealSources!=='undefined'){ DB.foodSources=MealSources.preferences(DB); LIST=LIST.filter(function(f){return MealSources.available(DB,f)}) }
   var wordSet=new Set();
