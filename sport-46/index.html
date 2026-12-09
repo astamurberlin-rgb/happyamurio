@@ -9922,7 +9922,7 @@ addPlanSet=function(draft){const added=addPlanSetBeforeLabel(draft);if(added)del
 
 /* ---------- «Редактировать тренировку» и «Настроить» ---------- */
 function setPlanLineField(s,i,key,id){
- const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:999}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}" data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${metricName(key)}, строка ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
+ const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:999}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}"${key==='weight'&&id&&typeof isStepLoad==='function'&&isStepLoad(id)?' data-step-zero':''} data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${metricName(key)}, строка ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
  return `<label class="plan-set-field set-metric">${sportMetricInput(attributes,key==='weight'&&id?(typeof weightUnit==='function'?weightUnit(id):'кг'):SET_LINE_UNITS[key])}</label>`;
 }
 
@@ -10113,7 +10113,7 @@ function setValueRef(i,sets){
 function setValuesLook(root,sets){
  root.querySelectorAll('input[data-set],input[data-set-time],input[data-plan-value]').forEach(i=>{
   const r=setValueRef(i,sets);if(!r)return;
-  if(SET_ZERO[r.key])i.setAttribute('placeholder',setZero(r.key,r.id));
+  if(SET_ZERO[r.key])i.setAttribute('placeholder',i.hasAttribute('data-step-zero')?'00':setZero(r.key,r.id));
   if(r.key==='seconds'&&!i.readOnly&&!i.hasAttribute('readonly')&&/^0?0:00$/.test(String(i.getAttribute('value')||'').trim()))i.setAttribute('value','');
   const prev=!!r.s&&!r.s.done&&(r.s.prevKeys||[]).includes(r.key);
   i.classList.toggle('set-prev',prev);
