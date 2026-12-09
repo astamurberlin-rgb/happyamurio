@@ -1,33 +1,33 @@
 {
  "schema": "happy.exercise-library.v2",
- "version": "2.9",
- "generated": "2026-12-08",
- "source": "v1 1.2 + раздел «Уличные тренажёры» (2.9) + technique.json (техника: «Штанга», «Гантели и гири», «Тренажёры», «Блоки и эластичные ленты», «Без оборудования», «С опорой, перекладиной или петлями», «Мобильность, растяжка и равновесие», «Гимнастика», «Уличные тренажёры»)",
+ "version": "2.10",
+ "generated": "2026-12-09",
+ "source": "v1 1.2 + раздел «Уличные тренажёры» (2.9) + раздел «Единоборства» (2.10) + technique.json (техника: «Штанга», «Гантели и гири», «Тренажёры», «Блоки и эластичные ленты», «Без оборудования», «С опорой, перекладиной или петлями», «Мобильность, растяжка и равновесие», «Гимнастика», «Уличные тренажёры», «Единоборства»)",
  "counts": {
-  "exercises": 145,
-  "equipment": 24,
-  "muscleEntries": 145,
+  "exercises": 150,
+  "equipment": 28,
+  "muscleEntries": 150,
   "withHandles": 8,
   "families": 1,
   "familyCards": 1,
-  "technique": 134,
-  "techniqueSources": 33
+  "technique": 139,
+  "techniqueSources": 36
  },
  "files": [
   {
    "path": "exercises.json",
-   "size": 56494,
-   "sha256": "76dbaf9af9eb3c18f0e66dbd3f3ee8e260f06c7a06b6177fe4ff164cd0bbc1c4"
+   "size": 63088,
+   "sha256": "9d608763ac4f471d8f306c9ac4d1b78c97c0cba851e7e3b5ce1d933c08c6ca5e"
   },
   {
    "path": "equipment.json",
-   "size": 1046,
-   "sha256": "030f4f44957a7f87c281aacdcb52f2e634bf5a62b13f00a3c6422fc2bd229aa6"
+   "size": 1237,
+   "sha256": "0e4a9cfd009d53bd9809c9fe8c0c18bb6eb2f42cab920e6610bfd1143809b051"
   },
   {
    "path": "exercise-muscles.json",
-   "size": 7086,
-   "sha256": "9fe9c775560f6afb227430b30326fd02ec7f59d5500a156f660807c17473338d"
+   "size": 7458,
+   "sha256": "e36a2d1addf194182bf977ba63382921eb2d6a0dd903aa11de751adc6aea8c93"
   },
   {
    "path": "families.json",
@@ -36,8 +36,8 @@
   },
   {
    "path": "technique.json",
-   "size": 531098,
-   "sha256": "0f8d0dac574e275db8567bfeafd441d518e2a67f745c12bbecc771b4863af4ba"
+   "size": 551712,
+   "sha256": "94a92c104374a35d1be65c160a8245abdb222f4b62769582b810afa26e906fb7"
   }
  ],
  "rules": "ids are stable and never removed or renamed; technique items are keyed by exercise id; every technique point carries a tag (Н/М/З/Т) and source keys"
