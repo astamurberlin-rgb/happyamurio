@@ -1159,10 +1159,8 @@ function wfCardWrap(html,id){
  if(ov&&!root.querySelector('.wf-active-heading'))ov.insertAdjacentHTML('afterend',`<div class="training-heading wf-detail-heading wf-active-heading"><span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span><h1 class="view-title">${esc(w.title||'Тренировка')}</h1></div>`);
  return root.innerHTML;};}
 window.addEventListener('click',ev=>{
- const b=ev.target.closest?.('[data-action="wf-card-start"],[data-action="wf-card-more"],[data-action="wf-card-edit"]');if(!b)return;
+ const b=ev.target.closest?.('[data-action="wf-card-start"]');if(!b)return;
  ev.preventDefault();ev.stopImmediatePropagation();
- if(b.dataset.action==='wf-card-more'){openSheet('Тренировка',`<div class="sheet-actions"><button type="button" class="button" data-action="wf-card-edit" data-id="${esc(b.dataset.id)}">${icon('pencil-simple')} Редактировать</button></div>`);return;}
- if(b.dataset.action==='wf-card-edit'){closeSheet();document.querySelector(`#panel-root .wf-card-edit-src[data-id="${CSS.escape(b.dataset.id)}"]`)?.click();return;}
  if(state.active){goto('active');return;}
  // Тот же лист: новый лист не въезжает снизу, содержимое под виджетом проявляется.
  const root=document.getElementById('panel-root');if(root)root.dataset.panelKey='active:active';
@@ -1202,3 +1200,24 @@ document.addEventListener('pointerdown',ev=>{
  const y=window.scrollY;render();window.scrollTo(0,y);
 };}
 window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.home-favorite')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+
+/* 32. ⋯ в виджете тренировки — выпадающее меню под кнопкой, а не лист снизу (Астамур 09.12.2026).
+ *     Так же, как ⋯ у упражнения. В карточке программы: «Редактировать»; в идущей тренировке: сохранить, удалить черновик. */
+function wfBarMenuClose(){const m=document.querySelector('.wf-bar-menu');if(!m)return false;m.remove();document.querySelectorAll('.wf-card-bar .workout-more[aria-expanded="true"],.workout-overview .workout-more[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wf-card-more"],[data-action="workout-more"],[data-wf-bar]');
+ if(!b){if(!ev.target.closest?.('.wf-bar-menu'))wfBarMenuClose();return;}
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(b.dataset.wfBar){const what=b.dataset.wfBar,id=b.dataset.id;wfBarMenuClose();
+  if(what==='edit')document.querySelector(`#panel-root .wf-card-edit-src[data-id="${CSS.escape(id)}"]`)?.click();
+  else if(what==='save')editTemplate(null,true);
+  else if(what==='discard'){const d=document.createElement('button');d.dataset.action='discard-active';d.hidden=true;document.body.append(d);d.click();d.remove();}
+  return;}
+ if(wfBarMenuClose())return;
+ const card=b.dataset.action==='wf-card-more',m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-bar-menu';m.setAttribute('role','menu');m.setAttribute('aria-label','Действия с тренировкой');
+ m.innerHTML=card?`<button type="button" role="menuitem" data-wf-bar="edit" data-id="${esc(b.dataset.id)}">Редактировать</button>`
+  :`<button type="button" role="menuitem" data-wf-bar="save">Сохранить в «Мои тренировки»</button><button type="button" role="menuitem" class="danger" data-wf-bar="discard">Удалить черновик</button>`;
+ document.body.append(m);const r=b.getBoundingClientRect(),w=m.offsetWidth;
+ m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=Math.round(r.bottom+4)+'px';
+ b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});
+},true);
