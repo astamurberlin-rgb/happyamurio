@@ -427,6 +427,10 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .happy-button:has(>small)>b,.happy-card>.happy-button[data-action=release-history]>b{font-weight:700}
 /* 24.11.2026 (Астамур): подзаголовок листа — на 4 под заголовком, как во всех листах (было 20) */
 .sheet>.sheet-top+.sheet-info{margin-top:-16px}
+/* То же для листа «Расписание»: подзаголовок лежит внутри формы (Астамур 08.12.2026) */
+.sheet>.sheet-top+#schedule-form>.sheet-info:first-child{margin-top:-16px;margin-bottom:0}
+/* Под «Расписание» до переключателя — только отступ блока полей, 16 (было 38). Астамур 08.12.2026 */
+#schedule-form>.sheet-info+.plan-fields{margin-top:0}
 /* Астамур 26.11.2026 (как «Напоминания» iPhone): строки «Напоминание» и «Длительность» в стеклянной карточке,
    значение справа; нажал — барабан раскрывается под строкой на всю ширину. */
 .plan-wheels{margin:var(--happy-space-12) 0 0;border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);overflow:hidden}

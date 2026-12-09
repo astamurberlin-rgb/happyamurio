@@ -57,7 +57,8 @@ function setPlanMode(form,mode){const input=form.querySelector(`[name=scheduleMo
    открывается с карточки тренировки своим листом; новое расписание по умолчанию — «Один раз». */
 function openScheduleSheet(id){
  const t=templates().find(t=>t.id===id);if(!t)return;const s=templateSchedule(id);
- openSheet('Расписание',`<form id="schedule-form" data-id="${esc(id)}" ${s?`data-schedule-id="${esc(s.id)}"`:''}><p class="sheet-info">${esc(t.title)}</p>${scheduleFields(s)}</form>`);
+ // Астамур 08.12.2026: крупно сверху — название тренировки, как в других листах; «Расписание» — мелко под ним.
+ openSheet(t.title,`<form id="schedule-form" data-id="${esc(id)}" ${s?`data-schedule-id="${esc(s.id)}"`:''}><p class="sheet-info">Расписание</p>${scheduleFields(s)}</form>`);
  const form=$('#schedule-form'),sheet=form?.closest('.sheet');if(!form)return;if(!s)setPlanMode(form,'once');mountPlanDrum(form);
  // Аудит единообразия 18.11.2026: «Сохранить» внизу, после полей, а не ✓ вверху.
  if(!form.querySelector('.schedule-save'))form.insertAdjacentHTML('beforeend','<button type="submit" class="button primary schedule-save">Сохранить</button>');
