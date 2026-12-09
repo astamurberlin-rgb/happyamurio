@@ -1018,7 +1018,11 @@ window.addEventListener('click',ev=>{
  * (перекладина = турник), группы из фильтра (Турники, Тренажёрный зал, свои группы), группы мышц и их синонимы.
  * Каждое слово запроса должно найтись в названии или в этом наборе; окончания не мешают («на турнике», «ногам»).
  * Справочник упражнений не меняется: набор собирается в приложении. */
-const wfSearchEquipmentWords={pull_up_bar:['турник','перекладина'],low_bar:['турник','низкая перекладина'],parallel_bars:['брусья'],barbell:['штанга','гриф'],ez_bar:['штанга','гриф'],trap_bar:['гриф'],dumbbell:['гантели','гантель'],kettlebell:['гиря','гири'],machine:['тренажер'],cable_station:['тренажер','блок','кроссовер','трос'],resistance_band:['резинка','лента','эспандер'],bench:['скамья','скамейка','лавка'],suspension_straps:['петли','trx'],ab_wheel:['ролик','колесо'],step_platform:['степ','платформа'],external_load:['отягощение','вес','блин'],dip_belt:['пояс'],rack:['стойка','рама'],chair:['стул'],wall:['стена'],doorway:['дверь','проем'],support:['опора'],back_extension_bench:['гиперэкстензия','скамья']};
+const wfSearchEquipmentWords={pull_up_bar:['турник','перекладина'],low_bar:['турник','низкая перекладина'],parallel_bars:['брусья'],barbell:['штанга','гриф'],ez_bar:['штанга','гриф'],trap_bar:['гриф'],dumbbell:['гантели','гантель'],kettlebell:['гиря','гири'],machine:['тренажер'],cable_station:['тренажер','блок','кроссовер','трос'],resistance_band:['резинка','лента','эспандер'],bench:['скамья','скамейка','лавка'],suspension_straps:['петли','trx'],ab_wheel:['ролик','колесо'],step_platform:['степ','платформа'],external_load:['отягощение','вес','блин'],dip_belt:['пояс'],rack:['стойка','рама'],chair:['стул'],wall:['стена'],doorway:['дверь','проем'],support:['опора'],back_extension_bench:['гиперэкстензия','скамья'],
+ // Единоборства (Астамур 10.12.2026): обиходные названия снарядов. «пады» и «щит» находят лапы, «груша» — мешок и обе груши, «торс» — манекен.
+ heavy_bag:['груша','тайский мешок'],focus_mitts:['пады','тайские пады','щит','макивара'],punching_dummy:['торс'],speed_bag:['груша'],double_end_bag:['груша']};
+// По названию дисциплины находятся все общие карточки единоборств (ряд 1, после точных совпадений).
+const wfSearchGroupWords={combat:['бокс','кикбоксинг','муай-тай','тайский бокс','mma','мма']};
 const wfSearchMuscleWords={legs:['ноги','ног','бедра','квадрицепс'],back:['спина','спин','широчайшие'],chest:['грудь','груд'],shoulders:['плечи','плеч','дельты'],arms:['руки','рук','бицепс','трицепс'],glutes:['ягодицы','ягодиц'],core:['пресс','живот','кор']};
 const wfSearchSkip=new Set(['на','с','со','в','во','для','и','по','к','у','от']);
 const wfSearchNorm=s=>String(s||'').toLowerCase().replaceAll('ё','е');
@@ -1030,7 +1034,7 @@ function wfSearchWords(e){
  if(!eq.length||e.category==='Без оборудования')near.push('без оборудования','свой вес');
  try{for(const m of exerciseMuscles(e))near.push(muscleGroups.find(([id])=>id===m)?.[1]||'',...(wfSearchMuscleWords[m]||[]));}catch{}
  if(e.category)wide.push(e.category);
- try{for(const g of exerciseSports(e))wide.push(exerciseGroups().find(x=>x.id===g)?.name||'');}catch{}
+ try{for(const g of exerciseSports(e))wide.push(exerciseGroups().find(x=>x.id===g)?.name||'',...(wfSearchGroupWords[g]||[]));}catch{}
  const split=a=>wfSearchNorm(a.join(' ')).split(/[^a-zа-я0-9-]+/).filter(Boolean);
  return {near:split(near),wide:split(wide)};
 }

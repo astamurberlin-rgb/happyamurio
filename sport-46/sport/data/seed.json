@@ -577,6 +577,42 @@
    "authorship": "independently_compiled_for_happy_sports"
   },
   {
+   "id": "hsp.activity.muay-thai",
+   "name_ru": "Муай-тай",
+   "aliases": [
+    "тайский бокс",
+    "муай тай",
+    "muay thai"
+   ],
+   "category": "combat",
+   "logging_profile": "duration",
+   "setting_default": "unspecified",
+   "healthkit": {
+    "symbol": "kickboxing",
+    "mapping_quality": "broad",
+    "documentation_url": "https://developer.apple.com/documentation/healthkit/hkworkoutactivitytype/kickboxing"
+   },
+   "authorship": "independently_compiled_for_happy_sports"
+  },
+  {
+   "id": "hsp.activity.mma",
+   "name_ru": "MMA",
+   "aliases": [
+    "мма",
+    "смешанные единоборства",
+    "mixed martial arts"
+   ],
+   "category": "combat",
+   "logging_profile": "duration",
+   "setting_default": "unspecified",
+   "healthkit": {
+    "symbol": "martialArts",
+    "mapping_quality": "broad",
+    "documentation_url": "https://developer.apple.com/documentation/healthkit/hkworkoutactivitytype/martialarts"
+   },
+   "authorship": "independently_compiled_for_happy_sports"
+  },
+  {
    "id": "hsp.activity.wrestling",
    "name_ru": "Борьба",
    "category": "combat",
