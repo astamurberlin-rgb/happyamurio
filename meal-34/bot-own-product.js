@@ -40,6 +40,13 @@ window.MealOwnProduct=(function(){
     var d=data(); if(!d) return null;
     var t=nz(text).trim(), nouns=word(d.start_nouns), dish=word(d.dish_nouns);
     if(d.not_start&&d.not_start.length&&new RegExp('^(?:а\\s+|ну\\s+)?('+d.not_start.map(rx).join('|')+')(?=$|[^а-яa-z0-9])').test(t)) return null;   // «удали мой продукт сырники» — убрать, а не завести (24.11.2026)
+    var lead=new RegExp(d.how_question).exec(t);
+    if(lead){
+      var object=t.slice(lead[0].length).replace(new RegExp(d.how_owner),'');
+      var subject=nouns.exec(object);
+      if(subject&&subject.index===0||has(object,d.from_label)) return {how:true};
+      nouns.lastIndex=0;
+    }
     if(has(t,d.how_to_ru)&&(nouns.test(t)||(dish.lastIndex=0,dish.test(t)))) return {how:true};
     nouns.lastIndex=0; dish.lastIndex=0;
     var m=nouns.exec(t), isDish=false;
@@ -115,7 +122,10 @@ window.MealOwnProduct=(function(){
   }
   /* «40 г», «батончик 40 грамм», «сорок» → граммы штуки */
   function grams(text){
-    var t=prep(text), m=/(\d+(?:\.\d+)?)/.exec(t);
+    var t=prep(text), amounts=t.match(/\d+(?:\.\d+)?/g)||[];
+    var m=/(?:^|\s)(\d+(?:\.\d+)?)\s+(?:г|гр|грамм[а-я]*|мл)(?=\s|$)/.exec(t);
+    if(amounts.length>1&&!(amounts.length===2&&+amounts[0]===1&&m&&m[1]===amounts[1]&&pieceWord(t))) return null;
+    if(!m&&amounts.length===1) m=[null,amounts[0]];
     return m&&+m[1]>0&&+m[1]<=5000?+m[1]:null;
   }
   function pieceWord(text){

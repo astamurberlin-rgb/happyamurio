@@ -263,6 +263,8 @@ var MealBotGuide=(function(){
   /* ═══════ рецепт шагами (слой 3 · Г): название → состав словами → итог; сохраняется в «Мои рецепты», как кнопка «Сохранить» ═══════ */
   function kcalOf(ls){ return Math.round(ls.reduce(function(a,l){ var f=FOODS[l.fid]; return a+(f&&f.k!=null?f.k*l.g/100:0) },0)) }
   function linesIn(text){
+    var R=G().recipe;
+    if(rx(R.unknown_lines).test(nt(text))) return {error:esc(R.unknown_reply)};
     var ls=window.MealBot&&MealBot.linesOf?MealBot.linesOf(text):null; if(!ls||!ls.length) return null;   // тот же разбор, что у еды: общее слово — обычный выбор («молоко» → 2,5 %)
     var bad=ls.filter(function(l){ return !l.fid||!(l.g>0) });
     if(bad.length) return {error:esc(T((G().recipe||{}).bad_lines,{w:bad.map(function(l){ return l.name||'?' }).join(', ')}))};
@@ -413,8 +415,11 @@ var MealBotGuide=(function(){
      поэтому без продукта бот спрашивает, для чего она; «для чая и кофе» — обоим. мл считаем как граммы. Слова — own_unit ═══════ */
   function OU(){ return G().own_unit||{} }
   function unitIn(text){
-    var U=OU(), t=nt(String(text||'').replace(/(\d),(\d)/g,'$1.$2')).replace(/[.]+$/,'').replace(/\s*[—=–-]\s*/g,' ').trim(), ws=t.split(' '), owner=false, cont=null, q=null, mul=1, rest=[], i, w;
-    if(/^запомни(?:\s|$)/.test(t)){ owner=true; ws.shift() }
+    var U=OU(), t=nt(String(text||'').replace(/(\d),(\d)/g,'$1.$2')).replace(/[.]+$/,'').replace(/\s*[—=–-]\s*/g,' ').trim(), owner=false, cont=null, q=null, mul=1, rest=[], i, w;
+    t=t.replace(rx(U.zero),' 0').trim(); var ws=t.split(' ');
+    var portion=rx(U.remember_portion).exec(t);
+    if(portion){owner=true;cont=U.portion_name;ws=t.slice(portion[0].length).split(' ')}
+    else if(/^запомни(?:\s|$)/.test(t)){ owner=true; ws.shift() }
     for(i=0;i<ws.length;i++){ w=ws[i];
       if(!cont&&M.find(w,U.owner||[])){ owner=true; continue }
       if(w==='у'&&ws[i+1]==='меня'){ owner=true; i++; continue }
@@ -426,7 +431,8 @@ var MealBotGuide=(function(){
       if(M.find(w,U.fillers||[])) continue;
       rest.push(w) }
     if(!owner||!cont||q==null) return null;
-    var g=Math.round(q*mul*10)/10; if(!(g>=5&&g<=3000)) return null;
+    var g=Math.round(q*mul*10)/10;
+    if(!(g>=5&&g<=3000)) return rx(U.owner_head).test(t)&&!M.find(t,U.eat_words)?{unit:cont,invalid:true,said:rest.join(' ')}:null;
     return {unit:cont,g:g,said:rest.join(' ')};
   }
   function foodsIn(text){
@@ -447,9 +453,20 @@ var MealBotGuide=(function(){
     start:function(text){
       if(!DB||typeof rebuildLib!=='function') return null;
       var u=unitIn(text); if(!u) return null;
-      var init={unit:u.unit,g:u.g}; if(u.said){ var r=foodsIn(u.said); if(r.fids.length&&!r.miss.length&&!r.alts) init.foods=r.fids; else init.said=u.said }
+      var init={unit:u.unit}; if(!u.invalid) init.g=u.g; if(u.said){ var r=foodsIn(u.said); if(r.fids.length&&!r.miss.length&&!r.alts) init.foods=r.fids; else init.said=u.said }
       return init },
-    steps:[{ key:'foods', label:'Продукт',
+    steps:[{ key:'g', label:'Вес или объём',
+      ask:function(){ return {text:esc(OU().positive)} },
+      parse:function(text,st){
+        var t=nt(text).replace(rx(OU().correction),'');
+        var u=unitIn(t);
+        if(!u&&rx(OU().amount_only).test(t)) u=unitIn(OU().owner_prefix+st.v.unit+' '+t);
+        if(!u||u.unit!==st.v.unit) return null;
+        if(u.invalid) return {error:esc(OU().invalid)};
+        var vals={g:u.g};
+        if(u.said){ var r=foodsIn(u.said); if(r.fids.length&&!r.miss.length&&!r.alts) vals.foods=r.fids; else vals.said=u.said }
+        return vals;
+      } },{ key:'foods', label:'Продукт',
       ask:function(st){ var U=OU(), r=st.v.said?foodsIn(st.v.said):null;
         if(r&&r.alts) return {text:esc(U.pick),chips:r.alts.slice(0,4).map(function(id){ return [id,fname(id)] })};
         return {text:esc(T(U.ask,{this:(U.this||{})[st.v.unit]||st.v.unit})),chips:unitChips(st.v.unit),hint:esc(U.hint||'')} },

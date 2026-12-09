@@ -3597,25 +3597,50 @@ var MealBot=(function(){
   var SUP_NUM={'одна':1,'одну':1,'один':1,'одни':1,'две':2,'два':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,'десять':10,'пол':0.5,'половину':0.5,'половинку':0.5};
   var SUP_FILL=/(^|\s)(и|а|на|ещё|еще|тоже|то|же|же|одни|выпил\S*|принял\S*|съел\S*|по|штук\S*|шт|мг|мкг|ме|г|утром|вечером|днем|днём|сегодня|значит|так|ну|это|вот|они|ни|он|она|него|нее|неё)(?=\s|$)/g;
   function supStem(w){ w=String(w||''); return /^\d/.test(w)?w:w.slice(0,Math.max(4,Math.min(5,w.length-1))) }
-  function supNameStems(x){ var N=typeof HappySupplementsSearch!=='undefined'?HappySupplementsSearch.normalize:function(s){ return String(s).toLowerCase() };
-    return N([x.name,x.form].filter(Boolean).join(' ')).split(/[^\p{L}\p{N}]+/u).filter(function(w){ return w.length>=3||/^\d+$/.test(w)&&w.length<=2 }).map(supStem) }
+  function supWords(text){
+    var D=window.HappyMealSpeechData.supplement_words, code=actRx(D.code);
+    var normalized=HappySupplementsSearch.normalize(text).replace(new RegExp(D.spaced_code,'g'),' $1$2');
+    return normalized.split(/[^\p{L}\p{N}]+/u).filter(function(w){
+      return w&&!SUP_NUM[w]&&(w.length>=3||code.test(w)||/^\d+$/.test(w));
+    });
+  }
+  function supToken(w){
+    var D=window.HappyMealSpeechData.supplement_words, code=actRx(D.code).exec(w);
+    return code?(D.letters[code[1]]||code[1])+code[2]:supStem(w);
+  }
+  function supIdentity(seg){
+    var C=portionData.supplement_words, t=SP&&SP.numbers?SP.numbers(seg):seg;
+    if(SUP_UNIT.test(t)) t=t.replace(actRx(C.count_after_verb),' ');
+    t=t.replace(actRx(C.dosage),' ').replace(actRx(C.count_before_unit),' ').replace(actRx(C.count_pieces),' ');
+    t=t.replace(actRx(C.in_form),' ').replace(SUP_UNIT,' ');
+    t=t.replace(new RegExp(C.identity_stop,'g'),' ').replace(SUP_FILL,' ').trim().replace(/\s+/g,' ');
+    Object.keys(C.aliases).forEach(function(key){ if(actRx('^'+key+'$').test(t)) t=C.aliases[key] });
+    return t;
+  }
   function supFind(seg){
-    var S=typeof HappySupplements!=='undefined'?HappySupplements:null; if(!S) return null;
-    var N=typeof HappySupplementsSearch!=='undefined'?HappySupplementsSearch.normalize:function(s){ return String(s).toLowerCase() };
-    var words=N(seg.replace(SUP_UNIT,' ').replace(SUP_FILL,' ')).split(/[^\p{L}\p{N}]+/u).filter(function(w){ return w.length>=3&&!SUP_NUM[w] });
+    var S=typeof HappySupplements!=='undefined'?HappySupplements:null;
+    if(!S||typeof HappySupplementsSearch==='undefined') return null;
+    var D=window.HappyMealSpeechData.supplement_words;
+    var words=supWords(supIdentity(seg));
     if(!words.length) return null;
-    var ws=words.map(supStem);
-    function score(x){ var st=supNameStems(x); if(!st.length||ws[0]!==st[0]&&ws.indexOf(st[0])<0) return 0;   // первое слово названия должно прозвучать
-      return ws.filter(function(w){ return st.indexOf(w)>=0 }).length }
-    var used={}; try{ (S.getEntries()||[]).forEach(function(r){ used[r.variantId]=Math.max(used[r.variantId]||0,Date.parse(r.at)||0) }) }catch(e){}
-    var vs=(S.getVariants()||[]).map(function(v){ return {v:v,s:score(v)} }).filter(function(x){ return x.s>0 })
-      .sort(function(a,b){ return b.s-a.s||(used[b.v.id]||0)-(used[a.v.id]||0) });
-    if(vs.length){ var st0=supNameStems(vs[0].v); return {variant:vs[0].v,all:ws.every(function(w){ return st0.indexOf(w)>=0 })} }
-    var ts=(S.templates||[]).filter(function(x){ return x.id!=='custom' }).map(function(v){ return {v:v,s:score(v)} }).filter(function(x){ return x.s>0 }).sort(function(a,b){ return b.s-a.s });
-    return ts.length?{template:ts[0].v}:{none:words.join(' ')};
+    if(words.length===1&&actRx(D.vitamin).test(words[0])) return {unclear:true,none:words[0]};
+    var ws=words.map(supToken);
+    function matches(item){
+      var names=supWords([item.name,item.form].filter(Boolean).join(' ')).map(supToken);
+      return ws.includes(names[0])&&ws.every(function(w){
+        return names.includes(w)||/^[a-z]$/.test(w)&&names.some(function(n){return n[0]===w&&/^\d+$/.test(n.slice(1))});
+      });
+    }
+    var used={}; (S.getEntries()||[]).forEach(function(entry){
+      used[entry.variantId]=Math.max(used[entry.variantId]||0,Date.parse(entry.at)||0);
+    });
+    var variants=S.getVariants().filter(matches).sort(function(a,b){return (used[b.id]||0)-(used[a.id]||0)});
+    if(variants.length) return {variant:variants[0]};
+    var template=S.templates.find(function(x){return x.id!=='custom'&&matches(x)});
+    return template?{template:template}:{none:words.join(' ')};
   }
   function supQty(seg){
-    var n=seg.match(/(\d+(?:[.,]\d+)?)\s*(?=капсул|таблет|драже|мерн|скуп|саше)/)||seg.match(/(?:^|\s)(одн[аиу]|один|две|два|три|четыре|пять|шесть|семь|восемь|девять|десять|пол|половин\S*)\s+(?=капсул|таблет|драже|мерн|скуп|саше)/);
+    var n=seg.match(/(?:^|\s)(\d+(?:[.,]\d+)?)\s*(?=капсул|таблет|драже|мерн|скуп|саше)/)||seg.match(/(?:^|\s)(одн[аиу]|один|две|два|три|четыре|пять|шесть|семь|восемь|девять|десять|пол|половин\S*)\s+(?=капсул|таблет|драже|мерн|скуп|саше)/);
     if(n) return SUP_NUM[n[1]]!=null?SUP_NUM[n[1]]:/^половин/.test(n[1])?0.5:+String(n[1]).replace(',','.');
     var u=seg.match(SUP_UNIT); if(!u) return null;
     var w=seg.match(/(?:^|\s)(\d{1,2}|одн[аиу]|один|две|два|три|четыре|пять|шесть)(?:\s|$)/g); if(!w) return 1;
@@ -3630,21 +3655,68 @@ var MealBot=(function(){
     if(!F) return u; if(n%1) return F[1]; var a=n%10, b=n%100; return a===1&&b!==11?F[0]:a>=2&&a<=4&&(b<12||b>14)?F[1]:F[2] }
   function suppAsk(chat,S,m,bare){
     if(typeof HappySupplements==='undefined'||typeof HappySupplementsModel==='undefined') return null;
-    if(!SUP_UNIT.test(' '+bare+' ')&&!/(омег|магни|витамин|креатин|цинк|кальци|селен|коллаген|протеин|мультивитамин|электролит|рыбий жир)/.test(bare)) return null;
-    var segs=bare.split(/\s*[,;]\s*|\s+(?:и|а также|плюс)\s+/).map(function(x){ return x.trim() }).filter(Boolean);
-    var sup=[], rest=[];
+    var C=portionData.supplement_words, taken=actRx(C.taken);
+    if(!SUP_UNIT.test(' '+bare+' ')&&!actRx(C.possible).test(bare)) return null;
+    function parts(s){
+      var plus=actRx(C.plus);
+      return s.split(/\s*[,;]\s*|\s+(?:и|а также)\s+/).flatMap(function(part){
+        if(!plus.test(part)) return [part];
+        var found=SUP_UNIT.test(part)&&supFind(part);
+        return found&&(found.variant||found.template)?[part]:part.split(plus);
+      });
+    }
+    function intakeName(s){
+      if(!taken.test(s)) return null;
+      var name=supIdentity(s);
+      return actRx(C.bare_name).test(name)?name:null;
+    }
+    function guardedIntake(s){
+      var question=s.includes('?')||actRx(C.intake_query).test(s);
+      if(!question&&!actRx(C.not_intake).test(s)) return false;
+      if(!taken.test(s)&&!SUP_UNIT.test(s)) return false;
+      var name=supIdentity(s.replace(new RegExp(C.not_intake,'g'),' ').replace(/[?]/g,' '));
+      if(actRx(C.bare_name).test(name)) return true;
+      var found=SUP_UNIT.test(s)&&supFind(name);
+      if(found&&(found.variant||found.template)) return true;
+      if(!question||!SUP_UNIT.test(s)) return false;
+      var tokens=' '+supWords(s).map(supToken).join(' ')+' ';
+      return HappySupplements.getVariants().some(function(v){
+        var label=supWords(v.name).map(supToken).join(' ');
+        return label&&tokens.includes(' '+label+' ');
+      });
+    }
+    // В исходной диктовке различимы «выпил» и буква С в названии витамина.
+    var original=nrm(m.text).trim().replace(/[!.…]+$/,''), rawParts=parts(original);
+    var namedIntake=!original.includes('?')&&rawParts.some(intakeName);
+    var precise=SUP_UNIT.test(original)&&(actRx(C.qualified).test(original)||actRx(C.bare_name).test(original));
+    var segs=(namedIntake||precise||rawParts.some(guardedIntake)?rawParts:parts(bare)), sup=[], rest=[];
     segs.forEach(function(s){
       var confection=(window.HappyMealSpeechData||{}).chocolate_dragee;
-      if(confection&&actRx(confection).test(s)){ rest.push(s); return }
-      var f=SUP_UNIT.test(' '+s+' ')?supFind(s):null; if(!f&&!SUP_UNIT.test(' '+s+' ')){ var f2=supFind(s); if(f2&&f2.variant&&f2.all&&!/\d\s*(г|гр|грамм\S*|мл|л)(\s|$)/.test(s)) f=f2 }   // без меры — только если всё сказанное есть в названии своей добавки: «выпил омегу»
-      if(f) sup.push({seg:s,f:f}); else if(s.replace(SUP_FILL,' ').trim()) rest.push(s) });
-    if(!sup.length||!sup.some(function(x){ return SUP_UNIT.test(' '+x.seg+' ')||x.f.variant })) return null;
+      if(confection&&actRx(confection).test(s)){rest.push(s);return}
+      if(guardedIntake(s)){
+        var named=supFind(s.replace(new RegExp(C.not_intake,'g'),' '));
+        sup.push({seg:s,f:named&&named.template?named:{skip:true}});
+        return;
+      }
+      var unit=SUP_UNIT.test(' '+s+' '), name=namedIntake&&intakeName(s);
+      var f=supFind(name||s);
+      if(f&&!unit){
+        if(/\d\s*(г|гр|грамм\S*|мл|л)(\s|$)/.test(s) ||
+           !(f.variant||name&&(f.template||f.unclear||actRx(C.qualified).test(name)&&name.split(' ').length===2))) f=null;
+      }
+      if(f) sup.push({seg:s,f:f}); else if(s.replace(SUP_FILL,' ').trim()) rest.push(s);
+    });
+    if(!sup.length) return null;
     var done=[], tips=[];
     sup.forEach(function(x){
+      if(x.f.skip){tips.push(esc(C.no_intake_reply));return}
       if(x.f.variant){ var v=x.f.variant, ms=supMeasure(v,x.seg), q=supQty(x.seg)||1;
+        if(!SUP_UNIT.test(x.seg)&&actRx(C.dosage).test(SP?SP.numbers(x.seg):x.seg)){ tips.push(esc(C.dose_question)); return }
         if(!ms){ tips.push('«'+esc(v.name)+'»: такой меры у добавки нет, есть '+esc(HappySupplementsModel.measureOptions(v).map(function(o){ return o.name }).join(', '))+'. Скажи в ней.'); return }
         done.push({v:v,m:ms,q:q}) }
       else if(x.f.template) tips.push('«'+esc(x.f.template.name)+'» есть в каталоге БАДов, но своей добавки по этикетке ещё нет. Открой «БАДы», выбери шаблон и сохрани по своей упаковке — дальше смогу записывать голосом.');
+      else if(x.f.unclear) tips.push(esc(C.which));
+      else if(HappySupplements.library.state!=='ok') tips.push(esc(C.catalog_unavailable));
       else tips.push('«'+esc(x.f.none)+'» — такой добавки не нашёл ни у тебя, ни в каталоге БАДов. Добавь её в «БАДы» → «Добавить».');
     });
     if(m.dry) return {dry:1,clean:!tips.length&&!rest.length,n:done.length};
@@ -4161,6 +4233,10 @@ var MealBot=(function(){
       var next=/^а сколько в (.+)$/.exec(t);
       if(source&&next) target='сколько '+source.gen+' в '+next[1];
     }
+    if(q&&q.kind==='unitHelp'){
+      var unit=window.HappyMealSpeechData.guide_steps.own_unit;
+      if(!m.text.includes('?')&&actRx(unit.portion_example).test(t)) target=unit.remember_prefix+t;
+    }
     if(q&&q.kind==='dayQuestion'){
       if(/^(?:за вчера скажи калории|а сколько вчера калорий было)$/.test(t)) target='сколько калорий я съел вчера';
       var nextDay=/^а (?:за )?(сегодня|вчера|позавчера)$/.exec(t);
@@ -4585,9 +4661,9 @@ var MealBot=(function(){
     if(/сколько\s+(я\s+)?(уже\s+|сегодня\s+|всего\s+)*(калори|ккал|набрал|съел)/.test(ORIG)||/(калори\S*|ккал)\s+(я\s+)?(уже\s+)?(набрал|съел|за сегодня|сегодня)/.test(ORIG)) return todayTotals();
     if(/что\s+(я\s+)?(уже\s+|сегодня\s+)*(записал|записано|съел|ел)(\s|$)/.test(ORIG)||/^(покажи|что)\s+(записи|день|записано|за сегодня)/.test(ORIG)) return todayList();
     if(/(список|чего)\s+(недостающ|не хватает|нет в базе)|что\s+не\s+нашел|ненайденн/.test(bare)) return missShow();
-    var opq=typeof MealOwnProduct!=='undefined'&&!m.inbox&&MealOwnProduct.request(bare);
+    var opq=typeof MealOwnProduct!=='undefined'&&!m.inbox&&(MealOwnProduct.request(m.text)||m.text!==bare&&MealOwnProduct.request(bare));
     if(opq&&opq.dish) return p('Своё блюдо собирается в чате «Рецепт»: продиктуй состав, например «салат: огурец 150 г, помидоры 200 г, ложка масла», и сохрани в «Мои рецепты».')+chips([['recipechat:x','Открыть «Рецепт»']]);
-    if(opq&&opq.how&&typeof MealOwnProductFlow!=='undefined'&&MealOwnProductFlow) return p('Могу завести прямо здесь: спрошу название, калории и БЖУ с упаковки и вес штуки. Ещё — в «Библиотеке», кнопка «Создать свой продукт».')+chips([['st:own:@start','Завести продукт']]);
+    if(opq&&opq.how&&typeof MealOwnProductFlow!=='undefined'&&MealOwnProductFlow) return p(esc(portionData.own_product.how_reply))+chips([['st:own:@start','Завести продукт']]);
     /* Meal 34.52 · «рис вместо гречки», «да не, рис вместо гречки, гречки не было» — новое названо первым; если рис только что добавлен
        поправкой «нет, рис», эта порция убирается, а рис встаёт на место гречки с её весом (Астамур, 02.12.2026) */
     var rv=!m.inbox&&bare.match(/^(?:(?:да|ну|ой|нет|не|так)[\s,.!]+)*([а-яё][^,]*?)\s+вместо\s+([а-яё][^,]*?)(?:\s*[,.!].*)?$/);
@@ -5081,14 +5157,17 @@ var MealBot=(function(){
     if(C.verbs[w[0]]) w[0]=C.verbs[w[0]]; var cmd=w.join(' ');
     for(var i=0;i<C.never.length;i++) if(actRx(C.never[i].said).test(' '+rest+' ')) return {html:C.never[i].answer?p(esc(C.never[i].answer))+canBtn(C.never[i].help):offTopic()};
     if(actRx(C.concrete).test(' '+rest+' ')) return {text:cmd};   // «можешь записать банан 120 г» — просто просьба
-    var sk=null; for(var j=0;j<C.skills.length&&!sk;j++) if(actRx(C.skills[j].said).test(' '+rest+' ')||actRx(C.skills[j].said).test(' '+cmd+' ')) sk=C.skills[j];   // «повторять» → «повтори»
-    if(!able){   // «можешь …» с чем-то кроме слов умения — просьба: «можешь удалить мой продукт сырники»
+    var specific=C.specific_questions.find(function(q){return actRx(q.rest).test(rest)});
+    var sk=specific&&C.skills.find(function(x){return x.id===specific.skill});
+    for(var j=0;j<C.skills.length&&!sk;j++) if(actRx(C.skills[j].said).test(' '+rest+' ')||actRx(C.skills[j].said).test(' '+cmd+' ')) sk=C.skills[j];   // «повторять» → «повтори»
+    if(!able&&!specific){   // «можешь …» с чем-то кроме слов умения — просьба: «можешь удалить мой продукт сырники»
       var left=' '+w.slice(C.verbs[rest.split(' ')[0]]?1:0).join(' ')+' ';
       if(sk) left=left.replace(new RegExp(sk.said,'g'),' ').replace(new RegExp(sk.said,'g'),' ');
       left=left.split(' ').filter(function(x){ return x&&x.length>1&&C.stop.indexOf(x)<0&&!C.verbs[x] }).join(' ');
       if(left&&(sk||isFood(cmd))) return {text:cmd};
     }
-    if(sk) return {html:p(esc(sk.answer))+(sk.menu?canMenu():canBtn(sk.help))+(sk.menu?'':'<p class="mlHint">'+esc(C.hint)+'</p>')};
+    if(sk&&sk.id==='measures') QSET={kind:'unitHelp'};
+    if(sk) return {html:p(esc(specific&&specific.answer||sk.answer))+(sk.menu?canMenu():sk.button?chips([sk.button]):canBtn(sk.help))+(sk.menu?'':'<p class="mlHint">'+esc(C.hint)+'</p>')};
     return {html:p(esc(C.unknown))+canMenu()};
   }
   /* ── Meal 34 · замеры тела со слов (Астамур 24.11.2026, «Да» на план): «талия 82, грудь 100» → общие «Замеры тела»
@@ -5688,9 +5767,20 @@ var MealBot=(function(){
     var A=actData(); if(!A) return null;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/[,]/g,' ').replace(/\s+/g,' ').trim(), m0; if(!t) return null;
     var F=A.favorites;
-    if(F){ if(actRx(F.list).test(t)) return actFavList();
-      if((m0=t.match(actRx(F.remove)))) return actFavSaid(S,false,m0[1]);
-      if((m0=t.match(actRx(F.add))||t.match(actRx(F.add_short)))&&tokensOf(m0[1]).length) return actFavSaid(S,true,m0[1]) }
+    if(F){
+      if(actRx(F.list).test(t)) return actFavList();
+      var clean=t.replace(new RegExp(F.polite,'g'),' ').replace(/\s+/g,' ').trim();
+      var from=actRx(F.remove_scope), scope=from.test(clean)?from:actRx(F.add_scope);
+      if(scope.test(clean)){
+        var on=scope!==from, verb=on?F.add_verb:F.remove_verb;
+        var item=clean.replace(scope,' ').replace(/\s+/g,' ').trim();
+        var order=new RegExp('^(?:'+verb+') (.+)$|^(.+) (?:'+verb+')$').exec(item);
+        var what=order&&(order[1]||order[2]);
+        if(what&&(!on||tokensOf(what).length)&&(order[1]||!actRx(F.unsafe_subject).test(what)))
+          return actFavSaid(S,on,what);
+      }
+      if((m0=t.match(actRx(F.add_short)))&&tokensOf(m0[1]).length) return actFavSaid(S,true,m0[1]);
+    }
     var Fa=A.fasting;
     if(Fa&&actFastOK()){ if(actRx(Fa.off).test(t)) return actFastSet(S,false);
       if((m0=t.match(actRx(Fa.on)))) return actFastSet(S,true,m0[1]||'');

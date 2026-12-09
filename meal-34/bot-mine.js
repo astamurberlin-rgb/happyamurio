@@ -178,14 +178,46 @@ window.MealBotMine=(function(){
     return p(esc(T(P.edited,{n:f.n,changes:ch.join(', ')})))+undo(function(){ if(guard()) return false; try{ return !!MealProductEditor.quickEdit(f.id,back) }catch(e){ return false } });
   }
 
+  function personalList(text){
+    var C=W().lists, t=nt(text).trim().replace(/[.]+$/,'');
+    var kind=Object.keys(C.subjects).find(function(key){
+      var names=C.subjects[key];
+      return rx(C.ask.replace('{name}',names[0])).test(t)||rx(C.inside.replace('{inside}',names[1])).test(t);
+    });
+    return kind?listOf(kind):null;
+  }
+  function listOf(kind){
+    var C=W().lists;
+    if(kind==='words') return MealBotWords.listReply();
+    var rows=[], button='', empty;
+    if(kind==='units'){
+      Object.entries(DB.units||{}).forEach(function(entry){
+        var food=FOODS[entry[0]];
+        Object.entries(entry[1]||{}).forEach(function(unit){
+          rows.push(T(C.unit_row,{food:food?food.n:C.unknown_food,unit:unit[0],grams:num(unit[1])}));
+        });
+      });
+      empty=C.units_empty;
+    } else if(kind==='foods'){
+      rows=(DB.foods||[]).filter(function(f){return f&&!f.supplement}).map(function(f){return f.n});
+      button=chips([['st:own:@start',C.food_button]]);
+      empty=W().product.no_own+' '+C.foods_example;
+    } else {
+      rows=HappySupplements.getVariants().map(function(v){return v.name});
+      button=chips([['go:supplements',C.supplements_button]]);
+      empty=C.supplements_empty;
+    }
+    return (rows.length?p(esc(C[kind+'_head']))+p(rows.map(esc).join('<br>')):p(esc(empty)))+button;
+  }
   /* сообщение человека: html — ответил; null — не про счётчики и свои продукты */
   function say(chat,S,text){
     if(!W()||typeof DB==='undefined'||typeof FOODS==='undefined') return null;
-    return delSay(text)||editSay(text)||counterSay(S,text);
+    return personalList(text)||delSay(text)||editSay(text)||counterSay(S,text);
   }
   /* кнопки mine:… */
   function tap(chat,S,a){
     if(!W()) return null;
+    if(a[1]==='list'&&a[2]==='units') return listOf('units');
     var k=a.slice(2).join(':'), C=W().counter, P=W().product;
     if(a[1]==='plus'||a[1]==='minus'){ var c=taps().filter(function(x){ return x.k===k })[0]; if(!c) return null; return a[1]==='plus'?press(S,c,1):unpress(S,c,1) }
     var f=(DB.foods||[]).filter(function(x){ return x.id===k })[0];

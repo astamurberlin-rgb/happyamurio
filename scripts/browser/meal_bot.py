@@ -204,8 +204,10 @@ with sync_playwright() as p:
     FIRST = """(pre)=>{const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.html);const box=document.createElement('div');box.innerHTML=last?last.html:'';const b=[...box.querySelectorAll('[data-bot^="'+pre+'"]')][0];if(!b)return {missing:true};MealBot.tap(b.dataset.bot,b.textContent.trim());return {n:1}}"""
     for s in OWN:
         page.clock.set_fixed_time(datetime.datetime.fromisoformat(D0))
+        # Сохранение карточки перечитывает дневник. Загружаем прежние записи перед очисткой сценария.
+        page.evaluate("async()=>{saveNow();await MealData.written();adoptRemote(true)}")
         page.evaluate(RESET)
-        page.evaluate("()=>{DB.days={};DB.foods=[];rebuildLib();save();saveNow();return true}")
+        page.evaluate("async()=>{DB.foods=[];rebuildLib();save();saveNow();return MealData.written()}")
         html = ""
         for m in s["msgs"]:
             if isinstance(m, dict) or m in ("@first", "@suggest"):   # @first — первый похожий из базы, @suggest — название, как услышал
