@@ -243,6 +243,591 @@
     ]
   },
   {
+    "code": "2000",
+    "en": "Pineapple juice, from concentrate",
+    "fr": "Jus d'ananas, à base de concentré",
+    "ru": "Сок ананасовый восстановленный",
+    "aliases": [
+      "jus d'ananas, a base de concentre"
+    ]
+  },
+  {
+    "code": "2002",
+    "en": "Multifruit juice, pure juice, multivitamin",
+    "fr": "Jus multifruit, pur jus, multivitaminé",
+    "ru": "Сок мультифруктовый прямого отжима, обогащённый витаминами",
+    "aliases": [
+      "jus multifruit, pur jus, multivitamine"
+    ]
+  },
+  {
+    "code": "2004",
+    "en": "Fruit juice (average)",
+    "fr": "Jus de fruits (aliment moyen)",
+    "ru": "Сок фруктовый (усреднённые данные)",
+    "aliases": [
+      "jus de fruits (aliment moyen)"
+    ]
+  },
+  {
+    "code": "2006",
+    "en": "Carrot juice, pure juice",
+    "fr": "Jus de carotte, pur jus",
+    "ru": "Сок морковный прямого отжима",
+    "aliases": [
+      "jus de carotte, pur jus"
+    ]
+  },
+  {
+    "code": "2007",
+    "en": "Lemon juice, homemade",
+    "fr": "Jus de citron, fait maison",
+    "ru": "Сок лимонный домашний",
+    "aliases": [
+      "jus de citron, fait maison"
+    ]
+  },
+  {
+    "code": "2008",
+    "en": "Cocktail, alcohol-free (juices and syrup-based cocktail)",
+    "fr": "Cocktail ou boisson apéritive sans alcool à base de jus de fruits et de sirop",
+    "ru": "Безалкогольный коктейль или аперитив из фруктового сока и сиропа",
+    "aliases": [
+      "cocktail ou boisson aperitive sans alcool a base de jus de fruits et de sirop"
+    ]
+  },
+  {
+    "code": "2009",
+    "en": "Multifruit nectar, apple base, standard",
+    "fr": "Nectar multifruit, base pomme, standard",
+    "ru": "Нектар мультифруктовый на яблочной основе, обычный",
+    "aliases": [
+      "nectar multifruit, base pomme, standard"
+    ]
+  },
+  {
+    "code": "2010",
+    "en": "Multifruit nectar, apple base, multivitamin",
+    "fr": "Nectar multifruit, base pomme, multivitaminé",
+    "ru": "Нектар мультифруктовый на яблочной основе, обогащённый витаминами",
+    "aliases": [
+      "nectar multifruit, base pomme, multivitamine"
+    ]
+  },
+  {
+    "code": "2011",
+    "en": "Multifruit juice, orange base, multivitamin",
+    "fr": "Jus multifruit, base orange, multivitaminé",
+    "ru": "Сок мультифруктовый на апельсиновой основе, обогащённый витаминами",
+    "aliases": [
+      "jus multifruit, base orange, multivitamine"
+    ]
+  },
+  {
+    "code": "2012",
+    "en": "Orange juice, from concentrate",
+    "fr": "Jus d'orange, à base de concentré",
+    "ru": "Сок апельсиновый восстановленный",
+    "aliases": [
+      "jus d'orange, a base de concentre"
+    ]
+  },
+  {
+    "code": "2013",
+    "en": "Orange juice, fresh",
+    "fr": "Jus d'orange, frais",
+    "ru": "Сок апельсиновый свежий",
+    "aliases": [
+      "jus d'orange, frais"
+    ]
+  },
+  {
+    "code": "2014",
+    "en": "Apple juice, from concentrate",
+    "fr": "Jus de pomme, à base de concentré",
+    "ru": "Сок яблочный восстановленный",
+    "aliases": [
+      "jus de pomme, a base de concentre"
+    ]
+  },
+  {
+    "code": "2015",
+    "en": "Grapefruit juice, from concentrate",
+    "fr": "Jus de pamplemousse (pomélo), à base de concentré",
+    "ru": "Сок грейпфрутовый восстановленный",
+    "aliases": [
+      "jus de pamplemousse (pomelo), a base de concentre"
+    ]
+  },
+  {
+    "code": "2016",
+    "en": "Grape juice, pure juice",
+    "fr": "Jus de raisin, pur jus",
+    "ru": "Сок виноградный прямого отжима",
+    "aliases": [
+      "jus de raisin, pur jus"
+    ]
+  },
+  {
+    "code": "2017",
+    "en": "Pomegranate juice, pure juice",
+    "fr": "Jus de grenade, pur jus",
+    "ru": "Сок гранатовый прямого отжима",
+    "aliases": [
+      "jus de grenade, pur jus"
+    ]
+  },
+  {
+    "code": "2018",
+    "en": "Prune juice",
+    "fr": "Jus de pruneau",
+    "ru": "Сок из чернослива",
+    "aliases": [
+      "jus de pruneau"
+    ]
+  },
+  {
+    "code": "2019",
+    "en": "Grape juice, from concentrate",
+    "fr": "Jus de raisin, à base de concentré",
+    "ru": "Сок виноградный восстановленный",
+    "aliases": [
+      "jus de raisin, a base de concentre"
+    ]
+  },
+  {
+    "code": "2022",
+    "en": "Strawberry nectar",
+    "fr": "Nectar de fraise",
+    "ru": "Нектар клубничный",
+    "aliases": [
+      "nectar de fraise"
+    ]
+  },
+  {
+    "code": "2023",
+    "en": "Mango juice, fresh",
+    "fr": "Jus de mangue, frais",
+    "ru": "Сок манго свежий",
+    "aliases": [
+      "jus de mangue, frais"
+    ]
+  },
+  {
+    "code": "2024",
+    "en": "Passion fruit juice, fresh",
+    "fr": "Jus de fruit de la passion ou maracudja, frais",
+    "ru": "Сок маракуйи свежий",
+    "aliases": [
+      "jus de fruit de la passion ou maracudja, frais"
+    ]
+  },
+  {
+    "code": "2025",
+    "en": "Grapefruit juice, fresh",
+    "fr": "Jus de pamplemousse (pomélo), frais",
+    "ru": "Сок грейпфрутовый свежий",
+    "aliases": [
+      "jus de pamplemousse (pomelo), frais"
+    ]
+  },
+  {
+    "code": "2026",
+    "en": "Tomato juice, pure juice, 3 g salt/L",
+    "fr": "Jus de tomate, pur jus, salé à 3 g/L",
+    "ru": "Сок томатный прямого отжима, с солью (3 г/л)",
+    "aliases": [
+      "jus de tomate, pur jus, sale a 3 g/l"
+    ]
+  },
+  {
+    "code": "2027",
+    "en": "Grapefruit juice, pure juice",
+    "fr": "Jus de pamplemousse (pomelo), pur jus",
+    "ru": "Сок грейпфрутовый прямого отжима",
+    "aliases": [
+      "jus de pamplemousse (pomelo), pur jus"
+    ]
+  },
+  {
+    "code": "2028",
+    "en": "Lemon juice, pure juice",
+    "fr": "Jus de citron, pur jus",
+    "ru": "Сок лимонный прямого отжима",
+    "aliases": [
+      "jus de citron, pur jus"
+    ]
+  },
+  {
+    "code": "2030",
+    "en": "Lime juice, fresh",
+    "fr": "Jus de citron vert, frais",
+    "ru": "Сок лайма свежий",
+    "aliases": [
+      "jus de citron vert, frais"
+    ]
+  },
+  {
+    "code": "2031",
+    "en": "Lime juice, pure juice",
+    "fr": "Jus de citron vert, pur jus",
+    "ru": "Сок лайма прямого отжима",
+    "aliases": [
+      "jus de citron vert, pur jus"
+    ]
+  },
+  {
+    "code": "2032",
+    "en": "Tomato juice, pure juice, 6 g salt/L",
+    "fr": "Jus de tomate, pur jus, salé à 6 g/L",
+    "ru": "Сок томатный прямого отжима, с солью (6 г/л)",
+    "aliases": [
+      "jus de tomate, pur jus, sale a 6 g/l"
+    ]
+  },
+  {
+    "code": "2033",
+    "en": "Multifruit juice, juice and fruit puree",
+    "fr": "Jus multifruit, à base de jus et purée de fruits",
+    "ru": "Сок мультифруктовый из фруктовых соков и пюре",
+    "aliases": [
+      "jus multifruit, a base de jus et puree de fruits"
+    ]
+  },
+  {
+    "code": "2034",
+    "en": "Mandarin or clementine juice, pure juice",
+    "fr": "Jus de clémentine ou mandarine, pur jus",
+    "ru": "Сок клементина или мандарина прямого отжима",
+    "aliases": [
+      "jus de clementine ou mandarine, pur jus"
+    ]
+  },
+  {
+    "code": "2035",
+    "en": "Multifruit juice, pure juice, standard",
+    "fr": "Jus multifruit, pur jus, standard",
+    "ru": "Сок мультифруктовый прямого отжима, обычный",
+    "aliases": [
+      "jus multifruit, pur jus, standard"
+    ]
+  },
+  {
+    "code": "2036",
+    "en": "Multifruit juice, grape base, standard",
+    "fr": "Jus multifruit, base raisin, standard",
+    "ru": "Сок мультифруктовый на виноградной основе, обычный",
+    "aliases": [
+      "jus multifruit, base raisin, standard"
+    ]
+  },
+  {
+    "code": "2038",
+    "en": "Multifruit juice, orange base, standard",
+    "fr": "Jus multifruit, base orange, standard",
+    "ru": "Сок мультифруктовый на апельсиновой основе, обычный",
+    "aliases": [
+      "jus multifruit, base orange, standard"
+    ]
+  },
+  {
+    "code": "2039",
+    "en": "Pomegranate juice, fresh",
+    "fr": "Jus de grenade, frais",
+    "ru": "Сок гранатовый свежий",
+    "aliases": [
+      "jus de grenade, frais"
+    ]
+  },
+  {
+    "code": "2040",
+    "en": "Acerola juice, fresh",
+    "fr": "Jus de cerise des Antilles ou d'acérola, frais",
+    "ru": "Сок ацеролы (барбадосской вишни), свежий",
+    "aliases": [
+      "jus de cerise des antilles ou d'acerola, frais"
+    ]
+  },
+  {
+    "code": "2043",
+    "en": "Apricot nectar",
+    "fr": "Nectar d'abricot",
+    "ru": "Нектар абрикосовый",
+    "aliases": [
+      "nectar d'abricot"
+    ]
+  },
+  {
+    "code": "2045",
+    "en": "Papaya nectar",
+    "fr": "Nectar de papaye",
+    "ru": "Нектар папайи",
+    "aliases": [
+      "nectar de papaye"
+    ]
+  },
+  {
+    "code": "2048",
+    "en": "Multifruit juice, apple base, standard",
+    "fr": "Jus multifruit, base pomme, standard",
+    "ru": "Сок мультифруктовый на яблочной основе, обычный",
+    "aliases": [
+      "jus multifruit, base pomme, standard"
+    ]
+  },
+  {
+    "code": "2050",
+    "en": "Multifruit juice, apple base, multivitamin",
+    "fr": "Jus multifruit, base pomme, multivitaminé",
+    "ru": "Сок мультифруктовый на яблочной основе, обогащённый витаминами",
+    "aliases": [
+      "jus multifruit, base pomme, multivitamine"
+    ]
+  },
+  {
+    "code": "2052",
+    "en": "Fruit and vegetable juice, pure juice",
+    "fr": "Jus de fruit(s) et de légume(s), pur jus",
+    "ru": "Сок фруктово-овощной прямого отжима",
+    "aliases": [
+      "jus de fruit(s) et de legume(s), pur jus"
+    ]
+  },
+  {
+    "code": "2053",
+    "en": "Tomato juice, pure juice (average)",
+    "fr": "Jus de tomate, pur jus (aliment moyen)",
+    "ru": "Сок томатный прямого отжима (усреднённые данные)",
+    "aliases": [
+      "jus de tomate, pur jus (aliment moyen)"
+    ]
+  },
+  {
+    "code": "2054",
+    "en": "Pear nectar",
+    "fr": "Nectar de poire",
+    "ru": "Нектар грушевый",
+    "aliases": [
+      "nectar de poire"
+    ]
+  },
+  {
+    "code": "2060",
+    "en": "Multifruit nectar, multivitamin",
+    "fr": "Nectar multifruit, multivitaminé",
+    "ru": "Нектар мультифруктовый, обогащённый витаминами",
+    "aliases": [
+      "nectar multifruit, multivitamine"
+    ]
+  },
+  {
+    "code": "2061",
+    "en": "Multifruit nectar, standard",
+    "fr": "Nectar multifruit, standard",
+    "ru": "Нектар мультифруктовый обычный",
+    "aliases": [
+      "nectar multifruit, standard"
+    ]
+  },
+  {
+    "code": "2062",
+    "en": "Multifruit nectar, orange base, multivitamin",
+    "fr": "Nectar multifruit, base orange, multivitaminé",
+    "ru": "Нектар мультифруктовый на апельсиновой основе, обогащённый витаминами",
+    "aliases": [
+      "nectar multifruit, base orange, multivitamine"
+    ]
+  },
+  {
+    "code": "2063",
+    "en": "Multifruit nectar, orange base, standard",
+    "fr": "Nectar multifruit, base orange, standard",
+    "ru": "Нектар мультифруктовый на апельсиновой основе, обычный",
+    "aliases": [
+      "nectar multifruit, base orange, standard"
+    ]
+  },
+  {
+    "code": "2064",
+    "en": "Fruit nectar, with sweetener(s), reduced sugar",
+    "fr": "Nectar, avec édulcorants, allégé en sucres",
+    "ru": "Нектар с подсластителями, с пониженным содержанием сахаров",
+    "aliases": [
+      "nectar, avec edulcorants, allege en sucres"
+    ]
+  },
+  {
+    "code": "2069",
+    "en": "Multifruit juice, from concentrate, standard",
+    "fr": "Jus multifruit, à base de concentré, standard",
+    "ru": "Сок мультифруктовый восстановленный, обычный",
+    "aliases": [
+      "jus multifruit, a base de concentre, standard"
+    ]
+  },
+  {
+    "code": "2070",
+    "en": "Orange juice, pure juice",
+    "fr": "Jus d'orange, pur jus",
+    "ru": "Сок апельсиновый прямого отжима",
+    "aliases": [
+      "jus d'orange, pur jus"
+    ]
+  },
+  {
+    "code": "2071",
+    "en": "Multifruit juice, from concentrate, multivitamin",
+    "fr": "Jus multifruit, à base de concentré, multivitaminé",
+    "ru": "Сок мультифруктовый восстановленный, обогащённый витаминами",
+    "aliases": [
+      "jus multifruit, a base de concentre, multivitamine"
+    ]
+  },
+  {
+    "code": "2072",
+    "en": "Fruit juice, pure juice (average)",
+    "fr": "Jus de fruits, pur jus (aliment moyen)",
+    "ru": "Сок фруктовый прямого отжима (усреднённые данные)",
+    "aliases": [
+      "jus de fruits, pur jus (aliment moyen)"
+    ]
+  },
+  {
+    "code": "2073",
+    "en": "Pineapple juice, pure juice",
+    "fr": "Jus d'ananas, pur jus",
+    "ru": "Сок ананасовый прямого отжима",
+    "aliases": [
+      "jus d'ananas, pur jus"
+    ]
+  },
+  {
+    "code": "2074",
+    "en": "Apple juice, pure juice",
+    "fr": "Jus de pomme, pur jus",
+    "ru": "Сок яблочный прямого отжима",
+    "aliases": [
+      "jus de pomme, pur jus"
+    ]
+  },
+  {
+    "code": "2075",
+    "en": "Vegetable juice, pure juice (average)",
+    "fr": "Jus de légumes, pur jus (aliment moyen)",
+    "ru": "Сок овощной прямого отжима (усреднённые данные)",
+    "aliases": [
+      "jus de legumes, pur jus (aliment moyen)"
+    ]
+  },
+  {
+    "code": "2076",
+    "en": "Apple nectar",
+    "fr": "Nectar de pomme",
+    "ru": "Нектар яблочный",
+    "aliases": [
+      "nectar de pomme"
+    ]
+  },
+  {
+    "code": "2077",
+    "en": "Fruit juice, from concentrate (average)",
+    "fr": "Jus de fruits, à base de concentré (aliment moyen)",
+    "ru": "Сок фруктовый восстановленный (усреднённые данные)",
+    "aliases": [
+      "jus de fruits, a base de concentre (aliment moyen)"
+    ]
+  },
+  {
+    "code": "2365",
+    "en": "Passion fruit nectar",
+    "fr": "Nectar de fruit de la passion ou maracuja",
+    "ru": "Нектар маракуйи",
+    "aliases": [
+      "nectar de fruit de la passion ou maracuja"
+    ]
+  },
+  {
+    "code": "2366",
+    "en": "Banana nectar",
+    "fr": "Nectar de banane",
+    "ru": "Нектар банановый",
+    "aliases": [
+      "nectar de banane"
+    ]
+  },
+  {
+    "code": "2367",
+    "en": "Guava nectar",
+    "fr": "Nectar de goyave",
+    "ru": "Нектар гуавы",
+    "aliases": [
+      "nectar de goyave"
+    ]
+  },
+  {
+    "code": "2370",
+    "en": "Mango nectar",
+    "fr": "Nectar de mangue",
+    "ru": "Нектар манго",
+    "aliases": [
+      "nectar de mangue"
+    ]
+  },
+  {
+    "code": "2371",
+    "en": "Peach nectar",
+    "fr": "Nectar de pêche",
+    "ru": "Нектар персиковый",
+    "aliases": [
+      "nectar de peche"
+    ]
+  },
+  {
+    "code": "2374",
+    "en": "Pineapple nectar",
+    "fr": "Nectar d'ananas",
+    "ru": "Нектар ананасовый",
+    "aliases": [
+      "nectar d'ananas"
+    ]
+  },
+  {
+    "code": "2375",
+    "en": "Orange nectar",
+    "fr": "Nectar d'orange",
+    "ru": "Нектар апельсиновый",
+    "aliases": [
+      "nectar d'orange"
+    ]
+  },
+  {
+    "code": "2377",
+    "en": "Blood orange juice, pure juice",
+    "fr": "Jus d'orange sanguine, pur jus",
+    "ru": "Сок красного апельсина прямого отжима",
+    "aliases": [
+      "jus d'orange sanguine, pur jus"
+    ]
+  },
+  {
+    "code": "2381",
+    "en": "Cranberry juice",
+    "fr": "Jus de canneberge ou cranberry",
+    "ru": "Сок клюквенный",
+    "aliases": [
+      "jus de canneberge ou cranberry"
+    ]
+  },
+  {
+    "code": "2500",
+    "en": "Smoothie, no precision on fruit content and other ingredients",
+    "fr": "Smoothie, sans précision sur la teneur en fruits et les ingrédients autres que fruits",
+    "ru": "Смузи без уточнения доли фруктов и состава прочих ингредиентов",
+    "aliases": [
+      "smoothie, sans precision sur la teneur en fruits et les ingredients autres que fruits"
+    ]
+  },
+  {
     "code": "5000",
     "en": "Beer, dark",
     "fr": "Bière brune",
