@@ -1126,3 +1126,77 @@ function wfLiftEnd(ev,cancel){
 document.addEventListener('pointerup',ev=>wfLiftEnd(ev,false),true);
 document.addEventListener('pointercancel',ev=>wfLiftEnd(ev,false),true);
 window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.set-card,.wf-plan-card')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+
+/* 30. Старт из карточки тренировки (Астамур 09.12.2026, его «да» на макет): наверху листа программы — тот же
+ *     виджет, что в идущей тренировке. До старта: ▶ на месте паузы, «0:00», ⋯ и «Начать» на месте «Завершить».
+ *     ▶ или «Начать» — тот же лист становится текущей тренировкой, без перехода и без въезда нового листа.
+ *     «Редактировать» — в ⋯ виджета (его слова 09.12). Отдельной «Начать тренировку» внизу нет.
+ *     Программа — шаблон, тренировка — копия на сегодня: вес, повторы и птички пишутся только в тренировку. */
+const WF_DOTS='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
+let wfFromCard=false;
+function wfCardBar(t){
+ const id=esc(t.id),more=`<button type="button" class="workout-more" data-action="wf-card-more" data-id="${id}" aria-label="Ещё действия с тренировкой">${WF_DOTS}</button>`;
+ if(state.active)return `<section class="workout-overview wf-card-bar is-busy"><div class="current-bar row between"><div class="wf-card-busy"><small>Идёт тренировка</small><b>${esc(state.active.title||'Тренировка')}</b></div>${more}<button type="button" class="button primary wf-card-go" data-action="resume">Открыть</button></div></section>`;
+ return `<section class="workout-overview wf-card-bar"><div class="current-bar row between"><div><div class="active-timer"><button type="button" class="pause-toggle" data-action="wf-card-start" data-id="${id}" aria-label="Начать тренировку">${icon('play')}</button><div class="clock" role="timer">0:00</div></div></div>${more}<button type="button" class="button primary wf-card-go" data-action="wf-card-start" data-id="${id}">Начать</button></div></section>`;
+}
+function wfCardWrap(html,id){
+ const t=templates().find(x=>x.id===id);if(!t||t.recommended||wfTplEditing(id))return html;
+ const root=document.createElement('div');root.innerHTML=html;
+ const start=root.querySelector('.card-start [data-action="start"]');if(!start)return html;
+ start.remove();
+ root.querySelectorAll('[data-action="edit-template"]').forEach(b=>{b.hidden=true;b.classList.add('wf-card-edit-src');});
+ root.insertAdjacentHTML('afterbegin',wfCardBar(t));
+ return root.innerHTML;
+}
+{const a=renderTemplateCard;renderTemplateCard=function(id){return wfCardWrap(a(id),id);};}
+{const a=renderSection;renderSection=function(id){return wfCardWrap(a(id),id);};}
+// В идущей тренировке под виджетом — значок и название, как в карточке программы: лист тот же.
+{const a=renderActive;renderActive=function(){
+ const html=a();const w=state.active;if(!w)return html;
+ const root=document.createElement('div');root.innerHTML=html;const ov=root.querySelector('.active-workout > .workout-overview');
+ if(ov&&!root.querySelector('.wf-active-heading'))ov.insertAdjacentHTML('afterend',`<div class="training-heading wf-detail-heading wf-active-heading"><span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span><h1 class="view-title">${esc(w.title||'Тренировка')}</h1></div>`);
+ return root.innerHTML;};}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wf-card-start"],[data-action="wf-card-more"],[data-action="wf-card-edit"]');if(!b)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(b.dataset.action==='wf-card-more'){openSheet('Тренировка',`<div class="sheet-actions"><button type="button" class="button" data-action="wf-card-edit" data-id="${esc(b.dataset.id)}">${icon('pencil-simple')} Редактировать</button></div>`);return;}
+ if(b.dataset.action==='wf-card-edit'){closeSheet();document.querySelector(`#panel-root .wf-card-edit-src[data-id="${CSS.escape(b.dataset.id)}"]`)?.click();return;}
+ if(state.active){goto('active');return;}
+ // Тот же лист: новый лист не въезжает снизу, содержимое под виджетом проявляется.
+ const root=document.getElementById('panel-root');if(root)root.dataset.panelKey='active:active';
+ wfFromCard=true;try{startWorkout(b.dataset.id);}finally{wfFromCard=false;}
+ if(state.active&&!state.active.templateId){state.active.templateId=b.dataset.id;persist();}
+ const s=document.querySelector('#panel-root .panel-screen');if(s){s.classList.add('wf-from-card');setTimeout(()=>s.classList.remove('wf-from-card'),600);}
+},true);
+
+/* 31. Главная: долгое нажатие на тренировку — перестановка (Астамур 09.12.2026), вместо меню «Начать» (18.11).
+ *     Порядок хранится в state.homeOrder (документ prefs); новые тренировки — в конце. */
+function wfHomeItems(root){return [...root.querySelectorAll('.home-favorite[data-id]')].map(r=>r.closest('.home-swipe')||r);}
+{const a=renderDiary;renderDiary=function(){
+ const order=state.homeOrder;const html=a();if(!Array.isArray(order)||!order.length)return html;
+ const root=document.createElement('div');root.innerHTML=html;const items=wfHomeItems(root);const parent=items[0]?.parentElement;
+ if(!parent||items.some(i=>i.parentElement!==parent))return html;
+ const rank=id=>{const k=order.indexOf(id);return k<0?1e6:k;};
+ const anchor=items.at(-1).nextSibling;
+ items.map((el,k)=>({el,k,r:rank(el.dataset.id||el.querySelector('[data-id]')?.dataset.id)})).sort((x,y)=>x.r-y.r||x.k-y.k).forEach(({el})=>parent.insertBefore(el,anchor));
+ return root.innerHTML;};}
+document.addEventListener('pointerdown',ev=>{
+ if(ev.button>0||wfLift)return;
+ const row=ev.target.closest?.('#page .home-favorite[data-id]');if(!row)return;
+ const card=row.closest('.home-swipe')||row,list=card.parentElement;if(!list)return;
+ const g={kind:'home',el:row,card,list,x:ev.clientX,y:ev.clientY,lastY:ev.clientY,pid:ev.pointerId,on:false};
+ if(wfLiftCards(g).length<2)return;
+ g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;g.sc=document.scrollingElement;card.classList.add('wf-lifting');
+  try{row.setPointerCapture?.(g.pid);}catch{}try{navigator.vibrate?.(12)}catch{}},WF_LIFT_MS);
+ wfLift=g;
+},true);
+{const a=wfLiftCards;wfLiftCards=function(g){return g.kind==='home'?wfHomeItems(g.list).filter(c=>c.parentElement===g.list):a(g);};}
+{const a=wfLiftEnd;wfLiftEnd=function(ev,cancel){
+ const g=wfLift;if(!g||g.kind!=='home')return a(ev,cancel);
+ if(ev&&ev.pointerId!==g.pid)return;wfLift=null;clearTimeout(g.timer);if(!g.on)return;
+ wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';
+ const ids=wfLiftCards(g).map(c=>c.dataset.id||c.querySelector('[data-id]')?.dataset.id);
+ if(!cancel){const rest=(state.homeOrder||[]).filter(x=>!ids.includes(x));state.homeOrder=[...ids,...rest];persist();}
+ const y=window.scrollY;render();window.scrollTo(0,y);
+};}
+window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.home-favorite')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
