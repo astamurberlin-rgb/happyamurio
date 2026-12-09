@@ -176,6 +176,15 @@
     ]
   },
   {
+    "code": "9121",
+    "en": "Rice, mix of species (white, wholegrain, wild, red, etc.), raw",
+    "fr": "Riz, mélange de variétés (blanc, complet, rouge, sauvage, etc.), cru",
+    "ru": "Рис, смесь видов (белый, бурый, красный, дикий и другие), сырой",
+    "aliases": [
+      "riz, melange de varietes (blanc, complet, rouge, sauvage, etc.), cru"
+    ]
+  },
+  {
     "code": "9124",
     "en": "Rice, Thai, cooked, no added salt",
     "fr": "Riz thaï, cuit, sans sel ajouté",
@@ -388,6 +397,24 @@
     ]
   },
   {
+    "code": "9685",
+    "en": "Couscous grain, wholewheat, cooked, no added salt",
+    "fr": "Semoule ou graine de couscous complète, cuite, sans sel ajouté",
+    "ru": "Цельнозерновая манная крупа или цельнозерновой кускус, в готовом виде, без добавления соли",
+    "aliases": [
+      "semoule ou graine de couscous complete, cuite, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "9686",
+    "en": "Couscous grain, semi-wholewheat, cooked, no added salt",
+    "fr": "Semoule ou graine de couscous semi-complète, cuite, sans sel ajouté",
+    "ru": "Манная крупа или кускус из частично очищенного зерна, в готовом виде, без добавления соли",
+    "aliases": [
+      "semoule ou graine de couscous semi-complete, cuite, sans sel ajoute"
+    ]
+  },
+  {
     "code": "9690",
     "en": "Wheat, bulgur, raw",
     "fr": "Boulgour de blé, cru",
@@ -481,6 +508,16 @@
     ]
   },
   {
+    "code": "9863",
+    "en": "Asian noodles, dry, with wheat and egg, plain, raw",
+    "fr": "Pâtes ou nouilles asiatiques sèches, au blé et aux oeufs, nature, crues",
+    "ru": "Азиатские сухие макаронные изделия или лапша из пшеницы с яйцом, без вкусовых добавок, сырые",
+    "aliases": [
+      "pates ou nouilles asiatiques seches, au ble et aux oeufs, nature, crues",
+      "сырой"
+    ]
+  },
+  {
     "code": "9870",
     "en": "Pasta, dry, wholewheat, raw",
     "fr": "Pâtes sèches, au blé complet, crues",
@@ -509,6 +546,39 @@
     "aliases": [
       "pates seches, sans gluten, crues",
       "сырой"
+    ]
+  },
+  {
+    "code": "9875",
+    "en": "Pasta, dry, gluten-free (from rice and corn), cooked, no added salt",
+    "fr": "Pâtes sèches, sans gluten (à base de riz et maïs), cuites, sans sel ajouté",
+    "ru": "Макаронные изделия сухие, без глютена (из риса и кукурузы), приготовленные, без добавления соли",
+    "aliases": [
+      "pates seches, sans gluten (a base de riz et mais), cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9876",
+    "en": "Pasta, dry, gluten-free (from red lentils), cooked, no added salt",
+    "fr": "Pâtes sèches, sans gluten (à base de lentilles corail), cuites, sans sel ajouté",
+    "ru": "Макаронные изделия сухие, без глютена (из красной колотой чечевицы), приготовленные, без добавления соли",
+    "aliases": [
+      "pates seches, sans gluten (a base de lentilles corail), cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9877",
+    "en": "Pasta, dry, semi-wholewheat, cooked, no added salt",
+    "fr": "Pâtes sèches, semi-complètes, cuites, sans sel ajouté",
+    "ru": "Макаронные изделия сухие, из частично очищенного зерна, приготовленные, без добавления соли",
+    "aliases": [
+      "pates seches, semi-completes, cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -3437,6 +3507,17 @@
     ]
   },
   {
+    "code": "20510",
+    "en": "Lentil, seasoned, canned, drained",
+    "fr": "Lentille, cuisinée, appertisée, égouttée",
+    "ru": "Чечевица, приготовленная, консервированная, без заливки",
+    "aliases": [
+      "lentille, cuisinee, appertisee, egouttee",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "20511",
     "en": "Haricot bean, canned, drained",
     "fr": "Haricot blanc, appertisé, égoutté",
@@ -3523,6 +3604,16 @@
     ]
   },
   {
+    "code": "20529",
+    "en": "Lima bean, raw",
+    "fr": "Haricot de Lima ou pois savon ou pois du Cap ou pois souche, cru",
+    "ru": "Фасоль лимская, сырая",
+    "aliases": [
+      "haricot de lima ou pois savon ou pois du cap ou pois souche, cru",
+      "сырой"
+    ]
+  },
+  {
     "code": "20530",
     "en": "Beans, mung, mature, seeds, dried",
     "fr": "Haricot mungo, sec",
@@ -3548,6 +3639,16 @@
     "ru": "Нут, консервированный, без заливки",
     "aliases": [
       "pois chiche, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "20534",
+    "en": "Lupin, seed, dried",
+    "fr": "Lupin, graine, sec",
+    "ru": "Люпин, семена, сушёные",
+    "aliases": [
+      "lupin, graine, sec",
+      "сушёный"
     ]
   },
   {
@@ -4039,6 +4140,15 @@
     "aliases": [
       "frik (ble dur immature concasse), cuit, sans sel ajoute",
       "варёный"
+    ]
+  },
+  {
+    "code": "54035",
+    "en": "Gari, cassava flour, dried, fermented",
+    "fr": "Gari, semoule de manioc fermentée et séchée",
+    "ru": "Гари, крупа из ферментированного и высушенного маниока",
+    "aliases": [
+      "gari, semoule de manioc fermentee et sechee"
     ]
   },
   {
