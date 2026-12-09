@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 const here=path.dirname(fileURLToPath(import.meta.url));
 const root=process.env.DAY_QA_ROOT || path.resolve(here,'../..');
 const read=name=>fs.readFileSync(path.join(root,name),'utf8');
-const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes'), deleting=process.argv.includes('--delete'), helping=process.argv.includes('--help'), homing=process.argv.includes('--home');
-const sequential=homing||helping||deleting||editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
-const setName=homing?'home':helping?'help':deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
+const editing=process.argv.includes('--edit'), otherDays=process.argv.includes('--days'), tagSet=process.argv.includes('--tags'), timed=process.argv.includes('--time'), notes=process.argv.includes('--notes'), deleting=process.argv.includes('--delete'), helping=process.argv.includes('--help'), homing=process.argv.includes('--home'), listing=process.argv.includes('--taglist'), scaling=process.argv.includes('--scales'), setting=process.argv.includes('--settings'), summary=process.argv.includes('--summary'), counting=process.argv.includes('--counters'), apps=process.argv.includes('--apps'), intro=process.argv.includes('--intro'), clock=process.argv.includes('--clock'), offt=process.argv.includes('--offtopic'), wipe=process.argv.includes('--wipe'), books=process.argv.includes('--books'), gone=process.argv.includes('--gone'), greet=process.argv.includes('--greet'), dayask=process.argv.includes('--dayask'), forms=process.argv.includes('--forms'), fixing=process.argv.includes('--fix'), appinfo=process.argv.includes('--appinfo'), small=process.argv.includes('--small'), own=process.argv.includes('--own');
+const sequential=own||small||appinfo||fixing||forms||dayask||greet||gone||books||wipe||offt||clock||intro||apps||counting||summary||setting||scaling||listing||homing||helping||deleting||editing||otherDays||tagSet||timed||notes||process.argv.includes('--user50');
+const setName=own?'own':small?'small':appinfo?'appinfo':fixing?'fix':forms?'forms':dayask?'dayask':greet?'greet':gone?'gone':books?'books':wipe?'wipe':offt?'offtopic':clock?'clock':intro?'intro':apps?'apps':counting?'counters':summary?'summary':setting?'settings':scaling?'scales':listing?'taglist':homing?'home':helping?'help':deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
 const html=read('index.html');
@@ -80,7 +80,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   const js=s=>vm.runInContext(s,c);
   for(const script of ['shared/happy-store.js','selfcare-core.js','day-docs.js'])js(read(script));
   const data=read('day-data.js');js(data.slice(data.indexOf('var DayData=(()=>{')));
-  js(html.slice(html.indexOf('var MIN_OBS='),html.indexOf('var DB_DEFAULTS=')));
+  js(html.slice(html.indexOf('var MIN_OBS='),html.indexOf('var PALETTE=')));
   for(const name of ['isoOf','todayISO','sec','scalesOf','day','nowHM','ruDate','jCap','jWord','tapTotal','pctOf','cntVal','screenTotal','durRu','cntSet','cntLogOf','cntPut'])js(fromHtml(name));
   js("var CFG={weight:null,kcal:null,prot:null},curDate=todayISO(),MEAL_SECS=['am','pm','dn']; const defaults=JSON.parse(JSON.stringify(DB)); DayData.load(defaults); HappyCare.init(DB,todayISO()); function saveNow(){return DayData.save(DB,CFG)};");
   const wake=c.DB.sections.find(s=>s.k==='wake'),now=c.DB.selfCare.checkinSection;
@@ -106,6 +106,37 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       const sect=c.DB.sections.find(s=>s.k===key);
       for(const name of names){if(!c.DB.tags.includes(name))c.DB.tags.push(name);if(!sect.tags.includes(name))sect.tags.push(name);}
     }
+  }
+  // Вымышленные люди со своими тегами и счётчиками, только для набора --taglist (Астамур, 03.12.2026).
+  const persona={
+    vera:{tags:{wake:['Полить цветы','Покормить кота','Таблетка от давления','Зарядка'],eve:['Полить цветы','Звонок дочери']},times:{wake:[0,600],am:[600,720],pm:[720,780],dn:[780,800],eve:[800,1440]},taps:[{k:'drops',t:'Капли в глаза',step:1}]},
+    lyova:{tags:{wake:['Кофе','Душ','Холодный душ','Без телефона']},counters:[{k:'read',t:'Чтение',max:4}]},
+    // Свои блокноты дневника (05.12.2026), набор --books.
+    books:{tags:{},books:[{id:'personal',name:'Личный дневник'},{id:'dreams',name:'Сны'},{id:'thanks',name:'Благодарности'},{id:'work',name:'Работа'}]},
+    nina:{tags:{wake:['Вода','Стакан воды','Медитация','Витамин D']},taps:[{k:'water',t:'Вода',step:1}]}
+  }[profile];
+  if(persona){
+    for(const [key,names] of Object.entries(persona.tags)){
+      const sect=c.DB.sections.find(s=>s.k===key);sect.tags=[...names];
+      for(const name of names)if(!c.DB.tags.includes(name))c.DB.tags.push(name);
+    }
+    for(const [key,[a,b]] of Object.entries(persona.times||{})){const sect=c.DB.sections.find(s=>s.k===key);sect.a=a;sect.b=b;}
+    c.DB.taps.push(...(persona.taps||[]));c.DB.counters.push(...(persona.counters||[]));
+    if(persona.books){c.DB.selfCare.books=persona.books.map(b=>({...b}));c.DB.selfCare.lastDiaryBook='personal';}
+  }
+  // Вымышленный человек без единого названия по умолчанию (Астамур, 08.12.2026), набор --own.
+  if(profile==='flora'){
+    c.DB.metrics=[{k:'u101',t:'Боль в спине',built:false,c:'#FFB4A2',lo:0,hi:10},
+      {k:'u102',t:'Орхидеи',built:false,c:'#7CE3C9',w:['вянут','держатся','растут','цветут']},
+      {k:'u103',t:'Спокойствие',built:false,c:'#8FD0FF',w:['буря','рябь','штиль']},
+      {k:'u104',t:'Силы',built:false,c:'#FFD166',w:['нет','мало','средне','много']}];
+    c.DB.sections=[{k:'wake',t:'Рассвет',h:'',w:'на рассвете',scales:['u101','u103','u104'],tags:['Йога для спины','Магний']},
+      {k:'s201',t:'Сад',h:'',w:'в саду',scales:['u102','u101'],tags:['Полив','Подкормка','Пересадка']},
+      {k:'eve',t:'Ночь',h:'',w:'ночью',scales:['u103','u104'],tags:['Магний']}];
+    c.DB.tags=['Йога для спины','Магний','Полив','Подкормка','Пересадка'];
+    c.DB.selfCare.checkinSection.scales=['u101','u103'];c.DB.selfCare.checkinSection.tags=[];
+    c.DB.taps=[{k:'t301',t:'Леденцы',step:1},{k:'t302',t:'Чашка матча',step:1}];
+    c.DB.counters=[{k:'c401',t:'Рисование',max:4},{k:'c402',t:'Вышивка',max:4}];
   }
   js('saveNow()');
   for(const script of ['words','parser','tags','quantity','marks','text','chat'])js(read('day-bot/'+script+'.js'));
@@ -145,6 +176,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       offset=index*60000;
       const setup=line.startsWith('= '), input=setup?line.slice(2):line;
       if(input==='~'){dom.querySelector('.dc-clear').onclick();continue;}
+      // «= !Кнопка» — нажать кнопку в подготовке (набор --scales: сначала создать шкалу).
+      if(setup&&input.startsWith('!')){await press(input.slice(1));continue;}
       // «= @am» — чат открыт из раздела am сегодня, «= @am вчера» — за вчера, «= @сейчас» — из «Сейчас», «= @-» — с главной.
       if(input.startsWith('@')){
         const [key,when]=input.slice(1).split(' ');
@@ -153,16 +186,19 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
         c.DayScaleChat.from(key==='-'?null:{date:iso,key:key==='сейчас'?null:key});
         continue;
       }
-      if(!deleting)dom.querySelector('.dc-clear').onclick();
+      if(!deleting&&!listing)dom.querySelector('.dc-clear').onclick();
       const before=persisted(), snapshot=JSON.stringify(docs);
       const shown=grab().length;
       await respond(input);
-      const first={reply:deleting||helping?grab().slice(shown):grab().slice(1),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
+      const first={reply:grab().slice(shown),saved:persisted(),wrote:snapshot!==JSON.stringify(docs)};
       if(setup)continue;
       id++;
       const result={...changes(before,first),wrote:first.wrote};
-      const options=homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=homing?[1,2]:helping?[10,21]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
+      // Шкала, которой нет в разделе (Астамур, 03.12.2026): «Добавить в раздел».
+      const create=name=>['Да, шкалу с делениями','Оставить «'+name+'»','0–5','Оставить цифры','Только в «Утро»'];
+      // Поменять настройки, шаг 1 (Астамур, 04.12.2026).
+      const options=own?{5:'Рассвет',8:'Да',11:'Рассвет',12:'Рассвет'}:small?{1:'В дневник',2:'Не надо'}:appinfo?{}:fixing?{9:'собран',10:'рассеян'}:forms?{}:dayask?{13:'Подъём',14:'Подъём'}:greet?{1:'бодро',5:'нет сил'}:gone?{1:'Убрать с экрана',3:'Убрать с экрана',7:'Удалить с историей',8:'Не надо',10:'Утро',13:'Удалить с историей',14:['Сонливость','Убрать с экрана'],15:['Сонливость','Утро'],20:'Сонливость'}:books?{9:'Завести «Путешествия»'}:wipe?{1:'Удалить всё',2:'Удалить всё',3:'Удалить всё',4:'Удалить всё',5:'Удалить всё',6:'Удалить',7:'Удалить',8:'Удалить',10:'Не надо'}:offt?{}:clock?{10:'Работа 09:00–17:00'}:intro?{1:'хорошо',2:'плохо',3:'бодро',4:'нейтрально',5:'Умывание',6:['Другой раздел','Вечер','Тренировка'],7:'Энергия',8:'Теги',9:'В дневник',10:'Энергия',15:'средне',16:'отлично'}:apps?{8:'В заметку дня'}:counting?{1:'Создать «Медитация»',2:'Создать «Чтение»',3:'Создать «Чтение»',5:'Создать «Чтение»',8:'>перерывы',9:'Создать «Сигареты»',14:'>до 13',15:'>с 9',17:'>с 9'}:summary?{12:'Сонливость'}:setting?{4:['>бодрость'],5:'Не надо',7:'Убрать из «Утро»',8:'Удалить отметку',18:'Энергия',19:['бодро','>норм'],20:'Вернуть'}:scaling?{1:'Добавить в «Утро»',3:'Добавить в «Утро»',11:'Добавить в «Утро»',13:create('Головная боль'),14:create('Тошнота'),15:['Да, шкалу с делениями','>мигрень','>от середины','>оставь цифры','Только в «Утро»'],16:['Да, шкалу с делениями','Оставить «Слабость»','1–5','>не чувствую, немного, средне, сильно, очень сильно','Только в «Обед»'],17:'В заметку дня',18:'Не надо',20:['Да, просто отметку','Оставить «Медитация»'],26:['>ну не знаю','>шкалой','Оставить «Тяжесть»','>с единицы до десяти','>цифры','>везде'],37:['Да, шкалу с делениями','Оставить «Сон»','0–5','Оставить цифры'],38:['Да, шкалу с делениями','Оставить «Сон»']}:listing?{44:'Полить цветы',45:'Другой раздел'}:homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'Создать «Медитация»',12:'Создать «Чтение»'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',35:'Да'};
+      const undone=own?[1,2,3,4,5,6,7,8,9,11,12,13,15,18,19]:small?[1,9,10,11,12]:appinfo?[12]:fixing?[1,2,3,4,5,6,7,8,9,10,11,12,13,14]:forms?[2,3,4,5,6,7,8,9,10,11,12,13]:dayask?[]:greet?[1]:gone?[1,3,5,7,10,13,14,15,20,24]:books?[1,9,10,13,14]:wipe?[1,2,3,4,5,6,7,8]:offt?[]:clock?[1,2,3,4,5,6,7,8,10,11]:intro?[1,2,3,4,5,6]:apps?[8,13,14]:counting?[1,2,3,4,5,6,7,8,9,10,13,14,15,16,17,18]:summary?[]:setting?[1,2,3,4,6,7,8,9,13,14,15,16,17,18,19,20]:scaling?[1,6,7,12,14,16,17,19,20,22]:listing?[]:homing?[1,2]:helping?[10,21]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
       // Ответ текстом на вопрос бота: «Хочу записать в дневник» → следующее сообщение.
       const typed=notes?{13:'Сходил в бассейн'}:{};
       if(typed[id]){
@@ -171,8 +207,13 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       }
       const choice=options[id];
       if(choice){
-        await press(choice);
+        // Несколько шагов подряд; «>текст» — ответ текстом.
+        const pressedAt=grab().length;
+        for(const step of [].concat(choice)){if(step.startsWith('>'))await respond(step.slice(1));else await press(step);}
         result.then=changes(first.saved,{reply:grab().at(-1),saved:persisted()});
+        // «Что ещё отметим?» (Астамур, 07.12.2026): вопрос идёт следом за ответом о записи — показываем оба.
+        const after=grab().slice(pressedAt),last=after.at(-1);
+        if(after.length>1&&/Что ещё отметим\?|^Ещё\?$/u.test(last?.text||'')){result.then.reply=after.at(-2);result.then.more=last;}
       }
       if(undone.includes(id)){
         await press('Отменить');
@@ -209,14 +250,20 @@ try{
     const phrases=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n').filter(line=>!line.startsWith('= '));
     const lines=fs.readFileSync(path.join(here,setName+'.txt'),'utf8').trimEnd().split('\n');
     let ids=[];
-    if(deleting||helping){
+    if(listing){
+      // «= #vera» — новый вымышленный человек: свой аккаунт и свой чат до следующего «= #…».
+      let block=null,who=null;
+      const flush=async()=>{if(block)ids.push(...await trial([setName+ids.length,null,who],block,ids.length));};
+      for(const line of lines){if(line.startsWith('= #')){await flush();who=line.slice(3);block=[];}else block.push(line);}
+      await flush();
+    }else if(own||small||appinfo||fixing||forms||dayask||greet||gone||books||wipe||offt||clock||intro||apps||counting||summary||setting||scaling||deleting||helping){
       // Каждый блок «= …» + фраза — свой чистый аккаунт и свой чат.
       let block=[];
-      for(const line of lines){block.push(line);if(!line.startsWith('= ')){ids.push(...await trial([setName+ids.length,null,'base'],block,ids.length));block=[];}}
+      for(const line of lines){block.push(line);if(!line.startsWith('= ')){ids.push(...await trial([setName+ids.length,null,books?'books':own?'flora':'base'],block,ids.length));block=[];}}
     }else ids=await trial([setName,null,tagSet?'amurio':'base'],lines);
     if(process.env.DAY_BOT_DUMP)fs.writeFileSync(process.env.DAY_BOT_DUMP,JSON.stringify(globalThis.dump,null,1));
     else assert.deepEqual(ids.map(String),Object.keys(expected[setName]));
-    console.log(`${homing?'Раздел, из которого открыт чат':helping?'Помощь при «плохо»':deleting?'Удалить и перенести':editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
+    console.log(`${own?'Свои названия':small?'Мелочи':appinfo?'Функции Day вне бота':fixing?'Поправки и перенос':forms?'Формы подписей':dayask?'Вопрос о дне':greet?'Приветствие':gone?'Удалить шкалу совсем':books?'Свой блокнот':wipe?'Удалить всё за день':offt?'Не по теме':clock?'Время занятия':intro?'Вводные фразы':apps?'Это в Meal / Sport':counting?'Новый счётчик':summary?'Сводка за период':setting?'Поменять настройки':scaling?'Шкалы нет в разделе':listing?'Теги списком, вымышленные люди':homing?'Раздел, из которого открыт чат':helping?'Помощь при «плохо»':deleting?'Удалить и перенести':editing?'Поправки записей':otherDays?'Другой день':tagSet?'Теги':timed?'Счётчики и время':notes?'Дневник и заметки':'Фразы Астамура'}: ${ids.length} из ${phrases.length}`);
   }else{
     assert.deepEqual(cases.map(([id])=>id),Object.keys(expected.isolated));
     let original=0,dictation=0;

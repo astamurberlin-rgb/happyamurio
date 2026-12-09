@@ -71,6 +71,14 @@ const DaySpeech=(()=>{
     if(namedMetrics.length===1){
       const metric=namedMetrics[0], rest=without(without(text,namesOf(metric)),w.fillers);
       const options=choices(metric);
+      // Шкала с цифрами без подписей: «на семь», «на 7» — это само деление (08.12.2026).
+      if (Number.isInteger(metric.lo)) {
+        const said = without(rest,['на']);
+        const word = (w.quantity?.numbers || []).findIndex(forms => forms.includes(said));
+        const n = /^\d+$/u.test(said) ? Number(said) : word >= 0 ? word : null;
+        const hit = n === null ? null : options.find(o => o.value === n && o.label === String(n));
+        if (hit) return active.includes(metric) ? {options:[hit]} : {missing:metric.t,missingKey:metric.k};
+      }
       const position = ordinal(rest,w);
       if (position !== null && (!Number.isInteger(metric.lo) || has(text,'на'))) {
         if (!active.includes(metric)) return {missing:metric.t,missingKey:metric.k};
@@ -108,7 +116,7 @@ const DaySpeech=(()=>{
     if(matches.length)return {options:matches};
     if(!namedMetrics.length){
       const available=metrics.filter(m=>!active.includes(m)).flatMap(m=>choices(m))
-        .filter(o=>clean(o.label)===without(text,w.fillers));
+        .filter(o=>[o.label,...(w.labels[o.label]||[])].some(l=>clean(l)===without(text,w.fillers)));
       if(new Set(available.map(o=>o.metric.k)).size===1){
         const metric=available[0].metric;
         return {missing:metric.t,missingKey:metric.k};
@@ -120,7 +128,7 @@ const DaySpeech=(()=>{
       const named=without(text,[definition?.t,...(w.metrics[rule.metric]||[])]);
       if (rule.parts ? !matchesParts(text,rule.parts) : !rule.pattern.test(definition && namedMetrics.includes(definition) ? named : text)) continue;
       const metric=active.find(m=>m.k===rule.metric);
-      if(!metric)return {missing:metrics.find(m=>m.k===rule.metric)?.t||({energy:'Энергия',anx:'Тревожность'})[rule.metric],missingKey:rule.metric};
+      if(!metric)return {missing:metrics.find(m=>m.k===rule.metric)?.t||w.scaleNames[rule.metric],missingKey:rule.metric};
       const all=choices(metric);
       const exact=all.filter(o=>o.label===rule.label);
       return {options:exact.length?exact:all,confirm:rule.confirm,needsValue:exact.length!==1,suggested:rule.suggested};
@@ -160,9 +168,13 @@ const DaySpeech=(()=>{
       if (keys.size === 1 && (global.pastDuration || !section?.scales?.includes(key))) {
         const eligible = [...sections,...(yesterday ? [] : [current])]
           .filter(s=>s.scales?.includes(key));
+        // Чат открыт из раздела, а шкалы в нём нет: показать, где она есть, и предложить добавить сюда (03.12.2026).
+        if (home && section === home && !home.scales?.includes(key)) {
+          return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,metricKey:key,missingHere:home};
+        }
         if (eligible.length === 1) section = eligible[0];
         if (eligible.length > 1) {
-          return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,shortSectionQuestion:true};
+          return {needsSection:true,sectionChoices:eligible,metricName:global.options[0].metric.t,metricKey:key,shortSectionQuestion:true};
         }
       }
     }
@@ -174,7 +186,8 @@ const DaySpeech=(()=>{
     }
     const read=text=>interpret(text,section,metrics,w);
     const joined=read(parts.join(' '));
-    let intents=joined?[joined]:parts.map(read);
+    // Кусок фразы при «шкалы нет в разделе» — чтобы после «Добавить» прочитать его ещё раз (03.12.2026).
+    let intents=joined?[joined.missing?{...joined,phrase:parts.join(' ')}:joined]:parts.map(p=>{const i=read(p);return i?.missing?{...i,phrase:p}:i;});
     if(intents.some(i=>!i))return {};
     if(correction.length===2){
       const rest = without(clean(correction[1]),w.introductions);
@@ -279,7 +292,82 @@ const DaySpeech=(()=>{
     // Только «вчера» и «сегодня» разбирает прежний путь.
     return found.every(f => f.plain) ? [] : found.sort((a, b) => a.start - b.start);
   }
-  return {periods,parse,clean,dateHints,target,without,has,choices,repairDictation,days};
+
+  /* Свои названия человека — один узнаватель для шкал, подписей, тегов и счётчиков (Астамур, 08.12.2026).
+     Слова сравниваются без окончаний, по общему началу и с одной неверной буквой у длинных слов.
+     Возвращает фразу, где узнанное заменено точным названием, или null. Сам ничего не записывает. */
+  function sameWord(a, b, o) {
+    if (a === b) return true;
+    const stem = x => { let s = x.replace(o.endings, ''); s = s.replace(/[аеиоуыьюя]+$/u, ''); return s.length >= o.stem ? s : x; };
+    if (Math.min(a.length, b.length) >= o.stem && stem(a) === stem(b)) return true;
+    let n = 0; while (n < a.length && a[n] === b[n]) n++;
+    if (Math.min(a.length, b.length) >= o.prefix && n >= o.prefix && n >= Math.max(a.length, b.length) - 2) return true;
+    if (Math.min(a.length, b.length) < o.typo || Math.abs(a.length - b.length) > 1) return false;
+    // Одна буква: замена, пропуск или лишняя.
+    let i = 0, j = 0, miss = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++miss > 1) return false;
+      if (a.length > b.length) i++; else if (a.length < b.length) j++; else { i++; j++; }
+    }
+    return miss + (a.length - i) + (b.length - j) <= 1;
+  }
+  function ownNames(raw, profile, w) {
+    const o = w.own, words = clean(raw).split(' ').filter(Boolean);
+    if (!words.length) return null;
+    const numbers = new Set((w.quantity?.numbers || []).flat().concat(w.quantity?.tens || []));
+    const glue = new Set([...o.glue, ...w.fillers, ...w.introductions.flatMap(x => x.split(' ')), ...(profile.sections || []).flatMap(x => clean(x).split(' '))]);
+    const isValue = x => /^\d+$/u.test(x) || numbers.has(x);
+    const items = [];
+    const add = (kind, name, extra = {}) => {
+      const parts = clean(name).split(' ').filter(x => x && !o.skip.includes(x));
+      if (parts.length && !parts.every(isValue)) items.push({kind, name, parts, ...extra});
+    };
+    for (const m of profile.scales || []) { add('scale', m.t, {key:m.k}); for (const l of m.w || []) if (l) add('label', l, {key:m.k}); }
+    for (const t of new Set(profile.tags || [])) add('tag', t);
+    for (const c of profile.taps || []) add('tap', c.t);
+    for (const c of profile.times || []) add('time', c.t);
+    for (const item of items) {
+      const used = [];
+      item.exact = true;
+      for (const part of item.parts) {
+        const at = words.findIndex((x, i) => !used.includes(i) && sameWord(x, part, o));
+        if (at < 0) continue;
+        if (words[at] !== part) item.exact = false;
+        used.push(at);
+      }
+      item.at = used; item.full = used.length === item.parts.length;
+    }
+    const taken = new Set(), chosen = [];
+    const free = item => item.at.every(i => !taken.has(i));
+    const take = item => { item.at.forEach(i => taken.add(i)); chosen.push(item); };
+    // Полное название раньше части, длинное раньше короткого, точное раньше похожего.
+    const full = items.filter(x => x.full).sort((a, b) => b.parts.length - a.parts.length || b.exact - a.exact);
+    for (const item of full) {
+      if (!free(item)) continue;
+      // Одно и то же слово подходит двум разным названиям одинаково — не угадываем.
+      const rivals = full.filter(x => x !== item && x.name !== item.name && x.kind !== 'label' && item.kind !== 'label' && x.parts.length === item.parts.length && x.exact === item.exact && x.at.join() === item.at.join());
+      if (rivals.length) return null;
+      take(item);
+    }
+    let confirm = null;
+    if (!chosen.some(x => x.kind !== 'label')) {
+      const hasValue = words.some((x, i) => !taken.has(i) && isValue(x)) || chosen.length > 0;
+      let partial = items.filter(x => !x.full && x.at.length && x.kind !== 'label' && free(x));
+      if (hasValue) partial = partial.filter(x => x.kind === 'scale' && (!chosen.length || chosen.every(l => l.key === x.key)));
+      if (partial.length === 1) { take(partial[0]); if (partial[0].kind !== 'scale') confirm = partial[0].name; }
+      else if (partial.length > 1) return null;
+    }
+    if (!chosen.length || chosen.every(x => x.exact && x.full)) return null;
+    if (words.some((x, i) => !taken.has(i) && !glue.has(x) && !isValue(x))) return null;
+    const out = [];
+    words.forEach((x, i) => {
+      const item = chosen.find(c => c.at.includes(i));
+      if (!item) out.push(x); else if (Math.min(...item.at) === i) out.push(item.name);
+    });
+    return {text:out.join(' '), confirm};
+  }
+  return {periods,parse,clean,dateHints,target,without,has,choices,repairDictation,days,ownNames,sameWord};
 })();
 if(typeof module!=='undefined')module.exports=DaySpeech;
 
