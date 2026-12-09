@@ -66,7 +66,7 @@ function tdialRows(e,ei,p,status){
   const metrics=setLineMetrics(exerciseMetrics(e)),live=tdialLiveSet(e,ei,p,status);
   // Строки как в тренировке (Астамур 28.11.2026): те же колонки и порядок (время последним), «—» в пустом поле,
   // перерыв — строкой с номером после своего подхода.
-  const units={weight:'кг',reps:'повт.',distance:'м'},cols=typeof workoutFlowNoteCols==='function'?workoutFlowNoteCols(e,metrics).replace(/46px$/,'44px'):'';
+  const units={weight:(typeof weightUnit==='function'?weightUnit(e):'кг'),reps:'повт.',distance:'м'},cols=typeof workoutFlowNoteCols==='function'?workoutFlowNoteCols(e,metrics).replace(/46px$/,'44px'):'';
   const html=e.sets.map((s,si)=>{
     const name=setLabelText(e.sets,si),isLive=si===live;
     const time=isLive?`<b class="td-time live" data-tdial-live="${si}">${playerDisplay(tdialLiveSeconds(e,p,status),p.mode!=='stopwatch')}</b>`:`<span class="td-time">${setTimeInput(e,ei,si,s)}</span>`;
