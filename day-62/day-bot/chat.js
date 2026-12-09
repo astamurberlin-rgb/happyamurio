@@ -1062,6 +1062,19 @@
     if (message) { bubble(message + ' Фраза осталась в чате.'); done(); return; }
 
     const owner = DayData.account.current()?.uid;
+    // Про завтра отметки не ставим, даже если во фразе есть шкала, тег или счётчик (отчёт проверки, 09.12.2026).
+    if (!original.trim().endsWith('?') && DayScaleWords.text.tomorrow.some(w => DaySpeech.has(spoken, w))) {
+      const F = DayScaleWords.text.futureAsk, own = saidDay || original;
+      ask(F.tomorrow, [
+        {name:F.yes,run:() => {
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          DayChatText.diary(todayISO(),own,{ask,bubble,button});
+          done();
+        }},
+        {name:F.no,run:() => { bubble(F.left); done(); }}
+      ]);
+      return;
+    }
     if (!scalesOnly && !DayScaleWords.tags.noFact.test(spoken)) {
       const drinks = DayQuantity.mixedDrinks(answer,counters,sections);
       if (drinks) {
