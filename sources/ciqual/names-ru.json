@@ -2476,6 +2476,17 @@
     ]
   },
   {
+    "code": "20293",
+    "en": "Coco bean, boiled/cooked in water",
+    "fr": "Haricot coco, bouilli/cuit à l'eau",
+    "ru": "Фасоль коко, отварная",
+    "aliases": [
+      "haricot coco, bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
     "code": "20304",
     "en": "Broccoli, steamed",
     "fr": "Brocoli, cuit à la vapeur",
@@ -2759,6 +2770,27 @@
     ]
   },
   {
+    "code": "20359",
+    "en": "Lentil, dried (average)",
+    "fr": "Lentille, sèche (aliment moyen)",
+    "ru": "Чечевица, сушёная (усреднённые данные)",
+    "aliases": [
+      "lentille, seche (aliment moyen)",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20360",
+    "en": "Lentil, boiled/cooked in water (average)",
+    "fr": "Lentille, bouillie/cuite à l'eau (aliment moyen)",
+    "ru": "Чечевица, отварная (усреднённые данные)",
+    "aliases": [
+      "lentille, bouillie/cuite a l'eau (aliment moyen)",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
     "code": "20496",
     "en": "Mixed vegetables for couscous, frozen, raw",
     "fr": "Légumes pour couscous, surgelés, crus",
@@ -2779,12 +2811,337 @@
     ]
   },
   {
+    "code": "20500",
+    "en": "Broad bean, boiled/cooked in water",
+    "fr": "Fève, bouillie/cuite à l'eau",
+    "ru": "Бобы садовые, отварные",
+    "aliases": [
+      "feve, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20501",
+    "en": "Haricot bean, dried",
+    "fr": "Haricot blanc, sec",
+    "ru": "Фасоль белая, сушёная",
+    "aliases": [
+      "haricot blanc, sec",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20502",
+    "en": "Haricot bean, boiled/cooked in water",
+    "fr": "Haricot blanc, bouilli/cuit à l'eau",
+    "ru": "Фасоль белая, отварная",
+    "aliases": [
+      "haricot blanc, bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20503",
+    "en": "Red kidney bean, boiled/cooked in water",
+    "fr": "Haricot rouge, bouilli/cuit à l'eau",
+    "ru": "Фасоль красная, отварная",
+    "aliases": [
+      "haricot rouge, bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20506",
+    "en": "Split pea, boiled/cooked in water",
+    "fr": "Pois cassé, bouilli/cuit à l'eau",
+    "ru": "Горох колотый, отварной",
+    "aliases": [
+      "pois casse, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20507",
+    "en": "Chick pea, boiled/cooked in water",
+    "fr": "Pois chiche, bouilli/cuit à l'eau",
+    "ru": "Нут, отварной",
+    "aliases": [
+      "pois chiche, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20508",
+    "en": "Flageolet bean, canned, drained",
+    "fr": "Haricot flageolet, appertisé, égoutté",
+    "ru": "Фасоль флажоле, консервированная, без заливки",
+    "aliases": [
+      "haricot flageolet, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "20511",
+    "en": "Haricot bean, canned, drained",
+    "fr": "Haricot blanc, appertisé, égoutté",
+    "ru": "Фасоль белая, консервированная, без заливки",
+    "aliases": [
+      "haricot blanc, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "20513",
+    "en": "Flageolet bean, boiled/cooked in water",
+    "fr": "Haricot flageolet, bouilli/cuit à l'eau",
+    "ru": "Фасоль флажоле, отварная",
+    "aliases": [
+      "haricot flageolet, bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20515",
+    "en": "Split pea, dried",
+    "fr": "Pois cassé, sec",
+    "ru": "Горох колотый, сушёный",
+    "aliases": [
+      "pois casse, sec"
+    ]
+  },
+  {
+    "code": "20516",
+    "en": "Chick pea, dried",
+    "fr": "Pois chiche, sec",
+    "ru": "Нут, сушёный",
+    "aliases": [
+      "pois chiche, sec"
+    ]
+  },
+  {
+    "code": "20517",
+    "en": "Broad bean, to shell, fresh, raw",
+    "fr": "Fève à écosser, fraîche, crue",
+    "ru": "Бобы садовые лущильные, свежие, сырые",
+    "aliases": [
+      "feve a ecosser, fraiche, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20518",
+    "en": "Broad bean, dried",
+    "fr": "Fève, sèche",
+    "ru": "Бобы садовые, сушёные",
+    "aliases": [
+      "feve, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20524",
+    "en": "Red kidney bean, canned, drained",
+    "fr": "Haricot rouge, appertisé, égoutté",
+    "ru": "Фасоль красная, консервированная, без заливки",
+    "aliases": [
+      "haricot rouge, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "20525",
+    "en": "Red kidney bean, dried",
+    "fr": "Haricot rouge, sec",
+    "ru": "Фасоль красная, сушёная",
+    "aliases": [
+      "haricot rouge, sec",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20527",
+    "en": "Pigeon-pea, immature, fresh, raw",
+    "fr": "Pois d'Angole vert, frais, cru",
+    "ru": "Горох голубиный зелёный, свежий, сырой",
+    "aliases": [
+      "pois d'angole vert, frais, cru"
+    ]
+  },
+  {
+    "code": "20530",
+    "en": "Beans, mung, mature, seeds, dried",
+    "fr": "Haricot mungo, sec",
+    "ru": "Маш, сушёный",
+    "aliases": [
+      "haricot mungo, sec"
+    ]
+  },
+  {
+    "code": "20531",
+    "en": "Mung bean, fresh, boiled/cooked in water",
+    "fr": "Haricot mungo, frais, bouilli/cuit à l'eau",
+    "ru": "Маш, свежий, отварной",
+    "aliases": [
+      "haricot mungo, frais, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20532",
+    "en": "Chick pea, canned, drained",
+    "fr": "Pois chiche, appertisé, égoutté",
+    "ru": "Нут, консервированный, без заливки",
+    "aliases": [
+      "pois chiche, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "20535",
+    "en": "Lentil, pink or red, dried",
+    "fr": "Lentille corail, sèche",
+    "ru": "Чечевица красная колотая, сушёная",
+    "aliases": [
+      "lentille corail, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20537",
+    "en": "flageolet bean, fresh, frozen, raw",
+    "fr": "Haricot flageolet, frais, surgelé, cru",
+    "ru": "Фасоль флажоле, свежая, замороженная, сырая",
+    "aliases": [
+      "haricot flageolet, frais, surgele, cru",
+      "свежий",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20539",
+    "en": "Flageolet bean, green, dried",
+    "fr": "Haricot flageolet, vert, sec",
+    "ru": "Фасоль флажоле, зелёная, сушёная",
+    "aliases": [
+      "haricot flageolet, vert, sec",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20540",
+    "en": "Flageolet bean, green, boiled/cooked in water",
+    "fr": "Haricot flageolet, vert, bouilli/cuit à l'eau",
+    "ru": "Фасоль флажоле, зелёная, отварная",
+    "aliases": [
+      "haricot flageolet, vert, bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20541",
+    "en": "Broad bean, peeled, fresh, frozen, raw",
+    "fr": "Fève, pelée, fraîche, surgelée, crue",
+    "ru": "Бобы садовые, очищенные от кожицы, свежие, замороженные, сырые",
+    "aliases": [
+      "feve, pelee, fraiche, surgelee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20542",
+    "en": "Broad bean, peeled, fresh, frozen, boiled/cooked in water",
+    "fr": "Fève, pelée, fraîche, surgelée, bouillie/cuite à l'eau",
+    "ru": "Бобы садовые, очищенные от кожицы, свежие, замороженные, отварные",
+    "aliases": [
+      "feve, pelee, fraiche, surgelee, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20543",
+    "en": "Broad bean, fresh, frozen, boiled/cooked in water",
+    "fr": "Fève, fraîche, surgelée, bouillie/cuite à l'eau",
+    "ru": "Бобы садовые, свежие, замороженные, отварные",
+    "aliases": [
+      "feve, fraiche, surgelee, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20585",
+    "en": "Lentil, green, dried",
+    "fr": "Lentille verte, sèche",
+    "ru": "Чечевица зелёная, сушёная",
+    "aliases": [
+      "lentille verte, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20586",
+    "en": "Lentil, blond, dried",
+    "fr": "Lentille blonde, sèche",
+    "ru": "Чечевица светлая, сушёная",
+    "aliases": [
+      "lentille blonde, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20587",
+    "en": "Lentil, green, boiled/cooked in water",
+    "fr": "Lentille verte, bouillie/cuite à l'eau",
+    "ru": "Чечевица зелёная, отварная",
+    "aliases": [
+      "lentille verte, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20588",
+    "en": "Lentil, blond, boiled/cooked in water",
+    "fr": "Lentille blonde, bouillie/cuite à l'eau",
+    "ru": "Чечевица светлая, отварная",
+    "aliases": [
+      "lentille blonde, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20589",
+    "en": "Lentil, pink or red, boiled/cooked in water",
+    "fr": "Lentille corail, bouillie/cuite à l'eau",
+    "ru": "Чечевица красная колотая, отварная",
+    "aliases": [
+      "lentille corail, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
     "code": "20590",
     "en": "Chinese or Japanese artichokes, cooked",
     "fr": "Crosne, cuit",
     "ru": "Чистец клубненосный, приготовленный",
     "aliases": [
       "crosne, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20700",
+    "en": "Legume, cooked (average)",
+    "fr": "Légume sec, cuit (aliment moyen)",
+    "ru": "Бобовые сушёные, приготовленные (усреднённые данные)",
+    "aliases": [
+      "legume sec, cuit (aliment moyen)",
+      "сушёный",
+      "приготовленный",
       "варёный"
     ]
   },
