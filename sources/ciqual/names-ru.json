@@ -7587,6 +7587,1330 @@
     ]
   },
   {
+    "code": "26001",
+    "en": "American bass, raw",
+    "fr": "Bar rayé ou bar d'Amérique, cru",
+    "ru": "Лаврак полосатый, сырой",
+    "aliases": [
+      "bar raye ou bar d'amerique, cru"
+    ]
+  },
+  {
+    "code": "26002",
+    "en": "European plaice, breaded, fried",
+    "fr": "Carrelet ou plie ou plie commune, pané, frit",
+    "ru": "Камбала морская, в панировке, жаренная во фритюре",
+    "aliases": [
+      "carrelet ou plie ou plie commune, pane, frit"
+    ]
+  },
+  {
+    "code": "26003",
+    "en": "European plaice, steamed",
+    "fr": "Carrelet ou plie ou plie commune, cuit à la vapeur",
+    "ru": "Камбала морская, приготовленная на пару",
+    "aliases": [
+      "carrelet ou plie ou plie commune, cuit a la vapeur",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26006",
+    "en": "Alaska pollock, raw",
+    "fr": "Lieu ou colin d'Alaska, cru",
+    "ru": "Минтай, сырой",
+    "aliases": [
+      "lieu ou colin d'alaska, cru"
+    ]
+  },
+  {
+    "code": "26008",
+    "en": "Haddock, steamed",
+    "fr": "Églefin, cuit à la vapeur",
+    "ru": "Пикша, приготовленная на пару",
+    "aliases": [
+      "eglefin, cuit a la vapeur",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26009",
+    "en": "Atlantic halibut, raw",
+    "fr": "Flétan de l'Atlantique ou flétan, cru",
+    "ru": "Палтус атлантический, сырой",
+    "aliases": [
+      "fletan de l'atlantique ou fletan, cru"
+    ]
+  },
+  {
+    "code": "26011",
+    "en": "Atlantic herring, raw",
+    "fr": "Hareng, cru",
+    "ru": "Сельдь, сырая",
+    "aliases": [
+      "hareng, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26012",
+    "en": "Atlantic herring, fried",
+    "fr": "Hareng, frit",
+    "ru": "Сельдь, жаренная во фритюре",
+    "aliases": [
+      "hareng, frit"
+    ]
+  },
+  {
+    "code": "26014",
+    "en": "Atlantic herring, grilled/pan-fried without added fat",
+    "fr": "Hareng, grillé/poêlé",
+    "ru": "Сельдь, на гриле или сковороде",
+    "aliases": [
+      "hareng, grille/poele"
+    ]
+  },
+  {
+    "code": "26015",
+    "en": "Saithe, cooked",
+    "fr": "Lieu noir, cuit",
+    "ru": "Сайда, приготовленная",
+    "aliases": [
+      "lieu noir, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26016",
+    "en": "Lemon sole, breaded, fried",
+    "fr": "Limande-sole, panée, frite",
+    "ru": "Камбала малоротая, в панировке, жаренная во фритюре",
+    "aliases": [
+      "limande-sole, panee, frite"
+    ]
+  },
+  {
+    "code": "26017",
+    "en": "Lemon sole, steamed",
+    "fr": "Limande-sole, cuite à la vapeur",
+    "ru": "Камбала малоротая, приготовленная на пару",
+    "aliases": [
+      "limande-sole, cuite a la vapeur",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26018",
+    "en": "Anglerfish, raw",
+    "fr": "Lotte ou baudroie, crue",
+    "ru": "Морской чёрт, сырой",
+    "aliases": [
+      "lotte ou baudroie, crue"
+    ]
+  },
+  {
+    "code": "26019",
+    "en": "Mackerel, roasted/baked",
+    "fr": "Maquereau, rôti/cuit au four",
+    "ru": "Скумбрия, запечённая в духовке",
+    "aliases": [
+      "maquereau, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "26020",
+    "en": "Mackerel, fried",
+    "fr": "Maquereau, frit",
+    "ru": "Скумбрия, жаренная во фритюре",
+    "aliases": [
+      "maquereau, frit"
+    ]
+  },
+  {
+    "code": "26021",
+    "en": "Whiting, fried",
+    "fr": "Merlan, frit",
+    "ru": "Мерланг, жаренный во фритюре",
+    "aliases": [
+      "merlan, frit"
+    ]
+  },
+  {
+    "code": "26022",
+    "en": "Whiting, steamed",
+    "fr": "Merlan, cuit à la vapeur",
+    "ru": "Мерланг, приготовленный на пару",
+    "aliases": [
+      "merlan, cuit a la vapeur",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26023",
+    "en": "Cod, roasted/baked",
+    "fr": "Cabillaud, rôti/cuit au four",
+    "ru": "Треска, запечённая в духовке",
+    "aliases": [
+      "cabillaud, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "26024",
+    "en": "Cod, salted, boiled/cooked in water",
+    "fr": "Morue, salée, bouillie/cuite à l'eau",
+    "ru": "Треска, солёная, отварная",
+    "aliases": [
+      "morue, salee, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26025",
+    "en": "Cod, steamed",
+    "fr": "Cabillaud, cuit à la vapeur",
+    "ru": "Треска, приготовленная на пару",
+    "aliases": [
+      "cabillaud, cuit a la vapeur",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26026",
+    "en": "Mullet, roasted/baked",
+    "fr": "Mulet, rôti/cuit au four",
+    "ru": "Кефаль, запечённая в духовке",
+    "aliases": [
+      "mulet, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "26031",
+    "en": "Ray, roasted/baked",
+    "fr": "Raie, rôtie/cuite au four",
+    "ru": "Скат, запечённый в духовке",
+    "aliases": [
+      "raie, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "26033",
+    "en": "Nursehound or lesser spotted dogfish, cooked",
+    "fr": "Roussette ou petite roussette ou saumonette, cuite",
+    "ru": "Акула кошачья мелкопятнистая, приготовленная",
+    "aliases": [
+      "roussette ou petite roussette ou saumonette, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26034",
+    "en": "European pilchard or sardine, in oil, canned, drained",
+    "fr": "Sardine, à l'huile, appertisée, égouttée",
+    "ru": "Сардина, в масле, консервированная, без заливки",
+    "aliases": [
+      "sardine, a l'huile, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "26035",
+    "en": "European pilchard or sardine, in tomato sauce, canned, drained",
+    "fr": "Sardine, sauce tomate, appertisée, égouttée",
+    "ru": "Сардина, в томатном соусе, консервированная, без заливки",
+    "aliases": [
+      "sardine, sauce tomate, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "26036",
+    "en": "Salmon, raw, farmed",
+    "fr": "Saumon, élevage, cru",
+    "ru": "Лосось, из аквакультуры, сырой",
+    "aliases": [
+      "saumon, elevage, cru"
+    ]
+  },
+  {
+    "code": "26038",
+    "en": "Salmon, steamed",
+    "fr": "Saumon, cuit à la vapeur",
+    "ru": "Лосось, приготовленный на пару",
+    "aliases": [
+      "saumon, cuit a la vapeur",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26039",
+    "en": "Tuna,  canned in brine, drained",
+    "fr": "Thon, au naturel, appertisé, égoutté",
+    "ru": "Тунец, в собственном соку, консервированный, без заливки",
+    "aliases": [
+      "thon, au naturel, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "26040",
+    "en": "European pilchard or sardine, in olive oil, canned, drained",
+    "fr": "Sardine, à l'huile d'olive, appertisée, égouttée",
+    "ru": "Сардина, в оливковом масле, консервированная, без заливки",
+    "aliases": [
+      "sardine, a l'huile d'olive, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "26041",
+    "en": "Tuna, roasted/baked",
+    "fr": "Thon, rôti/cuit au four",
+    "ru": "Тунец, запечённый в духовке",
+    "aliases": [
+      "thon, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "26042",
+    "en": "Turbot, wild, raw",
+    "fr": "Turbot, sauvage, cru",
+    "ru": "Тюрбо, дикого вылова, сырой",
+    "aliases": [
+      "turbot, sauvage, cru"
+    ]
+  },
+  {
+    "code": "26043",
+    "en": "Cod, raw",
+    "fr": "Cabillaud, cru",
+    "ru": "Треска, сырая",
+    "aliases": [
+      "cabillaud, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26044",
+    "en": "European hake, raw",
+    "fr": "Merlu, cru",
+    "ru": "Хек, сырой",
+    "aliases": [
+      "merlu, cru"
+    ]
+  },
+  {
+    "code": "26047",
+    "en": "Saithe, frozen, raw",
+    "fr": "Lieu noir, surgelé, cru",
+    "ru": "Сайда, замороженная, сырая",
+    "aliases": [
+      "lieu noir, surgele, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26051",
+    "en": "Mackerel, raw",
+    "fr": "Maquereau, cru",
+    "ru": "Скумбрия, сырая",
+    "aliases": [
+      "maquereau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26052",
+    "en": "Ray, raw",
+    "fr": "Raie, crue",
+    "ru": "Скат, сырой",
+    "aliases": [
+      "raie, crue"
+    ]
+  },
+  {
+    "code": "26053",
+    "en": "Tuna, raw",
+    "fr": "Thon, cru",
+    "ru": "Тунец, сырой",
+    "aliases": [
+      "thon, cru"
+    ]
+  },
+  {
+    "code": "26055",
+    "en": "European plaice, raw",
+    "fr": "Carrelet ou plie ou plie commune, cru",
+    "ru": "Камбала морская, сырая",
+    "aliases": [
+      "carrelet ou plie ou plie commune, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26057",
+    "en": "Common dab, raw",
+    "fr": "Limande, crue",
+    "ru": "Ершоватка, сырая",
+    "aliases": [
+      "limande, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26058",
+    "en": "Common sole, raw",
+    "fr": "Sole, crue",
+    "ru": "Морской язык, сырой",
+    "aliases": [
+      "sole, crue"
+    ]
+  },
+  {
+    "code": "26059",
+    "en": "Common sole, steamed",
+    "fr": "Sole, cuite à la vapeur",
+    "ru": "Морской язык, приготовленный на пару",
+    "aliases": [
+      "sole, cuite a la vapeur",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26060",
+    "en": "Common sole, roasted/baked",
+    "fr": "Sole, rôtie/cuite au four",
+    "ru": "Морской язык, запечённый в духовке",
+    "aliases": [
+      "sole, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "26061",
+    "en": "Common sole, boiled/cooked in water",
+    "fr": "Sole, bouillie/cuite à l'eau",
+    "ru": "Морской язык, отварной",
+    "aliases": [
+      "sole, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26062",
+    "en": "Common sole, fried",
+    "fr": "Sole, frite",
+    "ru": "Морской язык, жаренный во фритюре",
+    "aliases": [
+      "sole, frite"
+    ]
+  },
+  {
+    "code": "26063",
+    "en": "Spiny scorpionfish, raw",
+    "fr": "Rascasse ou rascasse de profondeur, crue",
+    "ru": "Скорпена, в том числе глубоководная, сырая",
+    "aliases": [
+      "rascasse ou rascasse de profondeur, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26064",
+    "en": "Yellowfin tuna, raw",
+    "fr": "Thon albacore, cru",
+    "ru": "Тунец желтопёрый, сырой",
+    "aliases": [
+      "thon albacore, cru"
+    ]
+  },
+  {
+    "code": "26065",
+    "en": "European pilchard or sardine, raw",
+    "fr": "Sardine, crue",
+    "ru": "Сардина, сырая",
+    "aliases": [
+      "sardine, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26068",
+    "en": "Skipjack tuna, raw",
+    "fr": "Thon listao ou bonite à ventre rayé, cru",
+    "ru": "Тунец полосатый, сырой",
+    "aliases": [
+      "thon listao ou bonite a ventre raye, cru"
+    ]
+  },
+  {
+    "code": "26069",
+    "en": "Atlantic bluefin tuna, raw",
+    "fr": "Thon rouge, cru",
+    "ru": "Тунец синий, сырой",
+    "aliases": [
+      "thon rouge, cru"
+    ]
+  },
+  {
+    "code": "26072",
+    "en": "European bass, raw",
+    "fr": "Bar commun ou loup, cru",
+    "ru": "Лаврак обыкновенный, сырой",
+    "aliases": [
+      "bar commun ou loup, cru"
+    ]
+  },
+  {
+    "code": "26073",
+    "en": "Ray, cooked in an aromatic stock",
+    "fr": "Raie, cuite au court-bouillon",
+    "ru": "Скат, в пряном отваре",
+    "aliases": [
+      "raie, cuite au court-bouillon"
+    ]
+  },
+  {
+    "code": "26074",
+    "en": "Nursehound or lesser spotted dogfish, raw",
+    "fr": "Roussette ou petite roussette ou saumonette, crue",
+    "ru": "Акула кошачья мелкопятнистая, сырая",
+    "aliases": [
+      "roussette ou petite roussette ou saumonette, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26075",
+    "en": "Atlantic bass, raw",
+    "fr": "Loup de l'Atlantique, cru",
+    "ru": "Зубатка полосатая, сырая",
+    "aliases": [
+      "loup de l'atlantique, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26076",
+    "en": "Albacore, raw",
+    "fr": "Thon germon ou thon blanc, cru",
+    "ru": "Тунец длиннопёрый, сырой",
+    "aliases": [
+      "thon germon ou thon blanc, cru"
+    ]
+  },
+  {
+    "code": "26077",
+    "en": "Albacore, steamed under pressure",
+    "fr": "Thon germon ou thon blanc, cuit à la vapeur sous pression",
+    "ru": "Тунец длиннопёрый, на пару под давлением",
+    "aliases": [
+      "thon germon ou thon blanc, cuit a la vapeur sous pression"
+    ]
+  },
+  {
+    "code": "26079",
+    "en": "Anchovy, raw",
+    "fr": "Anchois, cru",
+    "ru": "Анчоус, сырой",
+    "aliases": [
+      "anchois, cru"
+    ]
+  },
+  {
+    "code": "26080",
+    "en": "Gilthead seabream, wild, raw",
+    "fr": "Dorade royale ou daurade ou vraie daurade, sauvage, crue",
+    "ru": "Дорада золотистая, дикого вылова, сырая",
+    "aliases": [
+      "dorade royale ou daurade ou vraie daurade, sauvage, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26081",
+    "en": "Anglerfish, grilled/pan-fried without added fat",
+    "fr": "Lotte ou baudroie, grillée/poêlée",
+    "ru": "Морской чёрт, на гриле или сковороде",
+    "aliases": [
+      "lotte ou baudroie, grillee/poelee"
+    ]
+  },
+  {
+    "code": "26082",
+    "en": "Swordfish, raw",
+    "fr": "Espadon, cru",
+    "ru": "Меч-рыба, сырая",
+    "aliases": [
+      "espadon, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26083",
+    "en": "Pond smelt, raw",
+    "fr": "Éperlan, cru",
+    "ru": "Корюшка, сырая",
+    "aliases": [
+      "eperlan, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26084",
+    "en": "Megrim, raw",
+    "fr": "Cardine franche, crue",
+    "ru": "Мегрим, сырой",
+    "aliases": [
+      "cardine franche, crue"
+    ]
+  },
+  {
+    "code": "26085",
+    "en": "Surmullet or red mullet, raw",
+    "fr": "Rouget-barbet de roche, cru",
+    "ru": "Барабуля полосатая, сырая",
+    "aliases": [
+      "rouget-barbet de roche, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26087",
+    "en": "Mackerel, smoked",
+    "fr": "Maquereau, fumé",
+    "ru": "Скумбрия, копчёная",
+    "aliases": [
+      "maquereau, fume"
+    ]
+  },
+  {
+    "code": "26088",
+    "en": "Gilthead seabream, raw, farmed",
+    "fr": "Dorade royale ou daurade ou vraie daurade, élevage, crue",
+    "ru": "Дорада золотистая, из аквакультуры, сырая",
+    "aliases": [
+      "dorade royale ou daurade ou vraie daurade, elevage, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26091",
+    "en": "Mullet, raw",
+    "fr": "Mulet, cru",
+    "ru": "Кефаль, сырая",
+    "aliases": [
+      "mulet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26092",
+    "en": "Sea trout, raw",
+    "fr": "Truite de mer, crue",
+    "ru": "Форель морская, сырая",
+    "aliases": [
+      "truite de mer, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26093",
+    "en": "Swordfish, roasted/baked",
+    "fr": "Espadon, rôti/cuit au four",
+    "ru": "Меч-рыба, запечённая в духовке",
+    "aliases": [
+      "espadon, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "26094",
+    "en": "Turbot, roasted/baked",
+    "fr": "Turbot, rôti/cuit au four",
+    "ru": "Тюрбо, запечённый в духовке",
+    "aliases": [
+      "turbot, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "26095",
+    "en": "Whiting, raw",
+    "fr": "Merlan, cru",
+    "ru": "Мерланг, сырой",
+    "aliases": [
+      "merlan, cru"
+    ]
+  },
+  {
+    "code": "26098",
+    "en": "Cod, salted, dried",
+    "fr": "Morue, salée, sèche",
+    "ru": "Треска, солёная, сушёная",
+    "aliases": [
+      "morue, salee, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "26099",
+    "en": "Black seabream, raw",
+    "fr": "Dorade grise ou daurade grise, ou griset, crue",
+    "ru": "Чёрный кантар, сырой",
+    "aliases": [
+      "dorade grise ou daurade grise, ou griset, crue"
+    ]
+  },
+  {
+    "code": "26100",
+    "en": "Bogue, raw",
+    "fr": "Bogue, crue",
+    "ru": "Бопс, сырой",
+    "aliases": [
+      "bogue, crue"
+    ]
+  },
+  {
+    "code": "26101",
+    "en": "Bonito, raw",
+    "fr": "Bonite ou bonite à dos rayé, crue",
+    "ru": "Пеламида атлантическая, сырая",
+    "aliases": [
+      "bonite ou bonite a dos raye, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26102",
+    "en": "Atlantic chub mackerel, raw",
+    "fr": "Maquereau espagnol ou maquereau blanc ou billard, cru",
+    "ru": "Скумбрия испанская, сырая",
+    "aliases": [
+      "maquereau espagnol ou maquereau blanc ou billard, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26103",
+    "en": "Common dentex, raw",
+    "fr": "Denté ou denté commun, cru",
+    "ru": "Зубан обыкновенный, сырой",
+    "aliases": [
+      "dente ou dente commun, cru"
+    ]
+  },
+  {
+    "code": "26104",
+    "en": "John dory, raw",
+    "fr": "Saint-Pierre, cru",
+    "ru": "Солнечник обыкновенный, сырой",
+    "aliases": [
+      "saint-pierre, cru"
+    ]
+  },
+  {
+    "code": "26106",
+    "en": "Red gurnard, raw",
+    "fr": "Grondin, cru",
+    "ru": "Морской петух, сырой",
+    "aliases": [
+      "grondin, cru"
+    ]
+  },
+  {
+    "code": "26107",
+    "en": "Brown meagre, raw",
+    "fr": "Corb, cru",
+    "ru": "Горбыль тёмный, сырой",
+    "aliases": [
+      "corb, cru"
+    ]
+  },
+  {
+    "code": "26108",
+    "en": "Capelin, raw",
+    "fr": "Capelan, cru",
+    "ru": "Мойва, сырая",
+    "aliases": [
+      "capelan, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26109",
+    "en": "Blackspot seabream, raw",
+    "fr": "Dorade rose ou daurade rose ou pageot rose, crue",
+    "ru": "Пагель розовый, сырой",
+    "aliases": [
+      "dorade rose ou daurade rose ou pageot rose, crue"
+    ]
+  },
+  {
+    "code": "26110",
+    "en": "Surmullet or red mullet, steamed",
+    "fr": "Rouget-barbet de roche, vapeur",
+    "ru": "Барабуля полосатая, на пару",
+    "aliases": [
+      "rouget-barbet de roche, vapeur"
+    ]
+  },
+  {
+    "code": "26111",
+    "en": "Salema, raw",
+    "fr": "Saupe, crue",
+    "ru": "Сальпа, сырая",
+    "aliases": [
+      "saupe, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26113",
+    "en": "Horse mackerel, raw",
+    "fr": "Chinchard, cru",
+    "ru": "Ставрида, сырая",
+    "aliases": [
+      "chinchard, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26119",
+    "en": "Salmon, canned, drained",
+    "fr": "Saumon, appertisé, égoutté",
+    "ru": "Лосось, консервированный, без заливки",
+    "aliases": [
+      "saumon, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "26120",
+    "en": "European hake, braised",
+    "fr": "Merlu, cuit à l'étouffée",
+    "ru": "Хек, припущенный под крышкой",
+    "aliases": [
+      "merlu, cuit a l'etouffee"
+    ]
+  },
+  {
+    "code": "26122",
+    "en": "Haddock, raw",
+    "fr": "Églefin, cru",
+    "ru": "Пикша, сырая",
+    "aliases": [
+      "eglefin, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26124",
+    "en": "Whiting, breaded",
+    "fr": "Merlan, pané",
+    "ru": "Мерланг, в панировке",
+    "aliases": [
+      "merlan, pane"
+    ]
+  },
+  {
+    "code": "26125",
+    "en": "Pacific cod, raw",
+    "fr": "Cabillaud ou morue du Pacifique, cru",
+    "ru": "Треска тихоокеанская, сырая",
+    "aliases": [
+      "cabillaud ou morue du pacifique, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26126",
+    "en": "Haddock, grilled/pan-fried without added fat",
+    "fr": "Églefin, grillé/poêlé",
+    "ru": "Пикша, на гриле или сковороде",
+    "aliases": [
+      "eglefin, grille/poele"
+    ]
+  },
+  {
+    "code": "26127",
+    "en": "Conger, raw",
+    "fr": "Congre ou congre commun, cru",
+    "ru": "Угорь морской, сырой",
+    "aliases": [
+      "congre ou congre commun, cru"
+    ]
+  },
+  {
+    "code": "26128",
+    "en": "Roundnose grenadier, raw",
+    "fr": "Grenadier (de roche), cru",
+    "ru": "Макрурус тупорылый, сырой",
+    "aliases": [
+      "grenadier (de roche), cru"
+    ]
+  },
+  {
+    "code": "26129",
+    "en": "Pollack, raw",
+    "fr": "Lieu jaune ou colin, cru",
+    "ru": "Поллак, сырой",
+    "aliases": [
+      "lieu jaune ou colin, cru"
+    ]
+  },
+  {
+    "code": "26130",
+    "en": "Ling, raw",
+    "fr": "Julienne ou lingue, crue",
+    "ru": "Мольва, сырая",
+    "aliases": [
+      "julienne ou lingue, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26133",
+    "en": "Pouting, raw",
+    "fr": "Tacaud, cru",
+    "ru": "Тресочка французская, сырая",
+    "aliases": [
+      "tacaud, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26134",
+    "en": "Saithe, raw",
+    "fr": "Lieu noir, cru",
+    "ru": "Сайда, сырая",
+    "aliases": [
+      "lieu noir, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26135",
+    "en": "Lemon sole, raw",
+    "fr": "Limande-sole, crue",
+    "ru": "Камбала малоротая, сырая",
+    "aliases": [
+      "limande-sole, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26136",
+    "en": "European pilchard or sardine, grilled/pan-fried without added fat",
+    "fr": "Sardine,  grillée/poêlée",
+    "ru": "Сардина, на гриле или сковороде",
+    "aliases": [
+      "sardine,  grillee/poelee"
+    ]
+  },
+  {
+    "code": "26146",
+    "en": "Snapper, raw",
+    "fr": "Vivaneau, cru",
+    "ru": "Луциан, сырой",
+    "aliases": [
+      "vivaneau, cru"
+    ]
+  },
+  {
+    "code": "26147",
+    "en": "Snapper, cooked",
+    "fr": "Vivaneau, cuit",
+    "ru": "Луциан, приготовленный",
+    "aliases": [
+      "vivaneau, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26148",
+    "en": "Spiny scorpionfish, steamed",
+    "fr": "Rascasse ou rascasse de profondeur, cuite à la vapeur",
+    "ru": "Скорпена, в том числе глубоководная, приготовленная на пару",
+    "aliases": [
+      "rascasse ou rascasse de profondeur, cuite a la vapeur",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26152",
+    "en": "Alaska pollock, smoked",
+    "fr": "Lieu ou colin d'Alaska, fumé",
+    "ru": "Минтай, копчёный",
+    "aliases": [
+      "lieu ou colin d'alaska, fume"
+    ]
+  },
+  {
+    "code": "26153",
+    "en": "Largehead hairtail, raw",
+    "fr": "Sabre, cru",
+    "ru": "Рыба-сабля, сырая",
+    "aliases": [
+      "sabre, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26154",
+    "en": "Greenland halibut, raw",
+    "fr": "Flétan du Groënland ou flétan noir ou flétan commun, cru",
+    "ru": "Палтус чёрный, сырой",
+    "aliases": [
+      "fletan du groenland ou fletan noir ou fletan commun, cru"
+    ]
+  },
+  {
+    "code": "26157",
+    "en": "Crevalle jack, raw",
+    "fr": "Carangue, cru",
+    "ru": "Каранкс, сырой",
+    "aliases": [
+      "carangue, cru"
+    ]
+  },
+  {
+    "code": "26161",
+    "en": "Salmon, wild, raw",
+    "fr": "Saumon, sauvage, cru",
+    "ru": "Лосось, дикого вылова, сырой",
+    "aliases": [
+      "saumon, sauvage, cru"
+    ]
+  },
+  {
+    "code": "26162",
+    "en": "Shark, raw",
+    "fr": "Requin, cru",
+    "ru": "Акула, сырая",
+    "aliases": [
+      "requin, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26166",
+    "en": "Garfish, raw",
+    "fr": "Orphie commune, crue",
+    "ru": "Сарган обыкновенный, сырой",
+    "aliases": [
+      "orphie commune, crue"
+    ]
+  },
+  {
+    "code": "26168",
+    "en": "Lump fish, raw",
+    "fr": "Lompe, crue",
+    "ru": "Пинагор, сырой",
+    "aliases": [
+      "lompe, crue"
+    ]
+  },
+  {
+    "code": "26170",
+    "en": "Freshwater bream, raw",
+    "fr": "Brème, cru",
+    "ru": "Лещ, сырой",
+    "aliases": [
+      "breme, cru"
+    ]
+  },
+  {
+    "code": "26171",
+    "en": "Arctic char, raw",
+    "fr": "Omble chevalier, cru",
+    "ru": "Голец арктический, сырой",
+    "aliases": [
+      "omble chevalier, cru"
+    ]
+  },
+  {
+    "code": "26172",
+    "en": "Spotted wolffish, raw",
+    "fr": "Loup tacheté, cru",
+    "ru": "Зубатка пятнистая, сырая",
+    "aliases": [
+      "loup tachete, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26173",
+    "en": "European sprat, raw",
+    "fr": "Sprat, cru",
+    "ru": "Шпрот, сырой",
+    "aliases": [
+      "sprat, cru"
+    ]
+  },
+  {
+    "code": "26174",
+    "en": "Turbot, raw",
+    "fr": "Turbot, cru",
+    "ru": "Тюрбо, сырой",
+    "aliases": [
+      "turbot, cru"
+    ]
+  },
+  {
+    "code": "26175",
+    "en": "European whitefish, raw",
+    "fr": "Corégone lavaret ou lavaret, cru",
+    "ru": "Сиг обыкновенный, сырой",
+    "aliases": [
+      "coregone lavaret ou lavaret, cru"
+    ]
+  },
+  {
+    "code": "26178",
+    "en": "Grouper, raw",
+    "fr": "Mérou, cru",
+    "ru": "Групер, сырой",
+    "aliases": [
+      "merou, cru"
+    ]
+  },
+  {
+    "code": "26179",
+    "en": "Albacore, in olive oil, canned, drained",
+    "fr": "Thon germon ou thon blanc, à l'huile d'olive, appertisé, égoutté",
+    "ru": "Тунец длиннопёрый, в оливковом масле, консервированный, без заливки",
+    "aliases": [
+      "thon germon ou thon blanc, a l'huile d'olive, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "26181",
+    "en": "Yellowfin tuna, canned in brine, drained",
+    "fr": "Thon albacore, au naturel, appertisé, égoutté",
+    "ru": "Тунец желтопёрый, в собственном соку, консервированный, без заливки",
+    "aliases": [
+      "thon albacore, au naturel, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "26186",
+    "en": "Mackerel, marinated",
+    "fr": "Maquereau, mariné",
+    "ru": "Скумбрия, маринованная",
+    "aliases": [
+      "maquereau, marine"
+    ]
+  },
+  {
+    "code": "26192",
+    "en": "Pollock, cooked",
+    "fr": "Lieu jaune ou colin, cuit",
+    "ru": "Поллак, приготовленный",
+    "aliases": [
+      "lieu jaune ou colin, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26194",
+    "en": "Blue ling, raw",
+    "fr": "Lingue bleue, crue",
+    "ru": "Мольва голубая, сырая",
+    "aliases": [
+      "lingue bleue, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26201",
+    "en": "Turbot, farmed, raw",
+    "fr": "Turbot, élevage, cru",
+    "ru": "Тюрбо, из аквакультуры, сырой",
+    "aliases": [
+      "turbot, elevage, cru"
+    ]
+  },
+  {
+    "code": "26205",
+    "en": "Mediterranean bass, raw, wild",
+    "fr": "Bar commun ou loup (Méditerranée), sauvage, cru",
+    "ru": "Лаврак обыкновенный средиземноморский, дикого вылова, сырой",
+    "aliases": [
+      "bar commun ou loup (mediterranee), sauvage, cru"
+    ]
+  },
+  {
+    "code": "26206",
+    "en": "Mediterranean bass, raw, farmed",
+    "fr": "Bar commun ou loup (Méditerranée), élevage, cru",
+    "ru": "Лаврак обыкновенный средиземноморский, из аквакультуры, сырой",
+    "aliases": [
+      "bar commun ou loup (mediterranee), elevage, cru"
+    ]
+  },
+  {
+    "code": "26208",
+    "en": "Anglerfish (Lophius budegassa), raw",
+    "fr": "Baudroie rousse ou Lotte, crue",
+    "ru": "Морской чёрт чернобрюхий, сырой",
+    "aliases": [
+      "baudroie rousse ou lotte, crue"
+    ]
+  },
+  {
+    "code": "26210",
+    "en": "Golden redfish, raw",
+    "fr": "Sébaste du nord ou grand sébaste, ou dorade sébaste, ou daurade sébaste, crue",
+    "ru": "Окунь морской золотистый, сырой",
+    "aliases": [
+      "sebaste du nord ou grand sebaste, ou dorade sebaste, ou daurade sebaste, crue"
+    ]
+  },
+  {
+    "code": "26211",
+    "en": "Salmon, microwaved, farmed",
+    "fr": "Saumon, élevage, cuit au micro-onde",
+    "ru": "Лосось, из аквакультуры, из микроволновой печи",
+    "aliases": [
+      "saumon, elevage, cuit au micro-onde"
+    ]
+  },
+  {
+    "code": "26214",
+    "en": "Blue grenadier, raw",
+    "fr": "Hoki de Nouvelle-Zélande, cru",
+    "ru": "Хоки новозеландский, сырой",
+    "aliases": [
+      "hoki de nouvelle-zelande, cru"
+    ]
+  },
+  {
+    "code": "26217",
+    "en": "Salmon, boiled/cooked in water, farmed",
+    "fr": "Saumon, élevage, bouilli/cuit à l'eau",
+    "ru": "Лосось, из аквакультуры, отварной",
+    "aliases": [
+      "saumon, elevage, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26219",
+    "en": "Tub gurnard, raw",
+    "fr": "Grondin perlon, cru",
+    "ru": "Тригла жёлтая, сырая",
+    "aliases": [
+      "grondin perlon, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26223",
+    "en": "Coho salmon, raw",
+    "fr": "Saumon argenté du Pacifique (coho), cru",
+    "ru": "Кижуч, сырой",
+    "aliases": [
+      "saumon argente du pacifique (coho), cru"
+    ]
+  },
+  {
+    "code": "26229",
+    "en": "Salmon, grilled/pan-fried without added fat",
+    "fr": "Saumon, grillé/poêlé",
+    "ru": "Лосось, на гриле или сковороде",
+    "aliases": [
+      "saumon, grille/poele"
+    ]
+  },
+  {
+    "code": "26230",
+    "en": "Salmon, farmed, roasted/baked",
+    "fr": "Saumon, élevage, rôti/cuit au four",
+    "ru": "Лосось, из аквакультуры, запечённый в духовке",
+    "aliases": [
+      "saumon, elevage, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "26233",
+    "en": "Shallow-water Cape hake, frozen, raw",
+    "fr": "Merlu blanc du Cap, surgelé, cru",
+    "ru": "Хек капский, замороженный, сырой",
+    "aliases": [
+      "merlu blanc du cap, surgele, cru"
+    ]
+  },
+  {
+    "code": "26234",
+    "en": "Ling, cooked",
+    "fr": "Julienne ou lingue, cuite",
+    "ru": "Мольва, приготовленная",
+    "aliases": [
+      "julienne ou lingue, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26235",
+    "en": "Horse mackerel, lean (spring, summer), raw",
+    "fr": "Chinchard maigre, cru",
+    "ru": "Ставрида нежирная, сырая",
+    "aliases": [
+      "chinchard maigre, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26236",
+    "en": "Horse mackerel, oily (autumn, winter), raw",
+    "fr": "Chinchard gras, cru",
+    "ru": "Ставрида жирная, сырая",
+    "aliases": [
+      "chinchard gras, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26237",
+    "en": "Atlantic herring, lean, raw",
+    "fr": "Hareng maigre, cru",
+    "ru": "Сельдь нежирная, сырая",
+    "aliases": [
+      "hareng maigre, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26238",
+    "en": "Atlantic herring, oily, raw",
+    "fr": "Hareng gras, cru",
+    "ru": "Сельдь жирная, сырая",
+    "aliases": [
+      "hareng gras, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26247",
+    "en": "Greenland halibut, steamed",
+    "fr": "Flétan du Groënland ou flétan noir ou flétan commun, cuit à la vapeur",
+    "ru": "Палтус чёрный, приготовленный на пару",
+    "aliases": [
+      "fletan du groenland ou fletan noir ou fletan commun, cuit a la vapeur",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26248",
+    "en": "Common sole, grilled/pan-fried without added fat",
+    "fr": "Sole, grillée/poêlée",
+    "ru": "Морской язык, на гриле или сковороде",
+    "aliases": [
+      "sole, grillee/poelee"
+    ]
+  },
+  {
     "code": "26264",
     "en": "Gnocchi, from potato, raw",
     "fr": "Gnocchi à la pomme de terre, à cuire",
@@ -7602,6 +8926,232 @@
     "ru": "Ньокки из манной крупы, для приготовления",
     "aliases": [
       "gnocchi a la semoule, a cuire"
+    ]
+  },
+  {
+    "code": "27000",
+    "en": "Eel, roasted/baked",
+    "fr": "Anguille, rôtie/cuite au four",
+    "ru": "Угорь, запечённый в духовке",
+    "aliases": [
+      "anguille, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "27001",
+    "en": "Eel, boiled/cooked in water",
+    "fr": "Anguille, bouillie/cuite à l'eau",
+    "ru": "Угорь, отварной",
+    "aliases": [
+      "anguille, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "27002",
+    "en": "Northern pike, roasted/baked",
+    "fr": "Brochet, rôti/cuit au four",
+    "ru": "Щука, запечённая в духовке",
+    "aliases": [
+      "brochet, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "27003",
+    "en": "Carp, raw, farmed",
+    "fr": "Carpe,  élevage, crue",
+    "ru": "Карп, из аквакультуры, сырой",
+    "aliases": [
+      "carpe,  elevage, crue"
+    ]
+  },
+  {
+    "code": "27004",
+    "en": "Carp, roasted/baked",
+    "fr": "Carpe, rôtie/cuite au four",
+    "ru": "Карп, запечённый в духовке",
+    "aliases": [
+      "carpe, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "27005",
+    "en": "European perch, roasted/baked",
+    "fr": "Perche ou perche européenne, rôtie/cuite au four",
+    "ru": "Окунь речной, запечённый в духовке",
+    "aliases": [
+      "perche ou perche europeenne, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "27006",
+    "en": "Trout, roasted/baked",
+    "fr": "Truite, rôtie/cuite au four",
+    "ru": "Форель, запечённая в духовке",
+    "aliases": [
+      "truite, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "27007",
+    "en": "Trout, steamed",
+    "fr": "Truite ou truite fario, cuite à la vapeur",
+    "ru": "Форель ручьевая, приготовленная на пару",
+    "aliases": [
+      "truite ou truite fario, cuite a la vapeur",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "27008",
+    "en": "Trout, raw, farmed",
+    "fr": "Truite ou truite fario, élevage, crue",
+    "ru": "Форель ручьевая, из аквакультуры, сырая",
+    "aliases": [
+      "truite ou truite fario, elevage, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "27009",
+    "en": "Rainbow trout, raw, farmed",
+    "fr": "Truite arc en ciel, élevage, crue",
+    "ru": "Форель радужная, из аквакультуры, сырая",
+    "aliases": [
+      "truite arc en ciel, elevage, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "27010",
+    "en": "European perch, raw",
+    "fr": "Perche ou perche européenne, crue",
+    "ru": "Окунь речной, сырой",
+    "aliases": [
+      "perche ou perche europeenne, crue"
+    ]
+  },
+  {
+    "code": "27011",
+    "en": "Northern pike, raw",
+    "fr": "Brochet, cru",
+    "ru": "Щука, сырая",
+    "aliases": [
+      "brochet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "27012",
+    "en": "Sturgeon, raw",
+    "fr": "Esturgeon d’Europe occidentale, cru",
+    "ru": "Осётр атлантический, сырой",
+    "aliases": [
+      "esturgeon d’europe occidentale, cru"
+    ]
+  },
+  {
+    "code": "27014",
+    "en": "Rainbow trout, farmed, roasted/baked",
+    "fr": "Truite arc en ciel, élevage, rôtie/cuite au four",
+    "ru": "Форель радужная, из аквакультуры, запечённая в духовке",
+    "aliases": [
+      "truite arc en ciel, elevage, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "27015",
+    "en": "Rainbow trout, farmed, steamed",
+    "fr": "Truite arc en ciel, élevage, cuite à la vapeur",
+    "ru": "Форель радужная, из аквакультуры, приготовленная на пару",
+    "aliases": [
+      "truite arc en ciel, elevage, cuite a la vapeur",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "27016",
+    "en": "Eel, raw",
+    "fr": "Anguille, crue",
+    "ru": "Угорь, сырой",
+    "aliases": [
+      "anguille, crue"
+    ]
+  },
+  {
+    "code": "27019",
+    "en": "Tilapia, raw",
+    "fr": "Tilapia, cru",
+    "ru": "Тиляпия, сырая",
+    "aliases": [
+      "tilapia, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "27021",
+    "en": "Salmon trout, raw",
+    "fr": "Truite saumonée, crue",
+    "ru": "Форель с розовым мясом, сырая",
+    "aliases": [
+      "truite saumonee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "27023",
+    "en": "Burbot, raw",
+    "fr": "Lotte de rivière, crue",
+    "ru": "Налим, сырой",
+    "aliases": [
+      "lotte de riviere, crue"
+    ]
+  },
+  {
+    "code": "27024",
+    "en": "Pike-perch, raw",
+    "fr": "Sandre, cru",
+    "ru": "Судак, сырой",
+    "aliases": [
+      "sandre, cru"
+    ]
+  },
+  {
+    "code": "27025",
+    "en": "Nile perch, raw",
+    "fr": "Perche du Nil, crue",
+    "ru": "Окунь нильский, сырой",
+    "aliases": [
+      "perche du nil, crue"
+    ]
+  },
+  {
+    "code": "27029",
+    "en": "Trout, smoked, farmed",
+    "fr": "Truite, élevage, fumée",
+    "ru": "Форель, из аквакультуры, копчёная",
+    "aliases": [
+      "truite, elevage, fumee"
+    ]
+  },
+  {
+    "code": "27030",
+    "en": "European bass, roasted/baked",
+    "fr": "Bar commun ou loup, rôti/cuit au four",
+    "ru": "Лаврак обыкновенный, запечённый в духовке",
+    "aliases": [
+      "bar commun ou loup, roti/cuit au four"
+    ]
+  },
+  {
+    "code": "27031",
+    "en": "Gilthead seabream, roasted/baked",
+    "fr": "Dorade royale ou daurade ou vraie daurade, rôtie/cuite au four",
+    "ru": "Дорада золотистая, запечённая в духовке",
+    "aliases": [
+      "dorade royale ou daurade ou vraie daurade, rotie/cuite au four"
     ]
   },
   {
