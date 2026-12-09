@@ -1,5 +1,221 @@
 [
   {
+    "code": "1000",
+    "en": "Pastis (anise-flavoured spirit)",
+    "fr": "Pastis",
+    "ru": "Пастис (анисовый спиртной напиток)",
+    "aliases": [
+      "pastis"
+    ]
+  },
+  {
+    "code": "1001",
+    "en": "Fruit brandy or eau-de-vie",
+    "fr": "Eau de vie de fruits",
+    "ru": "Фруктовая водка (дистиллят)",
+    "aliases": [
+      "eau de vie de fruits"
+    ]
+  },
+  {
+    "code": "1002",
+    "en": "Gin",
+    "fr": "Gin",
+    "ru": "Джин",
+    "aliases": [
+      "gin"
+    ]
+  },
+  {
+    "code": "1003",
+    "en": "Liqueur",
+    "fr": "Liqueur",
+    "ru": "Ликёр",
+    "aliases": [
+      "liqueur"
+    ]
+  },
+  {
+    "code": "1004",
+    "en": "Rum",
+    "fr": "Rhum",
+    "ru": "Ром",
+    "aliases": [
+      "rhum"
+    ]
+  },
+  {
+    "code": "1005",
+    "en": "Whisky",
+    "fr": "Whisky",
+    "ru": "Виски",
+    "aliases": [
+      "whisky"
+    ]
+  },
+  {
+    "code": "1006",
+    "en": "Wine, sweet",
+    "fr": "Vin doux",
+    "ru": "Вино сладкое",
+    "aliases": [
+      "vin doux"
+    ]
+  },
+  {
+    "code": "1007",
+    "en": "Wine-based aperitif",
+    "fr": "Apéritif à base de vin ou vermouth",
+    "ru": "Аперитив на основе вина или вермут",
+    "aliases": [
+      "aperitif a base de vin ou vermouth"
+    ]
+  },
+  {
+    "code": "1008",
+    "en": "Vodka",
+    "fr": "Vodka",
+    "ru": "Водка",
+    "aliases": [
+      "vodka"
+    ]
+  },
+  {
+    "code": "1010",
+    "en": "Anise spirit, diluted (1+5)",
+    "fr": "Pastis, prêt à boire (1+ 5)",
+    "ru": "Пастис, разведённый водой, готовый к употреблению (1 часть на 5 частей воды)",
+    "aliases": [
+      "pastis, pret a boire (1+ 5)"
+    ]
+  },
+  {
+    "code": "1011",
+    "en": "Pastis, alcohol-free, to be diluted",
+    "fr": "Apéritif anisé sans alcool, à diluer",
+    "ru": "Аперитив анисовый безалкогольный, для разведения",
+    "aliases": [
+      "aperitif anise sans alcool, a diluer"
+    ]
+  },
+  {
+    "code": "1012",
+    "en": "Cocktail, rum-based",
+    "fr": "Cocktail à base de rhum",
+    "ru": "Коктейль на основе рома",
+    "aliases": [
+      "cocktail a base de rhum"
+    ]
+  },
+  {
+    "code": "1013",
+    "en": "Cocktail, whisky-based",
+    "fr": "Cocktail à base de whisky",
+    "ru": "Коктейль на основе виски",
+    "aliases": [
+      "cocktail a base de whisky"
+    ]
+  },
+  {
+    "code": "1014",
+    "en": "Pure alcohol",
+    "fr": "Alcool pur",
+    "ru": "Спирт этиловый чистый",
+    "aliases": [
+      "alcool pur"
+    ]
+  },
+  {
+    "code": "1015",
+    "en": "Marsala wine",
+    "fr": "Marsala",
+    "ru": "Марсала (вино)",
+    "aliases": [
+      "marsala"
+    ]
+  },
+  {
+    "code": "1016",
+    "en": "Marsala with eggs",
+    "fr": "Marsala aux oeufs",
+    "ru": "Марсала с яйцом",
+    "aliases": [
+      "marsala aux oeufs"
+    ]
+  },
+  {
+    "code": "1017",
+    "en": "Sangria",
+    "fr": "Sangria, faite maison",
+    "ru": "Сангрия домашняя",
+    "aliases": [
+      "sangria, faite maison"
+    ]
+  },
+  {
+    "code": "1018",
+    "en": "Kir (white wine with blackcurrant liqueur)",
+    "fr": "Kir (vin blanc, crème de cassis)",
+    "ru": "Кир (коктейль из белого вина с черносмородиновым ликёром)",
+    "aliases": [
+      "kir (vin blanc, creme de cassis)"
+    ]
+  },
+  {
+    "code": "1019",
+    "en": "Kir royal (champagne with blackcurrant liqueur)",
+    "fr": "Kir royal (champagne, crème de cassis)",
+    "ru": "Кир рояль (коктейль из шампанского с черносмородиновым ликёром)",
+    "aliases": [
+      "kir royal (champagne, creme de cassis)"
+    ]
+  },
+  {
+    "code": "1021",
+    "en": "Blackcurrant liqueur",
+    "fr": "Crème de cassis",
+    "ru": "Крем де кассис (черносмородиновый ликёр)",
+    "aliases": [
+      "creme de cassis"
+    ]
+  },
+  {
+    "code": "1022",
+    "en": "Cocktail, punch type, 16% alcohol, prepacked",
+    "fr": "Cocktail type punch, 16% alcool, préemballé",
+    "ru": "Коктейль типа пунша, 16 % об., в заводской упаковке",
+    "aliases": [
+      "cocktail type punch, 16% alcool, preemballe"
+    ]
+  },
+  {
+    "code": "1023",
+    "en": "Brandy, Armagnac or Cognac type",
+    "fr": "Eau de vie de vin type armagnac ou cognac",
+    "ru": "Виноградный дистиллят типа арманьяка или коньяка",
+    "aliases": [
+      "eau de vie de vin type armagnac ou cognac"
+    ]
+  },
+  {
+    "code": "1024",
+    "en": "Apple brandy, Calvados type",
+    "fr": "Eau de vie type calvados",
+    "ru": "Плодовый дистиллят типа кальвадоса",
+    "aliases": [
+      "eau de vie type calvados"
+    ]
+  },
+  {
+    "code": "1026",
+    "en": "Sake or rice wine",
+    "fr": "Saké ou alcool de riz",
+    "ru": "Саке или другой рисовый алкогольный напиток",
+    "aliases": [
+      "sake ou alcool de riz"
+    ]
+  },
+  {
     "code": "1027",
     "en": "Plant-based spread-cheese type, with soybean, prepacked",
     "fr": "Spécialité végétale type fromage à tartiner, au soja, préemballée",
@@ -24,6 +240,231 @@
     "ru": "Растительный аналог сыра, ломтиками или тёртый, без сои, в заводской упаковке",
     "aliases": [
       "specialite vegetale type fromage en tranche ou rape, sans soja, preemballee"
+    ]
+  },
+  {
+    "code": "5000",
+    "en": "Beer, dark",
+    "fr": "Bière brune",
+    "ru": "Пиво тёмное",
+    "aliases": [
+      "biere brune"
+    ]
+  },
+  {
+    "code": "5001",
+    "en": "Beer, regular (4-5° alcohol)",
+    "fr": "Bière \"coeur de marché\" (4-5° alcool)",
+    "ru": "Пиво обычной крепости (4–5 % об.)",
+    "aliases": [
+      "biere \"coeur de marche\" (4-5° alcool)"
+    ]
+  },
+  {
+    "code": "5002",
+    "en": "Beer, strong (>8° alcohol)",
+    "fr": "Bière forte (>8° alcool)",
+    "ru": "Пиво крепкое (более 8 % об.)",
+    "aliases": [
+      "biere forte (>8° alcool)"
+    ]
+  },
+  {
+    "code": "5003",
+    "en": "Cider (average)",
+    "fr": "Cidre (aliment moyen)",
+    "ru": "Сидр (усреднённые данные)",
+    "aliases": [
+      "cidre (aliment moyen)"
+    ]
+  },
+  {
+    "code": "5004",
+    "en": "Shandy (beer + lemonade)",
+    "fr": "Panaché (limonade et bière)",
+    "ru": "Панаше (смесь лимонада и пива)",
+    "aliases": [
+      "panache (limonade et biere)"
+    ]
+  },
+  {
+    "code": "5005",
+    "en": "Shandy, prepacked (<1° alcohol), flavoured or plain",
+    "fr": "Panaché préemballé (<1° alc.), aromatisé ou non",
+    "ru": "Панаше, в заводской упаковке, менее 1 % об., с ароматизаторами или без них",
+    "aliases": [
+      "panache preemballe (<1° alc.), aromatise ou non"
+    ]
+  },
+  {
+    "code": "5006",
+    "en": "Cider, dry",
+    "fr": "Cidre brut",
+    "ru": "Сидр брют",
+    "aliases": [
+      "cidre brut"
+    ]
+  },
+  {
+    "code": "5007",
+    "en": "Cider, sweet",
+    "fr": "Cidre doux",
+    "ru": "Сидр сладкий",
+    "aliases": [
+      "cidre doux"
+    ]
+  },
+  {
+    "code": "5008",
+    "en": "Beer, low alcohol-content (3° alcohol)",
+    "fr": "Bière faiblement alcoolisée (3° alcool)",
+    "ru": "Пиво пониженной крепости (3 % об.)",
+    "aliases": [
+      "biere faiblement alcoolisee (3° alcool)"
+    ]
+  },
+  {
+    "code": "5009",
+    "en": "Beer, white",
+    "fr": "Bière blanche",
+    "ru": "Пиво белое",
+    "aliases": [
+      "biere blanche"
+    ]
+  },
+  {
+    "code": "5010",
+    "en": "Beer, special (5-6° alcohol)",
+    "fr": "Bière \"spéciale\" (5-6° alcool)",
+    "ru": "Пиво специальное (5–6 % об.)",
+    "aliases": [
+      "biere \"speciale\" (5-6° alcool)"
+    ]
+  },
+  {
+    "code": "5011",
+    "en": "Beer, from an abbey or brewery (variable alcohol content)",
+    "fr": "Bière \"de spécialités\" ou d'abbaye, régionales ou d'une brasserie (degré d'alcool variable)",
+    "ru": "Пиво особого сорта, аббатское, региональное или фирменное пивоваренное, различной крепости",
+    "aliases": [
+      "biere \"de specialites\" ou d'abbaye, regionales ou d'une brasserie (degre d'alcool variable)"
+    ]
+  },
+  {
+    "code": "5020",
+    "en": "Cider, traditionnal",
+    "fr": "Cidre traditionnel",
+    "ru": "Сидр традиционный",
+    "aliases": [
+      "cidre traditionnel"
+    ]
+  },
+  {
+    "code": "5021",
+    "en": "Cider, half-dry",
+    "fr": "Cidre bouché demi-sec",
+    "ru": "Сидр полусухой, укупоренный пробкой",
+    "aliases": [
+      "cidre bouche demi-sec"
+    ]
+  },
+  {
+    "code": "5022",
+    "en": "Cider, fruit-flavoured",
+    "fr": "Cidre aromatisé aux fruits",
+    "ru": "Сидр с фруктовым ароматом",
+    "aliases": [
+      "cidre aromatise aux fruits"
+    ]
+  },
+  {
+    "code": "5029",
+    "en": "Beer, alcohol-free, sweetened, flavoured or with fruit juice",
+    "fr": "Bière sans alcool, sucrée, aromatisée ou au jus de fruits",
+    "ru": "Пиво безалкогольное, подслащённое, ароматизированное или с фруктовым соком",
+    "aliases": [
+      "biere sans alcool, sucree, aromatisee ou au jus de fruits"
+    ]
+  },
+  {
+    "code": "5030",
+    "en": "Beer, alcohol-free (<1,2° alcohol), without added sugars, flavoured or unflavoured",
+    "fr": "Bière sans alcool (<1,2° alcool) et sans sucres ajoutés, aromatisée ou non",
+    "ru": "Пиво безалкогольное (менее 1,2 % об.), без добавления сахара, с ароматизаторами или без них",
+    "aliases": [
+      "biere sans alcool (<1,2° alcool) et sans sucres ajoutes, aromatisee ou non"
+    ]
+  },
+  {
+    "code": "5100",
+    "en": "Sparkling fruit wine",
+    "fr": "Pétillant de fruits",
+    "ru": "Напиток фруктовый игристый",
+    "aliases": [
+      "petillant de fruits"
+    ]
+  },
+  {
+    "code": "5201",
+    "en": "Wine, white, sparkling",
+    "fr": "Vin blanc mousseux",
+    "ru": "Вино белое игристое",
+    "aliases": [
+      "vin blanc mousseux"
+    ]
+  },
+  {
+    "code": "5207",
+    "en": "Champagne",
+    "fr": "Champagne",
+    "ru": "Шампанское",
+    "aliases": [
+      "champagne"
+    ]
+  },
+  {
+    "code": "5209",
+    "en": "Wine, white, sparkling, flavoured",
+    "fr": "Vin blanc mousseux aromatisé",
+    "ru": "Вино белое игристое ароматизированное",
+    "aliases": [
+      "vin blanc mousseux aromatise"
+    ]
+  },
+  {
+    "code": "5210",
+    "en": "Wine (average)",
+    "fr": "Vin (aliment moyen)",
+    "ru": "Вино (усреднённые данные)",
+    "aliases": [
+      "vin (aliment moyen)"
+    ]
+  },
+  {
+    "code": "5214",
+    "en": "Wine, red",
+    "fr": "Vin rouge",
+    "ru": "Вино красное",
+    "aliases": [
+      "vin rouge"
+    ]
+  },
+  {
+    "code": "5215",
+    "en": "Wine, white, dry",
+    "fr": "Vin blanc sec",
+    "ru": "Вино белое сухое",
+    "aliases": [
+      "vin blanc sec"
+    ]
+  },
+  {
+    "code": "5216",
+    "en": "Wine, rose",
+    "fr": "Vin rosé",
+    "ru": "Вино розовое",
+    "aliases": [
+      "vin rose"
     ]
   },
   {
