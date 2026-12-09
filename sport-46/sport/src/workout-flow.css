@@ -513,3 +513,5 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .panel-screen:has(.wf-card-bar){top:0;bottom:0;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
 .panel-screen:has(.wf-card-bar)::after{border-radius:0}
 .panel-screen:has(.wf-card-bar)>.panel-body{padding-top:8px}
+/* 32. Меню ⋯ виджета — по ширине пунктов, правым краем под ⋯ (Астамур 09.12.2026) */
+.exercise-menu.wf-ex-menu.wf-bar-menu{right:auto;width:max-content;max-width:calc(100vw - 16px)}
