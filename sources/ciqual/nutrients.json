@@ -1,0 +1,742 @@
+[
+  {
+    "id": "327",
+    "name": {
+      "fr": "Energie, Règlement UE N° 1169/2011 (kJ/100 g)",
+      "en": "Energy, Regulation EU No 1169/2011 (kJ/100g)"
+    },
+    "nameRu": "Энергия по Регламенту ЕС № 1169/2011, кДж",
+    "unit": "kJ",
+    "numberCount": 3339
+  },
+  {
+    "id": "328",
+    "name": {
+      "fr": "Energie, Règlement UE N° 1169/2011 (kcal/100 g)",
+      "en": "Energy, Regulation EU No 1169/2011 (kcal/100g)"
+    },
+    "nameRu": "Энергия по Регламенту ЕС № 1169/2011, ккал",
+    "unit": "kcal",
+    "numberCount": 3339
+  },
+  {
+    "id": "332",
+    "name": {
+      "fr": "Energie, N x facteur Jones, avec fibres (kJ/100 g)",
+      "en": "Energy, N x Jones' factor, with fibres (kJ/100g)"
+    },
+    "nameRu": "Энергия с учётом клетчатки и коэффициентов Джонса, кДж",
+    "unit": "kJ",
+    "numberCount": 3339
+  },
+  {
+    "id": "333",
+    "name": {
+      "fr": "Energie, N x facteur Jones, avec fibres (kcal/100 g)",
+      "en": "Energy, N x Jones' factor, with fibres (kcal/100g)"
+    },
+    "nameRu": "Энергия с учётом клетчатки и коэффициентов Джонса, ккал",
+    "unit": "kcal",
+    "numberCount": 3339
+  },
+  {
+    "id": "400",
+    "name": {
+      "fr": "Eau (g/100 g)",
+      "en": "Water (g/100g)"
+    },
+    "nameRu": "Вода",
+    "unit": "g",
+    "numberCount": 2934
+  },
+  {
+    "id": "10000",
+    "name": {
+      "fr": "Cendres (g/100 g)",
+      "en": "Ash (g/100g)"
+    },
+    "nameRu": "Зола",
+    "unit": "g",
+    "numberCount": 3338
+  },
+  {
+    "id": "10004",
+    "name": {
+      "fr": "Sel chlorure de sodium (g/100 g)",
+      "en": "Salt (g/100g)"
+    },
+    "nameRu": "Соль в пересчёте на хлорид натрия",
+    "unit": "g",
+    "numberCount": 3141
+  },
+  {
+    "id": "10110",
+    "name": {
+      "fr": "Sodium (mg/100 g)",
+      "en": "Sodium (mg/100g)"
+    },
+    "nameRu": "Натрий",
+    "unit": "mg",
+    "numberCount": 2929
+  },
+  {
+    "id": "10120",
+    "name": {
+      "fr": "Magnésium (mg/100 g)",
+      "en": "Magnesium (mg/100g)"
+    },
+    "nameRu": "Магний",
+    "unit": "mg",
+    "numberCount": 2566
+  },
+  {
+    "id": "10150",
+    "name": {
+      "fr": "Phosphore (mg/100 g)",
+      "en": "Phosphorus (mg/100g)"
+    },
+    "nameRu": "Фосфор",
+    "unit": "mg",
+    "numberCount": 2488
+  },
+  {
+    "id": "10170",
+    "name": {
+      "fr": "Chlorure (mg/100 g)",
+      "en": "Chloride (mg/100g)"
+    },
+    "nameRu": "Хлорид",
+    "unit": "mg",
+    "numberCount": 1389
+  },
+  {
+    "id": "10190",
+    "name": {
+      "fr": "Potassium (mg/100 g)",
+      "en": "Potassium (mg/100g)"
+    },
+    "nameRu": "Калий",
+    "unit": "mg",
+    "numberCount": 2604
+  },
+  {
+    "id": "10200",
+    "name": {
+      "fr": "Calcium (mg/100 g)",
+      "en": "Calcium (mg/100g)"
+    },
+    "nameRu": "Кальций",
+    "unit": "mg",
+    "numberCount": 2676
+  },
+  {
+    "id": "10251",
+    "name": {
+      "fr": "Manganèse (mg/100 g)",
+      "en": "Manganese (mg/100g)"
+    },
+    "nameRu": "Марганец",
+    "unit": "mg",
+    "numberCount": 2071
+  },
+  {
+    "id": "10260",
+    "name": {
+      "fr": "Fer (mg/100 g)",
+      "en": "Iron (mg/100g)"
+    },
+    "nameRu": "Железо",
+    "unit": "mg",
+    "numberCount": 2459
+  },
+  {
+    "id": "10290",
+    "name": {
+      "fr": "Cuivre (mg/100 g)",
+      "en": "Copper (mg/100g)"
+    },
+    "nameRu": "Медь",
+    "unit": "mg",
+    "numberCount": 2130
+  },
+  {
+    "id": "10300",
+    "name": {
+      "fr": "Zinc (mg/100 g)",
+      "en": "Zinc (mg/100g)"
+    },
+    "nameRu": "Цинк",
+    "unit": "mg",
+    "numberCount": 2361
+  },
+  {
+    "id": "10340",
+    "name": {
+      "fr": "Sélénium (µg/100 g)",
+      "en": "Selenium (µg/100g)"
+    },
+    "nameRu": "Селен",
+    "unit": "µg",
+    "numberCount": 1131
+  },
+  {
+    "id": "10530",
+    "name": {
+      "fr": "Iode (µg/100 g)",
+      "en": "Iodine (µg/100g)"
+    },
+    "nameRu": "Йод",
+    "unit": "µg",
+    "numberCount": 1291
+  },
+  {
+    "id": "25000",
+    "name": {
+      "fr": "Protéines, N x facteur de Jones (g/100 g)",
+      "en": "Protein (g/100g)"
+    },
+    "nameRu": "Белок по коэффициентам Джонса",
+    "unit": "g",
+    "numberCount": 3451
+  },
+  {
+    "id": "25003",
+    "name": {
+      "fr": "Protéines, N x 6.25 (g/100 g)",
+      "en": "Protein, crude, N x 6.25 (g/100g)"
+    },
+    "nameRu": "Белок по азоту с коэффициентом 6,25",
+    "unit": "g",
+    "numberCount": 3451
+  },
+  {
+    "id": "31000",
+    "name": {
+      "fr": "Glucides (g/100 g)",
+      "en": "Carbohydrate (g/100g)"
+    },
+    "nameRu": "Углеводы",
+    "unit": "g",
+    "numberCount": 3272
+  },
+  {
+    "id": "32000",
+    "name": {
+      "fr": "Sucres (g/100 g)",
+      "en": "Sugars (g/100g)"
+    },
+    "nameRu": "Сахара",
+    "unit": "g",
+    "numberCount": 2996
+  },
+  {
+    "id": "32210",
+    "name": {
+      "fr": "Fructose (g/100 g)",
+      "en": "Fructose (g/100g)"
+    },
+    "nameRu": "Фруктоза",
+    "unit": "g",
+    "numberCount": 1249
+  },
+  {
+    "id": "32220",
+    "name": {
+      "fr": "Galactose (g/100 g)",
+      "en": "Galactose (g/100g)"
+    },
+    "nameRu": "Галактоза",
+    "unit": "g",
+    "numberCount": 306
+  },
+  {
+    "id": "32250",
+    "name": {
+      "fr": "Glucose (g/100 g)",
+      "en": "Glucose (g/100g)"
+    },
+    "nameRu": "Глюкоза",
+    "unit": "g",
+    "numberCount": 1415
+  },
+  {
+    "id": "32410",
+    "name": {
+      "fr": "Lactose (g/100 g)",
+      "en": "Lactose (g/100g)"
+    },
+    "nameRu": "Лактоза",
+    "unit": "g",
+    "numberCount": 788
+  },
+  {
+    "id": "32430",
+    "name": {
+      "fr": "Maltose (g/100 g)",
+      "en": "Maltose (g/100g)"
+    },
+    "nameRu": "Мальтоза",
+    "unit": "g",
+    "numberCount": 896
+  },
+  {
+    "id": "32480",
+    "name": {
+      "fr": "Saccharose (g/100 g)",
+      "en": "Sucrose (g/100g)"
+    },
+    "nameRu": "Сахароза",
+    "unit": "g",
+    "numberCount": 1330
+  },
+  {
+    "id": "33110",
+    "name": {
+      "fr": "Amidon (g/100 g)",
+      "en": "Starch (g/100g)"
+    },
+    "nameRu": "Крахмал",
+    "unit": "g",
+    "numberCount": 2094
+  },
+  {
+    "id": "34000",
+    "name": {
+      "fr": "Polyols totaux (g/100 g)",
+      "en": "Polyols (g/100g)"
+    },
+    "nameRu": "Полиолы, всего",
+    "unit": "g",
+    "numberCount": 2402
+  },
+  {
+    "id": "34100",
+    "name": {
+      "fr": "Fibres alimentaires (g/100 g)",
+      "en": "Fibres (g/100g)"
+    },
+    "nameRu": "Пищевые волокна",
+    "unit": "g",
+    "numberCount": 3239
+  },
+  {
+    "id": "40000",
+    "name": {
+      "fr": "Lipides (g/100 g)",
+      "en": "Fat (g/100g)"
+    },
+    "nameRu": "Жир",
+    "unit": "g",
+    "numberCount": 3283
+  },
+  {
+    "id": "40302",
+    "name": {
+      "fr": "AG saturés (g/100 g)",
+      "en": "FA saturated (g/100g)"
+    },
+    "nameRu": "Насыщенные жирные кислоты",
+    "unit": "g",
+    "numberCount": 3093
+  },
+  {
+    "id": "40303",
+    "name": {
+      "fr": "AG monoinsaturés (g/100 g)",
+      "en": "FA mono (g/100g)"
+    },
+    "nameRu": "Мононенасыщенные жирные кислоты",
+    "unit": "g",
+    "numberCount": 2567
+  },
+  {
+    "id": "40304",
+    "name": {
+      "fr": "AG polyinsaturés (g/100 g)",
+      "en": "FA poly (g/100g)"
+    },
+    "nameRu": "Полиненасыщенные жирные кислоты",
+    "unit": "g",
+    "numberCount": 2554
+  },
+  {
+    "id": "40400",
+    "name": {
+      "fr": "AG 4:0, butyrique (g/100 g)",
+      "en": "FA 4:0 (g/100g)"
+    },
+    "nameRu": "Масляная кислота (4:0)",
+    "unit": "g",
+    "numberCount": 1403
+  },
+  {
+    "id": "40600",
+    "name": {
+      "fr": "AG 6:0, caproïque (g/100 g)",
+      "en": "FA 6:0 (g/100g)"
+    },
+    "nameRu": "Капроновая кислота (6:0)",
+    "unit": "g",
+    "numberCount": 1403
+  },
+  {
+    "id": "40800",
+    "name": {
+      "fr": "AG 8:0, caprylique (g/100 g)",
+      "en": "FA 8:0 (g/100g)"
+    },
+    "nameRu": "Каприловая кислота (8:0)",
+    "unit": "g",
+    "numberCount": 1522
+  },
+  {
+    "id": "41000",
+    "name": {
+      "fr": "AG 10:0, caprique (g/100 g)",
+      "en": "FA 10:0 (g/100g)"
+    },
+    "nameRu": "Каприновая кислота (10:0)",
+    "unit": "g",
+    "numberCount": 1509
+  },
+  {
+    "id": "41200",
+    "name": {
+      "fr": "AG 12:0, laurique (g/100 g)",
+      "en": "FA 12:0 (g/100g)"
+    },
+    "nameRu": "Лауриновая кислота (12:0)",
+    "unit": "g",
+    "numberCount": 1772
+  },
+  {
+    "id": "41400",
+    "name": {
+      "fr": "AG 14:0, myristique (g/100 g)",
+      "en": "FA 14:0 (g/100g)"
+    },
+    "nameRu": "Миристиновая кислота (14:0)",
+    "unit": "g",
+    "numberCount": 2030
+  },
+  {
+    "id": "41600",
+    "name": {
+      "fr": "AG 16:0, palmitique (g/100 g)",
+      "en": "FA 16:0 (g/100g)"
+    },
+    "nameRu": "Пальмитиновая кислота (16:0)",
+    "unit": "g",
+    "numberCount": 2189
+  },
+  {
+    "id": "41800",
+    "name": {
+      "fr": "AG 18:0, stéarique (g/100 g)",
+      "en": "FA 18:0 (g/100g)"
+    },
+    "nameRu": "Стеариновая кислота (18:0)",
+    "unit": "g",
+    "numberCount": 2179
+  },
+  {
+    "id": "41819",
+    "name": {
+      "fr": "AG 18:1 9c (n-9), oléique (g/100 g)",
+      "en": "FA 18:1 n-9 cis (g/100g)"
+    },
+    "nameRu": "Олеиновая кислота (18:1, цис-9)",
+    "unit": "g",
+    "numberCount": 1812
+  },
+  {
+    "id": "41826",
+    "name": {
+      "fr": "AG 18:2 9c,12c (n-6), linoléique (g/100 g)",
+      "en": "FA 18:2 9c,12c (n-6) (g/100g)"
+    },
+    "nameRu": "Линолевая кислота (18:2, цис-9,12)",
+    "unit": "g",
+    "numberCount": 1898
+  },
+  {
+    "id": "41833",
+    "name": {
+      "fr": "AG 18:3 c9,c12,c15 (n-3), alpha-linolénique (g/100 g)",
+      "en": "FA 18:3 c9,c12,c15 (n-3) (g/100g)"
+    },
+    "nameRu": "Альфа-линоленовая кислота (18:3, цис-9,12,15)",
+    "unit": "g",
+    "numberCount": 1892
+  },
+  {
+    "id": "42046",
+    "name": {
+      "fr": "AG 20:4 5c,8c,11c,14c (n-6), arachidonique (g/100 g)",
+      "en": "FA 20:4 5c,8c,11c,14c (n-6) (g/100g)"
+    },
+    "nameRu": "Арахидоновая кислота (20:4, цис-5,8,11,14)",
+    "unit": "g",
+    "numberCount": 976
+  },
+  {
+    "id": "42053",
+    "name": {
+      "fr": "AG 20:5 5c,8c,11c,14c,17c (n-3) EPA (g/100 g)",
+      "en": "FA 20:5 5c,8c,11c,14c,17c (n-3) EPA (g/100g)"
+    },
+    "nameRu": "Эйкозапентаеновая кислота (ЭПК)",
+    "unit": "g",
+    "numberCount": 1636
+  },
+  {
+    "id": "42263",
+    "name": {
+      "fr": "AG 22:6 4c,7c,10c,13c,16c,19c (n-3) DHA (g/100 g)",
+      "en": "FA 22:6 4c,7c,10c,13c,16c,19c (n-3) DHA (g/100g)"
+    },
+    "nameRu": "Докозагексаеновая кислота (ДГК)",
+    "unit": "g",
+    "numberCount": 1560
+  },
+  {
+    "id": "51104",
+    "name": {
+      "fr": "Activité vitaminique A, équivalents rétinol (µg/100 g)",
+      "en": "Vitamin A activity, retinol equivalent (µg/100mg)"
+    },
+    "nameRu": "Активность витамина A в ретиноловых эквивалентах",
+    "unit": "µg",
+    "numberCount": 1922
+  },
+  {
+    "id": "51200",
+    "name": {
+      "fr": "Rétinol (µg/100 g)",
+      "en": "Retinol (µg/100g)"
+    },
+    "nameRu": "Ретинол",
+    "unit": "µg",
+    "numberCount": 2223
+  },
+  {
+    "id": "51330",
+    "name": {
+      "fr": "Beta-Carotène (µg/100 g)",
+      "en": "Beta-carotene (µg/100g)"
+    },
+    "nameRu": "Бета-каротин",
+    "unit": "µg",
+    "numberCount": 1641
+  },
+  {
+    "id": "52100",
+    "name": {
+      "fr": "Vitamine D (µg/100 g)",
+      "en": "Vitamin D (µg/100g)"
+    },
+    "nameRu": "Витамин D",
+    "unit": "µg",
+    "numberCount": 1437
+  },
+  {
+    "id": "52200",
+    "name": {
+      "fr": "Vitamine D2 (ergocalciférol) (µg/100 g)",
+      "en": "Vitamin D2 (ergocalciferol) (µg/100g)"
+    },
+    "nameRu": "Витамин D2 (эргокальциферол)",
+    "unit": "µg",
+    "numberCount": 899
+  },
+  {
+    "id": "52300",
+    "name": {
+      "fr": "Vitamine D3 (cholécalciférol) (µg/100 g)",
+      "en": "Vitamin D3 (cholecalciferol) (µg/100g)"
+    },
+    "nameRu": "Витамин D3 (холекальциферол)",
+    "unit": "µg",
+    "numberCount": 1483
+  },
+  {
+    "id": "53100",
+    "name": {
+      "fr": "Vitamine E (mg/100 g)",
+      "en": "Vitamin E (mg/100g)"
+    },
+    "nameRu": "Витамин E",
+    "unit": "mg",
+    "numberCount": 587
+  },
+  {
+    "id": "54101",
+    "name": {
+      "fr": "Vitamine K1 (µg/100 g)",
+      "en": "Vitamin K1 (µg/100g)"
+    },
+    "nameRu": "Витамин K1",
+    "unit": "µg",
+    "numberCount": 1296
+  },
+  {
+    "id": "54104",
+    "name": {
+      "fr": "Vitamine K2 (µg/100 g)",
+      "en": "Vitamin K2 (µg/100g)"
+    },
+    "nameRu": "Витамин K2",
+    "unit": "µg",
+    "numberCount": 102
+  },
+  {
+    "id": "55100",
+    "name": {
+      "fr": "Vitamine C (mg/100 g)",
+      "en": "Vitamin C (mg/100g)"
+    },
+    "nameRu": "Витамин C",
+    "unit": "mg",
+    "numberCount": 1803
+  },
+  {
+    "id": "56100",
+    "name": {
+      "fr": "Vitamine B1 ou Thiamine (mg/100 g)",
+      "en": "Vitamin B1 or Thiamin (mg/100g)"
+    },
+    "nameRu": "Витамин B1 (тиамин)",
+    "unit": "mg",
+    "numberCount": 2203
+  },
+  {
+    "id": "56200",
+    "name": {
+      "fr": "Vitamine B2 ou Riboflavine (mg/100 g)",
+      "en": "Vitamin B2 or Riboflavin (mg/100g)"
+    },
+    "nameRu": "Витамин B2 (рибофлавин)",
+    "unit": "mg",
+    "numberCount": 2133
+  },
+  {
+    "id": "56310",
+    "name": {
+      "fr": "Vitamine B3 ou PP ou Niacine (mg/100 g)",
+      "en": "Vitamin B3 or Niacin (mg/100g)"
+    },
+    "nameRu": "Витамин B3 (ниацин)",
+    "unit": "mg",
+    "numberCount": 2203
+  },
+  {
+    "id": "56400",
+    "name": {
+      "fr": "Vitamine B5 ou Acide pantothénique (mg/100 g)",
+      "en": "Vitamin B5 or Pantothenic acid (mg/100g)"
+    },
+    "nameRu": "Витамин B5 (пантотеновая кислота)",
+    "unit": "mg",
+    "numberCount": 2280
+  },
+  {
+    "id": "56500",
+    "name": {
+      "fr": "Vitamine B6 (mg/100 g)",
+      "en": "Vitamin B6 (mg/100g)"
+    },
+    "nameRu": "Витамин B6",
+    "unit": "mg",
+    "numberCount": 2357
+  },
+  {
+    "id": "56600",
+    "name": {
+      "fr": "Vitamine B12 (µg/100 g)",
+      "en": "Vitamin B12 (µg/100g)"
+    },
+    "nameRu": "Витамин B12",
+    "unit": "µg",
+    "numberCount": 2030
+  },
+  {
+    "id": "56700",
+    "name": {
+      "fr": "Vitamine B9 ou Folates totaux (µg/100 g)",
+      "en": "Vitamin B9 or total folates (µg/100g)"
+    },
+    "nameRu": "Фолаты, всего",
+    "unit": "µg",
+    "numberCount": 1433
+  },
+  {
+    "id": "56702",
+    "name": {
+      "fr": "Vitamine B9 ou Folates totaux, équivalents folates alimentaires, DFE (µg/100 g)",
+      "en": "Vitamin B9 or total folates, dietary folate equivalents, DFE (µg/100g)"
+    },
+    "nameRu": "Пищевые фолатные эквиваленты",
+    "unit": "µg",
+    "numberCount": 908
+  },
+  {
+    "id": "56704",
+    "name": {
+      "fr": "Folates intrinsèques (µg/100 g)",
+      "en": "Intrinsic folate (µg/100 g)"
+    },
+    "nameRu": "Природные фолаты",
+    "unit": "µg",
+    "numberCount": 874
+  },
+  {
+    "id": "56708",
+    "name": {
+      "fr": "Acide folique (enrichissement) (µg/100 g)",
+      "en": "Folic acid (enrichment) (µg/100g)"
+    },
+    "nameRu": "Добавленная фолиевая кислота",
+    "unit": "µg",
+    "numberCount": 1457
+  },
+  {
+    "id": "60000",
+    "name": {
+      "fr": "Alcool (éthanol) (g/100 g)",
+      "en": "Alcohol (g/100g)"
+    },
+    "nameRu": "Этанол",
+    "unit": "g",
+    "numberCount": 3466
+  },
+  {
+    "id": "65000",
+    "name": {
+      "fr": "Acides organiques (g/100 g)",
+      "en": "Organic acids (g/100g)"
+    },
+    "nameRu": "Органические кислоты",
+    "unit": "g",
+    "numberCount": 2220
+  },
+  {
+    "id": "71010",
+    "name": {
+      "fr": "Alpha-tocophérol (vitamine E) (mg/100 g)",
+      "en": "Alpha-tocopherol (vitamine E)(mg/100g)"
+    },
+    "nameRu": "Альфа-токоферол",
+    "unit": "mg",
+    "numberCount": 1563
+  },
+  {
+    "id": "75100",
+    "name": {
+      "fr": "Cholestérol (mg/100 g)",
+      "en": "Cholesterol (mg/100g)"
+    },
+    "nameRu": "Холестерин",
+    "unit": "mg",
+    "numberCount": 2430
+  }
+]
