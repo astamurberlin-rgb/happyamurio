@@ -225,7 +225,7 @@ async function googleSay(text,next){
  else j={error:'нет входа'};
  if(j.audio&&text.length<=40)cache.set(text,j.audio);
  if(!j.audio){
-  if(!gWarn){gWarn=true;note('Голос Google не ответил ('+(j.error==='no_tts_key'?'ключ Google ещё не подключён':j.error==='tts_limit'?'дневной предел 30 000 знаков':esc(String(j.error||'ошибка')))+'). Читаю голосом телефона.')}
+  if(!gWarn&&j.error!=='tts_limit'&&j.error!=='tts_month'){gWarn=true;note('Голос Google не ответил ('+(j.error==='no_tts_key'?'ключ Google ещё не подключён':j.error==='tts_limit'?'дневной предел 30 000 знаков':esc(String(j.error||'ошибка')))+'). Читаю голосом телефона.')}
   phoneSay(text,next);return;
  }
  try{if(!AUD)AUD=new Audio();AUD.muted=false;AUD.onended=fin;AUD.onerror=fin;AUD.src='data:audio/mpeg;base64,'+j.audio;
@@ -319,7 +319,7 @@ async function gListen(){
   var at=await token(),j={};
   try{var r=await pass.fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify({mode:'stt',text:'stt',audio:b64pcm(chunks,ac.sampleRate),now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}
   if(!talk)return;
-  if(j.error==='no_stt_key'||(j.error==='stt'&&j.status===403)){STT=false;if(SR){listen();return}setTalk(false,NOSR);return}
+  if(j.error==='no_stt_key'||j.error==='stt_limit'||j.error==='stt_month'||(j.error==='stt'&&j.status===403)){STT=false;if(SR){listen();return}setTalk(false,NOSR);return}   // предел дня или месяца (08.12.2026) — молча на распознавание телефона
   if(j.error){setTalk(false,'Распознавание не ответило ('+(j.error==='stt_limit'?'дневной предел 30 минут':esc(String(j.error)))+').');return}
   t=String(j.text||'').trim();
   if(!t){speakThen('Не расслышал. Повтори?',gListen);return}
@@ -581,6 +581,8 @@ function talkTurn(chat,m,ctx){
 function rulesOwn(chat,m){
  if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
  var S=MealBot.state(chat);if(S.ask||(S.pend&&S.pend.length))return true;
+ /* правила ждут ответа: «Записать так?», «Что было на обед?», уточнение даты — отвечают они же (08.12.2026: «всё правильно» уходило в Haiku, запись терялась) */
+ if(S.offer||S.mealWait||S.whenAsk)return true;
  /* идёт настройка (цели, время приёмов, фастинг) или фраза её начинает — отвечают правила, вопрос не теряется (07.12.2026: «24.05 1986» ушло в Haiku) */
  if(window.MealBotSteps&&(MealBotSteps.active(S)||MealBotSteps.starts&&MealBotSteps.starts(m.text)))return true;
  /* справка о приложении («цели», «открой настройки») — тоже правила: ответ из приложения, с кнопкой (07.12.2026) */

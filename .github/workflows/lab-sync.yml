@@ -1,0 +1,27 @@
+# Общие ветки лабораторий (09.12.2026): после каждого изменения main GitHub сам вливает его в lab-day, lab-meal и lab-sport,
+# чтобы невыпущенные правки всегда лежали поверх свежего выпуска. Ветки ещё нет — пропускает. Вливание не прошло из-за
+# расхождения — ветку не трогает и помечает запуск ошибкой: вливает чат, который работает с этой веткой следующим.
+name: main в общие ветки лабораторий
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Влить main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          failed=""
+          for b in lab-day lab-meal lab-sport; do
+            if ! git ls-remote --exit-code --heads origin "$b" >/dev/null; then echo "$b: ветки нет, пропуск"; continue; fi
+            git checkout -q -B "$b" "origin/$b"
+            if git merge --no-edit origin/main; then git push origin "$b"; else git merge --abort; failed="$failed $b"; fi
+          done
+          if [ -n "$failed" ]; then echo "Не влилось:$failed"; exit 1; fi

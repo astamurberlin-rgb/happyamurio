@@ -88,7 +88,7 @@ function sumKnown(values,weights){
 function partial(food,key){var f=fieldFor(food,key);if(f)return !!(f.partial&&f.status==='value');return !!(food&&Array.isArray(food.pt)&&food.pt.indexOf(key)>=0)}   // строка каталога по рецепту (домашние блюда): ключи неполных сумм — в pt
 function fromFood(food,fields,readBls,options){
  options=options||{};var at=options.at||new Date().toISOString(),out=clone(food||{}),copy=!!options.copy;
- if(out.composition&&out.composition.version!==1)throw Error('Эта версия состава новее редактора. Обнови Happy Meal.');
+ if(out.composition&&out.composition.version!==1)throw Error('Этот продукт сохранён в более новой версии Happy Meal. Обнови приложение.');
  if(!out.composition){
    out.composition={version:1,basisGrams:100,fields:(fields||MAC_FIELDS.map(function(x){return {key:x[0],title:x[1],unit:x[2],group:'main'}})).map(function(f){
      var v=value(food,f.key,readBls);
@@ -118,7 +118,7 @@ function validate(food){
  var keys=new Set(),targets=new Set();
  c.fields.forEach(function(f){
    if(!f.key||keys.has(f.key))throw Error('Одно свойство добавлено дважды');keys.add(f.key);
-   if(f.kind!=='standard'&&f.kind!=='custom')throw Error('Неизвестный тип свойства');
+   if(f.kind!=='standard'&&f.kind!=='custom')throw Error('Это свойство не поддерживается. Убери его строку.');
    if(f.kind==='custom'&&!f.key.startsWith('prop:'))throw Error('У своего свойства должен быть собственный идентификатор');
    if(!String(f.name||'').trim()||!String(f.unit||'').trim()||!String(f.category||'').trim())throw Error('Укажи название, единицу и категорию свойства');
    if(!ORIGINS.includes(f.origin)||!STATES.includes(f.status))throw Error('Проверь происхождение и состояние показателя');

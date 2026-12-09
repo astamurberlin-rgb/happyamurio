@@ -197,7 +197,23 @@ function apply(db,d,used,today,now){
   db.mealRules={kcal:d.rules.kcal,gap:d.rules.gap,fast:fast};
   if(history&&history.length) db.mealRules.fastVersions=history;
 }
-var api={DAY:DAY,STEP:STEP,RULES:RULES,WEEK:WEEK,clock:clock,preset:preset,kindOf:kindOf,inChain:inChain,hasWin:hasWin,tiles:tiles,tile:tile,chain:chain,rules:rules,
+/* Порядок приёмов дня (Астамур 08.12.2026): основной приём не начинается раньше последней записи прежних основных
+   и не позже первой записи следующих; перекусы стоят где угодно и границ не дают. Одно правило на меню «Выбрать» и бота.
+   sections — приёмы дня по порядку, items — записи дня {id,sec,t}, skip — записи, которые переносятся, to — куда.
+   Ответ: {lo:{m,t,k,s}|null, hi:{…}|null} — самая поздняя запись прежних основных и самая ранняя следующих. */
+function bounds(sections,items,skip,to){
+  var list=(sections||[]).filter(function(s){ return kindOf(s)!=='snack' }), i=list.findIndex(function(s){ return s.k===to }), b={lo:null,hi:null};
+  if(i<0) return b;
+  (items||[]).forEach(function(x){
+    if(skip&&skip.indexOf(x)>=0) return;
+    var j=list.findIndex(function(s){ return s.k===x.sec }), mm=/^(\d{1,2}):(\d{2})$/.exec(String(x.t||'')), m=mm?+mm[1]*60+ +mm[2]:null; if(j<0||m==null||j===i) return;
+    var t=(mm[1].length<2?'0':'')+mm[1]+':'+mm[2];
+    if(j<i&&(b.lo==null||m>b.lo.m)) b.lo={m:m,t:t,s:list[j].t,k:list[j].k};
+    if(j>i&&(b.hi==null||m<b.hi.m)) b.hi={m:m,t:t,s:list[j].t,k:list[j].k};
+  });
+  return b;
+}
+var api={DAY:DAY,STEP:STEP,RULES:RULES,WEEK:WEEK,clock:clock,preset:preset,kindOf:kindOf,bounds:bounds,inChain:inChain,hasWin:hasWin,tiles:tiles,tile:tile,chain:chain,rules:rules,
   weekDays:weekDays,contains:contains,duration:duration,segments:segments,periodAt:periodAt,limits:limits,moveEdge:moveEdge,addRow:addRow,removeRow:removeRow,
   reorder:reorder,moveWrap:moveWrap,classify:classify,at:at,pick:pick,draft:draft,switchFast:switchFast,toggleDay:toggleDay,apply:apply,sameRows:sameRows};
 if(typeof document==='undefined') return api;
@@ -208,7 +224,7 @@ var GRIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12M6 12h12M6
 var CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
 var DAY_SHORT=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'], DAY_FULL=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
 var ROWH=64, WHY={
-  named:'Ты назвал приём — он важнее времени и калорий.',
+  named:'Название приёма важнее времени и калорий.',
   snackPeriod:'Время попадает в период перекуса. Калории не важны.',
   first:'Первая еда в этом периоде — основной приём, даже если калорий немного.',
   near:'Прошло не больше {gap} мин после прошлой записи — это продолжение.',

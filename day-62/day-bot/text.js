@@ -71,7 +71,7 @@ const DayChatText = (() => {
 
   function dayOf(p, clock) {
     const said = [p.preDay, p.dayText].filter(s => s.trim());
-    if (said.length > 1) return {message:'Ты назвал два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.'};
+    if (said.length > 1) return {message:'Во фразе два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.'};
     if (!said.length) return {iso:isoOf(clock)};
     const word = said[0].match(wordDay)?.[1];
     if (word) return {iso:shifted(word, clock)};
