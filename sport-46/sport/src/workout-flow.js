@@ -1146,6 +1146,8 @@ function wfCardWrap(html,id){
  start.remove();
  root.querySelectorAll('[data-action="edit-template"]').forEach(b=>{b.hidden=true;b.classList.add('wf-card-edit-src');});
  root.insertAdjacentHTML('afterbegin',wfCardBar(t));
+ // Подписи «Упражнения» нет, как в идущей тренировке (Астамур 09.12.2026: «и так понятно»).
+ root.querySelectorAll('.wf-plan-title .wf-card-edit-src').forEach(b=>root.append(b));root.querySelector('.wf-plan-title')?.remove();
  return root.innerHTML;
 }
 {const a=renderTemplateCard;renderTemplateCard=function(id){return wfCardWrap(a(id),id);};}
