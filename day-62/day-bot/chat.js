@@ -1965,6 +1965,16 @@
       const old = existing(kind, m[1]) || (W.names[m[1]] && existing(kind, W.names[m[1]]));
       if (old) { already(kind, old); return true; }
       if (W.names[m[1]]) { same(() => create(kind, W.names[m[1]]))(); return true; }
+      // Название сказано, но его нет в словаре («заведи счётчик чай») — предложить его, а не спрашивать заново (09.12.2026).
+      const offered = cap(m[1]);
+      if (m[1].split(' ').length <= 3 && !/\d/u.test(m[1])) {
+        ask('Создать ' + (kind === 'time' ? 'тег с временем' : 'счётчик') + ' «' + offered + '»?', [
+          {name:'Создать «' + offered + '»', run:same(() => start(kind, offered))},
+          {name:'Другое название', run:() => askName(kind)},
+          {name:'Не надо', run:() => bubble('Хорошо, ничего не создаю.')}
+        ]);
+        return true;
+      }
       askName(kind);
       return true;
     }
@@ -3056,7 +3066,17 @@
       const options = DaySpeech.choices(made.metric);
       const said = plan.value?.number != null ? options.filter(o => o.value === plan.value.number) :
         plan.value?.word ? options.filter(o => DaySpeech.clean(o.label) === plan.value.word) : [];
-      const context = {date:plan.date, section, added:undoAll, addedText:text, addedNote:text, links:true, valuePrompt:'Сейчас как? Скажи или выбери.'};
+      // Отметка — туда, где человек её увидит (09.12.2026): один раздел — называем его; несколько — сначала спросить раздел.
+      if (targets.length > 1 && said.length !== 1) {
+        const box = bubble(text);
+        button(box, 'Отменить', () => { try { undoAll.undo(); box.textContent = 'Отменено · шкалы «' + made.metric.t + '» больше нет'; } catch (e) { bubble(e.message); } });
+        ask(made.metric.t + ' — ' + targets.map(s => s.w || s.t).join(' или ') + '?', targets.map(s => ({name:s.t, run:same(() => {
+          const live = DB.sections.find(x => x.k === s.k) || s;
+          choose({date:plan.date, section:live, valuePrompt:ruDate(plan.date) + ' · ' + live.t + '. Как отметить шкалу «' + made.metric.t + '»?'}, [{options, needsValue:true}]);
+        })})).concat([{name:'Пропустить', run:() => bubble('Отметка пропущена.')}]));
+        return;
+      }
+      const context = {date:plan.date, section, added:undoAll, addedText:text, addedNote:text, links:true, valuePrompt:'Отметим в «' + section.t + '»? Скажи или выбери.'};
       if (said.length === 1) { choose(context, [{options:said}]); return; }
       choose(context, [{options, needsValue:true}]);
     }
