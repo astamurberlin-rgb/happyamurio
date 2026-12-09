@@ -1,0 +1,807 @@
+{
+  "01": {
+    "en": "starters and dishes",
+    "fr": "entrées et plats composés",
+    "ru": "Закуски и многокомпонентные блюда"
+  },
+  "0101": {
+    "en": "mixed salads",
+    "fr": "salades composées et crudités",
+    "ru": "Смешанные салаты и закуски из свежих овощей"
+  },
+  "0102": {
+    "en": "soups",
+    "fr": "soupes",
+    "ru": "Супы"
+  },
+  "0103": {
+    "en": "dishes",
+    "fr": "plats composés",
+    "ru": "Многокомпонентные блюда"
+  },
+  "010301": {
+    "en": "meat dishes, no garnish",
+    "fr": "plats de viande sans garniture",
+    "ru": "Мясные блюда без гарнира"
+  },
+  "010302": {
+    "en": "meat dishes, with starchy food",
+    "fr": "plats de viande et féculents",
+    "ru": "Мясные блюда с крахмалистыми продуктами"
+  },
+  "010303": {
+    "en": "meat dishes, with vegetables/legume",
+    "fr": "plats de viande et légumes/légumineuses",
+    "ru": "Мясные блюда с овощами или бобовыми"
+  },
+  "010304": {
+    "en": "fish dishes, no garnish",
+    "fr": "plats de poisson sans garniture",
+    "ru": "Рыбные блюда без гарнира"
+  },
+  "010305": {
+    "en": "fish dishes, with starchy food",
+    "fr": "plats de poisson et féculents",
+    "ru": "Рыбные блюда с крахмалистыми продуктами"
+  },
+  "010306": {
+    "en": "vegetable/legume dishes",
+    "fr": "plats de légumes/légumineuses",
+    "ru": "Блюда из овощей или бобовых"
+  },
+  "010307": {
+    "en": "pasta or cereal dishes",
+    "fr": "plats de céréales/pâtes",
+    "ru": "Блюда из круп или макарон"
+  },
+  "010308": {
+    "en": "cheese dishes",
+    "fr": "plats de fromage",
+    "ru": "Блюда из сыра"
+  },
+  "010309": {
+    "en": "other vegetarian dishes",
+    "fr": "autres plats végétariens",
+    "ru": "Прочие вегетарианские блюда"
+  },
+  "0104": {
+    "en": "pizzas, crepe and pies",
+    "fr": "pizzas, tartes et crêpes salées",
+    "ru": "Пицца, несладкие пироги и блины"
+  },
+  "0105": {
+    "en": "sandwiches",
+    "fr": "sandwichs",
+    "ru": "Бутерброды"
+  },
+  "0106": {
+    "en": "savoury pastries and other starters",
+    "fr": "feuilletées et autres entrées",
+    "ru": "Слойки и другие закуски"
+  },
+  "02": {
+    "en": "fruits, vegetables, legumes and nuts",
+    "fr": "fruits, légumes, légumineuses et oléagineux",
+    "ru": "Фрукты, овощи, бобовые, орехи и масличные семена"
+  },
+  "0201": {
+    "en": "vegetables",
+    "fr": "légumes",
+    "ru": "Овощи"
+  },
+  "020101": {
+    "en": "vegetables, raw",
+    "fr": "légumes crus",
+    "ru": "Свежие овощи"
+  },
+  "020102": {
+    "en": "vegetables, cooked",
+    "fr": "légumes cuits",
+    "ru": "Приготовленные овощи"
+  },
+  "020103": {
+    "en": "vegetables, dried or dehydrated",
+    "fr": "légumes séchés ou déshydratés",
+    "ru": "Сушёные или обезвоженные овощи"
+  },
+  "020104": {
+    "en": "vegetables from Martinique and their products",
+    "fr": "légumes et leurs produits de la Martinique",
+    "ru": "Овощи Мартиники и продукты из них"
+  },
+  "020105": {
+    "en": "vegetables from Reunion Island and their products",
+    "fr": "légumes et leurs produits de la Réunion",
+    "ru": "Овощи Реюньона и продукты из них"
+  },
+  "0202": {
+    "en": "potatoes and other tubers",
+    "fr": "pommes de terre et autres tubercules",
+    "ru": "Картофель и другие клубнеплоды"
+  },
+  "0203": {
+    "en": "legumes",
+    "fr": "légumineuses",
+    "ru": "Бобовые"
+  },
+  "020301": {
+    "en": "legumes, cooked",
+    "fr": "légumineuses cuites",
+    "ru": "Приготовленные бобовые"
+  },
+  "020302": {
+    "en": "legumes, raw",
+    "fr": "légumineuses fraîches",
+    "ru": "Свежие бобовые"
+  },
+  "020303": {
+    "en": "legumes, dried",
+    "fr": "légumineuses sèches",
+    "ru": "Сухие бобовые"
+  },
+  "0204": {
+    "en": "fruits",
+    "fr": "fruits",
+    "ru": "Фрукты"
+  },
+  "020401": {
+    "en": "fresh fruits",
+    "fr": "fruits crus",
+    "ru": "Свежие фрукты"
+  },
+  "020402": {
+    "en": "puréed fruits",
+    "fr": "compotes et assimilés",
+    "ru": "Фруктовые пюре и аналогичные продукты"
+  },
+  "020403": {
+    "en": "canned fruits",
+    "fr": "fruits appertisés",
+    "ru": "Стерилизованные фруктовые консервы"
+  },
+  "020404": {
+    "en": "dried fruits",
+    "fr": "fruits séchés",
+    "ru": "Сухофрукты"
+  },
+  "020405": {
+    "en": "fruits from Martinique and their products",
+    "fr": "fruits et leurs produits de la Martinique",
+    "ru": "Фрукты Мартиники и продукты из них"
+  },
+  "020406": {
+    "en": "fruits from Reunion Island and their products",
+    "fr": "fruits et leurs produits de la Réunion",
+    "ru": "Фрукты Реюньона и продукты из них"
+  },
+  "0205": {
+    "en": "nuts and seeds",
+    "fr": "fruits à coque et graines oléagineuses",
+    "ru": "Орехи и масличные семена"
+  },
+  "03": {
+    "en": "cereal products",
+    "fr": "produits céréaliers",
+    "ru": "Зерновые продукты"
+  },
+  "0301": {
+    "en": "pasta, rice and grains",
+    "fr": "pâtes, riz et céréales",
+    "ru": "Макаронные изделия, рис и другие крупы"
+  },
+  "030101": {
+    "en": "pasta, rice and grains, cooked",
+    "fr": "pâtes, riz et céréales cuits",
+    "ru": "Приготовленные макаронные изделия, рис и другие крупы"
+  },
+  "030102": {
+    "en": "pasta, rice and grains, raw",
+    "fr": "pâtes, riz et céréales crus",
+    "ru": "Сырые макаронные изделия, рис и другие крупы"
+  },
+  "0302": {
+    "en": "breads and similar",
+    "fr": "pains et assimilés",
+    "ru": "Хлеб и аналогичные изделия"
+  },
+  "030201": {
+    "en": "breads",
+    "fr": "pains",
+    "ru": "Хлеб"
+  },
+  "030202": {
+    "en": "rusks",
+    "fr": "biscottes et pains grillés",
+    "ru": "Сухари и поджаренный хлеб"
+  },
+  "0303": {
+    "en": "savoury biscuits",
+    "fr": "biscuits apéritifs",
+    "ru": "Закусочное печенье"
+  },
+  "0304": {
+    "en": "flours",
+    "fr": "farines",
+    "ru": "Мука"
+  },
+  "0305": {
+    "en": "pastry dough",
+    "fr": "pâtes à tarte",
+    "ru": "Тесто для пирогов"
+  },
+  "04": {
+    "en": "meat, egg and fish",
+    "fr": "viandes, oeufs, poissons",
+    "ru": "Мясо, яйца и рыба"
+  },
+  "0401": {
+    "en": "cooked meat",
+    "fr": "viandes cuites",
+    "ru": "Приготовленное мясо"
+  },
+  "040101": {
+    "en": "beef and veal",
+    "fr": "boeuf et veau",
+    "ru": "Говядина и телятина"
+  },
+  "040102": {
+    "en": "pork",
+    "fr": "porc",
+    "ru": "Свинина"
+  },
+  "040103": {
+    "en": "poultry",
+    "fr": "poulet",
+    "ru": "Курица"
+  },
+  "040104": {
+    "en": "turkey",
+    "fr": "dinde",
+    "ru": "Индейка"
+  },
+  "040105": {
+    "en": "lamb and mutton",
+    "fr": "agneau et mouton",
+    "ru": "Ягнятина и баранина"
+  },
+  "040106": {
+    "en": "game",
+    "fr": "gibier",
+    "ru": "Дичь"
+  },
+  "040107": {
+    "en": "other meats",
+    "fr": "autres viandes",
+    "ru": "Прочие виды мяса"
+  },
+  "040108": {
+    "en": "offals",
+    "fr": "abats",
+    "ru": "Субпродукты"
+  },
+  "0402": {
+    "en": "raw meat",
+    "fr": "viandes crues",
+    "ru": "Сырое мясо"
+  },
+  "040201": {
+    "en": "beef and veal",
+    "fr": "boeuf et veau",
+    "ru": "Говядина и телятина"
+  },
+  "040202": {
+    "en": "pork",
+    "fr": "porc",
+    "ru": "Свинина"
+  },
+  "040203": {
+    "en": "poultry",
+    "fr": "poulet",
+    "ru": "Курица"
+  },
+  "040204": {
+    "en": "turkey",
+    "fr": "dinde",
+    "ru": "Индейка"
+  },
+  "040205": {
+    "en": "lamb and mutton",
+    "fr": "agneau et mouton",
+    "ru": "Ягнятина и баранина"
+  },
+  "040206": {
+    "en": "game",
+    "fr": "gibier",
+    "ru": "Дичь"
+  },
+  "040207": {
+    "en": "other meats",
+    "fr": "autres viandes",
+    "ru": "Прочие виды мяса"
+  },
+  "040208": {
+    "en": "offals",
+    "fr": "abats",
+    "ru": "Субпродукты"
+  },
+  "0403": {
+    "en": "delicatessen meat and similar",
+    "fr": "charcuteries et alternatives végétales",
+    "ru": "Колбасные изделия, мясные деликатесы и их растительные аналоги"
+  },
+  "040301": {
+    "en": "cooked ham",
+    "fr": "jambons cuits",
+    "ru": "Варёная ветчина"
+  },
+  "040302": {
+    "en": "raw and cured ham",
+    "fr": "jambons secs et crus",
+    "ru": "Сыровяленая и сырая ветчина"
+  },
+  "040303": {
+    "en": "dry sausages",
+    "fr": "saucisson secs",
+    "ru": "Сыровяленые колбасы"
+  },
+  "040304": {
+    "en": "sausages",
+    "fr": "saucisses et assimilés",
+    "ru": "Колбаски и аналогичные изделия"
+  },
+  "040305": {
+    "en": "pâtés and terrines",
+    "fr": "pâtés et terrines",
+    "ru": "Паштеты и террины"
+  },
+  "040306": {
+    "en": "rillettes",
+    "fr": "rillettes",
+    "ru": "Рийеты"
+  },
+  "040307": {
+    "en": "quenelles",
+    "fr": "quenelles",
+    "ru": "Кнели"
+  },
+  "040308": {
+    "en": "other delicatessen",
+    "fr": "autres spécialités charcutières",
+    "ru": "Прочие мясные деликатесы"
+  },
+  "040309": {
+    "en": "plant-based alternatives to delicatessen",
+    "fr": "alternatives végétales aux charcuteries",
+    "ru": "Растительные аналоги колбасных изделий и мясных деликатесов"
+  },
+  "0404": {
+    "en": "other meat products",
+    "fr": "autres produits à base de viande",
+    "ru": "Прочие мясные продукты"
+  },
+  "0405": {
+    "en": "fish, cooked",
+    "fr": "poissons cuits",
+    "ru": "Приготовленная рыба"
+  },
+  "0406": {
+    "en": "fish, raw",
+    "fr": "poissons crus",
+    "ru": "Сырая рыба"
+  },
+  "0407": {
+    "en": "seafood, cooked",
+    "fr": "mollusques et crustacés cuits",
+    "ru": "Приготовленные моллюски и ракообразные"
+  },
+  "0408": {
+    "en": "seafood, raw",
+    "fr": "mollusques et crustacés crus",
+    "ru": "Сырые моллюски и ракообразные"
+  },
+  "0409": {
+    "en": "fish products",
+    "fr": "produits à base de poissons et produits de la mer",
+    "ru": "Продукты из рыбы и морепродуктов"
+  },
+  "0410": {
+    "en": "eggs",
+    "fr": "oeufs",
+    "ru": "Яйца"
+  },
+  "041001": {
+    "en": "eggs, cooked",
+    "fr": "oeufs cuits",
+    "ru": "Приготовленные яйца"
+  },
+  "041002": {
+    "en": "eggs, raw",
+    "fr": "oeufs crus",
+    "ru": "Сырые яйца"
+  },
+  "041003": {
+    "en": "omelettes and other egg products",
+    "fr": "omelettes et autres ovoproduits",
+    "ru": "Омлеты и прочие яичные продукты"
+  },
+  "0411": {
+    "en": "plant-based alternatives to meat products",
+    "fr": "alternatives végétales aux produits carnés",
+    "ru": "Растительные аналоги мясных продуктов"
+  },
+  "05": {
+    "en": "milk and milk products",
+    "fr": "produits laitiers",
+    "ru": "Молочные продукты"
+  },
+  "0501": {
+    "en": "milk",
+    "fr": "laits",
+    "ru": "Молоко"
+  },
+  "050101": {
+    "en": "milk from cow, liquid (not concentrated)",
+    "fr": "laits de vaches liquides (non concentrés)",
+    "ru": "Жидкое неконцентрированное коровье молоко"
+  },
+  "050102": {
+    "en": "milk, other than from cow",
+    "fr": "laits autres que de vache",
+    "ru": "Молоко других животных"
+  },
+  "050103": {
+    "en": "milk from cow, concentrated or in powder",
+    "fr": "laits de vache concentrés ou en poudre",
+    "ru": "Концентрированное или сухое коровье молоко"
+  },
+  "0502": {
+    "en": "dairy products",
+    "fr": "produits laitiers frais et alternatives végétales",
+    "ru": "Свежие молочные продукты и растительные аналоги"
+  },
+  "050201": {
+    "en": "yoghurts",
+    "fr": "yaourts et spécialités laitières type yaourt",
+    "ru": "Йогурты и молочные продукты типа йогурта"
+  },
+  "050202": {
+    "en": "fromages blanc",
+    "fr": "fromages blancs",
+    "ru": "Свежие сыры фромаж-блан"
+  },
+  "050203": {
+    "en": "dairy desserts",
+    "fr": "desserts lactés",
+    "ru": "Молочные десерты"
+  },
+  "050204": {
+    "en": "other desserts",
+    "fr": "autres desserts",
+    "ru": "Прочие десерты"
+  },
+  "050205": {
+    "en": "plant-based desserts",
+    "fr": "desserts végétaux",
+    "ru": "Растительные десерты"
+  },
+  "0503": {
+    "en": "cheese and similar",
+    "fr": "fromages et alternatives végétales",
+    "ru": "Сыры и растительные аналоги"
+  },
+  "050301": {
+    "en": "soft cheeses",
+    "fr": "fromages à pâte molle",
+    "ru": "Мягкие сыры"
+  },
+  "050302": {
+    "en": "blue cheeses",
+    "fr": "fromages à pâte persillée",
+    "ru": "Сыры с голубой плесенью"
+  },
+  "050303": {
+    "en": "hard or pressed cheeses",
+    "fr": "fromages à pâte pressée ou dure",
+    "ru": "Прессованные или твёрдые сыры"
+  },
+  "050304": {
+    "en": "processed cheeses",
+    "fr": "fromage fondus",
+    "ru": "Плавленые сыры"
+  },
+  "050305": {
+    "en": "uncured cheeses and similar",
+    "fr": "autres fromages et spécialités",
+    "ru": "Прочие сыры и сырные продукты"
+  },
+  "050306": {
+    "en": "plant-based alternatives to cheese",
+    "fr": "alternatives végétales aux fromages",
+    "ru": "Растительные аналоги сыров"
+  },
+  "0504": {
+    "en": "cream and similar",
+    "fr": "crèmes et spécialités à base de crème",
+    "ru": "Сливки и продукты на их основе"
+  },
+  "06": {
+    "en": "beverages",
+    "fr": "eaux et autres boissons",
+    "ru": "Вода и другие напитки"
+  },
+  "0601": {
+    "en": "water",
+    "fr": "eaux",
+    "ru": "Вода"
+  },
+  "0602": {
+    "en": "non-alcoholic beverages",
+    "fr": "boissons sans alcool",
+    "ru": "Безалкогольные напитки"
+  },
+  "060201": {
+    "en": "juices",
+    "fr": "jus",
+    "ru": "Соки"
+  },
+  "060202": {
+    "en": "nectars",
+    "fr": "nectars",
+    "ru": "Нектары"
+  },
+  "060203": {
+    "en": "soft drinks",
+    "fr": "boissons rafraîchissantes sans alcool",
+    "ru": "Безалкогольные прохладительные напитки"
+  },
+  "060204": {
+    "en": "dairy beverages",
+    "fr": "boissons rafraîchissantes lactées",
+    "ru": "Молочные прохладительные напитки"
+  },
+  "060205": {
+    "en": "plant-based beverages",
+    "fr": "boissons végétales",
+    "ru": "Растительные напитки"
+  },
+  "060206": {
+    "en": "coffee, tea, cocoa beverages, etc. ready to drink",
+    "fr": "café, thé, cacao etc. prêts à consommer",
+    "ru": "Готовые напитки из кофе, чая, какао и других продуктов"
+  },
+  "060207": {
+    "en": "beverages, to reconstitute",
+    "fr": "boissons à reconstituer",
+    "ru": "Смеси для приготовления напитков"
+  },
+  "0603": {
+    "en": "alcoholic beverages",
+    "fr": "boisson alcoolisées",
+    "ru": "Алкогольные напитки"
+  },
+  "060301": {
+    "en": "wines",
+    "fr": "vins",
+    "ru": "Вино"
+  },
+  "060302": {
+    "en": "beers and ciders",
+    "fr": "bières et cidres",
+    "ru": "Пиво и сидр"
+  },
+  "060303": {
+    "en": "liqueurs and spirits",
+    "fr": "liqueurs et alcools",
+    "ru": "Ликёры и крепкие спиртные напитки"
+  },
+  "060304": {
+    "en": "cocktails",
+    "fr": "cocktails",
+    "ru": "Коктейли"
+  },
+  "07": {
+    "en": "sugar and confectionery",
+    "fr": "produits sucrés",
+    "ru": "Сладкие продукты"
+  },
+  "0701": {
+    "en": "sugars and honey",
+    "fr": "sucres, miels et assimilés",
+    "ru": "Сахар, мёд и аналогичные продукты"
+  },
+  "0702": {
+    "en": "chocolate and chocolate products",
+    "fr": "chocolats et produits à base de chocolat",
+    "ru": "Шоколад и продукты на его основе"
+  },
+  "0703": {
+    "en": "non-chocolate confectionery",
+    "fr": "confiseries non chocolatées",
+    "ru": "Кондитерские изделия без шоколада"
+  },
+  "0704": {
+    "en": "jam",
+    "fr": "confitures et assimilés",
+    "ru": "Конфитюры и аналогичные продукты"
+  },
+  "0705": {
+    "en": "Viennese pastries",
+    "fr": "viennoiseries",
+    "ru": "Сдобная выпечка"
+  },
+  "0706": {
+    "en": "sweet biscuits",
+    "fr": "biscuits sucrés",
+    "ru": "Сладкое печенье"
+  },
+  "0707": {
+    "en": "breakfast cereals",
+    "fr": "céréales de petit-déjeuner",
+    "ru": "Сухие завтраки"
+  },
+  "0708": {
+    "en": "cereal bars",
+    "fr": "barres céréalières",
+    "ru": "Зерновые батончики"
+  },
+  "0709": {
+    "en": "cakes and pastry",
+    "fr": "gâteaux et pâtisseries",
+    "ru": "Торты, пирожные и другая кондитерская выпечка"
+  },
+  "08": {
+    "en": "ice cream and sorbet",
+    "fr": "glaces et sorbets",
+    "ru": "Мороженое и сорбеты"
+  },
+  "0801": {
+    "en": "ice cream",
+    "fr": "glaces",
+    "ru": "Мороженое"
+  },
+  "0802": {
+    "en": "sorbet",
+    "fr": "sorbets",
+    "ru": "Сорбеты"
+  },
+  "0803": {
+    "en": "frozen desserts",
+    "fr": "desserts glacés",
+    "ru": "Замороженные десерты"
+  },
+  "09": {
+    "en": "fats and oils",
+    "fr": "matières grasses",
+    "ru": "Масла и жиры"
+  },
+  "0901": {
+    "en": "butters",
+    "fr": "beurres",
+    "ru": "Сливочное масло"
+  },
+  "0902": {
+    "en": "vegetable oils",
+    "fr": "huiles et graisses végétales",
+    "ru": "Растительные масла и жиры"
+  },
+  "0903": {
+    "en": "margarines",
+    "fr": "margarines",
+    "ru": "Маргарины"
+  },
+  "0904": {
+    "en": "fish oils",
+    "fr": "huiles de poissons",
+    "ru": "Рыбьи жиры"
+  },
+  "0905": {
+    "en": "other fats",
+    "fr": "autres matières grasses",
+    "ru": "Прочие жиры"
+  },
+  "10": {
+    "en": "miscellaneous",
+    "fr": "aides culinaires et ingrédients divers",
+    "ru": "Кулинарные добавки и прочие ингредиенты"
+  },
+  "1001": {
+    "en": "sauces",
+    "fr": "sauces",
+    "ru": "Соусы"
+  },
+  "100101": {
+    "en": "cold sauces",
+    "fr": "sauces froides",
+    "ru": "Холодные соусы"
+  },
+  "100102": {
+    "en": "warm sauces",
+    "fr": "sauces chaudes",
+    "ru": "Горячие соусы"
+  },
+  "100103": {
+    "en": "dessert sauces",
+    "fr": "sauces sucrées",
+    "ru": "Сладкие соусы"
+  },
+  "1002": {
+    "en": "condiments",
+    "fr": "condiments",
+    "ru": "Приправы"
+  },
+  "1003": {
+    "en": "cooking aids",
+    "fr": "aides culinaires",
+    "ru": "Кулинарные добавки"
+  },
+  "1004": {
+    "en": "salts",
+    "fr": "sels",
+    "ru": "Соль"
+  },
+  "1005": {
+    "en": "spices",
+    "fr": "épices",
+    "ru": "Пряности"
+  },
+  "1006": {
+    "en": "herbs",
+    "fr": "herbes",
+    "ru": "Пряные травы"
+  },
+  "100601": {
+    "en": "fresh herbs",
+    "fr": "herbes fraîches",
+    "ru": "Свежие пряные травы"
+  },
+  "100602": {
+    "en": "dried herbs",
+    "fr": "herbes séchées",
+    "ru": "Сушёные пряные травы"
+  },
+  "1007": {
+    "en": "seaweed",
+    "fr": "algues",
+    "ru": "Водоросли"
+  },
+  "1008": {
+    "en": "foods for particular nutritional uses",
+    "fr": "denrées destinées à une alimentation particulière",
+    "ru": "Продукты для специального питания"
+  },
+  "1009": {
+    "en": "ingredients for vegetarian",
+    "fr": "ingrédients pour végétariens",
+    "ru": "Ингредиенты для вегетарианских блюд"
+  },
+  "1010": {
+    "en": "plant-based spreads",
+    "fr": "tartinables végétariens",
+    "ru": "Вегетарианские пасты для бутербродов"
+  },
+  "11": {
+    "en": "baby food",
+    "fr": "aliments infantiles",
+    "ru": "Детское питание"
+  },
+  "1101": {
+    "en": "baby milk and beverages",
+    "fr": "laits et boissons infantiles",
+    "ru": "Молочные смеси и напитки для детей"
+  },
+  "1102": {
+    "en": "baby dishes",
+    "fr": "petits pots salés et plats infantiles",
+    "ru": "Несладкое детское питание в баночках и готовые детские блюда"
+  },
+  "1103": {
+    "en": "baby deserts",
+    "fr": "desserts infantiles",
+    "ru": "Детские десерты"
+  },
+  "1104": {
+    "en": "baby biscuits and cereals",
+    "fr": "céréales et biscuits infantiles",
+    "ru": "Каши и печенье для детей"
+  }
+}
