@@ -2945,6 +2945,7 @@ function porFix(f){
   f.porOwn=Object.assign({},f.own);
 }
 /* мера по умолчанию: своя мера человека — первой, иначе штука, иначе первая мера продукта */
+function usdaPairSR(f){ var m=window.MealUSDA&&MealUSDA.pairOf&&MealUSDA.pairOf(f.id), sr=m&&(m.by==='link'||m.by==='ndb')&&FOODS[m.sr]; return sr&&sr!==f&&sr.catalogDataset!=='foundation'?sr:null }
 function defUnit(f){ if(!f||!f.por) return 'г'; var o=Object.keys(f.own||{}); if(o.length) return o[0]; if(f.defU&&f.por[f.defU]) return f.defU; if(f.por['шт']) return 'шт';
   var ks=Object.keys(f.por);
   /* USDA Foundation (решение Астамура 09.12.2026): без количества — штука. Своя средняя мера Foundation → своя «штука» → средняя мера
@@ -2952,7 +2953,10 @@ function defUnit(f){ if(!f||!f.por) return 'г'; var o=Object.keys(f.own||{}); i
      У остальных каталогов (SR Legacy, MEXT…) порядок прежний. */
   if(f.catalogDataset==='foundation'){ var from=f.porFrom||{}, own=ks.filter(function(k){ return !from[k] }), car=ks.filter(function(k){ return from[k] });
     var pick=own.filter(function(k){ return /\bmedium\b/i.test(k) })[0]||own.filter(function(k){ return /^(\d+ )?(each|fruit|banana)\b/i.test(k) })[0]||car.filter(function(k){ return /\bmedium\b/i.test(k) })[0];
-    if(pick) return pick }
+    if(pick) return pick;
+    /* своих мер, кроме порции с этикетки (RACC/NLEA), нет — мера по умолчанию у пары SR Legacy («киви» — плод 69 г, не 140) */
+    var pr=own.some(function(k){ return !/RACC|NLEA/i.test(k) })?null:usdaPairSR(f), su=pr&&defUnit(pr);
+    if(su&&f.por[su]) return su }
   return ks[0]||'г' }
 function gramsFor(fid,q,u){
   /* вес меры: своя мера человека и мера продукта (f.por) → мера группы продуктов из словаря («бокал вина» — 150) → общий вес меры */
