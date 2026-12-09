@@ -1,4 +1,4 @@
 {
- "stage": "check3",
- "requests": "i18n/check3/check3.requests.jsonl"
+ "stage": "check3-retry",
+ "requests": "i18n/check3/check3-retry.requests.jsonl"
 }
