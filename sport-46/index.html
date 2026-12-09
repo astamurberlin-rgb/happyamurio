@@ -3282,7 +3282,6 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-card-busy{display:grid;min-width:0;padding-left:var(--happy-space-8)}
 .wf-card-busy small{opacity:.75;font-size:12px}
 .wf-card-busy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.active-workout>.wf-active-heading{margin:var(--happy-space-8) 0}
 .active-workout>.workout-overview .current-bar>[data-action="finish"]{width:150px!important}
 .wf-from-card .active-workout>:not(.workout-overview){animation:wf-from-card .35s ease-out both}
 @keyframes wf-from-card{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -3297,6 +3296,10 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .exercise-menu.wf-ex-menu.wf-bar-menu{right:auto;width:max-content;max-width:calc(100vw - 16px)}
 /* 33. Меню ⋯: градиент размером с экран, виден срез под меню (Астамур 09.12.2026) */
 .exercise-menu.wf-ex-menu{background:var(--hs-sheet-bg) var(--wf-menu-x,0) var(--wf-menu-y,0)/100vw 100dvh no-repeat}
+/* Вечер 09.12: название → виджет → «Упражнения» (Астамур) */
+.wf-detail-heading+.wf-card-bar{margin:0 0 var(--happy-space-16)}
+.active-workout>.wf-active-heading{margin:0 0 -2px}
+.active-workout>.wf-active-title{margin:0 0 -6px}   /* отступы как в карточке программы: у тренировки зазор 16 между блоками */
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -12132,9 +12135,10 @@ function wfCardWrap(html,id){
  const start=root.querySelector('.card-start [data-action="start"]');if(!start)return html;
  start.remove();
  root.querySelectorAll('[data-action="edit-template"]').forEach(b=>{b.hidden=true;b.classList.add('wf-card-edit-src');});
- root.insertAdjacentHTML('afterbegin',wfCardBar(t));
- // Подписи «Упражнения» нет, как в идущей тренировке (Астамур 09.12.2026: «и так понятно»).
- root.querySelectorAll('.wf-plan-title .wf-card-edit-src').forEach(b=>root.append(b));root.querySelector('.wf-plan-title')?.remove();
+ // 09.12.2026 вечер (Астамур): название сверху, виджет под ним, над упражнениями снова подпись «Упражнения» —
+ // она отделяет список от виджета. Так же в идущей тренировке.
+ const head=root.querySelector('.wf-detail-heading');if(head)head.insertAdjacentHTML('afterend',wfCardBar(t));else root.insertAdjacentHTML('afterbegin',wfCardBar(t));
+ root.querySelectorAll('.wf-plan-title .wf-card-edit-src').forEach(b=>root.append(b));
  return root.innerHTML;
 }
 {const a=renderTemplateCard;renderTemplateCard=function(id){return wfCardWrap(a(id),id);};}
@@ -12143,7 +12147,8 @@ function wfCardWrap(html,id){
 {const a=renderActive;renderActive=function(){
  const html=a();const w=state.active;if(!w)return html;
  const root=document.createElement('div');root.innerHTML=html;const ov=root.querySelector('.active-workout > .workout-overview');
- if(ov&&!root.querySelector('.wf-active-heading'))ov.insertAdjacentHTML('afterend',`<div class="training-heading wf-detail-heading wf-active-heading"><span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span><h1 class="view-title">${esc(w.title||'Тренировка')}</h1></div>`);
+ if(ov&&!root.querySelector('.wf-active-heading')){ov.insertAdjacentHTML('beforebegin',`<div class="training-heading wf-detail-heading wf-active-heading"><span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span><h1 class="view-title">${esc(w.title||'Тренировка')}</h1></div>`);
+  if(w.exercises?.length)ov.insertAdjacentHTML('afterend','<div class="section-title wf-plan-title wf-active-title"><h2>Упражнения</h2></div>');}
  return root.innerHTML;};}
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-card-start"]');if(!b)return;
