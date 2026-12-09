@@ -287,6 +287,839 @@
     ]
   },
   {
+    "code": "13000",
+    "en": "Apricot, pitted, raw",
+    "fr": "Abricot, dénoyauté, cru",
+    "ru": "Абрикос, без косточки, свежий",
+    "aliases": [
+      "abricot, denoyaute, cru"
+    ]
+  },
+  {
+    "code": "13002",
+    "en": "Pineapple, flesh without skin, raw",
+    "fr": "Ananas, chair sans peau, cru",
+    "ru": "Ананас, мякоть без кожуры, свежий",
+    "aliases": [
+      "ananas, chair sans peau, cru"
+    ]
+  },
+  {
+    "code": "13005",
+    "en": "Banana, flesh without skin, raw",
+    "fr": "Banane, chair sans peau, crue",
+    "ru": "Банан, мякоть без кожуры, свежий",
+    "aliases": [
+      "banane, chair sans peau, crue"
+    ]
+  },
+  {
+    "code": "13007",
+    "en": "Black currant, raw",
+    "fr": "Cassis, cru",
+    "ru": "Смородина чёрная, свежая",
+    "aliases": [
+      "cassis, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13008",
+    "en": "Cherry, flesh and skin, pitted, raw",
+    "fr": "Ceriser, chair et peau, sans noyau, crue",
+    "ru": "Вишня, мякоть с кожицей, без косточки, свежая",
+    "aliases": [
+      "ceriser, chair et peau, sans noyau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13009",
+    "en": "Lemon, flesh without skin, without seeds, raw",
+    "fr": "Citron, chair sans peau, sans pépins, cru",
+    "ru": "Лимон, мякоть без кожуры и семян, свежий",
+    "aliases": [
+      "citron, chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13010",
+    "en": "Quince, raw",
+    "fr": "Coing, cru",
+    "ru": "Айва, свежая",
+    "aliases": [
+      "coing, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13012",
+    "en": "Fig, raw",
+    "fr": "Figue, crue",
+    "ru": "Инжир, свежий",
+    "aliases": [
+      "figue, crue"
+    ]
+  },
+  {
+    "code": "13014",
+    "en": "Strawberry, raw",
+    "fr": "Fraise, crue",
+    "ru": "Клубника, свежая",
+    "aliases": [
+      "fraise, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13015",
+    "en": "Raspberry, raw",
+    "fr": "Framboise, crue",
+    "ru": "Малина, свежая",
+    "aliases": [
+      "framboise, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13016",
+    "en": "Passion fruit, flesh without skin, with seeds, raw",
+    "fr": "Fruit de la passion ou maracudja, chair sans peau, avec pépins, cru",
+    "ru": "Маракуйя, мякоть без кожуры, с семенами, свежая",
+    "aliases": [
+      "fruit de la passion ou maracudja, chair sans peau, avec pepins, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13018",
+    "en": "Pomegranate, flesh without skin, with seeds, raw",
+    "fr": "Grenade, chair sans peau, avec pépins, crue",
+    "ru": "Гранат, мякоть без кожуры, с семенами, свежий",
+    "aliases": [
+      "grenade, chair sans peau, avec pepins, crue"
+    ]
+  },
+  {
+    "code": "13019",
+    "en": "Red currant, raw",
+    "fr": "Groseille, crue",
+    "ru": "Смородина красная, свежая",
+    "aliases": [
+      "groseille, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13020",
+    "en": "Gooseberry, raw",
+    "fr": "Groseille à maquereau, crue",
+    "ru": "Крыжовник, свежий",
+    "aliases": [
+      "groseille a maquereau, crue"
+    ]
+  },
+  {
+    "code": "13021",
+    "en": "Kiwi fruit, flesh without skin, with seeds, raw",
+    "fr": "Kiwi, chair sans peau, avec pépins, cru",
+    "ru": "Киви, мякоть без кожуры, с семенами, свежий",
+    "aliases": [
+      "kiwi, chair sans peau, avec pepins, cru"
+    ]
+  },
+  {
+    "code": "13023",
+    "en": "Lithchi, flesh without skin, pitted, flesh without skin, raw",
+    "fr": "Litchi, chair sans peau, sans noyau, cru",
+    "ru": "Личи, мякоть без кожуры и косточки, свежий",
+    "aliases": [
+      "litchi, chair sans peau, sans noyau, cru"
+    ]
+  },
+  {
+    "code": "13024",
+    "en": "Clementine or Mandarin orange, flesh without skin, without seeds, raw",
+    "fr": "Clémentine ou mandarine, chair sans peau, sans pépins, crue",
+    "ru": "Клементин или мандарин, мякоть без кожуры и семян, свежий",
+    "aliases": [
+      "clementine ou mandarine, chair sans peau, sans pepins, crue"
+    ]
+  },
+  {
+    "code": "13025",
+    "en": "Mango, flesh without skin, pitted, raw",
+    "fr": "Mangue, chair sans peau, sans noyau, crue",
+    "ru": "Манго, мякоть без кожуры и косточки, свежее",
+    "aliases": [
+      "mangue, chair sans peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13026",
+    "en": "Melon, cantaloupe (ex Charentais melon), flesh without skin, without seeds, raw",
+    "fr": "Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru",
+    "ru": "Дыня канталупа (например, шарантская), мякоть без кожуры и семян, свежая",
+    "aliases": [
+      "melon cantaloup (par ex.: charentais), chair sans peau, sans pepins, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13027",
+    "en": "Mirabelle plum, pitted, raw",
+    "fr": "Prune mirabelle, sans noyau, crue",
+    "ru": "Слива мирабель, без косточки, свежая",
+    "aliases": [
+      "prune mirabelle, sans noyau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13028",
+    "en": "Blueberry, raw",
+    "fr": "Myrtille, crue",
+    "ru": "Черника, свежая",
+    "aliases": [
+      "myrtille, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13029",
+    "en": "Blackberry, raw",
+    "fr": "Mûre (de ronce), crue",
+    "ru": "Ежевика, свежая",
+    "aliases": [
+      "mure (de ronce), crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13034",
+    "en": "Orange, flesh without skin, without seeds, raw",
+    "fr": "Orange, chair sans peau, sans pépins, crue",
+    "ru": "Апельсин, мякоть без кожуры и семян, свежий",
+    "aliases": [
+      "orange, chair sans peau, sans pepins, crue"
+    ]
+  },
+  {
+    "code": "13035",
+    "en": "Papaya, flesh without skin, raw",
+    "fr": "Papaye, chair sans peau, crue",
+    "ru": "Папайя, мякоть без кожуры, свежая",
+    "aliases": [
+      "papaye, chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13036",
+    "en": "Watermelon, flesh without skin, without seeds, raw",
+    "fr": "Pastèque, chair sans peau, sans pépins, crue",
+    "ru": "Арбуз, мякоть без корки и семян, свежий",
+    "aliases": [
+      "pasteque, chair sans peau, sans pepins, crue"
+    ]
+  },
+  {
+    "code": "13037",
+    "en": "Pear, flesh and skin, raw",
+    "fr": "Poire, chair et peau, crue",
+    "ru": "Груша, мякоть с кожицей, свежая",
+    "aliases": [
+      "poire, chair et peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13039",
+    "en": "Apple, flesh and skin, raw",
+    "fr": "Pomme, chair et peau, crue",
+    "ru": "Яблоко, мякоть с кожицей, свежее",
+    "aliases": [
+      "pomme, chair et peau, crue"
+    ]
+  },
+  {
+    "code": "13040",
+    "en": "Grapefruit, flesh without skin, without seeds, raw",
+    "fr": "Pomelo (dit Pamplemousse), chair sans peau, sans pépins, cru",
+    "ru": "Грейпфрут, мякоть без кожуры и семян, свежий",
+    "aliases": [
+      "pomelo (dit pamplemousse), chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13041",
+    "en": "Greengage plum, pitted, raw",
+    "fr": "Prune Reine-Claude, sans noyau, crue",
+    "ru": "Слива ренклод, без косточки, свежая",
+    "aliases": [
+      "prune reine-claude, sans noyau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13043",
+    "en": "Peach, flesh and skin, pitted, raw",
+    "fr": "Pêche, chair et peau, sans noyau, crue",
+    "ru": "Персик, мякоть с кожицей, без косточки, свежий",
+    "aliases": [
+      "peche, chair et peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13044",
+    "en": "Grape, white, raw",
+    "fr": "Raisin blanc, à gros grain (type Italia ou Dattier), cru",
+    "ru": "Виноград белый крупноягодный (типа Италия или Датье), свежий",
+    "aliases": [
+      "raisin blanc, a gros grain (type italia ou dattier), cru"
+    ]
+  },
+  {
+    "code": "13045",
+    "en": "Grape, red, raw",
+    "fr": "Raisin noir, cru",
+    "ru": "Виноград чёрный, свежий",
+    "aliases": [
+      "raisin noir, cru"
+    ]
+  },
+  {
+    "code": "13047",
+    "en": "Rhubarb, stalk, raw",
+    "fr": "Rhubarbe, tige, crue",
+    "ru": "Ревень, стебель, свежий",
+    "aliases": [
+      "rhubarbe, tige, crue"
+    ]
+  },
+  {
+    "code": "13054",
+    "en": "Carambola, flesh and skin, raw",
+    "fr": "Carambole, chair et peau, crue",
+    "ru": "Карамбола, мякоть с кожицей, свежая",
+    "aliases": [
+      "carambole, chair et peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13055",
+    "en": "Acerola, flesh and skin, pitted, raw",
+    "fr": "Cerise acérola, chair et peau, sans noyau, crue",
+    "ru": "Ацерола, мякоть с кожицей, без косточки, свежая",
+    "aliases": [
+      "cerise acerola, chair et peau, sans noyau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13056",
+    "en": "Cherimoya, flesh without skin, raw",
+    "fr": "Anone ou chérimole, chair sans peau, crue",
+    "ru": "Аннона черимойя, мякоть без кожуры, свежая",
+    "aliases": [
+      "anone ou cherimole, chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13061",
+    "en": "Feijoa, flesh without skin, raw",
+    "fr": "Feijoa, chair sans peau, crue",
+    "ru": "Фейхоа, мякоть без кожуры, свежая",
+    "aliases": [
+      "feijoa, chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13063",
+    "en": "Prickly pear, flesh and skin, with seeds, raw",
+    "fr": "Figue de Barbarie, chair et peau, avec pépins, crue",
+    "ru": "Плод опунции, мякоть с кожицей и семенами, свежий",
+    "aliases": [
+      "figue de barbarie, chair et peau, avec pepins, crue"
+    ]
+  },
+  {
+    "code": "13066",
+    "en": "Persimmon, flesh and skin, raw",
+    "fr": "Kaki, chair et peau, cru",
+    "ru": "Хурма, мякоть с кожицей, свежая",
+    "aliases": [
+      "kaki, chair et peau, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13067",
+    "en": "Lime, flesh without skin, without seeds, raw",
+    "fr": "Citron vert ou lime, chair sans peau, sans pépins, cru",
+    "ru": "Лайм, мякоть без кожуры и семян, свежий",
+    "aliases": [
+      "citron vert ou lime, chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13071",
+    "en": "Black mulberry, raw",
+    "fr": "Mûre noire (du mûrier), crue",
+    "ru": "Шелковица чёрная, свежая",
+    "aliases": [
+      "mure noire (du murier), crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13077",
+    "en": "Rambutan, flesh without skin, pitted, raw",
+    "fr": "Ramboutan ou rambutan, chair sans peau, sans noyau, crue",
+    "ru": "Рамбутан, мякоть без кожуры и косточки, свежий",
+    "aliases": [
+      "ramboutan ou rambutan, chair sans peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13080",
+    "en": "Tamarind, mature fruit, flesh without skin, with seeds, raw",
+    "fr": "Tamarin, fruit mûr, chair sans peau, avec pépins, cru",
+    "ru": "Тамаринд, зрелый плод, мякоть без кожуры, с семенами, свежий",
+    "aliases": [
+      "tamarin, fruit mur, chair sans peau, avec pepins, cru"
+    ]
+  },
+  {
+    "code": "13083",
+    "en": "Guava, flesh without skin, raw",
+    "fr": "Goyave, chair sans peau, crue",
+    "ru": "Гуава, мякоть без кожуры, свежая",
+    "aliases": [
+      "goyave, chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13085",
+    "en": "Apple, Canada, flesh without skin, raw",
+    "fr": "Pomme Canada, chair sans peau, crue",
+    "ru": "Яблоко сорта Канада, мякоть без кожицы, свежее",
+    "aliases": [
+      "pomme canada, chair sans peau, crue"
+    ]
+  },
+  {
+    "code": "13086",
+    "en": "Apple, var. Golden, flesh without skin, raw",
+    "fr": "Pomme Golden, chair sans peau, crue",
+    "ru": "Яблоко сорта Голден, мякоть без кожицы, свежее",
+    "aliases": [
+      "pomme golden, chair sans peau, crue"
+    ]
+  },
+  {
+    "code": "13100",
+    "en": "Plum, flesh and skin, pitted, raw",
+    "fr": "Prune, sans noyau, crue",
+    "ru": "Слива, без косточки, свежая",
+    "aliases": [
+      "prune, sans noyau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13101",
+    "en": "Grape, Chasselas, raw",
+    "fr": "Raisin Chasselas, cru",
+    "ru": "Виноград сорта Шасла, свежий",
+    "aliases": [
+      "raisin chasselas, cru"
+    ]
+  },
+  {
+    "code": "13110",
+    "en": "Morello cherry, raw",
+    "fr": "Griotte, crue",
+    "ru": "Вишня кислая, свежая",
+    "aliases": [
+      "griotte, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13113",
+    "en": "Cranberry, raw",
+    "fr": "Canneberge ou cranberry, crue",
+    "ru": "Клюква, свежая",
+    "aliases": [
+      "canneberge ou cranberry, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13121",
+    "en": "Apple, var. Granny Smith, flesh without skin, raw",
+    "fr": "Pomme Granny Smith, chair sans peau, crue",
+    "ru": "Яблоко сорта Гренни Смит, мякоть без кожицы, свежее",
+    "aliases": [
+      "pomme granny smith, chair sans peau, crue"
+    ]
+  },
+  {
+    "code": "13122",
+    "en": "Apple, var. Granny Smith, flesh and skin,, raw",
+    "fr": "Pomme Granny Smith, chair et peau, crue",
+    "ru": "Яблоко сорта Гренни Смит, мякоть с кожицей, свежее",
+    "aliases": [
+      "pomme granny smith, chair et peau, crue"
+    ]
+  },
+  {
+    "code": "13125",
+    "en": "Lemon zest, raw",
+    "fr": "Citron, zeste, cru",
+    "ru": "Лимон, цедра, свежая",
+    "aliases": [
+      "citron, zeste, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13126",
+    "en": "Elderberry, berries, raw",
+    "fr": "Sureau, baie, crue",
+    "ru": "Бузина, ягоды, свежие",
+    "aliases": [
+      "sureau, baie, crue"
+    ]
+  },
+  {
+    "code": "13132",
+    "en": "Blueberry, frozen, raw",
+    "fr": "Myrtille, surgelée, crue",
+    "ru": "Черника, замороженная без тепловой обработки",
+    "aliases": [
+      "myrtille, surgelee, crue"
+    ]
+  },
+  {
+    "code": "13134",
+    "en": "Fruit salad, raw",
+    "fr": "Salade de fruits, crue",
+    "ru": "Фруктовый салат из свежих плодов",
+    "aliases": [
+      "salade de fruits, crue"
+    ]
+  },
+  {
+    "code": "13136",
+    "en": "Raspberry, frozen, raw",
+    "fr": "Framboise, surgelée, crue",
+    "ru": "Малина, замороженная без тепловой обработки",
+    "aliases": [
+      "framboise, surgelee, crue"
+    ]
+  },
+  {
+    "code": "13148",
+    "en": "Nectarine, yellow, flesh and skin, pitted, raw",
+    "fr": "Nectarine ou brugnon, jaune, chair et peau, sans noyau, crue",
+    "ru": "Нектарин или брюньон, жёлтый, мякоть с кожицей, без косточки, свежий",
+    "aliases": [
+      "nectarine ou brugnon, jaune, chair et peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13149",
+    "en": "Nectarine, white, flesh and skin, pitted, raw",
+    "fr": "Nectarine ou brugnon, blanche, chair et peau, sans noyau, crue",
+    "ru": "Нектарин или брюньон, белый, мякоть с кожицей, без косточки, свежий",
+    "aliases": [
+      "nectarine ou brugnon, blanche, chair et peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13150",
+    "en": "Blackberry, frozen, raw",
+    "fr": "Mûre (de ronce), surgelée, crue",
+    "ru": "Ежевика, замороженная без тепловой обработки",
+    "aliases": [
+      "mure (de ronce), surgelee, crue"
+    ]
+  },
+  {
+    "code": "13179",
+    "en": "Grapefruit, yellow, flesh without skin, without seeds, raw",
+    "fr": "Pomelo (dit Pamplemousse) jaune, chair sans peau, sans pépins, cru",
+    "ru": "Грейпфрут жёлтый, мякоть без кожуры и семян, свежий",
+    "aliases": [
+      "pomelo (dit pamplemousse) jaune, chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13180",
+    "en": "Grapefruit, red or pink, flesh without skin, without seeds, raw",
+    "fr": "Pomelo (dit Pamplemousse) rose, chair sans peau, sans pépins, cru",
+    "ru": "Грейпфрут розовый, мякоть без кожуры и семян, свежий",
+    "aliases": [
+      "pomelo (dit pamplemousse) rose, chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13188",
+    "en": "Pear, var. Conférence, flesh without skin, raw",
+    "fr": "Poire Conférence, chair sans peau, crue",
+    "ru": "Груша сорта Конференция, мякоть без кожицы, свежая",
+    "aliases": [
+      "poire conference, chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13189",
+    "en": "Pear, var. Williams, flesh without skin, raw",
+    "fr": "Poire Williams, chair sans peau, crue",
+    "ru": "Груша сорта Вильямс, мякоть без кожицы, свежая",
+    "aliases": [
+      "poire williams, chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13190",
+    "en": "Apple, var. Chanteclerc, flesh without skin, raw",
+    "fr": "Pomme Chantecler, chair sans peau, crue",
+    "ru": "Яблоко сорта Шантеклер, мякоть без кожицы, свежее",
+    "aliases": [
+      "pomme chantecler, chair sans peau, crue"
+    ]
+  },
+  {
+    "code": "13191",
+    "en": "Apple, var. Gala, flesh without skin, raw",
+    "fr": "Pomme Gala, chair sans peau, crue",
+    "ru": "Яблоко сорта Гала, мякоть без кожицы, свежее",
+    "aliases": [
+      "pomme gala, chair sans peau, crue"
+    ]
+  },
+  {
+    "code": "13192",
+    "en": "Apple, var. Pink lady, flesh without skin, raw",
+    "fr": "Pomme Pink lady, chair sans peau, crue",
+    "ru": "Яблоко Pink Lady, мякоть без кожицы, свежее",
+    "aliases": [
+      "pomme pink lady, chair sans peau, crue"
+    ]
+  },
+  {
+    "code": "13193",
+    "en": "Peach, white-flesh variety, flesh and skin, pitted, raw",
+    "fr": "Pêche blanche, chair et peau, sans noyau, crue",
+    "ru": "Персик белый, мякоть с кожицей, без косточки, свежий",
+    "aliases": [
+      "peche blanche, chair et peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13194",
+    "en": "Peach, white-flesh variety, flesh without skin, pitted, raw",
+    "fr": "Pêche blanche, chair sans peau, sans noyau, crue",
+    "ru": "Персик белый, мякоть без кожицы и косточки, свежий",
+    "aliases": [
+      "peche blanche, chair sans peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13195",
+    "en": "Peach, yellow-flesh variety, flesh without skin, pitted, raw",
+    "fr": "Pêche jaune, chair sans peau, sans noyau, crue",
+    "ru": "Персик жёлтый, мякоть без кожицы и косточки, свежий",
+    "aliases": [
+      "peche jaune, chair sans peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13395",
+    "en": "Grape, raw (average)",
+    "fr": "Raisin cru (aliment moyen)",
+    "ru": "Виноград, свежий (усреднённые данные)",
+    "aliases": [
+      "raisin cru (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13396",
+    "en": "Apple, flesh without skin, raw (average)",
+    "fr": "Pomme, chair sans peau, crue (aliment moyen)",
+    "ru": "Яблоко, мякоть без кожицы, свежее (усреднённые данные)",
+    "aliases": [
+      "pomme, chair sans peau, crue (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13397",
+    "en": "Pear, flesh without skin, raw (average)",
+    "fr": "Poire, chair, crue (aliment moyen)",
+    "ru": "Груша, мякоть, свежая (усреднённые данные)",
+    "aliases": [
+      "poire, chair, crue (aliment moyen)",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13398",
+    "en": "Peach, flesh without skin, pitted, raw (average)",
+    "fr": "Pêche, chair sans peau, sans noyau, crue (aliment moyen)",
+    "ru": "Персик, мякоть без кожицы и косточки, свежий (усреднённые данные)",
+    "aliases": [
+      "peche, chair sans peau, sans noyau, crue (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13399",
+    "en": "Nectarine, flesh and skin, pitted, raw (average)",
+    "fr": "Nectarine ou brugnon, chair et peau, sans noyau, crue (aliment moyen)",
+    "ru": "Нектарин или брюньон, мякоть с кожицей, без косточки, свежий (усреднённые данные)",
+    "aliases": [
+      "nectarine ou brugnon, chair et peau, sans noyau, crue (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13499",
+    "en": "Jackfruit, flesh without skin, raw",
+    "fr": "Fruit du jacquier ou jacque, chair sans peau, cru",
+    "ru": "Джекфрут, мякоть без кожуры, свежий",
+    "aliases": [
+      "fruit du jacquier ou jacque, chair sans peau, cru"
+    ]
+  },
+  {
+    "code": "13523",
+    "en": "Desert date, flesh and skin, pitted, raw",
+    "fr": "Datte du désert, chair et peau, sans noyau, crue",
+    "ru": "Пустынный финик, мякоть с кожицей, без косточки, свежий",
+    "aliases": [
+      "datte du desert, chair et peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13529",
+    "en": "Durian, flesh without skin, pitted, raw",
+    "fr": "Dourian ou durian, chair sans peau, sans noyau, cru",
+    "ru": "Дуриан, мякоть без кожуры и косточки, свежий",
+    "aliases": [
+      "dourian ou durian, chair sans peau, sans noyau, cru"
+    ]
+  },
+  {
+    "code": "13547",
+    "en": "Persimmon, from bush, fruit, raw",
+    "fr": "Kaki de brousse, fruit, cru",
+    "ru": "Хурма кустарниковая, плод, свежая",
+    "aliases": [
+      "kaki de brousse, fruit, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13549",
+    "en": "Kumquat, flesh and skin, without seeds, raw",
+    "fr": "Kumquat, chair et peau, sans pépin, cru",
+    "ru": "Кумкват, мякоть с кожицей, без семян, свежий",
+    "aliases": [
+      "kumquat, chair et peau, sans pepin, cru"
+    ]
+  },
+  {
+    "code": "13552",
+    "en": "Longan, flesh without skin, pitted, raw",
+    "fr": "Longan, chair sans peau, sans noyau, cru",
+    "ru": "Лонган, мякоть без кожуры и косточки, свежий",
+    "aliases": [
+      "longan, chair sans peau, sans noyau, cru"
+    ]
+  },
+  {
+    "code": "13564",
+    "en": "Loquat, flesh and skin, pitted, raw",
+    "fr": "Nèfle du Japon, chair et peau, sans noyau, crue",
+    "ru": "Мушмула японская, мякоть с кожицей, без косточек, свежая",
+    "aliases": [
+      "nefle du japon, chair et peau, sans noyau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13583",
+    "en": "Black plum, pitted, raw",
+    "fr": "Prune violette, sans noyau, crue",
+    "ru": "Слива фиолетовая, без косточки, свежая",
+    "aliases": [
+      "prune violette, sans noyau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13614",
+    "en": "Pummelo, flesh without skin, without seeds, raw",
+    "fr": "Pamplemousse chinois, chair sans peau, sans pépins, cru",
+    "ru": "Помело китайское, мякоть без кожуры и семян, свежее",
+    "aliases": [
+      "pamplemousse chinois, chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13620",
+    "en": "Apple, var. Golden, flesh and skin,, raw",
+    "fr": "Pomme Golden, chair et peau, crue",
+    "ru": "Яблоко сорта Голден, мякоть с кожицей, свежее",
+    "aliases": [
+      "pomme golden, chair et peau, crue"
+    ]
+  },
+  {
+    "code": "13621",
+    "en": "Grape, red, Muscat, raw",
+    "fr": "Raisin noir Muscat, cru",
+    "ru": "Виноград чёрный мускатный, свежий",
+    "aliases": [
+      "raisin noir muscat, cru"
+    ]
+  },
+  {
+    "code": "13742",
+    "en": "Melon, honeydew, flesh without skin, without seeds, raw",
+    "fr": "Melon miel ou melon honeydew, chair sans peau, sans pépins, cru",
+    "ru": "Дыня медовая, мякоть без кожуры и семян, свежая",
+    "aliases": [
+      "melon miel ou melon honeydew, chair sans peau, sans pepins, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13997",
+    "en": "Red berries (raspberries, strawberries, red currants, black currants), raw",
+    "fr": "Fruits rouges, crus (framboises, fraises, groseilles, cassis)",
+    "ru": "Красные ягоды, свежие (малина, клубника, красная и чёрная смородина)",
+    "aliases": [
+      "fruits rouges, crus (framboises, fraises, groseilles, cassis)"
+    ]
+  },
+  {
+    "code": "13999",
+    "en": "Fruit, raw (average)",
+    "fr": "Fruit cru (aliment moyen)",
+    "ru": "Фрукт, свежий (усреднённые данные)",
+    "aliases": [
+      "fruit cru (aliment moyen)"
+    ]
+  },
+  {
     "code": "22000",
     "en": "Egg, raw",
     "fr": "Oeuf cru",
