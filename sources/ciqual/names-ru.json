@@ -1,5 +1,559 @@
 [
   {
+    "code": "9001",
+    "en": "Spelt, raw",
+    "fr": "Épeautre, cru",
+    "ru": "Спельта, сырая",
+    "aliases": [
+      "epeautre, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9003",
+    "en": "Khorasan wheat, raw",
+    "fr": "Blé de Khorasan, cru",
+    "ru": "Пшеница хорасанская, сырая",
+    "aliases": [
+      "ble de khorasan, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9060",
+    "en": "Durum wheat, wholewheat, raw",
+    "fr": "Blé dur complet, cru",
+    "ru": "Пшеница твёрдая цельнозерновая, сырая",
+    "aliases": [
+      "ble dur complet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9080",
+    "en": "Wheat, wholewheat, pre-cooked, raw",
+    "fr": "Blé dur complet, précuit, à cuire",
+    "ru": "Пшеница твёрдая цельнозерновая, предварительно приготовленная, для приготовления",
+    "aliases": [
+      "ble dur complet, precuit, a cuire",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9081",
+    "en": "Durum wheat pre-cooked, whole grain, cooked, no added salt",
+    "fr": "Blé dur (grains entiers), précuit, cuit, sans sel ajouté",
+    "ru": "Пшеница твёрдая (цельные зёрна), из предварительно обработанного зерна, приготовленная, без добавления соли",
+    "aliases": [
+      "ble dur (grains entiers), precuit, cuit, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9100",
+    "en": "Rice, white, raw",
+    "fr": "Riz blanc, cru",
+    "ru": "Рис белый, сырой",
+    "aliases": [
+      "riz blanc, cru"
+    ]
+  },
+  {
+    "code": "9101",
+    "en": "Rice, white, parboiled, raw",
+    "fr": "Riz blanc étuvé, cru",
+    "ru": "Рис белый пропаренный, сырой",
+    "aliases": [
+      "riz blanc etuve, cru"
+    ]
+  },
+  {
+    "code": "9102",
+    "en": "Rice, wholegrain, raw",
+    "fr": "Riz complet, cru",
+    "ru": "Рис бурый, сырой",
+    "aliases": [
+      "riz complet, cru"
+    ]
+  },
+  {
+    "code": "9103",
+    "en": "Rice, wholegrain, cooked, no added salt",
+    "fr": "Riz complet, cuit, sans sel ajouté",
+    "ru": "Рис бурый, приготовленный, без добавления соли",
+    "aliases": [
+      "riz complet, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9104",
+    "en": "Rice, white, cooked, no added salt",
+    "fr": "Riz blanc, cuit, sans sel ajouté",
+    "ru": "Рис белый, приготовленный, без добавления соли",
+    "aliases": [
+      "riz blanc, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9105",
+    "en": "Rice, white, parboiled, cooked, no added salt",
+    "fr": "Riz blanc étuvé, cuit, sans sel ajouté",
+    "ru": "Рис белый пропаренный, приготовленный, без добавления соли",
+    "aliases": [
+      "riz blanc etuve, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9107",
+    "en": "Rice, white, pre-cooked or instant, cooked, no added salt",
+    "fr": "Riz blanc, précuit, cuit, sans sel ajouté",
+    "ru": "Рис белый, из предварительно обработанного зерна, приготовленный, без добавления соли",
+    "aliases": [
+      "riz blanc, precuit, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9108",
+    "en": "Rice, wild, raw",
+    "fr": "Riz sauvage, cru",
+    "ru": "Рис дикий, сырой",
+    "aliases": [
+      "riz sauvage, cru"
+    ]
+  },
+  {
+    "code": "9109",
+    "en": "Rice, red, raw",
+    "fr": "Riz rouge, cru",
+    "ru": "Рис красный, сырой",
+    "aliases": [
+      "riz rouge, cru"
+    ]
+  },
+  {
+    "code": "9110",
+    "en": "Rice, red, cooked, no added salt",
+    "fr": "Riz rouge, cuit, sans sel ajouté",
+    "ru": "Рис красный, приготовленный, без добавления соли",
+    "aliases": [
+      "riz rouge, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9111",
+    "en": "Rice, wild, cooked, no added salt",
+    "fr": "Riz sauvage, cuit, sans sel ajouté",
+    "ru": "Рис дикий, приготовленный, без добавления соли",
+    "aliases": [
+      "riz sauvage, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9113",
+    "en": "Rice, semi-wholegrain, cooked, no added salt",
+    "fr": "Riz semi-complet, cuit, sans sel ajouté",
+    "ru": "Рис частично шлифованный, приготовленный, без добавления соли",
+    "aliases": [
+      "riz semi-complet, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9119",
+    "en": "Rice, basmati, raw",
+    "fr": "Riz thaï ou basmati, cru",
+    "ru": "Рис тайский или басмати, сырой",
+    "aliases": [
+      "riz thai ou basmati, cru"
+    ]
+  },
+  {
+    "code": "9124",
+    "en": "Rice, Thai, cooked, no added salt",
+    "fr": "Riz thaï, cuit, sans sel ajouté",
+    "ru": "Рис тайский, приготовленный, без добавления соли",
+    "aliases": [
+      "riz thai, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9125",
+    "en": "Rice, basmati, cooked, no added salt",
+    "fr": "Riz basmati, cuit, sans sel ajouté",
+    "ru": "Рис басмати, приготовленный, без добавления соли",
+    "aliases": [
+      "riz basmati, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9310",
+    "en": "Oat, raw",
+    "fr": "Avoine, crue",
+    "ru": "Овёс, сырой",
+    "aliases": [
+      "avoine, crue"
+    ]
+  },
+  {
+    "code": "9313",
+    "en": "Oat flakes, boiled/cooked in water",
+    "fr": "Flocons d'avoine bouillis/cuits à l'eau",
+    "ru": "Овсяные хлопья, отваренные в воде",
+    "aliases": [
+      "flocons d'avoine bouillis/cuits a l'eau"
+    ]
+  },
+  {
+    "code": "9320",
+    "en": "Barley, wholegrain, raw",
+    "fr": "Orge complète, crue",
+    "ru": "Ячмень цельнозерновой, сырой",
+    "aliases": [
+      "orge complete, crue"
+    ]
+  },
+  {
+    "code": "9321",
+    "en": "Pearled barley, raw",
+    "fr": "Orge perlée, crue",
+    "ru": "Крупа перловая, сырая",
+    "aliases": [
+      "orge perlee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9322",
+    "en": "Pearled barley, boiled/cooked in water, no added salt",
+    "fr": "Orge perlée, bouilli/cuite à l'eau, sans sel ajouté",
+    "ru": "Крупа перловая, отварная, без добавления соли",
+    "aliases": [
+      "orge perlee, bouilli/cuite a l'eau, sans sel ajoute",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9330",
+    "en": "Millet, wholegrain, raw",
+    "fr": "Mil complet, cru",
+    "ru": "Просо цельнозерновое, сырое",
+    "aliases": [
+      "mil complet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9331",
+    "en": "Millet, cooked, no added salt",
+    "fr": "Mil, cuit, sans sel ajouté",
+    "ru": "Просо, приготовленное, без добавления соли",
+    "aliases": [
+      "mil, cuit, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9340",
+    "en": "Quinoa, raw",
+    "fr": "Quinoa, cru",
+    "ru": "Киноа, сырая",
+    "aliases": [
+      "quinoa, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9341",
+    "en": "Quinoa, boiled/cooked in water, no added salt",
+    "fr": "Quinoa, bouilli/cuit à l'eau, sans sel ajouté",
+    "ru": "Киноа, отварная, без добавления соли",
+    "aliases": [
+      "quinoa, bouilli/cuit a l'eau, sans sel ajoute",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9345",
+    "en": "Amaranth, raw",
+    "fr": "Amarante, crue",
+    "ru": "Амарант, сырой",
+    "aliases": [
+      "amarante, crue"
+    ]
+  },
+  {
+    "code": "9360",
+    "en": "Sorghum, wholegrain, raw",
+    "fr": "Sorgho complet, cru",
+    "ru": "Сорго цельнозерновое, сырое",
+    "aliases": [
+      "sorgho complet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9380",
+    "en": "Buckwheat, wholegrain, raw",
+    "fr": "Sarrasin complet, cru",
+    "ru": "Гречиха цельнозерновая, сырая",
+    "aliases": [
+      "sarrasin complet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9390",
+    "en": "Rye, wholegrain, raw",
+    "fr": "Seigle complet, cru",
+    "ru": "Рожь цельнозерновая, сырая",
+    "aliases": [
+      "seigle complet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9610",
+    "en": "Durum wheat semolina, raw",
+    "fr": "Semoule de blé dur, crue",
+    "ru": "Манная крупа из твёрдой пшеницы, сырая",
+    "aliases": [
+      "semoule de ble dur, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9612",
+    "en": "Mix of cereals and pulses, raw",
+    "fr": "Mélange de céréales et légumes secs, cru",
+    "ru": "Смесь злаков и сушёных бобовых, сырая",
+    "aliases": [
+      "melange de cereales et legumes secs, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9614",
+    "en": "Polenta or maize/corn semolina, pre-cooked, raw",
+    "fr": "Polenta ou semoule de maïs, précuite, à cuire",
+    "ru": "Полента или кукурузная крупа, предварительно приготовленная, для приготовления",
+    "aliases": [
+      "polenta ou semoule de mais, precuite, a cuire",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9615",
+    "en": "Polenta or maize/corn semolina, cooked, no added salt",
+    "fr": "Polenta ou semoule de maïs, cuite, sans sel ajouté",
+    "ru": "Полента или кукурузная крупа, приготовленная, без добавления соли",
+    "aliases": [
+      "polenta ou semoule de mais, cuite, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9681",
+    "en": "Couscous (pre-cooked durum wheat semolina), raw",
+    "fr": "Graine de couscous (semoule de blé dur précuite), à cuire",
+    "ru": "Кускус (предварительно приготовленная крупа из твёрдой пшеницы), для приготовления",
+    "aliases": [
+      "graine de couscous (semoule de ble dur precuite), a cuire",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9683",
+    "en": "Couscous grain, cooked, no added salt",
+    "fr": "Semoule ou graine de couscous, cuite, sans sel ajouté",
+    "ru": "Манная крупа или кускус, приготовленный, без добавления соли",
+    "aliases": [
+      "semoule ou graine de couscous, cuite, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9690",
+    "en": "Wheat, bulgur, raw",
+    "fr": "Boulgour de blé, cru",
+    "ru": "Булгур пшеничный, сырой",
+    "aliases": [
+      "boulgour de ble, cru"
+    ]
+  },
+  {
+    "code": "9691",
+    "en": "Wheat bulgur, cooked, no added salt",
+    "fr": "Boulgour de blé, cuit, sans sel ajouté",
+    "ru": "Булгур пшеничный, приготовленный, без добавления соли",
+    "aliases": [
+      "boulgour de ble, cuit, sans sel ajoute",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9810",
+    "en": "Pasta, dry, regular, raw",
+    "fr": "Pâtes sèches, standard, crues",
+    "ru": "Макаронные изделия сухие, обычные, сырые",
+    "aliases": [
+      "pates seches, standard, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9811",
+    "en": "Pasta, dry, regular, cooked, no added salt",
+    "fr": "Pâtes sèches, standard, cuites, sans sel ajouté",
+    "ru": "Макаронные изделия сухие, обычные, приготовленные, без добавления соли",
+    "aliases": [
+      "pates seches, standard, cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9815",
+    "en": "Pasta, fresh, with egg, raw",
+    "fr": "Pâtes fraîches, aux oeufs, crues",
+    "ru": "Макаронные изделия свежие, с яйцом, сырые",
+    "aliases": [
+      "pates fraiches, aux oeufs, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9816",
+    "en": "Pasta, fresh, with egg, cooked, no added salt",
+    "fr": "Pâtes fraîches, aux oeufs, cuites, sans sel ajouté",
+    "ru": "Макаронные изделия свежие, с яйцом, приготовленные, без добавления соли",
+    "aliases": [
+      "pates fraiches, aux oeufs, cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9821",
+    "en": "Pasta, dry, with egg, raw",
+    "fr": "Pâtes sèches, aux oeufs, crues",
+    "ru": "Макаронные изделия сухие, с яйцом, сырые",
+    "aliases": [
+      "pates seches, aux oeufs, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9822",
+    "en": "Pasta, dry, with egg, cooked, no added salt",
+    "fr": "Pâtes sèches, aux oeufs, cuites, sans sel ajouté",
+    "ru": "Макаронные изделия сухие, с яйцом, приготовленные, без добавления соли",
+    "aliases": [
+      "pates seches, aux oeufs, cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9824",
+    "en": "Pasta, dry, gluten-free, cooked, no added salt",
+    "fr": "Pâtes sèches, sans gluten, cuites, sans sel ajouté",
+    "ru": "Макаронные изделия сухие, без глютена, приготовленные, без добавления соли",
+    "aliases": [
+      "pates seches, sans gluten, cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9870",
+    "en": "Pasta, dry, wholewheat, raw",
+    "fr": "Pâtes sèches, au blé complet, crues",
+    "ru": "Макаронные изделия сухие, из цельнозерновой пшеницы, сырые",
+    "aliases": [
+      "pates seches, au ble complet, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9871",
+    "en": "Pasta, dry, wholewheat, cooked, no added salt",
+    "fr": "Pâtes sèches, au blé complet, cuites, sans sel ajouté",
+    "ru": "Макаронные изделия сухие, из цельнозерновой пшеницы, приготовленные, без добавления соли",
+    "aliases": [
+      "pates seches, au ble complet, cuites, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9874",
+    "en": "Pasta, dry, gluten-free, raw",
+    "fr": "Pâtes sèches, sans gluten, crues",
+    "ru": "Макаронные изделия сухие, без глютена, сырые",
+    "aliases": [
+      "pates seches, sans gluten, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9900",
+    "en": "Rice vermicelli, dry, raw",
+    "fr": "Vermicelles de riz sèches, crues",
+    "ru": "Вермишель рисовая сухая, сырая",
+    "aliases": [
+      "vermicelles de riz seches, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9901",
+    "en": "Rice vermicelli, dry, cooked, no added salt",
+    "fr": "Vermicelle de riz, cuite, sans sel ajouté",
+    "ru": "Вермишель рисовая, приготовленная, без добавления соли",
+    "aliases": [
+      "vermicelle de riz, cuite, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9902",
+    "en": "Soy vermicelli, dry, raw",
+    "fr": "Vermicelles de soja sèches, crues",
+    "ru": "Вермишель соевая сухая, сырая",
+    "aliases": [
+      "vermicelles de soja seches, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "9903",
+    "en": "Soy vermicelli, dry, cooked, no added salt",
+    "fr": "Vermicelle de soja, cuite, sans sel ajouté",
+    "ru": "Вермишель соевая, приготовленная, без добавления соли",
+    "aliases": [
+      "vermicelle de soja, cuite, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "10999",
     "en": "Chervil, dried",
     "fr": "Cerfeuil, séché",
@@ -3430,6 +3984,35 @@
     ]
   },
   {
+    "code": "25510",
+    "en": "Gnocchi, from potato, cooked",
+    "fr": "Gnocchi à la pomme de terre, cuit",
+    "ru": "Ньокки картофельные, приготовленные",
+    "aliases": [
+      "gnocchi a la pomme de terre, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "26264",
+    "en": "Gnocchi, from potato, raw",
+    "fr": "Gnocchi à la pomme de terre, à cuire",
+    "ru": "Ньокки картофельные, для приготовления",
+    "aliases": [
+      "gnocchi a la pomme de terre, a cuire"
+    ]
+  },
+  {
+    "code": "26265",
+    "en": "Gnocchi, from semolina, raw",
+    "fr": "Gnocchi à la semoule, à cuire",
+    "ru": "Ньокки из манной крупы, для приготовления",
+    "aliases": [
+      "gnocchi a la semoule, a cuire"
+    ]
+  },
+  {
     "code": "51500",
     "en": "Molokhia powder (dried jute leaves)",
     "fr": "Meloukhia, feuilles de corète séchées, en poudre",
@@ -3437,6 +4020,25 @@
     "aliases": [
       "meloukhia, feuilles de corete sechees, en poudre",
       "сушёный"
+    ]
+  },
+  {
+    "code": "51510",
+    "en": "Frik (crushed immature durum wheat), raw",
+    "fr": "Frik (blé dur immature concassé), cru",
+    "ru": "Фрике (дроблёные незрелые зёрна твёрдой пшеницы), сырой",
+    "aliases": [
+      "frik (ble dur immature concasse), cru"
+    ]
+  },
+  {
+    "code": "51511",
+    "en": "Frik (crushed immature durum wheat), cooked, no added salt",
+    "fr": "Frik (blé dur immature concassé), cuit, sans sel ajouté",
+    "ru": "Фрике (дроблёные незрелые зёрна твёрдой пшеницы), приготовленный, без добавления соли",
+    "aliases": [
+      "frik (ble dur immature concasse), cuit, sans sel ajoute",
+      "варёный"
     ]
   },
   {
