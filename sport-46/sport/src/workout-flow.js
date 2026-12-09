@@ -54,7 +54,7 @@ function workoutFlowItemSets(t,item){
 }
 function workoutFlowItemValues(t,item){
  const [eid,,,options]=item,sets=workoutFlowItemSets(t,item),metrics=exerciseMetrics(options?.metrics?{metrics:options.metrics}:exercise(eid)||{profile:'reps'});
- const parts=metrics.map(k=>workoutFlowRange(sets.map(s=>s[k]),n=>k==='seconds'?sportDurationValue(n):k==='weight'?fmt(n)+' кг':k==='reps'?fmt(n)+' повт.':fmt(n)+' м')).filter(Boolean);
+ const parts=metrics.map(k=>workoutFlowRange(sets.map(s=>s[k]),n=>k==='seconds'?sportDurationValue(n):k==='weight'?fmt(n)+' '+(typeof weightUnit==='function'?weightUnit(eid):'кг'):k==='reps'?fmt(n)+' повт.':fmt(n)+' м')).filter(Boolean);
  // Пустой вес не пишем словами — как в тренировке, где он просто не заполнен (Астамур 29.11.2026).
  return {count:sets.length,text:parts.join(' × ')};
 }
@@ -86,7 +86,7 @@ let workoutFlowEditorInWorkout=false;
   const metrics=setLineMetrics(draft.metrics),cols=setLineColumns(metrics,draft.sets,'34px',draft.id);
   const rows=draft.sets.map((s,i)=>{
    const name=setLabelText(draft.sets,i);
-   const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}<button type="button" class="wf-plan-check${s.done?' plan-done is-done':''}" data-action="wf-plan-done" data-plan-index="${i}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}">${setCheckDot(0)}</button></div>`;
+   const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key,draft.id)).join('')}<button type="button" class="wf-plan-check${s.done?' plan-done is-done':''}" data-action="wf-plan-done" data-plan-index="${i}" aria-pressed="${!!s.done}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}">${setCheckDot(0)}</button></div>`;
    const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
    return row+(typeof setRestRowLine==='function'&&setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,true,true,draft.sets):i<draft.sets.length-1&&typeof setPlanDivider==='function'?setPlanDivider():'');
   }).join('');
@@ -503,7 +503,7 @@ for(const type of ['click','change','input','pointerup'])window.addEventListener
 function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?sportDurationValue(n):fmt(n)):'';}
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
- const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
+ const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
  // Птичка у каждого выполненного подхода — как в тренировке (Астамур 29.11.2026: «птички пусть везде будут»).
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  if(metrics.length<2)return `<div class="rd-row rd-one"><span class="rd-name">${name}</span>${metrics.map(k=>val(k,true)).join('')}${tick}</div>`;
@@ -865,7 +865,7 @@ readExerciseSet=function(e,s,index){
  if(metrics.length!==2)return readExerciseSetBeforeU1(e,s,index);
  const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
- const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  return `<div class="rd-row rd-inline rd-u1"><span class="rd-name">${name}</span><span class="rd-vals-u1">${val(metrics[0])}<small class="rd-x">×</small>${val(metrics[1])}</span>${tick}</div>`;
 };
@@ -956,7 +956,7 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,ev=
  const metrics=setLineMetrics(exerciseMetrics(e));if(metrics.length<3||metrics.length>4)return readBeforeU3(e,s,index);
  const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
- const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  const parts=metrics.map((k,i)=>(i&&metrics[i-1]==='weight'&&k==='reps'?'<small class="rd-x">×</small>':'')+val(k)).join('');
  return `<div class="rd-row rd-two rd-u3"><span class="rd-name">${name}</span>${tick}<span class="rd-vals-u1 rd-vals-u3">${parts}</span></div>`;};}
