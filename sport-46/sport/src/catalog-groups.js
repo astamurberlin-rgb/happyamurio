@@ -1,6 +1,7 @@
 /* A library item keeps one ID even when it belongs to several nested groups. */
 const legacyExerciseSports=exerciseSports;
-const systemExerciseGroups=[...librarySports.filter(([id])=>id!=='all').map(([id,name])=>({id,name,parentId:null,type:'system'})),{id:'gymnastics',name:'Гимнастика',parentId:null,type:'system'},{id:'gymnastics-bars',name:'Перекладина',parentId:'gymnastics',type:'system'},{id:'street-workout',name:'Стрит-воркаут',parentId:null,type:'system'}];
+const systemExerciseGroups=[...librarySports.filter(([id])=>id!=='all').map(([id,name])=>({id,name,parentId:null,type:'system'})),{id:'gymnastics',name:'Гимнастика',parentId:null,type:'system'},{id:'gymnastics-bars',name:'Перекладина',parentId:'gymnastics',type:'system'},{id:'street-workout',name:'Стрит-воркаут',parentId:null,type:'system'},{id:'combat',name:'Единоборства',parentId:null,type:'system'}];
+// Справочник 2.10 (Астамур, 09.12.2026): группа «Единоборства» — бой с тенью, мешок, лапы, скакалка, спарринг; раунды — подходы по времени.
 state.exerciseGroups??=[];state.archivedExercises??=[];
 function exerciseGroups(){return [...systemExerciseGroups,...(state.exerciseGroups||[])];}
 function groupPath(id,seen=new Set()){const g=exerciseGroups().find(g=>g.id===id);if(!g||seen.has(id))return '';seen.add(id);return (g.parentId?groupPath(g.parentId,seen)+' → ':'')+g.name;}
