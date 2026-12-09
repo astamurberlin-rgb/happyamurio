@@ -828,6 +828,15 @@
     ]
   },
   {
+    "code": "4041",
+    "en": "Mashed potatoes with fresh tome cheese, prepacked",
+    "fr": "Aligot (purée de pomme de terre à la tomme fraîche), préemballé",
+    "ru": "Алиго (картофельное пюре со свежим сыром том), в заводской упаковке",
+    "aliases": [
+      "aligot (puree de pomme de terre a la tomme fraiche), preemballe"
+    ]
+  },
+  {
     "code": "5000",
     "en": "Beer, dark",
     "fr": "Bière brune",
@@ -2565,6 +2574,24 @@
     ]
   },
   {
+    "code": "8296",
+    "en": "Vegetable terrine or mousse, prepacked",
+    "fr": "Terrine ou mousse de légumes, premballée",
+    "ru": "Террин или мусс из овощей, в заводской упаковке",
+    "aliases": [
+      "terrine ou mousse de legumes, premballee"
+    ]
+  },
+  {
+    "code": "8297",
+    "en": "Vegetable flan with eggs",
+    "fr": "Flan de légumes aux oeufs",
+    "ru": "Овощной флан с яйцами",
+    "aliases": [
+      "flan de legumes aux oeufs"
+    ]
+  },
+  {
     "code": "9001",
     "en": "Spelt, raw",
     "fr": "Épeautre, cru",
@@ -2612,6 +2639,28 @@
     "ru": "Пшеница твёрдая (цельные зёрна), из предварительно обработанного зерна, приготовленная, без добавления соли",
     "aliases": [
       "ble dur (grains entiers), precuit, cuit, sans sel ajoute",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9082",
+    "en": "Durum wheat, pre-cooked, seasoned, cooked, in a microwaveable bag",
+    "fr": "Blé dur précuit, cuisiné, en sachet micro-ondable",
+    "ru": "Пшеница твёрдая, предварительно обработанная и приготовленная, в пакете для микроволновой печи",
+    "aliases": [
+      "ble dur precuit, cuisine, en sachet micro-ondable",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "9085",
+    "en": "Asian noodles, seasoned (beef, chicken, vegetables), cooked",
+    "fr": "Nouilles asiatiques cuisinées (boeuf, poulet, légumes…) non instantanées",
+    "ru": "Лапша по-азиатски с говядиной, курицей, овощами или другими добавками, приготовленная, обычного приготовления",
+    "aliases": [
+      "nouilles asiatiques cuisinees (boeuf, poulet, legumes…) non instantanees",
       "приготовленный",
       "варёный"
     ]
@@ -6610,6 +6659,15 @@
     ]
   },
   {
+    "code": "19437",
+    "en": "Cheese, breaded, to grill, prepacked, from goat's milk",
+    "fr": "Fromage de chèvre pané à dorer, préemballé",
+    "ru": "Козий сыр в панировке для обжаривания, в заводской упаковке",
+    "aliases": [
+      "fromage de chevre pane a dorer, preemballe"
+    ]
+  },
+  {
     "code": "19584",
     "en": "Mascarpone cheese, from cow's milk",
     "fr": "Mascarpone",
@@ -7815,6 +7873,15 @@
     ]
   },
   {
+    "code": "20194",
+    "en": "Haricot beans with tomato sauce, canned",
+    "fr": "Haricots blancs à la sauce tomate, appertisés",
+    "ru": "Фасоль белая в томатном соусе, консервированная",
+    "aliases": [
+      "haricots blancs a la sauce tomate, appertises"
+    ]
+  },
+  {
     "code": "20195",
     "en": "Butter bean or yellow bean, raw",
     "fr": "Haricot beurre, cru",
@@ -8038,6 +8105,15 @@
     ]
   },
   {
+    "code": "20240",
+    "en": "Piperade, Basque-style (fondue of sweet peppers and tomatoes with onions and garlic), prepacked",
+    "fr": "Piperade basquaise, préemballée",
+    "ru": "Пиперада по-баскски, в заводской упаковке",
+    "aliases": [
+      "piperade basquaise, preemballee"
+    ]
+  },
+  {
     "code": "20241",
     "en": "Cardoon, cooked",
     "fr": "Cardon, cuit",
@@ -8065,6 +8141,36 @@
     "aliases": [
       "echalote, cuite",
       "варёный"
+    ]
+  },
+  {
+    "code": "20262",
+    "en": "Vegetables, pan-fried without mushrooms, seasonned, frozen, raw",
+    "fr": "Poêlée de légumes assaisonnés sans champignon, surgelée, crue",
+    "ru": "Овощная смесь с приправами для сковороды, без грибов, замороженная, сырая",
+    "aliases": [
+      "poelee de legumes assaisonnes sans champignon, surgelee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20273",
+    "en": "Vegetables, pan-fried or stir-fried, seasonned, Asian-style, frozen, raw",
+    "fr": "Poêlée de légumes assaisonnés à l'asiatiques ou wok de légumes, surgelée, crue",
+    "ru": "Овощная смесь с приправами по-азиатски для сковороды или вока, замороженная, сырая",
+    "aliases": [
+      "poelee de legumes assaisonnes a l'asiatiques ou wok de legumes, surgelee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20274",
+    "en": "Vegetables, pan-fried or stir-fried, seasonned, Mediterranean-style, frozen, raw",
+    "fr": "Poêlée de légumes assaisonnés grillée, méridionale ou méditerranéenne, surgelée, crue",
+    "ru": "Овощная смесь с приправами для сковороды, гриль по-южному или по-средиземноморски, замороженная, сырая",
+    "aliases": [
+      "poelee de legumes assaisonnes grillee, meridionale ou mediterraneenne, surgelee, crue",
+      "сырой"
     ]
   },
   {
@@ -8441,6 +8547,15 @@
       "legumes pour couscous, cuits",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "20498",
+    "en": "Vegetables with mushrooms, pan-fried or stir-fried, seasonned, country-style, frozen",
+    "fr": "Poêlée de légumes assaisonnés aux champignons (\"champêtre\"), surgelée",
+    "ru": "Овощная смесь с приправами и грибами для сковороды, по-деревенски, замороженная",
+    "aliases": [
+      "poelee de legumes assaisonnes aux champignons (\"champetre\"), surgelee"
     ]
   },
   {
@@ -8877,6 +8992,15 @@
     "ru": "Десерт соевый ароматизированный, с сахаром, обогащённый кальцием, охлаждённый",
     "aliases": [
       "dessert au soja, aromatise, sucre, enrichi en calcium, rayon frais"
+    ]
+  },
+  {
+    "code": "20914",
+    "en": "Plant-based burger or steak from soybean",
+    "fr": "Galette ou pavé au soja",
+    "ru": "Соевая котлета или биток",
+    "aliases": [
+      "galette ou pave au soja"
     ]
   },
   {
@@ -9520,6 +9644,532 @@
     ]
   },
   {
+    "code": "25018",
+    "en": "Ratatouille, seasoneded, prepacked",
+    "fr": "Ratatouille cuisinée, préemballée",
+    "ru": "Рататуй приготовленный, в заводской упаковке",
+    "aliases": [
+      "ratatouille cuisinee, preemballee",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25019",
+    "en": "Ravioli filled with meat, in tomato sauce, canned",
+    "fr": "Ravioli au boeuf, sauce tomate, appertisé",
+    "ru": "Равиоли с говядиной в томатном соусе, консервированные",
+    "aliases": [
+      "ravioli au boeuf, sauce tomate, appertise"
+    ]
+  },
+  {
+    "code": "25020",
+    "en": "Cheese soufflé",
+    "fr": "Soufflé au fromage",
+    "ru": "Суфле сырное",
+    "aliases": [
+      "souffle au fromage",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25026",
+    "en": "Spinach with cream sauce, prepacked",
+    "fr": "Épinard à la crème, préemballé",
+    "ru": "Шпинат в сливках, в заводской упаковке",
+    "aliases": [
+      "epinard a la creme, preemballe"
+    ]
+  },
+  {
+    "code": "25052",
+    "en": "Eggplant au gratin, prepacked",
+    "fr": "Gratin d'aubergine, préemballé",
+    "ru": "Гратен из баклажанов, в заводской упаковке",
+    "aliases": [
+      "gratin d'aubergine, preemballe"
+    ]
+  },
+  {
+    "code": "25056",
+    "en": "Dauphiné-style creamed potatoes au gratin, prepacked",
+    "fr": "Gratin dauphinois, préemballé",
+    "ru": "Гратен дофинуа (картофель по-дофински), в заводской упаковке",
+    "aliases": [
+      "gratin dauphinois, preemballe"
+    ]
+  },
+  {
+    "code": "25073",
+    "en": "Chicory with ham in sauce, prepacked",
+    "fr": "Endive au jambon, préemballée",
+    "ru": "Цикорий салатный с ветчиной, в заводской упаковке",
+    "aliases": [
+      "endive au jambon, preemballee"
+    ]
+  },
+  {
+    "code": "25081",
+    "en": "Lasagna or cannelloni with meat (bolognese sauce), prepacked",
+    "fr": "Lasagnes ou canellonis à la viande (bolognaise), préemballés",
+    "ru": "Лазанья или каннеллони с мясом по-болонски, в заводской упаковке",
+    "aliases": [
+      "lasagnes ou canellonis a la viande (bolognaise), preemballes"
+    ]
+  },
+  {
+    "code": "25085",
+    "en": "Bolognese-style pasta (spaghetti, tagliatelle…), prepacked",
+    "fr": "Pâtes à la bolognaise (spaghetti, tagliatelles…), préemballées",
+    "ru": "Паста по-болонски (спагетти, тальятелле или другие виды), в заводской упаковке",
+    "aliases": [
+      "pates a la bolognaise (spaghetti, tagliatelles…), preemballees"
+    ]
+  },
+  {
+    "code": "25088",
+    "en": "Cantonese rice, prepacked",
+    "fr": "Riz cantonais, préemballé",
+    "ru": "Рис по-кантонски, в заводской упаковке",
+    "aliases": [
+      "riz cantonais, preemballe"
+    ]
+  },
+  {
+    "code": "25101",
+    "en": "Cauliflower au gratin, prepacked",
+    "fr": "Gratin de chou-fleur, préemballé",
+    "ru": "Гратен из цветной капусты, в заводской упаковке",
+    "aliases": [
+      "gratin de chou-fleur, preemballe"
+    ]
+  },
+  {
+    "code": "25110",
+    "en": "Dumplings, steamed, with shrimps, cooked",
+    "fr": "Ravioli chinois à la vapeur à la crevette, cuit",
+    "ru": "Китайские пельмени с креветками, приготовленные на пару",
+    "aliases": [
+      "ravioli chinois a la vapeur a la crevette, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25122",
+    "en": "Pasta with ham au gratin, prepacked",
+    "fr": "Gratin de pâtes au jambon, préemballé",
+    "ru": "Гратен из макарон с ветчиной, в заводской упаковке",
+    "aliases": [
+      "gratin de pates au jambon, preemballe"
+    ]
+  },
+  {
+    "code": "25131",
+    "en": "Lasagna or cannelloni with vegetables, prepacked",
+    "fr": "Lasagnes ou cannellonis aux légumes, préemballées, cuits",
+    "ru": "Лазанья или каннеллони с овощами, в заводской упаковке, в готовом виде",
+    "aliases": [
+      "lasagnes ou cannellonis aux legumes, preemballees, cuits"
+    ]
+  },
+  {
+    "code": "25135",
+    "en": "Carbonara-style pasta (spaghetti, tagliatelle…), prepacked",
+    "fr": "Pâtes à la carbonara (spaghetti, tagliatelles…), préemballées",
+    "ru": "Паста карбонара (спагетти, тальятелле или другие виды), в заводской упаковке",
+    "aliases": [
+      "pates a la carbonara (spaghetti, tagliatelles…), preemballees"
+    ]
+  },
+  {
+    "code": "25137",
+    "en": "Tartiflette (cheese fondue with potatoes, reblochon cheese, bacon bits…), prepacked",
+    "fr": "Tartiflette (pommes de terre, reblochon, lardons…), préemballée",
+    "ru": "Тартифлет (картофель, реблошон, кусочки грудинки и другие ингредиенты), в заводской упаковке",
+    "aliases": [
+      "tartiflette (pommes de terre, reblochon, lardons…), preemballee"
+    ]
+  },
+  {
+    "code": "25139",
+    "en": "Lasagna or cannelloni with fish, prepacked",
+    "fr": "Lasagnes ou cannellonis au poisson, préemballées",
+    "ru": "Лазанья или каннеллони с рыбой, в заводской упаковке",
+    "aliases": [
+      "lasagnes ou cannellonis au poisson, preemballees"
+    ]
+  },
+  {
+    "code": "25149",
+    "en": "Fresh pasta, stuffed with cheese (e.g. ravioli), prepacked, cooked",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis, ravioles du Dauphiné), au fromage, préemballées, cuites",
+    "ru": "Свежая паста с сырной начинкой (равиоли, тортеллини или равиоли из Дофине), в заводской упаковке, приготовленная",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis, ravioles du dauphine), au fromage, preemballees, cuites",
+      "свежий",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25150",
+    "en": "Couscous with vegetables, prepacked",
+    "fr": "Couscous de légumes, préemballé",
+    "ru": "Кускус с овощами, в заводской упаковке",
+    "aliases": [
+      "couscous de legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25155",
+    "en": "Fresh pasta, stuffed with cheese and vegetables (e.g. ravioli), cooked, prepacked",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), au fromage et aux légumes, préemballées, cuites",
+    "ru": "Свежая паста с сыром и овощами (равиоли или тортеллини), в заводской упаковке, приготовленная",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis), au fromage et aux legumes, preemballees, cuites",
+      "свежий",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25157",
+    "en": "Fresh pasta, stuffed with meat (e.g. bolognese-style ravioli), prepacked, raw",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), au boeuf (ex : bolognaise), préemballées, crues",
+    "ru": "Свежая паста с говядиной, например по-болонски (равиоли или тортеллини), в заводской упаковке, сырая",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis), au boeuf (ex : bolognaise), preemballees, crues",
+      "свежий",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25158",
+    "en": "Fresh pasta, stuffed with meat (e.g. bolognese-style ravioli), prepacked, cooked",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), au boeuf (ex : bolognaise), préemballées, cuites",
+    "ru": "Свежая паста с говядиной, например по-болонски (равиоли или тортеллини), в заводской упаковке, приготовленная",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis), au boeuf (ex : bolognaise), preemballees, cuites",
+      "свежий",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25162",
+    "en": "Vegetables au gratin, prepacked",
+    "fr": "Gratin de légumes, préemballé",
+    "ru": "Гратен овощной, в заводской упаковке",
+    "aliases": [
+      "gratin de legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25181",
+    "en": "Fresh pasta, stuffed with cheese (e.g. ravioli, prepacked, raw",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis, ravioles du Dauphiné), au fromage, préemballées, crues",
+    "ru": "Свежая паста с сырной начинкой (равиоли, тортеллини или равиоли из Дофине), в заводской упаковке, сырая",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis, ravioles du dauphine), au fromage, preemballees, crues",
+      "свежий",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25182",
+    "en": "Fresh pasta, stuffed with cheese and vegetables (e.g. ravioli), prepacked, raw",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), au fromage et aux légumes, préemballées, crues",
+    "ru": "Свежая паста с сыром и овощами (равиоли или тортеллини), в заводской упаковке, сырая",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis), au fromage et aux legumes, preemballees, crues",
+      "свежий",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25183",
+    "en": "Noodles with shrimps, prepacked, sautéed/pan-fried, without added fat",
+    "fr": "Nouilles aux crevettes, préemballées, sautées/poêlées",
+    "ru": "Лапша с креветками, в заводской упаковке, обжаренная на сковороде",
+    "aliases": [
+      "nouilles aux crevettes, preemballees, sautees/poelees"
+    ]
+  },
+  {
+    "code": "25187",
+    "en": "Risotto, with vegetables, prepacked",
+    "fr": "Risotto, aux légumes, préemballé",
+    "ru": "Ризотто с овощами, в заводской упаковке",
+    "aliases": [
+      "risotto, aux legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25188",
+    "en": "Risotto, with seafood, prepacked",
+    "fr": "Risotto, aux fruits de mer, préemballé",
+    "ru": "Ризотто с морепродуктами, в заводской упаковке",
+    "aliases": [
+      "risotto, aux fruits de mer, preemballe"
+    ]
+  },
+  {
+    "code": "25189",
+    "en": "Risotto, with cheeses, prepacked",
+    "fr": "Risotto, aux fromages, préemballé",
+    "ru": "Ризотто с сырами, в заводской упаковке",
+    "aliases": [
+      "risotto, aux fromages, preemballe"
+    ]
+  },
+  {
+    "code": "25192",
+    "en": "Ravioli filled with vegetables, in tomato sauce, canned",
+    "fr": "Ravioli aux légumes, à la sauce tomate, appertisés",
+    "ru": "Равиоли с овощами в томатном соусе, консервированные",
+    "aliases": [
+      "ravioli aux legumes, a la sauce tomate, appertises"
+    ]
+  },
+  {
+    "code": "25193",
+    "en": "Fresh pasta, stuffed with vegetables (e.g. ravioli), prepacked, cooked",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), aux légumes, préemballées, cuites",
+    "ru": "Свежая паста с овощной начинкой (равиоли или тортеллини), в заводской упаковке, приготовленная",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis), aux legumes, preemballees, cuites",
+      "свежий",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25196",
+    "en": "Riste (Eggplant, tomatoes, onions), prepacked",
+    "fr": "Riste d'aubergines (aubergines, tomates, oignons), préemballée",
+    "ru": "Рист из баклажанов (баклажаны, помидоры и лук), в заводской упаковке",
+    "aliases": [
+      "riste d'aubergines (aubergines, tomates, oignons), preemballee"
+    ]
+  },
+  {
+    "code": "25198",
+    "en": "Pasta with cheese sauce (spaghetti, tagliatelle…), prepacked",
+    "fr": "Pâtes en sauce aux fromages (spaghetti, tagliatelles…), préemballées",
+    "ru": "Паста в соусе из нескольких сыров (спагетти, тальятелле или другие виды), в заводской упаковке",
+    "aliases": [
+      "pates en sauce aux fromages (spaghetti, tagliatelles…), preemballees"
+    ]
+  },
+  {
+    "code": "25199",
+    "en": "Vegetable rosti, pre-fried, frozen",
+    "fr": "Palet ou galette de légumes, préfrit, surgelé",
+    "ru": "Овощной биток или котлета, предварительно обжаренные, замороженные",
+    "aliases": [
+      "palet ou galette de legumes, prefrit, surgele"
+    ]
+  },
+  {
+    "code": "25203",
+    "en": "Fresh pasta, stuffed with vegetables (e.g. ravioli), prepacked, raw",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), aux légumes, préemballées, crues",
+    "ru": "Свежая паста с овощной начинкой (равиоли или тортеллини), в заводской упаковке, сырая",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis), aux legumes, preemballees, crues",
+      "свежий",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25208",
+    "en": "Vegetable rosti, pre-fried, frozen, cooked",
+    "fr": "Palet ou galette de légumes, préfrit, surgelé, cuit",
+    "ru": "Овощной биток или котлета, предварительно обжаренные и замороженные, в готовом виде",
+    "aliases": [
+      "palet ou galette de legumes, prefrit, surgele, cuit"
+    ]
+  },
+  {
+    "code": "25216",
+    "en": "Pasta (e.g. ravioli), filled, cooked (average)",
+    "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), cuites (aliment moyen)",
+    "ru": "Свежая паста с начинкой (равиоли или тортеллини), приготовленная (усреднённые данные)",
+    "aliases": [
+      "pates fraiches farcies (ex : raviolis, tortellinis), cuites (aliment moyen)",
+      "свежий",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25217",
+    "en": "Vine leaf stuffed wih rice or dolmas, drained, prepacked",
+    "fr": "Feuille de vigne farcie au riz ou dolmas, égouttée, préemballée",
+    "ru": "Виноградные листья с рисовой начинкой (долма), без заливки, в заводской упаковке",
+    "aliases": [
+      "feuille de vigne farcie au riz ou dolmas, egouttee, preemballee"
+    ]
+  },
+  {
+    "code": "25219",
+    "en": "Lasagna or cannelloni with vegetables and goat cheese, prepacked, cooked",
+    "fr": "Lasagnes ou cannellonis aux légumes et au fromage de chèvre, préemballés, cuits",
+    "ru": "Лазанья или каннеллони с овощами и козьим сыром, в заводской упаковке, в готовом виде",
+    "aliases": [
+      "lasagnes ou cannellonis aux legumes et au fromage de chevre, preemballes, cuits"
+    ]
+  },
+  {
+    "code": "25220",
+    "en": "Sauerkraut, seasoned and cooked with bacon bits, without garnish, drained, cooked",
+    "fr": "Choucroute cuisinée aux lardons, sans garniture, égouttée, cuite",
+    "ru": "Шукрут с кусочками грудинки, без гарнира, без заливки, приготовленный",
+    "aliases": [
+      "choucroute cuisinee aux lardons, sans garniture, egouttee, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25223",
+    "en": "Soy and wheat burger or bite (vegan), prepacked",
+    "fr": "Bouchées ou émincé végétal au soja et blé (convient aux véganes ou végétaliens), préemballé",
+    "ru": "Растительные кусочки или полоски из сои и пшеницы, подходят для веганов, в заводской упаковке",
+    "aliases": [
+      "bouchees ou emince vegetal au soja et ble (convient aux veganes ou vegetaliens), preemballe"
+    ]
+  },
+  {
+    "code": "25224",
+    "en": "Soy and wheat burger or bite (not vegan), prepacked",
+    "fr": "Bouchées ou émincé au soja et blé  (ne convient pas aux véganes ou végétaliens), préemballé",
+    "ru": "Кусочки или полоски из сои и пшеницы, не подходят для веганов, в заводской упаковке",
+    "aliases": [
+      "bouchees ou emince au soja et ble  (ne convient pas aux veganes ou vegetaliens), preemballe"
+    ]
+  },
+  {
+    "code": "25225",
+    "en": "Wheat-based nuggets, breaded croquette (wo soybean), prepacked",
+    "fr": "Nuggets ou croquette panée de blé (sans soja), préemballé",
+    "ru": "Наггетсы или крокеты из пшеницы в панировке, без сои, в заводской упаковке",
+    "aliases": [
+      "nuggets ou croquette panee de ble (sans soja), preemballe"
+    ]
+  },
+  {
+    "code": "25226",
+    "en": "Soybean and wheat-based nuggets, breaded croquette (not vegan), prepacked",
+    "fr": "Nuggets ou croquette panée de soja et blé (ne convient pas aux véganes ou végétaliens), préemballé",
+    "ru": "Наггетсы или крокеты из сои и пшеницы в панировке, не подходят для веганов, в заводской упаковке",
+    "aliases": [
+      "nuggets ou croquette panee de soja et ble (ne convient pas aux veganes ou vegetaliens), preemballe"
+    ]
+  },
+  {
+    "code": "25227",
+    "en": "Soybean and wheat-based nuggets, breaded croquette (vegan), prepacked",
+    "fr": "Nuggets ou croquette panée de soja et blé (convient aux véganes ou végétaliens), préemballé",
+    "ru": "Наггетсы или крокеты из сои и пшеницы в панировке, подходят для веганов, в заводской упаковке",
+    "aliases": [
+      "nuggets ou croquette panee de soja et ble (convient aux veganes ou vegetaliens), preemballe"
+    ]
+  },
+  {
+    "code": "25228",
+    "en": "Schnitzel, soybean and wheat-based (not vegan), prepacked",
+    "fr": "Pané soja et blé (ne convient pas aux véganes ou végétaliens)",
+    "ru": "Изделие из сои и пшеницы в панировке, не подходит для веганов",
+    "aliases": [
+      "pane soja et ble (ne convient pas aux veganes ou vegetaliens)"
+    ]
+  },
+  {
+    "code": "25229",
+    "en": "Schnitzel or stick, soybean and wheat-based (vegan), prepacked",
+    "fr": "Bâtonnet pané soja et blé (convient aux véganes ou végétaliens), préemballée",
+    "ru": "Палочки из сои и пшеницы в панировке, подходят для веганов, в заводской упаковке",
+    "aliases": [
+      "batonnet pane soja et ble (convient aux veganes ou vegetaliens), preemballee"
+    ]
+  },
+  {
+    "code": "25230",
+    "en": "Schnitzel, soybean, wheat and cheese-based, cordon bleu-style, prepacked",
+    "fr": "Pané soja, blé et fromage, type cordon bleu, préemballé",
+    "ru": "Изделие из сои, пшеницы и сыра в панировке типа кордон блю, в заводской упаковке",
+    "aliases": [
+      "pane soja, ble et fromage, type cordon bleu, preemballe"
+    ]
+  },
+  {
+    "code": "25231",
+    "en": "Ravioli filled with tofu, in tomato sauce, prepacked",
+    "fr": "Ravioli au tofu, à la sauce tomate, préemballés",
+    "ru": "Равиоли с тофу в томатном соусе, в заводской упаковке",
+    "aliases": [
+      "ravioli au tofu, a la sauce tomate, preemballes"
+    ]
+  },
+  {
+    "code": "25233",
+    "en": "Cereal burger with cheese (without soybean), prepacked",
+    "fr": "Galette de céréales au fromage (sans soja), préemballée",
+    "ru": "Зерновая котлета с сыром, без сои, в заводской упаковке",
+    "aliases": [
+      "galette de cereales au fromage (sans soja), preemballee"
+    ]
+  },
+  {
+    "code": "25234",
+    "en": "Cereal burger with végétables (without soybean), prepacked",
+    "fr": "Galette de céréales aux légumes (sans soja), préemballée",
+    "ru": "Зерновая котлета с овощами, без сои, в заводской упаковке",
+    "aliases": [
+      "galette de cereales aux legumes (sans soja), preemballee"
+    ]
+  },
+  {
+    "code": "25238",
+    "en": "Vegetables au gratin, home-made",
+    "fr": "Gratin de légumes, fait maison",
+    "ru": "Гратен овощной, домашний",
+    "aliases": [
+      "gratin de legumes, fait maison"
+    ]
+  },
+  {
+    "code": "25243",
+    "en": "Noodles, asian style, instant, flavoured, cooked",
+    "fr": "Nouilles asiatiques instantanées, aromatisées, cuites",
+    "ru": "Лапша азиатская быстрого приготовления, ароматизированная, приготовленная",
+    "aliases": [
+      "nouilles asiatiques instantanees, aromatisees, cuites",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25437",
+    "en": "Small cheese chou-pastry puff",
+    "fr": "Gougère",
+    "ru": "Гужер (заварная сырная булочка)",
+    "aliases": [
+      "gougere",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25509",
+    "en": "Savoy-style fondue cheese preparation (cheese, white wine …), prepacked",
+    "fr": "Préparation à base de fromage(s) pour fondue savoyarde, préemballée",
+    "ru": "Смесь сыров для савойского фондю, в заводской упаковке",
+    "aliases": [
+      "preparation a base de fromage(s) pour fondue savoyarde, preemballee"
+    ]
+  },
+  {
     "code": "25510",
     "en": "Gnocchi, from potato, cooked",
     "fr": "Gnocchi à la pomme de terre, cuit",
@@ -9528,6 +10178,142 @@
       "gnocchi a la pomme de terre, cuit",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "25524",
+    "en": "Provencal-style tomato (breaded tomatoes stuffed with garlic and parsley), home-made",
+    "fr": "Tomate à la provençale, fait maison",
+    "ru": "Помидоры по-провансальски, домашние",
+    "aliases": [
+      "tomate a la provencale, fait maison"
+    ]
+  },
+  {
+    "code": "25546",
+    "en": "Cheese with ham, breaded, prepacked",
+    "fr": "Fromage pané au jambon, préemballé",
+    "ru": "Сыр с ветчиной в панировке, в заводской упаковке",
+    "aliases": [
+      "fromage pane au jambon, preemballe"
+    ]
+  },
+  {
+    "code": "25556",
+    "en": "Vegetable fritters",
+    "fr": "Beignet de légumes",
+    "ru": "Овощи в кляре",
+    "aliases": [
+      "beignet de legumes"
+    ]
+  },
+  {
+    "code": "25571",
+    "en": "Falafel, from take-away",
+    "fr": "Falafel ou boulette de pois-chiche et/ou fève, vente à emporter",
+    "ru": "Фалафель или шарики из нута, бобов либо их смеси, навынос",
+    "aliases": [
+      "falafel ou boulette de pois-chiche et/ou feve, vente a emporter"
+    ]
+  },
+  {
+    "code": "25588",
+    "en": "Vegetables au gratin in bechamel sauce, prepacked, cooked",
+    "fr": "Gratin de légumes en sauce blanche type béchamel, préemballé, cuit",
+    "ru": "Гратен овощной в белом соусе типа бешамель, в заводской упаковке, приготовленный",
+    "aliases": [
+      "gratin de legumes en sauce blanche type bechamel, preemballe, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25589",
+    "en": "Plant-based ball with wheat and/or soybean, prepacked",
+    "fr": "Boulette végétale au soja et/ou blé, préemballée",
+    "ru": "Шарики растительные из сои, пшеницы либо их смеси, в заводской упаковке",
+    "aliases": [
+      "boulette vegetale au soja et/ou ble, preemballee"
+    ]
+  },
+  {
+    "code": "25590",
+    "en": "Falafel, prepacked",
+    "fr": "Falafel ou boulette de pois-chiche et/ou fève, préemballé",
+    "ru": "Фалафель или шарики из нута, бобов либо их смеси, в заводской упаковке",
+    "aliases": [
+      "falafel ou boulette de pois-chiche et/ou feve, preemballe"
+    ]
+  },
+  {
+    "code": "25591",
+    "en": "Plant-based burger or steak from lentil, soybean and vegetables, prepacked",
+    "fr": "Galette ou pavé aux lentilles, soja et légumes, préemballé",
+    "ru": "Котлета или биток из чечевицы, сои и овощей, в заводской упаковке",
+    "aliases": [
+      "galette ou pave aux lentilles, soja et legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25592",
+    "en": "Plant-based burger or steak from wheat (seitan) and vegetables, prepacked",
+    "fr": "Galette ou pavé au blé (seitan) et légumes, préemballé",
+    "ru": "Котлета или биток из пшеницы (сейтана) и овощей, в заводской упаковке",
+    "aliases": [
+      "galette ou pave au ble (seitan) et legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25593",
+    "en": "Plant-based burger or steak from wheat and soybean (vegan), prepacked",
+    "fr": "Galette ou pavé au blé et soja (convient aux véganes ou végétaliens), préemballé",
+    "ru": "Котлета или биток из пшеницы и сои, подходят для веганов, в заводской упаковке",
+    "aliases": [
+      "galette ou pave au ble et soja (convient aux veganes ou vegetaliens), preemballe"
+    ]
+  },
+  {
+    "code": "25594",
+    "en": "Plant-based burger or steak from wheat and soybean (not vegan), prepacked",
+    "fr": "Galette ou pavé au blé et soja (ne convient pas aux véganes ou végétaliens), préemballé",
+    "ru": "Котлета или биток из пшеницы и сои, не подходят для веганов, в заводской упаковке",
+    "aliases": [
+      "galette ou pave au ble et soja (ne convient pas aux veganes ou vegetaliens), preemballe"
+    ]
+  },
+  {
+    "code": "25595",
+    "en": "Plant-based burger or steak from soybean and cheese, prepacked",
+    "fr": "Galette ou pavé au soja et fromage, préemballé",
+    "ru": "Котлета или биток из сои с сыром, в заводской упаковке",
+    "aliases": [
+      "galette ou pave au soja et fromage, preemballe"
+    ]
+  },
+  {
+    "code": "25596",
+    "en": "Plant-based burger or steak from soybean and vegetables, prepacked",
+    "fr": "Galette ou pavé au soja et légumes, préemballé",
+    "ru": "Котлета или биток из сои с овощами, в заводской упаковке",
+    "aliases": [
+      "galette ou pave au soja et legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25597",
+    "en": "Plant-based burger or steak from soybean, cheese and vegetables, prepacked",
+    "fr": "Galette ou pavé au soja, fromage et légumes, préemballé",
+    "ru": "Котлета или биток из сои с сыром и овощами, в заводской упаковке",
+    "aliases": [
+      "galette ou pave au soja, fromage et legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25635",
+    "en": "Lasagna or cannelloni with goat cheese and spinach, prepacked",
+    "fr": "Lasagnes ou cannellonis au fromage et aux épinards, préemballés",
+    "ru": "Лазанья или каннеллони с сыром и шпинатом, в заводской упаковке",
+    "aliases": [
+      "lasagnes ou cannellonis au fromage et aux epinards, preemballes"
     ]
   },
   {
@@ -11411,6 +12197,15 @@
     "aliases": [
       "porc, roti filet avec chainette, cru",
       "сырой"
+    ]
+  },
+  {
+    "code": "30181",
+    "en": "Soy-based minced meat imitate, prepacked",
+    "fr": "Haché végétal à base de soja, préemballé",
+    "ru": "Растительный фарш из сои, в заводской упаковке",
+    "aliases": [
+      "hache vegetal a base de soja, preemballe"
     ]
   },
   {
