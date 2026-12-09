@@ -1,5 +1,5 @@
 {
- "note": "Короткие подписи, собранные кодом из частей, которых не было в строках перевода (найдены на экранах лабораторий 08.12.2026). Перевод Claude, носителем не вычитан.",
+ "note": "Короткие подписи, собранные кодом из частей, которых не было в строках перевода (найдены на экранах лабораторий 08.12.2026). Перевод Claude, носителем не вычитан. 09.12.2026: строки раздела «Единоборства» Sport 46.24 (названия, описания, оборудование, «Раунд») — тоже перевод Claude, не вычитан; шаблоны номера раунда — в templates.",
  "strings": {
   "Германия": {
    "en": "Germany",
@@ -380,6 +380,148 @@
    "en": "Video: {x} ·",
    "de": "Video: {x} ·",
    "es": "Vídeo: {x} ·"
+  },
+  "Бой с тенью": {
+   "en": "Shadowboxing",
+   "de": "Schattenboxen",
+   "es": "Boxeo de sombra"
+  },
+  "Работа на мешке": {
+   "en": "Heavy bag",
+   "de": "Sandsack",
+   "es": "Saco de boxeo"
+  },
+  "Работа на лапах": {
+   "en": "Focus mitts",
+   "de": "Pratzenarbeit",
+   "es": "Manoplas"
+  },
+  "Скакалка": {
+   "en": "Jump rope",
+   "de": "Seilspringen",
+   "es": "Comba"
+  },
+  "Спарринг": {
+   "en": "Sparring",
+   "de": "Sparring",
+   "es": "Sparring"
+  },
+  "Работа на манекене": {
+   "en": "Punching dummy",
+   "de": "Schlagpuppe",
+   "es": "Muñeco de golpeo"
+  },
+  "Работа на пневмогруше": {
+   "en": "Speed bag",
+   "de": "Speedball",
+   "es": "Pera rápida"
+  },
+  "Работа на груше на растяжках": {
+   "en": "Double-end bag",
+   "de": "Doppelendball",
+   "es": "Pera doble"
+  },
+  "Единоборства": {
+   "en": "Combat sports",
+   "de": "Kampfsport",
+   "es": "Deportes de combate"
+  },
+  "Боксёрский мешок": {
+   "en": "Heavy bag",
+   "de": "Boxsack",
+   "es": "Saco de boxeo"
+  },
+  "Боксёрские лапы": {
+   "en": "Focus mitts",
+   "de": "Pratzen",
+   "es": "Manoplas"
+  },
+  "Боксёрские перчатки": {
+   "en": "Boxing gloves",
+   "de": "Boxhandschuhe",
+   "es": "Guantes de boxeo"
+  },
+  "Боксёрский манекен": {
+   "en": "Punching dummy",
+   "de": "Schlagpuppe",
+   "es": "Muñeco de golpeo"
+  },
+  "Пневмогруша": {
+   "en": "Speed bag",
+   "de": "Speedball",
+   "es": "Pera rápida"
+  },
+  "Груша на растяжках": {
+   "en": "Double-end bag",
+   "de": "Doppelendball",
+   "es": "Pera doble"
+  },
+  "Раунд": {
+   "en": "Round",
+   "de": "Runde",
+   "es": "Asalto"
+  },
+  "+ Раунд": {
+   "en": "+ Round",
+   "de": "+ Runde",
+   "es": "+ Asalto"
+  },
+  "Добавить раунд": {
+   "en": "Add round",
+   "de": "Runde hinzufügen",
+   "es": "Añadir asalto"
+  },
+  "Удары и передвижения в боевой стойке без цели: перед зеркалом, в зале или дома. Подходит для разминки и для отработки ударов и связок. В кикбоксинге — с ударами ногами. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "Punches and footwork in fighting stance without a target: in front of a mirror, at the gym or at home. Good for warming up and practicing punches and combinations. In kickboxing, with kicks. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Schläge und Beinarbeit in Kampfstellung ohne Ziel: vor dem Spiegel, im Gym oder zu Hause. Gut zum Aufwärmen und zum Üben von Schlägen und Kombinationen. Im Kickboxen mit Tritten. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Golpes y desplazamientos en guardia sin objetivo: frente al espejo, en el gimnasio o en casa. Sirve para calentar y practicar golpes y combinaciones. En kickboxing, con patadas. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  },
+  "Удары по боксёрскому мешку в перчатках и бинтах: одиночные удары и связки, в кикбоксинге — и ногами. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "Punching a heavy bag in gloves and hand wraps: single punches and combinations, in kickboxing also kicks. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Schläge auf den Boxsack mit Handschuhen und Bandagen: Einzelschläge und Kombinationen, im Kickboxen auch Tritte. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Golpes al saco de boxeo con guantes y vendas: golpes sueltos y combinaciones; en kickboxing, también patadas. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  },
+  "Связки ударов по лапам, которые держит тренер или партнёр и подставляет под нужный удар. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "Punch combinations on focus mitts that a coach or partner holds up for each punch. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Schlagkombinationen auf Pratzen, die Trainer oder Partner für den jeweiligen Schlag hinhalten. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Combinaciones de golpes a las manoplas que el entrenador o un compañero pone para cada golpe. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  },
+  "Прыжки через скакалку раундами: разминка, выносливость и работа ног. Часть обычной тренировки боксёра и кикбоксёра. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "Jumping rope in rounds: warm-up, endurance and footwork. Part of a typical boxing and kickboxing workout. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Seilspringen in Runden: Aufwärmen, Ausdauer und Beinarbeit. Teil des üblichen Box- und Kickboxtrainings. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Saltar a la comba por asaltos: calentamiento, resistencia y trabajo de pies. Parte del entrenamiento habitual de boxeo y kickboxing. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  },
+  "Учебный бой с партнёром под присмотром тренера, в перчатках, капе и шлеме. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "A practice bout with a partner under a coach's supervision, in gloves, mouthguard and headguard. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Übungskampf mit einem Partner unter Aufsicht eines Trainers, mit Handschuhen, Mundschutz und Kopfschutz. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Combate de práctica con un compañero bajo la supervisión de un entrenador, con guantes, protector bucal y casco. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  },
+  "Удары по манекену в виде торса с головой: можно бить в голову и корпус, как по сопернику. В перчатках и бинтах. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "Punching a dummy shaped like a torso with a head: you can hit the head and body, as against an opponent. In gloves and hand wraps. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Schläge auf eine Puppe in Form eines Oberkörpers mit Kopf: Kopf und Körper lassen sich treffen wie bei einem Gegner. Mit Handschuhen und Bandagen. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Golpes a un muñeco con forma de torso con cabeza: puedes golpear la cabeza y el cuerpo, como a un rival. Con guantes y vendas. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  },
+  "Частые лёгкие удары по маленькой груше на платформе: ритм, скорость рук и выносливость плеч. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "Fast light punches on a small bag under a platform: rhythm, hand speed and shoulder endurance. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Schnelle leichte Schläge auf eine kleine Birne an einer Plattform: Rhythmus, Handtempo und Schulterausdauer. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Golpes rápidos y ligeros a una pera pequeña bajo una plataforma: ritmo, velocidad de manos y resistencia de hombros. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  },
+  "Удары по груше, натянутой резинками между полом и потолком: после удара она быстро возвращается, тренирует точность, реакцию и защиту. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.": {
+   "en": "Punching a bag held by cords between floor and ceiling: it springs back fast after each punch, training accuracy, reaction and defense. By default 3 rounds of 3:00 with 1:00 rest: a round is a timed set, the rest is the break after it. Change the number of rounds and the time as usual.",
+   "de": "Schläge auf eine Birne, die mit Gummis zwischen Boden und Decke gespannt ist: Sie kommt nach dem Schlag schnell zurück und trainiert Genauigkeit, Reaktion und Abwehr. Standardmäßig 3 Runden à 3:00 mit 1:00 Pause: Eine Runde ist ein Satz auf Zeit, die Pause folgt danach. Rundenzahl und Zeit änderst du wie gewohnt.",
+   "es": "Golpes a una pera sujeta con gomas entre el suelo y el techo: vuelve rápido tras cada golpe y entrena precisión, reacción y defensa. Por defecto, 3 asaltos de 3:00 con 1:00 de descanso: un asalto es una serie por tiempo y el descanso va después. El número de asaltos y el tiempo se cambian como siempre."
+  }
+ },
+ "templates": {
+  "{x} Раунд": {
+   "en": "Round {x}",
+   "de": "Runde {x}",
+   "es": "Asalto {x}"
+  },
+  "{index}{x} Раунд": {
+   "en": "{index}{x} Round",
+   "de": "{index}{x} Runde",
+   "es": "{index}{x} Asalto"
   }
  }
 }

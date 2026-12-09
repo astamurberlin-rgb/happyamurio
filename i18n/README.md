@@ -76,3 +76,12 @@ python3 i18n/tools/make_app_dict.py day day-62     # словарь выпуск
 - **устарело** — русскую фразу поменяли после перевода. В `status.json` у строки хранится отпечаток русской фразы (`ru_sha`) на момент перевода; `python3 i18n/tools/status.py status` сверяет его с нынешним текстом.
 
 Как перевести заново по словарю: `python3 i18n/tools/make_requests.py retr <имя>` (нынешний перевод идёт как память переводов) → пакет → `collect.py build` → `python3 api-batch/make_extra.py review2` (проверка Fable 5.2) → пакет → `status.py review` → `collect.py build` → `status.py status`. Словарь страницей: `python3 i18n/tools/glossary_page.py <папка>`.
+
+## Единоборства, Sport 46.24 (09.12.2026)
+
+- Новые строки Sport: 8 упражнений раздела «Единоборства» (бой с тенью, мешок, лапы, скакалка, спарринг, манекен, пневмогруша, груша на растяжках), категория, 7 предметов оборудования, «Раунд», «+ Раунд», «Добавить раунд» — 26 строк в `extra-strings.json`, шаблоны номера раунда там же в `templates`.
+- Техника и подписи источников — 93 строки в `api-batch/technique-v2/technique.json` (v2.10, список `new_2_10`).
+- Термины: Раунд = Round / Runde / Asalto; Перерыв — как в глоссарии (Rest / Pause / Descanso); Боксёрский мешок = Heavy bag / Sandsack / Saco de boxeo; Лапы = Focus mitts / Pratzenarbeit / Manoplas; Пневмогруша = Speed bag / Speedball / Pera rápida; Груша на растяжках = Double-end bag / Doppelendball / Pera doble.
+- Перевод Claude (Opus 5.5) в треде, без пакета и без второй модели; носитель не вычитывал. В приложение попало сразу в `sport-46/i18n/*.json` выпуска 46.24. При следующей сверке пакетом — пометить «посмотреть».
+
+— Claude · 09.12.2026

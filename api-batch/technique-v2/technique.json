@@ -1,6 +1,6 @@
 {
- "about": "Перевод техники упражнений Sport v2.9 (assets/exercise-library/v2/technique.json): русская строка → en/de/es. 903 строки взяты из прошлого перевода v2.7 (api-batch/technique), 46 новых переведены (37 строк v2.9 и 9 подписей источников, которых в v2.7 не переводили) 08.12.2026. Статус: не проверено (Opus → Fable → Миша), техника ждёт тренера. Строки «организация — название» источников собраны из уже переведённых частей.",
- "version": "2.9",
+ "about": "Перевод техники упражнений Sport v2.9 (assets/exercise-library/v2/technique.json): русская строка → en/de/es. 903 строки взяты из прошлого перевода v2.7 (api-batch/technique), 46 новых переведены (37 строк v2.9 и 9 подписей источников, которых в v2.7 не переводили) 08.12.2026. Статус: не проверено (Opus → Fable → Миша), техника ждёт тренера. Строки «организация — название» источников собраны из уже переведённых частей. 09.12.2026 — v2.10: 93 строк раздела «Единоборства» (8 упражнений и 5 подписей источников Harvard и GB Boxing) переведены Claude (Opus 5.5) прямо в треде, без пакета и без проверки Fable/Миши; список в new_2_10.",
+ "version": "2.10",
  "translator": "Opus 5.5",
  "status": "reviewed",
  "new": [
@@ -4836,7 +4836,567 @@
    "en": "Harvard Health Publishing — Stretching exercises (revised 26.04.2011)",
    "de": "Harvard Health Publishing — Stretching exercises (überarbeitet 26.04.2011)",
    "es": "Harvard Health Publishing — Stretching exercises (revisado el 26.04.2011)"
+  },
+  "Бей в центр лапы с расстояния, с которого достаёшь, не тянувшись.": {
+   "en": "Hit the center of the mitt from a distance where you reach it without stretching.",
+   "de": "Triff die Mitte der Pratze aus einer Distanz, in der du sie erreichst, ohne dich zu strecken.",
+   "es": "Golpea el centro de la manopla desde una distancia a la que llegues sin estirarte."
+  },
+  "Бей коротко и точно в центр: после удара груша летит обратно — встречай её следующим ударом или уходи.": {
+   "en": "Hit short and accurately in the center: after the punch the bag flies back — meet it with the next punch or move away.",
+   "de": "Schlag kurz und genau in die Mitte: Nach dem Schlag fliegt die Birne zurück – empfange sie mit dem nächsten Schlag oder weich aus.",
+   "es": "Golpea corto y preciso al centro: tras el golpe, la pera vuelve — recíbela con el siguiente golpe o apártate."
+  },
+  "Бей передней частью кулака, костяшками указательного и среднего пальцев. Запястье прямое, продолжает предплечье.": {
+   "en": "Hit with the front of your fist, with the knuckles of your index and middle fingers. Keep your wrist straight, in line with your forearm.",
+   "de": "Schlag mit der Vorderseite der Faust, mit den Knöcheln von Zeige- und Mittelfinger. Das Handgelenk bleibt gerade, in Linie mit dem Unterarm.",
+   "es": "Golpea con la parte frontal del puño, con los nudillos del índice y el corazón. La muñeca recta, alineada con el antebrazo."
+  },
+  "Бей по груше сбоку-снизу кругом кулака, коротко, не выпрямляя руку.": {
+   "en": "Hit the bag from the side and below with the side of your fist, short, without straightening your arm.",
+   "de": "Schlag die Birne seitlich von unten mit der Faustseite, kurz, ohne den Arm zu strecken.",
+   "es": "Golpea la pera de lado y desde abajo con el canto del puño, corto, sin estirar el brazo."
+  },
+  "Бинты или лёгкие перчатки: удары частые, но не сильные.": {
+   "en": "Hand wraps or light gloves: the punches are frequent but not hard.",
+   "de": "Bandagen oder leichte Handschuhe: Die Schläge sind schnell, aber nicht hart.",
+   "es": "Vendas o guantes ligeros: los golpes son frecuentes, pero no fuertes."
+  },
+  "Боевая стойка: ноги шире плеч, колени слегка согнуты, корпус чуть наклонён вперёд.": {
+   "en": "Fighting stance: feet wider than shoulders, knees slightly bent, torso leaning slightly forward.",
+   "de": "Kampfstellung: Füße weiter als schulterbreit, Knie leicht gebeugt, Oberkörper leicht nach vorn geneigt.",
+   "es": "Guardia: pies más separados que los hombros, rodillas un poco flexionadas, tronco ligeramente inclinado hacia delante."
+  },
+  "Бой в полную силу без договорённости.": {
+   "en": "Sparring at full power without agreeing on it.",
+   "de": "Sparring mit voller Kraft ohne Absprache.",
+   "es": "Sparring a plena potencia sin haberlo acordado."
+  },
+  "Бьёшь по жёсткому краю или основанию — легко ушибить кисть.": {
+   "en": "You hit the hard edge or base — it's easy to bruise your hand.",
+   "de": "Du triffst den harten Rand oder Sockel – so prellst du dir leicht die Hand.",
+   "es": "Golpeas el borde duro o la base: es fácil lastimarte la mano."
+  },
+  "Бьёшь слишком сильно — груша сбивается с ритма.": {
+   "en": "You hit too hard — the bag loses its rhythm.",
+   "de": "Du schlägst zu hart – die Birne kommt aus dem Rhythmus.",
+   "es": "Golpeas demasiado fuerte: la pera pierde el ritmo."
+  },
+  "В кикбоксинге удары ногами — голенью или подъёмом стопы; опорная нога проворачивается на носке.": {
+   "en": "In kickboxing, kick with your shin or the top of your foot; the supporting foot pivots on the ball.",
+   "de": "Im Kickboxen trittst du mit dem Schienbein oder dem Spann; das Standbein dreht auf dem Ballen.",
+   "es": "En kickboxing, patea con la espinilla o el empeine; el pie de apoyo gira sobre la punta."
+  },
+  "В разрешённых источниках нет подробной техники ударов и передвижений: она записана как тренерская практика и ждёт тренера.": {
+   "en": "The approved sources have no detailed technique for punches and footwork: it is written down as coaching practice and awaits a coach.",
+   "de": "Die zugelassenen Quellen beschreiben Schläge und Beinarbeit nicht im Detail: Das ist als Trainerpraxis erfasst und wartet auf einen Trainer.",
+   "es": "Las fuentes aprobadas no detallan la técnica de golpes y desplazamientos: está anotada como práctica de entrenador y espera a un entrenador."
+  },
+  "В разрешённых источниках нет правил тренировочного спарринга: они записаны как тренерская практика и ждут тренера.": {
+   "en": "The approved sources have no rules for training sparring: they are written down as coaching practice and await a coach.",
+   "de": "Die zugelassenen Quellen haben keine Regeln für Trainingssparring: Sie sind als Trainerpraxis erfasst und warten auf einen Trainer.",
+   "es": "Las fuentes aprobadas no tienen reglas para el sparring de entrenamiento: están anotadas como práctica de entrenador y esperan a un entrenador."
+  },
+  "В разрешённых источниках нет техники прыжков через скакалку: она записана как тренерская практика и ждёт тренера.": {
+   "en": "The approved sources have no jump rope technique: it is written down as coaching practice and awaits a coach.",
+   "de": "Die zugelassenen Quellen beschreiben das Seilspringen nicht: Das ist als Trainerpraxis erfasst und wartet auf einen Trainer.",
+   "es": "Las fuentes aprobadas no describen la técnica de la comba: está anotada como práctica de entrenador y espera a un entrenador."
+  },
+  "Вращай скакалку кистями, а не всей рукой.": {
+   "en": "Turn the rope with your wrists, not your whole arm.",
+   "de": "Dreh das Seil aus den Handgelenken, nicht mit dem ganzen Arm.",
+   "es": "Gira la comba con las muñecas, no con todo el brazo."
+  },
+  "Все удары только в голову.": {
+   "en": "All punches go only to the head.",
+   "de": "Alle Schläge gehen nur zum Kopf.",
+   "es": "Todos los golpes van solo a la cabeza."
+  },
+  "Встань перед грушей: она на уровне глаз или чуть ниже, руки подняты, кулаки у подбородка.": {
+   "en": "Stand in front of the bag: it is at eye level or a little lower, hands up, fists at your chin.",
+   "de": "Stell dich vor die Birne: Sie ist auf Augenhöhe oder etwas tiefer, Hände oben, Fäuste am Kinn.",
+   "es": "Colócate frente a la pera: a la altura de los ojos o un poco más abajo, manos arriba, puños junto a la barbilla."
+  },
+  "Встань так, чтобы доставать до мешка, чуть не до конца выпрямив руку.": {
+   "en": "Stand so that you reach the bag with your arm not quite fully straight.",
+   "de": "Stell dich so, dass du den Sack mit fast, aber nicht ganz gestrecktem Arm erreichst.",
+   "es": "Colócate de modo que alcances el saco con el brazo casi, pero no del todo, estirado."
+  },
+  "Встань там, где есть место для пары шагов в любую сторону. Удобно перед зеркалом: видно, где руки.": {
+   "en": "Stand where you have room for a couple of steps in any direction. A mirror helps: you see where your hands are.",
+   "de": "Stell dich dorthin, wo du Platz für ein paar Schritte in jede Richtung hast. Vor dem Spiegel siehst du, wo deine Hände sind.",
+   "es": "Colócate donde tengas sitio para un par de pasos en cualquier dirección. Ante un espejo ves dónde están tus manos."
+  },
+  "Встречай удар коротким движением лапы навстречу, руки напряжены.": {
+   "en": "Meet the punch with a short movement of the mitt toward it, arms tense.",
+   "de": "Nimm den Schlag mit einer kurzen Bewegung der Pratze entgegen, Arme angespannt.",
+   "es": "Recibe el golpe con un movimiento corto de la manopla hacia él, brazos firmes."
+  },
+  "Вся сила в первом раунде, к последнему техника разваливается.": {
+   "en": "All your power goes into the first round; by the last, your technique falls apart.",
+   "de": "Alle Kraft geht in die erste Runde, bis zur letzten zerfällt die Technik.",
+   "es": "Toda la fuerza en el primer asalto; en el último, la técnica se desmorona."
+  },
+  "Глаза закрываются при ударе партнёра.": {
+   "en": "Eyes close when your partner punches.",
+   "de": "Die Augen schließen sich beim Schlag des Partners.",
+   "es": "Cierras los ojos cuando golpea tu compañero."
+  },
+  "Груша отскакивает от платформы — ловишь ритм: удар, отскоки, удар. Чередуй руки.": {
+   "en": "The bag rebounds off the platform — find the rhythm: punch, rebounds, punch. Alternate hands.",
+   "de": "Die Birne prallt von der Plattform ab – finde den Rhythmus: Schlag, Abpraller, Schlag. Wechsle die Hände.",
+   "es": "La pera rebota en la plataforma: busca el ritmo — golpe, rebotes, golpe. Alterna las manos."
+  },
+  "Держи лапы перед собой, не у своего лица: промах не должен попасть в голову.": {
+   "en": "Hold the mitts in front of you, not by your face: a miss must not hit your head.",
+   "de": "Halt die Pratzen vor dir, nicht vor deinem Gesicht: Ein Fehlschlag darf nicht deinen Kopf treffen.",
+   "es": "Sujeta las manoplas delante de ti, no junto a tu cara: un golpe fallido no debe darte en la cabeza."
+  },
+  "До начала договоритесь о силе ударов: учебный спарринг идёт не в полную силу.": {
+   "en": "Before you start, agree on how hard to punch: training sparring is not at full power.",
+   "de": "Sprecht vorher ab, wie hart ihr schlagt: Trainingssparring läuft nicht mit voller Kraft.",
+   "es": "Antes de empezar, acordad la fuerza de los golpes: el sparring de entrenamiento no es a plena potencia."
+  },
+  "Договорись с партнёром, какую лапу он подставляет под какой удар.": {
+   "en": "Agree with your partner which mitt they hold up for which punch.",
+   "de": "Sprich mit deinem Partner ab, welche Pratze er für welchen Schlag hinhält.",
+   "es": "Acuerda con tu compañero qué manopla pone para cada golpe."
+  },
+  "Дыши ровно, через нос или нос и рот. Не задерживай дыхание.": {
+   "en": "Breathe evenly, through your nose or nose and mouth. Don't hold your breath.",
+   "de": "Atme gleichmäßig, durch die Nase oder durch Nase und Mund. Halte den Atem nicht an.",
+   "es": "Respira de forma regular, por la nariz o por nariz y boca. No contengas la respiración."
+  },
+  "Забинтуй кисти и надень боксёрские перчатки: без них легко повредить кисть и костяшки.": {
+   "en": "Wrap your hands and put on boxing gloves: without them it's easy to injure your hand and knuckles.",
+   "de": "Bandagiere die Hände und zieh Boxhandschuhe an: Ohne sie verletzt du dir leicht Hand und Knöchel.",
+   "es": "Véndate las manos y ponte guantes de boxeo: sin ellos es fácil lesionarte la mano y los nudillos."
+  },
+  "Замах перед ударом.": {
+   "en": "Winding up before the punch.",
+   "de": "Ausholen vor dem Schlag.",
+   "es": "Coger impulso antes del golpe."
+  },
+  "Запястье сгибается при ударе.": {
+   "en": "The wrist bends on impact.",
+   "de": "Das Handgelenk knickt beim Schlag ein.",
+   "es": "La muñeca se dobla al golpear."
+  },
+  "Защита": {
+   "en": "Defense",
+   "de": "Abwehr",
+   "es": "Defensa"
+  },
+  "Короткий выдох на каждый удар, вдох между ударами. Не задерживай дыхание.": {
+   "en": "A short exhale with each punch, inhale between punches. Don't hold your breath.",
+   "de": "Kurz ausatmen bei jedem Schlag, zwischen den Schlägen einatmen. Halte den Atem nicht an.",
+   "es": "Exhala corto en cada golpe e inhala entre golpes. No contengas la respiración."
+  },
+  "Кто держит лапы": {
+   "en": "Holding the mitts",
+   "de": "Wer die Pratzen hält",
+   "es": "Quien sujeta las manoplas"
+  },
+  "Локти у корпуса, скакалка сзади у пяток.": {
+   "en": "Elbows by your sides, the rope behind you at your heels.",
+   "de": "Ellbogen am Körper, das Seil hinter dir an den Fersen.",
+   "es": "Codos pegados al cuerpo, la comba detrás, a la altura de los talones."
+  },
+  "Между связками двигайся вокруг мешка, не стой на месте. Качнулся мешок — подожди его или сместись, не бей вдогонку.": {
+   "en": "Between combinations, move around the bag; don't stand still. If the bag swings, wait for it or step aside; don't chase it with punches.",
+   "de": "Beweg dich zwischen den Kombinationen um den Sack, bleib nicht stehen. Schwingt der Sack, warte oder weich aus, schlag nicht hinterher.",
+   "es": "Entre combinaciones, muévete alrededor del saco, no te quedes quieto. Si el saco se balancea, espéralo o apártate; no lo persigas a golpes."
+  },
+  "Между связками смещайся в сторону, не стой напротив манекена.": {
+   "en": "Between combinations, move to the side; don't stand square in front of the dummy.",
+   "de": "Weich zwischen den Kombinationen zur Seite aus, steh nicht frontal vor der Puppe.",
+   "es": "Entre combinaciones, desplázate a un lado; no te quedes de frente al muñeco."
+  },
+  "На соревнованиях обязательны перчатки и капа; у взрослых 3 раунда по 3 минуты с отдыхом 1 минута — так раунды стоят и здесь.": {
+   "en": "In competition, gloves and a mouthguard are required; adults box 3 rounds of 3 minutes with 1 minute rest — the rounds here are set the same way.",
+   "de": "Im Wettkampf sind Handschuhe und Mundschutz Pflicht; Erwachsene boxen 3 Runden à 3 Minuten mit 1 Minute Pause – so sind die Runden auch hier eingestellt.",
+   "es": "En competición son obligatorios los guantes y el protector bucal; los adultos hacen 3 asaltos de 3 minutos con 1 minuto de descanso: así están los asaltos aquí."
+  },
+  "На тренировочный спарринг — шлем, капа, бинты и перчатки для спарринга; в кикбоксинге ещё щитки на голень.": {
+   "en": "For training sparring: headguard, mouthguard, hand wraps and sparring gloves; in kickboxing also shin guards.",
+   "de": "Zum Trainingssparring: Kopfschutz, Mundschutz, Bandagen und Sparringhandschuhe; im Kickboxen zusätzlich Schienbeinschoner.",
+   "es": "Para el sparring de entrenamiento: casco, protector bucal, vendas y guantes de sparring; en kickboxing, también espinilleras."
+  },
+  "Натяжение резинок регулируется: чем туже, тем быстрее груша возвращается. Начни с более слабого.": {
+   "en": "The cord tension is adjustable: the tighter, the faster the bag returns. Start looser.",
+   "de": "Die Spannung der Gummis ist verstellbar: Je straffer, desto schneller kommt die Birne zurück. Fang lockerer an.",
+   "es": "La tensión de las gomas se ajusta: cuanto más tensas, más rápido vuelve la pera. Empieza con menos tensión."
+  },
+  "Начинай с нагрузки, которая даётся легко, и прибавляй постепенно.": {
+   "en": "Start with a load that feels easy and increase it gradually.",
+   "de": "Beginne mit einer Belastung, die dir leichtfällt, und steigere sie nach und nach.",
+   "es": "Empieza con una carga que te resulte fácil y auméntala poco a poco."
+  },
+  "Начни медленно, ровный ритм важнее скорости.": {
+   "en": "Start slowly; a steady rhythm matters more than speed.",
+   "de": "Fang langsam an, ein gleichmäßiger Rhythmus ist wichtiger als Tempo.",
+   "es": "Empieza despacio: un ritmo regular importa más que la velocidad."
+  },
+  "Начни с одиночных ударов, потом связки из 2–4 ударов. В кикбоксинге добавляются удары ногами.": {
+   "en": "Start with single punches, then combinations of 2–4 punches. Kickboxing adds kicks.",
+   "de": "Beginne mit Einzelschlägen, dann Kombinationen aus 2–4 Schlägen. Im Kickboxen kommen Tritte dazu.",
+   "es": "Empieza con golpes sueltos y luego combinaciones de 2–4 golpes. En kickboxing se añaden patadas."
+  },
+  "Начни с прыжков на двух ногах, потом — с ноги на ногу, как бег на месте.": {
+   "en": "Start with two-foot jumps, then alternate feet, like running in place.",
+   "de": "Beginne mit Sprüngen auf beiden Beinen, dann im Wechselschritt wie Laufen auf der Stelle.",
+   "es": "Empieza saltando con los dos pies y luego alterna, como corriendo en el sitio."
+  },
+  "Не выходи на спарринг с травмой или при плохом самочувствии.": {
+   "en": "Don't spar when injured or feeling unwell.",
+   "de": "Geh nicht zum Sparring, wenn du verletzt bist oder dich unwohl fühlst.",
+   "es": "No hagas sparring con una lesión o si te encuentras mal."
+  },
+  "Ноги не скрещиваются и не сходятся в одну линию. Первой шагает нога, в сторону которой движешься.": {
+   "en": "Feet don't cross or line up. The foot on the side you're moving toward steps first.",
+   "de": "Die Füße kreuzen sich nicht und stehen nicht in einer Linie. Zuerst geht der Fuß, in dessen Richtung du dich bewegst.",
+   "es": "Los pies no se cruzan ni se alinean. Primero da el paso el pie del lado hacia el que te mueves."
+  },
+  "Обувь с амортизацией.": {
+   "en": "Shoes with cushioning.",
+   "de": "Schuhe mit Dämpfung.",
+   "es": "Calzado con amortiguación."
+  },
+  "Основные удары: прямой передней рукой (джеб), прямой дальней рукой, боковой и снизу.": {
+   "en": "Main punches: straight with the lead hand (jab), straight with the rear hand, hook and uppercut.",
+   "de": "Grundschläge: gerade mit der Führhand (Jab), gerade mit der Schlaghand, Haken und Aufwärtshaken.",
+   "es": "Golpes básicos: recto con la mano adelantada (jab), recto con la mano trasera, gancho y uppercut."
+  },
+  "Первый раунд — спокойный темп, это разминка.": {
+   "en": "First round at an easy pace — it's the warm-up.",
+   "de": "Erste Runde in ruhigem Tempo – das ist das Aufwärmen.",
+   "es": "Primer asalto a ritmo tranquilo: es el calentamiento."
+  },
+  "Передвижения": {
+   "en": "Footwork",
+   "de": "Beinarbeit",
+   "es": "Desplazamientos"
+  },
+  "Передвижения — короткие быстрые шаги вперёд и назад; от удара уходят нырком, приседая.": {
+   "en": "Footwork: short quick steps forward and back; slip punches by ducking into a squat.",
+   "de": "Beinarbeit: kurze schnelle Schritte vor und zurück; Schlägen weichst du mit einem Abducken in die Hocke aus.",
+   "es": "Desplazamientos: pasos cortos y rápidos adelante y atrás; esquiva los golpes agachándote."
+  },
+  "Плечи поднимаются и зажимаются.": {
+   "en": "Shoulders rise and tense up.",
+   "de": "Die Schultern gehen hoch und verspannen sich.",
+   "es": "Los hombros se suben y se tensan."
+  },
+  "Подбери высоту манекена так, чтобы голова была на уровне твоей головы.": {
+   "en": "Set the dummy's height so its head is at the level of yours.",
+   "de": "Stell die Höhe der Puppe so ein, dass ihr Kopf auf Höhe deines Kopfes ist.",
+   "es": "Ajusta la altura del muñeco para que su cabeza quede a la altura de la tuya."
+  },
+  "Подбери длину: встань на середину скакалки — ручки достают примерно до подмышек.": {
+   "en": "Pick the length: stand on the middle of the rope — the handles reach about to your armpits.",
+   "de": "Wähl die Länge: Stell dich auf die Seilmitte – die Griffe reichen etwa bis zu den Achseln.",
+   "es": "Elige la longitud: pisa el centro de la comba; las asas llegan más o menos a las axilas."
+  },
+  "После связки — защита или уход в сторону, как показывает тренер.": {
+   "en": "After a combination: defense or a step to the side, as your coach shows.",
+   "de": "Nach der Kombination: Abwehr oder Ausweichen zur Seite, wie der Trainer zeigt.",
+   "es": "Tras la combinación: defensa o salida lateral, como te enseñe el entrenador."
+  },
+  "После удара по голове с головной болью, головокружением или тошнотой — спарринг прекращается, дальше к врачу.": {
+   "en": "After a blow to the head with headache, dizziness or nausea, sparring stops — then see a doctor.",
+   "de": "Nach einem Kopftreffer mit Kopfschmerzen, Schwindel oder Übelkeit ist das Sparring vorbei – dann zum Arzt.",
+   "es": "Tras un golpe en la cabeza con dolor de cabeza, mareo o náuseas, el sparring se acaba: después, al médico."
+  },
+  "После удара рука сразу возвращается к подбородку.": {
+   "en": "After a punch, your hand returns to your chin right away.",
+   "de": "Nach dem Schlag geht die Hand sofort zurück ans Kinn.",
+   "es": "Tras el golpe, la mano vuelve enseguida a la barbilla."
+  },
+  "После удара уклоняйся от возвращающейся груши: нырком или шагом в сторону.": {
+   "en": "After the punch, slip the returning bag: duck or step to the side.",
+   "de": "Weich nach dem Schlag der zurückkommenden Birne aus: abducken oder zur Seite treten.",
+   "es": "Tras el golpe, esquiva la pera que vuelve: agáchate o da un paso al lado."
+  },
+  "Правша ставит вперёд левую ногу и левое плечо, левша — правые. Кулаки у подбородка, локти прижаты к корпусу, подбородок опущен.": {
+   "en": "A right-hander puts the left foot and left shoulder forward, a left-hander the right ones. Fists at your chin, elbows close to your body, chin down.",
+   "de": "Rechtshänder stellen linken Fuß und linke Schulter nach vorn, Linkshänder die rechten. Fäuste am Kinn, Ellbogen am Körper, Kinn gesenkt.",
+   "es": "Si eres diestro, adelanta el pie y el hombro izquierdos; si eres zurdo, los derechos. Puños junto a la barbilla, codos pegados al cuerpo, barbilla baja."
+  },
+  "При остеопорозе или артрозе суставов кисти — только бой с тенью, без ударов по мешку и лапам.": {
+   "en": "With osteoporosis or osteoarthritis in the hand joints, shadowboxing only — no punching the bag or mitts.",
+   "de": "Bei Osteoporose oder Arthrose in den Handgelenken nur Schattenboxen – keine Schläge auf Sack oder Pratzen.",
+   "es": "Con osteoporosis o artrosis en las articulaciones de la mano, solo boxeo de sombra, sin golpear el saco ni las manoplas."
+  },
+  "Приземление на пятки и на прямые ноги.": {
+   "en": "Landing on your heels and on straight legs.",
+   "de": "Landen auf den Fersen und mit gestreckten Beinen.",
+   "es": "Aterrizar sobre los talones y con las piernas rectas."
+  },
+  "Проверь крепление платформы и накачку груши.": {
+   "en": "Check the platform mounting and the bag's inflation.",
+   "de": "Prüf die Befestigung der Plattform und den Luftdruck der Birne.",
+   "es": "Comprueba la fijación de la plataforma y el inflado de la pera."
+  },
+  "Проверь крепления к полу и потолку.": {
+   "en": "Check the floor and ceiling mounts.",
+   "de": "Prüf die Befestigungen an Boden und Decke.",
+   "es": "Comprueba los anclajes al suelo y al techo."
+  },
+  "Проверь, как висит мешок: крепление надёжное, рядом нет людей и предметов.": {
+   "en": "Check how the bag hangs: the mount is secure, and no people or objects are nearby.",
+   "de": "Prüf, wie der Sack hängt: Die Aufhängung ist sicher, in der Nähe sind keine Menschen oder Gegenstände.",
+   "es": "Comprueba cómo cuelga el saco: el anclaje es seguro y no hay personas ni objetos cerca."
+  },
+  "Проверь, что основание заполнено водой или песком и манекен не опрокинется.": {
+   "en": "Check that the base is filled with water or sand so the dummy won't tip over.",
+   "de": "Prüf, dass der Sockel mit Wasser oder Sand gefüllt ist und die Puppe nicht umkippt.",
+   "es": "Comprueba que la base está llena de agua o arena y que el muñeco no se volcará."
+  },
+  "Прыгай невысоко, на передней части стопы, колени мягкие.": {
+   "en": "Jump low, on the balls of your feet, knees soft.",
+   "de": "Spring niedrig, auf den Fußballen, Knie locker.",
+   "es": "Salta bajo, sobre la parte delantera del pie, rodillas flexibles."
+  },
+  "Прыжки": {
+   "en": "Jumps",
+   "de": "Sprünge",
+   "es": "Saltos"
+  },
+  "Прыжки слишком высокие.": {
+   "en": "Jumping too high.",
+   "de": "Zu hohe Sprünge.",
+   "es": "Saltos demasiado altos."
+  },
+  "Работай теми ударами и защитами, что уже получаются на лапах и мешке.": {
+   "en": "Use the punches and defenses that already work for you on the mitts and the bag.",
+   "de": "Arbeite mit den Schlägen und Abwehrtechniken, die an Pratzen und Sack schon klappen.",
+   "es": "Usa los golpes y defensas que ya te salen con las manoplas y el saco."
+  },
+  "Раунд": {
+   "en": "Round",
+   "de": "Runde",
+   "es": "Asalto"
+  },
+  "Ровный нескользкий пол: дерево или резиновое покрытие. На бетоне сильнее нагрузка на ноги.": {
+   "en": "A level, non-slip floor: wood or rubber flooring. Concrete puts more strain on your legs.",
+   "de": "Ein ebener, rutschfester Boden: Holz oder Gummibelag. Auf Beton werden die Beine stärker belastet.",
+   "es": "Suelo plano y antideslizante: madera o caucho. Sobre hormigón, las piernas sufren más."
+  },
+  "Руки опускаются после своей атаки.": {
+   "en": "Hands drop after your own attack.",
+   "de": "Die Hände sinken nach dem eigenen Angriff.",
+   "es": "Las manos bajan tras tu propio ataque."
+  },
+  "Руки опускаются после связки.": {
+   "en": "Hands drop after the combination.",
+   "de": "Die Hände sinken nach der Kombination.",
+   "es": "Las manos bajan tras la combinación."
+  },
+  "Руки опускаются после удара, подбородок открыт.": {
+   "en": "Hands drop after the punch, chin exposed.",
+   "de": "Die Hände sinken nach dem Schlag, das Kinn ist offen.",
+   "es": "Las manos bajan tras el golpe y la barbilla queda expuesta."
+  },
+  "Руки опускаются после удара.": {
+   "en": "Hands drop after the punch.",
+   "de": "Die Hände sinken nach dem Schlag.",
+   "es": "Las manos bajan tras el golpe."
+  },
+  "Руки опускаются, и груша прилетает в лицо.": {
+   "en": "Hands drop, and the bag hits you in the face.",
+   "de": "Die Hände sinken, und die Birne trifft dich im Gesicht.",
+   "es": "Las manos bajan y la pera te da en la cara."
+  },
+  "Связки": {
+   "en": "Combinations",
+   "de": "Kombinationen",
+   "es": "Combinaciones"
+  },
+  "Скакалку крутят плечами, локти разлетаются в стороны.": {
+   "en": "Turning the rope with the shoulders, elbows flying out.",
+   "de": "Das Seil wird mit den Schultern gedreht, die Ellbogen gehen nach außen.",
+   "es": "Girar la comba con los hombros, con los codos abiertos."
+  },
+  "Слишком тугие резинки в начале.": {
+   "en": "Cords too tight at the start.",
+   "de": "Zu straffe Gummis am Anfang.",
+   "es": "Gomas demasiado tensas al principio."
+  },
+  "Стоишь слишком близко или далеко.": {
+   "en": "Standing too close or too far.",
+   "de": "Zu nah oder zu weit weg stehen.",
+   "es": "Colocarte demasiado cerca o demasiado lejos."
+  },
+  "Стоишь слишком далеко и тянешься к мешку или слишком близко и бьёшь с согнутой руки.": {
+   "en": "Standing too far and reaching for the bag, or too close and punching with a bent arm.",
+   "de": "Zu weit weg stehen und nach dem Sack greifen oder zu nah und mit gebeugtem Arm schlagen.",
+   "es": "Colocarte demasiado lejos y estirarte hacia el saco, o demasiado cerca y golpear con el brazo doblado."
+  },
+  "Стопы в одну линию — теряется равновесие.": {
+   "en": "Feet in one line — you lose balance.",
+   "de": "Füße in einer Linie – das Gleichgewicht geht verloren.",
+   "es": "Pies en una línea: pierdes el equilibrio."
+  },
+  "Только под присмотром тренера и с партнёром своего уровня и веса.": {
+   "en": "Only under a coach's supervision and with a partner of your level and weight.",
+   "de": "Nur unter Aufsicht eines Trainers und mit einem Partner auf deinem Niveau und in deiner Gewichtsklasse.",
+   "es": "Solo bajo la supervisión de un entrenador y con un compañero de tu nivel y peso."
+  },
+  "Удар идёт от ноги и корпуса: задняя нога проворачивается на носке, плечо уходит вперёд. Локоть не выпрямляй до щелчка.": {
+   "en": "The punch comes from the leg and torso: the rear foot pivots on the ball, the shoulder goes forward. Don't lock your elbow.",
+   "de": "Der Schlag kommt aus Bein und Rumpf: Der hintere Fuß dreht auf dem Ballen, die Schulter geht nach vorn. Streck den Ellbogen nicht durch.",
+   "es": "El golpe sale de la pierna y el tronco: el pie trasero gira sobre la punta y el hombro va hacia delante. No bloquees el codo."
+  },
+  "Удар по краю лапы, а не в центр.": {
+   "en": "Hitting the edge of the mitt instead of the center.",
+   "de": "Treffer auf den Rand der Pratze statt in die Mitte.",
+   "es": "Golpear el borde de la manopla en lugar del centro."
+  },
+  "Удар только рукой, без поворота корпуса и ноги.": {
+   "en": "Punching with the arm only, without turning the torso and leg.",
+   "de": "Schlag nur aus dem Arm, ohne Drehung von Rumpf und Bein.",
+   "es": "Golpear solo con el brazo, sin girar el tronco ni la pierna."
+  },
+  "Удар тянется с вытянутой руки, без шага.": {
+   "en": "Reaching with an outstretched arm, without a step.",
+   "de": "Der Schlag wird mit ausgestrecktem Arm gezogen, ohne Schritt.",
+   "es": "Estirar el golpe con el brazo extendido, sin dar un paso."
+  },
+  "Удары": {
+   "en": "Punches",
+   "de": "Schläge",
+   "es": "Golpes"
+  },
+  "Чередуй удары в голову и в корпус, как по сопернику: так работаешь на разных уровнях.": {
+   "en": "Alternate punches to the head and body, as against an opponent: this way you work on different levels.",
+   "de": "Wechsle Schläge zum Kopf und zum Körper wie gegen einen Gegner: So arbeitest du auf verschiedenen Ebenen.",
+   "es": "Alterna golpes a la cabeza y al cuerpo, como contra un rival: así trabajas a distintas alturas."
+  },
+  "Широкие удары с замахом — груша уходит мимо.": {
+   "en": "Wide, wound-up punches — the bag gets away.",
+   "de": "Weite Schläge mit Ausholen – die Birne entwischt.",
+   "es": "Golpes amplios y con impulso: la pera se escapa."
+  },
+  "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): стойка, виды ударов, передвижения": {
+   "en": "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): stance, types of punches, footwork",
+   "de": "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): Stand, Schlagarten, Beinarbeit",
+   "es": "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): guardia, tipos de golpes, desplazamientos"
+  },
+  "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): кому осторожно, как начинать": {
+   "en": "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): who should be careful, how to start",
+   "de": "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): wer vorsichtig sein sollte, wie man anfängt",
+   "es": "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): quién debe tener cuidado, cómo empezar"
+  },
+  "GB Boxing (национальная федерация бокса Великобритании) — Overview of boxing: правила World Boxing для взрослых — 3 раунда по 3 минуты, отдых 1 минута, перчатки и капа": {
+   "en": "GB Boxing (Great Britain’s national boxing federation) — Overview of boxing: World Boxing rules for adults — 3 rounds of 3 minutes, 1 minute rest, gloves and mouthguard",
+   "de": "GB Boxing (nationaler Boxverband Großbritanniens) — Overview of boxing: World-Boxing-Regeln für Erwachsene — 3 Runden à 3 Minuten, 1 Minute Pause, Handschuhe und Mundschutz",
+   "es": "GB Boxing (federación nacional de boxeo de Gran Bretaña) — Overview of boxing: reglas de World Boxing para adultos — 3 asaltos de 3 minutos, 1 minuto de descanso, guantes y protector bucal"
+  },
+  "GB Boxing (национальная федерация бокса Великобритании)": {
+   "en": "GB Boxing (Great Britain’s national boxing federation)",
+   "de": "GB Boxing (nationaler Boxverband Großbritanniens)",
+   "es": "GB Boxing (federación nacional de boxeo de Gran Bretaña)"
+  },
+  "Overview of boxing: правила World Boxing для взрослых — 3 раунда по 3 минуты, отдых 1 минута, перчатки и капа": {
+   "en": "Overview of boxing: World Boxing rules for adults — 3 rounds of 3 minutes, 1 minute rest, gloves and mouthguard",
+   "de": "Overview of boxing: World-Boxing-Regeln für Erwachsene — 3 Runden à 3 Minuten, 1 Minute Pause, Handschuhe und Mundschutz",
+   "es": "Overview of boxing: reglas de World Boxing para adultos — 3 asaltos de 3 minutos, 1 minuto de descanso, guantes y protector bucal"
   }
  },
- "review": "Миша 08.12.2026: 276 правок в 207 строках; Fable 08.12.2026: 254 приняты, 12 поправлены, 10 отклонены (review/decisions.csv). Носитель языка не вычитывал, техника ждёт тренера."
+ "review": "Миша 08.12.2026: 276 правок в 207 строках; Fable 08.12.2026: 254 приняты, 12 поправлены, 10 отклонены (review/decisions.csv). Носитель языка не вычитывал, техника ждёт тренера. Строки v2.10 (new_2_10) не проверялись.",
+ "new_2_10": [
+  "Бей в центр лапы с расстояния, с которого достаёшь, не тянувшись.",
+  "Бей коротко и точно в центр: после удара груша летит обратно — встречай её следующим ударом или уходи.",
+  "Бей передней частью кулака, костяшками указательного и среднего пальцев. Запястье прямое, продолжает предплечье.",
+  "Бей по груше сбоку-снизу кругом кулака, коротко, не выпрямляя руку.",
+  "Бинты или лёгкие перчатки: удары частые, но не сильные.",
+  "Боевая стойка: ноги шире плеч, колени слегка согнуты, корпус чуть наклонён вперёд.",
+  "Бой в полную силу без договорённости.",
+  "Бьёшь по жёсткому краю или основанию — легко ушибить кисть.",
+  "Бьёшь слишком сильно — груша сбивается с ритма.",
+  "В кикбоксинге удары ногами — голенью или подъёмом стопы; опорная нога проворачивается на носке.",
+  "В разрешённых источниках нет подробной техники ударов и передвижений: она записана как тренерская практика и ждёт тренера.",
+  "В разрешённых источниках нет правил тренировочного спарринга: они записаны как тренерская практика и ждут тренера.",
+  "В разрешённых источниках нет техники прыжков через скакалку: она записана как тренерская практика и ждёт тренера.",
+  "Вращай скакалку кистями, а не всей рукой.",
+  "Все удары только в голову.",
+  "Встань перед грушей: она на уровне глаз или чуть ниже, руки подняты, кулаки у подбородка.",
+  "Встань так, чтобы доставать до мешка, чуть не до конца выпрямив руку.",
+  "Встань там, где есть место для пары шагов в любую сторону. Удобно перед зеркалом: видно, где руки.",
+  "Встречай удар коротким движением лапы навстречу, руки напряжены.",
+  "Вся сила в первом раунде, к последнему техника разваливается.",
+  "Глаза закрываются при ударе партнёра.",
+  "Груша отскакивает от платформы — ловишь ритм: удар, отскоки, удар. Чередуй руки.",
+  "Держи лапы перед собой, не у своего лица: промах не должен попасть в голову.",
+  "До начала договоритесь о силе ударов: учебный спарринг идёт не в полную силу.",
+  "Договорись с партнёром, какую лапу он подставляет под какой удар.",
+  "Дыши ровно, через нос или нос и рот. Не задерживай дыхание.",
+  "Забинтуй кисти и надень боксёрские перчатки: без них легко повредить кисть и костяшки.",
+  "Замах перед ударом.",
+  "Запястье сгибается при ударе.",
+  "Защита",
+  "Короткий выдох на каждый удар, вдох между ударами. Не задерживай дыхание.",
+  "Кто держит лапы",
+  "Локти у корпуса, скакалка сзади у пяток.",
+  "Между связками двигайся вокруг мешка, не стой на месте. Качнулся мешок — подожди его или сместись, не бей вдогонку.",
+  "Между связками смещайся в сторону, не стой напротив манекена.",
+  "На соревнованиях обязательны перчатки и капа; у взрослых 3 раунда по 3 минуты с отдыхом 1 минута — так раунды стоят и здесь.",
+  "На тренировочный спарринг — шлем, капа, бинты и перчатки для спарринга; в кикбоксинге ещё щитки на голень.",
+  "Натяжение резинок регулируется: чем туже, тем быстрее груша возвращается. Начни с более слабого.",
+  "Начинай с нагрузки, которая даётся легко, и прибавляй постепенно.",
+  "Начни медленно, ровный ритм важнее скорости.",
+  "Начни с одиночных ударов, потом связки из 2–4 ударов. В кикбоксинге добавляются удары ногами.",
+  "Начни с прыжков на двух ногах, потом — с ноги на ногу, как бег на месте.",
+  "Не выходи на спарринг с травмой или при плохом самочувствии.",
+  "Ноги не скрещиваются и не сходятся в одну линию. Первой шагает нога, в сторону которой движешься.",
+  "Обувь с амортизацией.",
+  "Основные удары: прямой передней рукой (джеб), прямой дальней рукой, боковой и снизу.",
+  "Первый раунд — спокойный темп, это разминка.",
+  "Передвижения",
+  "Передвижения — короткие быстрые шаги вперёд и назад; от удара уходят нырком, приседая.",
+  "Плечи поднимаются и зажимаются.",
+  "Подбери высоту манекена так, чтобы голова была на уровне твоей головы.",
+  "Подбери длину: встань на середину скакалки — ручки достают примерно до подмышек.",
+  "После связки — защита или уход в сторону, как показывает тренер.",
+  "После удара по голове с головной болью, головокружением или тошнотой — спарринг прекращается, дальше к врачу.",
+  "После удара рука сразу возвращается к подбородку.",
+  "После удара уклоняйся от возвращающейся груши: нырком или шагом в сторону.",
+  "Правша ставит вперёд левую ногу и левое плечо, левша — правые. Кулаки у подбородка, локти прижаты к корпусу, подбородок опущен.",
+  "При остеопорозе или артрозе суставов кисти — только бой с тенью, без ударов по мешку и лапам.",
+  "Приземление на пятки и на прямые ноги.",
+  "Проверь крепление платформы и накачку груши.",
+  "Проверь крепления к полу и потолку.",
+  "Проверь, как висит мешок: крепление надёжное, рядом нет людей и предметов.",
+  "Проверь, что основание заполнено водой или песком и манекен не опрокинется.",
+  "Прыгай невысоко, на передней части стопы, колени мягкие.",
+  "Прыжки",
+  "Прыжки слишком высокие.",
+  "Работай теми ударами и защитами, что уже получаются на лапах и мешке.",
+  "Раунд",
+  "Ровный нескользкий пол: дерево или резиновое покрытие. На бетоне сильнее нагрузка на ноги.",
+  "Руки опускаются после своей атаки.",
+  "Руки опускаются после связки.",
+  "Руки опускаются после удара, подбородок открыт.",
+  "Руки опускаются после удара.",
+  "Руки опускаются, и груша прилетает в лицо.",
+  "Связки",
+  "Скакалку крутят плечами, локти разлетаются в стороны.",
+  "Слишком тугие резинки в начале.",
+  "Стоишь слишком близко или далеко.",
+  "Стоишь слишком далеко и тянешься к мешку или слишком близко и бьёшь с согнутой руки.",
+  "Стопы в одну линию — теряется равновесие.",
+  "Только под присмотром тренера и с партнёром своего уровня и веса.",
+  "Удар идёт от ноги и корпуса: задняя нога проворачивается на носке, плечо уходит вперёд. Локоть не выпрямляй до щелчка.",
+  "Удар по краю лапы, а не в центр.",
+  "Удар только рукой, без поворота корпуса и ноги.",
+  "Удар тянется с вытянутой руки, без шага.",
+  "Удары",
+  "Чередуй удары в голову и в корпус, как по сопернику: так работаешь на разных уровнях.",
+  "Широкие удары с замахом — груша уходит мимо.",
+  "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): стойка, виды ударов, передвижения",
+  "Harvard Health Publishing — Punch up your exercise routine with fitness boxing (17.10.2015): кому осторожно, как начинать",
+  "GB Boxing (национальная федерация бокса Великобритании) — Overview of boxing: правила World Boxing для взрослых — 3 раунда по 3 минуты, отдых 1 минута, перчатки и капа",
+  "GB Boxing (национальная федерация бокса Великобритании)",
+  "Overview of boxing: правила World Boxing для взрослых — 3 раунда по 3 минуты, отдых 1 минута, перчатки и капа"
+ ]
 }
