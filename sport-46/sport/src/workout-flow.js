@@ -834,27 +834,30 @@ new MutationObserver(()=>wfDestInstall()).observe(document.documentElement,{chil
  *     Касается упражнений вида спорта «Плавание» (exerciseSports). Своё название строки, если вписано, не трогаем. */
 function wfIsSwim(id){const d=exercise(id);if(!d)return false;if(d.id==='swimming'||/плава|заплыв/i.test(d.name||''))return true;// Растяжки тоже в группе «Плавание» — их не трогаем: заплыв — это где есть дистанция.
 return typeof exerciseSports==='function'&&exerciseSports(d).includes('swimming')&&exerciseMetrics(d).includes('distance');}
-function wfSwimLabel(sets){(sets||[]).forEach(s=>{if(s&&!String(s.label||'').trim())s.label='Заплыв';});}
-{const before=createSetPlan;createSetPlan=function(){const draft=before.apply(this,arguments);if(draft&&wfIsSwim(draft.id))wfSwimLabel(draft.sets);return draft;};}
-{const before=addPlanSet;addPlanSet=function(draft){const added=before(draft);if(added&&wfIsSwim(draft.id))wfSwimLabel(draft.sets);return added;};}
-{const before=setLabelText;setLabelText=function(sets,i){const t=before(sets,i);return /^Заплыв$/i.test(t)?'1 '+t:t;};}
+// Единоборства: строка — «Раунд» (Астамур 09.12.2026), по тому же правилу, что «Заплыв». Перерыв остаётся «перерыв».
+function wfIsCombat(id){const d=exercise(id);return !!d&&typeof exerciseSports==='function'&&exerciseSports(d).includes('combat');}
+function wfRowWord(id){return wfIsSwim(id)?'Заплыв':wfIsCombat(id)?'Раунд':null;}
+function wfSwimLabel(sets,word='Заплыв'){(sets||[]).forEach(s=>{if(s&&!String(s.label||'').trim())s.label=word;});}
+{const before=createSetPlan;createSetPlan=function(){const draft=before.apply(this,arguments);const w=draft&&wfRowWord(draft.id);if(w)wfSwimLabel(draft.sets,w);return draft;};}
+{const before=addPlanSet;addPlanSet=function(draft){const added=before(draft);const w=added&&wfRowWord(draft.id);if(w)wfSwimLabel(draft.sets,w);return added;};}
+{const before=setLabelText;setLabelText=function(sets,i){const t=before(sets,i);return /^(Заплыв|Раунд)$/i.test(t)?'1 '+t:t;};}
 function wfSwimData(){
- state.active?.exercises?.forEach(e=>{if(wfIsSwim(e.id))wfSwimLabel(e.sets);});
- (typeof templates==='function'?templates():[]).forEach(t=>t.items?.forEach(it=>{if(wfIsSwim(it[0])&&it[3]?.sets)wfSwimLabel(it[3].sets);}));
+ state.active?.exercises?.forEach(e=>{const w=wfRowWord(e.id);if(w)wfSwimLabel(e.sets,w);});
+ (typeof templates==='function'?templates():[]).forEach(t=>t.items?.forEach(it=>{const w=wfRowWord(it[0]);if(w&&it[3]?.sets)wfSwimLabel(it[3].sets,w);}));
 }
 {const before=render;render=function(){try{wfSwimData();}catch{}return before.apply(this,arguments);};}
 function wfSwimAddButtons(){document.querySelectorAll('[data-action="plan-add-set"],[data-action="add-set"],.set-add,.td-add-row button').forEach(b=>{
- if(!/^\+ (Подход|Заплыв)$/.test(b.textContent.trim()))return;
+ if(!/^\+ (Подход|Заплыв|Раунд)$/.test(b.textContent.trim()))return;
  let id=null;const plan=b.closest('[data-set-plan]')||b.closest('.plan-add-actions')?.previousElementSibling?.closest?.('[data-set-plan]');
  const key=plan?.dataset.setPlan||b.closest('.wf-plan-body')?.querySelector('[data-set-plan]')?.dataset.setPlan;
  if(key&&typeof setPlanDrafts!=='undefined')id=setPlanDrafts.get(key)?.id;
  if(!id){const card=b.closest('[data-exercise-card]');if(card)id=state.active?.exercises[Number(card.dataset.exerciseCard)]?.id;}
  if(!id&&b.dataset.ei!=null)id=state.active?.exercises[Number(b.dataset.ei)]?.id;
- const want=id&&wfIsSwim(id)?'+ Заплыв':'+ Подход';if(b.textContent.trim()!==want)b.textContent=want;
+ const want='+ '+((id&&wfRowWord(id))||'Подход');if(b.textContent.trim()!==want)b.textContent=want;
 });}
 new MutationObserver(()=>wfSwimAddButtons()).observe(document.documentElement,{childList:true,subtree:true});
 // В тренировке «+ Подход» — кнопка .set-add со словом отдельно.
-function wfSwimWorkoutAdd(){document.querySelectorAll('.set-add[data-action="add-set"][data-ei]').forEach(b=>{const w=b.querySelector('.set-add-word');if(!w)return;const swim=wfIsSwim(state.active?.exercises[Number(b.dataset.ei)]?.id);const want=swim?'Заплыв':'Подход';if(w.textContent!==want){w.textContent=want;b.setAttribute('aria-label',swim?'Добавить заплыв':'Добавить подход');}});}
+function wfSwimWorkoutAdd(){document.querySelectorAll('.set-add[data-action="add-set"][data-ei]').forEach(b=>{const w=b.querySelector('.set-add-word');if(!w)return;const want=wfRowWord(state.active?.exercises[Number(b.dataset.ei)]?.id)||'Подход';if(w.textContent!==want){w.textContent=want;b.setAttribute('aria-label','Добавить '+want.toLowerCase());}});}
 new MutationObserver(()=>wfSwimWorkoutAdd()).observe(document.documentElement,{childList:true,subtree:true});
 
 /* 19. Итог и журнал — та же строка подхода, что в тренировке (Астамур 01.12.2026: «Везде единый стиль»):

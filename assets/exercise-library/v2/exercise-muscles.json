@@ -615,5 +615,22 @@
   "chest",
   "core",
   "legs"
+ ],
+ "combat-punching-dummy": [
+  "shoulders",
+  "arms",
+  "chest",
+  "core",
+  "legs"
+ ],
+ "combat-speed-bag": [
+  "shoulders",
+  "arms"
+ ],
+ "combat-double-end-bag": [
+  "shoulders",
+  "arms",
+  "core",
+  "legs"
  ]
 }
