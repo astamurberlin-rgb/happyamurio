@@ -6646,6 +6646,159 @@
     ]
   },
   {
+    "code": "19673",
+    "en": "Custard dessert, reduced fat, refrigerated",
+    "fr": "Crème dessert, allégée en matière grasse, rayon frais",
+    "ru": "Десертный крем пониженной жирности, охлаждённый",
+    "aliases": [
+      "creme dessert, allegee en matiere grasse, rayon frais"
+    ]
+  },
+  {
+    "code": "19674",
+    "en": "Flan with eggs, refrigerated",
+    "fr": "Flan aux oeufs, rayon frais",
+    "ru": "Яичный флан, охлаждённый",
+    "aliases": [
+      "flan aux oeufs, rayon frais"
+    ]
+  },
+  {
+    "code": "19678",
+    "en": "Renneted milk, flavoured, refrigerated",
+    "fr": "Lait emprésuré aromatisé, rayon frais",
+    "ru": "Молочный десерт сычужного свёртывания, ароматизированный, охлаждённый",
+    "aliases": [
+      "lait empresure aromatise, rayon frais"
+    ]
+  },
+  {
+    "code": "19679",
+    "en": "Milk jelly, flavoured, covered with caramel sauce, refrigerated",
+    "fr": "Lait gélifié aromatisé, nappé caramel, rayon frais",
+    "ru": "Молочное желе ароматизированное, с карамельной поливкой, охлаждённое",
+    "aliases": [
+      "lait gelifie aromatise, nappe caramel, rayon frais"
+    ]
+  },
+  {
+    "code": "19680",
+    "en": "Milk jelly, flavoured, refrigerated",
+    "fr": "Lait gélifié aromatisé, rayon frais",
+    "ru": "Молочное желе ароматизированное, охлаждённое",
+    "aliases": [
+      "lait gelifie aromatise, rayon frais"
+    ]
+  },
+  {
+    "code": "19681",
+    "en": "Custard (chocolate, coffee, caramel or vanilla) topped with whipped cream, refrigerated",
+    "fr": "Liégeois ou viennois (chocolat, café, caramel ou vanille), rayon frais",
+    "ru": "Десерт льежский или венский (шоколадный, кофейный, карамельный или ванильный), охлаждённый",
+    "aliases": [
+      "liegeois ou viennois (chocolat, cafe, caramel ou vanille), rayon frais"
+    ]
+  },
+  {
+    "code": "19684",
+    "en": "Egg custard, refrigerated",
+    "fr": "Oeufs au lait, rayon frais",
+    "ru": "Яично-молочный десерт, охлаждённый",
+    "aliases": [
+      "oeufs au lait, rayon frais"
+    ]
+  },
+  {
+    "code": "19685",
+    "en": "Panna cotta, with fruit preparation or caramel, refrigerated",
+    "fr": "Panna cotta, avec préparations de fruits ou caramel, rayon frais",
+    "ru": "Панна-котта с фруктовой добавкой или карамелью, охлаждённая",
+    "aliases": [
+      "panna cotta, avec preparations de fruits ou caramel, rayon frais"
+    ]
+  },
+  {
+    "code": "19686",
+    "en": "Dairy specialty or milk-based desert, flavoured, reduced fat, with sugar(s) and sweetener(s), refrigerated",
+    "fr": "Spécialité laitière ou dessert lacté, aromatisé, à faible teneur en matière grasse, sucré, avec édulcorants, rayon frais",
+    "ru": "Молочный продукт или десерт, ароматизированный, с низким содержанием жира, с сахаром и подсластителями, охлаждённый",
+    "aliases": [
+      "specialite laitiere ou dessert lacte, aromatise, a faible teneur en matiere grasse, sucre, avec edulcorants, rayon frais"
+    ]
+  },
+  {
+    "code": "19692",
+    "en": "Soy dessert, with fruits, with sugar(s), fortified with calcium, fermented, refrigerated",
+    "fr": "Dessert au soja, aux fruits, sucré, enrichi en calcium, fermenté, rayon frais",
+    "ru": "Десерт соевый фруктовый, с сахаром, обогащённый кальцием, ферментированный, охлаждённый",
+    "aliases": [
+      "dessert au soja, aux fruits, sucre, enrichi en calcium, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "19693",
+    "en": "Soy dessert, plain, no added sugars, not fortified, fermented, refrigerated",
+    "fr": "Dessert au soja, nature, sans sucres ajoutés, non enrichi, fermenté, rayon frais",
+    "ru": "Десерт соевый без вкусовых добавок и добавленного сахара, необогащённый, ферментированный, охлаждённый",
+    "aliases": [
+      "dessert au soja, nature, sans sucres ajoutes, non enrichi, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "19694",
+    "en": "Soy dessert, plain, no added sugars, fortified with calcium, fermented, refrigerated",
+    "fr": "Dessert au soja, nature, sans sucres ajoutés, enrichi en calcium, fermenté, rayon frais",
+    "ru": "Десерт соевый без вкусовых добавок и добавленного сахара, обогащённый кальцием, ферментированный, охлаждённый",
+    "aliases": [
+      "dessert au soja, nature, sans sucres ajoutes, enrichi en calcium, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "19695",
+    "en": "Soy dessert, with fruits, with sugar(s), not fortified, fermented, refrigerated",
+    "fr": "Dessert au soja, aux fruits, sucré, non enrichi, fermenté, rayon frais",
+    "ru": "Десерт соевый фруктовый, с сахаром, необогащённый, ферментированный, охлаждённый",
+    "aliases": [
+      "dessert au soja, aux fruits, sucre, non enrichi, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "19696",
+    "en": "Soy dessert, with almonds, with sugar(s), fortified with vitamins and minerals, refrigerated",
+    "fr": "Dessert au soja, aux amandes, sucré, enrichi en vitamines et minéraux, fermenté, rayon frais",
+    "ru": "Десерт соевый миндальный, с сахаром, обогащённый витаминами и минералами, ферментированный, охлаждённый",
+    "aliases": [
+      "dessert au soja, aux amandes, sucre, enrichi en vitamines et mineraux, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "19698",
+    "en": "Tiramisu with coffee, refrigerated",
+    "fr": "Tiramisu au café, rayon frais",
+    "ru": "Тирамису кофейный, охлаждённый",
+    "aliases": [
+      "tiramisu au cafe, rayon frais"
+    ]
+  },
+  {
+    "code": "19699",
+    "en": "Tiramisu with fruits, refrigerated",
+    "fr": "Tiramisu aux fruits, rayon frais",
+    "ru": "Тирамису фруктовый, охлаждённый",
+    "aliases": [
+      "tiramisu aux fruits, rayon frais"
+    ]
+  },
+  {
+    "code": "19852",
+    "en": "Chestnut mousse, refrigerated",
+    "fr": "Mousse à la crème de marrons, rayon frais",
+    "ru": "Мусс с кремом из каштанов, охлаждённый",
+    "aliases": [
+      "mousse a la creme de marrons, rayon frais"
+    ]
+  },
+  {
     "code": "19999",
     "en": "Sweet pepper, green , yellow or red, cooked (average)",
     "fr": "Poivron, vert, jaune ou rouge, cuit (aliment moyen)",
@@ -8718,6 +8871,87 @@
     ]
   },
   {
+    "code": "20911",
+    "en": "Soy dessert, flavoured, with sugar(s), fortified with calcium, refrigerated",
+    "fr": "Dessert au soja, aromatisé, sucré, enrichi en calcium, rayon frais",
+    "ru": "Десерт соевый ароматизированный, с сахаром, обогащённый кальцием, охлаждённый",
+    "aliases": [
+      "dessert au soja, aromatise, sucre, enrichi en calcium, rayon frais"
+    ]
+  },
+  {
+    "code": "20921",
+    "en": "Soy dessert, flavoured, with sugar(s), not fortified, refrigerated",
+    "fr": "Dessert au soja, aromatisé, sucré, non enrichi, rayon frais",
+    "ru": "Десерт соевый ароматизированный, с сахаром, необогащённый, охлаждённый",
+    "aliases": [
+      "dessert au soja, aromatise, sucre, non enrichi, rayon frais"
+    ]
+  },
+  {
+    "code": "20922",
+    "en": "Plant-based dessert (almond, oat, hemp, coconut, rice), flavoured, with sugar(s), not fortified, refrigerated",
+    "fr": "Dessert végétal sans soja (amande, avoine, chanvre, coco, riz), aromatisé, sucré, non enrichi, rayon frais",
+    "ru": "Десерт растительный без сои (миндаль, овёс, конопля, кокос или рис), ароматизированный, с сахаром, необогащённый, охлаждённый",
+    "aliases": [
+      "dessert vegetal sans soja (amande, avoine, chanvre, coco, riz), aromatise, sucre, non enrichi, rayon frais"
+    ]
+  },
+  {
+    "code": "20923",
+    "en": "Plant-based dessert (coconut, rice), with fruits, with sugar(s), fortified with calcium, fermented, refrigerated",
+    "fr": "Dessert végétal sans soja (coco, riz), aux fruits, sucré, enrichi en calcium, fermenté, rayon frais",
+    "ru": "Десерт растительный без сои (кокос или рис), фруктовый, с сахаром, обогащённый кальцием, ферментированный, охлаждённый",
+    "aliases": [
+      "dessert vegetal sans soja (coco, riz), aux fruits, sucre, enrichi en calcium, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "20925",
+    "en": "Soy dessert, flavoured, with sugar(s), fortified with calcium and vitamin D, refrigerated",
+    "fr": "Dessert au soja, aromatisé, sucré, enrichi en calcium et vitamine D, rayon frais",
+    "ru": "Десерт соевый ароматизированный, с сахаром, обогащённый кальцием и витамином D, охлаждённый",
+    "aliases": [
+      "dessert au soja, aromatise, sucre, enrichi en calcium et vitamine d, rayon frais"
+    ]
+  },
+  {
+    "code": "20926",
+    "en": "Soy dessert, with fruits, with sugar(s), fortified with calcium and vitamin D, fermented, refrigerated",
+    "fr": "Dessert au soja, aux fruits, sucré, enrichi en calcium et vitamine D, fermenté, rayon frais",
+    "ru": "Десерт соевый фруктовый, с сахаром, обогащённый кальцием и витамином D, ферментированный, охлаждённый",
+    "aliases": [
+      "dessert au soja, aux fruits, sucre, enrichi en calcium et vitamine d, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "20927",
+    "en": "Plant-based dessert (almond, oat, hemp, coconut, rice), plain, no added  sugars, not fortified, refrigerated",
+    "fr": "Dessert végétal sans soja (amande, avoine, chanvre, coco, riz), nature, sans sucres ajoutés, non enrichi, rayon frais",
+    "ru": "Десерт растительный без сои (миндаль, овёс, конопля, кокос или рис), без вкусовых добавок и добавленного сахара, необогащённый, охлаждённый",
+    "aliases": [
+      "dessert vegetal sans soja (amande, avoine, chanvre, coco, riz), nature, sans sucres ajoutes, non enrichi, rayon frais"
+    ]
+  },
+  {
+    "code": "20928",
+    "en": "Plant-based dessert without soy, refrigerated (average)",
+    "fr": "Dessert végétal sans soja, rayon frais (aliment moyen)",
+    "ru": "Десерт растительный без сои, охлаждённый (усреднённые данные)",
+    "aliases": [
+      "dessert vegetal sans soja, rayon frais (aliment moyen)"
+    ]
+  },
+  {
+    "code": "20929",
+    "en": "Soy dessert, refrigerated (average)",
+    "fr": "Dessert au soja, rayon frais (aliment moyen)",
+    "ru": "Десерт соевый, охлаждённый (усреднённые данные)",
+    "aliases": [
+      "dessert au soja, rayon frais (aliment moyen)"
+    ]
+  },
+  {
     "code": "21001",
     "en": "Mutton, meat, raw",
     "fr": "Mouton, viande crue",
@@ -9247,6 +9481,33 @@
     "ru": "Омлет с разными начинками из овощей, сыра или мяса (усреднённые данные)",
     "aliases": [
       "omelette, garnitures diverses : legumes, fromages, viandes... (aliment moyen)"
+    ]
+  },
+  {
+    "code": "23474",
+    "en": "Profiteroles (chou pastry) with custard and chocolate sauce, refrigerated",
+    "fr": "Profiteroles (crème pâtissière et sauce chocolat), rayon frais",
+    "ru": "Профитроли с заварным кремом и шоколадным соусом, охлаждённые",
+    "aliases": [
+      "profiteroles (creme patissiere et sauce chocolat), rayon frais"
+    ]
+  },
+  {
+    "code": "23534",
+    "en": "Semolina pudding with raisins and caramel sauce, refrigerated",
+    "fr": "Gâteau de semoule aux raisins et caramel, rayon frais",
+    "ru": "Манная запеканка с изюмом и карамелью, охлаждённая",
+    "aliases": [
+      "gateau de semoule aux raisins et caramel, rayon frais"
+    ]
+  },
+  {
+    "code": "23536",
+    "en": "Rice pudding with caramel sauce, refrigerated",
+    "fr": "Gâteau de riz au caramel, rayon frais",
+    "ru": "Рисовая запеканка с карамелью, охлаждённая",
+    "aliases": [
+      "gateau de riz au caramel, rayon frais"
     ]
   },
   {
@@ -11851,6 +12112,303 @@
     "ru": "Гренки с сыром, в заводской упаковке",
     "aliases": [
       "crouton, au fromage, preemballe"
+    ]
+  },
+  {
+    "code": "39001",
+    "en": "Milkshake, from fast food",
+    "fr": "Milkshake, de restauration rapide",
+    "ru": "Молочный коктейль из заведения быстрого питания",
+    "aliases": [
+      "milkshake, de restauration rapide"
+    ]
+  },
+  {
+    "code": "39200",
+    "en": "Custard dessert, chocolate, refrigerated",
+    "fr": "Crème dessert au chocolat, rayon frais",
+    "ru": "Десертный крем шоколадный, охлаждённый",
+    "aliases": [
+      "creme dessert au chocolat, rayon frais"
+    ]
+  },
+  {
+    "code": "39206",
+    "en": "Chocolate mousse (milk-based), refrigerated",
+    "fr": "Mousse au chocolat (base laitière), rayon frais",
+    "ru": "Мусс шоколадный на молочной основе, охлаждённый",
+    "aliases": [
+      "mousse au chocolat (base laitiere), rayon frais"
+    ]
+  },
+  {
+    "code": "39209",
+    "en": "Caramel custard, refrigerated",
+    "fr": "Crème caramel, rayon frais",
+    "ru": "Крем-карамель, охлаждённый",
+    "aliases": [
+      "creme caramel, rayon frais"
+    ]
+  },
+  {
+    "code": "39210",
+    "en": "Chocolate mousse, traditional, refrigerated",
+    "fr": "Mousse au chocolat traditionnelle, rayon frais",
+    "ru": "Мусс шоколадный традиционный, охлаждённый",
+    "aliases": [
+      "mousse au chocolat traditionnelle, rayon frais"
+    ]
+  },
+  {
+    "code": "39211",
+    "en": "Custard with eggs (small jar of chocolate or vanilla cream), refrigerated",
+    "fr": "Crème aux oeufs (petit pot de crème chocolat, vanille, etc.), rayon frais",
+    "ru": "Яичный крем в порционном горшочке (шоколадный, ванильный или другой), охлаждённый",
+    "aliases": [
+      "creme aux oeufs (petit pot de creme chocolat, vanille, etc.), rayon frais"
+    ]
+  },
+  {
+    "code": "39212",
+    "en": "Rice pudding, vanilla, cinnamon or plain, refrigerated",
+    "fr": "Riz au lait vanille, cannelle ou nature, rayon frais",
+    "ru": "Рис на молоке, с ванилью, корицей или без добавок, охлаждённый",
+    "aliases": [
+      "riz au lait vanille, cannelle ou nature, rayon frais"
+    ]
+  },
+  {
+    "code": "39213",
+    "en": "Caramelized custard cream (crème brûlée), refrigerated",
+    "fr": "Crème brûlée, rayon frais",
+    "ru": "Крем-брюле, охлаждённый",
+    "aliases": [
+      "creme brulee, rayon frais"
+    ]
+  },
+  {
+    "code": "39214",
+    "en": "Custard dessert, vanilla, canned",
+    "fr": "Crème dessert à la vanille, appertisée",
+    "ru": "Десертный крем ванильный, консервированный",
+    "aliases": [
+      "creme dessert a la vanille, appertisee"
+    ]
+  },
+  {
+    "code": "39215",
+    "en": "Floating island (meringue poached in milk and served in a light custard cream), refrigerated",
+    "fr": "Ile flottante, rayon frais",
+    "ru": "Плавучий остров (десерт из взбитых белков с кремом), охлаждённый",
+    "aliases": [
+      "ile flottante, rayon frais"
+    ]
+  },
+  {
+    "code": "39216",
+    "en": "Fruits batter-pudding, refrigerated",
+    "fr": "Clafoutis aux fruits, rayon frais",
+    "ru": "Клафути с фруктами, охлаждённый",
+    "aliases": [
+      "clafoutis aux fruits, rayon frais"
+    ]
+  },
+  {
+    "code": "39218",
+    "en": "Semolina pudding, refrigerated",
+    "fr": "Semoule au lait, rayon frais",
+    "ru": "Манная крупа на молоке, охлаждённая",
+    "aliases": [
+      "semoule au lait, rayon frais"
+    ]
+  },
+  {
+    "code": "39220",
+    "en": "Fruit liegeois, refrigerated",
+    "fr": "Liégeois aux fruits, rayon frais",
+    "ru": "Десерт льежский фруктовый, охлаждённый",
+    "aliases": [
+      "liegeois aux fruits, rayon frais"
+    ]
+  },
+  {
+    "code": "39229",
+    "en": "Custard dessert, vanilla, refrigerated",
+    "fr": "Crème dessert à la vanille, rayon frais",
+    "ru": "Десертный крем ванильный, охлаждённый",
+    "aliases": [
+      "creme dessert a la vanille, rayon frais"
+    ]
+  },
+  {
+    "code": "39230",
+    "en": "Custard dessert, refrigerated (average)",
+    "fr": "Crème dessert, rayon frais (aliment moyen)",
+    "ru": "Десертный крем, охлаждённый (усреднённые данные)",
+    "aliases": [
+      "creme dessert, rayon frais (aliment moyen)"
+    ]
+  },
+  {
+    "code": "39233",
+    "en": "Dark chocolate fondant with light custard cream, refrigerated",
+    "fr": "Fondant au chocolat noir et crème anglaise, rayon frais",
+    "ru": "Фондан из тёмного шоколада с английским кремом, охлаждённый",
+    "aliases": [
+      "fondant au chocolat noir et creme anglaise, rayon frais"
+    ]
+  },
+  {
+    "code": "39234",
+    "en": "Chocolate cake, with creamy chocolate heart, refrigerated",
+    "fr": "Gâteau au chocolat, coeur fondant, rayon frais",
+    "ru": "Шоколадный кекс с тающей серединой, охлаждённый",
+    "aliases": [
+      "gateau au chocolat, coeur fondant, rayon frais"
+    ]
+  },
+  {
+    "code": "39235",
+    "en": "Mousse (chocolate, coffee, caramel or vanilla) topped with whipped cream, refrigerated",
+    "fr": "Mousse liégeoise (chocolat, café, caramel ou vanille), rayon frais",
+    "ru": "Мусс льежский (шоколадный, кофейный, карамельный или ванильный), охлаждённый",
+    "aliases": [
+      "mousse liegeoise (chocolat, cafe, caramel ou vanille), rayon frais"
+    ]
+  },
+  {
+    "code": "39236",
+    "en": "French toast",
+    "fr": "Pain perdu",
+    "ru": "Гренки по-французски в яично-молочной смеси",
+    "aliases": [
+      "pain perdu"
+    ]
+  },
+  {
+    "code": "39246",
+    "en": "Custard dessert, coffee, refrigerated",
+    "fr": "Crème dessert au café, rayon frais",
+    "ru": "Десертный крем кофейный, охлаждённый",
+    "aliases": [
+      "creme dessert au cafe, rayon frais"
+    ]
+  },
+  {
+    "code": "39247",
+    "en": "Custard dessert, caramel, refrigerated",
+    "fr": "Crème dessert au caramel, rayon frais",
+    "ru": "Десертный крем карамельный, охлаждённый",
+    "aliases": [
+      "creme dessert au caramel, rayon frais"
+    ]
+  },
+  {
+    "code": "39248",
+    "en": "Chocolate mousse, plant-based, refrigerated",
+    "fr": "Mousse au chocolat végétale, rayon frais",
+    "ru": "Мусс шоколадный на растительной основе, охлаждённый",
+    "aliases": [
+      "mousse au chocolat vegetale, rayon frais"
+    ]
+  },
+  {
+    "code": "39249",
+    "en": "Fruit mousse, with cottage cheese, 0% fat, with sugar(s) and sweetener(s), fortified with calcium, refrigerated",
+    "fr": "Mousse aux fruits, au fromage frais, 0% MG, sucrée, avec édulcorants, enrichie en calcium, rayon frais",
+    "ru": "Мусс фруктовый со свежим сыром, 0 % жира, с сахаром и подсластителями, обогащённый кальцием, охлаждённый",
+    "aliases": [
+      "mousse aux fruits, au fromage frais, 0% mg, sucree, avec edulcorants, enrichie en calcium, rayon frais"
+    ]
+  },
+  {
+    "code": "39250",
+    "en": "Fruit mousse, with cottage cheese, with sugar(s), refrigerated",
+    "fr": "Mousse aux fruits, au fromage frais, sucrée, rayon frais",
+    "ru": "Мусс фруктовый со свежим сыром, с сахаром, охлаждённый",
+    "aliases": [
+      "mousse aux fruits, au fromage frais, sucree, rayon frais"
+    ]
+  },
+  {
+    "code": "39251",
+    "en": "Rice pudding with caramel, refrigerated",
+    "fr": "Riz au lait, au caramel, rayon frais",
+    "ru": "Рис на молоке с карамелью, охлаждённый",
+    "aliases": [
+      "riz au lait, au caramel, rayon frais"
+    ]
+  },
+  {
+    "code": "39252",
+    "en": "Rice pudding with rhum and raisins, refrigerated",
+    "fr": "Riz au lait, rhum raisins, rayon frais",
+    "ru": "Рис на молоке с ромом и изюмом, охлаждённый",
+    "aliases": [
+      "riz au lait, rhum raisins, rayon frais"
+    ]
+  },
+  {
+    "code": "39253",
+    "en": "Chocolate or coffee mousse, on ganache cream, refrigerated",
+    "fr": "Mousse au chocolat ou café, sur ganache, rayon frais",
+    "ru": "Мусс шоколадный или кофейный на слое ганаша, охлаждённый",
+    "aliases": [
+      "mousse au chocolat ou cafe, sur ganache, rayon frais"
+    ]
+  },
+  {
+    "code": "39254",
+    "en": "Custard dessert, chocolate, with chocolate-coated cereals, refrigerated",
+    "fr": "Crème dessert au chocolat et billes de céréales chocolatées, rayon frais",
+    "ru": "Десертный крем шоколадный с шоколадными зерновыми шариками, охлаждённый",
+    "aliases": [
+      "creme dessert au chocolat et billes de cereales chocolatees, rayon frais"
+    ]
+  },
+  {
+    "code": "39400",
+    "en": "Eggnog, without alcohol",
+    "fr": "Lait de poule, sans alcool",
+    "ru": "Яично-молочный напиток, без алкоголя",
+    "aliases": [
+      "lait de poule, sans alcool"
+    ]
+  },
+  {
+    "code": "39505",
+    "en": "Custard dessert, canned (average)",
+    "fr": "Crème dessert, appertisée (aliment moyen)",
+    "ru": "Десертный крем, консервированный (усреднённые данные)",
+    "aliases": [
+      "creme dessert, appertisee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "39506",
+    "en": "Custard dessert, chocolate, canned",
+    "fr": "Crème dessert au chocolat, appertisée",
+    "ru": "Десертный крем шоколадный, консервированный",
+    "aliases": [
+      "creme dessert au chocolat, appertisee"
+    ]
+  },
+  {
+    "code": "39511",
+    "en": "Custard dessert, refrigerated or canned (average)",
+    "fr": "Crème dessert, rayon frais ou appertisée (aliment moyen)",
+    "ru": "Десертный крем, охлаждённый или консервированный (усреднённые данные)",
+    "aliases": [
+      "creme dessert, rayon frais ou appertisee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "39710",
+    "en": "Pastry cream or custard, instant, reconstituted",
+    "fr": "Crème pâtissière instantanée, reconstituée",
+    "ru": "Крем заварной из быстрорастворимой смеси, восстановленный",
+    "aliases": [
+      "creme patissiere instantanee, reconstituee"
     ]
   },
   {
