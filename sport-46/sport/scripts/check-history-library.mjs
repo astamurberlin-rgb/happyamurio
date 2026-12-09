@@ -18,7 +18,7 @@ const old=seed.exercises.slice(0,133),added=seed.exercises.slice(133,139),outdoo
 // Sport 46.19, library 2.9 (Астамур, 08.12.2026): section «Уличные тренажёры» — six outdoor lever machines, checked separately below.
 const outdoorIds=['machine-outdoor-squat','machine-outdoor-leg-press','machine-outdoor-chest-press','machine-outdoor-bench-press','machine-outdoor-lat-pulldown','machine-outdoor-row'];
 // Library 2.10 (Астамур, 09.12.2026): section «Единоборства» — rounds are timed sets, 3 × 3:00 with 1:00 rest by default.
-const combatIds=['combat-shadowboxing','combat-heavy-bag','combat-focus-mitts','combat-jump-rope','combat-sparring'],combatEquipment={heavy_bag:'Боксёрский мешок',focus_mitts:'Боксёрские лапы',boxing_gloves:'Боксёрские перчатки',jump_rope:'Скакалка'};
+const combatIds=['combat-shadowboxing','combat-heavy-bag','combat-focus-mitts','combat-jump-rope','combat-sparring','combat-punching-dummy','combat-speed-bag','combat-double-end-bag'],combatEquipment={heavy_bag:'Боксёрский мешок',focus_mitts:'Боксёрские лапы',boxing_gloves:'Боксёрские перчатки',jump_rope:'Скакалка',punching_dummy:'Боксёрский манекен',speed_bag:'Пневмогруша',double_end_bag:'Груша на растяжках'};
 // Update 38.2: the only deliberate change to the original definitions is the optional `handles` list (рукоять) on
 // cable exercises in the shared library. Everything else — ids, order, names, profiles, load basis — stays byte-identical.
 const withoutHandles=list=>list.map(({handles,...e})=>e);
@@ -34,7 +34,7 @@ assert.deepEqual(added.map(e=>e.id),expectedIds,'Only the currently approved add
 assert.equal(hash(added.slice(0,3)),'d484d073dec169e0a4bb726601db54dc2558c42c967cf6f9ee2ddc2571eed7ee','The first three reviewed additions remain exactly unchanged');
 assert.equal(hash(Object.fromEntries(Object.entries(muscles).filter(([id])=>!expectedIds.includes(id)&&!outdoorIds.includes(id)&&!combatIds.includes(id)))),'9ab5d6a29681da18df70eb218e63734f7e3921edc08a24b83c803bee387e29b2','All old muscle-map entries remain unchanged');
 assert.deepEqual(Object.keys(muscles).filter(id=>!old.some(e=>e.id===id)),[...expectedIds,...outdoorIds,...combatIds]);
-assert.deepEqual(combat.map(e=>e.id),combatIds,'Only the five combat exercises follow the outdoor machines');
+assert.deepEqual(combat.map(e=>e.id),combatIds,'Only the eight combat exercises follow the outdoor machines');
 for(const e of combat){
   assert.equal(e.category,'Единоборства');assert.deepEqual(e.groupIds,['combat']);assert.equal(e.scope,'app');assert.equal(e.profile,'duration');assert.equal(e.loadBasis,null);
   assert.ok(e.equipment.every(k=>Object.hasOwn(seed.equipment,k)));assert.ok(muscles[e.id]?.length);assert.ok(e.aliases.length>0);assert.match(e.description,/3 раунда по 3:00 с отдыхом 1:00/);
@@ -122,8 +122,8 @@ run(groups.slice(groups.indexOf('const filterBeforeGroups'),groups.indexOf('cons
 run(config.slice(0,config.indexOf('function recordExerciseRename')));
 run(context.slice(context.indexOf('function exerciseContextInstructions'),context.indexOf('function mountExerciseContext')));
 run(line(app,'function volume('));
-assert.equal(run('SEED.exercises.length'),154);
-assert.equal(run('new Set(SEED.exercises.map(e=>e.id)).size'),154);
+assert.equal(run('SEED.exercises.length'),157);
+assert.equal(run('new Set(SEED.exercises.map(e=>e.id)).size'),157);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-single-arm-row').length"),1);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-chest-supported-row').length"),1);
 assert.equal(run("allExercises().filter(e=>e.id==='dumbbell-incline-chest-supported-reverse-fly').length"),1);
@@ -195,4 +195,4 @@ for(const e of combat){
 assert.equal(run("weightUnit('machine-chest-press')"),'кг');
 assert.equal(JSON.stringify(syntheticState),beforeState,'Catalog reads/rendering leave all user state unchanged');
 assert.equal(storageCalls,0);assert.equal(networkCalls,0);assert.equal(persistCalls,0);
-console.log('Passed: exact original 133 definitions/muscle map and first three reviewed additions; four gym and two swimming additions plus six outdoor machines (library 2.9) and five combat exercises with 3 × 3:00 rounds (library 2.10); 154 unique runtime IDs; no new name/alias collisions; RU/EN search, equipment/muscle/group filters, stable repeated cards/instructions; unknown row support and explicit incline chest support; unknown incline weight basis remains unknown; unchanged recorded weights/volume across JSON roundtrip; zero storage/network/persistence calls.');
+console.log('Passed: exact original 133 definitions/muscle map and first three reviewed additions; four gym and two swimming additions plus six outdoor machines (library 2.9) and eight combat exercises with 3 × 3:00 rounds (library 2.10); 157 unique runtime IDs; no new name/alias collisions; RU/EN search, equipment/muscle/group filters, stable repeated cards/instructions; unknown row support and explicit incline chest support; unknown incline weight basis remains unknown; unchanged recorded weights/volume across JSON roundtrip; zero storage/network/persistence calls.');

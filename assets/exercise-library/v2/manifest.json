@@ -4,30 +4,30 @@
  "generated": "2026-12-09",
  "source": "v1 1.2 + раздел «Уличные тренажёры» (2.9) + раздел «Единоборства» (2.10) + technique.json (техника: «Штанга», «Гантели и гири», «Тренажёры», «Блоки и эластичные ленты», «Без оборудования», «С опорой, перекладиной или петлями», «Мобильность, растяжка и равновесие», «Гимнастика», «Уличные тренажёры», «Единоборства»)",
  "counts": {
-  "exercises": 150,
-  "equipment": 28,
-  "muscleEntries": 150,
+  "exercises": 153,
+  "equipment": 31,
+  "muscleEntries": 153,
   "withHandles": 8,
   "families": 1,
   "familyCards": 1,
-  "technique": 139,
+  "technique": 142,
   "techniqueSources": 36
  },
  "files": [
   {
    "path": "exercises.json",
-   "size": 63628,
-   "sha256": "e167861fbd645cf0f2bc70559ca8932c20e1c9e6bf8f2ee3fbab8b9ff9f45e5a"
+   "size": 68049,
+   "sha256": "eb0c101c5810d1abadc8fef1a9c79b0243666080b456d7fd31cafcb6091a2578"
   },
   {
    "path": "equipment.json",
-   "size": 1237,
-   "sha256": "0e4a9cfd009d53bd9809c9fe8c0c18bb6eb2f42cab920e6610bfd1143809b051"
+   "size": 1392,
+   "sha256": "7d5ec4cea57845555cd2c3129e4ec1df5ec9520abe31bff60e494fe5375b99bd"
   },
   {
    "path": "exercise-muscles.json",
-   "size": 7458,
-   "sha256": "e36a2d1addf194182bf977ba63382921eb2d6a0dd903aa11de751adc6aea8c93"
+   "size": 7672,
+   "sha256": "22bf62e661070d7d229ad2d689af61df325ee8d8f6aaa4a63d95fd10ca94ca31"
   },
   {
    "path": "families.json",
@@ -36,8 +36,8 @@
   },
   {
    "path": "technique.json",
-   "size": 551712,
-   "sha256": "94a92c104374a35d1be65c160a8245abdb222f4b62769582b810afa26e906fb7"
+   "size": 562807,
+   "sha256": "29b9ff112797b6dc6d3cac2fdd256d5b6ed3689c2ef3b196892dfe2ee8e94107"
   }
  ],
  "rules": "ids are stable and never removed or renamed; technique items are keyed by exercise id; every technique point carries a tag (Н/М/З/Т) and source keys"
