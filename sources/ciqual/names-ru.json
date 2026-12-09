@@ -46,6 +46,16 @@
     ]
   },
   {
+    "code": "6003",
+    "en": "Beef, chuck steak, raw",
+    "fr": "Boeuf, basse-côte crue",
+    "ru": "Говядина, передняя часть толстого края, сырая",
+    "aliases": [
+      "boeuf, basse-cote crue",
+      "сырой"
+    ]
+  },
+  {
     "code": "6100",
     "en": "Beef, rib steak, lean, grilled/pan-fried",
     "fr": "Boeuf, entrecôte, partie maigre grillée/poêlée",
@@ -64,6 +74,16 @@
     ]
   },
   {
+    "code": "6102",
+    "en": "Beef, round, raw",
+    "fr": "Boeuf, gîte à la noix cru",
+    "ru": "Говядина, наружная часть тазобедренного отруба, сырая",
+    "aliases": [
+      "boeuf, gite a la noix cru",
+      "сырой"
+    ]
+  },
+  {
     "code": "6103",
     "en": "Beef, rib steak, raw",
     "fr": "Boeuf, entrecôte crue",
@@ -73,12 +93,32 @@
     ]
   },
   {
+    "code": "6104",
+    "en": "Beef, round, cooked",
+    "fr": "Boeuf, gîte à la noix cuit",
+    "ru": "Говядина, наружная часть тазобедренного отруба, приготовленная",
+    "aliases": [
+      "boeuf, gite a la noix cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "6105",
     "en": "Beef, sirloin steak, roasted/baked",
     "fr": "Boeuf, faux-filet rôti/cuit au four",
     "ru": "Говядина, тонкий край, запечённый в духовке",
     "aliases": [
       "boeuf, faux-filet roti/cuit au four"
+    ]
+  },
+  {
+    "code": "6106",
+    "en": "Beef, eye of round, raw",
+    "fr": "Boeuf, rond de gîte cru",
+    "ru": "Говядина, глазной мускул тазобедренного отруба, сырой",
+    "aliases": [
+      "boeuf, rond de gite cru"
     ]
   },
   {
@@ -192,6 +232,34 @@
     ]
   },
   {
+    "code": "6160",
+    "en": "Beef, topside, raw",
+    "fr": "Boeuf, tende de tranche crue",
+    "ru": "Говядина, внутренняя часть тазобедренного отруба, сырая",
+    "aliases": [
+      "boeuf, tende de tranche crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6161",
+    "en": "Beef, topside, grilled/pan-fried",
+    "fr": "Boeuf, tende de tranche grillée/poêlée",
+    "ru": "Говядина, внутренняя часть тазобедренного отруба, на гриле или сковороде",
+    "aliases": [
+      "boeuf, tende de tranche grillee/poelee"
+    ]
+  },
+  {
+    "code": "6162",
+    "en": "Beef, topside, roasted/baked",
+    "fr": "Boeuf, tende de tranche rôtie/cuite au four",
+    "ru": "Говядина, внутренняя часть тазобедренного отруба, запечённая в духовке",
+    "aliases": [
+      "boeuf, tende de tranche rotie/cuite au four"
+    ]
+  },
+  {
     "code": "6200",
     "en": "Beef, steak or beef steak, grilled/pan-fried",
     "fr": "Boeuf, steak ou bifteck grillé/poêlé",
@@ -207,6 +275,16 @@
     "ru": "Говядина, стейк, сырой",
     "aliases": [
       "boeuf, steak ou bifteck cru"
+    ]
+  },
+  {
+    "code": "6202",
+    "en": "Beef, bolar-blade, raw",
+    "fr": "Boeuf, boule de macreuse crue",
+    "ru": "Говядина, плечевая часть лопаточного отруба, сырая",
+    "aliases": [
+      "boeuf, boule de macreuse crue",
+      "сырой"
     ]
   },
   {
@@ -247,12 +325,48 @@
     ]
   },
   {
+    "code": "6208",
+    "en": "Beef, bolar-blade, grilled/pan-fried",
+    "fr": "Boeuf, boule de macreuse grillée/poêlée",
+    "ru": "Говядина, плечевая часть лопаточного отруба, на гриле или сковороде",
+    "aliases": [
+      "boeuf, boule de macreuse grillee/poelee"
+    ]
+  },
+  {
     "code": "6210",
     "en": "Beef, roast beef, roasted/baked",
     "fr": "Boeuf, rosbif rôti/cuit au four",
     "ru": "Говядина, ростбиф, запечённый в духовке",
     "aliases": [
       "boeuf, rosbif roti/cuit au four"
+    ]
+  },
+  {
+    "code": "6211",
+    "en": "Beef, flank steak, grilled/pan-fried",
+    "fr": "Boeuf, bavette d'aloyau grillée/poêlée",
+    "ru": "Говядина, стейк из пашины, на гриле или сковороде",
+    "aliases": [
+      "boeuf, bavette d'aloyau grillee/poelee"
+    ]
+  },
+  {
+    "code": "6212",
+    "en": "Beef, flank steak, raw",
+    "fr": "Boeuf, bavette d'aloyau crue",
+    "ru": "Говядина, стейк из пашины, сырой",
+    "aliases": [
+      "boeuf, bavette d'aloyau crue"
+    ]
+  },
+  {
+    "code": "6214",
+    "en": "Beef, bolar-blade, roasted/baked",
+    "fr": "Boeuf, boule de macreuse rôtie/cuite au four",
+    "ru": "Говядина, плечевая часть лопаточного отруба, запечённая в духовке",
+    "aliases": [
+      "boeuf, boule de macreuse rotie/cuite au four"
     ]
   },
   {
@@ -382,6 +496,27 @@
     ]
   },
   {
+    "code": "6270",
+    "en": "Beef, chuck, raw",
+    "fr": "Boeuf, paleron cru",
+    "ru": "Говядина, подостная мышца лопатки, сырая",
+    "aliases": [
+      "boeuf, paleron cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6271",
+    "en": "Beef, chuck, braised or boiled",
+    "fr": "Boeuf, paleron, braisé ou bouilli/cuit à l'eau",
+    "ru": "Говядина, подостная мышца лопатки, тушёная или отварная",
+    "aliases": [
+      "boeuf, paleron, braise ou bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
     "code": "6310",
     "en": "Beef, oxtail, boiled/cooked in water",
     "fr": "Boeuf, queue bouillie/cuite à l'eau",
@@ -454,6 +589,34 @@
     "ru": "Телятина, эскалоп, сырой",
     "aliases": [
       "veau, escalope crue"
+    ]
+  },
+  {
+    "code": "6522",
+    "en": "Veal, tenderloin, raw",
+    "fr": "Veau, noix,crue",
+    "ru": "Телятина, внутренняя часть окорока, сырая",
+    "aliases": [
+      "veau, noix,crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6523",
+    "en": "Veal, tenderloin, grilled/pan-fried",
+    "fr": "Veau, noix grillée/poêlée",
+    "ru": "Телятина, внутренняя часть окорока, на гриле или сковороде",
+    "aliases": [
+      "veau, noix grillee/poelee"
+    ]
+  },
+  {
+    "code": "6524",
+    "en": "Veal, tenderloin, roasted/baked",
+    "fr": "Veau, noix rôtie/cuite au four",
+    "ru": "Телятина, внутренняя часть окорока, запечённая в духовке",
+    "aliases": [
+      "veau, noix rotie/cuite au four"
     ]
   },
   {
@@ -655,6 +818,16 @@
     ]
   },
   {
+    "code": "6903",
+    "en": "Horse, topside, raw",
+    "fr": "Cheval, tende de tranche crue",
+    "ru": "Конина, внутренняя часть тазобедренного отруба, сырая",
+    "aliases": [
+      "cheval, tende de tranche crue",
+      "сырой"
+    ]
+  },
+  {
     "code": "6904",
     "en": "Horse, sirloin steak, raw",
     "fr": "Cheval, faux-filet cru",
@@ -670,6 +843,15 @@
     "ru": "Конина, антрекот, сырой",
     "aliases": [
       "cheval, entrecote crue"
+    ]
+  },
+  {
+    "code": "6906",
+    "en": "Horse, topside, grilled/pan-fried",
+    "fr": "Cheval, tende de tranche grillée/poêlée",
+    "ru": "Конина, внутренняя часть тазобедренного отруба, на гриле или сковороде",
+    "aliases": [
+      "cheval, tende de tranche grillee/poelee"
     ]
   },
   {
@@ -697,6 +879,15 @@
     "ru": "Конина, тонкий край, запечённый в духовке",
     "aliases": [
       "cheval, faux-filet roti/cuit au four"
+    ]
+  },
+  {
+    "code": "6910",
+    "en": "Horse, topside, roasted/baked",
+    "fr": "Cheval, tende de tranche rôtie/cuite au four",
+    "ru": "Конина, внутренняя часть тазобедренного отруба, запечённая в духовке",
+    "aliases": [
+      "cheval, tende de tranche rotie/cuite au four"
     ]
   },
   {
@@ -6382,6 +6573,24 @@
     ]
   },
   {
+    "code": "21509",
+    "en": "Lamb, chop fillet, grilled/pan-fried",
+    "fr": "Agneau, côte filet grillée/poêlée",
+    "ru": "Ягнятина, котлета на кости из поясничной части, на гриле или сковороде",
+    "aliases": [
+      "agneau, cote filet grillee/poelee"
+    ]
+  },
+  {
+    "code": "21512",
+    "en": "Lamb, rib chop, grilled/pan-fried",
+    "fr": "Agneau, côte première grillée/poêlée",
+    "ru": "Ягнятина, котлета из корейки на длинном ребре, на гриле или сковороде",
+    "aliases": [
+      "agneau, cote premiere grillee/poelee"
+    ]
+  },
+  {
     "code": "21513",
     "en": "Lamb, saddle, lean, roasted/baked",
     "fr": "Agneau, selle, partie maigre rôtie/cuite au four",
@@ -6407,6 +6616,26 @@
     "ru": "Ягнятина, седло, сырое",
     "aliases": [
       "agneau, selle crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21516",
+    "en": "Lamb, chop fillet, raw",
+    "fr": "Agneau, côte filet crue",
+    "ru": "Ягнятина, котлета на кости из поясничной части, сырая",
+    "aliases": [
+      "agneau, cote filet crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21517",
+    "en": "Lamb, rib chop, raw",
+    "fr": "Agneau, côte première crue",
+    "ru": "Ягнятина, котлета из корейки на длинном ребре, сырая",
+    "aliases": [
+      "agneau, cote premiere crue",
       "сырой"
     ]
   },
@@ -6473,6 +6702,16 @@
     "ru": "Ягнятина, рёберный отруб или котлета на кости, на гриле или сковороде (усреднённые данные)",
     "aliases": [
       "agneau, cote ou cotelette, grillee/poelee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "21525",
+    "en": "Lamb, spare rib, raw",
+    "fr": "Agneau, côte découverte crue",
+    "ru": "Ягнятина, котлета на ребре из передней части корейки, сырая",
+    "aliases": [
+      "agneau, cote decouverte crue",
+      "сырой"
     ]
   },
   {
@@ -6769,6 +7008,16 @@
     ]
   },
   {
+    "code": "28009",
+    "en": "Pork shoulder, raw",
+    "fr": "Porc, palette crue",
+    "ru": "Свинина, верхняя часть лопаточного отруба, сырая",
+    "aliases": [
+      "porc, palette crue",
+      "сырой"
+    ]
+  },
+  {
     "code": "28010",
     "en": "Pork, shoulder, cooked",
     "fr": "Porc, épaule cuite",
@@ -6833,6 +7082,17 @@
     "ru": "Свинина, корейка на кости, приготовленная",
     "aliases": [
       "porc, carre cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28202",
+    "en": "Pork, tenderloin roast, cooked",
+    "fr": "Porc, filet maigre, en rôti, cuit",
+    "ru": "Свинина, постное филе для жаркого, приготовленное",
+    "aliases": [
+      "porc, filet maigre, en roti, cuit",
       "приготовленный",
       "варёный"
     ]
@@ -6943,6 +7203,103 @@
     "aliases": [
       "porc, escalope de jambon cuite",
       "варёный"
+    ]
+  },
+  {
+    "code": "28470",
+    "en": "Pork, back fat, rind less, raw",
+    "fr": "Porc, bardière découennée crue",
+    "ru": "Свинина, спинной шпик без шкуры, сырой",
+    "aliases": [
+      "porc, bardiere decouennee crue"
+    ]
+  },
+  {
+    "code": "28471",
+    "en": "Pork, jowl, rind less, raw",
+    "fr": "Porc, gorge découennée crue",
+    "ru": "Свинина, подгрудок без шкуры, сырой",
+    "aliases": [
+      "porc, gorge decouennee crue"
+    ]
+  },
+  {
+    "code": "28472",
+    "en": "Pork, shoulder lower half, without rind, fat and bone, raw",
+    "fr": "Porc, hachage sans jarret, sans bateau, découenné, dégraissé, désossé, cru",
+    "ru": "Свинина для измельчения, без рульки и мышечной группы «бато», без шкуры, жира и костей, сырая",
+    "aliases": [
+      "porc, hachage sans jarret, sans bateau, decouenne, degraisse, desosse, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28473",
+    "en": "Pork, way leg, without rind, fat and bone, raw",
+    "fr": "Porc, jambon sans jarret, sans bateau, découenné, dégraissé, désossé, cru",
+    "ru": "Свинина, окорок без рульки и мышечной группы «бато», без шкуры, жира и костей, сырой",
+    "aliases": [
+      "porc, jambon sans jarret, sans bateau, decouenne, degraisse, desosse, cru"
+    ]
+  },
+  {
+    "code": "28474",
+    "en": "Pork, knuckle oh ham, without rind, fat and bone, raw",
+    "fr": "Porc, jambonneau arrière, découenné, dégraisssé, désossé, cru",
+    "ru": "Свинина, задняя рулька без шкуры, жира и костей, сырая",
+    "aliases": [
+      "porc, jambonneau arriere, decouenne, degraissse, desosse, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28475",
+    "en": "Pork, 90/10 trimming, raw",
+    "fr": "Porc, maigre 90/10 cru",
+    "ru": "Свинина, мясная обрезь с соотношением мяса и жира 90/10, сырая",
+    "aliases": [
+      "porc, maigre 90/10 cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28476",
+    "en": "Pork, 80/20 trimming, raw",
+    "fr": "Porc, maigre 80/20 cru",
+    "ru": "Свинина, мясная обрезь с соотношением мяса и жира 80/20, сырая",
+    "aliases": [
+      "porc, maigre 80/20 cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28477",
+    "en": "Pork, shoulder upper half, without rind, fat and bone, raw",
+    "fr": "Porc, palette, découennée, dégraissée, désossée, crue",
+    "ru": "Свинина, верхняя часть лопаточного отруба без шкуры, жира и костей, сырая",
+    "aliases": [
+      "porc, palette, decouennee, degraissee, desossee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28479",
+    "en": "Pork, belly, flank removed, raw",
+    "fr": "Porc, poitrine cutter, sans mouille, crue",
+    "ru": "Свинина, грудинка для куттерования без пашины, сырая",
+    "aliases": [
+      "porc, poitrine cutter, sans mouille, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28480",
+    "en": "Pork, eye of shortloin, raw",
+    "fr": "Porc, rôti filet avec chaînette, cru",
+    "ru": "Свинина, филе для жаркого с боковой мышцей, сырое",
+    "aliases": [
+      "porc, roti filet avec chainette, cru",
+      "сырой"
     ]
   },
   {
@@ -8024,6 +8381,46 @@
     "ru": "Язык ягнёнка, сырой",
     "aliases": [
       "langue, agneau, crue"
+    ]
+  },
+  {
+    "code": "40302",
+    "en": "Sweetbread, lamb, raw",
+    "fr": "Ris, agneau, cru",
+    "ru": "Зобная железа ягнёнка, сырая",
+    "aliases": [
+      "ris, agneau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40303",
+    "en": "Sweetbread, lamb, cooked",
+    "fr": "Ris, agneau, cuit",
+    "ru": "Зобная железа ягнёнка, приготовленная",
+    "aliases": [
+      "ris, agneau, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40304",
+    "en": "Sweetbread, calf, raw",
+    "fr": "Ris, veau, cru",
+    "ru": "Зобная железа телёнка, сырая",
+    "aliases": [
+      "ris, veau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40305",
+    "en": "Sweetbread, calf, braised or grilled/pan-fried",
+    "fr": "Ris, veau, braisé ou grillé/poêlé",
+    "ru": "Зобная железа телёнка, тушёная либо обжаренная на гриле или сковороде",
+    "aliases": [
+      "ris, veau, braise ou grille/poele"
     ]
   },
   {
