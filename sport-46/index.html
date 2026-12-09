@@ -2533,6 +2533,10 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 #rest-pill-root .floating-rest-pill.floating-set-pill.is-mini,#free-timer-root .floating-rest-pill.floating-set-pill.is-mini,.floating-rest-pill.floating-set-pill.tp-ghost.is-mini{
  background-image:radial-gradient(circle at var(--mini-r) 50%,transparent calc(var(--mini-r) - 2px),rgba(255,255,255,.55) calc(var(--mini-r) - 1.5px),rgba(255,255,255,.55) calc(var(--mini-r) - .5px),transparent var(--mini-r)),linear-gradient(180deg,rgba(130,110,240,.86),rgba(95,80,210,.86))!important}
 .floating-rest-pill.is-mini .wf-ring-box{translate:-1px 0}
+/* Лист «Расписание»: значок тренировки слева от названия, как в листе программы. Астамур 09.12.2026 */
+.sheet-top.schedule-sheet-top{display:flex;align-items:center;gap:var(--happy-space-12)}
+.sheet-top.schedule-sheet-top>h2{flex:1;min-width:0}
+.sheet>.sheet-top.schedule-sheet-top+#schedule-form>.sheet-info:first-child{margin-top:-13px}
 /* Sport 44.5 · «Настроить тему»: раскрытие карточки и две ленты (геометрия и стеклянные состояния — макет Михалыча, версия 6). */
 .hs-group .appearance-trigger{width:100%}
 .happy-settings [data-happy-appearance-slot]:empty {
@@ -10694,14 +10698,21 @@ customExercise=function(id){
 // Расписание из списка тренировок или из листа занятия («Изменить всю серию»). Из занятия — без «← К занятию»:
 // назад к занятию ведёт ручка листа, смахивание (Астамур 08.12.2026).
 const openScheduleBeforeNest=openScheduleSheet;
-openScheduleSheet=function(id){
+// Значок тренировки слева от названия, как в листе программы (Астамур 09.12.2026).
+function scheduleSheetIcon(id){
+  const top=$('#modal-root #schedule-form')?.closest('.sheet')?.querySelector('.sheet-top');const t=templates().find(t=>t.id===id);
+  if(!top||!t||top.querySelector('.wf-detail-icon')||typeof wfDetailIcon!=='function')return;
+  top.classList.add('schedule-sheet-top');top.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(t)}</span>`);
+}
+openScheduleSheet=function(id){const r=openScheduleNested(id);scheduleSheetIcon(id);return r;};
+function openScheduleNested(id){
   const from=$('#modal-root .sheet');
   // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки»; закрыл или
   // сохранил — снова главный экран. С 08.12.2026 название тренировки — заголовок листа, «Расписание» мелко под ним, везде.
   if(from?.querySelector('.section-list [data-action="plan-template"]'))return openScheduleBeforeNest(id);
   if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','',()=>openScheduleBeforeNest(id));
   return openScheduleBeforeNest(id);
-};
+}
 // Группа из списка групп в Настройках. «Сохранить» и «Удалить» возвращают в обновлённый список.
 const editGroupBeforeNest=editGroup;
 editGroup=function(id){

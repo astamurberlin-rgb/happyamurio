@@ -96,14 +96,21 @@ customExercise=function(id){
 // Расписание из списка тренировок или из листа занятия («Изменить всю серию»). Из занятия — без «← К занятию»:
 // назад к занятию ведёт ручка листа, смахивание (Астамур 08.12.2026).
 const openScheduleBeforeNest=openScheduleSheet;
-openScheduleSheet=function(id){
+// Значок тренировки слева от названия, как в листе программы (Астамур 09.12.2026).
+function scheduleSheetIcon(id){
+  const top=$('#modal-root #schedule-form')?.closest('.sheet')?.querySelector('.sheet-top');const t=templates().find(t=>t.id===id);
+  if(!top||!t||top.querySelector('.wf-detail-icon')||typeof wfDetailIcon!=='function')return;
+  top.classList.add('schedule-sheet-top');top.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(t)}</span>`);
+}
+openScheduleSheet=function(id){const r=openScheduleNested(id);scheduleSheetIcon(id);return r;};
+function openScheduleNested(id){
   const from=$('#modal-root .sheet');
   // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки»; закрыл или
   // сохранил — снова главный экран. С 08.12.2026 название тренировки — заголовок листа, «Расписание» мелко под ним, везде.
   if(from?.querySelector('.section-list [data-action="plan-template"]'))return openScheduleBeforeNest(id);
   if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','',()=>openScheduleBeforeNest(id));
   return openScheduleBeforeNest(id);
-};
+}
 // Группа из списка групп в Настройках. «Сохранить» и «Удалить» возвращают в обновлённый список.
 const editGroupBeforeNest=editGroup;
 editGroup=function(id){
