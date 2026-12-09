@@ -437,6 +437,11 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 #schedule-form .schedule-weekdays>legend{font-weight:600;padding:0;margin-bottom:7px}
 #schedule-form .schedule-when>.plan-date-label{display:block;margin-bottom:7px}
 #schedule-form .plan-note{line-height:normal}
+/* «Расписание» под названием — как подписи разделов: жирная, 7 до переключателя. Астамур 09.12.2026 */
+#schedule-form>.sheet-info{font-weight:600;line-height:normal}
+#schedule-form>.sheet-info+.plan-fields{padding-top:7px}
+/* «Напоминание · Длительность» — в рамке, как поле даты: та же линия, фон и скругление. Астамур 09.12.2026 */
+#schedule-form .plan-wheels{border:1px solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg)}
 /* Астамур 26.11.2026 (как «Напоминания» iPhone): строки «Напоминание» и «Длительность» в стеклянной карточке,
    значение справа; нажал — барабан раскрывается под строкой на всю ширину. */
 .plan-wheels{margin:var(--happy-space-12) 0 0;border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);overflow:hidden}
