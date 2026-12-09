@@ -10102,16 +10102,18 @@ addPlanRest=function(draft){const s=draft.sets.at(-1);if(!s||s.done||setRestSeco
    раза. Значений никогда не было — тусклые нули по ширине колонки («0000» м, «000» кг, «00» повт., «00:00»), без «—».
    Работает в тренировке, в таймере и в «Настроить». */
 const SET_ZERO={distance:'0000',weight:'000',reps:'00',seconds:'00:00'};
+// Ступени уличного тренажёра — двузначные: пустое поле «00», а не «000» (Астамур 09.12.2026).
+function setZero(key,id){return key==='weight'&&id&&typeof isStepLoad==='function'&&isStepLoad(id)?'00':SET_ZERO[key];}
 function setValueRef(i,sets){
- if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key};}
+ if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key,id:state.active?.exercises[ei]?.id};}
  if(i.dataset.setTime){const [ei,si]=i.dataset.setTime.split(',');return {s:state.active?.exercises[ei]?.sets[si],key:'seconds'};}
- if(i.dataset.planValue)return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue};
+ if(i.dataset.planValue){const plan=i.closest('[data-set-plan]');return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue,id:plan&&typeof setPlanDrafts!=='undefined'?setPlanDrafts.get(plan.dataset.setPlan)?.id:null};}
  return null;
 }
 function setValuesLook(root,sets){
  root.querySelectorAll('input[data-set],input[data-set-time],input[data-plan-value]').forEach(i=>{
   const r=setValueRef(i,sets);if(!r)return;
-  if(SET_ZERO[r.key])i.setAttribute('placeholder',SET_ZERO[r.key]);
+  if(SET_ZERO[r.key])i.setAttribute('placeholder',setZero(r.key,r.id));
   if(r.key==='seconds'&&!i.readOnly&&!i.hasAttribute('readonly')&&/^0?0:00$/.test(String(i.getAttribute('value')||'').trim()))i.setAttribute('value','');
   const prev=!!r.s&&!r.s.done&&(r.s.prevKeys||[]).includes(r.key);
   i.classList.toggle('set-prev',prev);
@@ -11427,7 +11429,7 @@ for(const type of ['click','change','input','pointerup'])window.addEventListener
 function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?sportDurationValue(n):fmt(n)):'';}
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
- const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
+ const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
  // Птичка у каждого выполненного подхода — как в тренировке (Астамур 29.11.2026: «птички пусть везде будут»).
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  if(metrics.length<2)return `<div class="rd-row rd-one"><span class="rd-name">${name}</span>${metrics.map(k=>val(k,true)).join('')}${tick}</div>`;
@@ -11781,7 +11783,7 @@ readExerciseSet=function(e,s,index){
  if(metrics.length!==2)return readExerciseSetBeforeU1(e,s,index);
  const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
- const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  return `<div class="rd-row rd-inline rd-u1"><span class="rd-name">${name}</span><span class="rd-vals-u1">${val(metrics[0])}<small class="rd-x">×</small>${val(metrics[1])}</span>${tick}</div>`;
 };
@@ -11872,7 +11874,7 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,ev=
  const metrics=setLineMetrics(exerciseMetrics(e));if(metrics.length<3||metrics.length>4)return readBeforeU3(e,s,index);
  const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
- const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||SET_ZERO[k]||'—'}<small>${esc(unit(k))}</small></span>`;};
+ const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
  const parts=metrics.map((k,i)=>(i&&metrics[i-1]==='weight'&&k==='reps'?'<small class="rd-x">×</small>':'')+val(k)).join('');
  return `<div class="rd-row rd-two rd-u3"><span class="rd-name">${name}</span>${tick}<span class="rd-vals-u1 rd-vals-u3">${parts}</span></div>`;};}

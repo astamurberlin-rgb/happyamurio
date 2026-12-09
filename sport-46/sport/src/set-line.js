@@ -292,16 +292,18 @@ addPlanRest=function(draft){const s=draft.sets.at(-1);if(!s||s.done||setRestSeco
    раза. Значений никогда не было — тусклые нули по ширине колонки («0000» м, «000» кг, «00» повт., «00:00»), без «—».
    Работает в тренировке, в таймере и в «Настроить». */
 const SET_ZERO={distance:'0000',weight:'000',reps:'00',seconds:'00:00'};
+// Ступени уличного тренажёра — двузначные: пустое поле «00», а не «000» (Астамур 09.12.2026).
+function setZero(key,id){return key==='weight'&&id&&typeof isStepLoad==='function'&&isStepLoad(id)?'00':SET_ZERO[key];}
 function setValueRef(i,sets){
- if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key};}
+ if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key,id:state.active?.exercises[ei]?.id};}
  if(i.dataset.setTime){const [ei,si]=i.dataset.setTime.split(',');return {s:state.active?.exercises[ei]?.sets[si],key:'seconds'};}
- if(i.dataset.planValue)return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue};
+ if(i.dataset.planValue){const plan=i.closest('[data-set-plan]');return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue,id:plan&&typeof setPlanDrafts!=='undefined'?setPlanDrafts.get(plan.dataset.setPlan)?.id:null};}
  return null;
 }
 function setValuesLook(root,sets){
  root.querySelectorAll('input[data-set],input[data-set-time],input[data-plan-value]').forEach(i=>{
   const r=setValueRef(i,sets);if(!r)return;
-  if(SET_ZERO[r.key])i.setAttribute('placeholder',SET_ZERO[r.key]);
+  if(SET_ZERO[r.key])i.setAttribute('placeholder',setZero(r.key,r.id));
   if(r.key==='seconds'&&!i.readOnly&&!i.hasAttribute('readonly')&&/^0?0:00$/.test(String(i.getAttribute('value')||'').trim()))i.setAttribute('value','');
   const prev=!!r.s&&!r.s.done&&(r.s.prevKeys||[]).includes(r.key);
   i.classList.toggle('set-prev',prev);
