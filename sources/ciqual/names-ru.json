@@ -2541,6 +2541,233 @@
     ]
   },
   {
+    "code": "19000",
+    "en": "Milk, bulk",
+    "fr": "Lait de grand mélange, en vrac",
+    "ru": "Молоко коровье сборное, наливом",
+    "aliases": [
+      "lait de grand melange, en vrac"
+    ]
+  },
+  {
+    "code": "19010",
+    "en": "Milk, whole, raw",
+    "fr": "Lait entier, cru",
+    "ru": "Молоко коровье цельное, сырое",
+    "aliases": [
+      "lait entier, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "19016",
+    "en": "Milk, whole (average)",
+    "fr": "Lait entier (aliment moyen)",
+    "ru": "Молоко коровье цельное (усреднённые данные)",
+    "aliases": [
+      "lait entier (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19021",
+    "en": "Milk powder, whole",
+    "fr": "Lait en poudre, entier",
+    "ru": "Молоко коровье сухое цельное",
+    "aliases": [
+      "lait en poudre, entier"
+    ]
+  },
+  {
+    "code": "19023",
+    "en": "Milk, whole, UHT",
+    "fr": "Lait entier, UHT",
+    "ru": "Молоко коровье цельное, ультрапастеризованное",
+    "aliases": [
+      "lait entier, uht"
+    ]
+  },
+  {
+    "code": "19024",
+    "en": "Milk, whole, pasteurised",
+    "fr": "Lait entier, pasteurisé",
+    "ru": "Молоко коровье цельное, пастеризованное",
+    "aliases": [
+      "lait entier, pasteurise"
+    ]
+  },
+  {
+    "code": "19026",
+    "en": "Condensed milk, no added sugars, whole",
+    "fr": "Lait concentré sans sucres ajoutés, entier",
+    "ru": "Молоко коровье концентрированное без добавления сахара, цельное",
+    "aliases": [
+      "lait concentre sans sucres ajoutes, entier"
+    ]
+  },
+  {
+    "code": "19027",
+    "en": "Condensed milk, with sugar(s), whole",
+    "fr": "Lait concentré sucré, entier",
+    "ru": "Молоко коровье сгущённое с сахаром, цельное",
+    "aliases": [
+      "lait concentre sucre, entier"
+    ]
+  },
+  {
+    "code": "19033",
+    "en": "Milk, semi-skimmed (average)",
+    "fr": "Lait demi-écrémé (aliment moyen)",
+    "ru": "Молоко коровье частично обезжиренное (усреднённые данные)",
+    "aliases": [
+      "lait demi-ecreme (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19037",
+    "en": "Milk,  semi-skimmed, UHT, fortified with vitamin D",
+    "fr": "Lait demi-écrémé, UHT, enrichi en vitamine D",
+    "ru": "Молоко коровье частично обезжиренное, ультрапастеризованное, обогащённое витамином D",
+    "aliases": [
+      "lait demi-ecreme, uht, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19038",
+    "en": "Milk, 1,2% fat, UHT, fortified with vitamins",
+    "fr": "Lait à 1,2% MG, UHT, enrichi en vitamines",
+    "ru": "Молоко коровье жирностью 1,2 %, ультрапастеризованное, обогащённое витаминами",
+    "aliases": [
+      "lait a 1,2% mg, uht, enrichi en vitamines"
+    ]
+  },
+  {
+    "code": "19039",
+    "en": "Milk, fat content unknown, UHT (average)",
+    "fr": "Lait, sans précision sur la teneur en matière grasse, UHT (aliment moyen)",
+    "ru": "Молоко коровье без уточнения жирности, ультрапастеризованное (усреднённые данные)",
+    "aliases": [
+      "lait, sans precision sur la teneur en matiere grasse, uht (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19041",
+    "en": "Milk, semi-skimmed, UHT",
+    "fr": "Lait demi-écrémé, UHT",
+    "ru": "Молоко коровье частично обезжиренное, ультрапастеризованное",
+    "aliases": [
+      "lait demi-ecreme, uht"
+    ]
+  },
+  {
+    "code": "19042",
+    "en": "Milk, semi-skimmed, pasteurised",
+    "fr": "Lait demi-écrémé, pasteurisé",
+    "ru": "Молоко коровье частично обезжиренное, пастеризованное",
+    "aliases": [
+      "lait demi-ecreme, pasteurise"
+    ]
+  },
+  {
+    "code": "19044",
+    "en": "Milk powder, semi-skimmed",
+    "fr": "Lait en poudre, demi-écrémé",
+    "ru": "Молоко коровье сухое частично обезжиренное",
+    "aliases": [
+      "lait en poudre, demi-ecreme"
+    ]
+  },
+  {
+    "code": "19050",
+    "en": "Milk, skimmed, UHT",
+    "fr": "Lait écrémé, UHT",
+    "ru": "Молоко коровье обезжиренное, ультрапастеризованное",
+    "aliases": [
+      "lait ecreme, uht"
+    ]
+  },
+  {
+    "code": "19051",
+    "en": "Milk, skimmed, pasteurised",
+    "fr": "Lait écrémé, pasteurisé",
+    "ru": "Молоко коровье обезжиренное, пастеризованное",
+    "aliases": [
+      "lait ecreme, pasteurise"
+    ]
+  },
+  {
+    "code": "19054",
+    "en": "Milk powder, skimmed",
+    "fr": "Lait en poudre, écrémé",
+    "ru": "Молоко коровье сухое обезжиренное",
+    "aliases": [
+      "lait en poudre, ecreme"
+    ]
+  },
+  {
+    "code": "19060",
+    "en": "Milk, semi-skimmed, UHT, reduced lactose",
+    "fr": "Lait demi-écrémé (ou à teneur en matière grasse légèrement inférieure), UHT,  à teneur réduite en lactose",
+    "ru": "Молоко коровье частично обезжиренное или чуть меньшей жирности, ультрапастеризованное, с пониженным содержанием лактозы",
+    "aliases": [
+      "lait demi-ecreme (ou a teneur en matiere grasse legerement inferieure), uht,  a teneur reduite en lactose"
+    ]
+  },
+  {
+    "code": "19200",
+    "en": "Goat milk, whole, UHT",
+    "fr": "Lait de chèvre, entier, UHT",
+    "ru": "Молоко козье цельное, ультрапастеризованное",
+    "aliases": [
+      "lait de chevre, entier, uht"
+    ]
+  },
+  {
+    "code": "19201",
+    "en": "Goat milk, half skimmed, UHT",
+    "fr": "Lait de chèvre, demi-écrémé, UHT",
+    "ru": "Молоко козье частично обезжиренное, ультрапастеризованное",
+    "aliases": [
+      "lait de chevre, demi-ecreme, uht"
+    ]
+  },
+  {
+    "code": "19202",
+    "en": "Goat milk, whole, raw",
+    "fr": "Lait de chèvre, entier, cru",
+    "ru": "Молоко козье цельное, сырое",
+    "aliases": [
+      "lait de chevre, entier, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "19225",
+    "en": "Mare's milk, whole",
+    "fr": "Lait de jument, entier",
+    "ru": "Молоко кобылье цельное",
+    "aliases": [
+      "lait de jument, entier"
+    ]
+  },
+  {
+    "code": "19250",
+    "en": "Sheep milk, whole",
+    "fr": "Lait de brebis, entier",
+    "ru": "Молоко овечье цельное",
+    "aliases": [
+      "lait de brebis, entier"
+    ]
+  },
+  {
+    "code": "19270",
+    "en": "Buffalo milk, whole",
+    "fr": "Lait de bufflesse, entier",
+    "ru": "Молоко буйволиное цельное",
+    "aliases": [
+      "lait de bufflesse, entier"
+    ]
+  },
+  {
     "code": "19999",
     "en": "Sweet pepper, green , yellow or red, cooked (average)",
     "fr": "Poivron, vert, jaune ou rouge, cuit (aliment moyen)",
