@@ -1221,3 +1221,8 @@ window.addEventListener('click',ev=>{
  m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=Math.round(r.bottom+4)+'px';
  b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});
 },true);
+
+/* 33. Фон меню ⋯ — «срез фона» (Астамур 09.12.2026, выбор 1 из трёх): тот же градиент листа, но размером с экран;
+ *     меню показывает тот кусок, что под ним, а не сжимает весь перелив в свою высоту. */
+function wfMenuSlice(m){const r=m.getBoundingClientRect();m.style.setProperty('--wf-menu-x',(-r.left)+'px');m.style.setProperty('--wf-menu-y',(-r.top)+'px');}
+new MutationObserver(list=>{for(const rec of list)for(const n of rec.addedNodes)if(n.nodeType===1&&n.matches?.('.wf-ex-menu'))requestAnimationFrame(()=>wfMenuSlice(n));}).observe(document.body,{childList:true});
