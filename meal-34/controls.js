@@ -42,6 +42,15 @@ function openPeriod(){draft=root.MealReport.copyRange(root.jrRange());edge='a';m
  box.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;if(b.dataset.edge){edge=b.dataset.edge;calendar()}if(b.dataset.day){var picked=root.MealReport.pickDate(draft,b.dataset.day,edge);draft={a:picked.a,b:picked.b};edge=picked.edge;calendar()}if(b.dataset.month){var d=new Date(month+'-15T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+Number(b.dataset.month));month=d.toISOString().slice(0,7);calendar()}});
  box.addEventListener('change',function(ev){if(ev.target.id!=='mcYear'&&ev.target.id!=='mcMonth')return;var y=Math.max(1900,Math.min(+root.todayISO().slice(0,4),Number(e('mcYear').value)||+month.slice(0,4))),m=String(e('mcMonth').value).padStart(2,'0');month=(String(y)+'-'+m);if(month>root.todayISO().slice(0,7))month=root.todayISO().slice(0,7);calendar()});
 }
+var USDA_TECH_NAMES={
+ 'prop:usda:1005':'Углеводы по разности (с клетчаткой)',
+ 'prop:usda:1007':'Зола',
+ 'prop:usda:1062':'Энергия в килоджоулях',
+ 'prop:usda:1104':'Витамин А в международных единицах',
+ 'prop:usda:1110':'Витамин Д в международных единицах',
+ 'prop:usda:1242':'Витамин Е, добавленный',
+ 'prop:usda:1246':'Витамин В12, добавленный'
+};
 /* Meal 31.1 (поручение Астамура 13.11, доска «Проверить карточки ⓘ»): в карточке — состав и коротко, откуда он; методика, исследовательские пояснения
    и служебные сведения остаются в данных каталога, на экран не выводятся. Без легенды значков: ≈ и «следы» понятны сами. */
 function factsHTML(f,grams,caption){
@@ -50,10 +59,10 @@ function factsHTML(f,grams,caption){
     своё свойство каталога с тем же веществом ниже не повторяется (Астамур, 02.12.2026) */
  if(root.HappySubstances&&!f.supplement){var seen={};fs.forEach(function(x){seen[x.key]=1});
   root.HappySubstances.fields.concat(root.HappySubstances.journal||[]).forEach(function(x){if(seen[x.key])return;var field=P.fieldFor(f,x.key);if(P.value(f,x.key,root.blsVal)!=null||field&&field.status==='not_detected')fs.push({key:x.key,title:x.title,unit:x.unit,group:x.group})})}
- var own=f.composition?f.composition.fields.filter(function(x){return x.kind==='custom'&&!(P.aliasOf&&P.aliasOf(x.key))}):[];
+ var own=f.composition?f.composition.fields.filter(function(x){return x.kind==='custom'&&!(P.aliasOf&&P.aliasOf(x.key,f))}):[];
  function amount(v,unit,status,field){if(root.MealCatalog)return root.MealCatalog.amount(v,unit,field);return status==='not_detected'?'Не обнаружено':v==null?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v)+' '+root.escH(unit)}
  return (root.MealCatalog?root.MealCatalog.variantHTML(f,true):'')+'<p class="happy-note">'+root.escH(caption||'На 100 г')+'</p>'+(root.MealUSDA?root.MealUSDA.carbHTML(f,grams):'')+groups.map(g=>'<section class="happy-card"><h3>'+g[1]+'</h3><dl>'+fs.filter(x=>x.group===g[0]).map(x=>{var n=root.MealProducts.value(f,x.key,root.blsVal),field=root.MealProducts.fieldFor(f,x.key);return '<div><dt>'+root.escH(x.title)+'</dt><dd>'+amount(n==null?null:n*grams/100,x.unit,field&&field.status,field)+'</dd></div>'}).join('')+'</dl></section>').join('')+
- (own.length?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+own.map(x=>'<div><dt>'+root.escH(x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
+ (own.length?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+own.map(x=>'<div><dt>'+root.escH(USDA_TECH_NAMES[x.key]||x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
  
  (root.MealCatalog?root.MealCatalog.infoHTML(f):'')+
  '<p class="happy-note mc-source-attribution">'+root.escH(root.MealCatalog&&root.MealCatalog.sourceFooter(f)|| (f.composition?'Свой продукт':f.b?'BLS 4.0 · Max Rubner-Institut (2025)':f.src==='этикетка'?'По этикетке производителя':f.src==='оценка'?'Оценка Happy Meal':f.src||'Источник не указан'))+

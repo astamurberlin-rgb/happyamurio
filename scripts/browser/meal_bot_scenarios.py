@@ -1234,7 +1234,7 @@ dict(id="Мр6", msgs=["мороженое 100 г"], mode="none", ask=True),
  dict(id="Фо39", eaten=True, msgs=["зелёное яблоко"], want=[("яблоко !сок", 182)]),
  dict(id="Фо40", eaten=True, msgs=["груша конференция 180 г"], want=[("груша свеж", 180)]),
  dict(id="Фо41", eaten=True, msgs=["голден"], want=[("голден", 180)]),
- dict(id="Фо42", eaten=True, msgs=["яблоко гренни смит"], want=[("гренни", 180)]),
+ dict(id="Фо42", eaten=True, msgs=["яблоко гренни смит"], want=[("гренни", 167, {"fid": "usdaf:1750342"})]),   # 09.12.2026: средний плод сорта (USDA), было 180
  dict(id="Фо43", eaten=True, msgs=["индийский орех 30 г"], want=[("кешью", 30)]),
  dict(id="Фо44", eaten=True, msgs=["тутовник 100 г"], want=[("шелковица", 100)]),
  dict(id="Фо45", eaten=True, msgs=["урюк 30 г"], want=[("курага", 30)]),
@@ -5492,4 +5492,37 @@ ACTS += [
  dict(id="Цп19", msgs=['почему перекус меньше 200 калорий'], reply='перекус', ok=WHYNOREC),
  dict(id="Цп20", msgs=['почему в гречке так много калорий'], ok=WHYNOREC),
  dict(id="Цп99", setup="()=>{DB.goals={k:'',p:'',f:'',c:'',fib:''};DB.goalVersions=[];return true}", msgs=[], ok="()=>true"),   # цели — пустые, как до блока
+]
+
+# --- Codex: USDA Foundation ---
+S += [
+    dict(id="Уф-01", clock=D, mode="rec", msgs=["азимина 100 г"],
+         want=[("азимина", 100, {"fid": "usdaf:2727577"})], fresh_catalog=True),
+    dict(id="Уф-02", clock=D, mode="rec", msgs=["100 g pawpaw"],
+         want=[("pawpaw", 100, {"fid": "usdaf:2727577"})], catalog_lang="en", fresh_catalog=True),
+    dict(id="Уф-03", clock=D, mode="rec", msgs=["ломтик ресторанной ветчины"],
+         want=[("ветчина ресторанная", 16.2, {"fid": "usdaf:746952", "grams_by_unit": {"slice": 16.2}})],
+         fresh_catalog=True),
+    dict(id="Уф-04", clock=D, mode="rec", msgs=["ресторанное блюдо латиноамериканское тамале свиное 100 г"],
+         want=[("тамале свиное", 100, {"fid": "usdaf:334628"})], fresh_catalog=True),
+    dict(id="Уф-05", clock=D, mode="none", msgs=["сколько белка в 200 г азимины"],
+         want=[], reply="2,3 г", read_only=True, fresh_catalog=True),
+    dict(id="Уф-06", clock=D, mode="rec", msgs=["укроп свежий 10 г"],
+         want=[("укроп свежий", 10, {"fid": "usda:172233"})], fresh_catalog=True),
+    dict(id="Уф-07", clock=D, mode="rec", msgs=["ломтик пепперони"],
+         want=[("салями сух", 9.8)], fresh_catalog=True),
+    dict(id="Уф-08", clock=D, mode="rec", msgs=["банан 100 г"],
+         want=[("банан", 100, {"fid": "ban"})], fresh_catalog=True),
+]
+
+# --- Claude, 09.12.2026: USDA Foundation — вес штуки без граммов ---
+# Решение Астамура 09.12.2026: сортовое яблоко без граммов — средний плод сорта из USDA (вес меры из пары SR Legacy,
+# состав из Foundation), не порция с этикетки США RACC 140 г; своя мера Foundation («each, medium» у груши) важнее.
+S += [
+    dict(id="Уф-09", clock=D, mode="rec", msgs=["яблоко гала"], want=[("гала", 172, {"fid": "usdaf:1750341"})]),
+    dict(id="Уф-10", clock=D, mode="rec", msgs=["яблоко фуджи"], want=[("фуджи", 192, {"fid": "usdaf:1750340"})]),
+    dict(id="Уф-11", clock=D, mode="rec", msgs=["груша бартлетт"], want=[("бартлетт", 178, {"fid": "usdaf:746773"})]),
+    dict(id="Уф-12", clock=D, mode="rec", msgs=["гренни смит 140 г"], want=[("гренни", 140, {"fid": "usdaf:1750342"})]),
+    dict(id="Уф-13", clock=D, mode="rec", msgs=["съел яблоко гренни смит"], want=[("гренни", 167, {"fid": "usdaf:1750342"})]),
+    dict(id="Уф-14", clock=D, mode="rec", msgs=["оливковое масло 10 г"], want=[("масло олив", 10)]),
 ]
