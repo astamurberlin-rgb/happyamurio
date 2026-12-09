@@ -584,5 +584,53 @@
  "machine-outdoor-row": [
   "back",
   "arms"
+ ],
+ "combat-shadowboxing": [
+  "shoulders",
+  "arms",
+  "core",
+  "legs"
+ ],
+ "combat-heavy-bag": [
+  "shoulders",
+  "arms",
+  "chest",
+  "core",
+  "legs"
+ ],
+ "combat-focus-mitts": [
+  "shoulders",
+  "arms",
+  "chest",
+  "core",
+  "legs"
+ ],
+ "combat-jump-rope": [
+  "legs",
+  "shoulders"
+ ],
+ "combat-sparring": [
+  "shoulders",
+  "arms",
+  "chest",
+  "core",
+  "legs"
+ ],
+ "combat-punching-dummy": [
+  "shoulders",
+  "arms",
+  "chest",
+  "core",
+  "legs"
+ ],
+ "combat-speed-bag": [
+  "shoulders",
+  "arms"
+ ],
+ "combat-double-end-bag": [
+  "shoulders",
+  "arms",
+  "core",
+  "legs"
  ]
 }
