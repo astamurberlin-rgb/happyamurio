@@ -1221,7 +1221,8 @@
     "en": "Meatball soups, wedding soup and pirozhki: Russian and German home cooking.",
     "de": "Suppen mit Fleischklößchen, Hochzeitssuppe und Piroggen: russische und deutsche Hausmannskost.",
     "es": "Sopas con albóndigas, sopa de boda y pirozhki: cocina casera rusa y alemana."
-   }
+   },
+   "decision": "Отклонено Астамуром 09.12: в Берлине говорят Piroggen, оставить. Синонимы поиска (Piroschki и др.) — карточка в Amurio Meal."
   },
   "meal.ot_krema_katalana_do_chizkeyka": {
    "key": "meal.ot_krema_katalana_do_chizkeyka",

@@ -104,6 +104,7 @@
 ## meal.supy_s_frikadelkami_svadebnyy_sup
 - RU: Супы с фрикадельками, свадебный суп и пирожки: русская и немецкая домашняя кухня.
 - DE: Suppen mit Fleischklößchen, Hochzeitssuppe und Piroggen: russische und deutsche Hausmannskost. → **Suppen mit Fleischklößchen, Hochzeitssuppe und Piroschki: russische und deutsche Hausmannskost.**
+- Решение 09.12: отклонено, в Берлине говорят Piroggen. Синонимы поиска — карточка в Amurio Meal.
 - Почему: DE: «пирожки» — это Piroschki; Piroggen в немецком — другое блюдо (пироги/польские пельмени).
 
 ## meal.sprosit_mozhno_i_o_proportsiyakh
