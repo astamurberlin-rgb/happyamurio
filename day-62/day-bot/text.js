@@ -343,8 +343,26 @@ const DayChatText = (() => {
     }
     // «Какие у меня блокноты».
     if (B().list.test(text0)) { bubble(fill(T.list, {s:books().map(b => b.name).join(', ')})); return true; }
-    // «Что я писал в блокноте сны», «покажи блокнот сны» — ничего не пишет.
-    const asked = text0.match(B().read) || text0.match(B().show);
+    // «Прочитай блокнот идеи» — последние записи блокнота с датами, ничего не пишет (09.12.2026).
+    const opened = text0.match(B().open);
+    if (opened) {
+      const rest = text0.slice(opened[0].length).replace(B().word, '');
+      const hit = bookAt(rest);
+      if (!hit || rest.slice(hit.end).replace(/[\s?.!]/g, '')) {
+        const name = rest.replace(/[«»"„“”?.!]/gu, '').trim();
+        if (!name) return false;
+        bubble(fill(T.noBook, {s:name[0].toLocaleUpperCase('ru') + name.slice(1), m:books().map(b => b.name).join(', ')}));
+        return true;
+      }
+      const all = entriesOf(hit.book).sort(byTime);
+      if (!all.length) { bubble(fill(T.allNone, {s:hit.book.name})); return true; }
+      const list = all.slice(-B().openMax);
+      const box = bubble(fill(all.length === 1 ? T.recentOne : T.recent, {s:hit.book.name, n:all.length + ' ' + plural(all.length, 'запись', 'записи', 'записей')}));
+      for (const e of list) { const line = document.createElement('strong'); line.textContent = ruDate(e.date) + ', ' + e.time + ' «' + e.title + '»'; box.append(line); }
+      return true;
+    }
+    // «Что я писал в блокноте сны» — ничего не пишет.
+    const asked = text0.match(B().read);
     if (asked) {
       let rest = text0.slice(asked[0].length);
       const w = rest.match(B().word); if (w) rest = rest.slice(w[0].length);

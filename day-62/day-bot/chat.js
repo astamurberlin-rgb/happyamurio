@@ -2202,6 +2202,23 @@
         bubble(metric.t + ' — ' + (d === today ? 'сегодня' : ruDate(d)) + ', «' + row.section.t + '»: ' + row.label + '.');
         return true;
       }
+      // Тег с временем и счётчик: «когда последний раз читал», «… пил кофе» (отчёт проверки, 09.12.2026).
+      const rest = DaySpeech.without(m[1], DayScaleWords.period.lastSkip);
+      const timed = rest && DayQuantity.durationQuestion('сколько ' + rest, DB.counters || []);
+      const O = DayScaleWords.own, fits = name => {
+        const want = DaySpeech.clean(name).split(' ').filter(x => x && !O.skip.includes(x)), have = rest.split(' ');
+        return want.length > 0 && want.every(x => have.some(y => DaySpeech.sameWord(x, y, O)));
+      };
+      const tap = !timed && rest && DayChatMarks.counters().find(c => fits(c.t) || DayQuantity.read(rest, [c], DayChatMarks.sections(today))?.matches?.length);
+      if (timed || tap) {
+        const amount = x => timed ? (cntVal(DB.days[x] || {}, timed.k) || 0) : (DB.days[x]?.taps?.[tap.k] || []).reduce((n, r) => n + (r.n || 1), 0);
+        const times = n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'раз' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'раза' : 'раз');
+        const name = timed ? timed.t : tap.t, d = lastDay(x => amount(x) > 0);
+        if (!d) { bubble('Отметок «' + name + '» пока нет.'); return true; }
+        bubble(name + ' — ' + (d === today ? 'сегодня' : ruDate(d)) + ', ' + (timed ? durRu(amount(d)) : times(amount(d))) + '.');
+        return true;
+      }
+      if (rest) { bubble('Не нашёл «' + m[1] + '» среди твоих шкал, тегов и счётчиков.'); return true; }
       return false;
     }
     m = P.streak.exec(spoken);
