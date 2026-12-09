@@ -37,6 +37,7 @@ function makeFood(r, data){
    status:'missing',value:null,sourceQualifier:null,origin:'copied',source:label},standard[d.key]);
  }).concat(custom)};
  root.MealProducts.project(f);
+ f.w=words([r.names.ru,r.names.en].concat(r.aliases).join(' '));
  return f;
 }
 function ingest(data){
