@@ -64,7 +64,7 @@ function checkFoundation() {
         assert.match(definition.nameRu, /[а-яё]/i, id);
     }
 
-    let portions = 0, explicitZeros = 0;
+    let portions = 0, explicitZeros = 0, carriedTotal = 0;
     for (const row of foundation.foods) {
         assert.ok(!ids.has(row.id), row.id);
         ids.add(row.id);
@@ -94,7 +94,18 @@ function checkFoundation() {
             assert.equal(mapped.title, field.name);
         }
 
-        assert.equal(Object.keys(food.por).length, row.portions.length);
+        // 09.12.2026: недостающие меры — из надёжной пары SR (вес меры, не состав); ключ и граммы — как у SR
+        const carried = Object.keys(food.porFrom || {});
+        assert.equal(Object.keys(food.por).length, row.portions.length + carried.length);
+        for (const key of carried) {
+            const pair = foundation.srLegacyMatches[row.id];
+            assert.ok(pair && (pair.by === 'link' || pair.by === 'ndb') && food.porFrom[key] === pair.sr, row.id + ' ' + key);
+            assert.ok(food.por[key] > 0, row.id + ' ' + key);
+            U.setUnits('metric');
+            const label = U.unitLabel(food, key);
+            assert.ok(label && !M.latin(label).length, row.id + ' ' + key + ' → ' + label);
+            carriedTotal++;
+        }
         for (const portion of row.portions) {
             const key = (portion.amount === 1 ? '' : portion.amount + ' ') + portion.measure;
             assert.equal(food.por[key], portion.gramWeight, row.id + ' ' + key);
@@ -152,6 +163,14 @@ function checkFoundation() {
         for (const key of ['k', 'p', 'f', 'c']) assert.ok(from[key] == null || to[key] != null, old + ' lost ' + key);
         for (const key of Object.keys(from.por)) assert.ok(Object.hasOwn(to.por, key), old + ' lost ' + key);
     }
+    // Решение Астамура 09.12.2026: «яблоко гренни смит» без граммов — средний плод сорта (SR 167 г), не порция с этикетки RACC 140 г
+    const granny = d['usdaf:1750342'], pear = d['usdaf:746773'];
+    assert.equal(granny.por.medium, 167);
+    assert.equal(granny.porFrom.medium, 'usda:168203');
+    assert.equal(pear.por['each, medium'], 178);
+    assert.ok(!pear.porFrom || !Object.hasOwn(pear.porFrom, 'medium'), 'своя мера Foundation важнее меры SR');
+    assert.ok(carriedTotal > 0);
+    console.log('Passed: measures carried from reliable SR pairs:', carriedTotal);
     client.DB.foodSources = {USDA: false};
     client.rebuildLib();
     assert.equal(client.LIST.length, 0);

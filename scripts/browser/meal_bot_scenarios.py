@@ -1231,7 +1231,7 @@ dict(id="Мр6", msgs=["мороженое 100 г"], mode="none", ask=True),
  dict(id="Фо39", eaten=True, msgs=["зелёное яблоко"], want=[("яблоко !сок", 182)]),
  dict(id="Фо40", eaten=True, msgs=["груша конференция 180 г"], want=[("груша свеж", 180)]),
  dict(id="Фо41", eaten=True, msgs=["голден"], want=[("голден", 180)]),
- dict(id="Фо42", eaten=True, msgs=["яблоко гренни смит"], want=[("гренни", 180)]),
+ dict(id="Фо42", eaten=True, msgs=["яблоко гренни смит"], want=[("гренни", 167)]),   # 09.12.2026: средний плод сорта (USDA), было 180
  dict(id="Фо43", eaten=True, msgs=["индийский орех 30 г"], want=[("кешью", 30)]),
  dict(id="Фо44", eaten=True, msgs=["тутовник 100 г"], want=[("шелковица", 100)]),
  dict(id="Фо45", eaten=True, msgs=["урюк 30 г"], want=[("курага", 30)]),
@@ -5427,4 +5427,16 @@ S += [
          want=[("салями сух", 9.8)], fresh_catalog=True),
     dict(id="Уф-08", clock=D, mode="rec", msgs=["банан 100 г"],
          want=[("банан", 100, {"fid": "ban"})], fresh_catalog=True),
+]
+
+# --- Claude, 09.12.2026: USDA Foundation — вес штуки без граммов ---
+# Решение Астамура 09.12.2026: сортовое яблоко без граммов — средний плод сорта из USDA (вес меры из пары SR Legacy,
+# состав из Foundation), не порция с этикетки США RACC 140 г; своя мера Foundation («each, medium» у груши) важнее.
+S += [
+    dict(id="Уф-09", clock=D, mode="rec", msgs=["яблоко гала"], want=[("гала", 172)]),
+    dict(id="Уф-10", clock=D, mode="rec", msgs=["яблоко фуджи"], want=[("фуджи", 192)]),
+    dict(id="Уф-11", clock=D, mode="rec", msgs=["груша бартлетт"], want=[("бартлетт", 178)]),
+    dict(id="Уф-12", clock=D, mode="rec", msgs=["гренни смит 140 г"], want=[("гренни", 140)]),
+    dict(id="Уф-13", clock=D, mode="rec", msgs=["съел яблоко гренни смит"], want=[("гренни", 167)]),
+    dict(id="Уф-12-рядом", clock=D, mode="rec", msgs=["оливковое масло 10 г"], want=[("масло олив", 10)]),
 ]

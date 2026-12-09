@@ -91,11 +91,28 @@ function ingestFoundation(input){
  foundationState='ok';
  return ids.size;
 }
+/* Meal 34.8x (решение Астамура 09.12.2026): меры не теряются. У продукта Foundation с надёжной парой в SR Legacy
+   (по ссылке или номеру NDB — тот же продукт в том же состоянии) недостающие меры берутся из пары: у сортовых яблок
+   в Foundation только порция с этикетки (RACC 140 г), а вес среднего плода — в SR (Гренни Смит 167 г). Своя мера
+   Foundation с тем же названием важнее. Переносится только вес меры, состав — из Foundation. */
+function measureKey(k){return String(k).toLowerCase().replace(/^1 /,'').replace(/^each, /,'').replace(/\s+/g,' ').trim()}
+function carryPortions(f,r,byId){
+ var m=foundation.srLegacyMatches&&foundation.srLegacyMatches[r.id];if(!m||(m.by!=='link'&&m.by!=='ndb'))return;
+ var sr=byId[m.sr];if(!sr)return;
+ var have=new Set(Object.keys(f.por).map(measureKey)),from=[],own=portionMap(sr);
+ Object.keys(own).forEach(function(k){if(have.has(measureKey(k))||f.por[k])return;f.por[k]=own[k];from.push(k)});
+ if(!from.length)return;
+ f.porFrom={};from.forEach(function(k){f.porFrom[k]=m.sr});
+ f.sourceNotes+=' Меры без пары в Foundation ('+from.length+') — вес из USDA SR Legacy, тот же продукт ('+m.sr+').';
+}
 function append(db,dict,list){
  var have=new Set(list.map(function(f){return f.id}));
  function place(f){dict[f.id]=f;if(!have.has(f.id)){list.push(f);have.add(f.id)}else{var i=list.findIndex(function(x){return x.id===f.id});list[i]=f}}
  records.forEach(function(r){place(makeFood(r))});
- if(foundation)foundation.foods.forEach(function(r){place(makeFood(r,foundation))});
+ if(foundation){
+  var byId={};records.forEach(function(r){byId[r.id]=r});
+  foundation.foods.forEach(function(r){var f=makeFood(r,foundation);carryPortions(f,r,byId);place(f)});
+ }
 }
 function refresh(){if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();if(root.MealCatalog)root.MealCatalog.renderSettings()}
 function loadFoundation(force){

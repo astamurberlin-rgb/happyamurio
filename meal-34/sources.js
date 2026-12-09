@@ -65,7 +65,8 @@ function preferFoundation(sorted){
  sorted.forEach(function(food,i){
   if(food.catalogDataset!=='foundation')return;
   var match=root.MealUSDA.srMatch(food.id),prior=match&&positions.get(match.sr);
-  if(typeof prior==='number'&&prior<i){
+  // Карточка Foundation без калорий не встаёт выше своей пары SR, у которой калории есть (09.12.2026).
+  if(typeof prior==='number'&&prior<i&&!(food.k==null&&sorted[prior].k!=null)){
    sorted[i]=sorted[prior];
    sorted[prior]=food;
   }
