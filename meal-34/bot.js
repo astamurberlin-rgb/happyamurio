@@ -1801,11 +1801,11 @@ var MealBot=(function(){
     ids=ids.filter(function(x,i,a){ return x&&FOODS[x]&&a.indexOf(x)===i });
     /* Meal 33.7: у справочников (USDA, MEXT, KFCT) теперь русские названия — штука из основной базы и своих продуктов впереди */
     var hits=ids.filter(function(x){ return pieceUnit(x)&&(!nw.length||coreHas(x,nw)) });
-    var hit=hits.filter(function(x){ return !/USDA|MEXT|KFCT/.test(String(FOODS[x].src||'')) })[0];
+    var hit=hits.filter(function(x){ return !/USDA|MEXT|KFCT|COFID/.test(String(FOODS[x].src||'')) })[0];
     /* продукт ещё не выбран из похожих («три печенья» — овсяное или бисквитное): беру первое и вес штуки из словаря, остальные — кнопками замены;
        штука из большого справочника (USDA, MEXT, KFCT) — только если словарь веса не знает */
     /* вес штуки знает словарь у продукта основной базы («одна куриная грудка» — филе 200 г): он главнее штуки из большого справочника (стрипсы USDA по 15 г), 07.12.2026 */
-    if(!hit&&SP){ var gh=ids.filter(function(x){ return !/USDA|MEXT|KFCT/.test(String(FOODS[x].src||''))&&!pieceUnit(x)&&SP.group(FOODS[x],'шт')&&nw.length&&nw.every(function(q){ return norm(q).length<4||numOf(norm(q))!==null||coreHas(x,[q]) }) })[0];   // каждое сказанное слово — в названии: «копчёная грудка» не становится просто грудкой
+    if(!hit&&SP){ var gh=ids.filter(function(x){ return !/USDA|MEXT|KFCT|COFID/.test(String(FOODS[x].src||''))&&!pieceUnit(x)&&SP.group(FOODS[x],'шт')&&nw.length&&nw.every(function(q){ return norm(q).length<4||numOf(norm(q))!==null||coreHas(x,[q]) }) })[0];   // каждое сказанное слово — в названии: «копчёная грудка» не становится просто грудкой
       if(gh){ l.fid=gh; l.st='ok'; l.u='шт'; l.q=l.count; l.g=gramsFor(gh,l.q,'шт'); l.explicit=true; l.alts=[gh].concat(ids.filter(function(x){ return x!==gh })); l.picked=false; l.ask=null; return true } }
     if(!hit){ var a0=SP&&!l.fid&&(l.alts||[])[0];
       if(a0&&FOODS[a0]&&SP.group(FOODS[a0],'шт')){ l.fid=a0; l.st='ok'; l.u='шт'; l.q=l.count; l.g=gramsFor(a0,l.q,'шт'); l.explicit=true; l.picked=l.alts.length>1; l.ask=null; return true }
@@ -5024,7 +5024,7 @@ var MealBot=(function(){
   function actCatName(id){ var c=MealSources.catalog.filter(function(x){ return x.id===id })[0]; return c?c.name:id }
   function actCatApply(id,on){
     if(!MealSources.setEnabled(DB,id,on)) return false;
-    var L={USDA:'MealUSDA',DESSERT:'MealDesserts',PRESERVE:'MealPreserves',KFCT:'MealKfct'}[id];
+    var L={USDA:'MealUSDA',DESSERT:'MealDesserts',PRESERVE:'MealPreserves',KFCT:'MealKfct',COFID:'MealCofid'}[id];
     if(on&&L&&window[L]&&window[L].load) try{ window[L].load() }catch(e){}
     try{ if(typeof rebuildLib==='function') rebuildLib() }catch(e){}
     touch(); return true;
@@ -6518,7 +6518,7 @@ var MealBot=(function(){
     if(src==='BLS'&&/^bls:Z/.test(String(id))&&!f.mine&&!headOk(id,food)) return true;
     if(src==='BLS'||src==='Мои'||f.mine) return false;      // свой короткий список и свои продукты — как раньше
     if(!headOk(id,food)||extraState(id,food)) return true;  // «говядина» → «Машкичири с говядиной», «хурма» → «Хурма сушёная»
-    return /MEXT|USDA|KFCT/.test(src);                      // большие справочники — после основной базы (Meal 33.9: и корейский KFCT — иначе один и тот же продукт находился то в нём, то в основной базе)
+    return /MEXT|USDA|KFCT|COFID/.test(src);                      // большие справочники — после основной базы (Meal 33.9: и корейский KFCT — иначе один и тот же продукт находился то в нём, то в основной базе)
   }
   /* среди точных совпадений сначала те, где слово — само название и нет лишнего способа приготовления */
   function rank(list,food){
