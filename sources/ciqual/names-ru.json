@@ -891,6 +891,654 @@
     ]
   },
   {
+    "code": "7000",
+    "en": "Bread (average)",
+    "fr": "Pain (aliment moyen)",
+    "ru": "Хлеб (усреднённые данные)",
+    "aliases": [
+      "pain (aliment moyen)"
+    ]
+  },
+  {
+    "code": "7001",
+    "en": "Bread, French bread, baguette",
+    "fr": "Pain blanc (par ex. : baguette, boule…)",
+    "ru": "Хлеб белый (например, багет или круглый хлеб)",
+    "aliases": [
+      "pain blanc (par ex. : baguette, boule…)"
+    ]
+  },
+  {
+    "code": "7002",
+    "en": "Bread, French bread, with yeast",
+    "fr": "Pain au levain",
+    "ru": "Хлеб на закваске",
+    "aliases": [
+      "pain au levain"
+    ]
+  },
+  {
+    "code": "7004",
+    "en": "Bread, French bread, toasted",
+    "fr": "Pain blanc, passé au grille-pain",
+    "ru": "Хлеб белый, поджаренный в тостере",
+    "aliases": [
+      "pain blanc, passe au grille-pain"
+    ]
+  },
+  {
+    "code": "7007",
+    "en": "Bread, tradtion French bread",
+    "fr": "Pain de tradition française (par ex. : baguette, boule…)",
+    "ru": "Хлеб традиционный французский (например, багет или круглый хлеб)",
+    "aliases": [
+      "pain de tradition francaise (par ex. : baguette, boule…)"
+    ]
+  },
+  {
+    "code": "7009",
+    "en": "Bread, French bread, pre-cooked, to be recooked, prepacked",
+    "fr": "Pain blanc précuit, à finir de cuire, préemballé",
+    "ru": "Хлеб белый, частично выпеченный, для допекания, в заводской упаковке",
+    "aliases": [
+      "pain blanc precuit, a finir de cuire, preemballe"
+    ]
+  },
+  {
+    "code": "7010",
+    "en": "Brown French bread, with flour type 80 or 110",
+    "fr": "Pain bis (à la farine T80 ou T110)",
+    "ru": "Хлеб из пшеничной муки типа Т80 или Т110",
+    "aliases": [
+      "pain bis (a la farine t80 ou t110)"
+    ]
+  },
+  {
+    "code": "7013",
+    "en": "Bread, French bread, gluten free, pre-cooked, to be recooked, prepacked",
+    "fr": "Pain sans gluten précuit, à finir de cuire, préemballé",
+    "ru": "Хлеб без глютена, частично выпеченный, для допекания, в заводской упаковке",
+    "aliases": [
+      "pain sans gluten precuit, a finir de cuire, preemballe"
+    ]
+  },
+  {
+    "code": "7098",
+    "en": "Country-style bread, French bread, multigrain and/or seeds, prepacked",
+    "fr": "Pain aux céréales et/ou aux graines, préemballé",
+    "ru": "Хлеб со злаками или семенами либо их смесью, в заводской упаковке",
+    "aliases": [
+      "pain aux cereales et/ou aux graines, preemballe"
+    ]
+  },
+  {
+    "code": "7099",
+    "en": "Bread, French bread, prepacked",
+    "fr": "Pain de campagne, préemballé",
+    "ru": "Хлеб деревенский, в заводской упаковке",
+    "aliases": [
+      "pain de campagne, preemballe"
+    ]
+  },
+  {
+    "code": "7100",
+    "en": "French bread, country-style",
+    "fr": "Pain de campagne",
+    "ru": "Хлеб деревенский",
+    "aliases": [
+      "pain de campagne"
+    ]
+  },
+  {
+    "code": "7106",
+    "en": "Rye bread, whole grain, prepacked",
+    "fr": "Pain complet au seigle, préemballé",
+    "ru": "Хлеб цельнозерновой с рожью, в заводской упаковке",
+    "aliases": [
+      "pain complet au seigle, preemballe"
+    ]
+  },
+  {
+    "code": "7107",
+    "en": "Bread, with seeds, gluten free, prepacked",
+    "fr": "Pain aux graines sans gluten, préemballé",
+    "ru": "Хлеб с семенами без глютена, в заводской упаковке",
+    "aliases": [
+      "pain aux graines sans gluten, preemballe"
+    ]
+  },
+  {
+    "code": "7109",
+    "en": "Sandwich loaf, wholemeal, crust less, prepacked",
+    "fr": "Pain de mie complet, sans croûte, préemballé",
+    "ru": "Хлеб тостовый цельнозерновой без корки, в заводской упаковке",
+    "aliases": [
+      "pain de mie complet, sans croute, preemballe"
+    ]
+  },
+  {
+    "code": "7110",
+    "en": "Bread, French bread, wholemeal or integral bread (made with flour type 150)",
+    "fr": "Pain complet ou intégral (à la farine T150)",
+    "ru": "Хлеб цельнозерновой из муки типа Т150",
+    "aliases": [
+      "pain complet ou integral (a la farine t150)"
+    ]
+  },
+  {
+    "code": "7111",
+    "en": "Sandwich loaf, wholemeal, prepacked",
+    "fr": "Pain de mie complet, préemballé",
+    "ru": "Хлеб тостовый цельнозерновой, в заводской упаковке",
+    "aliases": [
+      "pain de mie complet, preemballe"
+    ]
+  },
+  {
+    "code": "7113",
+    "en": "Sandwich loaf, multigrain and/or with seeds, prepacked",
+    "fr": "Pain de mie aux céréales et/ou graines, préemballé",
+    "ru": "Хлеб тостовый со злаками или семенами либо их смесью, в заводской упаковке",
+    "aliases": [
+      "pain de mie aux cereales et/ou graines, preemballe"
+    ]
+  },
+  {
+    "code": "7114",
+    "en": "Bread, unleavened, prepacked",
+    "fr": "Pain azyme, préemballé",
+    "ru": "Хлеб пресный без закваски, в заводской упаковке",
+    "aliases": [
+      "pain azyme, preemballe"
+    ]
+  },
+  {
+    "code": "7115",
+    "en": "Bread, bran grain",
+    "fr": "Pain au son",
+    "ru": "Хлеб с отрубями",
+    "aliases": [
+      "pain au son"
+    ]
+  },
+  {
+    "code": "7116",
+    "en": "Sandwich loaf, gluten free, prepacked",
+    "fr": "Pain de mie blanc sans gluten, préemballé",
+    "ru": "Хлеб тостовый белый без глютена, в заводской упаковке",
+    "aliases": [
+      "pain de mie blanc sans gluten, preemballe"
+    ]
+  },
+  {
+    "code": "7117",
+    "en": "Sandwich loaf, no added sugars, prepacked",
+    "fr": "Pain de mie blanc, sans sucres ajoutés, préemballé",
+    "ru": "Хлеб тостовый белый без добавления сахара, в заводской упаковке",
+    "aliases": [
+      "pain de mie blanc, sans sucres ajoutes, preemballe"
+    ]
+  },
+  {
+    "code": "7125",
+    "en": "Rye and wheat bread",
+    "fr": "Pain de seigle et froment",
+    "ru": "Хлеб ржано-пшеничный",
+    "aliases": [
+      "pain de seigle et froment"
+    ]
+  },
+  {
+    "code": "7130",
+    "en": "Bread, French bread, gluten free, prepacked",
+    "fr": "Pain sans gluten, préemballé",
+    "ru": "Хлеб без глютена, в заводской упаковке",
+    "aliases": [
+      "pain sans gluten, preemballe"
+    ]
+  },
+  {
+    "code": "7160",
+    "en": "Bread, French bread,  no added salt",
+    "fr": "Pain blanc, sans sel ajouté",
+    "ru": "Хлеб белый без добавления соли",
+    "aliases": [
+      "pain blanc, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "7170",
+    "en": "Bread, panini",
+    "fr": "Pain panini",
+    "ru": "Хлеб для панини",
+    "aliases": [
+      "pain panini"
+    ]
+  },
+  {
+    "code": "7180",
+    "en": "Bread, pita",
+    "fr": "Pain pita",
+    "ru": "Пита (хлеб)",
+    "aliases": [
+      "pain pita"
+    ]
+  },
+  {
+    "code": "7200",
+    "en": "Sandwich loaf, prepacked",
+    "fr": "Pain de mie blanc, préemballé",
+    "ru": "Хлеб тостовый белый, в заводской упаковке",
+    "aliases": [
+      "pain de mie blanc, preemballe"
+    ]
+  },
+  {
+    "code": "7201",
+    "en": "Sandwich loaf, crustless, prepacked",
+    "fr": "Pain de mie blanc, sans croûte, préemballé",
+    "ru": "Хлеб тостовый белый без корки, в заводской упаковке",
+    "aliases": [
+      "pain de mie blanc, sans croute, preemballe"
+    ]
+  },
+  {
+    "code": "7210",
+    "en": "Brioche sandwich bread, prepacked",
+    "fr": "Pain de mie brioché, préemballé",
+    "ru": "Хлеб тостовый сдобный типа бриоши, в заводской упаковке",
+    "aliases": [
+      "pain de mie brioche, preemballe"
+    ]
+  },
+  {
+    "code": "7255",
+    "en": "Bread, multigrain and/or with seeds",
+    "fr": "Pain aux céréales et/ou graines",
+    "ru": "Хлеб со злаками или семенами либо их смесью",
+    "aliases": [
+      "pain aux cereales et/ou graines"
+    ]
+  },
+  {
+    "code": "7256",
+    "en": "English muffin, whole wheat flour, prepacked",
+    "fr": "Muffin anglais complet, petit pain spécial, préemballé",
+    "ru": "Английский маффин (цельнозерновая хлебная булочка), в заводской упаковке",
+    "aliases": [
+      "muffin anglais complet, petit pain special, preemballe"
+    ]
+  },
+  {
+    "code": "7257",
+    "en": "English muffin, prepacked",
+    "fr": "Muffin anglais, petit pain spécial, préemballé",
+    "ru": "Английский маффин (хлебная булочка), в заводской упаковке",
+    "aliases": [
+      "muffin anglais, petit pain special, preemballe"
+    ]
+  },
+  {
+    "code": "7258",
+    "en": "Bread, bagel",
+    "fr": "Pain bagel",
+    "ru": "Бейгл (хлебное кольцо)",
+    "aliases": [
+      "pain bagel"
+    ]
+  },
+  {
+    "code": "7259",
+    "en": "Rolls for burger/hotdog (buns), prepacked",
+    "fr": "Pain pour burger ou hot dog (bun), préemballé",
+    "ru": "Булочка для бургера или хот-дога, в заводской упаковке",
+    "aliases": [
+      "pain pour burger ou hot dog (bun), preemballe"
+    ]
+  },
+  {
+    "code": "7260",
+    "en": "Bread, French bread, home-made, with flour for home-made bread preparation",
+    "fr": "Pain blanc, fait maison (avec farine pour machine à pain)",
+    "ru": "Хлеб белый домашний из муки для хлебопечки",
+    "aliases": [
+      "pain blanc, fait maison (avec farine pour machine a pain)"
+    ]
+  },
+  {
+    "code": "7261",
+    "en": "Bread, French bread, home-made (with flour for bread making machine)",
+    "fr": "Pain de campagne, fait maison (avec farine pour machine à pain)",
+    "ru": "Хлеб деревенский домашний из муки для хлебопечки",
+    "aliases": [
+      "pain de campagne, fait maison (avec farine pour machine a pain)"
+    ]
+  },
+  {
+    "code": "7262",
+    "en": "Rolls for burger/hotdog (buns), wholemeal, prepacked",
+    "fr": "Pain pour burger ou hot dog (bun) complet, préemballé",
+    "ru": "Булочка цельнозерновая для бургера или хот-дога, в заводской упаковке",
+    "aliases": [
+      "pain pour burger ou hot dog (bun) complet, preemballe"
+    ]
+  },
+  {
+    "code": "7263",
+    "en": "Bretzel, fresh bread",
+    "fr": "Bretzel, pain frais",
+    "ru": "Брецель, свежевыпеченный хлебный крендель",
+    "aliases": [
+      "bretzel, pain frais"
+    ]
+  },
+  {
+    "code": "7300",
+    "en": "Rusk",
+    "fr": "Biscotte classique",
+    "ru": "Сухарь классический",
+    "aliases": [
+      "biscotte classique"
+    ]
+  },
+  {
+    "code": "7301",
+    "en": "Brioche rusk",
+    "fr": "Biscotte briochée",
+    "ru": "Сухарь сдобный типа бриоши",
+    "aliases": [
+      "biscotte briochee"
+    ]
+  },
+  {
+    "code": "7302",
+    "en": "Rusk, wheat germ",
+    "fr": "Biscotte au germe de blé",
+    "ru": "Сухарь с зародышами пшеницы",
+    "aliases": [
+      "biscotte au germe de ble"
+    ]
+  },
+  {
+    "code": "7310",
+    "en": "Rusk, no added salt",
+    "fr": "Biscotte, sans sel ajouté",
+    "ru": "Сухарь без добавления соли",
+    "aliases": [
+      "biscotte, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "7330",
+    "en": "Rusk, multigrain",
+    "fr": "Biscotte aux céréales",
+    "ru": "Сухарь со злаками",
+    "aliases": [
+      "biscotte aux cereales"
+    ]
+  },
+  {
+    "code": "7340",
+    "en": "Rusk, wholemeal",
+    "fr": "Biscotte au blé complet",
+    "ru": "Сухарь из цельнозерновой пшеницы",
+    "aliases": [
+      "biscotte au ble complet"
+    ]
+  },
+  {
+    "code": "7347",
+    "en": "Wheat cracker, with seeds",
+    "fr": "Cracker de table aux graines",
+    "ru": "Крекер столовый с семенами",
+    "aliases": [
+      "cracker de table aux graines"
+    ]
+  },
+  {
+    "code": "7348",
+    "en": "Wheat cracker, with cheese and seeds",
+    "fr": "Cracker de table au fromage et aux graines",
+    "ru": "Крекер столовый с сыром и семенами",
+    "aliases": [
+      "cracker de table au fromage et aux graines"
+    ]
+  },
+  {
+    "code": "7349",
+    "en": "Wheat cracker, wholemeal",
+    "fr": "Cracker de table au blé complet",
+    "ru": "Крекер столовый из цельнозерновой пшеницы",
+    "aliases": [
+      "cracker de table au ble complet"
+    ]
+  },
+  {
+    "code": "7351",
+    "en": "Wheat crackers",
+    "fr": "Cracker de table au froment",
+    "ru": "Крекер столовый пшеничный",
+    "aliases": [
+      "cracker de table au froment"
+    ]
+  },
+  {
+    "code": "7352",
+    "en": "Puffed rice textured bread, whole grain",
+    "fr": "Galette de riz complet soufflé",
+    "ru": "Хлебец из воздушного бурого риса",
+    "aliases": [
+      "galette de riz complet souffle"
+    ]
+  },
+  {
+    "code": "7353",
+    "en": "Puffed cereals textured bread",
+    "fr": "Galette de céréales soufflées",
+    "ru": "Хлебец из воздушных злаков",
+    "aliases": [
+      "galette de cereales soufflees"
+    ]
+  },
+  {
+    "code": "7354",
+    "en": "Puffed corn/maize textured bread",
+    "fr": "Galette de maïs soufflé",
+    "ru": "Хлебец из воздушной кукурузы",
+    "aliases": [
+      "galette de mais souffle"
+    ]
+  },
+  {
+    "code": "7357",
+    "en": "Puffed cereals textured bread, with seeds",
+    "fr": "Galette de céréale(s) soufflée(s), aux graines",
+    "ru": "Хлебец из одного или нескольких воздушных злаков с семенами",
+    "aliases": [
+      "galette de cereale(s) soufflee(s), aux graines"
+    ]
+  },
+  {
+    "code": "7359",
+    "en": "Crispbread, with bran, source or rich in fibre",
+    "fr": "Tartine croustillante au seigle, source ou riche en fibres",
+    "ru": "Хлебец хрустящий ржаной, источник клетчатки или с высоким её содержанием",
+    "aliases": [
+      "tartine croustillante au seigle, source ou riche en fibres"
+    ]
+  },
+  {
+    "code": "7399",
+    "en": "Brioche rusk with raisins, sliced, prepacked",
+    "fr": "Toast ou pain grillé brioché aux raisins secs, tranches, préemballé",
+    "ru": "Тосты из сдобного хлеба типа бриоши с изюмом, ломтики, в заводской упаковке",
+    "aliases": [
+      "toast ou pain grille brioche aux raisins secs, tranches, preemballe"
+    ]
+  },
+  {
+    "code": "7400",
+    "en": "Rusk, slice, wheat, prepacked",
+    "fr": "Pain grillé au froment, tranches, préemballé",
+    "ru": "Хлеб пшеничный поджаренный, ломтики, в заводской упаковке",
+    "aliases": [
+      "pain grille au froment, tranches, preemballe"
+    ]
+  },
+  {
+    "code": "7402",
+    "en": "Rusk, slice, wholewheat, prepacked",
+    "fr": "Pain grillé au blé complet, tranches, préemballé",
+    "ru": "Хлеб из цельнозерновой пшеницы поджаренный, ломтики, в заводской упаковке",
+    "aliases": [
+      "pain grille au ble complet, tranches, preemballe"
+    ]
+  },
+  {
+    "code": "7403",
+    "en": "Brioche rusk, sliced, prepacked",
+    "fr": "Pain grillé brioché, tranches, préemballé",
+    "ru": "Хлеб сдобный типа бриоши поджаренный, ломтики, в заводской упаковке",
+    "aliases": [
+      "pain grille brioche, tranches, preemballe"
+    ]
+  },
+  {
+    "code": "7407",
+    "en": "Swedish toast, wheat",
+    "fr": "Petit pain grillé suédois au froment",
+    "ru": "Булочка шведская поджаренная, пшеничная",
+    "aliases": [
+      "petit pain grille suedois au froment"
+    ]
+  },
+  {
+    "code": "7409",
+    "en": "Swedish toast, with grains and seeds",
+    "fr": "Petit pain grillé suédois aux céréales et graines",
+    "ru": "Булочка шведская поджаренная, со злаками и семенами",
+    "aliases": [
+      "petit pain grille suedois aux cereales et graines"
+    ]
+  },
+  {
+    "code": "7410",
+    "en": "Crispbread, extruded and grilled, plain",
+    "fr": "Tartine craquante extrudée, classique",
+    "ru": "Хлебец хрустящий экструзионный, классический",
+    "aliases": [
+      "tartine craquante extrudee, classique"
+    ]
+  },
+  {
+    "code": "7414",
+    "en": "Crispbread, extruded and grilled, source or rich in fibre",
+    "fr": "Tartine craquante extrudées, source ou riche en fibres",
+    "ru": "Хлебец хрустящий экструзионный, источник клетчатки или с высоким её содержанием",
+    "aliases": [
+      "tartine craquante extrudees, source ou riche en fibres"
+    ]
+  },
+  {
+    "code": "7419",
+    "en": "Swedish toast, wholemeal, no added sugars",
+    "fr": "Petit pain grillé suédois au blé complet, sans sucres ajoutés",
+    "ru": "Булочка шведская поджаренная, из цельнозерновой пшеницы, без добавления сахара",
+    "aliases": [
+      "petit pain grille suedois au ble complet, sans sucres ajoutes"
+    ]
+  },
+  {
+    "code": "7420",
+    "en": "Swedish toast, whole wheat",
+    "fr": "Petit pain grillé suédois au blé complet",
+    "ru": "Булочка шведская поджаренная, из цельнозерновой пшеницы",
+    "aliases": [
+      "petit pain grille suedois au ble complet"
+    ]
+  },
+  {
+    "code": "7421",
+    "en": "Swedish toast, with fruits",
+    "fr": "Petit pain grillé suédois aux fruits",
+    "ru": "Булочка шведская поджаренная, с фруктами",
+    "aliases": [
+      "petit pain grille suedois aux fruits"
+    ]
+  },
+  {
+    "code": "7422",
+    "en": "Swedish toast with eggs",
+    "fr": "Petit pain grillé suédois brioché",
+    "ru": "Булочка шведская поджаренная, сдобная типа бриоши",
+    "aliases": [
+      "petit pain grille suedois brioche"
+    ]
+  },
+  {
+    "code": "7425",
+    "en": "Rusk , slice, multigrain, prepacked",
+    "fr": "Pain grillé aux céréales, tranches, préemballé",
+    "ru": "Хлеб со злаками поджаренный, ломтики, в заводской упаковке",
+    "aliases": [
+      "pain grille aux cereales, tranches, preemballe"
+    ]
+  },
+  {
+    "code": "7431",
+    "en": "Croutons, for spreads, prepacked",
+    "fr": "Croûton, à tartiner, préemballé",
+    "ru": "Гренки для намазывания, в заводской упаковке",
+    "aliases": [
+      "crouton, a tartiner, preemballe"
+    ]
+  },
+  {
+    "code": "7432",
+    "en": "Croutons, plain, prepacked",
+    "fr": "Croûton nature, préemballé",
+    "ru": "Гренки без добавок, в заводской упаковке",
+    "aliases": [
+      "crouton nature, preemballe"
+    ]
+  },
+  {
+    "code": "7500",
+    "en": "Breadcrumbs",
+    "fr": "Chapelure",
+    "ru": "Панировочные сухари",
+    "aliases": [
+      "chapelure"
+    ]
+  },
+  {
+    "code": "7525",
+    "en": "Grissini or bread stick, plain (without sesame)",
+    "fr": "Gressin, nature (sans sésame)",
+    "ru": "Гриссини (хлебные палочки), без добавок и кунжута",
+    "aliases": [
+      "gressin, nature (sans sesame)"
+    ]
+  },
+  {
+    "code": "7813",
+    "en": "Maize/corn tortilla wrap, to be filled",
+    "fr": "Tortilla souple (à garnir), à base de maïs",
+    "ru": "Тортилья мягкая кукурузная, для начинки",
+    "aliases": [
+      "tortilla souple (a garnir), a base de mais"
+    ]
+  },
+  {
+    "code": "7815",
+    "en": "Wheat tortilla wrap, to be filled",
+    "fr": "Tortilla souple (à garnir), à base de blé",
+    "ru": "Тортилья мягкая пшеничная, для начинки",
+    "aliases": [
+      "tortilla souple (a garnir), a base de ble"
+    ]
+  },
+  {
     "code": "9001",
     "en": "Spelt, raw",
     "fr": "Épeautre, cru",
@@ -7576,6 +8224,15 @@
     ]
   },
   {
+    "code": "23805",
+    "en": "Blinis",
+    "fr": "Blinis",
+    "ru": "Блини (небольшие толстые блинчики)",
+    "aliases": [
+      "blinis"
+    ]
+  },
+  {
     "code": "25510",
     "en": "Gnocchi, from potato, cooked",
     "fr": "Gnocchi à la pomme de terre, cuit",
@@ -10150,6 +10807,24 @@
       "autruche, viande cuite",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "38500",
+    "en": "Crouton with garlic, herbs or onions, prepacked",
+    "fr": "Croûton, à l'ail, aux fines herbes ou aux oignons, préemballé",
+    "ru": "Гренки с чесноком, пряными травами или луком, в заводской упаковке",
+    "aliases": [
+      "crouton, a l'ail, aux fines herbes ou aux oignons, preemballe"
+    ]
+  },
+  {
+    "code": "38501",
+    "en": "Crouton with cheese, prepacked",
+    "fr": "Croûton, au fromage, préemballé",
+    "ru": "Гренки с сыром, в заводской упаковке",
+    "aliases": [
+      "crouton, au fromage, preemballe"
     ]
   },
   {
