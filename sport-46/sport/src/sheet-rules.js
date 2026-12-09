@@ -137,7 +137,8 @@ window.addEventListener('click',e=>{
 /* Мелочи аудита 18.11.2026 (Астамур): долгое нажатие на тренировку на главной и в Библиотеке → «Мои тренировки» —
    меню «Начать тренировку», чтобы не открывать её, когда смотреть содержимое не нужно. Короткое нажатие — как было. */
 {let hold=null,swallowClickUntil=0;
- const rowOf=t=>t?.closest?.('.home-favorite[data-action],.template-library-row[data-action="preview-template"]');
+ // 09.12.2026: на главной долгое нажатие теперь переставляет тренировки (workout-flow.js, слой 31), меню только в Библиотеке.
+ const rowOf=t=>t?.closest?.('.template-library-row[data-action="preview-template"]');
  const stop=()=>{if(hold){clearTimeout(hold.timer);hold=null}};
  // Меню выезжает снизу, как «Загрузить отчёты» в Day по «+» в нижнем меню (Астамур 18.11.2026): лист во всю ширину,
  // нижнее меню остаётся поверх, название тренировки и две кнопки.

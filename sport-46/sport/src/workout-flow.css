@@ -495,3 +495,20 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Заметка о тренировке темнее, чтобы текст читался (08.12.2026; отступление: своё значение Sport, токена нет). */
 :root{--sport-note-bg:rgba(4,40,80,.18)}
 #active-note,textarea#active-note,.active-note,[name="active-note"]{background:var(--sport-note-bg)!important}
+
+/* 30. Виджет тренировки в карточке программы (Астамур 09.12.2026) */
+.wf-card-bar{margin-bottom:var(--happy-space-16)}
+.wf-card-bar .wf-card-go{width:150px!important;min-height:41px;padding:10px 14px}
+.wf-card-busy{display:grid;min-width:0;padding-left:var(--happy-space-8)}
+.wf-card-busy small{opacity:.75;font-size:12px}
+.wf-card-busy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.active-workout>.wf-active-heading{margin:var(--happy-space-8) 0}
+.active-workout>.workout-overview .current-bar>[data-action="finish"]{width:150px!important}
+.wf-from-card .active-workout>:not(.workout-overview){animation:wf-from-card .35s ease-out both}
+@keyframes wf-from-card{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wf-from-card .active-workout>:not(.workout-overview){animation:none}}
+.wf-card-edit-src{display:none!important}
+/* Лист программы (отступ сверху, скругление) плавно дорастает до листа тренировки во весь экран. */
+.panel-screen.active-panel.wf-from-card{animation:wf-card-grow .3s ease-out both}
+@keyframes wf-card-grow{from{top:calc(10px + env(safe-area-inset-top));border-radius:var(--happy-radius-sheet) var(--happy-radius-sheet) 0 0}to{top:0;border-radius:0}}
+@media (prefers-reduced-motion:reduce){.panel-screen.active-panel.wf-from-card{animation:none}}
