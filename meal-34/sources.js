@@ -56,7 +56,12 @@ function compare(a,b,q){
  // A standalone ingredient outranks a compound dish mentioning that ingredient.
  var specific=0;names.forEach(function(n){if(tokens.every(t=>n.includes(t))){var count=n.split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;specific=Math.max(specific,tokens.length/Math.max(count,tokens.length))}});return 2+specific;
  }
- var match=score(b)-score(a);if(match)return match;
+ // Карточка Foundation без калорий, белка, жира или углеводов дневника не встаёт выше подходящей полной карточки (09.12.2026):
+ // иначе бот писал «сыр чеддер» без углеводов вместо полной карточки KFCT.
+ function partial(f){return f.catalogDataset==='foundation'&&(f.k==null||f.p==null||f.f==null||f.c==null)}
+ var sa=score(a),sb=score(b);
+ if(partial(a)&&!partial(b)&&sb>=2)sa=Math.min(sa,sb-1e-6);else if(partial(b)&&!partial(a)&&sa>=2)sb=Math.min(sb,sa-1e-6);
+ var match=sb-sa;if(match)return match;
  var order={OWN:-1,BLS:0,USDA:1,MEXT:2,KFCT:2,HM:3,DESSERT:3,PRESERVE:3};return (order[sourceOf(a)]??4)-(order[sourceOf(b)]??4);
 }
 function preferFoundation(sorted){
@@ -65,8 +70,7 @@ function preferFoundation(sorted){
  sorted.forEach(function(food,i){
   if(food.catalogDataset!=='foundation')return;
   var match=root.MealUSDA.srMatch(food.id),prior=match&&positions.get(match.sr);
-  // Карточка Foundation без калорий не встаёт выше своей пары SR, у которой калории есть (09.12.2026).
-  if(typeof prior==='number'&&prior<i&&!(food.k==null&&sorted[prior].k!=null)){
+  if(typeof prior==='number'&&prior<i){
    sorted[i]=sorted[prior];
    sorted[prior]=food;
   }

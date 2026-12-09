@@ -69,7 +69,7 @@ function checkFoundation() {
         assert.ok(!ids.has(row.id), row.id);
         ids.add(row.id);
         assert.ok(row.names.en && /[а-яё]/i.test(row.names.ru), row.id);
-        assert.ok(list.has(row.id), row.id);
+        assert.equal(list.has(row.id), row.nut.kcal != null, row.id);   // 09.12.2026: без калорий — не в поиске и не у бота
         const food = d[row.id], definitions = foundation.nutrientDefinitions;
         assert.equal(food.catalogDataset, 'foundation', row.id);
         assert.equal(food.revision, foundation.source.revision);

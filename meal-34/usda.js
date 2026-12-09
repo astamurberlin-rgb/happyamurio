@@ -95,12 +95,23 @@ function ingestFoundation(input){
    (по ссылке или номеру NDB — тот же продукт в том же состоянии) недостающие меры берутся из пары: у сортовых яблок
    в Foundation только порция с этикетки (RACC 140 г), а вес среднего плода — в SR (Гренни Смит 167 г). Своя мера
    Foundation с тем же названием важнее. Переносится только вес меры, состав — из Foundation. */
-function measureKey(k){return String(k).toLowerCase().replace(/^1 /,'').replace(/^each, /,'').replace(/\s+/g,' ').trim()}
+/* одинаковая мера — по русской подписи без граммов в скобках: «tbsp» и «tablespoon», «fruit, medium» и «medium» — одна кнопка */
+function measureHead(k){
+ var M=root.MealUSDAMeasures,m=String(k).match(/^(\d*\.?\d+) (.+)$/),p=m?{amount:+m[1],modifier:m[2]}:{amount:1,modifier:String(k)},lab='';
+ try{lab=M?M.label(p,'metric'):''}catch(e){lab=''}
+ // «средняя штука», «средний плод», «средний (длина 18–20 см)» — одна и та же мера: средний плод
+ return String(lab||k).toLowerCase().replace(/ё/g,'е').replace(/\s*\([^)]*\)/g,'').replace(/^1 /,'').replace(/(^|\s)(штука|плод)(?=\s|$)/g,' ').replace(/(средн|маленьк|больш|крупн)[а-я]*/g,'$1').replace(/\s+/g,' ').trim();
+}
 function carryPortions(f,r,byId){
  var m=foundation.srLegacyMatches&&foundation.srLegacyMatches[r.id];if(!m||(m.by!=='link'&&m.by!=='ndb'))return;
  var sr=byId[m.sr];if(!sr)return;
- var have=new Set(Object.keys(f.por).map(measureKey)),from=[],own=portionMap(sr);
- Object.keys(own).forEach(function(k){if(have.has(measureKey(k))||f.por[k])return;f.por[k]=own[k];from.push(k)});
+ var have=new Set(Object.keys(f.por).map(measureHead)),from=[],own=portionMap(sr);
+ Object.keys(own).forEach(function(k){
+  // порция с этикетки — своя у Foundation (RACC); этикеточная мера SR вторую кнопку «порция с этикетки» не добавляет
+  if(/RACC|NLEA/i.test(k)||f.por[k])return;
+  var h=measureHead(k);if(have.has(h))return;
+  have.add(h);f.por[k]=own[k];from.push(k);
+ });
  if(!from.length)return;
  f.porFrom={};from.forEach(function(k){f.porFrom[k]=m.sr});
  f.sourceNotes+=' Меры без пары в Foundation ('+from.length+') — вес из USDA SR Legacy, тот же продукт ('+m.sr+').';
@@ -135,7 +146,8 @@ function load(force){
   state='loading';if(root.MealCatalog)root.MealCatalog.renderSettings();
   pending=Promise.resolve().then(function(){return root.HappyFoodLibraries.getJson('usda')}).then(function(input){var n=ingest(input);refresh();return n}).catch(function(){state='fail';if(root.MealCatalog)root.MealCatalog.renderSettings();return 0}).finally(function(){pending=null});
  }
- return Promise.all([pending||records.length,loadFoundation(force)]).then(function(results){return results[0]});
+ // Foundation — после SR: меры из пары SR переносятся при сборке списка, без SR у сортового яблока осталась бы одна RACC (09.12.2026)
+ return Promise.resolve(pending||records.length).then(function(n){return loadFoundation(force).then(function(){return n})});
 }
 function dateLabel(iso){return iso.split('-').reverse().join('.')}
 function settingsHTML(){
@@ -160,6 +172,6 @@ function srMatch(id){
  var replacements=foundation&&foundation.legacySearchReplacements;
  return match&&(!replacements||replacements[match.sr]===id)?match:null;
 }
-root.MealUSDA={unitLabel:unitLabel,unitWord:unitWord,amountText:amountText,setUnits:setUnits,units:function(){return UNITS},carbHTML:carbHTML,legacyReplacement:legacyReplacement,srMatch:srMatch,ingest:ingest,ingestFoundation:ingestFoundation,append:append,load:load,settingsHTML:settingsHTML,infoHTML:infoHTML,count:function(){return records.length},status:function(){return state}};
+root.MealUSDA={unitLabel:unitLabel,unitWord:unitWord,amountText:amountText,setUnits:setUnits,units:function(){return UNITS},carbHTML:carbHTML,legacyReplacement:legacyReplacement,srMatch:srMatch,pairOf:function(id){return foundation&&foundation.srLegacyMatches&&foundation.srLegacyMatches[id]||null},ingest:ingest,ingestFoundation:ingestFoundation,append:append,load:load,settingsHTML:settingsHTML,infoHTML:infoHTML,count:function(){return records.length},status:function(){return state}};
 if(root.document)root.document.addEventListener('click',function(ev){if(ev.target.closest('[data-usda-retry]'))load(true)});
 })(typeof window!=='undefined'?window:globalThis);
