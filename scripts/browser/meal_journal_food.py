@@ -107,7 +107,7 @@ with sync_playwright() as p:
     cards2 = meal.evaluate("()=>[...document.querySelectorAll('.happy-card')].map(x=>x.innerText.replace(/\\u00a0/g,' '))")
     extra2 = [c for c in cards2 if c.startswith("Дополнительные показатели источника")]
     check("карточка лосося: «Пальмитиновая 16:0» в своей группе, зола осталась в «Дополнительных показателях источника»",
-          any("Пальмитиновая 16:0" in c for c in cards2 if not c.startswith("Дополнительные")) and bool(extra2) and "Ash" in extra2[0] and "SFA 16:0" not in extra2[0])
+          any("Пальмитиновая 16:0" in c for c in cards2 if not c.startswith("Дополнительные")) and bool(extra2) and ("Ash" in extra2[0] or "Зола" in extra2[0]) and "SFA 16:0" not in extra2[0])
     # карточка продукта: кофеин — строкой в «Других веществах», а не в «Дополнительных показателях источника»
     meal.evaluate("(fid)=>MealControls.product({fid:fid,g:100})", CHOCOLATE); meal.wait_for_timeout(800)
     cards = meal.evaluate("()=>[...document.querySelectorAll('.happy-card')].map(x=>x.innerText.replace(/\\u00a0/g,' '))")

@@ -38,9 +38,9 @@ with sync_playwright() as p:
         meal.evaluate("()=>document.getElementById('mealSource-USDA').click()"); meal.wait_for_timeout(700)
     ok = wait_for(meal, lambda: meal.evaluate("()=>!!FOODS['" + RICE + "']"), 60)
     meal.wait_for_timeout(800)
-    stat = meal.evaluate("()=>{const u=Object.values(FOODS).filter(f=>f.catalogSource==='USDA');return {all:u.length,ru:u.filter(f=>f.names&&f.names.ru).length}}")
+    stat = meal.evaluate("()=>{const u=Object.values(FOODS).filter(f=>f.catalogSource==='USDA'&&f.catalogDataset!=='foundation');return {all:u.length,ru:u.filter(f=>f.names&&f.names.ru).length}}")
     out["usda"] = stat
-    check("USDA загружен: 7 793 продукта, у всех русское название", ok and stat == {"all": 7793, "ru": 7793})
+    check("USDA SR Legacy загружен: 7 793 продукта, у всех русское название", ok and stat == {"all": 7793, "ru": 7793})
     names = meal.evaluate("(ids)=>ids.map(i=>FOODS[i]?FOODS[i].n:null)", [RICE, CHEESECAKE, APRICOT_JAM])
     out["names"] = names
     check("рис: «Рис, белый, длиннозёрный, обычный, обогащённый, приготовленный»", names[0] == "Рис, белый, длиннозёрный, обычный, обогащённый, приготовленный")

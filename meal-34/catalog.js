@@ -96,7 +96,16 @@ function infoHTMLBase(f){
  (isMext?'<p class="happy-note">'+esc(firstSentence(f.sourceNotes||'На 100 г съедобной части.'))+'</p>':'')+(url&&/^https:\/\/(?:www\.mext\.go\.jp|fooddb\.mext\.go\.jp)\//.test(url)?'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">Таблицы MEXT ↗</a>':'')+
  (f.recipe?'<details><summary>Ингредиенты</summary><ul>'+f.recipe.ingredients.map(i=>'<li>'+esc(i.name)+' — '+i.grams+' г</li>').join('')+'</ul><p class="happy-note">Выход: '+f.recipe.yieldGrams+' г.</p></details>':'')+'</section>';
 }
-function sourceFooter(f){if(root.MealKfct&&root.MealKfct.owns(f))return root.MealKfct.footer(f);if(root.MealDesserts&&root.MealDesserts.owns(f))return root.MealDesserts.footer(f);if(root.MealPreserves&&root.MealPreserves.owns(f))return root.MealPreserves.footer(f);if(root.MealUzbek&&root.MealUzbek.owns(f))return root.MealUzbek.footer(f);var ref=verifiedReference(f);if(ref)return ref.kind==='KAV'?'Happy Meal · региональная библиотека':'BLS 4.0 · Max Rubner-Institut (2025)';return f.catalogSource==='USDA'?'USDA FoodData Central · SR Legacy (2018)':f.catalogSource==='MEXT'?'MEXT · таблицы 2023':mextRecipe(f)?'Happy Meal · состав по ингредиентам MEXT':f.catalogSource?'Источник не указан':null}
+function sourceFooter(f){
+ if(f.catalogSource==='USDA'&&f.catalogDataset==='foundation')return 'USDA FoodData Central · Foundation Foods ('+String(f.sourceInfo.version).slice(0,4)+')';
+ if(root.MealKfct&&root.MealKfct.owns(f))return root.MealKfct.footer(f);
+ if(root.MealDesserts&&root.MealDesserts.owns(f))return root.MealDesserts.footer(f);
+ if(root.MealPreserves&&root.MealPreserves.owns(f))return root.MealPreserves.footer(f);
+ if(root.MealUzbek&&root.MealUzbek.owns(f))return root.MealUzbek.footer(f);
+ var ref=verifiedReference(f);
+ if(ref)return ref.kind==='KAV'?'Happy Meal · региональная библиотека':'BLS 4.0 · Max Rubner-Institut (2025)';
+ return f.catalogSource==='USDA'?'USDA FoodData Central · SR Legacy (2018)':f.catalogSource==='MEXT'?'MEXT · таблицы 2023':mextRecipe(f)?'Happy Meal · состав по ингредиентам MEXT':f.catalogSource?'Источник не указан':null;
+}
 /* Meal 31.1: значения без лишних знаков — ккал целыми, от 100 — целыми, от 1 — до десятых, меньше 1 — две значащие цифры */
 function num(v,unit){var a=Math.abs(v),o=/ккал|kcal/i.test(unit||'')||a>=100?{maximumFractionDigits:0}:a>=1?{maximumFractionDigits:1}:{maximumSignificantDigits:2};return new Intl.NumberFormat('ru-RU',o).format(v)}
 function amount(v,unit,field){
