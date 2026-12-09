@@ -13,7 +13,7 @@ subprocess.run(['node', '--test', str(Path(__file__).resolve().parents[2] / 'scr
 # сценарии бота идут подряд на одном аккаунте: «правка с другого устройства» (синхронизация хранилища) могла вернуть записи прошлого сценария
 # в уже очищенный дневник. Для проверки бота она не нужна — отключается один раз (25.11.2026)
 RESET = """()=>{if(!window.__noRemote){window.__noRemote=1;try{MealData.onRemote(function(){})}catch(e){}}DB.days={};DB.favs=[];DB.words={};try{localStorage.removeItem('happy-meal-bot-combos')}catch(e){};curDate=todayISO();CH.meal=newChat('meal');D=CH.meal;return true}"""
-RECS = """()=>{const o=[];Object.keys(DB.days).sort().forEach(d=>(DB.days[d].items||[]).forEach(x=>{const f=FOODS[x.fid];o.push({date:d,n:f?f.n:String(x.fid),q:x.q,u:x.u,g:x.g,t:x.t||null,tm:x.tm||0,sec:x.sec,tap:x.tap||null})}));return o}"""
+RECS = """()=>{const o=[];Object.keys(DB.days).sort().forEach(d=>(DB.days[d].items||[]).forEach(x=>{const f=FOODS[x.fid];o.push({date:d,fid:x.fid,n:f?f.n:String(x.fid),q:x.q,u:x.u,g:x.g,t:x.t||null,tm:x.tm||0,sec:x.sec,tap:x.tap||null})}));return o}"""
 SAY = """(arg)=>{const text=Array.isArray(arg)?arg[0]:arg;const m={id:'m'+(++D.seq),who:'me',kind:'text',text};if(Array.isArray(arg)&&arg[1])m.eaten=true;D.msgs.push(m);const h=respond(m);D.msgs.push({who:'bot',kind:'reply',html:h});
  const S=D.bot||{pend:[],ask:null};return {html:h,pend:S.pend.length,ask:S.ask?S.ask.kind:null}}"""
 TAP = """(target)=>{const [label,rendered]=Array.isArray(target)?target:[target,false];
@@ -37,6 +37,7 @@ def name_ok(spec, name):
 def rec_ok(want, r, check_time=True):
     spec, g = want[0], want[1]; extra = want[2] if len(want) > 2 else {}
     if not name_ok(spec, r["n"]): return False
+    if "fid" in extra and r.get("fid") != extra["fid"]: return False
     if "grams_by_unit" in extra:
         if r.get("u") not in extra["grams_by_unit"]: return False
         g = extra["grams_by_unit"][r["u"]]
@@ -125,6 +126,9 @@ with sync_playwright() as p:
         # Ответ о весе проверяется с неизвестной мерой; остальные сценарии сохраняют прежнюю среду.
         own_units = page.evaluate("()=>JSON.stringify(DB.units||{})") if s.get("fresh_units") else None
         if own_units is not None: page.evaluate("()=>{DB.units={};rebuildLib();return true}")
+        catalog_lang = s.get("catalog_lang")
+        if catalog_lang:
+            old_catalog_lang = page.evaluate("(lang)=>{const old=DB.catalogLang||'ru';DB.catalogLang=lang;rebuildLib();return old}", catalog_lang)
         if s.get("fav"): page.evaluate(FAV, s["fav"])
         if s.get("chip"): page.evaluate(CHIP, s["chip"])
         html, asked = "", False
@@ -149,6 +153,8 @@ with sync_playwright() as p:
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})
         if verdict == "ошибка": bad.append("%s: %s — %s" % (s["id"], why, "; ".join(out["rows"][-1]["records"])[:160]))
         if own_units is not None: page.evaluate("(u)=>{DB.units=JSON.parse(u);rebuildLib();return true}", own_units)
+        if catalog_lang:
+            page.evaluate("(lang)=>{DB.catalogLang=lang;rebuildLib()}", old_catalog_lang)
     if fresh_only:
         Path(sys.argv[-1]).write_text(json.dumps(out["rows"], ensure_ascii=False), encoding="utf-8")
         b.close()

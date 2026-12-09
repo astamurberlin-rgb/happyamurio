@@ -62,6 +62,19 @@ if haiku:
 if badge:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'keyboard-badge.js'), os.path.join(out, 'lab', 'keyboard-badge.js'))
 
+# Каталоги Meal из невыпущенной ветки (09.12.2026): файл scripts/lab/meal-libraries.ref в общей ветке lab-meal называет ветку
+# или изменение каталогов. Только в копии лаборатории: в приложении и на сайте остаётся meal-libraries.
+ref_file = os.path.join(repo, 'scripts', 'lab', 'meal-libraries.ref')
+if app == 'meal' and os.path.exists(ref_file):
+    ref = [x.strip() for x in open(ref_file, encoding='utf-8') if x.strip() and not x.startswith('#')][0]
+    assert re.fullmatch(r'[\w./-]+', ref), 'в meal-libraries.ref не ветка и не изменение'
+    lib = os.path.join(out, folder, 'food-libraries.js')
+    t = open(lib, encoding='utf-8').read()
+    old = '/happyamurio/meal-libraries/manifest.json'
+    assert t.count(old) == 1, 'в food-libraries.js нет адреса каталогов'
+    open(lib, 'w', encoding='utf-8').write(t.replace(old, '/happyamurio/' + ref + '/manifest.json'))
+    print('meal: каталоги из', ref)
+
 title = 'Лаборатория · Happy ' + NAMES[app]
 page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()
