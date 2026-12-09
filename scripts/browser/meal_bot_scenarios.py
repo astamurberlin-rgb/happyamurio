@@ -5410,17 +5410,16 @@ ACTS += [
 
 # --- Codex: USDA Foundation ---
 S += [
-    dict(id="Уф-01", clock=D, mode="rec", msgs=["азимина 100 г"],
-         want=[("азимина", 100, {"fid": "usdaf:2727577"})], fresh_catalog=True),
-    dict(id="Уф-02", clock=D, mode="rec", msgs=["100 g pawpaw"],
-         want=[("pawpaw", 100, {"fid": "usdaf:2727577"})], catalog_lang="en", fresh_catalog=True),
+    # 09.12.2026, Астамур: карточки Foundation без калорий (азимина) в поиск и боту не идут — бот ничего не записывает
+    dict(id="Уф-01", clock=D, mode="none", msgs=["азимина 100 г"], want=[], fresh_catalog=True),
+    dict(id="Уф-02", clock=D, mode="none", msgs=["100 g pawpaw"], want=[], catalog_lang="en", fresh_catalog=True),
     dict(id="Уф-03", clock=D, mode="rec", msgs=["ломтик ресторанной ветчины"],
          want=[("ветчина ресторанная", 16.2, {"fid": "usdaf:746952", "grams_by_unit": {"slice": 16.2}})],
          fresh_catalog=True),
     dict(id="Уф-04", clock=D, mode="rec", msgs=["ресторанное блюдо латиноамериканское тамале свиное 100 г"],
          want=[("тамале свиное", 100, {"fid": "usdaf:334628"})], fresh_catalog=True),
     dict(id="Уф-05", clock=D, mode="none", msgs=["сколько белка в 200 г азимины"],
-         want=[], reply="2,3 г", read_only=True, fresh_catalog=True),
+         want=[], reply="Не понял, какой продукт", read_only=True, fresh_catalog=True),
     dict(id="Уф-06", clock=D, mode="rec", msgs=["укроп свежий 10 г"],
          want=[("укроп свежий", 10, {"fid": "usda:172233"})], fresh_catalog=True),
     dict(id="Уф-07", clock=D, mode="rec", msgs=["ломтик пепперони"],
@@ -5439,4 +5438,12 @@ S += [
     dict(id="Уф-12", clock=D, mode="rec", msgs=["гренни смит 140 г"], want=[("гренни", 140, {"fid": "usdaf:1750342"})]),
     dict(id="Уф-13", clock=D, mode="rec", msgs=["съел яблоко гренни смит"], want=[("гренни", 167, {"fid": "usdaf:1750342"})]),
     dict(id="Уф-14", clock=D, mode="rec", msgs=["оливковое масло 10 г"], want=[("масло олив", 10)]),
+    # 09.12.2026, Астамур: extra virgin и другие названия — обычное оливковое масло (словарь, speech_fixes sf_olive_ev_*)
+    dict(id="Уф-15", clock=D, mode="rec", msgs=["оливковое масло extra virgin 10 г"], want=[("масло олив", 10)]),
+    dict(id="Уф-16", clock=D, mode="rec", msgs=["10 г масла оливкового первого холодного отжима"], want=[("масло олив", 10)]),
+    dict(id="Уф-17", clock=D, mode="rec", msgs=["экстра вирджин 10 г"], want=[("масло олив", 10)]),
+    dict(id="Уф-18", clock=D, mode="rec", msgs=["cold pressed оливковое масло 10 г"], want=[("масло олив", 10)]),
+    dict(id="Уф-19", clock=D, mode="rec", msgs=["10 г olivenöl"], want=[("масло олив", 10)]),
+    dict(id="Уф-20", clock=D, mode="rec", msgs=["нерафинированное оливковое масло 10 г"], want=[("масло олив", 10)]),
+    dict(id="Уф-21", clock=D, mode="rec", msgs=["ложка оливкового масла extra virgin"], want=[("масло олив", None)]),
 ]
