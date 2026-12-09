@@ -1515,6 +1515,623 @@
     ]
   },
   {
+    "code": "10000",
+    "en": "Winkle, cooked",
+    "fr": "Bigorneau, cuit",
+    "ru": "Литорина (морская улитка), приготовленная",
+    "aliases": [
+      "bigorneau, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10001",
+    "en": "Squid, raw",
+    "fr": "Calmar ou calamar ou encornet, cru",
+    "ru": "Кальмар, сырой",
+    "aliases": [
+      "calmar ou calamar ou encornet, cru"
+    ]
+  },
+  {
+    "code": "10002",
+    "en": "Squid fritter, Roman-style, prepacked",
+    "fr": "Calmar ou calamar ou encornet, à la romaine (beignet), préemballé",
+    "ru": "Кальмар по-римски (в кляре), в заводской упаковке",
+    "aliases": [
+      "calmar ou calamar ou encornet, a la romaine (beignet), preemballe"
+    ]
+  },
+  {
+    "code": "10003",
+    "en": "Scallop, with coral, raw",
+    "fr": "Coquille Saint-Jacques, noix et corail, crue",
+    "ru": "Морской гребешок Сен-Жак, мускул и половая железа, сырые",
+    "aliases": [
+      "coquille saint-jacques, noix et corail, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10004",
+    "en": "Scallop, with coral, cooked",
+    "fr": "Coquille Saint-Jacques, noix et corail, cuite",
+    "ru": "Морской гребешок Сен-Жак, мускул и половая железа, приготовленные",
+    "aliases": [
+      "coquille saint-jacques, noix et corail, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10005",
+    "en": "Flaked crab and/or decorticated crab leg, canned, drained",
+    "fr": "Crabe, miettes et ou pattes décortiquées, appertisé, égoutté",
+    "ru": "Краб, кусочки мяса или очищенные ноги либо их смесь, консервы без заливки",
+    "aliases": [
+      "crabe, miettes et ou pattes decortiquees, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "10006",
+    "en": "Grey shrimp, boiled",
+    "fr": "Crevette grise, cuite",
+    "ru": "Креветка серая, приготовленная",
+    "aliases": [
+      "crevette grise, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10007",
+    "en": "Shrimp or prawn, boiled",
+    "fr": "Crevette, cuite",
+    "ru": "Креветка, приготовленная",
+    "aliases": [
+      "crevette, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10008",
+    "en": "Snail, raw",
+    "fr": "Escargot, cru",
+    "ru": "Улитка наземная, сырая",
+    "aliases": [
+      "escargot, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10009",
+    "en": "Lobster, boiled/cooked in water",
+    "fr": "Homard, bouilli/cuit à l'eau",
+    "ru": "Омар, отварной",
+    "aliases": [
+      "homard, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10010",
+    "en": "Lobster, raw",
+    "fr": "Homard, cru",
+    "ru": "Омар, сырой",
+    "aliases": [
+      "homard, cru"
+    ]
+  },
+  {
+    "code": "10011",
+    "en": "Oyster, raw",
+    "fr": "Huître, sans précision, crue",
+    "ru": "Устрица без уточнения вида, сырая",
+    "aliases": [
+      "huitre, sans precision, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10012",
+    "en": "Norway lobster or scampi, breaded, fried",
+    "fr": "Langoustine, panée, frite",
+    "ru": "Лангустин в панировке, жаренный во фритюре",
+    "aliases": [
+      "langoustine, panee, frite"
+    ]
+  },
+  {
+    "code": "10013",
+    "en": "Mussel, boiled/cooked in water",
+    "fr": "Moule, bouillie/cuite à l'eau",
+    "ru": "Мидия, отварная",
+    "aliases": [
+      "moule, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10014",
+    "en": "Mussel, common, raw",
+    "fr": "Moule commune, crue",
+    "ru": "Мидия съедобная, сырая",
+    "aliases": [
+      "moule commune, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10015",
+    "en": "Spiny lobster, raw",
+    "fr": "Langouste, crue",
+    "ru": "Лангуст, сырой",
+    "aliases": [
+      "langouste, crue"
+    ]
+  },
+  {
+    "code": "10016",
+    "en": "Cuttlefish, raw",
+    "fr": "Seiche, crue",
+    "ru": "Каракатица, сырая",
+    "aliases": [
+      "seiche, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10017",
+    "en": "Clam, raw",
+    "fr": "Clam, praire ou palourde, cru",
+    "ru": "Двустворчатый моллюск (клем, прайр или венерка), сырой",
+    "aliases": [
+      "clam, praire ou palourde, cru"
+    ]
+  },
+  {
+    "code": "10018",
+    "en": "Octopus, common, raw",
+    "fr": "Poulpe, cru",
+    "ru": "Осьминог, сырой",
+    "aliases": [
+      "poulpe, cru"
+    ]
+  },
+  {
+    "code": "10019",
+    "en": "Whelk, raw",
+    "fr": "Bulot ou buccin, cru",
+    "ru": "Трубач (морская улитка), сырой",
+    "aliases": [
+      "bulot ou buccin, cru"
+    ]
+  },
+  {
+    "code": "10020",
+    "en": "Whelk, cooked",
+    "fr": "Bulot ou buccin, cuit",
+    "ru": "Трубач (морская улитка), приготовленный",
+    "aliases": [
+      "bulot ou buccin, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10021",
+    "en": "Shrimp or prawn, raw",
+    "fr": "Crevette, crue",
+    "ru": "Креветка, сырая",
+    "aliases": [
+      "crevette, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10022",
+    "en": "Spiny lobster, boiled/cooked in water",
+    "fr": "Langouste, bouillie/cuite à l'eau",
+    "ru": "Лангуст, отварной",
+    "aliases": [
+      "langouste, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10023",
+    "en": "Shrimp fritters",
+    "fr": "Beignet de crevette",
+    "ru": "Креветка в кляре",
+    "aliases": [
+      "beignet de crevette"
+    ]
+  },
+  {
+    "code": "10024",
+    "en": "Norway lobster, raw",
+    "fr": "Langoustine, crue",
+    "ru": "Лангустин, сырой",
+    "aliases": [
+      "langoustine, crue"
+    ]
+  },
+  {
+    "code": "10025",
+    "en": "Crab, boiled/cooked in water",
+    "fr": "Crabe ou tourteau, bouilli/cuit à l'eau",
+    "ru": "Краб, в том числе съедобный краб, отварной",
+    "aliases": [
+      "crabe ou tourteau, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10026",
+    "en": "Mediterranean mussel, raw",
+    "fr": "Moule de Méditerranée, crue",
+    "ru": "Мидия средиземноморская, сырая",
+    "aliases": [
+      "moule de mediterranee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10027",
+    "en": "Clam, boiled/cooked in water",
+    "fr": "Clam, praire ou palourde, bouilli/cuit à l'eau",
+    "ru": "Двустворчатый моллюск (клем, прайр или венерка), отварной",
+    "aliases": [
+      "clam, praire ou palourde, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10028",
+    "en": "Mussel, canned in brine, drained",
+    "fr": "Moules, au naturel, appertisées, égouttées",
+    "ru": "Мидии в собственном соку, консервированные, без заливки",
+    "aliases": [
+      "moules, au naturel, appertisees, egouttees"
+    ]
+  },
+  {
+    "code": "10030",
+    "en": "Crayfish, raw",
+    "fr": "Écrevisse, crue",
+    "ru": "Рак речной, сырой",
+    "aliases": [
+      "ecrevisse, crue"
+    ]
+  },
+  {
+    "code": "10031",
+    "en": "Crayfish, cooked",
+    "fr": "Écrevisse, cuite",
+    "ru": "Рак речной, приготовленный",
+    "aliases": [
+      "ecrevisse, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10033",
+    "en": "Prawn, \"bouquet\", wild, boiled",
+    "fr": "Crevette bouquet, sauvage, cuite",
+    "ru": "Креветка-букет, дикого вылова, приготовленная",
+    "aliases": [
+      "crevette bouquet, sauvage, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10034",
+    "en": "Cockle, cooked",
+    "fr": "Coque, cuite",
+    "ru": "Сердцевидка, приготовленная",
+    "aliases": [
+      "coque, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10035",
+    "en": "Pacific oyster, raw",
+    "fr": "Huître creuse, crue",
+    "ru": "Устрица глубокая, сырая",
+    "aliases": [
+      "huitre creuse, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10036",
+    "en": "European oyster, raw",
+    "fr": "Huître plate, crue",
+    "ru": "Устрица плоская, сырая",
+    "aliases": [
+      "huitre plate, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10037",
+    "en": "Squid, boiled/cooked in water",
+    "fr": "Calmar ou calamar ou encornet, bouilli/cuit à l'eau",
+    "ru": "Кальмар, отварной",
+    "aliases": [
+      "calmar ou calamar ou encornet, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10038",
+    "en": "Shrimp or prawn, frozen, raw",
+    "fr": "Crevette, surgelée, crue",
+    "ru": "Креветка, замороженная, сырая",
+    "aliases": [
+      "crevette, surgelee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10039",
+    "en": "Crab, raw",
+    "fr": "Crabe, cru",
+    "ru": "Краб, сырой",
+    "aliases": [
+      "crabe, cru"
+    ]
+  },
+  {
+    "code": "10041",
+    "en": "Abalone or ormer or sea ear, raw",
+    "fr": "Ormeau, cru",
+    "ru": "Морское ушко, сырое",
+    "aliases": [
+      "ormeau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10042",
+    "en": "Snail in parsley butter, prepacked, cooked",
+    "fr": "Escargot en sauce au beurre persillé, préemballé, cuit",
+    "ru": "Улитка в соусе из сливочного масла с петрушкой, в заводской упаковке, приготовленная",
+    "aliases": [
+      "escargot en sauce au beurre persille, preemballe, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10043",
+    "en": "Crustacean or mollusc (average)",
+    "fr": "Fruits de mer (aliment moyen)",
+    "ru": "Морепродукты (усреднённые данные)",
+    "aliases": [
+      "fruits de mer (aliment moyen)"
+    ]
+  },
+  {
+    "code": "10044",
+    "en": "Norway lobster, boiled/cooked in water",
+    "fr": "Langoustine, bouillie/cuite à l'eau",
+    "ru": "Лангустин, отварной",
+    "aliases": [
+      "langoustine, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10045",
+    "en": "Scallop, without coral, raw",
+    "fr": "Coquille Saint-Jacques, noix, crue",
+    "ru": "Морской гребешок Сен-Жак, мускул, сырой",
+    "aliases": [
+      "coquille saint-jacques, noix, crue"
+    ]
+  },
+  {
+    "code": "10048",
+    "en": "American or Canadian sea scallop, without coral, raw",
+    "fr": "Pecten d'Amérique ou peigne du Canada, noix, crue",
+    "ru": "Морской гребешок американский (канадский), мускул, сырой",
+    "aliases": [
+      "pecten d'amerique ou peigne du canada, noix, crue"
+    ]
+  },
+  {
+    "code": "10049",
+    "en": "Peru sea scallop, without coral, raw",
+    "fr": "Pétoncle ou peigne du Pérou, noix, crue",
+    "ru": "Морской гребешок перуанский, мускул, сырой",
+    "aliases": [
+      "petoncle ou peigne du perou, noix, crue"
+    ]
+  },
+  {
+    "code": "10057",
+    "en": "Spinous spider crab, boiled/cooked in water",
+    "fr": "Araignée de mer, bouillie/cuite à l'eau",
+    "ru": "Краб-паук, отварной",
+    "aliases": [
+      "araignee de mer, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10061",
+    "en": "White shrimp or tropical shrimp (rose), boiled",
+    "fr": "Crevette blanche ou crevette tropicale (rose), élevage, cuite",
+    "ru": "Креветка белая, или тропическая розовая, выращенная в аквакультуре, приготовленная",
+    "aliases": [
+      "crevette blanche ou crevette tropicale (rose), elevage, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10062",
+    "en": "Tropical tiger prawn, boiled",
+    "fr": "Crevette tropicale (tigrée), élevage, cuite",
+    "ru": "Креветка тропическая тигровая, выращенная в аквакультуре, приготовленная",
+    "aliases": [
+      "crevette tropicale (tigree), elevage, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10064",
+    "en": "Pinkspotted shrimp, boiled",
+    "fr": "Crevette tropicale (rose), cuite (Penaeus brasiliensis)",
+    "ru": "Креветка тропическая розовая бразильская, приготовленная",
+    "aliases": [
+      "crevette tropicale (rose), cuite (penaeus brasiliensis)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10074",
+    "en": "Winkle, raw",
+    "fr": "Bigorneau, cru",
+    "ru": "Литорина (морская улитка), сырая",
+    "aliases": [
+      "bigorneau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10079",
+    "en": "Octopus, common, cooked",
+    "fr": "Poulpe, cuit",
+    "ru": "Осьминог, приготовленный",
+    "aliases": [
+      "poulpe, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10080",
+    "en": "Seafood, cooked, frozen",
+    "fr": "Fruits de mer, mélange ou cocktail, surgelés, cuits",
+    "ru": "Морепродукты, смесь или коктейль, замороженные, приготовленные",
+    "aliases": [
+      "fruits de mer, melange ou cocktail, surgeles, cuits",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10081",
+    "en": "Mussels, in Catalan-style sauce or marinade (tomatoes), canned, drained",
+    "fr": "Moules à la sauce catalane ou escabèche (tomate), appertisée, égouttée",
+    "ru": "Мидии в каталонском соусе или маринаде эскабече с томатом, консервированные, без заливки",
+    "aliases": [
+      "moules a la sauce catalane ou escabeche (tomate), appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "10082",
+    "en": "Mussels, in a oignon and white wine broth, prepacked",
+    "fr": "Moules marinières (oignons et vin blanc), préemballées",
+    "ru": "Мидии по-моряцки с луком и белым вином, в заводской упаковке",
+    "aliases": [
+      "moules marinieres (oignons et vin blanc), preemballees"
+    ]
+  },
+  {
+    "code": "10083",
+    "en": "Mussels, filled (fat, parsley and garlic…), prepacked, raw",
+    "fr": "Moules farcies (matière grasse, persillade…), préemballées, crues",
+    "ru": "Мидии фаршированные (с жиром, чесноком и петрушкой), в заводской упаковке, сырые",
+    "aliases": [
+      "moules farcies (matiere grasse, persillade…), preemballees, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "10084",
+    "en": "Squid, fried or pan-fried, with fat",
+    "fr": "Calmar ou calamar ou encornet, frit ou poêlé avec matière grasse",
+    "ru": "Кальмар, жаренный во фритюре или на сковороде с добавлением жира",
+    "aliases": [
+      "calmar ou calamar ou encornet, frit ou poele avec matiere grasse"
+    ]
+  },
+  {
+    "code": "10086",
+    "en": "Shrimp or prawn, peeled, boiled, refrigerated, prepacked",
+    "fr": "Crevettes, décortiquées, cuites, réfrigérées, préemballées",
+    "ru": "Креветки очищенные, приготовленные, охлаждённые, в заводской упаковке",
+    "aliases": [
+      "crevettes, decortiquees, cuites, refrigerees, preemballees",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10088",
+    "en": "Crayfish, peeled, cooked, refrigerated, prepacked",
+    "fr": "Ecrevisses, décortiquées, cuites, réfrigérées, préemballées",
+    "ru": "Раки речные очищенные, приготовленные, охлаждённые, в заводской упаковке",
+    "aliases": [
+      "ecrevisses, decortiquees, cuites, refrigerees, preemballees",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10089",
+    "en": "Grey shrimp, peeled, boiled, refrigerated, prepacked",
+    "fr": "Crevettes grises, décortiquées, cuites, réfrigérées, préemballées",
+    "ru": "Креветки серые очищенные, приготовленные, охлаждённые, в заводской упаковке",
+    "aliases": [
+      "crevettes grises, decortiquees, cuites, refrigerees, preemballees",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10099",
+    "en": "Snail, without added fat, cooked",
+    "fr": "Escargot, cuit",
+    "ru": "Улитка наземная, приготовленная",
+    "aliases": [
+      "escargot, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10100",
+    "en": "Shrimp or prawn, wild, boiled",
+    "fr": "Crevette sauvage, cuite",
+    "ru": "Креветка дикого вылова, приготовленная",
+    "aliases": [
+      "crevette sauvage, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "10101",
+    "en": "Shrimp or prawn, farmed, boiled (average)",
+    "fr": "Crevette, élevage, cuite (aliment moyen)",
+    "ru": "Креветка, выращенная в аквакультуре, приготовленная (усреднённые данные)",
+    "aliases": [
+      "crevette, elevage, cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "10999",
     "en": "Chervil, dried",
     "fr": "Cerfeuil, séché",
