@@ -118,7 +118,9 @@ function wfRestRow(e,ei,si,rest){
  // Без кружка (Астамур 29.11.2026): перерыв — маленькая кнопка на линии между подходами. Нажал — под ней барабан
  // длительности и переключатель «Обратный отсчёт» (выключен — перерыв идёт от 0).
  const s=e.sets[si],up=!!s?.restUp;
- return `<div class="wf-rest-row"><button type="button" class="wf-rest-line" data-rest-drum="${ei},${si}" aria-expanded="false" aria-label="Перерыв после подхода ${si+1}: ${up?'от 0':sportDurationValue(rest)}"><span>перерыв <b class="wf-rest-time">${up?'от 0':sportDurationValue(rest)}</b></span></button></div>`;
+ // Перерыв прошёл или прерван вторым тапом по птичке — зелёный, как отмеченный подход (Астамур 08.12.2026).
+ const done=!!(s?.done&&s.restDone);
+ return `<div class="wf-rest-row"><button type="button" class="wf-rest-line${done?' wf-rest-done':''}" data-rest-drum="${ei},${si}" aria-expanded="false" aria-label="Перерыв после подхода ${si+1}: ${up?'от 0':sportDurationValue(rest)}"><span>перерыв <b class="wf-rest-time">${up?'от 0':sportDurationValue(rest)}</b></span></button></div>`;
 }
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-rest-done"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();
@@ -548,7 +550,9 @@ function wfDetailStartEdit(id){
   // Сводка: сверху одной строкой тоннаж, дистанция, время, подходы; ниже пульс и ккал (Астамур 29.11.2026).
   {const top=root.querySelector('.workout-metrics');if(top){const [,dur,sets]=top.children;let extra=root.querySelector('.workout-extra-metrics');if(!extra){extra=document.createElement('div');extra.className='workout-extra-metrics';top.after(extra);}
    const cell=(n,label)=>{if(!n)return;const v=n.querySelector('strong')?.textContent.trim(),u=n.querySelector('small')?.textContent.trim();const d=document.createElement('div');d.innerHTML=`<strong>${esc(label==='Подходы'?v:v+' '+u)}</strong><small>${label}</small>`;extra.append(d);n.remove();};
-   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');top.before(extra);}}
+   cell(dur,'Время');cell(sets,'Подходы');top.classList.add('wf-metrics-two');extra.classList.add('wf-extra-row');top.before(extra);
+   // Нет тоннажа и дистанции — пульс и ккал в ту же строку, без второй (Астамур 08.12.2026: «в одну строку уместить»).
+   if(extra.children.length<=2&&top.children.length){extra.append(...top.children);extra.classList.add('wf-one-row');top.remove();}}}
   if(wfDetailEdit?.id!==w.id){
    wfDetailEdit=null;
    head?.classList.add('wf-detail-heading');head?.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span>`);
@@ -681,19 +685,25 @@ function wfCatRefresh(form){
  else{const found=wfCatFound(q),all=q.trim()||box.dataset.all==='1',shown=all?found:found.slice(0,12);
   list.innerHTML=found.length?shown.map(e=>wfCatRow(e,ids.includes(e.id),'wf-cat-add')).join('')+(shown.length<found.length?`<button type="button" class="text-btn wf-cat-more" data-action="wf-cat-more">Показать все упражнения · ${found.length}</button>`:''):'<p class="empty">Ничего не найдено.</p>';}
  const actions=form.querySelector('.template-actions');if(actions)actions.hidden=!count;
+ const empty=form.querySelector('.wf-start-empty');if(empty)empty.hidden=!!count;
 }
 function wfCatInstall(){
  const form=document.getElementById('template-form');if(!form||form.querySelector('.wf-cat'))return;
  const add=form.querySelector(':scope > [data-action="add-template-item"]');
- const html=`<div class="wf-cat"><p class="wf-cat-label"></p><div class="library-search-row picker-search-row wf-cat-searchrow"><label class="search library-search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="template-picker-filters">${pickerFiltersMarkup()}</div><div class="wf-cat-list exercise-list"></div></div>`;
+ const html=`<div class="wf-cat"><p class="wf-cat-label"></p><div class="library-search-row picker-search-row wf-cat-searchrow"><label class="search library-search wf-cat-searchbox">${icon('magnifying-glass')}<input class="wf-cat-search" type="search" placeholder="Добавить упражнение" aria-label="Добавить упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="template-picker-filters">${pickerFiltersMarkup()}</div><div class="wf-cat-list exercise-list"></div></div>`;
  if(add)add.outerHTML=html;else{const items=form.querySelector('#template-items');if(!items)return;items.insertAdjacentHTML('afterend',html);}
  if(!form.dataset.id){const h=form.closest('.sheet')?.querySelector('.sheet-top h2,.sheet-top h1,.sheet-top .sheet-title');if(h&&/Создать/.test(h.textContent))h.textContent='Новая тренировка';}
- form.querySelector('.wf-cat').dataset.open=wfCatFormIds(form).length?'0':'1';
+ // «Начать пустую» (Астамур 08.12.2026, после живой тренировки), пока упражнений нет.
+ // 08.12 вечер: над подписью и поиском, а не в заголовке (его замечание после проверки).
+ if(!form.dataset.id){const cat=form.querySelector('.wf-cat');if(cat&&!cat.querySelector('.wf-start-empty'))cat.insertAdjacentHTML('afterbegin',`<button type="button" class="button wf-start-empty" data-action="wf-start-empty">${icon('play')} Начать тренировку</button>`);}
+ // Пока в поиске ничего не набрано, список не показываем (Астамур 08.12.2026).
+ form.querySelector('.wf-cat').dataset.open='0';
  const items=form.querySelector('#template-items');if(items)new MutationObserver(()=>wfCatRefresh(form)).observe(items,{childList:true});
  wfCatRefresh(form);
 }
 new MutationObserver(()=>wfCatInstall()).observe(document.getElementById('modal-root'),{childList:true,subtree:true});
 document.addEventListener('input',ev=>{if(!ev.target.matches?.('.wf-cat-search'))return;wfCatRefresh(ev.target.closest('#template-form'));});
+window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-start-empty"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const title=String(document.querySelector('#template-form [name=title]')?.value||'').trim();closeSheet();startWorkout(undefined,title||undefined);},true);
 window.addEventListener('click',ev=>{const b=ev.target.closest?.('[data-action="wf-cat-more"]');if(!b)return;ev.preventDefault();ev.stopImmediatePropagation();const box=b.closest('.wf-cat');box.dataset.all='1';wfCatRefresh(b.closest('#template-form'));},true);
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-cat-add"]');if(!b)return;
@@ -709,7 +719,7 @@ window.addEventListener('click',ev=>{
 wfPlanAddPicker=function(id){
  const ids=()=>(wfPlanTemplate(id)?.items||[]).map(i=>i[0]);
  const list=q=>{const have=ids(),found=wfCatFound(q).slice(0,120);return `<div class="exercise-list">${found.map(e=>wfCatRow(e,have.includes(e.id),'wfd-multi-add')).join('')||'<p class="empty">Ничего не найдено.</p>'}</div>`;};
- openSheet('Добавить упражнения',`<div class="library-search-row picker-search-row"><label class="search library-search">${icon('magnifying-glass')}<input id="wf-plan-search" type="search" placeholder="Найти упражнение" aria-label="Найти упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="picker-filters">${pickerFiltersMarkup()}</div><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
+ openSheet('Добавить упражнения',`<div class="library-search-row picker-search-row"><label class="search library-search">${icon('magnifying-glass')}<input id="wf-plan-search" type="search" placeholder="Добавить упражнение" aria-label="Добавить упражнение" autocomplete="off"></label>${pickerToggleMarkup()}</div><div id="picker-filters">${pickerFiltersMarkup()}</div><div id="wf-plan-results" data-wf-plan-target="${esc(id)}">${list('')}</div>`);
  const input=document.getElementById('wf-plan-search');input?.addEventListener('input',()=>{document.getElementById('wf-plan-results').innerHTML=list(input.value);});
  wfPlanMultiList=list;
 };
@@ -977,10 +987,142 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,()=
 // §24 Идёт перерыв — его плашка «перерыв 1:00» и дуга вокруг галочки зелёные, как виджет перерыва (Астамур 01.12.2026).
 setInterval(()=>{
  const c=typeof engineRestContext==='function'&&state.active?engineRestContext():null,key=c?`${c.ei},${c.si}`:'';
- document.querySelectorAll('.wf-rest-line[data-rest-drum]').forEach(b=>b.classList.toggle('wf-rest-live',!!key&&b.dataset.restDrum===key));
+ document.querySelectorAll('.wf-rest-line[data-rest-drum]').forEach(b=>{const on=!!key&&b.dataset.restDrum===key;b.classList.toggle('wf-rest-live',on);
+  // Пилюля перерыва заполняется зелёным постепенно, как индикатор (Астамур 08.12.2026).
+  if(on){const p=c.progress;b.style.setProperty('--wf-rest-p',String(Math.max(0,Math.min(100,Number(p)||0))));}else b.style.removeProperty('--wf-rest-p');});
 },200);
 // §26 Просмотр листа: все упражнения сразу раскрыты, вид тот же; «+ Подход» и «+ Перерыв» — только в «Редактировать» (Астамур 04.12.2026).
 {const cardBeforeAllOpen=wfPlanCard;wfPlanCard=function(t,item,i){if(wfPlanReorder)return cardBeforeAllOpen(t,item,i);const keep=wfPlanOpen;wfPlanOpen={id:t.id,i};try{return cardBeforeAllOpen(t,item,i);}finally{wfPlanOpen=keep;}};}
 // §27 Просмотр листа — только чтение: числа и названия подходов не правятся, клавиатура не открывается, строки не смахиваются; правка — после «Редактировать» (Астамур 04.12.2026).
 {let q=0;const lock=()=>{q=0;document.querySelectorAll('.wf-plan-body.wf-plan-view input,.wf-plan-body.wf-plan-view textarea').forEach(i=>{if(!i.readOnly){i.readOnly=true;i.tabIndex=-1;i.dataset.wfViewLock='1';}});};
  new MutationObserver(()=>{if(!q)q=requestAnimationFrame(lock);}).observe(document.documentElement,{childList:true,subtree:true});}
+
+/* Второй тап по птичке (Астамур 08.12.2026, после живой тренировки): первый тап отмечает подход и запускает
+ * перерыв после него; второй тап по той же птичке, пока этот перерыв идёт, прерывает перерыв, а подход остаётся
+ * отмеченным — как «Дальше» на плашке перерыва. Перерыв уже кончился — тап снимает отметку, как раньше. */
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="set-done"]');if(!b||!state.active)return;
+ const ei=Number(b.dataset.ei),si=Number(b.dataset.si),s=state.active.exercises[ei]?.sets[si];if(!s?.done)return;
+ const c=typeof engineRestContext==='function'?engineRestContext():null;
+ if(!c||c.finished||c.ei!==ei||c.si!==si)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ finishFloatingRest();persist();const y=window.scrollY;render();window.scrollTo(0,y);updateFloatingRest();goToNextSet(ei,si);
+ try{navigator.vibrate?.(8)}catch{}
+},true);
+
+/* Поиск не только по названию (Астамур 08.12.2026, после живой тренировки: «турник» не находил подтягивания).
+ * У каждого упражнения есть скрытый набор слов (✱ поисковый индекс): оборудование с обиходными синонимами
+ * (перекладина = турник), группы из фильтра (Турники, Тренажёрный зал, свои группы), группы мышц и их синонимы.
+ * Каждое слово запроса должно найтись в названии или в этом наборе; окончания не мешают («на турнике», «ногам»).
+ * Справочник упражнений не меняется: набор собирается в приложении. */
+const wfSearchEquipmentWords={pull_up_bar:['турник','перекладина'],low_bar:['турник','низкая перекладина'],parallel_bars:['брусья'],barbell:['штанга','гриф'],ez_bar:['штанга','гриф'],trap_bar:['гриф'],dumbbell:['гантели','гантель'],kettlebell:['гиря','гири'],machine:['тренажер'],cable_station:['тренажер','блок','кроссовер','трос'],resistance_band:['резинка','лента','эспандер'],bench:['скамья','скамейка','лавка'],suspension_straps:['петли','trx'],ab_wheel:['ролик','колесо'],step_platform:['степ','платформа'],external_load:['отягощение','вес','блин'],dip_belt:['пояс'],rack:['стойка','рама'],chair:['стул'],wall:['стена'],doorway:['дверь','проем'],support:['опора'],back_extension_bench:['гиперэкстензия','скамья']};
+const wfSearchMuscleWords={legs:['ноги','ног','бедра','квадрицепс'],back:['спина','спин','широчайшие'],chest:['грудь','груд'],shoulders:['плечи','плеч','дельты'],arms:['руки','рук','бицепс','трицепс'],glutes:['ягодицы','ягодиц'],core:['пресс','живот','кор']};
+const wfSearchSkip=new Set(['на','с','со','в','во','для','и','по','к','у','от']);
+const wfSearchNorm=s=>String(s||'').toLowerCase().replaceAll('ё','е');
+// Набор слов в два ряда: оборудование и мышцы точнее (ряд 2), группы из фильтра шире (ряд 1): в группу «Турники»
+// входят и приседания, поэтому по «турник» сначала идут упражнения на перекладине, потом остальные из группы.
+function wfSearchWords(e){
+ const eq=Array.isArray(e.equipment)?e.equipment:[],near=[],wide=[];
+ for(const k of eq)near.push(SEED.equipment?.[k]||k,...(wfSearchEquipmentWords[k]||[]));
+ if(!eq.length||e.category==='Без оборудования')near.push('без оборудования','свой вес');
+ try{for(const m of exerciseMuscles(e))near.push(muscleGroups.find(([id])=>id===m)?.[1]||'',...(wfSearchMuscleWords[m]||[]));}catch{}
+ if(e.category)wide.push(e.category);
+ try{for(const g of exerciseSports(e))wide.push(exerciseGroups().find(x=>x.id===g)?.name||'');}catch{}
+ const split=a=>wfSearchNorm(a.join(' ')).split(/[^a-zа-я0-9-]+/).filter(Boolean);
+ return {near:split(near),wide:split(wide)};
+}
+function wfSearchWordHit(word,index){
+ const stem=word.length>=6?word.slice(0,-2):word.length===5?word.slice(0,-1):word;
+ return index.some(x=>x.startsWith(stem)||(x.length>=3&&word.startsWith(x)));
+}
+let wfMatchesByName=null;
+// 3 — нашлось в названии, 2 — по оборудованию или мышцам, 1 — только по группе, 0 — не подходит.
+function wfSearchScore(e,q){
+ if(!String(q||'').trim())return 3;
+ if(wfMatchesByName(e,q))return 3;
+ if(!e?.id||(typeof retiredFamilyIds!=='undefined'&&retiredFamilyIds.has(e.id)))return 0;
+ const words=wfSearchNorm(q).split(/\s+/).filter(w=>w&&!wfSearchSkip.has(w));if(!words.length)return 0;
+ const index=wfSearchWords(e);let score=3;
+ for(const w of words){const r=wfMatchesByName(e,w)?3:w.length<3?0:wfSearchWordHit(w,index.near)?2:wfSearchWordHit(w,index.wide)?1:0;if(!r)return 0;score=Math.min(score,r);}
+ return score;
+}
+{const matchesBeforeIndex=matches;wfMatchesByName=matchesBeforeIndex;
+ matches=function(e,q){return wfSearchScore(e,q)>0;};}
+// Самые точные — первыми; внутри ряда порядок справочника. Есть совпадения по названию, оборудованию или мышцам —
+// упражнения, которые попали только по группе, не показываем (по «турник» не выходят приседания из группы «Турники»).
+// Один порядок в Каталоге и в листе «Добавить упражнения» (Астамур 08.12.2026).
+function wfSearchRank(list,q){
+ if(!String(q||'').trim())return list;
+ const rows=list.map((e,i)=>[e,wfSearchScore(e,q),i]),top=Math.max(0,...rows.map(r=>r[1]));
+ return rows.filter(r=>r[1]>0&&(top<2||r[1]>=2)).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(r=>r[0]);
+}
+{const resultsBeforeRank=templateExerciseResults;templateExerciseResults=function(q=''){return wfSearchRank(resultsBeforeRank(q),q);};}
+{const filteredBeforeRank=filteredExercises;filteredExercises=function(q=query){return wfSearchRank(filteredBeforeRank(q),q);};}
+
+/* Порядок упражнений долгим нажатием на название (Астамур 08.12.2026, его «да»): задержал палец на названии —
+ * карточка приподнимается, тянешь выше или ниже, отпустил — порядок сохранён. В идущей тренировке это единственный
+ * способ; в программе — вместе с ⋯ → «Изменить порядок». Короткий тап по названию работает как раньше. */
+let wfLift=null,wfLiftClickUntil=0;
+function wfScrollParent(el){for(let n=el.parentElement;n&&n!==document.body;n=n.parentElement){const o=getComputedStyle(n).overflowY;if((o==='auto'||o==='scroll')&&n.scrollHeight>n.clientHeight)return n;}return document.scrollingElement;}
+const WF_LIFT_MS=450;
+function wfLiftCards(g){return g.kind==='active'?[...g.list.querySelectorAll(':scope > [data-exercise-card]')]:[...g.list.querySelectorAll(':scope > .wf-plan-card')];}
+document.addEventListener('pointerdown',ev=>{
+ if(ev.button>0||wfLift)return;
+ const t=ev.target.closest?.('.set-card .exercise-collapse,.wf-plan-card .wf-plan-toggle');if(!t)return;
+ const kind=t.matches('.exercise-collapse')?'active':'plan';
+ const card=kind==='active'?t.closest('[data-exercise-card]'):t.closest('.wf-plan-card');const list=card?.parentElement;if(!card||!list)return;
+ if(kind==='plan'&&wfPlanReorder)return;
+ const g={kind,el:t,card,list,x:ev.clientX,y:ev.clientY,lastY:ev.clientY,pid:ev.pointerId,on:false};
+ if(wfLiftCards(g).length<2)return;
+ g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;g.top0=card.getBoundingClientRect().top;g.sc=wfScrollParent(card);card.classList.add('wf-lifting');
+  // Все упражнения сворачиваются, тянешь уже свёрнутые (Астамур 08.12.2026). Отпустил — раскрыты как были.
+  if(kind==='active')wfLiftCards(g).forEach(c=>c.classList.add('is-collapsed'));list.classList.add('wf-lift-all');
+  // Карточка остаётся на своём месте (Астамур 08.12.2026: «прыгает наверх»): после сворачивания прокручиваем
+  // лист так, чтобы её верх остался под пальцем там же, где был; чего не хватило прокрутки — добираем сдвигом.
+  {const q=card.getBoundingClientRect(),sc=g.sc;sc.scrollTop+=q.top-g.top0;
+   const r=card.getBoundingClientRect(),rest=g.top0-r.top;g.y=g.lastY-rest;card.style.transform=`translateY(${rest}px)`;}
+  if(typeof exerciseSwipeGesture!=='undefined')exerciseSwipeGesture=null;wfPlanGesture=null;
+  try{t.setPointerCapture?.(g.pid);}catch{}try{navigator.vibrate?.(12)}catch{}},WF_LIFT_MS);
+ wfLift=g;
+},true);
+document.addEventListener('pointermove',ev=>{
+ const g=wfLift;if(!g||ev.pointerId!==g.pid)return;
+ if(!g.on){if(Math.hypot(ev.clientX-g.x,ev.clientY-g.y)>8){clearTimeout(g.timer);wfLift=null;}else g.lastY=ev.clientY;return;}
+ ev.preventDefault();ev.stopImmediatePropagation();
+ const cards=wfLiftCards(g),others=cards.filter(c=>c!==g.card);
+ g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;
+ const r=g.card.getBoundingClientRect(),center=r.top+r.height/2;
+ let target=others.findIndex(c=>{const q=c.getBoundingClientRect();return center<q.top+q.height/2;});if(target<0)target=others.length;
+ if(target!==cards.indexOf(g.card)){const before=g.card.getBoundingClientRect().top;
+  if(others[target])g.list.insertBefore(g.card,others[target]);else others.at(-1).after(g.card);
+  g.y+=g.card.getBoundingClientRect().top-before;g.card.style.transform=`translateY(${ev.clientY-g.y}px)`;try{navigator.vibrate?.(6)}catch{}}
+ // У края экрана страница сама едет, чтобы дотянуть до дальних упражнений.
+ const edge=60,sc=g.sc||document.scrollingElement;if(ev.clientY<edge)sc.scrollTop-=12;else if(ev.clientY>innerHeight-edge)sc.scrollTop+=12;
+},{capture:true,passive:false});
+document.addEventListener('touchmove',ev=>{if(wfLift?.on&&ev.cancelable)ev.preventDefault();},{capture:true,passive:false});
+document.addEventListener('contextmenu',ev=>{if(wfLift)ev.preventDefault();},true);
+function wfLiftEnd(ev,cancel){
+ const g=wfLift;if(!g||(ev&&ev.pointerId!==g.pid))return;wfLift=null;clearTimeout(g.timer);if(!g.on)return;
+ wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';g.list.classList.remove('wf-lift-all');
+ const cards=wfLiftCards(g);
+ if(g.kind==='active'){
+  const order=cards.map(c=>Number(c.dataset.exerciseCard));
+  if(cancel||order.every((n,k)=>n===k)||!state.active){const dropTop=g.card.getBoundingClientRect().top,i=Number(g.card.dataset.exerciseCard);render();const c=document.querySelector(`[data-exercise-card="${i}"]`);if(c){const sc=wfScrollParent(c);sc.scrollTop+=c.getBoundingClientRect().top-dropTop;}return;}
+  const old=state.active.exercises,inv=[];order.forEach((n,k)=>{inv[n]=k;});
+  state.active.exercises=order.map(n=>old[n]);
+  if(Number.isInteger(state.active.countdown?.ei))state.active.countdown.ei=inv[state.active.countdown.ei];
+  if(Number.isInteger(state.active.exercisePlayer?.ei))state.active.exercisePlayer.ei=inv[state.active.exercisePlayer.ei];
+  const dropTop=g.card.getBoundingClientRect().top,at=inv[Number(g.card.dataset.exerciseCard)];
+  persist();const y=window.scrollY;render();window.scrollTo(0,y);if(typeof updateFloatingRest==='function')updateFloatingRest();
+  // Отпустил — упражнение остаётся там, где его оставил палец, а не уезжает с экрана.
+  const moved=document.querySelector(`[data-exercise-card="${at}"]`);if(moved){const sc=wfScrollParent(moved);sc.scrollTop+=moved.getBoundingClientRect().top-dropTop;}
+ }else{
+  const order=cards.map(c=>Number(c.dataset.wfItem)),id=g.card.closest('[data-wf-plan-id]')?.dataset.wfPlanId;
+  if(cancel||!id||order.every((n,k)=>n===k)){wfPlanRender();return;}
+  if(wfPlanOpen?.id===id)wfPlanOpen={id,i:order.indexOf(wfPlanOpen.i)};
+  wfPlanEdit(id,t=>{t.items=order.map(n=>t.items[n]);});
+ }
+}
+document.addEventListener('pointerup',ev=>wfLiftEnd(ev,false),true);
+document.addEventListener('pointercancel',ev=>wfLiftEnd(ev,false),true);
+window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.set-card,.wf-plan-card')){ev.preventDefault();ev.stopImmediatePropagation();}},true);

@@ -113,7 +113,7 @@
 .wf-plan-kill{position:absolute;top:0;right:0;bottom:0;width:var(--wf-kill-w,110px);border:0;border-radius:var(--happy-radius-pill) 0 0 var(--happy-radius-pill);background:var(--happy-danger);color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600}
 .wf-plan-more,.wf-plan-handle{flex:none;width:var(--happy-size-pill);height:var(--happy-size-pill);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink)}
 .wf-plan-handle{cursor:grab;touch-action:none;color:var(--happy-muted)}
-.wf-plan-card.is-dragging{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
+.wf-plan-card.is-dragging,.wf-lifting{z-index:5;box-shadow:0 14px 30px #04285040;transition:none}
 .wf-plan-body{padding:0 var(--happy-space-15) var(--happy-space-8)}
 /* «Добавить упражнение» в листе тренировки и в правке — как в идущей тренировке (.button.dashed): пилюля 48 по центру,
    14 · 600, пунктир, стекло 6 % (Астамур 03.12.2026: «везде привести к единому виду»). */
@@ -475,3 +475,23 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-detail-heading:has(~.wf-plan){margin-bottom:var(--happy-space-sheet-title)}
 .wf-plan>.wf-plan-title{margin:0;min-height:0;align-items:center}
 .wf-plan>.wf-plan-title .wf-plan-edit{margin-block:calc((var(--happy-type-section-title-size) * 1.25 - var(--happy-size-pill)) / 2)}
+/* «Начать пустую» справа в заголовке новой тренировки (08.12.2026). */
+.wf-cat .wf-start-empty{width:100%;margin-bottom:var(--happy-space-16)}
+.wf-cat .wf-start-empty[hidden]{display:none}
+/* Итог одной строкой: время, подходы, пульс, ккал (08.12.2026). */
+.workout-extra-metrics.wf-one-row .workout-heart{display:block;background:transparent;border:0;padding:0;color:inherit;text-align:left;font:inherit;min-width:0}
+.workout-extra-metrics.wf-one-row .workout-heart strong{display:flex;align-items:center;gap:var(--happy-space-4,4px)}
+.workout-extra-metrics.wf-one-row .workout-heart .icon{width:1em;height:1em}
+/* Перетаскивание долгим нажатием на название (08.12.2026): поднятая карточка — как в режиме порядка. */
+.wf-lifting{position:relative;-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass))}
+.set-card .exercise-collapse,.wf-plan-toggle{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wf-lift-all .wf-plan-body{display:none}
+.wf-lift-all .wf-plan-card .wf-plan-head{border-bottom:0}
+.wf-lift-all .wf-plan-card .wf-plan-text small{display:block}
+.wf-lift-all>[data-exercise-card] .exercise-content{display:none}
+.wf-rest-line.wf-rest-done>span{background:var(--sport-done-green)!important;color:var(--sport-done-ink)!important}
+/* Идущий перерыв: пилюля заполняется слева направо цветом выполненного (08.12.2026). */
+.wf-rest-line.wf-rest-live>span,.wf-rest-line.wf-rest-live[aria-expanded="true"]>span{background:linear-gradient(90deg,var(--sport-done-green) calc(var(--wf-rest-p,0) * 1%),var(--happy-glass) 0)!important;color:var(--happy-ink)!important}
+/* Заметка о тренировке темнее, чтобы текст читался (08.12.2026; отступление: своё значение Sport, токена нет). */
+:root{--sport-note-bg:rgba(4,40,80,.18)}
+#active-note,textarea#active-note,.active-note,[name="active-note"]{background:var(--sport-note-bg)!important}
