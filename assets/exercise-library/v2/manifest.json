@@ -16,8 +16,8 @@
  "files": [
   {
    "path": "exercises.json",
-   "size": 63088,
-   "sha256": "9d608763ac4f471d8f306c9ac4d1b78c97c0cba851e7e3b5ce1d933c08c6ca5e"
+   "size": 63628,
+   "sha256": "e167861fbd645cf0f2bc70559ca8932c20e1c9e6bf8f2ee3fbab8b9ff9f45e5a"
   },
   {
    "path": "equipment.json",

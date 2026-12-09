@@ -2132,7 +2132,13 @@
     "done": false,
     "restSeconds": 60
    }
-  ]
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
  },
  {
   "id": "combat-heavy-bag",
@@ -2184,7 +2190,13 @@
     "done": false,
     "restSeconds": 60
    }
-  ]
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
  },
  {
   "id": "combat-focus-mitts",
@@ -2235,7 +2247,13 @@
     "done": false,
     "restSeconds": 60
    }
-  ]
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
  },
  {
   "id": "combat-jump-rope",
@@ -2285,7 +2303,13 @@
     "done": false,
     "restSeconds": 60
    }
-  ]
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
  },
  {
   "id": "combat-sparring",
@@ -2334,6 +2358,12 @@
     "done": false,
     "restSeconds": 60
    }
-  ]
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
  }
 ]
