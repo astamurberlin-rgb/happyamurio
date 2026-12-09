@@ -1,5 +1,678 @@
 [
   {
+    "code": "6001",
+    "en": "Beef, rib, raw",
+    "fr": "Boeuf, côte crue",
+    "ru": "Говядина, рёберный отруб, сырой",
+    "aliases": [
+      "boeuf, cote crue"
+    ]
+  },
+  {
+    "code": "6002",
+    "en": "Beef, shoulder, raw",
+    "fr": "Boeuf, épaule crue",
+    "ru": "Говядина, лопатка, сырая",
+    "aliases": [
+      "boeuf, epaule crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6100",
+    "en": "Beef, rib steak, lean, grilled/pan-fried",
+    "fr": "Boeuf, entrecôte, partie maigre grillée/poêlée",
+    "ru": "Говядина, антрекот, постная часть, на гриле или сковороде",
+    "aliases": [
+      "boeuf, entrecote, partie maigre grillee/poelee"
+    ]
+  },
+  {
+    "code": "6101",
+    "en": "Beef, braised",
+    "fr": "Boeuf braisé",
+    "ru": "Говядина тушёная",
+    "aliases": [
+      "boeuf braise"
+    ]
+  },
+  {
+    "code": "6103",
+    "en": "Beef, rib steak, raw",
+    "fr": "Boeuf, entrecôte crue",
+    "ru": "Говядина, антрекот, сырой",
+    "aliases": [
+      "boeuf, entrecote crue"
+    ]
+  },
+  {
+    "code": "6105",
+    "en": "Beef, sirloin steak, roasted/baked",
+    "fr": "Boeuf, faux-filet rôti/cuit au four",
+    "ru": "Говядина, тонкий край, запечённый в духовке",
+    "aliases": [
+      "boeuf, faux-filet roti/cuit au four"
+    ]
+  },
+  {
+    "code": "6110",
+    "en": "Beef, sirloin steak, grilled/pan-fried",
+    "fr": "Boeuf, faux-filet grillé/poêlé",
+    "ru": "Говядина, тонкий край, на гриле или сковороде",
+    "aliases": [
+      "boeuf, faux-filet grille/poele"
+    ]
+  },
+  {
+    "code": "6111",
+    "en": "Beef, sirloin steak, raw",
+    "fr": "Boeuf, faux-filet cru",
+    "ru": "Говядина, тонкий край, сырой",
+    "aliases": [
+      "boeuf, faux-filet cru"
+    ]
+  },
+  {
+    "code": "6116",
+    "en": "Beef, tenderloin, raw",
+    "fr": "Boeuf, filet cru",
+    "ru": "Говядина, вырезка, сырая",
+    "aliases": [
+      "boeuf, filet cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6122",
+    "en": "Beef, short ribs, raw",
+    "fr": "Boeuf, plat de côtes cru",
+    "ru": "Говядина, рёберная пластина, сырая",
+    "aliases": [
+      "boeuf, plat de cotes cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6123",
+    "en": "Beef, short ribs, braised or boiled",
+    "fr": "Boeuf, plat de côtes braisé ou bouilli/cuit à l'eau",
+    "ru": "Говядина, рёберная пластина, тушёная или отварная",
+    "aliases": [
+      "boeuf, plat de cotes braise ou bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6130",
+    "en": "Beef, thin flank, raw",
+    "fr": "Boeuf, hampe crue",
+    "ru": "Говядина, рёберная часть диафрагмы, сырая",
+    "aliases": [
+      "boeuf, hampe crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6131",
+    "en": "Beef, thin flank, grilled/pan-fried",
+    "fr": "Boeuf, hampe grillée/poêlée",
+    "ru": "Говядина, рёберная часть диафрагмы, на гриле или сковороде",
+    "aliases": [
+      "boeuf, hampe grillee/poelee"
+    ]
+  },
+  {
+    "code": "6140",
+    "en": "Beef, cheek, raw",
+    "fr": "Boeuf, joue crue",
+    "ru": "Говядина, щека, сырая",
+    "aliases": [
+      "boeuf, joue crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6141",
+    "en": "Beef, cheek, braised or boiled",
+    "fr": "Boeuf, joue, braisée ou bouillie/cuite à l'eau",
+    "ru": "Говядина, щека, тушёная или отварная",
+    "aliases": [
+      "boeuf, joue, braisee ou bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6150",
+    "en": "Beef, knuckle, raw",
+    "fr": "Boeuf, jarret cru",
+    "ru": "Говядина, голяшка, сырая",
+    "aliases": [
+      "boeuf, jarret cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6151",
+    "en": "Beef, knuckle, boiled/cooked in water",
+    "fr": "Boeuf, jarret bouilli/cuit à l'eau",
+    "ru": "Говядина, голяшка, отварная",
+    "aliases": [
+      "boeuf, jarret bouilli/cuit a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6200",
+    "en": "Beef, steak or beef steak, grilled/pan-fried",
+    "fr": "Boeuf, steak ou bifteck grillé/poêlé",
+    "ru": "Говядина, стейк, на гриле или сковороде",
+    "aliases": [
+      "boeuf, steak ou bifteck grille/poele"
+    ]
+  },
+  {
+    "code": "6201",
+    "en": "Beef, steak or beef steak, raw",
+    "fr": "Boeuf, steak ou bifteck cru",
+    "ru": "Говядина, стейк, сырой",
+    "aliases": [
+      "boeuf, steak ou bifteck cru"
+    ]
+  },
+  {
+    "code": "6204",
+    "en": "Beef, hanger steak, raw",
+    "fr": "Boeuf, onglet cru",
+    "ru": "Говядина, ножка диафрагмы, сырая",
+    "aliases": [
+      "boeuf, onglet cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6205",
+    "en": "Beef, hanger steak, grilled/pan-fried",
+    "fr": "Boeuf, onglet grillé/poêlé",
+    "ru": "Говядина, ножка диафрагмы, на гриле или сковороде",
+    "aliases": [
+      "boeuf, onglet grille/poele"
+    ]
+  },
+  {
+    "code": "6206",
+    "en": "Beef, rump steak, raw",
+    "fr": "Boeuf, rumsteck cru",
+    "ru": "Говядина, ромштекс, сырой",
+    "aliases": [
+      "boeuf, rumsteck cru"
+    ]
+  },
+  {
+    "code": "6207",
+    "en": "Beef, rump steak, grilled/pan-fried",
+    "fr": "Boeuf, rumsteck grillé/poêlé",
+    "ru": "Говядина, ромштекс, на гриле или сковороде",
+    "aliases": [
+      "boeuf, rumsteck grille/poele"
+    ]
+  },
+  {
+    "code": "6210",
+    "en": "Beef, roast beef, roasted/baked",
+    "fr": "Boeuf, rosbif rôti/cuit au four",
+    "ru": "Говядина, ростбиф, запечённый в духовке",
+    "aliases": [
+      "boeuf, rosbif roti/cuit au four"
+    ]
+  },
+  {
+    "code": "6230",
+    "en": "Beef, stewing meat, cooked",
+    "fr": "Boeuf, à bourguignon ou pot-au-feu, cuit",
+    "ru": "Говядина для бёф-бургиньона или пот-о-фё, приготовленная",
+    "aliases": [
+      "boeuf, a bourguignon ou pot-au-feu, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6231",
+    "en": "Beef, stewing meat, raw",
+    "fr": "Boeuf, à bourguignon ou pot-au-feu, cru",
+    "ru": "Говядина для бёф-бургиньона или пот-о-фё, сырая",
+    "aliases": [
+      "boeuf, a bourguignon ou pot-au-feu, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6240",
+    "en": "Beef, neck, raw",
+    "fr": "Boeuf, collier cru",
+    "ru": "Говядина, шея, сырая",
+    "aliases": [
+      "boeuf, collier cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6241",
+    "en": "Beef, neck, braised",
+    "fr": "Boeuf, collier braisé",
+    "ru": "Говядина, шея, тушёная",
+    "aliases": [
+      "boeuf, collier braise"
+    ]
+  },
+  {
+    "code": "6250",
+    "en": "Beef, minced steak, 5% fat, raw",
+    "fr": "Boeuf, steak haché 5% MG cru",
+    "ru": "Говядина, рубленый бифштекс, 5 % жира, сырой",
+    "aliases": [
+      "boeuf, steak hache 5% mg cru"
+    ]
+  },
+  {
+    "code": "6251",
+    "en": "Beef, minced steak, 5% fat, cooked",
+    "fr": "Boeuf, steak haché 5% MG cuit",
+    "ru": "Говядина, рубленый бифштекс, 5 % жира, приготовленный",
+    "aliases": [
+      "boeuf, steak hache 5% mg cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6252",
+    "en": "Beef, minced steak, 10% fat, raw",
+    "fr": "Boeuf, steak haché 10% MG cru",
+    "ru": "Говядина, рубленый бифштекс, 10 % жира, сырой",
+    "aliases": [
+      "boeuf, steak hache 10% mg cru"
+    ]
+  },
+  {
+    "code": "6253",
+    "en": "Beef, minced steak, 10% fat, cooked",
+    "fr": "Boeuf, steak haché 10% MG cuit",
+    "ru": "Говядина, рубленый бифштекс, 10 % жира, приготовленный",
+    "aliases": [
+      "boeuf, steak hache 10% mg cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6254",
+    "en": "Beef, minced steak, 15% fat, raw",
+    "fr": "Boeuf, steak haché 15% MG cru",
+    "ru": "Говядина, рубленый бифштекс, 15 % жира, сырой",
+    "aliases": [
+      "boeuf, steak hache 15% mg cru"
+    ]
+  },
+  {
+    "code": "6255",
+    "en": "Beef, minced steak, 15% fat, cooked",
+    "fr": "Boeuf, steak haché 15% MG cuit",
+    "ru": "Говядина, рубленый бифштекс, 15 % жира, приготовленный",
+    "aliases": [
+      "boeuf, steak hache 15% mg cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6256",
+    "en": "Beef, minced steak, 20% fat, raw",
+    "fr": "Boeuf, steak haché 20% MG cru",
+    "ru": "Говядина, рубленый бифштекс, 20 % жира, сырой",
+    "aliases": [
+      "boeuf, steak hache 20% mg cru"
+    ]
+  },
+  {
+    "code": "6257",
+    "en": "Beef, minced steak, 20% fat, cooked",
+    "fr": "Boeuf, steak haché 20% MG cuit",
+    "ru": "Говядина, рубленый бифштекс, 20 % жира, приготовленный",
+    "aliases": [
+      "boeuf, steak hache 20% mg cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6259",
+    "en": "Beef, ground, cooked (average)",
+    "fr": "Boeuf, steak haché, cuit (aliment moyen)",
+    "ru": "Говядина, рубленый бифштекс, приготовленный (усреднённые данные)",
+    "aliases": [
+      "boeuf, steak hache, cuit (aliment moyen)",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6310",
+    "en": "Beef, oxtail, boiled/cooked in water",
+    "fr": "Boeuf, queue bouillie/cuite à l'eau",
+    "ru": "Говядина, хвост, отварной",
+    "aliases": [
+      "boeuf, queue bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6311",
+    "en": "Beef, oxtail, raw",
+    "fr": "Boeuf, queue crue",
+    "ru": "Говядина, хвост, сырой",
+    "aliases": [
+      "boeuf, queue crue"
+    ]
+  },
+  {
+    "code": "6510",
+    "en": "Veal, chop, raw",
+    "fr": "Veau, côte crue",
+    "ru": "Телятина, рёберный отруб, сырой",
+    "aliases": [
+      "veau, cote crue"
+    ]
+  },
+  {
+    "code": "6511",
+    "en": "Veal, chop, grilled/pan-fried",
+    "fr": "Veau, côte grillée/poêlée",
+    "ru": "Телятина, рёберный отруб, на гриле или сковороде",
+    "aliases": [
+      "veau, cote grillee/poelee"
+    ]
+  },
+  {
+    "code": "6512",
+    "en": "Veal, loin, grilled/pan-fried",
+    "fr": "Veau, carré grillé/poêlé",
+    "ru": "Телятина, корейка на кости, на гриле или сковороде",
+    "aliases": [
+      "veau, carre grille/poele"
+    ]
+  },
+  {
+    "code": "6513",
+    "en": "Veal, loin, raw",
+    "fr": "Veau, carré cru",
+    "ru": "Телятина, корейка на кости, сырая",
+    "aliases": [
+      "veau, carre cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6520",
+    "en": "Veal, escalope, cooked",
+    "fr": "Veau, escalope cuite",
+    "ru": "Телятина, эскалоп, приготовленный",
+    "aliases": [
+      "veau, escalope cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6521",
+    "en": "Veal, escalope, raw",
+    "fr": "Veau, escalope crue",
+    "ru": "Телятина, эскалоп, сырой",
+    "aliases": [
+      "veau, escalope crue"
+    ]
+  },
+  {
+    "code": "6530",
+    "en": "Veal fillet, raw",
+    "fr": "Veau, filet cru",
+    "ru": "Телятина, вырезка, сырая",
+    "aliases": [
+      "veau, filet cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6531",
+    "en": "Veal fillet, roasted/baked",
+    "fr": "Veau, filet rôti/cuit au four",
+    "ru": "Телятина, вырезка, запечённая в духовке",
+    "aliases": [
+      "veau, filet roti/cuit au four"
+    ]
+  },
+  {
+    "code": "6535",
+    "en": "Veal, minced steak, 20% fat, raw",
+    "fr": "Veau, steak haché 20% MG cru",
+    "ru": "Телятина, рубленый бифштекс, 20 % жира, сырой",
+    "aliases": [
+      "veau, steak hache 20% mg cru"
+    ]
+  },
+  {
+    "code": "6536",
+    "en": "Veal, minced steak, 15% fat, raw",
+    "fr": "Veau, steak haché 15% MG cru",
+    "ru": "Телятина, рубленый бифштекс, 15 % жира, сырой",
+    "aliases": [
+      "veau, steak hache 15% mg cru"
+    ]
+  },
+  {
+    "code": "6540",
+    "en": "Veal, breast, raw",
+    "fr": "Veau, poitrine crue",
+    "ru": "Телятина, грудинка, сырая",
+    "aliases": [
+      "veau, poitrine crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6550",
+    "en": "Veal, roast, raw",
+    "fr": "Veau, rôti cru",
+    "ru": "Телятина, кусок для жаркого, сырой",
+    "aliases": [
+      "veau, roti cru"
+    ]
+  },
+  {
+    "code": "6551",
+    "en": "Veal, roast, cooked",
+    "fr": "Veau, rôti cuit",
+    "ru": "Телятина, кусок для жаркого, приготовленный",
+    "aliases": [
+      "veau, roti cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6560",
+    "en": "Veal, shoulder, raw",
+    "fr": "Veau, épaule crue",
+    "ru": "Телятина, лопатка, сырая",
+    "aliases": [
+      "veau, epaule crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6562",
+    "en": "Veal, shoulder, grilled/pan-fried",
+    "fr": "Veau, épaule grillée/poêlée",
+    "ru": "Телятина, лопатка, на гриле или сковороде",
+    "aliases": [
+      "veau, epaule grillee/poelee"
+    ]
+  },
+  {
+    "code": "6563",
+    "en": "Veal, shoulder, braised or boiled",
+    "fr": "Veau, épaule braisée ou bouillie",
+    "ru": "Телятина, лопатка, тушёная или отварная",
+    "aliases": [
+      "veau, epaule braisee ou bouillie",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6564",
+    "en": "Veal, meat, cooked (average)",
+    "fr": "Veau, viande, cuite (aliment moyen)",
+    "ru": "Телятина, мясо, приготовленное (усреднённые данные)",
+    "aliases": [
+      "veau, viande, cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6580",
+    "en": "Veal, foot, raw",
+    "fr": "Veau, pied cru",
+    "ru": "Телятина, ножка, сырая",
+    "aliases": [
+      "veau, pied cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6581",
+    "en": "Veal, knuckle or shank, braised or boiled",
+    "fr": "Veau, jarret braisé ou bouilli",
+    "ru": "Телятина, голяшка, тушёная или отварная",
+    "aliases": [
+      "veau, jarret braise ou bouilli",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6582",
+    "en": "Calf, head, boiled/cooked in water",
+    "fr": "Veau, tête, bouillie/cuite à l'eau",
+    "ru": "Телятина, голова, отварная",
+    "aliases": [
+      "veau, tete, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6583",
+    "en": "Veal, knuckle or shank, raw",
+    "fr": "Veau, jarret cru",
+    "ru": "Телятина, голяшка, сырая",
+    "aliases": [
+      "veau, jarret cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6590",
+    "en": "Veal, neck, raw",
+    "fr": "Veau, collier cru",
+    "ru": "Телятина, шея, сырая",
+    "aliases": [
+      "veau, collier cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6591",
+    "en": "Veal, neck, braised or boiled",
+    "fr": "Veau, collier braisé ou bouilli",
+    "ru": "Телятина, шея, тушёная или отварная",
+    "aliases": [
+      "veau, collier braise ou bouilli",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6900",
+    "en": "Horse, meat, raw",
+    "fr": "Cheval, viande crue",
+    "ru": "Конина, мясо, сырое",
+    "aliases": [
+      "cheval, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "6901",
+    "en": "Horse, steak, raw",
+    "fr": "Cheval, steak ou bifteck cru",
+    "ru": "Конина, стейк, сырой",
+    "aliases": [
+      "cheval, steak ou bifteck cru"
+    ]
+  },
+  {
+    "code": "6902",
+    "en": "Horse, meat, roasted/baked",
+    "fr": "Cheval, viande rôtie/cuite au four",
+    "ru": "Конина, мясо, запечённое в духовке",
+    "aliases": [
+      "cheval, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "6904",
+    "en": "Horse, sirloin steak, raw",
+    "fr": "Cheval, faux-filet cru",
+    "ru": "Конина, тонкий край, сырой",
+    "aliases": [
+      "cheval, faux-filet cru"
+    ]
+  },
+  {
+    "code": "6905",
+    "en": "Horse, rib steak, raw",
+    "fr": "Cheval, entrecôte crue",
+    "ru": "Конина, антрекот, сырой",
+    "aliases": [
+      "cheval, entrecote crue"
+    ]
+  },
+  {
+    "code": "6907",
+    "en": "Horse, sirloin steak, grilled/pan-fried",
+    "fr": "Cheval, faux-filet grillé/poêlé",
+    "ru": "Конина, тонкий край, на гриле или сковороде",
+    "aliases": [
+      "cheval, faux-filet grille/poele"
+    ]
+  },
+  {
+    "code": "6908",
+    "en": "Horse, rib steak, grilled/pan-fried",
+    "fr": "Cheval, entrecôte grillée/poêlée",
+    "ru": "Конина, антрекот, на гриле или сковороде",
+    "aliases": [
+      "cheval, entrecote grillee/poelee"
+    ]
+  },
+  {
+    "code": "6909",
+    "en": "Horse, sirloin steak, roasted/baked",
+    "fr": "Cheval, faux-filet rôti/cuit au four",
+    "ru": "Конина, тонкий край, запечённый в духовке",
+    "aliases": [
+      "cheval, faux-filet roti/cuit au four"
+    ]
+  },
+  {
     "code": "9001",
     "en": "Spelt, raw",
     "fr": "Épeautre, cru",
@@ -1769,6 +2442,84 @@
     "ru": "Фрукт, свежий (усреднённые данные)",
     "aliases": [
       "fruit cru (aliment moyen)"
+    ]
+  },
+  {
+    "code": "14000",
+    "en": "Venison, roebuck, roasted/baked",
+    "fr": "Chevreuil, viande rôtie/cuite au four",
+    "ru": "Косуля, мясо, запечённое в духовке",
+    "aliases": [
+      "chevreuil, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "14002",
+    "en": "Wild boar, raw",
+    "fr": "Sanglier, viande crue",
+    "ru": "Кабан, мясо, сырое",
+    "aliases": [
+      "sanglier, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "14003",
+    "en": "Wild boar, roasted/baked",
+    "fr": "Sanglier, viande rôtie/cuite au four",
+    "ru": "Кабан, мясо, запечённое в духовке",
+    "aliases": [
+      "sanglier, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "14004",
+    "en": "Hare, meat, raw",
+    "fr": "Lièvre, viande crue",
+    "ru": "Заяц, мясо, сырое",
+    "aliases": [
+      "lievre, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "14005",
+    "en": "Venison, roebuck, raw",
+    "fr": "Chevreuil, viande crue",
+    "ru": "Косуля, мясо, сырое",
+    "aliases": [
+      "chevreuil, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "14006",
+    "en": "Venison, hart, raw",
+    "fr": "Cerf, viande crue",
+    "ru": "Олень, мясо, сырое",
+    "aliases": [
+      "cerf, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "14007",
+    "en": "Venison, hart, roasted/baked",
+    "fr": "Cerf, viande rôtie/cuite au four",
+    "ru": "Олень, мясо, запечённое в духовке",
+    "aliases": [
+      "cerf, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "14008",
+    "en": "Game, cooked (average)",
+    "fr": "Gibier à poil, cuit (aliment moyen)",
+    "ru": "Мясо промысловых млекопитающих, приготовленное (усреднённые данные)",
+    "aliases": [
+      "gibier a poil, cuit (aliment moyen)",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -3862,6 +4613,267 @@
     ]
   },
   {
+    "code": "21001",
+    "en": "Mutton, meat, raw",
+    "fr": "Mouton, viande crue",
+    "ru": "Баранина, мясо, сырое",
+    "aliases": [
+      "mouton, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21003",
+    "en": "Mutton, shoulder, raw",
+    "fr": "Mouton, épaule crue",
+    "ru": "Баранина, лопатка, сырая",
+    "aliases": [
+      "mouton, epaule crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21004",
+    "en": "Sheep, foot, raw",
+    "fr": "Mouton, pied cru",
+    "ru": "Баранина, ножка, сырая",
+    "aliases": [
+      "mouton, pied cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21005",
+    "en": "Sheep, head, raw",
+    "fr": "Mouton, tête crue",
+    "ru": "Баранина, голова, сырая",
+    "aliases": [
+      "mouton, tete crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21006",
+    "en": "Mutton, leg, raw",
+    "fr": "Mouton, gigot cru",
+    "ru": "Баранина, задняя нога, сырая",
+    "aliases": [
+      "mouton, gigot cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21007",
+    "en": "Mutton, leg, roasted/baked",
+    "fr": "Mouton, gigot rôti/cuit au four",
+    "ru": "Баранина, задняя нога, запечённая в духовке",
+    "aliases": [
+      "mouton, gigot roti/cuit au four"
+    ]
+  },
+  {
+    "code": "21500",
+    "en": "Lamb, cutlet, raw",
+    "fr": "Agneau, côtelette crue",
+    "ru": "Ягнятина, котлета на кости, сырая",
+    "aliases": [
+      "agneau, cotelette crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21501",
+    "en": "Lamb cutlet, grilled/pan-fried",
+    "fr": "Agneau, côtelette grillée/poêlée",
+    "ru": "Ягнятина, котлета на кости, на гриле или сковороде",
+    "aliases": [
+      "agneau, cotelette grillee/poelee"
+    ]
+  },
+  {
+    "code": "21502",
+    "en": "Lamb, leg, raw",
+    "fr": "Agneau, gigot cru",
+    "ru": "Ягнятина, задняя нога, сырая",
+    "aliases": [
+      "agneau, gigot cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21503",
+    "en": "Lamb, leg, roasted/baked",
+    "fr": "Agneau, gigot rôti/cuit au four",
+    "ru": "Ягнятина, задняя нога, запечённая в духовке",
+    "aliases": [
+      "agneau, gigot roti/cuit au four"
+    ]
+  },
+  {
+    "code": "21504",
+    "en": "Lamb, shoulder, raw",
+    "fr": "Agneau, épaule crue",
+    "ru": "Ягнятина, лопатка, сырая",
+    "aliases": [
+      "agneau, epaule crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21505",
+    "en": "Lamb, shoulder, lean, raw",
+    "fr": "Agneau, épaule maigre crue",
+    "ru": "Ягнятина, постная лопатка, сырая",
+    "aliases": [
+      "agneau, epaule maigre crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21506",
+    "en": "Lamb, shoulder, roasted/baked",
+    "fr": "Agneau, épaule rôtie/cuite au four",
+    "ru": "Ягнятина, лопатка, запечённая в духовке",
+    "aliases": [
+      "agneau, epaule rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "21507",
+    "en": "Lamb, shoulder, lean, roasted/baked",
+    "fr": "Agneau, épaule maigre rôtie/cuite au four",
+    "ru": "Ягнятина, постная лопатка, запечённая в духовке",
+    "aliases": [
+      "agneau, epaule maigre rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "21508",
+    "en": "Lamb, neck, braised or boiled",
+    "fr": "Agneau, collier braisé ou bouilli",
+    "ru": "Ягнятина, шея, тушёная или отварная",
+    "aliases": [
+      "agneau, collier braise ou bouilli",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "21513",
+    "en": "Lamb, saddle, lean, roasted/baked",
+    "fr": "Agneau, selle, partie maigre rôtie/cuite au four",
+    "ru": "Ягнятина, седло, постная часть, запечённая в духовке",
+    "aliases": [
+      "agneau, selle, partie maigre rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "21514",
+    "en": "Lamb, neck, raw",
+    "fr": "Agneau, collier cru",
+    "ru": "Ягнятина, шея, сырая",
+    "aliases": [
+      "agneau, collier cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21515",
+    "en": "Lamb, saddle, raw",
+    "fr": "Agneau, selle crue",
+    "ru": "Ягнятина, седло, сырое",
+    "aliases": [
+      "agneau, selle crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21518",
+    "en": "Lamb, leg, grilled/pan-fried",
+    "fr": "Agneau, gigot grillé/poêlé",
+    "ru": "Ягнятина, задняя нога, на гриле или сковороде",
+    "aliases": [
+      "agneau, gigot grille/poele"
+    ]
+  },
+  {
+    "code": "21519",
+    "en": "Lamb, leg, braised",
+    "fr": "Agneau, gigot braisé",
+    "ru": "Ягнятина, задняя нога, тушёная",
+    "aliases": [
+      "agneau, gigot braise"
+    ]
+  },
+  {
+    "code": "21520",
+    "en": "Lamb, saddle, lean, grilled/pan-fried",
+    "fr": "Agneau, selle, partie maigre grillée/poêlée",
+    "ru": "Ягнятина, седло, постная часть, на гриле или сковороде",
+    "aliases": [
+      "agneau, selle, partie maigre grillee/poelee"
+    ]
+  },
+  {
+    "code": "21521",
+    "en": "Lamb, chop, raw (average)",
+    "fr": "Agneau, côte ou côtelette, crue (aliment moyen)",
+    "ru": "Ягнятина, рёберный отруб или котлета на кости, в сыром виде (усреднённые данные)",
+    "aliases": [
+      "agneau, cote ou cotelette, crue (aliment moyen)"
+    ]
+  },
+  {
+    "code": "21522",
+    "en": "Lamb, chop, cooked (average)",
+    "fr": "Agneau, côte ou côtelette, cuite (aliment moyen)",
+    "ru": "Ягнятина, рёберный отруб или котлета на кости, в готовом виде (усреднённые данные)",
+    "aliases": [
+      "agneau, cote ou cotelette, cuite (aliment moyen)"
+    ]
+  },
+  {
+    "code": "21523",
+    "en": "Lamb, meat, cooked (average)",
+    "fr": "Agneau, viande, cuite (aliment moyen)",
+    "ru": "Ягнятина, мясо, приготовленное (усреднённые данные)",
+    "aliases": [
+      "agneau, viande, cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "21524",
+    "en": "Lamb, chop, grilled/pan-fried (average)",
+    "fr": "Agneau, côte ou côtelette, grillée/poêlée (aliment moyen)",
+    "ru": "Ягнятина, рёберный отруб или котлета на кости, на гриле или сковороде (усреднённые данные)",
+    "aliases": [
+      "agneau, cote ou cotelette, grillee/poelee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "21800",
+    "en": "Kid meat, raw",
+    "fr": "Chevreau, viande crue",
+    "ru": "Козлёнок, мясо, сырое",
+    "aliases": [
+      "chevreau, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "21801",
+    "en": "Kid meat, cooked",
+    "fr": "Chevreau, viande cuite",
+    "ru": "Козлёнок, мясо, приготовленное",
+    "aliases": [
+      "chevreau, viande cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "22000",
     "en": "Egg, raw",
     "fr": "Oeuf cru",
@@ -4111,6 +5123,1423 @@
     "ru": "Ньокки из манной крупы, для приготовления",
     "aliases": [
       "gnocchi a la semoule, a cuire"
+    ]
+  },
+  {
+    "code": "28001",
+    "en": "Pork, shoulder, raw",
+    "fr": "Porc, épaule crue",
+    "ru": "Свинина, лопатка, сырая",
+    "aliases": [
+      "porc, epaule crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28002",
+    "en": "Pork, belly, raw",
+    "fr": "Porc, poitrine crue",
+    "ru": "Свинина, грудинка, сырая",
+    "aliases": [
+      "porc, poitrine crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28010",
+    "en": "Pork, shoulder, cooked",
+    "fr": "Porc, épaule cuite",
+    "ru": "Свинина, лопатка, приготовленная",
+    "aliases": [
+      "porc, epaule cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28100",
+    "en": "Pork, chop, raw",
+    "fr": "Porc, côte crue",
+    "ru": "Свинина, рёберный отруб, сырой",
+    "aliases": [
+      "porc, cote crue"
+    ]
+  },
+  {
+    "code": "28101",
+    "en": "Pork, chop, grilled/pan-fried",
+    "fr": "Porc, côte grillée/poêlée",
+    "ru": "Свинина, рёберный отруб, на гриле или сковороде",
+    "aliases": [
+      "porc, cote grillee/poelee"
+    ]
+  },
+  {
+    "code": "28102",
+    "en": "Pork, round steak, raw",
+    "fr": "Porc, rouelle de jambon crue",
+    "ru": "Свинина, поперечный срез окорока, сырой",
+    "aliases": [
+      "porc, rouelle de jambon crue"
+    ]
+  },
+  {
+    "code": "28103",
+    "en": "Pork, round steak, cooked",
+    "fr": "Porc, rouelle de jambon cuite",
+    "ru": "Свинина, поперечный срез окорока, приготовленный",
+    "aliases": [
+      "porc, rouelle de jambon cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28104",
+    "en": "Pork, rack, raw",
+    "fr": "Porc, carré cru",
+    "ru": "Свинина, корейка на кости, сырая",
+    "aliases": [
+      "porc, carre cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28105",
+    "en": "Pork, rack, cooked",
+    "fr": "Porc, carré cuit",
+    "ru": "Свинина, корейка на кости, приготовленная",
+    "aliases": [
+      "porc, carre cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28203",
+    "en": "Pork, filet mignon, cooked",
+    "fr": "Porc, filet mignon cuit",
+    "ru": "Свинина, вырезка, приготовленная",
+    "aliases": [
+      "porc, filet mignon cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28204",
+    "en": "Pork, filet mignon, raw",
+    "fr": "Porc, filet mignon cru",
+    "ru": "Свинина, вырезка, сырая",
+    "aliases": [
+      "porc, filet mignon cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28205",
+    "en": "Pork, meat, cooked (average)",
+    "fr": "Porc, viande, cuite (aliment moyen)",
+    "ru": "Свинина, мясо, приготовленное (усреднённые данные)",
+    "aliases": [
+      "porc, viande, cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28300",
+    "en": "Pork, roast, raw",
+    "fr": "Porc, rôti cru",
+    "ru": "Свинина, кусок для жаркого, сырой",
+    "aliases": [
+      "porc, roti cru"
+    ]
+  },
+  {
+    "code": "28301",
+    "en": "Pork, roast, cooked",
+    "fr": "Porc, rôti cuit",
+    "ru": "Свинина, кусок для жаркого, приготовленный",
+    "aliases": [
+      "porc, roti cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28302",
+    "en": "Pork, loin, raw",
+    "fr": "Porc, échine crue",
+    "ru": "Свинина, шейная часть, сырая",
+    "aliases": [
+      "porc, echine crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28400",
+    "en": "Pork, spare-ribs, raw",
+    "fr": "Porc, travers cru",
+    "ru": "Свинина, рёбра, сырые",
+    "aliases": [
+      "porc, travers cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28401",
+    "en": "Pork, spare-ribs, braised",
+    "fr": "Porc, travers braisé",
+    "ru": "Свинина, рёбра, тушёные",
+    "aliases": [
+      "porc, travers braise"
+    ]
+  },
+  {
+    "code": "28451",
+    "en": "Pork, loin, roasted/baked",
+    "fr": "Porc, échine rôtie/cuite au four",
+    "ru": "Свинина, шейная часть, запечённая в духовке",
+    "aliases": [
+      "porc, echine rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "28460",
+    "en": "Pork, ham escalope, raw",
+    "fr": "Porc, escalope de jambon crue",
+    "ru": "Свинина, эскалоп из окорока, сырой",
+    "aliases": [
+      "porc, escalope de jambon crue"
+    ]
+  },
+  {
+    "code": "28461",
+    "en": "Pork, ham escalope, cooked",
+    "fr": "Porc, escalope de jambon cuite",
+    "ru": "Свинина, эскалоп из окорока, приготовленный",
+    "aliases": [
+      "porc, escalope de jambon cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "34000",
+    "en": "Rabbit, meat, braised",
+    "fr": "Lapin, viande braisée",
+    "ru": "Кролик, мясо, тушёное",
+    "aliases": [
+      "lapin, viande braisee"
+    ]
+  },
+  {
+    "code": "34001",
+    "en": "Rabbit, meat, raw",
+    "fr": "Lapin, viande crue",
+    "ru": "Кролик, мясо, сырое",
+    "aliases": [
+      "lapin, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "34002",
+    "en": "Rabbit, meat, cooked",
+    "fr": "Lapin, viande cuite",
+    "ru": "Кролик, мясо, приготовленное",
+    "aliases": [
+      "lapin, viande cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "34003",
+    "en": "Rabbit, wild, meat, raw",
+    "fr": "Lapin de garenne, viande crue",
+    "ru": "Дикий кролик, мясо, сырое",
+    "aliases": [
+      "lapin de garenne, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "34004",
+    "en": "Rabbit, wild, meat, cooked",
+    "fr": "Lapin de garenne, viande cuite",
+    "ru": "Дикий кролик, мясо, приготовленное",
+    "aliases": [
+      "lapin de garenne, viande cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "36000",
+    "en": "Hen, meat and skin, raw",
+    "fr": "Poule, viande et peau crues",
+    "ru": "Курица, мясо с кожей, сырое",
+    "aliases": [
+      "poule, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36001",
+    "en": "Hen, meat, raw",
+    "fr": "Poule, viande crue",
+    "ru": "Курица, мясо, сырое",
+    "aliases": [
+      "poule, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36002",
+    "en": "Chicken, leg, meat and skin, raw",
+    "fr": "Poulet, cuisse, viande et peau crue",
+    "ru": "Цыплёнок, окорочок, мясо с кожей, сырое",
+    "aliases": [
+      "poulet, cuisse, viande et peau crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36003",
+    "en": "Chicken, meat, raw",
+    "fr": "Poulet, viande crue",
+    "ru": "Цыплёнок, мясо, сырое",
+    "aliases": [
+      "poulet, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36004",
+    "en": "Chicken, leg, meat and skin, roasted/baked",
+    "fr": "Poulet, cuisse, viande et peau rôtie/cuite au four",
+    "ru": "Цыплёнок, окорочок, мясо с кожей, запечённое в духовке",
+    "aliases": [
+      "poulet, cuisse, viande et peau rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36005",
+    "en": "Chicken, meat and skin, roasted/baked",
+    "fr": "Poulet, viande et peau rôties/cuites au four",
+    "ru": "Цыплёнок, мясо с кожей, запечённое в духовке",
+    "aliases": [
+      "poulet, viande et peau roties/cuites au four"
+    ]
+  },
+  {
+    "code": "36006",
+    "en": "Chicken leg, meat, roasted/baked",
+    "fr": "Poulet, cuisse, viande rôtie/cuite au four",
+    "ru": "Цыплёнок, окорочок, мясо, запечённое в духовке",
+    "aliases": [
+      "poulet, cuisse, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36007",
+    "en": "Chicken, white race, meat and skin, raw",
+    "fr": "Poulet blanc, viande et peau crues",
+    "ru": "Белый цыплёнок, мясо с кожей, сырое",
+    "aliases": [
+      "poulet blanc, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36008",
+    "en": "Chicken, free-range, meat and skin, raw",
+    "fr": "Poulet fermier, viande et peau crues",
+    "ru": "Фермерский цыплёнок, мясо с кожей, сырое",
+    "aliases": [
+      "poulet fermier, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36014",
+    "en": "Hen, leg, raw",
+    "fr": "Poule, cuisse crue",
+    "ru": "Курица, окорочок, сырой",
+    "aliases": [
+      "poule, cuisse crue"
+    ]
+  },
+  {
+    "code": "36016",
+    "en": "Chicken, meat and skin, raw",
+    "fr": "Poulet, viande et peau crues",
+    "ru": "Цыплёнок, мясо с кожей, сырое",
+    "aliases": [
+      "poulet, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36017",
+    "en": "Chicken, breast, without skin, raw",
+    "fr": "Poulet, filet sans peau cru",
+    "ru": "Цыплёнок, филе без кожи, сырое",
+    "aliases": [
+      "poulet, filet sans peau cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36018",
+    "en": "Chicken, breast, without skin, grilled/pan-fried",
+    "fr": "Poulet, filet sans peau grillé/poêlé",
+    "ru": "Цыплёнок, филе без кожи, на гриле или сковороде",
+    "aliases": [
+      "poulet, filet sans peau grille/poele"
+    ]
+  },
+  {
+    "code": "36019",
+    "en": "Chicken high leg, meat, raw",
+    "fr": "Poulet, haut de cuisse, viande crue",
+    "ru": "Цыплёнок, бедро, мясо, сырое",
+    "aliases": [
+      "poulet, haut de cuisse, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36020",
+    "en": "Chicken, eviscerated without offal, raw",
+    "fr": "Poulet éviscéré sans abats, cru",
+    "ru": "Цыплёнок потрошёный без субпродуктов, сырой",
+    "aliases": [
+      "poulet eviscere sans abats, cru"
+    ]
+  },
+  {
+    "code": "36022",
+    "en": "Chicken, drumstick, raw",
+    "fr": "Poulet, pilon cru",
+    "ru": "Цыплёнок, голень, сырая",
+    "aliases": [
+      "poulet, pilon cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36023",
+    "en": "Chicken, wing, meat and skin, raw",
+    "fr": "Poulet, aile, viande et peau crues",
+    "ru": "Цыплёнок, крыло, мясо с кожей, сырое",
+    "aliases": [
+      "poulet, aile, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36024",
+    "en": "Chicken, leg, meat, raw",
+    "fr": "Poulet, cuisse, viande crue",
+    "ru": "Цыплёнок, окорочок, мясо, сырое",
+    "aliases": [
+      "poulet, cuisse, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36029",
+    "en": "Chicken, breast, meat and skin, raw",
+    "fr": "Poulet, poitrine, viande et peau crues",
+    "ru": "Цыплёнок, грудка, мясо с кожей, сырое",
+    "aliases": [
+      "poulet, poitrine, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36030",
+    "en": "Chicken leg, meat, boiled/cooked in water",
+    "fr": "Poulet, cuisse, viande bouillie/cuite à l'eau",
+    "ru": "Цыплёнок, окорочок, мясо, отварное",
+    "aliases": [
+      "poulet, cuisse, viande bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "36031",
+    "en": "Chicken, leg, meat and skin, boiled/cooked in water",
+    "fr": "Poulet, cuisse, viande et peau bouillie/cuite à l'eau",
+    "ru": "Цыплёнок, окорочок, мясо с кожей, отварное",
+    "aliases": [
+      "poulet, cuisse, viande et peau bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "36032",
+    "en": "Chicken, breast, meat and skin, roasted/baked",
+    "fr": "Poulet, poitrine, viande et peau rôties/cuites au four",
+    "ru": "Цыплёнок, грудка, мясо с кожей, запечённое в духовке",
+    "aliases": [
+      "poulet, poitrine, viande et peau roties/cuites au four"
+    ]
+  },
+  {
+    "code": "36033",
+    "en": "Chicken, wing, meat and skin, roasted/baked",
+    "fr": "Poulet, aile, viande et peau rôties/cuites au four",
+    "ru": "Цыплёнок, крыло, мясо с кожей, запечённое в духовке",
+    "aliases": [
+      "poulet, aile, viande et peau roties/cuites au four"
+    ]
+  },
+  {
+    "code": "36037",
+    "en": "Chicken, leg, meat and skin, raw, organic",
+    "fr": "Poulet, cuisse, viande et peau crues bio",
+    "ru": "Цыплёнок, окорочок, мясо с кожей, сырое, органического производства",
+    "aliases": [
+      "poulet, cuisse, viande et peau crues bio",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36038",
+    "en": "Chicken, leg, meat and skin, raw, label rouge",
+    "fr": "Poulet, cuisse, viande et peau crues label rouge",
+    "ru": "Цыплёнок, окорочок, мясо с кожей, сырое, с маркировкой Label Rouge",
+    "aliases": [
+      "poulet, cuisse, viande et peau crues label rouge",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36039",
+    "en": "Chicken, breast, without skin, raw, organic",
+    "fr": "Poulet, filet sans peau cru, bio",
+    "ru": "Цыплёнок, филе без кожи, сырое, органического производства",
+    "aliases": [
+      "poulet, filet sans peau cru, bio",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36040",
+    "en": "Chicken, breast, without skin, raw, label rouge",
+    "fr": "Poulet, filet sans peau cru, label rouge",
+    "ru": "Цыплёнок, филе без кожи, сырое, с маркировкой Label Rouge",
+    "aliases": [
+      "poulet, filet sans peau cru, label rouge",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36041",
+    "en": "Chicken, breast, without skin, grilled/pan-fried, organic",
+    "fr": "Poulet, filet sans peau grillé/poêlé, bio",
+    "ru": "Цыплёнок, филе без кожи, на гриле или сковороде, органического производства",
+    "aliases": [
+      "poulet, filet sans peau grille/poele, bio"
+    ]
+  },
+  {
+    "code": "36050",
+    "en": "Capon, meat and skin, raw",
+    "fr": "Chapon, viande et peau crues",
+    "ru": "Каплун, мясо с кожей, сырое",
+    "aliases": [
+      "chapon, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36051",
+    "en": "Capon, meat and skin, roasted/baked",
+    "fr": "Chapon, viande et peau rôties/cuites au four",
+    "ru": "Каплун, мясо с кожей, запечённое в духовке",
+    "aliases": [
+      "chapon, viande et peau roties/cuites au four"
+    ]
+  },
+  {
+    "code": "36100",
+    "en": "Quail, meat and skin, raw",
+    "fr": "Caille, viande et peau crues",
+    "ru": "Перепел, мясо с кожей, сырое",
+    "aliases": [
+      "caille, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36101",
+    "en": "Quail, meat, raw",
+    "fr": "Caille, viande crue",
+    "ru": "Перепел, мясо, сырое",
+    "aliases": [
+      "caille, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36102",
+    "en": "Quail, meat and skin, cooked",
+    "fr": "Caille, viande et peau cuites",
+    "ru": "Перепел, мясо с кожей, приготовленное",
+    "aliases": [
+      "caille, viande et peau cuites",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "36200",
+    "en": "Duck, meat and skin, roasted/baked",
+    "fr": "Canard, viande et peau rôties/cuites au four",
+    "ru": "Утка, мясо с кожей, запечённое в духовке",
+    "aliases": [
+      "canard, viande et peau roties/cuites au four"
+    ]
+  },
+  {
+    "code": "36201",
+    "en": "Duck, meat, raw",
+    "fr": "Canard, viande crue",
+    "ru": "Утка, мясо, сырое",
+    "aliases": [
+      "canard, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36202",
+    "en": "Duck, meat, roasted/baked",
+    "fr": "Canard, viande rôtie/cuite au four",
+    "ru": "Утка, мясо, запечённое в духовке",
+    "aliases": [
+      "canard, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36203",
+    "en": "Duck, leg, meat and skin, raw",
+    "fr": "Canard, cuisse avec peau, sans os, crue",
+    "ru": "Утка, окорочок с кожей, без кости, сырой",
+    "aliases": [
+      "canard, cuisse avec peau, sans os, crue"
+    ]
+  },
+  {
+    "code": "36204",
+    "en": "Duck, meat and skin, raw",
+    "fr": "Canard, viande et peau crues",
+    "ru": "Утка, мясо с кожей, сырое",
+    "aliases": [
+      "canard, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36205",
+    "en": "Duck, magret, grilled/pan-fried",
+    "fr": "Canard, magret grillé/poêlé",
+    "ru": "Грудка откормленной утки, на гриле или сковороде",
+    "aliases": [
+      "canard, magret grille/poele"
+    ]
+  },
+  {
+    "code": "36206",
+    "en": "Duck, breast fillet, raw",
+    "fr": "Canard, magret cru",
+    "ru": "Грудка откормленной утки, сырая",
+    "aliases": [
+      "canard, magret cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36300",
+    "en": "Turkey, meat and skin, raw",
+    "fr": "Dinde, viande et peau crues",
+    "ru": "Индейка, мясо с кожей, сырое",
+    "aliases": [
+      "dinde, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36301",
+    "en": "Turkey, meat, raw",
+    "fr": "Dinde, viande crue",
+    "ru": "Индейка, мясо, сырое",
+    "aliases": [
+      "dinde, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36302",
+    "en": "Turkey, meat, roasted/baked",
+    "fr": "Dinde, viande rôtie/cuite au four",
+    "ru": "Индейка, мясо, запечённое в духовке",
+    "aliases": [
+      "dinde, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36304",
+    "en": "Turkey, escalope, raw",
+    "fr": "Dinde, escalope crue",
+    "ru": "Индейка, эскалоп, сырой",
+    "aliases": [
+      "dinde, escalope crue"
+    ]
+  },
+  {
+    "code": "36305",
+    "en": "Turkey, leg, meat and skin, raw",
+    "fr": "Dinde, cuisse, viande et peau crues",
+    "ru": "Индейка, окорочок, мясо с кожей, сырое",
+    "aliases": [
+      "dinde, cuisse, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36306",
+    "en": "Turkey, escalope, grilled/pan-fried",
+    "fr": "Dinde, escalope grillée/poêlée",
+    "ru": "Индейка, эскалоп, на гриле или сковороде",
+    "aliases": [
+      "dinde, escalope grillee/poelee"
+    ]
+  },
+  {
+    "code": "36307",
+    "en": "Turkey, leg, meat, raw",
+    "fr": "Dinde, cuisse, viande crue",
+    "ru": "Индейка, окорочок, мясо, сырое",
+    "aliases": [
+      "dinde, cuisse, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36308",
+    "en": "Turkey, escalope, roasted/baked",
+    "fr": "Dinde, escalope rôtie/cuite au four",
+    "ru": "Индейка, эскалоп, запечённый в духовке",
+    "aliases": [
+      "dinde, escalope rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36310",
+    "en": "Turkey, wing, raw",
+    "fr": "Dinde, aile crue",
+    "ru": "Индейка, крыло, сырое",
+    "aliases": [
+      "dinde, aile crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36311",
+    "en": "Turkey, leg, raw",
+    "fr": "Dinde, haut de cuisse cru",
+    "ru": "Индейка, бедро, сырое",
+    "aliases": [
+      "dinde, haut de cuisse cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36401",
+    "en": "Pheasant, meat, raw",
+    "fr": "Faisan, viande crue",
+    "ru": "Фазан, мясо, сырое",
+    "aliases": [
+      "faisan, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36402",
+    "en": "Pheasant, meat, roasted/baked",
+    "fr": "Faisan, viande rôtie/cuite au four",
+    "ru": "Фазан, мясо, запечённое в духовке",
+    "aliases": [
+      "faisan, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36403",
+    "en": "Pheasant, meat and skin, raw",
+    "fr": "Faisan, viande et peau crues",
+    "ru": "Фазан, мясо с кожей, сырое",
+    "aliases": [
+      "faisan, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36500",
+    "en": "Goose, meat, raw",
+    "fr": "Oie, viande crue",
+    "ru": "Гусь, мясо, сырое",
+    "aliases": [
+      "oie, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36501",
+    "en": "Goose, meat and skin, raw",
+    "fr": "Oie, viande et peau crues",
+    "ru": "Гусь, мясо с кожей, сырое",
+    "aliases": [
+      "oie, viande et peau crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36502",
+    "en": "Goose, meat, roasted/baked",
+    "fr": "Oie, viande rôtie/cuite au four",
+    "ru": "Гусь, мясо, запечённое в духовке",
+    "aliases": [
+      "oie, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36503",
+    "en": "Goose, meat and skin, roasted/baked",
+    "fr": "Oie, viande et peau rôties/cuites au four",
+    "ru": "Гусь, мясо с кожей, запечённое в духовке",
+    "aliases": [
+      "oie, viande et peau roties/cuites au four"
+    ]
+  },
+  {
+    "code": "36600",
+    "en": "Pigeon, meat, raw",
+    "fr": "Pigeon, viande crue",
+    "ru": "Голубь, мясо, сырое",
+    "aliases": [
+      "pigeon, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36602",
+    "en": "Pigeon, meat, roasted/baked",
+    "fr": "Pigeon, viande rôtie/cuite au four",
+    "ru": "Голубь, мясо, запечённое в духовке",
+    "aliases": [
+      "pigeon, viande rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "36603",
+    "en": "Feathered game, meat, cooked (average)",
+    "fr": "Gibier à plumes, viande, cuit (aliment moyen)",
+    "ru": "Пернатая дичь, мясо, приготовленное (усреднённые данные)",
+    "aliases": [
+      "gibier a plumes, viande, cuit (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "36700",
+    "en": "Guinea fowl, meat, raw",
+    "fr": "Pintade, viande crue",
+    "ru": "Цесарка, мясо, сырое",
+    "aliases": [
+      "pintade, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36702",
+    "en": "Guinea fowl, breast, raw",
+    "fr": "Pintade, poitrine crue",
+    "ru": "Цесарка, грудка, сырая",
+    "aliases": [
+      "pintade, poitrine crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36703",
+    "en": "Guinea fowl, leg, raw",
+    "fr": "Pintade, cuisse crue",
+    "ru": "Цесарка, окорочок, сырой",
+    "aliases": [
+      "pintade, cuisse crue"
+    ]
+  },
+  {
+    "code": "36800",
+    "en": "Ostrich, meat, raw",
+    "fr": "Autruche, viande crue",
+    "ru": "Страус, мясо, сырое",
+    "aliases": [
+      "autruche, viande crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "36801",
+    "en": "Ostrich, meat, cooked",
+    "fr": "Autruche, viande cuite",
+    "ru": "Страус, мясо, приготовленное",
+    "aliases": [
+      "autruche, viande cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40002",
+    "en": "Brain, lamb, raw",
+    "fr": "Cervelle, agneau, crue",
+    "ru": "Мозги ягнёнка, сырые",
+    "aliases": [
+      "cervelle, agneau, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40003",
+    "en": "Brain, lamb, cooked",
+    "fr": "Cervelle, agneau, cuite",
+    "ru": "Мозги ягнёнка, приготовленные",
+    "aliases": [
+      "cervelle, agneau, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40004",
+    "en": "Brain, pork, braised",
+    "fr": "Cervelle, porc, braisée",
+    "ru": "Мозги свиньи, тушёные",
+    "aliases": [
+      "cervelle, porc, braisee"
+    ]
+  },
+  {
+    "code": "40005",
+    "en": "Brain, pork, raw",
+    "fr": "Cervelle, porc, crue",
+    "ru": "Мозги свиньи, сырые",
+    "aliases": [
+      "cervelle, porc, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40006",
+    "en": "Brain, calf, raw",
+    "fr": "Cervelle, veau, crue",
+    "ru": "Мозги телёнка, сырые",
+    "aliases": [
+      "cervelle, veau, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40007",
+    "en": "Brain, calf, cooked",
+    "fr": "Cervelle, veau, cuite",
+    "ru": "Мозги телёнка, приготовленные",
+    "aliases": [
+      "cervelle, veau, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40052",
+    "en": "Heart, beef, raw",
+    "fr": "Coeur, boeuf, cru",
+    "ru": "Сердце говяжье, сырое",
+    "aliases": [
+      "coeur, boeuf, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40053",
+    "en": "Heart, beef, cooked",
+    "fr": "Coeur, boeuf, cuit",
+    "ru": "Сердце говяжье, приготовленное",
+    "aliases": [
+      "coeur, boeuf, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40054",
+    "en": "Heart, chicken, raw",
+    "fr": "Coeur, poulet, cru",
+    "ru": "Сердце цыплёнка, сырое",
+    "aliases": [
+      "coeur, poulet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40055",
+    "en": "Heart, turkey, raw",
+    "fr": "Coeur, dinde, cru",
+    "ru": "Сердце индейки, сырое",
+    "aliases": [
+      "coeur, dinde, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40056",
+    "en": "Heart, chicken, cooked",
+    "fr": "Coeur, poulet, cuit",
+    "ru": "Сердце цыплёнка, приготовленное",
+    "aliases": [
+      "coeur, poulet, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40057",
+    "en": "Heart, turkey, cooked",
+    "fr": "Coeur, dinde, cuit",
+    "ru": "Сердце индейки, приготовленное",
+    "aliases": [
+      "coeur, dinde, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40058",
+    "en": "Heart, lamb, raw",
+    "fr": "Coeur, agneau, cru",
+    "ru": "Сердце ягнёнка, сырое",
+    "aliases": [
+      "coeur, agneau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40059",
+    "en": "Heart, lamb, cooked",
+    "fr": "Coeur, agneau, cuit",
+    "ru": "Сердце ягнёнка, приготовленное",
+    "aliases": [
+      "coeur, agneau, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40060",
+    "en": "Heart, pork, raw",
+    "fr": "Coeur, porc, cru",
+    "ru": "Сердце свиньи, сырое",
+    "aliases": [
+      "coeur, porc, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40062",
+    "en": "Heart, calf, raw",
+    "fr": "Coeur, veau, cru",
+    "ru": "Сердце телёнка, сырое",
+    "aliases": [
+      "coeur, veau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40102",
+    "en": "Liver, lamb, raw",
+    "fr": "Foie, agneau, cru",
+    "ru": "Печень ягнёнка, сырая",
+    "aliases": [
+      "foie, agneau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40103",
+    "en": "Liver, lamb, cooked",
+    "fr": "Foie, agneau, cuit",
+    "ru": "Печень ягнёнка, приготовленная",
+    "aliases": [
+      "foie, agneau, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40104",
+    "en": "Liver, heifer, raw",
+    "fr": "Foie, génisse, cru",
+    "ru": "Печень тёлки, сырая",
+    "aliases": [
+      "foie, genisse, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40105",
+    "en": "Liver, heifer, cooked",
+    "fr": "Foie, génisse, cuit",
+    "ru": "Печень тёлки, приготовленная",
+    "aliases": [
+      "foie, genisse, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40106",
+    "en": "Liver, calf, raw",
+    "fr": "Foie, veau, cru",
+    "ru": "Печень телёнка, сырая",
+    "aliases": [
+      "foie, veau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40107",
+    "en": "Liver, calf, cooked",
+    "fr": "Foie, veau, cuit",
+    "ru": "Печень телёнка, приготовленная",
+    "aliases": [
+      "foie, veau, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40108",
+    "en": "Liver, poultry, raw",
+    "fr": "Foie, volaille, cru",
+    "ru": "Печень птицы, сырая",
+    "aliases": [
+      "foie, volaille, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40109",
+    "en": "Liver, poultry, cooked",
+    "fr": "Foie, volaille, cuit",
+    "ru": "Печень птицы, приготовленная",
+    "aliases": [
+      "foie, volaille, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40110",
+    "en": "Liver, rabbit, raw",
+    "fr": "Foie, lapin, cru",
+    "ru": "Печень кролика, сырая",
+    "aliases": [
+      "foie, lapin, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40111",
+    "en": "Liver, chicken, raw",
+    "fr": "Foie, poulet, cru",
+    "ru": "Печень цыплёнка, сырая",
+    "aliases": [
+      "foie, poulet, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40113",
+    "en": "Liver, pork, cooked",
+    "fr": "Foie, porc, cuit",
+    "ru": "Печень свиньи, приготовленная",
+    "aliases": [
+      "foie, porc, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40115",
+    "en": "Liver, turkey, raw",
+    "fr": "Foie, dinde, cru",
+    "ru": "Печень индейки, сырая",
+    "aliases": [
+      "foie, dinde, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40116",
+    "en": "Liver, chicken, cooked",
+    "fr": "Foie, poulet, cuit",
+    "ru": "Печень цыплёнка, приготовленная",
+    "aliases": [
+      "foie, poulet, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40118",
+    "en": "Liver, turkey, cooked",
+    "fr": "Foie, dinde, cuit",
+    "ru": "Печень индейки, приготовленная",
+    "aliases": [
+      "foie, dinde, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40119",
+    "en": "Liver, pork, raw",
+    "fr": "Foie, porc, cru",
+    "ru": "Печень свиньи, сырая",
+    "aliases": [
+      "foie, porc, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40120",
+    "en": "Liver, goose, raw",
+    "fr": "Foie, oie, cru",
+    "ru": "Печень гуся, сырая",
+    "aliases": [
+      "foie, oie, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40121",
+    "en": "Liver, duck, raw",
+    "fr": "Foie, canard, cru",
+    "ru": "Печень утки, сырая",
+    "aliases": [
+      "foie, canard, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40201",
+    "en": "Tongue, calf, cooked",
+    "fr": "Langue, veau, cuite",
+    "ru": "Язык телёнка, приготовленный",
+    "aliases": [
+      "langue, veau, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40202",
+    "en": "Tongue, beef, raw",
+    "fr": "Langue, boeuf, crue",
+    "ru": "Язык говяжий, сырой",
+    "aliases": [
+      "langue, boeuf, crue"
+    ]
+  },
+  {
+    "code": "40203",
+    "en": "Tongue, beef, cooked",
+    "fr": "Langue, boeuf, cuite",
+    "ru": "Язык говяжий, приготовленный",
+    "aliases": [
+      "langue, boeuf, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40204",
+    "en": "Tongue, calf, raw",
+    "fr": "Langue, veau, crue",
+    "ru": "Язык телёнка, сырой",
+    "aliases": [
+      "langue, veau, crue"
+    ]
+  },
+  {
+    "code": "40205",
+    "en": "Tongue, pork, raw",
+    "fr": "Langue, porc, crue",
+    "ru": "Язык свиньи, сырой",
+    "aliases": [
+      "langue, porc, crue"
+    ]
+  },
+  {
+    "code": "40207",
+    "en": "Tongue, lamb, raw",
+    "fr": "Langue, agneau, crue",
+    "ru": "Язык ягнёнка, сырой",
+    "aliases": [
+      "langue, agneau, crue"
+    ]
+  },
+  {
+    "code": "40401",
+    "en": "Kidney, cooked (average)",
+    "fr": "Rognon, cuit (aliment moyen)",
+    "ru": "Почка, приготовленная (усреднённые данные)",
+    "aliases": [
+      "rognon, cuit (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40402",
+    "en": "Kidney, beef, raw",
+    "fr": "Rognon, boeuf, cru",
+    "ru": "Почка говяжья, сырая",
+    "aliases": [
+      "rognon, boeuf, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40403",
+    "en": "Kidney, beef, cooked",
+    "fr": "Rognon, boeuf, cuit",
+    "ru": "Почка говяжья, приготовленная",
+    "aliases": [
+      "rognon, boeuf, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40404",
+    "en": "Kidney, pork, raw",
+    "fr": "Rognon, porc, cru",
+    "ru": "Почка свиньи, сырая",
+    "aliases": [
+      "rognon, porc, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40405",
+    "en": "Kidney, pork, cooked",
+    "fr": "Rognon, porc, cuit",
+    "ru": "Почка свиньи, приготовленная",
+    "aliases": [
+      "rognon, porc, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40406",
+    "en": "Kidney, lamb, braised",
+    "fr": "Rognon, agneau, braisé",
+    "ru": "Почка ягнёнка, тушёная",
+    "aliases": [
+      "rognon, agneau, braise"
+    ]
+  },
+  {
+    "code": "40407",
+    "en": "Kidney, lamb, raw",
+    "fr": "Rognon, agneau, cru",
+    "ru": "Почка ягнёнка, сырая",
+    "aliases": [
+      "rognon, agneau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40408",
+    "en": "Kidney, veal, braised or grilled/pan-fried",
+    "fr": "Rognon, veau, braisé ou grillé/poêlé",
+    "ru": "Почка телёнка, тушёная или на гриле либо сковороде",
+    "aliases": [
+      "rognon, veau, braise ou grille/poele"
+    ]
+  },
+  {
+    "code": "40409",
+    "en": "Kidney, calf, raw",
+    "fr": "Rognon, veau, cru",
+    "ru": "Почка телёнка, сырая",
+    "aliases": [
+      "rognon, veau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40502",
+    "en": "Tripe, beef, raw",
+    "fr": "Tripes, boeuf, crues",
+    "ru": "Требуха говяжья, сырая",
+    "aliases": [
+      "tripes, boeuf, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40600",
+    "en": "Blood, beef, raw",
+    "fr": "Sang, boeuf, cru",
+    "ru": "Кровь говяжья, сырая",
+    "aliases": [
+      "sang, boeuf, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "40601",
+    "en": "Offal, cooked (average)",
+    "fr": "Abat, cuit (aliment moyen)",
+    "ru": "Субпродукт, приготовленный (усреднённые данные)",
+    "aliases": [
+      "abat, cuit (aliment moyen)",
+      "варёный"
+    ]
+  },
+  {
+    "code": "40700",
+    "en": "Gizzard, chicken, raw",
+    "fr": "Gésier, poulet, cru",
+    "ru": "Мышечный желудок цыплёнка, сырой",
+    "aliases": [
+      "gesier, poulet, cru"
+    ]
+  },
+  {
+    "code": "40701",
+    "en": "Preserved gizzards, duck, canned",
+    "fr": "Gésier, canard, confit, appertisé",
+    "ru": "Мышечный желудок утки, конфи, консервированный",
+    "aliases": [
+      "gesier, canard, confit, appertise"
     ]
   },
   {
