@@ -272,10 +272,12 @@ try{
       const actual={first};
       if(then)actual.then=then;
       if(undo)actual.undo=undo;
+      if(process.env.DAY_BOT_DUMP){(globalThis.dump||={})[id]=actual;continue;}
       assert.deepEqual(actual,expected.isolated[id],id+' · '+phrase);
       if(id.startsWith('D'))dictation++;
       else original++;
     }
+    if(process.env.DAY_BOT_DUMP)fs.writeFileSync(process.env.DAY_BOT_DUMP,JSON.stringify(globalThis.dump,null,1));
     console.log(`Основной набор: ${original} из 58\nДиктовка и разделы: ${dictation} из 6`);
   }
 }finally{

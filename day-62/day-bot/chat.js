@@ -27,6 +27,16 @@
     }
   }
 
+  // Что значит число (отчёт проверки, 09.12.2026): «5 из 10», «−1 (от −2 до 2)», у подписанного деления — «5 · полон сил».
+  function meaning(metric, label) {
+    if (!Number.isInteger(metric.lo) || !Number.isInteger(metric.hi)) return label;
+    const value = DaySpeech.choices(metric).find(o => o.label === label)?.value;
+    const n = x => String(x).replace('-', '−');
+    if (value == null) return label;
+    if (label !== String(value)) return n(value) + ' · ' + label;
+    return metric.lo >= 0 ? n(value) + ' из ' + metric.hi : n(value) + ' (от ' + n(metric.lo) + ' до ' + metric.hi + ')';
+  }
+  let savedTurn = -1;
   function commit(context, rows) {
     const {date, section} = context;
     const receipt = DayChatMarks.save(date, section, rows, context.moment);
@@ -42,9 +52,10 @@
       (receipt.undo ? 'Сохранено' : 'Уже отмечено') + ' · ' + ruDate(date));
     for (const {metric, label} of rows) {
       const line = document.createElement('strong');
-      line.textContent = section.t + ' → ' + metric.t + ' → ' + label;
+      line.textContent = section.t + ' → ' + metric.t + ' → ' + meaning(metric, label);
       box.append(line);
     }
+    if (receipt.undo) savedTurn = turn;
     const links = context.links;
     if (added) context.links = null;
     if (receipt.undo || added) button(box, 'Отменить', () => {
@@ -58,6 +69,18 @@
         }
       } catch (e) { bubble(e.message); }
     });
+    // «Другая оценка» (отчёт проверки, 09.12.2026): все деления этой шкалы, выбранное заменяет отметку.
+    if (receipt.undo && rows.length === 1 && !added) {
+      const metric = rows[0].metric, B = DayScaleWords.more;
+      button(box, B.other, () => {
+        const choices = DaySpeech.choices(metric).filter(o => o.value !== rows[0].value);
+        ask(B.otherPrompt.replace('%s', metric.t), choices.map(o => ({name:o.label, run:() => {
+          try { receipt.undo(); } catch (e) { bubble(e.message); return; }
+          box.textContent = 'Заменено · ' + ruDate(date) + ' · ' + section.t + ' → ' + metric.t;
+          commit({date, section}, [o]);
+        }})).concat([{name:B.keep, run:() => bubble(B.kept)}]));
+      });
+    }
     // После новой шкалы — куда идти дальше (сценарий Астамура, 03.12.2026).
     if (links && added) {
       button(box, 'Открыть настройки', () => { if (typeof go === 'function') go('sections'); });
@@ -3224,7 +3247,12 @@
       const matches = (prior || []).filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer));
       if (matches.length === 1) matches[0].run();
       else if (matches.length > 1) ask('Какой вариант выбрать?', matches);
-      else if (!prior?.reply?.(answer)) processPhrase(answer,undefined,prior?.retry);
+      else if (!prior?.reply?.(answer)) {
+        const startTurn = turn;
+        processPhrase(answer,undefined,prior?.retry);
+        // Отметка фразой — разговор не обрывается: «Что ещё отметим?» (отчёт проверки, 09.12.2026).
+        if (savedTurn === startTurn && turn === startTurn && !pending && lastSaved?.kind === 'marks') more(lastSaved.date);
+      }
     } catch (e) { bubble(e.message + ' Фраза осталась в чате.'); }
   }
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
