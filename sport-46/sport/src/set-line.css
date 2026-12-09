@@ -30,7 +30,8 @@
 .set-ring-fill{fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;transition:stroke-dashoffset .2s linear;visibility:hidden}
 .set-check.resting .set-ring-fill{visibility:visible}
 .set-dot .set-tick{position:relative;width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-.set-check.complete .set-dot,.plan-done .set-dot{background:#9fe1cb;color:#085041}
+:root{--sport-done-green:#9fe1cb;--sport-done-ink:#085041}
+.set-check.complete .set-dot,.plan-done .set-dot{background:var(--sport-done-green);color:var(--sport-done-ink)}
 .set-check.complete .set-ring,.plan-done .set-ring{visibility:hidden}
 .plan-done{display:flex;justify-content:flex-end}
 @media (prefers-reduced-motion:reduce){.set-ring-fill,.set-dot{transition:none}}
