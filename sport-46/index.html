@@ -3266,10 +3266,11 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 @keyframes wf-from-card{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.wf-from-card .active-workout>:not(.workout-overview){animation:none}}
 .wf-card-edit-src{display:none!important}
-/* Лист программы (отступ сверху, скругление) плавно дорастает до листа тренировки во весь экран. */
-.panel-screen.active-panel.wf-from-card{animation:wf-card-grow .3s ease-out both}
-@keyframes wf-card-grow{from{top:calc(10px + env(safe-area-inset-top));border-radius:var(--happy-radius-sheet) var(--happy-radius-sheet) 0 0}to{top:0;border-radius:0}}
-@media (prefers-reduced-motion:reduce){.panel-screen.active-panel.wf-from-card{animation:none}}
+/* Лист программы с виджетом — во весь экран до самого верха, как начатая тренировка (Астамур 09.12.2026):
+   при старте лист не меняет размер, меняется только содержимое. */
+.panel-screen:has(.wf-card-bar){top:0;bottom:0;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
+.panel-screen:has(.wf-card-bar)::after{border-radius:0}
+.panel-screen:has(.wf-card-bar)>.panel-body{padding-top:8px}
 /* Таймер-циферблат (Астамур 27–28.11.2026): верх закреплён, подходы прокручиваются под ним.
    Без переключателя режимов сверху: циферблат 270 сразу под названием, режим и «От старта» — выключатели между кругами 80.
    Слева ▶ (на секундомере ■), справа «Круг»/«Сброс». Кнопки — крупные слова 28 (Старт/Пауза/Стоп, «+ Круг»/«Сброс»). Отступы: циферблат → кнопки 8, кнопки → подходы 18. */
@@ -12097,6 +12098,8 @@ function wfCardWrap(html,id){
  start.remove();
  root.querySelectorAll('[data-action="edit-template"]').forEach(b=>{b.hidden=true;b.classList.add('wf-card-edit-src');});
  root.insertAdjacentHTML('afterbegin',wfCardBar(t));
+ // Подписи «Упражнения» нет, как в идущей тренировке (Астамур 09.12.2026: «и так понятно»).
+ root.querySelectorAll('.wf-plan-title .wf-card-edit-src').forEach(b=>root.append(b));root.querySelector('.wf-plan-title')?.remove();
  return root.innerHTML;
 }
 {const a=renderTemplateCard;renderTemplateCard=function(id){return wfCardWrap(a(id),id);};}
