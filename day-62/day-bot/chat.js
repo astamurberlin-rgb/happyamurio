@@ -2744,7 +2744,7 @@
     };
     if (section) { put(section); return true; }
     const free = sections.filter(s => !s.scales?.includes(metric.k));
-    if (!free.length) { bubble('Шкала «' + metric.t + '» уже есть во всех разделах.'); return true; }
+    if (!free.length) { bubble(w.full.replace('%s', metric.t)); processPhrase(metric.t); return true; }
     ask('В какой раздел добавить шкалу «' + metric.t + '»?', free.map(s => ({name:s.t, run:() => put(s)})));
     return true;
   }
@@ -2830,17 +2830,48 @@
     };
     const no = {name:w.no, run:() => bubble('Хорошо, фраза осталась в чате.')};
     // Ответили «чуть не так» — тот же вопрос с подсказкой, второй раз — отпускаем (Астамур, 03.12.2026).
-    function step(prompt, options, hint, read = null, missed = 0) {
-      ask(prompt, options);
+    // Шаги диалога по порядку: «Назад» кнопкой или словом возвращает на прошлый шаг (отчёт проверки, 09.12.2026).
+    const trail = [];
+    let ranged = false;
+    function back() {
+      trail.pop();
+      const previous = trail.pop();
+      pending = null;
+      if (previous) previous(); else no.run();
+    }
+    // «нет, пять», «нет, от нуля до десяти» после выбора делений — поправить деления и спросить дальше заново.
+    function correctRange(said) {
+      const m = said.match(w.correction);
+      if (!m || !ranged) return false;
+      const n = /^\d+$/u.test(m[1]) ? +m[1] : w.numbers[m[1]];
+      const lo = spec.lo ?? 0;
+      const range = readRange(m[1]) || (Number.isInteger(n) && n > lo && n <= 10 ? [lo, n] : null);
+      if (!range) return false;
+      while (trail.length && trail.at(-1).kind !== 'range') trail.pop();
+      pending = null; spec.lo = range[0]; spec.hi = range[1];
+      bubble('Хорошо, от ' + String(spec.lo).replace('-', '−') + ' до ' + spec.hi + '.');
+      askLabels();
+      return true;
+    }
+    function step(prompt, options, hint, read = null, missed = 0, kind = '') {
+      const again = () => step(prompt, options, hint, read, 0, kind);
+      again.kind = kind;
+      if (!missed) trail.push(again);
+      const shown = trail.length > 1 ? options.filter(o => o !== no).concat([{name:w.back, run:back}], options.includes(no) ? [no] : []) : options;
+      ask(prompt, shown);
       pending.flow = true;
       pending.reply = text => {
         const said = DaySpeech.clean(text);
-        const hit = options.find(o => DaySpeech.clean(o.name) === said);
+        const hit = shown.find(o => DaySpeech.clean(o.name) === said);
         if (hit) { pending = null; hit.run(); return true; }
+        if (trail.length > 1 && w.sayBack.includes(said)) { back(); return true; }
+        if (correctRange(said)) return true;
+        // Новая просьба создать («создай шкалу сон») посреди вопроса — разбираем её заново, без «Не понял»
+        // и до разбора ответа: команда не становится названием или подписью (09.12.2026).
+        if (w.commands.some(c => c.includes('шкал') && said.startsWith(c + ' '))) { pending = null; return false; }
         if (read && read(text)) return true;
-        // Новая просьба создать («создай шкалу сон») посреди вопроса — разбираем её заново, без «Не понял».
-        if (missed >= 1 || w.commands.some(c => c.includes('шкал') && said.startsWith(c + ' '))) return false;
-        step(hint + ' ' + prompt, options, hint, read, missed + 1);
+        if (missed >= 1) return false;
+        step(hint + ' ' + prompt, options, hint, read, missed + 1, kind);
         return true;
       };
     }
@@ -2883,6 +2914,8 @@
       });
     if (named) askName('новую отметку', () => offerKinds('', '«' + plan.name + '» можно сделать шкалой — насколько сильно, или просто отметкой — было или нет. ' +
       'Предлагаю просто отметку. Скажи «шкала» или «отметка», или выбери.'));
+    // «добавь шкалу сон»: название сказано, шкала попрошена — сразу деления, коротко (отчёт проверки, 09.12.2026).
+    else if (plan.asked && !plan.tagAllowed) askRange(w.start.replace('%s', plan.name) + ' ');
     // Сам попросил создать («создай шкалу сон») — без «не нашёл».
     else offerKinds(ruDate(plan.date) + ' · ' + (plan.asked ? '' : 'Не нашёл, где это отметить. '), offer);
     function askTagSection() {
@@ -2900,19 +2933,21 @@
         catch (e) { bubble(e.message); }
       });
     }
-    function askRange() {
-      if (plan.range) { spec.lo = plan.range[0]; spec.hi = plan.range[1]; askLabels(); return; }
-      step('Шкала может начинаться с 0, с 1 или с середины. Предлагаю от 0 до 5. Скажи, например, «от нуля до пяти», или выбери.',
+    function askRange(intro = '') {
+      ranged = true;
+      if (plan.range) { spec.lo = plan.range[0]; spec.hi = plan.range[1]; askLabels(intro); return; }
+      step(intro ? intro + w.rangeShort : 'Шкала может начинаться с 0, с 1 или с середины. Предлагаю от 0 до 5. Скажи, например, «от нуля до пяти», или выбери.',
         w.ranges.map(([name, lo, hi]) => ({name, run:same(() => { spec.lo = lo; spec.hi = hi; askLabels(); })})).concat([no]),
         'Не понял.', text => {
           const range = readRange(text);
           if (!range) return false;
           pending = null; spec.lo = range[0]; spec.hi = range[1]; askLabels(); return true;
-        });
+        }, 0, 'range');
     }
-    function askLabels() {
+    function askLabels(intro = '') {
+      delete spec.words;
       const example = spec.lo === 0 ? '«0 не болит, 1 чуть-чуть, 2 терпимо…»' : spec.lo < 0 ? '«−2 очень плохо, −1 плохо, 0 нормально…»' : '«1 чуть-чуть, 2 терпимо, 3 мешает…»';
-      step('Каждое деление можно подписать словами, например: ' + example + '. Перечисли свои по порядку через запятую или оставь цифры.', [{name:w.keepNumbers, run:same(askSections)}, no],
+      step(intro + 'Каждое деление можно подписать словами, например: ' + example + '. Перечисли свои по порядку через запятую или оставь цифры.', [{name:w.keepNumbers, run:same(askSections)}, no],
         'Не понял.', text => {
           if (w.sayKeep.includes(DaySpeech.clean(text))) { pending = null; askSections(); return true; }
           const words = readLabels(text);
