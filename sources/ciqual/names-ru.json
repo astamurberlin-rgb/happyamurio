@@ -14022,9 +14022,10 @@
     "code": "19669",
     "en": "Yoghurt, rich in protein, on a fruit layer, with sugar(s)",
     "fr": "Spécialité laitière riche en protéines, sur lit de fruits, sucrée",
-    "ru": "Молочный продукт с высоким содержанием белка, с нижним слоем фруктов, с сахаром",
+    "ru": "Высокобелковый молочный продукт с фруктовым слоем на дне, с сахаром",
     "aliases": [
-      "specialite laitiere riche en proteines, sur lit de fruits, sucree"
+      "specialite laitiere riche en proteines, sur lit de fruits, sucree",
+      "протеиновый йогурт с фруктами"
     ]
   },
   {
@@ -14400,9 +14401,10 @@
     "code": "19724",
     "en": "Yoghurt, rich in protein, plain",
     "fr": "Spécialité laitière riche en protéines, nature",
-    "ru": "Молочный продукт с высоким содержанием белка, без вкусовых добавок",
+    "ru": "Высокобелковый молочный продукт, без вкусовых добавок",
     "aliases": [
-      "specialite laitiere riche en proteines, nature"
+      "specialite laitiere riche en proteines, nature",
+      "протеиновый йогурт"
     ]
   },
   {
