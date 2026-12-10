@@ -2084,5 +2084,456 @@
   "groupIds": [
    "street-workout"
   ]
+ },
+ {
+  "id": "combat-shadowboxing",
+  "name": "Бой с тенью",
+  "en": "Shadowboxing",
+  "aliases": [
+   "тень",
+   "шэдоу",
+   "шедоубоксинг",
+   "бой с тенью бокс"
+  ],
+  "category": "Единоборства",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удары и передвижения в боевой стойке без цели: перед зеркалом, в зале или дома. Подходит для разминки и для отработки ударов и связок. В кикбоксинге — с ударами ногами. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
+ },
+ {
+  "id": "combat-heavy-bag",
+  "name": "Работа на мешке",
+  "en": "Heavy bag",
+  "aliases": [
+   "мешок",
+   "боксёрский мешок",
+   "груша",
+   "удары по мешку"
+  ],
+  "category": "Единоборства",
+  "equipment": [
+   "heavy_bag",
+   "boxing_gloves"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удары по боксёрскому мешку в перчатках и бинтах: одиночные удары и связки, в кикбоксинге — и ногами. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
+ },
+ {
+  "id": "combat-focus-mitts",
+  "name": "Работа на лапах",
+  "en": "Focus mitts",
+  "aliases": [
+   "лапы",
+   "работа на лапах с тренером",
+   "боксёрские лапы"
+  ],
+  "category": "Единоборства",
+  "equipment": [
+   "focus_mitts",
+   "boxing_gloves"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Связки ударов по лапам, которые держит тренер или партнёр и подставляет под нужный удар. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
+ },
+ {
+  "id": "combat-jump-rope",
+  "name": "Скакалка",
+  "en": "Jump rope",
+  "aliases": [
+   "прыжки на скакалке",
+   "прыжки со скакалкой",
+   "скакалка бокс"
+  ],
+  "category": "Единоборства",
+  "equipment": [
+   "jump_rope"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжки через скакалку раундами: разминка, выносливость и работа ног. Часть обычной тренировки боксёра и кикбоксёра. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
+ },
+ {
+  "id": "combat-sparring",
+  "name": "Спарринг",
+  "en": "Sparring",
+  "aliases": [
+   "учебный бой",
+   "вольный бой"
+  ],
+  "category": "Единоборства",
+  "equipment": [
+   "boxing_gloves"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Учебный бой с партнёром под присмотром тренера, в перчатках, капе и шлеме. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
+ },
+ {
+  "id": "combat-punching-dummy",
+  "name": "Работа на манекене",
+  "en": "Punching dummy",
+  "aliases": [
+   "манекен",
+   "боксёрский манекен",
+   "водоналивной манекен",
+   "торс"
+  ],
+  "category": "Единоборства",
+  "equipment": [
+   "punching_dummy",
+   "boxing_gloves"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удары по манекену в виде торса с головой: можно бить в голову и корпус, как по сопернику. В перчатках и бинтах. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
+ },
+ {
+  "id": "combat-speed-bag",
+  "name": "Работа на пневмогруше",
+  "en": "Speed bag",
+  "aliases": [
+   "пневмогруша",
+   "скоростная груша",
+   "маленькая груша"
+  ],
+  "category": "Единоборства",
+  "equipment": [
+   "speed_bag"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Частые лёгкие удары по маленькой груше на платформе: ритм, скорость рук и выносливость плеч. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
+ },
+ {
+  "id": "combat-double-end-bag",
+  "name": "Работа на груше на растяжках",
+  "en": "Double-end bag",
+  "aliases": [
+   "груша на растяжках",
+   "мяч на растяжках"
+  ],
+  "category": "Единоборства",
+  "equipment": [
+   "double_end_bag",
+   "boxing_gloves"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удары по груше, натянутой резинками между полом и потолком: после удара она быстро возвращается, тренирует точность, реакцию и защиту. По умолчанию 3 раунда по 3:00 с отдыхом 1:00: раунд — это подход по времени, отдых — перерыв после него. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "combat"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 180,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 60
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 180,
+   "restSeconds": 60,
+   "rounds": 3
+  }
  }
 ]

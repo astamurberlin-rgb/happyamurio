@@ -28,7 +28,7 @@
 
 — Claude · 17.11.2026
 """
-import hashlib, json, os, re, shutil, sys
+import datetime, hashlib, json, os, re, shutil, subprocess, sys
 
 NAMES = {'day': 'Day', 'meal': 'Meal', 'sport': 'Sport'}
 app, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -61,6 +61,19 @@ if haiku:
     open(srv, 'w', encoding='utf-8').write(t)
 if badge:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'keyboard-badge.js'), os.path.join(out, 'lab', 'keyboard-badge.js'))
+
+# Каталоги Meal из невыпущенной ветки (09.12.2026): файл scripts/lab/meal-libraries.ref в общей ветке lab-meal называет ветку
+# или изменение каталогов. Только в копии лаборатории: в приложении и на сайте остаётся meal-libraries.
+ref_file = os.path.join(repo, 'scripts', 'lab', 'meal-libraries.ref')
+if app == 'meal' and os.path.exists(ref_file):
+    ref = [x.strip() for x in open(ref_file, encoding='utf-8') if x.strip() and not x.startswith('#')][0]
+    assert re.fullmatch(r'[\w./-]+', ref), 'в meal-libraries.ref не ветка и не изменение'
+    lib = os.path.join(out, folder, 'food-libraries.js')
+    t = open(lib, encoding='utf-8').read()
+    old = '/happyamurio/meal-libraries/manifest.json'
+    assert t.count(old) == 1, 'в food-libraries.js нет адреса каталогов'
+    open(lib, 'w', encoding='utf-8').write(t.replace(old, '/happyamurio/' + ref + '/manifest.json'))
+    print('meal: каталоги из', ref)
 
 title = 'Лаборатория · Happy ' + NAMES[app]
 page = os.path.join(out, folder, 'index.html')
@@ -113,6 +126,18 @@ if trial:
             "Object.defineProperty(window,'HaikuPass',{value:Object.freeze({token:function(){return at&&Date.now()<exp-60000?at:null},fetch:f}),"
             "configurable:false,writable:false})})();</script>") if haiku else ''
     s = s[:head.end()] + '\n<meta name="robots" content="noindex,nofollow">\n' + grab + '<script>' + guard + '</script>' + s[head.end():]
+# Метка сборки (09.12.2026): из какой ветки и какого изменения собрана лаборатория. Чат сверяет её с общей веткой
+# приложения (lab-day, lab-meal, lab-sport) перед проверкой: отстала — лабораторию пересобирают.
+def git(*args):
+    try:
+        return subprocess.run(('git', '-C', repo) + args, capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return ''
+stamp = ' · '.join(x for x in (git('rev-parse', '--abbrev-ref', 'HEAD'), git('rev-parse', '--short', 'HEAD') + ('+правки' if git('status', '--porcelain') else ''),
+                               datetime.datetime.now(datetime.timezone.utc).strftime('%d.%m.%Y %H:%M UTC')) if x)
+head = re.search(r'<head[^>]*>', s)
+assert head, 'в странице нет <head>'
+s = s[:head.end()] + '\n<meta name="amurio-lab-build" content="' + stamp.replace('"', '') + '">' + s[head.end():]
 s = re.sub(r'<title>[^<]*</title>', '<title>' + title + '</title>', s, count=1)
 open(page, 'w', encoding='utf-8').write(s)
 

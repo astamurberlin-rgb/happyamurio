@@ -18,7 +18,7 @@ function setPlanFromItem(item){
 }
 function setPlanTimeSwitch(key,checked,name){return `<label class="set-plan-time-switch"><input type="checkbox" role="switch" data-plan-timed="${key}" aria-label="На время: ${esc(name||'упражнение')}" ${checked?'checked':''}><span aria-hidden="true"></span><small>На время</small></label>`;}
 function setPlanField(draft,s,i,key){
-  const label=metricName(key),unit={seconds:'',distance:'м',reps:'повт.',weight:'кг'}[key];
+  const label=metricName(key),unit={seconds:'',distance:'м',reps:'повт.',weight:(typeof weightUnit==='function'?weightUnit(draft.id):'кг')}[key];
   const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:999}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}" data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${label} подхода ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
   return `<label class="plan-set-field"><span class="metric-field-label">${label}</span>${sportMetricInput(attributes,unit)}</label>`;
 }

@@ -127,7 +127,8 @@ async function status(catalog,live){
  const ids=librariesOf(catalog);if(!ids.length||!available())return {state:'none',size:0,downloadable:!!ids.length&&available()};
  const saved=(await readIndex()).libraries;let size=0,all=true,outdated=false;
  for(const id of ids){
-  if((id==='usdaf'||id==='cofid')&&!included(id,live?live.libraries:saved))continue;
+  if(id==='cofid'&&live&&!included(id,live.libraries))return {state:'none',size:0,downloadable:false};
+  if(id==='usdaf'&&!included(id,live?live.libraries:saved))continue;
   const next=edition(id,live?live.libraries:saved),e=saved[next]||saved[id];
   if(!e){if(!(id==='home'&&live&&!live.libraries[id]))all=false;continue}
   size+=e.stored||0;

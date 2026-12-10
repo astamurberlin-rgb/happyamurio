@@ -42,6 +42,15 @@ function openPeriod(){draft=root.MealReport.copyRange(root.jrRange());edge='a';m
  box.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;if(b.dataset.edge){edge=b.dataset.edge;calendar()}if(b.dataset.day){var picked=root.MealReport.pickDate(draft,b.dataset.day,edge);draft={a:picked.a,b:picked.b};edge=picked.edge;calendar()}if(b.dataset.month){var d=new Date(month+'-15T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+Number(b.dataset.month));month=d.toISOString().slice(0,7);calendar()}});
  box.addEventListener('change',function(ev){if(ev.target.id!=='mcYear'&&ev.target.id!=='mcMonth')return;var y=Math.max(1900,Math.min(+root.todayISO().slice(0,4),Number(e('mcYear').value)||+month.slice(0,4))),m=String(e('mcMonth').value).padStart(2,'0');month=(String(y)+'-'+m);if(month>root.todayISO().slice(0,7))month=root.todayISO().slice(0,7);calendar()});
 }
+var USDA_TECH_NAMES={
+ 'prop:usda:1005':'Углеводы по разности (с клетчаткой)',
+ 'prop:usda:1007':'Зола',
+ 'prop:usda:1062':'Энергия в килоджоулях',
+ 'prop:usda:1104':'Витамин А в международных единицах',
+ 'prop:usda:1110':'Витамин Д в международных единицах',
+ 'prop:usda:1242':'Витамин Е, добавленный',
+ 'prop:usda:1246':'Витамин В12, добавленный'
+};
 /* Meal 31.1 (поручение Астамура 13.11, доска «Проверить карточки ⓘ»): в карточке — состав и коротко, откуда он; методика, исследовательские пояснения
    и служебные сведения остаются в данных каталога, на экран не выводятся. Без легенды значков: ≈ и «следы» понятны сами. */
 function factsHTML(f,grams,caption){
@@ -50,10 +59,10 @@ function factsHTML(f,grams,caption){
     своё свойство каталога с тем же веществом ниже не повторяется (Астамур, 02.12.2026) */
  if(root.HappySubstances&&!f.supplement){var seen={};fs.forEach(function(x){seen[x.key]=1});
   root.HappySubstances.fields.concat(root.HappySubstances.journal||[]).forEach(function(x){if(seen[x.key])return;var field=P.fieldFor(f,x.key);if(P.value(f,x.key,root.blsVal)!=null||field&&field.status==='not_detected')fs.push({key:x.key,title:x.title,unit:x.unit,group:x.group})})}
- var own=f.composition?f.composition.fields.filter(function(x){return x.kind==='custom'&&!(P.aliasOf&&P.aliasOf(x.key))}):[];
+ var own=f.composition?f.composition.fields.filter(function(x){return x.kind==='custom'&&!(P.aliasOf&&P.aliasOf(x.key,f))}):[];
  function amount(v,unit,status,field){if(root.MealCatalog)return root.MealCatalog.amount(v,unit,field);return status==='not_detected'?'Не обнаружено':v==null?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v)+' '+root.escH(unit)}
  return (root.MealCatalog?root.MealCatalog.variantHTML(f,true):'')+'<p class="happy-note">'+root.escH(caption||'На 100 г')+'</p>'+(root.MealUSDA?root.MealUSDA.carbHTML(f,grams):'')+groups.map(g=>'<section class="happy-card"><h3>'+g[1]+'</h3><dl>'+fs.filter(x=>x.group===g[0]).map(x=>{var n=root.MealProducts.value(f,x.key,root.blsVal),field=root.MealProducts.fieldFor(f,x.key);return '<div><dt>'+root.escH(x.title)+'</dt><dd>'+amount(n==null?null:n*grams/100,x.unit,field&&field.status,field)+'</dd></div>'}).join('')+'</dl></section>').join('')+
- (own.length?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+own.map(x=>'<div><dt>'+root.escH(x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
+ (own.length?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+own.map(x=>'<div><dt>'+root.escH(USDA_TECH_NAMES[x.key]||x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
  
  (root.MealCatalog?root.MealCatalog.infoHTML(f):'')+
  '<p class="happy-note mc-source-attribution">'+root.escH(root.MealCatalog&&root.MealCatalog.sourceFooter(f)|| (f.composition?'Свой продукт':f.b?'BLS 4.0 · Max Rubner-Institut (2025)':f.src==='этикетка'?'По этикетке производителя':f.src==='оценка'?'Оценка Happy Meal':f.src||'Источник не указан'))+
@@ -95,8 +104,8 @@ function correct(where,id){
  };
  box.addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;
    if(b.dataset.basis){basis=b.dataset.basis;facts()}
-   if(b.dataset.correctionMeal!=null){selected.sec=b.dataset.correctionMeal;box.querySelectorAll('[data-correction-meal]').forEach(n=>{var on=n.dataset.correctionMeal===selected.sec;n.classList.toggle('primary',on);n.setAttribute('aria-pressed',String(on))})}
-   if(b.dataset.correctionFood||b.dataset.catalogPreview){var f=b.dataset.catalogPreview?root.FOODS[b.dataset.catalogPreview]:results.find(f=>f.id===b.dataset.correctionFood);if(!f)return;selected.fid=f.id;line={fid:f.id,g:item.g||100};if(f.id===item.fid){line.productSnapshot=item.productSnapshot;line.productRevision=item.productRevision}facts();e('mcCorrectionPicked').textContent='Выбрано: '+f.n;box.querySelectorAll('[data-correction-food]').forEach(n=>{var on=n.dataset.correctionFood===selected.fid;n.classList.toggle('primary',on);n.setAttribute('aria-pressed',String(on))})}
+   if(b.dataset.correctionMeal!=null){selected.sec=b.dataset.correctionMeal;box.querySelectorAll('[data-correction-meal]').forEach(n=>{var on=n.dataset.correctionMeal===selected.sec;n.setAttribute('aria-pressed',String(on));n.setAttribute('aria-checked',String(on))})}
+   if(b.dataset.correctionFood||b.dataset.catalogPreview){var f=b.dataset.catalogPreview?root.FOODS[b.dataset.catalogPreview]:results.find(f=>f.id===b.dataset.correctionFood);if(!f)return;selected.fid=f.id;line={fid:f.id,g:item.g||100};if(f.id===item.fid){line.productSnapshot=item.productSnapshot;line.productRevision=item.productRevision}facts();e('mcCorrectionPicked').textContent='Выбрано: '+f.n;box.querySelectorAll('[data-correction-food]').forEach(n=>{var on=n.dataset.correctionFood===selected.fid;n.setAttribute('aria-pressed',String(on));n.setAttribute('aria-checked',String(on))})}
  });
  e('mcCorrectionCancel').onclick=close;
  e('mcCorrectionSave').onclick=function(){
@@ -104,5 +113,38 @@ function correct(where,id){
    close();root.keep(where);root.rer(where);root.toast('Изменения сохранены');
  };
 }
-root.MealReport.openPeriod=openPeriod;root.MealControls={product:product,correct:correct,factsHTML:factsHTML};
+function plural(n,a,b,c){var m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c}
+/* Перенести отмеченные записи: три барабана — приём, часы, минуты (просьба Астамура 08.12.2026).
+   Приём не начинается раньше конца прежнего и не позже начала следующего — проверка moveProblem в index.html. */
+function moveSection(from,ids){
+ var items=root.itemsOf(from).filter(x=>ids.indexOf(x.id)>=0);if(!items.length)return;
+ var H=root.HappyScreens,date=root.curDate,secs=root.sectionsForDate?root.sectionsForDate(date):root.DB.sections,to=from,time=root.intakeTime(items,[])||root.nowHM(),two=n=>('0'+n).slice(-2);
+ var v=+time.slice(0,2)*60+ +time.slice(3);
+ var sh=H.sheet({title:'Перенести'});sh.el.classList.add('mc-move-sheet');
+ sh.body.innerHTML='<div class="mc-move-wheels"><div data-w="s"></div><div data-w="h"></div><div data-w="m"></div></div><p class="happy-note happy-error mc-move-error" role="status" aria-live="polite"></p><div class="mc-move-tip"></div>'+H.actions({label:'Перенести',action:'save'},{label:'Отмена',action:'cancel'});
+ var err=sh.body.querySelector('.mc-move-error'),tipBox=sh.body.querySelector('.mc-move-tip'),save=sh.body.querySelector('[data-hs="save"]');
+ var hh=[],mm=[];for(var h=0;h<24;h++)hh.push({value:h,label:two(h)});for(var m=0;m<60;m++)mm.push({value:m,label:two(m)});
+ var sw=H.wheel(sh.body.querySelector('[data-w="s"]'),{id:'mc-move-sec',label:'Приём',options:secs.map(s=>({value:s.k,label:s.t})),value:from,onChange:function(k){to=k;ready()}});
+ H.wheel(sh.body.querySelector('[data-w="h"]'),{id:'mc-move-h',label:'Часы',options:hh,value:Math.floor(v/60),onChange:function(x){v=x*60+v%60;ready()}});
+ H.wheel(sh.body.querySelector('[data-w="m"]'),{id:'mc-move-m',label:'Минуты',options:mm,value:v%60,onChange:function(x){v=Math.floor(v/60)*60+x;ready()}});
+ function hm(){return two(Math.floor(v/60))+':'+two(v%60)}
+ function ready(){
+   var t=hm(),changed=t!==time,target=to!==from?to:null,bad=(target||changed)?root.moveProblem(from,ids,target,changed?t:''):'',tip=bad&&changed?root.moveSuggest(from,ids,target,t):null;
+   err.textContent=bad;tipBox.innerHTML=tip?'<button type="button" class="mc-move-tiplink" data-tip="'+root.escH(tip.k)+'">Записать в «'+root.escH(tip.t)+'»</button>':'';
+   save.disabled=!!bad||!target&&!changed;
+ }
+ sh.body.addEventListener('click',function(ev){
+   var tb=ev.target.closest('[data-tip]');if(tb){to=tb.dataset.tip;sw.set(to);ready();return}
+   var b=ev.target.closest('[data-hs]');if(!b)return;
+   if(b.dataset.hs==='cancel'){sh.close();return}
+   if(save.disabled)return;
+   if(root.curDate!==date){err.textContent='День изменился. Открой перенос заново.';return}
+   var t=hm(),changed=t!==time,target=to!==from?to:null,k;
+   try{k=root.moveSectionItems(from,ids,target,changed?t:'')}catch(ex){err.textContent=ex.message;return}
+   var w=k+' '+plural(k,'запись','записи','записей');sh.close();root.SECSEL=null;root.renderDay();
+   if(target){root.openSec(target);root.toast('Перенесено в «'+root.sec(target).t+'» · '+w+(changed?' · '+t:''))}else{root.renderSec();root.toast('Новое время '+t+' · '+w)}
+ });
+ ready();
+}
+root.MealReport.openPeriod=openPeriod;root.MealControls={product:product,correct:correct,factsHTML:factsHTML,moveSection:moveSection};
 })(window);
