@@ -65,9 +65,11 @@ def source_records(folder):
         raise ValueError("Missing source metadata")
     records = {}
     for code, food in foods.items():
-        records[code] = {"id": "ciqual:" + code,
+        group = next((food[field] for field in ("alim_ssssgrp_code", "alim_ssgrp_code", "alim_grp_code")
+                      if food[field].strip("0")), None)
+        records[code] = {"id": "ciqual:" + code, "code": code,
                          "names": {"fr": food["alim_nom_fr"], "en": food["alim_nom_eng"]},
-                         "group": food["alim_ssssgrp_code"], "sourceNutrients": {},
+                         "group": group, "sourceNutrients": {},
                          "sourceMarks": {}, "confidence": {}}
     seen = set()
     counts = Counter()
