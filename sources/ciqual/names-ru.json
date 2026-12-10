@@ -2814,6 +2814,24 @@
     ]
   },
   {
+    "code": "7811",
+    "en": "Focaccia, filled",
+    "fr": "Focaccia, garnie",
+    "ru": "Фокачча с начинкой",
+    "aliases": [
+      "focaccia, garnie"
+    ]
+  },
+  {
+    "code": "7812",
+    "en": "Fougasse, filled",
+    "fr": "Fougasse, garnie",
+    "ru": "Фугас (провансальский хлеб) с начинкой",
+    "aliases": [
+      "fougasse, garnie"
+    ]
+  },
+  {
     "code": "7813",
     "en": "Maize/corn tortilla wrap, to be filled",
     "fr": "Tortilla souple (à garnir), à base de maïs",
@@ -12216,12 +12234,156 @@
     ]
   },
   {
+    "code": "25400",
+    "en": "Toasted ham and cheese sandwich, w butter, homemade",
+    "fr": "Croque-monsieur, jambon, fromage et beurre, fait maison",
+    "ru": "Крок-месье (горячий сэндвич с ветчиной, сыром и сливочным маслом), домашний",
+    "aliases": [
+      "croque-monsieur, jambon, fromage et beurre, fait maison"
+    ]
+  },
+  {
+    "code": "25403",
+    "en": "Hot-dog, prepacked",
+    "fr": "Hot-dog, préemballé",
+    "ru": "Хот-дог, в заводской упаковке",
+    "aliases": [
+      "hot-dog, preemballe"
+    ]
+  },
+  {
+    "code": "25404",
+    "en": "Pizza, cheese and tomato (Margherita), prepacked",
+    "fr": "Pizza au fromage ou pizza margherita, préemballée",
+    "ru": "Пицца с сыром или пицца маргарита, в заводской упаковке",
+    "aliases": [
+      "pizza au fromage ou pizza margherita, preemballee"
+    ]
+  },
+  {
+    "code": "25405",
+    "en": "Quiche Lorraine (eggs and lardoons quiche), prepacked",
+    "fr": "Quiche lorraine, préemballée",
+    "ru": "Киш лорен (лотарингский открытый пирог), в заводской упаковке",
+    "aliases": [
+      "quiche lorraine, preemballee"
+    ]
+  },
+  {
+    "code": "25409",
+    "en": "Crepe or buckwheat pancake, filled with ham, prepacked",
+    "fr": "Crêpe ou galette béchamel et jambon, préemballée",
+    "ru": "Блин или бретонская галета с соусом бешамель и ветчиной, в заводской упаковке",
+    "aliases": [
+      "crepe ou galette bechamel et jambon, preemballee"
+    ]
+  },
+  {
+    "code": "25410",
+    "en": "Crepe or buckwheat pancake, filled with cheese, ham and béchamel sauce, prepacked",
+    "fr": "Crêpe ou galette béchamel, jambon et fromage, préemballée",
+    "ru": "Блин или бретонская галета с соусом бешамель, ветчиной и сыром, в заводской упаковке",
+    "aliases": [
+      "crepe ou galette bechamel, jambon et fromage, preemballee"
+    ]
+  },
+  {
+    "code": "25411",
+    "en": "Crepe or buckwheat pancake, filled with mushrooms and béchamel sauce, prepacked, frozen",
+    "fr": "Crêpe ou galette béchamel et champignon, préemballée, surgelée",
+    "ru": "Блин или бретонская галета с соусом бешамель и грибами, в заводской упаковке, замороженные",
+    "aliases": [
+      "crepe ou galette bechamel et champignon, preemballee, surgelee"
+    ]
+  },
+  {
+    "code": "25413",
+    "en": "Hamburger, from fast food",
+    "fr": "Hamburger, de restauration rapide",
+    "ru": "Гамбургер из заведения быстрого питания",
+    "aliases": [
+      "hamburger, de restauration rapide"
+    ]
+  },
+  {
+    "code": "25414",
+    "en": "Cheeseburger, from fast food",
+    "fr": "Cheeseburger, de restauration rapide",
+    "ru": "Чизбургер из заведения быстрого питания",
+    "aliases": [
+      "cheeseburger, de restauration rapide"
+    ]
+  },
+  {
+    "code": "25415",
+    "en": "Cheeseburger, double, from fast food",
+    "fr": "Double cheeseburger, de restauration rapide",
+    "ru": "Двойной чизбургер из заведения быстрого питания",
+    "aliases": [
+      "double cheeseburger, de restauration rapide"
+    ]
+  },
+  {
+    "code": "25416",
+    "en": "Fish burger, from fast food",
+    "fr": "Burger au poisson, de restauration rapide",
+    "ru": "Рыбный бургер из заведения быстрого питания",
+    "aliases": [
+      "burger au poisson, de restauration rapide"
+    ]
+  },
+  {
+    "code": "25417",
+    "en": "Tart, vegetables, prepacked",
+    "fr": "Tarte aux légumes, préemballée",
+    "ru": "Открытый пирог с овощами, в заводской упаковке",
+    "aliases": [
+      "tarte aux legumes, preemballee"
+    ]
+  },
+  {
+    "code": "25428",
+    "en": "Sandwich, pita bread, kebab and raw vegetables",
+    "fr": "Sandwich grec ou kebab, pita, crudités",
+    "ru": "Греческий сэндвич или кебаб в пите со свежими овощами",
+    "aliases": [
+      "sandwich grec ou kebab, pita, crudites"
+    ]
+  },
+  {
+    "code": "25429",
+    "en": "Sandwich, baguette, kebab and raw vegetables",
+    "fr": "Sandwich grec ou kebab, baguette, crudités",
+    "ru": "Греческий сэндвич или кебаб в багете со свежими овощами",
+    "aliases": [
+      "sandwich grec ou kebab, baguette, crudites"
+    ]
+  },
+  {
     "code": "25431",
     "en": "Sandwich, baguette, tuna, raw vegetables and mayonnaise, homemade",
     "fr": "Sandwich baguette, thon crudités mayonnaise, fait maison",
     "ru": "Сэндвич на багете с тунцом, свежими овощами и майонезом, домашний",
     "aliases": [
       "sandwich baguette, thon crudites mayonnaise, fait maison"
+    ]
+  },
+  {
+    "code": "25434",
+    "en": "Sandwich, panini bread, cured ham, mozzarella cheese and tomato, toasted",
+    "fr": "Sandwich panini, jambon cru mozzarella, tomates",
+    "ru": "Панини с сыровяленой ветчиной, моцареллой и помидорами",
+    "aliases": [
+      "sandwich panini, jambon cru mozzarella, tomates"
+    ]
+  },
+  {
+    "code": "25435",
+    "en": "Pizza, ham and cheese, prepacked",
+    "fr": "Pizza jambon fromage, préemballée",
+    "ru": "Пицца с ветчиной и сыром, в заводской упаковке",
+    "aliases": [
+      "pizza jambon fromage, preemballee"
     ]
   },
   {
@@ -12232,6 +12394,96 @@
     "aliases": [
       "gougere",
       "сырой"
+    ]
+  },
+  {
+    "code": "25444",
+    "en": "Tart, cheese, prepacked",
+    "fr": "Tarte au fromage, préemballée",
+    "ru": "Открытый пирог с сыром, в заводской упаковке",
+    "aliases": [
+      "tarte au fromage, preemballee"
+    ]
+  },
+  {
+    "code": "25454",
+    "en": "Tart, Provence-style, prepacked",
+    "fr": "Tarte à la provençale, préemballée",
+    "ru": "Открытый пирог по-провансальски, в заводской упаковке",
+    "aliases": [
+      "tarte a la provencale, preemballee"
+    ]
+  },
+  {
+    "code": "25457",
+    "en": "Pizza, Bolognese-style with meat, prepacked",
+    "fr": "Pizza à la viande, type bolognaise, préemballée",
+    "ru": "Пицца с мясом по-болонски, в заводской упаковке",
+    "aliases": [
+      "pizza a la viande, type bolognaise, preemballee"
+    ]
+  },
+  {
+    "code": "25459",
+    "en": "Burritos with beef",
+    "fr": "Burritos au boeuf",
+    "ru": "Буррито с говядиной",
+    "aliases": [
+      "burritos au boeuf"
+    ]
+  },
+  {
+    "code": "25460",
+    "en": "Fajitas, home-prepared from kit",
+    "fr": "Fajita au poulet, préparé maison avec un kit",
+    "ru": "Фахита с курицей, домашняя, из набора для приготовления",
+    "aliases": [
+      "fajita au poulet, prepare maison avec un kit"
+    ]
+  },
+  {
+    "code": "25462",
+    "en": "Pizza, chorizo or salami, prepacked",
+    "fr": "Pizza au chorizo ou salami, préemballée",
+    "ru": "Пицца с чоризо или салями, в заводской упаковке",
+    "aliases": [
+      "pizza au chorizo ou salami, preemballee"
+    ]
+  },
+  {
+    "code": "25463",
+    "en": "Pizza, seafood, prepacked",
+    "fr": "Pizza aux fruits de mer, préemballée",
+    "ru": "Пицца с морепродуктами, в заводской упаковке",
+    "aliases": [
+      "pizza aux fruits de mer, preemballee"
+    ]
+  },
+  {
+    "code": "25464",
+    "en": "Pizza, salmon, prepacked",
+    "fr": "Pizza au saumon, préemballée",
+    "ru": "Пицца с лососем, в заводской упаковке",
+    "aliases": [
+      "pizza au saumon, preemballee"
+    ]
+  },
+  {
+    "code": "25468",
+    "en": "Pizza, goat cheese and lardoons, prepacked",
+    "fr": "Pizza au chèvre et lardons, préemballée",
+    "ru": "Пицца с козьим сыром и кусочками грудинки, в заводской упаковке",
+    "aliases": [
+      "pizza au chevre et lardons, preemballee"
+    ]
+  },
+  {
+    "code": "25472",
+    "en": "Pizza, vegetables or (4 seasons), prepacked",
+    "fr": "Pizza aux légumes ou pizza 4 saisons, préemballée",
+    "ru": "Пицца с овощами или пицца «Четыре сезона», в заводской упаковке",
+    "aliases": [
+      "pizza aux legumes ou pizza 4 saisons, preemballee"
     ]
   },
   {
@@ -12250,6 +12502,24 @@
     "ru": "Сэндвич на багете с курицей, свежими овощами и майонезом, домашний",
     "aliases": [
       "sandwich baguette, poulet crudites mayonnaise, fait maison"
+    ]
+  },
+  {
+    "code": "25477",
+    "en": "Pizza, cheese and mushrooms, prepacked",
+    "fr": "Pizza champignons fromage, préemballée",
+    "ru": "Пицца с грибами и сыром, в заводской упаковке",
+    "aliases": [
+      "pizza champignons fromage, preemballee"
+    ]
+  },
+  {
+    "code": "25478",
+    "en": "Pizza, cheeses, prepacked",
+    "fr": "Pizza aux fromages, préemballée",
+    "ru": "Пицца с несколькими видами сыра, в заводской упаковке",
+    "aliases": [
+      "pizza aux fromages, preemballee"
     ]
   },
   {
@@ -12280,6 +12550,24 @@
     ]
   },
   {
+    "code": "25501",
+    "en": "Sandwich, panini bread, three-cheese, toasted",
+    "fr": "Sandwich panini, trois fromages",
+    "ru": "Панини с тремя сырами",
+    "aliases": [
+      "sandwich panini, trois fromages"
+    ]
+  },
+  {
+    "code": "25502",
+    "en": "Chicken burger, from fast food",
+    "fr": "Burger au poulet, de restauration rapide",
+    "ru": "Бургер с курицей из заведения быстрого питания",
+    "aliases": [
+      "burger au poulet, de restauration rapide"
+    ]
+  },
+  {
     "code": "25509",
     "en": "Savoy-style fondue cheese preparation (cheese, white wine …), prepacked",
     "fr": "Préparation à base de fromage(s) pour fondue savoyarde, préemballée",
@@ -12297,6 +12585,24 @@
       "gnocchi a la pomme de terre, cuit",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "25513",
+    "en": "Large round sandwich with lettuce, tuna, anchovy and black olives",
+    "fr": "Pan bagnat",
+    "ru": "Пан-банья (нисуазский сэндвич)",
+    "aliases": [
+      "pan bagnat"
+    ]
+  },
+  {
+    "code": "25516",
+    "en": "Pizza (average)",
+    "fr": "Pizza (aliment moyen)",
+    "ru": "Пицца (усреднённые данные)",
+    "aliases": [
+      "pizza (aliment moyen)"
     ]
   },
   {
@@ -12345,12 +12651,48 @@
     ]
   },
   {
+    "code": "25522",
+    "en": "Sandwich (average)",
+    "fr": "Sandwich (aliment moyen)",
+    "ru": "Сэндвич (усреднённые данные)",
+    "aliases": [
+      "sandwich (aliment moyen)"
+    ]
+  },
+  {
+    "code": "25523",
+    "en": "Canapés (savoury toasts with various toppings), prepacked",
+    "fr": "Toasts ou canapés salés, garnitures diverses, préemballés",
+    "ru": "Несладкие тосты или канапе с разными начинками, в заводской упаковке",
+    "aliases": [
+      "toasts ou canapes sales, garnitures diverses, preemballes"
+    ]
+  },
+  {
     "code": "25524",
     "en": "Provencal-style tomato (breaded tomatoes stuffed with garlic and parsley), home-made",
     "fr": "Tomate à la provençale, fait maison",
     "ru": "Помидоры по-провансальски, домашние",
     "aliases": [
       "tomate a la provencale, fait maison"
+    ]
+  },
+  {
+    "code": "25528",
+    "en": "Pizza, onion anchovy and black olives, prepacked",
+    "fr": "Pissaladière, préemballée",
+    "ru": "Писсаладьер (провансальский луковый пирог), в заводской упаковке",
+    "aliases": [
+      "pissaladiere, preemballee"
+    ]
+  },
+  {
+    "code": "25529",
+    "en": "Tart, onion, prepacked",
+    "fr": "Tarte à l'oignon, préemballée",
+    "ru": "Открытый пирог с луком, в заводской упаковке",
+    "aliases": [
+      "tarte a l'oignon, preemballee"
     ]
   },
   {
@@ -12408,12 +12750,93 @@
     ]
   },
   {
+    "code": "25542",
+    "en": "Toasted ham and cheese sandwich, topped with a fried egg, homemade",
+    "fr": "Croque-madame, fait maison",
+    "ru": "Крок-мадам (горячий сэндвич с яйцом), домашний",
+    "aliases": [
+      "croque-madame, fait maison"
+    ]
+  },
+  {
+    "code": "25543",
+    "en": "Sandwich baguette (average)",
+    "fr": "Sandwich baguette (aliment moyen)",
+    "ru": "Сэндвич на багете (усреднённые данные)",
+    "aliases": [
+      "sandwich baguette (aliment moyen)"
+    ]
+  },
+  {
     "code": "25546",
     "en": "Cheese with ham, breaded, prepacked",
     "fr": "Fromage pané au jambon, préemballé",
     "ru": "Сыр с ветчиной в панировке, в заводской упаковке",
     "aliases": [
       "fromage pane au jambon, preemballe"
+    ]
+  },
+  {
+    "code": "25547",
+    "en": "Toasted ham and cheese sandwich, prepacked",
+    "fr": "Croque-monsieur, préemballé",
+    "ru": "Крок-месье (горячий сэндвич), в заводской упаковке",
+    "aliases": [
+      "croque-monsieur, preemballe"
+    ]
+  },
+  {
+    "code": "25548",
+    "en": "Pizza, ham cheese and mushrooms (Regina), prepacked",
+    "fr": "Pizza jambon fromage champignons ou pizza royale, reine ou regina, préemballée",
+    "ru": "Пицца с ветчиной, сыром и грибами, или пицца «Королевская» («Регина»), в заводской упаковке",
+    "aliases": [
+      "pizza jambon fromage champignons ou pizza royale, reine ou regina, preemballee"
+    ]
+  },
+  {
+    "code": "25549",
+    "en": "Crepe or buckwheat pancake, filled with cheese and béchamel sauce, prepacked",
+    "fr": "Crêpe ou galette béchamel et fromage, préemballée",
+    "ru": "Блин или бретонская галета с соусом бешамель и сыром, в заводской упаковке",
+    "aliases": [
+      "crepe ou galette bechamel et fromage, preemballee"
+    ]
+  },
+  {
+    "code": "25550",
+    "en": "Flamed tart (thin-crusted onion tart with cream and lardoons), prepacked",
+    "fr": "Flammenkueche ou tarte flambée aux lardons, préemballée",
+    "ru": "Фламмкухен (эльзасский тонкий пирог) с кусочками грудинки, в заводской упаковке",
+    "aliases": [
+      "flammenkueche ou tarte flambee aux lardons, preemballee"
+    ]
+  },
+  {
+    "code": "25552",
+    "en": "Crepe or buckwheat pancake, filled with cheese, ham, mushrooms and béchamel sauce, prepacked",
+    "fr": "Crêpe ou galette béchamel, jambon et fromage et champignon, préemballée",
+    "ru": "Блин или бретонская галета с соусом бешамель, ветчиной, сыром и грибами, в заводской упаковке",
+    "aliases": [
+      "crepe ou galette bechamel, jambon et fromage et champignon, preemballee"
+    ]
+  },
+  {
+    "code": "25553",
+    "en": "Tart, leek, prepacked",
+    "fr": "Tarte ou tourte aux poireaux, préemballée",
+    "ru": "Открытый или закрытый пирог с луком-пореем, в заводской упаковке",
+    "aliases": [
+      "tarte ou tourte aux poireaux, preemballee"
+    ]
+  },
+  {
+    "code": "25555",
+    "en": "Tart, salmon, prepacked",
+    "fr": "Tarte au saumon, préemballée",
+    "ru": "Открытый пирог с лососем, в заводской упаковке",
+    "aliases": [
+      "tarte au saumon, preemballee"
     ]
   },
   {
@@ -12426,12 +12849,84 @@
     ]
   },
   {
+    "code": "25560",
+    "en": "Pie (pork, riesling wine, mushrooms), prepacked",
+    "fr": "Tourte au riesling (porc, riesling, champignons), préemballée",
+    "ru": "Закрытый пирог с рислингом (свинина, рислинг, грибы), в заводской упаковке",
+    "aliases": [
+      "tourte au riesling (porc, riesling, champignons), preemballee"
+    ]
+  },
+  {
+    "code": "25561",
+    "en": "Tart, tomato, prepacked",
+    "fr": "Tarte à la tomate, préemballée",
+    "ru": "Открытый пирог с помидорами, в заводской упаковке",
+    "aliases": [
+      "tarte a la tomate, preemballee"
+    ]
+  },
+  {
+    "code": "25562",
+    "en": "Crepe or buckwheat pancake, filled with egg, ham and cheese, prepacked",
+    "fr": "Crêpe ou galette complète (oeuf, jambon, fromage), préemballée",
+    "ru": "Блин или бретонская галета с полной начинкой (яйцо, ветчина, сыр), в заводской упаковке",
+    "aliases": [
+      "crepe ou galette complete (oeuf, jambon, fromage), preemballee"
+    ]
+  },
+  {
+    "code": "25564",
+    "en": "Tart, scallops tart, prepacked",
+    "fr": "Tarte aux noix de Saint-Jacques, préemballée",
+    "ru": "Открытый пирог с мясом гребешков Сен-Жак, в заводской упаковке",
+    "aliases": [
+      "tarte aux noix de saint-jacques, preemballee"
+    ]
+  },
+  {
+    "code": "25568",
+    "en": "Pastilla filled with chicken (pie), prepacked",
+    "fr": "Pastilla au poulet, préemballée",
+    "ru": "Пастилья (марокканский пирог) с курицей, в заводской упаковке",
+    "aliases": [
+      "pastilla au poulet, preemballee"
+    ]
+  },
+  {
+    "code": "25570",
+    "en": "Pizza, lardoons onions and cheese, prepacked",
+    "fr": "Pizza aux lardons, oignons et fromage, préemballée",
+    "ru": "Пицца с кусочками грудинки, луком и сыром, в заводской упаковке",
+    "aliases": [
+      "pizza aux lardons, oignons et fromage, preemballee"
+    ]
+  },
+  {
     "code": "25571",
     "en": "Falafel, from take-away",
     "fr": "Falafel ou boulette de pois-chiche et/ou fève, vente à emporter",
     "ru": "Фалафель или шарики из нута, бобов либо их смеси, навынос",
     "aliases": [
       "falafel ou boulette de pois-chiche et/ou feve, vente a emporter"
+    ]
+  },
+  {
+    "code": "25572",
+    "en": "Crepe or buckwheat pancake, filled with scallops, prepacked",
+    "fr": "Crêpe ou galette aux noix de Saint-Jacques, préemballée",
+    "ru": "Блин или бретонская галета с мясом гребешков Сен-Жак, в заводской упаковке",
+    "aliases": [
+      "crepe ou galette aux noix de saint-jacques, preemballee"
+    ]
+  },
+  {
+    "code": "25573",
+    "en": "Tart, savoury (average)",
+    "fr": "Tarte ou quiche salée (aliment moyen)",
+    "ru": "Несладкий открытый пирог или киш (усреднённые данные)",
+    "aliases": [
+      "tarte ou quiche salee (aliment moyen)"
     ]
   },
   {
@@ -12459,6 +12954,15 @@
     "ru": "Сэндвич на цельнозерновом тостовом хлебе с курицей и свежими овощами, в заводской упаковке",
     "aliases": [
       "sandwich pain de mie complet, poulet crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25581",
+    "en": "Crepe or buckwheat pancake, filled with mushrooms and béchamel sauce, prepacked, cooked",
+    "fr": "Crêpe ou galette béchamel et champignon, préemballée, cuite",
+    "ru": "Блин или бретонская галета с соусом бешамель и грибами, в заводской упаковке, в готовом виде",
+    "aliases": [
+      "crepe ou galette bechamel et champignon, preemballee, cuite"
     ]
   },
   {
@@ -12589,12 +13093,30 @@
     ]
   },
   {
+    "code": "25623",
+    "en": "Tart (flamiche), Maroilles cheese, prepacked",
+    "fr": "Tarte au maroilles ou flamiche au maroilles, préemballée",
+    "ru": "Открытый пирог или фламиш с сыром маруаль, в заводской упаковке",
+    "aliases": [
+      "tarte au maroilles ou flamiche au maroilles, preemballee"
+    ]
+  },
+  {
     "code": "25624",
     "en": "Aubergine caviar, prepacked",
     "fr": "Caviar d'aubergine, préemballé",
     "ru": "Баклажанная икра, в заводской упаковке",
     "aliases": [
       "caviar d'aubergine, preemballe"
+    ]
+  },
+  {
+    "code": "25625",
+    "en": "Crepe or buckwheat crepe, filled with fish and/or seafood, prepacked",
+    "fr": "Crêpe ou galette au poisson et / ou fruits de mer, préemballée",
+    "ru": "Блин или бретонская галета с рыбой, морепродуктами либо их смесью, в заводской упаковке",
+    "aliases": [
+      "crepe ou galette au poisson et / ou fruits de mer, preemballee"
     ]
   },
   {
@@ -12670,12 +13192,66 @@
     ]
   },
   {
+    "code": "25643",
+    "en": "Chicken burger, prepacked",
+    "fr": "Burger au poulet, préemballé",
+    "ru": "Бургер с курицей, в заводской упаковке",
+    "aliases": [
+      "burger au poulet, preemballe"
+    ]
+  },
+  {
+    "code": "25644",
+    "en": "Cheeseburger, prepacked",
+    "fr": "Cheeseburger, préemballé",
+    "ru": "Чизбургер, в заводской упаковке",
+    "aliases": [
+      "cheeseburger, preemballe"
+    ]
+  },
+  {
     "code": "25645",
     "en": "Sandwich, club, wholemeal bread, bacon and raw vegetables, prepacked",
     "fr": "Sandwich pain de mie complet, bacon crudités, préemballé",
     "ru": "Сэндвич на цельнозерновом тостовом хлебе с беконом и свежими овощами, в заводской упаковке",
     "aliases": [
       "sandwich pain de mie complet, bacon crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25646",
+    "en": "Sandwich, wrap, vegetarian",
+    "fr": "Wrap végétarien fromage crudités",
+    "ru": "Ролл в лепёшке, вегетарианский, с сыром и свежими овощами",
+    "aliases": [
+      "wrap vegetarien fromage crudites"
+    ]
+  },
+  {
+    "code": "25647",
+    "en": "Sandwich, wrap, chicken and raw vegetables",
+    "fr": "Wrap poulet crudités",
+    "ru": "Ролл в лепёшке с курицей и свежими овощами",
+    "aliases": [
+      "wrap poulet crudites"
+    ]
+  },
+  {
+    "code": "25648",
+    "en": "Sandwich, wrap, ham and raw vegetables",
+    "fr": "Wrap jambon crudités",
+    "ru": "Ролл в лепёшке с ветчиной и свежими овощами",
+    "aliases": [
+      "wrap jambon crudites"
+    ]
+  },
+  {
+    "code": "25649",
+    "en": "Crepe or buckwheat pancake, filled with lardoons and goat cheese, prepacked",
+    "fr": "Crêpe ou galette chèvre, lardon, préemballée",
+    "ru": "Блин или бретонская галета с козьим сыром и грудинкой, в заводской упаковке",
+    "aliases": [
+      "crepe ou galette chevre, lardon, preemballee"
     ]
   },
   {
@@ -12802,6 +13378,15 @@
     "ru": "Сэндвич на багете с курицей и свежими овощами, в заводской упаковке",
     "aliases": [
       "sandwich baguette, poulet crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25671",
+    "en": "Pizza, goat cheese, prepacked",
+    "fr": "Pizza au chèvre, préemballée",
+    "ru": "Пицца с козьим сыром, в заводской упаковке",
+    "aliases": [
+      "pizza au chevre, preemballee"
     ]
   },
   {
@@ -14708,6 +15293,15 @@
     ]
   },
   {
+    "code": "26256",
+    "en": "Ham and mushroom pancake in cheese sauce, prepacked",
+    "fr": "Ficelle picarde, préemballée",
+    "ru": "Фисель пикард (пикардийский блин с начинкой), в заводской упаковке",
+    "aliases": [
+      "ficelle picarde, preemballee"
+    ]
+  },
+  {
     "code": "26264",
     "en": "Gnocchi, from potato, raw",
     "fr": "Gnocchi à la pomme de terre, à cuire",
@@ -14723,6 +15317,69 @@
     "ru": "Ньокки из манной крупы, для приготовления",
     "aliases": [
       "gnocchi a la semoule, a cuire"
+    ]
+  },
+  {
+    "code": "26267",
+    "en": "Tart, goat cheese and spinach, prepacked",
+    "fr": "Tarte épinard chèvre, préemballée",
+    "ru": "Открытый пирог со шпинатом и козьим сыром, в заводской упаковке",
+    "aliases": [
+      "tarte epinard chevre, preemballee"
+    ]
+  },
+  {
+    "code": "26268",
+    "en": "Pie, squid and spicy tomato sauce, prepacked",
+    "fr": "Tielle sétoise, préemballée",
+    "ru": "Тьель сетуаз (рыбацкий пирог из Сета), в заводской упаковке",
+    "aliases": [
+      "tielle setoise, preemballee"
+    ]
+  },
+  {
+    "code": "26270",
+    "en": "Pizza, tuna, prepacked",
+    "fr": "Pizza au thon, préemballée",
+    "ru": "Пицца с тунцом, в заводской упаковке",
+    "aliases": [
+      "pizza au thon, preemballee"
+    ]
+  },
+  {
+    "code": "26271",
+    "en": "Pizza, kebab, prepacked",
+    "fr": "Pizza kebab, préemballée",
+    "ru": "Пицца с кебабом, в заводской упаковке",
+    "aliases": [
+      "pizza kebab, preemballee"
+    ]
+  },
+  {
+    "code": "26272",
+    "en": "Pizza, chicken, prepacked",
+    "fr": "Pizza au poulet, préemballée",
+    "ru": "Пицца с курицей, в заводской упаковке",
+    "aliases": [
+      "pizza au poulet, preemballee"
+    ]
+  },
+  {
+    "code": "26273",
+    "en": "Pizza, raclette or tartiflette cheese, prepacked",
+    "fr": "Pizza type raclette ou tartiflette, préemballée",
+    "ru": "Пицца типа раклета или тартифлета, в заводской упаковке",
+    "aliases": [
+      "pizza type raclette ou tartiflette, preemballee"
+    ]
+  },
+  {
+    "code": "26274",
+    "en": "Pizza, cured ham, prepacked",
+    "fr": "Pizza au speck ou jambon cru, préemballée",
+    "ru": "Пицца со шпеком или сыровяленой ветчиной, в заводской упаковке",
+    "aliases": [
+      "pizza au speck ou jambon cru, preemballee"
     ]
   },
   {
