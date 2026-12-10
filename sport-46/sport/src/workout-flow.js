@@ -1224,6 +1224,8 @@ window.addEventListener('click',ev=>{
   else if(what==='fold'){wfFold.has(id)?wfFold.delete(id):wfFold.add(id);wfPlanOpen=null;wfPlanRender();}
   else if(what==='select'){wfSel={id,picked:new Set()};wfPlanOpen=null;wfPlanRender();}
   else if(what==='delete')wfSelDelete();
+  // «Отменить» последним пунктом (Астамур 10.12.2026): просто выходит из «Выбрать» и «Редактировать», ничего не удаляет и не откатывает.
+  else if(what==='cancel'){wfModesOff();wfPlanRender();}
   else if(what==='save')editTemplate(null,true);
   else if(what==='discard'){const d=document.createElement('button');d.dataset.action='discard-active';d.hidden=true;document.body.append(d);d.click();d.remove();}
   return;}
@@ -1245,6 +1247,7 @@ new MutationObserver(list=>{for(const rec of list)for(const n of rec.addedNodes)
 /* 34. ⋯ виджета в карточке программы (Астамур 10.12.2026): «Редактировать», «Свернуть все», «Выбрать».
  *     «Свернуть все» — остаются шапки с планом одной строкой; тап по названию раскрывает одно, пункт меняется на «Развернуть все».
  *     «Выбрать» — у каждого упражнения кружок вместо ⋯, тап по карточке отмечает; «Готово» в строке «Упражнения» выходит.
+ *     В режимах последним пунктом — «Отменить».
  *     Отмечено хоть одно — в ⋯ появляется «Удалить» (с «Вернуть» в подсказке внизу, как у «Убрать»).
  *     Виджет на месте во всех режимах; ▶ или «Начать» закрывают режим (правки уже сохранены) и начинают тренировку. */
 const wfFold=new Set();let wfSel=null;
@@ -1255,7 +1258,7 @@ function wfModesOff(){
 }
 function wfBarCardItems(id){
  const e=esc(id),edit=wfTplEditing(id),sel=wfSelecting(id),n=sel?wfSel.picked.size:0,item=(what,text,cls='')=>`<button type="button" role="menuitem"${cls?` class="${cls}"`:''} data-wf-bar="${what}" data-id="${e}">${text}</button>`;
- return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'');
+ return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
 }
 function wfSelDelete(){
  const s=wfSel;if(!s?.picked.size)return;const before=clone(wfPlanTemplate(s.id));if(!before)return;
