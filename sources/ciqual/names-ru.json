@@ -7347,12 +7347,215 @@
     ]
   },
   {
+    "code": "15000",
+    "en": "Almond, with peel, no added salt",
+    "fr": "Amande, avec peau, sans sel ajouté",
+    "ru": "Миндаль с кожицей, без добавления соли",
+    "aliases": [
+      "amande, avec peau, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15001",
+    "en": "Peanut, no added salt",
+    "fr": "Cacahuète, sans sel ajouté",
+    "ru": "Арахис без добавления соли",
+    "aliases": [
+      "cacahuete, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15002",
+    "en": "Peanut, grilled, salted",
+    "fr": "Cacahuète, grillée, salée",
+    "ru": "Арахис обжаренный солёный",
+    "aliases": [
+      "cacahuete, grillee, salee"
+    ]
+  },
+  {
+    "code": "15004",
+    "en": "Hazelnut, no added salt",
+    "fr": "Noisette, sans sel ajouté",
+    "ru": "Фундук без добавления соли",
+    "aliases": [
+      "noisette, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15005",
+    "en": "Walnut, kernel, dried",
+    "fr": "Noix, cerneau, séchée",
+    "ru": "Грецкий орех, ядро сушёное",
+    "aliases": [
+      "noix, cerneau, sechee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "15006",
+    "en": "Coconut, pulp, fresh",
+    "fr": "Noix de coco, chair, fraîche",
+    "ru": "Кокос, мякоть свежая",
+    "aliases": [
+      "noix de coco, chair, fraiche",
+      "свежий"
+    ]
+  },
+  {
+    "code": "15007",
+    "en": "Coconut, pulp, dried",
+    "fr": "Noix de coco, chair, sèche",
+    "ru": "Кокос, мякоть сушёная",
+    "aliases": [
+      "noix de coco, chair, seche",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "15008",
+    "en": "Brazil nut, no added salt",
+    "fr": "Noix du Brésil ou noix d'Amazonie, sans sel ajouté",
+    "ru": "Бразильский орех, без добавления соли",
+    "aliases": [
+      "noix du bresil ou noix d'amazonie, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15009",
+    "en": "Pistachio nut, grilled, salted",
+    "fr": "Pistache, grillée, salée",
+    "ru": "Фисташки обжаренные солёные",
+    "aliases": [
+      "pistache, grillee, salee"
+    ]
+  },
+  {
+    "code": "15010",
+    "en": "Sesame seed",
+    "fr": "Sésame, graine",
+    "ru": "Кунжут, семена",
+    "aliases": [
+      "sesame, graine"
+    ]
+  },
+  {
+    "code": "15011",
+    "en": "Sunflower, seed",
+    "fr": "Tournesol, graine",
+    "ru": "Подсолнечник, семена",
+    "aliases": [
+      "tournesol, graine"
+    ]
+  },
+  {
     "code": "15013",
     "en": "Chestnut cream, prepacked",
     "fr": "Crème de marron ou confiture de châtaigne, préemballée",
     "ru": "Крем из каштанов или каштановый конфитюр, в заводской упаковке",
     "aliases": [
       "creme de marron ou confiture de chataigne, preemballee"
+    ]
+  },
+  {
+    "code": "15014",
+    "en": "Coconut, immature kernel, fresh",
+    "fr": "Noix de coco, amande immature, fraîche",
+    "ru": "Кокос, мякоть незрелого ореха, свежая",
+    "aliases": [
+      "noix de coco, amande immature, fraiche",
+      "свежий"
+    ]
+  },
+  {
+    "code": "15015",
+    "en": "Chestnut puree, canned",
+    "fr": "Purée de marrons, appertisée",
+    "ru": "Пюре из каштанов консервированное",
+    "aliases": [
+      "puree de marrons, appertisee"
+    ]
+  },
+  {
+    "code": "15017",
+    "en": "Mix of salted nuts and dried fruit",
+    "fr": "Mélange apéritif de graines salées et fruits séchés",
+    "ru": "Закусочная смесь солёных семян и сухофруктов",
+    "aliases": [
+      "melange aperitif de graines salees et fruits seches"
+    ]
+  },
+  {
+    "code": "15018",
+    "en": "Mix of salted nuts and raisins",
+    "fr": "Mélange apéritif de graines salées et raisins secs",
+    "ru": "Закусочная смесь солёных семян и изюма",
+    "aliases": [
+      "melange aperitif de graines salees et raisins secs"
+    ]
+  },
+  {
+    "code": "15019",
+    "en": "Cashew nut, grilled, salted",
+    "fr": "Noix de cajou, grillée, salée",
+    "ru": "Кешью обжаренный солёный",
+    "aliases": [
+      "noix de cajou, grillee, salee"
+    ]
+  },
+  {
+    "code": "15020",
+    "en": "Chestnut, boiled/cooked in water",
+    "fr": "Châtaigne, bouillie/cuite à l'eau",
+    "ru": "Каштан отварной",
+    "aliases": [
+      "chataigne, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "15021",
+    "en": "Chestnut, grilled",
+    "fr": "Châtaigne, grillée",
+    "ru": "Каштан жареный",
+    "aliases": [
+      "chataigne, grillee"
+    ]
+  },
+  {
+    "code": "15024",
+    "en": "Chestnut, raw",
+    "fr": "Châtaigne, crue",
+    "ru": "Каштан сырой",
+    "aliases": [
+      "chataigne, crue"
+    ]
+  },
+  {
+    "code": "15025",
+    "en": "Pine nut",
+    "fr": "Pignon de pin",
+    "ru": "Орехи пинии",
+    "aliases": [
+      "pignon de pin"
+    ]
+  },
+  {
+    "code": "15026",
+    "en": "Pecan nut, no added salt",
+    "fr": "Noix de pécan, sans sel ajouté",
+    "ru": "Пекан без добавления соли",
+    "aliases": [
+      "noix de pecan, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15027",
+    "en": "Macadamia nut, no added salt",
+    "fr": "Noix de macadamia, sans sel ajouté",
+    "ru": "Макадамия без добавления соли",
+    "aliases": [
+      "noix de macadamia, sans sel ajoute"
     ]
   },
   {
@@ -7371,6 +7574,296 @@
     "ru": "Проростки редиса, свежие",
     "aliases": [
       "graine germee de radis, fraiche, crue"
+    ]
+  },
+  {
+    "code": "15032",
+    "en": "Alfalfa, seeds",
+    "fr": "Luzerne, graine",
+    "ru": "Люцерна, семена",
+    "aliases": [
+      "luzerne, graine"
+    ]
+  },
+  {
+    "code": "15033",
+    "en": "Hazelnut, grilled, no added salt",
+    "fr": "Noisette grillée, sans sel ajouté",
+    "ru": "Фундук обжаренный, без добавления соли",
+    "aliases": [
+      "noisette grillee, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15034",
+    "en": "Flaxseed, seed",
+    "fr": "Lin, graine",
+    "ru": "Лён, семена",
+    "aliases": [
+      "lin, graine"
+    ]
+  },
+  {
+    "code": "15035",
+    "en": "Sesame seed, husked",
+    "fr": "Sésame, graine décortiquée",
+    "ru": "Кунжут, семена очищенные",
+    "aliases": [
+      "sesame, graine decortiquee"
+    ]
+  },
+  {
+    "code": "15037",
+    "en": "Peanut, dry-grilled, salted",
+    "fr": "Cacahuète, grillée à sec, salée",
+    "ru": "Арахис сухой обжарки, солёный",
+    "aliases": [
+      "cacahuete, grillee a sec, salee"
+    ]
+  },
+  {
+    "code": "15038",
+    "en": "Sesame seed, grilled, husked",
+    "fr": "Sésame, grillé, graine décortiquée",
+    "ru": "Кунжут обжаренный, семена очищенные",
+    "aliases": [
+      "sesame, grille, graine decortiquee"
+    ]
+  },
+  {
+    "code": "15039",
+    "en": "Chestnut, canned",
+    "fr": "Châtaigne ou marron, appertisé",
+    "ru": "Каштан консервированный",
+    "aliases": [
+      "chataigne ou marron, appertise"
+    ]
+  },
+  {
+    "code": "15041",
+    "en": "Almond, peeled, no added salt",
+    "fr": "Amande, émondée, sans sel ajouté",
+    "ru": "Миндаль очищенный от кожицы, без добавления соли",
+    "aliases": [
+      "amande, emondee, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15042",
+    "en": "Almond, grilled, salted",
+    "fr": "Amande, grillée, salée",
+    "ru": "Миндаль обжаренный солёный",
+    "aliases": [
+      "amande, grillee, salee"
+    ]
+  },
+  {
+    "code": "15043",
+    "en": "Macadamia nut, grilled, salted",
+    "fr": "Noix de macadamia, grillée, salée",
+    "ru": "Макадамия обжаренная солёная",
+    "aliases": [
+      "noix de macadamia, grillee, salee"
+    ]
+  },
+  {
+    "code": "15044",
+    "en": "Pistachio nut, grilled, no added salt",
+    "fr": "Pistache, grillée, sans sel ajouté",
+    "ru": "Фисташки обжаренные, без добавления соли",
+    "aliases": [
+      "pistache, grillee, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15045",
+    "en": "Sunflower seed, grilled, salted",
+    "fr": "Tournesol, graine, grillé, salé",
+    "ru": "Семена подсолнечника, обжаренные солёные",
+    "aliases": [
+      "tournesol, graine, grille, sale"
+    ]
+  },
+  {
+    "code": "15046",
+    "en": "Pecan nut, salted",
+    "fr": "Noix de pécan, salées",
+    "ru": "Пекан солёный",
+    "aliases": [
+      "noix de pecan, salees"
+    ]
+  },
+  {
+    "code": "15047",
+    "en": "Chia, seed, dried",
+    "fr": "Chia, graine, séchée",
+    "ru": "Чиа, семена сушёные",
+    "aliases": [
+      "chia, graine, sechee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "15048",
+    "en": "Mix of nuts and dried fruit, no added salt",
+    "fr": "Mélange apéritif de graines et fruits séchés, sans sel ajouté",
+    "ru": "Закусочная смесь семян и сухофруктов, без добавления соли",
+    "aliases": [
+      "melange aperitif de graines et fruits seches, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15049",
+    "en": "Mix of nuts and raisins, no added salt",
+    "fr": "Mélange apéritif de graines et raisins secs, sans sel ajouté",
+    "ru": "Закусочная смесь семян и изюма, без добавления соли",
+    "aliases": [
+      "melange aperitif de graines et raisins secs, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15050",
+    "en": "Hazelnut, grilled, salted",
+    "fr": "Noisette grillée, salée",
+    "ru": "Фундук обжаренный солёный",
+    "aliases": [
+      "noisette grillee, salee"
+    ]
+  },
+  {
+    "code": "15052",
+    "en": "Flaxseed, brown, seed",
+    "fr": "Lin, brun, graine",
+    "ru": "Лён коричневый, семена",
+    "aliases": [
+      "lin, brun, graine"
+    ]
+  },
+  {
+    "code": "15053",
+    "en": "Peanut, grilled, no added salt",
+    "fr": "Cacahuète, grillée, sans sel ajouté",
+    "ru": "Арахис обжаренный, без добавления соли",
+    "aliases": [
+      "cacahuete, grillee, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15054",
+    "en": "Cashew nut, grilled, no added salt",
+    "fr": "Noix de cajou, grillée, sans sel ajouté",
+    "ru": "Кешью обжаренный, без добавления соли",
+    "aliases": [
+      "noix de cajou, grillee, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15055",
+    "en": "Cashew nut, dry-grilled, no added salt",
+    "fr": "Noix de cajou, grillée à sec, sans sel ajouté",
+    "ru": "Кешью сухой обжарки, без добавления соли",
+    "aliases": [
+      "noix de cajou, grillee a sec, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "15057",
+    "en": "Peanut, grilled, flavoured",
+    "fr": "Cacahuète, grillée, aromatisée",
+    "ru": "Арахис обжаренный, со вкусовой добавкой",
+    "aliases": [
+      "cacahuete, grillee, aromatisee"
+    ]
+  },
+  {
+    "code": "15058",
+    "en": "Candied peanut",
+    "fr": "Cacahuète caramélisée ou chouchou",
+    "ru": "Арахис карамелизированный (шушу)",
+    "aliases": [
+      "cacahuete caramelisee ou chouchou"
+    ]
+  },
+  {
+    "code": "15059",
+    "en": "Mix of nuts, grilled, salted",
+    "fr": "Mélange apéritif de graines grillées, salées",
+    "ru": "Закусочная смесь обжаренных солёных семян",
+    "aliases": [
+      "melange aperitif de graines grillees, salees"
+    ]
+  },
+  {
+    "code": "15062",
+    "en": "Almond, grilled, salted, smoked",
+    "fr": "Amande, grillée, salée, goût fumé",
+    "ru": "Миндаль обжаренный солёный, с копчёным вкусом",
+    "aliases": [
+      "amande, grillee, salee, gout fume"
+    ]
+  },
+  {
+    "code": "15063",
+    "en": "Hemp, seed, hulled",
+    "fr": "Chanvre ou chènevis, graine décortiquée",
+    "ru": "Конопля, семена очищенные",
+    "aliases": [
+      "chanvre ou chenevis, graine decortiquee"
+    ]
+  },
+  {
+    "code": "15064",
+    "en": "Pumpkin and squash, seed, dried",
+    "fr": "Courge, graine, séchée",
+    "ru": "Тыква, семена сушёные",
+    "aliases": [
+      "courge, graine, sechee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "15065",
+    "en": "Seeds and peanuts, dried, salted (average)",
+    "fr": "Fruits à coques et cacahuète, salé (aliment moyen)",
+    "ru": "Орехи и арахис, солёные (усреднённые данные)",
+    "aliases": [
+      "fruits a coques et cacahuete, sale (aliment moyen)"
+    ]
+  },
+  {
+    "code": "15066",
+    "en": "Seeds and peanuts, dried, unsalted (average)",
+    "fr": "Fruits à coques et cacahuète, sans sel ajouté (aliment moyen)",
+    "ru": "Орехи и арахис без добавления соли (усреднённые данные)",
+    "aliases": [
+      "fruits a coques et cacahuete, sans sel ajoute (aliment moyen)"
+    ]
+  },
+  {
+    "code": "15201",
+    "en": "Marzipan or almond paste, prepacked",
+    "fr": "Pâte d'amande, préemballée",
+    "ru": "Миндальная масса, в заводской упаковке",
+    "aliases": [
+      "pate d'amande, preemballee"
+    ]
+  },
+  {
+    "code": "15202",
+    "en": "Peanut butter or peanut paste",
+    "fr": "Beurre de cacahuète ou pâte d'arachide",
+    "ru": "Арахисовая паста",
+    "aliases": [
+      "beurre de cacahuete ou pate d'arachide"
+    ]
+  },
+  {
+    "code": "15203",
+    "en": "Tahini (sesame paste)",
+    "fr": "Tahin ou purée de sésame",
+    "ru": "Тахини (кунжутная паста)",
+    "aliases": [
+      "tahin ou puree de sesame"
     ]
   },
   {
@@ -10793,6 +11286,15 @@
       "papaye verte, chair sans peau, cuite a la vapeur, prelevee a la martinique",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "20901",
+    "en": "Soybean, seed, whole",
+    "fr": "Soja, graine entière",
+    "ru": "Соя, цельные семена",
+    "aliases": [
+      "soja, graine entiere"
     ]
   },
   {
