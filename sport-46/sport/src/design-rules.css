@@ -427,6 +427,21 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .happy-button:has(>small)>b,.happy-card>.happy-button[data-action=release-history]>b{font-weight:700}
 /* 24.11.2026 (Астамур): подзаголовок листа — на 4 под заголовком, как во всех листах (было 20) */
 .sheet>.sheet-top+.sheet-info{margin-top:-16px}
+/* То же для листа «Расписание»: подзаголовок лежит внутри формы (Астамур 08.12.2026) */
+.sheet>.sheet-top+#schedule-form>.sheet-info:first-child{margin-top:-16px;margin-bottom:0}
+/* Под «Расписание» до переключателя — только отступ блока полей, 16 (было 38). Астамур 08.12.2026 */
+#schedule-form>.sheet-info+.plan-fields{margin-top:0}
+/* «Расписание» под названием — белым: на листе много разного, бледная подпись теряется. Астамур 09.12.2026 */
+#schedule-form>.sheet-info{color:var(--happy-ink)}
+/* Подписи разделов листа «Расписание» — по образцу «До даты · необязательно»: 14, жирные, 7 до поля. Астамур 09.12.2026 */
+#schedule-form .schedule-weekdays>legend{font-weight:600;padding:0;margin-bottom:7px}
+#schedule-form .schedule-when>.plan-date-label{display:block;margin-bottom:7px}
+#schedule-form .plan-note{line-height:normal}
+/* «Расписание» под названием — как подписи разделов, жирная. На глаз от ног значка до букв и от букв до рамки переключателя поровну, по 10 (Астамур 09.12.2026) */
+#schedule-form>.sheet-info{font-weight:600;line-height:normal}
+#schedule-form>.sheet-info+.plan-fields{padding-top:6px}
+/* «Напоминание · Длительность» — в рамке, как поле даты: та же линия, фон и скругление. Астамур 09.12.2026 */
+#schedule-form .plan-wheels{border:1px solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg)}
 /* Астамур 26.11.2026 (как «Напоминания» iPhone): строки «Напоминание» и «Длительность» в стеклянной карточке,
    значение справа; нажал — барабан раскрывается под строкой на всю ширину. */
 .plan-wheels{margin:var(--happy-space-12) 0 0;border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);overflow:hidden}
@@ -457,3 +472,7 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 #rest-pill-root .floating-rest-pill.floating-set-pill.is-mini,#free-timer-root .floating-rest-pill.floating-set-pill.is-mini,.floating-rest-pill.floating-set-pill.tp-ghost.is-mini{
  background-image:radial-gradient(circle at var(--mini-r) 50%,transparent calc(var(--mini-r) - 2px),rgba(255,255,255,.55) calc(var(--mini-r) - 1.5px),rgba(255,255,255,.55) calc(var(--mini-r) - .5px),transparent var(--mini-r)),linear-gradient(180deg,rgba(130,110,240,.86),rgba(95,80,210,.86))!important}
 .floating-rest-pill.is-mini .wf-ring-box{translate:-1px 0}
+/* Лист «Расписание»: значок тренировки слева от названия, как в листе программы. Астамур 09.12.2026 */
+.sheet-top.schedule-sheet-top{display:flex;align-items:center;gap:var(--happy-space-12)}
+.sheet-top.schedule-sheet-top>h2{flex:1;min-width:0}
+.sheet>.sheet-top.schedule-sheet-top+#schedule-form>.sheet-info:first-child{margin-top:-13px}

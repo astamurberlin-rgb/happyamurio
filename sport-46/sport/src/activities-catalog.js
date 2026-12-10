@@ -15,10 +15,12 @@ const ACTIVITY_EXERCISE={
 };
 // Группа Каталога для вида без пары в справочнике; у вида с парой группа берётся у упражнения. Игровые, водные кроме
 // плавания и гребли, зимние и прочие виды видны только при «Все группы».
-const ACTIVITY_SPORT={conditioning:'cardio',cardio:'cardio',mobility:'mobility',recovery:'mobility',strength:'gym'};
+// Единоборства (Астамур 10.12.2026): бокс, кикбоксинг, муай-тай, MMA, борьба и боевые искусства видны и под фильтром «Единоборства».
+const ACTIVITY_SPORT={conditioning:'cardio',cardio:'cardio',mobility:'mobility',recovery:'mobility',strength:'gym',combat:'combat'};
 function activityKey(a){return String(a.id).replace(/^hsp\.activity\./,'')}
 function activitySport(a){const ex=ACTIVITY_EXERCISE[activityKey(a)];if(ex){const d=exercise(ex);if(d&&typeof exerciseSports==='function')return exerciseSports(d)[0];}return ACTIVITY_SPORT[a.category]||''}
-function activityMatches(a,q){q=String(q||'').trim().toLowerCase().replaceAll('ё','е');return !q||a.name_ru.toLowerCase().replaceAll('ё','е').includes(q)}
+// У вида могут быть другие названия (aliases): «тайский бокс» находит «Муай-тай», «мма» кириллицей и «смешанные единоборства» — «MMA».
+function activityMatches(a,q){const n=x=>String(x||'').trim().toLowerCase().replaceAll('ё','е');q=n(q);return !q||[a.name_ru,...(a.aliases||[])].some(x=>n(x).includes(q))}
 function visibleActivities(q){
  if((typeof libraryMuscle!=='undefined'&&libraryMuscle!=='all')||(typeof category!=='undefined'&&category!=='all'))return [];
  const sport=typeof librarySport==='undefined'?'all':librarySport;

@@ -1018,7 +1018,11 @@ window.addEventListener('click',ev=>{
  * (перекладина = турник), группы из фильтра (Турники, Тренажёрный зал, свои группы), группы мышц и их синонимы.
  * Каждое слово запроса должно найтись в названии или в этом наборе; окончания не мешают («на турнике», «ногам»).
  * Справочник упражнений не меняется: набор собирается в приложении. */
-const wfSearchEquipmentWords={pull_up_bar:['турник','перекладина'],low_bar:['турник','низкая перекладина'],parallel_bars:['брусья'],barbell:['штанга','гриф'],ez_bar:['штанга','гриф'],trap_bar:['гриф'],dumbbell:['гантели','гантель'],kettlebell:['гиря','гири'],machine:['тренажер'],cable_station:['тренажер','блок','кроссовер','трос'],resistance_band:['резинка','лента','эспандер'],bench:['скамья','скамейка','лавка'],suspension_straps:['петли','trx'],ab_wheel:['ролик','колесо'],step_platform:['степ','платформа'],external_load:['отягощение','вес','блин'],dip_belt:['пояс'],rack:['стойка','рама'],chair:['стул'],wall:['стена'],doorway:['дверь','проем'],support:['опора'],back_extension_bench:['гиперэкстензия','скамья']};
+const wfSearchEquipmentWords={pull_up_bar:['турник','перекладина'],low_bar:['турник','низкая перекладина'],parallel_bars:['брусья'],barbell:['штанга','гриф'],ez_bar:['штанга','гриф'],trap_bar:['гриф'],dumbbell:['гантели','гантель'],kettlebell:['гиря','гири'],machine:['тренажер'],cable_station:['тренажер','блок','кроссовер','трос'],resistance_band:['резинка','лента','эспандер'],bench:['скамья','скамейка','лавка'],suspension_straps:['петли','trx'],ab_wheel:['ролик','колесо'],step_platform:['степ','платформа'],external_load:['отягощение','вес','блин'],dip_belt:['пояс'],rack:['стойка','рама'],chair:['стул'],wall:['стена'],doorway:['дверь','проем'],support:['опора'],back_extension_bench:['гиперэкстензия','скамья'],
+ // Единоборства (Астамур 10.12.2026): обиходные названия снарядов. «пады» и «щит» находят лапы, «груша» — мешок и обе груши, «торс» — манекен.
+ heavy_bag:['груша'],focus_mitts:['пады','щит','макивара'],punching_dummy:['торс'],speed_bag:['груша'],double_end_bag:['груша']};
+// По названию дисциплины находятся все общие карточки единоборств (ряд 1, после точных совпадений).
+const wfSearchGroupWords={combat:['бокс','кикбоксинг','муай-тай','тайский бокс','mma','мма']};
 const wfSearchMuscleWords={legs:['ноги','ног','бедра','квадрицепс'],back:['спина','спин','широчайшие'],chest:['грудь','груд'],shoulders:['плечи','плеч','дельты'],arms:['руки','рук','бицепс','трицепс'],glutes:['ягодицы','ягодиц'],core:['пресс','живот','кор']};
 const wfSearchSkip=new Set(['на','с','со','в','во','для','и','по','к','у','от']);
 const wfSearchNorm=s=>String(s||'').toLowerCase().replaceAll('ё','е');
@@ -1030,7 +1034,7 @@ function wfSearchWords(e){
  if(!eq.length||e.category==='Без оборудования')near.push('без оборудования','свой вес');
  try{for(const m of exerciseMuscles(e))near.push(muscleGroups.find(([id])=>id===m)?.[1]||'',...(wfSearchMuscleWords[m]||[]));}catch{}
  if(e.category)wide.push(e.category);
- try{for(const g of exerciseSports(e))wide.push(exerciseGroups().find(x=>x.id===g)?.name||'');}catch{}
+ try{for(const g of exerciseSports(e))wide.push(exerciseGroups().find(x=>x.id===g)?.name||'',...(wfSearchGroupWords[g]||[]));}catch{}
  const split=a=>wfSearchNorm(a.join(' ')).split(/[^a-zа-я0-9-]+/).filter(Boolean);
  return {near:split(near),wide:split(wide)};
 }
@@ -1129,3 +1133,169 @@ function wfLiftEnd(ev,cancel){
 document.addEventListener('pointerup',ev=>wfLiftEnd(ev,false),true);
 document.addEventListener('pointercancel',ev=>wfLiftEnd(ev,false),true);
 window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.set-card,.wf-plan-card')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+
+/* 30. Старт из карточки тренировки (Астамур 09.12.2026, его «да» на макет): наверху листа программы — тот же
+ *     виджет, что в идущей тренировке. До старта: ▶ на месте паузы, «0:00», ⋯ и «Начать» на месте «Завершить».
+ *     ▶ или «Начать» — тот же лист становится текущей тренировкой, без перехода и без въезда нового листа.
+ *     «Редактировать» — в ⋯ виджета (его слова 09.12). Отдельной «Начать тренировку» внизу нет.
+ *     Программа — шаблон, тренировка — копия на сегодня: вес, повторы и птички пишутся только в тренировку. */
+const WF_DOTS='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg>';
+let wfFromCard=false;
+function wfCardBar(t){
+ const id=esc(t.id),more=`<button type="button" class="workout-more" data-action="wf-card-more" data-id="${id}" aria-label="Ещё действия с тренировкой">${WF_DOTS}</button>`;
+ if(state.active)return `<section class="workout-overview wf-card-bar is-busy"><div class="current-bar row between"><div class="wf-card-busy"><small>Идёт тренировка</small><b>${esc(state.active.title||'Тренировка')}</b></div>${more}<button type="button" class="button primary wf-card-go" data-action="resume">Открыть</button></div></section>`;
+ return `<section class="workout-overview wf-card-bar"><div class="current-bar row between"><div><div class="active-timer"><button type="button" class="pause-toggle" data-action="wf-card-start" data-id="${id}" aria-label="Начать тренировку">${icon('play')}</button><div class="clock" role="timer">0:00</div></div></div>${more}<button type="button" class="button primary wf-card-go" data-action="wf-card-start" data-id="${id}">Начать</button></div></section>`;
+}
+function wfCardWrap(html,id){
+ const t=templates().find(x=>x.id===id);if(!t||t.recommended)return html;
+ const root=document.createElement('div');root.innerHTML=html;
+ // Виджет стоит на месте и в «Редактировать», и в «Выбрать» (Астамур 10.12.2026).
+ const editing=wfTplEditing(id),start=root.querySelector('.card-start [data-action="start"]');if(!start&&!editing)return html;
+ start?.remove();
+ root.querySelectorAll('[data-action="edit-template"]').forEach(b=>{b.hidden=true;b.classList.add('wf-card-edit-src');});
+ // 09.12.2026 вечер (Астамур): название сверху, виджет под ним, над упражнениями снова подпись «Упражнения» —
+ // она отделяет список от виджета. Так же в идущей тренировке.
+ const head=root.querySelector('.wf-detail-icons')||root.querySelector('.wf-detail-heading');if(head)head.insertAdjacentHTML('afterend',wfCardBar(t));else root.insertAdjacentHTML('afterbegin',wfCardBar(t));
+ root.querySelectorAll('.wf-plan-title .wf-card-edit-src').forEach(b=>root.append(b));
+ return root.innerHTML;
+}
+{const a=renderTemplateCard;renderTemplateCard=function(id){return wfCardWrap(a(id),id);};}
+{const a=renderSection;renderSection=function(id){return wfCardWrap(a(id),id);};}
+// В идущей тренировке под виджетом — значок и название, как в карточке программы: лист тот же.
+{const a=renderActive;renderActive=function(){
+ const html=a();const w=state.active;if(!w)return html;
+ const root=document.createElement('div');root.innerHTML=html;const ov=root.querySelector('.active-workout > .workout-overview');
+ if(ov&&!root.querySelector('.wf-active-heading')){ov.insertAdjacentHTML('beforebegin',`<div class="training-heading wf-detail-heading wf-active-heading"><span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(w)}</span><h1 class="view-title">${esc(w.title||'Тренировка')}</h1></div>`);
+  if(w.exercises?.length)ov.insertAdjacentHTML('afterend','<div class="section-title wf-plan-title wf-active-title"><h2>Упражнения</h2></div>');}
+ return root.innerHTML;};}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wf-card-start"]');if(!b)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(state.active){goto('active');return;}
+ wfModesOff();
+ // Тот же лист: новый лист не въезжает снизу, содержимое под виджетом проявляется.
+ const root=document.getElementById('panel-root');if(root)root.dataset.panelKey='active:active';
+ wfFromCard=true;try{startWorkout(b.dataset.id);}finally{wfFromCard=false;}
+ if(state.active&&!state.active.templateId){state.active.templateId=b.dataset.id;persist();}
+ const s=document.querySelector('#panel-root .panel-screen');if(s){s.classList.add('wf-from-card');setTimeout(()=>s.classList.remove('wf-from-card'),600);}
+},true);
+
+/* 31. Главная: долгое нажатие на тренировку — перестановка (Астамур 09.12.2026), вместо меню «Начать» (18.11).
+ *     Порядок хранится в state.homeOrder (документ prefs); новые тренировки — в конце. */
+function wfHomeItems(root){return [...root.querySelectorAll('.home-favorite[data-id]')].map(r=>r.closest('.home-swipe')||r);}
+{const a=renderDiary;renderDiary=function(){
+ const order=state.homeOrder;const html=a();if(!Array.isArray(order)||!order.length)return html;
+ const root=document.createElement('div');root.innerHTML=html;const items=wfHomeItems(root);const parent=items[0]?.parentElement;
+ if(!parent||items.some(i=>i.parentElement!==parent))return html;
+ const rank=id=>{const k=order.indexOf(id);return k<0?1e6:k;};
+ const anchor=items.at(-1).nextSibling;
+ items.map((el,k)=>({el,k,r:rank(el.dataset.id||el.querySelector('[data-id]')?.dataset.id)})).sort((x,y)=>x.r-y.r||x.k-y.k).forEach(({el})=>parent.insertBefore(el,anchor));
+ return root.innerHTML;};}
+document.addEventListener('pointerdown',ev=>{
+ if(ev.button>0||wfLift)return;
+ const row=ev.target.closest?.('#page .home-favorite[data-id]');if(!row)return;
+ const card=row.closest('.home-swipe')||row,list=card.parentElement;if(!list)return;
+ const g={kind:'home',el:row,card,list,x:ev.clientX,y:ev.clientY,lastY:ev.clientY,pid:ev.pointerId,on:false};
+ if(wfLiftCards(g).length<2)return;
+ g.timer=setTimeout(()=>{if(wfLift!==g)return;g.on=true;g.sc=document.scrollingElement;card.classList.add('wf-lifting');
+  try{row.setPointerCapture?.(g.pid);}catch{}try{navigator.vibrate?.(12)}catch{}},WF_LIFT_MS);
+ wfLift=g;
+},true);
+{const a=wfLiftCards;wfLiftCards=function(g){return g.kind==='home'?wfHomeItems(g.list).filter(c=>c.parentElement===g.list):a(g);};}
+{const a=wfLiftEnd;wfLiftEnd=function(ev,cancel){
+ const g=wfLift;if(!g||g.kind!=='home')return a(ev,cancel);
+ if(ev&&ev.pointerId!==g.pid)return;wfLift=null;clearTimeout(g.timer);if(!g.on)return;
+ wfLiftClickUntil=Date.now()+400;g.card.classList.remove('wf-lifting');g.card.style.transform='';
+ const ids=wfLiftCards(g).map(c=>c.dataset.id||c.querySelector('[data-id]')?.dataset.id);
+ if(!cancel){const rest=(state.homeOrder||[]).filter(x=>!ids.includes(x));state.homeOrder=[...ids,...rest];persist();}
+ const y=window.scrollY;render();window.scrollTo(0,y);
+};}
+window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.closest?.('.home-favorite')){ev.preventDefault();ev.stopImmediatePropagation();}},true);
+
+/* 32. ⋯ в виджете тренировки — выпадающее меню под кнопкой, а не лист снизу (Астамур 09.12.2026).
+ *     Так же, как ⋯ у упражнения. В карточке программы: «Редактировать»; в идущей тренировке: сохранить, удалить черновик. */
+function wfBarMenuClose(){const m=document.querySelector('.wf-bar-menu');if(!m)return false;m.remove();document.querySelectorAll('.wf-card-bar .workout-more[aria-expanded="true"],.workout-overview .workout-more[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wf-card-more"],[data-action="workout-more"],[data-wf-bar]');
+ if(!b){if(!ev.target.closest?.('.wf-bar-menu'))wfBarMenuClose();return;}
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(b.dataset.wfBar){const what=b.dataset.wfBar,id=b.dataset.id;wfBarMenuClose();
+  if(what==='edit')document.querySelector(`#panel-root .wf-card-edit-src[data-id="${CSS.escape(id)}"]`)?.click();
+  else if(what==='fold'){wfFold.has(id)?wfFold.delete(id):wfFold.add(id);wfPlanOpen=null;wfPlanRender();}
+  else if(what==='select'){wfSel={id,picked:new Set()};wfPlanOpen=null;wfPlanRender();}
+  else if(what==='delete')wfSelDelete();
+  // «Отменить» последним пунктом (Астамур 10.12.2026): просто выходит из «Выбрать» и «Редактировать», ничего не удаляет и не откатывает.
+  else if(what==='cancel'){wfModesOff();wfPlanRender();}
+  else if(what==='save')editTemplate(null,true);
+  else if(what==='discard'){const d=document.createElement('button');d.dataset.action='discard-active';d.hidden=true;document.body.append(d);d.click();d.remove();}
+  return;}
+ if(wfBarMenuClose())return;
+ const card=b.dataset.action==='wf-card-more',m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-bar-menu';m.setAttribute('role','menu');m.setAttribute('aria-label','Действия с тренировкой');
+ m.innerHTML=card?wfBarCardItems(b.dataset.id)
+  :`<button type="button" role="menuitem" data-wf-bar="save">Сохранить в «Мои тренировки»</button><button type="button" role="menuitem" class="danger" data-wf-bar="discard">Удалить черновик</button>`;
+ document.body.append(m);const r=b.getBoundingClientRect(),w=m.offsetWidth;
+ m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=Math.round(r.bottom+4)+'px';
+ b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});
+},true);
+
+/* 33. Фон меню ⋯ — «срез фона» (Астамур 09.12.2026, выбор 1 из трёх): тот же градиент листа, но размером с экран;
+ *     меню показывает тот кусок, что под ним, а не сжимает весь перелив в свою высоту. */
+function wfMenuSlice(m){const r=m.getBoundingClientRect();m.style.setProperty('--wf-menu-x',(-r.left)+'px');m.style.setProperty('--wf-menu-y',(-r.top)+'px');}
+new MutationObserver(list=>{for(const rec of list)for(const n of rec.addedNodes)if(n.nodeType===1&&n.matches?.('.wf-ex-menu'))requestAnimationFrame(()=>wfMenuSlice(n));}).observe(document.body,{childList:true});
+
+
+/* 34. ⋯ виджета в карточке программы (Астамур 10.12.2026): «Редактировать», «Свернуть все», «Выбрать».
+ *     «Свернуть все» — остаются шапки с планом одной строкой; тап по названию раскрывает одно, пункт меняется на «Развернуть все».
+ *     «Выбрать» — у каждого упражнения кружок вместо ⋯, тап по карточке отмечает; «Готово» в строке «Упражнения» выходит.
+ *     В режимах последним пунктом — «Отменить».
+ *     Отмечено хоть одно — в ⋯ появляется «Удалить» (с «Вернуть» в подсказке внизу, как у «Убрать»).
+ *     Виджет на месте во всех режимах; ▶ или «Начать» закрывают режим (правки уже сохранены) и начинают тренировку. */
+const wfFold=new Set();let wfSel=null;
+function wfSelecting(id){return !!wfSel&&wfSel.id===id;}
+function wfModesOff(){
+ if(wfTplEdit){const f=document.getElementById('wf-tpl-form');if(f)wfTplStoreHead(f);wfTplEdit=null;}
+ wfSel=null;wfPlanReorder=null;wfPlanOpen=null;
+}
+function wfBarCardItems(id){
+ const e=esc(id),edit=wfTplEditing(id),sel=wfSelecting(id),n=sel?wfSel.picked.size:0,item=(what,text,cls='')=>`<button type="button" role="menuitem"${cls?` class="${cls}"`:''} data-wf-bar="${what}" data-id="${e}">${text}</button>`;
+ return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
+}
+function wfSelDelete(){
+ const s=wfSel;if(!s?.picked.size)return;const before=clone(wfPlanTemplate(s.id));if(!before)return;
+ const n=s.picked.size;wfSel=null;wfPlanOpen=null;
+ wfPlanEdit(s.id,t=>{t.items=t.items.filter((_,i)=>!s.picked.has(i));});
+ toast(n===1?'Упражнение удалено':`Удалено упражнений: ${n}`,()=>{storeSportTemplate(before);persist();wfPlanRender();});
+}
+const WF_SEL_DOT='<span class="set-dot wf-sel-dot" aria-hidden="true"><svg class="set-ring" viewBox="0 0 24 24"><circle class="set-ring-track" cx="12" cy="12" r="11"/></svg><svg class="set-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+{const a=wfPlanCard;wfPlanCard=function(t,item,i){
+ const open=wfPlanOpen?.id===t.id&&wfPlanOpen.i===i,html=a(t,item,i),fold=wfFold.has(t.id)&&!wfPlanReorder&&!open,sel=wfSelecting(t.id);
+ if(!fold&&!sel)return html;
+ const root=document.createElement('div');root.innerHTML=html;const card=root.firstElementChild;if(!card)return html;
+ if(fold){card.querySelector('.wf-plan-body')?.remove();card.classList.remove('is-open');card.querySelector('.wf-plan-toggle')?.setAttribute('aria-expanded','false');}
+ if(sel){const on=wfSel.picked.has(i),name=card.querySelector('.wf-plan-text b')?.textContent||'';
+  card.classList.add('wf-sel-card');card.classList.toggle('is-picked',on);
+  const tg=card.querySelector('.wf-plan-toggle');if(tg){tg.dataset.action='wfsel-pick';tg.removeAttribute('aria-expanded');tg.setAttribute('aria-pressed',String(on));}
+  card.querySelector('.wf-plan-more,.wf-plan-handle')?.replaceWith(Object.assign(document.createElement('span'),{className:'wf-sel-mark'}));
+  card.querySelector('.wf-sel-mark').outerHTML=`<button type="button" class="set-check wf-sel-check${on?' is-on':''}" data-action="wfsel-pick" data-id="${esc(t.id)}" data-i="${i}" aria-pressed="${on}" aria-label="${on?'Снять отметку':'Отметить'}: ${esc(name)}">${WF_SEL_DOT}</button>`;}
+ return card.outerHTML;};}
+{const a=workoutFlowPreview;workoutFlowPreview=function(t){
+ const html=a(t);if(!t?.items?.length||!wfSelecting(t.id))return html;
+ const root=document.createElement('div');root.innerHTML=html;const plan=root.querySelector('.wf-plan');if(!plan)return html;
+ plan.classList.add('is-selecting');plan.querySelector('.wf-plan-add')?.remove();
+ const n=wfSel.picked.size,title=plan.querySelector('.wf-plan-title');
+ if(title){const h=title.querySelector('h2');if(h)h.textContent=n?`Выбрано: ${n}`:'Выбери упражнения';title.insertAdjacentHTML('beforeend','<button type="button" class="text-btn wf-plan-edit wf-sel-done" data-action="wfsel-done">Готово</button>');}
+ return root.innerHTML;};}
+// В режиме выбора «Готово» правки прячется: сначала закрывается выбор.
+{const a=renderTemplateCard;renderTemplateCard=function(id){const h=a(id);return wfSelecting(id)?h.replace(/<button type="button" class="text-btn wf-plan-edit wf-detail-done">Готово<\/button>/,''):h;};}
+{const a=renderSection;renderSection=function(id){const h=a(id);return wfSelecting(id)?h.replace(/<button type="button" class="text-btn wf-plan-edit wf-detail-done">Готово<\/button>/,''):h;};}
+window.addEventListener('click',ev=>{
+ const b=ev.target.closest?.('[data-action="wfsel-pick"],[data-action="wfsel-done"],.wf-plan.is-selecting .wf-plan-card');if(!b||!wfSel)return;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ if(b.dataset.action==='wfsel-done'){wfSel=null;wfPlanRender();return;}
+ const i=Number(b.dataset.i??b.closest('.wf-plan-card')?.dataset.wfItem);if(!Number.isInteger(i))return;
+ wfSel.picked.has(i)?wfSel.picked.delete(i):wfSel.picked.add(i);wfPlanRender();
+},true);
+// Пока идёт выбор, карточки не смахиваются и не перетаскиваются.
+for(const type of ['pointerdown'])window.addEventListener(type,ev=>{if(wfSel&&ev.target.closest?.('.wf-plan.is-selecting .wf-plan-card'))ev.stopPropagation();},true);
+// Закрыл лист — режимы сброшены; свёрнутость помнится, пока открыто приложение.
+{const a=closePanel;closePanel=function(){wfSel=null;return a.apply(this,arguments);};}
