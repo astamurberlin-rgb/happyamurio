@@ -520,3 +520,13 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-detail-heading+.wf-card-bar{margin:0 0 var(--happy-space-16)}
 .active-workout>.wf-active-heading{margin:0 0 -2px}
 .active-workout>.wf-active-title{margin:0 0 -6px}   /* отступы как в карточке программы: у тренировки зазор 16 между блоками */
+
+/* 34. «Выбрать» в ⋯ виджета (Астамур 10.12.2026): кружок справа вместо ⋯ — та же птичка 30 в зоне 44, что у подхода;
+ *     отмеченный — белый кружок с галочкой цвета приложения. Содержимое карточки не нажимается: тап по карточке отмечает её. */
+.wf-plan.is-selecting .wf-plan-card{cursor:pointer}
+.wf-plan.is-selecting .wf-plan-body{pointer-events:none}
+.wf-sel-check{flex:none;align-self:center;margin:0}
+.wf-sel-check .set-tick{visibility:hidden}
+.wf-sel-check.is-on .set-dot{background:var(--happy-ink);color:var(--happy-accent)}
+.wf-sel-check.is-on .set-ring{visibility:hidden}
+.wf-sel-check.is-on .set-tick{visibility:visible}
