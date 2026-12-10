@@ -20,7 +20,9 @@ function scheduleFields(s){
  +`<div class="plan-group"><div class="plan-repeat" role="radiogroup" aria-label="Повтор">${radio('once','Один раз')}${radio('weekly','По дням недели')}<input type="radio" name="scheduleMode" value="none" ${mode==='none'?'checked':''} hidden aria-hidden="true" tabindex="-1"></div>`
  +`<div id="plan-inputs" ${s?'':'hidden'}><fieldset class="schedule-weekdays" ${s?.mode==='weekly'?'':'hidden'}><legend>Дни недели</legend>${scheduleWeekdays.map(([d,n])=>`<label><input type="checkbox" name="scheduleDays" value="${d}" ${s?.days?.includes(d)?'checked':''}><span>${n}</span></label>`).join('')}</fieldset>`
  // Астамур 18.11.2026 (скриншот с телефона): дата и время рядом налезали друг на друга — теперь одно поле «Дата и время».
- +`<label class="field schedule-when"><span class="plan-date-label">${s?.mode==='weekly'?'С даты · время':'Дата и время'}</span><input type="datetime-local" name="scheduleWhen" value="${esc(date)}T${esc(s?.time||'18:00')}" required></label>`
+ +`<label class="field schedule-when"><span class="plan-date-label">${s?.mode==='weekly'?'С даты · время':'Начало · дата и время'}</span><input type="datetime-local" name="scheduleWhen" value="${esc(date)}T${esc(s?.time||'18:00')}" required></label>`
+ // Астамур 10.12.2026: конец занятия — датой и временем («с 8:00 до 19:00»); длительность считается сама и наоборот.
+ +`<label class="field schedule-finish"><span class="plan-date-label">Конец · дата и время</span><input type="datetime-local" name="planFinish" value="${esc(planAddMinutes(date+'T'+(s?.time||'18:00'),s?.minutes||60))}"></label>`
  +`<label class="field schedule-end" ${s?.mode==='weekly'?'':'hidden'}>До даты · необязательно<input type="date" name="scheduleEnd" value="${esc(s?.endDate||'')}"></label>`
  +`<p class="plan-zone-note">${otherZone?'Время по поясу '+esc(planZoneName(zone)):'Время телефона · '+esc(planZoneName(phoneZone))}${otherZone?'':' <button type="button" class="text-btn" data-action="plan-zone">Выбрать другой часовой пояс</button>'}</p>`
  +`<label class="field plan-zone" ${otherZone?'':'hidden'}>Часовой пояс<input name="scheduleZone" required value="${esc(zone)}" list="schedule-zones" autocomplete="off"></label><datalist id="schedule-zones">${[phoneZone,'Europe/Moscow','Europe/Berlin','Asia/Tbilisi','UTC'].filter((x,i,a)=>a.indexOf(x)===i).map(x=>`<option value="${x}">`).join('')}</datalist></div></div>`
@@ -37,21 +39,28 @@ function scheduleFields(s){
 }
 /* Напоминание и длительность в расписании — строки, которые раскрываются в барабан Happy (shared/happy-drum.js), 26.11.2026 */
 const PLAN_REMIND=[[-1,'нет'],[0,'в начале'],[15,'за 15 мин'],[30,'за 30 мин'],[60,'за час'],[1440,'за день']].map(([v,t])=>({v,t}));
+// Конец занятия = начало + длительность. Строки «ГГГГ-ММ-ДДTчч:мм» считаем как время без пояса (через UTC).
+function planAddMinutes(start,m){const d=new Date(String(start).slice(0,16)+':00Z');if(isNaN(d))return '';return new Date(d.getTime()+Math.round(Number(m)||0)*60000).toISOString().slice(0,16);}
+function planDiffMinutes(start,end){const a=new Date(String(start).slice(0,16)+':00Z'),b=new Date(String(end).slice(0,16)+':00Z');return isNaN(a)||isNaN(b)?NaN:Math.round((b-a)/60000);}
+function planSetFinish(form){const w=form.elements.scheduleWhen,f=form.elements.planFinish,m=form.elements.planMinutes;if(!w||!f||!m||!w.value)return;f.value=planAddMinutes(w.value,m.value);if(typeof ruDateRefresh==='function')ruDateRefresh(f);}
 const planDurText=m=>{m=Math.round(Number(m)||0);const h=Math.floor(m/60),r=m%60;return h&&r?`${h} ч ${r} мин`:h?`${h} ч`:`${r} мин`;};
 function mountPlanDrum(form){
  const input=form.elements.planMinutes,rem=form.elements.planReminder,HF=globalThis.HappyFields;if(!input||!rem||!HF?.drum)return;
  const val=k=>form.querySelector(`[data-plan-wheel-value="${k}"]`),box=k=>form.querySelector(`[data-plan-wheel-box="${k}"]`);
  const paint=()=>{val('r').textContent=PLAN_REMIND.find(x=>String(x.v)===String(rem.value))?.t||'нет';val('d').textContent=planDurText(input.value);};
  paint();
+ // Конец поменяли — длительность за ним; начало поменяли — конец едет вместе с ним, длительность та же.
+ form.elements.planFinish?.addEventListener('change',()=>{const d=planDiffMinutes(form.elements.scheduleWhen.value,form.elements.planFinish.value);if(d>=1&&d<=1440){input.value=d;paint();}});
+ form.elements.scheduleWhen?.addEventListener('change',()=>planSetFinish(form));
  const mount={r:()=>HF.drum(box('r'),{groups:[{label:'',cols:[{name:'r',label:'Напоминание',options:PLAN_REMIND,value:rem.value}]}],onChange:v=>{rem.value=v.r;paint();}}),
-  d:()=>HF.drum(box('d'),{groups:[{label:'',cols:HF.drumDurationCols(input.value)}],onChange:v=>{input.value=v.dh*60+v.dm;paint();}})};
+  d:()=>HF.drum(box('d'),{groups:[{label:'',cols:HF.drumDurationCols(input.value)}],onChange:v=>{input.value=v.dh*60+v.dm;paint();planSetFinish(form);}})};
  form.querySelectorAll('[data-plan-wheel]').forEach(btn=>btn.addEventListener('click',()=>{
   const k=btn.dataset.planWheel,open=box(k).hidden;
   form.querySelectorAll('[data-plan-wheel]').forEach(b=>{b.setAttribute('aria-expanded','false');box(b.dataset.planWheel).hidden=true;});
   if(open){btn.setAttribute('aria-expanded','true');box(k).hidden=false;mount[k]();}
  }));
 }
-function applyPlanMode(form){const mode=form.querySelector('[name=scheduleMode]:checked')?.value||'none';form.querySelector('#plan-inputs').hidden=mode==='none';form.querySelector('.schedule-weekdays').hidden=mode!=='weekly';form.querySelector('.schedule-end').hidden=mode!=='weekly';const label=form.querySelector('.plan-date-label');if(label)label.textContent=mode==='weekly'?'С даты · время':'Дата и время';}
+function applyPlanMode(form){const mode=form.querySelector('[name=scheduleMode]:checked')?.value||'none';form.querySelector('#plan-inputs').hidden=mode==='none';form.querySelector('.schedule-weekdays').hidden=mode!=='weekly';form.querySelector('.schedule-end').hidden=mode!=='weekly';const label=form.querySelector('.plan-date-label');if(label)label.textContent=mode==='weekly'?'С даты · время':'Начало · дата и время';}
 function setPlanMode(form,mode){const input=form.querySelector(`[name=scheduleMode][value="${mode}"]`);if(input)input.checked=true;applyPlanMode(form);}
 /* Пункт 11 (Астамур 15.11.2026): расписание не в редакторе — в редакторе только упражнения и подходы. Расписание
    открывается с карточки тренировки своим листом; новое расписание по умолчанию — «Один раз». */
@@ -67,6 +76,7 @@ function openScheduleSheet(id){
  if(top&&!top.querySelector('.sheet-share'))top.insertAdjacentHTML('beforeend','<button type="submit" form="schedule-form" class="icon-btn sheet-share" data-plan-export="reminder" aria-label="Поделиться расписанием"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-4 4 4-4 4 4M7 10H5v11h14V10h-2"/></svg></button>');
 }
 function scheduleFromForm(f,form,templateId){
+ if(f.get('planFinish')&&f.get('scheduleMode')!=='none'){const d=planDiffMinutes(f.get('scheduleWhen'),f.get('planFinish'));if(!(d>=1))throw new Error('Конец занятия раньше начала.');if(d>1440)throw new Error('Занятие — не длиннее суток.');f.set('planMinutes',String(d));}
  const mode=f.get('scheduleMode'),prior=state.schedules.find(s=>s.id===form.dataset.scheduleId);
  return {prior,schedule:mode&&mode!=='none'?validateSchedule({...prior,id:prior?.id||sportId('schedule'),templateId,mode,startDate:String(f.get('scheduleWhen')||'').slice(0,10),time:String(f.get('scheduleWhen')||'').slice(11,16),endDate:String(f.get('scheduleEnd')||''),timeZone:String(f.get('scheduleZone')||scheduleZone()).trim(),days:f.getAll('scheduleDays').map(Number),minutes:Number(f.get('planMinutes')),note:String(f.get('planNote')||''),reminder:Number(f.get('planReminder')),revision:(prior?.revision||0)+1,archived:false}):null};
 }

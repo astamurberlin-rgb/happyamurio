@@ -480,3 +480,7 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .sheet:has(>#schedule-form){min-height:calc(100dvh - 40px - env(safe-area-inset-top))}
 /* Ошибка расписания заметна: розовым и жирным, лист сам прокручивается к ней. Астамур 10.12.2026 */
 #schedule-form #plan-error:not(:empty){color:var(--happy-danger-soft);font-weight:600}
+/* «Конец · дата и время» — такое же поле, как начало. Астамур 10.12.2026 */
+.plan-group .schedule-finish{display:block;margin-top:12px!important}
+.plan-group .schedule-finish input{width:100%;min-width:0}
+#schedule-form .schedule-finish>.plan-date-label{display:block;margin-bottom:7px}
