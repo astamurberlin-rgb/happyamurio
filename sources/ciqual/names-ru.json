@@ -9358,12 +9358,129 @@
     ]
   },
   {
+    "code": "18001",
+    "en": "Carbonated beverage or soft drink, without fruit , no added sugars and with sweetener(s)",
+    "fr": "Boisson gazeuse aromatisée, sans fruit, sans sucres ajoutés, avec édulcorants",
+    "ru": "Газированный ароматизированный напиток, без фруктов, без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "boisson gazeuse aromatisee, sans fruit, sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
     "code": "18009",
     "en": "Mineral sparkling water, bottled, lightly mineralized (average)",
     "fr": "Eau minérale, embouteillée, faiblement minéralisée (aliment moyen)",
     "ru": "Минеральная вода бутилированная, слабой минерализации (усреднённые данные)",
     "aliases": [
       "eau minerale, embouteillee, faiblement mineralisee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18012",
+    "en": "Bottled water, flavoured, with sugar(s)",
+    "fr": "Boisson à l'eau minérale ou de source, aromatisée, sucrée",
+    "ru": "Напиток на минеральной или родниковой воде, ароматизированный, с сахаром",
+    "aliases": [
+      "boisson a l'eau minerale ou de source, aromatisee, sucree"
+    ]
+  },
+  {
+    "code": "18015",
+    "en": "Still soft drink with tea extract, with sugar(s) and sweetener(s)",
+    "fr": "Boisson au thé, aromatisée, sucrée, avec édulcorants",
+    "ru": "Чайный напиток, ароматизированный, с сахаром, с подсластителями",
+    "aliases": [
+      "boisson au the, aromatisee, sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18019",
+    "en": "Carbonated beverage or fruit soft drink , fruit content >= 10% and < 50%, with sugar(s)",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sucrée",
+    "ru": "Газированный фруктовый напиток (от 10 % до менее 50 % фруктов), с сахаром",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sucree"
+    ]
+  },
+  {
+    "code": "18021",
+    "en": "Still soft drink, fruit content <10%, no added sugars and with sweetener(s)",
+    "fr": "Boisson plate aux fruits (teneur en fruits < 10%), sans sucres ajoutés, avec édulcorants",
+    "ru": "Негазированный фруктовый напиток (менее 10 % фруктов), без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits < 10%), sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18023",
+    "en": "Still soft drink, fruit content <10%, with sugar(s)",
+    "fr": "Boisson plate aux fruits (teneur en fruits < 10%), sucrée",
+    "ru": "Негазированный фруктовый напиток (менее 10 % фруктов), с сахаром",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits < 10%), sucree"
+    ]
+  },
+  {
+    "code": "18024",
+    "en": "Still soft drink, fruit content >= 10% and < 50%, with sugar(s) and  with sweetener(s)",
+    "fr": "Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucrée, avec édulcorants",
+    "ru": "Негазированный фруктовый напиток (от 10 % до менее 50 % фруктов), с сахаром, с подсластителями",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18026",
+    "en": "Carbonated beverage or soft drink, without fruit, with sugar(s)",
+    "fr": "Boisson gazeuse aromatisée, sans fruit, sucrée",
+    "ru": "Газированный ароматизированный напиток, без фруктов, с сахаром",
+    "aliases": [
+      "boisson gazeuse aromatisee, sans fruit, sucree"
+    ]
+  },
+  {
+    "code": "18028",
+    "en": "Bottled water, flavoured, no added sugars and no sweetener(s)",
+    "fr": "Boisson à l'eau minérale ou de source, aromatisée, sans sucres ajoutés, sans édulcorants",
+    "ru": "Напиток на минеральной или родниковой воде, ароматизированный, без добавленных сахаров, без подсластителей",
+    "aliases": [
+      "boisson a l'eau minerale ou de source, aromatisee, sans sucres ajoutes, sans edulcorants"
+    ]
+  },
+  {
+    "code": "18029",
+    "en": "Non-alcoholic beverage (average)",
+    "fr": "Boisson rafraîchissante sans alcool (aliment moyen)",
+    "ru": "Безалкогольный прохладительный напиток (усреднённый продукт)",
+    "aliases": [
+      "boisson rafraichissante sans alcool (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18030",
+    "en": "Bottled water, flavoured, no added sugars and with sweetener(s)",
+    "fr": "Boisson à l'eau minérale ou de source, aromatisée, sans sucres ajoutés, avec édulcorants",
+    "ru": "Напиток на минеральной или родниковой воде, ароматизированный, без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "boisson a l'eau minerale ou de source, aromatisee, sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18033",
+    "en": "Carbonated beverage or fruit soft drink, fruit content < 10% , with sugar(s) and with sweetener(s)",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits < 10%), sucrée, avec édulcorants",
+    "ru": "Газированный фруктовый напиток (менее 10 % фруктов), с сахаром, с подсластителями",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits < 10%), sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18034",
+    "en": "Carbonated beverage or fruit soft drink, fruit content >= 10% and < 50%, with sugar(s) and with sweetener(s)",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sucrée, avec édulcorants",
+    "ru": "Газированный фруктовый напиток (от 10 % до менее 50 % фруктов), с сахаром, с подсластителями",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sucree, avec edulcorants"
     ]
   },
   {
@@ -9394,6 +9511,96 @@
     ]
   },
   {
+    "code": "18048",
+    "en": "Carbonated beverage or fruit soft drink (fruit juice content unknown), with sugar(s) (average)",
+    "fr": "Boisson gazeuse aux fruits (teneur en jus non spécifiée), sucrée (aliment moyen)",
+    "ru": "Газированный фруктовый напиток (доля сока не указана), с сахаром (усреднённый продукт)",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en jus non specifiee), sucree (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18049",
+    "en": "Carbonated beverage or fruit soft drink, fruit content < 10% , with sugar(s)",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits < 10%), sucrée",
+    "ru": "Газированный фруктовый напиток (менее 10 % фруктов), с сахаром",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits < 10%), sucree"
+    ]
+  },
+  {
+    "code": "18050",
+    "en": "Carbonated beverage or fruit soft drink, fruit content <10%, reduced sugar",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits < 10%), à teneur réduite en sucres",
+    "ru": "Газированный фруктовый напиток (менее 10 % фруктов), с пониженным содержанием сахаров",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits < 10%), a teneur reduite en sucres"
+    ]
+  },
+  {
+    "code": "18051",
+    "en": "Carbonated beverage or fruit soft drink, fruit content  >= 10% and < 50%, no added sugars and with sweetener(s)",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sans sucres ajoutés, avec édulcorants",
+    "ru": "Газированный фруктовый напиток (от 10 % до менее 50 % фруктов), без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18057",
+    "en": "Preparation for beverage diluted in water (eg. mint, strawberry etc.), no added sugars, with sweetener(s), type syrup 0%",
+    "fr": "Boisson préparée à partir de boisson concentrée à diluer type menthe, fraise, etc, sans sucres ajoutés, avec édulcorants, type \"sirop 0%\", diluée dans l'eau",
+    "ru": "Напиток из концентрата типа сиропа «0 %» (мятного, клубничного и др.), без добавленных сахаров, с подсластителями, разведённый водой",
+    "aliases": [
+      "boisson preparee a partir de boisson concentree a diluer type menthe, fraise, etc, sans sucres ajoutes, avec edulcorants, type \"sirop 0%\", diluee dans l'eau"
+    ]
+  },
+  {
+    "code": "18058",
+    "en": "Syrup (eg. Mint, strawberry etc.), with sugar(s), diluted in water",
+    "fr": "Boisson préparée à partir de sirop à diluer type menthe, fraise, etc, sucré, dilué dans l'eau",
+    "ru": "Напиток из сиропа с сахаром (мятного, клубничного и др.), разведённый водой",
+    "aliases": [
+      "boisson preparee a partir de sirop a diluer type menthe, fraise, etc, sucre, dilue dans l'eau"
+    ]
+  },
+  {
+    "code": "18059",
+    "en": "Concentrate beverage (to be diluted), no added sugars and with sweeteners, \"syrup 0%\" type",
+    "fr": "Boisson concentrée à diluer, sans sucres ajoutés, avec édulcorants, type \"sirop 0%\"",
+    "ru": "Концентрат напитка для разведения типа сиропа «0 %», без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "boisson concentree a diluer, sans sucres ajoutes, avec edulcorants, type \"sirop 0%\""
+    ]
+  },
+  {
+    "code": "18062",
+    "en": "Still soft drink with tea extract, sugar and sweetener contents unknown (average)",
+    "fr": "Boisson au thé, aromatisée, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Чайный напиток, ароматизированный, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "boisson au the, aromatisee, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18064",
+    "en": "Still soft drink with tea extract, flavoured, reduced sugar",
+    "fr": "Boisson au thé, aromatisée, à teneur réduite en sucres",
+    "ru": "Чайный напиток, ароматизированный, с пониженным содержанием сахаров",
+    "aliases": [
+      "boisson au the, aromatisee, a teneur reduite en sucres"
+    ]
+  },
+  {
+    "code": "18065",
+    "en": "Still soft drink with tea extract, flavoured, no added sugars and with sweetener(s)",
+    "fr": "Boisson au thé, aromatisée, sans sucres ajoutés, avec édulcorants",
+    "ru": "Чайный напиток, ароматизированный, без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "boisson au the, aromatisee, sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
     "code": "18066",
     "en": "Water, municipal",
     "fr": "Eau du robinet",
@@ -9403,12 +9610,390 @@
     ]
   },
   {
+    "code": "18075",
+    "en": "Still soft drink with tea extract, flavoured, with sugar(s)",
+    "fr": "Boisson au thé, aromatisée, sucrée",
+    "ru": "Чайный напиток, ароматизированный, с сахаром",
+    "aliases": [
+      "boisson au the, aromatisee, sucree"
+    ]
+  },
+  {
+    "code": "18078",
+    "en": "Carbonated beverage or soft drink, without fruit, with sugar(s) and with sweetener(s)",
+    "fr": "Boisson gazeuse aromatisée, sans fruit, sucrée, avec édulcorants",
+    "ru": "Газированный ароматизированный напиток, без фруктов, с сахаром, с подсластителями",
+    "aliases": [
+      "boisson gazeuse aromatisee, sans fruit, sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18107",
+    "en": "Almond drink, plain, no added sugars, not fortified, prepacked",
+    "fr": "Boisson à l'amande, nature, sans sucres ajoutés, non enrichie, préemballée",
+    "ru": "Миндальный напиток, без вкусовых добавок, без добавленных сахаров, необогащённый, фасованный",
+    "aliases": [
+      "boisson a l'amande, nature, sans sucres ajoutes, non enrichie, preemballee"
+    ]
+  },
+  {
+    "code": "18110",
+    "en": "Almond drink, with sugar(s), fortified with calcium, prepacked",
+    "fr": "Boisson à l'amande, sucrée, enrichie en calcium, préemballée",
+    "ru": "Миндальный напиток, с сахаром, обогащённый кальцием, фасованный",
+    "aliases": [
+      "boisson a l'amande, sucree, enrichie en calcium, preemballee"
+    ]
+  },
+  {
+    "code": "18111",
+    "en": "Almond drink, prepacked (average)",
+    "fr": "Boisson à l'amande, préemballée (aliment moyen)",
+    "ru": "Миндальный напиток, фасованный (усреднённый продукт)",
+    "aliases": [
+      "boisson a l'amande, preemballee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18112",
+    "en": "Plant-based drink, prepacked (average)",
+    "fr": "Boisson végétale, préemballée (aliment moyen)",
+    "ru": "Растительный напиток, фасованный (усреднённый продукт)",
+    "aliases": [
+      "boisson vegetale, preemballee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18113",
+    "en": "Soy drink, prepacked (average)",
+    "fr": "Boisson au soja, préemballée (aliment moyen)",
+    "ru": "Соевый напиток, фасованный (усреднённый продукт)",
+    "aliases": [
+      "boisson au soja, preemballee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18294",
+    "en": "Still soft drink, fruit content <10%,  with sugar(s), refrigerated fortified with vitamin(s)",
+    "fr": "Boisson plate aux fruits  (teneur en fruits < 10%), sucrée, rayon frais, enrichie en vitamine(s)",
+    "ru": "Негазированный фруктовый напиток (менее 10 % фруктов), с сахаром, из холодильной витрины, обогащённый витаминами",
+    "aliases": [
+      "boisson plate aux fruits  (teneur en fruits < 10%), sucree, rayon frais, enrichie en vitamine(s)"
+    ]
+  },
+  {
+    "code": "18295",
+    "en": "Still soft drink, fruit content >= 10% and < 50%,  with sugar(s), fortified with vitamin(s)",
+    "fr": "Boisson plate aux fruits  (teneur en fruits >= 10% et < 50%), sucrée, enrichie en vitamine(s)",
+    "ru": "Негазированный фруктовый напиток (от 10 % до менее 50 % фруктов), с сахаром, обогащённый витаминами",
+    "aliases": [
+      "boisson plate aux fruits  (teneur en fruits >= 10% et < 50%), sucree, enrichie en vitamine(s)"
+    ]
+  },
+  {
+    "code": "18296",
+    "en": "Still soft drink, with fruit puree, smoothie type, fruit content  >= 50%, fortified with vitamin(s)",
+    "fr": "Boisson aux fruits avec de la purée de fruits type smoothie (teneur en fruits >=50%), enrichie en vitamine(s)",
+    "ru": "Фруктовый напиток с фруктовым пюре типа смузи (не менее 50 % фруктов), обогащённый витаминами",
+    "aliases": [
+      "boisson aux fruits avec de la puree de fruits type smoothie (teneur en fruits >=50%), enrichie en vitamine(s)"
+    ]
+  },
+  {
+    "code": "18297",
+    "en": "Still soft drink, fruit content >= 50%, room temperature, fortified with vitamin(s)",
+    "fr": "Boisson plate aux fruits (teneur en fruits >= 50%), rayon ambiant, enrichie en vitamine(s)",
+    "ru": "Негазированный фруктовый напиток (не менее 50 % фруктов), из отдела продуктов комнатного хранения, обогащённый витаминами",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits >= 50%), rayon ambiant, enrichie en vitamine(s)"
+    ]
+  },
+  {
+    "code": "18298",
+    "en": "Still soft drink, fruit content >= 50%,  room temperature",
+    "fr": "Boisson plate aux fruits (teneur en fruits >= 50%), rayon ambiant",
+    "ru": "Негазированный фруктовый напиток (не менее 50 % фруктов), из отдела продуктов комнатного хранения",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits >= 50%), rayon ambiant"
+    ]
+  },
+  {
+    "code": "18300",
+    "en": "Still soft drink,  with fruit puree, smoothie type, fruit content >= 50%, no added sugars, refrigerated",
+    "fr": "Boisson aux fruits avec de la purée de fruits type smoothie (teneur en fruits >= 50%), sans sucres ajoutés, rayon frais",
+    "ru": "Фруктовый напиток с фруктовым пюре типа смузи (не менее 50 % фруктов), без добавленных сахаров, из холодильной витрины",
+    "aliases": [
+      "boisson aux fruits avec de la puree de fruits type smoothie (teneur en fruits >= 50%), sans sucres ajoutes, rayon frais"
+    ]
+  },
+  {
+    "code": "18304",
+    "en": "Still soft drink, fruit content >= 10% and < 50%, reduced sugar",
+    "fr": "Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), à teneur réduite en sucres",
+    "ru": "Негазированный фруктовый напиток (от 10 % до менее 50 % фруктов), с пониженным содержанием сахаров",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits >= 10% et < 50%), a teneur reduite en sucres"
+    ]
+  },
+  {
+    "code": "18305",
+    "en": "Still soft drink, fruit content >= 10% and < 50%, no added sugars",
+    "fr": "Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sans sucres ajoutés",
+    "ru": "Негазированный фруктовый напиток (от 10 % до менее 50 % фруктов), без добавленных сахаров",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sans sucres ajoutes"
+    ]
+  },
+  {
+    "code": "18306",
+    "en": "Aloe vera beverage, with sugar(s)",
+    "fr": "Boisson à l'aloe vera, sucrée",
+    "ru": "Напиток с алоэ вера, с сахаром",
+    "aliases": [
+      "boisson a l'aloe vera, sucree"
+    ]
+  },
+  {
+    "code": "18309",
+    "en": "Still soft drink, fruit content unknown, with sugar(s)",
+    "fr": "Boisson plate aux fruits (teneur en fruits non spécifiée), sucrée",
+    "ru": "Негазированный фруктовый напиток (доля фруктов не указана), с сахаром",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits non specifiee), sucree"
+    ]
+  },
+  {
+    "code": "18315",
+    "en": "Fruit and vegetable beverage",
+    "fr": "Boisson plate au(x) fruits et au(x) légume(s)",
+    "ru": "Негазированный фруктово-овощной напиток",
+    "aliases": [
+      "boisson plate au(x) fruits et au(x) legume(s)"
+    ]
+  },
+  {
+    "code": "18324",
+    "en": "Energy drink, sugar and artifical sweetener contents unknown (average)",
+    "fr": "Boisson énergisante, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Энергетический напиток, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "boisson energisante, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18325",
+    "en": "Still soft drink, fruit content unknown, sugar and sweetener contents unknown (average)",
+    "fr": "Boisson plate aux fruits (teneur en fruits non spécifiée), sans précision sur la teneur en sucres et édulcorants ni sur l'enrichissement (aliment moyen)",
+    "ru": "Негазированный фруктовый напиток (доля фруктов не указана), содержание сахаров и подсластителей и сведения об обогащении не указаны (усреднённый продукт)",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits non specifiee), sans precision sur la teneur en sucres et edulcorants ni sur l'enrichissement (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18326",
+    "en": "Bottled water, flavoured, sugar and sweetener contents unknown (average)",
+    "fr": "Boisson à l'eau minérale ou de source, aromatisée, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Напиток на минеральной или родниковой воде, ароматизированный, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "boisson a l'eau minerale ou de source, aromatisee, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18328",
+    "en": "Syrup (eg. Mint, strawberry etc.), sugar content unknown, diluted in water (average)",
+    "fr": "Boisson préparée à partir de sirop ou de boisson concentrée à diluer type menthe, fraise, etc, diluée dans l'eau, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Напиток из сиропа или концентрата (мятного, клубничного и др.), разведённый водой, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "boisson preparee a partir de sirop ou de boisson concentree a diluer type menthe, fraise, etc, diluee dans l'eau, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18329",
+    "en": "Carbonated beverage or soft drink, without fruit, sugar and  sweetener contents unknown (average)",
+    "fr": "Boisson gazeuse aromatisée, sans fruit, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Газированный ароматизированный напиток, без фруктов, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "boisson gazeuse aromatisee, sans fruit, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18339",
+    "en": "Still soft drink, fruit content >= 10% and < 50%, with sugar(s)",
+    "fr": "Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucrée",
+    "ru": "Негазированный фруктовый напиток (от 10 % до менее 50 % фруктов), с сахаром",
+    "aliases": [
+      "boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucree"
+    ]
+  },
+  {
+    "code": "18340",
+    "en": "Carbonated beverage or fruit soft drink, fruit content < 10% , no added sugars and with sweetener(s)",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits < 10%), sans sucres ajoutés, avec édulcorants",
+    "ru": "Газированный фруктовый напиток (менее 10 % фруктов), без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits < 10%), sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18341",
+    "en": "Carbonated beverage, apple content >=  50% and <99%, no added sugars",
+    "fr": "Boisson gazeuse à la pomme (teneur en fruits >= 50%), sans sucres ajoutés",
+    "ru": "Газированный яблочный напиток (не менее 50 % фруктов), без добавленных сахаров",
+    "aliases": [
+      "boisson gazeuse a la pomme (teneur en fruits >= 50%), sans sucres ajoutes"
+    ]
+  },
+  {
+    "code": "18343",
+    "en": "Still beverage with fruit juice and milk",
+    "fr": "Boisson au(x) fruit(s) et au lait",
+    "ru": "Фруктово-молочный напиток",
+    "aliases": [
+      "boisson au(x) fruit(s) et au lait"
+    ]
+  },
+  {
+    "code": "18345",
+    "en": "Carbonated beverage or fruit soft drink, fruit content < 10% , no added sugars and no sweetener(s)",
+    "fr": "Boisson gazeuse aux fruits (teneur en fruits < 10%), sans sucres ajoutés, sans édulcorants",
+    "ru": "Газированный фруктовый напиток (менее 10 % фруктов), без добавленных сахаров, без подсластителей",
+    "aliases": [
+      "boisson gazeuse aux fruits (teneur en fruits < 10%), sans sucres ajoutes, sans edulcorants"
+    ]
+  },
+  {
+    "code": "18347",
+    "en": "Birch sap beverage",
+    "fr": "Boisson à la sève de bouleau",
+    "ru": "Напиток на берёзовом соке",
+    "aliases": [
+      "boisson a la seve de bouleau"
+    ]
+  },
+  {
+    "code": "18348",
+    "en": "Sports drink, with sugar(s)",
+    "fr": "Boisson pour le sport, sucrée",
+    "ru": "Спортивный напиток, с сахаром",
+    "aliases": [
+      "boisson pour le sport, sucree"
+    ]
+  },
+  {
+    "code": "18349",
+    "en": "Sports drink with added sugars, with sugar(s)",
+    "fr": "Boisson pour le sport, sucrée, avec édulcorants",
+    "ru": "Спортивный напиток, с сахаром, с подсластителями",
+    "aliases": [
+      "boisson pour le sport, sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18352",
+    "en": "Energy drink, with sugar(s)",
+    "fr": "Boisson énergisante, sucrée",
+    "ru": "Энергетический напиток, с сахаром",
+    "aliases": [
+      "boisson energisante, sucree"
+    ]
+  },
+  {
+    "code": "18353",
+    "en": "Energy drink, no added sugar(s) and with sweetener(s), fortified with vitamins",
+    "fr": "Boisson énergisante, sans sucres ajoutés, avec édulcorants, enrichie en vitamines",
+    "ru": "Энергетический напиток, без добавленных сахаров, с подсластителями, обогащённый витаминами",
+    "aliases": [
+      "boisson energisante, sans sucres ajoutes, avec edulcorants, enrichie en vitamines"
+    ]
+  },
+  {
+    "code": "18354",
+    "en": "Energy drink, with sugar(s) and with sweetener(s)",
+    "fr": "Boisson énergisante, sucrée, avec édulcorants",
+    "ru": "Энергетический напиток, с сахаром, с подсластителями",
+    "aliases": [
+      "boisson energisante, sucree, avec edulcorants"
+    ]
+  },
+  {
     "code": "18430",
     "en": "Spring water, bottled",
     "fr": "Eau de source gazeuse ou plate",
     "ru": "Вода родниковая, газированная или негазированная",
     "aliases": [
       "eau de source gazeuse ou plate"
+    ]
+  },
+  {
+    "code": "18899",
+    "en": "Oat drink, plain, no added sugar, not fortified, prepacked",
+    "fr": "Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée",
+    "ru": "Овсяный напиток, без вкусовых добавок, без добавленных сахаров, необогащённый, фасованный",
+    "aliases": [
+      "boisson a l'avoine, nature, sans sucres ajoutes, non enrichie, preemballee"
+    ]
+  },
+  {
+    "code": "18900",
+    "en": "Soy drink, plain, not fortified, prepacked",
+    "fr": "Boisson au soja, nature, non enrichie, préemballée",
+    "ru": "Соевый напиток, без вкусовых добавок, необогащённый, фасованный",
+    "aliases": [
+      "boisson au soja, nature, non enrichie, preemballee"
+    ]
+  },
+  {
+    "code": "18901",
+    "en": "Soy drink, plain, fortified with calcium, prepacked",
+    "fr": "Boisson au soja, nature, enrichie en calcium, préemballée",
+    "ru": "Соевый напиток, без вкусовых добавок, обогащённый кальцием, фасованный",
+    "aliases": [
+      "boisson au soja, nature, enrichie en calcium, preemballee"
+    ]
+  },
+  {
+    "code": "18902",
+    "en": "Soy drink, flavoured, with sugar(s), not fortified, prepacked",
+    "fr": "Boisson au soja, aromatisée, sucrée, non enrichie, préemballée",
+    "ru": "Соевый напиток, ароматизированный, с сахаром, необогащённый, фасованный",
+    "aliases": [
+      "boisson au soja, aromatisee, sucree, non enrichie, preemballee"
+    ]
+  },
+  {
+    "code": "18903",
+    "en": "Soy drink, flavoured, with sugar(s), fortified in calcium, prepacked",
+    "fr": "Boisson au soja, aromatisée, sucrée, enrichie en calcium, préemballée",
+    "ru": "Соевый напиток, ароматизированный, с сахаром, обогащённый кальцием, фасованный",
+    "aliases": [
+      "boisson au soja, aromatisee, sucree, enrichie en calcium, preemballee"
+    ]
+  },
+  {
+    "code": "18904",
+    "en": "Rice drink, plain, prepacked",
+    "fr": "Boisson au riz, nature, préemballée",
+    "ru": "Рисовый напиток, без вкусовых добавок, фасованный",
+    "aliases": [
+      "boisson au riz, nature, preemballee"
+    ]
+  },
+  {
+    "code": "18906",
+    "en": "Chestnut drink, plain, prepacked",
+    "fr": "Boisson à la châtaigne, nature, préemballée",
+    "ru": "Каштановый напиток, без вкусовых добавок, фасованный",
+    "aliases": [
+      "boisson a la chataigne, nature, preemballee"
+    ]
+  },
+  {
+    "code": "18907",
+    "en": "Coconut drink, plain, prepacked",
+    "fr": "Boisson à la noix de coco, nature, préemballée",
+    "ru": "Кокосовый напиток, без вкусовых добавок, фасованный",
+    "aliases": [
+      "boisson a la noix de coco, nature, preemballee"
     ]
   },
   {
@@ -9617,6 +10202,69 @@
     "ru": "Молоко коровье частично обезжиренное или чуть меньшей жирности, ультрапастеризованное, с пониженным содержанием лактозы",
     "aliases": [
       "lait demi-ecreme (ou a teneur en matiere grasse legerement inferieure), uht,  a teneur reduite en lactose"
+    ]
+  },
+  {
+    "code": "19114",
+    "en": "Vanilla flavoured milk, with sugar(s), partially skimmed, fortified with vitamin D",
+    "fr": "Boisson lactée aromatisée à la vanille, sucrée, au lait partiellement écrémé, enrichie en vitamine D",
+    "ru": "Молочный напиток со вкусом ванили, с сахаром, на частично обезжиренном молоке, обогащённый витамином D",
+    "aliases": [
+      "boisson lactee aromatisee a la vanille, sucree, au lait partiellement ecreme, enrichie en vitamine d"
+    ]
+  },
+  {
+    "code": "19116",
+    "en": "Coffee flavoured milk beverage, with sugar(s), partially skimmed fortified with vitamin(s) and/or mineral(s)",
+    "fr": "Boisson lactée aromatisée au café, sucrée, au lait partiellement écrémé, enrichie en vitamine(s) et/ou minéraux",
+    "ru": "Молочный напиток со вкусом кофе, с сахаром, на частично обезжиренном молоке, обогащённый витаминами и/или минеральными веществами",
+    "aliases": [
+      "boisson lactee aromatisee au cafe, sucree, au lait partiellement ecreme, enrichie en vitamine(s) et/ou mineraux"
+    ]
+  },
+  {
+    "code": "19117",
+    "en": "Coffee flavoured milk beverage, with sugar(s), partially skimmed, not fortified",
+    "fr": "Boisson lactée aromatisée au café, sucrée, au lait partiellement écrémé, non enrichie",
+    "ru": "Молочный напиток со вкусом кофе, с сахаром, на частично обезжиренном молоке, необогащённый",
+    "aliases": [
+      "boisson lactee aromatisee au cafe, sucree, au lait partiellement ecreme, non enrichie"
+    ]
+  },
+  {
+    "code": "19118",
+    "en": "Chocolate flavoured milk beverage, with sugar(s), partially skimmed, not fortified",
+    "fr": "Boisson lactée aromatisée au chocolat, sucrée, au lait partiellement écrémé, non enrichie",
+    "ru": "Молочный напиток со вкусом шоколада, с сахаром, на частично обезжиренном молоке, необогащённый",
+    "aliases": [
+      "boisson lactee aromatisee au chocolat, sucree, au lait partiellement ecreme, non enrichie"
+    ]
+  },
+  {
+    "code": "19119",
+    "en": "Chocolate flavoured milk beverage, with sugar(s), partially skimmed, fortified with vitamin(s) and/or mineral(s)",
+    "fr": "Boisson lactée aromatisée au chocolat, sucrée, au lait partiellement écrémé, enrichie en vitamine(s) et/ou minéraux",
+    "ru": "Молочный напиток со вкусом шоколада, с сахаром, на частично обезжиренном молоке, обогащённый витаминами и/или минеральными веществами",
+    "aliases": [
+      "boisson lactee aromatisee au chocolat, sucree, au lait partiellement ecreme, enrichie en vitamine(s) et/ou mineraux"
+    ]
+  },
+  {
+    "code": "19120",
+    "en": "Flavoured milk beverage, with sugar(s), partially skimmed, fortified with vitamins and/ormineral(s) (average)",
+    "fr": "Boisson lactée aromatisée (sans précision sur l'arôme), sucrée, au lait partiellement écrémé, enrichie et/ou restaurée en vitamine(s) et/ou minéraux (aliment moyen)",
+    "ru": "Ароматизированный молочный напиток (вкус не указан), с сахаром, на частично обезжиренном молоке, с повышенным и/или восстановленным содержанием витаминов и/или минеральных веществ (усреднённый продукт)",
+    "aliases": [
+      "boisson lactee aromatisee (sans precision sur l'arome), sucree, au lait partiellement ecreme, enrichie et/ou restauree en vitamine(s) et/ou mineraux (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19127",
+    "en": "Strawberry flavoured milk, with sugar(s), partially skimmed, fortified with vitamin D",
+    "fr": "Boisson lactée aromatisée à la fraise, sucrée, au lait partiellement écrémé, enrichie en vitamine D",
+    "ru": "Молочный напиток со вкусом клубники, с сахаром, на частично обезжиренном молоке, обогащённый витамином D",
+    "aliases": [
+      "boisson lactee aromatisee a la fraise, sucree, au lait partiellement ecreme, enrichie en vitamine d"
     ]
   },
   {
@@ -17588,6 +18236,15 @@
     "aliases": [
       "porc, roti filet avec chainette, cru",
       "сырой"
+    ]
+  },
+  {
+    "code": "29209",
+    "en": "Soy drink with concentrated fruit juice, prepacked",
+    "fr": "Boisson au soja et jus de fruits concentrés, préemballée",
+    "ru": "Напиток из сои и концентрированных фруктовых соков, фасованный",
+    "aliases": [
+      "boisson au soja et jus de fruits concentres, preemballee"
     ]
   },
   {
