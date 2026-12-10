@@ -2960,6 +2960,24 @@
     ]
   },
   {
+    "code": "7355",
+    "en": "Puffed rice textured bread, with chocolate covering",
+    "fr": "Galette de riz soufflé, nappée de chocolat",
+    "ru": "Хлебец из воздушного риса с шоколадным покрытием",
+    "aliases": [
+      "galette de riz souffle, nappee de chocolat"
+    ]
+  },
+  {
+    "code": "7356",
+    "en": "Puffed corn/maize textured bread, with chocolate covering",
+    "fr": "Galette de maïs soufflé, nappée de chocolat",
+    "ru": "Хлебец из воздушной кукурузы с шоколадным покрытием",
+    "aliases": [
+      "galette de mais souffle, nappee de chocolat"
+    ]
+  },
+  {
     "code": "7357",
     "en": "Puffed cereals textured bread, with seeds",
     "fr": "Galette de céréale(s) soufflée(s), aux graines",
@@ -3038,6 +3056,24 @@
     "ru": "Хлебец хрустящий экструзионный, классический",
     "aliases": [
       "tartine craquante extrudee, classique"
+    ]
+  },
+  {
+    "code": "7412",
+    "en": "Crispbread, extruded and grilled, chocolate filling",
+    "fr": "Tartine craquante, extrudée et grillée, fourrée au chocolat",
+    "ru": "Хрустящий хлебец, экструдированный и поджаренный, с шоколадной начинкой",
+    "aliases": [
+      "tartine craquante, extrudee et grillee, fourree au chocolat"
+    ]
+  },
+  {
+    "code": "7413",
+    "en": "Crispbread, extruded and grilled, fruit filling",
+    "fr": "Tartine craquante, extrudée et grillée, fourrée aux fruits",
+    "ru": "Хрустящий хлебец, экструдированный и поджаренный, с фруктовой начинкой",
+    "aliases": [
+      "tartine craquante, extrudee et grillee, fourree aux fruits"
     ]
   },
   {
@@ -18850,6 +18886,15 @@
     ]
   },
   {
+    "code": "23027",
+    "en": "Macaroon, biscuit, dry",
+    "fr": "Macaron sec",
+    "ru": "Сухое миндальное печенье макарон",
+    "aliases": [
+      "macaron sec"
+    ]
+  },
+  {
     "code": "23399",
     "en": "Short crust pastry, prepacked, cooked (average)",
     "fr": "Pâte brisée, préemballée, cuite (aliment moyen)",
@@ -19084,6 +19129,681 @@
     "ru": "Блини (небольшие толстые блинчики)",
     "aliases": [
       "blinis"
+    ]
+  },
+  {
+    "code": "24000",
+    "en": "Biscuit (cookie)",
+    "fr": "Biscuit sec, sans précision",
+    "ru": "Сухое печенье без уточнения вида",
+    "aliases": [
+      "biscuit sec, sans precision"
+    ]
+  },
+  {
+    "code": "24001",
+    "en": "Biscuit (cookie), plain",
+    "fr": "Biscuit sec nature",
+    "ru": "Сухое печенье без добавок",
+    "aliases": [
+      "biscuit sec nature"
+    ]
+  },
+  {
+    "code": "24002",
+    "en": "Biscuit (cookie), vitamin content guaranteed",
+    "fr": "Biscuit sec à teneur garantie en vitamines",
+    "ru": "Сухое печенье с гарантированным содержанием витаминов",
+    "aliases": [
+      "biscuit sec a teneur garantie en vitamines"
+    ]
+  },
+  {
+    "code": "24003",
+    "en": "Biscuit (cookie), vitamin and mineral content guaranteed",
+    "fr": "Biscuit sec à teneur garantie en vitamines et minéraux",
+    "ru": "Сухое печенье с гарантированным содержанием витаминов и минеральных веществ",
+    "aliases": [
+      "biscuit sec a teneur garantie en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "24004",
+    "en": "Biscuit (cookie) with fruits, low salt",
+    "fr": "Biscuit sec aux fruits, hyposodé ou à teneur réduite en sel",
+    "ru": "Сухое фруктовое печенье с низким содержанием натрия или пониженным содержанием соли",
+    "aliases": [
+      "biscuit sec aux fruits, hyposode ou a teneur reduite en sel"
+    ]
+  },
+  {
+    "code": "24006",
+    "en": "Soja biscuit, fortified with vitamins and minerals",
+    "fr": "Biscuit sec au soja, enrichi en vitamines et minéraux",
+    "ru": "Сухое печенье с соей, обогащённое витаминами и минеральными веществами",
+    "aliases": [
+      "biscuit sec au soja, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "24008",
+    "en": "Biscuit (cookie) filled with fruits, reduced fat",
+    "fr": "Biscuit sec fourré aux fruits, allégé en matière grasse",
+    "ru": "Сухое печенье с фруктовой начинкой, с пониженным содержанием жира",
+    "aliases": [
+      "biscuit sec fourre aux fruits, allege en matiere grasse"
+    ]
+  },
+  {
+    "code": "24009",
+    "en": "Speculoos biscuit",
+    "fr": "Spéculoos",
+    "ru": "Пряное печенье спекулос",
+    "aliases": [
+      "speculoos"
+    ]
+  },
+  {
+    "code": "24010",
+    "en": "Biscuit (cookie), with vegetal fat",
+    "fr": "Biscuit sec, avec matière grasse végétale",
+    "ru": "Сухое печенье с растительным жиром",
+    "aliases": [
+      "biscuit sec, avec matiere grasse vegetale"
+    ]
+  },
+  {
+    "code": "24011",
+    "en": "Biscuit (cookie), assortment",
+    "fr": "Biscuit sec, assortiment",
+    "ru": "Сухое печенье, ассорти",
+    "aliases": [
+      "biscuit sec, assortiment"
+    ]
+  },
+  {
+    "code": "24012",
+    "en": "Biscuit (cookie), with chocolate, no added sugars and with sweetener(s), fortified with vitamins",
+    "fr": "Biscuit sec au chocolat, sans sucres ajoutés, avec édulcorants, enrichi en vitamines",
+    "ru": "Сухое шоколадное печенье без добавленных сахаров, с подсластителями, обогащённое витаминами",
+    "aliases": [
+      "biscuit sec au chocolat, sans sucres ajoutes, avec edulcorants, enrichi en vitamines"
+    ]
+  },
+  {
+    "code": "24013",
+    "en": "Biscuit (cookie), no added sugars and with sweetener(s)",
+    "fr": "Biscuit sec, sans sucres ajoutés, avec édulcorant",
+    "ru": "Сухое печенье без добавленных сахаров, с подсластителем",
+    "aliases": [
+      "biscuit sec, sans sucres ajoutes, avec edulcorant"
+    ]
+  },
+  {
+    "code": "24014",
+    "en": "Biscuit (cookie), with a chocolate bar covering, milk filling",
+    "fr": "Biscuit sec avec tablette de chocolat et fourrage au lait",
+    "ru": "Сухое печенье с шоколадной пластинкой и молочной начинкой",
+    "aliases": [
+      "biscuit sec avec tablette de chocolat et fourrage au lait"
+    ]
+  },
+  {
+    "code": "24015",
+    "en": "Butter biscuit (cookie)",
+    "fr": "Biscuit sec petit beurre",
+    "ru": "Сухое сливочное печенье пти-бёр",
+    "aliases": [
+      "biscuit sec petit beurre"
+    ]
+  },
+  {
+    "code": "24016",
+    "en": "Biscuit (cookie),  with a chocolate bar covering",
+    "fr": "Biscuit sec avec tablette de chocolat",
+    "ru": "Сухое печенье с шоколадной пластинкой",
+    "aliases": [
+      "biscuit sec avec tablette de chocolat"
+    ]
+  },
+  {
+    "code": "24017",
+    "en": "Butter biscuit (cookie), with chocolate (chocolate chips or covering)",
+    "fr": "Biscuit sec petit beurre au chocolat (tablette ou pépites)",
+    "ru": "Сухое печенье пти-бёр с шоколадом (пластинка или кусочки)",
+    "aliases": [
+      "biscuit sec petit beurre au chocolat (tablette ou pepites)"
+    ]
+  },
+  {
+    "code": "24018",
+    "en": "Butter biscuit (cookie), gluten free",
+    "fr": "Biscuit sec sans gluten, petit beurre",
+    "ru": "Сухое безглютеновое печенье пти-бёр",
+    "aliases": [
+      "biscuit sec sans gluten, petit beurre"
+    ]
+  },
+  {
+    "code": "24019",
+    "en": "Biscuit, with chocolate, gluten free",
+    "fr": "Biscuit sec sans gluten, au chocolat",
+    "ru": "Сухое безглютеновое печенье с шоколадом",
+    "aliases": [
+      "biscuit sec sans gluten, au chocolat"
+    ]
+  },
+  {
+    "code": "24020",
+    "en": "Biscuit (cookie) from whole grain cereals",
+    "fr": "Biscuit sec aux céréales complètes",
+    "ru": "Сухое печенье с цельными злаками",
+    "aliases": [
+      "biscuit sec aux cereales completes"
+    ]
+  },
+  {
+    "code": "24021",
+    "en": "Butter biscuit (cookie), whole wheat",
+    "fr": "Biscuit sec petit beurre au blé complet",
+    "ru": "Сухое печенье пти-бёр из цельнозерновой пшеницы",
+    "aliases": [
+      "biscuit sec petit beurre au ble complet"
+    ]
+  },
+  {
+    "code": "24028",
+    "en": "Biscuit (cookie), with sesame, not fortified",
+    "fr": "Biscuit sec au sésame, non enrichi",
+    "ru": "Сухое печенье с кунжутом, необогащённое",
+    "aliases": [
+      "biscuit sec au sesame, non enrichi"
+    ]
+  },
+  {
+    "code": "24029",
+    "en": "Biscuit (cookie), with sesame, fortifed with vitamins and minerals",
+    "fr": "Biscuit sec au sésame, enrichi en vitamines et minéraux",
+    "ru": "Сухое печенье с кунжутом, обогащённое витаминами и минеральными веществами",
+    "aliases": [
+      "biscuit sec au sesame, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "24031",
+    "en": "Biscuit (cookie), without chocolate, reduced fat",
+    "fr": "Biscuit sec sans chocolat, allégé en matière grasse",
+    "ru": "Сухое печенье без шоколада, с пониженным содержанием жира",
+    "aliases": [
+      "biscuit sec sans chocolat, allege en matiere grasse"
+    ]
+  },
+  {
+    "code": "24034",
+    "en": "Breakfast biscuit (cookie), without chocolate, not fortified",
+    "fr": "Biscuit sec pour petit déjeuner, sans chocolat, non enrichi",
+    "ru": "Сухое печенье для завтрака без шоколада, необогащённое",
+    "aliases": [
+      "biscuit sec pour petit dejeuner, sans chocolat, non enrichi"
+    ]
+  },
+  {
+    "code": "24035",
+    "en": "Breakfast biscuit (cookie), reduced sugar",
+    "fr": "Biscuit sec pour petit déjeuner, allégé en sucres",
+    "ru": "Сухое печенье для завтрака с пониженным содержанием сахаров",
+    "aliases": [
+      "biscuit sec pour petit dejeuner, allege en sucres"
+    ]
+  },
+  {
+    "code": "24036",
+    "en": "Biscuit (cookie), with chocolate, not fortified",
+    "fr": "Biscuit sec au chocolat, non enrichi",
+    "ru": "Сухое печенье с шоколадом, необогащённое",
+    "aliases": [
+      "biscuit sec au chocolat, non enrichi"
+    ]
+  },
+  {
+    "code": "24037",
+    "en": "Biscuit (cookie) filled with fruit paste or fruit puree",
+    "fr": "Biscuit sec fourré à la pâte ou purée de fruits (ex : figue)",
+    "ru": "Сухое печенье с начинкой из фруктовой пасты или пюре (например, инжирного)",
+    "aliases": [
+      "biscuit sec fourre a la pate ou puree de fruits (ex : figue)"
+    ]
+  },
+  {
+    "code": "24038",
+    "en": "Biscuit (cookie), with chocolate covering",
+    "fr": "Biscuit sec, sablé, nappé de chocolat",
+    "ru": "Сухое песочное печенье, покрытое шоколадом",
+    "aliases": [
+      "biscuit sec, sable, nappe de chocolat"
+    ]
+  },
+  {
+    "code": "24040",
+    "en": "Breakfast biscuit (cookie), with chocolate, not fortified",
+    "fr": "Biscuit sec pour petit déjeuner, au chocolat, non enrichi",
+    "ru": "Сухое печенье для завтрака с шоколадом, необогащённое",
+    "aliases": [
+      "biscuit sec pour petit dejeuner, au chocolat, non enrichi"
+    ]
+  },
+  {
+    "code": "24041",
+    "en": "Breakfast biscuit (cookie), fortified with vitamins and minerals",
+    "fr": "Biscuit sec pour petit déjeuner, tous parfums, enrichi en vitamines et minéraux",
+    "ru": "Сухое печенье для завтрака любого вкуса, обогащённое витаминами и минеральными веществами",
+    "aliases": [
+      "biscuit sec pour petit dejeuner, tous parfums, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "24042",
+    "en": "Biscuit (cookie) with cereals, fortified with vitamins and minerals",
+    "fr": "Biscuit sec au chocolat, enrichi en vitamines et minéraux",
+    "ru": "Сухое печенье с шоколадом, обогащённое витаминами и минеральными веществами",
+    "aliases": [
+      "biscuit sec au chocolat, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "24048",
+    "en": "Biscuit (cookie), shortbread, commercial, whith vegetal fat",
+    "fr": "Biscuit sec, sablé, galette ou palet, autre que pur beurre",
+    "ru": "Сухое песочное печенье, галета или кружок пале, частично или полностью на другом жире вместо сливочного масла",
+    "aliases": [
+      "biscuit sec, sable, galette ou palet, autre que pur beurre"
+    ]
+  },
+  {
+    "code": "24049",
+    "en": "Biscuit shortbread, with butter",
+    "fr": "Biscuit sec, sablé, galette ou palet, au beurre",
+    "ru": "Сухое песочное печенье, галета или кружок пале, на сливочном масле",
+    "aliases": [
+      "biscuit sec, sable, galette ou palet, au beurre"
+    ]
+  },
+  {
+    "code": "24050",
+    "en": "Biscuit shortbread, with butter and chocolate",
+    "fr": "Biscuit sec, sablé, galette ou palet, au beurre, au chocolat",
+    "ru": "Сухое песочное печенье, галета или кружок пале, на сливочном масле, с шоколадом",
+    "aliases": [
+      "biscuit sec, sable, galette ou palet, au beurre, au chocolat"
+    ]
+  },
+  {
+    "code": "24051",
+    "en": "Biscuit sponge cake, with chocolate covering, pre-packed",
+    "fr": "Biscuit (génoise), nappé de chocolat, type barquette",
+    "ru": "Бисквитное печенье в форме лодочки, покрытое шоколадом",
+    "aliases": [
+      "biscuit (genoise), nappe de chocolat, type barquette"
+    ]
+  },
+  {
+    "code": "24052",
+    "en": "Biscuit (small tart), with chocolate covering, prepacked",
+    "fr": "Biscuit sec (tartelette), nappé au chocolat, préemballé",
+    "ru": "Сухое печенье в форме тарталетки, покрытое шоколадом, фасованное",
+    "aliases": [
+      "biscuit sec (tartelette), nappe au chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "24054",
+    "en": "Biscuit shortbread, with fruits",
+    "fr": "Biscuit sec, sablé, galette ou palet, aux fruits",
+    "ru": "Сухое песочное печенье, галета или кружок пале, с фруктами",
+    "aliases": [
+      "biscuit sec, sable, galette ou palet, aux fruits"
+    ]
+  },
+  {
+    "code": "24056",
+    "en": "Florentine biscuit (chocolate biscuit or cookie with almonds)",
+    "fr": "Florentin (biscuit sec au chocolat et aux amandes)",
+    "ru": "Флорентин (сухое печенье с шоколадом и миндалём)",
+    "aliases": [
+      "florentin (biscuit sec au chocolat et aux amandes)"
+    ]
+  },
+  {
+    "code": "24057",
+    "en": "Biscuit shortbread, with fruit filling, \"lunette\" type",
+    "fr": "Biscuit sec, sablé, fourré aux fruits type lunette de Romans",
+    "ru": "Сухое песочное печенье с фруктовой начинкой типа «Романские очки»",
+    "aliases": [
+      "biscuit sec, sable, fourre aux fruits type lunette de romans"
+    ]
+  },
+  {
+    "code": "24061",
+    "en": "biscuit with meringue, filled (chocolate, hazelut, coconut…) with chocolate covering or chocolate base",
+    "fr": "Biscuit meringué fourré (chocolat, noisette, noix de coco…), nappé ou sur base de chocolat",
+    "ru": "Печенье из меренги с начинкой (шоколад, фундук, кокос и др.), с шоколадным покрытием или основанием",
+    "aliases": [
+      "biscuit meringue fourre (chocolat, noisette, noix de coco…), nappe ou sur base de chocolat"
+    ]
+  },
+  {
+    "code": "24070",
+    "en": "Biscuit (cookie) with coconut",
+    "fr": "Biscuit sec à la noix de coco",
+    "ru": "Сухое печенье с кокосом",
+    "aliases": [
+      "biscuit sec a la noix de coco"
+    ]
+  },
+  {
+    "code": "24071",
+    "en": "Shortbread pastry biscuit, from bakery",
+    "fr": "Sablé pâtissier, artisanal",
+    "ru": "Песочное кондитерское печенье, ремесленного изготовления",
+    "aliases": [
+      "sable patissier, artisanal"
+    ]
+  },
+  {
+    "code": "24224",
+    "en": "Chocolate biscuit (cookie),  with vanilla filling, round, black and white",
+    "fr": "Biscuit au chocolat fourré (\"sandwiché\") parfum vanille, rond, noir et blanc",
+    "ru": "Шоколадное печенье-сэндвич с начинкой со вкусом ванили, круглое, чёрно-белое",
+    "aliases": [
+      "biscuit au chocolat fourre (\"sandwiche\") parfum vanille, rond, noir et blanc"
+    ]
+  },
+  {
+    "code": "24225",
+    "en": "Biscuit (cookie), snack with dairy or vanilla filling",
+    "fr": "Goûter sec fourré (\"sandwiché\") parfum lait ou vanille",
+    "ru": "Сухое печенье-сэндвич с начинкой со вкусом молока или ванили",
+    "aliases": [
+      "gouter sec fourre (\"sandwiche\") parfum lait ou vanille"
+    ]
+  },
+  {
+    "code": "24230",
+    "en": "Biscuit (cookie), snack with chocolate filling, whole wheat\nwhole wheat",
+    "fr": "Goûter sec fourré (\"sandwiché\") parfum chocolat, au blé complet",
+    "ru": "Сухое печенье-сэндвич из цельнозерновой пшеницы с начинкой со вкусом шоколада",
+    "aliases": [
+      "gouter sec fourre (\"sandwiche\") parfum chocolat, au ble complet"
+    ]
+  },
+  {
+    "code": "24231",
+    "en": "Biscuit (cookie), snack with chocolate filling",
+    "fr": "Goûter sec fourré (\"sandwiché\") parfum chocolat",
+    "ru": "Сухое печенье-сэндвич с начинкой со вкусом шоколада",
+    "aliases": [
+      "gouter sec fourre (\"sandwiche\") parfum chocolat"
+    ]
+  },
+  {
+    "code": "24240",
+    "en": "Biscuit (cookie), snack with fruits filling",
+    "fr": "Goûter sec fourré (\"sandwiché\") parfum fruits",
+    "ru": "Сухое печенье-сэндвич с начинкой со вкусом фруктов",
+    "aliases": [
+      "gouter sec fourre (\"sandwiche\") parfum fruits"
+    ]
+  },
+  {
+    "code": "24300",
+    "en": "Wafer biscuit without filling",
+    "fr": "Gaufrette (éventail, cigarette…), sans fourrage",
+    "ru": "Тонкая вафля без начинки (веер, трубочка и др.)",
+    "aliases": [
+      "gaufrette (eventail, cigarette…), sans fourrage"
+    ]
+  },
+  {
+    "code": "24311",
+    "en": "Wafer biscuit, filled or coated with chocolate",
+    "fr": "Gaufrette fourrée et/ou enrobée de chocolat",
+    "ru": "Тонкая вафля с шоколадной начинкой и/или шоколадным покрытием",
+    "aliases": [
+      "gaufrette fourree et/ou enrobee de chocolat"
+    ]
+  },
+  {
+    "code": "24312",
+    "en": "Wafer biscuit, with nuts (hazelnut, almond, praliné, etc.) filling, with chocolate or not, prepacked",
+    "fr": "Gaufrette fourrée, aux fruits à coque (noisette, amande, praliné, etc.), avec ou sans chocolat",
+    "ru": "Тонкая вафля с ореховой начинкой (фундук, миндаль, пралине и др.), с шоколадом или без него",
+    "aliases": [
+      "gaufrette fourree, aux fruits a coque (noisette, amande, praline, etc.), avec ou sans chocolat"
+    ]
+  },
+  {
+    "code": "24313",
+    "en": "Wafer biscuit, with vanilla filling",
+    "fr": "Gaufrette, fourrée vanille",
+    "ru": "Тонкая вафля с ванильной начинкой",
+    "aliases": [
+      "gaufrette, fourree vanille"
+    ]
+  },
+  {
+    "code": "24320",
+    "en": "Wafer biscuit, with fruit filling",
+    "fr": "Gaufrette fourrée, aux fruits",
+    "ru": "Тонкая вафля с фруктовой начинкой",
+    "aliases": [
+      "gaufrette fourree, aux fruits"
+    ]
+  },
+  {
+    "code": "24370",
+    "en": "Wafer cookie or crepe dentelle, plain",
+    "fr": "Crêpe dentelle nature",
+    "ru": "Тонкий хрустящий блинчик без добавок",
+    "aliases": [
+      "crepe dentelle nature"
+    ]
+  },
+  {
+    "code": "24371",
+    "en": "Wafer cookie, crepe dentelle, with chocolate covering",
+    "fr": "Crêpe dentelle, nappée de chocolat",
+    "ru": "Тонкий хрустящий блинчик, покрытый шоколадом",
+    "aliases": [
+      "crepe dentelle, nappee de chocolat"
+    ]
+  },
+  {
+    "code": "24430",
+    "en": "Biscuit (cookie), sponge fingers or lady fingers",
+    "fr": "Biscuit sec aux oeufs à la cuillère (cuiller) ou boudoir",
+    "ru": "Сухое яичное бисквитное печенье, ложечное или будуар",
+    "aliases": [
+      "biscuit sec aux oeufs a la cuillere (cuiller) ou boudoir"
+    ]
+  },
+  {
+    "code": "24441",
+    "en": "Biscuit (cookie), cat tongue type",
+    "fr": "Biscuit sec, type langue de chat ou cigarette russe",
+    "ru": "Сухое печенье типа «Кошачий язычок» или «Русская трубочка»",
+    "aliases": [
+      "biscuit sec, type langue de chat ou cigarette russe"
+    ]
+  },
+  {
+    "code": "24520",
+    "en": "Meringue",
+    "fr": "Meringue",
+    "ru": "Меренга",
+    "aliases": [
+      "meringue"
+    ]
+  },
+  {
+    "code": "24614",
+    "en": "Biscuit (cookie), hard, with almonds (e.g. canistrelli)",
+    "fr": "Biscuit sec croquant aux amandes (ex. canistrelli)",
+    "ru": "Сухое хрустящее миндальное печенье (например, канистрелли)",
+    "aliases": [
+      "biscuit sec croquant aux amandes (ex. canistrelli)"
+    ]
+  },
+  {
+    "code": "24615",
+    "en": "Biscuit (cookie), thin, with almonds",
+    "fr": "Biscuit sec fin ou tuile, aux amandes",
+    "ru": "Тонкое сухое миндальное печенье или тюиль",
+    "aliases": [
+      "biscuit sec fin ou tuile, aux amandes"
+    ]
+  },
+  {
+    "code": "24616",
+    "en": "Biscuit (cookie), thin, lemon or orange lavour",
+    "fr": "Biscuit sec fin ou tuile, saveur citron ou orange",
+    "ru": "Тонкое сухое печенье или тюиль со вкусом лимона или апельсина",
+    "aliases": [
+      "biscuit sec fin ou tuile, saveur citron ou orange"
+    ]
+  },
+  {
+    "code": "24654",
+    "en": "Biscuit, oat, with chocolate covering",
+    "fr": "Biscuit sec ou galette à l'avoine, nappée de chocolat",
+    "ru": "Сухое овсяное печенье или овсяная галета, покрытая шоколадом",
+    "aliases": [
+      "biscuit sec ou galette a l'avoine, nappee de chocolat"
+    ]
+  },
+  {
+    "code": "24655",
+    "en": "Biscuit, oat, plain",
+    "fr": "Biscuit sec ou galette à l'avoine",
+    "ru": "Сухое овсяное печенье или овсяная галета",
+    "aliases": [
+      "biscuit sec ou galette a l'avoine"
+    ]
+  },
+  {
+    "code": "24656",
+    "en": "Biscuit, cookie, cranberries and white chocolate, prepacked",
+    "fr": "Cookie aux cranberries et au chocolat blanc, préemballé",
+    "ru": "Печенье с клюквой и белым шоколадом, фасованное",
+    "aliases": [
+      "cookie aux cranberries et au chocolat blanc, preemballe"
+    ]
+  },
+  {
+    "code": "24657",
+    "en": "Biscuit, stick, with chocolate covering",
+    "fr": "Biscuit sec, type batonnet, stick, vrille ou torsade, nappé de chocolat",
+    "ru": "Сухое печенье в форме палочки или спирали, покрытое шоколадом",
+    "aliases": [
+      "biscuit sec, type batonnet, stick, vrille ou torsade, nappe de chocolat"
+    ]
+  },
+  {
+    "code": "24658",
+    "en": "Biscuit puff pastry, with chocolate covering",
+    "fr": "Biscuit sec feuilleté, type palmier ou autres, nappé de chocolat",
+    "ru": "Сухое слоёное печенье типа ушек или другой формы, покрытое шоколадом",
+    "aliases": [
+      "biscuit sec feuillete, type palmier ou autres, nappe de chocolat"
+    ]
+  },
+  {
+    "code": "24659",
+    "en": "Biscuit puff pastry, prepacked",
+    "fr": "Biscuit sec feuilleté, type palmier ou autres, préemballé",
+    "ru": "Сухое слоёное печенье типа ушек или другой формы, фасованное",
+    "aliases": [
+      "biscuit sec feuillete, type palmier ou autres, preemballe"
+    ]
+  },
+  {
+    "code": "24660",
+    "en": "Biscuit (puff pastry), palmier, from bakery",
+    "fr": "Biscuit sec feuilleté, type palmier ou autres, artisanal",
+    "ru": "Сухое слоёное печенье типа ушек или другой формы, ремесленного изготовления",
+    "aliases": [
+      "biscuit sec feuillete, type palmier ou autres, artisanal"
+    ]
+  },
+  {
+    "code": "24676",
+    "en": "Biscuit (cookie), with chocolate and nuts, prepacked",
+    "fr": "Cookie au chocolat et aux fruits à coque (noisettes, amandes, noix de pécan…), préemballé",
+    "ru": "Печенье с шоколадом и орехами (фундук, миндаль, пекан и др.), фасованное",
+    "aliases": [
+      "cookie au chocolat et aux fruits a coque (noisettes, amandes, noix de pecan…), preemballe"
+    ]
+  },
+  {
+    "code": "24678",
+    "en": "Biscuit sponge cake with fruits covering, pre-packed",
+    "fr": "Biscuit (génoise), nappé aux fruits, type barquette",
+    "ru": "Бисквитное печенье в форме лодочки с фруктовым покрытием",
+    "aliases": [
+      "biscuit (genoise), nappe aux fruits, type barquette"
+    ]
+  },
+  {
+    "code": "24679",
+    "en": "Biscuit (small tart), with fruit covering, prepacked",
+    "fr": "Biscuit sec (tartelette), nappé aux fruits, préemballé",
+    "ru": "Сухое печенье в форме тарталетки с фруктовым покрытием, фасованное",
+    "aliases": [
+      "biscuit sec (tartelette), nappe aux fruits, preemballe"
+    ]
+  },
+  {
+    "code": "24680",
+    "en": "Soft cake, filled with orange paste and sugar icing coating",
+    "fr": "Biscuit moelleux fourré à l'orange et enrobé de sucre glace",
+    "ru": "Мягкое печенье с апельсиновой начинкой в сахарной пудре",
+    "aliases": [
+      "biscuit moelleux fourre a l'orange et enrobe de sucre glace"
+    ]
+  },
+  {
+    "code": "24684",
+    "en": "Biscuit (cookie), with chocolate, prepacked",
+    "fr": "Cookie au chocolat, préemballé",
+    "ru": "Шоколадное печенье, фасованное",
+    "aliases": [
+      "cookie au chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "24685",
+    "en": "Cone, wafer for ice cream",
+    "fr": "Cône ou cornet classique, pour glace",
+    "ru": "Классический рожок для мороженого",
+    "aliases": [
+      "cone ou cornet classique, pour glace"
+    ]
+  },
+  {
+    "code": "24686",
+    "en": "Biscuit sponge cake, filled with fruits and with chocolate covering",
+    "fr": "Biscuit (génoise), fourré aux fruits (ex : orange, cerise…), nappé de chocolat",
+    "ru": "Бисквитное печенье с фруктовой начинкой (апельсин, вишня и др.), покрытое шоколадом",
+    "aliases": [
+      "biscuit (genoise), fourre aux fruits (ex : orange, cerise…), nappe de chocolat"
+    ]
+  },
+  {
+    "code": "24687",
+    "en": "Biscuit (cookie), with chocolate chips and coconut, prepacked",
+    "fr": "Cookie aux pépites de chocolat et à la noix de coco, préemballé",
+    "ru": "Печенье с шоколадными кусочками и кокосом, фасованное",
+    "aliases": [
+      "cookie aux pepites de chocolat et a la noix de coco, preemballe"
     ]
   },
   {
