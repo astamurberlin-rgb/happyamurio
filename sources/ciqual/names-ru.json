@@ -14194,6 +14194,69 @@
     ]
   },
   {
+    "code": "20800",
+    "en": "Yellow banana, flesh without skin, steamed, sampled in the island of La Martinique",
+    "fr": "Banane jaune, chair sans peau, cuite à la vapeur, prélevée à la Martinique",
+    "ru": "Банан жёлтый, мякоть без кожуры на пару, образец с Мартиники",
+    "aliases": [
+      "banane jaune, chair sans peau, cuite a la vapeur, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "20801",
+    "en": "Pumpkin (local variety), crisps, sampled in the island of La Martinique",
+    "fr": "Chips de chair de giraumon (variété locale), prélevé à la Martinique",
+    "ru": "Чипсы из мякоти тыквы жираумон местного сорта, образец с Мартиники",
+    "aliases": [
+      "chips de chair de giraumon (variete locale), preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20802",
+    "en": "Pumpkin (phoenix variety), crisps, sampled in the island of La Martinique",
+    "fr": "Chips de chair de giraumon (variété phoenix), prélevé à la Martinique",
+    "ru": "Чипсы из мякоти тыквы жираумон сорта «Феникс», образец с Мартиники",
+    "aliases": [
+      "chips de chair de giraumon (variete phoenix), preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20803",
+    "en": "Caribbean cabbage, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Chou dur ou chou caraïbe ou macabo, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Макабо (ксантосома), мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "chou dur ou chou caraibe ou macabo, pulpe, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20804",
+    "en": "Chayote, white skin, flesh without skin, pitted, steamed, sampled in the island of La Martinique",
+    "fr": "Chayote ou christophine ou chouchou à peau blanche, chair sans peau, sans noyau, cuite à la vapeur, prélevée à la Martinique",
+    "ru": "Чайот белокожий, мякоть без кожуры и семени на пару, образец с Мартиники",
+    "aliases": [
+      "chayote ou christophine ou chouchou a peau blanche, chair sans peau, sans noyau, cuite a la vapeur, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "20805",
+    "en": "Chayote, green skin, flesh without skin, pitted, steamed, sampled in the island of La Martinique",
+    "fr": "Chayote ou christophine ou chouchou à peau verte, chair sans peau, sans noyau, cuite à la vapeur, prélevée à la Martinique",
+    "ru": "Чайот зеленокожий, мякоть без кожуры и семени на пару, образец с Мартиники",
+    "aliases": [
+      "chayote ou christophine ou chouchou a peau verte, chair sans peau, sans noyau, cuite a la vapeur, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "20806",
+    "en": "Chayote, white skin, flesh without skin, pitted, canned, solids and liquids, sampled in the island of La Martinique",
+    "fr": "Chayote ou christophine ou chouchou à peau blanche, chaire sans peau, sans noyau, appertisée, non égouttée, prélevée à la Martinique",
+    "ru": "Чайот белокожий, мякоть без кожуры и семени, консервированная, с заливкой, образец с Мартиники",
+    "aliases": [
+      "chayote ou christophine ou chouchou a peau blanche, chaire sans peau, sans noyau, appertisee, non egouttee, prelevee a la martinique"
+    ]
+  },
+  {
     "code": "20807",
     "en": "Chayote, white skin, flesh and skin, pitted, steamed, frozen, sampled in the island of La Martinique",
     "fr": "Chayote ou christophine ou chouchou, chair et peau, sans noyau, cuite à la vapeur, surgelée, prélevée à la Martinique",
@@ -14204,12 +14267,49 @@
     ]
   },
   {
+    "code": "20808",
+    "en": "Cucumber, flesh without skin, with seeds, raw, sampled in the island of La Martinique",
+    "fr": "Concombre, chair sans peau, avec pépins, cru, prélevé à la Martinique",
+    "ru": "Огурец, мякоть без кожицы, с семенами, свежая, образец с Мартиники",
+    "aliases": [
+      "concombre, chair sans peau, avec pepins, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
     "code": "20809",
     "en": "Cucumber, flesh and skin, raw, sampled in the island of La Martinique",
     "fr": "Concombre, chair et peau, cru, prélevé à la Martinique",
     "ru": "Огурец, мякоть с кожицей, свежий, образец с Мартиники",
     "aliases": [
       "concombre, chair et peau, cru, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20810",
+    "en": "Watercress, leaf, raw, sampled in the island of La Martinique",
+    "fr": "Cresson, feuille, cru, prélevé à la Martinique",
+    "ru": "Кресс водяной, лист, свежий, образец с Мартиники",
+    "aliases": [
+      "cresson, feuille, cru, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20811",
+    "en": "Dachine, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Dachine, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Дашин (таро), мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "dachine, pulpe, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20812",
+    "en": "Sweet potato flour, sampled in the island of La Martinique",
+    "fr": "Farine de pulpe de patate douce, prélevée à la Martinique",
+    "ru": "Мука из мякоти батата, образец с Мартиники",
+    "aliases": [
+      "farine de pulpe de patate douce, prelevee a la martinique"
     ]
   },
   {
@@ -14223,6 +14323,73 @@
     ]
   },
   {
+    "code": "20814",
+    "en": "Pumpkin (local variety), flesh without skin, steamed, sampled in the island of La Martinique",
+    "fr": "Giraumon (variété locale), chair sans peau, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Тыква жираумон местного сорта, мякоть без кожуры на пару, образец с Мартиники",
+    "aliases": [
+      "giraumon (variete locale), chair sans peau, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20815",
+    "en": "Pumpkin (local variety),flesh without skin, steamed, frozen, sampled in the island of La Martinique",
+    "fr": "Giraumon (variété locale), chair sans peau, cuit à la vapeur, surgelé, prélevé à la Martinique",
+    "ru": "Тыква жираумон местного сорта, мякоть без кожуры на пару, затем замороженная, образец с Мартиники",
+    "aliases": [
+      "giraumon (variete locale), chair sans peau, cuit a la vapeur, surgele, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20816",
+    "en": "Pumpkin (local variety), flesh without skin, grated, raw, sampled in the island of La Martinique",
+    "fr": "Giraumon (variété locale), chair sans peau, râpé, cru, prélevé à la Martinique",
+    "ru": "Тыква жираумон местного сорта, мякоть без кожуры, тёртая, свежая, образец с Мартиники",
+    "aliases": [
+      "giraumon (variete locale), chair sans peau, rape, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20817",
+    "en": "Pumpkin (phoenix variety), flesh without skin, steamed, sampled in the island of La Martinique",
+    "fr": "Giraumon (variété phoenix), chair sans peau, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Тыква жираумон сорта «Феникс», мякоть без кожуры на пару, образец с Мартиники",
+    "aliases": [
+      "giraumon (variete phoenix), chair sans peau, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20818",
+    "en": "Pumpkin (phoenix variety), flesh without skin, grated, raw, sampled in the island of La Martinique",
+    "fr": "Giraumon (variété phoenix), chair sans peau, râpé, cru, prélevé à la Martinique",
+    "ru": "Тыква жираумон сорта «Феникс», мякоть без кожуры, тёртая, свежая, образец с Мартиники",
+    "aliases": [
+      "giraumon (variete phoenix), chair sans peau, rape, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20819",
+    "en": "Pumpkin (phoenix variety), flesh without skin, frozen, steamed, sampled in the island of La Martinique",
+    "fr": "Giraumon (variété phoenix), chair sans peau, surgelé, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Тыква жираумон сорта «Феникс», мякоть без кожуры, замороженная, затем приготовленная на пару, образец с Мартиники",
+    "aliases": [
+      "giraumon (variete phoenix), chair sans peau, surgele, cuit a la vapeur, preleve a la martinique",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20820",
+    "en": "Okra, whole, canned, solids and liquids, sampled in the island of La Martinique",
+    "fr": "Gombo, entier, appertisé, non égoutté, prélevé à la Martinique",
+    "ru": "Бамия целая, консервированная, с заливкой, образец с Мартиники",
+    "aliases": [
+      "gombo, entier, appertise, non egoutte, preleve a la martinique"
+    ]
+  },
+  {
     "code": "20821",
     "en": "Okra, whole, canned, steamed, sampled in the island of La Martinique",
     "fr": "Gombo, entier, cuit à la vapeur, prélevé à la Martinique",
@@ -14231,6 +14398,70 @@
       "gombo, entier, cuit a la vapeur, preleve a la martinique",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "20822",
+    "en": "Okra, flesh without peduncle, blanched, frozen, sampled in the island of La Martinique",
+    "fr": "Gombo, sans pédoncule, blanchi, surgelé, prélevé à la Martinique",
+    "ru": "Бамия без плодоножки, бланшированная, замороженная, образец с Мартиники",
+    "aliases": [
+      "gombo, sans pedoncule, blanchi, surgele, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20823",
+    "en": "Yam cousse-couche, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Igname cousse-couche, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Ямс кус-куш, мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "igname cousse-couche, pulpe, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20824",
+    "en": "Yam yellow, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Igname jaune, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Ямс жёлтый, мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "igname jaune, pulpe, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20825",
+    "en": "Yam St Martin, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Igname saint martin, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Ямс сен-мартен, мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "igname saint martin, pulpe, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20826",
+    "en": "Jerusalem artichoke, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Topinambour, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Топинамбур, мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "topinambour, pulpe, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20827",
+    "en": "Kamanioc, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Kamanioc, pulpe, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Каманиок (сладкий маниок), мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "kamanioc, pulpe, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20828",
+    "en": "Massissi, flesh, raw, sampled in the island of La Martinique",
+    "fr": "Massissi, chair, cru, prélevé à la Martinique",
+    "ru": "Массиси (антильский огурец), мякоть, свежая, образец с Мартиники",
+    "aliases": [
+      "massissi, chair, cru, preleve a la martinique",
+      "свежий"
     ]
   },
   {
@@ -14252,6 +14483,51 @@
       "papaye verte, chair sans peau, cuite a la vapeur, prelevee a la martinique",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "20831",
+    "en": "Sweet potato, pulp, blanched, frozen, sampled in the island of La Martinique",
+    "fr": "Patate douce, pulpe, blanchie, surgelée, prélevée à la Martinique",
+    "ru": "Батат, мякоть, бланшированная, замороженная, образец с Мартиники",
+    "aliases": [
+      "patate douce, pulpe, blanchie, surgelee, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "20832",
+    "en": "Sweet potatoes, pulp, steamed, sampled in the island of La Martinique",
+    "fr": "Patate douce, pulpe, cuite à la vapeur, prélevée à la Martinique",
+    "ru": "Батат, мякоть на пару, образец с Мартиники",
+    "aliases": [
+      "patate douce, pulpe, cuite a la vapeur, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "20833",
+    "en": "Pigeon pea, whole, steamed, sampled in the island of La Martinique",
+    "fr": "Pois d'Angole, entier, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Голубиный горох, цельный, на пару, образец с Мартиники",
+    "aliases": [
+      "pois d'angole, entier, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20834",
+    "en": "Ti nain, flesh without skin, steamed, sampled in the island of La Martinique",
+    "fr": "Ti nain, chair sans peau, cuit à la vapeur, prélevé à la Martinique",
+    "ru": "Банан ти-нен, мякоть без кожуры на пару, образец с Мартиники",
+    "aliases": [
+      "ti nain, chair sans peau, cuit a la vapeur, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "20835",
+    "en": "Tomato, whole, raw, sampled in the island of La Martinique",
+    "fr": "Tomate, entière, crue, prélevée à la Martinique",
+    "ru": "Помидор целый, свежий, образец с Мартиники",
+    "aliases": [
+      "tomate, entiere, crue, prelevee a la martinique"
     ]
   },
   {
