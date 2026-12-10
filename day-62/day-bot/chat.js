@@ -1930,6 +1930,132 @@
     return true;
   }
 
+  /* Цель словами (Астамур, 10.12.2026): «хочу отмечать сухость кожи», «хочу считать стаканы воды» — просьба завести.
+     Что у человека уже есть — работаем с ним; нового без кнопки не создаём. */
+  function wish(answer) {
+    const W = DayScaleWords.wish, B = DayScaleWords.newcomer.buttons, N = DayScaleWords.newScale, clean = DaySpeech.clean;
+    const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    if (/\?\s*$/u.test(answer)) return false;
+    const cap = t => t[0].toLocaleUpperCase('ru') + t.slice(1);
+    const drop = () => bubble(W.dropped);
+    // «сухость кожи», «тревогу», «боль в спине» — название в именительном, как в «создай шкалу …».
+    const nameOf = text => {
+      const words = text.split(' ');
+      const adjective = words.map(x => N.accusative.find(([from]) => x.endsWith(from)));
+      return cap(words.map((x, i) => {
+        const a = adjective[i];
+        if (a) return x.slice(0, -a[0].length) + a[1];
+        const n = (i > 0 && adjective[i - 1]) || words.length === 1 ? N.nounAccusative.find(([from]) => x.endsWith(from) && x.length > 3) : null;
+        return n ? x.slice(0, -n[0].length) + n[1] : x;
+      }).join(' '));
+    };
+    const same = (name, text) => {
+      const a = clean(name).split(' '), b = text.split(' ');
+      return a.length > 0 && a.every(x => b.some(y => DaySpeech.sameWord(x, y, DayScaleWords.own)));
+    };
+    const tagNames = () => [...new Set(DB.sections.flatMap(x => x.tags || []))];
+    const existing = text => {
+      const scale = DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => same(n, text)));
+      if (scale) return {kind:'scale', name:scale.t};
+      const tap = (DB.taps || []).find(c => same(c.t, text));
+      if (tap) return {kind:'tap', name:tap.t};
+      const time = (DB.counters || []).find(c => same(c.t, text));
+      if (time) return {kind:'time', name:time.t};
+      const tag = tagNames().find(t => same(t, text));
+      return tag ? {kind:'tag', name:tag} : null;
+    };
+    const have = old => {
+      if (old.kind === 'scale') return false;
+      if (old.kind === 'tap') ask(W.haveTap.replace('%s', old.name), [{name:W.tap, run:() => submit(old.name, null, true)}, {name:W.no, run:() => bubble('Хорошо.')}]);
+      else if (old.kind === 'tag') ask(W.haveTag.replace('%s', old.name), [{name:W.mark, run:() => submit(old.name, null, true)}, {name:W.no, run:() => bubble('Хорошо.')}]);
+      else bubble(W.haveTime.replace('%s', old.name).replace('%s', old.name.toLocaleLowerCase('ru')));
+      return true;
+    };
+    const sectionOf = word => word ? DB.sections.find(x => clean(x.t) === word) || null : null;
+    const scale = (text, section) => submit('создай шкалу ' + text + (section ? ' в ' + clean(section.t) : ''), null, true);
+    const counter = (kind, text) => counterAdd((kind === 'time' ? 'создай тег с временем ' : 'создай счётчик ') + text, {confirm:true});
+    const rename = again => {
+      ask(W.askName, [{name:W.no, run:drop}]);
+      pending.flow = true;
+      pending.reply = text => {
+        const said = clean(text);
+        if (!said || said.split(' ').length > 4 || /\?/u.test(text) || DayScaleWords.settings.notName.includes(said.split(' ')[0])) return false;
+        pending = null; again(said); return true;
+      };
+    };
+    const tag = (text, section) => {
+      const name = nameOf(text);
+      ask(W.askTag.replace('%s', name), [
+        {name:W.create.replace('%s', name), run:() => createFlow({name, date:todayISO(), section, only:'tag', noMark:true, original:answer})},
+        {name:W.other, run:() => rename(said => tag(said, section))},
+        {name:W.no, run:drop}
+      ]);
+    };
+    const offer = (text, section) => {
+      const name = nameOf(text);
+      const options = [
+        {name:W.kinds.scale, run:() => scale(text, section)},
+        {name:W.kinds.tag, run:() => createFlow({name, date:todayISO(), section, only:'tag', noMark:true, original:answer})},
+        {name:W.kinds.tap, run:() => counter('tap', text)},
+        {name:W.no, run:drop}
+      ];
+      ask(W.offer.replace('%s', name), options);
+      pending.reply = said => {
+        const word = clean(said);
+        const pick = W.sayScale.includes(word) ? options[0] : W.sayTag.includes(word) ? options[1] : W.sayTap.includes(word) ? options[2] : null;
+        if (!pick) return false;
+        pending = null; pick.run(); return true;
+      };
+    };
+    const what = () => {
+      ask(W.askWhat, [
+        {name:B.scale, run:() => submit('создай шкалу', null, true)},
+        {name:B.tag, run:() => submit('добавь тег', null, true)},
+        {name:B.counter, run:() => submit('создай счётчик', null, true)}
+      ]);
+      pending.flow = true;
+      pending.reply = text => {
+        const said = clean(text);
+        if (!said || said.split(' ').length > 3 || /\?/u.test(text) || DayScaleWords.settings.notName.includes(said.split(' ')[0])) return false;
+        pending = null;
+        const old = existing(said);
+        if (old) { if (!have(old)) submit(old.name, null, true); } else offer(said, null);
+        return true;
+      };
+    };
+    const made = spoken.match(W.make);
+    if (made) {
+      const kind = W.makeKinds[made[1]], text = made[2], old = existing(text);
+      if (old && old.kind !== 'scale') return have(old);
+      if (kind === 'scale') scale(text, null);
+      else if (kind === 'tag') tag(text, null);
+      else counter(kind, text);
+      return true;
+    }
+    const m = spoken.match(W.re);
+    if (!m) return false;
+    let text = m[2], section = null;
+    if (W.skip.test(text)) return false;
+    const period = text.match(W.period);
+    if (period) { section = sectionOf(W.periodSection[period[0].trim()]); text = text.slice(0, period.index).trim(); }
+    if (!text) return false;
+    const timed = text.match(W.time), when = text.match(W.when);
+    const core = timed ? timed[1] : when ? when[1] : text;
+    if (W.follow.includes(m[1]) || W.vague.test(core) || core.split(' ').length > 3 || /\d/u.test(core)) {
+      // «следить за кожей»: названия в нужной форме нет. Своё человека во фразе — работаем с ним.
+      const old = existing(core);
+      if (old) return have(old);
+      what(); return true;
+    }
+    const old = existing(core);
+    if (old) return have(old);
+    if (timed) counter('time', core);
+    else if (when) tag(core, section);
+    else if (W.count.includes(m[1])) counter('tap', core);
+    else offer(core, section);
+    return true;
+  }
+
   /* Не по теме (Астамур, 05.12.2026): короткий ответ без записи. «Не ко мне», «о боте» и «пока не умею» — разные. */
   function offTopic(answer) {
     const W = DayScaleWords.offTopic;
@@ -2004,7 +2130,7 @@
     return true;
   }
 
-  function counterAdd(answer) {
+  function counterAdd(answer, opts) {
     const W = DayScaleWords.counterAdd, S = DayScaleWords.settings, clean = DaySpeech.clean;
     const spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
     const owner = DayData.account.current()?.uid, date = todayISO();
@@ -2052,9 +2178,10 @@
       if (!m[1]) { askName(kind); return true; }
       const old = existing(kind, m[1]) || (W.names[m[1]] && existing(kind, W.names[m[1]]));
       if (old) { already(kind, old); return true; }
-      if (W.names[m[1]]) { same(() => create(kind, W.names[m[1]]))(); return true; }
+      // Из «хочу считать сигареты» — сначала вопрос: без кнопки не создаём (10.12.2026).
+      if (W.names[m[1]] && !opts?.confirm) { same(() => create(kind, W.names[m[1]]))(); return true; }
       // Название сказано, но его нет в словаре («заведи счётчик чай») — предложить его, а не спрашивать заново (09.12.2026).
-      const offered = cap(m[1]);
+      const offered = W.names[m[1]] || cap(m[1]);
       if (m[1].split(' ').length <= 3 && !/\d/u.test(m[1])) {
         ask('Создать ' + (kind === 'time' ? 'тег с временем' : 'счётчик') + ' «' + offered + '»?', [
           {name:'Создать «' + offered + '»', run:same(() => start(kind, offered))},
@@ -3038,19 +3165,29 @@
         if (!pick) return false;
         pending = null; pick.run(); return true;
       });
-    if (named) askName('новую отметку', () => offerKinds('', '«' + plan.name + '» можно сделать шкалой — насколько сильно, или просто отметкой — было или нет. ' +
+    // «хочу отмечать, когда пью витамины»: вид уже выбран — сразу раздел, тег не ставим (10.12.2026).
+    if (plan.only === 'tag') { if (plan.section) same(() => makeTag(plan.section))(); else askTagSection(); }
+    else if (named) askName('новую отметку', () => offerKinds('', '«' + plan.name + '» можно сделать шкалой — насколько сильно, или просто отметкой — было или нет. ' +
       'Предлагаю просто отметку. Скажи «шкала» или «отметка», или выбери.'));
     // «добавь шкалу сон»: название сказано, шкала попрошена — сразу деления, коротко (отчёт проверки, 09.12.2026).
     else if (plan.asked && !plan.tagAllowed) askRange(w.start.replace('%s', plan.name) + ' ');
     // Сам попросил создать («создай шкалу сон») — без «не нашёл».
     else offerKinds(ruDate(plan.date) + ' · ' + (plan.asked ? '' : 'Не нашёл, где это отметить. '), offer);
     function askTagSection() {
-      ask('В какой раздел её добавить?', DayChatMarks.sections(plan.date).map(s => ({name:s.t, run:same(() => makeTag(s))})).concat([no]));
+      ask(plan.only === 'tag' ? DayScaleWords.wish.askSection : 'В какой раздел её добавить?', DayChatMarks.sections(plan.date).map(s => ({name:s.t, run:same(() => makeTag(s))})).concat([plan.only === 'tag' ? {name:DayScaleWords.wish.no, run:() => bubble(DayScaleWords.wish.dropped)} : no]));
     }
     function makeTag(target) {
       const made = DayChatMarks.createTag(target.k, plan.name);
       const section = DB.sections.find(s => s.k === target.k);
       let marked;
+      if (plan.noMark) {
+        const made0 = bubble(DayScaleWords.wish.madeTag.replace('%s', made.tag).replace('%s', section.t).replace('%s', made.tag.toLocaleLowerCase('ru')));
+        button(made0, 'Отменить', () => {
+          try { made.undo(); made0.textContent = 'Отменено · тег «' + made.tag + '» убран из «' + section.t + '»'; }
+          catch (e) { bubble(e.message); }
+        });
+        return;
+      }
       try { marked = DayChatMarks.saveTags(plan.date, [{section, tag:made.tag}]); }
       catch (e) { made.undo(); throw e; }
       const box = bubble('Отметка «' + made.tag + '» добавлена в «' + section.t + '» и поставлена · ' + ruDate(plan.date));
@@ -3191,6 +3328,7 @@
     }
     if (!chosen) {
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
