@@ -5255,6 +5255,340 @@
     ]
   },
   {
+    "code": "11112",
+    "en": "Harissa (hot spicy sauce), prepacked",
+    "fr": "Harissa (sauce au piment), préemballée",
+    "ru": "Харисса (соус из острого перца), фасованная",
+    "aliases": [
+      "harissa (sauce au piment), preemballee"
+    ]
+  },
+  {
+    "code": "11114",
+    "en": "Bolognese sauce or tomato sauce with meat, prepacked",
+    "fr": "Sauce tomate à la viande ou sauce bolognaise, préemballée",
+    "ru": "Томатный соус с мясом или соус болоньезе, фасованный",
+    "aliases": [
+      "sauce tomate a la viande ou sauce bolognaise, preemballee"
+    ]
+  },
+  {
+    "code": "11115",
+    "en": "Green pepper sauce, prepacked",
+    "fr": "Sauce au poivre vert, préemballée",
+    "ru": "Соус с зелёным перцем горошком, фасованный",
+    "aliases": [
+      "sauce au poivre vert, preemballee"
+    ]
+  },
+  {
+    "code": "11120",
+    "en": "Burgundy-style sauce, prepacked",
+    "fr": "Sauce bourguignonne, préemballée",
+    "ru": "Бургундский соус, фасованный",
+    "aliases": [
+      "sauce bourguignonne, preemballee"
+    ]
+  },
+  {
+    "code": "11121",
+    "en": "Madeira wine sauce, prepacked",
+    "fr": "Sauce madère, préemballée",
+    "ru": "Соус с мадерой, фасованный",
+    "aliases": [
+      "sauce madere, preemballee"
+    ]
+  },
+  {
+    "code": "11122",
+    "en": "Cream sauce with shallots, prepacked",
+    "fr": "Sauce à l'échalote à la crème, préemballée",
+    "ru": "Сливочный соус с луком-шалотом, фасованный",
+    "aliases": [
+      "sauce a l'echalote a la creme, preemballee"
+    ]
+  },
+  {
+    "code": "11128",
+    "en": "Carbonara sauce (cream sauce with lardoons), prepacked",
+    "fr": "Sauce carbonara, préemballée",
+    "ru": "Соус карбонара, фасованный",
+    "aliases": [
+      "sauce carbonara, preemballee"
+    ]
+  },
+  {
+    "code": "11129",
+    "en": "Hunter-style sauce (white wine sauce with mushrooms, shallots and tomatoes), prepacked",
+    "fr": "Sauce chasseur, préemballée",
+    "ru": "Охотничий соус, фасованный",
+    "aliases": [
+      "sauce chasseur, preemballee"
+    ]
+  },
+  {
+    "code": "11132",
+    "en": "Curry sauce, warm, prepacked",
+    "fr": "Sauce au curry, chaude, préemballée",
+    "ru": "Соус карри, горячий, фасованный",
+    "aliases": [
+      "sauce au curry, chaude, preemballee"
+    ]
+  },
+  {
+    "code": "11140",
+    "en": "White butter sauce, prepacked",
+    "fr": "Sauce au beurre blanc, préemballée",
+    "ru": "Белый масляный соус (бёр блан), фасованный",
+    "aliases": [
+      "sauce au beurre blanc, preemballee"
+    ]
+  },
+  {
+    "code": "11143",
+    "en": "Béchamel sauce, w butter, homemade",
+    "fr": "Sauce béchamel au beurre, faite maison",
+    "ru": "Соус бешамель на сливочном масле, домашний",
+    "aliases": [
+      "sauce bechamel au beurre, faite maison"
+    ]
+  },
+  {
+    "code": "11157",
+    "en": "Mustard sauce, prepacked",
+    "fr": "Sauce moutarde, préemballée",
+    "ru": "Горчичный соус, фасованный",
+    "aliases": [
+      "sauce moutarde, preemballee"
+    ]
+  },
+  {
+    "code": "11158",
+    "en": "Butter sauce, prepacked",
+    "fr": "Sauce au beurre, préemballée",
+    "ru": "Соус на сливочном масле, фасованный",
+    "aliases": [
+      "sauce au beurre, preemballee"
+    ]
+  },
+  {
+    "code": "11159",
+    "en": "Cream sauce",
+    "fr": "Sauce à la crème",
+    "ru": "Сливочный соус",
+    "aliases": [
+      "sauce a la creme"
+    ]
+  },
+  {
+    "code": "11160",
+    "en": "Mushroom sauce, prepacked",
+    "fr": "Sauce aux champignons, préemballée",
+    "ru": "Грибной соус, фасованный",
+    "aliases": [
+      "sauce aux champignons, preemballee"
+    ]
+  },
+  {
+    "code": "11161",
+    "en": "Cream sauce with spices",
+    "fr": "Sauce à la crème aux épices",
+    "ru": "Сливочный соус с пряностями",
+    "aliases": [
+      "sauce a la creme aux epices"
+    ]
+  },
+  {
+    "code": "11162",
+    "en": "Cream sauce with herbs",
+    "fr": "Sauce à la crème aux herbes",
+    "ru": "Сливочный соус с травами",
+    "aliases": [
+      "sauce a la creme aux herbes"
+    ]
+  },
+  {
+    "code": "11163",
+    "en": "Sweet and sour sauce, prepacked",
+    "fr": "Sauce aigre douce, préemballée",
+    "ru": "Кисло-сладкий соус, фасованный",
+    "aliases": [
+      "sauce aigre douce, preemballee"
+    ]
+  },
+  {
+    "code": "11164",
+    "en": "Red wine sauce, homemade",
+    "fr": "Sauce au vin rouge, faite maison",
+    "ru": "Соус с красным вином, домашний",
+    "aliases": [
+      "sauce au vin rouge, faite maison"
+    ]
+  },
+  {
+    "code": "11166",
+    "en": "Yogurt sauce, homemade",
+    "fr": "Sauce au yaourt, faite maison",
+    "ru": "Йогуртовый соус, домашний",
+    "aliases": [
+      "sauce au yaourt, faite maison"
+    ]
+  },
+  {
+    "code": "11167",
+    "en": "American-style sauce, prepacked",
+    "fr": "Sauce américaine, préemballée",
+    "ru": "Американский соус, фасованный",
+    "aliases": [
+      "sauce americaine, preemballee"
+    ]
+  },
+  {
+    "code": "11168",
+    "en": "Aioli sauce (garlic and olive oil mayonnaise), prepacked",
+    "fr": "Sauce aïoli, préemballée",
+    "ru": "Соус айоли, фасованный",
+    "aliases": [
+      "sauce aioli, preemballee"
+    ]
+  },
+  {
+    "code": "11169",
+    "en": "Veal stock for sauce and cooking, dehydrated",
+    "fr": "Fond de veau pour sauces et cuisson, déshydraté",
+    "ru": "Концентрированный бульон из телятины для соусов и приготовления блюд, сухой",
+    "aliases": [
+      "fond de veau pour sauces et cuisson, deshydrate"
+    ]
+  },
+  {
+    "code": "11170",
+    "en": "Basque-style sauce or tomato sauce with sweet peppers, prepacked",
+    "fr": "Sauce basquaise ou sauce aux poivrons, préemballée",
+    "ru": "Баскский соус или соус со сладким перцем, фасованный",
+    "aliases": [
+      "sauce basquaise ou sauce aux poivrons, preemballee"
+    ]
+  },
+  {
+    "code": "11171",
+    "en": "Poultry stock for sauce and cooking, dehydrated",
+    "fr": "Fond de volaille pour sauces et cuisson, déshydraté",
+    "ru": "Концентрированный бульон из птицы для соусов и приготовления блюд, сухой",
+    "aliases": [
+      "fond de volaille pour sauces et cuisson, deshydrate"
+    ]
+  },
+  {
+    "code": "11172",
+    "en": "Aromatic stock cube, for fish, dehydrated",
+    "fr": "Court-bouillon pour poissons, déshydraté",
+    "ru": "Пряный отвар для приготовления рыбы, сухой",
+    "aliases": [
+      "court-bouillon pour poissons, deshydrate"
+    ]
+  },
+  {
+    "code": "11174",
+    "en": "Broth or stock, poultry, dehydrated",
+    "fr": "Bouillon de volaille, déshydraté",
+    "ru": "Бульон из птицы, сухой",
+    "aliases": [
+      "bouillon de volaille, deshydrate"
+    ]
+  },
+  {
+    "code": "11175",
+    "en": "Madeira wine aspic, dehydrated",
+    "fr": "Gelée au madère, déshydratée",
+    "ru": "Желе с мадерой, сухое",
+    "aliases": [
+      "gelee au madere, deshydratee"
+    ]
+  },
+  {
+    "code": "11176",
+    "en": "Madeira wine aspic",
+    "fr": "Gelée au madère",
+    "ru": "Желе с мадерой",
+    "aliases": [
+      "gelee au madere"
+    ]
+  },
+  {
+    "code": "11177",
+    "en": "Tomato sauce, with mushrooms, prepacked",
+    "fr": "Sauce tomate aux champignons, préemballée",
+    "ru": "Томатный соус с грибами, фасованный",
+    "aliases": [
+      "sauce tomate aux champignons, preemballee"
+    ]
+  },
+  {
+    "code": "11178",
+    "en": "Tomato sauce, with olives, prepacked",
+    "fr": "Sauce tomate aux olives, préemballée",
+    "ru": "Томатный соус с оливками, фасованный",
+    "aliases": [
+      "sauce tomate aux olives, preemballee"
+    ]
+  },
+  {
+    "code": "11179",
+    "en": "Pesto sauce, prepacked",
+    "fr": "Sauce pesto, préemballée",
+    "ru": "Соус песто, фасованный",
+    "aliases": [
+      "sauce pesto, preemballee"
+    ]
+  },
+  {
+    "code": "11182",
+    "en": "Pepper sauce, warm, prepacked",
+    "fr": "Sauce au poivre, chaude, préemballée",
+    "ru": "Перечный соус, горячий, фасованный",
+    "aliases": [
+      "sauce au poivre, chaude, preemballee"
+    ]
+  },
+  {
+    "code": "11184",
+    "en": "Sauce (average)",
+    "fr": "Sauce (aliment moyen)",
+    "ru": "Соус (усреднённый продукт)",
+    "aliases": [
+      "sauce (aliment moyen)"
+    ]
+  },
+  {
+    "code": "11187",
+    "en": "Salad dressing, prepacked",
+    "fr": "Sauce crudités ou sauce salade, préemballée",
+    "ru": "Заправка для сырых овощей или салата, фасованная",
+    "aliases": [
+      "sauce crudites ou sauce salade, preemballee"
+    ]
+  },
+  {
+    "code": "11189",
+    "en": "Cheese sauce for risotto or pasta, prepacked",
+    "fr": "Sauce au fromage pour risotto ou pâtes, préemballée",
+    "ru": "Сырный соус для ризотто или макарон, фасованный",
+    "aliases": [
+      "sauce au fromage pour risotto ou pates, preemballee",
+      "сырой"
+    ]
+  },
+  {
+    "code": "11191",
+    "en": "Roquefort sauce, prepacked",
+    "fr": "Sauce au roquefort, préemballée",
+    "ru": "Соус с сыром рокфор, фасованный",
+    "aliases": [
+      "sauce au roquefort, preemballee"
+    ]
+  },
+  {
     "code": "11214",
     "en": "Soy \"cream\"",
     "fr": "Préparation culinaire à base de soja, type \"crème de soja\"",
