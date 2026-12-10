@@ -16599,12 +16599,66 @@
     ]
   },
   {
+    "code": "31000",
+    "en": "Chocolate bar with biscuit",
+    "fr": "Barre chocolatée biscuitée",
+    "ru": "Шоколадный батончик с печеньем",
+    "aliases": [
+      "barre chocolatee biscuitee"
+    ]
+  },
+  {
+    "code": "31001",
+    "en": "Chocolate bar, chocolate-coated, without biscuit",
+    "fr": "Barre chocolatée non biscuitée enrobée",
+    "ru": "Шоколадный батончик с покрытием, без печенья",
+    "aliases": [
+      "barre chocolatee non biscuitee enrobee"
+    ]
+  },
+  {
+    "code": "31002",
+    "en": "Coconut bar, chocolate-coated",
+    "fr": "Barre à la noix de coco, enrobée de chocolat",
+    "ru": "Кокосовый батончик в шоколаде",
+    "aliases": [
+      "barre a la noix de coco, enrobee de chocolat"
+    ]
+  },
+  {
+    "code": "31004",
+    "en": "Milk chocolate, bar",
+    "fr": "Chocolat au lait, tablette",
+    "ru": "Шоколад молочный, плитка",
+    "aliases": [
+      "chocolat au lait, tablette"
+    ]
+  },
+  {
+    "code": "31005",
+    "en": "Dark chocolate, 50% cocoa, bar",
+    "fr": "Chocolat noir 50 % de cacao environ, tablette",
+    "ru": "Шоколад тёмный, около 50 % какао, плитка",
+    "aliases": [
+      "chocolat noir 50 % de cacao environ, tablette"
+    ]
+  },
+  {
     "code": "31006",
     "en": "Jam or marmalade, miscellaneaous fruits (not reduced sugar) (average)",
     "fr": "Confiture ou marmelade ou gelée, tout type de fruits, non allégée en sucres (aliment moyen)",
     "ru": "Конфитюр, мармелад или желе из любых фруктов, обычное содержание сахаров (усреднённые данные)",
     "aliases": [
       "confiture ou marmelade ou gelee, tout type de fruits, non allegee en sucres (aliment moyen)"
+    ]
+  },
+  {
+    "code": "31007",
+    "en": "Chewing gum, with sugar(s)",
+    "fr": "Chewing-gum, sucré",
+    "ru": "Жевательная резинка с сахаром",
+    "aliases": [
+      "chewing-gum, sucre"
     ]
   },
   {
@@ -16617,12 +16671,48 @@
     ]
   },
   {
+    "code": "31009",
+    "en": "Milk chocolate, with puffed/popped cereals, bar",
+    "fr": "Chocolat au lait aux céréales croustillantes, tablette",
+    "ru": "Шоколад молочный с хрустящими злаками, плитка",
+    "aliases": [
+      "chocolat au lait aux cereales croustillantes, tablette"
+    ]
+  },
+  {
+    "code": "31010",
+    "en": "White chocolate, bar",
+    "fr": "Chocolat blanc, tablette",
+    "ru": "Шоколад белый, плитка",
+    "aliases": [
+      "chocolat blanc, tablette"
+    ]
+  },
+  {
+    "code": "31012",
+    "en": "Chocolate confectionery or bar, with milk",
+    "fr": "Barre ou confiserie chocolatée au lait",
+    "ru": "Батончик или конфета из молочного шоколада",
+    "aliases": [
+      "barre ou confiserie chocolatee au lait"
+    ]
+  },
+  {
     "code": "31013",
     "en": "Sorbet, stick",
     "fr": "Sorbet, bâtonnet",
     "ru": "Сорбет на палочке",
     "aliases": [
       "sorbet, batonnet"
+    ]
+  },
+  {
+    "code": "31014",
+    "en": "Fruit jelly or fruit paste",
+    "fr": "Pâte de fruits",
+    "ru": "Фруктовый мармелад из пюре",
+    "aliases": [
+      "pate de fruits"
     ]
   },
   {
@@ -16644,12 +16734,93 @@
     ]
   },
   {
+    "code": "31018",
+    "en": "Milk chocolate, with dried fruits (nuts, almonds, raisins, praliné), bar",
+    "fr": "Chocolat au lait aux fruits secs (noisettes, amandes, raisins, praline), tablette",
+    "ru": "Шоколад молочный с орехами и сухофруктами (фундук, миндаль, изюм, пралине), плитка",
+    "aliases": [
+      "chocolat au lait aux fruits secs (noisettes, amandes, raisins, praline), tablette"
+    ]
+  },
+  {
+    "code": "31020",
+    "en": "Milk chocolate, no added sugars, with sweeteners, bar",
+    "fr": "Chocolat au lait sans sucres ajoutés, avec édulcorants, tablette",
+    "ru": "Шоколад молочный без добавленного сахара, с подсластителями, плитка",
+    "aliases": [
+      "chocolat au lait sans sucres ajoutes, avec edulcorants, tablette"
+    ]
+  },
+  {
+    "code": "31021",
+    "en": "Candied orange peel",
+    "fr": "Ecorce d'orange confite",
+    "ru": "Цукаты из апельсиновой корки",
+    "aliases": [
+      "ecorce d'orange confite"
+    ]
+  },
+  {
+    "code": "31023",
+    "en": "Candied chestnut",
+    "fr": "Marron glacé",
+    "ru": "Каштан засахаренный глазированный",
+    "aliases": [
+      "marron glace"
+    ]
+  },
+  {
     "code": "31024",
     "en": "Jam, strawberry",
     "fr": "Confiture de fraise (extra ou classique)",
     "ru": "Конфитюр клубничный, экстра или классический",
     "aliases": [
       "confiture de fraise (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31026",
+    "en": "White chocolate, with dried fruits (nuts, almonds, raisins, praliné), bar",
+    "fr": "Chocolat blanc aux fruits secs (noisettes, amandes, raisins, praliné) , tablette",
+    "ru": "Шоколад белый с орехами и сухофруктами (фундук, миндаль, изюм, пралине), плитка",
+    "aliases": [
+      "chocolat blanc aux fruits secs (noisettes, amandes, raisins, praline) , tablette"
+    ]
+  },
+  {
+    "code": "31027",
+    "en": "Candied fruit",
+    "fr": "Fruit confit",
+    "ru": "Фрукт засахаренный (цукат)",
+    "aliases": [
+      "fruit confit"
+    ]
+  },
+  {
+    "code": "31028",
+    "en": "Coated candies",
+    "fr": "Bonbon dragéifié",
+    "ru": "Конфета-драже",
+    "aliases": [
+      "bonbon drageifie"
+    ]
+  },
+  {
+    "code": "31030",
+    "en": "Dark chocolate, no added sugars, with sweetener(s), bar",
+    "fr": "Chocolat noir sans sucres ajoutés, avec édulcorants, en tablette",
+    "ru": "Шоколад тёмный без добавленного сахара, с подсластителями, плитка",
+    "aliases": [
+      "chocolat noir sans sucres ajoutes, avec edulcorants, en tablette"
+    ]
+  },
+  {
+    "code": "31032",
+    "en": "Chocolate spread with hazelnuts",
+    "fr": "Pâte à tartiner chocolat et noisette",
+    "ru": "Паста шоколадная с фундуком",
+    "aliases": [
+      "pate a tartiner chocolat et noisette"
     ]
   },
   {
@@ -16668,6 +16839,15 @@
     "ru": "Замороженный шоколадный батончик",
     "aliases": [
       "barre glacee chocolatee"
+    ]
+  },
+  {
+    "code": "31036",
+    "en": "Sugared almond",
+    "fr": "Dragée amande",
+    "ru": "Миндальное драже",
+    "aliases": [
+      "dragee amande"
     ]
   },
   {
@@ -16707,6 +16887,24 @@
     ]
   },
   {
+    "code": "31041",
+    "en": "Chocolate confectionery, coated",
+    "fr": "Confiserie au chocolat dragéifiée",
+    "ru": "Шоколадное драже",
+    "aliases": [
+      "confiserie au chocolat drageifiee"
+    ]
+  },
+  {
+    "code": "31042",
+    "en": "Chocolate-coated peanut",
+    "fr": "Cacahuète enrobée de chocolat dragéifiée",
+    "ru": "Арахис в шоколаде и сахарной оболочке",
+    "aliases": [
+      "cacahuete enrobee de chocolat drageifiee"
+    ]
+  },
+  {
     "code": "31044",
     "en": "Sugar, vanilla flavoured",
     "fr": "Sucre vanillé",
@@ -16725,12 +16923,57 @@
     ]
   },
   {
+    "code": "31050",
+    "en": "Marshmallow",
+    "fr": "Guimauve ou marshmallow",
+    "ru": "Маршмеллоу (воздушная жевательная пастила)",
+    "aliases": [
+      "guimauve ou marshmallow"
+    ]
+  },
+  {
+    "code": "31052",
+    "en": "Candied almond or praline",
+    "fr": "Praline",
+    "ru": "Пралине (орех в карамели)",
+    "aliases": [
+      "praline"
+    ]
+  },
+  {
     "code": "31053",
     "en": "Jam, plum",
     "fr": "Confiture de prune, par ex. mirabelle, quetsche, reine-claude (extra ou classique)",
     "ru": "Конфитюр сливовый (например, из мирабели, венгерки или ренклода), экстра или классический",
     "aliases": [
       "confiture de prune, par ex. mirabelle, quetsche, reine-claude (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31054",
+    "en": "Chewing gum, sugar-free",
+    "fr": "Chewing-gum, sans sucres",
+    "ru": "Жевательная резинка без сахара",
+    "aliases": [
+      "chewing-gum, sans sucres"
+    ]
+  },
+  {
+    "code": "31059",
+    "en": "Hard candy and lollipop",
+    "fr": "Bonbon dur et sucette",
+    "ru": "Леденцы, в том числе на палочке",
+    "aliases": [
+      "bonbon dur et sucette"
+    ]
+  },
+  {
+    "code": "31060",
+    "en": "Jelly candy",
+    "fr": "Bonbon gélifié",
+    "ru": "Конфета желейная",
+    "aliases": [
+      "bonbon gelifie"
     ]
   },
   {
@@ -16743,12 +16986,30 @@
     ]
   },
   {
+    "code": "31063",
+    "en": "Chocolate confectionery, filled with nuts and/or praliné",
+    "fr": "Bouchée chocolat fourrage fruits à coques et/ou praliné",
+    "ru": "Шоколадная конфета с начинкой из орехов или пралине либо их смеси",
+    "aliases": [
+      "bouchee chocolat fourrage fruits a coques et/ou praline"
+    ]
+  },
+  {
     "code": "31064",
     "en": "Saccharin sweetener",
     "fr": "Édulcorant à la saccharine",
     "ru": "Подсластитель с сахарином",
     "aliases": [
       "edulcorant a la saccharine"
+    ]
+  },
+  {
+    "code": "31066",
+    "en": "Chocolate and nut confectionery, filled with praliné",
+    "fr": "Rocher chocolat fourré praliné",
+    "ru": "Шоколадная конфета «Роше» с начинкой пралине",
+    "aliases": [
+      "rocher chocolat fourre praline"
     ]
   },
   {
@@ -16770,6 +17031,60 @@
     ]
   },
   {
+    "code": "31069",
+    "en": "Dark chocolate, with fruits (orange, raspberries, pear), bar",
+    "fr": "Chocolat noir aux fruits (orange, framboise, poire), tablette",
+    "ru": "Шоколад тёмный с фруктами (апельсин, малина, груша), плитка",
+    "aliases": [
+      "chocolat noir aux fruits (orange, framboise, poire), tablette"
+    ]
+  },
+  {
+    "code": "31070",
+    "en": "Dark chocolate, with dried fruits (nuts, almonds, raisin, praliné), bar",
+    "fr": "Chocolat noir aux fruits secs (noisettes, amandes, raisins, praline), tablette",
+    "ru": "Шоколад тёмный с орехами и сухофруктами (фундук, миндаль, изюм, пралине), плитка",
+    "aliases": [
+      "chocolat noir aux fruits secs (noisettes, amandes, raisins, praline), tablette"
+    ]
+  },
+  {
+    "code": "31071",
+    "en": "Chocolate bar with dried fruits",
+    "fr": "Barre chocolatée aux fruits secs",
+    "ru": "Шоколадный батончик с орехами или сухофруктами",
+    "aliases": [
+      "barre chocolatee aux fruits secs"
+    ]
+  },
+  {
+    "code": "31072",
+    "en": "Dark chocolate, filled with mint confectionery",
+    "fr": "Chocolat noir fourrage confiseur à la menthe",
+    "ru": "Шоколад тёмный с мятной кондитерской начинкой",
+    "aliases": [
+      "chocolat noir fourrage confiseur a la menthe"
+    ]
+  },
+  {
+    "code": "31073",
+    "en": "Soft cake filled with chocolate and milk, with chocolate coating, prepacked, refrigerated",
+    "fr": "Gâteau moelleux fourré au chocolat et au lait, enrobé de chocolat, préemballé, rayon frais",
+    "ru": "Мягкое пирожное с шоколадно-молочной начинкой, покрытое шоколадом, в заводской упаковке, охлаждённое",
+    "aliases": [
+      "gateau moelleux fourre au chocolat et au lait, enrobe de chocolat, preemballe, rayon frais"
+    ]
+  },
+  {
+    "code": "31074",
+    "en": "Dark chocolate, 70% cocoa, bar",
+    "fr": "Chocolat noir 70 % de cacao environ, de dégustation, tablette",
+    "ru": "Шоколад тёмный десертный, около 70 % какао, плитка",
+    "aliases": [
+      "chocolat noir 70 % de cacao environ, de degustation, tablette"
+    ]
+  },
+  {
     "code": "31076",
     "en": "Sweetener with sugar and aspartam (little lumps)",
     "fr": "Edulcorant à base de sucre et aspartame (petits morceaux)",
@@ -16785,6 +17100,24 @@
     "ru": "Фруктоза",
     "aliases": [
       "fructose"
+    ]
+  },
+  {
+    "code": "31080",
+    "en": "Dark chocolate, filled with praliné, bar",
+    "fr": "Chocolat noir fourré praliné, tablette",
+    "ru": "Шоколад тёмный с начинкой пралине, плитка",
+    "aliases": [
+      "chocolat noir fourre praline, tablette"
+    ]
+  },
+  {
+    "code": "31081",
+    "en": "Chewy candy, caramel",
+    "fr": "Bonbon tendre, au caramel",
+    "ru": "Конфета мягкая карамельная",
+    "aliases": [
+      "bonbon tendre, au caramel"
     ]
   },
   {
@@ -16806,6 +17139,24 @@
     ]
   },
   {
+    "code": "31084",
+    "en": "Milk chocolate, filled with praliné, bar",
+    "fr": "Chocolat au lait fourré au praliné, tablette",
+    "ru": "Шоколад молочный с начинкой пралине, плитка",
+    "aliases": [
+      "chocolat au lait fourre au praline, tablette"
+    ]
+  },
+  {
+    "code": "31085",
+    "en": "Dark chocolate, more than 40% cocoa, for cooking, bar",
+    "fr": "Chocolat noir 40% de cacao et plus, à pâtisser, tablette",
+    "ru": "Шоколад тёмный для выпечки, от 40 % какао, плитка",
+    "aliases": [
+      "chocolat noir 40% de cacao et plus, a patisser, tablette"
+    ]
+  },
+  {
     "code": "31087",
     "en": "Stevia sweetener",
     "fr": "Édulcorant à base d'extrait de stévia",
@@ -16824,12 +17175,66 @@
     ]
   },
   {
+    "code": "31091",
+    "en": "Chocolate confectionery, filled with wafer/biscuit",
+    "fr": "Bouchée/bonbon au chocolat fourrage gaufrettes ou biscuit",
+    "ru": "Шоколадная конфета с вафельной начинкой или печеньем",
+    "aliases": [
+      "bouchee/bonbon au chocolat fourrage gaufrettes ou biscuit"
+    ]
+  },
+  {
+    "code": "31092",
+    "en": "Calisson from Aix en Provence (marzipan and candied melon sweet)",
+    "fr": "Calisson d'Aix en Provence",
+    "ru": "Калиссон из Экс-ан-Прованса (миндальная конфета)",
+    "aliases": [
+      "calisson d'aix en provence"
+    ]
+  },
+  {
+    "code": "31093",
+    "en": "Marshmallow, chocolate-coated",
+    "fr": "Guimauve ou marshmallow, enrobé de chocolat",
+    "ru": "Маршмеллоу в шоколаде",
+    "aliases": [
+      "guimauve ou marshmallow, enrobe de chocolat"
+    ]
+  },
+  {
+    "code": "31094",
+    "en": "Hard candy, caramel",
+    "fr": "Bonbon dur, au caramel",
+    "ru": "Леденец карамельный",
+    "aliases": [
+      "bonbon dur, au caramel"
+    ]
+  },
+  {
     "code": "31095",
     "en": "Jelly, currant (red)",
     "fr": "Gelée de groseille (extra ou classique)",
     "ru": "Желе из красной смородины, экстра или классическое",
     "aliases": [
       "gelee de groseille (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31097",
+    "en": "Chewy candy",
+    "fr": "Bonbon tendre",
+    "ru": "Конфета мягкая",
+    "aliases": [
+      "bonbon tendre"
+    ]
+  },
+  {
+    "code": "31098",
+    "en": "Chocolate bar, milk chocolate, with nougat",
+    "fr": "Barre chocolat au lait avec nougat",
+    "ru": "Батончик из молочного шоколада с нугой",
+    "aliases": [
+      "barre chocolat au lait avec nougat"
     ]
   },
   {
@@ -16878,6 +17283,15 @@
     ]
   },
   {
+    "code": "31112",
+    "en": "Jelly candy, liquorice, roll or stick",
+    "fr": "Bonbon gélifié à la réglisse, type rouleau ou batonnet",
+    "ru": "Желейная лакричная конфета в форме рулета или палочки",
+    "aliases": [
+      "bonbon gelifie a la reglisse, type rouleau ou batonnet"
+    ]
+  },
+  {
     "code": "31113",
     "en": "Cereal bar with fruit",
     "fr": "Barre céréalière aux fruits",
@@ -16902,6 +17316,78 @@
     "ru": "Зерновой батончик с шоколадом и фруктами",
     "aliases": [
       "barre cerealiere au chocolat et aux fruits"
+    ]
+  },
+  {
+    "code": "31120",
+    "en": "Chocolate, bar (average)",
+    "fr": "Chocolat, tablette (aliment moyen)",
+    "ru": "Шоколад плиточный (усреднённые данные)",
+    "aliases": [
+      "chocolat, tablette (aliment moyen)"
+    ]
+  },
+  {
+    "code": "31121",
+    "en": "Chewing gum, sugar level unknown (average)",
+    "fr": "Chewing-gum, sans précision sur la teneur en sucres (aliment moyen)",
+    "ru": "Жевательная резинка без уточнения содержания сахара (усреднённые данные)",
+    "aliases": [
+      "chewing-gum, sans precision sur la teneur en sucres (aliment moyen)"
+    ]
+  },
+  {
+    "code": "31122",
+    "en": "Chewy candy, caramel, chocolate-coated",
+    "fr": "Bonbon tendre, au caramel enrobé de chocolat",
+    "ru": "Мягкая карамельная конфета в шоколаде",
+    "aliases": [
+      "bonbon tendre, au caramel enrobe de chocolat"
+    ]
+  },
+  {
+    "code": "31124",
+    "en": "Hard candy (necklace, whistle, lollipop, drop), with dextrose",
+    "fr": "Bonbon dur type collier, sifflet, sucette, pastille, au dextrose",
+    "ru": "Конфета твёрдая из декстрозы в форме бус, свистка, леденца на палочке или таблетки",
+    "aliases": [
+      "bonbon dur type collier, sifflet, sucette, pastille, au dextrose"
+    ]
+  },
+  {
+    "code": "31125",
+    "en": "Breath mint, sugar-free",
+    "fr": "Pastille rafraîchissante, sans sucres",
+    "ru": "Освежающая пастилка без сахара",
+    "aliases": [
+      "pastille rafraichissante, sans sucres"
+    ]
+  },
+  {
+    "code": "31126",
+    "en": "Breath mint, with sugar(s)",
+    "fr": "Pastille rafraîchissante, sucrée",
+    "ru": "Освежающая пастилка с сахаром",
+    "aliases": [
+      "pastille rafraichissante, sucree"
+    ]
+  },
+  {
+    "code": "31127",
+    "en": "Nougat, soft",
+    "fr": "Nougat tendre",
+    "ru": "Нуга мягкая",
+    "aliases": [
+      "nougat tendre"
+    ]
+  },
+  {
+    "code": "31128",
+    "en": "Hard candy and lollipop, sugar-free",
+    "fr": "Bonbon dur et sucette, sans sucres",
+    "ru": "Леденцы без сахара, в том числе на палочке",
+    "aliases": [
+      "bonbon dur et sucette, sans sucres"
     ]
   },
   {
