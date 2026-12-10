@@ -2187,6 +2187,15 @@
     ]
   },
   {
+    "code": "7225",
+    "en": "Brioche or Vienna bread, from bakery",
+    "fr": "Pain brioché ou viennois, artisanal",
+    "ru": "Хлеб сдобный типа бриоши или венский, ремесленной выпечки",
+    "aliases": [
+      "pain brioche ou viennois, artisanal"
+    ]
+  },
+  {
     "code": "7255",
     "en": "Bread, multigrain and/or with seeds",
     "fr": "Pain aux céréales et/ou graines",
@@ -2553,6 +2562,213 @@
     "ru": "Гриссини (хлебные палочки), без добавок и кунжута",
     "aliases": [
       "gressin, nature (sans sesame)"
+    ]
+  },
+  {
+    "code": "7600",
+    "en": "Viennese pastry (average)",
+    "fr": "Viennoiserie (aliment moyen)",
+    "ru": "Сдобная выпечка (усреднённые данные)",
+    "aliases": [
+      "viennoiserie (aliment moyen)"
+    ]
+  },
+  {
+    "code": "7603",
+    "en": "Croissant (average)",
+    "fr": "Croissant, sans précision (aliment moyen)",
+    "ru": "Круассан без уточнения вида (усреднённые данные)",
+    "aliases": [
+      "croissant, sans precision (aliment moyen)"
+    ]
+  },
+  {
+    "code": "7615",
+    "en": "Croissant, ordinary, from bakery",
+    "fr": "Croissant ordinaire, artisanal",
+    "ru": "Круассан обычный, ремесленной выпечки",
+    "aliases": [
+      "croissant ordinaire, artisanal"
+    ]
+  },
+  {
+    "code": "7616",
+    "en": "Croissant, ordinary, prepacked",
+    "fr": "Croissant ordinaire, préemballé",
+    "ru": "Круассан обычный, в заводской упаковке",
+    "aliases": [
+      "croissant ordinaire, preemballe"
+    ]
+  },
+  {
+    "code": "7619",
+    "en": "Croissant, pure butter (average)",
+    "fr": "Croissant pur beurre, sans précision (aliment moyen)",
+    "ru": "Круассан на сливочном масле, без уточнения вида (усреднённые данные)",
+    "aliases": [
+      "croissant pur beurre, sans precision (aliment moyen)"
+    ]
+  },
+  {
+    "code": "7620",
+    "en": "Croissant, pure butter, from bakery",
+    "fr": "Croissant pur beurre, artisanal",
+    "ru": "Круассан на сливочном масле, ремесленной выпечки",
+    "aliases": [
+      "croissant pur beurre, artisanal"
+    ]
+  },
+  {
+    "code": "7621",
+    "en": "Croissant, pure butter, prepacked",
+    "fr": "Croissant pur beurre, préemballé",
+    "ru": "Круассан на сливочном масле, в заводской упаковке",
+    "aliases": [
+      "croissant pur beurre, preemballe"
+    ]
+  },
+  {
+    "code": "7650",
+    "en": "Croissant with almonds, from bakery",
+    "fr": "Croissant aux amandes, artisanal",
+    "ru": "Круассан миндальный, ремесленной выпечки",
+    "aliases": [
+      "croissant aux amandes, artisanal"
+    ]
+  },
+  {
+    "code": "7710",
+    "en": "Milk roll, from bakery",
+    "fr": "Pain au lait, artisanal",
+    "ru": "Булочка молочная, ремесленной выпечки",
+    "aliases": [
+      "pain au lait, artisanal"
+    ]
+  },
+  {
+    "code": "7711",
+    "en": "Milk roll, prepacked",
+    "fr": "Pain au lait, préemballé",
+    "ru": "Булочка молочная, в заводской упаковке",
+    "aliases": [
+      "pain au lait, preemballe"
+    ]
+  },
+  {
+    "code": "7712",
+    "en": "Milk roll filled with chocolate chips, prepacked",
+    "fr": "Pain au lait aux pépites de chocolat, préemballé",
+    "ru": "Булочка молочная с шоколадными каплями, в заводской упаковке",
+    "aliases": [
+      "pain au lait aux pepites de chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "7719",
+    "en": "Brioche, (italian pastry filled with raisins and orange candied peel), prepacked",
+    "fr": "Panettone (brioche italienne aux raisins secs et écorces d'orange confite), préemballée",
+    "ru": "Панеттоне (итальянская сдоба с изюмом и цукатами из апельсиновой корки), в заводской упаковке",
+    "aliases": [
+      "panettone (brioche italienne aux raisins secs et ecorces d'orange confite), preemballee"
+    ]
+  },
+  {
+    "code": "7720",
+    "en": "Raisin puff pastry (Viennese pastries), from bakery",
+    "fr": "Pain aux raisins (viennoiserie), artisanal",
+    "ru": "Слоёная улитка с изюмом, ремесленной выпечки",
+    "aliases": [
+      "pain aux raisins (viennoiserie), artisanal"
+    ]
+  },
+  {
+    "code": "7730",
+    "en": "Chocolate croissant, from bakery",
+    "fr": "Pain au chocolat, artisanal",
+    "ru": "Слойка с шоколадом, ремесленной выпечки",
+    "aliases": [
+      "pain au chocolat, artisanal"
+    ]
+  },
+  {
+    "code": "7733",
+    "en": "Chocolate croissant, prepacked",
+    "fr": "Pain au chocolat, préemballé",
+    "ru": "Слойка с шоколадом, в заводской упаковке",
+    "aliases": [
+      "pain au chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "7735",
+    "en": "Brioche, with chocolate chips or filled with chocolate, prepacked",
+    "fr": "Brioche (ou briochettes) aux pépites de chocolat ou fourrée au chocolat, préemballée",
+    "ru": "Бриошь или мини-бриошь с шоколадными каплями или шоколадной начинкой, в заводской упаковке",
+    "aliases": [
+      "brioche (ou briochettes) aux pepites de chocolat ou fourree au chocolat, preemballee"
+    ]
+  },
+  {
+    "code": "7738",
+    "en": "Brioche, filled with fruits, prepacked",
+    "fr": "Brioche fourrée aux fruits, préemballée",
+    "ru": "Бриошь с фруктовой начинкой, в заводской упаковке",
+    "aliases": [
+      "brioche fourree aux fruits, preemballee"
+    ]
+  },
+  {
+    "code": "7739",
+    "en": "Brioche, filled with custard cream (Chinese brioche type), prepacked",
+    "fr": "Brioche fourrée crème pâtissière (type \"chinois\"), préemballée",
+    "ru": "Бриошь с заварным кремом типа шинуа, в заводской упаковке",
+    "aliases": [
+      "brioche fourree creme patissiere (type \"chinois\"), preemballee"
+    ]
+  },
+  {
+    "code": "7740",
+    "en": "Brioche, plain, prepacked",
+    "fr": "Brioche nature, préemballée",
+    "ru": "Бриошь без добавок, в заводской упаковке",
+    "aliases": [
+      "brioche nature, preemballee"
+    ]
+  },
+  {
+    "code": "7742",
+    "en": "Brioche, plain, from bakery",
+    "fr": "Brioche nature, artisanale",
+    "ru": "Бриошь без добавок, ремесленной выпечки",
+    "aliases": [
+      "brioche nature, artisanale"
+    ]
+  },
+  {
+    "code": "7744",
+    "en": "Christmas brioche with candied fruits, prepacked",
+    "fr": "Couronne des rois (brioche) aux fruits confits, préemballée",
+    "ru": "Королевский венок (бриошь) с цукатами, в заводской упаковке",
+    "aliases": [
+      "couronne des rois (brioche) aux fruits confits, preemballee"
+    ]
+  },
+  {
+    "code": "7745",
+    "en": "Brioche, pure butter, plain, prepacked",
+    "fr": "Brioche pur beurre (ex : gâche vendéenne) nature, préemballée",
+    "ru": "Бриошь на сливочном масле без добавок (например, вандейская гаш), в заводской упаковке",
+    "aliases": [
+      "brioche pur beurre (ex : gache vendeenne) nature, preemballee"
+    ]
+  },
+  {
+    "code": "7746",
+    "en": "Brioche (average)",
+    "fr": "Brioche, sans précision (aliment moyen)",
+    "ru": "Бриошь без уточнения вида (усреднённые данные)",
+    "aliases": [
+      "brioche, sans precision (aliment moyen)"
     ]
   },
   {
@@ -9608,12 +9824,30 @@
     ]
   },
   {
+    "code": "23467",
+    "en": "Chou pastry, sugar coated",
+    "fr": "Chouquette",
+    "ru": "Шукет (заварная булочка с сахарной обсыпкой)",
+    "aliases": [
+      "chouquette"
+    ]
+  },
+  {
     "code": "23474",
     "en": "Profiteroles (chou pastry) with custard and chocolate sauce, refrigerated",
     "fr": "Profiteroles (crème pâtissière et sauce chocolat), rayon frais",
     "ru": "Профитроли с заварным кремом и шоколадным соусом, охлаждённые",
     "aliases": [
       "profiteroles (creme patissiere et sauce chocolat), rayon frais"
+    ]
+  },
+  {
+    "code": "23480",
+    "en": "Apple turnover",
+    "fr": "Chausson aux pommes",
+    "ru": "Слоёный пирожок с яблоками",
+    "aliases": [
+      "chausson aux pommes"
     ]
   },
   {
