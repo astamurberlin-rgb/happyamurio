@@ -10467,6 +10467,150 @@
     ]
   },
   {
+    "code": "19550",
+    "en": "Yogurt, Greek-style, ewe's milk",
+    "fr": "Yaourt à la grecque nature, au lait de brebis",
+    "ru": "Йогурт по-гречески без вкусовых добавок, из овечьего молока",
+    "aliases": [
+      "yaourt a la grecque nature, au lait de brebis"
+    ]
+  },
+  {
+    "code": "19552",
+    "en": "Yogurt, Greek-style, on a fruit layer, with sugar(s)",
+    "fr": "Yaourt à la grecque sur lit de fruits, sucré",
+    "ru": "Йогурт по-гречески с нижним слоем фруктов, с сахаром",
+    "aliases": [
+      "yaourt a la grecque sur lit de fruits, sucre"
+    ]
+  },
+  {
+    "code": "19553",
+    "en": "Yogurt, ewe's milk, flavoured, with sugar(s)",
+    "fr": "Yaourt au lait de brebis, aromatisé, sucré",
+    "ru": "Йогурт из овечьего молока, ароматизированный, с сахаром",
+    "aliases": [
+      "yaourt au lait de brebis, aromatise, sucre"
+    ]
+  },
+  {
+    "code": "19554",
+    "en": "Yogurt, ewe's milk, plain, around 3% fat",
+    "fr": "Yaourt au lait de brebis, nature, 3% MG environ",
+    "ru": "Йогурт из овечьего молока, без вкусовых добавок, около 3 % жира",
+    "aliases": [
+      "yaourt au lait de brebis, nature, 3% mg environ"
+    ]
+  },
+  {
+    "code": "19555",
+    "en": "Yogurt, ewe's milk, on a fruit layer, with sugar(s)",
+    "fr": "Yaourt au lait de brebis, sur lit de fruits, sucré",
+    "ru": "Йогурт из овечьего молока, с нижним слоем фруктов, с сахаром",
+    "aliases": [
+      "yaourt au lait de brebis, sur lit de fruits, sucre"
+    ]
+  },
+  {
+    "code": "19556",
+    "en": "Yogurt, goat's milk, plain",
+    "fr": "Yaourt au lait de chèvre, nature",
+    "ru": "Йогурт из козьего молока, без вкусовых добавок",
+    "aliases": [
+      "yaourt au lait de chevre, nature"
+    ]
+  },
+  {
+    "code": "19557",
+    "en": "Yogurt or fermented milk, on a fruit layer, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, sur lit de fruits, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, с нижним слоем фруктов, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, sur lit de fruits, sucre"
+    ]
+  },
+  {
+    "code": "19559",
+    "en": "Yogurt or fermented milk, flavoured, 0% fat, with sweetener(s)",
+    "fr": "Yaourt ou lait fermenté, aromatisé, 0% MG, avec édulcorants",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный, 0 % жира, с подсластителями",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise, 0% mg, avec edulcorants"
+    ]
+  },
+  {
+    "code": "19574",
+    "en": "Yogurt or fermented milk, flavoured, 0% fat, with sweetener(s), fortified with vitamin D",
+    "fr": "Yaourt ou lait fermenté, aromatisé, 0% MG, avec édulcorants, enrichi en vitamine D",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный, 0 % жира, с подсластителями, обогащённый витамином D",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise, 0% mg, avec edulcorants, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19575",
+    "en": "Yogurt or fermented milk, flavoured, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, aromatisé, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise, sucre"
+    ]
+  },
+  {
+    "code": "19577",
+    "en": "Yogurt or fermented milk, flavoured, with cream, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, aromatisé, à la crème, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный, со сливками, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise, a la creme, sucre"
+    ]
+  },
+  {
+    "code": "19578",
+    "en": "Yogurt or fermented milk, flavoured, with sugar(s), fortified with vitamin D",
+    "fr": "Yaourt ou lait fermenté, aromatisé, sucré, enrichi en vitamine D",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19579",
+    "en": "Yogurt or fermented milk, with cereals",
+    "fr": "Yaourt ou lait fermenté, aux céréales",
+    "ru": "Йогурт или другой кисломолочный продукт, со злаками",
+    "aliases": [
+      "yaourt ou lait fermente, aux cereales"
+    ]
+  },
+  {
+    "code": "19580",
+    "en": "Yogurt or fermented milk, with chocolate flakes, with cream, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, aux copeaux de chocolat, à la crème, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, с шоколадной стружкой, со сливками, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, aux copeaux de chocolat, a la creme, sucre"
+    ]
+  },
+  {
+    "code": "19581",
+    "en": "Yogurt or fermented milk, with fruits, 0% fat, with sweetener(s)",
+    "fr": "Yaourt ou lait fermenté, aux fruits, 0% MG, avec édulcorants",
+    "ru": "Йогурт или другой кисломолочный продукт, с фруктами, 0 % жира, с подсластителями",
+    "aliases": [
+      "yaourt ou lait fermente, aux fruits, 0% mg, avec edulcorants"
+    ]
+  },
+  {
+    "code": "19582",
+    "en": "Yogurt or fermented milk, with fruits, 0% fat, with sweetener(s), fortified with vitamin D",
+    "fr": "Yaourt ou lait fermenté, aux fruits, 0% MG, avec édulcorants, enrichi en vitamine D",
+    "ru": "Йогурт или другой кисломолочный продукт, с фруктами, 0 % жира, с подсластителями, обогащённый витамином D",
+    "aliases": [
+      "yaourt ou lait fermente, aux fruits, 0% mg, avec edulcorants, enrichi en vitamine d"
+    ]
+  },
+  {
     "code": "19584",
     "en": "Mascarpone cheese, from cow's milk",
     "fr": "Mascarpone",
@@ -10482,6 +10626,24 @@
     "ru": "Рикотта (сыр)",
     "aliases": [
       "ricotta"
+    ]
+  },
+  {
+    "code": "19587",
+    "en": "Yogurt or fermented milk, with fruits, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, aux fruits, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, с фруктами, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, aux fruits, sucre"
+    ]
+  },
+  {
+    "code": "19589",
+    "en": "Yogurt or fermented milk, with fruits, with cream, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, aux fruits, à la crème, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, с фруктами, со сливками, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, aux fruits, a la creme, sucre"
     ]
   },
   {
@@ -10503,6 +10665,105 @@
     ]
   },
   {
+    "code": "19592",
+    "en": "Yogurt or fermented milk, with fruits, with sugar(s), fortified with vitamin D",
+    "fr": "Yaourt ou lait fermenté, aux fruits, sucré, enrichi en vitamine D",
+    "ru": "Йогурт или другой кисломолочный продукт, с фруктами, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "yaourt ou lait fermente, aux fruits, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19593",
+    "en": "Yogurt or fermented milk, plain",
+    "fr": "Yaourt ou lait fermenté, nature",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок",
+    "aliases": [
+      "yaourt ou lait fermente, nature"
+    ]
+  },
+  {
+    "code": "19594",
+    "en": "Yogurt or fermented milk, plain, 0% fat",
+    "fr": "Yaourt ou lait fermenté, nature, 0% MG",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, 0 % жира",
+    "aliases": [
+      "yaourt ou lait fermente, nature, 0% mg"
+    ]
+  },
+  {
+    "code": "19596",
+    "en": "Yogurt or fermented milk, plain, 0% fat, fortified with vitamin D",
+    "fr": "Yaourt ou lait fermenté, nature, 0% MG, enrichi en vitamine D",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, 0 % жира, обогащённый витамином D",
+    "aliases": [
+      "yaourt ou lait fermente, nature, 0% mg, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19598",
+    "en": "Yogurt or fermented milk, plain, with cream",
+    "fr": "Yaourt ou lait fermenté, nature, à la crème",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, со сливками",
+    "aliases": [
+      "yaourt ou lait fermente, nature, a la creme"
+    ]
+  },
+  {
+    "code": "19599",
+    "en": "Yogurt or fermented milk, plain, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, nature, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, nature, sucre"
+    ]
+  },
+  {
+    "code": "19600",
+    "en": "Yoghurt or fermented milk, plain (average)",
+    "fr": "Yaourt ou lait fermenté, nature, sans précision sur teneur en matière grasse et sucre (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, жирность и содержание сахара не указаны (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, nature, sans precision sur teneur en matiere grasse et sucre (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19624",
+    "en": "Yoghurtor fermented milk, plain or with fruits (average)",
+    "fr": "Yaourt ou lait fermenté, nature ou aux fruits (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок или с фруктами (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, nature ou aux fruits (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19628",
+    "en": "Yoghurt or fermented milk, with fruits (average)",
+    "fr": "Yaourt ou lait fermenté, aux fruits (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, с фруктами (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, aux fruits (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19671",
+    "en": "Yogurt or fermented milk, with fruits or flavoured, 0% fat (average)",
+    "fr": "Yaourt ou lait fermenté, aromatisé ou aux fruits, 0% MG (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный или с фруктами, 0 % жира (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise ou aux fruits, 0% mg (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19672",
+    "en": "Yogurt or fermented milk, with fruits or flavoured, no reduced fat (average)",
+    "fr": "Yaourt ou lait fermenté, aromatisé ou aux fruits, non allégé en matière grasse (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный или с фруктами, без снижения жирности (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise ou aux fruits, non allege en matiere grasse (aliment moyen)"
+    ]
+  },
+  {
     "code": "19673",
     "en": "Custard dessert, reduced fat, refrigerated",
     "fr": "Crème dessert, allégée en matière grasse, rayon frais",
@@ -10518,6 +10779,33 @@
     "ru": "Яичный флан, охлаждённый",
     "aliases": [
       "flan aux oeufs, rayon frais"
+    ]
+  },
+  {
+    "code": "19675",
+    "en": "Yogurt or fermented milk, with fruits or flavoured, with sweetener(s) (average)",
+    "fr": "Yaourt ou lait fermenté, aromatisé ou aux fruits, avec édulcorants (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный или с фруктами, с подсластителями (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise ou aux fruits, avec edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19676",
+    "en": "Yogurt or fermented milk, with fruits or flavoured, with sugar(s) (average)",
+    "fr": "Yaourt ou lait fermenté, aromatisé ou aux fruits, sucré (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный или с фруктами, с сахаром (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise ou aux fruits, sucre (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19677",
+    "en": "Yogurt or fermented milk, with fruits or flavoured, no reduced fat, with sugar(s) (average)",
+    "fr": "Yaourt ou lait fermenté, aromatisé ou aux fruits, non allégé en matière grasse, sucré (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный или с фруктами, без снижения жирности, с сахаром (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise ou aux fruits, non allege en matiere grasse, sucre (aliment moyen)"
     ]
   },
   {
@@ -10554,6 +10842,15 @@
     "ru": "Десерт льежский или венский (шоколадный, кофейный, карамельный или ванильный), охлаждённый",
     "aliases": [
       "liegeois ou viennois (chocolat, cafe, caramel ou vanille), rayon frais"
+    ]
+  },
+  {
+    "code": "19682",
+    "en": "Yogurt or fermented milk, with fruits or flavoured (average)",
+    "fr": "Yaourt ou lait fermenté, aromatisé ou aux fruits (aliment moyen)",
+    "ru": "Йогурт или другой кисломолочный продукт, ароматизированный или с фруктами (усреднённый продукт)",
+    "aliases": [
+      "yaourt ou lait fermente, aromatise ou aux fruits (aliment moyen)"
     ]
   },
   {
@@ -10647,12 +10944,75 @@
     ]
   },
   {
+    "code": "19723",
+    "en": "Yogurt or fermented milk, plain, fortified with vitamin D",
+    "fr": "Yaourt ou lait fermenté, nature, enrichi en vitamine D",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, обогащённый витамином D",
+    "aliases": [
+      "yaourt ou lait fermente, nature, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19726",
+    "en": "Yogurt or fermented milk, plain, with sugar(s), fortified with vitamin D",
+    "fr": "Yaourt ou lait fermenté, nature, sucré, enrichi en vitamine D",
+    "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "yaourt ou lait fermente, nature, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19727",
+    "en": "Yogurt, goat's milk, with fruits, with sugar(s)",
+    "fr": "Yaourt au lait de chèvre, aux fruits, sucré",
+    "ru": "Йогурт из козьего молока, с фруктами, с сахаром",
+    "aliases": [
+      "yaourt au lait de chevre, aux fruits, sucre"
+    ]
+  },
+  {
+    "code": "19728",
+    "en": "Yogurt, goat's milk, on a fruit layer, with sugar(s)",
+    "fr": "Yaourt au lait de chèvre, sur lit de fruits, sucré",
+    "ru": "Йогурт из козьего молока, с нижним слоем фруктов, с сахаром",
+    "aliases": [
+      "yaourt au lait de chevre, sur lit de fruits, sucre"
+    ]
+  },
+  {
+    "code": "19733",
+    "en": "Yogurt or fermented milk, on a fruit layer, with cream, with sugar(s)",
+    "fr": "Yaourt ou lait fermenté, sur lit de fruits, à la crème, sucré",
+    "ru": "Йогурт или другой кисломолочный продукт, с нижним слоем фруктов, со сливками, с сахаром",
+    "aliases": [
+      "yaourt ou lait fermente, sur lit de fruits, a la creme, sucre"
+    ]
+  },
+  {
     "code": "19852",
     "en": "Chestnut mousse, refrigerated",
     "fr": "Mousse à la crème de marrons, rayon frais",
     "ru": "Мусс с кремом из каштанов, охлаждённый",
     "aliases": [
       "mousse a la creme de marrons, rayon frais"
+    ]
+  },
+  {
+    "code": "19860",
+    "en": "Yogurt, Greek-style, plain",
+    "fr": "Yaourt à la grecque nature",
+    "ru": "Йогурт по-гречески без вкусовых добавок",
+    "aliases": [
+      "yaourt a la grecque nature"
+    ]
+  },
+  {
+    "code": "19862",
+    "en": "Yogurt, Greek-style, flavoured, with sugar(s)",
+    "fr": "Yaourt à la grecque aromatisé, sucré",
+    "ru": "Йогурт по-гречески ароматизированный, с сахаром",
+    "aliases": [
+      "yaourt a la grecque aromatise, sucre"
     ]
   },
   {
@@ -10671,6 +11031,15 @@
     "ru": "Дзадзики на основе свежего сыра, в заводской упаковке",
     "aliases": [
       "tzatziki a base de fromage frais, preemballe"
+    ]
+  },
+  {
+    "code": "19882",
+    "en": "Yogurt, ewe's milk, plain, around 6% fat",
+    "fr": "Yaourt au lait de brebis, nature, 6% MG environ",
+    "ru": "Йогурт из овечьего молока, без вкусовых добавок, около 6 % жира",
+    "aliases": [
+      "yaourt au lait de brebis, nature, 6% mg environ"
     ]
   },
   {
