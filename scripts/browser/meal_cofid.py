@@ -18,6 +18,7 @@ with sync_playwright() as p:
         results.append(("Поиск " + q, food in page.evaluate(search, q)))
     source = page.evaluate("()=>HappyFoodLibraries.getJson('cofid')")
     by_id = {row["id"]: row for row in source["foods"]}
+    results.append(("Загрузились все 2 887 уникальных позиций", len(by_id) == 2887 and page.evaluate("()=>MealCofid.count()") == 2887))
     audit = """(row)=>{
       const f=FOODS[row.id], P=MealProducts, units={'г':1,'мг':0.001,'мкг':0.000001};
       const labels=new Map([...MealReport.fields(),...HappySubstances.fields,...HappySubstances.journal].map(x=>[x.title,x.key]));
