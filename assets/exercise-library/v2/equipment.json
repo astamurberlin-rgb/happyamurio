@@ -29,5 +29,19 @@
  "jump_rope": "Скакалка",
  "punching_dummy": "Боксёрский манекен",
  "speed_bag": "Пневмогруша",
- "double_end_bag": "Груша на растяжках"
+ "double_end_bag": "Груша на растяжках",
+ "treadmill": "Беговая дорожка",
+ "exercise_bike": "Велотренажёр",
+ "stair_climber": "Лестничный тренажёр",
+ "air_bike": "Аэробайк",
+ "ski_erg": "Лыжный тренажёр",
+ "nordic_poles": "Палки для скандинавской ходьбы",
+ "stability_ball": "Фитбол",
+ "medicine_ball": "Медбол",
+ "decline_bench": "Скамья для пресса",
+ "captains_chair": "Стойка с упором на локти",
+ "foam_roller": "Массажный ролик",
+ "plyo_box": "Тумба для прыжков",
+ "battle_rope": "Канаты",
+ "sled": "Сани"
 }

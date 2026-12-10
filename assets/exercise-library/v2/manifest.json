@@ -1,33 +1,33 @@
 {
  "schema": "happy.exercise-library.v2",
- "version": "2.11",
+ "version": "2.12",
  "generated": "2026-12-10",
- "source": "v1 1.2 + раздел «Уличные тренажёры» (2.9) + раздел «Единоборства» (2.10; с 2.11 спарринг открывается одним раундом) + technique.json (техника: «Штанга», «Гантели и гири», «Тренажёры», «Блоки и эластичные ленты», «Без оборудования», «С опорой, перекладиной или петлями», «Мобильность, растяжка и равновесие», «Гимнастика», «Уличные тренажёры», «Единоборства»)",
+ "source": "v1 1.2 + раздел «Уличные тренажёры» (2.9) + раздел «Единоборства» (2.10; с 2.11 спарринг открывается одним раундом) + части тренировки (2.12: кардио-тренажёры, планки, пресс, разминка, растяжка и заминка, взрывная часть) + technique.json (техника: «Штанга», «Гантели и гири», «Тренажёры», «Блоки и эластичные ленты», «Без оборудования», «С опорой, перекладиной или петлями», «Мобильность, растяжка и равновесие», «Гимнастика», «Уличные тренажёры», «Единоборства»)",
  "counts": {
-  "exercises": 153,
-  "equipment": 31,
-  "muscleEntries": 153,
+  "exercises": 236,
+  "equipment": 45,
+  "muscleEntries": 236,
   "withHandles": 8,
   "families": 1,
   "familyCards": 1,
-  "technique": 142,
-  "techniqueSources": 36
+  "technique": 218,
+  "techniqueSources": 38
  },
  "files": [
   {
    "path": "exercises.json",
-   "size": 67822,
-   "sha256": "95f2a27715fb141d84806449204dbd0c7aa821a27fa002c7affcc9630e56b9fa"
+   "size": 122045,
+   "sha256": "8627948ecd20a934d0de0075603d34c4eeabf6b77428a633f0640cb233c52bbc"
   },
   {
    "path": "equipment.json",
-   "size": 1392,
-   "sha256": "7d5ec4cea57845555cd2c3129e4ec1df5ec9520abe31bff60e494fe5375b99bd"
+   "size": 2041,
+   "sha256": "e9dc01db6f29f81f8934c50238dd70a58eff5c4338252d4e5a684955da2042e4"
   },
   {
    "path": "exercise-muscles.json",
-   "size": 7672,
-   "sha256": "22bf62e661070d7d229ad2d689af61df325ee8d8f6aaa4a63d95fd10ca94ca31"
+   "size": 11566,
+   "sha256": "0755000a2a803e44770e2f5f0f1c064ac6d16515186177054d12384ba71c8bc6"
   },
   {
    "path": "families.json",
@@ -36,8 +36,8 @@
   },
   {
    "path": "technique.json",
-   "size": 562807,
-   "sha256": "29b9ff112797b6dc6d3cac2fdd256d5b6ed3689c2ef3b196892dfe2ee8e94107"
+   "size": 727926,
+   "sha256": "18cc5086244ff85b2f3bbbf02c270d83948567b1bcefe61045d9e2b768e3bd2a"
   }
  ],
  "rules": "ids are stable and never removed or renamed; technique items are keyed by exercise id; every technique point carries a tag (Н/М/З/Т) and source keys"
