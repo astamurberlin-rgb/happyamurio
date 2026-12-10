@@ -7236,6 +7236,60 @@
     ]
   },
   {
+    "code": "18009",
+    "en": "Mineral sparkling water, bottled, lightly mineralized (average)",
+    "fr": "Eau minérale, embouteillée, faiblement minéralisée (aliment moyen)",
+    "ru": "Минеральная вода бутилированная, слабой минерализации (усреднённые данные)",
+    "aliases": [
+      "eau minerale, embouteillee, faiblement mineralisee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18044",
+    "en": "Water, mineral (average)",
+    "fr": "Eau minérale (aliment moyen)",
+    "ru": "Минеральная вода (усреднённые данные)",
+    "aliases": [
+      "eau minerale (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18045",
+    "en": "Mineral still water, bottled (average)",
+    "fr": "Eau minérale, embouteilée, plate (aliment moyen)",
+    "ru": "Минеральная вода бутилированная негазированная (усреднённые данные)",
+    "aliases": [
+      "eau minerale, embouteilee, plate (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18046",
+    "en": "Mineral sparkling water, bottled (average)",
+    "fr": "Eau minérale, embouteilée, gazeuse (aliment moyen)",
+    "ru": "Минеральная вода бутилированная газированная (усреднённые данные)",
+    "aliases": [
+      "eau minerale, embouteilee, gazeuse (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18066",
+    "en": "Water, municipal",
+    "fr": "Eau du robinet",
+    "ru": "Вода водопроводная",
+    "aliases": [
+      "eau du robinet"
+    ]
+  },
+  {
+    "code": "18430",
+    "en": "Spring water, bottled",
+    "fr": "Eau de source gazeuse ou plate",
+    "ru": "Вода родниковая, газированная или негазированная",
+    "aliases": [
+      "eau de source gazeuse ou plate"
+    ]
+  },
+  {
     "code": "19000",
     "en": "Milk, bulk",
     "fr": "Lait de grand mélange, en vrac",
@@ -15550,6 +15604,744 @@
     "ru": "Плод хлебного дерева, свежий",
     "aliases": [
       "fruit a pain, cru"
+    ]
+  },
+  {
+    "code": "76000",
+    "en": "Mineral still water (Abatilles), bottled, lightly mineralized",
+    "fr": "Eau minérale Abatilles, embouteillée, plate, faiblement minéralisée (Arcachon, 33)",
+    "ru": "Минеральная вода Abatilles, бутилированная, негазированная, слабой минерализации (Аркашон, 33)",
+    "aliases": [
+      "eau minerale abatilles, embouteillee, plate, faiblement mineralisee (arcachon, 33)"
+    ]
+  },
+  {
+    "code": "76001",
+    "en": "Mineral still water (Aix-les-Bains), bottled, lightly mineralized",
+    "fr": "Eau minérale Aix-les-Bains, embouteillée, plate, faiblement minéralisée (Aix-les-Bains, 73)",
+    "ru": "Минеральная вода Aix-les-Bains, бутилированная, негазированная, слабой минерализации (Экс-ле-Бен, 73)",
+    "aliases": [
+      "eau minerale aix-les-bains, embouteillee, plate, faiblement mineralisee (aix-les-bains, 73)"
+    ]
+  },
+  {
+    "code": "76002",
+    "en": "Mineral sparkling water (Aziac), bottled, lightly mineralized",
+    "fr": "Eau minérale Aizac, embouteillée, gazeuse, faiblement minéralisée (Aizac, 07)",
+    "ru": "Минеральная вода Aizac, бутилированная, газированная, слабой минерализации (Эзак, 07)",
+    "aliases": [
+      "eau minerale aizac, embouteillee, gazeuse, faiblement mineralisee (aizac, 07)"
+    ]
+  },
+  {
+    "code": "76004",
+    "en": "Mineral still water (Amanda), bottled, strongly mineralized",
+    "fr": "Eau minérale Amanda, embouteillée, plate, riche en sels minéraux (St-Amand, 59)",
+    "ru": "Минеральная вода Amanda, бутилированная, негазированная, с высоким содержанием минеральных солей (Сент-Аман, 59)",
+    "aliases": [
+      "eau minerale amanda, embouteillee, plate, riche en sels mineraux (st-amand, 59)"
+    ]
+  },
+  {
+    "code": "76006",
+    "en": "Mineral sparkling water (Arcens), bottled, averagely mineralized",
+    "fr": "Eau minérale Arcens, embouteillée, gazeuse, moyennement minéralisée (Arcens, 07)",
+    "ru": "Минеральная вода Arcens, бутилированная, газированная, средней минерализации (Арсан, 07)",
+    "aliases": [
+      "eau minerale arcens, embouteillee, gazeuse, moyennement mineralisee (arcens, 07)"
+    ]
+  },
+  {
+    "code": "76007",
+    "en": "Mineral sparkling water (Ardesy), bottled, strongly mineralized",
+    "fr": "Eau minérale Ardesy, embouteillée, gazeuse, riche en sels minéraux (Ardes, 63)",
+    "ru": "Минеральная вода Ardesy, бутилированная, газированная, с высоким содержанием минеральных солей (Ард, 63)",
+    "aliases": [
+      "eau minerale ardesy, embouteillee, gazeuse, riche en sels mineraux (ardes, 63)"
+    ]
+  },
+  {
+    "code": "76010",
+    "en": "Mineral water (Celtic), bottled, very lightly mineralized",
+    "fr": "Eau minérale Celtic, embouteillée, gazeuse ou plate, très faiblement minéralisée (Niederbronn, 67)",
+    "ru": "Минеральная вода Celtic, бутилированная, газированная или негазированная, очень слабой минерализации (Нидерброн, 67)",
+    "aliases": [
+      "eau minerale celtic, embouteillee, gazeuse ou plate, tres faiblement mineralisee (niederbronn, 67)"
+    ]
+  },
+  {
+    "code": "76011",
+    "en": "Mineral still water (Chambon), bottled, lightly mineralized",
+    "fr": "Eau minérale Chambon, embouteillée, plate, faiblement minéralisée (Chambon, 45)",
+    "ru": "Минеральная вода Chambon, бутилированная, негазированная, слабой минерализации (Шамбон, 45)",
+    "aliases": [
+      "eau minerale chambon, embouteillee, plate, faiblement mineralisee (chambon, 45)"
+    ]
+  },
+  {
+    "code": "76012",
+    "en": "Mineral still water (Chantemerle), bottled, lightly mineralized",
+    "fr": "Eau minérale Chantemerle, embouteillée, plate, faiblement minéralisée (Le Pestrin, 07)",
+    "ru": "Минеральная вода Chantemerle, бутилированная, негазированная, слабой минерализации (Ле-Пестрен, 07)",
+    "aliases": [
+      "eau minerale chantemerle, embouteillee, plate, faiblement mineralisee (le pestrin, 07)"
+    ]
+  },
+  {
+    "code": "76013",
+    "en": "Mineral sparkling water (Chateauneuf), bottled, strongly mineralized",
+    "fr": "Eau minérale Chateauneuf, embouteillée, gazeuse, riche en sels minéraux (Chateauneuf, 63)",
+    "ru": "Минеральная вода Chateauneuf, бутилированная, газированная, с высоким содержанием минеральных солей (Шатонёф, 63)",
+    "aliases": [
+      "eau minerale chateauneuf, embouteillee, gazeuse, riche en sels mineraux (chateauneuf, 63)"
+    ]
+  },
+  {
+    "code": "76014",
+    "en": "Mineral sparkling water (Chateldon), bottled, strongly mineralized",
+    "fr": "Eau minérale Chateldon, embouteillée, gazeuse, riche en sels minéraux (Chateldon, 63)",
+    "ru": "Минеральная вода Chateldon, бутилированная, газированная, с высоким содержанием минеральных солей (Шательдон, 63)",
+    "aliases": [
+      "eau minerale chateldon, embouteillee, gazeuse, riche en sels mineraux (chateldon, 63)"
+    ]
+  },
+  {
+    "code": "76015",
+    "en": "Mineral still water (Clos de l'Abbaye), bottled, averagely mineralized",
+    "fr": "Eau minérale Clos de l'Abbaye, embouteillée, plate, moyennement minéralisée (St-Amand, 59)",
+    "ru": "Минеральная вода Clos de l'Abbaye, бутилированная, негазированная, средней минерализации (Сент-Аман, 59)",
+    "aliases": [
+      "eau minerale clos de l'abbaye, embouteillee, plate, moyennement mineralisee (st-amand, 59)"
+    ]
+  },
+  {
+    "code": "76016",
+    "en": "Mineral still water (Contrex), bottled, strongly mineralized",
+    "fr": "Eau minérale Contrex, embouteillée, plate, riche en sels minéraux (Contrexéville, 88)",
+    "ru": "Минеральная вода Contrex, бутилированная, негазированная, с высоким содержанием минеральных солей (Контрексевиль, 88)",
+    "aliases": [
+      "eau minerale contrex, embouteillee, plate, riche en sels mineraux (contrexeville, 88)"
+    ]
+  },
+  {
+    "code": "76017",
+    "en": "Mineral still water (Dax), bottled, averagely mineralized",
+    "fr": "Eau minérale Dax, embouteillée, plate, moyennement minéralisée (Dax, 40)",
+    "ru": "Минеральная вода Dax, бутилированная, негазированная, средней минерализации (Дакс, 40)",
+    "aliases": [
+      "eau minerale dax, embouteillee, plate, moyennement mineralisee (dax, 40)"
+    ]
+  },
+  {
+    "code": "76018",
+    "en": "Mineral sparkling water (Didier), bottled, strongly mineralized",
+    "fr": "Eau minérale Didier, embouteillée, gazeuse, riche en sels minéraux (Martinique)",
+    "ru": "Минеральная вода Didier, бутилированная, газированная, с высоким содержанием минеральных солей (Мартиника)",
+    "aliases": [
+      "eau minerale didier, embouteillee, gazeuse, riche en sels mineraux (martinique)"
+    ]
+  },
+  {
+    "code": "76019",
+    "en": "Mineral still water (Didier), bottled, strongly mineralized",
+    "fr": "Eau minérale Didier, embouteillée, plate, riche en sels minéraux (Martinique)",
+    "ru": "Минеральная вода Didier, бутилированная, негазированная, с высоким содержанием минеральных солей (Мартиника)",
+    "aliases": [
+      "eau minerale didier, embouteillee, plate, riche en sels mineraux (martinique)"
+    ]
+  },
+  {
+    "code": "76020",
+    "en": "Mineral still water (Evian), bottled, lightly mineralized",
+    "fr": "Eau minérale Evian, embouteillée, plate, faiblement minéralisée (Evian, 74)",
+    "ru": "Минеральная вода Evian, бутилированная, негазированная, слабой минерализации (Эвиан, 74)",
+    "aliases": [
+      "eau minerale evian, embouteillee, plate, faiblement mineralisee (evian, 74)"
+    ]
+  },
+  {
+    "code": "76022",
+    "en": "Mineral still water (Hépar), bottled, strongly mineralized",
+    "fr": "Eau minérale Hépar, embouteillée, plate, riche en sels minéraux (Vittel, 88)",
+    "ru": "Минеральная вода Hépar, бутилированная, негазированная, с высоким содержанием минеральных солей (Виттель, 88)",
+    "aliases": [
+      "eau minerale hepar, embouteillee, plate, riche en sels mineraux (vittel, 88)"
+    ]
+  },
+  {
+    "code": "76023",
+    "en": "Mineral sparkling water (Hydroxydase), bottled, strongly mineralized",
+    "fr": "Eau minérale Hydroxydase, embouteillée, gazeuse, riche en sels minéraux (Le Breuil sur Couze, 63)",
+    "ru": "Минеральная вода Hydroxydase, бутилированная, газированная, с высоким содержанием минеральных солей (Ле-Брёй-сюр-Куз, 63)",
+    "aliases": [
+      "eau minerale hydroxydase, embouteillee, gazeuse, riche en sels mineraux (le breuil sur couze, 63)"
+    ]
+  },
+  {
+    "code": "76024",
+    "en": "Mineral sparkling water (Vernière), bottled, averagely mineralized",
+    "fr": "Eau minérale Vernière, embouteillée, gazeuse, moyennement minéralisée (Les Aires, 34)",
+    "ru": "Минеральная вода Vernière, бутилированная, газированная, средней минерализации (Лез-Эр, 34)",
+    "aliases": [
+      "eau minerale verniere, embouteillee, gazeuse, moyennement mineralisee (les aires, 34)"
+    ]
+  },
+  {
+    "code": "76025",
+    "en": "Mineral still water (Luchon), bottled, lightly mineralized",
+    "fr": "Eau minérale Luchon, embouteillée, plate, faiblement minéralisée (Luchon, 31)",
+    "ru": "Минеральная вода Luchon, бутилированная, негазированная, слабой минерализации (Люшон, 31)",
+    "aliases": [
+      "eau minerale luchon, embouteillee, plate, faiblement mineralisee (luchon, 31)"
+    ]
+  },
+  {
+    "code": "76027",
+    "en": "Mineral water (Mont-Roucous, bottled, very lightly mineralized",
+    "fr": "Eau minérale Mont-Roucous, embouteillée, plate, très faiblement minéralisée (Lacaune, 81)",
+    "ru": "Минеральная вода Mont-Roucous, бутилированная, негазированная, очень слабой минерализации (Лакон, 81)",
+    "aliases": [
+      "eau minerale mont-roucous, embouteillee, plate, tres faiblement mineralisee (lacaune, 81)"
+    ]
+  },
+  {
+    "code": "76029",
+    "en": "Mineral water (Orée du bois), bottled, averagely mineralized",
+    "fr": "Eau minérale Orée du bois, embouteillée, plate, moyennement minéralisée (St-Amand, 59)",
+    "ru": "Минеральная вода Orée du bois, бутилированная, негазированная, средней минерализации (Сент-Аман, 59)",
+    "aliases": [
+      "eau minerale oree du bois, embouteillee, plate, moyennement mineralisee (st-amand, 59)"
+    ]
+  },
+  {
+    "code": "76030",
+    "en": "Mineral sparkling water (Orezza), bottled, averagely mineralized",
+    "fr": "Eau minérale Orezza, embouteillée, gazeuse, moyennement minéralisée (Rapaggio, 20B)",
+    "ru": "Минеральная вода Orezza, бутилированная, газированная, средней минерализации (Рападжо, 20B)",
+    "aliases": [
+      "eau minerale orezza, embouteillee, gazeuse, moyennement mineralisee (rapaggio, 20b)"
+    ]
+  },
+  {
+    "code": "76031",
+    "en": "Mineral sparkling water (Parot), bottled, averagely mineralized",
+    "fr": "Eau minérale Parot, embouteillée, gazeuse, moyennement minéralisée (St-Romain-le-Puy, 42)",
+    "ru": "Минеральная вода Parot, бутилированная, газированная, средней минерализации (Сен-Ромен-ле-Пюи, 42)",
+    "aliases": [
+      "eau minerale parot, embouteillee, gazeuse, moyennement mineralisee (st-romain-le-puy, 42)"
+    ]
+  },
+  {
+    "code": "76032",
+    "en": "Mineral water (Plancoet), bottled, lightly mineralized",
+    "fr": "Eau minérale Plancoet, embouteillée, gazeuse ou plate, faiblement minéralisée (Plancoet, 22)",
+    "ru": "Минеральная вода Plancoet, бутилированная, газированная или негазированная, слабой минерализации (Планкоэт, 22)",
+    "aliases": [
+      "eau minerale plancoet, embouteillee, gazeuse ou plate, faiblement mineralisee (plancoet, 22)"
+    ]
+  },
+  {
+    "code": "76033",
+    "en": "Mineral still water (Propiac), bottled, strongly mineralized",
+    "fr": "Eau minérale Propiac, embouteillée, plate, riche en sels minéraux (Propiac, 26)",
+    "ru": "Минеральная вода Propiac, бутилированная, негазированная, с высоким содержанием минеральных солей (Пропьяк, 26)",
+    "aliases": [
+      "eau minerale propiac, embouteillee, plate, riche en sels mineraux (propiac, 26)"
+    ]
+  },
+  {
+    "code": "76034",
+    "en": "Mineral sparkling water (Puits St Georges), bottled, averagely mineralized",
+    "fr": "Eau minérale Puits St-Georges, embouteillée, gazeuse, moyennement minéralisée (St-Romain-le-Puy, 42)",
+    "ru": "Минеральная вода Puits St-Georges, бутилированная, газированная, средней минерализации (Сен-Ромен-ле-Пюи, 42)",
+    "aliases": [
+      "eau minerale puits st-georges, embouteillee, gazeuse, moyennement mineralisee (st-romain-le-puy, 42)"
+    ]
+  },
+  {
+    "code": "76035",
+    "en": "Mineral sparkling water (Quézac), bottled, averagely mineralized",
+    "fr": "Eau minérale Quézac, embouteillée, gazeuse, moyennement minéralisée (Quézac, 48)",
+    "ru": "Минеральная вода Quézac, бутилированная, газированная, средней минерализации (Кезак, 48)",
+    "aliases": [
+      "eau minerale quezac, embouteillee, gazeuse, moyennement mineralisee (quezac, 48)"
+    ]
+  },
+  {
+    "code": "76036",
+    "en": "Mineral sparkling water (Reine des basaltes), bottled, averagely mineralized",
+    "fr": "Eau minérale Reine des basaltes, embouteillée, gazeuse, moyennement minéralisée (Asperjoc, 07)",
+    "ru": "Минеральная вода Reine des basaltes, бутилированная, газированная, средней минерализации (Аспержок, 07)",
+    "aliases": [
+      "eau minerale reine des basaltes, embouteillee, gazeuse, moyennement mineralisee (asperjoc, 07)"
+    ]
+  },
+  {
+    "code": "76037",
+    "en": "Mineral sparkling water (Rozana), bottled, strongly mineralized",
+    "fr": "Eau minérale Rozana, embouteillée, gazeuse, riche en sels minéraux (Beauregard, 63)",
+    "ru": "Минеральная вода Rozana, бутилированная, газированная, с высоким содержанием минеральных солей (Борегар, 63)",
+    "aliases": [
+      "eau minerale rozana, embouteillee, gazeuse, riche en sels mineraux (beauregard, 63)"
+    ]
+  },
+  {
+    "code": "76038",
+    "en": "Mineral still water (Sail-les-Bains), bottled, lightly mineralized",
+    "fr": "Eau minérale Sail-les-Bains, embouteillée, plate, faiblement minéralisée (Sail-les-Bains, 42)",
+    "ru": "Минеральная вода Sail-les-Bains, бутилированная, негазированная, слабой минерализации (Сай-ле-Бен, 42)",
+    "aliases": [
+      "eau minerale sail-les-bains, embouteillee, plate, faiblement mineralisee (sail-les-bains, 42)"
+    ]
+  },
+  {
+    "code": "76039",
+    "en": "Mineral sparkling water (Salvetat), bottled, averagely mineralized",
+    "fr": "Eau minérale Salvetat, embouteillée, gazeuse, moyennement minéralisée (La Salvetat, 34)",
+    "ru": "Минеральная вода Salvetat, бутилированная, газированная, средней минерализации (Ла-Сальвета, 34)",
+    "aliases": [
+      "eau minerale salvetat, embouteillee, gazeuse, moyennement mineralisee (la salvetat, 34)"
+    ]
+  },
+  {
+    "code": "76043",
+    "en": "Mineral water (St-Amand), bottled, averagely mineralized",
+    "fr": "Eau minérale St-Amand, embouteillée, gazeuse ou plate, moyennement minéralisée (St-Amand, 59)",
+    "ru": "Минеральная вода St-Amand, бутилированная, газированная или негазированная, средней минерализации (Сент-Аман, 59)",
+    "aliases": [
+      "eau minerale st-amand, embouteillee, gazeuse ou plate, moyennement mineralisee (st-amand, 59)"
+    ]
+  },
+  {
+    "code": "76044",
+    "en": "Mineral still water (St-Antonin), bottled, strongly mineralized",
+    "fr": "Eau minérale St-Antonin, embouteillée, plate, riche en sels minéraux (St-Antonin-Noble-Val, 82)",
+    "ru": "Минеральная вода St-Antonin, бутилированная, негазированная, с высоким содержанием минеральных солей (Сент-Антонен-Нобль-Валь, 82)",
+    "aliases": [
+      "eau minerale st-antonin, embouteillee, plate, riche en sels mineraux (st-antonin-noble-val, 82)"
+    ]
+  },
+  {
+    "code": "76046",
+    "en": "Mineral sparkling water (St-Diéry), bottled, strongly mineralized",
+    "fr": "Eau minérale St-Diéry, embouteillée, gazeuse, riche en sels minéraux (St-Diéry, 63)",
+    "ru": "Минеральная вода St-Diéry, бутилированная, газированная, с высоким содержанием минеральных солей (Сен-Дьери, 63)",
+    "aliases": [
+      "eau minerale st-diery, embouteillee, gazeuse, riche en sels mineraux (st-diery, 63)"
+    ]
+  },
+  {
+    "code": "76047",
+    "en": "Mineral sparkling water (Ste-Marguerite), bottled, averagely mineralized",
+    "fr": "Eau minérale Ste-Marguerite, embouteillée, gazeuse, moyennement minéralisée (St-Maurice, 63)",
+    "ru": "Минеральная вода Ste-Marguerite, бутилированная, газированная, средней минерализации (Сен-Морис, 63)",
+    "aliases": [
+      "eau minerale ste-marguerite, embouteillee, gazeuse, moyennement mineralisee (st-maurice, 63)"
+    ]
+  },
+  {
+    "code": "76049",
+    "en": "Mineral sparkling water (St-Yorre), bottled, strongly mineralized",
+    "fr": "Eau minérale St-Yorre, embouteillée, gazeuse, riche en sels minéraux (Saint-Yorre, 03)",
+    "ru": "Минеральная вода St-Yorre, бутилированная, газированная, с высоким содержанием минеральных солей (Сен-Йор, 03)",
+    "aliases": [
+      "eau minerale st-yorre, embouteillee, gazeuse, riche en sels mineraux (saint-yorre, 03)"
+    ]
+  },
+  {
+    "code": "76050",
+    "en": "Mineral still water (Thonon), bottled, lightly mineralized",
+    "fr": "Eau minérale Thonon, embouteillée, plate, faiblement minéralisée (Thonon, 74)",
+    "ru": "Минеральная вода Thonon, бутилированная, негазированная, слабой минерализации (Тонон, 74)",
+    "aliases": [
+      "eau minerale thonon, embouteillee, plate, faiblement mineralisee (thonon, 74)"
+    ]
+  },
+  {
+    "code": "76052",
+    "en": "Mineral sparkling water (Vals-Vivaraise), bottled, averagely mineralized",
+    "fr": "Eau minérale Vals-Vivaraise, embouteillée, gazeuse, moyennement minéralisée (Vals, 07)",
+    "ru": "Минеральная вода Vals-Vivaraise, бутилированная, газированная, средней минерализации (Вальс, 07)",
+    "aliases": [
+      "eau minerale vals-vivaraise, embouteillee, gazeuse, moyennement mineralisee (vals, 07)"
+    ]
+  },
+  {
+    "code": "76053",
+    "en": "Mineral sparkling water (Ventadour), bottled, lightly mineralized",
+    "fr": "Eau minérale Ventadour, embouteillée, gazeuse, faiblement minéralisée (Le Pestrin, 07)",
+    "ru": "Минеральная вода Ventadour, бутилированная, газированная, слабой минерализации (Ле-Пестрен, 07)",
+    "aliases": [
+      "eau minerale ventadour, embouteillee, gazeuse, faiblement mineralisee (le pestrin, 07)"
+    ]
+  },
+  {
+    "code": "76054",
+    "en": "Mineral sparkling water (Vernet), bottled, lightly mineralized",
+    "fr": "Eau minérale Vernet, embouteillée, gazeuse, faiblement minéralisée (Prades, 07)",
+    "ru": "Минеральная вода Vernet, бутилированная, газированная, слабой минерализации (Прад, 07)",
+    "aliases": [
+      "eau minerale vernet, embouteillee, gazeuse, faiblement mineralisee (prades, 07)"
+    ]
+  },
+  {
+    "code": "76055",
+    "en": "Mineral sparkling water (Vichy Célestins), bottled, strongly mineralized",
+    "fr": "Eau minérale Vichy Célestins, embouteillée, gazeuse, riche en sels minéraux (Saint-Yorre, 03)",
+    "ru": "Минеральная вода Vichy Célestins, бутилированная, газированная, с высоким содержанием минеральных солей (Сен-Йор, 03)",
+    "aliases": [
+      "eau minerale vichy celestins, embouteillee, gazeuse, riche en sels mineraux (saint-yorre, 03)"
+    ]
+  },
+  {
+    "code": "76056",
+    "en": "Mineral still water (Vittel), bottled, averagely mineralized",
+    "fr": "Eau minérale Vittel, embouteillée, plate, moyennement minéralisée (Vittel, 88)",
+    "ru": "Минеральная вода Vittel, бутилированная, негазированная, средней минерализации (Виттель, 88)",
+    "aliases": [
+      "eau minerale vittel, embouteillee, plate, moyennement mineralisee (vittel, 88)"
+    ]
+  },
+  {
+    "code": "76057",
+    "en": "Mineral still water (Volvic), bottled, lightly mineralized",
+    "fr": "Eau minérale Volvic, embouteillée, plate, faiblement minéralisée (Volvic, 63)",
+    "ru": "Минеральная вода Volvic, бутилированная, негазированная, слабой минерализации (Вольвик, 63)",
+    "aliases": [
+      "eau minerale volvic, embouteillee, plate, faiblement mineralisee (volvic, 63)"
+    ]
+  },
+  {
+    "code": "76058",
+    "en": "Mineral sparkling water (Volvic active), bottled, lightly mineralized",
+    "fr": "Eau minérale Volvic active, embouteillée, gazeuse, faiblement minéralisée (Volvic, 63)",
+    "ru": "Минеральная вода Volvic active, бутилированная, газированная, слабой минерализации (Вольвик, 63)",
+    "aliases": [
+      "eau minerale volvic active, embouteillee, gazeuse, faiblement mineralisee (volvic, 63)"
+    ]
+  },
+  {
+    "code": "76059",
+    "en": "Mineral water (Wattwiller), bottled, lightly mineralized",
+    "fr": "Eau minérale Wattwiller, embouteillée, gazeuse ou plate, faiblement minéraliséee (Wattwiller, 68)",
+    "ru": "Минеральная вода Wattwiller, бутилированная, газированная или негазированная, слабой минерализации (Ваттвиллер, 68)",
+    "aliases": [
+      "eau minerale wattwiller, embouteillee, gazeuse ou plate, faiblement mineraliseee (wattwiller, 68)"
+    ]
+  },
+  {
+    "code": "76060",
+    "en": "Mineral sparkling water (Perrier), bottled, lightly mineralized",
+    "fr": "Eau minérale Perrier, embouteillée, gazeuse, faiblement minéralisée (Vergèse, 30)",
+    "ru": "Минеральная вода Perrier, бутилированная, газированная, слабой минерализации (Вержез, 30)",
+    "aliases": [
+      "eau minerale perrier, embouteillee, gazeuse, faiblement mineralisee (vergese, 30)"
+    ]
+  },
+  {
+    "code": "76061",
+    "en": "Mineral sparkling water (Badoit), bottled, averagely mineralized",
+    "fr": "Eau minérale Badoit, embouteillée, gazeuse, moyennement minéralisée (St-Galmier, 42)",
+    "ru": "Минеральная вода Badoit, бутилированная, газированная, средней минерализации (Сен-Гальмье, 42)",
+    "aliases": [
+      "eau minerale badoit, embouteillee, gazeuse, moyennement mineralisee (st-galmier, 42)"
+    ]
+  },
+  {
+    "code": "76062",
+    "en": "Mineral still water (Avra), bottled, lightly mineralized",
+    "fr": "Eau minérale Avra, embouteillée, plate, faiblement minéralisée (Grèce)",
+    "ru": "Минеральная вода Avra, бутилированная, негазированная, слабой минерализации (Греция)",
+    "aliases": [
+      "eau minerale avra, embouteillee, plate, faiblement mineralisee (grece)"
+    ]
+  },
+  {
+    "code": "76063",
+    "en": "Mineral still water (Beckerich), bottled, lightly mineralized",
+    "fr": "Eau minérale Beckerich, embouteillée, plate, faiblement minéralisée (Luxembourg)",
+    "ru": "Минеральная вода Beckerich, бутилированная, негазированная, слабой минерализации (Люксембург)",
+    "aliases": [
+      "eau minerale beckerich, embouteillee, plate, faiblement mineralisee (luxembourg)"
+    ]
+  },
+  {
+    "code": "76065",
+    "en": "Mineral still water (Chaudfontaine), bottled, lightly mineralized",
+    "fr": "Eau minérale Chaudfontaine, embouteillée, plate, faiblement minéralisée (Belgique)",
+    "ru": "Минеральная вода Chaudfontaine, бутилированная, негазированная, слабой минерализации (Бельгия)",
+    "aliases": [
+      "eau minerale chaudfontaine, embouteillee, plate, faiblement mineralisee (belgique)"
+    ]
+  },
+  {
+    "code": "76066",
+    "en": "Mineral still water (Christinen Brunnen), bottled, averagely mineralized",
+    "fr": "Eau minérale Christinen Brunnen, embouteillée, plate, moyennement minéralisée (Allemagne)",
+    "ru": "Минеральная вода Christinen Brunnen, бутилированная, негазированная, средней минерализации (Германия)",
+    "aliases": [
+      "eau minerale christinen brunnen, embouteillee, plate, moyennement mineralisee (allemagne)"
+    ]
+  },
+  {
+    "code": "76067",
+    "en": "Mineral still water (Courmayer), bottled, strongly mineralized",
+    "fr": "Eau minérale Courmayeur, embouteillée, plate, riche en sels minéraux (Italie)",
+    "ru": "Минеральная вода Courmayeur, бутилированная, негазированная, с высоким содержанием минеральных солей (Италия)",
+    "aliases": [
+      "eau minerale courmayeur, embouteillee, plate, riche en sels mineraux (italie)"
+    ]
+  },
+  {
+    "code": "76069",
+    "en": "Mineral still water (Levissima), bottled, lightly mineralized",
+    "fr": "Eau minérale Levissima, embouteillée, plate, faiblement minéralisée (Italie)",
+    "ru": "Минеральная вода Levissima, бутилированная, негазированная, слабой минерализации (Италия)",
+    "aliases": [
+      "eau minerale levissima, embouteillee, plate, faiblement mineralisee (italie)"
+    ]
+  },
+  {
+    "code": "76070",
+    "en": "Mineral still water (Luso), bottled, very lightly mineralized",
+    "fr": "Eau minérale Luso, embouteillée, plate, très faiblement minéralisée (Portugal)",
+    "ru": "Минеральная вода Luso, бутилированная, негазированная, очень слабой минерализации (Португалия)",
+    "aliases": [
+      "eau minerale luso, embouteillee, plate, tres faiblement mineralisee (portugal)"
+    ]
+  },
+  {
+    "code": "76071",
+    "en": "Mineral still water (Néro), bottled, lightly mineralized",
+    "fr": "Eau minérale Néro, embouteillée, plate, faiblement minéralisée (Grèce)",
+    "ru": "Минеральная вода Néro, бутилированная, негазированная, слабой минерализации (Греция)",
+    "aliases": [
+      "eau minerale nero, embouteillee, plate, faiblement mineralisee (grece)"
+    ]
+  },
+  {
+    "code": "76072",
+    "en": "Mineral still water (Penacova), bottled, very lightly mineralized",
+    "fr": "Eau minérale Penacova, embouteillée, plate, très faiblement minéralisée (Portugal)",
+    "ru": "Минеральная вода Penacova, бутилированная, негазированная, очень слабой минерализации (Португалия)",
+    "aliases": [
+      "eau minerale penacova, embouteillee, plate, tres faiblement mineralisee (portugal)"
+    ]
+  },
+  {
+    "code": "76074",
+    "en": "Mineral water (San Bernardo), bottled, very lightly mineralized",
+    "fr": "Eau minérale San Bernardo, embouteillée, gazeuse ou plate, très faiblement minéralisée (Italie)",
+    "ru": "Минеральная вода San Bernardo, бутилированная, газированная или негазированная, очень слабой минерализации (Италия)",
+    "aliases": [
+      "eau minerale san bernardo, embouteillee, gazeuse ou plate, tres faiblement mineralisee (italie)"
+    ]
+  },
+  {
+    "code": "76075",
+    "en": "Mineral sparkling water (San Pellegrino), bottled, averagely mineralized",
+    "fr": "Eau minérale San Pellegrino, embouteillée, gazeuse, moyennement minéralisée (Italie)",
+    "ru": "Минеральная вода San Pellegrino, бутилированная, газированная, средней минерализации (Италия)",
+    "aliases": [
+      "eau minerale san pellegrino, embouteillee, gazeuse, moyennement mineralisee (italie)"
+    ]
+  },
+  {
+    "code": "76076",
+    "en": "Mineral water (Spa-Reine), bottled, averagely mineralized",
+    "fr": "Eau minérale Spa-Reine, embouteillée, gazeuse ou plate, moyennement minéralisée (Belgique)",
+    "ru": "Минеральная вода Spa-Reine, бутилированная, газированная или негазированная, средней минерализации (Бельгия)",
+    "aliases": [
+      "eau minerale spa-reine, embouteillee, gazeuse ou plate, moyennement mineralisee (belgique)"
+    ]
+  },
+  {
+    "code": "76078",
+    "en": "Mineral still water (Valvert), bottled, lightly mineralized",
+    "fr": "Eau minérale Valvert, embouteillée, plate, faiblement minéralisée (Belgique)",
+    "ru": "Минеральная вода Valvert, бутилированная, негазированная, слабой минерализации (Бельгия)",
+    "aliases": [
+      "eau minerale valvert, embouteillee, plate, faiblement mineralisee (belgique)"
+    ]
+  },
+  {
+    "code": "76079",
+    "en": "Mineral still water (Appollinaris), bottled, strongly mineralized",
+    "fr": "Eau minérale Appollinaris, embouteillée, plate, riche en sels minéraux (Allemagne)",
+    "ru": "Минеральная вода Appollinaris, бутилированная, негазированная, с высоким содержанием минеральных солей (Германия)",
+    "aliases": [
+      "eau minerale appollinaris, embouteillee, plate, riche en sels mineraux (allemagne)"
+    ]
+  },
+  {
+    "code": "76081",
+    "en": "Mineral still water (Biovive), bottled, lightly mineralized",
+    "fr": "Eau minérale Biovive, embouteillée, plate, faiblement minéralisée (Dax, 40)",
+    "ru": "Минеральная вода Biovive, бутилированная, негазированная, слабой минерализации (Дакс, 40)",
+    "aliases": [
+      "eau minerale biovive, embouteillee, plate, faiblement mineralisee (dax, 40)"
+    ]
+  },
+  {
+    "code": "76082",
+    "en": "Mineral still water (La Cairolle), bottled, strongly mineralized",
+    "fr": "Eau minérale La Cairolle, embouteillée, plate, riche en sels minéraux (Les Aires, 34)",
+    "ru": "Минеральная вода La Cairolle, бутилированная, негазированная, с высоким содержанием минеральных солей (Лез-Эр, 34)",
+    "aliases": [
+      "eau minerale la cairolle, embouteillee, plate, riche en sels mineraux (les aires, 34)"
+    ]
+  },
+  {
+    "code": "76083",
+    "en": "Mineral sparkling water (Cilaos), bottled, strongly mineralized",
+    "fr": "Eau minérale Cilaos, embouteillée, gazeuse, riche en sels minéraux (Cilaos, 974)",
+    "ru": "Минеральная вода Cilaos, бутилированная, газированная, с высоким содержанием минеральных солей (Силао, 974)",
+    "aliases": [
+      "eau minerale cilaos, embouteillee, gazeuse, riche en sels mineraux (cilaos, 974)"
+    ]
+  },
+  {
+    "code": "76085",
+    "en": "Mineral still water (La Française), bottled, strongly mineralized",
+    "fr": "Eau minérale La Française, embouteillée, plate, riche en sels minéraux (Propiac, 26)",
+    "ru": "Минеральная вода La Française, бутилированная, негазированная, с высоким содержанием минеральных солей (Пропьяк, 26)",
+    "aliases": [
+      "eau minerale la francaise, embouteillee, plate, riche en sels mineraux (propiac, 26)"
+    ]
+  },
+  {
+    "code": "76086",
+    "en": "Mineral still water (Montcalm), bottled, very lightly mineralized",
+    "fr": "Eau minérale Montcalm, embouteillée, plate, très faiblement minéralisée (Auzat, 09)",
+    "ru": "Минеральная вода Montcalm, бутилированная, негазированная, очень слабой минерализации (Оза, 09)",
+    "aliases": [
+      "eau minerale montcalm, embouteillee, plate, tres faiblement mineralisee (auzat, 09)"
+    ]
+  },
+  {
+    "code": "76087",
+    "en": "Mineral still water (Montclar), bottled, lightly mineralized",
+    "fr": "Eau minérale Montclar, embouteillée, plate, faiblement minéralisée (Montclar, 04)",
+    "ru": "Минеральная вода Montclar, бутилированная, негазированная, слабой минерализации (Монклар, 04)",
+    "aliases": [
+      "eau minerale montclar, embouteillee, plate, faiblement mineralisee (montclar, 04)"
+    ]
+  },
+  {
+    "code": "76088",
+    "en": "Mineral sparkling water (Nessel), bottled, averagely mineralized",
+    "fr": "Eau minérale Nessel, embouteillée, gazeuse, moyennement minéralisée (Soultzmatt, 68)",
+    "ru": "Минеральная вода Nessel, бутилированная, газированная, средней минерализации (Сульцмат, 68)",
+    "aliases": [
+      "eau minerale nessel, embouteillee, gazeuse, moyennement mineralisee (soultzmatt, 68)"
+    ]
+  },
+  {
+    "code": "76089",
+    "en": "Mineral sparkling water (Ogeu), bottled, lightly mineralized",
+    "fr": "Eau minérale Ogeu, embouteillée, gazeuse, faiblement minéralisée (Ogeu-les-Bains, 64)",
+    "ru": "Минеральная вода Ogeu, бутилированная, газированная, слабой минерализации (Ожё-ле-Бен, 64)",
+    "aliases": [
+      "eau minerale ogeu, embouteillee, gazeuse, faiblement mineralisee (ogeu-les-bains, 64)"
+    ]
+  },
+  {
+    "code": "76090",
+    "en": "Mineral still water (Ogeu), bottled, lightly mineralized",
+    "fr": "Eau minérale Ogeu, embouteillée, plate, faiblement minéralisée (Ogeu-les-Bains, 64)",
+    "ru": "Минеральная вода Ogeu, бутилированная, негазированная, слабой минерализации (Ожё-ле-Бен, 64)",
+    "aliases": [
+      "eau minerale ogeu, embouteillee, plate, faiblement mineralisee (ogeu-les-bains, 64)"
+    ]
+  },
+  {
+    "code": "76091",
+    "en": "Mineral still water (Prince Noir), bottled, strongly mineralized",
+    "fr": "Eau minérale Prince Noir, embouteillée, plate, riche en sels minéraux (St-Antonin-Noble-Val, 82)",
+    "ru": "Минеральная вода Prince Noir, бутилированная, негазированная, с высоким содержанием минеральных солей (Сент-Антонен-Нобль-Валь, 82)",
+    "aliases": [
+      "eau minerale prince noir, embouteillee, plate, riche en sels mineraux (st-antonin-noble-val, 82)"
+    ]
+  },
+  {
+    "code": "76092",
+    "en": "Mineral sparkling water (St-Alban), bottled, averagely mineralized",
+    "fr": "Eau minérale St-Alban, embouteillée, gazeuse, moyennement minéralisée (St-Alban, 42)",
+    "ru": "Минеральная вода St-Alban, бутилированная, газированная, средней минерализации (Сент-Альбан, 42)",
+    "aliases": [
+      "eau minerale st-alban, embouteillee, gazeuse, moyennement mineralisee (st-alban, 42)"
+    ]
+  },
+  {
+    "code": "76093",
+    "en": "Mineral sparkling water (St-Géron), bottled, averagely mineralized",
+    "fr": "Eau minérale St-Géron, embouteillée, gazeuse, moyennement minéralisée (St-Géron, 43)",
+    "ru": "Минеральная вода St-Géron, бутилированная, газированная, средней минерализации (Сен-Жерон, 43)",
+    "aliases": [
+      "eau minerale st-geron, embouteillee, gazeuse, moyennement mineralisee (st-geron, 43)"
+    ]
+  },
+  {
+    "code": "76094",
+    "en": "Mineral sparkling water (St-Michel-de-Mourcairol), bottled, averagely mineralized",
+    "fr": "Eau minérale St-Michel-de-Mourcairol, embouteillée, gazeuse, moyennement minéralisée (Les Aires, 34)",
+    "ru": "Минеральная вода St-Michel-de-Mourcairol, бутилированная, газированная, средней минерализации (Лез-Эр, 34)",
+    "aliases": [
+      "eau minerale st-michel-de-mourcairol, embouteillee, gazeuse, moyennement mineralisee (les aires, 34)"
+    ]
+  },
+  {
+    "code": "76095",
+    "en": "Mineral still water (Treignac), bottled, very lightly mineralized",
+    "fr": "Eau minérale Treignac, embouteillée, plate, très faiblement minéralisée (Treignac, 19)",
+    "ru": "Минеральная вода Treignac, бутилированная, негазированная, очень слабой минерализации (Треньяк, 19)",
+    "aliases": [
+      "eau minerale treignac, embouteillee, plate, tres faiblement mineralisee (treignac, 19)"
+    ]
+  },
+  {
+    "code": "76096",
+    "en": "Mineral sparkling water (Vals), bottled, averagely mineralized",
+    "fr": "Eau minérale Vals, embouteillée, gazeuse, moyennement minéralisée (Vals-les-Bains, 07)",
+    "ru": "Минеральная вода Vals, бутилированная, газированная, средней минерализации (Вальс-ле-Бен, 07)",
+    "aliases": [
+      "eau minerale vals, embouteillee, gazeuse, moyennement mineralisee (vals-les-bains, 07)"
+    ]
+  },
+  {
+    "code": "76097",
+    "en": "Mineral still water (Vauban), bottled, averagely mineralized",
+    "fr": "Eau minérale Vauban, embouteillée, plate, moyennement minéralisée (St-Amand-les-Eaux, 59)",
+    "ru": "Минеральная вода Vauban, бутилированная, негазированная, средней минерализации (Сент-Аман-лез-О, 59)",
+    "aliases": [
+      "eau minerale vauban, embouteillee, plate, moyennement mineralisee (st-amand-les-eaux, 59)"
+    ]
+  },
+  {
+    "code": "76101",
+    "en": "Mineral still water (Montblanc), bottled, lightly mineralized",
+    "fr": "Eau minérale Mont-Blanc, embouteillée, plate, faiblement minéralisée (Italie)",
+    "ru": "Минеральная вода Mont-Blanc, бутилированная, негазированная, слабой минерализации (Италия)",
+    "aliases": [
+      "eau minerale mont-blanc, embouteillee, plate, faiblement mineralisee (italie)"
+    ]
+  },
+  {
+    "code": "76102",
+    "en": "Mineral still water (Eden La Goa), bottled, lightly mineralized",
+    "fr": "Eau minérale Eden (La Goa), embouteillée, plate, faiblement minéralisée (Suisse)",
+    "ru": "Минеральная вода Eden (La Goa), бутилированная, негазированная, слабой минерализации (Швейцария)",
+    "aliases": [
+      "eau minerale eden (la goa), embouteillee, plate, faiblement mineralisee (suisse)"
+    ]
+  },
+  {
+    "code": "76103",
+    "en": "Mineral water (Velleminfroy), bottled, strongly mineralized",
+    "fr": "Eau minérale Velleminfroy, embouteillée, gazeuse ou plate, riche en sels minéraux (Chatenois, 70)",
+    "ru": "Минеральная вода Velleminfroy, бутилированная, газированная или негазированная, с высоким содержанием минеральных солей (Шатенуа, 70)",
+    "aliases": [
+      "eau minerale velleminfroy, embouteillee, gazeuse ou plate, riche en sels mineraux (chatenois, 70)"
     ]
   }
 ]
