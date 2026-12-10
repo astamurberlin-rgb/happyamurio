@@ -3095,6 +3095,33 @@
     ]
   },
   {
+    "code": "9230",
+    "en": "Pop-corn or popped maize, with oil, salted",
+    "fr": "Pop-corn ou maïs éclaté, à l'huile, salé",
+    "ru": "Попкорн с маслом, солёный",
+    "aliases": [
+      "pop-corn ou mais eclate, a l'huile, sale"
+    ]
+  },
+  {
+    "code": "9231",
+    "en": "Pop-corn or air-popped maize, without oil, unsalted",
+    "fr": "Pop-corn ou maïs éclaté, sans huile, non salé",
+    "ru": "Попкорн без масла, несолёный",
+    "aliases": [
+      "pop-corn ou mais eclate, sans huile, non sale"
+    ]
+  },
+  {
+    "code": "9232",
+    "en": "Pop-corn or popped maize, with caramel",
+    "fr": "Pop-corn ou maïs éclaté, au caramel",
+    "ru": "Попкорн с карамелью",
+    "aliases": [
+      "pop-corn ou mais eclate, au caramel"
+    ]
+  },
+  {
     "code": "9310",
     "en": "Oat, raw",
     "fr": "Avoine, crue",
@@ -18610,6 +18637,231 @@
     "aliases": [
       "pate a pizza, preemballee, crue",
       "сырой"
+    ]
+  },
+  {
+    "code": "38104",
+    "en": "Prawn crackers",
+    "fr": "Chips, beignet ou pétale à la crevette",
+    "ru": "Креветочные чипсы, лепестки или закуска в кляре",
+    "aliases": [
+      "chips, beignet ou petale a la crevette"
+    ]
+  },
+  {
+    "code": "38105",
+    "en": "Maiz/corn chips or tortilla chips, flavoured",
+    "fr": "Chips de maïs ou tortilla chips, aromatisé",
+    "ru": "Кукурузные чипсы или чипсы из тортильи, со вкусовой добавкой",
+    "aliases": [
+      "chips de mais ou tortilla chips, aromatise"
+    ]
+  },
+  {
+    "code": "38106",
+    "en": "Puffed salty snacks, potato flavour",
+    "fr": "Biscuit ou cracker apéritif, soufflé, goût pomme de terre",
+    "ru": "Закусочное печенье или крекеры, воздушные, со вкусом картофеля",
+    "aliases": [
+      "biscuit ou cracker aperitif, souffle, gout pomme de terre"
+    ]
+  },
+  {
+    "code": "38107",
+    "en": "Salty snacks, crackers, mini pretzels or sticks",
+    "fr": "Biscuit ou cracker apéritif, mini bretzel ou sticks",
+    "ru": "Закусочное печенье или крекеры в виде мини-кренделей или палочек",
+    "aliases": [
+      "biscuit ou cracker aperitif, mini bretzel ou sticks"
+    ]
+  },
+  {
+    "code": "38109",
+    "en": "Salty snack, filled, prepacked",
+    "fr": "Biscuit apéritif, mini-chou fourré, préemballé",
+    "ru": "Закусочное печенье в виде миниатюрных заварных булочек с начинкой, в заводской упаковке",
+    "aliases": [
+      "biscuit aperitif, mini-chou fourre, preemballe"
+    ]
+  },
+  {
+    "code": "38399",
+    "en": "Salty snacks, crackers (average)",
+    "fr": "Biscuit ou cracker apéritif (aliment moyen)",
+    "ru": "Закусочное печенье или крекеры (усреднённые данные)",
+    "aliases": [
+      "biscuit ou cracker aperitif (aliment moyen)"
+    ]
+  },
+  {
+    "code": "38401",
+    "en": "Salty snacks, crackers, made from wheat, with cheese",
+    "fr": "Biscuit ou cracker apéritif, à base de blé, au fromage",
+    "ru": "Закусочное печенье или крекеры из пшеницы, с сыром",
+    "aliases": [
+      "biscuit ou cracker aperitif, a base de ble, au fromage"
+    ]
+  },
+  {
+    "code": "38402",
+    "en": "Salty snacks, crackers, made from wheat, plain or flavoured",
+    "fr": "Biscuit ou cracker apéritif, à base de blé, nature ou aromatisé",
+    "ru": "Закусочное печенье или крекеры из пшеницы, без вкусовых добавок или с ними",
+    "aliases": [
+      "biscuit ou cracker aperitif, a base de ble, nature ou aromatise"
+    ]
+  },
+  {
+    "code": "38403",
+    "en": "Salty snacks, crackers, made from wheat, plain, reduced fat",
+    "fr": "Biscuit ou cracker apéritif, à base de blé, nature, allégé en matière grasse",
+    "ru": "Закусочное печенье или крекеры из пшеницы, без вкусовых добавок, пониженной жирности",
+    "aliases": [
+      "biscuit ou cracker aperitif, a base de ble, nature, allege en matiere grasse"
+    ]
+  },
+  {
+    "code": "38404",
+    "en": "Puffed salty snacks, peanut flavour",
+    "fr": "Biscuit ou cracker apéritif, soufflé, goût cacahuète",
+    "ru": "Закусочное печенье или крекеры, воздушные, со вкусом арахиса",
+    "aliases": [
+      "biscuit ou cracker aperitif, souffle, gout cacahuete"
+    ]
+  },
+  {
+    "code": "38405",
+    "en": "Salty snacks, crackers, made from potato",
+    "fr": "Biscuit ou cracker apéritif, tuile, à base de pomme de terre",
+    "ru": "Закусочное печенье или крекеры из картофеля, в форме изогнутых пластинок",
+    "aliases": [
+      "biscuit ou cracker aperitif, tuile, a base de pomme de terre"
+    ]
+  },
+  {
+    "code": "38406",
+    "en": "Peanuts coated with savoury biscuit (with salt or flavoured)",
+    "fr": "Cacahuète enrobée d'un biscuit salé ou aromatisé, pour apéritif",
+    "ru": "Арахис в оболочке из солёного или ароматизированного печенья, закусочный",
+    "aliases": [
+      "cacahuete enrobee d'un biscuit sale ou aromatise, pour aperitif"
+    ]
+  },
+  {
+    "code": "38407",
+    "en": "Salty snacks, crackers, puff pastry, without cheese",
+    "fr": "Biscuit ou cracker apéritif, feuilleté (flûtes, torsades, palmiers…), sans fromage",
+    "ru": "Закусочное печенье или крекеры из слоёного теста (палочки, спиральки, ушки и другие формы), без сыра",
+    "aliases": [
+      "biscuit ou cracker aperitif, feuillete (flutes, torsades, palmiers…), sans fromage"
+    ]
+  },
+  {
+    "code": "38408",
+    "en": "Salted crispy crepe, filled, prepacked",
+    "fr": "Biscuit apéritif, crêpe dentelle fourrée, préemballée",
+    "ru": "Закусочное печенье в виде тонкой хрустящей трубочки из блинного теста с начинкой, в заводской упаковке",
+    "aliases": [
+      "biscuit aperitif, crepe dentelle fourree, preemballee"
+    ]
+  },
+  {
+    "code": "38410",
+    "en": "Salty snacks, crackers, puff pastry, with cheese",
+    "fr": "Biscuit ou cracker apéritif, feuilleté (flûtes, torsades, palmiers…), au fromage",
+    "ru": "Закусочное печенье или крекеры из слоёного теста (палочки, спиральки, ушки и другие формы), с сыром",
+    "aliases": [
+      "biscuit ou cracker aperitif, feuillete (flutes, torsades, palmiers…), au fromage"
+    ]
+  },
+  {
+    "code": "38411",
+    "en": "Salty snacks, crackers, made from wheat, various types",
+    "fr": "Biscuit ou cracker apéritif, à base de blé, assortiment",
+    "ru": "Закусочное печенье или крекеры из пшеницы, ассорти",
+    "aliases": [
+      "biscuit ou cracker aperitif, a base de ble, assortiment"
+    ]
+  },
+  {
+    "code": "38413",
+    "en": "Salty snacks, crackers, mini waffle, filled",
+    "fr": "Biscuit ou cracker apéritif, gaufrette fourrée",
+    "ru": "Закусочное печенье или крекеры в виде вафель с начинкой",
+    "aliases": [
+      "biscuit ou cracker aperitif, gaufrette fourree"
+    ]
+  },
+  {
+    "code": "38414",
+    "en": "Grissini or bread stick, with sesame",
+    "fr": "Gressin, au sésame",
+    "ru": "Гриссини (хлебные палочки) с кунжутом",
+    "aliases": [
+      "gressin, au sesame"
+    ]
+  },
+  {
+    "code": "38415",
+    "en": "Grissini or bread stick, with sesame, reduced fat",
+    "fr": "Gressin, au sésame, allégé en matière grasse",
+    "ru": "Гриссини (хлебные палочки) с кунжутом, пониженной жирности",
+    "aliases": [
+      "gressin, au sesame, allege en matiere grasse"
+    ]
+  },
+  {
+    "code": "38416",
+    "en": "Salty snacks, crackers made from rice and coated peanuts, japanese style",
+    "fr": "Biscuit ou cracker apéritif, à base de riz et cacahuètes enrobées, mélange japonais",
+    "ru": "Закусочная японская смесь рисовых крекеров и арахиса в оболочке",
+    "aliases": [
+      "biscuit ou cracker aperitif, a base de riz et cacahuetes enrobees, melange japonais"
+    ]
+  },
+  {
+    "code": "38417",
+    "en": "Maize/corn chips or tortilla chips, plain",
+    "fr": "Chips de maïs ou tortilla chips, nature",
+    "ru": "Кукурузные чипсы или чипсы из тортильи, без вкусовых добавок",
+    "aliases": [
+      "chips de mais ou tortilla chips, nature"
+    ]
+  },
+  {
+    "code": "38419",
+    "en": "Puffed salty snacks, bacon flavour",
+    "fr": "Biscuit ou cracker apéritif, soufflé, goût bacon",
+    "ru": "Закусочное печенье или крекеры, воздушные, со вкусом бекона",
+    "aliases": [
+      "biscuit ou cracker aperitif, souffle, gout bacon"
+    ]
+  },
+  {
+    "code": "38420",
+    "en": "Puffed salty snacks, plain",
+    "fr": "Biscuit ou cracker apéritif, soufflé, nature",
+    "ru": "Закусочное печенье или крекеры, воздушные, без вкусовых добавок",
+    "aliases": [
+      "biscuit ou cracker aperitif, souffle, nature"
+    ]
+  },
+  {
+    "code": "38421",
+    "en": "Puffed salty snacks, cheese flavour",
+    "fr": "Biscuit ou cracker apéritif, soufflé, goût fromage",
+    "ru": "Закусочное печенье или крекеры, воздушные, со вкусом сыра",
+    "aliases": [
+      "biscuit ou cracker aperitif, souffle, gout fromage"
+    ]
+  },
+  {
+    "code": "38422",
+    "en": "Puffed salty snacks (average)",
+    "fr": "Biscuit ou cracker apéritif, soufflé, sans précision (aliment moyen)",
+    "ru": "Закусочное печенье или крекеры, воздушные, без уточнения вида (усреднённые данные)",
+    "aliases": [
+      "biscuit ou cracker aperitif, souffle, sans precision (aliment moyen)"
     ]
   },
   {
