@@ -837,6 +837,15 @@
     ]
   },
   {
+    "code": "4090",
+    "en": "Potato starch",
+    "fr": "Fécule de pomme de terre",
+    "ru": "Крахмал картофельный",
+    "aliases": [
+      "fecule de pomme de terre"
+    ]
+  },
+  {
     "code": "5000",
     "en": "Beer, dark",
     "fr": "Bière brune",
@@ -1804,6 +1813,28 @@
     ]
   },
   {
+    "code": "6584",
+    "en": "Meat, white, cooked (average)",
+    "fr": "Viande blanche, cuite (aliment moyen)",
+    "ru": "Мясо белое, приготовленное (усреднённые данные)",
+    "aliases": [
+      "viande blanche, cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "6585",
+    "en": "Red meat, cooked (average)",
+    "fr": "Viande rouge, cuite (aliment moyen)",
+    "ru": "Мясо красное, приготовленное (усреднённые данные)",
+    "aliases": [
+      "viande rouge, cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "6590",
     "en": "Veal, neck, raw",
     "fr": "Veau, collier cru",
@@ -1923,6 +1954,17 @@
     "ru": "Конина, внутренняя часть тазобедренного отруба, запечённая в духовке",
     "aliases": [
       "cheval, tende de tranche rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "6999",
+    "en": "Meat, cooked (average)",
+    "fr": "Viande cuite (aliment moyen)",
+    "ru": "Мясо приготовленное (усреднённые данные)",
+    "aliases": [
+      "viande cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -3164,6 +3206,177 @@
     ]
   },
   {
+    "code": "9410",
+    "en": "Wheat flour, type 110",
+    "fr": "Farine de blé tendre ou froment T110",
+    "ru": "Мука из мягкой пшеницы, тип Т110",
+    "aliases": [
+      "farine de ble tendre ou froment t110"
+    ]
+  },
+  {
+    "code": "9415",
+    "en": "Wheat flour, type 150",
+    "fr": "Farine de blé tendre ou froment T150",
+    "ru": "Мука из мягкой пшеницы, тип Т150",
+    "aliases": [
+      "farine de ble tendre ou froment t150"
+    ]
+  },
+  {
+    "code": "9435",
+    "en": "Wheat flour, type 65",
+    "fr": "Farine de blé tendre ou froment T65",
+    "ru": "Мука из мягкой пшеницы, тип Т65",
+    "aliases": [
+      "farine de ble tendre ou froment t65"
+    ]
+  },
+  {
+    "code": "9436",
+    "en": "Wheat flour, type 55 (for bread)",
+    "fr": "Farine de blé tendre ou froment T55 (pour pains)",
+    "ru": "Мука из мягкой пшеницы, тип Т55 (для хлеба)",
+    "aliases": [
+      "farine de ble tendre ou froment t55 (pour pains)"
+    ]
+  },
+  {
+    "code": "9437",
+    "en": "Wheat flour, self-raising",
+    "fr": "Farine de blé tendre ou froment avec levure incorporée",
+    "ru": "Мука из мягкой пшеницы с разрыхлителем",
+    "aliases": [
+      "farine de ble tendre ou froment avec levure incorporee"
+    ]
+  },
+  {
+    "code": "9440",
+    "en": "Wheat flour, type 45 (for pastry)",
+    "fr": "Farine de blé tendre ou froment T45 (pour pâtisserie)",
+    "ru": "Мука из мягкой пшеницы, тип Т45 (для кондитерских изделий)",
+    "aliases": [
+      "farine de ble tendre ou froment t45 (pour patisserie)"
+    ]
+  },
+  {
+    "code": "9445",
+    "en": "Wheat flour, type 80",
+    "fr": "Farine de blé tendre ou froment T80",
+    "ru": "Мука из мягкой пшеницы, тип Т80",
+    "aliases": [
+      "farine de ble tendre ou froment t80"
+    ]
+  },
+  {
+    "code": "9480",
+    "en": "Spelt flour",
+    "fr": "Farine d'épeautre (grand épeautre)",
+    "ru": "Мука из спельты",
+    "aliases": [
+      "farine d'epeautre (grand epeautre)"
+    ]
+  },
+  {
+    "code": "9510",
+    "en": "Maize/corn starch",
+    "fr": "Amidon de maïs ou fécule de maïs",
+    "ru": "Крахмал кукурузный",
+    "aliases": [
+      "amidon de mais ou fecule de mais"
+    ]
+  },
+  {
+    "code": "9520",
+    "en": "Rice flour",
+    "fr": "Farine de riz",
+    "ru": "Мука рисовая",
+    "aliases": [
+      "farine de riz"
+    ]
+  },
+  {
+    "code": "9530",
+    "en": "Rye flour, type 170",
+    "fr": "Farine de seigle T170",
+    "ru": "Мука ржаная, тип Т170",
+    "aliases": [
+      "farine de seigle t170"
+    ]
+  },
+  {
+    "code": "9532",
+    "en": "Rye flour, type 85",
+    "fr": "Farine de seigle T85",
+    "ru": "Мука ржаная, тип Т85",
+    "aliases": [
+      "farine de seigle t85"
+    ]
+  },
+  {
+    "code": "9533",
+    "en": "Rye flour, type 130",
+    "fr": "Farine de seigle T130",
+    "ru": "Мука ржаная, тип Т130",
+    "aliases": [
+      "farine de seigle t130"
+    ]
+  },
+  {
+    "code": "9540",
+    "en": "Buckwheat flour",
+    "fr": "Farine de sarrasin",
+    "ru": "Мука гречневая",
+    "aliases": [
+      "farine de sarrasin"
+    ]
+  },
+  {
+    "code": "9545",
+    "en": "Maize/corn flour",
+    "fr": "Farine de maïs",
+    "ru": "Мука кукурузная",
+    "aliases": [
+      "farine de mais"
+    ]
+  },
+  {
+    "code": "9550",
+    "en": "Barley flour",
+    "fr": "Farine d'orge",
+    "ru": "Мука ячменная",
+    "aliases": [
+      "farine d'orge"
+    ]
+  },
+  {
+    "code": "9555",
+    "en": "Millet flour",
+    "fr": "Farine de millet",
+    "ru": "Мука просяная",
+    "aliases": [
+      "farine de millet"
+    ]
+  },
+  {
+    "code": "9570",
+    "en": "Chestnut flour",
+    "fr": "Farine de châtaigne",
+    "ru": "Мука каштановая",
+    "aliases": [
+      "farine de chataigne"
+    ]
+  },
+  {
+    "code": "9580",
+    "en": "Chick pea flour",
+    "fr": "Farine de pois chiche",
+    "ru": "Мука нутовая",
+    "aliases": [
+      "farine de pois chiche"
+    ]
+  },
+  {
     "code": "9610",
     "en": "Durum wheat semolina, raw",
     "fr": "Semoule de blé dur, crue",
@@ -4153,6 +4366,15 @@
     ]
   },
   {
+    "code": "11017",
+    "en": "Salt, white (sea, igneous or rock), no fortification",
+    "fr": "Sel blanc alimentaire, non iodé, non fluoré (marin, ignigène ou gemme)",
+    "ru": "Соль белая пищевая, без йода и фтора (морская, выварочная или каменная)",
+    "aliases": [
+      "sel blanc alimentaire, non iode, non fluore (marin, ignigene ou gemme)"
+    ]
+  },
+  {
     "code": "11019",
     "en": "White pepper, powder",
     "fr": "Poivre blanc, poudre",
@@ -4301,6 +4523,15 @@
     ]
   },
   {
+    "code": "11044",
+    "en": "Salt, with celery",
+    "fr": "Sel au céleri",
+    "ru": "Соль сельдерейная",
+    "aliases": [
+      "sel au celeri"
+    ]
+  },
+  {
     "code": "11048",
     "en": "Nutmeg",
     "fr": "Noix de muscade",
@@ -4361,6 +4592,15 @@
     "ru": "Ваниль, стручок",
     "aliases": [
       "vanille, gousse"
+    ]
+  },
+  {
+    "code": "11058",
+    "en": "Salt, white (sea, igneous or rock), iodine added, no fluride added",
+    "fr": "Sel blanc alimentaire, iodé, non fluoré (marin, ignigène ou gemme)",
+    "ru": "Соль белая пищевая йодированная, без фтора (морская, выварочная или каменная)",
+    "aliases": [
+      "sel blanc alimentaire, iode, non fluore (marin, ignigene ou gemme)"
     ]
   },
   {
@@ -4491,6 +4731,24 @@
     ]
   },
   {
+    "code": "11082",
+    "en": "Salt, pure sea salt, no fortification",
+    "fr": "Fleur de sel, non iodée, non fluorée",
+    "ru": "Соль морская цветочная, без йода и фтора",
+    "aliases": [
+      "fleur de sel, non iodee, non fluoree"
+    ]
+  },
+  {
+    "code": "11083",
+    "en": "Salt, sea salt, grey, no fortification",
+    "fr": "Sel marin gris, non iodé, non fluoré",
+    "ru": "Соль морская серая, без йода и фтора",
+    "aliases": [
+      "sel marin gris, non iode, non fluore"
+    ]
+  },
+  {
     "code": "11088",
     "en": "Cayenne pepper, powder",
     "fr": "Poivre de Cayenne ou piment de Cayenne, poudre",
@@ -4543,6 +4801,15 @@
     "ru": "Шнитт-лук, сушёный",
     "aliases": [
       "ciboulette, sechee"
+    ]
+  },
+  {
+    "code": "11096",
+    "en": "Salt, white (sea, igneous or rock), iodine added, fluoride added 25 mg/100 g",
+    "fr": "Sel blanc alimentaire, iodé, fluoré à 25 mg /100 g (marin, ignigène ou gemme)",
+    "ru": "Соль белая пищевая йодированная и фторированная (25 мг фтора на 100 г), морская, выварочная или каменная",
+    "aliases": [
+      "sel blanc alimentaire, iode, fluore a 25 mg /100 g (marin, ignigene ou gemme)"
     ]
   },
   {
@@ -5690,6 +5957,15 @@
     ]
   },
   {
+    "code": "12775",
+    "en": "Cheese mix, grated, from cow's milk",
+    "fr": "Mélange de fromages râpés (ex : spécial gratins, spécial pâtes, spécial pizzas…)",
+    "ru": "Смесь тёртых сыров (например, для гратена, пасты или пиццы)",
+    "aliases": [
+      "melange de fromages rapes (ex : special gratins, special pates, special pizzas…)"
+    ]
+  },
+  {
     "code": "12776",
     "en": "Raclette cheese, from cow's milk, from Savoy",
     "fr": "Raclette de Savoie (fromage)",
@@ -5931,6 +6207,15 @@
     "ru": "Козий сыр, прессованный неварёный, типа том или козьей гауды",
     "aliases": [
       "fromage de chevre a pate pressee non cuite, type tomme ou tome ou gouda de chevre"
+    ]
+  },
+  {
+    "code": "12999",
+    "en": "Cheese (average)",
+    "fr": "Fromage (aliment moyen)",
+    "ru": "Сыр (усреднённые данные)",
+    "aliases": [
+      "fromage (aliment moyen)"
     ]
   },
   {
@@ -9862,6 +10147,15 @@
     ]
   },
   {
+    "code": "20915",
+    "en": "Soya flour, wholegrain",
+    "fr": "Farine de soja complète",
+    "ru": "Мука соевая цельная",
+    "aliases": [
+      "farine de soja complete"
+    ]
+  },
+  {
     "code": "20921",
     "en": "Soy dessert, flavoured, with sugar(s), not fortified, refrigerated",
     "fr": "Dessert au soja, aromatisé, sucré, non enrichi, rayon frais",
@@ -10466,6 +10760,180 @@
     ]
   },
   {
+    "code": "23399",
+    "en": "Short crust pastry, prepacked, cooked (average)",
+    "fr": "Pâte brisée, préemballée, cuite (aliment moyen)",
+    "ru": "Тесто рубленое для пирога, в заводской упаковке, выпеченное (усреднённые данные)",
+    "aliases": [
+      "pate brisee, preemballee, cuite (aliment moyen)"
+    ]
+  },
+  {
+    "code": "23402",
+    "en": "Thin-crust pizza dough, prepacked, raw",
+    "fr": "Pâte à pizza fine, préemballée, crue",
+    "ru": "Тонкое тесто для пиццы, в заводской упаковке, сырое",
+    "aliases": [
+      "pate a pizza fine, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23410",
+    "en": "Short crust pastry, with vegetal fat, prepacked, raw",
+    "fr": "Pâte brisée, matière grasse végétale, préemballée, crue",
+    "ru": "Тесто рубленое для пирога на растительном жире, в заводской упаковке, сырое",
+    "aliases": [
+      "pate brisee, matiere grasse vegetale, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23412",
+    "en": "Short crust pastry, with vegetal fat, prepacked, cooked",
+    "fr": "Pâte brisée, matière grasse végétale, préemballée, cuite",
+    "ru": "Тесто рубленое для пирога на растительном жире, в заводской упаковке, выпеченное",
+    "aliases": [
+      "pate brisee, matiere grasse vegetale, preemballee, cuite"
+    ]
+  },
+  {
+    "code": "23414",
+    "en": "Short crust pastry, pure butter, prepacked, raw",
+    "fr": "Pâte brisée, pur beurre, préemballée, crue",
+    "ru": "Тесто рубленое для пирога на сливочном масле, в заводской упаковке, сырое",
+    "aliases": [
+      "pate brisee, pur beurre, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23415",
+    "en": "Short crust pastry, pure butter, frozen, prepacked, raw",
+    "fr": "Pâte brisée, pur beurre, surgelée, préemballée, crue",
+    "ru": "Тесто рубленое для пирога на сливочном масле, замороженное, в заводской упаковке, сырое",
+    "aliases": [
+      "pate brisee, pur beurre, surgelee, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23416",
+    "en": "Short crust pastryt, pure butter, prepacked, cooked",
+    "fr": "Pâte brisée, pur beurre, préemballée, cuite",
+    "ru": "Тесто рубленое для пирога на сливочном масле, в заводской упаковке, выпеченное",
+    "aliases": [
+      "pate brisee, pur beurre, preemballee, cuite"
+    ]
+  },
+  {
+    "code": "23420",
+    "en": "Puff pastry, with vegetal fat, prepacked, raw",
+    "fr": "Pâte feuilletée, matière grasse végétale, crue",
+    "ru": "Тесто слоёное на растительном жире, сырое",
+    "aliases": [
+      "pate feuilletee, matiere grasse vegetale, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23424",
+    "en": "Puff pastry, pure butter, prepacked, raw",
+    "fr": "Pâte feuilletée, pur beurre, préemballée, crue",
+    "ru": "Тесто слоёное на сливочном масле, в заводской упаковке, сырое",
+    "aliases": [
+      "pate feuilletee, pur beurre, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23425",
+    "en": "Puff pastry, pure butter, frozen, prepacked, raw",
+    "fr": "Pâte feuilletée, pur beurre, surgelée, préemballée, crue",
+    "ru": "Тесто слоёное на сливочном масле, замороженное, в заводской упаковке, сырое",
+    "aliases": [
+      "pate feuilletee, pur beurre, surgelee, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23426",
+    "en": "Puff pastry, pure butter, prepacked, cooked",
+    "fr": "Pâte feuilletée, pur beurre, préemballée, cuite",
+    "ru": "Тесто слоёное на сливочном масле, в заводской упаковке, выпеченное",
+    "aliases": [
+      "pate feuilletee, pur beurre, preemballee, cuite"
+    ]
+  },
+  {
+    "code": "23430",
+    "en": "Khatfa (phyllo or filo pastry sheets), prepacked, dry cooked, without fat",
+    "fr": "Feuille de brick ou khatfa, préemballée, cuite à sec sans matière grasse",
+    "ru": "Лист теста брик или хатфа, в заводской упаковке, приготовленный без добавления жира",
+    "aliases": [
+      "feuille de brick ou khatfa, preemballee, cuite a sec sans matiere grasse",
+      "варёный"
+    ]
+  },
+  {
+    "code": "23440",
+    "en": "Shortbread dough, prepacked, raw",
+    "fr": "Pâte sablée, préemballée, crue",
+    "ru": "Тесто песочное, в заводской упаковке, сырое",
+    "aliases": [
+      "pate sablee, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23442",
+    "en": "Shortbread dough, prepacked, cooked",
+    "fr": "Pâte sablée, préemballée, cuite",
+    "ru": "Тесто песочное, в заводской упаковке, выпеченное",
+    "aliases": [
+      "pate sablee, preemballee, cuite"
+    ]
+  },
+  {
+    "code": "23444",
+    "en": "Shortbread dough, pure butter, prepacked, raw",
+    "fr": "Pâte sablée, pur beurre, préemballée, crue",
+    "ru": "Тесто песочное на сливочном масле, в заводской упаковке, сырое",
+    "aliases": [
+      "pate sablee, pur beurre, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23445",
+    "en": "Phyllo or filo dough, raw",
+    "fr": "Pâte phyllo ou pâte filo, crue",
+    "ru": "Тесто фило, сырое",
+    "aliases": [
+      "pate phyllo ou pate filo, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23446",
+    "en": "Shortbread dough, pure butter, frozen, prepacked, raw",
+    "fr": "Pâte sablée, pur beurre, surgelée, préemballée, crue",
+    "ru": "Тесто песочное на сливочном масле, замороженное, в заводской упаковке, сырое",
+    "aliases": [
+      "pate sablee, pur beurre, surgelee, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "23448",
+    "en": "Shortbread dough, pure butter, prepacked, cooked",
+    "fr": "Pâte sablée, pur beurre, préemballée, cuite",
+    "ru": "Тесто песочное на сливочном масле, в заводской упаковке, выпеченное",
+    "aliases": [
+      "pate sablee, pur beurre, preemballee, cuite"
+    ]
+  },
+  {
     "code": "23467",
     "en": "Chou pastry, sugar coated",
     "fr": "Chouquette",
@@ -10517,6 +10985,15 @@
     "ru": "Блини (небольшие толстые блинчики)",
     "aliases": [
       "blinis"
+    ]
+  },
+  {
+    "code": "24999",
+    "en": "Dessert (average)",
+    "fr": "Dessert (aliment moyen)",
+    "ru": "Десерт (усреднённые данные)",
+    "aliases": [
+      "dessert (aliment moyen)"
     ]
   },
   {
@@ -11193,6 +11670,48 @@
     ]
   },
   {
+    "code": "25990",
+    "en": "Mahimahi, flesh, cooked",
+    "fr": "Mahi-mahi, chair, cuit",
+    "ru": "Корифена (махи-махи), мякоть, приготовленная",
+    "aliases": [
+      "mahi-mahi, chair, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25991",
+    "en": "Mahimahi, flesh, raw",
+    "fr": "Mahi-mahi, chair, cru",
+    "ru": "Корифена (махи-махи), мякоть, сырая",
+    "aliases": [
+      "mahi-mahi, chair, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25996",
+    "en": "Salmon, cooked (average)",
+    "fr": "Saumon, cuit, sans précision (aliment moyen)",
+    "ru": "Лосось приготовленный, способ не уточнён (усреднённые данные)",
+    "aliases": [
+      "saumon, cuit, sans precision (aliment moyen)",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25997",
+    "en": "Cod, cooked (average)",
+    "fr": "Cabillaud, cuit, sans précision (aliment moyen)",
+    "ru": "Треска приготовленная, способ не уточнён (усреднённые данные)",
+    "aliases": [
+      "cabillaud, cuit, sans precision (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "26001",
     "en": "American bass, raw",
     "fr": "Bar rayé ou bar d'Amérique, cru",
@@ -11514,6 +12033,16 @@
     "ru": "Сайда, замороженная, сырая",
     "aliases": [
       "lieu noir, surgele, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26048",
+    "en": "Hake, fillet, frozen, raw",
+    "fr": "Merlu, filet, surgelé, cru",
+    "ru": "Хек, филе, замороженное, сырое",
+    "aliases": [
+      "merlu, filet, surgele, cru",
       "сырой"
     ]
   },
@@ -12113,6 +12642,16 @@
     ]
   },
   {
+    "code": "26141",
+    "en": "Cod liver, raw",
+    "fr": "Foie de morue, cru",
+    "ru": "Печень трески, сырая",
+    "aliases": [
+      "foie de morue, cru",
+      "сырой"
+    ]
+  },
+  {
     "code": "26146",
     "en": "Snapper, raw",
     "fr": "Vivaneau, cru",
@@ -12177,6 +12716,16 @@
     "ru": "Каранкс, сырой",
     "aliases": [
       "carangue, cru"
+    ]
+  },
+  {
+    "code": "26159",
+    "en": "Bigeye scad, raw",
+    "fr": "Coulirou, cru",
+    "ru": "Ставрида кулеру, сырая",
+    "aliases": [
+      "coulirou, cru",
+      "сырой"
     ]
   },
   {
@@ -12328,6 +12877,15 @@
     ]
   },
   {
+    "code": "26200",
+    "en": "Tonguesole, raw",
+    "fr": "Sole tropicale ou sole-langue, crue",
+    "ru": "Тропический морской язык, сырой",
+    "aliases": [
+      "sole tropicale ou sole-langue, crue"
+    ]
+  },
+  {
     "code": "26201",
     "en": "Turbot, farmed, raw",
     "fr": "Turbot, élevage, cru",
@@ -12382,6 +12940,15 @@
     ]
   },
   {
+    "code": "26213",
+    "en": "Grenadier, from any fishing spot, raw",
+    "fr": "Hoki, tout lieu de pêche, cru",
+    "ru": "Хоки, район вылова любой, сырой",
+    "aliases": [
+      "hoki, tout lieu de peche, cru"
+    ]
+  },
+  {
     "code": "26214",
     "en": "Blue grenadier, raw",
     "fr": "Hoki de Nouvelle-Zélande, cru",
@@ -12408,6 +12975,15 @@
     "aliases": [
       "grondin perlon, cru",
       "сырой"
+    ]
+  },
+  {
+    "code": "26222",
+    "en": "Black seabream, roasted/baked",
+    "fr": "Dorade grise ou daurade grise ou griset, rôtie/cuite au four",
+    "ru": "Чёрный кантар, запечённый в духовке",
+    "aliases": [
+      "dorade grise ou daurade grise ou griset, rotie/cuite au four"
     ]
   },
   {
@@ -12498,6 +13074,36 @@
     ]
   },
   {
+    "code": "26240",
+    "en": "Big-scale sand smelt (whole small fish), to fry, raw",
+    "fr": "Joëls (petits poissons entiers) pour friture, crus",
+    "ru": "Атерины для жарки, мелкие целые рыбы, сырые",
+    "aliases": [
+      "joels (petits poissons entiers) pour friture, crus",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26241",
+    "en": "Blue shark, fillet, without skin, raw",
+    "fr": "Empereur, filet, sans peau, cru",
+    "ru": "Большеголов атлантический, филе без кожи, сырое",
+    "aliases": [
+      "empereur, filet, sans peau, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26244",
+    "en": "Surmullet or red mullet, fillet with skin, frozen, raw (from Thailand or Senegal)",
+    "fr": "Rouget-barbet, filet avec peau, surgelé, cru (Thaïlande,Vietnam, Sénégal…)",
+    "ru": "Барабуля, филе с кожей, замороженное, сырое (Таиланд, Вьетнам, Сенегал и другие страны)",
+    "aliases": [
+      "rouget-barbet, filet avec peau, surgele, cru (thailande,vietnam, senegal…)",
+      "сырой"
+    ]
+  },
+  {
     "code": "26247",
     "en": "Greenland halibut, steamed",
     "fr": "Flétan du Groënland ou flétan noir ou flétan commun, cuit à la vapeur",
@@ -12532,6 +13138,25 @@
     "ru": "Ньокки из манной крупы, для приготовления",
     "aliases": [
       "gnocchi a la semoule, a cuire"
+    ]
+  },
+  {
+    "code": "26998",
+    "en": "Salmon trout, sautéed/pan-fried without added fat",
+    "fr": "Truite saumonée, sautée/poêlée",
+    "ru": "Форель с розовым мясом, обжаренная на сковороде",
+    "aliases": [
+      "truite saumonee, sautee/poelee"
+    ]
+  },
+  {
+    "code": "26999",
+    "en": "Eel, cooked (average)",
+    "fr": "Anguille, cuite (aliment moyen)",
+    "ru": "Угорь приготовленный (усреднённые данные)",
+    "aliases": [
+      "anguille, cuite (aliment moyen)",
+      "варёный"
     ]
   },
   {
@@ -12684,6 +13309,25 @@
     "ru": "Угорь, сырой",
     "aliases": [
       "anguille, crue"
+    ]
+  },
+  {
+    "code": "27017",
+    "en": "Brown bullhead, raw",
+    "fr": "Pangas, poisson-chat, machoiron, cru",
+    "ru": "Пангасиус, сом или морской сом, сырой",
+    "aliases": [
+      "pangas, poisson-chat, machoiron, cru"
+    ]
+  },
+  {
+    "code": "27018",
+    "en": "Pangasius, filets, cooked",
+    "fr": "Pangas, poisson-chat, machoiron, cuit",
+    "ru": "Пангасиус, сом или морской сом, приготовленный",
+    "aliases": [
+      "pangas, poisson-chat, machoiron, cuit",
+      "варёный"
     ]
   },
   {
@@ -14036,6 +14680,27 @@
     ]
   },
   {
+    "code": "34500",
+    "en": "Frog, leg, raw",
+    "fr": "Grenouille, cuisse, crue",
+    "ru": "Лягушачья лапка, сырая",
+    "aliases": [
+      "grenouille, cuisse, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "34501",
+    "en": "Frog, leg, grilled/pan-fried without added fat",
+    "fr": "Grenouille, cuisse, grillée/poêlée",
+    "ru": "Лягушачья лапка, приготовленная на гриле или сковороде",
+    "aliases": [
+      "grenouille, cuisse, grillee/poelee",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "36000",
     "en": "Hen, meat and skin, raw",
     "fr": "Poule, viande et peau crues",
@@ -14306,6 +14971,17 @@
     "ru": "Цыплёнок, филе без кожи, на гриле или сковороде, органического производства",
     "aliases": [
       "poulet, filet sans peau grille/poele, bio"
+    ]
+  },
+  {
+    "code": "36042",
+    "en": "Poultry, meat, cooked (average)",
+    "fr": "Volaille, viande cuite (aliment moyen)",
+    "ru": "Мясо птицы, приготовленное (усреднённые данные)",
+    "aliases": [
+      "volaille, viande cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -14668,6 +15344,27 @@
     ]
   },
   {
+    "code": "36900",
+    "en": "Poultry, cooked (average)",
+    "fr": "Volaille, cuite (aliment moyen)",
+    "ru": "Птица, приготовленная (усреднённые данные)",
+    "aliases": [
+      "volaille, cuite (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "37001",
+    "en": "Pizza dough, prepacked, raw",
+    "fr": "Pâte à pizza, préemballée, crue",
+    "ru": "Тесто для пиццы, в заводской упаковке, сырое",
+    "aliases": [
+      "pate a pizza, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
     "code": "38500",
     "en": "Crouton with garlic, herbs or onions, prepacked",
     "fr": "Croûton, à l'ail, aux fines herbes ou aux oignons, préemballé",
@@ -14944,6 +15641,15 @@
     "ru": "Яично-молочный напиток, без алкоголя",
     "aliases": [
       "lait de poule, sans alcool"
+    ]
+  },
+  {
+    "code": "39500",
+    "en": "Ice cream or sorbet or ice pop, any flavour (average)",
+    "fr": "Glace à l'eau ou sorbet ou crème glacée, tout parfum (aliment moyen)",
+    "ru": "Фруктовый лёд, сорбет или сливочное мороженое, с любым вкусом (усреднённые данные)",
+    "aliases": [
+      "glace a l'eau ou sorbet ou creme glacee, tout parfum (aliment moyen)"
     ]
   },
   {
@@ -15586,6 +16292,15 @@
     "aliases": [
       "frik (ble dur immature concasse), cuit, sans sel ajoute",
       "варёный"
+    ]
+  },
+  {
+    "code": "51550",
+    "en": "Khatfa (phyllo or filo pastry sheets), prepacked",
+    "fr": "Feuille de brick ou khatfa, préemballée",
+    "ru": "Лист теста брик или хатфа, в заводской упаковке",
+    "aliases": [
+      "feuille de brick ou khatfa, preemballee"
     ]
   },
   {
@@ -16342,6 +17057,24 @@
     "ru": "Минеральная вода Velleminfroy, бутилированная, газированная или негазированная, с высоким содержанием минеральных солей (Шатенуа, 70)",
     "aliases": [
       "eau minerale velleminfroy, embouteillee, gazeuse ou plate, riche en sels mineraux (chatenois, 70)"
+    ]
+  },
+  {
+    "code": "96778",
+    "en": "Pizza dough, prepacked, cooked",
+    "fr": "Pâte à pizza, préemballée, cuite",
+    "ru": "Тесто для пиццы, в заводской упаковке, выпеченное",
+    "aliases": [
+      "pate a pizza, preemballee, cuite"
+    ]
+  },
+  {
+    "code": "96781",
+    "en": "Rice starch",
+    "fr": "Amidon de riz",
+    "ru": "Крахмал рисовый",
+    "aliases": [
+      "amidon de riz"
     ]
   }
 ]
