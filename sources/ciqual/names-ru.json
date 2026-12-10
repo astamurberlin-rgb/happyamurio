@@ -12216,6 +12216,15 @@
     ]
   },
   {
+    "code": "25431",
+    "en": "Sandwich, baguette, tuna, raw vegetables and mayonnaise, homemade",
+    "fr": "Sandwich baguette, thon crudités mayonnaise, fait maison",
+    "ru": "Сэндвич на багете с тунцом, свежими овощами и майонезом, домашний",
+    "aliases": [
+      "sandwich baguette, thon crudites mayonnaise, fait maison"
+    ]
+  },
+  {
     "code": "25437",
     "en": "Small cheese chou-pastry puff",
     "fr": "Gougère",
@@ -12223,6 +12232,51 @@
     "aliases": [
       "gougere",
       "сырой"
+    ]
+  },
+  {
+    "code": "25475",
+    "en": "Sandwich, baguette, ham, hard-boiled egg, raw vegetables and butter",
+    "fr": "Sandwich baguette, jambon, oeuf, crudités, beurre",
+    "ru": "Сэндвич на багете с ветчиной, яйцом, свежими овощами и сливочным маслом",
+    "aliases": [
+      "sandwich baguette, jambon, oeuf, crudites, beurre"
+    ]
+  },
+  {
+    "code": "25476",
+    "en": "Sandwich, baguette, chicken, raw vegetables and mayonnaise, homemade",
+    "fr": "Sandwich baguette, poulet crudités mayonnaise, fait maison",
+    "ru": "Сэндвич на багете с курицей, свежими овощами и майонезом, домашний",
+    "aliases": [
+      "sandwich baguette, poulet crudites mayonnaise, fait maison"
+    ]
+  },
+  {
+    "code": "25485",
+    "en": "Sandwich, baguette, ham and emmental cheese, prepacked",
+    "fr": "Sandwich baguette, jambon emmental, préemballé",
+    "ru": "Сэндвич на багете с ветчиной и эмменталем, в заводской упаковке",
+    "aliases": [
+      "sandwich baguette, jambon emmental, preemballe"
+    ]
+  },
+  {
+    "code": "25488",
+    "en": "Sandwich, baguette, smoked salmon and butter",
+    "fr": "Sandwich baguette, saumon fumé beurre",
+    "ru": "Сэндвич на багете с копчёным лососем и сливочным маслом",
+    "aliases": [
+      "sandwich baguette, saumon fume beurre"
+    ]
+  },
+  {
+    "code": "25490",
+    "en": "Sandwich, baguette, tuna, sweet corn and raw vegetables, prepacked",
+    "fr": "Sandwich baguette, thon maïs crudités, préemballé",
+    "ru": "Сэндвич на багете с тунцом, кукурузой и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich baguette, thon mais crudites, preemballe"
     ]
   },
   {
@@ -12246,12 +12300,111 @@
     ]
   },
   {
+    "code": "25517",
+    "en": "Sandwich, baguette, ham and butter, homemade",
+    "fr": "Sandwich baguette, jambon beurre, fait maison",
+    "ru": "Сэндвич на багете с ветчиной и сливочным маслом, домашний",
+    "aliases": [
+      "sandwich baguette, jambon beurre, fait maison"
+    ]
+  },
+  {
+    "code": "25518",
+    "en": "Sandwich, baguette, camembert cheese and butter, homemade",
+    "fr": "Sandwich baguette, camembert beurre, fait maison",
+    "ru": "Сэндвич на багете с камамбером и сливочным маслом, домашний",
+    "aliases": [
+      "sandwich baguette, camembert beurre, fait maison"
+    ]
+  },
+  {
+    "code": "25519",
+    "en": "Sandwich, baguette, pâté and pickles",
+    "fr": "Sandwich baguette, pâté cornichons",
+    "ru": "Сэндвич на багете с паштетом и корнишонами",
+    "aliases": [
+      "sandwich baguette, pate cornichons"
+    ]
+  },
+  {
+    "code": "25520",
+    "en": "Sandwich, baguette, dry sausage and butter, homemade",
+    "fr": "Sandwich baguette, saucisson beurre, fait maison",
+    "ru": "Сэндвич на багете с колбасой и сливочным маслом, домашний",
+    "aliases": [
+      "sandwich baguette, saucisson beurre, fait maison"
+    ]
+  },
+  {
+    "code": "25521",
+    "en": "Sandwich, baguette, ham, emmental cheese and butter",
+    "fr": "Sandwich baguette, jambon emmental beurre",
+    "ru": "Сэндвич на багете с ветчиной, эмменталем и сливочным маслом",
+    "aliases": [
+      "sandwich baguette, jambon emmental beurre"
+    ]
+  },
+  {
     "code": "25524",
     "en": "Provencal-style tomato (breaded tomatoes stuffed with garlic and parsley), home-made",
     "fr": "Tomate à la provençale, fait maison",
     "ru": "Помидоры по-провансальски, домашние",
     "aliases": [
       "tomate a la provencale, fait maison"
+    ]
+  },
+  {
+    "code": "25530",
+    "en": "Sandwich, baguette, raw vegetables and mayonnaise",
+    "fr": "Sandwich baguette, crudités diverses mayonnaise",
+    "ru": "Сэндвич на багете с разными свежими овощами и майонезом",
+    "aliases": [
+      "sandwich baguette, crudites diverses mayonnaise"
+    ]
+  },
+  {
+    "code": "25531",
+    "en": "Sandwich, baguette, turkey, raw vegetables and mayonnaise",
+    "fr": "Sandwich baguette, dinde crudités mayonnaise",
+    "ru": "Сэндвич на багете с индейкой, свежими овощами и майонезом",
+    "aliases": [
+      "sandwich baguette, dinde crudites mayonnaise"
+    ]
+  },
+  {
+    "code": "25532",
+    "en": "Sandwich, baguette, egg, raw vegetables and mayonnaise",
+    "fr": "Sandwich baguette, oeuf crudités mayonnaise",
+    "ru": "Сэндвич на багете с яйцом, свежими овощами и майонезом",
+    "aliases": [
+      "sandwich baguette, oeuf crudites mayonnaise"
+    ]
+  },
+  {
+    "code": "25533",
+    "en": "Sandwich, baguette, pork, raw vegetables and mayonnaise",
+    "fr": "Sandwich baguette, porc crudités mayonnaise",
+    "ru": "Сэндвич на багете с свининой, свежими овощами и майонезом",
+    "aliases": [
+      "sandwich baguette, porc crudites mayonnaise"
+    ]
+  },
+  {
+    "code": "25535",
+    "en": "Sandwich, baguette, merguez sausage, ketchup and mustard",
+    "fr": "Sandwich baguette, merguez ketchup moutarde",
+    "ru": "Сэндвич на багете с колбаской мергез, кетчупом и горчицей",
+    "aliases": [
+      "sandwich baguette, merguez ketchup moutarde"
+    ]
+  },
+  {
+    "code": "25536",
+    "en": "Sandwich, baguette, salami and butter",
+    "fr": "Sandwich baguette, salami beurre",
+    "ru": "Сэндвич на багете с салями и сливочным маслом",
+    "aliases": [
+      "sandwich baguette, salami beurre"
     ]
   },
   {
@@ -12279,6 +12432,33 @@
     "ru": "Фалафель или шарики из нута, бобов либо их смеси, навынос",
     "aliases": [
       "falafel ou boulette de pois-chiche et/ou feve, vente a emporter"
+    ]
+  },
+  {
+    "code": "25575",
+    "en": "Sandwich, club, wholemeal bread, tuna and raw vegetables, prepacked",
+    "fr": "Sandwich pain de mie complet, thon crudités, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с тунцом и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, thon crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25576",
+    "en": "Sandwich, club, wholemeal bread, ham and cheese, prepacked",
+    "fr": "Sandwich pain de mie complet, jambon fromage, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с ветчиной и сыром, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, jambon fromage, preemballe"
+    ]
+  },
+  {
+    "code": "25577",
+    "en": "Sandwich, club, wholemeal bread, chicken and raw vegetables, prepacked",
+    "fr": "Sandwich pain de mie complet, poulet crudités, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с курицей и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, poulet crudites, preemballe"
     ]
   },
   {
@@ -12382,6 +12562,15 @@
     ]
   },
   {
+    "code": "25599",
+    "en": "Sandwich, club, wholemeal bread, ham, prepacked",
+    "fr": "Sandwich pain de mie complet, jambon, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с ветчиной, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, jambon, preemballe"
+    ]
+  },
+  {
     "code": "25620",
     "en": "Guacamole, prepacked",
     "fr": "Guacamole, préemballé",
@@ -12409,12 +12598,660 @@
     ]
   },
   {
+    "code": "25632",
+    "en": "Sandwich, baguette, tuna, raw vegetables and mayonnaise, from fast food",
+    "fr": "Sandwich baguette, thon crudités mayonnaise, vente à emporter",
+    "ru": "Сэндвич на багете с тунцом, свежими овощами и майонезом, навынос",
+    "aliases": [
+      "sandwich baguette, thon crudites mayonnaise, vente a emporter"
+    ]
+  },
+  {
+    "code": "25633",
+    "en": "Sandwich, baguette, ham and butter, takeaway",
+    "fr": "Sandwich baguette, jambon beurre, vente à emporter",
+    "ru": "Сэндвич на багете с ветчиной и сливочным маслом, навынос",
+    "aliases": [
+      "sandwich baguette, jambon beurre, vente a emporter"
+    ]
+  },
+  {
+    "code": "25634",
+    "en": "Sandwich, baguette, ham and emmental cheese, takeaway",
+    "fr": "Sandwich baguette, jambon emmental, vente à emporter",
+    "ru": "Сэндвич на багете с ветчиной и эмменталем, навынос",
+    "aliases": [
+      "sandwich baguette, jambon emmental, vente a emporter"
+    ]
+  },
+  {
     "code": "25635",
     "en": "Lasagna or cannelloni with goat cheese and spinach, prepacked",
     "fr": "Lasagnes ou cannellonis au fromage et aux épinards, préemballés",
     "ru": "Лазанья или каннеллони с сыром и шпинатом, в заводской упаковке",
     "aliases": [
       "lasagnes ou cannellonis au fromage et aux epinards, preemballes"
+    ]
+  },
+  {
+    "code": "25638",
+    "en": "Sandwich, baguette, chicken, raw vegetables and mayonnaise, takeaway",
+    "fr": "Sandwich baguette, poulet crudités mayonnaise, vente à emporter",
+    "ru": "Сэндвич на багете с курицей, свежими овощами и майонезом, навынос",
+    "aliases": [
+      "sandwich baguette, poulet crudites mayonnaise, vente a emporter"
+    ]
+  },
+  {
+    "code": "25639",
+    "en": "Sandwich, baguette, dry sausage and butter, takeaway",
+    "fr": "Sandwich baguette, saucisson beurre, vente à emporter",
+    "ru": "Сэндвич на багете с колбасой и сливочным маслом, навынос",
+    "aliases": [
+      "sandwich baguette, saucisson beurre, vente a emporter"
+    ]
+  },
+  {
+    "code": "25640",
+    "en": "Sandwich, baguette, camembert cheese and butter, takeaway",
+    "fr": "Sandwich baguette, camembert beurre, vente à emporter",
+    "ru": "Сэндвич на багете с камамбером и сливочным маслом, навынос",
+    "aliases": [
+      "sandwich baguette, camembert beurre, vente a emporter"
+    ]
+  },
+  {
+    "code": "25641",
+    "en": "Sandwich, club, wholemeal bread, dry sausage, prepacked",
+    "fr": "Sandwich pain de mie complet, saucisson ou rosette, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с колбасой или розеттой, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, saucisson ou rosette, preemballe"
+    ]
+  },
+  {
+    "code": "25645",
+    "en": "Sandwich, club, wholemeal bread, bacon and raw vegetables, prepacked",
+    "fr": "Sandwich pain de mie complet, bacon crudités, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с беконом и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, bacon crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25650",
+    "en": "Sandwich, club, wholemeal bread, tuna, egg and raw vegetables, prepacked",
+    "fr": "Sandwich pain de mie complet, thon oeuf crudités, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с тунцом, яйцом и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, thon oeuf crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25651",
+    "en": "Sandwich, club, wholemeal bread, smoked salmon, prepacked",
+    "fr": "Sandwich pain de mie complet, saumon fumé, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с копчёным лососем, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, saumon fume, preemballe"
+    ]
+  },
+  {
+    "code": "25652",
+    "en": "Sandwich, club, wholemeal bread, ham, egg and raw vegetables, prepacked",
+    "fr": "Sandwich pain de mie complet, jambon oeuf crudités, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с ветчиной, яйцом и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, jambon oeuf crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25653",
+    "en": "Sandwich, club, wholemeal bread, ham, cheese and raw vegetables, prepacked",
+    "fr": "Sandwich pain de mie complet, jambon fromage crudités, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с ветчиной, сыром и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, jambon fromage crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25654",
+    "en": "Sandwich, club, wholemeal bread, ham and raw vegetables, prepacked",
+    "fr": "Sandwich pain de mie complet, jambon crudités, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с ветчиной и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, jambon crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25655",
+    "en": "Sandwich, Viennese bread, ham, egg and raw vegetables, prepacked",
+    "fr": "Sandwich pain viennois, jambon oeuf crudités, préemballé",
+    "ru": "Сэндвич на венской булочке с ветчиной, яйцом и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain viennois, jambon oeuf crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25656",
+    "en": "Sandwich, Viennese bread, tuna, egg and raw vegetables, prepacked",
+    "fr": "Sandwich pain viennois, thon oeuf crudités, préemballé",
+    "ru": "Сэндвич на венской булочке с тунцом, яйцом и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain viennois, thon oeuf crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25657",
+    "en": "Sandwich, Viennese bread, chicken, egg and raw vegetables, prepacked",
+    "fr": "Sandwich pain viennois, poulet oeuf crudités, préemballé",
+    "ru": "Сэндвич на венской булочке с курицей, яйцом и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain viennois, poulet oeuf crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25658",
+    "en": "Sandwich, Viennese bread, chicken and raw vegetables, prepacked",
+    "fr": "Sandwich pain viennois, poulet crudités, préemballé",
+    "ru": "Сэндвич на венской булочке с курицей и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain viennois, poulet crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25659",
+    "en": "Sandwich, polar bread, chicken and raw vegetables, prepacked",
+    "fr": "Sandwich pain polaire, poulet crudités, préemballé",
+    "ru": "Сэндвич на шведской мягкой лепёшке с курицей и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich pain polaire, poulet crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25660",
+    "en": "Sandwich, polar bread, salmon, prepacked",
+    "fr": "Sandwich pain polaire, saumon, préemballé",
+    "ru": "Сэндвич на шведской мягкой лепёшке с лососем, в заводской упаковке",
+    "aliases": [
+      "sandwich pain polaire, saumon, preemballe"
+    ]
+  },
+  {
+    "code": "25661",
+    "en": "Sandwich, polar bread, ham and cheese, prepacked",
+    "fr": "Sandwich pain polaire, jambon fromage, préemballé",
+    "ru": "Сэндвич на шведской мягкой лепёшке с ветчиной и сыром, в заводской упаковке",
+    "aliases": [
+      "sandwich pain polaire, jambon fromage, preemballe"
+    ]
+  },
+  {
+    "code": "25662",
+    "en": "Sandwich, club, wholemeal bread, chicken, prepacked",
+    "fr": "Sandwich pain de mie complet, poulet, préemballé",
+    "ru": "Сэндвич на цельнозерновом тостовом хлебе с курицей, в заводской упаковке",
+    "aliases": [
+      "sandwich pain de mie complet, poulet, preemballe"
+    ]
+  },
+  {
+    "code": "25663",
+    "en": "Sandwich, baguette, chicken, raw vegetables, prepacked",
+    "fr": "Sandwich baguette, poulet crudités, préemballé",
+    "ru": "Сэндвич на багете с курицей и свежими овощами, в заводской упаковке",
+    "aliases": [
+      "sandwich baguette, poulet crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25900",
+    "en": "Soup, lentil, prepacked, to be reheated",
+    "fr": "Soupe aux lentilles, préemballée à réchauffer",
+    "ru": "Чечевичный суп, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux lentilles, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25901",
+    "en": "Soup, chicken and vegetables, prepacked, to be reheated",
+    "fr": "Soupe à la volaille et aux légumes, préemballée à réchauffer",
+    "ru": "Суп из птицы с овощами, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe a la volaille et aux legumes, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25903",
+    "en": "Soup, mixed vegetables, prepacked, to be reheated",
+    "fr": "Soupe aux légumes variés, préemballée à réchauffer",
+    "ru": "Суп из смеси овощей, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux legumes varies, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25904",
+    "en": "Soup, fish and/or crustacean, prepacked, to be reheated",
+    "fr": "Soupe de poissons et/ou crustacés, préemballée à réchauffer",
+    "ru": "Суп из рыбы или ракообразных либо из тех и других, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe de poissons et/ou crustaces, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25905",
+    "en": "Soup, mixed vegetables, dehydrated and reconstituted",
+    "fr": "Soupe aux légumes variés, déshydratée reconstituée",
+    "ru": "Суп из смеси овощей, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe aux legumes varies, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25907",
+    "en": "Soup, leek and potato, prepacked, to be reheated",
+    "fr": "Soupe aux poireaux et pommes de terre, préemballée à réchauffer",
+    "ru": "Суп из лука-порея и картофеля, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux poireaux et pommes de terre, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25908",
+    "en": "Soup, chicken and vermicelli, prepacked, to be reheated",
+    "fr": "Soupe à la volaille et aux vermicelles, préemballée à réchauffer",
+    "ru": "Суп из птицы с вермишелью, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe a la volaille et aux vermicelles, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25909",
+    "en": "Broth or stock, meat and vegetables, dehydrated and reconstituted",
+    "fr": "Bouillon de viande et légumes type pot-au-feu, prêt à consommer",
+    "ru": "Бульон из мяса и овощей типа пот-о-фё, готовый к употреблению",
+    "aliases": [
+      "bouillon de viande et legumes type pot-au-feu, pret a consommer"
+    ]
+  },
+  {
+    "code": "25910",
+    "en": "Soup, onion, prepacked, to be reheated",
+    "fr": "Soupe à l'oignon, préemballée à réchauffer",
+    "ru": "Суп луковый, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe a l'oignon, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25912",
+    "en": "Soup, mushroom, prepacked, to be reheated",
+    "fr": "Soupe aux champignons, préemballée à réchauffer",
+    "ru": "Суп грибной, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux champignons, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25913",
+    "en": "Soup, carrots, prepacked, to be reheated",
+    "fr": "Soupe à la carotte, préemballée à réchauffer",
+    "ru": "Суп морковный, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe a la carotte, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25914",
+    "en": "Soup, tomato, prepacked, to be reheated",
+    "fr": "Soupe à la tomate, préemballée à réchauffer",
+    "ru": "Суп томатный, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe a la tomate, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25915",
+    "en": "Soup, chorba frik, with meat and frik",
+    "fr": "Soupe chorba frik, à base de viande et de frik",
+    "ru": "Шорба фрик (суп с мясом и дроблёной зелёной пшеницей)",
+    "aliases": [
+      "soupe chorba frik, a base de viande et de frik"
+    ]
+  },
+  {
+    "code": "25916",
+    "en": "Soup, minestrone, prepacked, to be reheated",
+    "fr": "Soupe minestrone, préemballée à réchauffer",
+    "ru": "Минестроне, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe minestrone, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25917",
+    "en": "Soup, pistou, dehydrated and reconstituted",
+    "fr": "Soupe au pistou, déshydratée reconstituée",
+    "ru": "Суп с соусом писту, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe au pistou, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25919",
+    "en": "Soup, fish and/or crustacean, dehydrated and reconstituted",
+    "fr": "Soupe de poissons et/ou crustacés, déshydratée reconstituée",
+    "ru": "Суп из рыбы или ракообразных либо из тех и других, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe de poissons et/ou crustaces, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25923",
+    "en": "Soup, Asian-style with noodles, dehydrated and reconstituted",
+    "fr": "Soupe asiatique, avec pâtes, déshydratée reconstituée",
+    "ru": "Суп азиатский с лапшой, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe asiatique, avec pates, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25924",
+    "en": "Soup, Moroccan, dehydrated and reconstituted",
+    "fr": "Soupe marocaine, déshydratée reconstituée",
+    "ru": "Суп марокканский, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe marocaine, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25925",
+    "en": "Soup, leek and potato, dehydrated and reconstituted",
+    "fr": "Soupe aux poireaux et pommes de terre, déshydratée reconstituée",
+    "ru": "Суп из лука-порея и картофеля, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe aux poireaux et pommes de terre, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25928",
+    "en": "Soup, chicken and vegetables, dehydrated and reconstituted",
+    "fr": "Soupe à la volaille et aux légumes, déshydratée reconstituée",
+    "ru": "Суп из птицы с овощами, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe a la volaille et aux legumes, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25930",
+    "en": "Broth or stock, beef, dehydrated and reconstituted",
+    "fr": "Bouillon de boeuf, déshydraté reconstitué",
+    "ru": "Бульон говяжий, восстановленный из сухой смеси",
+    "aliases": [
+      "bouillon de boeuf, deshydrate reconstitue"
+    ]
+  },
+  {
+    "code": "25932",
+    "en": "Soup, asparagus, dehydrated and reconstituted",
+    "fr": "Soupe aux asperges, déshydratée reconstituée",
+    "ru": "Суп из спаржи, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe aux asperges, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25933",
+    "en": "Soup, tomato and vermicelli, prepacked, to be reheated",
+    "fr": "Soupe à la tomate et aux vermicelles, préemballée à réchauffer",
+    "ru": "Суп томатный с вермишелью, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe a la tomate et aux vermicelles, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25934",
+    "en": "Soup, cereals and vegetables, dehydrated and reconstituted",
+    "fr": "Soupe aux céréales et aux légumes, déshydratée reconstituée",
+    "ru": "Суп с крупами и овощами, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe aux cereales et aux legumes, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25935",
+    "en": "Soup, tomato, dehydrated and reconstituted",
+    "fr": "Soupe à la tomate, déshydratée reconstituée",
+    "ru": "Суп томатный, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe a la tomate, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25936",
+    "en": "Soup, mushroom, dehydrated and reconstituted",
+    "fr": "Soupe aux champignons, déshydratée reconstituée",
+    "ru": "Суп грибной, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe aux champignons, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25942",
+    "en": "Soup, onion, dehydrated and reconstituted",
+    "fr": "Soupe à l'oignon, déshydratée reconstituée",
+    "ru": "Суп луковый, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe a l'oignon, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25945",
+    "en": "Soup, pumpkin, prepacked, to be reheated",
+    "fr": "Soupe au potiron, préemballée à réchauffer",
+    "ru": "Суп из тыквы, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe au potiron, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25947",
+    "en": "Broth or stock, poultry, dehydrated and reconstituted",
+    "fr": "Bouillon de volaille, déshydraté reconstitué",
+    "ru": "Бульон из птицы, восстановленный из сухой смеси",
+    "aliases": [
+      "bouillon de volaille, deshydrate reconstitue"
+    ]
+  },
+  {
+    "code": "25948",
+    "en": "Broth or stock, vegetables, dehydrated and reconstituted",
+    "fr": "Bouillon de légumes, déshydraté reconstitué",
+    "ru": "Бульон овощной, восстановленный из сухой смеси",
+    "aliases": [
+      "bouillon de legumes, deshydrate reconstitue"
+    ]
+  },
+  {
+    "code": "25949",
+    "en": "Soup, tomato and vermicelli, dehydrated and reconstituted",
+    "fr": "Soupe à la tomate et aux vermicelles, déshydratée reconstituée",
+    "ru": "Суп томатный с вермишелью, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe a la tomate et aux vermicelles, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25950",
+    "en": "Soup, chicken and vermicelli, dehydrated and reconstituted",
+    "fr": "Soupe à la volaille et aux vermicelles, déshydratée reconstituée",
+    "ru": "Суп из птицы с вермишелью, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe a la volaille et aux vermicelles, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25953",
+    "en": "Soup, pistou, prepacked, to be reheated",
+    "fr": "Soupe au pistou, préemballée à réchauffer",
+    "ru": "Суп с соусом писту, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe au pistou, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25954",
+    "en": "Soup, pumpkin, dehydrated and reconstituted",
+    "fr": "Soupe au potiron, déshydratée reconstituée",
+    "ru": "Суп из тыквы, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe au potiron, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25955",
+    "en": "Soup, Asian-style with noodles, prepacked, to be reheated",
+    "fr": "Soupe asiatique, avec pâtes, préemballée à réchauffer",
+    "ru": "Суп азиатский с лапшой, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe asiatique, avec pates, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25956",
+    "en": "Soup, minestrone, dehydrated and reconstituted",
+    "fr": "Soupe minestrone, déshydratée reconstituée",
+    "ru": "Минестроне, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe minestrone, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25957",
+    "en": "Soup, watercress, dehydrated and reconstituted",
+    "fr": "Soupe au cresson, déshydratée reconstituée",
+    "ru": "Суп из кресса, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe au cresson, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25958",
+    "en": "Soup, watercress, prepacked, to be reheated",
+    "fr": "Soupe au cresson, préemballée à réchauffer",
+    "ru": "Суп из кресса, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe au cresson, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25962",
+    "en": "Soup, vegetables with cheese, prepacked, to be reheated",
+    "fr": "Soupe aux légumes avec fromage, préemballée à réchauffer",
+    "ru": "Суп овощной с сыром, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux legumes avec fromage, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25963",
+    "en": "Soup, green vegetables, prepacked, to be reheated",
+    "fr": "Soupe aux légumes verts, préemballée à réchauffer",
+    "ru": "Суп из зелёных овощей, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux legumes verts, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25964",
+    "en": "Soup, green vegetables, dehydrated and reconstituted",
+    "fr": "Soupe aux légumes verts, déshydratée reconstituée",
+    "ru": "Суп из зелёных овощей, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe aux legumes verts, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25965",
+    "en": "Soup, split peas, prepacked, to be reheated",
+    "fr": "Soupe aux pois cassés, préemballée à réchauffer",
+    "ru": "Суп из колотого гороха, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux pois casses, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25967",
+    "en": "Soup, gazpacho type, cold, prepacked",
+    "fr": "Soupe froide type gaspacho ou gazpacho, préemballée",
+    "ru": "Суп холодный типа гаспачо, в заводской упаковке",
+    "aliases": [
+      "soupe froide type gaspacho ou gazpacho, preemballee"
+    ]
+  },
+  {
+    "code": "25968",
+    "en": "Soup, asparagus, prepacked, to be reheated",
+    "fr": "Soupe aux asperges, préemballée à réchauffer",
+    "ru": "Суп из спаржи, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux asperges, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25969",
+    "en": "Soup (average)",
+    "fr": "Soupe (aliment moyen)",
+    "ru": "Суп (усреднённые данные)",
+    "aliases": [
+      "soupe (aliment moyen)"
+    ]
+  },
+  {
+    "code": "25972",
+    "en": "Soup, miso, dehydrated, reconstituted",
+    "fr": "Soupe miso, déshydratée reconstituée",
+    "ru": "Мисо-суп, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe miso, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25973",
+    "en": "Soup, vegetables and vermicelli, dehydrated and reconstituted",
+    "fr": "Soupe aux légumes et aux vermicelles, déshydratée reconstituée",
+    "ru": "Суп овощной с вермишелью, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe aux legumes et aux vermicelles, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25974",
+    "en": "Soup, vegetables and vermicelli, prepacked, to be reheated",
+    "fr": "Soupe aux légumes et aux vermicelles, préemballée à réchauffer",
+    "ru": "Суп овощной с вермишелью, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe aux legumes et aux vermicelles, preemballee a rechauffer"
+    ]
+  },
+  {
+    "code": "25975",
+    "en": "Soup, beef and vermicelli, dehydrated and reconstituted",
+    "fr": "Soupe au boeuf et aux vermicelles, déshydratée reconstituée",
+    "ru": "Суп с говядиной и вермишелью, восстановленный из сухой смеси",
+    "aliases": [
+      "soupe au boeuf et aux vermicelles, deshydratee reconstituee"
+    ]
+  },
+  {
+    "code": "25976",
+    "en": "Soup, Asian-style with chicken and noodles, prepacked, to be reheated",
+    "fr": "Soupe asiatique, avec poulet et pâtes, préemballée à réchauffer",
+    "ru": "Суп азиатский с курицей и лапшой, в заводской упаковке, для разогрева",
+    "aliases": [
+      "soupe asiatique, avec poulet et pates, preemballee a rechauffer"
     ]
   },
   {
