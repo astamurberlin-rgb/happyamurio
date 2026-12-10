@@ -64,6 +64,9 @@ if(!entry){
  const db={},dict={'bls:original':{}},list=[{id:'bls:original'}];
  S.setEnabled(db,'COFID',false);C.append(db,dict,list);assert.equal(list.length,1);
  S.setEnabled(db,'COFID',true);C.append(db,dict,list);assert.equal(list.length,2888);
+ const cherry=measures.find(m=>m.id==='cofid:13-519');
+ assert.equal(cherry.source,'cherry-tomato');
+ assert.equal(cherry.measures['шт'],17);
  console.log('MEASURES '+JSON.stringify(measures));
  console.log('CoFID: 2887 уникальных продуктов, 177 показателей, N и Tr проверены; мер:',measures.length);
 }
