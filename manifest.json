@@ -199,11 +199,11 @@
       "notes": "data/USDA-FOUNDATION.md"
     },
     "ciqual": {
-      "version": "Ciqual 2025 · 2025-11-19 · русские названия 2026-12-09",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/4e6fc4f5c6964e1f2765483c3de0cbfd1df697a5/data/ciqual-2025.json.gz",
+      "version": "Ciqual 2025 · 2025-11-19 · русские названия 2026-12-10",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/fe4abaa38403cfa39fdb08ba75af0e83eb5a7420/data/ciqual-2025.json.gz",
       "encoding": "gzip",
-      "bytes": 8984399,
-      "sha256": "be9148d5c3f0bda0c5c8544d9dcf2bac45baf83bb8e2e65dde19d983f16aaa48",
+      "bytes": 8984451,
+      "sha256": "84a55f09bf2f71d0cdf4fb07cb13631236b4326d9937161b923eaccf9b4d1b55",
       "foodCount": 3484,
       "notes": "data/CIQUAL.md"
     }
