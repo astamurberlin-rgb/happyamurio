@@ -940,7 +940,7 @@
   ],
   "prev": {
    "en": "OK, meal times unchanged.",
-   "de": "Okay, Essenszeiten nicht geändert.",
+   "de": "Okay, Zeiten der Mahlzeiten unverändert.",
    "es": "Vale, no he cambiado las horas de las comidas."
   },
   "fix": "es: too long (46 chars vs 31 in Russian) — shorten"
@@ -1860,10 +1860,10 @@
   ],
   "prev": {
    "en": "{date}{x}. You can correct the time and undo extra taps.",
-   "de": "{date}{x}. Du kannst die Uhrzeit ändern und überzählige Eingaben rückgängig machen.",
+   "de": "{date}{x}. Du kannst die Uhrzeit korrigieren und Überzähliges entfernen.",
    "es": "{date}{x}. Puedes corregir la hora y deshacer los toques de más."
   },
-  "fix": "de: too long (83 chars vs 49 in Russian) — shorten"
+  "fix": "de: too long (72 chars vs 49 in Russian) — shorten"
  },
  {
   "key": "sport.sbros_taymer_dlya_novoy_zapisi",
@@ -2332,6 +2332,28 @@
   "fix": "en: too long (86 chars vs 52 in Russian) — shorten; de: too long (79 chars vs 52 in Russian) — shorten; es: too long (86 chars vs 52 in Russian) — shorten"
  },
  {
+  "key": "meal.ne_nashel_v_zapisyakh_eto",
+  "ru": "Не нашёл в записях: «{esc}». Это не трогал.",
+  "apps": [
+   "meal"
+  ],
+  "where": [
+   "meal-34/bot.js:5845"
+  ],
+  "kind": [
+   "js"
+  ],
+  "ctx": [
+   "call p(), in moveCmd"
+  ],
+  "prev": {
+   "en": "Not found in your entries: “{esc}”. Left it unchanged.",
+   "de": "Nicht in den Einträgen gefunden: „{esc}“. Das blieb unverändert.",
+   "es": "No lo he encontrado en tus entradas: «{esc}». No lo he tocado."
+  },
+  "fix": "de: too long (64 chars vs 43 in Russian) — shorten"
+ },
+ {
   "key": "meal.v_drugoy_priem_togo_zhe",
   "ru": "В другой приём того же дня: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». «Последние N» — последние N записей дня, названный приём без «на» или «в» — весь этот приём, «всё» — весь приём последней записи. «Это был обед» без «всё» переносит, как раньше, только последнее сообщение. Под ответом — «Отменить».",
   "apps": [
@@ -2345,9 +2367,9 @@
   ],
   "ctx": [],
   "prev": {
-   "en": "To another meal of the same day: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». “Last N” means the last N entries of the day; a meal named without “на” or “в” means that whole meal; “всё” means the whole meal of the last entry. «Это был обед» without “всё” moves only the last message, as before. Below the reply there's “Undo”.",
-   "de": "In eine andere Mahlzeit desselben Tages: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». „Letzte N“ sind die letzten N Einträge des Tages; eine genannte Mahlzeit ohne „на“ oder „в“ ist die ganze Mahlzeit; „всё“ ist die ganze Mahlzeit des letzten Eintrags. «Это был обед» ohne „всё“ verschiebt wie bisher nur die letzte Nachricht. Unter der Antwort steht „Rückgängig“.",
-   "es": "A otra comida del mismo día: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». «Últimas N» son las últimas N entradas del día; una comida nombrada sin «на» ni «в» es esa comida entera; «всё» es la comida entera de la última entrada. «Это был обед» sin «всё» mueve, como antes, solo el último mensaje. Debajo de la respuesta aparece «Deshacer»."
+   "en": "To another meal of the same day: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». “Последние N” means the last N entries of the day; a meal named without “на” or “в” means that whole meal; “всё” means the whole meal of the last entry. «Это был обед» without “всё” moves only the last message, as before. Below the reply there's “Undo”.",
+   "de": "In eine andere Mahlzeit desselben Tages: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». „Последние N“ sind die letzten N Einträge des Tages; eine genannte Mahlzeit ohne „на“ oder „в“ ist die ganze Mahlzeit; „всё“ ist die ganze Mahlzeit des letzten Eintrags. «Это был обед» ohne „всё“ verschiebt wie bisher nur die letzte Nachricht. Unter der Antwort steht „Rückgängig“.",
+   "es": "A otra comida del mismo día: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». «Последние N» son las últimas N entradas del día; una comida nombrada sin «на» ni «в» es esa comida entera; «всё» es la comida entera de la última entrada. «Это был обед» sin «всё» mueve, como antes, solo el último mensaje. Debajo de la respuesta aparece «Deshacer»."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  },
@@ -2427,7 +2449,7 @@
   "prev": {
    "en": "One chicken breast is a fillet, 200 g; «половину куриной грудки» is 100 g, «2 куриные грудки» is 400 g. The piece weight from the dictionary wins over the piece in the US database (there a “breast” is a breaded strip, 15 g).",
    "de": "Eine Hähnchenbrust ist ein Filet, 200 g; «половину куриной грудки» sind 100 g, «2 куриные грудки» 400 g. Das Stückgewicht aus dem Wörterbuch geht vor dem Stück der US-Datenbank (dort ist „Brust“ ein panierter Streifen, 15 g).",
-   "es": "Una pechuga de pollo es un filete de 200 g; «половину куриной грудки» son 100 g, «2 куриные грудки», 400 g. El peso por pieza del diccionario manda sobre la pieza de la base estadounidense (allí «pechuga» es una tira empanada de 15 g)."
+   "es": "Una pechuga de pollo es un filete de 200 g; «половину куриной грудки» son 100 g, «2 куриные грудки», 400 g. El peso por unidad del diccionario manda sobre la unidad de la base estadounidense (allí «pechuga» es una tira empanada de 15 g)."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  },
@@ -2445,8 +2467,8 @@
   ],
   "ctx": [],
   "prev": {
-   "en": "«Состав кефира, покажи карточку» shows the composition per 100 g. You can ask more briefly: «жирность молока» or «сколько в миндале белка». If two pies are named with «или», the bot offers both fillings and keeps the weight until you answer. Just «макароны» is boiled pasta, even if there was pasta with anchovies before. Pine nuts with no amount are a handful, 30 g. Just «грудинка» is pork belly, and «копчёная грудинка» is smoked pork belly. Just «бекон» is regular bacon. The words «копчёный» and «жареный» narrow down the card. «Паста с тунцом» is a pasta dish, «паста из тунца с майонезом» is a spread. A dish «A с B» («гречка с маслом», «творог с изюмом»): if there's such a dish in the database or among yours, that one is used even if its name has other words: «гречка с молоком» — «Каша гречневая на молоке», «ачма с сыром» — «Ачма — слоёный сырный пирог», «лодочка с маслом без яйца» — that boat from the options. «Без …» means it's not in the dish: «борщ без сметаны» is just borscht, not sour cream. If there's none, the bot doesn't ask “what exactly?” but offers to log the parts separately in usual portions. «Да» or the “Log as is” button logs it that way; your own grams («нет, гречки 250 г и масла 5 г») — as you said. A dish in sauce works the same: «две котлеты в сливочном соусе» is two patties and the sauce separately, 30 g of sauce (two tablespoons); say «соуса 100 г» and it logs 100 g and remembers. Just «котлета» is a fried beef-and-pork patty, 80 g each; name yours — «куриная», «свиная». «Борщ со сметаной», «блины с мёдом» are a dish and an addition, also logged separately; «суп с лапшой» is a kind of soup and isn't split. «Колбаса с салом», «сухая колбаса с кусочками сала» is one sausage: the lard describes it, it's not a second food. A general word plus what sets the dish apart («суп с фрикадельками», «торт с вишней», «вареники с вишней»), and no such dish in the database — “Not in the database” and the “Create custom food” button, not other soups, cakes or the cherries themselves. «Суп с горохом» is pea soup. The word you say wins over the previous entry: before it was cooked sausage, you say «сухая колбаса» or «сырокопчёная» — dry or raw-smoked is logged. The dish you name also wins over a similar earlier one: before it was wedding soup (it has meatballs), you say «бульон с фрикадельками» or «суп с фрикадельками» — the named dish is logged. A loaf of bread is 600 g, «полбуханки» is 300 g; «ломоть» is the same as a slice; a slice of watermelon is 250 g, of melon 150 g.",
-   "de": "«Состав кефира, покажи карточку» zeigt die Zusammensetzung pro 100 g. Du kannst auch kürzer fragen: «жирность молока» oder «сколько в миндале белка». Werden zwei Piroggen mit «или» genannt, bietet der Bot beide Füllungen an und merkt sich das Gewicht bis zur Antwort. Einfach «макароны» sind gekochte Nudeln, auch wenn es vorher Pasta mit Sardellen gab. Pinienkerne ohne Menge sind eine Handvoll, 30 g. Einfach «грудинка» ist Schweinebauch, «копчёная грудинка» geräucherter Schweinebauch. Einfach «бекон» ist normaler Speck. Die Wörter «копчёный» und «жареный» präzisieren die Karte. «Паста с тунцом» ist ein Nudelgericht, «паста из тунца с майонезом» ein Aufstrich. Ein Gericht «A с B» («гречка с маслом», «творог с изюмом»): Gibt es so eines in der Datenbank oder bei dir, wird es genommen, auch wenn im Namen andere Wörter stehen: «гречка с молоком» — «Каша гречневая на молоке», «ачма с сыром» — «Ачма — слоёный сырный пирог», «лодочка с маслом без яйца» — das Schiffchen aus den Varianten. «Без …» heißt, das ist nicht im Gericht: «борщ без сметаны» ist einfach Borschtsch, keine Schmand. Gibt es keines, fragt der Bot nicht „was genau?“, sondern bietet an, die Teile einzeln in üblichen Portionen einzutragen. «Да» oder die Taste „So eintragen“ trägt es so ein; deine eigenen Gramm («нет, гречки 250 г и масла 5 г») — wie gesagt. Ein Gericht in Soße genauso: «две котлеты в сливочном соусе» sind zwei Frikadellen und die Soße extra, 30 g Soße (zwei Esslöffel); sagst du «соуса 100 г», werden 100 g eingetragen und gemerkt. Einfach «котлета» ist eine gebratene Frikadelle aus Rind und Schwein, 80 g pro Stück; deine nennst du — «куриная», «свиная». «Борщ со сметаной», «блины с мёдом» sind Gericht und Zugabe, ebenfalls einzeln; «суп с лапшой» ist eine Suppenart und wird nicht geteilt. «Колбаса с салом», «сухая колбаса с кусочками сала» ist eine Wurst: Der Speck beschreibt sie, er ist kein zweites Lebensmittel. Ein allgemeines Wort und das, was das Gericht unterscheidet («суп с фрикадельками», «торт с вишней», «вареники с вишней»), und so etwas gibt es nicht in der Datenbank — „Nicht in der Datenbank“ und die Taste „Eigenes Lebensmittel anlegen“, nicht andere Suppen, Torten oder die Kirschen selbst. «Суп с горохом» ist Erbsensuppe. Das genannte Wort geht vor dem letzten Eintrag: Vorher war es Brühwurst, gesagt wird «сухая колбаса» oder «сырокопчёная» — eingetragen wird Rohwurst bzw. roh geräucherte. Auch das genannte Gericht geht vor dem ähnlichen früheren: Vorher war es Hochzeitssuppe (mit Fleischbällchen), gesagt wird «бульон с фрикадельками» oder «суп с фрикадельками» — eingetragen wird das genannte Gericht. Ein Laib Brot sind 600 g, «полбуханки» 300 g; «ломоть» ist dasselbe wie eine Scheibe; eine Scheibe Wassermelone 250 g, Melone 150 g.",
+   "en": "«Состав кефира, покажи карточку» shows the nutrients per 100 g. You can ask more briefly: «жирность молока» or «сколько в миндале белка». If two pies are named with «или», the bot offers both fillings and keeps the weight until you answer. Just «макароны» is boiled pasta, even if there was pasta with anchovies before. Pine nuts with no amount are a handful, 30 g. Just «грудинка» is pork belly, and «копчёная грудинка» is smoked pork belly. Just «бекон» is regular bacon. The words «копчёный» and «жареный» narrow down the card. «Паста с тунцом» is a pasta dish, «паста из тунца с майонезом» is a spread. A dish «A с B» («гречка с маслом», «творог с изюмом»): if there's such a dish in the database or among yours, that one is used even if its name has other words: «гречка с молоком» — «Каша гречневая на молоке», «ачма с сыром» — «Ачма — слоёный сырный пирог», «лодочка с маслом без яйца» — that boat from the options. «Без …» means it's not in the dish: «борщ без сметаны» is just borscht, not sour cream. If there's none, the bot doesn't ask “what exactly?” but offers to log the parts separately in usual servings. «Да» or the “Log as is” button logs it that way; your own grams («нет, гречки 250 г и масла 5 г») — as you said. A dish in sauce works the same: «две котлеты в сливочном соусе» is two patties and the sauce separately, 30 g of sauce (two tablespoons); say «соуса 100 г» and it logs 100 g and remembers. Just «котлета» is a fried beef-and-pork patty, 80 g each; name yours — «куриная», «свиная». «Борщ со сметаной», «блины с мёдом» are a dish and an addition, also logged separately; «суп с лапшой» is a kind of soup and isn't split. «Колбаса с салом», «сухая колбаса с кусочками сала» is one sausage: the lard describes it, it's not a second food. A general word plus what sets the dish apart («суп с фрикадельками», «торт с вишней», «вареники с вишней»), and no such dish in the database — “Not in the database” and the “Create custom food” button, not other soups, cakes or the cherries themselves. «Суп с горохом» is pea soup. The word you say wins over the previous entry: before it was cooked sausage, you say «сухая колбаса» or «сырокопчёная» — dry or raw-smoked is logged. The dish you name also wins over a similar earlier one: before it was wedding soup (it has meatballs), you say «бульон с фрикадельками» or «суп с фрикадельками» — the named dish is logged. A loaf of bread is 600 g, «полбуханки» is 300 g; «ломоть» is the same as a slice; a slice of watermelon is 250 g, of melon 150 g.",
+   "de": "«Состав кефира, покажи карточку» zeigt die Nährwerte pro 100 g. Du kannst auch kürzer fragen: «жирность молока» oder «сколько в миндале белка». Werden zwei Piroggen mit «или» genannt, bietet der Bot beide Füllungen an und merkt sich das Gewicht bis zur Antwort. Einfach «макароны» sind gekochte Nudeln, auch wenn es vorher Pasta mit Sardellen gab. Pinienkerne ohne Menge sind eine Handvoll, 30 g. Einfach «грудинка» ist Schweinebauch, «копчёная грудинка» geräucherter Schweinebauch. Einfach «бекон» ist normaler Speck. Die Wörter «копчёный» und «жареный» präzisieren die Karte. «Паста с тунцом» ist ein Nudelgericht, «паста из тунца с майонезом» ein Aufstrich. Ein Gericht «A с B» («гречка с маслом», «творог с изюмом»): Gibt es so eines in der Datenbank oder bei dir, wird es genommen, auch wenn im Namen andere Wörter stehen: «гречка с молоком» — «Каша гречневая на молоке», «ачма с сыром» — «Ачма — слоёный сырный пирог», «лодочка с маслом без яйца» — das Schiffchen aus den Varianten. «Без …» heißt, das ist nicht im Gericht: «борщ без сметаны» ist einfach Borschtsch, kein Schmand. Gibt es keines, fragt der Bot nicht „was genau?“, sondern bietet an, die Teile einzeln in üblichen Portionen einzutragen. «Да» oder die Taste „So eintragen“ trägt es so ein; deine eigenen Gramm («нет, гречки 250 г и масла 5 г») — wie du gesagt hast. Ein Gericht in Soße genauso: «две котлеты в сливочном соусе» sind zwei Frikadellen und die Soße extra, 30 g Soße (zwei Esslöffel); sagst du «соуса 100 г», werden 100 g eingetragen und gemerkt. Einfach «котлета» ist eine gebratene Frikadelle aus Rind und Schwein, 80 g pro Stück; deine nennst du — «куриная», «свиная». «Борщ со сметаной», «блины с мёдом» sind Gericht und Zugabe, ebenfalls einzeln; «суп с лапшой» ist eine Suppenart und wird nicht geteilt. «Колбаса с салом», «сухая колбаса с кусочками сала» ist eine Wurst: Der Speck beschreibt sie, er ist kein zweites Lebensmittel. Ein allgemeines Wort und das, was das Gericht unterscheidet («суп с фрикадельками», «торт с вишней», «вареники с вишней»), und so etwas gibt es nicht in der Datenbank — „Nicht in der Datenbank“ und die Taste „Eigenes Lebensmittel anlegen“, nicht andere Suppen, Torten oder die Kirschen selbst. «Суп с горохом» ist Erbsensuppe. Das genannte Wort geht vor dem letzten Eintrag: Vorher war es Brühwurst, gesagt wird «сухая колбаса» oder «сырокопчёная» — eingetragen wird Rohwurst bzw. roh geräucherte. Auch das genannte Gericht geht vor dem ähnlichen früheren: Vorher war es Hochzeitssuppe (mit Fleischbällchen), gesagt wird «бульон с фрикадельками» oder «суп с фрикадельками» — eingetragen wird das genannte Gericht. Ein Laib Brot sind 600 g, «полбуханки» 300 g; «ломоть» ist dasselbe wie eine Scheibe; eine Scheibe Wassermelone 250 g, Melone 150 g.",
    "es": "«Состав кефира, покажи карточку» muestra la composición por 100 g. Puedes preguntar más corto: «жирность молока» o «сколько в миндале белка». Si se nombran dos empanadas con «или», el bot ofrece los dos rellenos y guarda el peso hasta la respuesta. Solo «макароны» es pasta cocida, aunque antes hubiera pasta con anchoas. Piñones sin cantidad: un puñado, 30 g. Solo «грудинка» es panceta de cerdo, y «копчёная грудинка», panceta ahumada. Solo «бекон» es beicon normal. Las palabras «копчёный» y «жареный» precisan la ficha. «Паста с тунцом» es un plato de pasta; «паста из тунца с майонезом», un paté para untar. Un plato «A с B» («гречка с маслом», «творог с изюмом»): si existe en la base o entre los tuyos, se usa ese aunque su nombre lleve otras palabras: «гречка с молоком» — «Каша гречневая на молоке», «ачма с сыром» — «Ачма — слоёный сырный пирог», «лодочка с маслом без яйца» — esa barquita de las opciones. «Без …» significa que no está en el plato: «борщ без сметаны» es solo borsch, no nata agria. Si no existe, el bot no pregunta «¿qué exactamente?», sino que propone anotar las partes por separado en raciones habituales. «Да» o el botón «Anotar así» lo anota así; tus propios gramos («нет, гречки 250 г и масла 5 г»), tal como los dices. Un plato en salsa, igual: «две котлеты в сливочном соусе» son dos filetes rusos y la salsa aparte, 30 g de salsa (dos cucharadas); si dices «соуса 100 г», anota 100 g y lo recuerda. Solo «котлета» es un filete ruso frito de ternera y cerdo, 80 g la pieza; el tuyo, nómbralo: «куриная», «свиная». «Борщ со сметаной», «блины с мёдом» son plato y acompañamiento, también por separado; «суп с лапшой» es un tipo de sopa y no se divide. «Колбаса с салом», «сухая колбаса с кусочками сала» es un solo embutido: el tocino lo describe, no es un segundo alimento. Una palabra general y lo que distingue el plato («суп с фрикадельками», «торт с вишней», «вареники с вишней»), sin ese plato en la base: «No está en la base» y el botón «Crear alimento propio», no otras sopas, tartas ni las cerezas solas. «Суп с горохом» es sopa de guisantes. La palabra que dices manda sobre la entrada anterior: antes fue embutido cocido, dices «сухая колбаса» o «сырокопчёная» y se anota el curado o el ahumado en crudo. El plato que nombras también manda sobre uno parecido anterior: antes fue sopa de boda (lleva albóndigas), dices «бульон с фрикадельками» o «суп с фрикадельками» y se anota el plato nombrado. Una hogaza de pan son 600 g, «полбуханки», 300 g; «ломоть» es lo mismo que una rebanada; una tajada de sandía, 250 g; de melón, 150 g."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
@@ -2486,7 +2508,7 @@
   "ctx": [],
   "prev": {
    "en": "«Соус ткемали», «аджика соус» is one sauce, not soy sauce plus another. There's no garlic sauce in the database — the bot says so instead of logging Worcestershire. There's no tkemali in the database, so asyzbal is logged, the Abkhaz cherry-plum sauce; «ацетбал» is the same.",
-   "de": "«Соус ткемали», «аджика соус» ist eine Soße, nicht Sojasoße plus eine weitere. Knoblauchsoße gibt es in der Datenbank nicht — der Bot sagt das, statt Worcestershiresoße einzutragen. Tkemali gibt es nicht, eingetragen wird Asyzbal, die abchasische Kirschpflaumensoße; «ацетбал» ist dieselbe.",
+   "de": "«Соус ткемали», «аджика соус» ist eine Soße, nicht Sojasoße plus eine weitere. Knoblauchsoße gibt es in der Datenbank nicht — der Bot sagt das, statt Worcestershiresoße einzutragen. Tkemali fehlt in der Datenbank — eingetragen wird Asyzbal, die abchasische Kirschpflaumensoße; «ацетбал» ist dieselbe.",
    "es": "«Соус ткемали», «аджика соус» es una sola salsa, no salsa de soja más otra. No hay salsa de ajo en la base: el bot lo dice en vez de anotar salsa Worcestershire. No hay tkemali en la base, así que se anota asyzbal, la salsa abjasia de ciruela mirabolana; «ацетбал» es la misma."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
@@ -2566,8 +2588,8 @@
   "ctx": [],
   "prev": {
    "en": "«Назад» — previous question (in the summary too), «пропусти» or «не знаю» — next (target weight only), «давай заново» — the same questions from the start, «отмена» — leave without saving. «Не худеть, держать вес» in the middle of the questions changes the goal.",
-   "de": "«Назад» — vorherige Frage (auch in der Übersicht), «пропусти» oder «не знаю» — weiter (nur beim Wunschgewicht), «давай заново» — dieselben Fragen von vorn, «отмена» — beenden, ohne etwas zu speichern. «Не худеть, держать вес» mitten in den Fragen ändert das Ziel.",
-   "es": "«Назад»: pregunta anterior (también en el resumen); «пропусти» o «не знаю»: siguiente (solo el peso deseado); «давай заново»: las mismas preguntas desde el principio; «отмена»: salir sin guardar nada. «Не худеть, держать вес» en medio de las preguntas cambia el objetivo."
+   "de": "«Назад» — vorherige Frage (auch in der Übersicht), «пропусти» oder «не знаю» — weiter (nur beim Zielgewicht), «давай заново» — dieselben Fragen von vorn, «отмена» — beenden, ohne etwas zu speichern. «Не худеть, держать вес» mitten in den Fragen ändert das Ziel.",
+   "es": "«Назад»: pregunta anterior (también en el resumen); «пропусти» o «не знаю»: siguiente (solo el peso objetivo); «давай заново»: las mismas preguntas desde el principio; «отмена»: salir sin guardar nada. «Не худеть, держать вес» en medio de las preguntas cambia el objetivo."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  },
@@ -2629,8 +2651,8 @@
   ],
   "ctx": [],
   "prev": {
-   "en": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — the answer comes from “Daily goals” and the day's entries; nothing goes into the log. If no goals are set, I'll say where to set them.",
-   "de": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — die Antwort kommt aus „Tagesziele“ und den Einträgen des Tages; ins Journal geht nichts. Sind keine Ziele gesetzt, sage ich, wo man sie setzt.",
+   "en": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — the answer comes from “Daily goals” and the day's entries; nothing goes into the diary. If no goals are set, I'll say where to set them.",
+   "de": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — die Antwort kommt aus „Tagesziele“ und den Einträgen des Tages; ins Tagebuch geht nichts. Sind keine Ziele gesetzt, sage ich, wo man sie setzt.",
    "es": "«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день»: la respuesta sale de «Objetivos del día» y de las entradas del día; no se anota nada. Si no hay objetivos, te digo dónde configurarlos."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
@@ -2649,8 +2671,8 @@
   ],
   "ctx": [],
   "prev": {
-   "en": "«Покажи настройки», «открой дневник» — I'll open that screen. «Сбрось цели» — I don't erase goals myself: I'll open “Set goals” or set them up again.",
-   "de": "«Покажи настройки», «открой дневник» — ich öffne diesen Bildschirm. «Сбрось цели» — Ziele lösche ich nicht selbst: Ich öffne „Ziele einrichten“ oder richte sie neu ein.",
+   "en": "«Покажи настройки», «открой дневник» — I'll open that screen. «Сбрось цели» — I don't erase goals myself: I'll open “Goal settings” or set them up again.",
+   "de": "«Покажи настройки», «открой дневник» — ich öffne diesen Bildschirm. «Сбрось цели» — Ziele lösche ich nicht selbst: Ich öffne „Ziele anpassen“ oder richte sie neu ein.",
    "es": "«Покажи настройки», «открой дневник»: abro esa pantalla. «Сбрось цели»: no borro los objetivos yo mismo; abro «Configurar objetivos» o los configuro de nuevo."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
@@ -2689,8 +2711,8 @@
   ],
   "ctx": [],
   "prev": {
-   "en": "«Я вешу 80 кг» — the bot offers to log a measurement or set up a goal. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — save to profile or set up a goal. «Мне 40 лет» — the bot explains that it takes age from the birth date.",
-   "de": "«Я вешу 80 кг» — der Bot bietet an, einen Messwert einzutragen oder ein Ziel einzurichten. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — im Profil speichern oder ein Ziel einrichten. «Мне 40 лет» — der Bot erklärt, dass er das Alter aus dem Geburtsdatum nimmt.",
+   "en": "«Я вешу 80 кг» — the bot offers to log a measurement or set up a goal. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — save to profile or set up a goal. «Мне 40 лет» — the bot explains that it takes age from the date of birth.",
+   "de": "«Я вешу 80 кг» — der Bot bietet an, eine Messung einzutragen oder ein Ziel einzurichten. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — im Profil speichern oder ein Ziel einrichten. «Мне 40 лет» — der Bot erklärt, dass er das Alter aus dem Geburtsdatum nimmt.",
    "es": "«Я вешу 80 кг»: el bot ofrece anotar una medición o configurar un objetivo. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986»: guardar en el perfil o configurar un objetivo. «Мне 40 лет»: el bot explica que la edad la toma de la fecha de nacimiento."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
@@ -2710,8 +2732,8 @@
   "ctx": [],
   "prev": {
    "en": "You can give your target weight relative to your current one: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Activity can be given in steps too: «10 тысяч шагов» means a lot of movement.",
-   "de": "Das Wunschgewicht kannst du vom aktuellen aus angeben: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Aktivität auch in Schritten: «10 тысяч шагов» heißt viel Bewegung.",
-   "es": "Puedes decir el peso deseado a partir del actual: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». La actividad, también en pasos: «10 тысяч шагов» significa mucho movimiento."
+   "de": "Das Zielgewicht kannst du vom aktuellen aus angeben: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Aktivität auch in Schritten: «10 тысяч шагов» heißt viel Bewegung.",
+   "es": "Puedes decir el peso objetivo a partir del actual: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». La actividad, también en pasos: «10 тысяч шагов» significa mucho movimiento."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  },
@@ -2729,9 +2751,9 @@
   ],
   "ctx": [],
   "prev": {
-   "en": "«Сегодня ночью» or «вчера ночью» with no hour means 23:00 of that day, a late-night snack, unless another meal is named. Below the entry: “Logged at 23:00. Another time?” with buttons 00:00, 02:00, “Cancel”. The hour changes for this entry on the same day.",
-   "de": "«Сегодня ночью» oder «вчера ночью» ohne Uhrzeit heißt 23:00 an diesem Tag, Nachtsnack, wenn keine andere Mahlzeit genannt ist. Unter dem Eintrag: „Um 23:00 eingetragen. Andere Uhrzeit?“ und die Tasten 00:00, 02:00, „Abbrechen“. Die Uhrzeit ändert sich bei diesem Eintrag am selben Tag.",
-   "es": "«Сегодня ночью» o «вчера ночью» sin hora es a las 23:00 de ese día, tentempié nocturno, si no se nombra otra comida. Debajo de la entrada: «Anotado a las 23:00. ¿Otra hora?» y los botones 00:00, 02:00, «Cancelar». La hora cambia en esta entrada, el mismo día."
+   "en": "«Сегодня ночью» or «вчера ночью» with no hour means 23:00 of that day, a late-night snack, unless another meal is named. Below the entry: “Logged at 23:00. Another time?” with buttons 00:00, 02:00, “Undo”. The hour changes for this entry on the same day.",
+   "de": "«Сегодня ночью» oder «вчера ночью» ohne Uhrzeit heißt 23:00 an diesem Tag, Nachtsnack, wenn keine andere Mahlzeit genannt ist. Unter dem Eintrag: „Um 23:00 eingetragen. Andere Uhrzeit?“ und die Tasten 00:00, 02:00, „Rückgängig“. Die Uhrzeit ändert sich bei diesem Eintrag am selben Tag.",
+   "es": "«Сегодня ночью» o «вчера ночью» sin hora es a las 23:00 de ese día, tentempié nocturno, si no se nombra otra comida. Debajo de la entrada: «Anotado a las 23:00. ¿Otra hora?» y los botones 00:00, 02:00, «Deshacer». La hora cambia en esta entrada, el mismo día."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  },
@@ -2831,7 +2853,7 @@
   "prev": {
    "en": "You can combine an entry and a question: «Запиши кефир 230 г и сколько калорий за сегодня». The bot answers in order.",
    "de": "Eintrag und Frage lassen sich verbinden: «Запиши кефир 230 г и сколько калорий за сегодня». Der Bot antwortet der Reihe nach.",
-   "es": "Puedes combinar una anotación y una pregunta: «Запиши кефир 230 г и сколько калорий за сегодня». El bot responde por orden."
+   "es": "Puedes combinar una entrada y una pregunta: «Запиши кефир 230 г и сколько калорий за сегодня». El bot responde por orden."
   },
   "fix": "en: Cyrillic left in translation; de: Cyrillic left in translation; es: Cyrillic left in translation"
  },

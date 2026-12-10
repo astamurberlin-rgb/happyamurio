@@ -2,11 +2,11 @@
  "report": {
   "strings": 5833,
   "translated": 6004,
-  "with_issues": 132,
+  "with_issues": 133,
   "issue_kinds": [
    [
     "too long",
-    113
+    114
    ],
    [
     "Cyrillic left in translation",
@@ -471,7 +471,7 @@
    "de: too long (59 chars vs 34 in Russian) — shorten"
   ],
   "sport.vremya_mozhno_popravit_lishnee_snyat": [
-   "de: too long (83 chars vs 49 in Russian) — shorten"
+   "de: too long (72 chars vs 49 in Russian) — shorten"
   ],
   "sport.sbros_taymer_dlya_novoy_zapisi": [
    "de: too long (45 chars vs 30 in Russian) — shorten",
@@ -544,6 +544,9 @@
    "en: too long (86 chars vs 52 in Russian) — shorten",
    "de: too long (79 chars vs 52 in Russian) — shorten",
    "es: too long (86 chars vs 52 in Russian) — shorten"
+  ],
+  "meal.ne_nashel_v_zapisyakh_eto": [
+   "de: too long (64 chars vs 43 in Russian) — shorten"
   ],
   "meal.v_drugoy_priem_togo_zhe": [
    "en: Cyrillic left in translation",

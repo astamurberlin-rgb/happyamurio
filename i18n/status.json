@@ -252,7 +252,7 @@
 "ru_sha": "674ad517580d"
 },
 "day.otmeneno_ostalos": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "4d058f6508a4"
 },
 "day.fraza_ostalas_v_chate_2": {
@@ -744,7 +744,7 @@
 "ru_sha": "5685cca4dfbd"
 },
 "day.za_nedelyu_poka_ne_umeyu": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3fd51994e3db"
 },
 "day.pokazat_za_segodnya": {
@@ -788,7 +788,7 @@
 "ru_sha": "ecb2e75bcd5d"
 },
 "day.pishu_v": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "680d0cf1cf47"
 },
 "day.seychas": {
@@ -796,7 +796,7 @@
 "ru_sha": "88be20fd06d1"
 },
 "meal.chtoby_zapisyvat_voydi_v_akkaunt": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "c0f42b8d2409"
 },
 "day.etot_den_zakryt_otkroy_zamok": {
@@ -1200,7 +1200,7 @@
 "ru_sha": "be8c3f430290"
 },
 "day.vse_uzhe_bylo_na_meste": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "9a076657fc60"
 },
 "common.razdel_zhurnala": {
@@ -1364,7 +1364,7 @@
 "ru_sha": "27a9dfb359a9"
 },
 "day.i_derzhi": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "4e6ef4fff11d"
 },
 "day.nazvanie_shkaly": {
@@ -1512,7 +1512,7 @@
 "ru_sha": "1b4a4e3b3cd2"
 },
 "day.takoe_nazvanie_uzhe_est_3": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ea8b56fc9d52"
 },
 "day.ubrat_teg": {
@@ -2028,7 +2028,7 @@
 "ru_sha": "19069c78aa60"
 },
 "day.svyazi": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e83a97cbddf7"
 },
 "day.vopros": {
@@ -2376,7 +2376,7 @@
 "ru_sha": "42ad2b76cce1"
 },
 "day.eshche_dva_stakana_vody_pribavit": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "5238e744cc2c"
 },
 "day.esli_skazhesh_zapishi_tri_kofe": {
@@ -2392,7 +2392,7 @@
 "ru_sha": "30a5103e8d69"
 },
 "day.udali_poslednyuyu_zapis_udalit_to_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "c4ddaf8e1995"
 },
 "day.vremya_zanyatiya_rabotal_polchasa_poltor": {
@@ -2416,7 +2416,7 @@
 "ru_sha": "68cc266e7723"
 },
 "day.esli_otkryt_chat_mikrofonom_iz_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "0af379767144"
 },
 "day.frazy_razbirayutsya_na_ustroystve_otmetk": {
@@ -3452,11 +3452,11 @@
 "ru_sha": "6773f9656c8e"
 },
 "day.v_zhurnal": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "4728dd5bf62b"
 },
 "day.snyato_3": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "37deb35fd2d1"
 },
 "day.v_zhurnal_2": {
@@ -3996,7 +3996,7 @@
 "ru_sha": "abc5bce00aec"
 },
 "day.happyday_zhurnal": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ca5318ec5ea7"
 },
 "day.otmetka_v": {
@@ -4104,15 +4104,15 @@
 "ru_sha": "3e48de2c6622"
 },
 "day.vnimanie": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "6fd5d1abd768"
 },
 "day.spokoystvie": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ee4e7d07640e"
 },
 "day.motivatsiyu": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d23560dcfc1c"
 },
 "day.energii": {
@@ -4440,7 +4440,7 @@
 "ru_sha": "0c00f20a1b75"
 },
 "day.raznitsa_slabaya_ili_dney_s": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "f356e32a1fee"
 },
 "day.po_otmetkam_i_zanyatiyam": {
@@ -5512,7 +5512,7 @@
 "ru_sha": "d6f6d5d4834d"
 },
 "day.poryadok_sleva_napravo_sverkhu_vniz": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "7cb6c9fa19d8"
 },
 "day.raspisanie_praktik_na_stranitse_osoznann": {
@@ -5712,7 +5712,7 @@
 "ru_sha": "0c39426c5e51"
 },
 "day.masshtab_koltsa_ot_100_do_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "2415221d6446"
 },
 "day.otmetka_dnya": {
@@ -5724,7 +5724,7 @@
 "ru_sha": "d9de969cdeca"
 },
 "day.dnevnik_dopolnen": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "aa26b2abb6e5"
 },
 "day.zapis_v_dnevnike": {
@@ -5768,7 +5768,7 @@
 "ru_sha": "ee96bd11e8d8"
 },
 "common.parol_ne_podkhodit_nuzhno_ne": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "6a2d36f8e895"
 },
 "common.ssylka_bolshe_ne_deystvuet_zaprosi": {
@@ -5980,7 +5980,7 @@
 "ru_sha": "0322f90680bc"
 },
 "common.vyberi_aktivnost": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "f46d45b4e7aa"
 },
 "common.preimushchestvenno_sidya": {
@@ -6504,11 +6504,11 @@
 "ru_sha": "ea12dcf5efdf"
 },
 "common.tsentr_gradienta_ili_svecheniya_peremest": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "38f4b875675a"
 },
 "common.dlya_radialnogo_perekhoda_i_svecheniya": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "5d1027d0e523"
 },
 "common.tsvetovye_tochki": {
@@ -6836,7 +6836,7 @@
 "ru_sha": "067c6b414cfe"
 },
 "common.storona": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "7673050b5533"
 },
 "common.levaya": {
@@ -7200,7 +7200,7 @@
 "ru_sha": "38dd151e1a14"
 },
 "common.ne_ukazan_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3b3c4f157869"
 },
 "common.m": {
@@ -7680,7 +7680,7 @@
 "ru_sha": "b1db3e8fec0e"
 },
 "common.vvedi_tekushchiy_parol_happy_google": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "1d0a2f34bfc7"
 },
 "common.vybrat_google_akkaunt": {
@@ -8044,7 +8044,7 @@
 "ru_sha": "6f8c714ac5c5"
 },
 "meal.raschet_rabotaet_dlya_vozrasta_19_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ade54eb38f1c"
 },
 "meal.ne_poluchilos_poschitat_prover_dannye": {
@@ -8108,7 +8108,7 @@
 "ru_sha": "f065f34d20b7"
 },
 "meal.khorosho_kalorii_zadash_vruchnuyu": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "11a84cf698eb"
 },
 "meal.ponyal_tsel": {
@@ -8352,7 +8352,7 @@
 "ru_sha": "1e094e14a12a"
 },
 "meal.otkryvayu_bady": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ece124e8d235"
 },
 "meal.chtoby_zapisat_voydi_v_akkaunt": {
@@ -8472,7 +8472,7 @@
 "ru_sha": "ee41324d8f81"
 },
 "meal.portsi": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "5c31ffeec427"
 },
 "meal.ves_shtuki": {
@@ -9060,7 +9060,7 @@
 "ru_sha": "8b2951c011d4"
 },
 "meal.perepisal": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "27184f34e729"
 },
 "meal.zapisal_2": {
@@ -9272,7 +9272,7 @@
 "ru_sha": "f812095d88cf"
 },
 "meal.vse_eshche_ne_skhoditsya_skazhi": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "63fc1a94e7a8"
 },
 "meal.propustil": {
@@ -9280,7 +9280,7 @@
 "ru_sha": "efb812f54e4f"
 },
 "meal.khorosho_povtor_ne_zapisyvayu": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "27f655571b85"
 },
 "meal.vitamin_b12": {
@@ -9500,7 +9500,7 @@
 "ru_sha": "a987d71658f0"
 },
 "meal.poka_ne_znayu_gde_mnogo": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a6c8ea59d281"
 },
 "meal.kakoy_vitamin": {
@@ -9568,7 +9568,7 @@
 "ru_sha": "25c9d610c895"
 },
 "meal.chem_v": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d8da8dbb74ab"
 },
 "meal.net_dannykh_v_baze_etogo": {
@@ -9756,7 +9756,7 @@
 "ru_sha": "3df00601b788"
 },
 "meal.na_chem": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "be369384750d"
 },
 "meal.v_srednem": {
@@ -10112,7 +10112,7 @@
 "ru_sha": "dcb8afb20ccd"
 },
 "meal.istochnik_v_dnevnik_nichego_ne_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e817c72e73b5"
 },
 "meal.poka_ne_znayu_chto_otvetit": {
@@ -10252,7 +10252,7 @@
 "ru_sha": "606750037174"
 },
 "meal.priem_viden_v_dne_i": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "43a772f4e227"
 },
 "meal.b_g_zh_g_u_3": {
@@ -10388,7 +10388,7 @@
 "ru_sha": "4b605fd850f2"
 },
 "meal.eto_spravka_v_dnevnik_nichego": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ca7f97e104e3"
 },
 "meal.vody_v_dnevnike_net": {
@@ -10400,7 +10400,7 @@
 "ru_sha": "eb0fcc0f6509"
 },
 "meal.po_dnevniku_vody": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "648cf5b4e46b"
 },
 "meal.l_2": {
@@ -10536,7 +10536,7 @@
 "ru_sha": "560aacfb5c9f"
 },
 "meal.pokhozhe_eto_gotovka_skolko_poluchilos_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "03db4b0439d9"
 },
 "meal.ne_ponyal_datu_v_diktovke": {
@@ -10608,7 +10608,7 @@
 "ru_sha": "8570bbabc2ec"
 },
 "meal.dalshe_ne_razobral_eto_ne": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "7c3af037b945"
 },
 "meal.esli_eto_tvoya_portsiya_skazhi": {
@@ -10904,7 +10904,7 @@
 "ru_sha": "861562e22edf"
 },
 "meal.popravil_bylo_g_zapisal_g": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3603c67695e7"
 },
 "meal.bez_tarelki_g": {
@@ -10920,7 +10920,7 @@
 "ru_sha": "1af93ea1cff8"
 },
 "meal.popravil_g_ne_eda_zapisal": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e19d98e4c841"
 },
 "meal.sedeno": {
@@ -10944,15 +10944,15 @@
 "ru_sha": "4bb6e2b2dc01"
 },
 "meal.g_vmeste_s_otkhodom_skolko": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a8cf8ab70aa5"
 },
 "meal.zapisano_g_skolko_grammov_ostalos": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "37ab90501361"
 },
 "meal.tak_i_zapisano_g": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "5bf9327673ad"
 },
 "meal.otmenyat_poka_nechego_v_etom": {
@@ -11296,7 +11296,7 @@
 "ru_sha": "cf2064ba838e"
 },
 "meal.yaponskie_nazvaniya_original_angliyskiy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "56be4096978f"
 },
 "meal.kommercheskoe_ispolzovanie_i_pererabotka": {
@@ -11376,7 +11376,7 @@
 "ru_sha": "0b2f1fc08bab"
 },
 "meal.i_tvoi_sokhranennye_varianty_sostav": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "bf0d4c967b52"
 },
 "meal.versiya_kataloga_shablony_primery_po": {
@@ -11404,7 +11404,7 @@
 "ru_sha": "511e303ebc5f"
 },
 "meal.etot_vybor_menyaet_nazvaniya_mext": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "75047d993166"
 },
 "meal.slayd": {
@@ -11420,7 +11420,7 @@
 "ru_sha": "d2d4e74f9f34"
 },
 "meal.posledniy_vklyuchennyy_katalog": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "2a99e1cf6b52"
 },
 "meal.podklyucheno": {
@@ -11520,7 +11520,7 @@
 "ru_sha": "fe85f38d725b"
 },
 "meal.plov_manty_samsa_i_domashnie": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "9f6bab5bb616"
 },
 "meal.103_pozitsii": {
@@ -11528,7 +11528,7 @@
 "ru_sha": "4e7a3d2625b8"
 },
 "meal.abysta_khinkali_khachapuri_i_domashnie": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "6e5796f1fdda"
 },
 "meal.domashnie_blyuda": {
@@ -11540,7 +11540,7 @@
 "ru_sha": "5c7fe5526f10"
 },
 "meal.supy_s_frikadelkami_svadebnyy_sup": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "70480e8429e3"
 },
 "meal.deserty_mira": {
@@ -11556,7 +11556,7 @@
 "ru_sha": "17ef0026dd18"
 },
 "meal.ot_krema_katalana_do_chizkeyka": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "f28763125288"
 },
 "meal.sladkie_zagotovki": {
@@ -12212,7 +12212,7 @@
 "ru_sha": "d44a90f4ae65"
 },
 "meal.zapis_zadnim_chislom_v_10": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "301bbd01eb8d"
 },
 "meal.v_chas_k_chasu_bez": {
@@ -12320,7 +12320,7 @@
 "ru_sha": "b1f35244e5b4"
 },
 "meal.posovetuy_gruzinskoe_uzbekskoe_legkoe_bl": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ab660dfd0b32"
 },
 "meal.chto_prigotovit_iz_kuritsy_i_2": {
@@ -12336,11 +12336,11 @@
 "ru_sha": "aaf8fa04c8fc"
 },
 "meal.sprosit_mozhno_i_o_proportsiyakh": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a2d8381b76c6"
 },
 "meal.kazhdaya_kartochka_spravochnika_sverena_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "87e6c7b85481"
 },
 "meal.seychas_v_spravochnike_krupy_grechka": {
@@ -12352,7 +12352,7 @@
 "ru_sha": "b5229469f276"
 },
 "meal.maslo_zagorelos_gorit_skovoroda_pro": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "cc0c29c5a1ef"
 },
 "meal.bakaleya_kak_svarit_mannuyu_kashu": {
@@ -12388,7 +12388,7 @@
 "ru_sha": "15cb58375249"
 },
 "meal.mozhno_li_est_syruyu_fasol": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "628ccc121fbe"
 },
 "meal.priemy_kotorykh_eshche_net_kogda": {
@@ -12560,7 +12560,7 @@
 "ru_sha": "02c9c3afb307"
 },
 "meal.plov_390_g_iz_nikh": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "cd4fefd5d991"
 },
 "meal.grechka_s_gribami_vsego_200": {
@@ -12644,7 +12644,7 @@
 "ru_sha": "5ea7d1fc61fd"
 },
 "meal.koreyskie_miska_risa_210_g": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "1d50f59fdc13"
 },
 "meal.produkty_amerikanskoy_bazy_svoimi_merami": {
@@ -12656,7 +12656,7 @@
 "ru_sha": "aca318347c21"
 },
 "meal.sostav_kefira_pokazhi_kartochku_pokazyva_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "dfdd5505edbf"
 },
 "meal.otvet_zapominaetsya_na_etom_ustroystve_2": {
@@ -12672,7 +12672,7 @@
 "ru_sha": "58def8e2cd6a"
 },
 "meal.pirozhok_s_kapustoy_s_kartoshkoy_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "93ae70703fa0"
 },
 "meal.pachka_upakovka_banka_edy_bot": {
@@ -12696,7 +12696,7 @@
 "ru_sha": "4590cc0b05fe"
 },
 "meal.bot_ne_peresprashivaet_a_zapisyvaet": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "90523c8cda3d"
 },
 "meal.kakaya_mera_obychnaya_snachala_tvoya_2": {
@@ -12724,7 +12724,7 @@
 "ru_sha": "2d8ceb7d1885"
 },
 "meal.napitka_net_v_baze_uzvar_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "6d5df8f76cbe"
 },
 "meal.pyure_bez_masla_kartoshka_pyure_2": {
@@ -12752,7 +12752,7 @@
 "ru_sha": "db494bf9313d"
 },
 "meal.tonko_narezannaya_govyadina_melko_nareza": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "656f403d5a3b"
 },
 "meal.vino_v_tushenom_ili_zapechennom": {
@@ -12788,11 +12788,11 @@
 "ru_sha": "fc9c5859d7d3"
 },
 "meal.udali_bez_prodolzheniya_vopros_chto": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "9789bb59334f"
 },
 "meal.gost_krasnoy_oblepikhi_pered_edoy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ebb5404078c5"
 },
 "meal.nemnogo_chut_chut_polovina_obychnoy": {
@@ -12808,7 +12808,7 @@
 "ru_sha": "7a298594f185"
 },
 "meal.produkt_bez_vesa_a_sledom": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "21633358e789"
 },
 "meal.sprosit_tolko_kogda_ne_za": {
@@ -12828,7 +12828,7 @@
 "ru_sha": "1bc90a63b9af"
 },
 "meal.khlebushek_ogurchik_yaichko_khleb_oguret": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "2a08b401ecfe"
 },
 "meal.kuryatina_kurochka_kury_indyushatina_bur": {
@@ -12888,7 +12888,7 @@
 "ru_sha": "a6977c78e4d6"
 },
 "meal.shokolad_70_dolya_kakao_shokolad": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "01672c3abe92"
 },
 "meal.vernee_tochnee_to_est_ne": {
@@ -12896,11 +12896,11 @@
 "ru_sha": "dfc3adce463c"
 },
 "meal.popravka_ogovorka_stop_pereputal_naoboro": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d507b07e5ad4"
 },
 "meal.chisla_lovushki_kilogramm_bez_sta": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d859fd5e287e"
 },
 "meal.baranina_250_g_eto_ne": {
@@ -12964,7 +12964,7 @@
 "ru_sha": "94d866591620"
 },
 "meal.sel_svinuyu_sheyu_gotovyy_steyk_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "eb0a543b2225"
 },
 "meal.na_kosti_s_kostyu_myaso": {
@@ -12972,15 +12972,15 @@
 "ru_sha": "73b88e4babcc"
 },
 "meal.net_grechki_150_posle_grechka": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "43a514dd0a85"
 },
 "meal.oy_ris_ili_oy_ne": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "9d102a7efde0"
 },
 "meal.esli_poslednim_soobshcheniem_zapisano_ne": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "99e4ea0f2c97"
 },
 "meal.fasol_s_kinoa_200_g": {
@@ -13036,7 +13036,7 @@
 "ru_sha": "e16aefde7f8a"
 },
 "meal.5_samykh_bogatykh_magniem_top": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "464111e5789e"
 },
 "meal.sravni_segodnya_i_vchera_eta_2": {
@@ -13044,15 +13044,15 @@
 "ru_sha": "1e350d0c4261"
 },
 "meal.prodolzhenie_razgovora_posle_sravneniya": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "5c90f9739560"
 },
 "meal.utochnenie_k_otvetu_kak_gotovit": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e3bca9d232a7"
 },
 "meal.obzor_za_nedelyu_pitanie_za": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "98398e2fe3c1"
 },
 "meal.sravni_zamery_kak_izmenilas_taliya_2": {
@@ -13116,7 +13116,7 @@
 "ru_sha": "f6386cc4c516"
 },
 "meal.chast_ot_tselogo_pachka_syra": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "4e40a4da74a4"
 },
 "meal.ostatok_ili_otkhod_sleduyushchim_soobshc_2": {
@@ -13128,11 +13128,11 @@
 "ru_sha": "d5447b4a21d8"
 },
 "meal.slova_o_dne_i_obstoyatelstvakh": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "c7811331b398"
 },
 "meal.popravka_pravit_proshluyu_zapis_a": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "04385e8db0b5"
 },
 "meal.ne_140_a_210_g": {
@@ -13172,7 +13172,7 @@
 "ru_sha": "9b0fc7d0378b"
 },
 "meal.bez_gde_i_kak_otvechayu": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "aa0fa2ecb98b"
 },
 "meal.gde_posmotret_sostav_grechki_pokazhu": {
@@ -13216,7 +13216,7 @@
 "ru_sha": "46b3410546f0"
 },
 "meal.pod_kazhdym_izmeneniem_otmenit_vernet": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "5dee798f8e86"
 },
 "meal.ty_mozhesh": {
@@ -13232,7 +13232,7 @@
 "ru_sha": "86f5b465e01d"
 },
 "meal.pokupka_vykhod_iz_akkaunta_vygruzka": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "27c90e2125ac"
 },
 "meal.chego_ne_umeyu_skazhu_chestno": {
@@ -13264,7 +13264,7 @@
 "ru_sha": "d9d24b96a3ab"
 },
 "meal.ves_82_4_kg_zapisyvayu": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "566e8e1e89b8"
 },
 "meal.zamer_iz_diktovki_shortkata_eda": {
@@ -13404,7 +13404,7 @@
 "ru_sha": "b1e0e50ad40a"
 },
 "meal.ne_zapominayu_slovo_esli_ne": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "361fde4b0faf"
 },
 "meal.moi_slova_spisok_i_knopki": {
@@ -13568,7 +13568,7 @@
 "ru_sha": "4b02c1c52e34"
 },
 "meal.kofe_s_molokom": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d6e34a1715f1"
 },
 "meal.gretskie_orekhi": {
@@ -13768,7 +13768,7 @@
 "ru_sha": "db7e4b1d02b4"
 },
 "meal.seychas_napitok_esli_u_nego": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3598270e462a"
 },
 "meal.schitat_napitkom_esli_kalorii_ukazany": {
@@ -13812,7 +13812,7 @@
 "ru_sha": "f58e1e529152"
 },
 "meal.skazhi_botu_bulka_eto_belyy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e9cf3115f811"
 },
 "meal.znachit": {
@@ -13896,7 +13896,7 @@
 "ru_sha": "b31a8aad2e18"
 },
 "meal.golos": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d87f672b7f30"
 },
 "meal.privet_davay_zapishem_edu": {
@@ -14116,7 +14116,7 @@
 "ru_sha": "851f261d1576"
 },
 "meal.napishi_nazvanie_mery": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "cbc264d2ebd3"
 },
 "meal.skolko_grammov_v": {
@@ -14600,11 +14600,11 @@
 "ru_sha": "ad5e951cb4e6"
 },
 "meal.tvorog_5_200_g_ogurets": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "fca83d530732"
 },
 "meal.tvorog_smeshay_s_ogurtsom_kubikami": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d419518672e0"
 },
 "meal.min_2": {
@@ -15560,7 +15560,7 @@
 "ru_sha": "1370b93415b8"
 },
 "meal.b3_niatsinovyy_ekvivalent_ne": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "00da1a1d5ada"
 },
 "meal.vitamin_b6": {
@@ -16192,7 +16192,7 @@
 "ru_sha": "569e86c07d6c"
 },
 "meal.beta_karotinovye_ekvivalenty": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3f4e09a19ce4"
 },
 "meal.kampesterin": {
@@ -17056,7 +17056,7 @@
 "ru_sha": "3c100c72bcad"
 },
 "meal.vvedi_nazvanie_do_180_simvolov": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "abfce2d2f0ac"
 },
 "meal.takoe_veshchestvo_uzhe_est_v": {
@@ -17256,7 +17256,7 @@
 "ru_sha": "c70bf8137aed"
 },
 "meal.redaktiruemye_shablony_populyarnykh_biol": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "1abf2141a75c"
 },
 "meal.v_kataloge": {
@@ -17668,7 +17668,7 @@
 "ru_sha": "0f713cac2c19"
 },
 "meal.sopostavleno": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "51eb1deefe64"
 },
 "meal.otdelno_ot_standartnykh_nutrientov": {
@@ -18540,7 +18540,7 @@
 "ru_sha": "b96351bd79f4"
 },
 "sport.kak_eshche_ty_ego_nazyvaesh": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "c6d397fc71b7"
 },
 "sport.korotkie_nazvaniya_cherez_zapyatuyu": {
@@ -18600,7 +18600,7 @@
 "ru_sha": "166549d33f7f"
 },
 "sport.primer_obshchego_dnya_happy_sport": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "b93f8207ae35"
 },
 "sport.energiya_trenirovki_chast_raskhoda_povto": {
@@ -19112,7 +19112,7 @@
 "ru_sha": "b923a08f92e9"
 },
 "sport.odno_uprazhnenie_mozhet_byt_v": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "690f5facb50c"
 },
 "sport.sozdat_gruppu_2": {
@@ -19376,7 +19376,7 @@
 "ru_sha": "276ed18160a2"
 },
 "sport.otkrepit_zametku": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "bc1804535245"
 },
 "sport.zakrepit_zametku_dlya_sleduyushchikh_tre": {
@@ -19384,7 +19384,7 @@
 "ru_sha": "3dedd038cd55"
 },
 "sport.zakreplena_dlya_sleduyushchikh_trenirovo": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "8d23a3379654"
 },
 "sport.0_kg": {
@@ -19592,7 +19592,7 @@
 "ru_sha": "110020d32275"
 },
 "sport.vyberi_kuda_dobavit_uprazhnenie": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "866644f08239"
 },
 "sport.tekushchaya_trenirovka_izmenilas_otkroy": {
@@ -20888,7 +20888,7 @@
 "ru_sha": "a14bbfc748ad"
 },
 "sport.vremeni_podkhoda": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d19e72a5f61e"
 },
 "sport.prodolzhit_podkhod": {
@@ -21016,7 +21016,7 @@
 "ru_sha": "11a3b257099e"
 },
 "sport.taymer_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "c8ae80745162"
 },
 "sport.pereryv_zavershen": {
@@ -21028,7 +21028,7 @@
 "ru_sha": "8d99c82f7f3c"
 },
 "sport.zapustit_taymer": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "130a038fa0b4"
 },
 "sport.pereryv_2": {
@@ -21044,7 +21044,7 @@
 "ru_sha": "cc1e38825f2d"
 },
 "sport.pomoshch": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "050adc912310"
 },
 "sport.dop_kg": {
@@ -21056,7 +21056,7 @@
 "ru_sha": "5ea59d1655f3"
 },
 "sport.nazvanie_stroki": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "fe79122b5fa0"
 },
 "sport.stroka": {
@@ -21088,7 +21088,7 @@
 "ru_sha": "3be1adda9323"
 },
 "sport.nazvanie_stroki_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "4c324eceafae"
 },
 "sport.pereryv_4": {
@@ -21308,7 +21308,7 @@
 "ru_sha": "d1631e6f5488"
 },
 "sport.novye_data_i_vremya": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "444bd7345cf6"
 },
 "sport.pereneseno_na": {
@@ -21388,7 +21388,7 @@
 "ru_sha": "f8596ce51f9d"
 },
 "sport.voydi_v_akkaunt_happy_chtoby": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "1c6aa0c6edee"
 },
 "sport.dnevnik_ili_biblioteka_izmenilis_prover": {
@@ -21640,7 +21640,7 @@
 "ru_sha": "ec8cc239b7d9"
 },
 "sport.snachala_ostanovi_drugoy_taymer": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ea0a9bc9c9ee"
 },
 "sport.otschet_sbroshen": {
@@ -21756,7 +21756,7 @@
 "ru_sha": "777db295c44f"
 },
 "sport.poisk_uprazhneniya": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "2d01697b1ef4"
 },
 "sport.izmenit_poryadok": {
@@ -22408,7 +22408,7 @@
 "ru_sha": "b489f2687e69"
 },
 "sport.podem_perevorotom_na_turnike": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "8f7aa8e84af8"
 },
 "sport.vykhod_siloy_cherez_odnu_ruku": {
@@ -22920,55 +22920,55 @@
 "ru_sha": "3cb72db41fbc"
 },
 "day.obychnyy_tekst": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a08705ee74b5"
 },
 "day.podzagolovok": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "05808b4313ec"
 },
 "day.poluzhirnyy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "70c49280c18f"
 },
 "day.kursiv": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "846d2f331296"
 },
 "day.podcherknutyy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "83ec15fd7548"
 },
 "day.numerovannyy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "6e641f3d1bef"
 },
 "day.s_tochkami": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "fa0d45324fe7"
 },
 "day.chek_list": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "78fdc0aaf0e4"
 },
 "day.s_foto": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d59d996019db"
 },
 "day.s_audio": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "7490a789e827"
 },
 "common.raznitsa_v_naturalnuyu_velichinu": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "79fdec26c268"
 },
 "common.raznitsa_usilena_v_3_raza": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "828f06b421b1"
 },
 "meal.nuzhna_polnaya_data_den_mesyats": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e938bf046720"
 },
 "meal.bez_rosta_ne_poschitat_on": {
@@ -22980,7 +22980,7 @@
 "ru_sha": "67a6b7761ad1"
 },
 "meal.chto_imenno": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "07cc3917069e"
 },
 "meal.ne_nashel_v_zapisyakh_eto": {
@@ -23036,27 +23036,27 @@
 "ru_sha": "822261b1e58a"
 },
 "meal.odno_blyudo": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "8da4e2a31cdd"
 },
 "meal.dva_blyuda": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3c579a53015e"
 },
 "meal.cherez_10_min": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3d31e0532b62"
 },
 "meal.cherez_30_min": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "bcc60b622914"
 },
 "meal.period_perekusa": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "442ac89a41ac"
 },
 "meal.vtoroy_zavtrak": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "99eebc89b52b"
 },
 "meal.poldnik": {
@@ -23064,119 +23064,119 @@
 "ru_sha": "eb39d6ba04cf"
 },
 "meal.nochnoy_perekus": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e810972614fa"
 },
 "meal.vidzhet_kak_v_zhurnale": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "bdc4726e251a"
 },
 "meal.itogi_za_period_3": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "6db9ec015be4"
 },
 "meal.eda_dobavki_i_portsii": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "7c8487487848"
 },
 "meal.vremya_zapisey": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "eda4a82aa110"
 },
 "meal.belki_zhiry_uglevody_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e21fa23ab9b4"
 },
 "meal.svoystvo": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "7fae0cab92b5"
 },
 "meal.tip": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d25691ca401e"
 },
 "meal.sopostavlenie": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "28beb5f9f5ab"
 },
 "meal.osnova_g": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "dc54eced9639"
 },
 "meal.metod": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "cc9a1c821c58"
 },
 "sport.more": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ddd13b4c6233"
 },
 "sport.zal": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e98a0fd5f168"
 },
 "sport.silovaya": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "4e1936db2d01"
 },
 "sport.vidy_sporta": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "b9f10dcb04df"
 },
 "sport.obshchiy_raskhod_kkal": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a05c0e889695"
 },
 "sport.potrebleno_kkal_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "ead71d211379"
 },
 "sport.na_trenirovke_kkal": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "acf7165f86f5"
 },
 "sport.aktivnost_min": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "b2a8580998a8"
 },
 "sport.intervaly": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3070d74b5697"
 },
 "sport.po_date": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "9fb930e47bec"
 },
 "meal.vozrast_beru_iz_daty_rozhdeniya": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "039a595ac70e"
 },
 "meal.mogu_sokhranit_v_profil_ili": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a5a5519b988d"
 },
 "meal.rost_sm": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "6274d87b82c1"
 },
 "meal.pol_v2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "36e0ef276c0b"
 },
 "meal.muzhskoy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "503e2dabea55"
 },
 "meal.zhenskiy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "7120e5a60748"
 },
 "meal.data_rozhdeniya_v2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "28e60f7155cc"
 },
 "meal.tolko_sokhranit_v_profil": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a86ff4058230"
 },
 "meal.ne_pokhozhe_na_ves_skazhi_2_v2": {
@@ -23184,35 +23184,35 @@
 "ru_sha": "8abe3ab01a8f"
 },
 "meal.chtoby_sokhranit_voydi_v_akkaunt_v2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "c03be0b46fba"
 },
 "meal.sokhranil_v_profil": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "fb85fb4bd2d8"
 },
 "meal.rost_sm_2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3ef1f00d3743"
 },
 "meal.data_rozhdeniya_4": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "1e78cc052c31"
 },
 "meal.pol_3": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "a09c1f68e3fa"
 },
 "meal.privet_u_tebya_eshche_ne": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "2677d9af43de"
 },
 "meal.davay_nastroim": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "38a0a2634feb"
 },
 "meal.happy_meal_obzor_v2": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "3ab674d908ad"
 },
 "meal.kakaya_u_menya_tsel_skolko_v2": {
@@ -23228,7 +23228,7 @@
 "ru_sha": "295aae03d785"
 },
 "meal.poka_tsel_ne_nastroena_pustoy": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d1640d14e961"
 },
 "meal.ya_veshu_80_kg_bot_v2": {
@@ -23240,35 +23240,35 @@
 "ru_sha": "583f7840166a"
 },
 "sport.vremya_i_distantsiya": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "4f3c540deb0c"
 },
 "sport.vremya_trenirovki": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "d992981f8b0c"
 },
 "meal.seychas_v": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "9a909fbfa6de"
 },
 "meal.eto": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "757ccdc237a6"
 },
 "meal.segodnya_eshche_ne_nachalsya_kogda": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "80b37ac23bee"
 },
 "meal.vcherashniy_zavtrak": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "56a69f5f6042"
 },
 "meal.vcherashniy_obed": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "8d2a173c83ac"
 },
 "meal.vcherashniy_uzhin": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "b5a9c10fa8e1"
 },
 "meal.segodnya_nochyu_ili_vchera_nochyu_v2": {
@@ -23296,7 +23296,7 @@
 "ru_sha": "b4006358485d"
 },
 "meal.pochemu_takaya_norma": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "f805e3621f43"
 },
 "meal.pochemu_u_menya_2520_kaloriy": {
@@ -23304,7 +23304,7 @@
 "ru_sha": "7186b1159479"
 },
 "meal.normu_zadal_vruchnuyu_bot_tak": {
-"status": "ai",
+"status": "approved",
 "ru_sha": "e2a3287924a9"
 },
 "meal.otkuda_157_g_belka_pochemu": {
