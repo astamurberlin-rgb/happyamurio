@@ -2094,7 +2094,18 @@
     if (tag) return newScale('отметь ' + tag[1]);
     const rule = W.rules.find(r => r.re.test(spoken));
     if (!rule) return false;
-    const box = bubble(W.say[rule.kind]);
+    let text = W.say[rule.kind];
+    if (rule.kind === 'links' && typeof window.DayLinkFindings === 'function') {
+      // Названа шкала («что влияет на энергию») — только её связи.
+      const metric = DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => DaySpeech.has(spoken, DaySpeech.clean(n))));
+      let rows = [];
+      try { rows = window.DayLinkFindings(metric?.k) || []; } catch (e) { rows = []; }
+      const S = W.say, low = t => t[0].toLocaleLowerCase('ru') + t.slice(1), shown = rows.slice(0, 4), rest = rows.length - shown.length;
+      text = !rows.length ? (metric ? S.linksNoneFor.replace('%s', metric.t) : S.linksNone)
+        : [S.linksLead, ...shown.map(r => S.linksLine.replace('%s', r.name).replace('%s', low(r.metric)).replace('%s', low(r.text)).replace('%s', r.meta)),
+          ...(rest > 0 ? [S.linksMore.replace('%s', rest + ' ' + ruPlural(rest, ['связь', 'связи', 'связей']))] : []), S.linksNote].join('\n');
+    }
+    const box = bubble(text);
     const [label, screen] = W.open[rule.kind];
     button(box, label, () => { if (typeof go === 'function') go(screen); });
     return true;
