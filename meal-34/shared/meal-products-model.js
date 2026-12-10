@@ -15,14 +15,13 @@ function canonical(field){if(field.status!=='value')return null;var n=finite(fie
    Одна таблица: строка журнала → её единица и свойства каталогов; третьим числом — множитель, если единицу источника не перевести обычным образом («мг NE» у MEXT).
    Читается при расчёте, а не при загрузке каталога, поэтому работает и на записях дневника, сделанных раньше. Числа берутся из базы как есть. */
 var ALIAS={
- ciqual_10170:['мг',[['prop:ciqual:10170']]],
- ciqual_34100:['г',[['prop:ciqual:34100']]],
+ /* Ciqual (10.12.2026): клетчатка AOAC, хлорид и этанол — те же величины, что у строк журнала «Клетчатка», «Хлорид», «Алкоголь»: без вторых строк */
+ fib:['г',[['prop:ciqual:34100']]],cl:['мг',[['prop:ciqual:10170']]],alc:['г',[['prop:ciqual:60000']]],
  ciqual_41819:['г',[['prop:ciqual:41819']]],
  ciqual_51104:['мкг',[['prop:ciqual:51104']]],
  ciqual_52100:['мкг',[['prop:ciqual:52100']]],
  ciqual_53100:['мг',[['prop:ciqual:53100']]],
  ciqual_56700:['мкг',[['prop:ciqual:56700']]],
- ciqual_60000:['г',[['prop:ciqual:60000']]],
  caf:['мг',[['prop:usda:1057']]],theo:['мг',[['prop:usda:1058']]],cho:['мг',[['prop:usda:1180']]],
  se:['мкг',[['prop:ciqual:10340'],['prop:usda:1103'],['prop:kfct:B11000'],['prop:mext:selenium']]],
  trans:['г',[['prop:usda:1257'],['prop:kfct:E10900'],['prop:dessert:trans_fat']]],
