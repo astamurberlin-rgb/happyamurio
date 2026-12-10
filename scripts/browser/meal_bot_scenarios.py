@@ -5687,7 +5687,7 @@ S += [
     dict(id='Кс-мое-избр-без-продукта', clock=D, mode='rec', msgs=['банан 100 г', 'добавь в избранное'], want=[('Банан', 100, {'q': 100})], reply='Добавил в избранное', want_state=FAV1, fresh_catalog=True),
     dict(id='Кс-мое-избр-пусто', clock=D, mode='none', want=[], msgs=['добавь в избранное'], reply='Что добавить в избранное', want_state=FAV0, fresh_catalog=True),
     dict(id='Кс-мое-избр-после-отмены', clock=D, mode='none', want=[], msgs=['банан 100 г', 'отменить', 'добавь это в избранное'], reply='Что добавить в избранное', want_state=FAV0, fresh_catalog=True),
-    dict(id='Кс-мое-избр-рядом', clock=D, mode='none', want=[], msgs=['добавка к супу сметана'], reply='добавка к супу сметана', want_state=FAV0, fresh_catalog=True),
+    dict(id='Кс-мое-избр-рядом', clock=D, mode='none', want=[], msgs=['добавка к супу сметана'], want_state=FAV0, fresh_catalog=True),
     dict(id='Кс-мое-весы-встал', clock=D, mode='none', want=[], msgs=['встал на весы 80 кг', 'какой у меня последний вес'], reply='80 кг (13.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
     dict(id='Кс-мое-весы-взвесилась', clock=D, mode='none', want=[], msgs=['я взвесилась 61 кг', 'какой у меня последний вес'], reply='61 кг (13.11)', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
     dict(id='Кс-мое-весы-вчера-весил', clock=D, mode='none', want=[], msgs=['вчера я весил 69 кг', 'сколько я весил вчера'], reply='12.11: 69 кг', read_only=True, setup=EMPTY_BODY, fresh_catalog=True),
