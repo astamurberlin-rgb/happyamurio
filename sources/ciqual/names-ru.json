@@ -2904,6 +2904,15 @@
     ]
   },
   {
+    "code": "7814",
+    "en": "Savoury cake (with cheese, vegetables, meat, fish, poultry, etc.), prepacked",
+    "fr": "Cake salé (garniture : fromage, légumes, viande, poisson, volaille, etc.), préemballé",
+    "ru": "Несладкий кекс с начинкой (сыр, овощи, мясо, рыба, птица и др.), фасованный",
+    "aliases": [
+      "cake sale (garniture : fromage, legumes, viande, poisson, volaille, etc.), preemballe"
+    ]
+  },
+  {
     "code": "7815",
     "en": "Wheat tortilla wrap, to be filled",
     "fr": "Tortilla souple (à garnir), à base de blé",
@@ -14754,6 +14763,16 @@
     ]
   },
   {
+    "code": "25108",
+    "en": "Samosas or samoosas or filled filo pastry, prepacked, cooked",
+    "fr": "Samossa ou samoussa ou brick garni, préemballé, cuit",
+    "ru": "Самоса или брик с начинкой, фасованный, приготовленный",
+    "aliases": [
+      "samossa ou samoussa ou brick garni, preemballe, cuit",
+      "варёный"
+    ]
+  },
+  {
     "code": "25110",
     "en": "Dumplings, steamed, with shrimps, cooked",
     "fr": "Ravioli chinois à la vapeur à la crevette, cuit",
@@ -14966,6 +14985,15 @@
     ]
   },
   {
+    "code": "25151",
+    "en": "Fish or seafood in puff pastry, prepacked, to cook",
+    "fr": "Feuilleté ou friand au poisson et/ou fruits de mer, préemballé, à cuire",
+    "ru": "Слойка с рыбой и/или морепродуктами, фасованная, для выпекания",
+    "aliases": [
+      "feuillete ou friand au poisson et/ou fruits de mer, preemballe, a cuire"
+    ]
+  },
+  {
     "code": "25152",
     "en": "Couscous with meat, prepacked",
     "fr": "Couscous à la viande, préemballé",
@@ -15054,6 +15082,17 @@
     "ru": "Оссобуко из телятины по-милански (свиная голяшка, овощи, белое вино по описанию источника)",
     "aliases": [
       "osso buco de veau a la milanaise (jarret de porc , legumes, vin blanc)"
+    ]
+  },
+  {
+    "code": "25169",
+    "en": "Chinese specialty or dumplings, prepacked",
+    "fr": "Spécialité chinoise type bouchée à la vapeur, préemballée, cuite",
+    "ru": "Китайская порционная закуска на пару, фасованная, приготовленная",
+    "aliases": [
+      "specialite chinoise type bouchee a la vapeur, preemballee, cuite",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -15520,12 +15559,59 @@
     ]
   },
   {
+    "code": "25396",
+    "en": "Ham and cheese puffed pastry, prepacked",
+    "fr": "Feuilleté ou friand jambon fromage, préemballé",
+    "ru": "Слойка с ветчиной и сыром, фасованная",
+    "aliases": [
+      "feuillete ou friand jambon fromage, preemballe"
+    ]
+  },
+  {
+    "code": "25398",
+    "en": "Cheese puff pastry, prepacked, to cook",
+    "fr": "Feuilleté ou friand au fromage, préemballé, à cuire",
+    "ru": "Слойка с сыром, фасованная, для выпекания",
+    "aliases": [
+      "feuillete ou friand au fromage, preemballe, a cuire"
+    ]
+  },
+  {
+    "code": "25399",
+    "en": "Snails in puff pastry, prepacked",
+    "fr": "Feuilleté ou friand aux escargots, préemballé",
+    "ru": "Слойка с улитками, фасованная",
+    "aliases": [
+      "feuillete ou friand aux escargots, preemballe"
+    ]
+  },
+  {
     "code": "25400",
     "en": "Toasted ham and cheese sandwich, w butter, homemade",
     "fr": "Croque-monsieur, jambon, fromage et beurre, fait maison",
     "ru": "Крок-месье (горячий сэндвич с ветчиной, сыром и сливочным маслом), домашний",
     "aliases": [
       "croque-monsieur, jambon, fromage et beurre, fait maison"
+    ]
+  },
+  {
+    "code": "25401",
+    "en": "Cheese puff pastry, prepacked, cooked",
+    "fr": "Feuilleté ou friand au fromage, préemballé, cuit",
+    "ru": "Слойка с сыром, фасованная, приготовленная",
+    "aliases": [
+      "feuillete ou friand au fromage, preemballe, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25402",
+    "en": "Meat puff pastry, prepacked",
+    "fr": "Feuilleté ou friand à la viande, préemballé",
+    "ru": "Слойка с мясом, фасованная",
+    "aliases": [
+      "feuillete ou friand a la viande, preemballe"
     ]
   },
   {
@@ -15583,6 +15669,15 @@
     ]
   },
   {
+    "code": "25412",
+    "en": "Vol-au-vent with meat/poultry/quenelle",
+    "fr": "Bouchée à la reine, à la viande/volaille/quenelle",
+    "ru": "Волован «Буше а ля рен» с мясом, птицей или кнелями",
+    "aliases": [
+      "bouchee a la reine, a la viande/volaille/quenelle"
+    ]
+  },
+  {
     "code": "25413",
     "en": "Hamburger, from fast food",
     "fr": "Hamburger, de restauration rapide",
@@ -15625,6 +15720,24 @@
     "ru": "Открытый пирог с овощами, в заводской упаковке",
     "aliases": [
       "tarte aux legumes, preemballee"
+    ]
+  },
+  {
+    "code": "25418",
+    "en": "Croissant filled with ham and cheese, homemade",
+    "fr": "Croissant au jambon fromage, fait maison",
+    "ru": "Круассан с ветчиной и сыром, домашний",
+    "aliases": [
+      "croissant au jambon fromage, fait maison"
+    ]
+  },
+  {
+    "code": "25419",
+    "en": "Spring roll",
+    "fr": "Rouleau de printemps",
+    "ru": "Весенний рулет",
+    "aliases": [
+      "rouleau de printemps"
     ]
   },
   {
@@ -15680,6 +15793,16 @@
     "aliases": [
       "gougere",
       "сырой"
+    ]
+  },
+  {
+    "code": "25438",
+    "en": "Samosas or samoosas or filled filo pastry, home-made, cooked",
+    "fr": "Samoussa ou samossa ou brick garni, fait maison, cuit",
+    "ru": "Самоса или брик с начинкой, домашний, приготовленный",
+    "aliases": [
+      "samoussa ou samossa ou brick garni, fait maison, cuit",
+      "варёный"
     ]
   },
   {
@@ -15863,6 +15986,15 @@
     ]
   },
   {
+    "code": "25503",
+    "en": "Vol-au-vent with fish and seafood, homemade",
+    "fr": "Bouchée à la reine, au poisson et fruits de mer, faite maison",
+    "ru": "Волован «Буше а ля рен» с рыбой и морепродуктами, домашний",
+    "aliases": [
+      "bouchee a la reine, au poisson et fruits de mer, faite maison"
+    ]
+  },
+  {
     "code": "25504",
     "en": "Poultry on skewer, raw",
     "fr": "Brochette de volaille, crue",
@@ -15887,6 +16019,15 @@
     "ru": "Шашлычок из разных видов мяса",
     "aliases": [
       "brochette mixte de viande"
+    ]
+  },
+  {
+    "code": "25508",
+    "en": "Ham and cheese puffed pastry, homemade",
+    "fr": "Feuilleté ou friand jambon fromage, fait maison",
+    "ru": "Слойка с ветчиной и сыром, домашняя",
+    "aliases": [
+      "feuillete ou friand jambon fromage, fait maison"
     ]
   },
   {
@@ -16189,6 +16330,17 @@
     ]
   },
   {
+    "code": "25551",
+    "en": "Meat, poultry or fish fritters, home-made, cooked",
+    "fr": "Beignet de viande, volaille ou poisson, fait maison, cuit",
+    "ru": "Мясо, птица или рыба в кляре, домашнее блюдо, приготовленное",
+    "aliases": [
+      "beignet de viande, volaille ou poisson, fait maison, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "25552",
     "en": "Crepe or buckwheat pancake, filled with cheese, ham, mushrooms and béchamel sauce, prepacked",
     "fr": "Crêpe ou galette béchamel, jambon et fromage et champignon, préemballée",
@@ -16222,6 +16374,36 @@
     "ru": "Овощи в кляре",
     "aliases": [
       "beignet de legumes"
+    ]
+  },
+  {
+    "code": "25557",
+    "en": "Fritter, filled with eggs (filo pastry), home-made, cooked",
+    "fr": "Brick à l'oeuf, fait maison, cuit",
+    "ru": "Брик с яйцом, домашний, приготовленный",
+    "aliases": [
+      "brick a l'oeuf, fait maison, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25558",
+    "en": "Brick pastry with beef, home-made, cooked",
+    "fr": "Samossa ou samoussa ou brick au boeuf, fait maison, cuit",
+    "ru": "Самоса или брик с говядиной, домашний, приготовленный",
+    "aliases": [
+      "samossa ou samoussa ou brick au boeuf, fait maison, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25559",
+    "en": "Fritter, filled with potatoes (filo pastry), home-made, cooked",
+    "fr": "Brick à la pomme de terre, fait maison, cuit",
+    "ru": "Брик с картофелем, домашний, приготовленный",
+    "aliases": [
+      "brick a la pomme de terre, fait maison, cuit",
+      "варёный"
     ]
   },
   {
@@ -16351,12 +16533,60 @@
     ]
   },
   {
+    "code": "25578",
+    "en": "Puff pastry, savoury (average)",
+    "fr": "Feuilleté ou friand salé (aliment moyen)",
+    "ru": "Несладкая слойка (усреднённый продукт)",
+    "aliases": [
+      "feuillete ou friand sale (aliment moyen)"
+    ]
+  },
+  {
+    "code": "25580",
+    "en": "Vol-au-vent, filled (average)",
+    "fr": "Bouchée à la reine, garnie (aliment moyen)",
+    "ru": "Волован «Буше а ля рен» с начинкой (усреднённый продукт)",
+    "aliases": [
+      "bouchee a la reine, garnie (aliment moyen)"
+    ]
+  },
+  {
     "code": "25581",
     "en": "Crepe or buckwheat pancake, filled with mushrooms and béchamel sauce, prepacked, cooked",
     "fr": "Crêpe ou galette béchamel et champignon, préemballée, cuite",
     "ru": "Блин или бретонская галета с соусом бешамель и грибами, в заводской упаковке, в готовом виде",
     "aliases": [
       "crepe ou galette bechamel et champignon, preemballee, cuite"
+    ]
+  },
+  {
+    "code": "25582",
+    "en": "Egg roll or nem, with chicken, prepacked, cooked",
+    "fr": "Nem ou pâté impérial, au poulet, préemballé, cuit",
+    "ru": "Вьетнамский рулет нэм с курицей, фасованный, приготовленный",
+    "aliases": [
+      "nem ou pate imperial, au poulet, preemballe, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25583",
+    "en": "Egg roll or nem, with pork, prepacked, cooked",
+    "fr": "Nem ou pâté impérial, au porc, préemballé, cuit",
+    "ru": "Вьетнамский рулет нэм со свининой, фасованный, приготовленный",
+    "aliases": [
+      "nem ou pate imperial, au porc, preemballe, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25584",
+    "en": "Egg roll or nem, with shrimp and/or crab, prepacked, cooked",
+    "fr": "Nem ou pâté impérial, aux crevettes et/ou au crabe, préemballé, cuit",
+    "ru": "Вьетнамский рулет нэм с креветками и/или крабом, фасованный, приготовленный",
+    "aliases": [
+      "nem ou pate imperial, aux crevettes et/ou au crabe, preemballe, cuit",
+      "варёный"
     ]
   },
   {
@@ -17010,6 +17240,16 @@
     "ru": "Пицца с козьим сыром, в заводской упаковке",
     "aliases": [
       "pizza au chevre, preemballee"
+    ]
+  },
+  {
+    "code": "25674",
+    "en": "Egg roll or nem, prepacked, cooked (average)",
+    "fr": "Nem ou pâté impérial, préemballé, cuit (aliment moyen)",
+    "ru": "Вьетнамский рулет нэм, фасованный, приготовленный (усреднённый продукт)",
+    "aliases": [
+      "nem ou pate imperial, preemballe, cuit (aliment moyen)",
+      "варёный"
     ]
   },
   {
@@ -19025,6 +19265,15 @@
     "ru": "Ньокки из манной крупы, для приготовления",
     "aliases": [
       "gnocchi a la semoule, a cuire"
+    ]
+  },
+  {
+    "code": "26266",
+    "en": "Croissant filled with ham and cheese, prepacked",
+    "fr": "Croissant au jambon fromage, préemballé",
+    "ru": "Круассан с ветчиной и сыром, фасованный",
+    "aliases": [
+      "croissant au jambon fromage, preemballe"
     ]
   },
   {
