@@ -2931,6 +2931,24 @@
     ]
   },
   {
+    "code": "8406",
+    "en": "Salad of pig's snout, with sauce, prepacked",
+    "fr": "Salade de museau de porc, avec sauce, préemballée",
+    "ru": "Салат из свиной морды с соусом, фасованный",
+    "aliases": [
+      "salade de museau de porc, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "8407",
+    "en": "Salad of saveloy, with sauce, prepacked",
+    "fr": "Salade de cervelas, avec sauce, préemballée",
+    "ru": "Салат из сервелата с соусом, фасованный",
+    "aliases": [
+      "salade de cervelas, avec sauce, preemballee"
+    ]
+  },
+  {
     "code": "9001",
     "en": "Spelt, raw",
     "fr": "Épeautre, cru",
@@ -15721,6 +15739,105 @@
     ]
   },
   {
+    "code": "25600",
+    "en": "Celeriac salad, with remoulade sauce, prepacked",
+    "fr": "Salade de céleri rémoulade, préemballée",
+    "ru": "Салат из корня сельдерея с соусом ремулад, фасованный",
+    "aliases": [
+      "salade de celeri remoulade, preemballee"
+    ]
+  },
+  {
+    "code": "25601",
+    "en": "Tuna salad, with vegetables, canned",
+    "fr": "Salade de thon et légumes, appertisée",
+    "ru": "Салат из тунца и овощей, консервированный",
+    "aliases": [
+      "salade de thon et legumes, appertisee"
+    ]
+  },
+  {
+    "code": "25602",
+    "en": "Mixed salad, with meat/fish, canned",
+    "fr": "Salade composée avec viande ou poisson, appertisée",
+    "ru": "Смешанный салат с мясом или рыбой, консервированный",
+    "aliases": [
+      "salade composee avec viande ou poisson, appertisee"
+    ]
+  },
+  {
+    "code": "25605",
+    "en": "Greek-style marinated mushrooms, prepacked",
+    "fr": "Champignons à la grecque, préemballés",
+    "ru": "Грибы по-гречески, фасованные",
+    "aliases": [
+      "champignons a la grecque, preemballes"
+    ]
+  },
+  {
+    "code": "25606",
+    "en": "Potato salad, homemade",
+    "fr": "Salade de pommes de terre, faite maison",
+    "ru": "Картофельный салат, домашний",
+    "aliases": [
+      "salade de pommes de terre, faite maison"
+    ]
+  },
+  {
+    "code": "25608",
+    "en": "Tabbouleh or couscous salad, with vegetables, prepacked",
+    "fr": "Taboulé ou salade de semoule aux légumes, préemballé",
+    "ru": "Табуле или салат из пшеничной крупы с овощами, фасованный",
+    "aliases": [
+      "taboule ou salade de semoule aux legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25609",
+    "en": "Potato salad, piémontaise-style, prepacked",
+    "fr": "Salade de pomme de terre à la piémontaise, préemballée",
+    "ru": "Картофельный салат по-пьемонтски, фасованный",
+    "aliases": [
+      "salade de pomme de terre a la piemontaise, preemballee"
+    ]
+  },
+  {
+    "code": "25610",
+    "en": "Salad of ox muzzle, with sauce, prepacked",
+    "fr": "Salade de museau de boeuf, avec sauce, préemballée",
+    "ru": "Салат из говяжьей морды с соусом, фасованный",
+    "aliases": [
+      "salade de museau de boeuf, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "25614",
+    "en": "Rice salad, canned",
+    "fr": "Salade de riz, appertisée",
+    "ru": "Рисовый салат, консервированный",
+    "aliases": [
+      "salade de riz, appertisee"
+    ]
+  },
+  {
+    "code": "25615",
+    "en": "Pasta salad, vegetarian, with sauce",
+    "fr": "Salade de pâtes au fromage et légumes, avec sauce",
+    "ru": "Салат из макарон с сыром, овощами и соусом",
+    "aliases": [
+      "salade de pates au fromage et legumes, avec sauce"
+    ]
+  },
+  {
+    "code": "25619",
+    "en": "Pasta salad, with vegetable and meat/fish, with sauce, prepacked",
+    "fr": "Salade de pâtes aux légumes et poisson ou viande, avec sauce, préemballée",
+    "ru": "Салат из макарон с овощами и рыбой или мясом, с соусом, фасованный",
+    "aliases": [
+      "salade de pates aux legumes et poisson ou viande, avec sauce, preemballee"
+    ]
+  },
+  {
     "code": "25620",
     "en": "Guacamole, prepacked",
     "fr": "Guacamole, préemballé",
@@ -15763,6 +15880,33 @@
     "ru": "Блин или бретонская галета с рыбой, морепродуктами либо их смесью, в заводской упаковке",
     "aliases": [
       "crepe ou galette au poisson et / ou fruits de mer, preemballee"
+    ]
+  },
+  {
+    "code": "25626",
+    "en": "Mixed diced vegetables salad, with sauce, prepacked",
+    "fr": "Macédoine de légumes en salade, avec sauce, préemballée",
+    "ru": "Салат из нарезанных кубиками овощей с соусом, фасованный",
+    "aliases": [
+      "macedoine de legumes en salade, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "25628",
+    "en": "Caesar's salad (salad, chicken, croûtons, sauce), prepacked",
+    "fr": "Salade César au poulet (salade verte, fromage, croûtons, sauce), préemballée",
+    "ru": "Салат «Цезарь» с курицей (зелёный салат, сыр, сухарики, соус), фасованный",
+    "aliases": [
+      "salade cesar au poulet (salade verte, fromage, croutons, sauce), preemballee"
+    ]
+  },
+  {
+    "code": "25629",
+    "en": "Salad, veggie, bulgur and/or quinoa-based, with vegetables, prepacked",
+    "fr": "Salade végétarienne à base de boulgour et/ou quinoa et légumes, préemballée",
+    "ru": "Вегетарианский салат из булгура и/или киноа с овощами, фасованный",
+    "aliases": [
+      "salade vegetarienne a base de boulgour et/ou quinoa et legumes, preemballee"
     ]
   },
   {
@@ -15835,6 +15979,15 @@
     "ru": "Сэндвич на цельнозерновом тостовом хлебе с колбасой или розеттой, в заводской упаковке",
     "aliases": [
       "sandwich pain de mie complet, saucisson ou rosette, preemballe"
+    ]
+  },
+  {
+    "code": "25642",
+    "en": "Grated celeriac and carrot salad, with remoulade sauce, prepacked",
+    "fr": "Salade de céleri et carotte rémoulade, préemballée",
+    "ru": "Салат из корня сельдерея и моркови с соусом ремулад, фасованный",
+    "aliases": [
+      "salade de celeri et carotte remoulade, preemballee"
     ]
   },
   {
@@ -16024,6 +16177,69 @@
     "ru": "Сэндвич на багете с курицей и свежими овощами, в заводской упаковке",
     "aliases": [
       "sandwich baguette, poulet crudites, preemballe"
+    ]
+  },
+  {
+    "code": "25664",
+    "en": "Potato salad, with tuna, prepacked",
+    "fr": "Salade de pomme de terre au thon, préemballée",
+    "ru": "Картофельный салат с тунцом, фасованный",
+    "aliases": [
+      "salade de pomme de terre au thon, preemballee"
+    ]
+  },
+  {
+    "code": "25665",
+    "en": "Potato salad, with sausage, prepacked",
+    "fr": "Salade de pomme de terre à la saucisse, préemballée",
+    "ru": "Картофельный салат с колбасой, фасованный",
+    "aliases": [
+      "salade de pomme de terre a la saucisse, preemballee"
+    ]
+  },
+  {
+    "code": "25666",
+    "en": "Mixed salad with raw vegetables, cold meat and cheese, with sauce, prepacked",
+    "fr": "Salade composée à base de crudités, charcuterie et fromage, avec sauce, préemballée",
+    "ru": "Салат из сырых овощей с мясными изделиями, сыром и соусом, фасованный",
+    "aliases": [
+      "salade composee a base de crudites, charcuterie et fromage, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "25667",
+    "en": "Mixed salad with raw vegetables and fish products, with sauce, prepacked",
+    "fr": "Salade composée à base de crudités et produits de la mer, avec sauce, préemballée",
+    "ru": "Салат из сырых овощей с морепродуктами и соусом, фасованный",
+    "aliases": [
+      "salade composee a base de crudites et produits de la mer, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "25668",
+    "en": "Mixed salad with raw vegetables, egg and fish products, with sauce, prepacked",
+    "fr": "Salade composée à base de crudités, oeuf et produits de la mer, avec sauce, préemballée",
+    "ru": "Салат из сырых овощей с яйцом, морепродуктами и соусом, фасованный",
+    "aliases": [
+      "salade composee a base de crudites, oeuf et produits de la mer, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "25669",
+    "en": "Mixed salad with raw vegetables, chicken and cheese, with sauce, prepacked",
+    "fr": "Salade composée à base de crudités, poulet et fromage, avec sauce, préemballée",
+    "ru": "Салат из сырых овощей с курицей, сыром и соусом, фасованный",
+    "aliases": [
+      "salade composee a base de crudites, poulet et fromage, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "25670",
+    "en": "Mixed salad with raw vegetables and chicken, with sauce, prepacked",
+    "fr": "Salade composée à base de crudités et poulet, avec sauce, préemballée",
+    "ru": "Салат из сырых овощей с курицей и соусом, фасованный",
+    "aliases": [
+      "salade composee a base de crudites et poulet, avec sauce, preemballee"
     ]
   },
   {
@@ -17948,6 +18164,69 @@
     ]
   },
   {
+    "code": "26257",
+    "en": "Grated carrot salad, with sauce, prepacked",
+    "fr": "Salade de carottes râpées, avec sauce, préemballée",
+    "ru": "Салат из тёртой моркови с соусом, фасованный",
+    "aliases": [
+      "salade de carottes rapees, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26258",
+    "en": "Beetroot salad, with sauce, prepacked",
+    "fr": "Salade de betterave, avec sauce, préemballée",
+    "ru": "Салат из свёклы с соусом, фасованный",
+    "aliases": [
+      "salade de betterave, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26259",
+    "en": "Coleslaw salad, with sauce, prepacked",
+    "fr": "Salade de chou et carotte ou coleslaw, avec sauce, préemballée",
+    "ru": "Салат из капусты и моркови (коулслоу) с соусом, фасованный",
+    "aliases": [
+      "salade de chou et carotte ou coleslaw, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26260",
+    "en": "Cucumber salad, with fresh cream/cheese sauce, prepacked",
+    "fr": "Salade de concombre à la crème/fromage blanc, préemballée",
+    "ru": "Салат из огурцов со сливками или свежим сыром фромаж-блан, фасованный",
+    "aliases": [
+      "salade de concombre a la creme/fromage blanc, preemballee"
+    ]
+  },
+  {
+    "code": "26261",
+    "en": "Lentil salad with smoked sausage, prepacked",
+    "fr": "Salade de lentilles et saucisse fumée, préemballée",
+    "ru": "Салат из чечевицы с копчёной колбасой, фасованный",
+    "aliases": [
+      "salade de lentilles et saucisse fumee, preemballee"
+    ]
+  },
+  {
+    "code": "26262",
+    "en": "Greek salad, with sauce, prepacked",
+    "fr": "Salade grecque, avec sauce, préemballée",
+    "ru": "Греческий салат с соусом, фасованный",
+    "aliases": [
+      "salade grecque, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26263",
+    "en": "Rice salad, with tuna and vegetables, with sauce, prepacked",
+    "fr": "Salade de riz au thon et légumes, avec sauce, préemballée",
+    "ru": "Рисовый салат с тунцом, овощами и соусом, фасованный",
+    "aliases": [
+      "salade de riz au thon et legumes, avec sauce, preemballee"
+    ]
+  },
+  {
     "code": "26264",
     "en": "Gnocchi, from potato, raw",
     "fr": "Gnocchi à la pomme de terre, à cuire",
@@ -17981,6 +18260,15 @@
     "ru": "Тьель сетуаз (рыбацкий пирог из Сета), в заводской упаковке",
     "aliases": [
       "tielle setoise, preemballee"
+    ]
+  },
+  {
+    "code": "26269",
+    "en": "Tabbouleh or couscous salad, with chicken, prepacked",
+    "fr": "Taboulé ou salade de semoule au poulet, préemballé",
+    "ru": "Табуле или салат из пшеничной крупы с курицей, фасованный",
+    "aliases": [
+      "taboule ou salade de semoule au poulet, preemballe"
     ]
   },
   {
@@ -18026,6 +18314,69 @@
     "ru": "Пицца со шпеком или сыровяленой ветчиной, в заводской упаковке",
     "aliases": [
       "pizza au speck ou jambon cru, preemballee"
+    ]
+  },
+  {
+    "code": "26276",
+    "en": "Pasta salad, with surimi, with sauce, prepacked",
+    "fr": "Salade de pâtes au surimi, avec sauce, préemballée",
+    "ru": "Салат из макарон с сурими и соусом, фасованный",
+    "aliases": [
+      "salade de pates au surimi, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26277",
+    "en": "Mixed salad, Alaska-style, with surimi, pineapple, carrot, with sauce, prepacked",
+    "fr": "Salade Alaska au surimi, ananas, carottes, avec sauce, préemballée",
+    "ru": "Салат «Аляска» с сурими, ананасом, морковью и соусом, фасованный",
+    "aliases": [
+      "salade alaska au surimi, ananas, carottes, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26278",
+    "en": "Pasta salad, with chicken, cheese and raw vegetables, with sauce, prepacked",
+    "fr": "Salade de pâtes au poulet, fromage et crudités, avec sauce, préemballée",
+    "ru": "Салат из макарон с курицей, сыром, сырыми овощами и соусом, фасованный",
+    "aliases": [
+      "salade de pates au poulet, fromage et crudites, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26279",
+    "en": "Pasta salad, with chicken, egg, cheese and raw vegetables, with sauce, prepacked",
+    "fr": "Salade de pâtes aux poulet, oeuf, fromage et crudités, avec sauce, préemballée",
+    "ru": "Салат из макарон с курицей, яйцом, сыром, сырыми овощами и соусом, фасованный",
+    "aliases": [
+      "salade de pates aux poulet, oeuf, fromage et crudites, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26280",
+    "en": "Pasta salad, with ham, cheese and raw vegetables, with sauce, prepacked",
+    "fr": "Salade de pâtes au jambon cru, fromage et crudités, avec sauce, préemballée",
+    "ru": "Салат из макарон с сыровяленой ветчиной, сыром, сырыми овощами и соусом, фасованный",
+    "aliases": [
+      "salade de pates au jambon cru, fromage et crudites, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26281",
+    "en": "Red cabbage salad, with sauce, prepacked",
+    "fr": "Salade de chou rouge, avec sauce, préemballée",
+    "ru": "Салат из краснокочанной капусты с соусом, фасованный",
+    "aliases": [
+      "salade de chou rouge, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26282",
+    "en": "Pasta salad, with chicken and raw vegetables, with sauce, prepacked",
+    "fr": "Salade de pâtes au poulet et crudités, avec sauce, préemballée",
+    "ru": "Салат из макарон с курицей, сырыми овощами и соусом, фасованный",
+    "aliases": [
+      "salade de pates au poulet et crudites, avec sauce, preemballee"
     ]
   },
   {
