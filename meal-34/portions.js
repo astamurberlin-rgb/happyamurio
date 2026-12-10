@@ -1130,6 +1130,7 @@ function rawLike(f){
 function match(f){
  if(!f||f.src==='Мои'||f.recipe||f.catalogSource&&f.catalogSource!=='MEXT'&&f.catalogSource!=='CIQUAL')return null;
  var n=name(f);
+ if(f.catalogSource==='CIQUAL'&&(!rawLike(f)||/цедра|сахарное яблоко|яблоко кешью|яблоко малайское/.test(n)))return null;
  if(/^мангольд/.test(n)||f.catalogSource==='MEXT'&&f.catalogCode==='07155')return null;
  // Meal 33.1: сама ботва или кожица («Морковная ботва», «Морковь, корень, кожица» в полной MEXT) — не целый плод: мер штуки нет
  if(/(^|[\s,])(ботва|кожица|кожура)([\s,]|$)/.test(n))return null;
