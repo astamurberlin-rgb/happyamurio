@@ -1577,6 +1577,24 @@
     ]
   },
   {
+    "code": "5217",
+    "en": "Wine, cooked (alcohol evaporated)",
+    "fr": "Vin cuisiné (alcool évaporé)",
+    "ru": "Вино после кулинарной обработки (спирт выпарен)",
+    "aliases": [
+      "vin cuisine (alcool evapore)"
+    ]
+  },
+  {
+    "code": "5219",
+    "en": "Rum, cooked (alohol evaporated)",
+    "fr": "Alcool fort (type rhum), cuisiné (alcool évaporé)",
+    "ru": "Крепкий алкогольный напиток типа рома после кулинарной обработки (спирт выпарен)",
+    "aliases": [
+      "alcool fort (type rhum), cuisine (alcool evapore)"
+    ]
+  },
+  {
     "code": "6001",
     "en": "Beef, rib, raw",
     "fr": "Boeuf, côte crue",
@@ -4693,6 +4711,51 @@
     ]
   },
   {
+    "code": "9621",
+    "en": "Wheat bran",
+    "fr": "Son de blé",
+    "ru": "Пшеничные отруби",
+    "aliases": [
+      "son de ble"
+    ]
+  },
+  {
+    "code": "9640",
+    "en": "Oat bran",
+    "fr": "Son d'avoine",
+    "ru": "Овсяные отруби",
+    "aliases": [
+      "son d'avoine"
+    ]
+  },
+  {
+    "code": "9641",
+    "en": "Maize/corn bran",
+    "fr": "Son de maïs",
+    "ru": "Кукурузные отруби",
+    "aliases": [
+      "son de mais"
+    ]
+  },
+  {
+    "code": "9643",
+    "en": "Rice bran",
+    "fr": "Son de riz",
+    "ru": "Рисовые отруби",
+    "aliases": [
+      "son de riz"
+    ]
+  },
+  {
+    "code": "9660",
+    "en": "Wheat germ",
+    "fr": "Germe de blé",
+    "ru": "Зародыши пшеницы",
+    "aliases": [
+      "germe de ble"
+    ]
+  },
+  {
     "code": "9681",
     "en": "Couscous (pre-cooked durum wheat semolina), raw",
     "fr": "Graine de couscous (semoule de blé dur précuite), à cuire",
@@ -6755,6 +6818,123 @@
     ]
   },
   {
+    "code": "11192",
+    "en": "Cream sauce with mushrooms, prepacked",
+    "fr": "Sauce aux champignons et à la crème, préemballée",
+    "ru": "Грибной соус со сливками, фасованный",
+    "aliases": [
+      "sauce aux champignons et a la creme, preemballee"
+    ]
+  },
+  {
+    "code": "11194",
+    "en": "Nuoc mam sauce or fish sauce, prepacked",
+    "fr": "Sauce nuoc mâm ou sauce au poisson, préemballée",
+    "ru": "Рыбный соус ныокмам, фасованный",
+    "aliases": [
+      "sauce nuoc mam ou sauce au poisson, preemballee"
+    ]
+  },
+  {
+    "code": "11196",
+    "en": "Burger sauce, prepacked",
+    "fr": "Sauce burger, préemballée",
+    "ru": "Соус для бургеров, фасованный",
+    "aliases": [
+      "sauce burger, preemballee"
+    ]
+  },
+  {
+    "code": "11198",
+    "en": "Salad dressing, reduced fat, prepacked",
+    "fr": "Sauce crudités ou sauce salade, allégée en matière grasse, préemballée",
+    "ru": "Заправка для сырых овощей или салата с пониженным содержанием жира, фасованная",
+    "aliases": [
+      "sauce crudites ou sauce salade, allegee en matiere grasse, preemballee"
+    ]
+  },
+  {
+    "code": "11199",
+    "en": "Grand veneur sauce (reduction of red wine with garlic, shallots and red currant jelly), prepacked",
+    "fr": "Sauce grand veneur, préemballée",
+    "ru": "Соус гран-венёр для дичи, фасованный",
+    "aliases": [
+      "sauce grand veneur, preemballee"
+    ]
+  },
+  {
+    "code": "11202",
+    "en": "Indian-style sauce, tandoori or garam masala type, prepacked",
+    "fr": "Sauce indienne type tandoori ou tikka masala, préemballée",
+    "ru": "Индийский соус типа тандури или тикка-масала, фасованный",
+    "aliases": [
+      "sauce indienne type tandoori ou tikka masala, preemballee"
+    ]
+  },
+  {
+    "code": "11203",
+    "en": "Kebab sauce, prepacked",
+    "fr": "Sauce kebab, préemballée",
+    "ru": "Соус для кебаба, фасованный",
+    "aliases": [
+      "sauce kebab, preemballee"
+    ]
+  },
+  {
+    "code": "11205",
+    "en": "Rouille sauce (mayonnaise with garlic, chilli pepper and fish broth), prepacked",
+    "fr": "Sauce rouille, préemballée",
+    "ru": "Соус руй, фасованный",
+    "aliases": [
+      "sauce rouille, preemballee"
+    ]
+  },
+  {
+    "code": "11207",
+    "en": "Tomato sauce, with vegetables, prepacked",
+    "fr": "Sauce tomate aux petits légumes, préemballée",
+    "ru": "Томатный соус с мелко нарезанными овощами, фасованный",
+    "aliases": [
+      "sauce tomate aux petits legumes, preemballee"
+    ]
+  },
+  {
+    "code": "11208",
+    "en": "Tomato sauce, with cheese, prepacked",
+    "fr": "Sauce tomate au fromage, préemballée",
+    "ru": "Томатный соус с сыром, фасованный",
+    "aliases": [
+      "sauce tomate au fromage, preemballee"
+    ]
+  },
+  {
+    "code": "11210",
+    "en": "Pesto rosso sauce, prepacked",
+    "fr": "Sauce pesto rosso, préemballée",
+    "ru": "Красный песто, фасованный",
+    "aliases": [
+      "sauce pesto rosso, preemballee"
+    ]
+  },
+  {
+    "code": "11212",
+    "en": "Pepper sauce, condiment, cold, prepacked",
+    "fr": "Sauce au poivre, froide, préemballée",
+    "ru": "Перечный соус, холодный, фасованный",
+    "aliases": [
+      "sauce au poivre, froide, preemballee"
+    ]
+  },
+  {
+    "code": "11213",
+    "en": "Sauce, cold (average)",
+    "fr": "Sauce froide (aliment moyen)",
+    "ru": "Холодный соус (усреднённый продукт)",
+    "aliases": [
+      "sauce froide (aliment moyen)"
+    ]
+  },
+  {
     "code": "11214",
     "en": "Soy \"cream\"",
     "fr": "Préparation culinaire à base de soja, type \"crème de soja\"",
@@ -6773,12 +6953,57 @@
     ]
   },
   {
+    "code": "11216",
+    "en": "Soy sauce, with sugar(s), prepacked",
+    "fr": "Sauce soja sucrée, préemballée",
+    "ru": "Сладкий соевый соус, фасованный",
+    "aliases": [
+      "sauce soja sucree, preemballee"
+    ]
+  },
+  {
+    "code": "11217",
+    "en": "Sauce for fried spring rolls, nuoc mam based, prepacked",
+    "fr": "Sauce pour nems à base de nuoc-mam dilué, préemballée",
+    "ru": "Соус для рулетов нэм на основе разбавленного рыбного соуса ныокмам, фасованный",
+    "aliases": [
+      "sauce pour nems a base de nuoc-mam dilue, preemballee"
+    ]
+  },
+  {
+    "code": "11218",
+    "en": "Sauce, warm (average)",
+    "fr": "Sauce chaude (aliment moyen)",
+    "ru": "Горячий соус (усреднённый продукт)",
+    "aliases": [
+      "sauce chaude (aliment moyen)"
+    ]
+  },
+  {
+    "code": "11219",
+    "en": "Bolognese-type vegetarian sauce, with soya proteins, prepacked",
+    "fr": "Sauce végétale type bolognaise, aux protéines de soja, préemballée",
+    "ru": "Растительный соус типа болоньезе с соевым белком, фасованный",
+    "aliases": [
+      "sauce vegetale type bolognaise, aux proteines de soja, preemballee"
+    ]
+  },
+  {
     "code": "11220",
     "en": "Vinegar, red wine",
     "fr": "Vinaigre de vin rouge",
     "ru": "Уксус из красного вина",
     "aliases": [
       "vinaigre de vin rouge"
+    ]
+  },
+  {
+    "code": "11221",
+    "en": "Yeast extract spread",
+    "fr": "Extrait de levure, à tartiner",
+    "ru": "Дрожжевой экстракт для намазывания",
+    "aliases": [
+      "extrait de levure, a tartiner"
     ]
   },
   {
@@ -6791,12 +7016,129 @@
     ]
   },
   {
+    "code": "11223",
+    "en": "Oyster sauce, prepacked",
+    "fr": "Sauce d'huître, préemballée",
+    "ru": "Устричный соус, фасованный",
+    "aliases": [
+      "sauce d'huitre, preemballee"
+    ]
+  },
+  {
+    "code": "11240",
+    "en": "Algerian style sauce, prepacked",
+    "fr": "Sauce algérienne, préemballée",
+    "ru": "Алжирский соус, фасованный",
+    "aliases": [
+      "sauce algerienne, preemballee"
+    ]
+  },
+  {
+    "code": "11243",
+    "en": "Andalusian style sauce, prepacked",
+    "fr": "Sauce andalouse, préemballée",
+    "ru": "Андалузский соус, фасованный",
+    "aliases": [
+      "sauce andalouse, preemballee"
+    ]
+  },
+  {
+    "code": "11244",
+    "en": "Cocktail style sauce, prepacked",
+    "fr": "Sauce cocktail, préemballée",
+    "ru": "Коктейльный соус, фасованный",
+    "aliases": [
+      "sauce cocktail, preemballee"
+    ]
+  },
+  {
+    "code": "11245",
+    "en": "Pommes frites sauce, prepacked",
+    "fr": "Sauce pommes frites, préemballée",
+    "ru": "Соус для картофеля фри, фасованный",
+    "aliases": [
+      "sauce pommes frites, preemballee"
+    ]
+  },
+  {
+    "code": "11246",
+    "en": "Samourai style sauce, prepacked",
+    "fr": "Sauce samouraï, préemballée",
+    "ru": "Соус «Самурай», фасованный",
+    "aliases": [
+      "sauce samourai, preemballee"
+    ]
+  },
+  {
+    "code": "11247",
+    "en": "Curry sauce, cold, prepacked",
+    "fr": "Sauce au curry, froide, préemballée",
+    "ru": "Соус карри, холодный, фасованный",
+    "aliases": [
+      "sauce au curry, froide, preemballee"
+    ]
+  },
+  {
+    "code": "11248",
+    "en": "Salad dressing, Caesar style, prepacked",
+    "fr": "Sauce Caesar, préemballée",
+    "ru": "Соус «Цезарь», фасованный",
+    "aliases": [
+      "sauce caesar, preemballee"
+    ]
+  },
+  {
     "code": "11299",
     "en": "Prune sauce, prepacked",
     "fr": "Crème de pruneaux, préemballée",
     "ru": "Паста из чернослива, в заводской упаковке",
     "aliases": [
       "creme de pruneaux, preemballee"
+    ]
+  },
+  {
+    "code": "11300",
+    "en": "Chocolate sauce, prepacked",
+    "fr": "Sauce au chocolat, préemballée",
+    "ru": "Шоколадный соус, фасованный",
+    "aliases": [
+      "sauce au chocolat, preemballee"
+    ]
+  },
+  {
+    "code": "11301",
+    "en": "Teriyaki sauce, prepacked",
+    "fr": "Sauce teriyaki, préemballée",
+    "ru": "Соус терияки, фасованный",
+    "aliases": [
+      "sauce teriyaki, preemballee"
+    ]
+  },
+  {
+    "code": "11302",
+    "en": "Sorrel sauce, prepacked",
+    "fr": "Sauce à l'oseille, préemballée",
+    "ru": "Щавелевый соус, фасованный",
+    "aliases": [
+      "sauce a l'oseille, preemballee"
+    ]
+  },
+  {
+    "code": "11303",
+    "en": "Fish stock, ready to eat, prepacked",
+    "fr": "Fumet de poisson, prêt à consommer, préemballé",
+    "ru": "Концентрированный рыбный бульон, готовый к употреблению, фасованный",
+    "aliases": [
+      "fumet de poisson, pret a consommer, preemballe"
+    ]
+  },
+  {
+    "code": "11304",
+    "en": "Veal stock, prepacked",
+    "fr": "Fond de veau, préemballé",
+    "ru": "Концентрированный бульон из телятины, фасованный",
+    "aliases": [
+      "fond de veau, preemballe"
     ]
   },
   {
@@ -6825,6 +7167,15 @@
     "ru": "Подсластитель с аспартамом, в таблетках",
     "aliases": [
       "edulcorant a l'aspartame, en pastilles"
+    ]
+  },
+  {
+    "code": "11507",
+    "en": "Sodium bicarbonate",
+    "fr": "Bicarbonate de soude",
+    "ru": "Пищевая сода",
+    "aliases": [
+      "bicarbonate de soude"
     ]
   },
   {
@@ -9824,6 +10175,15 @@
     ]
   },
   {
+    "code": "13998",
+    "en": "Red fruit sauce",
+    "fr": "Coulis de fruits rouges (framboises, fraises, groseilles, cassis)",
+    "ru": "Ягодный соус кули (малина, клубника, красная и чёрная смородина)",
+    "aliases": [
+      "coulis de fruits rouges (framboises, fraises, groseilles, cassis)"
+    ]
+  },
+  {
     "code": "13999",
     "en": "Fruit, raw (average)",
     "fr": "Fruit cru (aliment moyen)",
@@ -11359,6 +11719,15 @@
     "ru": "Диаболо (лимонад с сиропом), с сахаром",
     "aliases": [
       "diabolo (limonade et sirop), sucre"
+    ]
+  },
+  {
+    "code": "18041",
+    "en": "Coconut milk",
+    "fr": "Lait de coco",
+    "ru": "Кокосовое молоко",
+    "aliases": [
+      "lait de coco"
     ]
   },
   {
@@ -17301,6 +17670,24 @@
     ]
   },
   {
+    "code": "20918",
+    "en": "Syrup for canned fruits",
+    "fr": "Sirop pour fruits appertisés au sirop",
+    "ru": "Сироп из фруктовых консервов",
+    "aliases": [
+      "sirop pour fruits appertises au sirop"
+    ]
+  },
+  {
+    "code": "20919",
+    "en": "Light syrup for canned fruits",
+    "fr": "Sirop léger pour fruits appertisés au sirop",
+    "ru": "Лёгкий сироп из фруктовых консервов",
+    "aliases": [
+      "sirop leger pour fruits appertises au sirop"
+    ]
+  },
+  {
     "code": "20921",
     "en": "Soy dessert, flavoured, with sugar(s), not fortified, refrigerated",
     "fr": "Dessert au soja, aromatisé, sucré, non enrichi, rayon frais",
@@ -17325,6 +17712,15 @@
     "ru": "Десерт растительный без сои (кокос или рис), фруктовый, с сахаром, обогащённый кальцием, ферментированный, охлаждённый",
     "aliases": [
       "dessert vegetal sans soja (coco, riz), aux fruits, sucre, enrichi en calcium, fermente, rayon frais"
+    ]
+  },
+  {
+    "code": "20924",
+    "en": "Light syrup for canned pears",
+    "fr": "Sirop léger pour poire appertisée",
+    "ru": "Лёгкий сироп из консервированных груш",
+    "aliases": [
+      "sirop leger pour poire appertisee"
     ]
   },
   {
@@ -20081,6 +20477,15 @@
     ]
   },
   {
+    "code": "25525",
+    "en": "Tomato sauce for pizza",
+    "fr": "Sauce tomate cuisinée pour pizza",
+    "ru": "Готовый томатный соус для пиццы",
+    "aliases": [
+      "sauce tomate cuisinee pour pizza"
+    ]
+  },
+  {
     "code": "25528",
     "en": "Pizza, onion anchovy and black olives, prepacked",
     "fr": "Pissaladière, préemballée",
@@ -21605,6 +22010,24 @@
     "ru": "Суп (усреднённые данные)",
     "aliases": [
       "soupe (aliment moyen)"
+    ]
+  },
+  {
+    "code": "25970",
+    "en": "Broth or stock, meat and vegetables, with fat, dehydrated",
+    "fr": "Bouillon de viande et légumes type pot-au-feu, non dégraissé, déshydraté",
+    "ru": "Бульон из мяса и овощей типа пот-о-фё, без удаления жира, сухой",
+    "aliases": [
+      "bouillon de viande et legumes type pot-au-feu, non degraisse, deshydrate"
+    ]
+  },
+  {
+    "code": "25971",
+    "en": "Broth or stock, meat and vegetables, defatted, dehydrated",
+    "fr": "Bouillon de viande et légumes type pot-au-feu, dégraissé, déshydraté",
+    "ru": "Бульон из мяса и овощей типа пот-о-фё, обезжиренный, сухой",
+    "aliases": [
+      "bouillon de viande et legumes type pot-au-feu, degraisse, deshydrate"
     ]
   },
   {
@@ -25757,6 +26180,15 @@
     ]
   },
   {
+    "code": "31047",
+    "en": "Gelling agent for jam",
+    "fr": "Gélifiant pour confitures",
+    "ru": "Желирующее средство для варенья",
+    "aliases": [
+      "gelifiant pour confitures"
+    ]
+  },
+  {
     "code": "31050",
     "en": "Marshmallow",
     "fr": "Guimauve ou marshmallow",
@@ -26114,6 +26546,34 @@
     "ru": "Зерновой батончик с шоколадом",
     "aliases": [
       "barre cerealiere au chocolat"
+    ]
+  },
+  {
+    "code": "31108",
+    "en": "Royal jelly",
+    "fr": "Gelée royale",
+    "ru": "Маточное молочко",
+    "aliases": [
+      "gelee royale"
+    ]
+  },
+  {
+    "code": "31109",
+    "en": "Pollen, partially dried",
+    "fr": "Pollen, partiellement séché",
+    "ru": "Цветочная пыльца, частично высушенная",
+    "aliases": [
+      "pollen, partiellement seche"
+    ]
+  },
+  {
+    "code": "31111",
+    "en": "Pollen, fresh",
+    "fr": "Pollen, frais",
+    "ru": "Цветочная пыльца, свежая",
+    "aliases": [
+      "pollen, frais",
+      "свежий"
     ]
   },
   {
@@ -27475,12 +27935,32 @@
     ]
   },
   {
+    "code": "37000",
+    "en": "Base for pizza (dough + cream sauce), raw",
+    "fr": "Base de pizza (pâte et sauce à la crème), crue",
+    "ru": "Основа для пиццы (тесто и сливочный соус), сырая",
+    "aliases": [
+      "base de pizza (pate et sauce a la creme), crue",
+      "сырой"
+    ]
+  },
+  {
     "code": "37001",
     "en": "Pizza dough, prepacked, raw",
     "fr": "Pâte à pizza, préemballée, crue",
     "ru": "Тесто для пиццы, в заводской упаковке, сырое",
     "aliases": [
       "pate a pizza, preemballee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "37002",
+    "en": "Base for pizza (dough + tomato sauce), raw",
+    "fr": "Base de pizza (pâte et sauce à la tomate), crue",
+    "ru": "Основа для пиццы (тесто и томатный соус), сырая",
+    "aliases": [
+      "base de pizza (pate et sauce a la tomate), crue",
       "сырой"
     ]
   },
@@ -28259,6 +28739,15 @@
     ]
   },
   {
+    "code": "39700",
+    "en": "Light custard cream with vanilla, prepacked",
+    "fr": "Crème anglaise, préemballée",
+    "ru": "Английский заварной крем, фасованный",
+    "aliases": [
+      "creme anglaise, preemballee"
+    ]
+  },
+  {
     "code": "39710",
     "en": "Pastry cream or custard, instant, reconstituted",
     "fr": "Crème pâtissière instantanée, reconstituée",
@@ -28881,6 +29370,15 @@
     ]
   },
   {
+    "code": "42200",
+    "en": "Soy lecithin",
+    "fr": "Lécithine de soja",
+    "ru": "Соевый лецитин",
+    "aliases": [
+      "lecithine de soja"
+    ]
+  },
+  {
     "code": "42501",
     "en": "Cocoa powder for baby beverage",
     "fr": "Poudre cacaotée pour bébé",
@@ -28933,6 +29431,15 @@
     "aliases": [
       "meloukhia, feuilles de corete sechees, en poudre",
       "сушёный"
+    ]
+  },
+  {
+    "code": "51502",
+    "en": "Molokhia sauce, homemade",
+    "fr": "Meloukhia, sauce, artisanale",
+    "ru": "Соус млухия, ремесленного изготовления",
+    "aliases": [
+      "meloukhia, sauce, artisanale"
     ]
   },
   {
