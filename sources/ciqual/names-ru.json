@@ -243,6 +243,51 @@
     ]
   },
   {
+    "code": "1030",
+    "en": "Plant-based ham, prepacked",
+    "fr": "Fines tranches végétales, préemballées",
+    "ru": "Тонкие ломтики на растительной основе, фасованные",
+    "aliases": [
+      "fines tranches vegetales, preemballees"
+    ]
+  },
+  {
+    "code": "1031",
+    "en": "Plant-based pâté, prepacked",
+    "fr": "Spécialité végétale type pâté, préemballée",
+    "ru": "Растительный продукт типа паштета, фасованный",
+    "aliases": [
+      "specialite vegetale type pate, preemballee"
+    ]
+  },
+  {
+    "code": "1032",
+    "en": "Burger from beef and soybean, prepacked",
+    "fr": "Haché à base de boeuf et soja, préemballé",
+    "ru": "Рубленый продукт из говядины и сои, фасованный",
+    "aliases": [
+      "hache a base de boeuf et soja, preemballe"
+    ]
+  },
+  {
+    "code": "1033",
+    "en": "Chicken nuggets (with soybean), breaded croquette, prepacked",
+    "fr": "Nuggets ou croquette panée de poulet (contenant du soja), préemballé",
+    "ru": "Куриные наггетсы или крокеты в панировке, с соей, фасованные",
+    "aliases": [
+      "nuggets ou croquette panee de poulet (contenant du soja), preemballe"
+    ]
+  },
+  {
+    "code": "1034",
+    "en": "Poultry sausage (with soybean), prepacked",
+    "fr": "Saucisse de volaille type knack (contenant du soja), préemballée",
+    "ru": "Сосиска из мяса птицы типа кнак, с соей, фасованная",
+    "aliases": [
+      "saucisse de volaille type knack (contenant du soja), preemballee"
+    ]
+  },
+  {
     "code": "2000",
     "en": "Pineapple juice, from concentrate",
     "fr": "Jus d'ananas, à base de concentré",
@@ -4365,6 +4410,15 @@
     ]
   },
   {
+    "code": "11001",
+    "en": "Broth or stock, beef, dehydrated",
+    "fr": "Bouillon de boeuf, déshydraté",
+    "ru": "Говяжий бульон, сухой",
+    "aliases": [
+      "bouillon de boeuf, deshydrate"
+    ]
+  },
+  {
     "code": "11002",
     "en": "Chervil, raw",
     "fr": "Cerfeuil, frais",
@@ -4407,6 +4461,42 @@
     "ru": "Имбирь молотый",
     "aliases": [
       "gingembre, poudre"
+    ]
+  },
+  {
+    "code": "11007",
+    "en": "Gelatin, dried",
+    "fr": "Gélatine, sèche",
+    "ru": "Желатин, сухой",
+    "aliases": [
+      "gelatine, seche"
+    ]
+  },
+  {
+    "code": "11008",
+    "en": "Ketchup, prepacked",
+    "fr": "Ketchup, préemballé",
+    "ru": "Кетчуп, фасованный",
+    "aliases": [
+      "ketchup, preemballe"
+    ]
+  },
+  {
+    "code": "11009",
+    "en": "Yeast, flakes",
+    "fr": "Levure de bière en paillettes",
+    "ru": "Пивные дрожжи в хлопьях",
+    "aliases": [
+      "levure de biere en paillettes"
+    ]
+  },
+  {
+    "code": "11010",
+    "en": "Baker's yeast, fresh",
+    "fr": "Levure de boulanger fraîche",
+    "ru": "Пекарские дрожжи, свежие",
+    "aliases": [
+      "levure de boulanger fraiche"
     ]
   },
   {
@@ -4622,6 +4712,15 @@
     ]
   },
   {
+    "code": "11041",
+    "en": "Broth or stock, vegetables, dehydrated",
+    "fr": "Bouillon de légumes, déshydraté",
+    "ru": "Овощной бульон, сухой",
+    "aliases": [
+      "bouillon de legumes, deshydrate"
+    ]
+  },
+  {
     "code": "11042",
     "en": "Cumin, seed",
     "fr": "Cumin, graine",
@@ -4631,12 +4730,39 @@
     ]
   },
   {
+    "code": "11043",
+    "en": "Tapenade (puree of capers, black olives, anchovy and herbs)",
+    "fr": "Tapenade, préemballée",
+    "ru": "Тапенад (оливковая паста), фасованный",
+    "aliases": [
+      "tapenade, preemballee"
+    ]
+  },
+  {
     "code": "11044",
     "en": "Salt, with celery",
     "fr": "Sel au céleri",
     "ru": "Соль сельдерейная",
     "aliases": [
       "sel au celeri"
+    ]
+  },
+  {
+    "code": "11045",
+    "en": "Baker's yeast, dehydrated",
+    "fr": "Levure de boulanger déshydratée",
+    "ru": "Пекарские дрожжи, сухие",
+    "aliases": [
+      "levure de boulanger deshydratee"
+    ]
+  },
+  {
+    "code": "11046",
+    "en": "Baking powder or raising agent",
+    "fr": "Levure chimique ou poudre à lever",
+    "ru": "Разрыхлитель теста (пекарский порошок)",
+    "aliases": [
+      "levure chimique ou poudre a lever"
     ]
   },
   {
@@ -4667,6 +4793,15 @@
     ]
   },
   {
+    "code": "11051",
+    "en": "Tartare sauce, prepacked",
+    "fr": "Sauce tartare, préemballée",
+    "ru": "Соус тартар, фасованный",
+    "aliases": [
+      "sauce tartare, preemballee"
+    ]
+  },
+  {
     "code": "11052",
     "en": "Cloves",
     "fr": "Clou de girofle",
@@ -4682,6 +4817,15 @@
     "ru": "Лавровый лист",
     "aliases": [
       "laurier, feuille"
+    ]
+  },
+  {
+    "code": "11054",
+    "en": "Mayonnaise (70% fat min.), prepacked",
+    "fr": "Mayonnaise (70% MG min.), préemballée",
+    "ru": "Майонез, не менее 70 % жира, фасованный",
+    "aliases": [
+      "mayonnaise (70% mg min.), preemballee"
     ]
   },
   {
@@ -4767,6 +4911,15 @@
     ]
   },
   {
+    "code": "11065",
+    "en": "Vanilla, alcoholic extract",
+    "fr": "Vanille, extrait alcoolique",
+    "ru": "Ваниль, спиртовой экстракт",
+    "aliases": [
+      "vanille, extrait alcoolique"
+    ]
+  },
+  {
     "code": "11066",
     "en": "Fennel, seed",
     "fr": "Fenouil, graine",
@@ -4803,6 +4956,15 @@
     ]
   },
   {
+    "code": "11073",
+    "en": "Ketchup, reduced sugar, prepacked",
+    "fr": "Ketchup allégé en sucres, préemballé",
+    "ru": "Кетчуп с пониженным содержанием сахаров, фасованный",
+    "aliases": [
+      "ketchup allege en sucres, preemballe"
+    ]
+  },
+  {
     "code": "11074",
     "en": "Ginger, raw",
     "fr": "Gingembre, racine fraîche",
@@ -4827,6 +4989,15 @@
     "ru": "Пажитник, семена",
     "aliases": [
       "fenugrec, graine"
+    ]
+  },
+  {
+    "code": "11079",
+    "en": "Mayonnaise, reduced fat or light mayonnaise, prepacked",
+    "fr": "Mayonnaise à teneur réduite en matière grasse ou mayonnaise allégée, préemballée",
+    "ru": "Майонез с пониженным содержанием жира или лёгкий, фасованный",
+    "aliases": [
+      "mayonnaise a teneur reduite en matiere grasse ou mayonnaise allegee, preemballee"
     ]
   },
   {
@@ -4982,6 +5153,105 @@
     "ru": "Корнишон кисло-сладкий",
     "aliases": [
       "cornichon, aigre-doux"
+    ]
+  },
+  {
+    "code": "11098",
+    "en": "Vanilla, aqueous extract",
+    "fr": "Vanille, extrait aqueux",
+    "ru": "Ваниль, водный экстракт",
+    "aliases": [
+      "vanille, extrait aqueux"
+    ]
+  },
+  {
+    "code": "11100",
+    "en": "Barbecue sauce, prepacked",
+    "fr": "Sauce barbecue, préemballée",
+    "ru": "Соус барбекю, фасованный",
+    "aliases": [
+      "sauce barbecue, preemballee"
+    ]
+  },
+  {
+    "code": "11101",
+    "en": "Béchamel sauce, prepacked",
+    "fr": "Sauce béchamel, préemballée",
+    "ru": "Соус бешамель, фасованный",
+    "aliases": [
+      "sauce bechamel, preemballee"
+    ]
+  },
+  {
+    "code": "11102",
+    "en": "Béarnaise sauce, prepacked",
+    "fr": "Sauce béarnaise, préemballée",
+    "ru": "Соус беарнез, фасованный",
+    "aliases": [
+      "sauce bearnaise, preemballee"
+    ]
+  },
+  {
+    "code": "11104",
+    "en": "Soy sauce, prepacked",
+    "fr": "Sauce soja, préemballée",
+    "ru": "Соевый соус, фасованный",
+    "aliases": [
+      "sauce soja, preemballee"
+    ]
+  },
+  {
+    "code": "11105",
+    "en": "Hollandaise sauce, prepacked",
+    "fr": "Sauce hollandaise, préemballée",
+    "ru": "Голландский соус, фасованный",
+    "aliases": [
+      "sauce hollandaise, preemballee"
+    ]
+  },
+  {
+    "code": "11107",
+    "en": "Tomato sauce, with onions, prepacked",
+    "fr": "Sauce tomate aux oignons, préemballée",
+    "ru": "Томатный соус с луком, фасованный",
+    "aliases": [
+      "sauce tomate aux oignons, preemballee"
+    ]
+  },
+  {
+    "code": "11108",
+    "en": "Salad dressing, olive oil (50-75% fat), prepacked",
+    "fr": "Sauce vinaigrette à l'huile d'olive (50 à 75% d'huile), préemballée",
+    "ru": "Заправка винегрет на оливковом масле, 50–75 % масла, фасованная",
+    "aliases": [
+      "sauce vinaigrette a l'huile d'olive (50 a 75% d'huile), preemballee"
+    ]
+  },
+  {
+    "code": "11109",
+    "en": "Salad dressing, reduced fat (25-50% of oil), prepacked",
+    "fr": "Sauce vinaigrette allégée en matière grasse (25 à 50% d'huile), préemballée",
+    "ru": "Заправка винегрет с пониженным содержанием жира, 25–50 % масла, фасованная",
+    "aliases": [
+      "sauce vinaigrette allegee en matiere grasse (25 a 50% d'huile), preemballee"
+    ]
+  },
+  {
+    "code": "11110",
+    "en": "Salad dressing, (50-75% of oil), prepacked",
+    "fr": "Sauce vinaigrette (50 à 75% d'huile), préemballée",
+    "ru": "Заправка винегрет, 50–75 % масла, фасованная",
+    "aliases": [
+      "sauce vinaigrette (50 a 75% d'huile), preemballee"
+    ]
+  },
+  {
+    "code": "11111",
+    "en": "Armorican-style sauce, prepacked",
+    "fr": "Sauce armoricaine, préemballée",
+    "ru": "Армориканский соус, фасованный",
+    "aliases": [
+      "sauce armoricaine, preemballee"
     ]
   },
   {
