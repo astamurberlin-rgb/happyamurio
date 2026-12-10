@@ -1670,7 +1670,9 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <div class="eyebrow"><span>Из трекеров</span></div>
     <div class="happy-card"><div class="happy-actions"><label class="happy-button" role="button" tabindex="0">Загрузить файл трекера<input type="file" id="impJson" accept=".json" hidden></label><button class="happy-button" data-go-screen="data">Данные из трекеров</button></div><p class="happy-note">Файл из Apple Health: сон, тренировки и осознанность. Записи дневника от него не меняются.</p></div>
     <div id="sampleBox" hidden><div class="eyebrow"><span>Пример Amurio</span></div>
-    <div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button></div><p class="happy-note">Вымышленная история на 9 месяцев: отметки, теги, экранное время, заметки и замеры тела. Только для тестового аккаунта и только в пустой дневник.</p></div></div>
+    <div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button></div><p class="happy-note">Вымышленная история на 9 месяцев: отметки, теги, экранное время, заметки и замеры тела. Только для тестового аккаунта и только в пустой дневник.</p></div>
+    <div class="eyebrow"><span>Пример Милы</span></div>
+    <div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" data-sample-mila="fill">Заполнить примером Милы</button><button type="button" class="happy-button" data-sample-mila="clear">Убрать пример Милы</button></div><p class="happy-note">Вымышленная история на год: уход за кожей. Свои разделы, шкалы, теги и счётчики, блокнот «Красота» с фото-заглушками, замеры тела. Только в пустой дневник: сначала убери пример Amurio. «Убрать» возвращает разделы и шкалы по умолчанию.</p></div></div>
     <div class="eyebrow"><span>Доступ к модели</span></div>
     <div class="card">
       <p class="note" style="margin:0 0 10px">Внешний API и разбор скриншотов недоступны в этой версии. API-ключ вводить не нужно.</p>
@@ -1901,6 +1903,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-settings-developer.js?v=61"></script>
 <script src="./shared/happy-sample.js?v=62"></script>
 <script src="./day-sample.js?v=62"></script>
+<script src="./day-sample-mila.js?v=62"></script>
 <script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.18')}catch(e){}</script>
 <link rel="stylesheet" href="./diary.css?v=62.9">
 <link rel="stylesheet" href="./diary-navigation.css?v=1">
