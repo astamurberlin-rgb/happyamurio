@@ -2949,6 +2949,24 @@
     ]
   },
   {
+    "code": "8601",
+    "en": "Caen-style tripe, prepacked",
+    "fr": "Tripes à la mode de Caen (estomac et pied de boeuf, carottes…), préemballées",
+    "ru": "Требуха по-кански (говяжий желудок и ножка, морковь и др.), фасованная",
+    "aliases": [
+      "tripes a la mode de caen (estomac et pied de boeuf, carottes…), preemballees"
+    ]
+  },
+  {
+    "code": "8612",
+    "en": "Provencal-type tripe (with tomato), prepacked",
+    "fr": "Tripes à la tomate ou à la provençale, préemballées",
+    "ru": "Требуха с томатами или по-провансальски, фасованная",
+    "aliases": [
+      "tripes a la tomate ou a la provencale, preemballees"
+    ]
+  },
+  {
     "code": "9001",
     "en": "Spelt, raw",
     "fr": "Épeautre, cru",
@@ -14382,12 +14400,75 @@
     ]
   },
   {
+    "code": "24998",
+    "en": "White fish with sauce, prepacked (average)",
+    "fr": "Poisson blanc en sauce, préemballé (aliment moyen)",
+    "ru": "Белая рыба в соусе, фасованная (усреднённый продукт)",
+    "aliases": [
+      "poisson blanc en sauce, preemballe (aliment moyen)"
+    ]
+  },
+  {
     "code": "24999",
     "en": "Dessert (average)",
     "fr": "Dessert (aliment moyen)",
     "ru": "Десерт (усреднённые данные)",
     "aliases": [
       "dessert (aliment moyen)"
+    ]
+  },
+  {
+    "code": "25001",
+    "en": "Veal stew in white sauce, prepacked",
+    "fr": "Blanquette de veau, préemballée",
+    "ru": "Бланкет из телятины, фасованный",
+    "aliases": [
+      "blanquette de veau, preemballee"
+    ]
+  },
+  {
+    "code": "25002",
+    "en": "White bean stew, canned",
+    "fr": "Cassoulet, appertisé",
+    "ru": "Кассуле, консервированное",
+    "aliases": [
+      "cassoulet, appertise"
+    ]
+  },
+  {
+    "code": "25003",
+    "en": "Sauerkraut, with garnish (cooked meats), prepacked",
+    "fr": "Choucroute garnie, préemballée",
+    "ru": "Шукрут с гарниром, фасованный",
+    "aliases": [
+      "choucroute garnie, preemballee"
+    ]
+  },
+  {
+    "code": "25009",
+    "en": "Shepherd's pie or cottage pie with meat, prepacked",
+    "fr": "Hachis parmentier à la viande, préemballé",
+    "ru": "Запеканка пармантье с мясным фаршем, фасованная",
+    "aliases": [
+      "hachis parmentier a la viande, preemballe"
+    ]
+  },
+  {
+    "code": "25010",
+    "en": "Salt-cured pork belly with lentils, prepacked",
+    "fr": "Petit salé ou saucisse aux lentilles, préemballé",
+    "ru": "Солонина из свинины или колбаса с чечевицей, фасованная",
+    "aliases": [
+      "petit sale ou saucisse aux lentilles, preemballe"
+    ]
+  },
+  {
+    "code": "25013",
+    "en": "Boiled meat with vegetables, prepacked",
+    "fr": "Pot-au-feu, préemballé",
+    "ru": "Пот-о-фё, фасованное",
+    "aliases": [
+      "pot-au-feu, preemballe"
     ]
   },
   {
@@ -14429,6 +14510,70 @@
     ]
   },
   {
+    "code": "25029",
+    "en": "Couscous with mutton",
+    "fr": "Couscous au mouton",
+    "ru": "Кускус с бараниной",
+    "aliases": [
+      "couscous au mouton"
+    ]
+  },
+  {
+    "code": "25031",
+    "en": "Paëlla, prepacked",
+    "fr": "Paëlla, préemballée",
+    "ru": "Паэлья, фасованная",
+    "aliases": [
+      "paella, preemballee"
+    ]
+  },
+  {
+    "code": "25033",
+    "en": "Burgundy-style beef stew, prepacked",
+    "fr": "Boeuf bourguignon, préemballé",
+    "ru": "Говядина по-бургундски, фасованная",
+    "aliases": [
+      "boeuf bourguignon, preemballe"
+    ]
+  },
+  {
+    "code": "25035",
+    "en": "Sauté of lamb with curry, prepacked",
+    "fr": "Sauté d'agneau au curry, préemballé",
+    "ru": "Соте из ягнятины с карри, фасованное",
+    "aliases": [
+      "saute d'agneau au curry, preemballe"
+    ]
+  },
+  {
+    "code": "25037",
+    "en": "Fish or seafood au gratin, intended to be cooked, prepacked, raw",
+    "fr": "Gratin ou cassolette de poisson et / ou fruits de mer,  préemballé, cru",
+    "ru": "Гратен или кассолет из рыбы и/или морепродуктов, фасованный, сырой",
+    "aliases": [
+      "gratin ou cassolette de poisson et / ou fruits de mer,  preemballe, cru"
+    ]
+  },
+  {
+    "code": "25038",
+    "en": "Fish and shrimp au gratin, prepacked, cooked",
+    "fr": "Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit",
+    "ru": "Гратен или кассолет из рыбы и/или морепродуктов, фасованный, приготовленный",
+    "aliases": [
+      "gratin ou cassolette de poisson et / ou fruits de mer, preemballe, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25043",
+    "en": "Couscous with meat or chicken, reduced fat, prepacked",
+    "fr": "Couscous à la viande ou au poulet, allégé en matière grasse, préemballé,",
+    "ru": "Кускус с мясом или курицей, с пониженным содержанием жира, фасованный",
+    "aliases": [
+      "couscous a la viande ou au poulet, allege en matiere grasse, preemballe,"
+    ]
+  },
+  {
     "code": "25052",
     "en": "Eggplant au gratin, prepacked",
     "fr": "Gratin d'aubergine, préemballé",
@@ -14447,12 +14592,66 @@
     ]
   },
   {
+    "code": "25057",
+    "en": "Pre-fried potatoes, pan-fried, with bacon bits or chicken, without green vegetables, prepacked",
+    "fr": "Poêlée de pommes de terre préfrites, lardons ou poulet, et autres, sans légumes verts, préemballée",
+    "ru": "Картофель на сковороде, предварительно обжаренный, с кусочками грудинки или курицей и другими ингредиентами, без зелёных овощей, фасованный",
+    "aliases": [
+      "poelee de pommes de terre prefrites, lardons ou poulet, et autres, sans legumes verts, preemballee"
+    ]
+  },
+  {
+    "code": "25058",
+    "en": "Duck with sauce (green pepper sauce, hunter-style sauce, etc.) , prepacked",
+    "fr": "Canard en sauce (poivre vert, chasseur, etc.), préemballé",
+    "ru": "Утка в соусе (с зелёным перцем, охотничьем и др.), фасованная",
+    "aliases": [
+      "canard en sauce (poivre vert, chasseur, etc.), preemballe"
+    ]
+  },
+  {
+    "code": "25063",
+    "en": "Rabbit with mustard sauce, prepacked",
+    "fr": "Lapin à la moutarde, préemballé",
+    "ru": "Кролик с горчицей, фасованный",
+    "aliases": [
+      "lapin a la moutarde, preemballe"
+    ]
+  },
+  {
+    "code": "25065",
+    "en": "Beef stew with carrots, prepacked",
+    "fr": "Boeuf aux carottes, préemballé",
+    "ru": "Говядина с морковью, фасованная",
+    "aliases": [
+      "boeuf aux carottes, preemballe"
+    ]
+  },
+  {
+    "code": "25071",
+    "en": "Pork sausage stew with cabbage, carrots and potatoes",
+    "fr": "Potée auvergnate (chou et porc)",
+    "ru": "Потэ по-овернски (капуста со свининой)",
+    "aliases": [
+      "potee auvergnate (chou et porc)"
+    ]
+  },
+  {
     "code": "25073",
     "en": "Chicory with ham in sauce, prepacked",
     "fr": "Endive au jambon, préemballée",
     "ru": "Цикорий салатный с ветчиной, в заводской упаковке",
     "aliases": [
       "endive au jambon, preemballee"
+    ]
+  },
+  {
+    "code": "25077",
+    "en": "Salmon with sorrel, prepacked",
+    "fr": "Saumon sauce à l'oseille, préemballé",
+    "ru": "Лосось со щавелевым соусом, фасованный",
+    "aliases": [
+      "saumon sauce a l'oseille, preemballe"
     ]
   },
   {
@@ -14474,6 +14673,15 @@
     ]
   },
   {
+    "code": "25086",
+    "en": "White fish with bordelaise sauce, prepacked",
+    "fr": "Poisson blanc à la bordelaise (chapelure, huile…), préemballé",
+    "ru": "Белая рыба по-бордоски (панировочные сухари, растительное масло и др.), фасованная",
+    "aliases": [
+      "poisson blanc a la bordelaise (chapelure, huile…), preemballe"
+    ]
+  },
+  {
     "code": "25088",
     "en": "Cantonese rice, prepacked",
     "fr": "Riz cantonais, préemballé",
@@ -14483,12 +14691,66 @@
     ]
   },
   {
+    "code": "25089",
+    "en": "Veal escalope cordon bleu (escalope topped with a ham slice and cheese, breaded, prepacked",
+    "fr": "Cordon bleu de volaille, préemballé",
+    "ru": "Кордон блю из птицы, фасованный",
+    "aliases": [
+      "cordon bleu de volaille, preemballe"
+    ]
+  },
+  {
+    "code": "25098",
+    "en": "White bean stew, with pork, canned",
+    "fr": "Cassoulet au porc, appertisé",
+    "ru": "Кассуле со свининой, консервированное",
+    "aliases": [
+      "cassoulet au porc, appertise"
+    ]
+  },
+  {
+    "code": "25099",
+    "en": "White bean stew, with duck or goose, canned",
+    "fr": "Cassoulet au canard ou oie, appertisé",
+    "ru": "Кассуле с уткой или гусем, консервированное",
+    "aliases": [
+      "cassoulet au canard ou oie, appertise"
+    ]
+  },
+  {
     "code": "25101",
     "en": "Cauliflower au gratin, prepacked",
     "fr": "Gratin de chou-fleur, préemballé",
     "ru": "Гратен из цветной капусты, в заводской упаковке",
     "aliases": [
       "gratin de chou-fleur, preemballe"
+    ]
+  },
+  {
+    "code": "25103",
+    "en": "Stuffed tomatoes, prepacked",
+    "fr": "Tomate farcie, préemballée",
+    "ru": "Фаршированный помидор, фасованный",
+    "aliases": [
+      "tomate farcie, preemballee"
+    ]
+  },
+  {
+    "code": "25106",
+    "en": "Stuffed cabbage, prepacked",
+    "fr": "Chou farci, préemballé",
+    "ru": "Фаршированная капуста, фасованная",
+    "aliases": [
+      "chou farci, preemballe"
+    ]
+  },
+  {
+    "code": "25107",
+    "en": "Couscous with fish",
+    "fr": "Couscous au poisson",
+    "ru": "Кускус с рыбой",
+    "aliases": [
+      "couscous au poisson"
     ]
   },
   {
@@ -14503,12 +14765,84 @@
     ]
   },
   {
+    "code": "25111",
+    "en": "Chili con carne, prepacked",
+    "fr": "Chili con carne, préemballé",
+    "ru": "Чили кон карне, фасованное",
+    "aliases": [
+      "chili con carne, preemballe"
+    ]
+  },
+  {
+    "code": "25121",
+    "en": "Cockerel in red wine sauce",
+    "fr": "Coq au vin",
+    "ru": "Петух в вине",
+    "aliases": [
+      "coq au vin"
+    ]
+  },
+  {
     "code": "25122",
     "en": "Pasta with ham au gratin, prepacked",
     "fr": "Gratin de pâtes au jambon, préemballé",
     "ru": "Гратен из макарон с ветчиной, в заводской упаковке",
     "aliases": [
       "gratin de pates au jambon, preemballe"
+    ]
+  },
+  {
+    "code": "25123",
+    "en": "Moussaka, prepacked",
+    "fr": "Moussaka, préemballée",
+    "ru": "Мусака, фасованная",
+    "aliases": [
+      "moussaka, preemballee"
+    ]
+  },
+  {
+    "code": "25124",
+    "en": "Stewed lamb garnished with potatoes and other vegetables",
+    "fr": "Navarin d'agneau aux légumes",
+    "ru": "Наварен из ягнятины с овощами",
+    "aliases": [
+      "navarin d'agneau aux legumes"
+    ]
+  },
+  {
+    "code": "25125",
+    "en": "Veal paupiette",
+    "fr": "Paupiette de veau",
+    "ru": "Рулетик из телятины с начинкой",
+    "aliases": [
+      "paupiette de veau"
+    ]
+  },
+  {
+    "code": "25126",
+    "en": "Poultry paupiette",
+    "fr": "Paupiette de volaille",
+    "ru": "Рулетик из птицы с начинкой",
+    "aliases": [
+      "paupiette de volaille"
+    ]
+  },
+  {
+    "code": "25127",
+    "en": "Couscous royal (with different meats), prepacked",
+    "fr": "Couscous royal (avec plusieurs viandes), préemballé",
+    "ru": "Кускус по-королевски (с несколькими видами мяса), фасованный",
+    "aliases": [
+      "couscous royal (avec plusieurs viandes), preemballe"
+    ]
+  },
+  {
+    "code": "25128",
+    "en": "White fish with Provencal-style sauce (tomato sauce), prepacked",
+    "fr": "Poisson blanc à la provençale ou niçoise (sauce tomate), préemballé",
+    "ru": "Белая рыба по-провансальски или по-ниццки (в томатном соусе), фасованная",
+    "aliases": [
+      "poisson blanc a la provencale ou nicoise (sauce tomate), preemballe"
     ]
   },
   {
@@ -14539,12 +14873,75 @@
     ]
   },
   {
+    "code": "25138",
+    "en": "Couscous with chicken",
+    "fr": "Couscous au poulet",
+    "ru": "Кускус с курицей",
+    "aliases": [
+      "couscous au poulet"
+    ]
+  },
+  {
     "code": "25139",
     "en": "Lasagna or cannelloni with fish, prepacked",
     "fr": "Lasagnes ou cannellonis au poisson, préemballées",
     "ru": "Лазанья или каннеллони с рыбой, в заводской упаковке",
     "aliases": [
       "lasagnes ou cannellonis au poisson, preemballees"
+    ]
+  },
+  {
+    "code": "25140",
+    "en": "White fish with Florentine-style sauce (spinach sauce), prepacked",
+    "fr": "Poisson blanc à la florentine (sauce aux épinards), préemballé",
+    "ru": "Белая рыба по-флорентийски (соус со шпинатом), фасованная",
+    "aliases": [
+      "poisson blanc a la florentine (sauce aux epinards), preemballe"
+    ]
+  },
+  {
+    "code": "25141",
+    "en": "White fish with shallots, mussels and white wine sauce, prepacked",
+    "fr": "Poisson blanc à la marinière (sauce aux oignons, vin blanc, moules), préemballé",
+    "ru": "Белая рыба по-моряцки (соус с луком, белым вином и мидиями), фасованная",
+    "aliases": [
+      "poisson blanc a la mariniere (sauce aux oignons, vin blanc, moules), preemballe"
+    ]
+  },
+  {
+    "code": "25142",
+    "en": "White fish with mustard sauce, prepacked",
+    "fr": "Poisson blanc à la sauce moutarde, préemballé",
+    "ru": "Белая рыба в горчичном соусе, фасованная",
+    "aliases": [
+      "poisson blanc a la sauce moutarde, preemballe"
+    ]
+  },
+  {
+    "code": "25143",
+    "en": "White fish with Parisian-style sauce (mushrooms sauce), prepacked",
+    "fr": "Poisson blanc à la parisienne (sauce aux champignons), préemballé",
+    "ru": "Белая рыба по-парижски (грибной соус), фасованная",
+    "aliases": [
+      "poisson blanc a la parisienne (sauce aux champignons), preemballe"
+    ]
+  },
+  {
+    "code": "25145",
+    "en": "White fish with tarragon sauce, prepacked",
+    "fr": "Poisson blanc à l'estragon, préemballé",
+    "ru": "Белая рыба с эстрагоном, фасованная",
+    "aliases": [
+      "poisson blanc a l'estragon, preemballe"
+    ]
+  },
+  {
+    "code": "25146",
+    "en": "White fish with sorrel sauce, prepacked",
+    "fr": "Poisson blanc sauce oseille, préemballé",
+    "ru": "Белая рыба со щавелевым соусом, фасованная",
+    "aliases": [
+      "poisson blanc sauce oseille, preemballe"
     ]
   },
   {
@@ -14566,6 +14963,24 @@
     "ru": "Кускус с овощами, в заводской упаковке",
     "aliases": [
       "couscous de legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25152",
+    "en": "Couscous with meat, prepacked",
+    "fr": "Couscous à la viande, préemballé",
+    "ru": "Кускус с мясом, фасованный",
+    "aliases": [
+      "couscous a la viande, preemballe"
+    ]
+  },
+  {
+    "code": "25154",
+    "en": "Fish brandade or fish shepherd's pie, prepacked",
+    "fr": "Gratin de poisson et purée ou brandade aux pommes de terre ou parmentier de poisson, préemballé",
+    "ru": "Рыбный гратен с пюре, брандада с картофелем или рыбная запеканка пармантье, фасованное блюдо",
+    "aliases": [
+      "gratin de poisson et puree ou brandade aux pommes de terre ou parmentier de poisson, preemballe"
     ]
   },
   {
@@ -14604,12 +15019,78 @@
     ]
   },
   {
+    "code": "25159",
+    "en": "Mutton tagine, prepacked",
+    "fr": "Tajine de mouton, préemballé",
+    "ru": "Тажин из баранины, фасованный",
+    "aliases": [
+      "tajine de mouton, preemballe"
+    ]
+  },
+  {
     "code": "25162",
     "en": "Vegetables au gratin, prepacked",
     "fr": "Gratin de légumes, préemballé",
     "ru": "Гратен овощной, в заводской упаковке",
     "aliases": [
       "gratin de legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25163",
+    "en": "Meat balls, beef, cooked",
+    "fr": "Boulettes au boeuf, cuites",
+    "ru": "Мясные шарики с говядиной, приготовленные",
+    "aliases": [
+      "boulettes au boeuf, cuites",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25164",
+    "en": "Osso buco from veal (with vegetables and white wine), homemade",
+    "fr": "Osso buco de veau à la milanaise (jarret de porc , légumes, vin blanc)",
+    "ru": "Оссобуко из телятины по-милански (свиная голяшка, овощи, белое вино по описанию источника)",
+    "aliases": [
+      "osso buco de veau a la milanaise (jarret de porc , legumes, vin blanc)"
+    ]
+  },
+  {
+    "code": "25172",
+    "en": "Meat in sauce (average)",
+    "fr": "Viande en sauce (aliment moyen)",
+    "ru": "Мясо в соусе (усреднённый продукт)",
+    "aliases": [
+      "viande en sauce (aliment moyen)"
+    ]
+  },
+  {
+    "code": "25173",
+    "en": "Milanese-style veal escalope or breaded veal escalope",
+    "fr": "Escalope panée, viennoise ou milanaise, veau, cuite",
+    "ru": "Эскалоп из телятины в панировке, по-венски или по-милански, приготовленный",
+    "aliases": [
+      "escalope panee, viennoise ou milanaise, veau, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25174",
+    "en": "Chicken with curry and coconut milk sauce, prepacked",
+    "fr": "Poulet au curry et au lait de coco, préemballé",
+    "ru": "Курица с карри и кокосовым молоком, фасованная",
+    "aliases": [
+      "poulet au curry et au lait de coco, preemballe"
+    ]
+  },
+  {
+    "code": "25175",
+    "en": "Molokhia,beef-based mdish with jute mallow (or nalta jute), home-made",
+    "fr": "Meloukhia, plat à base de boeuf et corète, fait maison",
+    "ru": "Млухия (говядина с листьями джута), домашняя",
+    "aliases": [
+      "meloukhia, plat a base de boeuf et corete, fait maison"
     ]
   },
   {
@@ -14644,6 +15125,16 @@
     ]
   },
   {
+    "code": "25186",
+    "en": "Meat balls, pork and beef (Swedish-style), prepacked, raw",
+    "fr": "Boulettes au porc et au boeuf (à la suédoise), préemballées, crues",
+    "ru": "Мясные шарики со свининой и говядиной по-шведски, фасованные, сырые",
+    "aliases": [
+      "boulettes au porc et au boeuf (a la suedoise), preemballees, crues",
+      "сырой"
+    ]
+  },
+  {
     "code": "25187",
     "en": "Risotto, with vegetables, prepacked",
     "fr": "Risotto, aux légumes, préemballé",
@@ -14671,6 +15162,15 @@
     ]
   },
   {
+    "code": "25190",
+    "en": "Chicken, Basque-style, prepacked",
+    "fr": "Poulet basquaise, préemballé",
+    "ru": "Курица по-баскски, фасованная",
+    "aliases": [
+      "poulet basquaise, preemballe"
+    ]
+  },
+  {
     "code": "25192",
     "en": "Ravioli filled with vegetables, in tomato sauce, canned",
     "fr": "Ravioli aux légumes, à la sauce tomate, appertisés",
@@ -14689,6 +15189,25 @@
       "свежий",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "25194",
+    "en": "Meat balls, beef and lamb (kefta type), prepacked, raw",
+    "fr": "Boulettes au boeuf et à l'agneau (type kefta), préemballées, crues",
+    "ru": "Мясные шарики с говядиной и ягнятиной типа кефты, фасованные, сырые",
+    "aliases": [
+      "boulettes au boeuf et a l'agneau (type kefta), preemballees, crues",
+      "сырой"
+    ]
+  },
+  {
+    "code": "25195",
+    "en": "Shepherd's pie with duck, prepacked, to cook",
+    "fr": "Parmentier de canard, préemballé, à cuire",
+    "ru": "Картофельная запеканка пармантье с уткой, фасованная, для приготовления",
+    "aliases": [
+      "parmentier de canard, preemballe, a cuire"
     ]
   },
   {
@@ -14719,6 +15238,24 @@
     ]
   },
   {
+    "code": "25200",
+    "en": "Devilled pork shoulder in mustard sauce, prepacked",
+    "fr": "Palette à la diable, préemballée",
+    "ru": "Свиная лопатка по-дьявольски, фасованная",
+    "aliases": [
+      "palette a la diable, preemballee"
+    ]
+  },
+  {
+    "code": "25201",
+    "en": "Beef tongue with Madeira wine sauce, prepacked",
+    "fr": "Langue de boeuf sauce madère, préemballée",
+    "ru": "Говяжий язык в соусе с мадерой, фасованный",
+    "aliases": [
+      "langue de boeuf sauce madere, preemballee"
+    ]
+  },
+  {
     "code": "25203",
     "en": "Fresh pasta, stuffed with vegetables (e.g. ravioli), prepacked, raw",
     "fr": "Pâtes fraîches farcies (ex : raviolis, tortellinis), aux légumes, préemballées, crues",
@@ -14730,12 +15267,66 @@
     ]
   },
   {
+    "code": "25204",
+    "en": "Chicken tagine, prepacked",
+    "fr": "Tajine de poulet, préemballé",
+    "ru": "Тажин с курицей, фасованный",
+    "aliases": [
+      "tajine de poulet, preemballe"
+    ]
+  },
+  {
+    "code": "25205",
+    "en": "Chop suey (pork or chicken, vegetables), prepacked",
+    "fr": "Chop suey (porc ou poulet, légumes), préemballé",
+    "ru": "Чоп-суи (свинина или курица с овощами), фасованное",
+    "aliases": [
+      "chop suey (porc ou poulet, legumes), preemballe"
+    ]
+  },
+  {
+    "code": "25207",
+    "en": "Pork with caramel sauce, prepacked",
+    "fr": "Porc au caramel, préemballé",
+    "ru": "Свинина в карамели, фасованная",
+    "aliases": [
+      "porc au caramel, preemballe"
+    ]
+  },
+  {
     "code": "25208",
     "en": "Vegetable rosti, pre-fried, frozen, cooked",
     "fr": "Palet ou galette de légumes, préfrit, surgelé, cuit",
     "ru": "Овощной биток или котлета, предварительно обжаренные и замороженные, в готовом виде",
     "aliases": [
       "palet ou galette de legumes, prefrit, surgele, cuit"
+    ]
+  },
+  {
+    "code": "25210",
+    "en": "Stuffed salmon, prepacked",
+    "fr": "Saumon farci, préemballé",
+    "ru": "Фаршированный лосось, фасованный",
+    "aliases": [
+      "saumon farci, preemballe"
+    ]
+  },
+  {
+    "code": "25211",
+    "en": "Meat balls, beef, with tomato sauce, prepacked",
+    "fr": "Boulettes au boeuf, à la sauce tomate, préemballées",
+    "ru": "Мясные шарики с говядиной в томатном соусе, фасованные",
+    "aliases": [
+      "boulettes au boeuf, a la sauce tomate, preemballees"
+    ]
+  },
+  {
+    "code": "25213",
+    "en": "Veal paupiette, prepacked,  roasted/baked",
+    "fr": "Paupiette de veau, préemballée, rôtie/cuite au four",
+    "ru": "Рулетик из телятины с начинкой, фасованный, запечённый в духовке",
+    "aliases": [
+      "paupiette de veau, preemballee, rotie/cuite au four"
     ]
   },
   {
@@ -14775,6 +15366,28 @@
     "ru": "Шукрут с кусочками грудинки, без гарнира, без заливки, приготовленный",
     "aliases": [
       "choucroute cuisinee aux lardons, sans garniture, egouttee, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25221",
+    "en": "Meat balls, beef and lamb (kefta type), prepacked cooked",
+    "fr": "Boulettes au boeuf et à l'agneau (type kefta), préemballées, cuites",
+    "ru": "Мясные шарики с говядиной и ягнятиной типа кефты, фасованные, приготовленные",
+    "aliases": [
+      "boulettes au boeuf et a l'agneau (type kefta), preemballees, cuites",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25222",
+    "en": "Meat balls, pork and beef (Swedish-style), prepacked, cooked",
+    "fr": "Boulettes au porc et au boeuf (à la suédoise), préemballées, cuites",
+    "ru": "Мясные шарики со свининой и говядиной по-шведски, фасованные, приготовленные",
+    "aliases": [
+      "boulettes au porc et au boeuf (a la suedoise), preemballees, cuites",
+      "приготовленный",
       "варёный"
     ]
   },
@@ -14884,6 +15497,15 @@
     "ru": "Гратен овощной, домашний",
     "aliases": [
       "gratin de legumes, fait maison"
+    ]
+  },
+  {
+    "code": "25242",
+    "en": "Paëlla, home-made",
+    "fr": "Paëlla (poulet fruit de mer, chorizo, colin), fait maison",
+    "ru": "Паэлья с курицей, морепродуктами, чоризо и белой рыбой, домашняя",
+    "aliases": [
+      "paella (poulet fruit de mer, chorizo, colin), fait maison"
     ]
   },
   {
@@ -15079,6 +15701,15 @@
     ]
   },
   {
+    "code": "25456",
+    "en": "Sushi or maki, with seafood products",
+    "fr": "Sushi ou maki aux produits de la mer",
+    "ru": "Суши или маки с морепродуктами",
+    "aliases": [
+      "sushi ou maki aux produits de la mer"
+    ]
+  },
+  {
     "code": "25457",
     "en": "Pizza, Bolognese-style with meat, prepacked",
     "fr": "Pizza à la viande, type bolognaise, préemballée",
@@ -15232,6 +15863,33 @@
     ]
   },
   {
+    "code": "25504",
+    "en": "Poultry on skewer, raw",
+    "fr": "Brochette de volaille, crue",
+    "ru": "Шашлычок из птицы, сырой",
+    "aliases": [
+      "brochette de volaille, crue"
+    ]
+  },
+  {
+    "code": "25505",
+    "en": "Beef on skewer, raw",
+    "fr": "Brochette de boeuf, crue",
+    "ru": "Шашлычок из говядины, сырой",
+    "aliases": [
+      "brochette de boeuf, crue"
+    ]
+  },
+  {
+    "code": "25506",
+    "en": "Mixed meat on skewer",
+    "fr": "Brochette mixte de viande",
+    "ru": "Шашлычок из разных видов мяса",
+    "aliases": [
+      "brochette mixte de viande"
+    ]
+  },
+  {
     "code": "25509",
     "en": "Savoy-style fondue cheese preparation (cheese, white wine …), prepacked",
     "fr": "Préparation à base de fromage(s) pour fondue savoyarde, préemballée",
@@ -15249,6 +15907,24 @@
       "gnocchi a la pomme de terre, cuit",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "25511",
+    "en": "Stuffed vegetables (excluding tomato)",
+    "fr": "Légumes farcis (sauf tomate)",
+    "ru": "Фаршированные овощи, кроме помидоров",
+    "aliases": [
+      "legumes farcis (sauf tomate)"
+    ]
+  },
+  {
+    "code": "25512",
+    "en": "Poultry nuggets, breaded croquette, prepacked",
+    "fr": "Nuggets ou croquette panée de volaille, préemballé",
+    "ru": "Наггетсы или крокеты из птицы в панировке, фасованные",
+    "aliases": [
+      "nuggets ou croquette panee de volaille, preemballe"
     ]
   },
   {
@@ -15414,6 +16090,42 @@
     ]
   },
   {
+    "code": "25538",
+    "en": "Beef carpaccio, with marinade (oil, herbs, cheese), home-made",
+    "fr": "Carpaccio de boeuf, avec marinade (huile, herbes, fromage), fait maison",
+    "ru": "Карпаччо из говядины с маринадом (растительное масло, травы, сыр), домашнее",
+    "aliases": [
+      "carpaccio de boeuf, avec marinade (huile, herbes, fromage), fait maison"
+    ]
+  },
+  {
+    "code": "25539",
+    "en": "Fish on skewer",
+    "fr": "Brochette de poisson",
+    "ru": "Шашлычок из рыбы",
+    "aliases": [
+      "brochette de poisson"
+    ]
+  },
+  {
+    "code": "25540",
+    "en": "Shrimps on skewer",
+    "fr": "Brochette de crevettes",
+    "ru": "Шашлычок из креветок",
+    "aliases": [
+      "brochette de crevettes"
+    ]
+  },
+  {
+    "code": "25541",
+    "en": "Lamb on skewer",
+    "fr": "Brochette d'agneau",
+    "ru": "Шашлычок из ягнятины",
+    "aliases": [
+      "brochette d'agneau"
+    ]
+  },
+  {
     "code": "25542",
     "en": "Toasted ham and cheese sandwich, topped with a fried egg, homemade",
     "fr": "Croque-madame, fait maison",
@@ -15549,6 +16261,24 @@
     ]
   },
   {
+    "code": "25565",
+    "en": "Yakitori (grilled meat on skewers, Japanese-style, with sauce)",
+    "fr": "Yakitori (brochettes japonaises grillées en sauce)",
+    "ru": "Якитори (японские шашлычки, жаренные на гриле с соусом)",
+    "aliases": [
+      "yakitori (brochettes japonaises grillees en sauce)"
+    ]
+  },
+  {
+    "code": "25566",
+    "en": "Pork on skewer, raw",
+    "fr": "Brochette de porc, crue",
+    "ru": "Шашлычок из свинины, сырой",
+    "aliases": [
+      "brochette de porc, crue"
+    ]
+  },
+  {
     "code": "25568",
     "en": "Pastilla filled with chicken (pie), prepacked",
     "fr": "Pastilla au poulet, préemballée",
@@ -15627,6 +16357,37 @@
     "ru": "Блин или бретонская галета с соусом бешамель и грибами, в заводской упаковке, в готовом виде",
     "aliases": [
       "crepe ou galette bechamel et champignon, preemballee, cuite"
+    ]
+  },
+  {
+    "code": "25585",
+    "en": "Beef on skewer, cooked",
+    "fr": "Brochette de boeuf, cuite",
+    "ru": "Шашлычок из говядины, приготовленный",
+    "aliases": [
+      "brochette de boeuf, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25586",
+    "en": "Poultry on skewer, cooked",
+    "fr": "Brochette de volaille, cuite",
+    "ru": "Шашлычок из птицы, приготовленный",
+    "aliases": [
+      "brochette de volaille, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "25587",
+    "en": "Shepherd's pie with duck, prepacked, cooked",
+    "fr": "Parmentier de canard, préemballé, cuit",
+    "ru": "Картофельная запеканка пармантье с уткой, фасованная, приготовленная",
+    "aliases": [
+      "parmentier de canard, preemballe, cuit",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -17674,6 +18435,17 @@
     ]
   },
   {
+    "code": "26140",
+    "en": "Fish, cooked (average)",
+    "fr": "Poisson cuit (aliment moyen)",
+    "ru": "Рыба, приготовленная (усреднённый продукт)",
+    "aliases": [
+      "poisson cuit (aliment moyen)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "26141",
     "en": "Cod liver, raw",
     "fr": "Foie de morue, cru",
@@ -18152,6 +18924,17 @@
     "ru": "Морской язык, на гриле или сковороде",
     "aliases": [
       "sole, grillee/poelee"
+    ]
+  },
+  {
+    "code": "26249",
+    "en": "White fish, cooked (average)",
+    "fr": "Poisson blanc, cuit (aliment moyen)",
+    "ru": "Белая рыба, приготовленная (усреднённый продукт)",
+    "aliases": [
+      "poisson blanc, cuit (aliment moyen)",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -20627,6 +21410,15 @@
     ]
   },
   {
+    "code": "36027",
+    "en": "Chicken nuggets, breaded croquette, prepacked",
+    "fr": "Nuggets ou croquette panée de poulet, préemballé",
+    "ru": "Наггетсы или крокеты из курицы в панировке, фасованные",
+    "aliases": [
+      "nuggets ou croquette panee de poulet, preemballe"
+    ]
+  },
+  {
     "code": "36029",
     "en": "Chicken, breast, meat and skin, raw",
     "fr": "Poulet, poitrine, viande et peau crues",
@@ -20674,6 +21466,25 @@
     "ru": "Цыплёнок, крыло, мясо с кожей, запечённое в духовке",
     "aliases": [
       "poulet, aile, viande et peau roties/cuites au four"
+    ]
+  },
+  {
+    "code": "36035",
+    "en": "Chicken, marinated wings, prepacked, roasted/baked",
+    "fr": "Poulet, manchons marinés, préemballés, rôtis/cuits au four",
+    "ru": "Куриные плечевые части крыльев, маринованные, фасованные, запечённые в духовке",
+    "aliases": [
+      "poulet, manchons marines, preemballes, rotis/cuits au four"
+    ]
+  },
+  {
+    "code": "36036",
+    "en": "Milanese-style chicken escalope or breaded chicken escalope",
+    "fr": "Escalope panée, viennoise ou milanaise, poulet, cuite",
+    "ru": "Куриный эскалоп в панировке, по-венски или по-милански, приготовленный",
+    "aliases": [
+      "escalope panee, viennoise ou milanaise, poulet, cuite",
+      "варёный"
     ]
   },
   {
@@ -20946,6 +21757,16 @@
     "aliases": [
       "dinde, haut de cuisse cru",
       "сырой"
+    ]
+  },
+  {
+    "code": "36318",
+    "en": "Milanese-style turkey escalope or breaded turkey escalope",
+    "fr": "Escalope panée, viennoise ou milanaise, dinde, cuite",
+    "ru": "Эскалоп из индейки в панировке, по-венски или по-милански, приготовленный",
+    "aliases": [
+      "escalope panee, viennoise ou milanaise, dinde, cuite",
+      "варёный"
     ]
   },
   {
