@@ -60,7 +60,7 @@ function setLineColumns(metrics,sets,last,id){
  if(last)cols.push(last);return cols.join(' ');
 }
 // Аудит единообразия 18.11.2026: у гравитрона вес — это помощь, у гантелей — вес на руку, у подтягиваний с весом — доп. вес.
-function setLineUnit(key,id){const d=exercise(id),p=d?.profile||'',basis=d?.loadBasis||'';if(key==='weight'){if(/assisted/.test(p))return 'помощь';if(/added_load/.test(p))return 'доп. кг';if(basis==='per_hand')return 'кг/рука';}return SET_LINE_UNITS[key];}
+function setLineUnit(key,id){const d=exercise(id),p=d?.profile||'',basis=d?.loadBasis||'';if(key==='weight'){if(/assisted/.test(p))return 'помощь';if(/added_load/.test(p))return 'доп. кг';if(basis==='per_hand')return 'кг/рука';if((typeof isStepLoad==='function'&&isStepLoad(d)))return 'ступ.';}return SET_LINE_UNITS[key];}
 function setLineHead(metrics,cols,last,id){return `<div class="set-head" style="--set-cols:${cols}" aria-hidden="true"><span></span>${metrics.map((key,j)=>(j?'<span class="set-hx">×</span>':'')+`<span class="set-h">${setLineUnit(key,id)}</span>`).join('')}${last?'<span></span>':''}</div>`;}
 function setCheckDot(progress){return `<span class="set-dot" aria-hidden="true"><svg class="set-ring" viewBox="0 0 24 24"><circle class="set-ring-track" cx="12" cy="12" r="11"/><circle class="set-ring-fill" cx="12" cy="12" r="11" stroke-dasharray="${SET_RING_C.toFixed(2)}" style="stroke-dashoffset:${(SET_RING_C*(1-progress)).toFixed(2)}"/></svg><svg class="set-tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>`;}
 // Идёт перерыв после этого подхода — доля прошедшего (0…1), иначе null.
@@ -71,7 +71,7 @@ function activeSetLines(e,ei){
  const metrics=setLineMetrics(exerciseMetrics(e)),cols=setLineColumns(metrics,e.sets,'46px',e.id);
  const rows=e.sets.map((s,si)=>{
   const name=setLabelText(e.sets,si),rest=s.done?setLineRest(ei,si):null,mark=s.done?(rest!=null?'resting':'complete'):'';
-  const fields=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?setTimeInput(e,ei,si,s):setMetricInput(e,ei,si,key,s[key]||'',{weight:'кг',reps:'повт.',distance:'м'}[key],{weight:999,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
+  const fields=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?setTimeInput(e,ei,si,s):setMetricInput(e,ei,si,key,s[key]||'',{weight:(typeof weightUnit==='function'?weightUnit(e):'кг'),reps:'повт.',distance:'м'}[key],{weight:999,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
   return swipeSetRow('set',ei,si,`<div class="set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-set-label="${ei},${si}"`,name,`Название строки ${si+1}, ${e.name}`)}${fields}${`<button type="button" class="set-check ${mark}" data-action="set-done" data-ei="${ei}" data-si="${si}" aria-label="${s.done?'Снять отметку':'Отметить'}: ${esc(name)}, ${esc(e.name)}" aria-pressed="${!!s.done}">${setCheckDot(rest||0)}</button>`}</div>`);
  }).join('');
  return setLineHead(metrics,cols,true,e.id)+`<div class="set-rows">${rows}</div>`;
@@ -111,9 +111,9 @@ const addPlanSetBeforeLabel=addPlanSet;
 addPlanSet=function(draft){const added=addPlanSetBeforeLabel(draft);if(added)delete draft.sets.at(-1)?.label;return added;};
 
 /* ---------- «Редактировать тренировку» и «Настроить» ---------- */
-function setPlanLineField(s,i,key){
- const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:999}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}" data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${metricName(key)}, строка ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
- return `<label class="plan-set-field set-metric">${sportMetricInput(attributes,SET_LINE_UNITS[key])}</label>`;
+function setPlanLineField(s,i,key,id){
+ const attributes=`${key==='seconds'?'type="text" inputmode="text"':'type="number" min="0" max="'+({distance:100000,reps:10000,weight:999}[key])+'" step="'+(key==='weight'?'.5':'1')+'" inputmode="decimal"'} data-plan-value="${key}"${key==='weight'&&id&&typeof isStepLoad==='function'&&isStepLoad(id)?' data-step-zero':''} data-plan-index="${i}" value="${key==='seconds'?sportDurationValue(s[key]||0):s[key]||''}" aria-label="${metricName(key)}, строка ${i+1}" placeholder="${key==='seconds'?'0:00':'—'}" ${s.done?'readonly':''}`;
+ return `<label class="plan-set-field set-metric">${sportMetricInput(attributes,key==='weight'&&id?(typeof weightUnit==='function'?weightUnit(id):'кг'):SET_LINE_UNITS[key])}</label>`;
 }
 
 /* Перерыв упражнения по умолчанию: новый подход в тренировке берёт самый частый перерыв упражнения. */
@@ -245,7 +245,7 @@ setPlanRows=function(draft){
  const metrics=setLineMetrics(draft.metrics),done=draft.sets.some(s=>s.done),cols=setLineColumns(metrics,draft.sets,done?'34px':'',draft.id);
  const rows=draft.sets.map((s,i)=>{
   const name=setLabelText(draft.sets,i);
-  const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key)).join('')}${done?(s.done?`<span class="plan-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span></span>'):''}</div>`;
+  const line=`<div class="plan-set-row set-line" style="--set-cols:${cols}">${setLabelInput(`data-plan-label="${i}"`,name,`Название строки ${i+1}`)}${metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+setPlanLineField(s,i,key,draft.id)).join('')}${done?(s.done?`<span class="plan-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span></span>'):''}</div>`;
   const row=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',name,`data-action="plan-remove-set" data-plan-index="${i}"`,line):line;
   return row+(setRestSeconds(s)!=null?setRestRowLine(s,i,metrics,cols,done,false,draft.sets):i<draft.sets.length-1?setPlanDivider():'');
  }).join('');
@@ -292,16 +292,18 @@ addPlanRest=function(draft){const s=draft.sets.at(-1);if(!s||s.done||setRestSeco
    раза. Значений никогда не было — тусклые нули по ширине колонки («0000» м, «000» кг, «00» повт., «00:00»), без «—».
    Работает в тренировке, в таймере и в «Настроить». */
 const SET_ZERO={distance:'0000',weight:'000',reps:'00',seconds:'00:00'};
+// Ступени уличного тренажёра — двузначные: пустое поле «00», а не «000» (Астамур 09.12.2026).
+function setZero(key,id){return key==='weight'&&id&&typeof isStepLoad==='function'&&isStepLoad(id)?'00':SET_ZERO[key];}
 function setValueRef(i,sets){
- if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key};}
+ if(i.dataset.set){const [ei,si,key]=i.dataset.set.split(',');return {s:state.active?.exercises[ei]?.sets[si],key,id:state.active?.exercises[ei]?.id};}
  if(i.dataset.setTime){const [ei,si]=i.dataset.setTime.split(',');return {s:state.active?.exercises[ei]?.sets[si],key:'seconds'};}
- if(i.dataset.planValue)return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue};
+ if(i.dataset.planValue){const plan=i.closest('[data-set-plan]');return {s:sets?.[Number(i.dataset.planIndex)],key:i.dataset.planValue,id:plan&&typeof setPlanDrafts!=='undefined'?setPlanDrafts.get(plan.dataset.setPlan)?.id:null};}
  return null;
 }
 function setValuesLook(root,sets){
  root.querySelectorAll('input[data-set],input[data-set-time],input[data-plan-value]').forEach(i=>{
   const r=setValueRef(i,sets);if(!r)return;
-  if(SET_ZERO[r.key])i.setAttribute('placeholder',SET_ZERO[r.key]);
+  if(SET_ZERO[r.key])i.setAttribute('placeholder',i.hasAttribute('data-step-zero')?'00':setZero(r.key,r.id));
   if(r.key==='seconds'&&!i.readOnly&&!i.hasAttribute('readonly')&&/^0?0:00$/.test(String(i.getAttribute('value')||'').trim()))i.setAttribute('value','');
   const prev=!!r.s&&!r.s.done&&(r.s.prevKeys||[]).includes(r.key);
   i.classList.toggle('set-prev',prev);

@@ -4,7 +4,7 @@
 function between(s,a,b){const i=s.indexOf(a),j=s.indexOf(b,i+a.length);if(i<0||j<=i)throw Error('Не найден участок исходника: '+a);return s.slice(i,j)}
 function runSuite(haiku,bot,test,assert){
  const code=between(haiku,'function esc(s)','function meta(j)')+'\n'+between(haiku,'function plain(h)','function sourcesHTML(list)')+'\n'+between(bot,'  function undo(S,c)','  function whenText(en)');
- const init=new Function('DB','FOODS','ADDED','NOTE','save','renderDay','MealBot','day','writeGuard',code+'\nreturn {change,write,remove,undo}');
+ const init=new Function('DB','FOODS','ADDED','NOTE','save','renderDay','MealBot','day','writeGuard','var saveB=save; // масло за продуктом (Meal 34.78) здесь не нужно\n'+code+'\nreturn {change,write,remove,undo}');
  const today='2026-12-06',past='2026-12-05',now=today+'T16:00:00';
  function setup(mode){
   const old={id:'old',fid:'rice',q:150,u:'г',g:150,t:'12:10',sec:'lunch',note:'вымышленное примечание'},other={id:'other',fid:'apple',q:80};

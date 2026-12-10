@@ -45,17 +45,122 @@ var ALIAS={
  fa20_4:['г',[['prop:usda:1271']]],fa20_4n6:['г',[['prop:usda:1408']]],fa21_5:['г',[['prop:usda:1410']]],fa22_4:['г',[['prop:usda:1411']]],
  fat1m:['г',[['prop:usda:1329']]],fat1p:['г',[['prop:usda:1331']]],fa16_1t:['г',[['prop:usda:1303']]],fa18_1t:['г',[['prop:usda:1304']]],
  fa18_1t11:['г',[['prop:usda:1412']]],fa22_1t:['г',[['prop:usda:1305']]],fa18_2t:['г',[['prop:usda:1306']]],fa18_2tt:['г',[['prop:usda:1310']]],
- cys_:['г',[['prop:usda:1216'],['prop:mext:cystine']]]
-},ALIAS_OF={};
-Object.keys(ALIAS).forEach(function(k){ALIAS[k][1].forEach(function(x){ALIAS_OF[x[0]]=k})});
-function aliasOf(customKey){return ALIAS_OF[customKey]||null}
+ cys_:['г',[['prop:usda:1232'],['prop:usda:1216'],['prop:mext:cystine']]],
+ /* Foundation Foods */
+ density_rel:['отн.',[['prop:usda:1024']]],
+ citric:['мг',[['prop:usda:1032']]],
+ malic:['мг',[['prop:usda:1039']]],
+ oxalic:['мг',[['prop:usda:1041']]],
+ pyruvic:['мг',[['prop:usda:1043']]],
+ quinic:['мг',[['prop:usda:1044']]],
+ carb_sum:['г',[['prop:usda:1050']]],
+ sta_resistant:['г',[['prop:usda:1071']]],
+ raffinose:['г',[['prop:usda:1076']]],
+ stachyose:['г',[['prop:usda:1077']]],
+ fbs:['г',[['prop:usda:1082']]],
+ fbi:['г',[['prop:usda:1084']]],
+ fat_nlea:['г',[['prop:usda:1085']]],
+ sulfur:['мг',[['prop:usda:1094']]],
+ cobalt:['мкг',[['prop:usda:1097']]],
+ i:['мкг',[['prop:usda:1100']]],
+ mo:['мкг',[['prop:usda:1102']]],
+ vD25OH:['мкг',[['prop:usda:1113']]],
+ phytoene:['мкг',[['prop:usda:1116']]],
+ phytofluene:['мкг',[['prop:usda:1117']]],
+ gcar:['мкг',[['prop:usda:1118']]],
+ zeaxanthin:['мкг',[['prop:usda:1119']]],
+ lutein:['мкг',[['prop:usda:1121']]],
+ boron:['мкг',[['prop:usda:1137']]],
+ nickel:['мкг',[['prop:usda:1146']]],
+ bcar_cis:['мкг',[['prop:usda:1159']]],
+ lyc_cis:['мкг',[['prop:usda:1160']]],
+ lutz_cis:['мкг',[['prop:usda:1161']]],
+ b7:['мкг',[['prop:usda:1176']]],
+ folate_5m:['мкг',[['prop:usda:1188']]],
+ folate_10f:['мкг',[['prop:usda:1191']]],
+ folate_5f:['мкг',[['prop:usda:1192']]],
+ cho_free:['мг',[['prop:usda:1194']]],
+ cho_phospho:['мг',[['prop:usda:1195']]],
+ cho_phosphatidyl:['мг',[['prop:usda:1196']]],
+ cho_glycero:['мг',[['prop:usda:1197']]],
+ cho_sphingo:['мг',[['prop:usda:1199']]],
+ cystine:['г',[['prop:usda:1216',null,'foundation']]],
+ fa14_1t:['г',[['prop:usda:1281']]],
+ ergosterol:['мг',[['prop:usda:1284']]],
+ brassicasterol:['мг',[['prop:usda:1287']]],
+ campestanol:['мг',[['prop:usda:1289']]],
+ bsitostanol:['мг',[['prop:usda:1294']]],
+ avenasterol:['мг',[['prop:usda:1296']]],
+ phst_other:['мг',[['prop:usda:1298']]],
+ fat1d:['г',[['prop:usda:1330']]],
+ fa22_2:['г',[['prop:usda:1334']]],
+ fa11_0:['г',[['prop:usda:1335']]],
+ daidzein:['мг',[['prop:usda:1340']]],
+ genistein:['мг',[['prop:usda:1341']]],
+ fa20_4n3:['г',[['prop:usda:1407']]],
+ fa18_1c11:['г',[['prop:usda:1413']]],
+ fa20_3n9:['г',[['prop:usda:1414']]],
+ fa5_0:['г',[['prop:usda:2003']]],
+ fa7_0:['г',[['prop:usda:2004']]],
+ fa9_0:['г',[['prop:usda:2005']]],
+ fa21_0:['г',[['prop:usda:2006']]],
+ fa23_0:['г',[['prop:usda:2007']]],
+ fa12_1:['г',[['prop:usda:2008']]],
+ fa14_1c:['г',[['prop:usda:2009']]],
+ fa17_1c:['г',[['prop:usda:2010']]],
+ fa20_1c:['г',[['prop:usda:2012']]],
+ fa20_1t:['г',[['prop:usda:2013']]],
+ fa22_1n9:['г',[['prop:usda:2014']]],
+ fa22_1n11:['г',[['prop:usda:2015']]],
+ fa18_2c:['г',[['prop:usda:2016']]],
+ fa18_2t2017:['г',[['prop:usda:2017']]],
+ fa18_3c:['г',[['prop:usda:2018']]],
+ fa18_3t:['г',[['prop:usda:2019']]],
+ fa20_3c:['г',[['prop:usda:2020']]],
+ fa22_3:['г',[['prop:usda:2021']]],
+ fa20_4c:['г',[['prop:usda:2022']]],
+ fa20_5c:['г',[['prop:usda:2023']]],
+ fa22_5c:['г',[['prop:usda:2024']]],
+ fa22_6c:['г',[['prop:usda:2025']]],
+ fa20_2c:['г',[['prop:usda:2026']]],
+ bcar_trans:['мкг',[['prop:usda:2028']]],
+ lyc_trans:['мкг',[['prop:usda:2029']]],
+ acry:['мкг',[['prop:usda:2032']]],
+ fib_aoac2011:['г',[['prop:usda:2033']]],
+ fib_hmw:['г',[['prop:usda:2038']]],
+ daidzin:['мг',[['prop:usda:2049']]],
+ genistin:['мг',[['prop:usda:2050']]],
+ glycitin:['мг',[['prop:usda:2051']]],
+ stigmastenol:['мг',[['prop:usda:2052']]],
+ stigmastadiene:['мг',[['prop:usda:2053']]],
+ ergothioneine:['мг',[['prop:usda:2057']]],
+ betaglucan:['г',[['prop:usda:2058']]],
+ vD4:['мкг',[['prop:usda:2059']]],
+ ergosta7enol:['мг',[['prop:usda:2060']]],
+ ergosta722dienol:['мг',[['prop:usda:2061']]],
+ ergosta57dienol:['мг',[['prop:usda:2062']]],
+ verbascose:['г',[['prop:usda:2063']]],
+ fib_lmw:['г',[['prop:usda:2065']]],
+ vA_unqualified:['мг',[['prop:usda:2066']]],
+ vE_unqualified:['мг',[['prop:usda:2068']]],
+ glutathione:['мг',[['prop:usda:2069']]]
+},ALIAS_OF={},DATASET_ALIAS_OF={};
+/* Для Foundation у цистина своя строка. Прежние карточки USDA и MEXT продолжают читать свою строку. */
+Object.keys(ALIAS).forEach(function(k){
+ ALIAS[k][1].forEach(function(x){
+  if(x[2])DATASET_ALIAS_OF[x[2]+':'+x[0]]=k;
+  else ALIAS_OF[x[0]]=k;
+ });
+});
+function aliasOf(customKey,food){return food&&DATASET_ALIAS_OF[food.catalogDataset+':'+customKey]||ALIAS_OF[customKey]||null}
 /* Те же показатели в других единицах и служебные суммы каталогов (кДж, зола, углеводы «по разности», МЕ): в журнал не выносятся, остаются в карточке продукта */
-var TECH={};["prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
+var TECH={};["prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:usda:1002","prop:usda:2047","prop:usda:2048","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
 function technical(customKey){return !!TECH[customKey]}
-function aliasField(c,key){
+function aliasField(c,key,food){
  var a=ALIAS[key];if(!a)return null;
  for(var i=0;i<a[1].length;i++){
-   var src=a[1][i],f=c.fields.find(function(x){return x.kind==='custom'&&x.key===src[0]});if(!f||f.status==='missing')continue;
+   var src=a[1][i];if(aliasOf(src[0],food)!==key)continue;
+   var f=c.fields.find(function(x){return x.kind==='custom'&&x.key===src[0]});if(!f||f.status==='missing')continue;
    var factor=unitFactor(f.unit,a[0]);if(factor==null)factor=src[1]==null?null:src[1];if(factor==null)continue;
    var out=clone(f);out.aliasOf=f.key;out.unit=a[0];out.canonicalUnit=a[0];if(out.status==='value')out.value=Number((out.value*factor).toPrecision(12));return out;
  }
@@ -65,7 +170,7 @@ function fieldFor(food,key){
  var c=food&&food.composition;if(!c||c.version!==1)return null;
  var own=c.fields.find(function(f){return f.kind==='standard'&&f.key===key})||c.fields.find(function(f){return f.kind==='custom'&&f.mapsTo===key})||null;
  if(own&&own.status!=='missing')return own;
- return aliasField(c,key)||own;
+ return aliasField(c,key,food)||own;
 }
 function value(food,key,readBls){
  if(!food)return null;
@@ -184,7 +289,7 @@ function exchange(db,foods,fields,readBls){
      fields.forEach(function(def){var a=standard[def.key],v=value(food,def.key,readBls),f=fieldFor(food,def.key);if(v!=null&&mass!=null){a.value=(a.value||0)+v*mass/100;a.known++}else if(f&&f.status==='not_detected')a.notDetected++;else a.missing++});
      if(food&&food.composition)food.composition.fields.filter(function(f){return f.kind==='custom'}).forEach(function(f){
        // Same property may use different display units; exchange uses its definition unit.
-       var key=f.key+'|'+f.unit,a=custom[key]||(custom[key]={id:f.key,name:f.name,unit:f.unit,category:f.category,mapsTo:f.mapsTo||null,aliasOf:aliasOf(f.key),value:null,known:0,missing:items.length,notDetected:0});
+       var key=f.key+'|'+f.unit,a=custom[key]||(custom[key]={id:f.key,name:f.name,unit:f.unit,category:f.category,mapsTo:f.mapsTo||null,aliasOf:aliasOf(f.key,food),value:null,known:0,missing:items.length,notDetected:0});
        if(f.status==='value'&&mass!=null){a.value=(a.value||0)+f.value*mass/food.composition.basisGrams;a.known++;a.missing--}else if(f.status==='not_detected'){a.notDetected++;a.missing--}
      });
    });days[date]={standard:standard,custom:Object.values(custom)};

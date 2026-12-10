@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meal">
-<title>Happy Meal · Update 34.78</title>
+<title>Happy Meal · Update 34.81</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-meal-20261125-banana-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-meal-20261125-banana-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-meal-20261125-banana-glass-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="./app-icons/happy-meal-20261125-banana-glass-167.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.78">
-<link rel="manifest" href="./manifest.webmanifest?v=34.78">
+<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.81">
+<link rel="manifest" href="./manifest.webmanifest?v=34.81">
 <style id="happy-colors-inline">/* HAPPY_COLORS_START */
 /* Happy — общие цвета и размеры трёх приложений (✱ design tokens).
    ФАЙЛ СОБРАН ИЗ design-system/tokens.json командой node scripts/build-tokens.mjs. Руками не править: править tokens.json.
@@ -375,7 +375,7 @@
   --happy-type-save-arc-line:1;
 }
 /* HAPPY_COLORS_END */</style>
-<link rel="stylesheet" href="./shared/happy-colors.css?v=34.78">
+<link rel="stylesheet" href="./shared/happy-colors.css?v=34.81">
 <style>
 :root{
   --base:var(--happy-base);
@@ -1439,6 +1439,35 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .mlSectionTime,input.mlSectionTime{flex:none;justify-content:center;min-width:0;height:auto;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.22);color:var(--happy-ink);font-size:14px;font-weight:600;letter-spacing:0;line-height:normal;font-variant-numeric:tabular-nums;cursor:pointer}
 .mlSectionTime svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .mlSectionTime:disabled{opacity:.55}
+.mlSecSub{display:flex;align-items:center;gap:8px;margin:-16px 0 12px 2px}
+.mlSecSub>.mlTot{flex:1;min-width:0;margin:0}
+.mlSecTools{display:flex;align-items:center;gap:8px;flex:none;margin-left:auto}
+.mlSecText{flex:none;min-height:44px;padding:0 4px;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mlSecText:disabled{opacity:.55;cursor:default}
+[data-screen="sec"]>.mlSecSub{position:relative;z-index:5}
+.mlSecTools [hidden]{display:none!important}
+.mlSelAll{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-size:14px}
+.mlSelAll button{min-height:44px;padding:0 4px;border:0;background:none;color:var(--happy-ink);font:inherit;font-weight:600;cursor:pointer}
+.mlSelAll .mlSelMove{padding:0 18px;border-radius:999px;background:rgba(255,255,255,.22)}
+.mlSelAll .mlSelMove:disabled{opacity:.55;cursor:default}
+.mlSelDel{display:block;width:100%;min-height:44px;margin:4px 0 12px;border:0;border-radius:999px;background:none;color:var(--happy-danger-soft);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.mlSelDel:disabled{opacity:.45;cursor:default}
+.mlPickMark{flex:none;width:42px;align-self:center;margin-left:12px;display:grid;place-items:center}
+.mlPickMark i{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:grid;place-items:center;box-sizing:border-box}
+.mlPickMark svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;visibility:hidden}
+.mlPicking .mlItem{cursor:pointer}
+.mlPicking .mlItem[aria-checked=true]{background:rgba(255,255,255,.3);border-color:rgba(255,255,255,.7)}
+.mlPicking .mlItem[aria-checked=true] .mlPickMark i{background:#fff;border-color:#fff;color:#8a2a63}
+.mlPicking .mlItem[aria-checked=true] .mlPickMark svg{visibility:visible}
+.mc-correction .mc-move-time{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mc-move-tip:empty{display:none}
+.mc-move-wheels{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin-top:4px}
+#happy-screens .mc-move-wheels .hs-wheel-wrap{margin:0}
+#happy-screens .mc-move-wheels .hs-field-title{display:block;text-align:center}
+#happy-screens .mc-move-sheet .hs-btn:disabled{opacity:.45;cursor:default}
+.mc-move-error:empty{display:none}
+.mc-move-tiplink{min-height:44px;padding:0 4px;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.mc-move-time .mlSectionTime{width:96px;box-sizing:border-box;text-align:center;min-height:44px;cursor:text}
 [data-screen="sec"]>.top h1{min-width:0;overflow-wrap:anywhere}
 #mealTimeDialog .askBox{max-width:360px}
 #mealTimeInput{font-size:20px;min-height:54px;font-variant-numeric:tabular-nums}
@@ -1504,38 +1533,38 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 @media(prefers-reduced-motion:reduce){.happy-switch,.happy-switch::after{transition:none}}
 /* HAPPY_SHARED_STYLE_END */
 </style>
-<link rel="stylesheet" href="report.css?v=34.78">
-<link rel="stylesheet" href="user-products.css?v=34.78">
-<script src="name-fixes.js?v=34.78"></script><script src="food-libraries.js?v=34.78"></script><script src="cooking-library.js?v=34.78"></script><script src="recipes-library.js?v=34.78"></script>
-<script src="portions.js?v=34.78"></script>
-<script src="sources.js?v=34.78"></script>
-<script src="./shared/meal-products-model.js?v=34.78"></script>
-<script src="./shared/happy-energy-ring.js?v=34.78"></script>
-<script src="./shared/happy-account.js?v=34.78"></script>
-<script src="./shared/happy-input.js?v=34.78"></script>
-<script src="./shared/happy-period.js?v=34.78"></script>
-<script src="./shared/happy-scroll-lock.js?v=34.78"></script>
-<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.78"><script src="./shared/happy-keyboard.js?v=34.78"></script>
-<script src="./shared/happy-select.js?v=34.78"></script>
-<script src="./shared/happy-store.js?v=34.78"></script>
-<script src="./shared/happy-app-links.js?v=34.78"></script>
-<script src="./shared/happy-sport-summary.js?v=34.78"></script>
-<script src="./shared/happy-food.js?v=34.78"></script>
-<script src="./shared/happy-measurements.js?v=34.78"></script>
-<script src="./shared/happy-screens.js?v=34.78"></script>
-<script src="./shared/happy-welcome.js?v=34.78"></script>
-<script src="./shared/happy-i18n.js?v=34.78"></script>
-<script src="./shared/happy-person.js?v=34.78"></script>
-<script src="./shared/happy-goals.js?v=34.78"></script>
-<script src="meal-docs.js?v=34.78"></script>
-<script src="meal-data.js?v=34.78"></script>
-<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.78">
-<link rel="stylesheet" href="./shared/happy-period.css?v=34.78">
-<link rel="stylesheet" href="./shared/happy-screens.css?v=34.78">
-<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.78">
-<link rel="stylesheet" href="catalog.css?v=34.78">
-<link rel="stylesheet" href="./shared/food-counters.css?v=34.78">
-<link rel="stylesheet" href="release-notes.css?v=34.78">
+<link rel="stylesheet" href="report.css?v=34.81">
+<link rel="stylesheet" href="user-products.css?v=34.81">
+<script src="name-fixes.js?v=34.81"></script><script src="food-libraries.js?v=34.81"></script><script src="cooking-library.js?v=34.81"></script><script src="recipes-library.js?v=34.81"></script>
+<script src="portions.js?v=34.81"></script>
+<script src="sources.js?v=34.81"></script>
+<script src="./shared/meal-products-model.js?v=34.81"></script>
+<script src="./shared/happy-energy-ring.js?v=34.81"></script>
+<script src="./shared/happy-account.js?v=34.81"></script>
+<script src="./shared/happy-input.js?v=34.81"></script>
+<script src="./shared/happy-period.js?v=34.81"></script>
+<script src="./shared/happy-scroll-lock.js?v=34.81"></script>
+<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.81"><script src="./shared/happy-keyboard.js?v=34.81"></script>
+<script src="./shared/happy-select.js?v=34.81"></script>
+<script src="./shared/happy-store.js?v=34.81"></script>
+<script src="./shared/happy-app-links.js?v=34.81"></script>
+<script src="./shared/happy-sport-summary.js?v=34.81"></script>
+<script src="./shared/happy-food.js?v=34.81"></script>
+<script src="./shared/happy-measurements.js?v=34.81"></script>
+<script src="./shared/happy-screens.js?v=34.81"></script>
+<script src="./shared/happy-welcome.js?v=34.81"></script>
+<script src="./shared/happy-i18n.js?v=34.81"></script>
+<script src="./shared/happy-person.js?v=34.81"></script>
+<script src="./shared/happy-goals.js?v=34.81"></script>
+<script src="meal-docs.js?v=34.81"></script>
+<script src="meal-data.js?v=34.81"></script>
+<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.81">
+<link rel="stylesheet" href="./shared/happy-period.css?v=34.81">
+<link rel="stylesheet" href="./shared/happy-screens.css?v=34.81">
+<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.81">
+<link rel="stylesheet" href="catalog.css?v=34.81">
+<link rel="stylesheet" href="./shared/food-counters.css?v=34.81">
+<link rel="stylesheet" href="release-notes.css?v=34.81">
 <style id="meal-settings-structure">/* Update 26: единая структура настроек — скрытый раздел для разработчика и долгое нажатие на версию */[data-happy-appearance-slot]{margin:0 0 18px}
 .happy-section[data-happy-section="developer"][hidden]{display:none}.happy-version.happy-version-pressing{opacity:.6}.happy-measurement-tabs{display:flex;gap:4px;padding:4px;border:1px solid #ffffff60;background:#ffffff16;border-radius:24px;margin:8px 0 20px}.happy-measurement-tabs button{flex:1;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:10px 8px;border-radius:20px;cursor:pointer}.happy-measurement-tabs button[aria-pressed=true]{background:#fffffff0;color:var(--hs-seg-ink,#5c4598);font-weight:600}.happy-journal-content[hidden],.meal-measurements[hidden]{display:none!important}.meal-measurements{padding-bottom:24px}
 /* Meal 34.11 (лаборатория 24.11): без входа — полоска «Войди, чтобы записывать» над микрофоном, как в Day; цвет — микрофона Meal или темы */
@@ -1579,10 +1608,10 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 #happy-appearance-dialog .ha-error{background:var(--ha-glass);color:var(--ha-ink);font-weight:700}
 #happy-appearance-dialog #happy-appearance-help,#happy-appearance-dialog legend{background:var(--ha-glass);padding:8px 10px;border-radius:10px}
 </style>
-<link rel="stylesheet" href="supplements.css?v=34.78">
-<link rel="stylesheet" href="collections.css?v=34.78">
-<link rel="stylesheet" href="meal-periods.css?v=34.78">
-<link rel="stylesheet" href="bot-replacement.css?v=34.78">
+<link rel="stylesheet" href="supplements.css?v=34.81">
+<link rel="stylesheet" href="collections.css?v=34.81">
+<link rel="stylesheet" href="meal-periods.css?v=34.81">
+<link rel="stylesheet" href="bot-replacement.css?v=34.81">
 <style>
 #mlList.draftGroup{padding:0;overflow:hidden}
 .draftSection{position:relative;margin:0;border-radius:0}
@@ -1641,10 +1670,10 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .chatFoods .pendingQuestion .mrSearch{margin:12px 0 0}
 .phraseSearch{margin:12px 2px 0}
 </style>
-<link rel="stylesheet" href="./shared/happy-design.css?v=34.78">
-<link rel="stylesheet" href="design-rules.css?v=34.78"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="./shared/happy-design.css?v=34.81">
+<link rel="stylesheet" href="design-rules.css?v=34.81"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
 <body class="loading">
-<script src="meal-account.js?v=34.78"></script>
+<script src="meal-account.js?v=34.81"></script>
 
 <div class="bg"></div><div class="grain"></div>
 
@@ -1711,7 +1740,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
   <div class="screen mlSheet" data-screen="sec" data-happy-kb-under>
     <div class="grip" data-grip aria-label="Закрыть"><i></i></div>
     <div class="top"><h1 id="secName">Раздел</h1><button class="datePill mlSectionTime" id="secTimeButton" aria-label="Изменить время всего приёма пищи"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.8v5.6l3.8 2.2"/></svg><b id="secTimeText">—:—</b></button></div>
-    <div class="mlTot" id="secTot"></div>
+    <div class="mlSecSub"><div class="mlTot" id="secTot"></div><span class="mlSecTools"><button type="button" class="mlSecText" id="secSelect">Выбрать</button><button type="button" class="mlSecText" id="secSelDone" hidden>Готово</button></span></div>
     <div id="secFind"></div>
     <div id="secItems"></div>
     <div id="mlFindS"></div>
@@ -1794,6 +1823,8 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>Можно совместить запись и вопрос: «Запиши кефир 230 г и сколько калорий за сегодня». Бот отвечает по порядку.</li>
       <li>Команды: «отмени только последнюю запись» — убирается одна последняя; «удали вчерашний» — последняя такая запись за вчера; «убери изюм, оставь орехи» — убирается только изюм; «удали свой соевый соус» — то же, что «удали соевый соус». Под ответом — «Вернуть».</li>
       <li>В другой приём того же дня: «перенеси последние три записи в обед», «последние три — обед», «перенеси ужин в обед», «это всё я съел на обед», «отбивную, картошку и опята перенеси в обед». «Последние N» — последние N записей дня, названный приём без «на» или «в» — весь этот приём, «всё» — весь приём последней записи. «Это был обед» без «всё» переносит, как раньше, только последнее сообщение. Под ответом — «Отменить».</li>
+      <li>Несколько записей одной фразой — то же, что «Выбрать» руками. Что выбрать: «отбивную и картошку», «последние три», «весь ужин», «всё кроме капусты», «записи в 20:00», «с 20:00 на 18:30», «вчерашний ужин». Что сделать: удалить (под ответом «Вернуть»), перенести в приём или на другой день, поставить время: «удали отбивную и картошку», «ужин был в 18:40», «последние три в 19:00», «перенеси ужин в обед на 13:30». Одно название без слова «время» — как раньше. Список без глагола меняет время только со словом «на» («отбивную и картошку на 13:30»): «кофе и печенье в 16:00» — новая еда.</li>
+      <li>Порядок приёмов, как в меню: основной приём не начинается раньше последней записи прежнего и не позже первой записи следующего, перекусов это не касается. Названное время ломает порядок — бот спросит: записать в соседний приём, поставить время на границе или ничего не менять. Время ставит сам — сдвигает к границе.</li>
       <li>На другой день: «перенеси кашу на вчера», «перенеси кашу на вчерашний ужин», «перенеси ужин на вчера», «нет, это было вчера». Приём и время остаются, если не назвал другой приём.</li>
       <li>«Повтори» без открытого вопроса сразу записывает последнюю запись ещё раз. С названием повторяется запись этого продукта за сегодня. Если её нет, бот берёт обычную порцию. Повтор можно отменить кнопкой.</li>
       <li>«Яблоко минус 50 г» или «−50 г яблока» вычитает 50 г из последнего яблока за сегодня. Если остаток нулевой, запись убирается. Правку можно отменить. Если такого яблока нет или вычитаемый вес больше записанного, бот уточнит вес.</li>
@@ -1867,6 +1898,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <!-- Meal 33.12 · разбор живых диктовок с шортката «Еда» (107 штук): правила в bot.js и словаре bot/household-ru.js (product_pins) — поменял правило, поправь и текст -->
     <article class="card release-card"><h2>Живая диктовка</h2><ul>
       <li>Сказал «я съел» или «запиши» и замолчал — бот спрашивает: «Что именно?»</li>
+      <li>Микрофон в чате — разговор голосом: «Слушаю…», слова видны по ходу речи, ответ бот читает вслух голосом телефона, потом снова слушает. «Хватит», «Стоп» или две паузы без слов — разговор закончен. Если телефон не даёт распознавать речь, микрофон ставит курсор в поле — говори через микрофон клавиатуры.</li>
       <li>Обычное название — обычный продукт: «квашеная капуста» — капуста без рассола, «лук» — репчатый, «чёрный хлеб» — ржаной, «селёдка» — солёная, «бульон» — куриный, «щепотка перца» — чёрный, «перец 100 г» — сладкий.</li>
       <li>«Макароны с курицей в сливочном соусе», «паста альфредо с курицей», «паста полло в сливочном соусе», феттучини и тальятелле так же — готовое блюдо из базы: макароны с жареным куриным филе и белым соусом. «Паста с курицей», «спагетти с курицей» и просто «паста альфредо» — тоже оно. «Макароны с курицей» — макароны и курица отдельно.</li>
       <li>Форма макарон не важна: рожки, фузилли, бантики, ракушки, пенне, перья, спагетти — всё макароны, варёные. «Сухие», «сырые», «не готовые», «неварёные» — сухие макароны. Просто «рожок» или «рожки» без подсказки — спрошу: мороженое или макароны. «Рожки с курицей», «сварил рожки» — макароны. «Рожок мороженого» — мороженое, «вафельный рожок» — сам рожок. Лазанья — блюдо.</li>
@@ -1930,7 +1962,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>«Маленькая тарелка», «небольшая миска» — две трети тарелки: маленькая тарелка борща — 200 г.</li>
       <li>«Рыба с овощами», «картошка с мясом», «рис с курицей и овощами»: общее слово («рыба», «мясо») — вопрос «какая?» с кнопками, остальное пишется сразу; названный вес делится между частями. «Овощи» без уточнения — овощная смесь, порция 150 г. Блюдо из базы с тем, чего человек не называл (ветчина, колбаса, бульон, «рыба-меч» на просто «рыбу»), не подставляется.</li>
       <li>Обычных пельменей в базе пока нет — бот так и скажет, а не запишет вместо них похожее.</li>
-      <li>Солёных (бочковых) помидоров в базе пока тоже нет: бот скажет «в базе нет», а не предложит свежие помидоры или томатную пасту. Маринованные и консервированные записываются как обычно.</li>
+      <li>Солёных (бочковых) помидоров в базе пока тоже нет: бот скажет «в базе нет», а не предложит свежие помидоры или томатную пасту. «Бурые помидоры» — тоже солёные. Маринованные и консервированные записываются как обычно. «Красный», «спелый», «розовый» помидор — свежий, как просто «помидор».</li>
+      <li>Жюльена в базе пока нет: бот скажет «в базе нет», а не предложит сырые грибы или курицу.</li>
+      <li>«Курица в духовке», «картошка в духовке» (и «без масла») — запечённые курица и картофель. Раньше выходили растительная «курица без мяса» и хлеб с картофелем.</li>
       <li>«Компот старка», «молоко старка» — так распознаётся «стакан»: бот пишет один стакан напитка.</li>
       <li>«Тонко нарезанная говядина», «мелко нарезанный лук» — «нарезанный» только описывает подачу: бот пишет сам продукт.</li>
       <li>Вино в тушёном или запечённом блюде («тушёная говядина с луком и вином») — для готовки, напитком не пишется. «Мясо тушёное с луком» — говядина, тушённая с луком.</li>
@@ -1982,6 +2016,8 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>«Кура», «куру» — курица. «Красная рыба» и просто «фреш» — спрошу, какая и какой: лосось первым, апельсиновый сок первым.</li>
       <li>Напитки как сказаны: «без сахара», «зеро» — кола с подсластителем; «без газа» — негазированная вода или минералка, «с газом» и просто «минералка» — газированная; «яблочный», «морковный» фреш — сок; «безалкогольное пиво», «пилснер без алкоголя» — безалкогольный пилснер; «бокал красного сухого» — вино; «шорле из белого вина с лимонадом» — одно питьё. Пепперони — сухая салями, «сырая селёдка» — сырая, а не солёная.</li>
       <li>Мясо или рыба без способа приготовления — запишу готовое: куриные бёдра, голени и крылья запечённые, сердечки тушёные, желудки, печень и стейк обжаренные, креветки и мидии варёные, скумбрия обжаренная, кальмар варёный. Если способ назван — «на гриле», «запечённая» — запишу его. «Сырые» — сырые.</li>
+      <li>«Жареный» — значит, на масле. Если в базе есть продукт «обжаренный в масле», запишу его: «шампиньоны жареные», «брокколи жареная», «яичница». Если нет — продукт и масло подсолнечное отдельной строкой: «опята жареные» — опята и 4 г масла на 100 г, «куриная отбивная 180 г» — филе и 4 г масла. Масло для грибов — 4 г на 100 г, для овощей — 5 г, для куриного филе — 2 г, для мяса и рыбы — 3 г. Если сказано «без масла» или «на сухой сковороде» — запишу без масла. Если масло названо («на сливочном масле 10 г») — второе не добавлю. Орехи и семечки жарят без масла — их не трогаю. Масло идёт за своим продуктом: продукт перенесён в другой приём или удалён — масло тоже, вес поправлен — масло пересчитается. Строку масла можно удалить, как любую запись.</li>
+      <li>О масле можно спросить: «почему 4 г масла?», «сколько масла впитывают грибы?», «а на 200 г?», «как убрать масло?» Отвечу числами на 100 г и подскажу, откуда они: японская таблица MEXT и немецкая BLS. Если сразу после записи сказано «жарил без масла» — уберу масло.</li>
       <li>«Индейка грудка» — грудка индейки, «крылышки» — крылья, «с кожицей» — с кожей.</li>
       <li>«Мясо индюшки» — индейка, «говядинка», «свининка» — говядина и свинина, «филе бедра» — куриное бедро, «сибас» — морской окунь. Копчёная курица и индейка — копчёные, жареные сосиски — жареные венские. Просто «колбаски» — спрошу, какие.</li>
       <li>Просто «какао» — напиток на молоке, а не какао-масса. «Кофе с ложкой сахара» — чашка кофе с сахаром. «Кофе с молоком без сахара», «чай с молоком без сахара» — одна чашка. «Сок без сахара» — спрошу, какой.</li>
@@ -2007,11 +2043,12 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>«5 самых богатых магнием», «топ 10 продуктов по белку» — столько продуктов из списка обычных источников. Это не верх всей базы: там первыми идут сушёные приправы. «Где меньше всего калорий» без названных продуктов — пока не умею, вопрос записывается.</li>
       <li>«Сравни сегодня и вчера», «эта неделя по сравнению с прошлой», «сравни завтрак и обед», можно «… по белку» — из дневника, тем же расчётом, что и в «Журнале»; за неделю и месяц — в среднем в день.</li>
       <li>Продолжение разговора: после сравнения, вопроса о составе, «где много», дневника за дни, замеров или обзора можно коротко спросить дальше — «а по белку?», «а в груше?», «а если добавить овсянку», «а без риса», «а что калорийнее», «а железом?», «а ещё?», «а неделю с прошлой», «а талию за месяц?», «а за прошлую неделю». Бот помнит только прошлый вопрос. Фраза с весом («а гречка 100 г») или ответ на вопрос о записи — по-прежнему запись.</li>
-      <li>Уточнение к ответу «Как готовить»: после «как варить тыкву» можно спросить «в холодную или кипящую воду кладут?» — бот ищет ответ по прошлому вопросу. «А гречку?» — тот же вопрос о гречке. Если ответ уже есть в той же карточке («а замороженную?» после брокколи), бот повторит её; если нет — честно скажет «пока не знаю» и запишет вопрос. «Как понять, что сварилась?» — признак готовности из той же карточки. «Воду слить?» — что делать после варки. «Съел», «запиши», фраза с весом — по-прежнему запись.</li>
+      <li>Уточнение к ответу «Как готовить»: после «как варить тыкву» можно спросить «в холодную или кипящую воду кладут?» — бот ищет ответ по прошлому вопросу. «А гречку?» — тот же вопрос о гречке. Если ответ уже есть в той же карточке («а замороженную?» после брокколи, «на каком огне?» после фасоли), бот повторит её; если нет — честно скажет «пока не знаю» и запишет вопрос. «Как понять, что сварилась?» — признак готовности из той же карточки. «Воду слить?» — что делать после варки. «Съел», «запиши», фраза с весом — по-прежнему запись.</li>
       <li>«Обзор за неделю», «питание за этот месяц», «итоги за месяц», «отчёт с 1 по 10 ноября», «чего не хватало за месяц» — обзор дневника за период: сколько дней с записями, в среднем в день калории, белки, жиры, углеводы, клетчатка, какие главные вещества меньше всего от нормы и что больше нормы из того, что стоит ограничивать. Неделя и месяц — как в «Журнале»: 7 и 30 дней по сегодня. Под обзором — значок «Поделиться» (таблица всех веществ, CSV) и «Отчёт за период» — тот же отчёт, что в «Журнале», сразу на эти даты. «Сколько в среднем калорий за неделю» — короткий ответ.</li>
       <li>«Сравни замеры», «как изменилась талия за месяц», «насколько изменился вес», «сравни замеры за октябрь и ноябрь» — из «Замеров тела»: по каждому месту было → стало и разница. Без периода — с первого замера. Понимает и «насколько изменилась талия», «вырос бицепс?», «сколько ушло с талии», «разница по талии»; «с прошлого раза» — два последних замера, «с 1 ноября» — от этой даты.</li>
       <li>«Бицепс последний», «предпоследний бицепс», «бицепс в прошлый раз», «история бицепса», «бицепс 30 октября», «какой был бицепс в октябре», «какой был вес месяц назад», «сравни последний и предпоследний замер» — тоже из «Замеров тела». На дату без замера — ближайший до неё. Потом можно спросить «а талия?».</li>
       <li>Витамин B3 — две строки: «ниацин» и «ниациновый эквивалент» (вместе с тем, что организм делает из триптофана). Базы дают разное: немецкая — эквивалент, американская, японская и корейская — ниацин. Они не складываются; у кого строки нет — «нет данных», а итог помечается как неполный.</li>
+      <li>«Запиши обед», «на обед» без еды — спрошу «Что было на обед?», и следующая фраза пойдёт в обед. «Так», «сейчас» — жду дальше. «Что у меня на обед», «сколько калорий в обеде», «бжу обеда» — только этот приём. На «Записать так?» можно ответить «да», «всё правильно», «верно».</li>
       <li>«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — ответ из «Целей на день» и записей дня; в дневник ничего не идёт. Цели не заданы — скажу, где их задать.</li>
       <li>«Одна треть стакана», «одна половина яблока» — одна доля, а не «1 и треть». «Полторы тысячи» — 1500, «полтысячи» — 500. «Стакан и ещё полстакана» — полтора стакана. Дробь цифрами — тоже доля: «кефир 2/3 стакана» — две трети стакана, «1 1/2 стакана» — полтора, «1/2 банана» — полбанана, а не дата. Больше десяти штук со счётным словом — тоже штуки: «12 яиц» — 12 штук, а не 12 г. «Американо в два шота» — одна чашка американо, «в два» здесь не время.</li>
       <li>«Омега-3 три капсулы», «две таблетки магния» — приём своей добавки из «БАДов» записывается сразу, в раздел БАДов дня. Добавка есть только в каталоге, без своей этикетки — подскажу, как её сохранить; в еду и в список недостающего такие слова не идут.</li>
@@ -2101,7 +2138,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>«Я вешу 80 кг» — бот предложит записать замер или настроить цель. «Мой рост 180», «я мужчина», «дата рождения 24.05.1986» — сохранить в профиль или настроить цель. «Мне 40 лет» — бот объяснит, что возраст берёт из даты рождения.</li>
       <li>Желаемый вес можно сказать от текущего: «минус 5», «на 5 кг меньше», «хочу похудеть на 5 кг». Активность — и шагами: «10 тысяч шагов» — много движения.</li>
     </ul></article>
-    <!-- Amurio Meal 34.78 · «почему у меня N»: bot-why.js, словарь bot/household-ru.js (goal_why) — поменял правило, поправь и текст -->
+    <!-- Amurio Meal 34.80 · «почему у меня N»: bot-why.js, словарь bot/household-ru.js (goal_why) — поменял правило, поправь и текст -->
     <article class="card release-card"><h2>Почему такая норма</h2><ul>
       <li>«Почему у меня 2520 калорий», «откуда такая норма», «как ты посчитал» — бот показывает расчёт по шагам твоими числами: расход в покое по формуле, активность, поправка для снижения или набора.</li>
       <li>Норму задал вручную — бот так и скажет и покажет, сколько вышло бы по профилю.</li>
@@ -2192,7 +2229,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="release-link" id="openReleaseHistory"><b>История обновлений</b><small>Что нового в Happy Meal · версии и изменения</small></button></div>
     <p class="note mlCopy">© 2026 Astamur. Все права защищены.</p>
-    <footer class="app-version happy-version" data-app-version="34.78" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.78</div><small>Обновлено 28.11.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="34.81" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.81</div><small>Обновлено 28.11.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -2277,9 +2314,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <div class="mfBar" id="mfBar" data-happy-kb="menu" role="status" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="supplement-counters.js?v=34.78"></script>
-<script src="counters.js?v=34.78"></script>
-<script src="tap-swipe.js?v=34.78"></script>
+<script src="supplement-counters.js?v=34.81"></script>
+<script src="counters.js?v=34.81"></script>
+<script src="tap-swipe.js?v=34.81"></script>
 <script>
 /* Meal 32: записи хранит общий модуль (meal-data.js). Здесь — только настройки устройства (оформление): они лежат
    в памяти браузера и между устройствами не ходят. */
@@ -2779,10 +2816,8 @@ function rebuildLib(){
   if(DB.catalogLang!=='en') freshCatalogNames();
   // Retain legacy IDs for old entries; offer verified FDC replacements only for new search.
   if(typeof MealUSDA!=='undefined') LIST=LIST.filter(function(f){var replacement=MealUSDA.legacyReplacement(f.id);return !replacement||!FOODS[replacement]});
-  /* карточка Foundation без калорий (масла, изюм, майонез — USDA не дал энергию), у которой есть пара в SR Legacy, — не в поиске и не у бота:
-     пара даёт запись с калориями. Тоже скрыта карточка, где нет ни белка, ни жира (масла extra virgin, подсолнечное: запись была бы пустой),
-     и сухое вещество «0 % влажности» (так не едят). Без пары, с белком (азимина, брюква) — остаётся, калории «нет данных».
-     Карточка открывается по id, записи с ней целы (09.12.2026) */
+  /* карточка Foundation без калорий (USDA не дал энергию: азимина, масла, изюм) — не в поиске и не у бота; открывается по id,
+     записи с ней целы (решение Астамура 09.12.2026: калории — минимум) */
   LIST=LIST.filter(function(f){ return f.catalogDataset!=='foundation'||f.k!=null });   // 09.12.2026, Астамур: карточки Foundation без калорий в поиск и боту не идут, в базе остаются
   if(typeof MealSources!=='undefined'){ DB.foodSources=MealSources.preferences(DB); LIST=LIST.filter(function(f){return MealSources.available(DB,f)}) }
   var wordSet=new Set();
@@ -3315,6 +3350,7 @@ function persistNow(){
   return ok;
 }
 function save(){
+  try{ if(typeof MealBot!=='undefined'&&MealBot.oil) MealBot.oil.follow() }catch(e){}   // масло для жарки идёт за своим продуктом (bot.js oilFollow)
   if(typeof MealCatalog!=='undefined') MealCatalog.cacheUsed(DB,FOODS); MealProducts.snapshotItems(DB,FOODS);
   if(RO){ roWarn(); return }
   if(!MealData.signedIn()){ persistNow(); return }
@@ -4317,10 +4353,16 @@ function lineHTML(l,where){
       '<button class="chip" data-act="replace">'+(sug.length?'Другое…':'Найти')+'</button>'+
       '<button class="chip" data-act="own">Создать своё</button>'+(where==='m'?'':'<button class="chip" data-act="del">Убрать</button>')+'</div></div>';
   } else {
-    if(where==='m'||open) h+=varHTML(l)+famHTML(l);
+    if(where==='m'||open) h+=varHTML(l)+famHTML(l)+(where!=='m'&&open?oilHTML(l):'');
     if(open) h+=edHTML(l,where);
   }
   return h+'</div>';
+}
+/* масло для жарки: продукт «обжаренный без масла» — пилюля «+ Масло · N г» отдельной строкой; нажал — строка масла под продуктом, ещё раз — убрал.
+   Граммы и строка — те же, что ставит бот (MealBot.oil, словарь fried_oil). Астамур 08.12.2026 */
+function oilHTML(l){
+  var o=typeof MealBot!=='undefined'&&MealBot.oil?MealBot.oil.info(l,curDate):null; if(!o) return '';
+  return '<div class="mlVar mlOil" role="group" aria-label="Масло для жарки"><button class="chip'+(o.on?' on':' add')+'" data-act="oil" aria-pressed="'+o.on+'">'+(o.on?'✓ ':'+ ')+'Масло · '+fmt(o.g)+' г</button></div>';
 }
 /* как приготовлено: тот же продукт из базы — сырой, варёный, на гриле…; нажал — продукт меняется, граммы те же */
 function varHTML(l){
@@ -4597,6 +4639,12 @@ function onAct(ev){
     FIND=null; UFORM=null; rer(w); unitsReveal(); famReveal(); return;
   }
   if(act==='alt'){ var af=b.dataset.fid; if(String(af).indexOf('bls:')===0&&typeof blsUse==='function') blsUse(af); if(!FOODS[af]) return; setFood(l,af); if(w==='m') M.open=id }
+  else if(act==='oil'){ if(typeof MealBot==='undefined'||!MealBot.oil) return; var ro=MealBot.oil.toggle(curDate,l); if(!ro) return;
+    save(); rer(w); renderDay();
+    toast(ro.on?'Добавлено: масло '+fmt(ro.items[0].g)+' г':'Масло убрано',function(){ var e=day(curDate);
+      if(ro.on) e.items=e.items.filter(function(x){ return ro.items.indexOf(x)<0 }); else ro.items.forEach(function(x){ if(e.items.indexOf(x)<0) e.items.splice(e.items.indexOf(l)+1,0,x) });
+      save(); rer(w); renderDay() });
+    return }
   else if(act==='var'){ var vf=varFid(b.dataset.code); if(!vf) return; var sl=b.closest('.mlVar').scrollLeft; setFood(l,vf);
     keep(w); rer(w);
     var nv=document.querySelector('.mlItem[data-w="'+w+'"][data-id="'+id+'"] .mlVar:not(.mlFam)'); if(nv) nv.scrollLeft=sl;
@@ -5003,16 +5051,94 @@ function renderSec(){
   var it=itemsOf(SECK),supplements=supplementRows(curDate,SECK),s=intakeSum(it,supplements),clock=intakeTime(it,supplements);
   document.getElementById('secTimeText').textContent=clock||'—:—';
   document.getElementById('secTimeButton').disabled=!it.length&&!supplements.length;
+  document.getElementById('secSelect').disabled=!it.length;
   function total(k,v){return intakeText(it,supplements,k,v)}
   document.getElementById('secTot').innerHTML=it.length||supplements.length?'<span>'+intakeText(it,supplements,'kcal',s.k==null?null:Math.round(s.k))+' ккал</span><span>Б '+total('prot',s.p)+'</span><span>Ж '+total('fat',s.f)+'</span><span>У '+total('carb',s.c)+'</span>':'';
   document.getElementById('secItems').innerHTML=it.length?it.map(function(x){ return lineHTML(x,'s') }).join(''):
     '<p class="mlEmpty">Здесь пока пусто. Найди продукт в строке выше — или нажми микрофон внизу и продиктуй, что было на тарелке.</p>';
+  if(SECSEL&&(SECSEL.key!==SECK||SECSEL.date!==curDate||!it.length)) SECSEL=null;
+  if(SECSEL) SECSEL.ids=SECSEL.ids.filter(function(id){ return it.some(function(x){ return x.id===id }) });
+  var picking=!!SECSEL,box=document.getElementById('secItems');
+  box.classList.toggle('mlPicking',picking);
+  document.getElementById('secSelect').hidden=picking; document.getElementById('secTimeButton').style.visibility=picking?'hidden':'';
+  document.getElementById('secSelDone').hidden=!picking;
+  if(picking){
+    var n=SECSEL.ids.length;
+    box.insertAdjacentHTML('afterbegin','<div class="mlSelAll"><button type="button" class="mlSelMove" data-sel-act="move"'+(n?'':' disabled')+'>Перенести: '+n+'</button><button type="button" data-sel-all>'+(n===it.length?'Снять все':'Выбрать все')+'</button></div>');
+    box.insertAdjacentHTML('beforeend','<button type="button" class="mlSelDel" data-sel-act="delete"'+(n?'':' disabled')+'>Удалить выбранное</button>');
+    box.querySelectorAll('.mlItem').forEach(function(row){
+      var on=SECSEL.ids.indexOf(row.dataset.id)>=0; row.setAttribute('role','checkbox'); row.setAttribute('aria-checked',String(on));
+      var star=row.querySelector('.mlFav'); if(star) star.outerHTML='<span class="mlPickMark" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></span>';
+    });
+    document.getElementById('secFind').innerHTML=''; document.getElementById('mlFindS').innerHTML=''; return;
+  }
   if(!FIND||FIND.where!=='s') FIND={where:'s',mode:'add',q:''};
   var top=FIND.mode==='add';
   document.getElementById('secFind').innerHTML=top?findHTML():'';
   document.getElementById('mlFindS').innerHTML=top?'':findHTML();
 }
 document.getElementById('secTimeButton').addEventListener('click',editSectionTime);
+/* «⋯» → «Выбрать»: отметить записи приёма и удалить, перенести или поставить время всем отмеченным (07.12.2026).
+   Добавки остаются на месте: у них своё хранилище. */
+var SECSEL=null;
+document.getElementById('secSelect').addEventListener('click',function(){ SECSEL={key:SECK,date:curDate,ids:[]}; renderSec() });
+function secSelEnd(){ SECSEL=null; renderSec() }
+function secSelected(){ if(!SECSEL) return []; return itemsOf(SECSEL.key).filter(function(x){ return SECSEL.ids.indexOf(x.id)>=0 }) }
+document.getElementById('secSelDone').addEventListener('click',secSelEnd);
+document.getElementById('secItems').addEventListener('click',function(e){
+  if(!SECSEL) return;
+  e.preventDefault(); e.stopPropagation();
+  var act=e.target.closest('[data-sel-act]'); if(act){ if(!act.disabled) secSelAct(act.dataset.selAct); return }
+  if(e.target.closest('[data-sel-all]')){ var all=itemsOf(SECSEL.key).map(function(x){ return x.id }); SECSEL.ids=SECSEL.ids.length===all.length?[]:all; renderSec(); return }
+  var row=e.target.closest('.mlItem'); if(!row) return;
+  var id=row.dataset.id,k=SECSEL.ids.indexOf(id); if(k<0) SECSEL.ids.push(id); else SECSEL.ids.splice(k,1);
+  renderSec();
+},true);
+/* Перенос не ломает порядок дня (просьба Астамура 08.12.2026): основной приём не раньше последней записи прежних
+   основных приёмов и не позже первой записи следующих. Перекусы стоят где угодно и границ не дают. */
+function hmMin(t){ t=mlNormTime(t); return t?+t.slice(0,2)*60+ +t.slice(3):null }
+function moveBounds(ids,to){
+  var items=day(curDate).items; return MealPeriods.bounds(sectionsForDate(curDate),items,items.filter(function(x){ return ids.indexOf(x.id)>=0 }),to);
+}
+/* Время раньше прежнего приёма — предлагаем записать в него (Астамур 08.12.2026: «завтракал в 12:00, а обед ставит на 11:30»). */
+function moveSuggest(from,ids,to,time){
+  var key=to||from,b=moveBounds(ids,key),t=hmMin(time); if(t==null) return null;
+  if(b.lo&&t<b.lo.m) return {k:b.lo.k,t:b.lo.s};
+  if(b.hi&&t>b.hi.m) return {k:b.hi.k,t:b.hi.s};
+  return null;
+}
+function moveProblem(from,ids,to,time){
+  var key=to||from,b=moveBounds(ids,key),t=hmMin(time);
+  var list=itemsOf(from).filter(function(x){ return ids.indexOf(x.id)>=0 });
+  for(var k=0;k<list.length;k++){
+    var m=t!=null?t:hmMin(list[k].t); if(m==null) continue;
+    if(b.lo&&m<b.lo.m) return 'В этот день уже записан «'+b.lo.s+'» в '+b.lo.t+'. Поставь время не раньше '+b.lo.t+'.';
+    if(b.hi&&m>b.hi.m) return 'В этот день уже записан «'+b.hi.s+'» в '+b.hi.t+'. Поставь время не позже '+b.hi.t+'.';
+  }
+  return '';
+}
+function moveSectionItems(from,ids,to,time){
+  if(to&&!sec(to)) throw new Error('Выбери приём пищи');
+  var t=String(time||'').trim(); if(t&&!mlNormTime(t)) throw new Error('Укажи время полностью: ЧЧ:ММ');
+  var list=itemsOf(from).filter(function(x){ return ids.indexOf(x.id)>=0 });
+  if(!list.length) throw new Error('Отметь хотя бы одну запись');
+  var bad=moveProblem(from,ids,to,t); if(bad) throw new Error(bad);
+  if(to) list.forEach(function(x){ x.sec=to });
+  if(t) mlStamp(list,mlNormTime(t));
+  save(); return list.length;
+}
+function recWord(n){ var m=n%10,h=n%100; return n+' '+(m===1&&h!==11?'запись':m>=2&&m<=4&&(h<12||h>14)?'записи':'записей') }
+function secSelAct(act){
+  if(!SECSEL||curDate!==SECSEL.date) return;
+  var key=SECSEL.key,list=secSelected(); if(!list.length) return;
+  if(act==='delete'){
+    var d=day(curDate),kept=d.items.slice();
+    d.items=d.items.filter(function(x){ return list.indexOf(x)<0 });
+    SECSEL=null; save(); renderSec(); renderDay();
+    toast('Удалено · '+recWord(list.length),function(){ d.items=kept; save(); renderSec(); renderDay() });
+  }
+  if(act==='move') MealControls.moveSection(key,list.map(function(x){ return x.id }));
+}
 document.getElementById('mlSecs').addEventListener('click',function(e){
   var b=e.target.closest('[data-sec]'); if(b) openSec(b.dataset.sec);
 });
@@ -5020,6 +5146,7 @@ document.getElementById('mlSecs').addEventListener('click',function(e){
 /* ═══════════ НАВИГАЦИЯ ═══════════ */
 function go(name){
   closeFan();
+  if(name!=='sec'&&SECSEL) SECSEL=null;
   if(name!=='chat'){ if(REC) stopRec(); if(document.activeElement===TA) TA.blur() }
   document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on',s.dataset.screen===name) });
   document.querySelectorAll('.tab').forEach(function(t){ t.classList.toggle('on',t.dataset.go===name) });
@@ -6757,22 +6884,22 @@ function jrNoteTxt(){
    happy-person.js, happy-goals.js): paintAccount, paintSignIn, askSignIn. */
 
 </script>
-<script src="substances.js?v=34.78"></script>
-<script src="widget-image.js?v=34.78"></script><script src="report.js?v=34.78"></script><script src="controls.js?v=34.78"></script><script src="search-names.js?v=34.78"></script><script src="usda-measures.js?v=34.78"></script><script src="usda.js?v=34.78"></script><script src="catalog-offline.js?v=34.78"></script><script src="catalog.js?v=34.78"></script>
-<script src="uzbek.js?v=34.78"></script>
-<script src="desserts.js?v=34.78"></script>
-<script src="preserves.js?v=34.78"></script><script src="kfct.js?v=34.78"></script>
-<script src="user-products.js?v=34.78"></script>
-<script src="compare-sheet.js?v=34.78"></script><script src="bot/household-ru.js?v=34.78"></script><script src="bot-speech.js?v=34.78"></script><script src="meal-periods.js?v=34.78"></script><script src="meal-fast.js?v=34.78"></script><script src="bot.js?v=34.78"></script><script src="bot-steps.js?v=34.78"></script><script src="bot-goals.js?v=34.78"></script><script src="bot-why.js?v=34.78"></script><script src="bot-own-product.js?v=34.78"></script><script src="bot-guide-steps.js?v=34.78"></script><script src="bot-mine.js?v=34.78"></script><script src="bot-words.js?v=34.78"></script><script src="meal-inbox.js?v=34.78"></script><script src="meal-measurements.js?v=34.78"></script>
+<script src="substances.js?v=34.81"></script>
+<script src="widget-image.js?v=34.81"></script><script src="report.js?v=34.81"></script><script src="controls.js?v=34.81"></script><script src="search-names.js?v=34.81"></script><script src="usda-measures.js?v=34.81"></script><script src="usda.js?v=34.81"></script><script src="catalog-offline.js?v=34.81"></script><script src="catalog.js?v=34.81"></script>
+<script src="uzbek.js?v=34.81"></script>
+<script src="desserts.js?v=34.81"></script>
+<script src="preserves.js?v=34.81"></script><script src="kfct.js?v=34.81"></script>
+<script src="user-products.js?v=34.81"></script>
+<script src="compare-sheet.js?v=34.81"></script><script src="bot/household-ru.js?v=34.81"></script><script src="bot-speech.js?v=34.81"></script><script src="meal-periods.js?v=34.81"></script><script src="meal-fast.js?v=34.81"></script><script src="bot.js?v=34.81"></script><script src="bot-steps.js?v=34.81"></script><script src="bot-goals.js?v=34.81"></script><script src="bot-why.js?v=34.81"></script><script src="bot-own-product.js?v=34.81"></script><script src="bot-guide-steps.js?v=34.81"></script><script src="bot-mine.js?v=34.81"></script><script src="bot-words.js?v=34.81"></script><script src="meal-inbox.js?v=34.81"></script><script src="meal-measurements.js?v=34.81"></script>
 
-<script src="./shared/release-notes.js?v=34.78"></script>
-<script src="release-notes.js?v=34.78"></script>
-<script src="./shared/happy-links.js?v=34.78"></script>
-<script src="./app-links.js?v=34.78"></script>
-<script src="./shared/happy-settings-developer.js?v=34.78"></script>
-<script src="./shared/happy-sample.js?v=34.78"></script>
-<script src="./meal-sample.js?v=34.78"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.78')}catch(e){}</script>
+<script src="./shared/release-notes.js?v=34.81"></script>
+<script src="release-notes.js?v=34.81"></script>
+<script src="./shared/happy-links.js?v=34.81"></script>
+<script src="./app-links.js?v=34.81"></script>
+<script src="./shared/happy-settings-developer.js?v=34.81"></script>
+<script src="./shared/happy-sample.js?v=34.81"></script>
+<script src="./meal-sample.js?v=34.81"></script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.81')}catch(e){}</script>
 <script id="happy-appearance-module">/* Happy gradient model v1. Color adjustments belong to a stop or one layer, never the page. */
 (function(root){
  'use strict';
@@ -7104,17 +7231,17 @@ function jrNoteTxt(){
 </script>
 <!-- «Настроить тему», как в Sport и Day: общий кусок shared/happy-theme-picker.js вместо «Выбрать оформление»
      (аудит Day 20.11.2026, п. 18: во всех приложениях; Астамур 21.11.2026 03:07 — в Meal вместе с обновлением Day) -->
-<script src="./shared/happy-theme-picker.js?v=34.78"></script>
-<script src="supplement-nutrition.js?v=34.78"></script>
-<script src="supplements-model.js?v=34.78"></script>
-<script src="supplements-store.js?v=34.78"></script>
-<script src="supplements-library.js?v=34.78"></script>
-<script src="supplements-search.js?v=34.78"></script>
-<script src="supplements.js?v=34.78"></script>
-<script src="catalog-preview.js?v=34.78"></script>
-<script src="collections.js?v=34.78"></script>
+<script src="./shared/happy-theme-picker.js?v=34.81"></script>
+<script src="supplement-nutrition.js?v=34.81"></script>
+<script src="supplements-model.js?v=34.81"></script>
+<script src="supplements-store.js?v=34.81"></script>
+<script src="supplements-library.js?v=34.81"></script>
+<script src="supplements-search.js?v=34.81"></script>
+<script src="supplements.js?v=34.81"></script>
+<script src="catalog-preview.js?v=34.81"></script>
+<script src="collections.js?v=34.81"></script>
 
-<script src="bot-replacement.js?v=34.78"></script>
+<script src="bot-replacement.js?v=34.81"></script><script src="chat-voice.js?v=34.81"></script>
 <script>/* Meal 28: работа без интернета — копия файлов этого выпуска на устройстве (sw.js, только свой каталог выпуска) */
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});</script>
 </body>

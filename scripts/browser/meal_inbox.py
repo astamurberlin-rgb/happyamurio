@@ -31,7 +31,8 @@ def inbox(route, request):
         if taken.get(i) == dev: done.add(i)
     return route.fulfill(status=200, headers=HDR, body="1")
 
-RECS = """()=>{const o=[];Object.keys(DB.days).sort().forEach(d=>(DB.days[d].items||[]).forEach(x=>{const f=FOODS[x.fid];o.push({date:d,n:f?f.n:String(x.fid),g:x.g,t:x.t||null,sec:x.sec})}));return o}"""
+# строки масла при «жареном» (x.of, Meal 34.78) идут за своим продуктом и в счёт записей не входят
+RECS = """()=>{const o=[];Object.keys(DB.days).sort().forEach(d=>(DB.days[d].items||[]).forEach(x=>{const f=FOODS[x.fid];if(x.of)return;o.push({date:d,n:f?f.n:String(x.fid),g:x.g,t:x.t||null,sec:x.sec})}));return o}"""
 STATE = """()=>{const S=MealBot.state(CH.meal);const last=[...CH.meal.msgs].reverse().find(m=>m.who==='bot');return {pend:S.pend.length,offer:!!S.offer,queue:MealInbox.queue().map(r=>r.id),
   msgs:CH.meal.msgs.filter(m=>m.inbox).map(m=>m.inbox),last:last?last.html.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ').trim():''}}"""
 TAP = """(label)=>{const last=[...CH.meal.msgs].reverse().find(m=>m.who==='bot'&&m.html);const box=document.createElement('div');box.innerHTML=last?last.html:'';
