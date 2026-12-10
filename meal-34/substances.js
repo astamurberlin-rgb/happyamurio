@@ -559,6 +559,14 @@ const fields=[
    группы журнала («Формы витаминов», «Отдельные жирные кислоты», «Каротиноиды и стерины»), jr — группа журнала, если она не та, что
    в карточке продукта, after — после какой строки стоит в группе, ch — «в том числе». Свойства каталогов — таблица ALIAS в meal-products-model.js. */
 const journal=[
+ {"key":"ciqual_10170","title":"Хлорид","unit":"мг","group":"min","sub":1},
+ {"key":"ciqual_34100","title":"Пищевые волокна","unit":"г","group":"macro","sub":1},
+ {"key":"ciqual_41819","title":"Олеиновая кислота (18:1, цис-9)","unit":"г","group":"fat","sub":1},
+ {"key":"ciqual_51104","title":"Активность витамина A в ретиноловых эквивалентах","unit":"мкг","group":"vit","sub":1},
+ {"key":"ciqual_52100","title":"Витамин D","unit":"мкг","group":"vit","sub":1},
+ {"key":"ciqual_53100","title":"Витамин E","unit":"мг","group":"vit","sub":1},
+ {"key":"ciqual_56700","title":"Фолаты, всего","unit":"мкг","group":"vit","sub":1},
+ {"key":"ciqual_60000","title":"Этанол","unit":"г","group":"macro","sub":1},
  {"key":"vArae","title":"Витамин A (RAE)","unit":"мкг","group":"vit","sub":1},
  {"key":"ret","title":"Ретинол","unit":"мкг","group":"vit","sub":1},
  {"key":"vD2","title":"Витамин D2","unit":"мкг","group":"vit","sub":1},
