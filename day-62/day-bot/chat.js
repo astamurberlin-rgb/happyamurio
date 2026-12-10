@@ -1865,6 +1865,71 @@
     return false;
   }
 
+  /* Новичок (Астамур, 10.12.2026): знакомство одной репликой, объяснение слова и список своего. Ничего не записывает. */
+  function newcomer(answer) {
+    const W = DayScaleWords.newcomer, clean = DaySpeech.clean;
+    let spoken = clean(DaySpeech.repairDictation(answer, DayScaleWords));
+    const hello = spoken.match(W.hello);
+    if (hello) spoken = spoken.slice(hello[0].length).trim();
+    const bare = text => { let t = text, m; while ((m = t.match(W.lead))) t = t.slice(m[0].length).trim(); return t; };
+    const core = bare(spoken);
+    const list = kind => kind === 'scale' ? DB.metrics.filter(m => [DB.selfCare?.checkinSection, ...DB.sections].some(x => x?.scales?.includes(m.k))).map(m => m.t)
+      : kind === 'section' ? DB.sections.map(x => x.t)
+      : kind === 'tag' ? [...new Set(DB.sections.flatMap(x => x.tags || []))]
+      : kind === 'tap' ? (DB.taps || []).map(x => x.t)
+      : kind === 'time' ? (DB.counters || []).map(x => x.t)
+      : (DB.selfCare?.books || []).map(x => x.name);
+    const line = kind => { const names = list(kind); return names.length ? W.have[kind].replace('%s', names.join(', ')) : W.have.none[kind]; };
+    const haveAll = () => bubble(['scale','section','tag','tap','time','book'].map(line).filter(Boolean).join('\n'));
+    const askName = (prompt, command, lead = '') => {
+      ask(lead + prompt, [{name:W.no, run:() => bubble(W.dropped)}]);
+      pending.flow = true;
+      pending.reply = text => {
+        const said = clean(text);
+        if (!said || said.split(' ').length > 4 || /\?/u.test(text) || DayScaleWords.settings.notName.includes(said.split(' ')[0])) return false;
+        pending = null; submit(command + ' ' + text.trim().replace(/[.!]+$/u, ''), null, true); return true;
+      };
+    };
+    const scale = lead => askName(W.askScale, 'создай шкалу', lead), tag = lead => askName(W.askTag, 'добавь тег', lead);
+    const can = /^(?:а )?(?:ты )?(?:можно|можешь|могу|сможешь)/u.test(core) ? W.yes : '';
+    if (W.ownScale.test(core)) { scale(can); return true; }
+    if (W.ownTag.test(core)) { tag(can); return true; }
+    if (W.haveAll.test(core)) { haveAll(); return true; }
+    const have = core.match(W.haveAsk);
+    if (have) { bubble(line(W.haveKinds[have[1]])); return true; }
+    const termOf = said => W.terms.find(t => t.forms.includes(said))?.kind;
+    const differ = core.match(W.differ);
+    if (differ) {
+      const parts = (differ[1] || differ[2] || differ[3]).split(/ (?:отличается от|отличаются от|от|и) /u).map(x => termOf(x.trim()));
+      if (parts.length === 2 && parts.every(Boolean)) { bubble(W.explain.differ); return true; }
+    }
+    const explain = core.match(W.explainAsk), kind = explain && termOf(explain[1]);
+    if (kind) {
+      const E = W.explain, names = list(kind);
+      let text;
+      if (kind === 'scale') {
+        const m = DB.metrics.find(x => x.t === names[0]);
+        const marks = m ? DaySpeech.choices(m).map(o => o.label) : [];
+        text = m && marks.length > 1 ? E.scale.replace('%s', m.t).replace('%s', 'от «' + marks[0] + '» до «' + marks.at(-1) + '»') : E.scaleNone;
+      } else if (kind === 'section') text = E.section.replace('%s', names.map(n => '«' + n + '»').join(', '));
+      else if (kind === 'book') text = E.book.replace('%s', names.map(n => '«' + n + '»').join(', '));
+      else if (kind === 'now') text = E.now;
+      else text = names.length ? E[kind].replace('%s', names[0]) : E[kind + 'None'];
+      bubble(text); return true;
+    }
+    const parts = [core, ...core.split(W.split).map(bare)];
+    if (!parts.some(part => W.what.some(re => re.test(part)))) return false;
+    const B = W.buttons;
+    ask(W.say, [
+      {name:B.now, run:() => startOptions()[0].run()},
+      {name:B.scale, run:() => scale('')},
+      {name:B.tag, run:() => tag('')},
+      {name:B.counter, run:() => submit('создай счётчик', null, true)},
+      {name:B.have, run:haveAll}
+    ]);
+    return true;
+  }
+
   /* Не по теме (Астамур, 05.12.2026): короткий ответ без записи. «Не ко мне», «о боте» и «пока не умею» — разные. */
   function offTopic(answer) {
     const W = DayScaleWords.offTopic;
@@ -3125,6 +3190,7 @@
       if (hit.length === 1) { try { hit[0].run(); } catch (e) { bubble(e.message); } return; }
     }
     if (!chosen) {
+      try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
@@ -3173,12 +3239,6 @@
         return;
       }
       const spoken = DaySpeech.clean(answer);
-      if (/^(?:что ты умеешь|помощь)$/u.test(spoken)) {
-        const box = bubble('Могу отметить самочувствие, записать текст в дневник или показать сегодняшние отметки. Оценок и советов не даю: что ты чувствуешь, решаешь ты.');
-        button(box,'Примеры фраз',() => go('day-chat-rules'));
-        button(box,'Отметки за сегодня',() => submit('Покажи отметки за сегодня'));
-        return;
-      }
       if (/^(?:привет|здравствуй|добрый день)$/u.test(spoken)) { bubble('Привет! Расскажи, как ты. Например: «нет сил» или «кофе утром».'); return; }
       if (DayScaleWords.askHelp.test(spoken)) {
         const box = bubble('Чем помочь? Например: «нет сил» или «кофе утром».');
