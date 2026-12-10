@@ -12830,12 +12830,561 @@
     ]
   },
   {
+    "code": "31100",
+    "en": "Cereal bar, for breakfast, with milk, with chocolate or not, fortified with vitamins and minerals",
+    "fr": "Barre céréalière pour petit déjeuner au lait, au chocolat ou non, enrichie en vitamines et minéraux",
+    "ru": "Зерновой батончик для завтрака с молоком, с шоколадом или без него, обогащённый витаминами и минералами",
+    "aliases": [
+      "barre cerealiere pour petit dejeuner au lait, au chocolat ou non, enrichie en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "31101",
+    "en": "Cereal bar with fruit, fortified with vitamins and minerals",
+    "fr": "Barre céréalière \"équilibre\" aux fruits, enrichie en vitamines et minéraux",
+    "ru": "Зерновой батончик серии «Баланс» с фруктами, обогащённый витаминами и минералами",
+    "aliases": [
+      "barre cerealiere \"equilibre\" aux fruits, enrichie en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "31102",
+    "en": "Cereal bar with chocolate, fortified with vitamins and minerals",
+    "fr": "Barre céréalière \"équilibre\" au chocolat, enrichie en vitamines et minéraux",
+    "ru": "Зерновой батончик серии «Баланс» с шоколадом, обогащённый витаминами и минералами",
+    "aliases": [
+      "barre cerealiere \"equilibre\" au chocolat, enrichie en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "31104",
+    "en": "Cereal bar, low calorie",
+    "fr": "Barre céréalière diététique hypocalorique",
+    "ru": "Зерновой батончик диетический низкокалорийный",
+    "aliases": [
+      "barre cerealiere dietetique hypocalorique"
+    ]
+  },
+  {
+    "code": "31106",
+    "en": "Cereal bar with chocolate",
+    "fr": "Barre céréalière au chocolat",
+    "ru": "Зерновой батончик с шоколадом",
+    "aliases": [
+      "barre cerealiere au chocolat"
+    ]
+  },
+  {
+    "code": "31113",
+    "en": "Cereal bar with fruit",
+    "fr": "Barre céréalière aux fruits",
+    "ru": "Зерновой батончик с фруктами",
+    "aliases": [
+      "barre cerealiere aux fruits"
+    ]
+  },
+  {
+    "code": "31114",
+    "en": "Cereal bar with almonds or hazelnuts",
+    "fr": "Barre céréalière aux amandes ou noisettes",
+    "ru": "Зерновой батончик с миндалём или фундуком",
+    "aliases": [
+      "barre cerealiere aux amandes ou noisettes"
+    ]
+  },
+  {
+    "code": "31115",
+    "en": "Cereal bar with chocolate and fruits",
+    "fr": "Barre céréalière au chocolat et aux fruits",
+    "ru": "Зерновой батончик с шоколадом и фруктами",
+    "aliases": [
+      "barre cerealiere au chocolat et aux fruits"
+    ]
+  },
+  {
     "code": "31129",
     "en": "Fruit preparation, sweetened, 35% fruits minimum, with sugars and other ingredient(s)",
     "fr": "Préparation aux fruits divers (35% de fruits min, sucres et autre(s) ingrédient(s))",
     "ru": "Продукт из разных фруктов (не менее 35 % фруктов), с сахарами и другими ингредиентами",
     "aliases": [
       "preparation aux fruits divers (35% de fruits min, sucres et autre(s) ingredient(s))"
+    ]
+  },
+  {
+    "code": "32000",
+    "en": "Puffed wheat, with honey or caramel, fortified with vitamins and minerals",
+    "fr": "Grains de blé soufflés au miel ou caramel, enrichis en vitamines et minéraux",
+    "ru": "Воздушные зёрна пшеницы с мёдом или карамелью, обогащённые витаминами и минералами",
+    "aliases": [
+      "grains de ble souffles au miel ou caramel, enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32001",
+    "en": "Breakfast cereals with chocolate, extruded, not filled, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner chocolatées, non fourrées, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак шоколадный без начинки, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner chocolatees, non fourrees, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32003",
+    "en": "Breakfast cereals (average)",
+    "fr": "Céréales pour petit déjeuner (aliment moyen)",
+    "ru": "Сухой завтрак (усреднённые данные)",
+    "aliases": [
+      "cereales pour petit dejeuner (aliment moyen)"
+    ]
+  },
+  {
+    "code": "32004",
+    "en": "Muesli (average)",
+    "fr": "Muesli (aliment moyen)",
+    "ru": "Мюсли (усреднённые данные)",
+    "aliases": [
+      "muesli (aliment moyen)"
+    ]
+  },
+  {
+    "code": "32005",
+    "en": "Corn flakes, plain, fortified with vitamins and minerals",
+    "fr": "Pétales de maïs nature, enrichis en vitamines et minéraux",
+    "ru": "Хлопья кукурузные без вкусовых добавок, обогащённые витаминами и минералами",
+    "aliases": [
+      "petales de mais nature, enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32006",
+    "en": "Puffed rice, plain, fortified with vitamins and minerals",
+    "fr": "Riz soufflé nature, enrichi en vitamines et minéraux",
+    "ru": "Воздушный рис без вкусовых добавок, обогащённый витаминами и минералами",
+    "aliases": [
+      "riz souffle nature, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32008",
+    "en": "Breakfast cereals, rich in fibre, with chocolate, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner riches en fibres, au chocolat, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с высоким содержанием клетчатки, с шоколадом, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner riches en fibres, au chocolat, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32012",
+    "en": "Puffed rice, with chocolate, not fortified",
+    "fr": "Riz soufflé chocolaté, non enrichi en vitamines et minéraux",
+    "ru": "Воздушный рис шоколадный, без витаминно-минерального обогащения",
+    "aliases": [
+      "riz souffle chocolate, non enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32013",
+    "en": "Breakfast cereals with chocolate, not filled, not fortified",
+    "fr": "Céréales pour petit déjeuner chocolatées, non fourrées, non enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак шоколадный без начинки, без витаминно-минерального обогащения",
+    "aliases": [
+      "cereales pour petit dejeuner chocolatees, non fourrees, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32014",
+    "en": "Corn flakes, plain, not fortified",
+    "fr": "Pétales de maïs nature, non enrichis en vitamines et minéraux",
+    "ru": "Хлопья кукурузные без вкусовых добавок, без витаминно-минерального обогащения",
+    "aliases": [
+      "petales de mais nature, non enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32016",
+    "en": "Breakfast cereals, chocolate or chocolate-hazelnut filling, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner fourrées au chocolat ou chocolat-noisettes, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с шоколадной или шоколадно-фундучной начинкой, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner fourrees au chocolat ou chocolat-noisettes, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32017",
+    "en": "Breakfast cereals, chocolate or chocolate-hazelnut filling, not fortified",
+    "fr": "Céréales pour petit déjeuner fourrées au chocolat ou chocolat-noisettes, non enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с шоколадной или шоколадно-фундучной начинкой, без витаминно-минерального обогащения",
+    "aliases": [
+      "cereales pour petit dejeuner fourrees au chocolat ou chocolat-noisettes, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32018",
+    "en": "Breakfast cereals, vanilla or milk filling, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner fourrées au lait ou à la vanille, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с молочной или ванильной начинкой, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner fourrees au lait ou a la vanille, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32022",
+    "en": "Cereal flakes with chocolate, with or without nuts, fortified with vitamins and minerals",
+    "fr": "Pétales de céréales au chocolat, avec ou sans fruits à coque, enrichis en vitamines et minéraux",
+    "ru": "Хлопья зерновые с шоколадом, с орехами или без них, обогащённые витаминами и минералами",
+    "aliases": [
+      "petales de cereales au chocolat, avec ou sans fruits a coque, enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32023",
+    "en": "Cereal flakes with fruits, fortified with vitamins and minerals",
+    "fr": "Pétales de céréales aux fruits, enrichis en vitamines et minéraux",
+    "ru": "Хлопья зерновые с фруктами, обогащённые витаминами и минералами",
+    "aliases": [
+      "petales de cereales aux fruits, enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32025",
+    "en": "Cereal flakes with nuts, fortified with vitamins and minerals",
+    "fr": "Pétales de céréales aux fruits à coque, enrichis en vitamines et minéraux",
+    "ru": "Хлопья зерновые с орехами, обогащённые витаминами и минералами",
+    "aliases": [
+      "petales de cereales aux fruits a coque, enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32028",
+    "en": "Cereal flakes with chocolate, with or without nuts, not fortified",
+    "fr": "Pétales de céréales au chocolat, avec ou sans fruits à coque, non enrichis en vitamines et minéraux",
+    "ru": "Хлопья зерновые с шоколадом, с орехами или без них, без витаминно-минерального обогащения",
+    "aliases": [
+      "petales de cereales au chocolat, avec ou sans fruits a coque, non enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32029",
+    "en": "Cereal flakes with fruits, not fortified",
+    "fr": "Pétales de céréales aux fruits, non enrichis en vitamines et minéraux",
+    "ru": "Хлопья зерновые с фруктами, без витаминно-минерального обогащения",
+    "aliases": [
+      "petales de cereales aux fruits, non enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32030",
+    "en": "Cereal flakes, plain, with sugar(s), fortified with vitamins and minerals",
+    "fr": "Pétales de céréales, nature, sucrées, enrichies en vitamines et minéraux",
+    "ru": "Хлопья зерновые без вкусовых добавок, с сахаром, обогащённые витаминами и минералами",
+    "aliases": [
+      "petales de cereales, nature, sucrees, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32031",
+    "en": "Breakfast cereals, fortified with vitamins and minerals (average)",
+    "fr": "Céréales pour petit déjeuner, enrichies en vitamines et minéraux (aliment moyen)",
+    "ru": "Сухой завтрак, обогащённый витаминами и минералами (усреднённые данные)",
+    "aliases": [
+      "cereales pour petit dejeuner, enrichies en vitamines et mineraux (aliment moyen)"
+    ]
+  },
+  {
+    "code": "32032",
+    "en": "Breakfast cereals, not fortified (average)",
+    "fr": "Céréales pour petit déjeuner, non enrichies en vitamines et minéraux (aliment moyen)",
+    "ru": "Сухой завтрак без витаминно-минерального обогащения (усреднённые данные)",
+    "aliases": [
+      "cereales pour petit dejeuner, non enrichies en vitamines et mineraux (aliment moyen)"
+    ]
+  },
+  {
+    "code": "32033",
+    "en": "Breakfast cereals, rich in fibre, with fruits or nuts, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner riches en fibres, aux fruits ou fruits à coque, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с высоким содержанием клетчатки, с фруктами или орехами, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner riches en fibres, aux fruits ou fruits a coque, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32034",
+    "en": "Breakfast cereals, rich in fibre, with fruits or nuts, not fortified",
+    "fr": "Céréales pour petit déjeuner riches en fibres, aux fruits ou fruits à coque, non enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с высоким содержанием клетчатки, с фруктами или орехами, без витаминно-минерального обогащения",
+    "aliases": [
+      "cereales pour petit dejeuner riches en fibres, aux fruits ou fruits a coque, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32035",
+    "en": "Breakfast cereals, rich in fibre, plain, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner riches en fibres, nature, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с высоким содержанием клетчатки, без вкусовых добавок, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner riches en fibres, nature, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32036",
+    "en": "Breakfast cereals, rich in fibre, plain, not fortified",
+    "fr": "Céréales pour petit déjeuner riches en fibres, nature, non enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с высоким содержанием клетчатки, без вкусовых добавок и витаминно-минерального обогащения",
+    "aliases": [
+      "cereales pour petit dejeuner riches en fibres, nature, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32037",
+    "en": "Breakfast cereals with chocolate and caramel, extruded, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner au chocolat et caramel, extrudées, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с шоколадом и карамелью, экструзионный, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner au chocolat et caramel, extrudees, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32038",
+    "en": "Breakfast cereals with chocolate and caramel, extruded, not fortified",
+    "fr": "Céréales pour petit déjeuner au chocolat et caramel, extrudées, non enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с шоколадом и карамелью, экструзионный, без витаминно-минерального обогащения",
+    "aliases": [
+      "cereales pour petit dejeuner au chocolat et caramel, extrudees, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32039",
+    "en": "Breakfast cereals, vanilla or milk filling, not fortified",
+    "fr": "Céréales pour petit déjeuner fourrées au lait ou à la vanille, non enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с молочной или ванильной начинкой, без витаминно-минерального обогащения",
+    "aliases": [
+      "cereales pour petit dejeuner fourrees au lait ou a la vanille, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32040",
+    "en": "Puffed wheat, with honey or caramel, not fortified",
+    "fr": "Grains de blé soufflés au miel ou caramel, non enrichis en vitamines et minéraux",
+    "ru": "Воздушные зёрна пшеницы с мёдом или карамелью, без витаминно-минерального обогащения",
+    "aliases": [
+      "grains de ble souffles au miel ou caramel, non enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32041",
+    "en": "Breakfast cereals, mix of flakes, plain, not fortified",
+    "fr": "Mélange de flocons de céréales, nature, non enrichi en vitamines et minéraux",
+    "ru": "Смесь зерновых хлопьев без вкусовых добавок и витаминно-минерального обогащения",
+    "aliases": [
+      "melange de flocons de cereales, nature, non enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32042",
+    "en": "Cereal flakes, plain, with sugar(s), not fortified",
+    "fr": "Pétales de céréales, nature, sucrées, non enrichies en vitamines et minéraux",
+    "ru": "Хлопья зерновые без вкусовых добавок, с сахаром, без витаминно-минерального обогащения",
+    "aliases": [
+      "petales de cereales, nature, sucrees, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32043",
+    "en": "Cereal flakes plain, no added sugars, not fortified",
+    "fr": "Pétales de céréales, nature, sans sucres ajoutés, non enrichies en vitamines et minéraux",
+    "ru": "Хлопья зерновые без вкусовых добавок, без добавленного сахара и витаминно-минерального обогащения",
+    "aliases": [
+      "petales de cereales, nature, sans sucres ajoutes, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32107",
+    "en": "Corn flakes, sugar frosted, not fortified",
+    "fr": "Pétales de maïs glacés au sucre, non enrichis en vitamines et minéraux",
+    "ru": "Хлопья кукурузные в сахарной глазури, без витаминно-минерального обогащения",
+    "aliases": [
+      "petales de mais glaces au sucre, non enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32108",
+    "en": "Granola with fruits, with or without nut and seeds, not fortified",
+    "fr": "Muesli croustillant aux fruits, avec ou sans fruits à coque et/ou graines, non enrichi en vitamines et minéraux",
+    "ru": "Мюсли хрустящие с фруктами, с орехами или семенами либо без них, без витаминно-минерального обогащения",
+    "aliases": [
+      "muesli croustillant aux fruits, avec ou sans fruits a coque et/ou graines, non enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32109",
+    "en": "Granola with chocolate, not fortified",
+    "fr": "Muesli croustillant au chocolat, non enrichi en vitamines et minéraux",
+    "ru": "Мюсли хрустящие с шоколадом, без витаминно-минерального обогащения",
+    "aliases": [
+      "muesli croustillant au chocolat, non enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32110",
+    "en": "Muesli, with fruits, nuts and/or seeds, fortified with vitamins and minerals",
+    "fr": "Muesli floconneux aux fruits, fruits à coque et/ou graines, enrichi en vitamines et minéraux",
+    "ru": "Мюсли из хлопьев с фруктами, орехами или семенами, обогащённые витаминами и минералами",
+    "aliases": [
+      "muesli floconneux aux fruits, fruits a coque et/ou graines, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32111",
+    "en": "Granola with fruits, with or without nut and seeds, fortified with vitamins and minerals",
+    "fr": "Muesli croustillant aux fruits, avec ou sans fruits à coque et/ou graines, enrichi en vitamines et minéraux",
+    "ru": "Мюсли хрустящие с фруктами, с орехами или семенами либо без них, обогащённые витаминами и минералами",
+    "aliases": [
+      "muesli croustillant aux fruits, avec ou sans fruits a coque et/ou graines, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32112",
+    "en": "Granola with chocolate, fortified with vitamins and minerals",
+    "fr": "Muesli croustillant au chocolat, enrichi en vitamines et minéraux",
+    "ru": "Мюсли хрустящие с шоколадом, обогащённые витаминами и минералами",
+    "aliases": [
+      "muesli croustillant au chocolat, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32113",
+    "en": "Muesli, with fruits, nuts and/or seeds, no added sugars, not fortified",
+    "fr": "Muesli floconneux aux fruits, fruits à coque et/ou graines, sans sucres ajoutés, non enrichi",
+    "ru": "Мюсли из хлопьев с фруктами, орехами или семенами, без добавленного сахара и обогащения",
+    "aliases": [
+      "muesli floconneux aux fruits, fruits a coque et/ou graines, sans sucres ajoutes, non enrichi"
+    ]
+  },
+  {
+    "code": "32116",
+    "en": "Breakfast cereals, very rich in fibre, plain, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner très riches en fibres, nature, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с очень высоким содержанием клетчатки, без вкусовых добавок, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner tres riches en fibres, nature, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32121",
+    "en": "Corn flakes, sugar frosted, fortified with vitamins and minerals",
+    "fr": "Pétales de maïs glacés au sucre, enrichis en vitamines et minéraux",
+    "ru": "Хлопья кукурузные в сахарной глазури, обогащённые витаминами и минералами",
+    "aliases": [
+      "petales de mais glaces au sucre, enrichis en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32129",
+    "en": "Breakfast cereals, puffed corn with honey, not fortified",
+    "fr": "Boules de maïs soufflées au miel, non enrichies en vitamines et minéraux",
+    "ru": "Кукурузные воздушные шарики с мёдом, без витаминно-минерального обогащения",
+    "aliases": [
+      "boules de mais soufflees au miel, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32130",
+    "en": "Khorasan wheat, wholegrain, puffed",
+    "fr": "Blé khorasan complet soufflé",
+    "ru": "Воздушные цельные зёрна хорасанской пшеницы",
+    "aliases": [
+      "ble khorasan complet souffle"
+    ]
+  },
+  {
+    "code": "32131",
+    "en": "Puffed rice, with chocolate, fortified with vitamins and minerals",
+    "fr": "Riz soufflé chocolaté, enrichi en vitamines et minéraux",
+    "ru": "Воздушный рис шоколадный, обогащённый витаминами и минералами",
+    "aliases": [
+      "riz souffle chocolate, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32133",
+    "en": "Breakfast cereals, puffed corn with honey, fortified with vitamins and minerals",
+    "fr": "Boules de maïs soufflées au miel, enrichies en vitamines et minéraux",
+    "ru": "Кукурузные воздушные шарики с мёдом, обогащённые витаминами и минералами",
+    "aliases": [
+      "boules de mais soufflees au miel, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32138",
+    "en": "Muesli, with fruits, nuts and/or seeds, not fortified",
+    "fr": "Muesli floconneux aux fruits, fruits à coque et/ou graines, non enrichi en vitamines et minéraux",
+    "ru": "Мюсли из хлопьев с фруктами, орехами или семенами, без витаминно-минерального обогащения",
+    "aliases": [
+      "muesli floconneux aux fruits, fruits a coque et/ou graines, non enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32139",
+    "en": "Muesli, fortified with vitamins and minerals (average)",
+    "fr": "Muesli enrichi en vitamines et minéraux (aliment moyen)",
+    "ru": "Мюсли, обогащённые витаминами и минералами (усреднённые данные)",
+    "aliases": [
+      "muesli enrichi en vitamines et mineraux (aliment moyen)"
+    ]
+  },
+  {
+    "code": "32140",
+    "en": "Oat flakes",
+    "fr": "Flocons d'avoine",
+    "ru": "Хлопья овсяные",
+    "aliases": [
+      "flocons d'avoine"
+    ]
+  },
+  {
+    "code": "32141",
+    "en": "Muesli, not fortified (average food)",
+    "fr": "Muesli non enrichi en vitamines et minéraux (aliment moyen)",
+    "ru": "Мюсли без витаминно-минерального обогащения (усреднённые данные)",
+    "aliases": [
+      "muesli non enrichi en vitamines et mineraux (aliment moyen)"
+    ]
+  },
+  {
+    "code": "32142",
+    "en": "Breakfast cereals, puffed or extruded, with honey or caramel, fortified with vitamins and minerals",
+    "fr": "Céréales pour petit déjeuner au miel ou caramel, soufflées ou extrudées, enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с мёдом или карамелью, воздушный или экструзионный, обогащённый витаминами и минералами",
+    "aliases": [
+      "cereales pour petit dejeuner au miel ou caramel, soufflees ou extrudees, enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32143",
+    "en": "Breakfast cereals, puffed or extruded, with honey or caramel, not fortified",
+    "fr": "Céréales pour petit déjeuner au miel ou caramel, soufflées ou extrudées, non enrichies en vitamines et minéraux",
+    "ru": "Сухой завтрак с мёдом или карамелью, воздушный или экструзионный, без витаминно-минерального обогащения",
+    "aliases": [
+      "cereales pour petit dejeuner au miel ou caramel, soufflees ou extrudees, non enrichies en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32144",
+    "en": "Granola with nuts and/or seeds only, fortified with vitamins and minerals",
+    "fr": "Muesli croustillant aux fruits à coque et/ou graines uniquement, enrichi en vitamines et minéraux",
+    "ru": "Мюсли хрустящие, из добавок только орехи или семена, обогащённые витаминами и минералами",
+    "aliases": [
+      "muesli croustillant aux fruits a coque et/ou graines uniquement, enrichi en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "32145",
+    "en": "Granola with nuts and/or seeds only, not fortified",
+    "fr": "Muesli croustillant aux fruits à coque et/ou graines uniquement, non enrichi en vitamines et minéraux",
+    "ru": "Мюсли хрустящие, из добавок только орехи или семена, без витаминно-минерального обогащения",
+    "aliases": [
+      "muesli croustillant aux fruits a coque et/ou graines uniquement, non enrichi en vitamines et mineraux"
     ]
   },
   {
