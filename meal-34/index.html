@@ -2818,7 +2818,7 @@ function rebuildLib(){
   if(typeof MealUSDA!=='undefined') LIST=LIST.filter(function(f){var replacement=MealUSDA.legacyReplacement(f.id);return !replacement||!FOODS[replacement]});
   /* карточка Foundation без калорий (USDA не дал энергию: азимина, масла, изюм) — не в поиске и не у бота; открывается по id,
      записи с ней целы (решение Астамура 09.12.2026: калории — минимум) */
-  LIST=LIST.filter(function(f){ return f.catalogDataset!=='foundation'||f.k!=null });   // 09.12.2026, Астамур: карточки Foundation без калорий в поиск и боту не идут, в базе остаются
+  LIST=LIST.filter(function(f){ return (f.catalogDataset!=='foundation'&&f.catalogSource!=='CIQUAL')||f.k!=null });   // 09.12.2026, Астамур: карточки Foundation без калорий в поиск и боту не идут, в базе остаются
   if(typeof MealSources!=='undefined'){ DB.foodSources=MealSources.preferences(DB); LIST=LIST.filter(function(f){return MealSources.available(DB,f)}) }
   var wordSet=new Set();
   LIST.forEach(function(f){ (f.src==='BLS'&&f.id.indexOf('bls:')===0?f.w.slice(0,1):f.w).forEach(function(w){

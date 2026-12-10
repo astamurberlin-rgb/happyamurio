@@ -5528,4 +5528,15 @@ S += [
     dict(id="Уф-19", clock=D, mode="rec", msgs=["10 г olivenöl"], want=[("масло олив", 10)]),
     dict(id="Уф-20", clock=D, mode="rec", msgs=["нерафинированное оливковое масло 10 г"], want=[("масло олив", 10)]),
     dict(id="Уф-21", clock=D, mode="rec", msgs=["ложка оливкового масла extra virgin"], want=[("масло олив", None)]),
+    # --- Codex: Ciqual ---
+    dict(id="Сq-01", clock=D, mode="rec", msgs=["андуй из гемене 100 г"], want=[("андуй", 100, {"fid":"ciqual:8501"})]),
+    dict(id="Сq-02", clock=D, mode="rec", msgs=["Andouille de Guéméné 50 г"], want=[("андуй", 50, {"fid":"ciqual:8501"})]),
+    dict(id="Сq-03", clock=D, mode="rec", msgs=["Chitterling sausage from Guéméné 70 г"], want=[("андуй", 70, {"fid":"ciqual:8501"})]),
+    dict(id="Сq-04", clock=D, mode="rec", msgs=["пелардон 40 г"], want=[("пелардон", 40, {"fid":"ciqual:12831"})]),
+    dict(id="Сq-05", clock=D, mode="rec", msgs=["млухия 80 г"], want=[("млухия", 80, {"fid":"ciqual:25175"})]),
+    dict(id="Сq-06", clock=D, mode="none", msgs=["сколько белка в 100 г андуя из Гемене"], reply="18"),
+    dict(id="Сq-07", clock=D, mode="rec", msgs=["молоко 200 мл"], want=[("молоко 2,5", 200)], ok="()=>!day(curDate).items.some(it=>String(it.fid).startsWith('ciqual:'))"),
+    dict(id="Сq-08", clock=D, mode="rec", msgs=["добавь банан 100 г"], want=[("банан", 100)], ok="()=>!day(curDate).items.some(it=>String(it.fid).startsWith('ciqual:'))"),
+    dict(id="Сq-09", clock=D, mode="rec", msgs=["добавь хлеб 50 г"], want=[("хлеб", 50)], ok="()=>!day(curDate).items.some(it=>String(it.fid).startsWith('ciqual:'))"),
+    dict(id="Сq-10", clock=D, mode="rec", msgs=["добавь курицу 80 г"], want=[("куриц", 80)], ok="()=>!day(curDate).items.some(it=>String(it.fid).startsWith('ciqual:'))"),
 ]

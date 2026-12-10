@@ -36,7 +36,7 @@ function owns(f){return !!(f&&f.catalogSource==='CIQUAL'&&/^ciqual:/.test(String
 function append(db,dict,arr){
  if(state!=='ok'||(root.MealSources&&!root.MealSources.enabled(db,ID)))return;
  var have=new Set(arr.map(function(x){return x.id}));
- list.forEach(function(id){var saved=foods[id];if(root.MealProducts.value(saved,'kcal')==null)return;var f=Object.assign({},saved);f.por=Object.assign({},saved.por||{});f.names=Object.assign({},saved.names);f.w=saved.w.slice();f.n=name(f);dict[id]=f;if(!have.has(id)){have.add(id);arr.push(f)}else{var i=arr.findIndex(function(x){return x.id===id});arr[i]=f}});
+ list.forEach(function(id){var saved=foods[id],f=Object.assign({},saved);f.por=Object.assign({},saved.por||{});f.names=Object.assign({},saved.names);f.w=saved.w.slice();f.n=name(f);dict[id]=f;if(!have.has(id)){have.add(id);arr.push(f)}else{var i=arr.findIndex(function(x){return x.id===id});arr[i]=f}});
 }
 function refresh(){if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();if(root.MealCatalog)root.MealCatalog.renderSettings()}
 function load(force){
