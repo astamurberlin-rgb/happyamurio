@@ -5227,6 +5227,16 @@ var MealBot=(function(){
     if(r.fid) return actFav(S,on,r.fid);
     return p(esc(A.answer_pick))+chips(r.alts.map(function(id){ return ['act:fav:'+(on?1:0)+':'+id,FOODS[id].n] }));
   }
+  /* «добавь это в избранное», «добавь в избранное» сразу после записи — продукт последней записи этого диалога (одна строка, не отменена).
+     Без записи или строк несколько — спросить, что добавить; глагол «добавь» продуктом не ищется (иначе — «Фосфатная добавка») */
+  function actFavLast(S,on){
+    var A=actData().favorites, cs=S.commits||[];
+    for(var i=cs.length-1;i>=0;i--){ var c=cs[i]; if(!c.add||!c.add.length) continue; if(c.undone) break;
+      if(c.add.length!==1||(S.turn||0)-(c.turn||0)>2) break;
+      var a=c.add[0], it=((DB.days[a.date]||{}).items||[]).filter(function(x){ return x===a.item||x.id&&x.id===a.item.id })[0];
+      if(it&&FOODS[it.fid]) return actFav(S,on,it.fid); break }
+    return p(esc(on?A.answer_which_add:A.answer_which_remove));
+  }
   function actFavList(){
     var A=actData().favorites, L=(DB.favs||[]).filter(function(id){ return FOODS[id] });
     if(!L.length) return p(esc(A.answer_list_empty));
@@ -6043,10 +6053,14 @@ var MealBot=(function(){
         var item=clean.replace(scope,' ').replace(/\s+/g,' ').trim();
         var order=new RegExp('^(?:'+verb+') (.+)$|^(.+) (?:'+verb+')$').exec(item);
         var what=order&&(order[1]||order[2]);
+        if(new RegExp('(?:^| )(?:'+verb+')(?: |$)').test(item)&&actRx(F.this_words).test(item.replace(new RegExp('(?:^| )(?:'+verb+')(?: |$)'),' ').trim())) return actFavLast(S,on);
         if(what&&(!on||tokensOf(what).length)&&(order[1]||!actRx(F.unsafe_subject).test(what)))
           return actFavSaid(S,on,what);
       }
-      if((m0=t.match(actRx(F.add_short)))&&tokensOf(m0[1]).length) return actFavSaid(S,true,m0[1]);
+      if((m0=t.match(actRx(F.add_short)))&&tokensOf(m0[1]).length){
+        var rest=m0[1].replace(new RegExp('^(?:'+F.add_verb+')(?: |$)'),'').trim();
+        if(rest!==m0[1]&&actRx(F.this_words).test(rest)) return actFavLast(S,true);
+        return actFavSaid(S,true,m0[1]) }
     }
     var Fa=A.fasting;
     if(Fa&&actFastOK()){ if(actRx(Fa.off).test(t)) return actFastSet(S,false);
