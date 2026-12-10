@@ -2100,7 +2100,9 @@
       const metric = DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => DaySpeech.has(spoken, DaySpeech.clean(n))));
       let rows = [];
       try { rows = window.DayLinkFindings(metric?.k) || []; } catch (e) { rows = []; }
-      const S = W.say, low = t => t[0].toLocaleLowerCase('ru') + t.slice(1), shown = rows.slice(0, 4), rest = rows.length - shown.length;
+      const S = W.say, low = t => t[0].toLocaleLowerCase('ru') + t.slice(1), 
+        // Общий вопрос — по одной, самой сильной, связи на отметку: иначе одна отметка займёт весь ответ.
+        shown = (metric ? rows : rows.filter((r, i) => rows.findIndex(x => x.name === r.name) === i)).slice(0, 4), rest = rows.length - shown.length;
       text = !rows.length ? (metric ? S.linksNoneFor.replace('%s', metric.t) : S.linksNone)
         : [S.linksLead, ...shown.map(r => S.linksLine.replace('%s', r.name).replace('%s', low(r.metric)).replace('%s', low(r.text)).replace('%s', r.meta)),
           ...(rest > 0 ? [S.linksMore.replace('%s', rest + ' ' + ruPlural(rest, ['связь', 'связи', 'связей']))] : []), S.linksNote].join('\n');
