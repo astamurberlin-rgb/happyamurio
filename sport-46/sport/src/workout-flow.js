@@ -1227,12 +1227,11 @@ window.addEventListener('click',ev=>{
   // «Отменить» последним пунктом (Астамур 10.12.2026): просто выходит из «Выбрать» и «Редактировать», ничего не удаляет и не откатывает.
   else if(what==='cancel'){wfModesOff();wfPlanRender();}
   else if(what==='save')editTemplate(null,true);
-  else if(what==='discard'){const d=document.createElement('button');d.dataset.action='discard-active';d.hidden=true;document.body.append(d);d.click();d.remove();}
   return;}
  if(wfBarMenuClose())return;
  const card=b.dataset.action==='wf-card-more',m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-bar-menu';m.setAttribute('role','menu');m.setAttribute('aria-label','Действия с тренировкой');
  m.innerHTML=card?wfBarCardItems(b.dataset.id)
-  :`<button type="button" role="menuitem" data-wf-bar="save">Сохранить в «Мои тренировки»</button><button type="button" role="menuitem" class="danger" data-wf-bar="discard">Удалить черновик</button>`;
+  :`<button type="button" role="menuitem" data-wf-bar="save">Сохранить в «Мои тренировки»</button>`; // «Удалить черновик» убран (Астамур 10.12.2026): в идущей тренировке не нужен.
  document.body.append(m);const r=b.getBoundingClientRect(),w=m.offsetWidth;
  m.style.left=Math.max(8,Math.min(innerWidth-w-8,r.right-w))+'px';m.style.top=Math.round(r.bottom+4)+'px';
  b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});
