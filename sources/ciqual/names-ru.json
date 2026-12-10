@@ -12192,12 +12192,147 @@
     ]
   },
   {
+    "code": "19500",
+    "en": "Fermented milk drink, flavoured, with sweetener(s), reduced sugar, 0% fat, with L Casei",
+    "fr": "Lait fermenté à boire, aromatisé, avec édulcorants, allégé en sucres, 0% MG, au L Casei",
+    "ru": "Питьевой кисломолочный напиток, ароматизированный, с подсластителями, с пониженным содержанием сахаров, 0 % жира, с лактобактериями казеи",
+    "aliases": [
+      "lait fermente a boire, aromatise, avec edulcorants, allege en sucres, 0% mg, au l casei"
+    ]
+  },
+  {
+    "code": "19501",
+    "en": "Quark, plain or with fruits (average)",
+    "fr": "Fromage blanc, nature ou aux fruits (aliment moyen)",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок или с фруктами (усреднённый продукт)",
+    "aliases": [
+      "fromage blanc, nature ou aux fruits (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19508",
+    "en": "Fermented milk drink, flavoured, with sugar(s)",
+    "fr": "Lait fermenté ou yaourt à boire, aromatisé, sucré",
+    "ru": "Кисломолочный напиток или питьевой йогурт, ароматизированный, с сахаром",
+    "aliases": [
+      "lait fermente ou yaourt a boire, aromatise, sucre"
+    ]
+  },
+  {
+    "code": "19516",
+    "en": "Fermented milk drink, flavoured, with sugar(s), with L Casei",
+    "fr": "Lait fermenté à boire, aromatisé, sucré, au L Casei",
+    "ru": "Питьевой кисломолочный напиток, ароматизированный, с сахаром, с лактобактериями казеи",
+    "aliases": [
+      "lait fermente a boire, aromatise, sucre, au l casei"
+    ]
+  },
+  {
+    "code": "19534",
+    "en": "Fermented milk drink, flavoured, with sugar(s), fortified with vitamin D",
+    "fr": "Lait fermenté ou yaourt à boire, aromatisé, sucré, enrichi en vitamine D",
+    "ru": "Кисломолочный напиток или питьевой йогурт, ароматизированный, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "lait fermente ou yaourt a boire, aromatise, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19535",
+    "en": "Fermented milk drink, with fruits, with sugar(s)",
+    "fr": "Lait fermenté ou yaourt à boire, aux fruits, sucré",
+    "ru": "Кисломолочный напиток или питьевой йогурт, с фруктами, с сахаром",
+    "aliases": [
+      "lait fermente ou yaourt a boire, aux fruits, sucre"
+    ]
+  },
+  {
+    "code": "19536",
+    "en": "Fermented milk drink, with fruits, with sugar(s), fortified with vitamin D",
+    "fr": "Lait fermenté ou yaourt à boire, aux fruits, sucré, enrichi en vitamine D",
+    "ru": "Кисломолочный напиток или питьевой йогурт, с фруктами, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "lait fermente ou yaourt a boire, aux fruits, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19538",
+    "en": "Fermented milk drink, plain, with sugar(s), with L Casei",
+    "fr": "Lait fermenté à boire, nature, sucré, au L Casei",
+    "ru": "Питьевой кисломолочный напиток, без вкусовых добавок, с сахаром, с лактобактериями казеи",
+    "aliases": [
+      "lait fermente a boire, nature, sucre, au l casei"
+    ]
+  },
+  {
+    "code": "19539",
+    "en": "Fermented milk, yogurt type with bifidus, flavoured, with sugar(s)",
+    "fr": "Lait fermenté type yaourt au bifidus, aromatisé, sucré",
+    "ru": "Кисломолочный продукт типа йогурта с бифидобактериями, ароматизированный, с сахаром",
+    "aliases": [
+      "lait fermente type yaourt au bifidus, aromatise, sucre"
+    ]
+  },
+  {
+    "code": "19541",
+    "en": "Fermented milk, yogurt type with bifidus, with fruits, 0% fat, with sweetener(s)",
+    "fr": "Lait fermenté type yaourt au bifidus, aux fruits, 0% MG, avec édulcorants",
+    "ru": "Кисломолочный продукт типа йогурта с бифидобактериями, с фруктами, 0 % жира, с подсластителями",
+    "aliases": [
+      "lait fermente type yaourt au bifidus, aux fruits, 0% mg, avec edulcorants"
+    ]
+  },
+  {
+    "code": "19542",
+    "en": "Fermented milk, yogurt type with bifidus, with fruits, with sugar(s)",
+    "fr": "Lait fermenté type yaourt au bifidus, aux fruits, sucré",
+    "ru": "Кисломолочный продукт типа йогурта с бифидобактериями, с фруктами, с сахаром",
+    "aliases": [
+      "lait fermente type yaourt au bifidus, aux fruits, sucre"
+    ]
+  },
+  {
+    "code": "19543",
+    "en": "Fermented milk, yogurt type with sterol esters, with fruits, 0% fat, with sweetener(s)",
+    "fr": "Lait fermenté type yaourt aux esters de stérol, aux fruits, 0% MG, avec édulcorants",
+    "ru": "Кисломолочный продукт типа йогурта с эфирами стеролов, с фруктами, 0 % жира, с подсластителями",
+    "aliases": [
+      "lait fermente type yaourt aux esters de sterol, aux fruits, 0% mg, avec edulcorants"
+    ]
+  },
+  {
+    "code": "19544",
+    "en": "Fermented milk, yogurt type with bifidus, plain, 0% fat",
+    "fr": "Lait fermenté type yaourt au bifidus, nature, 0% MG",
+    "ru": "Кисломолочный продукт типа йогурта с бифидобактериями, без вкусовых добавок, 0 % жира",
+    "aliases": [
+      "lait fermente type yaourt au bifidus, nature, 0% mg"
+    ]
+  },
+  {
+    "code": "19546",
+    "en": "Fermented milk, yogurt type with bifidus, plain",
+    "fr": "Lait fermenté type yaourt au bifidus, nature",
+    "ru": "Кисломолочный продукт типа йогурта с бифидобактериями, без вкусовых добавок",
+    "aliases": [
+      "lait fermente type yaourt au bifidus, nature"
+    ]
+  },
+  {
     "code": "19550",
     "en": "Yogurt, Greek-style, ewe's milk",
     "fr": "Yaourt à la grecque nature, au lait de brebis",
     "ru": "Йогурт по-гречески без вкусовых добавок, из овечьего молока",
     "aliases": [
       "yaourt a la grecque nature, au lait de brebis"
+    ]
+  },
+  {
+    "code": "19551",
+    "en": "Fermented milk drink, flavoured, with sugar(s), fortified with vitamin D, with L Casei",
+    "fr": "Lait fermenté à boire, aromatisé, sucré,  enrichi en vitamine D, au L Casei",
+    "ru": "Питьевой кисломолочный напиток, ароматизированный, с сахаром, обогащённый витамином D, с лактобактериями казеи",
+    "aliases": [
+      "lait fermente a boire, aromatise, sucre,  enrichi en vitamine d, au l casei"
     ]
   },
   {
@@ -12261,6 +12396,15 @@
     "ru": "Йогурт или другой кисломолочный продукт, ароматизированный, 0 % жира, с подсластителями",
     "aliases": [
       "yaourt ou lait fermente, aromatise, 0% mg, avec edulcorants"
+    ]
+  },
+  {
+    "code": "19572",
+    "en": "Fresh cream cheese, petit-suisse type, chocolate flavoured, with sugar(s)",
+    "fr": "Fromage frais type petit suisse, aromatisé chocolat, sucré",
+    "ru": "Свежий сыр типа пти-сюис, со вкусом шоколада, с сахаром",
+    "aliases": [
+      "fromage frais type petit suisse, aromatise chocolat, sucre"
     ]
   },
   {
@@ -12471,6 +12615,177 @@
     ]
   },
   {
+    "code": "19638",
+    "en": "Drained soft fresh cheese, with fruit sauce",
+    "fr": "Faisselle au coulis de fruits",
+    "ru": "Свежий сыр фессель с фруктовым соусом",
+    "aliases": [
+      "faisselle au coulis de fruits"
+    ]
+  },
+  {
+    "code": "19639",
+    "en": "Drained soft fresh cheese, 0% fat",
+    "fr": "Faisselle, 0% MG",
+    "ru": "Свежий сыр фессель, 0 % жира",
+    "aliases": [
+      "faisselle, 0% mg"
+    ]
+  },
+  {
+    "code": "19641",
+    "en": "Drained soft fresh cheese, around 6% fat",
+    "fr": "Faisselle, 6% MG environ",
+    "ru": "Свежий сыр фессель, около 6 % жира",
+    "aliases": [
+      "faisselle, 6% mg environ"
+    ]
+  },
+  {
+    "code": "19643",
+    "en": "Quark and whipped cream, on a fruit layer, with sugar(s)",
+    "fr": "Fromage blanc et crème fouettée, sur lit de fruits, sucré",
+    "ru": "Фромаж-блан со взбитыми сливками, с нижним слоем фруктов, с сахаром",
+    "aliases": [
+      "fromage blanc et creme fouettee, sur lit de fruits, sucre"
+    ]
+  },
+  {
+    "code": "19644",
+    "en": "Quark, plain, 0% fat",
+    "fr": "Fromage blanc, nature, 0% MG",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, 0 % жира",
+    "aliases": [
+      "fromage blanc, nature, 0% mg"
+    ]
+  },
+  {
+    "code": "19645",
+    "en": "Quark, plain, 0% fat, fortified with vitamin D",
+    "fr": "Fromage blanc, nature, 0% MG, enrichi en vitamine D",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, 0 % жира, обогащённый витамином D",
+    "aliases": [
+      "fromage blanc, nature, 0% mg, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19646",
+    "en": "Quark, plain, 2-3% fat",
+    "fr": "Fromage blanc, nature, 2-3% MG",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, 2–3 % жира",
+    "aliases": [
+      "fromage blanc, nature, 2-3% mg"
+    ]
+  },
+  {
+    "code": "19648",
+    "en": "Quark, plain, 2-3% fat, fortified with vitamin D",
+    "fr": "Fromage blanc, nature, 2-3% MG, enrichi en vitamine D",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, 2–3 % жира, обогащённый витамином D",
+    "aliases": [
+      "fromage blanc, nature, 2-3% mg, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19650",
+    "en": "Quark and whipped cream, plain",
+    "fr": "Fromage blanc et crème fouettée, nature",
+    "ru": "Фромаж-блан со взбитыми сливками, без вкусовых добавок",
+    "aliases": [
+      "fromage blanc et creme fouettee, nature"
+    ]
+  },
+  {
+    "code": "19654",
+    "en": "Quark or dairy specialty, with chocolate flakes, 7-8% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aux copeaux de chocolat, 7-8% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, с шоколадной стружкой, 7–8 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aux copeaux de chocolat, 7-8% mg, sucre"
+    ]
+  },
+  {
+    "code": "19656",
+    "en": "Quark or dairy specialty, with fruits, 0% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aux fruits, 0% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, с фруктами, 0 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aux fruits, 0% mg, sucre"
+    ]
+  },
+  {
+    "code": "19657",
+    "en": "Quark or dairy specialty, with fruits, 2-3% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aux fruits, 2-3% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, с фруктами, 2–3 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aux fruits, 2-3% mg, sucre"
+    ]
+  },
+  {
+    "code": "19659",
+    "en": "Quark or dairy specialty, with fruits, 7-8% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aux fruits, 6-7% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, с фруктами, 6–7 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aux fruits, 6-7% mg, sucre"
+    ]
+  },
+  {
+    "code": "19660",
+    "en": "Quark or dairy specialty, on a fruit layer, 7-8% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, sur lit de fruits, 7-8% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, с нижним слоем фруктов, 7–8 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, sur lit de fruits, 7-8% mg, sucre"
+    ]
+  },
+  {
+    "code": "19663",
+    "en": "Fresh cream cheese, petit-suisse type, plain, 0% fat",
+    "fr": "Fromage frais type petit suisse, nature, 0% MG",
+    "ru": "Свежий сыр типа пти-сюис, без вкусовых добавок, 0 % жира",
+    "aliases": [
+      "fromage frais type petit suisse, nature, 0% mg"
+    ]
+  },
+  {
+    "code": "19664",
+    "en": "Fresh cream cheese, petit-suisse type, plain, around 4% fat",
+    "fr": "Fromage frais type petit suisse, nature, 4% MG environ",
+    "ru": "Свежий сыр типа пти-сюис, без вкусовых добавок, около 4 % жира",
+    "aliases": [
+      "fromage frais type petit suisse, nature, 4% mg environ"
+    ]
+  },
+  {
+    "code": "19665",
+    "en": "Fresh cream cheese mousse, on a fruit layer, 0% fat, with sweetener(s), fortified with calcium and vitamin D",
+    "fr": "Mousse de fromage blanc sur lit de fruits, 0% MG, avec édulcorants, enrichie en calcium et vitamine D",
+    "ru": "Мусс из фромаж-блана с нижним слоем фруктов, 0 % жира, с подсластителями, обогащённый кальцием и витамином D",
+    "aliases": [
+      "mousse de fromage blanc sur lit de fruits, 0% mg, avec edulcorants, enrichie en calcium et vitamine d"
+    ]
+  },
+  {
+    "code": "19666",
+    "en": "Fresh cream cheese, petit-suisse type, plain, around 10% fat",
+    "fr": "Fromage frais type petit suisse, nature, 10% MG environ",
+    "ru": "Свежий сыр типа пти-сюис, без вкусовых добавок, около 10 % жира",
+    "aliases": [
+      "fromage frais type petit suisse, nature, 10% mg environ"
+    ]
+  },
+  {
+    "code": "19669",
+    "en": "Yoghurt, rich in protein, on a fruit layer, with sugar(s)",
+    "fr": "Spécialité laitière riche en protéines, sur lit de fruits, sucrée",
+    "ru": "Молочный продукт с высоким содержанием белка, с нижним слоем фруктов, с сахаром",
+    "aliases": [
+      "specialite laitiere riche en proteines, sur lit de fruits, sucree"
+    ]
+  },
+  {
     "code": "19671",
     "en": "Yogurt or fermented milk, with fruits or flavoured, 0% fat (average)",
     "fr": "Yaourt ou lait fermenté, aromatisé ou aux fruits, 0% MG (aliment moyen)",
@@ -12606,6 +12921,15 @@
     ]
   },
   {
+    "code": "19691",
+    "en": "Quark or dairy specialty, with fruits, 0% fat, with sweetener(s), with sugar(s), fortified with vitamin D",
+    "fr": "Fromage blanc ou spécialité laitière, aux fruits, 0% MG, avec édulcorants, sucré, enrichi en vitamine D",
+    "ru": "Фромаж-блан или молочный продукт, с фруктами, 0 % жира, с подсластителями, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aux fruits, 0% mg, avec edulcorants, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
     "code": "19692",
     "en": "Soy dessert, with fruits, with sugar(s), fortified with calcium, fermented, refrigerated",
     "fr": "Dessert au soja, aux fruits, sucré, enrichi en calcium, fermenté, rayon frais",
@@ -12651,6 +12975,15 @@
     ]
   },
   {
+    "code": "19697",
+    "en": "Quark or dairy specialty, flavoured, 0% fat, with sweetener(s), with sugar(s), fortified with vitamin D",
+    "fr": "Fromage blanc ou spécialité laitière, aromatisé, 0% MG, avec édulcorants, sucré, enrichi en vitamine D",
+    "ru": "Фромаж-блан или молочный продукт, ароматизированный, 0 % жира, с подсластителями, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aromatise, 0% mg, avec edulcorants, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
     "code": "19698",
     "en": "Tiramisu with coffee, refrigerated",
     "fr": "Tiramisu au café, rayon frais",
@@ -12669,12 +13002,165 @@
     ]
   },
   {
+    "code": "19705",
+    "en": "Quark or dairy specialty, flavoured, 0% fat, with sweetener(s), with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aromatisé, 0% MG, avec édulcorants, sucré",
+    "ru": "Фромаж-блан или молочный продукт, ароматизированный, 0 % жира, с подсластителями, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aromatise, 0% mg, avec edulcorants, sucre"
+    ]
+  },
+  {
+    "code": "19707",
+    "en": "Quark or dairy specialty, on a fruit layer, 0% fat, with sweetener(s), with sugar(s), fortified with vitamin D",
+    "fr": "Fromage blanc ou spécialité laitière, sur lit de fruits, 0% MG, avec édulcorants, sucré, enrichi en vitamine D",
+    "ru": "Фромаж-блан или молочный продукт, с нижним слоем фруктов, 0 % жира, с подсластителями, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, sur lit de fruits, 0% mg, avec edulcorants, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19708",
+    "en": "Quark or dairy specialty, on a fruit layer, 0% fat, with sweetener(s), no added sugars, fortified with vitamin D",
+    "fr": "Fromage blanc ou spécialité laitière, sur lit de fruits, 0% MG, avec édulcorants, sans sucres ajoutés, enrichi en vitamine D",
+    "ru": "Фромаж-блан или молочный продукт, с нижним слоем фруктов, 0 % жира, с подсластителями, без добавленных сахаров, обогащённый витамином D",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, sur lit de fruits, 0% mg, avec edulcorants, sans sucres ajoutes, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19709",
+    "en": "Quark or dairy specialty, flavoured, 0% fat, with sweetener(s), no added sugars",
+    "fr": "Fromage blanc ou spécialité laitière, aromatisé, 0% MG, avec édulcorants, sans sucres ajoutés",
+    "ru": "Фромаж-блан или молочный продукт, ароматизированный, 0 % жира, с подсластителями, без добавленных сахаров",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aromatise, 0% mg, avec edulcorants, sans sucres ajoutes"
+    ]
+  },
+  {
+    "code": "19711",
+    "en": "Quark, plain, 7-8% fat",
+    "fr": "Fromage blanc, nature, 7-8% MG",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, 7–8 % жира",
+    "aliases": [
+      "fromage blanc, nature, 7-8% mg"
+    ]
+  },
+  {
+    "code": "19712",
+    "en": "Quark from ewe's milk, plain, around 5% fat",
+    "fr": "Fromage blanc, nature, au lait de brebis, 5% MG environ",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, из овечьего молока, около 5 % жира",
+    "aliases": [
+      "fromage blanc, nature, au lait de brebis, 5% mg environ"
+    ]
+  },
+  {
+    "code": "19713",
+    "en": "Quark from goat's milk, plain, around 7% fat",
+    "fr": "Fromage blanc, nature, au lait de chèvre, 7% MG environ",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, из козьего молока, около 7 % жира",
+    "aliases": [
+      "fromage blanc, nature, au lait de chevre, 7% mg environ"
+    ]
+  },
+  {
+    "code": "19714",
+    "en": "Quark or dairy specialty, flavoured, 0% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aromatisé, 0% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, ароматизированный, 0 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aromatise, 0% mg, sucre"
+    ]
+  },
+  {
+    "code": "19715",
+    "en": "Quark or dairy specialty, flavoured, 2-3% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aromatisé, 2-3% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, ароматизированный, 2–3 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aromatise, 2-3% mg, sucre"
+    ]
+  },
+  {
+    "code": "19716",
+    "en": "Quark, plain, 2-3% fat, with sugar(s)",
+    "fr": "Fromage blanc, nature, 2-3% MG, sucré",
+    "ru": "Свежий сыр фромаж-блан, без вкусовых добавок, 2–3 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc, nature, 2-3% mg, sucre"
+    ]
+  },
+  {
+    "code": "19718",
+    "en": "Quark or dairy specialty, flavoured,  7-8% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, aromatisé, 7-8% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, ароматизированный, 7–8 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, aromatise, 7-8% mg, sucre"
+    ]
+  },
+  {
+    "code": "19719",
+    "en": "Fresh cream cheese, petit-suisse type, with fruits, 2-3% fat, with sugar(s)",
+    "fr": "Fromage frais type petit suisse, aux fruits, 2-3% MG, sucré",
+    "ru": "Свежий сыр типа пти-сюис, с фруктами, 2–3 % жира, с сахаром",
+    "aliases": [
+      "fromage frais type petit suisse, aux fruits, 2-3% mg, sucre"
+    ]
+  },
+  {
+    "code": "19720",
+    "en": "Fresh cream cheese, petit-suisse type, with fruits, 2-3% fat, with sugar(s), fortified with vitamin D",
+    "fr": "Fromage frais type petit suisse, aux fruits, 2-3% MG, sucré, enrichi en vitamine D",
+    "ru": "Свежий сыр типа пти-сюис, с фруктами, 2–3 % жира, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "fromage frais type petit suisse, aux fruits, 2-3% mg, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19721",
+    "en": "Fresh cream cheese, petit-suisse type, flavoured, 2-3% fat, with sugar(s)",
+    "fr": "Fromage frais type petit suisse, aromatisé, 2-3% MG, sucré",
+    "ru": "Свежий сыр типа пти-сюис, ароматизированный, 2–3 % жира, с сахаром",
+    "aliases": [
+      "fromage frais type petit suisse, aromatise, 2-3% mg, sucre"
+    ]
+  },
+  {
+    "code": "19722",
+    "en": "Fresh cream cheese, petit-suisse type, flavoured, 2-3% fat, with sugar(s), fortified with vitamin D",
+    "fr": "Fromage frais type petit suisse, aromatisé, 2-3% MG, sucré, enrichi en vitamine D",
+    "ru": "Свежий сыр типа пти-сюис, ароматизированный, 2–3 % жира, с сахаром, обогащённый витамином D",
+    "aliases": [
+      "fromage frais type petit suisse, aromatise, 2-3% mg, sucre, enrichi en vitamine d"
+    ]
+  },
+  {
     "code": "19723",
     "en": "Yogurt or fermented milk, plain, fortified with vitamin D",
     "fr": "Yaourt ou lait fermenté, nature, enrichi en vitamine D",
     "ru": "Йогурт или другой кисломолочный продукт, без вкусовых добавок, обогащённый витамином D",
     "aliases": [
       "yaourt ou lait fermente, nature, enrichi en vitamine d"
+    ]
+  },
+  {
+    "code": "19724",
+    "en": "Yoghurt, rich in protein, plain",
+    "fr": "Spécialité laitière riche en protéines, nature",
+    "ru": "Молочный продукт с высоким содержанием белка, без вкусовых добавок",
+    "aliases": [
+      "specialite laitiere riche en proteines, nature"
+    ]
+  },
+  {
+    "code": "19725",
+    "en": "Quark or dairy specialty, on a fruit layer, 0% fat, with sugar(s)",
+    "fr": "Fromage blanc ou spécialité laitière, sur lit de fruits, 0% MG, sucré",
+    "ru": "Фромаж-блан или молочный продукт, с нижним слоем фруктов, 0 % жира, с сахаром",
+    "aliases": [
+      "fromage blanc ou specialite laitiere, sur lit de fruits, 0% mg, sucre"
     ]
   },
   {
@@ -12711,6 +13197,24 @@
     "ru": "Йогурт или другой кисломолочный продукт, с нижним слоем фруктов, со сливками, с сахаром",
     "aliases": [
       "yaourt ou lait fermente, sur lit de fruits, a la creme, sucre"
+    ]
+  },
+  {
+    "code": "19801",
+    "en": "Fermented milk drink, plain, skimmed milk",
+    "fr": "Lait fermenté à boire ou lait ribot, nature, maigre",
+    "ru": "Питьевой кисломолочный напиток или бретонская пахта рибо, без вкусовых добавок, нежирный",
+    "aliases": [
+      "lait fermente a boire ou lait ribot, nature, maigre"
+    ]
+  },
+  {
+    "code": "19805",
+    "en": "Fermented milk drink, plain, whole milk",
+    "fr": "Lait fermenté à boire ou lait ribot, nature, au lait entier",
+    "ru": "Питьевой кисломолочный напиток или бретонская пахта рибо, без вкусовых добавок, из цельного молока",
+    "aliases": [
+      "lait fermente a boire ou lait ribot, nature, au lait entier"
     ]
   },
   {
@@ -12756,6 +13260,15 @@
     "ru": "Дзадзики на основе свежего сыра, в заводской упаковке",
     "aliases": [
       "tzatziki a base de fromage frais, preemballe"
+    ]
+  },
+  {
+    "code": "19865",
+    "en": "Milk kefir",
+    "fr": "Kéfir de lait",
+    "ru": "Молочный кефир",
+    "aliases": [
+      "kefir de lait"
     ]
   },
   {
