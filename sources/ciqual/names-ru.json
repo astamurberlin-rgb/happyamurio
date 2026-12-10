@@ -11092,12 +11092,66 @@
     ]
   },
   {
+    "code": "18003",
+    "en": "Coffee, ground",
+    "fr": "Café, moulu",
+    "ru": "Кофе молотый",
+    "aliases": [
+      "cafe, moulu"
+    ]
+  },
+  {
+    "code": "18004",
+    "en": "Coffee, non instant no added sugars, ready-to-drink",
+    "fr": "Café, non instantané, sans sucres ajoutés, prêt à boire",
+    "ru": "Кофе заварной без добавленных сахаров, готовый напиток",
+    "aliases": [
+      "cafe, non instantane, sans sucres ajoutes, pret a boire"
+    ]
+  },
+  {
+    "code": "18005",
+    "en": "Coffee, powder, instant",
+    "fr": "Café, poudre soluble",
+    "ru": "Кофе растворимый, порошок",
+    "aliases": [
+      "cafe, poudre soluble"
+    ]
+  },
+  {
+    "code": "18007",
+    "en": "Cocktail, alcohol-free (juices based cocktail without syrup)",
+    "fr": "Cocktail ou boisson apéritive sans alcool à base de jus de fruits sans sirop",
+    "ru": "Безалкогольный коктейль или аперитив на основе фруктового сока без сиропа",
+    "aliases": [
+      "cocktail ou boisson aperitive sans alcool a base de jus de fruits sans sirop"
+    ]
+  },
+  {
     "code": "18009",
     "en": "Mineral sparkling water, bottled, lightly mineralized (average)",
     "fr": "Eau minérale, embouteillée, faiblement minéralisée (aliment moyen)",
     "ru": "Минеральная вода бутилированная, слабой минерализации (усреднённые данные)",
     "aliases": [
       "eau minerale, embouteillee, faiblement mineralisee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18010",
+    "en": "Lemonade, with sugar(s)",
+    "fr": "Limonade, sucrée",
+    "ru": "Лимонад с сахаром",
+    "aliases": [
+      "limonade, sucree"
+    ]
+  },
+  {
+    "code": "18011",
+    "en": "Coconut water",
+    "fr": "Eau de coco",
+    "ru": "Кокосовая вода",
+    "aliases": [
+      "eau de coco"
     ]
   },
   {
@@ -11110,12 +11164,57 @@
     ]
   },
   {
+    "code": "18013",
+    "en": "Tonic drink, no added sugars, with sweetener(s)",
+    "fr": "Tonic ou bitter, sans sucres ajoutés, avec édulcorants",
+    "ru": "Тоник или биттер без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "tonic ou bitter, sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18014",
+    "en": "Tonic drink, with sugar(s) and sweetener(s)",
+    "fr": "Tonic ou bitter, sucré, avec édulcorants",
+    "ru": "Тоник или биттер с сахаром и подсластителями",
+    "aliases": [
+      "tonic ou bitter, sucre, avec edulcorants"
+    ]
+  },
+  {
     "code": "18015",
     "en": "Still soft drink with tea extract, with sugar(s) and sweetener(s)",
     "fr": "Boisson au thé, aromatisée, sucrée, avec édulcorants",
     "ru": "Чайный напиток, ароматизированный, с сахаром, с подсластителями",
     "aliases": [
       "boisson au the, aromatisee, sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18016",
+    "en": "Lemonade, with sugar(s) and with sweetener(s)",
+    "fr": "Limonade, sucrée, avec édulcorants",
+    "ru": "Лимонад с сахаром и подсластителями",
+    "aliases": [
+      "limonade, sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18017",
+    "en": "Syrup, to be diluted, with sugar(s)",
+    "fr": "Sirop à diluer, sucré",
+    "ru": "Сироп для разведения, с сахаром",
+    "aliases": [
+      "sirop a diluer, sucre"
+    ]
+  },
+  {
+    "code": "18018",
+    "en": "Cola, with sugar(s)",
+    "fr": "Cola, sucré",
+    "ru": "Кола с сахаром",
+    "aliases": [
+      "cola, sucre"
     ]
   },
   {
@@ -11128,12 +11227,30 @@
     ]
   },
   {
+    "code": "18020",
+    "en": "Tea, brewed, no added sugars",
+    "fr": "Thé infusé, sans sucres ajoutés",
+    "ru": "Чай заваренный, без добавленных сахаров",
+    "aliases": [
+      "the infuse, sans sucres ajoutes"
+    ]
+  },
+  {
     "code": "18021",
     "en": "Still soft drink, fruit content <10%, no added sugars and with sweetener(s)",
     "fr": "Boisson plate aux fruits (teneur en fruits < 10%), sans sucres ajoutés, avec édulcorants",
     "ru": "Негазированный фруктовый напиток (менее 10 % фруктов), без добавленных сахаров, с подсластителями",
     "aliases": [
       "boisson plate aux fruits (teneur en fruits < 10%), sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18022",
+    "en": "Infusion, brewed, no added sugars",
+    "fr": "Tisane infusée ou infusion, sans sucres ajoutés",
+    "ru": "Травяной чай или настой, заваренный, без добавленных сахаров",
+    "aliases": [
+      "tisane infusee ou infusion, sans sucres ajoutes"
     ]
   },
   {
@@ -11152,6 +11269,15 @@
     "ru": "Негазированный фруктовый напиток (от 10 % до менее 50 % фруктов), с сахаром, с подсластителями",
     "aliases": [
       "boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18025",
+    "en": "Kombucha, prepacked",
+    "fr": "Kombucha, préemballé",
+    "ru": "Комбуча, фасованная",
+    "aliases": [
+      "kombucha, preemballe"
     ]
   },
   {
@@ -11206,6 +11332,33 @@
     "ru": "Газированный фруктовый напиток (от 10 % до менее 50 % фруктов), с сахаром, с подсластителями",
     "aliases": [
       "boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18035",
+    "en": "Lemonade, no added sugars, with sweetener(s)",
+    "fr": "Limonade, sans sucres ajoutés, avec édulcorants",
+    "ru": "Лимонад без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "limonade, sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18037",
+    "en": "Cola, with sugar(s) and with sweetener(s)",
+    "fr": "Cola, sucré, avec édulcorants",
+    "ru": "Кола с сахаром и подсластителями",
+    "aliases": [
+      "cola, sucre, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18039",
+    "en": "Lemonade with syrupwith sugar(s)",
+    "fr": "Diabolo (limonade et sirop), sucré",
+    "ru": "Диаболо (лимонад с сиропом), с сахаром",
+    "aliases": [
+      "diabolo (limonade et sirop), sucre"
     ]
   },
   {
@@ -11299,12 +11452,30 @@
     ]
   },
   {
+    "code": "18060",
+    "en": "Cola, without added sugars and with sweetener(s)",
+    "fr": "Cola, sans sucres ajoutés, avec édulcorants",
+    "ru": "Кола без добавленных сахаров, с подсластителями",
+    "aliases": [
+      "cola, sans sucres ajoutes, avec edulcorants"
+    ]
+  },
+  {
     "code": "18062",
     "en": "Still soft drink with tea extract, sugar and sweetener contents unknown (average)",
     "fr": "Boisson au thé, aromatisée, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
     "ru": "Чайный напиток, ароматизированный, содержание сахаров и подсластителей не указано (усреднённый продукт)",
     "aliases": [
       "boisson au the, aromatisee, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18063",
+    "en": "Cola, sugar(s) and sweetener(s) content unknown (average)",
+    "fr": "Cola, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Кола, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "cola, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
     ]
   },
   {
@@ -11335,6 +11506,69 @@
     ]
   },
   {
+    "code": "18067",
+    "en": "Cola, with sugar(s) and without caffeine",
+    "fr": "Cola, sucré, sans caféine",
+    "ru": "Кола с сахаром, без кофеина",
+    "aliases": [
+      "cola, sucre, sans cafeine"
+    ]
+  },
+  {
+    "code": "18068",
+    "en": "Cola, without added sugars, with sweetener(s) and no caffeine",
+    "fr": "Cola, sans sucres ajoutés, avec édulcorants, sans caféine",
+    "ru": "Кола без добавленных сахаров, с подсластителями, без кофеина",
+    "aliases": [
+      "cola, sans sucres ajoutes, avec edulcorants, sans cafeine"
+    ]
+  },
+  {
+    "code": "18069",
+    "en": "Decaffeinated coffee, powder, instant",
+    "fr": "Café, décaféiné, poudre soluble",
+    "ru": "Кофе без кофеина, растворимый порошок",
+    "aliases": [
+      "cafe, decafeine, poudre soluble"
+    ]
+  },
+  {
+    "code": "18070",
+    "en": "Decaffeinated non instant coffee, no added sugars, ready-to-drink",
+    "fr": "Café décaféiné, non instantané, sans sucres ajoutés, prêt à boire",
+    "ru": "Кофе заварной без кофеина и без добавленных сахаров, готовый напиток",
+    "aliases": [
+      "cafe decafeine, non instantane, sans sucres ajoutes, pret a boire"
+    ]
+  },
+  {
+    "code": "18071",
+    "en": "Espresso coffee non instant coffee, no added sugars, ready-to-drink",
+    "fr": "Café expresso, non instantané, sans sucres ajoutés, prêt à boire",
+    "ru": "Эспрессо заварной без добавленных сахаров, готовый напиток",
+    "aliases": [
+      "cafe expresso, non instantane, sans sucres ajoutes, pret a boire"
+    ]
+  },
+  {
+    "code": "18072",
+    "en": "Decaffeinated instant coffee, no added sugars, ready-to-drink",
+    "fr": "Café décaféiné, instantané, sans sucres ajoutés, prêt à boire",
+    "ru": "Кофе растворимый без кофеина и без добавленных сахаров, готовый напиток",
+    "aliases": [
+      "cafe decafeine, instantane, sans sucres ajoutes, pret a boire"
+    ]
+  },
+  {
+    "code": "18073",
+    "en": "Instant coffee, no added sugars, ready-to-drink",
+    "fr": "Café, instantané, sans sucres ajoutés, prêt à boire",
+    "ru": "Кофе растворимый без добавленных сахаров, готовый напиток",
+    "aliases": [
+      "cafe, instantane, sans sucres ajoutes, pret a boire"
+    ]
+  },
+  {
     "code": "18075",
     "en": "Still soft drink with tea extract, flavoured, with sugar(s)",
     "fr": "Boisson au thé, aromatisée, sucrée",
@@ -11344,12 +11578,66 @@
     ]
   },
   {
+    "code": "18076",
+    "en": "Tea leaf",
+    "fr": "Thé, feuille",
+    "ru": "Чайный лист",
+    "aliases": [
+      "the, feuille"
+    ]
+  },
+  {
     "code": "18078",
     "en": "Carbonated beverage or soft drink, without fruit, with sugar(s) and with sweetener(s)",
     "fr": "Boisson gazeuse aromatisée, sans fruit, sucrée, avec édulcorants",
     "ru": "Газированный ароматизированный напиток, без фруктов, с сахаром, с подсластителями",
     "aliases": [
       "boisson gazeuse aromatisee, sans fruit, sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18100",
+    "en": "Cocoa powder, no added sugars, powder, instant",
+    "fr": "Cacao, sans sucres ajoutés, poudre soluble",
+    "ru": "Какао без добавленных сахаров, растворимый порошок",
+    "aliases": [
+      "cacao, sans sucres ajoutes, poudre soluble"
+    ]
+  },
+  {
+    "code": "18101",
+    "en": "Cocoa or chocolate powder, for beverages, with sugar(s)",
+    "fr": "Poudre cacaotée ou au chocolat pour boisson, sucrée",
+    "ru": "Какао-смесь или шоколадная смесь для напитка, с сахаром",
+    "aliases": [
+      "poudre cacaotee ou au chocolat pour boisson, sucree"
+    ]
+  },
+  {
+    "code": "18102",
+    "en": "Malted cocoa or chocolate powder for beverage, with sugar(s), fortified with vitamins and minerals",
+    "fr": "Poudre maltée, cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines et minéraux",
+    "ru": "Солодовая смесь с какао или шоколадом для напитка, с сахаром, обогащённая витаминами и минеральными веществами",
+    "aliases": [
+      "poudre maltee, cacaotee ou au chocolat pour boisson, sucree, enrichie en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "18104",
+    "en": "Instant cocoa or chocolate beverage, with sugar(s), ready-to-drink (reconstituted with standard semi-skimmed milk)",
+    "fr": "Chocolat chaud, boisson instantanée, sucrée, prête à boire (reconstituée avec du lait demi-écrémé)",
+    "ru": "Горячий шоколад растворимый с сахаром, готовый напиток на частично обезжиренном молоке",
+    "aliases": [
+      "chocolat chaud, boisson instantanee, sucree, prete a boire (reconstituee avec du lait demi-ecreme)"
+    ]
+  },
+  {
+    "code": "18106",
+    "en": "Instant cocoa or chocolate beverage, with sugar(s), fortified with vitamins, ready-to-drink (reconstituted with semi-skimmed milk)",
+    "fr": "Chocolat chaud, boisson instantanée, sucrée, enrichie en vitamines, prête à boire (reconstituée avec du lait demi-écrémé)",
+    "ru": "Горячий шоколад растворимый с сахаром, обогащённый витаминами, готовый напиток на частично обезжиренном молоке",
+    "aliases": [
+      "chocolat chaud, boisson instantanee, sucree, enrichie en vitamines, prete a boire (reconstituee avec du lait demi-ecreme)"
     ]
   },
   {
@@ -11398,6 +11686,123 @@
     ]
   },
   {
+    "code": "18150",
+    "en": "Mix of chicory and coffee, powder, instant",
+    "fr": "Chicorée et café, poudre soluble",
+    "ru": "Цикорий и кофе, растворимый порошок",
+    "aliases": [
+      "chicoree et cafe, poudre soluble"
+    ]
+  },
+  {
+    "code": "18151",
+    "en": "Coffee with milk or white coffee or cappuccino, instant or non instant coffee, no added sugars, ready-to-drink",
+    "fr": "Café au lait, café crème ou cappuccino, instantané ou non, sans sucres ajoutés, prêt à boire",
+    "ru": "Кофе с молоком, кофе со сливками или капучино, растворимый или заварной, без добавленных сахаров, готовый напиток",
+    "aliases": [
+      "cafe au lait, cafe creme ou cappuccino, instantane ou non, sans sucres ajoutes, pret a boire"
+    ]
+  },
+  {
+    "code": "18152",
+    "en": "Chicory, powder, instant",
+    "fr": "Chicorée, poudre soluble",
+    "ru": "Цикорий растворимый, порошок",
+    "aliases": [
+      "chicoree, poudre soluble"
+    ]
+  },
+  {
+    "code": "18153",
+    "en": "Mix of chicory and coffee, instant, no added sugars, ready-to-drink (reconstituted with standard semi-skimmed milk)",
+    "fr": "Chicorée et café, instantané, sans sucres ajoutés, prête à boire (reconstituée avec du lait demi-écrémé)",
+    "ru": "Цикорий с кофе, растворимый, без добавленных сахаров, готовый напиток на частично обезжиренном молоке",
+    "aliases": [
+      "chicoree et cafe, instantane, sans sucres ajoutes, prete a boire (reconstituee avec du lait demi-ecreme)"
+    ]
+  },
+  {
+    "code": "18154",
+    "en": "Black tea, brewed, no added sugars",
+    "fr": "Thé noir, infusé, sans sucres ajoutés",
+    "ru": "Чай чёрный заваренный, без добавленных сахаров",
+    "aliases": [
+      "the noir, infuse, sans sucres ajoutes"
+    ]
+  },
+  {
+    "code": "18155",
+    "en": "Green tea, brewed, no added sugars",
+    "fr": "Thé vert, infusé, sans sucres ajoutés",
+    "ru": "Чай зелёный заваренный, без добавленных сахаров",
+    "aliases": [
+      "the vert, infuse, sans sucres ajoutes"
+    ]
+  },
+  {
+    "code": "18160",
+    "en": "Coffee with milk or cappuccino, powder, instant",
+    "fr": "Café au lait ou cappuccino, poudre soluble",
+    "ru": "Кофе с молоком или капучино, растворимый порошок",
+    "aliases": [
+      "cafe au lait ou cappuccino, poudre soluble"
+    ]
+  },
+  {
+    "code": "18161",
+    "en": "Instant chicory, no added sugars, ready-to-drink (reconstituted with standard semi-skimmed milk)",
+    "fr": "Chicorée, instantanée, sans sucres ajoutés, prête à boire (reconstituée avec du lait demi-écrémé)",
+    "ru": "Цикорий растворимый, без добавленных сахаров, готовый напиток на частично обезжиренном молоке",
+    "aliases": [
+      "chicoree, instantanee, sans sucres ajoutes, prete a boire (reconstituee avec du lait demi-ecreme)"
+    ]
+  },
+  {
+    "code": "18162",
+    "en": "Mix of chicory and coffee, instant, no added sugars, ready-to-drink (reconstituted with water)",
+    "fr": "Chicorée et café, instantané, sans sucres ajoutés, prête à boire (reconstituée avec de l'eau)",
+    "ru": "Цикорий с кофе, растворимый, без добавленных сахаров, готовый напиток на воде",
+    "aliases": [
+      "chicoree et cafe, instantane, sans sucres ajoutes, prete a boire (reconstituee avec de l'eau)"
+    ]
+  },
+  {
+    "code": "18163",
+    "en": "Coffee with milk or cappuccino with chocolate, powder, instant",
+    "fr": "Café au lait ou cappuccino au chocolat, poudre soluble",
+    "ru": "Кофе с молоком или шоколадный капучино, растворимый порошок",
+    "aliases": [
+      "cafe au lait ou cappuccino au chocolat, poudre soluble"
+    ]
+  },
+  {
+    "code": "18167",
+    "en": "Cocoa or chocolate powder, for beverages, with sugar(s), fortified with vitamins and minerals",
+    "fr": "Poudre cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines et minéraux",
+    "ru": "Какао-смесь или шоколадная смесь для напитка, с сахаром, обогащённая витаминами и минеральными веществами",
+    "aliases": [
+      "poudre cacaotee ou au chocolat pour boisson, sucree, enrichie en vitamines et mineraux"
+    ]
+  },
+  {
+    "code": "18168",
+    "en": "Cocoa or chocolate powder, for beverages, with sugar(s), fortified with vitamins",
+    "fr": "Poudre cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines",
+    "ru": "Какао-смесь или шоколадная смесь для напитка, с сахаром, обогащённая витаминами",
+    "aliases": [
+      "poudre cacaotee ou au chocolat pour boisson, sucree, enrichie en vitamines"
+    ]
+  },
+  {
+    "code": "18220",
+    "en": "Lemon speciality to be diluted, for beverages or culinary use, no added sugars",
+    "fr": "Spécialité à diluer au citron pour boissons ou usages culinaires, sans sucres ajoutés",
+    "ru": "Лимонный концентрат для напитков или приготовления блюд, без добавленных сахаров",
+    "aliases": [
+      "specialite a diluer au citron pour boissons ou usages culinaires, sans sucres ajoutes"
+    ]
+  },
+  {
     "code": "18294",
     "en": "Still soft drink, fruit content <10%,  with sugar(s), refrigerated fortified with vitamin(s)",
     "fr": "Boisson plate aux fruits  (teneur en fruits < 10%), sucrée, rayon frais, enrichie en vitamine(s)",
@@ -11440,6 +11845,15 @@
     "ru": "Негазированный фруктовый напиток (не менее 50 % фруктов), из отдела продуктов комнатного хранения",
     "aliases": [
       "boisson plate aux fruits (teneur en fruits >= 50%), rayon ambiant"
+    ]
+  },
+  {
+    "code": "18299",
+    "en": "Still soft drink, lemonade, fruit content >= 10% and < 50%, with sugar(s)",
+    "fr": "Citronnade, boisson plate au citron (teneur en fruits >= 10% et < 50%), sucrée",
+    "ru": "Лимонный напиток негазированный, от 10 % до менее 50 % фруктов, с сахаром",
+    "aliases": [
+      "citronnade, boisson plate au citron (teneur en fruits >= 10% et < 50%), sucree"
     ]
   },
   {
@@ -11497,6 +11911,15 @@
     ]
   },
   {
+    "code": "18316",
+    "en": "Water kefir or Tibicos, prepacked",
+    "fr": "Kéfir d'eau et de fruits, préemballé",
+    "ru": "Водный кефир с фруктами, фасованный",
+    "aliases": [
+      "kefir d'eau et de fruits, preemballe"
+    ]
+  },
+  {
     "code": "18324",
     "en": "Energy drink, sugar and artifical sweetener contents unknown (average)",
     "fr": "Boisson énergisante, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
@@ -11521,6 +11944,15 @@
     "ru": "Напиток на минеральной или родниковой воде, ароматизированный, содержание сахаров и подсластителей не указано (усреднённый продукт)",
     "aliases": [
       "boisson a l'eau minerale ou de source, aromatisee, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
+    ]
+  },
+  {
+    "code": "18327",
+    "en": "Lemonade, sugar and sweetener contents unknown (average)",
+    "fr": "Limonade, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Лимонад, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "limonade, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
     ]
   },
   {
@@ -11575,6 +12007,15 @@
     "ru": "Фруктово-молочный напиток",
     "aliases": [
       "boisson au(x) fruit(s) et au lait"
+    ]
+  },
+  {
+    "code": "18344",
+    "en": "Tonic drink, with sugar(s)",
+    "fr": "Tonic ou bitter, sucré",
+    "ru": "Тоник или биттер с сахаром",
+    "aliases": [
+      "tonic ou bitter, sucre"
     ]
   },
   {
@@ -11638,6 +12079,15 @@
     "ru": "Энергетический напиток, с сахаром, с подсластителями",
     "aliases": [
       "boisson energisante, sucree, avec edulcorants"
+    ]
+  },
+  {
+    "code": "18356",
+    "en": "Tonic drink, sugar(s) and sweetener(s) content unknown (average)",
+    "fr": "Tonic ou bitter, sans précision sur la teneur en sucres et édulcorants (aliment moyen)",
+    "ru": "Тоник или биттер, содержание сахаров и подсластителей не указано (усреднённый продукт)",
+    "aliases": [
+      "tonic ou bitter, sans precision sur la teneur en sucres et edulcorants (aliment moyen)"
     ]
   },
   {
