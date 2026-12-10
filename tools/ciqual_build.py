@@ -99,15 +99,72 @@ def source_records(folder):
     return {"foods": records, "definitions": definitions, "groups": groups}, counts
 
 
+def catalog(data):
+    inputs = Path(__file__).resolve().parents[1] / "sources" / "ciqual"
+    names = index(json.loads((inputs / "names-ru.json").read_text()), "code")
+    foods = data["foods"]
+    missing = set(foods) - set(names)
+    if missing or names.keys() != foods.keys():
+        raise ValueError(f"Russian name table incomplete: {len(missing)} missing, "
+                         f"{len(names.keys() - foods.keys())} extra")
+    if len({r["ru"].strip().casefold() for r in names.values()}) != len(names):
+        raise ValueError("Duplicate Russian name")
+    definitions = index(json.loads((inputs / "nutrients.json").read_text()), "id")
+    if definitions.keys() != data["definitions"].keys():
+        raise ValueError("Nutrient code mismatch")
+    for code, definition in definitions.items():
+        original = data["definitions"][code]
+        if definition["name"] != {"fr": original["const_nom_fr"], "en": original["const_nom_eng"]}:
+            raise ValueError(f"Nutrient definition mismatch: {code}")
+    groups = json.loads((inputs / "groups.json").read_text())
+    result = []
+    for code in sorted(foods, key=int):
+        food = foods[code]
+        named = names[code]
+        if not named["ru"].strip() or any(named[k] != v for k, v in food["names"].items()):
+            raise ValueError(f"Food name mismatch: {code}")
+        if food["group"] is not None and food["group"] not in groups:
+            raise ValueError(f"Unknown group: {food['group']}")
+        numbers = food["sourceNutrients"]
+        if food["sourceMarks"].keys() & numbers.keys():
+            raise ValueError(f"Qualifier overlaps a number: {code}")
+        nut = {}
+        origins = {}
+        for nutrient, value in numbers.items():
+            definition = definitions[nutrient]
+            if definition["standard"]:
+                key = definition["key"]
+                if key in nut:
+                    raise ValueError(f"Two source values for {code}/{key}")
+                nut[key] = value * definition["factor"]
+                origins[key] = nutrient
+        result.append({**food, "names": {**food["names"], "ru": named["ru"]},
+                       "aliases": named["aliases"], "nameOrigins": {"ru": "перевод Codex · 2026-12-09"},
+                       "nut": nut, "nutOrigins": origins})
+    file_ids = {"alim": 666252, "alim_grp": 666250, "compo": 666249,
+                "const": 666246, "sources": 666248}
+    source = {"id": "CIQUAL", "edition": "Ciqual 2025", "releaseDate": "2025-11-19",
+              "revision": 20251119, "url": "https://doi.org/10.57745/RDMHWY",
+              "license": "Licence Ouverte / Open Licence 2.0",
+              "files": [{"name": f"{key}_2025_11_03.xml", "sha256": digest,
+                         "url": f"https://entrepot.recherche.data.gouv.fr/api/access/datafile/{file_ids[key]}"}
+                        for key, digest in FILES.items()]}
+    return {"version": "Ciqual 2025", "basisGrams": 100, "source": source,
+            "nutrientDefinitions": definitions, "groups": groups, "foods": result}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
+    parser.add_argument("--source-only", action="store_true", help="Write the source audit file")
     args = parser.parse_args()
     data, counts = source_records(args.source)
-    payload = json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    output = data if args.source_only else catalog(data)
+    filename = "ciqual-source-only.json.gz" if args.source_only else "ciqual-2025.json.gz"
+    payload = json.dumps(output, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     args.out.mkdir(parents=True, exist_ok=True)
-    with (args.out / "ciqual-source-only.json.gz").open("wb") as target:
+    with (args.out / filename).open("wb") as target:
         with gzip.GzipFile(filename="", mode="wb", fileobj=target, mtime=0) as compressed:
             compressed.write(payload)
     print(len(data["foods"]), len(data["definitions"]), dict(counts))

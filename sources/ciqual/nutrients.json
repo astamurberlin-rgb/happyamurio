@@ -7,7 +7,10 @@
     },
     "nameRu": "Энергия по Регламенту ЕС № 1169/2011, кДж",
     "unit": "kJ",
-    "numberCount": 3339
+    "numberCount": 3339,
+    "key": "prop:ciqual:327",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "328",
@@ -17,7 +20,10 @@
     },
     "nameRu": "Энергия по Регламенту ЕС № 1169/2011, ккал",
     "unit": "kcal",
-    "numberCount": 3339
+    "numberCount": 3339,
+    "key": "kcal",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "332",
@@ -27,7 +33,10 @@
     },
     "nameRu": "Энергия с учётом клетчатки и коэффициентов Джонса, кДж",
     "unit": "kJ",
-    "numberCount": 3339
+    "numberCount": 3339,
+    "key": "prop:ciqual:332",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "333",
@@ -37,7 +46,10 @@
     },
     "nameRu": "Энергия с учётом клетчатки и коэффициентов Джонса, ккал",
     "unit": "kcal",
-    "numberCount": 3339
+    "numberCount": 3339,
+    "key": "prop:ciqual:333",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "400",
@@ -47,7 +59,10 @@
     },
     "nameRu": "Вода",
     "unit": "g",
-    "numberCount": 2934
+    "numberCount": 2934,
+    "key": "water",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10000",
@@ -57,7 +72,10 @@
     },
     "nameRu": "Зола",
     "unit": "g",
-    "numberCount": 3338
+    "numberCount": 3338,
+    "key": "prop:ciqual:10000",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "10004",
@@ -67,7 +85,10 @@
     },
     "nameRu": "Соль в пересчёте на хлорид натрия",
     "unit": "g",
-    "numberCount": 3141
+    "numberCount": 3141,
+    "key": "salt",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10110",
@@ -77,7 +98,10 @@
     },
     "nameRu": "Натрий",
     "unit": "mg",
-    "numberCount": 2929
+    "numberCount": 2929,
+    "key": "na",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10120",
@@ -87,7 +111,10 @@
     },
     "nameRu": "Магний",
     "unit": "mg",
-    "numberCount": 2566
+    "numberCount": 2566,
+    "key": "mg",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10150",
@@ -97,7 +124,10 @@
     },
     "nameRu": "Фосфор",
     "unit": "mg",
-    "numberCount": 2488
+    "numberCount": 2488,
+    "key": "p",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10170",
@@ -107,7 +137,10 @@
     },
     "nameRu": "Хлорид",
     "unit": "mg",
-    "numberCount": 1389
+    "numberCount": 1389,
+    "key": "prop:ciqual:10170",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "10190",
@@ -117,7 +150,10 @@
     },
     "nameRu": "Калий",
     "unit": "mg",
-    "numberCount": 2604
+    "numberCount": 2604,
+    "key": "k",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10200",
@@ -127,7 +163,10 @@
     },
     "nameRu": "Кальций",
     "unit": "mg",
-    "numberCount": 2676
+    "numberCount": 2676,
+    "key": "ca",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10251",
@@ -137,7 +176,10 @@
     },
     "nameRu": "Марганец",
     "unit": "mg",
-    "numberCount": 2071
+    "numberCount": 2071,
+    "key": "mn",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10260",
@@ -147,7 +189,10 @@
     },
     "nameRu": "Железо",
     "unit": "mg",
-    "numberCount": 2459
+    "numberCount": 2459,
+    "key": "fe",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10290",
@@ -157,7 +202,10 @@
     },
     "nameRu": "Медь",
     "unit": "mg",
-    "numberCount": 2130
+    "numberCount": 2130,
+    "key": "cu",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10300",
@@ -167,7 +215,10 @@
     },
     "nameRu": "Цинк",
     "unit": "mg",
-    "numberCount": 2361
+    "numberCount": 2361,
+    "key": "zn",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "10340",
@@ -177,7 +228,10 @@
     },
     "nameRu": "Селен",
     "unit": "µg",
-    "numberCount": 1131
+    "numberCount": 1131,
+    "key": "prop:ciqual:10340",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "10530",
@@ -187,7 +241,10 @@
     },
     "nameRu": "Йод",
     "unit": "µg",
-    "numberCount": 1291
+    "numberCount": 1291,
+    "key": "prop:ciqual:10530",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "25000",
@@ -197,7 +254,10 @@
     },
     "nameRu": "Белок по коэффициентам Джонса",
     "unit": "g",
-    "numberCount": 3451
+    "numberCount": 3451,
+    "key": "prop:ciqual:25000",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "25003",
@@ -207,7 +267,10 @@
     },
     "nameRu": "Белок по азоту с коэффициентом 6,25",
     "unit": "g",
-    "numberCount": 3451
+    "numberCount": 3451,
+    "key": "prot",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "31000",
@@ -217,7 +280,10 @@
     },
     "nameRu": "Углеводы",
     "unit": "g",
-    "numberCount": 3272
+    "numberCount": 3272,
+    "key": "carb",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "32000",
@@ -227,7 +293,10 @@
     },
     "nameRu": "Сахара",
     "unit": "g",
-    "numberCount": 2996
+    "numberCount": 2996,
+    "key": "sug",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "32210",
@@ -237,7 +306,10 @@
     },
     "nameRu": "Фруктоза",
     "unit": "g",
-    "numberCount": 1249
+    "numberCount": 1249,
+    "key": "fru",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "32220",
@@ -247,7 +319,10 @@
     },
     "nameRu": "Галактоза",
     "unit": "g",
-    "numberCount": 306
+    "numberCount": 306,
+    "key": "gal",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "32250",
@@ -257,7 +332,10 @@
     },
     "nameRu": "Глюкоза",
     "unit": "g",
-    "numberCount": 1415
+    "numberCount": 1415,
+    "key": "glc",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "32410",
@@ -267,7 +345,10 @@
     },
     "nameRu": "Лактоза",
     "unit": "g",
-    "numberCount": 788
+    "numberCount": 788,
+    "key": "lac",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "32430",
@@ -277,7 +358,10 @@
     },
     "nameRu": "Мальтоза",
     "unit": "g",
-    "numberCount": 896
+    "numberCount": 896,
+    "key": "mal",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "32480",
@@ -287,7 +371,10 @@
     },
     "nameRu": "Сахароза",
     "unit": "g",
-    "numberCount": 1330
+    "numberCount": 1330,
+    "key": "suc",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "33110",
@@ -297,7 +384,10 @@
     },
     "nameRu": "Крахмал",
     "unit": "g",
-    "numberCount": 2094
+    "numberCount": 2094,
+    "key": "sta",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "34000",
@@ -307,7 +397,10 @@
     },
     "nameRu": "Полиолы, всего",
     "unit": "g",
-    "numberCount": 2402
+    "numberCount": 2402,
+    "key": "prop:ciqual:34000",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "34100",
@@ -317,7 +410,10 @@
     },
     "nameRu": "Пищевые волокна",
     "unit": "g",
-    "numberCount": 3239
+    "numberCount": 3239,
+    "key": "prop:ciqual:34100",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "40000",
@@ -327,7 +423,10 @@
     },
     "nameRu": "Жир",
     "unit": "g",
-    "numberCount": 3283
+    "numberCount": 3283,
+    "key": "fat",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "40302",
@@ -337,7 +436,10 @@
     },
     "nameRu": "Насыщенные жирные кислоты",
     "unit": "g",
-    "numberCount": 3093
+    "numberCount": 3093,
+    "key": "sfa",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "40303",
@@ -347,7 +449,10 @@
     },
     "nameRu": "Мононенасыщенные жирные кислоты",
     "unit": "g",
-    "numberCount": 2567
+    "numberCount": 2567,
+    "key": "mufa",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "40304",
@@ -357,7 +462,10 @@
     },
     "nameRu": "Полиненасыщенные жирные кислоты",
     "unit": "g",
-    "numberCount": 2554
+    "numberCount": 2554,
+    "key": "pufa",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "40400",
@@ -367,7 +475,10 @@
     },
     "nameRu": "Масляная кислота (4:0)",
     "unit": "g",
-    "numberCount": 1403
+    "numberCount": 1403,
+    "key": "prop:ciqual:40400",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "40600",
@@ -377,7 +488,10 @@
     },
     "nameRu": "Капроновая кислота (6:0)",
     "unit": "g",
-    "numberCount": 1403
+    "numberCount": 1403,
+    "key": "prop:ciqual:40600",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "40800",
@@ -387,7 +501,10 @@
     },
     "nameRu": "Каприловая кислота (8:0)",
     "unit": "g",
-    "numberCount": 1522
+    "numberCount": 1522,
+    "key": "prop:ciqual:40800",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "41000",
@@ -397,7 +514,10 @@
     },
     "nameRu": "Каприновая кислота (10:0)",
     "unit": "g",
-    "numberCount": 1509
+    "numberCount": 1509,
+    "key": "prop:ciqual:41000",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "41200",
@@ -407,7 +527,10 @@
     },
     "nameRu": "Лауриновая кислота (12:0)",
     "unit": "g",
-    "numberCount": 1772
+    "numberCount": 1772,
+    "key": "prop:ciqual:41200",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "41400",
@@ -417,7 +540,10 @@
     },
     "nameRu": "Миристиновая кислота (14:0)",
     "unit": "g",
-    "numberCount": 2030
+    "numberCount": 2030,
+    "key": "prop:ciqual:41400",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "41600",
@@ -427,7 +553,10 @@
     },
     "nameRu": "Пальмитиновая кислота (16:0)",
     "unit": "g",
-    "numberCount": 2189
+    "numberCount": 2189,
+    "key": "prop:ciqual:41600",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "41800",
@@ -437,7 +566,10 @@
     },
     "nameRu": "Стеариновая кислота (18:0)",
     "unit": "g",
-    "numberCount": 2179
+    "numberCount": 2179,
+    "key": "prop:ciqual:41800",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "41819",
@@ -447,7 +579,10 @@
     },
     "nameRu": "Олеиновая кислота (18:1, цис-9)",
     "unit": "g",
-    "numberCount": 1812
+    "numberCount": 1812,
+    "key": "prop:ciqual:41819",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "41826",
@@ -457,7 +592,10 @@
     },
     "nameRu": "Линолевая кислота (18:2, цис-9,12)",
     "unit": "g",
-    "numberCount": 1898
+    "numberCount": 1898,
+    "key": "la",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "41833",
@@ -467,7 +605,10 @@
     },
     "nameRu": "Альфа-линоленовая кислота (18:3, цис-9,12,15)",
     "unit": "g",
-    "numberCount": 1892
+    "numberCount": 1892,
+    "key": "ala3",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "42046",
@@ -477,7 +618,10 @@
     },
     "nameRu": "Арахидоновая кислота (20:4, цис-5,8,11,14)",
     "unit": "g",
-    "numberCount": 976
+    "numberCount": 976,
+    "key": "prop:ciqual:42046",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "42053",
@@ -487,7 +631,10 @@
     },
     "nameRu": "Эйкозапентаеновая кислота (ЭПК)",
     "unit": "g",
-    "numberCount": 1636
+    "numberCount": 1636,
+    "key": "epa",
+    "standard": true,
+    "factor": 1000
   },
   {
     "id": "42263",
@@ -497,7 +644,10 @@
     },
     "nameRu": "Докозагексаеновая кислота (ДГК)",
     "unit": "g",
-    "numberCount": 1560
+    "numberCount": 1560,
+    "key": "dha",
+    "standard": true,
+    "factor": 1000
   },
   {
     "id": "51104",
@@ -507,7 +657,10 @@
     },
     "nameRu": "Активность витамина A в ретиноловых эквивалентах",
     "unit": "µg",
-    "numberCount": 1922
+    "numberCount": 1922,
+    "key": "prop:ciqual:51104",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "51200",
@@ -517,7 +670,10 @@
     },
     "nameRu": "Ретинол",
     "unit": "µg",
-    "numberCount": 2223
+    "numberCount": 2223,
+    "key": "prop:ciqual:51200",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "51330",
@@ -527,7 +683,10 @@
     },
     "nameRu": "Бета-каротин",
     "unit": "µg",
-    "numberCount": 1641
+    "numberCount": 1641,
+    "key": "bcar",
+    "standard": true,
+    "factor": 0.001
   },
   {
     "id": "52100",
@@ -537,7 +696,10 @@
     },
     "nameRu": "Витамин D",
     "unit": "µg",
-    "numberCount": 1437
+    "numberCount": 1437,
+    "key": "prop:ciqual:52100",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "52200",
@@ -547,7 +709,10 @@
     },
     "nameRu": "Витамин D2 (эргокальциферол)",
     "unit": "µg",
-    "numberCount": 899
+    "numberCount": 899,
+    "key": "prop:ciqual:52200",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "52300",
@@ -557,7 +722,10 @@
     },
     "nameRu": "Витамин D3 (холекальциферол)",
     "unit": "µg",
-    "numberCount": 1483
+    "numberCount": 1483,
+    "key": "prop:ciqual:52300",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "53100",
@@ -567,7 +735,10 @@
     },
     "nameRu": "Витамин E",
     "unit": "mg",
-    "numberCount": 587
+    "numberCount": 587,
+    "key": "prop:ciqual:53100",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "54101",
@@ -577,7 +748,10 @@
     },
     "nameRu": "Витамин K1",
     "unit": "µg",
-    "numberCount": 1296
+    "numberCount": 1296,
+    "key": "prop:ciqual:54101",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "54104",
@@ -587,7 +761,10 @@
     },
     "nameRu": "Витамин K2",
     "unit": "µg",
-    "numberCount": 102
+    "numberCount": 102,
+    "key": "prop:ciqual:54104",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "55100",
@@ -597,7 +774,10 @@
     },
     "nameRu": "Витамин C",
     "unit": "mg",
-    "numberCount": 1803
+    "numberCount": 1803,
+    "key": "vC",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "56100",
@@ -607,7 +787,10 @@
     },
     "nameRu": "Витамин B1 (тиамин)",
     "unit": "mg",
-    "numberCount": 2203
+    "numberCount": 2203,
+    "key": "b1",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "56200",
@@ -617,7 +800,10 @@
     },
     "nameRu": "Витамин B2 (рибофлавин)",
     "unit": "mg",
-    "numberCount": 2133
+    "numberCount": 2133,
+    "key": "b2",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "56310",
@@ -627,7 +813,10 @@
     },
     "nameRu": "Витамин B3 (ниацин)",
     "unit": "mg",
-    "numberCount": 2203
+    "numberCount": 2203,
+    "key": "b3",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "56400",
@@ -637,7 +826,10 @@
     },
     "nameRu": "Витамин B5 (пантотеновая кислота)",
     "unit": "mg",
-    "numberCount": 2280
+    "numberCount": 2280,
+    "key": "b5",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "56500",
@@ -647,7 +839,10 @@
     },
     "nameRu": "Витамин B6",
     "unit": "mg",
-    "numberCount": 2357
+    "numberCount": 2357,
+    "key": "b6",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "56600",
@@ -657,7 +852,10 @@
     },
     "nameRu": "Витамин B12",
     "unit": "µg",
-    "numberCount": 2030
+    "numberCount": 2030,
+    "key": "b12",
+    "standard": true,
+    "factor": 1
   },
   {
     "id": "56700",
@@ -667,7 +865,10 @@
     },
     "nameRu": "Фолаты, всего",
     "unit": "µg",
-    "numberCount": 1433
+    "numberCount": 1433,
+    "key": "prop:ciqual:56700",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "56702",
@@ -677,7 +878,10 @@
     },
     "nameRu": "Пищевые фолатные эквиваленты",
     "unit": "µg",
-    "numberCount": 908
+    "numberCount": 908,
+    "key": "prop:ciqual:56702",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "56704",
@@ -687,7 +891,10 @@
     },
     "nameRu": "Природные фолаты",
     "unit": "µg",
-    "numberCount": 874
+    "numberCount": 874,
+    "key": "prop:ciqual:56704",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "56708",
@@ -697,7 +904,10 @@
     },
     "nameRu": "Добавленная фолиевая кислота",
     "unit": "µg",
-    "numberCount": 1457
+    "numberCount": 1457,
+    "key": "prop:ciqual:56708",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "60000",
@@ -707,7 +917,10 @@
     },
     "nameRu": "Этанол",
     "unit": "g",
-    "numberCount": 3466
+    "numberCount": 3466,
+    "key": "prop:ciqual:60000",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "65000",
@@ -717,7 +930,10 @@
     },
     "nameRu": "Органические кислоты",
     "unit": "g",
-    "numberCount": 2220
+    "numberCount": 2220,
+    "key": "prop:ciqual:65000",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "71010",
@@ -727,7 +943,10 @@
     },
     "nameRu": "Альфа-токоферол",
     "unit": "mg",
-    "numberCount": 1563
+    "numberCount": 1563,
+    "key": "prop:ciqual:71010",
+    "standard": false,
+    "factor": 1
   },
   {
     "id": "75100",
@@ -737,6 +956,9 @@
     },
     "nameRu": "Холестерин",
     "unit": "mg",
-    "numberCount": 2430
+    "numberCount": 2430,
+    "key": "chol",
+    "standard": true,
+    "factor": 1
   }
 ]
