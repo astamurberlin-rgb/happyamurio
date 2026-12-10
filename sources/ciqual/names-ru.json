@@ -4320,6 +4320,15 @@
     ]
   },
   {
+    "code": "11004",
+    "en": "Gherkin, pickled in vinegar",
+    "fr": "Cornichon, au vinaigre",
+    "ru": "Корнишон в уксусе",
+    "aliases": [
+      "cornichon, au vinaigre"
+    ]
+  },
+  {
     "code": "11005",
     "en": "Curry, powder",
     "fr": "Curry, poudre",
@@ -4335,6 +4344,15 @@
     "ru": "Имбирь молотый",
     "aliases": [
       "gingembre, poudre"
+    ]
+  },
+  {
+    "code": "11013",
+    "en": "Mustard",
+    "fr": "Moutarde",
+    "ru": "Горчица столовая",
+    "aliases": [
+      "moutarde"
     ]
   },
   {
@@ -4375,12 +4393,30 @@
     ]
   },
   {
+    "code": "11018",
+    "en": "Vinegar",
+    "fr": "Vinaigre",
+    "ru": "Уксус",
+    "aliases": [
+      "vinaigre"
+    ]
+  },
+  {
     "code": "11019",
     "en": "White pepper, powder",
     "fr": "Poivre blanc, poudre",
     "ru": "Перец белый молотый",
     "aliases": [
       "poivre blanc, poudre"
+    ]
+  },
+  {
+    "code": "11021",
+    "en": "Mustard, with grains",
+    "fr": "Moutarde à l'ancienne",
+    "ru": "Горчица зернистая по старинному рецепту",
+    "aliases": [
+      "moutarde a l'ancienne"
     ]
   },
   {
@@ -4514,6 +4550,15 @@
     ]
   },
   {
+    "code": "11040",
+    "en": "Capers, pickled in vinegar",
+    "fr": "Câpres, au vinaigre",
+    "ru": "Каперсы в уксусе",
+    "aliases": [
+      "capres, au vinaigre"
+    ]
+  },
+  {
     "code": "11042",
     "en": "Cumin, seed",
     "fr": "Cumin, graine",
@@ -4574,6 +4619,15 @@
     "ru": "Лавровый лист",
     "aliases": [
       "laurier, feuille"
+    ]
+  },
+  {
+    "code": "11055",
+    "en": "Onion, pickled in vinegar",
+    "fr": "Oignon au vinaigre",
+    "ru": "Лук в уксусе",
+    "aliases": [
+      "oignon au vinaigre"
     ]
   },
   {
@@ -4767,6 +4821,24 @@
     ]
   },
   {
+    "code": "11090",
+    "en": "Vinegar, cider",
+    "fr": "Vinaigre de cidre",
+    "ru": "Уксус яблочный",
+    "aliases": [
+      "vinaigre de cidre"
+    ]
+  },
+  {
+    "code": "11091",
+    "en": "Vinegar, balsamic",
+    "fr": "Vinaigre balsamique",
+    "ru": "Уксус бальзамический",
+    "aliases": [
+      "vinaigre balsamique"
+    ]
+  },
+  {
     "code": "11092",
     "en": "Tarragon, fresh",
     "fr": "Estragon, frais",
@@ -4810,6 +4882,51 @@
     "ru": "Соль белая пищевая йодированная и фторированная (25 мг фтора на 100 г), морская, выварочная или каменная",
     "aliases": [
       "sel blanc alimentaire, iode, fluore a 25 mg /100 g (marin, ignigene ou gemme)"
+    ]
+  },
+  {
+    "code": "11097",
+    "en": "Gherkin, in sweet and sour sauce",
+    "fr": "Cornichon, aigre-doux",
+    "ru": "Корнишон кисло-сладкий",
+    "aliases": [
+      "cornichon, aigre-doux"
+    ]
+  },
+  {
+    "code": "11214",
+    "en": "Soy \"cream\"",
+    "fr": "Préparation culinaire à base de soja, type \"crème de soja\"",
+    "ru": "Кулинарный соевый продукт типа соевых сливок",
+    "aliases": [
+      "preparation culinaire a base de soja, type \"creme de soja\""
+    ]
+  },
+  {
+    "code": "11215",
+    "en": "Tomato caviar (seasoned tomato puree)",
+    "fr": "Caviar de tomates",
+    "ru": "Икра овощная из помидоров",
+    "aliases": [
+      "caviar de tomates"
+    ]
+  },
+  {
+    "code": "11220",
+    "en": "Vinegar, red wine",
+    "fr": "Vinaigre de vin rouge",
+    "ru": "Уксус из красного вина",
+    "aliases": [
+      "vinaigre de vin rouge"
+    ]
+  },
+  {
+    "code": "11222",
+    "en": "Ktipiti, fresh cheese and red pepper dip, prepacked",
+    "fr": "Ktipiti, tartinade de fromage frais aux poivrons rouges, préemballé",
+    "ru": "Ктипити (паста из свежего сыра и красного сладкого перца), в заводской упаковке",
+    "aliases": [
+      "ktipiti, tartinade de fromage frais aux poivrons rouges, preemballe"
     ]
   },
   {
@@ -6437,6 +6554,24 @@
     ]
   },
   {
+    "code": "13032",
+    "en": "Olive, black, in brine",
+    "fr": "Olive noire, en saumure, égouttée",
+    "ru": "Оливки чёрные в рассоле, без заливки",
+    "aliases": [
+      "olive noire, en saumure, egouttee"
+    ]
+  },
+  {
+    "code": "13033",
+    "en": "Olive, green, in brine",
+    "fr": "Olive verte, en saumure, égouttée",
+    "ru": "Оливки зелёные в рассоле, без заливки",
+    "aliases": [
+      "olive verte, en saumure, egouttee"
+    ]
+  },
+  {
     "code": "13034",
     "en": "Orange, flesh without skin, without seeds, raw",
     "fr": "Orange, chair sans peau, sans pépins, crue",
@@ -6748,6 +6883,15 @@
     ]
   },
   {
+    "code": "13131",
+    "en": "Olive, black, in oil (Greek olive)",
+    "fr": "Olive noire, à l'huile (à la grecque)",
+    "ru": "Оливки чёрные в масле, по-гречески",
+    "aliases": [
+      "olive noire, a l'huile (a la grecque)"
+    ]
+  },
+  {
     "code": "13132",
     "en": "Blueberry, frozen, raw",
     "fr": "Myrtille, surgelée, crue",
@@ -6772,6 +6916,15 @@
     "ru": "Малина, замороженная без тепловой обработки",
     "aliases": [
       "framboise, surgelee, crue"
+    ]
+  },
+  {
+    "code": "13147",
+    "en": "Olive, green, stuffed (anchovy, sweet peppers, etc…)",
+    "fr": "Olives vertes, fourrées ou farcies (anchois, poivrons, etc.)",
+    "ru": "Оливки зелёные фаршированные (анчоусами, перцем или другой начинкой)",
+    "aliases": [
+      "olives vertes, fourrees ou farcies (anchois, poivrons, etc.)"
     ]
   },
   {
@@ -6827,6 +6980,24 @@
     "ru": "Грейпфрут розовый, мякоть без кожуры и семян, свежий",
     "aliases": [
       "pomelo (dit pamplemousse) rose, chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13184",
+    "en": "Olive (average)",
+    "fr": "Olive (aliment moyen)",
+    "ru": "Оливки (усреднённые данные)",
+    "aliases": [
+      "olive (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13186",
+    "en": "Olives, black (average food)",
+    "fr": "Olive noire (aliment moyen)",
+    "ru": "Оливки чёрные (усреднённые данные)",
+    "aliases": [
+      "olive noire (aliment moyen)"
     ]
   },
   {
@@ -7263,6 +7434,322 @@
     "ru": "Масло или жир пальмоядровый, без уточнения вида",
     "aliases": [
       "huile ou graisse de palmiste, sans precision"
+    ]
+  },
+  {
+    "code": "16400",
+    "en": "Butter, 80% fat minimum, unsalted",
+    "fr": "Beurre à 80% MG minimum, doux",
+    "ru": "Масло сливочное, не менее 80 % жира, несолёное",
+    "aliases": [
+      "beurre a 80% mg minimum, doux"
+    ]
+  },
+  {
+    "code": "16401",
+    "en": "Butter oil or concentrated butter",
+    "fr": "Huile de beurre ou beurre concentré",
+    "ru": "Молочный жир или концентрированное сливочное масло",
+    "aliases": [
+      "huile de beurre ou beurre concentre"
+    ]
+  },
+  {
+    "code": "16402",
+    "en": "Butter, 80% fat minimum, half-salted",
+    "fr": "Beurre à 80% MG, demi-sel",
+    "ru": "Масло сливочное, 80 % жира, слабосолёное",
+    "aliases": [
+      "beurre a 80% mg, demi-sel"
+    ]
+  },
+  {
+    "code": "16403",
+    "en": "Butter, 80% fat minimum, salted",
+    "fr": "Beurre à 80% MG, salé",
+    "ru": "Масло сливочное, 80 % жира, солёное",
+    "aliases": [
+      "beurre a 80% mg, sale"
+    ]
+  },
+  {
+    "code": "16404",
+    "en": "Butter, 82% fa  minimumt, unsalted, easy-to-spread",
+    "fr": "Beurre à 80% MG minimum, doux, tendre",
+    "ru": "Масло сливочное, не менее 80 % жира, несолёное, мягкое",
+    "aliases": [
+      "beurre a 80% mg minimum, doux, tendre"
+    ]
+  },
+  {
+    "code": "16410",
+    "en": "Butter, 60-62% fat, light, unsalted",
+    "fr": "Beurre à 60-62% MG, à teneur réduite en matière grasse, doux",
+    "ru": "Масло сливочное пониженной жирности, 60–62 % жира, несолёное",
+    "aliases": [
+      "beurre a 60-62% mg, a teneur reduite en matiere grasse, doux"
+    ]
+  },
+  {
+    "code": "16411",
+    "en": "Butter, 60-62% fat, light, half-salted",
+    "fr": "Beurre à 60-62% MG, à teneur réduite en matière grasse, demi-sel",
+    "ru": "Масло сливочное пониженной жирности, 60–62 % жира, слабосолёное",
+    "aliases": [
+      "beurre a 60-62% mg, a teneur reduite en matiere grasse, demi-sel"
+    ]
+  },
+  {
+    "code": "16412",
+    "en": "Butter spread, reduced fat, unsalted (average)",
+    "fr": "Beurre ou assimilé allégé (léger ou à teneur réduite en matière grasse), doux (aliment moyen)",
+    "ru": "Масло сливочное или аналог пониженной жирности, несолёное (усреднённые данные)",
+    "aliases": [
+      "beurre ou assimile allege (leger ou a teneur reduite en matiere grasse), doux (aliment moyen)"
+    ]
+  },
+  {
+    "code": "16413",
+    "en": "Butter, unknown fat content, half-salted (average)",
+    "fr": "Beurre sans précision sur la teneur en matière grasse (allégé ou non), demi-sel (aliment moyen)",
+    "ru": "Масло сливочное, жирность не уточнена, слабосолёное (усреднённые данные)",
+    "aliases": [
+      "beurre sans precision sur la teneur en matiere grasse (allege ou non), demi-sel (aliment moyen)"
+    ]
+  },
+  {
+    "code": "16414",
+    "en": "Butter, unknown fat content, unsalted (average)",
+    "fr": "Beurre ou assimilé sans précision sur la teneur en matière grasse, doux (aliment moyen)",
+    "ru": "Масло сливочное или аналог, жирность не уточнена, несолёное (усреднённые данные)",
+    "aliases": [
+      "beurre ou assimile sans precision sur la teneur en matiere grasse, doux (aliment moyen)"
+    ]
+  },
+  {
+    "code": "16415",
+    "en": "Butter, light, 39-41% fat, unsalted",
+    "fr": "Beurre à 39-41% MG, léger, doux",
+    "ru": "Масло сливочное лёгкое, 39–41 % жира, несолёное",
+    "aliases": [
+      "beurre a 39-41% mg, leger, doux"
+    ]
+  },
+  {
+    "code": "16416",
+    "en": "Butter, light, 39-41% fat, half-salted",
+    "fr": "Beurre à 39-41% MG, léger, demi-sel",
+    "ru": "Масло сливочное лёгкое, 39–41 % жира, слабосолёное",
+    "aliases": [
+      "beurre a 39-41% mg, leger, demi-sel"
+    ]
+  },
+  {
+    "code": "16520",
+    "en": "Lard or pork fat",
+    "fr": "Saindoux",
+    "ru": "Смалец свиной",
+    "aliases": [
+      "saindoux"
+    ]
+  },
+  {
+    "code": "16530",
+    "en": "Pork fat, raw",
+    "fr": "Lard gras, cru",
+    "ru": "Сало свиное, сырое",
+    "aliases": [
+      "lard gras, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "16540",
+    "en": "Chicken fat",
+    "fr": "Graisse de poulet",
+    "ru": "Жир куриный",
+    "aliases": [
+      "graisse de poulet"
+    ]
+  },
+  {
+    "code": "16550",
+    "en": "Duck fat",
+    "fr": "Graisse de canard",
+    "ru": "Жир утиный",
+    "aliases": [
+      "graisse de canard"
+    ]
+  },
+  {
+    "code": "16560",
+    "en": "Goose fat",
+    "fr": "Graisse d'oie",
+    "ru": "Жир гусиный",
+    "aliases": [
+      "graisse d'oie"
+    ]
+  },
+  {
+    "code": "16570",
+    "en": "Turkey fat",
+    "fr": "Graisse de dinde",
+    "ru": "Жир индейки",
+    "aliases": [
+      "graisse de dinde"
+    ]
+  },
+  {
+    "code": "16588",
+    "en": "Spreadable fat <= 41% fat, unsalted, with plant strols",
+    "fr": "Matière grasse tartinable à teneur en MG <= 41%, doux, aux stérols végétaux",
+    "ru": "Спред жирностью не более 41 %, несолёный, с растительными стеринами",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg <= 41%, doux, aux sterols vegetaux"
+    ]
+  },
+  {
+    "code": "16589",
+    "en": "Spreadable fat > 62% fat, unsalted, rich in omega 3",
+    "fr": "Matière grasse tartinable à teneur en MG > 62%, doux, riche en oméga 3",
+    "ru": "Спред жирностью более 62 %, несолёный, с высоким содержанием омега-3",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 62%, doux, riche en omega 3"
+    ]
+  },
+  {
+    "code": "16590",
+    "en": "Spreadable fat > 62% fat, unsalted, standard",
+    "fr": "Matière grasse tartinable à teneur en MG > 62%, doux, standard",
+    "ru": "Спред жирностью более 62 %, несолёный, обычный",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 62%, doux, standard"
+    ]
+  },
+  {
+    "code": "16591",
+    "en": "Spreadable fat > 41% fat and <= 62% fat, unsalted, standard",
+    "fr": "Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, standard",
+    "ru": "Спред жирностью более 41 % и не более 62 %, несолёный, обычный",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 41% et <= 62%, doux, standard"
+    ]
+  },
+  {
+    "code": "16592",
+    "en": "Spreadable fat <=  41% fat, unsalted, standard",
+    "fr": "Matière grasse tartinable à teneur en MG <= 41%, doux, standard",
+    "ru": "Спред жирностью не более 41 %, несолёный, обычный",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg <= 41%, doux, standard"
+    ]
+  },
+  {
+    "code": "16593",
+    "en": "Spreadable fat > 62% fat, half-salted",
+    "fr": "Matière grasse tartinable à teneur en MG > 62%, demi-sel, standard",
+    "ru": "Спред жирностью более 62 %, слабосолёный, обычный",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 62%, demi-sel, standard"
+    ]
+  },
+  {
+    "code": "16594",
+    "en": "Spreadable fat > 41% fat and <= 62% fat, half-salted",
+    "fr": "Matière grasse tartinable à teneur en MG > 41% et <= 62%, demi-sel, standard",
+    "ru": "Спред жирностью более 41 % и не более 62 %, слабосолёный, обычный",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 41% et <= 62%, demi-sel, standard"
+    ]
+  },
+  {
+    "code": "16595",
+    "en": "Spreadable fat > 41% fat and <= 62% fat, unsalted, with plant sterols",
+    "fr": "Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, aux stérols végétaux",
+    "ru": "Спред жирностью более 41 % и не более 62 %, несолёный, с растительными стеринами",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 41% et <= 62%, doux, aux sterols vegetaux"
+    ]
+  },
+  {
+    "code": "16596",
+    "en": "Spreadable fat > 41% fat and <= 62% fat, unsalted, rich in omega 3",
+    "fr": "Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, riche en oméga 3",
+    "ru": "Спред жирностью более 41 % и не более 62 %, несолёный, с высоким содержанием омега-3",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 41% et <= 62%, doux, riche en omega 3"
+    ]
+  },
+  {
+    "code": "16597",
+    "en": "Spreadable fat > 41% fat and <= 62% fat, half-salted, rich in omega 3",
+    "fr": "Matière grasse tartinable à teneur en MG > 41% et <= 62%, demi-sel, riche en oméga 3",
+    "ru": "Спред жирностью более 41 % и не более 62 %, слабосолёный, с высоким содержанием омега-3",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg > 41% et <= 62%, demi-sel, riche en omega 3"
+    ]
+  },
+  {
+    "code": "16598",
+    "en": "Spreadable fat <= 41% fat, half-salted, with plant sterols",
+    "fr": "Matière grasse tartinable à teneur en MG <= 41%, demi-sel, aux stérols végétaux",
+    "ru": "Спред жирностью не более 41 %, слабосолёный, с растительными стеринами",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg <= 41%, demi-sel, aux sterols vegetaux"
+    ]
+  },
+  {
+    "code": "16599",
+    "en": "Spreadable fat <= 41% fat, unsalted, rich in omega 3",
+    "fr": "Matière grasse tartinable à teneur en MG <= 41%, doux, riche en oméga 3",
+    "ru": "Спред жирностью не более 41 %, несолёный, с высоким содержанием омега-3",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg <= 41%, doux, riche en omega 3"
+    ]
+  },
+  {
+    "code": "16600",
+    "en": "Spreadable fat <= 41% fat, half-salted, standard",
+    "fr": "Matière grasse tartinable à teneur en MG <= 41%, demi-sel, standard",
+    "ru": "Спред жирностью не более 41 %, слабосолёный, обычный",
+    "aliases": [
+      "matiere grasse tartinable a teneur en mg <= 41%, demi-sel, standard"
+    ]
+  },
+  {
+    "code": "16601",
+    "en": "Spreadable fat, fat % unknown, unsalted (average)",
+    "fr": "Matière grasse tartinable, sans précision sur la teneur en matière grasse, doux, standard (aliment moyen)",
+    "ru": "Спред без уточнения жирности, несолёный, обычный (усреднённые данные)",
+    "aliases": [
+      "matiere grasse tartinable, sans precision sur la teneur en matiere grasse, doux, standard (aliment moyen)"
+    ]
+  },
+  {
+    "code": "16602",
+    "en": "Spreadable fat, fat % unknown, half-salted (average)",
+    "fr": "Matière grasse tartinable, sans précision sur la teneur en matière grasse, demi-sel, standard (aliment moyen)",
+    "ru": "Спред без уточнения жирности, слабосолёный, обычный (усреднённые данные)",
+    "aliases": [
+      "matiere grasse tartinable, sans precision sur la teneur en matiere grasse, demi-sel, standard (aliment moyen)"
+    ]
+  },
+  {
+    "code": "16603",
+    "en": "Spreadable fat, fat % unknown, unsalted, rich in omega 3 (average)",
+    "fr": "Matière grasse tartinable, sans précision sur la teneur en matière grasse, doux, riche en oméga 3 (aliment moyen)",
+    "ru": "Спред без уточнения жирности, несолёный, с высоким содержанием омега-3 (усреднённые данные)",
+    "aliases": [
+      "matiere grasse tartinable, sans precision sur la teneur en matiere grasse, doux, riche en omega 3 (aliment moyen)"
+    ]
+  },
+  {
+    "code": "16713",
+    "en": "Spreadable dairy fat 15-25% fat, light, spreadable, unsalted, fortified with vitamin(s)",
+    "fr": "Matière grasse laitière à 15-25% MG, légère, \"à tartiner\", doux, enrichie en vitamine(s)",
+    "ru": "Молочный жир для намазывания, лёгкий, 15–25 % жира, несолёный, обогащённый витаминами",
+    "aliases": [
+      "matiere grasse laitiere a 15-25% mg, legere, \"a tartiner\", doux, enrichie en vitamine(s)"
     ]
   },
   {
@@ -7802,6 +8289,141 @@
     ]
   },
   {
+    "code": "19402",
+    "en": "Cream and similar, fat content unknown (average)",
+    "fr": "Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse (aliment moyen)",
+    "ru": "Сливки или сливочный продукт пониженной жирности, точная жирность не указана (усреднённые данные)",
+    "aliases": [
+      "creme ou specialite a base de creme legere, sans precision sur la teneur en matiere grasse (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19403",
+    "en": "Cream and similar, fat content unknown, fluid (average)",
+    "fr": "Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse, fluide (aliment moyen)",
+    "ru": "Сливки или сливочный продукт пониженной жирности, жидкие, точная жирность не указана (усреднённые данные)",
+    "aliases": [
+      "creme ou specialite a base de creme legere, sans precision sur la teneur en matiere grasse, fluide (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19404",
+    "en": "Cream and similar, fat content unknownthick or semi-thick (average)",
+    "fr": "Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse, épaisse ou semi-épaisse (aliment moyen)",
+    "ru": "Сливки или сливочный продукт пониженной жирности, густые или полугустые, точная жирность не указана (усреднённые данные)",
+    "aliases": [
+      "creme ou specialite a base de creme legere, sans precision sur la teneur en matiere grasse, epaisse ou semi-epaisse (aliment moyen)"
+    ]
+  },
+  {
+    "code": "19410",
+    "en": "Cream 30% fat, thick, refrigerated",
+    "fr": "Crème 30% MG, épaisse, rayon frais",
+    "ru": "Сливки, 30 % жира, густые, охлаждённые",
+    "aliases": [
+      "creme 30% mg, epaisse, rayon frais"
+    ]
+  },
+  {
+    "code": "19411",
+    "en": "Cream, from Isigny, >= 35% fat",
+    "fr": "Crème d'Isigny, >= 35% MG",
+    "ru": "Сливки из Изиньи, не менее 35 % жира",
+    "aliases": [
+      "creme d'isigny, >= 35% mg"
+    ]
+  },
+  {
+    "code": "19415",
+    "en": "Cream 30% fat, semi-thick, UHT",
+    "fr": "Crème 30% MG, semi-épaisse, UHT",
+    "ru": "Сливки, 30 % жира, полугустые, ультрапастеризованные",
+    "aliases": [
+      "creme 30% mg, semi-epaisse, uht"
+    ]
+  },
+  {
+    "code": "19417",
+    "en": "Cream 30% fat, liquid, UHT",
+    "fr": "Crème 30% MG, fluide, UHT",
+    "ru": "Сливки, 30 % жира, жидкие, ультрапастеризованные",
+    "aliases": [
+      "creme 30% mg, fluide, uht"
+    ]
+  },
+  {
+    "code": "19420",
+    "en": "Whipped cream, aerosol, UHT",
+    "fr": "Crème chantilly, sous pression, UHT",
+    "ru": "Взбитые сливки шантильи в баллоне под давлением, ультрапастеризованные",
+    "aliases": [
+      "creme chantilly, sous pression, uht"
+    ]
+  },
+  {
+    "code": "19430",
+    "en": "Cream, 12-25% fat, light, semi-thick, UHT",
+    "fr": "Crème 12 à 25% MG, légère, semi-épaisse, UHT",
+    "ru": "Сливки пониженной жирности, 12–25 % жира, полугустые, ультрапастеризованные",
+    "aliases": [
+      "creme 12 a 25% mg, legere, semi-epaisse, uht"
+    ]
+  },
+  {
+    "code": "19431",
+    "en": "Cream, 12-25% fat, light, thick, refrigerated",
+    "fr": "Crème 12 à 25% MG, légère, épaisse, rayon frais",
+    "ru": "Сливки пониженной жирности, 12–25 % жира, густые, охлаждённые",
+    "aliases": [
+      "creme 12 a 25% mg, legere, epaisse, rayon frais"
+    ]
+  },
+  {
+    "code": "19432",
+    "en": "Cream based preparation, light, 5% fat, fluid or thick",
+    "fr": "Spécialité à base de crème légère 4-5% MG, fluide ou épaisse",
+    "ru": "Продукт на основе лёгких сливок, 4–5 % жира, жидкий или густой",
+    "aliases": [
+      "specialite a base de creme legere 4-5% mg, fluide ou epaisse"
+    ]
+  },
+  {
+    "code": "19433",
+    "en": "Cream based preparation, light, about 4% fat, fluid or thick",
+    "fr": "Spécialité à base de crème légère 4% MG environ, fluide ou épaisse",
+    "ru": "Продукт на основе лёгких сливок, около 4 % жира, жидкий или густой",
+    "aliases": [
+      "specialite a base de creme legere 4% mg environ, fluide ou epaisse"
+    ]
+  },
+  {
+    "code": "19434",
+    "en": "Cream based preparation with aromatic herbs 19% fat, to cook",
+    "fr": "Spécialité culinaire à base de crème et d'aromates 19% MG, à cuisiner",
+    "ru": "Кулинарный продукт на основе сливок с пряностями, 19 % жира, для приготовления блюд",
+    "aliases": [
+      "specialite culinaire a base de creme et d'aromates 19% mg, a cuisiner"
+    ]
+  },
+  {
+    "code": "19435",
+    "en": "Cream based preparation with aromatic herbs 12% fat, to cook",
+    "fr": "Spécialité culinaire à base de crème légère et d'aromates 12% MG, à cuisiner",
+    "ru": "Кулинарный продукт на основе лёгких сливок с пряностями, 12 % жира, для приготовления блюд",
+    "aliases": [
+      "specialite culinaire a base de creme legere et d'aromates 12% mg, a cuisiner"
+    ]
+  },
+  {
+    "code": "19436",
+    "en": "Cream, 12-20% fat, light, fluid, refrigerated",
+    "fr": "Crème 12 à 20% MG, légère, fluide, rayon frais",
+    "ru": "Сливки пониженной жирности, 12–20 % жира, жидкие, охлаждённые",
+    "aliases": [
+      "creme 12 a 20% mg, legere, fluide, rayon frais"
+    ]
+  },
+  {
     "code": "19437",
     "en": "Cheese, breaded, to grill, prepacked, from goat's milk",
     "fr": "Fromage de chèvre pané à dorer, préemballé",
@@ -7997,6 +8619,24 @@
     "ru": "Мусс с кремом из каштанов, охлаждённый",
     "aliases": [
       "mousse a la creme de marrons, rayon frais"
+    ]
+  },
+  {
+    "code": "19863",
+    "en": "Tzatziki, with yogurt, prepacked",
+    "fr": "Tzatziki à base de yaourt, préemballé",
+    "ru": "Дзадзики на основе йогурта, в заводской упаковке",
+    "aliases": [
+      "tzatziki a base de yaourt, preemballe"
+    ]
+  },
+  {
+    "code": "19864",
+    "en": "Tzatziki, with quark, prepacked",
+    "fr": "Tzatziki à base de fromage frais, préemballé",
+    "ru": "Дзадзики на основе свежего сыра, в заводской упаковке",
+    "aliases": [
+      "tzatziki a base de fromage frais, preemballe"
     ]
   },
   {
@@ -10056,6 +10696,15 @@
     ]
   },
   {
+    "code": "20591",
+    "en": "Soy protein, textured, rehydrated",
+    "fr": "Protéine de soja texturée, réhydratée",
+    "ru": "Текстурированный соевый белок, восстановленный водой",
+    "aliases": [
+      "proteine de soja texturee, rehydratee"
+    ]
+  },
+  {
     "code": "20700",
     "en": "Legume, cooked (average)",
     "fr": "Légume sec, cuit (aliment moyen)",
@@ -10129,12 +10778,48 @@
     ]
   },
   {
+    "code": "20903",
+    "en": "Soy protein",
+    "fr": "Isolat de soja",
+    "ru": "Изолят соевого белка",
+    "aliases": [
+      "isolat de soja"
+    ]
+  },
+  {
+    "code": "20904",
+    "en": "Tofu, plain, prepacked",
+    "fr": "Tofu nature, préemballé",
+    "ru": "Тофу без добавок, в заводской упаковке",
+    "aliases": [
+      "tofu nature, preemballe"
+    ]
+  },
+  {
+    "code": "20906",
+    "en": "Tofu, silky, prepacked",
+    "fr": "Tofu soyeux, préemballé",
+    "ru": "Тофу шёлковый, в заводской упаковке",
+    "aliases": [
+      "tofu soyeux, preemballe"
+    ]
+  },
+  {
     "code": "20911",
     "en": "Soy dessert, flavoured, with sugar(s), fortified with calcium, refrigerated",
     "fr": "Dessert au soja, aromatisé, sucré, enrichi en calcium, rayon frais",
     "ru": "Десерт соевый ароматизированный, с сахаром, обогащённый кальцием, охлаждённый",
     "aliases": [
       "dessert au soja, aromatise, sucre, enrichi en calcium, rayon frais"
+    ]
+  },
+  {
+    "code": "20912",
+    "en": "Tofu, smoked, prepacked",
+    "fr": "Tofu fumé, préemballé",
+    "ru": "Тофу копчёный, в заводской упаковке",
+    "aliases": [
+      "tofu fume, preemballe"
     ]
   },
   {
@@ -10153,6 +10838,24 @@
     "ru": "Мука соевая цельная",
     "aliases": [
       "farine de soja complete"
+    ]
+  },
+  {
+    "code": "20916",
+    "en": "Miso",
+    "fr": "Miso",
+    "ru": "Мисо",
+    "aliases": [
+      "miso"
+    ]
+  },
+  {
+    "code": "20917",
+    "en": "Tempeh",
+    "fr": "Tempeh",
+    "ru": "Темпе",
+    "aliases": [
+      "tempeh"
     ]
   },
   {
@@ -10943,6 +11646,15 @@
     ]
   },
   {
+    "code": "23472",
+    "en": "Profiteroles (chou pastry), with vanilla ice cream and chocolate sauce",
+    "fr": "Profiterole avec glace vanille et sauce chocolat",
+    "ru": "Профитроль с ванильным мороженым и шоколадным соусом",
+    "aliases": [
+      "profiterole avec glace vanille et sauce chocolat"
+    ]
+  },
+  {
     "code": "23474",
     "en": "Profiteroles (chou pastry) with custard and chocolate sauce, refrigerated",
     "fr": "Profiteroles (crème pâtissière et sauce chocolat), rayon frais",
@@ -11658,6 +12370,42 @@
     "ru": "Котлета или биток из сои с сыром и овощами, в заводской упаковке",
     "aliases": [
       "galette ou pave au soja, fromage et legumes, preemballe"
+    ]
+  },
+  {
+    "code": "25598",
+    "en": "Seitan, prepacked",
+    "fr": "Seitan, préemballé",
+    "ru": "Сейтан, в заводской упаковке",
+    "aliases": [
+      "seitan, preemballe"
+    ]
+  },
+  {
+    "code": "25620",
+    "en": "Guacamole, prepacked",
+    "fr": "Guacamole, préemballé",
+    "ru": "Гуакамоле, в заводской упаковке",
+    "aliases": [
+      "guacamole, preemballe"
+    ]
+  },
+  {
+    "code": "25621",
+    "en": "Hummus, prepacked",
+    "fr": "Houmous, préemballé",
+    "ru": "Хумус, в заводской упаковке",
+    "aliases": [
+      "houmous, preemballe"
+    ]
+  },
+  {
+    "code": "25624",
+    "en": "Aubergine caviar, prepacked",
+    "fr": "Caviar d'aubergine, préemballé",
+    "ru": "Баклажанная икра, в заводской упаковке",
+    "aliases": [
+      "caviar d'aubergine, preemballe"
     ]
   },
   {
@@ -13873,6 +14621,15 @@
     ]
   },
   {
+    "code": "31013",
+    "en": "Sorbet, stick",
+    "fr": "Sorbet, bâtonnet",
+    "ru": "Сорбет на палочке",
+    "aliases": [
+      "sorbet, batonnet"
+    ]
+  },
+  {
     "code": "31016",
     "en": "Sugar, white",
     "fr": "Sucre blanc",
@@ -13906,6 +14663,15 @@
     "ru": "Сироп кленовый",
     "aliases": [
       "sirop d'erable"
+    ]
+  },
+  {
+    "code": "31035",
+    "en": "Ice cream bar, chocolate",
+    "fr": "Barre glacée chocolatée",
+    "ru": "Замороженный шоколадный батончик",
+    "aliases": [
+      "barre glacee chocolatee"
     ]
   },
   {
@@ -15644,12 +16410,39 @@
     ]
   },
   {
+    "code": "39401",
+    "en": "Peach melba (with vanilla ice cream and raspberry sauce)",
+    "fr": "Pêche melba",
+    "ru": "Персик Мельба (десерт)",
+    "aliases": [
+      "peche melba"
+    ]
+  },
+  {
     "code": "39500",
     "en": "Ice cream or sorbet or ice pop, any flavour (average)",
     "fr": "Glace à l'eau ou sorbet ou crème glacée, tout parfum (aliment moyen)",
     "ru": "Фруктовый лёд, сорбет или сливочное мороженое, с любым вкусом (усреднённые данные)",
     "aliases": [
       "glace a l'eau ou sorbet ou creme glacee, tout parfum (aliment moyen)"
+    ]
+  },
+  {
+    "code": "39502",
+    "en": "Frozen dessert, ice cream with meringue",
+    "fr": "Dessert glacé type mystère ou vacherin",
+    "ru": "Замороженный десерт типа мистер или вашрен",
+    "aliases": [
+      "dessert glace type mystere ou vacherin"
+    ]
+  },
+  {
+    "code": "39503",
+    "en": "Ice cream, stick, chocolate-coated",
+    "fr": "Glace ou crème glacée, bâtonnet enrobage chocolat",
+    "ru": "Мороженое на палочке в шоколадной глазури",
+    "aliases": [
+      "glace ou creme glacee, batonnet enrobage chocolat"
     ]
   },
   {
@@ -15671,12 +16464,219 @@
     ]
   },
   {
+    "code": "39509",
+    "en": "Ice cream, cone (normal size)",
+    "fr": "Glace ou crème glacée, cône (taille standard)",
+    "ru": "Мороженое в рожке стандартного размера",
+    "aliases": [
+      "glace ou creme glacee, cone (taille standard)"
+    ]
+  },
+  {
     "code": "39511",
     "en": "Custard dessert, refrigerated or canned (average)",
     "fr": "Crème dessert, rayon frais ou appertisée (aliment moyen)",
     "ru": "Десертный крем, охлаждённый или консервированный (усреднённые данные)",
     "aliases": [
       "creme dessert, rayon frais ou appertisee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "39512",
+    "en": "Frozen dessert, Sundae ice cream type",
+    "fr": "Dessert glacé type sundae",
+    "ru": "Замороженный десерт типа сандэ",
+    "aliases": [
+      "dessert glace type sundae"
+    ]
+  },
+  {
+    "code": "39515",
+    "en": "Ice cream, in box",
+    "fr": "Glace ou crème glacée, en bac",
+    "ru": "Мороженое в лотке",
+    "aliases": [
+      "glace ou creme glacee, en bac"
+    ]
+  },
+  {
+    "code": "39516",
+    "en": "Frozen dessert, crispy chocolate and ice cream, to share",
+    "fr": "Dessert glacé feuilleté, à partager",
+    "ru": "Замороженный слоёный десерт на несколько порций",
+    "aliases": [
+      "dessert glace feuillete, a partager"
+    ]
+  },
+  {
+    "code": "39517",
+    "en": "Frozen yogurt",
+    "fr": "Glace au yaourt",
+    "ru": "Йогуртовое мороженое",
+    "aliases": [
+      "glace au yaourt"
+    ]
+  },
+  {
+    "code": "39518",
+    "en": "Baked Alaska",
+    "fr": "Omelette norvégienne",
+    "ru": "Норвежский омлет (запечённое мороженое в меренге)",
+    "aliases": [
+      "omelette norvegienne"
+    ]
+  },
+  {
+    "code": "39519",
+    "en": "Belle Helene pear (cooked pear topped with hot chocolate sauce on a bed of vanilla ice cream)",
+    "fr": "Poire belle Hélène",
+    "ru": "Груша Прекрасная Елена (десерт)",
+    "aliases": [
+      "poire belle helene"
+    ]
+  },
+  {
+    "code": "39520",
+    "en": "Ice cream, gourmet, in box",
+    "fr": "Glace ou crème glacée, gourmande, en bac",
+    "ru": "Мороженое с насыщенным вкусом, в лотке",
+    "aliases": [
+      "glace ou creme glacee, gourmande, en bac"
+    ]
+  },
+  {
+    "code": "39521",
+    "en": "Ice cream, gourmet, in cup",
+    "fr": "Glace ou crème glacée, gourmande, en pot",
+    "ru": "Мороженое с насыщенным вкусом, в стаканчике",
+    "aliases": [
+      "glace ou creme glacee, gourmande, en pot"
+    ]
+  },
+  {
+    "code": "39522",
+    "en": "Ice cream, cone, mini",
+    "fr": "Glace ou crème glacée, mini cône",
+    "ru": "Мороженое в мини-рожке",
+    "aliases": [
+      "glace ou creme glacee, mini cone"
+    ]
+  },
+  {
+    "code": "39523",
+    "en": "Ice cream, in individual cup",
+    "fr": "Glace ou crème glacée, pot individuel",
+    "ru": "Мороженое в индивидуальном стаканчике",
+    "aliases": [
+      "glace ou creme glacee, pot individuel"
+    ]
+  },
+  {
+    "code": "39524",
+    "en": "Sorbet, in box",
+    "fr": "Sorbet, en bac",
+    "ru": "Сорбет в лотке",
+    "aliases": [
+      "sorbet, en bac"
+    ]
+  },
+  {
+    "code": "39525",
+    "en": "Sorbet,  in individual cup",
+    "fr": "Sorbet, pot individuel",
+    "ru": "Сорбет в индивидуальном стаканчике",
+    "aliases": [
+      "sorbet, pot individuel"
+    ]
+  },
+  {
+    "code": "39526",
+    "en": "Ice lolly",
+    "fr": "Glace à l'eau",
+    "ru": "Фруктовый лёд",
+    "aliases": [
+      "glace a l'eau"
+    ]
+  },
+  {
+    "code": "39527",
+    "en": "Ice cream, box or cup (average)",
+    "fr": "Glace ou crème glacée, bac ou pot (aliment moyen)",
+    "ru": "Мороженое в лотке или стаканчике (усреднённые данные)",
+    "aliases": [
+      "glace ou creme glacee, bac ou pot (aliment moyen)"
+    ]
+  },
+  {
+    "code": "39528",
+    "en": "Sorbet, cone",
+    "fr": "Sorbet, cône",
+    "ru": "Сорбет в рожке",
+    "aliases": [
+      "sorbet, cone"
+    ]
+  },
+  {
+    "code": "39529",
+    "en": "Iced nougat",
+    "fr": "Nougat glacé",
+    "ru": "Замороженная нуга",
+    "aliases": [
+      "nougat glace"
+    ]
+  },
+  {
+    "code": "39530",
+    "en": "Frosted lemon or orange (sorbet)",
+    "fr": "Citron givré ou orange givrée (sorbet)",
+    "ru": "Лимон или апельсин, наполненный сорбетом",
+    "aliases": [
+      "citron givre ou orange givree (sorbet)"
+    ]
+  },
+  {
+    "code": "39531",
+    "en": "Ice cream, in cup for children",
+    "fr": "Glace ou crème glacée, petit pot enfant",
+    "ru": "Мороженое в маленьком детском стаканчике",
+    "aliases": [
+      "glace ou creme glacee, petit pot enfant"
+    ]
+  },
+  {
+    "code": "39532",
+    "en": "Goblet of ice cream, coffe or chocolate ice cream topped with whipped cream",
+    "fr": "Coupe glacée type café ou chocolat liégeois",
+    "ru": "Десерт из мороженого в креманке, кофе или шоколад по-льежски",
+    "aliases": [
+      "coupe glacee type cafe ou chocolat liegeois"
+    ]
+  },
+  {
+    "code": "39533",
+    "en": "Ice cream log",
+    "fr": "Bûche glacée",
+    "ru": "Рождественское полено из мороженого",
+    "aliases": [
+      "buche glacee"
+    ]
+  },
+  {
+    "code": "39534",
+    "en": "Goblet of ice cream, Belle-Hélène pear or Melba peach-style",
+    "fr": "Coupe glacée parfum pêche Melba ou poire Belle-Hélène",
+    "ru": "Десерт из мороженого в креманке со вкусом персика Мельба или груши Прекрасная Елена",
+    "aliases": [
+      "coupe glacee parfum peche melba ou poire belle-helene"
+    ]
+  },
+  {
+    "code": "39535",
+    "en": "Ice cream, stick, fruit-coated",
+    "fr": "Glace ou crème glacée, bâtonnet enrobage fruits",
+    "ru": "Мороженое на палочке во фруктовой глазури",
+    "aliases": [
+      "glace ou creme glacee, batonnet enrobage fruits"
     ]
   },
   {
