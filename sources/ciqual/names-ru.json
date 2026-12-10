@@ -891,6 +891,312 @@
     ]
   },
   {
+    "code": "4000",
+    "en": "Tapioca, raw",
+    "fr": "Tapioca ou perles du Japon, cru",
+    "ru": "Тапиока или жемчужины тапиоки, сырые",
+    "aliases": [
+      "tapioca ou perles du japon, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "4002",
+    "en": "Potato, peeled, roasted/baked",
+    "fr": "Pomme de terre, sans peau, rôtie/cuite au four",
+    "ru": "Картофель без кожуры, запечённый в духовке",
+    "aliases": [
+      "pomme de terre, sans peau, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "4003",
+    "en": "Potato, boiled/cooked in water",
+    "fr": "Pomme de terre, bouillie/cuite à l'eau",
+    "ru": "Картофель отварной",
+    "aliases": [
+      "pomme de terre, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4004",
+    "en": "Potato, crisps, plain or flavoured, standard",
+    "fr": "Chips de pommes de terre nature ou aromatisées",
+    "ru": "Картофельные чипсы, обычные или со вкусовыми добавками",
+    "aliases": [
+      "chips de pommes de terre nature ou aromatisees"
+    ]
+  },
+  {
+    "code": "4007",
+    "en": "Potato, new, boiled/cooked in water",
+    "fr": "Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau",
+    "ru": "Картофель молодой или ранний, отварной",
+    "aliases": [
+      "pomme de terre nouvelle ou primeur, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4008",
+    "en": "Potato, peeled, raw",
+    "fr": "Pomme de terre, sans peau, crue",
+    "ru": "Картофель без кожуры, свежий",
+    "aliases": [
+      "pomme de terre, sans peau, crue"
+    ]
+  },
+  {
+    "code": "4011",
+    "en": "Potato, canned, drained",
+    "fr": "Pomme de terre, appertisée, égouttée",
+    "ru": "Картофель консервированный, без заливки",
+    "aliases": [
+      "pomme de terre, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "4013",
+    "en": "Noisette potato, frozen, raw",
+    "fr": "Pomme de terre noisette, surgelée, à cuire",
+    "ru": "Картофельные шарики нуазет, замороженные, для приготовления",
+    "aliases": [
+      "pomme de terre noisette, surgelee, a cuire"
+    ]
+  },
+  {
+    "code": "4014",
+    "en": "Potato, steamed, vacuum-packed",
+    "fr": "Pomme de terre vapeur, sous vide",
+    "ru": "Картофель на пару, в вакуумной упаковке",
+    "aliases": [
+      "pomme de terre vapeur, sous vide"
+    ]
+  },
+  {
+    "code": "4015",
+    "en": "Potato, sautéed/pan-fried with fat",
+    "fr": "Pomme de terre poêlée, avec matière grasse",
+    "ru": "Картофель, обжаренный на сковороде с жиром",
+    "aliases": [
+      "pomme de terre poelee, avec matiere grasse"
+    ]
+  },
+  {
+    "code": "4016",
+    "en": "Potato flakes, dehydrated, with milk or cream",
+    "fr": "Flocons de pomme de terre, au lait ou à la crème, déshydratés",
+    "ru": "Картофельные хлопья с молоком или сливками, сухие",
+    "aliases": [
+      "flocons de pomme de terre, au lait ou a la creme, deshydrates"
+    ]
+  },
+  {
+    "code": "4017",
+    "en": "Mashed potatoes, made from flakes, reconstituted with whole milk, with added fat",
+    "fr": "Purée de pomme de terre, à base de flocons, reconstituée avec lait entier et matière grasse",
+    "ru": "Картофельное пюре из хлопьев, приготовленное с цельным молоком и жиром",
+    "aliases": [
+      "puree de pomme de terre, a base de flocons, reconstituee avec lait entier et matiere grasse",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4018",
+    "en": "Mashed potatoes, prepared with milk and butter, no added salt",
+    "fr": "Purée de pomme de terre, avec lait et beurre, sans sel ajouté",
+    "ru": "Картофельное пюре с молоком и сливочным маслом, без добавленной соли",
+    "aliases": [
+      "puree de pomme de terre, avec lait et beurre, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "4019",
+    "en": "Mashed potatoes, made from flakes, reconstituted with semi-skimmed milk and water, no added salt",
+    "fr": "Purée de pomme de terre, à base de flocons, reconstituée avec lait demi-écrémé et eau, non salée",
+    "ru": "Картофельное пюре из хлопьев, приготовленное с частично обезжиренным молоком и водой, несолёное",
+    "aliases": [
+      "puree de pomme de terre, a base de flocons, reconstituee avec lait demi-ecreme et eau, non salee",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4020",
+    "en": "Dauphine potato, frozen, raw",
+    "fr": "Pomme de terre dauphine, surgelée, à cuire",
+    "ru": "Картофельные шарики дофин, замороженные, для приготовления",
+    "aliases": [
+      "pomme de terre dauphine, surgelee, a cuire"
+    ]
+  },
+  {
+    "code": "4021",
+    "en": "Dauphine potato, frozen, cooked",
+    "fr": "Pomme de terre dauphine, surgelée, cuite",
+    "ru": "Картофельные шарики дофин, замороженные, приготовленные",
+    "aliases": [
+      "pomme de terre dauphine, surgelee, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4022",
+    "en": "Potato flakes, dehydrated, plain",
+    "fr": "Flocons de pomme de terre, nature, déshydratés",
+    "ru": "Картофельные хлопья без добавок, сухие",
+    "aliases": [
+      "flocons de pomme de terre, nature, deshydrates"
+    ]
+  },
+  {
+    "code": "4023",
+    "en": "Potato, new, raw",
+    "fr": "Pomme de terre nouvelle ou primeur, crue",
+    "ru": "Картофель молодой или ранний, свежий",
+    "aliases": [
+      "pomme de terre nouvelle ou primeur, crue"
+    ]
+  },
+  {
+    "code": "4025",
+    "en": "Potato wedge, spiced, frozen, cooked",
+    "fr": "Potatoes ou wedges ou quartiers de pommes de terre épicés, surgelées, cuites",
+    "ru": "Картофельные дольки со специями, замороженные, приготовленные",
+    "aliases": [
+      "potatoes ou wedges ou quartiers de pommes de terre epices, surgelees, cuites",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4026",
+    "en": "Potato, roasted/baked",
+    "fr": "Pomme de terre, rôtie/cuite au four",
+    "ru": "Картофель, запечённый в духовке",
+    "aliases": [
+      "pomme de terre, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "4027",
+    "en": "Potato, sautéed/pan-fried, pre-fried, frozen, cooked",
+    "fr": "Pomme de terre sautée/poêlée/rissolée, préfrite, surgelée, cuite",
+    "ru": "Картофель для жарки на сковороде, предварительно обжаренный, замороженный, приготовленный",
+    "aliases": [
+      "pomme de terre sautee/poelee/rissolee, prefrite, surgelee, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4028",
+    "en": "Potato, ware, peeled, boiled/cooked in water",
+    "fr": "Pomme de terre de conservation, sans peau, bouillie/cuite à l'eau",
+    "ru": "Картофель длительного хранения, без кожуры, отварной",
+    "aliases": [
+      "pomme de terre de conservation, sans peau, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4029",
+    "en": "Potato, early, peeled, boiled/cooked in water",
+    "fr": "Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau, sans peau",
+    "ru": "Картофель молодой или ранний, отварной, без кожуры",
+    "aliases": [
+      "pomme de terre nouvelle ou primeur, bouillie/cuite a l'eau, sans peau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4030",
+    "en": "French fries or chips, frozen, roasted/baked",
+    "fr": "Frites de pommes de terre, surgelées, rôties/cuites au four",
+    "ru": "Картофель фри, замороженный, запечённый в духовке",
+    "aliases": [
+      "frites de pommes de terre, surgelees, roties/cuites au four"
+    ]
+  },
+  {
+    "code": "4032",
+    "en": "French fries or chips, frozen, deep-fried",
+    "fr": "Frites de pommes de terre, surgelées, cuites en friteuse",
+    "ru": "Картофель фри, замороженный, приготовленный во фритюрнице",
+    "aliases": [
+      "frites de pommes de terre, surgelees, cuites en friteuse",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4034",
+    "en": "Duchesse potato, frozen, cooked",
+    "fr": "Pomme de terre duchesse, surgelée, cuite",
+    "ru": "Картофель дюшес, замороженный, приготовленный",
+    "aliases": [
+      "pomme de terre duchesse, surgelee, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4035",
+    "en": "Noisette potato, frozen, cooked",
+    "fr": "Pomme de terre noisette, surgelée, cuite",
+    "ru": "Картофельные шарики нуазет, замороженные, приготовленные",
+    "aliases": [
+      "pomme de terre noisette, surgelee, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4036",
+    "en": "Potato, sautéed/pan-fried with goose fat",
+    "fr": "Pomme de terre sautée/poêlée/rissolée à la graisse de canard",
+    "ru": "Картофель, обжаренный на сковороде на утином жире",
+    "aliases": [
+      "pomme de terre sautee/poelee/rissolee a la graisse de canard"
+    ]
+  },
+  {
+    "code": "4037",
+    "en": "Potato crisps, plain or flavoured, old style",
+    "fr": "Chips de pommes de terre nature ou aromatisées, à l'ancienne",
+    "ru": "Картофельные чипсы по старинному рецепту, обычные или со вкусовыми добавками",
+    "aliases": [
+      "chips de pommes de terre nature ou aromatisees, a l'ancienne"
+    ]
+  },
+  {
+    "code": "4038",
+    "en": "Potato crisps and similar, plain or flavoured, reduced fat",
+    "fr": "Chips de pommes de terre nature ou aromatisées, allégées en matière grasse (et assimilés )",
+    "ru": "Картофельные чипсы, обычные или со вкусовыми добавками, с пониженным содержанием жира, и аналогичные продукты",
+    "aliases": [
+      "chips de pommes de terre nature ou aromatisees, allegees en matiere grasse (et assimiles )"
+    ]
+  },
+  {
+    "code": "4039",
+    "en": "Rostis",
+    "fr": "Rostis ou galette de pomme de terre",
+    "ru": "Рёшти или картофельная лепёшка",
+    "aliases": [
+      "rostis ou galette de pomme de terre"
+    ]
+  },
+  {
+    "code": "4040",
+    "en": "Mashed potatoes, prepared with milk and butter, salted",
+    "fr": "Purée de pomme de terre, avec lait et beurre, salée",
+    "ru": "Картофельное пюре с молоком и сливочным маслом, солёное",
+    "aliases": [
+      "puree de pomme de terre, avec lait et beurre, salee"
+    ]
+  },
+  {
     "code": "4041",
     "en": "Mashed potatoes with fresh tome cheese, prepacked",
     "fr": "Aligot (purée de pomme de terre à la tomme fraîche), préemballé",
@@ -900,12 +1206,149 @@
     ]
   },
   {
+    "code": "4042",
+    "en": "Duchesse potato, frozen, raw",
+    "fr": "Pomme de terre duchesse, surgelée, à cuire",
+    "ru": "Картофель дюшес, замороженный, для приготовления",
+    "aliases": [
+      "pomme de terre duchesse, surgelee, a cuire"
+    ]
+  },
+  {
+    "code": "4043",
+    "en": "Potato, sautéed/pan-fried, pre-fried, frozen, raw",
+    "fr": "Pomme de terre sautée/poêlée/rissolée, préfrite, surgelée, à cuire",
+    "ru": "Картофель для жарки на сковороде, предварительно обжаренный, замороженный, для приготовления",
+    "aliases": [
+      "pomme de terre sautee/poelee/rissolee, prefrite, surgelee, a cuire"
+    ]
+  },
+  {
+    "code": "4044",
+    "en": "French fries or chips, frozen, pre-fried, raw, to cook in the oven",
+    "fr": "Frites de pommes de terre, surgelées, préfrites, pour cuisson au four",
+    "ru": "Картофель фри, замороженный, предварительно обжаренный, для духовки",
+    "aliases": [
+      "frites de pommes de terre, surgelees, prefrites, pour cuisson au four"
+    ]
+  },
+  {
+    "code": "4045",
+    "en": "French fries or chips, frozen, pre-fried, aw, to be microwave",
+    "fr": "Frites de pommes de terre, surgelées, préfrites, pour cuisson micro-onde",
+    "ru": "Картофель фри, замороженный, предварительно обжаренный, для микроволновой печи",
+    "aliases": [
+      "frites de pommes de terre, surgelees, prefrites, pour cuisson micro-onde"
+    ]
+  },
+  {
+    "code": "4046",
+    "en": "French fries or chips, frozen, pre-fried, raw, to deep-fry",
+    "fr": "Frites de pommes de terre, surgelées, préfrites, pour cuisson en friteuse",
+    "ru": "Картофель фри, замороженный, предварительно обжаренный, для фритюрницы",
+    "aliases": [
+      "frites de pommes de terre, surgelees, prefrites, pour cuisson en friteuse"
+    ]
+  },
+  {
+    "code": "4047",
+    "en": "Mashed potatoes (average)",
+    "fr": "Purée de pomme de terre (aliment moyen)",
+    "ru": "Картофельное пюре (усреднённый продукт)",
+    "aliases": [
+      "puree de pomme de terre (aliment moyen)"
+    ]
+  },
+  {
+    "code": "4048",
+    "en": "Potato, cooked (average food)",
+    "fr": "Pomme de terre, cuite (aliment moyen)",
+    "ru": "Картофель, приготовленный (усреднённый продукт)",
+    "aliases": [
+      "pomme de terre, cuite (aliment moyen)",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4049",
+    "en": "Potato, croquette, frozen, raw",
+    "fr": "Croquette de pomme de terre, surgelée, à cuire",
+    "ru": "Картофельный крокет, замороженный, для приготовления",
+    "aliases": [
+      "croquette de pomme de terre, surgelee, a cuire"
+    ]
+  },
+  {
+    "code": "4050",
+    "en": "Potato, crisps, plain or flavoured, no added salt",
+    "fr": "Chips de pommes de terre nature ou aromatisées, sans sel ajouté",
+    "ru": "Картофельные чипсы, обычные или со вкусовыми добавками, без добавленной соли",
+    "aliases": [
+      "chips de pommes de terre nature ou aromatisees, sans sel ajoute"
+    ]
+  },
+  {
+    "code": "4051",
+    "en": "Potato, sarladaise-style (goose fat, garlic and parsley), frozen, raw",
+    "fr": "Poêlée de pommes de terre à la sarladaise (graisse de canard, ail et persil), surgelée, à cuire",
+    "ru": "Картофель по-сарладски для жарки на сковороде (утиный жир, чеснок и петрушка), замороженный, для приготовления",
+    "aliases": [
+      "poelee de pommes de terre a la sarladaise (graisse de canard, ail et persil), surgelee, a cuire"
+    ]
+  },
+  {
+    "code": "4052",
+    "en": "Potato wedge, spiced, frozen, raw",
+    "fr": "Potatoes ou wedges ou quartiers de pommes de terre épicés, surgelées, à cuire",
+    "ru": "Картофельные дольки со специями, замороженные, для приготовления",
+    "aliases": [
+      "potatoes ou wedges ou quartiers de pommes de terre epices, surgelees, a cuire"
+    ]
+  },
+  {
+    "code": "4053",
+    "en": "Potato, grenaille, pre-fried, frozen, raw",
+    "fr": "Pomme de terre grenaille, préfrite, surgelée, à cuire",
+    "ru": "Мелкий картофель, предварительно обжаренный, замороженный, для приготовления",
+    "aliases": [
+      "pomme de terre grenaille, prefrite, surgelee, a cuire"
+    ]
+  },
+  {
     "code": "4090",
     "en": "Potato starch",
     "fr": "Fécule de pomme de terre",
     "ru": "Крахмал картофельный",
     "aliases": [
       "fecule de pomme de terre"
+    ]
+  },
+  {
+    "code": "4101",
+    "en": "Sweet potato, raw",
+    "fr": "Patate douce, crue",
+    "ru": "Батат, свежий",
+    "aliases": [
+      "patate douce, crue"
+    ]
+  },
+  {
+    "code": "4102",
+    "en": "Sweet potato, cooked",
+    "fr": "Patate douce, cuite",
+    "ru": "Батат, приготовленный",
+    "aliases": [
+      "patate douce, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "4103",
+    "en": "Sweet potato, puree, cooked with cream",
+    "fr": "Patate douce, purée, cuisinée à la crème",
+    "ru": "Пюре из батата со сливками",
+    "aliases": [
+      "patate douce, puree, cuisinee a la creme"
     ]
   },
   {
@@ -11494,6 +11937,16 @@
     ]
   },
   {
+    "code": "20050",
+    "en": "Jerusalem artichoke, cooked",
+    "fr": "Topinambour, cuit",
+    "ru": "Топинамбур, приготовленный",
+    "aliases": [
+      "topinambour, cuit",
+      "варёный"
+    ]
+  },
+  {
     "code": "20051",
     "en": "Mixed diced vegetables, canned, drained",
     "fr": "Macédoine de légumes, appertisée, égouttée",
@@ -12408,6 +12861,15 @@
     "aliases": [
       "haricot beurre, cru",
       "свежий"
+    ]
+  },
+  {
+    "code": "20196",
+    "en": "Jerusalem artichoke, raw",
+    "fr": "Topinambour, cru",
+    "ru": "Топинамбур, свежий",
+    "aliases": [
+      "topinambour, cru"
     ]
   },
   {
@@ -24915,6 +25377,82 @@
     "ru": "Банан плантан, свежий",
     "aliases": [
       "banane plantain, crue"
+    ]
+  },
+  {
+    "code": "53101",
+    "en": "Plantain banana, cooked",
+    "fr": "Banane plantain, cuite",
+    "ru": "Банан плантан, приготовленный",
+    "aliases": [
+      "banane plantain, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "53200",
+    "en": "Taro, tuber, raw",
+    "fr": "Taro, tubercule, cru",
+    "ru": "Таро, клубень, свежий",
+    "aliases": [
+      "taro, tubercule, cru"
+    ]
+  },
+  {
+    "code": "53201",
+    "en": "Taro, tuber, cooked",
+    "fr": "Taro, tubercule, cuit",
+    "ru": "Таро, клубень, приготовленный",
+    "aliases": [
+      "taro, tubercule, cuit",
+      "варёный"
+    ]
+  },
+  {
+    "code": "53502",
+    "en": "Yam, peeled, raw",
+    "fr": "Igname, pelée, crue",
+    "ru": "Ямс очищенный, свежий",
+    "aliases": [
+      "igname, pelee, crue"
+    ]
+  },
+  {
+    "code": "53503",
+    "en": "Yam, peeled, boiled/cooked in water",
+    "fr": "Igname, épluchée, bouillie/cuite à l'eau",
+    "ru": "Ямс очищенный, отварной",
+    "aliases": [
+      "igname, epluchee, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "53672",
+    "en": "Yam, raw",
+    "fr": "Igname, crue",
+    "ru": "Ямс, свежий",
+    "aliases": [
+      "igname, crue"
+    ]
+  },
+  {
+    "code": "54031",
+    "en": "Cassava or manioc, root, raw",
+    "fr": "Manioc, racine crue",
+    "ru": "Маниок, корень, свежий",
+    "aliases": [
+      "manioc, racine crue"
+    ]
+  },
+  {
+    "code": "54034",
+    "en": "Cassava or manioc, root, cooked",
+    "fr": "Manioc, racine cuite",
+    "ru": "Маниок, корень, приготовленный",
+    "aliases": [
+      "manioc, racine cuite",
+      "варёный"
     ]
   },
   {
