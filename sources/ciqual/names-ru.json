@@ -7528,6 +7528,15 @@
     ]
   },
   {
+    "code": "13001",
+    "en": "Apricot, pitted, dried",
+    "fr": "Abricot, dénoyauté, sec",
+    "ru": "Абрикос без косточки, сушёный",
+    "aliases": [
+      "abricot, denoyaute, sec"
+    ]
+  },
+  {
     "code": "13002",
     "en": "Pineapple, flesh without skin, raw",
     "fr": "Ananas, chair sans peau, cru",
@@ -7594,12 +7603,30 @@
     ]
   },
   {
+    "code": "13011",
+    "en": "Date, flesh and skin, pitted, dried",
+    "fr": "Datte, chair et peau, sans noyau, sèche",
+    "ru": "Финик, мякоть и кожица без косточки, сушёный",
+    "aliases": [
+      "datte, chair et peau, sans noyau, seche"
+    ]
+  },
+  {
     "code": "13012",
     "en": "Fig, raw",
     "fr": "Figue, crue",
     "ru": "Инжир, свежий",
     "aliases": [
       "figue, crue"
+    ]
+  },
+  {
+    "code": "13013",
+    "en": "Fig, dried",
+    "fr": "Figue, sèche",
+    "ru": "Инжир, сушёный",
+    "aliases": [
+      "figue, seche"
     ]
   },
   {
@@ -7793,6 +7820,15 @@
     ]
   },
   {
+    "code": "13038",
+    "en": "Apple compote, prepacked",
+    "fr": "Compote de pomme, préemballée",
+    "ru": "Яблочное пюре из варёных плодов, фасованное",
+    "aliases": [
+      "compote de pomme, preemballee"
+    ]
+  },
+  {
     "code": "13039",
     "en": "Apple, flesh and skin, raw",
     "fr": "Pomme, chair et peau, crue",
@@ -7818,6 +7854,15 @@
     "aliases": [
       "prune reine-claude, sans noyau, crue",
       "свежий"
+    ]
+  },
+  {
+    "code": "13042",
+    "en": "Prune, pitted",
+    "fr": "Pruneau, sans noyau, sec",
+    "ru": "Чернослив без косточки, сушёный",
+    "aliases": [
+      "pruneau, sans noyau, sec"
     ]
   },
   {
@@ -7848,12 +7893,30 @@
     ]
   },
   {
+    "code": "13046",
+    "en": "Raisin",
+    "fr": "Raisin sec",
+    "ru": "Изюм",
+    "aliases": [
+      "raisin sec"
+    ]
+  },
+  {
     "code": "13047",
     "en": "Rhubarb, stalk, raw",
     "fr": "Rhubarbe, tige, crue",
     "ru": "Ревень, стебель, свежий",
     "aliases": [
       "rhubarbe, tige, crue"
+    ]
+  },
+  {
+    "code": "13051",
+    "en": "Tropical fruit mix, sweetened, for snack, dried",
+    "fr": "Mélange apéritif de fruits exotiques, sec",
+    "ru": "Закусочная смесь сушёных экзотических фруктов",
+    "aliases": [
+      "melange aperitif de fruits exotiques, sec"
     ]
   },
   {
@@ -7981,6 +8044,15 @@
     ]
   },
   {
+    "code": "13089",
+    "en": "Banana, flesh without skin, dried",
+    "fr": "Banane, chair sans peau, sèche",
+    "ru": "Банан, мякоть без кожуры, сушёный",
+    "aliases": [
+      "banane, chair sans peau, seche"
+    ]
+  },
+  {
     "code": "13100",
     "en": "Plum, flesh and skin, pitted, raw",
     "fr": "Prune, sans noyau, crue",
@@ -8010,6 +8082,16 @@
     ]
   },
   {
+    "code": "13111",
+    "en": "Apple, dried",
+    "fr": "Pomme, sèche",
+    "ru": "Яблоко, сушёное",
+    "aliases": [
+      "pomme, seche",
+      "сушёный"
+    ]
+  },
+  {
     "code": "13113",
     "en": "Cranberry, raw",
     "fr": "Canneberge ou cranberry, crue",
@@ -8017,6 +8099,25 @@
     "aliases": [
       "canneberge ou cranberry, crue",
       "свежий"
+    ]
+  },
+  {
+    "code": "13118",
+    "en": "Peach, flesh and skin, pitted, dried",
+    "fr": "Pêche, chair et peau, sans noyau, sèche",
+    "ru": "Персик, мякоть и кожица без косточки, сушёный",
+    "aliases": [
+      "peche, chair et peau, sans noyau, seche"
+    ]
+  },
+  {
+    "code": "13119",
+    "en": "Prune, pitted, cooked",
+    "fr": "Pruneau, sans noyau, cuit",
+    "ru": "Чернослив без косточки, приготовленный",
+    "aliases": [
+      "pruneau, sans noyau, cuit",
+      "варёный"
     ]
   },
   {
@@ -8063,6 +8164,15 @@
     "ru": "Чайот, свежий",
     "aliases": [
       "chayote ou christophine ou chouchou, crue"
+    ]
+  },
+  {
+    "code": "13129",
+    "en": "Fruit compote, miscellaneous fruits, reduced sugar, prepacked, refrigerated",
+    "fr": "Compote, tout type de fruits, allégée en sucres, préemballée, rayon frais",
+    "ru": "Пюре из варёных фруктов любого вида, с пониженным содержанием сахаров, фасованное, из холодильной витрины",
+    "aliases": [
+      "compote, tout type de fruits, allegee en sucres, preemballee, rayon frais"
     ]
   },
   {
@@ -8135,6 +8245,42 @@
     "ru": "Ежевика, замороженная без тепловой обработки",
     "aliases": [
       "mure (de ronce), surgelee, crue"
+    ]
+  },
+  {
+    "code": "13151",
+    "en": "Apple compote, reduced sugar, prepacked, room temperature",
+    "fr": "Compote de pomme, allégée en sucres, rayon ambiant",
+    "ru": "Яблочное пюре из варёных плодов, с пониженным содержанием сахаров, комнатного хранения",
+    "aliases": [
+      "compote de pomme, allegee en sucres, rayon ambiant"
+    ]
+  },
+  {
+    "code": "13152",
+    "en": "Fruits dessert, all types (sugar content is less than fruits compote but more than fruits compote reduced sugar), prepacked, room temperature",
+    "fr": "Dessert de fruits, tout type de fruits (en taux de sucres : compotes allégées en sucres < desserts de fruits < compotes), préemballé, rayon ambiant",
+    "ru": "Фруктовый десерт из любых фруктов, по содержанию сахаров между обычным и малосахарным пюре из варёных фруктов, фасованный, комнатного хранения",
+    "aliases": [
+      "dessert de fruits, tout type de fruits (en taux de sucres : compotes allegees en sucres < desserts de fruits < compotes), preemballe, rayon ambiant"
+    ]
+  },
+  {
+    "code": "13153",
+    "en": "Stewed fruits, no added sugars, pulp or mixed fruits), prepacked, room temperature",
+    "fr": "Purée de fruits, tout type de fruits, type \"compote sans sucres ajoutés\", rayon ambiant",
+    "ru": "Пюре из любых фруктов типа пюре из варёных плодов без добавленных сахаров, комнатного хранения",
+    "aliases": [
+      "puree de fruits, tout type de fruits, type \"compote sans sucres ajoutes\", rayon ambiant"
+    ]
+  },
+  {
+    "code": "13154",
+    "en": "Stewed fruits, sweetened (pulp or mixed fruits, with sugar(s), but always with other ingredient), prepacked, room temperature",
+    "fr": "Spécialité de fruits, tout type de fruits, sucrée (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon ambiant",
+    "ru": "Фруктовый продукт из мякоти и/или пюре любых фруктов с другим ингредиентом, с сахаром, фасованный, комнатного хранения",
+    "aliases": [
+      "specialite de fruits, tout type de fruits, sucree (melange chairs et/ou purees de fruits, mais toujours avec autre ingredient), preemballee, rayon ambiant"
     ]
   },
   {
@@ -8291,6 +8437,35 @@
     ]
   },
   {
+    "code": "13174",
+    "en": "Stewed fruits, no added sugars (pulp or mixed fruits, but always with other ingredient), prepacked, room temperature",
+    "fr": "Spécialité de fruits, tout type de fruits, sans sucres ajoutés (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon ambiant",
+    "ru": "Фруктовый продукт из мякоти и/или пюре любых фруктов с другим ингредиентом, без добавленных сахаров, фасованный, комнатного хранения",
+    "aliases": [
+      "specialite de fruits, tout type de fruits, sans sucres ajoutes (melange chairs et/ou purees de fruits, mais toujours avec autre ingredient), preemballee, rayon ambiant"
+    ]
+  },
+  {
+    "code": "13175",
+    "en": "Apple, flesh without skin, roasted/baked",
+    "fr": "Pomme, chair sans peau, rôtie/cuite au four",
+    "ru": "Яблоко, мякоть без кожицы, запечённая в духовке",
+    "aliases": [
+      "pomme, chair sans peau, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "13176",
+    "en": "Apples, raw, without skin, cooked, boiled/cooked in water",
+    "fr": "Pomme, chair sans peau, bouillie/cuite à l'eau",
+    "ru": "Яблоко, мякоть без кожицы, отварная",
+    "aliases": [
+      "pomme, chair sans peau, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
     "code": "13177",
     "en": "Chayote, boiled/cooked in water",
     "fr": "Chayote ou christophine ou chouchou, bouillie/cuite à l'eau",
@@ -8298,6 +8473,16 @@
     "aliases": [
       "chayote ou christophine ou chouchou, bouillie/cuite a l'eau",
       "варёный"
+    ]
+  },
+  {
+    "code": "13178",
+    "en": "Cranberry, dried, with sugar(s)",
+    "fr": "Canneberge ou cranberry, séchée, sucrée",
+    "ru": "Клюква, сушёная, с сахаром",
+    "aliases": [
+      "canneberge ou cranberry, sechee, sucree",
+      "сушёный"
     ]
   },
   {
@@ -8328,6 +8513,16 @@
     ]
   },
   {
+    "code": "13183",
+    "en": "Goji berry, dried",
+    "fr": "Baie de goji, séchée",
+    "ru": "Ягоды годжи, сушёные",
+    "aliases": [
+      "baie de goji, sechee",
+      "сушёный"
+    ]
+  },
+  {
     "code": "13184",
     "en": "Olive (average)",
     "fr": "Olive (aliment moyen)",
@@ -8337,12 +8532,30 @@
     ]
   },
   {
+    "code": "13185",
+    "en": "Fruit compote and similar, any fruit, sugar content unknown (average)",
+    "fr": "Compote ou assimilé, tout type de fruits, sans précision sur la teneur en sucres (allégée en sucres ou non, sans sucres ajoutés…) ni sur le rayon (aliment moyen)",
+    "ru": "Пюре из варёных фруктов любого вида или аналог, содержание сахаров и отдел продажи не указаны (усреднённый продукт)",
+    "aliases": [
+      "compote ou assimile, tout type de fruits, sans precision sur la teneur en sucres (allegee en sucres ou non, sans sucres ajoutes…) ni sur le rayon (aliment moyen)"
+    ]
+  },
+  {
     "code": "13186",
     "en": "Olives, black (average food)",
     "fr": "Olive noire (aliment moyen)",
     "ru": "Оливки чёрные (усреднённые данные)",
     "aliases": [
       "olive noire (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13187",
+    "en": "Stewed fruits, apple, no added sugars, (pulp or mixed fruits), room temperature",
+    "fr": "Purée de pommes, type \"compote sans sucres ajoutés\", rayon ambiant",
+    "ru": "Яблочное пюре типа пюре из варёных плодов без добавленных сахаров, комнатного хранения",
+    "aliases": [
+      "puree de pommes, type \"compote sans sucres ajoutes\", rayon ambiant"
     ]
   },
   {
@@ -8417,6 +8630,163 @@
     "ru": "Персик жёлтый, мякоть без кожицы и косточки, свежий",
     "aliases": [
       "peche jaune, chair sans peau, sans noyau, crue"
+    ]
+  },
+  {
+    "code": "13199",
+    "en": "Fruit compote, miscellaneous fruits other than apple only, reduced sugar, prepacked, room temperature",
+    "fr": "Compote, tout type de fruits autres que pomme seule, allégée en sucres, préemballée, rayon ambiant",
+    "ru": "Пюре из варёных фруктов, кроме чисто яблочного, с пониженным содержанием сахаров, фасованное, комнатного хранения",
+    "aliases": [
+      "compote, tout type de fruits autres que pomme seule, allegee en sucres, preemballee, rayon ambiant"
+    ]
+  },
+  {
+    "code": "13200",
+    "en": "Mango José, flesh without skin, pitted, raw, sampled in the island La Réunion (Mangifera indica L.)",
+    "fr": "Mangue José, chair sans peau, sans noyau, crue, prélevée à La Réunion (Mangifera indica L.)",
+    "ru": "Манго сорта «Жозе», мякоть без кожуры и косточки, свежая, образец с Реюньона",
+    "aliases": [
+      "mangue jose, chair sans peau, sans noyau, crue, prelevee a la reunion (mangifera indica l.)",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13201",
+    "en": "Queen Vicoria ananas, flesh, raw, sampled in the island La Réunion",
+    "fr": "Ananas Victoria ou Queen Victoria, chair sans peau, crue, prélevé à La Réunion",
+    "ru": "Ананас сорта «Виктория» («Королева Виктория»), мякоть без кожуры, свежая, образец с Реюньона",
+    "aliases": [
+      "ananas victoria ou queen victoria, chair sans peau, crue, preleve a la reunion",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13202",
+    "en": "Colombo Papaya (fruit), mature,flesh without skin, without seeds, raw, sampled in the island La Réunion (Carica papaya L.)",
+    "fr": "Papaye Colombo (fruit mûr), chair sans peau, sans pépins, crue, prélevée à La Réunion (Carica papaya L.)",
+    "ru": "Папайя сорта «Коломбо», зрелый плод, мякоть без кожуры и семян, свежая, образец с Реюньона",
+    "aliases": [
+      "papaye colombo (fruit mur), chair sans peau, sans pepins, crue, prelevee a la reunion (carica papaya l.)",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13203",
+    "en": "Rhubarb, stalk, cooked",
+    "fr": "Rhubarbe, tige, cuite",
+    "ru": "Ревень, стебель, приготовленный",
+    "aliases": [
+      "rhubarbe, tige, cuite",
+      "варёный"
+    ]
+  },
+  {
+    "code": "13204",
+    "en": "Peach compote, prepacked",
+    "fr": "Compote de pêche, préemballée",
+    "ru": "Персиковое пюре из варёных плодов, фасованное",
+    "aliases": [
+      "compote de peche, preemballee"
+    ]
+  },
+  {
+    "code": "13205",
+    "en": "Apricot compote, prepacked",
+    "fr": "Compote d'abricot, préemballée",
+    "ru": "Абрикосовое пюре из варёных плодов, фасованное",
+    "aliases": [
+      "compote d'abricot, preemballee"
+    ]
+  },
+  {
+    "code": "13206",
+    "en": "Rhubarb compote, prepacked",
+    "fr": "Compote de rhubarbe, préemballée",
+    "ru": "Пюре из варёного ревеня, фасованное",
+    "aliases": [
+      "compote de rhubarbe, preemballee"
+    ]
+  },
+  {
+    "code": "13207",
+    "en": "Fruits dessert, all types (sugar content is less than fruits compote but more than fruits compote reduced sugar), prepacked, refrigerated",
+    "fr": "Dessert de fruits, tout type de fruits (en taux de sucres : compotes allégées en sucres < desserts de fruits < compotes), préemballé, rayon frais",
+    "ru": "Фруктовый десерт из любых фруктов, по содержанию сахаров между обычным и малосахарным пюре из варёных фруктов, фасованный, из холодильной витрины",
+    "aliases": [
+      "dessert de fruits, tout type de fruits (en taux de sucres : compotes allegees en sucres < desserts de fruits < compotes), preemballe, rayon frais"
+    ]
+  },
+  {
+    "code": "13208",
+    "en": "Stewed fruits, sweetened (pulp or mixed fruits, with sugar(s), but always with other ingredient), prepacked, refrigerated",
+    "fr": "Spécialité de fruits divers, sucrée (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon frais",
+    "ru": "Фруктовый продукт из мякоти и/или пюре разных фруктов с другим ингредиентом, с сахаром, фасованный, из холодильной витрины",
+    "aliases": [
+      "specialite de fruits divers, sucree (melange chairs et/ou purees de fruits, mais toujours avec autre ingredient), preemballee, rayon frais"
+    ]
+  },
+  {
+    "code": "13209",
+    "en": "Stewed fruits, no added sugars (pulp or mixed fruits, but always with other ingredient), prepacked, refrigerated",
+    "fr": "Spécialité de fruits, tout type de fruits, sans sucres ajoutés (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon frais",
+    "ru": "Фруктовый продукт из мякоти и/или пюре любых фруктов с другим ингредиентом, без добавленных сахаров, фасованный, из холодильной витрины",
+    "aliases": [
+      "specialite de fruits, tout type de fruits, sans sucres ajoutes (melange chairs et/ou purees de fruits, mais toujours avec autre ingredient), preemballee, rayon frais"
+    ]
+  },
+  {
+    "code": "13210",
+    "en": "Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked, refrigerated",
+    "fr": "Purée de fruits, tout type de fruits, type \"compote sans sucres ajoutés\", préemballée, rayon frais",
+    "ru": "Пюре из любых фруктов типа пюре из варёных плодов без добавленных сахаров, фасованное, из холодильной витрины",
+    "aliases": [
+      "puree de fruits, tout type de fruits, type \"compote sans sucres ajoutes\", preemballee, rayon frais"
+    ]
+  },
+  {
+    "code": "13211",
+    "en": "Other fruit compote, prepacked",
+    "fr": "Compote, autres fruits, préemballée",
+    "ru": "Пюре из других варёных фруктов, фасованное",
+    "aliases": [
+      "compote, autres fruits, preemballee"
+    ]
+  },
+  {
+    "code": "13212",
+    "en": "Apple compote, sugar content and temperature unknown, prepacked (average)",
+    "fr": "Compote de pomme, sans précision sur la teneur en sucres ni sur le rayon (aliment moyen)",
+    "ru": "Яблочное пюре из варёных плодов, содержание сахаров и отдел продажи не указаны (усреднённый продукт)",
+    "aliases": [
+      "compote de pomme, sans precision sur la teneur en sucres ni sur le rayon (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13213",
+    "en": "Fruits dessert, all types (sugar content is less than fruits compote but more than fruits compote reduced sugar), prepacked (average)",
+    "fr": "Dessert de fruits, tout type de fruits (en taux de sucres : compotes allégées en sucres < desserts de fruits < compotes), préemballé, sans précision sur le rayon (aliment moyen)",
+    "ru": "Фруктовый десерт из любых фруктов, по содержанию сахаров между обычным и малосахарным пюре из варёных фруктов, фасованный, отдел продажи не указан (усреднённый продукт)",
+    "aliases": [
+      "dessert de fruits, tout type de fruits (en taux de sucres : compotes allegees en sucres < desserts de fruits < compotes), preemballe, sans precision sur le rayon (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13214",
+    "en": "Stewed fruits, no added sugars (pulp or mixed fruits,), prepacked (average)",
+    "fr": "Purée de fruits, tout type de fruits, type \"compote sans sucres ajoutés\", sans précision sur le rayon (aliment moyen)",
+    "ru": "Пюре из любых фруктов типа пюре из варёных плодов без добавленных сахаров, отдел продажи не указан (усреднённый продукт)",
+    "aliases": [
+      "puree de fruits, tout type de fruits, type \"compote sans sucres ajoutes\", sans precision sur le rayon (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13215",
+    "en": "Stewed fruits, sugar content unknown (pulp or mixed fruits, w or without sugar, but always with other ingredient), prepacked (average)",
+    "fr": "Spécialité de fruits, tout type de fruits, (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), sans précision sur la teneur en sucres ni sur le rayon (aliment moyen)",
+    "ru": "Фруктовый продукт из мякоти и/или пюре любых фруктов с другим ингредиентом, содержание сахаров и отдел продажи не указаны (усреднённый продукт)",
+    "aliases": [
+      "specialite de fruits, tout type de fruits, (melange chairs et/ou purees de fruits, mais toujours avec autre ingredient), sans precision sur la teneur en sucres ni sur le rayon (aliment moyen)"
     ]
   },
   {
@@ -8568,6 +8938,186 @@
     ]
   },
   {
+    "code": "13623",
+    "en": "Apricot, pitted, dried, rehydrated to 35-45% water",
+    "fr": "Abricot, dénoyauté, sec, moelleux (réhydraté à 35-45%)",
+    "ru": "Абрикос без косточки, сушёный мягкий (увлажнённый до 35–45 %)",
+    "aliases": [
+      "abricot, denoyaute, sec, moelleux (rehydrate a 35-45%)"
+    ]
+  },
+  {
+    "code": "13704",
+    "en": "Apricot, canned in syrup (sugar content unknown), drained (average)",
+    "fr": "Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen)",
+    "ru": "Абрикосы в сиропе без уточнения концентрации, консервированные, без заливки (усреднённый продукт)",
+    "aliases": [
+      "abricot au sirop (sans precision sur leger ou classique), appertise, egoutte (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13705",
+    "en": "Fruit cocktail or salad, canned in syrup (sugar content unknown), drained (average)",
+    "fr": "Macédoine ou cocktail ou salade de fruits, au sirop (sans précision sur léger ou classique), appertisé, égouttée (aliment moyen)",
+    "ru": "Фруктовое ассорти, коктейль или салат в сиропе без уточнения концентрации, консервированный продукт без заливки (усреднённый продукт)",
+    "aliases": [
+      "macedoine ou cocktail ou salade de fruits, au sirop (sans precision sur leger ou classique), appertise, egouttee (aliment moyen)"
+    ]
+  },
+  {
+    "code": "13706",
+    "en": "Fruit cocktail or salad, canned in syrup, drained",
+    "fr": "Macédoine ou cocktail ou salade de fruits, au sirop, appertisé, égoutté",
+    "ru": "Фруктовое ассорти, коктейль или салат в сиропе, консервы без заливки",
+    "aliases": [
+      "macedoine ou cocktail ou salade de fruits, au sirop, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "13707",
+    "en": "Fruit cocktail or salad, canned in syrup, solids and liquids",
+    "fr": "Macédoine ou cocktail ou salade de fruits, au sirop, appertisé, non égoutté",
+    "ru": "Фруктовое ассорти, коктейль или салат в сиропе, консервы с заливкой",
+    "aliases": [
+      "macedoine ou cocktail ou salade de fruits, au sirop, appertise, non egoutte"
+    ]
+  },
+  {
+    "code": "13708",
+    "en": "Fruit cocktail or salad, canned in light syrup, drained",
+    "fr": "Macédoine ou cocktail ou salade de fruits, au sirop léger, appertisé, égoutté",
+    "ru": "Фруктовое ассорти, коктейль или салат в лёгком сиропе, консервы без заливки",
+    "aliases": [
+      "macedoine ou cocktail ou salade de fruits, au sirop leger, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "13709",
+    "en": "Fruit cocktail or salad, canned in light syrup, solids and liquids",
+    "fr": "Macédoine ou cocktail ou salade de fruits, au sirop léger, appertisé, non égoutté",
+    "ru": "Фруктовое ассорти, коктейль или салат в лёгком сиропе, консервы с заливкой",
+    "aliases": [
+      "macedoine ou cocktail ou salade de fruits, au sirop leger, appertise, non egoutte"
+    ]
+  },
+  {
+    "code": "13712",
+    "en": "Apricot, canned in light syrup, drained",
+    "fr": "Abricot au sirop léger, appertisé, égoutté",
+    "ru": "Абрикосы в лёгком сиропе, консервы без заливки",
+    "aliases": [
+      "abricot au sirop leger, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "13713",
+    "en": "Apricot, canned in light syrup, solids and liquids",
+    "fr": "Abricot au sirop léger, appertisé, non égoutté",
+    "ru": "Абрикосы в лёгком сиропе, консервы с заливкой",
+    "aliases": [
+      "abricot au sirop leger, appertise, non egoutte"
+    ]
+  },
+  {
+    "code": "13714",
+    "en": "Apricot, in syrup, canned, drained",
+    "fr": "Abricot au sirop, appertisé, égoutté",
+    "ru": "Абрикосы в сиропе, консервы без заливки",
+    "aliases": [
+      "abricot au sirop, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "13715",
+    "en": "Apricot, in syrup, canned, solids and liquids",
+    "fr": "Abricot au sirop, appertisé, non égoutté",
+    "ru": "Абрикосы в сиропе, консервы с заливкой",
+    "aliases": [
+      "abricot au sirop, appertise, non egoutte"
+    ]
+  },
+  {
+    "code": "13716",
+    "en": "Pineapple, in pineapple juice, canned, drained",
+    "fr": "Ananas au jus d'ananas, appertisé, égoutté",
+    "ru": "Ананасы в ананасовом соке, консервы без заливки",
+    "aliases": [
+      "ananas au jus d'ananas, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "13717",
+    "en": "Pineapple, in pineapple juice, canned, solids and liquids",
+    "fr": "Ananas au jus d'ananas, appertisé, non égoutté",
+    "ru": "Ананасы в ананасовом соке, консервы с заливкой",
+    "aliases": [
+      "ananas au jus d'ananas, appertise, non egoutte"
+    ]
+  },
+  {
+    "code": "13718",
+    "en": "Pineapple, in light syrup, canned, drained",
+    "fr": "Ananas au sirop léger, appertisé, égoutté",
+    "ru": "Ананасы в лёгком сиропе, консервы без заливки",
+    "aliases": [
+      "ananas au sirop leger, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "13719",
+    "en": "Pineapple, in light syrup, canned, solids and liquids",
+    "fr": "Ananas au sirop léger, appertisé, non égoutté",
+    "ru": "Ананасы в лёгком сиропе, консервы с заливкой",
+    "aliases": [
+      "ananas au sirop leger, appertise, non egoutte"
+    ]
+  },
+  {
+    "code": "13724",
+    "en": "Litchi, flesh without skin, pitted, in light syrup, canned, drained",
+    "fr": "Litchi, chair sans peau, sans noyau,  au sirop léger, appertisé, égoutté",
+    "ru": "Личи, мякоть без кожуры и косточки, в лёгком сиропе, консервы без заливки",
+    "aliases": [
+      "litchi, chair sans peau, sans noyau,  au sirop leger, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "13730",
+    "en": "Peach, pitted, canned in light syrup, drained",
+    "fr": "Pêche, sans noyau, au sirop léger, appertisée, égouttée",
+    "ru": "Персики без косточек в лёгком сиропе, консервы без заливки",
+    "aliases": [
+      "peche, sans noyau, au sirop leger, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "13731",
+    "en": "Peach, pitted, canned in light syrup, solids and liquids",
+    "fr": "Pêche, sans noyau, au sirop léger, appertisée, non égouttée",
+    "ru": "Персики без косточек в лёгком сиропе, консервы с заливкой",
+    "aliases": [
+      "peche, sans noyau, au sirop leger, appertisee, non egouttee"
+    ]
+  },
+  {
+    "code": "13734",
+    "en": "Pear, canned in light syrup, drained",
+    "fr": "Poire au sirop léger, appertisée, égouttée",
+    "ru": "Груши в лёгком сиропе, консервы без заливки",
+    "aliases": [
+      "poire au sirop leger, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "13735",
+    "en": "Pear, canned in light syrup, solids and liquids",
+    "fr": "Poire au sirop léger, appertisée, non égouttée",
+    "ru": "Груши в лёгком сиропе, консервы с заливкой",
+    "aliases": [
+      "poire au sirop leger, appertisee, non egouttee"
+    ]
+  },
+  {
     "code": "13742",
     "en": "Melon, honeydew, flesh without skin, without seeds, raw",
     "fr": "Melon miel ou melon honeydew, chair sans peau, sans pépins, cru",
@@ -8575,6 +9125,15 @@
     "aliases": [
       "melon miel ou melon honeydew, chair sans peau, sans pepins, cru",
       "свежий"
+    ]
+  },
+  {
+    "code": "13996",
+    "en": "Fruit, dried (average)",
+    "fr": "Fruit séché (aliment moyen)",
+    "ru": "Сухофрукты (усреднённый продукт)",
+    "aliases": [
+      "fruit seche (aliment moyen)"
     ]
   },
   {
