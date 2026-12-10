@@ -4107,6 +4107,24 @@
     ]
   },
   {
+    "code": "11005",
+    "en": "Curry, powder",
+    "fr": "Curry, poudre",
+    "ru": "Карри, порошок",
+    "aliases": [
+      "curry, poudre"
+    ]
+  },
+  {
+    "code": "11006",
+    "en": "Ginger, powder",
+    "fr": "Gingembre, poudre",
+    "ru": "Имбирь молотый",
+    "aliases": [
+      "gingembre, poudre"
+    ]
+  },
+  {
     "code": "11014",
     "en": "Parsley, fresh",
     "fr": "Persil, frais",
@@ -4117,12 +4135,30 @@
     ]
   },
   {
+    "code": "11015",
+    "en": "Black pepper, powder",
+    "fr": "Poivre noir, poudre",
+    "ru": "Перец чёрный молотый",
+    "aliases": [
+      "poivre noir, poudre"
+    ]
+  },
+  {
     "code": "11016",
     "en": "Horseradish, raw",
     "fr": "Raifort, frais",
     "ru": "Хрен, свежий",
     "aliases": [
       "raifort, frais"
+    ]
+  },
+  {
+    "code": "11019",
+    "en": "White pepper, powder",
+    "fr": "Poivre blanc, poudre",
+    "ru": "Перец белый молотый",
+    "aliases": [
+      "poivre blanc, poudre"
     ]
   },
   {
@@ -4142,6 +4178,24 @@
     "aliases": [
       "persil, seche",
       "сушёный"
+    ]
+  },
+  {
+    "code": "11025",
+    "en": "Cinnamon, powder",
+    "fr": "Cannelle, poudre",
+    "ru": "Корица молотая",
+    "aliases": [
+      "cannelle, poudre"
+    ]
+  },
+  {
+    "code": "11026",
+    "en": "Coriander, seed",
+    "fr": "Coriandre, graine",
+    "ru": "Кориандр, семена",
+    "aliases": [
+      "coriandre, graine"
     ]
   },
   {
@@ -4229,12 +4283,84 @@
     ]
   },
   {
+    "code": "11039",
+    "en": "Saffron",
+    "fr": "Safran",
+    "ru": "Шафран",
+    "aliases": [
+      "safran"
+    ]
+  },
+  {
+    "code": "11042",
+    "en": "Cumin, seed",
+    "fr": "Cumin, graine",
+    "ru": "Кумин, семена",
+    "aliases": [
+      "cumin, graine"
+    ]
+  },
+  {
+    "code": "11048",
+    "en": "Nutmeg",
+    "fr": "Noix de muscade",
+    "ru": "Орех мускатный",
+    "aliases": [
+      "noix de muscade"
+    ]
+  },
+  {
+    "code": "11049",
+    "en": "Paprika, powder",
+    "fr": "Paprika, poudre",
+    "ru": "Паприка молотая",
+    "aliases": [
+      "paprika, poudre"
+    ]
+  },
+  {
     "code": "11050",
     "en": "Tarragon, dried",
     "fr": "Estragon, séché",
     "ru": "Эстрагон, сушёный",
     "aliases": [
       "estragon, seche"
+    ]
+  },
+  {
+    "code": "11052",
+    "en": "Cloves",
+    "fr": "Clou de girofle",
+    "ru": "Гвоздика, бутоны",
+    "aliases": [
+      "clou de girofle"
+    ]
+  },
+  {
+    "code": "11053",
+    "en": "Bay, leaves",
+    "fr": "Laurier, feuille",
+    "ru": "Лавровый лист",
+    "aliases": [
+      "laurier, feuille"
+    ]
+  },
+  {
+    "code": "11056",
+    "en": "Mix of 4 spices, powder",
+    "fr": "Quatre épices, poudre",
+    "ru": "Смесь «Четыре пряности», молотая",
+    "aliases": [
+      "quatre epices, poudre"
+    ]
+  },
+  {
+    "code": "11057",
+    "en": "Vanilla, pod",
+    "fr": "Vanille, gousse",
+    "ru": "Ваниль, стручок",
+    "aliases": [
+      "vanille, gousse"
     ]
   },
   {
@@ -4245,6 +4371,15 @@
     "aliases": [
       "herbes de provence, sechees",
       "сушёный"
+    ]
+  },
+  {
+    "code": "11061",
+    "en": "Poppy, seed",
+    "fr": "Pavot, graine",
+    "ru": "Мак, семена",
+    "aliases": [
+      "pavot, graine"
     ]
   },
   {
@@ -4263,6 +4398,24 @@
     "ru": "Укроп, сушёный",
     "aliases": [
       "aneth, seche"
+    ]
+  },
+  {
+    "code": "11064",
+    "en": "Caraway, seed",
+    "fr": "Carvi, graine",
+    "ru": "Тмин, семена",
+    "aliases": [
+      "carvi, graine"
+    ]
+  },
+  {
+    "code": "11066",
+    "en": "Fennel, seed",
+    "fr": "Fenouil, graine",
+    "ru": "Фенхель, семена",
+    "aliases": [
+      "fenouil, graine"
     ]
   },
   {
@@ -4293,12 +4446,66 @@
     ]
   },
   {
+    "code": "11074",
+    "en": "Ginger, raw",
+    "fr": "Gingembre, racine fraîche",
+    "ru": "Имбирь, корень свежий",
+    "aliases": [
+      "gingembre, racine fraiche"
+    ]
+  },
+  {
+    "code": "11075",
+    "en": "Cardamom, powder",
+    "fr": "Cardamome, poudre",
+    "ru": "Кардамон молотый",
+    "aliases": [
+      "cardamome, poudre"
+    ]
+  },
+  {
+    "code": "11077",
+    "en": "Fenugreek, seed",
+    "fr": "Fenugrec, graine",
+    "ru": "Пажитник, семена",
+    "aliases": [
+      "fenugrec, graine"
+    ]
+  },
+  {
     "code": "11080",
     "en": "Herbs, fresh (average)",
     "fr": "Herbes aromatiques fraîches (aliment moyen)",
     "ru": "Пряные травы, свежие (усреднённые данные)",
     "aliases": [
       "herbes aromatiques fraiches (aliment moyen)"
+    ]
+  },
+  {
+    "code": "11081",
+    "en": "Spice (average)",
+    "fr": "Epice (aliment moyen)",
+    "ru": "Пряность (усреднённые данные)",
+    "aliases": [
+      "epice (aliment moyen)"
+    ]
+  },
+  {
+    "code": "11088",
+    "en": "Cayenne pepper, powder",
+    "fr": "Poivre de Cayenne ou piment de Cayenne, poudre",
+    "ru": "Перец кайенский молотый",
+    "aliases": [
+      "poivre de cayenne ou piment de cayenne, poudre"
+    ]
+  },
+  {
+    "code": "11089",
+    "en": "Turmeric, powder",
+    "fr": "Curcuma, poudre",
+    "ru": "Куркума молотая",
+    "aliases": [
+      "curcuma, poudre"
     ]
   },
   {
@@ -6690,6 +6897,342 @@
     "ru": "Проростки редиса, свежие",
     "aliases": [
       "graine germee de radis, fraiche, crue"
+    ]
+  },
+  {
+    "code": "16030",
+    "en": "Cocoa butter",
+    "fr": "Huile ou beurre de cacao",
+    "ru": "Масло какао",
+    "aliases": [
+      "huile ou beurre de cacao"
+    ]
+  },
+  {
+    "code": "16040",
+    "en": "Coconut fat or oil",
+    "fr": "Huile ou graisse de coco, sans précision",
+    "ru": "Масло или жир кокосовый, без уточнения вида",
+    "aliases": [
+      "huile ou graisse de coco, sans precision"
+    ]
+  },
+  {
+    "code": "16050",
+    "en": "Coconut fat or oil, virgin",
+    "fr": "Huile ou graisse de coco, vierge",
+    "ru": "Масло или жир кокосовый первого отжима",
+    "aliases": [
+      "huile ou graisse de coco, vierge"
+    ]
+  },
+  {
+    "code": "16060",
+    "en": "Coconut fat or oil, refined",
+    "fr": "Huile ou graisse de coco (coprah), raffinée",
+    "ru": "Масло или жир кокосовый из копры, рафинированный",
+    "aliases": [
+      "huile ou graisse de coco (coprah), raffinee"
+    ]
+  },
+  {
+    "code": "16080",
+    "en": "Solid vegetal fat (margarine type), for frying",
+    "fr": "Matière grasse ou graisse végétale solide (type margarine) pour friture ou graisse à frire",
+    "ru": "Жир растительный твёрдый типа маргарина для фритюра, или фритюрный жир",
+    "aliases": [
+      "matiere grasse ou graisse vegetale solide (type margarine) pour friture ou graisse a frire"
+    ]
+  },
+  {
+    "code": "16110",
+    "en": "Shea butter or shea oil",
+    "fr": "Huile ou beurre de karité",
+    "ru": "Масло ши",
+    "aliases": [
+      "huile ou beurre de karite"
+    ]
+  },
+  {
+    "code": "16128",
+    "en": "Frying oil",
+    "fr": "Huile pour friture, sans précision",
+    "ru": "Масло для фритюра, без уточнения вида",
+    "aliases": [
+      "huile pour friture, sans precision"
+    ]
+  },
+  {
+    "code": "16150",
+    "en": "Palm oil, refined",
+    "fr": "Huile de palme, raffinée",
+    "ru": "Масло пальмовое рафинированное",
+    "aliases": [
+      "huile de palme, raffinee"
+    ]
+  },
+  {
+    "code": "16200",
+    "en": "Palm kernel fat",
+    "fr": "Huile ou graisse de palmiste, sans précision",
+    "ru": "Масло или жир пальмоядровый, без уточнения вида",
+    "aliases": [
+      "huile ou graisse de palmiste, sans precision"
+    ]
+  },
+  {
+    "code": "17001",
+    "en": "Vegetable oil (average)",
+    "fr": "Huile végétale (aliment moyen)",
+    "ru": "Масло растительное (усреднённые данные)",
+    "aliases": [
+      "huile vegetale (aliment moyen)"
+    ]
+  },
+  {
+    "code": "17020",
+    "en": "Apricot kernel oil",
+    "fr": "Huile de noyaux d'abricot",
+    "ru": "Масло из абрикосовых косточек",
+    "aliases": [
+      "huile de noyaux d'abricot"
+    ]
+  },
+  {
+    "code": "17030",
+    "en": "Almond oil",
+    "fr": "Huile d'amande",
+    "ru": "Масло миндальное",
+    "aliases": [
+      "huile d'amande"
+    ]
+  },
+  {
+    "code": "17040",
+    "en": "Peanut oil",
+    "fr": "Huile d'arachide",
+    "ru": "Масло арахисовое",
+    "aliases": [
+      "huile d'arachide"
+    ]
+  },
+  {
+    "code": "17100",
+    "en": "Avocado oil",
+    "fr": "Huile d'avocat",
+    "ru": "Масло авокадо",
+    "aliases": [
+      "huile d'avocat"
+    ]
+  },
+  {
+    "code": "17110",
+    "en": "Wheat germ oil",
+    "fr": "Huile de germe de blé",
+    "ru": "Масло зародышей пшеницы",
+    "aliases": [
+      "huile de germe de ble"
+    ]
+  },
+  {
+    "code": "17130",
+    "en": "Rapeseed oil",
+    "fr": "Huile de colza",
+    "ru": "Масло рапсовое",
+    "aliases": [
+      "huile de colza"
+    ]
+  },
+  {
+    "code": "17170",
+    "en": "Cottonseed oil",
+    "fr": "Huile de coton",
+    "ru": "Масло хлопковое",
+    "aliases": [
+      "huile de coton"
+    ]
+  },
+  {
+    "code": "17180",
+    "en": "Linseed oil",
+    "fr": "Huile de lin",
+    "ru": "Масло льняное",
+    "aliases": [
+      "huile de lin"
+    ]
+  },
+  {
+    "code": "17190",
+    "en": "Maize/corn oil",
+    "fr": "Huile de maïs",
+    "ru": "Масло кукурузное",
+    "aliases": [
+      "huile de mais"
+    ]
+  },
+  {
+    "code": "17210",
+    "en": "Hazelnut oil",
+    "fr": "Huile de noisette",
+    "ru": "Масло из фундука",
+    "aliases": [
+      "huile de noisette"
+    ]
+  },
+  {
+    "code": "17220",
+    "en": "Walnut oil",
+    "fr": "Huile de noix",
+    "ru": "Масло из грецкого ореха",
+    "aliases": [
+      "huile de noix"
+    ]
+  },
+  {
+    "code": "17270",
+    "en": "Olive oil, extra virgin",
+    "fr": "Huile d'olive vierge extra",
+    "ru": "Масло оливковое высшей категории первого отжима (extra virgin)",
+    "aliases": [
+      "huile d'olive vierge extra",
+      "extra virgin",
+      "экстра вирджин",
+      "оливковое масло высшей категории первого отжима"
+    ]
+  },
+  {
+    "code": "17325",
+    "en": "Poppyseed oil",
+    "fr": "Huile de pavot",
+    "ru": "Масло маковое",
+    "aliases": [
+      "huile de pavot"
+    ]
+  },
+  {
+    "code": "17350",
+    "en": "Grapeseed oil",
+    "fr": "Huile de pépins de raisin",
+    "ru": "Масло виноградных косточек",
+    "aliases": [
+      "huile de pepins de raisin"
+    ]
+  },
+  {
+    "code": "17390",
+    "en": "Rice bran oil",
+    "fr": "Huile de son de riz",
+    "ru": "Масло рисовых отрубей",
+    "aliases": [
+      "huile de son de riz"
+    ]
+  },
+  {
+    "code": "17400",
+    "en": "Sesame oil",
+    "fr": "Huile de sésame",
+    "ru": "Масло кунжутное",
+    "aliases": [
+      "huile de sesame"
+    ]
+  },
+  {
+    "code": "17420",
+    "en": "Soy oil",
+    "fr": "Huile de soja",
+    "ru": "Масло соевое",
+    "aliases": [
+      "huile de soja"
+    ]
+  },
+  {
+    "code": "17440",
+    "en": "Sunflower oil",
+    "fr": "Huile de tournesol",
+    "ru": "Масло подсолнечное",
+    "aliases": [
+      "huile de tournesol"
+    ]
+  },
+  {
+    "code": "17630",
+    "en": "Cod liver oil",
+    "fr": "Huile de foie de morue",
+    "ru": "Жир печени трески",
+    "aliases": [
+      "huile de foie de morue"
+    ]
+  },
+  {
+    "code": "17640",
+    "en": "Sardine oil",
+    "fr": "Huile de sardine",
+    "ru": "Жир сардиновый",
+    "aliases": [
+      "huile de sardine"
+    ]
+  },
+  {
+    "code": "17645",
+    "en": "Salmon oil",
+    "fr": "Huile de saumon",
+    "ru": "Жир лососёвый",
+    "aliases": [
+      "huile de saumon"
+    ]
+  },
+  {
+    "code": "17650",
+    "en": "Herring oil",
+    "fr": "Huile de hareng",
+    "ru": "Жир сельдевый",
+    "aliases": [
+      "huile de hareng"
+    ]
+  },
+  {
+    "code": "17700",
+    "en": "Combined oil (blended vegetable oils)",
+    "fr": "Huile combinée (mélange d'huiles)",
+    "ru": "Масло комбинированное (смесь масел)",
+    "aliases": [
+      "huile combinee (melange d'huiles)"
+    ]
+  },
+  {
+    "code": "17701",
+    "en": "Combined oil (mix of olive oil and seeds oil)",
+    "fr": "Huile combinée, mélange d'huile d'olive et de graines",
+    "ru": "Масло комбинированное, смесь оливкового масла и масел из семян",
+    "aliases": [
+      "huile combinee, melange d'huile d'olive et de graines"
+    ]
+  },
+  {
+    "code": "17800",
+    "en": "Camelina oil",
+    "fr": "Huile de cameline",
+    "ru": "Масло рыжиковое",
+    "aliases": [
+      "huile de cameline"
+    ]
+  },
+  {
+    "code": "17850",
+    "en": "Hemp oil",
+    "fr": "Huile de chanvre",
+    "ru": "Масло конопляное",
+    "aliases": [
+      "huile de chanvre"
+    ]
+  },
+  {
+    "code": "17900",
+    "en": "Argan oil",
+    "fr": "Huile d'argan ou d'argane",
+    "ru": "Масло аргановое",
+    "aliases": [
+      "huile d'argan ou d'argane"
     ]
   },
   {
