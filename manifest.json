@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-09.5",
-  "updated": "2026-12-09",
+  "revision": "2026-12-10.1",
+  "updated": "2026-12-10",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -199,11 +199,11 @@
       "notes": "data/USDA-FOUNDATION.md"
     },
     "cofid": {
-      "version": "CoFID 2021 · март 2021 · русские названия 2026-12-09",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/4e6e4b999b8c9b795a8d8a57cca3750775c5d83b/data/cofid-2021.json.gz",
+      "version": "CoFID 2021 · март 2021 · русские названия 2026-12-10",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/84d572ed3b6257b48e8f4a22d8f0aa3132542987/data/cofid-2021.json.gz",
       "encoding": "gzip",
-      "bytes": 6113175,
-      "sha256": "2aee3370640c666fe9692a6e999d5bb03859f0bba01e309e19dacad2efd41e18",
+      "bytes": 6118691,
+      "sha256": "9d7bed384e9b708e0933fae52fc84562ff91525f92aadd2db31cc72b80918839",
       "foodCount": 2887,
       "notes": "data/COFID.md"
     }
