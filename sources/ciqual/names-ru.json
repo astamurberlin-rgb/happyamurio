@@ -828,6 +828,24 @@
     ]
   },
   {
+    "code": "3000",
+    "en": "Baby milk, infant formula, powder",
+    "fr": "Lait 1er âge, poudre soluble (préparation pour nourrissons)",
+    "ru": "Начальная молочная смесь для грудных детей, растворимый порошок",
+    "aliases": [
+      "lait 1er age, poudre soluble (preparation pour nourrissons)"
+    ]
+  },
+  {
+    "code": "3002",
+    "en": "Baby milk, follow-on formula, powder",
+    "fr": "Lait 2e âge, poudre soluble (préparation de suite)",
+    "ru": "Последующая молочная смесь для грудных детей, растворимый порошок",
+    "aliases": [
+      "lait 2e age, poudre soluble (preparation de suite)"
+    ]
+  },
+  {
     "code": "4041",
     "en": "Mashed potatoes with fresh tome cheese, prepacked",
     "fr": "Aligot (purée de pomme de terre à la tomme fraîche), préemballé",
@@ -4848,6 +4866,34 @@
     ]
   },
   {
+    "code": "11084",
+    "en": "Seaweed, agar, raw",
+    "fr": "Agar (algue), frais, cru",
+    "ru": "Агар (водоросль), свежий, сырой",
+    "aliases": [
+      "agar (algue), frais, cru"
+    ]
+  },
+  {
+    "code": "11085",
+    "en": "Seaweed, agar, dried",
+    "fr": "Agar (algue), séché",
+    "ru": "Агар (водоросль), сушёный",
+    "aliases": [
+      "agar (algue), seche"
+    ]
+  },
+  {
+    "code": "11086",
+    "en": "Spirulina (spirulina sp.), dried or dehydrated",
+    "fr": "Spiruline (Spirulina sp.), séchée ou déshydratée",
+    "ru": "Спирулина, сушёная или обезвоженная",
+    "aliases": [
+      "spiruline (spirulina sp.), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
     "code": "11088",
     "en": "Cayenne pepper, powder",
     "fr": "Poivre de Cayenne ou piment de Cayenne, poudre",
@@ -7000,6 +7046,159 @@
     ]
   },
   {
+    "code": "13157",
+    "en": "Baby food jar, fruits with banana",
+    "fr": "Petit pot fruit avec banane pour bébé",
+    "ru": "Детское фруктовое пюре с бананом, в баночке",
+    "aliases": [
+      "petit pot fruit avec banane pour bebe"
+    ]
+  },
+  {
+    "code": "13158",
+    "en": "Baby food jar, fruits without banana",
+    "fr": "Petit pot fruit sans banane pour bébé",
+    "ru": "Детское фруктовое пюре без банана, в баночке",
+    "aliases": [
+      "petit pot fruit sans banane pour bebe"
+    ]
+  },
+  {
+    "code": "13159",
+    "en": "Baby fruit-based beverage, from 4/6 months",
+    "fr": "Boisson aux fruits pour bébé dès 4/6mois",
+    "ru": "Детский фруктовый напиток, с 4–6 месяцев",
+    "aliases": [
+      "boisson aux fruits pour bebe des 4/6mois"
+    ]
+  },
+  {
+    "code": "13160",
+    "en": "Baby plant-based beverage",
+    "fr": "Boisson à base de plantes pour bébé",
+    "ru": "Детский напиток на основе трав",
+    "aliases": [
+      "boisson a base de plantes pour bebe"
+    ]
+  },
+  {
+    "code": "13161",
+    "en": "Dairy and cereal-based beverage for baby's dinner, with vegetables, from 4/6 months",
+    "fr": "Boisson infantile céréales lactées aux légumes pour dîner dès 4/6 mois",
+    "ru": "Детский молочно-злаковый напиток с овощами для ужина, с 4–6 месяцев",
+    "aliases": [
+      "boisson infantile cereales lactees aux legumes pour diner des 4/6 mois"
+    ]
+  },
+  {
+    "code": "13162",
+    "en": "Dairy and cereal-based beverage for baby's snack, with fruits, from 4/6 months",
+    "fr": "Boisson infantile céréales lactées aux fruits pour le goûter dès 4/6 mois",
+    "ru": "Детский молочно-злаковый напиток с фруктами для полдника, с 4–6 месяцев",
+    "aliases": [
+      "boisson infantile cereales lactees aux fruits pour le gouter des 4/6 mois"
+    ]
+  },
+  {
+    "code": "13163",
+    "en": "Dairy and cereal-based beverage for baby's breakfast, from 4/6 months",
+    "fr": "Boisson infantile céréales lactées pour le petit déjeuner dès 4/6 mois",
+    "ru": "Детский молочно-злаковый напиток для завтрака, с 4–6 месяцев",
+    "aliases": [
+      "boisson infantile cereales lactees pour le petit dejeuner des 4/6 mois"
+    ]
+  },
+  {
+    "code": "13164",
+    "en": "Dairy dessert for baby, custard type",
+    "fr": "Dessert infantile lacté type crème dessert",
+    "ru": "Детский молочный десерт типа десертного крема",
+    "aliases": [
+      "dessert infantile lacte type creme dessert"
+    ]
+  },
+  {
+    "code": "13165",
+    "en": "Dairy dessert for baby, with rice or semolina",
+    "fr": "Dessert infantile lacté au riz ou à la semoule",
+    "ru": "Детский молочный десерт с рисом или манной крупой",
+    "aliases": [
+      "dessert infantile lacte au riz ou a la semoule"
+    ]
+  },
+  {
+    "code": "13166",
+    "en": "Dairy dessert for baby, with sugar(s), plain or with fruits",
+    "fr": "Dessert infantile lacté, sucré, nature ou aux fruits",
+    "ru": "Детский молочный десерт с сахаром, без вкусовых добавок или с фруктами",
+    "aliases": [
+      "dessert infantile lacte, sucre, nature ou aux fruits"
+    ]
+  },
+  {
+    "code": "13167",
+    "en": "Baby instant cereal (powder to be reconstituted), from 4/6 months",
+    "fr": "Céréales instantanées, poudre à reconstituer, dès 4/6 mois",
+    "ru": "Детская быстрорастворимая каша, сухая смесь для разведения, с 4–6 месяцев",
+    "aliases": [
+      "cereales instantanees, poudre a reconstituer, des 4/6 mois"
+    ]
+  },
+  {
+    "code": "13168",
+    "en": "Baby instant cereal (powder to be reconstituted), from 6 months",
+    "fr": "Céréales instantanées, poudre à reconstituer, dès 6 mois",
+    "ru": "Детская быстрорастворимая каша, сухая смесь для разведения, с 6 месяцев",
+    "aliases": [
+      "cereales instantanees, poudre a reconstituer, des 6 mois"
+    ]
+  },
+  {
+    "code": "13169",
+    "en": "Dairy and cereal-based beverage for baby's breakfast, from 8/9 months",
+    "fr": "Boisson infantile céréales lactées pour le petit déjeuner dès 8/9 mois",
+    "ru": "Детский молочно-злаковый напиток для завтрака, с 8–9 месяцев",
+    "aliases": [
+      "boisson infantile cereales lactees pour le petit dejeuner des 8/9 mois"
+    ]
+  },
+  {
+    "code": "13170",
+    "en": "Dairy and cereal-based beverage for baby's breakfast, from 12 months",
+    "fr": "Boisson infantile céréales lactées pour le petit déjeuner dès 12 mois",
+    "ru": "Детский молочно-злаковый напиток для завтрака, с 12 месяцев",
+    "aliases": [
+      "boisson infantile cereales lactees pour le petit dejeuner des 12 mois"
+    ]
+  },
+  {
+    "code": "13171",
+    "en": "Dairy beverage for baby's snack from 4/6 months, with fruits (without cereals)",
+    "fr": "Boisson infantile lactées aux fruits pour le goûter dès 4/6 mois (sans céréales)",
+    "ru": "Детский молочный напиток с фруктами для полдника, с 4–6 месяцев, без злаков",
+    "aliases": [
+      "boisson infantile lactees aux fruits pour le gouter des 4/6 mois (sans cereales)"
+    ]
+  },
+  {
+    "code": "13172",
+    "en": "Dairy and cereal-based beverage for baby's dinner, with vegetables, from 4/6 months",
+    "fr": "Boisson infantile céréales lactées aux légumes pour diner dès 12 mois",
+    "ru": "Детский молочно-злаковый напиток с овощами для ужина, с 12 месяцев",
+    "aliases": [
+      "boisson infantile cereales lactees aux legumes pour diner des 12 mois"
+    ]
+  },
+  {
+    "code": "13173",
+    "en": "Dairy and cereal-based beverage for baby's breakfast",
+    "fr": "Boisson infantile céréales lactées pour le petit déjeuner",
+    "ru": "Детский молочно-злаковый напиток для завтрака",
+    "aliases": [
+      "boisson infantile cereales lactees pour le petit dejeuner"
+    ]
+  },
+  {
     "code": "13177",
     "en": "Chayote, boiled/cooked in water",
     "fr": "Chayote ou christophine ou chouchou, bouillie/cuite à l'eau",
@@ -7025,6 +7224,15 @@
     "ru": "Грейпфрут розовый, мякоть без кожуры и семян, свежий",
     "aliases": [
       "pomelo (dit pamplemousse) rose, chair sans peau, sans pepins, cru"
+    ]
+  },
+  {
+    "code": "13182",
+    "en": "Dairy and cereal-based beverage for baby (average)",
+    "fr": "Boisson infantile céréales lactées (aliment moyen)",
+    "ru": "Детский молочно-злаковый напиток (усреднённые данные)",
+    "aliases": [
+      "boisson infantile cereales lactees (aliment moyen)"
     ]
   },
   {
@@ -8616,6 +8824,42 @@
     "aliases": [
       "lait entier, cru",
       "сырой"
+    ]
+  },
+  {
+    "code": "19012",
+    "en": "Baby milk, growing-up milk, ready to drink",
+    "fr": "Lait de croissance infantile, liquide (aliment lacté destiné aux enfants en bas âge)",
+    "ru": "Детское молочко для детей раннего возраста, жидкое",
+    "aliases": [
+      "lait de croissance infantile, liquide (aliment lacte destine aux enfants en bas age)"
+    ]
+  },
+  {
+    "code": "19013",
+    "en": "Baby milk, infant formula, ready to drink",
+    "fr": "Lait 1er âge, prêt à consommer (préparation pour nourrissons)",
+    "ru": "Начальная молочная смесь для грудных детей, готовая к употреблению",
+    "aliases": [
+      "lait 1er age, pret a consommer (preparation pour nourrissons)"
+    ]
+  },
+  {
+    "code": "19014",
+    "en": "Baby milk, follow-on formula, ready to drink",
+    "fr": "Lait 2e âge, prêt à consommer (préparation de suite)",
+    "ru": "Последующая молочная смесь для грудных детей, готовая к употреблению",
+    "aliases": [
+      "lait 2e age, pret a consommer (preparation de suite)"
+    ]
+  },
+  {
+    "code": "19015",
+    "en": "Baby milk, for premature baby, ready to drink",
+    "fr": "Lait infantile pour prématurés, prêt à consommer",
+    "ru": "Детская молочная смесь для недоношенных детей, готовая к употреблению",
+    "aliases": [
+      "lait infantile pour prematures, pret a consommer"
     ]
   },
   {
@@ -10455,6 +10699,87 @@
     ]
   },
   {
+    "code": "20246",
+    "en": "Baby food jar with vegetables, from 4-6 months",
+    "fr": "Petit pot légumes, dès 4-6 mois",
+    "ru": "Детское овощное пюре в баночке, с 4–6 месяцев",
+    "aliases": [
+      "petit pot legumes, des 4-6 mois"
+    ]
+  },
+  {
+    "code": "20247",
+    "en": "Baby food jar with vegetables and starchy food, from 4-6 months",
+    "fr": "Petit pot légumes, avec féculent, dès 4/6 mois",
+    "ru": "Детские овощи с крахмалистым продуктом, в баночке, с 4–6 месяцев",
+    "aliases": [
+      "petit pot legumes, avec feculent, des 4/6 mois"
+    ]
+  },
+  {
+    "code": "20248",
+    "en": "Baby meal, vegetables and starchy food, from 6-8 months",
+    "fr": "Plat légumes, avec féculent, dès 6-8 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом, с 6–8 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent, des 6-8 mois"
+    ]
+  },
+  {
+    "code": "20249",
+    "en": "Baby meal, vegetable with milk/cream and starchy food, from 6-8 months",
+    "fr": "Plat légumes, avec féculent et lait/crème, dès 6/8 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и молоком или сливками, с 6–8 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et lait/creme, des 6/8 mois"
+    ]
+  },
+  {
+    "code": "20250",
+    "en": "Baby meal, vegetable with milk/cream and starchy food, from 8-12 months",
+    "fr": "Plat légumes, avec féculent et lait/crème, dès 8/12 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и молоком или сливками, с 8–12 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et lait/creme, des 8/12 mois"
+    ]
+  },
+  {
+    "code": "20251",
+    "en": "Baby meal, vegetable with milk/cream and starchy food, from 12 months",
+    "fr": "Plat légumes, avec féculent et lait/crème, dès 12 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и молоком или сливками, с 12 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et lait/creme, des 12 mois"
+    ]
+  },
+  {
+    "code": "20252",
+    "en": "Baby soup, with vegetables and potatoes",
+    "fr": "Soupe pour bébé légumes et pomme de terre",
+    "ru": "Детский суп из овощей и картофеля",
+    "aliases": [
+      "soupe pour bebe legumes et pomme de terre"
+    ]
+  },
+  {
+    "code": "20253",
+    "en": "Baby soup, with vegetables, cereals and milk",
+    "fr": "Soupe pour bébé légumes, céréales et lait",
+    "ru": "Детский суп из овощей, злаков и молока",
+    "aliases": [
+      "soupe pour bebe legumes, cereales et lait"
+    ]
+  },
+  {
+    "code": "20254",
+    "en": "Baby meal, vegetable with milk/cream and starchy food, from 18 months",
+    "fr": "Plat légumes, avec féculent et lait/crème, dès 18 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и молоком или сливками, с 18 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et lait/creme, des 18 mois"
+    ]
+  },
+  {
     "code": "20255",
     "en": "Shallot, cooked",
     "fr": "Échalote, cuite",
@@ -11478,6 +11803,168 @@
     ]
   },
   {
+    "code": "20982",
+    "en": "Seaweed, Spirulina (spirulina sp.), fresh, raw",
+    "fr": "Spiruline (algue), fraîche, crue",
+    "ru": "Спирулина, свежая, сырая",
+    "aliases": [
+      "spiruline (algue), fraiche, crue",
+      "свежий",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20983",
+    "en": "Seaweed, Sea fennel, fresh, raw",
+    "fr": "Criste marine, fraîche, crue",
+    "ru": "Критмум морской (морской фенхель), свежий, сырой",
+    "aliases": [
+      "criste marine, fraiche, crue"
+    ]
+  },
+  {
+    "code": "20985",
+    "en": "Sea lettuce (Ulva sp.), dried or dehydrated",
+    "fr": "Laitue de mer (Ulva sp.), séchée ou déshydratée",
+    "ru": "Ульва (морской салат), сушёная или обезвоженная",
+    "aliases": [
+      "laitue de mer (ulva sp.), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20986",
+    "en": "Sea belt (Saccharina latissima), dried or dehydrated",
+    "fr": "Kombu royal (Saccharina latissima), séché ou déshydraté",
+    "ru": "Комбу королевский (сахарина сахаристая), сушёный или обезвоженный",
+    "aliases": [
+      "kombu royal (saccharina latissima), seche ou deshydrate"
+    ]
+  },
+  {
+    "code": "20987",
+    "en": "Laver (Porphyra sp.), dried or dehydrated",
+    "fr": "Nori (Porphyra sp., Pyropia), séchée ou déshydratée",
+    "ru": "Нори (порфира или пиропия), сушёные или обезвоженные",
+    "aliases": [
+      "nori (porphyra sp., pyropia), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20988",
+    "en": "Dulse (Palmaria palmata), dried or dehydrated",
+    "fr": "Dulse (Palmaria palmata), séchée ou déshydratée",
+    "ru": "Дульсе (пальмария пальчатая), сушёная или обезвоженная",
+    "aliases": [
+      "dulse (palmaria palmata), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20989",
+    "en": "Lithothamnion (Lithothamnion), dried or dehydrated",
+    "fr": "Maërl ou lithothamne (Lithothamnion), séché ou déshydraté",
+    "ru": "Мерль (литотамнион), сушёный или обезвоженный",
+    "aliases": [
+      "maerl ou lithothamne (lithothamnion), seche ou deshydrate"
+    ]
+  },
+  {
+    "code": "20990",
+    "en": "Kombu or Japanese kelp (Saccharina japonica), dried or dehydrated",
+    "fr": "Kombu ou kombu japonais (Saccharina japonica), séché ou déshydraté",
+    "ru": "Комбу японский (сахарина японская), сушёный или обезвоженный",
+    "aliases": [
+      "kombu ou kombu japonais (saccharina japonica), seche ou deshydrate"
+    ]
+  },
+  {
+    "code": "20991",
+    "en": "Tangle (Laminaria digitata), dried or dehydrated",
+    "fr": "Kombu breton (Laminaria digitata), séché ou déshydraté",
+    "ru": "Комбу бретонский (ламинария пальчатая), сушёный или обезвоженный",
+    "aliases": [
+      "kombu breton (laminaria digitata), seche ou deshydrate"
+    ]
+  },
+  {
+    "code": "20992",
+    "en": "Sea thong (Himanthalia elongata), dried or dehydrated",
+    "fr": "Haricot de mer (Himanthalia elongata), séchée ou déshydratée",
+    "ru": "Морская фасоль (гиманталия удлинённая), сушёная или обезвоженная",
+    "aliases": [
+      "haricot de mer (himanthalia elongata), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20993",
+    "en": "Gracilaria seaweeds (Gracilaria sp.), dried or dehydrated",
+    "fr": "Gracilaire ou ogonori (Gracilaria verrucosa), séchée ou déshydratée",
+    "ru": "Грацилярия бородавчатая (огонори), сушёная или обезвоженная",
+    "aliases": [
+      "gracilaire ou ogonori (gracilaria verrucosa), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20994",
+    "en": "Toothed wrack or bladder wrack (Fucus serratus et vesiculosus), dried or dehydrated",
+    "fr": "Fucus vésiculeux (Fucus serratus ou Fucus vesiculosus), séché ou déshydraté",
+    "ru": "Фукус зубчатый или пузырчатый, сушёный или обезвоженный",
+    "aliases": [
+      "fucus vesiculeux (fucus serratus ou fucus vesiculosus), seche ou deshydrate"
+    ]
+  },
+  {
+    "code": "20995",
+    "en": "Gut weed (Ulva sp.), dried or dehydrated",
+    "fr": "Ao-nori (Ulva sp., ex Enteromorpha sp.), séchée ou déshydratée",
+    "ru": "Аонори (ульва, ранее энтероморфа), сушёная или обезвоженная",
+    "aliases": [
+      "ao-nori (ulva sp., ex enteromorpha sp.), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20996",
+    "en": "Carragheen mosses (Chondrus crispus), dried or dehydrated",
+    "fr": "Lichen de mer ou pioca ou goémon rouge (Chondrus crispus), séché ou déshydraté",
+    "ru": "Ирландский мох (хондрус курчавый), сушёный или обезвоженный",
+    "aliases": [
+      "lichen de mer ou pioca ou goemon rouge (chondrus crispus), seche ou deshydrate"
+    ]
+  },
+  {
+    "code": "20997",
+    "en": "Chlorella, dried or dehydrated",
+    "fr": "Chlorelle (chlorella), séchée ou déshydratée",
+    "ru": "Хлорелла, сушёная или обезвоженная",
+    "aliases": [
+      "chlorelle (chlorella), sechee ou deshydratee",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20998",
+    "en": "North Atlantic rockweed (Ascophyllum nodosum), dried or dehydrated",
+    "fr": "Ascophylle noueux ou goémon noir (Ascophyllum nodosum), séché ou déshydraté",
+    "ru": "Аскофиллум узловатый, сушёный или обезвоженный",
+    "aliases": [
+      "ascophylle noueux ou goemon noir (ascophyllum nodosum), seche ou deshydrate"
+    ]
+  },
+  {
+    "code": "20999",
+    "en": "Atlantic wakame (Alaria esculenta), dried or dehydrated",
+    "fr": "Wakamé atlantique (Alaria esculenta), séché ou déshydraté",
+    "ru": "Вакаме атлантический (алария съедобная), сушёный или обезвоженный",
+    "aliases": [
+      "wakame atlantique (alaria esculenta), seche ou deshydrate"
+    ]
+  },
+  {
     "code": "21001",
     "en": "Mutton, meat, raw",
     "fr": "Mouton, viande crue",
@@ -12244,6 +12731,15 @@
     "ru": "Блини (небольшие толстые блинчики)",
     "aliases": [
       "blinis"
+    ]
+  },
+  {
+    "code": "24689",
+    "en": "Baby biscuit",
+    "fr": "Biscuit pour bébé",
+    "ru": "Детское печенье",
+    "aliases": [
+      "biscuit pour bebe"
     ]
   },
   {
@@ -19997,6 +20493,87 @@
     "ru": "Мышечный желудок утки, конфи, консервированный",
     "aliases": [
       "gesier, canard, confit, appertise"
+    ]
+  },
+  {
+    "code": "42000",
+    "en": "Meal replacement, low calorie, custard cream dessert type",
+    "fr": "Substitut de repas hypocalorique, crème dessert",
+    "ru": "Низкокалорийный заменитель приёма пищи в виде десертного крема",
+    "aliases": [
+      "substitut de repas hypocalorique, creme dessert"
+    ]
+  },
+  {
+    "code": "42003",
+    "en": "Meal replacement, low calorie, ready-to-drink",
+    "fr": "Substitut de repas hypocalorique, prêt à boire",
+    "ru": "Низкокалорийный заменитель приёма пищи, готовый напиток",
+    "aliases": [
+      "substitut de repas hypocalorique, pret a boire"
+    ]
+  },
+  {
+    "code": "42004",
+    "en": "Meal replacement, low calorie, powder, reconstituted with skimmed milk",
+    "fr": "Substitut de repas hypocalorique, poudre reconstituée avec lait écrémé",
+    "ru": "Низкокалорийный заменитель приёма пищи из порошка, разведённого обезжиренным молоком",
+    "aliases": [
+      "substitut de repas hypocalorique, poudre reconstituee avec lait ecreme"
+    ]
+  },
+  {
+    "code": "42005",
+    "en": "Meal replacement, low calorie, powder, reconstituted with skimmed milk, milkshake type",
+    "fr": "Substitut de repas hypocalorique, poudre reconstituée avec lait écrémé, type milkshake",
+    "ru": "Низкокалорийный заменитель приёма пищи из порошка, разведённого обезжиренным молоком, в виде молочного коктейля",
+    "aliases": [
+      "substitut de repas hypocalorique, poudre reconstituee avec lait ecreme, type milkshake"
+    ]
+  },
+  {
+    "code": "42501",
+    "en": "Cocoa powder for baby beverage",
+    "fr": "Poudre cacaotée pour bébé",
+    "ru": "Какаосодержащая порошковая смесь для детей",
+    "aliases": [
+      "poudre cacaotee pour bebe"
+    ]
+  },
+  {
+    "code": "42603",
+    "en": "Baby meal, vegetables with meat/fish and starchy food, from 6-8 months",
+    "fr": "Plat légumes, avec féculent et viande/poisson, dès 6/8 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и мясом или рыбой, с 6–8 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et viande/poisson, des 6/8 mois"
+    ]
+  },
+  {
+    "code": "42604",
+    "en": "Baby meal, vegetables with meat/fish and starchy food, from 8-12 months",
+    "fr": "Plat légumes, avec féculent et viande/poisson, dès 8/12 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и мясом или рыбой, с 8–12 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et viande/poisson, des 8/12 mois"
+    ]
+  },
+  {
+    "code": "42605",
+    "en": "Baby meal, vegetables with meat/fish and starchy food, from 12 months",
+    "fr": "Plat légumes, avec féculent et viande/poisson, dès 12 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и мясом или рыбой, с 12 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et viande/poisson, des 12 mois"
+    ]
+  },
+  {
+    "code": "42606",
+    "en": "Baby meal, vegetables with meat/fish and starchy food, from 18 months",
+    "fr": "Plat légumes, avec féculent et viande/poisson, dès 18 mois",
+    "ru": "Детское блюдо из овощей с крахмалистым продуктом и мясом или рыбой, с 18 месяцев",
+    "aliases": [
+      "plat legumes, avec feculent et viande/poisson, des 18 mois"
     ]
   },
   {
