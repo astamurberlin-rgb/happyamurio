@@ -9865,6 +9865,393 @@
     ]
   },
   {
+    "code": "13400",
+    "en": "Mammee, flesh and skin, pitted, canned in syrup, solids and liquids, sampled in the island of La Martinique",
+    "fr": "Abricot pays, chair et peau, sans noyau, au sirop, appertisé, non égoutté, prélevé à la Martinique",
+    "ru": "Маммея американская, мякоть и кожица без косточки, консервированная в сиропе, с заливкой, образец с Мартиники",
+    "aliases": [
+      "abricot pays, chair et peau, sans noyau, au sirop, appertise, non egoutte, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13401",
+    "en": "Mammee, flesh and skin, pitted, raw, sampled in the island of La Martinique",
+    "fr": "Abricot pays, chair et peau, sans noyau, cru, prélevé à la Martinique",
+    "ru": "Маммея американская, мякоть и кожица без косточки, свежая, образец с Мартиники",
+    "aliases": [
+      "abricot pays, chair et peau, sans noyau, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13402",
+    "en": "Pineapple, flesh without skin, raw, sampled in the island of La Martinique",
+    "fr": "Ananas, chair sans peau, cru , prélevé à la Martinique",
+    "ru": "Ананас, мякоть без кожуры, свежая, образец с Мартиники",
+    "aliases": [
+      "ananas, chair sans peau, cru , preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13403",
+    "en": "Star apple or milk truit, flesh without skin, raw, sampled in the island of La Martinique",
+    "fr": "Caïmite (ou pomme étoile ou pomme de lait), chair sans peau, cru, prélevé à la Martinique",
+    "ru": "Каимито (звёздное яблоко), мякоть без кожуры, свежая, образец с Мартиники",
+    "aliases": [
+      "caimite (ou pomme etoile ou pomme de lait), chair sans peau, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13404",
+    "en": "Acerola, flesh and skin, pitted, raw, sampled in the island of La Martinique",
+    "fr": "Cerise acérola, chair et peau, sans noyau, crue, prélevée à la Martinique",
+    "ru": "Ацерола, мякоть и кожица без косточки, свежая, образец с Мартиники",
+    "aliases": [
+      "cerise acerola, chair et peau, sans noyau, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13405",
+    "en": "Shaddock, flesh without skin, without seeds, raw, sampled in the island of La Martinique",
+    "fr": "Chadèque, chair sans peau, sans pépins, cru, prélevé à la Martinique",
+    "ru": "Помело шадек, мякоть без кожуры и семян, свежая, образец с Мартиники",
+    "aliases": [
+      "chadeque, chair sans peau, sans pepins, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13406",
+    "en": "Mammee, crisps, sampled in the island of La Martinique",
+    "fr": "Chips d'abricot pays, prélevé à la Martinique",
+    "ru": "Чипсы из маммеи американской, образец с Мартиники",
+    "aliases": [
+      "chips d'abricot pays, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13407",
+    "en": "Guava, flesh without skin, mashed, sampled in the island of La Martinique",
+    "fr": "Goyave, chair sans peau, purée, prélevée à la Martinique",
+    "ru": "Гуава, пюре из мякоти без кожуры, образец с Мартиники",
+    "aliases": [
+      "goyave, chair sans peau, puree, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13408",
+    "en": "Star fruit juice, filtered, sampled in the island of La Martinique",
+    "fr": "Jus de carambole, prélevé à la Martinique, jus filtré",
+    "ru": "Сок карамболы, фильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de carambole, preleve a la martinique, jus filtre"
+    ]
+  },
+  {
+    "code": "13409",
+    "en": "Star fruit juice, not filtered, sampled in the island of La Martinique",
+    "fr": "Jus de carambole, prélevée à la Martinique, jus non filtré",
+    "ru": "Сок карамболы, нефильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de carambole, prelevee a la martinique, jus non filtre"
+    ]
+  },
+  {
+    "code": "13410",
+    "en": "Punch lemon juice (small grade), pure juice, sampled in the island of La Martinique",
+    "fr": "Jus de citron punch (variété petit calibre), pur jus, prélevé à la Martinique",
+    "ru": "Сок мелкоплодного лайма для пунша, прямого отжима, образец с Мартиники",
+    "aliases": [
+      "jus de citron punch (variete petit calibre), pur jus, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13411",
+    "en": "Green lemon juice (big grade), pure juice, sampled in the island of La Martinique",
+    "fr": "Jus de citron vert (variété gros calibre), pur jus, prélevé à la Martinique",
+    "ru": "Сок крупноплодного лайма, прямого отжима, образец с Мартиники",
+    "aliases": [
+      "jus de citron vert (variete gros calibre), pur jus, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13412",
+    "en": "Soursop juice, sampled in the island of La Martinique",
+    "fr": "Jus de corossol, prélevé à la Martinique",
+    "ru": "Сок гуанабаны, образец с Мартиники",
+    "aliases": [
+      "jus de corossol, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13413",
+    "en": "Passion fruit juice, pure juice, sampled in the island of La Martinique",
+    "fr": "Jus de fruit de la passion ou maracudja, prélevé à la Martinique, pur jus",
+    "ru": "Сок маракуйи прямого отжима, образец с Мартиники",
+    "aliases": [
+      "jus de fruit de la passion ou maracudja, preleve a la martinique, pur jus"
+    ]
+  },
+  {
+    "code": "13414",
+    "en": "Pomegranate, juice, sampled in the island of La Martinique",
+    "fr": "Jus de grenade, prélevée à la Martinique",
+    "ru": "Гранатовый сок, образец с Мартиники",
+    "aliases": [
+      "jus de grenade, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13415",
+    "en": "Lime juice, pure juice, sampled in the island of La Martinique",
+    "fr": "Jus de lime, pur jus, prélevé à la Martinique",
+    "ru": "Сок лайма прямого отжима, образец с Мартиники",
+    "aliases": [
+      "jus de lime, pur jus, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13416",
+    "en": "Common mandarin juice, pure juice, filtered, pasteurized, sampled in the island of La Martinique",
+    "fr": "Jus de mandarine commune, pur jus filtré pasteurisé, prélevée à la Martinique",
+    "ru": "Сок мандарина обыкновенного прямого отжима, фильтрованный, пастеризованный, образец с Мартиники",
+    "aliases": [
+      "jus de mandarine commune, pur jus filtre pasteurise, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13417",
+    "en": "Common mandarin juice, pure juice, filtered, sampled in the island of La Martinique",
+    "fr": "Jus de mandarine commune, pur jus filtré, prélevée à la Martinique",
+    "ru": "Сок мандарина обыкновенного прямого отжима, фильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de mandarine commune, pur jus filtre, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13418",
+    "en": "Macaque mandarin, pure juice, filtered, sampled in the island of La Martinique",
+    "fr": "Jus de mandarine macaque, pur jus filtré, prélevée à la Martinique",
+    "ru": "Сок мандарина макак прямого отжима, фильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de mandarine macaque, pur jus filtre, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13419",
+    "en": "Moubin, pure juice, sampled in the island of La Martinique",
+    "fr": "Jus de moubin, pur jus, prélevé à la Martinique",
+    "ru": "Сок момбина прямого отжима, образец с Мартиники",
+    "aliases": [
+      "jus de moubin, pur jus, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13420",
+    "en": "Grapefruit (local variety), pure juice, sampled in the island of La Martinique",
+    "fr": "Jus de pamplemousse (variété locale), pur jus, prélevé à la Martinique",
+    "ru": "Сок грейпфрута местного сорта, прямого отжима, образец с Мартиники",
+    "aliases": [
+      "jus de pamplemousse (variete locale), pur jus, preleve a la martinique"
+    ]
+  },
+  {
+    "code": "13421",
+    "en": "Prune de cythère or pomme cythere or golden apple (local variety), giant, mature, pure juice, filtered, sampled in the island of La Martinique",
+    "fr": "Jus de prune de cythère verte \"géante\" (variété locale), fruit mûr, pur jus filtré, prélevée à la Martinique",
+    "ru": "Сок амбареллы зелёной гигантской местного сорта, из спелых плодов, прямого отжима, фильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de prune de cythere verte \"geante\" (variete locale), fruit mur, pur jus filtre, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13422",
+    "en": "Prune de cythère or pomme cythere or golden apple (local variety), giant, green or immature, pure juice, filtered, from La Martinique",
+    "fr": "Jus de prune de cythère verte \"géante\" (variété locale), fruit vert, pur jus filtré, prélevée à la Martinique",
+    "ru": "Сок амбареллы зелёной гигантской местного сорта, из незрелых плодов, прямого отжима, фильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de prune de cythere verte \"geante\" (variete locale), fruit vert, pur jus filtre, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13423",
+    "en": "Prune de cythère or pomme cythere or golden apple (hybrid variety), dwarf, mature, pure juice, filtered, from La Martinique",
+    "fr": "Jus de prune de cythère verte \"naine\" (variété hybride), fruit mûr, pur jus filtré, prélevée à la Martinique",
+    "ru": "Сок амбареллы зелёной карликовой гибридного сорта, из спелых плодов, прямого отжима, фильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de prune de cythere verte \"naine\" (variete hybride), fruit mur, pur jus filtre, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13424",
+    "en": "Prune de cythère or pomme cythere or golden apple (hybrid variety), dwarf, green or immature, pure juice, filtered, from La Martinique",
+    "fr": "Jus de prune de cythère verte \"naine\" (variété hybride), fruit vert, pur jus filtré, prélevée à la Martinique",
+    "ru": "Сок амбареллы зелёной карликовой гибридного сорта, из незрелых плодов, прямого отжима, фильтрованный, образец с Мартиники",
+    "aliases": [
+      "jus de prune de cythere verte \"naine\" (variete hybride), fruit vert, pur jus filtre, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13425",
+    "en": "Common mandarin, flesh without skin, without seeds, canned in syrup, solids and liquids, sampled in the island of La Martinique",
+    "fr": "Mandarine commune, chair sans peau, sans pépins, au sirop, appertisée, non égouttée, prélevée à la Martinique",
+    "ru": "Мандарин обыкновенный, мякоть без кожуры и семян, консервированная в сиропе, с заливкой, образец с Мартиники",
+    "aliases": [
+      "mandarine commune, chair sans peau, sans pepins, au sirop, appertisee, non egouttee, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13426",
+    "en": "Mango bassignac, flesh without skin, raw, sampled in the island of La Martinique",
+    "fr": "Mango bassignac, chair sans peau, sans noyau, cru, prélevé à la Martinique",
+    "ru": "Манго сорта «Бассиньяк», мякоть без кожуры и косточки, свежая, образец с Мартиники",
+    "aliases": [
+      "mango bassignac, chair sans peau, sans noyau, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13427",
+    "en": "Mango moussache, flesh without skin, pitted, raw, sampled in the island of La Martinique",
+    "fr": "Mangue moussache, chair sans peau, sans noyau, crue, prélevé à la Martinique",
+    "ru": "Манго сорта «Муссаш», мякоть без кожуры и косточки, свежая, образец с Мартиники",
+    "aliases": [
+      "mangue moussache, chair sans peau, sans noyau, crue, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13428",
+    "en": "Mangue julie, flesh without skin, pitted, raw, sampled in the island of La Martinique",
+    "fr": "Mangue julie, chair sans peau, sans noyau, crue, prélevée à la Martinique",
+    "ru": "Манго сорта «Жюли», мякоть без кожуры и косточки, свежая, образец с Мартиники",
+    "aliases": [
+      "mangue julie, chair sans peau, sans noyau, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13429",
+    "en": "Green mango, flesh without skin, pitted, raw, sampled in the island of La Martinique",
+    "fr": "Mangue verte, chair sans peau, sans noyau, crue, prélevée à la Martinique",
+    "ru": "Зелёное манго, мякоть без кожуры и косточки, свежая, образец с Мартиники",
+    "aliases": [
+      "mangue verte, chair sans peau, sans noyau, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13430",
+    "en": "Melon, flesh without skin, without seeds, raw, sampled in the island of La Martinique",
+    "fr": "Melon, chair sans peau, sans pépins, cru, prélevé à la Martinique",
+    "ru": "Дыня, мякоть без кожуры и семян, свежая, образец с Мартиники",
+    "aliases": [
+      "melon, chair sans peau, sans pepins, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13431",
+    "en": "Orange (local variety), flesh without skin, without seeds, raw, sampled in the island of La Martinique",
+    "fr": "Orange (variété locale), chair sans peau, sans pépins, prélevée à la Martinique",
+    "ru": "Апельсин местного сорта, мякоть без кожуры и семян, образец с Мартиники",
+    "aliases": [
+      "orange (variete locale), chair sans peau, sans pepins, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13432",
+    "en": "Bitter orange, flesh without skin, without seeds, raw, sampled in the island of La Martinique",
+    "fr": "Orange amère, chair sans peau, sans pépins, crue, prélevée à la Martinique",
+    "ru": "Горький апельсин, мякоть без кожуры и семян, свежая, образец с Мартиники",
+    "aliases": [
+      "orange amere, chair sans peau, sans pepins, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13433",
+    "en": "Watermelon, flesh without skin, without seeds, raw, sampled in the island of La Martinique",
+    "fr": "Pastèque, chair sans peau, sans pépins, crue, prélevée à la Martinique",
+    "ru": "Арбуз, мякоть без корки и семян, свежая, образец с Мартиники",
+    "aliases": [
+      "pasteque, chair sans peau, sans pepins, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13434",
+    "en": "Cashew apple,flesh and skin,, raw, sampled in the island of La Martinique",
+    "fr": "Pomme cajou, chair et peau, crue, prélevée à la Martinique",
+    "ru": "Яблоко кешью, мякоть с кожицей, свежее, образец с Мартиники",
+    "aliases": [
+      "pomme cajou, chair et peau, crue, prelevee a la martinique"
+    ]
+  },
+  {
+    "code": "13435",
+    "en": "Sugar apple, flesh without skin, without seeds, raw, sampled in the island of La Martinique",
+    "fr": "Pomme cannelle, chair sans peau, sans pépins, crue, prélevée à la Martinique",
+    "ru": "Сахарное яблоко, мякоть без кожуры и семян, свежая, образец с Мартиники",
+    "aliases": [
+      "pomme cannelle, chair sans peau, sans pepins, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13436",
+    "en": "Pomme d'eau or malaca apple, flesh without skin, pitted, raw, sampled in the island of La Martinique",
+    "fr": "Pomme d'eau ou pomme malaca, chair sans peau, sans noyau, crue, prélevée à la Martinique",
+    "ru": "Малайское яблоко, мякоть без кожицы и косточки, свежая, образец с Мартиники",
+    "aliases": [
+      "pomme d'eau ou pomme malaca, chair sans peau, sans noyau, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13437",
+    "en": "Pomme liane, flesh without skin, with seeds, raw, sampled in the island of La Martinique",
+    "fr": "Pomme liane, chair sans peau, avec pépins, crue, prélevée à la Martinique",
+    "ru": "Плод пассифлоры пом-лиан, мякоть без кожуры с семенами, свежая, образец с Мартиники",
+    "aliases": [
+      "pomme liane, chair sans peau, avec pepins, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13438",
+    "en": "Prune de cythère, or pomme cythere or golden apple, mature, flesh and skin, with seeeds, raw, sampled in the island of La Martinique",
+    "fr": "Prune de cythère, chair et peau, avec pépins, mûre, crue, prélevée à la Martinique",
+    "ru": "Амбарелла, мякоть и кожица с семенами, спелая, свежая, образец с Мартиники",
+    "aliases": [
+      "prune de cythere, chair et peau, avec pepins, mure, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13439",
+    "en": "Prune de cythère or pomme cythere or golden apple, green or immature, flesh and skin, with seeeds, raw, sampled in the island of La Martinique",
+    "fr": "Prune de cythère, chair et peau, avec pépins, verte ou immature, crue, prélevée à la Martinique",
+    "ru": "Амбарелла, мякоть и кожица с семенами, зелёная или незрелая, свежая, образец с Мартиники",
+    "aliases": [
+      "prune de cythere, chair et peau, avec pepins, verte ou immature, crue, prelevee a la martinique",
+      "свежий"
+    ]
+  },
+  {
+    "code": "13440",
+    "en": "Jacques, pulp, flesh without skin, raw, sampled in the island of La Martinique",
+    "fr": "Fruit du jacquier ou jacque, chair sans peau, cru, prélevé à la Martinique",
+    "ru": "Джекфрут, мякоть без кожуры, свежая, образец с Мартиники",
+    "aliases": [
+      "fruit du jacquier ou jacque, chair sans peau, cru, preleve a la martinique",
+      "свежий"
+    ]
+  },
+  {
     "code": "13499",
     "en": "Jackfruit, flesh without skin, raw",
     "fr": "Fruit du jacquier ou jacque, chair sans peau, cru",
