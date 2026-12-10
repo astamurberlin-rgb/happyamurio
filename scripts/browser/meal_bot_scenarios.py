@@ -1387,7 +1387,7 @@ dict(id="Фо61", eaten=True, msgs=["съел опята 100 г"], want=[("оп�
  dict(id="Кмп11", eaten=True, msgs=["каркаде стакан"], want=[("гибискус", 250)]),
  dict(id="Кмп12", eaten=True, msgs=["пельмени 200 г"], mode="none", reply="В базе нет"),   # еда не напиток — как было, без похожих
  dict(id="Фк1", eaten=True, msgs=["суп с галушками"], mode="none", reply="В базе нет"),   # «суп с фрикадельками» теперь в каталоге «Домашние блюда»
- dict(id="Фк2", eaten=True, msgs=["торт с вишней"], mode="none", reply="В базе нет"),
+ dict(id="Фк2", eaten=True, msgs=["торт с вишней"], want=[("Чёрный лес", 100)]),   # 10.12.2026: с Ciqual есть «Торт «Чёрный лес»… с вишней» — блюдо есть в базе, берём
  dict(id="Фк3", eaten=True, msgs=["вареники вишней"], mode="none", reply="В базе нет"),
  dict(id="Фк4", eaten=True, msgs=["вареники с творогом"], mode="none", reply="В базе нет"),
  dict(id="Фк5", eaten=True, msgs=["суп с горохом"], want=[("суп горох", 300)]),
@@ -5530,8 +5530,8 @@ S += [
     dict(id="Уф-21", clock=D, mode="rec", msgs=["ложка оливкового масла extra virgin"], want=[("масло олив", None)]),
     # --- Codex: Ciqual ---
     dict(id="Сq-01", clock=D, mode="rec", msgs=["андуй из гемене 100 г"], want=[("андуй", 100, {"fid":"ciqual:8501"})]),
-    dict(id="Сq-02", clock=D, mode="rec", msgs=["Andouille de Guéméné 50 г"], want=[("андуй", 50, {"fid":"ciqual:8501"})]),
-    dict(id="Сq-03", clock=D, mode="rec", msgs=["Chitterling sausage from Guéméné 70 г"], want=[("андуй", 70, {"fid":"ciqual:8501"})]),
+    dict(id="Сq-02", clock=D, mode="rec", msgs=["Andouille de Guéméné 50 г"], want=[("андуй", 50, {"fid":"ciqual:8501"})], catalog_lang="en"),
+    dict(id="Сq-03", clock=D, mode="rec", msgs=["Chitterling sausage from Guéméné 70 г"], want=[("андуй", 70, {"fid":"ciqual:8501"})], catalog_lang="en"),
     dict(id="Сq-04", clock=D, mode="rec", msgs=["пелардон 40 г"], want=[("пелардон", 40, {"fid":"ciqual:12831"})]),
     dict(id="Сq-05", clock=D, mode="rec", msgs=["млухия 80 г"], want=[("млухия", 80, {"fid":"ciqual:25175"})]),
     dict(id="Сq-06", clock=D, mode="none", msgs=["сколько белка в 100 г андуя из Гемене"], reply="18"),
