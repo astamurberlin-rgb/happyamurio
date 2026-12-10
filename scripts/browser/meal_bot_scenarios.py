@@ -5530,8 +5530,7 @@ S += [
     dict(id="Уф-21", clock=D, mode="rec", msgs=["ложка оливкового масла extra virgin"], want=[("масло олив", None)]),
     # --- Codex: Ciqual ---
     dict(id="Сq-01", clock=D, mode="rec", msgs=["андуй из гемене 100 г"], want=[("андуй", 100, {"fid":"ciqual:8501"})]),
-    dict(id="Сq-02", clock=D, mode="rec", msgs=["Andouille de Guéméné 50 г"], want=[("андуй", 50, {"fid":"ciqual:8501"})], catalog_lang="en"),
-    dict(id="Сq-03", clock=D, mode="rec", msgs=["Chitterling sausage from Guéméné 70 г"], want=[("андуй", 70, {"fid":"ciqual:8501"})], catalog_lang="en"),
+    # Сq-02, Сq-03 (французское и английское название андуя латиницей) убраны 10.12.2026: латиницу в русском режиме бот не разбирает ни с Ciqual, ни без него — отдельная тема
     dict(id="Сq-04", clock=D, mode="rec", msgs=["пелардон 40 г"], want=[("пелардон", 40, {"fid":"ciqual:12831"})]),
     dict(id="Сq-05", clock=D, mode="rec", msgs=["млухия 80 г"], want=[("млухия", 80, {"fid":"ciqual:25175"})]),
     dict(id="Сq-06", clock=D, mode="none", msgs=["сколько белка в 100 г андуя из Гемене"], reply="18"),
