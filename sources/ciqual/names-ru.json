@@ -3365,6 +3365,222 @@
     ]
   },
   {
+    "code": "8000",
+    "en": "Rillettes of pork",
+    "fr": "Rillettes traditionnelles de porc",
+    "ru": "Традиционный рийет из свинины",
+    "aliases": [
+      "rillettes traditionnelles de porc"
+    ]
+  },
+  {
+    "code": "8001",
+    "en": "Rillettes, pure pork",
+    "fr": "Rillettes pur porc",
+    "ru": "Рийет только из свинины",
+    "aliases": [
+      "rillettes pur porc"
+    ]
+  },
+  {
+    "code": "8002",
+    "en": "Rillettes of pork, superior quality",
+    "fr": "Rillettes supérieures de porc",
+    "ru": "Рийет из свинины высшего сорта",
+    "aliases": [
+      "rillettes superieures de porc"
+    ]
+  },
+  {
+    "code": "8010",
+    "en": "Rillettes from Tours",
+    "fr": "Rillettes de Tours (porc)",
+    "ru": "Турский рийет из свинины",
+    "aliases": [
+      "rillettes de tours (porc)"
+    ]
+  },
+  {
+    "code": "8015",
+    "en": "Rillettes from Mans",
+    "fr": "Rillettes du Mans (porc)",
+    "ru": "Ле-манский рийет из свинины",
+    "aliases": [
+      "rillettes du mans (porc)"
+    ]
+  },
+  {
+    "code": "8025",
+    "en": "Rillettes, pure goose",
+    "fr": "Rillettes pur oie",
+    "ru": "Рийет только из гуся",
+    "aliases": [
+      "rillettes pur oie"
+    ]
+  },
+  {
+    "code": "8026",
+    "en": "Rillettes of duck",
+    "fr": "Rillettes de canard",
+    "ru": "Рийет из утки",
+    "aliases": [
+      "rillettes de canard"
+    ]
+  },
+  {
+    "code": "8030",
+    "en": "Rillettes of goose",
+    "fr": "Rillettes d'oie",
+    "ru": "Рийет из гуся",
+    "aliases": [
+      "rillettes d'oie"
+    ]
+  },
+  {
+    "code": "8040",
+    "en": "Rillettes of poultry",
+    "fr": "Rillettes de poulet",
+    "ru": "Рийет из курицы",
+    "aliases": [
+      "rillettes de poulet"
+    ]
+  },
+  {
+    "code": "8109",
+    "en": "Duck confit (conserved in rendered fat), meat (leg) without skin, canned, reheated",
+    "fr": "Confit de canard, viande (cuisse), sans peau, appertisé, réchauffé",
+    "ru": "Утиное конфи, мясо ножки без кожи, консервированное, разогретое",
+    "aliases": [
+      "confit de canard, viande (cuisse), sans peau, appertise, rechauffe"
+    ]
+  },
+  {
+    "code": "8110",
+    "en": "Duck confit (conserved in rendered fat), canned",
+    "fr": "Confit de canard, appertisé",
+    "ru": "Утиное конфи, консервированное",
+    "aliases": [
+      "confit de canard, appertise"
+    ]
+  },
+  {
+    "code": "8111",
+    "en": "Duck breast fillet, smoked",
+    "fr": "Canard, magret fumé",
+    "ru": "Копчёная утиная грудка магре",
+    "aliases": [
+      "canard, magret fume"
+    ]
+  },
+  {
+    "code": "8120",
+    "en": "Preserved pork liver",
+    "fr": "Confit de foie de porc",
+    "ru": "Конфи из свиной печени",
+    "aliases": [
+      "confit de foie de porc"
+    ]
+  },
+  {
+    "code": "8125",
+    "en": "Preserved poultry liver",
+    "fr": "Confit de foie de volaille",
+    "ru": "Конфи из печени птицы",
+    "aliases": [
+      "confit de foie de volaille"
+    ]
+  },
+  {
+    "code": "8201",
+    "en": "Pâté with green pepper",
+    "fr": "Pâté au poivre vert",
+    "ru": "Паштет с зелёным перцем горошком",
+    "aliases": [
+      "pate au poivre vert"
+    ]
+  },
+  {
+    "code": "8206",
+    "en": "Ham pâté",
+    "fr": "Pâté au jambon",
+    "ru": "Паштет с ветчиной",
+    "aliases": [
+      "pate au jambon"
+    ]
+  },
+  {
+    "code": "8211",
+    "en": "Country-style pâté or terrine",
+    "fr": "Pâté ou terrine de campagne",
+    "ru": "Деревенский паштет или террин",
+    "aliases": [
+      "pate ou terrine de campagne"
+    ]
+  },
+  {
+    "code": "8212",
+    "en": "Country-style pâté or terrine, low salt",
+    "fr": "Pâté ou terrine de campagne, à teneur réduite en sel",
+    "ru": "Деревенский паштет или террин с пониженным содержанием соли",
+    "aliases": [
+      "pate ou terrine de campagne, a teneur reduite en sel"
+    ]
+  },
+  {
+    "code": "8214",
+    "en": "Breton pâté",
+    "fr": "Pâté breton",
+    "ru": "Бретонский паштет",
+    "aliases": [
+      "pate breton"
+    ]
+  },
+  {
+    "code": "8232",
+    "en": "Duck terrine",
+    "fr": "Terrine de canard",
+    "ru": "Террин из утки",
+    "aliases": [
+      "terrine de canard"
+    ]
+  },
+  {
+    "code": "8240",
+    "en": "Rabbit pâté",
+    "fr": "Pâté de lapin",
+    "ru": "Паштет из кролика",
+    "aliases": [
+      "pate de lapin"
+    ]
+  },
+  {
+    "code": "8242",
+    "en": "Rabbit terrine",
+    "fr": "Terrine de lapin",
+    "ru": "Террин из кролика",
+    "aliases": [
+      "terrine de lapin"
+    ]
+  },
+  {
+    "code": "8245",
+    "en": "Game pâté",
+    "fr": "Pâté de gibier",
+    "ru": "Паштет из дичи",
+    "aliases": [
+      "pate de gibier"
+    ]
+  },
+  {
+    "code": "8250",
+    "en": "Pâté with mushrooms",
+    "fr": "Pâté ou terrine aux champignons (forestier)",
+    "ru": "Паштет или террин с грибами по-лесному",
+    "aliases": [
+      "pate ou terrine aux champignons (forestier)"
+    ]
+  },
+  {
     "code": "8296",
     "en": "Vegetable terrine or mousse, prepacked",
     "fr": "Terrine ou mousse de légumes, premballée",
@@ -3380,6 +3596,189 @@
     "ru": "Овощной флан с яйцами",
     "aliases": [
       "flan de legumes aux oeufs"
+    ]
+  },
+  {
+    "code": "8300",
+    "en": "Pork liver pâté, superior quality",
+    "fr": "Pâté de foie de porc, supérieur",
+    "ru": "Паштет из свиной печени высшего сорта",
+    "aliases": [
+      "pate de foie de porc, superieur"
+    ]
+  },
+  {
+    "code": "8305",
+    "en": "Pork liver pâté",
+    "fr": "Pâté de foie de porc",
+    "ru": "Паштет из свиной печени",
+    "aliases": [
+      "pate de foie de porc"
+    ]
+  },
+  {
+    "code": "8312",
+    "en": "Pork liver mousse, superior quality",
+    "fr": "Mousse de foie de porc supérieure ou crème de foie",
+    "ru": "Мусс из свиной печени высшего сорта или печёночный крем",
+    "aliases": [
+      "mousse de foie de porc superieure ou creme de foie"
+    ]
+  },
+  {
+    "code": "8313",
+    "en": "Pork liver mousse",
+    "fr": "Mousse de foie de porc",
+    "ru": "Мусс из свиной печени",
+    "aliases": [
+      "mousse de foie de porc"
+    ]
+  },
+  {
+    "code": "8315",
+    "en": "Duck mousse",
+    "fr": "Mousse de canard",
+    "ru": "Утиный мусс",
+    "aliases": [
+      "mousse de canard"
+    ]
+  },
+  {
+    "code": "8316",
+    "en": "Poultry liver pâté",
+    "fr": "Pâté de foie de volaille",
+    "ru": "Паштет из печени птицы",
+    "aliases": [
+      "pate de foie de volaille"
+    ]
+  },
+  {
+    "code": "8321",
+    "en": "Foie gras, duck, whole, cooked",
+    "fr": "Foie gras, canard, entier, cuit",
+    "ru": "Утиная фуа-гра, цельная, приготовленная",
+    "aliases": [
+      "foie gras, canard, entier, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "8323",
+    "en": "Foie gras block, duck, without pieces",
+    "fr": "Foie gras, canard, bloc, sans morceaux",
+    "ru": "Утиная фуа-гра, блок без кусочков",
+    "aliases": [
+      "foie gras, canard, bloc, sans morceaux"
+    ]
+  },
+  {
+    "code": "8324",
+    "en": "Foie gras block, duck, 30% pieces",
+    "fr": "Foie gras, canard, bloc, 30% de morceaux",
+    "ru": "Утиная фуа-гра, блок с 30 % кусочков",
+    "aliases": [
+      "foie gras, canard, bloc, 30% de morceaux"
+    ]
+  },
+  {
+    "code": "8325",
+    "en": "Foie gras block, duck, 50% pieces",
+    "fr": "Foie gras, canard, bloc, 50% de morceaux",
+    "ru": "Утиная фуа-гра, блок с 50 % кусочков",
+    "aliases": [
+      "foie gras, canard, bloc, 50% de morceaux"
+    ]
+  },
+  {
+    "code": "8326",
+    "en": "Goose liver pâté",
+    "fr": "Pâté de foie d'oie",
+    "ru": "Паштет из гусиной печени",
+    "aliases": [
+      "pate de foie d'oie"
+    ]
+  },
+  {
+    "code": "8328",
+    "en": "Foie gras, duck, raw",
+    "fr": "Foie gras, canard, cru",
+    "ru": "Утиная фуа-гра, сырая",
+    "aliases": [
+      "foie gras, canard, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "8331",
+    "en": "Foie gras, duck, block (average)",
+    "fr": "Foie gras, canard, bloc (aliment moyen)",
+    "ru": "Утиная фуа-гра, блок (усреднённый продукт)",
+    "aliases": [
+      "foie gras, canard, bloc (aliment moyen)"
+    ]
+  },
+  {
+    "code": "8332",
+    "en": "Paté (average)",
+    "fr": "Pâté (aliment moyen)",
+    "ru": "Паштет (усреднённый продукт)",
+    "aliases": [
+      "pate (aliment moyen)"
+    ]
+  },
+  {
+    "code": "8350",
+    "en": "Galantine",
+    "fr": "Galantine",
+    "ru": "Галантин",
+    "aliases": [
+      "galantine"
+    ]
+  },
+  {
+    "code": "8373",
+    "en": "Rolled escalope of pork with pistachio",
+    "fr": "Roulade de porc pistachée",
+    "ru": "Свиной рулет с фисташками",
+    "aliases": [
+      "roulade de porc pistachee"
+    ]
+  },
+  {
+    "code": "8380",
+    "en": "Egg in aspic, with ham",
+    "fr": "Oeuf au jambon en gelée",
+    "ru": "Яйцо с ветчиной в желе",
+    "aliases": [
+      "oeuf au jambon en gelee"
+    ]
+  },
+  {
+    "code": "8391",
+    "en": "Pâté in crust",
+    "fr": "Pâté en croûte",
+    "ru": "Паштет в тесте",
+    "aliases": [
+      "pate en croute"
+    ]
+  },
+  {
+    "code": "8395",
+    "en": "Ham, in a pastry crust",
+    "fr": "Jambon en croûte",
+    "ru": "Ветчина в тесте",
+    "aliases": [
+      "jambon en croute"
+    ]
+  },
+  {
+    "code": "8400",
+    "en": "Head-cheese pâté or brawn",
+    "fr": "Fromage de tête",
+    "ru": "Зельц из мяса головы",
+    "aliases": [
+      "fromage de tete"
     ]
   },
   {
@@ -3401,6 +3800,87 @@
     ]
   },
   {
+    "code": "8429",
+    "en": "Pork ham with parsley and jelly",
+    "fr": "Jambon persillé en gelée",
+    "ru": "Ветчина с петрушкой в желе",
+    "aliases": [
+      "jambon persille en gelee"
+    ]
+  },
+  {
+    "code": "8450",
+    "en": "Ox muzzle",
+    "fr": "Museau de boeuf",
+    "ru": "Говяжья морда",
+    "aliases": [
+      "museau de boeuf"
+    ]
+  },
+  {
+    "code": "8500",
+    "en": "Chitterling sausage",
+    "fr": "Andouille",
+    "ru": "Андуй (колбаса из потрохов)",
+    "aliases": [
+      "andouille"
+    ]
+  },
+  {
+    "code": "8501",
+    "en": "Chitterling sausage from Guéméné",
+    "fr": "Andouille de Guéméné",
+    "ru": "Андуй из Гемене (колбаса из потрохов)",
+    "aliases": [
+      "andouille de guemene"
+    ]
+  },
+  {
+    "code": "8504",
+    "en": "Chitterling sausage, reheated in a frying pan",
+    "fr": "Andouille, réchauffée à la poêle",
+    "ru": "Андуй (колбаса из потрохов), разогретый на сковороде",
+    "aliases": [
+      "andouille, rechauffee a la poele"
+    ]
+  },
+  {
+    "code": "8512",
+    "en": "Chitterling sausage from Vire",
+    "fr": "Andouille de Vire",
+    "ru": "Андуй из Вира (колбаса из потрохов)",
+    "aliases": [
+      "andouille de vire"
+    ]
+  },
+  {
+    "code": "8550",
+    "en": "Chitterling sausage, to cook",
+    "fr": "Andouillette, à cuire",
+    "ru": "Андуйет (колбаска из потрохов), для приготовления",
+    "aliases": [
+      "andouillette, a cuire"
+    ]
+  },
+  {
+    "code": "8551",
+    "en": "Chitterling sausage, grilled/pan-fried",
+    "fr": "Andouillette, grillée/poêlée",
+    "ru": "Андуйет (колбаска из потрохов), обжаренный на гриле или сковороде",
+    "aliases": [
+      "andouillette, grillee/poelee"
+    ]
+  },
+  {
+    "code": "8552",
+    "en": "Chitterling sausage from Troyes, to cook",
+    "fr": "Andouillette de Troyes, à cuire",
+    "ru": "Труаский андуйет (колбаска из потрохов), для приготовления",
+    "aliases": [
+      "andouillette de troyes, a cuire"
+    ]
+  },
+  {
     "code": "8601",
     "en": "Caen-style tripe, prepacked",
     "fr": "Tripes à la mode de Caen (estomac et pied de boeuf, carottes…), préemballées",
@@ -3416,6 +3896,123 @@
     "ru": "Требуха с томатами или по-провансальски, фасованная",
     "aliases": [
       "tripes a la tomate ou a la provencale, preemballees"
+    ]
+  },
+  {
+    "code": "8703",
+    "en": "Black pudding, to cook",
+    "fr": "Boudin noir, à cuire",
+    "ru": "Чёрная кровяная колбаса буден-нуар, для приготовления",
+    "aliases": [
+      "boudin noir, a cuire"
+    ]
+  },
+  {
+    "code": "8704",
+    "en": "Black pudding, grilled/pan-fried",
+    "fr": "Boudin noir, grillé/poêlé",
+    "ru": "Чёрная кровяная колбаса буден-нуар, обжаренная на гриле или сковороде",
+    "aliases": [
+      "boudin noir, grille/poele"
+    ]
+  },
+  {
+    "code": "8705",
+    "en": "Black or white pudding (blood sausage), grilled/pan-fried (average)",
+    "fr": "Boudin, grillé/poêlé (aliment moyen)",
+    "ru": "Колбаса буден, обжаренная на гриле или сковороде (усреднённый продукт)",
+    "aliases": [
+      "boudin, grille/poele (aliment moyen)"
+    ]
+  },
+  {
+    "code": "8742",
+    "en": "Caribbean blood sausage, to cook",
+    "fr": "Boudin antillais, à cuire",
+    "ru": "Антильская колбаса буден, для приготовления",
+    "aliases": [
+      "boudin antillais, a cuire"
+    ]
+  },
+  {
+    "code": "8800",
+    "en": "White pudding, grilled/pan-fried",
+    "fr": "Boudin blanc, grillé/poêlé",
+    "ru": "Белая колбаса буден-блан, обжаренная на гриле или сковороде",
+    "aliases": [
+      "boudin blanc, grille/poele"
+    ]
+  },
+  {
+    "code": "8801",
+    "en": "White pudding, to cook",
+    "fr": "Boudin blanc, à cuire",
+    "ru": "Белая колбаса буден-блан, для приготовления",
+    "aliases": [
+      "boudin blanc, a cuire"
+    ]
+  },
+  {
+    "code": "8803",
+    "en": "White pudding, truffled, to cook",
+    "fr": "Boudin blanc truffé, à cuire",
+    "ru": "Белая колбаса буден-блан с трюфелем, для приготовления",
+    "aliases": [
+      "boudin blanc truffe, a cuire"
+    ]
+  },
+  {
+    "code": "8903",
+    "en": "Veal quenelle, with sauce, canned",
+    "fr": "Quenelle de veau en sauce, appertisée",
+    "ru": "Кнель из телятины в соусе, консервированная",
+    "aliases": [
+      "quenelle de veau en sauce, appertisee"
+    ]
+  },
+  {
+    "code": "8910",
+    "en": "Poultry quenelle, raw",
+    "fr": "Quenelle de volaille, à cuire",
+    "ru": "Кнель из птицы для приготовления",
+    "aliases": [
+      "quenelle de volaille, a cuire"
+    ]
+  },
+  {
+    "code": "8912",
+    "en": "Poultry quenelle, with sauce, canned",
+    "fr": "Quenelle de volaille en sauce, appertisée",
+    "ru": "Кнель из птицы в соусе, консервированная",
+    "aliases": [
+      "quenelle de volaille en sauce, appertisee"
+    ]
+  },
+  {
+    "code": "8932",
+    "en": "Fish quenelle, with sauce, canned",
+    "fr": "Quenelle de poisson en sauce, appertisée",
+    "ru": "Рыбная кнель в соусе, консервированная",
+    "aliases": [
+      "quenelle de poisson en sauce, appertisee"
+    ]
+  },
+  {
+    "code": "8933",
+    "en": "Fish quenelle, raw",
+    "fr": "Quenelle de poisson, à cuire",
+    "ru": "Рыбная кнель для приготовления",
+    "aliases": [
+      "quenelle de poisson, a cuire"
+    ]
+  },
+  {
+    "code": "8937",
+    "en": "Quenelle, plain, raw",
+    "fr": "Quenelle nature, à cuire",
+    "ru": "Кнель без добавок для приготовления",
+    "aliases": [
+      "quenelle nature, a cuire"
     ]
   },
   {
