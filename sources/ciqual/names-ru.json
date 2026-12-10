@@ -14568,6 +14568,24 @@
     ]
   },
   {
+    "code": "20337",
+    "en": "Plant-based sausage with tofu (vegan), prepacked",
+    "fr": "Saucisse végétale au tofu (convient aux véganes ou végétaliens), préemballée",
+    "ru": "Растительная колбаска с тофу, подходит для веганов, фасованная",
+    "aliases": [
+      "saucisse vegetale au tofu (convient aux veganes ou vegetaliens), preemballee"
+    ]
+  },
+  {
+    "code": "20338",
+    "en": "Plant-based sausage with tofu (not vegan), prepacked",
+    "fr": "Quenelle au tofu (ne convient pas aux véganes ou végétaliens), préemballée",
+    "ru": "Кнель с тофу, не подходит для веганов, фасованная",
+    "aliases": [
+      "quenelle au tofu (ne convient pas aux veganes ou vegetaliens), preemballee"
+    ]
+  },
+  {
     "code": "20339",
     "en": "Chinese cabbage, pak choï ou pak choy, cooked",
     "fr": "Chou chinois pak choï ou pak choy (feuilles vertes ressemblant à des blettes), cuit",
@@ -17754,6 +17772,15 @@
     "ru": "Равиоли с тофу в томатном соусе, в заводской упаковке",
     "aliases": [
       "ravioli au tofu, a la sauce tomate, preemballes"
+    ]
+  },
+  {
+    "code": "25232",
+    "en": "Plant-based sausage with wheat or seitan, prepacked",
+    "fr": "Saucisse végétale au blé ou seitan, préemballé",
+    "ru": "Растительная колбаска из пшеницы или сейтана, фасованная",
+    "aliases": [
+      "saucisse vegetale au ble ou seitan, preemballe"
     ]
   },
   {
@@ -22255,6 +22282,433 @@
     ]
   },
   {
+    "code": "28501",
+    "en": "Lardoons, plain, raw",
+    "fr": "Lardon nature, cru",
+    "ru": "Кусочки свиной грудинки, некопчёные, сырые",
+    "aliases": [
+      "lardon nature, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28502",
+    "en": "Pork belly, cured, smoked, raw",
+    "fr": "Poitrine de porc en salaison, fumée, crue",
+    "ru": "Свиная грудинка солёная, копчёная, сырая",
+    "aliases": [
+      "poitrine de porc en salaison, fumee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28503",
+    "en": "Bresaola",
+    "fr": "Bresaola",
+    "ru": "Брезаола (вяленая говядина)",
+    "aliases": [
+      "bresaola"
+    ]
+  },
+  {
+    "code": "28504",
+    "en": "Lardoons, plain, cooked",
+    "fr": "Lardon nature, cuit",
+    "ru": "Кусочки свиной грудинки, некопчёные, приготовленные",
+    "aliases": [
+      "lardon nature, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28505",
+    "en": "Corned-beef, canned",
+    "fr": "Corned-beef, appertisé",
+    "ru": "Солонина из говядины, консервированная",
+    "aliases": [
+      "corned-beef, appertise"
+    ]
+  },
+  {
+    "code": "28507",
+    "en": "Pork belly, cured, plain, raw",
+    "fr": "Poitrine de porc en salaison, nature, crue",
+    "ru": "Свиная грудинка солёная, некопчёная, сырая",
+    "aliases": [
+      "poitrine de porc en salaison, nature, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28530",
+    "en": "Pig's ear, brined",
+    "fr": "Oreille de porc demi-sel",
+    "ru": "Свиное ухо слабого посола",
+    "aliases": [
+      "oreille de porc demi-sel"
+    ]
+  },
+  {
+    "code": "28540",
+    "en": "Pig's trotter, brined",
+    "fr": "Pied de porc demi-sel",
+    "ru": "Свиная ножка слабого посола",
+    "aliases": [
+      "pied de porc demi-sel"
+    ]
+  },
+  {
+    "code": "28550",
+    "en": "Pork belly, brined",
+    "fr": "Poitrine de porc demi-sel",
+    "ru": "Свиная грудинка слабого посола",
+    "aliases": [
+      "poitrine de porc demi-sel"
+    ]
+  },
+  {
+    "code": "28700",
+    "en": "Pork ham, to cook / roast / bake",
+    "fr": "Jambon de porc à cuire ou jambon à rôtir/cuire au four",
+    "ru": "Свиной окорок для приготовления или запекания в духовке",
+    "aliases": [
+      "jambon de porc a cuire ou jambon a rotir/cuire au four"
+    ]
+  },
+  {
+    "code": "28720",
+    "en": "Lardoons, smoked, raw",
+    "fr": "Lardon fumé, cru",
+    "ru": "Кусочки копчёной свиной грудинки, сырые",
+    "aliases": [
+      "lardon fume, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28723",
+    "en": "Lardoons, plain, low salt, raw",
+    "fr": "Lardon, cru, à teneur réduite en sel",
+    "ru": "Кусочки свиной грудинки с пониженным содержанием соли, сырые",
+    "aliases": [
+      "lardon, cru, a teneur reduite en sel",
+      "сырой"
+    ]
+  },
+  {
+    "code": "28725",
+    "en": "Lardoons, smoked, cooked",
+    "fr": "Lardon fumé, cuit",
+    "ru": "Кусочки копчёной свиной грудинки, приготовленные",
+    "aliases": [
+      "lardon fume, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28727",
+    "en": "Bacon, back",
+    "fr": "Filet de bacon",
+    "ru": "Бекон из свиной корейки",
+    "aliases": [
+      "filet de bacon"
+    ]
+  },
+  {
+    "code": "28800",
+    "en": "Cured ham",
+    "fr": "Jambon cru",
+    "ru": "Ветчина сыровяленая",
+    "aliases": [
+      "jambon cru"
+    ]
+  },
+  {
+    "code": "28801",
+    "en": "Cured ham, smoked",
+    "fr": "Jambon cru fumé",
+    "ru": "Ветчина сырокопчёная",
+    "aliases": [
+      "jambon cru fume"
+    ]
+  },
+  {
+    "code": "28803",
+    "en": "Cooked ham, smoked",
+    "fr": "Jambon cuit, fumé",
+    "ru": "Ветчина варёно-копчёная",
+    "aliases": [
+      "jambon cuit, fume"
+    ]
+  },
+  {
+    "code": "28804",
+    "en": "Cured ham, smoked, reduced fat",
+    "fr": "Jambon cru fumé, allégé en matière grasse",
+    "ru": "Ветчина сырокопчёная с пониженным содержанием жира",
+    "aliases": [
+      "jambon cru fume, allege en matiere grasse"
+    ]
+  },
+  {
+    "code": "28811",
+    "en": "Cured ham, from Bayonne, smoked",
+    "fr": "Jambon de Bayonne",
+    "ru": "Байоннская ветчина",
+    "aliases": [
+      "jambon de bayonne"
+    ]
+  },
+  {
+    "code": "28812",
+    "en": "Dry-cured ham",
+    "fr": "Jambon sec",
+    "ru": "Окорок сухого посола, вяленый",
+    "aliases": [
+      "jambon sec"
+    ]
+  },
+  {
+    "code": "28844",
+    "en": "Dry-cured ham, from Parma",
+    "fr": "Jambon sec de Parme",
+    "ru": "Пармская сыровяленая ветчина",
+    "aliases": [
+      "jambon sec de parme"
+    ]
+  },
+  {
+    "code": "28845",
+    "en": "Dry-cured ham, Serrano",
+    "fr": "Jambon sec Serrano",
+    "ru": "Хамон серрано, сыровяленый",
+    "aliases": [
+      "jambon sec serrano"
+    ]
+  },
+  {
+    "code": "28850",
+    "en": "Coppa",
+    "fr": "Coppa",
+    "ru": "Коппа (вяленая свиная шея)",
+    "aliases": [
+      "coppa"
+    ]
+  },
+  {
+    "code": "28858",
+    "en": "Pancetta",
+    "fr": "Pancetta ou poitrine roulée sèche",
+    "ru": "Панчетта или вяленая свиная грудинка рулетом",
+    "aliases": [
+      "pancetta ou poitrine roulee seche"
+    ]
+  },
+  {
+    "code": "28860",
+    "en": "Viande des Grisons or dried beef meat",
+    "fr": "Viande des Grisons",
+    "ru": "Граубюнденское вяленое мясо",
+    "aliases": [
+      "viande des grisons"
+    ]
+  },
+  {
+    "code": "28900",
+    "en": "Cooked ham, superior quality",
+    "fr": "Jambon cuit, supérieur",
+    "ru": "Ветчина варёная высшего сорта",
+    "aliases": [
+      "jambon cuit, superieur"
+    ]
+  },
+  {
+    "code": "28901",
+    "en": "Cooked ham, superior quality, with rind",
+    "fr": "Jambon cuit, supérieur, avec couenne",
+    "ru": "Ветчина варёная высшего сорта, со шкуркой",
+    "aliases": [
+      "jambon cuit, superieur, avec couenne"
+    ]
+  },
+  {
+    "code": "28902",
+    "en": "Cooked ham, superior quality, rind less",
+    "fr": "Jambon cuit, supérieur, découenné",
+    "ru": "Ветчина варёная высшего сорта, без шкурки",
+    "aliases": [
+      "jambon cuit, superieur, decouenne"
+    ]
+  },
+  {
+    "code": "28905",
+    "en": "Braised ham on the bone",
+    "fr": "Jambon à l'os braisé",
+    "ru": "Окорок на кости, тушёный",
+    "aliases": [
+      "jambon a l'os braise"
+    ]
+  },
+  {
+    "code": "28906",
+    "en": "Cooked ham, superior quality, rind less defatted",
+    "fr": "Jambon cuit, supérieur, découenné dégraissé",
+    "ru": "Ветчина варёная высшего сорта, без шкурки и наружного жира",
+    "aliases": [
+      "jambon cuit, superieur, decouenne degraisse"
+    ]
+  },
+  {
+    "code": "28907",
+    "en": "Cooked ham, superior quality, rind less defatted, low salt",
+    "fr": "Jambon cuit, supérieur, dégraissé découenne, à teneur réduite en sel",
+    "ru": "Ветчина варёная высшего сорта, без наружного жира и шкурки, с пониженным содержанием соли",
+    "aliases": [
+      "jambon cuit, superieur, degraisse decouenne, a teneur reduite en sel"
+    ]
+  },
+  {
+    "code": "28910",
+    "en": "Cooked ham, choice",
+    "fr": "Jambon cuit, choix",
+    "ru": "Ветчина варёная отборного сорта",
+    "aliases": [
+      "jambon cuit, choix"
+    ]
+  },
+  {
+    "code": "28911",
+    "en": "Cooked pork shoulder, choice, rind less defatted",
+    "fr": "Épaule de porc, cuite, choix, découennée dégraissée",
+    "ru": "Свиная лопатка варёная отборного сорта, без шкурки и наружного жира",
+    "aliases": [
+      "epaule de porc, cuite, choix, decouennee degraissee"
+    ]
+  },
+  {
+    "code": "28912",
+    "en": "Cooked ham, choice, with rind",
+    "fr": "Jambon cuit, choix, avec couenne",
+    "ru": "Ветчина варёная отборного сорта, со шкуркой",
+    "aliases": [
+      "jambon cuit, choix, avec couenne"
+    ]
+  },
+  {
+    "code": "28913",
+    "en": "Cooked ham, choice, rind less defatted",
+    "fr": "Jambon cuit, choix, découenné dégraissé",
+    "ru": "Ветчина варёная отборного сорта, без шкурки и наружного жира",
+    "aliases": [
+      "jambon cuit, choix, decouenne degraisse"
+    ]
+  },
+  {
+    "code": "28917",
+    "en": "Round of ham, cooked",
+    "fr": "Rond de jambon cuit",
+    "ru": "Ветчина варёная, круглый ломоть",
+    "aliases": [
+      "rond de jambon cuit"
+    ]
+  },
+  {
+    "code": "28922",
+    "en": "Ham, cube, grated or minced",
+    "fr": "Dés, allumettes, râpé ou haché de jambon",
+    "ru": "Ветчина кубиками, соломкой, тёртая или рубленая",
+    "aliases": [
+      "des, allumettes, rape ou hache de jambon"
+    ]
+  },
+  {
+    "code": "28924",
+    "en": "Cooked pork shoulder, standard, rind less defatted",
+    "fr": "Épaule de porc, cuite, standard, découennée dégraissée",
+    "ru": "Свиная лопатка варёная стандартного сорта, без шкурки и наружного жира",
+    "aliases": [
+      "epaule de porc, cuite, standard, decouennee degraissee"
+    ]
+  },
+  {
+    "code": "28925",
+    "en": "Cooked ham, Parisian-style, rind less defatted",
+    "fr": "Jambon cuit, de Paris, découenné dégraissé",
+    "ru": "Парижская варёная ветчина, без шкурки и наружного жира",
+    "aliases": [
+      "jambon cuit, de paris, decouenne degraisse"
+    ]
+  },
+  {
+    "code": "28927",
+    "en": "Poultry, minced meat",
+    "fr": "Haché de volaille",
+    "ru": "Рубленое мясо птицы",
+    "aliases": [
+      "hache de volaille"
+    ]
+  },
+  {
+    "code": "28929",
+    "en": "Ham, from poultry, cube, grated or minced",
+    "fr": "Dés, allumettes, râpé ou haché de jambon de volaille",
+    "ru": "Ветчина из птицы кубиками, соломкой, тёртая или рубленая",
+    "aliases": [
+      "des, allumettes, rape ou hache de jambon de volaille"
+    ]
+  },
+  {
+    "code": "28960",
+    "en": "Knuckle of ham, cooked",
+    "fr": "Jambonneau, cuit",
+    "ru": "Свиная рулька, приготовленная",
+    "aliases": [
+      "jambonneau, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "28963",
+    "en": "Cooked ham, from chicken, in slices",
+    "fr": "Jambon de poulet ou blanc de poulet en tranche",
+    "ru": "Куриная ветчина или куриная грудка ломтиками",
+    "aliases": [
+      "jambon de poulet ou blanc de poulet en tranche"
+    ]
+  },
+  {
+    "code": "28964",
+    "en": "Cooked ham, from turkey, in slices",
+    "fr": "Jambon de dinde ou blanc de dinde en tranche",
+    "ru": "Ветчина из индейки или грудка индейки ломтиками",
+    "aliases": [
+      "jambon de dinde ou blanc de dinde en tranche"
+    ]
+  },
+  {
+    "code": "28965",
+    "en": "Cooked ham, from poultry, low salt, in slices",
+    "fr": "Jambon de volaille ou blanc de volaille, à teneur réduite en sel, en tranche",
+    "ru": "Ветчина из птицы или грудка птицы с пониженным содержанием соли, ломтиками",
+    "aliases": [
+      "jambon de volaille ou blanc de volaille, a teneur reduite en sel, en tranche"
+    ]
+  },
+  {
+    "code": "28976",
+    "en": "Poultry roast, brined, cooked",
+    "fr": "Rôti de volaille en salaison, cuit",
+    "ru": "Солёное жаркое из птицы, приготовленное",
+    "aliases": [
+      "roti de volaille en salaison, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
     "code": "29209",
     "en": "Soy drink with concentrated fruit juice, prepacked",
     "fr": "Boisson au soja et jus de fruits concentrés, préemballée",
@@ -22264,12 +22718,554 @@
     ]
   },
   {
+    "code": "30005",
+    "en": "Chipolata sausage, cooked",
+    "fr": "Chipolata cuite",
+    "ru": "Чиполата (тонкая колбаска), приготовленная",
+    "aliases": [
+      "chipolata cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "30011",
+    "en": "Toulouse sausage, cooked",
+    "fr": "Saucisse de Toulouse cuite",
+    "ru": "Тулузская колбаска, приготовленная",
+    "aliases": [
+      "saucisse de toulouse cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "30050",
+    "en": "Sausage meat, raw",
+    "fr": "Chair à saucisse crue",
+    "ru": "Колбасный фарш, сырой",
+    "aliases": [
+      "chair a saucisse crue"
+    ]
+  },
+  {
+    "code": "30051",
+    "en": "Sausage meat, pure pork, raw",
+    "fr": "Chair à saucisse, pur porc, crue",
+    "ru": "Колбасный фарш только из свинины, сырой",
+    "aliases": [
+      "chair a saucisse, pur porc, crue"
+    ]
+  },
+  {
+    "code": "30052",
+    "en": "Sausage meat, pork and beef, raw",
+    "fr": "Farce porc et boeuf crue",
+    "ru": "Фарш для начинки из свинины и говядины, сырой",
+    "aliases": [
+      "farce porc et boeuf crue"
+    ]
+  },
+  {
+    "code": "30102",
+    "en": "Smoked sausage, raw",
+    "fr": "Saucisse fumée à cuire",
+    "ru": "Копчёная колбаска для приготовления",
+    "aliases": [
+      "saucisse fumee a cuire"
+    ]
+  },
+  {
+    "code": "30104",
+    "en": "Morteaux sausage",
+    "fr": "Saucisse de Morteau",
+    "ru": "Колбаса морто",
+    "aliases": [
+      "saucisse de morteau"
+    ]
+  },
+  {
+    "code": "30105",
+    "en": "Montbeliard sausage to cook",
+    "fr": "Saucisse de Montbéliard, à cuire",
+    "ru": "Монбельярская колбаска для приготовления",
+    "aliases": [
+      "saucisse de montbeliard, a cuire"
+    ]
+  },
+  {
+    "code": "30108",
+    "en": "Morteaux sausage, boiled/cooked in water",
+    "fr": "Saucisse de Morteau bouillie/cuite à l'eau",
+    "ru": "Колбаса морто, отварная",
+    "aliases": [
+      "saucisse de morteau bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "30110",
+    "en": "Toulouse sausage, raw",
+    "fr": "Saucisse de Toulouse crue",
+    "ru": "Тулузская колбаска, сырая",
+    "aliases": [
+      "saucisse de toulouse crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30115",
+    "en": "Chipolata sausage, raw",
+    "fr": "Chipolata crue",
+    "ru": "Чиполата (тонкая колбаска), сырая",
+    "aliases": [
+      "chipolata crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30125",
+    "en": "Smoked Alsatian sausage or Landjäger",
+    "fr": "Saucisse alsacienne fumée ou gendarme",
+    "ru": "Эльзасская копчёная колбаска «Жандарм»",
+    "aliases": [
+      "saucisse alsacienne fumee ou gendarme"
+    ]
+  },
+  {
+    "code": "30130",
+    "en": "Poultry sausage, delicatessen-style",
+    "fr": "Saucisse de volaille façon charcutière",
+    "ru": "Колбаска из птицы в стиле традиционных мясных колбас",
+    "aliases": [
+      "saucisse de volaille facon charcutiere"
+    ]
+  },
+  {
+    "code": "30131",
+    "en": "Poultry sausage, knack-style",
+    "fr": "Saucisse de volaille type knack",
+    "ru": "Сосиска из мяса птицы типа кнак",
+    "aliases": [
+      "saucisse de volaille type knack"
+    ]
+  },
+  {
+    "code": "30134",
+    "en": "Frankfurter sausage",
+    "fr": "Saucisse de Francfort",
+    "ru": "Франкфуртская сосиска",
+    "aliases": [
+      "saucisse de francfort"
+    ]
+  },
+  {
+    "code": "30150",
+    "en": "Merguez sausage, raw",
+    "fr": "Merguez crue",
+    "ru": "Колбаска мергез, сырая",
+    "aliases": [
+      "merguez crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30151",
+    "en": "Merguez sausage, raw (average)",
+    "fr": "Merguez crue (aliment moyen)",
+    "ru": "Колбаска мергез, сырая (усреднённый продукт)",
+    "aliases": [
+      "merguez crue (aliment moyen)",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30152",
+    "en": "Merguez sausage, pure beef, raw",
+    "fr": "Merguez, pur boeuf, crue",
+    "ru": "Колбаска мергез только из говядины, сырая",
+    "aliases": [
+      "merguez, pur boeuf, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30153",
+    "en": "Merguez sausage, pork and beef, raw",
+    "fr": "Merguez, boeuf et porc, crue",
+    "ru": "Колбаска мергез из говядины и свинины, сырая",
+    "aliases": [
+      "merguez, boeuf et porc, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30154",
+    "en": "Merguez sausage, beef, mutton and pork, raw",
+    "fr": "Merguez, boeuf, mouton et porc, crue",
+    "ru": "Колбаска мергез из говядины, баранины и свинины, сырая",
+    "aliases": [
+      "merguez, boeuf, mouton et porc, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30155",
+    "en": "Merguez sausage, beef and mutton, cooked",
+    "fr": "Merguez, boeuf et mouton, cuite",
+    "ru": "Колбаска мергез из говядины и баранины, приготовленная",
+    "aliases": [
+      "merguez, boeuf et mouton, cuite",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "30156",
+    "en": "Merguez sausage, beef and mutton, raw",
+    "fr": "Merguez, boeuf et mouton, crue",
+    "ru": "Колбаска мергез из говядины и баранины, сырая",
+    "aliases": [
+      "merguez, boeuf et mouton, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30176",
+    "en": "Liver sausage",
+    "fr": "Saucisse de foie",
+    "ru": "Печёночная колбаса",
+    "aliases": [
+      "saucisse de foie"
+    ]
+  },
+  {
+    "code": "30177",
+    "en": "Diot (sausage from Savoy), raw",
+    "fr": "Diot cru",
+    "ru": "Савойская колбаска дио, сырая",
+    "aliases": [
+      "diot cru",
+      "сырой"
+    ]
+  },
+  {
     "code": "30181",
     "en": "Soy-based minced meat imitate, prepacked",
     "fr": "Haché végétal à base de soja, préemballé",
     "ru": "Растительный фарш из сои, в заводской упаковке",
     "aliases": [
       "hache vegetal a base de soja, preemballe"
+    ]
+  },
+  {
+    "code": "30300",
+    "en": "Dry sausage",
+    "fr": "Saucisson sec",
+    "ru": "Сыровяленая колбаса",
+    "aliases": [
+      "saucisson sec"
+    ]
+  },
+  {
+    "code": "30301",
+    "en": "Dry sausage, pure pork",
+    "fr": "Saucisson sec pur porc",
+    "ru": "Сыровяленая колбаса только из свинины",
+    "aliases": [
+      "saucisson sec pur porc"
+    ]
+  },
+  {
+    "code": "30302",
+    "en": "Dry sausage, pure pork, superior quality",
+    "fr": "Saucisson sec pur porc, qualité supérieure",
+    "ru": "Сыровяленая колбаса только из свинины, высший сорт",
+    "aliases": [
+      "saucisson sec pur porc, qualite superieure"
+    ]
+  },
+  {
+    "code": "30304",
+    "en": "Rosette dry sausage",
+    "fr": "Rosette ou fuseau",
+    "ru": "Сыровяленая колбаса розетт или фюзо",
+    "aliases": [
+      "rosette ou fuseau"
+    ]
+  },
+  {
+    "code": "30308",
+    "en": "Dry sausage, from Lyon, pure pork",
+    "fr": "Saucisson sec de Lyon pur porc",
+    "ru": "Лионская сыровяленая колбаса только из свинины",
+    "aliases": [
+      "saucisson sec de lyon pur porc"
+    ]
+  },
+  {
+    "code": "30309",
+    "en": "Dry sausage, thin size",
+    "fr": "Saucisse sèche",
+    "ru": "Сыровяленая колбаска",
+    "aliases": [
+      "saucisse seche"
+    ]
+  },
+  {
+    "code": "30311",
+    "en": "Dry sausage with walnuts and/or hazelnuts",
+    "fr": "Saucisson sec aux noix et/ou noisettes",
+    "ru": "Сыровяленая колбаса с грецкими орехами и/или фундуком",
+    "aliases": [
+      "saucisson sec aux noix et/ou noisettes"
+    ]
+  },
+  {
+    "code": "30312",
+    "en": "Dry sausage, with pepper",
+    "fr": "Pavé au poivre (charcuterie)",
+    "ru": "Мясное изделие паве с перцем",
+    "aliases": [
+      "pave au poivre (charcuterie)"
+    ]
+  },
+  {
+    "code": "30314",
+    "en": "Dry sausage, reduced fat",
+    "fr": "Saucisson sec allégé en matière grasse",
+    "ru": "Сыровяленая колбаса с пониженным содержанием жира",
+    "aliases": [
+      "saucisson sec allege en matiere grasse"
+    ]
+  },
+  {
+    "code": "30315",
+    "en": "Spicy pork sausage with red pepper",
+    "fr": "Chorizo",
+    "ru": "Чоризо",
+    "aliases": [
+      "chorizo"
+    ]
+  },
+  {
+    "code": "30316",
+    "en": "Spicy pork sausage with red pepper, dry",
+    "fr": "Chorizo supérieur, doux ou fort, type saucisse sèche",
+    "ru": "Чоризо высшего сорта, мягкая или острая, в виде сыровяленой колбаски",
+    "aliases": [
+      "chorizo superieur, doux ou fort, type saucisse seche"
+    ]
+  },
+  {
+    "code": "30317",
+    "en": "Spicy pork sausage with red pepper, in slices",
+    "fr": "Chorizo supérieur, doux ou fort, type charcuterie en tranches",
+    "ru": "Чоризо высшего сорта, мягкая или острая, мясная нарезка",
+    "aliases": [
+      "chorizo superieur, doux ou fort, type charcuterie en tranches"
+    ]
+  },
+  {
+    "code": "30350",
+    "en": "Salami",
+    "fr": "Salami",
+    "ru": "Салями",
+    "aliases": [
+      "salami"
+    ]
+  },
+  {
+    "code": "30351",
+    "en": "Salami, pure pork",
+    "fr": "Salami pur porc",
+    "ru": "Салями только из свинины",
+    "aliases": [
+      "salami pur porc"
+    ]
+  },
+  {
+    "code": "30366",
+    "en": "Salami, Danish-style",
+    "fr": "Salami type danois",
+    "ru": "Салями датского типа",
+    "aliases": [
+      "salami type danois"
+    ]
+  },
+  {
+    "code": "30700",
+    "en": "Garlic sausage",
+    "fr": "Saucisson à l'ail",
+    "ru": "Чесночная колбаса",
+    "aliases": [
+      "saucisson a l'ail"
+    ]
+  },
+  {
+    "code": "30701",
+    "en": "Sausage, pure pork, cooked",
+    "fr": "Saucisson pur porc cuit",
+    "ru": "Варёная колбаса только из свинины",
+    "aliases": [
+      "saucisson pur porc cuit"
+    ]
+  },
+  {
+    "code": "30707",
+    "en": "Sausage in a brioche crust, cooked",
+    "fr": "Saucisson brioché, cuit",
+    "ru": "Колбаса в бриоши, приготовленная",
+    "aliases": [
+      "saucisson brioche, cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "30730",
+    "en": "Saveloy or cervelat",
+    "fr": "Cervelas",
+    "ru": "Сервелат",
+    "aliases": [
+      "cervelas"
+    ]
+  },
+  {
+    "code": "30731",
+    "en": "Saveloy or cervelat, from Obernai Alsace",
+    "fr": "Cervelas obernois",
+    "ru": "Сервелат по-обернейски",
+    "aliases": [
+      "cervelas obernois"
+    ]
+  },
+  {
+    "code": "30732",
+    "en": "Saveloy or cervelat with garlic, pure pork",
+    "fr": "Cervelas à l'ail, pur porc",
+    "ru": "Чесночный сервелат только из свинины",
+    "aliases": [
+      "cervelas a l'ail, pur porc"
+    ]
+  },
+  {
+    "code": "30742",
+    "en": "Strasbourg sausage, to cook",
+    "fr": "Saucisse de Strasbourg ou knack, à cuire",
+    "ru": "Страсбургская сосиска (кнак), для приготовления",
+    "aliases": [
+      "saucisse de strasbourg ou knack, a cuire"
+    ]
+  },
+  {
+    "code": "30743",
+    "en": "Strasbourg sausage, low salt, to cook",
+    "fr": "Saucisse de Strasbourg ou knack, à teneur réduite en sel, à cuire",
+    "ru": "Страсбургская сосиска (кнак) с пониженным содержанием соли, для приготовления",
+    "aliases": [
+      "saucisse de strasbourg ou knack, a teneur reduite en sel, a cuire"
+    ]
+  },
+  {
+    "code": "30746",
+    "en": "Cocktail sausage",
+    "fr": "Saucisse cocktail",
+    "ru": "Коктейльная сосиска",
+    "aliases": [
+      "saucisse cocktail"
+    ]
+  },
+  {
+    "code": "30750",
+    "en": "Viennese sausage, pork and veal, raw",
+    "fr": "Saucisse viennoise crue",
+    "ru": "Венская сосиска, сырая",
+    "aliases": [
+      "saucisse viennoise crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "30764",
+    "en": "Ham sausage, pure pork",
+    "fr": "Saucisse de jambon pur porc",
+    "ru": "Ветчинная колбаса только из свинины",
+    "aliases": [
+      "saucisse de jambon pur porc"
+    ]
+  },
+  {
+    "code": "30766",
+    "en": "Beer sausage",
+    "fr": "Saucisse de bière",
+    "ru": "Пивная колбаса",
+    "aliases": [
+      "saucisse de biere"
+    ]
+  },
+  {
+    "code": "30778",
+    "en": "Tongue sausage with pistachios",
+    "fr": "Saucisse de langue à la pistache",
+    "ru": "Языковая колбаса с фисташками",
+    "aliases": [
+      "saucisse de langue a la pistache"
+    ]
+  },
+  {
+    "code": "30780",
+    "en": "Sausage (average)",
+    "fr": "Saucisse (aliment moyen)",
+    "ru": "Колбаска (усреднённый продукт)",
+    "aliases": [
+      "saucisse (aliment moyen)"
+    ]
+  },
+  {
+    "code": "30789",
+    "en": "Mortadella",
+    "fr": "Mortadelle",
+    "ru": "Мортаделла",
+    "aliases": [
+      "mortadelle"
+    ]
+  },
+  {
+    "code": "30790",
+    "en": "Mortadella, pure pork",
+    "fr": "Mortadelle, pur porc",
+    "ru": "Мортаделла только из свинины",
+    "aliases": [
+      "mortadelle, pur porc"
+    ]
+  },
+  {
+    "code": "30791",
+    "en": "Mortadella, pork and beef",
+    "fr": "Mortadelle, porc et boeuf",
+    "ru": "Мортаделла из свинины и говядины",
+    "aliases": [
+      "mortadelle, porc et boeuf"
+    ]
+  },
+  {
+    "code": "30797",
+    "en": "Mortadella with pistachios, pure pork",
+    "fr": "Mortadelle pistachée pur porc",
+    "ru": "Мортаделла с фисташками только из свинины",
+    "aliases": [
+      "mortadelle pistachee pur porc"
+    ]
+  },
+  {
+    "code": "30801",
+    "en": "Horse sausage, cervelas type",
+    "fr": "Saucisson de cheval type cervelas",
+    "ru": "Колбаса из конины типа сервелата",
+    "aliases": [
+      "saucisson de cheval type cervelas"
     ]
   },
   {
@@ -22306,6 +23302,15 @@
     "ru": "Апельсиновый мармелад или конфитюр с пониженным содержанием сахаров",
     "aliases": [
       "marmelade ou confiture d'orange, allegee en sucres"
+    ]
+  },
+  {
+    "code": "30900",
+    "en": "Cured meat and sausages (average)",
+    "fr": "Charcuterie (aliment moyen)",
+    "ru": "Мясные колбасные изделия и деликатесы (усреднённый продукт)",
+    "aliases": [
+      "charcuterie (aliment moyen)"
     ]
   },
   {
