@@ -11129,6 +11129,25 @@
     ]
   },
   {
+    "code": "20004",
+    "en": "Swiss chard, stalk without leaves, raw",
+    "fr": "Bette ou blette, côte (sans feuille), crue",
+    "ru": "Мангольд, черешок без листовой пластинки, свежий",
+    "aliases": [
+      "bette ou blette, cote (sans feuille), crue"
+    ]
+  },
+  {
+    "code": "20005",
+    "en": "Swiss chard, stalk without leaves, cooked",
+    "fr": "Bette ou blette, côte (sans feuille), cuite",
+    "ru": "Мангольд, черешок без листовой пластинки, приготовленный",
+    "aliases": [
+      "bette ou blette, cote (sans feuille), cuite",
+      "варёный"
+    ]
+  },
+  {
     "code": "20007",
     "en": "Carrot, canned, drained",
     "fr": "Carotte, appertisée, égouttée",
@@ -11145,6 +11164,34 @@
     "aliases": [
       "carotte, crue",
       "свежий"
+    ]
+  },
+  {
+    "code": "20010",
+    "en": "Mushroom, all types, raw",
+    "fr": "Champignon, tout type, cru",
+    "ru": "Грибы любого вида, сырые",
+    "aliases": [
+      "champignon, tout type, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20011",
+    "en": "Mushroom, all types, canned, drained",
+    "fr": "Champignon, tout type, appertisé, égoutté",
+    "ru": "Грибы любого вида, консервированные, без заливки",
+    "aliases": [
+      "champignon, tout type, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "20012",
+    "en": "Curly endive, raw",
+    "fr": "Salade ou chicorée frisée, crue",
+    "ru": "Салат фризе (кудрявый цикорий), свежий",
+    "aliases": [
+      "salade ou chicoree frisee, crue"
     ]
   },
   {
@@ -11280,6 +11327,15 @@
     "ru": "Фенхель, свежий",
     "aliases": [
       "fenouil, cru"
+    ]
+  },
+  {
+    "code": "20029",
+    "en": "Mung bean, sprouted, canned, drained",
+    "fr": "Graine germée de haricot mungo ou pousse de \"soja\", appertisée, égouttée",
+    "ru": "Ростки маша («соевые ростки»), консервированные, без заливки",
+    "aliases": [
+      "graine germee de haricot mungo ou pousse de \"soja\", appertisee, egouttee"
     ]
   },
   {
@@ -11596,6 +11652,15 @@
     ]
   },
   {
+    "code": "20068",
+    "en": "Tomato paste, concentrated, canned",
+    "fr": "Tomate, concentré, appertisé",
+    "ru": "Томатная паста, консервированная",
+    "aliases": [
+      "tomate, concentre, appertise"
+    ]
+  },
+  {
     "code": "20069",
     "en": "Green cabbage, raw",
     "fr": "Chou vert, cru",
@@ -11632,6 +11697,16 @@
     "ru": "Горошек зелёный, свежий",
     "aliases": [
       "petits pois, crus"
+    ]
+  },
+  {
+    "code": "20074",
+    "en": "Artichoke, globe, steamed",
+    "fr": "Artichaut, cuit à la vapeur sous pression",
+    "ru": "Артишок, приготовленный на пару под давлением",
+    "aliases": [
+      "artichaut, cuit a la vapeur sous pression",
+      "варёный"
     ]
   },
   {
@@ -11686,6 +11761,15 @@
     "ru": "Капуста цветная, замороженная без тепловой обработки",
     "aliases": [
       "chou-fleur, surgele, cru"
+    ]
+  },
+  {
+    "code": "20083",
+    "en": "Spinach, frozen, raw",
+    "fr": "Epinard, haché ou purée ou en branches, surgelé, cru",
+    "ru": "Шпинат рубленый, протёртый или цельнолистовой, замороженный, сырой",
+    "aliases": [
+      "epinard, hache ou puree ou en branches, surgele, cru"
     ]
   },
   {
@@ -11765,6 +11849,16 @@
     ]
   },
   {
+    "code": "20092",
+    "en": "Carrot, dehydrated",
+    "fr": "Carotte, déshydratée",
+    "ru": "Морковь, сушёная",
+    "aliases": [
+      "carotte, deshydratee",
+      "сушёный"
+    ]
+  },
+  {
     "code": "20093",
     "en": "Garden peas and carrots, canned, drained",
     "fr": "Petits pois et carottes, appertisés, égouttés",
@@ -11825,6 +11919,16 @@
     ]
   },
   {
+    "code": "20101",
+    "en": "Mixed vegetables, frozen, raw",
+    "fr": "Légumes, mélange surgelé, crus",
+    "ru": "Овощная смесь, замороженная, сырая",
+    "aliases": [
+      "legumes, melange surgele, crus",
+      "сырой"
+    ]
+  },
+  {
     "code": "20102",
     "en": "Button mushroom or cultivated mushroom, boiled/cooked in water",
     "fr": "Champignon de Paris ou champignon de couche, bouilli/cuit à l'eau",
@@ -11832,6 +11936,34 @@
     "aliases": [
       "champignon de paris ou champignon de couche, bouilli/cuit a l'eau",
       "варёный"
+    ]
+  },
+  {
+    "code": "20103",
+    "en": "Chanterelle or girolle mushroom, raw",
+    "fr": "Champignon, chanterelle ou girolle, crue",
+    "ru": "Лисичка, сырая",
+    "aliases": [
+      "champignon, chanterelle ou girolle, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20105",
+    "en": "Morel, raw",
+    "fr": "Champignon, morille, crue",
+    "ru": "Сморчок, сырой",
+    "aliases": [
+      "champignon, morille, crue"
+    ]
+  },
+  {
+    "code": "20106",
+    "en": "Black truffle, raw",
+    "fr": "Champignon, truffe noire, crue",
+    "ru": "Чёрный трюфель, сырой",
+    "aliases": [
+      "champignon, truffe noire, crue"
     ]
   },
   {
@@ -11850,6 +11982,16 @@
     "ru": "Щавель, свежий",
     "aliases": [
       "oseille, crue"
+    ]
+  },
+  {
+    "code": "20114",
+    "en": "Oyster mushroom, raw",
+    "fr": "Champignon, pleurote, crue",
+    "ru": "Вешенка, сырая",
+    "aliases": [
+      "champignon, pleurote, crue",
+      "сырой"
     ]
   },
   {
@@ -11901,6 +12043,24 @@
     ]
   },
   {
+    "code": "20125",
+    "en": "Button mushroom or cultivated mushroom, sautéed/pan-fried, without added fat",
+    "fr": "Champignon de Paris ou champignon de couche, sauté/poêlé, sans matière grasse",
+    "ru": "Шампиньон двуспоровый, обжаренный на сковороде без жира",
+    "aliases": [
+      "champignon de paris ou champignon de couche, saute/poele, sans matiere grasse"
+    ]
+  },
+  {
+    "code": "20127",
+    "en": "Purslane, leaf, raw",
+    "fr": "Pourpier, feuille, cru",
+    "ru": "Портулак, лист, свежий",
+    "aliases": [
+      "pourpier, feuille, cru"
+    ]
+  },
+  {
     "code": "20128",
     "en": "Pumpkin (cucurbita moschata), flesh without skin, raw",
     "fr": "Courge musquée, chair sans peau, crue",
@@ -11931,12 +12091,50 @@
     ]
   },
   {
+    "code": "20135",
+    "en": "Leeks fondue or slow-simmered leeks, prepacked",
+    "fr": "Fondue de poireau, préemballée",
+    "ru": "Томлёный лук-порей, фасованный",
+    "aliases": [
+      "fondue de poireau, preemballee"
+    ]
+  },
+  {
+    "code": "20136",
+    "en": "Squash, melonnette jaspée from Vendée, flesh without skin, raw",
+    "fr": "Courge melonnette, chair sans peau, crue",
+    "ru": "Тыква мелонет, мякоть без кожуры, свежая",
+    "aliases": [
+      "courge melonnette, chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20137",
+    "en": "Tomato, peeled, canned, in juice, solids and liquids",
+    "fr": "Tomate, pelée, appertisée, au jus, non égouttée",
+    "ru": "Томаты очищенные, консервированные в собственном соку, с соком",
+    "aliases": [
+      "tomate, pelee, appertisee, au jus, non egouttee"
+    ]
+  },
+  {
     "code": "20138",
     "en": "Squash, butternut, flesh without skin, raw",
     "fr": "Courge butternut (doubeurre), chair sans peau, crue",
     "ru": "Тыква мускатная баттернат, мякоть без кожицы, свежая",
     "aliases": [
       "courge butternut (doubeurre), chair sans peau, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20139",
+    "en": "Squash, all types, raw",
+    "fr": "Courge, crue",
+    "ru": "Тыква, свежая",
+    "aliases": [
+      "courge, crue",
       "свежий"
     ]
   },
@@ -11982,6 +12180,24 @@
     ]
   },
   {
+    "code": "20155",
+    "en": "Artichoke, globe, heart, canned, drained",
+    "fr": "Artichaut, coeur, appertisé, égoutté",
+    "ru": "Сердцевины артишоков, консервированные, без заливки",
+    "aliases": [
+      "artichaut, coeur, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "20156",
+    "en": "Artichoke, globe, base, canned, drained",
+    "fr": "Artichaut, fond, appertisé, égoutté",
+    "ru": "Донышки артишоков, консервированные, без заливки",
+    "aliases": [
+      "artichaut, fond, appertise, egoutte"
+    ]
+  },
+  {
     "code": "20158",
     "en": "New Zealand spinach, cooked",
     "fr": "Tétragone cornue, cuite",
@@ -11989,6 +12205,33 @@
     "aliases": [
       "tetragone cornue, cuite",
       "варёный"
+    ]
+  },
+  {
+    "code": "20159",
+    "en": "Caesar's mushroom or royal agaric, raw",
+    "fr": "Champignon, oronge vraie, crue",
+    "ru": "Цезарский гриб, сырой",
+    "aliases": [
+      "champignon, oronge vraie, crue"
+    ]
+  },
+  {
+    "code": "20160",
+    "en": "Cep or boletus mushroom, raw",
+    "fr": "Champignon, cèpe, cru",
+    "ru": "Белый гриб, сырой",
+    "aliases": [
+      "champignon, cepe, cru"
+    ]
+  },
+  {
+    "code": "20161",
+    "en": "Field mushroom, raw",
+    "fr": "Champignon, rosé des prés, cru",
+    "ru": "Шампиньон луговой, сырой",
+    "aliases": [
+      "champignon, rose des pres, cru"
     ]
   },
   {
@@ -12050,6 +12293,24 @@
     ]
   },
   {
+    "code": "20169",
+    "en": "Tomato flesh without skin, canned",
+    "fr": "Tomate, chair, appertisée",
+    "ru": "Мякоть томатов, консервированная",
+    "aliases": [
+      "tomate, chair, appertisee"
+    ]
+  },
+  {
+    "code": "20170",
+    "en": "Tomato puree, canned",
+    "fr": "Tomate, purée, appertisée",
+    "ru": "Томатное пюре, консервированное",
+    "aliases": [
+      "tomate, puree, appertisee"
+    ]
+  },
+  {
     "code": "20171",
     "en": "Cos or romaine lettuce, raw",
     "fr": "Laitue romaine, crue",
@@ -12095,12 +12356,39 @@
     ]
   },
   {
+    "code": "20183",
+    "en": "Mung bean, sprouted, raw",
+    "fr": "Graine germée de haricot mungo ou pousse de \"soja\", crue",
+    "ru": "Ростки маша («соевые ростки»), свежие",
+    "aliases": [
+      "graine germee de haricot mungo ou pousse de \"soja\", crue"
+    ]
+  },
+  {
+    "code": "20188",
+    "en": "Bamboo shoots, canned, drained",
+    "fr": "Bambou, pousses, appertisées, égouttées",
+    "ru": "Побеги бамбука, консервированные, без заливки",
+    "aliases": [
+      "bambou, pousses, appertisees, egouttees"
+    ]
+  },
+  {
     "code": "20189",
     "en": "Tomato, dried",
     "fr": "Tomate, séchée",
     "ru": "Помидор, сушёный",
     "aliases": [
       "tomate, sechee"
+    ]
+  },
+  {
+    "code": "20192",
+    "en": "Tomato, beef heart, raw",
+    "fr": "Tomate côtelée ou coeur de boeuf, crue",
+    "ru": "Помидор ребристый или «Бычье сердце», свежий",
+    "aliases": [
+      "tomate cotelee ou coeur de boeuf, crue"
     ]
   },
   {
@@ -12120,6 +12408,25 @@
     "aliases": [
       "haricot beurre, cru",
       "свежий"
+    ]
+  },
+  {
+    "code": "20197",
+    "en": "Salsify, black, raw",
+    "fr": "Salsifis noir, ou scorsonère d'Espagne, cru",
+    "ru": "Скорцонера испанская (чёрный корень), свежая",
+    "aliases": [
+      "salsifis noir, ou scorsonere d'espagne, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20198",
+    "en": "Bamboo shoots, raw",
+    "fr": "Bambou, pousse, crue",
+    "ru": "Побег бамбука, свежий",
+    "aliases": [
+      "bambou, pousse, crue"
     ]
   },
   {
@@ -12148,6 +12455,15 @@
     "aliases": [
       "rutabaga, cru",
       "свежий"
+    ]
+  },
+  {
+    "code": "20202",
+    "en": "Cloud ear fungus, dried",
+    "fr": "Champignon noir, séché",
+    "ru": "Чёрный древесный гриб, сушёный",
+    "aliases": [
+      "champignon noir, seche"
     ]
   },
   {
@@ -12193,6 +12509,25 @@
     "ru": "Огурец, мякоть без кожицы, свежий",
     "aliases": [
       "concombre, chair sans peau, cru"
+    ]
+  },
+  {
+    "code": "20211",
+    "en": "Shiitake mushroom, dried",
+    "fr": "Champignon, lentin comestible ou shiitaké, séché",
+    "ru": "Шиитаке, сушёный",
+    "aliases": [
+      "champignon, lentin comestible ou shiitake, seche"
+    ]
+  },
+  {
+    "code": "20212",
+    "en": "Shiitake mushroom, cooked",
+    "fr": "Champignon, lentin comestible ou shiitaké, cuit",
+    "ru": "Шиитаке, приготовленный",
+    "aliases": [
+      "champignon, lentin comestible ou shiitake, cuit",
+      "варёный"
     ]
   },
   {
@@ -12282,6 +12617,16 @@
     ]
   },
   {
+    "code": "20232",
+    "en": "Artichoke globe, base, frozen, raw",
+    "fr": "Artichaut, fond, surgelé, cru",
+    "ru": "Донышки артишоков, замороженные, сырые",
+    "aliases": [
+      "artichaut, fond, surgele, cru",
+      "сырой"
+    ]
+  },
+  {
     "code": "20233",
     "en": "Corn, frozen, raw",
     "fr": "Maïs doux, surgelé, cru",
@@ -12336,6 +12681,15 @@
     ]
   },
   {
+    "code": "20239",
+    "en": "Yellow onion, raw",
+    "fr": "Oignon jaune, cru",
+    "ru": "Лук репчатый жёлтый, свежий",
+    "aliases": [
+      "oignon jaune, cru"
+    ]
+  },
+  {
     "code": "20240",
     "en": "Piperade, Basque-style (fondue of sweet peppers and tomatoes with onions and garlic), prepacked",
     "fr": "Piperade basquaise, préemballée",
@@ -12361,6 +12715,16 @@
     "ru": "Помидор, мякоть с кожицей, отварной",
     "aliases": [
       "tomate, chair et peau, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20243",
+    "en": "Snow pea, cooked",
+    "fr": "Pois mange-tout ou pois gourmands, cuits",
+    "ru": "Сахарный горох в стручках, приготовленный",
+    "aliases": [
+      "pois mange-tout ou pois gourmands, cuits",
       "варёный"
     ]
   },
@@ -12456,6 +12820,61 @@
     ]
   },
   {
+    "code": "20256",
+    "en": "Tomato, dried, in oil",
+    "fr": "Tomate, séchée, à l'huile",
+    "ru": "Томаты сушёные, в масле",
+    "aliases": [
+      "tomate, sechee, a l'huile",
+      "сушёный"
+    ]
+  },
+  {
+    "code": "20257",
+    "en": "French bean, puree",
+    "fr": "Haricots verts, purée",
+    "ru": "Пюре из зелёной стручковой фасоли",
+    "aliases": [
+      "haricots verts, puree"
+    ]
+  },
+  {
+    "code": "20258",
+    "en": "Vegetables (3-4 types), mashed",
+    "fr": "Légumes (3-4 sortes en mélange), purée",
+    "ru": "Пюре из смеси трёх-четырёх видов овощей",
+    "aliases": [
+      "legumes (3-4 sortes en melange), puree"
+    ]
+  },
+  {
+    "code": "20259",
+    "en": "Broccoli, puree",
+    "fr": "Brocoli, purée",
+    "ru": "Пюре из брокколи",
+    "aliases": [
+      "brocoli, puree"
+    ]
+  },
+  {
+    "code": "20260",
+    "en": "Tomato coulis, canned (tomato puree semi-reduced 11%)",
+    "fr": "Tomate, coulis, appertisé (purée de tomates mi-réduite à 11%)",
+    "ru": "Томатный соус кули, консервированный (томатное пюре, уваренное до 11 %)",
+    "aliases": [
+      "tomate, coulis, appertise (puree de tomates mi-reduite a 11%)"
+    ]
+  },
+  {
+    "code": "20261",
+    "en": "Carrots, puree",
+    "fr": "Carotte, purée",
+    "ru": "Морковное пюре",
+    "aliases": [
+      "carotte, puree"
+    ]
+  },
+  {
     "code": "20262",
     "en": "Vegetables, pan-fried without mushrooms, seasonned, frozen, raw",
     "fr": "Poêlée de légumes assaisonnés sans champignon, surgelée, crue",
@@ -12463,6 +12882,102 @@
     "aliases": [
       "poelee de legumes assaisonnes sans champignon, surgelee, crue",
       "сырой"
+    ]
+  },
+  {
+    "code": "20263",
+    "en": "Mixed vegetables for soups, frozen, raw",
+    "fr": "Légumes pour potages, surgelés, crus",
+    "ru": "Овощи для супов, замороженные, сырые",
+    "aliases": [
+      "legumes pour potages, surgeles, crus",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20264",
+    "en": "Courgette or zucchini, puree",
+    "fr": "Courgette, purée",
+    "ru": "Пюре из кабачков",
+    "aliases": [
+      "courgette, puree"
+    ]
+  },
+  {
+    "code": "20265",
+    "en": "Thinly-shredded or diced vegetables, frozen, raw",
+    "fr": "Julienne ou brunoise de légumes, surgelée, crue",
+    "ru": "Овощи, нарезанные соломкой или мелкими кубиками, замороженные, сырые",
+    "aliases": [
+      "julienne ou brunoise de legumes, surgelee, crue",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20266",
+    "en": "Mixed vegetables for ratatouille, frozen",
+    "fr": "Légumes pour ratatouille, surgelés",
+    "ru": "Овощи для рататуя, замороженные",
+    "aliases": [
+      "legumes pour ratatouille, surgeles"
+    ]
+  },
+  {
+    "code": "20267",
+    "en": "Spring vegetables, frozen, raw (green peas, potatoes, green beans, carrots, onions)",
+    "fr": "Printanière ou jardinière de légumes, surgelée, crue (petits pois, pommes de terre, haricots verts, carottes, oignon)",
+    "ru": "Весенняя овощная смесь (зелёный горошек, картофель, стручковая фасоль, морковь, лук), замороженная, сырая",
+    "aliases": [
+      "printaniere ou jardiniere de legumes, surgelee, crue (petits pois, pommes de terre, haricots verts, carottes, oignon)",
+      "сырой"
+    ]
+  },
+  {
+    "code": "20268",
+    "en": "Tomato paste, double concentrate, canned",
+    "fr": "Tomate, double concentré, appertisé",
+    "ru": "Томатная паста двойной концентрации, консервированная",
+    "aliases": [
+      "tomate, double concentre, appertise"
+    ]
+  },
+  {
+    "code": "20269",
+    "en": "Flat bean, raw",
+    "fr": "Haricot plat, cru",
+    "ru": "Плоская стручковая фасоль, свежая",
+    "aliases": [
+      "haricot plat, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20270",
+    "en": "Spinach, young leaves for salad, raw",
+    "fr": "Épinard, jeunes pousses pour salades, cru",
+    "ru": "Молодой шпинат для салатов, свежий",
+    "aliases": [
+      "epinard, jeunes pousses pour salades, cru"
+    ]
+  },
+  {
+    "code": "20271",
+    "en": "Mixed diced vegetables, pre-cooked, to be recooked, frozen",
+    "fr": "Macédoine de légumes, précuite, à finir de cuire, surgelée",
+    "ru": "Овощи кубиками, частично приготовленные, для дальнейшей варки, замороженные",
+    "aliases": [
+      "macedoine de legumes, precuite, a finir de cuire, surgelee",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20272",
+    "en": "Mesclun or salads, mix of baby leaves",
+    "fr": "Mesclun ou salade, mélange de jeunes pousses",
+    "ru": "Месклен (салатная смесь из молодых листьев)",
+    "aliases": [
+      "mesclun ou salade, melange de jeunes pousses"
     ]
   },
   {
@@ -12495,6 +13010,45 @@
     ]
   },
   {
+    "code": "20276",
+    "en": "Tomato, round, raw",
+    "fr": "Tomate ronde, crue",
+    "ru": "Помидор круглый, свежий",
+    "aliases": [
+      "tomate ronde, crue"
+    ]
+  },
+  {
+    "code": "20277",
+    "en": "Asparagus, white, boiled/cooked in water",
+    "fr": "Asperge blanche, bouillie/cuite à l'eau",
+    "ru": "Спаржа белая, отварная",
+    "aliases": [
+      "asperge blanche, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20278",
+    "en": "Celeriac, puree",
+    "fr": "Céleri-rave, purée",
+    "ru": "Пюре из корня сельдерея",
+    "aliases": [
+      "celeri-rave, puree"
+    ]
+  },
+  {
+    "code": "20279",
+    "en": "Asparagus, green, raw",
+    "fr": "Asperge, verte, crue",
+    "ru": "Спаржа зелёная, свежая",
+    "aliases": [
+      "asperge, verte, crue",
+      "свежий"
+    ]
+  },
+  {
     "code": "20280",
     "en": "Romanesco cauliflower or romanesco broccoli, raw",
     "fr": "Chou romanesco ou brocoli à pomme, cru",
@@ -12502,6 +13056,52 @@
     "aliases": [
       "chou romanesco ou brocoli a pomme, cru",
       "свежий"
+    ]
+  },
+  {
+    "code": "20282",
+    "en": "Asparagus, white or purple, peeled, raw",
+    "fr": "Asperge, blanche ou violette, pelée, crue",
+    "ru": "Спаржа белая или фиолетовая, очищенная, свежая",
+    "aliases": [
+      "asperge, blanche ou violette, pelee, crue",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20283",
+    "en": "Glasswort (Salicornia sp.), fresh, raw",
+    "fr": "Salicorne (Salicornia sp.), crue",
+    "ru": "Солерос, свежий",
+    "aliases": [
+      "salicorne (salicornia sp.), crue"
+    ]
+  },
+  {
+    "code": "20284",
+    "en": "Garden peas, puree",
+    "fr": "Petits pois, purée",
+    "ru": "Пюре из зелёного горошка",
+    "aliases": [
+      "petits pois, puree"
+    ]
+  },
+  {
+    "code": "20288",
+    "en": "Lettuce, sucrine, raw",
+    "fr": "Salade sucrine, crue",
+    "ru": "Салат сюкрин, свежий",
+    "aliases": [
+      "salade sucrine, crue"
+    ]
+  },
+  {
+    "code": "20289",
+    "en": "Tomato, flesh and skin, roasted/baked",
+    "fr": "Tomate, chair et peau, rôtie/cuite au four",
+    "ru": "Помидор, мякоть с кожицей, запечённый в духовке",
+    "aliases": [
+      "tomate, chair et peau, rotie/cuite au four"
     ]
   },
   {
@@ -12513,6 +13113,15 @@
       "chou romanesco ou brocoli a pomme, cuit",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "20291",
+    "en": "Red kuri squash, flesh without skin, braised",
+    "fr": "Potimarron, chair sans peau, cuit à l'étouffée",
+    "ru": "Каштановая тыква, мякоть без кожуры, томлёная",
+    "aliases": [
+      "potimarron, chair sans peau, cuit a l'etouffee"
     ]
   },
   {
@@ -12538,6 +13147,98 @@
     ]
   },
   {
+    "code": "20295",
+    "en": "Lettuce, oak-leaf, raw",
+    "fr": "Salade feuille de chêne, crue",
+    "ru": "Дуболистный салат, свежий",
+    "aliases": [
+      "salade feuille de chene, crue"
+    ]
+  },
+  {
+    "code": "20296",
+    "en": "Chinese cabbageor bok choï bredes, rods and leafs, steamed, from the island La Réunion (Brassica rapa subsp. Chinensis)",
+    "fr": "Brèdes chou de Chine ou bok choy ou pak choï, tiges et feuilles, cuites à la vapeur, prélevées à La Réunion (Brassica rapa subsp. Chinensis)",
+    "ru": "Капуста пак-чой, стебли и листья, приготовленные на пару, образец с Реюньона",
+    "aliases": [
+      "bredes chou de chine ou bok choy ou pak choi, tiges et feuilles, cuites a la vapeur, prelevees a la reunion (brassica rapa subsp. chinensis)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20297",
+    "en": "Chayote, without skin, pitted, steamed, sampled in the island La Réunion (Sechium edule)",
+    "fr": "Chayote ou christophine ou chouchou, chair sans peau, sans noyau, cuite à la vapeur, prélevée à La Réunion (Sechium edule)",
+    "ru": "Чайот, мякоть без кожуры и семени, приготовленная на пару, образец с Реюньона",
+    "aliases": [
+      "chayote ou christophine ou chouchou, chair sans peau, sans noyau, cuite a la vapeur, prelevee a la reunion (sechium edule)",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20298",
+    "en": "Carrots, , seasoned puree with cream, prepacked",
+    "fr": "Carotte, purée cuisinée à la crème, préemballée",
+    "ru": "Морковное пюре со сливками, фасованное",
+    "aliases": [
+      "carotte, puree cuisinee a la creme, preemballee"
+    ]
+  },
+  {
+    "code": "20299",
+    "en": "Asparagus, green, boiled/cooked in water",
+    "fr": "Asperge verte, bouillie/cuite à l'eau",
+    "ru": "Спаржа зелёная, отварная",
+    "aliases": [
+      "asperge verte, bouillie/cuite a l'eau",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20300",
+    "en": "Eggplant, flesh and skin, roasted/baked",
+    "fr": "Aubergine, chair et peau, rôtie/cuite au four",
+    "ru": "Баклажан, мякоть с кожицей, запечённый в духовке",
+    "aliases": [
+      "aubergine, chair et peau, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "20301",
+    "en": "Swiss chard, leaf and stalk, boiled/cooked in water",
+    "fr": "Bette ou blette, côte et feuille, bouillie/cuite à l'eau",
+    "ru": "Мангольд, черешок с листовой пластинкой, отварной",
+    "aliases": [
+      "bette ou blette, cote et feuille, bouillie/cuite a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20302",
+    "en": "Broccoli, boiled/cooked in water, crunchy",
+    "fr": "Brocoli, bouilli/cuit à l'eau, croquant",
+    "ru": "Брокколи, отварная до хрустящей консистенции",
+    "aliases": [
+      "brocoli, bouilli/cuit a l'eau, croquant",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20303",
+    "en": "Broccoli, boiled/cooked in water, tender",
+    "fr": "Brocoli, bouilli/cuit à l'eau, fondant",
+    "ru": "Брокколи, отварная до мягкости",
+    "aliases": [
+      "brocoli, bouilli/cuit a l'eau, fondant",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
     "code": "20304",
     "en": "Broccoli, steamed",
     "fr": "Brocoli, cuit à la vapeur",
@@ -12545,6 +13246,28 @@
     "aliases": [
       "brocoli, cuit a la vapeur",
       "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20305",
+    "en": "Carrot, boiled/cooked in water, crunchy",
+    "fr": "Carotte, bouillie/cuite à l'eau, croquante",
+    "ru": "Морковь, отварная до хрустящей консистенции",
+    "aliases": [
+      "carotte, bouillie/cuite a l'eau, croquante",
+      "отварной",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20306",
+    "en": "Carrot, boiled/cooked in water, tender",
+    "fr": "Carotte, bouillie/cuite à l'eau, fondante",
+    "ru": "Морковь, отварная до мягкости",
+    "aliases": [
+      "carotte, bouillie/cuite a l'eau, fondante",
+      "отварной",
       "варёный"
     ]
   },
@@ -12582,6 +13305,15 @@
     ]
   },
   {
+    "code": "20310",
+    "en": "Red cabbage, braised",
+    "fr": "Chou rouge, cuit à l'étouffée",
+    "ru": "Капуста краснокочанная, томлёная",
+    "aliases": [
+      "chou rouge, cuit a l'etouffee"
+    ]
+  },
+  {
     "code": "20311",
     "en": "Green cabbage, boiled/cooked in water",
     "fr": "Chou vert, bouilli/cuit à l'eau",
@@ -12601,6 +13333,52 @@
       "chou-fleur, cuit a la vapeur",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "20313",
+    "en": "Courgette or zucchini, flesh and skin, roasted/baked",
+    "fr": "Courgette, chair et peau, rôtie/cuite au four",
+    "ru": "Кабачок, мякоть с кожицей, запечённый в духовке",
+    "aliases": [
+      "courgette, chair et peau, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "20314",
+    "en": "Celery stalk, braised",
+    "fr": "Céleri branche, cuit à l'étouffée",
+    "ru": "Сельдерей черешковый, томлёный",
+    "aliases": [
+      "celeri branche, cuit a l'etouffee"
+    ]
+  },
+  {
+    "code": "20315",
+    "en": "Celeriac, boiled/cooked in water",
+    "fr": "Céleri rave, bouilli/cuit à l'eau",
+    "ru": "Сельдерей корневой, отварной",
+    "aliases": [
+      "celeri rave, bouilli/cuit a l'eau",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20316",
+    "en": "Chicory, roasted/baked",
+    "fr": "Endive, rôtie/cuite au four",
+    "ru": "Салатный цикорий, запечённый в духовке",
+    "aliases": [
+      "endive, rotie/cuite au four"
+    ]
+  },
+  {
+    "code": "20317",
+    "en": "Fennel, braised",
+    "fr": "Fenouil, cuit à l'étouffée",
+    "ru": "Фенхель, томлёный",
+    "aliases": [
+      "fenouil, cuit a l'etouffee"
     ]
   },
   {
@@ -12637,12 +13415,49 @@
     ]
   },
   {
+    "code": "20322",
+    "en": "Onion, white or yellow, sautéed/pan-fried, without added fat",
+    "fr": "Oignon blanc ou jaune, sauté/poêlé sans matière grasse",
+    "ru": "Лук репчатый белый или жёлтый, обжаренный на сковороде без жира",
+    "aliases": [
+      "oignon blanc ou jaune, saute/poele sans matiere grasse"
+    ]
+  },
+  {
+    "code": "20323",
+    "en": "Spring onion, sautéed/pan-fried, without added fat",
+    "fr": "Oignon nouveau ou oignon frais ou cébette, sauté/poêlé sans matière grasse",
+    "ru": "Молодой лук или зелёный лук-себет, обжаренный на сковороде без жира",
+    "aliases": [
+      "oignon nouveau ou oignon frais ou cebette, saute/poele sans matiere grasse"
+    ]
+  },
+  {
     "code": "20324",
     "en": "Onion, red, sautéed/pan-fried, without added fat",
     "fr": "Oignon rouge, sauté/poêlé",
     "ru": "Лук репчатый красный, обжаренный на сковороде",
     "aliases": [
       "oignon rouge, saute/poele"
+    ]
+  },
+  {
+    "code": "20325",
+    "en": "Parsnip, braised",
+    "fr": "Panais, cuit à l'étouffée",
+    "ru": "Пастернак, томлёный",
+    "aliases": [
+      "panais, cuit a l'etouffee"
+    ]
+  },
+  {
+    "code": "20326",
+    "en": "Garden peas, boiled/cooked in water",
+    "fr": "Petits pois, bouillis/cuits à l'eau",
+    "ru": "Горошек зелёный, отварной",
+    "aliases": [
+      "petits pois, bouillis/cuits a l'eau",
+      "варёный"
     ]
   },
   {
@@ -12694,6 +13509,15 @@
     ]
   },
   {
+    "code": "20332",
+    "en": "Pumpkin, roasted/baked",
+    "fr": "Potiron, rôti/cuit au four",
+    "ru": "Тыква крупноплодная, запечённая в духовке",
+    "aliases": [
+      "potiron, roti/cuit au four"
+    ]
+  },
+  {
     "code": "20333",
     "en": "Salsify, boiled/cooked in water",
     "fr": "Salsifis, bouilli/cuit à l'eau",
@@ -12704,6 +13528,15 @@
     ]
   },
   {
+    "code": "20335",
+    "en": "Shallot, sautéed/pan-fried, without added fat",
+    "fr": "Échalote, sautée/poêlée sans matière grasse",
+    "ru": "Лук-шалот, обжаренный на сковороде без жира",
+    "aliases": [
+      "echalote, sautee/poelee sans matiere grasse"
+    ]
+  },
+  {
     "code": "20336",
     "en": "Spinach, boiled/cooked in water",
     "fr": "Épinard, bouilli/cuit à l'eau",
@@ -12711,6 +13544,82 @@
     "aliases": [
       "epinard, bouilli/cuit a l'eau",
       "варёный"
+    ]
+  },
+  {
+    "code": "20339",
+    "en": "Chinese cabbage, pak choï ou pak choy, cooked",
+    "fr": "Chou chinois pak choï ou pak choy (feuilles vertes ressemblant à des blettes), cuit",
+    "ru": "Китайская капуста пак-чой (зелёные листья похожи на мангольд), приготовленная",
+    "aliases": [
+      "chou chinois pak choi ou pak choy (feuilles vertes ressemblant a des blettes), cuit",
+      "приготовленный",
+      "варёный"
+    ]
+  },
+  {
+    "code": "20340",
+    "en": "Chinese cabbage, pak choï ou pak choy, raw",
+    "fr": "Chou chinois pak choï ou pak choy (feuilles vertes ressemblant à des blettes), cru",
+    "ru": "Китайская капуста пак-чой (зелёные листья похожи на мангольд), свежая",
+    "aliases": [
+      "chou chinois pak choi ou pak choy (feuilles vertes ressemblant a des blettes), cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20343",
+    "en": "Tomato, marmande, raw",
+    "fr": "Tomate marmande, crue",
+    "ru": "Помидор «Марманде», свежий",
+    "aliases": [
+      "tomate marmande, crue"
+    ]
+  },
+  {
+    "code": "20344",
+    "en": "Tomato, black krim, raw",
+    "fr": "Tomate noire de Crimée, crue",
+    "ru": "Помидор «Чёрный Крым», свежий",
+    "aliases": [
+      "tomate noire de crimee, crue"
+    ]
+  },
+  {
+    "code": "20345",
+    "en": "Tomato, long, raw",
+    "fr": "Tomate allongée, crue",
+    "ru": "Помидор продолговатый, свежий",
+    "aliases": [
+      "tomate allongee, crue"
+    ]
+  },
+  {
+    "code": "20346",
+    "en": "Kale, raw",
+    "fr": "Chou kale, cru",
+    "ru": "Капуста кейл, свежая",
+    "aliases": [
+      "chou kale, cru",
+      "свежий"
+    ]
+  },
+  {
+    "code": "20347",
+    "en": "Drumstick or moringa pods, raw",
+    "fr": "Moringa, gousse, cru",
+    "ru": "Моринга, стручок, свежий",
+    "aliases": [
+      "moringa, gousse, cru"
+    ]
+  },
+  {
+    "code": "20348",
+    "en": "Drumstick or moringaleaves, raw",
+    "fr": "Moringa, feuille, cru",
+    "ru": "Моринга, лист, свежий",
+    "aliases": [
+      "moringa, feuille, cru"
     ]
   },
   {
@@ -12842,6 +13751,15 @@
     ]
   },
   {
+    "code": "20385",
+    "en": "Tomato, raw (average)",
+    "fr": "Tomate sans précision, crue (aliment moyen)",
+    "ru": "Помидор без уточнения вида, свежий (усреднённый продукт)",
+    "aliases": [
+      "tomate sans precision, crue (aliment moyen)"
+    ]
+  },
+  {
     "code": "20496",
     "en": "Mixed vegetables for couscous, frozen, raw",
     "fr": "Légumes pour couscous, surgelés, crus",
@@ -12868,6 +13786,17 @@
     "ru": "Овощная смесь с приправами и грибами для сковороды, по-деревенски, замороженная",
     "aliases": [
       "poelee de legumes assaisonnes aux champignons (\"champetre\"), surgelee"
+    ]
+  },
+  {
+    "code": "20499",
+    "en": "Vegetable, cooked (average)",
+    "fr": "Légume cuit (aliment moyen)",
+    "ru": "Овощи приготовленные (усреднённый продукт)",
+    "aliases": [
+      "legume cuit (aliment moyen)",
+      "приготовленный",
+      "варёный"
     ]
   },
   {
@@ -13009,6 +13938,16 @@
     "aliases": [
       "feve, seche",
       "сушёный"
+    ]
+  },
+  {
+    "code": "20521",
+    "en": "Lentils seeds, sprouted, fresh, raw",
+    "fr": "Graine germée de lentille, fraîche, crue",
+    "ru": "Проростки чечевицы, свежие, сырые",
+    "aliases": [
+      "graine germee de lentille, fraiche, crue",
+      "сырой"
     ]
   },
   {
@@ -13159,6 +14098,15 @@
       "feve, fraiche, surgelee, bouillie/cuite a l'eau",
       "отварной",
       "варёный"
+    ]
+  },
+  {
+    "code": "20584",
+    "en": "Tomato, bunch, raw",
+    "fr": "Tomate grappe, crue",
+    "ru": "Помидор кистевой, свежий",
+    "aliases": [
+      "tomate grappe, crue"
     ]
   },
   {
@@ -16757,6 +17705,15 @@
     ]
   },
   {
+    "code": "25604",
+    "en": "Green salad, raw, without seasoning",
+    "fr": "Salade verte, crue, sans assaisonnement",
+    "ru": "Зелёный салат, свежий, без заправки",
+    "aliases": [
+      "salade verte, crue, sans assaisonnement"
+    ]
+  },
+  {
     "code": "25605",
     "en": "Greek-style marinated mushrooms, prepacked",
     "fr": "Champignons à la grecque, préemballés",
@@ -16817,6 +17774,16 @@
     "ru": "Салат из макарон с сыром, овощами и соусом",
     "aliases": [
       "salade de pates au fromage et legumes, avec sauce"
+    ]
+  },
+  {
+    "code": "25616",
+    "en": "Raw vegetables, without dressing (average)",
+    "fr": "Crudité, sans assaisonnement (aliment moyen)",
+    "ru": "Сырые овощи без заправки (усреднённый продукт)",
+    "aliases": [
+      "crudite, sans assaisonnement (aliment moyen)",
+      "сырой"
     ]
   },
   {
@@ -23666,6 +24633,15 @@
     ]
   },
   {
+    "code": "53100",
+    "en": "Plantain banana, raw",
+    "fr": "Banane plantain, crue",
+    "ru": "Банан плантан, свежий",
+    "aliases": [
+      "banane plantain, crue"
+    ]
+  },
+  {
     "code": "54035",
     "en": "Gari, cassava flour, dried, fermented",
     "fr": "Gari, semoule de manioc fermentée et séchée",
@@ -23681,6 +24657,25 @@
     "ru": "Плод хлебного дерева, свежий",
     "aliases": [
       "fruit a pain, cru"
+    ]
+  },
+  {
+    "code": "58100",
+    "en": "Okra, raw",
+    "fr": "Gombo, fruit, cru",
+    "ru": "Бамия, плод, свежий",
+    "aliases": [
+      "gombo, fruit, cru"
+    ]
+  },
+  {
+    "code": "58103",
+    "en": "Okra, cooked",
+    "fr": "Gombo, fruit, cuit",
+    "ru": "Бамия, плод, приготовленный",
+    "aliases": [
+      "gombo, fruit, cuit",
+      "варёный"
     ]
   },
   {
