@@ -4339,6 +4339,15 @@
     ]
   },
   {
+    "code": "11299",
+    "en": "Prune sauce, prepacked",
+    "fr": "Crème de pruneaux, préemballée",
+    "ru": "Паста из чернослива, в заводской упаковке",
+    "aliases": [
+      "creme de pruneaux, preemballee"
+    ]
+  },
+  {
     "code": "11306",
     "en": "Garlic, roasted/baked",
     "fr": "Ail, rôti/cuit au four",
@@ -4355,6 +4364,33 @@
     "aliases": [
       "ail, grille/poele, sans matiere grasse",
       "варёный"
+    ]
+  },
+  {
+    "code": "11506",
+    "en": "Aspartame sweetener, in tablets",
+    "fr": "Édulcorant à l'aspartame, en pastilles",
+    "ru": "Подсластитель с аспартамом, в таблетках",
+    "aliases": [
+      "edulcorant a l'aspartame, en pastilles"
+    ]
+  },
+  {
+    "code": "11509",
+    "en": "Aspartame, in powder",
+    "fr": "Édulcorant à l'aspartame, en poudre",
+    "ru": "Подсластитель с аспартамом, в порошке",
+    "aliases": [
+      "edulcorant a l'aspartame, en poudre"
+    ]
+  },
+  {
+    "code": "11510",
+    "en": "Rainbow sprinkles",
+    "fr": "Vermicelles multicolores",
+    "ru": "Кондитерская посыпка в виде разноцветной вермишели",
+    "aliases": [
+      "vermicelles multicolores"
     ]
   },
   {
@@ -6627,6 +6663,15 @@
       "gibier a poil, cuit (aliment moyen)",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "15013",
+    "en": "Chestnut cream, prepacked",
+    "fr": "Crème de marron ou confiture de châtaigne, préemballée",
+    "ru": "Крем из каштанов или каштановый конфитюр, в заводской упаковке",
+    "aliases": [
+      "creme de marron ou confiture de chataigne, preemballee"
     ]
   },
   {
@@ -12440,6 +12485,357 @@
     "ru": "Растительный фарш из сои, в заводской упаковке",
     "aliases": [
       "hache vegetal a base de soja, preemballe"
+    ]
+  },
+  {
+    "code": "30886",
+    "en": "Jelly, all fruits",
+    "fr": "Gelée, autres fruits ou mélange de fruits (extra ou classique)",
+    "ru": "Желе из других фруктов или фруктовой смеси, экстра или классическое",
+    "aliases": [
+      "gelee, autres fruits ou melange de fruits (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30887",
+    "en": "Other jam, reduced sugar",
+    "fr": "Confiture, autres fruits ou mélange de fruits, allégée en sucres (extra ou classique)",
+    "ru": "Конфитюр из других фруктов или фруктовой смеси, с пониженным содержанием сахаров, экстра или классический",
+    "aliases": [
+      "confiture, autres fruits ou melange de fruits, allegee en sucres (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30888",
+    "en": "Marmalade or jam, other citrus fruits or mixed citrus fruits",
+    "fr": "Marmelade ou confiture d'autres agrumes ou mélange d'agrumes (extra ou classique)",
+    "ru": "Мармелад или конфитюр из других цитрусовых или их смеси, экстра или классический",
+    "aliases": [
+      "marmelade ou confiture d'autres agrumes ou melange d'agrumes (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30889",
+    "en": "Marmalade or jam, orange, reduced sugar",
+    "fr": "Marmelade ou confiture d'orange, allégée en sucres",
+    "ru": "Апельсиновый мармелад или конфитюр с пониженным содержанием сахаров",
+    "aliases": [
+      "marmelade ou confiture d'orange, allegee en sucres"
+    ]
+  },
+  {
+    "code": "30990",
+    "en": "Jam, blackberry",
+    "fr": "Confiture de mûre (extra ou classique)",
+    "ru": "Конфитюр ежевичный, экстра или классический",
+    "aliases": [
+      "confiture de mure (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30991",
+    "en": "Jelly, blackberry",
+    "fr": "Gelée de mûre (extra ou classique)",
+    "ru": "Желе ежевичное, экстра или классическое",
+    "aliases": [
+      "gelee de mure (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30992",
+    "en": "Jam, rhubarb",
+    "fr": "Confiture de rhubarbe (extra ou classique)",
+    "ru": "Конфитюр из ревеня, экстра или классический",
+    "aliases": [
+      "confiture de rhubarbe (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30993",
+    "en": "Jam, peach",
+    "fr": "Confiture de pêche (extra ou classique)",
+    "ru": "Конфитюр персиковый, экстра или классический",
+    "aliases": [
+      "confiture de peche (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30994",
+    "en": "Jam, fig",
+    "fr": "Confiture de figue (extra ou classique)",
+    "ru": "Конфитюр инжирный, экстра или классический",
+    "aliases": [
+      "confiture de figue (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30995",
+    "en": "Jam, strawberry, reduced sugar",
+    "fr": "Confiture de fraise, allégée en sucres",
+    "ru": "Конфитюр клубничный с пониженным содержанием сахаров",
+    "aliases": [
+      "confiture de fraise, allegee en sucres"
+    ]
+  },
+  {
+    "code": "30996",
+    "en": "Jam, apricot, reduced sugar",
+    "fr": "Confiture d'abricot, allégée en sucres",
+    "ru": "Конфитюр абрикосовый с пониженным содержанием сахаров",
+    "aliases": [
+      "confiture d'abricot, allegee en sucres"
+    ]
+  },
+  {
+    "code": "30997",
+    "en": "Jam, raspberry, reduced sugar",
+    "fr": "Confiture de framboise, allégée en sucres",
+    "ru": "Конфитюр малиновый с пониженным содержанием сахаров",
+    "aliases": [
+      "confiture de framboise, allegee en sucres"
+    ]
+  },
+  {
+    "code": "30998",
+    "en": "Jelly, raspberry",
+    "fr": "Gelée de framboise (extra ou classique)",
+    "ru": "Желе малиновое, экстра или классическое",
+    "aliases": [
+      "gelee de framboise (extra ou classique)"
+    ]
+  },
+  {
+    "code": "30999",
+    "en": "Jam or marmalade, miscellaneaous fruits, sugar content unknown, (average)",
+    "fr": "Confiture ou marmelade, tout type de fruits, sans précision sur la teneur en sucres (aliment moyen)",
+    "ru": "Конфитюр или мармелад из любых фруктов, содержание сахаров не уточнено (усреднённые данные)",
+    "aliases": [
+      "confiture ou marmelade, tout type de fruits, sans precision sur la teneur en sucres (aliment moyen)"
+    ]
+  },
+  {
+    "code": "31006",
+    "en": "Jam or marmalade, miscellaneaous fruits (not reduced sugar) (average)",
+    "fr": "Confiture ou marmelade ou gelée, tout type de fruits, non allégée en sucres (aliment moyen)",
+    "ru": "Конфитюр, мармелад или желе из любых фруктов, обычное содержание сахаров (усреднённые данные)",
+    "aliases": [
+      "confiture ou marmelade ou gelee, tout type de fruits, non allegee en sucres (aliment moyen)"
+    ]
+  },
+  {
+    "code": "31008",
+    "en": "Honey",
+    "fr": "Miel",
+    "ru": "Мёд",
+    "aliases": [
+      "miel"
+    ]
+  },
+  {
+    "code": "31016",
+    "en": "Sugar, white",
+    "fr": "Sucre blanc",
+    "ru": "Сахар белый",
+    "aliases": [
+      "sucre blanc"
+    ]
+  },
+  {
+    "code": "31017",
+    "en": "Sugar, brown",
+    "fr": "Sucre roux",
+    "ru": "Сахар коричневый",
+    "aliases": [
+      "sucre roux"
+    ]
+  },
+  {
+    "code": "31024",
+    "en": "Jam, strawberry",
+    "fr": "Confiture de fraise (extra ou classique)",
+    "ru": "Конфитюр клубничный, экстра или классический",
+    "aliases": [
+      "confiture de fraise (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31034",
+    "en": "Maple syrup",
+    "fr": "Sirop d'érable",
+    "ru": "Сироп кленовый",
+    "aliases": [
+      "sirop d'erable"
+    ]
+  },
+  {
+    "code": "31037",
+    "en": "Jam, apricot",
+    "fr": "Confiture d'abricot (extra ou classique)",
+    "ru": "Конфитюр абрикосовый, экстра или классический",
+    "aliases": [
+      "confiture d'abricot (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31038",
+    "en": "Jam, cherry",
+    "fr": "Confiture de cerise (extra ou classique)",
+    "ru": "Конфитюр вишнёвый, экстра или классический",
+    "aliases": [
+      "confiture de cerise (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31039",
+    "en": "Marmalade or jam, orange",
+    "fr": "Marmelade d'orange ou confiture d'orange (extra ou classique)",
+    "ru": "Мармелад или конфитюр апельсиновый, экстра или классический",
+    "aliases": [
+      "marmelade d'orange ou confiture d'orange (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31040",
+    "en": "Dulce de leche or confiture de lait",
+    "fr": "Confiture de lait",
+    "ru": "Конфитюр молочный",
+    "aliases": [
+      "confiture de lait"
+    ]
+  },
+  {
+    "code": "31044",
+    "en": "Sugar, vanilla flavoured",
+    "fr": "Sucre vanillé",
+    "ru": "Сахар ванильный",
+    "aliases": [
+      "sucre vanille"
+    ]
+  },
+  {
+    "code": "31046",
+    "en": "Liquid caramel",
+    "fr": "Caramel liquide ou nappage caramel",
+    "ru": "Карамель жидкая или карамельная поливка",
+    "aliases": [
+      "caramel liquide ou nappage caramel"
+    ]
+  },
+  {
+    "code": "31053",
+    "en": "Jam, plum",
+    "fr": "Confiture de prune, par ex. mirabelle, quetsche, reine-claude (extra ou classique)",
+    "ru": "Конфитюр сливовый (например, из мирабели, венгерки или ренклода), экстра или классический",
+    "aliases": [
+      "confiture de prune, par ex. mirabelle, quetsche, reine-claude (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31062",
+    "en": "Jam, raspberry",
+    "fr": "Confiture de framboise (extra ou classique)",
+    "ru": "Конфитюр малиновый, экстра или классический",
+    "aliases": [
+      "confiture de framboise (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31064",
+    "en": "Saccharin sweetener",
+    "fr": "Édulcorant à la saccharine",
+    "ru": "Подсластитель с сахарином",
+    "aliases": [
+      "edulcorant a la saccharine"
+    ]
+  },
+  {
+    "code": "31067",
+    "en": "Cane molasses",
+    "fr": "Mélasse de canne",
+    "ru": "Меласса тростниковая",
+    "aliases": [
+      "melasse de canne"
+    ]
+  },
+  {
+    "code": "31068",
+    "en": "Jam, blueberry",
+    "fr": "Confiture de myrtille (extra ou classique)",
+    "ru": "Конфитюр черничный, экстра или классический",
+    "aliases": [
+      "confiture de myrtille (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31076",
+    "en": "Sweetener with sugar and aspartam (little lumps)",
+    "fr": "Edulcorant à base de sucre et aspartame (petits morceaux)",
+    "ru": "Подсластитель из сахара и аспартама, мелкие кусочки",
+    "aliases": [
+      "edulcorant a base de sucre et aspartame (petits morceaux)"
+    ]
+  },
+  {
+    "code": "31077",
+    "en": "Fructose",
+    "fr": "Fructose",
+    "ru": "Фруктоза",
+    "aliases": [
+      "fructose"
+    ]
+  },
+  {
+    "code": "31082",
+    "en": "Fruit preparation, sweetened, less sugar than classic, but not as reduced as in reduced sugar jams",
+    "fr": "Préparation de fruits divers (en taux de sucres : confitures allégées en sucres < préparations de fruits < confitures)",
+    "ru": "Продукт из разных фруктов, по содержанию сахаров между конфитюром с пониженным содержанием сахаров и обычным конфитюром",
+    "aliases": [
+      "preparation de fruits divers (en taux de sucres : confitures allegees en sucres < preparations de fruits < confitures)"
+    ]
+  },
+  {
+    "code": "31083",
+    "en": "Other jam",
+    "fr": "Confiture, autres fruits ou mélange de fruits (extra ou classique)",
+    "ru": "Конфитюр из других фруктов или фруктовой смеси, экстра или классический",
+    "aliases": [
+      "confiture, autres fruits ou melange de fruits (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31087",
+    "en": "Stevia sweetener",
+    "fr": "Édulcorant à base d'extrait de stévia",
+    "ru": "Подсластитель на основе экстракта стевии",
+    "aliases": [
+      "edulcorant a base d'extrait de stevia"
+    ]
+  },
+  {
+    "code": "31089",
+    "en": "Agave syrup",
+    "fr": "Sirop d'agave",
+    "ru": "Сироп агавы",
+    "aliases": [
+      "sirop d'agave"
+    ]
+  },
+  {
+    "code": "31095",
+    "en": "Jelly, currant (red)",
+    "fr": "Gelée de groseille (extra ou classique)",
+    "ru": "Желе из красной смородины, экстра или классическое",
+    "aliases": [
+      "gelee de groseille (extra ou classique)"
+    ]
+  },
+  {
+    "code": "31129",
+    "en": "Fruit preparation, sweetened, 35% fruits minimum, with sugars and other ingredient(s)",
+    "fr": "Préparation aux fruits divers (35% de fruits min, sucres et autre(s) ingrédient(s))",
+    "ru": "Продукт из разных фруктов (не менее 35 % фруктов), с сахарами и другими ингредиентами",
+    "aliases": [
+      "preparation aux fruits divers (35% de fruits min, sucres et autre(s) ingredient(s))"
     ]
   },
   {
