@@ -3446,6 +3446,51 @@
     ]
   },
   {
+    "code": "8059",
+    "en": "Rillettes, crab, prepacked",
+    "fr": "Rillettes de crabe, préemballées",
+    "ru": "Рийет из краба, фасованный",
+    "aliases": [
+      "rillettes de crabe, preemballees"
+    ]
+  },
+  {
+    "code": "8080",
+    "en": "Rillette, fish, prepacked",
+    "fr": "Rillettes de poisson, préemballées",
+    "ru": "Рыбный рийет, фасованный",
+    "aliases": [
+      "rillettes de poisson, preemballees"
+    ]
+  },
+  {
+    "code": "8081",
+    "en": "Rillettes, salmon, prepacked",
+    "fr": "Rillettes de saumon, préemballées",
+    "ru": "Рийет из лосося, фасованный",
+    "aliases": [
+      "rillettes de saumon, preemballees"
+    ]
+  },
+  {
+    "code": "8082",
+    "en": "Rillettes, tuna, prepacked",
+    "fr": "Rillettes de thon, préemballées",
+    "ru": "Рийет из тунца, фасованный",
+    "aliases": [
+      "rillettes de thon, preemballees"
+    ]
+  },
+  {
+    "code": "8083",
+    "en": "Rillettes, mackerel, prepacked",
+    "fr": "Rillettes de maquereau, préemballées",
+    "ru": "Рийет из скумбрии, фасованный",
+    "aliases": [
+      "rillettes de maquereau, preemballees"
+    ]
+  },
+  {
     "code": "8109",
     "en": "Duck confit (conserved in rendered fat), meat (leg) without skin, canned, reheated",
     "fr": "Confit de canard, viande (cuisse), sans peau, appertisé, réchauffé",
@@ -3578,6 +3623,42 @@
     "ru": "Паштет или террин с грибами по-лесному",
     "aliases": [
       "pate ou terrine aux champignons (forestier)"
+    ]
+  },
+  {
+    "code": "8290",
+    "en": "Taramasalata, with smoked salmon, prepacked",
+    "fr": "Tarama, au saumon fumé, préemballé",
+    "ru": "Тарама с копчёным лососем, фасованная",
+    "aliases": [
+      "tarama, au saumon fume, preemballe"
+    ]
+  },
+  {
+    "code": "8291",
+    "en": "Fish terrine, prepacked",
+    "fr": "Terrine de poisson, préemballée",
+    "ru": "Рыбный террин, фасованный",
+    "aliases": [
+      "terrine de poisson, preemballee"
+    ]
+  },
+  {
+    "code": "8292",
+    "en": "Seafood terrine, with or without fish, prepacked",
+    "fr": "Terrine de fruits de mer (par ex. de Saint-Jacques), avec ou sans poisson, préemballée",
+    "ru": "Террин из морепродуктов (например, морского гребешка), с рыбой или без неё, фасованный",
+    "aliases": [
+      "terrine de fruits de mer (par ex. de saint-jacques), avec ou sans poisson, preemballee"
+    ]
+  },
+  {
+    "code": "8293",
+    "en": "Taramasalata, with cod eggs, prepacked",
+    "fr": "Tarama, aux oeufs de cabillaud, préemballé",
+    "ru": "Тарама с икрой трески, фасованная",
+    "aliases": [
+      "tarama, aux oeufs de cabillaud, preemballe"
     ]
   },
   {
@@ -18637,6 +18718,15 @@
     ]
   },
   {
+    "code": "25433",
+    "en": "Caribbean-style fish fritters, fish acras, prepacked",
+    "fr": "Accra de poisson, préemballé",
+    "ru": "Рыбные оладьи аккра, фасованные",
+    "aliases": [
+      "accra de poisson, preemballe"
+    ]
+  },
+  {
     "code": "25434",
     "en": "Sandwich, panini bread, cured ham, mozzarella cheese and tomato, toasted",
     "fr": "Sandwich panini, jambon cru mozzarella, tomates",
@@ -19097,6 +19187,15 @@
     "ru": "Сэндвич на багете с салями и сливочным маслом",
     "aliases": [
       "sandwich baguette, salami beurre"
+    ]
+  },
+  {
+    "code": "25537",
+    "en": "Salmon carpaccio, with marinade, home-made",
+    "fr": "Carpaccio de saumon avec marinade, fait maison",
+    "ru": "Карпаччо из лосося с маринадом, домашнее",
+    "aliases": [
+      "carpaccio de saumon avec marinade, fait maison"
     ]
   },
   {
@@ -20612,6 +20711,33 @@
     ]
   },
   {
+    "code": "25992",
+    "en": "Salmon, smoked, with spices",
+    "fr": "Saumon fumé, aux cinq baies",
+    "ru": "Копчёный лосось со смесью пяти перцев",
+    "aliases": [
+      "saumon fume, aux cinq baies"
+    ]
+  },
+  {
+    "code": "25993",
+    "en": "Salmon, smoked, marinated with dill and lemon",
+    "fr": "Saumon fumé, à l'aneth et au citron",
+    "ru": "Копчёный лосось с укропом и лимоном",
+    "aliases": [
+      "saumon fume, a l'aneth et au citron"
+    ]
+  },
+  {
+    "code": "25994",
+    "en": "Mackerel, grilled filet, canned in sauce, drained",
+    "fr": "Maquereau, filet grillé, appertisé, en sauce, égoutté",
+    "ru": "Скумбрия, филе на гриле, консервированное в соусе, без заливки",
+    "aliases": [
+      "maquereau, filet grille, appertise, en sauce, egoutte"
+    ]
+  },
+  {
     "code": "25996",
     "en": "Salmon, cooked (average)",
     "fr": "Saumon, cuit, sans précision (aliment moyen)",
@@ -20630,6 +20756,33 @@
       "cabillaud, cuit, sans precision (aliment moyen)",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "25998",
+    "en": "Atlantic herring, smoked",
+    "fr": "Hareng fumé, doux",
+    "ru": "Копчёная сельдь мягкого посола",
+    "aliases": [
+      "hareng fume, doux"
+    ]
+  },
+  {
+    "code": "25999",
+    "en": "Anchovy, fillets, rolled with capers, salted, in oil, semi-preserved, drained",
+    "fr": "Anchois, filets, roulés aux câpres, salés, à l'huile, semi-conserve, égouttés",
+    "ru": "Анчоусы, рулетики из солёного филе с каперсами в масле, пресервы без заливки",
+    "aliases": [
+      "anchois, filets, roules aux capres, sales, a l'huile, semi-conserve, egouttes"
+    ]
+  },
+  {
+    "code": "26000",
+    "en": "Anchovy, fillets, marinated in oil, semi-preserved, drained",
+    "fr": "Anchois, filets, marinés à l'huile, semi-conserve, égouttés",
+    "ru": "Анчоусы, филе в масляном маринаде, пресервы без заливки",
+    "aliases": [
+      "anchois, filets, marines a l'huile, semi-conserve, egouttes"
     ]
   },
   {
@@ -20662,6 +20815,24 @@
     ]
   },
   {
+    "code": "26004",
+    "en": "Lump roe, semi-preserved",
+    "fr": "Oeufs de lompe ou oeufs de lump, semi-conserve",
+    "ru": "Икра пинагора, пресервы",
+    "aliases": [
+      "oeufs de lompe ou oeufs de lump, semi-conserve"
+    ]
+  },
+  {
+    "code": "26005",
+    "en": "Caviar, semi-preserved",
+    "fr": "Caviar, semi-conserve",
+    "ru": "Осетровая икра, пресервы",
+    "aliases": [
+      "caviar, semi-conserve"
+    ]
+  },
+  {
     "code": "26006",
     "en": "Alaska pollock, raw",
     "fr": "Lieu ou colin d'Alaska, cru",
@@ -20691,6 +20862,15 @@
     ]
   },
   {
+    "code": "26010",
+    "en": "Atlantic herring, marinated, or rollmops, prepacked",
+    "fr": "Hareng mariné ou rollmops, préemballé",
+    "ru": "Маринованная сельдь или рольмопсы, фасованные",
+    "aliases": [
+      "hareng marine ou rollmops, preemballe"
+    ]
+  },
+  {
     "code": "26011",
     "en": "Atlantic herring, raw",
     "fr": "Hareng, cru",
@@ -20707,6 +20887,15 @@
     "ru": "Сельдь, жаренная во фритюре",
     "aliases": [
       "hareng, frit"
+    ]
+  },
+  {
+    "code": "26013",
+    "en": "Atlantic herring, smoked, canned in brine",
+    "fr": "Hareng fumé, au naturel",
+    "ru": "Копчёная сельдь без добавок",
+    "aliases": [
+      "hareng fume, au naturel"
     ]
   },
   {
@@ -20836,6 +21025,43 @@
     ]
   },
   {
+    "code": "26027",
+    "en": "Pilchard, in tomato sauce, canned, drained",
+    "fr": "Pilchard, sauce tomate, appertisé, égoutté",
+    "ru": "Сардина-пильчард в томатном соусе, консервированная, без заливки",
+    "aliases": [
+      "pilchard, sauce tomate, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "26028",
+    "en": "Fish nuggets, breaded croquette, prepacked",
+    "fr": "Nuggets ou croquette panée de poisson, préemballé",
+    "ru": "Рыбные наггетсы или крокеты в панировке, фасованные",
+    "aliases": [
+      "nuggets ou croquette panee de poisson, preemballe"
+    ]
+  },
+  {
+    "code": "26029",
+    "en": "Fish, breaded, frozen, raw",
+    "fr": "Poisson pané, surgelé, cru",
+    "ru": "Рыба в панировке, замороженная, сырая",
+    "aliases": [
+      "poisson pane, surgele, cru",
+      "сырой"
+    ]
+  },
+  {
+    "code": "26030",
+    "en": "Fish, breaded, fried, prepacked",
+    "fr": "Poisson pané, frit",
+    "ru": "Рыба в панировке, жареная во фритюре",
+    "aliases": [
+      "poisson pane, frit"
+    ]
+  },
+  {
     "code": "26031",
     "en": "Ray, roasted/baked",
     "fr": "Raie, rôtie/cuite au four",
@@ -20880,6 +21106,15 @@
     "ru": "Лосось, из аквакультуры, сырой",
     "aliases": [
       "saumon, elevage, cru"
+    ]
+  },
+  {
+    "code": "26037",
+    "en": "Salmon, smoked",
+    "fr": "Saumon fumé",
+    "ru": "Лосось копчёный",
+    "aliases": [
+      "saumon fume"
     ]
   },
   {
@@ -20948,6 +21183,15 @@
     ]
   },
   {
+    "code": "26046",
+    "en": "Surimi, on sticks, in slices or grated, crab flavour",
+    "fr": "Surimi, bâtonnets, tranche ou râpé saveur crabe",
+    "ru": "Сурими со вкусом краба, палочки, ломтики или стружка",
+    "aliases": [
+      "surimi, batonnets, tranche ou rape saveur crabe"
+    ]
+  },
+  {
     "code": "26047",
     "en": "Saithe, frozen, raw",
     "fr": "Lieu noir, surgelé, cru",
@@ -21003,6 +21247,15 @@
     "aliases": [
       "carrelet ou plie ou plie commune, cru",
       "сырой"
+    ]
+  },
+  {
+    "code": "26056",
+    "en": "Cod roe, smoked, semi-preserved",
+    "fr": "Oeufs de cabillaud, fumés, semi-conserve",
+    "ru": "Икра трески копчёная, пресервы",
+    "aliases": [
+      "oeufs de cabillaud, fumes, semi-conserve"
     ]
   },
   {
@@ -21233,6 +21486,15 @@
     ]
   },
   {
+    "code": "26086",
+    "en": "Mackerel, fillet, in tomato sauce, canned, drained",
+    "fr": "Maquereau, filet sauce tomate, appertisé, égoutté",
+    "ru": "Скумбрия, филе в томатном соусе, консервированное, без заливки",
+    "aliases": [
+      "maquereau, filet sauce tomate, appertise, egoutte"
+    ]
+  },
+  {
     "code": "26087",
     "en": "Mackerel, smoked",
     "fr": "Maquereau, fumé",
@@ -21249,6 +21511,15 @@
     "aliases": [
       "dorade royale ou daurade ou vraie daurade, elevage, crue",
       "сырой"
+    ]
+  },
+  {
+    "code": "26090",
+    "en": "Haddock, smoked",
+    "fr": "Haddock (fumé) ou églefin fumé",
+    "ru": "Пикша копчёная",
+    "aliases": [
+      "haddock (fume) ou eglefin fume"
     ]
   },
   {
@@ -21296,6 +21567,24 @@
     "ru": "Мерланг, сырой",
     "aliases": [
       "merlan, cru"
+    ]
+  },
+  {
+    "code": "26096",
+    "en": "Mackerel, fillet, in mustard sauce, canned, drained",
+    "fr": "Maquereau, filet sauce moutarde, appertisé, égoutté",
+    "ru": "Скумбрия, филе в горчичном соусе, консервированное, без заливки",
+    "aliases": [
+      "maquereau, filet sauce moutarde, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "26097",
+    "en": "Mackerel, fillet in white wine, canned, drained",
+    "fr": "Maquereau, filet au vin blanc, appertisé, égoutté",
+    "ru": "Скумбрия, филе в белом вине, консервированное, без заливки",
+    "aliases": [
+      "maquereau, filet au vin blanc, appertise, egoutte"
     ]
   },
   {
@@ -21459,6 +21748,15 @@
     ]
   },
   {
+    "code": "26123",
+    "en": "Mackerel, fillet (grilled or not grilled), canned in brine, drained",
+    "fr": "Maquereau, filet (grillé ou non), au naturel, appertisé, égoutté",
+    "ru": "Скумбрия, филе натуральное, обжаренное на гриле или без обжарки, консервированное, без заливки",
+    "aliases": [
+      "maquereau, filet (grille ou non), au naturel, appertise, egoutte"
+    ]
+  },
+  {
     "code": "26124",
     "en": "Whiting, breaded",
     "fr": "Merlan, pané",
@@ -21584,6 +21882,15 @@
     ]
   },
   {
+    "code": "26142",
+    "en": "Cod liver, canned, drained",
+    "fr": "Foie de morue, appertisé, égoutté",
+    "ru": "Печень трески консервированная, без заливки",
+    "aliases": [
+      "foie de morue, appertise, egoutte"
+    ]
+  },
+  {
     "code": "26146",
     "en": "Snapper, raw",
     "fr": "Vivaneau, cru",
@@ -21611,6 +21918,15 @@
       "rascasse ou rascasse de profondeur, cuite a la vapeur",
       "приготовленный",
       "варёный"
+    ]
+  },
+  {
+    "code": "26151",
+    "en": "Trout roe, canned",
+    "fr": "Oeufs de truite, semi-conserve",
+    "ru": "Икра форели, пресервы",
+    "aliases": [
+      "oeufs de truite, semi-conserve"
     ]
   },
   {
@@ -21753,6 +22069,15 @@
     ]
   },
   {
+    "code": "26177",
+    "en": "Anchovy, fillets, salted, in oil, semi-preserved, drained",
+    "fr": "Anchois, filets, salés, à l'huile, semi-conserve, égouttés",
+    "ru": "Анчоусы, филе солёное в масле, пресервы без заливки",
+    "aliases": [
+      "anchois, filets, sales, a l'huile, semi-conserve, egouttes"
+    ]
+  },
+  {
     "code": "26178",
     "en": "Grouper, raw",
     "fr": "Mérou, cru",
@@ -21768,6 +22093,15 @@
     "ru": "Тунец длиннопёрый, в оливковом масле, консервированный, без заливки",
     "aliases": [
       "thon germon ou thon blanc, a l'huile d'olive, appertise, egoutte"
+    ]
+  },
+  {
+    "code": "26180",
+    "en": "Tuna, whole slice, in sunflower oil, canned, drained",
+    "fr": "Thon à l'huile de tournesol, entier, appertisé, égoutté",
+    "ru": "Тунец в подсолнечном масле, цельный кусок, консервированный, без заливки",
+    "aliases": [
+      "thon a l'huile de tournesol, entier, appertise, egoutte"
     ]
   },
   {
@@ -21946,6 +22280,24 @@
     ]
   },
   {
+    "code": "26231",
+    "en": "European pilchard or sardine, fillets without fishbone, in olive oil, canned, drained",
+    "fr": "Sardine, filets sans arêtes à l'huile d'olive, appertisés, égouttés",
+    "ru": "Сардина, филе без костей в оливковом масле, консервированное, без заливки",
+    "aliases": [
+      "sardine, filets sans aretes a l'huile d'olive, appertises, egouttes"
+    ]
+  },
+  {
+    "code": "26232",
+    "en": "Atlantic herring, smoked, in oil",
+    "fr": "Hareng fumé, à l'huile",
+    "ru": "Копчёная сельдь в масле",
+    "aliases": [
+      "hareng fume, a l'huile"
+    ]
+  },
+  {
     "code": "26233",
     "en": "Shallow-water Cape hake, frozen, raw",
     "fr": "Merlu blanc du Cap, surgelé, cru",
@@ -22006,6 +22358,15 @@
     ]
   },
   {
+    "code": "26239",
+    "en": "Surimi, filled with fresh cheese",
+    "fr": "Surimi, fourré au fromage frais",
+    "ru": "Сурими с начинкой из свежего сыра",
+    "aliases": [
+      "surimi, fourre au fromage frais"
+    ]
+  },
+  {
     "code": "26240",
     "en": "Big-scale sand smelt (whole small fish), to fry, raw",
     "fr": "Joëls (petits poissons entiers) pour friture, crus",
@@ -22026,6 +22387,24 @@
     ]
   },
   {
+    "code": "26242",
+    "en": "Tuna, flaked, in tomato sauce, canned, drained",
+    "fr": "Thon à la tomate, miettes, appertisées, égouttées",
+    "ru": "Тунец измельчённый с томатами, консервированный, без заливки",
+    "aliases": [
+      "thon a la tomate, miettes, appertisees, egouttees"
+    ]
+  },
+  {
+    "code": "26243",
+    "en": "Tuna, in Catalan-style or tomato sauce, canned",
+    "fr": "Thon, à la catalane ou à l'escabèche (sauce tomate), appertisé",
+    "ru": "Тунец по-каталонски или в маринаде эскабече (томатный соус), консервированный",
+    "aliases": [
+      "thon, a la catalane ou a l'escabeche (sauce tomate), appertise"
+    ]
+  },
+  {
     "code": "26244",
     "en": "Surmullet or red mullet, fillet with skin, frozen, raw (from Thailand or Senegal)",
     "fr": "Rouget-barbet, filet avec peau, surgelé, cru (Thaïlande,Vietnam, Sénégal…)",
@@ -22033,6 +22412,15 @@
     "aliases": [
       "rouget-barbet, filet avec peau, surgele, cru (thailande,vietnam, senegal…)",
       "сырой"
+    ]
+  },
+  {
+    "code": "26245",
+    "en": "Tuna, flaked, in sunflower oil, canned, drained",
+    "fr": "Thon à l'huile de tournesol, miettes, appertisées, égouttées",
+    "ru": "Тунец измельчённый в подсолнечном масле, консервированный, без заливки",
+    "aliases": [
+      "thon a l'huile de tournesol, miettes, appertisees, egouttees"
     ]
   },
   {
@@ -22237,6 +22625,15 @@
     ]
   },
   {
+    "code": "26275",
+    "en": "Salmon roe, semi-preserved",
+    "fr": "Oeufs de saumon du Pacifique, semi-conserve",
+    "ru": "Икра тихоокеанского лосося, пресервы",
+    "aliases": [
+      "oeufs de saumon du pacifique, semi-conserve"
+    ]
+  },
+  {
     "code": "26276",
     "en": "Pasta salad, with surimi, with sauce, prepacked",
     "fr": "Salade de pâtes au surimi, avec sauce, préemballée",
@@ -22297,6 +22694,78 @@
     "ru": "Салат из макарон с курицей, сырыми овощами и соусом, фасованный",
     "aliases": [
       "salade de pates au poulet et crudites, avec sauce, preemballee"
+    ]
+  },
+  {
+    "code": "26692",
+    "en": "Anchovy, fillets, marinated in oriental style (oil,chili pepper…), semi-preserved, drained",
+    "fr": "Anchois, filets, marinés à l'orientale (huile, piments…), semi-conserve, égouttés",
+    "ru": "Анчоусы, филе в маринаде по-восточному (масло, острый перец и др.), пресервы без заливки",
+    "aliases": [
+      "anchois, filets, marines a l'orientale (huile, piments…), semi-conserve, egouttes"
+    ]
+  },
+  {
+    "code": "26693",
+    "en": "Anchovy, fillets, salted, in sunflower oil, semi-preserved, drained",
+    "fr": "Anchois, filets, salés, à l'huile de tournesol, semi-conserve, égouttés",
+    "ru": "Анчоусы, филе солёное в подсолнечном масле, пресервы без заливки",
+    "aliases": [
+      "anchois, filets, sales, a l'huile de tournesol, semi-conserve, egouttes"
+    ]
+  },
+  {
+    "code": "26694",
+    "en": "Anchovy, fillets, salted, in olive oil, semi-preserved, drained",
+    "fr": "Anchois, filets, salés, à l'huile d'olive, semi-conserve, égouttés",
+    "ru": "Анчоусы, филе солёное в оливковом масле, пресервы без заливки",
+    "aliases": [
+      "anchois, filets, sales, a l'huile d'olive, semi-conserve, egouttes"
+    ]
+  },
+  {
+    "code": "26695",
+    "en": "Salmon, wild, smoked",
+    "fr": "Saumon, sauvage, fumé",
+    "ru": "Лосось дикий, копчёный",
+    "aliases": [
+      "saumon, sauvage, fume"
+    ]
+  },
+  {
+    "code": "26696",
+    "en": "Salmon, smoked, farmed",
+    "fr": "Saumon, élevage, fumé",
+    "ru": "Лосось аквакультурный, копчёный",
+    "aliases": [
+      "saumon, elevage, fume"
+    ]
+  },
+  {
+    "code": "26697",
+    "en": "European pilchard or sardine, in sunflower oil, canned, drained",
+    "fr": "Sardine, à l'huile de tournesol, appertisée, égouttée",
+    "ru": "Сардина в подсолнечном масле, консервированная, без заливки",
+    "aliases": [
+      "sardine, a l'huile de tournesol, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "26698",
+    "en": "European pilchard or sardine, in peanut oil, canned, drained",
+    "fr": "Sardine, à l'huile d'arachide, appertisée, égouttée",
+    "ru": "Сардина в арахисовом масле, консервированная, без заливки",
+    "aliases": [
+      "sardine, a l'huile d'arachide, appertisee, egouttee"
+    ]
+  },
+  {
+    "code": "26700",
+    "en": "Anchovy, marinated, semi-preserved, drained (average)",
+    "fr": "Anchois, filets, marinés, semi-conserve, égouttés (aliment moyen)",
+    "ru": "Анчоусы, филе маринованное, пресервы без заливки (усреднённый продукт)",
+    "aliases": [
+      "anchois, filets, marines, semi-conserve, egouttes (aliment moyen)"
     ]
   },
   {
