@@ -95,7 +95,7 @@ document.addEventListener('submit',e=>{
  // Аудит единообразия 18.11.2026: создал тренировку из расписания — сразу открывается форма расписания с ней.
  if(form.dataset.fromSchedule==='1'){if(typeof discardTemplatePicker==='function')discardTemplatePicker();persist();closeSheet();render();toast('Тренировка сохранена');openScheduleSheet(id);return;}
  persist();closeSheet();goto('diary');openPanel({type:'template',id});toast('Тренировка сохранена');
- }catch(error){const target=form.querySelector('#plan-error,.form-error');if(target)target.textContent=error.message;}
+ }catch(error){const target=form.querySelector('#plan-error,.form-error');if(target){target.textContent=error.message;target.scrollIntoView?.({block:'center',behavior:'smooth'});}}
 },true);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;
  if(a==='plan-workout')openSheet('Добавить в расписание',`<div class="section-list">${templates().filter(t=>!t.recommended).map(t=>`<button class="card section-row" data-action="plan-template" data-id="${esc(t.id)}"><span class="symbol">${icon(workoutIconName(t))}</span><span><b>${esc(t.title)}</b></span></button>`).join('')}<button class="button dashed" data-action="plan-template">Создать тренировку</button></div>`);

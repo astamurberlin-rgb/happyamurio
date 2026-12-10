@@ -2539,6 +2539,10 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .sheet-top.schedule-sheet-top{display:flex;align-items:center;gap:var(--happy-space-12)}
 .sheet-top.schedule-sheet-top>h2{flex:1;min-width:0}
 .sheet>.sheet-top.schedule-sheet-top+#schedule-form>.sheet-info:first-child{margin-top:-13px}
+/* Лист «Расписание» сразу во всю высоту: переключение на «По дням недели» его не подбрасывает. Астамур 10.12.2026 */
+.sheet:has(>#schedule-form){min-height:calc(100dvh - 40px - env(safe-area-inset-top))}
+/* Ошибка расписания заметна: розовым и жирным, лист сам прокручивается к ней. Астамур 10.12.2026 */
+#schedule-form #plan-error:not(:empty){color:var(--happy-danger-soft);font-weight:600}
 /* Sport 44.5 · «Настроить тему»: раскрытие карточки и две ленты (геометрия и стеклянные состояния — макет Михалыча, версия 6). */
 .hs-group .appearance-trigger{width:100%}
 .happy-settings [data-happy-appearance-slot]:empty {
@@ -5142,7 +5146,7 @@ document.addEventListener('submit',e=>{
  // Аудит единообразия 18.11.2026: создал тренировку из расписания — сразу открывается форма расписания с ней.
  if(form.dataset.fromSchedule==='1'){if(typeof discardTemplatePicker==='function')discardTemplatePicker();persist();closeSheet();render();toast('Тренировка сохранена');openScheduleSheet(id);return;}
  persist();closeSheet();goto('diary');openPanel({type:'template',id});toast('Тренировка сохранена');
- }catch(error){const target=form.querySelector('#plan-error,.form-error');if(target)target.textContent=error.message;}
+ }catch(error){const target=form.querySelector('#plan-error,.form-error');if(target){target.textContent=error.message;target.scrollIntoView?.({block:'center',behavior:'smooth'});}}
 },true);
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-action]');if(!b)return;const a=b.dataset.action,id=b.dataset.id;
  if(a==='plan-workout')openSheet('Добавить в расписание',`<div class="section-list">${templates().filter(t=>!t.recommended).map(t=>`<button class="card section-row" data-action="plan-template" data-id="${esc(t.id)}"><span class="symbol">${icon(workoutIconName(t))}</span><span><b>${esc(t.title)}</b></span></button>`).join('')}<button class="button dashed" data-action="plan-template">Создать тренировку</button></div>`);
@@ -10257,7 +10261,8 @@ openOccurrence=function(id){
   :`<button class="button primary" type="button" data-action="schedule-start" data-id="${esc(id)}">Начать тренировку</button>`;
  const pair=!live&&!o.workoutId&&!cancelled?`<div class="occurrence-actions"><button class="button" type="button" data-action="occurrence-move" data-id="${esc(id)}">Перенести</button><button class="button" type="button" data-action="occurrence-cancel" data-id="${esc(id)}">Отменить занятие</button></div>`
   +`<div class="occurrence-move" hidden><label class="field">Новые дата и время<input type="datetime-local" name="start" required value="${esc(o.start)}"></label><button class="button primary" type="submit">Перенести</button></div>`:'';
- const series=weekly?`<button class="text-btn occurrence-series" type="button" data-action="plan-template" data-id="${esc(s.templateId)}">Изменить всю серию</button>`:'';
+ // Разовое занятие тоже ведёт в своё расписание: «Изменить расписание» (Астамур 10.12.2026, тупика без кнопки нет).
+ const series=s&&!cancelled?`<button class="text-btn occurrence-series" type="button" data-action="plan-template" data-id="${esc(s.templateId)}">${weekly?'Изменить всю серию':'Изменить расписание'}</button>`:'';
  openSheet(o.title,`<form id="occurrence-form" class="occurrence-sheet" data-id="${esc(id)}"><p class="sheet-info">${esc(info)}</p><div class="occurrence-main">${main}</div>${pair}${series}`
   +`<label class="field occurrence-note">Заметка<textarea name="note" data-occurrence-note="${esc(id)}" maxlength="2000" rows="2" placeholder="Например: взять резинку">${esc(o.note||'')}</textarea></label><div class="form-error" role="alert"></div></form>`);
 };
@@ -10742,7 +10747,11 @@ function scheduleSheetIcon(id){
   if(!top||!t||top.querySelector('.wf-detail-icon')||typeof wfDetailIcon!=='function')return;
   top.classList.add('schedule-sheet-top');top.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(t)}</span>`);
 }
-openScheduleSheet=function(id){const r=openScheduleNested(id);scheduleSheetIcon(id);return r;};
+// «До даты» не раньше начала: календарь телефона сам не даёт выбрать день раньше (Астамур 10.12.2026).
+// Проверку формы делает сам лист (своим текстом на языке приложения), а не браузер.
+function scheduleEndMin(){const f=$('#modal-root #schedule-form'),w=f?.querySelector('[name=scheduleWhen]'),e=f?.querySelector('[name=scheduleEnd]');if(f)f.noValidate=true;if(w&&e)e.min=String(w.value||'').slice(0,10);}
+document.addEventListener('change',e=>{if(e.target?.matches?.('#schedule-form [name=scheduleWhen]'))scheduleEndMin();},true);
+openScheduleSheet=function(id){const r=openScheduleNested(id);scheduleSheetIcon(id);scheduleEndMin();return r;};
 function openScheduleNested(id){
   const from=$('#modal-root .sheet');
   // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки»; закрыл или
@@ -12245,6 +12254,7 @@ window.addEventListener('click',ev=>{
  if(!b){if(!ev.target.closest?.('.wf-bar-menu'))wfBarMenuClose();return;}
  ev.preventDefault();ev.stopImmediatePropagation();
  if(b.dataset.wfBar){const what=b.dataset.wfBar,id=b.dataset.id;wfBarMenuClose();
+  if(what==='plan'){openScheduleSheet(id);return;}
   if(what==='edit')document.querySelector(`#panel-root .wf-card-edit-src[data-id="${CSS.escape(id)}"]`)?.click();
   else if(what==='fold'){wfFold.has(id)?wfFold.delete(id):wfFold.add(id);wfPlanOpen=null;wfPlanRender();}
   else if(what==='select'){wfSel={id,picked:new Set()};wfPlanOpen=null;wfPlanRender();}
@@ -12282,7 +12292,8 @@ function wfModesOff(){
 }
 function wfBarCardItems(id){
  const e=esc(id),edit=wfTplEditing(id),sel=wfSelecting(id),n=sel?wfSel.picked.size:0,item=(what,text,cls='')=>`<button type="button" role="menuitem"${cls?` class="${cls}"`:''} data-wf-bar="${what}" data-id="${e}">${text}</button>`;
- return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
+ // «Добавить в расписание» — лист расписания этой тренировки (Астамур 10.12.2026); есть расписание — «Изменить расписание».
+ return (edit||sel?'':item('edit','Редактировать')+item('plan',typeof templateSchedule==='function'&&templateSchedule(id)?'Изменить расписание':'Добавить в расписание'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
 }
 function wfSelDelete(){
  const s=wfSel;if(!s?.picked.size)return;const before=clone(wfPlanTemplate(s.id));if(!before)return;

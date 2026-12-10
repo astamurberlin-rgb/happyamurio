@@ -1220,6 +1220,7 @@ window.addEventListener('click',ev=>{
  if(!b){if(!ev.target.closest?.('.wf-bar-menu'))wfBarMenuClose();return;}
  ev.preventDefault();ev.stopImmediatePropagation();
  if(b.dataset.wfBar){const what=b.dataset.wfBar,id=b.dataset.id;wfBarMenuClose();
+  if(what==='plan'){openScheduleSheet(id);return;}
   if(what==='edit')document.querySelector(`#panel-root .wf-card-edit-src[data-id="${CSS.escape(id)}"]`)?.click();
   else if(what==='fold'){wfFold.has(id)?wfFold.delete(id):wfFold.add(id);wfPlanOpen=null;wfPlanRender();}
   else if(what==='select'){wfSel={id,picked:new Set()};wfPlanOpen=null;wfPlanRender();}
@@ -1257,7 +1258,8 @@ function wfModesOff(){
 }
 function wfBarCardItems(id){
  const e=esc(id),edit=wfTplEditing(id),sel=wfSelecting(id),n=sel?wfSel.picked.size:0,item=(what,text,cls='')=>`<button type="button" role="menuitem"${cls?` class="${cls}"`:''} data-wf-bar="${what}" data-id="${e}">${text}</button>`;
- return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
+ // «Добавить в расписание» — лист расписания этой тренировки (Астамур 10.12.2026); есть расписание — «Изменить расписание».
+ return (edit||sel?'':item('edit','Редактировать')+item('plan',typeof templateSchedule==='function'&&templateSchedule(id)?'Изменить расписание':'Добавить в расписание'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
 }
 function wfSelDelete(){
  const s=wfSel;if(!s?.picked.size)return;const before=clone(wfPlanTemplate(s.id));if(!before)return;

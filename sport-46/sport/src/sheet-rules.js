@@ -102,7 +102,11 @@ function scheduleSheetIcon(id){
   if(!top||!t||top.querySelector('.wf-detail-icon')||typeof wfDetailIcon!=='function')return;
   top.classList.add('schedule-sheet-top');top.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(t)}</span>`);
 }
-openScheduleSheet=function(id){const r=openScheduleNested(id);scheduleSheetIcon(id);return r;};
+// «До даты» не раньше начала: календарь телефона сам не даёт выбрать день раньше (Астамур 10.12.2026).
+// Проверку формы делает сам лист (своим текстом на языке приложения), а не браузер.
+function scheduleEndMin(){const f=$('#modal-root #schedule-form'),w=f?.querySelector('[name=scheduleWhen]'),e=f?.querySelector('[name=scheduleEnd]');if(f)f.noValidate=true;if(w&&e)e.min=String(w.value||'').slice(0,10);}
+document.addEventListener('change',e=>{if(e.target?.matches?.('#schedule-form [name=scheduleWhen]'))scheduleEndMin();},true);
+openScheduleSheet=function(id){const r=openScheduleNested(id);scheduleSheetIcon(id);scheduleEndMin();return r;};
 function openScheduleNested(id){
   const from=$('#modal-root .sheet');
   // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки»; закрыл или

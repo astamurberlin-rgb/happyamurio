@@ -476,3 +476,7 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .sheet-top.schedule-sheet-top{display:flex;align-items:center;gap:var(--happy-space-12)}
 .sheet-top.schedule-sheet-top>h2{flex:1;min-width:0}
 .sheet>.sheet-top.schedule-sheet-top+#schedule-form>.sheet-info:first-child{margin-top:-13px}
+/* Лист «Расписание» сразу во всю высоту: переключение на «По дням недели» его не подбрасывает. Астамур 10.12.2026 */
+.sheet:has(>#schedule-form){min-height:calc(100dvh - 40px - env(safe-area-inset-top))}
+/* Ошибка расписания заметна: розовым и жирным, лист сам прокручивается к ней. Астамур 10.12.2026 */
+#schedule-form #plan-error:not(:empty){color:var(--happy-danger-soft);font-weight:600}
