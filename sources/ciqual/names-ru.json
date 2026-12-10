@@ -14163,6 +14163,15 @@
     ]
   },
   {
+    "code": "19688",
+    "en": "Rum baba, refrigerated",
+    "fr": "Baba au rhum, rayon frais",
+    "ru": "Ромовая баба, из холодильной витрины",
+    "aliases": [
+      "baba au rhum, rayon frais"
+    ]
+  },
+  {
     "code": "19691",
     "en": "Quark or dairy specialty, with fruits, 0% fat, with sweetener(s), with sugar(s), fortified with vitamin D",
     "fr": "Fromage blanc ou spécialité laitière, aux fruits, 0% MG, avec édulcorants, sucré, enrichi en vitamine D",
@@ -18886,12 +18895,255 @@
     ]
   },
   {
+    "code": "23000",
+    "en": "Cake (average)",
+    "fr": "Gâteau (aliment moyen)",
+    "ru": "Торт или пирожное (усреднённый продукт)",
+    "aliases": [
+      "gateau (aliment moyen)"
+    ]
+  },
+  {
+    "code": "23001",
+    "en": "Cheesecake, prepacked",
+    "fr": "Cheesecake, préemballé",
+    "ru": "Чизкейк, фасованный",
+    "aliases": [
+      "cheesecake, preemballe"
+    ]
+  },
+  {
+    "code": "23005",
+    "en": "Chou pastry with praline flavoured custard",
+    "fr": "Gâteau Paris-Brest (pâte à choux crème mousseline praliné)",
+    "ru": "Пари-Брест из заварного теста с кремом муслин и пралине",
+    "aliases": [
+      "gateau paris-brest (pate a choux creme mousseline praline)"
+    ]
+  },
+  {
+    "code": "23006",
+    "en": "Sponge cake with chocolate with or without cherry \"black forest cake\"",
+    "fr": "Forêt noire, pâtisserie type génoise au chocolat et crème multi-couches, avec ou sans cerises",
+    "ru": "Торт «Чёрный лес», многослойный шоколадный бисквит со сливками, с вишней или без неё",
+    "aliases": [
+      "foret noire, patisserie type genoise au chocolat et creme multi-couches, avec ou sans cerises"
+    ]
+  },
+  {
+    "code": "23007",
+    "en": "Sponge cake with fruit mousse",
+    "fr": "Gâteau mousse de fruits sur génoise, type miroir, bavarois",
+    "ru": "Торт из фруктового мусса на бисквите типа зеркального торта или баваруа",
+    "aliases": [
+      "gateau mousse de fruits sur genoise, type miroir, bavarois"
+    ]
+  },
+  {
+    "code": "23008",
+    "en": "Dessert, Opera cake type",
+    "fr": "Entremets type Opéra",
+    "ru": "Многослойный десерт типа торта «Опера»",
+    "aliases": [
+      "entremets type opera"
+    ]
+  },
+  {
+    "code": "23009",
+    "en": "Sponge sandwich cake filled and topped with strawberries or raspberries",
+    "fr": "Fraisier ou framboisier",
+    "ru": "Клубничный торт фрезье или малиновый торт фрамбуазье",
+    "aliases": [
+      "fraisier ou framboisier"
+    ]
+  },
+  {
+    "code": "23021",
+    "en": "Rum baba, from bakery",
+    "fr": "Baba au rhum, artisanal",
+    "ru": "Ромовая баба, ремесленного изготовления",
+    "aliases": [
+      "baba au rhum, artisanal"
+    ]
+  },
+  {
+    "code": "23022",
+    "en": "Canelé cake",
+    "fr": "Canelé",
+    "ru": "Канеле (бордоское пирожное)",
+    "aliases": [
+      "canele"
+    ]
+  },
+  {
+    "code": "23023",
+    "en": "Kouign amann, Buttered and caramelized milkbread cake, prepacked",
+    "fr": "Kouign amann, préemballé",
+    "ru": "Бретонский слоёный пирог куинь-аман, фасованный",
+    "aliases": [
+      "kouign amann, preemballe"
+    ]
+  },
+  {
+    "code": "23024",
+    "en": "Macaroon filled with jam or cream",
+    "fr": "Macaron moelleux fourré à la confiture ou à la crème",
+    "ru": "Мягкое миндальное пирожное макарон с джемом или кремом",
+    "aliases": [
+      "macaron moelleux fourre a la confiture ou a la creme"
+    ]
+  },
+  {
     "code": "23027",
     "en": "Macaroon, biscuit, dry",
     "fr": "Macaron sec",
     "ru": "Сухое миндальное печенье макарон",
     "aliases": [
       "macaron sec"
+    ]
+  },
+  {
+    "code": "23030",
+    "en": "Christmas log cake",
+    "fr": "Bûche de Noël pâtissière",
+    "ru": "Рождественский торт-полено",
+    "aliases": [
+      "buche de noel patissiere"
+    ]
+  },
+  {
+    "code": "23031",
+    "en": "Brownie (chocolate cake), with nuts, prepacked",
+    "fr": "Brownie au chocolat et aux fruits à coques, préemballé",
+    "ru": "Шоколадный брауни с орехами, фасованный",
+    "aliases": [
+      "brownie au chocolat et aux fruits a coques, preemballe"
+    ]
+  },
+  {
+    "code": "23032",
+    "en": "Brownie (chocolate cake), prepacked",
+    "fr": "Brownie au chocolat, préemballé",
+    "ru": "Шоколадный брауни, фасованный",
+    "aliases": [
+      "brownie au chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "23033",
+    "en": "Rock-shaped coconut cake, prepacked",
+    "fr": "Rocher coco ou congolais (petit gâteau à la noix de coco), préemballé",
+    "ru": "Кокосовое пирожное роше или конголе, фасованное",
+    "aliases": [
+      "rocher coco ou congolais (petit gateau a la noix de coco), preemballe"
+    ]
+  },
+  {
+    "code": "23050",
+    "en": "Savoy-style sponge cake",
+    "fr": "Biscuit de Savoie",
+    "ru": "Савойский бисквит",
+    "aliases": [
+      "biscuit de savoie"
+    ]
+  },
+  {
+    "code": "23080",
+    "en": "Butter pound cake, traditional",
+    "fr": "Quatre-quarts (beurre, oeufs, sucre, farine), artisanal",
+    "ru": "Кекс «Четыре четверти» (сливочное масло, яйца, сахар, мука), ремесленного изготовления",
+    "aliases": [
+      "quatre-quarts (beurre, oeufs, sucre, farine), artisanal"
+    ]
+  },
+  {
+    "code": "23081",
+    "en": "Butter pound cake, prepacked",
+    "fr": "Quatre-quarts (beurre, oeufs, sucre, farine), préemballé",
+    "ru": "Кекс «Четыре четверти» (сливочное масло, яйца, сахар, мука), фасованный",
+    "aliases": [
+      "quatre-quarts (beurre, oeufs, sucre, farine), preemballe"
+    ]
+  },
+  {
+    "code": "23082",
+    "en": "Pound cake, prepacked",
+    "fr": "Barre pâtissière, préemballée",
+    "ru": "Продолговатый кондитерский кекс, фасованный",
+    "aliases": [
+      "barre patissiere, preemballee"
+    ]
+  },
+  {
+    "code": "23103",
+    "en": "Soft cake, with lemon, prepacked",
+    "fr": "Gâteau moelleux au citron, préemballé",
+    "ru": "Мягкий лимонный кекс, фасованный",
+    "aliases": [
+      "gateau moelleux au citron, preemballe"
+    ]
+  },
+  {
+    "code": "23120",
+    "en": "Breton pudding cake with prunes filling, prepacked",
+    "fr": "Gâteau breton fourré à la crème de pruneaux, préemballé",
+    "ru": "Бретонский пирог с кремом из чернослива, фасованный",
+    "aliases": [
+      "gateau breton fourre a la creme de pruneaux, preemballe"
+    ]
+  },
+  {
+    "code": "23121",
+    "en": "Breton pudding cake with prunes",
+    "fr": "Far breton aux pruneaux",
+    "ru": "Бретонский фар с черносливом",
+    "aliases": [
+      "far breton aux pruneaux"
+    ]
+  },
+  {
+    "code": "23122",
+    "en": "Kouign amann, Buttered and caramelized milkbread cake, from bakery",
+    "fr": "Kouign Amann, artisanal",
+    "ru": "Бретонский слоёный пирог куинь-аман, ремесленного изготовления",
+    "aliases": [
+      "kouign amann, artisanal"
+    ]
+  },
+  {
+    "code": "23200",
+    "en": "Gingerbread, prepacked",
+    "fr": "Pain d'épices, préemballé",
+    "ru": "Пряный медовый хлеб, фасованный",
+    "aliases": [
+      "pain d'epices, preemballe"
+    ]
+  },
+  {
+    "code": "23220",
+    "en": "Gingerbread with filling, prepacked",
+    "fr": "Pain d'épices fourré aux fruits ou nonnette, préemballé",
+    "ru": "Пряный хлеб с фруктовой начинкой или пряник нонет, фасованный",
+    "aliases": [
+      "pain d'epices fourre aux fruits ou nonnette, preemballe"
+    ]
+  },
+  {
+    "code": "23300",
+    "en": "Baklava (oriental pastry with almonds and syrup)",
+    "fr": "Baklava ou baklawa (pâtisserie orientale aux amandes et sirop)",
+    "ru": "Пахлава (восточная выпечка с миндалём и сиропом)",
+    "aliases": [
+      "baklava ou baklawa (patisserie orientale aux amandes et sirop)"
+    ]
+  },
+  {
+    "code": "23301",
+    "en": "Gazelle horn (oriental pastry with almonds, crescent shaped and covered with icing sugar)",
+    "fr": "Corne de gazelle (pâtisserie orientale aux amandes en forme de croissant recouverte de sucre glace)",
+    "ru": "Рожки газели (восточная миндальная выпечка в форме полумесяца в сахарной пудре)",
+    "aliases": [
+      "corne de gazelle (patisserie orientale aux amandes en forme de croissant recouverte de sucre glace)"
     ]
   },
   {
@@ -19069,6 +19321,33 @@
     ]
   },
   {
+    "code": "23455",
+    "en": "Chou pastry filled cream (whipped or custard)",
+    "fr": "Chou à la crème, sans précision (chantilly ou pâtissière)",
+    "ru": "Заварное пирожное шу с кремом без уточнения вида (взбитые сливки или заварной крем)",
+    "aliases": [
+      "chou a la creme, sans precision (chantilly ou patissiere)"
+    ]
+  },
+  {
+    "code": "23456",
+    "en": "Chou pastry filled with whipped cream",
+    "fr": "Chou à la crème chantilly, Saint-honoré",
+    "ru": "Заварное пирожное шу со взбитыми сливками шантильи, сент-оноре",
+    "aliases": [
+      "chou a la creme chantilly, saint-honore"
+    ]
+  },
+  {
+    "code": "23457",
+    "en": "Chou pastry filled with custard cream",
+    "fr": "Chou à la crème pâtissière",
+    "ru": "Заварное пирожное шу с заварным кремом",
+    "aliases": [
+      "chou a la creme patissiere"
+    ]
+  },
+  {
     "code": "23467",
     "en": "Chou pastry, sugar coated",
     "fr": "Chouquette",
@@ -19096,12 +19375,138 @@
     ]
   },
   {
+    "code": "23477",
+    "en": "Eclair",
+    "fr": "Éclair",
+    "ru": "Эклер",
+    "aliases": [
+      "eclair"
+    ]
+  },
+  {
+    "code": "23479",
+    "en": "Fruit pie with custard cream",
+    "fr": "Tarte aux fruits et crème pâtissière",
+    "ru": "Тарт с фруктами и заварным кремом",
+    "aliases": [
+      "tarte aux fruits et creme patissiere"
+    ]
+  },
+  {
     "code": "23480",
     "en": "Apple turnover",
     "fr": "Chausson aux pommes",
     "ru": "Слоёный пирожок с яблоками",
     "aliases": [
       "chausson aux pommes"
+    ]
+  },
+  {
+    "code": "23481",
+    "en": "Apple pie with custard (flour, eggs, cream, sugar, apple alcohol), from bakery",
+    "fr": "Tarte normande aux pommes (garniture farine, oeufs, crème, sucre, calvados), artisanale",
+    "ru": "Нормандский яблочный тарт (начинка из муки, яиц, сливок, сахара и кальвадоса), ремесленного изготовления",
+    "aliases": [
+      "tarte normande aux pommes (garniture farine, oeufs, creme, sucre, calvados), artisanale"
+    ]
+  },
+  {
+    "code": "23485",
+    "en": "Lemon tart",
+    "fr": "Tarte au citron",
+    "ru": "Лимонный тарт",
+    "aliases": [
+      "tarte au citron"
+    ]
+  },
+  {
+    "code": "23490",
+    "en": "Apple tart",
+    "fr": "Tarte ou tartelette aux pommes",
+    "ru": "Яблочный тарт или тарталетка",
+    "aliases": [
+      "tarte ou tartelette aux pommes"
+    ]
+  },
+  {
+    "code": "23491",
+    "en": "Strawberries tart, from bakery",
+    "fr": "Tarte aux fraises, artisanale",
+    "ru": "Клубничный тарт, ремесленного изготовления",
+    "aliases": [
+      "tarte aux fraises, artisanale"
+    ]
+  },
+  {
+    "code": "23493",
+    "en": "Apple crumble, prepacked",
+    "fr": "Crumble aux pommes, préemballé",
+    "ru": "Яблочный крамбл, фасованный",
+    "aliases": [
+      "crumble aux pommes, preemballe"
+    ]
+  },
+  {
+    "code": "23494",
+    "en": "Apricots tart",
+    "fr": "Tarte aux abricots",
+    "ru": "Абрикосовый тарт",
+    "aliases": [
+      "tarte aux abricots"
+    ]
+  },
+  {
+    "code": "23495",
+    "en": "Red berries tart",
+    "fr": "Tarte aux fruits rouges",
+    "ru": "Ягодный тарт с красными ягодами",
+    "aliases": [
+      "tarte aux fruits rouges"
+    ]
+  },
+  {
+    "code": "23496",
+    "en": "Tatin tart (caramelized upside-down apple tart)",
+    "fr": "Tarte tatin aux pommes",
+    "ru": "Перевёрнутый яблочный тарт татен",
+    "aliases": [
+      "tarte tatin aux pommes"
+    ]
+  },
+  {
+    "code": "23497",
+    "en": "Chocolate tart, from bakery",
+    "fr": "Tarte au chocolat, fabrication artisanale",
+    "ru": "Шоколадный тарт, ремесленного изготовления",
+    "aliases": [
+      "tarte au chocolat, fabrication artisanale"
+    ]
+  },
+  {
+    "code": "23498",
+    "en": "Fruit tart (average)",
+    "fr": "Tarte ou tartelette aux fruits (aliment moyen)",
+    "ru": "Фруктовый тарт или тарталетка (усреднённый продукт)",
+    "aliases": [
+      "tarte ou tartelette aux fruits (aliment moyen)"
+    ]
+  },
+  {
+    "code": "23525",
+    "en": "Flan tart with eggs",
+    "fr": "Flan pâtissier aux oeufs ou à la parisienne",
+    "ru": "Кондитерский яичный флан или парижский флан",
+    "aliases": [
+      "flan patissier aux oeufs ou a la parisienne"
+    ]
+  },
+  {
+    "code": "23531",
+    "en": "Fruit charlotte",
+    "fr": "Charlotte aux fruits",
+    "ru": "Фруктовая шарлотка",
+    "aliases": [
+      "charlotte aux fruits"
     ]
   },
   {
@@ -19123,12 +19528,381 @@
     ]
   },
   {
+    "code": "23540",
+    "en": "Moka cake",
+    "fr": "Gâteau moka ou gâteau au café",
+    "ru": "Торт мокка или кофейный торт",
+    "aliases": [
+      "gateau moka ou gateau au cafe"
+    ]
+  },
+  {
+    "code": "23585",
+    "en": "Chocolate cake, prepacked",
+    "fr": "Gâteau au chocolat, préemballé",
+    "ru": "Шоколадный торт, фасованный",
+    "aliases": [
+      "gateau au chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "23586",
+    "en": "Chocolate soft cake, prepacked",
+    "fr": "Gâteau au chocolat type fondant ou mi-cuit, préemballé",
+    "ru": "Шоколадное пирожное типа фондана или с полужидкой серединой, фасованное",
+    "aliases": [
+      "gateau au chocolat type fondant ou mi-cuit, preemballe"
+    ]
+  },
+  {
+    "code": "23588",
+    "en": "Yogurt cake, prepacked",
+    "fr": "Gâteau ou cake au yaourt, préemballé",
+    "ru": "Йогуртовый пирог или кекс, фасованный",
+    "aliases": [
+      "gateau ou cake au yaourt, preemballe"
+    ]
+  },
+  {
+    "code": "23594",
+    "en": "Soft cake, plain, sponge cake type, prepacked",
+    "fr": "Gâteau moelleux nature type génoise, préemballé",
+    "ru": "Мягкий бисквит типа женуаз без добавок, фасованный",
+    "aliases": [
+      "gateau moelleux nature type genoise, preemballe"
+    ]
+  },
+  {
+    "code": "23680",
+    "en": "Twelfth Night cake (puff pastry filled with applesauce)",
+    "fr": "Galette des rois feuilletée, fourrée à la pomme",
+    "ru": "Слоёная королевская галета с яблочной начинкой",
+    "aliases": [
+      "galette des rois feuilletee, fourree a la pomme"
+    ]
+  },
+  {
+    "code": "23684",
+    "en": "Twelfth Night cake (puff pastry filled with almond paste)",
+    "fr": "Galette des rois feuilletée, fourrée frangipane, et Pithiviers",
+    "ru": "Слоёная королевская галета с франжипаном или пирог питивье",
+    "aliases": [
+      "galette des rois feuilletee, fourree frangipane, et pithiviers"
+    ]
+  },
+  {
+    "code": "23799",
+    "en": "Crepe, plain, prepacked, refrigerated",
+    "fr": "Crêpe, nature, préemballée, rayon frais",
+    "ru": "Блин без начинки, фасованный, из холодильной витрины",
+    "aliases": [
+      "crepe, nature, preemballee, rayon frais"
+    ]
+  },
+  {
+    "code": "23800",
+    "en": "Crepe, plain, prepacked, room temperature",
+    "fr": "Crêpe, nature, préemballée, rayon température ambiante",
+    "ru": "Блин без начинки, фасованный, комнатного хранения",
+    "aliases": [
+      "crepe, nature, preemballee, rayon temperature ambiante"
+    ]
+  },
+  {
+    "code": "23801",
+    "en": "Buckwheat crepe, plain,  to be filled, prepacked",
+    "fr": "Galette de sarrasin, nature, souple (à garnir) préemballée",
+    "ru": "Мягкая гречневая галета без начинки, для наполнения, фасованная",
+    "aliases": [
+      "galette de sarrasin, nature, souple (a garnir) preemballee"
+    ]
+  },
+  {
+    "code": "23802",
+    "en": "Basque cake (shortbread), with custard cream",
+    "fr": "Gâteau basque à la crème pâtissière",
+    "ru": "Баскский пирог с заварным кремом",
+    "aliases": [
+      "gateau basque a la creme patissiere"
+    ]
+  },
+  {
+    "code": "23803",
+    "en": "Basque cake (shortbread), with cherries",
+    "fr": "Gâteau basque aux cerises",
+    "ru": "Баскский пирог с вишней",
+    "aliases": [
+      "gateau basque aux cerises"
+    ]
+  },
+  {
+    "code": "23804",
+    "en": "Crepe filled chocolate and cerels balls, prepacked",
+    "fr": "Crêpe fourrée au chocolat et aux billes de céréales croustillantes, préemballée",
+    "ru": "Блин с шоколадной начинкой и хрустящими зерновыми шариками, фасованный",
+    "aliases": [
+      "crepe fourree au chocolat et aux billes de cereales croustillantes, preemballee"
+    ]
+  },
+  {
     "code": "23805",
     "en": "Blinis",
     "fr": "Blinis",
     "ru": "Блини (небольшие толстые блинчики)",
     "aliases": [
       "blinis"
+    ]
+  },
+  {
+    "code": "23815",
+    "en": "Crepe filled with sugar, prepacked",
+    "fr": "Crêpe fourrée au sucre, préemballée",
+    "ru": "Блин с сахарной начинкой, фасованный",
+    "aliases": [
+      "crepe fourree au sucre, preemballee"
+    ]
+  },
+  {
+    "code": "23820",
+    "en": "Crepe filled with jam, home-made",
+    "fr": "Crêpe fourrée à la confiture, faite maison",
+    "ru": "Блин с джемом, домашний",
+    "aliases": [
+      "crepe fourree a la confiture, faite maison"
+    ]
+  },
+  {
+    "code": "23821",
+    "en": "Crepe filled with chocolate or chocolate and hazelnut spread, home-made",
+    "fr": "Crêpe fourrée au chocolat ou à la pâte à tartiner chocolat et noisettes, faite maison",
+    "ru": "Блин с шоколадом или шоколадной пастой с фундуком, домашний",
+    "aliases": [
+      "crepe fourree au chocolat ou a la pate a tartiner chocolat et noisettes, faite maison"
+    ]
+  },
+  {
+    "code": "23827",
+    "en": "Pancake, with sugar(s), prepacked",
+    "fr": "Pancake (petite crêpe épaisse), sucrée, préemballée",
+    "ru": "Панкейк (небольшой толстый блин), с сахаром, фасованный",
+    "aliases": [
+      "pancake (petite crepe epaisse), sucree, preemballee"
+    ]
+  },
+  {
+    "code": "23828",
+    "en": "Pancake filled with chocolate and hazelnut spread, prepacked",
+    "fr": "Pancake (petite crêpe épaisse), fourrée à la pâte à tartiner chocolat noisette, préemballée",
+    "ru": "Панкейк с начинкой из шоколадной пасты с фундуком, фасованный",
+    "aliases": [
+      "pancake (petite crepe epaisse), fourree a la pate a tartiner chocolat noisette, preemballee"
+    ]
+  },
+  {
+    "code": "23829",
+    "en": "Crepe filled with chocolate, prepacked",
+    "fr": "Crêpe fourrée au chocolat, préemballée",
+    "ru": "Блин с шоколадной начинкой, фасованный",
+    "aliases": [
+      "crepe fourree au chocolat, preemballee"
+    ]
+  },
+  {
+    "code": "23830",
+    "en": "Crepe with strawberry filling, prepacked",
+    "fr": "Crêpe fourrée fraise, préemballée",
+    "ru": "Блин с клубничной начинкой, фасованный",
+    "aliases": [
+      "crepe fourree fraise, preemballee"
+    ]
+  },
+  {
+    "code": "23849",
+    "en": "Wafer biscuit, thin, filled with honey, caramel or soft brown sugar, prepacked",
+    "fr": "Gaufre fine fourrée au miel, au caramel ou à la vergeoise, préemballée",
+    "ru": "Тонкая вафля с начинкой из мёда, карамели или мягкого коричневого сахара вержуаз, фасованная",
+    "aliases": [
+      "gaufre fine fourree au miel, au caramel ou a la vergeoise, preemballee"
+    ]
+  },
+  {
+    "code": "23850",
+    "en": "Waffle, from bakery, plain, from bakery",
+    "fr": "Gaufre bruxelloise ou liégeoise nature, artisanale",
+    "ru": "Брюссельская или льежская вафля без добавок, ремесленного изготовления",
+    "aliases": [
+      "gaufre bruxelloise ou liegeoise nature, artisanale"
+    ]
+  },
+  {
+    "code": "23851",
+    "en": "Soft waffle (Brussels-style), plain or with sugar(s), prepacked",
+    "fr": "Gaufre moelleuse (type bruxelloise ou liégeoise), nature ou sucrée, préemballée",
+    "ru": "Мягкая вафля брюссельского или льежского типа, без добавок или с сахаром, фасованная",
+    "aliases": [
+      "gaufre moelleuse (type bruxelloise ou liegeoise), nature ou sucree, preemballee"
+    ]
+  },
+  {
+    "code": "23852",
+    "en": "Soft waffle (Brussels-style), with chocolate, prepacked",
+    "fr": "Gaufre moelleuse (type bruxelloise ou liégeoise), au chocolat, préemballée",
+    "ru": "Мягкая вафля брюссельского или льежского типа, с шоколадом, фасованная",
+    "aliases": [
+      "gaufre moelleuse (type bruxelloise ou liegeoise), au chocolat, preemballee"
+    ]
+  },
+  {
+    "code": "23853",
+    "en": "Wafer biscuit, crunchy (thin or dried), plain or with sugar(s), prepacked",
+    "fr": "Gaufre croustillante (fine ou sèche), nature ou sucrée, préemballée",
+    "ru": "Хрустящая вафля (тонкая или сухая), без добавок или с сахаром, фасованная",
+    "aliases": [
+      "gaufre croustillante (fine ou seche), nature ou sucree, preemballee"
+    ]
+  },
+  {
+    "code": "23880",
+    "en": "Doughnut, plain, sprinkled with sugar",
+    "fr": "Beignet ou donut rond moelleux, sans fourrage, saupoudré de sucre",
+    "ru": "Мягкий круглый пончик без начинки, посыпанный сахаром",
+    "aliases": [
+      "beignet ou donut rond moelleux, sans fourrage, saupoudre de sucre"
+    ]
+  },
+  {
+    "code": "23881",
+    "en": "Doughnut filled with fruit filling (e.g. jam), prepacked-> ARCHIVE",
+    "fr": "Beignet ou donut fourré aux fruits (fourrage type confiture), préemballé",
+    "ru": "Пончик с фруктовой начинкой типа джема, фасованный",
+    "aliases": [
+      "beignet ou donut fourre aux fruits (fourrage type confiture), preemballe"
+    ]
+  },
+  {
+    "code": "23885",
+    "en": "Doughnut filled or covered with chocolate or with chocolate and hazelut paste, prepacked",
+    "fr": "Beignet ou donut fourré ou nappé goût chocolat ou chocolat noisette, préemballé",
+    "ru": "Пончик с начинкой или покрытием со вкусом шоколада либо шоколада с фундуком, фасованный",
+    "aliases": [
+      "beignet ou donut fourre ou nappe gout chocolat ou chocolat noisette, preemballe"
+    ]
+  },
+  {
+    "code": "23900",
+    "en": "Pastry (average)",
+    "fr": "Pâtisserie (aliment moyen)",
+    "ru": "Кондитерская выпечка (усреднённый продукт)",
+    "aliases": [
+      "patisserie (aliment moyen)"
+    ]
+  },
+  {
+    "code": "23909",
+    "en": "Fruit cake (candied fruits and/or raisins), prepacked",
+    "fr": "Cake aux fruits (confits et/ou raisins secs), préemballé",
+    "ru": "Кекс с цукатами и/или изюмом, фасованный",
+    "aliases": [
+      "cake aux fruits (confits et/ou raisins secs), preemballe"
+    ]
+  },
+  {
+    "code": "23925",
+    "en": "Marble cake, prepacked",
+    "fr": "Gâteau marbré au chocolat, préemballé",
+    "ru": "Мраморный кекс с шоколадом, фасованный",
+    "aliases": [
+      "gateau marbre au chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "23935",
+    "en": "Soft cake, plain, prepacked",
+    "fr": "Gâteau moelleux nature, préemballé",
+    "ru": "Мягкий кекс без добавок, фасованный",
+    "aliases": [
+      "gateau moelleux nature, preemballe"
+    ]
+  },
+  {
+    "code": "23937",
+    "en": "Soft cake, with fruits, prepacked",
+    "fr": "Gâteau moelleux aux fruits, préemballé",
+    "ru": "Мягкий кекс с фруктами, фасованный",
+    "aliases": [
+      "gateau moelleux aux fruits, preemballe"
+    ]
+  },
+  {
+    "code": "23938",
+    "en": "Soft cake with nuts, prepacked",
+    "fr": "Gâteau moelleux aux fruits à coque, type gâteau creusois, préemballé",
+    "ru": "Мягкий ореховый кекс типа крёзского пирога, фасованный",
+    "aliases": [
+      "gateau moelleux aux fruits a coque, type gateau creusois, preemballe"
+    ]
+  },
+  {
+    "code": "23939",
+    "en": "Soft cake filled with chocolate, prepacked",
+    "fr": "Gâteau moelleux fourré au chocolat, type mini-cake, mini-roulé, ourson…, préemballé",
+    "ru": "Мягкое пирожное с шоколадной начинкой в виде мини-кекса, рулетика, медвежонка и др., фасованное",
+    "aliases": [
+      "gateau moelleux fourre au chocolat, type mini-cake, mini-roule, ourson…, preemballe"
+    ]
+  },
+  {
+    "code": "23941",
+    "en": "Soft cake filled with fruits, mini sponge roll type, prepacked",
+    "fr": "Gâteau moelleux fourré aux fruits type mini-roulé ou mini-cake fourré, préemballé",
+    "ru": "Мягкое пирожное с фруктовой начинкой в виде рулетика или мини-кекса, фасованное",
+    "aliases": [
+      "gateau moelleux fourre aux fruits type mini-roule ou mini-cake fourre, preemballe"
+    ]
+  },
+  {
+    "code": "23943",
+    "en": "Soft cake, with chocolate chips, prepacked",
+    "fr": "Gâteau moelleux aux pépites de chocolat, type mini-cake, préemballé",
+    "ru": "Мягкое пирожное с шоколадными кусочками в виде мини-кекса, фасованное",
+    "aliases": [
+      "gateau moelleux aux pepites de chocolat, type mini-cake, preemballe"
+    ]
+  },
+  {
+    "code": "23944",
+    "en": "Soft cake filled with chocolate and with chocolate coating, prepacked",
+    "fr": "Gâteau moelleux fourré au chocolat et enrobé ou nappé de chocolat, préemballé",
+    "ru": "Мягкое пирожное с шоколадной начинкой и шоколадным покрытием, фасованное",
+    "aliases": [
+      "gateau moelleux fourre au chocolat et enrobe ou nappe de chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "23945",
+    "en": "Soft cake filled with chocolate and milk, with chocolate coating prepacked",
+    "fr": "Gâteau moelleux fourré au chocolat et au lait, enrobé de chocolat, préemballé",
+    "ru": "Мягкое пирожное с шоколадно-молочной начинкой в шоколаде, фасованное",
+    "aliases": [
+      "gateau moelleux fourre au chocolat et au lait, enrobe de chocolat, preemballe"
+    ]
+  },
+  {
+    "code": "23951",
+    "en": "Muffin, with fruits (e.g. blueberries), prepacked",
+    "fr": "Muffin, aux fruits (myrtilles et autres), préemballé",
+    "ru": "Маффин с фруктами или ягодами (черникой и др.), фасованный",
+    "aliases": [
+      "muffin, aux fruits (myrtilles et autres), preemballe"
+    ]
+  },
+  {
+    "code": "23952",
+    "en": "Muffin, with chocolate, prepacked",
+    "fr": "Muffin, au chocolat, préemballé",
+    "ru": "Шоколадный маффин, фасованный",
+    "aliases": [
+      "muffin, au chocolat, preemballe"
     ]
   },
   {
@@ -19672,6 +20446,33 @@
     ]
   },
   {
+    "code": "24630",
+    "en": "Madeleine cake, pure butter, prepacked",
+    "fr": "Madeleine, pur beurre, préemballée",
+    "ru": "Мадлен только на сливочном масле, фасованная",
+    "aliases": [
+      "madeleine, pur beurre, preemballee"
+    ]
+  },
+  {
+    "code": "24631",
+    "en": "Madeleine cake, with chocolate, prepacked",
+    "fr": "Madeleine au chocolat (nappage, pépites ou fourrage…), préemballée",
+    "ru": "Мадлен с шоколадом (покрытие, кусочки или начинка), фасованная",
+    "aliases": [
+      "madeleine au chocolat (nappage, pepites ou fourrage…), preemballee"
+    ]
+  },
+  {
+    "code": "24632",
+    "en": "Madeleine cake, prepacked",
+    "fr": "Madeleine ordinaire, préemballée",
+    "ru": "Мадлен обычная, фасованная",
+    "aliases": [
+      "madeleine ordinaire, preemballee"
+    ]
+  },
+  {
     "code": "24654",
     "en": "Biscuit, oat, with chocolate covering",
     "fr": "Biscuit sec ou galette à l'avoine, nappée de chocolat",
@@ -19732,6 +20533,51 @@
     "ru": "Сухое слоёное печенье типа ушек или другой формы, ремесленного изготовления",
     "aliases": [
       "biscuit sec feuillete, type palmier ou autres, artisanal"
+    ]
+  },
+  {
+    "code": "24663",
+    "en": "Pear tart with almonds",
+    "fr": "Tarte aux poires amandine",
+    "ru": "Грушевый тарт с миндальным кремом",
+    "aliases": [
+      "tarte aux poires amandine"
+    ]
+  },
+  {
+    "code": "24664",
+    "en": "Almond cake, financier, prepacked",
+    "fr": "Gâteau aux amandes type financier, préemballé",
+    "ru": "Миндальное пирожное типа финансье, фасованное",
+    "aliases": [
+      "gateau aux amandes type financier, preemballe"
+    ]
+  },
+  {
+    "code": "24666",
+    "en": "Mille-feuille pastry",
+    "fr": "Mille-feuille",
+    "ru": "Мильфёй (слоёное пирожное)",
+    "aliases": [
+      "mille-feuille"
+    ]
+  },
+  {
+    "code": "24674",
+    "en": "Soft cake, without chocolate, gluten free, prepacked",
+    "fr": "Gâteau moelleux sans gluten (cake, madeleine…), préemballé",
+    "ru": "Мягкая безглютеновая выпечка (кекс, мадлен и др.), фасованная",
+    "aliases": [
+      "gateau moelleux sans gluten (cake, madeleine…), preemballe"
+    ]
+  },
+  {
+    "code": "24675",
+    "en": "Soft cake, with chocolate, gluten free, prepacked",
+    "fr": "Gâteau moelleux sans gluten (cake, brownie…), au chocolat, préemballé",
+    "ru": "Мягкая безглютеновая выпечка с шоколадом (кекс, брауни и др.), фасованная",
+    "aliases": [
+      "gateau moelleux sans gluten (cake, brownie…), au chocolat, preemballe"
     ]
   },
   {
