@@ -2517,5 +2517,1602 @@
    "restSeconds": 60,
    "rounds": 3
   }
+ },
+ {
+  "id": "treadmill-running",
+  "name": "Бег на беговой дорожке",
+  "en": "Treadmill running",
+  "aliases": [
+   "беговая дорожка",
+   "бег на дорожке",
+   "дорожка"
+  ],
+  "category": "Кардио",
+  "equipment": [
+   "treadmill"
+  ],
+  "profile": "distance_time",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Бег на беговой дорожке. Скорость и наклон задаёшь на табло; записывай время и дистанцию с табло. Подходит для разминки (5 минут легко) и как отдельное кардио.",
+  "groupIds": [
+   "running",
+   "warmup"
+  ]
+ },
+ {
+  "id": "treadmill-incline-walk",
+  "name": "Ходьба в гору на беговой дорожке",
+  "en": "Incline treadmill walk",
+  "aliases": [
+   "ходьба на дорожке",
+   "ходьба в наклон",
+   "дорожка в гору"
+  ],
+  "category": "Кардио",
+  "equipment": [
+   "treadmill"
+  ],
+  "profile": "distance_time",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Быстрая ходьба на дорожке с поднятым наклоном. Записывай время и дистанцию; наклон и скорость можно отметить в заметке. Подходит для разминки, заминки и спокойного кардио.",
+  "groupIds": [
+   "running",
+   "warmup",
+   "cooldown"
+  ]
+ },
+ {
+  "id": "stationary-bike",
+  "name": "Велотренажёр",
+  "en": "Stationary bike",
+  "aliases": [
+   "велотренажер",
+   "вертикальный велотренажёр",
+   "горизонтальный велотренажёр"
+  ],
+  "category": "Кардио",
+  "equipment": [
+   "exercise_bike"
+  ],
+  "profile": "distance_time",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Велотренажёр в зале или дома, с вертикальной или горизонтальной посадкой. Записывай время и дистанцию с табло. Подходит для разминки, заминки и отдельного кардио.",
+  "groupIds": [
+   "cycling",
+   "warmup",
+   "cooldown"
+  ]
+ },
+ {
+  "id": "stair-climber",
+  "name": "Лестничный тренажёр",
+  "en": "Stair climber",
+  "aliases": [
+   "степпер",
+   "тренажёр-лестница",
+   "ступени"
+  ],
+  "category": "Кардио",
+  "equipment": [
+   "stair_climber"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Подъём по движущимся ступеням или на степпере с педалями. Записывай время; темп и уровень можно отметить в заметке.",
+  "groupIds": [
+   "cardio"
+  ]
+ },
+ {
+  "id": "air-bike",
+  "name": "Аэробайк",
+  "en": "Air bike",
+  "aliases": [
+   "велотренажёр с вентилятором",
+   "эйрбайк",
+   "байк с рукоятками"
+  ],
+  "category": "Кардио",
+  "equipment": [
+   "air_bike"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Велотренажёр с вентилятором и подвижными рукоятками: работают ноги и руки, сопротивление растёт со скоростью. Часто идёт интервалами. Записывай время.",
+  "groupIds": [
+   "cardio"
+  ]
+ },
+ {
+  "id": "ski-erg",
+  "name": "Лыжный тренажёр",
+  "en": "Ski erg",
+  "aliases": [
+   "лыжный эргометр",
+   "скиерг",
+   "тренажёр лыжник"
+  ],
+  "category": "Кардио",
+  "equipment": [
+   "ski_erg"
+  ],
+  "profile": "distance_time",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Тренажёр, где тянешь две рукояти сверху вниз, как при лыжном одновременном ходе. Записывай время и дистанцию с табло.",
+  "groupIds": [
+   "cardio"
+  ]
+ },
+ {
+  "id": "nordic-walking",
+  "name": "Скандинавская ходьба",
+  "en": "Nordic walking",
+  "aliases": [
+   "ходьба с палками",
+   "северная ходьба"
+  ],
+  "category": "Кардио",
+  "equipment": [
+   "nordic_poles"
+  ],
+  "profile": "distance_time",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Ходьба со специальными палками: толкаешься палками назад, работают и ноги, и руки. Записывай время и дистанцию.",
+  "groupIds": [
+   "running"
+  ]
+ },
+ {
+  "id": "high-plank",
+  "name": "Планка на прямых руках",
+  "en": "High plank",
+  "aliases": [
+   "планка на руках",
+   "упор лёжа удержание"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удержание упора лёжа на прямых руках, тело прямое от головы до пяток. Записывай время удержания.",
+  "groupIds": [
+   "gym",
+   "bars"
+  ]
+ },
+ {
+  "id": "knee-plank",
+  "name": "Планка с колен",
+  "en": "Kneeling plank",
+  "aliases": [
+   "планка на коленях"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Облегчённая планка: опора на предплечья и колени, тело прямое от головы до колен. С неё начинают, если обычная планка пока тяжела. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "knee-side-plank",
+  "name": "Боковая планка с колен",
+  "en": "Kneeling side plank",
+  "aliases": [
+   "боковая планка на коленях"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Облегчённая боковая планка: опора на предплечье и согнутые колени. Время записывай на одну сторону, вторую сторону — следующим подходом.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "reverse-plank",
+  "name": "Обратная планка",
+  "en": "Reverse plank",
+  "aliases": [
+   "обратная планка на прямых ногах"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удержание лицом вверх: опора на прямые руки и пятки, тело прямое от плеч до пяток. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "reverse-tabletop",
+  "name": "Обратная планка на согнутых ногах («столик»)",
+  "en": "Reverse tabletop hold",
+  "aliases": [
+   "столик",
+   "обратный стол",
+   "мостик на руках"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удержание «столиком»: опора на прямые руки и стопы, колени согнуты под прямым углом, корпус и бёдра — ровная горизонтальная линия. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "bench-glute-bridge-hold",
+  "name": "Удержание ягодичного моста с опорой лопатками на скамью",
+  "en": "Bench-supported glute bridge hold",
+  "aliases": [
+   "удержание моста на скамье",
+   "мост с опорой на скамью"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "bench"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лопатки лежат на краю скамьи, ноги согнуты, стопы на полу; таз поднят до прямой линии от плеч до колен и удерживается. Можно положить блин или гантель на бёдра — тогда впиши вес. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "bear-plank",
+  "name": "Медвежья планка",
+  "en": "Bear plank hold",
+  "aliases": [
+   "удержание медведя",
+   "медвежья стойка"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Опора на ладони и носки, колени согнуты и подняты на 3–5 см над полом, спина ровная. Записывай время удержания.",
+  "groupIds": [
+   "gym",
+   "warmup"
+  ]
+ },
+ {
+  "id": "copenhagen-plank",
+  "name": "Копенгагенская планка",
+  "en": "Copenhagen plank",
+  "aliases": [
+   "копенгаген",
+   "боковая планка с опорой ногой на скамью"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "bench"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Боковая планка, где верхняя нога лежит на скамье, а нижняя висит под ней: работают приводящие мышцы бедра и кор. Облегчённый вариант — на скамье колено, а не стопа. Время записывай на одну сторону, вторую сторону — следующим подходом.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "stability-ball-plank",
+  "name": "Планка на фитболе",
+  "en": "Stability ball plank",
+  "aliases": [
+   "планка на мяче"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "stability_ball"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Планка с опорой предплечьями на фитбол: мяч под тобой качается, корпусу нужно держать равновесие. Для тех, кто уверенно держит обычную планку. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "suspension-plank",
+  "name": "Планка в петлях",
+  "en": "Suspension plank",
+  "aliases": [
+   "планка в trx",
+   "планка ногами в петлях"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "suspension_straps"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Планка, где стопы лежат в петлях подвесного тренажёра, а руки или предплечья — на полу. Для тех, кто уверенно держит обычную планку. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "hollow-hold",
+  "name": "Лодочка",
+  "en": "Hollow body hold",
+  "aliases": [
+   "удержание лодочки",
+   "лодочка на спине"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине: поясница прижата к полу, плечи и прямые ноги приподняты, руки вытянуты за голову или вдоль тела. Записывай время.",
+  "groupIds": [
+   "gym",
+   "bars"
+  ]
+ },
+ {
+  "id": "superman-hold",
+  "name": "Супермен",
+  "en": "Superman hold",
+  "aliases": [
+   "удержание супермена",
+   "лодочка на животе"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на животе: руки и ноги вытянуты и чуть приподняты над полом, взгляд в пол. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "plank-shoulder-tap",
+  "name": "Касания плеч в планке",
+  "en": "Plank shoulder taps",
+  "aliases": [
+   "планка с касанием плеч"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В планке на прямых руках поочерёдно касаешься ладонью противоположного плеча, таз не раскачивается. Записывай касания (каждая рука — один повтор).",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "plank-leg-lift",
+  "name": "Подъём ноги в планке",
+  "en": "Plank leg lift",
+  "aliases": [
+   "планка с подъёмом ноги"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В планке поочерёдно поднимаешь прямую ногу на 10–20 см и опускаешь, таз не разворачивается. Записывай подъёмы.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "body-saw",
+  "name": "Пила в планке",
+  "en": "Body saw",
+  "aliases": [
+   "пила",
+   "планка пила"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Планка на предплечьях, где корпус плавно уезжает назад и возвращается вперёд за счёт плеч. Стопы на скользящих дисках, полотенце на гладком полу или в петлях. Сложнее обычной планки.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "plank-up-down",
+  "name": "Планка вверх-вниз",
+  "en": "Plank up-down",
+  "aliases": [
+   "планка с переходом на руки",
+   "ступеньки в планке"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Из планки на предплечьях поочерёдно переходишь в планку на прямых руках и обратно, таз не раскачивается. Записывай переходы.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "side-plank-hip-dip",
+  "name": "Боковая планка с опусканием таза",
+  "en": "Side plank hip dips",
+  "aliases": [
+   "боковые опускания таза"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В боковой планке на предплечье плавно опускаешь таз почти до пола и поднимаешь обратно. Записывай повторы на одну сторону.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "plank-knee-to-elbow",
+  "name": "Колено к локтю в планке",
+  "en": "Plank knee to elbow",
+  "aliases": [
+   "колени к локтям в планке",
+   "планка паук"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В планке на прямых руках медленно подтягиваешь колено к локтю той же руки и возвращаешь назад, по очереди. Медленнее «скалолаза». Записывай повторы.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "bench-medball-knee-to-elbow",
+  "name": "Колени к локтям лёжа на скамье с медболом",
+  "en": "Bench knee-to-elbow crunch with medicine ball",
+  "aliases": [
+   "медбол между коленями на скамье",
+   "колени к локтям на скамье"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "bench",
+   "medicine_ball"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Лёжа спиной на скамье, медбол зажат между коленями. Одновременно подтягиваешь колени к груди и приподнимаешь плечи, локти и колени идут навстречу. Впиши вес мяча.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "bench-seated-knee-tuck",
+  "name": "Подтягивание коленей сидя на скамье",
+  "en": "Seated bench knee tuck",
+  "aliases": [
+   "складка сидя на скамье",
+   "колени к груди сидя"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "bench"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сидя на краю скамьи, руки держатся за скамью сзади, корпус отклонён. Подтягиваешь колени к груди и выпрямляешь ноги вперёд, не касаясь пола.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "bicycle-crunch",
+  "name": "Скручивания «велосипед»",
+  "en": "Bicycle crunch",
+  "aliases": [
+   "велосипед пресс",
+   "велосипед лёжа"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине, руки у головы: поочерёдно тянешь локоть к противоположному колену, другая нога выпрямляется. Записывай повторы (каждая сторона — один).",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "stability-ball-crunch",
+  "name": "Скручивания на фитболе",
+  "en": "Stability ball crunch",
+  "aliases": [
+   "скручивания на мяче"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "stability_ball"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Поясница лежит на фитболе, стопы на полу. Скручиваешься, поднимая грудь к тазу, и плавно возвращаешься. Мяч даёт больший диапазон движения, чем пол.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "stability-ball-jackknife",
+  "name": "Складка на фитболе",
+  "en": "Stability ball jackknife",
+  "aliases": [
+   "подтягивание коленей на фитболе",
+   "колени к груди на мяче"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "stability_ball"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Упор на прямые руки, голени лежат на фитболе. Подтягиваешь колени к груди, мяч катится к рукам, и возвращаешь ноги назад.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "russian-twist",
+  "name": "Русский твист",
+  "en": "Russian twist",
+  "aliases": [
+   "повороты корпуса сидя",
+   "твист"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сидя, корпус отклонён назад, стопы на полу или приподняты. Поворачиваешь корпус из стороны в сторону; можно с медболом, блином или гантелью — тогда впиши вес.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "sit-up",
+  "name": "Подъём туловища из положения лёжа",
+  "en": "Sit-up",
+  "aliases": [
+   "поднимание туловища",
+   "подъём корпуса",
+   "сит-ап"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине, ноги согнуты, стопы закреплены. Поднимаешь корпус до касания локтями бёдер и опускаешься до касания лопатками пола. Есть в нормативах ГТО (раз за 1 минуту).",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "v-up",
+  "name": "V-складка",
+  "en": "V-up",
+  "aliases": [
+   "складка",
+   "книжка"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине, руки за головой: одновременно поднимаешь прямые ноги и корпус, тянешься руками к стопам, и опускаешься.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "toe-touch-crunch",
+  "name": "Касания стоп лёжа",
+  "en": "Toe-touch crunch",
+  "aliases": [
+   "тянуться к носкам лёжа",
+   "касание носков"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине, прямые ноги подняты вертикально. Тянешься руками к стопам, приподнимая лопатки, и опускаешься.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "flutter-kicks",
+  "name": "Ножницы",
+  "en": "Flutter kicks",
+  "aliases": [
+   "ножницы лёжа",
+   "махи ногами лёжа"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине, поясница прижата, прямые ноги приподняты; ноги поочерёдно двигаются вверх-вниз с небольшим размахом. Записывай время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "l-sit",
+  "name": "Уголок",
+  "en": "L-sit",
+  "aliases": [
+   "уголок на брусьях",
+   "уголок в упоре"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "parallel_bars"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Упор на прямых руках на брусьях или полу, прямые ноги подняты перед собой параллельно полу. Облегчённо — с согнутыми ногами. Записывай время.",
+  "groupIds": [
+   "bars",
+   "gym"
+  ]
+ },
+ {
+  "id": "decline-bench-crunch",
+  "name": "Скручивания на наклонной скамье",
+  "en": "Decline bench crunch",
+  "aliases": [
+   "пресс на наклонной скамье",
+   "скамья для пресса"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "decline_bench"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на скамье для пресса головой вниз, ноги закреплены валиками. Скручиваешься, поднимая корпус, и плавно опускаешься. С блином у груди — впиши вес.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "captains-chair-knee-raise",
+  "name": "Подъём коленей в упоре на локтях",
+  "en": "Captain's chair knee raise",
+  "aliases": [
+   "подъём ног на стойке",
+   "римский стул пресс",
+   "подъём коленей на брусьях"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "captains_chair"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Предплечья лежат на упорах стойки, спина прижата к спинке. Поднимаешь колени к груди и плавно опускаешь без раскачки.",
+  "groupIds": [
+   "gym",
+   "bars"
+  ]
+ },
+ {
+  "id": "cable-woodchop",
+  "name": "Дровосек на блоке",
+  "en": "Cable woodchop",
+  "aliases": [
+   "дровосек",
+   "рубка на блоке"
+  ],
+  "category": "Блоки и эластичные ленты",
+  "equipment": [
+   "cable_station"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "machine_display",
+  "scope": "app",
+  "description": "Стоя боком к блоку, обеими руками тянешь рукоять по диагонали — сверху вниз или снизу вверх — с поворотом корпуса. Повторы на одну сторону; вес — как на стеке.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "dumbbell-side-bend",
+  "name": "Наклоны в сторону с гантелью",
+  "en": "Dumbbell side bend",
+  "aliases": [
+   "боковые наклоны с гантелью"
+  ],
+  "category": "Гантели и гири",
+  "equipment": [
+   "dumbbell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Стоя, гантель в одной руке. Наклоняешься в сторону гантели и возвращаешься в прямое положение за счёт противоположного бока. Повторы на одну сторону.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "dumbbell-suitcase-carry",
+  "name": "Переноска гантели в одной руке",
+  "en": "Suitcase carry",
+  "aliases": [
+   "прогулка с гантелью в одной руке",
+   "чемодан"
+  ],
+  "category": "Гантели и гири",
+  "equipment": [
+   "dumbbell"
+  ],
+  "profile": "loaded_carry",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Идёшь с тяжёлой гантелью или гирей в одной руке, корпус не наклоняется в её сторону. Записывай вес, дистанцию или время на одну руку.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "kettlebell-turkish-get-up",
+  "name": "Турецкий подъём с гирей",
+  "en": "Turkish get-up",
+  "aliases": [
+   "турецкий подъём",
+   "тгу"
+  ],
+  "category": "Гантели и гири",
+  "equipment": [
+   "kettlebell"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Из положения лёжа с гирей на прямой руке встаёшь по шагам и так же возвращаешься на пол, рука с гирей всё время вертикальна. Повторы на одну сторону.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "stability-ball-v-pass",
+  "name": "Передача фитбола из рук в ноги",
+  "en": "Stability ball V-up pass",
+  "aliases": [
+   "передача мяча руки ноги",
+   "передача фитбола"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "stability_ball"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине с фитболом в вытянутых руках: поднимаешь руки и ноги навстречу, передаёшь мяч ногам, опускаешься; на следующем повторе возвращаешь его рукам.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "arm-circles",
+  "name": "Круги руками",
+  "en": "Arm circles",
+  "aliases": [
+   "вращения руками",
+   "круговые движения руками"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Стоя, прямые руки в стороны: круги вперёд, потом назад, от маленьких к большим.",
+  "groupIds": [
+   "warmup"
+  ]
+ },
+ {
+  "id": "hip-circles",
+  "name": "Круги тазом",
+  "en": "Hip circles",
+  "aliases": [
+   "вращения тазом"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Стоя, руки на поясе: медленные круги тазом в одну и другую сторону.",
+  "groupIds": [
+   "warmup"
+  ]
+ },
+ {
+  "id": "leg-swing-front",
+  "name": "Махи ногой вперёд-назад",
+  "en": "Front-to-back leg swings",
+  "aliases": [
+   "махи ногами вперёд",
+   "махи вперёд-назад"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Стоя боком к опоре, держишься рукой: свободная нога качается вперёд и назад, амплитуда растёт постепенно. Повторы на одну ногу.",
+  "groupIds": [
+   "warmup",
+   "running"
+  ]
+ },
+ {
+  "id": "leg-swing-side",
+  "name": "Махи ногой в стороны",
+  "en": "Lateral leg swings",
+  "aliases": [
+   "махи ногами в стороны",
+   "боковые махи"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Стоя лицом к опоре, держишься руками: нога качается в сторону и перед опорной ногой. Повторы на одну ногу.",
+  "groupIds": [
+   "warmup",
+   "running"
+  ]
+ },
+ {
+  "id": "inchworm",
+  "name": "Гусеница",
+  "en": "Inchworm",
+  "aliases": [
+   "шаги руками в планку"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Из положения стоя наклоняешься, ставишь ладони на пол и шагаешь руками вперёд до планки, затем стопами подходишь к рукам и встаёшь.",
+  "groupIds": [
+   "warmup"
+  ]
+ },
+ {
+  "id": "lunge-with-rotation",
+  "name": "Выпад с поворотом корпуса",
+  "en": "Lunge with torso rotation",
+  "aliases": [
+   "выпад с поворотом",
+   "выпад с разворотом"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Шаг в выпад и в нижней точке поворот корпуса в сторону передней ноги, руки перед грудью. Возврат и выпад другой ногой.",
+  "groupIds": [
+   "warmup"
+  ]
+ },
+ {
+  "id": "worlds-greatest-stretch",
+  "name": "«Лучшая растяжка в мире»",
+  "en": "World's greatest stretch",
+  "aliases": [
+   "выпад с поворотом и локтем к стопе"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Длинный выпад, ладони на полу: локоть тянется к внутренней стороне стопы, затем рука уходит вверх с поворотом корпуса. Повторы на одну сторону.",
+  "groupIds": [
+   "warmup"
+  ]
+ },
+ {
+  "id": "cossack-squat",
+  "name": "Казачий присед",
+  "en": "Cossack squat",
+  "aliases": [
+   "присед в сторону на одну ногу",
+   "казак"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Широкая стойка: опускаешься на одну ногу, вторая выпрямлена в сторону, носок вверх; переходишь на другую сторону. Повторы на одну ногу.",
+  "groupIds": [
+   "warmup",
+   "mobility"
+  ]
+ },
+ {
+  "id": "walking-lunge",
+  "name": "Выпады в ходьбе",
+  "en": "Walking lunge",
+  "aliases": [
+   "выпады в движении",
+   "шагающие выпады"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Выпады шагами вперёд: каждая следующая нога шагает в новый выпад. В разминке — без веса, в силовой части — с гантелями (впиши вес).",
+  "groupIds": [
+   "gym",
+   "warmup"
+  ]
+ },
+ {
+  "id": "bear-crawl",
+  "name": "Медвежья ходьба",
+  "en": "Bear crawl",
+  "aliases": [
+   "ходьба медведем",
+   "ходьба на четвереньках"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Опора на ладони и носки, колени чуть над полом; идёшь вперёд и назад короткими шагами разноимёнными рукой и ногой. Записывай время.",
+  "groupIds": [
+   "warmup"
+  ]
+ },
+ {
+  "id": "high-knees",
+  "name": "Высокое поднимание коленей",
+  "en": "High knees",
+  "aliases": [
+   "бег с высоким подниманием бедра",
+   "высокие колени"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Бег на месте или с продвижением, колени поднимаются до уровня таза, приземление на переднюю часть стопы. Записывай время.",
+  "groupIds": [
+   "warmup",
+   "running"
+  ]
+ },
+ {
+  "id": "butt-kicks",
+  "name": "Бег с захлёстом голени",
+  "en": "Butt kicks",
+  "aliases": [
+   "захлёст голени",
+   "захлёст"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёгкий бег, пятки на каждом шаге подлетают к ягодицам. Записывай время.",
+  "groupIds": [
+   "warmup",
+   "running"
+  ]
+ },
+ {
+  "id": "lateral-shuffle",
+  "name": "Приставные шаги",
+  "en": "Lateral shuffle",
+  "aliases": [
+   "приставные шаги в сторону",
+   "боковые перемещения"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Полуприсед, быстрые приставные шаги в одну сторону и обратно, стопы не скрещиваются. Записывай время.",
+  "groupIds": [
+   "warmup"
+  ]
+ },
+ {
+  "id": "a-skip",
+  "name": "A-скип",
+  "en": "A-skip",
+  "aliases": [
+   "скиппинг",
+   "а-скип"
+  ],
+  "category": "Разминка",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Беговое упражнение: подскок на опорной ноге, другое колено высоко, руки работают как при беге. Делают на отрезке 15–20 м. Записывай время.",
+  "groupIds": [
+   "warmup",
+   "running"
+  ]
+ },
+ {
+  "id": "band-clamshell",
+  "name": "Раскладушка с резинкой",
+  "en": "Banded clamshell",
+  "aliases": [
+   "раскладушка",
+   "ракушка с резинкой"
+  ],
+  "category": "Блоки и эластичные ленты",
+  "equipment": [
+   "resistance_band"
+  ],
+  "profile": "band_reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на боку, колени согнуты, резинка над коленями: раскрываешь верхнее колено, стопы остаются вместе, таз не заваливается назад. Повторы на одну сторону.",
+  "groupIds": [
+   "warmup",
+   "gym"
+  ]
+ },
+ {
+  "id": "band-external-rotation",
+  "name": "Наружная ротация плеча с резинкой",
+  "en": "Band external rotation",
+  "aliases": [
+   "ротация плеча наружу",
+   "разворот плеча с резинкой"
+  ],
+  "category": "Блоки и эластичные ленты",
+  "equipment": [
+   "resistance_band"
+  ],
+  "profile": "band_reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Локоть прижат к боку и согнут под прямым углом, резинка в руке: разворачиваешь предплечье наружу и плавно возвращаешь. Повторы на одну руку.",
+  "groupIds": [
+   "warmup",
+   "gym"
+  ]
+ },
+ {
+  "id": "childs-pose",
+  "name": "Поза ребёнка",
+  "en": "Child's pose",
+  "aliases": [
+   "поза ребенка",
+   "детская поза"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сидя на пятках, корпус лежит на бёдрах, руки вытянуты вперёд по полу. Спокойное удержание для спины и плеч.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "cobra-stretch",
+  "name": "Кобра",
+  "en": "Cobra stretch",
+  "aliases": [
+   "прогиб лёжа",
+   "кобра растяжка"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на животе: руками приподнимаешь грудь, таз на полу, мягкий прогиб без боли в пояснице.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "figure-four-stretch",
+  "name": "Растяжка ягодиц лёжа («четвёрка»)",
+  "en": "Supine figure-four stretch",
+  "aliases": [
+   "четвёрка",
+   "растяжка грушевидной мышцы"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине: лодыжка одной ноги лежит на колене другой, руками подтягиваешь нижнее бедро к груди. Время записывай на одну сторону, вторую сторону — следующим подходом.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "pigeon-stretch",
+  "name": "Голубь",
+  "en": "Pigeon stretch",
+  "aliases": [
+   "поза голубя"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Передняя нога согнута и лежит голенью на полу перед тобой, задняя вытянута назад; таз опускается к полу. Время записывай на одну сторону, вторую сторону — следующим подходом.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "butterfly-stretch",
+  "name": "Растяжка «бабочка»",
+  "en": "Butterfly stretch",
+  "aliases": [
+   "бабочка сидя",
+   "сидя стопы вместе"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сидя, стопы соединены, колени разведены в стороны; длинная спина, лёгкий наклон вперёд от таза.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "standing-forward-fold",
+  "name": "Наклон к ногам стоя",
+  "en": "Standing forward fold",
+  "aliases": [
+   "наклон вперёд стоя",
+   "наклон к носкам"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Стоя, ноги прямые или чуть согнуты: наклон вперёд от таза, руки тянутся к полу. Похожее движение — в нормативе ГТО «наклон вперёд стоя на скамье».",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "knees-to-chest",
+  "name": "Колени к груди лёжа",
+  "en": "Knees-to-chest stretch",
+  "aliases": [
+   "подтянуть колени к груди"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине, обхватываешь колени руками и мягко подтягиваешь их к груди. Расслабляет поясницу.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "supine-twist",
+  "name": "Скручивание лёжа на спине",
+  "en": "Supine spinal twist",
+  "aliases": [
+   "скрутка лёжа",
+   "скручивание позвоночника лёжа"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёжа на спине, согнутые колени опускаются в одну сторону, плечи остаются на полу, взгляд в другую сторону. Время записывай на одну сторону, вторую сторону — следующим подходом.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "lat-stretch",
+  "name": "Растяжка широчайших",
+  "en": "Lat stretch",
+  "aliases": [
+   "растяжка широчайшей мышцы",
+   "растяжка спины у опоры"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [
+   "support"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Руки на опоре (скамья, стойка, подоконник), отходишь назад и опускаешь грудь, спина длинная, таз уходит назад. Можно по одной руке.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "triceps-stretch",
+  "name": "Растяжка трицепса за головой",
+  "en": "Overhead triceps stretch",
+  "aliases": [
+   "растяжка трицепса"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Рука согнута за головой, ладонь на лопатке; другая рука мягко тянет локоть к центру. Время записывай на одну сторону, вторую сторону — следующим подходом.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "neck-side-stretch",
+  "name": "Растяжка шеи в сторону",
+  "en": "Neck side stretch",
+  "aliases": [
+   "наклон головы к плечу",
+   "растяжка шеи"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сидя или стоя, плечи опущены: ухо медленно тянется к плечу, без помощи рук или с лёгким касанием ладонью. Время записывай на одну сторону, вторую сторону — следующим подходом.",
+  "groupIds": [
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "wrist-stretch",
+  "name": "Растяжка запястий и предплечий",
+  "en": "Wrist and forearm stretch",
+  "aliases": [
+   "растяжка запястий",
+   "растяжка предплечий"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прямая рука перед собой, ладонь вверх или вниз; другой рукой мягко отводишь пальцы на себя. Полезна при отжиманиях, упорах и боксе.",
+  "groupIds": [
+   "cooldown",
+   "mobility",
+   "warmup"
+  ]
+ },
+ {
+  "id": "deep-squat-hold",
+  "name": "Удержание глубокого приседа",
+  "en": "Deep squat hold",
+  "aliases": [
+   "глубокий присед удержание",
+   "сидеть в приседе"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Опускаешься в самый глубокий присед, который удобен: пятки на полу, спина длинная, локти мягко разводят колени. Можно держаться за опору.",
+  "groupIds": [
+   "cooldown",
+   "mobility",
+   "warmup"
+  ]
+ },
+ {
+  "id": "foam-rolling",
+  "name": "Прокатка на массажном ролике",
+  "en": "Foam rolling",
+  "aliases": [
+   "мфр",
+   "ролл",
+   "массажный ролик"
+  ],
+  "category": "Мобильность, растяжка и равновесие",
+  "equipment": [
+   "foam_roller"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Медленно прокатываешь мышцы весом тела на ролике: бёдра, икры, ягодицы, верх спины. Записывай время; какие мышцы — можно отметить в заметке.",
+  "groupIds": [
+   "warmup",
+   "cooldown",
+   "mobility"
+  ]
+ },
+ {
+  "id": "box-jump",
+  "name": "Прыжок на тумбу",
+  "en": "Box jump",
+  "aliases": [
+   "запрыгивание на тумбу",
+   "прыжки на ящик"
+  ],
+  "category": "С опорой, перекладиной или петлями",
+  "equipment": [
+   "plyo_box"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжок с двух ног на устойчивую тумбу с мягким приземлением в полуприсед; вниз — шагом. Высоту тумбы можно отметить в заметке.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "jump-squat",
+  "name": "Выпрыгивание из приседа",
+  "en": "Jump squat",
+  "aliases": [
+   "прыжок из приседа",
+   "присед с выпрыгиванием"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Полуприсед и прыжок вверх, приземление мягко на переднюю часть стопы с переходом в следующий присед.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "jump-lunge",
+  "name": "Выпады в прыжке",
+  "en": "Jump lunge",
+  "aliases": [
+   "прыжки в выпаде",
+   "смена ног в выпаде"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Из выпада выпрыгиваешь вверх и в воздухе меняешь ноги, мягко приземляясь в выпад на другую ногу.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "medball-slam",
+  "name": "Бросок медбола в пол",
+  "en": "Medicine ball slam",
+  "aliases": [
+   "слэм",
+   "броски мяча в пол",
+   "слэмбол"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "medicine_ball"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Мяч над головой — и резкий бросок в пол перед собой всем телом. Нужен мяч, который не отскакивает (слэмбол). Впиши вес мяча.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "medball-rotational-throw",
+  "name": "Бросок медбола в стену с поворотом",
+  "en": "Medicine ball rotational throw",
+  "aliases": [
+   "боковой бросок медбола",
+   "бросок с разворотом"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "medicine_ball"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Стоя боком к стене: замах мячом к дальнему бедру и бросок в стену поворотом таза и корпуса. Повторы на одну сторону.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "medball-chest-pass",
+  "name": "Бросок медбола от груди в стену",
+  "en": "Medicine ball chest pass",
+  "aliases": [
+   "передача медбола от груди"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "medicine_ball"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Стоя лицом к стене, мяч у груди: резкий толчок двумя руками в стену и ловля отскока.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "wall-ball",
+  "name": "Бросок мяча в мишень из приседа",
+  "en": "Wall ball",
+  "aliases": [
+   "валбол",
+   "броски мяча в стену из приседа"
+  ],
+  "category": "Медбол и фитбол",
+  "equipment": [
+   "medicine_ball"
+  ],
+  "profile": "load_reps",
+  "loadBasis": "single_implement",
+  "scope": "app",
+  "description": "Присед с мячом у груди и на подъёме бросок вверх в мишень на стене; ловишь мяч и сразу уходишь в следующий присед.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "battle-ropes",
+  "name": "Канаты",
+  "en": "Battle ropes",
+  "aliases": [
+   "волны канатами",
+   "боевые канаты"
+  ],
+  "category": "Функциональный тренинг",
+  "equipment": [
+   "battle_rope"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Волны тяжёлыми канатами: обеими руками одновременно или поочерёдно, ноги в полуприседе. Обычно интервалами. Записывай время.",
+  "groupIds": [
+   "gym",
+   "cardio"
+  ]
+ },
+ {
+  "id": "sled-push",
+  "name": "Толкание саней",
+  "en": "Sled push",
+  "aliases": [
+   "толкать сани",
+   "прогулка с санями"
+  ],
+  "category": "Функциональный тренинг",
+  "equipment": [
+   "sled"
+  ],
+  "profile": "loaded_carry",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Толкаешь нагруженные сани руками на рукоятях, корпус наклонён, короткие мощные шаги. Записывай вес блинов на санях, дистанцию и время.",
+  "groupIds": [
+   "gym"
+  ]
+ },
+ {
+  "id": "sled-pull",
+  "name": "Тяга саней",
+  "en": "Sled pull",
+  "aliases": [
+   "тянуть сани",
+   "тяга саней лицом"
+  ],
+  "category": "Функциональный тренинг",
+  "equipment": [
+   "sled"
+  ],
+  "profile": "loaded_carry",
+  "loadBasis": "total_external",
+  "scope": "app",
+  "description": "Тянешь нагруженные сани за ремень или канат, шагая назад или вперёд. Записывай вес блинов на санях, дистанцию и время.",
+  "groupIds": [
+   "gym"
+  ]
  }
 ]
