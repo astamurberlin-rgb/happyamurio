@@ -29,7 +29,7 @@ for(const e of handled)assert.ok(Array.isArray(e.handles)&&e.handles.length>=2&&
 const {exercises:_x,equipment:_q,...rest}=seed;
 assert.equal(seed.equipment.outdoor_machine,'Уличный силовой тренажёр','Library 2.9 adds only the outdoor machine equipment');
 for(const [k,v] of Object.entries(combatEquipment))assert.equal(seed.equipment[k],v,'Library 2.10 combat equipment: '+k);
-assert.equal(hash({exercises:[],workouts:rest.workouts,measurements:rest.measurements,activities:rest.activities,equipment:Object.fromEntries(Object.entries(seed.equipment).filter(([k])=>k!=='outdoor_machine'&&!Object.hasOwn(combatEquipment,k))),icons:rest.icons,rawMeasurements:rest.rawMeasurements}),'48ee79e10637e19d4bc8b1d0a08a787e31ed5a65188ae08ef58c47e497f9df17','All non-exercise seed content (incl. equipment from the library) remains unchanged');
+assert.equal(hash({exercises:[],workouts:rest.workouts,measurements:rest.measurements,activities:rest.activities,equipment:Object.fromEntries(Object.entries(seed.equipment).filter(([k])=>k!=='outdoor_machine'&&!Object.hasOwn(combatEquipment,k))),icons:rest.icons,rawMeasurements:rest.rawMeasurements}),'879bff22476061537b060c52da42acf431d29fe5fc3964b6a7136abdb58b2396','All non-exercise seed content (incl. equipment from the library) remains unchanged; 10.12.2026 (Астамур): activities gained «Муай-тай» and «MMA»');
 assert.deepEqual(added.map(e=>e.id),expectedIds,'Only the currently approved additions exist');
 assert.equal(hash(added.slice(0,3)),'d484d073dec169e0a4bb726601db54dc2558c42c967cf6f9ee2ddc2571eed7ee','The first three reviewed additions remain exactly unchanged');
 assert.equal(hash(Object.fromEntries(Object.entries(muscles).filter(([id])=>!expectedIds.includes(id)&&!outdoorIds.includes(id)&&!combatIds.includes(id)))),'9ab5d6a29681da18df70eb218e63734f7e3921edc08a24b83c803bee387e29b2','All old muscle-map entries remain unchanged');
@@ -37,9 +37,11 @@ assert.deepEqual(Object.keys(muscles).filter(id=>!old.some(e=>e.id===id)),[...ex
 assert.deepEqual(combat.map(e=>e.id),combatIds,'Only the eight combat exercises follow the outdoor machines');
 for(const e of combat){
   assert.equal(e.category,'Единоборства');assert.deepEqual(e.groupIds,['combat']);assert.equal(e.scope,'app');assert.equal(e.profile,'duration');assert.equal(e.loadBasis,null);
-  assert.ok(e.equipment.every(k=>Object.hasOwn(seed.equipment,k)));assert.ok(muscles[e.id]?.length);assert.ok(e.aliases.length>0);assert.match(e.description,/3 раунда по 3:00 с отдыхом 1:00/);
-  assert.deepEqual(e.defaultSets.map(s=>[s.seconds,s.restSeconds,s.type]),[[180,60,'main'],[180,60,'main'],[180,60,'main']],'Three rounds of 3:00 with 1:00 rest');
-  assert.deepEqual(e.timerConfig,{mode:'intervals',workSeconds:180,restSeconds:60,rounds:3},'Rounds open with the interval timer');
+  assert.ok(e.equipment.every(k=>Object.hasOwn(seed.equipment,k)));assert.ok(muscles[e.id]?.length);assert.ok(e.aliases.length>0);assert.match(e.description,e.id==='combat-sparring'?/один раунд 3:00 с отдыхом 1:00/:/3 раунда по 3:00 с отдыхом 1:00/);
+  // Library 2.11 (Астамур, 10.12.2026): sparring opens with one round, the other seven keep three.
+  const rounds=e.id==='combat-sparring'?1:3;
+  assert.deepEqual(e.defaultSets.map(s=>[s.seconds,s.restSeconds,s.type]),Array.from({length:rounds},()=>[180,60,'main']),'Rounds of 3:00 with 1:00 rest: '+e.id);
+  assert.deepEqual(e.timerConfig,{mode:'intervals',workSeconds:180,restSeconds:60,rounds},'Rounds open with the interval timer');
 }
 assert.deepEqual(outdoor.map(e=>e.id),outdoorIds,'Only the six outdoor machines follow the reviewed additions');
 for(const e of outdoor){

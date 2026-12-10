@@ -495,3 +495,38 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 /* Заметка о тренировке темнее, чтобы текст читался (08.12.2026; отступление: своё значение Sport, токена нет). */
 :root{--sport-note-bg:rgba(4,40,80,.18)}
 #active-note,textarea#active-note,.active-note,[name="active-note"]{background:var(--sport-note-bg)!important}
+
+/* 30. Виджет тренировки в карточке программы (Астамур 09.12.2026) */
+.wf-card-bar{margin-bottom:var(--happy-space-16)}
+.wf-card-bar .wf-card-go{width:150px!important;min-height:41px;padding:10px 14px}
+.wf-card-busy{display:grid;min-width:0;padding-left:var(--happy-space-8)}
+.wf-card-busy small{opacity:.75;font-size:12px}
+.wf-card-busy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.active-workout>.workout-overview .current-bar>[data-action="finish"]{width:150px!important}
+.wf-from-card .active-workout>:not(.workout-overview){animation:wf-from-card .35s ease-out both}
+@keyframes wf-from-card{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.wf-from-card .active-workout>:not(.workout-overview){animation:none}}
+.wf-card-edit-src{display:none!important}
+/* Лист программы с виджетом — во весь экран до самого верха, как начатая тренировка (Астамур 09.12.2026):
+   при старте лист не меняет размер, меняется только содержимое. */
+.panel-screen:has(.wf-card-bar){top:0;bottom:0;height:100dvh;max-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top)}
+.panel-screen:has(.wf-card-bar)::after{border-radius:0}
+.panel-screen:has(.wf-card-bar)>.panel-body{padding-top:8px}
+/* 32. Меню ⋯ виджета — по ширине пунктов, правым краем под ⋯ (Астамур 09.12.2026) */
+.exercise-menu.wf-ex-menu.wf-bar-menu{right:auto;width:max-content;max-width:calc(100vw - 16px)}
+/* 33. Меню ⋯: градиент размером с экран, виден срез под меню (Астамур 09.12.2026) */
+.exercise-menu.wf-ex-menu{background:var(--hs-sheet-bg) var(--wf-menu-x,0) var(--wf-menu-y,0)/100vw 100dvh no-repeat}
+/* Вечер 09.12: название → виджет → «Упражнения» (Астамур) */
+.wf-detail-heading+.wf-card-bar{margin:0 0 var(--happy-space-16)}
+.active-workout>.wf-active-heading{margin:0 0 -2px}
+.active-workout>.wf-active-title{margin:0 0 -6px}   /* отступы как в карточке программы: у тренировки зазор 16 между блоками */
+
+/* 34. «Выбрать» в ⋯ виджета (Астамур 10.12.2026): кружок справа вместо ⋯ — та же птичка 30 в зоне 44, что у подхода;
+ *     отмеченный — белый кружок с галочкой цвета приложения. Содержимое карточки не нажимается: тап по карточке отмечает её. */
+.wf-plan.is-selecting .wf-plan-card{cursor:pointer}
+.wf-plan.is-selecting .wf-plan-body{pointer-events:none}
+.wf-sel-check{flex:none;align-self:center;margin:0}
+.wf-sel-check .set-tick{visibility:hidden}
+.wf-sel-check.is-on .set-dot{background:var(--happy-ink);color:var(--happy-accent)}
+.wf-sel-check.is-on .set-ring{visibility:hidden}
+.wf-sel-check.is-on .set-tick{visibility:visible}

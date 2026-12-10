@@ -93,16 +93,24 @@ customExercise=function(id){
   if(!id&&sheetKind==='picker'&&$('#overlay'))return openNestedSheet('active-picker','К выбору упражнения',()=>customExerciseBeforeNest(id));
   return customExerciseBeforeNest(id);
 };
-// Расписание из списка тренировок или из листа занятия («Изменить всю серию»).
+// Расписание из списка тренировок или из листа занятия («Изменить всю серию»). Из занятия — без «← К занятию»:
+// назад к занятию ведёт ручка листа, смахивание (Астамур 08.12.2026).
 const openScheduleBeforeNest=openScheduleSheet;
-openScheduleSheet=function(id){
+// Значок тренировки слева от названия, как в листе программы (Астамур 09.12.2026).
+function scheduleSheetIcon(id){
+  const top=$('#modal-root #schedule-form')?.closest('.sheet')?.querySelector('.sheet-top');const t=templates().find(t=>t.id===id);
+  if(!top||!t||top.querySelector('.wf-detail-icon')||typeof wfDetailIcon!=='function')return;
+  top.classList.add('schedule-sheet-top');top.insertAdjacentHTML('afterbegin',`<span class="wf-detail-icon" aria-hidden="true">${wfDetailIcon(t)}</span>`);
+}
+openScheduleSheet=function(id){const r=openScheduleNested(id);scheduleSheetIcon(id);return r;};
+function openScheduleNested(id){
   const from=$('#modal-root .sheet');
-  // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки» и без строки
-  // с названием; закрыл или сохранил — снова главный экран.
-  if(from?.querySelector('.section-list [data-action="plan-template"]')){const r=openScheduleBeforeNest(id);$('#schedule-form>.sheet-info')?.remove();return r;}
-  if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','К занятию',()=>openScheduleBeforeNest(id));
+  // Мелочи аудита 18.11.2026 (Астамур): из списка «Добавить в расписание» — без «← К выбору тренировки»; закрыл или
+  // сохранил — снова главный экран. С 08.12.2026 название тренировки — заголовок листа, «Расписание» мелко под ним, везде.
+  if(from?.querySelector('.section-list [data-action="plan-template"]'))return openScheduleBeforeNest(id);
+  if(from?.querySelector('#occurrence-form'))return openNestedSheet('occurrence','',()=>openScheduleBeforeNest(id));
   return openScheduleBeforeNest(id);
-};
+}
 // Группа из списка групп в Настройках. «Сохранить» и «Удалить» возвращают в обновлённый список.
 const editGroupBeforeNest=editGroup;
 editGroup=function(id){
@@ -137,7 +145,8 @@ window.addEventListener('click',e=>{
 /* Мелочи аудита 18.11.2026 (Астамур): долгое нажатие на тренировку на главной и в Библиотеке → «Мои тренировки» —
    меню «Начать тренировку», чтобы не открывать её, когда смотреть содержимое не нужно. Короткое нажатие — как было. */
 {let hold=null,swallowClickUntil=0;
- const rowOf=t=>t?.closest?.('.home-favorite[data-action],.template-library-row[data-action="preview-template"]');
+ // 09.12.2026: на главной долгое нажатие теперь переставляет тренировки (workout-flow.js, слой 31), меню только в Библиотеке.
+ const rowOf=t=>t?.closest?.('.template-library-row[data-action="preview-template"]');
  const stop=()=>{if(hold){clearTimeout(hold.timer);hold=null}};
  // Меню выезжает снизу, как «Загрузить отчёты» в Day по «+» в нижнем меню (Астамур 18.11.2026): лист во всю ширину,
  // нижнее меню остаётся поверх, название тренировки и две кнопки.
