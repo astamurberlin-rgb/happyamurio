@@ -61,7 +61,7 @@ assert.equal(new Set(K.foods.map(f=>f.id)).size,K.foods.length,'коды кав�
 // 2. Магазин
 const shop=await read('collections.js'),sources=await read('sources.js');
 const ids=[...shop.matchAll(/\{id:'([A-Z]+)'(?:,source:'([A-Z]+)')?,name:'([^']+)',image:'([^']+)'/g)];
-assert.deepEqual(ids.map(m=>m[1]),['SUPP','UZBEK','KAV','DESSERT','PRESERVE','HM','BLS','USDA','MEXT','KFCT']);
+assert.deepEqual(ids.map(m=>m[1]),['SUPP','UZBEK','KAV','DESSERT','PRESERVE','GAME','HM','BLS','USDA','MEXT','KFCT']);
 assert.equal(ids.find(m=>m[1]==='KAV')[2],'HM','кавказская кухня — в составе Happy Meal, без своего переключателя');
 for(const m of ids){const id=m[2]||m[1];assert.ok(sources.includes("{id:'"+id+"'"),'каталог есть в MealSources: '+id);assert.ok(await exists(m[4]),'обложка в выпуске: '+m[4])}
 const shopCode=shop.replace(/\/\*[\s\S]*?\*\//g,'');
