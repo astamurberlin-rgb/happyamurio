@@ -15,7 +15,8 @@ function exerciseVideoHtml(id){
  <p class="ex-video-credit">Видео: ${esc(v.owner)} · <a href="${esc(v.creditUrl)}" target="_blank" rel="noopener">${esc(host)}</a></p>`;
 }
 function techniqueSource(p){
- if(!p.refs?.length)return p.tag==='Т'?'тренерская практика':'';
+ // Без источника подписи нет: пометка «тренерская практика» только в данных и документах (Астамур 11.12.2026).
+ if(!p.refs?.length)return '';
  return [...new Set(p.refs.map(k=>String(exerciseTechnique.sources[k]?.org||k).split(' (')[0]))].join(' · ');
 }
 // change — замена разделов (у варианта хвата без своей техники — своё исходное положение, exercise-families.js).
