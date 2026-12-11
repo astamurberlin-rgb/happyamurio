@@ -129,6 +129,7 @@ with sync_playwright() as p:
         catalog_lang = s.get("catalog_lang")
         if catalog_lang:
             old_catalog_lang = page.evaluate("(lang)=>{const old=DB.catalogLang||'ru';DB.catalogLang=lang;rebuildLib();return old}", catalog_lang)
+        if s.get("setup"): page.evaluate(s["setup"])
         if s.get("fav"): page.evaluate(FAV, s["fav"])
         if s.get("chip"): page.evaluate(CHIP, s["chip"])
         html, asked = "", False
@@ -148,6 +149,8 @@ with sync_playwright() as p:
         if s.get("rendered_reply"):
             html = page.evaluate("(h)=>MealBot.renderGroups(D,h)", html)
         verdict, why = judge(s, recs, asked, html)
+        if s.get("want_state") and not page.evaluate(s["want_state"]):
+            verdict, why = "ошибка", "состояние приложения не совпало"
         if before_question is not None and (before_question != recs or r.get("pend") or r.get("ask")):
             verdict, why = "ошибка", "вопрос изменил дневник или открыл черновик"
         out["rows"].append({"id": s["id"], "now": verdict, "why": why, "records": ["%s %s г %s" % (r["n"], r["g"], r["t"] or "") for r in recs], "reply": re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", html)).strip()[:300]})
@@ -207,8 +210,10 @@ with sync_playwright() as p:
     FIRST = """(pre)=>{const last=[...D.msgs].reverse().find(m=>m.who==='bot'&&m.html);const box=document.createElement('div');box.innerHTML=last?last.html:'';const b=[...box.querySelectorAll('[data-bot^="'+pre+'"]')][0];if(!b)return {missing:true};MealBot.tap(b.dataset.bot,b.textContent.trim());return {n:1}}"""
     for s in OWN:
         page.clock.set_fixed_time(datetime.datetime.fromisoformat(D0))
+        # Сохранение карточки перечитывает дневник. Загружаем прежние записи перед очисткой сценария.
+        page.evaluate("async()=>{saveNow();await MealData.written();adoptRemote(true)}")
         page.evaluate(RESET)
-        page.evaluate("()=>{DB.days={};DB.foods=[];rebuildLib();save();saveNow();return true}")
+        page.evaluate("async()=>{DB.foods=[];rebuildLib();save();saveNow();return MealData.written()}")
         html = ""
         for m in s["msgs"]:
             if isinstance(m, dict) or m in ("@first", "@suggest"):   # @first — первый похожий из базы, @suggest — название, как услышал

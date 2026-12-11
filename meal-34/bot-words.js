@@ -54,12 +54,15 @@ window.MealBotWords=(function(){
   /* разбор фразы: {x, y, mk} — x слово человека, y обычное название; null — не про слова */
   function parse(t,D){
     var mk=rx(D.markers), hasMk=!!(mk&&mk.test(' '+t+' ')), rem=rx(D.remember), hasRem=!!(rem&&rem.test(t)), pl=rx(D.place,'g');
-    var s=t; if(hasMk) s=(' '+s+' ').replace(rx(D.markers,'g'),' ').trim();
+    if(!hasRem&&!hasMk&&rx(D.meal_lead).test(t)) return null;
+    var s=t.replace(rx(D.call_context),''); if(hasMk) s=(' '+s+' ').replace(rx(D.markers,'g'),' ').trim();
     if(hasRem) s=s.replace(rem,'');
     var hasPl=!!(pl&&pl.test(' '+s+' ')); if(hasPl) s=(' '+s+' ').replace(rx(D.place,'g'),' ').trim();
     var ld=rx(D.lead); if(ld) s=s.replace(ld,'');
     s=s.replace(/\s+/g,' ').trim().replace(/^—\s*|\s*—$/g,'');
     var strong=hasMk||hasRem||hasPl, m;
+    m=rx(D.call_recent).exec(s);
+    if(m) return {x:instr(m[1])?fromInstr(m[1]):m[1],y:null,strong:true,mk:true,how:'recent'};
     /* «пышка — это пончик», «пышка значит пончик» */
     m=new RegExp('^([а-яё-]+(?: [а-яё-]+)?) (?:— )?(?:'+D.is_words+')(?: — )?(?: это)? (.+)$').exec(s);
     if(m&&m[1]!=='это'&&!/\d/.test(m[2])&&(strong||words(m[2]).length<=(D.max_words_y||2))) return {x:m[1],y:m[2],strong:strong,mk:hasMk,how:'is'};
@@ -71,6 +74,7 @@ window.MealBotWords=(function(){
     if(m){ var a=m[1], b=m[2];
       if(instr(a)&&!instr(b)) return {x:fromInstr(a),y:nom(b),strong:true,mk:hasMk,how:'call'};
       if(instr(b)&&!instr(a)) return {x:fromInstr(b),y:nom(a),strong:true,mk:hasMk,how:'call'};
+      if(rx(D.object_first.replace('{call}',C)).test(s)) return {x:b,y:nom(a),strong:true,mk:hasMk,how:'call'};
       return {x:null,y:null,strong:true,mk:true,how:'unclear',a:a,b:b} }
     /* «у нас это называется кура» — слово человека названо, обычное — последнее записанное */
     var na=rx(D.named_as); if(na&&na.test(s)&&(strong||/^(?:это|оно|она|он)\s/.test(s))){ var xn=s.replace(na,'').trim(); if(xn&&!/\d/.test(xn)) return {x:xn,y:null,strong:true,mk:true,how:'named'} }
@@ -84,9 +88,13 @@ window.MealBotWords=(function(){
   /* последнее, что бот не узнал: «В базе нет: «пышка»» или вопрос «что это?» */
   function missOf(S){ var wm=S.wordMiss; return wm&&wm.w&&recent(S,wm.turn)?wm:null }
   /* последняя запись в этом диалоге: что человек сказал */
-  function lastSaid(S,chat){
-    for(var i=(S.commits||[]).length-1;i>=0;i--){ var c=S.commits[i]; if(c.undone||!c.add||!c.add.length) continue; if(!recent(S,c.turn)) return null;
+  function lastSaid(S,chat,single){
+    for(var i=(S.commits||[]).length-1;i>=0;i--){ var c=S.commits[i]; if(c.undone||!c.add||!c.add.length) continue; if(!recent(S,c.turn)||single&&(c.add.length!==1||S.turn-c.turn!==1)) return null;
       var a=c.add[c.add.length-1], l=a.line||{};
+      if(single){
+        var items=(DB.days[a.date]||{}).items||[], saved=items.find(function(x){return x.id===a.item.id});
+        return saved&&FOODS[saved.fid]?clean(FOODS[saved.fid].n):null;
+      }
       /* как человек сказал («курица 150 г» → «курица»), а не как бот назвал («мясо курицы») */
       var me=(chat&&chat.msgs||[]).filter(function(x){ return x.who==='me'&&typeof x.text==='string' }), prev=c.add.length===1&&me.length>=2?me[me.length-2].text:'';
       var said=clean(prev||l.raw||'').replace(/[⊙≈⊕⊘▽◇△]/g,' ').split(' ').filter(function(w){ return w&&!/\d/.test(w)&&!/^(?:г|гр|грамм[а-я]*|кг|мл|л|литр[а-я]*|шт|штук[а-я]*|съел[а-я]*|съела|поел[а-я]*|выпил[а-я]*|ел|ела)$/.test(w) }).join(' ');
@@ -162,6 +170,7 @@ window.MealBotWords=(function(){
         var sy=rx(D.strip_y), y=pa&&pa.y||t; while(sy&&sy.test(y)) y=y.replace(sy,'');
         if(y&&!/\d/.test(y)&&known(y)) return define(chat,S,D,wa.w,y,wa.miss) } }
     if((D.list||[]).some(function(r){ var re=rx(r); return re&&re.test(t) })) return {html:listHTML(D)};
+    if(rx(D.manage_all).test(nz(t))) return {html:listHTML(D)+p(esc(D.manage_hint))+chips([['go:settings',D.manage_button]])};
     var fa=rx(D.forget_all); if(fa&&fa.test(t)){ var n=entries().length; if(!n) return {html:p(esc(D.list_empty))}; if(guard()) return {html:p(esc(D.sign_in))};
       var all=JSON.parse(JSON.stringify(store())); DB.words={}; RC={}; saveAll();
       return {html:p(esc(T(D.forgot_all,{n:n})))+undo(function(){ if(guard()||entries().length) return false; DB.words=all; RC={}; saveAll(); return true })} }
@@ -173,7 +182,7 @@ window.MealBotWords=(function(){
       /* без «я так называю», «запомни», «у нас»: «пышка — это пончик» — только если слово человека бот не знает, а обычное знает */
       if(!r.strong&&(known(r.x)||!known(r.y)||bad(D,r.x))) return null;
       return define(chat,S,D,r.x,r.y,miss&&reOf(plain(r.x)).test(' '+nz(miss.raw)+' ')?miss:null) }
-    if(r.x&&!r.y){ var ls=lastSaid(S,chat); if(ls&&keyOf(ls)!==keyOf(r.x)&&known(ls)) return define(chat,S,D,r.x,ls,null);
+    if(r.x&&!r.y){ var ls=lastSaid(S,chat,r.how==='recent'); if(ls&&keyOf(ls)!==keyOf(r.x)&&known(ls)) return define(chat,S,D,r.x,ls,null);
       if(!fit(D,plain(r.x))) return {html:p(esc(D.too_long))};
       S.wordAsk={w:plain(r.x),turn:S.turn||0,miss:null}; return {html:p(esc(T(D.ask_target,{x:plain(r.x)})))} }
     if(!r.x&&r.y){ if(miss) return define(chat,S,D,miss.w,r.y,miss);
@@ -190,5 +199,5 @@ window.MealBotWords=(function(){
     if(a[1]==='forget'&&a[2]){ var k=a.slice(2).join(':'); return forget(D,k,k) }
     return null;
   }
-  return {apply:apply,say:say,tap:tap,forget:forgetWord,list:function(){ return entries().map(function(x){ return {word:x.e.w,to:x.e.to} }) }};
+  return {apply:apply,say:say,tap:tap,forget:forgetWord,listReply:function(){return listHTML(W())},list:function(){ return entries().map(function(x){ return {word:x.e.w,to:x.e.to} }) }};
 })();
