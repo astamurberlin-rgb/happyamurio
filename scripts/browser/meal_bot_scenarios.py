@@ -5528,4 +5528,15 @@ S += [
     dict(id="Уф-19", clock=D, mode="rec", msgs=["10 г olivenöl"], want=[("масло олив", 10)]),
     dict(id="Уф-20", clock=D, mode="rec", msgs=["нерафинированное оливковое масло 10 г"], want=[("масло олив", 10)]),
     dict(id="Уф-21", clock=D, mode="rec", msgs=["ложка оливкового масла extra virgin"], want=[("масло олив", None)]),
+    # 10.12.2026, Астамур: дичь — слова к тому, что уже есть в базах (словарь, alias_moose/boar/hare/bear/reindeer, generic game_meat/wild_goose)
+    dict(id="Дч-01", clock=D, mode="rec", msgs=["лосятина 200 грамм"], want=[("лось", 200)]),
+    dict(id="Дч-02", clock=D, mode="rec", msgs=["кабанятина 200 г"], want=[("кабанин", 200)]),
+    dict(id="Дч-03", clock=D, mode="rec", msgs=["кабан тушёный 250 г"], want=[("кабанин туш", 250)]),
+    dict(id="Дч-04", clock=D, mode="rec", msgs=["заяц 200 г"], want=[("зайчатин", 200)]),
+    dict(id="Дч-05", clock=D, mode="rec", msgs=["медвежатина 200 г"], want=[("медвед", 200)]),
+    dict(id="Дч-06", clock=D, mode="rec", msgs=["северный олень 200 г"], want=[("оленина северн", 200)]),
+    dict(id="Дч-07", clock=D, msgs=["дичь 200 г"], mode="none", ask=True),
+    dict(id="Дч-08", clock=D, msgs=["гусь дикий 200 г"], mode="none", ask=True),
+    dict(id="Дч-09", clock=D, mode="rec", msgs=["морской заяц 100 г"], want=[("морской заяц", 100)]),
+    dict(id="Дч-10", clock=D, mode="rec", msgs=["кабаноси 50 г"], want=[("кабаноси", 50)]),
 ]
