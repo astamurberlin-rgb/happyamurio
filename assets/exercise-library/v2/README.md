@@ -6,7 +6,7 @@ v2 = v1 (версия 1.2) + раздел «Уличные тренажёры» 
 
 ## Файлы
 
-- `exercises.json`, `equipment.json`, `exercise-muscles.json`, `families.json` — как в v1 1.2; с версии 2.9 в первые три добавлен раздел «Уличные тренажёры» (6 упражнений, оборудование `outdoor_machine`), с 2.10 — «Единоборства» (8 упражнений, оборудование `heavy_bag`, `focus_mitts`, `boxing_gloves`, `jump_rope`, `punching_dummy`, `speed_bag`, `double_end_bag`). `families.json` — байт в байт v1.
+- `exercises.json`, `equipment.json`, `exercise-muscles.json`, `families.json` — как в v1 1.2; с версии 2.9 в первые три добавлен раздел «Уличные тренажёры» (6 упражнений, оборудование `outdoor_machine`), с 2.10 — «Единоборства» (8 упражнений, оборудование `heavy_bag`, `focus_mitts`, `boxing_gloves`, `jump_rope`, `punching_dummy`, `speed_bag`, `double_end_bag`). `families.json` — байт в байт v1 до 2.13; с 2.14 у подтягиваний шесть хватов (добавлен нейтральный, бывшая отдельная карточка) и второй ряд «Вид» (`kinds`: свой вес, с весом, с резинкой, в гравитроне), `cards` пуст.
 - `technique.json` — техника упражнений. Один формат для всех; его читают приложение и бот Sport.
 - `technique-check.json` — внутренняя сверка пунктов «Т» с ACE (подтверждён / спорный / нет подтверждения), с 2.13. Приложение её не грузит, подписей в интерфейсе нет (решение Астамура 11.12.2026).
 - `manifest.json` — версия, счётчики, размер и SHA-256 каждого файла.

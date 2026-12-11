@@ -10,7 +10,7 @@ pulseCard=function(){return state.demoPulse?pulseCardBeforeAudit():''};
 const exerciseCardBeforeAudit=exerciseCard;
 exerciseCard=function(e,action='exercise-detail'){
  const html=exerciseCardBeforeAudit(e,action),names=Object.fromEntries(muscleGroups),muscles=(typeof exerciseMuscles==='function'?exerciseMuscles(e):[]).map(k=>names[k]).filter(Boolean);
- if(!muscles.length)return html;
+ if(!muscles.length||e.familyRow)return html;
  const line=(e.familyNote?e.familyNote+' · ':'')+muscles.join(' · ').toLowerCase().replace(/^./,c=>c.toUpperCase())+(e.scope==='user'?' · Моё':'');
  return html.replace(/<small>[\s\S]*?<\/small>/,()=>`<small>${esc(line)}</small>`);
 };
@@ -250,9 +250,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-action="pi
    На window: выбор в «Мои тренировки» (template-picker.js) слушает document раньше и иначе добавил бы сразу. */
 window.addEventListener('click',e=>{
  const card=e.target.closest('#picker-results .exercise-card[data-action="pick-exercise"],#template-picker-results .exercise-card[data-action="template-pick-exercise"]');if(!card)return;
- const family=exerciseFamily(card.dataset.id);if(!family)return;e.preventDefault();e.stopImmediatePropagation();
+ const family=card.hasAttribute('data-family-row')?null:exerciseFamily(card.dataset.id);if(!family)return;e.preventDefault();e.stopImmediatePropagation();
  const open=card.nextElementSibling?.classList.contains('picker-variants');document.querySelectorAll('.picker-variants').forEach(x=>x.remove());document.querySelectorAll('.exercise-card[aria-expanded]').forEach(x=>x.removeAttribute('aria-expanded'));if(open)return;
- const hidden=new Set(state.archivedExercises||[]),variants=family.variants.filter(v=>exercise(v.exerciseId)&&!hidden.has(v.exerciseId));
+ const hidden=new Set(state.archivedExercises||[]),variants=[...family.variants,...familyKinds(family)].filter(v=>exercise(v.exerciseId)&&!hidden.has(v.exerciseId));
  card.insertAdjacentHTML('afterend',`<div class="picker-variants" role="group" aria-label="${esc(family.name)}: выбери вариант"><small>Выбери вариант${family.variantNoun?' '+esc(family.variantNoun):''}</small>${variants.map(v=>`<button type="button" class="picker-variant" data-action="${card.dataset.action}" data-id="${esc(v.exerciseId)}">${esc(v.pill||exercise(v.exerciseId).name)}</button>`).join('')}</div>`);
  card.setAttribute('aria-expanded','true');
 },true);
