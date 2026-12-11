@@ -11,7 +11,7 @@ const manifestURL='https://raw.githubusercontent.com/astamurberlin-rgb/happyamur
 const sourceURL=/^https:\/\/raw\.githubusercontent\.com\/astamurberlin-rgb\/happyamurio\/[a-f0-9]{40}\/data\/[a-z0-9.-]+$/;
 const STORE='happy-meal-libraries-v1',INDEX=manifestURL+'?happy-saved=1',LOCK='happy-meal-libraries';
 /* каталог в настройках → его библиотеки */
-const CATALOGS={BLS:['bls'],USDA:['usda','usdaf'],MEXT:['mext'],KFCT:['kfct'],HM:['kav','uzbek','home'],DESSERT:['desserts2'],PRESERVE:['sweet-preserves'],SUPP:['supplements']};   // Meal 29: каталог БАДов
+const CATALOGS={BLS:['bls'],USDA:['usda','usdaf'],MEXT:['mext'],KFCT:['kfct'],CIQUAL:['ciqual'],HM:['kav','uzbek','home'],DESSERT:['desserts2'],PRESERVE:['sweet-preserves'],SUPP:['supplements']};   // Meal 29: каталог БАДов
 const OPTIONAL=['home','usdaf'];
 function included(id,libraries){return !OPTIONAL.includes(id)||Object.prototype.hasOwnProperty.call(libraries,id)}
 /* Не заменяем прежние записи: их читают старые Meal. sweet-preserves2 — новые нутриенты; uzbek2, home2, desserts3 (05.12.2026) —

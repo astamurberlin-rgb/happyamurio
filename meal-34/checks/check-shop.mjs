@@ -61,7 +61,7 @@ assert.equal(new Set(K.foods.map(f=>f.id)).size,K.foods.length,'коды кав�
 // 2. Магазин
 const shop=await read('collections.js'),sources=await read('sources.js');
 const ids=[...shop.matchAll(/\{id:'([A-Z]+)'(?:,source:'([A-Z]+)')?,name:'([^']+)',image:'([^']+)'/g)];
-assert.deepEqual(ids.map(m=>m[1]),['SUPP','UZBEK','KAV','DESSERT','PRESERVE','HM','BLS','USDA','MEXT','KFCT']);
+assert.deepEqual(ids.map(m=>m[1]),['SUPP','UZBEK','KAV','DESSERT','PRESERVE','HM','BLS','USDA','MEXT','KFCT','CIQUAL']);
 assert.equal(ids.find(m=>m[1]==='KAV')[2],'HM','кавказская кухня — в составе Happy Meal, без своего переключателя');
 for(const m of ids){const id=m[2]||m[1];assert.ok(sources.includes("{id:'"+id+"'"),'каталог есть в MealSources: '+id);assert.ok(await exists(m[4]),'обложка в выпуске: '+m[4])}
 const shopCode=shop.replace(/\/\*[\s\S]*?\*\//g,'');
@@ -74,7 +74,7 @@ const goes=[...shopCode.matchAll(/go\(['"]recipes['"]\)/g)];assert.equal(goes.le
 assert.ok(/openSupplements:mode=>\{if\(typeof root\.go==='function'\)root\.go\('recipes'\)/.test(shopCode),'переход — только по «Мои добавки» / «+ Записать», не при запуске');
 assert.ok(shop.includes("'Купить · 2 €'")&&!shop.includes('Тестовая покупка · без оплаты'),'покупка — «Купить · 2 €», без подписи о тестовой покупке (аудит 3, 21.11.2026)');
 /* решение Астамура 20.11.2026: национальные базы не продаём — мы их только перевели, они входят в Meal по умолчанию */
-assert.deepEqual([...shop.matchAll(/\{id:'([A-Z]+)'[^\n]*,base:true\}/g)].map(m=>m[1]),['BLS','USDA','MEXT','KFCT'],'национальные базы отмечены base:true, остальные — нет');
+assert.deepEqual([...shop.matchAll(/\{id:'([A-Z]+)'[^\n]*,base:true\}/g)].map(m=>m[1]),['BLS','USDA','MEXT','KFCT','CIQUAL'],'национальные базы отмечены base:true, остальные — нет');
 assert.ok(/function buyControl\(c\)\{if\(c\.base\)return '';/.test(shopCode)&&/function purchased\(c\)\{return !c\.base&&/.test(shopCode)&&/if\(c\.base\|\|purchased\(c\)\)return;/.test(shopCode)
  &&/\(c\.base\?'':'<span class="cc-price/.test(shopCode)&&/\(c\.base\?'':'<div class="cc-buy-bottom">/.test(shopCode),'у базы нет цены, кнопки «Купить» и отметки «Куплено»');
 // 3. Копия выпуска для работы без интернета
