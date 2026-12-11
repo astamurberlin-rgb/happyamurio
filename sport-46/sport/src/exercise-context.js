@@ -183,13 +183,13 @@ window.addEventListener('keydown',event=>{if(event.key==='Escape'&&closeExercise
 
 /* «Изменить» своё упражнение (Астамур 18.11.2026, голосом: «да»). Та же форма, что при создании: название, что
    записываем, подходы, плеер, группы, вариант, описание, английское название, оборудование. Открывается поверх
-   страницы упражнения, наверху «← К упражнению»; ручка и нажатие мимо — назад к странице, с правками — «Вернуть».
+   страницы упражнения (кнопку «← К упражнению» убрали 11.12.2026 — дубль); ручка и нажатие мимо — назад к странице, с правками — «Вернуть».
    «Сохранить» меняет своё упражнение и снова показывает его страницу на той же вкладке. */
 const ownExerciseEdits=new WeakMap();
 function openOwnExerciseEdit(c){
  const id=c?.variantId||c?.id,e=exercise(id);if(!exerciseIsOwn(e))return;
  const back={id,context:c.context,ei:c.ei,tab:c.tab||'instructions',name:e.name};
- openNestedSheet('own-exercise','К упражнению',()=>openExerciseEditor(id));
+ openNestedSheet('own-exercise','',()=>openExerciseEditor(id));   // без «← К упражнению»: назад — ручка и нажатие мимо (Астамур 11.12.2026)
  const form=$('#modal-root #exercise-config-form');if(!form)return;
  ownExerciseEdits.set(form,back);form.dataset.edit='own';
  const title=$('#modal-root #sheet-title');if(title)title.textContent='Изменить упражнение';
