@@ -25,8 +25,12 @@ export async function loadLibrary(){
     if(f.variants[0].exerciseId!==f.baseExerciseId)throw new Error('The first variant of a family is its base exercise: '+f.id);
     for(const v of f.variants)if(!known(v.exerciseId)||!v.pill||!v.grip||!v.accent)throw new Error('Family variant is incomplete: '+f.id+' / '+v.exerciseId);
     if(new Set(f.variants.map(v=>v.exerciseId)).size!==f.variants.length)throw new Error('Family variant listed twice: '+f.id);
+    // Справочник 2.14: «kinds» — вид упражнения того же движения (свой вес, с весом, с резинкой, в гравитроне), второй ряд
+    // чипов в карточке. exerciseId null — «свой вес»: тот хват, что выбран в первом ряду.
+    const kinds=f.kinds||[];if(!Array.isArray(kinds))throw new Error('Family kinds are not a list: '+f.id);
+    for(const k of kinds)if(!k.pill||(k.exerciseId!==null&&!known(k.exerciseId))||f.variants.some(v=>v.exerciseId===k.exerciseId))throw new Error('Family kind is incomplete: '+f.id+' / '+k.exerciseId);
   }
-  const cards=familyFile.cards||[],inFamily=new Set(families.flatMap(f=>[...f.variants.map(v=>v.exerciseId),...(f.retiredExerciseIds||[])]));
+  const cards=familyFile.cards||[],inFamily=new Set(families.flatMap(f=>[...f.variants.map(v=>v.exerciseId),...(f.kinds||[]).map(k=>k.exerciseId).filter(Boolean),...(f.retiredExerciseIds||[])]));
   for(const c of cards){
     if(!known(c.exerciseId)||!c.name||!c.page||!c.grip||!c.accent||!families.some(f=>f.id===c.techniqueFrom&&f.page===c.page))throw new Error('Exercise card is incomplete: '+c.exerciseId);
     if(inFamily.has(c.exerciseId))throw new Error('An exercise is either a pill of a family or a card of its own: '+c.exerciseId);

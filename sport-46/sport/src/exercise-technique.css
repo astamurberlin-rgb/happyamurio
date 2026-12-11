@@ -23,3 +23,5 @@
 .ex-tech-refs a{color:inherit}
 /* Sport 46.16: чипы хвата у подтягиваний — общие чипы Sport (.chips), над техникой. */
 .ex-grip-chips{padding:var(--happy-space-3) 0}
+/* Справочник 2.14: у подтягиваний два ряда чипов с подписями «Хват» и «Вид» (подпись как заголовок этапа техники). */
+.ex-chip-label{margin:var(--happy-space-3) 0 0;font-size:var(--happy-type-small-heading-size);font-weight:var(--happy-type-small-heading-weight);color:var(--happy-muted)}

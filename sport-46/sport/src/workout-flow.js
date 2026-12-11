@@ -1080,7 +1080,14 @@ function wfNameHit(e,q){
 function wfSearchRank(list,q){
  if(!String(q||'').trim())return list;
  const rows=list.map((e,i)=>[e,wfSearchScore(e,q),i]),top=Math.max(0,...rows.map(r=>r[1]));
- return rows.filter(r=>r[1]>0&&(top<2||r[1]>=2)).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(r=>r[0]);
+ const kept=rows.filter(r=>r[1]>0&&(top<2||r[1]>=2));
+ // Справочник 2.14: строки хватов и видов («Подтягивания · вариант») идут сразу под карточкой семейства; место группы —
+ // по лучшей из её строк.
+ const familyOf=r=>r[0].familyRow?(exerciseFamily(r[0].id)?.id||null):r[0].familyId||null,best={};
+ for(const r of kept){const f=familyOf(r);if(f)best[f]=Math.max(best[f]||0,r[1])}
+ const card=new Set(kept.filter(r=>r[0].familyId&&!r[0].familyRow).map(r=>r[0].familyId));
+ const lead=kept.filter(r=>!r[0].familyRow||!card.has(familyOf(r))).sort((a,b)=>((familyOf(b)&&card.has(familyOf(b))?best[familyOf(b)]:b[1])-(familyOf(a)&&card.has(familyOf(a))?best[familyOf(a)]:a[1]))||a[2]-b[2]);
+ return lead.flatMap(r=>r[0].familyId&&!r[0].familyRow?[r[0],...kept.filter(x=>x[0].familyRow&&familyOf(x)===r[0].familyId).sort((a,b)=>a[2]-b[2]).map(x=>x[0])]:[r[0]]);
 }
 {const resultsBeforeRank=templateExerciseResults;templateExerciseResults=function(q=''){return wfSearchRank(resultsBeforeRank(q),q);};}
 {const filteredBeforeRank=filteredExercises;filteredExercises=function(q=query){return wfSearchRank(filteredBeforeRank(q),q);};}
