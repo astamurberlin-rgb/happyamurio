@@ -22,3 +22,5 @@ HAPPY_REPO=/путь/к/happyamurio HAPPY_OUT=out python3 -I desserts_build.py
 | `desserts_build.py` | Две сборки USDA: чизкейк с клубникой 90 + 10 г и брауни с мороженым 60 + 40 г |
 | `usda_foundation_build.py` | Снимок USDA Foundation Foods из проверенного ZIP. Запуск `python3 -I tools/usda_foundation_build.py --archive <zip> --out <папка>` из корня |
 | `ciqual_build.py` | Сборка Ciqual 2025 из пяти XML ANSES с проверкой SHA-256 и таблицы названий |
+| `cofid_build.py` | Сборка CoFID 2021 из книги с проверкой SHA-256 и полноты данных. Запуск `python3 -I tools/cofid_build.py --book <xlsx> --out <папка>` из корня |
+| `cofid_names_check.py` | Проверка уникальности русских названий CoFID, поисковых имён и правил глоссария. Запуск `python3 -I tools/cofid_names_check.py` из корня |

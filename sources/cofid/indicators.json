@@ -1,0 +1,2303 @@
+{
+  "WATER": {
+    "header": "Water (g)",
+    "nameRu": "Вода",
+    "unit": "г",
+    "counts": [
+      2856,
+      7,
+      24
+    ],
+    "key": "water",
+    "standard": true,
+    "factor": 1
+  },
+  "TOTNIT": {
+    "header": "Total nitrogen (g)",
+    "nameRu": "Общий азот",
+    "unit": "г",
+    "counts": [
+      2836,
+      0,
+      51
+    ],
+    "key": "prop:cofid:TOTNIT",
+    "standard": false,
+    "factor": 1
+  },
+  "PROT": {
+    "header": "Protein (g)",
+    "nameRu": "Белок",
+    "unit": "г",
+    "counts": [
+      2838,
+      0,
+      49
+    ],
+    "key": "prot",
+    "standard": true,
+    "factor": 1
+  },
+  "FAT": {
+    "header": "Fat (g)",
+    "nameRu": "Жир",
+    "unit": "г",
+    "counts": [
+      2789,
+      0,
+      98
+    ],
+    "key": "fat",
+    "standard": true,
+    "factor": 1
+  },
+  "CHO": {
+    "header": "Carbohydrate (g)",
+    "nameRu": "Доступные углеводы, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2765,
+      32,
+      88
+    ],
+    "key": "carb",
+    "standard": true,
+    "factor": 1
+  },
+  "KCALS": {
+    "header": "Energy (kcal) (kcal)",
+    "nameRu": "Энергия, ккал",
+    "unit": "ккал",
+    "counts": [
+      2849,
+      32,
+      5
+    ],
+    "key": "kcal",
+    "standard": true,
+    "factor": 1
+  },
+  "KJ": {
+    "header": "Energy (kJ) (kJ)",
+    "nameRu": "Энергия, кДж",
+    "unit": "кДж",
+    "counts": [
+      2853,
+      32,
+      1
+    ],
+    "key": "prop:cofid:KJ",
+    "standard": false,
+    "factor": 1
+  },
+  "STAR": {
+    "header": "Starch (g)",
+    "nameRu": "Крахмал, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2591,
+      95,
+      199
+    ],
+    "key": "prop:cofid:STAR",
+    "standard": false,
+    "factor": 1
+  },
+  "OLIGO": {
+    "header": "Oligosaccharide (g)",
+    "nameRu": "Олигосахариды, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      363,
+      10,
+      94
+    ],
+    "key": "prop:cofid:OLIGO",
+    "standard": false,
+    "factor": 1
+  },
+  "TOTSUG": {
+    "header": "Total sugars (g)",
+    "nameRu": "Сахара, всего, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2634,
+      96,
+      155
+    ],
+    "key": "prop:cofid:TOTSUG",
+    "standard": false,
+    "factor": 1
+  },
+  "GLUC": {
+    "header": "Glucose (g)",
+    "nameRu": "Глюкоза, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2236,
+      230,
+      408
+    ],
+    "key": "prop:cofid:GLUC",
+    "standard": false,
+    "factor": 1
+  },
+  "GALACT": {
+    "header": "Galactose (g)",
+    "nameRu": "Галактоза, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      1353,
+      11,
+      303
+    ],
+    "key": "prop:cofid:GALACT",
+    "standard": false,
+    "factor": 1
+  },
+  "FRUCT": {
+    "header": "Fructose (g)",
+    "nameRu": "Фруктоза, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2275,
+      223,
+      376
+    ],
+    "key": "prop:cofid:FRUCT",
+    "standard": false,
+    "factor": 1
+  },
+  "SUCR": {
+    "header": "Sucrose (g)",
+    "nameRu": "Сахароза, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2323,
+      227,
+      324
+    ],
+    "key": "prop:cofid:SUCR",
+    "standard": false,
+    "factor": 1
+  },
+  "MALT": {
+    "header": "Maltose (g)",
+    "nameRu": "Мальтоза, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2538,
+      73,
+      263
+    ],
+    "key": "prop:cofid:MALT",
+    "standard": false,
+    "factor": 1
+  },
+  "LACT": {
+    "header": "Lactose (g)",
+    "nameRu": "Лактоза, в моносахаридных эквивалентах",
+    "unit": "г",
+    "counts": [
+      2574,
+      29,
+      271
+    ],
+    "key": "prop:cofid:LACT",
+    "standard": false,
+    "factor": 1
+  },
+  "ALCO": {
+    "header": "Alcohol (g)",
+    "nameRu": "Этиловый спирт",
+    "unit": "г",
+    "counts": [
+      1890,
+      0,
+      5
+    ],
+    "key": "prop:cofid:ALCO",
+    "standard": false,
+    "factor": 1
+  },
+  "ENGFIB": {
+    "header": "NSP (g)",
+    "nameRu": "Некрахмальные полисахариды, метод Энглиста",
+    "unit": "г",
+    "counts": [
+      2433,
+      344,
+      105
+    ],
+    "key": "prop:cofid:ENGFIB",
+    "standard": false,
+    "factor": 1
+  },
+  "AOACFIB": {
+    "header": "AOAC fibre (g)",
+    "nameRu": "Пищевые волокна, метод AOAC",
+    "unit": "г",
+    "counts": [
+      1473,
+      471,
+      75
+    ],
+    "key": "fib",
+    "standard": true,
+    "factor": 1
+  },
+  "SATFOD": {
+    "header": "Satd FA /100g fd (g)",
+    "nameRu": "Насыщенные жирные кислоты",
+    "unit": "г",
+    "counts": [
+      2363,
+      262,
+      248
+    ],
+    "key": "sfa",
+    "standard": true,
+    "factor": 1
+  },
+  "TOTn6PFOD": {
+    "header": "n-6 poly /100g food (g)",
+    "nameRu": "Полиненасыщенные жирные кислоты омега-6",
+    "unit": "г",
+    "counts": [
+      634,
+      0,
+      3
+    ],
+    "key": "n6",
+    "standard": true,
+    "factor": 1
+  },
+  "TOTn3PFOD": {
+    "header": "n-3 poly /100g food (g)",
+    "nameRu": "Полиненасыщенные жирные кислоты омега-3",
+    "unit": "г",
+    "counts": [
+      621,
+      1,
+      14
+    ],
+    "key": "n3",
+    "standard": true,
+    "factor": 1
+  },
+  "MONOFODc": {
+    "header": "cis-Mono FA /100g Food (g)",
+    "nameRu": "Цис-мононенасыщенные жирные кислоты",
+    "unit": "г",
+    "counts": [
+      680,
+      2,
+      2
+    ],
+    "key": "prop:cofid:MONOFODc",
+    "standard": false,
+    "factor": 1
+  },
+  "MONOFOD": {
+    "header": "Mono FA /100g food (g)",
+    "nameRu": "Мононенасыщенные жирные кислоты",
+    "unit": "г",
+    "counts": [
+      2273,
+      299,
+      300
+    ],
+    "key": "mufa",
+    "standard": true,
+    "factor": 1
+  },
+  "POLYFODc": {
+    "header": "cis-Poly FA /100g Food (g)",
+    "nameRu": "Цис-полиненасыщенные жирные кислоты",
+    "unit": "г",
+    "counts": [
+      679,
+      2,
+      1
+    ],
+    "key": "prop:cofid:POLYFODc",
+    "standard": false,
+    "factor": 1
+  },
+  "POLYFOD": {
+    "header": "Poly FA /100g food (g)",
+    "nameRu": "Полиненасыщенные жирные кислоты",
+    "unit": "г",
+    "counts": [
+      2355,
+      297,
+      219
+    ],
+    "key": "pufa",
+    "standard": true,
+    "factor": 1
+  },
+  "SATFODx6": {
+    "header": "Sat FA excl Br /100g food (g)",
+    "nameRu": "Насыщенные жирные кислоты без разветвлённых",
+    "unit": "г",
+    "counts": [
+      521,
+      0,
+      1
+    ],
+    "key": "prop:cofid:SATFODx6",
+    "standard": false,
+    "factor": 1
+  },
+  "TOTBRFOD": {
+    "header": "Branched chain FA /100g food (g)",
+    "nameRu": "Разветвлённые жирные кислоты",
+    "unit": "г",
+    "counts": [
+      366,
+      3,
+      111
+    ],
+    "key": "prop:cofid:TOTBRFOD",
+    "standard": false,
+    "factor": 1
+  },
+  "FODTRANS": {
+    "header": "Trans FAs /100g food (g)",
+    "nameRu": "Трансжирные кислоты",
+    "unit": "г",
+    "counts": [
+      1602,
+      166,
+      638
+    ],
+    "key": "prop:cofid:FODTRANS",
+    "standard": false,
+    "factor": 1
+  },
+  "CHOL": {
+    "header": "Cholesterol (mg)",
+    "nameRu": "Холестерин",
+    "unit": "мг",
+    "counts": [
+      2672,
+      176,
+      24
+    ],
+    "key": "chol",
+    "standard": true,
+    "factor": 1
+  },
+  "NA": {
+    "header": "Sodium (mg)",
+    "nameRu": "Натрий",
+    "unit": "мг",
+    "counts": [
+      2747,
+      43,
+      97
+    ],
+    "key": "na",
+    "standard": true,
+    "factor": 1
+  },
+  "K": {
+    "header": "Potassium (mg)",
+    "nameRu": "Калий",
+    "unit": "мг",
+    "counts": [
+      2818,
+      43,
+      25
+    ],
+    "key": "k",
+    "standard": true,
+    "factor": 1
+  },
+  "CA": {
+    "header": "Calcium (mg)",
+    "nameRu": "Кальций",
+    "unit": "мг",
+    "counts": [
+      2813,
+      46,
+      27
+    ],
+    "key": "ca",
+    "standard": true,
+    "factor": 1
+  },
+  "MG": {
+    "header": "Magnesium (mg)",
+    "nameRu": "Магний",
+    "unit": "мг",
+    "counts": [
+      2761,
+      87,
+      38
+    ],
+    "key": "mg",
+    "standard": true,
+    "factor": 1
+  },
+  "P": {
+    "header": "Phosphorus (mg)",
+    "nameRu": "Фосфор",
+    "unit": "мг",
+    "counts": [
+      2805,
+      51,
+      30
+    ],
+    "key": "p",
+    "standard": true,
+    "factor": 1
+  },
+  "FE": {
+    "header": "Iron (mg)",
+    "nameRu": "Железо",
+    "unit": "мг",
+    "counts": [
+      2749,
+      48,
+      89
+    ],
+    "key": "fe",
+    "standard": true,
+    "factor": 1
+  },
+  "CU": {
+    "header": "Copper (mg)",
+    "nameRu": "Медь",
+    "unit": "мг",
+    "counts": [
+      2499,
+      144,
+      243
+    ],
+    "key": "cu",
+    "standard": true,
+    "factor": 1
+  },
+  "ZN": {
+    "header": "Zinc (mg)",
+    "nameRu": "Цинк",
+    "unit": "мг",
+    "counts": [
+      2577,
+      168,
+      141
+    ],
+    "key": "zn",
+    "standard": true,
+    "factor": 1
+  },
+  "CL": {
+    "header": "Chloride (mg)",
+    "nameRu": "Хлориды",
+    "unit": "мг",
+    "counts": [
+      2462,
+      362,
+      61
+    ],
+    "key": "prop:cofid:CL",
+    "standard": false,
+    "factor": 1
+  },
+  "MN": {
+    "header": "Manganese (mg)",
+    "nameRu": "Марганец",
+    "unit": "мг",
+    "counts": [
+      2284,
+      298,
+      303
+    ],
+    "key": "mn",
+    "standard": true,
+    "factor": 1
+  },
+  "SE": {
+    "header": "Selenium (µg)",
+    "nameRu": "Селен",
+    "unit": "мкг",
+    "counts": [
+      1766,
+      681,
+      437
+    ],
+    "key": "prop:cofid:SE",
+    "standard": false,
+    "factor": 1
+  },
+  "I": {
+    "header": "Iodine (µg)",
+    "nameRu": "Йод",
+    "unit": "мкг",
+    "counts": [
+      1396,
+      1183,
+      304
+    ],
+    "key": "i",
+    "standard": true,
+    "factor": 1
+  },
+  "RET": {
+    "header": "Retinol (µg)",
+    "nameRu": "Ретинол, в эквиваленте полностью транс-ретинола",
+    "unit": "мкг",
+    "counts": [
+      2107,
+      260,
+      511
+    ],
+    "key": "prop:cofid:RET",
+    "standard": false,
+    "factor": 1
+  },
+  "CAREQU": {
+    "header": "Carotene (µg)",
+    "nameRu": "Каротины, в бета-каротиновом эквиваленте",
+    "unit": "мкг",
+    "counts": [
+      1747,
+      218,
+      913
+    ],
+    "key": "prop:cofid:CAREQU",
+    "standard": false,
+    "factor": 1
+  },
+  "RETEQU": {
+    "header": "Retinol Equivalent (µg)",
+    "nameRu": "Витамин A, ретиноловый эквивалент",
+    "unit": "мкг",
+    "counts": [
+      1925,
+      372,
+      589
+    ],
+    "key": "vA",
+    "standard": true,
+    "factor": 1
+  },
+  "VITD": {
+    "header": "Vitamin D (µg)",
+    "nameRu": "Витамин D, активность по CoFID",
+    "unit": "мкг",
+    "counts": [
+      2203,
+      323,
+      359
+    ],
+    "key": "prop:cofid:VITD",
+    "standard": false,
+    "factor": 1
+  },
+  "VITE": {
+    "header": "Vitamin E (mg)",
+    "nameRu": "Витамин E, альфа-токофероловый эквивалент",
+    "unit": "мг",
+    "counts": [
+      1996,
+      790,
+      100
+    ],
+    "key": "vE",
+    "standard": true,
+    "factor": 1
+  },
+  "VITK1": {
+    "header": "Vitamin K1 (µg)",
+    "nameRu": "Витамин K₁, филлохинон",
+    "unit": "мкг",
+    "counts": [
+      285,
+      0,
+      18
+    ],
+    "key": "prop:cofid:VITK1",
+    "standard": false,
+    "factor": 1
+  },
+  "THIA": {
+    "header": "Thiamin (mg)",
+    "nameRu": "Тиамин, в пересчёте на тиамина хлорид гидрохлорид",
+    "unit": "мг",
+    "counts": [
+      2565,
+      117,
+      205
+    ],
+    "key": "b1",
+    "standard": true,
+    "factor": 1
+  },
+  "RIBO": {
+    "header": "Riboflavin (mg)",
+    "nameRu": "Рибофлавин",
+    "unit": "мг",
+    "counts": [
+      2599,
+      126,
+      162
+    ],
+    "key": "b2",
+    "standard": true,
+    "factor": 1
+  },
+  "NIAC": {
+    "header": "Niacin (mg)",
+    "nameRu": "Ниацин",
+    "unit": "мг",
+    "counts": [
+      2658,
+      119,
+      110
+    ],
+    "key": "b3",
+    "standard": true,
+    "factor": 1
+  },
+  "TRYP60": {
+    "header": "Tryptophan/60 (mg)",
+    "nameRu": "Ниацин из триптофана, триптофан / 60",
+    "unit": "мг",
+    "counts": [
+      2556,
+      200,
+      131
+    ],
+    "key": "prop:cofid:TRYP60",
+    "standard": false,
+    "factor": 1
+  },
+  "NIACEQU": {
+    "header": "Niacin equivalent (mg)",
+    "nameRu": "Ниациновый эквивалент",
+    "unit": "мг",
+    "counts": [
+      2571,
+      248,
+      68
+    ],
+    "key": "prop:cofid:NIACEQU",
+    "standard": false,
+    "factor": 1
+  },
+  "VITB6": {
+    "header": "Vitamin B6 (mg)",
+    "nameRu": "Витамин B₆, по методу CoFID",
+    "unit": "мг",
+    "counts": [
+      2408,
+      362,
+      117
+    ],
+    "key": "b6",
+    "standard": true,
+    "factor": 1
+  },
+  "VITB12": {
+    "header": "Vitamin B12 (µg)",
+    "nameRu": "Витамин B₁₂",
+    "unit": "мкг",
+    "counts": [
+      2452,
+      126,
+      309
+    ],
+    "key": "b12",
+    "standard": true,
+    "factor": 1
+  },
+  "FOLT": {
+    "header": "Folate (µg)",
+    "nameRu": "Фолаты, всего",
+    "unit": "мкг",
+    "counts": [
+      2382,
+      371,
+      134
+    ],
+    "key": "prop:cofid:FOLT",
+    "standard": false,
+    "factor": 1
+  },
+  "PANTO": {
+    "header": "Pantothenate (mg)",
+    "nameRu": "Пантотенат",
+    "unit": "мг",
+    "counts": [
+      2247,
+      543,
+      96
+    ],
+    "key": "b5",
+    "standard": true,
+    "factor": 1
+  },
+  "BIOT": {
+    "header": "Biotin (µg)",
+    "nameRu": "Биотин",
+    "unit": "мкг",
+    "counts": [
+      1925,
+      803,
+      159
+    ],
+    "key": "b7",
+    "standard": true,
+    "factor": 1
+  },
+  "VITC": {
+    "header": "Vitamin C (mg)",
+    "nameRu": "Витамин C",
+    "unit": "мг",
+    "counts": [
+      2109,
+      90,
+      687
+    ],
+    "key": "vC",
+    "standard": true,
+    "factor": 1
+  },
+  "ALTRET": {
+    "header": "All-trans-retinol (µg)",
+    "nameRu": "Полностью транс-ретинол",
+    "unit": "мкг",
+    "counts": [
+      201,
+      0,
+      33
+    ],
+    "key": "prop:cofid:ALTRET",
+    "standard": false,
+    "factor": 1
+  },
+  "13CISRET": {
+    "header": "13-cis-retinol (µg)",
+    "nameRu": "13-цис-ретинол",
+    "unit": "мкг",
+    "counts": [
+      163,
+      0,
+      52
+    ],
+    "key": "prop:cofid:13CISRET",
+    "standard": false,
+    "factor": 1
+  },
+  "DEHYRET": {
+    "header": "Dehydroretinol (µg)",
+    "nameRu": "Дегидроретинол",
+    "unit": "мкг",
+    "counts": [
+      35,
+      0,
+      0
+    ],
+    "key": "prop:cofid:DEHYRET",
+    "standard": false,
+    "factor": 1
+  },
+  "RETALD": {
+    "header": "Retinaldehyde (µg)",
+    "nameRu": "Ретиналь",
+    "unit": "мкг",
+    "counts": [
+      34,
+      0,
+      0
+    ],
+    "key": "prop:cofid:RETALD",
+    "standard": false,
+    "factor": 1
+  },
+  "ACAR": {
+    "header": "Alpha-carotene (µg)",
+    "nameRu": "Альфа-каротин",
+    "unit": "мкг",
+    "counts": [
+      567,
+      10,
+      237
+    ],
+    "key": "prop:cofid:ACAR",
+    "standard": false,
+    "factor": 1
+  },
+  "BCAR": {
+    "header": "Beta-carotene (µg)",
+    "nameRu": "Бета-каротин",
+    "unit": "мкг",
+    "counts": [
+      752,
+      24,
+      108
+    ],
+    "key": "prop:cofid:BCAR",
+    "standard": false,
+    "factor": 1
+  },
+  "CRYPT": {
+    "header": "Cryptoxanthins (µg)",
+    "nameRu": "Криптоксантины",
+    "unit": "мкг",
+    "counts": [
+      187,
+      0,
+      98
+    ],
+    "key": "prop:cofid:CRYPT",
+    "standard": false,
+    "factor": 1
+  },
+  "LUT": {
+    "header": "Lutein (µg)",
+    "nameRu": "Лютеин",
+    "unit": "мкг",
+    "counts": [
+      205,
+      0,
+      41
+    ],
+    "key": "prop:cofid:LUT",
+    "standard": false,
+    "factor": 1
+  },
+  "LYCO": {
+    "header": "Lycopene (µg)",
+    "nameRu": "Ликопин",
+    "unit": "мкг",
+    "counts": [
+      83,
+      0,
+      142
+    ],
+    "key": "prop:cofid:LYCO",
+    "standard": false,
+    "factor": 1
+  },
+  "25OHD3": {
+    "header": "25-hydroxy vitamin D3 (µg)",
+    "nameRu": "25-гидроксивитамин D₃",
+    "unit": "мкг",
+    "counts": [
+      64,
+      0,
+      32
+    ],
+    "key": "prop:cofid:25OHD3",
+    "standard": false,
+    "factor": 1
+  },
+  "VITD3": {
+    "header": "Cholecalciferol (µg)",
+    "nameRu": "Холекальциферол",
+    "unit": "мкг",
+    "counts": [
+      103,
+      2,
+      49
+    ],
+    "key": "prop:cofid:VITD3",
+    "standard": false,
+    "factor": 1
+  },
+  "5METHF": {
+    "header": "5-mehtyl folate (µg)",
+    "nameRu": "5-метилфолат",
+    "unit": "мкг",
+    "counts": [
+      13,
+      0,
+      0
+    ],
+    "key": "prop:cofid:5METHF",
+    "standard": false,
+    "factor": 1
+  },
+  "ATOPH": {
+    "header": "Alpha-tocopherol (mg)",
+    "nameRu": "Альфа-токоферол",
+    "unit": "мг",
+    "counts": [
+      468,
+      0,
+      10
+    ],
+    "key": "prop:cofid:ATOPH",
+    "standard": false,
+    "factor": 1
+  },
+  "BTOPH": {
+    "header": "Beta-tocopherol (mg)",
+    "nameRu": "Бета-токоферол",
+    "unit": "мг",
+    "counts": [
+      274,
+      0,
+      170
+    ],
+    "key": "prop:cofid:BTOPH",
+    "standard": false,
+    "factor": 1
+  },
+  "DTOPH": {
+    "header": "Delta-tocopherol (mg)",
+    "nameRu": "Дельта-токоферол",
+    "unit": "мг",
+    "counts": [
+      242,
+      0,
+      212
+    ],
+    "key": "prop:cofid:DTOPH",
+    "standard": false,
+    "factor": 1
+  },
+  "GTOPH": {
+    "header": "Gamma-tocopherol (mg)",
+    "nameRu": "Гамма-токоферол",
+    "unit": "мг",
+    "counts": [
+      336,
+      0,
+      108
+    ],
+    "key": "prop:cofid:GTOPH",
+    "standard": false,
+    "factor": 1
+  },
+  "ATOTR": {
+    "header": "Alpha-tocotrienol (mg)",
+    "nameRu": "Альфа-токотриенол",
+    "unit": "мг",
+    "counts": [
+      12,
+      0,
+      0
+    ],
+    "key": "prop:cofid:ATOTR",
+    "standard": false,
+    "factor": 1
+  },
+  "GTOTR": {
+    "header": "Gamma-tocotrienol (mg)",
+    "nameRu": "Гамма-токотриенол",
+    "unit": "мг",
+    "counts": [
+      6,
+      0,
+      3
+    ],
+    "key": "prop:cofid:GTOTR",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD4:0": {
+    "header": "C4:0 /100g food (g)",
+    "nameRu": "Жирная кислота C4:0",
+    "unit": "г",
+    "counts": [
+      362,
+      2,
+      149
+    ],
+    "key": "prop:cofid:FOD4:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD6:0": {
+    "header": "C6:0 /100g food (g)",
+    "nameRu": "Жирная кислота C6:0",
+    "unit": "г",
+    "counts": [
+      394,
+      0,
+      126
+    ],
+    "key": "prop:cofid:FOD6:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD8:0": {
+    "header": "C8:0 /100g food (g)",
+    "nameRu": "Жирная кислота C8:0",
+    "unit": "г",
+    "counts": [
+      457,
+      1,
+      77
+    ],
+    "key": "prop:cofid:FOD8:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD10:0": {
+    "header": "C10:0 /100g food (g)",
+    "nameRu": "Жирная кислота C10:0",
+    "unit": "г",
+    "counts": [
+      410,
+      1,
+      228
+    ],
+    "key": "prop:cofid:FOD10:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD11:0xb": {
+    "header": "C11:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C11:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      12,
+      0,
+      13
+    ],
+    "key": "prop:cofid:FOD11:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD12:0": {
+    "header": "C12:0 /100g food (g)",
+    "nameRu": "Жирная кислота C12:0",
+    "unit": "г",
+    "counts": [
+      390,
+      0,
+      238
+    ],
+    "key": "prop:cofid:FOD12:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD12:0xb": {
+    "header": "C12:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C12:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      336,
+      1,
+      159
+    ],
+    "key": "prop:cofid:FOD12:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD13:0": {
+    "header": "C13:0 /100g food (g)",
+    "nameRu": "Жирная кислота C13:0",
+    "unit": "г",
+    "counts": [
+      121,
+      0,
+      198
+    ],
+    "key": "prop:cofid:FOD13:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD13:0xb": {
+    "header": "C13:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C13:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      86,
+      0,
+      188
+    ],
+    "key": "prop:cofid:FOD13:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD14:0": {
+    "header": "C14:0 /100g food (g)",
+    "nameRu": "Жирная кислота C14:0",
+    "unit": "г",
+    "counts": [
+      525,
+      0,
+      120
+    ],
+    "key": "prop:cofid:FOD14:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD14:0xb": {
+    "header": "C14:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C14:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      422,
+      0,
+      86
+    ],
+    "key": "prop:cofid:FOD14:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD15:0": {
+    "header": "C15:0 /100g food (g)",
+    "nameRu": "Жирная кислота C15:0",
+    "unit": "г",
+    "counts": [
+      384,
+      2,
+      245
+    ],
+    "key": "prop:cofid:FOD15:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD15:0xb": {
+    "header": "C15:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C15:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      314,
+      0,
+      189
+    ],
+    "key": "prop:cofid:FOD15:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:0": {
+    "header": "C16:0 /100g food (g)",
+    "nameRu": "Жирная кислота C16:0",
+    "unit": "г",
+    "counts": [
+      644,
+      0,
+      4
+    ],
+    "key": "prop:cofid:FOD16:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:0xb": {
+    "header": "C16:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C16:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      512,
+      0,
+      1
+    ],
+    "key": "prop:cofid:FOD16:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD17:0": {
+    "header": "C17:0 /100g food (g)",
+    "nameRu": "Жирная кислота C17:0",
+    "unit": "г",
+    "counts": [
+      484,
+      0,
+      159
+    ],
+    "key": "prop:cofid:FOD17:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD17:0xb": {
+    "header": "C17:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C17:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      380,
+      0,
+      127
+    ],
+    "key": "prop:cofid:FOD17:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:0": {
+    "header": "C18:0 /100g food (g)",
+    "nameRu": "Жирная кислота C18:0",
+    "unit": "г",
+    "counts": [
+      623,
+      0,
+      23
+    ],
+    "key": "prop:cofid:FOD18:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:0xb": {
+    "header": "C18:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C18:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      503,
+      0,
+      10
+    ],
+    "key": "prop:cofid:FOD18:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD19:0": {
+    "header": "C19:0 /100g food (g)",
+    "nameRu": "Жирная кислота C19:0",
+    "unit": "г",
+    "counts": [
+      30,
+      0,
+      1
+    ],
+    "key": "prop:cofid:FOD19:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:0": {
+    "header": "C20:0 /100g food (g)",
+    "nameRu": "Жирная кислота C20:0",
+    "unit": "г",
+    "counts": [
+      397,
+      0,
+      221
+    ],
+    "key": "prop:cofid:FOD20:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:0xb": {
+    "header": "C20:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C20:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      388,
+      0,
+      125
+    ],
+    "key": "prop:cofid:FOD20:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:0": {
+    "header": "C22:0 /100g food (g)",
+    "nameRu": "Жирная кислота C22:0",
+    "unit": "г",
+    "counts": [
+      452,
+      0,
+      152
+    ],
+    "key": "prop:cofid:FOD22:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:0xb": {
+    "header": "C22:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C22:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      375,
+      0,
+      127
+    ],
+    "key": "prop:cofid:FOD22:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD24:0": {
+    "header": "C24:0 /100g food (g)",
+    "nameRu": "Жирная кислота C24:0",
+    "unit": "г",
+    "counts": [
+      434,
+      0,
+      150
+    ],
+    "key": "prop:cofid:FOD24:0",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD24:0xb": {
+    "header": "C24:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C24:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      345,
+      0,
+      140
+    ],
+    "key": "prop:cofid:FOD24:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD25:0xb": {
+    "header": "C25:0 ex Br /100g food (g)",
+    "nameRu": "Жирная кислота C25:0, без разветвлённых изомеров",
+    "unit": "г",
+    "counts": [
+      43,
+      0,
+      197
+    ],
+    "key": "prop:cofid:FOD25:0xb",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD10:1": {
+    "header": "C10:1 /100g food (g)",
+    "nameRu": "Жирная кислота C10:1",
+    "unit": "г",
+    "counts": [
+      224,
+      0,
+      181
+    ],
+    "key": "prop:cofid:FOD10:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD10:1c": {
+    "header": "cis C10:1 /100g food (g)",
+    "nameRu": "Жирная кислота C10:1, цис",
+    "unit": "г",
+    "counts": [
+      332,
+      0,
+      177
+    ],
+    "key": "prop:cofid:FOD10:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD12:1": {
+    "header": "C12:1 /100g food (g)",
+    "nameRu": "Жирная кислота C12:1",
+    "unit": "г",
+    "counts": [
+      185,
+      0,
+      201
+    ],
+    "key": "prop:cofid:FOD12:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD12:1c": {
+    "header": "cis C12:1 /100g food (g)",
+    "nameRu": "Жирная кислота C12:1, цис",
+    "unit": "г",
+    "counts": [
+      299,
+      2,
+      194
+    ],
+    "key": "prop:cofid:FOD12:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD14:1": {
+    "header": "C14:1 /100g food (g)",
+    "nameRu": "Жирная кислота C14:1",
+    "unit": "г",
+    "counts": [
+      250,
+      0,
+      218
+    ],
+    "key": "prop:cofid:FOD14:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD14:1c": {
+    "header": "cis C14:1 /100g food (g)",
+    "nameRu": "Жирная кислота C14:1, цис",
+    "unit": "г",
+    "counts": [
+      388,
+      0,
+      137
+    ],
+    "key": "prop:cofid:FOD14:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD15:1": {
+    "header": "C15:1 /100g food (g)",
+    "nameRu": "Жирная кислота C15:1",
+    "unit": "г",
+    "counts": [
+      135,
+      0,
+      288
+    ],
+    "key": "prop:cofid:FOD15:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD15:1c": {
+    "header": "cis C15:1 /100g food (g)",
+    "nameRu": "Жирная кислота C15:1, цис",
+    "unit": "г",
+    "counts": [
+      276,
+      0,
+      227
+    ],
+    "key": "prop:cofid:FOD15:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:1": {
+    "header": "C16:1 /100g food (g)",
+    "nameRu": "Жирная кислота C16:1",
+    "unit": "г",
+    "counts": [
+      452,
+      0,
+      100
+    ],
+    "key": "prop:cofid:FOD16:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:1c": {
+    "header": "cis C16:1 /100g food (g)",
+    "nameRu": "Жирная кислота C16:1, цис",
+    "unit": "г",
+    "counts": [
+      523,
+      0,
+      84
+    ],
+    "key": "prop:cofid:FOD16:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD17:1": {
+    "header": "C17:1 /100g food (g)",
+    "nameRu": "Жирная кислота C17:1",
+    "unit": "г",
+    "counts": [
+      186,
+      0,
+      334
+    ],
+    "key": "prop:cofid:FOD17:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD17:1c": {
+    "header": "cis C17:1 /100g food (g)",
+    "nameRu": "Жирная кислота C17:1, цис",
+    "unit": "г",
+    "counts": [
+      292,
+      0,
+      281
+    ],
+    "key": "prop:cofid:FOD17:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:1": {
+    "header": "C18:1 /100g food (g)",
+    "nameRu": "Жирная кислота C18:1",
+    "unit": "г",
+    "counts": [
+      551,
+      0,
+      4
+    ],
+    "key": "prop:cofid:FOD18:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:1c": {
+    "header": "cis C18:1 /100g food (g)",
+    "nameRu": "Жирная кислота C18:1, цис",
+    "unit": "г",
+    "counts": [
+      607,
+      2,
+      1
+    ],
+    "key": "prop:cofid:FOD18:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:1n9": {
+    "header": "cis/trans C18:1n-9 /100g food (g)",
+    "nameRu": "Жирная кислота C18:1, цис- и транс-формы, n-9",
+    "unit": "г",
+    "counts": [
+      586,
+      12,
+      1
+    ],
+    "key": "prop:cofid:FOD18:1n9",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:1n7": {
+    "header": "cis/trans C18:1n-7 /100g food (g)",
+    "nameRu": "Жирная кислота C18:1, цис- и транс-формы, n-7",
+    "unit": "г",
+    "counts": [
+      556,
+      13,
+      21
+    ],
+    "key": "prop:cofid:FOD18:1n7",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:1": {
+    "header": "C20:1 /100g food (g)",
+    "nameRu": "Жирная кислота C20:1",
+    "unit": "г",
+    "counts": [
+      421,
+      0,
+      130
+    ],
+    "key": "prop:cofid:FOD20:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:1c": {
+    "header": "cis C20:1 /100g food (g)",
+    "nameRu": "Жирная кислота C20:1, цис",
+    "unit": "г",
+    "counts": [
+      536,
+      0,
+      63
+    ],
+    "key": "prop:cofid:FOD20:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:1": {
+    "header": "C22:1 /100g food (g)",
+    "nameRu": "Жирная кислота C22:1",
+    "unit": "г",
+    "counts": [
+      310,
+      0,
+      167
+    ],
+    "key": "prop:cofid:FOD22:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:1c": {
+    "header": "cis C22:1 /100g food (g)",
+    "nameRu": "Жирная кислота C22:1, цис",
+    "unit": "г",
+    "counts": [
+      405,
+      0,
+      123
+    ],
+    "key": "prop:cofid:FOD22:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:1n11": {
+    "header": "cis/trans C22:1n-11 /100g food (g)",
+    "nameRu": "Жирная кислота C22:1, цис- и транс-формы, n-11",
+    "unit": "г",
+    "counts": [
+      290,
+      10,
+      178
+    ],
+    "key": "prop:cofid:FOD22:1n11",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:1n9": {
+    "header": "cis/trans C22:1n-9 /100g food (g)",
+    "nameRu": "Жирная кислота C22:1, цис- и транс-формы, n-9",
+    "unit": "г",
+    "counts": [
+      377,
+      10,
+      138
+    ],
+    "key": "prop:cofid:FOD22:1n9",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD24:1": {
+    "header": "C24:1 /100g food (g)",
+    "nameRu": "Жирная кислота C24:1",
+    "unit": "г",
+    "counts": [
+      257,
+      0,
+      152
+    ],
+    "key": "prop:cofid:FOD24:1",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD24:1c": {
+    "header": "cis C24:1 /100g food (g)",
+    "nameRu": "Жирная кислота C24:1, цис",
+    "unit": "г",
+    "counts": [
+      358,
+      2,
+      147
+    ],
+    "key": "prop:cofid:FOD24:1c",
+    "standard": false,
+    "factor": 1
+  },
+  "MONOFODtr": {
+    "header": "trans monounsaturated /100g food (g)",
+    "nameRu": "Транс-мононенасыщенные жирные кислоты",
+    "unit": "г",
+    "counts": [
+      425,
+      5,
+      170
+    ],
+    "key": "prop:cofid:MONOFODtr",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:2": {
+    "header": "C16:2 /100g food (g)",
+    "nameRu": "Жирная кислота C16:2",
+    "unit": "г",
+    "counts": [
+      1,
+      0,
+      0
+    ],
+    "key": "prop:cofid:FOD16:2",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:2c": {
+    "header": "cis C16:2 /100g food (g)",
+    "nameRu": "Жирная кислота C16:2, цис",
+    "unit": "г",
+    "counts": [
+      1,
+      0,
+      0
+    ],
+    "key": "prop:cofid:FOD16:2c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:3": {
+    "header": "C16:3 /100g food (g)",
+    "nameRu": "Жирная кислота C16:3",
+    "unit": "г",
+    "counts": [
+      1,
+      0,
+      0
+    ],
+    "key": "prop:cofid:FOD16:3",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:4": {
+    "header": "C16:4 /100g food (g)",
+    "nameRu": "Жирная кислота C16:4",
+    "unit": "г",
+    "counts": [
+      120,
+      0,
+      36
+    ],
+    "key": "prop:cofid:FOD16:4",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16:4c": {
+    "header": "cis C16:4 /100g food (g)",
+    "nameRu": "Жирная кислота C16:4, цис",
+    "unit": "г",
+    "counts": [
+      23,
+      0,
+      2
+    ],
+    "key": "prop:cofid:FOD16:4c",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD16 poly": {
+    "header": "unknown C16 poly /100g food (g)",
+    "nameRu": "Неидентифицированные полиненасыщенные жирные кислоты C16",
+    "unit": "г",
+    "counts": [
+      3,
+      0,
+      0
+    ],
+    "key": "prop:cofid:FOD16 poly",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:2": {
+    "header": "C18:2 /100g food (g)",
+    "nameRu": "Жирная кислота C18:2",
+    "unit": "г",
+    "counts": [
+      524,
+      0,
+      23
+    ],
+    "key": "prop:cofid:FOD18:2",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:2cn6": {
+    "header": "cis n-6 C18:2 /100g food (g)",
+    "nameRu": "Жирная кислота C18:2, цис, n-6",
+    "unit": "г",
+    "counts": [
+      545,
+      2,
+      9
+    ],
+    "key": "la",
+    "standard": true,
+    "factor": 1
+  },
+  "FOD18:3": {
+    "header": "C18:3 /100g food (g)",
+    "nameRu": "Жирная кислота C18:3",
+    "unit": "г",
+    "counts": [
+      479,
+      0,
+      71
+    ],
+    "key": "prop:cofid:FOD18:3",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:3cn3": {
+    "header": "cis n-3 C18:3 /100g food (g)",
+    "nameRu": "Жирная кислота C18:3, цис, n-3",
+    "unit": "г",
+    "counts": [
+      542,
+      2,
+      35
+    ],
+    "key": "ala3",
+    "standard": true,
+    "factor": 1
+  },
+  "FOD18:3cn6": {
+    "header": "cis n-6 C18:3 /100g food (g)",
+    "nameRu": "Жирная кислота C18:3, цис, n-6",
+    "unit": "г",
+    "counts": [
+      277,
+      0,
+      199
+    ],
+    "key": "prop:cofid:FOD18:3cn6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:4": {
+    "header": "C18:4 /100g food (g)",
+    "nameRu": "Жирная кислота C18:4",
+    "unit": "г",
+    "counts": [
+      192,
+      0,
+      181
+    ],
+    "key": "prop:cofid:FOD18:4",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18:4cn3": {
+    "header": "cis n-3 C18:4 /100g food (g)",
+    "nameRu": "Жирная кислота C18:4, цис, n-3",
+    "unit": "г",
+    "counts": [
+      323,
+      0,
+      130
+    ],
+    "key": "prop:cofid:FOD18:4cn3",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD18 poly": {
+    "header": "unknown C18 poly /100g food (g)",
+    "nameRu": "Неидентифицированные полиненасыщенные жирные кислоты C18",
+    "unit": "г",
+    "counts": [
+      7,
+      0,
+      0
+    ],
+    "key": "prop:cofid:FOD18 poly",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:2": {
+    "header": "C20:2 /100g food (g)",
+    "nameRu": "Жирная кислота C20:2",
+    "unit": "г",
+    "counts": [
+      213,
+      0,
+      215
+    ],
+    "key": "prop:cofid:FOD20:2",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:2cn6": {
+    "header": "cis n-6 C20:2 /100g food (g)",
+    "nameRu": "Жирная кислота C20:2, цис, n-6",
+    "unit": "г",
+    "counts": [
+      172,
+      0,
+      179
+    ],
+    "key": "prop:cofid:FOD20:2cn6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:3": {
+    "header": "C20:3 /100g food (g)",
+    "nameRu": "Жирная кислота C20:3",
+    "unit": "г",
+    "counts": [
+      203,
+      0,
+      232
+    ],
+    "key": "prop:cofid:FOD20:3",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:3cn6": {
+    "header": "cis n-6 C20:3 /100g food (g)",
+    "nameRu": "Жирная кислота C20:3, цис, n-6",
+    "unit": "г",
+    "counts": [
+      334,
+      0,
+      174
+    ],
+    "key": "prop:cofid:FOD20:3cn6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:4": {
+    "header": "C20:4 /100g food (g)",
+    "nameRu": "Жирная кислота C20:4",
+    "unit": "г",
+    "counts": [
+      237,
+      0,
+      209
+    ],
+    "key": "prop:cofid:FOD20:4",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:4cn6": {
+    "header": "cis n-6 C20:4 /100g food (g)",
+    "nameRu": "Жирная кислота C20:4, цис, n-6",
+    "unit": "г",
+    "counts": [
+      394,
+      0,
+      126
+    ],
+    "key": "prop:cofid:FOD20:4cn6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:5": {
+    "header": "C20:5 /100g food (g)",
+    "nameRu": "Жирная кислота C20:5",
+    "unit": "г",
+    "counts": [
+      168,
+      0,
+      247
+    ],
+    "key": "prop:cofid:FOD20:5",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD20:5cn3": {
+    "header": "cis n-3 C20:5 /100g food (g)",
+    "nameRu": "Жирная кислота C20:5, цис, n-3",
+    "unit": "г",
+    "counts": [
+      322,
+      0,
+      170
+    ],
+    "key": "epa",
+    "standard": true,
+    "factor": 1000
+  },
+  "FOD20 poly": {
+    "header": "unknown C20 poly /100g food (g)",
+    "nameRu": "Неидентифицированные полиненасыщенные жирные кислоты C20",
+    "unit": "г",
+    "counts": [
+      6,
+      0,
+      0
+    ],
+    "key": "prop:cofid:FOD20 poly",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD21:5": {
+    "header": "C21:5 /100g food (g)",
+    "nameRu": "Жирная кислота C21:5",
+    "unit": "г",
+    "counts": [
+      144,
+      0,
+      6
+    ],
+    "key": "prop:cofid:FOD21:5",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD21:5cn3": {
+    "header": "cis n-3 C21:5 /100g food (g)",
+    "nameRu": "Жирная кислота C21:5, цис, n-3",
+    "unit": "г",
+    "counts": [
+      39,
+      0,
+      2
+    ],
+    "key": "prop:cofid:FOD21:5cn3",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:2": {
+    "header": "C22:2 /100g food (g)",
+    "nameRu": "Жирная кислота C22:2",
+    "unit": "г",
+    "counts": [
+      156,
+      0,
+      210
+    ],
+    "key": "prop:cofid:FOD22:2",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:2cn6": {
+    "header": "cis n-6 C22:2 /100g food (g)",
+    "nameRu": "Жирная кислота C22:2, цис, n-6",
+    "unit": "г",
+    "counts": [
+      100,
+      0,
+      184
+    ],
+    "key": "prop:cofid:FOD22:2cn6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:3cn6": {
+    "header": "cis n-6 C22:3 /100g food (g)",
+    "nameRu": "Жирная кислота C22:3, цис, n-6",
+    "unit": "г",
+    "counts": [
+      5,
+      0,
+      5
+    ],
+    "key": "prop:cofid:FOD22:3cn6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:4": {
+    "header": "C22:4 /100g food (g)",
+    "nameRu": "Жирная кислота C22:4",
+    "unit": "г",
+    "counts": [
+      203,
+      0,
+      195
+    ],
+    "key": "prop:cofid:FOD22:4",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:4cn6": {
+    "header": "cis n-6 C22:4 /100g food (g)",
+    "nameRu": "Жирная кислота C22:4, цис, n-6",
+    "unit": "г",
+    "counts": [
+      294,
+      0,
+      180
+    ],
+    "key": "prop:cofid:FOD22:4cn6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:5": {
+    "header": "C22:5 /100g food (g)",
+    "nameRu": "Жирная кислота C22:5",
+    "unit": "г",
+    "counts": [
+      190,
+      0,
+      219
+    ],
+    "key": "prop:cofid:FOD22:5",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:5cn3": {
+    "header": "cis n-3 C22:5 /100g food (g)",
+    "nameRu": "Жирная кислота C22:5, цис, n-3",
+    "unit": "г",
+    "counts": [
+      343,
+      0,
+      148
+    ],
+    "key": "dpa",
+    "standard": true,
+    "factor": 1000
+  },
+  "FOD22:6": {
+    "header": "C22:6 /100g food (g)",
+    "nameRu": "Жирная кислота C22:6",
+    "unit": "г",
+    "counts": [
+      228,
+      0,
+      196
+    ],
+    "key": "prop:cofid:FOD22:6",
+    "standard": false,
+    "factor": 1
+  },
+  "FOD22:6cn3": {
+    "header": "cis n-3 C22:6 /100g food (g)",
+    "nameRu": "Жирная кислота C22:6, цис, n-3",
+    "unit": "г",
+    "counts": [
+      317,
+      0,
+      158
+    ],
+    "key": "dha",
+    "standard": true,
+    "factor": 1000
+  },
+  "FOD22 poly": {
+    "header": "unknown C22 poly /100g food (g)",
+    "nameRu": "Неидентифицированные полиненасыщенные жирные кислоты C22",
+    "unit": "г",
+    "counts": [
+      6,
+      0,
+      1
+    ],
+    "key": "prop:cofid:FOD22 poly",
+    "standard": false,
+    "factor": 1
+  },
+  "POLYFODtr": {
+    "header": "trans poly /100g food (g)",
+    "nameRu": "Транс-полиненасыщенные жирные кислоты",
+    "unit": "г",
+    "counts": [
+      276,
+      2,
+      296
+    ],
+    "key": "prop:cofid:POLYFODtr",
+    "standard": false,
+    "factor": 1
+  },
+  "Total PHYTO": {
+    "header": "Total Phytosterols (mg)",
+    "nameRu": "Фитостеролы, всего",
+    "unit": "мг",
+    "counts": [
+      162,
+      2,
+      1
+    ],
+    "key": "prop:cofid:Total PHYTO",
+    "standard": false,
+    "factor": 1
+  },
+  "Other CHOL and PHYTO": {
+    "header": "Other Cholesterol and Phytosterols (mg)",
+    "nameRu": "Прочие фракции холестерина и фитостеролов",
+    "unit": "мг",
+    "counts": [
+      135,
+      0,
+      25
+    ],
+    "key": "prop:cofid:Other CHOL and PHYTO",
+    "standard": false,
+    "factor": 1
+  },
+  "PHYTO": {
+    "header": "Phytosterol (mg)",
+    "nameRu": "Фитостерол",
+    "unit": "мг",
+    "counts": [
+      185,
+      176,
+      3
+    ],
+    "key": "prop:cofid:PHYTO",
+    "standard": false,
+    "factor": 1
+  },
+  "BSITPHYTO": {
+    "header": "Beta-sitosterol (mg)",
+    "nameRu": "Бета-ситостерол",
+    "unit": "мг",
+    "counts": [
+      252,
+      0,
+      3
+    ],
+    "key": "prop:cofid:BSITPHYTO",
+    "standard": false,
+    "factor": 1
+  },
+  "BRASPHYTO": {
+    "header": "Brassicasterol (mg)",
+    "nameRu": "Брассикастерол",
+    "unit": "мг",
+    "counts": [
+      158,
+      0,
+      91
+    ],
+    "key": "prop:cofid:BRASPHYTO",
+    "standard": false,
+    "factor": 1
+  },
+  "CAMPHYTO": {
+    "header": "Campesterol (mg)",
+    "nameRu": "Кампестерол",
+    "unit": "мг",
+    "counts": [
+      244,
+      0,
+      11
+    ],
+    "key": "prop:cofid:CAMPHYTO",
+    "standard": false,
+    "factor": 1
+  },
+  "D5AVEN": {
+    "header": "Delta-5-avenasterol (mg)",
+    "nameRu": "Дельта-5-авенастерол",
+    "unit": "мг",
+    "counts": [
+      216,
+      0,
+      28
+    ],
+    "key": "prop:cofid:D5AVEN",
+    "standard": false,
+    "factor": 1
+  },
+  "D7AVEN": {
+    "header": "Delta-7-avenasterol (mg)",
+    "nameRu": "Дельта-7-авенастерол",
+    "unit": "мг",
+    "counts": [
+      105,
+      0,
+      53
+    ],
+    "key": "prop:cofid:D7AVEN",
+    "standard": false,
+    "factor": 1
+  },
+  "D7STIG": {
+    "header": "Delta-7-stigmastenol (mg)",
+    "nameRu": "Дельта-7-стигмастенол",
+    "unit": "мг",
+    "counts": [
+      128,
+      0,
+      47
+    ],
+    "key": "prop:cofid:D7STIG",
+    "standard": false,
+    "factor": 1
+  },
+  "STIGPHYTO": {
+    "header": "Stigmasterol (mg)",
+    "nameRu": "Стигмастерол",
+    "unit": "мг",
+    "counts": [
+      220,
+      0,
+      26
+    ],
+    "key": "prop:cofid:STIGPHYTO",
+    "standard": false,
+    "factor": 1
+  },
+  "CITA": {
+    "header": "Citric acid (g)",
+    "nameRu": "Лимонная кислота",
+    "unit": "г",
+    "counts": [
+      4,
+      0,
+      0
+    ],
+    "key": "prop:cofid:CITA",
+    "standard": false,
+    "factor": 1
+  },
+  "MALA": {
+    "header": "Malic acid (g)",
+    "nameRu": "Яблочная кислота",
+    "unit": "г",
+    "counts": [
+      4,
+      0,
+      0
+    ],
+    "key": "prop:cofid:MALA",
+    "standard": false,
+    "factor": 1
+  }
+}
