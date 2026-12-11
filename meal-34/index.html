@@ -1899,6 +1899,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <article class="card release-card"><h2>Живая диктовка</h2><ul>
       <li>Сказал «я съел» или «запиши» и замолчал — бот спрашивает: «Что именно?»</li>
       <li>Микрофон в чате — разговор голосом: «Слушаю…», слова видны по ходу речи, ответ бот читает вслух голосом телефона, потом снова слушает. «Хватит», «Стоп» или две паузы без слов — разговор закончен. Если телефон не даёт распознавать речь, микрофон ставит курсор в поле — говори через микрофон клавиатуры.</li>
+      <li>Amurio (Haiku) включается только переключателем в разделе «Для разработчика». Тогда сначала отвечают правила бота, а фразу, которую они не поняли, разбирает языковая модель. Записывает всё равно бот. Голос в чате с Amurio — Google.</li>
       <li>Обычное название — обычный продукт: «квашеная капуста» — капуста без рассола, «лук» — репчатый, «чёрный хлеб» — ржаной, «селёдка» — солёная, «бульон» — куриный, «щепотка перца» — чёрный, «перец 100 г» — сладкий.</li>
       <li>«Макароны с курицей в сливочном соусе», «паста альфредо с курицей», «паста полло в сливочном соусе», феттучини и тальятелле так же — готовое блюдо из базы: макароны с жареным куриным филе и белым соусом. «Паста с курицей», «спагетти с курицей» и просто «паста альфредо» — тоже оно. «Макароны с курицей» — макароны и курица отдельно.</li>
       <li>Форма макарон не важна: рожки, фузилли, бантики, ракушки, пенне, перья, спагетти — всё макароны, варёные. «Сухие», «сырые», «не готовые», «неварёные» — сухие макароны. Просто «рожок» или «рожки» без подсказки — спрошу: мороженое или макароны. «Рожки с курицей», «сварил рожки» — макароны. «Рожок мороженого» — мороженое, «вафельный рожок» — сам рожок. Лазанья — блюдо.</li>
@@ -2223,6 +2224,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <p class="happy-note" style="margin:6px 4px 14px;font-size:14px;opacity:.8">Проба на этом устройстве. Включён — диалог «Что съел» записывает еду сам и правится словами. Выключен — всё как раньше.</p>
     <div class="happy-app-link"><span class="happy-app-name">Диктовки с шортката «Еда»</span><input class="happy-switch" type="checkbox" role="switch" id="mealInboxSwitch" aria-label="Диктовки с шортката «Еда»"></div>
     <p class="happy-note" style="margin:6px 4px 14px;font-size:12px;opacity:.8">Только для владельца шортката. Включён — Meal сам забирает сказанное в шорткат «Еда», бот записывает это временем диктовки, а о непонятном спрашивает в «Что съел».</p>
+    <div class="happy-app-link"><span class="happy-app-name">Amurio (Haiku)</span><input class="happy-switch" type="checkbox" role="switch" id="mealAmurioSwitch" aria-label="Amurio (Haiku)"></div>
+    <p class="happy-note" style="margin:6px 4px 14px;font-size:14px;opacity:.8">Проба на этом устройстве, нужен включённый «Бот записи еды». Включён — сначала отвечают правила бота, а что они не поняли, разбирает Amurio на Haiku (платно). Голос в чате — Google. Пускает только аккаунт владельца, записи идут в этот дневник.</p>
+    <p class="happy-note" id="amurioSpend" hidden style="margin:-8px 4px 14px;font-size:14px;opacity:.8"></p>
     <div class="card"><button class="release-link" id="openBotRules"><b>Правила бота</b><small>Куда бот записывает еду: завтрак, обед, ужин, перекус</small></button></div>
     <div class="happy-actions"><button type="button" class="happy-button" data-settings-developer="hide">Скрыть раздел</button></div>
     <p class="note">Служебные блоки. Раздел открывается долгим нажатием на строку версии внизу.</p>
@@ -4197,6 +4201,7 @@ function sendText(){
     }
     setTimeout(resume,200);return;
   }
+  if(window.HaikuChat&&HaikuChat.take(D,m,{render:renderChat,respond:respond}))return;   // Amurio (Haiku) — только с переключателем разработчика (amurio.js)
   botSay(respond(m),420);
 }
 function goMatch(){
@@ -7245,6 +7250,14 @@ function jrNoteTxt(){
 <script src="collections.js?v=34.82"></script>
 
 <script src="bot-replacement.js?v=34.82"></script><script src="chat-voice.js?v=34.82"></script>
+<script>/* Amurio (Haiku) — переключатель в «Для разработчика» (11.12.2026): включён — грузится amurio.js, выключен — бот на правилах */
+(function(){var K='meal-amurio',SRC='amurio.js?v=34.82';
+function on(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
+function load(){if(window.HaikuChat||document.getElementById('amurioJs'))return;var s=document.createElement('script');s.id='amurioJs';s.src=SRC;document.body.append(s)}
+window.MealAmurio={on:on};
+var sw=document.getElementById('mealAmurioSwitch');
+if(sw){sw.checked=on();sw.addEventListener('change',function(){try{if(sw.checked)localStorage.setItem(K,'1');else localStorage.removeItem(K)}catch(e){}if(sw.checked)load();if(typeof toast==='function')toast(sw.checked?'Amurio включён':'Amurio выключен')})}
+if(on())load()})();</script>
 <script>/* Meal 28: работа без интернета — копия файлов этого выпуска на устройстве (sw.js, только свой каталог выпуска) */
 if('serviceWorker' in navigator&&window.isSecureContext)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});</script>
 </body>
