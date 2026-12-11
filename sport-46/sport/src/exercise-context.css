@@ -9,3 +9,9 @@
 .exercise-context-panel{min-width:0;padding:0 0 16px}
 @media(max-width:360px){.exercise-context-tabs [role=tab]{font-size:12px}.exercise-context-title{font-size:20px!important}}
 /* Высота карточки упражнения — во всю высоту экрана: design-rules.css, «Карточка упражнения — отдельная страница». */
+
+/* Значок упражнения слева от заголовка карточки (Астамур 11.12.2026): размер — как у значка в заголовке тренировки. */
+.sheet:has(.exercise-context-tabs) .sheet-top .exercise-context-icon{flex:0 0 var(--happy-size-icon-button);width:var(--happy-size-icon-button);height:var(--happy-size-icon-button);display:inline-grid;place-items:center;margin-right:var(--happy-space-8)}
+.sheet:has(.exercise-context-tabs) .sheet-top .exercise-context-icon>img,.sheet:has(.exercise-context-tabs) .sheet-top .exercise-context-icon>.icon{width:var(--happy-size-icon-button)!important;height:var(--happy-size-icon-button)!important}
+.sheet:has(.exercise-context-tabs) .sheet-top:has(.exercise-context-icon){align-items:center!important}
+.sheet:has(.exercise-context-tabs) .sheet-top:has(.exercise-context-icon) h2{margin-top:0}

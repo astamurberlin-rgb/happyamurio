@@ -104,7 +104,7 @@ const sharedCss=await readShared('happy-ui.css'),measurementsCss=await readShare
 const sportAppLinks=await read('src/app-links.js');
 const sportFoodCounters=await read('src/food-counters.js');
 const workoutInteractions=await read('src/workout-interactions.js');
-const exerciseContext=await read('src/exercise-context.js')+'\n'+await read('src/exercise-families.js')+'\n'+await read('src/exercise-technique.js'),exerciseContextCss=await read('src/exercise-context.css')+'\n'+await read('src/exercise-technique.css');
+const exerciseContext=await read('src/exercise-context.js')+'\n'+await read('src/exercise-families.js')+'\n'+await read('src/exercise-technique.js')+'\n'+await read('src/exercise-own-icon.js'),exerciseContextCss=await read('src/exercise-context.css')+'\n'+await read('src/exercise-technique.css');
 const timerActions=await read('src/timer-actions.js'),timerActionsCss=await read('src/timer-actions.css');
 const metricField=await read('src/metric-field.js'),metricCss=await read('src/metric-field.css');
 const appearanceCss=await readShared('happy-appearance.css');
