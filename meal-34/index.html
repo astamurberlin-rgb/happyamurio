@@ -3170,9 +3170,8 @@ function parseText(text){
       line.alts=[dflt]; line.fid=dflt; line.st='ok';
     } else {
       var sc=match(food,conds);
-      /* Ciqual (10.12.2026) только дополняет прежние базы: есть сильное совпадение в них — французские карточки не берём
-         («эклер» — эклер коллекции десертов 1 шт 65 г, «укроп свежий» — укроп USDA, «молочный продукт» — вопрос, как раньше) */
-      if(sc.some(function(x){ return x.strong&&!/^ciqual:/.test(String(x.id)) })) sc=sc.filter(function(x){ return !/^ciqual:/.test(String(x.id)) });
+      /* Ciqual и CoFID дополняют прежние каталоги. Сильное совпадение в прежних каталогах имеет приоритет. */
+      if(sc.some(function(x){ return x.strong&&!/^(ciqual|cofid):/.test(String(x.id)) })) sc=sc.filter(function(x){ return !/^(ciqual|cofid):/.test(String(x.id)) });
       if(fat!=null){ var close=sc.filter(function(x){ return Math.abs((FOODS[x.id].f||0)-fat)<=0.3 }); if(close.length) sc=close.concat(sc.filter(function(x){ return close.indexOf(x)<0 })) }
       var top=sc[0];
       var libOk=top&&top.strong&&(fat==null||Math.abs((FOODS[top.id].f||0)-fat)<=0.3);
