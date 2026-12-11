@@ -108,6 +108,8 @@ function guard(result: any, b: any) {
     const r = recs.find((x: any) => String(x.id) === String(c.target));
     if (r && fresh(r, b.now)) { out.push(c); continue; }
     guarded++;
+    // правка записи, которой нет в дневнике, — не новая запись: модель ошиблась (11.12.2026, «Суп шурпа» → лишняя щепотка соли)
+    if (!r) continue;
     if (c.op === "change") {
       const product = c.product || r?.product;
       if (!product) continue;
