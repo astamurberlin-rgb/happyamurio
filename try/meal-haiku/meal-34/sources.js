@@ -9,6 +9,7 @@ var catalog=[
   {id:'HM',name:'Happy Meal · рецепты'},
   {id:'DESSERT',name:'Десерты · коллекция'},
   {id:'PRESERVE',name:'Сладкие заготовки'},   // Meal 33.3: варенья, джемы, компоты, фрукты в сиропе, цукаты
+  {id:'GAME',name:'Дичь'},   // 11.12.2026: платный каталог «Дичь» — без покупки не ищется и в настройках его нет
   {id:'OWN',name:'Мои продукты'},
   {id:'SUPP',name:'БАДы'}   // Meal 29: шаблоны каталога БАДов и свои варианты в поиске (прототип H068)
 ];
@@ -20,7 +21,7 @@ function preferences(db){
 }
 /* Meal 30 (Астамур 12.11 10:14): платный набор без покупки — как отключённый: не ищется, в настройках каталогов
    его нет; купил — подключён. Платным пока считается только «БАДы»; остальные — дописать сюда, когда решено. */
-var PAID=['SUPP'];
+var PAID=['SUPP','GAME'];   // «Дичь» — платный каталог (решение Астамура 10.12.2026)
 function paid(id){return PAID.indexOf(id)>=0}
 function purchased(id){if(!paid(id))return true;var C=root.HappyCollections;return !C||typeof C.isPurchased!=='function'||C.isPurchased(id)===true}
 function enabled(db,id){return preferences(db)[id]!==false&&purchased(id)}
@@ -29,6 +30,7 @@ function sourceOf(f){
   if(f.supplement||String(f.id||'').indexOf('supp:')===0)return 'SUPP';   // Meal 30: продукт-добавка счётчика — из набора «БАДы»
   if(f.src==='Мои')return 'OWN';
   if(f.catalogSource==='HM-PRESERVE')return 'PRESERVE';   // Meal 33.3: свои карточки каталога; записи BLS и USDA из него остаются в своих базах
+  if(f.catalogSource==='HM-GAME')return 'GAME';   // свои карточки каталога «Дичь»; записи BLS, USDA и MEXT из него остаются в своих базах
   if(f.catalogSource==='HM-DESSERT')return 'DESSERT';   // Update 25: собственные карточки библиотеки десертов; записи BLS/USDA/кухонь из коллекции остаются в своих базах
   if(f.catalogSource==='MEXT'||String(f.id).indexOf('mext:')===0)return 'MEXT';
   if(f.catalogSource==='KFCT'||String(f.id).indexOf('kfct:')===0)return 'KFCT';   // Meal 33.4
@@ -62,7 +64,7 @@ function compare(a,b,q){
  var sa=score(a),sb=score(b);
  if(partial(a)&&!partial(b)&&sb>=2)sa=Math.min(sa,sb-1e-6);else if(partial(b)&&!partial(a)&&sa>=2)sb=Math.min(sb,sa-1e-6);
  var match=sb-sa;if(match)return match;
- var order={OWN:-1,BLS:0,USDA:1,MEXT:2,KFCT:2,HM:3,DESSERT:3,PRESERVE:3};return (order[sourceOf(a)]??4)-(order[sourceOf(b)]??4);
+ var order={OWN:-1,BLS:0,USDA:1,MEXT:2,KFCT:2,HM:3,DESSERT:3,PRESERVE:3,GAME:3};return (order[sourceOf(a)]??4)-(order[sourceOf(b)]??4);
 }
 function preferFoundation(sorted){
  if(!root.MealUSDA)return sorted;
