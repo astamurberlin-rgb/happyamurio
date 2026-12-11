@@ -4,7 +4,14 @@
    one card in the library, one pill per variant in the instructions, and the chosen pill is what gets added. */
 const exerciseFamilies=SEED.exerciseFamilies||[],exerciseCards=SEED.exerciseCards||[],exerciseMedia=SEED.exerciseMedia||{base:'',items:{}};
 const retiredFamilyIds=new Set(exerciseFamilies.flatMap(f=>f.retiredExerciseIds||[]));
-function exerciseFamily(id){return exerciseFamilies.find(f=>f.variants.some(v=>v.exerciseId===id)||(f.retiredExerciseIds||[]).includes(id))}
+// Справочник 2.14 (Астамур, 11.12.2026): у подтягиваний два ряда чипов — «Хват» (variants) и «Вид» (kinds: свой вес,
+// с весом, с резинкой, в гравитроне). Вид — отдельное упражнение со своей историей; «свой вес» (exerciseId null) —
+// выбранный хват. Все они одна карточка в Каталоге.
+function familyKinds(f){return (f?.kinds||[]).filter(k=>k.exerciseId)}
+function familyMemberIds(f){return [...f.variants.map(v=>v.exerciseId),...familyKinds(f).map(k=>k.exerciseId)]}
+function exerciseFamily(id){return exerciseFamilies.find(f=>familyMemberIds(f).includes(id)||(f.retiredExerciseIds||[]).includes(id))}
+function ruCount(n,one,few,many){const w=n%10===1&&n%100!==11?one:n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?few:many;return n+' '+w}
+function familySummary(f){const kinds=(f.kinds||[]).length;return f.kindNoun&&kinds?ruCount(f.variants.length,'хват','хвата','хватов')+' · '+ruCount(kinds,'вид','вида','видов'):familyVariantCount(f.variants.length,f.variantNoun)}
 function exerciseMediaUrl(id,key='cover'){if(id==='placeholder')return exerciseMedia.placeholder?.cover||''; /* embedded with its full library address */const item=exerciseMedia.items?.[id],path=key==='cover'?item?.cover:item?.frames?.[key];return path?exerciseMedia.base+path:''}
 function familyVariantCount(n,noun){const word=n%10===1&&n%100!==11?'вариант':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'варианта':'вариантов';return n+' '+word+(noun?' '+noun:'')}
 
@@ -26,14 +33,16 @@ filteredExercises=function(q=query){
   const family=exerciseFamily(e.id);
   if(!family){out.push(e);continue}
   if(done.has(family.id))continue;done.add(family.id);
-  const members=family.variants.map(v=>found.find(x=>x.id===v.exerciseId)).filter(Boolean);if(!members.length)continue;
-  const opened=(!String(q||'').trim()&&members.find(x=>favorites.has(x.id)))||members[0];
-  out.push({...opened,name:family.name,familyId:family.id,familyNote:familyVariantCount(family.variants.length,family.variantNoun)});
+  const members=familyMemberIds(family).map(id=>found.find(x=>x.id===id)).filter(Boolean);if(!members.length)continue;
+  const searching=!!String(q||'').trim(),opened=(!searching&&members.find(x=>favorites.has(x.id)))||members[0];
+  out.push({...opened,name:family.name,familyId:family.id,familyNote:familySummary(family)});
+  // В поиске под карточкой семейства — каждый найденный хват и вид своей строкой («Подтягивания · вариант»).
+  if(searching&&family.kinds)for(const m of members)out.push({...m,familyRow:family.name+' · вариант'});
  }
  return out;
 };
 const cardBeforeFamilies=exerciseCard;
-exerciseCard=function(e,action='exercise-detail'){const html=cardBeforeFamilies(e,action);return e.familyNote?html.replace('<small>',()=>'<small>'+esc(e.familyNote)+' · '):html};
+exerciseCard=function(e,action='exercise-detail'){const html=cardBeforeFamilies(e,action);return e.familyRow?html.replace('<button ',()=>'<button data-family-row ').replace(/<small>[\s\S]*?<\/small>/,()=>'<small>'+esc(e.familyRow)+'</small>'):e.familyNote?html.replace('<small>',()=>'<small>'+esc(e.familyNote)+' · '):html};
 
 // Pictures: an exercise with its own cover in the media library shows it instead of the sport icon.
 // A picture assigned by hand in Icon Studio still wins.
@@ -67,19 +76,32 @@ selectExerciseContextTab=function(key,focus=false){
 // У варианта без своей техники (широкий, узкий хваты) — техника основного хвата, исходное положение — со своим хватом.
 const retiredFamilyTarget={'pull-up-wide':'wide-pull-up','chin-up-wide':'chin-up'};
 function familyTechniqueId(id){if(exerciseTechnique.items?.[id])return id;const base=String(id).replace(/^wide-|-(narrow|wide)$/g,'');return exerciseTechnique.items?.[base]?base:null}
+const familyRecordLines={reps:'повторы',added_load:'повторы и дополнительный вес (кг)',band_reps:'повторы и помощь резинки (кг)',assisted_reps:'повторы и помощь гравитрона (кг)'};
+function familyChipRow(label,items,selected,attr){return `<p class="ex-chip-label">${esc(label)}</p><div class="chips ex-grip-chips" role="group" aria-label="${esc(label)}">${items.map(x=>`<button type="button" class="${x===selected?'selected':''}" ${attr}="${esc(x.exerciseId||'')}" aria-pressed="${x===selected}">${esc(x.pill)}</button>`).join('')}</div>`}
 function familyInstructionsHtml(id,context){
  const family=exerciseFamily(id),card=exerciseCards.find(c=>c.exerciseId===id);if(!family&&!card)return null;
+ const kinds=family?.kinds||[],kind=kinds.find(k=>k.exerciseId===id)||kinds.find(k=>k.exerciseId===null);
  const v=family?(family.variants.find(x=>x.exerciseId===id)||family.variants.find(x=>x.exerciseId===retiredFamilyTarget[id])||family.variants[0]):card;
- const chips=family&&context!=='local'?`<div class="chips ex-grip-chips" role="group" aria-label="Хват">${family.variants.map(x=>`<button type="button" class="${x===v?'selected':''}" data-ex-variant="${esc(x.exerciseId)}" aria-pressed="${x===v}">${esc(x.pill)}</button>`).join('')}</div>`:'';
- const grip=`<h3 class="ex-tech-h">Хват и акцент</h3><ul class="ex-tech-card ex-grip"><li>Хват: ${esc(v.grip)}</li><li>Акцент: ${esc(v.accent)}</li>${v.note?`<li>${esc(v.note)}</li>`:''}</ul>`;
- const techId=familyTechniqueId(v.exerciseId),borrowed=techId&&techId!==v.exerciseId;
+ const isKind=!!(kind&&kind.exerciseId);
+ let chips='';
+ if(family&&context!=='local'){
+  if(kinds.length)chips=familyChipRow('Хват',family.variants,isKind?family.variants[0]:v,'data-ex-variant')+familyChipRow('Вид',kinds,kind,'data-ex-kind');
+  else chips=`<div class="chips ex-grip-chips" role="group" aria-label="Хват">${family.variants.map(x=>`<button type="button" class="${x===v?'selected':''}" data-ex-variant="${esc(x.exerciseId)}" aria-pressed="${x===v}">${esc(x.pill)}</button>`).join('')}</div>`;
+ }
+ const shown=isKind?id:v.exerciseId,record=kinds.length?familyRecordLines[exercise(shown)?.profile]:'';
+ const grip=`<h3 class="ex-tech-h">Хват и акцент</h3><ul class="ex-tech-card ex-grip"><li>Хват: ${esc(v.grip)}</li><li>Акцент: ${esc(v.accent)}</li>${v.note?`<li>${esc(v.note)}</li>`:''}${record?`<li>Записываешь: ${esc(record)}</li>`:''}</ul>`;
+ const techId=familyTechniqueId(shown),borrowed=techId&&techId!==shown;
  const technique=techId?exerciseTechniqueHtml(techId,borrowed?{start:[{text:'Вис на перекладине, хват: '+v.grip+'. Руки полностью прямые, тело висит свободно.'}]}:null):'';
- return `<div class="ex-instructions">${chips}${exerciseVideoHtml(v.exerciseId)}${grip}${technique}</div>`;
+ return `<div class="ex-instructions">${chips}${exerciseVideoHtml(shown)}${grip}${technique}</div>`;
 }
 document.addEventListener('click',event=>{
- const b=event.target.closest('[data-ex-variant]'),c=exerciseContext;if(!b||!c||!c.form.isConnected||!c.panels.instructions.contains(b))return;
+ const b=event.target.closest('[data-ex-variant],[data-ex-kind]'),c=exerciseContext;if(!b||!c||!c.form.isConnected||!c.panels.instructions.contains(b))return;
  event.preventDefault();
- const next=b.dataset.exVariant,family=exerciseFamily(c.id);if(!family||!family.variants.some(v=>v.exerciseId===next)||!exercise(next))return;
+ const family=exerciseFamily(c.id);if(!family)return;
+ // Хват — к этому хвату своим весом. Вид — к упражнению вида; «Свой вес» — к выбранному хвату (у вида выбран основной).
+ const current=c.variantId||c.id,currentGrip=family.variants.some(v=>v.exerciseId===current)?current:family.variants[0].exerciseId;
+ const next=b.dataset.exVariant!==undefined?b.dataset.exVariant:(b.dataset.exKind||currentGrip);
+ if(!familyMemberIds(family).includes(next)||!exercise(next))return;
  // Аудит единообразия 18.11.2026: в идущей тренировке другой хват — это другое упражнение со своей историей. Приложение
  // спрашивает, заменить ли; «Отмена» оставляет прежний хват.
  if(c.context==='active'){const current=state.active?.exercises[c.ei];if(current&&next!==current.id)askExercise('Заменить на «'+exercise(next).name+'»?','Подходы этой тренировки дальше пойдут в историю нового упражнения.','Заменить',()=>replaceWorkoutExercise(c.ei,next));return}
