@@ -400,7 +400,7 @@ input,textarea,select,[contenteditable],[contenteditable] *{-webkit-user-select:
 .wf-plan-add+*,.wf-plan+*{margin-top:var(--happy-space-12,12px)}
 /* Один подход только со временем: после времени «мин», как «повт.» у повторов. */
 .plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit{display:inline!important;font-size:0!important}
-.plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit::after{content:"мин";font-size:14px;font-weight:400;color:var(--happy-muted)}
+.plan-set-list .set-line.set-line.wf-note:not(.set-two):not(.set-one2) .sport-metric-input:has(input[data-plan-value=seconds]) .sport-metric-unit::after{content:var(--sport-min-word,"мин");font-size:14px;font-weight:400;color:var(--happy-muted)}
 .plan-set-list .set-line.wf-note:not(.set-two):not(.set-one2):has(input[data-plan-value=seconds]){--set-cols:minmax(0,1fr) 104px 0px!important}
 /* 16. Два значения — единицы рядом с числом (01.12.2026). */
 :is(.plan-set-list,.set-rows):has(>.set-line.wf-u1,>*>.set-line.wf-u1)>.set-units-one2{display:none!important}

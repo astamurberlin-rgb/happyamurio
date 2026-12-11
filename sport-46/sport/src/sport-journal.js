@@ -32,7 +32,8 @@ openOccurrence=function(id){
   :`<button class="button primary" type="button" data-action="schedule-start" data-id="${esc(id)}">Начать тренировку</button>`;
  const pair=!live&&!o.workoutId&&!cancelled?`<div class="occurrence-actions"><button class="button" type="button" data-action="occurrence-move" data-id="${esc(id)}">Перенести</button><button class="button" type="button" data-action="occurrence-cancel" data-id="${esc(id)}">Отменить занятие</button></div>`
   +`<div class="occurrence-move" hidden><label class="field">Новые дата и время<input type="datetime-local" name="start" required value="${esc(o.start)}"></label><button class="button primary" type="submit">Перенести</button></div>`:'';
- const series=weekly?`<button class="text-btn occurrence-series" type="button" data-action="plan-template" data-id="${esc(s.templateId)}">Изменить всю серию</button>`:'';
+ // Разовое занятие тоже ведёт в своё расписание: «Изменить расписание» (Астамур 10.12.2026, тупика без кнопки нет).
+ const series=s&&!cancelled?`<button class="text-btn occurrence-series" type="button" data-action="plan-template" data-id="${esc(s.templateId)}">${weekly?'Изменить всю серию':'Изменить расписание'}</button>`:'';
  openSheet(o.title,`<form id="occurrence-form" class="occurrence-sheet" data-id="${esc(id)}"><p class="sheet-info">${esc(info)}</p><div class="occurrence-main">${main}</div>${pair}${series}`
   +`<label class="field occurrence-note">Заметка<textarea name="note" data-occurrence-note="${esc(id)}" maxlength="2000" rows="2" placeholder="Например: взять резинку">${esc(o.note||'')}</textarea></label><div class="form-error" role="alert"></div></form>`);
 };
