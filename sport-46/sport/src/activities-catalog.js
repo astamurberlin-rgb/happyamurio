@@ -30,10 +30,29 @@ function activityHint(a){const ex=ACTIVITY_EXERCISE[activityKey(a)],d=ex&&exerci
 function activityCard(a){return `<button class="card exercise-card" data-action="activity-start" data-id="${esc(a.id)}"><span class="placeholder sport-thumbnail">${icon(sportStudioCategoryIcon(namedSportIcon(a.name_ru)||(a.category==='water'?'waves':'person-simple')))}</span><span class="grow"><h3>${esc(a.name_ru)}</h3><small>${activityHint(a)}</small></span>${icon('plus')}</button>`}
 function activitiesMarkup(q){const list=visibleActivities(q);return list.length?`<div class="section-title"><h2>Виды спорта</h2></div><div class="exercise-list activity-list">${list.map(activityCard).join('')}</div>`:''}
 {const libraryResultsBeforeActivities=libraryResults;libraryResults=function(){const html=libraryResultsBeforeActivities.apply(this,arguments);return html+activitiesMarkup(query)};}
+/* Вид спорта сначала открывается, потом «Начать» (Астамур 10.12.2026: «странно, что тренировка начинается сразу»).
+   Нажатие открывает лист новой тренировки с названием вида и кнопкой «Начать тренировку»; время идёт только после неё.
+   Уже идёт другая тренировка — как раньше, показываем её. Пара из справочника (бег, плавание…) добавляется при старте. */
+let activityPending=null;
 function startActivity(id){
  const a=(SEED.activities||[]).find(x=>x.id===id);if(!a)return;
- const had=!!state.active;startWorkout(null,a.name_ru);if(had||!state.active)return;
- const ex=ACTIVITY_EXERCISE[activityKey(a)];if(!ex||!exercise(ex))return;
+ if(state.active){startWorkout(null,a.name_ru);return;}
+ editTemplate();
+ const input=document.querySelector('#template-form [name=title]');if(!input)return;
+ input.value=a.name_ru;input.dispatchEvent(new Event('input',{bubbles:true}));activityPending=a.id;
+}
+{const startBeforeActivity=startWorkout;startWorkout=function(id,title){
+ const a=activityPending&&(SEED.activities||[]).find(x=>x.id===activityPending),had=!!state.active;activityPending=null;
+ const r=startBeforeActivity.apply(this,arguments);
+ if(!a||had||!state.active||id||state.active.title!==a.name_ru||state.active.exercises.length)return r;
+ const ex=ACTIVITY_EXERCISE[activityKey(a)];if(!ex||!exercise(ex))return r;
  const n=state.active.exercises.length;pickExercise(ex);
  const e=state.active.exercises[n];if(e&&e.name!==a.name_ru&&!/^swimming/.test(ex)&&exercise(ex).name!==a.name_ru){e.name=a.name_ru;persist();render();}
-}
+ return r;
+};}
+
+/* У упражнений единоборств в Каталоге вместо групп мышц — для каких видов спорта подходит (Астамур 10.12.2026). */
+const COMBAT_ALL='Бокс, кикбоксинг, муай-тай, MMA';
+const COMBAT_FITS={'combat-speed-bag':'Бокс','combat-double-end-bag':'Бокс, кикбоксинг'};
+{const cardBeforeCombat=exerciseCard;exerciseCard=function(e,action){const html=cardBeforeCombat.apply(this,arguments);
+ return e&&/^combat-/.test(e.id||'')?html.replace(/<small>.*?<\/small>/,()=>`<small>${COMBAT_FITS[e.id]||COMBAT_ALL}</small>`):html;};}
