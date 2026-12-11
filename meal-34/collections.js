@@ -29,6 +29,7 @@ const catalogs=[
  {id:'HOME',source:'HM',name:'Домашние блюда',image:'meal-img/cover-tl-2.jpg',tag:'Кухни мира',count:'12 блюд',description:'Супы с фрикадельками, свадебный суп и пирожки: русская и немецкая домашняя кухня.',preview:'home'},   // 23.11.2026: блюда — из каталога home (data/home-1.0.json), как у «Кавказской кухни»
  {id:'DESSERT',name:'Десерты мира',image:'images/desserts.jpg',tag:'Дополнительный каталог',count:'103 карточки',description:'От крема каталана до чизкейка. Любимые сладости в одном поиске.',preview:'desserts'},
  {id:'PRESERVE',name:'Сладкие заготовки',image:'images/preserves.jpg',tag:'Дополнительный каталог',count:'27 позиций',description:'От кизилового варенья до цукатов. Варенья, джемы, компоты и фрукты в сиропе в одном поиске.',preview:'preserves'},
+ {id:'GAME',name:'Дичь',image:'images/game.jpg',tag:'Дополнительный каталог',count:'131 позиция',description:'От оленины и кабана до вальдшнепа и белой куропатки. Вся дичь и блюда из неё в одном поиске.',preview:'game',keywords:'дичь охота оленина косуля лось кабан заяц утка фазан куропатка вальдшнеп перепел'},   // 11.12.2026: платный каталог, без покупки не ищется
  {id:'HM',name:'Happy Meal',image:'meal-img/cover-tl-2.jpg',tag:'Кухни и рецепты',description:'Кухни народов мира'},
  {id:'BLS',name:'BLS · Германия',image:'meal-img/cover-bf-1.jpg',tag:'Основной каталог',description:'Продукты и пищевой состав из таблиц Max Rubner-Institut.',base:true},
  {id:'USDA',name:'USDA · США',image:'meal-img/cover-sn-1.jpg',tag:'Основной каталог',description:'Пищевой состав продуктов FoodData Central · SR Legacy.',base:true},
@@ -50,6 +51,7 @@ function buy(c){
  root.DB.purchases=Object.assign({},purchases(),{[c.id]:true});
  /* Meal 30: купленный платный набор — сразу подключён; настройки каталогов и счётчики — заново */
  if(root.MealSources&&root.MealSources.paid&&root.MealSources.paid(c.id)&&root.DB)root.MealSources.setEnabled(root.DB,c.id,true);
+ if(c.id==='GAME'&&root.MealGame)root.MealGame.load(true);   // «Дичь» читается только после покупки
  if(typeof root.save==='function')root.save();
  for(const f of ['renderSettings','renderDay'])if(typeof root[f]==='function')try{root[f]()}catch(x){}
  render();if(c.id!=='SUPP'&&detail)openCatalog(c.id);root.toast('Каталог добавлен. Это тестовая покупка, деньги не списываются.');

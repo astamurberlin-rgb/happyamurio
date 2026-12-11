@@ -55,6 +55,7 @@ function append(db,dict,list){
  if(root.MealDesserts)root.MealDesserts.append(db,dict,list);
  if(root.MealKfct)root.MealKfct.append(db,dict,list);   // Meal 33.4: Корея — свои ID kfct:, отдельно от MEXT
  if(root.MealCiqual)root.MealCiqual.append(db,dict,list);
+ if(root.MealGame)root.MealGame.append(db,dict,list);   // 11.12.2026: «Дичь» — после всех баз: отметки ставятся на уже собранные карточки
  if(root.MealPreserves)root.MealPreserves.append(db,dict,list);   // Meal 33.3: «Сладкие заготовки» — так же, после USDA и кухонь   // после USDA и кухонь: отметки коллекции ставятся на уже собранные карточки
 }
 function cacheUsed(db,dict){
@@ -78,10 +79,11 @@ function variantHTML(f,preview){
  return '<div class="mlVar mc-catalog-variants" role="group" aria-label="Варианты продукта">'+all.map(v=>'<button class="chip'+(v.id===f.id?' on':'')+'" '+(preview?'data-catalog-preview':'data-catalog-variant')+'="'+esc(v.id)+'" aria-pressed="'+(v.id===f.id)+'">'+esc(v.catalogVariant&&(v.catalogVariant[lang()]||v.catalogVariant.ru)||name(v))+'</button>').join('')+'</div>';
 }
 function infoHTML(f){
- var dessert=root.MealDesserts?root.MealDesserts.membershipHTML(f):'',preserve=root.MealPreserves?root.MealPreserves.membershipHTML(f):'';
+ var dessert=root.MealDesserts?root.MealDesserts.membershipHTML(f):'',preserve=root.MealPreserves?root.MealPreserves.membershipHTML(f):'',game=root.MealGame?root.MealGame.membershipHTML(f):'';
+ if(root.MealGame&&root.MealGame.owns(f))return root.MealGame.infoHTML(f);
  if(root.MealDesserts&&root.MealDesserts.owns(f))return root.MealDesserts.infoHTML(f);
  if(root.MealPreserves&&root.MealPreserves.owns(f))return root.MealPreserves.infoHTML(f);
- return infoHTMLBase(f)+dessert+preserve;
+ return infoHTMLBase(f)+dessert+preserve+game;
 }
 function firstSentence(t){t=String(t||'');var m=t.match(/^[^.]*\./);return m?m[0]:t}
 function infoHTMLBase(f){
@@ -104,6 +106,7 @@ function sourceFooter(f){
  if(root.MealCiqual&&root.MealCiqual.owns(f))return root.MealCiqual.footer(f);
  if(root.MealDesserts&&root.MealDesserts.owns(f))return root.MealDesserts.footer(f);
  if(root.MealPreserves&&root.MealPreserves.owns(f))return root.MealPreserves.footer(f);
+ if(root.MealGame&&root.MealGame.owns(f))return root.MealGame.footer(f);
  if(root.MealUzbek&&root.MealUzbek.owns(f))return root.MealUzbek.footer(f);
  var ref=verifiedReference(f);
  if(ref)return ref.kind==='KAV'?'Happy Meal · региональная библиотека':'BLS 4.0 · Max Rubner-Institut (2025)';
@@ -130,6 +133,7 @@ function renderSettings(){
  bodies.KFCT=root.MealKfct?root.MealKfct.settingsHTML():'<p>KFCT: каталог не загрузился. Сохранённые записи не изменены.</p>';
  bodies.CIQUAL=root.MealCiqual?root.MealCiqual.settingsHTML():'';
  bodies.PRESERVE=root.MealPreserves?root.MealPreserves.settingsHTML():'<p>Сладкие заготовки: каталог не загрузился. Сохранённые записи не изменены.</p>';
+ bodies.GAME=root.MealGame?root.MealGame.settingsHTML():'<p>Дичь: каталог не загрузился. Сохранённые записи не изменены.</p>';
  bodies.OWN='<p>Созданные тобой продукты и копии. Отключение скрывает их из нового поиска, но сохраняет продукты, рецепты и записи дневника.</p>';
  /* Meal 29: каталог БАДов (текст прототипа H068); число шаблонов — из скачанного каталога */
  var supp=root.HappySupplementsLibrary,n=supp?supp.templates.length:0,suppCount=n?n+' '+(n%10===1&&n%100!==11?'небрендовый шаблон':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'небрендовых шаблона':'небрендовых шаблонов'):'Небрендовые шаблоны';
@@ -167,6 +171,7 @@ async function load(){
  if(root.MealUSDA)root.MealUSDA.load();
  if(root.MealDesserts)root.MealDesserts.load();
  if(root.MealPreserves)root.MealPreserves.load();
+ if(root.MealGame)root.MealGame.load();
  if(root.MealKfct)root.MealKfct.load();
  if(root.MealCiqual)root.MealCiqual.load();
  try{ingest(await root.HappyFoodLibraries.getJson('mext'));addRecipes();root.rebuildLib();if(root.renderAll)root.renderAll();if(root.paintFind&&root.FIND)root.paintFind()}
@@ -218,6 +223,7 @@ if(root.document){
    if(id==='USDA'&&b.checked&&root.MealUSDA)root.MealUSDA.load();
    if(id==='DESSERT'&&b.checked&&root.MealDesserts)root.MealDesserts.load();
    if(id==='PRESERVE'&&b.checked&&root.MealPreserves)root.MealPreserves.load();
+   if(id==='GAME'&&b.checked&&root.MealGame)root.MealGame.load();
    if(id==='KFCT'&&b.checked&&root.MealKfct)root.MealKfct.load();
    if(id==='CIQUAL'&&b.checked&&root.MealCiqual)root.MealCiqual.load();
    root.rebuildLib();root.save();root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();
