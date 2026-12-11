@@ -248,6 +248,7 @@ async function say(gkey: string, text: string, voice: string): Promise<{ audio?:
   const data = await r.json().catch(() => null);
   if (!r.ok || !data?.audioContent) return { err: { error: "tts", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null, s: 502 } };
   try { await rpc("meal_tts_add", { n: text.length }); } catch { /* счётчик не записался — звук всё равно отдаём */ }
+  if (callerId) try { await rpc("meal_voice_user_add", { u: callerId, sec: 0, chars: text.length }); } catch { /* по аккаунту не записалось — не беда */ }
   try { await rpc("meal_tts_cache_put", { k, v: voice, t: text, a: data.audioContent }); } catch { /* не запомнили — не беда */ }
   return { audio: data.audioContent };
 }
@@ -281,6 +282,7 @@ async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   const data = await r.json().catch(() => null);
   if (!r.ok) return reply({ error: "stt", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);
   try { await rpc("meal_stt_add", { n: sec }); } catch { /* счётчик не записался — текст всё равно отдаём */ }
+  if (callerId) try { await rpc("meal_voice_user_add", { u: callerId, sec, chars: 0 }); } catch { /* по аккаунту не записалось — не беда */ }
   const text = (data?.results ?? []).map((x: any) => x?.alternatives?.[0]?.transcript ?? "").join(" ").replace(/\s+/g, " ").trim();
   return reply({ ok: true, text, sec });
 }
@@ -318,6 +320,10 @@ Deno.serve(async (req) => {
   if (b.mode === "web") return webAnswer(b, key, reply);
   if (b.mode === "tts") return tts(b, reply);
   if (b.mode === "stt") return stt(b, reply);
+  if (b.mode === "spend") {   // свои расходы Amurio: сегодня и за месяц, по прейскуранту (supabase/meal_ai_spend.sql, 11.12.2026)
+    if (!callerId) return reply({ error: "invalid" }, 400);
+    try { return reply(await rpc("meal_ai_spend_me", { u: callerId })); } catch { return reply({ error: "journal_unreachable" }, 503); }
+  }
   if (b.mode === "outcome") {   // журнал разговоров: что приложение в итоге ответило и записало
     if (!callerId || !Number.isInteger(b.id)) return reply({ error: "invalid" }, 400);
     try { await rpc("meal_haiku_outcome", { p: { id: b.id, uid: callerId, outcome: clean(b.text, 1200) } }); return reply({ ok: true }); }
