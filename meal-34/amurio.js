@@ -549,6 +549,8 @@ function rulesOwn(chat,m){
  if(window.MealBotSteps&&(MealBotSteps.active(S)||MealBotSteps.starts&&MealBotSteps.starts(m.text)))return true;
  /* справка о приложении («цели», «открой настройки») — тоже правила: ответ из приложения, с кнопкой (07.12.2026) */
  if(MealBot.help&&MealBot.help(m.text))return true;
+ /* одна мера без еды («Тарелка», «одну миску») — переспрашивают правила («тарелка — чего?»), тогда и ответ разбирают они (11.12.2026: ответ «Суп шурпа» на вопрос Haiku дал лишнюю соль) */
+ if(/^[\s,]*(?:(?:одн[аауо]|одну|ещ[её])\s+)?(?:больш\S*\s+|маленьк\S*\s+|глубок\S*\s+)?(?:тарелк|миск|чашк|кружк|стакан|порци|пиал|бокал|кус(?:ок|очек|ка|ки)|ложк|половник)\S*[\s.,!?…]*$/i.test(m.text))return true;
  var r=null;try{r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){r=null}
  return !!(r&&r.clean&&r.n>0&&!r.miss);   // всё понято: есть запись, нет вопроса и нет «В базе нет: …»
 }
@@ -571,7 +573,7 @@ function svcTurn(chat,m,ctx){
 }
 /* «Я съел.» без продолжения — человек замолчал на полуслове, распознавание отдало кусок (06.12.2026): переспросить без Haiku */
 function halfTurn(chat,m,ctx){
- if(pending||!/^[\s,]*(?:я\s+)?(?:с?ъел[аи]?|поел[аи]?|с?кушал[аи]?|выпил[аи]?|пил[аи]?|запиши)[\s.,!…]*$/i.test(String(m.text||'')))return false;
+ if(pending||!/^[\s,]*(?:(?:и|а)\s+)?(?:ещ[её]\s+)?(?:я\s+)?(?:ещ[её]\s+)?(?:с?ъел[аи]?|поел[аи]?|с?кушал[аи]?|выпил[аи]?|пил[аи]?|запиши)[\s.,!…]*$/i.test(String(m.text||'')))return false;
  NOTE=[];var slot={id:'b'+(++chat.seq),who:'bot',kind:'typing',text:''};chat.msgs.push(slot);chat.busy++;
  show(chat,slot,'<p>Что именно?</p>',ctx);return true;
 }
