@@ -2347,7 +2347,10 @@ var MealBot=(function(){
         var known=l.alts.some(function(x){ return covers(x,lw) });
         if(!related(nid,lw)&&(known||u.dupSeen||!yes)) return null;
       }
-      if(n.st==='pick'&&n.alts.length){ l.alts=n.alts; l.name=n.name; l.st='pick'; l.ask='pick'; if(n.explicit){ l.q=n.q; l.u=n.u; l.explicit=true } return askHTML(S) }
+      if(n.st==='pick'&&n.alts.length){ l.alts=n.alts; l.name=n.name; l.st='pick'; l.ask='pick'; if(n.explicit){ l.q=n.q; l.u=n.u; l.explicit=true }
+        /* «Тарелка» → «— чего?» → «Суп шурпа» с выбором варианта: сказанная мера остаётся, а не порция по умолчанию (11.12.2026) */
+        else if(a.kind==='what'){ var w0=parseText(n.name+' '+l.raw).lines[0]; if(w0&&w0.explicit&&w0.u){ l.q=w0.q; l.u=w0.u; l.explicit=true } }
+        return askHTML(S) }
       if(n.st!=='ok'||!n.fid) return null;
       l.fid=n.fid; l.alts=n.alts; l.st='ok'; l.name=n.name; if(n.explicit){ l.q=n.q; l.u=n.u; l.explicit=true } else if(!l.explicit&&a.kind!=='what'){ l.q=n.q; l.u=n.u }
       if(a.kind==='what'&&!n.explicit){ var w=parseText(n.name+' '+l.raw).lines[0]; if(w){ l.q=w.q; l.u=w.u; l.explicit=w.explicit } }
