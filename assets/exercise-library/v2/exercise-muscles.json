@@ -632,5 +632,335 @@
   "arms",
   "core",
   "legs"
+ ],
+ "treadmill-running": [
+  "legs",
+  "glutes"
+ ],
+ "treadmill-incline-walk": [
+  "legs",
+  "glutes"
+ ],
+ "stationary-bike": [
+  "legs",
+  "glutes"
+ ],
+ "stair-climber": [
+  "legs",
+  "glutes"
+ ],
+ "air-bike": [
+  "legs",
+  "glutes",
+  "arms",
+  "shoulders"
+ ],
+ "ski-erg": [
+  "back",
+  "arms",
+  "shoulders",
+  "core",
+  "legs"
+ ],
+ "nordic-walking": [
+  "legs",
+  "glutes",
+  "arms",
+  "shoulders"
+ ],
+ "high-plank": [
+  "core",
+  "shoulders"
+ ],
+ "knee-plank": [
+  "core"
+ ],
+ "knee-side-plank": [
+  "core"
+ ],
+ "reverse-plank": [
+  "core",
+  "glutes",
+  "shoulders"
+ ],
+ "reverse-tabletop": [
+  "glutes",
+  "core",
+  "shoulders"
+ ],
+ "bench-glute-bridge-hold": [
+  "glutes",
+  "legs",
+  "core"
+ ],
+ "bear-plank": [
+  "core",
+  "shoulders"
+ ],
+ "copenhagen-plank": [
+  "legs",
+  "core"
+ ],
+ "stability-ball-plank": [
+  "core",
+  "shoulders"
+ ],
+ "suspension-plank": [
+  "core",
+  "shoulders"
+ ],
+ "hollow-hold": [
+  "core"
+ ],
+ "superman-hold": [
+  "back",
+  "glutes"
+ ],
+ "plank-shoulder-tap": [
+  "core",
+  "shoulders"
+ ],
+ "plank-leg-lift": [
+  "core",
+  "glutes"
+ ],
+ "body-saw": [
+  "core",
+  "shoulders"
+ ],
+ "plank-up-down": [
+  "core",
+  "shoulders",
+  "arms"
+ ],
+ "side-plank-hip-dip": [
+  "core"
+ ],
+ "plank-knee-to-elbow": [
+  "core"
+ ],
+ "bench-medball-knee-to-elbow": [
+  "core"
+ ],
+ "bench-seated-knee-tuck": [
+  "core"
+ ],
+ "bicycle-crunch": [
+  "core"
+ ],
+ "stability-ball-crunch": [
+  "core"
+ ],
+ "stability-ball-jackknife": [
+  "core",
+  "shoulders"
+ ],
+ "russian-twist": [
+  "core"
+ ],
+ "sit-up": [
+  "core"
+ ],
+ "v-up": [
+  "core"
+ ],
+ "toe-touch-crunch": [
+  "core"
+ ],
+ "flutter-kicks": [
+  "core",
+  "legs"
+ ],
+ "l-sit": [
+  "core",
+  "arms",
+  "shoulders"
+ ],
+ "decline-bench-crunch": [
+  "core"
+ ],
+ "captains-chair-knee-raise": [
+  "core"
+ ],
+ "cable-woodchop": [
+  "core",
+  "shoulders"
+ ],
+ "dumbbell-side-bend": [
+  "core"
+ ],
+ "dumbbell-suitcase-carry": [
+  "core",
+  "arms"
+ ],
+ "kettlebell-turkish-get-up": [
+  "core",
+  "shoulders",
+  "legs",
+  "glutes"
+ ],
+ "stability-ball-v-pass": [
+  "core"
+ ],
+ "arm-circles": [
+  "shoulders"
+ ],
+ "hip-circles": [
+  "core",
+  "glutes"
+ ],
+ "leg-swing-front": [
+  "legs",
+  "glutes"
+ ],
+ "leg-swing-side": [
+  "legs",
+  "glutes"
+ ],
+ "inchworm": [
+  "legs",
+  "core",
+  "shoulders"
+ ],
+ "lunge-with-rotation": [
+  "legs",
+  "glutes",
+  "core"
+ ],
+ "worlds-greatest-stretch": [
+  "legs",
+  "glutes",
+  "back",
+  "shoulders"
+ ],
+ "cossack-squat": [
+  "legs",
+  "glutes"
+ ],
+ "walking-lunge": [
+  "legs",
+  "glutes"
+ ],
+ "bear-crawl": [
+  "core",
+  "shoulders",
+  "legs"
+ ],
+ "high-knees": [
+  "legs"
+ ],
+ "butt-kicks": [
+  "legs"
+ ],
+ "lateral-shuffle": [
+  "legs",
+  "glutes"
+ ],
+ "a-skip": [
+  "legs"
+ ],
+ "band-clamshell": [
+  "glutes"
+ ],
+ "band-external-rotation": [
+  "shoulders"
+ ],
+ "childs-pose": [
+  "back",
+  "shoulders"
+ ],
+ "cobra-stretch": [
+  "core",
+  "back"
+ ],
+ "figure-four-stretch": [
+  "glutes"
+ ],
+ "pigeon-stretch": [
+  "glutes",
+  "legs"
+ ],
+ "butterfly-stretch": [
+  "legs"
+ ],
+ "standing-forward-fold": [
+  "legs",
+  "back"
+ ],
+ "knees-to-chest": [
+  "back",
+  "glutes"
+ ],
+ "supine-twist": [
+  "back",
+  "glutes"
+ ],
+ "lat-stretch": [
+  "back",
+  "shoulders"
+ ],
+ "triceps-stretch": [
+  "arms",
+  "shoulders"
+ ],
+ "neck-side-stretch": [
+  "shoulders"
+ ],
+ "wrist-stretch": [
+  "arms"
+ ],
+ "deep-squat-hold": [
+  "legs",
+  "glutes"
+ ],
+ "foam-rolling": [
+  "legs",
+  "glutes",
+  "back"
+ ],
+ "box-jump": [
+  "legs",
+  "glutes"
+ ],
+ "jump-squat": [
+  "legs",
+  "glutes"
+ ],
+ "jump-lunge": [
+  "legs",
+  "glutes"
+ ],
+ "medball-slam": [
+  "core",
+  "shoulders",
+  "back"
+ ],
+ "medball-rotational-throw": [
+  "core",
+  "shoulders"
+ ],
+ "medball-chest-pass": [
+  "chest",
+  "arms",
+  "shoulders"
+ ],
+ "wall-ball": [
+  "legs",
+  "glutes",
+  "shoulders"
+ ],
+ "battle-ropes": [
+  "shoulders",
+  "arms",
+  "core"
+ ],
+ "sled-push": [
+  "legs",
+  "glutes"
+ ],
+ "sled-pull": [
+  "legs",
+  "back",
+  "arms"
  ]
 }
