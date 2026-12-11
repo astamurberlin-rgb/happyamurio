@@ -756,7 +756,7 @@ function wfTplEditWrap(html,id){
  if(!wfTplEditing(id))return html;const t=templates().find(x=>x.id===id);if(!t||t.recommended){wfTplEdit=null;return html;}
  const root=document.createElement('div');root.innerHTML=html;const head=root.querySelector('.training-heading');
  const sel=workoutIconValue(t.icon)||'',kind=t.kind||'gym';
- if(head)head.outerHTML=`<div class="training-heading wf-detail-heading"><button type="button" class="workout-icon-toggle wf-detail-icon" data-action="toggle-workout-icons" aria-expanded="false" aria-label="Выбрать значок тренировки">${wfDetailIcon(t)}</button><input class="view-title wf-detail-title wf-tpl-title" name="title" maxlength="100" value="${esc(t.title)}" aria-label="Название тренировки" autocomplete="off"><span class="training-heading-actions"><button type="submit" class="wf-detail-done wf-tpl-done" aria-label="Готово"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div><input type="hidden" name="icon" value="${esc(sel)}"><fieldset class="workout-icon-picker wf-detail-icons" hidden><legend>Значок тренировки</legend><div class="workout-icon-options">${workoutIconOptions(kind,sel)}</div></fieldset>`;
+ if(head)head.outerHTML=`<div class="training-heading wf-detail-heading"><button type="button" class="workout-icon-toggle wf-detail-icon" data-action="toggle-workout-icons" aria-expanded="false" aria-label="Выбрать значок тренировки">${wfDetailIcon(t)}</button><input class="view-title wf-detail-title wf-tpl-title" name="title" maxlength="100" value="${esc(setLabelShow(t.title))}" data-ru-title="${esc(t.title)}" aria-label="Название тренировки" autocomplete="off"><span class="training-heading-actions"><button type="submit" class="wf-detail-done wf-tpl-done" aria-label="Готово"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></span></div><input type="hidden" name="icon" value="${esc(sel)}"><fieldset class="workout-icon-picker wf-detail-icons" hidden><legend>Значок тренировки</legend><div class="workout-icon-options">${workoutIconOptions(kind,sel)}</div></fieldset>`;
  root.querySelectorAll('.card-start,.next-plan,.wf-plan-schedule').forEach(n=>n.remove());
  root.querySelectorAll('.section-title').forEach(n=>{if(/Расписание/.test(n.textContent))n.remove();});
  root.insertAdjacentHTML('beforeend',`<button type="button" class="text-btn wf-detail-cancel" data-action="wf-tpl-cancel">Отменить правки</button>`);
@@ -765,7 +765,8 @@ function wfTplEditWrap(html,id){
 {const a=renderTemplateCard;renderTemplateCard=function(id){return wfTplEditWrap(a(id),id);};}
 {const a=renderSection;renderSection=function(id){return wfTplEditWrap(a(id),id);};}
 {const closeBeforeTplEdit=closePanel;closePanel=function(){wfTplEdit=null;return closeBeforeTplEdit.apply(this,arguments);};}
-function wfTplStoreHead(form){const t=clone(wfPlanTemplate(form?.dataset.id));if(!t)return;const title=String(form.elements.title.value||'').trim();if(title)t.title=title.slice(0,100);const ic=workoutIconValue(form.elements.icon.value);if(ic)t.icon=ic;else delete t.icon;storeSportTemplate(t);persist();}
+function wfTplStoreHead(form){const t=clone(wfPlanTemplate(form?.dataset.id));if(!t)return;const title=String(form.elements.title.value||'').trim();if(title&&!(form.elements.title.dataset.ruTitle&&title===setLabelShow(form.elements.title.dataset.ruTitle)))t.title=title.slice(0,100);   // название на языке экрана не переписывает русское (11.12.2026)
+const ic=workoutIconValue(form.elements.icon.value);if(ic)t.icon=sportIconId(ic)||ic;else delete t.icon;storeSportTemplate(t);persist();}
 function wfTplDone(){const f=document.getElementById('wf-tpl-form');if(f)wfTplStoreHead(f);wfTplEdit=null;wfPlanOpen=null;wfPlanReorder=null;wfPlanRender();}
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="edit-template"],[data-action="wf-tpl-cancel"],#wf-tpl-form .wf-detail-done');if(!b)return;
@@ -1025,7 +1026,18 @@ const wfSearchEquipmentWords={pull_up_bar:['турник','перекладин�
 const wfSearchGroupWords={combat:['бокс','кикбоксинг','муай-тай','тайский бокс','mma','мма']};
 const wfSearchMuscleWords={legs:['ноги','ног','бедра','квадрицепс'],back:['спина','спин','широчайшие'],chest:['грудь','груд'],shoulders:['плечи','плеч','дельты'],arms:['руки','рук','бицепс','трицепс'],glutes:['ягодицы','ягодиц'],core:['пресс','живот','кор']};
 const wfSearchSkip=new Set(['на','с','со','в','во','для','и','по','к','у','от']);
-const wfSearchNorm=s=>String(s||'').toLowerCase().replaceAll('ё','е');
+// Без умлаутов и ударений (Астамур 11.12.2026): «Klimmzuge» находит «Klimmzüge», «dominada» — «Dominadas»; ß → ss.
+// Буквы с надстрочным знаком распадаются на букву и знак, знак убираем: ё → е, ü → u, á → a, ñ → n (и й → и, с обеих сторон одинаково).
+const wfSearchNorm=s=>String(s||'').toLowerCase().replaceAll('ß','ss').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// Не русский язык на экране: ищем и по переводу названия, синонимов, оборудования, мышц и групп на этом языке.
+// Синонимы в справочнике со строчной буквы, в словаре перевода строки с заглавной — пробуем обе.
+function wfSearchLocal(list){
+ const I=window.HappyI18n;if(!I||!I.lang||I.lang==='ru'||typeof I.t!=='function')return [];
+ const out=[];
+ for(const ru of list){const s=String(ru||'').trim();if(!s)continue;
+  for(const v of [s,s[0].toUpperCase()+s.slice(1)]){let t='';try{t=I.t(v)}catch{}if(t&&t!==v){out.push(t);break;}}}
+ return out;
+}
 // Набор слов в два ряда: оборудование и мышцы точнее (ряд 2), группы из фильтра шире (ряд 1): в группу «Турники»
 // входят и приседания, поэтому по «турник» сначала идут упражнения на перекладине, потом остальные из группы.
 function wfSearchWords(e){
@@ -1035,6 +1047,7 @@ function wfSearchWords(e){
  try{for(const m of exerciseMuscles(e))near.push(muscleGroups.find(([id])=>id===m)?.[1]||'',...(wfSearchMuscleWords[m]||[]));}catch{}
  if(e.category)wide.push(e.category);
  try{for(const g of exerciseSports(e))wide.push(exerciseGroups().find(x=>x.id===g)?.name||'',...(wfSearchGroupWords[g]||[]));}catch{}
+ near.push(...wfSearchLocal(near));wide.push(...wfSearchLocal(wide));
  const split=a=>wfSearchNorm(a.join(' ')).split(/[^a-zа-я0-9-]+/).filter(Boolean);
  return {near:split(near),wide:split(wide)};
 }
@@ -1053,7 +1066,13 @@ function wfSearchScore(e,q){
  for(const w of words){const r=wfMatchesByName(e,w)?3:w.length<3?0:wfSearchWordHit(w,index.near)?2:wfSearchWordHit(w,index.wide)?1:0;if(!r)return 0;score=Math.min(score,r);}
  return score;
 }
-{const matchesBeforeIndex=matches;wfMatchesByName=matchesBeforeIndex;
+// По названию: прежняя сверка (семьи, части тренировки) или то же без знаков и на языке экрана.
+function wfNameHit(e,q){
+ const want=wfSearchNorm(q).trim();if(!want)return true;
+ const own=[e?.name,e?.en,...(e?.aliases||[]),...(e?.equipment||[]).map(x=>SEED.equipment?.[x]||x)];
+ return wfSearchNorm([...own,...wfSearchLocal([e?.name,...(e?.aliases||[])])].join(' ')).includes(want);
+}
+{const matchesBeforeIndex=matches;wfMatchesByName=(e,q)=>matchesBeforeIndex(e,q)||(!(e?.id&&typeof retiredFamilyIds!=='undefined'&&retiredFamilyIds.has(e.id))&&wfNameHit(e,q));
  matches=function(e,q){return wfSearchScore(e,q)>0;};}
 // Самые точные — первыми; внутри ряда порядок справочника. Есть совпадения по названию, оборудованию или мышцам —
 // упражнения, которые попали только по группе, не показываем (по «турник» не выходят приседания из группы «Турники»).
