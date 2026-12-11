@@ -5732,4 +5732,5 @@ S += [
     dict(id="Шу10", clock=SH, mode="rec", msgs=["суп лагман"], want=[("лагман", 400)]),
     dict(id="Шу11", clock=SH, mode="rec", msgs=["суп мастава"], want=[("мастава", 400)]),
     dict(id="Шу12", clock=SH, mode="rec", msgs=["суп харчо"], want=[("харчо", 503)]),
+    dict(id="Шу13", clock=SH, mode="rec", msgs=["Тарелка", "Суп шурпа", T("Шурпа с бараниной")], want=[("шурпа", 300)]),
 ]
