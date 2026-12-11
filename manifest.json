@@ -1,6 +1,6 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-11.1",
+  "revision": "2026-12-11.2",
   "updated": "2026-12-11",
   "libraries": {
     "bls": {
@@ -208,6 +208,16 @@
       "ownCards": 30,
       "notes": "data/GAME.md",
       "firstReader": "Meal 34.82"
+    },
+    "ciqual": {
+      "version": "Ciqual 2025 · 2025-11-19 · русские названия 2026-12-10",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/fe4abaa38403cfa39fdb08ba75af0e83eb5a7420/data/ciqual-2025.json.gz",
+      "encoding": "gzip",
+      "bytes": 8984451,
+      "sha256": "84a55f09bf2f71d0cdf4fb07cb13631236b4326d9937161b923eaccf9b4d1b55",
+      "foodCount": 3484,
+      "notes": "data/CIQUAL.md",
+      "firstReader": "Meal 34.83"
     }
   }
 }
