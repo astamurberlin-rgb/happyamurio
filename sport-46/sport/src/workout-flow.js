@@ -765,7 +765,7 @@ function wfTplEditWrap(html,id){
 {const a=renderTemplateCard;renderTemplateCard=function(id){return wfTplEditWrap(a(id),id);};}
 {const a=renderSection;renderSection=function(id){return wfTplEditWrap(a(id),id);};}
 {const closeBeforeTplEdit=closePanel;closePanel=function(){wfTplEdit=null;return closeBeforeTplEdit.apply(this,arguments);};}
-function wfTplStoreHead(form){const t=clone(wfPlanTemplate(form?.dataset.id));if(!t)return;const title=String(form.elements.title.value||'').trim();if(title)t.title=title.slice(0,100);const ic=workoutIconValue(form.elements.icon.value);if(ic)t.icon=ic;else delete t.icon;storeSportTemplate(t);persist();}
+function wfTplStoreHead(form){const t=clone(wfPlanTemplate(form?.dataset.id));if(!t)return;const title=String(form.elements.title.value||'').trim();if(title)t.title=title.slice(0,100);const ic=workoutIconValue(form.elements.icon.value);if(ic)t.icon=sportIconId(ic)||ic;else delete t.icon;storeSportTemplate(t);persist();}
 function wfTplDone(){const f=document.getElementById('wf-tpl-form');if(f)wfTplStoreHead(f);wfTplEdit=null;wfPlanOpen=null;wfPlanReorder=null;wfPlanRender();}
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="edit-template"],[data-action="wf-tpl-cancel"],#wf-tpl-form .wf-detail-done');if(!b)return;
