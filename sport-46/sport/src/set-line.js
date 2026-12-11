@@ -46,8 +46,12 @@ function setLabelSuggestions(id,sets,skip){
 // «П» всегда на одном месте (Астамур 18.11.2026): номер — в своей ячейке слева, прижат к названию справа; в поле —
 // только название. Нет номера — ячейка пустая, но место держит.
 function setLabelSplit(text){const m=/^(\d+) (.+)$/.exec(String(text||''));return m?{num:m[1],base:m[2]}:{num:'',base:String(text||'')};}
-function setLabelPut(node,text){const p=setLabelSplit(text);node.value=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;}
-function setLabelInput(attrs,text,label){const p=setLabelSplit(text);return `<span class="set-name-wrap" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} value="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
+// Язык экрана (Астамур 11.12.2026): в поле и в списке подсказок название строки на языке экрана, в записи — по-русски,
+// как раньше (поля ввода слой перевода не трогает). Своё название без перевода показывается как есть.
+function setLabelShow(text){const I=window.HappyI18n;if(!I||!I.lang||I.lang==='ru'||typeof I.t!=='function')return text;try{return I.t(text)||text;}catch{return text;}}
+function setLabelFromShown(text){const k=String(text||'').trim().toLowerCase();if(!k)return text;const hit=SET_LABEL_OPTIONS.find(o=>setLabelShow(o).toLowerCase()===k);return hit||text;}
+function setLabelPut(node,text){const p=setLabelSplit(text);node.value=setLabelShow(p.base);node.dataset.ruLabel=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;}
+function setLabelInput(attrs,text,label){const p=setLabelSplit(text);return `<span class="set-name-wrap" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} value="${esc(setLabelShow(p.base))}" data-ru-label="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
 
 // Столбик 42px; число длиннее — столбик шире, у всех строк упражнения одинаковый.
 function setLineValueText(s,key){const v=Number(s?.[key]||0);return key==='seconds'?sportDurationValue(v):v?String(v):'—';}
@@ -158,9 +162,9 @@ function setNameMenuNode(){
 function setNamePick(e){const b=e.target.closest?.('button[data-name]'),ed=setNameEdit;if(!b||!ed)return;ed.input.value=b.dataset.name;ed.input.blur();}
 function setNameShow(){
  const ed=setNameEdit;if(!ed)return;const menu=setNameMenuNode(),q=ed.input.value.trim().toLowerCase();
- const items=setLabelSuggestions(ed.ctx.id,ed.ctx.sets,ed.ctx.i).filter(t=>!q||t.toLowerCase().startsWith(q));
+ const items=setLabelSuggestions(ed.ctx.id,ed.ctx.sets,ed.ctx.i).filter(t=>!q||setLabelShow(t).toLowerCase().startsWith(q)||t.toLowerCase().startsWith(q));
  if(!items.length){menu.hidden=true;return;}
- menu.innerHTML=items.map(t=>`<button type="button" role="option" data-name="${esc(t)}">${esc(t)}</button>`).join('');
+ menu.innerHTML=items.map(t=>`<button type="button" role="option" data-name="${esc(t)}" translate="no">${esc(setLabelShow(t))}</button>`).join('');
  menu.hidden=false;setNamePlace();
 }
 // Внизу мало места (например, открыта клавиатура) — список открывается вверх.
@@ -172,7 +176,7 @@ function setNamePlace(){
 }
 function setNameCommit(ed){
  if(setNameEdit===ed)setNameEdit=null;const menu=document.getElementById('set-name-menu');if(menu)menu.hidden=true;
- const text=ed.input.value,label=String(text||'').trim()?setLabelNormalize(text):ed.before;
+ const text=setLabelFromShown(ed.input.value),label=String(text||'').trim()?setLabelNormalize(text):ed.before;
  ed.ctx.save(label);ed.input.placeholder='';
  for(const [node,j] of ed.ctx.inputs())if(node!==setNameEdit?.input)setLabelPut(node,setLabelText(ed.ctx.sets,j));
  if(ed.input.isConnected&&ed.input!==setNameEdit?.input)setLabelPut(ed.input,setLabelText(ed.ctx.sets,ed.ctx.i));
@@ -324,3 +328,9 @@ function setMarkCopied(s){if(!s)return;const keys=['weight','reps','distance','s
 {const addWorkoutSetBeforePrev=addWorkoutSet;addWorkoutSet=function(ei){const added=addWorkoutSetBeforePrev(ei);if(added)setMarkCopied(state.active?.exercises[ei]?.sets.at(-1));return added;};}
 {const addPlanSetBeforePrev=addPlanSet;addPlanSet=function(draft){const added=addPlanSetBeforePrev(draft);if(added)setMarkCopied(draft.sets.at(-1));return added;};}
 window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-plan-value]')||String(i.value).trim()==='')return;const root=i.closest('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),s=draft?.sets[Number(i.dataset.planIndex)];if(s?.prevKeys){s.prevKeys=s.prevKeys.filter(k=>k!==i.dataset.planValue);if(!s.prevKeys.length)delete s.prevKeys;}i.classList.remove('set-prev');},true);
+
+// Сменили язык — названия строк в полях на новом языке (поле в фокусе не трогаем).
+window.addEventListener('happy-language',()=>{for(const n of document.querySelectorAll('.set-name[data-ru-label]'))if(n!==document.activeElement)n.value=setLabelShow(n.dataset.ruLabel);setMinUnit();});
+// «мин» после времени в строке подхода рисует стиль (workout-flow.css) — слово берём из словаря языка экрана.
+function setMinUnit(){try{document.documentElement.style.setProperty('--sport-min-word',JSON.stringify(setLabelShow('мин')));}catch{}}
+setMinUnit();

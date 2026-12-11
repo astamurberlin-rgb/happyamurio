@@ -301,13 +301,12 @@
    "id": "dumbbell-lateral-raise",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "dumbbell-lateral-raise/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
@@ -321,13 +320,12 @@
    "id": "dumbbell-hammer-curl",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "dumbbell-hammer-curl/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
@@ -348,13 +346,12 @@
    "id": "kettlebell-goblet-squat",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "kettlebell-goblet-squat/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
@@ -396,19 +393,18 @@
     "receivedFrom": "Астамур, 04.12.2026",
     "focus": "bottom"
    },
-   "note": "упражнения нет в справочнике v2: ролик лежит про запас"
+   "note": "упражнение в справочнике с 2.12 (10.12.2026); до этого ролик лежал про запас"
   },
   {
    "id": "machine-leg-press",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "machine-leg-press/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
@@ -436,13 +432,12 @@
    "id": "machine-leg-extension",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "machine-leg-extension/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
@@ -491,13 +486,12 @@
    "id": "machine-chest-press",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "machine-chest-press/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
@@ -567,39 +561,36 @@
    "id": "cable-lat-pulldown",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-lat-pulldown/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
    "id": "cable-seated-row",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-seated-row/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
    "id": "cable-chest-fly",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-chest-fly/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
@@ -613,65 +604,60 @@
    "id": "cable-face-pull",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-face-pull/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
    "id": "cable-triceps-pushdown",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-triceps-pushdown/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
    "id": "cable-overhead-extension",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-overhead-extension/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
    "id": "cable-curl",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-curl/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
    "id": "cable-lateral-raise",
    "cover": {
     "status": "placeholder",
-    "file": "placeholder.png",
-    "next": "кадр из ролика YMove, когда файл будет в папке"
+    "file": "placeholder.png"
    },
    "video": {
-    "status": "awaiting-file",
+    "status": "needs-approval",
     "file": "cable-lateral-raise/video.mp4",
-    "license": "ymove-free"
+    "approval": "нужно согласование с YMove"
    }
   },
   {
