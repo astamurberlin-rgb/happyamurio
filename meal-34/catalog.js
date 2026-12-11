@@ -54,6 +54,7 @@ function append(db,dict,list){
  if(root.MealUzbek)root.MealUzbek.append(db,dict,list);
  if(root.MealDesserts)root.MealDesserts.append(db,dict,list);
  if(root.MealKfct)root.MealKfct.append(db,dict,list);   // Meal 33.4: Корея — свои ID kfct:, отдельно от MEXT
+ if(root.MealCiqual)root.MealCiqual.append(db,dict,list);
  if(root.MealGame)root.MealGame.append(db,dict,list);   // 11.12.2026: «Дичь» — после всех баз: отметки ставятся на уже собранные карточки
  if(root.MealPreserves)root.MealPreserves.append(db,dict,list);   // Meal 33.3: «Сладкие заготовки» — так же, после USDA и кухонь   // после USDA и кухонь: отметки коллекции ставятся на уже собранные карточки
 }
@@ -91,6 +92,7 @@ function infoHTMLBase(f){
  if(!f.catalogSource)return '';
  if(f.catalogSource==='USDA'&&root.MealUSDA)return root.MealUSDA.infoHTML(f);
  if(root.MealKfct&&root.MealKfct.owns(f))return root.MealKfct.infoHTML(f);
+ if(root.MealCiqual&&root.MealCiqual.owns(f))return root.MealCiqual.infoHTML(f);
  if(root.MealUzbek&&root.MealUzbek.owns(f))return root.MealUzbek.infoHTML(f);
  if(f.catalogSource!=='MEXT'&&!mextRecipe(f))return '';
  var names=f.names||{},isMext=f.catalogSource==='MEXT',url=f.sourceInfo&&f.sourceInfo.url;
@@ -101,6 +103,7 @@ function infoHTMLBase(f){
 function sourceFooter(f){
  if(f.catalogSource==='USDA'&&f.catalogDataset==='foundation')return 'USDA FoodData Central · Foundation Foods ('+String(f.sourceInfo.version).slice(0,4)+')';
  if(root.MealKfct&&root.MealKfct.owns(f))return root.MealKfct.footer(f);
+ if(root.MealCiqual&&root.MealCiqual.owns(f))return root.MealCiqual.footer(f);
  if(root.MealDesserts&&root.MealDesserts.owns(f))return root.MealDesserts.footer(f);
  if(root.MealPreserves&&root.MealPreserves.owns(f))return root.MealPreserves.footer(f);
  if(root.MealGame&&root.MealGame.owns(f))return root.MealGame.footer(f);
@@ -111,9 +114,10 @@ function sourceFooter(f){
 }
 /* Meal 31.1: значения без лишних знаков — ккал целыми, от 100 — целыми, от 1 — до десятых, меньше 1 — две значащие цифры */
 function num(v,unit){var a=Math.abs(v),o=/ккал|kcal/i.test(unit||'')||a>=100?{maximumFractionDigits:0}:a>=1?{maximumFractionDigits:1}:{maximumSignificantDigits:2};return new Intl.NumberFormat('ru-RU',o).format(v)}
-function amount(v,unit,field){
+function amount(v,unit,field,scale){
  var q=field&&field.sourceQualifier;
  if(q&&q.state==='trace'&&field.status!=='value')return 'следы';
+ if(q&&q.state==='less_than'&&v==null&&Number.isFinite(q.bound))return '< '+num(q.bound*(scale==null?1:scale),unit)+' '+esc(unit);
  if(q&&q.state==='less_than'&&v!=null)return '< '+num(v,unit)+' '+esc(unit);
  if(field&&field.status==='not_detected')return 'Не обнаружено';
  if(v==null){if(q&&q.reason==='MEXT_RAE_not_equivalent_to_BLS_RE')return 'См. RAE ниже';if(q&&q.reason==='MEXT_alpha_tocopherol_not_equivalent_to_BLS_vitamin_E_equivalent')return 'См. α-токоферол ниже';if(q&&q.reason==='KFCT_RAE')return 'См. RAE ниже';if(q&&q.reason==='KFCT_vitamin_E')return 'См. витамин E (KFCT) ниже';return '—'}
@@ -127,6 +131,7 @@ function renderSettings(){
  bodies.USDA=root.MealUSDA?root.MealUSDA.settingsHTML():'<p>USDA: справочник не загрузился. Сохранённые записи не изменены.</p>';
  bodies.DESSERT=root.MealDesserts?root.MealDesserts.settingsHTML():'<p>Десерты: библиотека не загрузилась. Сохранённые записи не изменены.</p>';
  bodies.KFCT=root.MealKfct?root.MealKfct.settingsHTML():'<p>KFCT: каталог не загрузился. Сохранённые записи не изменены.</p>';
+ bodies.CIQUAL=root.MealCiqual?root.MealCiqual.settingsHTML():'';
  bodies.PRESERVE=root.MealPreserves?root.MealPreserves.settingsHTML():'<p>Сладкие заготовки: каталог не загрузился. Сохранённые записи не изменены.</p>';
  bodies.GAME=root.MealGame?root.MealGame.settingsHTML():'<p>Дичь: каталог не загрузился. Сохранённые записи не изменены.</p>';
  bodies.OWN='<p>Созданные тобой продукты и копии. Отключение скрывает их из нового поиска, но сохраняет продукты, рецепты и записи дневника.</p>';
@@ -168,6 +173,7 @@ async function load(){
  if(root.MealPreserves)root.MealPreserves.load();
  if(root.MealGame)root.MealGame.load();
  if(root.MealKfct)root.MealKfct.load();
+ if(root.MealCiqual)root.MealCiqual.load();
  try{ingest(await root.HappyFoodLibraries.getJson('mext'));addRecipes();root.rebuildLib();if(root.renderAll)root.renderAll();if(root.paintFind&&root.FIND)root.paintFind()}
  catch(e){state='fail'}renderSettings();
 }
@@ -219,6 +225,7 @@ if(root.document){
    if(id==='PRESERVE'&&b.checked&&root.MealPreserves)root.MealPreserves.load();
    if(id==='GAME'&&b.checked&&root.MealGame)root.MealGame.load();
    if(id==='KFCT'&&b.checked&&root.MealKfct)root.MealKfct.load();
+   if(id==='CIQUAL'&&b.checked&&root.MealCiqual)root.MealCiqual.load();
    root.rebuildLib();root.save();root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();
    root.document.querySelectorAll('#mealSources details').forEach((d,i)=>{d.open=!!open[i]});
    var next=root.document.getElementById('mealSource-'+id);if(next&&!next.disabled)next.focus({preventScroll:true});

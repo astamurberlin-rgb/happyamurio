@@ -3,7 +3,7 @@ window.MealReplacement=(function(){
   var active=null, query='', panel=null, expanded=false, toggle=null;
 
   function catalogs(){
-    var modules={USDA:'MealUSDA',MEXT:'MealCatalog',KFCT:'MealKfct',HM:'MealUzbek',DESSERT:'MealDesserts',PRESERVE:'MealPreserves',GAME:'MealGame',SUPP:'HappySupplementsLibrary'};
+    var modules={USDA:'MealUSDA',MEXT:'MealCatalog',KFCT:'MealKfct',CIQUAL:'MealCiqual',HM:'MealUzbek',DESSERT:'MealDesserts',PRESERVE:'MealPreserves',GAME:'MealGame',SUPP:'HappySupplementsLibrary'};
     var states=[];
     MealSources.catalog.filter(c=>MealSources.enabled(DB,c.id)).forEach(c=>{
       if(c.id==='OWN')return;
