@@ -5163,7 +5163,7 @@ var MealBot=(function(){
   function actCatName(id){ var c=MealSources.catalog.filter(function(x){ return x.id===id })[0]; return c?c.name:id }
   function actCatApply(id,on){
     if(!MealSources.setEnabled(DB,id,on)) return false;
-    var L={USDA:'MealUSDA',DESSERT:'MealDesserts',PRESERVE:'MealPreserves',KFCT:'MealKfct'}[id];
+    var L={USDA:'MealUSDA',DESSERT:'MealDesserts',PRESERVE:'MealPreserves',GAME:'MealGame',KFCT:'MealKfct'}[id];
     if(on&&L&&window[L]&&window[L].load) try{ window[L].load() }catch(e){}
     try{ if(typeof rebuildLib==='function') rebuildLib() }catch(e){}
     touch(); return true;

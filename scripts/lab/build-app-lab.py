@@ -75,6 +75,19 @@ if app == 'meal' and os.path.exists(ref_file):
     open(lib, 'w', encoding='utf-8').write(t.replace(old, '/happyamurio/' + ref + '/manifest.json'))
     print('meal: каталоги из', ref)
 
+# Каталоги Meal, файл которых уже лежит в meal-libraries, а записи в manifest.json ещё нет — она появится с выпуском (11.12.2026,
+# каталог «Дичь»). Файл scripts/lab/meal-libraries.extra.json: имя библиотеки → запись манифеста. Только в копии лаборатории.
+extra_file = os.path.join(repo, 'scripts', 'lab', 'meal-libraries.extra.json')
+if app == 'meal' and os.path.exists(extra_file):
+    extra = json.load(open(extra_file, encoding='utf-8'))
+    assert extra and all(re.fullmatch(r'[a-z0-9-]+', k) and re.fullmatch(r'https://raw\.githubusercontent\.com/astamurberlin-rgb/happyamurio/[a-f0-9]{40}/data/[a-z0-9.-]+', v['url']) for k, v in extra.items()), 'в meal-libraries.extra.json не записи манифеста'
+    lib = os.path.join(out, folder, 'food-libraries.js')
+    t = open(lib, encoding='utf-8').read()
+    old = ' return checkManifest(await r.json());\n}\n/* ── сохранённые копии ── */'
+    assert t.count(old) == 1, 'в food-libraries.js нет чтения списка каталогов'
+    open(lib, 'w', encoding='utf-8').write(t.replace(old, ' const m=checkManifest(await r.json());Object.assign(m.libraries,' + json.dumps(extra, ensure_ascii=False) + ');return m;   // лаборатория: каталоги до выпуска\n}\n/* ── сохранённые копии ── */'))
+    print('meal: каталоги до выпуска —', ', '.join(extra))
+
 title = 'Лаборатория · Happy ' + NAMES[app]
 page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()
