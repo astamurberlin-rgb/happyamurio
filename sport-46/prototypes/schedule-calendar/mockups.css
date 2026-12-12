@@ -1,0 +1,22 @@
+/* Макеты «Календарь тренировки» (концепты A/B/C, 12.12.2026). Только токены. Не подключается к приложению. */
+.sc-month{display:flex;align-items:center;justify-content:space-between;min-height:var(--happy-size-text-button-zone);font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sc-month .icon{width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sc-month.plain{justify-content:flex-start}
+.sc-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:var(--happy-space-4);text-align:center}
+.sc-grid .wd{font-size:var(--happy-type-tab-label-size);color:var(--happy-muted);padding-bottom:var(--happy-space-4)}
+.sc-grid .d{justify-self:center;width:var(--happy-size-pill-inner);height:var(--happy-size-pill-inner);border-radius:var(--happy-radius-pill);display:grid;place-items:center;font-size:var(--happy-type-body-size);color:var(--happy-ink);position:relative}
+.sc-grid .d.past{opacity:.45}
+.sc-grid .d.on{background:var(--happy-ink);color:var(--happy-accent-ink);font-weight:var(--happy-type-row-weight)}
+.sc-grid .d.today{box-shadow:inset 0 0 0 1px var(--happy-ink)}
+.sc-grid .d.sel{box-shadow:0 0 0 2px var(--happy-accent-ink),0 0 0 4px var(--happy-ink)}
+.sc-grid .d.off{text-decoration:line-through;background:var(--happy-glass)}
+.sc-grid .d.oth::after{content:"";position:absolute;bottom:var(--happy-space-3);left:50%;width:var(--happy-space-4);height:var(--happy-space-4);margin-left:calc(var(--happy-space-4) / -2);border-radius:var(--happy-radius-pill);background:var(--happy-ink)}
+.sc-grid .d.on.oth::after{background:var(--happy-accent-ink)}
+.sc-page{margin:var(--happy-space-10) 0 var(--happy-space-16);padding:var(--happy-space-16)!important;display:flex;flex-direction:column;gap:var(--happy-space-12)}
+.sc-back{display:inline-flex;align-items:center;gap:var(--happy-space-4);font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink);background:none;border:0;padding:0;min-height:var(--happy-size-text-button-zone);margin-top:var(--happy-space-8)}
+.sc-back .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
+.sc-legend{display:flex;gap:var(--happy-space-16);font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sc-legend i{display:inline-block;width:var(--happy-space-10);height:var(--happy-space-10);border-radius:var(--happy-radius-pill);background:var(--happy-ink);margin-right:var(--happy-space-4)}
+.sc-legend i.o{width:var(--happy-space-4);height:var(--happy-space-4);vertical-align:middle}
+.sw-bar.hot>.icon:first-child{box-shadow:0 0 0 2px var(--happy-accent-ink),0 0 0 4px var(--happy-ink);border-radius:var(--happy-radius-field)}
+.sc-save{width:100%}
