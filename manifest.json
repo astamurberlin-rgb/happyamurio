@@ -1,6 +1,6 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-12.1",
+  "revision": "2026-12-12.2",
   "updated": "2026-12-12",
   "libraries": {
     "bls": {
@@ -218,6 +218,15 @@
       "foodCount": 3484,
       "notes": "data/CIQUAL.md",
       "firstReader": "Meal 34.83"
+    },
+    "cofid": {
+      "version": "CoFID 2021 · март 2021 · русские названия 2026-12-11",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/98ae745c17539931dc4963da1c835385a77ca963/data/cofid-2021.json.gz",
+      "encoding": "gzip",
+      "bytes": 6204416,
+      "sha256": "637e3c2ea26d04d7bfe4855d2b7fb7efd7778a9ce3d31acdd0d14f844bc47b94",
+      "foodCount": 2887,
+      "notes": "data/COFID.md"
     }
   }
 }

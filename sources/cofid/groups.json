@@ -1,0 +1,566 @@
+{
+  "A": {
+    "en": "Cereals and cereal products",
+    "ru": "Зерновые и зерновые продукты"
+  },
+  "AA": {
+    "en": "Flours, grains and starches",
+    "ru": "Мука, зерно и крахмалы"
+  },
+  "AB": {
+    "en": "Sandwiches",
+    "ru": "Сэндвичи"
+  },
+  "AC": {
+    "en": "Rice",
+    "ru": "Рис"
+  },
+  "AD": {
+    "en": "Pasta",
+    "ru": "Макаронные изделия"
+  },
+  "AE": {
+    "en": "Pizzas",
+    "ru": "Пицца"
+  },
+  "AF": {
+    "en": "Breads",
+    "ru": "Хлеб"
+  },
+  "AG": {
+    "en": "Rolls",
+    "ru": "Булочки"
+  },
+  "AI": {
+    "en": "Breakfast cereals",
+    "ru": "Сухие завтраки"
+  },
+  "AK": {
+    "en": "Infant cereal foods",
+    "ru": "Детские зерновые продукты"
+  },
+  "AM": {
+    "en": "Biscuits",
+    "ru": "Печенье"
+  },
+  "AN": {
+    "en": "Cakes",
+    "ru": "Торты и кексы"
+  },
+  "AO": {
+    "en": "Pastry",
+    "ru": "Тесто"
+  },
+  "AP": {
+    "en": "Buns and pastries",
+    "ru": "Сдобные булочки и выпечка"
+  },
+  "AS": {
+    "en": "Puddings",
+    "ru": "Пудинги"
+  },
+  "AT": {
+    "en": "Savouries",
+    "ru": "Несладкие блюда"
+  },
+  "B": {
+    "en": "Milk and milk products",
+    "ru": "Молоко и молочные продукты"
+  },
+  "BA": {
+    "en": "Cows milk",
+    "ru": "Коровье молоко"
+  },
+  "BAB": {
+    "en": "Breakfast milk",
+    "ru": "Молоко для завтрака"
+  },
+  "BAE": {
+    "en": "Skimmed milk",
+    "ru": "Обезжиренное молоко"
+  },
+  "BAH": {
+    "en": "Semi-skimmed milk",
+    "ru": "Молоко пониженной жирности"
+  },
+  "BAK": {
+    "en": "Whole milk",
+    "ru": "Цельное молоко"
+  },
+  "BAN": {
+    "en": "Channel Island milk",
+    "ru": "Молоко с Нормандских островов"
+  },
+  "BAR": {
+    "en": "Processed milks",
+    "ru": "Переработанное молоко"
+  },
+  "BC": {
+    "en": "Other milks",
+    "ru": "Другие виды молока"
+  },
+  "BF": {
+    "en": "Infant formulas",
+    "ru": "Детские смеси"
+  },
+  "BFD": {
+    "en": "Whey-based modified milks",
+    "ru": "Адаптированные смеси на молочной сыворотке"
+  },
+  "BFG": {
+    "en": "Non-whey-based modified milks",
+    "ru": "Адаптированные смеси без молочной сыворотки"
+  },
+  "BFJ": {
+    "en": "Soya-based modified milks",
+    "ru": "Адаптированные соевые смеси"
+  },
+  "BFP": {
+    "en": "Follow-on formulas",
+    "ru": "Последующие детские смеси"
+  },
+  "BH": {
+    "en": "Milk-based drinks",
+    "ru": "Молочные напитки"
+  },
+  "BJ": {
+    "en": "Creams",
+    "ru": "Сливки"
+  },
+  "BJC": {
+    "en": "Fresh creams (pasteurised)",
+    "ru": "Свежие пастеризованные сливки"
+  },
+  "BJF": {
+    "en": "Frozen creams (pasteurised)",
+    "ru": "Замороженные пастеризованные сливки"
+  },
+  "BJL": {
+    "en": "Sterilised creams",
+    "ru": "Стерилизованные сливки"
+  },
+  "BJP": {
+    "en": "UHT creams",
+    "ru": "Ультрапастеризованные сливки"
+  },
+  "BJS": {
+    "en": "Imitation creams",
+    "ru": "Заменители сливок"
+  },
+  "BL": {
+    "en": "Cheeses",
+    "ru": "Сыры"
+  },
+  "BN": {
+    "en": "Yogurts",
+    "ru": "Йогурты"
+  },
+  "BNE": {
+    "en": "Whole milk yogurts",
+    "ru": "Йогурты из цельного молока"
+  },
+  "BNH": {
+    "en": "Low fat yogurts",
+    "ru": "Йогурты пониженной жирности"
+  },
+  "BNS": {
+    "en": "Other yogurts",
+    "ru": "Другие йогурты"
+  },
+  "BP": {
+    "en": "Ice creams",
+    "ru": "Мороженое"
+  },
+  "BR": {
+    "en": "Puddings and chilled desserts",
+    "ru": "Пудинги и охлаждённые десерты"
+  },
+  "BV": {
+    "en": "Savoury dishes and sauces",
+    "ru": "Несладкие молочные блюда и соусы"
+  },
+  "C": {
+    "en": "Eggs",
+    "ru": "Яйца"
+  },
+  "CA": {
+    "en": "Eggs",
+    "ru": "Яйца"
+  },
+  "CD": {
+    "en": "Egg dishes",
+    "ru": "Блюда из яиц"
+  },
+  "CDE": {
+    "en": "Savoury egg dishes",
+    "ru": "Несладкие блюда из яиц"
+  },
+  "CDH": {
+    "en": "Sweet egg dishes",
+    "ru": "Сладкие блюда из яиц"
+  },
+  "D": {
+    "en": "Vegetables",
+    "ru": "Овощи"
+  },
+  "DA": {
+    "en": "Potatoes",
+    "ru": "Картофель"
+  },
+  "DAE": {
+    "en": "Early potatoes",
+    "ru": "Ранний картофель"
+  },
+  "DAM": {
+    "en": "Main crop potatoes",
+    "ru": "Картофель основного урожая"
+  },
+  "DAP": {
+    "en": "Chipped old potatoes",
+    "ru": "Картофель фри из зрелого картофеля"
+  },
+  "DAR": {
+    "en": "Potato products",
+    "ru": "Картофельные продукты"
+  },
+  "DB": {
+    "en": "Beans and lentils",
+    "ru": "Фасоль и чечевица"
+  },
+  "DF": {
+    "en": "Peas",
+    "ru": "Горох"
+  },
+  "DG": {
+    "en": "Vegetables, general",
+    "ru": "Овощи"
+  },
+  "DI": {
+    "en": "Vegetables, dried",
+    "ru": "Сушёные овощи"
+  },
+  "DR": {
+    "en": "Vegetable dishes",
+    "ru": "Овощные блюда"
+  },
+  "F": {
+    "en": "Fruit",
+    "ru": "Фрукты"
+  },
+  "FA": {
+    "en": "Fruit, general",
+    "ru": "Фрукты"
+  },
+  "FC": {
+    "en": "Fruit juices",
+    "ru": "Фруктовые соки"
+  },
+  "G": {
+    "en": "Nuts and seeds",
+    "ru": "Орехи и семена"
+  },
+  "GA": {
+    "en": "Nuts and seeds, general",
+    "ru": "Орехи и семена"
+  },
+  "H": {
+    "en": "Herbs and spices",
+    "ru": "Травы и пряности"
+  },
+  "J": {
+    "en": "Fish and fish products",
+    "ru": "Рыба и рыбные продукты"
+  },
+  "JA": {
+    "en": "White fish",
+    "ru": "Белая рыба"
+  },
+  "JC": {
+    "en": "Fatty fish",
+    "ru": "Жирная рыба"
+  },
+  "JK": {
+    "en": "Crustacea",
+    "ru": "Ракообразные"
+  },
+  "JM": {
+    "en": "Molluscs",
+    "ru": "Моллюски"
+  },
+  "JR": {
+    "en": "Fish products and dishes",
+    "ru": "Рыбные продукты и блюда"
+  },
+  "M": {
+    "en": "Meat and meat products",
+    "ru": "Мясо и мясные продукты"
+  },
+  "MA": {
+    "en": "Meat",
+    "ru": "Мясо"
+  },
+  "MAA": {
+    "en": "Bacon",
+    "ru": "Бекон"
+  },
+  "MAC": {
+    "en": "Beef",
+    "ru": "Говядина"
+  },
+  "MAE": {
+    "en": "Lamb",
+    "ru": "Баранина"
+  },
+  "MAG": {
+    "en": "Pork",
+    "ru": "Свинина"
+  },
+  "MAI": {
+    "en": "Veal",
+    "ru": "Телятина"
+  },
+  "MC": {
+    "en": "Poultry",
+    "ru": "Птица"
+  },
+  "MCA": {
+    "en": "Chicken",
+    "ru": "Курица"
+  },
+  "MCC": {
+    "en": "Duck",
+    "ru": "Утка"
+  },
+  "MCE": {
+    "en": "Goose",
+    "ru": "Гусь"
+  },
+  "MCG": {
+    "en": "Grouse",
+    "ru": "Шотландская куропатка (граус)"
+  },
+  "MCI": {
+    "en": "Partridge",
+    "ru": "Куропатка"
+  },
+  "MCK": {
+    "en": "Pheasant",
+    "ru": "Фазан"
+  },
+  "MCM": {
+    "en": "Pigeon",
+    "ru": "Голубь"
+  },
+  "MCO": {
+    "en": "Turkey",
+    "ru": "Индейка"
+  },
+  "ME": {
+    "en": "Game",
+    "ru": "Дичь"
+  },
+  "MEA": {
+    "en": "Hare",
+    "ru": "Заяц"
+  },
+  "MEC": {
+    "en": "Rabbit",
+    "ru": "Кролик"
+  },
+  "MEE": {
+    "en": "Venison",
+    "ru": "Оленина"
+  },
+  "MG": {
+    "en": "Offal",
+    "ru": "Субпродукты"
+  },
+  "MBG": {
+    "en": "Burgers and grillsteaks",
+    "ru": "Бургеры и стейки для гриля"
+  },
+  "MI": {
+    "en": "Meat products",
+    "ru": "Мясные продукты"
+  },
+  "MIG": {
+    "en": "Other meat products",
+    "ru": "Прочие мясные продукты"
+  },
+  "MR": {
+    "en": "Meat dishes",
+    "ru": "Мясные блюда"
+  },
+  "O": {
+    "en": "Fats and oils",
+    "ru": "Жиры и масла"
+  },
+  "OA": {
+    "en": "Spreading fats",
+    "ru": "Жиры для намазывания"
+  },
+  "OB": {
+    "en": "Animal fats",
+    "ru": "Животные жиры"
+  },
+  "OC": {
+    "en": "Oils",
+    "ru": "Масла"
+  },
+  "OE": {
+    "en": "Non-animal fats",
+    "ru": "Жиры неживотного происхождения"
+  },
+  "OF": {
+    "en": "Cooking fats",
+    "ru": "Кулинарные жиры"
+  },
+  "P": {
+    "en": "Beverages",
+    "ru": "Напитки"
+  },
+  "PA": {
+    "en": "Powdered drinks, essences and infusions",
+    "ru": "Порошковые напитки, эссенции и настои"
+  },
+  "PAA": {
+    "en": "Powdered drinks and essences",
+    "ru": "Порошковые напитки и эссенции"
+  },
+  "PAC": {
+    "en": "Infusions",
+    "ru": "Настои"
+  },
+  "PC": {
+    "en": "Soft drinks",
+    "ru": "Безалкогольные напитки"
+  },
+  "PCA": {
+    "en": "Carbonated drinks",
+    "ru": "Газированные напитки"
+  },
+  "PCC": {
+    "en": "Squash and cordials",
+    "ru": "Концентраты для разведения и сиропы"
+  },
+  "PE": {
+    "en": "Juices",
+    "ru": "Соки"
+  },
+  "Q": {
+    "en": "Alcoholic beverages",
+    "ru": "Алкогольные напитки"
+  },
+  "QA": {
+    "en": "Beers",
+    "ru": "Пиво"
+  },
+  "QC": {
+    "en": "Ciders",
+    "ru": "Сидр"
+  },
+  "QE": {
+    "en": "Wines",
+    "ru": "Вина"
+  },
+  "QF": {
+    "en": "Fortified wines",
+    "ru": "Креплёные вина"
+  },
+  "QG": {
+    "en": "Vermouths",
+    "ru": "Вермуты"
+  },
+  "QI": {
+    "en": "Liqueurs",
+    "ru": "Ликёры"
+  },
+  "QK": {
+    "en": "Spirits",
+    "ru": "Крепкие спиртные напитки"
+  },
+  "S": {
+    "en": "Sugars, preserves and snacks",
+    "ru": "Сахар, фруктовые заготовки и закуски"
+  },
+  "SC": {
+    "en": "Sugars, syrups and preserves",
+    "ru": "Сахар, сиропы и фруктовые заготовки"
+  },
+  "SE": {
+    "en": "Confectionery",
+    "ru": "Кондитерские изделия"
+  },
+  "SEA": {
+    "en": "Chocolate confectionery",
+    "ru": "Шоколадные изделия"
+  },
+  "SEC": {
+    "en": "Non-chocolate confectionery",
+    "ru": "Кондитерские изделия без шоколада"
+  },
+  "SN": {
+    "en": "Savoury snacks",
+    "ru": "Несладкие закуски"
+  },
+  "SNA": {
+    "en": "Potato-based snacks",
+    "ru": "Картофельные закуски"
+  },
+  "SNB": {
+    "en": "Potato and mixed cereal snacks",
+    "ru": "Закуски из картофеля и злаков"
+  },
+  "SNC": {
+    "en": "Non-potato snacks",
+    "ru": "Закуски без картофеля"
+  },
+  "W": {
+    "en": "Soups, sauces and miscellaneous foods",
+    "ru": "Супы, соусы и прочие продукты"
+  },
+  "WA": {
+    "en": "Soups",
+    "ru": "Супы"
+  },
+  "WAA": {
+    "en": "Homemade soups",
+    "ru": "Домашние супы"
+  },
+  "WAC": {
+    "en": "Canned soups",
+    "ru": "Консервированные супы"
+  },
+  "WAE": {
+    "en": "Packet soups",
+    "ru": "Супы из пакета"
+  },
+  "WC": {
+    "en": "Sauces",
+    "ru": "Соусы"
+  },
+  "WCD": {
+    "en": "Dairy sauces",
+    "ru": "Молочные соусы"
+  },
+  "WCG": {
+    "en": "Salad sauces, dressings and pickles",
+    "ru": "Салатные соусы, заправки и соленья"
+  },
+  "WCN": {
+    "en": "Non-salad sauces",
+    "ru": "Прочие соусы"
+  },
+  "WE": {
+    "en": "Pickles and chutneys",
+    "ru": "Соленья и чатни"
+  },
+  "WY": {
+    "en": "Miscellaneous foods",
+    "ru": "Прочие продукты"
+  },
+  "BTM": {
+    "en": "BTM",
+    "ru": "BTM (расшифровка в руководстве отсутствует)"
+  }
+}
