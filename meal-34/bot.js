@@ -4146,6 +4146,15 @@ var MealBot=(function(){
   function isFood(text){ try{ var u=understand(fixes(nrm(text))); return u.lines.some(function(l){ return l.fid||l.alts&&l.alts.length }) }catch(e){ return false } }
   function steps(chat,S,m){
     if(typeof MealBotSteps==='undefined'||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return null;
+    if(S.steps&&MealBotSteps.active(S)){
+      var C=window.HappyMealSpeechData.chat_steps.aside, t=nrm(m.text).trim().replace(/[?!.,…]+$/,'');
+      var meal=actRx(C.eaten).test(t)||S.steps.id==='fast'&&actRx(C.meal).test(t);
+      if(meal||actRx(C.food_question).test(t)){
+        delete S.steps.change;
+        var part=meal?t.replace(actRx(C.lead),'').replace(actRx(C.tail),''):t;
+        return withSwap(chat,S,Object.assign({},m,{text:part}))+MealBotSteps.again(S);
+      }
+    }
     return MealBotSteps.turn(chat,S,m.text,isFood);
   }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
@@ -4464,8 +4473,18 @@ var MealBot=(function(){
     LIBQ=!m.inbox&&!m.dry&&typeof m.text==='string'?nrm(m.text).trim().replace(/[?!.…\s]+$/,'').replace(/[?!,:]/g,' ').replace(/\s+/g,' '):'';
     if(SP) SP.on(true);
     try{
+      if(S.clearWords&&!m.inbox&&!m.dry){
+        var cleared=MealBotWords.answerClear(S,m.kind==='photo'?'':m.text||'');
+        if(cleared) return cleared;
+      }
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
+      if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
+        st=appHelp(m.text,true);
+        if(st&&S.steps) delete S.steps.change;
+        if(!st&&!S.steps) st=appAct(S,m.text,true);
+        if(st&&S.steps) st+=MealBotSteps.again(S);
+      }
       if(st==null&&SP&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.ask&&!S.pend.length&&!S.offer&&!S.steps){
         var spoken=SP.intakeStory(m.text);
         if(spoken!==m.text)m=Object.assign({},m,{text:spoken,storyOriginal:m.text});
@@ -5180,14 +5199,40 @@ var MealBot=(function(){
   function helpFill(txt){
     var R=typeof MealPeriods!=='undefined'&&MealPeriods.rules?MealPeriods.rules(DB):{kcal:150,gap:20,fast:{on:false}}, f=R.fast||{}, ck=typeof MealPeriods!=='undefined'&&MealPeriods.clock?MealPeriods.clock:function(m){ return pad2(Math.floor(m/60)%24)+':'+pad2(m%60) };
     var ver=(String(document.title||'').match(/Update\s+([\d.]+)/)||[])[1];
-    return String(txt).replace('{kcal}',R.kcal).replace('{gap}',R.gap).replace('{version}',ver?'Happy Meal '+ver:'последняя версия')
+    return String(txt).replace('{kcal}',R.kcal).replace('{gap}',R.gap).replace('{version}',ver?'Amurio Meal '+ver:'последняя версия')
       .replace('{fast}',f.on?'Сейчас включён: '+ck(f.a)+'–'+ck(f.b)+'.':'Сейчас выключен.').replace(/\s+$/,'');
   }
   function helpReply(e){ return p(esc(helpFill(e.answer)))+chips([['go:'+e.id,e.button]])+'<p class="mlHint">Это справка. В дневник ничего не записал.</p>' }
   function helpFood(t){ var u; FILLOK=false; try{ u=core(fixes(' '+t+' ')) }catch(err){ return false } return !!(u&&u.lines.some(function(l){ return l.fid||(l.alts&&l.alts.length) })) }
-  function appHelp(text){
+  /* Явный вопрос о разделе — до запуска мастера и разбора еды. Общие слова вроде
+     «дневник» сами по себе ничего не перехватывают. Ответы и переходы общие. */
+  function appTopic(topics,t){
+    return Object.keys(topics).find(function(id){ return actRx('(?:^| )(?:'+topics[id]+')').test(t) });
+  }
+  function navigation(H,t){
+    var N=H.navigation, is=function(key){return actRx(N[key]).test(t)};
+    if(is('food_or_measure')) return null;
+    if(is('menu_more')&&!actRx(H.menu.said).test(t)) return p(esc(H.menu.answer))+canMenu();
+    if(is('identity')) return p(esc(N.identity_answer))+canMenu();
+    if(is('privacy')) return p(esc(N.privacy_answer))+canBtn('account');
+    if(is('billing')) return p(esc(N.billing_answer))+canBtn('store');
+    if(is('account')) return helpReply(helpEntry('account'));
+    if(is('open_report')) return helpReply(helpEntry('report'));
+    if(is('purchase')) return helpReply(helpEntry('store'));
+    if(is('missing')) return p(esc(N.missing_answer))+canBtn('own_product');
+    if(is('limits')){
+      var A=actData().settings;
+      return p(esc(actT(N.limits_answer,{min:A.kcal_min,max:A.kcal_max})))+canBtn('goals');
+    }
+    var topic=is('explain_snack')?'snack_rule':is('where')&&!actRx(H.composition.said).test(t)&&appTopic(N.topics,t);
+    if(topic==='units') return p(esc(N.units_answer))+chips([canData().skills.find(function(x){return x.id==='measures'}).button]);
+    if(topic==='snack_rule') return p(esc(helpFill(helpEntry(topic).answer)))+canBtn('periods');
+    return topic?helpReply(helpEntry(topic)):null;
+  }
+  function appHelp(text,early){
     var H=helpData(); if(!H) return null;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/[,]/g,' ').replace(/\s+/g,' ').trim(); if(!t) return null;
+    if(early) return navigation(H,t.replace(/[?!.…:;]+/g,' ').replace(/\s+/g,' ').trim());
     if(H.menu&&new RegExp(H.menu.said).test(t)) return p(esc(H.menu.answer))+chips((H.menu.buttons||[]).map(helpEntry).filter(Boolean).map(function(e){ return ['help:'+e.id,e.title] }));
     var cm=H.composition&&t.match(new RegExp(H.composition.said));
     if(cm){ var food=(cm[1]||'').trim(), id=null;
@@ -5353,6 +5398,11 @@ var MealBot=(function(){
   function canAct(text){
     var C=canData(); if(!C) return null;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' '), m0=t.match(actRx(C.ask));
+    var words=t.replace(/[?!.,…:;]+/g,' ').replace(/\s+/g,' ').trim();
+    if(!actRx(C.concrete).test(words)&&actRx(C.ability.question).test(words)){
+      var topic=appTopic(C.ability.topics,words);
+      if(topic) return skillReply(C,C.skills.find(function(x){return x.id===topic}));
+    }
     if(!m0){
       var unavailable=unsupportedRequest(C,t);
       return unavailable?{html:unavailable}:null;
@@ -5370,9 +5420,15 @@ var MealBot=(function(){
       left=left.split(' ').filter(function(x){ return x&&x.length>1&&C.stop.indexOf(x)<0&&!C.verbs[x] }).join(' ');
       if(left&&(sk||isFood(cmd))) return {text:cmd};
     }
-    if(sk&&sk.id==='measures') QSET={kind:'unitHelp'};
-    if(sk) return {html:p(esc(specific&&specific.answer||sk.answer))+(sk.menu?canMenu():sk.button?chips([sk.button]):canBtn(sk.help))+(sk.menu?'':'<p class="mlHint">'+esc(C.hint)+'</p>')};
-    return {html:p(esc(C.unknown))+canMenu()};
+    return sk?skillReply(C,sk,specific&&specific.answer):{html:p(esc(C.unknown))+canMenu()};
+  }
+  function skillReply(C,sk,answer){
+    if(sk.id==='measures') QSET={kind:'unitHelp'};
+    var btn=sk.menu?canMenu():sk.button?chips([sk.button]):canBtn(sk.help);
+    if(sk.id==='counters') btn=chips([['st:counter:@start',window.HappyMealSpeechData.my_things.counter.new_button]]);
+    if(sk.id==='composition') btn=canBtn('catalogs');
+    if(sk.id==='food') btn=canBtn('diary');
+    return {html:p(esc(answer||sk.answer))+btn+(sk.menu?'':'<p class="mlHint">'+esc(C.hint)+'</p>')};
   }
   /* ── Meal 34 · замеры тела со слов (Астамур 24.11.2026, «Да» на план): «талия 82, грудь 100» → общие «Замеры тела»
      (документ sport/body, тот же, что экран журнала, Day и Sport). Формат читает и пишет только shared/happy-measurements.js:
@@ -6057,9 +6113,36 @@ var MealBot=(function(){
     return null;
   }
   /* команда из фразы; не команда — null */
-  function appAct(S,text){
+  function showSetting(S,t,text){
+    var A=actData(), Q=A.show, m;
+    if(actRx(Q.catalogs).test(t)) return actCatList();
+    if(actRx(A.favorites.list).test(t)) return actFavList();
+    if(actRx(Q.snack).test(t)) return p(esc(helpFill(helpEntry('snack_rule').answer)))+canBtn('periods');
+    if((m=t.match(actRx(Q.hours)))){
+      var row=MealPeriods.chain(DB).find(function(r){return m[1]===nrm(r.t).trim()||m[1].slice(0,-1)===nrm(r.t).trim()});
+      return p(esc(row?row.t+' '+MealPeriods.clock(row.a)+'–'+MealPeriods.clock(row.b):Q.no_hours))+canBtn('periods');
+    }
+    if(actRx(Q.fast).test(t)&&actFastOK()){
+      var f=MealPeriods.rules(DB).fast, btn=canBtn('fasting');
+      if(!f.on) return actFastStatus()+btn;
+      var now=Date.now(), current=MealFast.live(DB,now,MealFast.rows), today=MealFast.status(DB,todayISO(),now,MealFast.rows);
+      var win=(current||today||{}).win, ck=MealPeriods.clock;
+      var windowText=actT(Q.window,{a:ck(f.a),b:ck(f.b)});
+      var end=win&&win.planned?actT(Q.end,{day:MealFast.when(win.end,now),time:MealFast.clock(win.end)}):Q.no_end;
+      return p(esc(windowText+' '+end))+actFastStatus()+btn;
+    }
+    if((m=t.match(actRx(Q.my_goal)))){
+      var key=actRx(Q.protein).test(m[1])?'p':'k';
+      if(typeof MealBotWhy!=='undefined') MealBotWhy.note(S,t);
+      return (goalNum(key)>0?goalLeft(key):p(esc(key==='p'?Q.no_protein:Q.no_calories)))+canBtn('goals');
+    }
+    if(!S.ask&&!S.pend.length&&!S.offer&&actRx(Q.goal_command).test(t)&&!/\?/.test(text)) return actSettings(S,t);
+    return null;
+  }
+  function appAct(S,text,early){
     var A=actData(); if(!A) return null; ACTRAW=text;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/[,]/g,' ').replace(/\s+/g,' ').trim(), m0; if(!t) return null;
+    if(early) return showSetting(S,t,text);
     var F=A.favorites;
     if(F){
       if(actRx(F.list).test(t)) return actFavList();
@@ -6794,6 +6877,7 @@ var MealBot=(function(){
   function tap(action,label){
     var chat=CH.meal; if(D!==chat) return;
     var S=state(chat), a=action.split(':'), h=null;
+    if(S.clearWords&&!(a[0]==='words'&&a[1]==='clear'&&a[2]===S.clearWords.token)) delete S.clearWords;
     if(a[0]==='cancelPhrase'){cancelPhrase(chat,S,a[1]);return}
     if(a[0]==='go'){ helpOpen(a[1]); return }
     if(a[0]==='cmpshare'){ cmpShare(a[1]); return }
