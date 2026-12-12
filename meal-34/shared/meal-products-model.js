@@ -174,42 +174,42 @@ var ALIAS={
  bcar:['мг',[['prop:cofid:BCAR']]],
  cofid_crypt:['мкг',[['prop:cofid:CRYPT']]],
  cofid_fod11_0xb:['г',[['prop:cofid:FOD11:0xb']]],
- cofid_fod12_0xb:['г',[['prop:cofid:FOD12:0xb']]],
- cofid_fod13_0xb:['г',[['prop:cofid:FOD13:0xb']]],
- cofid_fod14_0xb:['г',[['prop:cofid:FOD14:0xb']]],
- cofid_fod15_0xb:['г',[['prop:cofid:FOD15:0xb']]],
- cofid_fod16_0xb:['г',[['prop:cofid:FOD16:0xb']]],
- cofid_fod17_0xb:['г',[['prop:cofid:FOD17:0xb']]],
- cofid_fod18_0xb:['г',[['prop:cofid:FOD18:0xb']]],
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  cofid_fod19_0:['г',[['prop:cofid:FOD19:0']]],
- cofid_fod20_0xb:['г',[['prop:cofid:FOD20:0xb']]],
- cofid_fod22_0xb:['г',[['prop:cofid:FOD22:0xb']]],
- cofid_fod24_0xb:['г',[['prop:cofid:FOD24:0xb']]],
+ 
+ 
+ 
  cofid_fod25_0xb:['г',[['prop:cofid:FOD25:0xb']]],
  cofid_fod10_1:['г',[['prop:cofid:FOD10:1']]],
- cofid_fod10_1c:['г',[['prop:cofid:FOD10:1c']]],
- cofid_fod12_1c:['г',[['prop:cofid:FOD12:1c']]],
- cofid_fod15_1c:['г',[['prop:cofid:FOD15:1c']]],
+ 
+ 
+ 
  cofid_fod18_1n9:['г',[['prop:cofid:FOD18:1n9']]],
  cofid_fod18_1n7:['г',[['prop:cofid:FOD18:1n7']]],
- cofid_fod24_1:['г',[['prop:cofid:FOD24:1']]],
+ 
  cofid_fod16_2:['г',[['prop:cofid:FOD16:2']]],
- cofid_fod16_2c:['г',[['prop:cofid:FOD16:2c']]],
+ 
  cofid_fod16_3:['г',[['prop:cofid:FOD16:3']]],
  cofid_fod16_4:['г',[['prop:cofid:FOD16:4']]],
- cofid_fod16_4c:['г',[['prop:cofid:FOD16:4c']]],
+ 
  cofid_fod16_poly:['г',[['prop:cofid:FOD16 poly']]],
- cofid_fod18_4cn3:['г',[['prop:cofid:FOD18:4cn3']]],
+ 
  cofid_fod18_poly:['г',[['prop:cofid:FOD18 poly']]],
- cofid_fod20_2:['г',[['prop:cofid:FOD20:2']]],
- cofid_fod20_5:['г',[['prop:cofid:FOD20:5']]],
+ 
+ 
  cofid_fod20_poly:['г',[['prop:cofid:FOD20 poly']]],
- cofid_fod21_5cn3:['г',[['prop:cofid:FOD21:5cn3']]],
- cofid_fod22_2cn6:['г',[['prop:cofid:FOD22:2cn6']]],
+ 
+ 
  cofid_fod22_3cn6:['г',[['prop:cofid:FOD22:3cn6']]],
- cofid_fod22_4cn6:['г',[['prop:cofid:FOD22:4cn6']]],
- cofid_fod22_5:['г',[['prop:cofid:FOD22:5']]],
- cofid_fod22_6:['г',[['prop:cofid:FOD22:6']]],
+ 
+ 
+ 
  cofid_fod22_poly:['г',[['prop:cofid:FOD22 poly']]],
  cofid_d7aven:['мг',[['prop:cofid:D7AVEN']]]
 },ALIAS_OF={},DATASET_ALIAS_OF={};
@@ -222,7 +222,7 @@ Object.keys(ALIAS).forEach(function(k){
 });
 function aliasOf(customKey,food){return food&&DATASET_ALIAS_OF[food.catalogDataset+':'+customKey]||ALIAS_OF[customKey]||null}
 /* Те же показатели в других единицах и служебные суммы каталогов (кДж, зола, углеводы «по разности», МЕ): в журнал не выносятся, остаются в карточке продукта */
-var TECH={};["prop:cofid:KJ","prop:cofid:TOTNIT","prop:cofid:TRYP60","prop:cofid:Other CHOL and PHYTO","prop:ciqual:327","prop:ciqual:332","prop:ciqual:333","prop:ciqual:10000","prop:ciqual:25000","prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:usda:1002","prop:usda:2047","prop:usda:2048","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
+var TECH={};["prop:cofid:FOD12:0xb","prop:cofid:FOD13:0xb","prop:cofid:FOD14:0xb","prop:cofid:FOD15:0xb","prop:cofid:FOD16:0xb","prop:cofid:FOD17:0xb","prop:cofid:FOD18:0xb","prop:cofid:FOD20:0xb","prop:cofid:FOD22:0xb","prop:cofid:FOD24:0xb","prop:cofid:FOD12:1c","prop:cofid:FOD15:1c","prop:cofid:FOD18:4cn3","prop:cofid:FOD20:2","prop:cofid:FOD21:5cn3","prop:cofid:FOD22:2cn6","prop:cofid:FOD22:4cn6","prop:cofid:FOD24:1","prop:cofid:FOD20:5","prop:cofid:FOD22:5","prop:cofid:FOD22:6","prop:cofid:FOD10:1c","prop:cofid:FOD16:2c","prop:cofid:FOD16:4c","prop:cofid:KJ","prop:cofid:TOTNIT","prop:cofid:TRYP60","prop:cofid:Other CHOL and PHYTO","prop:ciqual:327","prop:ciqual:332","prop:ciqual:333","prop:ciqual:10000","prop:ciqual:25000","prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:usda:1002","prop:usda:2047","prop:usda:2048","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
 function technical(customKey){return !!TECH[customKey]}
 function aliasField(c,key,food){
  var a=ALIAS[key];if(!a)return null;
