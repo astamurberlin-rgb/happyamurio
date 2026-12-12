@@ -962,5 +962,6 @@
   "legs",
   "back",
   "arms"
- ]
+ ],
+ "rest": []
 }
