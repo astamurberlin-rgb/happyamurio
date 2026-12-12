@@ -140,6 +140,13 @@
   {"n": "Ф58", "note": "«отжался на брусьях» — брусья, не отжимания от пола", "phrase": "Отжался 15 раз на брусьях", "expect": {"category": "верно", "id": "dip", "last": [{"reps": 15}]}},
   {"n": "Ф59", "note": "падеж и порядок слов", "phrase": "Сделал становую 3 подхода по 5 со 120", "expect": {"category": "верно", "id": "barbell-deadlift", "last": [{"weight": 120, "reps": 5}, {"weight": 120, "reps": 5}, {"weight": 120, "reps": 5}], "count": 3}},
   {"n": "Ф60", "note": "«планка 2» — две минуты, не две секунды (предложение, ждёт слова Астамура)", "phrase": "Планка 2", "expect": {"category": "верно", "id": "forearm-plank", "last": [{"seconds": 120}]}},
-  {"n": "Л19", "note": "диктовка без пробелов: «10,8,6» — три подхода, «82,5» — дробь", "phrase": "Подтягивания 10,8,6", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 10}, {"reps": 8}, {"reps": 6}], "count": 3}}
+  {"n": "Л19", "note": "диктовка без пробелов: «10,8,6» — три подхода, «82,5» — дробь", "phrase": "Подтягивания 10,8,6", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 10}, {"reps": 8}, {"reps": 6}], "count": 3}},
+  {"n": "Л20", "note": "Астамур 12.12: «5х5» без веса — пять подходов по 5, прошлый вес", "phrase": "Жим 5х5", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 75, "reps": 5}, {"weight": 75, "reps": 5}, {"weight": 75, "reps": 5}, {"weight": 75, "reps": 5}, {"weight": 75, "reps": 5}], "count": 5}},
+  {"n": "Л21", "note": "Астамур 12.12: «80х8» — вес на повторы", "phrase": "Жим 80х8", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 80, "reps": 8}], "count": 1}},
+  {"n": "Л22", "note": "Астамур 12.12: «присед 20 15» — 20 кг × 15", "phrase": "Присед 20 15", "expect": {"category": "верно", "id": "barbell-back-squat", "last": [{"weight": 20, "reps": 15}]}},
+  {"n": "Л23", "note": "Астамур 12.12: «велосипед» — велотренажёр", "phrase": "Велосипед 30 минут", "expect": {"category": "верно", "id": "stationary-bike", "last": [{"seconds": 1800}]}},
+  {"n": "Л24", "note": "Астамур 12.12: улица — только по словам «покатался», «на улице»", "phrase": "Покатался на велосипеде 40 минут", "expect": {"category": "верно", "id": "cycling", "last": [{"seconds": 2400}]}},
+  {"n": "Л25", "note": "Астамур 12.12: нет точного — ближайшее", "phrase": "Ягодичный мост 60 на 12", "expect": {"category": "верно", "id": "barbell-hip-thrust", "last": [{"weight": 60, "reps": 12}]}},
+  {"n": "Л26", "note": "Астамур 12.12: «85» после 80×8 — новый подход 85 кг и вопрос", "before": ["Жим 80 на 8"], "phrase": "85", "expect": {"category": "вопрос", "id": "barbell-bench-press", "count": 2, "ask": "reps"}}
  ]
 }

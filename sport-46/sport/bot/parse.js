@@ -33,7 +33,8 @@ function clean(text){
  s=s.replace(/\d+(?:,\d+){2,}/g,m=>m.replaceAll(',',' ')).replace(/(\d),(\d)/g,'$1.$2').replace(/(\d+):(\d\d)(?!\d)/g,'$1 мин $2 сек');                       // «планка 1:30», «бег 27:30"
  // «3х10 60»: один крестик, слева до 10 и есть ещё число — подходы × повторы; иначе «60х10» — вес × повторы
  const cross=s.match(/\d+(?:\.\d+)?\s*[x×х*]\s*\d+/g)||[];
- if(cross.length===1&&parseFloat(cross[0])<=10&&/\d/.test(s.replace(cross[0],'')))s=s.replace(/(\d+)\s*[x×х*]\s*(\d+)/,'$1 подходов по $2');
+ if(cross.length===1&&parseFloat(cross[0])<=10)   // «5х5» — пять подходов по 5, вес прошлый (Астамур 12.12.2026)
+ s=s.replace(/(\d+)\s*[x×х*]\s*(\d+)/,'$1 подходов по $2');
  s=s.replace(/(\d)\s*[x×х*]\s*(\d)/g,'$1 на $2');
  s=s.replace(/\+\s*(\d)/g,'плюс $1');
  s=s.replace(/(\d)([а-я])/g,'$1 $2').replace(/([а-я])(\d)/g,'$1 $2');
