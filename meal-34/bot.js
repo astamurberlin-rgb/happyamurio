@@ -1877,7 +1877,7 @@ var MealBot=(function(){
       prefix+='<div id="search-'+id+'" data-replacement-slot="'+id+'" data-optional-search hidden></div>';
     }
     if(l.ask==='pick'&&l.guess){   // «пакет 45» — может, багет? (orphan_guess)
-      return prefix+'<div data-clarify-controls="'+id+'">'+p('«'+esc(l.raw)+'» — чего? Может, '+esc(l.guess)+'? Или назови продукт.')+chips([['pick:'+id+':0',FOODS[l.alts[0]].n],['skip:'+id,'Пропустить']])+'</div>';
+      return prefix+'<div data-clarify-controls="'+id+'">'+p((inlinePhrase(S,q)?'Чего':'«'+esc(l.raw)+'» — чего')+'? Может, '+esc(l.guess)+'? Или назови продукт.')+chips([['pick:'+id+':0',FOODS[l.alts[0]].n],['skip:'+id,'Пропустить']])+'</div>';
     }
     if(l.ask==='pick'){
       var choices=l.alts.slice(0,3).map(function(fid,i){return ['pick:'+id+':'+i,FOODS[fid].n]});
