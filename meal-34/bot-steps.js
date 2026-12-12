@@ -159,6 +159,22 @@ var MealBotSteps=(function(){
       for(var i=0;i<ORDER.length;i++){ var f=FLOWS[ORDER[i]], init=f.start&&f.start(text); if(init) return begin(S,f,init===true?{}:init) }
       return null;
     }
+    var A=C.aside, t=words(text).join(' '), next=t.replace(new RegExp(A.prefix),'');
+    if(st.change){
+      var change=st.change; delete st.change;
+      if(new RegExp(A.switch_agree).test(t)) return begin(S,FLOWS[change.id],change.init);
+      if(new RegExp(A.switch_stay).test(t)) return again(S);
+    }
+    if(new RegExp(A.unknown).test(t)&&!only(text,C.skip)) return again(S);
+    if(new RegExp(A.switch).test(next)){
+      var target=starts(next);
+      if(target&&target!==st.id){
+        var seed=FLOWS[target].start(next);
+        st.change={id:target,init:seed===true?{}:seed,token:++chat.seq};
+        var base='st:'+st.id+':@switch:'+st.change.token+':';
+        return p(esc(A.switch_question))+chips([[base+'yes',A.switch_yes],[base+'no',A.switch_no]]);
+      }
+    }
     if(st.mode==='summary'||st.mode==='edit'){
       if(find(text,C.restart)) return restart(S,fl);   // до «да»: «давай заново» — не согласие
       if(only(text,C.back)){ var lk=st.lastAsk||(fl.steps.filter(function(x){ return need(fl,st,x)&&st.src[x.key]==='said' }).pop()||{}).key; if(lk) return reask(fl,st,lk) }
@@ -218,6 +234,11 @@ var MealBotSteps=(function(){
     if(a[2]==='@start') return begin(S,fl,{});
     if(!st||st.id!==fl.id) return null;
     var cmd=a[2];
+    var change=st.change; delete st.change;
+    if(cmd==='@switch'){
+      if(!change||String(change.token)!==a[3]) return null;
+      return a[4]==='yes'?begin(S,FLOWS[change.id],change.init):again(S);
+    }
     if(cmd==='@back') return st.mode==='ask'?back(fl,st):null;
     if(cmd==='@cancel') return cancel(S,fl);
     if(cmd==='@save') return st.mode==='summary'?doSave(S,fl,st):null;
