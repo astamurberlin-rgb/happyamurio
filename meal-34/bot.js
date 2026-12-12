@@ -4137,6 +4137,15 @@ var MealBot=(function(){
   function isFood(text){ try{ var u=understand(fixes(nrm(text))); return u.lines.some(function(l){ return l.fid||l.alts&&l.alts.length }) }catch(e){ return false } }
   function steps(chat,S,m){
     if(typeof MealBotSteps==='undefined'||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return null;
+    if(S.steps&&MealBotSteps.active(S)){
+      var C=window.HappyMealSpeechData.chat_steps.aside, t=nrm(m.text).trim().replace(/[?!.,…]+$/,'');
+      var meal=actRx(C.eaten).test(t)||S.steps.id==='fast'&&actRx(C.meal).test(t);
+      if(meal||actRx(C.food_question).test(t)){
+        delete S.steps.change;
+        var part=meal?t.replace(actRx(C.lead),'').replace(actRx(C.tail),''):t;
+        return withSwap(chat,S,Object.assign({},m,{text:part}))+MealBotSteps.again(S);
+      }
+    }
     return MealBotSteps.turn(chat,S,m.text,isFood);
   }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
@@ -4455,10 +4464,16 @@ var MealBot=(function(){
     LIBQ=!m.inbox&&!m.dry&&typeof m.text==='string'?nrm(m.text).trim().replace(/[?!.…\s]+$/,'').replace(/[?!,:]/g,' ').replace(/\s+/g,' '):'';
     if(SP) SP.on(true);
     try{
+      if(S.clearWords&&!m.inbox&&!m.dry){
+        var cleared=MealBotWords.answerClear(S,m.kind==='photo'?'':m.text||'');
+        if(cleared) return cleared;
+      }
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
       if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
         st=appHelp(m.text,true);
+        if(st&&S.steps) delete S.steps.change;
+        if(!st&&!S.steps) st=appAct(S,m.text,true);
         if(st&&S.steps) st+=MealBotSteps.again(S);
       }
       if(st==null&&SP&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.ask&&!S.pend.length&&!S.offer&&!S.steps){
@@ -6084,9 +6099,36 @@ var MealBot=(function(){
     return null;
   }
   /* команда из фразы; не команда — null */
-  function appAct(S,text){
+  function showSetting(S,t,text){
+    var A=actData(), Q=A.show, m;
+    if(actRx(Q.catalogs).test(t)) return actCatList();
+    if(actRx(A.favorites.list).test(t)) return actFavList();
+    if(actRx(Q.snack).test(t)) return p(esc(helpFill(helpEntry('snack_rule').answer)))+canBtn('periods');
+    if((m=t.match(actRx(Q.hours)))){
+      var row=MealPeriods.chain(DB).find(function(r){return m[1]===nrm(r.t).trim()||m[1].slice(0,-1)===nrm(r.t).trim()});
+      return p(esc(row?row.t+' '+MealPeriods.clock(row.a)+'–'+MealPeriods.clock(row.b):Q.no_hours))+canBtn('periods');
+    }
+    if(actRx(Q.fast).test(t)&&actFastOK()){
+      var f=MealPeriods.rules(DB).fast, btn=canBtn('fasting');
+      if(!f.on) return actFastStatus()+btn;
+      var now=Date.now(), current=MealFast.live(DB,now,MealFast.rows), today=MealFast.status(DB,todayISO(),now,MealFast.rows);
+      var win=(current||today||{}).win, ck=MealPeriods.clock;
+      var windowText=actT(Q.window,{a:ck(f.a),b:ck(f.b)});
+      var end=win&&win.planned?actT(Q.end,{day:MealFast.when(win.end,now),time:MealFast.clock(win.end)}):Q.no_end;
+      return p(esc(windowText+' '+end))+actFastStatus()+btn;
+    }
+    if((m=t.match(actRx(Q.my_goal)))){
+      var key=actRx(Q.protein).test(m[1])?'p':'k';
+      if(typeof MealBotWhy!=='undefined') MealBotWhy.note(S,t);
+      return (goalNum(key)>0?goalLeft(key):p(esc(key==='p'?Q.no_protein:Q.no_calories)))+canBtn('goals');
+    }
+    if(!S.ask&&!S.pend.length&&!S.offer&&actRx(Q.goal_command).test(t)&&!/\?/.test(text)) return actSettings(S,t);
+    return null;
+  }
+  function appAct(S,text,early){
     var A=actData(); if(!A) return null; ACTRAW=text;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/[,]/g,' ').replace(/\s+/g,' ').trim(), m0; if(!t) return null;
+    if(early) return showSetting(S,t,text);
     var F=A.favorites;
     if(F){
       if(actRx(F.list).test(t)) return actFavList();
@@ -6821,6 +6863,7 @@ var MealBot=(function(){
   function tap(action,label){
     var chat=CH.meal; if(D!==chat) return;
     var S=state(chat), a=action.split(':'), h=null;
+    if(S.clearWords&&!(a[0]==='words'&&a[1]==='clear'&&a[2]===S.clearWords.token)) delete S.clearWords;
     if(a[0]==='cancelPhrase'){cancelPhrase(chat,S,a[1]);return}
     if(a[0]==='go'){ helpOpen(a[1]); return }
     if(a[0]==='cmpshare'){ cmpShare(a[1]); return }
