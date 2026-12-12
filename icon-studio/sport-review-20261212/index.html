@@ -1,0 +1,43 @@
+<!doctype html><html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Галерея значков · Amurio Sport</title><link rel="stylesheet" href="style.css?v=10"><script src="catalog-data.js" defer></script><script src="gallery.js?v=17" defer></script></head>
+<body><main class="shell"><div id="overview">
+<header><div class="brand">AMURIO SPORT</div><h1>Галерея значков</h1><p class="lede">Проверь, как выглядят значки упражнений и тренировок. Нажми на персонажа, чтобы увидеть его значки, или на картинку, чтобы рассмотреть её крупно.</p><div class="notice">Закрытый предпросмотр · 15 персонажей · не в Sport</div><nav class="jump" aria-label="Разделы"><a href="#characters">Персонажи</a><a href="#icon-title">Новые пробы</a><a href="#icon-library">Значки из Sport</a></nav></header>
+<section aria-labelledby="icon-title">
+<div class="head"><h2 id="icon-title">Значки</h2><button class="scale" type="button" aria-pressed="false" id="scale">Размер 52 px</button></div>
+<div id="filters" class="filters" role="group" aria-label="Тип значка"><button type="button" data-filter="all" aria-pressed="true">Все</button><button type="button" data-filter="exercise" aria-pressed="false">Упражнения</button><button type="button" data-filter="workout" aria-pressed="false">Тренировки</button></div>
+<p class="sr" id="status" aria-live="polite">Показано 4 значка</p>
+<div class="grid" id="grid">
+<article data-kind="exercise" data-icon-id="draft/sven-wave"><button class="art" data-zoom type="button" aria-label="Увеличить: Свен на волне"><img src="img/sven-wave.png" alt="Свен на волне с доской для сёрфинга"></button><div class="caption"><p class="tag">Упражнение</p><h3>Свен на волне</h3><p>Сёрфинг</p></div></article>
+<article data-kind="workout" data-icon-id="draft/sven-board"><button class="art" data-zoom type="button" aria-label="Увеличить: Свен с доской"><img src="img/sven-board.png" alt="Свен стоит с доской в коротком гидрокостюме"></button><div class="caption"><p class="tag">Тренировка</p><h3>Свен с доской</h3><p>Сёрфинг</p></div></article>
+<article data-kind="exercise" data-icon-id="draft/luigi-dribble"><button class="art" data-zoom type="button" aria-label="Увеличить: Луиджи ведёт мяч"><img src="img/luigi-dribble.png" alt="Луиджи ведёт мяч в спортивной коляске"></button><div class="caption"><p class="tag">Упражнение</p><h3>Луиджи ведёт мяч</h3><p>Адаптивный баскетбол</p></div></article>
+<article data-kind="workout" data-icon-id="draft/luigi-shot"><button class="art" data-zoom type="button" aria-label="Увеличить: Луиджи перед броском"><img src="img/luigi-shot.png" alt="Луиджи поднимает мяч перед броском в корзину"></button><div class="caption"><p class="tag">Тренировка</p><h3>Луиджи перед броском</h3><p>Адаптивный баскетбол</p></div></article>
+</div></section>
+<section class="sheets" id="characters" aria-labelledby="sheets-title">
+<h2 id="sheets-title">Персонажи</h2><p class="section-intro">Все 15 из рабочего списка. Новые портреты здесь для сверки, не вместо готовых листов.</p><div class="grid" id="roster"></div>
+</section>
+<section class="sheets" id="icon-library" aria-labelledby="library-title">
+<h2 id="library-title">Значки из Sport</h2><p class="section-intro">Ищи по занятию или имени. В «Новых вариантах» можно сравнить разных персонажей для одного занятия.</p>
+<label class="sr" for="icon-search">Найти значок</label><input id="icon-search" type="search" placeholder="Например, аэробика или Ким">
+<div id="library-filter" class="filters" role="group" aria-label="Группа значков"><button type="button" data-library="base" aria-pressed="true">Виды и снаряды</button><button type="button" data-library="people" aria-pressed="false">Упражнения</button><button type="button" data-library="variants" aria-pressed="false">Новые варианты</button><button type="button" data-library="all" aria-pressed="false">Все</button></div>
+<p class="library-count" id="library-count" role="status"></p><div class="grid library-grid" id="library-grid"></div>
+</section>
+<footer><p>Копия для проверки · 12.12.2026 · не выпуск Sport</p><p>Галерея показывает пробы, не заменяет общий список.</p></footer>
+</div>
+<section id="person-page" hidden aria-labelledby="person-title">
+<nav class="jump"><a href="#characters">Все персонажи</a></nav>
+<h1 id="person-title" tabindex="-1"></h1>
+<p class="lede" id="person-role"></p>
+<button class="scale" type="button" id="person-portrait">Показать портрет</button>
+<div id="person-content"></div>
+</section>
+<div id="review-bar" hidden><button type="button" class="review-open" id="review-open"></button></div>
+</main>
+<dialog id="review" aria-labelledby="review-title">
+<div class="viewer-head"><h2 id="review-title">На переделку</h2><form method="dialog"><button type="submit" autofocus>Закрыть</button></form></div>
+<p class="section-intro">Оставь заметки, если нужно, затем скопируй список и вставь в чат с Мишей.</p>
+<ul id="review-list"></ul>
+<div class="review-actions"><button type="button" class="review-open" id="review-copy">Скопировать для Миши</button><span id="review-status" role="status"></span></div>
+<label id="review-fallback" hidden>Если не скопировалось, выдели и скопируй этот текст вручную<textarea id="review-text" readonly rows="5"></textarea></label>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-head"><h2 id="viewer-title"></h2><form method="dialog"><button type="submit" aria-label="Закрыть изображение" autofocus>Закрыть</button></form></div><img id="viewer-image" alt=""><div id="viewer-sprite" class="concept zoom-concept" role="img" hidden></div></dialog>
+</body></html>
