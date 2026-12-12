@@ -116,100 +116,135 @@
    "name": "GPT",
    "rows": [
     {
+     "model": "astra63",
+     "name": "Astra 6.3",
+     "effort": "low",
+     "usd": 0.39,
+     "score": 43,
+     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
+    },
+    {
+     "model": "astra63",
+     "name": "Astra 6.3",
+     "effort": "medium",
+     "usd": 1.01,
+     "score": 57,
+     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
+    },
+    {
+     "model": "astra63",
+     "name": "Astra 6.3",
+     "effort": "high",
+     "usd": 1.95,
+     "score": 61,
+     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
+    },
+    {
+     "model": "astra63",
+     "name": "Astra 6.3",
+     "effort": "xhigh",
+     "usd": 2.74,
+     "score": 62,
+     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
+    },
+    {
+     "model": "astra63",
+     "name": "Astra 6.3",
+     "effort": "max",
+     "usd": 6.13,
+     "score": 64,
+     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
+    },
+    {
      "model": "astra",
-     "name": "Astra",
+     "name": "Astra 6.2",
      "effort": "low",
      "usd": 0.66,
      "score": 46
     },
     {
      "model": "astra",
-     "name": "Astra",
+     "name": "Astra 6.2",
      "effort": "medium",
      "usd": 1.62,
      "score": 57
     },
     {
      "model": "astra",
-     "name": "Astra",
+     "name": "Astra 6.2",
      "effort": "high",
      "usd": 2.07,
      "score": 60
     },
     {
      "model": "astra",
-     "name": "Astra",
+     "name": "Astra 6.2",
      "effort": "xhigh",
      "usd": 2.52,
      "score": 62
     },
     {
      "model": "astra",
-     "name": "Astra",
+     "name": "Astra 6.2",
      "effort": "max",
-     "usd": 4.0,
+     "usd": 4,
      "score": 62
     },
     {
      "model": "sol",
-     "name": "Sol",
+     "name": "Sol 6.2",
      "effort": "low",
      "usd": 0.18,
      "score": 41
     },
     {
      "model": "sol",
-     "name": "Sol",
+     "name": "Sol 6.2",
      "effort": "medium",
      "usd": 0.41,
      "score": 52
     },
     {
      "model": "sol",
-     "name": "Sol",
+     "name": "Sol 6.2",
      "effort": "high",
      "usd": 0.56,
      "score": 55
     },
     {
      "model": "sol",
-     "name": "Sol",
+     "name": "Sol 6.2",
      "effort": "xhigh",
      "usd": 0.65,
      "score": 56
     },
     {
      "model": "sol",
-     "name": "Sol",
+     "name": "Sol 6.2",
      "effort": "max",
      "usd": 1.01,
      "score": 57
     },
     {
      "model": "astra",
-     "name": "Astra",
+     "name": "Astra 6.2",
      "effort": "max · Ultrafast",
-     "usd": 12.0,
+     "usd": 12,
      "score": 62,
-     "sub_mult": 2,
-     "extra": "Это тот же max, только до 4,5 раза быстрее (OpenAI). В API ×3 к обычной цене до 28.02.2027, с 1 марта ×6.",
-     "sub_note": "Из лимита подписки ChatGPT Ultrafast берёт ×6 от обычного — как {usd} обычной работы (справка OpenAI)."
+     "extra": "Ultrafast меняет скорость, не уровень усилия. Цена здесь рассчитана как ×3 к Standard по акции API до 28.02.2027; с 01.03.2027 по тихоокеанскому времени — ×6. Расход подписки показан в пояснении «Лимиты»."
     },
     {
      "model": "sol",
-     "name": "Sol",
+     "name": "Sol 6.2",
      "effort": "max · Ultrafast",
      "usd": 3.03,
      "score": 57,
-     "sub_mult": 2,
-     "extra": "Это тот же max, только до 4,5 раза быстрее (OpenAI). В API ×3 к обычной цене до 28.02.2027, с 1 марта ×6.",
-     "sub_note": "Из лимита подписки ChatGPT Ultrafast берёт ×6 от обычного — как {usd} обычной работы (справка OpenAI)."
+     "extra": "Ultrafast меняет скорость, не уровень усилия. Цена здесь рассчитана как ×3 к Standard по акции API до 28.02.2027; с 01.03.2027 по тихоокеанскому времени — ×6. Расход подписки показан в пояснении «Лимиты»."
     }
    ],
    "foot": [
-    "Ultra — режим рассуждения выше Extra High — полоской не показать: он сам запускает субагентов (по умолчанию четыре, можно до 16), и расход — сколько они наработают, предела нет. Появился 9 июля 2026 с GPT-5.6; Ultrafast — с 29 сентября 2026.",
-    "Как брать по опыту: Ultra — на небольшую задачу, где нужен продуманный со всех сторон ответ. Задача маленькая, и расход не разгонится. OpenAI советует его для больших задач, которые делятся на части, а сколько это стоит, почти не говорит: в её таблице цен у Ultra нет своей строки, сказано только, что расход зависит от токенов всех агентов. И там же: большинству задач не нужны ни Max, ни Ultra.",
-    "Параллелить что-то одно. Если сам запускаешь несколько задач сразу, ставь им Extra High: Ultra в каждой раздаст работу своим субагентам, и расход перемножится. Пример из жалобы на GitHub: 14 сообщений превратились в 90 запусков Ultra и сожгли 30 000 купленных кредитов."
+    "На максимальном усилии индекс Artificial Analysis: Astra 6 — 57, Sol 6.2 — 57, Astra 6.2 — 62. В этом наборе задач Sol 6.2 стоил около 15% цены Astra 6 по тарифам API. В отдельном тесте работы с кодом Astra 6.2 и Astra 6 выступили на одном уровне.",
+    "В тесте Artificial Analysis Astra 6.3 Medium получила 57 баллов за $1,01, Astra 6.2 Medium — 57 за $1,62. High 6.3: 61 за $1,95. Max 6.3: 64 за $6,13. Это средние по одному набору тестов, не цена твоей задачи."
    ]
   },
   {
@@ -250,8 +285,5 @@
  "base": {
   "model": "opus",
   "effort": "medium"
- },
- "sub_factor": {
-  "fable": 2
  }
 }
