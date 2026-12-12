@@ -151,6 +151,12 @@ var MealBot=(function(){
     SFX=(D.speech_fixes||[]).map(function(e){ return [new RegExp(e.match,'g'),e.to] });
     return SFX;
   }
+  function orphanGuess(t){
+    var G=((window.HappyMealSpeechData||{}).orphan_guess)||[], s=nrm(t).trim();
+    for(var i=0;i<G.length;i++){ var mt=new RegExp(G[i].said).exec(s); if(!mt) continue; var q=parseFloat(mt[1]); if(!(q>0)) continue;
+      var r=parseText(G[i].search).lines[0], fid=r&&(r.fid||r.alts[0]); if(fid&&FOODS[fid]) return {fid:fid,q:q,word:G[i].word||G[i].search} }
+    return null;
+  }
   function fixes(s){
     speechFixes().forEach(function(r){ s=s.replace(r[0],r[1]) });
     ALIAS.forEach(function(r){ s=s.replace(r[0],r[1]) });
@@ -1869,6 +1875,9 @@ var MealBot=(function(){
       var title=l.ask==='pick'?nm:foodName(l);
       if(!inlinePhrase(S,q)) prefix='<div class="clarifyHead"><b>'+esc(title)+'</b>'+replaceToggle(id,title)+'</div>';
       prefix+='<div id="search-'+id+'" data-replacement-slot="'+id+'" data-optional-search hidden></div>';
+    }
+    if(l.ask==='pick'&&l.guess){   // «пакет 45» — может, багет? (orphan_guess)
+      return prefix+'<div data-clarify-controls="'+id+'">'+p('«'+esc(l.raw)+'» — чего? Может, '+esc(l.guess)+'? Или назови продукт.')+chips([['pick:'+id+':0',FOODS[l.alts[0]].n],['skip:'+id,'Пропустить']])+'</div>';
     }
     if(l.ask==='pick'){
       var choices=l.alts.slice(0,3).map(function(fid,i){return ['pick:'+id+':'+i,FOODS[fid].n]});
@@ -5068,7 +5077,12 @@ var MealBot=(function(){
     }
     var specH=spec.length?p('Уточнил:')+'<div class="mlRows">'+spec.map(function(a){ return row(a.line,true) }).join('')+'</div>':'';
     if(specH&&!ready.length&&!asks.length&&!miss.length) return specH+(S.pend.length?askHTML(S):'');
-    if(orphan&&!ready.length&&!asks.length&&!miss.length){
+    /* «Пакет 45» посреди диктовки — число без еды, а слово похоже на еду, которую часто путает распознавание («багет»): не теряю молча,
+       спрашиваю с кнопкой догадки; догадки — в словаре (orphan_guess, диктовка 153, Астамур 12.12.2026) */
+    var og=orphan&&m.kind!=='photo'?orphanGuess(orphan):null;
+    if(og){ var gl={id:'l'+(++SEQ),raw:orphan,q:og.q,u:'г',fid:null,alts:[og.fid],st:'none',name:'',explicit:true,ask:'pick',guess:og.word,g:gramsFor(og.fid,og.q,'г')};
+      asks.push({line:gl,date:curDate,t:today?hm(now):null,tm:false,approx:false,sec:autoSec()}) }
+    else if(orphan&&!ready.length&&!asks.length&&!miss.length){
       var ol={id:'l'+(++SEQ),raw:orphan,q:null,u:null,fid:null,alts:[],st:'none',name:'',explicit:false,ask:'what'};
       asks.push({line:ol,date:curDate,t:today?hm(now):null,tm:false,approx:false,sec:autoSec()});
     }
