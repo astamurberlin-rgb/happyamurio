@@ -194,7 +194,10 @@ var MealBotGuide=(function(){
       var shift=t.match(rx(P.shift_start));
       if(!m&&shift&&onlyTime(shift[2])) m=shift;
       if(!m&&(m=t.match(rx(P.start_bare)))){ bare=true; if(!onlyTime(m[2])) return null }
-      if(m){ var r=bare?rowSaid(m[1]):rowOf(m[1]); if(!r) return null; var g=shift&&m===shift?{a:near(timeOf(m[2]),r.a,m[2])}:rangeNear(m[2],r); if(!g||g.a==null&&g.b==null) return null; if(bare&&(g.a==null||g.b==null)) return null;
+      if(m){ var r=bare?rowSaid(m[1]):rowOf(m[1]); if(!r) return null;
+        // «передвинь обед на 14:00» без «начало»: есть записи в этом приёме сегодня — это перенос записей, не часы (сверка З30, 12.12.2026)
+        if(shift&&m===shift&&!/(?:^| )начал/.test(m[0])&&typeof DB!=='undefined'&&typeof curDate!=='undefined'&&((DB.days||{})[curDate]||{}).items&&DB.days[curDate].items.some(function(it){ return it.sec===r.k })) return null;
+        var g=shift&&m===shift?{a:near(timeOf(m[2]),r.a,m[2])}:rangeNear(m[2],r); if(!g||g.a==null&&g.b==null) return null; if(bare&&(g.a==null||g.b==null)) return null;
         var d0=rowsNow(), i0=idx(d0,r.k), init={row:r.k};
         if(g.a!=null&&edge(d0,i0,'a')) init.a=g.a; if(g.b!=null&&edge(d0,i0,'b')) init.b=g.b;
         if(init.a==null) init.a=r.a; if(init.b==null) init.b=r.b;   // последний приём суток кончается в полночь: «до 23» у ужина не меняется
