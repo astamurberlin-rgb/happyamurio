@@ -1240,11 +1240,9 @@ window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.c
 
 /* 32. ⋯ в виджете тренировки — выпадающее меню под кнопкой, а не лист снизу (Астамур 09.12.2026).
  *     Так же, как ⋯ у упражнения. В карточке программы: «Редактировать»; в идущей тренировке: сохранить, удалить черновик. */
-// Второй тап по ⋯ закрывает меню (Астамур 12.12.2026). Общие обработчики меню упражнений снимают .wf-ex-menu раньше этого кода,
-// поэтому «открыто» читаем и по aria-expanded кнопки: иначе второй тап тут же открывал меню снова.
-function wfBarMenuClose(){const m=document.querySelector('.wf-bar-menu'),open=document.querySelectorAll('.wf-card-bar .workout-more[aria-expanded="true"],.workout-overview .workout-more[aria-expanded="true"]');
- m?.remove();open.forEach(b=>b.setAttribute('aria-expanded','false'));return !!m||open.length>0;}
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')wfBarMenuClose();},true);
+function wfBarMenuClose(){const m=document.querySelector('.wf-bar-menu');if(!m)return false;m.remove();document.querySelectorAll('.wf-card-bar .workout-more[aria-expanded="true"],.workout-overview .workout-more[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+let wfBarWasOpen=false;
+window.addEventListener('pointerdown',()=>{wfBarWasOpen=!!document.querySelector('.wf-bar-menu');},true);
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-card-more"],[data-action="workout-more"],[data-wf-bar]');
  if(!b){if(!ev.target.closest?.('.wf-bar-menu'))wfBarMenuClose();return;}
@@ -1259,7 +1257,9 @@ window.addEventListener('click',ev=>{
   else if(what==='cancel'){wfModesOff();wfPlanRender();}
   else if(what==='save')editTemplate(null,true);
   return;}
- if(wfBarMenuClose())return;
+ // Повторный тап по ⋯ закрывает меню (Астамур 12.12.2026): общий обработчик меню упражнения успевает убрать его раньше,
+ // поэтому смотрим, было ли меню открыто в момент касания.
+ if(wfBarMenuClose()||wfBarWasOpen){wfBarWasOpen=false;return;}
  const card=b.dataset.action==='wf-card-more',m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-bar-menu';m.setAttribute('role','menu');m.setAttribute('aria-label','Действия с тренировкой');
  m.innerHTML=card?wfBarCardItems(b.dataset.id)
   :`<button type="button" role="menuitem" data-wf-bar="save">Сохранить в «Мои тренировки»</button>`; // «Удалить черновик» убран (Астамур 10.12.2026): в идущей тренировке не нужен.
