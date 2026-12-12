@@ -1,0 +1,26 @@
+/* Виджет «Расписание» под «Начать» (Астамур 12.12.2026, концепт A). Только токены. */
+.sw{margin:var(--happy-space-10) 0 var(--happy-space-16);padding:var(--happy-space-16)!important;display:flex;flex-direction:column;gap:var(--happy-space-12)}
+.sw-head{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-text-button-zone)}
+.sw-title{display:flex;align-items:center;gap:var(--happy-space-8);font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sw-title .icon{width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sw-link{display:inline-flex;align-items:center;gap:var(--happy-space-4);font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink);background:none;border:0;padding:0;min-height:var(--happy-size-text-button-zone)}
+.sw-link .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
+.sw-days{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--happy-space-4);justify-items:center}
+.sw-day{width:var(--happy-size-pill-inner);height:var(--happy-size-pill-inner);min-height:0;padding:0;border-radius:var(--happy-radius-pill);display:grid;place-items:center;border:1px solid var(--happy-line);background:var(--happy-glass);font:inherit;font-size:var(--happy-type-body-size);font-weight:var(--happy-type-body-weight);color:var(--happy-ink);cursor:pointer}
+.sw-day.on{background:var(--happy-ink);color:var(--happy-accent-ink);font-weight:var(--happy-type-row-weight);border-color:transparent}
+.sw-day.today{box-shadow:0 0 0 2px var(--happy-ink)}
+.sw-day.off{text-decoration:line-through;background:var(--happy-glass);color:var(--happy-ink);border-color:var(--happy-line)}
+.sw-time{display:flex;justify-content:space-between;align-items:center;min-height:var(--happy-size-field);padding:0 var(--happy-space-12);border:1px solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg);font-size:var(--happy-type-body-size);color:var(--happy-ink)}
+.sw-time-values{display:flex;align-items:center;gap:var(--happy-space-4)}
+.sw-time b{font-weight:var(--happy-type-row-weight)}
+.sw-time.is-draft b{color:var(--happy-muted)}
+.sw-hit,.sw-move,.sw-once{position:relative}
+.sw-hit{display:inline-flex;align-items:center;min-height:var(--happy-size-field);padding:0 var(--happy-space-4)}
+.sw-native{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:var(--happy-type-body-size);appearance:none;-webkit-appearance:none}
+.sw-next{display:flex;flex-direction:column;gap:var(--happy-space-3)}
+.sw-next small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sw-next b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sw-actions{display:flex;gap:var(--happy-space-8)}
+.sw-actions .button{flex:1;min-height:var(--happy-size-pill)!important;height:var(--happy-size-pill);display:flex;align-items:center;justify-content:center}
+.sw-hint{font-size:var(--happy-type-caption-size);color:var(--happy-muted);text-align:center;margin:0}
+.sw-once{align-self:center;display:inline-flex;align-items:center;min-height:var(--happy-size-text-button-zone)}
