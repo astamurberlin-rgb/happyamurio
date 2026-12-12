@@ -18,3 +18,14 @@
 .sw-form .schedule-save{width:100%;margin-top:var(--happy-space-12)}
 /* Поля формы — как в листе «Расписание»: правила `.sheet .plan-…` в design-rules.css действуют и на `.sw` (Астамур 12.12.2026). */
 .sw .plan-fields{margin-top:0;padding-top:0}
+/* Узкий виджет (расписание есть, свёрнуто): одна строка — значок, дни и время, ближайшая, стрелка. Нажатие раскрывает. */
+.sw-narrow{padding:0!important;gap:0}
+.sw-bar{display:flex;align-items:center;gap:var(--happy-space-12);width:100%;min-height:var(--happy-size-list-row);padding:var(--happy-space-10) var(--happy-space-16);border:0;background:none;color:var(--happy-ink);font:inherit;text-align:left;cursor:pointer}
+.sw-bar>.icon{flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sw-bar>.icon:last-child{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size);margin-left:auto}
+.sw-summary-text{display:flex;flex-direction:column;gap:var(--happy-space-3);min-width:0}
+.sw-summary-text b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
+.sw-summary-text small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+/* В раскрытом виде «Расписание ⌄» сворачивает обратно. */
+.sw-fold{background:none;border:0;padding:0;font:inherit;font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink);cursor:pointer;min-height:var(--happy-size-text-button-zone)}
+.sw-fold .icon:last-child{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size);transform:rotate(90deg)}
