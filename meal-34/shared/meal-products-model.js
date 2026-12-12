@@ -16,47 +16,47 @@ function canonical(field){if(field.status!=='value')return null;var n=finite(fie
    Читается при расчёте, а не при загрузке каталога, поэтому работает и на записях дневника, сделанных раньше. Числа берутся из базы как есть. */
 var ALIAS={
  /* Ciqual (10.12.2026): клетчатка AOAC, хлорид и этанол — те же величины, что у строк журнала «Клетчатка», «Хлорид», «Алкоголь»: без вторых строк */
- fib:['г',[['prop:ciqual:34100']]],cl:['мг',[['prop:ciqual:10170']]],alc:['г',[['prop:ciqual:60000']]],
+ fib:['г',[['prop:ciqual:34100']]],cl:['мг',[['prop:ciqual:10170'],['prop:cofid:CL']]],alc:['г',[['prop:ciqual:60000'],['prop:cofid:ALCO']]],
  ciqual_41819:['г',[['prop:ciqual:41819']]],
  ciqual_51104:['мкг',[['prop:ciqual:51104']]],
  ciqual_52100:['мкг',[['prop:ciqual:52100']]],
  ciqual_53100:['мг',[['prop:ciqual:53100']]],
- ciqual_56700:['мкг',[['prop:ciqual:56700']]],
+ ciqual_56700:['мкг',[['prop:ciqual:56700'],['prop:cofid:FOLT']]],
  caf:['мг',[['prop:usda:1057']]],theo:['мг',[['prop:usda:1058']]],cho:['мг',[['prop:usda:1180']]],
- se:['мкг',[['prop:ciqual:10340'],['prop:usda:1103'],['prop:kfct:B11000'],['prop:mext:selenium']]],
- trans:['г',[['prop:usda:1257'],['prop:kfct:E10900'],['prop:dessert:trans_fat']]],
- lyc:['мг',[['prop:usda:1122']]],lut:['мг',[['prop:usda:1123']]],phst:['мг',[['prop:usda:1283']]],
- b3ne:['мг',[['prop:kfct:C20301'],['prop:mext:niacin_equiv',1]]],
+ se:['мкг',[['prop:ciqual:10340'],['prop:usda:1103'],['prop:kfct:B11000'],['prop:mext:selenium'],['prop:cofid:SE']]],
+ trans:['г',[['prop:usda:1257'],['prop:kfct:E10900'],['prop:dessert:trans_fat'],['prop:cofid:FODTRANS']]],
+ lyc:['мг',[['prop:usda:1122'],['prop:cofid:LYCO']]],lut:['мг',[['prop:usda:1123']]],phst:['мг',[['prop:usda:1283'],['prop:cofid:Total PHYTO'],['prop:cofid:PHYTO']]],
+ b3ne:['мг',[['prop:kfct:C20301'],['prop:mext:niacin_equiv',1],['prop:cofid:NIACEQU']]],
  /* порция 2 (02.12.2026): вещества без своей строки журнала — витамеры, жирные кислоты, стерины; цистин USDA и MEXT идёт в «Метионин + цистеин» (как цистеин KFCT и BLS) */
  vArae:['мкг',[['prop:usda:1106'],['prop:kfct:C10100'],['prop:mext:vitamin_a_rae',1]]],
- ret:['мкг',[['prop:ciqual:51200'],['prop:usda:1105'],['prop:kfct:C10102'],['prop:mext:retinol']]],vD2:['мкг',[['prop:ciqual:52200'],['prop:usda:1111'],['prop:kfct:C10201']]],
- vD3:['мкг',[['prop:ciqual:52300'],['prop:usda:1112'],['prop:kfct:C10202']]],atoc:['мг',[['prop:ciqual:71010'],['prop:usda:1109'],['prop:kfct:C10301'],['prop:mext:alpha_tocopherol']]],
- btoc:['мг',[['prop:usda:1125'],['prop:mext:beta_tocopherol']]],gtoc:['мг',[['prop:usda:1126'],['prop:mext:gamma_tocopherol']]],
- dtoc:['мг',[['prop:usda:1127'],['prop:mext:delta_tocopherol']]],at3:['мг',[['prop:usda:1128']]],bt3:['мг',[['prop:usda:1129']]],
- gt3:['мг',[['prop:usda:1130']]],dt3:['мг',[['prop:usda:1131']]],vK1:['мкг',[['prop:ciqual:54101'],['prop:usda:1185'],['prop:kfct:C10401']]],
+ ret:['мкг',[['prop:ciqual:51200'],['prop:usda:1105'],['prop:kfct:C10102'],['prop:mext:retinol'],['prop:cofid:ALTRET']]],vD2:['мкг',[['prop:ciqual:52200'],['prop:usda:1111'],['prop:kfct:C10201']]],
+ vD3:['мкг',[['prop:ciqual:52300'],['prop:usda:1112'],['prop:kfct:C10202'],['prop:cofid:VITD3']]],atoc:['мг',[['prop:ciqual:71010'],['prop:usda:1109'],['prop:kfct:C10301'],['prop:mext:alpha_tocopherol'],['prop:cofid:ATOPH']]],
+ btoc:['мг',[['prop:usda:1125'],['prop:mext:beta_tocopherol'],['prop:cofid:BTOPH']]],gtoc:['мг',[['prop:usda:1126'],['prop:mext:gamma_tocopherol'],['prop:cofid:GTOPH']]],
+ dtoc:['мг',[['prop:usda:1127'],['prop:mext:delta_tocopherol'],['prop:cofid:DTOPH']]],at3:['мг',[['prop:usda:1128'],['prop:cofid:ATOTR']]],bt3:['мг',[['prop:usda:1129']]],
+ gt3:['мг',[['prop:usda:1130'],['prop:cofid:GTOTR']]],dt3:['мг',[['prop:usda:1131']]],vK1:['мкг',[['prop:ciqual:54101'],['prop:usda:1185'],['prop:kfct:C10401'],['prop:cofid:VITK1']]],
  vK2:['мкг',[['prop:ciqual:54104'],['prop:usda:1183'],['prop:kfct:C10402']]],vKd:['мкг',[['prop:usda:1184']]],fdfe:['мкг',[['prop:ciqual:56702'],['prop:usda:1190'],['prop:kfct:C20900']]],
  ffood:['мкг',[['prop:ciqual:56704'],['prop:usda:1187']]],fola:['мкг',[['prop:ciqual:56708'],['prop:usda:1186'],['prop:kfct:C20902'],['prop:dessert:folic_acid']]],hyp:['г',[['prop:usda:1228']]],
- acar:['мг',[['prop:usda:1108'],['prop:mext:alpha_carotene']]],bcry:['мг',[['prop:usda:1120'],['prop:mext:beta_cryptoxanthin']]],
- bceq:['мг',[['prop:mext:beta_carotene_equiv']]],camp:['мг',[['prop:usda:1286']]],stig:['мг',[['prop:usda:1285']]],bsit:['мг',[['prop:usda:1288']]],
+ acar:['мг',[['prop:usda:1108'],['prop:mext:alpha_carotene'],['prop:cofid:ACAR']]],bcry:['мг',[['prop:usda:1120'],['prop:mext:beta_cryptoxanthin']]],
+ bceq:['мг',[['prop:mext:beta_carotene_equiv'],['prop:cofid:CAREQU']]],camp:['мг',[['prop:usda:1286'],['prop:cofid:CAMPHYTO']]],stig:['мг',[['prop:usda:1285'],['prop:cofid:STIGPHYTO']]],bsit:['мг',[['prop:usda:1288'],['prop:cofid:BSITPHYTO']]],
  adds:['г',[['prop:dessert:added_sugars']]],pol:['г',[['prop:ciqual:34000'],['prop:mext:polyols']]],
  orga:['г',[['prop:ciqual:65000'],['prop:mext:organic_acids'],['prop:preserve:organic_acids_source_g']]],taur:['мг',[['prop:kfct:D10309']]],bet:['мг',[['prop:usda:1198']]],
- fa4_0:['г',[['prop:ciqual:40400'],['prop:usda:1259']]],fa6_0:['г',[['prop:ciqual:40600'],['prop:usda:1260']]],fa8_0:['г',[['prop:ciqual:40800'],['prop:usda:1261']]],fa10_0:['г',[['prop:ciqual:41000'],['prop:usda:1262']]],
- fa12_0:['г',[['prop:ciqual:41200'],['prop:usda:1263']]],fa13_0:['г',[['prop:usda:1332']]],fa14_0:['г',[['prop:ciqual:41400'],['prop:usda:1264']]],fa15_0:['г',[['prop:usda:1299']]],
- fa16_0:['г',[['prop:ciqual:41600'],['prop:usda:1265']]],fa17_0:['г',[['prop:usda:1300']]],fa18_0:['г',[['prop:ciqual:41800'],['prop:usda:1266']]],fa20_0:['г',[['prop:usda:1267']]],
- fa22_0:['г',[['prop:usda:1273']]],fa24_0:['г',[['prop:usda:1301']]],fa14_1:['г',[['prop:usda:1274']]],fa15_1:['г',[['prop:usda:1333']]],
- fa16_1:['г',[['prop:usda:1275']]],fa16_1c:['г',[['prop:usda:1314']]],fa17_1:['г',[['prop:usda:1323']]],fa18_1:['г',[['prop:usda:1268']]],
- fa18_1c:['г',[['prop:usda:1315']]],fa20_1:['г',[['prop:usda:1277']]],fa22_1:['г',[['prop:usda:1279']]],fa22_1c:['г',[['prop:usda:1317']]],
- fa24_1c:['г',[['prop:usda:1312']]],fa18_2:['г',[['prop:usda:1269']]],fa18_2cla:['г',[['prop:usda:1311']]],fa18_2i:['г',[['prop:usda:1307']]],
- fa18_3:['г',[['prop:usda:1270']]],fa18_3n6:['г',[['prop:usda:1321']]],fa18_3i:['г',[['prop:usda:1409']]],fa18_4:['г',[['prop:usda:1276']]],
- fa20_2n6:['г',[['prop:usda:1313']]],fa20_3:['г',[['prop:usda:1325']]],fa20_3n3:['г',[['prop:usda:1405']]],fa20_3n6:['г',[['prop:usda:1406']]],
- fa20_4:['г',[['prop:usda:1271']]],fa20_4n6:['г',[['prop:ciqual:42046'],['prop:usda:1408']]],fa21_5:['г',[['prop:usda:1410']]],fa22_4:['г',[['prop:usda:1411']]],
- fat1m:['г',[['prop:usda:1329']]],fat1p:['г',[['prop:usda:1331']]],fa16_1t:['г',[['prop:usda:1303']]],fa18_1t:['г',[['prop:usda:1304']]],
+ fa4_0:['г',[['prop:ciqual:40400'],['prop:usda:1259'],['prop:cofid:FOD4:0']]],fa6_0:['г',[['prop:ciqual:40600'],['prop:usda:1260'],['prop:cofid:FOD6:0']]],fa8_0:['г',[['prop:ciqual:40800'],['prop:usda:1261'],['prop:cofid:FOD8:0']]],fa10_0:['г',[['prop:ciqual:41000'],['prop:usda:1262'],['prop:cofid:FOD10:0']]],
+ fa12_0:['г',[['prop:ciqual:41200'],['prop:usda:1263'],['prop:cofid:FOD12:0']]],fa13_0:['г',[['prop:usda:1332'],['prop:cofid:FOD13:0']]],fa14_0:['г',[['prop:ciqual:41400'],['prop:usda:1264'],['prop:cofid:FOD14:0']]],fa15_0:['г',[['prop:usda:1299'],['prop:cofid:FOD15:0']]],
+ fa16_0:['г',[['prop:ciqual:41600'],['prop:usda:1265'],['prop:cofid:FOD16:0']]],fa17_0:['г',[['prop:usda:1300'],['prop:cofid:FOD17:0']]],fa18_0:['г',[['prop:ciqual:41800'],['prop:usda:1266'],['prop:cofid:FOD18:0']]],fa20_0:['г',[['prop:usda:1267'],['prop:cofid:FOD20:0']]],
+ fa22_0:['г',[['prop:usda:1273'],['prop:cofid:FOD22:0']]],fa24_0:['г',[['prop:usda:1301'],['prop:cofid:FOD24:0']]],fa14_1:['г',[['prop:usda:1274'],['prop:cofid:FOD14:1']]],fa15_1:['г',[['prop:usda:1333'],['prop:cofid:FOD15:1']]],
+ fa16_1:['г',[['prop:usda:1275'],['prop:cofid:FOD16:1']]],fa16_1c:['г',[['prop:usda:1314'],['prop:cofid:FOD16:1c']]],fa17_1:['г',[['prop:usda:1323'],['prop:cofid:FOD17:1']]],fa18_1:['г',[['prop:usda:1268'],['prop:cofid:FOD18:1']]],
+ fa18_1c:['г',[['prop:usda:1315'],['prop:cofid:FOD18:1c']]],fa20_1:['г',[['prop:usda:1277'],['prop:cofid:FOD20:1']]],fa22_1:['г',[['prop:usda:1279'],['prop:cofid:FOD22:1']]],fa22_1c:['г',[['prop:usda:1317'],['prop:cofid:FOD22:1c']]],
+ fa24_1c:['г',[['prop:usda:1312'],['prop:cofid:FOD24:1c']]],fa18_2:['г',[['prop:usda:1269'],['prop:cofid:FOD18:2']]],fa18_2cla:['г',[['prop:usda:1311']]],fa18_2i:['г',[['prop:usda:1307']]],
+ fa18_3:['г',[['prop:usda:1270'],['prop:cofid:FOD18:3']]],fa18_3n6:['г',[['prop:usda:1321'],['prop:cofid:FOD18:3cn6']]],fa18_3i:['г',[['prop:usda:1409']]],fa18_4:['г',[['prop:usda:1276'],['prop:cofid:FOD18:4']]],
+ fa20_2n6:['г',[['prop:usda:1313'],['prop:cofid:FOD20:2cn6']]],fa20_3:['г',[['prop:usda:1325'],['prop:cofid:FOD20:3']]],fa20_3n3:['г',[['prop:usda:1405']]],fa20_3n6:['г',[['prop:usda:1406'],['prop:cofid:FOD20:3cn6']]],
+ fa20_4:['г',[['prop:usda:1271'],['prop:cofid:FOD20:4']]],fa20_4n6:['г',[['prop:ciqual:42046'],['prop:usda:1408'],['prop:cofid:FOD20:4cn6']]],fa21_5:['г',[['prop:usda:1410'],['prop:cofid:FOD21:5']]],fa22_4:['г',[['prop:usda:1411'],['prop:cofid:FOD22:4']]],
+ fat1m:['г',[['prop:usda:1329'],['prop:cofid:MONOFODtr']]],fat1p:['г',[['prop:usda:1331'],['prop:cofid:POLYFODtr']]],fa16_1t:['г',[['prop:usda:1303']]],fa18_1t:['г',[['prop:usda:1304']]],
  fa18_1t11:['г',[['prop:usda:1412']]],fa22_1t:['г',[['prop:usda:1305']]],fa18_2t:['г',[['prop:usda:1306']]],fa18_2tt:['г',[['prop:usda:1310']]],
  cys_:['г',[['prop:usda:1232'],['prop:usda:1216'],['prop:mext:cystine']]],
  /* Foundation Foods */
  density_rel:['отн.',[['prop:usda:1024']]],
- citric:['мг',[['prop:usda:1032']]],
- malic:['мг',[['prop:usda:1039']]],
+ citric:['мг',[['prop:usda:1032'],['prop:cofid:CITA']]],
+ malic:['мг',[['prop:usda:1039'],['prop:cofid:MALA']]],
  oxalic:['мг',[['prop:usda:1041']]],
  pyruvic:['мг',[['prop:usda:1043']]],
  quinic:['мг',[['prop:usda:1044']]],
@@ -71,19 +71,19 @@ var ALIAS={
  cobalt:['мкг',[['prop:usda:1097']]],
  i:['мкг',[['prop:ciqual:10530'],['prop:usda:1100']]],
  mo:['мкг',[['prop:usda:1102']]],
- vD25OH:['мкг',[['prop:usda:1113']]],
+ vD25OH:['мкг',[['prop:usda:1113'],['prop:cofid:25OHD3']]],
  phytoene:['мкг',[['prop:usda:1116']]],
  phytofluene:['мкг',[['prop:usda:1117']]],
  gcar:['мкг',[['prop:usda:1118']]],
  zeaxanthin:['мкг',[['prop:usda:1119']]],
- lutein:['мкг',[['prop:usda:1121']]],
+ lutein:['мкг',[['prop:usda:1121'],['prop:cofid:LUT']]],
  boron:['мкг',[['prop:usda:1137']]],
  nickel:['мкг',[['prop:usda:1146']]],
  bcar_cis:['мкг',[['prop:usda:1159']]],
  lyc_cis:['мкг',[['prop:usda:1160']]],
  lutz_cis:['мкг',[['prop:usda:1161']]],
  b7:['мкг',[['prop:usda:1176']]],
- folate_5m:['мкг',[['prop:usda:1188']]],
+ folate_5m:['мкг',[['prop:usda:1188'],['prop:cofid:5METHF']]],
  folate_10f:['мкг',[['prop:usda:1191']]],
  folate_5f:['мкг',[['prop:usda:1192']]],
  cho_free:['мг',[['prop:usda:1194']]],
@@ -94,13 +94,13 @@ var ALIAS={
  cystine:['г',[['prop:usda:1216',null,'foundation']]],
  fa14_1t:['г',[['prop:usda:1281']]],
  ergosterol:['мг',[['prop:usda:1284']]],
- brassicasterol:['мг',[['prop:usda:1287']]],
+ brassicasterol:['мг',[['prop:usda:1287'],['prop:cofid:BRASPHYTO']]],
  campestanol:['мг',[['prop:usda:1289']]],
  bsitostanol:['мг',[['prop:usda:1294']]],
- avenasterol:['мг',[['prop:usda:1296']]],
+ avenasterol:['мг',[['prop:usda:1296'],['prop:cofid:D5AVEN']]],
  phst_other:['мг',[['prop:usda:1298']]],
  fat1d:['г',[['prop:usda:1330']]],
- fa22_2:['г',[['prop:usda:1334']]],
+ fa22_2:['г',[['prop:usda:1334'],['prop:cofid:FOD22:2']]],
  fa11_0:['г',[['prop:usda:1335']]],
  daidzein:['мг',[['prop:usda:1340']]],
  genistein:['мг',[['prop:usda:1341']]],
@@ -112,13 +112,13 @@ var ALIAS={
  fa9_0:['г',[['prop:usda:2005']]],
  fa21_0:['г',[['prop:usda:2006']]],
  fa23_0:['г',[['prop:usda:2007']]],
- fa12_1:['г',[['prop:usda:2008']]],
- fa14_1c:['г',[['prop:usda:2009']]],
- fa17_1c:['г',[['prop:usda:2010']]],
- fa20_1c:['г',[['prop:usda:2012']]],
+ fa12_1:['г',[['prop:usda:2008'],['prop:cofid:FOD12:1']]],
+ fa14_1c:['г',[['prop:usda:2009'],['prop:cofid:FOD14:1c']]],
+ fa17_1c:['г',[['prop:usda:2010'],['prop:cofid:FOD17:1c']]],
+ fa20_1c:['г',[['prop:usda:2012'],['prop:cofid:FOD20:1c']]],
  fa20_1t:['г',[['prop:usda:2013']]],
- fa22_1n9:['г',[['prop:usda:2014']]],
- fa22_1n11:['г',[['prop:usda:2015']]],
+ fa22_1n9:['г',[['prop:usda:2014'],['prop:cofid:FOD22:1n9']]],
+ fa22_1n11:['г',[['prop:usda:2015'],['prop:cofid:FOD22:1n11']]],
  fa18_2c:['г',[['prop:usda:2016']]],
  fa18_2t2017:['г',[['prop:usda:2017']]],
  fa18_3c:['г',[['prop:usda:2018']]],
@@ -138,7 +138,7 @@ var ALIAS={
  daidzin:['мг',[['prop:usda:2049']]],
  genistin:['мг',[['prop:usda:2050']]],
  glycitin:['мг',[['prop:usda:2051']]],
- stigmastenol:['мг',[['prop:usda:2052']]],
+ stigmastenol:['мг',[['prop:usda:2052'],['prop:cofid:D7STIG']]],
  stigmastadiene:['мг',[['prop:usda:2053']]],
  ergothioneine:['мг',[['prop:usda:2057']]],
  betaglucan:['г',[['prop:usda:2058']]],
@@ -150,7 +150,68 @@ var ALIAS={
  fib_lmw:['г',[['prop:usda:2065']]],
  vA_unqualified:['мг',[['prop:usda:2066']]],
  vE_unqualified:['мг',[['prop:usda:2068']]],
- glutathione:['мг',[['prop:usda:2069']]]
+ glutathione:['мг',[['prop:usda:2069']]],
+ /* CoFID · значения из книги, единицы переводит aliasField */
+ cofid_star:['г',[['prop:cofid:STAR']]],
+ cofid_oligo:['г',[['prop:cofid:OLIGO']]],
+ cofid_totsug:['г',[['prop:cofid:TOTSUG']]],
+ glc:['г',[['prop:cofid:GLUC']]],
+ gal:['г',[['prop:cofid:GALACT']]],
+ fru:['г',[['prop:cofid:FRUCT']]],
+ cofid_sucr:['г',[['prop:cofid:SUCR']]],
+ cofid_malt:['г',[['prop:cofid:MALT']]],
+ cofid_lact:['г',[['prop:cofid:LACT']]],
+ cofid_engfib:['г',[['prop:cofid:ENGFIB']]],
+ cofid_monofodc:['г',[['prop:cofid:MONOFODc']]],
+ cofid_polyfodc:['г',[['prop:cofid:POLYFODc']]],
+ cofid_satfodx6:['г',[['prop:cofid:SATFODx6']]],
+ cofid_totbrfod:['г',[['prop:cofid:TOTBRFOD']]],
+ cofid_ret:['мкг',[['prop:cofid:RET']]],
+ cofid_vitd:['мкг',[['prop:cofid:VITD']]],
+ cofid_13cisret:['мкг',[['prop:cofid:13CISRET']]],
+ cofid_dehyret:['мкг',[['prop:cofid:DEHYRET']]],
+ cofid_retald:['мкг',[['prop:cofid:RETALD']]],
+ bcar:['мг',[['prop:cofid:BCAR']]],
+ cofid_crypt:['мкг',[['prop:cofid:CRYPT']]],
+ cofid_fod11_0xb:['г',[['prop:cofid:FOD11:0xb']]],
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ cofid_fod19_0:['г',[['prop:cofid:FOD19:0']]],
+ 
+ 
+ 
+ cofid_fod25_0xb:['г',[['prop:cofid:FOD25:0xb']]],
+ cofid_fod10_1:['г',[['prop:cofid:FOD10:1']]],
+ 
+ 
+ 
+ cofid_fod18_1n9:['г',[['prop:cofid:FOD18:1n9']]],
+ cofid_fod18_1n7:['г',[['prop:cofid:FOD18:1n7']]],
+ 
+ cofid_fod16_2:['г',[['prop:cofid:FOD16:2']]],
+ 
+ cofid_fod16_3:['г',[['prop:cofid:FOD16:3']]],
+ cofid_fod16_4:['г',[['prop:cofid:FOD16:4']]],
+ 
+ cofid_fod16_poly:['г',[['prop:cofid:FOD16 poly']]],
+ 
+ cofid_fod18_poly:['г',[['prop:cofid:FOD18 poly']]],
+ 
+ 
+ cofid_fod20_poly:['г',[['prop:cofid:FOD20 poly']]],
+ 
+ 
+ cofid_fod22_3cn6:['г',[['prop:cofid:FOD22:3cn6']]],
+ 
+ 
+ 
+ cofid_fod22_poly:['г',[['prop:cofid:FOD22 poly']]],
+ cofid_d7aven:['мг',[['prop:cofid:D7AVEN']]]
 },ALIAS_OF={},DATASET_ALIAS_OF={};
 /* Для Foundation у цистина своя строка. Прежние карточки USDA и MEXT продолжают читать свою строку. */
 Object.keys(ALIAS).forEach(function(k){
@@ -161,7 +222,7 @@ Object.keys(ALIAS).forEach(function(k){
 });
 function aliasOf(customKey,food){return food&&DATASET_ALIAS_OF[food.catalogDataset+':'+customKey]||ALIAS_OF[customKey]||null}
 /* Те же показатели в других единицах и служебные суммы каталогов (кДж, зола, углеводы «по разности», МЕ): в журнал не выносятся, остаются в карточке продукта */
-var TECH={};["prop:ciqual:327","prop:ciqual:332","prop:ciqual:333","prop:ciqual:10000","prop:ciqual:25000","prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:usda:1002","prop:usda:2047","prop:usda:2048","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
+var TECH={};["prop:cofid:FOD12:0xb","prop:cofid:FOD13:0xb","prop:cofid:FOD14:0xb","prop:cofid:FOD15:0xb","prop:cofid:FOD16:0xb","prop:cofid:FOD17:0xb","prop:cofid:FOD18:0xb","prop:cofid:FOD20:0xb","prop:cofid:FOD22:0xb","prop:cofid:FOD24:0xb","prop:cofid:FOD12:1c","prop:cofid:FOD15:1c","prop:cofid:FOD18:4cn3","prop:cofid:FOD20:2","prop:cofid:FOD21:5cn3","prop:cofid:FOD22:2cn6","prop:cofid:FOD22:4cn6","prop:cofid:FOD24:1","prop:cofid:FOD20:5","prop:cofid:FOD22:5","prop:cofid:FOD22:6","prop:cofid:FOD10:1c","prop:cofid:FOD16:2c","prop:cofid:FOD16:4c","prop:cofid:KJ","prop:cofid:TOTNIT","prop:cofid:TRYP60","prop:cofid:Other CHOL and PHYTO","prop:ciqual:327","prop:ciqual:332","prop:ciqual:333","prop:ciqual:10000","prop:ciqual:25000","prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:usda:1002","prop:usda:2047","prop:usda:2048","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
 function technical(customKey){return !!TECH[customKey]}
 function aliasField(c,key,food){
  var a=ALIAS[key];if(!a)return null;

@@ -1117,6 +1117,13 @@ var records=[
   }
 ];
 records.forEach(function(r){r.test=new RegExp(r.match)});
+/* Справочные меры CoFID из З29 привязаны к кодам продуктов: правка названия не меняет меру. */
+var cofidPortions={
+ '14-362':'apple','13-161':'eggplant','13-164':'beet','13-496':'carrot','13-448':'carrot',
+ '14-091':'fig','13-244':'garlic','14-100':'gooseberry','14-103':'gooseberry','14-384':'grapefruit',
+ '13-273':'mango','14-378':'mango','14-365':'pear','13-489':'potato','14-375':'raspberry',
+ '14-324':'strawberry','13-519':'cherry-tomato','13-517':'tomato'
+};
 var processed=/(сок|пюре|паст[аы]|сироп|консерв|компот|варень|джем|конфит|нектар|морс|суш[её]н|сухофрукт|заморож|морожен|жарен|жаренн|обжар|туш[её]н|вар[её]н|отвар|припущ|запеч|печ[её]н|гриль|маринов|сол[её]н|квашен|чипс|фри|крахмал|салат|соус|суп|начин|йогурт|сахар|масл|мук[аи])/;
 var nutProcessed=/(паст|масло|напит|молоко|шоколад|сахар|м[её]д|глазур|смесь|мука|дробл|молот|толч|струж|крош|оболоч|горьк)/;
 function name(f){return String(f&&f.names&&f.names.ru||f&&f.n||'').toLowerCase().replace(/ё/g,'е')}
@@ -1128,7 +1135,12 @@ function rawLike(f){
  return !processed.test(n.replace(/нектарин/g,'плод').replace(/сахарная/g,'сладкая'))&&!/(порошок|грил|на пару|приготов|изюм|чернослив|кислота|лимонад|кекс|торт|пирог|крем|сливк|фарш|бульон|протерт|плантан|наси)/.test(n);
 }
 function match(f){
- if(!f||f.src==='Мои'||f.recipe||f.catalogSource&&f.catalogSource!=='MEXT'&&f.catalogSource!=='CIQUAL')return null;
+ if(!f||f.src==='Мои'||f.recipe)return null;
+ if(f.catalogSource==='COFID'){
+  var profile=cofidPortions[f.catalogCode];
+  return profile?records.find(function(r){return r.id===profile})||null:null;
+ }
+ if(f.catalogSource&&f.catalogSource!=='MEXT'&&f.catalogSource!=='CIQUAL')return null;
  var n=name(f);
  if(f.catalogSource==='CIQUAL'&&(!rawLike(f)||/цедра|сахарное яблоко|яблоко кешью|яблоко малайское/.test(n)))return null;
  if(/^мангольд/.test(n)||f.catalogSource==='MEXT'&&f.catalogCode==='07155')return null;
