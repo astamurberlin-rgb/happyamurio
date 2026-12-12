@@ -4457,6 +4457,10 @@ var MealBot=(function(){
     try{
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
+      if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
+        st=appHelp(m.text,true);
+        if(st&&S.steps) st+=MealBotSteps.again(S);
+      }
       if(st==null&&SP&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.ask&&!S.pend.length&&!S.offer&&!S.steps){
         var spoken=SP.intakeStory(m.text);
         if(spoken!==m.text)m=Object.assign({},m,{text:spoken,storyOriginal:m.text});
@@ -5171,9 +5175,35 @@ var MealBot=(function(){
   }
   function helpReply(e){ return p(esc(helpFill(e.answer)))+chips([['go:'+e.id,e.button]])+'<p class="mlHint">Это справка. В дневник ничего не записал.</p>' }
   function helpFood(t){ var u; FILLOK=false; try{ u=core(fixes(' '+t+' ')) }catch(err){ return false } return !!(u&&u.lines.some(function(l){ return l.fid||(l.alts&&l.alts.length) })) }
-  function appHelp(text){
+  /* Явный вопрос о разделе — до запуска мастера и разбора еды. Общие слова вроде
+     «дневник» сами по себе ничего не перехватывают. Ответы и переходы общие. */
+  function appTopic(topics,t){
+    return Object.keys(topics).find(function(id){ return actRx('(?:^| )(?:'+topics[id]+')').test(t) });
+  }
+  function navigation(H,t){
+    var N=H.navigation, is=function(key){return actRx(N[key]).test(t)};
+    if(is('food_or_measure')) return null;
+    if(is('menu_more')&&!actRx(H.menu.said).test(t)) return p(esc(H.menu.answer))+canMenu();
+    if(is('identity')) return p(esc(N.identity_answer))+canMenu();
+    if(is('privacy')) return p(esc(N.privacy_answer))+canBtn('account');
+    if(is('billing')) return p(esc(N.billing_answer))+canBtn('store');
+    if(is('account')) return helpReply(helpEntry('account'));
+    if(is('open_report')) return helpReply(helpEntry('report'));
+    if(is('purchase')) return helpReply(helpEntry('store'));
+    if(is('missing')) return p(esc(N.missing_answer))+canBtn('own_product');
+    if(is('limits')){
+      var A=actData().settings;
+      return p(esc(actT(N.limits_answer,{min:A.kcal_min,max:A.kcal_max})))+canBtn('goals');
+    }
+    var topic=is('explain_snack')?'snack_rule':is('where')&&!actRx(H.composition.said).test(t)&&appTopic(N.topics,t);
+    if(topic==='units') return p(esc(N.units_answer))+chips([canData().skills.find(function(x){return x.id==='measures'}).button]);
+    if(topic==='snack_rule') return p(esc(helpFill(helpEntry(topic).answer)))+canBtn('periods');
+    return topic?helpReply(helpEntry(topic)):null;
+  }
+  function appHelp(text,early){
     var H=helpData(); if(!H) return null;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/[,]/g,' ').replace(/\s+/g,' ').trim(); if(!t) return null;
+    if(early) return navigation(H,t.replace(/[?!.…:;]+/g,' ').replace(/\s+/g,' ').trim());
     if(H.menu&&new RegExp(H.menu.said).test(t)) return p(esc(H.menu.answer))+chips((H.menu.buttons||[]).map(helpEntry).filter(Boolean).map(function(e){ return ['help:'+e.id,e.title] }));
     var cm=H.composition&&t.match(new RegExp(H.composition.said));
     if(cm){ var food=(cm[1]||'').trim(), id=null;
@@ -5339,6 +5369,11 @@ var MealBot=(function(){
   function canAct(text){
     var C=canData(); if(!C) return null;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' '), m0=t.match(actRx(C.ask));
+    var words=t.replace(/[?!.,…:;]+/g,' ').replace(/\s+/g,' ').trim();
+    if(!actRx(C.concrete).test(words)&&actRx(C.ability.question).test(words)){
+      var topic=appTopic(C.ability.topics,words);
+      if(topic) return skillReply(C,C.skills.find(function(x){return x.id===topic}));
+    }
     if(!m0){
       var unavailable=unsupportedRequest(C,t);
       return unavailable?{html:unavailable}:null;
@@ -5356,9 +5391,15 @@ var MealBot=(function(){
       left=left.split(' ').filter(function(x){ return x&&x.length>1&&C.stop.indexOf(x)<0&&!C.verbs[x] }).join(' ');
       if(left&&(sk||isFood(cmd))) return {text:cmd};
     }
-    if(sk&&sk.id==='measures') QSET={kind:'unitHelp'};
-    if(sk) return {html:p(esc(specific&&specific.answer||sk.answer))+(sk.menu?canMenu():sk.button?chips([sk.button]):canBtn(sk.help))+(sk.menu?'':'<p class="mlHint">'+esc(C.hint)+'</p>')};
-    return {html:p(esc(C.unknown))+canMenu()};
+    return sk?skillReply(C,sk,specific&&specific.answer):{html:p(esc(C.unknown))+canMenu()};
+  }
+  function skillReply(C,sk,answer){
+    if(sk.id==='measures') QSET={kind:'unitHelp'};
+    var btn=sk.menu?canMenu():sk.button?chips([sk.button]):canBtn(sk.help);
+    if(sk.id==='counters') btn=chips([['st:counter:@start',window.HappyMealSpeechData.my_things.counter.new_button]]);
+    if(sk.id==='composition') btn=canBtn('catalogs');
+    if(sk.id==='food') btn=canBtn('diary');
+    return {html:p(esc(answer||sk.answer))+btn+(sk.menu?'':'<p class="mlHint">'+esc(C.hint)+'</p>')};
   }
   /* ── Meal 34 · замеры тела со слов (Астамур 24.11.2026, «Да» на план): «талия 82, грудь 100» → общие «Замеры тела»
      (документ sport/body, тот же, что экран журнала, Day и Sport). Формат читает и пишет только shared/happy-measurements.js:
