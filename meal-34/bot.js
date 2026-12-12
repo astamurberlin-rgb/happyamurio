@@ -5185,7 +5185,7 @@ var MealBot=(function(){
   function helpFill(txt){
     var R=typeof MealPeriods!=='undefined'&&MealPeriods.rules?MealPeriods.rules(DB):{kcal:150,gap:20,fast:{on:false}}, f=R.fast||{}, ck=typeof MealPeriods!=='undefined'&&MealPeriods.clock?MealPeriods.clock:function(m){ return pad2(Math.floor(m/60)%24)+':'+pad2(m%60) };
     var ver=(String(document.title||'').match(/Update\s+([\d.]+)/)||[])[1];
-    return String(txt).replace('{kcal}',R.kcal).replace('{gap}',R.gap).replace('{version}',ver?'Happy Meal '+ver:'последняя версия')
+    return String(txt).replace('{kcal}',R.kcal).replace('{gap}',R.gap).replace('{version}',ver?'Amurio Meal '+ver:'последняя версия')
       .replace('{fast}',f.on?'Сейчас включён: '+ck(f.a)+'–'+ck(f.b)+'.':'Сейчас выключен.').replace(/\s+$/,'');
   }
   function helpReply(e){ return p(esc(helpFill(e.answer)))+chips([['go:'+e.id,e.button]])+'<p class="mlHint">Это справка. В дневник ничего не записал.</p>' }

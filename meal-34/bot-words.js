@@ -166,7 +166,7 @@ window.MealBotWords=(function(){
     var i=n%100>=11&&n%100<=14?2:n%10===1?0:n%10>=2&&n%10<=4?1:2;
     var buttons=[[base+'yes',C.yes],[base+'no',C.no]];
     if(rx(D.manage_all).test(t)) buttons.push(['go:settings',D.manage_button]);
-    return p(esc(T(C.ask,{n:n,noun:C.forms[i]})))+chips(buttons);
+    return p(esc(n===1&&C.ask_one?T(C.ask_one,{w:list[0].e.w}):T(C.ask,{n:n,noun:C.forms[i]})))+chips(buttons);
   }
   function confirmClear(S,D,yes){
     var pending=S.clearWords; delete S.clearWords;
@@ -174,7 +174,7 @@ window.MealBotWords=(function(){
     if(guard()) return p(esc(D.sign_in));
     if(JSON.stringify(store())!==pending.list) return p(esc(D.clear.changed));
     var list=entries(), back=list.map(function(x){return MealBotWords.forget(x.e.w)});
-    return p(esc(T(D.forgot_all,{n:list.length})))+undo(function(){
+    return p(esc(list.length===1&&D.forgot_one?T(D.forgot_one,{w:list[0].e.w}):T(D.forgot_all,{n:list.length})))+undo(function(){
       if(guard()||entries().length) return false;
       return back.every(function(restore){return restore&&restore()});
     });
