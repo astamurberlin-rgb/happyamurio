@@ -5,6 +5,7 @@
  * «Календарь ›» пока ведёт в Журнал · Расписание:
  * сам календарь — отдельная работа. Хранение прежнее: серия в state.schedules, день — в state.occurrences. */
 let swFocus=null;          // занятие, из которого открыта страница (главная, Журнал)
+let swKeep=null;
 const swOpen=new Set();    // страницы, где расписание раскрыто (до перезагрузки)
 function swSchedule(id){return typeof templateSchedule==='function'?templateSchedule(id):null;}
 function swWeekday(day){return new Date(day+'T12:00:00Z').getUTCDay();}
@@ -28,15 +29,17 @@ function swWidget(t){
  const form=`<form id="schedule-form" class="sw-form" data-id="${esc(id)}" ${s?`data-schedule-id="${esc(s.id)}"`:''}>${scheduleFields(s)}<button type="submit" class="button primary schedule-save">Сохранить</button></form>`;
  const nextBlock=next?`<div class="sw-next"><small>${esc(next.status==='cancelled'?'Отменена':focus===next?'Выбранное занятие':skipped?swCap(ruDateText(skipped.date))+' отменена · ближайшая':next.start.slice(0,10)!==next.date?'Перенесена с '+ruDateText(next.date):'Ближайшая')}</small><b>${esc(swWhen(next))}</b></div><div class="sw-actions"><span class="button sw-move">Перенести${swOverlayInput('datetime-local',next.id,next.start.slice(0,16),'move')}</span>${next.status==='cancelled'?`<button type="button" class="button" data-action="sw-restore" data-id="${esc(next.id)}">Вернуть</button>`:`<button type="button" class="button" data-action="sw-cancel" data-id="${esc(next.id)}">Отменить</button>`}</div>`:'';
  // 12.12 (Астамур): расписание есть — раздел сначала свёрнут в строку «Пн · Ср · Пт, 18:00 · ближайшая …», нажал — раскрылся.
- const open=!s||swOpen.has(id)||!!focus;
+ // 12.12 (Астамур, комментарий в лаборатории): со страницы тренировки раздел всегда сначала свёрнут в узкий виджет, и без расписания тоже.
+ const open=swOpen.has(id)||!!focus;
  const when=s?(s.mode==='weekly'?s.days.slice().sort((a,b)=>(a||7)-(b||7)).map(d=>scheduleWeekdays.find(x=>x[0]===d)?.[1]).join(' · '):swCap(ruDateText(s.startDate)))+', '+s.time:'';
  // 12.12 (Астамур): вариант «узкий виджет» — расписание есть: под плеером узкая плашка «Пн · Ср · Пт, 18:00 · ближайшая …»,
  // нажал — раскрываются настройки; в раскрытом виде заголовок «Расписание ⌄» сворачивает обратно.
+ if(!s&&!open)return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание</b><small>Не запланировано</small></span>${icon('caret-right')}</button></section>`;
  if(s&&!open){
   const sub=next?(next.status==='cancelled'?'Отменена: ':'Ближайшая: ')+ruDateText(next.start.slice(0,10))+', '+next.start.slice(11,16):'';
   return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>${esc(when)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${icon('caret-right')}</button></section>`;
  }
- const title=s?`<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`:`<span class="sw-title">${icon('calendar-blank')}Расписание</span>`;
+ const title=`<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;
  return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}<button type="button" class="sw-link" data-action="schedule-journal">Календарь${icon('caret-right')}</button></div>${nextBlock+form}</section>`;
 }
 function swMount(){
@@ -54,9 +57,10 @@ nextPlanCard=function(){return '';};
 {const a=renderSection;renderSection=function(id){return swInsert(a(id),id);};}
 // «Добавить в расписание» отовсюду (список на главной, «Изменить всю серию», редактор) — страница тренировки с виджетом.
 openScheduleSheet=function(id){
- const t=templates().find(x=>x.id===id);if(!t)return;closeSheet();swFocus=null;
+ const t=templates().find(x=>x.id===id);if(!t)return;closeSheet();swFocus=null;swKeep=id;
  const type=baseTemplates.some(b=>b.id===id)?'section':'template';
  if(activePanel()?.type!==type||activePanel()?.id!==id){if(view!=='diary'&&!activePanel())goto('diary');openPanel({type,id});}
+ else{swKeep=null;swOpen.add(id);render();}
 };
 function swSave(){persist();render();}
 function swWrite(prior,next){
@@ -110,5 +114,13 @@ document.addEventListener('click',e=>{
  const b=e.target.closest?.('[data-action="sw-restore"]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
  const o=resolveOccurrence(b.dataset.id);if(!o)return;storeOccurrence(o,{status:'planned'});swSave();
 },true);
-// «Сохранить» в раскрытом виджете — после сохранения он снова узкий.
-document.addEventListener('submit',e=>{const f=e.target;if(f?.id==='schedule-form'&&f.closest('.sw'))swOpen.delete(f.dataset.id);},true);
+// «Сохранить» в раскрытом виджете — после удачного сохранения он снова узкий (при ошибке в форме остаётся раскрытым).
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('.sw .schedule-save');if(!b)return;const id=b.closest('form')?.dataset.id,was=JSON.stringify(swSchedule(id)||null);
+ setTimeout(()=>{if(JSON.stringify(swSchedule(id)||null)!==was){swOpen.delete(id);render();}},0);
+},true);
+// Вход на страницу тренировки (главная, «Мои тренировки») — виджет узкий; «Добавить в расписание» открывает его сразу раскрытым.
+{const before=openPanel;openPanel=function(panel){
+ if(panel&&(panel.type==='template'||panel.type==='section')){if(swKeep===panel.id)swOpen.add(panel.id);else{swOpen.delete(panel.id);if(swFocus?.templateId===panel.id)swFocus=null;}}
+ swKeep=null;before(panel);
+};}
