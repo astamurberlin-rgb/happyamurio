@@ -46,6 +46,10 @@ for(const c of data.cases){
  if(x.id&&ex?.id!==x.id&&action.exerciseId!==x.id)problems.push(`упражнение ${ex?.id||action.exerciseId||'—'}, ждали ${x.id}`);
  if(x.count!=null&&done.length!==x.count)problems.push(`подходов ${done.length}, ждали ${x.count}`);
  if(x.last){const tail=done.slice(-x.last.length);x.last.forEach((want,i)=>{const have=tail[i]||{};for(const [k,v] of Object.entries(want)){const h=k==='type'?(have.type||'main'):have[k];if(h!==v)problems.push(`подход ${i+1}: ${k}=${h}, ждали ${v}`);}});}
+ for(const o of x.also||[]){const d=(state.active?.exercises.find(e=>e.id===o.id)?.sets||[]).filter(s=>s.done),tail=d.slice(-(o.last||[]).length);
+  if(!d.length)problems.push(`нет подходов ${o.id}`);
+  (o.last||[]).forEach((want,i)=>{for(const [k,v] of Object.entries(want))if((tail[i]||{})[k]!==v)problems.push(`${o.id}, подход ${i+1}: ${k}=${(tail[i]||{})[k]}, ждали ${v}`);});
+ }
  if(x.ask&&!(action.ask?.field===x.ask||action.pending?.field===x.ask||(x.ask==='exercise'&&action.kind==='ask')))problems.push(`вопрос ${action.ask?.field||action.pending?.field||'—'}, ждали ${x.ask}`);
  if(x.buttons&&JSON.stringify(action.ask?.buttons||[])!==JSON.stringify(x.buttons))problems.push(`кнопки ${JSON.stringify(action.ask?.buttons||[])}, ждали ${JSON.stringify(x.buttons)}`);
  if(x.reply&&state.reply!==x.reply)problems.push(`ответ «${state.reply}», ждали «${x.reply}»`);
@@ -56,7 +60,7 @@ for(const c of data.cases){
  if(x.weightShown&&!action.weightFromPast)problems.push('прошлый вес не подставлен');
  if(x.category&&got!==x.category)problems.push(`итог «${got}», ждали «${x.category}»`);
  const cat=problems.length?'ошибка':got;tally[cat]++;
- const wrote=action.kind==='record'?(bot.confirmLine(action,base,done.slice(-action.sets.length))+(action.ask?' + «'+action.ask.question+'»':'')):action.kind==='edit'||action.kind==='copy'||action.kind==='remove'||action.kind==='undo'||action.kind==='nextWeight'?`${action.kind}; сейчас: ${done.map(fmtSet).join(', ')||'нет подходов'}`:(action.reply||action.question||action.kind);
+ const wrote=action.kind==='record'?((action.next?bot.confirmLine(action,base)+'; ':'')+bot.confirmLine(action.next||action,base,done.slice(-(action.next||action).sets.length))+(action.ask?' + «'+action.ask.question+'»':'')):action.kind==='edit'||action.kind==='copy'||action.kind==='remove'||action.kind==='undo'||action.kind==='nextWeight'?`${action.kind}; сейчас: ${done.map(fmtSet).join(', ')||'нет подходов'}`:(action.reply||action.question||action.kind);
  rows.push({n:c.n,phrase:c.phrase,before:c.before,cat,wrote,problems});
 }
 if(table)for(const r of rows)console.log(`${r.n}\t${r.cat}\t${r.before?'('+r.before.join(' → ')+') → ':''}${r.phrase}\t→ ${r.wrote}${r.problems.length?'\t✗ '+r.problems.join('; '):''}`);
