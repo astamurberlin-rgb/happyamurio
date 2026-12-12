@@ -4179,7 +4179,7 @@
  {
   "code": "F000098",
   "en": "Apple, green skin, unpeeled, raw",
-  "ru": "Яблоко, с зелёной кожурой, с кожурой, свежее",
+  "ru": "Яблоко, зелёное, с кожурой, свежее",
   "aliases": [
    "Apple, green skin, unpeeled, raw",
    "свежий"
@@ -4233,7 +4233,7 @@
  {
   "code": "F000108",
   "en": "Apple, red skin, peeled, raw",
-  "ru": "Яблоко, краснокожий сорт, очищенный, свежее",
+  "ru": "Яблоко, красное, без кожуры, свежее",
   "aliases": [
    "Apple, red skin, peeled, raw",
    "свежий"
@@ -4242,7 +4242,7 @@
  {
   "code": "F000110",
   "en": "Apple, red skin, unpeeled, raw",
-  "ru": "Яблоко, с красной кожурой, с кожурой, свежее",
+  "ru": "Яблоко, красное, с кожурой, свежее",
   "aliases": [
    "Apple, red skin, unpeeled, raw",
    "свежий"
@@ -4867,7 +4867,7 @@
  {
   "code": "F006601",
   "en": "Pear, green skin, unpeeled, raw",
-  "ru": "Груша, с зелёной кожурой, с кожурой, свежая",
+  "ru": "Груша, зелёная, с кожурой, свежая",
   "aliases": [
    "Pear, green skin, unpeeled, raw",
    "свежий"
@@ -4876,7 +4876,7 @@
  {
   "code": "F006585",
   "en": "Pear, brown skin, unpeeled, raw",
-  "ru": "Груша, с коричневой кожурой, с кожурой, свежая",
+  "ru": "Груша, коричневая, с кожурой, свежая",
   "aliases": [
    "Pear, brown skin, unpeeled, raw",
    "свежий"
@@ -8154,7 +8154,7 @@
  {
   "code": "F004787",
   "en": "Kangaroo, loin fillet, raw",
-  "ru": "Кенгуру, филе поясничной части, сырое",
+  "ru": "Кенгурятина, филе поясничной части, сырое",
   "aliases": [
    "Kangaroo, loin fillet, raw",
    "кенгурятина",
@@ -8174,8 +8174,6 @@
   "ru": "Кенгуру, филе поясничной части, на гриле, без добавления жира",
   "aliases": [
    "Kangaroo, loin fillet, grilled, no added fat",
-   "кенгурятина",
-   "кенгурятины",
    "кенгуру",
    "мясо кенгуру",
    "kangaroo",
@@ -8188,8 +8186,6 @@
   "ru": "Кенгуру, кострец, сырой",
   "aliases": [
    "Kangaroo, rump, raw",
-   "кенгурятина",
-   "кенгурятины",
    "кенгуру",
    "мясо кенгуру",
    "kangaroo",
@@ -8202,8 +8198,6 @@
   "ru": "Кенгуру, кострец, запечённый, без добавления жира",
   "aliases": [
    "Kangaroo, rump, baked, no added fat",
-   "кенгурятина",
-   "кенгурятины",
    "кенгуру",
    "мясо кенгуру",
    "kangaroo",
@@ -8216,8 +8210,6 @@
   "ru": "Кенгуру, стейк, как в продаже, сырой",
   "aliases": [
    "Kangaroo, steak, as purchased, raw",
-   "кенгурятина",
-   "кенгурятины",
    "кенгуру",
    "мясо кенгуру",
    "kangaroo",
@@ -8230,8 +8222,6 @@
   "ru": "Кенгуру, стейк, как в продаже, жареный, без добавления жира",
   "aliases": [
    "Kangaroo, steak, as purchased, fried, no added fat",
-   "кенгурятина",
-   "кенгурятины",
    "кенгуру",
    "мясо кенгуру",
    "kangaroo",
@@ -8241,28 +8231,28 @@
  {
   "code": "F004793",
   "en": "Kangaroo, tail, raw",
-  "ru": "Кенгуру, хвост, сырой",
+  "ru": "Кенгуру, мясо хвостовой части, сырое",
   "aliases": [
    "Kangaroo, tail, raw",
-   "кенгурятина",
-   "кенгурятины",
    "кенгуру",
    "мясо кенгуру",
    "kangaroo",
-   "сырой"
+   "сырой",
+   "хвост кенгуру",
+   "хвостовой"
   ]
  },
  {
   "code": "F004792",
   "en": "Kangaroo, tail, cooked, no added fat",
-  "ru": "Кенгуру, хвост, после тепловой обработки, без добавления жира",
+  "ru": "Кенгуру, мясо хвостовой части, после тепловой обработки, без добавления жира",
   "aliases": [
    "Kangaroo, tail, cooked, no added fat",
-   "кенгурятина",
-   "кенгурятины",
    "кенгуру",
    "мясо кенгуру",
-   "kangaroo"
+   "kangaroo",
+   "хвост кенгуру",
+   "хвостовой"
   ]
  },
  {
@@ -12078,7 +12068,7 @@
  {
   "code": "F007606",
   "en": "Radish, red skinned, unpeeled, raw",
-  "ru": "Редис, с красной шелухой, с кожурой, свежий",
+  "ru": "Редис, красный, с кожурой, свежий",
   "aliases": [
    "Radish, red skinned, unpeeled, raw",
    "свежий"
@@ -12087,7 +12077,7 @@
  {
   "code": "F007608",
   "en": "Radish, white skinned, peeled, raw",
-  "ru": "Редис, с белой шелухой, без кожуры, свежий",
+  "ru": "Редис, белый, без кожуры, свежий",
   "aliases": [
    "Radish, white skinned, peeled, raw",
    "свежий"
@@ -12461,7 +12451,7 @@
  {
   "code": "F009775",
   "en": "Zucchini, green skin, fresh, unpeeled, raw",
-  "ru": "Цукини, с зелёной кожурой, свежий, с кожурой",
+  "ru": "Цукини, зелёный, с кожурой, свежий",
   "aliases": [
    "Zucchini, green skin, fresh, unpeeled, raw",
    "свежий"
@@ -12470,7 +12460,7 @@
  {
   "code": "F009774",
   "en": "Zucchini, green skin, fresh, unpeeled, fried, no added fat",
-  "ru": "Цукини, с зелёной кожурой, свежий, с кожурой, жареный, без добавления жира",
+  "ru": "Цукини, зелёный, с кожурой, жареный, без добавления жира",
   "aliases": [
    "Zucchini, green skin, fresh, unpeeled, fried, no added fat",
    "жареный",
@@ -12480,7 +12470,7 @@
  {
   "code": "F009773",
   "en": "Zucchini, green skin, fresh, unpeeled, boiled, drained",
-  "ru": "Цукини, с зелёной кожурой, свежий, с кожурой, варёный, без жидкости",
+  "ru": "Цукини, зелёный, с кожурой, варёный, без жидкости",
   "aliases": [
    "Zucchini, green skin, fresh, unpeeled, boiled, drained",
    "варёный",
