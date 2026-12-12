@@ -35,7 +35,8 @@ const catalogs=[
  {id:'USDA',name:'USDA · США',image:'meal-img/cover-sn-1.jpg',tag:'Основной каталог',description:'Пищевой состав продуктов FoodData Central · SR Legacy.',base:true},
  {id:'MEXT',name:'MEXT · Япония',image:'meal-img/cover-dn-1.jpg',tag:'Основной каталог',description:'Японские таблицы пищевого состава. Названия на трёх языках.',base:true},
  {id:'KFCT',name:'KFCT · Южная Корея',image:'images/kfct.jpg',tag:'Основной каталог',description:'Корейская таблица состава: кимчи, пулькоги, рис и азиатская груша. Названия на трёх языках.',base:true},
- {id:'CIQUAL',name:'Ciqual · Франция',image:'meal-img/cover-dn-1.jpg',tag:'Основной каталог',description:'Французская таблица состава продуктов Anses.',base:true}
+ {id:'CIQUAL',name:'Ciqual · Франция',image:'meal-img/cover-dn-1.jpg',tag:'Основной каталог',description:'Французская таблица состава продуктов Anses.',base:true},
+ {id:'COFID',name:'CoFID · Великобритания',image:'meal-img/r7.jpg',tag:'Основной каталог',description:'Британская таблица состава продуктов и блюд.',base:true}
 ];
 /* Meal 32: отметки «Куплено» — в дневнике аккаунта (DB.purchases, документ setup общего модуля), а не в памяти браузера */
 function purchases(){const x=root.DB&&root.DB.purchases;return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}

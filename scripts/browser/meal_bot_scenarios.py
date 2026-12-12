@@ -5734,3 +5734,25 @@ S += [
     dict(id="Шу12", clock=SH, mode="rec", msgs=["суп харчо"], want=[("харчо", 503)]),
     dict(id="Шу13", clock=SH, mode="rec", msgs=["Тарелка", "Суп шурпа", T("Шурпа с бараниной")], want=[("шурпа", 300)]),
 ]
+
+# --- Codex: CoFID ---
+S += [
+    dict(id="Кф-01", clock=D, mode="rec", msgs=["хаггис отварной 100 г"], want=[("хаггис", 100, {"fid":"cofid:19-132"})], fresh_catalog=True),
+    dict(id="Кф-02", clock=D, mode="rec", msgs=["100 g haggis boiled"], want=[("haggis", 100, {"fid":"cofid:19-132"})], catalog_lang="en", fresh_catalog=True),
+    dict(id="Кф-03", clock=D, mode="rec", msgs=["йоркширский пудинг на цельном молоке 100 г"], want=[("йоркширский пудинг", 100, {"fid":"cofid:11-1146"})], fresh_catalog=True),
+    dict(id="Кф-04", clock=D, mode="rec", msgs=["граус шотландская куропатка запечённое мясо 100 г"], want=[("граус", 100, {"fid":"cofid:18-377"})], fresh_catalog=True),
+    dict(id="Кф-05", clock=D, mode="none", msgs=["сколько белка в 100 г отварного хаггиса"], want=[], reply="10,7", read_only=True, fresh_catalog=True),
+    dict(id="Кф-06", clock=D, mode="rec", msgs=["банан 100 г"], want=[("банан", 100, {"fid":"ban"})], fresh_catalog=True),
+    dict(id="Кф-07", clock=D, mode="rec", msgs=["яйцо куриное 100 г"], want=[("яйцо", 100, {"fid":"egg"})], fresh_catalog=True),
+    dict(id="Кф-08", clock=D, mode="rec", msgs=["молоко 3,5% 100 г"], want=[("молоко", 100, {"fid":"mil"})], fresh_catalog=True),
+    dict(id="Кф-09", clock=D, mode="rec", msgs=["ржаной хлеб 100 г"], want=[("хлеб", 100, {"fid":"brd"})], fresh_catalog=True),
+    dict(id="Кф-10", clock=D, mode="rec", msgs=["куриная грудка 100 г"], want=[("курин", 100, {"fid":"chk"})], fresh_catalog=True),
+    dict(id="Кф-11", clock=D, mode="rec", msgs=["баклажан свежий"], want=[("баклажан", 350)], fresh_catalog=True),
+    dict(id="Кф-12", clock=D, mode="rec", msgs=["лимонный курд 30 г"], want=[("лимонный курд", 30, {"fid":"cofid:17-762"})], fresh_catalog=True),
+    dict(id="Кф-13", clock=D, mode="rec", msgs=["пирог с дичью 150 г"], want=[("пирог дич", 150, {"fid":"cofid:19-058"})], fresh_catalog=True),
+    dict(id="Кф-14", clock=D, mode="rec", msgs=["йоркширский пудинг", "100 г"], want=[("йоркширский пудинг", 100, {"fid":"cofid:11-1146"})], fresh_catalog=True),
+    dict(id="Кф-15", clock=D, mode="rec", msgs=["никербокер-глори 100 г"], want=[("никербокер-глори", 100, {"fid":"cofid:12-605"})], fresh_catalog=True),
+    dict(id="Кф-16", clock=D, mode="rec", msgs=["фэгготы в подливе 100 г"], want=[("фэгготы подлив", 100, {"fid":"cofid:19-131"})], fresh_catalog=True),
+    dict(id="Кф-17", clock=D, mode="rec", msgs=["шоколадная паста 20 г"], want=[("шоколадно-ореховая паста", 20, {"fid":"bls:S141000"})], fresh_catalog=True),
+    dict(id="Кф-18", clock=D, mode="rec", msgs=["руккола 30 г"], want=[("руккола", 30, {"fid":"bls:G130100"})], fresh_catalog=True),
+]
