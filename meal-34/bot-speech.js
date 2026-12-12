@@ -40,7 +40,7 @@ var MealSpeech=(function(){
     /* мера по кухне: у японского продукта (база MEXT) — японская порция, у корейского (KFCT) — корейская; такие правила идут первыми */
     FM=(D.food_measures||[]).map(function(r){ return {re:new RegExp(r.match),unit:r.unit,g:r.g,src:r.src?new RegExp(r.src):null} })
       .sort(function(a,b){ return (b.src?1:0)-(a.src?1:0) });
-    COMP=(D.composite_dishes||[]).map(function(c){ return {said:c.said,dish:new RegExp(c.dish_in_base),parts:c.parts,offer:c.mode==='offer',name:c.name_ru||''} });
+    COMP=(D.composite_dishes||[]).map(function(c){ return {said:c.said,dish:new RegExp(c.dish_in_base),parts:c.parts,offer:c.mode==='offer',share:!!c.share,name:c.name_ru||''} });
     UM=(D.usual_measures||[]).map(function(r){ return {re:new RegExp(r.match),unit:r.unit} });
     var N=D.numbers||{};
     Object.keys(N.cardinals||{}).forEach(function(k){ CARD[nz(k)]=N.cardinals[k] });
@@ -79,7 +79,8 @@ var MealSpeech=(function(){
       /* названный вес всего блюда («творог с изюмом 300 г»): добавка — своими граммами, основа — остаток (решение Астамура 22.11.2026);
          добавка больше четверти названного («гречка с грибами, всего 200 г») — в той же пропорции, как раньше */
       var add=c.parts.slice(1).reduce(function(t,x){ return t+x.g },0), W=m[2]?num(m[2]):0;
-      if(W&&add<=W/4){ res={name:c.name,parts:c.parts.map(function(x,i){ return {w:x.search,g:i?x.g:Math.round(W-add)} })}; return }
+      if(W&&add<=W/4&&!c.share){   /* share: части — доли одного блюда (салат), а не основа с добавкой: делятся в той же пропорции (диктовка 153) */
+        res={name:c.name,parts:c.parts.map(function(x,i){ return {w:x.search,g:i?x.g:Math.round(W-add)} })}; return }
       res={name:c.name,parts:c.parts.map(function(x){ return {w:x.search,g:Math.round(x.g*k)} })};
     });
     return res;
