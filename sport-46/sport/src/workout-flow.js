@@ -7,6 +7,18 @@
  *    «Начать тренировку» последней и выше (56, исключение по слову Астамура), под ней мелкое розовое «Удалить тренировку».
  * 5. «Настроить» в тренировке: у каждого подхода круг ✓, как в самой тренировке; нажал — подход отмечен.
  * 6. Итог тренировки: «Удалить» — мелкая розовая надпись вместо большой красной кнопки (стиль в workout-flow.css). */
+/* Повторный тап по ⋯ закрывает его меню (Астамур 12.12.2026). Общий «тап мимо меню» (exercise-context.js) убирал меню
+ * раньше обработчика ⋯, и тот открывал его снова. Стоит в начале файла, чтобы сработать до обработчиков ⋯ ниже. */
+const WF_DOTS_BTN='[data-action="wf-ex-menu"],[data-action="wf-plan-menu"]';
+let wfDotsWasOpen=false;
+document.addEventListener('pointerdown',ev=>{wfDotsWasOpen=!!(ev.target.closest?.(WF_DOTS_BTN)&&document.querySelector('.wf-ex-menu:not(.wf-bar-menu)'));},true);
+window.addEventListener('click',ev=>{
+ if(!wfDotsWasOpen||!ev.target.closest?.(WF_DOTS_BTN))return;wfDotsWasOpen=false;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ document.querySelectorAll('.wf-ex-menu:not(.wf-bar-menu)').forEach(m=>m.remove());
+ document.querySelectorAll('[aria-expanded="true"]').forEach(b=>{if(b.matches(WF_DOTS_BTN))b.setAttribute('aria-expanded','false');});
+},true);
+
 
 /* 1. Порядок значений */
 const WORKOUT_FLOW_ORDER=['weight','reps','distance','seconds']; // время — справа, перед кружком (Астамур 28.11.2026)
@@ -172,7 +184,8 @@ function workoutFlowNoteTitle(text){const line=String(text||'').trim().split('\n
    else row.outerHTML=`<div class="exercise-note-row wf-note-row"><button type="button" class="wf-note-show" data-action="wf-note-edit" data-ei="${ei}" aria-label="Заметка: ${esc(text)}"><span class="wf-note-label">Заметка</span><span class="wf-note-title">${esc(workoutFlowNoteTitle(text))}</span></button>${pin?pin.outerHTML:''}</div>`;}
   return root.innerHTML;
  };}
-function workoutFlowCloseMenu(){const m=document.querySelector('.wf-ex-menu');if(!m)return false;m.remove();document.querySelectorAll('[data-action="wf-ex-menu"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+function workoutFlowCloseMenu(){const m=document.querySelector('.wf-ex-menu:not(.wf-bar-menu)');   // меню виджета закрывает свой обработчик (слой 32): иначе повторный тап по ⋯ открывал его снова
+if(!m)return false;m.remove();document.querySelectorAll('[data-action="wf-ex-menu"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
 function workoutFlowNoteSheet(ei){
  const e=state.active?.exercises[ei];if(!e)return;const has=!!String(e.notes||'').trim();
  openSheet('Заметка',`<form id="wf-note-form" data-ei="${ei}"><p class="wf-note-for">${esc(e.name)}</p><textarea class="wf-note-input" name="note" rows="5" maxlength="4000" placeholder="Что запомнить: техника, ощущения, вес на следующий раз" aria-label="Заметка: ${esc(e.name)}">${esc(e.notes||'')}</textarea><button class="button primary wf-note-save" type="submit">Сохранить</button>${has?`<button type="button" class="wf-delete" data-action="wf-note-delete" data-ei="${ei}">Удалить заметку</button>`:''}</form>`);
