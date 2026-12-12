@@ -1131,7 +1131,7 @@ function rawLike(f){
  var n=name(f);
  // Source preparation takes precedence over name prefixes (лимонная кислота, мангольд, кексы).
  if(f&&f.b&&!/^[FGK][A-Z0-9]*100$/.test(f.b))return false;
- if(f&&(f.catalogSource==='MEXT'||f.catalogSource==='CIQUAL')&&!/(^|[ ,])(сыр(ой|ая|ое|ые)|свеж)/.test(n))return false;
+ if(f&&(f.catalogSource==='MEXT'||f.catalogSource==='CIQUAL'||f.catalogSource==='AFCD')&&!/(^|[ ,])(сыр(ой|ая|ое|ые)|свеж)/.test(n))return false;
  return !processed.test(n.replace(/нектарин/g,'плод').replace(/сахарная/g,'сладкая'))&&!/(порошок|грил|на пару|приготов|изюм|чернослив|кислота|лимонад|кекс|торт|пирог|крем|сливк|фарш|бульон|протерт|плантан|наси)/.test(n);
 }
 function match(f){
@@ -1140,9 +1140,10 @@ function match(f){
   var profile=cofidPortions[f.catalogCode];
   return profile?records.find(function(r){return r.id===profile})||null:null;
  }
- if(f.catalogSource&&f.catalogSource!=='MEXT'&&f.catalogSource!=='CIQUAL')return null;
+ if(f.catalogSource&&f.catalogSource!=='MEXT'&&f.catalogSource!=='CIQUAL'&&f.catalogSource!=='AFCD')return null;
  var n=name(f);
- if(f.catalogSource==='CIQUAL'&&(!rawLike(f)||/цедра|сахарное яблоко|яблоко кешью|яблоко малайское/.test(n)))return null;
+ if(f.catalogSource==='AFCD'&&(!/\braw\b/i.test(f.names.en)||/\b(frozen|juice|dried|canned|pickled|powder|cooked|boiled|grilled|fried|blanched|baby|scallopini|squash|new potato)\b/i.test(f.names.en)))return null;
+ if((f.catalogSource==='CIQUAL'||f.catalogSource==='AFCD')&&(!rawLike(f)||/цедра|сахарное яблоко|яблоко кешью|яблоко малайское/.test(n)))return null;
  if(/^мангольд/.test(n)||f.catalogSource==='MEXT'&&f.catalogCode==='07155')return null;
  // Meal 33.1: сама ботва или кожица («Морковная ботва», «Морковь, корень, кожица» в полной MEXT) — не целый плод: мер штуки нет
  if(/(^|[\s,])(ботва|кожица|кожура)([\s,]|$)/.test(n))return null;

@@ -8,6 +8,7 @@ var catalog=[
   {id:'KFCT',name:'KFCT · Южная Корея'},   // Meal 33.4: 3 366 корейских продуктов; включён у всех (Астамур 17.11.2026). off:true — выключен, пока не включили
   {id:'CIQUAL',name:'Ciqual · Франция'},
   {id:'COFID',name:'CoFID · Великобритания'},
+  {id:'AFCD',name:'AFCD · Австралия'},
   {id:'HM',name:'Happy Meal · рецепты'},
   {id:'DESSERT',name:'Десерты · коллекция'},
   {id:'PRESERVE',name:'Сладкие заготовки'},   // Meal 33.3: варенья, джемы, компоты, фрукты в сиропе, цукаты
@@ -37,6 +38,7 @@ function sourceOf(f){
   if(f.catalogSource==='MEXT'||String(f.id).indexOf('mext:')===0)return 'MEXT';
   if(f.catalogSource==='CIQUAL'||String(f.id).startsWith('ciqual:'))return 'CIQUAL';
   if(f.catalogSource==='COFID'||String(f.id).indexOf('cofid:')===0)return 'COFID';
+  if(f.catalogSource==='AFCD'||String(f.id).indexOf('afcd:')===0)return 'AFCD';
   if(f.catalogSource==='KFCT'||String(f.id).indexOf('kfct:')===0)return 'KFCT';   // Meal 33.4
   if(f.catalogSource==='HM-JP'||f.kav||/^Z/.test(f.b||'')||/^bls:Z/.test(f.id||''))return 'HM';
   if(f.catalogSource==='USDA'||f.src==='USDA')return 'USDA';
@@ -68,7 +70,7 @@ function compare(a,b,q){
  var sa=score(a),sb=score(b);
  if(partial(a)&&!partial(b)&&sb>=2)sa=Math.min(sa,sb-1e-6);else if(partial(b)&&!partial(a)&&sa>=2)sb=Math.min(sb,sa-1e-6);
  var match=sb-sa;if(match)return match;
- var order={OWN:-1,BLS:0,USDA:1,MEXT:2,KFCT:2,CIQUAL:2,COFID:2,HM:3,DESSERT:3,PRESERVE:3,GAME:3};return (order[sourceOf(a)]??4)-(order[sourceOf(b)]??4);
+ var order={OWN:-1,BLS:0,USDA:1,MEXT:2,KFCT:2,CIQUAL:2,COFID:2,AFCD:2,HM:3,DESSERT:3,PRESERVE:3,GAME:3};return (order[sourceOf(a)]??4)-(order[sourceOf(b)]??4);
 }
 function preferFoundation(sorted){
  if(!root.MealUSDA)return sorted;
