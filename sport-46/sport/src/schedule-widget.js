@@ -42,7 +42,7 @@ function swWidget(t){
   return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание тренировки</b><small>${esc(sub)}</small></span>${icon('caret-right')}</button></section>`;
  }
  const title=`<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;
- return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}<button type="button" class="sw-link" data-action="schedule-journal">Календарь${icon('caret-right')}</button></div>${nextBlock+form}</section>`;
+ return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}<button type="button" class="sw-link" data-action="schedule-journal">Календарь${icon('caret-right')}</button></div>${form+nextBlock}</section>`;
 }
 function swMount(){
  const form=document.querySelector('.sw #schedule-form');if(!form||form.dataset.swMounted)return;form.dataset.swMounted='1';
