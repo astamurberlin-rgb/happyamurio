@@ -5756,3 +5756,20 @@ S += [
     dict(id="Кф-17", clock=D, mode="rec", msgs=["шоколадная паста 20 г"], want=[("шоколадно-ореховая паста", 20, {"fid":"bls:S141000"})], fresh_catalog=True),
     dict(id="Кф-18", clock=D, mode="rec", msgs=["руккола 30 г"], want=[("руккола", 30, {"fid":"bls:G130100"})], fresh_catalog=True),
 ]
+
+# --- Михалыч: AFCD ---
+S += [
+    dict(id="Ав-01", clock=D, mode="rec", msgs=["кенгурятина 200 г"], want=[("кенгурятин", 200, {"fid":"afcd:F004787"})], fresh_catalog=True),
+    # У AFCD нет массы куска. Вес здесь вводит человек после уточнения, он не переносится в справочник.
+    dict(id="Ав-02", clock=D, mode="rec", msgs=["кусок кенгурятины", "120 г"], want=[("кенгурятин", 120, {"fid":"afcd:F004787"})], fresh_units=True, fresh_catalog=True),
+    dict(id="Ав-03", clock=D, mode="rec", msgs=["баррамунди 150 г"], want=[("баррамунди", 150, {"fid":"afcd:F000386"})], fresh_catalog=True),
+    dict(id="Ав-04", clock=D, mode="rec", msgs=["quandong 40"], want=[("quandong", 40, {"fid":"afcd:F007571"})], catalog_lang="en", fresh_catalog=True),
+    dict(id="Ав-05", clock=D, mode="none", msgs=["сколько белка в кенгуру"], want=[], reply="20,3", read_only=True, fresh_catalog=True),
+    dict(id="Ав-06", clock=D, mode="rec", msgs=["говядина 150 г"], want=[("говядин", 150, {"fid":"bls:U201000"})], fresh_catalog=True),
+    dict(id="Ав-07", clock=D, mode="rec", msgs=["яблоко 100 г"], want=[("яблок", 100, {"fid":"app"})], fresh_catalog=True),
+    dict(id="Ав-08", clock=D, mode="rec", msgs=["молоко 3,5% 100 г"], want=[("молоко", 100, {"fid":"mil"})], fresh_catalog=True),
+    dict(id="Ав-09", clock=D, mode="rec", msgs=["рыба 180 г", "треска"], want=[("треска", 180, {"fid":"bls:T204100"})], fresh_catalog=True),
+    dict(id="Ав-10", clock=D, mode="rec", msgs=["эму 100 г", T("Эму, филе «веер», сырой")], want=[("эму", 100, {"fid":"usda:174476"})], fresh_catalog=True),
+    dict(id="Ав-11", clock=D, mode="rec", msgs=["яблоко бонза"], want=[("яблоко бонза", 182, {"fid":"afcd:F000086"})], fresh_units=True, fresh_catalog=True),
+    dict(id="Ав-12", clock=D, mode="rec", msgs=["эму филе веер сырое 100 г"], want=[("эму", 100, {"fid":"usda:174476"})], fresh_catalog=True),
+]
