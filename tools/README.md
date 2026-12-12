@@ -24,3 +24,5 @@ HAPPY_REPO=/путь/к/happyamurio HAPPY_OUT=out python3 -I desserts_build.py
 | `ciqual_build.py` | Сборка Ciqual 2025 из пяти XML ANSES с проверкой SHA-256 и таблицы названий |
 | `cofid_build.py` | Сборка CoFID 2021 из книги с проверкой SHA-256 и полноты данных. Запуск `python3 -I tools/cofid_build.py --book <xlsx> --out <папка>` из корня |
 | `cofid_names_check.py` | Проверка уникальности русских названий CoFID, поисковых имён и правил глоссария. Запуск `python3 -I tools/cofid_names_check.py` из корня |
+
+- `python3 -I tools/afcd_build.py --src /path/to/AFCD --out data` — AFCD Release 3, шесть исходных книг и PDF, сверка SHA-256 и чисел.
