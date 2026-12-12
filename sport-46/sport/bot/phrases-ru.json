@@ -1,0 +1,83 @@
+{
+ "about": "Проверочные фразы бота записи подходов (задание 1, 12.12.2026). Аккаунт придуманный. «before» — фразы, сказанные перед проверяемой; «state» — с чего начинаем: active — идёт пустая тренировка, none — тренировки нет. «expect»: category (верно, вопрос, нет в справочнике, вне рамок), id упражнения, last — последние отмеченные подходы этого упражнения (сверяются только названные поля), count — сколько отмеченных, ask — о чём спросил бот. Набор пополняется живыми фразами Астамура.",
+ "account": {
+  "history": {
+   "pull-up": [{"reps": 10}, {"reps": 8}, {"reps": 8}],
+   "barbell-bench-press": [{"weight": 40, "reps": 10, "type": "warmup"}, {"weight": 75, "reps": 8}, {"weight": 75, "reps": 8}],
+   "barbell-back-squat": [{"weight": 90, "reps": 5}],
+   "dumbbell-bench-press": [{"weight": 18, "reps": 12}]
+  },
+  "recentIds": ["pull-up", "barbell-bench-press", "barbell-back-squat"],
+  "own": [{"id": "own-1", "name": "Тяга моего тренажёра", "aliases": ["моя тяга"], "profile": "load_reps"}]
+ },
+ "cases": [
+  {"n": "1", "phrase": "Подтянулся десять раз", "state": "none", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 10}], "count": 1, "startedByBot": true}},
+  {"n": "2", "before": ["Подтянулся десять раз"], "phrase": "Ещё пять", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 10}, {"reps": 5}], "count": 2}},
+  {"n": "3", "phrase": "Жим 80 на 8", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 80, "reps": 8}]}},
+  {"n": "4", "phrase": "Присел сто на пять", "expect": {"category": "верно", "id": "barbell-back-squat", "last": [{"weight": 100, "reps": 5}]}},
+  {"n": "5", "phrase": "Отжался 20", "expect": {"category": "верно", "id": "push-up", "last": [{"reps": 20}]}},
+  {"n": "6", "phrase": "Планка минута", "expect": {"category": "верно", "id": "forearm-plank", "last": [{"seconds": 60}]}},
+  {"n": "7", "phrase": "Становая 120 на 3", "expect": {"category": "верно", "id": "barbell-deadlift", "last": [{"weight": 120, "reps": 3}]}},
+
+  {"n": "8", "phrase": "Три по десять подтягиваний", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 10}, {"reps": 10}, {"reps": 10}], "count": 3}},
+  {"n": "9", "phrase": "Жим гантелей 3 подхода по 12 с двадцатками", "expect": {"category": "верно", "id": "dumbbell-bench-press", "last": [{"weight": 20, "reps": 12}, {"weight": 20, "reps": 12}, {"weight": 20, "reps": 12}], "count": 3}},
+  {"n": "10", "before": ["Присел сто на пять"], "phrase": "Сделал пять подходов по пять с семьюдесятью", "expect": {"category": "верно", "id": "barbell-back-squat", "last": [{"weight": 70, "reps": 5}, {"weight": 70, "reps": 5}, {"weight": 70, "reps": 5}, {"weight": 70, "reps": 5}, {"weight": 70, "reps": 5}], "count": 6}},
+
+  {"n": "11", "before": ["Жим 80 на 8"], "phrase": "Ещё один такой же", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 80, "reps": 8}, {"weight": 80, "reps": 8}], "count": 2}},
+  {"n": "12", "before": ["Подтянулся десять раз"], "phrase": "То же самое", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 10}, {"reps": 10}], "count": 2}},
+  {"n": "13", "before": ["Жим 80 на 8"], "phrase": "И ещё 6", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 80, "reps": 8}, {"weight": 80, "reps": 6}], "count": 2}},
+
+  {"n": "14", "before": ["Жим 80 на 9"], "phrase": "Нет, восемь", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 80, "reps": 8}], "count": 1}},
+  {"n": "15", "before": ["Жим 80 на 8"], "phrase": "Не 80, а 85", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 85, "reps": 8}], "count": 1}},
+  {"n": "16", "before": ["Жим 80 на 8", "Ещё один такой же"], "phrase": "Последний убери", "expect": {"category": "верно", "id": "barbell-bench-press", "count": 1, "reply": "Вернуть"}},
+  {"n": "17", "before": ["Жим 80 на 8", "Отжался 20"], "phrase": "Отмени", "expect": {"category": "верно", "id": "barbell-bench-press", "count": 1, "absent": "push-up"}},
+
+  {"n": "18", "phrase": "Десяточку на турнике", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 10}]}},
+  {"n": "19", "phrase": "Раз двенадцать присел", "expect": {"category": "верно", "id": "squat", "last": [{"reps": 12}]}},
+  {"n": "20", "before": ["Жим 75 на 8"], "phrase": "Восемьдесят кило на восемь", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 80, "reps": 8}], "count": 2}},
+  {"n": "21", "before": ["Жим 40 на 10"], "phrase": "Полтинник на десять", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 50, "reps": 10}], "count": 2}},
+
+  {"n": "22", "phrase": "Подтянулся с двадцаткой на поясе 6 раз", "expect": {"category": "верно", "id": "weighted-pull-up", "last": [{"weight": 20, "reps": 6}]}},
+  {"n": "23", "phrase": "Подтягивания с резинкой 10", "expect": {"category": "верно", "id": "band-pull-up", "last": [{"reps": 10}]}},
+  {"n": "24", "before": ["Подтянулся десять раз"], "phrase": "Обратным хватом 8", "expect": {"category": "верно", "id": "chin-up", "last": [{"reps": 8}]}},
+  {"n": "25", "phrase": "Выпады по 12 на каждую ногу с гантелями по 10", "expect": {"category": "верно", "id": "dumbbell-reverse-lunge", "last": [{"weight": 10, "reps": 12, "perSide": true}]}},
+  {"n": "26", "phrase": "Вис 40 секунд", "expect": {"category": "верно", "id": "dead-hang", "last": [{"seconds": 40}]}},
+
+  {"n": "27", "phrase": "Подтянулся", "expect": {"category": "вопрос", "id": "pull-up", "ask": "reps", "buttons": [8, 10]}},
+  {"n": "28", "phrase": "Жим на 8", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 75, "reps": 8}], "weightShown": true}},
+  {"n": "29", "before": ["Жим 80 на 8"], "phrase": "Сделал подход", "expect": {"category": "вопрос", "id": "barbell-bench-press", "ask": "reps", "count": 2}},
+  {"n": "30", "phrase": "Восемь", "state": "none", "expect": {"category": "вопрос", "ask": "exercise"}},
+
+  {"n": "31", "phrase": "Отжимания 15", "expect": {"category": "верно", "id": "push-up", "last": [{"reps": 15}]}},
+  {"n": "32", "phrase": "Тяга блока 50 на 12", "expect": {"category": "верно", "id": "cable-lat-pulldown", "last": [{"weight": 50, "reps": 12}]}},
+  {"n": "33", "phrase": "Пресс 20", "expect": {"category": "верно", "id": "crunch", "last": [{"reps": 20}]}},
+  {"n": "34", "phrase": "Присед с гантелями 12", "expect": {"category": "верно", "id": "dumbbell-goblet-squat", "last": [{"reps": 12}]}},
+
+  {"n": "35", "phrase": "Пробежал 2 километра за 12 минут", "expect": {"category": "верно", "id": "running", "last": [{"distance": 2000, "seconds": 720}]}},
+  {"n": "36", "phrase": "Велик 20 минут", "expect": {"category": "верно", "id": "stationary-bike", "last": [{"seconds": 1200}]}},
+
+  {"n": "37", "phrase": "Какая погода", "expect": {"category": "вне рамок", "kind": "refuse"}},
+  {"n": "38", "phrase": "Сделал сальто 3 раза", "expect": {"category": "нет в справочнике", "kind": "notFound"}},
+  {"n": "39", "phrase": "Сколько мне жать?", "expect": {"category": "вне рамок", "kind": "advice"}},
+  {"n": "40", "phrase": "Ты можешь записывать подходы?", "expect": {"category": "вне рамок", "kind": "help"}},
+
+  {"n": "Л1", "note": "Астамур 12.12: «ещё 10» после 20 кг × 5 — новый подход 20 × 10", "before": ["Жим 20 на 5"], "phrase": "Ещё 10", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 20, "reps": 5}, {"weight": 20, "reps": 10}], "count": 2}},
+  {"n": "Л2", "note": "Астамур 12.12: «в этом подходе было 30 кг» — правка веса", "before": ["Жим 20 на 5"], "phrase": "В этом подходе было 30 кг", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 30, "reps": 5}], "count": 1}},
+  {"n": "Л3", "note": "Астамур 12.12: «накинул 10» — вес +10 в следующий подход, подход не отмечается", "before": ["Жим 20 на 5"], "phrase": "Накинул 10", "expect": {"category": "верно", "id": "barbell-bench-press", "count": 1, "next": {"weight": 30}}},
+  {"n": "Л4", "note": "«накинул 10, сделал 5» — новый подход 30 × 5", "before": ["Жим 20 на 5"], "phrase": "Накинул 10 и сделал 5 раз", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 30, "reps": 5}], "count": 2}},
+  {"n": "Л5", "note": "Астамур 12.12: разминка", "phrase": "Разминочный подход жим 40 на 10", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 40, "reps": 10, "type": "warmup"}]}},
+  {"n": "Л6", "note": "Астамур 12.12: разминочный вес", "phrase": "Присед разминочным весом 60 на 8", "expect": {"category": "верно", "id": "barbell-back-squat", "last": [{"weight": 60, "reps": 8, "type": "warmup"}]}},
+  {"n": "Л7", "note": "Астамур 12.12: рабочий подход", "phrase": "Рабочий подход жим 80 на 6", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 80, "reps": 6, "type": "main"}]}},
+  {"n": "Л8", "note": "решение 3: число не названо — вопрос, подход записан с пустыми повторами, ответ числом заполняет", "before": ["Подтянулся"], "phrase": "Девять", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 9}], "count": 1}},
+  {"n": "Л9", "note": "решение 5: «3 по 10» после записанных — три новых", "before": ["Подтянулся десять раз"], "phrase": "Три по десять подтягиваний", "expect": {"category": "верно", "id": "pull-up", "count": 4}},
+  {"n": "Л10", "note": "своё упражнение первым", "phrase": "Моя тяга 40 на 12", "expect": {"category": "верно", "id": "own-1", "last": [{"weight": 40, "reps": 12}]}},
+  {"n": "Л11", "note": "ошибка распознавания из словаря", "phrase": "Станова 100 на 5", "expect": {"category": "верно", "id": "barbell-deadlift", "last": [{"weight": 100, "reps": 5}]}},
+  {"n": "Л12", "note": "решение 1: отмена убирает и начатую ботом тренировку", "state": "none", "before": ["Подтянулся десять раз"], "phrase": "Отмени", "expect": {"category": "верно", "noWorkout": true}},
+  {"n": "Л13", "note": "ответ на «Какое упражнение?» после «Восемь» без тренировки", "state": "none", "before": ["Восемь"], "phrase": "Подтягивания", "expect": {"category": "верно", "id": "pull-up", "last": [{"reps": 8}], "count": 1}},
+  {"n": "Л14", "note": "просто «тяга» без тренировки с тягой — вопрос с кнопками", "phrase": "Тяга 60 на 10", "expect": {"category": "вопрос", "ask": "exercise"}},
+  {"n": "Л15", "note": "просто «тяга» — та, что уже в тренировке", "before": ["Тяга блока 50 на 12"], "phrase": "Тяга 55 на 10", "expect": {"category": "верно", "id": "cable-lat-pulldown", "last": [{"weight": 55, "reps": 10}], "count": 2}},
+  {"n": "Л16", "note": "граница слова: «становая тяга» — не просто тяга", "phrase": "Становая тяга 100 на 5", "expect": {"category": "верно", "id": "barbell-deadlift"}},
+  {"n": "Л17", "note": "числа словами складываются", "phrase": "Жим сто двадцать пять на три", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 125, "reps": 3}]}},
+  {"n": "Л18", "note": "«скинул 10» — вес −10 в следующий подход", "before": ["Жим 60 на 10"], "phrase": "Скинул 10", "expect": {"category": "верно", "count": 1, "next": {"weight": 50}}}
+ ]
+}
