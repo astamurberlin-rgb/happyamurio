@@ -13301,10 +13301,12 @@ function swWidget(t){
  const when=s?(s.mode==='weekly'?s.days.slice().sort((a,b)=>(a||7)-(b||7)).map(d=>scheduleWeekdays.find(x=>x[0]===d)?.[1]).join(' · '):swCap(ruDateText(s.startDate)))+', '+s.time:'';
  // 12.12 (Астамур): вариант «узкий виджет» — расписание есть: под плеером узкая плашка «Пн · Ср · Пт, 18:00 · ближайшая …»,
  // нажал — раскрываются настройки; в раскрытом виде заголовок «Расписание ⌄» сворачивает обратно.
- if(!s&&!open)return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание</b><small>Не запланировано</small></span>${icon('caret-right')}</button></section>`;
+ if(!s&&!open)return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание тренировки</b><small>Не запланировано</small></span>${icon('caret-right')}</button></section>`;
  if(s&&!open){
-  const sub=next?(next.status==='cancelled'?'Отменена: ':'Ближайшая: ')+ruDateText(next.start.slice(0,10))+', '+next.start.slice(11,16):'';
-  return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>${esc(when)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${icon('caret-right')}</button></section>`;
+  // 12.12 (Астамур, комментарий): название «Расписание тренировки», под ним одна строка без дубля: дни и время серии либо дата разового; ближайшая — только если она перенесена или отменена.
+  const odd=next&&(next.status==='cancelled'||next.start.slice(0,10)!==next.date||(s.mode==='weekly'&&next.start.slice(11,16)!==s.time));
+  const sub=odd?(next.status==='cancelled'?'Отменена: ':'Ближайшая: ')+ruDateText(next.start.slice(0,10))+', '+next.start.slice(11,16):when;
+  return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание тренировки</b><small>${esc(sub)}</small></span>${icon('caret-right')}</button></section>`;
  }
  const title=`<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;
  return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}<button type="button" class="sw-link" data-action="schedule-journal">Календарь${icon('caret-right')}</button></div>${nextBlock+form}</section>`;
