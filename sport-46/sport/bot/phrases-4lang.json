@@ -1,0 +1,6588 @@
+{
+ "about": "Проверочные фразы бота записи подходов на четырёх языках (RU, DE, ES, EN), задание от 13.12.2026. Это набор ожиданий для будущего разборщика DE, ES и EN и для русских разговорных вариантов; бот сейчас понимает только русский, его код этим набором не менялся. Основа — русский набор phrases-ru.json (126 фраз, он остаётся как есть). Схема expect та же: category (верно, вопрос, нет в справочнике, вне рамок), id упражнения, last — последние отмеченные подходы (сверяются только названные поля; вес в кг), count, ask, next — следующий неотмеченный подход, said — как сказано, если единица не кг. «T» — перевод фразы русского набора с тем же номером, «V» — разговорные варианты. Аккаунт придуманный, тот же, что в phrases-ru.json.",
+ "counts": {
+  "ru": 64,
+  "de": 111,
+  "es": 111,
+  "en": 111,
+  "всего": 397,
+  "плюс русский набор": 126
+ },
+ "openQuestions": [
+  "Фунты: записывать в кг с округлением до 0,5 кг (так в ожиданиях) или хранить фунты как сказано.",
+  "Немецкое «Pfund» в разговоре часто значит 0,5 кг, а не 0,4536: что брать.",
+  "Мили: переводить в метры (так в ожиданиях) или спрашивать."
+ ],
+ "account": {
+  "history": {
+   "pull-up": [
+    {
+     "reps": 10
+    },
+    {
+     "reps": 8
+    },
+    {
+     "reps": 8
+    }
+   ],
+   "barbell-bench-press": [
+    {
+     "weight": 40,
+     "reps": 10,
+     "type": "warmup"
+    },
+    {
+     "weight": 75,
+     "reps": 8
+    },
+    {
+     "weight": 75,
+     "reps": 8
+    }
+   ],
+   "barbell-back-squat": [
+    {
+     "weight": 90,
+     "reps": 5
+    }
+   ],
+   "dumbbell-bench-press": [
+    {
+     "weight": 18,
+     "reps": 12
+    }
+   ]
+  },
+  "recentIds": [
+   "pull-up",
+   "barbell-bench-press",
+   "barbell-back-squat"
+  ],
+  "own": [
+   {
+    "id": "own-1",
+    "name": "Тяга моего тренажёра",
+    "aliases": [
+     "моя тяга"
+    ],
+    "profile": "load_reps"
+   }
+  ]
+ },
+ "cases": [
+  {
+   "n": "RU-V1",
+   "lang": "ru",
+   "phrase": "Жим 60 на 10",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V2",
+   "lang": "ru",
+   "phrase": "Приседания со штангой 80 на 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V3",
+   "lang": "ru",
+   "phrase": "Тяга становая 100 на 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V4",
+   "lang": "ru",
+   "phrase": "Приседания со штангой 120 кг на 3",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V5",
+   "lang": "ru",
+   "phrase": "Тяга становая 45 кг на 12",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V6",
+   "lang": "ru",
+   "phrase": "Армейский жим 85 кг на 6",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V7",
+   "lang": "ru",
+   "phrase": "Тяга становая сто сорок кило на два",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V8",
+   "lang": "ru",
+   "phrase": "Армейский жим шестьдесят кило на десять",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V9",
+   "lang": "ru",
+   "phrase": "Жим лёжа восемьдесят кило на восемь",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V10",
+   "lang": "ru",
+   "phrase": "Армейский жим, 100 килограмм, повторов 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V11",
+   "lang": "ru",
+   "phrase": "Жим лёжа, 120 килограмм, повторов 3",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V12",
+   "lang": "ru",
+   "phrase": "Присед, 45 килограмм, повторов 12",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V13",
+   "lang": "ru",
+   "phrase": "Ну жим лёжа восемьдесят пять на шесть",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V14",
+   "lang": "ru",
+   "phrase": "Ну присед сто сорок на два",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V15",
+   "lang": "ru",
+   "phrase": "Ну становая шестьдесят на десять",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V16",
+   "lang": "ru",
+   "phrase": "Присед 80 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V17",
+   "lang": "ru",
+   "phrase": "Становая 100 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V18",
+   "lang": "ru",
+   "phrase": "Армейский жим 120 3",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V19",
+   "lang": "ru",
+   "phrase": "Становая сделал 45 на 12",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V20",
+   "lang": "ru",
+   "phrase": "Армейский жим сделал 85 на 6",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V21",
+   "lang": "ru",
+   "phrase": "Жим штанги сделал 140 на 2",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V22",
+   "lang": "ru",
+   "phrase": "Жим 135 фунтов на 10",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "RU-V23",
+   "lang": "ru",
+   "phrase": "Присед со штангой 185 фунтов на 5",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "RU-V24",
+   "lang": "ru",
+   "phrase": "Становая 225 фунтов на 3",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 102,
+      "reps": 3
+     }
+    ],
+    "said": "225 lb"
+   }
+  },
+  {
+   "n": "RU-V25",
+   "lang": "ru",
+   "phrase": "Присед со штангой сто тридцать пять фунтов на десять",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "RU-V26",
+   "lang": "ru",
+   "phrase": "Становая сто восемьдесят пять фунтов на пять",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "RU-V27",
+   "lang": "ru",
+   "phrase": "Жим двести двадцать пять фунтов на три",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 102,
+      "reps": 3
+     }
+    ],
+    "said": "225 lb"
+   }
+  },
+  {
+   "n": "RU-V28",
+   "lang": "ru",
+   "phrase": "Двенадцать раз подтягивания",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V29",
+   "lang": "ru",
+   "phrase": "Пятнадцать раз отжался",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V30",
+   "lang": "ru",
+   "phrase": "Отжался 8",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V31",
+   "lang": "ru",
+   "phrase": "Брусья 20",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V32",
+   "lang": "ru",
+   "phrase": "Брусья десять",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V33",
+   "lang": "ru",
+   "phrase": "Подтянулся шесть",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V34",
+   "lang": "ru",
+   "phrase": "Раз двенадцать подтянулся",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V35",
+   "lang": "ru",
+   "phrase": "Раз пятнадцать отжимания",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V36",
+   "lang": "ru",
+   "phrase": "Отжимания где-то 8",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V37",
+   "lang": "ru",
+   "phrase": "Брусья где-то 20",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V38",
+   "lang": "ru",
+   "phrase": "Ну короче брусья десять",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V39",
+   "lang": "ru",
+   "phrase": "Ну короче подтягивания шесть",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V40",
+   "lang": "ru",
+   "phrase": "Планка сорок пять секунд",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 45
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V41",
+   "lang": "ru",
+   "phrase": "Планка полторы минуты",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 90
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V42",
+   "lang": "ru",
+   "phrase": "Вис сорок секунд",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "dead-hang",
+    "last": [
+     {
+      "seconds": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V43",
+   "lang": "ru",
+   "phrase": "Планка две минуты",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 120
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V44",
+   "lang": "ru",
+   "phrase": "Пробежал пять километров за двадцать пять минут",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 5000,
+      "seconds": 1500
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V45",
+   "lang": "ru",
+   "phrase": "Бег 3 км 15 минут",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3000,
+      "seconds": 900
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V46",
+   "lang": "ru",
+   "phrase": "Пробежал полтора километра за 8 минут",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 1500,
+      "seconds": 480
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V47",
+   "lang": "ru",
+   "phrase": "Пробежал 2 мили за 18 минут",
+   "note": "расстояние и время; мили → метры — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3219,
+      "seconds": 1080
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V48",
+   "lang": "ru",
+   "phrase": "Жим 80, ой, нет, 85 на 8",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V49",
+   "lang": "ru",
+   "phrase": "Жим 80 на 8, то есть на 7",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 7
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V50",
+   "lang": "ru",
+   "phrase": "Я имел в виду 85",
+   "before": [
+    "Жим 80 на 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "RU-V51",
+   "lang": "ru",
+   "phrase": "Не, повторов было шесть",
+   "before": [
+    "Жим 80 на 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "RU-V52",
+   "lang": "ru",
+   "phrase": "Подтянулся десять, а, нет, девять",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 9
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "RU-V53",
+   "lang": "ru",
+   "phrase": "Стоп, это были отжимания",
+   "before": [
+    "Подтянулся 15"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V54",
+   "lang": "ru",
+   "phrase": "Последний не считай",
+   "before": [
+    "Жим 80 на 8",
+    "Ещё один такой же"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1
+   }
+  },
+  {
+   "n": "RU-V55",
+   "lang": "ru",
+   "phrase": "Ещё парочку таких",
+   "before": [
+    "Жим 80 на 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 3
+   }
+  },
+  {
+   "n": "RU-V56",
+   "lang": "ru",
+   "phrase": "И ещё один подход на 6",
+   "before": [
+    "Жим 80 на 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "RU-V57",
+   "lang": "ru",
+   "phrase": "Накинул пятёрку",
+   "before": [
+    "Жим 80 на 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "next": {
+     "weight": 85
+    }
+   }
+  },
+  {
+   "n": "RU-V58",
+   "lang": "ru",
+   "phrase": "Скинул двадцатку и ещё 10",
+   "before": [
+    "Жим 80 на 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "RU-V59",
+   "lang": "ru",
+   "phrase": "Разминка жим пустой гриф 15 раз",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 15,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V60",
+   "lang": "ru",
+   "phrase": "На разогрев присел 60 на 10",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "RU-V61",
+   "lang": "ru",
+   "phrase": "Включи музыку",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "RU-V62",
+   "lang": "ru",
+   "phrase": "Сколько калорий я сжёг",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "RU-V63",
+   "lang": "ru",
+   "phrase": "Какой вес мне брать на присед",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "advice"
+   }
+  },
+  {
+   "n": "RU-V64",
+   "lang": "ru",
+   "phrase": "Ты молодец",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "DE-T1",
+   "lang": "de",
+   "phrase": "Zehn Klimmzüge gemacht",
+   "state": "none",
+   "note": "перевод фразы 1 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ],
+    "count": 1,
+    "startedByBot": true
+   }
+  },
+  {
+   "n": "DE-T2",
+   "lang": "de",
+   "phrase": "Noch fünf",
+   "before": [
+    "Zehn Klimmzüge gemacht"
+   ],
+   "note": "перевод фразы 2 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 5
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-T3",
+   "lang": "de",
+   "phrase": "Bankdrücken 80 mal 8",
+   "note": "перевод фразы 3 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T4",
+   "lang": "de",
+   "phrase": "Kniebeugen hundert Kilo fünfmal",
+   "note": "перевод фразы 4 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T5",
+   "lang": "de",
+   "phrase": "20 Liegestütze",
+   "note": "перевод фразы 5 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T6",
+   "lang": "de",
+   "phrase": "Plank eine Minute",
+   "note": "перевод фразы 6 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 60
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T7",
+   "lang": "de",
+   "phrase": "Kreuzheben 120 mal 3",
+   "note": "перевод фразы 7 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T8",
+   "lang": "de",
+   "phrase": "Drei Sätze à zehn Klimmzüge",
+   "note": "перевод фразы 8 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "n": "DE-T9",
+   "lang": "de",
+   "phrase": "Kurzhantel-Bankdrücken 3 Sätze à 12 mit Zwanzigern",
+   "note": "перевод фразы 9 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 12
+     },
+     {
+      "weight": 20,
+      "reps": 12
+     },
+     {
+      "weight": 20,
+      "reps": 12
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "n": "DE-T10",
+   "lang": "de",
+   "phrase": "Fünf Sätze à fünf mit siebzig",
+   "before": [
+    "Kniebeugen 100 mal 5"
+   ],
+   "note": "перевод фразы 10 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     }
+    ],
+    "count": 6
+   }
+  },
+  {
+   "n": "DE-T11",
+   "lang": "de",
+   "phrase": "Noch einer genauso",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "перевод фразы 11 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     },
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-T12",
+   "lang": "de",
+   "phrase": "Dasselbe nochmal",
+   "before": [
+    "Zehn Klimmzüge gemacht"
+   ],
+   "note": "перевод фразы 12 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-T13",
+   "lang": "de",
+   "phrase": "Und noch 6",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "перевод фразы 13 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     },
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-T14",
+   "lang": "de",
+   "phrase": "Nein, acht",
+   "before": [
+    "Bankdrücken 80 mal 9"
+   ],
+   "note": "перевод фразы 14 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "DE-T15",
+   "lang": "de",
+   "phrase": "Nicht 80, sondern 85",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "перевод фразы 15 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "DE-T16",
+   "lang": "de",
+   "phrase": "Den letzten löschen",
+   "before": [
+    "Bankdrücken 80 mal 8",
+    "Noch einer genauso"
+   ],
+   "note": "перевод фразы 16 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "reply": "Вернуть"
+   }
+  },
+  {
+   "n": "DE-T17",
+   "lang": "de",
+   "phrase": "Rückgängig",
+   "before": [
+    "Bankdrücken 80 mal 8",
+    "20 Liegestütze"
+   ],
+   "note": "перевод фразы 17 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "absent": "push-up"
+   }
+  },
+  {
+   "n": "DE-T18",
+   "lang": "de",
+   "phrase": "Zehn an der Stange",
+   "note": "перевод фразы 18 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T19",
+   "lang": "de",
+   "phrase": "So zwölf Kniebeugen",
+   "note": "перевод фразы 19 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "squat",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T20",
+   "lang": "de",
+   "phrase": "Achtzig Kilo achtmal",
+   "before": [
+    "Bankdrücken 75 mal 8"
+   ],
+   "note": "перевод фразы 20 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-T21",
+   "lang": "de",
+   "phrase": "Fuffzig mal zehn",
+   "before": [
+    "Bankdrücken 40 mal 10"
+   ],
+   "note": "перевод фразы 21 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 50,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-T22",
+   "lang": "de",
+   "phrase": "Klimmzüge mit 20 Kilo am Gürtel, sechs",
+   "note": "перевод фразы 22 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "weighted-pull-up",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T23",
+   "lang": "de",
+   "phrase": "Klimmzüge mit Band 10",
+   "note": "перевод фразы 23 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "band-pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T24",
+   "lang": "de",
+   "phrase": "Untergriff 8",
+   "before": [
+    "Zehn Klimmzüge gemacht"
+   ],
+   "note": "перевод фразы 24 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "chin-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T25",
+   "lang": "de",
+   "phrase": "Ausfallschritte mit Kurzhanteln je 10, 12 pro Bein",
+   "note": "перевод фразы 25 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-reverse-lunge",
+    "last": [
+     {
+      "weight": 10,
+      "reps": 12,
+      "perSide": true
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T26",
+   "lang": "de",
+   "phrase": "Hängen 40 Sekunden",
+   "note": "перевод фразы 26 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dead-hang",
+    "last": [
+     {
+      "seconds": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T27",
+   "lang": "de",
+   "phrase": "Klimmzüge gemacht",
+   "note": "перевод фразы 27 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "id": "pull-up",
+    "ask": "reps",
+    "buttons": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "n": "DE-T28",
+   "lang": "de",
+   "phrase": "Bankdrücken achtmal",
+   "note": "перевод фразы 28 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 75,
+      "reps": 8
+     }
+    ],
+    "weightShown": true
+   }
+  },
+  {
+   "n": "DE-T29",
+   "lang": "de",
+   "phrase": "Satz gemacht",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "перевод фразы 29 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "id": "barbell-bench-press",
+    "ask": "reps",
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-T30",
+   "lang": "de",
+   "phrase": "Acht",
+   "state": "none",
+   "note": "перевод фразы 30 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "ask": "exercise"
+   }
+  },
+  {
+   "n": "DE-T31",
+   "lang": "de",
+   "phrase": "Liegestütze 15",
+   "note": "«Liegestütze» — не «Stütz»/«Drücken»",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T32",
+   "lang": "de",
+   "phrase": "Latzug 50 mal 12",
+   "note": "«Latzug» — не «Kreuzheben»",
+   "expect": {
+    "category": "верно",
+    "id": "cable-lat-pulldown",
+    "last": [
+     {
+      "weight": 50,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T33",
+   "lang": "de",
+   "phrase": "Crunches 20",
+   "note": "перевод фразы 33 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "crunch",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T34",
+   "lang": "de",
+   "phrase": "Kniebeugen mit Kurzhantel 12",
+   "note": "перевод фразы 34 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-goblet-squat",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T35",
+   "lang": "de",
+   "phrase": "2 Kilometer gelaufen in 12 Minuten",
+   "note": "перевод фразы 35 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 2000,
+      "seconds": 720
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T36",
+   "lang": "de",
+   "phrase": "Fahrrad 20 Minuten",
+   "note": "перевод фразы 36 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "stationary-bike",
+    "last": [
+     {
+      "seconds": 1200
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-T37",
+   "lang": "de",
+   "phrase": "Wie wird das Wetter",
+   "note": "перевод фразы 37 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "DE-T38",
+   "lang": "de",
+   "phrase": "Drei Salti gemacht",
+   "note": "перевод фразы 38 из русского набора",
+   "expect": {
+    "category": "нет в справочнике",
+    "kind": "notFound"
+   }
+  },
+  {
+   "n": "DE-T39",
+   "lang": "de",
+   "phrase": "Wie viel soll ich drücken?",
+   "note": "перевод фразы 39 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "advice"
+   }
+  },
+  {
+   "n": "DE-T40",
+   "lang": "de",
+   "phrase": "Kannst du Sätze aufschreiben?",
+   "note": "перевод фразы 40 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "help"
+   }
+  },
+  {
+   "n": "DE-TЛ1",
+   "lang": "de",
+   "phrase": "Noch 10",
+   "before": [
+    "Bankdrücken 20 mal 5"
+   ],
+   "note": "перевод фразы Л1 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 5
+     },
+     {
+      "weight": 20,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-TЛ2",
+   "lang": "de",
+   "phrase": "In dem Satz waren es 30 Kilo",
+   "before": [
+    "Bankdrücken 20 mal 5"
+   ],
+   "note": "перевод фразы Л2 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 30,
+      "reps": 5
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "DE-TЛ3",
+   "lang": "de",
+   "phrase": "10 Kilo draufgepackt",
+   "before": [
+    "Bankdrücken 20 mal 5"
+   ],
+   "note": "перевод фразы Л3 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "next": {
+     "weight": 30
+    }
+   }
+  },
+  {
+   "n": "DE-TЛ5",
+   "lang": "de",
+   "phrase": "Aufwärmsatz Bankdrücken 40 mal 10",
+   "note": "перевод фразы Л5 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 40,
+      "reps": 10,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-TЛ7",
+   "lang": "de",
+   "phrase": "Arbeitssatz Bankdrücken 80 mal 6",
+   "note": "перевод фразы Л7 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6,
+      "type": "main"
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-TЛ20",
+   "lang": "de",
+   "phrase": "Bankdrücken 5x5",
+   "note": "перевод фразы Л20 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     }
+    ],
+    "count": 5
+   }
+  },
+  {
+   "n": "DE-TЛ23",
+   "lang": "de",
+   "phrase": "Ergometer 30 Minuten",
+   "note": "перевод фразы Л23 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "stationary-bike",
+    "last": [
+     {
+      "seconds": 1800
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V1",
+   "lang": "de",
+   "phrase": "Bankdrücken 60 mal 10",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V2",
+   "lang": "de",
+   "phrase": "Kniebeuge mit Langhantel 80 mal 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V3",
+   "lang": "de",
+   "phrase": "Kreuzheben 100 mal 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V4",
+   "lang": "de",
+   "phrase": "Kniebeuge mit Langhantel 120 Kilo 3 Wiederholungen",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V5",
+   "lang": "de",
+   "phrase": "Kreuzheben 45 Kilo 12 Wiederholungen",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V6",
+   "lang": "de",
+   "phrase": "Military Press 85 Kilo 6 Wiederholungen",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V7",
+   "lang": "de",
+   "phrase": "Kreuzheben hundertvierzig mal zwei",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V8",
+   "lang": "de",
+   "phrase": "Military Press sechzig mal zehn",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V9",
+   "lang": "de",
+   "phrase": "Bankdrücken achtzig mal acht",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V10",
+   "lang": "de",
+   "phrase": "Military Press, 100 kg, 5x",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V11",
+   "lang": "de",
+   "phrase": "Bankdrücken, 120 kg, 3x",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V12",
+   "lang": "de",
+   "phrase": "Squats, 45 kg, 12x",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V13",
+   "lang": "de",
+   "phrase": "Äh, Bankdrücken fünfundachtzig Kilo sechsmal",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V14",
+   "lang": "de",
+   "phrase": "Äh, Squats hundertvierzig Kilo zweimal",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V15",
+   "lang": "de",
+   "phrase": "Äh, Kreuzheben sechzig Kilo zehnmal",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V16",
+   "lang": "de",
+   "phrase": "Squats 80 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V17",
+   "lang": "de",
+   "phrase": "Kreuzheben 100 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V18",
+   "lang": "de",
+   "phrase": "Military Press 120 3",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V19",
+   "lang": "de",
+   "phrase": "Grad Kreuzheben gemacht, 45 mal 12",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V20",
+   "lang": "de",
+   "phrase": "Grad Military Press gemacht, 85 mal 6",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V21",
+   "lang": "de",
+   "phrase": "Grad Bankdrücken gemacht, 140 mal 2",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V22",
+   "lang": "de",
+   "phrase": "Bankdrücken 135 Pfund mal 10",
+   "note": "фунты: в запись кг, до 0,5 кг; «Pfund» в немецком бывает и 0,5 кг — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "DE-V23",
+   "lang": "de",
+   "phrase": "Kniebeugen 185 Pfund mal 5",
+   "note": "фунты: в запись кг, до 0,5 кг; «Pfund» в немецком бывает и 0,5 кг — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "DE-V24",
+   "lang": "de",
+   "phrase": "Kreuzheben 225 Pfund mal 3",
+   "note": "фунты: в запись кг, до 0,5 кг; «Pfund» в немецком бывает и 0,5 кг — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 102,
+      "reps": 3
+     }
+    ],
+    "said": "225 lb"
+   }
+  },
+  {
+   "n": "DE-V25",
+   "lang": "de",
+   "phrase": "Kniebeugen hundertfünfunddreißig Pfund zehnmal",
+   "note": "фунты: в запись кг, до 0,5 кг; «Pfund» в немецком бывает и 0,5 кг — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "DE-V26",
+   "lang": "de",
+   "phrase": "Kreuzheben hundertfünfundachtzig Pfund fünfmal",
+   "note": "фунты: в запись кг, до 0,5 кг; «Pfund» в немецком бывает и 0,5 кг — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "DE-V27",
+   "lang": "de",
+   "phrase": "Bankdrücken zweihundertfünfundzwanzig Pfund dreimal",
+   "note": "фунты: в запись кг, до 0,5 кг; «Pfund» в немецком бывает и 0,5 кг — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 102,
+      "reps": 3
+     }
+    ],
+    "said": "225 lb"
+   }
+  },
+  {
+   "n": "DE-V28",
+   "lang": "de",
+   "phrase": "Zwölf Klimmzüge",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V29",
+   "lang": "de",
+   "phrase": "Fünfzehn Liegestützen",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V30",
+   "lang": "de",
+   "phrase": "Liegestützen 8",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V31",
+   "lang": "de",
+   "phrase": "Dips 20",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V32",
+   "lang": "de",
+   "phrase": "Zehn Dips gemacht",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V33",
+   "lang": "de",
+   "phrase": "Sechs Klimmis gemacht",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V34",
+   "lang": "de",
+   "phrase": "So zwölf Klimmis",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V35",
+   "lang": "de",
+   "phrase": "So fünfzehn Liegestütze",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V36",
+   "lang": "de",
+   "phrase": "Liegestütze, 8 Wiederholungen",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V37",
+   "lang": "de",
+   "phrase": "Dips, 20 Wiederholungen",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V38",
+   "lang": "de",
+   "phrase": "Äh, 10 Dips",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V39",
+   "lang": "de",
+   "phrase": "Äh, 6 Klimmzüge",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V40",
+   "lang": "de",
+   "phrase": "Plank fünfundvierzig Sekunden",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 45
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V41",
+   "lang": "de",
+   "phrase": "Unterarmstütz anderthalb Minuten",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 90
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V42",
+   "lang": "de",
+   "phrase": "Hängen vierzig Sekunden",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "dead-hang",
+    "last": [
+     {
+      "seconds": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V43",
+   "lang": "de",
+   "phrase": "Zwei Minuten Plank",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 120
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V44",
+   "lang": "de",
+   "phrase": "Fünf Kilometer in fünfundzwanzig Minuten gelaufen",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 5000,
+      "seconds": 1500
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V45",
+   "lang": "de",
+   "phrase": "Laufen 3 km 15 Minuten",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3000,
+      "seconds": 900
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V46",
+   "lang": "de",
+   "phrase": "Anderthalb Kilometer in 8 Minuten gelaufen",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 1500,
+      "seconds": 480
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V47",
+   "lang": "de",
+   "phrase": "2 Meilen in 18 Minuten gelaufen",
+   "note": "расстояние и время; мили → метры — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3219,
+      "seconds": 1080
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V48",
+   "lang": "de",
+   "phrase": "Bankdrücken 80, ach nein, 85 mal 8",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V49",
+   "lang": "de",
+   "phrase": "Bankdrücken 80 mal 8, ich meine 7",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 7
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V50",
+   "lang": "de",
+   "phrase": "Ich meinte 85",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "DE-V51",
+   "lang": "de",
+   "phrase": "Nee, waren sechs Wiederholungen",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "DE-V52",
+   "lang": "de",
+   "phrase": "Zehn Klimmzüge, äh, nein, neun",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 9
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "DE-V53",
+   "lang": "de",
+   "phrase": "Moment, das waren Liegestütze",
+   "before": [
+    "15 Klimmzüge"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V54",
+   "lang": "de",
+   "phrase": "Den letzten nicht zählen",
+   "before": [
+    "Bankdrücken 80 mal 8",
+    "Noch einer genauso"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1
+   }
+  },
+  {
+   "n": "DE-V55",
+   "lang": "de",
+   "phrase": "Noch zwei solche",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 3
+   }
+  },
+  {
+   "n": "DE-V56",
+   "lang": "de",
+   "phrase": "Und noch ein Satz mit 6",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-V57",
+   "lang": "de",
+   "phrase": "Fünf Kilo drauf",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "next": {
+     "weight": 85
+    }
+   }
+  },
+  {
+   "n": "DE-V58",
+   "lang": "de",
+   "phrase": "Zwanzig runter und 10 gemacht",
+   "before": [
+    "Bankdrücken 80 mal 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "DE-V59",
+   "lang": "de",
+   "phrase": "Aufwärmen Bankdrücken leere Stange 15 mal",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 15,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V60",
+   "lang": "de",
+   "phrase": "Zum Aufwärmen Kniebeugen 60 mal 10",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "DE-V61",
+   "lang": "de",
+   "phrase": "Spiel Musik",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "DE-V62",
+   "lang": "de",
+   "phrase": "Wie viele Kalorien habe ich verbrannt",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "DE-V63",
+   "lang": "de",
+   "phrase": "Welches Gewicht soll ich bei Kniebeugen nehmen",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "advice"
+   }
+  },
+  {
+   "n": "DE-V64",
+   "lang": "de",
+   "phrase": "Gut gemacht",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "ES-T1",
+   "lang": "es",
+   "phrase": "Hice diez dominadas",
+   "state": "none",
+   "note": "перевод фразы 1 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ],
+    "count": 1,
+    "startedByBot": true
+   }
+  },
+  {
+   "n": "ES-T2",
+   "lang": "es",
+   "phrase": "Cinco más",
+   "before": [
+    "Hice diez dominadas"
+   ],
+   "note": "перевод фразы 2 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 5
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-T3",
+   "lang": "es",
+   "phrase": "Press de banca 80 por 8",
+   "note": "перевод фразы 3 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T4",
+   "lang": "es",
+   "phrase": "Sentadilla cien kilos cinco veces",
+   "note": "перевод фразы 4 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T5",
+   "lang": "es",
+   "phrase": "20 flexiones",
+   "note": "перевод фразы 5 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T6",
+   "lang": "es",
+   "phrase": "Plancha un minuto",
+   "note": "перевод фразы 6 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 60
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T7",
+   "lang": "es",
+   "phrase": "Peso muerto 120 por 3",
+   "note": "перевод фразы 7 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T8",
+   "lang": "es",
+   "phrase": "Tres series de diez dominadas",
+   "note": "перевод фразы 8 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "n": "ES-T9",
+   "lang": "es",
+   "phrase": "Press con mancuernas 3 series de 12 con las de 20",
+   "note": "перевод фразы 9 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 12
+     },
+     {
+      "weight": 20,
+      "reps": 12
+     },
+     {
+      "weight": 20,
+      "reps": 12
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "n": "ES-T10",
+   "lang": "es",
+   "phrase": "Cinco series de cinco con setenta",
+   "before": [
+    "Sentadilla 100 por 5"
+   ],
+   "note": "перевод фразы 10 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     }
+    ],
+    "count": 6
+   }
+  },
+  {
+   "n": "ES-T11",
+   "lang": "es",
+   "phrase": "Otra igual",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "перевод фразы 11 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     },
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-T12",
+   "lang": "es",
+   "phrase": "Lo mismo",
+   "before": [
+    "Hice diez dominadas"
+   ],
+   "note": "перевод фразы 12 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-T13",
+   "lang": "es",
+   "phrase": "Y otras 6",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "перевод фразы 13 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     },
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-T14",
+   "lang": "es",
+   "phrase": "No, ocho",
+   "before": [
+    "Press de banca 80 por 9"
+   ],
+   "note": "перевод фразы 14 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "ES-T15",
+   "lang": "es",
+   "phrase": "No 80, sino 85",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "перевод фразы 15 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "ES-T16",
+   "lang": "es",
+   "phrase": "Borra el último",
+   "before": [
+    "Press de banca 80 por 8",
+    "Otra igual"
+   ],
+   "note": "перевод фразы 16 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "reply": "Вернуть"
+   }
+  },
+  {
+   "n": "ES-T17",
+   "lang": "es",
+   "phrase": "Deshacer",
+   "before": [
+    "Press de banca 80 por 8",
+    "20 flexiones"
+   ],
+   "note": "перевод фразы 17 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "absent": "push-up"
+   }
+  },
+  {
+   "n": "ES-T18",
+   "lang": "es",
+   "phrase": "Diez en la barra",
+   "note": "перевод фразы 18 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T19",
+   "lang": "es",
+   "phrase": "Unas doce sentadillas",
+   "note": "перевод фразы 19 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "squat",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T20",
+   "lang": "es",
+   "phrase": "Ochenta kilos ocho veces",
+   "before": [
+    "Press de banca 75 por 8"
+   ],
+   "note": "перевод фразы 20 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-T21",
+   "lang": "es",
+   "phrase": "Cincuenta por diez",
+   "before": [
+    "Press de banca 40 por 10"
+   ],
+   "note": "перевод фразы 21 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 50,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-T22",
+   "lang": "es",
+   "phrase": "Dominadas con 20 kilos en el cinturón, seis",
+   "note": "перевод фразы 22 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "weighted-pull-up",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T23",
+   "lang": "es",
+   "phrase": "Dominadas con banda 10",
+   "note": "перевод фразы 23 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "band-pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T24",
+   "lang": "es",
+   "phrase": "Agarre supino 8",
+   "before": [
+    "Hice diez dominadas"
+   ],
+   "note": "перевод фразы 24 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "chin-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T25",
+   "lang": "es",
+   "phrase": "Zancadas con mancuernas de 10, 12 por pierna",
+   "note": "перевод фразы 25 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-reverse-lunge",
+    "last": [
+     {
+      "weight": 10,
+      "reps": 12,
+      "perSide": true
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T26",
+   "lang": "es",
+   "phrase": "Colgado 40 segundos",
+   "note": "перевод фразы 26 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dead-hang",
+    "last": [
+     {
+      "seconds": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T27",
+   "lang": "es",
+   "phrase": "Hice dominadas",
+   "note": "перевод фразы 27 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "id": "pull-up",
+    "ask": "reps",
+    "buttons": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "n": "ES-T28",
+   "lang": "es",
+   "phrase": "Press de banca ocho",
+   "note": "перевод фразы 28 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 75,
+      "reps": 8
+     }
+    ],
+    "weightShown": true
+   }
+  },
+  {
+   "n": "ES-T29",
+   "lang": "es",
+   "phrase": "Hice una serie",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "перевод фразы 29 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "id": "barbell-bench-press",
+    "ask": "reps",
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-T30",
+   "lang": "es",
+   "phrase": "Ocho",
+   "state": "none",
+   "note": "перевод фразы 30 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "ask": "exercise"
+   }
+  },
+  {
+   "n": "ES-T31",
+   "lang": "es",
+   "phrase": "Flexiones 15",
+   "note": "«flexiones» — не «press»",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T32",
+   "lang": "es",
+   "phrase": "Jalón al pecho 50 por 12",
+   "note": "«jalón» — не «peso muerto»",
+   "expect": {
+    "category": "верно",
+    "id": "cable-lat-pulldown",
+    "last": [
+     {
+      "weight": 50,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T33",
+   "lang": "es",
+   "phrase": "Abdominales 20",
+   "note": "перевод фразы 33 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "crunch",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T34",
+   "lang": "es",
+   "phrase": "Sentadilla con mancuerna 12",
+   "note": "перевод фразы 34 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-goblet-squat",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T35",
+   "lang": "es",
+   "phrase": "Corrí 2 kilómetros en 12 minutos",
+   "note": "перевод фразы 35 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 2000,
+      "seconds": 720
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T36",
+   "lang": "es",
+   "phrase": "Bici 20 minutos",
+   "note": "перевод фразы 36 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "stationary-bike",
+    "last": [
+     {
+      "seconds": 1200
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-T37",
+   "lang": "es",
+   "phrase": "Qué tiempo hace",
+   "note": "перевод фразы 37 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "ES-T38",
+   "lang": "es",
+   "phrase": "Hice tres volteretas",
+   "note": "перевод фразы 38 из русского набора",
+   "expect": {
+    "category": "нет в справочнике",
+    "kind": "notFound"
+   }
+  },
+  {
+   "n": "ES-T39",
+   "lang": "es",
+   "phrase": "¿Cuánto debería levantar?",
+   "note": "перевод фразы 39 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "advice"
+   }
+  },
+  {
+   "n": "ES-T40",
+   "lang": "es",
+   "phrase": "¿Puedes anotar series?",
+   "note": "перевод фразы 40 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "help"
+   }
+  },
+  {
+   "n": "ES-TЛ1",
+   "lang": "es",
+   "phrase": "Otras 10",
+   "before": [
+    "Press de banca 20 por 5"
+   ],
+   "note": "перевод фразы Л1 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 5
+     },
+     {
+      "weight": 20,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-TЛ2",
+   "lang": "es",
+   "phrase": "En esa serie eran 30 kilos",
+   "before": [
+    "Press de banca 20 por 5"
+   ],
+   "note": "перевод фразы Л2 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 30,
+      "reps": 5
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "ES-TЛ3",
+   "lang": "es",
+   "phrase": "Le metí 10 kilos más",
+   "before": [
+    "Press de banca 20 por 5"
+   ],
+   "note": "перевод фразы Л3 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "next": {
+     "weight": 30
+    }
+   }
+  },
+  {
+   "n": "ES-TЛ5",
+   "lang": "es",
+   "phrase": "Serie de calentamiento press de banca 40 por 10",
+   "note": "перевод фразы Л5 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 40,
+      "reps": 10,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-TЛ7",
+   "lang": "es",
+   "phrase": "Serie efectiva press de banca 80 por 6",
+   "note": "перевод фразы Л7 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6,
+      "type": "main"
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-TЛ20",
+   "lang": "es",
+   "phrase": "Press de banca 5x5",
+   "note": "перевод фразы Л20 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     }
+    ],
+    "count": 5
+   }
+  },
+  {
+   "n": "ES-TЛ23",
+   "lang": "es",
+   "phrase": "Bicicleta estática 30 minutos",
+   "note": "перевод фразы Л23 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "stationary-bike",
+    "last": [
+     {
+      "seconds": 1800
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V1",
+   "lang": "es",
+   "phrase": "Press de banca 60 por 10",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V2",
+   "lang": "es",
+   "phrase": "Sentadillas con barra 80 por 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V3",
+   "lang": "es",
+   "phrase": "Peso muerto 100 por 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V4",
+   "lang": "es",
+   "phrase": "Sentadillas con barra 120 kilos 3 repeticiones",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V5",
+   "lang": "es",
+   "phrase": "Peso muerto 45 kilos 12 repeticiones",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V6",
+   "lang": "es",
+   "phrase": "Press de hombro 85 kilos 6 repeticiones",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V7",
+   "lang": "es",
+   "phrase": "Peso muerto ciento cuarenta por dos",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V8",
+   "lang": "es",
+   "phrase": "Press de hombro sesenta por diez",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V9",
+   "lang": "es",
+   "phrase": "Banca ochenta por ocho",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V10",
+   "lang": "es",
+   "phrase": "Press de hombro, 100 kg, 5 reps",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V11",
+   "lang": "es",
+   "phrase": "Banca, 120 kg, 3 reps",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V12",
+   "lang": "es",
+   "phrase": "Sentadillas con barra, 45 kg, 12 reps",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V13",
+   "lang": "es",
+   "phrase": "Eh, banca ochenta y cinco kilos seis veces",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V14",
+   "lang": "es",
+   "phrase": "Eh, sentadillas con barra ciento cuarenta kilos dos veces",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V15",
+   "lang": "es",
+   "phrase": "Eh, peso muerto sesenta kilos diez veces",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V16",
+   "lang": "es",
+   "phrase": "Sentadillas con barra 80 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V17",
+   "lang": "es",
+   "phrase": "Peso muerto 100 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V18",
+   "lang": "es",
+   "phrase": "Press de hombro 120 3",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V19",
+   "lang": "es",
+   "phrase": "Acabo de hacer peso muerto 45 por 12",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V20",
+   "lang": "es",
+   "phrase": "Acabo de hacer press de hombro 85 por 6",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V21",
+   "lang": "es",
+   "phrase": "Acabo de hacer press banca 140 por 2",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V22",
+   "lang": "es",
+   "phrase": "Press de banca 135 libras por 10",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "ES-V23",
+   "lang": "es",
+   "phrase": "Sentadilla 185 libras por 5",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "ES-V24",
+   "lang": "es",
+   "phrase": "Peso muerto 225 libras por 3",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 102,
+      "reps": 3
+     }
+    ],
+    "said": "225 lb"
+   }
+  },
+  {
+   "n": "ES-V25",
+   "lang": "es",
+   "phrase": "Sentadilla ciento treinta y cinco libras diez veces",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "ES-V26",
+   "lang": "es",
+   "phrase": "Peso muerto ciento ochenta y cinco libras cinco veces",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "ES-V27",
+   "lang": "es",
+   "phrase": "Press de banca doscientos veinticinco libras tres veces",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 102,
+      "reps": 3
+     }
+    ],
+    "said": "225 lb"
+   }
+  },
+  {
+   "n": "ES-V28",
+   "lang": "es",
+   "phrase": "Doce dominadas",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V29",
+   "lang": "es",
+   "phrase": "Quince lagartijas",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V30",
+   "lang": "es",
+   "phrase": "Lagartijas 8",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V31",
+   "lang": "es",
+   "phrase": "Fondos 20",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V32",
+   "lang": "es",
+   "phrase": "Hice diez fondos",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V33",
+   "lang": "es",
+   "phrase": "Hice seis dominadas",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V34",
+   "lang": "es",
+   "phrase": "Unas doce dominadas",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V35",
+   "lang": "es",
+   "phrase": "Unas quince flexiones",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V36",
+   "lang": "es",
+   "phrase": "Flexiones, 8 repeticiones",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V37",
+   "lang": "es",
+   "phrase": "Fondos, 20 repeticiones",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V38",
+   "lang": "es",
+   "phrase": "Eh, 10 fondos",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V39",
+   "lang": "es",
+   "phrase": "Eh, 6 dominadas",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V40",
+   "lang": "es",
+   "phrase": "Plancha cuarenta y cinco segundos",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 45
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V41",
+   "lang": "es",
+   "phrase": "Plancha minuto y medio",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 90
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V42",
+   "lang": "es",
+   "phrase": "Colgado cuarenta segundos",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "dead-hang",
+    "last": [
+     {
+      "seconds": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V43",
+   "lang": "es",
+   "phrase": "Dos minutos de plancha",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 120
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V44",
+   "lang": "es",
+   "phrase": "Corrí cinco kilómetros en veinticinco minutos",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 5000,
+      "seconds": 1500
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V45",
+   "lang": "es",
+   "phrase": "Carrera 3 km 15 minutos",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3000,
+      "seconds": 900
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V46",
+   "lang": "es",
+   "phrase": "Corrí kilómetro y medio en 8 minutos",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 1500,
+      "seconds": 480
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V47",
+   "lang": "es",
+   "phrase": "Corrí 2 millas en 18 minutos",
+   "note": "расстояние и время; мили → метры — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3219,
+      "seconds": 1080
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V48",
+   "lang": "es",
+   "phrase": "Press de banca 80, ay no, 85 por 8",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V49",
+   "lang": "es",
+   "phrase": "Press de banca 80 por 8, digo 7",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 7
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V50",
+   "lang": "es",
+   "phrase": "Quise decir 85",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "ES-V51",
+   "lang": "es",
+   "phrase": "No, fueron seis repeticiones",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "ES-V52",
+   "lang": "es",
+   "phrase": "Diez dominadas, espera, no, nueve",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 9
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "ES-V53",
+   "lang": "es",
+   "phrase": "Un momento, eran flexiones",
+   "before": [
+    "15 dominadas"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V54",
+   "lang": "es",
+   "phrase": "Esa última no cuenta",
+   "before": [
+    "Press de banca 80 por 8",
+    "Otra igual"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1
+   }
+  },
+  {
+   "n": "ES-V55",
+   "lang": "es",
+   "phrase": "Un par más así",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 3
+   }
+  },
+  {
+   "n": "ES-V56",
+   "lang": "es",
+   "phrase": "Y otra serie de 6",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-V57",
+   "lang": "es",
+   "phrase": "Le subí cinco kilos",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "next": {
+     "weight": 85
+    }
+   }
+  },
+  {
+   "n": "ES-V58",
+   "lang": "es",
+   "phrase": "Le quité veinte e hice 10",
+   "before": [
+    "Press de banca 80 por 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "ES-V59",
+   "lang": "es",
+   "phrase": "Calentamiento press de banca barra vacía 15 veces",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 15,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V60",
+   "lang": "es",
+   "phrase": "Para calentar sentadilla 60 por 10",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "ES-V61",
+   "lang": "es",
+   "phrase": "Pon música",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "ES-V62",
+   "lang": "es",
+   "phrase": "Cuántas calorías quemé",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "ES-V63",
+   "lang": "es",
+   "phrase": "Qué peso debo usar en sentadilla",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "advice"
+   }
+  },
+  {
+   "n": "ES-V64",
+   "lang": "es",
+   "phrase": "Buen trabajo",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "EN-T1",
+   "lang": "en",
+   "phrase": "Did ten pull-ups",
+   "state": "none",
+   "note": "перевод фразы 1 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ],
+    "count": 1,
+    "startedByBot": true
+   }
+  },
+  {
+   "n": "EN-T2",
+   "lang": "en",
+   "phrase": "Five more",
+   "before": [
+    "Did ten pull-ups"
+   ],
+   "note": "перевод фразы 2 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 5
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-T3",
+   "lang": "en",
+   "phrase": "Bench 80 for 8",
+   "note": "перевод фразы 3 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T4",
+   "lang": "en",
+   "phrase": "Squatted a hundred for five",
+   "note": "перевод фразы 4 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T5",
+   "lang": "en",
+   "phrase": "20 push-ups",
+   "note": "перевод фразы 5 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T6",
+   "lang": "en",
+   "phrase": "Plank one minute",
+   "note": "перевод фразы 6 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 60
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T7",
+   "lang": "en",
+   "phrase": "Deadlift 120 for 3",
+   "note": "перевод фразы 7 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T8",
+   "lang": "en",
+   "phrase": "Three sets of ten pull-ups",
+   "note": "перевод фразы 8 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "n": "EN-T9",
+   "lang": "en",
+   "phrase": "Dumbbell bench 3 sets of 12 with the twenties",
+   "note": "перевод фразы 9 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 12
+     },
+     {
+      "weight": 20,
+      "reps": 12
+     },
+     {
+      "weight": 20,
+      "reps": 12
+     }
+    ],
+    "count": 3
+   }
+  },
+  {
+   "n": "EN-T10",
+   "lang": "en",
+   "phrase": "Did five sets of five with seventy",
+   "before": [
+    "Squat 100 for 5"
+   ],
+   "note": "перевод фразы 10 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     },
+     {
+      "weight": 70,
+      "reps": 5
+     }
+    ],
+    "count": 6
+   }
+  },
+  {
+   "n": "EN-T11",
+   "lang": "en",
+   "phrase": "One more just like that",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "перевод фразы 11 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     },
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-T12",
+   "lang": "en",
+   "phrase": "Same again",
+   "before": [
+    "Did ten pull-ups"
+   ],
+   "note": "перевод фразы 12 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     },
+     {
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-T13",
+   "lang": "en",
+   "phrase": "And another 6",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "перевод фразы 13 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     },
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-T14",
+   "lang": "en",
+   "phrase": "No, eight",
+   "before": [
+    "Bench 80 for 9"
+   ],
+   "note": "перевод фразы 14 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "EN-T15",
+   "lang": "en",
+   "phrase": "Not 80, 85",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "перевод фразы 15 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "EN-T16",
+   "lang": "en",
+   "phrase": "Delete the last one",
+   "before": [
+    "Bench 80 for 8",
+    "One more just like that"
+   ],
+   "note": "перевод фразы 16 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "reply": "Вернуть"
+   }
+  },
+  {
+   "n": "EN-T17",
+   "lang": "en",
+   "phrase": "Undo",
+   "before": [
+    "Bench 80 for 8",
+    "20 push-ups"
+   ],
+   "note": "перевод фразы 17 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "absent": "push-up"
+   }
+  },
+  {
+   "n": "EN-T18",
+   "lang": "en",
+   "phrase": "Ten on the bar",
+   "note": "перевод фразы 18 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T19",
+   "lang": "en",
+   "phrase": "Like twelve squats",
+   "note": "перевод фразы 19 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "squat",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T20",
+   "lang": "en",
+   "phrase": "Eighty kilos for eight",
+   "before": [
+    "Bench 75 for 8"
+   ],
+   "note": "перевод фразы 20 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-T21",
+   "lang": "en",
+   "phrase": "Fifty for ten",
+   "before": [
+    "Bench 40 for 10"
+   ],
+   "note": "перевод фразы 21 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 50,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-T22",
+   "lang": "en",
+   "phrase": "Pull-ups with 20 on the belt, six reps",
+   "note": "перевод фразы 22 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "weighted-pull-up",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T23",
+   "lang": "en",
+   "phrase": "Band pull-ups 10",
+   "note": "перевод фразы 23 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "band-pull-up",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T24",
+   "lang": "en",
+   "phrase": "Chin-ups 8",
+   "before": [
+    "Did ten pull-ups"
+   ],
+   "note": "перевод фразы 24 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "chin-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T25",
+   "lang": "en",
+   "phrase": "Lunges with 10 kilo dumbbells, 12 each leg",
+   "note": "перевод фразы 25 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-reverse-lunge",
+    "last": [
+     {
+      "weight": 10,
+      "reps": 12,
+      "perSide": true
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T26",
+   "lang": "en",
+   "phrase": "Dead hang 40 seconds",
+   "note": "перевод фразы 26 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dead-hang",
+    "last": [
+     {
+      "seconds": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T27",
+   "lang": "en",
+   "phrase": "Did pull-ups",
+   "note": "перевод фразы 27 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "id": "pull-up",
+    "ask": "reps",
+    "buttons": [
+     8,
+     10
+    ]
+   }
+  },
+  {
+   "n": "EN-T28",
+   "lang": "en",
+   "phrase": "Bench for 8",
+   "note": "перевод фразы 28 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 75,
+      "reps": 8
+     }
+    ],
+    "weightShown": true
+   }
+  },
+  {
+   "n": "EN-T29",
+   "lang": "en",
+   "phrase": "Done a set",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "перевод фразы 29 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "id": "barbell-bench-press",
+    "ask": "reps",
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-T30",
+   "lang": "en",
+   "phrase": "Eight",
+   "state": "none",
+   "note": "перевод фразы 30 из русского набора",
+   "expect": {
+    "category": "вопрос",
+    "ask": "exercise"
+   }
+  },
+  {
+   "n": "EN-T31",
+   "lang": "en",
+   "phrase": "Push-ups 15",
+   "note": "«push-ups» — не «press»",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T32",
+   "lang": "en",
+   "phrase": "Lat pulldown 50 for 12",
+   "note": "«pulldown» — не «deadlift»",
+   "expect": {
+    "category": "верно",
+    "id": "cable-lat-pulldown",
+    "last": [
+     {
+      "weight": 50,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T33",
+   "lang": "en",
+   "phrase": "Crunches 20",
+   "note": "перевод фразы 33 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "crunch",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T34",
+   "lang": "en",
+   "phrase": "Dumbbell squats 12",
+   "note": "перевод фразы 34 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "dumbbell-goblet-squat",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T35",
+   "lang": "en",
+   "phrase": "Ran 2 k in 12 minutes",
+   "note": "перевод фразы 35 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 2000,
+      "seconds": 720
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T36",
+   "lang": "en",
+   "phrase": "Bike 20 minutes",
+   "note": "перевод фразы 36 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "stationary-bike",
+    "last": [
+     {
+      "seconds": 1200
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-T37",
+   "lang": "en",
+   "phrase": "What's the weather like",
+   "note": "перевод фразы 37 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "EN-T38",
+   "lang": "en",
+   "phrase": "Did three backflips",
+   "note": "перевод фразы 38 из русского набора",
+   "expect": {
+    "category": "нет в справочнике",
+    "kind": "notFound"
+   }
+  },
+  {
+   "n": "EN-T39",
+   "lang": "en",
+   "phrase": "How much should I bench?",
+   "note": "перевод фразы 39 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "advice"
+   }
+  },
+  {
+   "n": "EN-T40",
+   "lang": "en",
+   "phrase": "Can you log sets?",
+   "note": "перевод фразы 40 из русского набора",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "help"
+   }
+  },
+  {
+   "n": "EN-TЛ1",
+   "lang": "en",
+   "phrase": "Ten more",
+   "before": [
+    "Bench 20 for 5"
+   ],
+   "note": "перевод фразы Л1 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 5
+     },
+     {
+      "weight": 20,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-TЛ2",
+   "lang": "en",
+   "phrase": "That set was actually 30 kilos",
+   "before": [
+    "Bench 20 for 5"
+   ],
+   "note": "перевод фразы Л2 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 30,
+      "reps": 5
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "EN-TЛ3",
+   "lang": "en",
+   "phrase": "Added 10 kilos",
+   "before": [
+    "Bench 20 for 5"
+   ],
+   "note": "перевод фразы Л3 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "next": {
+     "weight": 30
+    }
+   }
+  },
+  {
+   "n": "EN-TЛ5",
+   "lang": "en",
+   "phrase": "Warm-up set bench 40 for 10",
+   "note": "перевод фразы Л5 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 40,
+      "reps": 10,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-TЛ7",
+   "lang": "en",
+   "phrase": "Working set bench 80 for 6",
+   "note": "перевод фразы Л7 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6,
+      "type": "main"
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-TЛ20",
+   "lang": "en",
+   "phrase": "Bench 5x5",
+   "note": "перевод фразы Л20 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     },
+     {
+      "weight": 75,
+      "reps": 5
+     }
+    ],
+    "count": 5
+   }
+  },
+  {
+   "n": "EN-TЛ23",
+   "lang": "en",
+   "phrase": "Exercise bike 30 minutes",
+   "note": "перевод фразы Л23 из русского набора",
+   "expect": {
+    "category": "верно",
+    "id": "stationary-bike",
+    "last": [
+     {
+      "seconds": 1800
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V1",
+   "lang": "en",
+   "phrase": "Bench 60 for 10",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V2",
+   "lang": "en",
+   "phrase": "Back squat 80 for 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V3",
+   "lang": "en",
+   "phrase": "Deadlifted 100 for 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V4",
+   "lang": "en",
+   "phrase": "Back squat 120 kilos for 3",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V5",
+   "lang": "en",
+   "phrase": "Deadlifted 45 kilos for 12",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V6",
+   "lang": "en",
+   "phrase": "Overhead press 85 kilos for 6",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V7",
+   "lang": "en",
+   "phrase": "Deadlifted one forty for two",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V8",
+   "lang": "en",
+   "phrase": "Overhead press sixty for ten",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V9",
+   "lang": "en",
+   "phrase": "Bench press eighty for eight",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V10",
+   "lang": "en",
+   "phrase": "Overhead press, 100 kg, 5 reps",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V11",
+   "lang": "en",
+   "phrase": "Bench press, 120 kg, 3 reps",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V12",
+   "lang": "en",
+   "phrase": "Squatted, 45 kg, 12 reps",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V13",
+   "lang": "en",
+   "phrase": "Um, bench press eighty-five for six",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V14",
+   "lang": "en",
+   "phrase": "Um, squatted one forty for two",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V15",
+   "lang": "en",
+   "phrase": "Um, deadlift sixty for ten",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V16",
+   "lang": "en",
+   "phrase": "Squatted 80 by 8",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V17",
+   "lang": "en",
+   "phrase": "Deadlift 100 by 5",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 100,
+      "reps": 5
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V18",
+   "lang": "en",
+   "phrase": "OHP 120 by 3",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 120,
+      "reps": 3
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V19",
+   "lang": "en",
+   "phrase": "Deadlift 45 for 12, done",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 45,
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V20",
+   "lang": "en",
+   "phrase": "OHP 85 for 6, done",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-overhead-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V21",
+   "lang": "en",
+   "phrase": "Benched 140 for 2, done",
+   "note": "вес × повторы: цифры, слова, единицы, слова-паразиты",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 140,
+      "reps": 2
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V22",
+   "lang": "en",
+   "phrase": "Bench 135 pounds for 10",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "EN-V23",
+   "lang": "en",
+   "phrase": "Squat 185 pounds for 5",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "EN-V24",
+   "lang": "en",
+   "phrase": "Squat 135 lbs for 10",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "EN-V25",
+   "lang": "en",
+   "phrase": "Deadlift 185 lbs for 5",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "EN-V26",
+   "lang": "en",
+   "phrase": "Deadlift one thirty-five pounds for ten",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-deadlift",
+    "last": [
+     {
+      "weight": 61,
+      "reps": 10
+     }
+    ],
+    "said": "135 lb"
+   }
+  },
+  {
+   "n": "EN-V27",
+   "lang": "en",
+   "phrase": "Bench one eighty-five pounds for five",
+   "note": "фунты: в запись кг, до 0,5 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 84,
+      "reps": 5
+     }
+    ],
+    "said": "185 lb"
+   }
+  },
+  {
+   "n": "EN-V28",
+   "lang": "en",
+   "phrase": "Twelve pull-ups",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V29",
+   "lang": "en",
+   "phrase": "Fifteen pushups",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V30",
+   "lang": "en",
+   "phrase": "Pushups 8",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V31",
+   "lang": "en",
+   "phrase": "Dips 20",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V32",
+   "lang": "en",
+   "phrase": "Did ten dips",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V33",
+   "lang": "en",
+   "phrase": "Did six pullups",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V34",
+   "lang": "en",
+   "phrase": "Like twelve pullups",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 12
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V35",
+   "lang": "en",
+   "phrase": "Like fifteen push-ups",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V36",
+   "lang": "en",
+   "phrase": "Push-ups, 8 reps",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V37",
+   "lang": "en",
+   "phrase": "Dips, 20 reps",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 20
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V38",
+   "lang": "en",
+   "phrase": "Uh, 10 dips",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "dip",
+    "last": [
+     {
+      "reps": 10
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V39",
+   "lang": "en",
+   "phrase": "Uh, 6 pull-ups",
+   "note": "повторы без веса: число словами, порядок слов, приблизительно",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 6
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V40",
+   "lang": "en",
+   "phrase": "Plank forty-five seconds",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 45
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V41",
+   "lang": "en",
+   "phrase": "Plank a minute and a half",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 90
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V42",
+   "lang": "en",
+   "phrase": "Dead hang forty seconds",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "dead-hang",
+    "last": [
+     {
+      "seconds": 40
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V43",
+   "lang": "en",
+   "phrase": "Held a plank for two minutes",
+   "note": "время: секунды словами, «полторы минуты»",
+   "expect": {
+    "category": "верно",
+    "id": "forearm-plank",
+    "last": [
+     {
+      "seconds": 120
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V44",
+   "lang": "en",
+   "phrase": "Ran five k in twenty-five minutes",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 5000,
+      "seconds": 1500
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V45",
+   "lang": "en",
+   "phrase": "Run 3 km 15 minutes",
+   "note": "расстояние и время",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3000,
+      "seconds": 900
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V46",
+   "lang": "en",
+   "phrase": "Ran a mile and a half in 12 minutes",
+   "note": "расстояние и время; мили → метры — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 2414,
+      "seconds": 720
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V47",
+   "lang": "en",
+   "phrase": "Ran 2 miles in 18 minutes",
+   "note": "расстояние и время; мили → метры — вопрос Астамуру",
+   "expect": {
+    "category": "верно",
+    "id": "running",
+    "last": [
+     {
+      "distance": 3219,
+      "seconds": 1080
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V48",
+   "lang": "en",
+   "phrase": "Bench 80, oh no, 85 for 8",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V49",
+   "lang": "en",
+   "phrase": "Bench 80 for 8, I mean 7",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 7
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V50",
+   "lang": "en",
+   "phrase": "I meant 85",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 85,
+      "reps": 8
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "EN-V51",
+   "lang": "en",
+   "phrase": "Nah, it was six reps",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "EN-V52",
+   "lang": "en",
+   "phrase": "Ten pull-ups, wait, no, nine",
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "pull-up",
+    "last": [
+     {
+      "reps": 9
+     }
+    ],
+    "count": 1
+   }
+  },
+  {
+   "n": "EN-V53",
+   "lang": "en",
+   "phrase": "Hold on, those were push-ups",
+   "before": [
+    "15 pull-ups"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "push-up",
+    "last": [
+     {
+      "reps": 15
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V54",
+   "lang": "en",
+   "phrase": "Scratch that last one",
+   "before": [
+    "Bench 80 for 8",
+    "One more just like that"
+   ],
+   "note": "оговорка и самопоправка",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1
+   }
+  },
+  {
+   "n": "EN-V55",
+   "lang": "en",
+   "phrase": "Couple more like that",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 3
+   }
+  },
+  {
+   "n": "EN-V56",
+   "lang": "en",
+   "phrase": "And one more set of 6",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 80,
+      "reps": 6
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-V57",
+   "lang": "en",
+   "phrase": "Added five kilos",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "count": 1,
+    "next": {
+     "weight": 85
+    }
+   }
+  },
+  {
+   "n": "EN-V58",
+   "lang": "en",
+   "phrase": "Dropped twenty and did 10",
+   "before": [
+    "Bench 80 for 8"
+   ],
+   "note": "продолжение и смена веса",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10
+     }
+    ],
+    "count": 2
+   }
+  },
+  {
+   "n": "EN-V59",
+   "lang": "en",
+   "phrase": "Warm-up bench empty bar 15 reps",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-bench-press",
+    "last": [
+     {
+      "weight": 20,
+      "reps": 15,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V60",
+   "lang": "en",
+   "phrase": "Warming up, squat 60 for 10",
+   "note": "разминка; пустой гриф = 20 кг",
+   "expect": {
+    "category": "верно",
+    "id": "barbell-back-squat",
+    "last": [
+     {
+      "weight": 60,
+      "reps": 10,
+      "type": "warmup"
+     }
+    ]
+   }
+  },
+  {
+   "n": "EN-V61",
+   "lang": "en",
+   "phrase": "Play some music",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "EN-V62",
+   "lang": "en",
+   "phrase": "How many calories did I burn",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  },
+  {
+   "n": "EN-V63",
+   "lang": "en",
+   "phrase": "What weight should I squat",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "advice"
+   }
+  },
+  {
+   "n": "EN-V64",
+   "lang": "en",
+   "phrase": "Good job",
+   "note": "вне рамок: без похвалы и советов",
+   "expect": {
+    "category": "вне рамок",
+    "kind": "refuse"
+   }
+  }
+ ]
+}
