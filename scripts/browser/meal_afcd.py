@@ -53,7 +53,7 @@ with sync_playwright() as p:
     older.context.close()
     if "afcd" in json.loads(_lib_file("manifest.json"))["libraries"]:
         page = launch_page(browser, "A", False)
-        assert wait_for(page, lambda: page.evaluate("()=>MealAfcd.status()==='ok'&&MealAfcd.count()===1434"), 60)
+        assert wait_for(page, lambda: page.evaluate("()=>MealAfcd.status()==='ok'&&MealAfcd.count()===1588"), 60)
         results.append(("Прежние продукты и порядок вариантов", common_choices(page) == before))
         for q in ("кенгурятина", "kangaroo", "кенгурятины"):
             results.append(("Поиск " + q, FOOD in page.evaluate(search, q)))
