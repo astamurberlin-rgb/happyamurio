@@ -1,6 +1,6 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-13.1",
+  "revision": "2026-12-13.2",
   "updated": "2026-12-13",
   "libraries": {
     "bls": {
@@ -231,11 +231,11 @@
     },
     "afcd": {
       "version": "AFCD Release 3 · декабрь 2025 · русские названия 2026-12-13",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/0862018c1af3d4a426b6b39118e1c62f8ba7ce81/data/afcd-3.json.gz",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/48634824e781eff08e241b0675bf2b7a475c7490/data/afcd-3.json.gz",
       "encoding": "gzip",
-      "bytes": 4144374,
-      "sha256": "14aaea6407799bd2ae62ad16b02105038bcf119ca6afed246289b2f47a6a581e",
-      "foodCount": 1434,
+      "bytes": 4531474,
+      "sha256": "fa9f2cc90b2a30932a10f4b71b61f0b74f512c812ff22345a0725f56899d0494",
+      "foodCount": 1588,
       "notes": "data/AFCD.md"
     }
   }
