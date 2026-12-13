@@ -6,7 +6,7 @@ from common import _lib_file
 FOOD = "afcd:F004787"
 PAGE = "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd"
 LICENCE = "https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement"
-CREDIT = "© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025), https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd. Лицензия: FSANZ Data User Licence Agreement. Русские названия, порции и сопоставление показателей — Amurio Meal; FSANZ их не проверял и не одобрял. Данные австралийские и могут не подходить для других стран."
+CREDIT = "© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025). 1 434 продуктов."
 results, errors = [], []
 shots = Path(__file__).resolve().parents[2] / "bot-review" / "misha" / "afcd"
 search = "q=>searchLib(q).map(f=>f.id)"
@@ -102,6 +102,9 @@ with sync_playwright() as p:
             more.click()
         credit = slide.locator("#sourceFull-AFCD")
         results.append(("Точная атрибуция", credit.locator("p").first.text_content() == CREDIT))
+        full = credit.text_content()
+        results.append(("Изменения, страна и оговорка FSANZ", all(s in full for s in ("Данные изменены", "могут не подходить для других стран", "Оговорка FSANZ о данных"))))
+        results.append(("Без логотипа", credit.locator("img").count() == 0))
         results.append(("Ссылка на соглашение", credit.locator('a[href="' + LICENCE + '"]').count() == 1))
         credit.scroll_into_view_if_needed()
         photo(page, "settings")

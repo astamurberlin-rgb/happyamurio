@@ -67,9 +67,15 @@ function load(force){
  return pending;
 }
 
+var LICENCE='https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement';
+/* Атрибуция по лицензии FSANZ (Data User Licence Agreement): правообладатель и название базы, ссылка на лицензию,
+   оговорка о данных (Limitation of Data Statement, пункт 1), пометка об изменениях (4C), австралийские данные (4A). Логотипа FSANZ нет. */
 function settingsHTML(){
- return '<h3>'+TITLE+'</h3><p style="overflow-wrap:anywhere">© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025), <a target="_blank" rel="noopener noreferrer" href="https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd">https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd</a>. Лицензия: <a target="_blank" rel="noopener noreferrer" href="https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement">FSANZ Data User Licence Agreement</a>. Русские названия, порции и сопоставление показателей — Amurio Meal; FSANZ их не проверял и не одобрял. Данные австралийские и могут не подходить для других стран.</p>'+
- '<p>Данные могут отражать средний состав конкретных образцов на момент исследования. Состав разных партий и марок может существенно различаться в зависимости от сезона, обработки, происхождения ингредиентов и способа расчёта. FSANZ не гарантирует точность и пригодность данных для конкретной цели. См. Limitation of Data Statement и разделы 7–8 лицензии.</p>';
+ return '<h3>'+TITLE+'</h3><p>© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025).'+(state==='ok'?' '+list.length.toLocaleString('ru-RU')+' продуктов.':'')+'</p>'+
+ '<p>Данные изменены: русские названия, порции и сопоставление показателей добавил Amurio Meal. FSANZ их не проверял и не одобрял.</p>'+
+ '<p>Данные австралийские и могут не подходить для других стран.</p>'+
+ '<p>Оговорка FSANZ о данных: у баз состава продуктов есть ограничения. Число может быть средним составом конкретного образца на момент анализа. Состав разных партий и марок может заметно различаться из-за сезона, обработки, происхождения ингредиентов и способа расчёта.</p>'+
+ '<p><a href="'+LICENCE+'" target="_blank" rel="noopener noreferrer">Лицензия FSANZ ↗</a> · <a href="'+PAGE+'" target="_blank" rel="noopener noreferrer">Таблицы AFCD ↗</a></p>';
 }
 function infoHTML(f){
  if(!owns(f))return '';
