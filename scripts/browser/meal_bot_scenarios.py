@@ -5772,6 +5772,11 @@ S += [
     dict(id="Ав-10", clock=D, mode="rec", msgs=["эму 100 г", T("Эму, филе «веер», сырой")], want=[("эму", 100, {"fid":"usda:174476"})], fresh_catalog=True),
     dict(id="Ав-11", clock=D, mode="rec", msgs=["яблоко бонза"], want=[("яблоко бонза", 182, {"fid":"afcd:F000086"})], fresh_units=True, fresh_catalog=True),
     dict(id="Ав-12", clock=D, mode="rec", msgs=["эму филе веер сырое 100 г"], want=[("эму", 100, {"fid":"usda:174476"})], fresh_catalog=True),
+    # порции FSANZ AUSNUT 2023 (решение Астамура 13.12.2026): мера без граммов — мера FSANZ этого продукта
+    dict(id="Ав-13", clock=D, mode="rec", msgs=["филе баррамунди сырое"], want=[("баррамунди", 125, {"fid":"afcd:F000386"})], fresh_units=True, fresh_catalog=True),
+    dict(id="Ав-14", clock=D, mode="rec", msgs=["одно печенье анзак"], want=[("анзак", 17, {"fid":"afcd:F001164"})], fresh_units=True, fresh_catalog=True),
+    dict(id="Ав-15", clock=D, mode="rec", msgs=["банан кавендиш"], want=[("банан", 127.4, {"fid":"afcd:F000262"})], fresh_units=True, fresh_catalog=True),
+    dict(id="Ав-16", clock=D, mode="rec", msgs=["2 ломтика турецкого хлеба"], want=[("турецк", 54, {"fid":"afcd:F001671"})], fresh_units=True, fresh_catalog=True),
 ]
 
 # --- Codex, З30: навигация и настройки ---

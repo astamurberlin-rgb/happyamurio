@@ -92,8 +92,11 @@ if(!entry){
  assert.equal(missing,243444);
  assert.equal(zeros,77355);
  assert.equal(added,70);
- assert.equal(portions,213);
- assert.equal(measures.length,83);
+ assert.equal(portions,873);   // 213 «мл» по плотности AFCD + меры AUSNUT 2023 у 759 (решение Астамура 13.12.2026)
+ assert.equal(data.foods.filter(r=>r.portions.some(p=>p.source==='AUSNUT 2023')).length,759);
+ assert.equal(C.food('afcd:F000262').por['шт'],127.4);   // банан кавендиш, средний, FSANZ
+ assert.equal(win.MealPortions.match(C.food('afcd:F000262')),null);   // своя штука FSANZ важнее общей меры
+ assert.equal(measures.length,40);   // было 83: у 43 своя штука FSANZ
  assert.equal(win.MealPortions.match(C.food('afcd:F002266')),null);
  const apple=C.food('afcd:F000086');
  assert.equal(win.MealPortions.match(apple).measures['шт'],182);
@@ -101,7 +104,7 @@ if(!entry){
  const journal=win.HappySubstances.journal;
  assert.equal(new Set(journal.map(x=>x.title)).size,journal.length);
  const credit=C.settingsHTML().replace(/<[^>]*>/g,'');   // текст карточки согласован Астамуром 13.12.2026
- ['© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025).','Данные изменены:','Данные австралийские и могут не подходить для других стран.','Оговорка FSANZ о данных:','Limitation of Data Statement: There are limitations'].forEach(s=>assert.ok(credit.includes(s),s));
+ ['© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025).','Данные изменены:','Данные австралийские и могут не подходить для других стран.','Оговорка FSANZ о данных:','Limitation of Data Statement: There are limitations','Порции: FSANZ, AUSNUT 2023 – Food measures'].forEach(s=>assert.ok(credit.includes(s),s));
  assert.ok(C.settingsHTML().includes('href="'+data.source.licenseUrl+'"'));
  const kangaroo=C.food('afcd:F004787');
  assert.equal(C.footer(kangaroo),'AFCD Release 3 · FSANZ (Австралия)');

@@ -104,6 +104,7 @@ with sync_playwright() as p:
         results.append(("Точная атрибуция", credit.locator("p").first.text_content() == CREDIT))
         full = credit.text_content()
         results.append(("Изменения, страна и оговорка FSANZ", all(s in full for s in ("Данные изменены", "могут не подходить для других стран", "Оговорка FSANZ о данных", "Limitation of Data Statement: There are limitations"))))
+        results.append(("Порции: FSANZ, AUSNUT 2023", "Порции: FSANZ, AUSNUT 2023 – Food measures" in full))
         results.append(("Без логотипа", credit.locator("img").count() == 0))
         results.append(("Ссылка на соглашение", credit.locator('a[href="' + LICENCE + '"]').count() == 1))
         credit.scroll_into_view_if_needed()

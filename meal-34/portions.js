@@ -1141,6 +1141,8 @@ function match(f){
   return profile?records.find(function(r){return r.id===profile})||null:null;
  }
  if(f.catalogSource&&f.catalogSource!=='MEXT'&&f.catalogSource!=='CIQUAL'&&f.catalogSource!=='AFCD')return null;
+ /* AFCD: своя штука FSANZ (AUSNUT 2023) важнее общей средней меры Meal (решение Астамура 13.12.2026). */
+ if(f.catalogSource==='AFCD'&&f.por&&(f.por['шт']||f.por['маленький']||f.por['большой']))return null;
  var n=name(f);
  if(f.catalogSource==='AFCD'&&(!/\braw\b/i.test(f.names.en)||/\b(frozen|juice|dried|canned|pickled|powder|cooked|boiled|grilled|fried|blanched|baby|scallopini|squash|new potato)\b/i.test(f.names.en)))return null;
  if((f.catalogSource==='CIQUAL'||f.catalogSource==='AFCD')&&(!rawLike(f)||/цедра|сахарное яблоко|яблоко кешью|яблоко малайское/.test(n)))return null;
