@@ -68,7 +68,7 @@ function tdialRows(e,ei,p,status){
   // перерыв — строкой с номером после своего подхода.
   const units={weight:(typeof weightUnit==='function'?weightUnit(e):'кг'),reps:'повт.',distance:'м'},cols=typeof workoutFlowNoteCols==='function'?workoutFlowNoteCols(e,metrics).replace(/46px$/,'44px'):'';
   const html=e.sets.map((s,si)=>{
-    const name=setLabelText(e.sets,si),isLive=si===live;
+    const name=setLabelFull(e.sets,si),isLive=si===live;
     const time=isLive?`<b class="td-time live" data-tdial-live="${si}">${playerDisplay(tdialLiveSeconds(e,p,status),p.mode!=='stopwatch')}</b>`:`<span class="td-time">${setTimeInput(e,ei,si,s)}</span>`;
     const cells=metrics.map((key,j)=>(j?'<span class="set-x" aria-hidden="true">×</span>':'')+(key==='seconds'?time:setMetricInput(e,ei,si,key,s[key]||'',units[key],{weight:999,reps:10000,distance:100000}[key],key==='weight'?'.5':'1',metricName(key)))).join('');
     const rest=setRestSeconds(s)!=null||(si===e.sets.length-1&&s.restAfter)?(typeof wfRestRow==='function'?wfRestRow(e,ei,si,setRestSeconds(s)??60):''):'';

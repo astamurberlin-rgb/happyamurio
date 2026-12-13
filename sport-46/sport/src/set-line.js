@@ -49,9 +49,32 @@ function setLabelSplit(text){const m=/^(\d+) (.+)$/.exec(String(text||''));retur
 // Язык экрана (Астамур 11.12.2026): в поле и в списке подсказок название строки на языке экрана, в записи — по-русски,
 // как раньше (поля ввода слой перевода не трогает). Своё название без перевода показывается как есть.
 function setLabelShow(text){const I=window.HappyI18n;if(!I||!I.lang||I.lang==='ru'||typeof I.t!=='function')return text;try{return I.t(text)||text;}catch{return text;}}
+// Надпись целиком (Астамур 13.12.2026): фразу, куда код подставляет число или название, слой перевода по кусочкам не узнаёт —
+// «2 Подход» читал как количество («2 Sätze»), хвост « · выполнен» оставлял русским. sportPhrase берёт фразу из словаря
+// одной строкой с местами для подстановки («{n} подход» → «Satz {n}») и подставляет значения; русские значения переводит
+// по словарю. По-русски и там, где строки в словаре нет, — прежний русский текст. Только для показа: в записи текст русский.
+function sportPhrase(ru,vars){
+ const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m),I=window.HappyI18n;
+ if(!I||!I.lang||I.lang==='ru'||typeof I.t!=='function')return fill(ru,vars);
+ try{
+  const out=I.t(ru);if(!out||out===ru)return fill(ru,vars);
+  const shown={};for(const k in vars){const v=String(vars[k]);shown[k]=/[А-Яа-яЁё]/.test(v)?I.t(v)||v:v;}
+  return fill(out,shown);
+ }catch{return fill(ru,vars);}
+}
+// Одно русское слово — два смысла (Астамур 13.12.2026): «Отменить» у занятия — «Absagen», а не «Rückgängig» (вернуть назад).
+// В словаре строка «слово|смысл»; по-русски и без такой строки — само слово, его переведёт слой как обычно.
+function sportSense(ru,sense){const I=window.HappyI18n;if(!I||!I.lang||I.lang==='ru'||typeof I.t!=='function')return ru;try{const k=ru+'|'+sense,out=I.t(k);return !out||out===k||out.includes('|')?ru:out;}catch{return ru;}}
+// Название строки с номером для показа текстом: «2 Подход» → «Satz 2». Для поля ввода и записи — setLabelText, как раньше.
+function setLabelFull(sets,i){const p=setLabelSplit(setLabelText(sets,i));return p.num?sportPhrase('{n} {label}',{n:p.num,label:p.base}):setLabelShow(p.base);}
 function setLabelFromShown(text){const k=String(text||'').trim().toLowerCase();if(!k)return text;const hit=SET_LABEL_OPTIONS.find(o=>setLabelShow(o).toLowerCase()===k);return hit||text;}
-function setLabelPut(node,text){const p=setLabelSplit(text);node.value=setLabelShow(p.base);node.dataset.ruLabel=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;}
-function setLabelInput(attrs,text,label){const p=setLabelSplit(text);return `<span class="set-name-wrap" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} value="${esc(setLabelShow(p.base))}" data-ru-label="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
+// Номер после названия (Астамур 13.12.2026): по-английски, по-немецки и по-испански пишут «Set 2», «Satz 2», «Serie 2».
+// По-русски номер по-прежнему слева в своей ячейке. Поле сужается до названия, чтобы номер стоял сразу за ним.
+function setLabelNumAfter(){const I=window.HappyI18n;return !!(I&&I.lang&&I.lang!=='ru');}
+function setLabelWidth(shown){return 'width:'+(Array.from(String(shown||'')).length+1)+'ch';}
+function setLabelFit(node){const w=node.parentElement;if(!w?.classList.contains('set-name-wrap'))return;const after=setLabelNumAfter()&&!!w.dataset.num;w.classList.toggle('num-after',after);node.style.width=after?setLabelWidth(node.value).slice(6):'';}
+function setLabelPut(node,text){const p=setLabelSplit(text);node.value=setLabelShow(p.base);node.dataset.ruLabel=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;setLabelFit(node);}
+function setLabelInput(attrs,text,label){const p=setLabelSplit(text),shown=setLabelShow(p.base),after=setLabelNumAfter()&&!!p.num;return `<span class="set-name-wrap${after?' num-after':''}" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} ${after?`style="${setLabelWidth(shown)}"`:''} value="${esc(shown)}" data-ru-label="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
 
 // Столбик 42px; число длиннее — столбик шире, у всех строк упражнения одинаковый.
 function setLineValueText(s,key){const v=Number(s?.[key]||0);return key==='seconds'?sportDurationValue(v):v?String(v):'—';}
@@ -330,7 +353,7 @@ function setMarkCopied(s){if(!s)return;const keys=['weight','reps','distance','s
 window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-plan-value]')||String(i.value).trim()==='')return;const root=i.closest('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),s=draft?.sets[Number(i.dataset.planIndex)];if(s?.prevKeys){s.prevKeys=s.prevKeys.filter(k=>k!==i.dataset.planValue);if(!s.prevKeys.length)delete s.prevKeys;}i.classList.remove('set-prev');},true);
 
 // Сменили язык — названия строк в полях на новом языке (поле в фокусе не трогаем).
-window.addEventListener('happy-language',()=>{for(const n of document.querySelectorAll('.set-name[data-ru-label]'))if(n!==document.activeElement)n.value=setLabelShow(n.dataset.ruLabel);setMinUnit();});
+window.addEventListener('happy-language',()=>{for(const n of document.querySelectorAll('.set-name[data-ru-label]'))if(n!==document.activeElement){n.value=setLabelShow(n.dataset.ruLabel);setLabelFit(n);}setMinUnit();});
 // «мин» после времени в строке подхода рисует стиль (workout-flow.css) — слово берём из словаря языка экрана.
 function setMinUnit(){try{document.documentElement.style.setProperty('--sport-min-word',JSON.stringify(setLabelShow('мин')));}catch{}}
 setMinUnit();
