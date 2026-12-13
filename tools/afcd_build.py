@@ -36,10 +36,6 @@ GROUPS = ('Безалкогольные напитки|Зерновые и пр�
           'Заменители молока и мяса|Супы|Семена и орехи|Соусы и приправы|Овощи|Бобовые|Закуски|'
           'Сахар и сладкие продукты|Кондитерские изделия и батончики|Алкогольные напитки|Специальное питание|'
           'Прочие продукты|Детское питание|Рептилии, земноводные и насекомые').split('|')
-NZ = re.compile(r'(?:New Zealand|\bNZ)\s*(?:Food|FC|20\d\d)|FOODfiles|tables from NZ|Athar|foodcomposition\.co\.nz', re.I)
-# Nutrients carried from a named donor in Sampling Details, without a recipe key.
-CARRY = {'F009115': 'F009125', 'F006165': 'F006163', 'F009880': 'F007619',
-         'F002514': 'F002522', 'F004815': 'F004816'}
 
 
 def require(test, message):
@@ -76,23 +72,6 @@ def sheet(path, n):
                 if cells:
                     yield cells
                 row.clear()
-
-
-def exclude(details, recipes):
-    rejected = {k: 'NZ' for k, r in details.items() if NZ.search(r[5])}
-    require(len(rejected) == 100 and set(CARRY.values()) <= rejected.keys(), 'Check NZ sources')
-    rejected.update(CARRY)
-    for r in recipes:
-        require(r[0] in details and r[3] in details, f'Unknown recipe key {r[:4]}')
-    while True:
-        n = len(rejected)
-        for r in recipes:
-            if r[3] in rejected:
-                rejected.setdefault(r[0], r[3])
-        if len(rejected) == n:
-            break
-    require(len(rejected) == 154, 'NZ dependencies changed')
-    return rejected
 
 
 def load(name):
@@ -166,11 +145,12 @@ def build(src, out):
     require(details.keys() == profiles.keys() and len(details) == 1588, 'Key mismatch')
     require(liquids.keys() == {k for k, r in details.items() if number(r[8])}, 'Density mismatch')
     recipes = list(sheet(paths['Recipes'], 2))[2:]
-    rejected = exclude(details, recipes)
+    for r in recipes:
+        require(r[0] in details and r[3] in details, f'Unknown recipe key {r[:4]}')
     names = load('names-ru')
     translations = {r['code']: r for r in names}
     comparisons = load('matches')
-    expected = details.keys() - rejected.keys()
+    expected = details.keys()
     require(len(names) == len(translations) and translations.keys() == expected == comparisons.keys(), 'Translation keys')
     definitions = load('nutrients')
     require(len(definitions) == len(table[1]) - 4 == 268, 'Column count')
@@ -214,8 +194,7 @@ def build(src, out):
     source = dict(id='AFCD', revision=20251223, url=PAGE, files=links,
                   license='FSANZ Data User Licence Agreement (based on CC BY-SA 3.0 Australia)',
                   licenseUrl=LICENSE, attribution=CREDIT, limitations=LIMIT,
-                  notice='Australian data may not be appropriate for use in other countries.',
-                  excluded=sorted(rejected))
+                  notice='Australian data may not be appropriate for use in other countries.')
     payload = dict(version=VERSION, source=source, nutrientDefinitions=definitions, groups=groups, foods=foods)
     raw = json.dumps(payload, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
     out.mkdir(parents=True, exist_ok=True)
@@ -223,7 +202,7 @@ def build(src, out):
     with target.open('wb') as fp, gzip.GzipFile(filename='', mode='wb', fileobj=fp, mtime=0, compresslevel=9) as z:
         z.write(raw)
     require(gzip.decompress(target.read_bytes()) == raw, 'gzip')
-    print(dict(foods=len(foods), excluded=len(rejected), **stats))
+    print(dict(foods=len(foods), **stats))
     print(len(raw), hashlib.sha256(raw).hexdigest())
 
 

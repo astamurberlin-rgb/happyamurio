@@ -10,11 +10,91 @@
   ]
  },
  {
+  "code": "F002963",
+  "en": "Cinnamon, dried, ground",
+  "ru": "Корица, сушёная, молотая",
+  "aliases": [
+   "Cinnamon, dried, ground",
+   "корица молотая",
+   "сушёный",
+   "молотый"
+  ]
+ },
+ {
+  "code": "F002893",
+  "en": "Chilli (chili), dried, ground",
+  "ru": "Перец чили, сушёный, молотый",
+  "aliases": [
+   "Chilli (chili), dried, ground",
+   "молотый чили",
+   "острый перец",
+   "сушёный",
+   "молотый"
+  ]
+ },
+ {
+  "code": "F002970",
+  "en": "Cloves, dried, ground",
+  "ru": "Гвоздика, сушёная, молотая",
+  "aliases": [
+   "Cloves, dried, ground",
+   "гвоздика молотая",
+   "сушёный",
+   "молотый"
+  ]
+ },
+ {
+  "code": "F003190",
+  "en": "Coriander seed, dried, ground",
+  "ru": "Семена кориандра, сушёные, молотые",
+  "aliases": [
+   "Coriander seed, dried, ground",
+   "молотый кориандр",
+   "семена кинзы",
+   "сушёный",
+   "молотый"
+  ]
+ },
+ {
+  "code": "F003327",
+  "en": "Cumin (cummin) seed, dried, ground",
+  "ru": "Семена зиры, сушёные, молотые",
+  "aliases": [
+   "Cumin (cummin) seed, dried, ground",
+   "кумин",
+   "молотая зира",
+   "сушёный",
+   "молотый"
+  ]
+ },
+ {
   "code": "F003337",
   "en": "Curry powder",
   "ru": "Карри в порошке",
   "aliases": [
    "Curry powder"
+  ]
+ },
+ {
+  "code": "F003821",
+  "en": "Fenugreek seed, dried",
+  "ru": "Семена пажитника, сушёные",
+  "aliases": [
+   "Fenugreek seed, dried",
+   "фенугрек",
+   "шамбала",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F004210",
+  "en": "Ginger, dried, ground",
+  "ru": "Имбирь, сушёный, молотый",
+  "aliases": [
+   "Ginger, dried, ground",
+   "имбирный порошок",
+   "сушёный",
+   "молотый"
   ]
  },
  {
@@ -26,12 +106,84 @@
   ]
  },
  {
+  "code": "F006118",
+  "en": "Nutmeg, dried, ground",
+  "ru": "Мускатный орех, сушёный, молотый",
+  "aliases": [
+   "Nutmeg, dried, ground",
+   "молотый мускатный орех",
+   "сушёный",
+   "молотый"
+  ]
+ },
+ {
   "code": "F006281",
   "en": "Oregano, dried",
   "ru": "Орегано, сушёное",
   "aliases": [
    "Oregano, dried",
    "сушёный"
+  ]
+ },
+ {
+  "code": "F006316",
+  "en": "Paprika, dry powder",
+  "ru": "Паприка, сухой порошок",
+  "aliases": [
+   "Paprika, dry powder",
+   "молотая паприка"
+  ]
+ },
+ {
+  "code": "F006618",
+  "en": "Pepper, black, ground",
+  "ru": "Перец, чёрный, молотый",
+  "aliases": [
+   "Pepper, black, ground",
+   "чёрный молотый перец",
+   "молотый"
+  ]
+ },
+ {
+  "code": "F007715",
+  "en": "Rosemary, dried",
+  "ru": "Розмарин, сушёный",
+  "aliases": [
+   "Rosemary, dried",
+   "сухой розмарин",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F007726",
+  "en": "Sage, dried",
+  "ru": "Шалфей, сушёный",
+  "aliases": [
+   "Sage, dried",
+   "сухой шалфей",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F009160",
+  "en": "Thyme, dried, ground",
+  "ru": "Тимьян, сушёный, молотый",
+  "aliases": [
+   "Thyme, dried, ground",
+   "чабрец",
+   "сушёный",
+   "молотый"
+  ]
+ },
+ {
+  "code": "F009335",
+  "en": "Turmeric, dried, ground",
+  "ru": "Куркума, сушёная, молотая",
+  "aliases": [
+   "Turmeric, dried, ground",
+   "куркума в порошке",
+   "сушёный",
+   "молотый"
   ]
  },
  {
@@ -59,11 +211,49 @@
   ]
  },
  {
+  "code": "F008933",
+  "en": "Stock, dry powder or cube",
+  "ru": "Бульон, сухой, в порошке или кубиках",
+  "aliases": [
+   "Stock, dry powder or cube",
+   "бульонный кубик",
+   "бульонный порошок"
+  ]
+ },
+ {
+  "code": "F008936",
+  "en": "Stock, liquid, all flavours (except fish), prepared from commercial powder or cube",
+  "ru": "Бульон, готовый из покупного порошка или кубика, любой, кроме рыбного",
+  "aliases": [
+   "Stock, liquid, all flavours (except fish), prepared from commercial powder or cube",
+   "бульон из кубика"
+  ]
+ },
+ {
   "code": "F009072",
   "en": "Taco seasoning mix, chilli-based",
   "ru": "Приправа для тако, на основе перца чили",
   "aliases": [
    "Taco seasoning mix, chilli-based"
+  ]
+ },
+ {
+  "code": "F000247",
+  "en": "Baking powder, dry powder",
+  "ru": "Разрыхлитель теста, сухой порошок",
+  "aliases": [
+   "Baking powder, dry powder",
+   "пекарский порошок"
+  ]
+ },
+ {
+  "code": "F000248",
+  "en": "Baking soda (bicarbonate), dry powder",
+  "ru": "Сода пищевая, сухой порошок",
+  "aliases": [
+   "Baking soda (bicarbonate), dry powder",
+   "гидрокарбонат натрия",
+   "бикарбонат натрия"
   ]
  },
  {
@@ -104,6 +294,15 @@
   "ru": "Экстракт стручков ванили",
   "aliases": [
    "Vanilla bean extract"
+  ]
+ },
+ {
+  "code": "F009606",
+  "en": "Yeast, dry powder",
+  "ru": "Дрожжи, сухие, в порошке",
+  "aliases": [
+   "Yeast, dry powder",
+   "сухие дрожжи"
   ]
  },
  {
@@ -743,6 +942,26 @@
   ]
  },
  {
+  "code": "F009125",
+  "en": "Tea, regular, black, brewed from leaf or teabags, without milk",
+  "ru": "Чай, чёрный, обычный, заваренный из листьев или пакетиков, без молока",
+  "aliases": [
+   "Tea, regular, black, brewed from leaf or teabags, without milk",
+   "чёрный чай",
+   "чай без молока"
+  ]
+ },
+ {
+  "code": "F009115",
+  "en": "Tea, black, brewed from leaf or teabags, decaffeinated",
+  "ru": "Чай, чёрный, заваренный из листьев или пакетиков, без кофеина",
+  "aliases": [
+   "Tea, black, brewed from leaf or teabags, decaffeinated",
+   "чай без кофеина",
+   "декофеинизированный чай"
+  ]
+ },
+ {
   "code": "F009117",
   "en": "Tea, green, plain, without milk",
   "ru": "Чай, зелёный, без добавок, без молока",
@@ -937,6 +1156,17 @@
   ]
  },
  {
+  "code": "F001165",
+  "en": "Biscuit, sweet, Anzac style, homemade from basic ingredients",
+  "ru": "Печенье, сладкое, «Анзак», домашнего приготовления из базовых ингредиентов",
+  "aliases": [
+   "Biscuit, sweet, Anzac style, homemade from basic ingredients",
+   "анзак",
+   "anzac",
+   "печенье анзак"
+  ]
+ },
+ {
   "code": "F001195",
   "en": "Biscuit, sweet, ginger flavoured, commercial",
   "ru": "Печенье, сладкое, со вкусом имбиря, промышленного производства",
@@ -993,6 +1223,16 @@
   ]
  },
  {
+  "code": "F001170",
+  "en": "Biscuit, sweet, chocolate chip or coated",
+  "ru": "Печенье, сладкое, с кусочками шоколада или в шоколадной глазури",
+  "aliases": [
+   "Biscuit, sweet, chocolate chip or coated",
+   "шоколадное печенье",
+   "печенье с шоколадной крошкой"
+  ]
+ },
+ {
   "code": "F001174",
   "en": "Biscuit, sweet, chocolate chip, homemade from basic ingredients, fat not further defined",
   "ru": "Печенье, сладкое, с кусочками шоколада, домашнего приготовления из базовых ингредиентов, вид жира не уточнён",
@@ -1038,6 +1278,16 @@
   "ru": "Печенье, сладкое, для завтрака, с сухофруктами или без них",
   "aliases": [
    "Biscuit, sweet, breakfast style, with or without dried fruit"
+  ]
+ },
+ {
+  "code": "F003095",
+  "en": "Cone, wafer style, for ice cream",
+  "ru": "Рожок вафельный для мороженого",
+  "aliases": [
+   "Cone, wafer style, for ice cream",
+   "вафельный конус",
+   "вафельный рожок"
   ]
  },
  {
@@ -1430,6 +1680,16 @@
   ]
  },
  {
+  "code": "F001939",
+  "en": "Bun, sweet, with dried fruit, iced",
+  "ru": "Булочка, сладкая, с сухофруктами и глазурью",
+  "aliases": [
+   "Bun, sweet, with dried fruit, iced",
+   "булочка с сухофруктами",
+   "сушёный"
+  ]
+ },
+ {
   "code": "F003313",
   "en": "Crumpet, from white flour, toasted",
   "ru": "Крампет, из белой муки, поджаренный",
@@ -1451,6 +1711,28 @@
   "ru": "Маффин, английский, из белой муки, поджаренный",
   "aliases": [
    "Muffin, English style, from white flour, toasted"
+  ]
+ },
+ {
+  "code": "F005897",
+  "en": "Muffin, English style, from white flour, added dried fruit, toasted",
+  "ru": "Маффин английский, из белой муки, с сухофруктами, поджаренный",
+  "aliases": [
+   "Muffin, English style, from white flour, added dried fruit, toasted",
+   "английская булочка",
+   "английский маффин",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F001688",
+  "en": "Breakfast cereal, beverage, non-chocolate flavours, added vitamins & minerals (Up & Go)",
+  "ru": "Злаковый напиток для завтрака, все вкусы, кроме шоколадного, с витаминами и минералами (Up & Go)",
+  "aliases": [
+   "Breakfast cereal, beverage, non-chocolate flavours, added vitamins & minerals (Up & Go)",
+   "up and go",
+   "up&go",
+   "жидкий завтрак"
   ]
  },
  {
@@ -1662,11 +1944,41 @@
   ]
  },
  {
+  "code": "F001376",
+  "en": "Bread, banana, homemade",
+  "ru": "Хлеб, банановый, домашнего приготовления",
+  "aliases": [
+   "Bread, banana, homemade",
+   "банановый хлеб",
+   "банановый кекс"
+  ]
+ },
+ {
   "code": "F008273",
   "en": "Slice, brownie, chocolate, without nuts, commercial",
   "ru": "Пирожное, брауни, шоколадное, без орехов, промышленного производства",
   "aliases": [
    "Slice, brownie, chocolate, without nuts, commercial"
+  ]
+ },
+ {
+  "code": "F008272",
+  "en": "Slice, brownie, chocolate, with nuts, homemade",
+  "ru": "Брауни, шоколадный, с орехами, домашнего приготовления",
+  "aliases": [
+   "Slice, brownie, chocolate, with nuts, homemade",
+   "шоколадный брауни",
+   "брауни с орехами"
+  ]
+ },
+ {
+  "code": "F008278",
+  "en": "Slice, caramel",
+  "ru": "Пирожное «Карамельный слайс»",
+  "aliases": [
+   "Slice, caramel",
+   "карамельное пирожное",
+   "caramel slice"
   ]
  },
  {
@@ -1686,6 +1998,24 @@
   ]
  },
  {
+  "code": "F002102",
+  "en": "Cake, carrot, homemade, uniced",
+  "ru": "Торт, морковный, домашнего приготовления, без глазури",
+  "aliases": [
+   "Cake, carrot, homemade, uniced",
+   "морковный торт"
+  ]
+ },
+ {
+  "code": "F002101",
+  "en": "Cake, carrot, homemade, iced",
+  "ru": "Торт, морковный, домашнего приготовления, с глазурью",
+  "aliases": [
+   "Cake, carrot, homemade, iced",
+   "морковный торт"
+  ]
+ },
+ {
   "code": "F002112",
   "en": "Cake, chocolate, homemade, uniced",
   "ru": "Торт, шоколадный, домашнего приготовления, без глазури",
@@ -1699,6 +2029,16 @@
   "ru": "Торт, шоколадный, домашнего приготовления, с глазурью",
   "aliases": [
    "Cake, chocolate, homemade, iced"
+  ]
+ },
+ {
+  "code": "F002150",
+  "en": "Cake, fruit, homemade, uniced",
+  "ru": "Кекс, фруктовый, домашнего приготовления, без глазури",
+  "aliases": [
+   "Cake, fruit, homemade, uniced",
+   "фруктовый кекс",
+   "фруктовый торт"
   ]
  },
  {
@@ -1718,6 +2058,28 @@
   "ru": "Торт, «Мад-кейк», из тёмного шоколада, промышленного производства, с глазурью из шоколадного ганаша",
   "aliases": [
    "Cake, mud, dark chocolate, commercial, chocolate ganache icing"
+  ]
+ },
+ {
+  "code": "F002165",
+  "en": "Cake, mud, dark chocolate, homemade, uniced",
+  "ru": "Торт, «Мад-кейк», из тёмного шоколада, домашнего приготовления, без глазури",
+  "aliases": [
+   "Cake, mud, dark chocolate, homemade, uniced",
+   "мад кейк",
+   "mud cake",
+   "шоколадный торт"
+  ]
+ },
+ {
+  "code": "F002164",
+  "en": "Cake, mud, dark chocolate, homemade, chocolate ganache icing",
+  "ru": "Торт, «Мад-кейк», из тёмного шоколада, домашнего приготовления, с глазурью из шоколадного ганаша",
+  "aliases": [
+   "Cake, mud, dark chocolate, homemade, chocolate ganache icing",
+   "мад кейк",
+   "mud cake",
+   "торт с ганашем"
   ]
  },
  {
@@ -1766,6 +2128,16 @@
   "ru": "Торт, бисквит, без добавок, промышленного производства, без глазури, с начинкой из джема и сливок",
   "aliases": [
    "Cake, sponge, plain, commercial, uniced, filled with jam & cream"
+  ]
+ },
+ {
+  "code": "F002088",
+  "en": "Cake or cupcake, sponge, plain, commercial, iced, unfilled",
+  "ru": "Торт или кекс, бисквитный, обычный, промышленного производства, с глазурью, без начинки",
+  "aliases": [
+   "Cake or cupcake, sponge, plain, commercial, iced, unfilled",
+   "бисквит",
+   "капкейк"
   ]
  },
  {
@@ -1841,6 +2213,29 @@
   ]
  },
  {
+  "code": "F007512",
+  "en": "Pudding, plum, steamed or boiled, homemade",
+  "ru": "Пудинг, рождественский, на пару или варёный, домашнего приготовления",
+  "aliases": [
+   "Pudding, plum, steamed or boiled, homemade",
+   "плам-пудинг",
+   "сливовый пудинг",
+   "plum pudding",
+   "варёный"
+  ]
+ },
+ {
+  "code": "F007529",
+  "en": "Pudding, sticky date, homemade",
+  "ru": "Пудинг, финиковый, липкий, домашнего приготовления",
+  "aliases": [
+   "Pudding, sticky date, homemade",
+   "финиковый пудинг",
+   "sticky date pudding",
+   "стики дейт"
+  ]
+ },
+ {
   "code": "F008173",
   "en": "Scone, plain, commercial",
   "ru": "Скон, без добавок, промышленного производства",
@@ -1854,6 +2249,16 @@
   "ru": "Скон, без добавок, домашнего приготовления",
   "aliases": [
    "Scone, plain, homemade"
+  ]
+ },
+ {
+  "code": "F008172",
+  "en": "Scone, fruit, commercial",
+  "ru": "Скон, с фруктами, промышленного производства",
+  "aliases": [
+   "Scone, fruit, commercial",
+   "фруктовый скон",
+   "скон с сухофруктами"
   ]
  },
  {
@@ -1926,6 +2331,24 @@
   ]
  },
  {
+  "code": "F007729",
+  "en": "Sago, dry, uncooked",
+  "ru": "Саго, сухое, без тепловой обработки",
+  "aliases": [
+   "Sago, dry, uncooked",
+   "крупа саго"
+  ]
+ },
+ {
+  "code": "F007728",
+  "en": "Sago, cooked in water, no added salt",
+  "ru": "Саго, сваренное на воде, без добавления соли",
+  "aliases": [
+   "Sago, cooked in water, no added salt",
+   "варёное саго"
+  ]
+ },
+ {
   "code": "F003230",
   "en": "Cornmeal (polenta), uncooked",
   "ru": "Кукурузная крупа (полента), сырая",
@@ -1980,6 +2403,16 @@
   ]
  },
  {
+  "code": "F005279",
+  "en": "Maize, grits, uncooked",
+  "ru": "Крупа кукурузная, без тепловой обработки",
+  "aliases": [
+   "Maize, grits, uncooked",
+   "кукурузная крупа",
+   "гритс"
+  ]
+ },
+ {
   "code": "F006134",
   "en": "Oat bran, unprocessed, uncooked",
   "ru": "Овсяные отруби, необработанные, сырые",
@@ -2022,6 +2455,56 @@
   "aliases": [
    "Psyllium, uncooked",
    "сырой"
+  ]
+ },
+ {
+  "code": "F007593",
+  "en": "Quinoa, black, uncooked",
+  "ru": "Киноа, чёрная, без тепловой обработки",
+  "aliases": [
+   "Quinoa, black, uncooked",
+   "чёрная киноа",
+   "кинва"
+  ]
+ },
+ {
+  "code": "F007597",
+  "en": "Quinoa, red, uncooked",
+  "ru": "Киноа, красная, без тепловой обработки",
+  "aliases": [
+   "Quinoa, red, uncooked",
+   "красная киноа",
+   "кинва"
+  ]
+ },
+ {
+  "code": "F007599",
+  "en": "Quinoa, white, uncooked",
+  "ru": "Киноа, белая, без тепловой обработки",
+  "aliases": [
+   "Quinoa, white, uncooked",
+   "белая киноа",
+   "кинва"
+  ]
+ },
+ {
+  "code": "F007598",
+  "en": "Quinoa, uncooked",
+  "ru": "Киноа, без тепловой обработки",
+  "aliases": [
+   "Quinoa, uncooked",
+   "кинва",
+   "крупа киноа"
+  ]
+ },
+ {
+  "code": "F007596",
+  "en": "Quinoa, cooked in water, no added salt",
+  "ru": "Киноа, сваренная на воде, без добавления соли",
+  "aliases": [
+   "Quinoa, cooked in water, no added salt",
+   "варёная киноа",
+   "кинва"
   ]
  },
  {
@@ -2070,6 +2553,27 @@
   ]
  },
  {
+  "code": "F008222",
+  "en": "Semolina, uncooked",
+  "ru": "Крупа манная, без тепловой обработки",
+  "aliases": [
+   "Semolina, uncooked",
+   "манка",
+   "манная крупа"
+  ]
+ },
+ {
+  "code": "F008220",
+  "en": "Semolina, boiled, no added fat or salt",
+  "ru": "Крупа манная, варёная, без добавления жира и соли",
+  "aliases": [
+   "Semolina, boiled, no added fat or salt",
+   "манная каша",
+   "манка",
+   "варёный"
+  ]
+ },
+ {
   "code": "F008745",
   "en": "Spelt, uncooked",
   "ru": "Спельта, сырая",
@@ -2084,6 +2588,27 @@
   "ru": "Спельта, варёная, без добавления жира и соли",
   "aliases": [
    "Spelt, boiled, no added fat or salt",
+   "варёный"
+  ]
+ },
+ {
+  "code": "F009090",
+  "en": "Tapioca, pearl or seed style, uncooked",
+  "ru": "Тапиока, в крупных или мелких шариках, без тепловой обработки",
+  "aliases": [
+   "Tapioca, pearl or seed style, uncooked",
+   "жемчужины тапиоки",
+   "шарики тапиоки"
+  ]
+ },
+ {
+  "code": "F009089",
+  "en": "Tapioca, pearl or seed style, boiled, no added fat or salt",
+  "ru": "Тапиока, в крупных или мелких шариках, варёная, без добавления жира и соли",
+  "aliases": [
+   "Tapioca, pearl or seed style, boiled, no added fat or salt",
+   "жемчужины тапиоки",
+   "варёная тапиока",
    "варёный"
   ]
  },
@@ -2111,6 +2636,16 @@
   "ru": "Зародыши пшеницы",
   "aliases": [
    "Wheat germ"
+  ]
+ },
+ {
+  "code": "F007682",
+  "en": "Rice, white, uncooked",
+  "ru": "Рис, белый, без тепловой обработки",
+  "aliases": [
+   "Rice, white, uncooked",
+   "белый рис",
+   "сухой рис"
   ]
  },
  {
@@ -2166,6 +2701,16 @@
   ]
  },
  {
+  "code": "F007639",
+  "en": "Rice paper wrapper, soaked in water",
+  "ru": "Рисовая бумага для рулетиков, размоченная в воде",
+  "aliases": [
+   "Rice paper wrapper, soaked in water",
+   "рисовая обёртка",
+   "рисовая бумага"
+  ]
+ },
+ {
   "code": "F007666",
   "en": "Rice, white, fried with bacon or ham, egg, prawns & vegetables ",
   "ru": "Рис, белый, жареный с беконом или ветчиной, яйцом, креветками и овощами",
@@ -2175,11 +2720,32 @@
   ]
  },
  {
+  "code": "F003983",
+  "en": "Flour, arrowroot",
+  "ru": "Мука из аррорута",
+  "aliases": [
+   "Flour, arrowroot",
+   "арроурут",
+   "марантовый крахмал",
+   "аррорут"
+  ]
+ },
+ {
   "code": "F003988",
   "en": "Flour, cornflour, from maize starch",
   "ru": "Кукурузная мука, из кукурузного крахмала",
   "aliases": [
    "Flour, cornflour, from maize starch"
+  ]
+ },
+ {
+  "code": "F003989",
+  "en": "Flour, cornflour, from maize & wheat starch",
+  "ru": "Крахмал, смесь кукурузного и пшеничного",
+  "aliases": [
+   "Flour, cornflour, from maize & wheat starch",
+   "кукурузно-пшеничный крахмал",
+   "cornflour"
   ]
  },
  {
@@ -2199,11 +2765,29 @@
   ]
  },
  {
+  "code": "F003998",
+  "en": "Flour, rice",
+  "ru": "Мука, рисовая",
+  "aliases": [
+   "Flour, rice",
+   "рисовая мука"
+  ]
+ },
+ {
   "code": "F004000",
   "en": "Flour, rye",
   "ru": "Мука, ржаная",
   "aliases": [
    "Flour, rye"
+  ]
+ },
+ {
+  "code": "F004002",
+  "en": "Flour, soya (soy)",
+  "ru": "Мука, соевая",
+  "aliases": [
+   "Flour, soya (soy)",
+   "соевая мука"
   ]
  },
  {
@@ -2247,11 +2831,32 @@
   ]
  },
  {
+  "code": "F004013",
+  "en": "Flour, wheat, white, self-raising, added vitamins B1, B2, B3, B6, E & folate & Fe, Mg & Zn (Jackaroo)",
+  "ru": "Мука пшеничная, белая, самоподнимающаяся, с витаминами (B1, B2, B3, B6, E), фолатом, железом, магнием и цинком (Jackaroo)",
+  "aliases": [
+   "Flour, wheat, white, self-raising, added vitamins B1, B2, B3, B6, E & folate & Fe, Mg & Zn (Jackaroo)",
+   "джакару",
+   "обогащённая мука",
+   "jackaroo"
+  ]
+ },
+ {
   "code": "F004014",
   "en": "Flour, wheat, wholemeal, plain",
   "ru": "Мука, пшеничная, цельнозерновая, без добавок",
   "aliases": [
    "Flour, wheat, wholemeal, plain"
+  ]
+ },
+ {
+  "code": "F004015",
+  "en": "Flour, wheat, wholemeal, self-raising",
+  "ru": "Мука пшеничная, цельнозерновая, самоподнимающаяся",
+  "aliases": [
+   "Flour, wheat, wholemeal, self-raising",
+   "мука с разрыхлителем",
+   "цельнозерновая мука"
   ]
  },
  {
@@ -2284,6 +2889,16 @@
   "ru": "Гамбургер, белая булочка, говяжья котлета, с салатом, из независимой закусочной",
   "aliases": [
    "Hamburger, white roll, beef patty, with salad, independent takeaway outlet"
+  ]
+ },
+ {
+  "code": "F004389",
+  "en": "Hot dog, bread roll, frankfurt & sauce filling",
+  "ru": "Хот-дог, булочка с франкфуртской сосиской и соусом",
+  "aliases": [
+   "Hot dog, bread roll, frankfurt & sauce filling",
+   "хотдог",
+   "хот дог"
   ]
  },
  {
@@ -2673,6 +3288,27 @@
   ]
  },
  {
+  "code": "F006507",
+  "en": "Pastry, shortcrust style, commercial, raw",
+  "ru": "Тесто песочное, промышленного производства, сырое",
+  "aliases": [
+   "Pastry, shortcrust style, commercial, raw",
+   "песочное тесто",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F006506",
+  "en": "Pastry, shortcrust style, commercial, baked",
+  "ru": "Тесто песочное, промышленного производства, выпеченное",
+  "aliases": [
+   "Pastry, shortcrust style, commercial, baked",
+   "песочная основа",
+   "песочное тесто",
+   "запечённый"
+  ]
+ },
+ {
   "code": "F006493",
   "en": "Pastry, filled with spinach & cheese, purchased frozen, baked",
   "ru": "Тесто, с начинкой из шпината и сыра, из замороженного полуфабриката, запечённое",
@@ -2724,6 +3360,16 @@
   ]
  },
  {
+  "code": "F008794",
+  "en": "Spring roll, meat & vegetable filling, commercial, deep fried",
+  "ru": "Спринг-ролл, с мясом и овощами, промышленного производства, жареный во фритюре",
+  "aliases": [
+   "Spring roll, meat & vegetable filling, commercial, deep fried",
+   "спринг ролл",
+   "весенний рулет"
+  ]
+ },
+ {
   "code": "F010173",
   "en": "Pastry, danish, sweet, all types",
   "ru": "Датская слойка, сладкая, все виды",
@@ -2772,6 +3418,16 @@
   ]
  },
  {
+  "code": "F005437",
+  "en": "Mayonnaise, low fat, commercial",
+  "ru": "Майонез, низкой жирности, промышленного производства",
+  "aliases": [
+   "Mayonnaise, low fat, commercial",
+   "лёгкий майонез",
+   "нежирный майонез"
+  ]
+ },
+ {
   "code": "F004263",
   "en": "Gravy powder, dry mix",
   "ru": "Сухая смесь для подливки, сухая смесь",
@@ -2793,6 +3449,24 @@
   "ru": "Горчица, кремообразная",
   "aliases": [
    "Mustard, cream style"
+  ]
+ },
+ {
+  "code": "F006471",
+  "en": "Paste, Indian style curry, commercial",
+  "ru": "Паста карри, индийская, промышленного производства",
+  "aliases": [
+   "Paste, Indian style curry, commercial",
+   "индийская паста карри"
+  ]
+ },
+ {
+  "code": "F006469",
+  "en": "Paste, green curry, commercial",
+  "ru": "Паста карри, зелёная, промышленного производства",
+  "aliases": [
+   "Paste, green curry, commercial",
+   "зелёная паста карри"
   ]
  },
  {
@@ -2820,6 +3494,17 @@
   ]
  },
  {
+  "code": "F007992",
+  "en": "Sauce, butter chicken, commercial",
+  "ru": "Соус для курицы «Баттер чикен», промышленного производства",
+  "aliases": [
+   "Sauce, butter chicken, commercial",
+   "баттер чикен",
+   "butter chicken",
+   "мург макхани"
+  ]
+ },
+ {
   "code": "F008000",
   "en": "Sauce, cranberry, commercial",
   "ru": "Соус, из клюквы, промышленного производства",
@@ -2844,11 +3529,30 @@
   ]
  },
  {
+  "code": "F008026",
+  "en": "Sauce, oyster, commercial",
+  "ru": "Соус, устричный, промышленного производства",
+  "aliases": [
+   "Sauce, oyster, commercial",
+   "устричный соус"
+  ]
+ },
+ {
   "code": "F008028",
   "en": "Sauce, pasta or simmer, commercial, low fat",
   "ru": "Соус, для пасты или тушения, промышленного производства, с низким содержанием жира",
   "aliases": [
    "Sauce, pasta or simmer, commercial, low fat"
+  ]
+ },
+ {
+  "code": "F008029",
+  "en": "Sauce, pasta, basil pesto, commercial",
+  "ru": "Соус для пасты, песто из базилика, промышленного производства",
+  "aliases": [
+   "Sauce, pasta, basil pesto, commercial",
+   "соус песто",
+   "зелёный песто"
   ]
  },
  {
@@ -2897,6 +3601,24 @@
   "ru": "Соус, роган джош, промышленного производства",
   "aliases": [
    "Sauce, rogan josh, commercial"
+  ]
+ },
+ {
+  "code": "F008056",
+  "en": "Sauce, salsa, tomato-based, commercial",
+  "ru": "Соус сальса, на томатной основе, промышленного производства",
+  "aliases": [
+   "Sauce, salsa, tomato-based, commercial",
+   "томатная сальса"
+  ]
+ },
+ {
+  "code": "F008062",
+  "en": "Sauce, simmer for chicken, commercial",
+  "ru": "Соус для тушения курицы, промышленного производства",
+  "aliases": [
+   "Sauce, simmer for chicken, commercial",
+   "соус для курицы"
   ]
  },
  {
@@ -2972,6 +3694,15 @@
   ]
  },
  {
+  "code": "F009498",
+  "en": "Vinegar (except balsamic vinegar)",
+  "ru": "Уксус, кроме бальзамического",
+  "aliases": [
+   "Vinegar (except balsamic vinegar)",
+   "столовый уксус"
+  ]
+ },
+ {
   "code": "F009499",
   "en": "Vinegar, balsamic",
   "ru": "Уксус, бальзамический",
@@ -2993,6 +3724,18 @@
   "ru": "Арахисовая паста, однородная и с кусочками, без добавления сахара и соли",
   "aliases": [
    "Peanut butter, smooth & crunchy, no added sugar or salt"
+  ]
+ },
+ {
+  "code": "F008783",
+  "en": "Spread, yeast, marmite",
+  "ru": "Паста дрожжевая «Мармайт» (Marmite)",
+  "aliases": [
+   "Spread, yeast, marmite",
+   "мармайт",
+   "мармит",
+   "marmite",
+   "дрожжевой экстракт"
   ]
  },
  {
@@ -3086,6 +3829,16 @@
   ]
  },
  {
+  "code": "F002448",
+  "en": "Cheese, edam",
+  "ru": "Сыр, эдам",
+  "aliases": [
+   "Cheese, edam",
+   "эдамский сыр",
+   "эдамер"
+  ]
+ },
+ {
   "code": "F002452",
   "en": "Cheese, fetta (feta)",
   "ru": "Сыр, фета",
@@ -3149,6 +3902,16 @@
   "aliases": [
    "Cheese, parmesan, fresh, regular fat",
    "свежий"
+  ]
+ },
+ {
+  "code": "F002488",
+  "en": "Cheese, ricotta",
+  "ru": "Сыр, рикотта",
+  "aliases": [
+   "Cheese, ricotta",
+   "рикотта",
+   "сыр рикотта"
   ]
  },
  {
@@ -3372,11 +4135,41 @@
   ]
  },
  {
+  "code": "F005647",
+  "en": "Milk, human/breast, mature, fluid",
+  "ru": "Молоко грудное, зрелое, жидкое",
+  "aliases": [
+   "Milk, human/breast, mature, fluid",
+   "женское молоко",
+   "материнское молоко"
+  ]
+ },
+ {
   "code": "F003442",
   "en": "Custard, vanilla, regular fat",
   "ru": "Заварной крем, ванильный, обычной жирности",
   "aliases": [
    "Custard, vanilla, regular fat"
+  ]
+ },
+ {
+  "code": "F003426",
+  "en": "Custard powder, vanilla, dry mix",
+  "ru": "Смесь для заварного крема, ванильная, сухая",
+  "aliases": [
+   "Custard powder, vanilla, dry mix",
+   "ванильный крем в порошке",
+   "сухой кастард"
+  ]
+ },
+ {
+  "code": "F003441",
+  "en": "Custard, vanilla, prepared from dry mix",
+  "ru": "Крем заварной, ванильный, из сухой смеси",
+  "aliases": [
+   "Custard, vanilla, prepared from dry mix",
+   "ванильный заварной крем",
+   "кастард"
   ]
  },
  {
@@ -3896,11 +4689,40 @@
   ]
  },
  {
+  "code": "F010968",
+  "en": "Oil, avocado",
+  "ru": "Масло, авокадо",
+  "aliases": [
+   "Oil, avocado",
+   "масло авокадо"
+  ]
+ },
+ {
   "code": "F006159",
   "en": "Oil, canola",
   "ru": "Масло, рапсовое",
   "aliases": [
    "Oil, canola"
+  ]
+ },
+ {
+  "code": "F006163",
+  "en": "Oil, coconut",
+  "ru": "Масло, кокосовое",
+  "aliases": [
+   "Oil, coconut",
+   "кокосовое масло"
+  ]
+ },
+ {
+  "code": "F006165",
+  "en": "Oil, copha",
+  "ru": "Жир кокосовый «Кофа» (Copha)",
+  "aliases": [
+   "Oil, copha",
+   "кофа",
+   "copha",
+   "кондитерский кокосовый жир"
   ]
  },
  {
@@ -4150,6 +4972,16 @@
   ]
  },
  {
+  "code": "F003732",
+  "en": "Egg, chicken, whole, scrambled, with regular fat cow's milk, no fat added",
+  "ru": "Яйцо куриное, целое, яичница-болтунья с коровьим молоком обычной жирности, без добавления жира",
+  "aliases": [
+   "Egg, chicken, whole, scrambled, with regular fat cow's milk, no fat added",
+   "скрэмбл с молоком",
+   "болтунья с молоком"
+  ]
+ },
+ {
   "code": "F000086",
   "en": "Apple, bonza, unpeeled, raw",
   "ru": "Яблоко, бонза, с кожурой, свежее",
@@ -4335,6 +5167,16 @@
   ]
  },
  {
+  "code": "F009880",
+  "en": "Currant, fresh",
+  "ru": "Смородина, свежая",
+  "aliases": [
+   "Currant, fresh",
+   "свежая смородина",
+   "ягоды смородины"
+  ]
+ },
+ {
   "code": "F001267",
   "en": "Blackberry, raw",
   "ru": "Ежевика, свежая",
@@ -4369,11 +5211,55 @@
   ]
  },
  {
+  "code": "F002522",
+  "en": "Cherry, raw",
+  "ru": "Вишня или черешня, сырая",
+  "aliases": [
+   "Cherry, raw",
+   "свежая вишня",
+   "свежая черешня",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F002513",
+  "en": "Cherry, black, canned in syrup",
+  "ru": "Черешня, тёмная, консервированная в сиропе, с сиропом",
+  "aliases": [
+   "Cherry, black, canned in syrup",
+   "чёрная черешня в сиропе",
+   "чёрная вишня",
+   "консервированный"
+  ]
+ },
+ {
+  "code": "F002514",
+  "en": "Cherry, black, canned in syrup, drained",
+  "ru": "Черешня, тёмная, консервированная в сиропе, без жидкости",
+  "aliases": [
+   "Cherry, black, canned in syrup, drained",
+   "чёрная черешня без сиропа",
+   "чёрная вишня",
+   "консервированный"
+  ]
+ },
+ {
   "code": "F002517",
   "en": "Cherry, black, canned in syrup, syrup only",
   "ru": "Вишня, чёрная, в сиропе, консервированная, только сироп",
   "aliases": [
    "Cherry, black, canned in syrup, syrup only"
+  ]
+ },
+ {
+  "code": "F009883",
+  "en": "Cherry, pitted, frozen",
+  "ru": "Вишня или черешня, без косточек, замороженная",
+  "aliases": [
+   "Cherry, pitted, frozen",
+   "замороженная вишня",
+   "замороженная черешня",
+   "замороженный"
   ]
  },
  {
@@ -4410,6 +5296,41 @@
   "aliases": [
    "Cumquat (kumquat), raw",
    "свежий"
+  ]
+ },
+ {
+  "code": "F003423",
+  "en": "Custard apple, African pride, peeled, raw",
+  "ru": "Атемойя, сорт «Африкан прайд», без кожуры, сырая",
+  "aliases": [
+   "Custard apple, African pride, peeled, raw",
+   "аннона",
+   "кремовое яблоко",
+   "african pride",
+   "atemoya",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F003496",
+  "en": "Date, dried",
+  "ru": "Финик, сушёный",
+  "aliases": [
+   "Date, dried",
+   "сушёные финики",
+   "финики",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F003818",
+  "en": "Feijoa, raw",
+  "ru": "Фейхоа, сырая",
+  "aliases": [
+   "Feijoa, raw",
+   "свежая фейхоа",
+   "акка селлова",
+   "сырой"
   ]
  },
  {
@@ -4527,6 +5448,30 @@
   "aliases": [
    "Jackfruit, peeled, raw",
    "свежий"
+  ]
+ },
+ {
+  "code": "F004816",
+  "en": "Kiwifruit, green (hayward), peeled, raw",
+  "ru": "Киви, зелёный, сорт «Хейворд», без кожуры, сырой",
+  "aliases": [
+   "Kiwifruit, green (hayward), peeled, raw",
+   "зелёный киви",
+   "хейвард",
+   "hayward",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F004815",
+  "en": "Kiwifruit, gold, peeled, raw",
+  "ru": "Киви, золотистый, без кожуры, сырой",
+  "aliases": [
+   "Kiwifruit, gold, peeled, raw",
+   "золотой киви",
+   "жёлтый киви",
+   "киви голд",
+   "сырой"
   ]
  },
  {
@@ -4676,6 +5621,18 @@
   "aliases": [
    "Melon, honey dew, yellow skin, peeled, raw",
    "свежий"
+  ]
+ },
+ {
+  "code": "F005515",
+  "en": "Melon, honey dew, peeled, raw",
+  "ru": "Дыня, медовая, без кожуры, сырая",
+  "aliases": [
+   "Melon, honey dew, peeled, raw",
+   "медовая дыня",
+   "хани дью",
+   "honeydew",
+   "сырой"
   ]
  },
  {
@@ -4916,6 +5873,17 @@
   ]
  },
  {
+  "code": "F006628",
+  "en": "Persimmon, peeled, raw",
+  "ru": "Хурма, без кожуры, сырая",
+  "aliases": [
+   "Persimmon, peeled, raw",
+   "свежая хурма",
+   "очищенная хурма",
+   "сырой"
+  ]
+ },
+ {
   "code": "F006702",
   "en": "Pineapple, peeled, raw",
   "ru": "Ананас, без кожуры, свежий",
@@ -4982,11 +5950,53 @@
   ]
  },
  {
+  "code": "F006832",
+  "en": "Plum, unpeeled, raw",
+  "ru": "Слива, с кожурой, сырая",
+  "aliases": [
+   "Plum, unpeeled, raw",
+   "свежая слива",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F006825",
+  "en": "Plum, dark, canned in syrup",
+  "ru": "Слива, тёмная, консервированная в сиропе, с сиропом",
+  "aliases": [
+   "Plum, dark, canned in syrup",
+   "слива в сиропе",
+   "консервированный"
+  ]
+ },
+ {
+  "code": "F006826",
+  "en": "Plum, dark, canned in syrup, drained",
+  "ru": "Слива, тёмная, консервированная в сиропе, без жидкости",
+  "aliases": [
+   "Plum, dark, canned in syrup, drained",
+   "слива без сиропа",
+   "консервированный"
+  ]
+ },
+ {
   "code": "F006827",
   "en": "Plum, dark, canned in syrup, syrup only",
   "ru": "Слива, тёмная, в сиропе, консервированная, только сироп",
   "aliases": [
    "Plum, dark, canned in syrup, syrup only"
+  ]
+ },
+ {
+  "code": "F006828",
+  "en": "Plum, davidson (native), flesh",
+  "ru": "Слива Дэвидсона, австралийская, мякоть",
+  "aliases": [
+   "Plum, davidson (native), flesh",
+   "давидсония",
+   "слива Давидсона",
+   "davidsonia",
+   "австралийская слива"
   ]
  },
  {
@@ -5013,6 +6023,16 @@
   "aliases": [
    "Prickly pear, peeled, raw",
    "свежий"
+  ]
+ },
+ {
+  "code": "F007494",
+  "en": "Prune (dried plum)",
+  "ru": "Чернослив (сушёная слива)",
+  "aliases": [
+   "Prune (dried plum)",
+   "сушёные сливы",
+   "сушёный"
   ]
  },
  {
@@ -5054,6 +6074,26 @@
   ]
  },
  {
+  "code": "F007619",
+  "en": "Raspberry, raw",
+  "ru": "Малина, сырая",
+  "aliases": [
+   "Raspberry, raw",
+   "свежая малина",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F007618",
+  "en": "Raspberry, purchased frozen",
+  "ru": "Малина, купленная замороженной",
+  "aliases": [
+   "Raspberry, purchased frozen",
+   "замороженная малина",
+   "замороженный"
+  ]
+ },
+ {
   "code": "F007614",
   "en": "Raspberry, canned in syrup",
   "ru": "Малина, в сиропе, консервированная",
@@ -5092,6 +6132,17 @@
   "ru": "Ревень, тушёный, с сахаром, без добавления жира",
   "aliases": [
    "Rhubarb, stewed, sugar sweetened, no added fat"
+  ]
+ },
+ {
+  "code": "F008983",
+  "en": "Sultana",
+  "ru": "Изюм, султана",
+  "aliases": [
+   "Sultana",
+   "кишмиш",
+   "светлый изюм",
+   "султанка"
   ]
  },
  {
@@ -5137,6 +6188,17 @@
   "aliases": [
    "Strawberry, canned in syrup, syrup only",
    "свежий"
+  ]
+ },
+ {
+  "code": "F009080",
+  "en": "Tamarillo, peeled, raw",
+  "ru": "Тамарилло, без кожуры, сырой",
+  "aliases": [
+   "Tamarillo, peeled, raw",
+   "томатное дерево",
+   "цифомандра",
+   "сырой"
   ]
  },
  {
@@ -5198,6 +6260,28 @@
   "ru": "Фруктовый салат, в соке фруктов, консервированный, только сок",
   "aliases": [
    "Fruit salad, canned in fruit juice, juice only"
+  ]
+ },
+ {
+  "code": "F009881",
+  "en": "Mixed berry, frozen",
+  "ru": "Смесь ягод, замороженная",
+  "aliases": [
+   "Mixed berry, frozen",
+   "замороженные ягоды",
+   "ягодная смесь",
+   "замороженный"
+  ]
+ },
+ {
+  "code": "F005712",
+  "en": "Mixed dried fruit",
+  "ru": "Смесь сухофруктов",
+  "aliases": [
+   "Mixed dried fruit",
+   "сухофрукты",
+   "фруктовая смесь сушёная",
+   "сушёный"
   ]
  },
  {
@@ -5302,6 +6386,17 @@
   ]
  },
  {
+  "code": "F000446",
+  "en": "Bean, mung, whole, dried, uncooked",
+  "ru": "Маш, цельный, сушёный, без тепловой обработки",
+  "aliases": [
+   "Bean, mung, whole, dried, uncooked",
+   "бобы мунг",
+   "фасоль золотистая",
+   "сушёный"
+  ]
+ },
+ {
   "code": "F000449",
   "en": "Bean, red kidney, dried",
   "ru": "Фасоль, красная почковидная, сушёная",
@@ -5368,6 +6463,29 @@
   ]
  },
  {
+  "code": "F002881",
+  "en": "Chickpea, dried",
+  "ru": "Нут, сушёный",
+  "aliases": [
+   "Chickpea, dried",
+   "турецкий горох",
+   "сухой нут",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F002882",
+  "en": "Chickpea, dried, boiled, drained",
+  "ru": "Нут, из сушёного, варёный, без жидкости",
+  "aliases": [
+   "Chickpea, dried, boiled, drained",
+   "варёный нут",
+   "турецкий горох",
+   "сушёный",
+   "варёный"
+  ]
+ },
+ {
   "code": "F002880",
   "en": "Chickpea, canned, drained",
   "ru": "Нут, консервированный, без жидкости",
@@ -5382,6 +6500,58 @@
   "ru": "Соус для обмакивания, хумус, промышленного производства",
   "aliases": [
    "Dip, hummus (hommus), commercial"
+  ]
+ },
+ {
+  "code": "F005178",
+  "en": "Lentil, French, hulled, dry",
+  "ru": "Чечевица, французская, лущёная, сухая",
+  "aliases": [
+   "Lentil, French, hulled, dry",
+   "французская чечевица",
+   "чечевица без оболочки"
+  ]
+ },
+ {
+  "code": "F005181",
+  "en": "Lentil, green, hulled, dry",
+  "ru": "Чечевица, зелёная, лущёная, сухая",
+  "aliases": [
+   "Lentil, green, hulled, dry",
+   "зелёная чечевица",
+   "чечевица без оболочки"
+  ]
+ },
+ {
+  "code": "F005184",
+  "en": "Lentil, red, hulled, dry",
+  "ru": "Чечевица, красная, лущёная, сухая",
+  "aliases": [
+   "Lentil, red, hulled, dry",
+   "красная чечевица",
+   "чечевица без оболочки"
+  ]
+ },
+ {
+  "code": "F005182",
+  "en": "Lentil, hulled, dry",
+  "ru": "Чечевица, лущёная, сухая",
+  "aliases": [
+   "Lentil, hulled, dry",
+   "сухая чечевица",
+   "чечевица без оболочки"
+  ]
+ },
+ {
+  "code": "F005177",
+  "en": "Lentil, dried, boiled, drained",
+  "ru": "Чечевица, из сушёной, варёная, без жидкости",
+  "aliases": [
+   "Lentil, dried, boiled, drained",
+   "варёная чечевица",
+   "отварная чечевица",
+   "сушёный",
+   "варёный"
   ]
  },
  {
@@ -5427,6 +6597,26 @@
   "aliases": [
    "Pea, split, dried, boiled, drained",
    "варёный",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F006541",
+  "en": "Pea, green, whole, dried",
+  "ru": "Горох, зелёный, цельный, сушёный",
+  "aliases": [
+   "Pea, green, whole, dried",
+   "сухой зелёный горох",
+   "сушёный"
+  ]
+ },
+ {
+  "code": "F006545",
+  "en": "Pea, yellow, whole, dried",
+  "ru": "Горох, жёлтый, цельный, сушёный",
+  "aliases": [
+   "Pea, yellow, whole, dried",
+   "сухой жёлтый горох",
    "сушёный"
   ]
  },
@@ -8416,6 +9606,16 @@
   ]
  },
  {
+  "code": "F004025",
+  "en": "Frankfurt, cooked",
+  "ru": "Сосиска франкфуртская, приготовленная",
+  "aliases": [
+   "Frankfurt, cooked",
+   "франкфуртер",
+   "франкфуртские сосиски"
+  ]
+ },
+ {
   "code": "F008112",
   "en": "Sausage, beef, raw",
   "ru": "Колбаса, из говядины, сырая",
@@ -8677,6 +9877,26 @@
   ]
  },
  {
+  "code": "F002991",
+  "en": "Coconut, milk, canned, regular fat",
+  "ru": "Молоко кокосовое, консервированное, обычной жирности",
+  "aliases": [
+   "Coconut, milk, canned, regular fat",
+   "кокосовое молоко",
+   "консервированный"
+  ]
+ },
+ {
+  "code": "F002990",
+  "en": "Coconut, milk, canned, reduced fat",
+  "ru": "Молоко кокосовое, консервированное, пониженной жирности",
+  "aliases": [
+   "Coconut, milk, canned, reduced fat",
+   "лёгкое кокосовое молоко",
+   "консервированный"
+  ]
+ },
+ {
   "code": "F006081",
   "en": "Nut, almond, with skin, raw, unsalted",
   "ru": "Миндаль, с кожицей, сырой, без соли",
@@ -8739,6 +9959,17 @@
   ]
  },
  {
+  "code": "F006095",
+  "en": "Nut, chestnut, raw, unsalted",
+  "ru": "Каштан, сырой, несолёный",
+  "aliases": [
+   "Nut, chestnut, raw, unsalted",
+   "съедобный каштан",
+   "каштаны",
+   "сырой"
+  ]
+ },
+ {
   "code": "F006096",
   "en": "Nut, chestnut, roasted, unsalted",
   "ru": "Каштан, обжаренный, без соли",
@@ -8753,6 +9984,17 @@
   "ru": "Фундук, сырой, без соли",
   "aliases": [
    "Nut, hazelnut, raw, unsalted",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F006099",
+  "en": "Nut, macadamia, raw, unsalted",
+  "ru": "Макадамия, сырая, несолёная",
+  "aliases": [
+   "Nut, macadamia, raw, unsalted",
+   "орех макадамия",
+   "австралийский орех",
    "сырой"
   ]
  },
@@ -8811,6 +10053,17 @@
   ]
  },
  {
+  "code": "F006113",
+  "en": "Nut, pistachio, raw, unsalted",
+  "ru": "Фисташка, сырая, несолёная",
+  "aliases": [
+   "Nut, pistachio, raw, unsalted",
+   "фисташки",
+   "сырые фисташки",
+   "сырой"
+  ]
+ },
+ {
   "code": "F006116",
   "en": "Nut, walnut, raw, unsalted",
   "ru": "Грецкий орех, сырой, без соли",
@@ -8846,6 +10099,16 @@
   ]
  },
  {
+  "code": "F008211",
+  "en": "Seed, poppy",
+  "ru": "Семена мака",
+  "aliases": [
+   "Seed, poppy",
+   "мак пищевой",
+   "кондитерский мак"
+  ]
+ },
+ {
   "code": "F008212",
   "en": "Seed, pumpkin, hulled & dried",
   "ru": "Семена тыквы, очищенные и сушёные",
@@ -8859,6 +10122,16 @@
   "ru": "Семена подсолнечника",
   "aliases": [
    "Seed, sunflower"
+  ]
+ },
+ {
+  "code": "F008214",
+  "en": "Seed, sesame, unsalted",
+  "ru": "Семена кунжута, несолёные",
+  "aliases": [
+   "Seed, sesame, unsalted",
+   "кунжут",
+   "сезам"
   ]
  },
  {
@@ -8963,6 +10236,41 @@
    "баса",
    "пангасиус",
    "на пару"
+  ]
+ },
+ {
+  "code": "F001277",
+  "en": "Blue grenadier (hoki), fillet, raw",
+  "ru": "Хоки (голубой макруронус), филе, сырое",
+  "aliases": [
+   "Blue grenadier (hoki), fillet, raw",
+   "макруронус",
+   "голубой гренадёр",
+   "hoki",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F001276",
+  "en": "Blue grenadier (hoki), fillet, baked, no added fat",
+  "ru": "Хоки (голубой макруронус), филе, запечённое без добавления жира",
+  "aliases": [
+   "Blue grenadier (hoki), fillet, baked, no added fat",
+   "запечённый хоки",
+   "голубой гренадёр",
+   "hoki",
+   "запечённый"
+  ]
+ },
+ {
+  "code": "F001278",
+  "en": "Blue grenadier (hoki), fillet, steamed, no added fat",
+  "ru": "Хоки (голубой макруронус), филе, на пару, без добавления жира",
+  "aliases": [
+   "Blue grenadier (hoki), fillet, steamed, no added fat",
+   "хоки на пару",
+   "голубой гренадёр",
+   "hoki"
   ]
  },
  {
@@ -9566,6 +10874,16 @@
   ]
  },
  {
+  "code": "F003920",
+  "en": "Fish, eel, raw",
+  "ru": "Угорь, сырой",
+  "aliases": [
+   "Fish, eel, raw",
+   "свежий угорь",
+   "сырой"
+  ]
+ },
+ {
   "code": "F003897",
   "en": "Fish finger, crumbed, purchased frozen, raw",
   "ru": "Рыбная палочка, в сухарях, из замороженного полуфабриката, сырая",
@@ -9853,6 +11171,17 @@
   ]
  },
  {
+  "code": "F000074",
+  "en": "Anchovy, canned in oil, drained",
+  "ru": "Анчоус, консервированный в масле, без жидкости",
+  "aliases": [
+   "Anchovy, canned in oil, drained",
+   "анчоусы в масле",
+   "анчоусы без заливки",
+   "консервированный"
+  ]
+ },
+ {
   "code": "F003009",
   "en": "Cod, smoked, raw",
   "ru": "Треска, копчёный, сырой",
@@ -10077,6 +11406,16 @@
   ]
  },
  {
+  "code": "F007198",
+  "en": "Potato crisps or chips, reformed, salted",
+  "ru": "Чипсы картофельные, формованные, солёные",
+  "aliases": [
+   "Potato crisps or chips, reformed, salted",
+   "формованные чипсы",
+   "картофельные чипсы"
+  ]
+ },
+ {
   "code": "F007204",
   "en": "Potato straws, French fries, plain",
   "ru": "Картофельная соломка, картофель фри, без добавок",
@@ -10174,11 +11513,30 @@
   ]
  },
  {
+  "code": "F002937",
+  "en": "Chocolate, milk, with dried fruit & nuts",
+  "ru": "Шоколад, молочный, с сухофруктами и орехами",
+  "aliases": [
+   "Chocolate, milk, with dried fruit & nuts",
+   "молочный шоколад с орехами",
+   "сушёный"
+  ]
+ },
+ {
   "code": "F002939",
   "en": "Chocolate, milk, with nuts",
   "ru": "Шоколад, молочный, с орехами",
   "aliases": [
    "Chocolate, milk, with nuts"
+  ]
+ },
+ {
+  "code": "F002946",
+  "en": "Chocolate, white",
+  "ru": "Шоколад, белый",
+  "aliases": [
+   "Chocolate, white",
+   "белый шоколад"
   ]
  },
  {
@@ -10198,11 +11556,32 @@
   ]
  },
  {
+  "code": "F003105",
+  "en": "Confectionery, dried fruit & nuts, chocolate-coated",
+  "ru": "Сухофрукты и орехи в шоколадной глазури",
+  "aliases": [
+   "Confectionery, dried fruit & nuts, chocolate-coated",
+   "сухофрукты в шоколаде",
+   "орехи в шоколаде",
+   "сушёный"
+  ]
+ },
+ {
   "code": "F003114",
   "en": "Confectionery, peanut, chocolate-coated",
   "ru": "Кондитерское изделие, арахисовое, в шоколадной глазури",
   "aliases": [
    "Confectionery, peanut, chocolate-coated"
+  ]
+ },
+ {
+  "code": "F003118",
+  "en": "Confectionery, sultana, chocolate-coated",
+  "ru": "Изюм султана в шоколадной глазури",
+  "aliases": [
+   "Confectionery, sultana, chocolate-coated",
+   "изюм в шоколаде",
+   "кишмиш в шоколаде"
   ]
  },
  {
@@ -10220,6 +11599,16 @@
   "aliases": [
    "Capers, pickled, canned, drained",
    "консервированный"
+  ]
+ },
+ {
+  "code": "F002953",
+  "en": "Chutney or relish, commercial",
+  "ru": "Чатни или релиш, промышленного производства",
+  "aliases": [
+   "Chutney or relish, commercial",
+   "соус чатни",
+   "соус релиш"
   ]
  },
  {
@@ -10328,6 +11717,15 @@
   ]
  },
  {
+  "code": "F009052",
+  "en": "Syrup, maple, pure",
+  "ru": "Сироп, кленовый, чистый",
+  "aliases": [
+   "Syrup, maple, pure",
+   "натуральный кленовый сироп"
+  ]
+ },
+ {
   "code": "F009949",
   "en": "Syrup, malt",
   "ru": "Сироп, солодовый",
@@ -10341,6 +11739,16 @@
   "ru": "Сироп, из рисового солода",
   "aliases": [
    "Syrup, rice malt"
+  ]
+ },
+ {
+  "code": "F009956",
+  "en": "Treacle or molasses",
+  "ru": "Патока или меласса",
+  "aliases": [
+   "Treacle or molasses",
+   "чёрная патока",
+   "меласса"
   ]
  },
  {
@@ -10400,11 +11808,31 @@
   ]
  },
  {
+  "code": "F005241",
+  "en": "Lolly, mint flavoured, sugar sweetened",
+  "ru": "Леденец, мятный, с сахаром",
+  "aliases": [
+   "Lolly, mint flavoured, sugar sweetened",
+   "мятные леденцы",
+   "мятная конфета"
+  ]
+ },
+ {
   "code": "F010772",
   "en": "Lolly, with fruit juice",
   "ru": "Конфета, с фруктовым соком",
   "aliases": [
    "Lolly, with fruit juice"
+  ]
+ },
+ {
+  "code": "F005522",
+  "en": "Meringue, all flavours, commercial",
+  "ru": "Безе, любые вкусы, промышленного производства",
+  "aliases": [
+   "Meringue, all flavours, commercial",
+   "меренга",
+   "пирожное безе"
   ]
  },
  {
@@ -10611,6 +12039,16 @@
   "aliases": [
    "Avocado, shepard, raw",
    "свежий"
+  ]
+ },
+ {
+  "code": "F000253",
+  "en": "Bamboo shoot, canned in water, heated, drained",
+  "ru": "Побеги бамбука, консервированные в воде, разогретые, без жидкости",
+  "aliases": [
+   "Bamboo shoot, canned in water, heated, drained",
+   "бамбук консервированный",
+   "консервированный"
   ]
  },
  {
@@ -10952,6 +12390,17 @@
   ]
  },
  {
+  "code": "F010259",
+  "en": "Capsicum, yellow, fresh, raw",
+  "ru": "Перец сладкий, жёлтый, свежий, сырой",
+  "aliases": [
+   "Capsicum, yellow, fresh, raw",
+   "жёлтый болгарский перец",
+   "сладкий перец",
+   "сырой"
+  ]
+ },
+ {
   "code": "F002266",
   "en": "Carrot, baby, peeled, fresh, raw",
   "ru": "Морковь, мини, без кожуры, свежая",
@@ -11063,6 +12512,36 @@
    "Cassava, yellow flesh, peeled, fresh, boiled, drained",
    "варёный",
    "свежий"
+  ]
+ },
+ {
+  "code": "F002378",
+  "en": "Cauliflower, fresh, raw",
+  "ru": "Капуста цветная, свежая, сырая",
+  "aliases": [
+   "Cauliflower, fresh, raw",
+   "цветная капуста",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F002377",
+  "en": "Cauliflower, fresh, boiled, drained",
+  "ru": "Капуста цветная, из свежей, варёная, без жидкости",
+  "aliases": [
+   "Cauliflower, fresh, boiled, drained",
+   "варёная цветная капуста",
+   "варёный"
+  ]
+ },
+ {
+  "code": "F002374",
+  "en": "Cauliflower, fresh, baked, no added fat",
+  "ru": "Капуста цветная, из свежей, запечённая без добавления жира",
+  "aliases": [
+   "Cauliflower, fresh, baked, no added fat",
+   "запечённая цветная капуста",
+   "запечённый"
   ]
  },
  {
@@ -11347,6 +12826,16 @@
   ]
  },
  {
+  "code": "F004206",
+  "en": "Gherkin, pickled, drained, commercial",
+  "ru": "Корнишон, маринованный, без жидкости, промышленного производства",
+  "aliases": [
+   "Gherkin, pickled, drained, commercial",
+   "маринованный огурец",
+   "корнишоны"
+  ]
+ },
+ {
   "code": "F004213",
   "en": "Ginger, peeled, fresh, raw",
   "ru": "Имбирь, без кожуры, свежий",
@@ -11512,6 +13001,28 @@
    "Mushroom, common, vitamin D enhanced, fresh, fried, no added fat",
    "жареный",
    "свежий"
+  ]
+ },
+ {
+  "code": "F006195",
+  "en": "Okra, raw",
+  "ru": "Бамия, сырая",
+  "aliases": [
+   "Okra, raw",
+   "окра",
+   "гомбо",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F006194",
+  "en": "Okra, boiled, drained",
+  "ru": "Бамия, варёная, без жидкости",
+  "aliases": [
+   "Okra, boiled, drained",
+   "варёная окра",
+   "гомбо",
+   "варёный"
   ]
  },
  {
@@ -12373,6 +13884,28 @@
   ]
  },
  {
+  "code": "F009094",
+  "en": "Taro, peeled, fresh, raw",
+  "ru": "Таро, без кожуры, свежий, сырой",
+  "aliases": [
+   "Taro, peeled, fresh, raw",
+   "клубень таро",
+   "колоказия",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F009093",
+  "en": "Taro, peeled, fresh, boiled, drained",
+  "ru": "Таро, без кожуры, из свежего, варёный, без жидкости",
+  "aliases": [
+   "Taro, peeled, fresh, boiled, drained",
+   "варёный таро",
+   "колоказия",
+   "варёный"
+  ]
+ },
+ {
   "code": "F009190",
   "en": "Tomato, cherry, raw",
   "ru": "Помидор, черри, свежий",
@@ -12391,11 +13924,39 @@
   ]
  },
  {
+  "code": "F009208",
+  "en": "Tomato, paste, with added salt",
+  "ru": "Паста томатная, с добавлением соли",
+  "aliases": [
+   "Tomato, paste, with added salt",
+   "томатная паста с солью"
+  ]
+ },
+ {
+  "code": "F009206",
+  "en": "Tomato, paste, no added salt",
+  "ru": "Паста томатная, без добавления соли",
+  "aliases": [
+   "Tomato, paste, no added salt",
+   "томатная паста без соли"
+  ]
+ },
+ {
   "code": "F009209",
   "en": "Tomato, puree, commercial",
   "ru": "Помидор, пюре, промышленного производства",
   "aliases": [
    "Tomato, puree, commercial"
+  ]
+ },
+ {
+  "code": "F009217",
+  "en": "Tomato, sundried",
+  "ru": "Помидор, вяленый на солнце",
+  "aliases": [
+   "Tomato, sundried",
+   "вяленые томаты",
+   "вяленые помидоры"
   ]
  },
  {
@@ -12423,11 +13984,43 @@
   ]
  },
  {
+  "code": "F009340",
+  "en": "Turnip, white, peeled, fresh, raw",
+  "ru": "Репа, белая, без кожуры, свежая, сырая",
+  "aliases": [
+   "Turnip, white, peeled, fresh, raw",
+   "белая репа",
+   "свежая репа",
+   "сырой"
+  ]
+ },
+ {
+  "code": "F009339",
+  "en": "Turnip, white, peeled, fresh, boiled, no added fat",
+  "ru": "Репа, белая, без кожуры, из свежей, варёная без добавления жира",
+  "aliases": [
+   "Turnip, white, peeled, fresh, boiled, no added fat",
+   "варёная репа",
+   "варёный"
+  ]
+ },
+ {
   "code": "F009491",
   "en": "Vine leaf, grape, canned",
   "ru": "Виноградный лист, виноградный, консервированный",
   "aliases": [
    "Vine leaf, grape, canned",
+   "консервированный"
+  ]
+ },
+ {
+  "code": "F009514",
+  "en": "Water chestnut, peeled, canned, drained",
+  "ru": "Водяной каштан, без кожуры, консервированный, без жидкости",
+  "aliases": [
+   "Water chestnut, peeled, canned, drained",
+   "китайский водяной орех",
+   "болотница сладкая",
    "консервированный"
   ]
  },

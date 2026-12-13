@@ -6,11 +6,60 @@
   "title": "Cardamom, ground",
   "reason": "Уточнить вид, отруб или сорт."
  },
+ "F002963": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:171320",
+  "title": "Spices, cinnamon, ground",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002893": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:17073",
+  "title": "Chilli pepper, ground",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002970": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:171321",
+  "title": "Spices, cloves, ground",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F003190": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "ciqual:11026",
+  "title": "Coriander, seed",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F003327": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:13-889",
+  "title": "Cumin seeds",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
  "F003337": {
   "newToMeal": false,
   "match": "same",
   "nearest": "mext:17061",
   "title": "Curry powder",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F003821": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:171324",
+  "title": "Spices, fenugreek seed",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F004210": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:170926",
+  "title": "Spices, ginger, ground",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F005972": {
@@ -20,11 +69,60 @@
   "title": "Mustard, Powder",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F006118": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:171326",
+  "title": "Spices, nutmeg, ground",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F006281": {
   "newToMeal": false,
   "match": "same",
   "nearest": "usda:171328",
   "title": "Spices, oregano, dried",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F006316": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:R0390000005a",
+  "title": "Paprika, Powder",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F006618": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:17063",
+  "title": "Black pepper, ground",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007715": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:171333",
+  "title": "Spices, rosemary, dried",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007726": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:11037",
+  "title": "Sage, dried",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009160": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:13-883",
+  "title": "Thyme, dried, ground",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009335": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:172231",
+  "title": "Spices, turmeric, ground",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F007870": {
@@ -48,12 +146,40 @@
   "title": "Table salt",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F008933": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:R810000",
+  "title": "Bouillon/stock/soup (stock cubes, powder)",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F008936": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:R810000",
+  "title": "Bouillon/stock/soup (stock cubes, powder)",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F009072": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "usda:172243",
   "title": "Seasoning mix, dry, taco, original",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F000247": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:11046",
+  "title": "Baking powder or raising agent",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F000248": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:17-356",
+  "title": "Bicarbonate of soda",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F003250": {
   "newToMeal": false,
@@ -89,6 +215,13 @@
   "nearest": "usda:173471",
   "title": "Vanilla extract",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F009606": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:T0250030001a",
+  "title": "Leavening agent, Yeast, Dried",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F000996": {
   "newToMeal": false,
@@ -643,6 +776,20 @@
   "title": "Kombucha, prepacked",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F009125": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:O032000000Na",
+  "title": "Black tea, Teabag, Brewed",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009115": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:N670100",
+  "title": "Black tea (infusion) decaffeinated",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F009117": {
   "newToMeal": false,
   "match": "doubt",
@@ -811,6 +958,13 @@
   "title": "",
   "reason": "В других каталогах нет австралийского блюда под этим названием или его синонимом."
  },
+ "F001165": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": null,
+  "title": "",
+  "reason": "В Meal нет печенья «Анзак», в том числе домашнего."
+ },
  "F001195": {
   "newToMeal": false,
   "match": "doubt",
@@ -860,6 +1014,13 @@
   "title": "Biscuits, short or sweet, half coated in chocolate",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F001170": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-806",
+  "title": "Biscuits, short or sweet, half coated in chocolate",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F001174": {
   "newToMeal": false,
   "match": "doubt",
@@ -901,6 +1062,13 @@
   "nearest": "cofid:11-797",
   "title": "Biscuits, semi-sweet",
   "reason": "Способ обработки указан иначе."
+ },
+ "F003095": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:24685",
+  "title": "Cone, wafer for ice cream",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F001401": {
   "newToMeal": false,
@@ -1238,6 +1406,13 @@
   "title": "Sweet bun, unfilled",
   "reason": "Способ обработки указан иначе."
  },
+ "F001939": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "mext:15181",
+  "title": "Sweet bun, unfilled",
+  "reason": "Способ обработки указан иначе."
+ },
  "F003313": {
   "newToMeal": false,
   "match": "doubt",
@@ -1258,6 +1433,20 @@
   "nearest": "cofid:11-542",
   "title": "Muffins, English style, white, toasted",
   "reason": "Совпадают вид, часть и состояние."
+ },
+ "F005897": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "ciqual:7256",
+  "title": "English muffin, whole wheat flour, prepacked",
+  "reason": "Способ обработки указан иначе."
+ },
+ "F001688": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": null,
+  "title": "",
+  "reason": "Не найден обогащённый жидкий завтрак Up & Go без шоколада."
  },
  "F001708": {
   "newToMeal": false,
@@ -1441,12 +1630,33 @@
   "title": "Banana bread, homemade",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F001376": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-1029",
+  "title": "Banana bread, homemade",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F008273": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "kfct:A0170130009a",
   "title": "Snack, Chocolate pie",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F008272": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-1127",
+  "title": "Brownies, chocolate, homemade",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F008278": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": null,
+  "title": "",
+  "reason": "Не найден caramel slice, в том числе под названием millionaire’s shortbread."
  },
  "F002021": {
   "newToMeal": false,
@@ -1460,6 +1670,20 @@
   "match": "same",
   "nearest": "cofid:11-836",
   "title": "Cake, carrot, iced, retail",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002102": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-1041",
+  "title": "Cake, carrot, with topping, homemade",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F002101": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-1041",
+  "title": "Cake, carrot, with topping, homemade",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F002112": {
@@ -1476,6 +1700,13 @@
   "title": "Cake, Chocolate",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F002150": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:174939",
+  "title": "Cake, fruitcake, commercially prepared",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F002159": {
   "newToMeal": true,
   "match": "new",
@@ -1484,6 +1715,20 @@
   "reason": "В других каталогах нет австралийского блюда под этим названием или его синонимом."
  },
  "F002163": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-1047",
+  "title": "Cake, chocolate, with butter icing, homemade",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F002165": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-1047",
+  "title": "Cake, chocolate, with butter icing, homemade",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F002164": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "cofid:11-1047",
@@ -1531,6 +1776,13 @@
   "nearest": "bls:D314600",
   "title": "Peach torte (sponge cake) with gelatin glaze (without cream)",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F002088": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-832",
+  "title": "Cake, sponge, soft iced, retail",
+  "reason": "Уточнить вид, отруб или сорт."
  },
  "F005877": {
   "newToMeal": false,
@@ -1595,6 +1847,20 @@
   "title": "Chocolate pudding",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F007512": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:Y835463",
+  "title": "Plum pudding",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007529": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": null,
+  "title": "",
+  "reason": "Нет финикового пудинга sticky date или sticky toffee."
+ },
  "F008173": {
   "newToMeal": false,
   "match": "doubt",
@@ -1607,6 +1873,13 @@
   "match": "same",
   "nearest": "cofid:11-958",
   "title": "Scones, plain, homemade",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F008172": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-993",
+  "title": "Scones, fruit, retail",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F008176": {
@@ -1665,6 +1938,20 @@
   "title": "Bulgur boiled (with fat and salt)",
   "reason": "Способ обработки указан иначе."
  },
+ "F007729": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-023",
+  "title": "Sago, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007728": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-023",
+  "title": "Sago, raw",
+  "reason": "Способ обработки указан иначе."
+ },
  "F003230": {
   "newToMeal": false,
   "match": "doubt",
@@ -1707,6 +1994,13 @@
   "title": "Millet, whole grain",
   "reason": "Способ обработки указан иначе."
  },
+ "F005279": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:C347000",
+  "title": "Maize grits",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F006134": {
   "newToMeal": false,
   "match": "same",
@@ -1741,6 +2035,41 @@
   "nearest": null,
   "title": "",
   "reason": "Нет точной пары, возможен иной перевод или местное название."
+ },
+ "F007593": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": "usda:168874",
+  "title": "Quinoa, uncooked",
+  "reason": "Нет чёрной киноа отдельно. Смесь трёх цветов и крупа без уточнения цвета отличаются."
+ },
+ "F007597": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": "usda:168874",
+  "title": "Quinoa, uncooked",
+  "reason": "Нет красной киноа отдельно. Смесь трёх цветов и крупа без уточнения цвета отличаются."
+ },
+ "F007599": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:C118000",
+  "title": "Quinoa white, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007598": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:168874",
+  "title": "Quinoa, uncooked",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007596": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:9341",
+  "title": "Quinoa, boiled/cooked in water, no added salt",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F007722": {
   "newToMeal": false,
@@ -1777,6 +2106,20 @@
   "title": "Triticale flour, whole-grain",
   "reason": "Способ обработки указан иначе."
  },
+ "F008222": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-903",
+  "title": "Semolina, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F008220": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:C218000",
+  "title": "Soft wheat semolina",
+  "reason": "Способ обработки указан иначе."
+ },
  "F008745": {
   "newToMeal": false,
   "match": "same",
@@ -1790,6 +2133,20 @@
   "nearest": "bls:C236032",
   "title": "Spelt whole grain, boiled",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F009090": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:02038",
+  "title": "Tapioca pearls, dry",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009089": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:02057",
+  "title": "Tapioca pearls, boiled",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F009535": {
   "newToMeal": false,
@@ -1810,6 +2167,13 @@
   "match": "same",
   "nearest": "ciqual:9660",
   "title": "Wheat germ",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007682": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:C352000",
+  "title": "White rice raw",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F007661": {
@@ -1854,6 +2218,13 @@
   "title": "Rice, wild, cooked, no added salt",
   "reason": "Способ обработки указан иначе."
  },
+ "F007639": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "mext:01169",
+  "title": "Rice paper, dry",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
  "F007666": {
   "newToMeal": false,
   "match": "doubt",
@@ -1861,12 +2232,26 @@
   "title": "Fried rice, Shrimp",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F003983": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:K550000",
+  "title": "Arrowroot flour",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F003988": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "cofid:11-1045",
   "title": "Flour, corn",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F003989": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:B0140060005a",
+  "title": "Starch, Corn and wheat, Powder",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F003986": {
   "newToMeal": false,
@@ -1882,11 +2267,25 @@
   "title": "Flour mix gluten-free",
   "reason": "Уточнить вид, отруб или сорт."
  },
+ "F003998": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-021",
+  "title": "Flour, rice",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F004000": {
   "newToMeal": false,
   "match": "same",
   "nearest": "usdaf:2512375",
   "title": "Flour, rye",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F004002": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-898",
+  "title": "Flour, soya",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F004004": {
@@ -1924,11 +2323,25 @@
   "title": "Flour, wheat, white, self raising",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F004013": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-888",
+  "title": "Flour, wheat, white, self raising",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F004014": {
   "newToMeal": false,
   "match": "same",
   "nearest": "kfct:A0160100005a",
   "title": "Wheat flour, Whole",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F004015": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-891",
+  "title": "Flour, wheat, wholemeal, self raising",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F004220": {
@@ -1957,6 +2370,13 @@
   "match": "doubt",
   "nearest": "kfct:S0800000009a",
   "title": "Hamburger, Beef patty",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F004389": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:Y021512",
+  "title": "Hot Dog",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
  "F006725": {
@@ -2274,6 +2694,20 @@
   "title": "Puff pastry with egg, baked",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F006507": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-1017",
+  "title": "Pastry, shortcrust, uncooked, homemade",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F006506": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:11-1052",
+  "title": "Pastry, shortcrust, cooked, homemade",
+  "reason": "Способ обработки указан иначе."
+ },
  "F006493": {
   "newToMeal": false,
   "match": "doubt",
@@ -2314,6 +2748,13 @@
   "match": "doubt",
   "nearest": "bls:W320100",
   "title": "Liver roll (liver sausage)",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F008794": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "ciqual:25419",
+  "title": "Spring roll",
   "reason": "Уточнить вид, отруб или сорт."
  },
  "F010173": {
@@ -2358,6 +2799,13 @@
   "title": "Mayonnaise, homemade",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F005437": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:R0150030009a",
+  "title": "Mayonnaise, Low calorie",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F004263": {
   "newToMeal": false,
   "match": "doubt",
@@ -2377,6 +2825,20 @@
   "match": "doubt",
   "nearest": "ciqual:11013",
   "title": "Mustard",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F006471": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:17-720",
+  "title": "Curry paste",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F006469": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "cofid:17-720",
+  "title": "Curry paste",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
  "F005702": {
@@ -2400,6 +2862,13 @@
   "title": "Sauce, barbecue",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F007992": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": "bls:X326143",
+  "title": "Indian curry sauce",
+  "reason": "Индийский соус карри без уточнения не равнозначен соусу баттер чикен."
+ },
  "F008000": {
   "newToMeal": false,
   "match": "doubt",
@@ -2421,12 +2890,26 @@
   "title": "Hoisin sauce",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F008026": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:17031",
+  "title": "Oyster sauce",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F008028": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "cofid:17-624",
   "title": "Sauce, pasta, four cheese",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F008029": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:171582",
+  "title": "Sauce, pesto, CLASSICO, basil pesto, ready-to-serve",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F008032": {
   "newToMeal": false,
@@ -2469,6 +2952,20 @@
   "nearest": "mext:17109",
   "title": "White sauce",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F008056": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usdaf:746777",
+  "title": "Sauce, salsa, ready-to-serve",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F008062": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": null,
+  "title": "",
+  "reason": "Нет точной пары, возможен иной перевод или местное название."
  },
  "F008063": {
   "newToMeal": false,
@@ -2533,6 +3030,13 @@
   "title": "Worcester sauce",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F009498": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:11018",
+  "title": "Vinegar",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F009499": {
   "newToMeal": false,
   "match": "same",
@@ -2553,6 +3057,13 @@
   "nearest": "usda:172470",
   "title": "Peanut butter, smooth style, without salt",
   "reason": "Совпадают вид, часть и состояние."
+ },
+ "F008783": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "ciqual:11221",
+  "title": "Yeast extract spread",
+  "reason": "Уточнить вид, отруб или сорт."
  },
  "F008785": {
   "newToMeal": true,
@@ -2631,6 +3142,13 @@
   "title": "Cheese, cream",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F002448": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:173419",
+  "title": "Cheese, edam",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F002452": {
   "newToMeal": false,
   "match": "same",
@@ -2685,6 +3203,13 @@
   "match": "same",
   "nearest": "cofid:12-526",
   "title": "Cheese, Parmesan, fresh",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002488": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:13058",
+  "title": "Natural cheese, ricotta",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F010574": {
@@ -2876,12 +3401,33 @@
   "title": "Milk powder, Skim milk",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F005647": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:12-536",
+  "title": "Milk, human, mature",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F003442": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "mext:15138",
   "title": "Custard cream",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F003426": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:11-1138",
+  "title": "Custard powder",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F003441": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:C022000000Pa",
+  "title": "Custard, Powder, Prepared with water",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F009694": {
   "newToMeal": false,
@@ -3324,12 +3870,33 @@
   "title": "Almond oil",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F010968": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:N0320000009a",
+  "title": "Avocado oil",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F006159": {
   "newToMeal": false,
   "match": "same",
   "nearest": "mext:14008",
   "title": "Rapeseed oil",
   "reason": "Совпадают вид, часть и состояние."
+ },
+ "F006163": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:14013",
+  "title": "Coconut oil",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F006165": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:Q550200",
+  "title": "Coconut fat hydrogenated",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
  "F006166": {
   "newToMeal": false,
@@ -3541,6 +4108,13 @@
   "title": "Egg, hard-boiled",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F003732": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "mext:12022",
+  "title": "Hen egg, shell removed, scrambled",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F000086": {
   "newToMeal": false,
   "match": "doubt",
@@ -3688,6 +4262,13 @@
   "title": "Snacks, banana chips",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F009880": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:F322100",
+  "title": "White currant raw",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F001267": {
   "newToMeal": false,
   "match": "same",
@@ -3716,12 +4297,40 @@
   "title": "Blueberry, Frozen",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F002522": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:H1110000000a",
+  "title": "Cherry, Raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002513": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:173959",
+  "title": "Cherries, sweet, canned, light syrup pack, solids and liquids",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F002514": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:F211902",
+  "title": "Sweet cherry sugared, canned, drained",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F002517": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "bls:F212902",
   "title": "Sour cherry sugared, canned, drained",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F009883": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:171718",
+  "title": "Cherries, sour, red, frozen, unsweetened (Includes foods for USDA's Food Distribution Program)",
+  "reason": "Уточнить вид, отруб или сорт."
  },
  "F003249": {
   "newToMeal": false,
@@ -3749,6 +4358,27 @@
   "match": "same",
   "nearest": "usda:168154",
   "title": "Kumquats, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F003423": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "kfct:H0630000000a",
+  "title": "Atemoya, Raw",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F003496": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:H0170000001a",
+  "title": "Date, Dried",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F003818": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:168176",
+  "title": "Feijoa, raw",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F003834": {
@@ -3840,6 +4470,20 @@
   "match": "same",
   "nearest": "ciqual:13499",
   "title": "Jackfruit, flesh without skin, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F004816": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usdaf:2710831",
+  "title": "Kiwifruit (kiwi), green, peeled, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F004815": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:H0900010000a",
+  "title": "Kiwifruit, Gold, Raw",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F005174": {
@@ -3960,6 +4604,13 @@
   "nearest": "kfct:H0340010000a",
   "title": "Melon, Honeydew, Raw",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F005515": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:H0340010000a",
+  "title": "Melon, Honeydew, Raw",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F005519": {
   "newToMeal": false,
@@ -4150,6 +4801,13 @@
   "title": "Pears, Nashi, flesh and skin, raw",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F006628": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:07049",
+  "title": "Sweet persimmon, peeled and seeded, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F006702": {
   "newToMeal": false,
   "match": "same",
@@ -4206,12 +4864,40 @@
   "title": "Pineapple sugared, canned, drained",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F006832": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:F220100",
+  "title": "Plum raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F006825": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:169132",
+  "title": "Plums, canned, purple, heavy syrup pack, solids and liquids",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F006826": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:168183",
+  "title": "Plums, canned, heavy syrup, drained",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
  "F006827": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "usda:168183",
   "title": "Plums, canned, heavy syrup, drained",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F006828": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": null,
+  "title": "",
+  "reason": "Давидсония (Davidsonia) — другой вид, чем обычная слива."
  },
  "F006830": {
   "newToMeal": false,
@@ -4232,6 +4918,13 @@
   "match": "same",
   "nearest": "usda:167750",
   "title": "Prickly pears, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007494": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usdaf:2758978",
+  "title": "Plums, dried (prunes), uncooked",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F007571": {
@@ -4260,6 +4953,20 @@
   "match": "same",
   "nearest": "bls:F559100",
   "title": "Rambutan raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007619": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:07146",
+  "title": "Raspberry, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F007618": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:13136",
+  "title": "Raspberry, frozen, raw",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F007614": {
@@ -4297,6 +5004,13 @@
   "title": "Rhubarb, frozen, cooked, with sugar",
   "reason": "Способ обработки указан иначе."
  },
+ "F008983": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:14-263",
+  "title": "Sultanas",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F008952": {
   "newToMeal": false,
   "match": "same",
@@ -4331,6 +5045,13 @@
   "nearest": "bls:F301902",
   "title": "Strawberry sugared, canned, drained",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F009080": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:F572100",
+  "title": "Tamarillo/tree tomato, raw",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F009081": {
   "newToMeal": false,
@@ -4379,6 +5100,20 @@
   "match": "same",
   "nearest": "kfct:H103000000Ra",
   "title": "Fruit salad, Canned",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009881": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": null,
+  "title": "",
+  "reason": "Нет точной пары, возможен иной перевод или местное название."
+ },
+ "F005712": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:F090400",
+  "title": "Mixed fruit dried",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F000243": {
@@ -4458,6 +5193,13 @@
   "title": "Lima bean, Dried",
   "reason": "Способ обработки указан иначе."
  },
+ "F000446": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:13-096",
+  "title": "Beans, mung, whole, dried, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F000449": {
   "newToMeal": false,
   "match": "same",
@@ -4507,6 +5249,20 @@
   "title": "Beans, soya, dried, raw",
   "reason": "Способ обработки указан иначе."
  },
+ "F002881": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:20516",
+  "title": "Chick pea, dried",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002882": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "kfct:D0210010001b",
+  "title": "Chick pea, Dried, Boiled",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F002880": {
   "newToMeal": false,
   "match": "same",
@@ -4520,6 +5276,41 @@
   "nearest": "bls:X3A9010",
   "title": "Yogurt dip",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F005178": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usdaf:2644283",
+  "title": "Lentils, dry",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F005181": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usdaf:2644283",
+  "title": "Lentils, dry",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F005184": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "kfct:D020001C021a",
+  "title": "Lentil, Red, Dried",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F005182": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usdaf:2644283",
+  "title": "Lentils, dry",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F005177": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:04094",
+  "title": "Lentils, boiled",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F005249": {
   "newToMeal": false,
@@ -4555,6 +5346,20 @@
   "nearest": "ciqual:20515",
   "title": "Split pea, dried",
   "reason": "Способ обработки указан иначе."
+ },
+ "F006541": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:G760400",
+  "title": "Pea green mature",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F006545": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": null,
+  "title": "",
+  "reason": "Нет точной пары, возможен иной перевод или местное название."
  },
  "F000473": {
   "newToMeal": false,
@@ -6894,6 +7699,13 @@
   "title": "Parma ham",
   "reason": "Уточнить вид, отруб или сорт."
  },
+ "F004025": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:19-495",
+  "title": "Frankfurter",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F008112": {
   "newToMeal": false,
   "match": "same",
@@ -7104,6 +7916,20 @@
   "title": "Puddings, coconut cream, dry mix, regular",
   "reason": "Уточнить вид, отруб или сорт."
  },
+ "F002991": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "mext:07158",
+  "title": "Coconut milk",
+  "reason": "Способ обработки указан иначе."
+ },
+ "F002990": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:14-890",
+  "title": "Coconut milk, reduced fat, retail",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F006081": {
   "newToMeal": false,
   "match": "doubt",
@@ -7153,6 +7979,13 @@
   "title": "Cashew nuts, kernel only, roasted and salted",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F006095": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:169413",
+  "title": "Nuts, chestnuts, japanese, raw",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
  "F006096": {
   "newToMeal": false,
   "match": "doubt",
@@ -7166,6 +7999,13 @@
   "nearest": "usdaf:2515375",
   "title": "Nuts, hazelnuts or filberts, raw",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F006099": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usdaf:2515378",
+  "title": "Nuts, macadamia nuts, raw",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F006107": {
   "newToMeal": false,
@@ -7209,6 +8049,13 @@
   "title": "Nuts, pine nuts, raw",
   "reason": "Уточнить вид, отруб или сорт."
  },
+ "F006113": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usdaf:2515379",
+  "title": "Nuts, pistachio nuts, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F006116": {
   "newToMeal": false,
   "match": "doubt",
@@ -7237,6 +8084,13 @@
   "title": "Linseed/flax seed",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F008211": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:11061",
+  "title": "Poppy, seed",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F008212": {
   "newToMeal": false,
   "match": "doubt",
@@ -7249,6 +8103,13 @@
   "match": "same",
   "nearest": "ciqual:15011",
   "title": "Sunflower, seed",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F008214": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:15010",
+  "title": "Sesame seed",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F009533": {
@@ -7313,6 +8174,27 @@
   "nearest": "cofid:16-433",
   "title": "Pangasius, flesh only, poached",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F001277": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:26214",
+  "title": "Blue grenadier, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F001276": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": "cofid:16-079",
+  "title": "Hoki, grilled",
+  "reason": "В Meal есть сырой хоки и хоки на гриле, запечённого филе нет."
+ },
+ "F001278": {
+  "newToMeal": true,
+  "match": "new",
+  "nearest": "cofid:16-079",
+  "title": "Hoki, grilled",
+  "reason": "В Meal есть сырой хоки и хоки на гриле, филе на пару нет."
  },
  "F001884": {
   "newToMeal": false,
@@ -7748,6 +8630,13 @@
   "title": "Whiting, steamed",
   "reason": "Другая рыба не заменяет этот вид. Не найдено совпадений по виду и обработке."
  },
+ "F003920": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:27016",
+  "title": "Eel, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F003897": {
   "newToMeal": false,
   "match": "doubt",
@@ -7972,6 +8861,13 @@
   "title": "Breaded squid, fried",
   "reason": "Уточнить вид, отруб или сорт."
  },
+ "F000074": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "kfct:K066000000Sa",
+  "title": "Anchovy, Canned in oil",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
  "F003009": {
   "newToMeal": false,
   "match": "doubt",
@@ -8161,6 +9057,13 @@
   "title": "Potato crisps/potato chips, calorie-reduced",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F007198": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:15104",
+  "title": "Reconstituted potato chips",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F007204": {
   "newToMeal": false,
   "match": "doubt",
@@ -8245,11 +9148,25 @@
   "title": "Milk chocolate filled with caramel",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F002937": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:31018",
+  "title": "Milk chocolate, with dried fruits (nuts, almonds, raisins, praliné), bar",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F002939": {
   "newToMeal": false,
   "match": "same",
   "nearest": "mext:15116",
   "title": "Milk chocolate",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002946": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:15115",
+  "title": "White chocolate",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F003097": {
@@ -8266,12 +9183,26 @@
   "title": "Chocolate confectionery, coated",
   "reason": "Уточнить вид, отруб или сорт."
  },
+ "F003105": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "ciqual:31041",
+  "title": "Chocolate confectionery, coated",
+  "reason": "Уточнить вид, отруб или сорт."
+ },
  "F003114": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "ciqual:31041",
   "title": "Chocolate confectionery, coated",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F003118": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:169576",
+  "title": "Candies, milk chocolate coated raisins",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
  "F005215": {
   "newToMeal": false,
@@ -8286,6 +9217,13 @@
   "nearest": "bls:G012902",
   "title": "Capers pickled, canned, drained",
   "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002953": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:R144100",
+  "title": "Fruit chutney",
+  "reason": "Уточнить вид, отруб или сорт."
  },
  "F004600": {
   "newToMeal": false,
@@ -8378,6 +9316,13 @@
   "title": "Syrup, golden",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F009052": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:03023",
+  "title": "Maple syrup",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F009949": {
   "newToMeal": false,
   "match": "same",
@@ -8391,6 +9336,13 @@
   "nearest": "usda:169660",
   "title": "Syrups, malt",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F009956": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:168820",
+  "title": "Molasses",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F004611": {
   "newToMeal": false,
@@ -8441,12 +9393,26 @@
   "title": "Jelly candy",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F005241": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": null,
+  "title": "",
+  "reason": "Нет точной пары, возможен иной перевод или местное название."
+ },
  "F010772": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "ciqual:39526",
   "title": "Ice lolly",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F005522": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:D610200",
+  "title": "Meringue",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F000396": {
   "newToMeal": false,
@@ -8607,6 +9573,13 @@
   "match": "doubt",
   "nearest": "kfct:H0640000000a",
   "title": "Avocado, Raw",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F000253": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:169212",
+  "title": "Bamboo shoots, canned, drained solids",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
  "F000431": {
@@ -8861,6 +9834,13 @@
   "title": "Red sweet pepper, raw",
   "reason": "Способ обработки указан иначе."
  },
+ "F010259": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:06249",
+  "title": "Yellow sweet pepper, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F002266": {
   "newToMeal": false,
   "match": "same",
@@ -8944,6 +9924,27 @@
   "nearest": "usda:169985",
   "title": "Cassava, raw",
   "reason": "Способ обработки указан иначе."
+ },
+ "F002378": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usdaf:2685573",
+  "title": "Cauliflower, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002377": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:06055",
+  "title": "Cauliflower, boiled",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F002374": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:G311162",
+  "title": "Cauliflower baked",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F002384": {
   "newToMeal": false,
@@ -9155,6 +10156,13 @@
   "title": "Garlic, grilled/pan-fried, without fat",
   "reason": "Способ обработки указан иначе."
  },
+ "F004206": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "cofid:13-246",
+  "title": "Gherkins, pickled, drained",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F004213": {
   "newToMeal": false,
   "match": "same",
@@ -9280,6 +10288,20 @@
   "nearest": "ciqual:20160",
   "title": "Cep or boletus mushroom, raw",
   "reason": "Способ обработки указан иначе."
+ },
+ "F006195": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:G530100",
+  "title": "Okra raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F006194": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "bls:G530132",
+  "title": "Okra boiled",
+  "reason": "Совпадают вид, часть и состояние."
  },
  "F006198": {
   "newToMeal": false,
@@ -9925,6 +10947,20 @@
   "title": "Sweet potato, peeled, raw",
   "reason": "Совпадают вид, часть и состояние."
  },
+ "F009094": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:169308",
+  "title": "Taro, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009093": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:02011",
+  "title": "Taro, boiled",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F009190": {
   "newToMeal": false,
   "match": "same",
@@ -9939,11 +10975,32 @@
   "title": "Tomato, raw",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F009208": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "bls:R160000",
+  "title": "Tomato paste",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
+ },
+ "F009206": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:17035",
+  "title": "Tomato paste, no added salt",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F009209": {
   "newToMeal": false,
   "match": "same",
   "nearest": "cofid:13-531",
   "title": "Tomato puree",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009217": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "usda:168567",
+  "title": "Tomatoes, sun-dried",
   "reason": "Совпадают вид, часть и состояние."
  },
  "F009222": {
@@ -9967,12 +11024,33 @@
   "title": "Tomato, canned, no added salt",
   "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
+ "F009340": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "ciqual:20064",
+  "title": "Turnip, peeled, raw",
+  "reason": "Совпадают вид, часть и состояние."
+ },
+ "F009339": {
+  "newToMeal": false,
+  "match": "same",
+  "nearest": "mext:06039",
+  "title": "Turnip, root, without skin, boiled",
+  "reason": "Совпадают вид, часть и состояние."
+ },
  "F009491": {
   "newToMeal": false,
   "match": "doubt",
   "nearest": "kfct:O008000000Na",
   "title": "Vine-pear leaf tea, Brewed",
   "reason": "Уточнить вид, отруб или сорт."
+ },
+ "F009514": {
+  "newToMeal": false,
+  "match": "doubt",
+  "nearest": "usda:170067",
+  "title": "Waterchestnuts, chinese, canned, solids and liquids",
+  "reason": "Не подтверждено совпадение состава и варианта продукта."
  },
  "F009532": {
   "newToMeal": false,
