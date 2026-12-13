@@ -157,6 +157,28 @@ window.MealBotWords=(function(){
   function findKey(x){ var k=keyOf(x), s=store()||{}; if(s[k]) return k;
     var hit=entries().filter(function(e){ var re=reOf(e.e.w); re.lastIndex=0; return re.test(' '+nz(x)+' ') })[0]; return hit?hit.k:null }
 
+  function askClear(chat,S,D,t){
+    var list=entries(), n=list.length, C=D.clear;
+    if(!n) return p(esc(D.list_empty));
+    if(guard()) return p(esc(D.sign_in));
+    var token=String(++chat.seq), base='words:clear:'+token+':';
+    S.clearWords={token:token,list:JSON.stringify(store())};
+    var i=n%100>=11&&n%100<=14?2:n%10===1?0:n%10>=2&&n%10<=4?1:2;
+    var buttons=[[base+'yes',C.yes],[base+'no',C.no]];
+    if(rx(D.manage_all).test(t)) buttons.push(['go:settings',D.manage_button]);
+    return p(esc(n===1&&C.ask_one?T(C.ask_one,{w:list[0].e.w}):T(C.ask,{n:n,noun:C.forms[i]})))+chips(buttons);
+  }
+  function confirmClear(S,D,yes){
+    var pending=S.clearWords; delete S.clearWords;
+    if(!pending||!yes) return p(esc(D.clear.kept));
+    if(guard()) return p(esc(D.sign_in));
+    if(JSON.stringify(store())!==pending.list) return p(esc(D.clear.changed));
+    var list=entries(), back=list.map(function(x){return MealBotWords.forget(x.e.w)});
+    return p(esc(list.length===1&&D.forgot_one?T(D.forgot_one,{w:list[0].e.w}):T(D.forgot_all,{n:list.length})))+undo(function(){
+      if(guard()||entries().length) return false;
+      return back.every(function(restore){return restore&&restore()});
+    });
+  }
   /* фраза человека → {html, rerun} или null; m.inbox — диктовка шортката: не запоминаю */
   function say(chat,S,raw,m){
     var D=W(); if(!D||typeof raw!=='string'||typeof DB==='undefined') return null;
@@ -170,10 +192,7 @@ window.MealBotWords=(function(){
         var sy=rx(D.strip_y), y=pa&&pa.y||t; while(sy&&sy.test(y)) y=y.replace(sy,'');
         if(y&&!/\d/.test(y)&&known(y)) return define(chat,S,D,wa.w,y,wa.miss) } }
     if((D.list||[]).some(function(r){ var re=rx(r); return re&&re.test(t) })) return {html:listHTML(D)};
-    if(rx(D.manage_all).test(nz(t))) return {html:listHTML(D)+p(esc(D.manage_hint))+chips([['go:settings',D.manage_button]])};
-    var fa=rx(D.forget_all); if(fa&&fa.test(t)){ var n=entries().length; if(!n) return {html:p(esc(D.list_empty))}; if(guard()) return {html:p(esc(D.sign_in))};
-      var all=JSON.parse(JSON.stringify(store())); DB.words={}; RC={}; saveAll();
-      return {html:p(esc(T(D.forgot_all,{n:n})))+undo(function(){ if(guard()||entries().length) return false; DB.words=all; RC={}; saveAll(); return true })} }
+    if(rx(D.forget_all).test(nz(t))) return {html:askClear(chat,S,D,nz(t))};
     var fg=rx(D.forget), mf=fg&&fg.exec(t); if(mf&&entries().length){ var k=findKey(plain(mf[1]).replace(/^(?:слово|название)\s+/,'')); if(k) return {html:forget(D,k,mf[1])} }
     var r=parse(t,D); if(!r) return null;
     if(r.how==='unclear') return {html:p(esc(D.ask_word))};
@@ -196,8 +215,15 @@ window.MealBotWords=(function(){
   }
   function tap(chat,S,a){
     var D=W(); if(!D) return null;
+    if(a[1]==='clear'&&S.clearWords&&a[2]===S.clearWords.token) return confirmClear(S,D,a[3]==='yes');
     if(a[1]==='forget'&&a[2]){ var k=a.slice(2).join(':'); return forget(D,k,k) }
     return null;
   }
-  return {apply:apply,say:say,tap:tap,forget:forgetWord,listReply:function(){return listHTML(W())},list:function(){ return entries().map(function(x){ return {word:x.e.w,to:x.e.to} }) }};
+  function answerClear(S,text){
+    var D=W(), t=nz(clean(text)), C=D.clear;
+    if(rx(C.accept).test(t)||rx(C.reject).test(t)) return confirmClear(S,D,rx(C.accept).test(t));
+    delete S.clearWords;
+    return null;
+  }
+  return {answerClear:answerClear,apply:apply,say:say,tap:tap,forget:forgetWord,listReply:function(){return listHTML(W())},list:function(){ return entries().map(function(x){ return {word:x.e.w,to:x.e.to} }) }};
 })();
