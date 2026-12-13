@@ -75,8 +75,10 @@
     if(typeof value!=='number'&&/^[\s]*[=+@\-]/.test(s))s="'"+s;
     return /[;"\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
   }
+  /* перевод по месту (ctx словаря): «Время» в выгрузке — время на часах, по-испански Hora, а не Tiempo (13.12.2026) */
+  function clock(s){var h=root.HappyI18n,c=h&&h.data&&h.data('ctx'),m=c&&c.get&&c.get('clock');return m&&m.has(s)?m.get(s):s}
   function csv(rows,fs){
-    var columns=['Дата','Приём пищи','Продукт','Масса, г','Количество','Мера','Время','Время вручную','Источник калорий и БЖУ','Источник остальных нутриентов','Код состава','ID записи','ID продукта'].concat(fs.map(function(f){return f.title+', '+f.unit+' ['+f.key+']'})).concat(['Тип записи','Состав добавки (снимок JSON)']);
+    var columns=['Дата','Приём пищи','Продукт','Масса, г','Количество','Мера',clock('Время'),'Время вручную','Источник калорий и БЖУ','Источник остальных нутриентов','Код состава','ID записи','ID продукта'].concat(fs.map(function(f){return f.title+', '+f.unit+' ['+f.key+']'})).concat(['Тип записи','Состав добавки (снимок JSON)']);
     return '\uFEFF'+[columns.map(csvCell).join(';')].concat(rows.map(function(r){return [r.date,r.section,r.name,r.grams,r.quantity,r.unit,r.time,yesNo(r.manual),r.source,r.nutrientSource,r.code,r.id,r.foodId].concat(fs.map(function(f){return r.statuses&&r.statuses[f.key]==='not_detected'?'не обнаружено':r.statuses&&r.statuses[f.key]==='trace'?'Tr':r.kind==='supplement'&&r.statuses[f.key]==='conflict'?'конфликт':r.kind==='supplement'&&r.values[f.key]==null?'нет данных':r.values[f.key]})).concat([r.kind==='supplement'?'Добавка':'Еда',r.kind==='supplement'?JSON.stringify(r.components||[]):'']).map(csvCell).join(';')})).join('\r\n')+'\r\n';
   }
   function wrap(text,max){
