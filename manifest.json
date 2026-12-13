@@ -1,14 +1,14 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-12.2",
-  "updated": "2026-12-12",
+  "revision": "2026-12-13.1",
+  "updated": "2026-12-13",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/6ca8472bf5d5079ada37447fe5f20c35a4949b02/data/bls40.json",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/524eb9519d372b04168ef97861b9743647f241ca/data/bls40.json",
       "encoding": "json",
-      "bytes": 3566643,
-      "sha256": "e2ababee57969f76a7a21f78ce4c083c9aa68e63474d9a9b4c3e1250d815fc75",
+      "bytes": 3566818,
+      "sha256": "c50e0413d67f6969bfae6a59069a419553b2514b4600efc3077ea89bc1b7c380",
       "foodCount": 7140
     },
     "kav": {
