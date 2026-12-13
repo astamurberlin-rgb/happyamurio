@@ -2806,7 +2806,7 @@ ACTS = [
  dict(id="Жн02", msgs=["сравни состав творога 5% и 10%", {"tap": "Сравнить с 9%"}], reply="Творог 9%", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Жн03", msgs=["сравни молоко 2,5% и 3,5%"], reply="в «Молоко 3,5%»", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Жн04", msgs=["сравни кефир 1% и 2,5%"], reply="Кефира 1% в базе нет.", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
- dict(id="Жн05", msgs=["сравни сметану 15% и 20%"], reply="Есть 10% и 20%", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
+ dict(id="Жн05", msgs=["сравни сметану 15% и 20%"], reply="Есть 10%, 18% и 20%", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Жн06", msgs=["сравни гречку и абракадабру", "рис"], reply="Рис варёный", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
  dict(id="Жн07", msgs=["сравни гречку и абракадабру", "рис 200 г"], ok="()=>Object.values(DB.days).reduce((n,d)=>n+(d.items||[]).length,0)===1"),
  dict(id="Жн08", msgs=["сравни творог 5% и 9%"], reply="в «Творог 9%»", ok="()=>!Object.values(DB.days).some(d=>(d.items||[]).length)"),
@@ -5494,7 +5494,8 @@ ACTS += [
 S += [
     # 09.12.2026, Астамур: карточки Foundation без калорий (азимина) в поиск и боту не идут — бот ничего не записывает
     dict(id="Уф-01", clock=D, mode="none", msgs=["азимина 100 г"], want=[], fresh_catalog=True),
-    dict(id="Уф-02", clock=D, mode="none", msgs=["100 g pawpaw"], want=[], catalog_lang="en", fresh_catalog=True),
+    # 13.12.2026: в Австралии pawpaw — папайя; с каталогом AFCD «100 g pawpaw» — папайя AFCD, а не азимина Foundation без калорий
+    dict(id="Уф-02", clock=D, mode="rec", msgs=["100 g pawpaw"], want=[("pawpaw", 100, {"fid":"afcd:F006528"})], catalog_lang="en", fresh_catalog=True),
     dict(id="Уф-03", clock=D, mode="rec", msgs=["ломтик ресторанной ветчины"],
          want=[("ветчина ресторанная", 16.2, {"fid": "usdaf:746952", "grams_by_unit": {"slice": 16.2}})],
          fresh_catalog=True),
@@ -5769,7 +5770,7 @@ S += [
     dict(id="Ав-07", clock=D, mode="rec", msgs=["яблоко 100 г"], want=[("яблок", 100, {"fid":"app"})], fresh_catalog=True),
     dict(id="Ав-08", clock=D, mode="rec", msgs=["молоко 3,5% 100 г"], want=[("молоко", 100, {"fid":"mil"})], fresh_catalog=True),
     dict(id="Ав-09", clock=D, mode="rec", msgs=["рыба 180 г", "треска"], want=[("треска", 180, {"fid":"bls:T204100"})], fresh_catalog=True),
-    dict(id="Ав-10", clock=D, mode="rec", msgs=["эму 100 г", T("Эму, филе «веер», сырой")], want=[("эму", 100, {"fid":"usda:174476"})], fresh_catalog=True),
+    dict(id="Ав-10", clock=D, mode="rec", msgs=["эму 100 г"], want=[("эму", 100, {"fid":"usda:172832"})], fresh_catalog=True),   # как до AFCD: фарш эму USDA, без вопроса (13.12.2026)
     dict(id="Ав-11", clock=D, mode="rec", msgs=["яблоко бонза"], want=[("яблоко бонза", 182, {"fid":"afcd:F000086"})], fresh_units=True, fresh_catalog=True),
     dict(id="Ав-12", clock=D, mode="rec", msgs=["эму филе веер сырое 100 г"], want=[("эму", 100, {"fid":"usda:174476"})], fresh_catalog=True),
     # порции FSANZ AUSNUT 2023 (решение Астамура 13.12.2026): мера без граммов — мера FSANZ этого продукта
