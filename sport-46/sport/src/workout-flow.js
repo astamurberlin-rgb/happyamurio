@@ -7,6 +7,18 @@
  *    «Начать тренировку» последней и выше (56, исключение по слову Астамура), под ней мелкое розовое «Удалить тренировку».
  * 5. «Настроить» в тренировке: у каждого подхода круг ✓, как в самой тренировке; нажал — подход отмечен.
  * 6. Итог тренировки: «Удалить» — мелкая розовая надпись вместо большой красной кнопки (стиль в workout-flow.css). */
+/* Повторный тап по ⋯ закрывает его меню (Астамур 12.12.2026). Общий «тап мимо меню» (exercise-context.js) убирал меню
+ * раньше обработчика ⋯, и тот открывал его снова. Стоит в начале файла, чтобы сработать до обработчиков ⋯ ниже. */
+const WF_DOTS_BTN='[data-action="wf-ex-menu"],[data-action="wf-plan-menu"]';
+let wfDotsWasOpen=false;
+document.addEventListener('pointerdown',ev=>{wfDotsWasOpen=!!(ev.target.closest?.(WF_DOTS_BTN)&&document.querySelector('.wf-ex-menu:not(.wf-bar-menu)'));},true);
+window.addEventListener('click',ev=>{
+ if(!wfDotsWasOpen||!ev.target.closest?.(WF_DOTS_BTN))return;wfDotsWasOpen=false;
+ ev.preventDefault();ev.stopImmediatePropagation();
+ document.querySelectorAll('.wf-ex-menu:not(.wf-bar-menu)').forEach(m=>m.remove());
+ document.querySelectorAll('[aria-expanded="true"]').forEach(b=>{if(b.matches(WF_DOTS_BTN))b.setAttribute('aria-expanded','false');});
+},true);
+
 
 /* 1. Порядок значений */
 const WORKOUT_FLOW_ORDER=['weight','reps','distance','seconds']; // время — справа, перед кружком (Астамур 28.11.2026)
@@ -172,7 +184,8 @@ function workoutFlowNoteTitle(text){const line=String(text||'').trim().split('\n
    else row.outerHTML=`<div class="exercise-note-row wf-note-row"><button type="button" class="wf-note-show" data-action="wf-note-edit" data-ei="${ei}" aria-label="Заметка: ${esc(text)}"><span class="wf-note-label">Заметка</span><span class="wf-note-title">${esc(workoutFlowNoteTitle(text))}</span></button>${pin?pin.outerHTML:''}</div>`;}
   return root.innerHTML;
  };}
-function workoutFlowCloseMenu(){const m=document.querySelector('.wf-ex-menu');if(!m)return false;m.remove();document.querySelectorAll('[data-action="wf-ex-menu"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+function workoutFlowCloseMenu(){const m=document.querySelector('.wf-ex-menu:not(.wf-bar-menu)');   // меню виджета закрывает свой обработчик (слой 32): иначе повторный тап по ⋯ открывал его снова
+if(!m)return false;m.remove();document.querySelectorAll('[data-action="wf-ex-menu"][aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
 function workoutFlowNoteSheet(ei){
  const e=state.active?.exercises[ei];if(!e)return;const has=!!String(e.notes||'').trim();
  openSheet('Заметка',`<form id="wf-note-form" data-ei="${ei}"><p class="wf-note-for">${esc(e.name)}</p><textarea class="wf-note-input" name="note" rows="5" maxlength="4000" placeholder="Что запомнить: техника, ощущения, вес на следующий раз" aria-label="Заметка: ${esc(e.name)}">${esc(e.notes||'')}</textarea><button class="button primary wf-note-save" type="submit">Сохранить</button>${has?`<button type="button" class="wf-delete" data-action="wf-note-delete" data-ei="${ei}">Удалить заметку</button>`:''}</form>`);
@@ -502,7 +515,7 @@ for(const type of ['click','change','input','pointerup'])window.addEventListener
  * Перерыв — та же плашка «перерыв 1:00» на линии между подходами. */
 function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?sportDurationValue(n):fmt(n)):'';}
 readExerciseSet=function(e,s,index){
- const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelFull==='function'?setLabelFull(e.sets,index):(index+1)+' Подход');
  const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
  // Птичка у каждого выполненного подхода — как в тренировке (Астамур 29.11.2026: «птички пусть везде будут»).
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
@@ -867,7 +880,7 @@ const readExerciseSetBeforeU1=readExerciseSet;
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e));
  if(metrics.length!==2)return readExerciseSetBeforeU1(e,s,index);
- const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const name=esc(typeof setLabelFull==='function'?setLabelFull(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
  const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
@@ -958,7 +971,7 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,ev=
 // Итог и журнал — то же для трёх значений.
 {const readBeforeU3=readExerciseSet;readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e));if(metrics.length<3||metrics.length>4)return readBeforeU3(e,s,index);
- const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const name=esc(typeof setLabelFull==='function'?setLabelFull(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
  const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
@@ -1241,6 +1254,8 @@ window.addEventListener('click',ev=>{if(Date.now()<wfLiftClickUntil&&ev.target.c
 /* 32. ⋯ в виджете тренировки — выпадающее меню под кнопкой, а не лист снизу (Астамур 09.12.2026).
  *     Так же, как ⋯ у упражнения. В карточке программы: «Редактировать»; в идущей тренировке: сохранить, удалить черновик. */
 function wfBarMenuClose(){const m=document.querySelector('.wf-bar-menu');if(!m)return false;m.remove();document.querySelectorAll('.wf-card-bar .workout-more[aria-expanded="true"],.workout-overview .workout-more[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));return true;}
+let wfBarWasOpen=false;
+window.addEventListener('pointerdown',()=>{wfBarWasOpen=!!document.querySelector('.wf-bar-menu');},true);
 window.addEventListener('click',ev=>{
  const b=ev.target.closest?.('[data-action="wf-card-more"],[data-action="workout-more"],[data-wf-bar]');
  if(!b){if(!ev.target.closest?.('.wf-bar-menu'))wfBarMenuClose();return;}
@@ -1255,7 +1270,9 @@ window.addEventListener('click',ev=>{
   else if(what==='cancel'){wfModesOff();wfPlanRender();}
   else if(what==='save')editTemplate(null,true);
   return;}
- if(wfBarMenuClose())return;
+ // Повторный тап по ⋯ закрывает меню (Астамур 12.12.2026): общий обработчик меню упражнения успевает убрать его раньше,
+ // поэтому смотрим, было ли меню открыто в момент касания.
+ if(wfBarMenuClose()||wfBarWasOpen){wfBarWasOpen=false;return;}
  const card=b.dataset.action==='wf-card-more',m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-bar-menu';m.setAttribute('role','menu');m.setAttribute('aria-label','Действия с тренировкой');
  m.innerHTML=card?wfBarCardItems(b.dataset.id)
   :`<button type="button" role="menuitem" data-wf-bar="save">Сохранить в «Мои тренировки»</button>`; // «Удалить черновик» убран (Астамур 10.12.2026): в идущей тренировке не нужен.
@@ -1284,8 +1301,8 @@ function wfModesOff(){
 }
 function wfBarCardItems(id){
  const e=esc(id),edit=wfTplEditing(id),sel=wfSelecting(id),n=sel?wfSel.picked.size:0,item=(what,text,cls='')=>`<button type="button" role="menuitem"${cls?` class="${cls}"`:''} data-wf-bar="${what}" data-id="${e}">${text}</button>`;
- // «Добавить в расписание» — лист расписания этой тренировки (Астамур 10.12.2026); есть расписание — «Изменить расписание».
- return (edit||sel?'':item('edit','Редактировать')+item('plan',typeof templateSchedule==='function'&&templateSchedule(id)?'Изменить расписание':'Добавить в расписание'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
+ // Пункта «Добавить в расписание» нет: расписание — виджет под «Начать» (Астамур 12.12.2026).
+ return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel',sportSense('Отменить','выйти из режима')):'');
 }
 function wfSelDelete(){
  const s=wfSel;if(!s?.picked.size)return;const before=clone(wfPlanTemplate(s.id));if(!before)return;

@@ -13,7 +13,8 @@ export async function loadLibrary(){
   // The manifest's hashes must match the files we are about to embed.
   for(const file of manifest.files){const bytes=await readFile(new URL(file.path,libraryRoot));const sha=createHash('sha256').update(bytes).digest('hex');if(sha!==file.sha256||bytes.length!==file.size)throw new Error('Exercise library file does not match its manifest: '+file.path);}
   if(!Array.isArray(exercises)||exercises.length<100||exercises.some(e=>!e.id||!e.name))throw new Error('Exercise library is incomplete');
-  for(const e of exercises)if(!Array.isArray(muscles[e.id])||!muscles[e.id].length)throw new Error('Exercise without muscle groups in the library: '+e.id);
+  // Справочник 2.15: «Отдых» (kind rest) — без групп мышц, список пустой.
+  for(const e of exercises)if(!Array.isArray(muscles[e.id])||(!muscles[e.id].length&&e.kind!=='rest'))throw new Error('Exercise without muscle groups in the library: '+e.id);
   // Lab 10.11.2026: families.json (library 1.1) groups grip variants of one movement under one card. Optional file;
   // when the manifest lists it, its hash was verified above. Definitions in exercises.json stay untouched.
   const familyFile=manifest.files.some(f=>f.path==='families.json')?await json(new URL('families.json',libraryRoot)):{},families=familyFile.families||[];
