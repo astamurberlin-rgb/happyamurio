@@ -330,6 +330,10 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .happy-settings .happy-heading,.happy-settings .settings-section,.happy-settings .settings-section h3,.happy-settings .hs-section>h3,.happy-settings .hs-links-title{font-size:14px!important;font-weight:600!important;color:rgba(255,255,255,.6)!important;opacity:1!important;text-transform:none!important;letter-spacing:0!important}
 /* Подход: «П» всегда на одном месте — номер в своей ячейке слева, прижат к названию (Астамур 18.11.2026). */
 .set-name-wrap{display:flex;align-items:center;min-width:0;font-size:16px;color:var(--happy-ink)}.set-name-wrap::before{content:attr(data-num);flex:0 0 1.35em;text-align:right;padding-right:.3em;font-variant-numeric:tabular-nums}.set-name-wrap>.set-name{flex:1 1 auto}
+/* Номер после названия на языках, где пишут «Set 2» (Астамур 13.12.2026); пока название правят, поле снова во всю ячейку */
+.set-name-wrap.num-after::before{order:2;flex:0 0 auto;text-align:left;padding-right:0;padding-left:.3em}.set-name-wrap.num-after>.set-name{flex:0 1 auto;min-width:0}.set-name-wrap.num-after:focus-within>.set-name{flex:1 1 auto}
+/* Поле ровно по названию, где браузер это умеет; иначе ширина по числу букв из set-line.js */
+@supports (field-sizing:content){.set-name-wrap.num-after:not(:focus-within)>.set-name{field-sizing:content;width:auto!important}}
 /* «+ Подход»: плюс — в той же ячейке, что номера подходов (прижат вправо), «П» — ровно под «П» остальных строк (Астамур 18.11.2026). */
 .active-workout .set-actions .set-add-plus,.plan-add-actions .set-add-plus{display:inline-block;flex:0 0 auto;width:1.35em;padding-right:.3em;box-sizing:content-box;text-align:right}
 .active-workout .set-actions .set-add-digit,.plan-add-actions .set-add-digit{display:none}
@@ -484,3 +488,5 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .plan-group .schedule-finish{display:block;margin-top:12px!important}
 .plan-group .schedule-finish input{width:100%;min-width:0}
 #schedule-form .schedule-finish>.plan-date-label{display:block;margin-bottom:7px}
+/* Длинное слово в плитке значка («Widerstandsband», «Calentamiento») переносится по слогам, а не вылезает за плитку (Астамур 13.12.2026) */
+.workout-icon-options button span{max-width:100%;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}

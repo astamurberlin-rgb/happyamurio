@@ -62,11 +62,19 @@ function sportPhrase(ru,vars){
   return fill(out,shown);
  }catch{return fill(ru,vars);}
 }
+// Одно русское слово — два смысла (Астамур 13.12.2026): «Отменить» у занятия — «Absagen», а не «Rückgängig» (вернуть назад).
+// В словаре строка «слово|смысл»; по-русски и без такой строки — само слово, его переведёт слой как обычно.
+function sportSense(ru,sense){const I=window.HappyI18n;if(!I||!I.lang||I.lang==='ru'||typeof I.t!=='function')return ru;try{const k=ru+'|'+sense,out=I.t(k);return !out||out===k||out.includes('|')?ru:out;}catch{return ru;}}
 // Название строки с номером для показа текстом: «2 Подход» → «Satz 2». Для поля ввода и записи — setLabelText, как раньше.
 function setLabelFull(sets,i){const p=setLabelSplit(setLabelText(sets,i));return p.num?sportPhrase('{n} {label}',{n:p.num,label:p.base}):setLabelShow(p.base);}
 function setLabelFromShown(text){const k=String(text||'').trim().toLowerCase();if(!k)return text;const hit=SET_LABEL_OPTIONS.find(o=>setLabelShow(o).toLowerCase()===k);return hit||text;}
-function setLabelPut(node,text){const p=setLabelSplit(text);node.value=setLabelShow(p.base);node.dataset.ruLabel=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;}
-function setLabelInput(attrs,text,label){const p=setLabelSplit(text);return `<span class="set-name-wrap" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} value="${esc(setLabelShow(p.base))}" data-ru-label="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
+// Номер после названия (Астамур 13.12.2026): по-английски, по-немецки и по-испански пишут «Set 2», «Satz 2», «Serie 2».
+// По-русски номер по-прежнему слева в своей ячейке. Поле сужается до названия, чтобы номер стоял сразу за ним.
+function setLabelNumAfter(){const I=window.HappyI18n;return !!(I&&I.lang&&I.lang!=='ru');}
+function setLabelWidth(shown){return 'width:'+(Array.from(String(shown||'')).length+1)+'ch';}
+function setLabelFit(node){const w=node.parentElement;if(!w?.classList.contains('set-name-wrap'))return;const after=setLabelNumAfter()&&!!w.dataset.num;w.classList.toggle('num-after',after);node.style.width=after?setLabelWidth(node.value).slice(6):'';}
+function setLabelPut(node,text){const p=setLabelSplit(text);node.value=setLabelShow(p.base);node.dataset.ruLabel=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;setLabelFit(node);}
+function setLabelInput(attrs,text,label){const p=setLabelSplit(text),shown=setLabelShow(p.base),after=setLabelNumAfter()&&!!p.num;return `<span class="set-name-wrap${after?' num-after':''}" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} ${after?`style="${setLabelWidth(shown)}"`:''} value="${esc(shown)}" data-ru-label="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
 
 // Столбик 42px; число длиннее — столбик шире, у всех строк упражнения одинаковый.
 function setLineValueText(s,key){const v=Number(s?.[key]||0);return key==='seconds'?sportDurationValue(v):v?String(v):'—';}
@@ -345,7 +353,7 @@ function setMarkCopied(s){if(!s)return;const keys=['weight','reps','distance','s
 window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-plan-value]')||String(i.value).trim()==='')return;const root=i.closest('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),s=draft?.sets[Number(i.dataset.planIndex)];if(s?.prevKeys){s.prevKeys=s.prevKeys.filter(k=>k!==i.dataset.planValue);if(!s.prevKeys.length)delete s.prevKeys;}i.classList.remove('set-prev');},true);
 
 // Сменили язык — названия строк в полях на новом языке (поле в фокусе не трогаем).
-window.addEventListener('happy-language',()=>{for(const n of document.querySelectorAll('.set-name[data-ru-label]'))if(n!==document.activeElement)n.value=setLabelShow(n.dataset.ruLabel);setMinUnit();});
+window.addEventListener('happy-language',()=>{for(const n of document.querySelectorAll('.set-name[data-ru-label]'))if(n!==document.activeElement){n.value=setLabelShow(n.dataset.ruLabel);setLabelFit(n);}setMinUnit();});
 // «мин» после времени в строке подхода рисует стиль (workout-flow.css) — слово берём из словаря языка экрана.
 function setMinUnit(){try{document.documentElement.style.setProperty('--sport-min-word',JSON.stringify(setLabelShow('мин')));}catch{}}
 setMinUnit();

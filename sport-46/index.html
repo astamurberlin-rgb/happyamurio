@@ -2401,6 +2401,10 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .happy-settings .happy-heading,.happy-settings .settings-section,.happy-settings .settings-section h3,.happy-settings .hs-section>h3,.happy-settings .hs-links-title{font-size:14px!important;font-weight:600!important;color:rgba(255,255,255,.6)!important;opacity:1!important;text-transform:none!important;letter-spacing:0!important}
 /* Подход: «П» всегда на одном месте — номер в своей ячейке слева, прижат к названию (Астамур 18.11.2026). */
 .set-name-wrap{display:flex;align-items:center;min-width:0;font-size:16px;color:var(--happy-ink)}.set-name-wrap::before{content:attr(data-num);flex:0 0 1.35em;text-align:right;padding-right:.3em;font-variant-numeric:tabular-nums}.set-name-wrap>.set-name{flex:1 1 auto}
+/* Номер после названия на языках, где пишут «Set 2» (Астамур 13.12.2026); пока название правят, поле снова во всю ячейку */
+.set-name-wrap.num-after::before{order:2;flex:0 0 auto;text-align:left;padding-right:0;padding-left:.3em}.set-name-wrap.num-after>.set-name{flex:0 1 auto;min-width:0}.set-name-wrap.num-after:focus-within>.set-name{flex:1 1 auto}
+/* Поле ровно по названию, где браузер это умеет; иначе ширина по числу букв из set-line.js */
+@supports (field-sizing:content){.set-name-wrap.num-after:not(:focus-within)>.set-name{field-sizing:content;width:auto!important}}
 /* «+ Подход»: плюс — в той же ячейке, что номера подходов (прижат вправо), «П» — ровно под «П» остальных строк (Астамур 18.11.2026). */
 .active-workout .set-actions .set-add-plus,.plan-add-actions .set-add-plus{display:inline-block;flex:0 0 auto;width:1.35em;padding-right:.3em;box-sizing:content-box;text-align:right}
 .active-workout .set-actions .set-add-digit,.plan-add-actions .set-add-digit{display:none}
@@ -2555,6 +2559,8 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 .plan-group .schedule-finish{display:block;margin-top:12px!important}
 .plan-group .schedule-finish input{width:100%;min-width:0}
 #schedule-form .schedule-finish>.plan-date-label{display:block;margin-bottom:7px}
+/* Длинное слово в плитке значка («Widerstandsband», «Calentamiento») переносится по слогам, а не вылезает за плитку (Астамур 13.12.2026) */
+.workout-icon-options button span{max-width:100%;overflow-wrap:anywhere;hyphens:auto;-webkit-hyphens:auto}
 /* Sport 44.5 · «Настроить тему»: раскрытие карточки и две ленты (геометрия и стеклянные состояния — макет Михалыча, версия 6). */
 .hs-group .appearance-trigger{width:100%}
 .happy-settings [data-happy-appearance-slot]:empty {
@@ -10124,11 +10130,19 @@ function sportPhrase(ru,vars){
   return fill(out,shown);
  }catch{return fill(ru,vars);}
 }
+// Одно русское слово — два смысла (Астамур 13.12.2026): «Отменить» у занятия — «Absagen», а не «Rückgängig» (вернуть назад).
+// В словаре строка «слово|смысл»; по-русски и без такой строки — само слово, его переведёт слой как обычно.
+function sportSense(ru,sense){const I=window.HappyI18n;if(!I||!I.lang||I.lang==='ru'||typeof I.t!=='function')return ru;try{const k=ru+'|'+sense,out=I.t(k);return !out||out===k||out.includes('|')?ru:out;}catch{return ru;}}
 // Название строки с номером для показа текстом: «2 Подход» → «Satz 2». Для поля ввода и записи — setLabelText, как раньше.
 function setLabelFull(sets,i){const p=setLabelSplit(setLabelText(sets,i));return p.num?sportPhrase('{n} {label}',{n:p.num,label:p.base}):setLabelShow(p.base);}
 function setLabelFromShown(text){const k=String(text||'').trim().toLowerCase();if(!k)return text;const hit=SET_LABEL_OPTIONS.find(o=>setLabelShow(o).toLowerCase()===k);return hit||text;}
-function setLabelPut(node,text){const p=setLabelSplit(text);node.value=setLabelShow(p.base);node.dataset.ruLabel=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;}
-function setLabelInput(attrs,text,label){const p=setLabelSplit(text);return `<span class="set-name-wrap" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} value="${esc(setLabelShow(p.base))}" data-ru-label="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
+// Номер после названия (Астамур 13.12.2026): по-английски, по-немецки и по-испански пишут «Set 2», «Satz 2», «Serie 2».
+// По-русски номер по-прежнему слева в своей ячейке. Поле сужается до названия, чтобы номер стоял сразу за ним.
+function setLabelNumAfter(){const I=window.HappyI18n;return !!(I&&I.lang&&I.lang!=='ru');}
+function setLabelWidth(shown){return 'width:'+(Array.from(String(shown||'')).length+1)+'ch';}
+function setLabelFit(node){const w=node.parentElement;if(!w?.classList.contains('set-name-wrap'))return;const after=setLabelNumAfter()&&!!w.dataset.num;w.classList.toggle('num-after',after);node.style.width=after?setLabelWidth(node.value).slice(6):'';}
+function setLabelPut(node,text){const p=setLabelSplit(text);node.value=setLabelShow(p.base);node.dataset.ruLabel=p.base;const w=node.parentElement;if(w?.classList.contains('set-name-wrap'))w.dataset.num=p.num;setLabelFit(node);}
+function setLabelInput(attrs,text,label){const p=setLabelSplit(text),shown=setLabelShow(p.base),after=setLabelNumAfter()&&!!p.num;return `<span class="set-name-wrap${after?' num-after':''}" data-num="${esc(p.num)}"><input class="set-name" type="text" ${attrs} ${after?`style="${setLabelWidth(shown)}"`:''} value="${esc(shown)}" data-ru-label="${esc(p.base)}" maxlength="40" enterkeyhint="done" autocomplete="off" aria-label="${esc(label)}"></span>`;}
 
 // Столбик 42px; число длиннее — столбик шире, у всех строк упражнения одинаковый.
 function setLineValueText(s,key){const v=Number(s?.[key]||0);return key==='seconds'?sportDurationValue(v):v?String(v):'—';}
@@ -10407,7 +10421,7 @@ function setMarkCopied(s){if(!s)return;const keys=['weight','reps','distance','s
 window.addEventListener('change',ev=>{const i=ev.target;if(!i?.matches?.('input[data-plan-value]')||String(i.value).trim()==='')return;const root=i.closest('[data-set-plan]'),draft=root&&setPlanDrafts.get(root.dataset.setPlan),s=draft?.sets[Number(i.dataset.planIndex)];if(s?.prevKeys){s.prevKeys=s.prevKeys.filter(k=>k!==i.dataset.planValue);if(!s.prevKeys.length)delete s.prevKeys;}i.classList.remove('set-prev');},true);
 
 // Сменили язык — названия строк в полях на новом языке (поле в фокусе не трогаем).
-window.addEventListener('happy-language',()=>{for(const n of document.querySelectorAll('.set-name[data-ru-label]'))if(n!==document.activeElement)n.value=setLabelShow(n.dataset.ruLabel);setMinUnit();});
+window.addEventListener('happy-language',()=>{for(const n of document.querySelectorAll('.set-name[data-ru-label]'))if(n!==document.activeElement){n.value=setLabelShow(n.dataset.ruLabel);setLabelFit(n);}setMinUnit();});
 // «мин» после времени в строке подхода рисует стиль (workout-flow.css) — слово берём из словаря языка экрана.
 function setMinUnit(){try{document.documentElement.style.setProperty('--sport-min-word',JSON.stringify(setLabelShow('мин')));}catch{}}
 setMinUnit();
@@ -12521,7 +12535,7 @@ function wfModesOff(){
 function wfBarCardItems(id){
  const e=esc(id),edit=wfTplEditing(id),sel=wfSelecting(id),n=sel?wfSel.picked.size:0,item=(what,text,cls='')=>`<button type="button" role="menuitem"${cls?` class="${cls}"`:''} data-wf-bar="${what}" data-id="${e}">${text}</button>`;
  // Пункта «Добавить в расписание» нет: расписание — виджет под «Начать» (Астамур 12.12.2026).
- return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel','Отменить'):'');
+ return (edit||sel?'':item('edit','Редактировать'))+item('fold',wfFold.has(id)?'Развернуть все':'Свернуть все')+(sel?'':item('select','Выбрать'))+(n?item('delete',`Удалить (${n})`,'danger'):'')+(edit||sel?item('cancel',sportSense('Отменить','выйти из режима')):'');
 }
 function wfSelDelete(){
  const s=wfSel;if(!s?.picked.size)return;const before=clone(wfPlanTemplate(s.id));if(!before)return;
@@ -13329,7 +13343,7 @@ function swWidget(t){
  // 12.12 (Астамур, скриншот): настройка — та же, что была в листе «Расписание»: «Один раз · По дням недели», дни недели,
  // начало и конец, «До даты», напоминание и длительность, заметка, «В календарь». Только теперь прямо в виджете.
  const form=`<form id="schedule-form" class="sw-form" data-id="${esc(id)}" ${s?`data-schedule-id="${esc(s.id)}"`:''}>${scheduleFields(s)}<button type="submit" class="button primary schedule-save">Сохранить</button></form>`;
- const nextBlock=next?`<div class="sw-next"><small>${esc(next.status==='cancelled'?'Отменена':focus===next?'Выбранное занятие':skipped?swCap(ruDateText(skipped.date))+' отменена · ближайшая':next.start.slice(0,10)!==next.date?'Перенесена с '+ruDateText(next.date):'Ближайшая')}</small><b>${esc(swWhen(next))}</b></div><div class="sw-actions"><span class="button sw-move">Перенести${swOverlayInput('datetime-local',next.id,next.start.slice(0,16),'move')}</span>${next.status==='cancelled'?`<button type="button" class="button" data-action="sw-restore" data-id="${esc(next.id)}">Вернуть</button>`:`<button type="button" class="button" data-action="sw-cancel" data-id="${esc(next.id)}">Отменить</button>`}</div>`:'';
+ const nextBlock=next?`<div class="sw-next"><small>${esc(next.status==='cancelled'?'Отменена':focus===next?'Выбранное занятие':skipped?swCap(ruDateText(skipped.date))+' отменена · ближайшая':next.start.slice(0,10)!==next.date?'Перенесена с '+ruDateText(next.date):'Ближайшая')}</small><b>${esc(swWhen(next))}</b></div><div class="sw-actions"><span class="button sw-move">Перенести${swOverlayInput('datetime-local',next.id,next.start.slice(0,16),'move')}</span>${next.status==='cancelled'?`<button type="button" class="button" data-action="sw-restore" data-id="${esc(next.id)}">Вернуть</button>`:`<button type="button" class="button" data-action="sw-cancel" data-id="${esc(next.id)}">${sportSense('Отменить','занятие')}</button>`}</div>`:'';
  // 12.12 (Астамур): расписание есть — раздел сначала свёрнут в строку «Пн · Ср · Пт, 18:00 · ближайшая …», нажал — раскрылся.
  // 12.12 (Астамур, комментарий в лаборатории): со страницы тренировки раздел всегда сначала свёрнут в узкий виджет, и без расписания тоже.
  const open=swOpen.has(id)||!!focus;
