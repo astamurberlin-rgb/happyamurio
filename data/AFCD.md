@@ -18,9 +18,19 @@ Food Standards Australia New Zealand. Декабрь 2025 года, страни
 
 Разделы 3–5 допускают копирование, перевод, адаптацию и распространение без лицензионной платы. Запрета коммерческого приложения не нашёл. Отдельный перевод каталога должен оставаться под теми же условиями, без дополнительных ограничений прав получателя и технической блокировки. Отдельные произведения в составе сборника не обязаны переходить под эту лицензию. Каталог в Meal бесплатный. Не переносить это решение на права в других базах. Сохраняются уведомления о правах, название и адрес источника, ссылка на условия, указание на переработку, ограничения применимости, отказ от гарантий. Нельзя подразумевать поддержку FSANZ. Логотип и герб не используются. Полный оригинал условий, включая Limitation of Data Statement, пункты 4A–4D и 7–8, доступен по ссылке выше. Здесь приведены выдержка и пересказ.
 
-© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025), https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd. Лицензия: [FSANZ Data User Licence Agreement](https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement). Русские названия, порции и сопоставление показателей — Amurio Meal; FSANZ их не проверял и не одобрял. Данные австралийские и могут не подходить для других стран.
+© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025).
 
-Данные могут отражать средний состав конкретных образцов на момент исследования. Состав разных партий и марок может существенно различаться в зависимости от сезона, обработки, происхождения ингредиентов и способа расчёта. FSANZ не гарантирует точность и пригодность данных для конкретной цели. См. Limitation of Data Statement и разделы 7–8 лицензии.
+Данные изменены: русские названия, порции и сопоставление показателей добавил Amurio Meal. FSANZ их не проверял и не одобрял.
+
+Данные австралийские и могут не подходить для других стран.
+
+Этот каталог распространяется на условиях FSANZ Data User Licence Agreement: [www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement](https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement).
+
+Данные могут отражать средний состав конкретных образцов на момент исследования. Состав разных партий и марок может существенно различаться в зависимости от сезона, обработки, происхождения ингредиентов и способа расчёта. FSANZ не гарантирует точность и пригодность данных для конкретной цели.
+
+### Limitation of Data Statement (FSANZ, оригинал)
+
+There are limitations associated with food composition databases. Food composition data used in the database or databases may represent an average of the nutrient content of a particular sample of foods and ingredients, determined at a particular time. The nutrient composition of foods and ingredients can vary substantially between batches and brands because of a number of factors, including changes in season, processing practices and ingredient source, and methods of calculation.
 
 ## Сборка
 
