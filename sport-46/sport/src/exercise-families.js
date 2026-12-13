@@ -50,7 +50,7 @@ exerciseCard=function(e,action='exercise-detail'){const html=cardBeforeFamilies(
 // of «Другое занятие» that an exercise gets when neither its name nor its category matches a picture (own exercises,
 // new library entries). Every picture the app finds by name or category stays as it was.
 const sportIconBeforeFamilies=exerciseSportIcon;
-exerciseSportIcon=function(e){if(sportStudioExerciseIcon(e.id))return sportIconBeforeFamilies(e);if(exerciseMediaUrl(e.id))return 'media:'+e.id;const found=sportIconBeforeFamilies(e);return found===baseSportIcon(37)&&exerciseMediaUrl('placeholder')?'media:placeholder':found};
+exerciseSportIcon=function(e){if(sportStudioExerciseIcon(e.id))return sportIconBeforeFamilies(e);if(e.icon==='placeholder'&&exerciseMediaUrl('placeholder'))return 'media:placeholder'; /* справочник 2.15: «Отдых» */if(exerciseMediaUrl(e.id))return 'media:'+e.id;const found=sportIconBeforeFamilies(e);return found===baseSportIcon(37)&&exerciseMediaUrl('placeholder')?'media:placeholder':found};
 const iconMarkupBeforeFamilies=sportIconMarkup;
 sportIconMarkup=function(name){
  if(typeof name==='string'&&name.startsWith('media:')){const src=exerciseMediaUrl(name.slice(6));if(src)return `<img class="icon sport-icon${name==='media:placeholder'?' is-placeholder':''}" src="${sportIconEscape(src)}" alt="" width="64" height="64" loading="lazy" decoding="async">`}
