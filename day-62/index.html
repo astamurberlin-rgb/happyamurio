@@ -2551,7 +2551,7 @@ var PLUSI='<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>';
 var ICO_CB=null;
 function openIcons(title,sel,cb){
   document.getElementById('icLayerT').textContent=title;
-  document.getElementById('icoCells').innerHTML='<div class="icGrid">'+ICONS.map(function(x){ var on=x[0]===sel;
+  document.getElementById('icoCells').innerHTML='<div class="icGrid" data-i18n-ctx="icon">'+ICONS.map(function(x){ var on=x[0]===sel;
     return '<button class="icCell'+(on?' on':'')+'" data-ic="'+x[0]+'" aria-label="'+x[1]+'" aria-pressed="'+on+'">'+icoUniq(x[2])+'</button>';
   }).join('')+'</div>';
   document.getElementById('icoScroll').scrollTop=0;
