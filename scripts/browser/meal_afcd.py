@@ -103,7 +103,7 @@ with sync_playwright() as p:
         credit = slide.locator("#sourceFull-AFCD")
         results.append(("Точная атрибуция", credit.locator("p").first.text_content() == CREDIT))
         full = credit.text_content()
-        results.append(("Изменения, страна и оговорка FSANZ", all(s in full for s in ("Данные изменены", "могут не подходить для других стран", "Оговорка FSANZ о данных"))))
+        results.append(("Изменения, страна и оговорка FSANZ", all(s in full for s in ("Данные изменены", "могут не подходить для других стран", "Оговорка FSANZ о данных", "Limitation of Data Statement: There are limitations"))))
         results.append(("Без логотипа", credit.locator("img").count() == 0))
         results.append(("Ссылка на соглашение", credit.locator('a[href="' + LICENCE + '"]').count() == 1))
         credit.scroll_into_view_if_needed()

@@ -75,6 +75,7 @@ function settingsHTML(){
  '<p>Данные изменены: русские названия, порции и сопоставление показателей добавил Amurio Meal. FSANZ их не проверял и не одобрял.</p>'+
  '<p>Данные австралийские и могут не подходить для других стран.</p>'+
  '<p>Оговорка FSANZ о данных: у баз состава продуктов есть ограничения. Число может быть средним составом конкретного образца на момент анализа. Состав разных партий и марок может заметно различаться из-за сезона, обработки, происхождения ингредиентов и способа расчёта.</p>'+
+ '<p lang="en">Limitation of Data Statement: There are limitations associated with food composition databases. Food composition data used in the database or databases may represent an average of the nutrient content of a particular sample of foods and ingredients, determined at a particular time. The nutrient composition of foods and ingredients can vary substantially between batches and brands because of a number of factors, including changes in season, processing practices and ingredient source, and methods of calculation.</p>'+
  '<p><a href="'+LICENCE+'" target="_blank" rel="noopener noreferrer">Лицензия FSANZ ↗</a> · <a href="'+PAGE+'" target="_blank" rel="noopener noreferrer">Таблицы AFCD ↗</a></p>';
 }
 function infoHTML(f){
