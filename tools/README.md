@@ -26,3 +26,4 @@ HAPPY_REPO=/путь/к/happyamurio HAPPY_OUT=out python3 -I desserts_build.py
 | `cofid_names_check.py` | Проверка уникальности русских названий CoFID, поисковых имён и правил глоссария. Запуск `python3 -I tools/cofid_names_check.py` из корня |
 
 - `python3 -I tools/afcd_build.py --src /path/to/AFCD --out data` — AFCD Release 3, шесть исходных книг и PDF, сверка SHA-256 и чисел.
+- `python3 -I tools/afcd_portions.py --measures "AUSNUT 2023 - Food measures.xlsx" --data data/afcd-3.json.gz` — после сборки AFCD: порции FSANZ AUSNUT 2023 (без марок, ложка 20 → 15 мл).
