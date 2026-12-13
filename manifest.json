@@ -231,10 +231,10 @@
     },
     "afcd": {
       "version": "AFCD Release 3 · декабрь 2025 · русские названия 2026-12-13",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/fb15e61a31ade1162ee69b3301d13b4853284e92/data/afcd-3.json.gz",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/e93f08c1b99e8caf9c6a485b0e471b8a5697df10/data/afcd-3.json.gz",
       "encoding": "gzip",
-      "bytes": 4638927,
-      "sha256": "9e7287ab99cd6a8e41fb68d15a8acb2b1a0f25e97659eec8ed66204c032891d2",
+      "bytes": 4638871,
+      "sha256": "b744b67ec13d97fd2f30beec2bd06e40ab36cb6c981105dab66148aa5b41f860",
       "foodCount": 1588,
       "notes": "data/AFCD.md"
     }
