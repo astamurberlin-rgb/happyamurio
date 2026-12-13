@@ -1,0 +1,31 @@
+/* Виджет «Расписание» под «Начать» (Астамур 12.12.2026, концепт A). Только токены. */
+.sw{margin:var(--happy-space-10) 0 var(--happy-space-16);padding:var(--happy-space-16)!important;display:flex;flex-direction:column;gap:var(--happy-space-12)}
+.sw-head{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-text-button-zone)}
+.sw-title{display:flex;align-items:center;gap:var(--happy-space-8);font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sw-title .icon{width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sw-link{display:inline-flex;align-items:center;gap:var(--happy-space-4);font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink);background:none;border:0;padding:0;min-height:var(--happy-size-text-button-zone)}
+.sw-link .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
+.sw-native{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:var(--happy-type-body-size);appearance:none;-webkit-appearance:none}
+.sw-next{display:flex;flex-direction:column;gap:var(--happy-space-3)}
+.sw-next small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sw-next b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sw-actions{display:flex;gap:var(--happy-space-8)}
+.sw-actions .button{flex:1;min-height:var(--happy-size-pill)!important;height:var(--happy-size-pill);display:flex;align-items:center;justify-content:center}
+
+.sw-move{position:relative}
+/* Форма расписания внутри виджета: без отступа сверху, «Сохранить» во всю ширину. */
+.sw-form{margin:0}
+.sw-form .schedule-save{width:100%;margin-top:var(--happy-space-12)}
+/* Поля формы — как в листе «Расписание»: правила `.sheet .plan-…` в design-rules.css действуют и на `.sw` (Астамур 12.12.2026). */
+.sw .plan-fields{margin-top:0;padding-top:0}
+/* Узкий виджет (расписание есть, свёрнуто): одна строка — значок, дни и время, ближайшая, стрелка. Нажатие раскрывает. */
+.sw-narrow{padding:0!important;gap:0}
+.sw-bar{display:flex;align-items:center;gap:var(--happy-space-12);width:100%;min-height:var(--happy-size-list-row);padding:var(--happy-space-10) var(--happy-space-16);border:0;background:none;color:var(--happy-ink);font:inherit;text-align:left;cursor:pointer}
+.sw-bar>.icon{flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sw-bar>.icon:last-child{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size);margin-left:auto}
+.sw-summary-text{display:flex;flex-direction:column;gap:var(--happy-space-3);min-width:0}
+.sw-summary-text b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
+.sw-summary-text small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+/* В раскрытом виде «Расписание ⌄» сворачивает обратно. */
+.sw-fold{background:none;border:0;padding:0;font:inherit;font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink);cursor:pointer;min-height:var(--happy-size-text-button-zone)}
+.sw-fold .icon:last-child{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size);transform:rotate(90deg)}
