@@ -54,7 +54,9 @@ function compile(d){
  }
  tpl.sort((a,b)=>b.longest.length-a.longest.length);
  // forms: русская форма слова после числа → [после 1, после других чисел] (08.12.2026)
- return {exact:new Map(Object.entries(d.exact||{})),tpl,forms:new Map(Object.entries(d.forms||{})),usda:d.usda||null};
+ // ctx: перевод по месту — одно русское слово, разный смысл («Отменить»: Undo в боте, Cancel в листе); место ставит data-i18n-ctx (13.12.2026)
+ const ctx=new Map(Object.entries(d.ctx||{}).map(([k,v])=>[k,new Map(Object.entries(v||{}))]));
+ return {exact:new Map(Object.entries(d.exact||{})),tpl,forms:new Map(Object.entries(d.forms||{})),usda:d.usda||null,ctx};
 }
 /* номер выпуска в адресе словаря: новый выпуск — новый словарь, а не старый из кэша браузера (08.12.2026).
    Берётся из ?v= у этого файла или из заголовка «… · Update 46.20» (в Sport общие файлы встроены в страницу). */
@@ -216,6 +218,11 @@ function tr(text){
  memo.set(text,out);
  return out;
 }
+/* перевод с местом: элемент или его родитель с data-i18n-ctx — сначала словарь этого места, нет там — обычный перевод */
+function trAt(text,el){
+ const c=el&&el.closest&&el.closest('[data-i18n-ctx]'),m=c&&dict&&dict.ctx&&dict.ctx.get(c.getAttribute('data-i18n-ctx'));
+ return m&&m.has(text)?m.get(text):tr(text);
+}
 function t(ru){const x=lang==='ru'?null:tr(norm(ru));return x===null?ru:x}
 /* текст не для экрана — выгрузка, «Поделиться», картинка отчёта, файл календаря (08.12.2026): строка за строкой, как на экране;
    ЗАГЛАВНЫЕ остаются заглавными. По-русски — как есть. */
@@ -243,7 +250,7 @@ function doText(n){
  if(rec&&cur===rec.out)return;
  if(rec)texts.delete(n);
  if(lang==='ru'||!CYR.test(cur)||!n.parentNode||skipped(n.parentNode))return;
- const x=tr(norm(cur));
+ const x=trAt(norm(cur),n.parentNode);
  if(x===null){missing.add(norm(cur));return}
  const out=cur.match(/^\s*/)[0]+x+cur.match(/\s*$/)[0];
  texts.set(n,{ru:cur,out});n.data=out;
@@ -254,7 +261,7 @@ function doAttrs(el){
   const key=el,map=attrs.get(key)||{},rec=map[a];
   if(rec&&cur===rec.out)continue;
   if(lang==='ru'||!CYR.test(cur))continue;
-  const x=tr(norm(cur));if(x===null){missing.add(norm(cur));continue}
+  const x=trAt(norm(cur),el);if(x===null){missing.add(norm(cur));continue}
   map[a]={ru:cur,out:x};attrs.set(key,map);el.setAttribute(a,x);
  }
 }
