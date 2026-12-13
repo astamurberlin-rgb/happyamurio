@@ -6,7 +6,7 @@ from common import _lib_file
 FOOD = "afcd:F004787"
 PAGE = "https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd"
 LICENCE = "https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement"
-CREDIT = "© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025). 1 434 продуктов."
+CREDIT = "© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025). 1 588 продуктов."
 results, errors = [], []
 shots = Path(__file__).resolve().parents[2] / "bot-review" / "misha" / "afcd"
 search = "q=>searchLib(q).map(f=>f.id)"

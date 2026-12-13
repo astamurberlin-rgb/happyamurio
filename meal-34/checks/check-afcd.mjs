@@ -100,7 +100,8 @@ if(!entry){
  assert.ok(P.technical('prop:afcd:E'));
  const journal=win.HappySubstances.journal;
  assert.equal(new Set(journal.map(x=>x.title)).size,journal.length);
- assert.ok(C.settingsHTML().replace(/<[^>]*>/g,'').includes(data.source.attribution));
+ const credit=C.settingsHTML().replace(/<[^>]*>/g,'');   // текст карточки согласован Астамуром 13.12.2026
+ ['© Food Standards Australia New Zealand. Australian Food Composition Database – Release 3 (2025).','Данные изменены:','Данные австралийские и могут не подходить для других стран.','Оговорка FSANZ о данных:','Limitation of Data Statement: There are limitations'].forEach(s=>assert.ok(credit.includes(s),s));
  assert.ok(C.settingsHTML().includes('href="'+data.source.licenseUrl+'"'));
  const kangaroo=C.food('afcd:F004787');
  assert.equal(C.footer(kangaroo),'AFCD Release 3 · FSANZ (Австралия)');
