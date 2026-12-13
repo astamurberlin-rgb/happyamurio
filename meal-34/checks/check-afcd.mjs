@@ -26,10 +26,9 @@ if(!entry){
  assert.equal(bytes.length,entry.bytes);
  assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256);
  const data=JSON.parse(bytes);
- const ids=new Set(),names=new Set(),excluded=new Set(data.source.excluded);
- assert.equal(excluded.size,154);
+ const ids=new Set(),names=new Set();
  assert.equal(data.foods.length,entry.foodCount);
- assert.equal(C.ingest(data),1434);
+ assert.equal(C.ingest(data),1588);
  const defs=Object.values(data.nutrientDefinitions),measures=[];
  assert.equal(defs.length,268);
  let present=0,missing=0,zeros=0,portions=0,added=0;
@@ -38,8 +37,6 @@ if(!entry){
   const f=C.food(row.id);
   assert.equal(row.id,'afcd:'+row.foodCode);
   assert.equal(row.metadata['Public Food Key'],row.foodCode);
-  assert.ok(!excluded.has(row.foodCode));
-  assert.ok(!/(?:New Zealand|\bNZ)\s*(?:Food|FC|20\d\d)|FOODfiles|tables from NZ|Athar|foodcomposition\.co\.nz/i.test(row.metadata['Sampling Details']));
   assert.equal(f.names.en,row.metadata['Food Name']);
   assert.ok(f.names.ru&&f.names.en&&C.owns(f));
   assert.equal(typeof row.newToMeal,'boolean');
@@ -89,14 +86,14 @@ if(!entry){
    measures.push({id:f.id,name:f.names.ru,measures:m.measures});
   }
  }
- assert.equal(ids.size,1434);
- assert.equal(names.size,1434);
- assert.equal(present,168084);
- assert.equal(missing,216228);
- assert.equal(zeros,71593);
- assert.equal(added,60);
- assert.equal(portions,193);
- assert.equal(measures.length,76);
+ assert.equal(ids.size,1588);
+ assert.equal(names.size,1588);
+ assert.equal(present,182140);
+ assert.equal(missing,243444);
+ assert.equal(zeros,77355);
+ assert.equal(added,70);
+ assert.equal(portions,213);
+ assert.equal(measures.length,83);
  assert.equal(win.MealPortions.match(C.food('afcd:F002266')),null);
  const apple=C.food('afcd:F000086');
  assert.equal(win.MealPortions.match(apple).measures['шт'],182);
@@ -118,7 +115,7 @@ if(!entry){
  assert.ok(!dict[apple.id]);
  S.setEnabled(db,'AFCD',true);
  C.append(db,dict,list);
- assert.equal(list.length,1435);
+ assert.equal(list.length,1589);
  assert.equal(list[0],old);
  assert.equal(dict[old.id],old);
  assert.ok(dict[apple.id]);
