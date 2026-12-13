@@ -4114,5 +4114,35 @@
   "groupIds": [
    "gym"
   ]
+ },
+ {
+  "id": "rest",
+  "name": "Отдых",
+  "en": "Rest",
+  "aliases": [
+   "перерыв",
+   "пауза",
+   "передышка"
+  ],
+  "category": "Без оборудования",
+  "equipment": [],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "kind": "rest",
+  "icon": "placeholder",
+  "description": "Отдых между упражнениями или блоками тренировки. Записывается только время.",
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 60,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 0
+   }
+  ],
+  "groupIds": []
  }
 ]
