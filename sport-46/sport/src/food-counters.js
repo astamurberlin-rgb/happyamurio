@@ -115,7 +115,8 @@ const SportTaps=(()=>{
  const MINUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg>';
  function body(id){
   const rows=list(id),date=new Date(selectedDate+'T12:00:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
-  return `<p class="sheet-info">${date}${rows.length?', всего '+rows.length:''}. Время можно поправить, лишнее — снять.</p>`+
+  const info=typeof sportPhrase==='function'?sportPhrase(rows.length?'{date}, всего {n}. Время можно поправить, лишнее — снять.':'{date}. Время можно поправить, лишнее — снять.',{date,n:rows.length}):`${date}${rows.length?', всего '+rows.length:''}. Время можно поправить, лишнее — снять.`;   // фраза целиком на языке экрана (13.12.2026)
+  return `<p class="sheet-info">${info}</p>`+
    (rows.length?rows.map(r=>`<div class="tap-row"><label class="tap-time${r.t?'':' tap-none'}"><input type="time" value="${r.t||''}" data-tap-time="${esc(r.key)}" aria-label="Время нажатия"><b aria-hidden="true">—:—</b></label><span class="tap-amount">${esc(r.amount.indexOf('+')===0?r.amount:'+'+r.amount)}</span><button type="button" class="tap-remove" data-tap-remove="${esc(r.key)}" aria-label="Снять нажатие">${MINUS}</button></div>`).join('')
     :'<p class="fineprint">За этот день нажатий нет.</p>')+
    `<div class="tap-actions"><button type="button" class="button primary" data-tap-done>Готово</button></div>`;

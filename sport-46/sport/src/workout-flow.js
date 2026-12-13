@@ -515,7 +515,7 @@ for(const type of ['click','change','input','pointerup'])window.addEventListener
  * Перерыв — та же плашка «перерыв 1:00» на линии между подходами. */
 function readSetValue(s,key){const n=Number(s[key]);return n>0?(key==='seconds'?sportDurationValue(n):fmt(n)):'';}
 readExerciseSet=function(e,s,index){
- const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const metrics=setLineMetrics(exerciseMetrics(e)),name=esc(typeof setLabelFull==='function'?setLabelFull(e.sets,index):(index+1)+' Подход');
  const val=(k,unit)=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}${unit&&k!=='seconds'?`<small>${esc(setLineUnit(k,e.id))}</small>`:''}${k==='weight'&&metrics.includes('reps')&&!unit?'<small class="rd-x">×</small>':''}</span>`;};
  // Птичка у каждого выполненного подхода — как в тренировке (Астамур 29.11.2026: «птички пусть везде будут»).
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
@@ -880,7 +880,7 @@ const readExerciseSetBeforeU1=readExerciseSet;
 readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e));
  if(metrics.length!==2)return readExerciseSetBeforeU1(e,s,index);
- const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const name=esc(typeof setLabelFull==='function'?setLabelFull(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
  const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';
@@ -971,7 +971,7 @@ for(const type of ['input','change','focusout'])window.addEventListener(type,ev=
 // Итог и журнал — то же для трёх значений.
 {const readBeforeU3=readExerciseSet;readExerciseSet=function(e,s,index){
  const metrics=setLineMetrics(exerciseMetrics(e));if(metrics.length<3||metrics.length>4)return readBeforeU3(e,s,index);
- const name=esc(typeof setLabelText==='function'?setLabelText(e.sets,index):(index+1)+' Подход');
+ const name=esc(typeof setLabelFull==='function'?setLabelFull(e.sets,index):(index+1)+' Подход');
  const unit=k=>k==='seconds'?'м:с':setLineUnit(k,e.id);
  const val=k=>{const v=readSetValue(s,k);return `<span class="rd-val${v?'':' rd-empty'}">${v||setZero(k,e.id)||'—'}<small>${esc(unit(k))}</small></span>`;};
  const tick=s.done?`<span class="rd-tick plan-done is-done" role="img" aria-label="Выполнено">${setCheckDot(0)}</span>`:'<span class="rd-tick"></span>';

@@ -54,7 +54,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&templateMoreClose()
 // перерыв у несделанного подхода. Тот же список — и в «Настроить» у упражнения в идущей тренировке.
 setPlanRows=function(draft){
  const rows=draft.sets.map((s,i)=>{
-  const title=`${i+1} подход${s.done?' · выполнен':''}`;
+  const title=sportPhrase(s.done?'{n} подход · выполнен':'{n} подход',{n:i+1});
   const set=`<div class="plan-set-row" style="--plan-fields:${draft.metrics.length}"><div class="plan-set-title"><span>${title}</span></div><div class="plan-set-values">${draft.metrics.map(key=>setPlanField(draft,s,i,key)).join('')}</div></div>`;
   const setRow=!s.done&&draft.sets.length>1?templateEditorSwipe('plan-set',`Подход ${i+1}`,`data-action="plan-remove-set" data-plan-index="${i}"`,set):set;
   if(setRestSeconds(s)==null)return setRow;

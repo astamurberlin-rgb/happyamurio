@@ -17,7 +17,7 @@ function feedDayText(d){const t=dayNow(),y=new Date(t+'T12:00:00Z');y.setUTCDate
 
 /* ---------- 10. Названия строк в записи журнала ---------- */
 {const readExerciseSetBeforeNames=readExerciseSet;
- readExerciseSet=function(e,s,index){return readExerciseSetBeforeNames(e,s,index).replace(`<span class="type">${index+1}</span>`,()=>`<span class="type">${esc(setLabelText(e.sets,index))}</span>`);};}
+ readExerciseSet=function(e,s,index){return readExerciseSetBeforeNames(e,s,index).replace(`<span class="type">${index+1}</span>`,()=>`<span class="type">${esc(setLabelFull(e.sets,index))}</span>`);};}
 
 /* ---------- 13, 14. Лист занятия ---------- */
 function occurrenceWhen(o){return dateLabel(o.start.slice(0,10))+' · '+o.start.slice(11,16)+(o.timeZone&&o.timeZone!==scheduleZone()?' · по времени '+o.timeZone:'');}
@@ -79,7 +79,7 @@ function journalPlanMarks(){
 }
 function planMarkRow(m){
  const o=m.o,t=templates().find(t=>t.id===o.templateId),tag=m.kind==='skipped'?'Пропущено':'Перенесено';
- const sub=m.kind==='moved'?' на '+dateLabel(o.start.slice(0,10))+' · '+o.start.slice(11,16):'';
+ const sub=m.kind==='moved'?' '+(typeof sportPhrase==='function'?sportPhrase:(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]))('на {when}',{when:dateLabel(o.start.slice(0,10))+' · '+o.start.slice(11,16)}):'';
  return `<button class="card workout-row plan-mark plan-mark-${m.kind}" data-action="schedule-open" data-id="${esc(o.id)}"><span class="symbol">${icon(workoutIconName(t||{title:o.title},true))}</span><div class="grow"><div class="record-date">${dateLabel(m.at.slice(0,10))} · ${m.at.slice(11,16)}</div><h3>${esc(o.title)}</h3><div class="sub"><span class="plan-mark-tag">${tag}</span>${esc(sub)}${o.note?' · '+esc(o.note):''}</div></div>${icon('caret-right')}</button>`;
 }
 
@@ -106,7 +106,7 @@ function journalFeedItem(row){
  if(row.workout){const w=row.workout,sets=w.exercises.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);
   return `<li class="feed-item feed-sport"><span class="feed-dot" aria-hidden="true"></span><button class="feed-body" data-action="open-workout" data-id="${esc(w.id)}"><span class="feed-time">${w.start.slice(11,16)}</span><b>${esc(w.title)}</b><small>${durationText(w.duration)}${w.exercises.length?' · '+sets+' подход'+plural(sets):''}</small><span class="feed-tag">Sport</span></button></li>`;}
  if(row.mark){const m=row.mark,o=m.o;
-  return `<li class="feed-item feed-mark feed-${m.kind}"><span class="feed-dot" aria-hidden="true"></span><button class="feed-body" data-action="schedule-open" data-id="${esc(o.id)}"><span class="feed-time">${m.at.slice(11,16)}</span><b>${esc(o.title)}</b><small><span class="plan-mark-tag">${m.kind==='skipped'?'Пропущено':'Перенесено'}</span>${m.kind==='moved'?' на '+esc(dateLabel(o.start.slice(0,10))+' · '+o.start.slice(11,16)):''}${o.note?' · '+esc(o.note):''}</small><span class="feed-tag">Sport</span></button></li>`;}
+  return `<li class="feed-item feed-mark feed-${m.kind}"><span class="feed-dot" aria-hidden="true"></span><button class="feed-body" data-action="schedule-open" data-id="${esc(o.id)}"><span class="feed-time">${m.at.slice(11,16)}</span><b>${esc(o.title)}</b><small><span class="plan-mark-tag">${m.kind==='skipped'?'Пропущено':'Перенесено'}</span>${m.kind==='moved'?' '+esc((typeof sportPhrase==='function'?sportPhrase:(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]))('на {when}',{when:dateLabel(o.start.slice(0,10))+' · '+o.start.slice(11,16)})):''}${o.note?' · '+esc(o.note):''}</small><span class="feed-tag">Sport</span></button></li>`;}
  if(row.change)return `<li class="feed-item feed-change"><span class="feed-dot" aria-hidden="true"></span><div class="feed-body feed-plain">${renderExerciseChange(row.change)}</div></li>`;
  const e=row.event;
  return `<li class="feed-item feed-${e.kind}"><span class="feed-dot" aria-hidden="true"></span><div class="feed-body"><span class="feed-time">${e.known===false?'':e.at.slice(11,16)}</span><b>${esc(e.title)}</b><small>${e.kcal!=null?e.kcal+' ккал':''}</small><span class="feed-tag">${e.kind==='meal'?'Meal':'Day'}</span></div></li>`;

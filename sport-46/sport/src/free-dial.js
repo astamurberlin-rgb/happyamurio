@@ -23,7 +23,7 @@ function freeDialRows(){
   const d=freeTimer(),s=freeSession(),down=d.mode==='timer',rows=freeResultRows(),units={weight:'кг',reps:'повт.',distance:'м'};
   const started=s.running||s.elapsed>0,many=s.rows.length>1;
   return s.rows.map((row,i)=>{
-    const name=many?`${i+1} Подход`:'Подход';
+    const name=many?sportPhrase('{n} {label}',{n:i+1,label:'Подход'}):'Подход';
     const time=down?`<span class="td-time">${sportMetricInput(`data-free-target="${i}" type="text" inputmode="text" value="${sportDurationValue(row.target)}" aria-label="Время подхода ${i+1}" ${started?'readonly':''}`,'')}</span>`
       :`<b class="td-time live" data-free-lap="${i}">${playerDisplay(rows[i]?.seconds||0)}</b>`;
     const fields=d.metrics.map(k=>`<span class="set-x" aria-hidden="true">×</span><label class="set-metric sport-metric-input"><input data-free-value="${k}" data-index="${i}" type="text" inputmode="decimal" value="${row[k]??''}" placeholder="—" aria-label="${metricName(k)} ${i+1}"><span class="sport-metric-unit">${units[k]}</span></label>`).join('');
