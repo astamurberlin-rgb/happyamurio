@@ -2543,6 +2543,13 @@ var MealBot=(function(){
       col=p('Цель веса меняет только норму калорий. Цвет полосок от неё не зависит: полоска темнеет, когда съеденное подходит к норме, а значок ⚠ в журнале веществ — только у того, что стоит ограничивать (сахар, соль и т. п.), когда его больше нормы.');
     return (why?col+goal:goal+col)+GOAL_HINT;
   }
+  /* «какой у меня целевой вес» — желаемый вес из цели веса; нет его — прямо и кнопка целей (З32, 14.12.2026) */
+  function targetWeightInfo(){
+    var W=window.HappyMealSpeechData.question_wording, g=null;
+    try{ g=typeof HappyGoals!=='undefined'&&HappyGoals.weightGoal(DB.goalVersions||[],curDate) }catch(e){ g=null }
+    if(g&&g.targetKg&&(g.kind==='loss'||g.kind==='gain')) return p(esc(actT(W.target_has,{kg:fmt(g.targetKg),kind:HappyGoals.LABELS[g.kind].toLowerCase()})))+GOAL_HINT;
+    return p(esc(W.target_none))+canBtn('goals');
+  }
   function goalLeft(k){
     var m=GOAL_M.filter(function(x){ return x[0]===k })[0]||GOAL_M[0], g=goalNum(m[0]);
     if(!(g>0)) return p('Норма: '+m[1].toLowerCase()+' в день пока не задана.')+'<p class="mlHint">Задать — «Настройки» → «Цели на день». В дневник ничего не записал.</p>'+goalSetChip();
@@ -4542,8 +4549,8 @@ var MealBot=(function(){
             else if(isFood(mine[1])) st=p(esc(wording.my_missing));
           }
         }
-        else if(!S.steps&&actRx(wording.target_weight).test(query)) st=goalInfo();
-        else if(!S.steps&&!S.pend.length&&!S.offer&&!S.ask&&actRx(wording.goal_save).test(query)) st=p(esc(wording.no_draft));
+        else if(!S.steps&&actRx(wording.target_weight).test(query)) st=targetWeightInfo();
+        else if(!S.steps&&!S.pend.length&&!S.offer&&!S.ask&&actRx(wording.goal_save).test(query)) st=p(esc(goalNum('k')>0?actT(wording.goal_saved,{kcal:fmt(goalNum('k'))}):wording.no_draft));
         else if(!S.steps&&actRx(wording.goal_labels).test(query)) st=goalInfo();
         if(!st) st=appHelp(m.text,true);
         if(st&&S.steps) delete S.steps.change;
