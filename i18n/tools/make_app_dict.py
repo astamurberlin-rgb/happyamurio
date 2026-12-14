@@ -32,7 +32,15 @@ for lang in ("en", "de", "es"):
                 exact.setdefault(n.group(1).strip(), out[:-len(n.group(2))].strip())
         else:
             exact.setdefault(s["ru"], out)
+    # перевод по месту (i18n/context.json, 13.12.2026): место ставит data-i18n-ctx в разметке
+    ctx = {}
+    if os.path.exists("i18n/context.json"):
+        for place, words in json.load(open("i18n/context.json", encoding="utf-8")).items():
+            if isinstance(words, dict):
+                got = {ru: w[lang] for ru, w in words.items() if isinstance(w, dict) and w.get(lang)}
+                if got:
+                    ctx[place] = got
     path = os.path.join(release, "i18n", f"{lang}.json")
-    json.dump({"v": 1, "lang": lang, "app": app, "exact": exact, "tpl": tpl}, open(path, "w", encoding="utf-8"),
+    json.dump({"v": 1, "lang": lang, "app": app, "exact": exact, "tpl": tpl, **({"ctx": ctx} if ctx else {})}, open(path, "w", encoding="utf-8"),
               ensure_ascii=False, separators=(",", ":"))
     print(path, len(exact), "строк,", len(tpl), "с подстановками,", os.path.getsize(path) // 1024, "КБ")

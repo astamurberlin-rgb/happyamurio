@@ -1,0 +1,12 @@
+{
+ "_": "Перевод по месту: одно русское слово с разным смыслом. Место ставит data-i18n-ctx в разметке; make_app_dict.py кладёт это в словари как ctx. Claude · 13.12.2026",
+ "cancel": {
+  "Отменить": {"en": "Cancel", "de": "Abbrechen", "es": "Cancelar", "where": "кнопка отмены листа «Своя цель» / «Своя тема» (shared/happy-goals.js); в боте Day «Отменить» = Undo"}
+ },
+ "recording": {
+  "Запись": {"en": "Recording", "de": "Aufnahme", "es": "Grabación", "where": "подпись у волны, пока идёт запись голоса (day-62/diary-wave.js); в дневнике «Запись» = Entry"}
+ },
+ "icon": {
+  "Круг": {"en": "Circle", "de": "Kreis", "es": "Círculo", "where": "сетка значков раздела Day, имя для VoiceOver; в таймере Sport «Круг» = Lap"}
+ }
+}

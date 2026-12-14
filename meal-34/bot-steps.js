@@ -191,6 +191,9 @@ var MealBotSteps=(function(){
     if(only(text,C.back)) return back(fl,st);
     if(only(text,C.cancel)) return cancel(S,fl);
     if(find(text,C.restart)&&words(text).length<=3) return restart(S,fl);
+    /* подпись своей кнопки, сказанная словами («только записать вес»), — то же, что нажатие (З32, 14.12.2026) */
+    var said=(s&&s.ask&&(s.ask(st)||{}).chips||[]).filter(function(c){ return c[0].charAt(0)==='@'&&words(c[1]).join(' ')===words(text).join(' ') })[0];
+    if(said&&fl.command){ var rc=fl.command(said[0].slice(1),st,S); if(rc&&typeof rc==='object'&&rc.set){ setVals(st,rc.set); return advance(fl,st) } if(rc) return rc }
     /* «не знаю», «пропусти» — служебные слова, не еда (07.12.2026: «не знаю» уходило в сметану) */
     if(only(text,C.skip)){
       if(s.optional){ st.v[s.key]=null; st.src[s.key]='said'; return advance(fl,st) }

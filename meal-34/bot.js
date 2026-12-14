@@ -2543,6 +2543,13 @@ var MealBot=(function(){
       col=p('Цель веса меняет только норму калорий. Цвет полосок от неё не зависит: полоска темнеет, когда съеденное подходит к норме, а значок ⚠ в журнале веществ — только у того, что стоит ограничивать (сахар, соль и т. п.), когда его больше нормы.');
     return (why?col+goal:goal+col)+GOAL_HINT;
   }
+  /* «какой у меня целевой вес» — желаемый вес из цели веса; нет его — прямо и кнопка целей (З32, 14.12.2026) */
+  function targetWeightInfo(){
+    var W=window.HappyMealSpeechData.question_wording, g=null;
+    try{ g=typeof HappyGoals!=='undefined'&&HappyGoals.weightGoal(DB.goalVersions||[],curDate) }catch(e){ g=null }
+    if(g&&g.targetKg&&(g.kind==='loss'||g.kind==='gain')) return p(esc(actT(W.target_has,{kg:fmt(g.targetKg),kind:HappyGoals.LABELS[g.kind].toLowerCase()})))+GOAL_HINT;
+    return p(esc(W.target_none))+canBtn('goals');
+  }
   function goalLeft(k){
     var m=GOAL_M.filter(function(x){ return x[0]===k })[0]||GOAL_M[0], g=goalNum(m[0]);
     if(!(g>0)) return p('Норма: '+m[1].toLowerCase()+' в день пока не задана.')+'<p class="mlHint">Задать — «Настройки» → «Цели на день». В дневник ничего не записал.</p>'+goalSetChip();
@@ -3118,7 +3125,7 @@ var MealBot=(function(){
         if(q.place&&actRx(B.past.follow_previous).test(b)) return bodyPast(q.place+' '+B.past.previous_word,true);
         var named=bodyPlace(b.replace(actRx(B.past.follow_place),'$1'));
         if(named) return bodyPast(named.name+' '+q.past,true);
-        var day=actRx(B.past.relative_day).exec(b);
+        var day=actRx(B.past.relative_day).exec(b)||actRx(B.past.weekday).exec(b)||actRx(B.past.last_week).exec(b);
         return day&&day[0]===b&&q.place?bodyPast(q.place+' '+b,true):null;
       }
       var tk=b.split(' '), pl=[], per=(b.match(/(?:^|\s)((?:за|с)\s+.+)$/)||[])[1]||'';
@@ -3734,6 +3741,7 @@ var MealBot=(function(){
     if(/(^|\s)вчера(\s|$)/.test(o)){ var y=new Date(today+'T12:00:00'); y.setDate(y.getDate()-1); r={a:isoOf(y),b:isoOf(y)}; when='вчера' }
     else if(/(^|\s)за\s+(?:неделю|7 дней|семь дней|последн\S* неделю)/.test(o)){ var w=new Date(today+'T12:00:00'); w.setDate(w.getDate()-6); r={a:isoOf(w),b:today}; when='week' }
     else { r={a:curDate,b:curDate}; when=curDate===today?'сегодня':'за этот день' }
+    if(hit.length===1&&(when==='сегодня'||when==='вчера')) QSET={kind:'dayQuestion',base:'сколько '+hit[0].gen,day:when};   // «а вчера?» после «сколько белка сегодня» (З32, 15.12.2026)
     var d=jrCompute(r);
     if(!d||d.empty) return p(when==='week'?'За последние 7 дней записей нет.':when==='вчера'?'Вчера ничего не записано.':'За '+(when==='сегодня'?'сегодня':'этот день')+' пока ничего не записано.');
     function row(e){
@@ -4476,6 +4484,7 @@ var MealBot=(function(){
       if(nextDay) target=q.base+' '+nextDay[1];
       if(/^а белка$/.test(t)) target='сколько белка я съел '+q.day;
     }
+    if(!target&&!(q&&q.kind==='dayQuestion')){ var bareDay=/^а (?:за )?(вчера|позавчера)$/.exec(t); if(bareDay) target='что я ел '+bareDay[1] }   // «а вчера?» без прошлого вопроса — что записано за тот день (З32, 15.12.2026)
     if(q&&q.kind==='info'&&/^а на \d+ г$/.test(t)) target='сколько '+(q.word||'калорий')+' в '+t.slice(5)+' '+q.parts[0].replace(/ на \d+ г$/,'');
     if(q&&q.kind==='cmp') t=t.replace(/^(а по \S+) как$/,'$1');
     if(q&&q.kind==='cmp') t=t.replace(/^(а по \S+) (?:какая (?:из них )?впереди|сравни их)$/,'$1');
@@ -4516,6 +4525,13 @@ var MealBot=(function(){
 
   function replyPart(chat,m){
     boot();
+    /* висит «Записать так?», а человек спрашивает другое («открыть цели», «цели», «где мой обед», «сколько сахара сегодня», «а вчера?») —
+       предложение снимаем, фраза идёт как обычная; иначе она становилась едой вместо предложенного блюда (сверка З32, 15.12.2026) */
+    var S0=state(chat);
+    if(S0.offer&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){
+      var b0=nrm(m.text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' '), H0=helpData();
+      if(!/\d/.test(b0)&&(H0&&H0.not_food&&new RegExp(H0.not_food).test(b0)||/^(?:а\s+)?(?:сколько|что я|что у меня|где|какой|какая|какие|покажи|открой|открыть)(?:\s|$)/.test(b0)||/^а (?:за )?(?:вчера|позавчера)$/.test(b0))) S0.offer=null;
+    }
     m=diaryWording(state(chat),questionWording(state(chat),m));
     var S=state(chat), h, st, prevQ=S.q||null, previousJoke=S.joke;
     if(!m.inbox&&!m.dry){ S.q=null; QSET=null }
@@ -4529,7 +4545,28 @@ var MealBot=(function(){
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
       if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
-        st=appHelp(m.text,true);
+        var wording=window.HappyMealSpeechData.question_wording, query=nrm(m.text).trim().replace(/[?!.…]+$/,'');
+        var weekly=actRx(wording.weekly).exec(query), mine=actRx(wording.my_food).exec(query);
+        if(S.steps&&S.steps.id==='goals'&&S.steps.v._said&&actRx(wording.past_weight).test(query)) st=bodyPast(query);
+        else if(weekly) st=reviewAsk(wording.overview+weekly[1]);
+        else if(actRx(wording.count_today).test(query)) st=p(esc(wording.count_text)+actItems(todayISO()).length+'.');
+        else if(mine&&!S.steps){
+          var mealW=/^(завтрак|обед|ужин|перекус)$/.test(mine[1])&&mealIn(mine[1]).mk;   // «где мой обед» — показать приём (З32, 15.12.2026)
+          if(mealW){ var mealDay=curDate, inMeal=actItems(mealDay).filter(function(item){ return item.sec===mealW });
+            if(!inMeal.length&&new Date().getHours()<6){ var nightDay=hisIso(-1), nightMeal=actItems(nightDay).filter(function(item){ return item.sec===mealW }); if(nightMeal.length){ mealDay=nightDay; inMeal=nightMeal } }   // ночью обед ушёл во вчера
+            st=inMeal.length?p('«'+esc(hisSecName(mealW))+'»'+(mealDay!==todayISO()?' '+esc(hisWhen(mealDay)):''))+hisRows(inMeal):p(esc(actT(hisData().answer_no_source_meal,{When:'Сегодня',when:'сегодня',meal:hisSecName(mealW)}))) }
+          if(!st) st=appHelp(m.text,true);
+          if(!st){
+            var entry=namedDiaryItem(todayISO(),mine[1]);
+            if(entry) st=p('«'+esc(hisSecName(entry.sec))+'»')+hisRows([entry]);
+            else if(isFood(mine[1])) st=p(esc(wording.my_missing));
+          }
+        }
+        else if(!S.steps&&actRx(wording.target_weight).test(query)) st=targetWeightInfo();
+        else if(S.steps&&S.steps.id==='goals'&&actRx(wording.target_weight).test(query)) st=p(esc(S.steps.v.target?actT(wording.target_wizard_has,{kg:fmt(S.steps.v.target)}):wording.target_wizard_later));   // в мастере целей (З32, 15.12.2026)
+        else if(!S.steps&&!S.pend.length&&!S.offer&&!S.ask&&actRx(wording.goal_save).test(query)) st=p(esc(goalNum('k')>0?actT(wording.goal_saved,{kcal:fmt(goalNum('k'))}):wording.no_draft));
+        else if(!S.steps&&actRx(wording.goal_labels).test(query)) st=goalInfo();
+        if(!st) st=appHelp(m.text,true);
         if(st&&S.steps) delete S.steps.change;
         if(!st&&!S.steps) st=appAct(S,m.text,true);
         if(st&&S.steps) st+=MealBotSteps.again(S);
@@ -4688,7 +4725,7 @@ var MealBot=(function(){
         var nutrient=nutrList().find(function(e){return e.re.test(remaining[1])});
         if(nutrient){
           var summary=jrCompute({a:curDate,b:curDate}), meta=nutrMeta(nutrient.id);
-          if(!summary||summary.empty)return p('За сегодня пока ничего не записано.');
+          if(!summary||summary.empty)return p('За сегодня пока ничего не записано.'+(meta&&meta.norm>0?' '+esc(nutrient.title)+': до '+(meta.own?'твоей цели':'общего ориентира для здоровых взрослых')+' — все '+fmt(meta.norm)+' '+esc(meta.u)+'.':''));   // пустой день — вся норма (З32 N156, 15.12.2026)
           var value=nutrient.id==='p'||nutrient.id==='fib'?summary.mac[nutrient.id]:summary.v[nutrient.id];
           if(value!=null&&meta&&meta.norm>0&&!(summary.miss&&summary.miss[nutrient.id]))
             return p(esc(nutrient.title)+': до '+(meta.own?'твоей цели':'общего ориентира для здоровых взрослых')+' осталось '+fmt(Math.max(0,meta.norm-value))+' '+esc(meta.u)+'.');
@@ -5312,6 +5349,7 @@ var MealBot=(function(){
     var H=helpData(); if(!H) return null;
     var t=nrm(text).trim().replace(/[?!.,…\s]+$/,'').replace(/[,]/g,' ').replace(/\s+/g,' ').trim(); if(!t) return null;
     if(early) return navigation(H,t.replace(/[?!.…:;]+/g,' ').replace(/\s+/g,' ').trim());
+    if(H.open_menu&&H.menu&&new RegExp(H.open_menu.said).test(t)) return p(esc(H.open_menu.answer))+chips((H.menu.buttons||[]).map(helpEntry).filter(Boolean).map(function(e){ return ['help:'+e.id,e.title] }));   // «открой» без раздела (З32, 15.12.2026)
     if(H.menu&&new RegExp(H.menu.said).test(t)) return p(esc(H.menu.answer))+chips((H.menu.buttons||[]).map(helpEntry).filter(Boolean).map(function(e){ return ['help:'+e.id,e.title] }));
     var cm=H.composition&&t.match(new RegExp(H.composition.said));
     if(cm){ var food=(cm[1]||'').trim(), id=null;
@@ -5736,6 +5774,14 @@ var MealBot=(function(){
     if(snc&&snc.test(t)||chg&&chg.test(t)) return null;   // «талия с прошлого замера», «последний вес изменился?» — bodyCompare
     var now=todayISO(), yr=+now.slice(0,4), mon=C&&C.months||{}, date0=null, mFrom=null, mTo=null, mNum=0, used=[];
     var monOf=function(w){ var r=0; Object.keys(mon).forEach(function(st){ if(!r){ try{ if(new RegExp('^(?:'+st+')').test(w)) r=mon[st] }catch(e){} } }); return r };
+    var week=asking&&rx('last_week').exec(t), weekday=asking&&rx('weekday').exec(t);
+    if(weekday&&!relative){
+      date0=hisIso(dayWords(weekday[0]).shift);
+      t=t.replace(weekday[0],' ').trim().replace(/\s+/g,' ');
+    }else if(week&&!relative){
+      mFrom=isoOf(cmpMonday(curDate,-1)); mTo=jrIsoAdd(mFrom,6);
+      t=t.replace(week[0],' ').trim().replace(/\s+/g,' ');
+    }
     if(relative&&asking){
       var shift=Object.keys(B.day_words).find(function(k){return B.day_words[k].includes(relative[1])});
       if(shift!=null){date0=hisIso(+shift);t=t.replace(relative[0],' ').trim().replace(/\s+/g,' ')}
@@ -5813,6 +5859,7 @@ var MealBot=(function(){
       return p(esc(actT(P.answer_after,{date0:bodyDate(date0),name:nmL,v:say(got[0]),date:bodyDate(got[0].date)})))+hint }
     if(mFrom){
       var inM=got.filter(function(x){ return x.date>=mFrom&&x.date<=mTo }), mn=(P.months_in||{})[mNum]||'';
+      if(week) return (inM.length?p(esc(nm+P.week_heading))+box(inM):p(esc(P.week_empty)))+hint;
       if(!inM.length) return p(esc(actT(P.answer_month_none,{month:mn,name:nmL})))+hint;
       if(inM.length===1) return p(esc(actT(P.answer_on,{name:nm,date:bodyDate(inM[0].date),v:say(inM[0])})))+hint;
       return p(esc(actT(P.answer_month,{name:nm,month:mn})))+box(inM)+hint }

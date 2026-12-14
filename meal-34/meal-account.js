@@ -18,6 +18,7 @@ HappyScreens.theme('meal');
 /* Общие экраны перерисовывают форму при переходах. Согласие относится только к регистрации Meal. */
 const privacyUrl='https://astamurberlin-rgb.github.io/happyamurio/privacy/';
 const accountScreens=HappyScreens.mount();
+accountScreens.setAttribute('data-i18n-ctx','account');   // перевод по месту: «Ж» в профиле — пол, а не жиры (13.12.2026)
 function privacyLink(text){
   const link=document.createElement('a');
   link.href=privacyUrl;
