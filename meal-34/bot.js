@@ -1004,7 +1004,102 @@ var MealBot=(function(){
               /[\s,]+(?:но\s+|а\s+)?(половину|треть|четверть)\s+(?:оставил[аи]?|не\s+дое(?:ли|ла|л)|осталось|осталась)(?=[\s,.!?]|$)/i,
               /[\s,]+(?:но\s+|а\s+)?(?:оставил[аи]?|осталось|осталась)\s+(половин[ау]|треть|четверть)(?=[\s,.!?]|$)/i];
   /* «борщ 300 г, съел половину» — пишется съеденная доля; «пельмени 15 штук, 5 оставил» — остаток вычитается; «не доел борщ» — как «борщ, не доел» */
-  var ATEK=[['полпорц',0.5],['половин',0.5],['две трет',2/3],['треть',1/3],['три четверт',0.75],['четверт',0.25]];
+  /* До проверки на готовку и разбиения на продукты: одна общая порция и её получатели.
+     Несколько блюд оставляем обычному разбору. Число едоков никогда не знаменатель. */
+  var shareWords=portionData.shared_portion, fractions=shareWords&&shareWords.fractions||{};
+  var fractionNames=Object.keys(fractions).join('|');
+  function shareRatio(word){
+    var pair=fractions[word]; return pair&&pair[0]/pair[1];
+  }
+  function shareQuantity(q,k,u){
+    return u==='г'||u==='мл'?Math.round(q*k):Math.round(q*k*100)/100;
+  }
+  var shareRules=(function(w){
+    if(!w) return null;
+    var number='(\\d+(?:[.,]\\d+)?)', amount=number+'\\s*('+w.unit+')?', boundary='(?:^|[, ]+)',
+        tail=boundary+w.also, owned=tail+w.mine+' '+w.only;
+    return {
+      mine:new RegExp(owned+'(.+)$'), named:new RegExp(boundary+w.named+' '),
+      rem:new RegExp(tail+w.left+'$'), equal:actRx(w.equal), half:new RegExp(boundary+w.half+'(?=[, ]|$)'),
+      theirs:new RegExp(tail+w.their_half+actor+'$'), front:new RegExp('^'+w.prefix+' ('+fractionNames+') (?!'+w.measures+')'),
+      group:actRx(w.headcount), joint:new RegExp('^'+w.we+'(?:'+w.company+w.joint+' |'+w.joint+' '+w.company+')'),
+      piece:new RegExp('^(\\d+)(?: '+w.out_of+' (\\d+))?(?: '+w.parts+')?$'),
+      cut:new RegExp(boundary+w.split+'$'), weight:new RegExp(boundary+number+'\\s*('+w.unit+')$'),
+      count:new RegExp('^(\\d+)\\s*(?:('+w.unit+') )?([а-я-]+(?: [а-я-]+)*)$'),
+      qty:new RegExp('^'+amount+'$'), given:new RegExp(boundary+w.recipient+' '+amount+'$'),
+      foreign:new RegExp(boundary+w.recipient+' (?:'+amount+'|'+fractionNames+')$'),
+      ordinary:actRx(w.ordinary), unclear:actRx(w.unclear), compound:actRx(w.compound),
+      ignore:actRx(w.ignore), vessel:actRx(w.vessel), stated:actRx(w.stated_weight), cooked:actRx(w.cooked)
+    };
+  })(shareWords);
+  function shareAmount(m,unit){
+    var u=m[2]?unitOf(m[2]):unit, base=shareWords.units[u];
+    return base?{q:num9(m[1])*(u===base?1:DEF[u]),u:base}:null;
+  }
+  function sharedPortion(raw){
+    var t=nrm(raw).trim().replace(/[.!]+$/,''), r=shareRules, w=shareWords;
+    if(!r) return null;
+    if(r.equal.test(t)) return {ask:true};
+    var other=r.theirs.exec(t), joint=r.joint.exec(t), rem=r.rem.exec(t), own=r.mine.exec(t);
+    if(!other&&!joint&&!rem&&!own&&!r.foreign.test(t)) return r.cut.test(t)?{ask:true}:null;
+    var head=t, k, part, n, given=[], m, cut, whole;
+    if(other){
+      head=t.slice(0,other.index);
+      m=r.front.exec(head); if(!m) return null;
+      k=shareRatio(m[1]); head=head.slice(m[0].length);
+    } else if(joint&&r.half.test(t)){
+      k=shareRatio(w.half); head=t.replace(r.half,' ').replace(r.stated,' ');
+    } else if(rem) head=t.slice(0,rem.index);
+    else if(own&&own.index>0){
+      head=t.slice(0,own.index);
+      k=shareRatio(own[1]);
+      if(!k){
+        var amount=SP.numbers(own[1]);
+        part=r.qty.exec(amount); n=r.piece.exec(amount);
+        if(!part&&!n) return r.weight.test(head)&&(r.unclear.test(amount)||r.compound.test(amount))?{ask:true}:null;
+      }
+    } else if(r.foreign.test(t)){
+      return r.weight.test(t.replace(r.foreign,''))?{ask:true}:null;
+    } else return null;
+
+    while((m=r.given.exec(head))){ given.push(m); head=head.slice(0,m.index) }
+    var grouped=r.group.test(head), named=r.named.test(t);
+    head=head.replace(r.joint,'').replace(r.group,' ').replace(r.vessel,'').replace(/\s+/g,' ').trim();
+    if(r.ignore.test(head)||hasW(SUBJ,head)||hasW(RECIP,head)) return null;
+    if(n){
+      cut=r.cut.exec(SP.numbers(head));
+      if(cut){
+        head=SP.numbers(head).slice(0,cut.index);
+        if(n[2]&&+n[2]!==+cut[1]) return {ask:true};
+      }
+      if(cut||n[2]) k=+n[1]/+(n[2]||cut[1]);
+    }
+    var shared=joint||grouped||other||rem||given.length||named||cut||n&&n[2]||r.vessel.test(t);
+    if(!shared&&(!k||ATERE.test(t)||r.ordinary.test(own[1]))) return null;
+    m=r.weight.exec(head);
+    if(m){ whole=shareAmount(m); head=head.slice(0,m.index) }
+    else if(joint&&(m=r.count.exec(SP.numbers(head)))){
+      whole=shareAmount(m,'шт'); head=w.plural[m[3]]||m[3];
+    }
+    if(!head||/[,;?!\d]/.test(head)) return null;
+    if(!whole){
+      if(other) return {text:t.slice(0,other.index)};
+      if(grouped&&part&&part[2]&&!k) return {text:head.replace(r.cooked,'')+' '+part[0]};
+      return grouped||joint||rem||cut||n&&n[2]||named&&k?{ask:true}:null;
+    }
+    var allocated=0, mine=part&&shareAmount(part,whole.u);
+    for(var i=0;i<given.length;i++){
+      var x=shareAmount(given[i],whole.u);
+      if(!x||x.u!==whole.u||x.q<=0) return {ask:true};
+      allocated+=x.q;
+    }
+    if(rem&&!given.length) return {ask:true};
+    if(k!=null&&!(k>0&&k<=1)) return {ask:true};
+    if(!rem&&!k&&(!mine||mine.u!==whole.u)) return {ask:true};
+    var q=rem?whole.q-allocated:k?shareQuantity(whole.q,k,whole.u):mine.q;
+    if(!(q>0)||q+allocated>whole.q+1e-8) return {ask:true};
+    return {text:head.replace(r.cooked,'')+' '+String(q).replace('.',',')+' '+whole.u,unit:whole.u};
+  }
   /* «съел на три четверти» — то же, что «съел три четверти» (07.12.2026, «да» Астамура): раньше доля прибавлялась к весу, 200 г → 200,8 г */
   var ATERE=/(^|[\s,]+)(?:но\s+|а\s+)?(?:я\s+)?(?:(?:съел[аи]?|поел[аи]?|осилил[аи]?)\s+(?:только\s+|где-то\s+|примерно\s+)?(?:на\s+)?(половину|полпорции|треть|четверть|две\s+трети|три\s+четверти)|(половину|треть|четверть)\s+(?:съел[аи]?|поел[аи]?))(?!\s+(?:тарел|порци|стакан|чашк|кружк|миск|банк|пачк|бутыл|ложк|куск|кусоч|штук|шт))(?=[\s,.!?]|$)/i;
   var MINUSRE=[/[\s,]+(?:но\s+|а\s+)?(?:не\s+дое(?:ли|ла|л)\s*,?\s*)?(\d+|одн[аоиу]|один|два|две|три|четыре|пять)\s*(шт\S*|штук\S*|г|гр|грам+\S*)?\s+(?:оставил[аи]?|осталось|остались|осталась|остался|не\s+дое(?:ли|ла|л))(?=[\s,.!?]|$)/i,
@@ -1014,8 +1109,8 @@ var MealBot=(function(){
     var t0=String(raw), pre=null, mt;
     if((mt=/^\s*(?:я\s+)?не\s+дое(?:ли|ла|л)\s+(?=[а-яё])/i.exec(t0))) pre={text:t0.slice(mt[0].length),k:null,said:mt[0].trim()};
     var t1=pre?pre.text:t0, am=ATERE.exec(t1);
-    if(am&&!/^\s+от\s+\d/.test(t1.slice(am.index+am[0].length))){ var w=String(am[2]||am[3]).toLowerCase().replace(/\s+/g,' '), kk=ATEK.filter(function(x){ return w.indexOf(x[0])===0 })[0];
-      return {text:(t1.slice(0,am.index)+' '+t1.slice(am.index+am[0].length)).replace(/\s+/g,' ').trim(),k:kk?kk[1]:0.5,said:am[0].replace(/^[\s,]+/,'')} }
+    if(am&&!/^\s+от\s+\d/.test(t1.slice(am.index+am[0].length))){ var w=String(am[2]||am[3]).toLowerCase().replace(/\s+/g,' ');
+      return {text:(t1.slice(0,am.index)+' '+t1.slice(am.index+am[0].length)).replace(/\s+/g,' ').trim(),k:shareRatio(w),said:am[0].replace(/^[\s,]+/,'')} }
     for(var i=0;i<MINUSRE.length;i++){ var mm=MINUSRE[i].exec(t1);
       if(mm&&/(^|[\s,])жир\s*,?\s*$/i.test(t1.slice(0,mm.index))) mm=null;   // «бульон, жир оставил 100 г» — бульон с жиром 100 г, а не остаток (словарь, sf_fat_left; сборка 33.32)
       if(mm) return {text:(t1.slice(0,mm.index)+' '+t1.slice(mm.index+mm[0].length)).replace(/\s+/g,' ').trim(),k:null,minus:/^\d/.test(mm[1])?+mm[1]:({'один':1,'одна':1,'одно':1,'одну':1,'одни':1,'два':2,'две':2,'три':3,'четыре':4,'пять':5})[mm[1].toLowerCase()],mg:/^г/.test(mm[2]||''),said:mm[0].replace(/^[\s,]+/,'')} }
@@ -4795,7 +4890,13 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var fa=fruitAsk(raw); if(fa) return fa }   // «сочная ягодка с одной косточкой» — по описанию не угадывать (словарь unknown_fruit, 27.11.2026)
     if(SP&&m.kind!=='photo'&&!asked){
       var beforePortion=raw;
-      portionForms.forEach(function(rule){ raw=String(raw).replace(rule.pattern,rule.to) });
+      var share=sharedPortion(raw);
+      if(share&&share.ask){
+        var recipe=portionData.compound_and_intent_rules.find(function(x){return x.bot===shareWords.recipe});
+        return m.dry?{dry:1,clean:false,n:0}:p(esc(recipe.reply_ru));
+      }
+      if(share) raw=share.text;
+      else portionForms.forEach(function(rule){ raw=String(raw).replace(rule.pattern,rule.to) });
       if(raw!==beforePortion&&portionData.portion_names){
         if(typeof MealBotWords!=='undefined') raw=MealBotWords.apply(' '+raw+' ').trim();
         raw=raw.replace(/[а-яё]+/gi,function(word){ return portionData.portion_names[word.toLowerCase()]||word });
@@ -5155,6 +5256,11 @@ var MealBot=(function(){
       var portion=big&&FOODS[big.line.fid];
       var namedAsDrunk=portion&&actRx(speech.quantity_phrases.beer_catalogue).test(portion.b||'')&&speech.other_eater.drank.some(function(verb){return ORIG.trim().startsWith(verb+' ')});
       if(big&&!EATEN&&!namedAsDrunk) return p('Похоже, это для готовки, а не съедено: '+esc(String(foodName(big.line)).split(/[,(—]/)[0].trim().toLowerCase())+' '+fmt(big.line.g)+' г. В дневник ничего не записал.')+'<p class="mlHint">Если это твоя порция — скажи вес. Или скажи, сколько из этого досталось тебе.</p>';
+      // Основной разбор хранит миллилитры в граммах. У доли оставляем названную единицу.
+      if(share&&share.unit==='мл'&&ready.length+asks.length===1){
+        var volume=(ready[0]||asks[0]).line;
+        if(volume.u==='г'&&volume.explicit) volume.u=share.unit;
+      }
       if(LEFT&&LEFT.k&&!LEFT.target&&ready.length===0&&asks.length===1){
         var pending=asks[0].line;
         if(pending.ask==='qty'||pending.ask==='pick'&&!pending.explicit) pending.portionShare=LEFT.k;
@@ -5166,7 +5272,7 @@ var MealBot=(function(){
         else if(ll&&(LEFT.mg?ll.u==='г':ll.u!=='г')&&ll.q>LEFT.minus){ ll.q=Math.round((ll.q-LEFT.minus)*100)/100; ll.g=gramsFor(ll.fid,ll.q,ll.u); ll.left='не доедено — записал съеденную часть' }
         else if(ll){ ll.approx=true; ll.usual=true; ll.left='не доедено — сколько осталось? «Меньше» — половина' } }
       else if(LEFT) ready.forEach(function(en){ var l=en.line; if(en.tap||!l.fid||!(l.g>0)||!leftHit(l)) return;
-        if(LEFT.k){ l.q=l.u==='г'||l.u==='мл'?Math.round(l.q*LEFT.k):Math.round(l.q*LEFT.k*100)/100; l.g=gramsFor(l.fid,l.q,l.u); l.approx=true; l.left='не доедено — записал съеденную часть' }
+        if(LEFT.k){ l.q=shareQuantity(l.q,LEFT.k,l.u); l.g=gramsFor(l.fid,l.q,l.u); l.approx=true; l.left='не доедено — записал съеденную часть' }
         else { l.approx=true; l.usual=true; l.left='не доедено — сколько осталось? «Меньше» — половина' } });
     }
     /* блюда «А с Б» нет в базе, а части понятны: не спрашиваю «что именно?» — записываю по отдельности сразу (с 34.90); вопрос «Записать так?» — только когда неясно, весь ли вес на блюдо */
