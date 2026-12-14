@@ -2543,6 +2543,13 @@ var MealBot=(function(){
       col=p('Цель веса меняет только норму калорий. Цвет полосок от неё не зависит: полоска темнеет, когда съеденное подходит к норме, а значок ⚠ в журнале веществ — только у того, что стоит ограничивать (сахар, соль и т. п.), когда его больше нормы.');
     return (why?col+goal:goal+col)+GOAL_HINT;
   }
+  /* «какой у меня целевой вес» — желаемый вес из цели веса; нет его — прямо и кнопка целей (З32, 14.12.2026) */
+  function targetWeightInfo(){
+    var W=window.HappyMealSpeechData.question_wording, g=null;
+    try{ g=typeof HappyGoals!=='undefined'&&HappyGoals.weightGoal(DB.goalVersions||[],curDate) }catch(e){ g=null }
+    if(g&&g.targetKg&&(g.kind==='loss'||g.kind==='gain')) return p(esc(actT(W.target_has,{kg:fmt(g.targetKg),kind:HappyGoals.LABELS[g.kind].toLowerCase()})))+GOAL_HINT;
+    return p(esc(W.target_none))+canBtn('goals');
+  }
   function goalLeft(k){
     var m=GOAL_M.filter(function(x){ return x[0]===k })[0]||GOAL_M[0], g=goalNum(m[0]);
     if(!(g>0)) return p('Норма: '+m[1].toLowerCase()+' в день пока не задана.')+'<p class="mlHint">Задать — «Настройки» → «Цели на день». В дневник ничего не записал.</p>'+goalSetChip();
@@ -3118,7 +3125,7 @@ var MealBot=(function(){
         if(q.place&&actRx(B.past.follow_previous).test(b)) return bodyPast(q.place+' '+B.past.previous_word,true);
         var named=bodyPlace(b.replace(actRx(B.past.follow_place),'$1'));
         if(named) return bodyPast(named.name+' '+q.past,true);
-        var day=actRx(B.past.relative_day).exec(b);
+        var day=actRx(B.past.relative_day).exec(b)||actRx(B.past.weekday).exec(b)||actRx(B.past.last_week).exec(b);
         return day&&day[0]===b&&q.place?bodyPast(q.place+' '+b,true):null;
       }
       var tk=b.split(' '), pl=[], per=(b.match(/(?:^|\s)((?:за|с)\s+.+)$/)||[])[1]||'';
@@ -4529,7 +4536,23 @@ var MealBot=(function(){
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
       if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
-        st=appHelp(m.text,true);
+        var wording=window.HappyMealSpeechData.question_wording, query=nrm(m.text).trim().replace(/[?!.…]+$/,'');
+        var weekly=actRx(wording.weekly).exec(query), mine=actRx(wording.my_food).exec(query);
+        if(S.steps&&S.steps.id==='goals'&&S.steps.v._said&&actRx(wording.past_weight).test(query)) st=bodyPast(query);
+        else if(weekly) st=reviewAsk(wording.overview+weekly[1]);
+        else if(actRx(wording.count_today).test(query)) st=p(esc(wording.count_text)+actItems(todayISO()).length+'.');
+        else if(mine&&!S.steps){
+          st=appHelp(m.text,true);
+          if(!st){
+            var entry=namedDiaryItem(todayISO(),mine[1]);
+            if(entry) st=p('«'+esc(hisSecName(entry.sec))+'»')+hisRows([entry]);
+            else if(isFood(mine[1])) st=p(esc(wording.my_missing));
+          }
+        }
+        else if(!S.steps&&actRx(wording.target_weight).test(query)) st=targetWeightInfo();
+        else if(!S.steps&&!S.pend.length&&!S.offer&&!S.ask&&actRx(wording.goal_save).test(query)) st=p(esc(goalNum('k')>0?actT(wording.goal_saved,{kcal:fmt(goalNum('k'))}):wording.no_draft));
+        else if(!S.steps&&actRx(wording.goal_labels).test(query)) st=goalInfo();
+        if(!st) st=appHelp(m.text,true);
         if(st&&S.steps) delete S.steps.change;
         if(!st&&!S.steps) st=appAct(S,m.text,true);
         if(st&&S.steps) st+=MealBotSteps.again(S);
@@ -5706,6 +5729,14 @@ var MealBot=(function(){
     if(snc&&snc.test(t)||chg&&chg.test(t)) return null;   // «талия с прошлого замера», «последний вес изменился?» — bodyCompare
     var now=todayISO(), yr=+now.slice(0,4), mon=C&&C.months||{}, date0=null, mFrom=null, mTo=null, mNum=0, used=[];
     var monOf=function(w){ var r=0; Object.keys(mon).forEach(function(st){ if(!r){ try{ if(new RegExp('^(?:'+st+')').test(w)) r=mon[st] }catch(e){} } }); return r };
+    var week=asking&&rx('last_week').exec(t), weekday=asking&&rx('weekday').exec(t);
+    if(weekday&&!relative){
+      date0=hisIso(dayWords(weekday[0]).shift);
+      t=t.replace(weekday[0],' ').trim().replace(/\s+/g,' ');
+    }else if(week&&!relative){
+      mFrom=isoOf(cmpMonday(curDate,-1)); mTo=jrIsoAdd(mFrom,6);
+      t=t.replace(week[0],' ').trim().replace(/\s+/g,' ');
+    }
     if(relative&&asking){
       var shift=Object.keys(B.day_words).find(function(k){return B.day_words[k].includes(relative[1])});
       if(shift!=null){date0=hisIso(+shift);t=t.replace(relative[0],' ').trim().replace(/\s+/g,' ')}
@@ -5783,6 +5814,7 @@ var MealBot=(function(){
       return p(esc(actT(P.answer_after,{date0:bodyDate(date0),name:nmL,v:say(got[0]),date:bodyDate(got[0].date)})))+hint }
     if(mFrom){
       var inM=got.filter(function(x){ return x.date>=mFrom&&x.date<=mTo }), mn=(P.months_in||{})[mNum]||'';
+      if(week) return (inM.length?p(esc(nm+P.week_heading))+box(inM):p(esc(P.week_empty)))+hint;
       if(!inM.length) return p(esc(actT(P.answer_month_none,{month:mn,name:nmL})))+hint;
       if(inM.length===1) return p(esc(actT(P.answer_on,{name:nm,date:bodyDate(inM[0].date),v:say(inM[0])})))+hint;
       return p(esc(actT(P.answer_month,{name:nm,month:mn})))+box(inM)+hint }
