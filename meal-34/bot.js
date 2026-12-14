@@ -4525,6 +4525,13 @@ var MealBot=(function(){
 
   function replyPart(chat,m){
     boot();
+    /* висит «Записать так?», а человек спрашивает другое («открыть цели», «цели», «где мой обед», «сколько сахара сегодня», «а вчера?») —
+       предложение снимаем, фраза идёт как обычная; иначе она становилась едой вместо предложенного блюда (сверка З32, 15.12.2026) */
+    var S0=state(chat);
+    if(S0.offer&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'){
+      var b0=nrm(m.text).trim().replace(/[?!.,…\s]+$/,'').replace(/\s+/g,' '), H0=helpData();
+      if(!/\d/.test(b0)&&(H0&&H0.not_food&&new RegExp(H0.not_food).test(b0)||/^(?:а\s+)?(?:сколько|что я|что у меня|где|какой|какая|какие|покажи|открой|открыть)(?:\s|$)/.test(b0)||/^а (?:за )?(?:вчера|позавчера)$/.test(b0))) S0.offer=null;
+    }
     m=diaryWording(state(chat),questionWording(state(chat),m));
     var S=state(chat), h, st, prevQ=S.q||null, previousJoke=S.joke;
     if(!m.inbox&&!m.dry){ S.q=null; QSET=null }
