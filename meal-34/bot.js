@@ -2485,10 +2485,32 @@ var MealBot=(function(){
     var selectedFood=(typeof MealProducts!=='undefined'&&MealProducts.forItem?MealProducts.forItem({fid:selected},FOODS,DB):null)||FOODS[selected];
     return selectedFood?{id:selected,f:selectedFood,g:portionGrams||(pf?pf.g:100)}:null;
   }
+  function wrongFoodState(text,title){
+    return window.HappyMealSpeechData.question_wording.food_state.some(function(pair){
+      return actRx(pair[0]).test(nrm(text).trim())&&actRx(pair[1]).test(nrm(title).trim());
+    });
+  }
+  // Для своей карточки важна вся подпись. Совпадения по первому слову недостаточно.
+  function ownComposition(C,match){
+    var key=substanceOf(match[1]||C.energy_word), grams=match[2]?Number(match[2].replace(',','.')):100;
+    var own=match[3]===C.own_product, name=match[4].trim();
+    var found=((own?DB.foods:DB.recipes)||[]).filter(function(x){
+      return !x.supplement&&nrm(own?x.n:x.t).trim()===name;
+    });
+    if(!key||!(grams>0)||found.length!==1) return notSure(name);
+    var item=found[0];
+    if(own) return productInfo('',key,item.id,grams)||notSure(name);
+    var lines=item.lines||[], total=lines.reduce(function(sum,x){return sum+x.g},0);
+    if(!total||lines.some(function(x){return !(x.g>0)})) return notSure(name);
+    var value=recipeSum(lines)[{kcal:'k',prot:'p',fat:'f',carb:'c'}[key]];
+    var answer=value==null?C.missing_value:fmt(value*grams/total)+(key==='kcal'?C.energy_label:C.grams_label);
+    return p(esc(item.t+', '+fmt(grams)+C.grams_label+' · '+C.own_titles[key]+' — ')+'<b>'+esc(answer)+'</b>');
+  }
   function productInfo(text,key,selected,portionGrams){
     var C=window.HappyMealSpeechData.question_wording, serving=nrm(text).trim();
     var pf=infoPortion(text,selected,portionGrams);if(!pf)return null;
     var title=nrm(FOODS[pf.id].n).trim(), ingredient=actRx(C.dish_ingredient).exec(serving);
+    if(!selected&&wrongFoodState(serving,title)) return null;
     if(ingredient){
       var head=title.split(/[,;(]/)[0].trim(), stem=stemOf(ingredient[1]);
       if(head.indexOf(' ')<0&&head.indexOf(stem)===0&&serving.slice(0,ingredient.index).indexOf(stem)<0)
@@ -2777,7 +2799,7 @@ var MealBot=(function(){
   }
   function cmpFoods(parts){
     var got=[], bad=[], miss=[];
-    parts.forEach(function(t){ var r=cmpPctFood(t,productFood(t)); if(r.miss){ miss.push(r.miss); return } var pf=r.pf; if(pf) got.push({t:t,pf:pf,name:FOODS[pf.id].n}); else bad.push(t) });
+    parts.forEach(function(t){ var r=cmpPctFood(t,productFood(t)); if(r.miss){ miss.push(r.miss); return } var pf=r.pf; if(pf&&!wrongFoodState(t,FOODS[pf.id].n)) got.push({t:t,pf:pf,name:FOODS[pf.id].n}); else bad.push(t) });
     return {got:got,bad:bad,miss:miss};
   }
   /* «творога 5% и 10%», «кефир 1% и 2,5%»: вторая часть — только жирность, продукт тот же */
@@ -4441,7 +4463,10 @@ var MealBot=(function(){
     if(S.steps||m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string') return m;
     var C=window.HappyMealSpeechData.question_wording, original=nrm(m.text).trim().replace(/[?!.…]+$/,'').trim();
     var t=original.replace(actRx(C.lead),'').replace(actRx(C.tail),'').replace(/^а (?=(?:во?|у|много ли) )/,'');
-    if(/(?:^| )(?:запиши|записать|если)(?: |$)/.test(t)&&!/^если взять /.test(t)) return m;
+    var followProduct=S.q&&(S.q.kind==='info'||S.q.kind==='unknownFood')&&S.q.word&&actRx(C.product_follow).exec(t);
+    if(followProduct&&!S.pend.length&&!S.ask)
+      return Object.assign({},m,{text:'сколько '+S.q.word+' в '+followProduct[1],questionReworded:true});
+    if(/(?:^| )(?:запиши|записать|если)(?: |$)/.test(t)&&!/^если взять /.test(t)&&!actRx(C.portion_condition).test(t)) return m;
     t=t.replace(/^сколько там в /,'сколько в ').replace(actRx(C.unit),'на 100 г').replace(/витамин(\S*) це(?= |$)/,'витамин$1 с').replace(/витамина бэ двенадцать/,'витамина b12');
     t=t.replace(/(\S+) граммах(?= |$)/g,function(phrase,amount){return C.gram_cases[amount]?C.gram_cases[amount]+' г':phrase});
     t=t.replace(/стограммовой порции /,'100 г ').replace(/^(если взять )не всю пачку, а /,'$1');
@@ -4531,7 +4556,12 @@ var MealBot=(function(){
       if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
         var wording=window.HappyMealSpeechData.question_wording, query=nrm(m.text).trim().replace(/[?!.…]+$/,'');
         var weekly=actRx(wording.weekly).exec(query), mine=actRx(wording.my_food).exec(query);
-        if(S.steps&&S.steps.id==='goals'&&S.steps.v._said&&actRx(wording.past_weight).test(query)) st=bodyPast(query);
+        var weightOffer=S.steps&&S.steps.id==='goals'&&S.steps.cur==='kind'&&S.steps.v._said;
+        if(weightOffer&&actRx(wording.past_weight).test(query)) st=bodyPast(query);
+        else if(weightOffer&&!m.text.includes('?')&&actRx(wording.dated_measure).test(query))
+          st=bodyAct(S,query.replace(actRx(wording.dated_measure),wording.measure_form));
+        else if((weightOffer||prevQ&&prevQ.kind==='body'&&prevQ.place===wording.weight_name)&&actRx(wording.bare_weight).test(query))
+          st=p(esc(wording.weight_hint));
         else if(weekly) st=reviewAsk(wording.overview+weekly[1]);
         else if(actRx(wording.count_today).test(query)) st=p(esc(wording.count_text)+actItems(todayISO()).length+'.');
         else if(mine&&!S.steps){
@@ -4688,6 +4718,10 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&typeof MealBotWhy!=='undefined'){ var wy=MealBotWhy.say(S,raw); if(wy) return wy }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var question=nrm(raw).trim().replace(/[?!.]+$/,''), wording=window.HappyMealSpeechData.question_wording;
+      var paired=wording.paired_dishes.find(function(pair){return actRx(pair[0]).test(question)});
+      if(paired) return paired[1]?cmpProducts(paired[1],null,false)||notSure(question):p(esc(paired[2]));
+      var ownMatch=actRx(wording.own_lookup).exec(question);
+      if(ownMatch) return ownComposition(wording,ownMatch);
       var oa=oilAsk(S,raw); if(oa) return oa;   // вопросы о масле для жарки (08.12.2026)
       var fact=foodFacts(S,question); if(fact) return fact;
       if(actRx(portionData.diary_question.causal).test(question))
@@ -4743,7 +4777,7 @@ var MealBot=(function(){
         var key=substanceOf(single[1]);
         if(key){
           var result=productInfo(SP?SP.prepare(single[2]):single[2],key);
-          if(result) QSET={kind:'info',parts:[single[2]],key:key,word:single[1]};
+          QSET=result?{kind:'info',parts:[single[2]],key:key,word:single[1]}:{kind:'unknownFood',word:single[1]};
           return result||notSure(single[2]);
         }
         if(m.questionReworded) return deferred('вопрос о питании');
@@ -5725,6 +5759,7 @@ var MealBot=(function(){
     var week=asking&&rx('last_week').exec(t), weekday=asking&&rx('weekday').exec(t);
     if(weekday&&!relative){
       date0=hisIso(dayWords(weekday[0]).shift);
+      if(weekday[1]&&date0>=isoOf(cmpMonday(curDate,0))) date0=jrIsoAdd(date0,-7);
       t=t.replace(weekday[0],' ').trim().replace(/\s+/g,' ');
     }else if(week&&!relative){
       mFrom=isoOf(cmpMonday(curDate,-1)); mTo=jrIsoAdd(mFrom,6);
