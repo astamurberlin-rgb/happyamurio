@@ -4603,7 +4603,7 @@ S += [
     dict(id='Кс6-01-порядок-дня', clock=D, mode='rec', msgs=['на обед рис 157 г', 'что у меня на обед сегодня'], reply='Рис', want=[('рис',157)], read_only=True),
     dict(id='Кс6-01-порядок-завтрака', clock=D, mode='rec', msgs=['на завтрак груша 175 г', 'покажи что было сегодня на завтрак'], reply='Груша', want=[('груш',175)], read_only=True),
     dict(id='Кс7-77-бокал', clock=D, mode='none', msgs=['сколько калорий в бокале красного сухого вина'], reply='105 ккал', want=[], read_only=True),
-    dict(id='Кс6-67-без-молока', clock=D, mode='none', msgs=['где много кальция', 'а без молока и сыра'], reply='Пока так не умею', want=[], read_only=True),
+    dict(id='Кс6-67-без-молока', clock=D, mode='none', msgs=['где много кальция', 'а без молока и сыра'], reply='кунжут', want=[], read_only=True),
     dict(id='Кс7-42-дневник', clock=D, mode='rec', msgs=['на завтрак груша 175 г', 'я не уложилась в цифру на кольце покажи дневник за сегодня'], reply='Груша', want=[('груш',175)], read_only=True),
 ]
 S += [
@@ -4733,7 +4733,7 @@ question_variants = [
     dict(id='Кс1-224', clock=D, mode='none', msgs=['сколько калорий я съел сегодня', 'а за вчера скажи'], reply='вчера', want=[], read_only=True),
     dict(id='Кс1-249', clock=D, mode='none', msgs=['сколько калорий я съел сегодня', 'а за вчера?'], reply='вчера', want=[], read_only=True),
     dict(id='Кс1-226', clock=D, mode='none', msgs=['а в груше сколько белка?'], reply='Груша', want=[], read_only=True),
-    dict(id='Кс1-254', clock=D, mode='none', msgs=['где кроме рыбы есть витамин D'], reply='Пока так не умею', want=[], read_only=True),
+    dict(id='Кс1-254', clock=D, mode='none', msgs=['где кроме рыбы есть витамин D'], reply='Где много витамина D', want=[], read_only=True),
     dict(id='Кс1-255', clock=D, mode='none', msgs=['сколько витамина С содержит один апельсин'], reply='Апельсин', want=[], read_only=True),
     dict(id='Кс1-268', clock=D, mode='none', msgs=['если будет время сравни белок яйца и желток по белку'], reply='Белки', want=[], read_only=True),
     dict(id='Кс1-221', clock=D, mode='none', msgs=['что калорийнее рис или булгур', 'а без риса, возьми кускус'], reply='Кускус', want=[], read_only=True),
@@ -5350,7 +5350,7 @@ S += [
     dict(id='Кс1-277-две-рядом', clock=D, mode='rec', msgs=['на обед гречка 145 г'], want=[('Гречка варёная', 145, {'q': 145})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
     dict(id='Кс1-278-две', clock=D, mode='rec', msgs=['банан 105 г', 'сравни яблоко с грушей и сколько калорий у меня за день'], want=[('Банан', 105, {'q': 105})], reply='Записано сегодня', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
     dict(id='Кс1-278-две-рядом', clock=D, mode='rec', msgs=['банан 105 г', 'сравни яблоко с грушей'], want=[('Банан', 105, {'q': 105})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
-    dict(id='Кс1-279-две', clock=D, mode='none', msgs=['где счётчики и сколько записей за сегодня'], want=[], reply='Вторую просьбу не разобрал', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
+    dict(id='Кс1-279-две', clock=D, mode='none', msgs=['где счётчики и сколько записей за сегодня'], want=[], reply='Записей за сегодня — 0', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
     dict(id='Кс1-279-две-рядом', clock=D, mode='none', msgs=['где счётчики'], want=[], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
     dict(id='Кс1-280-две', clock=D, mode='rec', msgs=['на обед хлеб 45 г и чем заменить майонез'], want=[('Хлеб ржаной', 45, {'q': 45})], reply='Майонез в салатах', exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
     dict(id='Кс1-280-две-рядом', clock=D, mode='rec', msgs=['на обед хлеб 45 г'], want=[('Хлеб ржаной', 45, {'q': 45})], exclude_reply='Продукт не найден', rendered_reply=True, fresh_catalog=True),
