@@ -4552,8 +4552,9 @@ var MealBot=(function(){
         else if(actRx(wording.count_today).test(query)) st=p(esc(wording.count_text)+actItems(todayISO()).length+'.');
         else if(mine&&!S.steps){
           var mealW=/^(завтрак|обед|ужин|перекус)$/.test(mine[1])&&mealIn(mine[1]).mk;   // «где мой обед» — показать приём (З32, 15.12.2026)
-          if(mealW){ var inMeal=actItems(todayISO()).filter(function(item){ return item.sec===mealW });
-            st=inMeal.length?p('«'+esc(hisSecName(mealW))+'»')+hisRows(inMeal):p(esc(actT(hisData().answer_no_source_meal,{When:'Сегодня',when:'сегодня',meal:hisSecName(mealW)}))) }
+          if(mealW){ var mealDay=curDate, inMeal=actItems(mealDay).filter(function(item){ return item.sec===mealW });
+            if(!inMeal.length&&new Date().getHours()<6){ var nightDay=hisIso(-1), nightMeal=actItems(nightDay).filter(function(item){ return item.sec===mealW }); if(nightMeal.length){ mealDay=nightDay; inMeal=nightMeal } }   // ночью обед ушёл во вчера
+            st=inMeal.length?p('«'+esc(hisSecName(mealW))+'»'+(mealDay!==todayISO()?' '+esc(hisWhen(mealDay)):''))+hisRows(inMeal):p(esc(actT(hisData().answer_no_source_meal,{When:'Сегодня',when:'сегодня',meal:hisSecName(mealW)}))) }
           if(!st) st=appHelp(m.text,true);
           if(!st){
             var entry=namedDiaryItem(todayISO(),mine[1]);
