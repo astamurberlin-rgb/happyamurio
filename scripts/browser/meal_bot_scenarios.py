@@ -6045,3 +6045,11 @@ S += [
     dict(id='Пз13-15', clock=_C13, eaten=True, msgs=['две столовые ложки сметаны'], mode='rec', want=[('сметана', 40)]),
     dict(id='Пз13-16', clock=_C13, eaten=True, msgs=['стакан клубники'], mode='rec', want=[('клубник', 150)]),
 ]
+
+# 15.12.2026 · поправки авторов BLS 4.0 (Erratum, август 2026; «да» Астамура 13.12): кальций миндаля, витамин A обезжиренного молока, йод молока 1,5 %
+S += [
+    dict(id='Бэ01', clock=D, mode='none', read_only=True, msgs=['сколько кальция в миндале'], reply='254'),
+    dict(id='Бэ02', clock=D, mode='none', read_only=True, msgs=['сколько витамина A в молоке обезжиренном свежем до 0,1%'], reply='2,7'),
+    dict(id='Бэ03', clock=D, mode='none', read_only=True, msgs=['сколько йода в ультрапастеризованном молоке 1,5%'], reply='11,6'),
+    dict(id='Бэ04', clock=D, mode='none', read_only=True, msgs=['кальций в миндале бланшированном'], reply='236'),
+]
