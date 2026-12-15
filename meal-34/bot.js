@@ -987,6 +987,59 @@ var MealBot=(function(){
       NOTATE=/(^|\s)не\s+(ел|ела|ели|съел|съела|съели|пил|пила|пили|выпил|выпила|стал|стала|трогал|трогала|брал|брала|кушал|кушала|буду|хочу|хотел|хотела)(?=\s|$)/,
       NOTEATEN=/(^|\s)(уронил\S*|выбросил\S*|выкинул\S*|пролил\S*|разлил\S*|просыпал\S*|купил\S*|покупал\S*|купить|куплю|купим|покупк\S*|магазин\S*|холодильник\S*|морозилк\S*)(?=\s|$)/,
       BOUGHT=/(^|\s)(купил\S*|покупал\S*|купить|куплю|купим|покупк\S*|магазин\S*|холодильник\S*|морозилк\S*)(?=\s|$)/;   // покупка действует до конца фразы, пока не сказано «съел», «выпил» (экзамен 13.12.2026)   // «купил батон» — покупка, а не еда (Meal 33.30, разбор хлеба и круп 22.11.2026)
+  /* Название переходит от приготовившего блюдо только к своей порции без названия.
+     Справа разбирается всё до конца. Назван другой продукт — остаётся обычный разбор. */
+  var referWords=OTHER_WORDS&&OTHER_WORDS.reference, referMethods={};
+  var referRules=(function(w){
+    if(!w) return null;
+    var ci=portionData.cooked_intake;
+    Object.keys(ci.methods).forEach(function(method){
+      ci.methods[method].forEach(function(verb){ referMethods[nrm(verb).trim()]=method });
+    });
+    Object.assign(referMethods,w.method);
+    var verb='(?:'+Object.keys(referMethods).join('|')+'|'+w.extra_verbs+')';
+    return {
+      source:new RegExp('^(?:'+actor+' )?('+verb+') ([а-я-]+(?: [а-я-]+){0,4})[, ]+'+w.own+'(.+)$'),
+      pronoun:new RegExp('^'+w.pronoun+' | '+w.pronoun+'$','g'),
+      portion:new RegExp('^(?:('+w.measure+'|'+w.piece+'|'+w.leftover+'|'+w.fraction+')[, ]+)?(\\d+(?:[.,]\\d+)?)\\s*('+w.unit+')?$'),
+      unsized:new RegExp('^(?:'+w.leftover+'|'+w.fraction+'|'+w.pronoun+')$'),
+      measure:new RegExp('^'+w.measure+'$'), piece:new RegExp('^'+w.piece+'$'),
+      generic:actRx(ci.generic_dish), prepared:actRx(w.prepared), multiple:actRx(w.multiple), qualifier:actRx(w.qualifier)
+    };
+  })(referWords);
+  function referredPortion(raw){
+    var r=referRules, w=referWords, hit=r&&r.source.exec(nrm(raw).trim().replace(/[.!]+$/,''));
+    if(!hit||r.multiple.test(hit[2])) return null;
+    var dish=hit[2], method=referMethods[hit[1]], own=hit[3].replace(r.pronoun,'');
+    var amount=SP.numbers(own), m=r.portion.exec(amount), piece=r.piece.test(m&&m[1]||own);
+    if(!m&&!piece&&!r.measure.test(own)&&!r.unsized.test(own)) return null;
+    var part=piece&&w.parts.find(function(x){ return actRx(x.from).test(dish) });
+    if(piece&&!part) return null;
+    if(part) dish=part.name;
+    var count=m&&(!m[3]||unitOf(m[3])===w.piece_unit), choose=count&&r.qualifier.test(dish);
+    if(count&&m[1]) return null;
+    if(method&&!r.generic.test(' '+dish+' ')&&!r.prepared.test(dish)&&method!==w.ready) dish+=' '+method;
+    if(r.unsized.test(own)) return {food:dish,prompt:portionData.cooked_intake.fraction_prompt};
+    var qty=m?m[2]+' '+(m[3]||w.piece_unit):piece?'':own;
+    return {text:(dish+' '+qty).trim(),part:!m&&part,choose:choose};
+  }
+  function referenceMeasure(l,ref){
+    if(!l.fid||l.ask&&l.ask!=='qty') return;
+    var f=FOODS[l.fid];
+    if(ref.part){
+      // Вес условной «штуки» из DEF не доказывает вес конкретной ножки.
+      var u=ref.part.unit, one=referWords.piece_unit;
+      if(!(f.por||{})[u]) u=one;
+      if((f.por||{})[u]||SP.group(f,u)){
+        l.q=1; l.u=u; l.g=gramsFor(l.fid,1,u); l.explicit=true; l.ask=null;
+      } else { l.count=l.q=1; l.u=one; l.g=0; l.explicit=false; l.ask='qty' }
+    }
+    if(ref.choose){
+      var wanted=tokensOf(l.name);
+      l.alts=[l.fid].concat(l.alts||[]).filter(function(id,i,ids){return id&&ids.indexOf(id)===i&&covers(id,wanted)});
+      l.fid=null; l.noAuto=true; l.ask=l.alts.length?'pick':'name'; l.picked=false;
+    }
+  }
   function vsegoFix(raw){
     /* «рис 120 г, всего 170 г», «рис 120 г, рису было 170 г всего» — один продукт, «всего» поправляет вес: остаётся 170 г, а не 290 г и не две записи (07.12.2026, «да» Астамура).
        Только один продукт без других чисел; между весами — разве что сам продукт и «было». «Вышло/получилось» — приготовлено, их не трогаем */
@@ -4903,6 +4956,12 @@ var MealBot=(function(){
       }
       var cooked=cookedPortion&&cookedPortion.exec(nrm(raw).trim());
       if(cooked&&sim(cooked[1].split(' ')[0],cooked[4])>=1.8) raw=cooked[2]+' '+cooked[1]+' '+cooked[3];
+      var reference=referredPortion(raw);
+      if(reference&&reference.prompt){
+        if(!m.dry&&!m.inbox) S.diaryFollowup={food:reference.food};
+        return m.dry?{dry:1,clean:false,n:0}:p(esc(reference.prompt));
+      }
+      if(reference) raw=reference.text;
       var attached=attachedWaste&&attachedWaste.exec(raw);
       if(attached&&!NEST&&!m.inbox&&!m.dry&&!S.ask){
         var previous=lastAdd(S), result=handle0(chat,S,Object.assign({},m,{text:attached[1],dialogueCounted:true})), current=lastAdd(S);
@@ -5234,6 +5293,7 @@ var MealBot=(function(){
             if(l.alts.length){ l.fid=null; l.st='pick'; l.ask='pick'; l.noAuto=true; l.picked=false; delete en.tap }
           }
         }
+        if(reference&&(reference.part||reference.choose)&&!en.tap) referenceMeasure(l,reference);
         if(m.calculatedWeight&&l.u==='г'&&l.q===m.calculatedWeight)l.g=m.calculatedWeight;
         if(m.kind==='photo'){ l.ask=l.ask||'photo'; asks.push(en) }
         else if(!l.ask&&needMeal){ l.ask='meal'; asks.push(en) }
