@@ -40,9 +40,9 @@
 .sw-month .icon-btn .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
 .sw-month .icon-btn:first-child .icon{transform:rotate(180deg)}
 .sw-month .icon-btn:disabled{opacity:.4}
-.sw-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:var(--happy-space-4);justify-items:center;text-align:center}
+.sw-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:var(--happy-space-10);justify-items:center;text-align:center}
 .sw-wd{font:inherit;font-size:var(--happy-type-tab-label-size);color:var(--happy-muted);background:none;border:0;padding:0 0 var(--happy-space-4);min-width:var(--happy-size-pill-inner)}
-.sw-day{width:100%;max-width:var(--happy-size-day-circle);aspect-ratio:1;border-radius:var(--happy-radius-pill);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:var(--happy-type-body-size);padding:0;cursor:pointer;position:relative}
+.sw-day{width:100%;max-width:var(--happy-size-pill-inner);aspect-ratio:1;border-radius:var(--happy-radius-pill);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:var(--happy-type-body-size);padding:0;cursor:pointer;position:relative}
 .sw-day:disabled{opacity:.4}
 .sw-day.is-today{box-shadow:inset 0 0 0 var(--happy-size-select-rule) var(--happy-ink)}
 .sw-day.is-series{box-shadow:inset 0 0 0 var(--happy-size-select-rule) var(--happy-line);background:var(--happy-glass)}
@@ -58,25 +58,11 @@
 .sw-series span{display:flex;flex-direction:column;gap:var(--happy-space-3);min-width:0}
 .sw-series small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
 .sw-series b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
-.sw-days{display:flex;gap:var(--happy-space-8);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(var(--happy-space-16) * -1);padding:0 var(--happy-space-16);scroll-padding:0 var(--happy-space-16)}
-.sw-days::-webkit-scrollbar{display:none}
-/* 15.12 (Астамур): карточка дня во всю ширину. */
-.sw-daycard{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--happy-space-8);padding:var(--happy-space-16);border:var(--happy-size-select-rule) solid var(--happy-line);border-radius:var(--happy-radius-card);background:var(--happy-glass);gap:var(--happy-space-12)}
-.sw-dayhead{display:flex;justify-content:space-between;align-items:flex-start}
-.sw-dayhead span{display:flex;flex-direction:column;gap:var(--happy-space-3)}
-.sw-dayhead b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
-.sw-dayhead small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
 .sw-cal .icon-btn{flex:none;width:var(--happy-size-pill-inner);height:var(--happy-size-pill-inner);display:grid;place-items:center;border:0;background:none;color:inherit;padding:0}
-.sw-daycard .icon-btn .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
-.sw-other{display:flex;gap:var(--happy-space-8);align-items:baseline;padding:var(--happy-space-8) var(--happy-space-10);border-radius:var(--happy-radius-bubble);background:var(--happy-select-hover);font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
-.sw-other i{font-style:normal;font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
 .sw-more{margin-top:auto;min-height:var(--happy-size-pill)!important;width:100%}
 .sw-cal .schedule-save{width:100%}
 /* Занятие в карточке дня — как форма «Один раз»: подписи, поля во всю ширину, строки в рамке поля. */
 .sw-mine{display:flex;flex-direction:column;gap:var(--happy-space-8)}
-.sw-mine+.sw-mine{padding-top:var(--happy-space-12);border-top:var(--happy-size-select-rule) solid var(--happy-select-divider)}
-.sw-mine-head{display:flex;justify-content:flex-end;margin-bottom:calc(var(--happy-space-8) * -1);align-items:center;font-size:var(--happy-type-group-heading-size);font-weight:var(--happy-type-group-heading-weight)}
-.sw-mine-head .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
 .sw-fl{display:flex;flex-direction:column;gap:var(--happy-space-8);font-size:var(--happy-type-group-heading-size);font-weight:var(--happy-type-group-heading-weight)}
 .sw .sw-fl .ru-date,.sw .sw-fl .ru-date>input,.sw-fl input{height:var(--happy-size-field)!important}
 .sw-fl input{width:100%;border:var(--happy-size-select-rule) solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg);color:var(--happy-ink);font:inherit;font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);text-align:center;color-scheme:dark}
@@ -96,3 +82,23 @@
 .sw-day.is-busy::after{content:"";position:absolute;bottom:var(--happy-space-3);left:50%;width:var(--happy-space-4);height:var(--happy-space-4);transform:translateX(-50%);border-radius:var(--happy-radius-pill);background:currentColor}
 .sw-day.is-view{outline:var(--happy-size-select-rule) solid var(--happy-ink);outline-offset:var(--happy-space-3)}
 .sw-weeks{padding:var(--happy-space-4) 0}
+/* 15.12 (Астамур, «А · Все тренировки дня»): занятия выбранного дня списком; карточка свёрнута до названия и времени. */
+.sw-list{display:flex;flex-direction:column;gap:var(--happy-space-8)}
+.sw-item{position:relative;border-radius:var(--happy-radius-card-sport);overflow:hidden}
+.sw-item.is-dragging{z-index:2;overflow:visible}
+.sw-acts{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-start;gap:var(--happy-space-8);padding-top:var(--happy-space-10);opacity:0;pointer-events:none}
+.sw-item.is-swiping .sw-acts,.sw-item.is-swiped .sw-acts{opacity:1;pointer-events:auto}
+/* Пилюли действий — как «Убрать» в дизайн-системе (смахивание): высота 44, 14 · 700, скругление пилюли. */
+.sw-acts button{flex:none;height:var(--happy-size-swipe-pill);padding:0 var(--happy-space-16);border:0;border-radius:var(--happy-radius-pill);font:inherit;font-size:var(--happy-type-swipe-action-size);font-weight:var(--happy-type-swipe-action-weight);white-space:nowrap}
+.sw-act-rep{background:var(--happy-day-on-bg);color:var(--happy-accent-ink)}
+.sw-act-del{background:var(--happy-danger);color:var(--happy-ink)}
+.sw-itemcard{position:relative;display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-10) var(--happy-space-16);border:var(--happy-size-select-rule) solid var(--happy-line);border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass));transform:translateX(var(--sw-swipe,0));transition:transform var(--happy-motion-swipe-back)}
+.sw-item.is-swiping .sw-itemcard{transition:none}
+.sw-itemcard.is-open{padding-bottom:var(--happy-space-16)}
+.sw-itemhead{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-pill);touch-action:pan-y}
+.sw-itemname{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--happy-space-3);border:0;background:none;padding:0;color:var(--happy-ink);font:inherit;text-align:left;cursor:pointer}
+.sw-itemname b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
+.sw-itemname small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sw-handle{flex:none;width:var(--happy-size-pill);height:var(--happy-size-pill);display:grid;place-items:center;color:var(--happy-ink);cursor:grab;touch-action:none}
+.sw-handle .icon{width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sw-item.is-locked .sw-itemcard{background:var(--happy-select-hover)}

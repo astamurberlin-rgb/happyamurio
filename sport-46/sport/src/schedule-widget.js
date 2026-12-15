@@ -132,36 +132,48 @@ document.addEventListener('click',e=>{
 };}
 
 /* Календарь в виджете (Астамур 12–15.12.2026, прототип «Один раз | Календарь»).
- * Хранение прежнее: каждый выбранный день — своё разовое расписание (mode 'once') этой тренировки со своим началом,
- * длительностью и напоминанием; несколько занятий в день — несколько таких записей. Формат данных не менялся.
- * Прежний повтор по дням недели (mode 'weekly') не трогаем: он показан строкой над календарём, его можно убрать. */
+ * Хранение прежнее: каждое занятие — своё разовое расписание (mode 'once') со своим началом, длительностью,
+ * напоминанием и заметкой; несколько занятий в день — несколько таких записей. Формат данных не менялся.
+ * Прежний повтор по дням недели (mode 'weekly') не трогаем: он показан строкой над календарём, его можно убрать.
+ * 15.12 (Астамур, карточка «А · Все тренировки дня»): под календарём — список всех занятий выбранного дня, этой
+ * тренировки и других. Карточка свёрнута до названия и времени, нажатие на название раскрывает; свайп влево —
+ * «Заменить», дальше «Удалить»; значок справа — перетащить, занятия меняются местами вместе со временем. */
 const swTab=new Map();     // страница → 'once' | 'cal' (до перезагрузки)
-const swDraft=new Map();   // страница → несохранённый выбор дней
-const swView={week:0,month:'',open:false};
+const swDraft=new Map();   // страница → несохранённый выбор
+const swView={week:0,month:'',open:false,day:''};
+let swKey=0,swPick=null;
 function swAll(id){return state.schedules.filter(s=>s.templateId===id&&!s.archived);}
 function swWeekly(id){return swAll(id).find(s=>s.mode==='weekly')||null;}
-function swDates(id){const today=dayNow();return swAll(id).filter(s=>s.mode==='once'&&s.startDate>=today&&!state.occurrences?.[s.id+'@'+s.startDate]?.workoutId).sort((a,b)=>(a.startDate+a.time).localeCompare(b.startDate+b.time));}
+function swUpcoming(s){return s.mode==='once'&&!s.archived&&s.startDate>=dayNow()&&!state.occurrences?.[s.id+'@'+s.startDate]?.workoutId;}
+function swDates(id){return swAll(id).filter(swUpcoming).sort((a,b)=>(a.startDate+a.time).localeCompare(b.startDate+b.time));}
 // Расписание тренировки одной строкой: повтор, если он есть, иначе ближайшая дата.
 templateSchedule=function(id){return swWeekly(id)||swDates(id)[0]||null;};
 function swTabOf(id){return swTab.get(id)||(swWeekly(id)||swDates(id).length>1?'cal':'once');}
 function swClock(t,add){const [h,m]=t.split(':').map(Number),x=((h*60+m+add)%1440+1440)%1440;return String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');}
-function swSpan(a,b){const n=x=>Number(x.slice(0,2))*60+Number(x.slice(3,5));return ((n(b)-n(a))%1440+1440)%1440||1440;}
+function swTitle(tid){return templates().find(t=>t.id===tid)?.title||'Тренировка';}
 function swDraftOf(id){
  let d=swDraft.get(id);if(d)return d;
- d={days:new Map(),dropWeekly:false,last:'18:00'};
- for(const s of swDates(id)){const list=d.days.get(s.startDate)||[];list.push({id:s.id,s:s.time,m:s.minutes,r:s.reminder,n:s.note||''});d.days.set(s.startDate,list);d.last=s.time;}
- swDraft.set(id,d);return d;
+ d={days:new Map(),dropWeekly:false,last:'18:00',loaded:new Set()};
+ // В черновике — предстоящие разовые занятия всех тренировок: в списке дня их можно менять местами, заменять и удалять.
+ for(const s of state.schedules.filter(swUpcoming).sort((a,b)=>(a.startDate+a.time).localeCompare(b.startDate+b.time))){
+  if(!templates().some(t=>t.id===s.templateId))continue;
+  const list=d.days.get(s.startDate)||[];list.push({k:++swKey,id:s.id,t:s.templateId,s:s.time,m:s.minutes,r:s.reminder,n:s.note||''});d.days.set(s.startDate,list);d.loaded.add(s.id);if(s.templateId===id)d.last=s.time;
+ }
+ swDraft.set(id,d);swView.day=swDates(id)[0]?.startDate||'';return d;
 }
+function swMine(d,id,day){return (d.days.get(day)||[]).some(x=>x.t===id);}
 function swMonday(ix){const today=dayNow();return plusDays(today,-((swWeekday(today)+6)%7)+ix*7);}
 function swMonthName(ym){return swCap(new Intl.DateTimeFormat('ru-RU',{month:'long',timeZone:'UTC'}).format(new Date(ym+'-01T12:00:00Z')))+' '+ym.slice(0,4);}
 function swMonthShift(ym,n){const d=new Date(ym+'-01T12:00:00Z');d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,7);}
+const swHandle='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h8"/><path d="M15.5 15.5h5l-2.5 3.5z" fill="currentColor" stroke-linejoin="round" stroke-width="1.2"/></svg>';
 function swCalHtml(t){
  const id=t.id,d=swDraftOf(id),today=dayNow(),w=d.dropWeekly?null:swWeekly(id),stored=swWeekly(id);
- const names=scheduleWeekdays.map(x=>x[1]);
- // 15.12 (Астамур, вариант «Кольца»): сегодня — тонкое кольцо, дни этой тренировки — белые, другие тренировки — точка, день открытой карточки — обводка.
- const busy=new Set(plannedOccurrences(swMonday(0),plusDays(today,400)).filter(o=>o.templateId!==id&&o.status!=='cancelled').map(o=>o.start.slice(0,10)));
- const cell=day=>{const past=day<today,on=d.days.has(day),ser=!!w&&!past&&scheduleDates(w,day,day).length>0;
-  return `<button type="button" class="sw-day${day===today?' is-today':''}${on?' is-on':''}${ser?' is-series':''}${busy.has(day)?' is-busy':''}" data-sw-day="${day}" aria-pressed="${on}" ${past?'disabled':''}>${Number(day.slice(8))}</button>`;};
+ const names=scheduleWeekdays.map(x=>x[1]),sel=swView.day;
+ // Отметки «Кольца»: сегодня — тонкое кольцо, дни этой тренировки — белые, другие тренировки — точка, выбранный день — обводка.
+ const series=plannedOccurrences(swMonday(0),plusDays(today,400)).filter(o=>o.status!=='cancelled'&&state.schedules.find(s=>s.id===o.scheduleId)?.mode==='weekly'&&!(d.dropWeekly&&o.scheduleId===stored?.id));
+ const cell=day=>{const past=day<today,on=swMine(d,id,day),ser=!!w&&!past&&series.some(o=>o.scheduleId===w.id&&o.start.slice(0,10)===day);
+  const busy=(d.days.get(day)||[]).some(x=>x.t!==id)||series.some(o=>o.templateId!==id&&o.start.slice(0,10)===day);
+  return `<button type="button" class="sw-day${day===today?' is-today':''}${on?' is-on':''}${ser?' is-series':''}${busy?' is-busy':''}${day===sel?' is-view':''}" data-sw-day="${day}" aria-pressed="${on}" ${past?'disabled':''}>${Number(day.slice(8))}</button>`;};
  let cal;
  if(swView.open){
   const ym=swView.month||today.slice(0,7),first=ym+'-01',last=plusDays(swMonthShift(ym,1)+'-01',-1);
@@ -172,57 +184,46 @@ function swCalHtml(t){
   let weeks='';for(let ix=0;ix<26;ix++){const mon=swMonday(ix);let c=names.map(n=>`<span class="sw-wd">${n}</span>`).join('');for(let j=0;j<7;j++)c+=cell(plusDays(mon,j));weeks+=`<div class="sw-grid">${c}</div>`;}
   cal=`<div class="sw-month"><b data-sw-label>${esc(swMonthName(plusDays(swMonday(swView.week),6).slice(0,7)))}</b><small>листай недели вбок</small></div><div class="sw-weeks">${weeks}</div><button type="button" class="sw-grip" data-sw-unfold aria-label="Раскрыть месяц"><i></i></button>`;
  }
- const series=stored?`<div class="sw-series"><span><small>${d.dropWeekly?'Повтор уберётся при сохранении':'Повтор каждую неделю'}</small><b>${esc(stored.days.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>scheduleWeekdays.find(y=>y[0]===x)?.[1]).join(' · ')+', '+stored.time)}</b></span><button type="button" class="text-btn" data-sw-weekly="${d.dropWeekly?'keep':'drop'}">${d.dropWeekly?'Вернуть':'Убрать'}</button></div>`:'';
+ const seriesRow=stored?`<div class="sw-series"><span><small>${d.dropWeekly?'Повтор уберётся при сохранении':'Повтор каждую неделю'}</small><b>${esc(stored.days.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>scheduleWeekdays.find(y=>y[0]===x)?.[1]).join(' · ')+', '+stored.time)}</b></span><button type="button" class="text-btn" data-sw-weekly="${d.dropWeekly?'keep':'drop'}">${d.dropWeekly?'Вернуть':'Убрать'}</button></div>`:'';
  const remind=v=>PLAN_REMIND.map(o=>`<option value="${o.v}" ${Number(v)===o.v?'selected':''}>${o.v<0?'нет':o.t}</option>`).join('');
- const cards=[...d.days].sort((a,b)=>a[0].localeCompare(b[0])).map(([day,list])=>{
-  const others=plannedOccurrences(day,day).filter(o=>o.status!=='cancelled'&&(o.templateId!==id||(w&&o.scheduleId===w.id)));
-  return `<div class="sw-daycard" data-day="${day}"><div class="sw-dayhead"><span><b>${esc(t.title)}</b></span><button type="button" class="icon-btn" data-sw-del="${day}" aria-label="Убрать день">${icon('x')}</button></div>`
-   +others.map(o=>`<span class="sw-other"><i>${esc(o.start.slice(11,16))}</i>${esc(o.templateId===id?'Повтор каждую неделю':o.title)}</span>`).join('')
-   // 15.12 (Астамур): карточка во всю ширину, поля как в нашей форме: «Начало», «Конец», ниже строки «Напоминание · Длительность · Заметка».
-   +list.map((x,j)=>`<div class="sw-mine">${list.length>1?`<div class="sw-mine-head"><button type="button" class="icon-btn" data-sw-sdel="${day}" data-j="${j}" aria-label="Убрать занятие">${icon('x')}</button></div>`:''}<label class="sw-fl">Начало · дата и время<input type="datetime-local" value="${esc(day+'T'+x.s)}" data-sw-f="s" data-day="${day}" data-j="${j}" required></label><label class="sw-fl">Конец · дата и время<input type="datetime-local" value="${esc(planAddMinutes(day+'T'+x.s,x.m))}" data-sw-f="e" data-day="${day}" data-j="${j}" required></label><div class="sw-rows"><label class="sw-row"><span>Напоминание</span><select data-sw-f="r" data-day="${day}" data-j="${j}">${remind(x.r)}</select></label><div class="sw-row"><span>Длительность</span><b>${esc(planDurText(x.m))}</b></div><label class="sw-row"><span>Заметка</span><input type="text" maxlength="2000" value="${esc(x.n||'')}" placeholder="Добавить" data-sw-f="n" data-day="${day}" data-j="${j}"></label></div></div>`).join('')
-   +`<button type="button" class="button dashed sw-more" data-sw-add="${day}">${icon('plus')} Ещё занятие</button></div>`;}).join('');
- const any=d.days.size>0,had=swDates(id).length>0||!!stored;
- return `<div class="sw-cal" data-id="${esc(id)}">${series}<div class="sw-calbox">${cal}</div>`
-  +(any?`<p class="sw-label">Дни и время</p><div class="sw-days">${cards}</div><p class="sw-hint">Листай дни вбок. В один день можно поставить несколько занятий.</p>`:`<p class="sw-hint">Нажми на дни тренировки. У каждого дня будет своё время.</p>`)
+ let listHtml='';
+ if(sel){
+  const list=(d.days.get(sel)||[]).slice().sort((a,b)=>a.s.localeCompare(b.s));
+  const locked=series.filter(o=>o.start.slice(0,10)===sel).map(o=>`<div class="sw-item is-locked"><div class="sw-itemcard"><div class="sw-itemhead"><span class="sw-itemname"><b>${esc(o.title)}</b><small>${esc(o.start.slice(11,16))} – ${esc(swClock(o.start.slice(11,16),o.minutes||60))} · повтор каждую неделю</small></span></div></div></div>`).join('');
+  listHtml=locked+list.map(x=>`<div class="sw-item" data-k="${x.k}"><div class="sw-acts"><button type="button" class="sw-act-del" data-sw-kill="${x.k}" tabindex="-1">Удалить</button><button type="button" class="sw-act-rep" data-sw-rep="${x.k}" tabindex="-1">Заменить</button></div><div class="sw-itemcard${x.open?' is-open':''}"><div class="sw-itemhead"><button type="button" class="sw-itemname" data-sw-open="${x.k}" aria-expanded="${!!x.open}"><b>${esc(swTitle(x.t))}</b><small>${esc(x.s)} – ${esc(swClock(x.s,x.m))}</small></button><span class="sw-handle" data-sw-drag="${x.k}" role="button" tabindex="0" aria-label="Перетащить: ${esc(swTitle(x.t))}">${swHandle}</span></div>`
+   +(x.open?`<div class="sw-mine"><label class="sw-fl">Начало · дата и время<input type="datetime-local" value="${esc(sel+'T'+x.s)}" data-sw-f="s" data-k="${x.k}" required></label><label class="sw-fl">Конец · дата и время<input type="datetime-local" value="${esc(planAddMinutes(sel+'T'+x.s,x.m))}" data-sw-f="e" data-k="${x.k}" required></label><div class="sw-rows"><label class="sw-row"><span>Напоминание</span><select data-sw-f="r" data-k="${x.k}">${remind(x.r)}</select></label><div class="sw-row"><span>Длительность</span><b>${esc(planDurText(x.m))}</b></div><label class="sw-row"><span>Заметка</span><input type="text" maxlength="2000" value="${esc(x.n||'')}" placeholder="Добавить" data-sw-f="n" data-k="${x.k}"></label></div></div>`:'')
+   +`</div></div>`).join('');
+  listHtml=`<p class="sw-label">${esc(swCap(new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sel+'T12:00:00Z'))))}</p><div class="sw-list">${listHtml}<button type="button" class="button dashed sw-more" data-sw-add="${sel}">${icon('plus')} Ещё занятие</button></div><p class="sw-hint">Нажми на название — карточка раскроется. Свайп влево: «Заменить», дальше «Удалить». Потяни значок справа — занятия поменяются местами вместе со временем.</p>`;
+ }else listHtml=`<p class="sw-hint">Нажми на дни тренировки. У каждого дня будет своё время.</p>`;
+ const any=[...d.days.values()].some(l=>l.some(x=>x.t===id)),had=d.loaded.size>0||!!stored;
+ return `<div class="sw-cal" data-id="${esc(id)}">${seriesRow}<div class="sw-calbox">${cal}</div>${listHtml}`
   +`<div class="plan-share plan-share-one"><button type="button" class="button" data-sw-save="calendar" ${any?'':'disabled'}>${icon('calendar-blank')} В календарь</button></div><div class="form-error" role="alert"></div>`
   +`<button type="button" class="button primary schedule-save" data-sw-save="1" ${any||had?'':'disabled'}>Сохранить</button></div>`;
 }
-// Перерисовать только календарь: прокрутка страницы, недель и карточек дней остаётся на месте.
-function swCalPaint(id,toDay){
+// Перерисовать только календарь: прокрутка страницы и недель остаётся на месте.
+function swCalPaint(id){
  const box=document.querySelector('.sw-cal'),t=templates().find(x=>x.id===id);if(!box||!t){render();return;}
- const left=box.querySelector('.sw-days')?.scrollLeft||0;
  box.outerHTML=swCalHtml(t);swCalMount();
- const days=document.querySelector('.sw-cal .sw-days');if(!days)return;
- const card=toDay&&days.querySelector(`[data-day="${toDay}"]`);
- days.scrollLeft=card?Math.max(0,card.offsetLeft-days.offsetLeft):left;
- swViewMark();
-}
-// Обводка в календаре у дня, чья карточка сейчас на виду.
-function swViewMark(){
- const box=document.querySelector('.sw-cal'),days=box?.querySelector('.sw-days');if(!box)return;
- let day='';if(days){const mid=days.scrollLeft+days.clientWidth/2;for(const c of days.children){const l=c.offsetLeft-days.offsetLeft;if(mid>=l&&mid<l+c.offsetWidth+8){day=c.dataset.day;break;}}}
- box.querySelectorAll('.sw-day.is-view').forEach(b=>{if(b.dataset.swDay!==day)b.classList.remove('is-view');});
- if(day)box.querySelectorAll(`.sw-day[data-sw-day="${day}"]`).forEach(b=>b.classList.add('is-view'));
 }
 function swCalMount(){
- const strip=document.querySelector('.sw-cal .sw-days');if(strip&&!strip.dataset.swMounted){strip.dataset.swMounted='1';strip.addEventListener('scroll',swViewMark,{passive:true});swViewMark();}
  const weeks=document.querySelector('.sw-cal .sw-weeks');if(!weeks||weeks.dataset.swMounted)return;weeks.dataset.swMounted='1';
  weeks.scrollLeft=swView.week*weeks.clientWidth;
  weeks.addEventListener('scroll',()=>{if(!weeks.clientWidth)return;const ix=Math.round(weeks.scrollLeft/weeks.clientWidth);if(ix===swView.week)return;swView.week=ix;const label=weeks.parentElement.querySelector('[data-sw-label]');if(label)label.textContent=swMonthName(plusDays(swMonday(ix),6).slice(0,7));},{passive:true});
 }
 {const r=render;render=function(){r();swCalMount();};}
 function swFold(open){swView.open=open;if(open)swView.month=plusDays(swMonday(swView.week),6).slice(0,7);else{const today=dayNow(),first=swView.month+'-01';swView.week=first<=today?0:Math.max(0,Math.min(25,Math.round((Date.parse(first)-Date.parse(swMonday(0)))/604800000)));}}
+function swFind(d,k){for(const [day,list] of d.days){const j=list.findIndex(x=>x.k===Number(k));if(j>=0)return {day,list,j,x:list[j]};}return null;}
+function swDrop(d,hit){hit.list.splice(hit.j,1);if(!hit.list.length)d.days.delete(hit.day);}
 function swCalSave(id,exportIt){
  const d=swDraftOf(id),zone=scheduleZone(),writes=[],keep=new Set();
  for(const [day,list] of d.days)for(const x of list){
   if(!/^\d{2}:\d{2}$/.test(x.s)||!(x.m>=1&&x.m<=1440))throw new Error('Укажи начало и конец занятия.');
-  const prior=x.id?state.schedules.find(s=>s.id===x.id):null,minutes=x.m;
-  const same=prior&&prior.startDate===day&&prior.time===x.s&&prior.minutes===minutes&&prior.reminder===Number(x.r)&&(prior.note||'')===(x.n||'');
-  writes.push([prior,same?prior:validateSchedule({...(prior||{}),id:prior?.id||sportId('schedule'),templateId:id,mode:'once',startDate:day,time:x.s,endDate:'',days:[],timeZone:prior?.timeZone||zone,minutes,note:String(x.n||'').slice(0,2000),reminder:Number(x.r),archived:false,revision:(prior?.revision||0)+1})]);
+  const prior=x.id?state.schedules.find(s=>s.id===x.id):null,note=String(x.n||'').slice(0,2000);
+  const same=prior&&prior.templateId===x.t&&prior.startDate===day&&prior.time===x.s&&prior.minutes===x.m&&prior.reminder===Number(x.r)&&(prior.note||'')===note;
+  writes.push([prior,same?prior:validateSchedule({...(prior||{}),id:prior?.id||sportId('schedule'),templateId:x.t,mode:'once',startDate:day,time:x.s,endDate:'',days:[],timeZone:prior?.timeZone||zone,minutes:x.m,note,reminder:Number(x.r),archived:false,revision:(prior?.revision||0)+1})]);
  }
- const old=swDates(id);
  for(const [prior,next] of writes){keep.add(next.id);if(prior===next)continue;if(prior)state.schedules[state.schedules.indexOf(prior)]=next;else state.schedules.push(next);}
- for(const s of old)if(!keep.has(s.id))s.archived=true;
+ for(const s of state.schedules)if(d.loaded.has(s.id)&&!keep.has(s.id))s.archived=true;
  if(d.dropWeekly){const w=swWeekly(id);if(w)w.archived=true;}
  const left=swAll(id).length>0;
  swDraft.delete(id);swOpen.delete(id);persist();render();toast(left?'Расписание сохранено':'Убрано из расписания');
@@ -241,35 +242,78 @@ downloadPlan=function(t){
 };
 document.addEventListener('change',e=>{
  const i=e.target;if(i?.name==='swTab'){swTab.set(i.dataset.id,i.value);render();return;}
- const f=i?.dataset?.swF;if(!f)return;const id=i.closest('.sw-cal')?.dataset.id,d=id&&swDraftOf(id),x=d?.days.get(i.dataset.day)?.[Number(i.dataset.j)];if(!x)return;
+ const f=i?.dataset?.swF;if(!f)return;const id=i.closest('.sw-cal')?.dataset.id,d=id&&swDraftOf(id),hit=d&&swFind(d,i.dataset.k);if(!hit)return;const x=hit.x,day=hit.day;
  if(f==='r'){x.r=Number(i.value);return;}
  if(f==='n'){x.n=i.value;return;}
  if(!i.value)return;
- const day=i.dataset.day,v=i.value.slice(0,16);
+ const v=i.value.slice(0,16);
  if(f==='s'){
-  // Начало на другую дату — занятие переезжает в карточку того дня.
-  const to=v.slice(0,10);x.s=v.slice(11,16);d.last=x.s;
-  if(to!==day){if(to<dayNow()){toast('Эта дата уже прошла');swCalPaint(id);return;}const list=d.days.get(day);list.splice(Number(i.dataset.j),1);if(!list.length)d.days.delete(day);const dst=d.days.get(to)||[];dst.push(x);d.days.set(to,dst);swCalPaint(id,to);return;}
+  // Начало на другую дату — занятие переезжает в тот день.
+  const to=v.slice(0,10);
+  if(to<dayNow()){toast('Эта дата уже прошла');swCalPaint(id);return;}
+  x.s=v.slice(11,16);if(x.t===id)d.last=x.s;
+  if(to!==day){swDrop(d,hit);const dst=d.days.get(to)||[];dst.push(x);d.days.set(to,dst);swView.day=to;}
   swCalPaint(id);return;
  }
  const m=planDiffMinutes(day+'T'+x.s,v);
  if(!(m>=1))toast('Конец занятия раньше начала.');else if(m>1440)toast('Занятие — не длиннее суток.');else x.m=m;
  swCalPaint(id);
 });
+let swDragged=false;
 document.addEventListener('click',e=>{
- const b=e.target.closest?.('.sw-cal button');if(!b)return;const box=b.closest('.sw-cal'),id=box.dataset.id,d=swDraftOf(id),v=b.dataset,today=dayNow();
- const fresh=()=>[{s:d.last,m:60,r:30,n:''}];
- if(v.swDay){if(d.days.has(v.swDay))d.days.delete(v.swDay);else d.days.set(v.swDay,fresh());swCalPaint(id,d.days.has(v.swDay)?v.swDay:'');}
- else if(v.swCol!==undefined){const ym=swView.month,days=[];for(let day=ym+'-01';day.slice(0,7)===ym;day=plusDays(day,1))if((swWeekday(day)+6)%7===Number(v.swCol)&&day>=today)days.push(day);const all=days.length&&days.every(x=>d.days.has(x));for(const day of days){if(all)d.days.delete(day);else if(!d.days.has(day))d.days.set(day,fresh());}swCalPaint(id);}
+ const pick=e.target.closest?.('[data-sw-pick]');
+ if(pick&&swPick){const d=swDraft.get(swPick.id),hit=d&&swFind(d,swPick.k);const id=swPick.id;swPick=null;closeSheet();if(hit){hit.x.t=pick.dataset.swPick;swCalPaint(id);}return;}
+ const b=e.target.closest?.('.sw-cal button');if(!b)return;if(swDragged){swDragged=false;return;}
+ const box=b.closest('.sw-cal'),id=box.dataset.id,d=swDraftOf(id),v=b.dataset,today=dayNow();
+ const add=day=>{const list=d.days.get(day)||[],last=list.filter(x=>x.t===id).sort((a,b)=>a.s.localeCompare(b.s)).pop(),s=last?swClock(last.s,last.m+60):d.last;for(const l of d.days.values())for(const x of l)x.open=false;list.push({k:++swKey,t:id,s,m:60,r:30,n:'',open:true});d.days.set(day,list);};
+ if(v.swDay){if(!swMine(d,id,v.swDay))add(v.swDay);swView.day=v.swDay;swCalPaint(id);}
+ else if(v.swCol!==undefined){const ym=swView.month,days=[];for(let day=ym+'-01';day.slice(0,7)===ym;day=plusDays(day,1))if((swWeekday(day)+6)%7===Number(v.swCol)&&day>=today)days.push(day);for(const day of days)if(!swMine(d,id,day))add(day);for(const l of d.days.values())for(const x of l)x.open=false;swCalPaint(id);}
  else if(v.swMonth){swView.month=swMonthShift(swView.month,Number(v.swMonth));swCalPaint(id);}
  else if(v.swUnfold!==undefined){swFold(true);swCalPaint(id);}
  else if(v.swFold!==undefined){swFold(false);swCalPaint(id);}
- else if(v.swDel){d.days.delete(v.swDel);swCalPaint(id);}
- else if(v.swSdel){const list=d.days.get(v.swSdel);list?.splice(Number(v.j),1);swCalPaint(id);}
- else if(v.swAdd){const list=d.days.get(v.swAdd),last=list[list.length-1],s=swClock(last.s,last.m+60);list.push({s,m:60,r:last.r,n:''});swCalPaint(id);}
+ else if(v.swOpen){const hit=swFind(d,v.swOpen);if(hit){const sw=b.closest('.sw-item');if(sw?.dataset.swipe){sw.dataset.swipe='';sw.classList.remove('is-swiped');sw.style.removeProperty('--sw-swipe');return;}hit.x.open=!hit.x.open;swCalPaint(id);}}
+ else if(v.swKill){const hit=swFind(d,v.swKill);if(hit){swDrop(d,hit);swCalPaint(id);}}
+ else if(v.swRep){swPick={id,k:v.swRep};const hit=swFind(d,v.swRep);openSheet('Заменить тренировку',`<div class="section-list">${templates().filter(t=>!t.recommended&&t.id!==hit?.x.t).map(t=>`<button class="card section-row" data-sw-pick="${esc(t.id)}"><span class="symbol">${icon(workoutIconName(t))}</span><span><b>${esc(t.title)}</b></span></button>`).join('')}</div>`);}
+ else if(v.swAdd){add(v.swAdd);swCalPaint(id);}
  else if(v.swWeekly){d.dropWeekly=v.swWeekly==='drop';swCalPaint(id);}
  else if(v.swSave){try{swCalSave(id,v.swSave==='calendar');}catch(err){const target=document.querySelector('.sw-cal .form-error');if(target){target.textContent=err.message;target.scrollIntoView?.({block:'center',behavior:'smooth'});}}}
 });
+// Свайп карточки занятия влево: 1-я ступень — «Заменить», 2-я — «Удалить». Значок справа — перетаскивание:
+// занятия меняются местами, время остаётся за местом в списке.
+{let g=null;
+ const widths=item=>{const del=item.querySelector('.sw-act-del').offsetWidth+8,rep=item.querySelector('.sw-act-rep').offsetWidth+8;return [rep,rep+del];};
+ document.addEventListener('pointerdown',e=>{
+  const drag=e.target.closest?.('.sw-cal [data-sw-drag]');
+  if(drag){const item=drag.closest('.sw-item');g={kind:'drag',item,y:e.clientY,dy:0};item.classList.add('is-dragging');try{drag.setPointerCapture(e.pointerId);}catch{}e.preventDefault();return;}
+  const head=e.target.closest?.('.sw-cal .sw-item:not(.is-locked) .sw-itemhead');if(!head||e.button>0)return;
+  const item=head.closest('.sw-item');g={kind:'swipe',item,x:e.clientX,y:e.clientY,on:false,base:-(Number(item.dataset.swipe)||0),dx:0};
+ },true);
+ document.addEventListener('pointermove',e=>{
+  if(!g)return;
+  if(g.kind==='drag'){g.dy=e.clientY-g.y;g.item.style.transform=`translateY(${g.dy}px)`;e.preventDefault();return;}
+  const dx=e.clientX-g.x,dy=e.clientY-g.y;
+  if(!g.on){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;g.on=true;g.item.classList.add('is-swiping');}
+  g.dx=dx;const max=widths(g.item)[1];g.item.style.setProperty('--sw-swipe',Math.min(0,Math.max(g.base+dx,-max))+'px');
+ },{capture:true,passive:false});
+ const end=()=>{
+  const h=g;g=null;if(!h)return;
+  if(h.kind==='drag'){
+   h.item.classList.remove('is-dragging');h.item.style.transform='';
+   const box=h.item.closest('.sw-cal'),id=box?.dataset.id,d=id&&swDraft.get(id);if(!d||Math.abs(h.dy)<12)return;
+   const items=[...box.querySelectorAll('.sw-item[data-k]')],from=items.indexOf(h.item),mid=h.item.offsetTop+h.item.offsetHeight/2+h.dy;
+   let to=items.filter(x=>x!==h.item&&x.offsetTop+x.offsetHeight/2<mid).length;if(to===from)return;
+   const list=d.days.get(swView.day);if(!list)return;
+   const order=items.map(x=>list.find(y=>y.k===Number(x.dataset.k))),times=order.map(x=>x.s),moved=order.splice(from,1)[0];order.splice(to,0,moved);
+   order.forEach((x,ix)=>{x.s=times[ix];});swDragged=true;setTimeout(()=>{swDragged=false;},0);swCalPaint(id);return;
+  }
+  if(!h.on)return;
+  h.item.classList.remove('is-swiping');const [a,b]=widths(h.item),pos=-(h.base+h.dx),step=pos>a+(b-a)/2?b:pos>a/2?a:0;
+  document.querySelectorAll('.sw-item.is-swiped').forEach(x=>{if(x!==h.item){x.dataset.swipe='';x.classList.remove('is-swiped');x.style.removeProperty('--sw-swipe');}});
+  h.item.dataset.swipe=step||'';h.item.classList.toggle('is-swiped',!!step);if(step)h.item.style.setProperty('--sw-swipe',-step+'px');else h.item.style.removeProperty('--sw-swipe');
+  swDragged=true;setTimeout(()=>{swDragged=false;},0);
+ };
+ document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
+}
 // Свайп по календарю: вниз — раскрыть месяц, вверх — свернуть в неделю (как в календаре телефона).
 {let y0=null,x0=0;
  document.addEventListener('touchstart',e=>{const on=e.target.closest?.('.sw-calbox');y0=on&&e.touches.length===1?e.touches[0].clientY:null;x0=on?e.touches[0].clientX:0;},{passive:true});
