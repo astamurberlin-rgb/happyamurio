@@ -13587,7 +13587,7 @@ function swCalHtml(t){
  }else listHtml=`<p class="sw-hint">Нажми на дни тренировки. У каждого дня будет своё время.</p>`;
  const any=[...d.days.values()].some(l=>l.some(x=>x.t===id)),had=d.loaded.size>0||!!stored;
  return `<div class="sw-cal" data-id="${esc(id)}">${seriesRow}<div class="sw-calbox">${cal}</div>${listHtml}`
-  +`<div class="plan-share plan-share-one"><button type="button" class="button" data-sw-save="calendar" ${any?'':'disabled'}>${icon('calendar-blank')} В календарь</button></div><div class="form-error" role="alert"></div>`
+  +`<div class="form-error" role="alert"></div>`
   +`<button type="button" class="button primary schedule-save" data-sw-save="1" ${any||had?'':'disabled'}>Сохранить</button></div>`;
 }
 // Перерисовать только календарь: прокрутка страницы и недель остаётся на месте.
