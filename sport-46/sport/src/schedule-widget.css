@@ -58,9 +58,10 @@
 .sw-series span{display:flex;flex-direction:column;gap:var(--happy-space-3);min-width:0}
 .sw-series small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
 .sw-series b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
-.sw-days{display:flex;gap:var(--happy-space-8);overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(var(--happy-space-16) * -1);padding:0 var(--happy-space-16);scroll-padding:0 var(--happy-space-16)}
+.sw-days{display:flex;gap:var(--happy-space-8);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;margin:0 calc(var(--happy-space-16) * -1);padding:0 var(--happy-space-16);scroll-padding:0 var(--happy-space-16)}
 .sw-days::-webkit-scrollbar{display:none}
-.sw-daycard{flex:0 0 76%;scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--happy-space-8);padding:var(--happy-space-10) var(--happy-space-12) var(--happy-space-12);border:var(--happy-size-select-rule) solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg)}
+/* 15.12 (Астамур): карточка дня во всю ширину. */
+.sw-daycard{flex:0 0 100%;min-width:0;box-sizing:border-box;scroll-snap-align:start;display:flex;flex-direction:column;gap:var(--happy-space-8);padding:var(--happy-space-16);border:var(--happy-size-select-rule) solid var(--happy-line);border-radius:var(--happy-radius-card);background:var(--happy-glass);gap:var(--happy-space-12)}
 .sw-dayhead{display:flex;justify-content:space-between;align-items:flex-start}
 .sw-dayhead span{display:flex;flex-direction:column;gap:var(--happy-space-3)}
 .sw-dayhead b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
@@ -69,12 +70,23 @@
 .sw-daycard .icon-btn .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
 .sw-other{display:flex;gap:var(--happy-space-8);align-items:baseline;padding:var(--happy-space-8) var(--happy-space-10);border-radius:var(--happy-radius-bubble);background:var(--happy-select-hover);font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
 .sw-other i{font-style:normal;font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
-.sw-mine{display:flex;flex-direction:column;gap:var(--happy-space-8);padding:var(--happy-space-8) var(--happy-space-10) var(--happy-space-10);border-radius:var(--happy-radius-bubble);background:var(--happy-day-on-bg);color:var(--happy-accent-ink)}
-.sw-mine-head{display:flex;justify-content:space-between;align-items:center;min-height:var(--happy-size-pill-inner);font-size:var(--happy-type-caption-size);font-weight:var(--happy-type-row-weight)}
-.sw-times{display:flex;gap:var(--happy-space-8)}
-.sw-times label{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--happy-space-3);font-size:var(--happy-type-tab-label-size)}
-.sw .sw-mine .ru-date,.sw .sw-mine .ru-date>input,.sw-mine input,.sw-mine select{height:var(--happy-size-pill-inner)!important;min-height:0!important}
-.sw-mine input,.sw-mine select{width:100%;border:var(--happy-size-select-rule) solid currentColor!important;border-radius:var(--happy-radius-bubble)!important;background:none!important;color:inherit!important;font:inherit;font-size:var(--happy-type-caption-size)!important;font-weight:var(--happy-type-row-weight)!important;padding:0 var(--happy-space-8)!important;box-shadow:none!important}
-.sw-mine .ru-date-text{color:var(--happy-accent-ink)!important;font-size:var(--happy-type-caption-size)!important;font-weight:var(--happy-type-row-weight)!important}
 .sw-more{margin-top:auto;min-height:var(--happy-size-pill)!important;width:100%}
 .sw-cal .schedule-save{width:100%}
+/* Занятие в карточке дня — как форма «Один раз»: подписи, поля во всю ширину, строки в рамке поля. */
+.sw-mine{display:flex;flex-direction:column;gap:var(--happy-space-8)}
+.sw-mine+.sw-mine{padding-top:var(--happy-space-12);border-top:var(--happy-size-select-rule) solid var(--happy-select-divider)}
+.sw-mine-head{display:flex;justify-content:space-between;align-items:center;font-size:var(--happy-type-group-heading-size);font-weight:var(--happy-type-group-heading-weight)}
+.sw-mine-head .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
+.sw-fl{display:flex;flex-direction:column;gap:var(--happy-space-8);font-size:var(--happy-type-group-heading-size);font-weight:var(--happy-type-group-heading-weight)}
+.sw .sw-fl .ru-date,.sw .sw-fl .ru-date>input,.sw-fl input{height:var(--happy-size-field)!important}
+.sw-fl input{width:100%;border:var(--happy-size-select-rule) solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg);color:var(--happy-ink);font:inherit;font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);text-align:center;color-scheme:dark}
+.sw-fl .ru-date-text{font-size:var(--happy-type-body-size)!important;font-weight:var(--happy-type-row-weight)!important}
+.sw-rows{display:flex;flex-direction:column;border:var(--happy-size-select-rule) solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg);margin-top:var(--happy-space-4)}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-12);min-height:var(--happy-size-field);padding:0 var(--happy-space-16);font-size:var(--happy-type-body-size);font-weight:var(--happy-type-body-weight)}
+.sw-row+.sw-row{border-top:var(--happy-size-select-rule) solid var(--happy-select-divider)}
+.sw-row>span{flex:none}
+.sw-row b{font-weight:var(--happy-type-row-weight)}
+.sw-row select,.sw-row input{flex:1;min-width:0;height:var(--happy-size-field);border:0;background:none;color:var(--happy-ink);font:inherit;font-weight:var(--happy-type-row-weight);text-align:right;text-align-last:right;padding:0;appearance:none;-webkit-appearance:none;color-scheme:dark}
+.sw-row input::placeholder{color:var(--happy-field-placeholder);font-weight:var(--happy-type-body-weight)}
+.sw-row select option{color:initial}
+.sw-fl .ru-date,.sw-fl input,.sw-row select,.sw-row input{max-width:100%;box-sizing:border-box}

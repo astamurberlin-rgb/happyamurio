@@ -149,7 +149,7 @@ function swSpan(a,b){const n=x=>Number(x.slice(0,2))*60+Number(x.slice(3,5));ret
 function swDraftOf(id){
  let d=swDraft.get(id);if(d)return d;
  d={days:new Map(),dropWeekly:false,last:'18:00'};
- for(const s of swDates(id)){const list=d.days.get(s.startDate)||[];list.push({id:s.id,s:s.time,e:swClock(s.time,s.minutes),r:s.reminder});d.days.set(s.startDate,list);d.last=s.time;}
+ for(const s of swDates(id)){const list=d.days.get(s.startDate)||[];list.push({id:s.id,s:s.time,e:swClock(s.time,s.minutes),r:s.reminder,n:s.note||''});d.days.set(s.startDate,list);d.last=s.time;}
  swDraft.set(id,d);return d;
 }
 function swMonday(ix){const today=dayNow();return plusDays(today,-((swWeekday(today)+6)%7)+ix*7);}
@@ -171,12 +171,13 @@ function swCalHtml(t){
   cal=`<div class="sw-month"><b data-sw-label>${esc(swMonthName(plusDays(swMonday(swView.week),6).slice(0,7)))}</b><small>листай недели вбок</small></div><div class="sw-weeks">${weeks}</div><button type="button" class="sw-grip" data-sw-unfold aria-label="Раскрыть месяц"><i></i></button>`;
  }
  const series=stored?`<div class="sw-series"><span><small>${d.dropWeekly?'Повтор уберётся при сохранении':'Повтор каждую неделю'}</small><b>${esc(stored.days.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>scheduleWeekdays.find(y=>y[0]===x)?.[1]).join(' · ')+', '+stored.time)}</b></span><button type="button" class="text-btn" data-sw-weekly="${d.dropWeekly?'keep':'drop'}">${d.dropWeekly?'Вернуть':'Убрать'}</button></div>`:'';
- const remind=v=>PLAN_REMIND.map(o=>`<option value="${o.v}" ${Number(v)===o.v?'selected':''}>${o.v<0?'Без напоминания':'Напомнить '+o.t}</option>`).join('');
+ const remind=v=>PLAN_REMIND.map(o=>`<option value="${o.v}" ${Number(v)===o.v?'selected':''}>${o.v<0?'нет':o.t}</option>`).join('');
  const cards=[...d.days].sort((a,b)=>a[0].localeCompare(b[0])).map(([day,list])=>{
   const others=plannedOccurrences(day,day).filter(o=>o.status!=='cancelled'&&(o.templateId!==id||(w&&o.scheduleId===w.id)));
   return `<div class="sw-daycard" data-day="${day}"><div class="sw-dayhead"><span><b>${esc(swCap(names[(swWeekday(day)+6)%7]))}</b><small>${esc(ruDateText(day).split(', ')[1]||day)}</small></span><button type="button" class="icon-btn" data-sw-del="${day}" aria-label="Убрать день">${icon('x')}</button></div>`
    +others.map(o=>`<span class="sw-other"><i>${esc(o.start.slice(11,16))}</i>${esc(o.templateId===id?'Повтор каждую неделю':o.title)}</span>`).join('')
-   +list.map((x,j)=>`<div class="sw-mine"><div class="sw-mine-head"><span>${esc(t.title)}</span>${list.length>1?`<button type="button" class="icon-btn" data-sw-sdel="${day}" data-j="${j}" aria-label="Убрать занятие">${icon('x')}</button>`:''}</div><div class="sw-times"><label>Начало<input type="time" value="${esc(x.s)}" data-sw-f="s" data-day="${day}" data-j="${j}" required></label><label>Конец<input type="time" value="${esc(x.e)}" data-sw-f="e" data-day="${day}" data-j="${j}" required></label></div><select data-sw-f="r" data-day="${day}" data-j="${j}" aria-label="Напоминание">${remind(x.r)}</select></div>`).join('')
+   // 15.12 (Астамур): карточка во всю ширину, поля как в нашей форме: «Начало», «Конец», ниже строки «Напоминание · Длительность · Заметка».
+   +list.map((x,j)=>`<div class="sw-mine">${list.length>1?`<div class="sw-mine-head"><span>${esc(t.title)} · ${j+1}</span><button type="button" class="icon-btn" data-sw-sdel="${day}" data-j="${j}" aria-label="Убрать занятие">${icon('x')}</button></div>`:''}<label class="sw-fl">Начало<input type="time" value="${esc(x.s)}" data-sw-f="s" data-day="${day}" data-j="${j}" required></label><label class="sw-fl">Конец<input type="time" value="${esc(x.e)}" data-sw-f="e" data-day="${day}" data-j="${j}" required></label><div class="sw-rows"><label class="sw-row"><span>Напоминание</span><select data-sw-f="r" data-day="${day}" data-j="${j}">${remind(x.r)}</select></label><div class="sw-row"><span>Длительность</span><b>${esc(planDurText(swSpan(x.s,x.e)))}</b></div><label class="sw-row"><span>Заметка</span><input type="text" maxlength="2000" value="${esc(x.n||'')}" placeholder="Например: взять резинку" data-sw-f="n" data-day="${day}" data-j="${j}"></label></div></div>`).join('')
    +`<button type="button" class="button dashed sw-more" data-sw-add="${day}">${icon('plus')} Ещё занятие</button></div>`;}).join('');
  const any=d.days.size>0,had=swDates(id).length>0||!!stored;
  return `<div class="sw-cal" data-id="${esc(id)}">${series}<div class="sw-calbox">${cal}</div>`
@@ -205,8 +206,8 @@ function swCalSave(id,exportIt){
  for(const [day,list] of d.days)for(const x of list){
   if(!/^\d{2}:\d{2}$/.test(x.s)||!/^\d{2}:\d{2}$/.test(x.e))throw new Error('Укажи начало и конец занятия.');
   const prior=x.id?state.schedules.find(s=>s.id===x.id):null,minutes=swSpan(x.s,x.e);
-  const same=prior&&prior.startDate===day&&prior.time===x.s&&prior.minutes===minutes&&prior.reminder===Number(x.r);
-  writes.push([prior,same?prior:validateSchedule({...(prior||{}),id:prior?.id||sportId('schedule'),templateId:id,mode:'once',startDate:day,time:x.s,endDate:'',days:[],timeZone:prior?.timeZone||zone,minutes,note:prior?.note||'',reminder:Number(x.r),archived:false,revision:(prior?.revision||0)+1})]);
+  const same=prior&&prior.startDate===day&&prior.time===x.s&&prior.minutes===minutes&&prior.reminder===Number(x.r)&&(prior.note||'')===(x.n||'');
+  writes.push([prior,same?prior:validateSchedule({...(prior||{}),id:prior?.id||sportId('schedule'),templateId:id,mode:'once',startDate:day,time:x.s,endDate:'',days:[],timeZone:prior?.timeZone||zone,minutes,note:String(x.n||'').slice(0,2000),reminder:Number(x.r),archived:false,revision:(prior?.revision||0)+1})]);
  }
  const old=swDates(id);
  for(const [prior,next] of writes){keep.add(next.id);if(prior===next)continue;if(prior)state.schedules[state.schedules.indexOf(prior)]=next;else state.schedules.push(next);}
@@ -231,8 +232,9 @@ document.addEventListener('change',e=>{
  const i=e.target;if(i?.name==='swTab'){swTab.set(i.dataset.id,i.value);render();return;}
  const f=i?.dataset?.swF;if(!f)return;const id=i.closest('.sw-cal')?.dataset.id,d=id&&swDraftOf(id),x=d?.days.get(i.dataset.day)?.[Number(i.dataset.j)];if(!x)return;
  if(f==='r'){x.r=Number(i.value);return;}
+ if(f==='n'){x.n=i.value;return;}
  if(!i.value)return;
- if(f==='s'){const span=swSpan(x.s,x.e);x.s=i.value;x.e=swClock(x.s,span);d.last=x.s;swCalPaint(id);}else x.e=i.value;
+ if(f==='s'){const span=swSpan(x.s,x.e);x.s=i.value;x.e=swClock(x.s,span);d.last=x.s;swCalPaint(id);}else{x.e=i.value;swCalPaint(id);}
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest?.('.sw-cal button');if(!b)return;const box=b.closest('.sw-cal'),id=box.dataset.id,d=swDraftOf(id),v=b.dataset,today=dayNow();
@@ -244,7 +246,7 @@ document.addEventListener('click',e=>{
  else if(v.swFold!==undefined){swFold(false);swCalPaint(id);}
  else if(v.swDel){d.days.delete(v.swDel);swCalPaint(id);}
  else if(v.swSdel){const list=d.days.get(v.swSdel);list?.splice(Number(v.j),1);swCalPaint(id);}
- else if(v.swAdd){const list=d.days.get(v.swAdd),last=list[list.length-1],s=swClock(last.e,60);list.push({s,e:swClock(s,60),r:last.r});swCalPaint(id);}
+ else if(v.swAdd){const list=d.days.get(v.swAdd),last=list[list.length-1],s=swClock(last.e,60);list.push({s,e:swClock(s,60),r:last.r,n:''});swCalPaint(id);}
  else if(v.swWeekly){d.dropWeekly=v.swWeekly==='drop';swCalPaint(id);}
  else if(v.swSave){try{swCalSave(id,v.swSave==='calendar');}catch(err){const target=document.querySelector('.sw-cal .form-error');if(target){target.textContent=err.message;target.scrollIntoView?.({block:'center',behavior:'smooth'});}}}
 });
