@@ -230,11 +230,30 @@ const DISK_LETTERS={
 const CANCEL_ANGLE=83;
 const SAVE_ARC='<svg class="ns-arc" viewBox="0 0 162 162" aria-hidden="true"><g data-action="save"></g><g data-action="saveTo" transform="rotate(90 81 81)"></g><g data-action="cancel" transform="rotate(-'+CANCEL_ANGLE+' 81 81)"></g></svg>';
 function drawDiskLabel(arc,radius){
- if(arc.dataset.radius===String(radius))return;
- arc.dataset.radius=radius;
+ const lang=(root.HappyI18n&&root.HappyI18n.lang)||'ru';
+ if(arc.dataset.radius===String(radius)&&arc.dataset.lang===lang)return;
+ arc.dataset.radius=radius;arc.dataset.lang=lang;
  for(const group of arc.children)drawWord(group,radius);
 }
+/* 15.12.2026 (Астамур «Да»): на английском, немецком и испанском слова диска — шрифтом по той же дуге;
+   русские нарисованные буквы остаются. «Отменить» здесь — Cancel (перевод по месту cancel), не Undo. */
+function diskWord(action){
+ const I=root.HappyI18n;if(!I||I.lang==='ru'||!I.lang)return null;
+ const ru=DISK_LABELS[action];
+ if(action==='cancel'){const c=I.data('ctx');const x=c&&c.get&&c.get('cancel');return x&&x.get(ru)||null}
+ const x=I.t(ru);return x!==ru?x:null;
+}
 function drawWord(group,radius){
+ const word=diskWord(group.dataset.action);
+ group.dataset.lang=word?root.HappyI18n.lang:'ru';
+ if(word){
+  const r=radius-4,a=1.4,id='nsArc'+group.dataset.action;
+  const x0=81-r*Math.sin(a),x1=81+r*Math.sin(a),y=81-r*Math.cos(a);
+  group.innerHTML='<path id="'+id+'" d="M'+x0+' '+y+'A'+r+' '+r+' 0 0 1 '+x1+' '+y+'" stroke="none"/>'+
+   '<text class="ns-word"><textPath href="#'+id+'" startOffset="50%" text-anchor="middle"></textPath></text>';
+  group.querySelector('textPath').textContent=word;
+  return;
+ }
  const letters=Array.from(DISK_LABELS[group.dataset.action],letter=>DISK_LETTERS[letter]);
  const spacing=1.9;
  let x=-(letters.reduce((sum,[width])=>sum+width+spacing,0)-spacing)/2;
@@ -481,7 +500,7 @@ function createSectionWheel(){
    const text=labels[i%labels.length];
    if(i>last){text.setAttribute('display','none');continue;}
    text.removeAttribute('display');
-   const title=items[i].title;
+   const title=root.HappyI18n?root.HappyI18n.t(items[i].title):items[i].title;   // 15.12.2026: переводчик пропускает svg — название раздела по дуге переводим здесь
    if(text.firstElementChild.textContent!==title){
     text.firstElementChild.textContent=title;
     text.lastElementChild.textContent=fitTitle(title);
