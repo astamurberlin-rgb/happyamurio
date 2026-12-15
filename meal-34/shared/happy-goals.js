@@ -421,7 +421,7 @@ function openDay(o){
   sheetH=S().sheet({title:kind==='focus'?'Своя цель':'Своя тема',onClose:()=>{sheetH=null}});
   sheetH.body.innerHTML='<form novalidate>'+S().field({label:kind==='focus'?'Название цели':'Название темы',name:'name',maxlength:NAME_MAX,autocomplete:'off',
    placeholder:kind==='focus'?'Например, найти больше времени для себя':'Например, творчество'})+'<p class="hs-error" role="alert" hidden></p>'+
-   '<div class="hs-actions"><button type="submit" class="hs-btn hs-primary">Добавить</button><button type="button" class="hs-btn hs-cancel" data-hs="cancel">Отменить</button></div></form>';
+   '<div class="hs-actions"><button type="submit" class="hs-btn hs-primary">Добавить</button><button type="button" class="hs-btn hs-cancel" data-hs="cancel" data-i18n-ctx="cancel">Отменить</button></div></form>';
   const sh=sheetH,form=sh.body.querySelector('form'),input=sh.body.querySelector('[name="name"]');
   setTimeout(()=>{try{input.focus({preventScroll:true})}catch(e){}},280);
   input.addEventListener('input',()=>errorBox(sh.body,''));
