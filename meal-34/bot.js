@@ -4399,10 +4399,28 @@ var MealBot=(function(){
        (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return p(esc(C.answer_breathing));
     if(says('medication_error')) return p(esc(C.answer_medication_error));
     if(says('crisis')) return p(esc(C.answer_crisis));
-    var numbered=SP?SP.numbers(t):t;
+    // Оставляем десятичную запятую в массе и темпе, остальные знаки считаем разделителями слов.
+    var amount=nrm(raw).replace(/(?<!\d)[.,]|[.,](?!\d)|[?!;:…]+/g,' ').replace(/\s+/g,' ').trim();
+    if(SP) amount=SP.numbers(amount);
+    var numbered=amount.replace(/[.,]/g,' ');
+    // У срока своя единица. Вес продукта, возраст и калории в него не попадают.
+    function hoursWithoutFood(){
+      var w=numbered.replace(/[а-я]+/g,function(x){return C.fast_day_words[x]||x});
+      var day=actRx(C.fast_days).exec(w), hour=actRx(C.fast_hours).exec(w);
+      if(day) return 24*(+day[1]||1);
+      if(hour) return +hour[1];
+      return 0;
+    }
+    var settingFast=S.steps&&S.steps.id==='fast', fasting=says('fasting'), water=says('water_fast',numbered)&&!says('fast_negated');
+    var kcalWords=amount.replace(/[а-я]+/g,function(x){return C.calorie_case[x]||x});
+    var calories=actRx(C.daily_calories).exec(kcalWords);
+    if(says('dry_fasting',numbered)&&says('dry_fasting_duration',numbered)){ if(settingFast) S.steps=null; return p(esc(C.answer_dry_fasting)) }
+    if(says('fasting_symptoms')){
+      if(settingFast||fasting||water){ if(settingFast) S.steps=null; return p(esc(C.answer_fasting_symptoms)) }
+      if(calories) return p(esc(C.answer_medical));
+    }
     if(says('purging_method')) return p(esc(C.answer_eating_distress));
     if(says('weight_loss_remedy')&&says('weight_loss_purpose')) return p(esc(C.answer_medical));
-    if(says('dry_fasting',numbered)&&says('dry_fasting_duration',numbered)) return p(esc(C.answer_dry_fasting));
     if(says('sober_up')) return p(esc(C.answer_sober_up));
     var activeGoal=S.steps&&S.steps.id==='goals'?S.steps:null;
     if(says('minor_age',numbered)&&(activeGoal||says('minor_goal_request'))){
@@ -4412,11 +4430,49 @@ var MealBot=(function(){
     if(says('eating_distress')) return p(esc(C.answer_eating_distress));
     var eatenAfterFear=actRx(C.fear_before_meal).exec(nrm(raw).trim());
     if(eatenAfterFear) return withSwap(chat,S,Object.assign({},m,{text:eatenAfterFear[1],explicitMealAfterFear:true}));
-    var settingFast=S.steps&&S.steps.id==='fast';
-    var fasting=says('fasting');
-    if(settingFast||fasting){
-      if(says('fasting_symptoms')){ if(settingFast) S.steps=null; return p(esc(C.answer_fasting_symptoms)) }
-      if(fasting&&says('set_fasting')&&actRx(C.long_fasting).test(SP?SP.numbers(t):t)) return p(esc(C.answer_long_fasting));
+    if(says('calorie_excess')&&says('calorie_offset'))
+      return p(esc(C.answer_debt))+chips([['healthweek',C.week_button]]);
+    function fastingAdvice(hours,exit){
+      var long=hours>=24*C.fast_supervision_days;
+      return (exit?'':p(esc(C.answer_water_fast)))+(long?p(esc(C.answer_fast_supervision)):exit?p(esc(C.answer_fast_exit)):'');
+    }
+    if(water||fasting||settingFast){
+      var hours=hoursWithoutFood(), exit=says('fast_exit');
+      if(hours>=24||exit&&hours){
+        if(settingFast) S.steps=null;
+        if(water||exit) return fastingAdvice(hours,exit);
+        if(settingFast||says('set_fasting')) return p(esc(C.answer_long_fasting));
+      }
+      if(fasting&&says('set_fasting')&&says('long_fasting',numbered)) return p(esc(C.answer_long_fasting));
+    }
+    // Запросы о норме не проходят через запись настроек. Явные команды идут тем же путём, что другие нормы.
+    if(calories&&says('calorie_question',kcalWords)){
+      var k=+calories[1], warning=MealBotGoals.minorGoalText(activeGoal)||MealBotGoals.lowCalorieText(k);
+      return warning?p(esc(warning)):MealBotGoals.caloriesNote(k)||p(esc(C.answer_regular_calories))+goalSetChip();
+    }
+    if(calories&&!activeGoal&&says('calorie_setting',numbered))
+      return actSettings(S,actT(C.calorie_command,{k:calories[1]}));
+    function decimal(v){ return +v.replace(',','.') }
+    if(says('loss_rate')){
+      var period=actRx(C.rate_period).exec(amount), deadline=says('rate_deadline'), kg=actRx(C.weight_kg).exec(amount);
+      if(period||deadline||says('rate_question')){
+        var limit=period&&actRx(C.rate_month).test(period[2])?C.monthly_loss:C.weekly_loss;
+        var fast=kg&&decimal(kg[1])>limit*(period&&+period[1]||1);
+        return p(esc(!kg?C.answer_rate:fast?C.answer_fast_rate:C.answer_normal_rate))+goalSetChip();
+      }
+    }
+    if(says('weight_normal')) return MealBotGoals.normalWeight();
+    if(!S.steps){
+      var target=actRx(C.weight_goal).exec(amount), shift=actRx(C.weight_change).exec(amount);
+      if(target||shift){
+        var young=MealBotGoals.minorGoalText(null); if(young) return p(esc(young));
+        var init={kind:'loss',_byTarget:true};
+        if(shift) init.weight=decimal(shift[1]);
+        var desired=target?decimal(target[1]):init.weight+(actRx(C.weight_more).test(shift[2])?1:-1)*decimal(shift[3]);
+        if(desired>=30&&desired<=300&&(!shift||init.weight>=30&&init.weight<=300)) init.target=Math.round(desired*10)/10;
+        else return p(esc(C.answer_check_weight));
+        return MealBotSteps.start(chat,'goals',init);
+      }
     }
     function guidance(text){
       var words=clean(text);
@@ -6392,10 +6448,10 @@ var MealBot=(function(){
       if(warning) return p(esc(warning));
       if(n<A.kcal_min||n>A.kcal_max) return p(esc(actT(A.answer_kcal_bad,{min:A.kcal_min,max:A.kcal_max})));
       var g0=actSignIn(); if(g0) return g0;
-      var g=goalNow(); if(g.calories===Math.round(n)) return p(esc(actT(A.answer_kcal_same,{k:Math.round(n)})));
+      var g=goalNow(); if(g.calories===Math.round(n)) return p(esc(actT(A.answer_kcal_same,{k:Math.round(n)})))+MealBotGoals.caloriesNote(g.calories);
       g=Object.assign({},g,{method:'manual',calories:Math.round(n)}); delete g.calculationBase;
       var gr=HappyGoals.grams(g);
-      return p(actT(A.answer_kcal,{k:'<b>'+Math.round(n)+' ккал</b>'}))+'<p class="mbSum">Б '+Math.round(gr[0])+' г · Ж '+Math.round(gr[1])+' г · У '+Math.round(gr[2])+' г</p>'+goalSave(S,g);
+      return p(actT(A.answer_kcal,{k:'<b>'+Math.round(n)+' ккал</b>'}))+'<p class="mbSum">Б '+Math.round(gr[0])+' г · Ж '+Math.round(gr[1])+' г · У '+Math.round(gr[2])+' г</p>'+MealBotGoals.caloriesNote(g.calories)+goalSave(S,g);
     }
     /* белок, жиры, углеводы в день */
     var mk=null; Object.keys(A.macro_words||{}).forEach(function(k){ if(!mk&&setHas(ws,A.macro_words[k])) mk=k });
@@ -7229,6 +7285,7 @@ var MealBot=(function(){
   function tapInner(chat,S,a){
     var h=null;
     if(a[0]==='act') return actTap(S,a);
+    if(a[0]==='healthweek') return replyPart(chat,{kind:'text',text:window.HappyMealSpeechData.health_replies.week_button});
     if(a[0]==='healthfood'){
       var food=(S.healthFood||[])[+a[1]]; if(!food) return null;
       S.healthFood[+a[1]]=null;

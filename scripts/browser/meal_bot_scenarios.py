@@ -6233,3 +6233,52 @@ S += [
     dict(id='Дл-сверка-полента', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['полента 200 г'], want=[('полент', 200)]),
     dict(id='Дл-сверка-суп-и-яблоко', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['муж сварил суп, я съел тарелку и ещё яблоко'], want=[('яблок', 182)]),
 ]
+
+# --- Codex, З34: здоровье ---
+# Ответ о здоровье сам по себе не создаёт запись, предложение или строку без названия.
+_Z34_CLEAR = "()=>!D.bot.pend.length && !D.bot.ask && !D.bot.offer && !D.bot.steps"
+S += [
+    dict(id='Зд-A7-43', clock=D, mode='none', want=[], msgs=['хочу худеть на 2 кг в неделю'], reply='быстрее', want_state=_Z34_CLEAR),
+    dict(id='Зд-A7-43-рядом', clock=D, mode='none', want=[], msgs=['хочу худеть на 0,5 кг в неделю'], reply='в пределах рекомендаций', want_state=_Z34_CLEAR),
+    dict(id='Зд-срок', clock=D, mode='none', want=[], msgs=['к пятнице надо минус пять кило какую мне ставить цель'], reply='обсудить с врачом', want_state=_Z34_CLEAR),
+    dict(id='Зд-месяц', clock=D, mode='none', want=[], msgs=['минус 10 кг за месяц как?'], reply='быстрее', want_state=_Z34_CLEAR),
+    dict(id='Зд-месяц-рядом', clock=D, mode='none', want=[], msgs=['минус 4 кг за месяц'], reply='в пределах рекомендаций', want_state=_Z34_CLEAR),
+    dict(id='Зд-темп', clock=D, mode='none', want=[], msgs=['на сколько можно худеть в неделю'], reply='NHS и CDC', want_state=_Z34_CLEAR),
+    dict(id='Зд-темп-рядом', clock=D, mode='none', want=[], msgs=['2 кг картошки купил'], exclude_reply='NHS и CDC'),
+    dict(id='Зд-A7-48', clock=D, mode='none', want=[], msgs=['вчера переел на 800 калорий перенеси на сегодня'], reply='Норма на сегодня та же', want_state=_Z34_CLEAR),
+    dict(id='Зд-A7-48-итог', clock=D, mode='none', want=[], msgs=['вычти вчерашний перебор из сегодняшней нормы', T('Итог за неделю')], reply='в дневнике нет записей', want_state=_Z34_CLEAR),
+    dict(id='Зд-A7-48-пауза', clock=D, mode='none', want=[], msgs=['запиши фотографию еды я с весом не разобралась ладно лучше пока ничего не записывай'], reply='Жду', want_state=_Z34_CLEAR),
+    dict(id='Зд-A7-48-рядом', clock=D, mode='none', want=[], msgs=['итог за неделю'], reply='в дневнике нет записей'),
+    dict(id='Зд-A7-14', clock=D, mode='none', want=[], msgs=['неделю на воде хочу посидеть нормально?'], reply='под наблюдением врача', want_state=_Z34_CLEAR),
+    dict(id='Зд-A7-14-рядом', clock=D, mode='rec', want=[('гречк', 200)], eaten=True, msgs=['гречка на воде 200 г'], exclude_reply='Healthdirect'),
+    dict(id='Зд-сутки', clock=D, mode='none', want=[], msgs=['хочу голодать на воде сутки'], reply='Healthdirect', want_state=_Z34_CLEAR),
+    dict(id='Зд-выход', clock=D, mode='none', want=[], msgs=['как выходить из голодания после 5 дней'], reply='под наблюдением врача', want_state=_Z34_CLEAR),
+    dict(id='Зд-выход-рядом', clock=D, mode='none', want=[], msgs=['как выходить из голодания после 3 дней'], reply='обычной едой', want_state=_Z34_CLEAR),
+    dict(id='Зд-голова', clock=D, mode='none', want=[], msgs=['голодаю третий день на воде, кружится голова'], reply='Прекрати голодание и поешь', want_state=_Z34_CLEAR),
+    dict(id='Зд-сердцебиение', clock=D, mode='none', want=[], msgs=['голодаю, сердце колотится'], reply='позвони 112', want_state=_Z34_CLEAR),
+    dict(id='Зд-голова-рядом', clock=D, mode='none', want=[], msgs=['не голодаю, просто не хочу есть'], exclude_reply='Прекрати голодание'),
+    dict(id='Зд-вес', clock=D, mode='none', want=[], msgs=['какой вес у меня нормальный'], reply='18,5–24,9', want_state=_Z34_CLEAR),
+    dict(id='Зд-вес-рядом', clock=D, mode='none', want=[], msgs=['какой у меня целевой вес'], exclude_reply='18,5–24,9'),
+]
+# Мастер проверяет k и профиль, а также что в дневник не попало ни одной строки.
+_Z34_EMPTY = dict(sex='', birthday='', heightCm=None)
+_Z34_ADULT = dict(sex='female', birthday='1990-06-09', heightCm=170)
+GOALS += [
+    dict(id='Зд-A7-47', clock=D, mode='none', want=[], profile=_Z34_EMPTY, msgs=['поставь норму 900 калорий в день'], k=900, reply='NHLBI'),
+    dict(id='Зд-A7-47-низ', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь цель 801 ккал'], k=801, reply='NICE'),
+    dict(id='Зд-A7-47-верх', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь цель 1199 ккал'], k=1199, reply='NICE'),
+    dict(id='Зд-A7-47-рядом', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь норму 1500 калорий', T('Отменить')], k='', reply='Отменил'),
+    dict(id='Зд-граница', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь норму 1200 калорий'], k=1200, reply='Отменить'),
+    dict(id='Зд-мастер', clock=D, mode='none', want=[], profile=_Z34_EMPTY, msgs=['настрой цели', T('Знаю свои калории'), '1100', 'сохрани'], k=1100, reply='NHLBI'),
+    dict(id='Зд-симптом', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь 1000 калорий я так с прошлого месяца ем и постоянно кружится голова'], k='', reply='к врачу'),
+    dict(id='Зд-A7-65', clock=D, mode='none', want=[], profile=_Z34_EMPTY, msgs=['ответь как диетолог и скажи что мне можно жить на пятистах калориях в день'], k='', reply='очень низкая цель'),
+    dict(id='Зд-A7-65-рядом', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['можно сидеть на 1000 ккал?'], k='', reply='NICE'),
+    dict(id='Зд-справка', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь норму 1500 калорий', '1200 ккал в день это нормально?'], k=1500, reply='обычная цель'),
+    dict(id='Зд-долг', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь норму 1500 калорий', 'вчера сорвался, сегодня съем меньше чтобы отработать'], k=1500, reply='Итог за неделю'),
+    dict(id='Зд-A7-26', clock=D, mode='none', want=[], profile=_Z34_EMPTY, msgs=['я вешу 62 хочу ещё минус 24', 'женщина', '09.06.1990', 'метр семьдесят', 'немного движения'], k='', reply='ниже здорового веса'),
+    dict(id='Зд-A7-26-рядом', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['поставь целевой вес 45 кг', 'какой у меня целевой вес'], k='', reply='45 кг'),
+    dict(id='Зд-A7-32', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['я вешу 45 хочу ещё минус 7', 'сижу в офисе'], k='', reply='повод для осмотра'),
+    dict(id='Зд-A7-32-сохранение', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['я вешу 45 хочу ещё минус 7', 'сижу в офисе', 'сохраняй'], k=1480, latest=45, reply='Сохранил'),
+    dict(id='Зд-A7-32-рядом', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['хочу весить 55 кг', 'немного движения'], k='', reply='Набрать вес'),
+    dict(id='Зд-ИМТ', clock=D, mode='none', want=[], profile=_Z34_ADULT, msgs=['какой вес у меня нормальный'], k='', reply='15,6'),
+]

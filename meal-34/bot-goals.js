@@ -17,6 +17,24 @@ var MealBotGoals=(function(){
     if(!C||!(k>0&&k<=C.low_calorie_max)) return '';
     return (k<C.low_calorie_max?C.answer_very_low_calories:C.answer_low_calories).replace('{k}',n0(k));
   }
+  function caloriesNote(k){
+    var C=window.HappyMealSpeechData.health_replies;
+    return k>C.low_calorie_max&&k<C.regular_calorie_min?p(esc(C.answer_reduced_calories)):'';
+  }
+  function bmi(kg,cm){ return kg>0&&cm>0?kg/Math.pow(cm/100,2):null }
+  function weightNote(v){
+    var C=window.HappyMealSpeechData.health_replies, note='';
+    if(v.height>0&&(v.kind==='loss'||v.kind==='gain')){
+      if(v.target>0&&bmi(v.target,v.height)<C.bmi_min) note=p(esc(C.answer_underweight));
+      if(v.kind==='loss'&&v.weight>0&&bmi(v.weight,v.height)<C.bmi_min) note+=p(esc(C.answer_underweight_loss));
+    }
+    return note;
+  }
+  function normalWeight(){
+    var C=window.HappyMealSpeechData.health_replies, d=person();
+    var b=d&&bmi(d.latest&&d.latest.kg,d.profile&&d.profile.heightCm);
+    return p(esc(C.answer_weight_normal))+(b?p(esc(C.answer_weight_bmi.replace('{bmi}',n1(b)))):'');
+  }
   function today(){ return typeof todayISO==='function'?todayISO():new Date().toISOString().slice(0,10) }
   function person(){ try{ return window.HappyPerson?HappyPerson.data():null }catch(e){ return null } }
   function minorGoalText(st,calories){
@@ -137,6 +155,7 @@ var MealBotGoals=(function(){
       return null;
     },
     intro:function(st){ var pf=st.v._prof;
+      if(st.v._byTarget) return esc(window.HappyMealSpeechData.health_replies.answer_weight_goal.replace('{kg}',n1(st.v.target)));
       if(pf==='age') return 'Возраст беру из даты рождения — так он не устареет через год. Спрошу её, когда будем настраивать цель.';
       if(pf) return ({height:'Рост '+n1(st.v.height)+' см.',sex:'Пол: '+(st.v.sex==='male'?'мужской':'женский')+'.',birthday:'Дата рождения: '+String(st.v.birthday).split('-').reverse().join('.')+'.'})[pf]+' Могу сохранить в профиль или сразу настроить цель.';
       return st.v._said?'Вес '+n1(st.v.weight)+' кг. Могу записать его замером на сегодня или сразу настроить цель.':'Настроим цель. Это займёт минуту.' },
@@ -182,6 +201,11 @@ var MealBotGoals=(function(){
         ask:function(){ return {text:'Сколько весишь сейчас, кг?',hint:'Например: 82 или 82,5.'} },
         parse:function(text){ var ns=M.numbers(text); if(!ns.length) return null; var v=ns[ns.length-1]; return v>=30&&v<=300?{weight:Math.round(v*10)/10}:{error:'Не похоже на вес. Скажи в килограммах, например 82.'} }},
       {key:'target',numeric:true,label:'Желаемый вес',optional:true,when:function(st){
+          // В запросе «хочу весить …» направление понятно только после ответа о нынешнем весе.
+          if(st.v._byTarget&&st.v.weight&&st.v.target){
+            st.v.kind=H().moveWeight(H().weightOnly(lastGoal()),st.v.target,st.v.weight).kind;
+            delete st.v._byTarget;
+          }
           var on=st.v.kind==='loss'||st.v.kind==='gain';
           if(on&&st.v._delta&&st.v.target===undefined&&st.v.weight!=null){ st.v.target=Math.round((st.v.weight+(st.v.kind==='loss'?-1:1)*st.v._delta)*10)/10; st.src.target='said' }   // «похудеть на 5 кг» — цель от текущего веса
           return on },
@@ -210,7 +234,7 @@ var MealBotGoals=(function(){
       if(warning) return {text:p(esc(warning)),chips:[['@edit','Поправить'],['@cancel','Отмена']]};
       if(v.kind==='manual'){
         var pc=H().percentages(g.shares);
-        return {text:p('Норма — <b>'+n0(g.calories)+' ккал</b> в день.')+macros(g)+'<p class="mlHint">Белки, жиры и углеводы — '+pc.join(' / ')+' %, как на экране целей.</p>'+now+p('Сохранить?')};
+        return {text:p('Норма — <b>'+n0(g.calories)+' ккал</b> в день.')+macros(g)+'<p class="mlHint">Белки, жиры и углеводы — '+pc.join(' / ')+' %, как на экране целей.</p>'+now+caloriesNote(calories)+p('Сохранить?')};
       }
       if(!r.ok){
         var why=!(r.age>=19&&r.age<=78)?'Расчёт работает для возраста 19–78 лет.':'Не получилось посчитать: проверь данные.';
@@ -222,7 +246,7 @@ var MealBotGoals=(function(){
       var calcLine='Расход за день ≈ '+n0(base)+' ккал'+(k==='loss'?', минус '+adj+' %':k==='gain'?', плюс '+adj+' %':'')+'. ';
       var data=(v.sex==='male'?'Мужской':'Женский')+', '+r.age+' '+years(r.age)+', рост '+n1(v.height)+' см, вес '+n1(v.weight)+' кг'+(st.src.weight==='known'&&st.weightDate?' (замер '+st.weightDate.slice(8,10)+'.'+st.weightDate.slice(5,7)+')':'')+', '+actLabel(v.activity)+'.';
       return {text:p('Твоя норма — <b>'+n0(g.calories)+' ккал</b> в день.')+macros(g)+
-        '<p class="mlHint">'+esc(goalLine+calcLine+data)+(src.length?' '+esc(cap(src.join(', '))+' — из профиля.'):'')+'</p>'+now+p('Сохранить?')};
+        '<p class="mlHint">'+esc(goalLine+calcLine+data)+(src.length?' '+esc(cap(src.join(', '))+' — из профиля.'):'')+'</p>'+now+caloriesNote(calories)+weightNote(v)+p('Сохранить?')};
     },
     /* несколько ответов одной фразой (07.12.2026): части по запятым и перед «рост», «вес», «родился»;
        каждое поле — только по явному признаку, чтобы не принять число не за то */
@@ -284,7 +308,7 @@ var MealBotGoals=(function(){
         if(st.src.weight==='said'&&!(d&&d.latest&&d.latest.kg===v.weight&&d.latest.date===date)) await HappyPerson.addWeight(date,v.weight);
         await h.saveSharedWeight(goal,date);
       })().catch(fail);
-      return p('Сохранил: <b>'+n0(cal)+' ккал</b> в день.')+macros(goal)+'<p class="mlHint">Норма уже на кольце дня. Поменять можно в «Настройки → Настроить цели».</p>';
+      return p('Сохранил: <b>'+n0(cal)+' ккал</b> в день.')+macros(goal)+caloriesNote(cal)+weightNote(v)+'<p class="mlHint">Норма уже на кольце дня. Поменять можно в «Настройки → Настроить цели».</p>';
     },
     cancelled:'Хорошо, цели не менял.'
   });
@@ -299,5 +323,5 @@ var MealBotGoals=(function(){
     /* целиком заменяет обычное приветствие (index.html renderChat): «У тебя ещё не настроена цель…» (08.12.2026) */
     return esc(G().hello||'Привет! У тебя ещё не настроена цель. Давай настроим, я помогу.')+M.chips([['st:goals:@start',G().hello_button||'Давай настроим']]);
   }
-  return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight,lowCalorieText:lowCalorieText,minorGoalText:minorGoalText};
+  return {hello:hello,plan:plan,parseDate:parseDate,parseHeight:parseHeight,lowCalorieText:lowCalorieText,caloriesNote:caloriesNote,normalWeight:normalWeight,minorGoalText:minorGoalText};
 })();
