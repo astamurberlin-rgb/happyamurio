@@ -4864,6 +4864,15 @@ function span(){
   return [Math.max(0,L-(+S.period)),L-1];
 }
 function whenLong(sk){if(sk==='day')return 'в среднем за день';var s0=secOf(sk);if(s0&&s0.w)return s0.w;if(WHEN[sk])return WHEN[sk];var s=secOf(sk);return s?'в разделе «'+s.t+'»':''}
+/* 15.12.2026 (Астамур): подписи внутри svg (графики) — на языке приложения; по-русски ничего не меняется */
+function svgI18n(root){
+  var I=window.HappyI18n; if(!I||!I.lang||I.lang==='ru'||!root) return;
+  root.querySelectorAll('svg text, svg tspan, svg title').forEach(function(t){
+    if(t.children.length&&t.tagName!=='title') return;
+    var v=t.textContent; if(!/[А-Яа-яЁё]/.test(v)) return;
+    var x=I.t(v.replace(/\s+/g,' ').trim()); if(x!==v) t.textContent=x;
+  });
+}
 function joinRu(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1]}
 function dm(d){return d.getDate()+' '+MONG[d.getMonth()]}
 /* род названия шкалы — для окончаний глаголов */
@@ -5080,7 +5089,8 @@ function classes(){var seen={},out=[];PC.ph.forEach(function(p){if(!seen[p.word]
 function paintPair(i0,i1){
   PC=pairCtx(i0,i1);
   var m=metricOf(S.metric);
-  $('lkTitle').textContent=(PC?PC.f.name:'')+' и '+m.t.toLowerCase();
+  var lkT=function(x){return window.HappyI18n?HappyI18n.t(x):x}, lkM=lkT(m.t);   // 15.12.2026: системные названия — на языке приложения, своё человека — как есть
+  $('lkTitle').textContent=(PC?lkT(PC.f.name):'')+' '+lkT('и')+' '+(lkM!==m.t&&HappyI18n.lang==='de'?lkM:lkM.toLowerCase());
   var opts=scopesOf(S.metric);
   $('lkScope').innerHTML=opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(S.sec===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('');
   $('lkScopeTxt').textContent=selText($('lkScope'));$('lkScopeLbl').textContent=m.t;
@@ -5197,6 +5207,7 @@ function pairChart(){
     g+='<text x="'+x+'" y="'+(bot+12)+'" font-size="12" fill="rgba(255,255,255,.85)" text-anchor="'+(k===d0?'start':(k===d1?'end':'middle'))+'">'+ru(ALL[k])+'</text>';
   });
   el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="height:'+H+'px" role="img" aria-label="'+esc(m.t+' '+whenLong(S.sec))+'">'+g+'</svg>';
+  svgI18n(el);   // 15.12.2026: переводчик пропускает svg — подписи графика «Связей» переводим здесь
   $('lkReset').hidden=!zoomed;
 }
 
