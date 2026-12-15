@@ -151,7 +151,7 @@ function renderSettings(){
   var on=prefs[src.id],last=on&&count===1,body=bodies[src.id].replace(/<h3>.*?<\/h3>/,''),dl=off?off.markup(src.id):'';
   return '<article class="happy-card mc-source-body" data-source-slide="'+src.id+'" role="group" aria-roledescription="слайд" aria-label="'+(i+1)+' из '+cards.length+' · '+esc(src.name)+'">'+
    '<div class="mc-source-head"><div><h3>'+esc(src.name)+'</h3><small>'+(last?'Последний включённый каталог':'')+'</small></div><div class="mc-source-actions">'+
-   (dl?'<div class="mc-download-control">'+dl+'<span class="mc-control-caption" id="catalogDownloadCaption-'+src.id+'">'+off.caption(src.id)+'</span></div>':'')+
+   (dl?'<div class="mc-download-control">'+dl+'<span class="mc-control-caption" data-i18n-ctx="cancel" id="catalogDownloadCaption-'+src.id+'">'+off.caption(src.id)+'</span></div>':'')+
    '<label class="mc-switch-control"><input class="happy-switch" type="checkbox" role="switch" id="mealSource-'+src.id+'" data-food-source="'+src.id+'" aria-label="'+esc(src.name)+'" aria-describedby="mealSourceHelp" '+(on?'checked ':'')+(last?'disabled ':'')+'><span class="mc-control-caption">'+(on?'Подключено':'Отключено')+'</span></label></div></div>'+
    '<div class="mc-source-full" id="sourceFull-'+src.id+'">'+body+'</div><button type="button" class="mc-source-more" data-source-more="'+src.id+'" aria-expanded="false" aria-controls="sourceFull-'+src.id+'" hidden>Показать больше</button>'+
    (dl?'<p class="mc-offline-note" id="catalogOffline-'+src.id+'" role="status">'+esc(off.note(src.id))+'</p>':'')+'</article>';
