@@ -13590,7 +13590,7 @@ function swCalHtml(t){
    +`</div></div>`).join('');
   listHtml=`<p class="sw-label">${esc(swCap(new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sel+'T12:00:00Z'))))}</p><div class="sw-list">${listHtml}<button type="button" class="button dashed sw-more" data-sw-add="${sel}">${icon('plus')} Ещё занятие</button></div>`;
  }else listHtml=`<p class="sw-hint">Нажми на дни тренировки. У каждого дня будет своё время.</p>`;
- const any=[...d.days.values()].some(l=>l.some(x=>x.t===id)),had=d.loaded.size>0||!!stored;
+ const any=[...d.days.values()].some(l=>l.length>0),had=d.loaded.size>0||!!stored;
  return `<div class="sw-cal" data-id="${esc(id)}">${seriesRow}<div class="sw-calbox">${cal}</div>${listHtml}`
   +`<div class="form-error" role="alert"></div>`
   +`<button type="button" class="button primary schedule-save" data-sw-save="1" ${any||had?'':'disabled'}>Сохранить</button></div>`;
@@ -13622,7 +13622,8 @@ function swCalSave(id,exportIt){
  for(const s of state.schedules)if(d.loaded.has(s.id)&&!keep.has(s.id))s.archived=true;
  if(d.dropWeekly){const w=swWeekly(id);if(w)w.archived=true;}
  const left=swAll(id).length>0;
- swDraft.delete(id);persist();render();toast(left?'Расписание сохранено':'Убрано из расписания');
+ {const day=swView.day;swDraft.delete(id);swDraftOf(id);if(day)swView.day=day;} // выбранный день остаётся на виду и после «Заменить»
+ persist();render();toast(left||writes.length?'Расписание сохранено':'Убрано из расписания');
  if(exportIt&&left){const t=templates().find(x=>x.id===id);if(t)downloadPlan(t);}
 }
 // «В календарь» — один файл со всеми занятиями тренировки: повтор, если он есть, и каждая выбранная дата.
