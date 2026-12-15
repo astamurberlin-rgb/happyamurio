@@ -109,8 +109,8 @@ var MealBot=(function(){
       if(!(+h<24&&+mi<60)) return m;
       if(tag){ var v=+h, amb=v>=1&&v<=12?v:0; if(v>=1&&v<=11&&v+12+(+mi)/60<=now.getHours()+now.getMinutes()/60) v+=12; return hit(pad2(v)+':'+mi,near,0,amb) }   // «в пол третьего» — ближайшее прошедшее (Т5)
       hit(pad2(+h)+':'+mi,near); hits[hits.length-1].hh=1; return ' ' });
-    s=s.replace(new RegExp('(?:^|\\s)(?:('+NEAR+')\\s+)?(?:(\\d{1,3}(?:,\\d)?|'+Object.keys(MINS).concat(Object.keys(HOURS)).join('|')+')\\s+)?(полчаса|час(?:а|ов)?|минут(?:у|ы)?|мин)\\s+назад','g'),function(m,near,n,unit){
-      var isH=/^час/.test(unit), v=unit==='полчаса'?30:n==null?(isH?60:null):/^\d/.test(n)?Math.round(parseFloat(n.replace(',','.'))*(isH?60:1)):isH?(n==='пол'?30:n==='полтора'?90:(HOURS[n]||0)*60):(MINS[n]||HOURS[n]||null);
+    s=s.replace(new RegExp('(?:^|\\s)(?:('+NEAR+')\\s+)?(?:(\\d{1,3}(?:,\\d{1,2})?|'+Object.keys(MINS).concat(Object.keys(HOURS)).join('|')+'|четверть)\\s+)?(полчаса|час(?:а|ов)?|минут(?:у|ы)?|мин)\\s+назад','g'),function(m,near,n,unit){
+      var isH=/^час/.test(unit), v=unit==='полчаса'?30:n==null?(isH?60:null):/^\d/.test(n)?Math.round(parseFloat(n.replace(',','.'))*(isH?60:1)):isH?(n==='пол'?30:n==='четверть'?15:n==='полтора'?90:(HOURS[n]||0)*60):(MINS[n]||HOURS[n]||null);
       if(!v) return m;
       var d=new Date(now.getTime()-v*60000), a=new Date(now.getFullYear(),now.getMonth(),now.getDate()), b=new Date(d.getFullYear(),d.getMonth(),d.getDate());
       return hit(hm(d),true,Math.round((b-a)/86400000)) });
@@ -1003,15 +1003,21 @@ var MealBot=(function(){
       pronoun:new RegExp('^'+w.pronoun+' | '+w.pronoun+'$','g'),
       portion:new RegExp('^(?:('+w.measure+'|'+w.piece+'|'+w.leftover+'|'+w.fraction+')[, ]+)?(\\d+(?:[.,]\\d+)?)\\s*('+w.unit+')?$'),
       unsized:new RegExp('^(?:'+w.leftover+'|'+w.fraction+'|'+w.pronoun+')$'),
-      measure:new RegExp('^'+w.measure+'$'), piece:new RegExp('^'+w.piece+'$'),
+      measure:new RegExp('^'+w.measure+'$'), piece:new RegExp('^'+w.piece+'$'), more:new RegExp('^(.+?)(?:,? (?:и|а ещё|а еще|плюс|ещё|еще) |, )(.+)$'),
       generic:actRx(ci.generic_dish), prepared:actRx(w.prepared), multiple:actRx(w.multiple), qualifier:actRx(w.qualifier)
     };
   })(referWords);
   function referredPortion(raw){
     var r=referRules, w=referWords, hit=r&&r.source.exec(nrm(raw).trim().replace(/[.!]+$/,''));
     if(!hit||r.multiple.test(hit[2])) return null;
-    var dish=hit[2], method=referMethods[hit[1]], own=hit[3].replace(r.pronoun,'');
+    var dish=hit[2], method=referMethods[hit[1]], own=hit[3].replace(r.pronoun,''), rest='';
     var amount=SP.numbers(own), m=r.portion.exec(amount), piece=r.piece.test(m&&m[1]||own);
+    /* «мама сварила борщ, я съел тарелку, и хлеб 30 г» — тарелка борща, дальше своя еда (сверка З33, 15.12.2026) */
+    var more=!m&&!piece&&!r.measure.test(own)&&!r.unsized.test(own)&&r.more.exec(own);
+    if(more){
+      own=more[1].replace(r.pronoun,''); rest=more[2]; amount=SP.numbers(own); m=r.portion.exec(amount); piece=r.piece.test(m&&m[1]||own);
+      if(r.unsized.test(own)) return null;
+    }
     if(!m&&!piece&&!r.measure.test(own)&&!r.unsized.test(own)) return null;
     var part=piece&&w.parts.find(function(x){ return actRx(x.from).test(dish) });
     if(piece&&!part) return null;
@@ -1021,6 +1027,7 @@ var MealBot=(function(){
     if(method&&!r.generic.test(' '+dish+' ')&&!r.prepared.test(dish)&&method!==w.ready) dish+=' '+method;
     if(r.unsized.test(own)) return {food:dish,prompt:portionData.cooked_intake.fraction_prompt};
     var qty=m?m[2]+' '+(m[3]||w.piece_unit):piece?'':own;
+    if(rest) return {text:(dish+' '+qty).trim()+', '+rest};
     return {text:(dish+' '+qty).trim(),part:!m&&part,choose:choose};
   }
   function referenceMeasure(l,ref){
@@ -1082,7 +1089,9 @@ var MealBot=(function(){
       qty:new RegExp('^'+amount+'$'), given:new RegExp(boundary+w.recipient+' '+amount+'$'),
       foreign:new RegExp(boundary+w.recipient+' (?:'+amount+'|'+fractionNames+')$'),
       ordinary:actRx(w.ordinary), unclear:actRx(w.unclear), compound:actRx(w.compound),
-      ignore:actRx(w.ignore), vessel:actRx(w.vessel), stated:actRx(w.stated_weight), cooked:actRx(w.cooked)
+      ignore:actRx(w.ignore), vessel:actRx(w.vessel), stated:actRx(w.stated_weight), cooked:actRx(w.cooked),
+      theirRest:w.their_rest&&new RegExp(w.their_rest), pieceLead:w.piece_lead&&new RegExp(w.piece_lead), weightFront:w.weight_front&&new RegExp(w.weight_front),
+      sameFood:new RegExp('^('+fractionNames+') ([а-я-]+)$')
     };
   })(shareWords);
   function shareAmount(m,unit){
@@ -1093,8 +1102,11 @@ var MealBot=(function(){
     var t=nrm(raw).trim().replace(/[.!]+$/,''), r=shareRules, w=shareWords;
     if(!r) return null;
     if(r.equal.test(t)) return {ask:true};
+    /* «омлет 200 г, мне половина, остальное мужу» — остаток чужой, своя доля названа отдельно (сверка З33, 15.12.2026) */
+    var theirRest=r.theirRest&&r.theirRest.exec(t);
+    if(theirRest) t=t.slice(0,theirRest.index);
     var other=r.theirs.exec(t), joint=r.joint.exec(t), rem=r.rem.exec(t), own=r.mine.exec(t);
-    if(!other&&!joint&&!rem&&!own&&!r.foreign.test(t)) return r.cut.test(t)?{ask:true}:null;
+    if(!other&&!joint&&!rem&&!own&&!r.foreign.test(t)) return r.cut.test(t)||theirRest&&r.weight.test(t)?{ask:true}:null;
     var head=t, k, part, n, given=[], m, cut, whole;
     if(other){
       head=t.slice(0,other.index);
@@ -1105,10 +1117,20 @@ var MealBot=(function(){
     } else if(rem) head=t.slice(0,rem.index);
     else if(own&&own.index>0){
       head=t.slice(0,own.index);
-      k=shareRatio(own[1]);
+      var ownSaid=r.pieceLead?own[1].replace(r.pieceLead,''):own[1];   // «мне кусок, восьмая часть» — доля, кусок не мера
+      k=shareRatio(ownSaid);
       if(!k){
         var amount=SP.numbers(own[1]);
         part=r.qty.exec(amount); n=r.piece.exec(amount);
+        /* «гречка 200 г и котлета, мне половина котлеты» — котлета одна, половина её (сверка З33, 15.12.2026) */
+        var same=!part&&!n&&r.sameFood.exec(own[1]);
+        if(same){
+          var words=head.split(' '), last=words[words.length-1]||'', cut5=Math.max(4,Math.min(last.length,same[2].length)-2);
+          if(last.length>=4&&last.slice(0,cut5)===same[2].slice(0,cut5)){
+            var before=words.slice(0,-1).join(' ').replace(/(?:,| и| а)$/,'').trim();
+            return {text:(before?before+', ':'')+own[1]};
+          }
+        }
         if(!part&&!n) return r.weight.test(head)&&(r.unclear.test(amount)||r.compound.test(amount))?{ask:true}:null;
       }
     } else if(r.foreign.test(t)){
@@ -1118,6 +1140,7 @@ var MealBot=(function(){
     while((m=r.given.exec(head))){ given.push(m); head=head.slice(0,m.index) }
     var grouped=r.group.test(head), named=r.named.test(t);
     head=head.replace(r.joint,'').replace(r.group,' ').replace(r.vessel,'').replace(/\s+/g,' ').trim();
+    if(rem&&!given.length&&hasW(RECIP,head)) return {ask:true};   // «сыну 40 г шоколада, остальное мне» — целого нет, своя доля неизвестна
     if(r.ignore.test(head)||hasW(SUBJ,head)||hasW(RECIP,head)) return null;
     if(n){
       cut=r.cut.exec(SP.numbers(head));
@@ -1127,8 +1150,11 @@ var MealBot=(function(){
       }
       if(cut||n[2]) k=+n[1]/+(n[2]||cut[1]);
     }
-    var shared=joint||grouped||other||rem||given.length||named||cut||n&&n[2]||r.vessel.test(t);
+    var shared=joint||grouped||other||rem||given.length||named||cut||n&&n[2]||r.vessel.test(t)||theirRest;
     if(!shared&&(!k||ATERE.test(t)||r.ordinary.test(own[1]))) return null;
+    /* «сварила 600 г гречки, мне 200» — вес перед названием (сверка З33, 15.12.2026) */
+    var wf=r.weightFront&&r.weightFront.exec(head.replace(r.cooked,''));
+    if(wf) head=wf[3]+' '+wf[1]+' '+wf[2];
     m=r.weight.exec(head);
     if(m){ whole=shareAmount(m); head=head.slice(0,m.index) }
     else if(joint&&(m=r.count.exec(SP.numbers(head)))){
@@ -1154,7 +1180,7 @@ var MealBot=(function(){
     return {text:head.replace(r.cooked,'')+' '+String(q).replace('.',',')+' '+whole.u,unit:whole.u};
   }
   /* «съел на три четверти» — то же, что «съел три четверти» (07.12.2026, «да» Астамура): раньше доля прибавлялась к весу, 200 г → 200,8 г */
-  var ATERE=/(^|[\s,]+)(?:но\s+|а\s+)?(?:я\s+)?(?:(?:съел[аи]?|поел[аи]?|осилил[аи]?)\s+(?:только\s+|где-то\s+|примерно\s+)?(?:на\s+)?(половину|полпорции|треть|четверть|две\s+трети|три\s+четверти)|(половину|треть|четверть)\s+(?:съел[аи]?|поел[аи]?))(?!\s+(?:тарел|порци|стакан|чашк|кружк|миск|банк|пачк|бутыл|ложк|куск|кусоч|штук|шт))(?=[\s,.!?]|$)/i;
+  var ATERE=/(^|[\s,]+)(?:но\s+|а\s+)?(?:я\s+)?(?:(?:съел[аи]?|поел[аи]?|осилил[аи]?)\s+(?:только\s+|где-то\s+|примерно\s+)?(?:на\s+)?(половину|полпорции|треть|четверть|две\s+трети|три\s+четверти)|(половину|треть|четверть)\s+(?:съел[аи]?|поел[аи]?))(?!\s+(?:тарел|порци|стакан|чашк|кружк|миск|банк|пачк|бутыл|ложк|куск|кусоч|штук|шт|час|минут|дня|дн[её]|сут|недел))(?=[\s,.!?]|$)/i;
   var MINUSRE=[/[\s,]+(?:но\s+|а\s+)?(?:не\s+дое(?:ли|ла|л)\s*,?\s*)?(\d+|одн[аоиу]|один|два|две|три|четыре|пять)\s*(шт\S*|штук\S*|г|гр|грам+\S*)?\s+(?:оставил[аи]?|осталось|остались|осталась|остался|не\s+дое(?:ли|ла|л))(?=[\s,.!?]|$)/i,
                /[\s,]+(?:но\s+|а\s+)?(?:не\s+дое(?:ли|ла|л)\s*,?\s*)?(?:оставил[аи]?|осталось|остались|осталась|остался)\s+(\d+|одн[аоиу]|один|два|две|три|четыре|пять)\s*(шт\S*|штук\S*|г|гр|грам+\S*)?(?=[\s,.!?]|$)/i];
   function restN0(allEn,cp0,miss){ return allEn.filter(function(en){ return en.line.comp!==cp0 }).length+miss.length }
@@ -5394,9 +5420,9 @@ var MealBot=(function(){
     }
     if(others.length&&!m.inbox&&!m.dry) S.given={t:others.join(' ').replace(MK,' '),turn:S.turn||0};   // чужая доля — для «я съел её порцию», «остальное доел» (Т6)
     var othH=others.length?'<p class="mlHint">Не записал — это не съедено тобой: «'+esc(others.join('», «').replace(MK,'').replace(/\s+/g,' ').trim())+'».</p>':'';
-    if(!ready.length&&!asks.length&&othH) return othH;
+    if(!ready.length&&!asks.length&&othH&&!miss.length) return othH;   // «жена сварила борщ, а я съел тарелку пельменей» — своё «нет в базе» не теряется (сверка З33, 15.12.2026)
     if(!ready.length&&!asks.length){
-      if(miss.length){ miss.forEach(function(l){ missLog('нет в базе',l.name,l.raw) }); S.wordMiss={w:String(miss[miss.length-1].name||'').trim(),raw:miss[miss.length-1].raw||'',turn:S.turn||0}; return p('В базе нет: «'+esc(miss.map(function(l){ return l.name }).join(', '))+'». Ничего не записал, добавил в список недостающего.')+ownChip(miss) }
+      if(miss.length){ miss.forEach(function(l){ missLog('нет в базе',l.name,l.raw) }); S.wordMiss={w:String(miss[miss.length-1].name||'').trim(),raw:miss[miss.length-1].raw||'',turn:S.turn||0}; return p('В базе нет: «'+esc(miss.map(function(l){ return l.name }).join(', '))+'». Ничего не записал, добавил в список недостающего.')+ownChip(miss)+othH }
       if(/^[\s,]*(?:я\s+)?(?:с?ъел[аи]?|поел[аи]?|с?кушал[аи]?|выпил[аи]?|пил[аи]?|запиши)[\s.,!…]*$/i.test(String(m.text||''))) return p('Что именно?');   // «Я съел.» и замолчал — переспросить (как в копии Amurio, 07.12.2026)
       return p('Не нашёл здесь еды. Ничего не записал.');
     }

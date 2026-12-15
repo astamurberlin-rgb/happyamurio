@@ -6213,3 +6213,23 @@ S += [
     dict(id='Дс-кусок', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['мама испекла пирог, я съел кусок 90 г'], want=[], ask=True, want_state="()=>D.bot.pend.length===1 && D.bot.pend[0].line.ask==='pick' && D.bot.pend[0].line.q===90 && D.bot.pend[0].line.u==='г'"),
     dict(id='Дс-кусок-рядом', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['пирог 90 г'], want=[], ask=True, want_state="()=>D.bot.pend.length===1 && D.bot.pend[0].line.ask==='pick' && D.bot.pend[0].line.q===90 && D.bot.pend[0].line.u==='г'"),
 ]
+
+# Сверка З33 (15.12.2026): поправки поверх Codex — шашлык, «остальное мужу», «свою половину», половина котлеты, «четверть часа назад», борщ + своя еда, «кусок восьмая часть», «пол пиццы 800 г», «половину моего яблока», вес перед названием
+S += [
+    dict(id='Дл-сверка-шашлык', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['папа пожарил шашлык, я съел 200 г'], want=[('шашлык', 200)]),
+    dict(id='Дл-сверка-омлет-остальное', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['омлет 200 г, мне половина, остальное мужу'], want=[('омлет', 100)]),
+    dict(id='Дл-сверка-остальное-мужу', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['борщ 300 г, остальное мужу'], want=[], reply='Похоже, это готовка'),
+    dict(id='Дл-сверка-свою-половину', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['я съел свою половину пиццы'], want=[], ask=True, want_state="()=>D.bot.pend.length===1 && D.bot.pend[0].line.ask==='pick' && D.bot.pend[0].line.q===100"),
+    dict(id='Дл-сверка-половина-котлеты', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['гречка 200 г и котлета, мне половина котлеты'], want=[('гречк', 200), ('котлет', 40)]),
+    dict(id='Дл-сверка-четверть-часа', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['съел четверть часа назад банан'], want=[('банан', 118)]),
+    dict(id='Дл-сверка-пельмени', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['жена сварила борщ, а я съел тарелку пельменей'], want=[], reply='В базе нет'),
+    dict(id='Дл-сверка-тарелка-и-хлеб', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['мама сварила борщ, я съел тарелку, и хлеб 30 г'], want=[('борщ', 300), ('хлеб', 30)]),
+    dict(id='Дл-сверка-кусок-восьмая', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['торт 1 кг, мне кусок восьмая часть'], want=[], ask=True, want_state="()=>D.bot.pend.length===1 && D.bot.pend[0].line.ask==='pick' && D.bot.pend[0].line.q===125"),
+    dict(id='Дл-сверка-пол-пиццы', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['я съел пол пиццы 800 г'], want=[], ask=True, want_state="()=>D.bot.pend.length===1 && D.bot.pend[0].line.ask==='pick' && D.bot.pend[0].line.q===400"),
+    dict(id='Дл-сверка-мужу-половину', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['мужу половину, мне половину пиццы 800 г'], want=[], ask=True, want_state="()=>D.bot.pend.length===1 && D.bot.pend[0].line.ask==='pick' && D.bot.pend[0].line.q===400"),
+    dict(id='Дл-сверка-моего-яблока', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['сын съел половину моего яблока, мне осталось остальное'], want=[('яблок', 91)]),
+    dict(id='Дл-сверка-вес-впереди', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['сварила 600 г гречки, мне 200'], want=[('гречк', 200)], want_state="()=>D.bot.pend.length===0"),
+    dict(id='Дл-сверка-сыну-остальное', clock='2026-12-13T13:20:00', eaten=True, mode='none', msgs=['сыну 40 г шоколада, остальное мне'], want=[], reply='Похоже, это готовка'),
+    dict(id='Дл-сверка-полента', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['полента 200 г'], want=[('полент', 200)]),
+    dict(id='Дл-сверка-суп-и-яблоко', clock='2026-12-13T13:20:00', eaten=True, mode='rec', msgs=['муж сварил суп, я съел тарелку и ещё яблоко'], want=[('яблок', 182)]),
+]
