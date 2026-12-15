@@ -158,8 +158,10 @@ function swMonthShift(ym,n){const d=new Date(ym+'-01T12:00:00Z');d.setUTCMonth(d
 function swCalHtml(t){
  const id=t.id,d=swDraftOf(id),today=dayNow(),w=d.dropWeekly?null:swWeekly(id),stored=swWeekly(id);
  const names=scheduleWeekdays.map(x=>x[1]);
+ // 15.12 (Астамур, вариант «Кольца»): сегодня — тонкое кольцо, дни этой тренировки — белые, другие тренировки — точка, день открытой карточки — обводка.
+ const busy=new Set(plannedOccurrences(swMonday(0),plusDays(today,400)).filter(o=>o.templateId!==id&&o.status!=='cancelled').map(o=>o.start.slice(0,10)));
  const cell=day=>{const past=day<today,on=d.days.has(day),ser=!!w&&!past&&scheduleDates(w,day,day).length>0;
-  return `<button type="button" class="sw-day${day===today?' is-today':''}${on?' is-on':''}${ser?' is-series':''}" data-sw-day="${day}" aria-pressed="${on}" ${past?'disabled':''}>${Number(day.slice(8))}</button>`;};
+  return `<button type="button" class="sw-day${day===today?' is-today':''}${on?' is-on':''}${ser?' is-series':''}${busy.has(day)?' is-busy':''}" data-sw-day="${day}" aria-pressed="${on}" ${past?'disabled':''}>${Number(day.slice(8))}</button>`;};
  let cal;
  if(swView.open){
   const ym=swView.month||today.slice(0,7),first=ym+'-01',last=plusDays(swMonthShift(ym,1)+'-01',-1);
@@ -193,8 +195,17 @@ function swCalPaint(id,toDay){
  const days=document.querySelector('.sw-cal .sw-days');if(!days)return;
  const card=toDay&&days.querySelector(`[data-day="${toDay}"]`);
  days.scrollLeft=card?Math.max(0,card.offsetLeft-days.offsetLeft):left;
+ swViewMark();
+}
+// Обводка в календаре у дня, чья карточка сейчас на виду.
+function swViewMark(){
+ const box=document.querySelector('.sw-cal'),days=box?.querySelector('.sw-days');if(!box)return;
+ let day='';if(days){const mid=days.scrollLeft+days.clientWidth/2;for(const c of days.children){const l=c.offsetLeft-days.offsetLeft;if(mid>=l&&mid<l+c.offsetWidth+8){day=c.dataset.day;break;}}}
+ box.querySelectorAll('.sw-day.is-view').forEach(b=>{if(b.dataset.swDay!==day)b.classList.remove('is-view');});
+ if(day)box.querySelectorAll(`.sw-day[data-sw-day="${day}"]`).forEach(b=>b.classList.add('is-view'));
 }
 function swCalMount(){
+ const strip=document.querySelector('.sw-cal .sw-days');if(strip&&!strip.dataset.swMounted){strip.dataset.swMounted='1';strip.addEventListener('scroll',swViewMark,{passive:true});swViewMark();}
  const weeks=document.querySelector('.sw-cal .sw-weeks');if(!weeks||weeks.dataset.swMounted)return;weeks.dataset.swMounted='1';
  weeks.scrollLeft=swView.week*weeks.clientWidth;
  weeks.addEventListener('scroll',()=>{if(!weeks.clientWidth)return;const ix=Math.round(weeks.scrollLeft/weeks.clientWidth);if(ix===swView.week)return;swView.week=ix;const label=weeks.parentElement.querySelector('[data-sw-label]');if(label)label.textContent=swMonthName(plusDays(swMonday(ix),6).slice(0,7));},{passive:true});

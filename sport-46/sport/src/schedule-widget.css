@@ -92,3 +92,7 @@
 .sw-fl .ru-date,.sw-fl input,.sw-row select,.sw-row input{max-width:100%;box-sizing:border-box}
 /* 15.12 (Астамур): в строке «Напоминание» без стрелок выбора. */
 .sw-row select{appearance:none!important;-webkit-appearance:none!important;background-image:none!important;padding-right:0!important}
+/* 15.12 (Астамур, «Кольца»): точка — в этот день есть другая тренировка; обводка — день открытой карточки. */
+.sw-day.is-busy::after{content:"";position:absolute;bottom:var(--happy-space-3);left:50%;width:var(--happy-space-4);height:var(--happy-space-4);transform:translateX(-50%);border-radius:var(--happy-radius-pill);background:currentColor}
+.sw-day.is-view{outline:var(--happy-size-select-rule) solid var(--happy-ink);outline-offset:var(--happy-space-3)}
+.sw-weeks{padding:var(--happy-space-4) 0}
