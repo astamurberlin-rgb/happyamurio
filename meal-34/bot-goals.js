@@ -38,11 +38,14 @@ var MealBotGoals=(function(){
   function today(){ return typeof todayISO==='function'?todayISO():new Date().toISOString().slice(0,10) }
   function person(){ try{ return window.HappyPerson?HappyPerson.data():null }catch(e){ return null } }
   function minorGoalText(st,calories){
-    if(calories!==undefined&&!(calories>0&&calories<=900)) return '';
     var d=person(), birthday=st&&st.v.birthday||d&&d.profile&&d.profile.birthday;
     var age=H().ageAt(birthday,today());
     var C=(window.HappyMealSpeechData||{}).health_replies;
-    return C&&(st&&st.enteredMinor||age>0&&age<18)?C.answer_minor_goal:'';
+    if(!C) return '';
+    if(age>=0&&age<18) return C.answer_minor_goal;
+    // Цл07: после отказа в расчёте поддержания можно вручную задать обычную норму без цели веса.
+    if(st&&st.manualMaintenance&&calories>=C.regular_calorie_min) return '';
+    return st&&st.enteredMinor?C.answer_minor_goal:'';
   }
   function signed(){ try{ return typeof MealData!=='undefined'&&MealData.signedIn() }catch(e){ return false } }
   function lastGoal(){ try{ return H().goalFor((typeof DB!=='undefined'&&DB.goalVersions)||[],today())||null }catch(e){ return null } }
@@ -273,7 +276,7 @@ var MealBotGoals=(function(){
       var o={kind:k}, tg=targetIn(text); if(tg&&(k==='loss'||k==='gain')) o.target=tg; return {set:o,say:'Понял, цель: '+KIND_LABEL[k].toLowerCase()+'.'};
     },
     command:function(cmd,st,S){
-      if(cmd==='manual'){ delete st.v.calories; return {set:{kind:'manual'}} }
+      if(cmd==='manual'){ st.manualMaintenance=st.enteredMinor&&st.v.kind==='maintain'; delete st.v.calories; return {set:{kind:'manual'}} }
       if(cmd==='profileonly'){
         if(guard()) return p('Чтобы сохранить, войди в аккаунт. Потом скажи это ещё раз.');
         var f=st.v._prof, patch={}; S.steps=null;
