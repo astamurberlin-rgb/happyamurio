@@ -93,6 +93,10 @@
 .sw-act-rep{background:var(--happy-day-on-bg);color:var(--happy-accent-ink)}
 .sw-act-del{background:var(--happy-danger);color:var(--happy-ink)}
 .sw-itemcard{position:relative;display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-10) var(--happy-space-16);border:var(--happy-size-select-rule) solid var(--happy-line);border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass));transform:translateX(var(--sw-swipe,0));transition:transform var(--happy-motion-swipe-back)}
+/* Карточка занятия голубая, в цвет карточек упражнений (стекло 16 % над синим фоном даёт 70,160,255), плотность 50 % —
+   выбор Астамура 15.12.2026. Значение временно здесь: при выпуске перенести токеном в shared/happy-colors.css и design-system §9. */
+.sw{--sw-session-bg:rgba(70,160,255,.5)}
+.sw-item:not(.is-locked) .sw-itemcard{background:var(--sw-session-bg)}
 .sw-item.is-swiping .sw-itemcard{transition:none}
 .sw-itemcard.is-open{padding-bottom:var(--happy-space-16)}
 .sw-itemhead{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-pill);touch-action:pan-y}
