@@ -13439,8 +13439,9 @@ function swWidget(t){
   const sub=odd?(next.status==='cancelled'?'Отменена: ':'Ближайшая: ')+ruDateText(next.start.slice(0,10))+', '+next.start.slice(11,16):when;
   return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание тренировки</b><small>${esc(sub)}</small></span>${icon('caret-right')}</button></section>`;
  }
+ // 15.12 (Астамур): в «Календаре» блок «Ближайшая · Перенести · Отменить» не нужен — есть дни, «Заменить» и «Удалить».
  const title=`<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;
- return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}</div>${form+nextBlock}</section>`;
+ return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}</div>${form+(tab==='cal'?'':nextBlock)}</section>`;
 }
 function swMount(){
  const form=document.querySelector('.sw #schedule-form');if(!form||form.dataset.swMounted)return;form.dataset.swMounted='1';
