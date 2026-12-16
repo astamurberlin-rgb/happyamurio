@@ -107,3 +107,6 @@
 .sw.is-cal{padding:0!important;background:none;border:0;box-shadow:none}
 .sw-calcard{display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-16)!important;margin:0}
 .sw-cal .sw-more{background:none!important;border:0!important;box-shadow:none!important}
+/* Переключатель «Один раз · Неделя · значок» — пилюли журнала (shared/happy-period.css), растянуты во всю ширину. */
+.sw .sw-seg{display:flex;width:100%}
+.sw .sw-seg button{flex:1 1 0}

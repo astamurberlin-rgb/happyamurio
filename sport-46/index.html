@@ -3593,6 +3593,9 @@ body.tp-stretching #dock{z-index:90}
 .sw.is-cal{padding:0!important;background:none;border:0;box-shadow:none}
 .sw-calcard{display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-16)!important;margin:0}
 .sw-cal .sw-more{background:none!important;border:0!important;box-shadow:none!important}
+/* Переключатель «Один раз · Неделя · значок» — пилюли журнала (shared/happy-period.css), растянуты во всю ширину. */
+.sw .sw-seg{display:flex;width:100%}
+.sw .sw-seg button{flex:1 1 0}
 /* Черточка листа тренировки — как у остальных листов (Астамур, 02.12.2026): прозрачная, прокрученное уходит под неё
    и видно сквозь неё, без полосы фона сверху. Ручка лежит поверх прокрутки, место под неё — отступом сверху. */
 .panel-screen:not(.exercise-panel)>.grip{position:absolute;top:0;left:0;right:0;z-index:3;background:transparent}
@@ -13450,7 +13453,11 @@ function swWidget(t){
  if(tab==='cal')return `<section class="sw is-open is-cal" data-sw-template="${esc(id)}">${swCalHtml(t)}</section>`;
  return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}</div>${form+(tab==='cal'?'':nextBlock)}</section>`;
 }
-function swTabsHtml(id,tab){return `<div class="plan-repeat sw-tabs" role="radiogroup" aria-label="Как запланировать">${[['once','Один раз'],['cal','Календарь']].map(([v,n])=>`<label><input type="radio" name="swTab" value="${v}" data-id="${esc(id)}" ${tab===v?'checked':''}><span>${n}</span></label>`).join('')}</div>`;}
+// 16.12 (Астамур, концепт 2 «как в Журнале», во всю ширину): «Один раз · Неделя · значок календаря» маленькими пилюлями из журнала (hp-seg).
+// «Неделя» — полоса недель, значок — месяц; полоска-ручка под календарём больше не нужна.
+const swCalSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>';
+function swTabsHtml(id,tab){const on=tab==='once'?'once':swView.open?'month':'week';
+ return `<div class="hp-seg sw-seg" role="group" aria-label="Как запланировать">${[['once','Один раз'],['week','Неделя'],['month',swCalSvg,'Месяц']].map(([v,n,a])=>`<button type="button" data-sw-mode="${v}" data-id="${esc(id)}" class="${on===v?'on':''}" aria-pressed="${on===v}"${a?` aria-label="${a}"`:''}>${n}</button>`).join('')}</div>`;}
 function swTitleHtml(id){return `<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;}
 function swMount(){
  const form=document.querySelector('.sw #schedule-form');if(!form||form.dataset.swMounted)return;form.dataset.swMounted='1';
@@ -13583,10 +13590,10 @@ function swCalHtml(t){
   const ym=swView.month||today.slice(0,7),first=ym+'-01',last=plusDays(swMonthShift(ym,1)+'-01',-1);
   let g=names.map((n,i)=>`<button type="button" class="sw-wd" data-sw-col="${i}" aria-label="Все дни «${n}» этого месяца">${n}</button>`).join('')+'<span></span>'.repeat((swWeekday(first)+6)%7);
   for(let day=first;day<=last;day=plusDays(day,1))g+=cell(day);
-  cal=`<div class="sw-month"><button type="button" class="icon-btn" data-sw-month="-1" aria-label="Предыдущий месяц" ${ym<=today.slice(0,7)?'disabled':''}>${icon('caret-right')}</button><b>${esc(swMonthName(ym))}</b><button type="button" class="icon-btn" data-sw-month="1" aria-label="Следующий месяц">${icon('caret-right')}</button></div><div class="sw-grid">${g}</div><button type="button" class="sw-grip" data-sw-fold aria-label="Свернуть в неделю"><i></i></button>`;
+  cal=`<div class="sw-month"><button type="button" class="icon-btn" data-sw-month="-1" aria-label="Предыдущий месяц" ${ym<=today.slice(0,7)?'disabled':''}>${icon('caret-right')}</button><b>${esc(swMonthName(ym))}</b><button type="button" class="icon-btn" data-sw-month="1" aria-label="Следующий месяц">${icon('caret-right')}</button></div><div class="sw-grid">${g}</div>`;
  }else{
   let weeks='';for(let ix=0;ix<26;ix++){const mon=swMonday(ix);let c=names.map(n=>`<span class="sw-wd">${n}</span>`).join('');for(let j=0;j<7;j++)c+=cell(plusDays(mon,j));weeks+=`<div class="sw-grid">${c}</div>`;}
-  cal=`<div class="sw-month"><b data-sw-label>${esc(swMonthName(plusDays(swMonday(swView.week),6).slice(0,7)))}</b><small>листай недели вбок</small></div><div class="sw-weeks">${weeks}</div><button type="button" class="sw-grip" data-sw-unfold aria-label="Раскрыть месяц"><i></i></button>`;
+  cal=`<div class="sw-month"><b data-sw-label>${esc(swMonthName(plusDays(swMonday(swView.week),6).slice(0,7)))}</b><small>листай недели вбок</small></div><div class="sw-weeks">${weeks}</div>`;
  }
  const seriesRow=stored?`<div class="sw-series"><span><small>${d.dropWeekly?'Повтор уберётся при сохранении':'Повтор каждую неделю'}</small><b>${esc(stored.days.slice().sort((a,b)=>(a||7)-(b||7)).map(x=>scheduleWeekdays.find(y=>y[0]===x)?.[1]).join(' · ')+', '+stored.time)}</b></span><button type="button" class="text-btn" data-sw-weekly="${d.dropWeekly?'keep':'drop'}">${d.dropWeekly?'Вернуть':'Убрать'}</button></div>`:'';
  const remind=v=>PLAN_REMIND.map(o=>`<option value="${o.v}" ${Number(v)===o.v?'selected':''}>${o.v<0?'нет':o.t}</option>`).join('');
@@ -13724,6 +13731,13 @@ document.addEventListener('click',e=>{
  document.addEventListener('pointerup',end,true);document.addEventListener('pointercancel',end,true);
 }
 // Свайп по календарю: вниз — раскрыть месяц, вверх — свернуть в неделю (как в календаре телефона).
+document.addEventListener('click',e=>{
+ const b=e.target.closest?.('[data-sw-mode]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+ const id=b.dataset.id,mode=b.dataset.swMode,was=swTabOf(id);
+ if(mode==='once'){swTab.set(id,'once');render();return;}
+ swTab.set(id,'cal');if((mode==='month')!==!!swView.open)swFold(mode==='month');
+ if(was==='cal')swCalPaint(id);else render();
+},true);
 {let y0=null,x0=0;
  document.addEventListener('touchstart',e=>{const on=e.target.closest?.('.sw-calbox');y0=on&&e.touches.length===1?e.touches[0].clientY:null;x0=on?e.touches[0].clientX:0;},{passive:true});
  document.addEventListener('touchend',e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0,dx=e.changedTouches[0].clientX-x0;y0=null;if(Math.abs(dy)<40||Math.abs(dy)<Math.abs(dx))return;const id=document.querySelector('.sw-cal')?.dataset.id;if(!id)return;if(dy>0&&!swView.open){swFold(true);swCalPaint(id);}else if(dy<0&&swView.open){swFold(false);swCalPaint(id);}},{passive:true});
