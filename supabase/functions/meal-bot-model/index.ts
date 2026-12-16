@@ -299,7 +299,7 @@ async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   });
   try {
     r = await ask(true);
-    if (r.status === 400) r = await ask(false);   // подсказку не приняли — без неё
+    if (r.status === 400) { await r.body?.cancel(); r = await ask(false); }   // подсказку не приняли — без неё
   } catch { return reply({ error: "stt_unreachable" }, 502); }
   const data = await r.json().catch(() => null);
   if (!r.ok) return reply({ error: "stt", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);
