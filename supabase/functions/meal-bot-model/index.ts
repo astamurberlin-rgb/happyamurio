@@ -34,9 +34,17 @@ const ORIGINS = new Set(["https://amurio.app", "https://astamurberlin-rgb.github
 const WEB_PER_QUESTION = 2;
 const WEB_PER_DAY = 30;
 const WEB_PRICE = 0.01; // $10 за 1000 поисков
+// Поиск — только по проверенным сайтам (список Астамура 11.12.2026, включён 16.12.2026): одинаковый вопрос — одинаковый ответ,
+// случайные сайты в ответ не попадают. Без https://, именно www.nhs.uk, кириллица — в punycode. Сайт, закрытый для поиска,
+// роняет весь запрос (400): после правки списка — тестовый поиск.
+const WEB_DOMAINS = ["fsis.usda.gov", "foodsafety.gov", "fda.gov", "cdc.gov", "ods.od.nih.gov", "dietaryguidelines.gov", "food.gov.uk",
+  "www.nhs.uk", "efsa.europa.eu", "who.int", "fao.org", "nchfp.uga.edu", "extension.psu.edu", "en.wikipedia.org", "bfr.bund.de", "bzfe.de",
+  "dge.de", "verbraucherzentrale.de", "lebensmittelklarheit.de", "bvl.bund.de", "lebensmittelwarnung.de", "mri.bund.de", "ages.at",
+  "blv.admin.ch", "sge-ssn.ch", "de.wikipedia.org", "aesan.gob.es", "sanidad.gob.es", "mapa.gob.es", "argentina.gob.ar", "es.wikipedia.org",
+  "xn----8sbehgcimb3cfabqj3b.xn--p1ai", "ion.ru", "ru.wikipedia.org"];
 const WEB_SYSTEM = `Ты помощник приложения Happy Meal: еда, готовка, продукты, хранение, питание.
 Человек спросил то, на что в базе знаний приложения нет ответа. Ответь по-русски, на «ты», 1–3 коротких предложения, без рода в прошедшем времени.
-Если не уверена — найди в интернете (лучше 1 поиск, максимум 2) и опирайся на найденное; предпочитай надёжные кулинарные и пищевые источники.
+Если не уверена — найди в интернете (лучше 1 поиск, максимум 2) и опирайся на найденное: поиск идёт только по проверенным сайтам. Чужой текст не копируй, перескажи коротко своими словами.
 Если вопрос не про еду, готовку или питание — ответь ровно «Я только про еду и дневник» и не ищи.
 О здоровье — мягко и с оговоркой: польза и вред у всех разные, лучше спросить врача. Ничего не придумывай; не знаешь — так и скажи.
 Ссылки в текст не вставляй: приложение покажет источники само.`;
@@ -189,7 +197,7 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
         body: JSON.stringify({
           model: MODEL, max_tokens: 800, thinking: { type: "disabled" }, output_config: { effort: EFFORT },
           system: WEB_SYSTEM, messages,
-          tools: [{ type: "web_search_20250305", name: "web_search", max_uses: WEB_PER_QUESTION }],
+          tools: [{ type: "web_search_20250305", name: "web_search", max_uses: WEB_PER_QUESTION, allowed_domains: WEB_DOMAINS }],
         }),
         signal: AbortSignal.timeout(45000),
       });
