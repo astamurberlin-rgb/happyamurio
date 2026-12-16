@@ -89,7 +89,8 @@ function joinText(a,b){ a=String(a||'').trim(); b=String(b||'').trim(); return !
 function listen(tail){
   if(!talk||rec) return;
   var r, got='', fin=false, ready=false, timer=null;
-  try{ r=new SR() }catch(e){ pend=''; fallback(); return }
+  var flush=function(){ if(timer){ clearTimeout(timer); timer=null } var t=tail?pend:''; pend=''; if(t){ heardText(t); return true } return false };   // распознанное в хвосте не теряем
+  try{ r=new SR() }catch(e){ if(flush()) return; fallback(); return }
   rec=r; r.lang='ru-RU'; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
   var markReady=function(){ if(ready||rec!==r) return; ready=true; if(!tail){ stage('Слушаю…'); tone() } };
   if(!tail){ stage('Секунду…'); waveOn(false) }
@@ -101,14 +102,14 @@ function listen(tail){
     for(var i=0;i<e.results.length;i++){ t+=e.results[i][0].transcript; if(e.results[i].isFinal) fin=true }
     got=t.trim(); if(got){ if(timer){ clearTimeout(timer); timer=null } liveSet(joinText(pend,got)) } };
   r.onerror=function(e){ if(rec!==r) return; var c=e&&e.error;
-    if(c==='service-not-allowed'){ rec=null; pend=''; fallback() }
-    else if(c==='not-allowed'){ rec=null; pend=''; setTalk(false,'Нет доступа к микрофону. Разреши его для этого сайта: Safari → «аА» в адресной строке → Настройки веб-сайта → Микрофон.') }
-    else if(c==='audio-capture'){ rec=null; pend=''; setTalk(false,'Микрофон занят или не найден.') } };
+    if(c==='service-not-allowed'){ rec=null; if(flush()) return; fallback() }
+    else if(c==='not-allowed'){ rec=null; if(flush()) return; setTalk(false,'Нет доступа к микрофону. Разреши его для этого сайта: Safari → «аА» в адресной строке → Настройки веб-сайта → Микрофон.') }
+    else if(c==='audio-capture'){ rec=null; if(flush()) return; setTalk(false,'Микрофон занят или не найден.') } };
   r.onend=function(){ if(rec!==r) return; rec=null; if(timer){ clearTimeout(timer); timer=null } if(!talk) return;
     if(got){ pend=joinText(pend,got); listen(true); return }          // фраза могла не кончиться — слушаем хвост
     if(pend){ var t=pend; pend=''; heardText(t); return }
     if(++quiet>=2) setTalk(false,'Разговор голосом выключен: две паузы без слов.'); else listen() };
-  try{ r.start() }catch(e){ rec=null; pend=''; fallback() }
+  try{ r.start() }catch(e){ rec=null; if(flush()) return; fallback() }
 }
 /* фраза услышана — боту как обычное сообщение; ответ вслух, потом снова слушать */
 function heardText(t){

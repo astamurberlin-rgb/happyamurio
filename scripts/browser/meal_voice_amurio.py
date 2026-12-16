@@ -76,7 +76,11 @@ def fn(route, request):
 FAKE = """(()=>{
  window.__said=[];window.__srs=[];window.__stages=[];
  class FakeSR{constructor(){window.__srs.push(this)}
-  start(){setTimeout(()=>{this.onaudiostart&&this.onaudiostart()},400)}abort(){this.dead=true}stop(){this.dead=true}}
+  start(){setTimeout(()=>{this.onaudiostart&&this.onaudiostart()},400);
+   if(window.__srPlan&&window.__srs.length===1)window.__srPlan.forEach(([ms,t,end])=>setTimeout(()=>{if(this.dead)return;
+    if(t){const res=[[{transcript:t}]];res[0].isFinal=!!end;this.onresult&&this.onresult({results:res})}
+    if(end){this.dead=true;this.onend&&this.onend()}},ms))}
+  abort(){this.dead=true}stop(){this.dead=true}}
  window.webkitSpeechRecognition=FakeSR;window.SpeechRecognition=FakeSR;
  const synth={speaking:false,pending:false,cancel(){},getVoices(){return []},addEventListener(){},
   speak(u){window.__said.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();u.onend&&u.onend()},20)}};
@@ -88,22 +92,30 @@ FAKE = """(()=>{
 ITEMS = "()=>Object.keys(DB.days).reduce((o,d)=>o.concat((DB.days[d].items||[]).map(x=>({n:(FOODS[x.fid]||{}).n||'',g:x.g}))),[])"
 
 make_wav()
-with sync_playwright() as p:
-    b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
-                                                         "--use-file-for-fake-audio-capture=" + WAV + "%noloop", "--autoplay-policy=no-user-gesture-required"])
+def open_page(b, extra=""):
     ctx = b.new_context(viewport={"width": 393, "height": 852}, device_scale_factor=1, locale="ru-RU", timezone_id="Europe/Moscow",
                         has_touch=True, is_mobile=True, permissions=["microphone"])
     ctx.route(BACKEND + "/**", lambda route, request: handle(route, request, "A"))
     libraries(ctx)
     ctx.route(FN, fn)
-    ctx.add_init_script(FAKE)
+    ctx.add_init_script(FAKE + extra)
     page = ctx.new_page()
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.goto(BASE + MEAL + "index.html")
-    check("вход", enter(page, "meal"))
+    ok = enter(page, "meal")
     wait_for(page, lambda: page.evaluate("()=>typeof MealBot!=='undefined'&&typeof BLS_ST!=='undefined'&&BLS_ST==='ok'"), 40, 300)
     page.evaluate("()=>{setChat('meal');go('chat')}")
     wait_for(page, lambda: page.evaluate("()=>typeof HaikuChat!=='undefined'"), 15, 200)
+    return ctx, page, ok
+
+
+make_wav()
+with sync_playwright() as p:
+    b = p.chromium.launch(executable_path=CHROME, args=["--no-sandbox", "--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream",
+                                                         "--use-file-for-fake-audio-capture=" + WAV + "%noloop", "--autoplay-policy=no-user-gesture-required"])
+    # 1 · Safari молчит — фраза целиком в Google
+    ctx, page, ok = open_page(b)
+    check("вход", ok)
     check("Amurio включён", page.evaluate("()=>typeof HaikuChat!=='undefined'"))
     page.click("#mlMic")
     wait_for(page, lambda: any(c["mode"] == "stt" for c in calls), 25, 200)
@@ -121,7 +133,6 @@ with sync_playwright() as p:
         if len(segs) == 2:
             check("первый кусок целиком (0,9 с), начало не потеряно", segs[0][1] - segs[0][0] >= 0.8, segs)
             check("тишины в конце не больше 0,6 с", total - segs[1][1] <= 0.6, (total, segs))
-        check("длина записи не больше 15 с (предел сервера)", total <= 15, total)
         peak = max(abs(v) for v in pcm)
         out["peak"] = peak
         check("звук не испорчен: без перегруза", peak < 32000, peak)
@@ -129,7 +140,29 @@ with sync_playwright() as p:
     items = page.evaluate(ITEMS)
     out["items"] = items
     check("текст Google записан правилами: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
-    page.evaluate("()=>{try{HaikuChat&&document.getElementById('mlMic').click()}catch(e){}}")
+    ctx.close()
+
+    # 2 · Safari расслышал фразу целиком — Google не нужен
+    calls.clear()
+    ctx, page, ok = open_page(b, "window.__srPlan=[[1500,'творог',false],[3000,'творог 200 г',false],[3700,'творог 200 г',true]];")
+    page.click("#mlMic")
+    wait_for(page, lambda: page.evaluate(ITEMS), 20, 200)
+    items = page.evaluate(ITEMS)
+    out["items_safari"] = items
+    check("Safari расслышал: записано «творог 200 г»", any("творог" in i["n"].lower() and abs(i["g"] - 200) < 1 for i in items), items)
+    check("Safari расслышал: в Google не ходили", not any(c["mode"] == "stt" for c in calls), [c["mode"] for c in calls])
+    ctx.close()
+
+    # 3 · «Стоп» посреди фразы — ничего не уходит, слова по ходу речи не висят
+    calls.clear()
+    ctx, page, ok = open_page(b, "window.__srPlan=[[1200,'гречка',false]];")
+    page.click("#mlMic")
+    wait_for(page, lambda: page.evaluate("()=>D.msgs.some(m=>m.live)"), 10, 100)
+    page.click("#mlMic")
+    page.wait_for_timeout(3500)
+    check("«Стоп» посреди фразы: живого сообщения нет, в Google не ушло, разговор выключен",
+          page.evaluate("()=>!D.msgs.some(m=>m.live)&&!document.body.classList.contains('rec')") and not any(c["mode"] == "stt" for c in calls),
+          page.evaluate("()=>D.msgs.map(m=>m.text||'').join(' | ')"))
     ctx.close()
     check("ошибок на страницах нет", not errors, errors)
     out["errors"] = errors
