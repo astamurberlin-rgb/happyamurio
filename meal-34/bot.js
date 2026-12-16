@@ -883,14 +883,16 @@ var MealBot=(function(){
         var wm=/(^|[^а-я])(копч[её]н|вялен)/.exec(norm(c.text)), fM=FOODS[l.fid||(l.st==='pick'&&l.alts||[])[0]];
         /* голова по корню без общих слов: «Дичь, кабан, дикая», «Кабанина» и сказанное «кабан» — «кабан»; «лось» = «лосятина»; «Мясо дикой утки» и «Утка» — «утк» */
         var mHead=function(n){ var w=norm(n).split(/[^a-zа-я]+/).filter(function(x){ return x&&!/^(мясо|филе|фарш|дичь|дик[а-я]*|сыро|горяч[а-я]*|холодн[а-я]*|копч[а-я]*|сырокопч[а-я]*|вялен[а-я]*|г|гр|грамм[а-я]*|кг|съел[а-я]*|ел[а-я]*)$/.test(x) })[0]||''; return w.replace(/(ятина|атина|ина|ья|ь|я|а|ы|и)$/,'') };
-        if(wm&&!l.methodOnly&&(l.st==='ok'||l.st==='pick'||l.st==='none')&&!(fM&&/копч|вялен/.test(norm(fM.n)))){ var mSt=wm[2].slice(0,4), mHd=mHead(c.text);
+        var mSelf=!!(fM&&/копч|вялен/.test(norm(fM.n)));   // найденное уже копчёное: в вариантах — другие копчёные того же, а не консоме и галантин
+        if(wm&&!l.methodOnly&&(l.st==='ok'||l.st==='pick'||l.st==='none')&&!(mSelf&&!(l.st==='pick'&&l.noAuto))){ var mSt=wm[2].slice(0,4), mHd=mHead(c.text);
           var mAll=Object.keys(FOODS).map(function(k){ return {id:k,n:FOODS[k]&&FOODS[k].n} }).filter(function(x){ return x.n&&!/^bls:/.test(x.id)&&MealSources.available(DB,FOODS[x.id]) });
           if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ mAll.push({code:r[0],n:r[1]}) });
           mAll=mHd.length>2?mAll.filter(function(x){ return mHead(x.n)===mHd }):[];
           var mHas=mAll.filter(function(x){ return x.id&&norm(x.n).indexOf(mSt)>=0 }).sort(function(a,b){ return a.n.length-b.n.length }).map(function(x){ return x.id }).slice(0,3);
           /* заголовок строки — название продукта из базы и способ в нужном роде: «Кабанина, копчёная», а не «Кабанина копченый» */
-          var mName=function(){ var mNm=mAll.map(function(x){ return x.n }).filter(function(n){ return !/^(мясо|филе|фарш|дичь|дик)/.test(norm(n)) }).sort(function(a,b){ return a.length-b.length })[0]||(fM&&fM.n)||l.name, mH0=String(mNm).split(/[,(]/)[0].replace(/\s+(с|горяч|холодн|сыр)[а-я]*(\s.*)?$/,'').trim(), mW0=mH0.split(' ')[0], mE=/[ая]$/.test(mW0)?'ая':/[оеё]$/.test(mW0)?'ое':'ый'; return mH0+', '+(mSt==='копч'?'копчён':'вялен')+mE };
+          var mName=function(){ var mNm=mAll.map(function(x){ return x.n }).filter(function(n){ return !/^(мясо|филе|фарш|дичь|дик)/.test(norm(n)) }).sort(function(a,b){ return a.length-b.length })[0]||(fM&&fM.n)||l.name, mH0=String(mNm).split(/[,(]/)[0].replace(/\s+(с|горяч|холодн|сыр)[а-яё]*(\s.*)?$/,'').trim(), mW0=mH0.split(' ')[0], mE=/[ая]$/.test(mW0)?'ая':/[оеё]$/.test(mW0)?'ое':'ый'; return mH0+', '+(mSt==='копч'?'копчён':'вялен')+mE };
           /* «утка копчёная», «лось копчёный»: копчёное в базе есть, а поиск ушёл в другое — предложить его первым */
+          if(mSelf&&fM){ var mFid=l.fid||l.alts[0]; mHas=[mFid].concat(mHas.filter(function(x){ return x!==mFid })).slice(0,3) }
           if(mHas.length){ l.alts=mHas; l.fid=null; l.st='pick'; l.ask=null; l.noAuto=mHas.length>1; l.name=mName(); l.methodName=true; if(mHas.length===1){ l.fid=mHas[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u) } }
           /* продукт бывает сырым и приготовленным (мясо, дичь), а способа нет: «Копчёного варианта в базе нет. Предлагаю:» */
           else if(mAll.some(function(x){ return /сыр(ое|ая|ой|ые)(\s|,|$)/.test(norm(x.n)) })){
