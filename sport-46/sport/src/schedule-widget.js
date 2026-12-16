@@ -224,6 +224,15 @@ function swFold(open){swView.open=open;if(open)swView.month=plusDays(swMonday(sw
 function swFind(d,k){for(const [day,list] of d.days){const j=list.findIndex(x=>x.k===Number(k));if(j>=0)return {day,list,j,x:list[j]};}return null;}
 function swDrop(d,hit){hit.list.splice(hit.j,1);if(!hit.list.length)d.days.delete(hit.day);}
 // После «Сохранить» календарь остаётся раскрытым: человек добавляет занятия дальше (Астамур 15.12.2026).
+// 16.12 (Астамур): карточка занятия раскрывается и сворачивается плавно — и по нажатию, и после «Сохранить».
+// Высоту карточек до перерисовки запоминаем по порядку в списке дня и ведём к новой.
+function swSmooth(run){
+ const list=()=>[...document.querySelectorAll('.sw-list>.sw-item')],before=list().map(e=>e.getBoundingClientRect().height);run();
+ list().forEach((e,i)=>{const from=before[i],to=e.getBoundingClientRect().height;if(from==null||Math.abs(from-to)<2)return;
+  e.style.height=from+'px';e.classList.add('is-folding');e.getBoundingClientRect();e.style.height=to+'px';
+  let end=false;const done=()=>{if(end)return;end=true;e.classList.remove('is-folding');e.style.removeProperty('height');};
+  e.addEventListener('transitionend',ev=>{if(ev.target===e)done();});setTimeout(done,900);});
+}
 function swCalSave(id,exportIt){
  const d=swDraftOf(id),zone=scheduleZone(),writes=[],keep=new Set();
  for(const [day,list] of d.days)for(const x of list){
@@ -282,12 +291,12 @@ document.addEventListener('click',e=>{
  else if(v.swMonth){swView.month=swMonthShift(swView.month,Number(v.swMonth));swCalPaint(id);}
  else if(v.swUnfold!==undefined){swFold(true);swCalPaint(id);}
  else if(v.swFold!==undefined){swFold(false);swCalPaint(id);}
- else if(v.swOpen){const hit=swFind(d,v.swOpen);if(hit){const sw=b.closest('.sw-item');if(sw?.dataset.swipe){sw.dataset.swipe='';sw.classList.remove('is-swiped');sw.style.removeProperty('--sw-swipe');return;}hit.x.open=!hit.x.open;swCalPaint(id);}}
+ else if(v.swOpen){const hit=swFind(d,v.swOpen);if(hit){const sw=b.closest('.sw-item');if(sw?.dataset.swipe){sw.dataset.swipe='';sw.classList.remove('is-swiped');sw.style.removeProperty('--sw-swipe');return;}hit.x.open=!hit.x.open;swSmooth(()=>swCalPaint(id));}}
  else if(v.swKill){const hit=swFind(d,v.swKill);if(hit){swDrop(d,hit);swCalPaint(id);}}
  else if(v.swRep){swPick={id,k:v.swRep};const hit=swFind(d,v.swRep);openSheet('Заменить тренировку',`<div class="section-list">${templates().filter(t=>!t.recommended&&t.id!==hit?.x.t).map(t=>`<button class="card section-row" data-sw-pick="${esc(t.id)}"><span class="symbol">${icon(workoutIconName(t))}</span><span><b>${esc(t.title)}</b></span></button>`).join('')}</div>`);}
  else if(v.swAdd){add(v.swAdd);swCalPaint(id);}
  else if(v.swWeekly){d.dropWeekly=v.swWeekly==='drop';swCalPaint(id);}
- else if(v.swSave){try{swCalSave(id,v.swSave==='calendar');}catch(err){const target=document.querySelector('.sw-cal .form-error');if(target){target.textContent=err.message;target.scrollIntoView?.({block:'center',behavior:'smooth'});}}}
+ else if(v.swSave){try{swSmooth(()=>swCalSave(id,v.swSave==='calendar'));}catch(err){const target=document.querySelector('.sw-cal .form-error');if(target){target.textContent=err.message;target.scrollIntoView?.({block:'center',behavior:'smooth'});}}}
 });
 // Свайп карточки занятия влево: 1-я ступень — «Заменить», 2-я — «Удалить». Значок справа — перетаскивание:
 // занятия меняются местами, время остаётся за местом в списке.
@@ -310,7 +319,7 @@ document.addEventListener('click',e=>{
  },{capture:true,passive:false});
  const end=()=>{
   const h=g;g=null;if(!h)return;
-  if(h.kind==='handle'){const box=h.item.closest('.sw-cal'),id=box?.dataset.id,d=id&&swDraft.get(id),hit=d&&swFind(d,h.item.dataset.k);if(!hit)return;if(h.item.classList.contains('is-swiped')){h.item.dataset.swipe='';h.item.classList.remove('is-swiped');h.item.style.removeProperty('--sw-swipe');return;}hit.x.open=!hit.x.open;swCalPaint(id);return;}
+  if(h.kind==='handle'){const box=h.item.closest('.sw-cal'),id=box?.dataset.id,d=id&&swDraft.get(id),hit=d&&swFind(d,h.item.dataset.k);if(!hit)return;if(h.item.classList.contains('is-swiped')){h.item.dataset.swipe='';h.item.classList.remove('is-swiped');h.item.style.removeProperty('--sw-swipe');return;}hit.x.open=!hit.x.open;swSmooth(()=>swCalPaint(id));return;}
   if(h.kind==='drag'){
    h.item.classList.remove('is-dragging');h.item.style.transform='';
    const box=h.item.closest('.sw-cal'),id=box?.dataset.id,d=id&&swDraft.get(id);if(!d||Math.abs(h.dy)<12)return;

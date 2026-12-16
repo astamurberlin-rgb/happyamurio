@@ -113,3 +113,6 @@
 /* 16.12 (Астамур): стрелка раскрытого «Расписания» у правого края, на том же месте, что в свёрнутом виде. */
 .sw-head>.sw-fold{flex:1;width:100%}
 .sw-fold .icon:last-child{margin-left:auto}
+/* Плавное раскрытие и сворачивание карточки занятия (swSmooth), скорость как у листа. */
+.sw-item.is-folding{overflow:hidden;transition:height var(--happy-motion-sheet) var(--happy-ease-sheet)}
+@media (prefers-reduced-motion:reduce){.sw-item.is-folding{transition:none}}
