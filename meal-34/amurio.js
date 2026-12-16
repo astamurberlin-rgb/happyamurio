@@ -508,6 +508,15 @@ async function turn(chat,text,ctx,m){
   var bh='';try{bh=ctx.respond(m)||''}catch(e){bh=''}
   var bt=plain(bh);
   if(bh&&!NOANS.test(bt)){lastQA={ms:nowMs,text:text,answer:bt.slice(0,600)};show(chat,slot,bh+meta(j),ctx);return}
+  /* правила не поняли фразу целиком — Haiku пересказал вопрос просто (plain_question): ответ берём из наших карточек и данных,
+     модель его не пишет; случай уходит в журнал разговоров, чтобы частое перенести в правила (Астамур 15–16.12.2026) */
+  var pq=String(res.plain_question||'').trim();
+  if(pq&&pq.toLowerCase()!==String(text).trim().toLowerCase()){
+   var ph='';try{ph=ctx.respond(Object.assign({},m,{text:pq}))||''}catch(e){ph=''}
+   var pt=plain(ph);
+   if(ph&&!NOANS.test(pt)){NOTE.push('Пересказ: '+pq);lastQA={ms:nowMs,text:text,answer:pt.slice(0,600)};show(chat,slot,ph+meta(j),ctx);return}
+   text=pq;   // поиск — по простому вопросу: он короче и точнее
+  }
   if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
   show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
  }
