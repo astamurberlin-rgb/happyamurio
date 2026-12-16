@@ -1236,6 +1236,8 @@
         choose({date, section:parsed.section, ...(extra || {})}, copy(parsed.intents),done);
       } else if (!scalesOnly && !selected && ownNames(original)) {
         // Своё название в другой форме, по части или с одной неверной буквой — фраза разобрана заново.
+      } else if (linksNone(original)) {
+        // Явный вопрос о «Связях» про то, чего у человека нет: бот сказал это прямо и дал его шкалы или отметки.
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
@@ -2091,7 +2093,81 @@
     bubble(T.notDoneSay.replace('%s', name));
     return true;
   }
-  /* Функции Day вне бота (Астамур, 08.12.2026): цели, «Связи», кольцо, время раздела, внешний вид — честный ответ и кнопка. */
+  /* Вопросы о «Связях» (Астамур, 15.12.2026). Бот только узнаёт вопрос (links.js); ответ собирает общий слой
+     links-answers.js — тот же, что рисует экран «Связи», поэтому экран и бот говорят одно и то же. Вопрос ничего не записывает.
+     linksCtx — о чём шёл разговор: по нему отвечают уточнения («почему», «а за месяц»). Фраза не о «Связях» его сбрасывает. */
+  let linksCtx = null, linksNow = null;
+  function linksSay(q) {
+    const r = linksNow && linksNow.answers.answer(q, linksCtx);
+    if (!r) return false;
+    linksCtx = r.ctx;
+    // Кнопки ответа — продолжение разговора; «Открыть «Связи»» остаётся под ответом и открывает экран на том же месте.
+    const options = r.buttons.filter(b => !b.q.open).map(b => ({name:b.name, run:() => { linksSay(b.q); }}));
+    // Метка для ответа словами: «про энергию» — кнопка «Энергия» (submit). Вариантов бывает больше, чем кнопок:
+    // остальные (more) на экране не показаны, но назвать их словами можно.
+    options.links = true;
+    options.more = (r.more || []).map(b => ({name:b.name, run:() => { linksSay(b.q); }}));
+    // Ответ кончается предложением: на «да» бот нажимает его кнопку (submit). Обычно она одна («Могу показать…»); после отказа
+    // в оценке и совете это «Скачать данные» (yes:'export'): слова о выгрузке стоят в ответе последними.
+    options.offer = !!r.offer;
+    options.yes = !r.offer ? null : r.yes === 'export' ? linksExport : options.length === 1 ? options[0].run : null;
+    // Под ответом есть кнопка выгрузки: на «выгрузи», «скачай» бот открывает то же окно (submit).
+    options.exportRun = r.buttons.some(b => b.q.open === 'export') ? linksExport : null;
+    // Ответ кончается вопросом человеку («О какой шкале рассказать?»): на «нет», «не надо» бот отвечает «Хорошо.» (submit).
+    options.asks = !!r.asks;
+    const box = options.length || options.offer ? ask(r.lines.join('\n'), options) : bubble(r.lines.join('\n'));
+    // Кнопки-переходы стоят под ответом после кнопок разговора: «Открыть «Связи»» и «Скачать данные».
+    for (const b of r.buttons.filter(x => x.q.open))
+      button(box, b.name, b.q.open === 'export' ? () => { linksExport(); } : () => { if (typeof openLinks === 'function') openLinks(b.q); else if (typeof go === 'function') go('links'); });
+    return true;
+  }
+  /* «Скачать данные» под отказом в оценке и совете (Астамур, 16.12.2026): бот предлагает выгрузить записи, чтобы показать их
+     специалисту. Кнопка, «да» после такого предложения и слова «выгрузи», «скачай» открывают окно выгрузки из профиля:
+     таблица за всё время, что включить, человек выбирает сам. Бот ничего не выгружает и не записывает. */
+  function linksExport() {
+    const T = DayScaleWords.links;
+    if (typeof dayExportAll !== 'function') { bubble(T.exportWhere); return; }
+    dayExportAll();
+    bubble(T.exportSay);
+  }
+  function linksAsk(answer) {
+    if (typeof dayLinks !== 'function' || typeof DayLinksSpeech === 'undefined') return false;
+    // Слои собираются из нынешних записей на каждую фразу о «Связях»; кнопки под ответом отвечают по ним же.
+    let fresh = null;
+    const layer = () => fresh || (fresh = dayLinks());
+    // «Почему нет сил»: шкалу, названную словами её отметок, узнаёт тот же разбор, что записывает («нет сил» — «Энергия»).
+    const stated = text => {
+      const got = DaySpeech.parse(text, [], {k:'', t:'', scales:DB.metrics.map(m => m.k)}, DB.metrics, DayScaleWords).intents || [];
+      const keys = new Set(got.flatMap(i => (i.options || []).map(o => o.metric.k)));
+      return got.length === 1 && keys.size === 1 ? [...keys][0] : null;
+    };
+    const q = DayLinksSpeech.read(answer, {words:DayScaleWords, ctx:linksCtx, today:todayISO(), sections:DB.sections,
+      scales:() => layer().data.metrics, marks:() => layer().data.marks(), stated});
+    if (!q) { linksCtx = null; return false; }
+    // Сначала беда: человеку плохо — «Связи» не разбираем, отвечают правила помощи.
+    if (DayScaleWords.distress.test(answer)) { linksCtx = null; bubble(DayScaleWords.help + ' Твои слова пока в чате.'); return true; }
+    if (DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) { linksCtx = null; askUnwell(answer); return true; }
+    linksNow = layer();
+    if (linksSay(q)) return true;
+    linksCtx = null;
+    return false;
+  }
+  /* Явный вопрос о «Связях» про то, чего у человека нет («как погода влияет на давление», «как часто у меня давление»).
+     Зовут там, где остальные правила своего ответа не нашли: вместо «Записать это в дневник?» бот говорит прямо,
+     что такого нет, и даёт шкалы или отметки человека. Беду и «мне плохо» решают правила помощи, не «Связи». */
+  function linksNone(answer) {
+    if (typeof dayLinks !== 'function' || typeof DayLinksSpeech === 'undefined') return false;
+    if (DayScaleWords.distress.test(answer) || DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) return false;
+    let fresh = null;
+    const layer = () => fresh || (fresh = dayLinks());
+    const q = DayLinksSpeech.none(answer, {words:DayScaleWords, today:todayISO(), sections:DB.sections,
+      scales:() => layer().data.metrics, marks:() => layer().data.marks()});
+    if (!q) return false;
+    linksNow = layer();
+    return linksSay(q);
+  }
+
+  /* Функции Day вне бота (Астамур, 08.12.2026): цели, кольцо, время раздела, внешний вид — честный ответ и кнопка. */
   function appInfo(answer) {
     const W = DayScaleWords.appInfo;
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
@@ -2100,20 +2176,7 @@
     if (tag) return newScale('отметь ' + tag[1]);
     const rule = W.rules.find(r => r.re.test(spoken));
     if (!rule) return false;
-    let text = W.say[rule.kind];
-    if (rule.kind === 'links' && typeof window.DayLinkFindings === 'function') {
-      // Названа шкала («что влияет на энергию») — только её связи.
-      const metric = DB.metrics.find(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])].some(n => DaySpeech.has(spoken, DaySpeech.clean(n))));
-      let rows = [];
-      try { rows = window.DayLinkFindings(metric?.k) || []; } catch (e) { rows = []; }
-      const S = W.say, low = t => t[0].toLocaleLowerCase('ru') + t.slice(1), 
-        // Общий вопрос — по одной, самой сильной, связи на отметку: иначе одна отметка займёт весь ответ.
-        shown = (metric ? rows : rows.filter((r, i) => rows.findIndex(x => x.name === r.name) === i)).slice(0, 4), rest = rows.length - shown.length;
-      text = !rows.length ? (metric ? S.linksNoneFor.replace('%s', metric.t) : S.linksNone)
-        : [S.linksLead, ...shown.map(r => S.linksLine.replace('%s', r.name).replace('%s', low(r.metric)).replace('%s', low(r.text)).replace('%s', r.meta)),
-          ...(rest > 0 ? [S.linksMore.replace('%s', rest + ' ' + ruPlural(rest, ['связь', 'связи', 'связей']))] : []), S.linksNote].join('\n');
-    }
-    const box = bubble(text);
+    const box = bubble(W.say[rule.kind]);
     const [label, screen] = W.open[rule.kind];
     button(box, label, () => { if (typeof go === 'function') go(screen); });
     return true;
@@ -2303,6 +2366,7 @@
 
     function periodOf(text) {
       let x;
+      if ((x = has(text, P.thisMonth))) return {from:today.slice(0, 8) + '01', to:today, kind:'month', said:x, name:'этот месяц'};
       if ((x = has(text, P.month))) return {from:shift(today, -29), to:today, kind:'month', said:x, name:'месяц'};
       if ((x = has(text, P.sevenDays))) return {from:shift(today, -6), to:today, kind:'week', said:x, name:'последние 7 дней'};
       if ((x = has(text, P.lastWeek))) { const m = shift(monday(today), -7); return {from:m, to:shift(m, 6), kind:'week', said:x, name:'прошлая неделя'}; }
@@ -3345,7 +3409,33 @@
       const hit = prior.filter(o => DaySpeech.clean(o.name) === DaySpeech.clean(answer));
       if (hit.length === 1) { try { hit[0].run(); } catch (e) { bubble(e.message); } return; }
     }
+    // Вопрос бота о «Связях» с кнопками-названиями («О какой шкале рассказать?»): ответ «про энергию» — кнопка «Энергия».
+    if (!chosen && Array.isArray(prior) && prior.links && typeof DayLinksSpeech !== 'undefined') {
+      // «Выгрузи», «скачай записи» под ответом с кнопкой «Скачать данные» — эта кнопка.
+      if (prior.exportRun && DayScaleWords.links.exportAsk.test(DaySpeech.clean(answer))) { try { prior.exportRun(); } catch (e) { bubble(e.message); } return; }
+      // «Да», «покажи» в ответ на предложение бота («Могу показать…») — его единственная кнопка. После слов о выгрузке «да» — «Скачать данные».
+      if (prior.offer && prior.yes && (prior.yes === linksExport ? DayScaleWords.links.exportYes : DayScaleWords.links.yes).includes(DaySpeech.clean(answer))) {
+        try { prior.yes(); } catch (e) { bubble(e.message); } return; }
+      // «Нет» на предложение: бот ничего не показывает. Разговор остаётся о прежнем, если он был (отказ после ответа о паре или шкале).
+      if (prior.offer && DayScaleWords.links.no.includes(DaySpeech.clean(answer))) { bubble(DayScaleWords.links.noSay); return; }
+      // «Покажи» под отказом с выгрузкой — не «да» на выгрузку, а кнопка разговора: одна («Показать дни») — нажимаем её,
+      // несколько — спрашиваем какую; кнопок разговора нет — остаётся выгрузка.
+      if (prior.yes === linksExport && DayScaleWords.links.show.includes(DaySpeech.clean(answer))) {
+        if (!prior.length) { try { prior.yes(); } catch (e) { bubble(e.message); } return; }
+        if (prior.length === 1) { try { prior[0].run(); } catch (e) { bubble(e.message); } return; }
+        const options = prior.slice(0, 4); options.links = true; options.more = []; ask(DayScaleWords.links.pickMany, options); return;
+      }
+      // «Нет», «не надо», «никакой» в ответ на вопрос бота («О какой шкале рассказать?»): отметку в этих словах не ищем. Разговор остаётся о прежнем.
+      if (prior.asks && [...DayScaleWords.links.no, ...DayScaleWords.links.none].includes(DaySpeech.clean(answer))) { bubble(DayScaleWords.links.noSay); return; }
+      const all = [...prior, ...(prior.more || [])], fit = DayLinksSpeech.pick(answer, all.map(o => o.name), DayScaleWords).map(i => all[i]);
+      if (fit.length === 1) { try { fit[0].run(); } catch (e) { bubble(e.message); } return; }
+      // Подошло несколько («завтрак» при четырёх завтраках): тот же вопрос, только с подходящими вариантами.
+      if (fit.length > 1) { const options = fit.slice(0, 4); options.links = true; options.more = fit.slice(4); ask(DayScaleWords.links.pickMany, options); return; }
+    }
     if (!chosen) {
+      // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
+      if (prior?.textReply || prior?.reply) linksCtx = null;
+      else { try { if (linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
@@ -3517,16 +3607,16 @@
     ]);
   }
   function reset(){
-    lastCounter=null;lastMark=null;lastSaved=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
+    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
   }
   clear.onclick=()=>{
-    const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession;
+    const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession,previousLinks=[linksCtx,linksNow];
     if(savingQuantity)return;
     reset();greet();
     const clearedAt=turn;
     toast('Переписка очищена',()=>{
       if(turn!==clearedAt)return;
-      turn=previousTurn;pending=question;lastCounter=previousCounter;lastSaved=previousSaved;chatSession=previousSession;thread.replaceChildren(...messages);
+      turn=previousTurn;pending=question;lastCounter=previousCounter;lastSaved=previousSaved;chatSession=previousSession;[linksCtx,linksNow]=previousLinks;thread.replaceChildren(...messages);
       clear.hidden=false;thread.scrollTop=thread.scrollHeight;
     });
   };
