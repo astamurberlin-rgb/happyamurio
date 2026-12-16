@@ -3596,6 +3596,9 @@ body.tp-stretching #dock{z-index:90}
 /* Переключатель «Один раз · Неделя · значок» — пилюли журнала (shared/happy-period.css), растянуты во всю ширину. */
 .sw .sw-seg{display:flex;width:100%}
 .sw .sw-seg button{flex:1 1 0}
+/* 16.12 (Астамур): стрелка раскрытого «Расписания» у правого края, на том же месте, что в свёрнутом виде. */
+.sw-head>.sw-fold{flex:1;width:100%}
+.sw-fold .icon:last-child{margin-left:auto}
 /* Черточка листа тренировки — как у остальных листов (Астамур, 02.12.2026): прозрачная, прокрученное уходит под неё
    и видно сквозь неё, без полосы фона сверху. Ручка лежит поверх прокрутки, место под неё — отступом сверху. */
 .panel-screen:not(.exercise-panel)>.grip{position:absolute;top:0;left:0;right:0;z-index:3;background:transparent}
