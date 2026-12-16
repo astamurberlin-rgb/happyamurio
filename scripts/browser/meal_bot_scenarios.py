@@ -5779,6 +5779,16 @@ S += [
     dict(id="Д153-13", clock=D, mode="rec", msgs=["пакет кефира 900 г"], want=[("кефир", 900)]),
     dict(id="Д153-14", clock=D, mode="rec", msgs=["ем рыбу 200 г", "треска"], want=[("треска", 200)]),
     dict(id="Д153-15", clock=D, mode="rec", msgs=["ем гречку 150 г"], want=[("гречка", 150)]),
+    # диктовка 16.12.2026 в копии Amurio: «кабанчик копчёный» — копчёного в базе нет, честно сказать и предложить приготовленное
+    dict(id="Кб-01", clock=D, mode="rec", msgs=["кабанчик 50 г"], want=[("кабанина, сырая", 50)]),
+    dict(id="Кб-02", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["кабанчик копчёный 50 г"], reply="Копчёного варианта в базе нет. Предлагаю:", exclude_reply="Кабанина, сырая"),
+    dict(id="Кб-03", clock=D, mode="rec", msgs=["кабанчик копчёный 50 г", "Кабанина, на гриле"], want=[("кабанина, на гриле", 50)]),
+    dict(id="Кб-04", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["оленина копчёная 50 г"], reply="Копчёного варианта в базе нет"),
+    dict(id="Кб-05", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["утка копчёная 100 г"], reply="копчён", exclude_reply="индейки"),
+    dict(id="Кб-06", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["копчёный"], reply="Что копчёное? Назови продукт."),
+    dict(id="Кб-07", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["копчёный", "кабанчик"], reply="Копчёного варианта в базе нет"),
+    dict(id="Кб-08", clock=D, mode="rec", msgs=["лосось копчёный 100 г"], want=[("лосось копчёный", 100)]),
+    dict(id="Кб-09", clock=D, mode="rec", msgs=["кабанчик запечённый 50 г"], want=[("кабанина, жаренная в духовке", 50)]),
 ]
 
 # --- Codex, З30: навигация и настройки ---
