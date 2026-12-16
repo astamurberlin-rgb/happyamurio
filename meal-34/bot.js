@@ -876,6 +876,25 @@ var MealBot=(function(){
             var close=near.filter(function(k){ return Math.abs(pcs(FOODS[k].n)[0]-want)<=0.1 });
             if(close.length){ l.fid=close[0]; l.alts=[close[0]]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u) }
             else if(near.length){ l.alts=near; l.fid=null; l.st='pick'; l.noAuto=true; if(!close.length) l.pctMiss=fmt(want) } } }
+        /* «кабан копчёный»: способ назван, а такого варианта продукта в базе нет — не подсовывать сырое молча, а сказать и предложить приготовленные (диктовка 16.12.2026, Астамур) */
+        /* одно слово «копчёный» без продукта — не угорь молча, а «Что копчёное?» (диктовка 16.12.2026, Астамур) */
+        var wOnly=/^\s*((копч[её]н|вялен)[а-я]*)\s*$/.exec(norm(String(c.text||'').replace(/\d+([,.]\d+)?|(^|\s)(г|гр|грамм[а-я]*|кг|мл|шт|штук[а-я]*)(?=\s|$)/g,' ')));
+        if(wOnly){ l.fid=null; l.alts=[]; l.st='none'; l.methodOnly=/^копч/.test(wOnly[2])?'копчёное':'вяленое'; l.methodWord=wOnly[1] }
+        var wm=/(^|[^а-я])(копч[её]н|вялен)/.exec(norm(c.text)), fM=FOODS[l.fid||(l.st==='pick'&&l.alts||[])[0]];
+        if(wm&&!l.methodOnly&&(l.st==='ok'||l.st==='pick')&&fM){ var mSt=wm[2].slice(0,4), mWd=norm(fM.n).split(/[^a-zа-я]+/).filter(Boolean), mN=/^(мясо|филе|фарш)$/.test(mWd[0])?2:1, mHd=mWd.slice(0,mN).join(' '), mHead=function(n){ return norm(n).split(/[^a-zа-я]+/).filter(Boolean).slice(0,mN).join(' ') };   // «мясо дикой утки» — голова «мясо дикой», а не любое «мясо»
+          var mAll=Object.keys(FOODS).map(function(k){ return {id:k,n:FOODS[k]&&FOODS[k].n} }).filter(function(x){ return x.n&&!/^bls:/.test(x.id)&&MealSources.available(DB,FOODS[x.id]) });
+          if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ mAll.push({code:r[0],n:r[1]}) });
+          mAll=mAll.filter(function(x){ return mHead(x.n)===mHd });
+          var mHas=mAll.filter(function(x){ return x.id&&norm(x.n).indexOf(mSt)>=0 }).sort(function(a,b){ return a.n.length-b.n.length }).map(function(x){ return x.id }).slice(0,3);
+          /* «утка копчёная»: копчёная утка в базе есть, а поиск ушёл в «мясо утки» — предложить её первой */
+          if(mHd&&!/копч|вялен/.test(norm(fM.n))&&mHas.length){ l.alts=mHas; l.fid=null; l.st='pick'; l.noAuto=mHas.length>1; if(mHas.length===1){ l.fid=mHas[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u) } }
+          /* продукт бывает сырым и приготовленным (мясо, дичь), а способа нет: «Копчёного варианта в базе нет. Предлагаю:» */
+          else if(mHd&&!/копч|вялен/.test(norm(fM.n))&&!mAll.some(function(x){ return norm(x.n).indexOf(mSt)>=0 })&&mAll.some(function(x){ return /сыр(ое|ая|ой|ые)(\s|,|$)/.test(norm(x.n)) })){
+            var mOrd=[/запеч|в духовке/,/(^|[^а-я])гриле?/,/(^|[^а-я])туш[её]н/,/(^|[^а-я])(обжар|жарен)/,/(^|[^а-я])вар[её]н/];
+            var mRk=function(n){ n=norm(n); if(/сыр(ое|ая|ой|ые)|заморож/.test(n)) return 99; for(var i=0;i<mOrd.length;i++) if(mOrd[i].test(n)) return i; return 99 };
+            var mSeen={}, mNear=mAll.filter(function(x){ return mRk(x.n)<99 }).sort(function(a,b){ return mRk(a.n)-mRk(b.n)||a.n.length-b.n.length }).filter(function(x){ var r=mRk(x.n); if(mSeen[r]) return false; mSeen[r]=1; return true })
+              .map(function(x){ return x.id||(typeof bindTmp==='function'?bindTmp(x.code):null) }).filter(function(id){ return id&&FOODS[id]&&MealSources.available(DB,FOODS[id]) }).slice(0,3);
+            if(mNear.length){ l.alts=mNear; l.fid=null; l.st='pick'; l.noAuto=true; l.methodMiss=mSt==='копч'?'Копчёного':'Вяленого'; var mH0=String(fM.n).split(/[,(]/)[0].replace(/\s+с\s.*$/,'').trim(), mW0=mH0.split(' ')[0], mE=/[ая]$/.test(mW0)?'ая':/[оеё]$/.test(mW0)?'ое':'ый'; l.name=mH0+', '+(mSt==='копч'?'копчён':'вялен')+mE } } }
         if(c.unsure&&r.lines.length===1){ var al=[l.fid].concat(l.alts||[]).filter(function(x,i,a){ return x&&a.indexOf(x)===i }); if(al.length>1||missingKind&&al.length){ l.alts=al; l.fid=null; l.st='pick'; l.noAuto=true; l.missingKind=missingKind } }   // «того соуса» — какой, спросить
         if(c.range&&c.range[0]!==c.range[1]) l.range=c.range;
         if(l.st!=='none'&&l.explicit&&l.u==='г'&&l.q<=10&&c.noUnit&&!(c.range&&c.range[0]!==c.range[1])){ l.count=l.q; l.explicit=false;
@@ -897,6 +916,7 @@ var MealBot=(function(){
         }
         /* предохранитель: одна запись тяжелее 3 кг — скорее ошибка числа («килограмм без ста граммов» стал 101 000 г). Не пишется молча, бот переспрашивает (Т3, 25.11.2026) */
         if(!l.ask&&l.fid&&l.g>3000) l.ask='heavy';
+        if(l.methodOnly){ l.ask='what'; l.raw=l.methodWord }
         if(c.comp){ l.comp=c.comp; c.comp.lines.push(l) }
         res.lines.push(l);
       });
@@ -1658,7 +1678,7 @@ var MealBot=(function(){
     return '<button type="button" class="mlIco draftReplace clarifyReplace" data-clarify-replace="'+id+'" aria-controls="search-'+id+'" aria-expanded="false" aria-label="Заменить: '+esc(title)+'">'+ROW_REPLACE+'</button>';
   }
   function pendingFoodRow(S,q){
-    var l=q.line, title=l.fid?foodName(l):cap(q.heard||l.name||l.raw);
+    var l=q.line, title=l.fid?foodName(l):l.methodMiss&&l.name?cap(l.name):cap(q.heard||l.name||l.raw);   // «Кабанина, копчёная», а не «Кабанина копченый»
     if(!l.fid&&l.ask==='pick'){
       var noun=portionData.portion_followup.titles[nrm(title).trim()];
       if(noun) title=cap(noun);
@@ -2030,7 +2050,7 @@ var MealBot=(function(){
   function questionHTML(S){
     var q=S.pend[0]; S.ask=null; if(!q||q.line.ask==='photo') return '';
     var l=q.line, id='q'+(++S.seq), nm=cap(l.name||''); S.ask={id:id,kind:l.ask,q:q};
-    if(l.ask==='what') return p('«'+esc(l.raw)+'» — чего? Назови продукт.');
+    if(l.ask==='what') return p(l.methodOnly?'Что '+l.methodOnly+'? Назови продукт.':'«'+esc(l.raw)+'» — чего? Назови продукт.');
     if(l.ask==='early'){ var eg=S.pend.filter(function(x){ return x.grp&&x.grp===q.grp&&x.line.ask==='early' }), cur=secFor(q.date,q.t,null), mt=sec(q.sec);
       var ch=[['early:'+id+':now','Сейчас, в '+q.t]]; if(EARLY_YDAY[q.sec]) ch.push(['early:'+id+':yday',EARLY_YDAY[q.sec]]);
       if(cur&&cur!==q.sec&&sec(cur)) ch.push(['early:'+id+':'+cur,'Это '+sec(cur).t.toLowerCase()]);
@@ -2067,7 +2087,7 @@ var MealBot=(function(){
     if(l.ask==='pick'){
       var choices=l.alts.slice(0,3).map(function(fid,i){return ['pick:'+id+':'+i,FOODS[fid].n]});
       if(!inlinePhrase(S,q)) choices.push(['skip:'+id,'Пропустить']);   // вне списка — «Пропустить» рядом с вариантами
-      return prefix+'<div data-clarify-controls="'+id+'">'+p(l.pctMiss?'Такой жирности, '+esc(l.pctMiss)+' %, в базе нет. Какой вариант записать?':'Какой вариант записать?')+chips(choices)+'</div>';
+      return prefix+'<div data-clarify-controls="'+id+'">'+p(l.pctMiss?'Такой жирности, '+esc(l.pctMiss)+' %, в базе нет. Какой вариант записать?':l.methodMiss?l.methodMiss+' варианта в базе нет. Предлагаю:':'Какой вариант записать?')+chips(choices)+'</div>';
     }
     if(l.ask==='qty'&&l.portionShare) return p(esc(foodName(l))+'. Сколько граммов весила съеденная часть ('+fmt(Math.round(l.portionShare*100))+' %)?');
     if(l.ask==='range') return p(esc(foodName(l))+' — сколько граммов?')+chips([['num:'+id+':'+l.range[1],l.range[1]+' г'],['num:'+id+':'+l.range[0],l.range[0]+' г']]);
@@ -2502,6 +2522,7 @@ var MealBot=(function(){
         }
       }
     }
+    if(a.kind==='what'&&l.methodOnly&&l.methodWord) text=text+' '+l.methodWord;   // «Что копчёное?» → «кабанчик» = «кабанчик копчёный»
     var u=understand(fixes(nrm(text).replace(/(^|\s)(да|ага|угу|по-моему|по моему|кажется|наверное|вроде|думаю|точно)(?=[\s,.]|$)/g,' ').replace(/^[\s,.]+/,' ').replace(FILL,' ')));
     /* «пять перепелок» → «120 г»: вес одной штуки — запоминаем как свою меру продукта (как «Своя порция» в карточке) */
     if(!u.lines.length&&u.orphan&&l.fid&&l.count&&a.kind==='qty'){
@@ -2541,7 +2562,7 @@ var MealBot=(function(){
         var known=l.alts.some(function(x){ return covers(x,lw) });
         if(!related(nid,lw)&&(known||u.dupSeen||!yes)) return null;
       }
-      if(n.st==='pick'&&n.alts.length){ l.alts=n.alts; l.name=n.name; l.st='pick'; l.ask='pick'; if(n.explicit){ l.q=n.q; l.u=n.u; l.explicit=true }
+      if(n.st==='pick'&&n.alts.length){ l.alts=n.alts; l.name=n.name; l.st='pick'; l.ask='pick'; l.methodMiss=n.methodMiss; l.methodOnly=null; if(n.explicit){ l.q=n.q; l.u=n.u; l.explicit=true }
         /* «Тарелка» → «— чего?» → «Суп шурпа» с выбором варианта: сказанная мера остаётся, а не порция по умолчанию (11.12.2026) */
         else if(a.kind==='what'){ var w0=parseText(n.name+' '+l.raw).lines[0]; if(w0&&w0.explicit&&w0.u){ l.q=w0.q; l.u=w0.u; l.explicit=true } }
         return askHTML(S) }
