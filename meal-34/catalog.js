@@ -69,7 +69,7 @@ function coverage(items,key){
  var known=0,missing=0;(items||[]).forEach(i=>{if(!(i.g>0))return;var f=P.forItem(i,root.FOODS,root.DB);if(P.value(f,key,root.blsVal)==null)missing++;else known++});return {known:known,missing:missing};
 }
 function totalText(items,key,v){var c=coverage(items,key);return c.missing?(c.known?root.fmt(v):'—'):root.fmt(v)}   // Meal 28: без «≥» — сумма известных значений, как в прототипе
-function matches(f,q){var query=norm(q),hay=norm(Object.values(f.names||{ru:f.n}).join(' ')+' '+(f.w||[]).join(' ')+' '+(Array.isArray(f.aliases)?f.aliases.join(' '):''));return query.split(/\s+/).every(t=>hay.includes(t))}
+function matches(f,q){var query=norm(q),hay=norm(Object.values(f.names||{ru:f.n}).join(' ')+' '+(f.w||[]).join(' ')+' '+(Array.isArray(f.aliases)?f.aliases.join(' '):''));var hit=root.MealSources&&root.MealSources.textHit?root.MealSources.textHit:function(t,h){return h.includes(t)};return query.split(/\s+/).filter(Boolean).every(t=>hit(t,hay))}   // 16.12.2026: слово — с начала слова, «нут» ≠ «внутренняя»
 function search(q,list){
  if(!norm(q))return [];
  return list.filter(f=>f.catalogSource&&(!root.MealSources||root.MealSources.available(root.DB,f))&&matches(f,q)).sort((a,b)=>Number(norm(name(b))===norm(q))-Number(norm(name(a))===norm(q))).slice(0,30);

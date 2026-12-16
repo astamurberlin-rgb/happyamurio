@@ -53,14 +53,61 @@ function setEnabled(db,id,on){
   if(!catalog.some(function(s){return next[s.id]}))return false;
   db.foodSources=next;return true;
 }
+/* Поиск: слово запроса — с начала слова (16.12.2026, сверка аудита AFCD): «нут» не находит «внутренняя» и «минута».
+   Слово от 5 букв можно найти и внутри составного («молочный» → «кисломолочный»). «Сыр» не находит «сырой», «сырокопчёный». */
+var CHEESE=/^сыр(а|у|ом|е|ы|ов|ам|ами|ах)?$/, RAWISH=/^сыр(ой|ая|ое|ые|ых|ым|ую|ого|ому|ыми|ье|ья|о(?!к))/;
+function wordHit(t,w){
+ if(!t||!w)return false;
+ if(CHEESE.test(t)&&RAWISH.test(w))return false;
+ return w.indexOf(t)===0||(t.length>=5&&w.indexOf(t)>0);
+}
+var LETTER=/[\p{L}\p{N}%]/u;
+function textHit(t,text){   // быстро: сначала обычный поиск подстроки, слова режем только вокруг найденного
+ text=String(text||'');var i=text.indexOf(t);if(i<0||!t)return false;
+ var cheese=CHEESE.test(t);if(t.length>=5&&!cheese)return true;
+ for(;i>=0;i=text.indexOf(t,i+1)){
+  if(i>0&&LETTER.test(text[i-1]))continue;
+  if(!cheese)return true;
+  var end=i;while(end<text.length&&LETTER.test(text[end]))end++;
+  if(!RAWISH.test(text.slice(i,end)))return true;
+ }
+ return false;
+}
+/* Условия в названии (16.12.2026): «кроме рыбного» — не для «рыбный бульон»; «без соли» в конец для «с солью» и наоборот;
+   «из свежей, варёная» — в конец для «сырая …»: «из» называет сырьё, а не то, что съедено. */
+function nrm(x){return String(x||'').normalize('NFKC').toLowerCase().replace(/ё/g,'е')}
+function stem(a,b){var n=0,m=Math.min(a.length,b.length);while(n<m&&a[n]===b[n])n++;return n>=Math.max(3,m-2)}
+var FRESH=/^(свеж|сыр|сух|суш)/, COOKED=/^(вар|отвар|запеч|жар|туш|припущ|приготовл|выпеч|boiled|baked|cooked|fried|roasted|steamed|stewed|grilled)/, FILLER=/^(добавлени|добавленн|added)/;
+function after(name,marker){
+ var out=[];name.split(/[,;()]/).forEach(function(part){var ws=part.split(/[^\p{L}\p{N}]+/u).filter(Boolean),i=ws.indexOf(marker);if(i<0)return;ws.slice(i+1).forEach(function(w){if(!FILLER.test(w))out.push(w)})});return out;
+}
+function nextWord(words,i){for(var j=i+1;j<words.length;j++)if(!FILLER.test(words[j]))return words[j];return ''}
+function conflict(f,q){
+ var words=nrm(q).split(/[^\p{L}\p{N}]+/u).filter(Boolean);if(!words.length)return 0;
+ var names=Object.values(f.names||{ru:f.n}).map(nrm),rel=function(list,w){return list.some(function(x){return stem(x,w)})};
+ var except=[].concat.apply([],names.map(function(n){return after(n,'кроме').concat(after(n,'except'))}));
+ if(except.length&&words.some(function(w){return w.length>=3&&rel(except,w)}))return 2;
+ for(var i=0;i<words.length;i++){
+  var x=nextWord(words,i);if(!x)continue;
+  if(words[i]==='без'&&names.some(function(n){var ws=n.split(/[^\p{L}\p{N}]+/u);return ws.some(function(w,k){return (w==='с'||w==='со'||w==='with')&&stem(nextWord(ws,k),x)})&&!rel(after(n,'без'),x)}))return 1;
+  if((words[i]==='с'||words[i]==='со')&&names.some(function(n){return rel(after(n,'без'),x)||rel(after(n,'no'),x)}))return 1;
+ }
+ var origin=[].concat.apply([],names.map(function(n){return after(n,'из').slice(0,1).concat(after(n,'from').slice(0,1))}));
+ var cooked=names.some(function(n){return n.split(/[^\p{L}\p{N}]+/u).some(function(w){return COOKED.test(w)})});
+ if(cooked&&origin.length&&words.some(function(w){return FRESH.test(w)&&!COOKED.test(w)&&origin.some(function(o){return FRESH.test(o)})})&&!words.some(function(w){return COOKED.test(w)}))return 1;
+ return 0;
+}
+function arrange(list,q){
+ var keep=[],last=[];list.forEach(function(f){var c=conflict(f,q);if(c===2)return;(c?last:keep).push(f)});return keep.concat(last);
+}
 // Priority only breaks equivalent textual matches; an exact state/name wins first.
 function compare(a,b,q){
  function norm(x){return String(x||'').normalize('NFKC').toLowerCase().replace(/ё/g,'е')}
  function score(f){var query=norm(q).trim(), names=Object.values(f.names||{ru:f.n}).map(norm), hay=names.join(' ')+' '+norm((f.w||[]).join(' '));
  if(names.includes(query))return 4;
- var tokens=query.split(/[^\p{L}\p{N}]+/u).filter(Boolean);if(!tokens.length||!tokens.every(t=>hay.includes(t)))return 0;
+ var tokens=query.split(/[^\p{L}\p{N}]+/u).filter(Boolean);if(!tokens.length||!tokens.every(t=>textHit(t,hay)))return 0;
  // A standalone ingredient outranks a compound dish mentioning that ingredient.
- var specific=0;names.forEach(function(n){if(tokens.every(t=>n.includes(t))){var count=n.split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;specific=Math.max(specific,tokens.length/Math.max(count,tokens.length))}});return 2+specific;
+ var specific=0;names.forEach(function(n){if(tokens.every(t=>textHit(t,n))){var count=n.split(/[^\p{L}\p{N}]+/u).filter(Boolean).length;specific=Math.max(specific,tokens.length/Math.max(count,tokens.length))}});return 2+specific;
  }
  // Карточка Foundation без калорий, белка, жира или углеводов дневника не встаёт выше подходящей полной карточки (09.12.2026):
  // иначе бот писал «сыр чеддер» без углеводов вместо полной карточки KFCT.
@@ -83,5 +130,5 @@ function preferFoundation(sorted){
  });
  return sorted;
 }
-root.MealSources={compare:compare,preferFoundation:preferFoundation,catalog:catalog,preferences:preferences,enabled:enabled,sourceOf:sourceOf,available:available,codeEnabled:codeEnabled,setEnabled:setEnabled,paid:paid,purchased:purchased};
+root.MealSources={compare:compare,wordHit:wordHit,textHit:textHit,conflict:conflict,arrange:arrange,preferFoundation:preferFoundation,catalog:catalog,preferences:preferences,enabled:enabled,sourceOf:sourceOf,available:available,codeEnabled:codeEnabled,setEnabled:setEnabled,paid:paid,purchased:purchased};
 })(typeof window!=='undefined'?window:globalThis);

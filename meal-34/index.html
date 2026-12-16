@@ -4782,7 +4782,7 @@ function searchLib(q){
   function combined(rest){
     var seen=new Set(),result=extra.concat(rest).filter(function(f){if(seen.has(f.id))return false;seen.add(f.id);return true});
     if(typeof MealSources==='undefined')return result;
-    return MealSources.preferFoundation(result.sort(function(a,b){return MealSources.compare(a,b,q)}));
+    return MealSources.arrange(MealSources.preferFoundation(result.sort(function(a,b){return MealSources.compare(a,b,q)})),q);   // «кроме X», «с/без соли», «из свежей» (16.12.2026)
   }
   q=norm(q||'').trim();
   var mine=LIST.filter(function(f){ return f.src==='Мои' });
@@ -4795,8 +4795,10 @@ function searchLib(q){
     var s=0, ok=true;
     toks.forEach(function(t){
       var v=0;
-      f.w.forEach(function(w){ var x=w===t?3:w.indexOf(t)===0?2:sim(t,w)>=1.8?1.5:0; if(x>v) v=x });
-      if(!v&&norm(f.n).split(/[^a-zа-я0-9%]+/).some(function(w){ return w.indexOf(t)===0 })) v=2;
+      /* «сыр» не находит «сырой» и «свежий» по началу слова (16.12.2026): та же защита, что в wRel */
+      var pre=function(w){ return w.indexOf(t)===0&&(typeof MealSources==='undefined'||MealSources.wordHit(t,w)) };
+      f.w.forEach(function(w){ var x=w===t?3:pre(w)?2:sim(t,w)>=1.8?1.5:0; if(x>v) v=x });
+      if(!v&&norm(f.n).split(/[^a-zа-я0-9%]+/).some(pre)) v=2;
       if(!v) ok=false; s+=v;
     });
     return ok?{f:f,s:s+(f.src==='Мои'?0.5:0)}:{f:f,s:0};
