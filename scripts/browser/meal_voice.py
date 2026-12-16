@@ -1,7 +1,8 @@
 """Разговор голосом в чате «Что съел» (meal-NN/chat-voice.js, Астамур 08.12.2026): бесплатно, на средствах телефона.
 Настоящего микрофона и голоса в облаке нет, поэтому распознавание (webkitSpeechRecognition) и голос (speechSynthesis)
 подменены: сценарий сам «говорит» фразы и слушает, что прочитано вслух. Смотрим поведение:
-  микрофон → «Слушаю…» и кнопка «Стоп»; слова по ходу речи видны в переписке; фраза уходит боту и записывается;
+  микрофон → «Секунду…», пока микрофон не слышит, потом «Слушаю…» и кнопка «Стоп» (16.12.2026);
+  пауза в середине фразы её не обрывает: хвост после паузы приклеивается, фраза уходит после 2 с тишины (16.12.2026); слова по ходу речи видны в переписке; фраза уходит боту и записывается;
   ответ читается вслух с мерами словами; после ответа снова слушает; «хватит» выключает;
   телефон не даёт распознавание (с иконки «Домой») — короткая подсказка, дальше микрофон ставит курсор для клавиатуры;
   без распознавания в браузере — микрофон как раньше. Только придуманные записи. Последнее слово — за пробой на iPhone."""
@@ -17,7 +18,8 @@ def check(title, ok, detail=""):
 FAKE = """(()=>{
  window.__said=[];window.__srs=[];
  class FakeSR{constructor(){this.lang='';window.__srs.push(this);this.started=false;this.ended=false}
-  start(){if(window.__srDeny){setTimeout(()=>{this.onerror&&this.onerror({error:'service-not-allowed'});this.onend&&this.onend()},10);return}this.started=true}
+  start(){if(window.__srDeny){setTimeout(()=>{this.onerror&&this.onerror({error:'service-not-allowed'});this.onend&&this.onend()},10);return}this.started=true;
+   if(!window.__noAudioStart)setTimeout(()=>{this.onaudiostart&&this.onaudiostart()},window.__audioDelay||300)}
   abort(){this.ended=true}stop(){this.ended=true}}
  window.webkitSpeechRecognition=FakeSR;window.SpeechRecognition=FakeSR;
  window.__speak=(r,t,fin)=>{r.onspeechstart&&r.onspeechstart();const res=[[{transcript:t}]];res[0].isFinal=!!fin;
@@ -53,25 +55,43 @@ with sync_playwright() as p:
     check("вход", ok)
     check("голос подключён", page.evaluate("()=>typeof MealVoice!=='undefined'"))
     page.click("#mlMic")
-    wait_for(page, lambda: page.evaluate(LAST_SR), 5, 100)
+    wait_for(page, lambda: page.evaluate(LAST_SR), 5, 50)
+    STAGE = "()=>document.querySelector('.mlRec span:not(.mlBars)').textContent"
     check("микрофон: «Слушаю.» вслух и распознавание включено", page.evaluate("()=>window.__said[0]") == "Слушаю." and page.evaluate(LAST_SR))
-    check("микрофон: полоса «Слушаю…» и кнопка «Стоп»", page.evaluate("()=>document.body.classList.contains('rec')&&document.querySelector('.mlRec span:not(.mlBars)').textContent==='Слушаю…'&&document.getElementById('mlMic').getAttribute('aria-label')==='Стоп'"))
+    check("пока микрофон не слышит — «Секунду…», не «Слушаю…»", page.evaluate(STAGE) == "Секунду…", page.evaluate(STAGE))
+    page.wait_for_timeout(400)
+    check("микрофон слышит: полоса «Слушаю…» и кнопка «Стоп»", page.evaluate("()=>document.body.classList.contains('rec')&&document.querySelector('.mlRec span:not(.mlBars)').textContent==='Слушаю…'&&document.getElementById('mlMic').getAttribute('aria-label')==='Стоп'"))
     page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'гречка 150',false)}")
     page.wait_for_timeout(200)
     check("слова видны по ходу речи", page.evaluate("()=>[...document.querySelectorAll('#mlChat .mlMsg.me.live')].some(e=>e.textContent.includes('гречка 150'))"))
     n0 = page.evaluate("()=>window.__srs.length")
     page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'гречка 150 г',true)}")
-    wait_for(page, lambda: page.evaluate("()=>window.__srs.length") > n0 and page.evaluate(LAST_SR), 10, 150)
+    page.wait_for_timeout(300)
+    check("Safari закончил на паузе — фраза ещё не ушла, слушаем хвост", page.evaluate("()=>window.__srs.length")> n0 and not page.evaluate(ITEMS) and page.evaluate(STAGE) == "Слушаю…")
+    wait_for(page, lambda: page.evaluate(ITEMS), 10, 150)
     items = page.evaluate(ITEMS)
     out["items"] = items
-    check("фраза записана: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
+    check("2 с тишины — фраза записана: гречка 150 г", any("реч" in i["n"].lower() and abs(i["g"] - 150) < 1 for i in items), items)
+    wait_for(page, lambda: page.evaluate(LAST_SR) and len(page.evaluate("()=>window.__said")) >= 2, 10, 150)
     said = page.evaluate("()=>window.__said")
     out["said"] = said
     check("ответ прочитан вслух, меры словами", len(said) >= 2 and "150 г" not in said[-1] and said[-1] != "", said)
     check("в переписке фраза одна и не «живая»", page.evaluate("()=>D.msgs.filter(m=>m.who==='me'&&/гречка 150/.test(m.text)).length===1&&!D.msgs.some(m=>m.live)"))
     check("после ответа снова слушает", page.evaluate(LAST_SR) and page.evaluate("()=>document.body.classList.contains('rec')"))
+    # пауза посередине: «творог» … 2 с не прошло … «200 г» — одна фраза
+    k0 = len(page.evaluate(ITEMS))
+    page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'творог',true)}")
+    wait_for(page, lambda: page.evaluate(LAST_SR), 5, 50)
+    page.wait_for_timeout(700)
+    page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'200 г',true)}")
+    wait_for(page, lambda: len(page.evaluate(ITEMS)) > k0, 10, 150)
+    items = page.evaluate(ITEMS)
+    out["items2"] = items
+    check("пауза в середине: «творог … 200 г» — одна запись творога 200 г", any("творог" in i["n"].lower() and abs(i["g"] - 200) < 1 for i in items[k0:]) and len(items) == k0 + 1, items)
+    check("в переписке одна фраза «творог 200 г»", page.evaluate("()=>D.msgs.filter(m=>m.who==='me'&&/^творог 200 г$/.test(m.text)).length===1&&!D.msgs.some(m=>m.who==='me'&&m.text==='творог')"))
+    wait_for(page, lambda: page.evaluate(LAST_SR) and page.evaluate("()=>document.querySelector('.mlRec span:not(.mlBars)').textContent==='Слушаю…'"), 10, 150)
     page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'хватит',true)}")
-    page.wait_for_timeout(300)
+    page.wait_for_timeout(2600)
     check("«хватит» выключает разговор", page.evaluate("()=>!document.body.classList.contains('rec')&&!MealVoice.on()"))
     # «Стоп» кнопкой
     page.click("#mlMic")

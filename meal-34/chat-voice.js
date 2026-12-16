@@ -1,6 +1,7 @@
 /* Meal 34 · разговор голосом в чате «Что съел» — бесплатно, на средствах телефона (Астамур 08.12.2026, пачка 2 переноса из копии Amurio).
    Микрофон в открытом чате: «Слушаю…» → живой текст по ходу речи → фраза уходит боту как обычное сообщение → ответ вслух голосом
    телефона (меры словами: «150 граммов») → снова «Слушаю…». «Стоп», «хватит» или две паузы без слов — разговор выключен.
+   16.12.2026: «Слушаю…» и «тук» — когда микрофон уже слышит; пауза в середине фразы её не обрывает (ждём 2 с тишины).
    Распознавание — Safari (webkitSpeechRecognition), голос — speechSynthesis; ни Google, ни моделей, расходов нет.
    Где телефон распознавание не даёт (с иконки «Домой» iOS может отказать), микрофон работает как раньше: курсор в поле,
    говорить через микрофон клавиатуры. Отказ запоминается на устройстве, следующее нажатие сразу ставит курсор. */
@@ -56,7 +57,7 @@ function waveOn(on){ var b=document.querySelector('.mlRec .mlBars'); if(b) b.cla
 function recUI(on){
   document.body.classList.toggle('rec',on); window.REC=on?1:null;
   var timer=document.getElementById('mlRecT'); if(timer) timer.style.display=on?'none':'';
-  if(on){ stage('Слушаю…'); waveOn(false) }
+  if(on){ stage('Секунду…'); waveOn(false) }
   try{ syncInput(true) }catch(e){}
 }
 function liveSet(t){ t=String(t||'').trim(); if(!t) return;
@@ -64,7 +65,7 @@ function liveSet(t){ t=String(t||'').trim(); if(!t) return;
   render() }
 function liveDrop(){ if(!live) return; var k=D.msgs.indexOf(live); if(k>=0) D.msgs.splice(k,1); live=null }
 function setTalk(on,msg){
-  talk=on; quiet=0; recUI(on);
+  talk=on; quiet=0; pend=''; recUI(on);
   if(!on){ var r=rec; rec=null; try{ r&&r.abort() }catch(e){} liveDrop(); try{ speechSynthesis.cancel() }catch(e){} render(); if(msg) note(msg) }
 }
 /* распознавание недоступно: дальше микрофон ставит курсор, говорить — микрофоном клавиатуры */
@@ -72,25 +73,43 @@ function fallback(){
   markNoSR(); setTalk(false,'Здесь телефон не даёт распознавать речь. Нажми на поле ввода и говори через микрофон клавиатуры — я пойму так же.');
 }
 
-/* ── слушать одну фразу ── */
-function listen(){
+/* ── сигнал «можно говорить» (16.12.2026, Астамур: «включается поздно, первое слово теряется»):
+   «Слушаю…» и короткий «тук» — только когда микрофон уже слышит (audiostart), а не в момент нажатия. ── */
+var AC=null;
+function tone(){ try{ if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(!C) return; AC=new C() }
+  try{ AC.resume() }catch(e){}
+  var o=AC.createOscillator(), g=AC.createGain(), t=AC.currentTime; o.frequency.value=880; o.type='sine';
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(0.18,t+0.01); g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+  o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t+0.1) }catch(e){} }
+/* ── слушать одну фразу ──
+   Пауза в середине фразы её не обрывает (16.12.2026): Safari заканчивает распознавание на первой паузе — тогда слушаем дальше
+   ещё до TAIL мс; заговорил снова — слова приклеиваются к фразе, промолчал — фраза уходит боту целиком. */
+var TAIL=2000, pend='';
+function joinText(a,b){ a=String(a||'').trim(); b=String(b||'').trim(); return !a?b:!b?a:a+' '+b }
+function listen(tail){
   if(!talk||rec) return;
-  var r, got='', fin=false;
-  try{ r=new SR() }catch(e){ fallback(); return }
+  var r, got='', fin=false, ready=false, timer=null;
+  var flush=function(){ if(timer){ clearTimeout(timer); timer=null } var t=tail?pend:''; pend=''; if(t){ heardText(t); return true } return false };   // распознанное в хвосте не теряем
+  try{ r=new SR() }catch(e){ if(flush()) return; fallback(); return }
   rec=r; r.lang='ru-RU'; r.interimResults=true; r.continuous=false; r.maxAlternatives=1;
-  stage('Слушаю…'); waveOn(false);
-  r.onspeechstart=function(){ if(rec===r) waveOn(true) };
+  var markReady=function(){ if(ready||rec!==r) return; ready=true; if(!tail){ stage('Слушаю…'); tone() } };
+  if(!tail){ stage('Секунду…'); waveOn(false) }
+  r.onaudiostart=markReady;
+  setTimeout(markReady,1200);   // браузер без audiostart — всё равно показать «Слушаю…»
+  if(tail) timer=setTimeout(function(){ if(rec!==r||got) return; rec=null; try{ r.abort() }catch(e){} var t=pend; pend=''; if(t) heardText(t); else listen() },TAIL);
+  r.onspeechstart=function(){ if(rec===r){ markReady(); waveOn(true) } };
   r.onresult=function(e){ if(rec!==r) return; var t=''; fin=false;
     for(var i=0;i<e.results.length;i++){ t+=e.results[i][0].transcript; if(e.results[i].isFinal) fin=true }
-    got=t.trim(); if(got) liveSet(got) };
+    got=t.trim(); if(got){ if(timer){ clearTimeout(timer); timer=null } liveSet(joinText(pend,got)) } };
   r.onerror=function(e){ if(rec!==r) return; var c=e&&e.error;
-    if(c==='service-not-allowed'){ rec=null; fallback() }
-    else if(c==='not-allowed'){ rec=null; setTalk(false,'Нет доступа к микрофону. Разреши его для этого сайта: Safari → «аА» в адресной строке → Настройки веб-сайта → Микрофон.') }
-    else if(c==='audio-capture'){ rec=null; setTalk(false,'Микрофон занят или не найден.') } };
-  r.onend=function(){ if(rec!==r) return; rec=null; if(!talk) return;
-    if(got){ heardText(got); return }
+    if(c==='service-not-allowed'){ rec=null; if(flush()) return; fallback() }
+    else if(c==='not-allowed'){ rec=null; if(flush()) return; setTalk(false,'Нет доступа к микрофону. Разреши его для этого сайта: Safari → «аА» в адресной строке → Настройки веб-сайта → Микрофон.') }
+    else if(c==='audio-capture'){ rec=null; if(flush()) return; setTalk(false,'Микрофон занят или не найден.') } };
+  r.onend=function(){ if(rec!==r) return; rec=null; if(timer){ clearTimeout(timer); timer=null } if(!talk) return;
+    if(got){ pend=joinText(pend,got); listen(true); return }          // фраза могла не кончиться — слушаем хвост
+    if(pend){ var t=pend; pend=''; heardText(t); return }
     if(++quiet>=2) setTalk(false,'Разговор голосом выключен: две паузы без слов.'); else listen() };
-  try{ r.start() }catch(e){ rec=null; fallback() }
+  try{ r.start() }catch(e){ rec=null; if(flush()) return; fallback() }
 }
 /* фраза услышана — боту как обычное сообщение; ответ вслух, потом снова слушать */
 function heardText(t){
@@ -99,7 +118,7 @@ function heardText(t){
   if(/(друг[а-яё]*|смени[а-яё]*|поменя[а-яё]*)\s+голос/i.test(t)){
     var vs=ruVoices(), c=ruVoice(), nx=vs[(vs.indexOf(c)+1)%Math.max(vs.length,1)];
     if(nx) try{ localStorage.setItem('meal-voice-name',nx.name) }catch(e){}
-    note(nx?'Голос телефона: '+nx.name+'.':'Другого русского голоса на телефоне нет.'); say('Так звучит этот голос.',listen); return }
+    note(nx?'Голос телефона: '+nx.name+'.':'Другого русского голоса на телефоне нет.'); say('Так звучит этот голос.',function(){ listen() }); return }
   stage('Думаю…');
   var chat=D, before=chat.msgs.length;
   TA.value=t; sendText();
@@ -111,13 +130,14 @@ function heardText(t){
     var rest=chat.msgs.slice(before+1), last=rest.filter(function(m){ return m.who==='bot'&&m.kind==='reply' }).pop();
     var busy=chat.busy>0||rest.some(function(m){ return m.kind==='typing' })||(last&&/role="status"/.test(last.html||'')&&/Ищу в каталогах/.test(last.html||''));
     if((busy||!last)&&Date.now()-t0<9000){ setTimeout(wait,150); return }
-    say(last?spoken(last.html||''):'',listen);
+    say(last?spoken(last.html||''):'',function(){ listen() });
   })();
 }
 function startTalk(){
   if(talk){ setTalk(false); return }
   setTalk(true);
-  say('Слушаю.',listen);   // первая фраза — прямо в нажатии: iOS даёт звук только от касания
+  try{ if(!AC){ var C=window.AudioContext||window.webkitAudioContext; if(C) AC=new C() } AC&&AC.resume() }catch(e){}   // звук «тук» iOS разрешает только из нажатия
+  say('Слушаю.',function(){ listen() });   // первая фраза — прямо в нажатии: iOS даёт звук только от касания
 }
 
 /* ── подключение к кнопкам чата ── */
