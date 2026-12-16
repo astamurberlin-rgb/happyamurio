@@ -780,6 +780,32 @@
     "documentation_url": "https://developer.apple.com/documentation/healthkit/hkworkoutactivitytype/other"
    },
    "authorship": "independently_compiled_for_happy_sports"
+  },
+  {
+   "id": "hsp.activity.rebounding",
+   "name_ru": "Мини-батут (ребаундинг, джампинг)",
+   "category": "studio",
+   "logging_profile": "duration",
+   "setting_default": "indoor",
+   "healthkit": {
+    "symbol": "mixedCardio",
+    "mapping_quality": "broad",
+    "documentation_url": "https://developer.apple.com/documentation/healthkit/hkworkoutactivitytype/mixedcardio"
+   },
+   "authorship": "independently_compiled_for_happy_sports"
+  },
+  {
+   "id": "hsp.activity.trampoline",
+   "name_ru": "Прыжки на батуте",
+   "category": "sport",
+   "logging_profile": "duration",
+   "setting_default": "indoor",
+   "healthkit": {
+    "symbol": "gymnastics",
+    "mapping_quality": "broad",
+    "documentation_url": "https://developer.apple.com/documentation/healthkit/hkworkoutactivitytype/gymnastics"
+   },
+   "authorship": "independently_compiled_for_happy_sports"
   }
  ],
  "icons": {

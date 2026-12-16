@@ -963,5 +963,150 @@
   "back",
   "arms"
  ],
- "rest": []
+ "rest": [],
+ "rebound-health-bounce": [
+  "legs"
+ ],
+ "rebound-basic-jump": [
+  "legs",
+  "glutes"
+ ],
+ "rebound-jog": [
+  "legs",
+  "glutes"
+ ],
+ "rebound-high-knees": [
+  "legs",
+  "core"
+ ],
+ "rebound-jumping-jack": [
+  "legs",
+  "glutes",
+  "shoulders"
+ ],
+ "rebound-ski": [
+  "legs",
+  "glutes",
+  "core"
+ ],
+ "rebound-scissors": [
+  "legs",
+  "glutes"
+ ],
+ "rebound-twist": [
+  "legs",
+  "core"
+ ],
+ "rebound-butt-kicks": [
+  "legs"
+ ],
+ "rebound-kicks": [
+  "legs",
+  "core"
+ ],
+ "rebound-power-bounce": [
+  "legs",
+  "glutes"
+ ],
+ "rebound-single-leg": [
+  "legs",
+  "glutes"
+ ],
+ "rebound-turn-jump": [
+  "legs",
+  "core"
+ ],
+ "rebound-squat": [
+  "legs",
+  "glutes"
+ ],
+ "rebound-single-leg-balance": [
+  "legs",
+  "core"
+ ],
+ "rebound-tandem-stance": [
+  "legs",
+  "core"
+ ],
+ "rebound-seated-bounce": [
+  "legs",
+  "core"
+ ],
+ "rebound-push-up": [
+  "chest",
+  "shoulders",
+  "arms",
+  "core"
+ ],
+ "rebound-intervals": [
+  "legs",
+  "glutes",
+  "core"
+ ],
+ "rebound-class": [
+  "legs",
+  "glutes",
+  "core"
+ ],
+ "tramp-straight-jump": [
+  "legs",
+  "glutes",
+  "core"
+ ],
+ "tramp-stop": [
+  "legs",
+  "glutes"
+ ],
+ "tramp-tuck-jump": [
+  "legs",
+  "core"
+ ],
+ "tramp-straddle-jump": [
+  "legs",
+  "core"
+ ],
+ "tramp-pike-jump": [
+  "legs",
+  "core"
+ ],
+ "tramp-half-twist": [
+  "legs",
+  "core"
+ ],
+ "tramp-full-twist": [
+  "legs",
+  "core"
+ ],
+ "tramp-seat-drop": [
+  "core",
+  "legs",
+  "arms"
+ ],
+ "tramp-swivel-hips": [
+  "core",
+  "legs"
+ ],
+ "tramp-front-drop": [
+  "core",
+  "shoulders"
+ ],
+ "tramp-back-drop": [
+  "core"
+ ],
+ "tramp-front-somersault": [
+  "core",
+  "legs"
+ ],
+ "tramp-back-somersault": [
+  "core",
+  "legs"
+ ],
+ "tramp-barani": [
+  "core",
+  "legs"
+ ],
+ "tramp-routine": [
+  "legs",
+  "core"
+ ]
 }

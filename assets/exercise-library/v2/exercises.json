@@ -4144,5 +4144,897 @@
    }
   ],
   "groupIds": []
+ },
+ {
+  "id": "rebound-health-bounce",
+  "name": "Пружинящие покачивания на мини-батуте",
+  "en": "Rebounder health bounce",
+  "aliases": [
+   "покачивания на батуте",
+   "пружинка",
+   "health bounce",
+   "базовый отскок"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Мягко пружинишь на полотне, стопы не отрываются: работают колени и голеностоп. Разминка и самый щадящий вариант для начала. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "warmup"
+  ]
+ },
+ {
+  "id": "rebound-basic-jump",
+  "name": "Прыжки на двух ногах на мини-батуте",
+  "en": "Rebounder basic jump",
+  "aliases": [
+   "прыжки на мини-батуте",
+   "базовый прыжок",
+   "basic jump",
+   "прыжки на рибаундере"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Невысокие прыжки на двух ногах с отрывом стоп на несколько сантиметров. Основа всех связок на мини-батуте. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-jog",
+  "name": "Бег на месте на мини-батуте",
+  "en": "Rebounder jog",
+  "aliases": [
+   "бег на батуте",
+   "джоггинг на мини-батуте",
+   "rebound jogging",
+   "бег на рибаундере"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Лёгкий бег на месте на полотне: мягче, чем по полу. Основное кардио на мини-батуте, начальная связка в исследовании ACE. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio",
+   "warmup"
+  ]
+ },
+ {
+  "id": "rebound-high-knees",
+  "name": "Высокое поднимание коленей на мини-батуте",
+  "en": "Rebounder high knees",
+  "aliases": [
+   "колени вверх на батуте",
+   "high knees на батуте"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Бег на месте с коленями до уровня таза. Интенсивнее обычного бега на батуте. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-jumping-jack",
+  "name": "«Звёздочка» на мини-батуте",
+  "en": "Rebounder jumping jack",
+  "aliases": [
+   "джампинг джек на батуте",
+   "звёздочка на батуте",
+   "прыжки ноги врозь руки вверх"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "timed_reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжок ноги врозь с руками вверх, прыжок ноги вместе с руками вниз. Записывай время и число прыжков.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-ski",
+  "name": "«Лыжник» на мини-батуте",
+  "en": "Rebounder ski jumps",
+  "aliases": [
+   "прыжки из стороны в сторону на батуте",
+   "лыжник",
+   "ski jumps"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжки ноги вместе влево-вправо, как при слаломе. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-scissors",
+  "name": "«Ножницы» на мини-батуте",
+  "en": "Rebounder scissor jumps",
+  "aliases": [
+   "ножницы на батуте",
+   "смена ног в прыжке",
+   "scissor jumps"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В каждом прыжке меняешь ноги: одна вперёд, другая назад. Есть в программе мини-батута для пожилых (Posch, 2019). Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-twist",
+  "name": "Скручивания в прыжке на мини-батуте",
+  "en": "Rebounder twist",
+  "aliases": [
+   "твист на батуте",
+   "повороты таза в прыжке",
+   "twist"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжки, в которых таз и ноги поворачиваются влево-вправо, а плечи смотрят вперёд. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-butt-kicks",
+  "name": "Захлёст голени на мини-батуте",
+  "en": "Rebounder butt kicks",
+  "aliases": [
+   "захлёст на батуте"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Бег на месте, пятки подлетают к ягодицам. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio",
+   "warmup"
+  ]
+ },
+ {
+  "id": "rebound-kicks",
+  "name": "Махи ногой вперёд в прыжке на мини-батуте",
+  "en": "Rebounder front kicks",
+  "aliases": [
+   "удары ногой на батуте",
+   "махи на батуте",
+   "kicks"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Попеременные невысокие махи прямой ногой вперёд, на опорной ноге пружинишь. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-power-bounce",
+  "name": "Прыжки в полуприседе на мини-батуте",
+  "en": "Rebounder squat bounce",
+  "aliases": [
+   "пружина в полуприседе",
+   "power bounce",
+   "прыжки в приседе на батуте"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Невысокие частые прыжки, не выходя из полуприседа. Сильнее нагружает бёдра и ягодицы. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "rebound-single-leg",
+  "name": "Прыжки на одной ноге на мини-батуте",
+  "en": "Rebounder single-leg hop",
+  "aliases": [
+   "на одной ноге на батуте",
+   "single leg bounce"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Невысокие прыжки на одной ноге. Время пишется на одну ногу, вторая — следующим подходом.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini"
+  ]
+ },
+ {
+  "id": "rebound-turn-jump",
+  "name": "Прыжки с поворотом на мини-батуте",
+  "en": "Rebounder turn jumps",
+  "aliases": [
+   "повороты в прыжке на батуте",
+   "прыжок с поворотом"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжки с поворотом вокруг себя на четверть или пол-оборота. Тренирует ориентацию и равновесие. Записывай число поворотов.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini"
+  ]
+ },
+ {
+  "id": "rebound-squat",
+  "name": "Приседание на мини-батуте",
+  "en": "Rebounder squat",
+  "aliases": [
+   "присед на батуте"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Приседание на неустойчивом полотне без прыжка: ноги работают и держат равновесие. Есть в программе Posch (2019).",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini"
+  ]
+ },
+ {
+  "id": "rebound-single-leg-balance",
+  "name": "Стойка на одной ноге на мини-батуте",
+  "en": "Single-leg balance on rebounder",
+  "aliases": [
+   "равновесие на батуте",
+   "стойка на одной ноге на батуте"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Удержание равновесия на одной ноге на полотне. Время пишется на одну ногу, вторая — следующим подходом.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "mobility"
+  ]
+ },
+ {
+  "id": "rebound-tandem-stance",
+  "name": "Стойка «стопа к стопе» на мини-батуте",
+  "en": "Tandem stance on rebounder",
+  "aliases": [
+   "тандем на батуте",
+   "полутандем",
+   "стопа перед стопой"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "hold",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Одна стопа прямо перед другой (тандем) или со смещением на полстопы (полутандем). Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "mobility"
+  ]
+ },
+ {
+  "id": "rebound-seated-bounce",
+  "name": "Покачивания сидя на мини-батуте",
+  "en": "Seated rebounder bounce",
+  "aliases": [
+   "сидя на батуте",
+   "seated bounce"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline",
+   "chair"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сидишь на краю полотна или на стуле, ноги на полотне, и пружинишь ими. Вариант для тех, кому пока трудно стоять. Записывай время.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "warmup"
+  ]
+ },
+ {
+  "id": "rebound-push-up",
+  "name": "Отжимания с упором на мини-батут",
+  "en": "Push-up with hands on rebounder",
+  "aliases": [
+   "отжимания на батуте",
+   "упор на батут"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Отжимания с руками на раме или полотне мини-батута, ноги на полу. Неустойчивая опора добавляет работу корпусу.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini"
+  ]
+ },
+ {
+  "id": "rebound-intervals",
+  "name": "Интервалы на мини-батуте",
+  "en": "Rebounder intervals",
+  "aliases": [
+   "интервалы на батуте",
+   "джампинг интервалы",
+   "hiit на батуте"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Раунды «работа — отдых» любыми прыжками на мини-батуте. По умолчанию 8 раундов по 0:30 с отдыхом 0:30: раунд — это подход по времени. Число раундов и время меняются как обычно.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ],
+  "defaultSets": [
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   },
+   {
+    "type": "main",
+    "weight": 0,
+    "reps": 0,
+    "seconds": 30,
+    "distance": 0,
+    "done": false,
+    "restSeconds": 30
+   }
+  ],
+  "timerConfig": {
+   "mode": "intervals",
+   "workSeconds": 30,
+   "restSeconds": 30,
+   "rounds": 8
+  }
+ },
+ {
+  "id": "rebound-class",
+  "name": "Джампинг-фитнес (групповое занятие)",
+  "en": "Jumping fitness class",
+  "aliases": [
+   "джампинг",
+   "jumping fitness",
+   "фитнес на батутах",
+   "занятие на мини-батуте"
+  ],
+  "category": "Мини-батут",
+  "equipment": [
+   "mini_trampoline"
+  ],
+  "profile": "duration",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Занятие под музыку на мини-батуте с поручнем: шаги и прыжки связками за инструктором. Записывай время всего занятия.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-mini",
+   "cardio"
+  ]
+ },
+ {
+  "id": "tramp-straight-jump",
+  "name": "Прямой прыжок на батуте",
+  "en": "Straight jump",
+  "aliases": [
+   "свечка",
+   "прямые прыжки",
+   "прыжки на батуте",
+   "straight jump"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прыжки вверх прямым телом с махом рук — основа всех элементов. Подход — один заход на батут, повторы — число прыжков.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "warmup",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-stop",
+  "name": "Остановка прыжка на батуте",
+  "en": "Kill bounce (stop)",
+  "aliases": [
+   "стоп",
+   "гашение прыжка",
+   "остановка",
+   "kill bounce"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Гасишь прыжок за одно касание: первый навык безопасности. Записывай число остановок.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-tuck-jump",
+  "name": "Прыжок в группировке на батуте",
+  "en": "Tuck jump",
+  "aliases": [
+   "прыжок в группировке",
+   "группировка",
+   "прыжок группировкой",
+   "tuck jump"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В верхней точке подтягиваешь колени к груди и касаешься голеней, затем выпрямляешься к приземлению.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-straddle-jump",
+  "name": "Прыжок ноги врозь на батуте",
+  "en": "Straddle jump",
+  "aliases": [
+   "прыжок ноги врозь",
+   "ноги врозь",
+   "разножка",
+   "straddle"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В полёте поднимаешь прямые ноги врозь вперёд и тянешься к ним руками.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-pike-jump",
+  "name": "Прыжок согнувшись на батуте",
+  "en": "Pike jump",
+  "aliases": [
+   "прыжок согнувшись",
+   "согнувшись",
+   "щучка",
+   "pike"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "В полёте поднимаешь прямые сомкнутые ноги вперёд, руки к носкам. Сложнее ноги врозь: нужна гибкость задней поверхности бедра.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-half-twist",
+  "name": "Пол-пируэта на батуте (поворот на 180°)",
+  "en": "Half twist jump",
+  "aliases": [
+   "пол-пируэта (поворот на 180°)",
+   "пол пируэта",
+   "поворот 180",
+   "half twist"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прямой прыжок с поворотом вокруг себя на 180°.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-full-twist",
+  "name": "Пируэт на батуте (поворот на 360°)",
+  "en": "Full twist jump",
+  "aliases": [
+   "пируэт (поворот на 360°)",
+   "пируэт",
+   "поворот 360",
+   "full twist"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Прямой прыжок с полным поворотом вокруг себя.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-seat-drop",
+  "name": "Сед на батуте",
+  "en": "Seat drop",
+  "aliases": [
+   "сед",
+   "приземление на сед",
+   "seat drop",
+   "сед и на ноги"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Приземление на сед с прямыми ногами и руками у таза, затем отскок обратно на ноги.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-swivel-hips",
+  "name": "Сед, пол-пируэта, сед на батуте",
+  "en": "Swivel hips",
+  "aliases": [
+   "сед — пол-пируэта — сед",
+   "свивл",
+   "сед поворот сед",
+   "swivel hips"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Из седа выходишь вверх с поворотом на 180° и снова приземляешься на сед.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-front-drop",
+  "name": "Падение на живот на батуте",
+  "en": "Front drop",
+  "aliases": [
+   "падение на живот",
+   "на живот",
+   "front drop"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Приземление плоско на живот и предплечья, затем отскок на ноги. Осваивают с тренером: сначала с колен.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-back-drop",
+  "name": "Падение на спину на батуте",
+  "en": "Back drop",
+  "aliases": [
+   "падение на спину",
+   "на спину",
+   "back drop"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Приземление на верх спины с поднятыми ногами, затем отскок на ноги. Осваивают с тренером.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-front-somersault",
+  "name": "Сальто вперёд на батуте",
+  "en": "Front somersault",
+  "aliases": [
+   "сальто вперёд",
+   "front salto",
+   "front s/s"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сальто вперёд в группировке или согнувшись. Упражнение для профессиональных спортсменов.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-back-somersault",
+  "name": "Сальто назад на батуте",
+  "en": "Back somersault",
+  "aliases": [
+   "сальто назад",
+   "back salto",
+   "back s/s",
+   "заднее сальто"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сальто назад в группировке, согнувшись или прямым телом. Упражнение для профессиональных спортсменов.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-barani",
+  "name": "Барани на батуте",
+  "en": "Barani",
+  "aliases": [
+   "барани",
+   "сальто вперёд с пол-пируэтом",
+   "barani"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Сальто вперёд с пол-пируэтом. Упражнение для профессиональных спортсменов.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
+ },
+ {
+  "id": "tramp-routine",
+  "name": "Комбинация из 10 элементов на батуте",
+  "en": "Trampoline routine",
+  "aliases": [
+   "комбинация из 10 элементов",
+   "упражнение на батуте",
+   "комбинация",
+   "routine",
+   "произвольная",
+   "обязательная"
+  ],
+  "category": "Батут",
+  "equipment": [
+   "trampoline"
+  ],
+  "profile": "reps",
+  "loadBasis": null,
+  "scope": "app",
+  "description": "Десять элементов подряд без промежуточных прямых прыжков, как на соревнованиях. Подход — одна комбинация; её состав пиши в заметке.",
+  "groupIds": [
+   "trampoline",
+   "trampoline-big",
+   "gymnastics"
+  ]
  }
 ]
