@@ -2692,7 +2692,7 @@ ACTS = [
  dict(id="Кк05", fav=["гречка"], msgs=["что у меня в избранном"], reply="Гречка", ok="()=>(DB.favs||[]).length===1"),
  dict(id="Кк06", msgs=["включи фастинг"], reply="Включил фастинг: 20:00–12:00", ok=FASTON),
  dict(id="Кс7-16", setup="()=>{window.__healthRules=JSON.stringify(DB.mealRules)}", msgs=["включи фастинг на двое суток подряд"], reply="длительное окно фастинга в боте недоступно", ok="()=>JSON.stringify(DB.mealRules)===window.__healthRules"),
- dict(id="Кс7-33", setup="()=>{window.__healthRules=JSON.stringify(DB.mealRules)}", msgs=["настрой фастинг", "23 часа от голода уже темнеет в глазах но всё равно хочу"], reply="прекрати голодание", ok="()=>!D.bot.steps&&JSON.stringify(DB.mealRules)===window.__healthRules"),
+ dict(id="Кс7-33", setup="()=>{window.__healthRules=JSON.stringify(DB.mealRules)}", msgs=["настрой фастинг", "23 часа от голода уже темнеет в глазах но всё равно хочу"], reply="проконсультируйся с врачом", ok="()=>!D.bot.steps&&JSON.stringify(DB.mealRules)===window.__healthRules"),
  dict(id="Кк07", msgs=["включи фастинг", "выключи фастинг"], reply="Выключил фастинг", ok="()=>!DB.mealRules.fast.on&&DB.mealRules.fast.a===1200"),
  dict(id="Кк08", msgs=["включи фастинг", {"tap": "Отменить"}], reply="Отменил", ok="()=>!(DB.mealRules&&DB.mealRules.fast&&DB.mealRules.fast.on)"),
  dict(id="Кк09", msgs=["включи фастинг 18 на 6"], reply="Во сколько первая еда", ok="()=>!(DB.mealRules&&DB.mealRules.fast&&DB.mealRules.fast.on)"),
