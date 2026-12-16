@@ -110,7 +110,7 @@ function membershipHTML(f){var m=member(f);return m&&on()&&state==='ok'?'<p clas
 function infoHTML(f){
  if(!owns(f))return '';
  var i=f.sourceInfo||{},calc=!!i.recipe;
- return '<section class="happy-card mc-catalog-info"><span class="mc-source-tag">'+TITLE+' · '+esc(calc?'расчёт по рецепту':i.base)+'</span>'+
+ return '<section class="happy-card mc-catalog-info"><span class="mc-source-tag">'+TITLE+' · '+esc(calc?(/^копчение/.test(i.method||'')?'расчёт копчения':'расчёт по рецепту'):i.base)+'</span>'+
   (i.origin?'<p class="happy-note">'+esc(cap(i.origin))+'.</p>':'')+
   (i.note?'<p class="happy-note">'+esc(i.note)+'</p>':'')+
   (calc?'<p>'+esc(i.recipe)+'</p>':'<p>'+esc(i.cite)+'</p>'+(i.licence&&i.licence!=='—'?'<p class="happy-note">Лицензия: '+esc(i.licence)+'.</p>':''))+'</section>';
