@@ -1319,15 +1319,12 @@ body.card-open .dock .tab{pointer-events:none}
 /* ── СВЯЗИ: ответ ── */
 .q{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:26px 2px 4px}
 .sum{font-size:16px;line-height:1.55}
-.gdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
-.gdot.up{background:#9FF0D8}
-.gdot.down{background:#FFB3C9}
 .list{padding:0 16px}
 .row + .row{border-top:1px solid rgba(255,255,255,.14)}
 .rowHead{display:block;width:100%;border:0;background:none;color:var(--happy-ink);font:inherit;text-align:left;padding:13px 0}
 .rowTop{display:flex;align-items:center;gap:10px}
 .rowTop b{flex:1;font-size:16px;font-weight:600}
-/* ряд столбиков: вверх — выше, вниз — ниже, высота — сила связи; подпись у линии середины, с другой стороны */
+/* Столбики показывают разницу по дням. Подпись стоит с другой стороны от линии середины. */
 .lkBars{padding:16px 0 0;overflow:hidden}
 .lkBScroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
 .lkBScroll::-webkit-scrollbar{display:none}
@@ -1423,6 +1420,24 @@ mark.lkAnch b{display:inline-block;margin-left:3px;padding:1px 8px;border-radius
 .lkStats p{margin:14px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
 .lkStats p:last-child{margin-bottom:18px}
 .rowChev.go{transform:rotate(-90deg)}
+/* Общие для двух списков и страницы пары подписи и переносы. */
+[data-screen="links"]{overflow-wrap:anywhere}
+[data-screen="links"] .sel b,#lkHist mark.lkAnch{white-space:normal}
+#lkDatesRow{flex-wrap:wrap}
+#lkLists .lkMuted,.lkWarn{color:var(--happy-muted)}
+.lkWarn{font-size:var(--happy-type-caption-size);line-height:var(--happy-type-caption-line)}
+#lkLists .lkWarn{margin:var(--happy-space-12) 0}
+#lkLists .flatBox .lkShow{margin:0;text-align:left;max-width:100%}
+#lkLists .flatBox div+div{margin-top:var(--happy-space-4)}
+#lkHowBody p{font:inherit;color:var(--happy-ink)}
+#lkStory .lkDays,.lkDownload{border-top:var(--happy-size-select-rule) solid var(--happy-line)}
+#lkStory .lkDays{padding-top:var(--happy-space-12)}
+.lkDownload{text-align:center}
+/* Общая середина ряда, даже если длинную подпись пришлось перенести. */
+@supports (grid-template-rows:subgrid){
+  .lkBars .lkBRow{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:start}
+  .lkBars .lkBCol{display:grid;grid-row:span 2;grid-template-rows:subgrid}
+}
 
 /* ══════════ ИКОНКИ РАЗДЕЛОВ И ТЕГОВ ══════════ */
 /* в строке раздела в настройках иконка не показывалась: span.ic был нулевой ширины */
@@ -3854,8 +3869,8 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
         <span class="sel"><b id="lkModeTxt"></b><svg class="selChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
           <select id="lkMode">
             <option value="pair">Связь между</option>
-            <option value="out">На что влияло</option>
-            <option value="in">Что влияло на</option>
+            <option value="out">С чем совпадало</option>
+            <option value="in">Что совпадало</option>
           </select></span>
       </div>
       <div class="frow" id="lkFeatRow">
@@ -3863,7 +3878,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
         <span class="sel"><b id="lkFeatTxt"></b><svg class="selChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="lkFeat"></select></span>
       </div>
       <div class="frow" id="lkMetricRow">
-        <label for="lkMetric">Ощущение</label>
+        <label for="lkMetric">Шкала</label>
         <span class="sel"><b id="lkMetricTxt"></b><svg class="selChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg><select id="lkMetric"></select></span>
       </div>
       <div class="frow" id="lkSecRow">
@@ -3893,8 +3908,9 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <button class="lkBack" id="lkBack" hidden>‹ К списку</button>
     <h2 class="q" id="lkTitle"></h2>
 
-    <!-- «Связь между»: периодичность, в общем, статистика -->
+    <!-- «Связь между» -->
     <div id="lkPair" hidden>
+      <div class="card lkStory"><h3>В общем</h3><div id="lkStory"></div></div>
       <div class="card lkCard" id="lkPeriodicity">
         <div class="lkHead"><h3>Периодичность</h3><button class="lkReset" id="lkReset" hidden>Весь период</button></div>
         <div class="lkRow"><label for="lkScope" id="lkScopeLbl"></label>
@@ -3906,16 +3922,24 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
         <div class="lkFreq" id="lkFreq" role="group" aria-label="Частота"></div>
         <details class="lkHist" id="lkHist"><summary><span>История по периодам</span><svg class="dChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div id="lkHistList"></div></details>
       </div>
-      <div class="card lkStory"><h3>В общем</h3><div id="lkStory"></div></div>
-      <details class="card lkStats" id="lkStats"><summary><span>Статистика</span><svg class="dChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div id="lkStatsBody"></div></details>
     </div>
 
-    <!-- «Что влияло на» / «На что влияло»: списки -->
     <div id="lkListWrap">
       <div class="card sum" id="lkSum"></div>
       <div id="lkLists"></div>
-      <details class="card lkStats" id="lkListStats"><summary><span>Статистика</span><svg class="dChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div id="lkListStatsBody"></div></details>
     </div>
+    <details class="card lkStats" id="lkHow" hidden>
+      <summary><span>Как читать «Связи»</span><svg class="dChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div class="sum" id="lkHowBody"></div>
+    </details>
+    <details class="card lkStats" id="lkStats" hidden>
+      <summary><span>Статистика</span><svg class="dChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+      <div id="lkStatsBody"></div>
+      <div class="lkDownload">
+        <button class="jLnk" id="lkTable"></button>
+        <p id="lkTableNote"></p>
+      </div>
+    </details>
   </div>
 
   <!-- ДАННЫЕ -->
@@ -7221,356 +7245,292 @@ setInterval(function(){
 },30000);
 
 /* ═══════════ СВЯЗИ ═══════════
-   Всё считается детерминированно, без модели: ранги, Спирмен,
-   p по t-распределению, поправка Бенджамини–Хохберга, текст по шаблонам. */
+   Дневник и ответы обновляем только при внешнем вызове paint().
+   Фильтры и переходы используют уже собранный слой с его кэшем периодов. */
 var LK=(function(){
-/* ═══════════ КАЛЬКУЛЯТОР СВЯЗЕЙ ═══════════
-   Всё считается детерминированно: ранги, Спирмен, p по t-распределению,
-   поправка Бенджамини–Хохберга. Текст собирается из шаблонов по готовым
-   числам — модель не нужна, придумать ей нечего. */
-function mean(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
-function median(a){var s=a.slice().sort(function(x,y){return x-y});return s.length?s[Math.floor(s.length/2)]:null}
-function ranks(a){
-  var idx=a.map(function(v,i){return [v,i]}).sort(function(p,q){return p[0]-q[0]}),r=new Array(a.length);
-  for(var i=0;i<idx.length;){var j=i;while(j+1<idx.length&&idx[j+1][0]===idx[i][0])j++;
-    var avg=(i+j)/2+1;for(var k=i;k<=j;k++)r[idx[k][1]]=avg;i=j+1}
-  return r;
-}
-function pearson(x,y){
-  var n=x.length,mx=mean(x),my=mean(y),sxy=0,sxx=0,syy=0;
-  for(var i=0;i<n;i++){sxy+=(x[i]-mx)*(y[i]-my);sxx+=(x[i]-mx)*(x[i]-mx);syy+=(y[i]-my)*(y[i]-my)}
-  return sxx&&syy?sxy/Math.sqrt(sxx*syy):0;
-}
-function spearman(x,y){return pearson(ranks(x),ranks(y))}
-function gammaln(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];
-  var y=x,t=x+5.5;t-=(x+.5)*Math.log(t);var s=1.000000000190015;for(var j=0;j<6;j++)s+=c[j]/++y;return -t+Math.log(2.5066282746310005*s/x)}
-function betacf(a,b,x){var qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap,F=1e-30;if(Math.abs(d)<F)d=F;d=1/d;var h=d;
-  for(var m=1;m<=200;m++){var m2=2*m,aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;h*=d*c;
-    aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<F)d=F;c=1+aa/c;if(Math.abs(c)<F)c=F;d=1/d;var del=d*c;h*=del;if(Math.abs(del-1)<3e-7)break}
-  return h}
-function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;
-  var bt=Math.exp(gammaln(a+b)-gammaln(a)-gammaln(b)+a*Math.log(x)+b*Math.log(1-x));
-  return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
-/* двусторонний p для коэффициента r при n наблюдениях */
-function pOfR(r,n){var df=n-2;if(df<1)return 1;var t2=r*r*df/Math.max(1e-12,1-r*r);return ibeta(df/2,.5,df/(df+t2))}
-function shift1(a){return a.map(function(_,i){return i>0?a[i-1]:null})}
-
-var MIN_OBS=14, MIN_GROUP=5, Q_MAX=.10;
-
-/* что с чем сравнивать: отметка из более позднего раздела влияет только на завтра,
-   счётчик дня на утро влияет только вчерашний */
-function featuresFor(sk){
-  var out=[];
-  DB.tags.forEach(function(t){
-    var ser=tagSeries(t),ts=TAG_SEC[t];
-    var lag=sk!=='day'&&ts!=null&&SEC_ORDER[ts]>SEC_ORDER[sk];
-    out.push({kind:'tag',id:'t:'+t,name:t,raw:ser,x:lag?shift1(ser):ser,lag:lag});
-  });
-  DB.counters.forEach(function(c){
-    var ser=cntSeries(c.k),lag=sk!=='day'&&SEC_ORDER[sk]===0;
-    out.push({kind:'cnt',id:'c:'+c.k,name:c.t,raw:ser,x:lag?shift1(ser):ser,lag:lag});
-  });
-  /* счётчики нажатий (креатин, кофе…): был ли хоть один до оценки раздела в тот же день */
-  DB.taps.forEach(function(c){
-    var ser=tapSeries(c.k,sk);
-    out.push({kind:'tag',id:'p:'+c.k,name:c.t,raw:ser,x:ser,lag:false});
-  });
-  /* пропуск приёма из Happy Meal: как отметка своего раздела — поздний раздел влияет на завтра */
-  mealFeats().forEach(function(m){
-    var ser=mealSeries(m.k,ALL),lag=sk!=='day'&&SEC_ORDER[m.k]!=null&&SEC_ORDER[m.k]>SEC_ORDER[sk];
-    out.push({kind:'tag',id:m.id,name:m.t,raw:ser,x:lag?shift1(ser):ser,lag:lag});
-  });
-  return out;
-}
-
-/* одна пара «отметка → шкала»: числа кладутся прямо в объект признака */
-function testPair(f,y,i0,i1){
-  var xs=[],ys=[];
-  for(var i=i0;i<=i1;i++){if(y[i]==null||f.x[i]==null)continue;xs.push(+f.x[i]);ys.push(y[i])}
-  f.n=xs.length;
-  if(f.kind==='tag'){
-    f.on=xs.filter(function(v){return v===1}).length;
-    if(f.n<MIN_OBS||f.on<MIN_GROUP||f.n-f.on<MIN_GROUP){f.skip=true;return f}
-    f.a=mean(ys.filter(function(_,j){return xs[j]===1}));
-    f.b=mean(ys.filter(function(_,j){return xs[j]===0}));
-  } else {
-    if(f.n<MIN_OBS){f.skip=true;return f}
-    var med=median(xs),A=ys.filter(function(_,j){return xs[j]>med}),B=ys.filter(function(_,j){return xs[j]<=med});
-    if(A.length<MIN_GROUP||B.length<MIN_GROUP){f.skip=true;return f}
-    f.a=mean(A);f.b=mean(B);f.avg=mean(xs);
-  }
-  f.r=spearman(xs,ys);f.p=pOfR(f.r,f.n);
-  return f;
-}
-/* Бенджамини–Хохберг: один вопрос — одно семейство проверок */
-function bh(list){
-  var T=list.filter(function(f){return f.p!=null}).sort(function(a,b){return a.p-b.p}),m=T.length,prev=1;
-  for(var k=m-1;k>=0;k--){prev=Math.min(prev,T[k].p*m/(k+1));T[k].q=prev}
-}
-function isSig(f){return f.q!=null&&f.q<Q_MAX}
-
-/* «Что влияло на шкалу»: все отметки и занятия против одной шкалы */
-function analyze(mk,sk,i0,i1){
-  var y=targetSeries(mk,sk),fs=featuresFor(sk);
-  var days=0;for(var i=i0;i<=i1;i++)if(y[i]!=null)days++;
-  fs.forEach(function(f){testPair(f,y,i0,i1)});
-  bh(fs);
-  var sg=metricNeg(metricOf(mk))?-1:1;     // больше — хуже: рост шкалы — это «мешало»
-  return {
-    days:days,
-    all:fs,
-    help:fs.filter(function(f){return isSig(f)&&f.r*sg>0}).sort(function(a,b){return Math.abs(b.r)-Math.abs(a.r)}),
-    hurt:fs.filter(function(f){return isSig(f)&&f.r*sg<0}).sort(function(a,b){return Math.abs(b.r)-Math.abs(a.r)}),
-    unclear:fs.filter(function(f){return f.skip||(f.q!=null&&!isSig(f)&&Math.abs(f.r)>=.15)})
-  };
-}
-/* «На что влияла отметка»: одна отметка против всех шкал во всех разделах */
-function analyzeFeature(fid,i0,i1){
-  var rows=[];
-  DB.sections.forEach(function(s){ markedScales(s.k).map(function(m){return m.k}).forEach(function(mk){
-    var f=featuresFor(s.k).filter(function(x){return x.id===fid})[0];
-    if(!f) return;
-    f.mk=mk; f.sk=s.k;
-    testPair(f,targetSeries(mk,s.k),i0,i1);
-    rows.push(f);
-  })});
-  bh(rows);
-  return {
-    all:rows,
-    up:rows.filter(function(f){return isSig(f)&&f.r>0}).sort(function(a,b){return b.r-a.r}),
-    down:rows.filter(function(f){return isSig(f)&&f.r<0}).sort(function(a,b){return a.r-b.r}),
-    flat:rows.filter(function(f){return f.p!=null&&!isSig(f)}),
-    few:rows.filter(function(f){return f.skip})
-  };
-}
-
-/* ═══════════ ТЕКСТ ИЗ ЧИСЕЛ ═══════════ */
-var ACC={energy:'энергию',mood:'настроение',focus:'внимание',calm:'спокойствие',drive:'мотивацию'};
-var DAT={energy:'энергии',mood:'настроению',focus:'вниманию',calm:'спокойствию',drive:'мотивации'};
-var WHEN={wake:'утром',am:'после первой еды',pm:'после обеда',eve:'перед сном',day:'за день'};
-function plural(n,f){var a=n%10,b=n%100;return f[(a===1&&b!==11)?0:(a>=2&&a<=4&&(b<10||b>=20))?1:2]}
-function wordOf(m,v){ if(isStep(m)) return stepWord(m,v); return m.w[Math.round((v-SMIN)/(SMAX-SMIN)*(m.w.length-1))] }
-function strength(r){var x=Math.abs(r);return x>=.4?3:x>=.25?2:1}
-/* доля шкалы от середины до края: до трети — слабая связь, до двух третей — заметная, дальше — сильная */
-function devPos(r){var a=Math.abs(r),p=a<.25?a/.25/3:(a<.4?1/3+(a-.25)/.15/3:2/3+Math.min(1,(a-.4)/.4)/3);
-  return Math.max(.05,Math.min(1,p))}
-
-function sentenceOf(f,m,sk){
-  var wa=wordOf(m,f.a),wb=wordOf(m,f.b),pre,rest;
-  if(f.kind==='tag'){
-    pre=f.lag?(sk==='wake'?'Наутро после этого':'На следующий день'):'В такие дни';
-    rest='в остальные';
-  } else {
-    pre=f.lag?'Если накануне больше обычного':'Когда больше обычного';
-    rest=f.lag?'если меньше':'когда меньше';
-  }
-  if(wa===wb){
-    var adv=['чуть','заметно','намного'][strength(f.r)-1];
-    return pre+(f.kind==='cnt'?', ':' ')+m.t.toLowerCase()+' '+adv+' '+(f.a>f.b?'выше':'ниже');
-  }
-  return pre+' — чаще «'+wa+'», '+rest+' — «'+wb+'»';
-}
-function metaOf(f){
-  if(f.kind==='tag') return f.on+' '+plural(f.on,['день','дня','дней'])+' из '+f.n;
-  return 'в среднем '+fmtH(f.avg);
-}
-function cap(t){return t.charAt(0).toUpperCase()+t.slice(1)}
-function summaryFeature(res,f0){
-  var all=res.up.concat(res.down);
-  if(!all.length) return 'Заметной связи «'+f0.name+'» ни с одним ощущением за этот период нет.';
-  function part(list){
-    var top=list.slice().sort(function(a,b){return Math.abs(b.r)-Math.abs(a.r)});
-    var txt=top.slice(0,3).map(function(x){return metricOf(x.mk).t.toLowerCase()+' '+whenOf(x.sk)+' '+(x.r>0?'выше':'ниже')}).join(', ');
-    var k=top.length-3;return k>0?txt+' и ещё '+k+' '+plural(k,['ощущение','ощущения','ощущений']):txt;
-  }
-  var same=all.filter(function(x){return !x.lag}),next=all.filter(function(x){return x.lag}),out=[];
-  var isTag=f0.kind==='tag';
-  if(res.up.length&&res.down.length) out.push('Влияние разнонаправленное.');
-  if(same.length) out.push((isTag?'В такие дни ':'Когда больше обычного, ')+part(same)+'.');
-  if(next.length) out.push((isTag?'На следующий день ':'Если накануне больше обычного, ')+part(next)+'.');
-  return out.join(' ');
-}
-function summaryOf(res,mk,sk,m){
-  var nm=datOf(mk)+' '+whenOf(sk), parts=[];
-  if(res.hurt[0]) parts.push('Сильнее всего '+nm+' мешало — «'+res.hurt[0].name+'».');
-  if(res.help[0]) parts.push((res.hurt[0]?'Больше всего помогало':'Сильнее всего '+nm+' помогало')+' — «'+res.help[0].name+'».');
-  return parts.join(' ');
-}
-
-/* ── индекс по дням: пересобирается на каждый рендер, данные меняются ── */
-var keys=[],ALL=[],REC=[],SEC_ORDER={},TAG_SEC={};
-function rebuild(){
-  keys=Object.keys(DB.days).sort();
-  ALL=[];REC=[];SEC_ORDER={};TAG_SEC={};
-  if(!keys.length) return;
-  for(var d=parse(keys[0]),last=parse(keys[keys.length-1]);d<=last;d.setDate(d.getDate()+1)) ALL.push(new Date(d));
-  REC=ALL.map(function(d){return DB.days[isoD(d)]||null});
-  DB.sections.forEach(function(s,i){SEC_ORDER[s.k]=i;(s.tags||[]).forEach(function(t){if(TAG_SEC[t]==null)TAG_SEC[t]=s.k})});
-}
-function isoD(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function parse(s){var p=String(s).split('-');return new Date(+p[0],p[1]-1,+p[2])}
-var MID=(SMIN+SMAX)/2;
-var MON=['янв','февр','мар','апр','мая','июн','июл','авг','сент','окт','нояб','дек'];   /* короткая дата «24 нояб», как в iOS (решение 24.11.2026) */
-function ru(d){return d.getDate()+' '+MON[d.getMonth()]}
-function ruRange(a,b){var full=function(d){return d.getDate()+' '+MONG[d.getMonth()]};   /* период — полными месяцами: «18–24 ноября» */
- return a.getMonth()===b.getMonth()?(a.getDate()===b.getDate()?full(a):a.getDate()+'–'+full(b)):full(a)+' – '+full(b)}
-function fmtH(min){var H=Math.floor(min/60),M=Math.round((min-H*60)/5)*5;if(M===60){H++;M=0}
-  return (H?H+' ч':'')+(H&&M?' ':'')+(M||!H?M+' мин':'')}
-function metricOf(k){return DB.metrics.filter(function(m){return m.k===k})[0]}
-function secOf(k){return DB.sections.filter(function(s){return s.k===k})[0]}
-/* отметка: true — стояла, false — раздел заполнен, но её нет, null — про этот день неизвестно */
-function tagSeries(t){
-  var ts=TAG_SEC[t];
-  return REC.map(function(e){
-    if(!e) return null;
-    var cp=e.cp||{},hit=Object.keys(cp).some(function(s){return ((cp[s]||{}).tags||{})[t]})||!!(e.tags&&e.tags[t]);
-    if(hit) return true;
-    if(ts!=null) return cp[ts]?false:null;
-    return Object.keys(cp).length?false:null;
-  });
-}
-function cntSeries(k){return REC.map(function(e){return e?cntVal(e,k):null})}
-/* нажатие считается, если было до оценки раздела (нажатие без времени — считается);
-   день, где ничего не записано, — неизвестно; записи есть, нажатий нет — «не было» */
-function tapSeries(k,sk){
-  return REC.map(function(e){
-    if(!e) return null;
-    var a=((e.taps||{})[k])||[], c=sk!=='day'?(e.cp||{})[sk]:null, lim=c&&c.time?mealMin(c.time):null;
-    if(a.some(function(x){ var t=mealMin(x.t); return lim==null||t==null||t<=lim })) return true;
-    return Object.keys(e.cp||{}).length||a.length?false:null;
-  });
-}
-function targetSeries(mk,sk){var M0=metricByKey(mk);return REC.map(function(e,i){
-  if(!e) return null; var d=ALL[i]?isoD(ALL[i]):null;   // v46: каждая отметка — по своей шкале
-  if(sk!=='day'){var c=e.cp[sk];return c&&c[mk]!=null?markV(M0,d,c[mk]):null}
-  var v=[];DB.sections.forEach(function(s){if(secHasScale(s,mk)){var c=e.cp[s.k];if(c&&c[mk]!=null)v.push(markV(M0,d,c[mk]))}});
-  return v.length?mean(v):null})}
-function whenOf(sk){
-  if(sk==='day') return 'за день';
-  var s0=secOf(sk); if(s0&&s0.w) return s0.w;
-  if(WHEN[sk]) return WHEN[sk];
-  var s=secOf(sk);return s?'— '+s.t.toLowerCase():'';
-}
-function accOf(mk){var m=metricOf(mk);return (m&&m.a)||ACC[mk]||(m?m.t.toLowerCase():'')}
-function datOf(mk){var m=metricOf(mk);return (m&&m.d)||DAT[mk]||(m?m.t.toLowerCase():'')}
-/* ═══ АНАЛИЗ: градации и фазы ═══ */
-var FREQ=['нет','редко','иногда','часто','регулярно'];
-/* окно булевых значений (null — день без записи) → слово */
-function freqWord(win,raw){
-  var got=win.filter(function(x){return x!=null});
-  if(got.length<4) return null;
-  var on=got.filter(Boolean).length, p=on/got.length;
-  if(!on) return 'нет';   // не отмечал — значит «нет»
-  /* серии подряд: сколько отметок пришлось на серии от 3 дней и есть ли паузы от 3 дней */
-  var run=0,gap=0,maxGap=0,inLong=0,longRuns=0;
-  got.concat([false]).forEach(function(x){
-    if(x){run++;gap=0} else { if(run>=3){inLong+=run;longRuns++} run=0; gap++; maxGap=Math.max(maxGap,gap) }
-  });
-  if(p>=.8&&maxGap<=2) return 'регулярно';
-  /* серии с паузами: внутри считается отдельно (raw — 'цикл'), но словом это тоже «иногда» */
-  if(p>=.25&&p<.75&&longRuns>=2&&inLong/on>=.75&&maxGap>=3) return raw?'цикл':'иногда';
-  if(p>=.5) return 'часто';
-  if(p>=.2) return 'иногда';
-  return 'редко';
-}
-var AMT=['меньше обычного','обычно','больше обычного'];
-function amtWord(win,norm){
-  var got=win.filter(function(x){return x!=null});
-  if(got.length<4) return null;
-  var m=got.reduce(function(a,b){return a+b},0)/got.length;
-  if(m>norm*1.15) return 'больше обычного';
-  if(m<norm*.85) return 'меньше обычного';
-  return 'обычно';
-}
-/* series: массив значений по дням (bool/число/null); kind 'tag'|'cnt'
-   → [{a,b,word}] индексы включительно */
-function phasesOf(series,kind,half,minLen){
-  half=half||4; minLen=minLen||7;
-  var norm=null;
-  if(kind==='cnt'){var s=series.filter(function(x){return x!=null}).sort(function(a,b){return a-b});norm=s[Math.floor(s.length/2)]||1}
-  var words=series.map(function(_,i){
-    var win=series.slice(Math.max(0,i-half),i+half+1);
-    if(kind!=='tag') return amtWord(win,norm);
-    /* серии видны только в широком окне, частота — в узком */
-    var wide=freqWord(series.slice(Math.max(0,i-7),i+8),true);
-    return wide==='цикл'?'иногда':freqWord(win);
-  });
-  for(var i=0;i<words.length;i++) if(words[i]==null) words[i]=words[i-1]||words.find(function(w){return w});
-  var runs=[];
-  words.forEach(function(w,i){ var r=runs[runs.length-1]; if(r&&r.word===w) r.b=i; else runs.push({a:i,b:i,word:w}) });
-  /* короткие куски поглощает более длинный сосед */
-  var changed=true;
-  while(changed&&runs.length>1){
-    changed=false;
-    var k=-1,len=1e9;
-    runs.forEach(function(r,j){var l=r.b-r.a+1; if(l<minLen&&l<len){len=l;k=j}});
-    if(k>=0){
-      var L=runs[k-1],R=runs[k+1],to;
-      if(!L) to=R; else if(!R) to=L; else to=(L.b-L.a)>=(R.b-R.a)?L:R;
-      if(to===L) L.b=runs[k].b; else R.a=runs[k].a;
-      runs.splice(k,1); changed=true;
-      for(var j=runs.length-1;j>0;j--) if(runs[j].word===runs[j-1].word){runs[j-1].b=runs[j].b;runs.splice(j,1)}
-    }
-  }
-  if(kind==='tag'){
-    /* слово периода сверяется с тем, что в нём на самом деле: ни одной отметки — «нет», хоть одна — не «нет» */
-    runs.forEach(function(r){ var seg=series.slice(r.a,r.b+1),on=seg.some(function(x){return x===true}),known=seg.some(function(x){return x!=null});
-      if(r.word==='нет'&&on) r.word='редко'; else if(r.word!=='нет'&&!on&&known) r.word='нет' });
-    for(var q=runs.length-1;q>0;q--) if(runs[q].word===runs[q-1].word){runs[q-1].b=runs[q].b;runs.splice(q,1)}
-  }
-  return runs;
-}
-/* ═══════════ ЭКРАН ═══════════ */
-var LEVEL={'нет':-1,'редко':0,'иногда':1,'часто':3,'регулярно':4,'меньше обычного':0,'обычно':1,'больше обычного':4};
-var OPL=[.04,.08,.12,.17,.24];                 // заливка полосы периода: чем чаще, тем светлее
-var SHORT={'меньше обычного':'меньше','больше обычного':'больше'};
-var MONG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-var LCHEV='<svg class="rowChev go" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+var S={mode:'pair',metric:null,sec:null,feat:null,period:'all',from:null,to:null,back:null,view:'steps',freq:null,zoom:null,bar:null};
+var D,A,marks,view,PC=null,G={};
+var TEXT=DayLinksAnswers.TEXT;
+var groups={tag:'Отметки',time:'Занятия',tap:'Счётчики',meal:'Еда · Happy Meal'};
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function $(id){return document.getElementById(id)}
-
-var S={mode:'pair',metric:null,sec:null,feat:null,period:'all',from:null,to:null,back:null,view:'steps',freq:null,zoom:null,bar:null};
-
-function metricsWithSections(){
-  return DB.metrics.filter(function(m){return DB.sections.some(function(s){return secHasScale(s,m.k)})});
-}
-function featList(){
-  return DB.tags.map(function(t){return {v:'t:'+t,t:t}})
-    .concat(DB.counters.map(function(c){return {v:'c:'+c.k,t:c.t}}))
-    .concat(DB.taps.map(function(c){return {v:'p:'+c.k,t:c.t}}))
-    .concat(mealFeats().map(function(m){return {v:m.id,t:m.t}}));
-}
-function scopesOf(mk){
-  var secs=DB.sections.filter(function(s){return secHasScale(s,mk)});
-  var o=secs.map(function(s){return [s.k,s.t]});
-  if(secs.length>1) o.push(['day','В среднем за день']);
-  return o;
+function parse(s){var p=String(s).split('-');return new Date(+p[0],p[1]-1,+p[2])}
+var MON=['янв','февр','мар','апр','мая','июн','июл','авг','сент','окт','нояб','дек'];
+function ru(d){return d.getDate()+' '+MON[d.getMonth()]}
+function period(){
+  if(S.period==='all') return {kind:'all'};
+  if(S.period!=='custom') return {kind:'last',n:+S.period};
+  var from=isoOf(S.from),to=isoOf(S.to);
+  return {kind:'dates',from:from>to?to:from,to:from>to?from:to};
 }
 function validate(){
-  var ms=metricsWithSections();
-  if(!ms.length) return false;
-  if(!ms.some(function(m){return m.k===S.metric})) {S.metric=ms[0].k;S.sec=null}
-  var ok=scopesOf(S.metric);
-  if(!ok.some(function(o){return o[0]===S.sec})) S.sec=ok[0][0];
-  var fl=featList();
-  if(!fl.length) {if(S.mode!=='in')S.mode='in';S.feat=null}
-  else if(!fl.some(function(f){return f.v===S.feat})) S.feat=fl[0].v;
-  if(!S.from||!S.to){S.from=ALL[0];S.to=ALL[ALL.length-1]}
-  return true;
+  if(!D.metrics.some(function(m){return m.k===S.metric})) {S.metric=D.metrics[0].k;S.sec=null}
+  var scopes=D.scopes(S.metric);
+  if(!scopes.some(function(o){return o.sk===S.sec})) S.sec=scopes[0].sk;
+  if(!marks.length){S.mode='in';S.feat=null;S.back=null}
+  else if(!marks.some(function(f){return f.id===S.feat})) S.feat=marks[0].id;
+  if(!S.from||!S.to){S.from=D.days[0];S.to=D.days[D.N-1]}
+  return scopes;
 }
-function span(){
-  var L=ALL.length;
-  if(S.period==='all') return [0,L-1];
-  if(S.period==='custom'){
-    var a=0,b=L-1,i;
-    for(i=0;i<L;i++) if(ALL[i]>=S.from){a=i;break}
-    for(i=L-1;i>=0;i--) if(ALL[i]<=S.to){b=i;break}
-    return [Math.min(a,b),Math.max(a,b)];
+function toTop(){document.querySelector('[data-screen="links"]').scrollTop=0}
+function resetPair(){S.zoom=null;S.freq=null}
+function showPair(o){
+  S.back={mode:S.mode,feat:S.feat,metric:S.metric,sec:S.sec,period:S.period,from:S.from,to:S.to};
+  S.mode='pair';S.feat=o.fid;S.metric=o.mk;S.sec=o.sk;
+  resetPair();redraw();toTop();
+}
+$('lkBack').onclick=function(){
+  Object.assign(S,S.back);S.back=null;resetPair();redraw();toTop();
+};
+$('lkMode').onchange=function(){S.mode=this.value;S.back=null;resetPair();redraw()};
+$('lkMetric').onchange=function(){S.metric=this.value;S.sec=null;resetPair();redraw()};
+$('lkSec').onchange=$('lkScope').onchange=function(){S.sec=this.value;redraw()};
+$('lkFeat').onchange=function(){S.feat=this.value;resetPair();redraw()};
+$('lkPeriod').onchange=function(){S.period=this.value;S.zoom=null;redraw()};
+$('lkFrom').onchange=function(){if(this.value){S.from=parse(this.value);S.zoom=null;redraw()}};
+$('lkTo').onchange=function(){if(this.value){S.to=parse(this.value);S.zoom=null;redraw()}};
+$('lkView').onchange=function(){S.view=this.value;select('lkView',S.view);pairChart()};
+$('lkFreq').onclick=function(e){
+  var b=e.target.closest('[data-freq]');if(!b)return;
+  S.freq=b.dataset.freq;drawFreq();pairChart();
+};
+$('lkReset').onclick=function(){S.zoom=null;pairChart()};
+$('lkHistList').onclick=function(e){
+  var b=e.target.closest('[data-show]');if(!b||!PC)return;
+  var p=view.history[b.dataset.show];
+  S.freq=p.word;S.zoom=[p.a,p.b+1];drawFreq();pairChart();
+  $('lkPeriodicity').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+function option(value,name){return '<option value="'+esc(value)+'">'+esc(name)+'</option>'}
+function select(id,value,html){
+  var el=$(id);
+  if(html!=null) el.innerHTML=html;
+  el.value=value;
+  $(id+'Txt').textContent=el.selectedIndex>=0?el.options[el.selectedIndex].textContent:'';
+}
+function drawFilters(scopes){
+  select('lkMode',S.mode);
+  $('lkFeatRow').classList.toggle('off',S.mode==='in');
+  $('lkMetricRow').classList.toggle('off',S.mode==='out');
+  $('lkSecRow').classList.toggle('off',S.mode!=='in');
+  select('lkMetric',S.metric,D.metrics.map(function(m){return option(m.k,m.t)}).join(''));
+  select('lkFeat',S.feat,Object.keys(groups).map(function(k){
+    var items=marks.filter(function(f){return f.group===k});
+    return items.length?'<optgroup label="'+groups[k]+'">'+items.map(function(f){return option(f.id,f.name)}).join('')+'</optgroup>':'';
+  }).join(''));
+  var opts=scopes.map(function(o){return option(o.sk,o.name)}).join('');
+  select('lkSec',S.sec,opts);
+  $('lkSecPill').classList.toggle('fixed',scopes.length<2);
+  if(S.mode==='pair'){
+    select('lkScope',S.sec,opts);
+    $('lkScopeLbl').textContent=$('lkMetricTxt').textContent;
+    $('lkScopePill').classList.toggle('fixed',scopes.length<2);
+    select('lkView',S.view);
   }
-  return [Math.max(0,L-(+S.period)),L-1];
+  select('lkPeriod',S.period);
+  $('lkDatesRow').classList.toggle('off',S.period!=='custom');
+  $('lkFromTxt').textContent=ru(S.from);$('lkToTxt').textContent=ru(S.to);
+  $('lkFrom').value=isoOf(S.from);$('lkTo').value=isoOf(S.to);
 }
-function whenLong(sk){if(sk==='day')return 'в среднем за день';var s0=secOf(sk);if(s0&&s0.w)return s0.w;if(WHEN[sk])return WHEN[sk];var s=secOf(sk);return s?'в разделе «'+s.t+'»':''}
-/* 15.12.2026 (Астамур): подписи внутри svg (графики) — на языке приложения; по-русски ничего не меняется */
+function paint(){
+  var layers=dayLinks();
+  D=layers.data;A=layers.answers;marks=D.marks();
+  redraw();
+}
+function redraw(){
+  var empty=!D.N||!D.metrics.length,scopes=empty?null:validate();
+  var pair=!empty&&S.mode==='pair';
+  PC=null;view=null;
+  $('lkFilters').hidden=empty;
+  $('lkPair').hidden=!pair;$('lkListWrap').hidden=pair;
+  $('lkBack').hidden=!(pair&&S.back);
+  $('lkHow').hidden=empty;
+  if(empty){
+    $('lkTitle').textContent='Связи';
+    $('lkSum').textContent=D.N?TEXT.screenNoScales:TEXT.screenNoRecords;
+    $('lkLists').textContent='';
+    drawStats(null);
+    return;
+  }
+  drawFilters(scopes);
+  var P=period();
+  if(pair){
+    view=A.pair(S.feat,S.metric,S.sec,P);
+    drawPair(view);
+    drawStats(view.none?null:A.pairStats(S.feat,S.metric,S.sec,P));
+  }else{
+    var byScale=S.mode==='in';
+    view=byScale?A.byScale(S.metric,S.sec,P):A.byMark(S.feat,P);
+    drawList(view,byScale);
+    drawStats(view.none?null:A.listStats(byScale?{mk:S.metric,sk:S.sec}:{fid:S.feat},P));
+  }
+}
+window.addEventListener('resize',function(){
+  if(!document.querySelector('[data-screen="links"].on'))return;
+  if(PC){fitFreq();pairChart()}else if(view&&!view.none)barKeep();
+});
+
+function para(t){return '<p>'+esc(t)+'</p>'}
+function warning(v){
+  return '<div class="lkWarn"><div>'+esc(v.warn)+'</div>'+(v.med?'<div>'+esc(v.med)+'</div>':'')+'</div>';
+}
+$('lkHowBody').innerHTML=TEXT.how.map(para).join('');
+$('lkTable').textContent=TEXT.tableBtn;
+$('lkTableNote').textContent=TEXT.tableNote;
+$('lkTable').onclick=function(){
+  var t=A.table(period());if(!t)return;
+  var text=DayLinksAnswers.csv(t.rows);
+  var f=shareableFile(t.file,text,'text/csv')||new File([text],t.file,{type:'text/csv'});
+  jrGive(f,'Таблица передана');
+};
+function drawStats(stats){
+  $('lkStats').hidden=!stats;
+  $('lkStatsBody').innerHTML=stats?stats.blocks.map(function(b){
+    return (b.title?'<h4 class="lkStatHead">'+esc(b.title)+'</h4>':'')+
+      (b.sub?'<p class="lkStatSub">'+esc(b.sub)+'</p>':'')+'<dl>'+b.rows.map(function(row){
+        return '<div><dt>'+esc(row[0])+'</dt><dd>'+esc(row[1])+
+          row.slice(2).map(function(t){return '<small>'+esc(t)+'</small>'}).join('')+'</dd></div>';
+      }).join('')+'</dl>';
+  }).join('')+stats.notes.map(para).join(''):'';
+}
+
+/* ── Списки по шкале и по отметке ── */
+function heading(t){return '<div class="eyebrow"><span>'+esc(t)+'</span></div>'}
+function card(html){return '<div class="card flatBox">'+html+'</div>'}
+function pairButton(t,g,i){
+  return '<button class="lkShow" data-group="'+g+'" data-item="'+i+'">'+esc(t)+'</button>';
+}
+function markNames(items,g,all){
+  var more=!all&&items.length>5;
+  var names=(more?items.slice(0,4):items).map(function(it,i){return pairButton(it.name,g,i)}).join(', ');
+  return names+(more?' <button class="lkShow" data-more="'+g+'">и ещё '+(items.length-4)+'</button>':'');
+}
+function scaleRows(items,g){
+  return items.map(function(it,i){
+    return '<div>'+(g==null?esc(it.t):pairButton(it.t,g,i))+' <span class="lkMuted">'+esc(it.whens.join(', '))+'</span></div>';
+  }).join('');
+}
+function periodsHtml(v,byScale){
+  if(!v.periods.length)return card(esc(v.perNote));
+  return card('<div>'+esc(v.perLead)+'</div>'+v.periods.map(function(g,i){
+    return byScale?'<div>'+esc(g.label)+': <span>'+markNames(g.items,i,false)+'</span></div>':
+      '<div>'+esc(g.word)+':</div>'+scaleRows(g.items,i);
+  }).join(''));
+}
+function otherGroup(title,items,note,byScale){
+  if(!items.length)return '';
+  var names=byScale?items.map(function(it){return esc(it.name)}).join(', '):scaleRows(items);
+  return heading(title)+card(names+'<small>'+esc(note)+'</small>');
+}
+function drawList(v,byScale){
+  $('lkTitle').textContent=v.title;
+  $('lkSum').textContent=v.head;
+  var html='';
+  if(!v.none){
+    if(v.empty)html=card(esc(v.empty));
+    else html=heading('По дням')+(v.bars.length?barsHtml(v.bars):card(esc(v.dayNote)))+
+      heading('По периодам')+periodsHtml(v,byScale)+warning(v)+
+      otherGroup('Без заметной разницы',byScale?v.flat:v.flatBy,v.flatNote,byScale)+
+      otherGroup('Мало дней',byScale?v.few:v.fewBy,v.fewNote,byScale);
+  }
+  $('lkLists').innerHTML=html;
+  barKeep();
+}
+$('lkLists').onclick=function(e){
+  var b=e.target.closest('button');if(!b||!view)return;
+  var d=b.dataset;
+  if(d.more!=null){b.parentNode.innerHTML=markNames(view.periods[d.more].items,d.more,true);return}
+  if(d.item!=null){showPair(view.periods[d.group].items[d.item].open);return}
+  if(d.detail!=null){showPair(view.bars.find(function(it){return it.id===S.bar}).open);return}
+  if(d.bar==null)return;
+  S.bar=d.bar;
+  $('lkLists').querySelectorAll('.lkBCol').forEach(function(c){
+    c.classList.toggle('on',c===b);c.setAttribute('aria-pressed',String(c===b));
+  });
+  var txt=$('lkBTxt');
+  txt.innerHTML=bTxtHtml(view.bars.find(function(it){return it.id===S.bar}));
+  txt.classList.remove('lkFade');void txt.offsetWidth;txt.classList.add('lkFade');
+  barKeep(true);
+};
+$('lkLists').addEventListener('scroll',function(e){if(e.target.classList.contains('lkBScroll'))barHint()},true);
+
+function bTxtHtml(it){
+  var meta=[it.meta,it.note].filter(Boolean).join(' ');
+  return '<b>'+esc(it.title)+'</b>'+para(it.text)+(meta?'<p class="lkMuted">'+esc(meta)+'</p>':'')+
+    '<button class="lkShow" data-detail>Подробнее</button>';
+}
+function barsHtml(bars){
+  var up=bars.some(function(it){return it.delta>0}),dn=bars.some(function(it){return it.delta<0});
+  var H=up&&dn?86:112,hU=up?H:66,hD=dn?H:66;
+  var cur=bars.find(function(it){return it.id===S.bar})||bars[0];
+  S.bar=cur.id;
+  var cols=bars.map(function(it){
+    var on=it===cur,h=Math.max(5,Math.round(it.size*H));
+    var bar='<i class="lkBBar" style="height:'+h+'px"></i>';
+    var lab='<span class="lkBLab"><b>'+esc(it.label[0])+'</b>'+(it.label.length>1?'<span>'+esc(it.label[1])+'</span>':'')+'</span>';
+    return '<button class="lkBCol'+(on?' on':'')+'" data-bar="'+esc(it.id)+'" aria-pressed="'+on+'" aria-label="'+esc(it.aria)+'">'+
+      '<span class="lkBU" style="min-height:'+hU+'px">'+(it.delta>0?bar:lab)+'</span>'+
+      '<span class="lkBD" style="min-height:'+hD+'px">'+(it.delta>0?lab:bar)+'</span></button>';
+  }).join('');
+  return '<div class="card lkBars">'+(up?'<div class="lkBAx up">Выше</div>':'')+
+    '<div class="lkBScroll"><div class="lkBRow">'+cols+'</div></div>'+
+    (dn?'<div class="lkBAx dn">Ниже</div>':'')+
+    '<div class="lkBTxt" id="lkBTxt">'+bTxtHtml(cur)+'</div></div>';
+}
+function barHint(){
+  var sc=$('lkLists').querySelector('.lkBScroll');if(!sc)return;
+  sc.classList.toggle('lkTail',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-4);
+  sc.classList.toggle('lkHead',sc.scrollLeft>4);
+}
+function barKeep(smooth){
+  var on=$('lkLists').querySelector('.lkBCol.on');if(!on)return;
+  var sc=on.closest('.lkBScroll'),cr=on.getBoundingClientRect(),sr=sc.getBoundingClientRect();
+  if(cr.left<sr.left+30||cr.right>sr.right-30)
+    sc.scrollBy({left:cr.left-sr.left-(sr.width-cr.width)/2,behavior:smooth?'smooth':'instant'});
+  barHint();
+}
+
+/* ── Одна отметка и одна шкала ── */
+function drawPair(p){
+  $('lkTitle').textContent=p.title;
+  $('lkPeriodicity').hidden=!!p.none;
+  if(p.none){
+    $('lkStory').innerHTML=para(p.none);
+    $('lkChart').textContent=$('lkHistList').textContent=$('lkFreq').textContent='';
+    return;
+  }
+  $('lkStory').innerHTML=(p.total?para(p.total):'')+p.lines.map(para).join('')+
+    '<p class="lkDays">'+esc(p.days.line)+'</p>'+warning(p);
+  $('lkHistList').innerHTML=p.history.map(function(item,k){
+    return '<div class="lkItem"><p class="lkAnchLine"><mark class="lkAnch"><i>'+esc(item.dates)+'</i> · <b>'+esc(item.word)+'</b></mark></p>'+
+      para(item.text)+'<button class="lkShow" data-show="'+k+'">Показать на графике</button></div>';
+  }).join('');
+  PC=p.chart;
+  if(PC.chips.indexOf(S.freq)<0)S.freq=PC.chips[0];
+  drawFreq();pairChart();
+}
+function drawFreq(){
+  $('lkFreq').innerHTML=PC.chips.map(function(w){
+    var on=w===S.freq;
+    return '<button data-freq="'+esc(w)+'"'+(on?' class="on"':'')+' aria-pressed="'+on+'" aria-label="'+esc(w)+'">'+esc(w)+'</button>';
+  }).join('');
+  fitFreq();
+}
+/* Один размер у всех кнопок. Сначала полные слова, затем сокращения для тесного ряда. */
+var FSHORT=[{},{'очень часто':'оч. часто'},{'очень часто':'оч. часто','постоянно':'постоян.'}];
+function fitFreq(){
+  var box=$('lkFreq'),bs=[].slice.call(box.querySelectorAll('button')),j;
+  if(!bs.length||!box.offsetWidth) return;
+  function over(){return bs.some(function(b){return b.scrollWidth>b.clientWidth+.5})}
+  function fit(sz){for(var k=0;k<sz.length;k++){box.style.fontSize=sz[k]+'px';if(!over())return true}return false}
+  function put(j){bs.forEach(function(b){var w=b.getAttribute('data-freq');b.textContent=FSHORT[j][w]||w})}
+  box.classList.add('lkMeasure');box.classList.remove('lkTight');
+  for(j=0;j<FSHORT.length;j++){put(j);if(fit([14,12]))break}
+  if(j===FSHORT.length){put(FSHORT.length-1);box.classList.add('lkTight');fit([12])}
+  box.classList.remove('lkMeasure');
+}
+
 function svgI18n(root){
   var I=window.HappyI18n; if(!I||!I.lang||I.lang==='ru'||!root) return;
   root.querySelectorAll('svg text, svg tspan, svg title').forEach(function(t){
@@ -7579,291 +7539,43 @@ function svgI18n(root){
     var x=I.t(v.replace(/\s+/g,' ').trim()); if(x!==v) t.textContent=x;
   });
 }
-function joinRu(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' и '+a[a.length-1]}
-function dm(d){return d.getDate()+' '+MONG[d.getMonth()]}
-/* род названия шкалы — для окончаний глаголов */
-function gnd(t){t=String(t).toLowerCase();if(/[ая]$/.test(t)||/(ость|есть)$/.test(t))return 'f';if(/[еоё]$/.test(t))return 'n';return 'm'}
-var END={f:{r:'ась',p:'а',o:'она'},n:{r:'ось',p:'о',o:'оно'},m:{r:'ся',p:'',o:'он'}};
-function f1(v){return v==null?'—':(Math.round(v*10)/10).toFixed(1).replace('.',',')}
-function fmtP(p){return p<.001?'p < 0,001':'p = '+String(Math.round(p*1000)/1000).replace('.',',')}
-function toTop(){var sc=document.querySelector('[data-screen="links"]');if(sc)sc.scrollTop=0}
-function resetPair(){S.zoom=null;S.freq=null}
-
-$('lkMode').onchange=function(){S.mode=this.value;S.back=null;resetPair();paint()};
-$('lkMetric').onchange=function(){S.metric=this.value;S.sec=null;resetPair();paint()};
-$('lkSec').onchange=function(){S.sec=this.value;paint()};
-$('lkFeat').onchange=function(){S.feat=this.value;resetPair();paint()};
-$('lkPeriod').onchange=function(){S.period=this.value;S.zoom=null;paint()};
-$('lkFrom').onchange=function(){if(this.value){S.from=parse(this.value);S.zoom=null;paint()}};
-$('lkTo').onchange=function(){if(this.value){S.to=parse(this.value);S.zoom=null;paint()}};
-$('lkScope').onchange=function(){S.sec=this.value;paint()};
-$('lkView').onchange=function(){S.view=this.value;$('lkViewTxt').textContent=selText(this);pairChart()};
-$('lkFreq').onclick=function(e){var b=e.target.closest('[data-freq]');if(!b)return;S.freq=b.getAttribute('data-freq');drawFreq();pairChart()};
-$('lkReset').onclick=function(){S.zoom=null;pairChart()};
-$('lkBack').onclick=function(){S.mode=S.back||'in';S.back=null;resetPair();paint();toTop()};
-/* столбик выбирает связь: под рядом её строка */
-$('lkLists').addEventListener('click',function(e){
-  var c=e.target.closest('[data-bar]');if(!c)return;
-  var R=ROWS[c.getAttribute('data-bar')];if(!R)return;
-  S.bar=c.getAttribute('data-bar');
-  document.querySelectorAll('#lkLists .lkBCol').forEach(function(b){var on=b===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-  var d=$('lkBTxt');d.innerHTML=bTxtHtml(R);
-  d.classList.remove('lkFade');void d.offsetWidth;d.classList.add('lkFade');
-  var sc=c.closest('.lkBScroll'),cr=c.getBoundingClientRect(),sr=sc.getBoundingClientRect();
-  if(cr.left<sr.left||cr.right>sr.right-30) sc.scrollBy({left:cr.left-sr.left-(sr.width-cr.width)/2,behavior:'smooth'});
-});
-$('lkLists').addEventListener('scroll',function(e){if(e.target.classList&&e.target.classList.contains('lkBScroll'))barHint()},true);
-$('lkHistList').addEventListener('click',function(e){
-  var b=e.target.closest('[data-show]');if(!b||!PC)return;
-  var p=PC.ph[+b.getAttribute('data-show')];if(!p)return;
-  var w=Math.max(7,p.b-p.a+5),a0=Math.max(PC.i0,p.a-2);
-  S.freq=p.word;S.zoom=[a0,a0+w];drawFreq();pairChart();
-  $('lkPeriodicity').scrollIntoView({behavior:'smooth',block:'start'});
-});
-
-function selText(sel){return sel.selectedIndex>=0?sel.options[sel.selectedIndex].text:''}
-function drawFilters(){
-  $('lkMode').value=S.mode;$('lkModeTxt').textContent=selText($('lkMode'));
-  $('lkFeatRow').classList.toggle('off',S.mode==='in');
-  $('lkMetricRow').classList.toggle('off',S.mode==='out');
-  $('lkSecRow').classList.toggle('off',S.mode!=='in');
-
-  $('lkMetric').innerHTML=metricsWithSections().map(function(m){
-    return '<option value="'+esc(m.k)+'"'+(S.metric===m.k?' selected':'')+'>'+esc(m.t)+'</option>'}).join('');
-  $('lkMetricTxt').textContent=selText($('lkMetric'));
-
-  var opts=scopesOf(S.metric);
-  $('lkSec').innerHTML=opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(S.sec===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('');
-  $('lkSecTxt').textContent=selText($('lkSec'));
-  $('lkSecPill').classList.toggle('fixed',opts.length<2);
-
-  $('lkFeat').innerHTML='<optgroup label="Отметки">'+DB.tags.map(function(t){
-      return '<option value="t:'+esc(t)+'"'+(S.feat==='t:'+t?' selected':'')+'>'+esc(t)+'</option>'}).join('')+'</optgroup>'+
-    '<optgroup label="Занятия">'+DB.counters.map(function(c){
-      return '<option value="c:'+esc(c.k)+'"'+(S.feat==='c:'+c.k?' selected':'')+'>'+esc(c.t)+'</option>'}).join('')+'</optgroup>'+
-    (DB.taps.length?'<optgroup label="Счётчики">'+DB.taps.map(function(c){
-      return '<option value="p:'+esc(c.k)+'"'+(S.feat==='p:'+c.k?' selected':'')+'>'+esc(c.t)+'</option>'}).join('')+'</optgroup>':'')+
-    (mealFeats().length?'<optgroup label="Еда · Happy Meal">'+mealFeats().map(function(m){
-      return '<option value="'+esc(m.id)+'"'+(S.feat===m.id?' selected':'')+'>'+esc(m.t)+'</option>'}).join('')+'</optgroup>':'');
-  $('lkFeatTxt').textContent=selText($('lkFeat'));
-
-  $('lkPeriod').value=S.period;$('lkPeriodTxt').textContent=selText($('lkPeriod'));
-  $('lkDatesRow').classList.toggle('off',S.period!=='custom');
-  $('lkFromTxt').textContent=ru(S.from);$('lkToTxt').textContent=ru(S.to);
-  $('lkFrom').value=isoD(S.from);$('lkTo').value=isoD(S.to);
-}
-
-/* ── списки «Что влияло на» / «На что влияло» ── */
-var ROWS={};
-function barItem(f,m,sk,title,lab){var id=f.id+'|'+m.k+'|'+sk;ROWS[id]={f:f,m:m,sk:sk,title:title};
-  return {id:id,f:f,m:m,sk:sk,title:title,lab:lab}}
-/* текст выбранного столбика: заголовок и одна фраза, без перехода куда-либо */
-function bTxtHtml(it){return '<b>'+esc(it.title)+'</b><p>'+esc(sentenceOf(it.f,it.m,it.sk))+'</p>'}
-function labHtml(it){return it.lab?'<b>'+esc(it.lab[0])+'</b><span>'+esc(it.lab[1])+'</span>':'<b>'+esc(it.title)+'</b>'}
-/* groups: [{t,cls:'down'|'up',items}]. Один ряд: сильные связи первыми, куда бы они ни шли, —
-   что уходит за край при прокрутке, то слабее. Вверх — «Помогало»/«Выше», вниз — «Мешало»/«Ниже»:
-   эти слова стоят над рядом и под ним. */
-function barsHtml(groups){
-  var all=[],word={};
-  groups.forEach(function(g){if(!g.items.length)return;word[g.cls]=g.t;
-    g.items.forEach(function(it){it.cls=g.cls;it.g=g.t;all.push(it)})});
-  if(!all.length) return '';
-  all.sort(function(a,b){return Math.abs(b.f.r)-Math.abs(a.f.r)});
-  var up=!!word.up,dn=!!word.down,H=up&&dn?86:112,hU=up?H:66,hD=dn?H:66;
-  var cur=all.filter(function(it){return it.id===S.bar})[0]||all[0];
-  S.bar=cur.id;
-  var cols=all.map(function(it){var on=it.id===cur.id,h=Math.max(5,Math.round(devPos(it.f.r)*H));
-    var bar='<i class="lkBBar" style="height:'+h+'px"></i>',lab='<span class="lkBLab">'+labHtml(it)+'</span>';
-    return '<button class="lkBCol'+(on?' on':'')+'" data-bar="'+esc(it.id)+'" aria-pressed="'+on+'" aria-label="'+
-      esc(it.title+': '+it.g.toLowerCase()+', '+['слабая','заметная','сильная'][strength(it.f.r)-1]+' связь')+'">'+
-      '<span class="lkBU" style="height:'+hU+'px">'+(it.cls==='up'?bar:lab)+'</span>'+
-      '<span class="lkBD" style="height:'+hD+'px">'+(it.cls==='up'?lab:bar)+'</span></button>'}).join('');
-  return '<div class="card lkBars">'+(up?'<div class="lkBAx up"><i class="gdot up"></i>'+esc(word.up)+'</div>':'')+
-    '<div class="lkBScroll"><div class="lkBRow">'+cols+'</div></div>'+
-    (dn?'<div class="lkBAx dn"><i class="gdot down"></i>'+esc(word.down)+'</div>':'')+
-    '<div class="lkBTxt" id="lkBTxt">'+bTxtHtml(cur)+'</div></div>';
-}
-/* мягкое затухание у края, за которым в ряду ещё есть столбики */
-function barHint(){var sc=document.querySelector('#lkLists .lkBScroll');if(!sc)return;
-  sc.classList.toggle('lkTail',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-4);
-  sc.classList.toggle('lkHead',sc.scrollLeft>4)}
-/* после перерисовки (например, «‹ К списку») выбранный столбик остаётся на виду */
-function barKeep(){var sc=document.querySelector('#lkLists .lkBScroll');if(!sc)return;
-  var on=sc.querySelector('.lkBCol.on');if(!on)return;
-  if(on.offsetLeft+on.offsetWidth>sc.clientWidth-30) sc.scrollLeft=on.offsetLeft-(sc.clientWidth-on.offsetWidth)/2;
-  barHint()}
-
-function paint(){
-  rebuild();
-  if(!ALL.length||!validate()){
-    $('lkFilters').style.display='none';
-    $('lkBack').hidden=true;$('lkPair').hidden=true;$('lkListWrap').hidden=false;$('lkListStats').hidden=true;
-    $('lkTitle').textContent='Связи';
-    $('lkSum').textContent=!ALL.length?'Пока нет записей. Отмечай оценки несколько дней, и здесь появятся связи.'
-      :'Добавь шкалы к разделам в настройках — сравнивать пока нечего.';
-    $('lkLists').innerHTML='';
-    return;
-  }
-  $('lkFilters').style.display='';
-  drawFilters();
-  ROWS={};
-  var sp=span(),i0=sp[0],i1=sp[1],pair=S.mode==='pair';
-  $('lkBack').hidden=!(pair&&S.back);
-  $('lkPair').hidden=!pair;$('lkListWrap').hidden=pair;$('lkListStats').hidden=false;
-  if(pair) paintPair(i0,i1); else if(S.mode==='in') paintIn(i0,i1); else paintOut(i0,i1);
-}
-
-function fmtQ(q){return q<.001?'q < 0,001':'q = '+String(Math.round(q*1000)/1000).replace('.',',')}
-function fmtR(r){return 'r = '+String(Math.round(r*100)/100).replace('.',',').replace('-','−')}
-function listStats(title,rows,nameOf,i0,i1,days){
-  function row(k,v){return '<div><dt>'+esc(k)+'</dt><dd>'+v+'</dd></div>'}
-  var tested=rows.filter(function(f){return f.p!=null}).sort(function(a,b){return Math.abs(b.r)-Math.abs(a.r)});
-  var few=rows.filter(function(f){return f.skip});
-  var h='<dl>'+row('Период',esc(ruRange(ALL[i0],ALL[i1])))+(days!=null?row('Дней с оценкой',days):'')+row('Проверено связей',tested.length)+'</dl>';
-  if(tested.length) h+='<h4 class="lkStatHead">'+esc(title)+'</h4><p class="lkStatSub">связь по дням (Спирмен) · q — с поправкой на число проверок</p><dl>'+
-    tested.map(function(f){return row(nameOf(f),fmtR(f.r)+' · '+fmtQ(f.q)+'<small>'+esc(metaOf(f))+'</small>')}).join('')+'</dl>';
-  if(few.length) h+='<p>Мало дней для сравнения: '+esc(few.map(nameOf).join(', '))+'.</p>';
-  h+='<p>В «Мешало» и «Помогало» попадают связи с q < 0,10. Сила связи по r: слабая — до 0,25, заметная — до 0,4, сильная — от 0,4.</p>'+
-     '<p>Столбики: вверх — выше, вниз — ниже. Треть высоты — слабая связь, две трети — заметная, выше — сильная.</p>'+
-     '<p>Вечерняя отметка сравнивается со следующим утром, дневные часы занятий для утренней оценки — со вчерашними.</p>'+
-     '<p>Это совпадения по дням, а не доказанная причина.</p>';
-  $('lkListStatsBody').innerHTML=h;
-}
-function paintIn(i0,i1){
-  var m=metricOf(S.metric),res=analyze(S.metric,S.sec,i0,i1);
-  $('lkTitle').textContent='Что влияло на '+accOf(S.metric)+' '+whenOf(S.sec);
-  var sum=summaryOf(res,S.metric,S.sec,m);
-  if(res.days<MIN_OBS) sum='Для поиска связей нужно хотя бы две недели с оценкой. Возьми период длиннее.';
-  else if(!sum) sum='Явных связей за этот период не видно.';
-  $('lkSum').textContent=sum;
-  var html=barsHtml([{t:'Мешало',cls:'down',items:res.hurt.map(function(f){return barItem(f,m,S.sec,f.name,null)})},
-                     {t:'Помогало',cls:'up',items:res.help.map(function(f){return barItem(f,m,S.sec,f.name,null)})}]);
-  if(res.unclear.length&&res.days>=MIN_OBS)
-    html+='<div class="eyebrow"><span>Пока неясно</span></div><div class="card flatBox">'+
-      res.unclear.map(function(f){return esc(f.name)}).join(', ')+
-      '<small>Разница слабая или дней с отметкой пока мало.</small></div>';
-  $('lkLists').innerHTML=html;barKeep();
-  listStats('По отметкам и занятиям',res.all,function(f){return f.name},i0,i1,res.days);
-}
-
-function paintOut(i0,i1){
-  var res=analyzeFeature(S.feat,i0,i1);
-  var f0=res.down[0]||res.up[0]||res.flat[0]||res.few[0];
-  if(!f0){ var fl=featList().filter(function(x){return x.v===S.feat})[0];
-           f0={name:fl?fl.t:'',kind:S.feat.charAt(0)==='c'?'cnt':'tag'} }
-  $('lkTitle').textContent='На что влияло: «'+f0.name+'»';
-  var tested=res.up.length+res.down.length+res.flat.length;
-  $('lkSum').textContent=tested?summaryFeature(res,f0)
-    :'Дней с этой отметкой и без неё пока мало, сравнивать не с чем. Возьми период длиннее.';
-  function title(f){return metricOf(f.mk).t+' '+whenOf(f.sk)}
-  function item(f){var mm=metricOf(f.mk);return barItem(f,mm,f.sk,title(f),[mm.t,whenOf(f.sk)])}
-  var html=barsHtml([{t:'Ниже',cls:'down',items:res.down.map(item)},{t:'Выше',cls:'up',items:res.up.map(item)}]);
-  if(res.flat.length)
-    html+='<div class="eyebrow"><span>Без заметной разницы</span></div><div class="card flatBox">'+
-      cap(res.flat.map(function(f){return esc(title(f)).toLowerCase()}).join(', '))+
-      '<small>За этот период заметной связи отметки с этими ощущениями нет.</small></div>';
-  $('lkLists').innerHTML=html;barKeep();
-  listStats('По ощущениям',res.all,title,i0,i1,null);
-}
-
-/* ═══════════ СВЯЗЬ МЕЖДУ: одна отметка и одно ощущение ═══════════ */
-var PC=null,G={};
-/* оценки шкалы, которые относятся к дням периода: с поправкой на «наутро»/«вчера» */
-function segVals(y,lag,p){var v=[];for(var i=p.a;i<=p.b;i++){var j=i+lag;if(j<y.length&&y[j]!=null)v.push(y[j])}return v}
-function withMeans(ph,y,lag){return ph.map(function(p){var v=segVals(y,lag,p),h=Math.ceil(v.length/2);
-  return {a:p.a,b:p.b,word:p.word,n:v.length,mu:v.length?mean(v):null,
-          first:h?mean(v.slice(0,h)):null,last:v.length>h?mean(v.slice(h)):null}})}
-function pairCtx(i0,i1){
-  var f=featuresFor(S.sec).filter(function(x){return x.id===S.feat})[0];if(!f)return null;
-  var m=metricOf(S.metric),y=targetSeries(S.metric,S.sec),lag=f.lag?1:0,isTag=f.kind==='tag';
-  var ph=phasesOf(f.raw,isTag?'tag':'cnt').filter(function(p){return p.b>=i0&&p.a<=i1})
-    .map(function(p){return {a:Math.max(p.a,i0),b:Math.min(p.b,i1),word:p.word}});
-  var days=0;for(var i=i0;i<=i1;i++)if(y[i]!=null)days++;
-  return {f:f,m:m,y:y,lag:lag,isTag:isTag,ph:withMeans(ph,y,lag),i0:i0,i1:i1,days:days};
-}
-/* смены частоты: куда при этом сдвигалась шкала */
-function trend(ph){
-  var n=0,same=0,opp=0;
-  for(var k=1;k<ph.length;k++){var A=ph[k-1],B=ph[k];if(A.mu==null||B.mu==null)continue;
-    var df=LEVEL[B.word]-LEVEL[A.word];if(!df)continue;df=df>0?1:-1;
-    var d=B.mu-A.mu,sy=d>.3?1:(d<-.3?-1:0);n++;if(sy===df)same++;else if(sy===-df)opp++}
-  return {n:n,same:same,opp:opp,kind:n>=2&&same/n>=.67?'same':(n>=2&&opp/n>=.67?'opp':'none')};
-}
-function classes(){var seen={},out=[];PC.ph.forEach(function(p){if(!seen[p.word]){seen[p.word]=1;out.push(p.word)}});
-  return out.sort(function(a,b){return LEVEL[b]-LEVEL[a]})}
-
-function paintPair(i0,i1){
-  PC=pairCtx(i0,i1);
-  var m=metricOf(S.metric);
-  var lkT=function(x){return window.HappyI18n?HappyI18n.t(x):x}, lkM=lkT(m.t);   // 15.12.2026: системные названия — на языке приложения, своё человека — как есть
-  $('lkTitle').textContent=(PC?lkT(PC.f.name):'')+' '+lkT('и')+' '+(lkM!==m.t&&HappyI18n.lang==='de'?lkM:lkM.toLowerCase());
-  var opts=scopesOf(S.metric);
-  $('lkScope').innerHTML=opts.map(function(o){return '<option value="'+esc(o[0])+'"'+(S.sec===o[0]?' selected':'')+'>'+esc(o[1])+'</option>'}).join('');
-  $('lkScopeTxt').textContent=selText($('lkScope'));$('lkScopeLbl').textContent=m.t;
-  $('lkScopePill').classList.toggle('fixed',opts.length<2);
-  $('lkView').value=S.view;$('lkViewTxt').textContent=selText($('lkView'));
-  var ok=PC&&PC.days>=MIN_OBS;
-  $('lkPeriodicity').hidden=!ok;$('lkStats').hidden=!ok;
-  if(!ok){
-    $('lkStory').innerHTML='<p>Для этой пары пока мало дней с оценкой: нужно хотя бы две недели записей. Возьми период длиннее или продолжай отмечать.</p>';
-    return;
-  }
-  testPair(PC.f,PC.y,PC.i0,PC.i1);
-  var cl=classes();if(cl.indexOf(S.freq)<0)S.freq=cl[0];
-  drawFreq();pairChart();drawHist();
-  $('lkStory').innerHTML=storyHtml();
-  $('lkStatsBody').innerHTML=statsHtml();
-}
-function drawFreq(){
-  $('lkFreq').innerHTML=classes().map(function(w){var on=w===S.freq;
-    return '<button data-freq="'+esc(w)+'"'+(on?' class="on"':'')+' aria-pressed="'+on+'" aria-label="'+esc(w)+'">'+esc(SHORT[w]||w)+'</button>'}).join('');
-  fitFreq();
-}
-/* подгонка: один размер шрифта на все кнопки (меряется жирным — как у выбранной, чтобы при выборе ничего не прыгало).
-   Сначала полные слова от 13 до 11 px; не влезают — короткое «периодич.»; дальше, при 5–6 кнопках, ещё и «регуляр.» */
-var FSHORT=[{},{'регулярно':'регуляр.'}];
-function fitFreq(){
-  var box=$('lkFreq'),bs=[].slice.call(box.querySelectorAll('button')),j;
-  if(!bs.length||!box.offsetWidth) return;
-  function over(){return bs.some(function(b){return b.scrollWidth>b.clientWidth+.5})}
-  function fit(sz){for(var k=0;k<sz.length;k++){box.style.fontSize=sz[k]+'px';if(!over())return true}return false}
-  function put(j){bs.forEach(function(b){var w=b.getAttribute('data-freq');b.textContent=FSHORT[j][w]||SHORT[w]||w})}
-  box.classList.add('lkMeasure');box.classList.remove('lkTight');
-  for(j=0;j<FSHORT.length;j++){put(j);if(fit([14,12]))break}
-  if(j===FSHORT.length){put(FSHORT.length-1);box.classList.add('lkTight');fit([12])}
-  box.classList.remove('lkMeasure');
-}
-
 /* ── график: полосы периодов, ступени или линия, отметки по дням ── */
-function viewWin(){var a=PC.i0,b=PC.i1+1;if(!S.zoom)return [a,b];
+function viewWin(){var a=PC.a,b=PC.b+1;if(!S.zoom)return [a,b];
   var w=Math.min(S.zoom[1]-S.zoom[0],b-a),va=Math.max(a,Math.min(S.zoom[0],b-w));return [va,va+w]}
 function halo(x,y,t,anchor,size,op,wt){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anchor||'start')+'" font-size="'+(size||12)+
   '" font-weight="'+(wt||400)+'" fill="rgba(255,255,255,'+(op||.75)+')" paint-order="stroke" stroke="rgba(0,110,190,.35)" stroke-width="3">'+esc(t)+'</text>'}
 function pairChart(){
   if(!PC)return;
-  var el=$('lkChart'),W=Math.max(260,el.clientWidth||320),a=PC.i0,b=PC.i1,vw=viewWin(),va=vw[0],vb=vw[1],sp=vb-va;
+  var el=$('lkChart'),W=el.clientWidth||320,a=PC.a,b=PC.b,vw=viewWin(),va=vw[0],vb=vw[1],sp=vb-va;
   var zoomed=!!S.zoom&&sp<(b+1-a)-.01;
-  var H=274,L=2,R=2,T=42,PW=W-L-R,PH=H-T-50,bot=T+PH,m=PC.m,y=PC.y,lag=PC.lag,i;
-  var mLoV=mLo(m),mHiV=mHi(m),mMid=(mLoV+mHiV)/2;   // диапазон своей шкалы, не общий 1–7
+  var H=274,L=2,R=2,T=42,PW=W-L-R,PH=H-T-50,bot=T+PH,axis=PC.axis,y=PC.y,lag=PC.lag,i;
+  var mLoV=axis.lo,mHiV=axis.hi,mMid=(mLoV+mHiV)/2;   // диапазон своей шкалы, не общий 1–7
   G.W=W;G.L=L;G.PW=PW;
   function X(t){return L+(t-va)/sp*PW}
   function Xd(k){return X(k+.5)}
   function Y(v){return T+(mHiV-v)/(mHiV-mLoV)*PH}
   var step=PW/sp,g='<defs><clipPath id="lkcp"><rect x="'+L+'" y="0" width="'+PW+'" height="'+H+'"/></clipPath></defs><g clip-path="url(#lkcp)">';
-  PC.ph.forEach(function(p){
-    var x0=X(p.a),x1=X(p.b+1),w=x1-x0,lv=LEVEL[p.word];
-    if(lv<0) g+='<rect x="'+(x0+1.5)+'" y="'+(T-30.5)+'" width="'+Math.max(0,w-3)+'" height="'+(PH+29)+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-dasharray="4 4"/>';
-    else g+='<rect x="'+x0+'" y="'+(T-32)+'" width="'+w+'" height="'+(PH+32)+'" fill="rgba(255,255,255,'+OPL[lv==null?0:lv]+')"/>';
+  PC.bands.forEach(function(p){
+    var x0=X(p.a),x1=X(p.b+1),w=x1-x0;
+    if(p.none) g+='<rect x="'+(x0+1.5)+'" y="'+(T-30.5)+'" width="'+Math.max(0,w-3)+'" height="'+(PH+29)+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-dasharray="4 4"/>';
+    else g+='<rect x="'+x0+'" y="'+(T-32)+'" width="'+w+'" height="'+(PH+32)+'" fill="rgba(255,255,255,'+p.fill+')"/>';
     if(p.a>a) g+='<line x1="'+x0+'" x2="'+x0+'" y1="'+(T-32)+'" y2="'+bot+'" stroke="rgba(255,255,255,.3)"/>';
-    var vx0=Math.max(x0,L),vx1=Math.min(x1,L+PW),lab=SHORT[p.word]||p.word,on=p.word===S.freq;
+    var vx0=Math.max(x0,L),vx1=Math.min(x1,L+PW),lab=p.word,on=p.word===S.freq;
     var fs=vx1-vx0>=lab.length*6.2+4?12:0;
     if(fs) g+='<text x="'+((vx0+vx1)/2)+'" y="'+(T-13)+'" text-anchor="middle" font-size="'+fs+'" font-weight="'+
       (on?700:600)+'" fill="rgba(255,255,255,'+(on?1:.85)+')">'+esc(lab)+'</text>';
   });
   /* выбранная частота подсвечивается заливкой под ступенью или под линией */
-  PC.ph.forEach(function(p){
+  PC.bands.forEach(function(p){
     if(p.word!==S.freq)return;
-    if(S.view==='steps'){ if(p.mu!=null) g+='<rect x="'+X(p.a)+'" y="'+Y(p.mu)+'" width="'+(X(p.b+1)-X(p.a))+'" height="'+(bot-Y(p.mu))+'" fill="rgba(255,255,255,.26)"/>'; return }
+    if(S.view==='steps'){
+      PC.steps.forEach(function(s){
+        var left=Math.max(s.a,p.a),right=Math.min(s.b,p.b);
+        if(left>right)return;
+        g+='<rect x="'+X(left)+'" y="'+Y(s.value)+'" width="'+(X(right+1)-X(left))+'" height="'+(bot-Y(s.value))+'" fill="rgba(255,255,255,.26)"/>';
+      });
+      return;
+    }
     var s0=p.a+lag,s1=Math.min(b,p.b+lag),seg=[];
     function flush(){ if(!seg.length)return;
       var x0=seg[0][0]===s0?X(s0):Xd(seg[0][0]),x1=seg[seg.length-1][0]===s1?X(s1+1):Xd(seg[seg.length-1][0]);
@@ -7880,39 +7592,51 @@ function pairChart(){
     g+='<path d="'+path+'" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>';
     for(i=a;i<=b;i++) if(y[i]!=null) g+='<circle cx="'+Xd(i).toFixed(1)+'" cy="'+Y(y[i]).toFixed(1)+'" r="'+r+'" fill="#fff"/>';
   } else {
-    var prev=null;
-    PC.ph.forEach(function(p){
-      if(p.mu==null){prev=null;return}
-      var x0=X(p.a)+3,x1=X(p.b+1)-3,yy=Y(p.mu);
-      if(prev!=null) g+='<line x1="'+(x0-3)+'" x2="'+(x0-3)+'" y1="'+prev+'" y2="'+yy+'" stroke="rgba(255,255,255,.7)" stroke-width="1.5" stroke-dasharray="3 3"/>';
-      g+='<line x1="'+x0+'" x2="'+x1+'" y1="'+yy+'" y2="'+yy+'" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>';
-      var wd=wordOf(m,p.mu),vx0=Math.max(x0,L),vx1=Math.min(x1,L+PW);
-      if(vx1-vx0>=wd.length*6.3+6) g+=halo((vx0+vx1)/2,yy-9,wd,'middle',12,.95,700);
-      prev=yy;
+    /* Вначале резервируем место для слов оси, потом ставим приоритетные подписи ступеней. */
+    var labels=[],occupied=[{left:L+4,right:L+4+widthOf(axis.hiWord),y:T+12},
+                            {left:L+4,right:L+4+widthOf(axis.loWord),y:bot-6}];
+    function widthOf(word){return word.length*6.3+6}
+    PC.steps.forEach(function(s,k){
+      var prev=PC.steps[k-1],left=X(s.a),right=X(s.b+1),yy=Y(s.value),pad=Math.min(3,(right-left)/2);
+      if(prev&&prev.b+1===s.a) g+='<line x1="'+left+'" x2="'+left+'" y1="'+Y(prev.value)+'" y2="'+yy+'" stroke="rgba(255,255,255,.7)" stroke-width="1.5" stroke-dasharray="3 3"/>';
+      g+='<line x1="'+(left+pad)+'" x2="'+(right-pad)+'" y1="'+yy+'" y2="'+yy+'" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>';
+      var x0=Math.max(left,L),x1=Math.min(right,L+PW),w=widthOf(s.word);
+      if(x1<=x0||w>PW||(!s.label&&w>x1-x0))return;
+      var x=Math.max(L+w/2,Math.min(L+PW-w/2,(x0+x1)/2));
+      labels.push({x:x,y:yy-T<20?yy+17:yy-9,left:x-w/2,right:x+w/2,word:s.word,priority:s.label});
+    });
+    [true,false].forEach(function(priority){
+      labels.forEach(function(l){
+        if(l.priority!==priority||occupied.some(function(o){
+          return Math.abs(l.y-o.y)<14&&l.left<o.right+3&&o.left<l.right+3;
+        }))return;
+        occupied.push(l);
+        g+=halo(l.x,l.y,l.word,'middle',12,.95,700);
+      });
     });
   }
   /* отметки по дням — растягиваются вместе с графиком */
-  var base=bot+26,bw=Math.max(2,Math.min(12,step*.62)),ser=PC.f.raw,mx=0;
-  if(!PC.isTag) for(i=a;i<=b;i++) if(ser[i]!=null) mx=Math.max(mx,ser[i]);
+  var base=bot+26,bw=Math.max(2,Math.min(12,step*.62)),isTag=PC.kind==='tag',ser=PC.raw,mx=0;
+  if(!isTag) for(i=a;i<=b;i++) if(ser[i]!=null) mx=Math.max(mx,ser[i]);
   for(i=a;i<=b;i++){ var v=ser[i]; if(v==null)continue;
-    if(PC.isTag?v:v>0){ var hh=PC.isTag?10:Math.max(2,10*v/(mx||1));
+    if(isTag?v:v>0){ var hh=isTag?10:Math.max(2,10*v/(mx||1));
       g+='<rect x="'+(Xd(i)-bw/2)+'" y="'+(base-hh)+'" width="'+bw+'" height="'+hh+'" rx="1.5" fill="#fff"/>' }
     else g+='<rect x="'+(Xd(i)-bw/2)+'" y="'+(base-2)+'" width="'+bw+'" height="2" fill="rgba(255,255,255,.45)"/>';
   }
   g+='</g>';
-  g+=halo(L+4,Y(mHiV)+12,wordOf(m,mHiV),'start',12,.7);
-  g+=halo(L+4,bot-6,wordOf(m,mLoV),'start',12,.7);
-  g+='<text x="'+(L+2)+'" y="'+(base+15)+'" font-size="12" fill="rgba(255,255,255,.72)">'+(PC.isTag?'столбик — отмечено':'столбик — время за день')+'</text>';
+  g+=halo(L+4,Y(mHiV)+12,axis.hiWord,'start',12,.7);
+  g+=halo(L+4,bot-6,axis.loWord,'start',12,.7);
+  g+='<text x="'+(L+2)+'" y="'+(base+15)+'" font-size="12" fill="rgba(255,255,255,.72)">'+(isTag?'столбик — отмечено':'столбик — время за день')+'</text>';
   /* даты: края окна, начала месяцев, при приближении — каждую неделю */
-  var d0=Math.max(a,Math.ceil(va-.01)),d1=Math.min(b,Math.floor(vb-.01)),cand=[d0,d1],placed=[];
-  for(i=d0+1;i<d1;i++) if(ALL[i].getDate()===1||(sp<=35&&(i-a)%7===0)) cand.push(i);
+  var d0=Math.max(a,Math.ceil(va-.01)),d1=Math.min(b,Math.floor(vb-.01)),cand=d0===d1?[d0]:[d0,d1],placed=[];
+  for(i=d0+1;i<d1;i++) if(D.days[i].getDate()===1||(sp<=35&&(i-a)%7===0)) cand.push(i);
   cand.sort(function(p,q){return p-q}).forEach(function(k){
     var edge=k===d0||k===d1,x=k===d0?L+2:(k===d1?W-R-2:Xd(k));
     if(!edge&&(placed.some(function(px){return Math.abs(px-x)<46})||x-L<72||L+PW-x<72))return;
     placed.push(x);
-    g+='<text x="'+x+'" y="'+(bot+12)+'" font-size="12" fill="rgba(255,255,255,.85)" text-anchor="'+(k===d0?'start':(k===d1?'end':'middle'))+'">'+ru(ALL[k])+'</text>';
+    g+='<text x="'+x+'" y="'+(bot+12)+'" font-size="12" fill="rgba(255,255,255,.85)" text-anchor="'+(k===d0?'start':(k===d1?'end':'middle'))+'">'+ru(D.days[k])+'</text>';
   });
-  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="height:'+H+'px" role="img" aria-label="'+esc(m.t+' '+whenLong(S.sec))+'">'+g+'</svg>';
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="height:'+H+'px" role="img" aria-label="'+esc(view.title+' '+view.when)+'">'+g+'</svg>';
   svgI18n(el);   // 15.12.2026: переводчик пропускает svg — подписи графика «Связей» переводим здесь
   $('lkReset').hidden=!zoomed;
 }
@@ -7924,7 +7648,7 @@ function pairChart(){
   function plot(){var svg=el.querySelector('svg');if(!svg||!G.W)return null;var r=svg.getBoundingClientRect(),k=r.width/G.W;return {left:r.left+G.L*k,width:G.PW*k}}
   function take(){if(!PC)return;var v=viewWin();snap={va:v[0],vb:v[1],P:list().map(function(p){return {x:p.x,y:p.y}})}}
   function draw(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;pairChart()})}
-  function setView(va,w){var a=PC.i0,b=PC.i1+1,full=b-a;w=Math.max(Math.min(7,full),Math.min(full,w));
+  function setView(va,w){var a=PC.a,b=PC.b+1,full=b-a;w=Math.max(Math.min(7,full),Math.min(full,w));
     va=Math.max(a,Math.min(va,b-w));S.zoom=(w>=full-.01)?null:[va,va+w];draw()}
   el.addEventListener('pointerdown',function(e){ if(!PC)return; pts[e.pointerId]={x:e.clientX,y:e.clientY};var c=list().length;
     if(c===1){moved=0;pinched=false} if(c===2)pinched=true; take(); });
@@ -7945,7 +7669,7 @@ function pairChart(){
       var now=Date.now();
       if(now-lastTap<320){lastTap=0;S.zoom=null;pairChart()}
       else{lastTap=now;var pl=plot();if(pl){var v=viewWin(),t=v[0]+(e.clientX-pl.left)/pl.width*(v[1]-v[0]),k=Math.floor(t);
-        var hit=PC.ph.filter(function(p){return k>=p.a&&k<=p.b})[0];
+        var hit=PC.bands.find(function(p){return k>=p.a&&k<=p.b});
         if(hit&&hit.word!==S.freq){S.freq=hit.word;drawFreq();pairChart()}}}
     }
     if(list().length)take();else snap=null;
@@ -7960,138 +7684,6 @@ function pairChart(){
   },{passive:false});
 })();
 
-/* ── история по периодам: якорь «даты | частота» и что было со шкалой ── */
-function scaleName(){return cap(PC.m.t.toLowerCase())+' '+whenLong(S.sec)}
-function periodText(k){
-  var p=PC.ph[k],E=END[gnd(PC.m.t)],nm=scaleName(),m=PC.m;
-  if(p.n<3) return 'Оценок в этот период почти нет.';
-  if(p.first!=null&&p.last!=null){
-    var wf=wordOf(m,p.first),wl=wordOf(m,p.last),d=p.last-p.first;
-    if(d>.35) return nm+' повышал'+E.r+(wf!==wl?': от «'+wf+'» к «'+wl+'».':', оставаясь на «'+wl+'».');
-    if(d<-.35) return nm+' снижал'+E.r+(wf!==wl?': от «'+wf+'» к «'+wl+'».':', оставаясь на «'+wl+'».');
-  }
-  var prev=k>0?PC.ph[k-1]:null,w=wordOf(m,p.mu);
-  if(prev&&prev.mu!=null){
-    if(p.mu-prev.mu>.45) return nm+' был'+E.p+' выше, чем в предыдущем периоде: «'+w+'».';
-    if(p.mu-prev.mu<-.45) return nm+' был'+E.p+' ниже, чем в предыдущем периоде: «'+w+'».';
-  }
-  return nm+' держал'+E.r+' на одном уровне: «'+w+'».';
-}
-function anch(p){return '<mark class="lkAnch"><i>'+esc(ruRange(ALL[p.a],ALL[p.b]))+'</i> <b>'+esc(p.word)+'</b></mark>'}
-function drawHist(){
-  $('lkHistList').innerHTML=PC.ph.map(function(p,k){
-    return '<div class="lkItem"><p class="lkAnchLine">'+anch(p)+'</p><p>'+esc(periodText(k))+'</p>'+
-      '<button class="lkShow" data-show="'+k+'">Показать на графике</button></div>'}).join('');
-}
-
-/* ── «В общем»: вывод первой фразой, дальше ход по периодам словами ── */
-function actOf(p){
-  if(PC.isTag) return p.word==='нет'?'отметки не было':'отметка стояла '+p.word;
-  return 'времени на «'+PC.f.name+'» уходило '+(p.word==='обычно'?'как обычно':p.word);
-}
-function storyHtml(){
-  var m=PC.m,E=END[gnd(m.t)],t=trend(PC.ph),nm=scaleName(),mn=m.t.toLowerCase(),fn='«'+PC.f.name+'»',lead;
-  if(!t.n) lead=PC.isTag?'Частота отметки за этот период почти не менялась — по периодам сравнивать не с чем.'
-                        :'Время на '+fn+' всё это время было примерно одинаковым — по периодам сравнивать не с чем.';
-  else if(t.kind==='same') lead=PC.isTag?nm+' повторял'+E.p+' изменения в отметках.'
-                                        :nm+' менял'+E.r+' вместе с '+fn+': больше времени — выше, меньше — ниже.';
-  else if(t.kind==='opp') lead=nm+' менял'+E.r+' наоборот: когда '+(PC.isTag?'отметок становилось больше':'на '+fn+' уходило больше времени')+', '+E.o+' снижал'+E.r+'.';
-  else if(t.n===1) lead=(PC.isTag?'Частота отметки':'Время на '+fn)+' заметно менял'+(PC.isTag?'ась':'ось')+' всего один раз — этого мало, чтобы увидеть повторение.';
-  else lead='Повторяющейся картины пока не видно: '+mn+' '+whenLong(S.sec)+' менял'+E.r+' независимо от '+(PC.isTag?'отметок':fn)+'.';
-  var sents=[],prevMu=null;
-  PC.ph.forEach(function(p,k){
-    var head=k?'С '+dm(ALL[p.a])+' ':(PC.ph.length>1?'Сначала ':'Всё это время '),act=actOf(p);
-    if(p.mu==null){sents.push(head+act+', оценок в это время почти нет.');prevMu=null;return}
-    var w=wordOf(m,p.mu),tail;
-    if(prevMu==null) tail=mn+' держал'+E.r+' на «'+w+'»';
-    else { var d=p.mu-prevMu,pw=wordOf(m,prevMu);
-      if(d>.45) tail=w!==pw?mn+' поднял'+E.r+' до «'+w+'»':mn+' стал'+E.p+' выше, хотя остал'+E.r+' на «'+w+'»';
-      else if(d<-.45) tail=w!==pw?mn+' опустил'+E.r+' до «'+w+'»':mn+' стал'+E.p+' ниже, хотя остал'+E.r+' на «'+w+'»';
-      else if(d>.15) tail=mn+' стал'+E.p+' чуть выше';
-      else if(d<-.15) tail=mn+' стал'+E.p+' чуть ниже';
-      else tail=mn+' почти не изменил'+E.r; }
-    sents.push(head+act+(k?' — ':', ')+tail+'.');
-    prevMu=p.mu;
-  });
-  var paras=[[lead].concat(sents.slice(0,2))];
-  for(var k=2;k<sents.length;k+=2) paras.push(sents.slice(k,k+2));
-  /* то же ощущение в другое время дня: есть ли там такая же картина */
-  if(t.kind==='same'||t.kind==='opp'){
-    var like=[],unlike=[];
-    scopesOf(S.metric).forEach(function(o){ var sc=o[0]; if(sc===S.sec)return;
-      var f2=featuresFor(sc).filter(function(x){return x.id===S.feat})[0];if(!f2)return;
-      var t2=trend(withMeans(PC.ph,targetSeries(S.metric,sc),f2.lag?1:0));
-      if(!t2.n)return;(t2.kind===t.kind?like:unlike).push(whenLong(sc)) });
-    var c=[];
-    if(like.length) c.push('Похожая картина — '+joinRu(like)+'.');
-    if(unlike.length) c.push(cap(joinRu(unlike))+' такой картины нет.');
-    if(c.length) paras.push(c);
-  }
-  var f=PC.f;
-  if(!f.skip&&f.p!=null&&f.p<.05){var d=sentenceOf(f,m,S.sec);paras.push(['По дням: '+d.charAt(0).toLowerCase()+d.slice(1)+'.'])}
-  return paras.map(function(p){return '<p>'+esc(p.join(' '))+'</p>'}).join('');
-}
-
-/* ── «Статистика»: все числа только здесь ── */
-function statsHtml(){
-  var a=PC.i0,b=PC.i1,f=PC.f,m=PC.m,y=PC.y,i;
-  function row(k,v){return '<div><dt>'+esc(k)+'</dt><dd>'+v+'</dd></div>'}
-  var nd=0,yes=0,no=0,both=0,mins=[];
-  for(i=a;i<=b;i++){ if(REC[i])nd++; var v=f.raw[i];
-    if(PC.isTag){ if(v===true)yes++; else if(v===false)no++ } else if(v!=null) mins.push(v);
-    var j=i+PC.lag; if(v!=null&&j<y.length&&y[j]!=null) both++ }
-  var t=trend(PC.ph);
-  var h='<dl>'+row('Период',esc(ruRange(ALL[a],ALL[b])))+row('Дней с записями',nd)+
-    (PC.isTag?row('С отметкой / без',yes+' / '+no)+row('Без записи раздела',(b-a+1)-yes-no)
-             :row('В среднем за день',esc(mins.length?fmtH(mean(mins)):'—')))+
-    row('Дней с обеими записями',both)+row('Периодов',PC.ph.length)+'</dl>';
-  h+='<h4 class="lkStatHead">Смены частоты</h4><dl>'+row('Всего',t.n)+row('Шкала сдвигалась в ту же сторону',t.same)+row('В обратную',t.opp)+'</dl>';
-  h+='<h4 class="lkStatHead">По периодам</h4><p class="lkStatSub">'+esc((PC.isTag?'дни с отметкой':'время за день')+' · '+
-      m.t.toLowerCase()+' '+whenLong(S.sec)+' в среднем, '+rangeTxt(m))+'</p><dl>'+
-    PC.ph.map(function(p){ var r=f.raw.slice(p.a,p.b+1),left;
-      if(PC.isTag) left=r.filter(function(v){return v===true}).length+' из '+r.filter(function(v){return v!=null}).length;
-      else { var c=r.filter(function(v){return v!=null}); left=c.length?fmtH(mean(c)):'—' }
-      var halves=p.first!=null&&p.last!=null&&Math.abs(p.last-p.first)>.35?'<small>'+f1(p.first)+' → '+f1(p.last)+'</small>':'';
-      return row(ruRange(ALL[p.a],ALL[p.b])+' · '+p.word,esc(left)+' · '+f1(p.mu)+halves) }).join('')+'</dl>';
-  h+='<h4 class="lkStatHead">Сравнение по дням</h4><dl>'+
-    (f.skip||f.r==null?row('Разница','мало дней для сравнения')
-      :row(PC.isTag?'С отметкой / без':'Больше обычного / меньше',f1(f.a)+' / '+f1(f.b))+
-       row('Связь по дням','r = '+String(Math.round(f.r*100)/100).replace('.',',')+' · '+fmtP(f.p)))+'</dl>';
-  if(isStep(m)){
-    var lvs=[];for(var q=m.lo;q<=m.hi;q++)lvs.push(q);
-    h+='<h4 class="lkStatHead">Деления шкалы</h4><dl>'+lvs.map(function(q){return row(stepWord(m,q),numTxt(m,q))}).join('')+'</dl>';
-  } else {
-  var Lw=m.w.length,st=(SMAX-SMIN)/(Lw-1);
-  h+='<h4 class="lkStatHead">Слова шкалы</h4><dl>'+m.w.map(function(w,k){var lo=SMIN+(k-.5)*st,hi=SMIN+(k+.5)*st;
-    return row(w,k===0?'до '+f1(hi-.05):(k===Lw-1?'от '+f1(lo+.05):f1(lo+.05)+'–'+f1(hi-.05)))}).join('')+'</dl>';
-  }
-  h+='<p>Ступени — среднее оценок за период. Точки на линии — оценки по дням. Под средним — первая и вторая половина периода, если оценка внутри него заметно менялась.</p>'+
-     '<p>«В среднем за день» — среднее оценок всех разделов, где есть эта шкала.</p>'+
-     '<p>Отметка из более позднего раздела сравнивается со следующим днём, часы занятий для утренней оценки — со вчерашними.</p>'+
-     '<p>День без записи раздела не считается днём без отметки. Это совпадения по дням, а не доказанная причина.</p>';
-  return h;
-}
-
-window.addEventListener('resize',function(){
-  var scr=document.querySelector('[data-screen="links"]');
-  if(scr&&scr.classList.contains('on')) paint();
-});
-/* Для бота (Астамур, 10.12.2026): «что влияет на самочувствие» — те же связи, что на экране, за всё время.
-   Шкала в нескольких разделах — берём среднее за день. Только связи с q < 0,10, сильные первыми. */
-function findings(mk){
-  rebuild();
-  var rows=[];
-  if(!ALL.length) return rows;
-  DB.metrics.forEach(function(m){
-    if(mk&&m.k!==mk) return;
-    var sc=scopesOf(m.k); if(!sc.length) return;
-    var sk=sc[sc.length-1][0], res=analyze(m.k,sk,0,ALL.length-1);
-    res.help.concat(res.hurt).forEach(function(f){
-      rows.push({name:f.name,metric:m.t,text:sentenceOf(f,m,sk),meta:metaOf(f),r:f.r});
-    });
-  });
-  return rows.sort(function(a,b){return Math.abs(b.r)-Math.abs(a.r)});
-}
 /* Вид экрана по разговору с ботом: v={view:'pair'|'scale'|'mark'|…, mk, sk, fid, period:{kind:'all'|'last'|'dates',n,from,to}}.
    Чего в v нет, остаётся как было; чего у человека уже нет, поправит validate(). */
 function open(v){
@@ -8112,10 +7704,8 @@ function open(v){
   }
   resetPair();
 }
-return {paint:paint,findings:findings,open:open};
-
+return {paint:paint,open:open};
 })();
-window.DayLinkFindings=function(mk){ return LK.findings(mk) };
 function renderLinks(){
   var scr=document.querySelector('[data-screen="links"]');
   if(!scr||!scr.classList.contains('on')) return;   // считаем только когда экран открыт
