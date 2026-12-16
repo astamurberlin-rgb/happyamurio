@@ -1,6 +1,7 @@
-/* Amurio Meal · каталог «Дичь» 1.0.0 — утверждён Астамуром 11.12.2026: 131 позиция, 14 групп, на 100 г съедобной части.
+/* Amurio Meal · каталог «Дичь» — 1.0.0 утверждён Астамуром 11.12.2026 (131 позиция); 1.1.0 (16.12.2026) — плюс 10 расчётов копчёной дичи, 141 позиция. На 100 г съедобной части.
    Файл — запись манифеста «game» ветки meal-libraries (схема amurio-game-catalog/1.0), собран из открытых источников:
-   BLS, USDA, MEXT, CoFID, Ciqual, Livsmedelsverket (Швеция), Matvaretabellen (Норвегия), две научные статьи (CC BY 4.0) и три расчёта.
+   BLS, USDA, MEXT, CoFID, Ciqual, Livsmedelsverket (Швеция), Matvaretabellen (Норвегия), две научные статьи (CC BY 4.0) и расчёты (блюда по рецепту, вяленая и копчёная дичь).
+   Поле карточки aliases (с 1.1.0) — слова поиска: «кабан копчёный», «кабанчик копчёный» и т. п.
    Каталог платный (MealSources.paid): без покупки не читается, в поиске и настройках его нет.
    Позиции, которые уже есть в базах Meal (BLS, USDA, MEXT; Ciqual — когда он подключён), второго продукта не создают:
    существующая карточка получает слова поиска и отметку «Входит в «Дичь»», состав у неё прежний, из базы ничего не удаляется.
@@ -46,7 +47,7 @@ function makeFood(c,input){
    recipe:calc?calc.recipe:null,method:calc?calc.method:null,calibration:calc?calc.calibration:null,note:note},
   sourceNotes:'На 100 г съедобной части. '+(c.status==='calc'?'Расчёт по рецепту. ':(s.base||c.source)+'. ')+note};
  P().project(f);
- f.w=words(title+' дичь '+c.group+' '+(c.source_name||''));
+ f.w=words(title+' дичь '+c.group+' '+(c.source_name||'')+' '+(Array.isArray(c.aliases)?c.aliases.join(' '):''));
  return f;
 }
 function ingest(input){
@@ -102,8 +103,8 @@ function load(force){
 }
 function counts(){var extra=Object.keys(spare).length;return {own:foods.length,members:memberIds.length-extra,later:extra,total:foods.length+memberIds.length}}
 function settingsHTML(){
- var c=counts(),status=state==='ok'?c.total+' позиция: оленина, косуля, лось, северный олень, кабан, заяц, утка, фазан, куропатка, вальдшнеп и блюда из дичи.':state==='loading'?'Загрузка каталога…':state==='fail'?'Каталог не загрузился. Сохранённые записи доступны.':'Каталог загрузится при первом поиске.';
- return '<h3>'+TITLE+'</h3><p>Вся дичь в одном месте. '+status+'</p><p>'+(LIB.version?'Версия '+esc(LIB.version)+' ('+esc([LIB.author,LIB.date].filter(Boolean).join(', '))+'). ':'')+'Источники: BLS (Германия), USDA (США), MEXT (Япония), CoFID (Великобритания), Ciqual (Франция), Livsmedelsverket (Швеция), Matvaretabellen (Норвегия), две научные статьи с открытой лицензией и три расчёта по рецепту. Значения на 100 г съедобной части. Неизвестное значение — не ноль.</p>';
+ var c=counts(),status=state==='ok'?c.total+' позиция: оленина, косуля, лось, северный олень, кабан, заяц, утка, фазан, куропатка, вальдшнеп, копчёная дичь и блюда из дичи.':state==='loading'?'Загрузка каталога…':state==='fail'?'Каталог не загрузился. Сохранённые записи доступны.':'Каталог загрузится при первом поиске.';
+ return '<h3>'+TITLE+'</h3><p>Вся дичь в одном месте. '+status+'</p><p>'+(LIB.version?'Версия '+esc(LIB.version)+' ('+esc([LIB.author,LIB.date].filter(Boolean).join(', '))+'). ':'')+'Источники: BLS (Германия), USDA (США), MEXT (Япония), CoFID (Великобритания), Ciqual (Франция), Livsmedelsverket (Швеция), Matvaretabellen (Норвегия), две научные статьи с открытой лицензией и расчёты: блюда по рецепту, вяленая и копчёная дичь. Значения на 100 г съедобной части. Неизвестное значение — не ноль.</p>';
 }
 function membershipHTML(f){var m=member(f);return m&&on()&&state==='ok'?'<p class="happy-note">Входит в «'+TITLE+'»'+(norm(m.titleRu)!==norm(f.n)?' как «'+esc(m.titleRu)+'»':'')+'.'+(m.note?' '+esc(m.note):'')+'</p>':''}
 function infoHTML(f){

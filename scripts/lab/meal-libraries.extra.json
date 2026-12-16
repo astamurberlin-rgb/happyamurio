@@ -1,0 +1,13 @@
+{
+ "game": {
+  "version": "1.1.0",
+  "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/ce9bdb0d1c1e4e756208d4d360a900c91c3eb198/data/game-1.1.0.json",
+  "encoding": "json",
+  "bytes": 213923,
+  "sha256": "b9d6965c9428dbf4499fe999ba9586da31e59f1e17bff88f4c6582ff2795117f",
+  "foodCount": 141,
+  "ownCards": 40,
+  "notes": "data/GAME.md",
+  "firstReader": "Meal 34.82"
+ }
+}
