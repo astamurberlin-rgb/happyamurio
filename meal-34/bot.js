@@ -881,20 +881,24 @@ var MealBot=(function(){
         var wOnly=/^\s*((копч[её]н|вялен)[а-я]*)\s*$/.exec(norm(String(c.text||'').replace(/\d+([,.]\d+)?|(^|\s)(г|гр|грамм[а-я]*|кг|мл|шт|штук[а-я]*)(?=\s|$)/g,' ')));
         if(wOnly){ l.fid=null; l.alts=[]; l.st='none'; l.methodOnly=/^копч/.test(wOnly[2])?'копчёное':'вяленое'; l.methodWord=wOnly[1] }
         var wm=/(^|[^а-я])(копч[её]н|вялен)/.exec(norm(c.text)), fM=FOODS[l.fid||(l.st==='pick'&&l.alts||[])[0]];
-        if(wm&&!l.methodOnly&&(l.st==='ok'||l.st==='pick')&&fM){ var mSt=wm[2].slice(0,4), mHead=function(n){ var w=norm(n).split(/[^a-zа-я]+/).filter(function(x){ return x&&!/^(мясо|филе|фарш|дичь|дик[а-я]*)$/.test(x) })[0]||''; return w.replace(/(ятина|атина|ина|ья|ь|я|а|ы|и)$/,'') }, mHd=mHead(fM.n);   // голова по корню без общих слов: «Дичь, кабан, дикая» и «Кабанина» — «кабан», «Мясо дикой утки» и «Утка» — «утк»
+        /* голова по корню без общих слов: «Дичь, кабан, дикая», «Кабанина» и сказанное «кабан» — «кабан»; «лось» = «лосятина»; «Мясо дикой утки» и «Утка» — «утк» */
+        var mHead=function(n){ var w=norm(n).split(/[^a-zа-я]+/).filter(function(x){ return x&&!/^(мясо|филе|фарш|дичь|дик[а-я]*|сыро|горяч[а-я]*|холодн[а-я]*|копч[а-я]*|сырокопч[а-я]*|вялен[а-я]*|г|гр|грамм[а-я]*|кг|съел[а-я]*|ел[а-я]*)$/.test(x) })[0]||''; return w.replace(/(ятина|атина|ина|ья|ь|я|а|ы|и)$/,'') };
+        if(wm&&!l.methodOnly&&(l.st==='ok'||l.st==='pick'||l.st==='none')&&!(fM&&/копч|вялен/.test(norm(fM.n)))){ var mSt=wm[2].slice(0,4), mHd=mHead(c.text);
           var mAll=Object.keys(FOODS).map(function(k){ return {id:k,n:FOODS[k]&&FOODS[k].n} }).filter(function(x){ return x.n&&!/^bls:/.test(x.id)&&MealSources.available(DB,FOODS[x.id]) });
           if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ mAll.push({code:r[0],n:r[1]}) });
-          mAll=mAll.filter(function(x){ return mHead(x.n)===mHd });
+          mAll=mHd.length>2?mAll.filter(function(x){ return mHead(x.n)===mHd }):[];
           var mHas=mAll.filter(function(x){ return x.id&&norm(x.n).indexOf(mSt)>=0 }).sort(function(a,b){ return a.n.length-b.n.length }).map(function(x){ return x.id }).slice(0,3);
-          /* «утка копчёная»: копчёная утка в базе есть, а поиск ушёл в «мясо утки» — предложить её первой */
-          if(mHd&&!/копч|вялен/.test(norm(fM.n))&&mHas.length){ l.alts=mHas; l.fid=null; l.st='pick'; l.noAuto=mHas.length>1; if(mHas.length===1){ l.fid=mHas[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u) } }
+          /* заголовок строки — название продукта из базы и способ в нужном роде: «Кабанина, копчёная», а не «Кабанина копченый» */
+          var mName=function(){ var mNm=mAll.map(function(x){ return x.n }).filter(function(n){ return !/^(мясо|филе|фарш|дичь|дик)/.test(norm(n)) }).sort(function(a,b){ return a.length-b.length })[0]||(fM&&fM.n)||l.name, mH0=String(mNm).split(/[,(]/)[0].replace(/\s+(с|горяч|холодн|сыр)[а-я]*(\s.*)?$/,'').trim(), mW0=mH0.split(' ')[0], mE=/[ая]$/.test(mW0)?'ая':/[оеё]$/.test(mW0)?'ое':'ый'; return mH0+', '+(mSt==='копч'?'копчён':'вялен')+mE };
+          /* «утка копчёная», «лось копчёный»: копчёное в базе есть, а поиск ушёл в другое — предложить его первым */
+          if(mHas.length){ l.alts=mHas; l.fid=null; l.st='pick'; l.ask=null; l.noAuto=mHas.length>1; l.name=mName(); l.methodName=true; if(mHas.length===1){ l.fid=mHas[0]; l.st='ok'; l.g=gramsFor(l.fid,l.q,l.u) } }
           /* продукт бывает сырым и приготовленным (мясо, дичь), а способа нет: «Копчёного варианта в базе нет. Предлагаю:» */
-          else if(mHd&&!/копч|вялен/.test(norm(fM.n))&&!mAll.some(function(x){ return norm(x.n).indexOf(mSt)>=0 })&&mAll.some(function(x){ return /сыр(ое|ая|ой|ые)(\s|,|$)/.test(norm(x.n)) })){
+          else if(mAll.some(function(x){ return /сыр(ое|ая|ой|ые)(\s|,|$)/.test(norm(x.n)) })){
             var mOrd=[/запеч|в духовке/,/(^|[^а-я])гриле?/,/(^|[^а-я])туш[её]н/,/(^|[^а-я])(обжар|жарен)/,/(^|[^а-я])вар[её]н/];
-            var mRk=function(n){ n=norm(n); if(/сыр(ое|ая|ой|ые)|заморож/.test(n)) return 99; for(var i=0;i<mOrd.length;i++) if(mOrd[i].test(n)) return i; return 99 };
+            var mRk=function(n){ n=norm(n); if(/сыр(ое|ая|ой|ые)|заморож|печень|печёнк|печенк/.test(n)) return 99; for(var i=0;i<mOrd.length;i++) if(mOrd[i].test(n)) return i; return 99 };
             var mSeen={}, mNear=mAll.filter(function(x){ return mRk(x.n)<99 }).sort(function(a,b){ return mRk(a.n)-mRk(b.n)||a.n.length-b.n.length }).filter(function(x){ var r=mRk(x.n); if(mSeen[r]) return false; mSeen[r]=1; return true })
               .map(function(x){ return x.id||(typeof bindTmp==='function'?bindTmp(x.code):null) }).filter(function(id){ return id&&FOODS[id]&&MealSources.available(DB,FOODS[id]) }).slice(0,3);
-            if(mNear.length){ l.alts=mNear; l.fid=null; l.st='pick'; l.noAuto=true; l.methodMiss=mSt==='копч'?'Копчёного':'Вяленого'; var mNm=mAll.map(function(x){ return x.n }).filter(function(n){ return !/^(мясо|филе|фарш|дичь|дик)/.test(norm(n)) }).sort(function(a,b){ return a.length-b.length })[0]||fM.n, mH0=String(mNm).split(/[,(]/)[0].replace(/\s+с\s.*$/,'').trim(), mW0=mH0.split(' ')[0], mE=/[ая]$/.test(mW0)?'ая':/[оеё]$/.test(mW0)?'ое':'ый'; l.name=mH0+', '+(mSt==='копч'?'копчён':'вялен')+mE } } }
+            if(mNear.length){ l.alts=mNear; l.fid=null; l.st='pick'; l.ask=null; l.noAuto=true; l.methodMiss=mSt==='копч'?'Копчёного':'Вяленого'; l.name=mName(); l.methodName=true } } }
         if(c.unsure&&r.lines.length===1){ var al=[l.fid].concat(l.alts||[]).filter(function(x,i,a){ return x&&a.indexOf(x)===i }); if(al.length>1||missingKind&&al.length){ l.alts=al; l.fid=null; l.st='pick'; l.noAuto=true; l.missingKind=missingKind } }   // «того соуса» — какой, спросить
         if(c.range&&c.range[0]!==c.range[1]) l.range=c.range;
         if(l.st!=='none'&&l.explicit&&l.u==='г'&&l.q<=10&&c.noUnit&&!(c.range&&c.range[0]!==c.range[1])){ l.count=l.q; l.explicit=false;
@@ -1678,7 +1682,7 @@ var MealBot=(function(){
     return '<button type="button" class="mlIco draftReplace clarifyReplace" data-clarify-replace="'+id+'" aria-controls="search-'+id+'" aria-expanded="false" aria-label="Заменить: '+esc(title)+'">'+ROW_REPLACE+'</button>';
   }
   function pendingFoodRow(S,q){
-    var l=q.line, title=l.fid?foodName(l):l.methodMiss&&l.name?cap(l.name):cap(q.heard||l.name||l.raw);   // «Кабанина, копчёная», а не «Кабанина копченый»
+    var l=q.line, title=l.fid?foodName(l):l.methodName&&l.name?cap(l.name):cap(q.heard||l.name||l.raw);   // «Кабанина, копчёная», а не «Кабанина копченый»
     if(!l.fid&&l.ask==='pick'){
       var noun=portionData.portion_followup.titles[nrm(title).trim()];
       if(noun) title=cap(noun);
