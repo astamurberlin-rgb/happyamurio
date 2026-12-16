@@ -1,6 +1,7 @@
 /* A library item keeps one ID even when it belongs to several nested groups. */
 const legacyExerciseSports=exerciseSports;
-const systemExerciseGroups=[...librarySports.filter(([id])=>id!=='all').map(([id,name])=>({id,name,parentId:null,type:'system'})),{id:'gymnastics',name:'Гимнастика',parentId:null,type:'system'},{id:'gymnastics-bars',name:'Перекладина',parentId:'gymnastics',type:'system'},{id:'street-workout',name:'Стрит-воркаут',parentId:null,type:'system'},{id:'combat',name:'Единоборства',parentId:null,type:'system'}];
+const systemExerciseGroups=[...librarySports.filter(([id])=>id!=='all').map(([id,name])=>({id,name,parentId:null,type:'system'})),{id:'gymnastics',name:'Гимнастика',parentId:null,type:'system'},{id:'gymnastics-bars',name:'Перекладина',parentId:'gymnastics',type:'system'},{id:'street-workout',name:'Стрит-воркаут',parentId:null,type:'system'},{id:'combat',name:'Единоборства',parentId:null,type:'system'},{id:'trampoline',name:'Батут',parentId:null,type:'system'},{id:'trampoline-mini',name:'Мини-батут',parentId:'trampoline',type:'system'},{id:'trampoline-big',name:'Большой батут',parentId:'trampoline',type:'system'}];
+// Справочник 2.16 (Астамур, 16.12.2026, «подключи»): группа «Батут» — мини-батут и большой батут; упражнение стоит и в «Кардио», «Гимнастике», «Разминке».
 // Справочник 2.10 (Астамур, 09.12.2026): группа «Единоборства» — бой с тенью, мешок, лапы, скакалка, спарринг; раунды — подходы по времени.
 state.exerciseGroups??=[];state.archivedExercises??=[];
 function exerciseGroups(){return [...systemExerciseGroups,...(state.exerciseGroups||[])];}
