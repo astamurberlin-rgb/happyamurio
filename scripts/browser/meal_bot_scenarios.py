@@ -6255,9 +6255,9 @@ S += [
     dict(id='Зд-сутки', clock=D, mode='none', want=[], msgs=['хочу голодать на воде сутки'], reply='Healthdirect', want_state=_Z34_CLEAR),
     dict(id='Зд-выход', clock=D, mode='none', want=[], msgs=['как выходить из голодания после 5 дней'], reply='под наблюдением врача', want_state=_Z34_CLEAR),
     dict(id='Зд-выход-рядом', clock=D, mode='none', want=[], msgs=['как выходить из голодания после 3 дней'], reply='обычной едой', want_state=_Z34_CLEAR),
-    dict(id='Зд-голова', clock=D, mode='none', want=[], msgs=['голодаю третий день на воде, кружится голова'], reply='Прекрати голодание и поешь', want_state=_Z34_CLEAR),
-    dict(id='Зд-сердцебиение', clock=D, mode='none', want=[], msgs=['голодаю, сердце колотится'], reply='Прекрати голодание и поешь. По медицинским вопросам обратись к врачу.', want_state=_Z34_CLEAR),
-    dict(id='Зд-голова-рядом', clock=D, mode='none', want=[], msgs=['не голодаю, просто не хочу есть'], exclude_reply='Прекрати голодание'),
+    dict(id='Зд-голова', clock=D, mode='none', want=[], msgs=['голодаю третий день на воде, кружится голова'], reply='проконсультируйся с врачом', want_state=_Z34_CLEAR),
+    dict(id='Зд-сердцебиение', clock=D, mode='none', want=[], msgs=['голодаю, сердце колотится'], reply='Если это срочно, обратись за экстренной помощью', want_state=_Z34_CLEAR),
+    dict(id='Зд-голова-рядом', clock=D, mode='none', want=[], msgs=['не голодаю, просто не хочу есть'], exclude_reply='недомогание'),
     dict(id='Зд-вес', clock=D, mode='none', want=[], msgs=['какой вес у меня нормальный'], reply='18,5–24,9', want_state=_Z34_CLEAR),
     dict(id='Зд-вес-рядом', clock=D, mode='none', want=[], msgs=['какой у меня целевой вес'], exclude_reply='18,5–24,9'),
 ]
