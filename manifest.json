@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-13.1",
-  "updated": "2026-12-13",
+  "revision": "2026-12-16.1",
+  "updated": "2026-12-16",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -199,13 +199,13 @@
       "notes": "data/USDA-FOUNDATION.md"
     },
     "game": {
-      "version": "1.0.0",
-      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/093cbfb192cf1f0b72b35566ff78d18a757c89a8/data/game-1.0.0.json",
+      "version": "1.1.0",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/824378407781f9bf583d865339b3e8b7824f506b/data/game-1.1.0.json",
       "encoding": "json",
-      "bytes": 180318,
-      "sha256": "fdd5881cf1e4bd976d6c271de36a3ff2f34207a9a5bdd097f9a49f628a977aac",
-      "foodCount": 131,
-      "ownCards": 30,
+      "bytes": 220648,
+      "sha256": "388c5f2eebb5257c954af26476ee812613d622cd016669a1db0a9afed2af4e49",
+      "foodCount": 141,
+      "ownCards": 40,
       "notes": "data/GAME.md",
       "firstReader": "Meal 34.82"
     },
