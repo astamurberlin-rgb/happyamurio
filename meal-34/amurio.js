@@ -222,7 +222,7 @@ function stage(t){var s=document.querySelector('.mlRec span:not(.mlBars)');if(s)
 function recUI(on){
  document.body.classList.toggle('rec',on);window.REC=on?1:null;
  var timer=document.getElementById('mlRecT');if(timer)timer.style.display=on?'none':'';
- if(on)stage('Слушаю…');
+ if(on)stage('Секунду…');   // «Слушаю…» — когда микрофон уже слышит (16.12.2026)
 }
 function setTalk(on,msg){
  talk=on;quiet=0;recUI(on);
@@ -234,11 +234,20 @@ function setTalk(on,msg){
 var STT=true,MIC=null;
 function micStop(){if(!MIC)return;try{MIC.proc.disconnect();MIC.src.disconnect()}catch(e){}try{MIC.stream.getTracks().forEach(function(t){t.stop()})}catch(e){}MIC=null}
 function b64pcm(chunks,rate){
+ /* 16.12.2026: перед понижением частоты — фильтр (раньше брали каждый третий отсчёт, звук для Google искажался) */
  var n=0;chunks.forEach(function(c){n+=c.length});var all=new Float32Array(n),o=0;chunks.forEach(function(c){all.set(c,o);o+=c.length});
- var step=rate/16000,len=Math.floor(n/step),buf=new Uint8Array(len*2);
- for(var i=0;i<len;i++){var v=Math.max(-1,Math.min(1,all[Math.floor(i*step)]||0));var x=v<0?v*0x8000:v*0x7fff;x=x|0;buf[2*i]=x&255;buf[2*i+1]=(x>>8)&255}
- var str='';for(var k=0;k<buf.length;k+=0x8000)str+=String.fromCharCode.apply(null,buf.subarray(k,k+0x8000));return btoa(str);
+ var step=rate/16000,len=Math.floor(n/step),buf=new Uint8Array(len*2),H=step>1?Math.ceil(4*step):0,h=new Float32Array(2*H+1),fc=7200/rate,sum=0;
+ for(var k=-H;k<=H;k++){var x=k===0?2*fc:Math.sin(2*Math.PI*fc*k)/(Math.PI*k);x*=0.54+0.46*Math.cos(Math.PI*k/(H+1));h[k+H]=x;sum+=x}
+ for(k=0;k<h.length;k++)h[k]/=sum||1;
+ var at=function(j){if(!H)return all[j]||0;var s=0;for(var q=-H;q<=H;q++){var v=all[j+q];if(v!==undefined)s+=v*h[q+H]}return s};
+ for(var i=0;i<len;i++){var p=i*step,j=Math.floor(p),f=p-j,v=at(j);if(f>0)v=v*(1-f)+at(j+1)*f;
+  v=Math.max(-1,Math.min(1,v));var y=v<0?v*0x8000:v*0x7fff;y=y|0;buf[2*i]=y&255;buf[2*i+1]=(y>>8)&255}
+ var str='';for(var k2=0;k2<buf.length;k2+=0x8000)str+=String.fromCharCode.apply(null,buf.subarray(k2,k2+0x8000));return btoa(str);
 }
+/* «тук» — можно говорить (16.12.2026) */
+function tone(ac){try{var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.frequency.value=880;o.type='sine';
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+0.1)}catch(e){}}
 /* живой текст и живая волна (07.12.2026, Астамур выбрал «iPhone + Google запасным»):
    микрофон пишет речь всё время; рядом слушает распознавание Safari и показывает слова по ходу речи.
    Safari 2 с речи не дал ни слова — та же запись уходит в Google, и до конца разговора сразу Google (SAF=false). */
@@ -260,55 +269,72 @@ if(!document.getElementById('haikuLiveCss')){var st=document.createElement('styl
  (document.head||document.documentElement).appendChild(st)}
 async function gListen(){
  if(!talk||rec)return;
- rec={stop:micStop};stage('Слушаю…');
- var stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}
+ /* 16.12.2026 (Астамур: «включается поздно, первое слово теряется», говорит издалека, у плиты):
+    «Слушаю…» и «тук» — только когда микрофон и Safari уже слышат; 1,5 с звука до начала речи хранится; порог для тихого голоса ниже;
+    фраза кончается после 2 с тишины, а не на первой паузе Safari; Safari оборвал фразу посередине — вся запись уходит в Google. */
+ rec={stop:micStop};stage('Секунду…');
+ var stream;try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}
  catch(e){rec=null;setTalk(false,'Нет доступа к микрофону: разреши его для amurio.app (Safari → значок «аА» в адресной строке → Настройки веб-сайта → Микрофон).');return}
  if(!talk){stream.getTracks().forEach(function(t){t.stop()});rec=null;return}
  var AC=window.AudioContext||window.webkitAudioContext;if(!window.__hac)window.__hac=new AC();var ac=window.__hac;try{ac.resume()}catch(e){}
- var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),chunks=[],pre=[],spoke=false,lastV=Date.now(),start=Date.now(),spokeAt=0,done=false,floor=0.008;
+ var src=ac.createMediaStreamSource(stream),proc=ac.createScriptProcessor(4096,1,1),rate=ac.sampleRate,PRE=Math.ceil(1.5*rate/4096),MAXN=14.5*rate,
+  chunks=[],pre=[],n=0,spoke=false,loud=0,lastV=0,t0=Date.now(),start=0,spokeAt=0,done=false,floor=0.006,ready=false,quietTill=0,gotAudio=false;
  MIC={stream:stream,src:src,proc:proc};
- /* Safari рядом с записью */
- var sr=null,srText='',srFinal=false,srTries=0;
+ /* Safari рядом с записью: живой текст */
+ var srWant=!!SR&&SAF!==false,sr=null,srText='',srDone='',srAudio=false,srTries=0,srEndAt=0,srGap=false;
  var srKill=function(){var r=sr;sr=null;try{r&&r.abort()}catch(e){}};
+ var goReady=function(){if(ready||done||!talk)return;ready=true;start=Date.now();stage('Слушаю…');if(!spoke){tone(ac);quietTill=start+150}};
+ var maybeReady=function(){if(gotAudio&&(!srWant||srAudio||SAF===false||Date.now()-t0>1500))goReady()};
  var srStart=function(){
   if(!SR||SAF===false||done||!talk)return;
   var r;try{r=new SR()}catch(e){SAF=false;return}
   sr=r;r.lang='ru-RU';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
-  r.onresult=function(e){if(sr!==r||done)return;var t='',fin=false;for(var i=0;i<e.results.length;i++){t+=e.results[i][0].transcript;if(e.results[i].isFinal)fin=true}
-   t=t.trim();if(!t)return;srText=t;SAF=true;live(t);if(fin){srFinal=true;finish(true)}};
-  r.onerror=function(e){if(sr!==r)return;var c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed'||c==='audio-capture'){SAF=false;sr=null}};
+  r.onaudiostart=function(){if(sr!==r)return;srAudio=true;maybeReady()};
+  r.onresult=function(e){if(sr!==r||done)return;var t='';for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+   t=t.trim();if(!t)return;srText=(srDone?srDone+' ':'')+t;SAF=true;live(srText)};
+  r.onerror=function(e){if(sr!==r)return;var c=e&&e.error;if(c==='not-allowed'||c==='service-not-allowed'||c==='audio-capture'){SAF=false;sr=null;maybeReady()}};
   r.onend=function(){if(sr!==r)return;sr=null;if(done)return;
-   if(srText){finish(true);return}          // Safari закончил фразу — берём его текст
-   if(!spoke&&++srTries<=3)srStart()};      // закончил до начала речи — слушает дальше
+   if(srText!==srDone){srDone=srText;srEndAt=Date.now();srStart();return}   // Safari закончил на паузе — слушает дальше, конец фразы решает тишина
+   if(!spoke&&++srTries<=3)srStart()};                                     // закончил до начала речи — слушает дальше
   try{r.start()}catch(e){sr=null;SAF=false}
  };
  var finish=async function(heardSpeech){
   if(done)return;done=true;bars(null);
   var t=srText;srKill();micStop();rec=null;liveDrop();if(!talk){(CTX||DEF()).render();return}
-  if(t){quiet=0;heardText(t);return}        // Safari расслышал — Google не нужен
+  if(t&&!(srGap&&STT)){quiet=0;heardText(t);return}        // Safari расслышал фразу целиком — Google не нужен
   if(!heardSpeech){if(++quiet>=2)setTalk(false,'Разговор голосом выключен: две паузы без слов.');else gListen();return}
   if(SR&&SAF!==true)SAF=false;              // говорил, а Safari молчал — дальше только Google
   stage('Распознаю…');
   var at=await token(),j={};
-  try{var r=await fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify({mode:'stt',text:'stt',audio:b64pcm(chunks,ac.sampleRate),now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}
+  try{var r=await fetch(FN,{method:'POST',headers:hdr(at),body:JSON.stringify({mode:'stt',text:'stt',audio:b64pcm(chunks,rate),now:localNow()})});j=await r.json().catch(function(){return {}})}catch(e){j={error:'нет связи'}}
   if(!talk)return;
-  if(j.error==='no_stt_key'||j.error==='stt_limit'||j.error==='stt_month'||(j.error==='stt'&&j.status===403)){STT=false;if(SR){listen();return}setTalk(false,NOSR);return}   // предел дня или месяца (08.12.2026) — молча на распознавание телефона
+  if(j.error==='no_stt_key'||j.error==='stt_limit'||j.error==='stt_month'||(j.error==='stt'&&j.status===403)){STT=false;if(t){quiet=0;heardText(t);return}if(SR){listen();return}setTalk(false,NOSR);return}   // предел дня или месяца (08.12.2026) — молча на распознавание телефона
+  var g=String(j.text||'').trim();
+  if(!g&&t){quiet=0;heardText(t);return}    // Google не ответил — берём, что расслышал Safari
   if(j.error){setTalk(false,'Распознавание не ответило ('+(j.error==='stt_limit'?'дневной предел 30 минут':esc(String(j.error)))+').');return}
-  t=String(j.text||'').trim();
-  if(!t){speakThen('Не расслышал. Повтори?',gListen);return}
-  heardText(t);
+  if(!g){speakThen('Не расслышал. Повтори?',gListen);return}
+  heardText(g);
  };
  proc.onaudioprocess=function(e){
   if(done)return;var d=e.inputBuffer.getChannelData(0),sum=0;for(var i=0;i<d.length;i++)sum+=d[i]*d[i];var rms=Math.sqrt(sum/d.length),now=Date.now();
+  if(!gotAudio){gotAudio=true;maybeReady()}else if(!ready)maybeReady();
   bars(rms);
   var c=new Float32Array(d);
-  if(!spoke){pre.push(c);if(pre.length>3)pre.shift();if(rms>Math.max(0.02,floor*3)){spoke=true;spokeAt=now;chunks=pre.slice();lastV=now}else floor=floor*0.95+rms*0.05;if(now-start>7000)finish(false);return}
-  chunks.push(c);if(rms>Math.max(0.015,floor*2.2))lastV=now;
+  if(!spoke){
+   pre.push(c);if(pre.length>PRE)pre.shift();
+   var thr=Math.max(0.008,floor*2.5);
+   if(now>=quietTill&&rms>thr)loud++;else{loud=0;floor=floor*0.95+Math.min(rms,0.05)*0.05}
+   if(loud>=2){spoke=true;spokeAt=now;chunks=pre.slice();n=0;chunks.forEach(function(x){n+=x.length});lastV=now;if(!ready)goReady()}
+   else if(ready&&now-start>8000)finish(false);
+   return}
+  chunks.push(c);n+=c.length;var voice=rms>Math.max(0.006,floor*1.8);if(voice)lastV=now;
+  if(voice&&srEndAt&&now-srEndAt>400&&now-lastV<50)srGap=true;     // после конца Safari снова голос — фраза была оборвана
   if(sr&&!srText&&now-spokeAt>2000){SAF=false;srKill()}   // 2 с речи без слов от Safari — дальше пишем для Google
-  if(now-lastV>(srText?1500:1100)||now-start>14000)finish(true);   // Safari даёт слова — чуть дольше ждём его итог
+  if(now-lastV>2000){chunks=chunks.slice(0,Math.max(1,chunks.length-Math.floor(1.6*rate/4096)));finish(true)}   // тишину в конце Google не шлём
+  else if(n>=MAXN)finish(true);
  };
  src.connect(proc);proc.connect(ac.destination);
- srStart();
+ if(srWant)srStart();
 }
 function heardText(t){
  quiet=0;

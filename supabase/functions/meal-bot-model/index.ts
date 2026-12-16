@@ -261,6 +261,23 @@ async function say(gkey: string, text: string, voice: string): Promise<{ audio?:
 const STT_MAX_SEC = 15;
 const STT_PER_DAY_SEC = 1800;
 const STT_PER_MONTH_SEC = 36000;   // 600 минут в месяц — см. месячный предел голоса выше
+/* Подсказка Google, какие слова ждать (16.12.2026, Астамур: «говорю одно, понимает другое»): слова дневника, меры и блюда,
+   которые путались в журнале голоса. Бесплатно, цена запроса та же. Google не принял подсказку — повтор без неё. */
+const STT_PHRASES = [
+  "запиши", "я съел", "я съела", "съел", "выпил", "удали", "замени", "перенеси", "ещё", "на завтрак", "на обед", "на ужин", "перекус",
+  "грамм", "граммов", "грамма", "килограмм", "миллилитров", "литр", "штука", "штуки", "штук", "половину", "четверть", "порцию", "порция",
+  "столовая ложка", "столовую ложку", "чайная ложка", "чайную ложку", "щепотка", "щепотку", "тарелка", "тарелку", "миска", "миску", "стакан", "кружка", "кружку", "чашка", "ломтик", "кусок",
+  "гречка", "гречки", "рис", "овсянка", "каша", "макароны", "паста", "хлеб", "лаваш", "багет", "булка", "картошка", "картофель", "пюре",
+  "куриная грудка", "куриную грудку", "курица", "индейка", "говядина", "свинина", "баранина", "утка", "фарш", "котлета", "колбаса", "ветчина", "копчёное мясо", "сосиски",
+  "рыба", "лосось", "сёмга", "тунец", "креветки", "яйцо", "яйца", "омлет", "яичница",
+  "творог", "сметана", "кефир", "ряженка", "йогурт", "молоко", "сыр", "сливки", "сливочное масло", "оливковое масло", "подсолнечное масло",
+  "капуста", "квашеная капуста", "помидор", "помидоры", "огурец", "огурцы", "лук", "чеснок", "морковь", "свёкла", "перец", "зелень", "салат", "соленья",
+  "яблоко", "банан", "мандарин", "апельсин", "груша", "виноград", "хурма", "гранат", "фейхоа", "орехи", "орешки", "грецкие орехи", "семечки", "сухофрукты",
+  "мёд", "сахар", "сгущёнка", "шоколад", "печенье", "конфета", "варенье",
+  "чай", "кофе", "американо", "капучино", "латте", "компот", "морс", "сок", "вода",
+  "суп", "борщ", "щи", "шурпа", "лагман", "харчо", "плов", "манты", "хинкали", "хачапури", "сациви", "мамалыга", "аджика", "ткемали", "асыдзбал", "соевый соус", "соус",
+  "варёный", "варёная", "жареный", "жареная", "тушёный", "запечённый", "копчёный", "сырой",
+];
 async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   const gkey = Deno.env.get("GOOGLE_TTS_KEY");
   if (!gkey) return reply({ error: "no_stt_key" }, 501);
@@ -274,12 +291,15 @@ async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   try { month = Number(await rpc("meal_stt_month", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
   if (month + sec > STT_PER_MONTH_SEC) return reply({ error: "stt_month", month }, 429);
   let r: Response;
+  const ask = (hints: boolean) => fetch(`https://speech.googleapis.com/v1/speech:recognize?key=${encodeURIComponent(gkey)}`, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode: "ru-RU", model: "latest_short", enableAutomaticPunctuation: true,
+      ...(hints ? { speechContexts: [{ phrases: STT_PHRASES, boost: 8 }] } : {}) }, audio: { content: audio } }),
+    signal: AbortSignal.timeout(15000),
+  });
   try {
-    r = await fetch(`https://speech.googleapis.com/v1/speech:recognize?key=${encodeURIComponent(gkey)}`, {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode: "ru-RU", model: "latest_short", enableAutomaticPunctuation: true }, audio: { content: audio } }),
-      signal: AbortSignal.timeout(15000),
-    });
+    r = await ask(true);
+    if (r.status === 400) r = await ask(false);   // подсказку не приняли — без неё
   } catch { return reply({ error: "stt_unreachable" }, 502); }
   const data = await r.json().catch(() => null);
   if (!r.ok) return reply({ error: "stt", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);
