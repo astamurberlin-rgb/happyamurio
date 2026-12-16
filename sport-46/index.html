@@ -2537,7 +2537,7 @@ button.active-banner{color:var(--happy-ink);font:inherit;text-align:left;cursor:
 /* Карточки тренировок на главной и упражнений в листе тренировки — как виджет калорий (Астамур 03.12.2026: «как виджет делаем»):
    то же стекло 16 %, но за ним размытие 18 и насыщенность ×1,4, тень как у виджета. Было: размытие 12 без насыщенности —
    карточки бледнее виджета. Пунктирные кнопки («Запланировать», «Добавить упражнение») не трогаем. */
-#page .card.section-row:not(.create-workout),#page .card.home-favorite,#page #sport-food-counters>.card,.panel-body .card.wf-plan-card,.panel-body .card.section-row:not(.create-workout),#page .card.sw,.panel-body .card.sw,.sw .sw-itemcard{
+#page .card.section-row:not(.create-workout),#page .card.home-favorite,#page #sport-food-counters>.card,.panel-body .card.wf-plan-card,.panel-body .card.section-row:not(.create-workout),#page .card.sw,.panel-body .card.sw,.sw .card.sw-calcard,.sw .sw-itemcard{
  -webkit-backdrop-filter:blur(18px) saturate(1.4)!important;backdrop-filter:blur(18px) saturate(1.4)!important;box-shadow:0 1px 2px rgba(4,40,80,.05),0 8px 22px rgba(4,40,80,.06)!important}
 /* Виджеты таймеров — цветное матовое стекло (Астамур 03.12.2026): перерыв зелёный, подход фиолетовый; у кружка тонкий контур, кольцо ▶ по центру */
 #rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill,.floating-rest-pill.tp-ghost{background:linear-gradient(180deg,rgba(110,230,205,.86),rgba(60,190,170,.86))!important;border:1px solid rgba(255,255,255,.34)!important;-webkit-backdrop-filter:blur(30px) saturate(1.4)!important;backdrop-filter:blur(30px) saturate(1.4)!important;box-shadow:0 2px 3px rgba(4,40,80,.07),0 12px 30px rgba(4,40,80,.14)!important}
@@ -3576,10 +3576,6 @@ body.tp-stretching #dock{z-index:90}
 .sw-act-rep{background:var(--happy-day-on-bg);color:var(--happy-accent-ink)}
 .sw-act-del{background:var(--happy-danger);color:var(--happy-ink)}
 .sw-itemcard{position:relative;display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-10) var(--happy-space-16);border:var(--happy-size-select-rule) solid var(--happy-line);border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass));transform:translateX(var(--sw-swipe,0));transition:transform var(--happy-motion-swipe-back)}
-/* Карточка занятия голубая, в цвет карточек упражнений (стекло 16 % над синим фоном даёт 70,160,255), плотность 50 % —
-   выбор Астамура 15.12.2026. Значение временно здесь: при выпуске перенести токеном в shared/happy-colors.css и design-system §9. */
-.sw{--sw-session-bg:rgba(70,160,255,.5)}
-.sw-item:not(.is-locked) .sw-itemcard{background:var(--sw-session-bg)}
 .sw-item.is-swiping .sw-itemcard{transition:none}
 .sw-itemcard.is-open{padding-bottom:var(--happy-space-16)}
 .sw-itemhead{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-pill);touch-action:pan-y}
@@ -3589,6 +3585,11 @@ body.tp-stretching #dock{z-index:90}
 .sw-handle{flex:none;width:var(--happy-size-pill);height:var(--happy-size-pill);display:grid;place-items:center;color:var(--happy-ink);cursor:grab;touch-action:none}
 .sw-handle .icon{width:var(--happy-size-drag-icon);height:var(--happy-size-drag-icon)}
 .sw-item.is-locked .sw-itemcard{background:var(--happy-select-hover)}
+/* 16.12 (Астамур, вариант 2 · А): в «Календаре» раздел без общей карточки — календарь в своей карточке,
+   занятия дня под ней тем же стеклом, что упражнения, и берут цвет фона. «Ещё занятие» без пунктира, строкой с плюсом. */
+.sw.is-cal{padding:0!important;background:none;border:0;box-shadow:none}
+.sw-calcard{display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-16)!important;margin:0}
+.sw-cal .sw-more{background:none!important;border:0!important;box-shadow:none!important}
 /* Черточка листа тренировки — как у остальных листов (Астамур, 02.12.2026): прозрачная, прокрученное уходит под неё
    и видно сквозь неё, без полосы фона сверху. Ручка лежит поверх прокрутки, место под неё — отступом сверху. */
 .panel-screen:not(.exercise-panel)>.grip{position:absolute;top:0;left:0;right:0;z-index:3;background:transparent}
@@ -13422,7 +13423,7 @@ function swWidget(t){
  // начало и конец, «До даты», напоминание и длительность, заметка, «В календарь». Только теперь прямо в виджете.
  // 15.12 (Астамур): «Один раз» — один день; на месте «По дням недели» — «Календарь» (дни нажатием, у каждого своё время).
  const one=swDates(id)[0]||null,tab=swTabOf(id);
- const tabs=`<div class="plan-repeat sw-tabs" role="radiogroup" aria-label="Как запланировать">${[['once','Один раз'],['cal','Календарь']].map(([v,n])=>`<label><input type="radio" name="swTab" value="${v}" data-id="${esc(id)}" ${tab===v?'checked':''}><span>${n}</span></label>`).join('')}</div>`;
+ const tabs=swTabsHtml(id,tab);
  const form=tabs+(tab==='cal'?swCalHtml(t):`<form id="schedule-form" class="sw-form" data-id="${esc(id)}" ${one?`data-schedule-id="${esc(one.id)}"`:''}>${scheduleFields(one)}<button type="submit" class="button primary schedule-save">Сохранить</button></form>`);
  const nextBlock=next?`<div class="sw-next"><small>${esc(next.status==='cancelled'?'Отменена':focus===next?'Выбранное занятие':skipped?swCap(ruDateText(skipped.date))+' отменена · ближайшая':next.start.slice(0,10)!==next.date?'Перенесена с '+ruDateText(next.date):'Ближайшая')}</small><b>${esc(swWhen(next))}</b></div><div class="sw-actions"><span class="button sw-move">Перенести${swOverlayInput('datetime-local',next.id,next.start.slice(0,16),'move')}</span>${next.status==='cancelled'?`<button type="button" class="button" data-action="sw-restore" data-id="${esc(next.id)}">Вернуть</button>`:`<button type="button" class="button" data-action="sw-cancel" data-id="${esc(next.id)}">${sportSense('Отменить','занятие')}</button>`}</div>`:'';
  // 12.12 (Астамур): расписание есть — раздел сначала свёрнут в строку «Пн · Ср · Пт, 18:00 · ближайшая …», нажал — раскрылся.
@@ -13440,9 +13441,13 @@ function swWidget(t){
   return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание тренировки</b><small>${esc(sub)}</small></span>${icon('caret-right')}</button></section>`;
  }
  // 15.12 (Астамур): в «Календаре» блок «Ближайшая · Перенести · Отменить» не нужен — есть дни, «Заменить» и «Удалить».
- const title=`<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;
+ const title=swTitleHtml(id);
+ // 16.12 (Астамур, вариант 2): во вкладке «Календарь» календарь — своя карточка, занятия дня — отдельные карточки под ней, как упражнения.
+ if(tab==='cal')return `<section class="sw is-open is-cal" data-sw-template="${esc(id)}">${swCalHtml(t)}</section>`;
  return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}</div>${form+(tab==='cal'?'':nextBlock)}</section>`;
 }
+function swTabsHtml(id,tab){return `<div class="plan-repeat sw-tabs" role="radiogroup" aria-label="Как запланировать">${[['once','Один раз'],['cal','Календарь']].map(([v,n])=>`<label><input type="radio" name="swTab" value="${v}" data-id="${esc(id)}" ${tab===v?'checked':''}><span>${n}</span></label>`).join('')}</div>`;}
+function swTitleHtml(id){return `<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;}
 function swMount(){
  const form=document.querySelector('.sw #schedule-form');if(!form||form.dataset.swMounted)return;form.dataset.swMounted='1';
  setPlanMode(form,'once');mountPlanDrum(form);
@@ -13588,10 +13593,10 @@ function swCalHtml(t){
   listHtml=locked+list.map(x=>`<div class="sw-item" data-k="${x.k}"><div class="sw-acts"><button type="button" class="sw-act-del" data-sw-kill="${x.k}" tabindex="-1">Удалить</button><button type="button" class="sw-act-rep" data-sw-rep="${x.k}" tabindex="-1">Заменить</button></div><div class="sw-itemcard${x.open?' is-open':''}"><div class="sw-itemhead"><button type="button" class="sw-itemname" data-sw-open="${x.k}" aria-expanded="${!!x.open}"><b>${esc(swTitle(x.t))}</b><small>${esc(x.s)} – ${esc(swClock(x.s,x.m))}</small></button><span class="sw-handle" data-sw-drag="${x.k}" role="button" tabindex="0" aria-label="Перетащить: ${esc(swTitle(x.t))}">${swHandle}</span></div>`
    +(x.open?`<div class="sw-mine"><label class="sw-fl">Начало · дата и время<input type="datetime-local" value="${esc(sel+'T'+x.s)}" data-sw-f="s" data-k="${x.k}" required></label><label class="sw-fl">Конец · дата и время<input type="datetime-local" value="${esc(planAddMinutes(sel+'T'+x.s,x.m))}" data-sw-f="e" data-k="${x.k}" required></label><div class="sw-rows"><label class="sw-row"><span>Напоминание</span><select data-sw-f="r" data-k="${x.k}">${remind(x.r)}</select></label><div class="sw-row"><span>Длительность</span><b>${esc(planDurText(x.m))}</b></div><label class="sw-row"><span>Заметка</span><input type="text" maxlength="2000" value="${esc(x.n||'')}" placeholder="Добавить" data-sw-f="n" data-k="${x.k}"></label></div></div>`:'')
    +`</div></div>`).join('');
-  listHtml=`<p class="sw-label">${esc(swCap(new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sel+'T12:00:00Z'))))}</p><div class="sw-list">${listHtml}<button type="button" class="button dashed sw-more" data-sw-add="${sel}">${icon('plus')} Ещё занятие</button></div>`;
+  listHtml=`<p class="sw-label">${esc(swCap(new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sel+'T12:00:00Z'))))}</p><div class="sw-list">${listHtml}<button type="button" class="button sw-more" data-sw-add="${sel}">${icon('plus')} Ещё занятие</button></div>`;
  }else listHtml=`<p class="sw-hint">Нажми на дни тренировки. У каждого дня будет своё время.</p>`;
  const any=[...d.days.values()].some(l=>l.length>0),had=d.loaded.size>0||!!stored;
- return `<div class="sw-cal" data-id="${esc(id)}">${seriesRow}<div class="sw-calbox">${cal}</div>${listHtml}`
+ return `<div class="sw-cal" data-id="${esc(id)}"><div class="card sw-calcard"><div class="sw-head">${swTitleHtml(id)}</div>${swTabsHtml(id,'cal')}${seriesRow}<div class="sw-calbox">${cal}</div></div>${listHtml}`
   +`<div class="form-error" role="alert"></div>`
   +`<button type="button" class="button primary schedule-save" data-sw-save="1" ${any||had?'':'disabled'}>Сохранить</button></div>`;
 }

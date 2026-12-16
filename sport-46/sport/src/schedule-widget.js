@@ -28,7 +28,7 @@ function swWidget(t){
  // начало и конец, «До даты», напоминание и длительность, заметка, «В календарь». Только теперь прямо в виджете.
  // 15.12 (Астамур): «Один раз» — один день; на месте «По дням недели» — «Календарь» (дни нажатием, у каждого своё время).
  const one=swDates(id)[0]||null,tab=swTabOf(id);
- const tabs=`<div class="plan-repeat sw-tabs" role="radiogroup" aria-label="Как запланировать">${[['once','Один раз'],['cal','Календарь']].map(([v,n])=>`<label><input type="radio" name="swTab" value="${v}" data-id="${esc(id)}" ${tab===v?'checked':''}><span>${n}</span></label>`).join('')}</div>`;
+ const tabs=swTabsHtml(id,tab);
  const form=tabs+(tab==='cal'?swCalHtml(t):`<form id="schedule-form" class="sw-form" data-id="${esc(id)}" ${one?`data-schedule-id="${esc(one.id)}"`:''}>${scheduleFields(one)}<button type="submit" class="button primary schedule-save">Сохранить</button></form>`);
  const nextBlock=next?`<div class="sw-next"><small>${esc(next.status==='cancelled'?'Отменена':focus===next?'Выбранное занятие':skipped?swCap(ruDateText(skipped.date))+' отменена · ближайшая':next.start.slice(0,10)!==next.date?'Перенесена с '+ruDateText(next.date):'Ближайшая')}</small><b>${esc(swWhen(next))}</b></div><div class="sw-actions"><span class="button sw-move">Перенести${swOverlayInput('datetime-local',next.id,next.start.slice(0,16),'move')}</span>${next.status==='cancelled'?`<button type="button" class="button" data-action="sw-restore" data-id="${esc(next.id)}">Вернуть</button>`:`<button type="button" class="button" data-action="sw-cancel" data-id="${esc(next.id)}">${sportSense('Отменить','занятие')}</button>`}</div>`:'';
  // 12.12 (Астамур): расписание есть — раздел сначала свёрнут в строку «Пн · Ср · Пт, 18:00 · ближайшая …», нажал — раскрылся.
@@ -46,9 +46,13 @@ function swWidget(t){
   return `<section class="card sw sw-narrow" data-sw-template="${esc(id)}"><button type="button" class="sw-bar" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="false">${icon('calendar-blank')}<span class="sw-summary-text"><b>Расписание тренировки</b><small>${esc(sub)}</small></span>${icon('caret-right')}</button></section>`;
  }
  // 15.12 (Астамур): в «Календаре» блок «Ближайшая · Перенести · Отменить» не нужен — есть дни, «Заменить» и «Удалить».
- const title=`<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;
+ const title=swTitleHtml(id);
+ // 16.12 (Астамур, вариант 2): во вкладке «Календарь» календарь — своя карточка, занятия дня — отдельные карточки под ней, как упражнения.
+ if(tab==='cal')return `<section class="sw is-open is-cal" data-sw-template="${esc(id)}">${swCalHtml(t)}</section>`;
  return `<section class="card sw is-open" data-sw-template="${esc(id)}"><div class="sw-head">${title}</div>${form+(tab==='cal'?'':nextBlock)}</section>`;
 }
+function swTabsHtml(id,tab){return `<div class="plan-repeat sw-tabs" role="radiogroup" aria-label="Как запланировать">${[['once','Один раз'],['cal','Календарь']].map(([v,n])=>`<label><input type="radio" name="swTab" value="${v}" data-id="${esc(id)}" ${tab===v?'checked':''}><span>${n}</span></label>`).join('')}</div>`;}
+function swTitleHtml(id){return `<button type="button" class="sw-title sw-fold" data-action="sw-toggle" data-id="${esc(id)}" aria-expanded="true">${icon('calendar-blank')}Расписание${icon('caret-right')}</button>`;}
 function swMount(){
  const form=document.querySelector('.sw #schedule-form');if(!form||form.dataset.swMounted)return;form.dataset.swMounted='1';
  setPlanMode(form,'once');mountPlanDrum(form);
@@ -194,10 +198,10 @@ function swCalHtml(t){
   listHtml=locked+list.map(x=>`<div class="sw-item" data-k="${x.k}"><div class="sw-acts"><button type="button" class="sw-act-del" data-sw-kill="${x.k}" tabindex="-1">Удалить</button><button type="button" class="sw-act-rep" data-sw-rep="${x.k}" tabindex="-1">Заменить</button></div><div class="sw-itemcard${x.open?' is-open':''}"><div class="sw-itemhead"><button type="button" class="sw-itemname" data-sw-open="${x.k}" aria-expanded="${!!x.open}"><b>${esc(swTitle(x.t))}</b><small>${esc(x.s)} – ${esc(swClock(x.s,x.m))}</small></button><span class="sw-handle" data-sw-drag="${x.k}" role="button" tabindex="0" aria-label="Перетащить: ${esc(swTitle(x.t))}">${swHandle}</span></div>`
    +(x.open?`<div class="sw-mine"><label class="sw-fl">Начало · дата и время<input type="datetime-local" value="${esc(sel+'T'+x.s)}" data-sw-f="s" data-k="${x.k}" required></label><label class="sw-fl">Конец · дата и время<input type="datetime-local" value="${esc(planAddMinutes(sel+'T'+x.s,x.m))}" data-sw-f="e" data-k="${x.k}" required></label><div class="sw-rows"><label class="sw-row"><span>Напоминание</span><select data-sw-f="r" data-k="${x.k}">${remind(x.r)}</select></label><div class="sw-row"><span>Длительность</span><b>${esc(planDurText(x.m))}</b></div><label class="sw-row"><span>Заметка</span><input type="text" maxlength="2000" value="${esc(x.n||'')}" placeholder="Добавить" data-sw-f="n" data-k="${x.k}"></label></div></div>`:'')
    +`</div></div>`).join('');
-  listHtml=`<p class="sw-label">${esc(swCap(new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sel+'T12:00:00Z'))))}</p><div class="sw-list">${listHtml}<button type="button" class="button dashed sw-more" data-sw-add="${sel}">${icon('plus')} Ещё занятие</button></div>`;
+  listHtml=`<p class="sw-label">${esc(swCap(new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'}).format(new Date(sel+'T12:00:00Z'))))}</p><div class="sw-list">${listHtml}<button type="button" class="button sw-more" data-sw-add="${sel}">${icon('plus')} Ещё занятие</button></div>`;
  }else listHtml=`<p class="sw-hint">Нажми на дни тренировки. У каждого дня будет своё время.</p>`;
  const any=[...d.days.values()].some(l=>l.length>0),had=d.loaded.size>0||!!stored;
- return `<div class="sw-cal" data-id="${esc(id)}">${seriesRow}<div class="sw-calbox">${cal}</div>${listHtml}`
+ return `<div class="sw-cal" data-id="${esc(id)}"><div class="card sw-calcard"><div class="sw-head">${swTitleHtml(id)}</div>${swTabsHtml(id,'cal')}${seriesRow}<div class="sw-calbox">${cal}</div></div>${listHtml}`
   +`<div class="form-error" role="alert"></div>`
   +`<button type="button" class="button primary schedule-save" data-sw-save="1" ${any||had?'':'disabled'}>Сохранить</button></div>`;
 }
