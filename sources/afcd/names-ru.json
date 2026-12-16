@@ -2494,7 +2494,9 @@
   "aliases": [
    "Quinoa, uncooked",
    "кинва",
-   "крупа киноа"
+   "крупа киноа",
+   "киноа сырая",
+   "киноа сухая"
   ]
  },
  {
@@ -2733,18 +2735,19 @@
  {
   "code": "F003988",
   "en": "Flour, cornflour, from maize starch",
-  "ru": "Кукурузная мука, из кукурузного крахмала",
+  "ru": "Крахмал кукурузный (cornflour)",
   "aliases": [
-   "Flour, cornflour, from maize starch"
+   "Flour, cornflour, from maize starch",
+   "кукурузный крахмал",
+   "cornflour"
   ]
  },
  {
   "code": "F003989",
   "en": "Flour, cornflour, from maize & wheat starch",
-  "ru": "Крахмал, смесь кукурузного и пшеничного",
+  "ru": "Крахмал кукурузный или пшеничный (cornflour)",
   "aliases": [
    "Flour, cornflour, from maize & wheat starch",
-   "кукурузно-пшеничный крахмал",
    "cornflour"
   ]
  },
