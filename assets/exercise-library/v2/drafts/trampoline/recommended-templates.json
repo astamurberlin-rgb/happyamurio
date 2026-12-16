@@ -1,0 +1,341 @@
+[
+ {
+  "id": "rec-rebound-start",
+  "title": "Мини-батут · Старт · 20 мин",
+  "kind": "trampoline",
+  "sport": "trampoline",
+  "description": "Первое знакомство: мягкие прыжки, бег, «звёздочка». Около 20 минут, как занятие в исследовании ACE. 2–3 раза в неделю.",
+  "recommended": true,
+  "favorite": false,
+  "items": [
+   [
+    "rebound-health-bounce",
+    "warmup",
+    1
+   ],
+   [
+    "rebound-jog",
+    "warmup",
+    1
+   ],
+   [
+    "rebound-basic-jump",
+    "main",
+    2
+   ],
+   [
+    "rebound-jog",
+    "main",
+    2
+   ],
+   [
+    "rebound-jumping-jack",
+    "main",
+    2
+   ],
+   [
+    "rebound-ski",
+    "main",
+    2
+   ],
+   [
+    "rebound-twist",
+    "main",
+    2
+   ],
+   [
+    "rebound-health-bounce",
+    "cooldown",
+    1
+   ],
+   [
+    "calf-stretch",
+    "cooldown",
+    1
+   ],
+   [
+    "quadriceps-stretch",
+    "cooldown",
+    1
+   ]
+  ],
+  "targets": {
+   "rebound-health-bounce": {
+    "seconds": 120
+   },
+   "rebound-jog": {
+    "seconds": 60
+   },
+   "rebound-basic-jump": {
+    "seconds": 60
+   },
+   "rebound-jumping-jack": {
+    "seconds": 45
+   },
+   "rebound-ski": {
+    "seconds": 45
+   },
+   "rebound-twist": {
+    "seconds": 45
+   },
+   "calf-stretch": {
+    "seconds": 30
+   },
+   "quadriceps-stretch": {
+    "seconds": 30
+   }
+  }
+ },
+ {
+  "id": "rec-rebound-intervals",
+  "title": "Мини-батут · Интервалы 30/30",
+  "kind": "trampoline",
+  "sport": "trampoline",
+  "description": "Для тех, кто уверенно держит базу: 8 раундов по 30 секунд работы и 30 отдыха между разминкой и заминкой.",
+  "recommended": true,
+  "favorite": false,
+  "items": [
+   [
+    "rebound-health-bounce",
+    "warmup",
+    1
+   ],
+   [
+    "rebound-jog",
+    "warmup",
+    1
+   ],
+   [
+    "rebound-intervals",
+    "main",
+    8
+   ],
+   [
+    "rebound-power-bounce",
+    "main",
+    2
+   ],
+   [
+    "rebound-push-up",
+    "main",
+    2
+   ],
+   [
+    "rebound-health-bounce",
+    "cooldown",
+    1
+   ],
+   [
+    "hamstring-stretch",
+    "cooldown",
+    1
+   ],
+   [
+    "calf-stretch",
+    "cooldown",
+    1
+   ]
+  ],
+  "targets": {
+   "rebound-health-bounce": {
+    "seconds": 120
+   },
+   "rebound-jog": {
+    "seconds": 120
+   },
+   "rebound-intervals": {
+    "seconds": 30
+   },
+   "rebound-power-bounce": {
+    "seconds": 30
+   },
+   "rebound-push-up": {
+    "reps": 10
+   },
+   "hamstring-stretch": {
+    "seconds": 30
+   },
+   "calf-stretch": {
+    "seconds": 30
+   }
+  }
+ },
+ {
+  "id": "rec-rebound-balance",
+  "title": "Мини-батут · Равновесие 50+",
+  "kind": "trampoline",
+  "sport": "trampoline",
+  "description": "Равновесие, сила ног и мягкие прыжки на батуте с поручнем. По программе Posch и др. (2019): 2 раза в неделю, 12 недель.",
+  "recommended": true,
+  "favorite": false,
+  "items": [
+   [
+    "rebound-health-bounce",
+    "warmup",
+    1
+   ],
+   [
+    "rebound-seated-bounce",
+    "warmup",
+    1
+   ],
+   [
+    "rebound-tandem-stance",
+    "main",
+    3
+   ],
+   [
+    "rebound-single-leg-balance",
+    "main",
+    4
+   ],
+   [
+    "rebound-squat",
+    "main",
+    2
+   ],
+   [
+    "rebound-basic-jump",
+    "main",
+    2
+   ],
+   [
+    "rebound-scissors",
+    "main",
+    2
+   ],
+   [
+    "rebound-turn-jump",
+    "main",
+    2
+   ],
+   [
+    "calf-stretch",
+    "cooldown",
+    1
+   ],
+   [
+    "quadriceps-stretch",
+    "cooldown",
+    1
+   ]
+  ],
+  "targets": {
+   "rebound-health-bounce": {
+    "seconds": 120
+   },
+   "rebound-seated-bounce": {
+    "seconds": 120
+   },
+   "rebound-tandem-stance": {
+    "seconds": 30
+   },
+   "rebound-single-leg-balance": {
+    "seconds": 20
+   },
+   "rebound-squat": {
+    "reps": 10
+   },
+   "rebound-basic-jump": {
+    "seconds": 45
+   },
+   "rebound-scissors": {
+    "seconds": 30
+   },
+   "rebound-turn-jump": {
+    "reps": 4
+   },
+   "calf-stretch": {
+    "seconds": 30
+   },
+   "quadriceps-stretch": {
+    "seconds": 30
+   }
+  }
+ },
+ {
+  "id": "rec-tramp-basics",
+  "title": "Батут · Первые заходы",
+  "kind": "trampoline",
+  "sport": "trampoline",
+  "description": "Базовые прыжки на большом батуте по первым ступеням British Gymnastics: прямые прыжки, остановка, формы, повороты, сед. Без сальто. Один прыгун, взрослый или тренер рядом.",
+  "recommended": true,
+  "favorite": false,
+  "items": [
+   [
+    "tramp-straight-jump",
+    "warmup",
+    2
+   ],
+   [
+    "tramp-stop",
+    "warmup",
+    1
+   ],
+   [
+    "tramp-tuck-jump",
+    "main",
+    3
+   ],
+   [
+    "tramp-straddle-jump",
+    "main",
+    3
+   ],
+   [
+    "tramp-pike-jump",
+    "main",
+    3
+   ],
+   [
+    "tramp-half-twist",
+    "main",
+    3
+   ],
+   [
+    "tramp-seat-drop",
+    "main",
+    3
+   ],
+   [
+    "tramp-full-twist",
+    "main",
+    2
+   ],
+   [
+    "hamstring-stretch",
+    "cooldown",
+    1
+   ]
+  ],
+  "targets": {
+   "tramp-straight-jump": {
+    "reps": 10
+   },
+   "tramp-stop": {
+    "reps": 5
+   },
+   "tramp-tuck-jump": {
+    "reps": 3
+   },
+   "tramp-straddle-jump": {
+    "reps": 3
+   },
+   "tramp-pike-jump": {
+    "reps": 3
+   },
+   "tramp-half-twist": {
+    "reps": 3
+   },
+   "tramp-seat-drop": {
+    "reps": 3
+   },
+   "tramp-full-twist": {
+    "reps": 2
+   },
+   "hamstring-stretch": {
+    "seconds": 30
+   }
+  }
+ }
+]
