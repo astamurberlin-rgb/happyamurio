@@ -25,6 +25,12 @@
     for (const opt of options) {
       button(box, opt.name, () => { if (marker === turn) submit(opt.name, opt); }).dataset.choice = '';
     }
+    return box;
+  }
+  /* 16.12 (Астамур «Да»): помощь — на языке фразы человека. Написал по-русски — пузырь не переводится, даже если экран на другом языке. */
+  function ownLanguage(box, said) {
+    if (box && /[А-Яа-яЁё]/u.test(String(said || ''))) box.setAttribute('translate', 'no');
+    return box;
   }
 
   // Что значит число (отчёт проверки, 09.12.2026): «5 из 10», «−1 (от −2 до 2)», у подписанного деления — «5 · полон сил».
@@ -1376,21 +1382,21 @@
   function askUnwell(answer) {
     const date = todayISO(), now = DayChatMarks.current();
     const scales = DB.metrics.filter(m => now.scales?.includes(m.k));
-    ask(DayScaleWords.unwellAsk, [
+    ownLanguage(ask(DayScaleWords.unwellAsk, [
       ...scales.map(m => ({name:m.t, run:() => processPhrase(m.t)})),
       {name:'В дневник', run:() => DayChatText.diary(date, answer, {ask,bubble,button})}
-    ]);
+    ]), answer);
   }
   /* «Что делать с тревогой?» — советов нет; шкалу из фразы можно отметить. */
   function noAdvice(spoken) {
     const metric = DB.metrics.find(m => [m.t,...(DayScaleWords.metrics[m.k] || [])]
       .some(n => new RegExp('(?:^|\\s)' + DaySpeech.clean(n) + '(?=\\s|$)','u').test(spoken)));
     const tail = ' Если есть риск для жизни или здоровья, обратись к специалисту. Экстренная помощь: 112.';
-    if (!metric) { bubble('Советов не даю.' + tail); return; }
-    ask('Советов не даю. Отметить «' + metric.t + '»?' + tail, [
+    if (!metric) { ownLanguage(bubble('Советов не даю.' + tail), spoken); return; }
+    ownLanguage(ask('Советов не даю. Отметить «' + metric.t + '»?' + tail, [
       {name:'Отметить', run:() => processPhrase(metric.t)},
       {name:'Не надо', run:() => bubble('Ничего не записал.')}
-    ]);
+    ]), spoken);
   }
 
   function askMood(text, date) {
@@ -3378,7 +3384,7 @@
       }
     } catch (e) { bubble(e.message); return; }
     if (DayScaleWords.distress.test(answer)) {
-      bubble(DayScaleWords.help + ' Твои слова пока в чате.');
+      ownLanguage(bubble(DayScaleWords.help + ' Твои слова пока в чате.'), answer);
       return;
     }
     try {

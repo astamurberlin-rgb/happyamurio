@@ -54,6 +54,8 @@ class Element {
   set textContent(v){this.own=v;this.nodes=[];}
   get textContent(){return this.own+this.nodes.map(n=>n.textContent).join('');}
   get children(){return this.nodes}
+  setAttribute(k,v){(this.attrs||={})[k]=String(v)}
+  getAttribute(k){return this.attrs?.[k]??null}
   get childElementCount(){return this.nodes.length}
   append(...nodes){this.nodes.push(...nodes)}
   replaceChildren(...nodes){this.nodes=nodes;this.own=''}
