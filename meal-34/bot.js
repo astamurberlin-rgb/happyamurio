@@ -881,7 +881,7 @@ var MealBot=(function(){
         var wOnly=/^\s*((копч[её]н|вялен)[а-я]*)\s*$/.exec(norm(String(c.text||'').replace(/\d+([,.]\d+)?|(^|\s)(г|гр|грамм[а-я]*|кг|мл|шт|штук[а-я]*)(?=\s|$)/g,' ')));
         if(wOnly){ l.fid=null; l.alts=[]; l.st='none'; l.methodOnly=/^копч/.test(wOnly[2])?'копчёное':'вяленое'; l.methodWord=wOnly[1] }
         var wm=/(^|[^а-я])(копч[её]н|вялен)/.exec(norm(c.text)), fM=FOODS[l.fid||(l.st==='pick'&&l.alts||[])[0]];
-        if(wm&&!l.methodOnly&&(l.st==='ok'||l.st==='pick')&&fM){ var mSt=wm[2].slice(0,4), mWd=norm(fM.n).split(/[^a-zа-я]+/).filter(Boolean), mN=/^(мясо|филе|фарш)$/.test(mWd[0])?2:1, mHd=mWd.slice(0,mN).join(' '), mHead=function(n){ return norm(n).split(/[^a-zа-я]+/).filter(Boolean).slice(0,mN).join(' ') };   // «мясо дикой утки» — голова «мясо дикой», а не любое «мясо»
+        if(wm&&!l.methodOnly&&(l.st==='ok'||l.st==='pick')&&fM){ var mSt=wm[2].slice(0,4), mHead=function(n){ var w=norm(n).split(/[^a-zа-я]+/).filter(function(x){ return x&&!/^(мясо|филе|фарш|дичь|дик[а-я]*)$/.test(x) })[0]||''; return w.replace(/(ятина|атина|ина|ья|ь|я|а|ы|и)$/,'') }, mHd=mHead(fM.n);   // голова по корню без общих слов: «Дичь, кабан, дикая» и «Кабанина» — «кабан», «Мясо дикой утки» и «Утка» — «утк»
           var mAll=Object.keys(FOODS).map(function(k){ return {id:k,n:FOODS[k]&&FOODS[k].n} }).filter(function(x){ return x.n&&!/^bls:/.test(x.id)&&MealSources.available(DB,FOODS[x.id]) });
           if(typeof BLS!=='undefined'&&BLS&&BLS.f) BLS.f.forEach(function(r){ mAll.push({code:r[0],n:r[1]}) });
           mAll=mAll.filter(function(x){ return mHead(x.n)===mHd });
@@ -894,7 +894,7 @@ var MealBot=(function(){
             var mRk=function(n){ n=norm(n); if(/сыр(ое|ая|ой|ые)|заморож/.test(n)) return 99; for(var i=0;i<mOrd.length;i++) if(mOrd[i].test(n)) return i; return 99 };
             var mSeen={}, mNear=mAll.filter(function(x){ return mRk(x.n)<99 }).sort(function(a,b){ return mRk(a.n)-mRk(b.n)||a.n.length-b.n.length }).filter(function(x){ var r=mRk(x.n); if(mSeen[r]) return false; mSeen[r]=1; return true })
               .map(function(x){ return x.id||(typeof bindTmp==='function'?bindTmp(x.code):null) }).filter(function(id){ return id&&FOODS[id]&&MealSources.available(DB,FOODS[id]) }).slice(0,3);
-            if(mNear.length){ l.alts=mNear; l.fid=null; l.st='pick'; l.noAuto=true; l.methodMiss=mSt==='копч'?'Копчёного':'Вяленого'; var mH0=String(fM.n).split(/[,(]/)[0].replace(/\s+с\s.*$/,'').trim(), mW0=mH0.split(' ')[0], mE=/[ая]$/.test(mW0)?'ая':/[оеё]$/.test(mW0)?'ое':'ый'; l.name=mH0+', '+(mSt==='копч'?'копчён':'вялен')+mE } } }
+            if(mNear.length){ l.alts=mNear; l.fid=null; l.st='pick'; l.noAuto=true; l.methodMiss=mSt==='копч'?'Копчёного':'Вяленого'; var mNm=mAll.map(function(x){ return x.n }).filter(function(n){ return !/^(мясо|филе|фарш|дичь|дик)/.test(norm(n)) }).sort(function(a,b){ return a.length-b.length })[0]||fM.n, mH0=String(mNm).split(/[,(]/)[0].replace(/\s+с\s.*$/,'').trim(), mW0=mH0.split(' ')[0], mE=/[ая]$/.test(mW0)?'ая':/[оеё]$/.test(mW0)?'ое':'ый'; l.name=mH0+', '+(mSt==='копч'?'копчён':'вялен')+mE } } }
         if(c.unsure&&r.lines.length===1){ var al=[l.fid].concat(l.alts||[]).filter(function(x,i,a){ return x&&a.indexOf(x)===i }); if(al.length>1||missingKind&&al.length){ l.alts=al; l.fid=null; l.st='pick'; l.noAuto=true; l.missingKind=missingKind } }   // «того соуса» — какой, спросить
         if(c.range&&c.range[0]!==c.range[1]) l.range=c.range;
         if(l.st!=='none'&&l.explicit&&l.u==='г'&&l.q<=10&&c.noUnit&&!(c.range&&c.range[0]!==c.range[1])){ l.count=l.q; l.explicit=false;
@@ -2477,6 +2477,7 @@ var MealBot=(function(){
   function answer(S,text,explicitReplacement){
     var a=S.ask, q=a&&a.q; if(!a||S.pend[0]!==q) return null;
     var l=q.line, t=nrm(text).trim();
+    if(a.kind==='pick'&&l.methodMiss&&/^(копч[её]н|вялен)[а-я]*$/.test(norm(t))) return p(esc(l.methodMiss)+' варианта в базе нет. Выбери из предложенного или назови другой продукт.')+askHTML(S);   // «копчёный» в ответ на «Предлагаю:» — не брать первый вариант молча
     if(/^(пропусти|пропустить|не надо|не важно|неважно|забудь)/.test(t)&&(a.kind==='name'||a.kind==='what'||a.kind==='qty'||a.kind==='pick')) return tapDo(S,'skip',a.id);
     /* недостающее в списке: названное сразу следом — ответ, как на сайте («22 г ореха бурундука» → «да, фундук» — фундук 22 г);
        после любого другого сообщения строка ждёт явной замены («замени на…», кнопка в строке) и чужую еду на себя не берёт */

@@ -5788,6 +5788,7 @@ S += [
     dict(id="Кб-06", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["копчёный"], reply="Что копчёное? Назови продукт."),
     dict(id="Кб-07", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["копчёный", "кабанчик"], reply="Копчёного варианта в базе нет"),
     dict(id="Кб-08", clock=D, mode="rec", msgs=["лосось копчёный 100 г"], want=[("лосось копчёный", 100)]),
+    dict(id="Кб-10", clock=D, mode="none", ask=True, rendered_reply=True, msgs=["кабанчик копчёный 50 г", "копчёный"], reply="Копчёного варианта в базе нет"),
     dict(id="Кб-09", clock=D, mode="rec", msgs=["кабанчик запечённый 50 г"], want=[("кабанина, жаренная в духовке", 50)]),
 ]
 
