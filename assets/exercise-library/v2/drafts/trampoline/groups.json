@@ -1,0 +1,20 @@
+[
+ {
+  "id": "trampoline",
+  "name": "Батут",
+  "parentId": null,
+  "type": "system"
+ },
+ {
+  "id": "trampoline-mini",
+  "name": "Мини-батут",
+  "parentId": "trampoline",
+  "type": "system"
+ },
+ {
+  "id": "trampoline-big",
+  "name": "Большой батут",
+  "parentId": "trampoline",
+  "type": "system"
+ }
+]
