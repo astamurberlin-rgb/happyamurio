@@ -20,6 +20,10 @@
 модель возвращает разбор, записывает бот приложения в придуманный дневник. Для вызова модели копия берёт временный пропуск
 настоящего входа Meal на этом устройстве — до отделения памяти, только его и только для чтения (просьба Астамура 05.12.2026).
 
+Лаборатория Day (не --site-trial) сама пишет фразы чата дня, ответы бота и нажатые кнопки в базу своей страницы
+на claude.ai (scripts/lab/day-turns-cloud.js, коллекция day_turns, 30 дней): Claude читает их оттуда, как журнал Meal.
+Без базы (не claude.ai) скрипт молчит. «Да» Астамура 16.12.2026.
+
 Решение Астамура 17.11.2026: в лаборатории — одно приложение, без выбора из трёх и без входа руками.
 
 ВАЖНО. Вход сам по себе делает только лабораторная копия: скрипт lab/app-autologin.js вставляется в страницу
@@ -59,6 +63,10 @@ if haiku:
     assert t.count(a) == 1 and t.count(b) == 1, 'в поддельном сервере нет придуманных диктовок'
     t = t.replace(a, "(function(){var n=0,").replace(b, "if(!mi.lab){mi.on=0;")
     open(srv, 'w', encoding='utf-8').write(t)
+# Day: фразы чата дня — в облако страницы лаборатории на claude.ai (scripts/lab/day-turns-cloud.js, «Да» Астамура 16.12.2026).
+turns = app == 'day' and not trial
+if turns:
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'day-turns-cloud.js'), os.path.join(out, 'lab', 'day-turns-cloud.js'))
 if badge:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'keyboard-badge.js'), os.path.join(out, 'lab', 'keyboard-badge.js'))
 
@@ -96,7 +104,8 @@ assert s.count(tag) == 1, 'в странице нет поддельного с�
 s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script>'
               + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
-              + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else ''))
+              + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else '')
+              + ('\n<script src="../lab/day-turns-cloud.js" defer></script>' if turns else ''))
 if haiku:
     # У кода чата и истории лаборатории свой выпуск, поэтому и адрес зависит от содержимого.
     for asset in ('../lab/haiku-chat.js', 'release-notes.js'):
