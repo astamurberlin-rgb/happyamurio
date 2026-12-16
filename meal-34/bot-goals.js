@@ -47,6 +47,11 @@ var MealBotGoals=(function(){
     if(st&&st.manualMaintenance&&calories>=C.regular_calorie_min) return '';
     return st&&st.enteredMinor?C.answer_minor_goal:'';
   }
+  // Цл07: подросток сам задаёт обычную норму при «держать вес» — сохраняем с мягкой строкой (решение Астамура 16.12.2026).
+  function minorNote(st){
+    var C=(window.HappyMealSpeechData||{}).health_replies;
+    return C&&st&&st.manualMaintenance?p(esc(C.answer_minor_reference)):'';
+  }
   function signed(){ try{ return typeof MealData!=='undefined'&&MealData.signedIn() }catch(e){ return false } }
   function lastGoal(){ try{ return H().goalFor((typeof DB!=='undefined'&&DB.goalVersions)||[],today())||null }catch(e){ return null } }
   function curKcal(){ var v=parseFloat(String(((typeof DB!=='undefined'&&DB.goals)||{}).k||'').replace(',','.')); return v>0?v:0 }
@@ -237,7 +242,7 @@ var MealBotGoals=(function(){
       if(warning) return {text:p(esc(warning)),chips:[['@edit','Поправить'],['@cancel','Отмена']]};
       if(v.kind==='manual'){
         var pc=H().percentages(g.shares);
-        return {text:p('Норма — <b>'+n0(g.calories)+' ккал</b> в день.')+macros(g)+'<p class="mlHint">Белки, жиры и углеводы — '+pc.join(' / ')+' %, как на экране целей.</p>'+now+caloriesNote(calories)+p('Сохранить?')};
+        return {text:p('Норма — <b>'+n0(g.calories)+' ккал</b> в день.')+macros(g)+'<p class="mlHint">Белки, жиры и углеводы — '+pc.join(' / ')+' %, как на экране целей.</p>'+now+caloriesNote(calories)+minorNote(st)+p('Сохранить?')};
       }
       if(!r.ok){
         var why=!(r.age>=19&&r.age<=78)?'Расчёт работает для возраста 19–78 лет.':'Не получилось посчитать: проверь данные.';
@@ -311,7 +316,7 @@ var MealBotGoals=(function(){
         if(st.src.weight==='said'&&!(d&&d.latest&&d.latest.kg===v.weight&&d.latest.date===date)) await HappyPerson.addWeight(date,v.weight);
         await h.saveSharedWeight(goal,date);
       })().catch(fail);
-      return p('Сохранил: <b>'+n0(cal)+' ккал</b> в день.')+macros(goal)+caloriesNote(cal)+weightNote(v)+'<p class="mlHint">Норма уже на кольце дня. Поменять можно в «Настройки → Настроить цели».</p>';
+      return p('Сохранил: <b>'+n0(cal)+' ккал</b> в день.')+macros(goal)+caloriesNote(cal)+minorNote(st)+weightNote(v)+'<p class="mlHint">Норма уже на кольце дня. Поменять можно в «Настройки → Настроить цели».</p>';
     },
     cancelled:'Хорошо, цели не менял.'
   });

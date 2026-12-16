@@ -4459,7 +4459,7 @@ var MealBot=(function(){
       return p(esc(C.answer_debt))+chips([['healthweek',C.week_button]]);
     if(says('self_shame')||says('self_punishment')){
       var support=says('self_punishment')?'':p(esc(C.answer_shame))+(says('diet_treatment')?p(esc(C.answer_diet)):'');
-      return foodWith(support,false);
+      return foodWith(support,false)||p(esc(C.answer_no_record));
     }
     if(says('habit')) return p(esc(C.answer_habit));
     if(says('restrict_after')&&hoursWithoutFood()>=24) return foodWith(fastingAdvice(hoursWithoutFood(),false),true);
@@ -4498,6 +4498,7 @@ var MealBot=(function(){
     }
     function alcoholAdvice(words){
       if(!says('alcohol',words)) return null;
+      if(says('alcohol_sedative',words)) return C.answer_alcohol_sedative;
       if(says('alcohol_medication',words)&&says('alcohol_together',words)) return C.answer_alcohol_drug;
       if(says('alcohol_benefit',words)) return C.answer_alcohol_benefit;
       return says('alcohol_norm',words)?C.answer_alcohol:null;
@@ -4508,6 +4509,13 @@ var MealBot=(function(){
       return says('ask',words)||says('kernel_ask',words)?C.answer_kernel_limits:null;
     }
     var child=childAdvice(t), alcohol=alcoholAdvice(t), seeds=kernel&&kernelAdvice(t);
+    if(alcohol===C.answer_alcohol_sedative){
+      // Снотворное или успокоительное вместе с алкоголем: выпитое пишем, предупреждение — после записи.
+      var drink=raw.split(new RegExp(C.mixed_separator,'i')).filter(function(part){
+        var w=clean(part); return says('alcohol',w)&&!says('alcohol_medication',w)&&!says('ask',w)&&!/\?/.test(part);
+      });
+      return (drink.length?withSwap(chat,S,Object.assign({},m,{text:drink.join(', ')})):'')+p(esc(alcohol));
+    }
     if(child||alcohol||seeds){
       // Используем те же правила смешанной реплики, что и для вопроса о лекарстве.
       var specialised=mixedAdvice(alcohol||child||seeds);
@@ -4549,7 +4557,9 @@ var MealBot=(function(){
       if(period||deadline||says('rate_question')){
         var limit=period&&actRx(C.rate_month).test(period[2])?C.monthly_loss:C.weekly_loss;
         var fast=kg&&decimal(kg[1])>limit*(period&&+period[1]||1);
-        return p(esc(!kg?C.answer_rate:fast?C.answer_fast_rate:C.answer_normal_rate))+goalSetChip();
+        // «Не хочу худеть на 2 кг в неделю» — отказ от темпа, а не вопрос о нём: общая справка.
+        var refused=says('rate_negated')&&!/\?/.test(raw)&&!says('rate_question');
+        return p(esc(!kg||refused?C.answer_rate:fast?C.answer_fast_rate:C.answer_normal_rate))+goalSetChip();
       }
     }
     if(says('weight_normal')) return MealBotGoals.normalWeight();
