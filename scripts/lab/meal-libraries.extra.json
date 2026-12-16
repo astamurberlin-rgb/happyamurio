@@ -1,10 +1,10 @@
 {
  "game": {
   "version": "1.1.0",
-  "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/591950e1cff0c2253df5241f5e1bfa940a6c4ab4/data/game-1.1.0.json",
+  "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/824378407781f9bf583d865339b3e8b7824f506b/data/game-1.1.0.json",
   "encoding": "json",
-  "bytes": 213923,
-  "sha256": "a98a3bbeeed5d3ac6fb592ef950ceca94e2551a765abe6a1cf05ee5daf6c02e8",
+  "bytes": 220648,
+  "sha256": "388c5f2eebb5257c954af26476ee812613d622cd016669a1db0a9afed2af4e49",
   "foodCount": 141,
   "ownCards": 40,
   "notes": "data/GAME.md",

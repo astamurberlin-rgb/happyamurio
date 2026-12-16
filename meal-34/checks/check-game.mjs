@@ -36,9 +36,10 @@ const r=foods.find(f=>f.n==='Белая куропатка, сырая');assert.
 // 4. Расчёт: неполные поля помечены только в данных
 const ch=foods.find(f=>f.n==='Чахохбили из фазана'),iod=ch.composition.fields.find(x=>x.key==='i');
 assert.equal(iod.partial,true);assert.equal(iod.origin,'calculated');assert.ok(!ch.composition.fields.find(x=>x.key==='prot').partial);
-// 4б. Копчёная дичь (1.1.0): расчёт, витаминов нет (не ноль), соль и натрий с посолом, слова поиска
+// 4б. Копчёная дичь (1.1.0): расчёт; витамины холодного — без потерь, кроме E (пусто, не ноль); горячего — с сохранностью; зола с солью; слова поиска
 const sm=foods.find(f=>f.n==='Кабанина сырокопчёная');assert.ok(sm);
-assert.equal(val(sm,'prot'),22.6);assert.equal(val(sm,'salt'),3.8);assert.equal(val(sm,'b1'),null,'витамины при копчении не считаем: нет данных');
+assert.equal(val(sm,'prot'),22.6);assert.equal(val(sm,'salt'),3.8);assert.equal(val(sm,'b1'),0.858);assert.equal(val(sm,'vE'),null,'витамин E холодного копчения: нет данных');assert.equal(val(sm,'prop:game:ash'),4.96);
+const hs=foods.find(f=>f.n==='Кабанина горячего копчения');assert.equal(val(hs,'b1'),0.477);assert.equal(val(hs,'vE'),0.716);
 assert.equal(sm.composition.fields.find(x=>x.key==='prot').origin,'calculated');
 for(const w of ['кабан','копченый','кабанчик','кабанина'])assert.ok(sm.w.includes(w),'слово поиска '+w);
 assert.equal(foods.filter(f=>/^копчение/.test(f.sourceInfo.method||'')).length,10);
