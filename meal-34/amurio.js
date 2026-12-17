@@ -37,7 +37,8 @@ function records(today){
 function allIds(){var s={};Object.keys(DB.days||{}).forEach(function(d){(DB.days[d].items||[]).forEach(function(x){s[x.id]=d})});return s}
 function findItem(id){var ds=Object.keys(DB.days||{});for(var i=0;i<ds.length;i++){var it=DB.days[ds[i]].items||[];for(var j=0;j<it.length;j++)if(it[j].id===id)return {date:ds[i],item:it[j]}}return null}
 function num(v){return String(v).replace('.',',')}
-function phraseOf(c){return [c.product,c.amount!=null?num(c.amount)+(c.unit?' '+c.unit:''):'',c.time?'в '+c.time:''].filter(Boolean).join(' ')}
+/* размер без числа («американо большой») — мера тоже идёт в фразу: без неё бот брал чужое число (17.12.2026: «Американо 3 шт») */
+function phraseOf(c){return [c.product,c.amount!=null?num(c.amount)+(c.unit?' '+c.unit:''):(c.unit&&!/^(?:г|гр|мл|шт|кг|л)\.?$/.test(c.unit)?c.unit:''),c.time?'в '+c.time:''].filter(Boolean).join(' ')}
 function refresh(){try{save()}catch(e){}try{renderDay()}catch(e){}}
 /* строку разбора записывает бот приложения: как фразу, на нужный день */
 function write(chat,c,t,result){
@@ -76,7 +77,7 @@ function change(chat,c,t){
 }
 function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
 function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
-var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «/;
+var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «|Не понял, какой продукт/;   // «Не понял, какой продукт» — правила не узнали продукт в вопросе: пересказ Haiku, потом поиск (17.12.2026)
 var QUESTION={short_question:1,advice:1,records_question:1};
 function plain(h){return String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
 function sourcesHTML(list){return list&&list.length?'<p class="mlHint">Источники: '+list.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>'}).join(', ')+'</p>':''}
@@ -578,9 +579,14 @@ function talkTurn(chat,m,ctx){
 }
 /* сначала правила бота (06.12.2026, «да» Астамура): фразу, которую правила записывают целиком и без вопроса, пишут они — бесплатно и по каталогам
    приложения («орешки со сгущёнкой» → «Орешки с варёной сгущёнкой»). Ждёт ответа вопрос правил — отвечают они же. Haiku — только для остального. */
+function askLike(t){t=String(t||'').toLowerCase().trim();return /\?[\s.!…]*$/.test(t)||/^(?:а\s+|и\s+|слушай[,\s]+)?(?:ты\s+)?(?:можешь|сможешь|умеешь|мог\s+бы|сколько|какой|какая|какое|какие|что|почему|зачем|как|где|когда|можно|хватит|хватило|достаточно|посмотри|найди|узнай)(?=[\s,]|$)/.test(t)}
 function rulesOwn(chat,m){
  if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
- var S=MealBot.state(chat);if(S.ask||(S.pend&&S.pend.length))return true;
+ var S=MealBot.state(chat);
+ /* открыта карточка «не нашёл X», а человек спрашивает («ты можешь посмотреть вальшнеп в интернете, хотя бы сколько белка?») — это не ответ
+    карточке: вопрос идёт обычным путём, правила о составе или Haiku и поиск (17.12.2026; было: правила писали «В базе нет: «посмотреть…»») */
+ var nameOnly=(S.pend||[]).length&&(S.pend||[]).every(function(q){return q.line&&q.line.ask==='name'})&&(!S.ask||!S.ask.q||!S.ask.q.line||S.ask.q.line.ask==='name');
+ if(S.ask||(S.pend&&S.pend.length)){if(!(nameOnly&&askLike(m.text)))return true}
  /* правила ждут ответа: «Записать так?», «Что было на обед?», уточнение даты — отвечают они же (08.12.2026: «всё правильно» уходило в Haiku, запись терялась) */
  if(S.offer||S.mealWait||S.whenAsk)return true;
  /* идёт настройка (цели, время приёмов, фастинг) или фраза её начинает — отвечают правила, вопрос не теряется (07.12.2026: «24.05 1986» ушло в Haiku) */
