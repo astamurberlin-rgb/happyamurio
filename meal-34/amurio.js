@@ -41,10 +41,11 @@ function num(v){return String(v).replace('.',',')}
 function phraseOf(c){return [c.product,c.amount!=null?num(c.amount)+(c.unit?' '+c.unit:''):(c.unit&&!/^(?:г|гр|мл|шт|кг|л)\.?$/.test(c.unit)?c.unit:''),c.time?'в '+c.time:''].filter(Boolean).join(' ')}
 function refresh(){try{save()}catch(e){}try{renderDay()}catch(e){}}
 /* строку разбора записывает бот приложения: как фразу, на нужный день */
-function write(chat,c,t,result){
+var BATCH=0;   // команды одного ответа Amurio: бот дописывает их в один список без строки «Добавил … выше» (17.12.2026)
+function write(chat,c,t,result,batch){
  var today=t.slice(0,10);
  if(!c.time&&(!c.date||c.date===today))c=Object.assign({},c,{time:t.slice(11,16)});   // время не названо — время фразы (иначе бот приложения ставит время приёма)
- var before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};
+ var before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};if(batch)m.batch=batch;
  if(c.date&&c.date!==today)m.at=new Date(c.date+'T12:00:00');
  var h='';try{h=MealBot.feed(chat,m)||'';if(result)result.ok=true}catch(e){h='<p>Не получилось записать «'+esc(m.text)+'».</p>'}
  var after=allIds(),ids=Object.keys(after).filter(function(id){return !before[id]});
@@ -521,9 +522,10 @@ async function turn(chat,text,ctx,m){
   if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
   show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
  }
+ var batch='h'+(++BATCH);
  (res.commands||[]).forEach(function(c){
   if(c.op==='ask'){ask=c;return}
-  if(c.op==='add'&&c.product){h+=write(chat,c,t);wrote=true}
+  if(c.op==='add'&&c.product){h+=write(chat,c,t,null,batch);wrote=true}
   else if(c.op==='change'){h+=change(chat,c,t);wrote=true}
   else if(c.op==='delete'){var f=remove(c.target);if(f){h+='<p>Удалил «'+esc(nameOf(f.item))+'».</p>';wrote=true}}
  });

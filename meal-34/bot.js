@@ -1677,9 +1677,14 @@ var MealBot=(function(){
     S.pend.forEach(q=>{if(q.phraseId===id)q.collapsed=true});
     if(S.ask&&S.ask.q.phraseId===id)S.ask=null;
   }
-  function listReply(S,id,turn){
-    S.phrases[id].displayTurn=turn;
-    return '<div data-phrase-list="'+esc(id)+'" data-list-turn="'+esc(turn)+'"></div>';
+  /* Meal 34.96 · список остаётся на своём месте и обновляется там; под новым сообщением — одна строка, что изменилось
+     (решение Астамура 17.12.2026: список переезжал под новое сообщение, и казалось, что сообщение встало выше списка) */
+  function listReply(S,id,turn,lines,verb){
+    var phrase=S.phrases[id];
+    if(!phrase||phrase.cancelled)return '';
+    var s0=sec(phrase.sec), when=s0?'«'+s0.t+'»':'', names=(lines||[]).map(l=>l&&(l.fid&&FOODS[l.fid]?FOODS[l.fid].n:cap(l.name||l.raw||''))).filter(Boolean);
+    var where=when?'в список '+when:'в список';
+    return p(esc(names.length?(verb||'Добавил')+' '+where+' выше: '+names.join(', ')+'.':'Поправил список '+(when?when+' ':'')+'выше.'));
   }
   function canClarify(line){
     return line.ask==='pick'||(line.ask==='qty'&&!line.count);
@@ -1721,7 +1726,7 @@ var MealBot=(function(){
     rows.sort((a,b)=>a.en.order-b.en.order);
     var first=rows.length?rows[0].en:phrase;
     var mixed=rows.some(r=>r.en.sec!==first.sec||r.en.date!==first.date);
-    var revised=phrase.originalFoods&&rows.some(r=>r.saved&&r.saved.item.fid!==phrase.originalFoods[r.en.order]);
+    var revised=phrase.originalFoods&&rows.some(r=>r.saved&&phrase.originalFoods[r.en.order]!=null&&r.saved.item.fid!==phrase.originalFoods[r.en.order]);   // выбор варианта из вопроса бота — «Записал», не «Переписал» (17.12.2026)
     var verb=revised?'Переписал':'Записал';
     var heading=mixed?'Продукты из диктовки':whenText(first);
     if(items.length)heading=mixed?verb+' продукты из диктовки':verb+': '+heading;
@@ -5375,7 +5380,7 @@ var MealBot=(function(){
     var rw2=bare.match(/^(?:замени|поменяй|исправь|перепиши|переделай)[\s,:]+на\s+(.+)$/);        // «замени на полбанана» — последнюю запись
     if(rw2&&S.ask&&S.ask.kind==='name'&&inlinePhrase(S,S.ask.q)){
       var target=S.ask.q, replacement=answer(S,rw2[1],true);
-      return replacement==null?p('Выбери замену в строке продукта.'):replacement+(m.id?listReply(S,target.phraseId,m.id):'');
+      return replacement==null?p('Выбери замену в строке продукта.'):replacement+(m.id?listReply(S,target.phraseId,m.id,target.line.fid?[target.line]:null,'Записал'):'');
     }
     if(rw2) rw=[bare,rw2[1]];
     if(rw&&tokensOf(rw[1].replace(FILL,' ')).length){
@@ -5450,7 +5455,7 @@ var MealBot=(function(){
       var current=S.ask.q, inList=inlinePhrase(S,current);
       var newFood=inList&&/^(?:добавь|добавить|ещё|еще|плюс)\s/i.test(bare);
       var ans=newFood?null:answer(S,S.ask.kind==='meal'?m.text:raw);
-      if(ans!=null)return ans+(inList&&m.id?listReply(S,current.phraseId,m.id):'');
+      if(ans!=null)return ans+(inList&&m.id?listReply(S,current.phraseId,m.id,current.line.fid&&S.pend.indexOf(current)<0?[current.line]:null,'Записал'):'');
     }
     /* «жареные, были целиком» без вопроса — уточнение последней записи */
     var dw0=bare.replace(/[,.!]+/g,' ').replace(/(^|\s)(были|был|была|было|это|они|он|она|да|ну|все|всё|там|точнее)(?=\s|$)/g,' ').trim().split(/\s+/).filter(Boolean);
@@ -5717,11 +5722,11 @@ var MealBot=(function(){
         en.inlineList=true;
       });
       phrase.nextOrder=1+Math.max(...entries.map(en=>en.order));
-      h+=listReply(S,phraseId,m.id);
+      if(!(m.batch&&phrase.batch===m.batch))h+=listReply(S,phraseId,m.id,entries.map(en=>en.line));   // команды одного ответа Amurio — список в том же ответе, строка не нужна
     }else if(fromComposer&&(entries.length>1||singleClarification)){
       phraseId=m.id;
       var inline=entries.every(en=>!en.tap);
-      S.phrases[phraseId]={text:m.text,cancelled:false,inline:inline,singleClarification:singleClarification,date:first.date,t:first.t,sec:first.sec,tm:first.tm,approx:first.approx,nextOrder:order};
+      S.phrases[phraseId]={text:m.text,batch:m.batch||null,cancelled:false,inline:inline,singleClarification:singleClarification,date:first.date,t:first.t,sec:first.sec,tm:first.tm,approx:first.approx,nextOrder:order};
       entries.forEach(en=>{en.phraseId=phraseId;en.inlineList=inline});
       if(inline){
         // Snapshot catalog IDs by dictated position before any in-place edits.
