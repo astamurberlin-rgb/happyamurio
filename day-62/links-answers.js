@@ -34,6 +34,9 @@ var TEXT={
   whyNoJudge:'Я помогаю тебе понять себя, а оценивать не берусь: чужая оценка подходит не всем и не всегда.',
   whyNoAdvice:'Я помогаю тебе понять себя, а советовать не берусь: готовый совет подходит не всем и не всегда.',
   pro:'Если нужна помощь со стороны, лучше обратиться к профильному специалисту. Могу помочь выгрузить записи, чтобы показать их на консультации.',
+  /* к «бросить ли…» и «помогает ли…» о любой отметке (Астамур, 17.12.2026): лекарство ли это, приложение не угадывает, а говорит одной строкой.
+     Отметке, которую узнал словарь (env.isMed), — свой отказ medNo и строка med, эта строка там не нужна */
+  medIf:'Если это лекарство или лечение, менять приём можно только с врачом.',
   exportBtn:'Скачать данные',
   norm:'Нормы я не знаю: я не врач и сравниваю только твои дни между собой.',
   medNo:'Про лекарства и лечение не подскажу: я не врач. По записям об этом судить нельзя. Менять приём можно только с врачом. Могу помочь выгрузить записи, чтобы показать их врачу.',
@@ -840,7 +843,7 @@ function make(env){
   function sayAdvise(q,period){
     var f=q.fid&&own(q.fid),m=!f&&q.mk&&metric(q.mk),r=null;
     if(f&&env.isMed&&env.isMed(f.name)) return sayMed();
-    if(f) r=offer([TEXT.whyNoAdvice,TEXT.pro,TEXT.adviseMark.replace('%s',qn(f.name))],btn(f.name,{ask:'mark',fid:q.fid,period:period}));
+    if(f) r=offer([TEXT.whyNoAdvice,TEXT.pro,TEXT.medIf,TEXT.adviseMark.replace('%s',qn(f.name))],btn(f.name,{ask:'mark',fid:q.fid,period:period}));
     else if(m) r=offer([TEXT.whyNoAdvice,TEXT.pro,TEXT.adviseScale.replace('%s',qn(m.t))],btn(m.t,{ask:'scale',mk:q.mk,sk:q.sk,period:period}));
     if(r) r.buttons.push(exportBtn());
     return r;
@@ -1046,7 +1049,11 @@ function make(env){
     if(r&&r.ctx&&q&&q.oneDay&&['scale','pair','mark','top'].indexOf(q.ask)>=0) r.lines=[TEXT.oneDay].concat(r.lines);
     if(r&&r.ctx&&q&&q.should&&q.ask==='freq') r.lines=[TEXT.noShould].concat(r.lines);
     /* «помогает ли…»: оценку не даём, первой строкой говорим это */
-    if(r&&r.ctx&&q&&q.judge&&['scale','pair','mark'].indexOf(q.ask)>=0) r.lines=[TEXT.noHelps].concat(r.lines);
+    if(r&&r.ctx&&q&&q.judge&&['scale','pair','mark'].indexOf(q.ask)>=0){
+      r.lines=[TEXT.noHelps].concat(r.lines);
+      // спросили об отметке — в конце строка про врача (если про лекарство уже сказано, второй раз не нужно)
+      if(q.fid&&own(q.fid)&&r.lines.indexOf(TEXT.med)<0) r.lines.push(TEXT.medIf);
+    }
     /* период в вопросе не понят или понят не весь: говорим это первой строкой. У вопроса с выбором («какую отметку взять?») тоже:
        его кнопки ведут к ответу за тот период, который разбор понял, или за всё время. В уточнении («а тревожность за выходные»)
        ответ остаётся за период разговора: тогда слов «показываю за всё время» в строке нет, период называет сам ответ */

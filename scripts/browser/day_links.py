@@ -124,76 +124,6 @@ def check_buttons(spec):
     return p
 
 
-def bot(phrase):
-    """Вопрос боту о «Связях» тем же путём, что в чате: разбор фразы, потом ответ слоя."""
-    return page.evaluate("""p=>{const L=dayLinks();
-        const q=DayLinksSpeech.read(p,{words:DayScaleWords,ctx:null,today:todayISO(),sections:DB.sections,
-            scales:()=>L.data.metrics,marks:()=>L.data.marks(),stated:()=>null});
-        return q?L.answers.answer(q,null).lines:null}""", phrase)
-
-
-def tag_card(si, name):
-    """Карточка тега из «Настроек → Разделы»: открыть раздел и нажать карандаш у тега."""
-    page.evaluate("()=>{go('sections')}")
-    i = page.evaluate("([si,n])=>settingsSection(si).tags.indexOf(n)", [si, name])
-    if not page.is_visible('[data-ren="t%d:%d"]' % (si, i)):
-        page.click('.secRow[data-sec="%s"] .nm' % page.evaluate("si=>settingsSection(si).k", si))
-    page.click('[data-ren="t%d:%d"]' % (si, i))
-    page.wait_for_selector("#edMedRow", state="visible")
-
-
-def check_med_switch():
-    """«Лекарство или лечение» у тега (Астамур, 17.12.2026): сам включается по названию, пока его не трогали;
-    выключенный человеком больше не включается сам, и после переименования тоже."""
-    si = page.evaluate("()=>DB.sections.findIndex(s=>(s.tags||[]).includes('Третиноин'))")
-    tag_card(si, "Третиноин")
-    check("Переключатель у тега Милы включён", page.is_checked("#edMed") and
-          page.text_content("#edMedRow label") == "Лекарство или лечение")
-    check("Пояснение скрыто, пока не нажали «i»", not page.is_visible("#edMedTip"))
-    page.click("#edMedTipBtn")
-    check("«i» открывает подсказку и не трогает переключатель", page.is_visible("#edMedTip") and page.is_checked("#edMed")
-          and page.get_attribute("#edMedTipBtn", "aria-expanded") == "true")
-    page.click("#edMedTip")
-    check("Нажатие на подсказку закрывает её", not page.is_visible("#edMedTip"))
-    page.click("#edMedTipBtn")
-    page.click("#edWrap h3", force=True)
-    check("Нажатие в карточке закрывает подсказку", not page.is_visible("#edMedTip") and page.is_checked("#edMed"))
-    check("Бот: «помогает ли третиноин» — про врача", bot("помогает ли третиноин") == [texts["medNo"]])
-    page.click("#edMed")
-    page.press("#edName", "Enter")
-    check("Выключил — записано «нет»", page.evaluate("()=>DB.tagMed['Третиноин']===false&&!tagMedOf('Третиноин')"))
-    lines = bot("помогает ли третиноин")
-    check("Бот после выключения показывает записи", lines and lines[0] == texts["noHelps"] and texts["medNo"] not in lines)
-    tag_card(si, "Третиноин")
-    page.fill("#edName", "Таблетки третиноин")
-    check("Выключенный не включается от нового названия", not page.is_checked("#edMed"))
-    page.press("#edName", "Enter")
-    check("После переименования выбор тот же", page.evaluate("""()=>DB.tagMed['Таблетки третиноин']===false
-        &&!('Третиноин' in DB.tagMed)&&!tagMedOf('Таблетки третиноин')"""))
-    page.evaluate("()=>{go('sections')}")
-    page.click('[data-addtg="%d"]' % si)
-    page.wait_for_selector("#edMedRow", state="visible")
-    check("Новый тег: выключен, пока названия нет", not page.is_checked("#edMed"))
-    page.fill("#edName", "Капли для глаз")
-    check("Новый тег: включился по названию", page.is_checked("#edMed"))
-    page.press("#edName", "Enter")
-    check("Сам включённый не записан, решает словарь", page.evaluate("()=>!('Капли для глаз' in DB.tagMed)&&tagMedOf('Капли для глаз')"))
-    page.evaluate("()=>{go('sections')}")
-    page.click('[data-addtg="%d"]' % si)
-    page.fill("#edName", "Крем на ночь")
-    check("Обычное название — выключен", not page.is_checked("#edMed"))
-    page.click("#edMed")
-    page.press("#edName", "Enter")
-    check("Включил сам — записано «да»", page.evaluate("()=>DB.tagMed['Крем на ночь']===true"))
-    page.evaluate("()=>{go('sections')}")
-    page.click('[data-ren="S%d"]' % si)
-    page.wait_for_selector("#edWrap.on")
-    check("Карточка раздела без переключателя", not page.is_visible("#edMedRow"))
-    page.evaluate("()=>closeCard()")
-    page.evaluate("()=>{go('day')}")
-    out["med"] = page.evaluate("()=>DB.tagMed")
-
-
 with sync_playwright() as pw:
     browser = launch(pw)
     ctx = browser.new_context(viewport={"width": 393, "height": 852}, locale="ru-RU", timezone_id="Europe/Moscow",
@@ -283,7 +213,6 @@ with sync_playwright() as pw:
           page.input_value("#lkPeriod") == "30" and page.input_value("#lkScope") == tag["sk"] and
           not page.is_visible("#lkBack") and summary(pair(tag, MONTH)))
     inspect("Из бота")
-    check_med_switch()
 
     # Синтетическая группа из семи отметок. Первые 6 недель отметок нет, потом они стоят через день.
     # Последняя запись была 10 дней назад, поэтому последние 30 дней не совпадают с 30 днями дневника.

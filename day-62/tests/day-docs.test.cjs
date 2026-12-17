@@ -67,7 +67,6 @@ function fullDiary() {
   const db = defaults();
   db.taps.push({ k: 'meal-c1', t: 'Творог', step: 1, mealCounterId: 'c1', mealPortion: '1 порция' });   // счётчик еды — принадлежит Meal
   db.nowCfg = { sc: ['energy'], tags: ['Прогулка'] }; db.tagFix = true;
-  db.tagMed = { 'Таблетки': false, 'Третиноин': true };                     // переключатель «Лекарство или лечение» у тегов
   db.mealLink = { v: 1, days: {} }; db.mealCounters = { v: 1 }; db.fmt = 56; db.accountConflicts = [1]; db.importedHistory = { a: 1 };
   db.days[DATE] = {
     cp: {

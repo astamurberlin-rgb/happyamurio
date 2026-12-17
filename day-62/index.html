@@ -1110,19 +1110,6 @@ mark.lkAnch b{display:inline-block;margin-left:3px;padding:1px 8px;border-radius
 .icPick.empty svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
 .edErr{margin:10px 2px 0;font-size:14px;font-weight:600;color:#FFE3BF}
 .edErr:empty{display:none}
-/* «Лекарство или лечение» в карточке тега: строка с переключателем; пояснение — подсказкой по «i» над строкой
-   (Астамур, 17.12.2026: «только пояснение в виде всплывающей подсказки, временно», текстом экран не заливать) */
-.edMed{position:relative;margin:var(--happy-space-4) 0 var(--happy-space-8)}
-.edMed[hidden]{display:none}
-.edMedName{flex:1;min-width:0;display:flex;align-items:center;font-size:16px;font-weight:600}
-.edMedName label{padding:14px 0}
-.edTipBtn{display:grid;place-items:center;flex:none;width:var(--happy-size-icon-button);height:var(--happy-size-icon-button);
-  margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.edTipBtn svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.8}
-.edTip{position:absolute;left:0;right:0;bottom:calc(100% - var(--happy-space-4));z-index:2;margin:0;padding:var(--happy-space-10) var(--happy-space-12);
-  border-radius:var(--happy-radius-bubble);background:var(--hs-toast-bg);box-shadow:var(--happy-shadow-select);color:var(--happy-ink);
-  font-size:var(--happy-type-caption-size);font-weight:var(--happy-type-caption-weight);line-height:var(--happy-type-caption-line)}
-.edTip[hidden]{display:none}
 /* сетка иконок — отдельный экран поверх окна */
 /* аудит 20.11.2026, п. 17: выбор иконки и редактор шкалы — листы снизу: ручка сверху, углы 22, затемнение позади */
 .icLayer{position:fixed;inset:0;z-index:80;visibility:hidden;transition:visibility 0s .38s}
@@ -1839,10 +1826,6 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <h3 id="edTitle"></h3>
     <div class="icRow"><button class="icPick" id="edPick" aria-label="Выбрать иконку"></button><input type="text" id="edName" maxlength="40" autocomplete="off"></div>
     <input type="text" class="icWide" id="edSub" placeholder="Подпись снизу" maxlength="60" autocomplete="off">
-    <div class="edMed" id="edMedRow" hidden>
-      <div class="happy-app-link"><span class="edMedName"><label for="edMed">Лекарство или лечение</label><button class="edTipBtn" id="edMedTipBtn" type="button" aria-label="Что это" aria-expanded="false" aria-controls="edMedTip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button></span><input class="happy-switch" id="edMed" type="checkbox" role="switch" aria-describedby="edMedTip"></div>
-      <p class="edTip" id="edMedTip" role="tooltip" hidden>Например, рецептурный препарат или курс лечения. Такую отметку «Связи» и бот не оценивают.</p>
-    </div>
     <p class="edErr" id="edErr" role="alert"></p>
     <button class="btn edDel" id="edDel" data-ed="del" hidden>Убрать тег</button>
   </div>
@@ -2092,9 +2075,6 @@ var DB={
   taps:[{k:'coffee',t:'Шот кофе',step:1}],
   /* иконки тегов: тег хранится названием, поэтому и иконка — по названию */
   tagIc:{},
-  /* «Лекарство или лечение» у тега — тоже по названию: true или false, только если человек сам нажал переключатель.
-     Нет записи — решает словарь (tagMedOf) */
-  tagMed:{},
   days:{}
 };
 /* дневник нового аккаунта: разделы, шкалы, теги и счётчики по умолчанию — из них собирается дневник без записей */
@@ -2370,8 +2350,8 @@ function mealSeries(k,dates){ return dates.map(function(d){ var st=mealState(iso
    поэтому говорят одно и то же. Слои собираются из нынешних записей при каждом вызове. */
 function dayLinks(){
   var D=DayLinksData.make({db:DB,today:todayISO(),cntVal:cntVal,mealMin:mealMin,markV:markV,secHasScale:secHasScale,mealFeats:mealFeats,mealSeries:mealSeries});
-  // Отметка о лекарстве или лечении: под ответом идёт строка про врача. Решает переключатель тега, без него — словарь (tagMedOf).
-  D.isMed=tagMedOf;
+  // Отметка о лекарстве или лечении (слова — в словаре бота): под ответом идёт строка про врача.
+  D.isMed=function(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.links; return !!(W&&W.med&&W.med.test(String(name).toLowerCase().replace(/ё/g,'е'))) };
   return {data:D,answers:DayLinksAnswers.make(D)};
 }
 /* Кнопка бота «Открыть «Связи»»: экран открывается на том же виде, о котором шёл разговор. */
@@ -2645,11 +2625,6 @@ var ICO_N=0;
 function icoUniq(svg){ var n='_'+(++ICO_N);
   return svg.replace(/(\sid=")([^"]+)"/g,'$1$2'+n+'"').replace(/url\(#([^)]+)\)/g,'url(#$1'+n+')') }
 function secIc(S){ var x=S.ic&&ICON[S.ic]; return icoUniq(x?x[2]:(IC[S.k]||IC.dot)) }
-/* «Лекарство или лечение» у тега (Астамур, 17.12.2026): переключатель в карточке тега. Пока его не трогали,
-   он следует словарю (DayScaleWords.links.med). Выключил или включил сам — так и остаётся, после переименования тоже:
-   DB.tagMed[название] = true или false. Занятия и счётчики переключателя не имеют и узнаются по словарю. */
-function medByWords(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.links; return !!(W&&W.med&&W.med.test(String(name).toLowerCase().replace(/ё/g,'е'))) }
-function tagMedOf(name){ var x=(DB.tagMed||{})[name]; return x===true||x===false?x:medByWords(name) }
 function tagIcHTML(t){ var id=DB.tagIc&&DB.tagIc[t], x=id&&ICON[id]; return x?'<span class="tIc">'+icoUniq(x[2])+'</span>':'' }
 var PLUSI='<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>';
 
@@ -2677,19 +2652,8 @@ document.getElementById('icLayer').addEventListener('click',function(e){
 function editItem(o){
   return new Promise(function(res){
     var w=document.getElementById('edWrap'), name=document.getElementById('edName'),
-        sub=document.getElementById('edSub'), pick=document.getElementById('edPick'), err=document.getElementById('edErr'),
-        medRow=document.getElementById('edMedRow'), med=document.getElementById('edMed'),
-        tip=document.getElementById('edMedTip'), tipBtn=document.getElementById('edMedTipBtn');
+        sub=document.getElementById('edSub'), pick=document.getElementById('edPick'), err=document.getElementById('edErr');
     var ic=o.ic||null;
-    /* переключатель «Лекарство или лечение» — только у тега (o.med). Пока его не нажали и у тега нет своего выбора,
-       он идёт за названием: напечатал «Таблетки» — включился сам */
-    var medTouched=false, medFixed=!!o.med&&(o.med.fixed===true||o.med.fixed===false);
-    medRow.hidden=!o.med;
-    med.checked=!!o.med&&(medFixed?o.med.fixed:o.med.of(o.name||''));
-    var med0=med.checked;
-    // подсказка «Что это» открывается по «i» и закрывается вторым нажатием, любым другим нажатием в карточке и с карточкой
-    function tipShow(on){ tip.hidden=!on; tipBtn.setAttribute('aria-expanded',on) }
-    tipShow(false);
     document.getElementById('edTitle').textContent=o.title;
     name.value=o.name||''; name.placeholder=o.ph||'Название';
     sub.style.display=o.sub==null?'none':''; sub.value=o.sub||'';
@@ -2702,31 +2666,26 @@ function editItem(o){
     if(!o.name) setTimeout(function(){ name.focus() },40);
     /* закрыл карточку — изменения записываются; ничего не менял — просто закрылась; ошибка — не записываем и говорим почему */
     function closeCommit(){
-      var t=name.value.trim(), changed=t!==t0||sub.value.trim()!==h0||ic!==ic0||(medTouched&&med.checked!==med0);
+      var t=name.value.trim(), changed=t!==t0||sub.value.trim()!==h0||ic!==ic0;
       if(!changed){ done(null); return }
       var e=o.check?o.check(t):(t?'':'Напиши название');
       if(e){ if(t) toast(e+' — не записано'); done(null); return }
-      done(result(t));
+      done({t:t, h:sub.value.trim(), ic:ic});
     }
-    // med и medTouched — только у тега: записывается лишь то, что человек нажал сам
-    function result(t){ var r={t:t, h:sub.value.trim(), ic:ic}; if(o.med){ r.med=med.checked; r.medTouched=medTouched } return r }
     function done(v){
       cardShut(w); closeIcons();
-      w.onclick=null; pick.onclick=null; name.onkeydown=null; name.oninput=null; med.onchange=null; tipBtn.onclick=null; tipShow(false);
+      w.onclick=null; pick.onclick=null; name.onkeydown=null; name.oninput=null;
       res(v);
     }
     function ok(){
       var t=name.value.trim(), e=o.check?o.check(t):(t?'':'Напиши название');
       if(e){ err.textContent=e; return }
-      done(result(t));
+      done({t:t, h:sub.value.trim(), ic:ic});
     }
     pick.onclick=function(){ openIcons(o.layer||'Иконка', ic, function(id){ ic=id; paint() }) };
     name.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); ok() } };
-    name.oninput=function(){ err.textContent=''; if(o.med&&!medFixed&&!medTouched) med.checked=o.med.of(name.value.trim()) };
-    med.onchange=function(){ medTouched=true };
-    tipBtn.onclick=function(e){ e.stopPropagation(); tipShow(tip.hidden) };
+    name.oninput=function(){ err.textContent='' };
     w.onclick=function(e){
-      tipShow(false);
       if(e.target===w){ closeCommit(); return }
       var b=e.target.closest('[data-ed]'); if(!b) return;
       if(b.dataset.ed==='del') done({del:true});
@@ -5407,14 +5366,12 @@ function handleRen(id){
   } else if(q.kind==='t'){
     var oldName=S.tags[q.i];
     editItem({title:'Тег', name:oldName, ic:(DB.tagIc||{})[oldName]||null, layer:'Иконка тега', del:true,
-      med:{fixed:(DB.tagMed||{})[oldName], of:tagMedOf},
       check:function(t){ return !t?'Напиши название тега':nameTaken(S.tags,t,q.i)?'Такое название уже есть: '+t:'' }
     }).then(function(r){
       if(!r) return;
       if(r.del){ handleDel(id); return }
       if(r.t!==oldName) renameTag(oldName, r.t, S);
       if(r.ic) DB.tagIc[r.t]=r.ic;
-      if(r.medTouched){ DB.tagMed=DB.tagMed||{}; DB.tagMed[r.t]=r.med }
       save(); renderSections(); renderDay(); renderLinks();
     });
   }
@@ -5430,11 +5387,6 @@ function renameTag(oldName, newName, onlySection){
   if(DB.tagIc && DB.tagIc[oldName]){
     if(!DB.tagIc[newName]) DB.tagIc[newName]=DB.tagIc[oldName];
     if(!stillUsed) delete DB.tagIc[oldName];
-  }
-  // и выбор «Лекарство или лечение»: выключенный сам больше не включится
-  if(DB.tagMed && typeof DB.tagMed[oldName]==='boolean'){
-    if(typeof DB.tagMed[newName]!=='boolean') DB.tagMed[newName]=DB.tagMed[oldName];
-    if(!stillUsed) delete DB.tagMed[oldName];
   }
   // в каталоге
   if(DB.tags.indexOf(newName)<0){
@@ -5496,7 +5448,7 @@ function handleDel(id){
 function addScaleTo(si){ openScaleEd(null,si) }
 function addTagTo(si){
   var S=settingsSection(si);
-  editItem({title:'Новый тег', layer:'Иконка тега', med:{of:tagMedOf},
+  editItem({title:'Новый тег', layer:'Иконка тега',
     check:function(t){ return !t?'Напиши название тега':nameTaken(S.tags||[],t)?'Такой тег в разделе уже есть':'' }
   }).then(function(r){
     if(!r) return;
@@ -5505,7 +5457,6 @@ function addTagTo(si){
     S.tags=S.tags||[];
     if(S.tags.indexOf(v)<0) S.tags.push(v);
     if(r.ic) DB.tagIc[v]=r.ic;
-    if(r.medTouched){ DB.tagMed=DB.tagMed||{}; DB.tagMed[v]=r.med }
     save(); renderSections(); renderDay(); renderLinks();
   });
 }

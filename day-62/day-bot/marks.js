@@ -732,14 +732,12 @@ const DayChatMarks = (() => {
   function renameTag(old, name) {
     if (taken(name)) throw Error('«' + name + '» уже есть.');
     const swap = obj => { if (obj && Object.hasOwn(obj, old)) { obj[name] = obj[old]; delete obj[old]; } };
-    // иконка и выбор «Лекарство или лечение» идут за названием
-    return changeSettings(['tags', 'sections', 'tagIc', 'tagMed', 'days'], () => {
+    return changeSettings(['tags', 'sections', 'tagIc', 'days'], () => {
       DB.tags = (DB.tags || []).map(t => t === old ? name : t);
       for (const s of DB.sections) if (s.tags) s.tags = s.tags.map(t => t === old ? name : t);
       const now = DB.selfCare?.checkinSection;
       if (now?.tags) now.tags = now.tags.map(t => t === old ? name : t);
       if (DB.tagIc) swap(DB.tagIc);
-      if (DB.tagMed) swap(DB.tagMed);
       for (const d of Object.values(DB.days || {})) {
         for (const c of Object.values(d?.cp || {})) { swap(c?.tags); swap(c?.tagAt); }
         for (const m of d?.care?.checkins || []) swap(m?.tags);

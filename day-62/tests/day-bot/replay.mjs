@@ -177,8 +177,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   const withLinks=html.includes('function dayLinks(');   // ПРОБА: тот же прогон на прежнем боте (DAY_QA_ROOT=…/lab-day/day-62) — без слоёв
   if(withLinks){
   js(html.slice(html.indexOf('var MEAL_GEN='),html.indexOf('\n',html.indexOf('var MEAL_GEN='))));
-  // medByWords и tagMedOf — переключатель «Лекарство или лечение» у тега (17.12.2026): им «Связи» узнают лекарство
-  for(const name of ['hasMark','markedScales','secHasScale','mealDay','mealState','mealMin','mealFeats','mealSeries','medByWords','tagMedOf','dayLinks'])js(fromHtml(name));
+  for(const name of ['hasMark','markedScales','secHasScale','mealDay','mealState','mealMin','mealFeats','mealSeries','dayLinks'])js(fromHtml(name));
   for(const script of ['links-core.js','links-data.js','links-answers.js'])js(read(script));
   // «Скачать данные» под отказом в оценке и совете: окно выгрузки открывает страница (dayExportAll), здесь на его месте пустышка.
   js('function dayExportAll(){}');
