@@ -1,6 +1,5 @@
-# Общие ветки лабораторий (09.12.2026): после каждого изменения main GitHub сам вливает его в lab-day, lab-meal и lab-sport,
-# чтобы невыпущенные правки всегда лежали поверх свежего выпуска. Ветки ещё нет — пропускает. Вливание не прошло из-за
-# расхождения — ветку не трогает и помечает запуск ошибкой: вливает чат, который работает с этой веткой следующим.
+# Каждая лаборатория обновляется отдельно. Конфликт файлов разбирает следующий чат.
+# Если ветка изменилась во время отправки, повторяем с её новой вершины.
 name: main в общие ветки лабораторий
 on:
   push:
@@ -9,19 +8,50 @@ permissions:
   contents: write
 jobs:
   sync:
+    strategy:
+      fail-fast: false
+      matrix:
+        branch: [lab-day, lab-meal, lab-sport]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - name: Влить main
+        env:
+          BRANCH: ${{ matrix.branch }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          failed=""
-          for b in lab-day lab-meal lab-sport; do
-            if ! git ls-remote --exit-code --heads origin "$b" >/dev/null; then echo "$b: ветки нет, пропуск"; continue; fi
-            git checkout -q -B "$b" "origin/$b"
-            if git merge --no-edit origin/main; then git push origin "$b"; else git merge --abort; failed="$failed $b"; fi
+
+          ref="refs/heads/$BRANCH"
+          git ls-remote --exit-code --heads origin "$ref" >/dev/null || {
+            rc=$?
+            if [ "$rc" -eq 2 ]; then
+              echo "$BRANCH отсутствует, пропускаем"
+              exit 0
+            fi
+            exit "$rc"
+          }
+
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin "$ref"
+            tip=$(git rev-parse FETCH_HEAD)
+            if [ "$tip" = "${previous:-}" ]; then
+              echo "::error::$BRANCH не изменилась, ошибка отправки"
+              exit 1
+            fi
+            git checkout -q -B "$BRANCH" "$tip"
+            if ! git merge --no-edit origin/main; then
+              echo "::error::Не удалось влить main в $BRANCH. Проверьте слияние вручную."
+              exit 1
+            fi
+            if [ "$(git rev-parse HEAD)" = "$tip" ]; then
+              echo "$BRANCH уже содержит main"
+              exit 0
+            fi
+            if git push origin "HEAD:$ref"; then exit 0; fi
+            previous=$tip
           done
-          if [ -n "$failed" ]; then echo "Не влилось:$failed"; exit 1; fi
+          echo "::error::Не удалось обновить $BRANCH за четыре попытки"
+          exit 1
