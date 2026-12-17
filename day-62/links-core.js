@@ -167,7 +167,7 @@ function course(m,y,a,b,dates,today){
   runs.forEach(function(r){var v=[];for(var t=r.a;t<=r.b;t++) if(y[t]!=null) v.push(y[t]);if(v.length) r.k=wordIndex(m,medianTrue(v))});
   glue();
   if(!runs.length){var all=[],fa=-1,fb=-1;for(i=a;i<=b;i++) if(y[i]!=null){all.push(y[i]);if(fa<0)fa=i;fb=i}
-    var ka=wordIndex(m,medianTrue(all));return {text:'была около '+q(m,ka),plateau:null,runs:[{a:fa,b:fb,k:ka}]}}
+    var ka=wordIndex(m,medianTrue(all));return {text:'держалась около '+q(m,ka),plateau:null,runs:[{a:fa,b:fb,k:ka}]}}
   if(runs.length===1) return {text:'держалась около '+q(m,runs[0].k),plateau:null,runs:runs};
   var ks=runs.map(function(r){return r.k}),first=ks[0],lst=ks[ks.length-1],up=true,dn=true;
   for(i=0;i<ks.length-1;i++){if(!(ks[i]<ks[i+1])) up=false;if(!(ks[i]>ks[i+1])) dn=false}
@@ -194,6 +194,12 @@ function rateWord(on,known){
   return w<.75?'редко':w<2.25?'иногда':w<3.75?'часто':w<5.25?'очень часто':'постоянно';
 }
 
+/* подпись частоты на кнопках и полосах графика — дни в неделю, а не слово (Астамур, 17.12.2026): ступени те же, что у rateWord */
+var RATE_LABEL={'нет':'нет','редко':'до 1','иногда':'1–2','часто':'3','очень часто':'4–5','постоянно':'6–7'};
+var RATE_LONG={'нет':'отметки не было','редко':'реже 1 дня в неделю','иногда':'1–2 дня в неделю','часто':'около 3 дней в неделю','очень часто':'4–5 дней в неделю','постоянно':'6–7 дней в неделю'};
+function rateLabel(w){return RATE_LABEL[w]||w}
+function rateLong(w){return RATE_LONG[w]||w}
+
 /* ── периоды отметки: долгий перерыв — отдельный период, дальше деление там, где отметка стала заметно чаще или реже ── */
 function tagPeriods(raw,a,b){
   var i,known=[],marks=[],pos={};
@@ -204,6 +210,7 @@ function tagPeriods(raw,a,b){
   function finish(list){
     list.forEach(function(p){
       var c=cnt(p);p.on=c[0];p.known=c[1];p.share=c[1]?c[0]/c[1]:0;p.none=!c[0];
+      if(p.on===1) for(var u=p.a;u<=p.b;u++) if(raw[u]===true){p.day=u;break}
       var run=0,runs=0,inLong=0;
       for(var t=p.a;t<=p.b+1;t++){
         if(t<=p.b&&raw[t]==null) continue;
@@ -342,6 +349,8 @@ function markClause(kind,ps,i,dates,today){
     if(one) return 'Весь период отметки не было';
     return !i?'До '+dateText(dates[P.b],today)+' отметки не было':'С '+D+' отметки не было';
   }
+  /* отметка была один раз: «Отметка была один раз: 1 декабря 2025.» (Астамур, 17.12.2026) */
+  if(P.on===1&&P.day!=null) return (one?'':!i?'Сначала ':'С '+D+' ')+(one?'Отметка была один раз: ':'отметка была один раз: ')+dateText(dates[P.day],today);
   var C=days(P.on)+' из '+P.known+' с записями',r=rate(P.on,P.known);
   var F=P.series?'сериями по несколько дней подряд: '+C:(r?r+': '+C:(P.known>=14?'всего ':'')+C);
   /* период один: «Весь период» — только с частотой или сериями; голое число без него («Отметка стояла 1 день из 3 с записями») */
@@ -358,6 +367,7 @@ function markClause(kind,ps,i,dates,today){
 function markFacts(kind,P){
   if(kind!=='tag') return 'В среднем '+fmtH(P.mu)+' в день';
   if(P.none) return 'Отметки не было';
+  if(P.on===1&&P.day!=null) return 'Отметка была один раз';
   var C=days(P.on)+' из '+P.known+' с записями',r=rate(P.on,P.known);
   return cap(P.series?'сериями по несколько дней подряд: '+C:(r?r+': '+C:(P.known>=14?'всего ':'')+C));
 }
@@ -405,15 +415,20 @@ function pairStory(o){
   if(!ps.length||(o.kind==='tag'&&ps.every(function(p){return p.none})))
     return {none:noneText(o.kind,ps.length>0,lab),total:null,lines:[],periods:ps,courses:[]};
   var total=null,act=ps.filter(function(p){return !p.none});
-  if(o.kind==='tag'&&act.length>=2){
+  /* before — нажатия считаются до оценки раздела («До утренней оценки»): тогда это число стоит первой строкой,
+     чтобы оно не спорило с числом дней за весь день в «как часто» (Астамур, 17.12.2026) */
+  if(o.kind==='tag'&&(act.length>=2||o.before)){
     var on=0,kn=0;ps.forEach(function(p){on+=p.on;kn+=p.known});
-    total=cap(lab)+' отметка стояла '+days(on)+' из '+kn+' с записями.';
+    var rt=o.before&&rate(on,kn);
+    total=(o.before?o.before+' отметка стояла '+(rt?rt+': ':''):cap(lab)+' отметка стояла ')+days(on)+' из '+kn+' с записями.';
   }
   var courses=[];
   var lines=ps.map(function(P,i){
     var c=course(o.m,o.y,Math.min(N-1,P.a+L),Math.min(N-1,P.b+L),o.dates,o.today);
     c.line=c.text==null?'Оценок в это время почти нет.':'Шкала '+c.text+'.'+(c.plateau?' '+c.plateau:'');
     courses.push(c);
+    /* период один и число уже стоит первой строкой («До утренней оценки …»): второй раз частоту не повторяем */
+    if(total&&o.before&&ps.length===1) return c.line;
     return markClause(o.kind,ps,i,o.dates,o.today)+'. '+c.line;
   });
   return {none:null,total:total,lines:lines,periods:ps,courses:courses};
@@ -461,38 +476,41 @@ function adjust(rows){bh(rows);rows.forEach(function(f){f.sig=f.q!=null&&f.q<K.Q
 /* ── фраза «По дням»: мало дней, заметной разницы нет, чуть выше, выше, словами шкалы (разница от шага) ── */
 function byDaysText(f,m,kind,lag,morning){
   var tag=kind==='tag',pre,rest;
+  /* время занятия: «в дни больше 4 ч (середина по записям)» — порог назван числом, а не словом «обычно» (Астамур, 17.12.2026) */
+  var more=tag?'':'больше '+fmtH(f.usual)+' (середина по записям)';
   if(tag){pre=lag?(morning?'Наутро после дней с отметкой':'На следующий день после отметки'):'В дни с отметкой';rest=lag?'после соседних дней без неё':'в соседние дни без неё'}
-  else {pre=lag?'После дней, когда времени больше обычного,':'В дни, когда времени больше обычного,';rest=lag?'после соседних дней':'в соседние дни'}
+  else {pre=lag?'После дней '+more:'В дни '+more;rest=lag?'после соседних дней':'в соседние дни'}
   if(f.skip){
     var t;
-    if(f.have<K.MIN_OBS) t=tag?'Для сравнения нужно от 14 дней с оценкой, сейчас '+f.have+'.':'Для сравнения нужно от 14 дней, где записаны и время, и оценка, сейчас '+f.have+'.';
+    if(f.have<K.MIN_OBS) t=tag?'Для сравнения нужно не меньше 14 дней с оценкой, сейчас '+f.have+'.':'Для сравнения нужно не меньше 14 дней, где записаны и время, и оценка, сейчас '+f.have+'.';
     /* оценки есть, но стоят редко: у дня мало соседних оценок, сравнить его не с чем */
-    else if(f.n<K.MIN_OBS) t='Оценки стоят редко: в сравнение идут дни, рядом с которыми за две недели до и после есть хотя бы 6 других оценок. Таких дней нужно от 14, сейчас '+f.n+'.';
-    else if(!tag) t='Для сравнения нужно хотя бы 5 дней, когда времени больше обычного, сейчас '+f.on+'.';
-    else if(f.on<K.MIN_GROUP) t='Для сравнения нужно хотя бы 5 дней с отметкой, сейчас '+f.on+'.';
-    else t='Для сравнения нужно хотя бы 5 дней без отметки, сейчас '+f.off+'.';
+    else if(f.n<K.MIN_OBS) t='Оценки стоят редко: в сравнение идут дни, рядом с которыми за две недели до и после есть не меньше 6 других оценок. Таких дней нужно не меньше 14, сейчас '+f.n+'.';
+    else if(!tag) t='Для сравнения нужно не меньше 5 дней, когда времени больше середины, сейчас '+f.on+'.';
+    else if(f.on<K.MIN_GROUP) t='Для сравнения нужно не меньше 5 дней с отметкой, сейчас '+f.on+'.';
+    else t='Для сравнения нужно не меньше 5 дней без отметки, сейчас '+f.off+'.';
     return {text:t,meta:'',note:''};
   }
-  var meta=tag?'В сравнении: '+days(f.on)+' с отметкой, '+f.off+' без.'
-    :'Обычно '+fmtH(f.usual)+' в день. В сравнении: '+days(f.on)+' больше обычного, '+f.off+' '+plural(f.off,['остальной','остальных','остальных'])+'.';
+  /* числа сравнения — в скобках в той же фразе: «(93 дня с отметкой, 199 остальных)» (Астамур, 17.12.2026) */
+  var meta=tag?days(f.on)+' с отметкой, '+f.off+' '+plural(f.off,['остальной','остальных','остальных'])
+    :days(f.on)+' больше '+fmtH(f.usual)+', '+f.off+' '+plural(f.off,['остальной','остальных','остальных']);
   var note='';
   if(Math.min(f.on,f.off)<K.SMALL){
     if(tag&&!(f.on<K.SMALL&&f.off<K.SMALL)) note='Дней '+(f.on<K.SMALL?'с отметкой':'без отметки')+' мало, вывод может поменяться.';
     else note='Дней мало, вывод может поменяться.';
   }
-  var text;
+  function put(t){return {text:t.replace(/\.$/,' ('+meta+').'),short:t,meta:meta,note:note}}
   if(!f.sig){
-    text=tag?(lag?'Заметной разницы после дней с отметкой и после соседних дней без неё нет.':'Заметной разницы между днями с отметкой и соседними днями без неё нет.')
-      :'Заметной разницы между днями, когда времени больше обычного, и соседними днями нет.';
-    return {text:text,meta:meta,note:note};
+    if(tag) return put(lag?(morning?'Наутро после дней с отметкой заметной разницы нет.':'На следующий день после отметки заметной разницы нет.')
+      :'Заметной разницы между днями с отметкой и соседними днями без неё нет.');
+    return put((lag?'После дней '+more:'В дни '+more)+' заметной разницы с соседними днями нет.');
   }
   var d=f.delta,word=d>0?'выше':'ниже',step=stepOf(m);
   if(Math.abs(d)>=1){
     var lo=isStep(m)?m.lo:K.SMIN,hi=isStep(m)?m.hi:K.SMAX;
     var Aw=wordAt(m,wordIndex(m,f.rawOn)),Bw=wordAt(m,wordIndex(m,clamp(f.rawOn-d*step,lo,hi)));
-    if(Aw!==Bw) return {text:pre+' шкала около «'+Aw+'», '+rest+' около «'+Bw+'».',meta:meta,note:note};
+    if(Aw!==Bw) return put(pre+' шкала около «'+Aw+'», '+rest+' около «'+Bw+'».');
   }
-  return {text:pre+' шкала '+(Math.abs(d)<K.HALF?'чуть ':'')+word+', чем '+rest+'.',meta:meta,note:note};
+  return put(pre+' шкала '+(Math.abs(d)<K.HALF?'чуть ':'')+word+', чем '+rest+'.');
 }
 
 /* ── «По периодам» одним числом: шкала в периоды, когда отметка стояла чаще (времени уходило больше), против остальных ── */
@@ -512,7 +530,7 @@ function sizePos(delta){return Math.max(.08,Math.min(1,Math.abs(delta)))}
 /* значение слова шкалы: на какой высоте стоит его ступень на графике */
 function wordValue(m,k){return isStep(m)?k:K.SMIN+k*stepOf(m)}
 var api={K:K,sizePos:sizePos,wordValue:wordValue,isStep:isStep,wordsOf:wordsOf,stepOf:stepOf,wordIndex:wordIndex,wordAt:wordAt,numText:numTxt,median:medianTrue,medianUpper:medianUpper,dateText:dateText,days:days,fmtH:fmtH,
-  shift1:shift1,mean:mean,spearman:spearman,pOfR:pOfR,phasesOf:phasesOf,freqWord:freqWord,amtWord:amtWord,course:course,markPeriods:markPeriods,rate:rate,rateWord:rateWord,markClause:markClause,markFacts:markFacts,periodLabel:periodLabel,rangeLabel:rangeLabel,noneText:noneText,pairStory:pairStory,
+  shift1:shift1,mean:mean,spearman:spearman,pOfR:pOfR,phasesOf:phasesOf,freqWord:freqWord,amtWord:amtWord,course:course,markPeriods:markPeriods,rate:rate,rateWord:rateWord,rateLabel:rateLabel,rateLong:rateLong,markClause:markClause,markFacts:markFacts,periodLabel:periodLabel,rangeLabel:rangeLabel,noneText:noneText,pairStory:pairStory,
   deviations:deviations,compare:compare,adjust:adjust,byDaysText:byDaysText,together:together};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.DayLinksCore=api;
 })(typeof window!=='undefined'?window:globalThis);

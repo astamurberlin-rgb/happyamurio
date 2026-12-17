@@ -86,7 +86,7 @@ function make(h){
   }
   function metrics(){return DB.metrics.filter(function(m){return DB.sections.some(function(s){return h.secHasScale(s,m.k)})})}
   function whenOf(sk){
-    if(sk==='day') return 'за день';
+    if(sk==='day') return 'в среднем за день';   /* одни слова везде (Астамур, 17.12.2026) */
     var s=secOf(sk);if(s&&s.w) return s.w;
     if(WHEN[sk]) return WHEN[sk];
     return s?'— '+s.t.toLowerCase():'';

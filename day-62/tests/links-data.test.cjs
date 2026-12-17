@@ -134,7 +134,7 @@ test('шкалы и их разделы: только шкалы, которые
 test('подписи «когда»: из словаря разделов, из настройки раздела, для своего раздела — по названию', () => {
   assert.equal(env.whenOf('wake'), 'утром');
   assert.equal(env.whenOf('eve'), 'перед сном');
-  assert.equal(env.whenOf('day'), 'за день');
+  assert.equal(env.whenOf('day'), 'в среднем за день');   // «в среднем за день» везде (Астамур, 17.12.2026)
   assert.equal(env.whenLong('day'), 'в среднем за день');
   const DB = F.db();
   DB.sections.push({ k: 'sOwn', t: 'Прогулка с собакой', scales: ['e'], tags: [] }, { k: 'sW', t: 'Зеркало', w: 'утром у зеркала', scales: ['e'], tags: [] });

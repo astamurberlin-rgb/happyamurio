@@ -8,22 +8,25 @@
 'use strict';
 var C=(typeof module==='object'&&module.exports)?require('./links-core.js'):root.DayLinksCore;
 var TEXT={
-  warn:'Это то, что видно в твоих записях. Причину они не показывают.',
+  /* строка под выводом (Астамур, 17.12.2026): что записи не показывают причину, бот объясняет, только когда спросили (how, howBot, «почему») */
+  warn:'Это видно в твоих записях.',
   med:'По записям нельзя судить о лекарстве или лечении. Менять приём можно только с врачом.',
-  empty:'Для сравнения записей за этот период мало: нужно от 14 дней с оценкой и по 5 дней с отметкой и без неё. Возьми период длиннее.',
+  /* период короче месяца: по дням сравнить не с чем, видна только шкала (Астамур, 17.12.2026) */
+  shortSpan:'Для сравнения по дням нужен период от месяца.',
+  empty:'Для сравнения записей за этот период мало: нужно не меньше 14 дней с оценкой и 5 дней с отметкой. Возьми период длиннее.',
   flatScale:'В дни с отметкой и в соседние дни без неё шкала примерно одинаковая.',
   flatMark:'В дни с отметкой и в соседние дни без неё эти шкалы примерно одинаковые.',
-  few:'Для сравнения по дням нужно от 14 дней с оценкой и по 5 дней с отметкой и без неё.',
+  few:'Для сравнения по дням нужно не меньше 14 дней с оценкой и 5 дней с отметкой.',
   open:'Открыть «Связи»',
   /* карточка «Как читать «Связи»» на экране */
   how:['В «Связях» два факта, и ни один не назван причиной.',
     '«По периодам»: когда отметка появилась, стала чаще или пропала и как в это время шла шкала.',
-    '«По дням»: отличаются ли дни с отметкой от соседних дней без неё. Сравнение появляется, когда есть 14 дней с оценкой и по 5 дней с отметкой и без неё.',
+    '«По дням»: отличаются ли дни с отметкой от соседних дней без неё. Сравнение появляется, когда есть не меньше 14 дней с оценкой и 5 дней с отметкой.',
     '«Чуть выше» и «чуть ниже» — разница меньше половины шага шкалы. Эти границы и порог в 14 дней выбраны в Amurio, это не научная норма.',
     'Записи не показывают причину: она может быть в чём-то третьем. Что с этим делать, решаешь ты.',
     'По записям нельзя судить о лекарствах и лечении: это решают с врачом.'],
   /* то же коротко, ответ бота */
-  howBot:'В «Связях» два факта. По периодам: когда отметка появилась, стала чаще или пропала и как в это время шла шкала. По дням: отличаются ли дни с отметкой от соседних дней без неё, для этого нужно от 14 дней с оценкой. Записи не показывают причину.',
+  howBot:'В «Связях» два факта. По периодам: когда отметка появилась, стала чаще или пропала и как в это время шла шкала. По дням: отличаются ли дни с отметкой от соседних дней без неё, для этого нужно не меньше 14 дней с оценкой. Записи не показывают причину.',
   /* отказ в оценке и совете (слово Астамура 16.12.2026): не голое «не даю», а коротко почему — Amurio помогает человеку самому понять себя,
      чужая оценка и готовый совет подходят не всем и не всегда — и куда идти за помощью со стороны. Рядом со словами о специалисте или враче
      бот предлагает выгрузить записи, чтобы показать их ему (его же слово, 16.12.2026): под ответом кнопка exportBtn, она открывает
@@ -37,7 +40,8 @@ var TEXT={
   helps:'Что помогает, а что мешает, решать тебе: чужая оценка подходит не всем и не всегда. Могу показать, что совпадало с твоими шкалами. Какую взять?',
   which:'О какой шкале рассказать?',
   /* сравнивать нечего: ответ бота */
-  noScales:'Шкал в твоих разделах пока нет, сравнивать нечего.',
+  /* 19.2 (Астамур, 17.12.2026): шкал нет — дальше одной строкой, какие отметки есть */
+  noScales:'Шкал пока нет, сравнить не с чем.',
   noRecords:'Записей пока нет. Отмечай шкалы и отметки несколько дней, и я покажу, что с чем совпадало.',
   /* то же на экране «Связи»: вместо списков и фильтров одна строка */
   screenNoRecords:'Записей пока нет. Отмечай шкалы и отметки несколько дней, и здесь будет видно, что с чем совпадало.',
@@ -48,8 +52,12 @@ var TEXT={
   /* в вопросе несколько шкал или отметок, или названо то, чего у человека нет: ответ бота */
   whichMark:'О какой отметке рассказать?',
   onlyPairScales:'Шкалу со шкалой не сравниваю, только отметку со шкалой.',
-  onlyPairMarks:'Отметку с отметкой не сравниваю, только отметку со шкалой.',
-  unknown:'Не нашёл %s среди твоих шкал и отметок.',
+  onlyPairMarks:'Отметку с отметкой не сравниваю, только отметку со шкалой. Что ещё стояло в те же дни, могу перечислить.',
+  /* 19.1 и 19.5 (Астамур, 17.12.2026): прямо, чего нет и почему сравнить не с чем */
+  unknown:'Не нашёл %s ни среди шкал, ни среди отметок, поэтому сравнить не с чем.',
+  unknownFreq:'Не нашёл %s среди твоих отметок.',
+  unknownCooc:'Не нашёл %s в твоих отметках, поэтому не знаю, что было в те дни.',
+  haveScales:'Есть %s.',
   unknownScale:'Могу показать, что совпадало со шкалой %s.',
   unknownMark:'Могу показать %s с другой шкалой. Какую взять?',
   unknownNear:'Шкалы %s нет. Есть %s.',
@@ -122,7 +130,8 @@ function make(env){
     else if(period.kind==='dates'){from=period.from;to=period.to}
     if(from){a=N;b=-1;for(i=0;i<N;i++) if(env.dates[i]>=from){a=i;break}
       for(i=N-1;i>=0;i--) if(env.dates[i]<=to){b=i;break}}
-    return {a:a,b:b,empty:!N||a>b,label:C.periodLabel(period,env.today),key:period.kind+'|'+(period.n||'')+'|'+(from||'')+'|'+(to||'')};
+    var len=period.kind==='last'?period.n:period.kind==='dates'?Math.round((Date.parse(period.to)-Date.parse(period.from))/864e5)+1:Infinity;
+    return {a:a,b:b,empty:!N||a>b,short:len<28,label:C.periodLabel(period,env.today),key:period.kind+'|'+(period.n||'')+'|'+(from||'')+'|'+(to||'')};
   }
   /* все пары периода: шкала в разделе × отметка; одна поправка на все сравнения */
   function family(period){
@@ -144,6 +153,8 @@ function make(env){
   }
   function row(fid,mk,sk,period){return family(period).map[fid+'|'+mk+'|'+sk]}
   function daysOf(r,m,sk){return C.byDaysText(r,m,r.kind,r.lag,sk==='wake')}
+  /* нажатия счётчика считаются до оценки раздела: «До утренней оценки отметка стояла…» (Астамур, 17.12.2026) */
+  function beforeOf(f,sk){if(f.group!=='tap'||sk==='day') return null;var w=env.whenLong(sk);return sk==='wake'?'До утренней оценки':'До оценки'+(w?' '+w:'')}
   function sizeWord(r){return (Math.abs(r.delta)<K.HALF?'чуть ':'')+(r.delta>0?'выше':'ниже')}
   /* столбики «По дням»: сначала большая разница, в любую сторону; что уходит за край при прокрутке, то меньше */
   function bySize(list){return list.map(function(r,i){return [r,i]}).sort(function(x,y){
@@ -157,7 +168,7 @@ function make(env){
       if(C.markPeriods(f.kind,f.raw,sp.a,sp.b).length>=2) two++;
       if(C.together(f.kind,f.raw,env.target(r.mk,r.sk),f.lag,sp.a,sp.b,C.stepOf(m))) cmp++});
     if(cmp) return 'Заметной разницы нет.';
-    if(two) return 'Для сравнения нужно от 14 оценок в каждом периоде.';
+    if(two) return 'Для сравнения нужно не меньше 14 оценок в каждом периоде.';
     if(!one) return 'Сравнить нечего: отметки и время занятий за это время заметно не менялись.';
     return one==='tag'?'Сравнить нечего: частота отметки за это время заметно не менялась.'
                       :'Сравнить нечего: время занятия за это время заметно не менялось.';
@@ -193,13 +204,18 @@ function make(env){
     var o={title:qn(f.name)+' и '+qn(m.t),when:sc.when,label:sp.label,none:null,total:null,lines:[],days:null,warn:null,med:null,row:null,
       kind:f.kind,lagDays:f.lag?1:0,periods:[],history:[],chart:null};
     if(sp.empty){o.none=C.noneText(f.kind,false,sp.label);return o}
-    var st=C.pairStory({m:m,y:env.target(mk,sk),kind:f.kind,raw:f.raw,lag:f.lag,a:sp.a,b:sp.b,dates:env.dates,today:env.today,label:sp.label});
+    /* today — последний день периода: год у даты не повторяется, если период его уже назвал («Отметка была один раз: 1 декабря»).
+       before — нажатия до оценки раздела: число дней первой строкой (Астамур, 17.12.2026) */
+    var st=C.pairStory({m:m,y:env.target(mk,sk),kind:f.kind,raw:f.raw,lag:f.lag,a:sp.a,b:sp.b,dates:env.dates,today:env.dates[sp.b],label:sp.label,before:beforeOf(f,sk)});
     o.none=st.none;o.total=st.total;o.lines=st.lines;o.periods=st.periods;
     if(st.none) return o;
     o.row=row(fid,mk,sk,period);o.days=daysOf(o.row,m,sk);o.warn=TEXT.warn;o.med=medLine(f.name);
-    /* строка «По дням» карточки «В общем»: фраза, числа сравнения и оговорка одной строкой */
-    o.days.line='По дням: '+low(o.days.text)+(o.days.meta?' '+o.days.meta:'')+(o.days.note?' '+o.days.note:'');
-    o.history=st.periods.map(function(P,i){return {a:P.a,b:P.b,dates:rangeText(P.a,P.b),word:P.word,text:C.markFacts(f.kind,P)+'. '+st.courses[i].line}});
+    /* строка «По дням» карточки «В общем»: фраза с числами сравнения в скобках и оговорка одной строкой */
+    o.days.line=sp.short?TEXT.shortSpan:'По дням: '+low(o.days.text)+(o.days.note?' '+o.days.note:'');
+    /* rate — подпись периода на экране, та же ступень, что у кнопки частоты («около 3 дней в неделю»); short — текст под ней без частоты,
+       чтобы она не стояла два раза; text — полный, для бота */
+    o.history=st.periods.map(function(P,i){return {a:P.a,b:P.b,dates:rangeText(P.a,P.b),word:P.word,text:C.markFacts(f.kind,P)+'. '+st.courses[i].line,
+      rate:f.kind==='tag'?C.rateLong(P.word):'в среднем '+P.word+' в день',short:(f.kind==='tag'&&!P.none&&!(P.on===1&&P.day!=null)?C.days(P.on)+' из '+P.known+' с записями. ':'')+st.courses[i].line}});
     o.chart=chartOf(m,f.kind,st,o.lagDays,sp,env.target(mk,sk),f.raw);
     return o;
   }
@@ -218,14 +234,14 @@ function make(env){
     var day=bySize(rows.filter(function(r){return !r.skip&&r.sig}));
     o.tested=rows.some(function(r){return !r.skip});
     /* столбик: id — для выбора, label — строки подписи, title — заголовок текста под рядом, aria — подпись для чтения вслух, open — пара по кнопке «Подробнее» */
-    o.bars=day.map(function(r){var t=daysOf(r,m,sk);return {id:r.fid,fid:r.fid,name:r.name,kind:r.kind,delta:r.delta,size:C.sizePos(r.delta),word:sizeWord(r),
+    o.bars=day.map(function(r){var t=daysOf(r,m,sk);return {id:r.fid,fid:r.fid,name:r.name,kind:r.kind,lag:r.lag,delta:r.delta,size:C.sizePos(r.delta),word:sizeWord(r),
       label:[r.name],title:r.name,aria:r.name+': шкала '+sizeWord(r),text:t.text,meta:t.meta,note:t.note,open:{fid:r.fid,mk:mk,sk:sk}}});
     var inDay={};day.forEach(function(r){inDay[r.fid]=1});
     var tg=rows.map(function(r,i){return {r:r,i:i,t:tog(r,period)}}).filter(function(x){return x.t});
     /* названия «По периодам»: сначала те, что есть в «По дням», дальше как в настройках человека */
     tg.sort(function(x,y){return (inDay[x.r.fid]?0:1)-(inDay[y.r.fid]?0:1)||x.i-y.i});
     o.tg=tg.length;
-    [['up','tag','чаще стояли'],['down','tag','реже стояли'],['up','cnt','больше времени уходило на'],['down','cnt','меньше времени уходило на']].forEach(function(g){
+    [['up','tag','чаще стояли'],['down','tag','реже стояли'],['up','cnt','больше времени занимали'],['down','cnt','меньше времени занимали']].forEach(function(g){
       var items=tg.filter(function(x){return (x.t.delta>0)===(g[0]==='up')&&x.r.kind===g[1]}).map(function(x){return {fid:x.r.fid,name:x.r.name,open:{fid:x.r.fid,mk:mk,sk:sk}}});
       if(items.length) o.periods.push({dir:g[0],kind:g[1],label:g[2],items:items});
     });
@@ -234,7 +250,8 @@ function make(env){
     o.perNote=o.periods.length?null:perNote(rows,period,false);
     o.dayNote=o.bars.length?null:(o.tested?'Заметной разницы ни с одной отметкой нет.':'Для сравнения пока мало дней.');
     /* вместо обоих блоков одна строка: отметок нет совсем или записей за период мало */
-    o.empty=!rows.length?TEXT.screenNoMarks:(!o.bars.length&&!o.periods.length&&!o.tested?TEXT.empty:null);
+    /* период короче месяца: экран показывает только ход шкалы и эту строку (Астамур, 17.12.2026) */
+    o.empty=!rows.length?TEXT.screenNoMarks:sp.short?TEXT.shortSpan:(!o.bars.length&&!o.periods.length&&!o.tested?TEXT.empty:null);
     /* строка про врача: среди названных отметок есть отметка о лекарстве или лечении */
     var nm=o.bars.map(function(x){return x.name});o.periods.forEach(function(g){g.items.forEach(function(x){nm.push(x.name)})});
     o.med=medAny(nm);
@@ -253,7 +270,7 @@ function make(env){
     var f=own(fid);
     if(!f) return null;
     var F=family(period),sp=F.sp;
-    var o={title:'С чем совпадало: '+qn(f.name),label:sp.label,kind:f.kind,head:null,none:false,bars:[],periods:[],flat:[],few:[],flatBy:[],fewBy:[],tested:false,
+    var o={title:(f.kind==='tag'?'С чем совпадала отметка ':'С чем совпадало занятие ')+qn(f.name),label:sp.label,kind:f.kind,head:null,none:false,bars:[],periods:[],flat:[],few:[],flatBy:[],fewBy:[],tested:false,
       perLead:'В периоды, когда '+(f.kind==='tag'?'отметка стояла чаще':'времени уходило больше')+', шкалы были',
       perNote:null,dayNote:null,empty:null,warn:TEXT.warn,med:medLine(f.name),flatNote:TEXT.flatMark,fewNote:TEXT.few};
     if(sp.empty){o.head=C.noneText(f.kind,false,sp.label);o.none=true;return o}
@@ -280,7 +297,7 @@ function make(env){
     o.flatBy=lines(o.flat);o.fewBy=lines(o.few);
     o.perNote=o.periods.length?null:perNote(rows,period,f.kind);
     o.dayNote=o.bars.length?null:(o.tested?'Заметной разницы ни с одной шкалой нет.':'Для сравнения пока мало дней.');
-    o.empty=!o.bars.length&&!o.periods.length&&!o.tested?TEXT.empty:null;
+    o.empty=sp.short?TEXT.shortSpan:(!o.bars.length&&!o.periods.length&&!o.tested?TEXT.empty:null);
     return o;
   }
 
@@ -288,12 +305,12 @@ function make(env){
   function lagNote(f){return !f.lag?null:f.kind==='tag'?'Отметка из более позднего раздела сравнивается с оценкой следующего дня.':'Время занятий сравнивается с первой оценкой следующего дня.'}
   var NEAR='По дням оценка сравнивается не со всем периодом, а с соседними днями: две недели до и две недели после. Так долгий ход шкалы не попадает в разницу между днями. В сравнение идут дни, рядом с которыми есть хотя бы 6 других оценок.';
   /* слова частоты на полосах графика и кнопках под ним: границы — в DayLinksCore.rateWord */
-  var WORDS='Слово частоты на графике — по числу дней с отметкой в неделю: «редко» — реже раза в неделю, «иногда» — до 2 дней, «часто» — от 2–3 до 3–4, «очень часто» — 4–5, «постоянно» — от 5–6 дней.';
+  var WORDS='Частота на графике и на кнопках под ним — сколько дней в неделю стояла отметка: «до 1» — реже раза в неделю, «1–2» — 1–2 дня, «3» — около 3 дней, «4–5» — 4–5 дней, «6–7» — 6–7 дней в неделю.';
   var LIMITS='Границы выбраны в Amurio: разница меньше десятой доли шага шкалы не считается заметной, до половины шага — «чуть выше» или «чуть ниже», дальше — «выше» или «ниже». Порог в 14 дней тоже выбран в Amurio. Это не научные нормы.';
   /* строка сравнения в списке: [название, разница, мелкие строки…] — значение короткое, чтобы не переносилось на узком экране */
   function rowStat(name,r){var row=[name,signed(r.delta,2)+' шага','r = '+num(r.r,2)+' · '+prob(r.q,'q')];
     if(r.kind==='tag') row.push(C.days(r.on)+' с отметкой, '+r.off+' без');
-    else row.push('обычно '+C.fmtH(r.usual),C.days(r.on)+' больше, '+r.off+' '+plural(r.off,['остальной','остальных','остальных']));
+    else row.push('середина '+C.fmtH(r.usual),C.days(r.on)+' больше, '+r.off+' '+plural(r.off,['остальной','остальных','остальных']));
     return row}
   function pairStats(fid,mk,sk,period){
     var m=metric(mk),sc=m&&scope(mk,sk),f=feat(fid,sk);
@@ -313,12 +330,12 @@ function make(env){
     if(ps.length&&!noMark(f,ps)) blocks.push({title:'По периодам',
       sub:(tag?'дни с отметкой':'время за день')+' · '+low(m.t)+' '+sc.whenLong+' в среднем, '+(C.isStep(m)?'от '+C.numText(m,m.lo)+' до '+C.numText(m,m.hi):'из '+K.SMAX),
       rows:ps.map(function(P){var v=[];for(var t=P.a;t<=P.b;t++) if(t+L<env.N&&y[t+L]!=null) v.push(y[t+L]);
-        return [rangeText(P.a,P.b)+' · '+P.word,(tag?P.on+' из '+P.known:C.fmtH(P.mu))+' · '+num(v.length?C.mean(v):null,1)]})});
+        return [rangeText(P.a,P.b)+' · '+(tag?C.rateLong(P.word):P.word),(tag?P.on+' из '+P.known:C.fmtH(P.mu))+' · '+num(v.length?C.mean(v):null,1)]})});
     var r=F.map[fid+'|'+mk+'|'+sk],days={title:'Сравнение по дням',rows:[]},st0=C.stepOf(m);
     if(r.skip) days.rows.push(['Разница',daysOf(r,m,sk).text]);
-    else days.rows=[['Дней в сравнении',String(r.n)],[tag?'С отметкой / без':'Больше обычного / остальные',r.on+' / '+r.off]]
-      .concat(tag?[]:[['Обычно за день',C.fmtH(r.usual)]])
-      .concat([['Отклонение в дни '+(tag?'с отметкой':'больше обычного'),signed(r.A/st0,2)],[tag?'Отклонение в дни без неё':'Отклонение в остальные дни',signed(r.B/st0,2)],
+    else days.rows=[['Дней в сравнении',String(r.n)],[tag?'С отметкой / без':'Больше середины / остальные',r.on+' / '+r.off]]
+      .concat(tag?[]:[['Середина за день',C.fmtH(r.usual)]])
+      .concat([['Отклонение в дни '+(tag?'с отметкой':'больше середины'),signed(r.A/st0,2)],[tag?'Отклонение в дни без неё':'Отклонение в остальные дни',signed(r.B/st0,2)],
         ['Разница',signed(r.delta,2)],['Связь по дням','r = '+num(r.r,2)+' · '+prob(r.p,'p')],
         ['С поправкой',prob(r.q,'q'),'на '+F.tested+' '+plural(F.tested,['сравнение','сравнения','сравнений'])+' периода']]);
     if(!r.skip) days.sub='отклонение от соседних дней и разница — в шагах шкалы';
@@ -386,7 +403,7 @@ function make(env){
     function when(mk,sk){var s=scope(mk,sk);return metric(mk).t+' '+s.when}
     out.push(['Amurio Day · Связи'],['Период',rangeText(sp.a,sp.b)],['Сравнений по дням за период',F.tested],[TEXT.warn],[]);
     /* 1. сравнение по дням: строка на пару, в порядке настроек человека */
-    out.push(['Сравнение по дням'],['Шкала','Раздел','Отметка','Вид отметки','Дней в сравнении','С отметкой','Без отметки','Обычно за день, мин',
+    out.push(['Сравнение по дням'],['Шкала','Раздел','Отметка','Вид отметки','Дней в сравнении','С отметкой','Без отметки','Середина за день, мин',
       'Отклонение с отметкой','Отклонение без отметки','Разница, шагов шкалы','r','p','q','В столбиках «По дням»','По дням','По периодам, шагов шкалы','По периодам']);
     F.rows.forEach(function(r){
       var m=metric(r.mk),sc=scope(r.mk,r.sk),f=feat(r.fid,r.sk),st=C.stepOf(m),t=daysOf(r,m,r.sk);
@@ -395,7 +412,7 @@ function make(env){
       if(r.lag) lag=true;
       out.push([m.t,sc.name,f.name,KIND[f.group]||'',r.n,r.on,r.off,f.kind==='tag'?null:rnd(r.usual,0),
         r.skip?null:rnd(r.A/st,2),r.skip?null:rnd(r.B/st,2),r.skip?null:rnd(r.delta,2),r.skip?null:rnd(r.r,2),r.skip?null:pq(r.p),r.skip?null:pq(r.q),
-        r.sig?'да':'нет',t.text+(t.meta?' '+t.meta:''),tp?rnd(tp.delta,2):null,
+        r.sig?'да':'нет',t.text,tp?rnd(tp.delta,2):null,
         !tp?'сравнить нечего':Math.abs(tp.delta)<K.HALF?'заметной разницы нет':tp.delta>0?'шкала выше':'шкала ниже']);
     });
     /* 2. периоды отметок: частота или время в каждом периоде и шкалы в среднем в эти дни (у отметки из более позднего раздела — наутро) */
@@ -406,7 +423,7 @@ function make(env){
       var ps=C.markPeriods(f0.kind,f0.raw,sp.a,sp.b);
       ps.forEach(function(P){
         var row=[f0.name,KIND[f0.group]||'',C.dateText(env.dates[P.a],''),C.dateText(env.dates[P.b],''),
-          f0.kind==='tag'?P.word:null,f0.kind==='tag'?P.on:null,f0.kind==='tag'?P.known:null,f0.kind==='tag'?null:rnd(P.mu,0)];
+          f0.kind==='tag'?C.rateLong(P.word):null,f0.kind==='tag'?P.on:null,f0.kind==='tag'?P.known:null,f0.kind==='tag'?null:rnd(P.mu,0)];
         cols.forEach(function(c){var f=feat(f0.id,c.sk),y=env.target(c.mk,c.sk),L=f&&f.lag?1:0,v=[];
           if(f) for(var i=P.a;i<=P.b;i++) if(i+L<env.N&&y[i+L]!=null) v.push(y[i+L]);
           row.push(v.length?rnd(C.mean(v),1):null)});
@@ -423,7 +440,7 @@ function make(env){
     });
     /* 4. пояснения: те же, что под «Статистикой», и что значат столбцы */
     var notes=['Отклонения и разница — в шагах шкалы: шаг шкалы с делениями — одно деление, у шкалы со словами — расстояние между двумя соседними словами.',
-      'У занятия со временем «с отметкой» — дни, когда времени больше обычного, «без отметки» — остальные дни, где время записано.',
+      'У занятия со временем «с отметкой» — дни, когда времени больше середины за период, «без отметки» — остальные дни, где время записано.',
       'r — связь по дням (Спирмен), p — без поправки, q — с поправкой на число сравнений за период. В столбики попадают сравнения с q < 0,10 и разницей не меньше десятой доли шага шкалы.',
       NEAR,
       '«По периодам» — разница шкалы между периодами, когда отметка стояла чаще или времени уходило больше, и остальными периодами. «Сравнить нечего» — у отметки один период или в периодах меньше 14 оценок.',
@@ -488,20 +505,21 @@ function make(env){
     if(v.course&&v.course.text) out.push(cap(sp.label)+' шкала '+qn(m.t)+' '+sc.whenLong+' '+v.course.text+'.'+(v.course.plateau?' '+v.course.plateau:''));
     else out.push(cap(sp.label)+' оценок шкалы '+qn(m.t)+' '+sc.whenLong+' почти нет.');
     var said=[];
-    if(v.bars.length){var firstTag=true;
-      out.push('По дням шкала '+v.bars.slice(0,BOT.LIST).map(function(x){said.push(x.name);
-        if(x.kind!=='tag') return x.word+', когда больше времени на '+qn(x.name);
-        var t=x.word+(firstTag?' с отметкой ':' с ')+qn(x.name);firstTag=false;return t}).join(', ')+'.'+(v.bars.length>BOT.LIST?' Всего таких отметок '+v.bars.length+'.':''))}
+    /* список «название — выше»: название не стоит сразу после предлога (Астамур, 17.12.2026) */
+    if(v.bars.length){
+      out.push('По дням: '+v.bars.slice(0,BOT.LIST).map(function(x){said.push(x.name);
+        return qn(x.name)+(x.kind!=='tag'?' (больше времени'+(x.lag?' накануне':'')+')':x.lag?(sk==='wake'?' (наутро)':' (на следующий день)'):'')+' — '+x.word}).join(', ')+'.'+(v.bars.length>BOT.LIST?' Всего таких отметок '+v.bars.length+'.':''))}
     else if(v.tested) out.push('По дням заметной разницы ни с одной отметкой нет.');
     else if(noMarks()) out.push(TEXT.noMarks);
-    else out.push('Для сравнения по дням записей пока мало: нужно от 14 дней с оценкой.');
+    else if(sp.short) out.push(TEXT.shortSpan);
+    else out.push('Для сравнения по дням записей пока мало: нужно не меньше 14 дней с оценкой.');
     var anyTag=v.periods.some(function(g){return g.kind==='tag'}),pp=[];
     v.periods.forEach(function(g){var nm=names(g.items.map(function(x){return qn(x.name)}),2);
       if(g.kind!=='tag'&&anyTag) return;
       shown(g.items.map(function(x){return x.name}),2).forEach(function(x){said.push(x)});
       var one=g.items.length===1;
       if(g.kind==='tag') pp.push((g.dir==='up'?(one?'когда чаще стояла отметка ':'когда чаще стояли '):(one?'когда реже стояла отметка ':'когда реже стояли '))+nm);
-      else pp.push((g.dir==='up'?'когда больше времени уходило на ':'когда меньше времени уходило на ')+nm);
+      else pp.push((g.dir==='up'?'когда больше времени':'когда меньше времени')+(one?' занимало занятие ':' занимали занятия ')+nm);
     });
     if(pp.length) out.push('По периодам шкала была выше, '+pp.join(', и ')+'.');
     if(v.bars.length||pp.length){out.push(TEXT.warn);if(medAny(said)) out.push(TEXT.med)}
@@ -533,7 +551,7 @@ function make(env){
       var story=(p.total?[p.total]:[]).concat(p.lines);
       if(story.join(' ').length>BOT.STORY){out=out.concat(shortStory(p,mk,sk,period));b.push(btn('По периодам',{ask:'periods'}))}
       else out=out.concat(story);
-      out.push('По дням: '+low(p.days.text)+(p.days.meta?' '+p.days.meta:'')+(p.days.note?' '+p.days.note:''));
+      out.push(p.days.line);
       out.push(TEXT.warn);if(p.med) out.push(p.med);
       b.push(btn('Показать дни',{ask:'days'}));
     }
@@ -546,11 +564,12 @@ function make(env){
     var tag=f.kind==='tag';
     /* длинный рассказ об отметке заменяется итогом: целиком он на экране «Связи» и в ответе на «как часто» по кнопке «По периодам» */
     if(v.head.length>BOT.HEAD) out[1]=shortMark(f.kind,C.markPeriods(f.kind,f.raw,sp.a,sp.b));
-    if(v.bars.length) out.push((tag?'По дням с отметкой: ':'По дням, когда времени больше обычного: ')+v.bars.slice(0,BOT.LIST).map(function(x){return qn(x.scale)+' '+scope(x.mk,x.sk).whenLong+' '+x.word}).join(', ')+'.'+
+    if(v.bars.length) out.push((tag?'По дням с отметкой: ':'По дням, когда времени больше середины: ')+v.bars.slice(0,BOT.LIST).map(function(x){return qn(x.scale)+' '+scope(x.mk,x.sk).whenLong+' '+x.word}).join(', ')+'.'+
       (v.bars.length>BOT.LIST?' Всего таких шкал по разделам '+v.bars.length+'.':''));
     else if(v.tested) out.push('По дням заметной разницы ни с одной шкалой нет.');
-    else out.push(tag?'Для сравнения по дням записей пока мало: нужно от 14 дней с оценкой и по 5 дней с отметкой и без неё.'
-                     :'Для сравнения по дням записей пока мало: нужно от 14 дней, где записаны и время, и оценка.');
+    else if(sp.short) out.push(TEXT.shortSpan);
+    else out.push(tag?'Для сравнения по дням записей пока мало: нужно не меньше 14 дней с оценкой и 5 дней с отметкой.'
+                     :'Для сравнения по дням записей пока мало: нужно не меньше 14 дней, где записаны и время, и оценка.');
     if(v.periods.length){var pp=v.periods.map(function(g,i){var one=g.items.length===1,nm=names(g.items.map(function(x){return qn(x.t)}),3);
         return g.word+(i?(one?' шкала ':' '):(one?' была шкала ':' были '))+nm});
       out.push('По периодам: когда '+(tag?'отметка стояла чаще':'времени уходило больше')+', '+pp.join(', ')+'.')}
@@ -601,16 +620,20 @@ function make(env){
       if(first<0) return reply(['Отметок '+qn(f.name)+' пока нет.'],[],ctx);
       out.push('Отметка '+qn(f.name)+': за всё время '+C.days(tot[0])+' из '+tot[1]+' с записями'+(num?', всего '+times(taps(0,N-1)):'')+'.');
       var ps=C.markPeriods('tag',raw,0,N-1),cur=ps[ps.length-1],lastOn=dt(raw.lastIndexOf(true));
+      /* «С 20 января — примерно 3 дня в неделю.», «Всё время — 4–5 дней в неделю.», а если за 30 дней отметки не было:
+         «С 14 февраля стояла 1–2 дня в месяц. Последняя — 4 июля.» (Астамур, 17.12.2026) */
       if(cur.none) out.push('Последняя отметка '+lastOn+', с тех пор её не было.');
       else {
-        var r=cur.on<K.MIN_RATE?null:C.rate(cur.on,cur.known),rb=r&&/в неделю/.test(r)?r+', это '+monthRate(cur.on,cur.known):r;
-        if(rb&&cur.series) rb='сериями по несколько дней подряд, это '+monthRate(cur.on,cur.known);
-        var since=dt(ps.filter(function(p){return !p.none}).length===1?first:cur.a);
-        out.push(rb?'С '+since+' стоит '+rb+'.':'Последняя отметка '+lastOn+'.');
+        var r=cur.on<K.MIN_RATE?null:C.rate(cur.on,cur.known),rb=r&&cur.series?'сериями по несколько дней подряд, '+monthRate(cur.on,cur.known):r;
+        var from=ps.filter(function(p){return !p.none}).length===1?first:cur.a;
         var s30=span({kind:'last',n:30}),s7=span({kind:'last',n:7});
         var c30=s30.empty?[0,0]:count(raw,s30.a,s30.b),c7=s7.empty?[0,0]:count(raw,s7.a,s7.b);
-        out.push(!c30[1]?'За последние 30 дней записей нет.':!c30[0]?'За последние 30 дней отметки не было.':
-          'За последние 30 дней: '+daysOf(c30,s30.a,s30.b,true)+'. '+(c7[1]?'За последние 7 дней: '+daysOf(c7,s7.a,s7.b)+'.':'За последние 7 дней записей нет.'));
+        if(!rb) out.push('Последняя отметка '+lastOn+'.');
+        else if(c30[1]&&!c30[0]) out.push((from===0?'Всё время стояла ':'С '+dt(from)+' стояла ')+rb+'. Последняя — '+lastOn+'.');
+        else out.push((from===0?'Всё время — ':'С '+dt(from)+' — ')+rb+'.');
+        if(!c30[1]) out.push('За последние 30 дней записей нет.');
+        else if(c30[0]) out.push('За последние 30 дней: '+daysOf(c30,s30.a,s30.b,true)+'. '+(c7[1]?'За последние 7 дней: '+daysOf(c7,s7.a,s7.b)+'.':'За последние 7 дней записей нет.'));
+        else if(!rb) out.push('За последние 30 дней отметки не было.');
       }
       return reply(out,[btn('По периодам',{ask:'periods'}),openBtn(ctx)],ctx);
     }
@@ -626,10 +649,17 @@ function make(env){
     if(sp.empty) return reply([cap(sp.label)+' записей нет.'],wider(period).concat([openBtn(ctx)]),ctx);
     var sig=bySize(F.rows.filter(function(r){return !r.skip&&r.sig}));
     sig.forEach(function(r){if(seen[r.fid]||picks.length>=3) return;seen[r.fid]=1;picks.push(r)});
-    if(!F.tested) return reply(['Для сравнения записей '+sp.label+' мало: нужно от 14 дней с оценкой и по 5 дней с отметкой и без неё.'],wider(period).concat([openBtn(ctx)]),ctx);
+    if(!F.tested) return reply(['Для сравнения записей '+sp.label+' мало: нужно не меньше 14 дней с оценкой и 5 дней с отметкой.'],wider(period).concat([openBtn(ctx)]),ctx);
+    /* мало дней — с пометкой и после остальных; вечерняя отметка и утренняя шкала — «наутро» (Астамур, 17.12.2026) */
+    function small(r){return Math.min(r.on,r.off)<K.SMALL}
+    picks=picks.filter(function(r){return !small(r)}).concat(picks.filter(small));
     if(picks.length){
       out.push('По дням '+sp.label+' заметнее всего:');
-      picks.forEach(function(r){out.push(qn(r.name)+': '+qn(metric(r.mk).t)+' '+scope(r.mk,r.sk).whenLong+' '+sizeWord(r)+'.')});
+      picks.forEach(function(r){
+        var few=!small(r)?'':' ('+(r.on<K.SMALL?C.days(r.on):C.days(r.off)+' без отметки')+', мало)';
+        var sc=qn(metric(r.mk).t)+' '+scope(r.mk,r.sk).whenLong;
+        if(r.lag) sc=r.sk==='wake'?'наутро '+qn(metric(r.mk).t):'на следующий день '+sc;
+        out.push(qn(r.name)+few+': '+sc+' '+sizeWord(r)+'.')});
       if(sig.length>picks.length) out.push('Всего таких совпадений '+sig.length+'.');
       out.push(TEXT.warn);if(medAny(picks.map(function(r){return r.name}))) out.push(TEXT.med);
     } else out.push('По дням '+sp.label+' заметной разницы ни в одной паре нет.');
@@ -651,7 +681,7 @@ function make(env){
         var near=r.off+' '+plural(r.off,['соседний день','соседних дня','соседних дней']);
         if(tag) out.push(f.lag?'По дням сравнил '+C.days(r.on)+' после отметки и '+near+', перед которыми её не было.'
                               :'По дням сравнил '+C.days(r.on)+' с отметкой и '+near+' без неё.');
-        else out.push('По дням сравнил '+C.days(r.on)+(f.lag?' после тех, когда времени больше обычного, и ':', когда времени больше обычного, и ')+r.off+' '+plural(r.off,['остальной','остальных','остальных'])+'.');
+        else out.push('По дням сравнил '+C.days(r.on)+(f.lag?' после тех, когда времени больше ':', когда времени больше ')+C.fmtH(r.usual)+(f.lag?', и ':', и ')+r.off+' '+plural(r.off,['остальной','остальных','остальных'])+'.');
         out.push(r.sig?'Почему '+(f.lag?'после этих дней':'в эти дни')+' шкала '+(r.delta>0?'выше':'ниже')+', записи не показывают.':'Заметной разницы между ними нет.');
         if(t.note) out.push(t.note);
       }
@@ -697,8 +727,8 @@ function make(env){
         :(skip?'Других дней ':'Дней ')+(f.lag?'после отметки ':'с отметкой ')+qn(f.name)+' '+sp.label+' нет.');
       if(part(off)) out.push((f.lag?'После дней без неё: ':'Без неё: ')+part(off)+'.');
     } else {
-      out.push(qn(f.name)+': обычно '+C.fmtH(usual)+' в день.');
-      if(part(on)) out.push((skip?'Ещё дни':'Последние дни')+(f.lag?' после тех, когда времени больше: ':', когда времени больше: ')+part(on)+'.');
+      out.push(qn(f.name)+': середина по записям — '+C.fmtH(usual)+' в день.');
+      if(part(on)) out.push((skip?'Ещё дни':'Последние дни')+(f.lag?' после тех, когда времени больше середины: ':', когда времени больше середины: ')+part(on)+'.');
       if(part(off)) out.push((f.lag?'После остальных: ':'Остальные дни: ')+part(off)+'.');
     }
     if(on.length>skip+k||off.length>skip+k) b.push(btn('Ещё дни',{ask:'days',skip:skip+k}));
@@ -739,7 +769,8 @@ function make(env){
       var said=[];
       v.periods.forEach(function(g,i){var nm=names(g.items.map(function(x){return qn(x.name)}),5);
         g.items.slice(0,5).forEach(function(x){said.push(x.name)});
-        var lab=g.kind==='tag'&&g.items.length===1?(g.dir==='up'?'чаще стояла отметка':'реже стояла отметка'):g.label;
+        var one=g.items.length===1,lab=g.kind==='tag'?(one?(g.dir==='up'?'чаще стояла отметка':'реже стояла отметка'):g.label)
+          :(g.dir==='up'?'больше':'меньше')+' времени '+(one?'занимало занятие':'занимали занятия');
         out.push(i?'И когда '+lab+' '+nm+'.':cap(sp.label)+' шкала '+qn(m.t)+' '+sc.whenLong+' была выше в периоды, когда '+lab+' '+nm+'.');
         g.items.forEach(function(x){if(seen[x.fid]||b.length>=3) return;seen[x.fid]=1;b.push(btn(x.name,{ask:'pair',fid:x.fid,mk:ctx.mk,sk:ctx.sk,period:ctx.period}))})});
       if(v.periods.length){out.push(TEXT.warn);if(medAny(said)) out.push(TEXT.med)}
@@ -828,7 +859,11 @@ function make(env){
   /* названо то, чего у человека нет: говорим прямо и предлагаем его шкалы; said — слова человека, одно название или два
      («как погода влияет на давление» — оба не его) */
   function sayUnknown(q,period,ctx){
-    var f=q.fid&&own(q.fid),m=!f&&q.mk&&metric(q.mk),line=TEXT.unknown.replace('%s',[].concat(q.said).map(qn).join(' и '));
+    var f=q.fid&&own(q.fid),m=!f&&q.mk&&metric(q.mk),what=[].concat(q.said).map(qn).join(' и ');
+    var line=(q.cooc?TEXT.unknownCooc:q.freq&&!f&&!m?TEXT.unknownFreq:TEXT.unknown).replace('%s',what);
+    /* «что было в дни с бассейном»: такой отметки нет — говорим прямо, кнопки — отметки человека (19.5) */
+    if(q.cooc){var cb=env.features('day').map(function(x){return btn(x.name,{ask:'cooc',fid:x.id,period:period})});
+      return cb.length?choice([line,TEXT.whichMark],cb):reply([line],[],null)}
     /* такой шкалы нет, но словарь знает близкие («сон» — «Подъём» и «Сонливость»): называем их; с отметкой кнопки ведут к паре */
     var near=m?[]:(q.near||[]).filter(function(k){return metric(k)});
     if(near.length) return reply([TEXT.unknownNear.replace('%s',qn(q.nearName||q.said)).replace('%s',near.map(function(k){return qn(metric(k).t)}).join(' и '))],
@@ -842,7 +877,155 @@ function make(env){
     if(m) return offer([line,TEXT.unknownScale.replace('%s',qn(m.t))],btn(m.t,{ask:'scale',mk:q.mk,sk:q.sk,period:period}));
     var b=f?env.metrics.map(function(x){return btn(x.t,{ask:'pair',fid:q.fid,mk:x.k,period:period})}):scaleAll(period);
     /* отметка названа, а шкалы такой нет: кнопки ведут к паре этой отметки с каждой шкалой */
-    return choice([line,f?TEXT.unknownMark.replace('%s',qn(f.name)):TEXT.which],b);
+    if(f) return choice([line,TEXT.unknownMark.replace('%s',qn(f.name))],b);
+    /* не названо ничего своего: «Есть шкалы «Энергия» и «Отёки».» и кнопки шкал (19.1) */
+    var have=env.metrics.map(function(x){return qn(x.t)}),hs=shown(have,BOT.LIST);
+    var list=(hs.length>1?'шкалы ':'шкала ')+(hs.length>1&&hs.length===have.length?hs.slice(0,-1).join(', ')+' и '+hs[hs.length-1]:names(have,BOT.LIST));
+    return choice([line,TEXT.haveScales.replace('%s',list)],b);
+  }
+  /* шкал нет: какие отметки есть и сколько дней стояли (19.2) */
+  function marksLine(){
+    var fs=env.features('day').filter(function(f){return f.kind==='tag'}),all=env.features('day');
+    if(!all.length) return [];
+    if(!fs.length) return ['Записано только время занятий: '+names(all.map(function(f){return qn(f.name)}),BOT.LIST)+'.'];
+    var c=fs.map(function(f){return {f:f,c:count(f.raw,0,env.N-1)}}).filter(function(x){return x.c[0]});
+    if(!c.length) return [];
+    if(c.length===1) return ['Отмечена только '+qn(c[0].f.name)+': '+C.days(c[0].c[0])+' из '+c[0].c[1]+' с записями.'];
+    c.sort(function(x,y){return y.c[0]-x.c[0]});
+    return ['Отмечены '+c.slice(0,BOT.LIST).map(function(x,i){return qn(x.f.name)+' '+(i?x.c[0]:C.days(x.c[0]))}).join(', ')+(c.length>BOT.LIST?' и ещё '+(c.length-BOT.LIST):'')+'.'];
+  }
+  /* «что было в дни с зарядкой» (19.3, 19.4): что ещё стояло в те же дни — только счёт, без сравнения отметок между собой */
+  function sayCooc(fid,period){
+    var f=own(fid);if(!f) return null;
+    var sp=span(period),ctx={kind:'mark',fid:fid,period:period},out=[],i;
+    if(sp.empty) return reply([cap(sp.label)+' записей нет.'],wider(period).concat([openBtn(ctx)]),ctx);
+    var on=[];for(i=sp.a;i<=sp.b;i++) if(f.kind==='tag'?f.raw[i]===true:f.raw[i]>0) on.push(i);
+    if(!on.length) return reply([C.noneText(f.kind,false,sp.label)],wider(period).concat([openBtn(ctx)]),ctx);
+    var lab=period.kind==='all'?'':' '+sp.label;
+    if(f.kind==='tag'){var c=count(f.raw,sp.a,sp.b);out.push('Отметка '+qn(f.name)+' стояла'+lab+' '+C.days(c[0])+' из '+c[1]+' с записями.')}
+    else out.push('Время занятия '+qn(f.name)+' записано'+lab+' '+C.days(on.length)+'.');
+    var tags=[],times=[];
+    env.features('day').forEach(function(g){if(g.id===fid) return;
+      var n=0;on.forEach(function(t){if(g.kind==='tag'?g.raw[t]===true:g.raw[t]>0) n++});
+      if(n) (g.kind==='tag'?tags:times).push({name:g.name,n:n})});
+    tags.sort(function(x,y){return y.n-x.n});times.sort(function(x,y){return y.n-x.n});
+    var rated=0;on.forEach(function(t){if(env.metrics.some(function(m){return env.target(m.k,defSk(m.k))[t]!=null})) rated++});
+    var who=f.kind==='tag'?'с отметкой':'с записью времени';
+    if(!tags.length&&!times.length) out.push(rated?'В дни '+who+' '+qn(f.name)+' других отметок нет.':'В дни '+who+' '+qn(f.name)+' других отметок и оценок нет.');
+    else {
+      if(tags.length){var top=tags.slice(0,5);
+        out.push('В эти же дни ещё стояли '+top.map(function(x,i){return qn(x.name)+' '+(i?x.n:C.days(x.n))}).join(', ')+(tags.length>5?' и ещё '+(tags.length-5):'')+'.')}
+      times.slice(0,3).forEach(function(x){out.push('Время занятия '+qn(x.name)+' записано в '+x.n+' из них.')});
+    }
+    return reply(out,[btn('С чем совпадало',{ask:'mark',fid:fid,period:period}),openBtn(ctx)],ctx);
+  }
+
+  /* ── динамика (18, Астамур 17.12.2026): до двух месяцев — по неделям с датами, дольше — по месяцам; одинаковые соседи сливаются,
+     строк не больше пяти; неделя или месяц, где меньше 3 оценок, — «оценок 2, мало» ── */
+  var MON=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var MONIN=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'];
+  var TR={MAX:5,MIN:3,WEEKS:62};
+  /* куски периода: недели с понедельника или календарные месяцы, обрезанные по периоду */
+  function buckets(sp){
+    var weeks=sp.b-sp.a+1<=TR.WEEKS,out=[],cur=null;
+    for(var i=sp.a;i<=sp.b;i++){var d=env.dates[i],key;
+      if(weeks){var wd=(new Date(d+'T00:00:00Z').getUTCDay()+6)%7;key=addDays(d,-wd)}else key=d.slice(0,7);
+      if(!cur||cur.key!==key){cur={key:key,a:i,b:i};out.push(cur)}else cur.b=i}
+    return {weeks:weeks,list:out};
+  }
+  function monthName(ym,cap1){var n=MON[+ym.slice(5,7)-1]+(ym.slice(0,4)!==env.today.slice(0,4)?' '+ym.slice(0,4):'');return cap1?cap(n):n}
+  function bucketLabel(B,weeks,g){
+    if(weeks) return rangeText(g.a,g.b);
+    var A=env.dates[g.a].slice(0,7),Z=env.dates[g.b].slice(0,7);
+    /* период начался не с 1-го: месяц назван не целиком — пишем даты («26 февраля – 31 марта»), иначе «февраль» прочтётся как весь месяц */
+    if(cut(g)) return rangeText(g.a,g.b);
+    return A===Z?monthName(A,true):monthName(A,true)+'–'+monthName(Z,false);
+  }
+  /* кусок по месяцам начинается не с 1-го числа и это не первая запись дневника: месяц взят не целиком */
+  function cut(g){return env.dates[g.a].slice(8)!=='01'&&g.a>0}
+  /* «пока» у куска, который ещё идёт: текущий месяц или неделя, в которых сегодня не последний день */
+  function ongoing(g,weeks){
+    if(env.dates[g.b]!==env.today) return false;
+    if(weeks) return (new Date(env.today+'T00:00:00Z').getUTCDay())!==0;
+    return addDays(env.today,1).slice(0,7)===env.today.slice(0,7);
+  }
+  /* слить соседей до TR.MAX строк: сначала одинаковые, потом самые близкие */
+  function squeeze(gs,same,gap,join){
+    var i;
+    for(i=gs.length-1;i>0;i--) if(same(gs[i-1],gs[i])) gs.splice(i-1,2,join(gs[i-1],gs[i]));
+    while(gs.length>TR.MAX){var bi=1,bd=Infinity;
+      for(i=1;i<gs.length;i++){var d=gap(gs[i-1],gs[i]);if(d<bd){bd=d;bi=i}}
+      gs.splice(bi-1,2,join(gs[bi-1],gs[bi]));
+      for(i=gs.length-1;i>0;i--) if(same(gs[i-1],gs[i])) gs.splice(i-1,2,join(gs[i-1],gs[i]));
+    }
+    return gs;
+  }
+  function sayTrend(mk,sk,period){
+    var m=metric(mk),sc=scope(mk,sk),sp=span(period),ctx={kind:'scale',mk:mk,sk:sk,period:period},y=env.target(mk,sk),out=[];
+    if(sp.empty) return reply([cap(sp.label)+' записей нет.'],wider(period).concat([openBtn(ctx)]),ctx);
+    var bk=buckets(sp);
+    var gs=bk.list.map(function(B){var v=[];for(var t=B.a;t<=B.b;t++) if(y[t]!=null) v.push(y[t]);return {a:B.a,b:B.b,v:v,n:1}});
+    while(gs.length&&!gs[0].v.length) gs.shift();
+    while(gs.length&&!gs[gs.length-1].v.length) gs.pop();
+    if(!gs.length) return reply([cap(sp.label)+' оценок шкалы '+qn(m.t)+' '+sc.whenLong+' нет.'],wider(period).concat([openBtn(ctx)]),ctx);
+    function k(g){return g.v.length<TR.MIN?null:C.wordIndex(m,C.median(g.v))}
+    function join(x,z){return {a:x.a,b:z.b,v:x.v.concat(z.v),n:x.n+z.n}}
+    /* «мало» сливается только с «мало»: слово для такого куска не ставим */
+    squeeze(gs,function(x,z){var p=k(x),q=k(z);return p===q},function(x,z){var p=k(x),q=k(z);return p==null||q==null?.5:Math.abs(p-q)},join);
+    var ks=gs.map(k).filter(function(x){return x!=null});
+    var per=bk.weeks?'по неделям':'по месяцам';
+    if(!ks.length) out.push('Шкала '+qn(m.t)+' '+sc.whenLong+', '+sp.label+': оценок мало, '+per+' не сравнить.');
+    else {
+      var up=true,dn=true,i;for(i=1;i<ks.length;i++){if(ks[i]<ks[i-1]) up=false;if(ks[i]>ks[i-1]) dn=false}
+      var A=qn(C.wordAt(m,ks[0])),Z=qn(C.wordAt(m,ks[ks.length-1])),verb;
+      if(ks[0]===ks[ks.length-1]&&up&&dn) verb='держалась около '+A;
+      else if(up) verb='росла от '+A+' к '+Z;
+      else if(dn) verb='снижалась от '+A+' к '+Z;
+      else verb='менялась';
+      out.push('Шкала '+qn(m.t)+' '+sc.whenLong+(period.kind==='all'?'':' '+sp.label)+' '+verb+'.');
+    }
+    /* один кусок на весь период: строка повторила бы первую */
+    if(gs.length>1||!ks.length) gs.forEach(function(g){var w=k(g),lab=bucketLabel(null,bk.weeks,g)+(ongoing(g,bk.weeks)?' пока':'');
+      out.push(lab+': '+(w==null?(g.n>1?'оценок мало':'оценок '+g.v.length+', мало'):(g.n>1?'около ':'')+qn(C.wordAt(m,w)))+'.')});
+    if(ks.length) out.push(TEXT.warn);
+    var b=[];if(period.kind!=='all') b.push(btn('За всё время',{ask:'trend',mk:mk,sk:sk,period:{kind:'all'}}));
+    b.push(btn('Что совпадало',{ask:'scale',mk:mk,sk:sk,period:period}));
+    return reply(out,b.concat([openBtn(ctx)]),ctx);
+  }
+  function sayTrendMark(fid,period){
+    var f=own(fid),sp=span(period),ctx={kind:'freq',fid:fid,period:period},out=[],tag=f.kind==='tag';
+    if(sp.empty) return reply([cap(sp.label)+' записей нет.'],wider(period).concat([openBtn(ctx)]),ctx);
+    var bk=buckets(sp);
+    var gs=bk.list.map(function(B){var on=0,kn=0,sum=0;for(var t=B.a;t<=B.b;t++){
+      if(tag){if(f.raw[t]!=null){kn++;if(f.raw[t]===true)on++}}else{if(env.rec[t])kn++;if(f.raw[t]>0){on++;sum+=f.raw[t]}}}
+      return {a:B.a,b:B.b,on:on,kn:kn,sum:sum,n:1}}).filter(function(g){return g.kn});
+    if(!gs.some(function(g){return g.on})) return reply([C.noneText(f.kind,gs.length>0,sp.label)],wider(period).concat([openBtn(ctx)]),ctx);
+    function lv(g){if(!g.on) return -1;if(!tag) return Math.round(Math.log(g.sum/g.on)/Math.log(1.5));var w=7*g.on/g.kn;return w<.75?0:w<2.25?1:w<3.75?2:w<5.25?3:4}
+    function join(x,z){return {a:x.a,b:z.b,on:x.on+z.on,kn:x.kn+z.kn,sum:x.sum+z.sum,n:x.n+z.n}}
+    /* в начале месяцы без отметки — одной строкой: «в ноябре и декабре не стояла» */
+    var lead=[];while(gs.length&&!gs[0].on) lead.push(gs.shift());
+    squeeze(gs,function(x,z){return lv(x)===lv(z)&&(x.on>0)===(z.on>0)},function(x,z){return Math.abs(lv(x)-lv(z))},join);
+    var per=bk.weeks?'по неделям':'по месяцам',head=(tag?'Отметка ':'Занятие ')+qn(f.name)+(period.kind==='all'?'':', '+sp.label)+', '+per+'.';
+    if(lead.length){
+      var ls=lead.map(function(g){return MONIN[+env.dates[g.a].slice(5,7)-1]});
+      head=(tag?'Отметки ':'Время занятия ')+qn(f.name)+' '+(bk.weeks||cut(lead[0])?rangeText(lead[0].a,lead[lead.length-1].b):ls.length===1?'в '+ls[0]:'в '+ls.slice(0,-1).join(', ')+' и '+ls[ls.length-1])+' '+(tag?'не было.':'не записано.');
+    }
+    /* один кусок на весь период и без пустого начала: одна строка, без повтора по неделям или месяцам */
+    if(!lead.length&&gs.length===1){var g0=gs[0],lb=period.kind==='all'?'':' '+sp.label;
+      out.push(tag?'Отметка '+qn(f.name)+lb+' стояла '+(C.rate(g0.on,g0.kn)||'')+': '+C.days(g0.on)+' из '+g0.kn+' с записями.'
+        :'Время занятия '+qn(f.name)+lb+' записано '+C.days(g0.on)+', в среднем '+C.fmtH(g0.sum/g0.on)+' в день.');
+      gs=[]}
+    else out.push(head);
+    var first=true;
+    gs.forEach(function(g){var lab=bucketLabel(null,bk.weeks,g)+(ongoing(g,bk.weeks)?' пока':'');
+      var t;
+      if(!g.on) t=tag?'не стояла':'не записано';
+      else if(tag){var r=g.n>1?C.rate(g.on,g.kn):null;t=(r?r+', '+C.days(g.on):first?C.days(g.on):g.on)+' из '+g.kn+(first?' с записями':'');first=false}
+      else {t=C.days(g.on)+', в среднем '+C.fmtH(g.sum/g.on)+' в день'}
+      out.push(lab+': '+t+'.')});
+    var b=[];if(period.kind!=='all') b.push(btn('За всё время',{ask:'trend',fid:fid,period:{kind:'all'}}));
+    b.push(btn('С чем совпадало',{ask:'mark',fid:fid,period:period}));
+    return reply(out,b.concat([openBtn(ctx)]),ctx);
   }
   /* раздел из вопроса: «за день» у шкалы одного раздела — этот раздел */
   function skOf(mk,sk){return sk==='day'&&!scope(mk,'day')?defSk(mk):sk}
@@ -850,10 +1033,11 @@ function make(env){
   /* один вход для бота. q: что спросили; ctx: ответ answer() на прошлую реплику о «Связях» (его поле ctx) или null.
      Новый вопрос: {ask:'scale',mk,sk?} · {ask:'pair',fid,mk,sk?} · {ask:'mark',fid} · {ask:'freq',fid} · {ask:'top'} · {ask:'how'} · {ask:'med'} · {ask:'helps'} ·
        {ask:'advise',fid|mk} (просьба о совете про отметку или шкалу: отказ и предложение показать записи; у ответа offer:true — на «да» бот нажимает его кнопку) ·
-       {ask:'choose',scales:[mk],marks:[fid],sk?,freq?} (названо несколько) · {ask:'unknown',said,fid?|mk?,near?:[mk],nearName?,freq?} (названо то, чего нет; said — слова человека, строка или список из двух названий; near — близкие шкалы из словаря; freq:true — спросили «как часто», кнопки — отметки человека), у каждого может быть period; oneDay:true — в вопросе «сегодня» или «вчера»; should:true у freq — спросили «как часто надо»;
+       {ask:'choose',scales:[mk],marks:[fid],sk?,freq?} (названо несколько) · {ask:'trend',mk,sk?|fid} (динамика: по неделям или месяцам) ·
+       {ask:'cooc',fid} (что ещё стояло в дни с отметкой: только счёт) · {ask:'unknown',said,fid?|mk?,near?:[mk],nearName?,freq?} (названо то, чего нет; said — слова человека, строка или список из двух названий; near — близкие шкалы из словаря; freq:true — спросили «как часто», кнопки — отметки человека), у каждого может быть period; oneDay:true — в вопросе «сегодня» или «вчера»; should:true у freq — спросили «как часто надо»;
        judge:true у scale, pair, mark — спросили «помогает ли»: первой строкой бот говорит, что оценку не даёт;
        periodMiss:'all'|'part' у scale, pair, mark, top, freq, choose, unknown, helps и у уточнений period и section — период в вопросе не понят совсем или понят не весь: первой строкой бот говорит это.
-     Уточнение (нужен ctx): {ask:'why'} · {ask:'days'} · {ask:'more'} · {ask:'periods'} · {ask:'detail'} · {ask:'period',period} · {ask:'periodMiss'} (назван только период, и он не понят) · {ask:'section',sk} ·
+     Уточнение (нужен ctx): {ask:'trend'} (динамика того, о чём шёл разговор) · {ask:'why'} · {ask:'days'} · {ask:'more'} · {ask:'periods'} · {ask:'detail'} · {ask:'period',period} · {ask:'periodMiss'} (назван только период, и он не понят) · {ask:'section',sk} ·
        {ask:'scale',mk,follow:true} · {ask:'mark',fid,follow:true} · {ask:'unknown',said,follow:true} · {ask:'advice'} · {ask:'good'} · {ask:'norm'}.
      Вернёт null, если ответить нечем: тогда фраза идёт дальше по обычным правилам бота. */
   function answer(q,ctx){
@@ -879,7 +1063,11 @@ function make(env){
     /* просьба оценить отметку о лекарстве или лечении («помогает ли…»): только отказ и слова про врача */
     if(q.judge&&q.fid&&own(q.fid)&&env.isMed&&env.isMed(own(q.fid).name)) return sayMed();
     /* шкал в разделах нет или дневник пуст: сравнивать нечего, одна строка */
-    if(['scale','pair','mark','top','helps','advise','choose','unknown'].indexOf(q.ask)>=0&&(!env.metrics.length||!env.N)) return reply([env.metrics.length?TEXT.noRecords:TEXT.noScales],[],null);
+    if(['scale','pair','mark','top','helps','advise','choose','unknown','trend'].indexOf(q.ask)>=0&&(!env.metrics.length||!env.N)){
+      if(!env.N) return reply([TEXT.noRecords],[],null);
+      /* шкал нет, а отметки есть: «Шкал пока нет, сравнить не с чем. Отмечена только «Зарядка»: 93 дня из 292 с записями.» (19.2) */
+      return reply([TEXT.noScales].concat(marksLine()),[],null);
+    }
     /* шкалы и записи есть, отметок нет совсем: на «покажи связи» и «что помогает» одна строка */
     if(['top','helps'].indexOf(q.ask)>=0&&noMarks()) return reply([TEXT.noMarks],[],null);
     switch(q.ask){
@@ -907,6 +1095,15 @@ function make(env){
       case 'advise': return sayAdvise(q,per);
       case 'choose': return sayChoose(q,per);
       case 'unknown': return sayUnknown(q,per,q.follow?ctx:null);
+      case 'cooc': return sayCooc(q.fid,per);
+      case 'trend':
+        if(q.fid) return own(q.fid)?sayTrendMark(q.fid,per):null;
+        if(q.mk){if(!metric(q.mk)) return null;sk=skOf(q.mk,q.sk);return sayTrend(q.mk,sk&&scope(q.mk,sk)?sk:defSk(q.mk),per)}
+        if(!ctx) return null;
+        if(ctx.kind==='scale'||ctx.kind==='pair'&&!ctx.fid) return sayTrend(ctx.mk,ctx.sk,q.period||ctx.period);
+        if(ctx.kind==='mark'||ctx.kind==='freq') return sayTrendMark(ctx.fid,q.period||ctx.period);
+        if(ctx.kind==='pair') return sayTrend(ctx.mk,ctx.sk,q.period||ctx.period);
+        return reply([TEXT.which],scaleAll(q.period||ctx.period).map(function(x){x.q.ask='trend';return x}).slice(0,4),ctx);
     }
     if(!ctx) return null;
     switch(q.ask){

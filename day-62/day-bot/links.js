@@ -238,7 +238,7 @@ const DayLinksSpeech = (() => {
     // Уточнения: только сразу после ответа о «Связях».
     if (ctx) {
       for (const t of new Set([said, led, text])) {
-        for (const kind of ['why', 'days', 'more', 'periods', 'detail']) if (F[kind].includes(t)) return {ask:kind};
+        for (const kind of ['why', 'days', 'more', 'periods', 'trend', 'detail']) if (F[kind].includes(t)) return kind === 'trend' && per.period ? {ask:kind, period:per.period} : {ask:kind};
         for (const kind of ['advice', 'good', 'norm']) if (F[kind].test(t)) return {ask:kind};
       }
       if (!text && sec.sk) return scoped({ask:'section'});
@@ -323,6 +323,18 @@ const DayLinksSpeech = (() => {
       const found = find(m[1], env);
       if (found.marks.length && !found.scales.length && !bare(found.rest).length) return scoped(route(found));
     }
+    // Ход во времени: «как менялась энергия», «динамика зарядки». Одна шкала или одна отметка и ни одного чужого слова.
+    for (const re of L.trend) if ((m = re.exec(text))) {
+      const found = find(m[1], env);
+      if (bare(found.rest).length) continue;
+      if (found.scales.length === 1 && !found.marks.length) return scoped({ask:'trend', mk:found.scales[0]});
+      if (found.marks.length === 1 && !found.scales.length) return scoped({ask:'trend', fid:found.marks[0]});
+    }
+    // Что ещё стояло в дни с отметкой: одна отметка, шкалы нет.
+    for (const re of L.cooc) if ((m = re.exec(text))) {
+      const found = find(m[1], env);
+      if (found.marks.length === 1 && !found.scales.length && !bare(found.rest).length) return scoped({ask:'cooc', fid:found.marks[0]});
+    }
     // Слабые рамки: «почему у меня тревожность», «когда энергия выше».
     for (const re of L.why) if ((m = re.exec(text))) {
       const found = find(m[1], env);
@@ -358,6 +370,13 @@ const DayLinksSpeech = (() => {
     return null;
   }
 
+  /* Слово после «с» человек говорит в творительном падеже: «с бассейном», «с йогой», «с медитацией». В ответе «Не нашёл «…»»
+     ставим начальную форму по самым частым окончаниям; что не подходит, остаётся как сказано. */
+  function base(said) {
+    return split(said).map(w => w.length < 5 ? w : w.replace(/ием$/u, 'ие').replace(/ией$/u, 'ия').replace(/([бвгджзклмнпрстфхцчшщ])ой$/u, '$1а')
+      .replace(/([бвгджзклмнпрстфхцчшщ])ом$/u, '$1').replace(/([бвгджзклмнпрстфхцчшщ])ей$/u, '$1ь')).join(' ');
+  }
+
   /* Явный вопрос о «Связях», в котором нет ни одного названия человека: «как погода влияет на давление»,
      «как часто у меня давление». read() такие не берёт: сначала свои ответы пробуют остальные правила бота (еда, тренировки,
      сон, справки). Чат зовёт none() там, где они ответа не нашли и осталось «Записать это в дневник?»: бот говорит прямо,
@@ -377,6 +396,11 @@ const DayLinksSpeech = (() => {
     if ((m = L.freq.exec(text) || L.count.exec(text))) {
       const found = find(m[1], env), who = name(found.rest);
       return !mine(found) && who ? scoped({ask:'unknown', said:who, freq:true}) : null;
+    }
+    // «Что было в дни с бассейном»: такой отметки нет — бот так и скажет и даст свои отметки. Слово после «с» ставим в начальную форму.
+    for (const re of L.cooc) if ((m = re.exec(text))) {
+      const found = find(m[1], env), who = name(found.rest);
+      if (!mine(found) && who && split(who).length <= 3) return scoped({ask:'unknown', said:base(who), cooc:true});
     }
     for (const re of L.pair) if ((m = re.exec(text))) {
       const a = find(m[1], env), b = find(m[2], env), x = name(a.rest), y = name(b.rest);

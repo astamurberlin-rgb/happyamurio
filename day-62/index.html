@@ -1024,6 +1024,8 @@ body.card-open .dock .tab{pointer-events:none}
 .lkRow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px;padding:0 4px;font-size:14px}
 .lkChart{margin-top:16px;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .lkChart svg{display:block;width:100%}
+.lkFreqCap{margin:14px 2px -8px;font-size:12px;color:var(--soft,rgba(255,255,255,.75))}
+.lkFreqCap:empty{display:none}
 .lkFreq{display:flex;gap:4px;margin:14px 0;padding:0 2px;font-size:14px}
 /* кнопки частот подсвечивают часть графика: всегда в одну строку и одинаковой ширины.
    Если слово не влезает, шрифт уменьшается сразу у всех кнопок (fitFreq), размер кнопок от выбора не прыгает */
@@ -1555,9 +1557,9 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
         <label for="lkMode">Вопрос</label>
         <span class="sel"><b id="lkModeTxt"></b><svg class="selChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
           <select id="lkMode">
-            <option value="pair">Связь между</option>
-            <option value="out">С чем совпадало</option>
-            <option value="in">Что совпадало</option>
+            <option value="pair">Отметка и шкала</option>
+            <option value="out">С чем совпадала отметка</option>
+            <option value="in">Что совпадало со шкалой</option>
           </select></span>
       </div>
       <div class="frow" id="lkFeatRow">
@@ -1577,8 +1579,8 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
         <span class="sel"><b id="lkPeriodTxt"></b><svg class="selChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
           <select id="lkPeriod">
             <option value="all">Всё время</option>
-            <option value="30">Месяц</option>
-            <option value="14">2 недели</option>
+            <option value="30">30 дней</option>
+            <option value="14">14 дней</option>
             <option value="custom">Свой период</option>
           </select></span>
       </div>
@@ -1605,6 +1607,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
           <span class="sel"><b id="lkViewTxt"></b><svg class="selChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
             <select id="lkView"><option value="steps">Ступени</option><option value="line">Линия</option></select></span></div>
         <div class="lkChart" id="lkChart"></div>
+        <div class="lkFreqCap" id="lkFreqCap"></div>
         <div class="lkFreq" id="lkFreq" role="group" aria-label="Частота"></div>
         <details class="lkHist" id="lkHist"><summary><span>История по периодам</span><svg class="dChev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary><div id="lkHistList"></div></details>
       </div>
@@ -4290,7 +4293,7 @@ function jrGive(file,ok){
       if(!(err&&err.name==='AbortError')) toastLong('«Поделиться» не открылось'); });
     return;
   }
-  if(IOS_DEV||IN_FRAME){ toastLong('В этом окне файл не сохранить. Открой Happy Day в Safari'); return }
+  if(IOS_DEV||IN_FRAME){ toastLong('В этом окне файл не сохранить. Открой Amurio Day в Safari'); return }
   var u=URL.createObjectURL(file), a=document.createElement('a');
   a.href=u; a.download=file.name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(u) },1500);
@@ -4769,7 +4772,7 @@ $('lkLists').onclick=function(e){
 $('lkLists').addEventListener('scroll',function(e){if(e.target.classList.contains('lkBScroll'))barHint()},true);
 
 function bTxtHtml(it){
-  var meta=[it.meta,it.note].filter(Boolean).join(' ');
+  var meta=it.note||'';
   return '<b>'+esc(it.title)+'</b>'+para(it.text)+(meta?'<p class="lkMuted">'+esc(meta)+'</p>':'')+
     '<button class="lkShow" data-detail>Подробнее</button>';
 }
@@ -4810,34 +4813,38 @@ function drawPair(p){
   $('lkPeriodicity').hidden=!!p.none;
   if(p.none){
     $('lkStory').innerHTML=para(p.none);
-    $('lkChart').textContent=$('lkHistList').textContent=$('lkFreq').textContent='';
+    $('lkChart').textContent=$('lkHistList').textContent=$('lkFreq').textContent=$('lkFreqCap').textContent='';
     return;
   }
   $('lkStory').innerHTML=(p.total?para(p.total):'')+p.lines.map(para).join('')+
     '<p class="lkDays">'+esc(p.days.line)+'</p>'+warning(p);
   $('lkHistList').innerHTML=p.history.map(function(item,k){
-    return '<div class="lkItem"><p class="lkAnchLine"><mark class="lkAnch"><i>'+esc(item.dates)+'</i> · <b>'+esc(item.word)+'</b></mark></p>'+
-      para(item.text)+'<button class="lkShow" data-show="'+k+'">Показать на графике</button></div>';
+    return '<div class="lkItem"><p class="lkAnchLine"><mark class="lkAnch"><i>'+esc(item.dates)+'</i> · <b>'+esc(item.rate)+'</b></mark></p>'+
+      para(item.short)+'<button class="lkShow" data-show="'+k+'">Показать на графике</button></div>';
   }).join('');
   PC=p.chart;
   if(PC.chips.indexOf(S.freq)<0)S.freq=PC.chips[0];
   drawFreq();pairChart();
 }
+/* кнопки частоты — сколько дней в неделю стояла отметка («1–2», «4–5»), подпись над ними (Астамур, 17.12.2026);
+   слово частоты («иногда») остаётся ключом внутри расчёта */
 function drawFreq(){
+  var tag=PC.kind==='tag';
+  $('lkFreqCap').textContent=tag?'Дней с отметкой в неделю':'Времени в день, в среднем';
   $('lkFreq').innerHTML=PC.chips.map(function(w){
-    var on=w===S.freq;
-    return '<button data-freq="'+esc(w)+'"'+(on?' class="on"':'')+' aria-pressed="'+on+'" aria-label="'+esc(w)+'">'+esc(w)+'</button>';
+    var on=w===S.freq,t=DayLinksCore.rateLabel(w),al=tag?DayLinksCore.rateLong(w):w;
+    return '<button data-freq="'+esc(w)+'" data-lab="'+esc(t)+'"'+(on?' class="on"':'')+' aria-pressed="'+on+'" aria-label="'+esc(al)+'">'+esc(t)+'</button>';
   }).join('');
   fitFreq();
 }
 /* Один размер у всех кнопок. Сначала полные слова, затем сокращения для тесного ряда. */
-var FSHORT=[{},{'очень часто':'оч. часто'},{'очень часто':'оч. часто','постоянно':'постоян.'}];
+var FSHORT=[{}];
 function fitFreq(){
   var box=$('lkFreq'),bs=[].slice.call(box.querySelectorAll('button')),j;
   if(!bs.length||!box.offsetWidth) return;
   function over(){return bs.some(function(b){return b.scrollWidth>b.clientWidth+.5})}
   function fit(sz){for(var k=0;k<sz.length;k++){box.style.fontSize=sz[k]+'px';if(!over())return true}return false}
-  function put(j){bs.forEach(function(b){var w=b.getAttribute('data-freq');b.textContent=FSHORT[j][w]||w})}
+  function put(j){bs.forEach(function(b){var w=b.getAttribute('data-lab');b.textContent=FSHORT[j][w]||w})}
   box.classList.add('lkMeasure');box.classList.remove('lkTight');
   for(j=0;j<FSHORT.length;j++){put(j);if(fit([14,12]))break}
   if(j===FSHORT.length){put(FSHORT.length-1);box.classList.add('lkTight');fit([12])}
@@ -4873,7 +4880,7 @@ function pairChart(){
     if(p.none) g+='<rect x="'+(x0+1.5)+'" y="'+(T-30.5)+'" width="'+Math.max(0,w-3)+'" height="'+(PH+29)+'" fill="none" stroke="rgba(255,255,255,.55)" stroke-dasharray="4 4"/>';
     else g+='<rect x="'+x0+'" y="'+(T-32)+'" width="'+w+'" height="'+(PH+32)+'" fill="rgba(255,255,255,'+p.fill+')"/>';
     if(p.a>a) g+='<line x1="'+x0+'" x2="'+x0+'" y1="'+(T-32)+'" y2="'+bot+'" stroke="rgba(255,255,255,.3)"/>';
-    var vx0=Math.max(x0,L),vx1=Math.min(x1,L+PW),lab=p.word,on=p.word===S.freq;
+    var vx0=Math.max(x0,L),vx1=Math.min(x1,L+PW),lab=DayLinksCore.rateLabel(p.word),on=p.word===S.freq;
     var fs=vx1-vx0>=lab.length*6.2+4?12:0;
     if(fs) g+='<text x="'+((vx0+vx1)/2)+'" y="'+(T-13)+'" text-anchor="middle" font-size="'+fs+'" font-weight="'+
       (on?700:600)+'" fill="rgba(255,255,255,'+(on?1:.85)+')">'+esc(lab)+'</text>';
@@ -5076,7 +5083,7 @@ function download(name,text,type){
     });
     return;
   }
-  if(IOS_DEV||IN_FRAME){ toastLong('В этом окне файл не сохранить. Открой Happy Day в Safari'); return }
+  if(IOS_DEV||IN_FRAME){ toastLong('В этом окне файл не сохранить. Открой Amurio Day в Safari'); return }
   var b=new Blob([text],{type:type||'application/json'});
   var u=URL.createObjectURL(b), a=document.createElement('a');
   a.href=u; a.download=name; document.body.appendChild(a); a.click(); a.remove();
