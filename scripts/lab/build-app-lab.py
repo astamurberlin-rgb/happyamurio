@@ -114,6 +114,9 @@ if app == 'meal' and not trial:
         assert m, 'адрес каталога не из meal-libraries: ' + e['url']
         raw = subprocess.run(['git', '-C', repo, 'show', m.group(1) + ':' + m.group(2)], check=True, capture_output=True).stdout
         name = m.group(1)[:8] + '-' + os.path.basename(m.group(2))
+        if name.endswith('.gz'):   # артефакт не отдаёт .gz: сжатый файл — текстом base64, загрузчик раскодирует
+            import base64
+            raw, name = base64.b64encode(raw), name + '.b64.txt'
         chunks = [raw[i:i + LIMIT] for i in range(0, len(raw), LIMIT)] or [b'']
         names = [name] if len(chunks) == 1 else [name + '.' + str(i) for i in range(len(chunks))]
         for n, c in zip(names, chunks):
@@ -126,7 +129,8 @@ if app == 'meal' and not trial:
             "async function labFetch(url,opts){const u=String(url).split('?')[0];"
             "if(u===manifestURL)return root.fetch('../lab/libs/manifest.json',{cache:'no-store'});"
             "const parts=LAB_LIBS[u];if(!parts)return root.fetch(url,opts);"
-            "const bufs=await Promise.all(parts.map(async p=>{const r=await root.fetch(p);if(!r.ok)throw Error('Библиотека недоступна');return r.arrayBuffer()}));"
+            "const bufs=await Promise.all(parts.map(async p=>{const r=await root.fetch(p);if(!r.ok)throw Error('Библиотека недоступна');"
+            "if(!/\\.b64\\.txt$/.test(p))return r.arrayBuffer();const b=atob((await r.text()).trim()),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}));"
             "return new Response(new Blob(bufs),{status:200})}\n")
     t = t.replace(head, head + shim).replace('root.fetch(', 'labFetch(').replace('async function labFetch(url,opts){const u=String(url).split(\'?\')[0];if(u===manifestURL)return labFetch(', 'async function labFetch(url,opts){const u=String(url).split(\'?\')[0];if(u===manifestURL)return root.fetch(')
     t = t.replace("if(!parts)return labFetch(url,opts);", "if(!parts)return root.fetch(url,opts);").replace("const r=await labFetch(p);if(!r.ok)throw Error('Библиотека недоступна');", "const r=await root.fetch(p);if(!r.ok)throw Error('Библиотека недоступна');")
