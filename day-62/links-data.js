@@ -8,10 +8,15 @@ var WHEN={wake:'утром',am:'после первой еды',pm:'после �
 function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function parse(s){var p=String(s).split('-');return new Date(+p[0],p[1]-1,+p[2])}
 function mean(a){return a.length?a.reduce(function(s,x){return s+x},0)/a.length:null}
+/* пусто: null, '', false, пустой объект или массив, объект из одних пустых полей; число — уже запись */
+function blank(v){if(v==null||v===''||v===false)return true;if(typeof v!=='object')return false;return Object.keys(v).every(function(k){return blank(v[k])})}
 function shift1(a){return a.map(function(_,i){return i>0?a[i-1]:null})}
 
 function make(h){
   var DB=h.db,keys=Object.keys(DB.days||{}).sort(),ALL=[],REC=[],ORDER={},TAG_SEC={},fc={},tc={};
+  /* день, который приложение завело само (открыли главную и ничего не отметили), записью не считается:
+     если других дней нет, записей нет совсем (N = 0), и экран и бот говорят «Записей пока нет» */
+  if(keys.every(function(k){return blank(DB.days[k])})) keys=[];
   if(keys.length) for(var d=parse(keys[0]),last=parse(keys[keys.length-1]);d<=last;d.setDate(d.getDate()+1)) ALL.push(new Date(d));
   var dates=ALL.map(iso);
   REC=dates.map(function(k){return DB.days[k]||null});

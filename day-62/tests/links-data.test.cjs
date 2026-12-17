@@ -28,6 +28,14 @@ test('дни: подряд от первой записи до последне�
   const none = D.make(F.helpers({ sections: [], metrics: [], tags: [], counters: [], taps: [], days: {} }));
   assert.equal(none.N, 0);
   assert.deepEqual(none.metrics, []);
+  /* главная завела пустой день за сегодня, а записей нет: дневник всё равно пуст */
+  const opened = D.make(F.helpers({ sections: [{ k: 'wake', t: 'Утро', scales: ['e'], tags: [] }], metrics: [{ k: 'e', t: 'Энергия' }], tags: [], counters: [], taps: [],
+    days: { '2026-02-06': { cp: {}, tags: {}, train: null, screen: {}, note: '', num: {} } } }));
+  assert.equal(opened.N, 0);
+  /* тот же пустой день рядом с записью: дни идут как раньше, до сегодня */
+  const later = D.make(F.helpers({ sections: [{ k: 'wake', t: 'Утро', scales: ['e'], tags: [] }], metrics: [{ k: 'e', t: 'Энергия' }], tags: [], counters: [], taps: [],
+    days: { '2026-02-04': { cp: { wake: { e: 3 } } }, '2026-02-06': { cp: {}, tags: {}, train: null, screen: {}, note: '', num: {} } } }));
+  assert.equal(later.N, 3);
 });
 
 test('тег раздела: стояла — true, раздел заполнен без неё — false, раздел не заполнен или дня нет — null', () => {
