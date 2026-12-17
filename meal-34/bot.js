@@ -1700,7 +1700,7 @@ var MealBot=(function(){
       replace='<button type="button" class="mlIco draftReplace" data-open-pending data-focus-replacement aria-label="Заменить: '+esc(title)+'">'+ROW_REPLACE+'</button>';
     return '<div class="draftSection" data-pending-order="'+q.order+'"><div class="draftTrashRail" inert><button type="button" class="draftTrash" aria-label="Удалить: '+esc(title)+'">'+BINI+'</button></div>'+
       '<div class="draftSlide"><div class="chatFoodLine"><button type="button" class="mlHead pendingHead" aria-description="Требует уточнения. В дневник не записан." data-open-pending '+(l.fid?'data-info-food="'+esc(l.fid)+'" data-info-grams="'+Number(l.g||100)+'" ':'')+'aria-expanded="'+!!active+'"><span class="pendingMark" aria-hidden="true">'+WARNI+'</span>'+
-      mealRowText(title,missing?MealReplacement.missingLabel():q.t,l.explicit&&l.q!=null?fmt(l.q)+' '+(l.u||''):'','')+'</button>'+
+      mealRowText(title,missing?(function(){ var ph=!MealReplacement.catalogMessage()&&paidHit(l.spoken||l.name||q.heard); return ph?'Есть в платном каталоге «'+ph.cat+'»':MealReplacement.missingLabel() })():q.t,l.explicit&&l.q!=null?fmt(l.q)+' '+(l.u||''):'','')+'</button>'+
       replace+'</div>'+
       (active?'<div class="pendingQuestion">'+(q.question||'')+'</div>':'')+'</div></div>';
   }
@@ -3980,7 +3980,7 @@ var MealBot=(function(){
         var agoT=ago<60?ago+' мин':Math.floor(ago/60)+' ч'+(ago%60?' '+(ago%60)+' мин':'');
         var big=kc>=600, wait=big?[180,240]:kc>=300?[120,180]:[60,90];
         var hm=function(v){ v=((v%1440)+1440)%1440; return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0') };
-        h+=p('Последний приём — в '+esc(last.t)+', '+kc+' ккал, прошло '+agoT+'. '+(big?'Это плотная еда: после такой обычно ждут 3–4 часа':kc>=300?'После такой еды обычно ждут 2–3 часа':'После лёгкого перекуса обычно хватает часа')+
+        h+=p('Последний приём — в '+esc(last.t)+', '+kc+' ккал, прошло '+agoT+'. '+(big?'Это плотная еда: после такой обычно ждут 3–4 часа':kc>=300?'После такой еды обычно ждут 2–3 часа':'После лёгкой еды обычно хватает часа')+
           (ago>=wait[0]?' — это время уже прошло.':' — то есть примерно с '+hm(lt+wait[0])+(wait[1]!==wait[0]?' до '+hm(lt+wait[1]):'')+'.')+' Если тяжело в животе — подожди ещё; лёгкую разминку можно и раньше.');
       }
     }
