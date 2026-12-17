@@ -1110,11 +1110,19 @@ mark.lkAnch b{display:inline-block;margin-left:3px;padding:1px 8px;border-radius
 .icPick.empty svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round}
 .edErr{margin:10px 2px 0;font-size:14px;font-weight:600;color:#FFE3BF}
 .edErr:empty{display:none}
-/* «Лекарство или лечение» в карточке тега: строка с переключателем и пояснение под ней */
-.edMed{margin:var(--happy-space-4) 0 var(--happy-space-8)}
+/* «Лекарство или лечение» в карточке тега: строка с переключателем; пояснение — подсказкой по «i» над строкой
+   (Астамур, 17.12.2026: «только пояснение в виде всплывающей подсказки, временно», текстом экран не заливать) */
+.edMed{position:relative;margin:var(--happy-space-4) 0 var(--happy-space-8)}
 .edMed[hidden]{display:none}
-.edMedHint{margin:0;font-size:var(--happy-type-caption-size);font-weight:var(--happy-type-caption-weight);
-  line-height:var(--happy-type-caption-line);color:var(--happy-empty-text)}
+.edMedName{flex:1;min-width:0;display:flex;align-items:center;font-size:16px;font-weight:600}
+.edMedName label{padding:14px 0}
+.edTipBtn{display:grid;place-items:center;flex:none;width:var(--happy-size-icon-button);height:var(--happy-size-icon-button);
+  margin:0;padding:0;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.edTipBtn svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;opacity:.8}
+.edTip{position:absolute;left:0;right:0;bottom:calc(100% - var(--happy-space-4));z-index:2;margin:0;padding:var(--happy-space-10) var(--happy-space-12);
+  border-radius:var(--happy-radius-bubble);background:var(--hs-toast-bg);box-shadow:var(--happy-shadow-select);color:var(--happy-ink);
+  font-size:var(--happy-type-caption-size);font-weight:var(--happy-type-caption-weight);line-height:var(--happy-type-caption-line)}
+.edTip[hidden]{display:none}
 /* сетка иконок — отдельный экран поверх окна */
 /* аудит 20.11.2026, п. 17: выбор иконки и редактор шкалы — листы снизу: ручка сверху, углы 22, затемнение позади */
 .icLayer{position:fixed;inset:0;z-index:80;visibility:hidden;transition:visibility 0s .38s}
@@ -1832,8 +1840,8 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <div class="icRow"><button class="icPick" id="edPick" aria-label="Выбрать иконку"></button><input type="text" id="edName" maxlength="40" autocomplete="off"></div>
     <input type="text" class="icWide" id="edSub" placeholder="Подпись снизу" maxlength="60" autocomplete="off">
     <div class="edMed" id="edMedRow" hidden>
-      <label class="happy-app-link" for="edMed"><span class="happy-app-name">Лекарство или лечение</span><input class="happy-switch" id="edMed" type="checkbox" role="switch" aria-describedby="edMedHint"></label>
-      <p class="edMedHint" id="edMedHint">Тогда «Связи» и бот не оценивают эту отметку и напоминают про врача.</p>
+      <div class="happy-app-link"><span class="edMedName"><label for="edMed">Лекарство или лечение</label><button class="edTipBtn" id="edMedTipBtn" type="button" aria-label="Что это" aria-expanded="false" aria-controls="edMedTip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></button></span><input class="happy-switch" id="edMed" type="checkbox" role="switch" aria-describedby="edMedTip"></div>
+      <p class="edTip" id="edMedTip" role="tooltip" hidden>Например, рецептурный препарат или курс лечения. Такую отметку «Связи» и бот не оценивают.</p>
     </div>
     <p class="edErr" id="edErr" role="alert"></p>
     <button class="btn edDel" id="edDel" data-ed="del" hidden>Убрать тег</button>
@@ -2670,7 +2678,8 @@ function editItem(o){
   return new Promise(function(res){
     var w=document.getElementById('edWrap'), name=document.getElementById('edName'),
         sub=document.getElementById('edSub'), pick=document.getElementById('edPick'), err=document.getElementById('edErr'),
-        medRow=document.getElementById('edMedRow'), med=document.getElementById('edMed');
+        medRow=document.getElementById('edMedRow'), med=document.getElementById('edMed'),
+        tip=document.getElementById('edMedTip'), tipBtn=document.getElementById('edMedTipBtn');
     var ic=o.ic||null;
     /* переключатель «Лекарство или лечение» — только у тега (o.med). Пока его не нажали и у тега нет своего выбора,
        он идёт за названием: напечатал «Таблетки» — включился сам */
@@ -2678,6 +2687,9 @@ function editItem(o){
     medRow.hidden=!o.med;
     med.checked=!!o.med&&(medFixed?o.med.fixed:o.med.of(o.name||''));
     var med0=med.checked;
+    // подсказка «Что это» открывается по «i» и закрывается вторым нажатием, любым другим нажатием в карточке и с карточкой
+    function tipShow(on){ tip.hidden=!on; tipBtn.setAttribute('aria-expanded',on) }
+    tipShow(false);
     document.getElementById('edTitle').textContent=o.title;
     name.value=o.name||''; name.placeholder=o.ph||'Название';
     sub.style.display=o.sub==null?'none':''; sub.value=o.sub||'';
@@ -2700,7 +2712,7 @@ function editItem(o){
     function result(t){ var r={t:t, h:sub.value.trim(), ic:ic}; if(o.med){ r.med=med.checked; r.medTouched=medTouched } return r }
     function done(v){
       cardShut(w); closeIcons();
-      w.onclick=null; pick.onclick=null; name.onkeydown=null; name.oninput=null; med.onchange=null;
+      w.onclick=null; pick.onclick=null; name.onkeydown=null; name.oninput=null; med.onchange=null; tipBtn.onclick=null; tipShow(false);
       res(v);
     }
     function ok(){
@@ -2712,7 +2724,9 @@ function editItem(o){
     name.onkeydown=function(e){ if(e.key==='Enter'){ e.preventDefault(); ok() } };
     name.oninput=function(){ err.textContent=''; if(o.med&&!medFixed&&!medTouched) med.checked=o.med.of(name.value.trim()) };
     med.onchange=function(){ medTouched=true };
+    tipBtn.onclick=function(e){ e.stopPropagation(); tipShow(tip.hidden) };
     w.onclick=function(e){
+      tipShow(false);
       if(e.target===w){ closeCommit(); return }
       var b=e.target.closest('[data-ed]'); if(!b) return;
       if(b.dataset.ed==='del') done({del:true});
