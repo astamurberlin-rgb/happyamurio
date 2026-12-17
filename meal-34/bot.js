@@ -1401,6 +1401,10 @@ var MealBot=(function(){
     if(c.corr||c.dup||c.range||c.minus||c.mealOnly||c.soft||c.size) return null;
     var txt=String(c.textAdd&&c.textAt===c.text?c.textAdd:c.text).trim(); if(!SEPW.test(' '+txt+' ')||/^\s*(с|со|в|под)\s/.test(txt)) return null;   // мера добавки после «с» — из prepChunk
     if(SP.pin&&SP.pin(tokensOf(txt),txt,'',false,false)) return null;   // «грудка с кожей», «грудки с копчёной» — одно название
+    /* «опята жареные с луком 3 ст. л.» — лук, морковь, чеснок жарят вместе с главным: ложки в конце — мера всего блюда, а не лука.
+       Ложка готового блюда — 15 г (tablespoon.general); главного две трети веса, лука или моркови треть — оценка (17.12.2026, обед с вальдшнепом) */
+    var spm=txt.match(/^(.*\S)\s+(?:с|со)\s+((?:жарен\S*\s+|тушен\S*\s+)?(?:лук|морков|чеснок)\S*(?:\s+(?:и|с|со)\s+(?:лук|морков|чеснок)\S*)?)\s+(\d+(?:,\d+)?)\s*(?:ст\.?\s*л\.?|столов\S*\s+ложк\S*|ложк\S*)$/);
+    if(spm&&!/\d/.test(spm[1])&&tokensOf(spm[1]).length){ var spg=15*parseFloat(spm[3].replace(',','.')), spa=Math.round(spg/3); txt=spm[1]+' '+(Math.round(spg)-spa)+' г с '+spm[2]+' '+spa+' г' }   // главного две трети, лука треть
     var W=tokensOf(txt); if(W.length<2) return null;
     var key=compKey(txt), cp={key:key,src:txt,name:cap(txt.split(' ').filter(function(w){ var k=kindOf(w); return k!=='N'&&k!=='U' }).join(' ')),lines:[]};
     function part(t,extra){ var o=prepChunk(t); o.comp=cp; if(c.approx) o.approx=true; if(extra){ Object.keys(extra).forEach(function(k){ o[k]=extra[k] }) } return o }
@@ -2076,6 +2080,8 @@ var MealBot=(function(){
       var options=similarFoods(l.spoken||l.name,l.formContext);
       var kindQ=SP&&SP.similarKind?SP.similarKind(String(l.name||'')):null;   // напиток того же вида: похожие из поиска — только того же вида, остальное из словаря (missing_similar, 24.11.2026)
       if(kindQ) options=options.filter(function(f){ return kindQ.kind.test(norm(f.n)) }).concat(kindQ.options.map(function(sx){ var r=parseText(sx).lines[0], id=r&&(r.fid||r.alts[0]); return id&&FOODS[id]?{id:id,n:FOODS[id].n}:null })).filter(function(f,i,a){ return f&&a.findIndex(function(x){ return x.id===f.id })===i }).slice(0,3);
+      var paid=!options.length&&paidHit(l.spoken||l.name||heard);
+      if(paid) return paidHTML(paid,heard)+'<div data-replacement-slot="'+id+'"></div>'+own+skip;
       var message=options.length?'В базе нет «'+esc(heard)+'». Похожее:':
         'Не нашёл «'+esc(heard)+'» в подключённых базах.';
       return p(message)+'<div data-replacement-slot="'+id+'">'+(options.length?
@@ -2467,7 +2473,11 @@ var MealBot=(function(){
     return p(esc(C.closed_answer));
   }
   function infoReply(S,text,prepared){
-    var bare=nrm(!prepared&&SP?SP.prepare(text):text).trim(), pq=bare.match(/^(?:а\s+)?(?:сколько|какое количество)\s+(.+?)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/), pk=pq&&substanceOf(pq[1]);
+    var bare=nrm(!prepared&&SP?SP.prepare(text):text).trim().replace(/[?!.…\s]+$/,'');
+    /* «ты можешь посмотреть вальдшнеп в интернете, хотя бы сколько белка и КБЖУ?» — вопрос о составе этого продукта (17.12.2026) */
+    var cyq=bare.match(/^(?:а\s+|слушай[,\s]+)?(?:(?:ты\s+)?(?:можешь|сможешь|мог\s+бы|можно)\s+)?(?:мне\s+)?(?:посмотреть|найти|узнать|поискать|глянуть|подсказать|сказать|посмотри|найди|узнай|поищи|глянь|подскажи|скажи)\s+(?:мне\s+)?(?:про\s+)?(.+?)(?:\s+(?:(?:в|по)\s+)?(?:интернете|сети|базе|гугле))?[\s,]+(?:хотя\s*бы\s+|хоть\s+)?(?:сколько\s+(?:в\s+н[её]м\s+|у\s+него\s+)?)?(белк\S*|белок|калори\S*|жир\S*|углевод\S*|кбжу|бжу)((?:[\s,]+(?:и\s+)?(?:кбжу|бжу|калори\S*|жир\S*|углевод\S*|белк\S*))*)$/);
+    if(cyq) bare=/кбжу|бжу/.test(cyq[2]+cyq[3])||cyq[3]?'кбжу '+cyq[1]:'сколько '+cyq[2]+' в '+cyq[1];
+    var pq=bare.match(/^(?:а\s+)?(?:сколько|какое количество)\s+(.+?)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/), pk=pq&&substanceOf(pq[1]);
     if(!pk){ var pq2=bare.match(/^(?:а\s+)?([а-яё]+)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/);
       if(pq2&&!/\d\s*(?:г|гр|грамм\S*|мл|кг|шт\S*)?\s*$/.test(pq2[2])&&/^(калори|ккал|белк|белок|жир|углевод|клетчатк|сахар|кальци|желез|калий|магни|витамин)/.test(pq2[1])){pk=substanceOf(pq2[1]);if(pk)pq=pq2} }
     if(pk&&/^(?:день|сутки|неделю|месяц)$/.test(String(pq[2]).trim())) pk=null;   // «сколько калорий в день» — про норму, а не продукт «день» (08.12.2026)
@@ -2670,7 +2680,22 @@ var MealBot=(function(){
   }
   function subAmount(v,unit){ return fmt(v)+' '+unit }
   /* продукт в вопросе не узнан однозначно: ничего не записываем и в недостающее не кладём */
-  function notSure(text){ return p('Не понял, какой продукт: «'+esc(String(text).trim())+'». Скажи точнее, например «говяжья печень» или «молочный шоколад».')+'<p class="mlHint">Это вопрос о составе. В дневник ничего не записал.</p>' }
+  /* продукт есть в платном каталоге, который человек не купил: сказать об этом и дать кнопку «Открыть» (17.12.2026, Астамур: «надо было мне сказать»).
+     Покупку бот не делает — только открывает каталог. Названия — из витрины магазина (catalog-preview.js), состав без покупки не показываем */
+  var PAID_CAT={game:['GAME','Дичь'],desserts:['DESSERT','Десерты мира'],uzbek:['UZBEK','Узбекская кухня'],preserves:['PRESERVE','Сладкие заготовки']};
+  function paidHit(name){
+    try{
+      var P=window.MealCatalogPreview, HC=window.HappyCollections; if(!P||!HC||!HC.isPurchased) return null;
+      var ws=norm(String(name||'')).split(/[^а-яёa-z]+/).filter(function(w){ return w.length>=4&&!/^(мясо|мяса|филе|грудк|жарен|варен|туш[её]н|копч|сыр[оа][йяе]|запеч|кбжу|состав|белк|калори)/.test(w) }).map(function(w){ return w.slice(0,Math.max(4,w.length-2)) });
+      if(!ws.length) return null;
+      for(var k in PAID_CAT){ var c=P[k]; if(!c||!c.foods||HC.isPurchased(PAID_CAT[k][0])) continue;
+        var hit=c.foods.filter(function(f){ var nw=norm(f.name).split(/[^а-яёa-z]+/); return ws.every(function(s1){ return nw.some(function(x){ return x.indexOf(s1)===0 }) }) });
+        if(hit.length) return {id:PAID_CAT[k][0],cat:PAID_CAT[k][1],food:hit[0].name,n:hit.length} }
+    }catch(e){}
+    return null;
+  }
+  function paidHTML(h,heard){ return p('Есть в каталоге «'+esc(h.cat)+'»: «'+esc(h.food)+'»'+(h.n>1?' и ещё '+(h.n-1):'')+'. Каталог платный, у тебя он пока не куплен — после покупки бот будет записывать и считать по нему.')+chips([['shop:'+h.id,'Открыть «'+h.cat+'»']]) }
+  function notSure(text){ var ph=paidHit(text); if(ph) return paidHTML(ph,text)+'<p class="mlHint">Это вопрос о составе. В дневник ничего не записал.</p>'; return p('Не понял, какой продукт: «'+esc(String(text).trim())+'». Скажи точнее, например «говяжья печень» или «молочный шоколад».')+'<p class="mlHint">Это вопрос о составе. В дневник ничего не записал.</p>' }
   function infoPortion(text,selected,portionGrams){
     var C=window.HappyMealSpeechData.question_wording, serving=nrm(text).trim();
     var one=actRx(C.single_piece).exec(serving), rest=one?one[1]:serving;
@@ -3921,6 +3946,45 @@ var MealBot=(function(){
     if(ADV_MED.test(o)) return '';
     var c=L.find(o,'advice'); if(!c||!c.dishes) return '';
     return libReply(L,c);
+  }
+  /* Еда и тренировка (17.12.2026, Астамур: «это не вопрос здоровья — такое мы должны знать»): ответ из дневника, замеров и норм для спорта.
+     Белок для силовых — 1,4–2,0 г на кг в день, за приём 20–40 г каждые 3–4 часа (ISSN 2017, Jäger и др.; ACSM 2016 — 1,2–2,0 г на кг).
+     Еда перед тренировкой — за 1–4 часа, плотная — раньше, перекус — ближе (ACSM 2016, Thomas и др.; ISSN 2017, Kerksick и др.). Без «к врачу» */
+  var TRAIN_W=/(трениров|тренить|тренирн|силов|(^|\s)в зал|(^|\s)зал(\s|$)|кача(ть|юсь|ться)|покачаться|спортзал|фитнес|(^|\s)спорт|бегать|пробежк|мышц)/;
+  function trainAsk(raw){
+    var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'').replace(/,/g,' ').replace(/\s+/g,' ');
+    if(!TRAIN_W.test(o)||/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
+    var prot=/(белк|белок|протеин)/.test(o)&&/(хват|достаточн|мало|много|норм|сколько|нужно|надо|набрал|добрал|добрать)/.test(o);
+    var when=/(можно|могу|пора|стоит|не рано|рано|когда|через сколько|сколько (?:ждать|подождать|времени)|подождать|сразу)/.test(o)&&/(после (?:еды|обеда|завтрака|ужина|перекуса)|пое(л|ла|сть)|съел|ел(\s|$)|еды|обеда|сейчас|уже|сегодня|сытый|плотно)/.test(o)||/(перед|до) (?:тренировк|зал)\S*.*(есть|поесть|еды|за сколько)|за сколько .*(есть|поесть|еды)/.test(o);
+    if(!prot&&!when) return null;
+    if(typeof BLS_ST!=='undefined'&&BLS_ST!=='ok'){ try{ blsLoad() }catch(x){} return p('Загружаю базу продуктов, без неё не посчитать. Спроси ещё раз через пару секунд.') }
+    var today=todayISO(), items=day(today).items.slice(), h='';
+    if(prot){
+      var s=sumOf(items), kg=0; try{ var pd=window.HappyPerson&&HappyPerson.data(); kg=pd&&pd.latest&&pd.latest.kg>0?+pd.latest.kg:0 }catch(e){ kg=0 }
+      h+=p(items.length?'Сегодня белка записано <b>'+fmt(s.p)+' г</b>.':'Сегодня еды пока не записано.');
+      if(kg){
+        var lo=Math.round(1.4*kg), hi=Math.round(2*kg), per=s.p/kg;
+        h+=p('При весе '+fmt(kg)+' кг это '+fmt(Math.round(per*10)/10)+' г на кг. Для силовых советуют 1,4–2,0 г белка на кг в день — тебе '+lo+'–'+hi+' г. '+
+          (s.p>=lo?'Нижняя граница уже набрана.':'До нижней границы ещё '+fmt(Math.round(lo-s.p))+' г — их можно добрать в следующие приёмы.'));
+      } else h+=p('Для силовых советуют 1,4–2,0 г белка на кг веса в день. Веса в замерах нет — запиши вес, и посчитаю для тебя.');
+      h+=p('За один приём полезно 20–40 г белка, приёмы — каждые 3–4 часа.');
+    }
+    if(when){
+      var now=new Date(), nowM=now.getHours()*60+now.getMinutes();
+      var tm=function(x){ var m0=/^(\d{1,2}):(\d{2})/.exec(x&&x.t||''); return m0?+m0[1]*60+(+m0[2]):null };
+      var eaten=items.filter(function(x){ var t=tm(x); return t!=null&&t<=nowM }).sort(function(a,b){ return tm(a)-tm(b) });
+      var last=eaten[eaten.length-1];
+      if(!last) h+=p('Сегодня еды до этого часа не записано. Перед тренировкой обычно едят за 1–4 часа: плотно — раньше, перекус — ближе к тренировке.');
+      else{
+        var lt=tm(last), meal=eaten.filter(function(x){ return x.sec===last.sec&&lt-tm(x)<=90 }), kc=Math.round(sumOf(meal).k), ago=nowM-lt;
+        var agoT=ago<60?ago+' мин':Math.floor(ago/60)+' ч'+(ago%60?' '+(ago%60)+' мин':'');
+        var big=kc>=600, wait=big?[180,240]:kc>=300?[120,180]:[60,90];
+        var hm=function(v){ v=((v%1440)+1440)%1440; return String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0') };
+        h+=p('Последний приём — в '+esc(last.t)+', '+kc+' ккал, прошло '+agoT+'. '+(big?'Это плотная еда: после такой обычно ждут 3–4 часа':kc>=300?'После такой еды обычно ждут 2–3 часа':'После лёгкого перекуса обычно хватает часа')+
+          (ago>=wait[0]?' — это время уже прошло.':' — то есть примерно с '+hm(lt+wait[0])+(wait[1]!==wait[0]?' до '+hm(lt+wait[1]):'')+'.')+' Если тяжело в животе — подожди ещё; лёгкую разминку можно и раньше.');
+      }
+    }
+    return h+'<p class="mlHint">По рекомендациям спортивного питания: ISSN 2017, ACSM 2016. В дневник ничего не записал.</p>';
   }
   function nutrNum(v){ return v<1?String(Math.round(v*100)/100).replace('.',','):fmt(v<10?v:Math.round(v)) }
   function nutrAsk(o){
@@ -5344,6 +5408,7 @@ var MealBot=(function(){
     if(!/\d/.test(bare)&&/(подожди|погоди|секунд|минутк|сейчас взвешу|взвешиваю|взвешу)/.test(bare)&&tokensOf(bare.replace(/подожди|погоди|секунд\S*|минутк\S*|взвеш\S*/g,' ').replace(FILL,' ')).length===0)
       return p('Жду. Ничего не записываю, пока не скажешь.');
     /* «сколько калорий в 100 г риса?» — вопрос о продукте, а не об итоге дня: ответ из базы, в дневник ничего не идёт */
+    if(m.kind!=='photo'&&!m.inbox){ var ta=trainAsk(ORIG.trim()); if(ta) return ta }   // «хватит ли белка на силовую», «можно ли уже тренироваться» — из дневника и замеров (17.12.2026)
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
     if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq }
     if(m.kind!=='photo'){var info=infoReply(S,bare,true);if(info!=null)return info}
@@ -7400,6 +7465,7 @@ var MealBot=(function(){
     if(S.clearWords&&!(a[0]==='words'&&a[1]==='clear'&&a[2]===S.clearWords.token)) delete S.clearWords;
     if(a[0]==='cancelPhrase'){cancelPhrase(chat,S,a[1]);return}
     if(a[0]==='go'){ helpOpen(a[1]); return }
+    if(a[0]==='shop'){ try{ if(typeof go==='function') go('recipes'); setTimeout(function(){ try{ HappyCollections.openCatalog(a[1]) }catch(e){} },150) }catch(e){} return }   // каталог в магазине — только открыть (17.12.2026)
     if(a[0]==='cmpshare'){ cmpShare(a[1]); return }
     if(a[0]==='cmpfull'){ cmpFull(a[1]); return }   // «Открыть таблицу» — полный состав на отдельном листе (05.12.2026)
     if(a[0]==='jrreport'){ rvReport(a[1],a[2]); return }   // «Отчёт за период» под обзором — отчёт журнала на эти даты   // таблица сравнения — «Поделиться» (CSV)
