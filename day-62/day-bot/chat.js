@@ -9,8 +9,13 @@
   // пишется туда. Раздел, названный во фразе, главнее; шкалы в разделе нет — прежние правила.
   let home=null;
   const copy=x=>JSON.parse(JSON.stringify(x));
+  /* 16.12 (Астамур «Да, на языке фразы»): ответы и кнопки бота — на языке фразы человека. Написал по-русски —
+     пузыри бота не переводятся, даже если экран на другом языке; остальной экран — на своём языке.
+     Свои слова человека не переводятся никогда. Нажатие кнопки язык не меняет. */
+  let ownRu=false;
   function bubble(content,mine=false){
     const box=document.createElement('div');box.className=mine?'dc-msg dc-mine':'dc-msg';box.textContent=content;
+    if(mine||ownRu)box.setAttribute('translate','no');
     thread.append(box);thread.scrollTop=thread.scrollHeight;return box;
   }
   function button(box,text,action){
@@ -23,6 +28,12 @@
     for (const opt of options) {
       button(box, opt.name, () => { if (marker === turn) submit(opt.name, opt); }).dataset.choice = '';
     }
+    return box;
+  }
+  /* 16.12 (Астамур «Да»): помощь — на языке фразы человека. Написал по-русски — пузырь не переводится, даже если экран на другом языке. */
+  function ownLanguage(box, said) {
+    if (box && /[А-Яа-яЁё]/u.test(String(said || ''))) box.setAttribute('translate', 'no');
+    return box;
   }
 
   function commit(context, rows) {
@@ -1012,21 +1023,21 @@
   function askUnwell(answer) {
     const date = todayISO(), now = DayChatMarks.current();
     const scales = DB.metrics.filter(m => now.scales?.includes(m.k));
-    ask(DayScaleWords.unwellAsk, [
+    ownLanguage(ask(DayScaleWords.unwellAsk, [
       ...scales.map(m => ({name:m.t, run:() => processPhrase(m.t)})),
       {name:'В дневник', run:() => DayChatText.diary(date, answer, {ask,bubble,button})}
-    ]);
+    ]), answer);
   }
   /* «Что делать с тревогой?» — советов нет; шкалу из фразы можно отметить. */
   function noAdvice(spoken) {
     const metric = DB.metrics.find(m => [m.t,...(DayScaleWords.metrics[m.k] || [])]
       .some(n => new RegExp('(?:^|\\s)' + DaySpeech.clean(n) + '(?=\\s|$)','u').test(spoken)));
     const tail = ' Если есть риск для жизни или здоровья, обратись к специалисту. Экстренная помощь: 112.';
-    if (!metric) { bubble('Советов не даю.' + tail); return; }
-    ask('Советов не даю. Отметить «' + metric.t + '»?' + tail, [
+    if (!metric) { ownLanguage(bubble('Советов не даю.' + tail), spoken); return; }
+    ownLanguage(ask('Советов не даю. Отметить «' + metric.t + '»?' + tail, [
       {name:'Отметить', run:() => processPhrase(metric.t)},
       {name:'Не надо', run:() => bubble('Ничего не записал.')}
-    ]);
+    ]), spoken);
   }
 
   function askMood(text, date) {
@@ -1093,6 +1104,7 @@
     pending = null; turn++;
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
     clear.hidden = false; field.value = ''; send.disabled = true;
+    if (!chosen) ownRu = /[А-Яа-яЁё]/u.test(answer);
     bubble(answer, true);
     let day = null;
     if (!chosen && !answer.endsWith('?') && !DayChatText.isCommand(answer)) {
@@ -1113,7 +1125,7 @@
       }
     } catch (e) { bubble(e.message); return; }
     if (DayScaleWords.distress.test(answer)) {
-      bubble(DayScaleWords.help + ' Твои слова пока в чате.');
+      ownLanguage(bubble(DayScaleWords.help + ' Твои слова пока в чате.'), answer);
       return;
     }
     try {
