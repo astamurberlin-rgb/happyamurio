@@ -221,13 +221,15 @@
  function setup(source){
   DB.metrics=copy(source.metrics);DB.sections=copy(source.sections);DB.tags=copy(source.tags);
   DB.counters=copy(source.counters);DB.taps=copy(source.taps);DB.tagIc={};
+  /* «Третиноин» в словаре лекарств нет: Мила сама включила у тега «Лекарство или лечение» (тег её примера) */
+  DB.tagMed=copy(source.tagMed||{});
  }
  function isMine(){return !!(DB.selfCare&&(DB.selfCare.books||[]).some(function(b){return b.id===BOOK}))}
  async function fill(){
   if(!allowed())return;
   if(Object.keys(DB.days||{}).some(function(d){return !blank(DB.days[d])})){toast('В дневнике уже есть записи. Сначала убери прежний пример: пример Милы кладётся только в пустой дневник.');return}
   var today=local(),care=DB.selfCare;
-  setup({metrics:METRICS,sections:SECTIONS,tags:TAGS,counters:COUNTERS,taps:TAPS});
+  setup({metrics:METRICS,sections:SECTIONS,tags:TAGS,counters:COUNTERS,taps:TAPS,tagMed:{'Третиноин':true}});
   DB.days=build(today);
   if(care){
    if(care.checkinSection){care.checkinSection.scales=NOW.slice();care.checkinSection.tags=[]}
