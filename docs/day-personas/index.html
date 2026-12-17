@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru" data-happy-appearance-app="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Персонажи Amurio</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="book.css">
+</head>
+<body>
+<header class="top wrap">
+  <div><h1>Персонажи <span>Amurio</span></h1><div class="fine">Вымышленные профили · 17 декабря 2026</div></div>
+  <nav class="tools" aria-label="Разделы">
+    <a href="#all" class="quiet mobile" id="toList">Все</a>
+    <a href="#apps" class="quiet">Связки</a>
+    <a href="#portraits" class="quiet">Портреты</a>
+  </nav>
+</header>
+<div class="wrap columns">
+  <aside id="rail" aria-label="Список персонажей">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input type="search" id="query" aria-label="Поиск по всем профилям" placeholder="Имя, фраза или привычка" autocomplete="off">
+    </div>
+    <div class="filterline">
+      <label class="selector">
+        <select id="filter" aria-label="Отобрать по приложениям или привычкам">
+          <option value="any">Все персонажи</option>
+          <option value="day">Только Day</option>
+          <option value="meal">Day и Meal</option>
+          <option value="sport">Day и Sport</option>
+          <option value="three">Все три приложения</option>
+          <option value="kcal">Считают калории</option>
+          <option value="body">Ведут замеры</option>
+        </select>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </label>
+      <span id="total" role="status"></span>
+    </div>
+    <nav id="people" aria-label="Профили"></nav>
+  </aside>
+  <main id="content"><p role="status">Открываю дневники…</p></main>
+</div>
+<footer class="wrap">
+  <div class="fine"><span id="status" role="status">Загрузка…</span> <button id="refresh" class="text">Обновить</button></div>
+  <div class="endtools">
+    <button class="text" id="download" disabled>Скачать HTML</button>
+    <a class="text" href="https://github.com/astamurberlin-rgb/happyamurio/tree/day-personas/docs/day-personas" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</footer>
+<dialog id="edit" aria-labelledby="editorTitle">
+  <form id="draft">
+    <div class="line"><h2 id="editorTitle">Дополнить профиль</h2><button type="button" data-do="dismiss" class="icon" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></svg></button></div>
+    <p class="fine" id="aboutDraft"></p>
+    <div class="switch picks" role="group" aria-label="Вид дополнения">
+      <button type="button" data-kind="questions" aria-pressed="true">Вопрос</button><button type="button" data-kind="events" aria-pressed="false">Событие</button>
+    </div>
+    <label id="askLabel">Где спрашивает<select id="target"></select></label>
+    <label id="dateLabel" hidden>Дата или период<input type="text" id="when" placeholder="Например, 16 декабря"></label>
+    <label><span id="description">Вопрос своими словами</span><textarea id="entry" rows="4" required maxlength="3500"></textarea></label>
+    <p class="fine">Скопируй дополнение в чат с Михалычем или Клодом. После записи в GitHub оно появится в общем документе. В открытый репозиторий добавляем только вымышленные данные.</p>
+    <button class="primary" type="submit">Скопировать для чата</button>
+    <a id="editFile" target="_blank" rel="noopener" class="text">Править профиль на GitHub</a>
+  </form>
+</dialog>
+<dialog id="manual" aria-labelledby="clipTitle">
+  <h2 id="clipTitle">Текст для копирования</h2>
+  <textarea id="clip" aria-label="Текст для копирования" rows="7" readonly></textarea>
+  <button data-do="dismiss" class="primary">Готово</button>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Для просмотра документа включи JavaScript.</noscript>
+<script id="embedded" type="application/json">null</script>
+<script src="book.js"></script>
+</body>
+</html>
