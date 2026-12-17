@@ -88,6 +88,52 @@ if app == 'meal' and os.path.exists(extra_file):
     open(lib, 'w', encoding='utf-8').write(t.replace(old, ' const m=checkManifest(await r.json());Object.assign(m.libraries,' + json.dumps(extra, ensure_ascii=False) + ');return m;   // лаборатория: каталоги до выпуска\n}\n/* ── сохранённые копии ── */'))
     print('meal: каталоги до выпуска —', ', '.join(extra))
 
+# Каталоги Meal — файлами самой лаборатории (17.12.2026). claude.ai не пускает страницу лаборатории к другим сайтам
+# (fetch к raw.githubusercontent.com запрещён правилами страницы), и все базы в лаборатории стояли «Не удалось загрузить».
+# Копии файлов из meal-libraries кладутся в lab/libs/ под теми же адресами манифеста; загрузчик лаборатории берёт их
+# отсюда, проверки размера и SHA-256 прежние. Файл больше 30 МиБ (полная MEXT) делится на части — у артефакта предел 32 МиБ
+# на файл. Только в лабораторной копии и не в пробной копии для сайта: на сайте и в приложении каталоги грузятся с GitHub.
+if app == 'meal' and not trial:
+    lib = os.path.join(out, folder, 'food-libraries.js')
+    t = open(lib, encoding='utf-8').read()
+    ref = 'origin/meal-libraries'
+    if os.path.exists(ref_file):
+        ref = open(ref_file, encoding='utf-8').read().strip()
+    man = json.loads(subprocess.run(['git', '-C', repo, 'show', ref + ':manifest.json'], check=True, capture_output=True).stdout)
+    if os.path.exists(extra_file):
+        man['libraries'].update(json.load(open(extra_file, encoding='utf-8')))
+    NEXT = {'sweet-preserves': 'sweet-preserves2', 'uzbek': 'uzbek2', 'home': 'home2', 'desserts2': 'desserts3', 'kav': 'kav2'}
+    libs = os.path.join(out, 'lab', 'libs')
+    os.makedirs(libs, exist_ok=True)
+    LIMIT = 30 * 1024 * 1024
+    where = {}
+    for lid, e in sorted(man['libraries'].items()):
+        if NEXT.get(lid) in man['libraries'] or lid == 'desserts':
+            continue   # прежние издания: загрузчик берёт новое
+        m = re.fullmatch(r'https://raw\.githubusercontent\.com/astamurberlin-rgb/happyamurio/([a-f0-9]{40})/(data/[a-z0-9.-]+)', e['url'])
+        assert m, 'адрес каталога не из meal-libraries: ' + e['url']
+        raw = subprocess.run(['git', '-C', repo, 'show', m.group(1) + ':' + m.group(2)], check=True, capture_output=True).stdout
+        name = m.group(1)[:8] + '-' + os.path.basename(m.group(2))
+        chunks = [raw[i:i + LIMIT] for i in range(0, len(raw), LIMIT)] or [b'']
+        names = [name] if len(chunks) == 1 else [name + '.' + str(i) for i in range(len(chunks))]
+        for n, c in zip(names, chunks):
+            open(os.path.join(libs, n), 'wb').write(c)
+        where[e['url']] = ['../lab/libs/' + n for n in names]
+    json.dump(man, open(os.path.join(libs, 'manifest.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    head = "(function(root){\n'use strict';\n"
+    assert t.count(head) == 1 and t.count('root.fetch(') >= 3, 'в food-libraries.js нет загрузки каталогов'
+    shim = ("const LAB_LIBS=" + json.dumps(where) + ";   // лаборатория: каталоги — файлы самой лаборатории (17.12.2026)\n"
+            "async function labFetch(url,opts){const u=String(url).split('?')[0];"
+            "if(u===manifestURL)return root.fetch('../lab/libs/manifest.json',{cache:'no-store'});"
+            "const parts=LAB_LIBS[u];if(!parts)return root.fetch(url,opts);"
+            "const bufs=await Promise.all(parts.map(async p=>{const r=await root.fetch(p);if(!r.ok)throw Error('Библиотека недоступна');return r.arrayBuffer()}));"
+            "return new Response(new Blob(bufs),{status:200})}\n")
+    t = t.replace(head, head + shim).replace('root.fetch(', 'labFetch(').replace('async function labFetch(url,opts){const u=String(url).split(\'?\')[0];if(u===manifestURL)return labFetch(', 'async function labFetch(url,opts){const u=String(url).split(\'?\')[0];if(u===manifestURL)return root.fetch(')
+    t = t.replace("if(!parts)return labFetch(url,opts);", "if(!parts)return root.fetch(url,opts);").replace("const r=await labFetch(p);if(!r.ok)throw Error('Библиотека недоступна');", "const r=await root.fetch(p);if(!r.ok)throw Error('Библиотека недоступна');")
+    assert t.count('root.fetch(') == 3, 'лаборатория: подмена загрузки каталогов'
+    open(lib, 'w', encoding='utf-8').write(t)
+    print('meal: каталоги в лаборатории —', len(where), 'файлов,', round(sum(os.path.getsize(os.path.join(libs, f)) for f in os.listdir(libs)) / 1048576, 1), 'МиБ')
+
 title = 'Лаборатория · Happy ' + NAMES[app]
 page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()

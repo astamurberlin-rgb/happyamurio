@@ -23,9 +23,24 @@ window.MealReplacement=(function(){
     var states=catalogs();
     if(states.some(c=>c.status==='loading'||c.status==='idle'))return 'Ищу в каталогах…';
     var failed=states.filter(c=>c.status!=='ok');
+    if(failed.length&&failed.length===states.length)return 'Базы продуктов не загрузились. Нажми «Повторить».';   // все сразу — коротко, без списка (17.12.2026)
     return failed.length?'Не удалось загрузить: '+failed.map(c=>c.name).join(', ')+'. Поиск доступен по остальным каталогам.':'';
   }
-  function missingLabel(){return catalogMessage()||'Продукт не найден в библиотеке'}
+  /* строка продукта в списке — коротко; полный текст один раз, в ответе под списком (17.12.2026: текст стоял дважды) */
+  function missingLabel(){var m=catalogMessage();return !m?'Продукт не найден в библиотеке':loading()?m:'Базы не загрузились'}
+  /* «Повторить»: незагрузившиеся каталоги — ещё раз */
+  function retry(){
+    var modules={USDA:'MealUSDA',MEXT:'MealCatalog',KFCT:'MealKfct',CIQUAL:'MealCiqual',COFID:'MealCofid',HM:'MealUzbek',DESSERT:'MealDesserts',PRESERVE:'MealPreserves',GAME:'MealGame',SUPP:'HappySupplementsLibrary'};
+    MealSources.catalog.filter(c=>MealSources.enabled(DB,c.id)).forEach(c=>{
+      if(c.id==='OWN')return;
+      try{
+        if(c.id==='BLS'){if(BLS_ST!=='ok'&&BLS_ST!=='loading')blsLoad();return}
+        var module=window[modules[c.id]], st=module?(module.status?module.status():module.state):'ok';
+        if(module&&st!=='ok'&&st!=='loading'&&module.load)module.load(true);
+        if(c.id==='HM'&&typeof kavLoad==='function')kavLoad();
+      }catch(e){}
+    });
+  }
   var refreshTimer;
   function refresh(){
     if(!panel||!panel.isConnected) return;
@@ -87,7 +102,7 @@ window.MealReplacement=(function(){
     });
     refresh();
   }
-  return {mount:mount,refresh:refresh,loading,catalogMessage,missingLabel};
+  return {mount:mount,refresh:refresh,loading,catalogMessage,missingLabel,retry};
 })();
 
 (function(){
