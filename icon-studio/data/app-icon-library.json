@@ -5,7 +5,7 @@
       "id": "day",
       "name": "Happy Day",
       "masterId": "day-v4-original-2026-10-31",
-      "notes": "31 октября 2026: основной оригинал — версия 4, Дэн со спины в кепке, крупное кадрирование до бёдер. Контур куртки и резинки сохранён по утверждённому изображению. Версии 1–3 сохранены; старые слои и ZIP относятся к версии 1.",
+      "notes": "15 декабря 2026: значок приложения — версия 6, цветной Дэн со спины на небе «Светлое утро»; выбран Астамуром, идёт значком в следующий выпуск Day. Версия 5 (белое стекло) и все прежние сохранены. 31 октября 2026: основной оригинал — версия 4, Дэн со спины в кепке, крупное кадрирование до бёдер. Контур куртки и резинки сохранён по утверждённому изображению. Версии 1–3 сохранены; старые слои и ZIP относятся к версии 1.",
       "materials": [
         {
           "id": "day-preview",
@@ -174,6 +174,46 @@
           "role": "document",
           "type": "text/markdown",
           "size": 4157
+        },
+        {
+          "id": "day-color-dan-20261215",
+          "name": "Версия 6 · Цветной Дэн, «Светлое утро».png",
+          "src": "./assets/app-icons/day/color-dan-20261215/04_day_icon_light_morning_1024.png",
+          "role": "reference",
+          "type": "image/png",
+          "size": 566690
+        },
+        {
+          "id": "day-color-dan-bg-20261215",
+          "name": "Цветной Дэн · фон «Светлое утро» 1024.png",
+          "src": "./assets/app-icons/day/color-dan-20261215/01_background_light_morning_1024.png",
+          "role": "background",
+          "type": "image/png",
+          "size": 11479
+        },
+        {
+          "id": "day-color-dan-fg-20261215",
+          "name": "Цветной Дэн · слой Дэна 1024.png",
+          "src": "./assets/app-icons/day/color-dan-20261215/02_dan_color_layer_1024.png",
+          "role": "foreground",
+          "type": "image/png",
+          "size": 650469
+        },
+        {
+          "id": "day-color-dan-source-20261215",
+          "name": "Цветной Дэн · исходник в полный рост.png",
+          "src": "./assets/app-icons/day/color-dan-20261215/00_source_dan_color_full.png",
+          "role": "reference",
+          "type": "image/png",
+          "size": 1427029
+        },
+        {
+          "id": "day-color-dan-guide-20261215",
+          "name": "Цветной Дэн · как сделано.md",
+          "src": "./assets/app-icons/day/color-dan-20261215/README_RU.md",
+          "role": "document",
+          "type": "text/markdown",
+          "size": 2145
         }
       ],
       "revision": 4,
@@ -207,6 +247,11 @@
           "id": "day-glass-20261125",
           "version": 5,
           "title": "Оригинал · белое матовое стекло"
+        },
+        {
+          "id": "day-color-dan-20261215",
+          "version": 6,
+          "title": "Цветной Дэн · «Светлое утро»"
         }
       ]
     },
