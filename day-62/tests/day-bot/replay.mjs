@@ -53,6 +53,8 @@ class Element {
   set textContent(v){this.own=v;this.nodes=[];}
   get textContent(){return this.own+this.nodes.map(n=>n.textContent).join('');}
   get children(){return this.nodes}
+  setAttribute(k,v){(this.attrs||={})[k]=String(v)}
+  getAttribute(k){return this.attrs?.[k]??null}
   get childElementCount(){return this.nodes.length}
   append(...nodes){this.nodes.push(...nodes)}
   replaceChildren(...nodes){this.nodes=nodes;this.own=''}
@@ -162,7 +164,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
       id++;
       const result={...changes(before,first),wrote:first.wrote};
       const options=homing?{}:helping?{10:'В дневник'}:deleting?{3:'Вечер → Тревожность · сильно',5:'Обед · бодро'}:editing?{1:'Не надо',10:'Сейчас · вяло',21:'Отметить'}:otherDays?{2:'Обед',12:'29 ноября'}:tagSet?{}:timed?{11:'В заметку дня'}:notes?{11:'В «Личный дневник»',12:'Да'}:{5:'Да, средне',6:'Да, средне',25:'отлично',27:'Показать за сегодня',35:'Да'};
-      const undone=homing?[1,2]:helping?[10,21]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
+      const undone=homing?[1,2]:helping?[10,21,29]:deleting?[1,2,3,4,5,6,8,9,10,11,12]:editing?[3,12,18,20]:otherDays?[9,10]:tagSet?[13]:timed?[5,9,10,13,14]:notes?[1,6,8,10,11,12,13]:[50];
       // Ответ текстом на вопрос бота: «Хочу записать в дневник» → следующее сообщение.
       const typed=notes?{13:'Сходил в бассейн'}:{};
       if(typed[id]){
