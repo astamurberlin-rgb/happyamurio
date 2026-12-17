@@ -9,8 +9,13 @@
   // пишется туда. Раздел, названный во фразе, главнее; шкалы в разделе нет — прежние правила.
   let home=null;
   const copy=x=>JSON.parse(JSON.stringify(x));
+  /* 16.12 (Астамур «Да, на языке фразы»): ответы и кнопки бота — на языке фразы человека. Написал по-русски —
+     пузыри бота не переводятся, даже если экран на другом языке; остальной экран — на своём языке.
+     Свои слова человека не переводятся никогда. Нажатие кнопки язык не меняет. */
+  let ownRu=false;
   function bubble(content,mine=false){
     const box=document.createElement('div');box.className=mine?'dc-msg dc-mine':'dc-msg';box.textContent=content;
+    if(mine||ownRu)box.setAttribute('translate','no');
     thread.append(box);thread.scrollTop=thread.scrollHeight;return box;
   }
   function button(box,text,action){
@@ -3398,6 +3403,7 @@
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
     clear.hidden = false; field.value = ''; send.disabled = true;
     // again — та же фраза ещё раз, мимо блокнотов («Нет, это отметка»).
+    if (!again && !chosen) ownRu = /[А-Яа-яЁё]/u.test(answer);
     if (!again) bubble(answer, true);
     let day = null;
     // Идёт диалог создания отметки: сначала ответ на его вопрос.

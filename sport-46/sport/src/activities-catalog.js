@@ -18,13 +18,15 @@ const ACTIVITY_EXERCISE={
 // Единоборства (Астамур 10.12.2026): бокс, кикбоксинг, муай-тай, MMA, борьба и боевые искусства видны и под фильтром «Единоборства».
 const ACTIVITY_SPORT={conditioning:'cardio',cardio:'cardio',mobility:'mobility',recovery:'mobility',strength:'gym',combat:'combat'};
 function activityKey(a){return String(a.id).replace(/^hsp\.activity\./,'')}
-function activitySport(a){const ex=ACTIVITY_EXERCISE[activityKey(a)];if(ex){const d=exercise(ex);if(d&&typeof exerciseSports==='function')return exerciseSports(d)[0];}return ACTIVITY_SPORT[a.category]||''}
+// Справочник 2.16 (16.12.2026): виды «Мини-батут» и «Прыжки на батуте» лежат в группах батута; выбор «Батут» показывает оба.
+const ACTIVITY_GROUP={rebounding:'trampoline-mini',trampoline:'trampoline-big'};
+function activitySport(a){if(ACTIVITY_GROUP[activityKey(a)])return ACTIVITY_GROUP[activityKey(a)];const ex=ACTIVITY_EXERCISE[activityKey(a)];if(ex){const d=exercise(ex);if(d&&typeof exerciseSports==='function')return exerciseSports(d)[0];}return ACTIVITY_SPORT[a.category]||''}
 // У вида могут быть другие названия (aliases): «тайский бокс» находит «Муай-тай», «мма» кириллицей и «смешанные единоборства» — «MMA».
 function activityMatches(a,q){const n=x=>String(x||'').trim().toLowerCase().replaceAll('ё','е');q=n(q);return !q||[a.name_ru,...(a.aliases||[])].some(x=>n(x).includes(q))}
 function visibleActivities(q){
  if((typeof libraryMuscle!=='undefined'&&libraryMuscle!=='all')||(typeof category!=='undefined'&&category!=='all'))return [];
  const sport=typeof librarySport==='undefined'?'all':librarySport;
- return (SEED.activities||[]).filter(a=>activityMatches(a,q)&&(sport==='all'||activitySport(a)===sport));
+ return (SEED.activities||[]).filter(a=>activityMatches(a,q)&&(sport==='all'||activitySport(a)===sport||(typeof groupAncestors==='function'&&groupAncestors(activitySport(a)).includes(sport))));
 }
 function activityHint(a){const ex=ACTIVITY_EXERCISE[activityKey(a)],d=ex&&exercise(ex);return d&&exerciseMetrics(d).includes('distance')?'Время и дистанция':'Время тренировки'}
 function activityCard(a){return `<button class="card exercise-card" data-action="activity-start" data-id="${esc(a.id)}"><span class="placeholder sport-thumbnail">${icon(sportStudioCategoryIcon(namedSportIcon(a.name_ru)||(a.category==='water'?'waves':'person-simple')))}</span><span class="grow"><h3>${esc(a.name_ru)}</h3><small>${activityHint(a)}</small></span>${icon('plus')}</button>`}
