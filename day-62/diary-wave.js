@@ -46,7 +46,7 @@
   function live() {
     return '<div class="jd-wave jd-wave-live" role="group" aria-label="Идёт запись голоса">'+
       '<button type="button" class="jd-wave-toggle" data-jd="voice" aria-label="Остановить запись" title="Остановить запись">'+icon(stopIcon)+'</button>'+
-      '<span class="jd-wave-status">Запись</span><div class="jd-wave-track">'+graph([],true)+'</div>'+
+      '<span class="jd-wave-status" data-i18n-ctx="recording">Запись</span><div class="jd-wave-track">'+graph([],true)+'</div>'+
       '<time class="jd-wave-time" aria-live="off">0:00</time></div>';
   }
   function updateLive(element, recorder) {
