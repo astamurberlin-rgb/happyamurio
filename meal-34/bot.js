@@ -2075,7 +2075,7 @@ var MealBot=(function(){
       var skip=inlinePhrase(S,q)?'':chips([['skip:'+id,'Пропустить']]);
       /* Meal 33.37: «нет в базе» — можно сразу завести свой продукт; после сохранения строка запишется с ним */
       var own=typeof MealOwnProductFlow!=='undefined'&&MealOwnProductFlow?chips([['ownnew:'+id,'Завести свой продукт']]):'';
-      if(unavailable)return p(esc(unavailable))+'<div data-replacement-slot="'+id+'"></div>'+skip;
+      if(unavailable)return p(esc(unavailable))+chips([['libretry:'+id,'Повторить']])+'<div data-replacement-slot="'+id+'"></div>'+skip;
       missLog('нет в базе',heard,l.raw); S.wordMiss={w:String(heard||'').trim(),raw:l.raw||'',turn:S.turn||0};   // для «я так называю» (bot-words.js)
       var options=similarFoods(l.spoken||l.name,l.formContext);
       var kindQ=SP&&SP.similarKind?SP.similarKind(String(l.name||'')):null;   // напиток того же вида: похожие из поиска — только того же вида, остальное из словаря (missing_similar, 24.11.2026)
@@ -7519,6 +7519,8 @@ var MealBot=(function(){
     if(S.clearWords&&!(a[0]==='words'&&a[1]==='clear'&&a[2]===S.clearWords.token)) delete S.clearWords;
     if(a[0]==='cancelPhrase'){cancelPhrase(chat,S,a[1]);return}
     if(a[0]==='go'){ helpOpen(a[1]); return }
+    if(a[0]==='libretry'){ MealReplacement.retry(); botSay(p('Загружаю базы ещё раз…'),200);   // «Повторить» под «Базы не загрузились» (17.12.2026)
+      var tries=0, again=setInterval(function(){ tries++; if(MealReplacement.loading()&&tries<90) return; clearInterval(again); if(D!==chat) return; var h2=S.pend.length?askHTML(S):''; if(h2) botSay(h2,200); else renderChat() },1000); return }
     if(a[0]==='minus'){ var mx=actItems(a[1])[+a[2]]; chat.msgs.push({id:'m'+(++chat.seq),who:'me',kind:'text',text:label,tapped:1}); botSay(mx?minusApply(S,a[1],mx,Number(a[3])):p('Запись уже изменилась. Скажи ещё раз, из чего вычесть.'),260); return }   // «Из чего вычесть?» (17.12.2026)
     if(a[0]==='shop'){ try{ if(typeof go==='function') go('recipes'); setTimeout(function(){ try{ HappyCollections.openCatalog(a[1]) }catch(e){} },150) }catch(e){} return }   // каталог в магазине — только открыть (17.12.2026)
     if(a[0]==='cmpshare'){ cmpShare(a[1]); return }
