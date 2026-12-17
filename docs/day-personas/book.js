@@ -30,7 +30,7 @@ const minor=(h,t)=>'<details><summary>'+esc(h)+down+'</summary>'+t+'</details>';
 const flag=t=>'<div class="flag">'+esc(t)+'</div>';
 const bodyText=p=>p.scales.map(s=>'<p>'+esc(s)+'</p>').join('');
 
-const brief='Утверждённые портреты Amurio Day';
+const brief='Описания внешности персонажей Amurio Day';
 let people=[], current=null, filterList=[], source='', view='story', timer, draftKind='questions', busy=false;
 const drafts=new Map();
 function portraitUrl(p){
@@ -77,15 +77,18 @@ function talk(p){
     original[1][1]='Ещё одну';original[8][1]=original[8][1].split(' (')[0];
   }
   const note=p.id==='10-pavel'?'<div class="fine">У второй реплики есть вариант для другого дня «Сегодня было 6». В девятой у марки нет данных о миллиграммах. При копировании берётся только речь Павла.</div>':'';
-  return '<div class="group"><h3>Дополнительные вопросы · '+p.questions.length+'</h3>'+questions(p.questions)+'</div><div class="group"><h3>'+(p.origin==='Sport'?'Первые фразы для Day':'Из исходного документа')+' · '+original.length+'</h3>'+note+questions(original)+'</div>';
+  return '<div class="group"><h3>Дополнительные вопросы · '+p.questions.length+'</h3>'+questions(p.questions)+'</div><div class="group"><h3>'+(p.origin==='Claude'?'Из исходного документа':'Первые фразы для Day')+' · '+original.length+'</h3>'+note+questions(original)+'</div>';
 }
 function profile(p){
   const fromSport=p.origin==='Sport';
-  const origin=fromSport?'Героиня из Amurio Sport. Портрет, занятие и внешность взяты из ростового листа'+(p.id==='12-marta'?', возраст 64 года тоже указан в листе. Для теста предложены дата рождения, рост, вес и история.':'. Возраст, дата рождения, рост, вес и история предложены для теста.'):'Анкета, исходная история и десять реплик взяты из материала Claude. Внешность, дополнительные эпизоды и вопросы предложены для теста.';
+  const origin=p.origin==='AmurioSample'?'В основе — вымышленная история на 274 дня из трёх приложений Amurio. Последний день здесь — 17 декабря 2026 года. Профессия, условное обозначение препарата, доза и реплики придуманы для проверки.':
+    p.origin==='LabDemo'?'Из лабораторий взяты имя и пять серий замеров. Возраст, рост, работа, привычки и реплики придуманы для проверки.':
+    fromSport?'Героиня из Amurio Sport. Портрет, занятие и внешность взяты из ростового листа'+(p.id==='12-marta'?', возраст 64 года тоже указан в листе. Для теста предложены дата рождения, рост, вес и история.':'. Возраст, дата рождения, рост, вес и история предложены для теста.'):'Анкета, исходная история и десять реплик взяты из материала Claude. Внешность, дополнительные эпизоды и вопросы предложены для теста.';
   return '<div class="group"><h3>Профиль</h3><p>'+esc([p.birth,p.gender,p.language,p.units].join(' · '))+'</p><p>'+esc(p.direction)+'. '+esc(p.otherGoals)+'</p><p class="fine">'+origin+'</p></div>'+
     renderText('Внешность',p.appearance)+'<div class="group"><h3>Шкалы</h3>'+bodyText(p)+'</div>'+
     renderText('Отметки',p.marks.join(' · ')||'Нет')+renderText('Счётчики',p.counters.join(' · ')||'Нет')+
-    '<div class="fine">Разделы дня — Утро, Завтрак, Обед, Ужин, Вечер. У каждой шкалы пять делений. Сон '+(p.id==='12-marta'?'и лёгкость в ногах — в «Утре», энергия':'— в «Утре», остальные шкалы')+' — в «Вечере».</div>';
+    (p.origin==='AmurioSample'?'<div class="fine">Утром Артур отмечает, как проснулся. В течение дня может оценить своё состояние ещё несколько раз. В начале истории часто остаётся только утренняя запись.</div>':
+    '<div class="fine">Разделы дня — Утро, Завтрак, Обед, Ужин, Вечер. У каждой шкалы пять делений. Сон '+(p.id==='12-marta'?'и лёгкость в ногах — в «Утре», энергия':'— в «Утре», остальные шкалы')+' — в «Вечере».</div>');
 }
 function renderPerson(p){
   const heading='<div class="base">'+avatar(p,true)+'<div><div class="cardtitle"><h2 class="name">'+esc(p.name)+'</h2><small>'+number(p)+'</small></div><p class="fine">'+esc(p.topic)+'</p><div class="meta"><small>'+years(p.age)+' · '+scaled(p)+'</small>'+chips(p)+'</div></div></div>';
