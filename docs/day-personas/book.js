@@ -30,7 +30,7 @@ const minor=(h,t)=>'<details><summary>'+esc(h)+down+'</summary>'+t+'</details>';
 const flag=t=>'<div class="flag">'+esc(t)+'</div>';
 const bodyText=p=>p.scales.map(s=>'<p>'+esc(s)+'</p>').join('');
 
-const brief='Десять взрослых персонажей Amurio. Серия квадратных портретов по грудь в лёгком развороте. Естественные пропорции и живая мимика. Спокойный однотонный фон, без предметов и надписей. По стилю ориентируйся на Лейлу и Марту из Amurio Sport. Их рисовать заново не нужно. Каждый портрет сохрани отдельно под указанным именем.';
+const brief='Утверждённые портреты Amurio Day';
 let people=[], current=null, filterList=[], source='', view='story', timer, draftKind='questions', busy=false;
 const drafts=new Map();
 function portraitUrl(p){
@@ -107,9 +107,8 @@ function guide(){
 }
 function handout(p){return number(p)+' · '+p.name+' · '+years(p.age)+' · '+scaled(p)+'\n'+p.appearance+'\n'+p.id+'.png'}
 function portraits(){
-  const group=people.filter(p=>p.origin==='Claude'), ready=people.filter(p=>p.origin==='Sport');
-  const show=p=>'<a href="#'+p.id+'/profile" class="case">'+avatar(p,true)+'<div class="info"><strong>'+headline(p)+'</strong><p class="fine">'+scaled(p)+' · '+p.id+'.png</p><p>'+esc(p.appearance)+'</p></div></a>';
-  return '<article class="sheet"><div class="group"><h2>Задание для портретов</h2><p>'+esc(brief)+'</p></div><div class="tools"><button class="primary" data-do="brief">Скопировать описания</button><button class="text" data-do="briefFile">Скачать TXT</button></div><div class="group"><h3>Образцы из Sport</h3><div>'+ready.map(show).join('')+'</div></div><div class="group"><h3>Герои из Day</h3><div>'+group.map(show).join('')+'</div></div></article>';
+  const cards=people.map(p=>'<a class="portrait" href="#'+p.id+'/profile">'+avatar(p,true)+'<strong>'+esc(p.name)+'</strong><small>'+number(p)+' · '+years(p.age)+'</small></a>');
+  return '<article class="sheet"><h2>Портреты персонажей</h2><div class="gallery">'+cards.join('')+'</div><div class="tools"><button class="primary" data-do="brief">Скопировать описания</button><button class="text" data-do="briefFile">Скачать TXT</button></div></article>';
 }
 function route(){
   if(!people.length)return;
@@ -181,7 +180,7 @@ document.addEventListener('click',e=>{
   if(action==='add')openEditor();
   if(action==='dismiss')a.closest('dialog').close();
   if(action==='brief'||action==='briefFile'){
-    const text=brief+'\n\n'+people.filter(p=>p.origin==='Claude').map(handout).join('\n\n');
+    const text=brief+'\n\n'+people.map(handout).join('\n\n');
     if(action==='brief')copy(text,'Описания скопированы');else saveAs('Amurio-portraits.txt',text,'text/plain');
   }
 });
