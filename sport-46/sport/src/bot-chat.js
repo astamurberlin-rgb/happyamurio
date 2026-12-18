@@ -8,7 +8,7 @@
  const BOT=window.HappySportBot;if(!BOT)return;
  const R=()=>window.HappySportSpeechData.replies;
  const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
- let root=null,thread,field,send,clear,pending=null,lastIndex=null,turn=0,miniBefore=null;
+ let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0,miniBefore=null;
  const undo=[];
 
  function build(){
@@ -17,25 +17,68 @@
   root.setAttribute('role','dialog');root.setAttribute('aria-labelledby','sport-chat-title');
   root.innerHTML='<button type="button" class="grip" data-sc-close aria-label="Закрыть чат"></button>'+
    '<header class="sc-top"><h1 id="sport-chat-title">Чат тренировки</h1><button type="button" class="sc-clear" hidden>Очистить</button></header>'+
-   '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>'+
-   '<form class="sc-compose" data-happy-kb-bar><input type="file" class="sc-photo" accept="image/*" tabindex="-1" aria-hidden="true">'+
+   '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>';
+  /* строка ввода — вне листа, как в Meal: лист со сдвигом и рамкой не сбивает отступы (по бокам 14, снизу 86) */
+  form=document.createElement('form');form.className='sc-compose';form.setAttribute('data-happy-kb-bar','');
+  form.innerHTML='<div class="sc-sug" aria-label="Подсказки"></div><div class="sc-row">'+
+   '<input type="file" class="sc-photo" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">'+
    '<button type="button" class="sc-cb sc-cam" aria-label="Фото в чат"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>'+
-   '<div class="sc-field"><div class="sc-rec" role="status"><span class="sc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sc-stage">Секунду…</span></div><textarea aria-label="Сообщение" rows="1" data-happy-grow placeholder="Например: жим 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" enterkeyhint="send"></textarea></div>'+
-   '<button type="submit" class="sc-cb sc-send mlMic" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg><svg class="sc-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2"/></svg></button></form>';
-  document.body.append(root);
-  thread=root.querySelector('.sc-thread');field=root.querySelector('textarea');send=root.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');
-  field.addEventListener('input',()=>{send.disabled=!field.value.trim();});
-  field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();root.querySelector('form').requestSubmit();}});
-  // фото в чат (Астамур 18.12: «пусть будут, может, у человека вопрос») — только в переписке, в тренировку не пишется
-  const photo=root.querySelector('.sc-photo');
-  root.querySelector('.sc-cam').addEventListener('click',()=>photo.click());
+   '<div class="sc-field"><div class="sc-rec" role="status"><span class="sc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sc-stage">Секунду…</span></div><textarea aria-label="Сообщение" rows="1" data-happy-grow placeholder="Например: жим 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea></div>'+
+   '<button type="submit" class="sc-cb sc-send mlMic is-empty" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg><svg class="sc-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2"/></svg></button></div>';
+  document.body.append(root,form);
+  thread=root.querySelector('.sc-thread');field=form.querySelector('textarea');send=form.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');sug=form.querySelector('.sc-sug');
+  const sync=()=>{send.classList.toggle('is-empty',!field.value.trim());suggest();};
+  field.addEventListener('input',sync);field.addEventListener('focus',sync);field.addEventListener('blur',()=>setTimeout(sync,160));
+  field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();form.requestSubmit();}});
+  // «Отправить» и подсказки не забирают курсор из поля: клавиатура после отправки остаётся (дизайн-система, как в Meal)
+  for(const t of ['pointerdown','mousedown']){send.addEventListener(t,ev=>{if(document.activeElement===field)ev.preventDefault();});sug.addEventListener(t,ev=>{if(ev.target.closest('[data-word]'))ev.preventDefault();});}
+  sug.addEventListener('click',ev=>{const b=ev.target.closest('[data-word]');if(!b)return;field.value=field.value.replace(/\S*$/,b.dataset.word)+' ';field.focus();sync();});
+  // фото в чат (Астамур 18.12: «пусть будут, может, у человека вопрос») — только в переписке, в тренировку не пишется; сразу камера, как в Meal
+  const photo=form.querySelector('.sc-photo');
+  form.querySelector('.sc-cam').addEventListener('click',()=>{window.SportBotVoice?.on()&&window.SportBotVoice.stop();photo.click();});
   photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;photo.value='';turn++;lockChoices();
    const box=document.createElement('div');box.className='sc-msg sc-mine sc-pic';const img=document.createElement('img');img.alt='Фото';img.src=URL.createObjectURL(f);box.append(img);thread.append(box);clear.hidden=false;
    img.onload=()=>{thread.scrollTop=thread.scrollHeight;};
    bubble('Фото осталось в переписке. Подход скажи или напиши словами, например «присед 60 на 10».');});
-  root.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();const t=field.value.trim();if(!t)return;field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));say(t);});
+  // свой текст — отправить; пустое поле — запись голосом (как в Meal), где речь не распознаётся — курсор в поле
+  form.addEventListener('submit',ev=>{ev.preventDefault();const t=field.value.trim();
+   if(!t){const v=window.SportBotVoice;if(v?.can()&&!v.on()){field.blur();v.start();}else field.focus();return;}
+   field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));say(t);});
+  kb();
   root.querySelector('[data-sc-close]').addEventListener('click',close);
   clear.addEventListener('click',()=>{thread.innerHTML='';pending=null;clear.hidden=true;greet();});
+ }
+ /* Подсказки над строкой, как в Meal: пишешь «жи» — «жим лёжа»; после числа — «кг / раз / мин». Нажал — слово дописано. */
+ function words(){
+  const seen=new Set(),out=[];
+  const recent=[...(state.active?.exercises||[]).map(e=>e.id),...state.workouts.slice(-20).reverse().flatMap(w=>(w.exercises||[]).map(e=>e.id))];
+  const push=n=>{n=String(n||'').toLowerCase().trim();if(n&&!seen.has(n)){seen.add(n);out.push(n);}};
+  for(const id of recent){const e=exercise(id);if(e)push(e.name);}
+  for(const e of state.customExercises||[]){push(e.name);(e.aliases||[]).forEach(push);}
+  for(const e of allExercises())push(e.name);
+  return out;
+ }
+ function hints(text){
+  if(!text||/\s$/.test(text))return [];
+  const tok=text.split(/\s+/).pop().toLowerCase().replace(/ё/g,'е');
+  if(/^\d+([.,]\d+)?$/.test(tok))return ['кг','раз','мин'].map(u=>tok+' '+u);
+  if(tok.length<2||/\d/.test(tok))return [];
+  const all=words(),norm=w=>w.replace(/ё/g,'е');
+  const first=all.filter(w=>norm(w).startsWith(tok)&&norm(w)!==tok);
+  const inner=all.filter(w=>!first.includes(w)&&norm(w).split(/[\s-]+/).some(x=>x.startsWith(tok)));
+  return [...first,...inner].slice(0,4);
+ }
+ function suggest(){
+  const list=document.activeElement===field&&!window.SportBotVoice?.on()?hints(field.value):[];
+  sug.replaceChildren(...list.map(w=>{const b=document.createElement('button');b.type='button';b.className='sc-chip';b.dataset.word=w;b.textContent=w;return b;}));
+ }
+ /* клавиатура: строка встаёт на её высоту + 8 (как в Meal). Общий happy-keyboard.js в Sport высоту не пишет (нет главного
+    экрана с пометкой), поэтому считаем сами по видимой части окна, только пока курсор в поле чата */
+ function kb(){
+  const vv=window.visualViewport;if(!vv)return;
+  const fit=()=>{const cut=document.activeElement===field?Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)):0;
+   const b=document.body.style;if(cut>80)b.setProperty('--sc-kb',cut+'px');else b.removeProperty('--sc-kb');document.body.classList.toggle('sc-kb',cut>80);};
+  vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);field.addEventListener('focus',()=>setTimeout(fit,60));field.addEventListener('blur',()=>setTimeout(fit,60));
  }
  /* Астамур 18.12: виджет перерыва и таймер в открытом чате сворачиваются в кружок и продолжают идти; закрыл чат — как было */
  const PILLS='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
@@ -192,7 +235,7 @@
 
  /* микрофон в нижнем меню открывает чат (вместо листа «Записать словами»); открытый чат — курсор в поле */
  document.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-action="voice"]');if(!b||b.closest('#sport-chat'))return;
+  const b=ev.target.closest('[data-action="voice"]');if(!b||b.closest('#sport-chat,.sc-compose'))return;
   ev.preventDefault();ev.stopImmediatePropagation();
   // запись голосом как в Meal (Астамур 18.12, карточка): bot-voice.js; где телефон не распознаёт речь — курсор в поле
   const voice=window.SportBotVoice;
@@ -200,7 +243,7 @@
   open();if(voice?.can()){field.blur();voice.start();}
  },true);
  // во время записи шар «Отправить» — «Стоп»
- document.addEventListener('click',ev=>{if(!ev.target.closest?.('#sport-chat .sc-send')||!window.SportBotVoice?.on())return;ev.preventDefault();ev.stopImmediatePropagation();window.SportBotVoice.stop();},true);
+ document.addEventListener('click',ev=>{if(!ev.target.closest?.('.sc-compose .sc-send')||!window.SportBotVoice?.on())return;ev.preventDefault();ev.stopImmediatePropagation();window.SportBotVoice.stop();},true);
  /* ответ бота на последнюю фразу — текстом, без кнопок (его читает голос) */
  function lastReply(){
   const all=[...thread.querySelectorAll('.sc-msg')];let i=all.length;while(i>0&&!all[i-1].classList.contains('sc-mine'))i--;
