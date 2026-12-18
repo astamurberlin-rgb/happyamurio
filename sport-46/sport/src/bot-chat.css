@@ -21,5 +21,6 @@
 /* клавиатура телефона (shared/happy-keyboard.js): меню скрыто, строка ввода прямо над клавиатурой */
 html.happy-kb .sc-screen{padding-bottom:var(--happy-space-12)}
 html.happy-kb #sport-chat>.grip,html.happy-kb .sc-top{display:none}
-/* Пока открыт чат, плавающий виджет перерыва и секундомер не ложатся на строку ввода: они ждут под чатом (18.12.2026, на решение Астамура) */
-body.sport-chat-on :is(#rest-pill-root,#free-timer-root){visibility:hidden}
+/* Астамур 18.12: в открытом чате виджет перерыва и таймер — кружком над строкой ввода, идут дальше; переписка не уходит под кружок */
+body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + var(--happy-size-chat-control) + var(--happy-space-8) * 3 + env(safe-area-inset-bottom))}
+body.sport-chat-on:has(#rest-pill-root:not(:empty)) .sc-thread{padding-bottom:calc(var(--happy-size-list-row) + var(--happy-space-12))}
