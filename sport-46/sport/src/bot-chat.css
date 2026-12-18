@@ -1,5 +1,5 @@
 /* Чат бота Sport (18.12.2026): раздел «Чат» дизайн-системы, по образцу чата Day (day-bot/chat.css). Только токены. */
-.sc-screen{z-index:50;padding:0 var(--happy-space-20) calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom));overflow:hidden}
+.sc-screen{z-index:50;--sc-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom));--sc-bar:calc(var(--happy-size-chat-control) + var(--happy-space-3) * 4);padding:0 var(--happy-space-20) var(--sc-bottom);overflow:hidden}
 .sc-screen[hidden]{display:none}
 #sport-chat>.grip{flex:none;position:relative}
 .sc-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-12);min-height:var(--happy-size-chat-control);margin-bottom:var(--happy-space-12)}
@@ -12,15 +12,25 @@
 .sc-msg small{display:block;margin-top:var(--happy-space-4);color:var(--happy-muted);font-size:var(--happy-type-chat-hint-size);line-height:var(--happy-type-chat-hint-line);font-weight:var(--happy-type-chat-hint-weight)}
 .sc-msg.sc-mine{align-self:flex-end;background:var(--happy-chat-mine-bg);color:var(--happy-chat-mine-ink);border:0;box-shadow:var(--happy-shadow-chat-mine);backdrop-filter:none;border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail) var(--happy-radius-chat-bubble)}
 .sc-options{display:flex;gap:var(--happy-space-8);flex-wrap:wrap;margin-top:var(--happy-space-8)}
-.sc-options button,.sc-compose button{min-height:var(--happy-size-chat-control);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-button-size);padding:var(--happy-space-4) var(--happy-space-16)}
-.sc-options button:disabled,.sc-compose button:disabled{opacity:.55}
-.sc-compose{flex:none;margin-inline:calc(var(--happy-space-chat-composer-side) - var(--happy-space-20));backdrop-filter:blur(var(--happy-blur-chat-composer));border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-composer);box-shadow:var(--happy-shadow-chat-composer);background:var(--happy-glass);padding:var(--happy-space-8);display:flex;gap:var(--happy-space-8)}
-.sc-compose input{box-sizing:border-box;width:0;min-width:0;flex:1;min-height:var(--happy-size-chat-control);font-size:var(--happy-type-chat-message-size);background:var(--happy-field-bg);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);color:var(--happy-ink);padding-inline:var(--happy-space-12)}
-.sc-compose input::placeholder{color:var(--happy-field-placeholder)}
-.sc-compose button[type=submit]{background:var(--happy-accent);color:var(--happy-on-accent);font-size:var(--happy-type-sheet-title-size);padding:0;width:var(--happy-size-chat-control)}
+.sc-options button{min-height:var(--happy-size-chat-control);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-button-size);padding:var(--happy-space-4) var(--happy-space-16)}
+.sc-options button:disabled{opacity:.55}
 /* клавиатура телефона (shared/happy-keyboard.js): меню скрыто, строка ввода прямо над клавиатурой */
-html.happy-kb .sc-screen{padding-bottom:var(--happy-space-12)}
 html.happy-kb #sport-chat>.grip,html.happy-kb .sc-top{display:none}
-/* Астамур 18.12: в открытом чате виджет перерыва и таймер — кружком над строкой ввода, идут дальше; переписка не уходит под кружок */
-body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + var(--happy-size-chat-control) + var(--happy-space-8) * 3 + env(safe-area-inset-bottom))}
-body.sport-chat-on:has(#rest-pill-root:not(:empty)) .sc-thread{padding-bottom:calc(var(--happy-size-list-row) + var(--happy-space-12))}
+/* Строка ввода — как в Meal (дизайн-система, «Строка ввода (composer)»; Астамур 18.12: «посмотри в Meal»): голубая капсула
+   над нижним меню (по бокам 14, снизу 86), внутри 6, между частями 8; поле — пилюля 44; «Отправить» — круг 44 цвета микрофона,
+   пустое поле — 55 %. Голубой цвет строки — исключение без токена (README дизайн-системы, §9). Переписка листается за строкой. */
+.sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-space-12))}
+.sc-compose{position:fixed;z-index:51;left:var(--happy-space-chat-composer-side);right:var(--happy-space-chat-composer-side);bottom:var(--sc-bottom);max-width:432px;margin:0 auto;box-sizing:border-box;display:flex;align-items:flex-end;gap:var(--happy-space-8);padding:calc(var(--happy-space-3) * 2);border-radius:var(--happy-radius-chat-composer);background:linear-gradient(180deg,rgba(86,205,252,.97),rgba(40,178,248,.97));border:thin solid rgba(255,255,255,.55);box-shadow:var(--happy-shadow-chat-composer);backdrop-filter:blur(var(--happy-blur-chat-composer));-webkit-backdrop-filter:blur(var(--happy-blur-chat-composer))}
+.sc-screen[hidden] .sc-compose{display:none}
+.sc-compose input{box-sizing:border-box;flex:1;width:0;min-width:0;height:var(--happy-size-chat-control);padding:0 var(--happy-space-15);border-radius:var(--happy-radius-pill);font-size:var(--happy-type-chat-message-size);font-weight:var(--happy-type-chat-message-weight);background:rgba(255,255,255,.2);border:thin solid rgba(255,255,255,.55);color:var(--happy-ink);outline:none}
+.sc-compose input:focus{border-color:var(--happy-ink);background:rgba(255,255,255,.26)}
+.sc-compose input::placeholder{color:var(--happy-field-placeholder)}
+.sc-compose button[type=submit]{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);border-radius:50%;padding:0;display:grid;place-items:center;border:0;background:var(--happy-dock-accent);box-shadow:var(--happy-shadow-chat-mine)}
+.sc-compose button[type=submit] svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:var(--happy-on-accent);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sc-compose button[type=submit]:disabled{opacity:.55}
+/* клавиатура телефона (shared/happy-keyboard.js): меню скрыто, строка ввода прямо над клавиатурой, зазор 8 */
+html.happy-kb .sc-screen{--sc-bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-8))}
+/* Астамур 18.12: в открытом чате виджет перерыва и таймер — кружком выше строки ввода, идут дальше; переписка не уходит под кружок */
+body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--sc-pill-bottom));--sc-pill-bottom:var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-12)}
+html.happy-kb body.sport-chat-on :is(#rest-pill-root,#free-timer-root){--sc-pill-bottom:var(--happy-kb-bottom,0px) + var(--happy-space-8) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-12)}
+body.sport-chat-on:has(#rest-pill-root:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-size-list-row) + var(--happy-space-12) * 2)}

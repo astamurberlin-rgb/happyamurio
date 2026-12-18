@@ -18,7 +18,7 @@
   root.innerHTML='<button type="button" class="grip" data-sc-close aria-label="Закрыть чат"></button>'+
    '<header class="sc-top"><h1 id="sport-chat-title">Чат тренировки</h1><button type="button" class="sc-clear" hidden>Очистить</button></header>'+
    '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>'+
-   '<form class="sc-compose"><input aria-label="Сообщение" placeholder="Например: присед 60 на 10" autocomplete="off" maxlength="300" enterkeyhint="send"><button type="submit" aria-label="Отправить" disabled>↑</button></form>';
+   '<form class="sc-compose" data-happy-kb-bar><input aria-label="Сообщение" placeholder="Например: присед 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" enterkeyhint="send"><button type="submit" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg></button></form>';
   document.body.append(root);
   thread=root.querySelector('.sc-thread');field=root.querySelector('input');send=root.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');
   field.addEventListener('input',()=>{send.disabled=!field.value.trim();});
