@@ -56,3 +56,22 @@ html.happy-kb .sc-screen{--sc-bottom:calc(var(--happy-kb-bottom,0px) + var(--hap
 body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--sc-pill-bottom));--sc-pill-bottom:var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-12)}
 html.happy-kb body.sport-chat-on :is(#rest-pill-root,#free-timer-root){--sc-pill-bottom:var(--happy-kb-bottom,0px) + var(--happy-space-8) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-12)}
 body.sport-chat-on:has(#rest-pill-root:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-size-list-row) + var(--happy-space-12) * 2)}
+/* Запись голосом — как в Meal (дизайн-система, «Строка ввода», «Запись»): вместо поля полоски и «Слушаю…» 16 · 700,
+   «Отправить» — квадрат «Стоп» и пульсирует, фото — 55 %. */
+.sc-rec{display:none;align-items:center;gap:var(--happy-space-10);height:var(--happy-size-chat-control);padding:0 var(--happy-space-8) 0 var(--happy-space-12);color:var(--happy-ink);font-size:var(--happy-type-chat-message-size);font-weight:700}
+.sc-bars{display:flex;align-items:center;gap:var(--happy-space-3);height:22px}
+.sc-bars i{display:block;width:4px;height:6px;border-radius:2px;background:var(--happy-ink);animation:sc-bar .9s ease-in-out infinite}
+.sc-bars i:nth-child(2){animation-delay:.12s}.sc-bars i:nth-child(3){animation-delay:.24s}.sc-bars i:nth-child(4){animation-delay:.36s}.sc-bars i:nth-child(5){animation-delay:.48s}
+.sc-bars.quiet i{animation-play-state:paused;height:6px}
+@keyframes sc-bar{0%,100%{height:5px}50%{height:20px}}
+.sc-send .sc-stop{display:none}
+.sc-stop rect{fill:var(--happy-ink);stroke:none}
+body.sc-rec-on .sc-compose textarea{display:none}
+body.sc-rec-on .sc-rec{display:flex}
+body.sc-rec-on .sc-send svg:not(.sc-stop){display:none}
+body.sc-rec-on .sc-send .sc-stop{display:block}
+body.sc-rec-on .sc-send{opacity:1;animation:sc-pulse 1.4s ease-in-out infinite}
+body.sc-rec-on .sc-cam{opacity:.5}
+@keyframes sc-pulse{0%,100%{box-shadow:0 3px 8px rgba(40,32,120,.30),0 0 0 0 rgba(123,111,232,.6)}60%{box-shadow:0 3px 8px rgba(40,32,120,.30),0 0 0 12px rgba(123,111,232,0)}}
+@media (prefers-reduced-motion:reduce){.sc-bars i,body.sc-rec-on .sc-send{animation:none}.sc-bars i{height:12px}}
+.sc-msg.sc-live{opacity:.8}
