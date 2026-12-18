@@ -43,6 +43,7 @@ def rec_ok(want, r, check_time=True):
         g = extra["grams_by_unit"][r["u"]]
     if g is not None and abs((r["g"] or 0) - g) > 0.01: return False
     if "q" in extra and r["q"] != extra["q"]: return False
+    if "u" in extra and r.get("u") != extra["u"]: return False
     if "sec" in extra and r.get("sec") != extra["sec"]: return False
     if "tap" in extra and bool(r.get("tap")) != extra["tap"]: return False
     if check_time:
