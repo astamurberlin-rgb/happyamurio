@@ -1394,16 +1394,44 @@
       {name:'В дневник', run:() => DayChatText.diary(date, answer, {ask,bubble,button})}
     ]), answer);
   }
-  /* «Что делать с тревогой?» — советов нет; шкалу из фразы можно отметить. */
+  /* Отказ в совете и оценке (Астамур, 16–17.12.2026): тот же текст, что в «Связях» (DayLinksAnswers.TEXT), во всём боте.
+     Решать за человека бот не может, а собрать данные для специалиста — может: под ответом «Скачать данные», на «да»,
+     «выгрузи» — то же окно. Шкала из фразы («что делать с тревогой») — предложение её отметить, на «да» — отметить. */
+  function refuse(first, spoken, extra) {
+    const T = DayLinksAnswers.TEXT;
+    const options = extra ? [extra.button] : [];
+    options.links = true; options.more = []; options.offer = true;
+    options.yes = extra ? extra.button.run : linksExport;
+    options.exportRun = linksExport;
+    const box = ask([first, T.pro, ...(extra ? [extra.line] : [])].join('\n'), options);
+    button(box, T.exportBtn, () => { linksExport(); });
+    ownLanguage(box, spoken);
+  }
   function noAdvice(spoken) {
     const metric = DB.metrics.find(m => [m.t,...(DayScaleWords.metrics[m.k] || [])]
       .some(n => new RegExp('(?:^|\\s)' + DaySpeech.clean(n) + '(?=\\s|$)','u').test(spoken)));
-    const tail = ' Если есть риск для жизни или здоровья, обратись к специалисту. Экстренная помощь: 112.';
-    if (!metric) { ownLanguage(bubble('Советов не даю.' + tail), spoken); return; }
-    ownLanguage(ask('Советов не даю. Отметить «' + metric.t + '»?' + tail, [
-      {name:'Отметить', run:() => processPhrase(metric.t)},
-      {name:'Не надо', run:() => bubble('Ничего не записал.')}
-    ]), spoken);
+    const T = DayLinksAnswers.TEXT;
+    refuse(T.whyNoAdvice, spoken, metric && {line:'Отметить «' + metric.t + '»?', button:{name:'Отметить', run:() => processPhrase(metric.t)}});
+  }
+  /* «Это плохо?», «это нормально?», «мне нужна помощь», «спасибо» (Астамур, «Да» 17.12.2026). Слова беды и «мне плохо»
+     идут своим путём (помощь со 112), здесь их не трогаем. Ничего не записывается. */
+  function refusal(answer) {
+    if (DayScaleWords.distress.test(answer)) return false;
+    const W = DayScaleWords.refuse, T = DayLinksAnswers.TEXT;
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[.!?]+$/u, '').trim();
+    if (DayScaleWords.unwell.test(spoken)) return false;
+    if (W.thanks.test(spoken)) { ownLanguage(bubble(W.thanksSay), answer); return true; }
+    if (W.judge.test(spoken)) { refuse(T.whyNoJudge, answer); return true; }
+    if (W.norm.test(spoken)) { refuse(T.norm, answer); return true; }
+    if (W.advice.test(spoken) || DayScaleWords.advice.test(spoken)) { noAdvice(spoken); return true; }
+    if (W.needHelp.test(spoken)) {
+      const box = ask(W.needHelpSay + '\n' + T.pro, Object.assign([], {links:true, more:[], offer:true, yes:linksExport, exportRun:linksExport}));
+      button(box, 'Примеры фраз', () => go('day-chat-rules'));
+      button(box, T.exportBtn, () => { linksExport(); });
+      ownLanguage(box, answer);
+      return true;
+    }
+    return false;
   }
 
   function askMood(text, date) {
@@ -3445,6 +3473,7 @@
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (refusal(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (notDone(answer)) return; } catch (e) { bubble(e.message); return; }
