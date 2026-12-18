@@ -1,0 +1,175 @@
+/* Чат бота Sport (задание 1 «Запись подходов», шаг Б, 18.12.2026; Астамур: «Интерфейс тот же, что и в Meal и Day»).
+   Вид — раздел «Чат» дизайн-системы, как чат Day: заголовок и «Очистить», облачка бота слева, свои справа, строка ввода
+   над нижним меню. Голос — диктовка клавиатуры телефона: микрофон открывает чат и ставит курсор в поле.
+   Разбор фразы — bot/parse.js (HappySportBot), словарь — bot/words-ru.js. Запись идёт через настоящие функции тренировки:
+   новая тренировка — startWorkout, новое упражнение — pickExercise, подход — первый неотмеченный, отметка — toggleWorkoutSetDone
+   (перерыв стартует, как от птички). «Отменить» возвращает тренировку к виду до фразы. */
+(()=>{
+ const BOT=window.HappySportBot;if(!BOT)return;
+ const R=()=>window.HappySportSpeechData.replies;
+ const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ let root=null,thread,field,send,clear,pending=null,lastIndex=null,turn=0;
+ const undo=[];
+
+ function build(){
+  if(root)return;
+  root=document.createElement('section');root.className='panel-screen sc-screen';root.id='sport-chat';root.hidden=true;
+  root.setAttribute('role','dialog');root.setAttribute('aria-labelledby','sport-chat-title');
+  root.innerHTML='<button type="button" class="grip" data-sc-close aria-label="Закрыть чат"></button>'+
+   '<header class="sc-top"><h1 id="sport-chat-title">Чат тренировки</h1><button type="button" class="sc-clear" hidden>Очистить</button></header>'+
+   '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>'+
+   '<form class="sc-compose"><input aria-label="Сообщение" placeholder="Например: присед 60 на 10" autocomplete="off" maxlength="300" enterkeyhint="send"><button type="submit" aria-label="Отправить" disabled>↑</button></form>';
+  document.body.append(root);
+  thread=root.querySelector('.sc-thread');field=root.querySelector('input');send=root.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');
+  field.addEventListener('input',()=>{send.disabled=!field.value.trim();});
+  root.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();const t=field.value.trim();if(!t)return;field.value='';send.disabled=true;say(t);});
+  root.querySelector('[data-sc-close]').addEventListener('click',close);
+  clear.addEventListener('click',()=>{thread.innerHTML='';pending=null;clear.hidden=true;greet();});
+ }
+ function open(){build();root.hidden=false;document.body.classList.add('sport-chat-on');if(!thread.children.length)greet();field.focus({preventScroll:true});}
+ function close(){if(!root)return;root.hidden=true;document.body.classList.remove('sport-chat-on');field.blur();}
+ function greet(){bubble('Привет, давай запишем подход.');}
+
+ /* ---------- облачка ---------- */
+ function bubble(text,mine=false){
+  const box=document.createElement('div');box.className='sc-msg'+(mine?' sc-mine':'');box.textContent=text;
+  thread.append(box);thread.scrollTop=thread.scrollHeight;if(mine)clear.hidden=false;return box;
+ }
+ function line(box,text){const b=document.createElement('strong');b.textContent=text;box.append(b);thread.scrollTop=thread.scrollHeight;return b;}
+ function hint(box,text){const p=document.createElement('small');p.textContent=text;box.append(p);return p;}
+ function button(box,text,act){
+  let group=box.querySelector('.sc-options');if(!group){group=document.createElement('div');group.className='sc-options';box.append(group);}
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
+ }
+ function choices(box,list,pick){const marker=turn;for(const [label,value] of list)button(box,label,()=>{if(marker===turn)pick(value,label);}).dataset.choice='';}
+ function lockChoices(){thread.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=true;});}
+
+ /* ---------- данные для разбора ---------- */
+ function context(){
+  const own=state.customExercises||[];
+  const library=allExercises().map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)}));
+  const history={},recentIds=[];
+  const done=state.workouts.filter(w=>!w.demo).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+  for(const w of done)for(const e of w.exercises||[]){const sets=(e.sets||[]).filter(s=>s.done);if(sets.length)history[e.id]=sets;}
+  for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
+  const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets}))}:null;
+  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending};
+ }
+ function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
+ function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
+ function nameOf(id){return exercise(id)?.name||id;}
+
+ /* ---------- запись ---------- */
+ function remember(){undo.push({active:copy(state.active),lastIndex});}
+ function restore(snap){state.active=snap.active;lastIndex=snap.lastIndex;persist();if(!state.active&&view==='active')goto('diary');else render();}
+ function quiet(){const t=document.querySelector('#toast-root');if(t)t.innerHTML='';}
+ function record(action){
+  if(!state.active){startWorkout(null);quiet();}
+  const w=state.active;let ei=-1;
+  for(let i=w.exercises.length-1;i>=0;i--)if(w.exercises[i].id===action.exerciseId){ei=i;break;}
+  if(ei<0){pickExercise(action.exerciseId);quiet();ei=w.exercises.length-1;}
+  const e=w.exercises[ei],written=[];
+  const prev=()=>[...e.sets].reverse().find(s=>s.done);
+  for(const x of action.sets){
+   const before=prev();let si=e.sets.findIndex(s=>!s.done);
+   if(si<0){addWorkoutSet(ei);si=e.sets.length-1;}
+   const slot=e.sets[si],set={...x};
+   if(action.fromLast&&before)for(const k of ['weight','reps','seconds','distance'])if(set[k]==null&&before[k]!=null)set[k]=before[k];
+   if(action.weightDelta!=null)set.weight=(before?.weight??0)+action.weightDelta;
+   for(const k of ['weight','reps','seconds','distance'])if(k in set){slot[k]=set[k]==null?0:set[k];if(slot.prevKeys)slot.prevKeys=slot.prevKeys.filter(p=>p!==k);}
+   if(x.type)slot.type=x.type;
+   if(!slot.done)toggleWorkoutSetDone(ei,si);
+   const shown={type:slot.type};for(const k of ['weight','reps','seconds','distance'])shown[k]=slot[k]>0?slot[k]:null;written.push(shown);
+  }
+  lastIndex=ei;
+  return written;
+ }
+ /* правка, повтор, «убери», «накинул» — та же логика, что в проверке (HappySportBot.apply), на настоящей тренировке */
+ function change(action,ctx){
+  const model={active:state.active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,undo:[]};
+  BOT.apply(model,action,ctx);
+  for(const e of state.active.exercises)if(!e.name){e.name=nameOf(e.id);e.phase='main';e.notes='';prepareWorkoutExercise(e,true);}
+  lastIndex=model.lastExerciseIndex;return model;
+ }
+ function lastLine(){
+  const e=state.active?.exercises[lastIndex??lastDoneIndex()];if(!e)return '';
+  const d=[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
+ }
+ function nextLine(){
+  const e=state.active?.exercises[lastIndex??lastDoneIndex()];const s=e?.sets.find(x=>!x.done);
+  return e&&s?nameOf(e.id)+' · следующий подход · '+(s.weight||0)+' кг':'';
+ }
+ function withUndo(box,text){
+  const n=undo.length;
+  button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});
+ }
+
+ /* ---------- разговор ---------- */
+ function say(text,shown=text){
+  turn++;lockChoices();bubble(shown,true);
+  const ctx=context();let action;
+  try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  answer(action,ctx);
+ }
+ function answer(action,ctx){
+  const r=R();
+  switch(action.kind){
+   case 'empty':return;
+   case 'record':{
+    if(!action.exerciseId||action.needs==='exercise'){pending={field:'exercise',values:action.sets?.[0]||{}};bubble(r.askExercise);return;}
+    remember();pending=null;
+    const sets=record(action);let next=action.next;
+    while(next){if(next.kind==='record')sets.push(...record(next));else change(next,context());next=next.next;}
+    persist();render();
+    const box=bubble('Записано');line(box,BOT.confirmLine(action,context(),sets));
+    if(action.weightFromPast)hint(box,'Вес — как в прошлый раз.');
+    withUndo(box,'Отменить');
+    if(action.ask){
+     pending={field:action.ask.field,target:'last'};
+     const q=bubble(action.ask.question),unit=action.ask.field==='seconds'?' с':'';
+     choices(q,(action.ask.buttons||[]).map(v=>[String(v)+unit,v]),v=>say(String(v)+(action.ask.field==='seconds'?' секунд':''),String(v)+unit));
+    }
+    return;
+   }
+   case 'edit':case 'copy':case 'remove':case 'nextWeight':{
+    if(!state.active){bubble('Тренировка ещё не начата. Скажи подход, например «присед 60 на 10».');return;}
+    const gone=action.kind==='remove'?lastLine():'';remember();const model=change(action,ctx);
+    if(model.reply&&model.reply!=='Вернуть'){undo.pop();bubble(model.reply);return;}
+    pending=model.pending||null;persist();render();
+    const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
+    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:lastLine());
+    withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
+    return;
+   }
+   case 'undo':{
+    const snap=undo.pop();if(!snap){bubble('Нечего отменить');return;}
+    restore(snap);lockChoices();bubble('Отменено');return;
+   }
+   case 'ask':{
+    pending=action.pending||null;const q=bubble(action.question);
+    if(action.buttons?.length)choices(q,action.buttons.map(id=>[nameOf(id),id]),(id,label)=>{turn++;lockChoices();bubble(label,true);pending=null;const c={...context(),pending:null,chosenId:id};answer(BOT.parse(action.said,c),c);});
+    return;
+   }
+   case 'notFound':{
+    const box=bubble(r.notFound+(action.name?': «'+action.name+'»':''));
+    button(box,r.createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=action.name||'';},0);});
+    return;
+   }
+   case 'advice':{
+    const box=bubble(action.previous?.length?action.reply:'Сколько брать, решаешь ты. Прошлых подходов здесь нет.');
+    for(const s of action.previous||[])line(box,BOT.confirmLine({kind:'record',exerciseId:action.exerciseId,sets:[s]},ctx,[s]));
+    return;
+   }
+   default:bubble(action.reply||r.offer);
+  }
+ }
+
+ /* микрофон в нижнем меню открывает чат (вместо листа «Записать словами»); открытый чат — курсор в поле */
+ document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-action="voice"]');if(!b||b.closest('#sport-chat'))return;
+  ev.preventDefault();ev.stopImmediatePropagation();
+  if(root&&!root.hidden){field.focus();return;}
+  open();
+ },true);
+ window.SportBotChat={open,close,say};
+})();
