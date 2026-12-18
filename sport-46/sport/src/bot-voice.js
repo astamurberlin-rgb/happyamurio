@@ -10,7 +10,7 @@
  let talk=false,rec=null,quiet=0,heard=false,pend='',AC=null;
  const noSR=()=>{try{return localStorage.getItem(NOSR)==='1';}catch{return false;}};
  const markNoSR=()=>{try{localStorage.setItem(NOSR,'1');}catch{}};
- const $=s=>document.querySelector('#sport-chat '+s);
+ const $=s=>document.querySelector('.sc-compose '+s);
 
  /* голос телефона; меры словами: «60 кг» — «60 килограммов», «×» — «на» */
  function ruVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang));const r=x=>/premium|высок/i.test(x.name)?2:/enhanced|улучш/i.test(x.name)?1:0;return v.sort((a,b)=>r(b)-r(a))[0]||null;}catch{return null;}}
@@ -30,7 +30,7 @@
  /* полоса «Слушаю…» и «Стоп» */
  function stage(t){const s=$('.sc-stage');if(s)s.textContent=t;}
  function waveOn(on){$('.sc-bars')?.classList.toggle('quiet',!on);}
- function recUI(on){document.body.classList.toggle('sc-rec-on',on);const b=$('.sc-send');if(b){b.disabled=on?false:!$('textarea')?.value.trim();b.setAttribute('aria-label',on?'Стоп':'Отправить');}if(on){stage('Секунду…');waveOn(false);}}
+ function recUI(on){document.body.classList.toggle('sc-rec-on',on);const b=$('.sc-send');if(b){b.classList.toggle('is-empty',!on&&!$('textarea')?.value.trim());b.setAttribute('aria-label',on?'Стоп':'Отправить');}if(on){stage('Секунду…');waveOn(false);}}
  function setTalk(on,msg){
   talk=on;quiet=0;pend='';recUI(on);
   if(!on){const r=rec;rec=null;try{r&&r.abort();}catch{}C()?.liveDrop();try{speechSynthesis.cancel();}catch{}if(msg)C().note(msg);}
