@@ -330,6 +330,11 @@ const DayLinksSpeech = (() => {
       if (found.scales.length === 1 && !found.marks.length) return scoped({ask:'trend', mk:found.scales[0]});
       if (found.marks.length === 1 && !found.scales.length) return scoped({ask:'trend', fid:found.marks[0]});
     }
+    // Шкала и названный период без других слов: «тревожность за ноябрь» — тот же ход шкалы за этот период.
+    if (per.period && !per.miss && !oneDay) for (const re of L.span) if ((m = re.exec(text))) {
+      const found = find(m[1], env);
+      if (found.scales.length === 1 && !found.marks.length && found.rest.every(x => L.spanGlue.includes(x))) return scoped({ask:'trend', mk:found.scales[0]});
+    }
     // Что ещё стояло в дни с отметкой: одна отметка, шкалы нет.
     for (const re of L.cooc) if ((m = re.exec(text))) {
       const found = find(m[1], env);

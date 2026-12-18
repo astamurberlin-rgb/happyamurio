@@ -245,5 +245,16 @@ const DayTagSpeech = (() => {
     }
     return {groups};
   }
-  return {parse,outsideTagName,command};
+  /* Название одного тега в вопросе («лекарство», «у психиатра»): точное имя в любой форме.
+     «Таблетку», «препарат» — единственный тег-препарат человека; их несколько — не угадываем. */
+  function named(text, rows) {
+    const raw = tokens(text), words = raw.map(stem);
+    if (!words.length) return [];
+    const same = rows.filter(r => { const own = tokens(r.tag).map(stem); return own.length === words.length && own.every((p, i) => p === words[i]); });
+    if (same.length) return same;
+    if (!raw.every(w => dict.genericDose.includes(w))) return [];
+    const doses = rows.filter(r => { const own = tokens(r.tag); return own.length && own.every(w => dict.genericDose.includes(w)); });
+    return new Set(doses.map(r => clean(r.tag))).size === 1 ? doses : [];
+  }
+  return {parse,outsideTagName,command,named};
 })();
