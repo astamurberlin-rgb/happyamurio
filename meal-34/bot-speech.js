@@ -263,8 +263,12 @@ var MealSpeech=(function(){
       var t=w.trim(), prev=all.slice(Math.max(0,off-40),off).split(/\s+/).filter(Boolean);
       if(t&&t.length>=4&&prev.some(function(x){ return x.slice(0,4)===t.slice(0,4) })) w='';   // «…граммов сорок вишни» — продукт назван второй раз
       return a+k+' г'+w }) }
+    /* «3 куропатки по 100 г» — штуки и общий вес: «куропатки 3 шт (300 г)», штуки в записи остаются (18.12.2026, раньше выходило 103 г) */
+    s=s.replace(/(^|\s)(\d{1,2})\s+([а-яё]{3,}(?:\s+[а-яё]{3,})?)\s+по\s+(\d+(?:,\d+)?)\s*(?:г|гр|грам+[а-я]*)(?=[\s,.;!?]|$)/g,function(m,a,n,w,k){
+      var ws=w.split(/\s+/); if(ws.some(function(x){ return U2[x]||/^(?:шт|штук)/.test(x) })||num(k)<5||num(n)>20) return m;
+      return a+w+' '+n+' шт ('+out(num(n)*num(k))+' г)' });
     s=s.replace(/(^|\s)(\d+)\s+(штук[а-я]*|шт)((?:\s+[а-я]+){0,2}?)\s+по\s+(\d+(?:,\d+)?)(?:\s*(?:г|гр|грам+[а-я]*))?(?=[\s,.;!?])/g,function(m,a,n,u,mid,k){
-      return num(k)>=5&&num(n)<=20?a+out(num(n)*num(k))+' г'+mid:m });
+      return num(k)>=5&&num(n)<=20?a+n+' шт ('+out(num(n)*num(k))+' г)'+mid:m });
     s=s.replace(/(^|\s)(?:половин(?:а|у|ы|ка|ку|ки)|пол)(?=\s)/g,'$1 0,5').replace(/(^|\s)треть(?=\s)/g,'$1 0,33').replace(/(^|\s)четверт(?:ь|инк\S*)(?=\s)/g,'$1 0,25')
        .replace(/(^|\s)полтор[аы](?=\s)/g,'$1 1,5');
     /* «полбанана», «полпачки», «пол-литра», «полкило» */

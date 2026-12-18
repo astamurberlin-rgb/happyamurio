@@ -37,13 +37,15 @@ function records(today){
 function allIds(){var s={};Object.keys(DB.days||{}).forEach(function(d){(DB.days[d].items||[]).forEach(function(x){s[x.id]=d})});return s}
 function findItem(id){var ds=Object.keys(DB.days||{});for(var i=0;i<ds.length;i++){var it=DB.days[ds[i]].items||[];for(var j=0;j<it.length;j++)if(it[j].id===id)return {date:ds[i],item:it[j]}}return null}
 function num(v){return String(v).replace('.',',')}
-function phraseOf(c){return [c.product,c.amount!=null?num(c.amount)+(c.unit?' '+c.unit:''):'',c.time?'в '+c.time:''].filter(Boolean).join(' ')}
+/* размер без числа («американо большой») — мера тоже идёт в фразу: без неё бот брал чужое число (17.12.2026: «Американо 3 шт») */
+function phraseOf(c){return [c.product,c.amount!=null?num(c.amount)+(c.unit?' '+c.unit:''):(c.unit&&!/^(?:г|гр|мл|шт|кг|л)\.?$/.test(c.unit)?c.unit:''),c.time?'в '+c.time:''].filter(Boolean).join(' ')}
 function refresh(){try{save()}catch(e){}try{renderDay()}catch(e){}}
 /* строку разбора записывает бот приложения: как фразу, на нужный день */
-function write(chat,c,t,result){
+var BATCH=0;   // команды одного ответа Amurio: бот дописывает их в один список без строки «Добавил … выше» (17.12.2026)
+function write(chat,c,t,result,batch){
  var today=t.slice(0,10);
  if(!c.time&&(!c.date||c.date===today))c=Object.assign({},c,{time:t.slice(11,16)});   // время не названо — время фразы (иначе бот приложения ставит время приёма)
- var before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};
+ var before=allIds(),m={id:'m'+(++chat.seq),who:'me',kind:'text',text:phraseOf(c)};if(batch)m.batch=batch;
  if(c.date&&c.date!==today)m.at=new Date(c.date+'T12:00:00');
  var h='';try{h=MealBot.feed(chat,m)||'';if(result)result.ok=true}catch(e){h='<p>Не получилось записать «'+esc(m.text)+'».</p>'}
  var after=allIds(),ids=Object.keys(after).filter(function(id){return !before[id]});
@@ -76,7 +78,7 @@ function change(chat,c,t){
 }
 function meta(j){return '<p class="mlHint">Amurio · Haiku 5.5 · '+(j.ms_model?num((j.ms_model/1000).toFixed(1))+' с':'?')+' · $'+(j.cost_usd||0).toFixed(5)+(j.guarded?' · замок 5 минут':'')+' · за сессию $'+spent.toFixed(4)+'</p>'}
 function buttons(list,key){return '<div class="mbChips">'+list.map(function(o,i){return '<button type="button" class="chip" data-haiku-ask="'+key+'" data-haiku-opt="'+i+'">'+esc(o)+'</button>'}).join(' ')+'</div>'}
-var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «/;
+var NOANS=/Пока так не умею|Пока не знаю|такой карточки в справочнике ещё нет|В базе нет: «|Не понял, какой продукт/;   // «Не понял, какой продукт» — правила не узнали продукт в вопросе: пересказ Haiku, потом поиск (17.12.2026)
 var QUESTION={short_question:1,advice:1,records_question:1};
 function plain(h){return String(h||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()}
 function sourcesHTML(list){return list&&list.length?'<p class="mlHint">Источники: '+list.map(function(x){return '<a href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title)+'</a>'}).join(', ')+'</p>':''}
@@ -106,7 +108,7 @@ function outcome(tr,html){
 function show(chat,slot,html,ctx){
  chat.busy--;
  var i=chat.msgs.indexOf(slot);if(i<0)return;
- chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};
+ chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};if(slot.turn)chat.msgs[i].haikuTurn=slot.turn.id;   /* журнал разговоров (bot-journal.js) связывает ответ с разбором Haiku */
  var say=NOTE.length?NOTE.join('. ').replace(/ в \d\d:\d\d/g,'')+'.':'';
  if(slot.turn)outcome(slot.turn,html);
  if(chat===D)ctx.render();
@@ -520,9 +522,10 @@ async function turn(chat,text,ctx,m){
   if(res.kind!=='records_question'){slot.text='Ищу в интернете';ctx.render();return webTurn(chat,text,ctx,slot,at,t)}
   show(chat,slot,(bh||'<p>Не нашёл ответа.</p>')+meta(j),ctx);return;
  }
+ var batch='h'+(++BATCH);
  (res.commands||[]).forEach(function(c){
   if(c.op==='ask'){ask=c;return}
-  if(c.op==='add'&&c.product){h+=write(chat,c,t);wrote=true}
+  if(c.op==='add'&&c.product){h+=write(chat,c,t,null,batch);wrote=true}
   else if(c.op==='change'){h+=change(chat,c,t);wrote=true}
   else if(c.op==='delete'){var f=remove(c.target);if(f){h+='<p>Удалил «'+esc(nameOf(f.item))+'».</p>';wrote=true}}
  });
@@ -578,15 +581,22 @@ function talkTurn(chat,m,ctx){
 }
 /* сначала правила бота (06.12.2026, «да» Астамура): фразу, которую правила записывают целиком и без вопроса, пишут они — бесплатно и по каталогам
    приложения («орешки со сгущёнкой» → «Орешки с варёной сгущёнкой»). Ждёт ответа вопрос правил — отвечают они же. Haiku — только для остального. */
+function askLike(t){t=String(t||'').toLowerCase().trim();return /\?[\s.!…]*$/.test(t)||/^(?:а\s+|и\s+|слушай[,\s]+)?(?:ты\s+)?(?:можешь|сможешь|умеешь|мог\s+бы|сколько|какой|какая|какое|какие|что|почему|зачем|как|где|когда|можно|хватит|хватило|достаточно|посмотри|найди|узнай)(?=[\s,]|$)/.test(t)}
 function rulesOwn(chat,m){
  if(pending||!m||typeof m.text!=='string'||!m.text.trim())return false;
- var S=MealBot.state(chat);if(S.ask||(S.pend&&S.pend.length))return true;
+ var S=MealBot.state(chat);
+ /* открыта карточка «не нашёл X», а человек спрашивает («ты можешь посмотреть вальшнеп в интернете, хотя бы сколько белка?») — это не ответ
+    карточке: вопрос идёт обычным путём, правила о составе или Haiku и поиск (17.12.2026; было: правила писали «В базе нет: «посмотреть…»») */
+ var nameOnly=(S.pend||[]).length&&(S.pend||[]).every(function(q){return q.line&&q.line.ask==='name'})&&(!S.ask||!S.ask.q||!S.ask.q.line||S.ask.q.line.ask==='name');
+ if(S.ask||(S.pend&&S.pend.length)){if(!(nameOnly&&askLike(m.text)))return true}
  /* правила ждут ответа: «Записать так?», «Что было на обед?», уточнение даты — отвечают они же (08.12.2026: «всё правильно» уходило в Haiku, запись терялась) */
  if(S.offer||S.mealWait||S.whenAsk)return true;
  /* идёт настройка (цели, время приёмов, фастинг) или фраза её начинает — отвечают правила, вопрос не теряется (07.12.2026: «24.05 1986» ушло в Haiku) */
  if(window.MealBotSteps&&(MealBotSteps.active(S)||MealBotSteps.starts&&MealBotSteps.starts(m.text)))return true;
  /* справка о приложении («цели», «открой настройки») — тоже правила: ответ из приложения, с кнопкой (07.12.2026) */
  if(MealBot.help&&MealBot.help(m.text))return true;
+ /* «вычти из обеда 55 г костей», «от вальдшнепа осталось 55 г» — правка записанного, её делают правила (17.12.2026) */
+ if(MealBot.minusLike&&MealBot.minusLike(m.text))return true;
  /* одна мера без еды («Тарелка», «одну миску») — переспрашивают правила («тарелка — чего?»), тогда и ответ разбирают они (11.12.2026: ответ «Суп шурпа» на вопрос Haiku дал лишнюю соль) */
  if(/^[\s,]*(?:(?:одн[аауо]|одну|ещ[её])\s+)?(?:больш\S*\s+|маленьк\S*\s+|глубок\S*\s+)?(?:тарелк|миск|чашк|кружк|стакан|порци|пиал|бокал|кус(?:ок|очек|ка|ки)|ложк|половник)\S*[\s.,!?…]*$/i.test(m.text))return true;
  var r=null;try{r=MealBot.probe({id:m.id,who:'me',kind:'text',text:m.text,eaten:m.eaten})}catch(e){r=null}
