@@ -43,7 +43,7 @@ const DayTagSpeech = (() => {
     const complete = [], partial = [];
     if (spokenActions.includes('выпить') && core.length && core.every(w => dict.genericDose.includes(w))) {
       const generic = rows.filter(r => signature(tokens(r.tag)) === meaning);
-      return generic.length ? {rows:generic} : {missingName:true};
+      return generic.length ? {rows:generic} : {missingName:true, dose:doseKey(core.join(' '))};
     }
     for (const row of rows) {
       const label = tokens(row.tag).map(word => {
@@ -94,6 +94,13 @@ const DayTagSpeech = (() => {
   const list = DayScaleWords.tagList;
   const skip = new Set([...list.fillers, ...dict.fillers, ...dict.actions, ...dict.relation].flatMap(w => clean(w).split(' ')));
   // Для списка тегов окончания срезаются шире: «медитацию» = «Медитация», «воду» = «Вода».
+  /* «Таблетку», «лекарство» без названия тега (Астамур, 18.12.2026): ключ, под которым запоминается выбранный тег.
+     Формы одного слова дают один ключ («таблетку», «таблетки»); другое слово — другой запрос. */
+  function doseKey(text) {
+    const raw = tokens(text).filter(w => !dict.actions.includes(w) && !dict.relation.includes(w));
+    if (!raw.length || !raw.every(w => dict.genericDose.includes(w))) return null;
+    return {key:raw.map(stem).sort().join(' '), said:raw.join(' ')};
+  }
   function stem(word) {
     if (word.length < 4) return word;
     const cut = word.replace(/(?:ами|ями|ию|ия|ие|ий|ью|ья|ая|ую|ой|ей|ые|ый|ое|ом|ем|ам|ах|ях|[ауыеияьюо])$/u, '');
@@ -220,7 +227,7 @@ const DayTagSpeech = (() => {
       const pieces = match ? [text] : text.split(/\s+и\s+/u);
       for (const piece of pieces) {
         match = candidates(piece, rows, command);
-        if (match?.missingName) return {prompt:'Как называется твой тег? Напиши его название.', nameNeeded:true, location};
+        if (match?.missingName) return {prompt:'Как называется твой тег? Напиши его название.', nameNeeded:true, location, dose:match.dose};
         if (!match) {
           const words = tokens(piece);
           const genericAction = words.length && words.every(w => dict.actions.includes(w));
@@ -256,5 +263,5 @@ const DayTagSpeech = (() => {
     const doses = rows.filter(r => { const own = tokens(r.tag); return own.length && own.every(w => dict.genericDose.includes(w)); });
     return new Set(doses.map(r => clean(r.tag))).size === 1 ? doses : [];
   }
-  return {parse,outsideTagName,command,named};
+  return {parse,outsideTagName,command,named,doseKey};
 })();

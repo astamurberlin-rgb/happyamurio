@@ -223,44 +223,52 @@
     return dose.length ? dose : null;
   }
 
-  function chooseTags(date, result, sections) {
+  function chooseTags(date, result, sections, after = null) {
     const owner = DayData.account.current()?.uid;
     if (result.nameNeeded) {
+      const D = DayScaleWords.dose, said = result.dose || null, fill = (t, tag) => t.replace('%w', said.said).replace('%t', tag);
       const scope = result.location ? [result.location] : sections;
-      const targets = new Map();
-      for (const s of scope) for (const tag of s.tags || []) {
-        if (!targets.has(tag)) targets.set(tag, []);
-        targets.get(tag).push({tag,section:s});
-      }
-      if (!targets.size) { bubble('В этом разделе нет настроенных тегов.'); return; }
-      function use(choices) {
+      const rowsOf = list => list.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
+      function mark(choices, wide, extra) {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
-        chooseTags(date,{groups:[{choices}]},sections);
+        chooseTags(date,{groups:[wide ? {choices, elsewhere:true, location:result.location} : {choices}]},sections,extra);
       }
-      // У человека один тег-препарат («Лекарство»): спрашиваем про него, сами не ставим (пилот Олега, 18.12.2026).
-      const dose = doseTag(scope), far = dose ? null : result.location && doseTag(sections);
-      if (dose || far) {
-        const D = DayScaleWords.dose, day = date === todayISO() ? '' : ruDate(date) + ' · ';
-        ask(day + D.ask.replace('%s', (dose || far)[0].tag), [
-          {name:D.yes,run:() => {
-            if (dose) { use(dose); return; }
-            if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
-            chooseTags(date,{groups:[{choices:far, elsewhere:true, location:result.location}]},sections);
-          }},
-          {name:D.no,run:() => bubble(D.left)}
-        ]);
-        return;
+      // Тот же запрос уже уточняли (Астамур, 18.12.2026): отмечаем выбранный тег сразу. «Отменить» забывает выбор.
+      const known = said && DayChatMarks.doseName(said.key);
+      if (known) {
+        const here = rowsOf(scope).filter(r => r.tag === known), all = rowsOf(sections).filter(r => r.tag === known);
+        if (here.length || all.length) {
+          mark(here.length ? here : all, !here.length, () => ({
+            note:fill(D.known, known),
+            undo:() => { DayChatMarks.forgetDose(said.key); return fill(D.forgot, known); }
+          }));
+          return;
+        }
       }
-      const skip = {name:'Пропустить',run:() => bubble('Галочка не поставлена.')};
-      ask('Какое название у твоего тега для этого препарата?', [
-        {name:'Выбрать тег',run:() => ask('Какой из своих тегов отметить?', [...targets].map(([name,choices]) => ({
-          name,run:() => use(choices)
-        })).concat([skip]))}, skip
-      ]);
+      // Названия нет: «Не понятно, какое именно лекарство», теги человека кнопками; тег-препарат («Лекарство») — первым.
+      let rows = rowsOf(scope), wide = false;
+      if (!rows.length && result.location) { rows = rowsOf(sections); wide = true; }
+      if (!rows.length) { bubble('В этом разделе нет настроенных тегов.'); return; }
+      const first = new Set((doseTag(wide ? sections : scope) || []).map(r => r.tag));
+      const targets = new Map();
+      for (const r of [...rows.filter(r => first.has(r.tag)), ...rows.filter(r => !first.has(r.tag))]) {
+        if (!targets.has(r.tag)) targets.set(r.tag, []);
+        targets.get(r.tag).push(r);
+      }
+      // Выбор запоминается только после того, как галочка встала.
+      const pick = tag => mark(targets.get(tag), wide, said ? () => {
+        try {
+          const memo = DayChatMarks.rememberDose(said.key, tag);
+          return {note:fill(D.saved, tag), undo:() => { memo.undo(); return fill(D.forgot, tag); }};
+        } catch (e) { return null; }
+      } : null);
+      const day = date === todayISO() ? '' : ruDate(date) + ' · ';
+      ask(day + D.which, [...targets.keys()].map(name => ({name, run:() => pick(name)}))
+        .concat([{name:D.skip, run:() => bubble(D.left)}]));
       pending.reply = text => {
-        const matches = [...targets].filter(([tag]) => DaySpeech.clean(tag) === DaySpeech.clean(text));
+        const matches = [...targets.keys()].filter(tag => DaySpeech.clean(tag) === DaySpeech.clean(text));
         if (matches.length !== 1) return false;
-        use(matches[0][1]);
+        pick(matches[0]);
         return true;
       };
       return;
@@ -275,14 +283,20 @@
         const rows = picked.filter((r,i) => !picked.slice(0,i).some(p => p.section.k === r.section.k && p.tag === r.tag));
         const receipt = DayChatMarks.saveTags(date,rows);
         if (receipt.undo) lastSaved = {kind:'tags', date, rows:rows.map(({section,tag}) => ({section,tag}))};
+        const more = after ? after() : null;   // запомненный выбор лекарства: строка под отметкой и что забыть при отмене
         const box = bubble((receipt.undo ? 'Отмечено' : 'Уже отмечено') + ' · ' + ruDate(date));
-        for (const {section,tag} of rows) {
+        for (const text of [...rows.map(({section,tag}) => section.t+' → '+tag), ...(more?.note ? [more.note] : [])]) {
           const line=document.createElement('strong');
-          line.textContent=section.t+' → '+tag;
+          line.textContent=text;
           box.append(line);
         }
         if (receipt.undo) button(box,'Отменить',() => {
-          try { receipt.undo(); box.textContent='Отменено · '+ruDate(date); }
+          try {
+            receipt.undo(); box.textContent='Отменено · '+ruDate(date);
+            let note = null;
+            try { note = more?.undo?.(); } catch (e) { note = null; }
+            if (note) { const line=document.createElement('strong'); line.textContent=note; box.append(line); }
+          }
           catch (e) { bubble(e.message); }
         });
         return;
@@ -1319,9 +1333,13 @@
 
     function route(selected = null, extra = null) {
       let tag = selected || scalesOnly ? null : DayTagSpeech.parse(answer,sections,DayChatMarks.current());
-      // «Принял» без названия при одном теге-препарате — вопрос про него (пилот Олега, 18.12.2026).
-      if (tag?.unknown && DayScaleWords.dose.bare.test(spoken) && doseTag(yesterday ? sections : [...sections,DayChatMarks.current()])) {
-        tag = {nameNeeded:true, prompt:'', location:null};
+      // «Принял» без названия при теге-препарате или уже сделанном выборе — «какое именно лекарство» (Астамур, 18.12.2026).
+      const bare = tag?.unknown && DaySpeech.clean(DaySpeech.without(spoken, Object.values(DayScaleWords.dates).flat())).replace(/[.!]+$/u, '').trim();
+      if (bare && DayScaleWords.dose.bare.test(bare)) {
+        const verb = bare.replace(/^(?:я )?(?:уже )?/u, ''), dose = {key:verb.replace(/а$/u, ''), said:verb};
+        if (DayChatMarks.doseName(dose.key) || doseTag(yesterday ? sections : [...sections,DayChatMarks.current()])) {
+          tag = {nameNeeded:true, prompt:'', location:null, dose};
+        }
       }
       if (tag?.exact) {
         lastCounter = null;
@@ -1809,7 +1827,10 @@
     const rest = DaySpeech.without(route.text, [...W.fillers, ...W.verbs, ...Object.values(DayScaleWords.dates).flat()]);
     if (!rest) return null;
     const rows = all.flatMap(section => (section.tags || []).map(tag => ({section, tag})));
-    const named = DayTagSpeech.named(rest, rows);
+    let named = DayTagSpeech.named(rest, rows);
+    // «Я выпил таблетку?»: тег, выбранный раньше на «таблетку» (Астамур, 18.12.2026).
+    const chosen = !named.length && DayChatMarks.doseName(DayTagSpeech.doseKey(rest)?.key);
+    if (chosen) named = rows.filter(r => r.tag === chosen);
     if (!named.length || named.some(r => r.tag !== named[0].tag)) return null;
     const tag = named[0].tag;
     // Назван раздел, где этого тега нет («лекарство вечером?»): отвечаем за весь день.
@@ -2351,8 +2372,10 @@
     const found = DayTagSpeech.parse(said, sections, DayChatMarks.current());
     const names = [...new Set((found?.groups || []).flatMap(g => g.choices || []).map(r => r.tag))];
     let name = names.length === 1 ? names[0] : null;
-    // «Не выпил таблетку»: названия нет, но тег-препарат у человека один.
-    if (!name && !names.length && found?.nameNeeded) name = doseTag(found.location ? [found.location] : sections)?.[0].tag || null;
+    // «Не выпил таблетку»: названия нет — тег, выбранный раньше на ту же фразу, или единственный тег-препарат.
+    if (!name && !names.length && found?.nameNeeded) {
+      name = DayChatMarks.doseName(found.dose?.key) || doseTag(found.location ? [found.location] : sections)?.[0].tag || null;
+    }
     if (name) {
       const on = DayChatMarks.tagsOf(date).filter(r => r.tag === name);
       // Галочка уже стоит — говорим, что в записях, а не «не отмечаю».
