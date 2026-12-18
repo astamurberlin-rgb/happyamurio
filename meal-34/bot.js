@@ -4857,6 +4857,88 @@ var MealBot=(function(){
     var all=actItems(today);
     return p(esc(actT(C.minus_say_which,{grams:fmt(delta)})))+chips(pool.slice(-6).map(function(x){ return ['minus:'+today+':'+all.indexOf(x)+':'+delta,FOODS[x.fid]?FOODS[x.fid].n:'?'] }));
   }
+  /* Несъеденное штуками и списком (18.12.2026, «да» Астамура, план 1–4): «вычти 2 куропатки, 1 яйцо и белый хлеб один кусочек. я не съел это»,
+     «вычти 1 яйцо», «минус кусочек хлеба», «я не съел 2 куропатки», «вычти 50 г хлеба и одно яйцо». Штуки и меры — в вес той же записи;
+     записано штуками — вычитаются штуки; вес штуки неизвестен — вопрос «сколько в граммах». Несколько продуктов — один ответ и одна «Отменить».
+     После «вычти/минус/не съел» еда не пишется: продукта сегодня нет — так и сказать. Слова — словарь diary_followup.minus_list_* */
+  function minusList(S,t,today){
+    var C=window.HappyMealSpeechData.diary_followup;
+    if(!C.minus_list_verb||S.ask||S.steps||S.whenAsk||S.bodyAsk)return null;
+    var tt=' '+String(t).replace(/[!?…]+/g,' ').replace(/\s+/g,' ').trim()+' ';
+    var tail=actRx(C.minus_list_tail), neg=actRx(C.minus_list_neg), verbRx=actRx(C.minus_list_verb);
+    var byTail=tail.test(tt); if(byTail)tt=tt.replace(tail,' ');
+    var byVerb=verbRx.test(tt); if(byVerb)tt=tt.replace(verbRx,' ');
+    var byNeg=!byVerb&&!byTail&&neg.test(tt); if(byNeg)tt=tt.replace(neg,' ');
+    if(!byTail&&!byVerb&&!byNeg)return null;
+    if(/сч[её]тчик/.test(tt))return null;   // «минус кофе по счётчику» — команда счётчика
+    var mi=mealIn(tt.replace(/([,;.])/g,' $1 ')), meal=mi.mk, body=meal?mi.rest:tt, FILLG=new RegExp(C.minus_list_fill,'g');
+    var parts=body.split(/\s*(?:[,;.]|\s+и\s+|\s+а\s+ещ[её]\s+)\s*/).map(function(x){ return (' '+x+' ').replace(FILLG,' ').replace(/\s+/g,' ').trim() }).filter(function(x){ return tokensOf(x).length });
+    if(!parts.length)return null;
+    var NUMW={'один':1,'одна':1,'одно':1,'одну':1,'два':2,'две':2,'три':3,'четыре':4,'пять':5,'шесть':6,'пол':0.5,'половину':0.5,'половинку':0.5,'полтора':1.5,'полторы':1.5};
+    var MEAS=actRx(C.minus_list_measure);
+    var pool=actItems(today).filter(function(x){ return x.g>0&&(!meal||x.sec===meal) });
+    var plan=[], miss=[], unknown=[];
+    parts.forEach(function(part){
+      var w=' '+part+' ', g=null, c=null, mm;
+      if((mm=/(\d+(?:[.,]\d+)?)\s*(?:г|гр|грам+\S*)(?=\s)/.exec(w))){ g=Number(mm[1].replace(',','.')); w=w.replace(mm[0],' ') }
+      else if((mm=/(?:^|\s)(\d+(?:[.,]\d+)?)(?=\s)/.exec(w))){ c=Number(mm[1].replace(',','.')); w=w.replace(mm[0],' ') }
+      else if((mm=new RegExp('(?:^|\\s)('+Object.keys(NUMW).join('|')+')(?=\\s)').exec(w))){ c=NUMW[mm[1]]; w=w.replace(mm[0],' ') }
+      var meas=MEAS&&MEAS.exec(w); if(meas){ w=w.replace(meas[0],' '); if(c==null)c=/^пол/.test(meas[1])?0.5:1 }
+      var name=w.replace(/\s+/g,' ').trim(); if(!tokensOf(name).length)return;
+      if(g==null&&c==null){ if(byNeg)return; c=null }
+      var qw=tokensOf(name), hits=pool.filter(function(x){ var f=FOODS[x.fid], ws=tokensOf((f?f.n:'')+' '+(x.said||''));
+        return qw.every(function(q){ return ws.some(function(v){ return sim(q,v)>=1.8||q.length>=4&&v.length>=4&&q.slice(0,4)===v.slice(0,4) }) }) });
+      if(!hits.length){ if(g!=null||c!=null||byTail) miss.push(name); return }
+      plan.push({name:name,raw:part,g:g,c:c,meas:meas&&meas[1],hits:hits.slice().reverse()});
+    });
+    if(!plan.some(function(it){ return it.g!=null||it.c!=null })&&!byTail) plan=[];   // ни одного количества («минус кофе») — прежние правила
+    if(!plan.length){ if(byNeg||!miss.length&&!byTail)return null; return miss.length?p(esc(actT(C.minus_list_none,{food:miss.join(', ')}))):null }
+    if(writeGuard())return p(esc(hisData().answer_sign_in));
+    var edits=[], lines=[];
+    plan.forEach(function(it){
+      var first=it.hits[0], f=FOODS[first.fid], per=first.u!=='г'&&first.u!=='мл'&&first.q>0?first.g/first.q:0;
+      var unitSame=!it.meas||!first.u||norm(first.u).slice(0,3)===norm(it.meas).slice(0,3)||/^(?:шт|штук)/.test(it.meas);
+      var delta=it.g, cnt=null;
+      if(delta==null&&it.c==null){ unknown.push(it.name); return }
+      if(delta==null&&per&&unitSame){ cnt=it.c; delta=it.c*per }
+      if(delta==null){ var L=null; try{ FILLOK=false; L=core(fixes(' '+it.raw+' ')).lines[0] }catch(e){ L=null }   // мера продукта из базы: «кусочек хлеба» — ломтик 30 г
+        if(L&&L.u&&L.u!=='г'&&L.u!=='мл'&&L.g>0) delta=L.g }
+      if(delta==null){ unknown.push(it.name); return }
+      var left=delta, was=0, now=0;
+      it.hits.forEach(function(x){ was+=x.g });
+      for(var i=0;i<it.hits.length&&left>0.01;i++){ var x=it.hits[i], take=Math.min(left,x.g), ng=Math.round((x.g-take)*100)/100;
+        var ch=ng<=0.01?null:(cnt!=null&&x.u===first.u&&per?{q:Math.round((x.q-take/per)*100)/100,g:ng}:{g:ng,q:ng,u:'г'});
+        edits.push({item:x,changes:ch}); left-=take }
+      now=Math.max(0,Math.round((was-delta+Math.max(0,left))*100)/100);
+      if(left>0.01) now=0;
+      if(cnt!=null&&it.hits.every(function(x){ return x.u===first.u })){   // штуками: «было 2 яйца, стало 1»
+        var wq=it.hits.reduce(function(a,x){ return a+x.q },0), nq=Math.max(0,Math.round((wq-cnt)*100)/100);
+        lines.push(actT(C.minus_list_line_q,{food:f?f.n:it.name,was:fmt(wq)+' '+uLab(first.fid,wq,first.u),now:fmt(nq)+' '+uLab(first.fid,nq||5,first.u)})) }
+      else lines.push(actT(C.minus_list_line,{food:f?f.n:it.name,was:fmt(Math.round(was)),now:fmt(Math.round(now))}));
+    });
+    if(!edits.length){ return p(esc(actT(C.minus_list_grams,{food:unknown.join(', ')}))) }
+    var res=diaryItemsEdit(S,today,edits,C.minus_list_head,lines);
+    if(unknown.length)res+=p(esc(actT(C.minus_list_grams,{food:unknown.join(', ')})));
+    if(miss.length)res+=p(esc(actT(C.minus_list_none,{food:miss.join(', ')})));
+    return res;
+  }
+  function diaryItemsEdit(S,date,edits,heading,lines){
+    var items=day(date).items, saved=edits.map(function(e){ return {item:e.item,before:structuredClone(e.item),idx:items.indexOf(e.item),changes:e.changes} });
+    saved.forEach(function(e){ var ad=S.commits.flatMap(function(c){return c.add}).find(function(a){return a.item===e.item}); e.ad=ad; e.oldLine=ad&&ad.line; e.oldEntry=ad&&ad.en;
+      if(e.changes){ Object.assign(e.item,e.changes); if(e.changes.u==='г'){ delete e.item.tap; delete e.item.approx }
+        if(ad){ ad.line=Object.assign({},e.oldLine,e.changes); ad.en=Object.assign({},e.oldEntry,{line:ad.line}) } } });
+    var gone=saved.filter(function(e){ return !e.changes }).map(function(e){ return e.item });
+    if(gone.length) day(date).items=items.filter(function(x){ return gone.indexOf(x)<0 });
+    var c={id:'c'+(++S.seq),add:[],del:[],undone:false,msg:window.HappyMealSpeechData.diary_corrections.answer_correct_undo,revert:function(){
+      var live=day(date).items;
+      saved.slice().reverse().forEach(function(e){ var cur=live.find(function(x){ return x.id===e.item.id });
+        if(!cur){ live.splice(Math.min(e.idx<0?live.length:e.idx,live.length),0,e.item); cur=e.item }
+        Object.keys(cur).forEach(function(k){ delete cur[k] }); Object.assign(cur,e.before); if(e.ad){ e.ad.item=cur; e.ad.line=e.oldLine; e.ad.en=e.oldEntry } });
+    }};
+    S.commits.push(c); touch();
+    var kept=saved.filter(function(e){ return e.changes }).map(function(e){ return e.item });
+    return p(esc(heading))+'<ul class="mbList">'+lines.map(function(l){ return '<li>'+esc(l)+'</li>' }).join('')+'</ul>'+(kept.length?hisRows(kept):'')+chips([['undo:'+c.id,window.HappyMealSpeechData.diary_followup.undo]]);
+  }
   function diaryFollowup(chat,S,m){
     if(m.inbox||m.dry||m.kind==='photo'||typeof m.text!=='string')return null;
     var C=window.HappyMealSpeechData.diary_followup, t=nrm(m.text).trim().replace(/[.!?,]+$/,'');
@@ -4891,6 +4973,8 @@ var MealBot=(function(){
     }
     var said=minusSay(S,t,today);
     if(said!=null)return said;
+    var many=minusList(S,t,today);
+    if(many!=null)return many;
     if(S.ask||S.pend.length||S.offer||S.steps||S.whenAsk||S.bodyAsk)return null;
     if(prev&&prev.food){
       var weight=actRx(C.positive_weight).exec(t);
