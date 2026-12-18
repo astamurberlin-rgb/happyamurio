@@ -8,7 +8,7 @@
  const BOT=window.HappySportBot;if(!BOT)return;
  const R=()=>window.HappySportSpeechData.replies;
  const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
- let root=null,thread,field,send,clear,pending=null,lastIndex=null,turn=0;
+ let root=null,thread,field,send,clear,pending=null,lastIndex=null,turn=0,miniBefore=null;
  const undo=[];
 
  function build(){
@@ -26,8 +26,23 @@
   root.querySelector('[data-sc-close]').addEventListener('click',close);
   clear.addEventListener('click',()=>{thread.innerHTML='';pending=null;clear.hidden=true;greet();});
  }
- function open(){build();root.hidden=false;document.body.classList.add('sport-chat-on');if(!thread.children.length)greet();field.focus({preventScroll:true});}
- function close(){if(!root)return;root.hidden=true;document.body.classList.remove('sport-chat-on');field.blur();}
+ /* Астамур 18.12: виджет перерыва и таймер в открытом чате сворачиваются в кружок и продолжают идти; закрыл чат — как было */
+ const PILLS='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
+ let watch=null,unfolded=false;
+ function curl(){if(!unfolded)document.querySelectorAll(PILLS).forEach(p=>p.classList.add('is-mini'));}
+ function fold(on){
+  if(on){
+   if(miniBefore==null)miniBefore=typeof tpillMini!=='undefined'&&tpillMini;curl();
+   if(!watch){watch=new MutationObserver(curl);for(const id of ['rest-pill-root','free-timer-root']){const r=document.getElementById(id);if(r)watch.observe(r,{childList:true,subtree:true});}}
+  }else{
+   watch?.disconnect();watch=null;
+   unfolded=false;document.querySelectorAll(PILLS).forEach(p=>{if(!miniBefore)p.classList.remove('is-mini');});miniBefore=null;
+  }
+ }
+ // тап по кружку в чате — плашка раскрывается и остаётся раскрытой до закрытия чата
+ window.addEventListener('pointerdown',ev=>{if(document.body.classList.contains('sport-chat-on')&&ev.target.closest?.('.floating-rest-pill.is-mini'))unfolded=true;},true);   // сам кружок раскрывает timer-pill.js
+ function open(){build();root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();field.focus({preventScroll:true});}
+ function close(){if(!root)return;root.hidden=true;document.body.classList.remove('sport-chat-on');fold(false);field.blur();}
  function greet(){bubble('Привет, давай запишем подход.');}
 
  /* ---------- облачка ---------- */
@@ -120,7 +135,7 @@
     remember();pending=null;
     const sets=record(action);let next=action.next;
     while(next){if(next.kind==='record')sets.push(...record(next));else change(next,context());next=next.next;}
-    persist();render();
+    persist();render();fold(true);
     const box=bubble('Записано');line(box,BOT.confirmLine(action,context(),sets));
     if(action.weightFromPast)hint(box,'Вес — как в прошлый раз.');
     withUndo(box,'Отменить');
