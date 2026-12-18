@@ -25,6 +25,13 @@
 - Выложенная функция и этот код должны совпадать: правка прямо на сервере — тем же днём сюда.
 - Запись в `CHANGELOG.md`, как у выпуска.
 
+## Журнал разговоров (18.12.2026)
+
+- `mode: "journal"`: `text: "status"` — есть ли согласие; `"consent"` — согласиться; `"log"` + `entry` — строка журнала.
+- Строки — в `ai_shared.meal_bot_turns` (30 дней), согласие — `ai_shared.meal_journal_consent`, таблицы и функции — `supabase/meal_bot_journal.sql`. Без согласия сервер строку не пишет.
+- Кто может вести журнал: `ALLOWED_USERS` (Amurio) и `JOURNAL_USERS` (тестеры, только журнал — к Haiku, поиску и голосу их не пускает).
+- Что получил Haiku целиком — поле `sent` в `meal_haiku_turns`. Читать всё вместе: `select * from ai_shared.meal_bot_dialog where day = current_date order by id`.
+
 ## Ключи и пропуски
 
 - `ANTHROPIC_API_KEY` и `GOOGLE_TTS_KEY` — только в секретах функции. Сюда, в чаты и карточки их не класть.

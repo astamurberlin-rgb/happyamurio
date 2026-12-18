@@ -10,6 +10,9 @@
 // в журнал ai_shared.meal_web_questions (обратная связь: что спрашивают и чего нет в базе). В дневник ничего не пишет.
 // Журнал разговоров (05.12.2026, «давай» Астамура): каждая фраза с разбором — в ai_shared.meal_haiku_turns на 30 дней;
 // mode "outcome" дописывает, что копия в итоге показала. Пишет только сервер.
+// Журнал всех разговоров (18.12.2026, «да» Астамура): mode "journal" — согласие и строка журнала ai_shared.meal_bot_turns
+// (кто ответил: правила, Haiku или поиск; что бот показал и записал). Пишет только после согласия (meal_journal_consent).
+// Тестеры (JOURNAL_USERS) могут вести журнал, но к Haiku, поиску и голосу Google не допускаются.
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
 
@@ -24,6 +27,8 @@ const TEMPERATURE: number | null = null; // Haiku 5.5 не принимает te
 // цены Haiku 5.5 за 1 млн токенов при запросе до 100 тыс. токенов (platform.claude.com, 05.12.2026)
 const PRICE = { input: 0.10, cacheWrite: 0.125, cacheRead: 0.01, output: 0.50 };
 const ALLOWED_USERS = new Set(["26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"]);
+const JOURNAL_USERS = new Set<string>([]); // тестеры: только журнал разговоров (добавляет Астамур)
+const JOURNAL_TEXT = "2026-12-18"; // версия текста согласия
 const TRIAL_KEY_SHA256 = ""; // прогон пробы закрыт 05.12.2026 после замеров
 // Ключ копии amurio.app/try/meal-haiku/ (06.12.2026, выбор Астамура): копия пускает к Haiku без второго входа. Ключ виден
 // в коде страницы, поэтому по нему — не больше COPY_PER_DAY разборов в день (≈$0,2), поиск и голос — со своими пределами.
@@ -93,6 +98,7 @@ async function allowed(req: Request) {
     if (!r.ok) return null;
     const u = await r.json();
     if (u && ALLOWED_USERS.has(u.id)) { callerId = u.id; return "user"; }
+    if (u && JOURNAL_USERS.has(u.id)) { callerId = u.id; return "journal"; }
     return null;
   } catch { return null; }
 }
@@ -335,6 +341,30 @@ async function tts(b: any, reply: (d: unknown, s?: number) => Response) {
   return reply({ ok: true, audio: r.audio, voice, chars: text.length, cached: !!r.cached });
 }
 
+// Журнал разговоров: text "status" — есть ли согласие; "consent" — согласиться; "log" — строка (поле entry)
+async function journal(b: any, reply: (d: unknown, s?: number) => Response) {
+  if (!callerId) return reply({ error: "invalid" }, 400);
+  const act = clean(b.text, 20);
+  try {
+    if (act === "status" || act === "consent") {
+      const consent = !!(await rpc("meal_journal_consent", { u: callerId, agree: act === "consent", ver: JOURNAL_TEXT }));
+      return reply({ ok: true, consent });
+    }
+    if (act !== "log" || !b.entry || typeof b.entry !== "object") return reply({ error: "invalid" }, 400);
+    const e = b.entry;
+    const written = Array.isArray(e.written) ? e.written.slice(0, 30).map((w: any) => ({
+      op: ["add", "change", "del"].includes(w?.op) ? w.op : "add", name: clean(w?.name, 120), q: typeof w?.q === "number" ? w.q : null, u: clean(w?.u, 20), t: clean(w?.t, 5), date: clean(w?.date, 10),
+    })) : null;
+    const id = await rpc("meal_bot_log", { p: {
+      uid: callerId, local_time: clean(b.now, 19), via: ["voice", "tap"].includes(e.via) ? e.via : "chat",
+      route: ["rules", "haiku", "web"].includes(e.route) ? e.route : "other", phrase: clean(e.phrase, MAX_TEXT),
+      prev_bot: clean(e.prev_bot, 600), reply: clean(e.reply, 2000), written,
+      haiku_turn_id: Number.isInteger(e.haiku_turn_id) ? e.haiku_turn_id : null, app_version: clean(e.app_version, 20),
+    } });
+    return reply({ ok: id != null, id });
+  } catch { return reply({ ok: false, error: "journal_unreachable" }, 503); }
+}
+
 Deno.serve(async (req) => {
   const h = headers(req.headers.get("origin"));
   const reply = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: h });
@@ -345,6 +375,8 @@ Deno.serve(async (req) => {
   let b: any;
   try { b = JSON.parse(await req.text()); } catch { return reply({ error: "invalid" }, 400); }
   if (!b || typeof b.text !== "string" || !b.text.trim() || b.text.length > MAX_TEXT || typeof b.now !== "string") return reply({ error: "invalid" }, 400);
+  if (b.mode === "journal") return journal(b, reply);
+  if (who === "journal") return reply({ error: "unauthorized" }, 401);
   const key = Deno.env.get("ANTHROPIC_API_KEY");
   if (!key) return reply({ error: "no_model_key" }, 500);
   if (b.mode === "web") return webAnswer(b, key, reply);
@@ -402,7 +434,7 @@ Deno.serve(async (req) => {
       turn_id = Number(await rpc("meal_haiku_log", { p: {
         uid: callerId, via: b.via === "voice" ? "voice" : "chat", phrase: clean(b.text, MAX_TEXT), local_time: clean(b.now, 40),
         pending: b.pending ? clean(b.pending, 300) : null, kind: result?.kind ?? "invalid", commands: result?.commands ?? [],
-        reply: result?.reply ?? text.slice(0, 500), guarded, cost_usd: Number(cost.toFixed(7)), ms,
+        reply: result?.reply ?? text.slice(0, 500), guarded, cost_usd: Number(cost.toFixed(7)), ms, sent: message.slice(0, 6000),
       } })) || null;
     } catch { turn_id = null; }
   }
