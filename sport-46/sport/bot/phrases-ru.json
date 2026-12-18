@@ -147,6 +147,9 @@
   {"n": "Л23", "note": "Астамур 12.12: «велосипед» — велотренажёр", "phrase": "Велосипед 30 минут", "expect": {"category": "верно", "id": "stationary-bike", "last": [{"seconds": 1800}]}},
   {"n": "Л24", "note": "Астамур 12.12: улица — только по словам «покатался», «на улице»", "phrase": "Покатался на велосипеде 40 минут", "expect": {"category": "верно", "id": "cycling", "last": [{"seconds": 2400}]}},
   {"n": "Л25", "note": "Астамур 12.12: нет точного — ближайшее", "phrase": "Ягодичный мост 60 на 12", "expect": {"category": "верно", "id": "barbell-hip-thrust", "last": [{"weight": 60, "reps": 12}]}},
-  {"n": "Л26", "note": "Астамур 12.12: «85» после 80×8 — новый подход 85 кг и вопрос", "before": ["Жим 80 на 8"], "phrase": "85", "expect": {"category": "вопрос", "id": "barbell-bench-press", "count": 2, "ask": "reps"}}
+  {"n": "Л26", "note": "Астамур 12.12: «85» после 80×8 — новый подход 85 кг и вопрос", "before": ["Жим 80 на 8"], "phrase": "85", "expect": {"category": "вопрос", "id": "barbell-bench-press", "count": 2, "ask": "reps"}},
+  {"n": "Ч1", "note": "18.12 чат: «N по M», N больше 10 у упражнения с весом — вес", "phrase": "Жим 60 по 10", "state": "none", "expect": {"category": "верно", "id": "barbell-bench-press", "last": [{"weight": 60, "reps": 10}], "count": 1}},
+  {"n": "Ч2", "note": "18.12 чат: гиря 24 по 15", "phrase": "Сделал махи гирей 24 по 15", "state": "none", "expect": {"category": "верно", "id": "kettlebell-swing", "last": [{"weight": 24, "reps": 15}], "count": 1}},
+  {"n": "Ч3", "note": "18.12 чат: «3 по 10» остаётся подходами", "phrase": "Отжимания 3 по 20", "state": "none", "expect": {"category": "верно", "id": "push-up", "last": [{"reps": 20}], "count": 3}}
  ]
 }

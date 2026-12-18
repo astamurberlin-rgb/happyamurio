@@ -1,0 +1,25 @@
+/* Чат бота Sport (18.12.2026): раздел «Чат» дизайн-системы, по образцу чата Day (day-bot/chat.css). Только токены. */
+.sc-screen{z-index:50;padding:0 var(--happy-space-20) calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom));overflow:hidden}
+.sc-screen[hidden]{display:none}
+#sport-chat>.grip{flex:none;position:relative}
+.sc-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-12);min-height:var(--happy-size-chat-control);margin-bottom:var(--happy-space-12)}
+.sc-top h1{margin:0;color:var(--happy-heading);font-size:var(--happy-type-screen-title-size);line-height:var(--happy-type-screen-title-line);font-weight:var(--happy-type-screen-title-weight);letter-spacing:var(--happy-type-screen-title-tracking)}
+.sc-clear{min-height:var(--happy-size-chat-control);padding-inline:var(--happy-space-16);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-button-size)}
+.sc-clear[hidden]{display:none}
+.sc-thread{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;flex-direction:column;gap:var(--happy-space-chat-messages);padding-bottom:var(--happy-space-12);overscroll-behavior:contain}
+.sc-msg{box-sizing:border-box;color:var(--happy-ink);white-space:pre-line;overflow-wrap:anywhere;font-size:var(--happy-type-chat-message-size);line-height:var(--happy-type-chat-message-line);font-weight:var(--happy-type-chat-message-weight);max-width:var(--happy-size-chat-bubble-max);background:var(--happy-chat-bot-bg);border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail);padding:var(--happy-space-chat-bubble-y) var(--happy-space-chat-bubble-x);backdrop-filter:blur(var(--happy-blur-glass))}
+.sc-msg strong{display:block;margin-top:var(--happy-space-4)}
+.sc-msg small{display:block;margin-top:var(--happy-space-4);color:var(--happy-muted);font-size:var(--happy-type-chat-hint-size);line-height:var(--happy-type-chat-hint-line);font-weight:var(--happy-type-chat-hint-weight)}
+.sc-msg.sc-mine{align-self:flex-end;background:var(--happy-chat-mine-bg);color:var(--happy-chat-mine-ink);border:0;box-shadow:var(--happy-shadow-chat-mine);backdrop-filter:none;border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail) var(--happy-radius-chat-bubble)}
+.sc-options{display:flex;gap:var(--happy-space-8);flex-wrap:wrap;margin-top:var(--happy-space-8)}
+.sc-options button,.sc-compose button{min-height:var(--happy-size-chat-control);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-button-size);padding:var(--happy-space-4) var(--happy-space-16)}
+.sc-options button:disabled,.sc-compose button:disabled{opacity:.55}
+.sc-compose{flex:none;margin-inline:calc(var(--happy-space-chat-composer-side) - var(--happy-space-20));backdrop-filter:blur(var(--happy-blur-chat-composer));border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-composer);box-shadow:var(--happy-shadow-chat-composer);background:var(--happy-glass);padding:var(--happy-space-8);display:flex;gap:var(--happy-space-8)}
+.sc-compose input{box-sizing:border-box;width:0;min-width:0;flex:1;min-height:var(--happy-size-chat-control);font-size:var(--happy-type-chat-message-size);background:var(--happy-field-bg);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);color:var(--happy-ink);padding-inline:var(--happy-space-12)}
+.sc-compose input::placeholder{color:var(--happy-field-placeholder)}
+.sc-compose button[type=submit]{background:var(--happy-accent);color:var(--happy-on-accent);font-size:var(--happy-type-sheet-title-size);padding:0;width:var(--happy-size-chat-control)}
+/* клавиатура телефона (shared/happy-keyboard.js): меню скрыто, строка ввода прямо над клавиатурой */
+html.happy-kb .sc-screen{padding-bottom:var(--happy-space-12)}
+html.happy-kb #sport-chat>.grip,html.happy-kb .sc-top{display:none}
+/* Пока открыт чат, плавающий виджет перерыва и секундомер не ложатся на строку ввода: они ждут под чатом (18.12.2026, на решение Астамура) */
+body.sport-chat-on :is(#rest-pill-root,#free-timer-root){visibility:hidden}

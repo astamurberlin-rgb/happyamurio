@@ -158,6 +158,7 @@ function readValues(tokens,profile,ref,cont){
   if(po&&bare.length&&!each){
    const heavy=u==='weight'||(!u&&two&&v.weight==null&&n>(D.limits?.repsMax||30));                             // «8 по 80»: 80 — вес, 8 — повторы
    if(heavy&&v.reps==null){const b=bare.pop();v.reps=b.n;used.add(b.i);if(!u){put('weight',n,i);continue;}}
+   else if(!heavy&&v.sets==null&&two&&v.weight==null&&bare.at(-1).n>10){const b=bare.pop();put('weight',b.n,b.i);}    // «жим 60 по 10», «гиря 24 по 15»: больше 10 — вес, как у «5х5» (18.12.2026)
    else if(!heavy&&v.sets==null)v.sets=bare.pop().n;                                                           // «3 по 10», «3 по 40 секунд»
   }
   if(u){used.add(i+1);
@@ -358,7 +359,8 @@ function parse(text,ctx={}){
  // упражнение
  const own=findOwn(tokens,ctx);
  let rule=own?null:findRule(tokens);
- let exerciseId=own?.id||null,libraryAmbiguous=null;
+ // выбор кнопкой на «Какое упражнение?»: та же фраза ещё раз, упражнение уже названо (чат, 18.12.2026)
+ let exerciseId=ctx.chosenId||own?.id||null,libraryAmbiguous=null;
  let ruleChoice=null;
  if(!exerciseId&&rule&&rule.rule.ask){
   const pick=[...(ctx.active?.exercises||[])].reverse().map(e=>e.id).concat(ctx.recentIds||[]).find(id=>rule.rule.ask.includes(id));
