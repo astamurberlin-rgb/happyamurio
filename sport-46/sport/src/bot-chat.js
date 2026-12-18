@@ -20,8 +20,8 @@
    '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>'+
    '<form class="sc-compose" data-happy-kb-bar><input type="file" class="sc-photo" accept="image/*" tabindex="-1" aria-hidden="true">'+
    '<button type="button" class="sc-cb sc-cam" aria-label="Фото в чат"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>'+
-   '<div class="sc-field"><textarea aria-label="Сообщение" rows="1" data-happy-grow placeholder="Например: жим 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" enterkeyhint="send"></textarea></div>'+
-   '<button type="submit" class="sc-cb sc-send mlMic" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg></button></form>';
+   '<div class="sc-field"><div class="sc-rec" role="status"><span class="sc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sc-stage">Секунду…</span></div><textarea aria-label="Сообщение" rows="1" data-happy-grow placeholder="Например: жим 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" enterkeyhint="send"></textarea></div>'+
+   '<button type="submit" class="sc-cb sc-send mlMic" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg><svg class="sc-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2"/></svg></button></form>';
   document.body.append(root);
   thread=root.querySelector('.sc-thread');field=root.querySelector('textarea');send=root.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');
   field.addEventListener('input',()=>{send.disabled=!field.value.trim();});
@@ -53,7 +53,7 @@
  // тап по кружку в чате — плашка раскрывается и остаётся раскрытой до закрытия чата
  window.addEventListener('pointerdown',ev=>{if(document.body.classList.contains('sport-chat-on')&&ev.target.closest?.('.floating-rest-pill.is-mini'))unfolded=true;},true);   // сам кружок раскрывает timer-pill.js
  function open(){build();root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();field.focus({preventScroll:true});}
- function close(){if(!root)return;root.hidden=true;document.body.classList.remove('sport-chat-on');fold(false);field.blur();}
+ function close(){if(!root)return;window.SportBotVoice?.stop();root.hidden=true;document.body.classList.remove('sport-chat-on');fold(false);field.blur();}
  function greet(){bubble('Привет, давай запишем подход.');}
 
  /* ---------- облачка ---------- */
@@ -194,8 +194,22 @@
  document.addEventListener('click',ev=>{
   const b=ev.target.closest('[data-action="voice"]');if(!b||b.closest('#sport-chat'))return;
   ev.preventDefault();ev.stopImmediatePropagation();
-  if(root&&!root.hidden){field.focus();return;}
-  open();
+  // запись голосом как в Meal (Астамур 18.12, карточка): bot-voice.js; где телефон не распознаёт речь — курсор в поле
+  const voice=window.SportBotVoice;
+  if(root&&!root.hidden){if(voice?.can())voice.toggle();else field.focus();return;}
+  open();if(voice?.can()){field.blur();voice.start();}
  },true);
- window.SportBotChat={open,close,say};
+ // во время записи шар «Отправить» — «Стоп»
+ document.addEventListener('click',ev=>{if(!ev.target.closest?.('#sport-chat .sc-send')||!window.SportBotVoice?.on())return;ev.preventDefault();ev.stopImmediatePropagation();window.SportBotVoice.stop();},true);
+ /* ответ бота на последнюю фразу — текстом, без кнопок (его читает голос) */
+ function lastReply(){
+  const all=[...thread.querySelectorAll('.sc-msg')];let i=all.length;while(i>0&&!all[i-1].classList.contains('sc-mine'))i--;
+  return all.slice(i).map(m=>{const c=m.cloneNode(true);c.querySelectorAll('.sc-options,small').forEach(x=>x.remove());return [...c.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join('. ');}).join('. ');
+ }
+ /* живой текст по ходу речи — своё облачко, которое потом заменит отправленная фраза */
+ let live=null;
+ function liveSet(t){if(!t)return;if(!live){live=bubble(t,true);live.classList.add('sc-live');}else{live.textContent=t;thread.scrollTop=thread.scrollHeight;}}
+ function liveDrop(){live?.remove();live=null;}
+ function note(t){const b=bubble('');hint(b,t);}
+ window.SportBotChat={open,close,say,lastReply,liveSet,liveDrop,note,isOpen:()=>!!root&&!root.hidden};
 })();

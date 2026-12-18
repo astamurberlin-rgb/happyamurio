@@ -140,7 +140,7 @@ const panelGripOverCss=await read('src/panel-grip-over.css');
 const setLine=await read('src/set-line.js'),setLineCss=await read('src/set-line.css');
 const sportJournal=await read('src/sport-journal.js'),sportJournalCss=await read('src/sport-journal.css');
 // Бот Sport (18.12.2026): словарь и разбор фразы — bot/, чат — src/bot-chat.js и .css, последним.
-const botWords=await read('bot/words-ru.js'),botParse=await read('bot/parse.js'),botChat=await read('src/bot-chat.js'),botChatCss=await read('src/bot-chat.css');
+const botWords=await read('bot/words-ru.js'),botParse=await read('bot/parse.js'),botChat=await read('src/bot-chat.js')+'\n'+await read('src/bot-voice.js'),botChatCss=await read('src/bot-chat.css');
 const strongNativeCore=await read('src/strong-native-core.js'),strongNativeMappings=await read('src/strong-native-mappings.js'),strongNativeUI=await read('src/strong-native-ui.js');
 // Lab 10.11.2026: a lab copy says so in its title and version line and lists its own note first in the update history;
 // links to the neighbouring apps point at the published site, because the lab copy lives elsewhere.
