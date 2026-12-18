@@ -34,9 +34,17 @@ const ORIGINS = new Set(["https://amurio.app", "https://astamurberlin-rgb.github
 const WEB_PER_QUESTION = 2;
 const WEB_PER_DAY = 30;
 const WEB_PRICE = 0.01; // $10 за 1000 поисков
+// Поиск — только по проверенным сайтам (список Астамура 11.12.2026, включён 16.12.2026): одинаковый вопрос — одинаковый ответ,
+// случайные сайты в ответ не попадают. Без https://, именно www.nhs.uk, кириллица — в punycode. Сайт, закрытый для поиска,
+// роняет весь запрос (400): после правки списка — тестовый поиск.
+const WEB_DOMAINS = ["fsis.usda.gov", "foodsafety.gov", "fda.gov", "cdc.gov", "ods.od.nih.gov", "dietaryguidelines.gov", "food.gov.uk",
+  "www.nhs.uk", "efsa.europa.eu", "who.int", "fao.org", "nchfp.uga.edu", "extension.psu.edu", "en.wikipedia.org", "bfr.bund.de", "bzfe.de",
+  "dge.de", "verbraucherzentrale.de", "lebensmittelklarheit.de", "bvl.bund.de", "lebensmittelwarnung.de", "mri.bund.de", "ages.at",
+  "blv.admin.ch", "sge-ssn.ch", "de.wikipedia.org", "aesan.gob.es", "sanidad.gob.es", "mapa.gob.es", "argentina.gob.ar", "es.wikipedia.org",
+  "xn----8sbehgcimb3cfabqj3b.xn--p1ai", "ion.ru", "ru.wikipedia.org"];
 const WEB_SYSTEM = `Ты помощник приложения Happy Meal: еда, готовка, продукты, хранение, питание.
 Человек спросил то, на что в базе знаний приложения нет ответа. Ответь по-русски, на «ты», 1–3 коротких предложения, без рода в прошедшем времени.
-Если не уверена — найди в интернете (лучше 1 поиск, максимум 2) и опирайся на найденное; предпочитай надёжные кулинарные и пищевые источники.
+Если не уверена — найди в интернете (лучше 1 поиск, максимум 2) и опирайся на найденное: поиск идёт только по проверенным сайтам. Чужой текст не копируй, перескажи коротко своими словами.
 Если вопрос не про еду, готовку или питание — ответь ровно «Я только про еду и дневник» и не ищи.
 О здоровье — мягко и с оговоркой: польза и вред у всех разные, лучше спросить врача. Ничего не придумывай; не знаешь — так и скажи.
 Ссылки в текст не вставляй: приложение покажет источники само.`;
@@ -189,7 +197,7 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
         body: JSON.stringify({
           model: MODEL, max_tokens: 800, thinking: { type: "disabled" }, output_config: { effort: EFFORT },
           system: WEB_SYSTEM, messages,
-          tools: [{ type: "web_search_20250305", name: "web_search", max_uses: WEB_PER_QUESTION }],
+          tools: [{ type: "web_search_20250305", name: "web_search", max_uses: WEB_PER_QUESTION, allowed_domains: WEB_DOMAINS }],
         }),
         signal: AbortSignal.timeout(45000),
       });
@@ -261,6 +269,23 @@ async function say(gkey: string, text: string, voice: string): Promise<{ audio?:
 const STT_MAX_SEC = 15;
 const STT_PER_DAY_SEC = 1800;
 const STT_PER_MONTH_SEC = 36000;   // 600 минут в месяц — см. месячный предел голоса выше
+/* Подсказка Google, какие слова ждать (16.12.2026, Астамур: «говорю одно, понимает другое»): слова дневника, меры и блюда,
+   которые путались в журнале голоса. Бесплатно, цена запроса та же. Google не принял подсказку — повтор без неё. */
+const STT_PHRASES = [
+  "запиши", "я съел", "я съела", "съел", "выпил", "удали", "замени", "перенеси", "ещё", "на завтрак", "на обед", "на ужин", "перекус",
+  "грамм", "граммов", "грамма", "килограмм", "миллилитров", "литр", "штука", "штуки", "штук", "половину", "четверть", "порцию", "порция",
+  "столовая ложка", "столовую ложку", "чайная ложка", "чайную ложку", "щепотка", "щепотку", "тарелка", "тарелку", "миска", "миску", "стакан", "кружка", "кружку", "чашка", "ломтик", "кусок",
+  "гречка", "гречки", "рис", "овсянка", "каша", "макароны", "паста", "хлеб", "лаваш", "багет", "булка", "картошка", "картофель", "пюре",
+  "куриная грудка", "куриную грудку", "курица", "индейка", "говядина", "свинина", "баранина", "утка", "фарш", "котлета", "колбаса", "ветчина", "копчёное мясо", "сосиски",
+  "рыба", "лосось", "сёмга", "тунец", "креветки", "яйцо", "яйца", "омлет", "яичница",
+  "творог", "сметана", "кефир", "ряженка", "йогурт", "молоко", "сыр", "сливки", "сливочное масло", "оливковое масло", "подсолнечное масло",
+  "капуста", "квашеная капуста", "помидор", "помидоры", "огурец", "огурцы", "лук", "чеснок", "морковь", "свёкла", "перец", "зелень", "салат", "соленья",
+  "яблоко", "банан", "мандарин", "апельсин", "груша", "виноград", "хурма", "гранат", "фейхоа", "орехи", "орешки", "грецкие орехи", "семечки", "сухофрукты",
+  "мёд", "сахар", "сгущёнка", "шоколад", "печенье", "конфета", "варенье",
+  "чай", "кофе", "американо", "капучино", "латте", "компот", "морс", "сок", "вода",
+  "суп", "борщ", "щи", "шурпа", "лагман", "харчо", "плов", "манты", "хинкали", "хачапури", "сациви", "мамалыга", "аджика", "ткемали", "асыдзбал", "соевый соус", "соус",
+  "варёный", "варёная", "жареный", "жареная", "тушёный", "запечённый", "копчёный", "сырой",
+];
 async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   const gkey = Deno.env.get("GOOGLE_TTS_KEY");
   if (!gkey) return reply({ error: "no_stt_key" }, 501);
@@ -274,12 +299,15 @@ async function stt(b: any, reply: (d: unknown, s?: number) => Response) {
   try { month = Number(await rpc("meal_stt_month", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
   if (month + sec > STT_PER_MONTH_SEC) return reply({ error: "stt_month", month }, 429);
   let r: Response;
+  const ask = (hints: boolean) => fetch(`https://speech.googleapis.com/v1/speech:recognize?key=${encodeURIComponent(gkey)}`, {
+    method: "POST", headers: { "content-type": "application/json" },
+    body: JSON.stringify({ config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode: "ru-RU", model: "latest_short", enableAutomaticPunctuation: true,
+      ...(hints ? { speechContexts: [{ phrases: STT_PHRASES, boost: 8 }] } : {}) }, audio: { content: audio } }),
+    signal: AbortSignal.timeout(15000),
+  });
   try {
-    r = await fetch(`https://speech.googleapis.com/v1/speech:recognize?key=${encodeURIComponent(gkey)}`, {
-      method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ config: { encoding: "LINEAR16", sampleRateHertz: 16000, languageCode: "ru-RU", model: "latest_short", enableAutomaticPunctuation: true }, audio: { content: audio } }),
-      signal: AbortSignal.timeout(15000),
-    });
+    r = await ask(true);
+    if (r.status === 400) { await r.body?.cancel(); r = await ask(false); }   // подсказку не приняли — без неё
   } catch { return reply({ error: "stt_unreachable" }, 502); }
   const data = await r.json().catch(() => null);
   if (!r.ok) return reply({ error: "stt", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null }, 502);

@@ -207,6 +207,8 @@ body{
 .about li::marker{color:var(--accent)}
 .about p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .about p + p{margin-top:8px}
+.sub-notes{margin-top:12px}
+.sub-notes .unote{padding:0}
 .about a{color:var(--accent);text-underline-offset:2px}
 
 .foot{display:grid;gap:4px;justify-items:center;padding:4px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
@@ -228,7 +230,7 @@ body{
 
 <header class="top">
   <h1 class="brand">__MARK__<span class="brand-name">Советы</span></h1>
-  <span class="brand-date">цифры на __UPDATED__</span>
+  <span class="brand-date">задачи · 01.12.2026</span>
 </header>
 
 <div class="wrap">
@@ -241,11 +243,27 @@ body{
       <nav class="tips-pills" id="models-pills" aria-label="Модели"></nav>
       <div class="tips-track" id="models-track" tabindex="0" aria-label="Полоски по моделям, листаются вбок"></div>
       <h2 class="sr-only">Расход: модель и уровень усилия</h2>
-      <div class="umode" role="group" aria-label="Как считать расход"><button class="tpill" type="button" data-mode="api" aria-current="true">API</button><button class="tpill" type="button" data-mode="sub" aria-current="false">Подписка</button></div>
       <div class="umode" role="group" aria-label="Порядок строк"><button class="tpill" type="button" data-sort="cost" aria-current="true">По цене</button><button class="tpill" type="button" data-sort="score" aria-current="false">По уму</button><button class="tpill" type="button" data-sort="value" aria-current="false">Цена-качество</button></div>
-      <p class="unote" id="usage-note" hidden>Оценка: Fable тратит лимит подписки Claude примерно вдвое быстрее за тот же доллар (сторонний замер на Ultra). Остальные модели Claude — как в API. У GPT в подписке меняются только строки Ultrafast: из лимита ChatGPT они берут ×6, а в API ×3 (справка OpenAI). Gemini не меняется.</p>
+      <p class="unote">API: цена за тестовую задачу. Не расход подписки.</p>
       <nav class="tips-pills" id="usage-pills" aria-label="Чьи модели"></nav>
       <div class="tips-track" id="usage-track" tabindex="0" aria-label="Расход по моделям и уровням усилия, листается вбок"></div>
+      <article class="paper about">
+        <details id="subscription">
+          <summary>Подробнее о подписке</summary>
+          <div class="sub-notes">
+        <p class="unote"><strong>Дизайн и 3D.</strong> Astra 6.3 Medium для сайта по эскизу и рабочего интерактивного прототипа. Sol 6.2 для быстрых вариантов, Astra 6.3 High для сложной сцены. Для готовой картинки выбирай отдельную модель изображений.</p>
+        <p class="unote"><strong>Код.</strong> Sol 6.2 Medium для небольшой понятной правки. Astra 6.3 Medium для задачи с несколькими файлами и тестами. High, если причина неясна или нужна вторая проверка.</p>
+        <p class="unote"><strong>Долгая задача.</strong> Сначала разбей её на этапы. Astra 6.3 High или Opus, когда много связанных материалов. Max оставь на случай, если обычного усилия не хватило.</p>
+        <p class="unote"><strong>Чертежи и нормы.</strong> Astra 6.3 как второй взгляд на сложный лист или документ. Размеры и действующие нормы проверяй по оригиналу, а не по ответу модели.</p>
+        <p class="unote"><strong>Документы.</strong> Sol 6.2 или Sonnet для черновика. Opus или Astra 6.3 для сверки длинного пакета.</p>
+        <p class="unote"><strong>Запись экрана или звук.</strong> Если функция уже доступна в твоём Work или Codex, приложи запись и укажи время нужного события. Важную деталь сверяй с оригиналом.</p>
+        <p class="unote"><strong>Поиск и простые вопросы.</strong> Начни с Instant в Chat. Для спорного факта важнее найти первоисточник, чем повысить уровень рассуждений.</p>
+        <p class="unote"><strong>ChatGPT и Codex.</strong> Для обычных вопросов бери Instant в Chat: в новой схеме он не тратит общий лимит. На Plus и Pro с Astra 6.3 на скорости Standard включённого использования примерно втрое больше, чем с Astra 6.2 на том же плане. Это не гарантия числа задач, не скорость и не скидка на API. В Work и Codex проверь модель в меню: доступ появляется постепенно.</p>
+        <p class="unote"><strong>Claude.</strong> Для обычной работы начни с Sonnet, для сложной проверки бери Opus. Fable расходует лимит быстрее, а доступ и отдельный предел зависят от тарифа. Не сравнивай его по долларам API, если работаешь по подписке.</p>
+        <p class="unote"><strong>Что смотреть в настройках.</strong> Доступные режимы, остаток и время сброса смотри в «Использовании» каждого сервиса. Light не означает «бесплатно». Ultrafast GPT‑6.2 на подходящем тарифе списывает в 6 раз больше лимита, чем обычная скорость. Это советы по выбору, не рейтинг расхода подписки.</p>
+          </div>
+        </details>
+      </article>
       <h2 class="sr-only">Быстрые модели для бытовых задач и бота</h2>
       <nav class="tips-pills" id="fast-pills" aria-label="Быстрые модели"></nav>
       <div class="tips-track" id="fast-track" tabindex="0" aria-label="Быстрые модели: цена, скорость, ум, листается вбок"></div>
@@ -253,10 +271,10 @@ body{
         <details>
           <summary>Как читать и откуда цифры</summary>
           <ul>
-            <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — что брать, прозрачно-белый сектор — цифр ещё нет. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
+            <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — рекомендация с учётом цены API, прозрачно-белый сектор — цифр ещё нет. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
             <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет. Нажми на полоску, чтобы увидеть основание.</li>
-            <li>Расход: длина полоски — цена одной задачи на этой модели и этом уровне усилия, шкала общая для всех карточек. ×N — во сколько раз это дороже или дешевле точки отсчёта (×1). Нажми на строку, и она станет точкой отсчёта. Переключатель «По уму» ставит сверху самых умных, при равном уме — дешёвых. «Цена-качество» оставляет сверху только те строки, умнее которых за эти деньги в карточке нет; остальные уходят вниз как переплата, и в строке написано, кто их обходит. Переключатель «Подписка» показывает, сколько это съест от лимита подписки Claude: Fable там считается вдвое дороже за тот же доллар. Это оценка по стороннему замеру на Ultra (01.12.2026), Anthropic точных правил не публикует. Ultrafast у GPT — тот же max, только быстрее: ум тот же, цена ×3 в API и ×6 из лимита подписки ChatGPT. Ultra — другое: режим рассуждения, который сам запускает субагентов; цифр нет, и расход не ограничен. «Ум» — балл общего индекса Artificial Analysis из 100.</li>
-            <li>Расход посчитан по ценам API на задачах теста Artificial Analysis (индекс v5.0.1, ноябрь 2026). Anthropic пишет, что лимит подписки считается в токенах и зависит от модели и уровня усилия, но точных весов не публикует. Поэтому это ориентир, а не счётчик лимита.</li>
+            <li>Расход: длина полоски показывает цену одной задачи теста по тарифам API. Нажми на строку, чтобы выбрать точку отсчёта ×1. «По уму» сортирует по баллу, «Цена-качество» показывает, где нет более сильного или дешёвого варианта. Советы и правила лимитов вынесены в «Подробнее о подписке». Балл «ума» — сводный индекс, не процент верных ответов.</li>
+            <li>Пять строк Astra 6.3 сверены 12.12.2026; строки Astra и Sol 6.2 сверены 06.12.2026 по Artificial Analysis v5.0.2. Остальные показатели, карточки задач и быстрые модели оставлены на срезе 01.12.2026. Не сравнивай цены API с остатком подписки один к одному.</li>
             <li>У Gemini 4 Neon четыре уровня, max нет.</li>
             <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis (индекс v5.0.1) на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
             <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
@@ -270,9 +288,11 @@ body{
             <li>«Картинки»: слепое голосование людей за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет.</li>
             <li>«Офисные документы» — отчёты, таблицы, презентации: тесты GDPval-AA и AA-Briefcase.</li>
             <li>«Всё остальное» считаю по общему индексу Artificial Analysis.</li>
-            <li>Тесты идут через API. В приложениях расход лимитов другой, порядок моделей обычно тот же.</li>
+            <li>Тесты идут через API. Для подписки этот порядок не пересчитывается: цена API и лимит тарифа измеряются по-разному.</li>
           </ul>
           <p>Источники: <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA-Briefcase</a>, <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Harvey LAB-AA</a>, <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">картинки в Artificial Analysis</a>, <a href="https://coxit.co/ai-drawing-benchmark/">CaseVBench</a>, <a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain">индексы Artificial Analysis</a>, <a href="https://arena.ai/leaderboard">Arena</a>, <a href="https://www.designarena.ai/leaderboard">Design Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>. Через сторонние обзоры: <a href="https://www.vktr.com/ai-platforms/gpt62-sol-nears-astra-on-mergeready-code-at-a-fifth-of-the-cost/">FrontierCode 2.0</a>, <a href="https://freakyjolly.com/perplexity-sonar-api-guide/">на чём работает поиск Perplexity</a>, <a href="https://www.orcarouter.ai/blog/claude-fable-5-2-vs-claude-opus-5-5">цена задачи Fable 5.2</a>.</p>
+          <p>Astra 6.3: <a href="https://openai.com/index/introducing-gpt-6-3-astra/">анонс OpenAI</a>, <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">доступ и работа с записями</a>, <a href="https://artificialanalysis.ai/providers/openai">независимые замеры API</a>.</p>
+          <p>Лимиты: <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">общий лимит ChatGPT и Codex</a>, <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">Work, Codex и Ultrafast</a>, <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">Ultrafast в API</a>, <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable по тарифам</a>. <a href="https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra">Сравнение Astra и Sol 6.2</a>.</p>
           <p>Расход. Anthropic: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">модель и уровень усилия</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">как усилие тратит лимит</a>. Цена задачи и «ум» на каждом уровне усилия — таблицы Artificial Analysis: <a href="https://artificialanalysis.ai/providers/anthropic">Claude</a>, <a href="https://artificialanalysis.ai/providers/openai">GPT</a>, <a href="https://artificialanalysis.ai/providers/google">Gemini</a>.</p>
           <p>Быстрые модели. Компании: <a href="https://www.anthropic.com/claude/haiku">Anthropic о Haiku 5.5</a>, <a href="https://developers.openai.com/api/docs/models">OpenAI о Luna и Terra</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google о Flash-Lite</a>. Замеры: страницы Artificial Analysis — <a href="https://artificialanalysis.ai/models/claude-haiku-5-5">Haiku 5.5</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-luna">Luna</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-1-terra">Terra</a>, <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Hydrogen</a>, <a href="https://artificialanalysis.ai/models/gemini-3-5-flash-lite">Flash-Lite</a>. Через сторонние обзоры: <a href="https://www.technology.org/2026/11/13/google-gemini-4-hydrogen-replaces-gemini-3-8-flash-pricing/">слова Google о Hydrogen</a>, <a href="https://firebase.google.com/docs/ai-logic/models">список действующих моделей Google</a> (страница Google).</p>
         </details>
@@ -281,7 +301,7 @@ body{
   </main>
 
   <footer class="foot">
-    <span>Советы __VERSION__ · цифры сняты __UPDATED__ · Claude</span>
+    <span>Советы __VERSION__ · сверено __UPDATED__</span>
   </footer>
 </div>
 
@@ -495,11 +515,11 @@ __D3__
   // Every ×N is counted against the reference row; a tap on a priced row makes it the reference.
   const USAGE = JSON.parse(document.getElementById("data-usage").textContent);
   const uAll = USAGE.groups.flatMap((g) => g.rows);
-  const uFactor = USAGE.sub_factor || {};
-  let uMode = "api"; let uSort = "cost";
-  const uCost = (r) => r.usd == null ? null : r.usd * (uMode === "sub" ? (r.sub_mult || uFactor[r.model] || 1) : 1);
+  let uSort = "cost";
+  const uCost = (r) => r.usd == null ? null : r.usd;
   const uLists = [];
   const uKey = (r) => r.model + ":" + r.effort;
+  const uColorModel = (r) => r.model === "astra63" ? "astra" : r.model;
   const uName = (r) => r.name + " · " + r.effort;
   const fmtMult = (v) => "×" + (v >= 9.95 ? String(Math.round(v)) : v >= 0.095 ? v.toFixed(1) : v.toFixed(2)).replace(".", ",");
   const fmtUsd = (v) => "$" + Number(v).toFixed(2).replace(".", ",");
@@ -525,9 +545,7 @@ __D3__
       if (p.r.usd != null) {
         p.mult.textContent = isBase ? "×1" : fmtMult(uCost(p.r) / uCost(base));
         p.b.style.setProperty("--w", Math.max(1.2, (uCost(p.r) / uMax) * 100).toFixed(1) + "%");
-        const f = p.r.sub_mult || uFactor[p.r.model] || 1;
-        const subLine = uMode === "sub" && f !== 1 ? " " + (p.r.sub_note || "По лимиту подписки это примерно как {usd} у других моделей Claude (оценка).").replace("{usd}", fmtUsd(uCost(p.r))) : "";
-        p.note.textContent = fmtUsd(p.r.usd) + " за одну задачу теста." + (p.r.extra ? " " + p.r.extra : "") + subLine + " Балл ума " + p.r.score + " из 100." + (off ? " Переплата: " + uName(off) + (off.score > p.r.score ? " умнее (" + off.score + ")" : " такой же по уму") + (uCost(off) < uCost(p.r) ? " и дешевле." : " за те же деньги.") : " Умнее за эти деньги в карточке никого нет.");
+        p.note.textContent = fmtUsd(p.r.usd) + " за одну задачу теста." + (p.r.extra ? " " + p.r.extra : "") + " Балл ума " + p.r.score + " из 100." + (off ? " Переплата: " + uName(off) + (off.score > p.r.score ? " умнее (" + off.score + ")" : " такой же по уму") + (uCost(off) < uCost(p.r) ? " и дешевле." : " за те же деньги.") : " Умнее за эти деньги в карточке никого нет.");
       }
     });
     uLists.forEach((list) => {
@@ -541,7 +559,7 @@ __D3__
       const firstOff = items.find((li) => o(li));
       if (uSort === "value" && firstOff) list.insertBefore(sep, firstOff);
     });
-    uLabels.forEach((l) => { l.dot.style.setProperty("--c", colorOf(base.model)); l.text.textContent = uName(base); });
+    uLabels.forEach((l) => { l.dot.style.setProperty("--c", colorOf(uColorModel(base))); l.text.textContent = uName(base); });
   }
   function buildUsageSlide(g) {
     const slide = el("article", "tips-slide"); slide.id = "usage-" + g.id; slide.setAttribute("aria-label", "Расход: " + g.name);
@@ -554,8 +572,8 @@ __D3__
       const li = el("li"); const priced = r.usd != null; li.dataset.score = String(r.score);
       const b = el("button", "brow"); b.type = "button"; b.setAttribute("aria-expanded", "false");
       b.dataset.key = uKey(r); b.dataset.usd = priced ? String(r.usd) : "";
-      b.style.setProperty("--c", colorOf(r.model));
-      const nm = el("span", "brow-name"); nm.append(dot(r.model, !priced), document.createTextNode(uName(r)), el("span", "brow-tag", "ум " + r.score));
+      b.style.setProperty("--c", colorOf(uColorModel(r)));
+      const nm = el("span", "brow-name"); nm.append(dot(uColorModel(r), !priced), document.createTextNode(uName(r)), el("span", "brow-tag", "ум " + r.score));
       const mult = el("span", "umult" + (priced ? "" : " is-none"), priced ? "" : "цены нет");
       const top = el("span", "brow-top"); top.append(nm, mult);
       const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); if (priced) bar.append(el("i"));
@@ -631,10 +649,9 @@ __D3__
     MODELS.slice().sort((a, b) => Number(a.order) - Number(b.order)).map((m) => ({ id: m.model, label: m.short, model: m.model, slide: buildModelSlide(m) })));
   carousel(document.getElementById("usage-pills"), document.getElementById("usage-track"),
     USAGE.groups.map((g) => ({ id: g.id, label: "Расход · " + g.name, slide: buildUsageSlide(g) })));
-  document.querySelectorAll(".umode .tpill").forEach((btn) => btn.addEventListener("click", () => {
-    if (btn.dataset.mode) uMode = btn.dataset.mode; else uSort = btn.dataset.sort;
-    btn.parentElement.querySelectorAll(".tpill").forEach((x) => x.setAttribute("aria-current", x === btn ? "true" : "false"));
-    document.getElementById("usage-note").hidden = uMode !== "sub";
+  document.querySelectorAll(".umode [data-sort]").forEach((btn) => btn.addEventListener("click", () => {
+    uSort = btn.dataset.sort;
+    btn.parentElement.querySelectorAll(".tpill").forEach((x) => x.setAttribute("aria-current", String(x === btn)));
     refreshUsage();
   }));
   refreshUsage();

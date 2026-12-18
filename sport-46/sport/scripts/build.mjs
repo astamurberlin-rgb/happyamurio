@@ -135,6 +135,7 @@ const timerRules=await read('src/timer-rules.js');
 const timerDial=(await read('src/timer-dial.js'))+'\n'+(await read('src/free-dial.js'))+'\n'+(await read('src/timer-pill.js')),timerDialCss=await read('src/timer-dial.css');
 // Расписание сериями (Астамур 02.12.2026): одна карточка на тренировку, вкладка «Расписание» в Журнале — последним.
 const scheduleHome=await read('src/schedule-home.js'),scheduleHomeCss=await read('src/schedule-home.css');
+const scheduleWidget=await read('src/schedule-widget.js'),scheduleWidgetCss=await read('src/schedule-widget.css');
 const panelGripOverCss=await read('src/panel-grip-over.css');
 const setLine=await read('src/set-line.js'),setLineCss=await read('src/set-line.css');
 const sportJournal=await read('src/sport-journal.js'),sportJournalCss=await read('src/sport-journal.css');
@@ -154,10 +155,10 @@ const labPage=page=>!LAB?page:page.replace(/connect-src [^;]*;/,()=>"connect-src
 const html = labPage(template
   .replace(/<title>[^<]*<\/title>/,()=>'<title>Happy Sport · Update '+sportVersion+'</title>')
   .replace(versionMarkPlace,m=>m+'<span hidden data-app-version="'+sportVersion+'"></span>')
-  .replace('</style>',()=>colorsCss+css+energyCss+sharedCss+experienceCss+timerPrototypeCss+metricCss+exerciseContextCss+timerActionsCss+appearanceCss+settingsLayoutCss+auditSimplifyCss+templateEditorCss+setLineCss+sportJournalCss+measurementsCss+measurementsScreenCss+screensCss+drumCss+periodCss+keyboardCss+designRulesCss+appearanceCarouselsCss+designPassCss+workoutFlowCss+timerDialCss+scheduleHomeCss+panelGripOverCss+'\n</style>')
+  .replace('</style>',()=>colorsCss+css+energyCss+sharedCss+experienceCss+timerPrototypeCss+metricCss+exerciseContextCss+timerActionsCss+appearanceCss+settingsLayoutCss+auditSimplifyCss+templateEditorCss+setLineCss+sportJournalCss+measurementsCss+measurementsScreenCss+screensCss+drumCss+periodCss+keyboardCss+designRulesCss+appearanceCarouselsCss+designPassCss+workoutFlowCss+timerDialCss+scheduleHomeCss+scheduleWidgetCss+panelGripOverCss+'\n</style>')
   .replace('__BOOT__',()=>boot)
   .replace('__SEED__', () => seedText.replaceAll('</', '<\\/'))
-  .replace('__APP__', () => [sportAppLinks,sportIcons,metricField,drumJs,periodJs,scrollLockJs,keyboardJs,selectJs,sportData,app,dock,refinements.replace('__NAV_ICONS__',()=>navIcons),scheduleModel,scheduleCalendarJs,planning,library,rests,pause,countdown,setTime,setSwipe,exerciseHistory,workoutIdentity,energyJs,labText(dataTransfer),setPlan,exerciseConfig,exercisePlayer,quickValueInput,restPill,iconStudioBridge,catalogGroups,planFact,freeTimerJs,sportFoodCounters,releaseNotesShared,happyLinks,labText(releaseNotes),templatePicker,workoutInteractions,exerciseContext,timerActions,appearanceJs,strongNativeCore,strongNativeMappings,strongNativeUI,sportSignIn,sportSample,settingsLayout,auditSimplify,templateEditor,setLine,sportJournal,measurementsScreen,timerRules,deleteRules,sheetRules,appearanceCarousels,designPass,workoutFlow,timerDial,scheduleHome,activitiesCatalog].join('\n'))
+  .replace('__APP__', () => [sportAppLinks,sportIcons,metricField,drumJs,periodJs,scrollLockJs,keyboardJs,selectJs,sportData,app,dock,refinements.replace('__NAV_ICONS__',()=>navIcons),scheduleModel,scheduleCalendarJs,planning,library,rests,pause,countdown,setTime,setSwipe,exerciseHistory,workoutIdentity,energyJs,labText(dataTransfer),setPlan,exerciseConfig,exercisePlayer,quickValueInput,restPill,iconStudioBridge,catalogGroups,planFact,freeTimerJs,sportFoodCounters,releaseNotesShared,happyLinks,labText(releaseNotes),templatePicker,workoutInteractions,exerciseContext,timerActions,appearanceJs,strongNativeCore,strongNativeMappings,strongNativeUI,sportSignIn,sportSample,settingsLayout,auditSimplify,templateEditor,setLine,sportJournal,measurementsScreen,timerRules,deleteRules,sheetRules,appearanceCarousels,designPass,workoutFlow,timerDial,scheduleHome,scheduleWidget,activitiesCatalog].join('\n'))
   .replace('</body>', () => `<!-- Phosphor Icons license\n${license.replaceAll('\r\n', '\n')}\n--></body>`));
 // Всё собранное: путь внутри папки выпуска → текст.
 const files=new Map([['index.html',html]]);

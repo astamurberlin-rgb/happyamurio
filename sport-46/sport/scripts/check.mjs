@@ -58,7 +58,7 @@ console.log('Passed: pointer swipe/cancel behavior.');
  for(const t of rec){assert.equal(t.favorite,false);assert.ok(['warmup','main','cooldown'].every(p=>t.items.some(i=>i[1]===p)));for(const [id,,count] of t.items){assert.ok(ids.has(id),id);assert.ok(count>0&&count<=50)}}
  const lc=createContext({console,Date,Math,document:{addEventListener(){}}});
  lc.muscleMap=await (await import('./seed.mjs')).loadMuscles();
- for(const e of seed.exercises)assert.ok(lc.muscleMap[e.id]?.length,'Missing muscle groups: '+e.id);
+ for(const e of seed.exercises)assert.ok(lc.muscleMap[e.id]?.length||(e.kind==='rest'&&Array.isArray(lc.muscleMap[e.id])),'Missing muscle groups: '+e.id);
  lc.recommendations=rec;lc.SEED=seed;
  runInContext(`var baseTemplates=[{id:'personal',title:'Мой шаблон',kind:'gym',items:[]}],state={templates:[],active:null},libraryTab='exercises',query='',baseView='library';var templates=()=>[...baseTemplates,...state.templates],clone=x=>JSON.parse(JSON.stringify(x)),filteredExercises=()=>[{id:'swimming'},{id:'barbell-row'}],renderLibrary=()=>'',renderTemplateItems=()=>'',renderTemplateCard=()=>'',assignExercise=()=>{},editTemplate=()=>{},customExercise=()=>{},exercise=()=>null,render=()=>{},persist=()=>{};function startWorkout(id){if(state.active)return;const t=templates().find(t=>t.id===id);state.active={exercises:t.items.map(([id,phase,n])=>({id,phase,sets:Array.from({length:n},()=>({reps:10,seconds:0,done:false}))}))}}`,lc);
  lc.fixtures=seed.exercises.filter(e=>['swimming','barbell-row'].includes(e.id));

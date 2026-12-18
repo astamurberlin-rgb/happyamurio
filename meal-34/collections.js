@@ -29,13 +29,14 @@ const catalogs=[
  {id:'HOME',source:'HM',name:'Домашние блюда',image:'meal-img/cover-tl-2.jpg',tag:'Кухни мира',count:'12 блюд',description:'Супы с фрикадельками, свадебный суп и пирожки: русская и немецкая домашняя кухня.',preview:'home'},   // 23.11.2026: блюда — из каталога home (data/home-1.0.json), как у «Кавказской кухни»
  {id:'DESSERT',name:'Десерты мира',image:'images/desserts.jpg',tag:'Дополнительный каталог',count:'103 карточки',description:'От крема каталана до чизкейка. Любимые сладости в одном поиске.',preview:'desserts'},
  {id:'PRESERVE',name:'Сладкие заготовки',image:'images/preserves.jpg',tag:'Дополнительный каталог',count:'27 позиций',description:'От кизилового варенья до цукатов. Варенья, джемы, компоты и фрукты в сиропе в одном поиске.',preview:'preserves'},
- {id:'GAME',name:'Дичь',image:'images/game.jpg',tag:'Дополнительный каталог',count:'131 позиция',description:'От оленины и кабана до вальдшнепа и белой куропатки. Вся дичь и блюда из неё в одном поиске.',preview:'game',keywords:'дичь охота оленина косуля лось кабан заяц утка фазан куропатка вальдшнеп перепел'},   // 11.12.2026: платный каталог, без покупки не ищется
+ {id:'GAME',name:'Дичь',image:'images/game.jpg',tag:'Дополнительный каталог',count:'141 позиция',description:'От оленины и кабана до вальдшнепа и белой куропатки, копчёная дичь. Вся дичь и блюда из неё в одном поиске.',preview:'game',keywords:'дичь охота оленина косуля лось кабан заяц утка фазан куропатка вальдшнеп перепел'},   // 11.12.2026: платный каталог, без покупки не ищется
  {id:'HM',name:'Happy Meal',image:'meal-img/cover-tl-2.jpg',tag:'Кухни и рецепты',description:'Кухни народов мира'},
  {id:'BLS',name:'BLS · Германия',image:'meal-img/cover-bf-1.jpg',tag:'Основной каталог',description:'Продукты и пищевой состав из таблиц Max Rubner-Institut.',base:true},
  {id:'USDA',name:'USDA · США',image:'meal-img/cover-sn-1.jpg',tag:'Основной каталог',description:'Пищевой состав продуктов FoodData Central · SR Legacy.',base:true},
  {id:'MEXT',name:'MEXT · Япония',image:'meal-img/cover-dn-1.jpg',tag:'Основной каталог',description:'Японские таблицы пищевого состава. Названия на трёх языках.',base:true},
  {id:'KFCT',name:'KFCT · Южная Корея',image:'images/kfct.jpg',tag:'Основной каталог',description:'Корейская таблица состава: кимчи, пулькоги, рис и азиатская груша. Названия на трёх языках.',base:true},
- {id:'CIQUAL',name:'Ciqual · Франция',image:'meal-img/cover-dn-1.jpg',tag:'Основной каталог',description:'Французская таблица состава продуктов Anses.',base:true}
+ {id:'CIQUAL',name:'Ciqual · Франция',image:'meal-img/cover-dn-1.jpg',tag:'Основной каталог',description:'Французская таблица состава продуктов Anses.',base:true},
+ {id:'COFID',name:'CoFID · Великобритания',image:'meal-img/r7.jpg',tag:'Основной каталог',description:'Британская таблица состава продуктов и блюд.',base:true}
 ];
 /* Meal 32: отметки «Куплено» — в дневнике аккаунта (DB.purchases, документ setup общего модуля), а не в памяти браузера */
 function purchases(){const x=root.DB&&root.DB.purchases;return x&&typeof x==='object'&&!Array.isArray(x)?x:{}}

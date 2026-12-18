@@ -1,0 +1,118 @@
+/* Виджет «Расписание» под «Начать» (Астамур 12.12.2026, концепт A). Только токены. */
+.sw{margin:var(--happy-space-10) 0 var(--happy-space-16);padding:var(--happy-space-16)!important;display:flex;flex-direction:column;gap:var(--happy-space-12)}
+.sw-head{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-text-button-zone)}
+.sw-title{display:flex;align-items:center;gap:var(--happy-space-8);font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sw-title .icon{width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sw-link{display:inline-flex;align-items:center;gap:var(--happy-space-4);font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink);background:none;border:0;padding:0;min-height:var(--happy-size-text-button-zone)}
+.sw-link .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
+.sw-native{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;opacity:0;cursor:pointer;font-size:var(--happy-type-body-size);appearance:none;-webkit-appearance:none}
+.sw-next{display:flex;flex-direction:column;gap:var(--happy-space-3)}
+.sw-next small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sw-next b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink)}
+.sw-actions{display:flex;gap:var(--happy-space-8)}
+.sw-actions .button{flex:1;min-height:var(--happy-size-pill)!important;height:var(--happy-size-pill);display:flex;align-items:center;justify-content:center}
+
+.sw-move{position:relative}
+/* Форма расписания внутри виджета: без отступа сверху, «Сохранить» во всю ширину. */
+.sw-form{margin:0}
+.sw-form .schedule-save{width:100%;margin-top:var(--happy-space-12)}
+/* Поля формы — как в листе «Расписание»: правила `.sheet .plan-…` в design-rules.css действуют и на `.sw` (Астамур 12.12.2026). */
+.sw .plan-fields{margin-top:0;padding-top:0}
+/* Узкий виджет (расписание есть, свёрнуто): одна строка — значок, дни и время, ближайшая, стрелка. Нажатие раскрывает. */
+.sw-narrow{padding:0!important;gap:0}
+.sw-bar{display:flex;align-items:center;gap:var(--happy-space-12);width:100%;min-height:var(--happy-size-list-row);padding:var(--happy-space-10) var(--happy-space-16);border:0;background:none;color:var(--happy-ink);font:inherit;text-align:left;cursor:pointer}
+.sw-bar>.icon{flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon)}
+.sw-bar>.icon:last-child{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size);margin-left:auto}
+.sw-summary-text{display:flex;flex-direction:column;gap:var(--happy-space-3);min-width:0}
+.sw-summary-text b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
+.sw-summary-text small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+/* В раскрытом виде «Расписание ⌄» сворачивает обратно. */
+.sw-fold{background:none;border:0;padding:0;font:inherit;font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight);color:var(--happy-ink);cursor:pointer;min-height:var(--happy-size-text-button-zone)}
+.sw-fold .icon:last-child{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size);transform:rotate(90deg)}
+/* Календарь в виджете (Астамур 12–15.12.2026): «Один раз | Календарь», неделя полосой и месяц, карточки дней вбок. */
+.sw-form .plan-repeat{display:none}
+.sw-cal{display:flex;flex-direction:column;gap:var(--happy-space-12)}
+.sw-calbox{display:flex;flex-direction:column;gap:var(--happy-space-8);touch-action:pan-x}
+.sw-month{display:flex;align-items:center;justify-content:space-between;min-height:var(--happy-size-text-button-zone)}
+.sw-month b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
+.sw-month small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sw-month .icon-btn{width:var(--happy-size-icon-button);height:var(--happy-size-icon-button);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink);padding:0}
+.sw-month .icon-btn .icon{width:var(--happy-type-small-heading-size);height:var(--happy-type-small-heading-size)}
+.sw-month .icon-btn:first-child .icon{transform:rotate(180deg)}
+.sw-month .icon-btn:disabled{opacity:.4}
+.sw-grid{display:grid;grid-template-columns:repeat(7,1fr);row-gap:var(--happy-space-10);justify-items:center;text-align:center}
+.sw-wd{font:inherit;font-size:var(--happy-type-tab-label-size);color:var(--happy-muted);background:none;border:0;padding:0 0 var(--happy-space-4);min-width:var(--happy-size-pill-inner)}
+.sw-day{width:100%;max-width:var(--happy-size-pill-inner);aspect-ratio:1;border-radius:var(--happy-radius-pill);display:grid;place-items:center;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:var(--happy-type-body-size);padding:0;cursor:pointer;position:relative}
+.sw-day:disabled{opacity:.4}
+.sw-day.is-today{box-shadow:inset 0 0 0 var(--happy-size-select-rule) var(--happy-ink)}
+.sw-day.is-series{box-shadow:inset 0 0 0 var(--happy-size-select-rule) var(--happy-line);background:var(--happy-glass)}
+.sw-day.is-on{background:var(--happy-day-on-bg);color:var(--happy-accent-ink);font-weight:var(--happy-type-row-weight)}
+.sw-weeks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.sw-weeks::-webkit-scrollbar{display:none}
+.sw-weeks .sw-grid{flex:0 0 100%;scroll-snap-align:start}
+.sw-grip{align-self:stretch;height:var(--happy-size-sheet-handle-zone);border:0;background:none;display:grid;place-items:center;padding:0;cursor:pointer;touch-action:none}
+.sw-grip i{width:var(--happy-size-sheet-handle-w);height:var(--happy-size-sheet-handle-h);border-radius:var(--happy-radius-pill);background:var(--happy-stepper-line)}
+.sw-label{margin:0;font-size:var(--happy-type-group-heading-size);font-weight:var(--happy-type-group-heading-weight)}
+.sw-hint{margin:0;font-size:var(--happy-type-caption-size);color:var(--happy-muted);text-align:center}
+.sw-series{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);padding:var(--happy-space-10) var(--happy-space-12);border:var(--happy-size-select-rule) solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg)}
+.sw-series span{display:flex;flex-direction:column;gap:var(--happy-space-3);min-width:0}
+.sw-series small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sw-series b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
+.sw-cal .icon-btn{flex:none;width:var(--happy-size-pill-inner);height:var(--happy-size-pill-inner);display:grid;place-items:center;border:0;background:none;color:inherit;padding:0}
+.sw-more{margin-top:auto;min-height:var(--happy-size-pill)!important;width:100%}
+.sw-cal .schedule-save{width:100%}
+/* Занятие в карточке дня — как форма «Один раз»: подписи, поля во всю ширину, строки в рамке поля. */
+.sw-mine{display:flex;flex-direction:column;gap:var(--happy-space-8)}
+.sw-fl{display:flex;flex-direction:column;gap:var(--happy-space-8);font-size:var(--happy-type-group-heading-size);font-weight:var(--happy-type-group-heading-weight)}
+.sw .sw-fl .ru-date,.sw .sw-fl .ru-date>input,.sw-fl input{height:var(--happy-size-field)!important}
+.sw-fl input{width:100%;border:var(--happy-size-select-rule) solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg);color:var(--happy-ink);font:inherit;font-size:var(--happy-type-body-size);font-weight:var(--happy-type-row-weight);text-align:center;color-scheme:dark}
+.sw-fl .ru-date-text{font-size:var(--happy-type-body-size)!important;font-weight:var(--happy-type-row-weight)!important}
+.sw-rows{display:flex;flex-direction:column;border:var(--happy-size-select-rule) solid var(--happy-field-line);border-radius:var(--happy-radius-field);background:var(--happy-field-bg);margin-top:var(--happy-space-4)}
+.sw-row{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-12);min-height:var(--happy-size-field);padding:0 var(--happy-space-16);font-size:var(--happy-type-body-size);font-weight:var(--happy-type-body-weight)}
+.sw-row+.sw-row{border-top:var(--happy-size-select-rule) solid var(--happy-select-divider)}
+.sw-row>span{flex:none}
+.sw-row b{font-weight:var(--happy-type-row-weight)}
+.sw-row select,.sw-row input{flex:1;min-width:0;height:var(--happy-size-field);border:0;background:none;color:var(--happy-ink);font:inherit;font-weight:var(--happy-type-row-weight);text-align:right;text-align-last:right;padding:0;appearance:none;-webkit-appearance:none;color-scheme:dark}
+.sw-row input::placeholder{color:var(--happy-field-placeholder);font-weight:var(--happy-type-body-weight)}
+.sw-row select option{color:initial}
+.sw-fl .ru-date,.sw-fl input,.sw-row select,.sw-row input{max-width:100%;box-sizing:border-box}
+/* 15.12 (Астамур): в строке «Напоминание» без стрелок выбора. */
+.sw-row select{appearance:none!important;-webkit-appearance:none!important;background-image:none!important;padding-right:0!important}
+/* 15.12 (Астамур, «Кольца»): точка — в этот день есть другая тренировка; обводка — день открытой карточки. */
+.sw-day.is-busy::after{content:"";position:absolute;bottom:var(--happy-space-3);left:50%;width:var(--happy-space-4);height:var(--happy-space-4);transform:translateX(-50%);border-radius:var(--happy-radius-pill);background:currentColor}
+.sw-day.is-view{outline:var(--happy-size-select-rule) solid var(--happy-ink);outline-offset:var(--happy-space-3)}
+.sw-weeks{padding:var(--happy-space-4) 0}
+/* 15.12 (Астамур, «А · Все тренировки дня»): занятия выбранного дня списком; карточка свёрнута до названия и времени. */
+.sw-list{display:flex;flex-direction:column;gap:var(--happy-space-8)}
+.sw-item{position:relative;border-radius:var(--happy-radius-card-sport);overflow:hidden}
+.sw-item.is-dragging{z-index:2;overflow:visible}
+.sw-acts{position:absolute;inset:0;display:flex;justify-content:flex-end;align-items:flex-start;gap:var(--happy-space-8);padding-top:var(--happy-space-10);opacity:0;pointer-events:none}
+.sw-item.is-swiping .sw-acts,.sw-item.is-swiped .sw-acts{opacity:1;pointer-events:auto}
+/* Пилюли действий — как «Убрать» в дизайн-системе (смахивание): высота 44, 14 · 700, скругление пилюли. */
+.sw-acts button{flex:none;height:var(--happy-size-swipe-pill);padding:0 var(--happy-space-16);border:0;border-radius:var(--happy-radius-pill);font:inherit;font-size:var(--happy-type-swipe-action-size);font-weight:var(--happy-type-swipe-action-weight);white-space:nowrap}
+.sw-act-rep{background:var(--happy-day-on-bg);color:var(--happy-accent-ink)}
+.sw-act-del{background:var(--happy-danger);color:var(--happy-ink)}
+.sw-itemcard{position:relative;display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-10) var(--happy-space-16);border:var(--happy-size-select-rule) solid var(--happy-line);border-radius:var(--happy-radius-card-sport);background:var(--happy-glass);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass));transform:translateX(var(--sw-swipe,0));transition:transform var(--happy-motion-swipe-back)}
+.sw-item.is-swiping .sw-itemcard{transition:none}
+.sw-itemcard.is-open{padding-bottom:var(--happy-space-16)}
+.sw-itemhead{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);min-height:var(--happy-size-pill);touch-action:pan-y}
+.sw-itemname{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--happy-space-3);border:0;background:none;padding:0;color:var(--happy-ink);font:inherit;text-align:left;cursor:pointer}
+.sw-itemname b{font-size:var(--happy-type-row-size);font-weight:var(--happy-type-row-weight)}
+.sw-itemname small{font-size:var(--happy-type-caption-size);color:var(--happy-muted)}
+.sw-handle{flex:none;width:var(--happy-size-pill);height:var(--happy-size-pill);display:grid;place-items:center;color:var(--happy-ink);cursor:grab;touch-action:none}
+.sw-handle .icon{width:var(--happy-size-drag-icon);height:var(--happy-size-drag-icon)}
+.sw-item.is-locked .sw-itemcard{background:var(--happy-select-hover)}
+/* 16.12 (Астамур, вариант 2 · А): в «Календаре» раздел без общей карточки — календарь в своей карточке,
+   занятия дня под ней тем же стеклом, что упражнения, и берут цвет фона. «Ещё занятие» без пунктира, строкой с плюсом. */
+.sw.is-cal{padding:0!important;background:none;border:0;box-shadow:none}
+.sw-calcard{display:flex;flex-direction:column;gap:var(--happy-space-12);padding:var(--happy-space-16)!important;margin:0}
+.sw-cal .sw-more{background:none!important;border:0!important;box-shadow:none!important}
+/* Переключатель «Один раз · Неделя · значок» — пилюли журнала (shared/happy-period.css), растянуты во всю ширину. */
+.sw .sw-seg{display:flex;width:100%}
+.sw .sw-seg button{flex:1 1 0}
+/* 16.12 (Астамур): стрелка раскрытого «Расписания» у правого края, на том же месте, что в свёрнутом виде. */
+.sw-head>.sw-fold{flex:1;width:100%}
+.sw-fold .icon:last-child{margin-left:auto}
+/* Плавное раскрытие и сворачивание карточки занятия (swSmooth), скорость как у листа. */
+.sw-itemcard.is-folding{overflow:hidden;transition:height var(--happy-motion-sheet) var(--happy-ease-sheet)}
+@media (prefers-reduced-motion:reduce){.sw-itemcard.is-folding{transition:none}}
