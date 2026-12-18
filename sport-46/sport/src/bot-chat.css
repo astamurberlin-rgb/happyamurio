@@ -47,9 +47,9 @@ body:has(.sc-sug:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var
 .sc-compose .sc-field textarea::placeholder{color:rgba(255,255,255,.5);opacity:1}
 .sc-msg.sc-pic{padding:var(--happy-space-4);background:var(--happy-chat-mine-bg)}
 .sc-msg.sc-pic img{display:block;width:216px;max-width:100%;max-height:280px;object-fit:cover;border-radius:18px 18px 2px 18px}
-/* Астамур 18.12: в открытом чате виджет перерыва и таймер — кружком выше строки ввода, идут дальше; переписка не уходит под кружок */
-body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--sc-pill-bottom));--sc-pill-bottom:var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-12)}
-body.sport-chat-on.sc-kb :is(#rest-pill-root,#free-timer-root){--sc-pill-bottom:var(--sc-kb,0px) + var(--happy-space-8) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-12)}
+/* Астамур 18.12: в открытом чате виджет перерыва и любой таймер — кружком выше строки ввода (зазор 20: «чуть выше»), идут дальше; переписка не уходит под кружок */
+body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--sc-pill-bottom))!important;--sc-pill-bottom:var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-20)}
+body.sport-chat-on.sc-kb :is(#rest-pill-root,#free-timer-root){--sc-pill-bottom:var(--sc-kb,0px) + var(--happy-space-8) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-20)}
 body.sport-chat-on:has(#rest-pill-root:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-size-list-row) + var(--happy-space-12) * 2)}
 /* Запись голосом — как в Meal: вместо поля полоса 44 (слева 12, справа 8) с волной и «Слушаю…» 16 · 700 белым,
    «Отправить» — белый квадрат «Стоп» и пульсирует кольцом, камера — 50 %. */
