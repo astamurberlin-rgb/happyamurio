@@ -83,11 +83,12 @@
  /* Астамур 18.12: виджет перерыва и таймер в открытом чате сворачиваются в кружок и продолжают идти; закрыл чат — как было */
  const PILLS='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
  let watch=null,unfolded=false;
- function curl(){if(!unfolded)document.querySelectorAll(PILLS).forEach(p=>p.classList.add('is-mini'));}
+ function curl(){if(!unfolded)document.querySelectorAll(PILLS).forEach(p=>{if(!p.classList.contains('is-mini'))p.classList.add('is-mini');});}
  function fold(on){
   if(on){
    if(miniBefore==null)miniBefore=typeof tpillMini!=='undefined'&&tpillMini;curl();
-   if(!watch){watch=new MutationObserver(curl);for(const id of ['rest-pill-root','free-timer-root']){const r=document.getElementById(id);if(r)watch.observe(r,{childList:true,subtree:true});}}
+   // плашки пересоздаются и появляются уже при открытом чате (таймер упражнения, перерыв) — следим за всей страницей
+   if(!watch){watch=new MutationObserver(curl);watch.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}
   }else{
    watch?.disconnect();watch=null;
    unfolded=false;document.querySelectorAll(PILLS).forEach(p=>{if(!miniBefore)p.classList.remove('is-mini');});miniBefore=null;
