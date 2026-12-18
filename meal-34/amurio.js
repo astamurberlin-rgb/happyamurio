@@ -108,7 +108,7 @@ function outcome(tr,html){
 function show(chat,slot,html,ctx){
  chat.busy--;
  var i=chat.msgs.indexOf(slot);if(i<0)return;
- chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};
+ chat.msgs[i]={id:slot.id,who:'bot',kind:'reply',html:html};if(slot.turn)chat.msgs[i].haikuTurn=slot.turn.id;   /* журнал разговоров (bot-journal.js) связывает ответ с разбором Haiku */
  var say=NOTE.length?NOTE.join('. ').replace(/ в \d\d:\d\d/g,'')+'.':'';
  if(slot.turn)outcome(slot.turn,html);
  if(chat===D)ctx.render();
