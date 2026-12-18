@@ -107,8 +107,16 @@
   if(ev.target.closest?.('.floating-rest-pill.is-mini'))unfolded=true;
   else if(unfolded&&!ev.target.closest?.('.floating-rest-pill,#timer-actions-root')){unfolded=false;curl();}},true);
  // вкладки нижнего меню при открытом чате: чат закрывается, вкладка открывается как обычно (Астамур 18.12: «перейти на другие страницы нельзя»)
- document.addEventListener('click',ev=>{if(root&&!root.hidden&&ev.target.closest?.('[data-action="navigate"]'))close();},true);   // сам кружок раскрывает timer-pill.js
- function open(){build();root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();field.focus({preventScroll:true});}
+ document.addEventListener('click',ev=>{if(ev.target.closest?.('[data-action="navigate"]')){parked=false;if(root&&!root.hidden)close();}},true);   // сам кружок раскрывает timer-pill.js
+ function open(quiet){build();parked=false;root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();if(!quiet)field.focus({preventScroll:true});}
+ /* Астамур 18.12: таймер, раскрытый из виджета при открытом чате, — на весь экран, как без чата; закрыл таймер — снова чат.
+    Пока таймер открыт, чат убран (переписка сохраняется). */
+ let parked=false;
+ function watchTimer(){const m=document.getElementById('modal-root');if(!m)return setTimeout(watchTimer,500);
+  new MutationObserver(()=>{const t=!!m.querySelector('.td-root');
+   if(t&&root&&!root.hidden){close();parked=true;}
+   else if(!t&&parked)open(true);}).observe(m,{childList:true,subtree:true});}
+ watchTimer();
  function close(){if(!root)return;window.SportBotVoice?.stop();root.hidden=true;document.body.classList.remove('sport-chat-on');fold(false);field.blur();}
  function greet(){bubble('Привет, давай запишем подход.');}
 
