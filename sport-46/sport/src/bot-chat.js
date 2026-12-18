@@ -274,6 +274,6 @@
  let live=null;
  function liveSet(t){if(!t)return;if(!live){live=bubble(t,true);live.classList.add('sc-live');}else{live.textContent=t;thread.scrollTop=thread.scrollHeight;}}
  function liveDrop(){live?.remove();live=null;}
- function note(t){const b=bubble('');hint(b,t);}
+ function note(t){const last=thread.lastElementChild;if(last&&last.dataset.note===t)return;const b=bubble('');b.dataset.note=t;hint(b,t);}   // одна и та же подсказка подряд — один раз
  window.SportBotChat={open,close,say,lastReply,liveSet,liveDrop,note,isOpen:()=>!!root&&!root.hidden};
 })();
