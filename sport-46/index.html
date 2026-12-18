@@ -15067,7 +15067,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
  const BOT=window.HappySportBot;if(!BOT)return;
  const R=()=>window.HappySportSpeechData.replies;
  const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
- let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0,miniBefore=null;
+ let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0;
  const undo=[];
 
  function build(){
@@ -15105,6 +15105,12 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
    field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));say(t);});
   kb();
   root.querySelector('[data-sc-close]').addEventListener('click',close);
+  // чёрточку или заголовок потянуть вниз — чат закрывается, как лист; Esc — тоже
+  let pull=null;
+  root.addEventListener('pointerdown',ev=>{if(ev.target.closest('.grip,.sc-top')&&!ev.target.closest('button:not(.grip)'))pull={id:ev.pointerId,y:ev.clientY};});
+  root.addEventListener('pointerup',ev=>{const g=pull;pull=null;if(g&&g.id===ev.pointerId&&ev.clientY-g.y>60)close();});
+  root.addEventListener('pointercancel',()=>{pull=null;});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&root&&!root.hidden&&!document.querySelector('.overlay:not(:empty)')){ev.preventDefault();close();}});
   clear.addEventListener('click',()=>{thread.innerHTML='';pending=null;clear.hidden=true;greet();});
  }
  /* Подсказки над строкой, как в Meal: пишешь «жи» — «жим лёжа»; после числа — «кг / раз / мин». Нажал — слово дописано. */
@@ -15142,19 +15148,25 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
  /* Астамур 18.12: виджет перерыва и таймер в открытом чате сворачиваются в кружок и продолжают идти; закрыл чат — как было */
  const PILLS='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
  let watch=null,unfolded=false;
- function curl(){if(!unfolded)document.querySelectorAll(PILLS).forEach(p=>{if(!p.classList.contains('is-mini'))p.classList.add('is-mini');});}
+ // кружком делаем только то, что было раскрыто, и помечаем: закрыли чат — снимаем ровно свои метки
+ function curl(){if(!unfolded)document.querySelectorAll(PILLS).forEach(p=>{if(!p.classList.contains('is-mini')){p.classList.add('is-mini');p.dataset.scFolded='';}});}
  function fold(on){
   if(on){
-   if(miniBefore==null)miniBefore=typeof tpillMini!=='undefined'&&tpillMini;curl();
+   curl();
    // плашки пересоздаются и появляются уже при открытом чате (таймер упражнения, перерыв) — следим за всей страницей
    if(!watch){watch=new MutationObserver(curl);watch.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}
   }else{
    watch?.disconnect();watch=null;
-   unfolded=false;document.querySelectorAll(PILLS).forEach(p=>{if(!miniBefore)p.classList.remove('is-mini');});miniBefore=null;
+   unfolded=false;document.querySelectorAll(PILLS).forEach(p=>{if('scFolded' in p.dataset){p.classList.remove('is-mini');delete p.dataset.scFolded;}});
   }
  }
  // тап по кружку в чате — плашка раскрывается и остаётся раскрытой до закрытия чата
- window.addEventListener('pointerdown',ev=>{if(document.body.classList.contains('sport-chat-on')&&ev.target.closest?.('.floating-rest-pill.is-mini'))unfolded=true;},true);   // сам кружок раскрывает timer-pill.js
+ // тап по кружку — раскрыть; тап мимо раскрытой плашки — снова кружок (Астамур 18.12: «раскрою — обратно не возвращается»)
+ window.addEventListener('pointerdown',ev=>{if(!document.body.classList.contains('sport-chat-on'))return;
+  if(ev.target.closest?.('.floating-rest-pill.is-mini'))unfolded=true;
+  else if(unfolded&&!ev.target.closest?.('.floating-rest-pill,#timer-actions-root')){unfolded=false;curl();}},true);
+ // вкладки нижнего меню при открытом чате: чат закрывается, вкладка открывается как обычно (Астамур 18.12: «перейти на другие страницы нельзя»)
+ document.addEventListener('click',ev=>{if(root&&!root.hidden&&ev.target.closest?.('[data-action="navigate"]'))close();},true);   // сам кружок раскрывает timer-pill.js
  function open(){build();root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();field.focus({preventScroll:true});}
  function close(){if(!root)return;window.SportBotVoice?.stop();root.hidden=true;document.body.classList.remove('sport-chat-on');fold(false);field.blur();}
  function greet(){bubble('Привет, давай запишем подход.');}
