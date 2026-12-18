@@ -18,11 +18,22 @@
   root.innerHTML='<button type="button" class="grip" data-sc-close aria-label="Закрыть чат"></button>'+
    '<header class="sc-top"><h1 id="sport-chat-title">Чат тренировки</h1><button type="button" class="sc-clear" hidden>Очистить</button></header>'+
    '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>'+
-   '<form class="sc-compose" data-happy-kb-bar><input aria-label="Сообщение" placeholder="Например: присед 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" enterkeyhint="send"><button type="submit" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg></button></form>';
+   '<form class="sc-compose" data-happy-kb-bar><input type="file" class="sc-photo" accept="image/*" tabindex="-1" aria-hidden="true">'+
+   '<button type="button" class="sc-cb sc-cam" aria-label="Фото в чат"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>'+
+   '<div class="sc-field"><textarea aria-label="Сообщение" rows="1" data-happy-grow placeholder="Например: жим 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" enterkeyhint="send"></textarea></div>'+
+   '<button type="submit" class="sc-cb sc-send mlMic" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg></button></form>';
   document.body.append(root);
-  thread=root.querySelector('.sc-thread');field=root.querySelector('input');send=root.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');
+  thread=root.querySelector('.sc-thread');field=root.querySelector('textarea');send=root.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');
   field.addEventListener('input',()=>{send.disabled=!field.value.trim();});
-  root.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();const t=field.value.trim();if(!t)return;field.value='';send.disabled=true;say(t);});
+  field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();root.querySelector('form').requestSubmit();}});
+  // фото в чат (Астамур 18.12: «пусть будут, может, у человека вопрос») — только в переписке, в тренировку не пишется
+  const photo=root.querySelector('.sc-photo');
+  root.querySelector('.sc-cam').addEventListener('click',()=>photo.click());
+  photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;photo.value='';turn++;lockChoices();
+   const box=document.createElement('div');box.className='sc-msg sc-mine sc-pic';const img=document.createElement('img');img.alt='Фото';img.src=URL.createObjectURL(f);box.append(img);thread.append(box);clear.hidden=false;
+   img.onload=()=>{thread.scrollTop=thread.scrollHeight;};
+   bubble('Фото осталось в переписке. Подход скажи или напиши словами, например «присед 60 на 10».');});
+  root.querySelector('form').addEventListener('submit',ev=>{ev.preventDefault();const t=field.value.trim();if(!t)return;field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));say(t);});
   root.querySelector('[data-sc-close]').addEventListener('click',close);
   clear.addEventListener('click',()=>{thread.innerHTML='';pending=null;clear.hidden=true;greet();});
  }
