@@ -1,0 +1,351 @@
+/* Чат бота Sport (задание 1 «Запись подходов», шаг Б, 18.12.2026; Астамур: «Интерфейс тот же, что и в Meal и Day»).
+   Вид — раздел «Чат» дизайн-системы, как чат Day: заголовок и «Очистить», облачка бота слева, свои справа, строка ввода
+   над нижним меню. Голос — диктовка клавиатуры телефона: микрофон открывает чат и ставит курсор в поле.
+   Разбор фразы — bot/parse.js (HappySportBot), словарь — bot/words-ru.js. Запись идёт через настоящие функции тренировки:
+   новая тренировка — startWorkout, новое упражнение — pickExercise, подход — первый неотмеченный, отметка — toggleWorkoutSetDone
+   (перерыв стартует, как от птички). «Отменить» возвращает тренировку к виду до фразы. */
+(()=>{
+ const BOT=window.HappySportBot;if(!BOT)return;
+ const R=()=>window.HappySportSpeechData.replies;
+ const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0;
+ const undo=[];
+
+ function build(){
+  if(root)return;
+  root=document.createElement('section');root.className='panel-screen sc-screen';root.id='sport-chat';root.hidden=true;
+  root.setAttribute('role','dialog');root.setAttribute('aria-labelledby','sport-chat-title');
+  root.innerHTML='<button type="button" class="grip" data-sc-close aria-label="Закрыть чат"></button>'+
+   '<header class="sc-top"><h1 id="sport-chat-title">Чат тренировки</h1><button type="button" class="sc-clear" hidden>Очистить</button></header>'+
+   '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>';
+  /* строка ввода — вне листа, как в Meal: лист со сдвигом и рамкой не сбивает отступы (по бокам 14, снизу 86) */
+  form=document.createElement('form');form.className='sc-compose';form.setAttribute('data-happy-kb-bar','');
+  form.innerHTML='<div class="sc-sug" aria-label="Подсказки"></div><div class="sc-row">'+
+   '<input type="file" class="sc-photo" accept="image/*" capture="environment" tabindex="-1" aria-hidden="true">'+
+   '<button type="button" class="sc-cb sc-cam" aria-label="Фото в чат"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>'+
+   '<div class="sc-field"><div class="sc-rec" role="status"><span class="sc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sc-stage">Секунду…</span></div><textarea aria-label="Сообщение" rows="1" data-happy-grow placeholder="Например: жим 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea></div>'+
+   '<button type="submit" class="sc-cb sc-send mlMic is-empty" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg><svg class="sc-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2"/></svg></button></div>';
+  document.body.append(root,form);
+  thread=root.querySelector('.sc-thread');field=form.querySelector('textarea');send=form.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');sug=form.querySelector('.sc-sug');
+  const sync=()=>{send.classList.toggle('is-empty',!field.value.trim());suggest();};
+  field.addEventListener('input',sync);field.addEventListener('focus',sync);field.addEventListener('blur',()=>setTimeout(sync,160));
+  field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();form.requestSubmit();}});
+  // «Отправить» и подсказки не забирают курсор из поля: клавиатура после отправки остаётся (дизайн-система, как в Meal)
+  for(const t of ['pointerdown','mousedown']){send.addEventListener(t,ev=>{if(document.activeElement===field)ev.preventDefault();});sug.addEventListener(t,ev=>{if(ev.target.closest('[data-word]'))ev.preventDefault();});}
+  sug.addEventListener('click',ev=>{const b=ev.target.closest('[data-word]');if(!b)return;field.value=field.value.replace(/\S*$/,b.dataset.word)+' ';field.focus();sync();});
+  // фото в чат (Астамур 18.12: «пусть будут, может, у человека вопрос») — только в переписке, в тренировку не пишется; сразу камера, как в Meal
+  const photo=form.querySelector('.sc-photo');
+  form.querySelector('.sc-cam').addEventListener('click',()=>{window.SportBotVoice?.on()&&window.SportBotVoice.stop();photo.click();});
+  photo.addEventListener('change',()=>{const f=photo.files&&photo.files[0];if(!f)return;photo.value='';turn++;lockChoices();
+   const box=document.createElement('div');box.className='sc-msg sc-mine sc-pic';const img=document.createElement('img');img.alt='Фото';img.src=URL.createObjectURL(f);box.append(img);thread.append(box);clear.hidden=false;
+   img.onload=()=>{thread.scrollTop=thread.scrollHeight;};
+   bubble('Фото осталось в переписке. Подход скажи или напиши словами, например «присед 60 на 10».');});
+  // свой текст — отправить; пустое поле — запись голосом (как в Meal), где речь не распознаётся — курсор в поле
+  form.addEventListener('submit',ev=>{ev.preventDefault();const t=field.value.trim();
+   if(!t){const v=window.SportBotVoice;if(v?.can()&&!v.on()){field.blur();v.start();}else field.focus();return;}
+   field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));say(t);});
+  kb();
+  root.querySelector('[data-sc-close]').addEventListener('click',close);
+  // чёрточку или заголовок потянуть вниз — чат закрывается, как лист; Esc — тоже
+  let pull=null;
+  root.addEventListener('pointerdown',ev=>{if(ev.target.closest('.grip,.sc-top')&&!ev.target.closest('button:not(.grip)'))pull={id:ev.pointerId,y:ev.clientY};});
+  root.addEventListener('pointerup',ev=>{const g=pull;pull=null;if(g&&g.id===ev.pointerId&&ev.clientY-g.y>60)close();});
+  root.addEventListener('pointercancel',()=>{pull=null;});
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&root&&!root.hidden&&!document.querySelector('.overlay:not(:empty)')){ev.preventDefault();close();}});
+  clear.addEventListener('click',()=>{thread.innerHTML='';pending=null;clear.hidden=true;greet();});
+ }
+ /* Подсказки над строкой, как в Meal: пишешь «жи» — «жим лёжа»; после числа — «кг / раз / мин». Нажал — слово дописано. */
+ function words(){
+  const seen=new Set(),out=[];
+  const recent=[...(state.active?.exercises||[]).map(e=>e.id),...state.workouts.slice(-20).reverse().flatMap(w=>(w.exercises||[]).map(e=>e.id))];
+  const push=n=>{n=String(n||'').toLowerCase().trim();if(n&&!seen.has(n)){seen.add(n);out.push(n);}};
+  for(const id of recent){const e=exercise(id);if(e)push(e.name);}
+  for(const e of state.customExercises||[]){push(e.name);(e.aliases||[]).forEach(push);}
+  for(const e of allExercises())push(e.name);
+  return out;
+ }
+ function hints(text){
+  if(!text||/\s$/.test(text))return [];
+  const tok=text.split(/\s+/).pop().toLowerCase().replace(/ё/g,'е');
+  if(/^\d+([.,]\d+)?$/.test(tok))return ['кг','раз','мин'].map(u=>tok+' '+u);
+  if(tok.length<2||/\d/.test(tok))return [];
+  const all=words(),norm=w=>w.replace(/ё/g,'е');
+  const first=all.filter(w=>norm(w).startsWith(tok)&&norm(w)!==tok);
+  const inner=all.filter(w=>!first.includes(w)&&norm(w).split(/[\s-]+/).some(x=>x.startsWith(tok)));
+  return [...first,...inner].slice(0,4);
+ }
+ function suggest(){
+  const list=document.activeElement===field&&!window.SportBotVoice?.on()?hints(field.value):[];
+  sug.replaceChildren(...list.map(w=>{const b=document.createElement('button');b.type='button';b.className='sc-chip';b.dataset.word=w;b.textContent=w;return b;}));
+ }
+ /* клавиатура: строка встаёт на её высоту + 8 (как в Meal). Общий happy-keyboard.js в Sport высоту не пишет (нет главного
+    экрана с пометкой), поэтому считаем сами по видимой части окна, только пока курсор в поле чата */
+ function kb(){
+  const vv=window.visualViewport;if(!vv)return;
+  const fit=()=>{const cut=document.activeElement===field?Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)):0;
+   const b=document.body.style;if(cut>80)b.setProperty('--sc-kb',cut+'px');else b.removeProperty('--sc-kb');document.body.classList.toggle('sc-kb',cut>80);};
+  vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);field.addEventListener('focus',()=>setTimeout(fit,60));field.addEventListener('blur',()=>setTimeout(fit,60));
+ }
+ /* Астамур 18.12: виджет перерыва и таймер в открытом чате сворачиваются в кружок и продолжают идти; закрыл чат — как было */
+ const PILLS='#rest-pill-root .floating-rest-pill,#free-timer-root .floating-rest-pill';
+ let watch=null,unfolded=false;
+ // кружком делаем только то, что было раскрыто, и помечаем: закрыли чат — снимаем ровно свои метки
+ function curl(){if(!unfolded)document.querySelectorAll(PILLS).forEach(p=>{if(!p.classList.contains('is-mini')){p.classList.add('is-mini');p.dataset.scFolded='';}});}
+ function fold(on){
+  if(on){
+   curl();
+   // плашки пересоздаются и появляются уже при открытом чате (таймер упражнения, перерыв) — следим за всей страницей
+   if(!watch){watch=new MutationObserver(curl);watch.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});}
+  }else{
+   watch?.disconnect();watch=null;
+   unfolded=false;document.querySelectorAll(PILLS).forEach(p=>{if('scFolded' in p.dataset){p.classList.remove('is-mini');delete p.dataset.scFolded;}});
+  }
+ }
+ // тап по кружку в чате — плашка раскрывается и остаётся раскрытой до закрытия чата
+ // тап по кружку — раскрыть; тап мимо раскрытой плашки — снова кружок (Астамур 18.12: «раскрою — обратно не возвращается»)
+ window.addEventListener('pointerdown',ev=>{if(!document.body.classList.contains('sport-chat-on'))return;
+  if(ev.target.closest?.('.floating-rest-pill.is-mini'))unfolded=true;
+  else if(unfolded&&!ev.target.closest?.('.floating-rest-pill,#timer-actions-root')){unfolded=false;curl();}},true);
+ // вкладки нижнего меню при открытом чате: чат закрывается, вкладка открывается как обычно (Астамур 18.12: «перейти на другие страницы нельзя»)
+ document.addEventListener('click',ev=>{if(ev.target.closest?.('[data-action="navigate"]')){parked=false;if(root&&!root.hidden)close();}},true);   // сам кружок раскрывает timer-pill.js
+ function open(quiet){build();parked=false;root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();if(!quiet)field.focus({preventScroll:true});}
+ /* Астамур 18.12: таймер, раскрытый из виджета при открытом чате, — на весь экран, как без чата; закрыл таймер — снова чат.
+    Пока таймер открыт, чат убран (переписка сохраняется). */
+ let parked=false;
+ function watchTimer(){const m=document.getElementById('modal-root');if(!m)return setTimeout(watchTimer,500);
+  new MutationObserver(()=>{const t=!!m.querySelector('.td-root');
+   if(t&&root&&!root.hidden){close();parked=true;}
+   else if(!t&&parked)open(true);}).observe(m,{childList:true,subtree:true});}
+ watchTimer();
+ function close(){if(!root)return;window.SportBotVoice?.stop();root.hidden=true;document.body.classList.remove('sport-chat-on');fold(false);field.blur();}
+ function greet(){bubble('Привет, давай запишем подход.');}
+
+ /* ---------- облачка ---------- */
+ function bubble(text,mine=false){
+  const box=document.createElement('div');box.className='sc-msg'+(mine?' sc-mine':'');box.textContent=text;
+  thread.append(box);thread.scrollTop=thread.scrollHeight;if(mine)clear.hidden=false;return box;
+ }
+ function line(box,text){const b=document.createElement('strong');b.textContent=text;box.append(b);thread.scrollTop=thread.scrollHeight;return b;}
+ function hint(box,text){const p=document.createElement('small');p.textContent=text;box.append(p);return p;}
+ function button(box,text,act){
+  let group=box.querySelector('.sc-options');if(!group){group=document.createElement('div');group.className='sc-options';box.append(group);}
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
+ }
+ function choices(box,list,pick){const marker=turn;for(const [label,value] of list)button(box,label,()=>{if(marker===turn)pick(value,label);}).dataset.choice='';}
+ function lockChoices(){thread.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=true;});}
+
+ /* ---------- данные для разбора ---------- */
+ function context(){
+  const own=state.customExercises||[];
+  const library=allExercises().map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e),step:typeof isStepLoad==='function'&&isStepLoad(e.id)}));
+  const history={},recentIds=[];
+  const done=state.workouts.filter(w=>!w.demo).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+  for(const w of done)for(const e of w.exercises||[]){const sets=(e.sets||[]).filter(s=>s.done);if(sets.length)history[e.id]=sets;}
+  for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
+  const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets}))}:null;
+  const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
+  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs};
+ }
+ function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
+ function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
+ function nameOf(id){return exercise(id)?.name||id;}
+
+ /* ---------- запись ---------- */
+ function remember(){undo.push({active:copy(state.active),lastIndex});}
+ function restore(snap){state.active=snap.active;lastIndex=snap.lastIndex;persist();if(!state.active&&view==='active')goto('diary');else render();}
+ function quiet(){const t=document.querySelector('#toast-root');if(t)t.innerHTML='';}
+ function record(action){
+  if(!state.active){startWorkout(null);quiet();}
+  const w=state.active;let ei=-1;
+  for(let i=w.exercises.length-1;i>=0;i--)if(w.exercises[i].id===action.exerciseId){ei=i;break;}
+  if(ei<0){pickExercise(action.exerciseId);quiet();ei=w.exercises.length-1;}
+  const e=w.exercises[ei],written=[];
+  const prev=()=>[...e.sets].reverse().find(s=>s.done);
+  for(const x of action.sets){
+   const before=prev();let si=e.sets.findIndex(s=>!s.done);
+   if(si<0){addWorkoutSet(ei);si=e.sets.length-1;}
+   const slot=e.sets[si],set={...x};
+   if(action.fromLast&&before)for(const k of ['weight','reps','seconds','distance'])if(set[k]==null&&before[k]!=null)set[k]=before[k];
+   if(action.weightDelta!=null)set.weight=(before?.weight??0)+action.weightDelta;
+   for(const k of ['weight','reps','seconds','distance'])if(k in set){slot[k]=set[k]==null?0:set[k];if(slot.prevKeys)slot.prevKeys=slot.prevKeys.filter(p=>p!==k);}
+   if(x.type)slot.type=x.type;
+   if(!slot.done)toggleWorkoutSetDone(ei,si);
+   const shown={type:slot.type};for(const k of ['weight','reps','seconds','distance'])shown[k]=slot[k]>0?slot[k]:null;written.push(shown);
+  }
+  lastIndex=ei;
+  return written;
+ }
+ /* запуск тренировки по фразе (Астамур 19.12.2026): тренировка начинается (или берётся идущая), упражнения добавляются,
+    подходов столько, сколько назвал (не назвал — как сделал pickExercise по прошлому разу), у каждого названный перерыв */
+ function planRun(action){
+  if(!state.active){startWorkout(null);quiet();}
+  const w=state.active;let first=null;const out=[];
+  for(const x of action.items){
+   pickExercise(x.exerciseId);quiet();const ei=w.exercises.length-1,e=w.exercises[ei];
+   const n=x.sets||e.sets.length;
+   while(e.sets.length<n&&addWorkoutSet(ei));
+   while(e.sets.length>n&&!e.sets.at(-1).done)e.sets.pop();
+   for(const st of e.sets){
+    if(x.rest!=null)st.restSeconds=x.rest;
+    for(const k of ['weight','reps','seconds','distance'])if(x[k]!=null){st[k]=x[k];if(st.prevKeys)st.prevKeys=st.prevKeys.filter(p=>p!==k);}
+   }
+   if(first==null)first=ei;out.push({ei,n:e.sets.length,x});
+  }
+  if(first!=null)lastIndex=first;
+  return out;
+ }
+ const clock=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ const setsWord=n=>n+' '+(n%10===1&&n%100!==11?'подход':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'подхода':'подходов');
+ /* правка, повтор, «убери», «накинул» — та же логика, что в проверке (HappySportBot.apply), на настоящей тренировке */
+ function change(action,ctx){
+  const model={active:state.active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,undo:[]};
+  BOT.apply(model,action,ctx);
+  for(const e of state.active.exercises)if(!e.name){e.name=nameOf(e.id);e.phase='main';e.notes='';prepareWorkoutExercise(e,true);}
+  lastIndex=model.lastExerciseIndex;return model;
+ }
+ function lastLine(){
+  const e=state.active?.exercises[lastIndex??lastDoneIndex()];if(!e)return '';
+  const d=[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
+ }
+ function nextLine(){
+  const e=state.active?.exercises[lastIndex??lastDoneIndex()];const s=e?.sets.find(x=>!x.done);
+  return e&&s?nameOf(e.id)+' · следующий подход · '+(s.weight||0)+' кг':'';
+ }
+ function withUndo(box,text){
+  const n=undo.length;
+  button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});
+ }
+
+ /* ---------- разговор ---------- */
+ function say(text,shown=text){
+  turn++;lockChoices();bubble(shown,true);
+  const ctx=context();let action;
+  try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  answer(action,ctx);
+ }
+ function answer(action,ctx){
+  const r=R();
+  switch(action.kind){
+   case 'empty':return;
+   case 'record':{
+    if(!action.exerciseId||action.needs==='exercise'){pending={field:'exercise',values:action.sets?.[0]||{}};bubble(r.askExercise);return;}
+    remember();pending=null;
+    const sets=record(action);let next=action.next;
+    while(next){if(next.kind==='record')sets.push(...record(next));else change(next,context());next=next.next;}
+    persist();render();fold(true);
+    const box=bubble('Записано');line(box,BOT.confirmLine(action,context(),sets));
+    if(action.weightFromPast)hint(box,'Вес — как в прошлый раз.');
+    withUndo(box,'Отменить');
+    if(action.ask){
+     pending={field:action.ask.field,target:'last'};
+     const q=bubble(action.ask.question),unit=action.ask.field==='seconds'?' с':'';
+     choices(q,(action.ask.buttons||[]).map(v=>[String(v)+unit,v]),v=>say(String(v)+(action.ask.field==='seconds'?' секунд':''),String(v)+unit));
+    }
+    return;
+   }
+   case 'plan':{
+    const started=!state.active;remember();pending=null;
+    const made=planRun(action);persist();render();fold(true);
+    if(!made.length&&!started){undo.pop();bubble(action.missing?.length?'В справочнике нет: «'+action.missing.join('», «')+'»':'Тренировка уже идёт. Скажи подход, например «присед 60 на 10».');return;}
+    const box=bubble(!made.length?r.planEmpty:started?r.planStarted:r.planAdded);
+    for(const m of made){const x=m.x,parts=[nameOf(x.exerciseId),setsWord(m.n)];
+     if(x.reps!=null)parts.push('по '+x.reps);if(x.weight!=null)parts.push(x.weight+(typeof isStepLoad==='function'&&isStepLoad(x.exerciseId)?' ступ.':' кг'));if(x.seconds!=null)parts.push(clock(x.seconds));
+     if(x.rest!=null)parts.push('перерыв '+clock(x.rest));line(box,parts.join(' · '));}
+    if(action.missing?.length)hint(box,'В справочнике нет: «'+action.missing.join('», «')+'»');
+    if(made.length)hint(box,'Говори подходы, например «60 на 10». Закончить — «закончи тренировку».');
+    withUndo(box,'Отменить');
+    return;
+   }
+   case 'edit':case 'copy':case 'remove':case 'nextWeight':{
+    if(!state.active){bubble('Тренировка ещё не начата. Скажи подход, например «присед 60 на 10».');return;}
+    const gone=action.kind==='remove'?lastLine():'';remember();const model=change(action,ctx);
+    if(model.reply&&model.reply!=='Вернуть'){undo.pop();bubble(model.reply);return;}
+    pending=model.pending||null;persist();render();
+    const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
+    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:lastLine());
+    withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
+    return;
+   }
+   case 'undo':{
+    const snap=undo.pop();if(!snap){bubble('Нечего отменить');return;}
+    restore(snap);lockChoices();bubble('Отменено');return;
+   }
+   case 'ask':{
+    pending=action.pending||null;const q=bubble(action.question);
+    if(action.buttons?.length)choices(q,action.buttons.map(id=>[nameOf(id),id]),(id,label)=>{turn++;lockChoices();bubble(label,true);pending=null;const c={...context(),pending:null,chosenId:id};answer(BOT.parse(action.said,c),c);});
+    return;
+   }
+   case 'notFound':{
+    const box=bubble(r.notFound+(action.name?': «'+action.name+'»':''));
+    button(box,r.createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=action.name||'';},0);});
+    return;
+   }
+   case 'advice':{
+    const box=bubble(action.previous?.length?action.reply:'Сколько брать, решаешь ты. Прошлых подходов здесь нет.');
+    for(const s of action.previous||[])line(box,BOT.confirmLine({kind:'record',exerciseId:action.exerciseId,sets:[s]},ctx,[s]));
+    return;
+   }
+   case 'removeExercise':case 'replaceExercise':{
+    // задание 2 (19.12.2026): те же функции, что «Убрать упражнение» и «Заменить упражнение» руками
+    if(!state.active){bubble('Тренировка не идёт.');return;}
+    const list=state.active.exercises;let ei=-1;
+    const id=action.kind==='removeExercise'?action.exerciseId:action.fromId;
+    for(let i=list.length-1;i>=0;i--)if(list[i].id===id){ei=i;break;}
+    if(ei<0){bubble(id?'«'+nameOf(id)+'» в этой тренировке нет.':'Какое упражнение?');return;}
+    if(action.kind==='replaceExercise'&&!action.toId){bubble('На какое упражнение заменить «'+nameOf(id)+'»?');return;}
+    remember();pending=null;
+    if(action.kind==='removeExercise'){deleteWorkoutExercise(ei);lastIndex=null;persist();render();const box=bubble('Убрано из тренировки');line(box,nameOf(id));withUndo(box,'Вернуть');return;}
+    if(!replaceWorkoutExercise(ei,action.toId)){undo.pop();bubble('Не получилось заменить.');return;}
+    lastIndex=ei;const box=bubble('Заменено');line(box,nameOf(id)+' → '+nameOf(action.toId));withUndo(box,'Отменить');return;
+   }
+   case 'rest':{
+    // перерыв у подхода, как «Время перерыва» руками (set-rest.js: restSeconds)
+    if(!state.active){bubble('Тренировка не идёт. Перерыв ставится у подхода в тренировке.');return;}
+    const list=state.active.exercises;let ei=-1;
+    if(action.exerciseId){for(let i=list.length-1;i>=0;i--)if(list[i].id===action.exerciseId){ei=i;break;}}
+    else ei=lastIndex??lastDoneIndex()??-1;
+    const e=list[ei];if(!e||!e.sets.length){bubble(action.exerciseId?'«'+nameOf(action.exerciseId)+'» в этой тренировке нет.':'К какому упражнению поставить перерыв?');return;}
+    const n=Math.max(1,Math.min(3600,Math.round(action.seconds||0)));if(!action.seconds){bubble('Сколько перерыв? Например «отдых 2 минуты».');return;}
+    remember();
+    let si=-1;for(let i=e.sets.length-1;i>=0;i--)if(e.sets[i].done){si=i;break;}
+    const targets=si>=0?[si]:e.sets.map((_,i)=>i);                 // нет отмеченных — всем подходам, как в плане
+    for(const i of targets){const s=e.sets[i];if(typeof changePlayerRest==='function'&&si>=0)changePlayerRest(ei,i,n);s.restSeconds=n;s.restDone=false;}
+    state.lastRestSeconds=n;lastIndex=ei;persist();render();
+    const box=bubble('Перерыв '+clock(n));line(box,nameOf(e.id)+(si>=0?' · после подхода '+(si+1):' · '+setsWord(targets.length)));withUndo(box,'Отменить');return;
+   }
+   default:{
+    // умения задания 2 (19.12.2026): обработчики в src/bot-extra-*.js, по kind действия
+    const extra=window.SportBotExtra?.[action.kind];
+    if(extra)return extra(action,ctx,ui);
+    bubble(action.reply||r.offer);
+   }
+  }
+ }
+ /* для src/bot-extra-*.js: те же облачка, кнопки и «Отменить», что у записи подходов */
+ function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});return b;}
+ const ui={bubble,line,hint,button,choices,lockChoices,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
+  save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;}};
+
+ /* микрофон в нижнем меню открывает чат (вместо листа «Записать словами»); открытый чат — курсор в поле */
+ document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-action="voice"]');if(!b||b.closest('#sport-chat,.sc-compose'))return;
+  ev.preventDefault();ev.stopImmediatePropagation();
+  // запись голосом как в Meal (Астамур 18.12, карточка): bot-voice.js; где телефон не распознаёт речь — курсор в поле
+  const voice=window.SportBotVoice;
+  if(root&&!root.hidden){if(voice?.can())voice.toggle();else field.focus();return;}
+  open();if(voice?.can()){field.blur();voice.start();}
+ },true);
+ // во время записи шар «Отправить» — «Стоп»
+ document.addEventListener('click',ev=>{if(!ev.target.closest?.('.sc-compose .sc-send')||!window.SportBotVoice?.on())return;ev.preventDefault();ev.stopImmediatePropagation();window.SportBotVoice.stop();},true);
+ /* ответ бота на последнюю фразу — текстом, без кнопок (его читает голос) */
+ function lastReply(){
+  const all=[...thread.querySelectorAll('.sc-msg')];let i=all.length;while(i>0&&!all[i-1].classList.contains('sc-mine'))i--;
+  return all.slice(i).map(m=>{const c=m.cloneNode(true);c.querySelectorAll('.sc-options,small').forEach(x=>x.remove());return [...c.childNodes].map(n=>n.textContent.trim()).filter(Boolean).join('. ');}).join('. ');
+ }
+ /* живой текст по ходу речи — своё облачко, которое потом заменит отправленная фраза */
+ let live=null;
+ function liveSet(t){if(!t)return;if(!live){live=bubble(t,true);live.classList.add('sc-live');}else{live.textContent=t;thread.scrollTop=thread.scrollHeight;}}
+ function liveDrop(){live?.remove();live=null;}
+ function note(t){const last=thread.lastElementChild;if(last&&last.dataset.note===t)return;const b=bubble('');b.dataset.note=t;hint(b,t);}   // одна и та же подсказка подряд — один раз
+ window.SportBotChat={open,close,say,lastReply,liveSet,liveDrop,note,isOpen:()=>!!root&&!root.hidden};
+})();

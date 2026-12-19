@@ -1,0 +1,1094 @@
+{
+ "about": "Amurio Sport · бот, пачка S8: фразы для проверки распознавания (bot/commands-s8.js). expect — подмножество полей действия; null — фраза не для пачки S8 (обычный разбор или уже существующие команды). rel — дней от сегодня. Claude · 19.12.2026",
+ "cases": [
+  {
+   "n": "S8-001",
+   "phrase": "занятие на полтора часа",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedDuration",
+    "minutes": 90
+   }
+  },
+  {
+   "n": "S8-002",
+   "phrase": "сделай занятие на 45 минут",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedDuration",
+    "minutes": 45
+   }
+  },
+  {
+   "n": "S8-003",
+   "phrase": "занятие ноги на час",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedDuration",
+    "minutes": 60
+   }
+  },
+  {
+   "n": "S8-004",
+   "phrase": "занятие до 20:30",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedDuration",
+    "end": "20:30"
+   }
+  },
+  {
+   "n": "S8-005",
+   "phrase": "повторяй до конца марта",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedUntil",
+    "monthEnd": 3
+   }
+  },
+  {
+   "n": "S8-006",
+   "phrase": "серия до 15 апреля",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedUntil",
+    "day": "04-15"
+   }
+  },
+  {
+   "n": "S8-007",
+   "phrase": "расписание до конца месяца",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedUntil",
+    "monthEnd": 0
+   }
+  },
+  {
+   "n": "S8-008",
+   "phrase": "повторяй серию бессрочно",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedUntil",
+    "clear": true
+   }
+  },
+  {
+   "n": "S8-009",
+   "phrase": "часовой пояс — Москва",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedZone",
+    "zone": "Europe/Moscow"
+   }
+  },
+  {
+   "n": "S8-010",
+   "phrase": "поставь часовой пояс Берлин",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedZone",
+    "zone": "Europe/Berlin"
+   }
+  },
+  {
+   "n": "S8-011",
+   "phrase": "часовой пояс Тбилиси",
+   "state": "active",
+   "expect": {
+    "kind": "s8_schedZone",
+    "zone": "Asia/Tbilisi"
+   }
+  },
+  {
+   "n": "S8-012",
+   "phrase": "часовой пояс как на телефоне",
+   "state": "none",
+   "expect": {
+    "kind": "s8_schedZone",
+    "zone": "phone"
+   }
+  },
+  {
+   "n": "S8-013",
+   "phrase": "верни отменённое занятие",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occRestore",
+    "which": "cancelled"
+   }
+  },
+  {
+   "n": "S8-014",
+   "phrase": "верни перенесённое занятие",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occRestore",
+    "which": "moved"
+   }
+  },
+  {
+   "n": "S8-015",
+   "phrase": "восстанови занятие в четверг",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occRestore",
+    "which": "any",
+    "weekday": 4
+   }
+  },
+  {
+   "n": "S8-016",
+   "phrase": "верни отменённую тренировку в пятницу",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occRestore",
+    "which": "cancelled",
+    "weekday": 5
+   }
+  },
+  {
+   "n": "S8-017",
+   "phrase": "удали занятие в четверг",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occDelete",
+    "weekday": 4
+   }
+  },
+  {
+   "n": "S8-018",
+   "phrase": "убери занятие завтра",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occDelete",
+    "rel": 1
+   }
+  },
+  {
+   "n": "S8-019",
+   "phrase": "удали завтрашнее занятие",
+   "state": "active",
+   "expect": {
+    "kind": "s8_occDelete",
+    "rel": 1
+   }
+  },
+  {
+   "n": "S8-020",
+   "phrase": "сотри занятие 3 марта",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occDelete",
+    "day": "03-03"
+   }
+  },
+  {
+   "n": "S8-021",
+   "phrase": "в среду вместо груди поставь спину",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occReplace",
+    "weekday": 3
+   }
+  },
+  {
+   "n": "S8-022",
+   "phrase": "поставь в пятницу спину вместо ног",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occReplace",
+    "weekday": 5
+   }
+  },
+  {
+   "n": "S8-023",
+   "phrase": "замени в среду грудь на спину",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occReplace",
+    "weekday": 3
+   }
+  },
+  {
+   "n": "S8-024",
+   "phrase": "завтра вместо ног пусть будет грудь",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occReplace",
+    "rel": 1
+   }
+  },
+  {
+   "n": "S8-025",
+   "phrase": "поменяй занятия местами",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occSwap"
+   }
+  },
+  {
+   "n": "S8-026",
+   "phrase": "поменяй занятия местами завтра",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occSwap",
+    "rel": 1
+   }
+  },
+  {
+   "n": "S8-027",
+   "phrase": "переставь занятия в субботу местами",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occSwap",
+    "weekday": 6
+   }
+  },
+  {
+   "n": "S8-028",
+   "phrase": "поменяй тренировки местами в среду",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occSwap",
+    "weekday": 3
+   }
+  },
+  {
+   "n": "S8-029",
+   "phrase": "убери повтор по средам",
+   "state": "none",
+   "expect": {
+    "kind": "s8_weeklyRepeat",
+    "on": false,
+    "weekday": 3
+   }
+  },
+  {
+   "n": "S8-030",
+   "phrase": "убери повтор каждую неделю",
+   "state": "none",
+   "expect": {
+    "kind": "s8_weeklyRepeat",
+    "on": false
+   }
+  },
+  {
+   "n": "S8-031",
+   "phrase": "верни повтор по средам",
+   "state": "none",
+   "expect": {
+    "kind": "s8_weeklyRepeat",
+    "on": true,
+    "weekday": 3
+   }
+  },
+  {
+   "n": "S8-032",
+   "phrase": "выключи повтор серии",
+   "state": "none",
+   "expect": {
+    "kind": "s8_weeklyRepeat",
+    "on": false
+   }
+  },
+  {
+   "n": "S8-033",
+   "phrase": "отметь вчерашнее занятие пропущенным",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occStatus",
+    "status": "skipped",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-034",
+   "phrase": "пометь занятие в понедельник как пропущенное",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occStatus",
+    "status": "skipped",
+    "weekday": 1
+   }
+  },
+  {
+   "n": "S8-035",
+   "phrase": "отметь занятие во вторник выполненным частично",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occStatus",
+    "status": "partial",
+    "weekday": 2
+   }
+  },
+  {
+   "n": "S8-036",
+   "phrase": "отметь вчерашнее занятие выполненным",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occStatus",
+    "status": "completed",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-037",
+   "phrase": "покажи, что я сделал на занятии в понедельник",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occFact",
+    "weekday": 1
+   }
+  },
+  {
+   "n": "S8-038",
+   "phrase": "открой запись занятия во вторник",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occFact",
+    "weekday": 2
+   }
+  },
+  {
+   "n": "S8-039",
+   "phrase": "что я выполнил на вчерашнем занятии",
+   "state": "none",
+   "expect": {
+    "kind": "s8_occFact",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-040",
+   "phrase": "открой расписание серии",
+   "state": "none",
+   "expect": {
+    "kind": "s8_openSeries"
+   }
+  },
+  {
+   "n": "S8-041",
+   "phrase": "измени всю серию",
+   "state": "none",
+   "expect": {
+    "kind": "s8_openSeries"
+   }
+  },
+  {
+   "n": "S8-042",
+   "phrase": "открой расписание ног",
+   "state": "none",
+   "expect": {
+    "kind": "s8_openSeries"
+   }
+  },
+  {
+   "n": "S8-043",
+   "phrase": "покажи расписание",
+   "state": "active",
+   "expect": {
+    "kind": "s4_schedule"
+   },
+   "note": "«покажи расписание» без серии — пачка S4"
+  },
+  {
+   "n": "S8-044",
+   "phrase": "создай тренировку Бассейн на субботу",
+   "state": "none",
+   "expect": {
+    "kind": "s8_createAndPlan",
+    "title": "бассейн",
+    "weekday": 6
+   }
+  },
+  {
+   "n": "S8-045",
+   "phrase": "создай тренировку «Йога» на завтра в 9",
+   "state": "none",
+   "expect": {
+    "kind": "s8_createAndPlan",
+    "title": "Йога",
+    "rel": 1,
+    "time": "09:00"
+   }
+  },
+  {
+   "n": "S8-046",
+   "phrase": "заведи новую тренировку Растяжка в пятницу",
+   "state": "none",
+   "expect": {
+    "kind": "s8_createAndPlan",
+    "title": "растяжка",
+    "weekday": 5
+   }
+  },
+  {
+   "n": "S8-047",
+   "phrase": "создай тренировку Бокс на 5 мая",
+   "state": "none",
+   "expect": {
+    "kind": "s8_createAndPlan",
+    "title": "бокс",
+    "day": "05-05"
+   }
+  },
+  {
+   "n": "S8-048",
+   "phrase": "привяжи эту тренировку к занятию во вторник",
+   "state": "none",
+   "expect": {
+    "kind": "s8_linkWorkout",
+    "weekday": 2
+   }
+  },
+  {
+   "n": "S8-049",
+   "phrase": "свяжи тренировку с занятием вчера",
+   "state": "none",
+   "expect": {
+    "kind": "s8_linkWorkout",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-050",
+   "phrase": "привяжи последнюю тренировку к расписанию",
+   "state": "none",
+   "expect": {
+    "kind": "s8_linkWorkout"
+   }
+  },
+  {
+   "n": "S8-051",
+   "phrase": "прикрепи запись к занятию в понедельник",
+   "state": "none",
+   "expect": {
+    "kind": "s8_linkWorkout",
+    "weekday": 1
+   }
+  },
+  {
+   "n": "S8-052",
+   "phrase": "экспортируй расписание",
+   "state": "none",
+   "expect": {
+    "kind": "s8_calendar"
+   }
+  },
+  {
+   "n": "S8-053",
+   "phrase": "скачай файл расписания",
+   "state": "none",
+   "expect": {
+    "kind": "s8_calendar"
+   }
+  },
+  {
+   "n": "S8-054",
+   "phrase": "выгрузи расписание ног файлом",
+   "state": "none",
+   "expect": {
+    "kind": "s8_calendar"
+   }
+  },
+  {
+   "n": "S8-055",
+   "phrase": "экспорт расписания",
+   "state": "active",
+   "expect": {
+    "kind": "s8_calendar"
+   }
+  },
+  {
+   "n": "S8-056",
+   "phrase": "поделись расписанием",
+   "state": "none",
+   "expect": {
+    "kind": "s8_shareSchedule"
+   }
+  },
+  {
+   "n": "S8-057",
+   "phrase": "отправь расписание",
+   "state": "none",
+   "expect": {
+    "kind": "s8_shareSchedule"
+   }
+  },
+  {
+   "n": "S8-058",
+   "phrase": "скинь расписание ног",
+   "state": "none",
+   "expect": {
+    "kind": "s8_shareSchedule"
+   }
+  },
+  {
+   "n": "S8-059",
+   "phrase": "поделиться планом",
+   "state": "none",
+   "expect": {
+    "kind": "s8_shareSchedule"
+   }
+  },
+  {
+   "n": "S8-060",
+   "phrase": "открой журнал",
+   "state": "none",
+   "expect": {
+    "kind": "s8_openJournal"
+   }
+  },
+  {
+   "n": "S8-061",
+   "phrase": "журнал",
+   "state": "active",
+   "expect": {
+    "kind": "s8_openJournal"
+   }
+  },
+  {
+   "n": "S8-062",
+   "phrase": "покажи журнал тренировок",
+   "state": "none",
+   "expect": {
+    "kind": "s8_openJournal"
+   }
+  },
+  {
+   "n": "S8-063",
+   "phrase": "перейди в журнал",
+   "state": "none",
+   "expect": {
+    "kind": "s8_openJournal"
+   }
+  },
+  {
+   "n": "S8-064",
+   "phrase": "покажи тренировки за месяц",
+   "state": "none",
+   "expect": {
+    "kind": "s8_journalPeriod",
+    "per": "month"
+   }
+  },
+  {
+   "n": "S8-065",
+   "phrase": "покажи тренировки за неделю",
+   "state": "none",
+   "expect": {
+    "kind": "s8_journalPeriod",
+    "per": "week"
+   }
+  },
+  {
+   "n": "S8-066",
+   "phrase": "открой журнал за сегодня",
+   "state": "none",
+   "expect": {
+    "kind": "s8_journalPeriod",
+    "per": "today"
+   }
+  },
+  {
+   "n": "S8-067",
+   "phrase": "журнал за месяц",
+   "state": "active",
+   "expect": {
+    "kind": "s8_journalPeriod",
+    "per": "month"
+   }
+  },
+  {
+   "n": "S8-068",
+   "phrase": "покажи только тренировки в зале",
+   "state": "none",
+   "expect": {
+    "kind": "s8_journalFilter",
+    "filter": "gym"
+   }
+  },
+  {
+   "n": "S8-069",
+   "phrase": "покажи тренировки на турниках",
+   "state": "none",
+   "expect": {
+    "kind": "s8_journalFilter",
+    "filter": "bars"
+   }
+  },
+  {
+   "n": "S8-070",
+   "phrase": "оставь только тренировки в море",
+   "state": "none",
+   "expect": {
+    "kind": "s8_journalFilter",
+    "filter": "sea"
+   }
+  },
+  {
+   "n": "S8-071",
+   "phrase": "покажи все тренировки",
+   "state": "none",
+   "expect": {
+    "kind": "s8_journalFilter",
+    "filter": "all"
+   }
+  },
+  {
+   "n": "S8-072",
+   "phrase": "что я пропустил на этой неделе?",
+   "state": "none",
+   "expect": {
+    "kind": "s8_missed",
+    "per": "week",
+    "which": "skipped"
+   }
+  },
+  {
+   "n": "S8-073",
+   "phrase": "какие занятия я пропустил за месяц",
+   "state": "none",
+   "expect": {
+    "kind": "s8_missed",
+    "per": "month",
+    "which": "skipped"
+   }
+  },
+  {
+   "n": "S8-074",
+   "phrase": "покажи пропущенные занятия",
+   "state": "none",
+   "expect": {
+    "kind": "s8_missed",
+    "which": "skipped"
+   }
+  },
+  {
+   "n": "S8-075",
+   "phrase": "покажи перенесённые занятия",
+   "state": "none",
+   "expect": {
+    "kind": "s8_missed",
+    "which": "moved"
+   }
+  },
+  {
+   "n": "S8-076",
+   "phrase": "отсортируй жим по результату",
+   "state": "active",
+   "expect": {
+    "kind": "s8_historySort",
+    "exercise": "жим",
+    "mode": "best"
+   }
+  },
+  {
+   "n": "S8-077",
+   "phrase": "отсортируй жим по длительности",
+   "state": "none",
+   "expect": {
+    "kind": "s8_historySort",
+    "exercise": "жим",
+    "mode": "duration"
+   }
+  },
+  {
+   "n": "S8-078",
+   "phrase": "сортировка жима по дате",
+   "state": "none",
+   "expect": {
+    "kind": "s8_historySort",
+    "exercise": "жим",
+    "mode": "date"
+   }
+  },
+  {
+   "n": "S8-079",
+   "phrase": "отсортируй присед по результату",
+   "state": "none",
+   "expect": {
+    "kind": "s8_historySort",
+    "mode": "best"
+   }
+  },
+  {
+   "n": "S8-080",
+   "phrase": "какой был пульс на тренировке",
+   "state": "none",
+   "expect": {
+    "kind": "s8_pulse"
+   }
+  },
+  {
+   "n": "S8-081",
+   "phrase": "покажи пульс вчерашней тренировки",
+   "state": "none",
+   "expect": {
+    "kind": "s8_pulse",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-082",
+   "phrase": "средний пульс за тренировку",
+   "state": "none",
+   "expect": {
+    "kind": "s8_pulse"
+   }
+  },
+  {
+   "n": "S8-083",
+   "phrase": "открой график пульса",
+   "state": "none",
+   "expect": {
+    "kind": "s8_pulse"
+   }
+  },
+  {
+   "n": "S8-084",
+   "phrase": "покажи круги этой тренировки",
+   "state": "active",
+   "expect": {
+    "kind": "s8_timerResults"
+   }
+  },
+  {
+   "n": "S8-085",
+   "phrase": "покажи круги вчерашней тренировки",
+   "state": "none",
+   "expect": {
+    "kind": "s8_timerResults",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-086",
+   "phrase": "открой результаты кругов в записи",
+   "state": "none",
+   "expect": {
+    "kind": "s8_timerResults"
+   }
+  },
+  {
+   "n": "S8-087",
+   "phrase": "какие круги были на тренировке",
+   "state": "none",
+   "expect": {
+    "kind": "s8_timerResults"
+   }
+  },
+  {
+   "n": "S8-088",
+   "phrase": "отправь тренировки за неделю",
+   "state": "none",
+   "expect": {
+    "kind": "s8_sharePeriod",
+    "per": "week"
+   }
+  },
+  {
+   "n": "S8-089",
+   "phrase": "поделись тренировками за месяц",
+   "state": "none",
+   "expect": {
+    "kind": "s8_sharePeriod",
+    "per": "month"
+   }
+  },
+  {
+   "n": "S8-090",
+   "phrase": "скинь тренировки за сегодня",
+   "state": "none",
+   "expect": {
+    "kind": "s8_sharePeriod",
+    "per": "today"
+   }
+  },
+  {
+   "n": "S8-091",
+   "phrase": "перешли тренировки за эту неделю",
+   "state": "none",
+   "expect": {
+    "kind": "s8_sharePeriod",
+    "per": "week"
+   }
+  },
+  {
+   "n": "S8-092",
+   "phrase": "удали вчерашнюю тренировку",
+   "state": "none",
+   "expect": {
+    "kind": "s8_deleteWorkout",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-093",
+   "phrase": "удали последнюю тренировку",
+   "state": "none",
+   "expect": {
+    "kind": "s8_deleteWorkout"
+   }
+  },
+  {
+   "n": "S8-094",
+   "phrase": "сотри тренировку за понедельник",
+   "state": "none",
+   "expect": {
+    "kind": "s8_deleteWorkout",
+    "weekday": 1
+   }
+  },
+  {
+   "n": "S8-095",
+   "phrase": "удали тренировку 3 марта",
+   "state": "none",
+   "expect": {
+    "kind": "s8_deleteWorkout",
+    "day": "03-03"
+   }
+  },
+  {
+   "n": "S8-096",
+   "phrase": "удали замер за понедельник",
+   "state": "none",
+   "expect": {
+    "kind": "s8_measureDelete",
+    "weekday": 1
+   }
+  },
+  {
+   "n": "S8-097",
+   "phrase": "удали вчерашний замер",
+   "state": "none",
+   "expect": {
+    "kind": "s8_measureDelete",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-098",
+   "phrase": "сотри замер за 3 марта",
+   "state": "none",
+   "expect": {
+    "kind": "s8_measureDelete",
+    "day": "03-03"
+   }
+  },
+  {
+   "n": "S8-099",
+   "phrase": "убери замер за сегодня",
+   "state": "active",
+   "expect": {
+    "kind": "s8_measureDelete",
+    "rel": 0
+   }
+  },
+  {
+   "n": "S8-100",
+   "phrase": "восстанови удалённый замер",
+   "state": "none",
+   "expect": {
+    "kind": "s8_measureRestore"
+   }
+  },
+  {
+   "n": "S8-101",
+   "phrase": "верни замер за понедельник",
+   "state": "none",
+   "expect": {
+    "kind": "s8_measureRestore",
+    "weekday": 1
+   }
+  },
+  {
+   "n": "S8-102",
+   "phrase": "верни удалённый замер за вчера",
+   "state": "none",
+   "expect": {
+    "kind": "s8_measureRestore",
+    "rel": -1
+   }
+  },
+  {
+   "n": "S8-103",
+   "phrase": "покажи разницу крупнее",
+   "state": "none",
+   "expect": {
+    "kind": "s8_silhouetteScale",
+    "scale": 3
+   }
+  },
+  {
+   "n": "S8-104",
+   "phrase": "усиль разницу на силуэте",
+   "state": "none",
+   "expect": {
+    "kind": "s8_silhouetteScale",
+    "scale": 3
+   }
+  },
+  {
+   "n": "S8-105",
+   "phrase": "разница на силуэте один к одному",
+   "state": "none",
+   "expect": null,
+   "note": "масштаб силуэта фразой не разобран — только руками"
+  },
+  {
+   "n": "S8-106",
+   "phrase": "покажи разницу как есть",
+   "state": "none",
+   "expect": {
+    "kind": "s8_silhouetteScale",
+    "scale": 1
+   }
+  },
+  {
+   "n": "S8-201",
+   "phrase": "жим 80 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-202",
+   "phrase": "ещё пять",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-203",
+   "phrase": "отдых 3 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-204",
+   "phrase": "закончи тренировку",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-205",
+   "phrase": "поставь таймер на 2 минуты",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-206",
+   "phrase": "убери повтор",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-207",
+   "phrase": "удали последний подход",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-208",
+   "phrase": "тренировка была час десять",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-209",
+   "phrase": "покажи историю жима",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-210",
+   "phrase": "начни тренировку ноги",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-211",
+   "phrase": "запланируй ноги на завтра в 7",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-212",
+   "phrase": "перенеси тренировку на пятницу",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-213",
+   "phrase": "замени жим на присед",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-214",
+   "phrase": "убери жим из тренировки",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-215",
+   "phrase": "талия 82 вчера",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-216",
+   "phrase": "вес 85",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-217",
+   "phrase": "найди упражнения на спину",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-218",
+   "phrase": "как делать присед",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-219",
+   "phrase": "создай тренировку ноги",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-220",
+   "phrase": "поделись тренировкой",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S8-221",
+   "phrase": "пауза",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-222",
+   "phrase": "отмени",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-223",
+   "phrase": "пульс 120",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S8-224",
+   "phrase": "включи секундомер",
+   "state": "none",
+   "expect": null
+  }
+ ]
+}
