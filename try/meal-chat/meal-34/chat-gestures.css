@@ -1,0 +1,46 @@
+/* Чат Meal: время свайпом, меню сообщения и выбор нескольких (Астамур 19.12.2026: «как в WhatsApp», большая кнопка «Очистить» убрана).
+   Поведение — chat-gestures.js. Числа — токены дизайн-системы (раздел «Чат»). */
+
+/* ── Свайп влево: сообщения уезжают на --happy-size-chat-time, справа время ── */
+#mlChat{touch-action:pan-y}
+#mlChat .mlMsg{position:relative}
+#mlChat .mlB{-webkit-touch-callout:none}
+#mlChat.mlTimes .mlMsg{transform:translateX(calc(0px - var(--chat-swipe,0px)));transition:transform var(--happy-motion-swipe-back) ease}
+#mlChat.mlTimes.mlDrag .mlMsg{transition:none}
+#mlChat .mlMsg[data-at]::after{content:attr(data-at);position:absolute;left:calc(100% + var(--happy-space-20));top:50%;transform:translateY(-50%);
+  font-size:var(--happy-type-chat-hint-size);font-weight:var(--happy-type-chat-hint-weight);line-height:1;color:var(--happy-muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+
+/* ── Долгое нажатие: сообщение приподнято, остальное притушено; меню — общее меню приложений ([data-happy-menu]) ── */
+.mlCtx{position:fixed;inset:0;z-index:var(--happy-layer-select)}
+.mlCtxVeil{position:absolute;inset:0;background:var(--happy-sheet-scrim);-webkit-backdrop-filter:blur(var(--happy-blur-glass));backdrop-filter:blur(var(--happy-blur-glass))}
+.mlCtxLift .mlB{position:fixed;margin:0;max-width:none;box-shadow:var(--happy-shadow-select);pointer-events:none}
+.mlCtxMenu{position:fixed;min-width:var(--happy-size-select-min-width)}
+.mlCtxMenu>button span{flex:1;min-width:0}
+.mlCtxMenu>button svg{flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mlCtxMenu>button.mlCtxDel{color:var(--happy-danger-soft)}
+
+/* ── «Выбрать»: кружки у сообщений, сверху «Очистить переписку» и «Готово», внизу — сколько выбрано и корзина ── */
+.mlSelHead{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:2;display:flex;align-items:center;justify-content:space-between;
+  min-height:var(--happy-size-text-button-zone);padding:0 var(--happy-space-16)}
+.mlSelHead[hidden]{display:none}
+body.mlSelOn .screen[data-screen="chat"]>.grip{display:none}
+#mlChat.mlSel .mlMsg[data-mid],#mlChat.mlSel .mlMsg.past{padding-left:calc(var(--happy-size-chat-check) + var(--happy-space-16));cursor:pointer}
+#mlChat.mlSel .mlMsg[data-mid]::before,#mlChat.mlSel .mlMsg.past::before{content:"";position:absolute;left:0;top:50%;box-sizing:border-box;
+  width:var(--happy-size-chat-check);height:var(--happy-size-chat-check);margin-top:calc(var(--happy-size-chat-check) / -2);
+  border-radius:50%;border:2px solid var(--happy-ink)}
+#mlChat.mlSel .mlMsg.mlPick::before{background:var(--hs-check) center/75% no-repeat,var(--happy-ink)}
+#mlChat.mlSel .mlB *{pointer-events:none}
+.mlSelBar{display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-8);box-sizing:border-box;
+  padding:var(--happy-space-8) var(--happy-space-8) var(--happy-space-8) var(--happy-space-16);border-radius:var(--happy-radius-chat-composer);
+  background:var(--happy-glass);border:1px solid var(--happy-line);box-shadow:var(--happy-shadow-chat-composer);
+  -webkit-backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);
+  color:var(--happy-ink);font-size:var(--happy-type-chat-message-size)}
+.mlSelBar[hidden]{display:none}
+.mlSelDel{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);border-radius:50%;border:0;padding:0;display:grid;place-items:center;
+  background:var(--happy-danger);cursor:pointer}
+.mlSelDel:disabled{opacity:.45;cursor:default}
+.mlSelDel svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:var(--happy-on-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body.mlSelOn .mlCompRow,body.mlSelOn .mlComp .mlSug{display:none}
+
+@media (prefers-reduced-motion:reduce){#mlChat.mlTimes .mlMsg{transition:none}}
