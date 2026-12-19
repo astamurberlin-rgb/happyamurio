@@ -5308,6 +5308,8 @@ var MealBot=(function(){
     }
     /* Amurio Meal 34.74 · «почему у меня 2520 калорий», «откуда 157 г белка», «а источник?» — ответы из данных целей (bot-why.js, Астамур 08.12.2026) */
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&typeof MealBotWhy!=='undefined'){ var wy=MealBotWhy.say(S,raw); if(wy) return wy }
+    /* Meal · новые умения бота пачками (bot-more-*.js, решение Астамура 19.12.2026): модуль узнаёт свою фразу (match) и отвечает (run); не его — null, разбор идёт дальше */
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&window.MealBotMore){ for(var mi=0;mi<MealBotMore.length;mi++){ var md=MealBotMore[mi], ma=null; try{ ma=md.match(raw) }catch(e){ ma=null } if(!ma) continue; var mh=md.run(ma,chat,S,raw,MORE_API); if(mh) return mh+(S.pend.length?askHTML(S):'') } }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
       var question=nrm(raw).trim().replace(/[?!.]+$/,''), wording=window.HappyMealSpeechData.question_wording;
       var oa=oilAsk(S,raw); if(oa) return oa;   // вопросы о масле для жарки (08.12.2026)
@@ -7700,6 +7702,7 @@ var MealBot=(function(){
     else if(a[0]==='sheet'){ openSheet(chat); return }
     else if(a[0]==='st'&&S.minorSelf&&(a[1]==='goals'||a[1]==='fast')) return p(esc(window.HappyMealSpeechData.health_replies.answer_child));
     else if(a[0]==='st'){ h=typeof MealBotSteps!=='undefined'?MealBotSteps.tap(chat,S,a):null }
+    else if(a[0]==='more'){ var mt=(window.MealBotMore||[]).filter(function(x){ return x.id===a[1] })[0]; h=mt&&mt.tap?mt.tap(chat,S,a,MORE_API):null }   // кнопки модулей bot-more-*.js: data-bot="more:<id>:…"
     else if(a[0]==='mine'){ h=typeof MealBotMine!=='undefined'?MealBotMine.tap(chat,S,a):null }
     else if(a[0]==='words'){ h=typeof MealBotWords!=='undefined'?MealBotWords.tap(chat,S,a):null }
     else if(a[0]==='why'){ h=typeof MealBotWhy!=='undefined'?MealBotWhy.tap(chat,S,a):null }
@@ -7810,5 +7813,11 @@ var MealBot=(function(){
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',wire); else wire();
   function hello(chat){ if(!on()||typeof MealBotGoals==='undefined'||!MealBotGoals) return ''; var h=MealBotGoals.hello(chat); if(h) boot(); return h }
+  /* MORE_API — внутренние функции бота для модулей bot-more-*.js (19.12.2026). Модули дописывают сюда строки вида MORE_API.имя=выражение; */
+  var MORE_API={state:state,p:p,esc:esc,chips:chips,actUndoChip:actUndoChip,curDay:function(){ return curDate },day:day,touch:touch};
+  /* MORE_API: дописывать ниже */
+  MORE_API.findItem=findItem;
+  MORE_API.tapDo=tapDo;
+  MORE_API.undo=undo;
   return {oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },minusLike:minusLike,hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
 })();
