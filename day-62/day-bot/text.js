@@ -285,6 +285,8 @@ const DayChatText = (() => {
 
   /* Свободный рассказ без зацепки: chat.js спрашивает «Записать это в дневник?» и зовёт сюда. */
   function diary(date, text, ui) { write({kind:'diary', date, book:mainBook()}, text, ui); }
+  /* «Лекарство сегодня точно пропустил» без своего тега пропуска: chat.js пишет слова человека в заметку дня (19.12.2026). */
+  function note(date, text, ui) { write({kind:'note', date}, text, ui); }
 
   /* ── Свой блокнот по названию (Астамур, 05.12.2026). Слова — DayScaleWords.book. ── */
   const B = () => DayScaleWords.book;
@@ -495,5 +497,5 @@ const DayChatText = (() => {
     };
   }
 
-  return {handle, isCommand, diary, book};
+  return {handle, isCommand, diary, note, book};
 })();

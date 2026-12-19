@@ -1155,7 +1155,7 @@
       if (!item && scaleNeedsSection(dated, sections, current, yesterday)) item = {kind:'scale', text:dated};
       if (!item && (M.forgot.test(clean(part)) || M.skipped.test(clean(part)))) {
         const state = tagState(DaySpeech.without(clean(dated), M.not), date, yesterday);
-        if (state) item = {kind:'state', state, refused:M.skipped.test(clean(part))};
+        if (state) item = {kind:'state', state, refused:M.skipped.test(clean(part)), skip:w.skip.verb.test(clean(part)) ? {dated, part} : null};
       }
       if (!item) return null;
       plan.push(item);
@@ -1242,7 +1242,7 @@
         const late = plan.filter(p => p.kind === 'state' || (p.kind === 'tag' && !p.direct));
         const finish = () => {
           for (const p of late) {
-            if (p.kind === 'state') sayTagState(p.state, p.refused);
+            if (p.kind === 'state') { if (!(p.skip && skipTag(p.skip.dated, clock, p.skip.part))) sayTagState(p.state, p.refused); }
             else processPhrase(p.text, clock, null, () => {}, false, true);
           }
           done();
@@ -2418,6 +2418,55 @@
     }
     if (!name) return false;
     bubble(T.notDoneSay.replace('%s', name));
+    return true;
+  }
+  /* «Лекарство сегодня точно пропустил» (Астамур, 19.12.2026). Свой тег пропуска («Пропустил лекарство», «Пропуск лекарства») —
+     отмечаем его. Нет такого тега — слова человека в заметку дня, а тег не отмечается: в «Связях» день виден без галочки.
+     Галочка уже стоит — говорим это и ничего не пишем. said — слова для заметки (часть фразы из двух частей). */
+  function skipTag(answer, clock = new Date(), said = null) {
+    const S = DayScaleWords.skip, clean = DaySpeech.clean;
+    if (answer.includes('?')) return false;
+    const spoken = clean(DaySpeech.repairDictation(answer.replace(DayScaleWords.mixed.notMarked, ''), DayScaleWords)).replace(/[.!]+$/u, '').trim();
+    if (!S.verb.test(spoken) || / а /u.test(' ' + spoken + ' ') || /(?:^| )не пропустил/u.test(spoken)) return false;
+    if (DayScaleWords.tagAsk.doubt.test(spoken) || DayScaleWords.text.tomorrow.some(w => DaySpeech.has(spoken, w))) return false;
+    const hints = DaySpeech.dateHints(spoken, DayScaleWords);
+    if (hints.length > 1) return false;
+    const date = hints.length ? spokenDate(hints[0], clock) : (home?.date || todayISO());
+    const sections = DayChatMarks.sections(date), all = date === todayISO() ? [...sections, DayChatMarks.current()] : sections;
+    const route = DaySpeech.target(spoken, sections, DayScaleWords);
+    if (route.targets.length > 1 || (route.targets.length && !route.targets[0])) return false;
+    const rest = DaySpeech.without(route.text, [...S.fillers, ...DayScaleWords.tagAsk.fillers, ...S.verbs, ...Object.values(DayScaleWords.dates).flat()]);
+    if (!rest) return false;
+    const rows = all.flatMap(section => (section.tags || []).map(tag => ({section, tag})));
+    const plain = rows.filter(r => !S.tag.test(clean(r.tag))), skips = rows.filter(r => S.tag.test(clean(r.tag)));
+    let named = DayTagSpeech.named(rest, plain);
+    const chosen = !named.length && DayChatMarks.doseName(DayTagSpeech.doseKey(rest)?.key);
+    if (chosen) named = plain.filter(r => r.tag === chosen);
+    const base = named.length && named.every(r => r.tag === named[0].tag) ? named[0].tag : null;
+    if (!base && !DayTagSpeech.doseKey(rest)) return false;
+    // Тег пропуска: «Пропустил лекарство» на «лекарство пропустил», и на «таблетку пропустил», если «таблетка» — «Лекарство».
+    const object = r => DaySpeech.without(clean(r.tag), S.tagWords);
+    const own = skips.filter(r => {
+      const o = object(r);
+      return o && (DayTagSpeech.named(rest, [{tag:o}]).length || (base && DayTagSpeech.named(o, [{tag:base}]).length));
+    });
+    if (own.length && own.every(r => r.tag === own[0].tag)) {
+      lastCounter = null;
+      const place = route.targets[0] && own.some(r => r.section.k === route.targets[0].k) ? route.targets[0] : null;
+      chooseTags(date, {groups:[{choices:place ? own.filter(r => r.section.k === place.k) : own, location:place}]}, sections);
+      return true;
+    }
+    if (base) {
+      const on = DayChatMarks.tagsOf(date).filter(r => r.tag === base);
+      if (on.length) { sayTagState({tag:base, place:null, named:[], on, sections, date}); return true; }
+    }
+    const blocked = DayChatMarks.available(date);
+    if (blocked) { bubble(blocked + ' Фраза осталась в чате.'); return true; }
+    let text = String(said || saidOwn || answer).trim();
+    text = text.charAt(0).toLocaleUpperCase('ru') + text.slice(1);
+    lastCounter = null;
+    DayChatText.note(date, text, {ask, bubble, button});
+    if (base) bubble(DayScaleWords.text.notDoneSay.replace('%s', base));
     return true;
   }
   /* Вопросы о «Связях» (Астамур, 15.12.2026). Бот только узнаёт вопрос (links.js); ответ собирает общий слой
@@ -3781,6 +3830,7 @@
       try { if (refusal(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
+      try { if (skipTag(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (notDone(answer)) return; } catch (e) { bubble(e.message); return; }
       // Свой блокнот по названию (05.12.2026): «запиши в сны: …», «какие у меня блокноты».
       try { if (!again && DayChatText.book(answer, {ask, bubble, button}, raw => submit(raw, null, true))) { const r = Array.from(thread.children).at(-1); if (r && Array.from(r.querySelectorAll('button')).some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'}; return; } } catch (e) { bubble(e.message); return; }
