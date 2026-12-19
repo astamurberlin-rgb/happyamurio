@@ -149,6 +149,7 @@ function saveProgram(P){
  return / (сохрани\S*|запомни\S*) /.test(P)&&/ (программ\S*|шаблон\S*|тренировк\S*) /.test(P)?{kind:'saveProgram'}:null;
 }
 function schedule(s,P,ctx,h){
+ if(/ (вчера\S*|позавчера\S*) /.test(P)&&!/ (перенес\S*|перенос\S*|сдвин\S*) /.test(P))return null;   // прошлая тренировка — не расписание (пачка S3, 19.12.2026)
  const move=/ (перенес\S*|перенос\S*|передвин\S*|сдвин\S*) /.test(P),sure=/ (запланир\S*|назнач\S*) | в (расписани\S*|календар\S*) /.test(P),
   soft=/ (поставь|запиши|записать|добавь) /.test(P)&&/ тренировк/.test(P);
  if(!(move||sure||soft)||/ (подход\S*|сет\S*|повтор\S*|кг) /.test(P))return null;
@@ -194,6 +195,7 @@ function replaceExercise(s,h){
 }
 function removeExercise(s,P,ctx,h){
  if(!/ (убери|убрать|уберем|удали|удалить|удалим|выкинь|исключи|вычеркни) /.test(P)||/\d/.test(s))return null;
+ if(/ (расписани\S*|программ\S*|шаблон\S*|вчера\S*|позавчера\S*) /.test(P))return null;   // расписание, программа, прошлая запись — пачки S3/S4 (19.12.2026)
  const list=(ctx.active&&ctx.active.exercises)||[];
  if(/ последн\S* упражнени/.test(P))return list.length?{kind:'removeExercise',exerciseId:list[list.length-1].id}:ASK('Какое упражнение убрать?');
  if(/ (подход\S*|сет\S*|последн\S*|повтор\S*|запись|вес) /.test(P))return null;                              // «убери последний» — разборщик

@@ -1,0 +1,680 @@
+{
+ "about": "Amurio Sport · бот, пачка S2 (решение Астамура 19.12.2026): проверочные фразы для bot/commands-s2.js. expect — подмножество полей действия; null — фраза не для S2 (обычный разбор подходов или уже существующие команды). Фразы со словами «таймер» и «секундомер» раньше забирает timer() из commands-ru.js, поэтому команды таймера проверяются словами «отсчёт» и «плеер». Claude · 19.12.2026",
+ "cases": [
+  {
+   "n": "S2-001",
+   "phrase": "сделал подход как в плане",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   }
+  },
+  {
+   "n": "S2-002",
+   "phrase": "отметь подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   }
+  },
+  {
+   "n": "S2-003",
+   "phrase": "подход выполнен",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   }
+  },
+  {
+   "n": "S2-004",
+   "phrase": "отметь второй подход жима",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true,
+    "index": 2,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S2-005",
+   "phrase": "сними отметку с подхода",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": false
+   }
+  },
+  {
+   "n": "S2-006",
+   "phrase": "убери галочку",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": false
+   }
+  },
+  {
+   "n": "S2-007",
+   "phrase": "убери второй подход в жиме",
+   "state": "active",
+   "expect": {
+    "kind": "s2_removeSet",
+    "index": 2,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S2-008",
+   "phrase": "удали первый подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_removeSet",
+    "index": 1
+   }
+  },
+  {
+   "n": "S2-009",
+   "phrase": "удали третий подход жима",
+   "state": "active",
+   "expect": {
+    "kind": "s2_removeSet",
+    "index": 3,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S2-010",
+   "phrase": "убери подход 2",
+   "state": "active",
+   "expect": {
+    "kind": "s2_removeSet",
+    "index": 2
+   }
+  },
+  {
+   "n": "S2-011",
+   "phrase": "старт планки",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setTimer",
+    "op": "start",
+    "exercise": "планка"
+   },
+   "with": [
+    "forearm-plank"
+   ]
+  },
+  {
+   "n": "S2-012",
+   "phrase": "запусти подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setTimer",
+    "op": "start"
+   }
+  },
+  {
+   "n": "S2-013",
+   "phrase": "стоп подхода",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setTimer",
+    "op": "stop"
+   }
+  },
+  {
+   "n": "S2-014",
+   "phrase": "закончи подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setTimer",
+    "op": "stop"
+   }
+  },
+  {
+   "n": "S2-015",
+   "phrase": "останови планку",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setTimer",
+    "op": "stop",
+    "exercise": "планка"
+   },
+   "with": [
+    "forearm-plank"
+   ]
+  },
+  {
+   "n": "S2-016",
+   "phrase": "пауза подхода",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setPause",
+    "op": "pause"
+   }
+  },
+  {
+   "n": "S2-017",
+   "phrase": "поставь подход на паузу",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setPause",
+    "op": "pause"
+   }
+  },
+  {
+   "n": "S2-018",
+   "phrase": "приостанови подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setPause",
+    "op": "pause"
+   }
+  },
+  {
+   "n": "S2-019",
+   "phrase": "продолжи подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setPause",
+    "op": "resume"
+   }
+  },
+  {
+   "n": "S2-020",
+   "phrase": "сними подход с паузы",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setPause",
+    "op": "resume"
+   }
+  },
+  {
+   "n": "S2-021",
+   "phrase": "дальше",
+   "state": "active",
+   "expect": {
+    "kind": "s2_next"
+   }
+  },
+  {
+   "n": "S2-022",
+   "phrase": "следующий подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_next"
+   }
+  },
+  {
+   "n": "S2-023",
+   "phrase": "хватит отдыхать, следующий подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_next"
+   }
+  },
+  {
+   "n": "S2-024",
+   "phrase": "пропусти перерыв",
+   "state": "active",
+   "expect": {
+    "kind": "s2_next"
+   }
+  },
+  {
+   "n": "S2-025",
+   "phrase": "закончи перерыв",
+   "state": "active",
+   "expect": {
+    "kind": "s2_next"
+   }
+  },
+  {
+   "n": "S2-026",
+   "phrase": "круг",
+   "state": "active",
+   "expect": {
+    "kind": "s2_lap"
+   }
+  },
+  {
+   "n": "S2-027",
+   "phrase": "ещё круг",
+   "state": "active",
+   "expect": {
+    "kind": "s2_lap"
+   }
+  },
+  {
+   "n": "S2-028",
+   "phrase": "запиши круг",
+   "state": "none",
+   "expect": {
+    "kind": "s2_lap"
+   }
+  },
+  {
+   "n": "S2-029",
+   "phrase": "отметь круг",
+   "state": "none",
+   "expect": {
+    "kind": "s2_lap"
+   }
+  },
+  {
+   "n": "S2-030",
+   "phrase": "добавь ещё 30 секунд отдыха",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restShift",
+    "seconds": 30
+   }
+  },
+  {
+   "n": "S2-031",
+   "phrase": "прибавь 30 секунд к перерыву",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restShift",
+    "seconds": 30
+   }
+  },
+  {
+   "n": "S2-032",
+   "phrase": "убавь 30 секунд отдыха",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restShift",
+    "seconds": -30
+   }
+  },
+  {
+   "n": "S2-033",
+   "phrase": "продли перерыв",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restShift",
+    "seconds": 30
+   }
+  },
+  {
+   "n": "S2-034",
+   "phrase": "ещё минуту отдыха",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restShift",
+    "seconds": 60
+   }
+  },
+  {
+   "n": "S2-035",
+   "phrase": "запусти перерыв",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restRun",
+    "op": "start"
+   }
+  },
+  {
+   "n": "S2-036",
+   "phrase": "старт отдыха",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restRun",
+    "op": "start"
+   }
+  },
+  {
+   "n": "S2-037",
+   "phrase": "пауза перерыва",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restRun",
+    "op": "pause"
+   }
+  },
+  {
+   "n": "S2-038",
+   "phrase": "останови перерыв",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restRun",
+    "op": "pause"
+   }
+  },
+  {
+   "n": "S2-039",
+   "phrase": "продолжи перерыв",
+   "state": "active",
+   "expect": {
+    "kind": "s2_restRun",
+    "op": "resume"
+   }
+  },
+  {
+   "n": "S2-040",
+   "phrase": "запусти отсчёт упражнения",
+   "state": "active",
+   "expect": {
+    "kind": "s2_timerRun",
+    "op": "start",
+    "which": "exercise"
+   }
+  },
+  {
+   "n": "S2-041",
+   "phrase": "запусти плеер",
+   "state": "active",
+   "expect": {
+    "kind": "s2_timerRun",
+    "op": "start",
+    "which": "exercise"
+   }
+  },
+  {
+   "n": "S2-042",
+   "phrase": "пауза отсчёта",
+   "state": "none",
+   "expect": {
+    "kind": "s2_timerRun",
+    "op": "pause"
+   }
+  },
+  {
+   "n": "S2-043",
+   "phrase": "продолжи отсчёт",
+   "state": "none",
+   "expect": {
+    "kind": "s2_timerRun",
+    "op": "resume"
+   }
+  },
+  {
+   "n": "S2-044",
+   "phrase": "останови отсчёт упражнения",
+   "state": "active",
+   "expect": {
+    "kind": "s2_timerRun",
+    "op": "pause",
+    "which": "exercise"
+   }
+  },
+  {
+   "n": "S2-045",
+   "phrase": "поставь круг на полторы минуты",
+   "state": "active",
+   "expect": {
+    "kind": "s2_rowTime",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "S2-046",
+   "phrase": "второй круг на 2 минуты",
+   "state": "active",
+   "expect": {
+    "kind": "s2_rowTime",
+    "seconds": 120,
+    "index": 2
+   }
+  },
+  {
+   "n": "S2-047",
+   "phrase": "круг на 45 секунд",
+   "state": "none",
+   "expect": {
+    "kind": "s2_rowTime",
+    "seconds": 45
+   }
+  },
+  {
+   "n": "S2-048",
+   "phrase": "поставь круг на минуту",
+   "state": "none",
+   "expect": {
+    "kind": "s2_rowTime",
+    "seconds": 60
+   }
+  },
+  {
+   "n": "S2-049",
+   "phrase": "добавь ещё круг",
+   "state": "active",
+   "expect": {
+    "kind": "s2_rowAdd",
+    "what": "lap"
+   }
+  },
+  {
+   "n": "S2-050",
+   "phrase": "добавь круг",
+   "state": "none",
+   "expect": {
+    "kind": "s2_rowAdd",
+    "what": "lap"
+   }
+  },
+  {
+   "n": "S2-051",
+   "phrase": "добавь ещё один круг",
+   "state": "active",
+   "expect": {
+    "kind": "s2_rowAdd",
+    "what": "lap"
+   }
+  },
+  {
+   "n": "S2-052",
+   "phrase": "добавь круг в упражнение",
+   "state": "active",
+   "expect": {
+    "kind": "s2_rowAdd",
+    "what": "lap",
+    "which": "exercise"
+   }
+  },
+  {
+   "n": "S2-053",
+   "phrase": "сохрани результат",
+   "state": "active",
+   "expect": {
+    "kind": "s2_saveResult"
+   }
+  },
+  {
+   "n": "S2-054",
+   "phrase": "сохрани результат в журнал",
+   "state": "none",
+   "expect": {
+    "kind": "s2_saveResult",
+    "where": "free"
+   }
+  },
+  {
+   "n": "S2-055",
+   "phrase": "сохрани результат отсчёта как планку",
+   "state": "none",
+   "expect": {
+    "kind": "s2_saveResult",
+    "where": "free",
+    "exercise": "планка"
+   }
+  },
+  {
+   "n": "S2-056",
+   "phrase": "сохрани результат в упражнении",
+   "state": "active",
+   "expect": {
+    "kind": "s2_saveResult",
+    "where": "exercise"
+   }
+  },
+  {
+   "n": "S2-057",
+   "phrase": "стоп, запиши результат в журнал",
+   "state": "none",
+   "expect": {
+    "kind": "s2_stopSave",
+    "where": "free"
+   }
+  },
+  {
+   "n": "S2-058",
+   "phrase": "стоп, сохрани результат",
+   "state": "active",
+   "expect": {
+    "kind": "s2_stopSave"
+   }
+  },
+  {
+   "n": "S2-059",
+   "phrase": "останови и сохрани результат",
+   "state": "none",
+   "expect": {
+    "kind": "s2_stopSave"
+   }
+  },
+  {
+   "n": "S2-060",
+   "phrase": "жим 80 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-061",
+   "phrase": "ещё пять",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-062",
+   "phrase": "отдых 3 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-063",
+   "phrase": "закончи тренировку",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-064",
+   "phrase": "поставь таймер на 2 минуты",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S2-065",
+   "phrase": "убери последний подход",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-066",
+   "phrase": "включи секундомер",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S2-067",
+   "phrase": "останови таймер",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S2-068",
+   "phrase": "пауза",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-069",
+   "phrase": "продолжаем",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-070",
+   "phrase": "запусти жим",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-071",
+   "phrase": "сохрани как программу",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-072",
+   "phrase": "добавь отдых 2 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-073",
+   "phrase": "3 круга по 10",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-074",
+   "phrase": "планка 2 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-075",
+   "phrase": "сделал 10 раз",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-076",
+   "phrase": "убери жим",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-077",
+   "phrase": "жим 80 на 8, отдых 2 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-078",
+   "phrase": "начни грудь",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S2-079",
+   "phrase": "начни тренировку: жим, присед, перерыв 3 минуты",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S2-080",
+   "phrase": "история жима",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S2-081",
+   "phrase": "талия 82",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S2-082",
+   "phrase": "отмени",
+   "state": "active",
+   "expect": null
+  }
+ ]
+}

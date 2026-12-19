@@ -2,7 +2,7 @@
  * Склеивает исходники src/ в одну страницу, встраивает справочник упражнений и общие файлы и пишет результат один раз,
  * в папку выпуска: index.html, app-icons/, manifest.webmanifest. Промежуточных копий нет (16.11.2026).
  * Проверки берут собранное из памяти: import {files} from './build.mjs' — при импорте на диск ничего не пишется. */
-import { readFile, mkdir, writeFile, cp } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, cp, readdir } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { loadSeed, loadLibrary, loadMedia, loadMediaPlaceholder, loadVideos, loadTechnique, EXERCISE_LIBRARY_URL, EXERCISE_MEDIA_VERSION, EXERCISE_VIDEO_VERSION } from './seed.mjs';
 
@@ -29,6 +29,8 @@ if (!template.includes('__SEED__') || !template.includes('__APP__')) {
   throw new Error('В шаблоне отсутствуют места для данных или приложения.');
 }
 const read=path=>readFile(new URL(path,root),'utf8');
+// пачки 2–4 бота (19.12.2026): bot/commands-sK.js и src/bot-extra-sK.js по порядку номеров
+const readMore=async(re,dir)=>{let out='';for(const f of (await readdir(new URL(dir,root))).filter(f=>re.test(f)).sort())out+='\n'+await read(dir+f);return out;};
 const [css,refinementsSource,navIcons,dock]=await Promise.all([
   read('src/refinements.css'),read('src/refinements.js'),read('src/nav-icons.json'),read('src/dock-shape.js')
 ]);
@@ -140,7 +142,7 @@ const panelGripOverCss=await read('src/panel-grip-over.css');
 const setLine=await read('src/set-line.js'),setLineCss=await read('src/set-line.css');
 const sportJournal=await read('src/sport-journal.js'),sportJournalCss=await read('src/sport-journal.css');
 // Бот Sport (18.12.2026): словарь и разбор фразы — bot/, чат — src/bot-chat.js и .css, последним.
-const botWords=await read('bot/words-ru.js'),botParse=await read('bot/parse.js')+'\n'+await read('bot/commands-ru.js'),botChat=await read('src/bot-chat.js')+'\n'+await read('src/bot-extra-workout.js')+'\n'+await read('src/bot-extra-tools.js')+'\n'+await read('src/bot-voice.js'),botChatCss=await read('src/bot-chat.css');
+const botWords=await read('bot/words-ru.js'),botParse=await read('bot/parse.js')+'\n'+await read('bot/commands-ru.js')+await readMore(/^commands-s\d+\.js$/,'bot/'),botChat=await read('src/bot-chat.js')+'\n'+await read('src/bot-extra-workout.js')+'\n'+await read('src/bot-extra-tools.js')+await readMore(/^bot-extra-s\d+\.js$/,'src/')+'\n'+await read('src/bot-voice.js'),botChatCss=await read('src/bot-chat.css');
 const strongNativeCore=await read('src/strong-native-core.js'),strongNativeMappings=await read('src/strong-native-mappings.js'),strongNativeUI=await read('src/strong-native-ui.js');
 // Lab 10.11.2026: a lab copy says so in its title and version line and lists its own note first in the update history;
 // links to the neighbouring apps point at the published site, because the lab copy lives elsewhere.

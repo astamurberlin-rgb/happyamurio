@@ -14900,7 +14900,9 @@ function parse(text,ctx={}){
   const h={clean,tokenize,textOf,exerciseIn:t=>{const tk=tokenize(clean(t)),r=findRule(tk),act=ctx.active?.exercises||[];                 // сначала то, что уже в тренировке
    if(r)for(const id of [r.id,r.rule.loadedId])if(id&&act.some(e=>e.id===id))return id;
    return namedId(tk,ctx,true);},parseRest:t=>parse(t,{...ctx,noCommands:true})};
-  const c=root.HappySportBotCommands(text,ctx,h);if(c){if(c.kind==='rest'&&c.exerciseId==='rest')c.exerciseId=null;return c;}
+  let c=root.HappySportBotCommands(text,ctx,h);
+  for(const more of root.HappySportBotCommandsMore||[]){if(c)break;c=more(text,ctx,h);}            // пачки 2–4 (19.12.2026): bot/commands-s*.js
+  if(c){if(c.kind==='rest'&&c.exerciseId==='rest')c.exerciseId=null;return c;}
  }
  // запуск тренировки по фразе (19.12.2026): «начни тренировку: жим лёжа на уличном, 4 подхода, перерыв 3 минуты»
  if(re('plan').test(str)||(re('planAdd').test(str)&&/подход|сет/.test(str)))return plan(s,ctx);
@@ -15343,6 +15345,7 @@ function saveProgram(P){
  return / (сохрани\S*|запомни\S*) /.test(P)&&/ (программ\S*|шаблон\S*|тренировк\S*) /.test(P)?{kind:'saveProgram'}:null;
 }
 function schedule(s,P,ctx,h){
+ if(/ (вчера\S*|позавчера\S*) /.test(P)&&!/ (перенес\S*|перенос\S*|сдвин\S*) /.test(P))return null;   // прошлая тренировка — не расписание (пачка S3, 19.12.2026)
  const move=/ (перенес\S*|перенос\S*|передвин\S*|сдвин\S*) /.test(P),sure=/ (запланир\S*|назнач\S*) | в (расписани\S*|календар\S*) /.test(P),
   soft=/ (поставь|запиши|записать|добавь) /.test(P)&&/ тренировк/.test(P);
  if(!(move||sure||soft)||/ (подход\S*|сет\S*|повтор\S*|кг) /.test(P))return null;
@@ -15388,6 +15391,7 @@ function replaceExercise(s,h){
 }
 function removeExercise(s,P,ctx,h){
  if(!/ (убери|убрать|уберем|удали|удалить|удалим|выкинь|исключи|вычеркни) /.test(P)||/\d/.test(s))return null;
+ if(/ (расписани\S*|программ\S*|шаблон\S*|вчера\S*|позавчера\S*) /.test(P))return null;   // расписание, программа, прошлая запись — пачки S3/S4 (19.12.2026)
  const list=(ctx.active&&ctx.active.exercises)||[];
  if(/ последн\S* упражнени/.test(P))return list.length?{kind:'removeExercise',exerciseId:list[list.length-1].id}:ASK('Какое упражнение убрать?');
  if(/ (подход\S*|сет\S*|последн\S*|повтор\S*|запись|вес) /.test(P))return null;                              // «убери последний» — разборщик
@@ -15429,6 +15433,730 @@ root.HappySportBotCommands=function(text,ctx,h){
  return timer(s,P)||rest(text,s,P,ctx,h)||pauseResume(s,p)||editTime(s,P,h)||finish(s,P,p)||saveProgram(P)
   ||schedule(s,P,ctx,h)||startProgram(s,P,ctx,h)||replaceExercise(s,h)||removeExercise(s,P,ctx,h)||history(s,P,ctx,h)||measure(text,ctx,h)||null;
 };
+})(typeof window!=='undefined'?window:globalThis);
+
+/* Amurio Sport · бот, пачка S2 (решение Астамура 19.12.2026): распознавание команд про подходы на время, перерыв,
+   таймер упражнения и отдельный таймер. Только правила, только по-русски. Здесь ничего не выполняется: функция
+   возвращает {kind:'s2_…',…} или null. Вызывается из bot/parse.js после HappySportBotCommands, если тот вернул null.
+   Решения:
+   1. Нормализация — как в commands-ru.js (числа словами → цифры через h.tokenize, «полторы» → 1.5).
+   2. Какой именно таймер (подход, таймер упражнения, отдельный) решает обработчик по тому, что сейчас идёт;
+      здесь только подсказка which: 'exercise' («упражнения», «плеер») или 'free' («отдельный», «в журнал», «как …»).
+   3. Не трогаем чужое: запись подходов (числа, «кг», «раз»), «ещё», «убери последний», «отдых 3 минуты», пауза и
+      конец тренировки, «таймер на 2 минуты», «включи секундомер», «останови таймер» — null.
+   4. Фразы со словами «таймер» и «секундомер» раньше забирает timer() из commands-ru.js; эти же команды понимаются
+      со словами «отсчёт» и «плеер» («пауза отсчёта», «запусти отсчёт упражнения») — они доходят сюда уже сейчас.
+   5. Номер подхода или круга — порядковым словом рядом с существительным («второй подход») или цифрой («подход 2»).
+   6. «Старт планки» без слова «подход» — только в идущей тренировке и только для упражнения на время.
+   — Claude · 19.12.2026 */
+(function(root){
+'use strict';
+const ORD=['перв','втор','трет','четверт','пят','шест','седьм','восьм','девят','десят'];
+const REST='(?:отдых\\S*|отдох\\S*|передых\\S*|передыш\\S*|перерыв\\S*)';
+const TIMER='(?:таймер\\S*|секундомер\\S*|отсчет\\S*|плеер\\S*)';
+const SETS='(?:подход\\S*|сет\\S*)',SET1='(?:подход|сет)';
+const ROWS='(?:круг\\S*|таймер\\S*)',ROW1='(?:круг|таймер)';
+const has=(P,re)=>new RegExp(' '+re+' ').test(P);
+const num=w=>/^\d+(?:\.\d+)?$/.test(w||'')?Number(w):null;
+const unit=w=>/^(?:час|часа|часов)$/.test(w)?3600:/^(?:мин|минут[аыу]?|минутк[аиу])$/.test(w)?60:/^(?:с|сек|секунд[аыу]?)$/.test(w)?1:0;
+const squeeze=s=>s.replace(/\s+/g,' ').trim();
+
+/* ---------- Подготовка ---------- */
+function norm(text,h){
+ const s=String(text||'').toLowerCase().replaceAll('ё','е').replace(/(\d),(\d)/g,'$1.$2')
+  .replace(/[^а-яa-z0-9.:\s]/g,' ').replace(/\.(?!\d)|(?<!\d)\./g,' ').replace(/:(?!\d)|(?<!\d):/g,' ').replace(/\s+/g,' ').trim()
+  .replace(/(^| )полтор\S*/g,(m,a)=>a+'1.5');
+ return s?h.textOf(h.tokenize(s)):'';
+}
+/* длительность в секундах; одно число без единицы: auto — до 10 минуты, больше секунды; иначе секунды */
+function dur(s,auto){
+ const c=s.match(/(?:^| )(\d+):(\d\d)(?= |$)/);if(c)return c[1]*60+ +c[2];
+ const w=s.split(' ');let t=0,found=false;
+ for(let i=0;i<w.length;i++){
+  if(w[i]==='полминуты'){t+=30;found=true;continue;}
+  const u=unit(w[i]),p=num(w[i-1]);
+  if(!u||(w[i]==='с'&&p==null))continue;
+  t+=(p??1)*u;found=true;
+  const nx=num(w[i+1]);
+  if(u>1&&nx!=null&&nx<60&&!unit(w[i+2]||'')){t+=nx*u/60;i++;}      // «минуту 20»
+ }
+ if(found)return t>0?Math.round(t):null;
+ const n=s.match(/\d+(?:\.\d+)?/g)||[];
+ if(n.length!==1)return null;
+ const v=Number(n[0]);return v>0?Math.round(auto&&v<=10?v*60:v):null;
+}
+/* номер строки: [номер или null, фраза без номера] */
+function nth(s,many,one){
+ const ok=n=>n>=1&&n<=50?n:null;
+ let m=s.match(new RegExp('(?:^| )('+ORD.join('|')+')(?:ый|ой|ий|ого|ому|ом|ым|ую|ая|ье|ьего|ьему|ьем|ое) (?='+many+')'));
+ if(m)return [ORD.indexOf(m[1])+1,squeeze(s.replace(m[0],' '))];
+ m=s.match(new RegExp('(?:^| )(\\d{1,2})(?: (?:й|ый|ой|го))? (?='+one+'(?: |$))'))||s.match(new RegExp('(?:^| )(?:с|со|у|из) (\\d{1,2}) (?='+many+')'));
+ if(m)return [ok(+m[1]),squeeze(s.replace(m[0],' '))];
+ m=s.match(new RegExp('(?:^| )('+many+') (?:номер )?(\\d{1,2})(?= (?!мин|сек|час|раз|кг)|$)'));
+ if(m)return [ok(+m[2]),squeeze(s.replace(m[0],' '+m[1]))];
+ return [null,s];
+}
+/* упражнение на время по справочнику: true / false / null (в справочнике не нашлось) */
+function timedIn(ctx,id){const e=(ctx.library||[]).find(x=>x.id===id);return e?['duration','distance_time','hold','timed_reps'].includes(e.profile):null;}
+
+/* ---------- Команды ---------- */
+function save(s,P,h){
+ if(!/ (сохрани\S*|запиши\S*|записать|занеси\S*) /.test(P)||/\d/.test(s))return null;
+ if(!/ результат\S* /.test(P)&&!has(P,TIMER))return null;
+ if(/ (программ\S*|шаблон\S*|тренировк\S*|замер\S*|подход\S*|сет\S*|круг\S*) /.test(P))return null;
+ const m=s.match(/ как (.+)$/),title=m?m[1].trim():null,id=title?h.exerciseIn(title)||null:null;
+ const stop=/^(?:стоп|останови\S*|остановить|хватит|финиш) /.test(s);
+ const where=/ (журнал\S*|отдельн\S*) /.test(P)||title?'free':/ упражнени\S* /.test(P)?'exercise':null;
+ return {kind:stop?'s2_stopSave':'s2_saveResult',where,exerciseId:id,title:id?null:title};
+}
+function restShift(s,P,h){
+ if(!has(P,REST)||/ (тренировк\S*|программ\S*|подход\S*|сет\S*|кг|раз) /.test(P))return null;
+ const plus=/ (плюс|еще|продли\S*|прибав\S*|увелич\S*|добав\S*|накин\S*) /.test(P),minus=/ (минус|убав\S*|сократи\S*|уменьш\S*|убери|сними|скинь) /.test(P);
+ if(plus===minus)return null;
+ const strong=/ (плюс|минус|еще|продли\S*|сократи\S*|прибав\S*|убав\S*|увелич\S*|уменьш\S*) /.test(P);
+ if(!strong&&!/ (отдыха|отдыху|перерыва|перерыву|передышки|передышке) /.test(P))return null;   // «добавь отдых 2 минуты» — не сюда
+ const ex=h.exerciseIn(s);if(ex&&ex!=='rest')return null;   // «отдыха» сам находится как упражнение «отдых»
+ const sec=dur(s,false)??(/\d/.test(s)?null:30);                    // без числа — шаг кнопки, 30 секунд
+ if(!sec||sec>3600)return null;
+ return {kind:'s2_restShift',seconds:plus?sec:-sec};
+}
+function restRun(s,P){
+ if(!has(P,REST)||/\d/.test(s)||/ (тренировк\S*|программ\S*) /.test(P))return null;
+ const op=/ с паузы /.test(P)||/ (продолж\S*|возобнов\S*) /.test(P)?'resume'
+  :/ (пауз[ауые]|приостанов\S*|останов\S*|стоп) /.test(P)?'pause'
+  :/^(?:ну )?(?:запус\S*|старт\S*|начни|начинай|начать|включи\S*|пуск) /.test(s)?'start':null;
+ return op?{kind:'s2_restRun',op}:null;
+}
+function next(s,P,p){
+ if(/\d/.test(s))return null;
+ if(/^(?:дальше|далее|следующий|следующий подход|к следующему|к следующему подходу)$/.test(p))return {kind:'s2_next'};
+ if(new RegExp(' (?:пропус\\S*|законч\\S*|заверш\\S*|хватит|довольно) (?:с )?'+REST+' ').test(P)&&!/ тренировк/.test(P))return {kind:'s2_next'};
+ return null;
+}
+function timerRun(s,P,h){
+ const m=P.match(new RegExp(' ('+TIMER+') '));if(!m||/\d/.test(s))return null;
+ if(/ (сохрани\S*|запиши\S*|результат\S*|журнал\S*|круг\S*|истори\S*|сбрось|сброс\S*) /.test(P))return null;
+ const ex=/ упражнени\S* /.test(P)||/^плеер/.test(m[1]),soft=ex||/^отсчет/.test(m[1]);
+ const id=h.exerciseIn(squeeze(s.replace(new RegExp('(?:^| )'+TIMER+'(?= |$)','g'),' ')))||null;
+ const op=/ с паузы /.test(P)||/ (продолж\S*|возобнов\S*) /.test(P)?'resume':/ (пауз[ауые]|приостанов\S*) /.test(P)?'pause'
+  :/ (останов\S*|стоп) /.test(P)?'stop':/ (запус\S*|старт\S*|включи\S*|начни|начать|пуск) /.test(P)?'start':null;
+ if(!op)return null;
+ if((op==='stop'||op==='start')&&!soft&&!id)return null;            // «останови таймер», «включи секундомер» — уже умеет
+ return {kind:'s2_timerRun',op:op==='stop'?'pause':op,which:ex||id?'exercise':/ отдельн\S* /.test(P)?'free':null,exerciseId:id};
+}
+function rowTime(s,P){
+ const lap=/ круг\S* /.test(P);
+ if(!lap&&!/ (таймер\S*|отсчет\S*) /.test(P))return null;
+ if(/ (кг|раз|повтор\S*|подход\S*|сет\S*|км|метр\S*) /.test(P)||has(P,REST))return null;
+ if(!/ (постав\S*|задай|задать|сделай|установи\S*|выстав\S*|время|на) /.test(P))return null;
+ const [idx,left]=nth(s,ROWS,ROW1),sec=dur(left,true);
+ if(!sec||sec>86400||(!lap&&idx==null))return null;                 // «таймер на 2 минуты» — уже умеет
+ return {kind:'s2_rowTime',seconds:sec,index:idx,which:/ упражнени\S* /.test(P)?'exercise':/ отдельн\S* /.test(P)?'free':null};
+}
+function rowAdd(p){
+ const m=p.match(/^(?:добав\S*|прибав\S*)(?: еще)?(?: (?:1|один|одну))? (круг|таймер)(?: (?:в|к) (упражнени\S*|таймер\S*|секундомер\S*))?$/);
+ return m?{kind:'s2_rowAdd',what:m[1]==='круг'?'lap':'timer',which:m[2]&&/^упражнени/.test(m[2])?'exercise':null}:null;
+}
+function lap(p){
+ return /^(?:круг|плюс круг|еще круг|новый круг|следующий круг|(?:запиши|отметь|зафиксируй) круг|круг готов)$/.test(p)?{kind:'s2_lap'}:null;
+}
+function setPause(s,P){
+ if(!has(P,SETS)||/\d/.test(s)||has(P,REST)||has(P,TIMER))return null;
+ if(/ с паузы /.test(P)||/ (продолж\S*|возобнов\S*) /.test(P))return {kind:'s2_setPause',op:'resume'};
+ if(/ (пауз[ауые]|приостанов\S*) /.test(P))return {kind:'s2_setPause',op:'pause'};
+ return null;
+}
+function setDone(s,P,h){
+ if(has(P,REST)||has(P,TIMER)||/ (кг|раз|повтор\S*|минут\S*|секунд\S*|круг\S*|еще) /.test(P))return null;
+ const [idx,left]=nth(s,SETS,SET1);if(/\d/.test(left))return null;
+ const plan=/ как в плане | по плану | как (?:за)?планир\S* /.test(P),named=has(P,SETS);
+ const id=h.exerciseIn(squeeze(left.replace(/как в плане|по плану|как (?:за)?планир\S*/g,' ')))||null;
+ if(/ (сними|снять|убери|убрать) /.test(P)&&/ (отметк\S*|галочк\S*|птичк\S*) /.test(P))return {kind:'s2_setDone',done:false,exerciseId:id,index:idx};
+ const verb=/ (отмет\S*|засчитай|зачти|сделал\S*|выполнил\S*|закрыл\S*) /.test(P)||/ (?:подход|сет) (?:сделан|выполнен|готов|закрыт) /.test(P);
+ if((named&&verb)||(plan&&(verb||named)))return {kind:'s2_setDone',done:true,exerciseId:id,index:idx};
+ return null;
+}
+function removeSet(s,P,h){
+ if(!/ (убери|убрать|уберем|удали|удалить|удалим|выкинь|вычеркни|сотри) /.test(P)||/ последн/.test(P))return null;
+ if(/ (вчера\S*|позавчера\S*|прошл\S*|программ\S*|шаблон\S*|записи) /.test(P))return null;   // прошлая запись или программа — пачки S3/S4
+ const [idx,left]=nth(s,SETS,SET1);
+ if(idx==null||/\d/.test(left))return null;                         // «убери последний подход» — уже умеет
+ return {kind:'s2_removeSet',index:idx,exerciseId:h.exerciseIn(left)||null};
+}
+function setTimer(s,P,ctx,h){
+ if(/\d/.test(s)||/ (тренировк\S*|программ\S*|упражнени\S*) /.test(P)||has(P,TIMER)||has(P,REST))return null;
+ const m=s.match(/^(?:ну )?(старт\S*|запус\S*|пуск|начни|начинай|стоп|останов\S*|законч(?:и|ить|им)|заверш(?:и|ить|им)|хватит) (.+)$/);if(!m)return null;
+ const stop=/^(?:стоп|останов|законч|заверш|хватит)/.test(m[1]),narrow=/^(?:старт|стартуй|запусти|запускай|пуск|стоп|останови|остановить)$/.test(m[1]);
+ const o=m[2],named=new RegExp('(?:^| )'+SETS+'(?= |$)').test(o),id=h.exerciseIn(o)||null;
+ if(!named&&(!id||!narrow||!ctx.active||o.split(' ').length>3||timedIn(ctx,id)===false))return null;   // «запусти жим» — обычный разбор
+ return {kind:'s2_setTimer',op:stop?'stop':'start',exerciseId:id};
+}
+
+(root.HappySportBotCommandsMore=root.HappySportBotCommandsMore||[]).push(function(text,ctx,h){
+ ctx=ctx||{};
+ const s=norm(text,h);if(!s)return null;
+ const P=' '+s+' ',p=s.replace(/(^| )(?:пожалуйста|плиз|ну)(?= |$)/g,'').trim();
+ return save(s,P,h)||restShift(s,P,h)||restRun(s,P)||next(s,P,p)||timerRun(s,P,h)||rowTime(s,P)||rowAdd(p)||lap(p)
+  ||setPause(s,P)||setDone(s,P,h)||removeSet(s,P,h)||setTimer(s,P,ctx,h)||null;
+});
+})(typeof window!=='undefined'?window:globalThis);
+
+/* Amurio Sport · бот, пачка S3 (решение Астамура 19.12.2026): разбор новых команд. Только правила, без языковой модели.
+   Файл добавляет одну функцию в HappySportBotCommandsMore: parse() зовёт её, когда bot/commands-ru.js вернул null.
+   Здесь ничего не записывается и не выполняется: только действие {kind:'s3_…'} или null.
+   Решения:
+   1. Маркеры ищутся по фразе без разбора чисел (plain): порядковые слова («первыми», «вторым») остаются словами.
+      Числа словами — через h.tokenize, только там, где числа нужны (план подходов, часы, сколько нажатий).
+   2. Порядок: заметка (её текст может быть любым), отмена завершения, «верни удалённое», программа («в программе …»),
+      создание программы, прошедшая тренировка, старт по расписанию, старт по виду спорта, повтор, хват, порядок,
+      техника, счётчики. Сомнение — null.
+   3. Вид спорта и счётчики разбор не знает (их нет в ctx): уходит query, ищет его чат.
+   4. Программа ищется как в commands-ru.js (формы слова); из нескольких берётся та, чьё название совпало целиком.
+   5. «С шести до семи» без «утра/вечера» — unsure:true, время суток спросит чат.
+   6. Счётчик: «плюс/минус» без слов, кроме числа и единиц («плюс пять», «минус 5 кг»), — не счётчик (это вес подхода).
+   — Claude · 19.12.2026 */
+(function(root){
+'use strict';
+const SMALL=new Set(['и','на','в','во','с','со','для','по','к','из','за','у']);
+const MONTHS=['январ','феврал','март','апрел','ма[яй]','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+const WEEK=['понедельник','вторник','сред[ауые]','четверг','пятниц','суббот','воскресень'];
+const HOURS={часу:1,двух:2,трех:3,четырех:4,пяти:5,шести:6,семи:7,восьми:8,девяти:9,десяти:10,одиннадцати:11,двенадцати:12};
+const ORD={втор:2,трет:3,четверт:4,пят:5,шест:6};
+const VARIANTS=[['wide',/ широк\S* /],['narrow',/ узк\S* /],['reverse',/ обратн\S* /],['neutral',/ (?:нейтральн\S*|параллельн\S*) /],['straight',/ прям\S* /],['medium',/ средн\S* /]];
+const DROP=/(^| )(?:добав\S*|включи\S*|вставь\S*|допиши\S*|закинь|сделай|поставь|пусть|будет|созда\S*|собер\S*|составь|заведи|измени\S*|упражнени[еяй]|еще|туда|пожалуйста)(?= |$)/g;
+const NEXT=/(?<=\d(?: (?:подход\S*|сет\S*|раз|повтор\S*|кг|сек\S*|мин\S*))?) (?=(?!(?:подход\S*|сет\S*|раз|повтор\S*|кг|кило\S*|сек\S*|мин\S*|по|на|х|x)(?: |$))[а-яa-z]{3,})/;
+const PROG=/(?:^|\s)(?:в|к|для)\s+(?:мо[а-я]+\s+|сво[а-я]+\s+)?(?:программ[а-я]*|шаблон[а-я]*)(?![а-я])[\s:]*/;
+const pad=n=>String(n).padStart(2,'0');
+const lower=t=>String(t||'').toLowerCase().replaceAll('ё','е');
+const plain=t=>lower(t).replace(/(\d),(\d)/g,'$1.$2').replace(/[^а-яa-z0-9.:\s]/g,' ').replace(/\.(?!\d)|(?<!\d)\./g,' ').replace(/:(?!\d)|(?<!\d):/g,' ').replace(/\s+/g,' ').trim();
+const tok=(x,h)=>{try{return h.textOf(h.tokenize(x))||x;}catch(e){return x;}};
+const find=(h,x)=>{x=String(x||'').trim();return x?h.exerciseIn(x)||null:null;};
+const squeeze=x=>x.replace(/\s+/g,' ').trim();
+
+/* ---------- Общее ---------- */
+function alike(a,b){
+ if(a===b)return true;
+ if(a.length<3||b.length<3)return false;
+ let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+ return p>=3&&p>=Math.min(a.length,b.length)-1;
+}
+const titleWords=p=>lower(p.title).split(/[^а-яa-z0-9]+/).filter(x=>x&&!SMALL.has(x));
+/* своя программа по словам названия: одна — templateId, несколько — options */
+function program(ctx,name){
+ const q=name.filter(w=>!SMALL.has(w));
+ const hit=q.length?(ctx.programs||[]).filter(p=>{const t=titleWords(p);return q.every(w=>t.some(x=>alike(w,x)));}):[];
+ const exact=hit.filter(p=>titleWords(p).length===q.length),one=hit.length===1?hit[0]:exact.length===1?exact[0]:null;
+ return {templateId:one?one.id:null,query:name.length?name.join(' '):null,options:one?[]:hit.map(p=>p.id)};
+}
+function quoted(text){
+ text=String(text||'');const m=text.match(/[«"“„]\s*([^»"”“„]+?)\s*[»"”]/);
+ return m?{name:m[1],rest:text.slice(0,m.index)+' '+text.slice(m.index+m[0].length)}:null;
+}
+/* числа плана: «4 по 8 на 80», «4 подхода», «3 по 60 секунд», одно число — подходы */
+function vals(t){
+ const o={sets:null,reps:null,weight:null,seconds:null};let m;
+ if((m=t.match(/(\d+) ?(?:подход\S* |сет\S* )?(?:по|х|x|×) ?(\d+(?:\.\d+)?)(?: ?(сек\S*|мин\S*))?/))){
+  o.sets=+m[1];if(m[3])o.seconds=Math.round(m[2]*(/^мин/.test(m[3])?60:1));else o.reps=+m[2];
+ }else{
+  if((m=t.match(/(\d+) (?:подход\S*|сет\S*)/)))o.sets=+m[1];
+  if((m=t.match(/(\d+) (?:раз|повтор\S*)/)))o.reps=+m[1];
+  else if((m=t.match(/(?:^| )по (\d+)(?![\d.])(?! ?(?:кг|кило|сек|мин))/)))o.reps=+m[1];
+  if(o.reps==null&&(m=t.match(/(\d+(?:\.\d+)?) ?(сек\S*|мин\S*)/)))o.seconds=Math.round(m[1]*(/^мин/.test(m[2])?60:1));
+ }
+ if((m=t.match(/(\d+(?:\.\d+)?) ?(?:кг|кило\S*)/))||(m=t.match(/(?:^| )(?:на|с весом|вес) (\d+(?:\.\d+)?)(?![\d.])(?! ?(?:раз|повтор|подход|сет|сек|мин))/)))o.weight=+m[1];
+ const n=t.match(/\d+(?:\.\d+)?/g)||[];
+ if(o.sets==null&&o.reps==null&&o.weight==null&&o.seconds==null&&n.length===1)o.sets=+n[0];
+ if(!(Number.isInteger(o.sets)&&o.sets>=1&&o.sets<=50))o.sets=null;
+ if(!(o.reps>=1&&o.reps<=1000))o.reps=null;
+ if(!(o.weight>0&&o.weight<=999))o.weight=null;
+ if(!(o.seconds>0&&o.seconds<=86400))o.seconds=null;
+ return o;
+}
+/* «тяга 4 подхода, подтягивания 3» → упражнения с числами; чего нет в справочнике — в missing */
+function items(raw,h){
+ const out=[],missing=[];
+ for(const part of lower(raw).replace(/(\d),(\d)/g,'$1.$2').split(/[,;\n]|\sпотом\s|\sзатем\s/)){
+  const p=squeeze(plain(part).replace(DROP,' '));if(!p)continue;
+  const t=tok(p,h);
+  let list=t.split(NEXT);if(list.length>1&&!list.every(x=>find(h,x)))list=[t];
+  if(list.length===1&&t.includes(' и ')){const two=t.split(' и ');if(two.every(x=>find(h,x)))list=two;}
+  for(const x of list){
+   const id=find(h,x);
+   if(id)out.push({exerciseId:id,...vals(x)});
+   else{const name=squeeze(x.replace(/[\d.:]+/g,' ').replace(/(^| )(?:подход\S*|сет\S*|раз|повтор\S*|кг|по|на)(?= |$)/g,' '));if(name)missing.push(name);}
+  }
+ }
+ return {items:out,missing};
+}
+
+/* ---------- Заметки ---------- */
+function note(text,h){
+ const m=String(text||'').trim().match(/^(?:(?:запиши|добавь|оставь|сделай|поставь)\s+)?(?:заметк[ауи]|пометк[ауи])(?![а-яё])\s*([\s\S]*)$/i);
+ if(!m)return null;
+ let head='',body=m[1];
+ const sep=body.match(/^([\s\S]*?)\s*(?::(?!\d)|—|–|\s-\s)\s*([\s\S]*)$/);
+ if(sep){head=sep[1];body=sep[2];}
+ else{                                                             // без двоеточия (диктовка): «заметка к жиму локти держать уже»
+  const w=body.split(/\s+/).filter(Boolean);
+  if(/^(?:к|ко|для|по|про|о|об)$/i.test(w[0]||'')){
+   let k=0;
+   if(/^тренировк/.test(plain(w[1]||'')))k=1;
+   else{let id=null;for(let i=1;i<=Math.min(4,w.length-1);i++){const x=find(h,plain(w.slice(1,1+i).join(' ')));if(!x){if(id)break;continue;}if(x===id)break;id=x;k=i;}}
+   if(k){head=w.slice(0,k+1).join(' ');body=w.slice(k+1).join(' ');}
+  }
+ }
+ const hp=plain(head),target=/^(?:к|ко|для|по|про|о|об) /.test(hp+' ')?hp.replace(/^\S+ ?/,''):null;
+ if(target===null)return {kind:'s3_workoutNote',text:(head?m[1]:body).trim()};
+ if(!target||/^(?:этой |текущей |сегодняшней |моей )?тренировк/.test(target))return {kind:'s3_workoutNote',text:body.trim()};
+ if(/занят|расписан|тренировк/.test(target))return null;   // заметка к занятию или прошлой тренировке — пачка S4
+ return {kind:'s3_exerciseNote',exerciseId:find(h,target),name:target,text:body.trim()};
+}
+
+/* ---------- Отмена завершения, «верни удалённое» ---------- */
+function unfinish(P){
+ if(!/ (отмени\S*|отменить|верни\S*|вернуть|убери|продолж\S*|восстанови\S*) /.test(P))return null;
+ return / (завершени\S*|окончани\S*) /.test(P)||/ (не закончил\S*|не завершил\S*|не заканчивал\S*|не завершал\S*|еще тренируюсь|еще занимаюсь) /.test(P)?{kind:'s3_unfinish'}:null;
+}
+function restore(s,P){
+ if(!/ (верни|вернуть|верните|восстанови\S*) /.test(P)||/\d/.test(s))return null;
+ const what=/ подход\S* /.test(P)?'set':/ перерыв\S* /.test(P)?'rest':/ упражнени\S* /.test(P)?'exercise':/ заметк\S* /.test(P)?'note'
+  :/ (тренировк\S*|запис\S*|черновик\S*) /.test(P)?'workout':/ счетчик\S* /.test(P)?'counter':/ программ\S* /.test(P)?'program':null;
+ return what||/ (удален\S*|убран\S*|стерт\S*|удалил\S*|убрал\S*) /.test(P)?{kind:'s3_restore',what}:null;
+}
+
+/* ---------- Программы: добавить упражнение, план подходов, создать ---------- */
+function programEdit(text,ctx,h){
+ const q=quoted(text),low=lower(q?q.rest:text).replace(/(\d),(\d)/g,'$1.$2'),m=low.match(PROG);
+ if(!m)return null;
+ let name=q?plain(q.name).split(' ').filter(Boolean):[],tail=low.slice(m.index+m[0].length);
+ if(!q){                                                           // название без кавычек: самое длинное начало, похожее на свою программу
+  const w=plain(tail).split(' ').filter(Boolean);let k=Math.min(4,w.length);
+  for(;k>0;k--){const r=program(ctx,w.slice(0,k));if(r.templateId||r.options.length)break;}
+  if(!k&&w.length&&!/^\d/.test(w[0])&&!DROP.test(' '+w[0])&&!find(h,w[0]))k=1;
+  DROP.lastIndex=0;
+  name=w.slice(0,k);
+  if(k)tail=tail.replace(new RegExp('^[^а-яa-z0-9]*'+name.join('[^а-яa-z0-9]+')),' ');
+ }
+ const body=low.slice(0,m.index)+' , '+tail,P=' '+plain(body)+' ',T=' '+tok(plain(body),h)+' ',prog=program(ctx,name);
+ const nums=T.match(/\d+(?:\.\d+)?/g)||[],setWord=/ (подход\S*|сет\S*) /.test(P),one=setWord&&nums.length<=1&&!/ по /.test(T);
+ const ex=()=>find(h,squeeze(P.replace(DROP,' ').replace(/(^| )(?:убери|убрать|удали|сними|подход\S*|сет\S*|один|одну|последн\S*|\d+)(?= |$)/g,' ')));
+ const sets=(op)=>({kind:'s3_planSets',...prog,op,exerciseId:ex(),count:Math.max(1,Math.min(10,Math.round(+nums[0])||1)),sets:null,reps:null,weight:null,seconds:null});
+ if(/ (убери|убрать|удали|сними) /.test(P)&&setWord)return sets('removeSet');
+ const add=/ (добав\S*|включи\S*|вставь\S*|допиши\S*|закинь) /.test(P);
+ if(add&&one)return sets('addSet');
+ if(add){const r=items(body,h);return r.items.length||r.missing.length?{kind:'s3_programAdd',...prog,items:r.items,missing:r.missing}:null;}
+ if(!nums.length)return null;
+ const line=squeeze(P.replace(DROP,' ')),id=find(h,line);
+ return id?{kind:'s3_planSets',...prog,op:'set',exerciseId:id,count:null,...vals(tok(line,h))}:null;
+}
+function createProgram(text,P,h){
+ if(!/ (созда\S*|собери|соберем|составь|заведи|сделай|нов\S+) /.test(P)||!/ (программ\S*|шаблон\S*) /.test(P))return null;
+ const q=quoted(text),raw=String(q?q.rest:text),i=lower(raw).search(/программ[а-я]*|шаблон[а-я]*/);
+ let after=raw.slice(i).replace(/^[^\s:]+\s*/,''),title=q?q.name.trim():'';
+ if(!q){
+  const c=after.search(/:(?!\d)/);
+  if(c>=0){title=after.slice(0,c);after=after.slice(c+1);}
+  else{const w=after.split(/\s+/).filter(Boolean);let k=0;while(k<w.length&&k<4&&!find(h,plain(w[k])))k++;title=w.slice(0,k).join(' ');after=w.slice(k).join(' ');}
+  title=title.replace(/^\s*(?:под названием|с названием|названием)\s+/i,'').replace(/[\s,;.:]+$/,'').trim();
+  if(title)title=title[0].toUpperCase()+title.slice(1);
+ }
+ const r=items(after.replace(/^[\s:—–-]+/,''),h);
+ return {kind:'s3_createProgram',title:title||null,items:r.items,missing:r.missing};
+}
+
+/* ---------- Прошедшая тренировка ---------- */
+function hoursOf(P,h){
+ const x=' '+tok(P.trim().split(' ').map(w=>Object.hasOwn(HOURS,w)?HOURS[w]:w).join(' '),h)+' ';
+ const T='(\\d{1,2})(?:[:.]([0-5]\\d))?(?: час\\S*)?(?: (утра|дня|вечера|ночи))?',m=x.match(new RegExp(' с '+T+' (?:до|по) '+T+' '));
+ if(!m)return null;
+ const pa=m[3]||m[6]||null,pb=m[6]||m[3]||null,fix=(v,p)=>p&&/вечера|дня/.test(p)&&v<12?v+12:p==='ночи'&&v===12?0:v;
+ const a=fix(+m[1],pa),b=fix(+m[4],pb);
+ if(a>23||b>23)return null;
+ return {start:pad(a)+':'+(m[2]||'00'),end:pad(b)+':'+(m[5]||'00'),unsure:!pa&&!pb&&+m[1]>=1&&+m[1]<=12&&+m[4]>=1&&+m[4]<=12};
+}
+function addPast(text,P,h){
+ if(!/ тренировк/.test(P)||/ (подход\S*|сет\S*|повтор\S*|кг|расписани\S*|программ\S*) /.test(P))return null;
+ const t=hoursOf(P,h),past=/ (вчера\S*|позавчера\S*|прошедш\S*) /.test(P);
+ const write=/ (запиши|запишем|записать|внеси|внести|занеси|занести|добавь|добавить) /.test(P),was=/ (была|был|было) /.test(P);
+ if(!((write&&(past||t))||(was&&t)))return null;
+ const relative=/ позавчера\S* /.test(P)?'beforeyesterday':/ вчера\S* /.test(P)?'yesterday':/ сегодня\S* /.test(P)?'today':null;
+ const weekday=WEEK.findIndex(w=>new RegExp(' '+w+'\\S* ').test(P))+1||null;
+ const d=P.match(new RegExp(' (\\d{1,2}) ('+MONTHS.join('|')+')\\S* '));
+ const day=d?pad(MONTHS.findIndex(x=>new RegExp('^'+x).test(d[2]))+1)+'-'+pad(d[1]):null;
+ const place=/ (зал\S*|качалк\S*) /.test(P)?'gym':/ (мор[еяю]|плавани\S*|бассейн\S*) /.test(P)?'sea':/ турник\S* /.test(P)?'bars':/ (кардио|бег\S*|пробежк\S*) /.test(P)?'cardio':null;
+ const n=String(text||'').match(/заметк[аиу]\s*[:—–-]?\s*(.+)$/i);
+ return {kind:'s3_addPast',relative,weekday,day,start:t?t.start:null,end:t?t.end:null,unsure:!!(t&&t.unsure),place,note:n?n[1].trim():null};
+}
+
+/* ---------- Старт: расписание, вид спорта, повтор ---------- */
+function startScheduled(P){
+ if(!/ (начни|начать|начнем|начинай|запусти|запускай|запустить|стартуй|давай|открой|поехали) /.test(P)||!/ (тренировк\S*|заняти\S*) /.test(P)
+  ||!/ по (расписани\S*|плану|календар\S*) | из (расписани\S*|календар\S*) /.test(P))return null;
+ return {kind:'s3_startScheduled',relative:/ завтра\S* /.test(P)?'tomorrow':'today'};
+}
+function startSport(s,P){
+ const m=P.match(/ (?:начни|начать|начнем|начинай|запусти|запускай|запустить|стартуй|давай|открой) (?:[а-я]+ ){0,2}?(?:тренировк\S*|заняти\S*) по (.+) $/);
+ if(!m||/\d/.test(s)||/(^| )(расписани|плану|календар|программ)/.test(m[1]))return null;
+ return {kind:'s3_startSport',query:m[1].trim()};
+}
+function repeat(s,P){
+ if(/\d/.test(s)||!/ (повтори\S*|повторим|повторить) /.test(P)||!/ тренировк/.test(P))return null;
+ const when=/ позавчера\S* /.test(P)?'beforeyesterday':/ вчера\S* /.test(P)?'yesterday':/ сегодня\S* /.test(P)?'today':'last';
+ const q=s.split(' ').filter(w=>!SMALL.has(w)&&!/^(?:повтор\S*|тренировк\S*|вчера\S*|позавчера\S*|сегодня\S*|прошл\S*|последн\S*|предыдущ\S*|крайн\S*|мою|мне|еще|раз|давай|пожалуйста|ту|же|как|такую)$/.test(w));
+ return {kind:'s3_repeat',when,query:q.length?q.join(' '):null};
+}
+
+/* ---------- Упражнения в тренировке: хват, порядок, техника ---------- */
+function variant(s,P,h){
+ if(!/ хват\S* /.test(P)||/\d/.test(s))return null;
+ const mode=/ (смени|сменить|поменяй|поменять|измени|переключи\S*) /.test(P)?'switch':/ (добав\S*|поставь|включи|давай|выбери|возьми) /.test(P)?'add':null;
+ if(!mode)return null;
+ const v=VARIANTS.find(x=>x[1].test(P));
+ const base=find(h,s.split(' ').filter(w=>!SMALL.has(w)&&!/^(?:хват\S*|смени|сменить|поменяй|поменять|измени|переключи\S*|добав\S*|поставь|включи|давай|выбери|возьми|упражнени\S*|еще)$/.test(w)&&!VARIANTS.some(x=>x[1].test(' '+w+' '))).join(' '));
+ const full=find(h,s);
+ if(mode==='add'&&!base&&!full)return null;
+ return {kind:'s3_variant',mode,exerciseId:base||full,variant:v?v[0]:null,fullId:full&&full!==base?full:null};
+}
+const POS=/(^| )(?:поставь|переставь|перенеси|передвинь|перемести|подними|опусти|сдвинь|поменяй|сделай|в|на|самое|самый|начало|конец|верх|низ|наверх|вниз|вверх|выше|ниже|повыше|пониже|перв\S*|последн\S*|местами|место|упражнени\S*|списк\S*|(?:втор|трет|четверт|пят|шест)(?:ым|ьим|ыми|ьими|ой|ьей|ое|ье))(?= |$)/g;
+function reorder(s,P,h){
+ if(/\d/.test(s)||!/ (поставь|переставь|перенеси|передвинь|перемести|подними|опусти|сдвинь|поменяй|сделай) /.test(P)
+  ||/ (подход\S*|сет\S*|таймер\S*|паузу|перерыв\S*|хват\S*|тренировк\S*|программ\S*) /.test(P))return null;
+ const ex=x=>find(h,squeeze(x.replace(POS,' ')));
+ const act=(to,a,b,index)=>({kind:'s3_reorder',exerciseId:a,to,refId:b||null,index:index||null});
+ let m;
+ if(/ местами /.test(P)){const two=s.split(' и '),a=two.length===2&&ex(two[0]),b=a&&ex(two[1]);return a&&b&&a!==b?act('swap',a,b):null;}
+ if((m=s.match(/^(.+) (после|перед|за|выше|ниже|над|под) (.+)$/))){const a=ex(m[1]),b=ex(m[3]);if(a&&b&&a!==b)return act(/после|за|ниже|под/.test(m[2])?'after':'before',a,b);}
+ const id=ex(s);if(!id)return null;
+ if((m=P.match(/ (втор|трет|четверт|пят|шест)(?:ым|ьим|ыми|ьими|ой|ьей|ое|ье) /)))return act('index',id,null,ORD[m[1]]);
+ if(/ (перв\S*|в начало|в самое начало|наверх|в самый верх) /.test(P))return act('first',id);
+ if(/ (последн\S*|в конец|в самый конец|в самый низ) /.test(P))return act('last',id);
+ if(/ (выше|вверх|повыше|подними) /.test(P))return act('up',id);
+ if(/ (ниже|вниз|пониже|опусти) /.test(P))return act('down',id);
+ return null;
+}
+function instructions(s,P,ctx,h){
+ if(/\d/.test(s)||!/ (техник\S*|инструкци\S*) | как (правильно )?(делать|выполнять|делается|выполняется|делают) /.test(P))return null;
+ const list=(ctx.active&&ctx.active.exercises)||[],cur=list[ctx.lastExerciseIndex]||list[list.length-1];
+ const id=find(h,squeeze(s.replace(/(^| )(?:покажи|показать|открой|открыть|дай|напомни|расскажи|посмотреть|техник\S*|инструкци\S*|как|правильно|делать|выполнять|делается|выполняется|делают|упражнени\S*|выполнени\S*)(?= |$)/g,' ')));
+ return {kind:'s3_instructions',exerciseId:id||(cur&&cur.id)||null};
+}
+
+/* ---------- Счётчики ---------- */
+const CHINT=/ (стакан\S*|чашк\S*|кружк\S*|порци\S*|вод[ыаеу]|счетчик\S*|нажати\S*) /;
+const UNIT=/^(?:кг|кило\S*|раз|раза|повтор\S*|подход\S*|сет\S*|блин\S*|процент\S*|минут\S*|секунд\S*|мин|сек)$/;
+const NUMW=/^(?:ноль|один|одна|одну|одно|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|двадцать|полтора|пол|половин\S*)$/;
+const CSTOP=/^(?:плюс\S*|минус|убери|сними|удали|отмени|добавь|запиши|отметь|прибавь|нажми|я|мне|сегодня|еще|последн\S*|счетчик\S*|нажати\S*|сколько|покажи|открой|за|день|уже|всего|выпил\S*|выпито|съел\S*|съедено|в|на|по|из|с|у|к|раз|раза|пожалуйста)$/;
+function counter(s,P,h){
+ let op=null;
+ if(/^(?:сколько|покажи|открой) /.test(s)&&(CHINT.test(P)||/ (выпил\S*|выпито|съел\S*|съедено) /.test(P)))op='show';
+ else if(/^минус /.test(s)||(/ (убери|сними|удали|отмени|минус) /.test(P)&&CHINT.test(P)))op='minus';
+ else if(/^(?:плюс|плюсани|плюсуй) /.test(s)||/^(?:я )?(?:выпил\S*|выпито|съел\S*|съедено) /.test(s)||(/ (добавь|запиши|отметь|прибавь|нажми|плюс) /.test(P)&&CHINT.test(P)))op='plus';
+ if(!op)return null;
+ let count=1;const q=[];
+ for(const x of tok(s,h).split(' ')){
+  if(/^\d+$/.test(x)){count=+x;continue;}
+  if(/^\d/.test(x)||(op!=='show'&&UNIT.test(x)))return null;
+  if(CSTOP.test(x)||NUMW.test(x))continue;
+  q.push(x);
+ }
+ if(!q.length&&!/ (счетчик\S*|нажати\S*) /.test(P))return null;
+ if(q.length&&find(h,q.join(' ')))return null;
+ return {kind:'s3_counter',op,query:q.length?q.join(' '):null,count:op==='show'?null:Math.max(1,Math.min(20,count))};
+}
+
+(root.HappySportBotCommandsMore=root.HappySportBotCommandsMore||[]).push(function(text,ctx,h){
+ ctx=ctx||{};
+ const s=plain(text);if(!s)return null;
+ const P=' '+s+' ';
+ return note(text,h)||unfinish(P)||restore(s,P)||programEdit(text,ctx,h)||createProgram(text,P,h)||addPast(text,P,h)
+  ||startScheduled(P)||startSport(s,P)||repeat(s,P)||variant(s,P,h)||reorder(s,P,h)||instructions(s,P,ctx,h)||counter(s,P,h)||null;
+});
+})(typeof window!=='undefined'?window:globalThis);
+
+/* Amurio Sport · бот, пачка S4 (решение Астамура 19.12.2026): распознавание команд расписания и журнала.
+   Только правила. Вызывается из bot/parse.js после bot/commands-ru.js (если тот вернул null).
+   Возвращает {kind:'s4_…'} или null; ничего не записывает. Выполнение — src/bot-extra-s4.js.
+   День в действии: relative ('today','tomorrow','aftertomorrow','yesterday','beforeyesterday'), weekday 1–7, day 'ММ-ДД'.
+   — Claude · 19.12.2026 */
+(function(root){
+'use strict';
+const WEEK=['понедельник','вторник','сред[ауые]','четверг','пятниц','суббот','воскресень'];
+const MONTHS=['январ','феврал','март','апрел','ма[яй]','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+const DATE=new RegExp(' (\\d{1,2}) (?:числа )?('+MONTHS.join('|')+')\\S*(?= )');
+const ORD=['перв','втор','трет','четверт','пят','шест','седьм','восьм','девят','десят'];
+const DROP=/^(?:тренировк|заняти|расписани|кажд|напомин|заметк)/;
+const pad=n=>String(n).padStart(2,'0');
+/* нормализация как в commands-ru.js: «19:00» остаётся временем, числа словами — через h.tokenize */
+function norm(text,h){
+ const s=String(text||'').toLowerCase().replaceAll('ё','е').replace(/[^а-яa-z0-9.:\s]/g,' ').replace(/\.(?!\d)|(?<!\d)\./g,' ')
+  .replace(/:(?!\d)|(?<!\d):/g,' ').replace(/\s+/g,' ').trim();
+ return s?h.textOf(h.tokenize(s)):'';
+}
+/* день из куска фразы (кусок обрамлён пробелами) */
+function when(P){
+ const d=P.match(DATE),wd=WEEK.findIndex(w=>new RegExp(' '+w+'\\S* ').test(P))+1||null;
+ return {relative:/ послезавтра/.test(P)?'aftertomorrow':/ позавчера/.test(P)?'beforeyesterday':/ завтра/.test(P)?'tomorrow':/ вчера/.test(P)?'yesterday':/ сегодня/.test(P)?'today':null,
+  weekday:wd,day:d?pad(MONTHS.findIndex(x=>new RegExp('^'+x).test(d[2]))+1)+'-'+pad(d[1]):null};
+}
+/* все времена дня во фразе по порядку: «в 11», «на 20:00», «с 18:00 до 19:30», «в 7 утра» */
+function times(P){
+ const out=[],re=/ (?:(?:в|во|на|к|до|с|со) )?(\d{1,2}):([0-5]\d)(?= )| (?:в|во|на|к|до|с|со) (\d{1,2})(?: час\S*)?(?: (утра|вечера|дня|ночи))?(?= )(?! (?:мин|сек|кг|раз|подход|повтор|сет))/g;
+ let m;P=P.replace(DATE,' ');
+ while((m=re.exec(P))){let hh=+(m[1]??m[3]);if(/вечера|дня/.test(m[4]||'')&&hh<12)hh+=12;if(m[4]==='ночи'&&hh===12)hh=0;if(hh<24)out.push(pad(hh)+':'+pad(+(m[2]||0)));}
+ return out;
+}
+function alike(a,b){
+ if(a===b)return true;
+ let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+ return p>=3&&p>=Math.min(a.length,b.length)-1;
+}
+/* своя программа, слова названия которой есть во фразе; из нескольких — с наибольшим совпадением */
+function program(P,ctx){
+ const words=P.trim().split(' ').filter(w=>w.length>2&&!DROP.test(w));let best=null;
+ for(const p of ctx.programs||[]){
+  const t=String(p.title||'').toLowerCase().replaceAll('ё','е').split(/[^а-яa-z0-9]+/).filter(w=>w.length>2);
+  const n=t.filter(x=>words.some(w=>alike(w,x))).length;if(!n)continue;
+  const score=n*10+n/t.length;if(!best||score>best.score)best={score,id:p.id,title:p.title};
+ }
+ return {templateId:best?best.id:null,program:best?best.title:null};
+}
+/* номер подхода: «третий подход», «подход 2», «последний подход» */
+function setNo(P){
+ let m=P.match(new RegExp(' ('+ORD.join('|')+')\\S* (?:подход|сет)'));if(m)return ORD.indexOf(m[1])+1;
+ if((m=P.match(/ (\d{1,2}) (?:й |ий |ой )?(?:подход|сет)/))||(m=P.match(/ (?:подход|сет)\S* (?:номер )?(\d{1,2}) /)))return +m[1];
+ return / последн\S* (?:подход|сет)/.test(P)?'last':null;
+}
+
+(root.HappySportBotCommandsMore=root.HappySportBotCommandsMore||[]).push(function(text,ctx,h){
+ ctx=ctx||{};
+ const s=norm(text,h);if(!s)return null;
+ const P=' '+s+' ',raw=String(text||'').trim(),W=when(P);
+ const sched=/ расписани/.test(P),train=/ (тренировк|заняти)/.test(P),entry=/ запис/.test(P);
+ const past=/^(today|yesterday|beforeyesterday)$/.test(W.relative||''),future=/^(tomorrow|aftertomorrow)$/.test(W.relative||'')||!!W.weekday;
+ const last=/ (последн|прошл|крайн)/.test(P),next=/ (ближайш|следующ)/.test(P);
+ const recm=/ (вчерашн|позавчерашн|сегодняшн|последн|прошл)| запис| вчера| позавчера/.test(P);
+ const prog=()=>program(P,ctx);
+
+ /* заметка: к занятию из расписания или к записи тренировки */
+ if(/ заметк/.test(P)){
+  const c=raw.search(/:(?!\d)|—/);let head,note;
+  if(c>0){head=raw.slice(0,c);note=raw.slice(c+1).trim();}
+  else{const m=raw.match(/^(.*?(?:заняти|тренировк)\S*)\s+(.+)$/i);if(!m)return null;head=m[1];note=m[2].trim();}
+  const H=' '+norm(head,h)+' ',w=when(H),wl=/ (последн|прошл)/.test(H);
+  const rec=/^(today|yesterday|beforeyesterday)$/.test(w.relative||'')||wl||(!w.relative&&!w.weekday&&!w.day&&!/ (заняти|ближайш|следующ)/.test(H));
+  return rec?{kind:'s4_editRecord',field:'note',value:note,...w,last:wl}:{kind:'s4_note',note,...w,...program(H,ctx)};
+ }
+ /* поделиться тренировкой */
+ if(/ (поделись|поделиться|поделимся|расшарь|отправь|скинь|перешли) /.test(P)&&!sched&&(train||entry))return {kind:'s4_share',...W,last};
+ /* подходы в старой записи: «во вчерашнем жиме третий подход был 85» */
+ if(/ (подход|сет)/.test(P)&&!sched&&(/ (вчера|позавчера|сегодняшн|прошл)/.test(P)||W.day||entry)&&/ (был|было|исправ\S*|поправ\S*|измени|убери|убрать|удали|удалить|вычеркни) /.test(P)){
+  const id=h.exerciseIn(s);
+  if(id)return {kind:'s4_fixSet',exerciseId:id,set:setNo(P),remove:/ (убери|убрать|удали|удалить|вычеркни) /.test(P),...W};
+ }
+ /* правка записи: название, дата, время */
+ if(!sched&&(train||entry)){
+  if(/ (переименуй|переименовать|переименуем|назови|назвать) /.test(P)){
+   const q=raw.match(/[«"“„]([^»"”“]+)[»"”“]/);let v=q?q[1]:null;
+   if(!v){const m=/переимен/i.test(raw)?raw.match(/^.*\sв\s+(.+)$/i):raw.match(/(?:тренировк|запис)\S*\s+(.+)$/i);v=m?m[1]:null;}
+   return {kind:'s4_editRecord',field:'title',value:v?v.trim().replace(/[.!?]+$/,''):null,...W,last};
+  }
+  if(/ дат[уаые] /.test(P)){
+   const i=P.lastIndexOf(' на ');if(i<0)return null;
+   const a=when(P.slice(0,i)+' '),b=when(P.slice(i+3));
+   if(!(b.relative||b.weekday||b.day))return null;
+   return {kind:'s4_editRecord',field:'date',...a,last,toRelative:b.relative,toWeekday:b.weekday,toDay:b.day};
+  }
+  if(/ врем/.test(P)&&recm){
+   const t=times(P);if(!t.length)return null;
+   const onlyEnd=t.length===1&&/ до \d/.test(P);
+   return {kind:'s4_editRecord',field:'time',start:onlyEnd?null:t[0],end:onlyEnd?t[0]:t[1]||null,...W,last};
+  }
+ }
+ /* открыть запись тренировки */
+ if(/ (покажи|показать|открой|открыть|посмотреть|глянь) /.test(P)&&(train||entry)&&!sched&&!next&&(past||W.day||last||/ (запис|журнал)/.test(P)))
+  return {kind:'s4_openRecord',...W,last};
+ /* динамика упражнения */
+ if(/ (динамик|прогресс|график)/.test(P)&&!sched&&!/\d/.test(s)){
+  const list=(ctx.active&&ctx.active.exercises)||[],cur=list[list.length-1];
+  return {kind:'s4_dynamics',exerciseId:h.exerciseIn(s)||(cur&&cur.id)||null};
+ }
+ /* убрать тренировку из расписания */
+ if(sched&&/ (убери|убрать|удали|удалить|сними|снять|очисти|отключи) /.test(P)&&!/ (заняти|напоминани)/.test(P))return {kind:'s4_unschedule',...prog()};
+ /* отменить занятие */
+ if(/ (отмени|отменить|отменяй|отменяем) /.test(P)&&!/ (вчера|позавчера)/.test(P)&&(/ заняти/.test(P)||(train&&(future||W.relative==='today'||W.day||next))))
+  return {kind:'s4_cancel',...W,...prog()};
+ /* напоминание */
+ if(/ (напомни|напоминай|напоминать|напомнить|напоминани\S*) /.test(P)){
+  const m=P.match(/ за (\d+) (мин|час)/);
+  const min=/ не напомина| без напоминани| (убери|выключи|отключи|сними) напоминани/.test(P)?-1:/ в начале| вовремя/.test(P)?0:m?m[1]*(m[2]==='час'?60:1)
+   :/ за час/.test(P)?60:/ за полчаса/.test(P)?30:/ за (день|сутки)/.test(P)?1440:null;
+  if(min==null&&!train&&!/ напоминани/.test(P))return null;
+  return {kind:'s4_reminder',minutes:min,...prog()};
+ }
+ /* повтор по дням недели */
+ if(/ (кажд\S*|еженедельно|ежедневно) | по (будням|выходным|\S+(?:ам|ям)) /.test(P)&&!/ (подход\S*|кг|раз|повтор\S*) /.test(P)){
+  const days=/ ежедневно | кажд\S* день /.test(P)?[1,2,3,4,5,6,0]:/ по будням /.test(P)?[1,2,3,4,5]:/ по выходным /.test(P)?[6,0]
+   :WEEK.map((w,i)=>new RegExp(' '+w+'\\S* ').test(P)?(i+1)%7:-1).filter(n=>n>=0);
+  if(days.length)return {kind:'s4_repeat',days,time:times(P)[0]||null,...prog()};
+ }
+ /* перенести или изменить время любого занятия: «с пятницы на субботу в 11» */
+ if(train&&!recm&&(/ (переставь|переставить|перекинь|перенес\S*|перенос\S*|передвин\S*|сдвин\S*) /.test(P)||(/ (измени|изменить|поменяй|смени) /.test(P)&&/ врем/.test(P)))){
+  const i=P.lastIndexOf(' на '),a=when(i<0?P:P.slice(0,i)+' '),b=i<0?{}:when(P.slice(i+3)),t=times(P);
+  if(!(b.relative||b.weekday||b.day||t.length))return null;
+  return {kind:'s4_move',...a,toRelative:b.relative||null,toWeekday:b.weekday||null,toDay:b.day||null,time:t.pop()||null,...prog()};
+ }
+ /* посмотреть расписание */
+ if(sched||(train&&(next||(/ (когда|какие|какая|какое|что|покажи|есть ли) /.test(P)&&(future||W.relative==='today'||W.day||/ недел/.test(P))))))
+  return {kind:'s4_schedule',range:/ недел/.test(P)?'week':(W.relative||W.weekday||W.day)?'day':/ (ближайш|следующ|когда)/.test(P)?'next':'all',...W};
+ return null;
+});
+})(typeof window!=='undefined'?window:globalThis);
+
+/* Amurio Sport · бот, пачка S5: распознавание команд (замер за прошлую дату, правка и сравнение замеров, поиск и фильтр
+   упражнений, инструкции, добавление в свою программу, создание своего упражнения). Только правила, только {kind:'s5_…'} или null.
+   Дата — плоскими полями: ago (дней назад), weekday (1–7), day ('ММ-ДД'); сам день считает обработчик.
+   Claude · 19.12.2026 */
+(function(root){
+'use strict';
+const WEEK=['понедельник','вторник','сред[ауые]','четверг','пятниц','суббот','воскресень'];
+const MONTHS=['январ','феврал','март','апрел','ма[яй]','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+const MEAS=[['под грудью',['underChest']],['верх\\S* живота',['upperAbs']],['низ\\S* живота',['lowerAbs']],['вес тела|масс\\S* тела|вес|веса|весе|вешу',['weight']],
+ ['ше[яюие]',['neck']],['плеч\\S*',['shoulders']],['груд\\S*',['chest']],['тали\\S*',['waist']],['бедер|таз\\S*|ягодиц\\S*',['hips']],
+ ['бицепс\\S*',['bicepsR','bicepsL']],['предплеч\\S*',['forearmR','forearmL']],['бедр\\S*',['thighR','thighL']],['голен\\S*|икр[аыу]',['calfR','calfL']]];
+const RANGE={weight:[25,400],neck:[20,70],shoulders:[60,200],chest:[50,200],underChest:[50,200],biceps:[15,70],forearm:[12,60],
+ upperAbs:[40,250],waist:[40,250],lowerAbs:[40,250],hips:[50,250],thigh:[25,120],calf:[15,80]};
+const FILL=new RegExp('^(?:мой|моя|мои|мое|у|меня|я|и|а|за|в|во|на|от|утром|вечером|запиш\\S*|записать|внеси|замер\\S*|обхват\\S*|прошл\\S*|позавчера\\S*|вчера\\S*|сегодня\\S*|назад|дн\\S*|день|недел\\S*|\\d+|числ\\S*|'
+ +WEEK.join('\\S*|')+'\\S*|'+MONTHS.join('\\S*|')+'\\S*)$');
+const MUSCLE=[['legs','ног\\S*'],['back','спин\\S*'],['chest','груд\\S*'],['shoulders','плеч\\S*|дельт\\S*'],['arms','рук\\S*|бицепс\\S*|трицепс\\S*'],['glutes','ягодиц\\S*'],['core','пресс\\S*']];
+const EQUIP=[['bodyweight','без оборудования|без инвентаря|со? своим весом|свой вес|с собственным весом'],['barbell','(?:со? )?штанг\\S*'],['dumbbell','(?:с )?гантел\\S*'],['machine','(?:на |в )?тренажер\\S*'],['cardio','кардио\\S*']];
+const GROUP=[['gym','тренажерн\\S* зал\\S*|(?:в |для )?зал\\S*'],['warmup','разминк\\S*'],['cooldown','заминк\\S*'],['mobility','растяжк\\S*|подвижност\\S*'],['bars','турник\\S*'],
+ ['swimming','плавани\\S*'],['running','бег\\S*|ходьб\\S*'],['cycling','велосипед\\S*|велоспорт\\S*'],['rowing','гребл\\S*']];
+const FDROP=/^(?:найди|найти|поищи|подбери|покажи|показать|какие|какое|есть|ли|мне|все|упражнени\S*|на|для|с|со|в|во|по|из|и|без|пожалуйста|каталог\S*|групп\S*|мышц\S*)$/;
+const SMALL=new Set(['и','на','в','во','с','со','для','по','к']);
+const pad=n=>String(n).padStart(2,'0'),D=o=>({ago:null,weekday:null,day:null,...o});
+const inR=(key,v)=>{const r=RANGE[key.replace(/[RL]$/,'')];return !!r&&v>=r[0]&&v<=r[1];};
+
+function norm(text,h){
+ const s=String(text||'').toLowerCase().replaceAll('ё','е').replace(/(\d),(\d)/g,'$1.$2').replace(/[^а-яa-z0-9.\s]/g,' ').replace(/\.(?!\d)|(?<!\d)\./g,' ').replace(/\s+/g,' ').trim();
+ return s?h.textOf(h.tokenize(s)):'';
+}
+/* дата из фразы: вчера, позавчера, «2 дня назад», день недели, «3 марта»; нет — null */
+function when(P){
+ let m;
+ if(/ позавчера\S* /.test(P))return D({ago:2});
+ if(/ вчера\S* /.test(P))return D({ago:1});
+ if(/ сегодня\S* /.test(P))return D({ago:0});
+ if((m=P.match(/ (?:(\d+) )?(дн\S*|день|недел\S*) назад /)))return D({ago:(+m[1]||1)*(/^нед/.test(m[2])?7:1)});
+ if((m=P.match(new RegExp(' (\\d{1,2}) ('+MONTHS.join('|')+')\\S* '))))return D({day:pad(MONTHS.findIndex(x=>new RegExp('^'+x).test(m[2]))+1)+'-'+pad(m[1])});
+ const wd=WEEK.findIndex(w=>new RegExp(' '+w+'\\S* ').test(P))+1;
+ return wd?D({weekday:wd}):null;
+}
+/* слово замера во фразе: ключи (у парных — сторона) и plain — голое «вес» */
+function keyOf(P){
+ for(const [w,keys] of MEAS){
+  const m=P.match(new RegExp(' (?:(прав\\S*|лев\\S*) )?(?:'+w+')(?: (прав\\S*|лев\\S*))?(?= )'));if(!m)continue;
+  const side=m[1]||m[2];
+  return {keys:keys.length>1&&side?[keys[/^прав/.test(side)?0:1]]:keys,plain:keys[0]==='weight'&&!/ (тела|мой) /.test(P)};
+ }
+ return null;
+}
+/* пары «замер число»; left — что осталось от фразы */
+function items(P){
+ let left=P;const out=[];
+ for(const [w,keys] of MEAS){
+  const re=new RegExp(' (?:обхват\\S* )?(?:(прав\\S*|лев\\S*) )?(?:'+w+')(?: (прав\\S*|лев\\S*))?(?: (?:стал\\S*|был\\S*|равн\\S*))? (\\d+(?:\\.\\d+)?)(?: (?:см|сантиметр\\S*|кг|кило\\S*))?(?= )','g');
+  left=left.replace(re,(m,a,b,n,at)=>{
+   const v=+n,side=a||b;if(!inR(keys[0],v))return m;
+   for(const k of keys.length>1&&side?[keys[/^прав/.test(side)?0:1]]:keys)out.push({at,key:k,value:v});
+   return ' '.repeat(m.length);
+  });
+ }
+ return {list:out.sort((x,y)=>x.at-y.at).map(({key,value})=>({key,value})),left};
+}
+function alike(a,b){
+ if(a===b)return true;if(a.length<3||b.length<3)return false;
+ let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+ return p>=3&&p>=Math.min(a.length,b.length)-1;
+}
+/* свои программы по словам названия; точное совпадение по числу слов побеждает («Ноги» против «Ноги и ягодицы») */
+function progs(ctx,words){
+ if(!words.length)return [];
+ const hit=(ctx.programs||[]).map(p=>({id:p.id,t:String(p.title||'').toLowerCase().replaceAll('ё','е').split(/[^а-яa-z0-9]+/).filter(x=>x&&!SMALL.has(x))}))
+  .filter(p=>words.every(w=>p.t.some(x=>alike(w,x))));
+ const exact=hit.filter(p=>p.t.length===words.length);
+ return (exact.length===1?exact:hit).map(p=>p.id);
+}
+
+/* ---------- команды ---------- */
+function create(text,s){
+ if(!/^(?:создай|создать|создадим|заведи|завести) (?:мне )?(?:нов\S* |сво\S* )?упражнени\S*/.test(s))return null;
+ const P=' '+s+' ';
+ const metrics=/ на (?:время|секунд\S*|минут\S*) | по времени /.test(P)?['seconds']:/ на (?:дистанци\S*|расстояни\S*|метр\S*) /.test(P)?['distance','seconds']
+  :/ с весом | на вес | с отягощени\S* /.test(P)?['reps','weight']:/ на (?:повтор\S*|раз\S*|количество) | без веса /.test(P)?['reps']:null;
+ let name=(String(text).match(/[«"“„]([^»"”]+)[»"”]/)||[])[1];
+ if(!name)name=s.replace(/^.*?упражнени\S*/,'').replace(/ (?:на (?:время|секунд\S*|минут\S*|дистанци\S*|расстояни\S*|метр\S*|вес|повтор\S*|раз\S*|количество)|по времени|с весом|с отягощени\S*|без веса)(?= |$)/g,' ')
+  .replace(/^ *(?:под названием|с названием|называется) /,'');
+ name=String(name||'').replace(/\s+/g,' ').trim();
+ return {kind:'s5_createExercise',name:name||null,metrics};
+}
+function addTo(s,P,ctx,h){
+ if(!/^(?:добав\S*|закин\S*|внеси) /.test(s)||/\d/.test(s))return null;
+ const i=s.lastIndexOf(' в ');if(i<0)return null;
+ const head=s.slice(s.indexOf(' ')+1,i),mark=/ (программ\S*|шаблон\S*) /.test(P);
+ const q=s.slice(i+3).split(' ').filter(w=>w&&!SMALL.has(w)&&!/^(?:программ\S*|шаблон\S*|мою|мои|свою|тренировк\S*)$/.test(w)),ids=progs(ctx,q);
+ if(!mark&&!ids.length)return null;                                // «добавь жим в тренировку» — уже умеет plan()
+ const exerciseId=h.exerciseIn(head)||null;
+ if(!exerciseId&&!mark)return null;
+ return {kind:'s5_addToProgram',exerciseId,templateId:ids.length===1?ids[0]:null,options:ids.length>1?ids:[],query:q.join(' ')||null};
+}
+function fix(s,P,ctx,h){
+ if(!/ (исправ\S*|поправ\S*|измени|изменить|поменяй|поменять) /.test(P)||/ (подход\S*|сет\S*|повтор\S*|раз) /.test(P))return null;
+ const k=keyOf(P),m=P.match(/ (\d+(?:\.\d+)?)(?: (?:кг|см|кило\S*|сантиметр\S*))? $/);if(!k||!m)return null;
+ const d=when(P),sure=d||/ (замер\S*|тела) /.test(P);
+ if(!sure&&(k.plain||h.exerciseIn(s)))return null;                  // «исправь вес на 80» — правка подхода
+ if(!inR(k.keys[0],+m[1]))return null;
+ return {kind:'s5_measureFix',key:k.keys[0],keys:k.keys,value:+m[1],...(d||D())};
+}
+function measureAt(P,ctx){
+ const d=when(P);if(!d)return null;
+ const it=items(P);if(!it.list.length)return null;
+ if(it.left.split(' ').some(w=>w&&!FILL.test(w)))return null;
+ if(ctx.active&&d.ago===0&&it.list.some(x=>x.key==='weight')&&!/ (тела|мой) /.test(P))return null;   // «вес 85 сегодня» в тренировке — подход
+ return {kind:'s5_measureAt',items:it.list,...d};
+}
+function compare(s,P,ctx,B){
+ if(!/ (сравни\S*|изменил\S*|изменени\S*|разниц\S*|динамик\S*|ушло|похудел\S*|поправил\S*) /.test(P))return null;
+ if(/\d/.test(s.replace(/(^| )3 месяц/,'')))return null;
+ let k=keyOf(P);const zam=/ замер\S* /.test(P);
+ if(!k&&/ (похудел\S*|поправил\S*) /.test(P))k={keys:['weight'],plain:false};
+ if(!k&&!zam)return null;
+ if(k&&k.plain&&ctx.active&&!zam&&!/ (месяц\S*|недел\S*|перв\S*) /.test(B))return null;
+ const base=/ (3|три|трех) месяц| квартал/.test(B)?'3months':/ месяц/.test(B)?'month':/ (перв\S*|с начала|все время|самого начала) /.test(B)?'first':'prev';
+ return {kind:'s5_measureCompare',key:k?k.keys[0]:null,keys:k?k.keys:[],base};
+}
+function howto(s,P,h){
+ const mark=/ (техник\S*|инструкци\S*) /.test(P);
+ if(/\d/.test(s)||!(mark||/ как (?:правильно |лучше )?(?:делать|выполнять|делается|выполняется|делают) /.test(P)))return null;
+ const id=h.exerciseIn(s)||null;
+ return id||mark?{kind:'s5_howto',exerciseId:id}:null;
+}
+function find(s,P){
+ if(/\d/.test(s)||/ (истори\S*|тренировк\S*|программ\S*|замер\S*|таймер\S*|секундомер\S*|подход\S*) /.test(P))return null;
+ const verb=/ (найди|найти|поищи|подбери|покажи|показать|какие|есть ли) /.test(P);
+ if(!((verb&&/ упражнени/.test(P))||/ (найди|найти|поищи) /.test(P)))return null;
+ let rest=P;
+ const take=list=>{for(const [id,re] of list){const m=rest.match(new RegExp(' (?:'+re+')(?= )'));if(m){rest=rest.replace(m[0],' ');return id;}}return null;};
+ const group=take(GROUP),equipment=take(EQUIP),muscle=take(MUSCLE),q=rest.trim().split(' ').filter(w=>w&&!FDROP.test(w));
+ if(!group&&!equipment&&!muscle&&!q.length)return null;
+ return {kind:'s5_find',query:q.join(' ')||null,muscle,equipment,group};
+}
+
+(root.HappySportBotCommandsMore=root.HappySportBotCommandsMore||[]).push(function(text,ctx,h){
+ ctx=ctx||{};
+ const raw=String(text||'').replace(/бёдра/gi,'бедер'),s=norm(raw,h);if(!s)return null;
+ const P=' '+s+' ',B=P+raw.toLowerCase().replaceAll('ё','е')+' ';
+ return create(text,s)||addTo(s,P,ctx,h)||fix(s,P,ctx,h)||measureAt(P,ctx)||compare(s,P,ctx,B)||howto(s,P,h)||find(s,P)||null;
+});
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Чат бота Sport (задание 1 «Запись подходов», шаг Б, 18.12.2026; Астамур: «Интерфейс тот же, что и в Meal и Day»).
@@ -16236,6 +16964,1335 @@ root.HappySportBotCommands=function(text,ctx,h){
    if(back)state.schedules[i]=back;else state.schedules[i].archived=true;   // как «Убрать из расписания»
    ui.save();
   });
+ };
+})();
+
+/* Чат бота Sport · умения пачки S2 (решение Астамура 19.12.2026): отметка подхода, подход на время (▶ / ■, пауза,
+   «Дальше», «+ Круг»), перерыв (− / +, ▶ / ❚❚, «Дальше»), таймер упражнения и отдельный таймер (пауза, круг, время
+   строки, новая строка, сохранение результата). Разбор фраз — bot/commands-s2.js; сюда приходит готовое действие,
+   вызывает его answer() в src/bot-chat.js: SportBotExtra[action.kind](action,ctx,ui). Всё идёт путём руки:
+   · отметка и снятие — toggleWorkoutSetDone (кружок ✓; перерыв стартует сам), перед отметкой — canCompleteSet;
+   · ▶ / ■ в строке и ❚❚ / ▶ на плашке подхода — toggleSetCountdown('set') и toggleWorkoutSetDone (set-line.js, rest-pill.js);
+   · «Дальше» у подхода — toggleWorkoutSetDone + goToNextSet; у перерыва — finishFloatingRest + goToNextSet;
+   · «+ Круг» на плашке подхода — те же шаги, что в обработчике кнопки в rest-pill.js (отдельной функции у неё нет);
+   · − / + перерыва — shiftFloatingRest(±30), столько раз, сколько шагов по 30 секунд назвали;
+   · ▶ / ❚❚ перерыва — toggleSetCountdown('rest') или toggleExercisePlayer, как кнопка на плашке;
+   · таймер упражнения — ensurePlayerDraft (как при открытии таймера), toggleExercisePlayer, addPlayerRound,
+     updatePlayerPreset, setExercisePlayerMode, saveExercisePlayerResult;
+   · отдельный таймер — toggleFreeTimer, addFreeRound, setFreeMode, время строки (row.target), saveFreeTimerToJournal.
+   Какой таймер имели в виду, если не сказано: идущий таймер упражнения → начатый отдельный → таймер текущего
+   упражнения на время → отдельный.
+   Оставлено руке и сказано честно: убрать подход из середины (кнопка «Убрать» после свайпа — её функции в переданных
+   файлах нет), шаг перерыва не кратный 30 секундам, «Сброс» таймера.
+   «Отменить»: идущая тренировка — ui.withUndo (снимок до фразы); отдельный таймер и журнал — своя отмена.
+   — Claude · 19.12.2026 */
+(()=>{
+ const X=window.SportBotExtra=window.SportBotExtra||{};
+ const NONE='Тренировка не идёт.';
+ const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ const now=()=>typeof playerNow==='function'?playerNow():localNow();
+ const quiet=()=>{const t=document.querySelector('#toast-root');if(t)t.innerHTML='';};
+ const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+ const timed=e=>!!e&&exerciseMetrics(e).includes('seconds');
+ const secs=(ui,n)=>ui.clock(Math.max(0,Math.round(Number(n)||0)));
+ const paintFree=()=>{renderFreeTimer();syncFreeTimerFab();};
+ const paintPlayer=ei=>{if(typeof renderExercisePlayerView==='function')renderExercisePlayerView(ei);};
+ const freeOn=()=>{if(!state.freeTimer)return false;const s=freeSession();return s.running||s.elapsed>0;};
+ const playerTime=p=>playerDisplay(exercisePlayerStatus(p).remaining,p.mode!=='stopwatch');
+ const findEx=id=>{const l=state.active.exercises;for(let i=l.length-1;i>=0;i--)if(l[i].id===id)return i;return -1;};
+ function ownUndo(ui,box,fn){
+  ui.undoWith(box,'Отменить',()=>{let why;try{why=fn();}catch(e){why=(e&&e.message)||'ошибка';}
+   if(why)Promise.resolve().then(()=>{const l=box.lastElementChild;if(l)l.textContent='Отменить не получилось: '+why;});});
+ }
+ function setText(e,s,ui){
+  const pos=k=>Number(s[k])>0,parts=[];
+  if(pos('weight'))parts.push(s.weight+' '+(typeof weightUnit==='function'?weightUnit(e.id):'кг')+(pos('reps')?' × '+s.reps:''));
+  else if(pos('reps'))parts.push(s.reps+' повт.');
+  if(pos('distance'))parts.push(s.distance+' м');
+  if(pos('seconds'))parts.push(secs(ui,s.seconds));
+  return parts.join(' · ');
+ }
+ /* упражнение: названное; не названо — текущее (или первое подходящее) */
+ function pickEx(a,ctx,ui,want){
+  const l=state.active.exercises;
+  if(a.exerciseId){const ei=findEx(a.exerciseId);if(ei<0)ui.bubble('«'+ui.nameOf(a.exerciseId)+'» в этой тренировке нет.');return ei;}
+  const i=ctx.lastExerciseIndex;
+  if(i!=null&&l[i]&&(!want||want(l[i])))return i;
+  const k=want?l.findIndex(want):l.length-1;
+  if(k<0)ui.bubble(l.length?'В этой тренировке нет упражнения на время.':'В тренировке пока нет упражнений.');
+  return k;
+ }
+ function restHint(ui,box){
+  const c=activeRestContext();if(!c||c.kind==='preview'||c.finished)return false;
+  ui.hint(box,'Перерыв '+secs(ui,Math.ceil(c.remaining))+'. Закончить раньше — «дальше».');return true;
+ }
+ function nextLine(ui,box,ei,si,started){
+  const n=started?{ei:started.ei,si:started.si}:nextOpenSet(ei,si);
+  if(n)ui.line(box,'Дальше: '+ui.nameOf(state.active.exercises[n.ei].id)+' · подход '+(n.si+1)+(started?' · пошёл':''));
+  else ui.hint(box,'Неотмеченных подходов не осталось. Закончить — «закончи тренировку».');
+ }
+ /* какой таймер: {ei} — таймер упражнения, {free} — отдельный, {say} — сказать и выйти */
+ function pickTimer(a,ctx,ui){
+  const w=state.active,want=a.which||null;
+  if(want!=='free'&&w){
+   const p=w.exercisePlayer,l=w.exercises,ok=k=>k!=null&&timed(l[k]);
+   if(a.exerciseId){const ei=findEx(a.exerciseId);return ei<0?{say:'«'+ui.nameOf(a.exerciseId)+'» в этой тренировке нет.'}:{ei};}
+   if(p&&!p.finished&&l[p.ei]&&(p.running||p.elapsed>0))return {ei:p.ei};
+   if(want==='exercise'||!freeOn()){
+    const i=ctx.lastExerciseIndex,ei=p&&ok(p.ei)?p.ei:ok(i)?i:want==='exercise'?l.findIndex(timed):-1;
+    if(ei>=0)return {ei};
+    if(want==='exercise')return {say:'В этой тренировке нет упражнения на время.'};
+   }
+  }
+  return want==='exercise'?{say:NONE}:{free:true};
+ }
+ function exMode(ei){
+  const e=state.active.exercises[ei],p=state.active.exercisePlayer;
+  if(p&&p.ei===ei)return p.mode;
+  return e.timerDraft&&Array.isArray(e.timerDraft.program)?playerPreview(ei).mode:'stopwatch';
+ }
+
+ /* ---------- отметить подход / снять отметку (кружок ✓) ---------- */
+ X.s2_setDone=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  let ei=pickEx(a,ctx,ui);if(ei<0)return;
+  let e=w.exercises[ei],si=-1;
+  if(a.index!=null){
+   si=a.index-1;
+   if(!e.sets[si]){ui.bubble('В «'+ui.nameOf(e.id)+'» нет подхода '+a.index+' — всего '+ui.setsWord(e.sets.length)+'.');return;}
+  }else if(a.done){
+   si=e.sets.findIndex(s=>!s.done);
+   if(si<0&&!a.exerciseId){const n=nextOpenSet(ei,-1)||nextOpenSet(0,-1);if(n){ei=n.ei;si=n.si;e=w.exercises[ei];}}
+   if(si<0){ui.bubble(a.exerciseId?'В «'+ui.nameOf(e.id)+'» все подходы уже отмечены.':'Все подходы уже отмечены.');return;}
+  }else{
+   for(let i=e.sets.length-1;i>=0;i--)if(e.sets[i].done){si=i;break;}
+   if(si<0){ui.bubble('В «'+ui.nameOf(e.id)+'» отмеченных подходов нет.');return;}
+  }
+  const s=e.sets[si];
+  if(!!s.done===!!a.done){ui.bubble(a.done?'Подход '+(si+1)+' уже отмечен.':'Подход '+(si+1)+' и так без отметки.');return;}
+  if(a.done&&typeof canCompleteSet==='function'&&!canCompleteSet(e,s,ei,si)){
+   const b=ui.bubble('В подходе '+(si+1)+' пока нет цифр — отмечать нечего.');ui.hint(b,'Скажи их, например «60 на 10».');return;
+  }
+  ui.remember();toggleWorkoutSetDone(ei,si);ui.save();
+  const box=ui.bubble(a.done?'Отмечено':'Отметка снята'),text=setText(e,s,ui);
+  ui.line(box,ui.nameOf(e.id)+' · подход '+(si+1)+(text?' · '+text:''));
+  if(a.done)restHint(ui,box);
+  ui.withUndo(box,'Отменить');
+ };
+
+ /* ---------- убрать подход по номеру: пока только руками ---------- */
+ X.s2_removeSet=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  const ei=pickEx(a,ctx,ui);if(ei<0)return;
+  const e=w.exercises[ei],si=(a.index||0)-1,s=e.sets[si];
+  if(!s){ui.bubble('В «'+ui.nameOf(e.id)+'» нет подхода '+a.index+' — всего '+ui.setsWord(e.sets.length)+'.');return;}
+  const box=ui.bubble('Убрать подход по номеру пока можно только руками'),text=setText(e,s,ui);
+  ui.line(box,ui.nameOf(e.id)+' · подход '+(si+1)+(text?' · '+text:''));
+  ui.hint(box,'Смахни строку подхода влево и нажми «Убрать». Последний записанный подход убирает фраза «убери последний».');
+  ui.button(box,'Показать подход',()=>{
+   ui.close();if(typeof goto==='function'&&view!=='active')goto('active');
+   requestAnimationFrame(()=>document.querySelector(`.set-swipe[data-swipe-kind="set"][data-ei="${ei}"][data-si="${si}"]`)?.scrollIntoView({block:'center',behavior:'smooth'}));
+  });
+ };
+
+ /* ---------- подход на время: ▶ / ■ в строке, ❚❚ / ▶ и «Дальше» на плашке ---------- */
+ function finishSet(c,ui,goNext){
+  const e=c.e,ei=c.ei,si=c.si;
+  ui.remember();toggleWorkoutSetDone(ei,si);ui.save();
+  let started=null;
+  if(goNext&&!activeRestContext()){if(goToNextSet(ei,si))started=floatingSetContext();ui.save();}
+  const box=ui.bubble(goNext?'Подход записан':'Подход закончен');
+  ui.line(box,ui.nameOf(e.id)+' · подход '+(si+1)+' · '+secs(ui,e.sets[si].seconds));
+  if(!restHint(ui,box))nextLine(ui,box,ei,si,started);
+  ui.withUndo(box,'Отменить');
+ }
+ X.s2_setTimer=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  const c=floatingSetContext();
+  if(a.op==='stop'){
+   if(!c||(a.exerciseId&&c.e.id!==a.exerciseId)){ui.bubble('Подход на время сейчас не идёт.');return;}
+   finishSet(c,ui,false);return;
+  }
+  if(c){const b=ui.bubble('Уже идёт подход · '+ui.nameOf(c.e.id)+' · '+secs(ui,c.value));ui.hint(b,'Закончить его — «стоп подхода» или «дальше».');return;}
+  const ei=pickEx(a,ctx,ui,timed);if(ei<0)return;
+  const e=w.exercises[ei],name=ui.nameOf(e.id);
+  if(!timed(e)){const b=ui.bubble('«'+name+'» — упражнение без времени, кнопки ▶ у его подходов нет.');ui.hint(b,'Подход записывается цифрами, например «60 на 10».');return;}
+  const was=workoutIsPaused(w);
+  ui.remember();
+  let si=e.sets.findIndex(s=>!s.done);
+  if(si<0){if(!addWorkoutSet(ei)){ui.bubble('Новый подход не добавился.');return;}si=e.sets.length-1;}   // как «+ Подход»
+  if(!toggleSetCountdown('set',ei,si)){ui.save();ui.bubble('Не удалось запустить подход.');return;}
+  ui.save();
+  const t=w.countdown,box=ui.bubble('Подход пошёл');
+  ui.line(box,name+' · подход '+(si+1)+' · '+(t&&t.stopwatch?'секундомер':secs(ui,t?t.duration:0)));
+  if(was&&!workoutIsPaused(w))ui.hint(box,'Тренировка снята с паузы.');
+  ui.hint(box,'Закончить — «стоп подхода» или «дальше». Пауза — «пауза подхода».');
+  ui.withUndo(box,'Отменить');
+ };
+ X.s2_setPause=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  const c=floatingSetContext();
+  if(!c){ui.bubble('Подход на время сейчас не идёт.');return;}
+  const paused=!c.t.running||workoutIsPaused(w);
+  if((a.op==='pause')===paused){ui.bubble((paused?'Подход уже на паузе · ':'Подход и так идёт · ')+secs(ui,c.value));return;}
+  const was=workoutIsPaused(w);
+  ui.remember();toggleSetCountdown('set',c.ei,c.si);ui.save();
+  const box=ui.bubble(a.op==='pause'?'Подход на паузе':'Подход идёт дальше');
+  ui.line(box,ui.nameOf(c.e.id)+' · '+secs(ui,c.value));
+  if(was&&!workoutIsPaused(w))ui.hint(box,'Тренировка снята с паузы.');
+  if(a.op==='pause')ui.hint(box,'Продолжить — «продолжи подход».');
+  ui.withUndo(box,'Отменить');
+ };
+ /* «Дальше»: идёт подход — записать его; идёт или прошёл перерыв — закончить и перейти к следующему подходу */
+ X.s2_next=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  const c=floatingSetContext();
+  if(c){finishSet(c,ui,!c.t.stopwatch);return;}
+  const r=activeRestContext();
+  if(r&&r.kind!=='preview'){
+   const from={ei:r.ei,si:r.si};
+   ui.remember();finishFloatingRest();ui.save();
+   const started=goToNextSet(from.ei,from.si)?floatingSetContext():null;
+   ui.save();
+   const box=ui.bubble('Перерыв закончен');nextLine(ui,box,from.ei,from.si,started);
+   ui.withUndo(box,'Отменить');return;
+  }
+  const i=ctx.lastExerciseIndex,n=nextOpenSet(i==null?0:i,-1)||nextOpenSet(0,-1);
+  const box=ui.bubble('Сейчас не идёт ни подход на время, ни перерыв.');
+  if(n)ui.line(box,'Следующий: '+ui.nameOf(w.exercises[n.ei].id)+' · подход '+(n.si+1));
+ };
+
+ /* ---------- круг и новая строка таймера ---------- */
+ // «+ Круг» на плашке подхода: время — в этот подход, следующий запускается сразу, без перерыва (как в rest-pill.js)
+ function setLap(c,ui){
+  const w=state.active,e=c.e,at=now();
+  ui.remember();
+  toggleWorkoutSetDone(c.ei,c.si,at);
+  const s=e.sets[c.si];s.lap=true;s.restDone=true;s.restActualSeconds=0;
+  if(w.countdown&&w.countdown.kind==='rest')w.countdown=null;
+  let nx=e.sets.findIndex((x,i)=>i>c.si&&!x.done);
+  if(nx<0&&addWorkoutSet(c.ei))nx=e.sets.length-1;
+  if(nx>=0){e.sets[nx].seconds=0;delete e.sets[nx].lap;toggleSetCountdown('set',c.ei,nx,at);}
+  ui.save();
+  const box=ui.bubble('Круг записан');
+  ui.line(box,ui.nameOf(e.id)+' · подход '+(c.si+1)+' · '+secs(ui,s.seconds));
+  if(nx>=0)ui.hint(box,'Идёт подход '+(nx+1)+'.');
+  ui.withUndo(box,'Отменить');
+ }
+ function exRound(ei,ui,lapOnly){
+  const w=state.active,e=w.exercises[ei],name=ui.nameOf(e.id),p=w.exercisePlayer,mine=p&&p.ei===ei?p:null;
+  if(!timed(e)){ui.bubble('«'+name+'» — упражнение без времени, таймера у него нет.');return;}
+  if(exMode(ei)==='stopwatch'){
+   const last=mine&&mine.laps&&mine.laps.length?mine.laps[mine.laps.length-1].elapsed:0;
+   if(!mine||mine.finished||!playerCanAddRound(mine)||exercisePlayerElapsed(mine)<=last){
+    const b=ui.bubble('Секундомер упражнения сейчас не идёт.');ui.hint(b,'Круг записывается, пока он идёт. Запустить — «запусти отсчёт упражнения».');return;
+   }
+   ui.remember();
+   if(!addPlayerRound(ei)){ui.bubble('Круг не записан.');return;}
+   ui.save();paintPlayer(ei);
+   const box=ui.bubble('Круг '+mine.laps.length);
+   ui.line(box,name+' · '+playerDisplay(mine.laps[mine.laps.length-1].seconds));
+   ui.withUndo(box,'Отменить');return;
+  }
+  if(lapOnly){const b=ui.bubble('Круг записывается в секундомере, а у «'+name+'» сейчас обратный отсчёт.');ui.hint(b,'Добавить строку таймера — «добавь ещё круг».');return;}
+  ui.remember();ensurePlayerDraft(ei);
+  const before=playerProgram(playerPreview(ei)).length;
+  if(before>=50||!addPlayerRound(ei)){ui.save();ui.bubble(before>=50?'В таймере уже 50 строк — больше не добавить.':'Строка не добавилась.');return;}
+  ui.save();paintPlayer(ei);
+  const rows=playerProgram(playerPreview(ei)),r=rows[rows.length-1],box=ui.bubble('Добавлен таймер '+rows.length);
+  ui.line(box,name+' · '+(r.workSeconds>0?ui.clock(r.workSeconds):'время не задано'));
+  if(!(r.workSeconds>0))ui.hint(box,'Задать время — «поставь круг на полторы минуты».');
+  ui.withUndo(box,'Отменить');
+ }
+ function freeRound(ui,lapOnly){
+  const idle=()=>{const b=ui.bubble('Секундомер сейчас не идёт.');ui.hint(b,'Круг записывается, пока он идёт. Включить — «включи секундомер».');};
+  if(!state.freeTimer){idle();return;}
+  const d=freeTimer(),s=freeSession();
+  if(d.mode==='stopwatch'){
+   if(!s.running&&!(s.elapsed>0)){idle();return;}
+   const n=s.laps.length;
+   if(!addFreeRound()){ui.bubble(s.resultId?'Результат уже в журнале — новые круги в этот отсчёт не пишутся.':'Круг не записан: время с прошлого круга не шло.');return;}
+   paintFree();
+   const box=ui.bubble('Круг '+(n+1));ui.line(box,'Секундомер · '+secs(ui,s.laps[n]-(n?s.laps[n-1]:0)));
+   ownUndo(ui,box,()=>{if(state.freeTimer!==d||d.sessions.stopwatch!==s||s.laps.length!==n+1||s.resultId)return 'секундомер с тех пор изменён';s.laps.pop();s.rows.pop();persist();paintFree();});
+   return;
+  }
+  if(lapOnly){idle();return;}
+  if(s.running||s.elapsed>0||s.resultId){ui.bubble('Отсчёт уже начат — строка таймера добавляется до старта.');return;}
+  const n=s.rows.length;
+  if(!addFreeRound()){ui.bubble('Строка не добавилась.');return;}
+  paintFree();
+  const box=ui.bubble('Добавлен таймер '+(n+1));ui.line(box,'Отдельный таймер · '+ui.clock(s.rows[n].target));
+  ownUndo(ui,box,()=>{if(state.freeTimer!==d||d.sessions.timer!==s||s.rows.length!==n+1||s.running||s.elapsed>0)return 'таймер с тех пор изменён';s.rows.pop();persist();paintFree();});
+ }
+ function round(a,ctx,ui,lapOnly){
+  const c=state.active?floatingSetContext():null;
+  if(c&&c.t.stopwatch&&a.which!=='free'){setLap(c,ui);return;}
+  const t=pickTimer(a,ctx,ui);
+  if(t.say){ui.bubble(t.say);return;}
+  if(t.ei!=null)exRound(t.ei,ui,lapOnly);else freeRound(ui,lapOnly);
+ }
+ X.s2_lap=(a,ctx,ui)=>round(a,ctx,ui,true);
+ X.s2_rowAdd=(a,ctx,ui)=>round(a,ctx,ui,false);
+
+ /* ---------- перерыв: − / +, ▶ / ❚❚ ---------- */
+ X.s2_restShift=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  const c=activeRestContext();
+  if(!c){const b=ui.bubble('Перерыв сейчас не идёт.');ui.hint(b,'Время перерыва у подхода — «отдых 2 минуты».');return;}
+  const n=Math.round(Number(a.seconds)||0),k=Math.abs(n)/30;
+  if(!n||k!==Math.floor(k)||k>20){
+   const b=ui.bubble('Идущий перерыв сдвигается шагами по 30 секунд, как кнопками «−» и «+».');
+   ui.hint(b,'Например: «добавь ещё 30 секунд отдыха». Шаг 15 секунд пока только руками, в таймере.');return;
+  }
+  ui.remember();
+  let done=0;for(let i=0;i<k;i++){if(shiftFloatingRest(n>0?30:-30))done++;else break;}
+  ui.save();
+  if(!done){ui.bubble(n<0?'Убавлять уже нечего.':'Перерыв не изменился.');return;}
+  const r=activeRestContext(),box=ui.bubble('Перерыв '+(n>0?'+':'−')+ui.clock(done*30));
+  if(r)ui.line(box,r.kind==='preview'?'Длительность '+secs(ui,r.remaining):r.finished||r.remaining<=0?'Перерыв окончен':'Осталось '+secs(ui,Math.ceil(r.remaining)));
+  ui.withUndo(box,'Отменить');
+ };
+ X.s2_restRun=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  const c=activeRestContext();let ei,si,player=false;
+  if(c){
+   if(c.finished){const b=ui.bubble('Перерыв уже прошёл.');ui.hint(b,'К следующему подходу — «дальше».');return;}
+   const idle=c.kind==='preview',left=' · осталось '+secs(ui,Math.ceil(c.remaining));
+   if(a.op==='pause'&&(idle||!c.running)){ui.bubble(idle?'Перерыв ещё не запущен.':'Перерыв уже на паузе'+left);return;}
+   if(a.op!=='pause'&&c.running){ui.bubble('Перерыв уже идёт'+left);return;}
+   ei=c.ei;si=c.si;player=c.kind==='player';
+  }else{
+   if(a.op!=='start'){ui.bubble('Перерыв сейчас не идёт.');return;}
+   ei=ctx.lastExerciseIndex;const e=ei!=null?w.exercises[ei]:null;si=-1;
+   if(e)for(let i=e.sets.length-1;i>=0;i--)if(e.sets[i].done){si=i;break;}
+   if(si<0){ui.bubble('Перерыв идёт после отмеченного подхода, а отмеченных пока нет.');return;}
+   if(setRestSeconds(e.sets[si])==null){const b=ui.bubble('У подхода '+(si+1)+' перерыва нет.');ui.hint(b,'Поставить — «отдых 2 минуты».');return;}
+  }
+  const was=workoutIsPaused(w);
+  ui.remember();
+  const ok=player?toggleExercisePlayer(ei):toggleSetCountdown('rest',ei,si);
+  if(typeof restWidgetSelection!=='undefined')restWidgetSelection=null;
+  if(typeof restWidgetHidden!=='undefined')restWidgetHidden=null;
+  ui.save();
+  if(!ok){ui.bubble('Перерыв не запустился.');return;}
+  const r=activeRestContext(),box=ui.bubble(a.op==='pause'?'Перерыв на паузе':a.op==='resume'?'Перерыв идёт дальше':'Перерыв пошёл');
+  ui.line(box,ui.nameOf(w.exercises[ei].id)+' · после подхода '+(si+1)+(r?' · осталось '+secs(ui,Math.ceil(r.remaining)):''));
+  if(was&&!workoutIsPaused(w))ui.hint(box,'Тренировка снята с паузы.');
+  ui.hint(box,a.op==='pause'?'Продолжить — «продолжи перерыв».':'Закончить раньше — «дальше».');
+  ui.withUndo(box,'Отменить');
+ };
+
+ /* ---------- старт / пауза / продолжить: таймер упражнения и отдельный таймер ---------- */
+ function exRun(ei,op,ui){
+  const w=state.active,e=w.exercises[ei],name=ui.nameOf(e.id),p=w.exercisePlayer,mine=p&&p.ei===ei&&!p.finished?p:null;
+  if(!timed(e)){ui.bubble('«'+name+'» — упражнение без времени, таймера у него нет.');return;}
+  const going=!!mine&&mine.running&&!workoutIsPaused(w);
+  if(op==='pause'){
+   if(!going){ui.bubble(mine&&(mine.running||mine.elapsed>0)?'Таймер упражнения уже на паузе.':'Таймер упражнения сейчас не идёт.');return;}
+   ui.remember();toggleExercisePlayer(ei);ui.save();paintPlayer(ei);
+   const box=ui.bubble('Таймер упражнения на паузе');ui.line(box,name+' · '+playerTime(mine));
+   ui.hint(box,'Продолжить — «продолжи отсчёт». Сохранить — «сохрани результат».');ui.withUndo(box,'Отменить');return;
+  }
+  if(going){ui.bubble('Таймер упражнения уже идёт · '+playerTime(mine));return;}
+  if(op==='resume'&&!(mine&&(mine.running||mine.elapsed>0))){const b=ui.bubble('Таймер упражнения на паузе не стоит.');ui.hint(b,'Запустить — «запусти отсчёт упражнения».');return;}
+  if(p&&p.running&&p.ei!==ei){ui.bubble('Сейчас идёт таймер «'+ui.nameOf(w.exercises[p.ei].id)+'». Сначала пауза — «пауза отсчёта».');return;}
+  const was=workoutIsPaused(w),fresh=!(mine&&(mine.running||mine.elapsed>0));
+  ui.remember();ensurePlayerDraft(ei);                              // как при открытии таймера упражнения
+  if(!toggleExercisePlayer(ei)){
+   ui.save();const pre=playerPreview(ei),b=ui.bubble('Таймер упражнения не запустился.');
+   if(pre.mode!=='stopwatch'&&playerProgram(pre).some(r=>r.workSeconds<=0))ui.hint(b,'У строки таймера не задано время. Задать — «поставь круг на полторы минуты».');
+   return;
+  }
+  ui.save();paintPlayer(ei);
+  const q=w.exercisePlayer,box=ui.bubble(fresh?'Таймер упражнения пошёл':'Таймер упражнения идёт дальше');
+  ui.line(box,name+' · '+(q.mode==='stopwatch'?'секундомер · ':'')+playerTime(q));
+  if(was&&!workoutIsPaused(w))ui.hint(box,'Тренировка снята с паузы.');
+  ui.hint(box,'Пауза — «пауза отсчёта». Сохранить — «сохрани результат».');
+  ui.withUndo(box,'Отменить');
+ }
+ function freeRun(op,ui){
+  const d=freeTimer(),s=freeSession(),mode=d.mode,label=mode==='timer'?'Таймер':'Секундомер';
+  const at=()=>{const x=freeStatus();return mode==='timer'?'осталось '+secs(ui,Math.ceil(x.remaining)):secs(ui,Math.floor(x.elapsed));};
+  const same=()=>state.freeTimer===d&&d.mode===mode&&d.sessions[mode]===s;
+  if(op==='pause'){
+   if(!s.running){ui.bubble(s.elapsed>0?label+' уже на паузе · '+at():label+' сейчас не идёт.');return;}
+   toggleFreeTimer();paintFree();                                   // «Пауза»
+   const box=ui.bubble(label+' на паузе');ui.line(box,cap(at()));ui.hint(box,'Продолжить — «продолжи отсчёт».');
+   ownUndo(ui,box,()=>{if(!same()||s.running)return 'таймер с тех пор изменён';if(!toggleFreeTimer()){quiet();return 'отсчёт уже закончен';}paintFree();});
+   return;
+  }
+  if(s.running){ui.bubble(label+' уже идёт · '+at());return;}
+  if(op==='resume'&&!(s.elapsed>0)){const b=ui.bubble(label+' на паузе не стоит.');ui.hint(b,'Запустить — «таймер на 2 минуты» или «включи секундомер».');return;}
+  const fresh=!(s.elapsed>0);
+  if(!toggleFreeTimer()){                                           // «Старт» / ▶
+   quiet();const b=ui.bubble(s.resultId||freeStatus().finished?'Этот отсчёт уже закончен.':label+' не запустился.');
+   ui.hint(b,'Новый отсчёт — «таймер на 2 минуты» или «включи секундомер».');return;
+  }
+  paintFree();
+  const box=ui.bubble(label+(fresh?' пошёл':' идёт дальше'));ui.line(box,cap(at()));ui.hint(box,'Пауза — «пауза отсчёта».');
+  ownUndo(ui,box,()=>{if(!same()||!s.running)return 'таймер с тех пор изменён';pauseFreeTimer();persist();paintFree();});
+ }
+ X.s2_timerRun=(a,ctx,ui)=>{
+  if(!a.which&&!a.exerciseId&&a.op!=='start'&&state.active&&floatingSetContext())return X.s2_setPause(a,ctx,ui);   // идёт подход на время
+  const t=pickTimer(a,ctx,ui);
+  if(t.say){ui.bubble(t.say);return;}
+  if(t.ei!=null)exRun(t.ei,a.op,ui);else freeRun(a.op,ui);
+ };
+
+ /* ---------- время строки таймера (поле «минуты:секунды») ---------- */
+ function exRowTime(ei,a,ui){
+  const w=state.active,e=w.exercises[ei],name=ui.nameOf(e.id),p=w.exercisePlayer;
+  if(!timed(e)){ui.bubble('«'+name+'» — упражнение без времени, таймера у него нет.');return;}
+  if(p&&p.ei===ei&&(p.running||p.elapsed>0||p.finished)){
+   const b=ui.bubble('Отсчёт уже начат — время строки меняется до старта.');ui.hint(b,'«Сброс» таймера пока только руками, в самом таймере.');return;
+  }
+  ui.remember();ensurePlayerDraft(ei);
+  let switched=false;
+  if(playerPreview(ei).mode==='stopwatch'){                         // время задаётся у обратного отсчёта — тот же выключатель
+   if(!setExercisePlayerMode(ei,true)){ui.save();ui.bubble('Не получилось включить обратный отсчёт.');return;}
+   switched=true;
+  }
+  const rows=playerProgram(playerPreview(ei)),zero=rows.findIndex(r=>!(r.workSeconds>0)),i=a.index!=null?a.index-1:zero>=0?zero:rows.length-1;
+  if(!rows[i]){ui.save();const b=ui.bubble('В таймере «'+name+'» нет строки '+a.index+' — всего '+rows.length+'.');ui.hint(b,'Добавить — «добавь ещё круг».');return;}
+  if(!updatePlayerPreset(ei,c=>{c.program=playerProgram(c).map(r=>({...r}));c.program[i].workSeconds=a.seconds;})){ui.save();ui.bubble('Время не изменилось.');return;}
+  ui.save();paintPlayer(ei);
+  const box=ui.bubble('Таймер '+(i+1)+' · '+ui.clock(a.seconds));ui.line(box,name);
+  if(switched)ui.hint(box,'Включён обратный отсчёт.');
+  ui.hint(box,'Запустить — «запусти отсчёт упражнения».');
+  ui.withUndo(box,'Отменить');
+ }
+ function freeRowTime(a,ui){
+  const d=freeTimer(),s=d.sessions.timer,was=d.mode;
+  if(freeSession().running){ui.bubble('Отсчёт идёт — время строки меняется до старта.');return;}
+  if(s.elapsed>0||s.resultId){const b=ui.bubble('Таймер уже начат — время строки меняется до старта.');ui.hint(b,'Новый отсчёт — «таймер на 2 минуты».');return;}
+  const i=a.index!=null?a.index-1:s.rows.length-1,row=s.rows[i];
+  if(!row){const b=ui.bubble('В отдельном таймере нет строки '+a.index+' — всего '+s.rows.length+'.');ui.hint(b,'Добавить — «добавь ещё круг».');return;}
+  if(was!=='timer'&&!setFreeMode(true)){ui.bubble('Не получилось включить обратный отсчёт.');return;}
+  const old=row.target;row.target=a.seconds;persist();paintFree();
+  const box=ui.bubble('Таймер '+(i+1)+' · '+ui.clock(a.seconds));ui.line(box,'Отдельный таймер');
+  if(was!=='timer')ui.hint(box,'Включён обратный отсчёт.');
+  ui.hint(box,'Запустить — «запусти отсчёт».');
+  ownUndo(ui,box,()=>{
+   if(state.freeTimer!==d||d.sessions.timer!==s||s.rows[i]!==row||row.target!==a.seconds||freeSession().running||s.elapsed>0)return 'таймер с тех пор изменён';
+   row.target=old;d.mode=was;persist();paintFree();
+  });
+ }
+ X.s2_rowTime=(a,ctx,ui)=>{
+  const sec=Math.round(Number(a.seconds)||0);
+  if(!(sec>0)||sec>86400){ui.bubble('Время строки — от 0:01 до 24 часов. Например: «поставь круг на полторы минуты».');return;}
+  const t=pickTimer(a,ctx,ui),b={...a,seconds:sec};
+  if(t.say){ui.bubble(t.say);return;}
+  if(t.ei!=null)exRowTime(t.ei,b,ui);else freeRowTime(b,ui);
+ };
+
+ /* ---------- сохранить результат: «Действия» → «Сохранить» в упражнении, «Сохранить в журнал» у отдельного ---------- */
+ function saveEx(ei,ui,stopped){
+  const w=state.active,e=w.exercises[ei],name=ui.nameOf(e.id),p=w.exercisePlayer;
+  if(!p||p.ei!==ei||!(exercisePlayerElapsed(p)>0)){
+   const b=ui.bubble('Таймер упражнения не запускался — сохранять нечего.');ui.hint(b,'Запустить — «запусти отсчёт упражнения».');return;
+  }
+  ui.remember();
+  if(!saveExercisePlayerResult(ei)){ui.bubble('Не сохранено.');return;}
+  ui.save();paintPlayer(ei);
+  const r=(e.timerResults||[]).find(x=>x.id===p.resultId),box=ui.bubble(stopped?'Остановлено, результат сохранён в упражнении':'Результат сохранён в упражнении');
+  if(r){ui.line(box,name+' · '+(r.mode==='stopwatch'?'секундомер':'таймер')+' · '+playerDisplay(r.elapsed));if(r.rows.length>1)ui.hint(box,'Строк в результате: '+r.rows.length+'.');}
+  ui.withUndo(box,'Отменить');
+ }
+ function saveFree(a,ui,stopped){
+  if(!state.freeTimer){const b=ui.bubble('Отдельный таймер не запускался — сохранять нечего.');ui.hint(b,'Включить — «включи секундомер».');return;}
+  const d=freeTimer(),s=freeSession(),mode=d.mode,hadId=s.resultId,had=hadId?copy(state.workouts.find(x=>x.id===hadId)||null):null;
+  const exBefore=s.exerciseId,own=(state.customExercises||[]).length;
+  const title=a.exerciseId?ui.nameOf(a.exerciseId):a.title?cap(a.title):had?had.title:typeof freeTitle==='function'?freeTitle():'Таймер';
+  let w;
+  try{w=saveFreeTimerToJournal(title,a.exerciseId||'');}             // то же, что «Сохранить в журнал» в листе
+  catch(e){paintFree();const b=ui.bubble('Не сохранено');ui.line(b,(e&&e.message)||'ошибка записи');return;}
+  ui.save();paintFree();
+  const sets=w.exercises[0].sets.length,box=ui.bubble(stopped?'Остановлено и записано в журнал':'Сохранено в журнал');
+  ui.line(box,w.title+' · '+(mode==='timer'?'таймер':'секундомер')+' · '+playerDisplay(w.duration)+(sets>1?' · '+ui.setsWord(sets):''));
+  if(had)ui.hint(box,'Запись этого отсчёта в журнале обновлена.');
+  if((state.customExercises||[]).length>own)ui.hint(box,'В справочнике создано упражнение «'+w.exercises[0].name+'». «Отменить» уберёт запись, упражнение останется.');
+  ui.button(box,'Открыть запись',()=>{ui.close();detailId=w.id;goto('detail');});
+  ownUndo(ui,box,()=>{
+   const i=state.workouts.findIndex(x=>x.id===w.id);
+   if(i<0||state.freeTimer!==d||d.sessions[mode]!==s||s.resultId!==w.id)return 'запись с тех пор изменена';
+   if(had)state.workouts[i]=had;else{state.workouts.splice(i,1);s.resultId=null;}
+   if(exBefore===undefined)delete s.exerciseId;else s.exerciseId=exBefore;
+   ui.save();paintFree();
+  });
+ }
+ function saveAny(a,ctx,ui,stopped){
+  const t=pickTimer({which:a.where||null},ctx,ui);
+  if(t.say){ui.bubble(t.say);return;}
+  if(t.ei!=null)saveEx(t.ei,ui,stopped);else saveFree(a,ui,stopped);
+ }
+ X.s2_saveResult=(a,ctx,ui)=>saveAny(a,ctx,ui,false);
+ X.s2_stopSave=(a,ctx,ui)=>{
+  const p=state.active&&state.active.exercisePlayer,busy=p&&!p.finished&&(p.running||p.elapsed>0);
+  const c=state.active&&a.where!=='free'&&!busy&&!freeOn()?floatingSetContext():null;
+  if(c){finishSet(c,ui,false);return;}                              // идёт подход на время: ■ записывает его
+  saveAny(a,ctx,ui,true);
+ };
+})();
+
+/* Чат бота Sport · умения пачки S3 (решение Астамура 19.12.2026). Разбор фраз — bot/commands-s3.js; сюда приходит
+   готовое действие, вызывает его answer() в src/bot-chat.js: SportBotExtra[action.kind](action,ctx,ui).
+   Всё делается путём руки:
+   · s3_startSport     — startActivity(id), как карточка вида спорта в Каталоге.
+   · s3_startScheduled — plannedOccurrences / resolveOccurrence, старт программы занятия startWorkout(id) и отметка
+                         занятия в идущей тренировке (occurrenceId — поле, по которому расписание узнаёт своё занятие).
+   · s3_repeat         — нажатие той же кнопки «Повторить тренировку» (data-action="repeat-workout").
+   · s3_unfinish, s3_restore — нажатие кнопки в сообщении внизу экрана, пока оно есть; ушло — честный ответ.
+   · s3_workoutNote    — то же поле, что «Заметка о тренировке» (state.active.notes); s3_exerciseNote — workoutFlowSaveNote.
+   · s3_addPast        — форма «Добавить тренировку» (showWorkoutForm('past')): значения ставятся, форма отправляется.
+   · s3_variant        — вариант семейства из справочника: pickExercise (добавить) или replaceWorkoutExercise (сменить).
+   · s3_reorder        — та же запись порядка, что после перетаскивания (вместе с номерами у перерыва и таймера).
+   · s3_instructions   — openExerciseContext(id,'instructions'), как ⋯ → «Инструкции».
+   · s3_createProgram  — форма «Новая тренировка» (editTemplate, templateItemRow, «Сохранить»).
+   · s3_programAdd, s3_planSets — wfPlanEdit, как правка в листе программы; отмена — прежняя программа (storeSportTemplate).
+   · s3_counter        — changeSportFood (кнопки «＋» и «−»), нажатия за день — SportTaps.show.
+   Снимок «тренировки не было» кладётся в отмену чата только после удачного старта, чтобы в ней не оставалось лишнего.
+   — Claude · 19.12.2026 */
+(()=>{
+ const X=window.SportBotExtra=window.SportBotExtra||{};
+ const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ const low=s=>String(s||'').toLowerCase().replaceAll('ё','е');
+ const words=s=>low(s).split(/[^а-яa-z0-9]+/).filter(Boolean);
+ const KEYS=['weight','reps','seconds','distance'];
+ const NONE='Тренировка не идёт.';
+ const quiet=()=>{const t=document.querySelector('#toast-root');if(t)t.innerHTML='';};
+ const picked=(ui,fn)=>(v,label)=>{ui.next();ui.lockChoices();ui.bubble(label,true);fn(v);};
+ const exWord=n=>n+' '+(n%10===1&&n%100!==11?'упражнение':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'упражнения':'упражнений');
+ const tpl=id=>templates().find(t=>t.id===id);
+ const shift=(day,n)=>{const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10);};
+ const short=t=>{t=String(t||'').trim().replace(/\s+/g,' ');return t.length>80?t.slice(0,80).trim()+'…':t;};
+ function alike(a,b){
+  if(a===b)return true;
+  if(a.length<3||b.length<3)return false;
+  let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+  return p>=3&&p>=Math.min(a.length,b.length)-1;
+ }
+ const fits=(query,title)=>{const q=words(query).filter(w=>w.length>1),t=words(title);return q.length>0&&q.every(w=>t.some(x=>alike(w,x)));};
+ /* то же нажатие, что рукой: кнопка с data-action проходит через все обработчики приложения */
+ function press(action,data){const b=document.createElement('button');b.type='button';b.hidden=true;b.dataset.action=action;for(const k in data||{})b.dataset[k]=data[k];document.body.append(b);b.click();b.remove();}
+ function busy(ui){const b=ui.bubble('Сейчас идёт тренировка «'+(state.active.title||'Тренировка')+'». Вторую не запускаю.');ui.hint(b,'Завершить её — скажи «закончи тренировку».');}
+ function rememberStart(ui){const w=state.active;state.active=null;ui.remember();state.active=w;}
+ function started(ui,note){
+  const w=state.active,box=ui.bubble('Начата тренировка «'+(w.title||'Тренировка')+'»');
+  if(note)ui.line(box,note);
+  for(const e of w.exercises.slice(0,12))ui.line(box,e.name+' · '+ui.setsWord(e.sets.length));
+  ui.hint(box,w.exercises.length?'Говори подходы, например «60 на 10».':'Закончить — «закончи тренировку».');
+  ui.withUndo(box,'Отменить');
+ }
+ const lastIn=id=>{const l=state.active?.exercises||[];for(let i=l.length-1;i>=0;i--)if(l[i].id===id)return i;return -1;};
+ const hand=(ui,what,where)=>ui.bubble(what+' пока можно только руками: '+where+'.');
+ const notIn=(ui,id)=>ui.bubble('«'+ui.nameOf(id)+'» в этой тренировке нет.');
+
+ /* ---------- начать по виду спорта ---------- */
+ X.s3_startSport=(a,ctx,ui)=>{
+  if(state.active){busy(ui);return;}
+  const list=SEED.activities||[];let hit=list.filter(x=>fits(a.query,x.name_ru));
+  const n=words(a.query).filter(w=>w.length>1).length,exact=hit.filter(x=>words(x.name_ru).length===n);if(exact.length)hit=exact;
+  if(!hit.length){const b=ui.bubble('Вида спорта «'+(a.query||'')+'» в Каталоге нет.');ui.hint(b,'Тренировку с упражнениями начни так: «начни тренировку: жим, присед».');return;}
+  if(hit.length===1){runSport(ui,hit[0].id);return;}
+  ui.choices(ui.bubble('Какой вид спорта?'),hit.slice(0,6).map(x=>[x.name_ru,x.id]),picked(ui,id=>runSport(ui,id)));
+ };
+ function runSport(ui,id){
+  if(state.active){busy(ui);return;}
+  if(typeof startActivity!=='function'){ui.bubble('Начать тренировку по виду спорта пока можно только руками: Каталог → «Виды спорта».');return;}
+  startActivity(id);quiet();
+  if(!state.active){if(document.getElementById('overlay'))ui.close();else ui.bubble('Не получилось начать тренировку.');return;}
+  rememberStart(ui);started(ui,'');
+ }
+
+ /* ---------- начать занятие из расписания ---------- */
+ X.s3_startScheduled=(a,ctx,ui)=>{
+  if(state.active){busy(ui);return;}
+  if(typeof plannedOccurrences!=='function'||typeof resolveOccurrence!=='function'){ui.bubble('Начать занятие из расписания пока можно только руками: кнопка «Начать тренировку» в листе занятия.');return;}
+  const today=dayNow(),tomorrow=a.relative==='tomorrow',day=tomorrow?shift(today,1):today,label=tomorrow?'завтра':'сегодня';
+  const list=plannedOccurrences(day,shift(day,1)).filter(o=>String(o.start).slice(0,10)===day&&o.status==='planned'&&!o.workoutId);
+  if(!list.length){const b=ui.bubble('На '+label+' в расписании занятий нет.');ui.hint(b,'Запланировать — например, «запланируй Ноги на завтра в 19».');return;}
+  if(list.length===1){runOccurrence(ui,list[0].id);return;}
+  ui.choices(ui.bubble('Какое занятие начать?'),list.slice(0,6).map(o=>[o.title+' · '+o.start.slice(11,16),o.id]),picked(ui,id=>runOccurrence(ui,id)));
+ };
+ function runOccurrence(ui,oid){
+  if(state.active){busy(ui);return;}
+  const o=resolveOccurrence(oid),t=o&&tpl(o.templateId);
+  if(!o){ui.bubble('Занятие не найдено.');return;}
+  if(!t){ui.bubble('Программы этого занятия уже нет в «Мои тренировки».');return;}
+  if((t.items||[]).some(i=>!exercise(i[0]))){ui.bubble('В программе «'+t.title+'» есть упражнение, которого нет в справочнике. Тренировка не начата.');return;}
+  startWorkout(t.id);quiet();
+  if(!state.active){ui.bubble('Не получилось начать тренировку.');return;}
+  state.active.templateId=t.id;state.active.occurrenceId=o.id;persist();
+  rememberStart(ui);started(ui,'Занятие из расписания · '+String(o.start).slice(11,16));
+ }
+
+ /* ---------- повторить прошлую тренировку ---------- */
+ X.s3_repeat=(a,ctx,ui)=>{
+  if(state.active){busy(ui);return;}
+  let list=state.workouts.filter(w=>!w.demo).sort((x,y)=>String(y.start).localeCompare(String(x.start)));
+  if(!list.length){ui.bubble('В журнале пока нет тренировок — повторять нечего.');return;}
+  const back={today:0,yesterday:-1,beforeyesterday:-2}[a.when];
+  if(back!=null){const day=shift(dayNow(),back);list=list.filter(w=>w.start.slice(0,10)===day);
+   if(!list.length){ui.bubble('За '+dateLabel(day)+' тренировок в журнале нет.');return;}}
+  if(a.query){list=list.filter(w=>fits(a.query,w.title));if(!list.length){ui.bubble('Тренировки «'+a.query+'» в журнале не нашлось.');return;}}
+  if(back==null||list.length===1){runRepeat(ui,list[0].id);return;}
+  ui.choices(ui.bubble('Какую тренировку повторить?'),list.slice(0,6).map(w=>[w.title+' · '+w.start.slice(11,16),w.id]),picked(ui,id=>runRepeat(ui,id)));
+ };
+ function runRepeat(ui,id){
+  if(state.active){busy(ui);return;}
+  const src=state.workouts.find(w=>w.id===id);if(!src){ui.bubble('Этой тренировки уже нет в журнале.');return;}
+  press('repeat-workout',{id});quiet();
+  if(!state.active){ui.bubble('Не получилось повторить тренировку.');return;}
+  rememberStart(ui);started(ui,'Как '+dateLabel(src.start.slice(0,10))+' · подходы не отмечены');
+ }
+
+ /* ---------- сообщение внизу экрана: отменить завершение, вернуть удалённое ---------- */
+ const toastNow=()=>{const t=document.querySelector('#toast-root .toast'),b=t?.querySelector('[data-action="undo"]');return b?{text:t.querySelector('span')?.textContent.trim()||'',b}:null;};
+ X.s3_unfinish=(a,ctx,ui)=>{
+  if(state.active){ui.bubble('Тренировка «'+(state.active.title||'Тренировка')+'» идёт, она не завершена.');return;}
+  const t=toastNow();
+  if(!t||!/сохранена в журнале/i.test(t.text)){
+   const b=ui.bubble('Сообщения «Тренировка сохранена в журнале» с кнопкой отмены внизу уже нет — вернуть завершённую тренировку в идущую отсюда не получится.');
+   ui.hint(b,'Завершение через чат отменяет «Отменить» в том облачке. Ещё можно сказать «повтори последнюю тренировку».');return;
+  }
+  const had=state.workouts.slice();t.b.click();
+  if(!state.active){ui.bubble('Не получилось отменить завершение.');return;}
+  const id=state.active.id,gone=had.find(w=>w.id===id&&!state.workouts.includes(w)),box=ui.bubble('Завершение отменено');
+  ui.line(box,'«'+(state.active.title||'Тренировка')+'» идёт дальше');
+  if(gone)ui.undoWith(box,'Отменить',()=>{if(state.active?.id!==id)return;state.workouts.push(gone);state.active=null;ui.save();});
+ };
+ const WHAT={set:/подход/i,rest:/перерыв/i,exercise:/упражнени|убрано/i,note:/заметк/i,workout:/запис|черновик|тренировк/i,counter:/убран/i,program:/тренировка удалена/i};
+ X.s3_restore=(a,ctx,ui)=>{
+  const t=toastNow();
+  if(!t){const b=ui.bubble('Сообщения с кнопкой «Вернуть» внизу уже нет — вернуть удалённое отсюда не получится.');ui.hint(b,'Оно держится 6 секунд после удаления. Сделанное через чат отменяет «отмени».');return;}
+  const go=()=>{if(!t.b.isConnected){ui.bubble('Сообщение уже ушло, вернуть не получилось.');return;}t.b.click();const b=ui.bubble('Возвращено');ui.line(b,t.text);};
+  if(a.what&&WHAT[a.what]&&!WHAT[a.what].test(t.text)){
+   ui.choices(ui.bubble('Внизу сейчас сообщение «'+t.text+'». Вернуть это?'),[['Вернуть',1],['Нет',0]],picked(ui,v=>{if(v)go();else ui.bubble('Ничего не менялось.');}));return;
+  }
+  go();
+ };
+
+ /* ---------- заметки ---------- */
+ X.s3_workoutNote=(a,ctx,ui)=>{
+  const w=state.active,text=String(a.text||'').trim();
+  if(!w){const b=ui.bubble(NONE);ui.hint(b,'Заметка пишется в идущую тренировку. У записи в журнале — «Редактировать» → «Дата, время и заметки».');return;}
+  if(!text){ui.bubble('Что записать в заметку? Например: «заметка к тренировке: побаливало плечо».');return;}
+  ui.remember();const old=String(w.notes||'').trim();
+  w.notes=(old?old+'\n':'')+text;ui.save();
+  const box=ui.bubble('Заметка записана');ui.line(box,short(text));
+  if(old)ui.hint(box,'Дописано к прежней заметке о тренировке.');
+  ui.withUndo(box,'Отменить');
+ };
+ X.s3_exerciseNote=(a,ctx,ui)=>{
+  const id=a.exerciseId,text=String(a.text||'').trim();
+  if(!state.active){ui.bubble(NONE);return;}
+  if(!id||!exercise(id)){ui.bubble('Упражнения «'+(a.name||'')+'» в справочнике не нашлось.');return;}
+  const ei=lastIn(id);if(ei<0){notIn(ui,id);return;}
+  if(!text){ui.bubble('Что записать? Например: «заметка к жиму: локти держать уже».');return;}
+  if(typeof workoutFlowSaveNote!=='function'){hand(ui,'Заметку к упражнению','⋯ у упражнения → «Добавить заметку»');return;}
+  const old=String(state.active.exercises[ei].notes||''),next=(old.trim()?old.trim()+'\n':'')+text;
+  workoutFlowSaveNote(ei,next);
+  const box=ui.bubble('Заметка записана');ui.line(box,ui.nameOf(id)+' · '+short(text));
+  if(old.trim())ui.hint(box,'Дописано к прежней заметке.');
+  ui.undoWith(box,'Отменить',()=>{const i=lastIn(id);if(i>=0&&state.active.exercises[i].notes===next)workoutFlowSaveNote(i,old);});
+ };
+
+ /* ---------- прошедшая тренировка вручную ---------- */
+ const KIND={gym:'Тренажёрный зал',sea:'Плавание в море',bars:'Турники',cardio:'Кардио'};
+ const pm=t=>{const h=+t.slice(0,2);return (h<12?String(h+12).padStart(2,'0'):t.slice(0,2))+t.slice(2);};
+ function pastDay(a){
+  const today=dayNow(),real=d=>{const t=new Date(d+'T12:00:00Z');return !isNaN(t)&&t.toISOString().slice(0,10)===d?d:null;};
+  if(a.day){const d=today.slice(0,4)+'-'+a.day;return real(d>today?(+today.slice(0,4)-1)+'-'+a.day:d);}
+  if(a.relative)return shift(today,{today:0,yesterday:-1,beforeyesterday:-2}[a.relative]||0);
+  if(a.weekday)for(let i=1;i<=7;i++){const d=shift(today,-i);if(new Date(d+'T12:00:00Z').getUTCDay()===a.weekday%7)return d;}
+  return today;
+ }
+ X.s3_addPast=(a,ctx,ui)=>{
+  const again=extra=>X.s3_addPast({...a,...extra},ui.context(),ui);
+  if(!a.start||!a.end){ui.bubble('Во сколько началась и закончилась тренировка? Например: «вчера была тренировка в зале с шести до семи вечера».');return;}
+  if(a.unsure){ui.choices(ui.bubble('С '+a.start+' до '+a.end+' — это утром или вечером?'),[['Утром',0],['Вечером',1]],picked(ui,v=>again(v?{start:pm(a.start),end:pm(a.end),unsure:false}:{unsure:false})));return;}
+  if(!KIND[a.place]){ui.choices(ui.bubble('Какая это была тренировка?'),Object.entries(KIND).map(([k,n])=>[n,k]),picked(ui,k=>again({place:k})));return;}
+  const day=pastDay(a);if(!day){ui.bubble('Такой даты нет.');return;}
+  const start=day+'T'+a.start+':00',end=day+'T'+a.end+':00';
+  if(end<start){ui.bubble('Окончание '+a.end+' выходит раньше начала '+a.start+'. Назови время ещё раз.');return;}
+  if(end>localNow()){ui.bubble(a.end+' '+dateLabel(day)+' ещё не наступило. Назови время ещё раз.');return;}
+  const had=new Set(state.workouts.map(w=>w.id)),was=view,wasId=detailId;let why='';
+  showWorkoutForm('past');   // та же форма, что «Добавить запись»
+  const form=document.getElementById('workout-form');
+  if(!form||!form.elements.kind){closeSheet();ui.bubble('Форма записи не открылась.');return;}
+  Object.entries({title:KIND[a.place],kind:a.place,start,end,notes:a.note||''}).forEach(([k,v])=>{form.elements[k].value=v;});
+  form.requestSubmit();
+  if(form.isConnected){why=document.getElementById('form-error')?.textContent.trim()||'Форма не приняла запись.';closeSheet();}
+  quiet();detailId=wasId;if(view!==was)goto(was);else render();
+  const made=state.workouts.find(w=>!had.has(w.id));
+  if(why||!made){const b=ui.bubble('Не получилось записать тренировку');if(why)ui.hint(b,why);return;}
+  const box=ui.bubble('Записано в журнал');ui.line(box,made.title+' · '+dateLabel(day)+', '+a.start+'–'+a.end);
+  if(a.note)ui.hint(box,'Заметка: '+short(a.note));
+  ui.button(box,'Открыть запись',()=>{if(!state.workouts.some(w=>w.id===made.id))return;ui.close();press('open-workout',{id:made.id});});
+  ui.undoWith(box,'Отменить',()=>{state.workouts=state.workouts.filter(w=>w.id!==made.id);ui.save();});
+ };
+
+ /* ---------- вариант упражнения (хват, вид) ---------- */
+ const VAR={wide:'широк',narrow:'узк',reverse:'обратн',neutral:'нейтральн|параллельн',straight:'прям',medium:'средн'};
+ const famOf=id=>exercise(id)?.familyId||(typeof exerciseFamily==='function'?exerciseFamily(id)?.id:null)||null;
+ function family(id){const f=famOf(id);return f?allExercises().filter(x=>x.id!==id&&famOf(x.id)===f):[];}
+ function variantId(a,base){
+  const key=a.variant,re=new RegExp(VAR[key]||'^$'),root=base.replace(/-(wide|narrow|reverse|neutral|straight|medium)$/,'');
+  const ok=id=>!!id&&id!==root&&!!exercise(id)&&(re.test(low(exercise(id).name))||id.endsWith('-'+key));
+  return [a.fullId,base+'-'+key,root+'-'+key,...family(base).map(x=>x.id)].find(ok)||null;
+ }
+ function noVariant(ui,base){
+  const b=ui.bubble('Такого варианта у «'+ui.nameOf(base)+'» в справочнике не нашлось.');
+  ui.hint(b,'Хват и вид выбираются руками: чипы «Хват» и «Вид» на странице упражнения.');
+  if(typeof openExerciseContext==='function')ui.button(b,'Открыть упражнение',()=>{ui.close();openExerciseContext(base,'instructions');});
+ }
+ function applyVariant(ui,mode,base,id){
+  if(mode==='switch'){
+   if(!state.active){ui.bubble(NONE);return;}
+   const ei=lastIn(base);if(ei<0){notIn(ui,base);return;}
+   if(base===id){ui.bubble('Этот вариант уже стоит.');return;}
+   ui.remember();
+   if(!replaceWorkoutExercise(ei,id)){ui.bubble('Не получилось сменить вариант.');return;}
+   quiet();const box=ui.bubble('Вариант изменён');ui.line(box,ui.nameOf(base)+' → '+ui.nameOf(id));ui.withUndo(box,'Отменить');return;
+  }
+  const had=!!state.active;
+  if(!had){startWorkout(null);quiet();if(!state.active){ui.bubble('Не получилось начать тренировку.');return;}rememberStart(ui);}else ui.remember();
+  pickExercise(id);quiet();
+  const e=state.active.exercises.at(-1),box=ui.bubble(had?'Добавлено в тренировку':'Тренировка начата');
+  ui.line(box,e.name+' · '+ui.setsWord(e.sets.length));ui.withUndo(box,'Отменить');
+ }
+ X.s3_variant=(a,ctx,ui)=>{
+  let base=a.exerciseId;
+  if(!base&&a.mode==='switch'){const l=state.active?.exercises||[];base=(l[ctx.lastExerciseIndex]||l.at(-1))?.id||null;}
+  if(!base||!exercise(base)){ui.bubble(a.mode==='switch'?'У какого упражнения сменить хват? Например: «смени хват подтягиваний на узкий».':'Какое упражнение добавить?');return;}
+  if(!a.variant){
+   const opts=family(base).slice(0,6);if(!opts.length){noVariant(ui,base);return;}
+   ui.choices(ui.bubble('Какой вариант?'),opts.map(x=>[x.name,x.id]),picked(ui,id=>applyVariant(ui,a.mode,base,id)));return;
+  }
+  const id=variantId(a,base);if(!id){noVariant(ui,base);return;}
+  applyVariant(ui,a.mode,base,id);
+ };
+
+ /* ---------- порядок упражнений ---------- */
+ X.s3_reorder=(a,ctx,ui)=>{
+  const w=state.active;if(!w){ui.bubble(NONE);return;}
+  const l=w.exercises,n=l.length,from=lastIn(a.exerciseId);
+  if(from<0){if(a.exerciseId)notIn(ui,a.exerciseId);else ui.bubble('Какое упражнение переставить?');return;}
+  if(n<2){ui.bubble('В тренировке одно упражнение — переставлять нечего.');return;}
+  const needRef=['swap','after','before'].includes(a.to),ref=a.refId?lastIn(a.refId):-1;
+  if(needRef&&ref<0){if(a.refId)notIn(ui,a.refId);else ui.bubble('Относительно какого упражнения?');return;}
+  const order=l.map((_,i)=>i);
+  if(a.to==='swap'){order[from]=ref;order[ref]=from;}
+  else{
+   order.splice(from,1);const r=order.indexOf(ref);
+   const to=a.to==='first'?0:a.to==='last'?n-1:a.to==='up'?from-1:a.to==='down'?from+1:a.to==='index'?(a.index||1)-1:a.to==='before'?r:r+1;
+   order.splice(Math.max(0,Math.min(n-1,to)),0,from);
+  }
+  if(order.every((x,k)=>x===k)){ui.bubble('«'+ui.nameOf(a.exerciseId)+'» уже стоит на этом месте.');return;}
+  ui.remember();const inv=[];order.forEach((x,k)=>{inv[x]=k;});
+  w.exercises=order.map(x=>l[x]);   // как после перетаскивания: номера у перерыва и таймера едут следом
+  for(const key of ['countdown','exercisePlayer'])if(Number.isInteger(w[key]?.ei))w[key].ei=inv[w[key].ei];
+  ui.save();if(typeof updateFloatingRest==='function')updateFloatingRest();
+  const box=ui.bubble('Порядок изменён');w.exercises.slice(0,10).forEach((e,k)=>ui.line(box,(k+1)+'. '+e.name));
+  ui.withUndo(box,'Отменить');
+ };
+
+ /* ---------- инструкции ---------- */
+ X.s3_instructions=(a,ctx,ui)=>{
+  const id=a.exerciseId;
+  if(!id||!exercise(id)){ui.bubble('Технику какого упражнения показать? Например: «покажи технику становой».');return;}
+  if(typeof openExerciseContext!=='function'){hand(ui,'Открыть инструкции','⋯ у упражнения → «Инструкции»');return;}
+  ui.bubble('Инструкции · '+ui.nameOf(id));ui.close();openExerciseContext(id,'instructions');
+ };
+
+ /* ---------- программы: общее ---------- */
+ const own=()=>templates().filter(t=>!t.recommended);
+ const SKIP={reps:'повторы',weight:'вес',seconds:'время'};
+ /* подходы плана: основа — как у руки (defaultSets или setPlanStarter), дальше названные числа */
+ function planSets(d,x,base,metrics){
+  let sets=(base||(d.defaultSets?.length?d.defaultSets.map(setPlanCopy):setPlanStarter(d))).map(s=>{const c={...s};delete c.done;return c;});
+  if(!sets.length)sets=[{}];
+  if(x.sets){while(sets.length<x.sets)sets.push({...sets.at(-1)});sets.length=Math.min(sets.length,x.sets);}
+  const m=metrics||exerciseMetrics(d),skipped=[];
+  for(const k of ['reps','weight','seconds'])if(x[k]!=null){if(m.includes(k))for(const s of sets)s[k]=x[k];else skipped.push(k);}
+  return {sets,skipped};
+ }
+ function itemOf(d,x){const p=planSets(d,x);return {item:[d.id,'main',p.sets.length,{metrics:exerciseMetrics(d),sets:p.sets}],skipped:p.skipped};}
+ function itemText(ui,t,item){
+  let v=null;try{v=workoutFlowItemValues(t,item);}catch(e){}
+  return ui.nameOf(item[0])+' · '+ui.setsWord(v?.count||item[2]||1)+(v?.text?' · '+v.text:'');
+ }
+ function notes(ui,box,miss,skipped){
+  if(miss?.length)ui.hint(box,'В справочнике нет: «'+miss.join('», «')+'»');
+  if(skipped?.size)ui.hint(box,'Не записано: '+[...skipped].map(k=>SKIP[k]).join(', ')+' — у упражнения этого значения нет.');
+ }
+ /* программа из действия: названная — сразу; несколько или не нашлась — кнопки */
+ function program(a,ui,run){
+  const t=a.templateId&&tpl(a.templateId);
+  if(t){if(t.recommended)ui.bubble('«'+t.title+'» — рекомендуемая тренировка, она не правится. Своя копия — «В мои тренировки» в её листе.');else run(t);return;}
+  let opts=(a.options||[]).map(tpl).filter(x=>x&&!x.recommended);const several=opts.length>0;
+  if(!several)opts=own();
+  if(!opts.length){ui.bubble('Своих программ пока нет. Создать — «создай программу «Спина»: тяга 4 подхода, подтягивания 3».');return;}
+  const box=ui.bubble(!several&&a.query?'Программы «'+a.query+'» нет. Какую взять?':'Какую программу?');
+  ui.choices(box,opts.slice(0,6).map(x=>[x.title,x.id]),picked(ui,id=>{const x=tpl(id);if(x)run(x);else ui.bubble('Этой программы уже нет.');}));
+ }
+ /* правка программы тем же путём, что лист программы; возвращает отмену или null */
+ function editProgram(ui,id,fn){
+  if(typeof wfPlanEdit!=='function'||typeof storeSportTemplate!=='function')return null;
+  const before=copy(tpl(id));wfPlanEdit(id,fn);
+  return ()=>{storeSportTemplate(before);ui.save();};
+ }
+ const noEdit=ui=>hand(ui,'Править программу','лист программы → «Редактировать»');
+
+ /* ---------- создать программу ---------- */
+ X.s3_createProgram=(a,ctx,ui)=>{
+  const list=(a.items||[]).filter(x=>exercise(x.exerciseId)),miss=a.missing||[];
+  if(!list.length){
+   const b=ui.bubble(miss.length?'В справочнике нет: «'+miss.join('», «')+'». Программа не создана.':'Какие упражнения положить в программу?');
+   ui.hint(b,'Например: «создай программу «Спина»: тяга 4 подхода, подтягивания 3».');return;
+  }
+  if(typeof templateItemRow!=='function'||typeof setPlanStarter!=='function'){hand(ui,'Создать программу','«+ Новая» в «Мои тренировки» на главной');return;}
+  const had=new Set(templates().map(t=>t.id)),was=view,skipped=new Set();let ok=false;
+  try{
+   editTemplate();   // лист «Новая тренировка»
+   const form=document.getElementById('template-form'),box=form?.querySelector('#template-items');
+   if(form&&box){
+    form.elements.title.value=String(a.title||'Моя тренировка').slice(0,100);
+    box.querySelectorAll('.template-item').forEach(r=>{if(!r.querySelector('[name=exerciseId]')?.value)r.remove();});
+    for(const x of list){const p=itemOf(exercise(x.exerciseId),x);p.skipped.forEach(k=>skipped.add(k));box.insertAdjacentHTML('beforeend',templateItemRow(p.item));}
+    const btn=form.querySelector('.template-save')||[...form.querySelectorAll('[type=submit]')].find(b=>/^Сохранить/.test(b.textContent.trim()));
+    if(btn)form.requestSubmit(btn);else form.requestSubmit();
+    ok=!form.isConnected;
+   }
+  }catch(e){ok=false;}
+  finally{if(document.getElementById('template-form'))closeSheet();}
+  quiet();if(view!==was)goto(was);else render();
+  const made=templates().find(t=>!had.has(t.id));
+  if(!ok||!made){ui.bubble('Не получилось создать программу.');return;}
+  const box=ui.bubble('Создана программа «'+made.title+'»');
+  for(const it of made.items||[])ui.line(box,itemText(ui,made,it));
+  notes(ui,box,miss,skipped);ui.hint(box,'Начать — «начни программу '+made.title+'».');
+  if(typeof deleteOwnTemplate==='function')ui.undoWith(box,'Отменить',()=>{deleteOwnTemplate(made.id);ui.save();});
+ };
+
+ /* ---------- добавить упражнения в программу ---------- */
+ X.s3_programAdd=(a,ctx,ui)=>{
+  const list=(a.items||[]).filter(x=>exercise(x.exerciseId)),miss=a.missing||[];
+  if(!list.length){ui.bubble(miss.length?'В справочнике нет: «'+miss.join('», «')+'». Программа не менялась.':'Какое упражнение добавить в программу?');return;}
+  program(a,ui,t=>{
+   const skipped=new Set(),add=list.map(x=>{const p=itemOf(exercise(x.exerciseId),x);p.skipped.forEach(k=>skipped.add(k));return p.item;});
+   const undo=editProgram(ui,t.id,n=>{n.items.push(...copy(add));});
+   if(!undo){noEdit(ui);return;}
+   const now=tpl(t.id)||t,box=ui.bubble('Добавлено в «'+t.title+'»');
+   for(const it of add)ui.line(box,itemText(ui,now,it));
+   ui.hint(box,'Теперь в программе '+exWord((now.items||[]).length)+'.');notes(ui,box,miss,skipped);
+   ui.undoWith(box,'Отменить',undo);
+  });
+ };
+
+ /* ---------- подходы плана ---------- */
+ X.s3_planSets=(a,ctx,ui)=>program(a,ui,t=>{
+  const id=a.exerciseId,d=id&&exercise(id);
+  if(!d){ui.bubble('В каком упражнении программы «'+t.title+'»? Например: «в программе «'+t.title+'» сделай жим 4 по 8 на 80».');return;}
+  const i=t.items.map(x=>x[0]).lastIndexOf(id);
+  if(i<0){
+   const q=ui.bubble('«'+d.name+'» в программе «'+t.title+'» нет.');if(a.op==='removeSet')return;
+   ui.choices(q,[['Добавить в программу',1],['Нет',0]],picked(ui,v=>{
+    if(v)X.s3_programAdd({templateId:t.id,items:[{exerciseId:id,sets:a.op==='set'?a.sets:null,reps:a.reps,weight:a.weight,seconds:a.seconds}],missing:[]},ui.context(),ui);
+    else ui.bubble('Программа осталась как была.');}));
+   return;
+  }
+  if(typeof workoutFlowItemSets!=='function'){noEdit(ui);return;}
+  const item=t.items[i],base=copy(workoutFlowItemSets(t,item));
+  let x={sets:a.sets,reps:a.reps,weight:a.weight,seconds:a.seconds};
+  if(a.op==='addSet'){if(base.length>=50){ui.bubble('В плане уже 50 подходов — больше не добавить.');return;}x={sets:Math.min(50,base.length+(a.count||1))};}
+  else if(a.op==='removeSet'){
+   if(base.length<2){const b=ui.bubble('В плане один подход — убирать нечего.');ui.hint(b,'Убрать упражнение целиком — в листе программы: ⋯ → «Убрать».');return;}
+   x={sets:Math.max(1,base.length-(a.count||1))};
+  }else if(KEYS.every(k=>x[k]==null)&&!x.sets){ui.bubble('Что поменять? Например: «в программе «'+t.title+'» сделай '+low(d.name)+' 4 по 8».');return;}
+  const p=planSets(d,x,base,item[3]?.metrics||exerciseMetrics(d));
+  const undo=editProgram(ui,t.id,n=>{const it=n.items[i];it[3]=it[3]&&typeof it[3]==='object'?it[3]:{};it[3].sets=p.sets;it[2]=p.sets.length;});
+  if(!undo){noEdit(ui);return;}
+  const now=tpl(t.id)||t,box=ui.bubble('План изменён');
+  ui.line(box,t.title);ui.line(box,itemText(ui,now,now.items[i]||item));
+  ui.hint(box,'Было: '+ui.setsWord(base.length)+'.');notes(ui,box,null,new Set(p.skipped));
+  ui.undoWith(box,'Отменить',undo);
+ });
+
+ /* ---------- счётчики ---------- */
+ const counters=()=>[...(typeof sportMealCounters==='function'?sportMealCounters():[]),...(state.customCounters||[])];
+ const taps=id=>{const c=counters().find(c=>c.id===id);return c?(c.events||[]).filter(e=>e.date===selectedDate).length:0;};
+ function runCounter(ui,a,id){
+  const c=counters().find(c=>c.id===id);if(!c){ui.bubble('Этого счётчика уже нет.');return;}
+  const day=selectedDate===dayNow()?'сегодня':dateLabel(selectedDate),n0=taps(id);   // день — тот, что выбран в Дневнике, как у кнопок
+  if(a.op==='show'){
+   const box=ui.bubble(c.title);ui.line(box,'За '+day+': '+n0+(c.unit?' · '+c.unit:''));
+   if(typeof SportTaps!=='undefined')ui.button(box,'Открыть нажатия',()=>{ui.close();SportTaps.show(id);});
+   return;
+  }
+  const add=a.op==='plus',n=add?(a.count||1):Math.min(a.count||1,n0);
+  if(!n){ui.bubble('У «'+c.title+'» за '+day+' нажатий нет.');return;}
+  const mine=(state.customCounters||[]).some(x=>x.id===id),snap=mine?copy((state.customCounters.find(x=>x.id===id).events)||[]):null;
+  try{for(let i=0;i<n;i++)changeSportFood(id,add);}catch(e){ui.bubble((e&&e.message)||'Не получилось изменить счётчик.');return;}
+  quiet();
+  const box=ui.bubble((add?'Плюс ':'Минус ')+n);ui.line(box,c.title+' · за '+day+' '+taps(id));
+  if(!mine&&!add)ui.hint(box,'«Отменить» вернёт нажатие с текущим временем.');
+  ui.undoWith(box,'Отменить',()=>{
+   const own=(state.customCounters||[]).find(x=>x.id===id);
+   if(own){own.events=snap;persist();paintSportFood();}
+   else{try{for(let i=0;i<n;i++)changeSportFood(id,!add);}catch(e){}quiet();}
+  });
+ }
+ X.s3_counter=(a,ctx,ui)=>{
+  if(typeof changeSportFood!=='function'){hand(ui,'Счётчики','кнопки «＋» и «−» в строке счётчика на главной');return;}
+  const all=counters();
+  if(!all.length){ui.bubble('Счётчиков пока нет. Создать — «＋» у заголовка «Счётчики» на главной.');return;}
+  const q=words(a.query).filter(w=>w.length>2),score=c=>{const t=words(c.title+' '+(c.unit||''));return q.filter(w=>t.some(x=>alike(w,x))).length;};
+  const top=Math.max(0,...all.map(score)),hit=q.length?all.filter(c=>top>0&&score(c)===top):all;
+  if(hit.length===1){runCounter(ui,a,hit[0].id);return;}
+  const box=ui.bubble(hit.length?'Какой счётчик?':'Счётчика «'+(a.query||'')+'» нет. Какой взять?');
+  ui.choices(box,(hit.length?hit:all).slice(0,6).map(c=>[c.title,c.id]),picked(ui,id=>runCounter(ui,a,id)));
+ };
+})();
+
+/* Чат бота Sport · умения пачки S4 (решение Астамура 19.12.2026): расписание и журнал.
+   Разбор фраз — bot/commands-s4.js; сюда приходит действие, вызов — SportBotExtra[kind](action,ctx,ui) из src/bot-chat.js.
+   Всё идёт путём руки:
+   · расписание: plannedOccurrences, openOccurrence, validateSchedule + state.schedules (как «Сохранить» в форме расписания),
+     storeOccurrence (заметка, перенос и отмена дня серии), разовое занятие переносится и отменяется как в виджете
+     (правка своей записи расписания / archived);
+   · журнал: запись открывается как по нажатию на карточку (detailId + goto('detail')), название, дата, время и заметка —
+     через форму «Редактировать запись» (showWorkoutForm('edit')), поделиться — shareWorkout;
+   · «Моя динамика» — нажатие того же действия exercise-stats, что у кнопки в карточке упражнения;
+   · подходы в старой записи бот не правит: формы «Исправить подходы» в его распоряжении нет — говорит честно.
+   — Claude · 19.12.2026 */
+(()=>{
+ const X=window.SportBotExtra=window.SportBotExtra||{};
+ const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ const REL={today:0,tomorrow:1,aftertomorrow:2,yesterday:-1,beforeyesterday:-2};
+ const quiet=()=>{const t=document.querySelector('#toast-root');if(t)t.innerHTML='';};
+ const picked=(ui,fn)=>(v,label)=>{ui.next();ui.lockChoices();ui.bubble(label,true);fn(v);};
+ const nowT=()=>localNow().slice(0,16);
+ const named=a=>!!(a.relative||a.weekday||a.day);
+ const occText=o=>o.title+' · '+ruDateText(o.start.slice(0,10))+', '+o.start.slice(11,16);
+ const recText=w=>w.title+' · '+dateLabel(String(w.start).slice(0,10))+', '+String(w.start).slice(11,16)+'–'+String(w.end||'').slice(11,16);
+ const target=a=>({relative:a.toRelative,weekday:a.toWeekday,day:a.toDay});
+
+ /* ---------- общие помощники ---------- */
+ // день из действия: fwd — ближайший вперёд (расписание), иначе ближайший назад (журнал)
+ function dayOf(a,fwd){
+  const t=dayNow();
+  if(a.day){let d=t.slice(0,5)+a.day;if(fwd&&d<t)d=(+t.slice(0,4)+1)+'-'+a.day;if(!fwd&&d>t)d=(+t.slice(0,4)-1)+'-'+a.day;return d;}
+  if(REL[a.relative]!=null)return plusDays(t,REL[a.relative]);
+  if(a.weekday)for(let i=0;i<7;i++){const d=plusDays(t,fwd?i:-i);if(new Date(d+'T12:00:00Z').getUTCDay()===a.weekday%7)return d;}
+  return null;
+ }
+ // занятие из расписания: названный день (несколько — выбор кнопками) или ближайшее
+ function pickOcc(a,ui,then){
+  const t=dayNow(),d=dayOf(a,true);
+  let list=plannedOccurrences(t,plusDays(t,60)).filter(o=>o.status==='planned'&&!o.workoutId&&state.active?.occurrenceId!==o.id);
+  if(a.templateId)list=list.filter(o=>o.templateId===a.templateId);
+  list=d?list.filter(o=>o.start.slice(0,10)===d):list.filter(o=>o.start.slice(0,16)>=nowT());
+  if(!list.length){ui.bubble(d?'На '+ruDateText(d)+' занятий в расписании нет.':'В расписании на ближайшие дни ничего нет.');return;}
+  if(d&&list.length>1){ui.choices(ui.bubble('Какое занятие?'),list.slice(0,6).map(o=>[o.title+' · '+o.start.slice(11,16),o.id]),picked(ui,id=>{const o=resolveOccurrence(id);if(o)then(o);}));return;}
+  then(list[0]);
+ }
+ // запись журнала: названный день (несколько — выбор) или последняя
+ function pickWorkout(a,ui,then){
+  const d=dayOf(a,false);let list=state.workouts.filter(w=>!w.demo).sort((x,y)=>String(y.start).localeCompare(String(x.start)));
+  if(d)list=list.filter(w=>String(w.start).slice(0,10)===d);
+  if(!list.length){ui.bubble(!d?'В журнале пока нет тренировок.':d===dayNow()&&state.active?'Тренировка ещё идёт — запись появится после завершения.':'За '+ruDateText(d)+' записей в журнале нет.');return;}
+  if(d&&list.length>1){ui.choices(ui.bubble('Какая тренировка?'),list.slice(0,6).map(w=>[w.title+' · '+String(w.start).slice(11,16),w.id]),picked(ui,id=>{const w=state.workouts.find(x=>x.id===id);if(w)then(w);}));return;}
+  then(list[0]);
+ }
+ // своя тренировка: названная или выбор кнопками
+ function withTpl(a,ui,question,then,list,none){
+  const all=templates(),t=a.templateId&&all.find(x=>x.id===a.templateId);if(t)return then(t);
+  const own=(list||all.filter(x=>!x.recommended)).slice(0,6);
+  if(!own.length){ui.bubble(none||'Своих тренировок пока нет.');return;}
+  ui.choices(ui.bubble(question),own.map(x=>[x.title,x.id]),picked(ui,id=>{const x=templates().find(y=>y.id===id);if(x)then(x);}));
+ }
+ // запись дня занятия (storeOccurrence); возвращает отмену
+ function occWrite(ui,o,changes){
+  const before=copy(state.occurrences[o.id]||null),rev=storeOccurrence(o,changes).revision;ui.save();
+  return ()=>{const c=state.occurrences[o.id];if(!c||c.revision!==rev)return;if(before)state.occurrences[o.id]=before;else delete state.occurrences[o.id];ui.save();};
+ }
+ // запись расписания: next — новая или изменённая серия, null — убрать prior; возвращает отмену
+ function schedWrite(ui,prior,next){
+  if(next){validateSchedule(next);if(prior)state.schedules[state.schedules.indexOf(prior)]=next;else state.schedules.push(next);}else prior.archived=true;
+  ui.save();
+  return ()=>{
+   if(!next)prior.archived=false;
+   else{const i=state.schedules.indexOf(next);if(i<0)return;if(prior)state.schedules[i]=prior;else next.archived=true;}
+   ui.save();
+  };
+ }
+ function recBox(ui,w,head){
+  const box=ui.bubble(head),n=(w.exercises||[]).reduce((k,e)=>k+(e.sets||[]).filter(s=>s.done).length,0);
+  ui.line(box,recText(w));ui.line(box,durationText(w.duration)+(n?' · '+ui.setsWord(n):''));return box;
+ }
+ const openRec=(ui,id)=>{ui.close();detailId=id;goto('detail');};   // как нажатие на карточку тренировки
+ function press(action,id){const b=document.createElement('button');b.hidden=true;b.dataset.action=action;b.dataset.id=id;document.body.append(b);b.click();b.remove();}
+
+ /* ---------- расписание: посмотреть ---------- */
+ X.s4_schedule=(a,ctx,ui)=>{
+  const t=dayNow(),d=a.range==='day'?dayOf(a,true):null;
+  let list=plannedOccurrences(d||t,d||plusDays(t,a.range==='week'?6:30)).filter(o=>o.status!=='cancelled'&&!o.workoutId);
+  if(a.range==='next')list=list.filter(o=>o.start.slice(0,16)>=nowT()).slice(0,1);
+  if(!list.length){
+   const b=ui.bubble(d?'На '+ruDateText(d)+' занятий в расписании нет.':a.range==='week'?'На ближайшие 7 дней в расписании ничего нет.':'В расписании ничего нет.');
+   ui.hint(b,'Запланировать — скажи, например, «запланируй ноги на завтра в 19».');return;
+  }
+  const box=ui.bubble(a.range==='next'?'Ближайшее занятие':d?'Расписание · '+ruDateText(d):a.range==='week'?'Расписание на 7 дней':'Расписание на 30 дней');
+  for(const o of list.slice(0,10))ui.line(box,occText(o)+(o.note?' · '+o.note:''));
+  if(list.length>10)ui.hint(box,'Ещё занятий: '+(list.length-10)+'.');
+  ui.button(box,list.length>1?'Открыть ближайшее':'Открыть занятие',()=>{ui.close();openOccurrence(list[0].id);});
+ };
+
+ /* ---------- расписание: повтор по дням недели ---------- */
+ X.s4_repeat=(a,ctx,ui)=>withTpl(a,ui,'Какую тренировку ставить по дням недели?',t=>{
+  const days=(a.days||[]).filter(n=>Number.isInteger(n)&&n>=0&&n<=6);
+  if(!days.length){ui.bubble('По каким дням недели? Например: «ноги каждый вторник и четверг в 18:00».');return;}
+  if(!/^\d\d:\d\d$/.test(a.time||'')){
+   ui.choices(ui.bubble('Во сколько?'),[['8:00','08:00'],['12:00','12:00'],['18:00','18:00'],['19:00','19:00']],picked(ui,v=>X.s4_repeat({...a,templateId:t.id,time:v},ctx,ui)));return;
+  }
+  const prior=state.schedules.find(s=>s.templateId===t.id&&!s.archived&&s.mode==='weekly')||null;let undo;
+  try{undo=schedWrite(ui,prior,{...prior,id:prior?.id||sportId('schedule'),templateId:t.id,mode:'weekly',startDate:dayNow(),time:a.time,endDate:'',
+   timeZone:prior?.timeZone||scheduleZone(),days,minutes:prior?.minutes||60,note:prior?.note||'',reminder:prior?.reminder??30,revision:(prior?.revision||0)+1,archived:false});}
+  catch(e){ui.bubble(e.message);return;}
+  const box=ui.bubble('Повтор по дням недели');
+  ui.line(box,t.title+' · '+days.map(n=>scheduleWeekdays.find(x=>x[0]===n)?.[1]).join(', ')+' · '+a.time);
+  if(prior)ui.hint(box,'Прежний повтор заменён.');
+  ui.undoWith(box,'Отменить',undo);
+ });
+
+ /* ---------- расписание: напоминание ---------- */
+ X.s4_reminder=(a,ctx,ui)=>{
+  const label=v=>PLAN_REMIND.find(x=>x.v===v)?.t;
+  if(a.minutes==null){ui.choices(ui.bubble('Когда напомнить?'),PLAN_REMIND.map(x=>[x.t,x.v]),picked(ui,v=>X.s4_reminder({...a,minutes:v},ctx,ui)));return;}
+  if(!label(a.minutes)){ui.bubble('Напоминание бывает: '+PLAN_REMIND.map(x=>x.t).join(', ')+'.');return;}
+  let list=state.schedules.filter(s=>!s.archived&&s.templateId===a.templateId);
+  if(!a.templateId){const t=dayNow(),o=plannedOccurrences(t,plusDays(t,60)).find(o=>o.status==='planned'&&!o.workoutId&&o.start.slice(0,16)>=nowT());list=o?state.schedules.filter(s=>s.id===o.scheduleId):[];}
+  if(!list.length){ui.bubble(a.templateId?'Этой тренировки в расписании нет — напоминание ставить не к чему.':'В расписании пока ничего нет — напоминание ставить не к чему.');return;}
+  const before=list.map(s=>s.reminder),bump=()=>{for(const s of list)s.revision=(s.revision||0)+1;};
+  for(const s of list)s.reminder=a.minutes;bump();ui.save();
+  const box=ui.bubble('Напоминание: '+label(a.minutes));
+  ui.line(box,(templates().find(t=>t.id===list[0].templateId)?.title||'Тренировка')+(list.length>1?' · занятий: '+list.length:''));
+  ui.hint(box,'Напоминание уходит в календарь телефона с файлом «В календарь».');
+  ui.undoWith(box,'Отменить',()=>{list.forEach((s,i)=>{s.reminder=before[i];});bump();ui.save();});
+ };
+
+ /* ---------- расписание: заметка к занятию ---------- */
+ X.s4_note=(a,ctx,ui)=>{
+  const note=String(a.note||'').trim().slice(0,2000);
+  if(!note){ui.bubble('Что записать в заметку? Например: «заметка к завтрашнему занятию: взять лямки».');return;}
+  pickOcc(a,ui,o=>{
+   const undo=occWrite(ui,o,{note}),box=ui.bubble('Заметка к занятию');
+   ui.line(box,occText(o));ui.line(box,note);if(o.note)ui.hint(box,'Было: '+o.note);
+   ui.undoWith(box,'Отменить',undo);
+  });
+ };
+
+ /* ---------- расписание: перенести любое занятие ---------- */
+ X.s4_move=(a,ctx,ui)=>pickOcc(a,ui,o=>{
+  const start=(dayOf(target(a),true)||o.start.slice(0,10))+'T'+(a.time||o.start.slice(11,16));
+  if(start===o.start.slice(0,16)){ui.bubble('Занятие уже стоит на это время.');return;}
+  if(start<nowT()){ui.bubble('Это время уже прошло. Назови другое.');return;}
+  const s=state.schedules.find(x=>x.id===o.scheduleId);let undo;
+  try{
+   zonedInstant(start,o.timeZone||scheduleZone());
+   // как «Перенести» в виджете: разовое — правится само расписание, день серии — только этот день
+   undo=s?.mode==='once'?schedWrite(ui,s,{...s,startDate:start.slice(0,10),time:start.slice(11,16),revision:(s.revision||0)+1}):occWrite(ui,o,{start,status:'planned'});
+  }catch(e){ui.bubble(e.message);return;}
+  const box=ui.bubble('Перенесено');
+  ui.line(box,o.title+' · '+ruDateText(start.slice(0,10))+', '+start.slice(11,16));
+  ui.hint(box,'Было: '+ruDateText(o.start.slice(0,10))+', '+o.start.slice(11,16)+(s?.mode==='weekly'?' · только этот день':''));
+  ui.undoWith(box,'Отменить',undo);
+ });
+
+ /* ---------- расписание: отменить занятие ---------- */
+ X.s4_cancel=(a,ctx,ui)=>pickOcc(a,ui,o=>{
+  const s=state.schedules.find(x=>x.id===o.scheduleId);
+  const undo=s?.mode==='once'?schedWrite(ui,s,null):occWrite(ui,o,{status:'cancelled'});   // как «Отменить» в блоке «Ближайшая»
+  const box=ui.bubble('Занятие отменено');ui.line(box,occText(o));
+  if(s?.mode==='weekly')ui.hint(box,'Только этот день, повтор остаётся.');
+  ui.undoWith(box,'Вернуть',undo);
+ });
+
+ /* ---------- расписание: убрать тренировку ---------- */
+ X.s4_unschedule=(a,ctx,ui)=>{
+  const planned=templates().filter(t=>state.schedules.some(s=>s.templateId===t.id&&!s.archived));
+  withTpl(a,ui,'Какую тренировку убрать из расписания?',t=>{
+   const list=state.schedules.filter(s=>s.templateId===t.id&&!s.archived);
+   if(!list.length){ui.bubble('«'+t.title+'» в расписании нет.');return;}
+   for(const s of list)s.archived=true;ui.save();
+   const box=ui.bubble('Убрано из расписания');ui.line(box,t.title);
+   ui.undoWith(box,'Вернуть',()=>{for(const s of list)s.archived=false;ui.save();});
+  },planned,'В расписании ничего нет.');
+ };
+
+ /* ---------- журнал: открыть запись, поделиться ---------- */
+ X.s4_openRecord=(a,ctx,ui)=>pickWorkout(a,ui,w=>{const box=recBox(ui,w,'Запись тренировки');ui.button(box,'Открыть запись',()=>openRec(ui,w.id));});
+ X.s4_share=(a,ctx,ui)=>pickWorkout(a,ui,w=>{const box=recBox(ui,w,'Поделиться тренировкой');ui.button(box,'Поделиться',()=>{shareWorkout(w);});});
+
+ /* ---------- журнал: динамика упражнения ---------- */
+ X.s4_dynamics=(a,ctx,ui)=>{
+  const id=a.exerciseId;
+  if(!id||!exercise(id)){ui.bubble('Динамику какого упражнения показать? Например: «динамика приседа».');return;}
+  const kind=exerciseHistoryKind(id),list=sortedExerciseHistory(exerciseHistoryEntries(id),'date');
+  if(!list.length){ui.bubble('«'+ui.nameOf(id)+'»: записей пока нет, динамика появится после тренировок.');return;}
+  const box=ui.bubble(ui.nameOf(id)+' · динамика');
+  for(const r of list.slice(0,5))ui.line(box,dateLabel(r.start.slice(0,10))+' · '+exerciseHistoryBest(r,kind,id));
+  ui.hint(box,'Лучший результат за тренировку'+(list.length>5?' · последние 5 из '+list.length:'')+'.');
+  ui.button(box,'Моя динамика',()=>{ui.close();press('exercise-stats',id);});   // то же действие, что у кнопки в карточке упражнения
+ };
+
+ /* ---------- журнал: изменить запись ---------- */
+ // форма «Редактировать запись» / «Время начала»: ставим значения и отправляем, как рука
+ function viaForm(mode,id,values){
+  showWorkoutForm(mode,id);
+  const form=document.getElementById('workout-form');
+  if(!form||Object.keys(values).some(k=>!form.elements[k])){closeSheet();return 'Форма записи не открылась.';}
+  for(const k in values)form.elements[k].value=values[k];
+  form.requestSubmit();
+  if(form.isConnected){const why=document.getElementById('form-error')?.textContent.trim();closeSheet();return why||'Форма не приняла значения.';}
+  quiet();return '';
+ }
+ const HEAD={title:'Название изменено',note:'Заметка добавлена',date:'Дата изменена',time:'Время изменено'};
+ X.s4_editRecord=(a,ctx,ui)=>{
+  const f=a.field,val=String(a.value||'').trim();
+  if((f==='title'||f==='note')&&!val){ui.bubble(f==='title'?'Как назвать тренировку? Например: «переименуй вчерашнюю тренировку в «Ноги»».':'Что записать в заметку? Например: «заметка к вчерашней тренировке: болело плечо».');return;}
+  if(state.active&&!a.last&&(!named(a)||a.relative==='today')){   // идущая тренировка
+   if(f==='date'||f==='time'){const b=ui.bubble('Тренировка ещё идёт — у неё меняется только начало.');ui.hint(b,'Например: «начал в 19:00».');return;}
+   ui.remember();
+   if(f==='note'){state.active.notes=(state.active.notes?state.active.notes+'\n':'')+val;ui.save();}   // поле «Заметка о тренировке»
+   else{const why=viaForm('active',undefined,{title:val.slice(0,100)});if(why){const b=ui.bubble('Не получилось изменить название');ui.hint(b,why);return;}}
+   const box=ui.bubble(HEAD[f]);ui.line(box,f==='note'?val:state.active.title);ui.withUndo(box,'Отменить');return;
+  }
+  pickWorkout(a,ui,w=>{
+   const day=String(w.start).slice(0,10),v={};
+   if(f==='title')v.title=val.slice(0,100);
+   else if(f==='note')v.notes=(w.notes?w.notes+'\n':'')+val;
+   else if(f==='date'){
+    const to=dayOf(target(a),false);
+    if(!to){ui.bubble('На какую дату? Например: «измени дату вчерашней тренировки на 17 декабря».');return;}
+    if(to===day){ui.bubble('Запись уже стоит на этой дате.');return;}
+    if(to>dayNow()){ui.bubble('Эта дата ещё не наступила.');return;}
+    const delta=Math.round((Date.parse(to+'T12:00:00Z')-Date.parse(day+'T12:00:00Z'))/864e5);
+    v.start=to+w.start.slice(10);v.end=plusDays(w.end.slice(0,10),delta)+w.end.slice(10);
+   }else{
+    v.start=a.start?day+'T'+a.start+':00':w.start;v.end=a.end?day+'T'+a.end+':00':w.end;
+    if(v.end<v.start){ui.bubble('Конец '+v.end.slice(11,16)+' выходит раньше начала '+v.start.slice(11,16)+'. Назови начало и конец: «с 18:00 до 19:30».');return;}
+    if(v.end>localNow()){ui.bubble(v.end.slice(11,16)+' ещё не наступило.');return;}
+   }
+   const before=copy({title:w.title,icon:w.icon??null,start:w.start,end:w.end,duration:w.duration,notes:w.notes||'',source:w.source||'',warnings:w.warnings||[]});
+   const why=viaForm('edit',w.id,v);
+   if(why){const b=ui.bubble('Не получилось изменить запись');ui.hint(b,why);return;}
+   const now=state.workouts.find(x=>x.id===w.id)||w,box=ui.bubble(HEAD[f]);
+   ui.line(box,recText(now));if(f==='note')ui.line(box,val);
+   if(f!=='note')ui.hint(box,'Было: '+(f==='title'?'«'+before.title+'»':dateLabel(day)+', '+before.start.slice(11,16)+'–'+before.end.slice(11,16)));
+   ui.undoWith(box,'Отменить',()=>{const x=state.workouts.find(y=>y.id===w.id);if(!x)return;Object.assign(x,before);ui.save();});
+  });
+ };
+
+ /* ---------- журнал: подходы в записи — пока только руками ---------- */
+ function setText(id,s,ui){
+  const pos=k=>Number.isFinite(s[k])&&s[k]>0,parts=[];
+  if(pos('weight'))parts.push(fmt(s.weight)+' '+weightUnit(id)+(pos('reps')?' × '+fmt(s.reps):''));
+  else if(pos('reps'))parts.push(fmt(s.reps)+' повт.');
+  if(pos('distance'))parts.push(fmt(s.distance)+' м');
+  if(pos('seconds'))parts.push(ui.clock(Math.round(s.seconds)));
+  return parts.join(' · ')||'—';
+ }
+ X.s4_fixSet=(a,ctx,ui)=>pickWorkout(a,ui,w=>{
+  const e=(w.exercises||[]).find(x=>x.id===a.exerciseId),day=dateLabel(String(w.start).slice(0,10));
+  if(!e){ui.bubble('В записи «'+w.title+'» · '+day+' нет упражнения «'+ui.nameOf(a.exerciseId)+'».');return;}
+  const box=ui.bubble('Подходы в записи пока правятся только руками'),n=a.set==='last'?e.sets.length:a.set;
+  ui.line(box,ui.nameOf(e.id)+' · '+day);
+  e.sets.forEach((s,i)=>ui.line(box,(i+1===n?'→ ':'')+(i+1)+' подход · '+setText(e.id,s,ui)));
+  ui.hint(box,'В записи: «Редактировать» → «Исправить подходы» → «Сохранить исправления».');
+  ui.button(box,'Открыть запись',()=>openRec(ui,w.id));
+ });
+})();
+
+/* Чат бота Sport · умения пачки S5: обработчики действий s5_… (разбор — bot/commands-s5.js). Всё — теми же функциями, что рука:
+   · замеры — HappyMeasurements.compose + saveChanges в документ body (как X.measure), только дата — названная; сравнение — чтение списка;
+   · поиск и фильтры — filteredExercises() с теми же переключателями каталога (category, libraryMuscle, librarySport), карточка — нажатие «exercise-detail»;
+   · в программу — workoutItemFromExercise + storeSportTemplate (как форма «Куда добавить»); своё упражнение — форма customExercise(), заполнить и отправить.
+   Claude · 19.12.2026 */
+(()=>{
+ const X=window.SportBotExtra=window.SportBotExtra||{};
+ const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ const low=s=>String(s||'').toLowerCase().replaceAll('ё','е').trim();
+ const quiet=()=>{const t=document.querySelector('#toast-root');if(t)t.innerHTML='';};
+ const picked=(ui,fn)=>(v,label)=>{ui.next();ui.lockChoices();ui.bubble(label,true);fn(v);};
+ const byDate=(a,b)=>String(a.date).localeCompare(String(b.date));
+ const unit=k=>k==='weight'?'кг':'см';
+
+ /* ---------- дата из действия: ago / weekday / day ---------- */
+ function today(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());}
+ function dayOf(a){
+  const t=today();
+  if(a.ago!=null)return plusDays(t,-a.ago);
+  if(a.weekday)for(let i=1;i<=7;i++){const d=plusDays(t,-i);if(new Date(d+'T12:00:00Z').getUTCDay()===a.weekday%7)return d;}
+  if(a.day){let d=t.slice(0,4)+'-'+a.day;if(d>t)d=(+t.slice(0,4)-1)+'-'+a.day;const x=new Date(d+'T12:00:00Z');return !isNaN(x)&&x.toISOString().slice(0,10)===d?d:null;}
+  return null;
+ }
+
+ /* ---------- замеры: общий вход и общая запись ---------- */
+ function body(ui){
+  const HM=window.HappyMeasurements;if(!HM){ui.bubble('Замеры сейчас недоступны.');return null;}
+  if(!SportData.signedIn()){ui.close();SportData.askSignIn();return null;}
+  const doc=SportData.store.doc('body');if(doc.newer){ui.bubble(HM.NEWER);return null;}
+  return {HM,doc,names:Object.fromEntries(HM.FIELDS)};
+ }
+ const reason=(HM,e)=>e&&e.code==='newer'?HM.NEWER:(e&&e.message)||'ошибка записи';
+ function write(ui,b,date,fields,title,note){
+  const {HM,doc,names}=b,keys=Object.keys(fields),s=HM.read(doc.all()),before=s.list.find(m=>m.date===date)||null,was=copy(before);let m,w;
+  try{m=HM.compose(s,date,fields,before);w=doc.putMany(HM.saveChanges(s,m,before?before.date:undefined));}catch(e){ui.bubble(reason(HM,e));return;}
+  const box=ui.bubble(title);ui.line(box,dateLabel(date));
+  for(const k of keys)ui.line(box,names[k]+' '+fmt(m.values[k])+' '+unit(k));
+  if(note)ui.hint(box,note);
+  ui.undoWith(box,'Отменить',()=>{
+   const now=HM.read(doc.all()),cur=now.list.find(x=>x.date===date);if(!cur)return;let ch;
+   if(!was)ch=HM.removeChanges(now,date,'measure-deleted-'+Date.now()+'-'+Math.random().toString(36).slice(2,8)).changes;   // как удаление руками
+   else{const back={};for(const k of keys)back[k]=was.values[k]==null?'':String(was.values[k]);ch=HM.saveChanges(now,HM.compose(now,date,back,cur),date);}
+   Promise.resolve(doc.putMany(ch)).catch(()=>{});
+  });
+  Promise.resolve(w).catch(e=>{box.querySelector('.sc-options')?.remove();ui.line(box,'Не записано: '+reason(HM,e));});
+ }
+ X.s5_measureAt=(a,ctx,ui)=>{
+  const date=dayOf(a);if(!date){ui.bubble('За какой день записать замер? Например: «талия 82 вчера».');return;}
+  const b=body(ui);if(!b)return;const fields={};
+  for(const x of a.items||[])if(x&&Object.hasOwn(b.names,x.key)&&Number.isFinite(+x.value))fields[x.key]=String(+x.value);
+  if(!Object.keys(fields).length){ui.bubble('Какой замер записать? Например: «талия 82 вчера».');return;}
+  const had=b.HM.read(b.doc.all()).list.some(m=>m.date===date);
+  write(ui,b,date,fields,'Записано',had?'Замер за этот день дополнен.':'');
+ };
+ X.s5_measureFix=(a,ctx,ui)=>{
+  const b=body(ui);if(!b)return;
+  const keys=(a.keys||[a.key]).filter(k=>Object.hasOwn(b.names,k));
+  if(!keys.length||!Number.isFinite(+a.value)){ui.bubble('Что исправить? Например: «исправь вчерашний вес на 78,4».');return;}
+  const list=b.HM.read(b.doc.all()).list.slice().sort(byDate),named=a.ago!=null||a.weekday||a.day;
+  const date=named?dayOf(a):list.filter(m=>keys.some(k=>m.values[k]!=null)).at(-1)?.date;   // день не назван — последний такой замер
+  const m=date&&list.find(x=>x.date===date),have=m?keys.filter(k=>m.values[k]!=null):[];
+  if(!have.length){const q=ui.bubble(named&&date?'За '+dateLabel(date)+' такого замера нет.':'Такого замера пока нет.');ui.hint(q,'Записать — например, «талия 82 вчера».');return;}
+  const fields={};for(const k of have)fields[k]=String(+a.value);
+  write(ui,b,date,fields,'Исправлено','Было '+have.map(k=>fmt(m.values[k])+' '+unit(k)).join(', '));
+ };
+ X.s5_measureCompare=(a,ctx,ui)=>{
+  const b=body(ui);if(!b)return;
+  const keys=(a.keys&&a.keys.length?a.keys:a.key?[a.key]:[]).filter(k=>Object.hasOwn(b.names,k));
+  const list=b.HM.read(b.doc.all()).list.filter(m=>!keys.length||keys.some(k=>m.values[k]!=null)).sort(byDate);
+  if(list.length<2){ui.bubble(list.length?'Сравнивать пока не с чем: такой замер один.':'Таких замеров пока нет.');return;}
+  const last=list.at(-1);let base,note='';
+  if(a.base==='first')base=list[0];
+  else if(a.base==='month'||a.base==='3months'){
+   const d=new Date(last.date+'T12:00:00Z');d.setUTCMonth(d.getUTCMonth()-(a.base==='month'?1:3));const lim=d.toISOString().slice(0,10);
+   base=list.filter(m=>m.date<=lim).at(-1);
+   if(!base){base=list[0];note='Замера старше '+dateLabel(lim)+' нет — сравнение с первым.';}
+  }else base=list.at(-2);
+  const show=(keys.length?keys:Object.keys(b.names)).filter(k=>last.values[k]!=null&&base.values[k]!=null);
+  if(!show.length){ui.bubble('В этих двух замерах нет общих показателей.');return;}
+  const box=ui.bubble(dateLabel(base.date)+' → '+dateLabel(last.date));
+  for(const k of show){const d=Math.round((last.values[k]-base.values[k])*10)/10;
+   ui.line(box,b.names[k]+' '+fmt(last.values[k])+' '+unit(k)+' · '+(d?(d>0?'+':'−')+fmt(Math.abs(d))+' '+unit(k):'без изменений'));}
+  if(note)ui.hint(box,note);
+  ui.button(box,'Открыть замеры',()=>{journalTab='measurements';ui.close();goto('journal');});
+ };
+
+ /* ---------- каталог: карточка, поиск, инструкции ---------- */
+ // карточка открывается тем же нажатием, что у руки: data-action="exercise-detail"; tab — вкладка с таким названием, если она есть
+ function openCard(ui,id,tab){
+  ui.close();
+  const b=document.createElement('button');b.hidden=true;b.dataset.action='exercise-detail';b.dataset.id=id;document.body.append(b);b.click();b.remove();
+  if(tab)setTimeout(()=>{[...document.querySelectorAll('button')].find(x=>x.textContent.trim()===tab&&!x.closest('#sport-chat,.sc-compose'))?.click();},0);
+ }
+ const label=(list,id)=>id?(list.find(x=>x[0]===id)||[])[1]||'':'';
+ X.s5_find=(a,ctx,ui)=>{
+  let list;const keep=[category,libraryMuscle,librarySport];
+  try{category=a.equipment||'all';libraryMuscle=a.muscle||'all';librarySport=a.group||'all';list=filteredExercises('');}   // те же фильтры, что в Каталоге
+  catch(e){list=null;}
+  finally{[category,libraryMuscle,librarySport]=keep;}
+  if(!list){ui.bubble('Поиск по каталогу пока только руками: вкладка «Каталог», поле «Найти упражнение».');return;}
+  const words=low(a.query).split(' ').filter(Boolean);
+  if(words.length){
+   const exact=list.filter(e=>words.every(w=>matches(e,w)));
+   list=exact.length?exact:list.filter(e=>words.every(w=>matches(e,w.length>4?w.slice(0,-2):w)));   // «планку» — «планка»
+  }
+  const what=[a.query&&'«'+a.query+'»',label(muscleGroups,a.muscle),label(equipmentChoices,a.equipment),label(librarySports,a.group)].filter(Boolean).join(' · ');
+  const toCatalog=box=>ui.button(box,'Открыть в Каталоге',()=>{query=a.query||'';category=a.equipment||'all';libraryMuscle=a.muscle||'all';librarySport=a.group||'all';libraryTab='exercises';ui.close();goto('library');});
+  if(!list.length){const box=ui.bubble('Ничего не найдено');if(what)ui.hint(box,what);toCatalog(box);return;}
+  const box=ui.bubble('Найдено упражнений: '+list.length);if(what)ui.hint(box,what);
+  ui.choices(box,list.slice(0,6).map(e=>[e.name,e.id]),picked(ui,id=>openCard(ui,id)));
+  if(list.length>6)ui.hint(box,'Показаны первые 6. Остальные — в Каталоге.');
+  toCatalog(box);
+ };
+ X.s5_howto=(a,ctx,ui)=>{
+  const e=a.exerciseId&&exercise(a.exerciseId);
+  if(!e){ui.bubble('Инструкции к какому упражнению открыть? Например: «как делать румынскую тягу».');return;}
+  const box=ui.bubble(e.name),text=String(e.description||'').trim();
+  if(text)ui.line(box,text.length>400?text.slice(0,400)+'…':text);else ui.hint(box,'Инструкции — на странице упражнения.');
+  ui.button(box,'Открыть инструкции',()=>openCard(ui,e.id,'Инструкции'));
+ };
+
+ /* ---------- упражнение в свою программу ---------- */
+ X.s5_addToProgram=(a,ctx,ui)=>{
+  const ex=a.exerciseId&&exercise(a.exerciseId);
+  if(!ex){ui.bubble('Какое упражнение добавить? Например: «добавь выпады в программу Ноги».');return;}
+  const own=templates().filter(t=>!t.recommended),t=own.find(x=>x.id===a.templateId);   // тот же список, что «В мою тренировку»
+  if(!t){
+   const opts=(a.options||[]).map(id=>own.find(x=>x.id===id)).filter(Boolean),list=(opts.length?opts:own).slice(0,6);
+   if(!list.length){ui.bubble('Своих программ пока нет. Собрать — «Создать тренировку» в «Мои тренировки».');return;}
+   const q=ui.bubble((a.query&&!opts.length?'Программы «'+a.query+'» нет. ':'')+'В какую программу добавить «'+ex.name+'»?');
+   ui.choices(q,list.map(x=>[x.title,x.id]),picked(ui,id=>X.s5_addToProgram({...a,templateId:id,options:[],query:null},ui.context(),ui)));
+   return;
+  }
+  if((t.items||[]).some(i=>i[0]===ex.id)){const q=ui.bubble('Уже есть в программе');ui.line(q,ex.name+' · «'+t.title+'»');return;}
+  const isBase=baseTemplates.some(x=>x.id===t.id),had=!!state.templateOverrides?.[t.id],before=clone(t),next=clone(t);
+  try{
+   next.items.push(workoutItemFromExercise({id:ex.id,phase:'main',sets:ex.defaultSets?.map(setPlanCopy)||setPlanStarter(ex,'main'),metrics:exerciseMetrics(ex)}));
+   storeSportTemplate(next);
+  }catch(e){ui.bubble('В программу пока только руками: «Добавить» на карточке упражнения, список «Куда добавить».');return;}
+  ui.save();
+  const box=ui.bubble('Добавлено в программу');ui.line(box,ex.name+' → «'+t.title+'»');
+  ui.undoWith(box,'Отменить',()=>{
+   if(!templates().some(x=>x.id===t.id))return;
+   if(isBase&&!had)delete state.templateOverrides[t.id];else storeSportTemplate(before);
+   ui.save();
+  });
+ };
+
+ /* ---------- своё упражнение: та же форма, заполнить и отправить ---------- */
+ const exForm=()=>document.getElementById('exercise-form')||document.getElementById('exercise-config-form');
+ X.s5_createExercise=(a,ctx,ui)=>{
+  let name=String(a.name||'').trim();
+  if(!name){ui.bubble('Как назвать упражнение? Например: «создай упражнение тяга резины к поясу, на повторы».');return;}
+  name=name[0].toUpperCase()+name.slice(1);
+  const same=allExercises().find(e=>low(e.name)===low(name));
+  if(same){const q=ui.bubble('Такое упражнение уже есть');ui.line(q,same.name);return;}
+  const had=new Set(state.customExercises.map(e=>e.id)),was=view;let set=!a.metrics;
+  try{
+   customExercise();const form=exForm();
+   if(form&&form.elements.name){
+    form.elements.name.value=name;
+    const boxes=[...form.querySelectorAll('[name=metrics]')];
+    if(a.metrics&&boxes.length){for(const i of boxes)i.checked=a.metrics.includes(i.value);set=true;}
+    form.requestSubmit();
+   }
+  }catch(e){}
+  const made=state.customExercises.find(e=>!had.has(e.id));
+  if(!made){
+   closeSheet();const q=ui.bubble('Создать из чата не получилось. Форма — кнопкой ниже, название уже подставлю.');
+   ui.button(q,'Открыть форму',()=>{ui.close();customExercise();setTimeout(()=>{const n=exForm()?.elements.name;if(n&&!n.value)n.value=name;},0);});
+   return;
+  }
+  quiet();if(view!==was)goto(was);else render();   // форма уводит в Каталог — возвращаем экран под чатом
+  let m=[];try{m=exerciseMetrics(made).map(k=>typeof metricName==='function'?metricName(k):k);}catch(e){}
+  const box=ui.bubble('Упражнение создано');ui.line(box,made.name+(m.length?' · '+m.join(', ').toLowerCase():''));
+  if(!set)ui.hint(box,'Что записывать в подходе — выбирается в форме упражнения.');
+  ui.undoWith(box,'Отменить',()=>{state.customExercises=state.customExercises.filter(e=>e.id!==made.id);ui.save();});
  };
 })();
 
