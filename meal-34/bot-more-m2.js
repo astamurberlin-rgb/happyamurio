@@ -49,7 +49,7 @@ function match(text){
   if(typeof text!=='string') return null;
   var s=low(text).replace(/[«»"“”„]/g,' ').replace(/(\d),(\d)/g,'$1.$2').replace(/\s+/g,' ').trim().replace(/[?!.…\s]+$/,''), m, x, p;
   if(!s) return null;
-  var t=s.replace(/[,;:]/g,' ').replace(/\s[—–-]\s/g,' ').replace(/\s+/g,' ').trim();
+  var t=s.replace(/(\d):(\d)/g,'$1.$2').replace(/[,;:]/g,' ').replace(/\s[—–-]\s/g,' ').replace(/\s+/g,' ').trim();
   /* свой рецепт одной фразой: «сохрани рецепт Название: состав» */
   m=s.match(/^(?:сохрани|создай|запомни|добавь|запиши|заведи)\s+(?:мой\s+|свой\s+|новый\s+)?рецепт\s*[:—-]?\s*(.+?)\s*(?::|—|\s-\s)\s*(.+)$/);
   if(m&&/[а-яa-z]/.test(m[2])&&m[1].length<=60) return {kind:'m2_recipe_new',name:m[1].trim(),body:m[2].trim()};
