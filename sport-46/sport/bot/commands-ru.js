@@ -96,6 +96,7 @@ function programs(ctx,words){
 /* ---------- Команды ---------- */
 function timer(s,P){
  if(!/ (таймер\S*|секундомер\S*|засек\S*|засеч\S*) /.test(P))return null;
+ if(/ (перерыв\S*|отдых\S*) /.test(P)&&!/\d/.test(s))return null;   // «перерыв секундомером» — вид перерыва, пачка S6 (19.12.2026)
  if(/ (останов\S*|стоп|выключ\S*|отключ\S*|выруб\S*|убери|сбрось|хватит) /.test(P))return {kind:'timer',mode:'stop',seconds:null};
  const sec=dur(s)??(/ таймер/.test(P)?bare(s):null);                        // «включи секундомер» — без числа (Claude · 19.12.2026)
  if(sec!=null)return {kind:'timer',mode:'countdown',seconds:sec};
@@ -149,6 +150,7 @@ function saveProgram(P){
  return / (сохрани\S*|запомни\S*) /.test(P)&&/ (программ\S*|шаблон\S*|тренировк\S*) /.test(P)?{kind:'saveProgram'}:null;
 }
 function schedule(s,P,ctx,h){
+ if(/ (вчера\S*|позавчера\S*) /.test(P)&&!/ (перенес\S*|перенос\S*|сдвин\S*) /.test(P))return null;   // прошлая тренировка — не расписание (пачка S3, 19.12.2026)
  const move=/ (перенес\S*|перенос\S*|передвин\S*|сдвин\S*) /.test(P),sure=/ (запланир\S*|назнач\S*) | в (расписани\S*|календар\S*) /.test(P),
   soft=/ (поставь|запиши|записать|добавь) /.test(P)&&/ тренировк/.test(P);
  if(!(move||sure||soft)||/ (подход\S*|сет\S*|повтор\S*|кг) /.test(P))return null;
@@ -173,6 +175,7 @@ function startProgram(s,P,ctx,h){
 }
 function replaceExercise(s,h){
  if(/\d/.test(s))return null;
+ if(/(?:^| )(?:понедельник|вторник|сред[ау]|четверг|пятниц[ау]|суббот[ау]|воскресенье|заняти\S*|расписани\S*)(?= |$)/.test(s))return null;   // занятие в расписании — пачка S8 (19.12.2026)
  const ok=(a,b)=>a&&b&&a!==b?{kind:'replaceExercise',fromId:a,toId:b}:null;
  let m=s.match(/(?:^| )(?:поменяй|поменять|поменяем|замени|заменить|заменим|смени)(?: упражнени\S*)? (.+)$/);
  if(m){
@@ -194,6 +197,7 @@ function replaceExercise(s,h){
 }
 function removeExercise(s,P,ctx,h){
  if(!/ (убери|убрать|уберем|удали|удалить|удалим|выкинь|исключи|вычеркни) /.test(P)||/\d/.test(s))return null;
+ if(/ (расписани\S*|программ\S*|шаблон\S*|вчера\S*|позавчера\S*|заняти\S*|кнопк\S*|главн\S*) /.test(P))return null;   // расписание, программа, прошлая запись — пачки S3/S4 (19.12.2026)
  const list=(ctx.active&&ctx.active.exercises)||[];
  if(/ последн\S* упражнени/.test(P))return list.length?{kind:'removeExercise',exerciseId:list[list.length-1].id}:ASK('Какое упражнение убрать?');
  if(/ (подход\S*|сет\S*|последн\S*|повтор\S*|запись|вес) /.test(P))return null;                              // «убери последний» — разборщик

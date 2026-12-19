@@ -298,7 +298,9 @@ function parse(text,ctx={}){
   const h={clean,tokenize,textOf,exerciseIn:t=>{const tk=tokenize(clean(t)),r=findRule(tk),act=ctx.active?.exercises||[];                 // сначала то, что уже в тренировке
    if(r)for(const id of [r.id,r.rule.loadedId])if(id&&act.some(e=>e.id===id))return id;
    return namedId(tk,ctx,true);},parseRest:t=>parse(t,{...ctx,noCommands:true})};
-  const c=root.HappySportBotCommands(text,ctx,h);if(c){if(c.kind==='rest'&&c.exerciseId==='rest')c.exerciseId=null;return c;}
+  let c=root.HappySportBotCommands(text,ctx,h);
+  for(const more of root.HappySportBotCommandsMore||[]){if(c)break;c=more(text,ctx,h);}            // пачки 2–4 (19.12.2026): bot/commands-s*.js
+  if(c){if(c.kind==='rest'&&c.exerciseId==='rest')c.exerciseId=null;return c;}
  }
  // запуск тренировки по фразе (19.12.2026): «начни тренировку: жим лёжа на уличном, 4 подхода, перерыв 3 минуты»
  if(re('plan').test(str)||(re('planAdd').test(str)&&/подход|сет/.test(str)))return plan(s,ctx);

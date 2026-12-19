@@ -1,0 +1,826 @@
+{
+ "about": "Day-бот · пачка D4: цели и «Сейчас», виджеты главной, энергия, связь с Meal и Sport, выгрузки, профиль, оформление, обновления, язык. expect — подмножество полей действия; null — фраза не для модуля d4. Claude · 19.12.2026",
+ "cases": [
+  {
+   "n": "D4-001",
+   "phrase": "моя цель — лучше спать",
+   "expect": {
+    "kind": "d4_goals",
+    "text": "лучше спать"
+   }
+  },
+  {
+   "n": "D4-002",
+   "phrase": "настрой цели",
+   "expect": {
+    "kind": "d4_goals"
+   }
+  },
+  {
+   "n": "D4-003",
+   "phrase": "поменяй мои цели",
+   "expect": {
+    "kind": "d4_goals"
+   }
+  },
+  {
+   "n": "D4-004",
+   "phrase": "хочу поставить цель",
+   "expect": {
+    "kind": "d4_goals"
+   }
+  },
+  {
+   "n": "D4-005",
+   "phrase": "подбери шкалы под мою цель и добавь в утро",
+   "expect": {
+    "kind": "d4_goal_pick"
+   }
+  },
+  {
+   "n": "D4-006",
+   "phrase": "подбери отметки под цели",
+   "expect": {
+    "kind": "d4_goal_pick"
+   }
+  },
+  {
+   "n": "D4-007",
+   "phrase": "подобрать отметки",
+   "expect": {
+    "kind": "d4_goal_pick"
+   }
+  },
+  {
+   "n": "D4-008",
+   "phrase": "цель утра — бодрость",
+   "expect": {
+    "kind": "d4_goal_period",
+    "period": "утра",
+    "text": "бодрость"
+   }
+  },
+  {
+   "n": "D4-009",
+   "phrase": "поставь цель вечера: спокойствие",
+   "expect": {
+    "kind": "d4_goal_period",
+    "period": "вечера"
+   }
+  },
+  {
+   "n": "D4-010",
+   "phrase": "добавь свою цель периода",
+   "expect": {
+    "kind": "d4_goal_period",
+    "period": "периода"
+   }
+  },
+  {
+   "n": "D4-011",
+   "phrase": "цель дня — фокус",
+   "expect": {
+    "kind": "d4_goal_period",
+    "period": "дня"
+   }
+  },
+  {
+   "n": "D4-012",
+   "phrase": "хочу отмечаться пять раз в день",
+   "expect": {
+    "kind": "d4_goal_marks",
+    "n": 5
+   }
+  },
+  {
+   "n": "D4-013",
+   "phrase": "цель — 4 отметки в день",
+   "expect": {
+    "kind": "d4_goal_marks",
+    "n": 4
+   }
+  },
+  {
+   "n": "D4-014",
+   "phrase": "личная цель отметок в день — 3",
+   "expect": {
+    "kind": "d4_goal_marks",
+    "n": 3
+   }
+  },
+  {
+   "n": "D4-015",
+   "phrase": "цель — две записи в дневник в день",
+   "expect": {
+    "kind": "d4_goal_diary",
+    "n": 2
+   }
+  },
+  {
+   "n": "D4-016",
+   "phrase": "хочу делать 3 записи в дневнике в день",
+   "expect": {
+    "kind": "d4_goal_diary",
+    "n": 3
+   }
+  },
+  {
+   "n": "D4-017",
+   "phrase": "поставь цель одна запись в дневник в день",
+   "expect": {
+    "kind": "d4_goal_diary",
+    "n": 1
+   }
+  },
+  {
+   "n": "D4-018",
+   "phrase": "добавь в «Сейчас» шкалу «голод»",
+   "expect": {
+    "kind": "d4_now",
+    "op": "add",
+    "what": "scale",
+    "name": "голод"
+   }
+  },
+  {
+   "n": "D4-019",
+   "phrase": "убери шкалу сонливость из сейчас",
+   "expect": {
+    "kind": "d4_now",
+    "op": "remove",
+    "name": "сонливость"
+   }
+  },
+  {
+   "n": "D4-020",
+   "phrase": "убери из сейчас радость",
+   "expect": {
+    "kind": "d4_now",
+    "op": "remove",
+    "name": "радость"
+   }
+  },
+  {
+   "n": "D4-021",
+   "phrase": "добавь в сейчас тег кофе",
+   "expect": {
+    "kind": "d4_now",
+    "op": "add",
+    "what": "tag"
+   }
+  },
+  {
+   "n": "D4-022",
+   "phrase": "настрой состав отметки сейчас",
+   "expect": {
+    "kind": "d4_now",
+    "op": "open"
+   }
+  },
+  {
+   "n": "D4-023",
+   "phrase": "настрой дугу самочувствия",
+   "expect": {
+    "kind": "d4_arc"
+   }
+  },
+  {
+   "n": "D4-024",
+   "phrase": "поменяй границы комфорта у энергии",
+   "expect": {
+    "kind": "d4_arc"
+   }
+  },
+  {
+   "n": "D4-025",
+   "phrase": "какие отметки учитывать в дуге самочувствия",
+   "expect": {
+    "kind": "d4_arc"
+   }
+  },
+  {
+   "n": "D4-026",
+   "phrase": "спрячь кнопку «Активность» с главной",
+   "expect": {
+    "kind": "d4_widget_show",
+    "widget": "activity",
+    "show": false
+   }
+  },
+  {
+   "n": "D4-027",
+   "phrase": "покажи кнопку дневник на главной",
+   "expect": {
+    "kind": "d4_widget_show",
+    "widget": "diary",
+    "show": true
+   }
+  },
+  {
+   "n": "D4-028",
+   "phrase": "убери виджет осознанность с главной",
+   "expect": {
+    "kind": "d4_widget_show",
+    "widget": "mind",
+    "show": false
+   }
+  },
+  {
+   "n": "D4-029",
+   "phrase": "верни кнопку активность",
+   "expect": {
+    "kind": "d4_widget_show",
+    "widget": "activity",
+    "show": true
+   }
+  },
+  {
+   "n": "D4-030",
+   "phrase": "поменяй порядок кнопок на главной",
+   "expect": {
+    "kind": "d4_widget_order"
+   }
+  },
+  {
+   "n": "D4-031",
+   "phrase": "переставь виджеты",
+   "expect": {
+    "kind": "d4_widget_order"
+   }
+  },
+  {
+   "n": "D4-032",
+   "phrase": "измени порядок виджетов",
+   "expect": {
+    "kind": "d4_widget_order"
+   }
+  },
+  {
+   "n": "D4-033",
+   "phrase": "открой дневник",
+   "expect": {
+    "kind": "d4_open",
+    "widget": "diary"
+   }
+  },
+  {
+   "n": "D4-034",
+   "phrase": "открой осознанность",
+   "expect": {
+    "kind": "d4_open",
+    "widget": "mind"
+   }
+  },
+  {
+   "n": "D4-035",
+   "phrase": "перейди в активность",
+   "expect": {
+    "kind": "d4_open",
+    "widget": "activity"
+   }
+  },
+  {
+   "n": "D4-036",
+   "phrase": "открой вчерашнюю тренировку",
+   "expect": {
+    "kind": "d4_sport_open",
+    "day": "yesterday"
+   }
+  },
+  {
+   "n": "D4-037",
+   "phrase": "открой последнюю тренировку в sport",
+   "expect": {
+    "kind": "d4_sport_open",
+    "day": "last"
+   }
+  },
+  {
+   "n": "D4-038",
+   "phrase": "открой сегодняшнюю тренировку",
+   "expect": {
+    "kind": "d4_sport_open",
+    "day": "today"
+   }
+  },
+  {
+   "n": "D4-039",
+   "phrase": "открой тренировку за вчера",
+   "expect": {
+    "kind": "d4_sport_open",
+    "day": "yesterday"
+   }
+  },
+  {
+   "n": "D4-040",
+   "phrase": "сколько калорий я сегодня потратил",
+   "expect": {
+    "kind": "d4_energy",
+    "mode": "spent"
+   }
+  },
+  {
+   "n": "D4-041",
+   "phrase": "сколько калорий я съел сегодня?",
+   "expect": null,
+   "note": "«сколько калорий я съел» бот Day отвечает сам (набор «Это в Meal / Sport»)"
+  },
+  {
+   "n": "D4-042",
+   "phrase": "какой баланс калорий",
+   "expect": {
+    "kind": "d4_energy",
+    "mode": "balance"
+   }
+  },
+  {
+   "n": "D4-043",
+   "phrase": "переключи кольцо энергии",
+   "expect": {
+    "kind": "d4_energy",
+    "mode": "cycle"
+   }
+  },
+  {
+   "n": "D4-044",
+   "phrase": "покажи баланс на кольце",
+   "expect": {
+    "kind": "d4_energy",
+    "mode": "cycle"
+   }
+  },
+  {
+   "n": "D4-045",
+   "phrase": "настрой виджет энергии",
+   "expect": {
+    "kind": "d4_energy_setup"
+   }
+  },
+  {
+   "n": "D4-046",
+   "phrase": "масштаб кольца 2500",
+   "expect": {
+    "kind": "d4_energy_setup"
+   }
+  },
+  {
+   "n": "D4-047",
+   "phrase": "начальный режим кольца — баланс",
+   "expect": {
+    "kind": "d4_energy_setup"
+   }
+  },
+  {
+   "n": "D4-048",
+   "phrase": "выключи связь с Meal",
+   "expect": {
+    "kind": "d4_app_link",
+    "app": "meal",
+    "on": false
+   }
+  },
+  {
+   "n": "D4-049",
+   "phrase": "включи связь со спортом",
+   "expect": {
+    "kind": "d4_app_link",
+    "app": "sport",
+    "on": true
+   }
+  },
+  {
+   "n": "D4-050",
+   "phrase": "отключи Happy Sport",
+   "expect": {
+    "kind": "d4_app_link",
+    "app": "sport",
+    "on": false
+   }
+  },
+  {
+   "n": "D4-051",
+   "phrase": "подключи связку с Happy Meal",
+   "expect": {
+    "kind": "d4_app_link",
+    "app": "meal",
+    "on": true
+   }
+  },
+  {
+   "n": "D4-052",
+   "phrase": "выгрузи мои данные за месяц",
+   "expect": {
+    "kind": "d4_export",
+    "per": "month"
+   }
+  },
+  {
+   "n": "D4-053",
+   "phrase": "скачай данные",
+   "expect": {
+    "kind": "d4_export",
+    "per": "all"
+   }
+  },
+  {
+   "n": "D4-054",
+   "phrase": "скачать данные журнала таблицей",
+   "expect": {
+    "kind": "d4_export",
+    "per": "all"
+   }
+  },
+  {
+   "n": "D4-055",
+   "phrase": "выгрузи журнал за неделю",
+   "expect": {
+    "kind": "d4_export",
+    "per": "week"
+   }
+  },
+  {
+   "n": "D4-056",
+   "phrase": "выгрузи записи за ноябрь",
+   "expect": {
+    "kind": "d4_export",
+    "per": "other"
+   }
+  },
+  {
+   "n": "D4-057",
+   "phrase": "выгрузи весь дневник файлом",
+   "expect": {
+    "kind": "d4_diary_file"
+   }
+  },
+  {
+   "n": "D4-058",
+   "phrase": "выгрузи дневник в csv",
+   "expect": {
+    "kind": "d4_diary_file",
+    "fmt": "csv"
+   }
+  },
+  {
+   "n": "D4-059",
+   "phrase": "скачай дневник json",
+   "expect": {
+    "kind": "d4_diary_file",
+    "fmt": "json"
+   }
+  },
+  {
+   "n": "D4-060",
+   "phrase": "экспортируй дневник",
+   "expect": {
+    "kind": "d4_diary_file"
+   }
+  },
+  {
+   "n": "D4-061",
+   "phrase": "скачай таблицу связей",
+   "expect": {
+    "kind": "d4_links_table"
+   }
+  },
+  {
+   "n": "D4-062",
+   "phrase": "выгрузи связи таблицей",
+   "expect": {
+    "kind": "d4_links_table"
+   }
+  },
+  {
+   "n": "D4-063",
+   "phrase": "сохрани статистику связей",
+   "expect": {
+    "kind": "d4_links_table"
+   }
+  },
+  {
+   "n": "D4-064",
+   "phrase": "загрузи отчёты",
+   "expect": {
+    "kind": "d4_reports"
+   }
+  },
+  {
+   "n": "D4-065",
+   "phrase": "загрузить отчёт pdf",
+   "expect": {
+    "kind": "d4_reports"
+   }
+  },
+  {
+   "n": "D4-066",
+   "phrase": "хочу загрузить скриншоты из Cronometer",
+   "expect": {
+    "kind": "d4_reports"
+   }
+  },
+  {
+   "n": "D4-067",
+   "phrase": "настрой профиль",
+   "expect": {
+    "kind": "d4_profile"
+   }
+  },
+  {
+   "n": "D4-068",
+   "phrase": "открой мой профиль",
+   "expect": {
+    "kind": "d4_profile"
+   }
+  },
+  {
+   "n": "D4-069",
+   "phrase": "поменяй имя",
+   "expect": {
+    "kind": "d4_profile"
+   }
+  },
+  {
+   "n": "D4-070",
+   "phrase": "поставь тему Бордо",
+   "expect": {
+    "kind": "d4_theme",
+    "name": "бордо"
+   }
+  },
+  {
+   "n": "D4-071",
+   "phrase": "выбери оформление",
+   "expect": {
+    "kind": "d4_theme",
+    "name": ""
+   }
+  },
+  {
+   "n": "D4-072",
+   "phrase": "тема — малахит",
+   "expect": {
+    "kind": "d4_theme",
+    "name": "малахит"
+   }
+  },
+  {
+   "n": "D4-073",
+   "phrase": "смени тему на ночную бухту",
+   "expect": {
+    "kind": "d4_theme",
+    "name": "ночную бухту"
+   }
+  },
+  {
+   "n": "D4-074",
+   "phrase": "верни тему по умолчанию",
+   "expect": {
+    "kind": "d4_theme",
+    "name": "по умолчанию"
+   }
+  },
+  {
+   "n": "D4-075",
+   "phrase": "что нового в приложении",
+   "expect": {
+    "kind": "d4_updates"
+   }
+  },
+  {
+   "n": "D4-076",
+   "phrase": "история обновлений",
+   "expect": {
+    "kind": "d4_updates"
+   }
+  },
+  {
+   "n": "D4-077",
+   "phrase": "покажи обновления",
+   "expect": {
+    "kind": "d4_updates"
+   }
+  },
+  {
+   "n": "D4-078",
+   "phrase": "что нового?",
+   "expect": {
+    "kind": "d4_updates"
+   }
+  },
+  {
+   "n": "D4-079",
+   "phrase": "переключи на английский",
+   "expect": {
+    "kind": "d4_lang",
+    "lang": "en"
+   }
+  },
+  {
+   "n": "D4-080",
+   "phrase": "язык — немецкий",
+   "expect": {
+    "kind": "d4_lang",
+    "lang": "de"
+   }
+  },
+  {
+   "n": "D4-081",
+   "phrase": "верни русский",
+   "expect": {
+    "kind": "d4_lang",
+    "lang": "ru"
+   }
+  },
+  {
+   "n": "D4-082",
+   "phrase": "поставь испанский язык",
+   "expect": {
+    "kind": "d4_lang",
+    "lang": "es"
+   }
+  },
+  {
+   "n": "D4-083",
+   "phrase": "язык как на телефоне",
+   "expect": {
+    "kind": "d4_lang",
+    "lang": ""
+   }
+  },
+  {
+   "n": "D4-101",
+   "phrase": "нет сил",
+   "expect": null
+  },
+  {
+   "n": "D4-102",
+   "phrase": "кофе утром",
+   "expect": null
+  },
+  {
+   "n": "D4-103",
+   "phrase": "настроение хорошо",
+   "expect": null
+  },
+  {
+   "n": "D4-104",
+   "phrase": "медитировал 20 минут",
+   "expect": null
+  },
+  {
+   "n": "D4-105",
+   "phrase": "запиши в дневник: моя цель — лучше спать",
+   "expect": null
+  },
+  {
+   "n": "D4-106",
+   "phrase": "поправь энергию на бодро",
+   "expect": null
+  },
+  {
+   "n": "D4-107",
+   "phrase": "убери кофе",
+   "expect": null
+  },
+  {
+   "n": "D4-108",
+   "phrase": "что совпадало с энергией",
+   "expect": null
+  },
+  {
+   "n": "D4-109",
+   "phrase": "зарядка и энергия за месяц",
+   "expect": null
+  },
+  {
+   "n": "D4-110",
+   "phrase": "как часто была тренировка в ноябре",
+   "expect": null
+  },
+  {
+   "n": "D4-111",
+   "phrase": "добавь энергию в утро",
+   "expect": null
+  },
+  {
+   "n": "D4-112",
+   "phrase": "убери шкалу сонливость из утра",
+   "expect": null
+  },
+  {
+   "n": "D4-113",
+   "phrase": "какие шкалы в утре?",
+   "expect": null
+  },
+  {
+   "n": "D4-114",
+   "phrase": "сводка за неделю",
+   "expect": null
+  },
+  {
+   "n": "D4-115",
+   "phrase": "сколько кофе за неделю",
+   "expect": null
+  },
+  {
+   "n": "D4-116",
+   "phrase": "сколько я сегодня работал",
+   "expect": null
+  },
+  {
+   "n": "D4-117",
+   "phrase": "хочу отмечать сухость кожи",
+   "expect": null
+  },
+  {
+   "n": "D4-118",
+   "phrase": "хочу записать в дневник",
+   "expect": null
+  },
+  {
+   "n": "D4-119",
+   "phrase": "что я писал в дневнике?",
+   "expect": null
+  },
+  {
+   "n": "D4-120",
+   "phrase": "покажи заметку дня",
+   "expect": null
+  },
+  {
+   "n": "D4-121",
+   "phrase": "открой замеры",
+   "expect": null
+  },
+  {
+   "n": "D4-122",
+   "phrase": "покажи мои тренировки",
+   "expect": null
+  },
+  {
+   "n": "D4-123",
+   "phrase": "удали всё за сегодня",
+   "expect": null
+  },
+  {
+   "n": "D4-124",
+   "phrase": "верни подписи энергии как было",
+   "expect": null
+  },
+  {
+   "n": "D4-125",
+   "phrase": "верни шкалу сонливость",
+   "expect": null
+  },
+  {
+   "n": "D4-126",
+   "phrase": "заведи блокнот Путешествия",
+   "expect": null
+  },
+  {
+   "n": "D4-127",
+   "phrase": "создай шкалу сон",
+   "expect": null
+  },
+  {
+   "n": "D4-128",
+   "phrase": "пробежал 5 км",
+   "expect": null
+  },
+  {
+   "n": "D4-129",
+   "phrase": "что ты умеешь",
+   "expect": null
+  },
+  {
+   "n": "D4-130",
+   "phrase": "как я сейчас",
+   "expect": null
+  },
+  {
+   "n": "D4-131",
+   "phrase": "дневник: выгрузил данные за месяц",
+   "expect": null
+  },
+  {
+   "n": "D4-132",
+   "phrase": "тренировка была вчера",
+   "expect": null
+  },
+  {
+   "n": "D4-133",
+   "phrase": "язык болит",
+   "expect": null
+  },
+  {
+   "n": "D4-134",
+   "phrase": "переименуй шкалу энергия в силы",
+   "expect": null
+  },
+  {
+   "n": "D4-135",
+   "phrase": "спасибо",
+   "expect": null
+  }
+ ]
+}

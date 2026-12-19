@@ -1,0 +1,1052 @@
+{
+ "about": "Amurio Sport · бот, пачка S9: фразы для bot/commands-s9.js. expect — подмножество полей действия; null — фраза не для S9 (обычный разбор или уже существующая команда). Только фразы, которые доходят до S9 мимо commands-ru.js и commands-s5.js. Claude · 19.12.2026",
+ "cases": [
+  {
+   "n": "S9-001",
+   "phrase": "покажи ролик медленнее",
+   "state": "none",
+   "expect": {
+    "kind": "s9_video",
+    "op": "slow"
+   }
+  },
+  {
+   "n": "S9-002",
+   "phrase": "останови ролик",
+   "state": "none",
+   "expect": {
+    "kind": "s9_video",
+    "op": "pause"
+   }
+  },
+  {
+   "n": "S9-003",
+   "phrase": "ролик на весь экран",
+   "state": "none",
+   "expect": {
+    "kind": "s9_video",
+    "op": "full"
+   }
+  },
+  {
+   "n": "S9-004",
+   "phrase": "верни ролику обычную скорость",
+   "state": "none",
+   "expect": {
+    "kind": "s9_video",
+    "op": "normal"
+   }
+  },
+  {
+   "n": "S9-005",
+   "phrase": "продолжи видео жима лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_video",
+    "op": "play",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-006",
+   "phrase": "открой источник",
+   "state": "none",
+   "expect": {
+    "kind": "s9_source"
+   }
+  },
+  {
+   "n": "S9-007",
+   "phrase": "открой источник для жима лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_source",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-008",
+   "phrase": "сайт автора видео",
+   "state": "none",
+   "expect": {
+    "kind": "s9_source"
+   }
+  },
+  {
+   "n": "S9-009",
+   "phrase": "кто автор ролика",
+   "state": "none",
+   "expect": {
+    "kind": "s9_source"
+   }
+  },
+  {
+   "n": "S9-010",
+   "phrase": "покажи варианты подтягиваний",
+   "state": "none",
+   "expect": {
+    "kind": "s9_variants",
+    "parent": false
+   }
+  },
+  {
+   "n": "S9-011",
+   "phrase": "какие есть варианты жима лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_variants",
+    "parent": false,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-012",
+   "phrase": "открой исходное упражнение",
+   "state": "none",
+   "expect": {
+    "kind": "s9_variants",
+    "parent": true
+   }
+  },
+  {
+   "n": "S9-013",
+   "phrase": "добавь жим лёжа в избранное",
+   "state": "active",
+   "expect": {
+    "kind": "s9_favorite",
+    "on": true,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-014",
+   "phrase": "жим лёжа в избранное",
+   "state": "active",
+   "expect": {
+    "kind": "s9_favorite",
+    "on": true,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-015",
+   "phrase": "жим лёжа больше не в избранном",
+   "state": "active",
+   "expect": {
+    "kind": "s9_favorite",
+    "on": false,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-016",
+   "phrase": "сними звезду с жима лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_favorite",
+    "on": false,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-017",
+   "phrase": "назови упражнение «Тяга резины»",
+   "state": "none",
+   "expect": {
+    "kind": "s9_rename",
+    "name": "Тяга резины"
+   }
+  },
+  {
+   "n": "S9-018",
+   "phrase": "переименуй моё упражнение в «Тяга к поясу»",
+   "state": "none",
+   "expect": {
+    "kind": "s9_rename",
+    "name": "Тяга к поясу",
+    "own": true
+   }
+  },
+  {
+   "n": "S9-019",
+   "phrase": "переименуй жим лёжа в «Мой жим»",
+   "state": "active",
+   "expect": {
+    "kind": "s9_rename",
+    "name": "Мой жим",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-020",
+   "phrase": "переименуй упражнение в тяга к поясу",
+   "state": "none",
+   "expect": {
+    "kind": "s9_rename",
+    "name": "тяга к поясу"
+   }
+  },
+  {
+   "n": "S9-021",
+   "phrase": "поставь упражнению значок гантели",
+   "state": "none",
+   "expect": {
+    "kind": "s9_icon"
+   }
+  },
+  {
+   "n": "S9-022",
+   "phrase": "смени иконку упражнения",
+   "state": "none",
+   "expect": {
+    "kind": "s9_icon"
+   }
+  },
+  {
+   "n": "S9-023",
+   "phrase": "выбери значок для жима лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_icon",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-024",
+   "phrase": "в этом упражнении записывай вес и повторы",
+   "state": "active",
+   "expect": {
+    "kind": "s9_metrics",
+    "metrics": [
+     "weight",
+     "reps"
+    ]
+   }
+  },
+  {
+   "n": "S9-025",
+   "phrase": "для жима лёжа записывай только повторы",
+   "state": "active",
+   "expect": {
+    "kind": "s9_metrics",
+    "metrics": [
+     "reps"
+    ],
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-026",
+   "phrase": "записывай время и дистанцию в этом упражнении",
+   "state": "active",
+   "expect": {
+    "kind": "s9_metrics",
+    "metrics": [
+     "seconds",
+     "distance"
+    ]
+   }
+  },
+  {
+   "n": "S9-027",
+   "phrase": "режим отсчёта — интервалы",
+   "state": "active",
+   "expect": {
+    "kind": "s9_metrics",
+    "timerMode": "intervals"
+   }
+  },
+  {
+   "n": "S9-028",
+   "phrase": "по умолчанию для жима 4 подхода по 8",
+   "state": "active",
+   "expect": {
+    "kind": "s9_defaultSets",
+    "sets": 4,
+    "reps": 8,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-029",
+   "phrase": "по умолчанию для жима лёжа 3 подхода по 10 раз 60 кг",
+   "state": "active",
+   "expect": {
+    "kind": "s9_defaultSets",
+    "sets": 3,
+    "reps": 10,
+    "weight": 60
+   }
+  },
+  {
+   "n": "S9-030",
+   "phrase": "для жима лёжа по умолчанию 5 подходов",
+   "state": "active",
+   "expect": {
+    "kind": "s9_defaultSets",
+    "sets": 5,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-031",
+   "phrase": "у тренажёра пять ступеней по 10 кг",
+   "state": "none",
+   "expect": {
+    "kind": "s9_steps",
+    "count": 5,
+    "kg": 10
+   }
+  },
+  {
+   "n": "S9-032",
+   "phrase": "у тренажёра 8 ступеней",
+   "state": "none",
+   "expect": {
+    "kind": "s9_steps",
+    "count": 8
+   }
+  },
+  {
+   "n": "S9-033",
+   "phrase": "настрой шкалу: 6 ступеней по 5 кг",
+   "state": "none",
+   "expect": {
+    "kind": "s9_steps",
+    "count": 6,
+    "kg": 5
+   }
+  },
+  {
+   "n": "S9-034",
+   "phrase": "это упражнение на спину, с резиной",
+   "state": "active",
+   "expect": {
+    "kind": "s9_describe",
+    "muscles": [
+     "back"
+    ],
+    "equipment": [
+     "резинка"
+    ]
+   }
+  },
+  {
+   "n": "S9-035",
+   "phrase": "это упражнение на ноги и ягодицы",
+   "state": "active",
+   "expect": {
+    "kind": "s9_describe",
+    "muscles": [
+     "legs",
+     "glutes"
+    ]
+   }
+  },
+  {
+   "n": "S9-036",
+   "phrase": "жим лёжа — это упражнение на грудь, со штангой",
+   "state": "active",
+   "expect": {
+    "kind": "s9_describe",
+    "muscles": [
+     "chest"
+    ],
+    "equipment": [
+     "штанга"
+    ],
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-037",
+   "phrase": "добавь жим лёжа в группу «Дом»",
+   "state": "active",
+   "expect": {
+    "kind": "s9_describe",
+    "group": "Дом",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-038",
+   "phrase": "описание упражнения: тянуть локти к поясу",
+   "state": "active",
+   "expect": {
+    "kind": "s9_describe",
+    "description": "тянуть локти к поясу"
+   }
+  },
+  {
+   "n": "S9-039",
+   "phrase": "сделай копию жима лёжа для себя",
+   "state": "active",
+   "expect": {
+    "kind": "s9_makeOwn",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-040",
+   "phrase": "сделай жим лёжа своим",
+   "state": "active",
+   "expect": {
+    "kind": "s9_makeOwn",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-041",
+   "phrase": "сохрани жим лёжа как новое упражнение",
+   "state": "active",
+   "expect": {
+    "kind": "s9_makeOwn",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-042",
+   "phrase": "верни исходное название упражнения",
+   "state": "active",
+   "expect": {
+    "kind": "s9_restoreName"
+   }
+  },
+  {
+   "n": "S9-043",
+   "phrase": "верни исходное название жиму лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_restoreName",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-044",
+   "phrase": "верни прежнее название",
+   "state": "active",
+   "expect": {
+    "kind": "s9_restoreName"
+   }
+  },
+  {
+   "n": "S9-045",
+   "phrase": "обнули записи этого упражнения",
+   "state": "active",
+   "expect": {
+    "kind": "s9_resetHistory"
+   }
+  },
+  {
+   "n": "S9-046",
+   "phrase": "сбрось статистику упражнения",
+   "state": "none",
+   "expect": {
+    "kind": "s9_resetHistory"
+   }
+  },
+  {
+   "n": "S9-047",
+   "phrase": "очисти записи жима лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_resetHistory",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-048",
+   "phrase": "скрой упражнение «Тяга резины»",
+   "state": "none",
+   "expect": {
+    "kind": "s9_deleteExercise",
+    "query": "Тяга резины"
+   }
+  },
+  {
+   "n": "S9-049",
+   "phrase": "спрячь это упражнение",
+   "state": "active",
+   "expect": {
+    "kind": "s9_deleteExercise"
+   }
+  },
+  {
+   "n": "S9-050",
+   "phrase": "сотри упражнение «Тяга резины»",
+   "state": "none",
+   "expect": {
+    "kind": "s9_deleteExercise",
+    "query": "Тяга резины"
+   }
+  },
+  {
+   "n": "S9-051",
+   "phrase": "верни скрытое упражнение",
+   "state": "none",
+   "expect": {
+    "kind": "s9_restoreHidden"
+   }
+  },
+  {
+   "n": "S9-052",
+   "phrase": "восстанови удалённое упражнение",
+   "state": "none",
+   "expect": {
+    "kind": "s3_restore"
+   },
+   "note": "«удалённое упражнение» без библиотеки — отмена удаления из тренировки, пачка S3"
+  },
+  {
+   "n": "S9-053",
+   "phrase": "верни упражнение «Тяга резины» в библиотеку",
+   "state": "none",
+   "expect": {
+    "kind": "s9_restoreHidden",
+    "query": "Тяга резины"
+   }
+  },
+  {
+   "n": "S9-054",
+   "phrase": "создай группу «Дом» с отжиманиями и планкой",
+   "state": "none",
+   "expect": {
+    "kind": "s9_groupCreate",
+    "name": "Дом"
+   }
+  },
+  {
+   "n": "S9-055",
+   "phrase": "заведи группу упражнений «Улица»",
+   "state": "none",
+   "expect": {
+    "kind": "s9_groupCreate",
+    "name": "Улица"
+   }
+  },
+  {
+   "n": "S9-056",
+   "phrase": "создай новую группу Дом",
+   "state": "none",
+   "expect": {
+    "kind": "s9_groupCreate",
+    "name": "дом"
+   }
+  },
+  {
+   "n": "S9-057",
+   "phrase": "удали группу «Дом»",
+   "state": "none",
+   "expect": {
+    "kind": "s9_groupEdit",
+    "op": "delete",
+    "name": "Дом"
+   }
+  },
+  {
+   "n": "S9-058",
+   "phrase": "переименуй группу «Дом» в «Квартира»",
+   "state": "none",
+   "expect": {
+    "kind": "s9_groupEdit",
+    "op": "rename",
+    "name": "Дом",
+    "newName": "Квартира"
+   }
+  },
+  {
+   "n": "S9-059",
+   "phrase": "сотри группу Дом",
+   "state": "none",
+   "expect": {
+    "kind": "s9_groupEdit",
+    "op": "delete",
+    "name": "дом"
+   }
+  },
+  {
+   "n": "S9-060",
+   "phrase": "поделись ссылкой на это упражнение",
+   "state": "active",
+   "expect": {
+    "kind": "s9_share"
+   }
+  },
+  {
+   "n": "S9-061",
+   "phrase": "поделись упражнением жим лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_share",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-062",
+   "phrase": "скинь ссылку на жим лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s9_share",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "S9-063",
+   "phrase": "открой настройки профиля",
+   "state": "none",
+   "expect": {
+    "kind": "s9_openProfile"
+   }
+  },
+  {
+   "n": "S9-064",
+   "phrase": "настрой профиль",
+   "state": "none",
+   "expect": {
+    "kind": "s9_openProfile"
+   }
+  },
+  {
+   "n": "S9-065",
+   "phrase": "покажи профиль",
+   "state": "active",
+   "expect": {
+    "kind": "s9_openProfile"
+   }
+  },
+  {
+   "n": "S9-066",
+   "phrase": "моя цель — 75 кг",
+   "state": "none",
+   "expect": {
+    "kind": "s9_goals",
+    "weight": 75
+   }
+  },
+  {
+   "n": "S9-067",
+   "phrase": "настрой цели",
+   "state": "none",
+   "expect": {
+    "kind": "s9_goals",
+    "weight": null
+   }
+  },
+  {
+   "n": "S9-068",
+   "phrase": "цель по весу 80",
+   "state": "none",
+   "expect": {
+    "kind": "s9_goals",
+    "weight": 80
+   }
+  },
+  {
+   "n": "S9-069",
+   "phrase": "поставь тёмную тему",
+   "state": "none",
+   "expect": {
+    "kind": "s9_theme",
+    "target": "theme",
+    "dark": true
+   }
+  },
+  {
+   "n": "S9-070",
+   "phrase": "включи светлую тему",
+   "state": "none",
+   "expect": {
+    "kind": "s9_theme",
+    "target": "theme",
+    "dark": false
+   }
+  },
+  {
+   "n": "S9-071",
+   "phrase": "верни исходное оформление",
+   "state": "none",
+   "expect": {
+    "kind": "s9_theme",
+    "reset": "original"
+   }
+  },
+  {
+   "n": "S9-072",
+   "phrase": "поменяй цвет главной кнопки",
+   "state": "none",
+   "expect": {
+    "kind": "s9_theme",
+    "target": "button"
+   }
+  },
+  {
+   "n": "S9-073",
+   "phrase": "убери плавающую кнопку",
+   "state": "none",
+   "expect": {
+    "kind": "s9_floatTimer",
+    "on": false
+   }
+  },
+  {
+   "n": "S9-074",
+   "phrase": "включи плавающую кнопку",
+   "state": "none",
+   "expect": {
+    "kind": "s9_floatTimer",
+    "on": true
+   }
+  },
+  {
+   "n": "S9-075",
+   "phrase": "верни плавающую кнопку",
+   "state": "active",
+   "expect": {
+    "kind": "s9_floatTimer",
+    "on": true
+   }
+  },
+  {
+   "n": "S9-076",
+   "phrase": "скрой расписание с главной",
+   "state": "none",
+   "expect": {
+    "kind": "s9_homeSchedule",
+    "on": false
+   }
+  },
+  {
+   "n": "S9-077",
+   "phrase": "покажи расписание на главной",
+   "state": "none",
+   "expect": {
+    "kind": "s9_homeSchedule",
+    "on": true
+   }
+  },
+  {
+   "n": "S9-078",
+   "phrase": "убери расписание с главной",
+   "state": "none",
+   "expect": {
+    "kind": "s9_homeSchedule",
+    "on": false
+   }
+  },
+  {
+   "n": "S9-079",
+   "phrase": "отключи связь с Happy Meal",
+   "state": "none",
+   "expect": {
+    "kind": "s9_appLink",
+    "app": "meal",
+    "on": false
+   }
+  },
+  {
+   "n": "S9-080",
+   "phrase": "включи связь с Happy Day",
+   "state": "none",
+   "expect": {
+    "kind": "s9_appLink",
+    "app": "day",
+    "on": true
+   }
+  },
+  {
+   "n": "S9-081",
+   "phrase": "выключи связку с Happy Day",
+   "state": "none",
+   "expect": {
+    "kind": "s9_appLink",
+    "app": "day",
+    "on": false
+   }
+  },
+  {
+   "n": "S9-082",
+   "phrase": "открой Happy Meal",
+   "state": "none",
+   "expect": {
+    "kind": "s9_openApp",
+    "app": "meal"
+   }
+  },
+  {
+   "n": "S9-083",
+   "phrase": "открой Happy Day",
+   "state": "none",
+   "expect": {
+    "kind": "s9_openApp",
+    "app": "day"
+   }
+  },
+  {
+   "n": "S9-084",
+   "phrase": "запусти Happy Meal",
+   "state": "active",
+   "expect": {
+    "kind": "s9_openApp",
+    "app": "meal"
+   }
+  },
+  {
+   "n": "S9-085",
+   "phrase": "как подключить датчик пульса?",
+   "state": "none",
+   "expect": {
+    "kind": "s9_pulseHelp"
+   }
+  },
+  {
+   "n": "S9-086",
+   "phrase": "справка про пульс",
+   "state": "none",
+   "expect": {
+    "kind": "s9_pulseHelp"
+   }
+  },
+  {
+   "n": "S9-087",
+   "phrase": "что с Apple Здоровьем",
+   "state": "none",
+   "expect": {
+    "kind": "s9_pulseHelp"
+   }
+  },
+  {
+   "n": "S9-088",
+   "phrase": "что нового в приложении?",
+   "state": "none",
+   "expect": {
+    "kind": "s9_about",
+    "what": "releases"
+   }
+  },
+  {
+   "n": "S9-089",
+   "phrase": "покажи обновления",
+   "state": "none",
+   "expect": {
+    "kind": "s9_about",
+    "what": "releases"
+   }
+  },
+  {
+   "n": "S9-090",
+   "phrase": "расскажи о приложении",
+   "state": "none",
+   "expect": {
+    "kind": "s9_about",
+    "what": "about"
+   }
+  },
+  {
+   "n": "S9-091",
+   "phrase": "выгрузи все мои записи",
+   "state": "none",
+   "expect": {
+    "kind": "s9_export",
+    "what": "diary"
+   }
+  },
+  {
+   "n": "S9-092",
+   "phrase": "выгрузи дневник",
+   "state": "none",
+   "expect": {
+    "kind": "s9_export",
+    "what": "diary"
+   }
+  },
+  {
+   "n": "S9-093",
+   "phrase": "выгрузи замеры в файл",
+   "state": "none",
+   "expect": {
+    "kind": "s9_export",
+    "what": "csv"
+   }
+  },
+  {
+   "n": "S9-094",
+   "phrase": "скачай замеры в csv",
+   "state": "none",
+   "expect": {
+    "kind": "s9_export",
+    "what": "csv"
+   }
+  },
+  {
+   "n": "S9-095",
+   "phrase": "распечатай замеры",
+   "state": "none",
+   "expect": {
+    "kind": "s9_export",
+    "what": "print"
+   }
+  },
+  {
+   "n": "S9-096",
+   "phrase": "напечатай замеры",
+   "state": "none",
+   "expect": {
+    "kind": "s9_export",
+    "what": "print"
+   }
+  },
+  {
+   "n": "S9-097",
+   "phrase": "переключи на английский",
+   "state": "none",
+   "expect": {
+    "kind": "s9_lang",
+    "lang": "en"
+   }
+  },
+  {
+   "n": "S9-098",
+   "phrase": "язык — немецкий",
+   "state": "none",
+   "expect": {
+    "kind": "s9_lang",
+    "lang": "de"
+   }
+  },
+  {
+   "n": "S9-099",
+   "phrase": "верни русский",
+   "state": "none",
+   "expect": {
+    "kind": "s9_lang",
+    "lang": "ru"
+   }
+  },
+  {
+   "n": "S9-100",
+   "phrase": "поставь испанский язык",
+   "state": "none",
+   "expect": {
+    "kind": "s9_lang",
+    "lang": "es"
+   }
+  },
+  {
+   "n": "S9-101",
+   "phrase": "язык как на телефоне",
+   "state": "none",
+   "expect": {
+    "kind": "s9_lang",
+    "lang": ""
+   }
+  },
+  {
+   "n": "S9-102",
+   "phrase": "жим 80 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-103",
+   "phrase": "ещё пять",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-104",
+   "phrase": "отдых 3 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-105",
+   "phrase": "закончи тренировку",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-106",
+   "phrase": "поставь таймер на 2 минуты",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-107",
+   "phrase": "убери жим лёжа из тренировки",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-108",
+   "phrase": "история жима лёжа",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-109",
+   "phrase": "найди упражнения на спину с гантелями",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-110",
+   "phrase": "создай упражнение «Тяга резины»",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-111",
+   "phrase": "сохрани как программу",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-112",
+   "phrase": "поделись тренировкой",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-113",
+   "phrase": "переименуй тренировку в «Утро»",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-114",
+   "phrase": "включи секундомер",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-115",
+   "phrase": "талия 82",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-116",
+   "phrase": "пауза",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-117",
+   "phrase": "жим на тренажёре 5 ступень на 10",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S9-118",
+   "phrase": "начни программу Грудь",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S9-119",
+   "phrase": "запланируй ноги на завтра в 9",
+   "state": "none",
+   "expect": null
+  }
+ ]
+}

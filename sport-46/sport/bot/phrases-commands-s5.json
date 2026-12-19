@@ -1,0 +1,392 @@
+{
+ "about": "Amurio Sport · бот, пачка S5: фразы для проверки bot/commands-s5.js. expect — подмножество полей действия; null — фраза идёт в обычный разбор или в уже существующие команды. Claude · 19.12.2026",
+ "cases": [
+  {
+   "n": "S5-001",
+   "phrase": "запиши талию 82 за прошлое воскресенье",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureAt",
+    "weekday": 7
+   }
+  },
+  {
+   "n": "S5-002",
+   "phrase": "талия 82 вчера",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureAt",
+    "ago": 1
+   }
+  },
+  {
+   "n": "S5-003",
+   "phrase": "вес 79,5 позавчера",
+   "state": "active",
+   "expect": {
+    "kind": "s5_measureAt",
+    "ago": 2
+   }
+  },
+  {
+   "n": "S5-004",
+   "phrase": "запиши грудь 102 и талию 84 за 3 марта",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureAt",
+    "day": "03-03"
+   }
+  },
+  {
+   "n": "S5-005",
+   "phrase": "бицепс 38 2 дня назад",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureAt",
+    "ago": 2
+   }
+  },
+  {
+   "n": "S5-006",
+   "phrase": "исправь вчерашний вес на 78,4",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureFix",
+    "key": "weight",
+    "value": 78.4,
+    "ago": 1
+   }
+  },
+  {
+   "n": "S5-007",
+   "phrase": "исправь вчерашний вес на 78,4",
+   "state": "active",
+   "expect": {
+    "kind": "s5_measureFix",
+    "key": "weight",
+    "value": 78.4,
+    "ago": 1
+   }
+  },
+  {
+   "n": "S5-008",
+   "phrase": "поправь талию за воскресенье на 81",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureFix",
+    "key": "waist",
+    "value": 81,
+    "weekday": 7
+   }
+  },
+  {
+   "n": "S5-009",
+   "phrase": "измени замер талии на 83",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureFix",
+    "key": "waist",
+    "value": 83
+   }
+  },
+  {
+   "n": "S5-010",
+   "phrase": "насколько изменилась талия за три месяца?",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureCompare",
+    "key": "waist",
+    "base": "3months"
+   }
+  },
+  {
+   "n": "S5-011",
+   "phrase": "сравни талию с прошлым замером",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureCompare",
+    "key": "waist",
+    "base": "prev"
+   }
+  },
+  {
+   "n": "S5-012",
+   "phrase": "как изменился вес за месяц",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureCompare",
+    "key": "weight",
+    "base": "month"
+   }
+  },
+  {
+   "n": "S5-013",
+   "phrase": "сравни замеры с первым",
+   "state": "none",
+   "expect": {
+    "kind": "s5_measureCompare",
+    "base": "first"
+   }
+  },
+  {
+   "n": "S5-014",
+   "phrase": "какая разница в талии с первого замера",
+   "state": "active",
+   "expect": {
+    "kind": "s5_measureCompare",
+    "key": "waist",
+    "base": "first"
+   }
+  },
+  {
+   "n": "S5-015",
+   "phrase": "как правильно делать жим лёжа?",
+   "state": "none",
+   "expect": {
+    "kind": "s3_instructions",
+    "exercise": "жим лежа"
+   },
+   "note": "инструкцию уже понимает пачка S3"
+  },
+  {
+   "n": "S5-016",
+   "phrase": "покажи технику жима лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "s3_instructions",
+    "exercise": "жим лежа"
+   },
+   "note": "инструкцию уже понимает пачка S3"
+  },
+  {
+   "n": "S5-017",
+   "phrase": "инструкция к жиму лёжа",
+   "state": "none",
+   "expect": {
+    "kind": "s3_instructions",
+    "exercise": "жим лежа"
+   },
+   "note": "инструкцию уже понимает пачка S3"
+  },
+  {
+   "n": "S5-018",
+   "phrase": "как выполнять жим лежа",
+   "state": "none",
+   "expect": {
+    "kind": "s3_instructions",
+    "exercise": "жим лежа"
+   },
+   "note": "инструкцию уже понимает пачка S3"
+  },
+  {
+   "n": "S5-019",
+   "phrase": "найди упражнения с гантелями на плечи",
+   "state": "none",
+   "expect": {
+    "kind": "s5_find",
+    "equipment": "dumbbell",
+    "muscle": "shoulders"
+   }
+  },
+  {
+   "n": "S5-020",
+   "phrase": "покажи упражнения на спину без оборудования",
+   "state": "none",
+   "expect": {
+    "kind": "s5_find",
+    "muscle": "back",
+    "equipment": "bodyweight"
+   }
+  },
+  {
+   "n": "S5-021",
+   "phrase": "какие есть упражнения на пресс",
+   "state": "active",
+   "expect": {
+    "kind": "s5_find",
+    "muscle": "core"
+   }
+  },
+  {
+   "n": "S5-022",
+   "phrase": "найди упражнение планка",
+   "state": "none",
+   "expect": {
+    "kind": "s5_find",
+    "query": "планка"
+   }
+  },
+  {
+   "n": "S5-023",
+   "phrase": "покажи упражнения со штангой для зала",
+   "state": "none",
+   "expect": {
+    "kind": "s5_find",
+    "equipment": "barbell",
+    "group": "gym"
+   }
+  },
+  {
+   "n": "S5-024",
+   "phrase": "добавь жим лёжа в программу Грудь",
+   "state": "none",
+   "expect": {
+    "kind": "s3_programAdd"
+   },
+   "note": "добавление в программу уже понимает пачка S3"
+  },
+  {
+   "n": "S5-025",
+   "phrase": "добавь жим лежа в программу ноги",
+   "state": "active",
+   "expect": {
+    "kind": "s3_programAdd"
+   },
+   "note": "добавление в программу уже понимает пачка S3"
+  },
+  {
+   "n": "S5-026",
+   "phrase": "закинь жим лёжа в шаблон Спина",
+   "state": "none",
+   "expect": {
+    "kind": "s3_programAdd"
+   },
+   "note": "добавление в программу уже понимает пачка S3"
+  },
+  {
+   "n": "S5-027",
+   "phrase": "добавь жим лёжа в программу",
+   "state": "none",
+   "expect": {
+    "kind": "s3_programAdd"
+   },
+   "note": "добавление в программу уже понимает пачка S3"
+  },
+  {
+   "n": "S5-028",
+   "phrase": "создай упражнение «тяга резины к поясу», на повторы",
+   "state": "none",
+   "expect": {
+    "kind": "s5_createExercise",
+    "name": "тяга резины к поясу"
+   }
+  },
+  {
+   "n": "S5-029",
+   "phrase": "создай своё упражнение прыжки на коробку на время",
+   "state": "active",
+   "expect": {
+    "kind": "s5_createExercise",
+    "name": "прыжки на коробку"
+   }
+  },
+  {
+   "n": "S5-030",
+   "phrase": "заведи новое упражнение вис на полотенце",
+   "state": "none",
+   "expect": {
+    "kind": "s5_createExercise",
+    "name": "вис на полотенце"
+   }
+  },
+  {
+   "n": "S5-031",
+   "phrase": "создай упражнение",
+   "state": "none",
+   "expect": {
+    "kind": "s5_createExercise",
+    "name": null
+   }
+  },
+  {
+   "n": "S5-032",
+   "phrase": "жим 80 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-033",
+   "phrase": "ещё пять",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-034",
+   "phrase": "отдых 3 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-035",
+   "phrase": "закончи тренировку",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-036",
+   "phrase": "поставь таймер на 2 минуты",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S5-037",
+   "phrase": "талия 82",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S5-038",
+   "phrase": "исправь вес на 80",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-039",
+   "phrase": "добавь жим лёжа в тренировку",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-040",
+   "phrase": "покажи историю жима",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S5-041",
+   "phrase": "начни программу Ноги",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S5-042",
+   "phrase": "убери жим",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-043",
+   "phrase": "вес 85",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-044",
+   "phrase": "запланируй Ноги на завтра в 9",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "S5-045",
+   "phrase": "добавь упражнение жим лёжа",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "S5-046",
+   "phrase": "сколько было в прошлый раз",
+   "state": "active",
+   "expect": null
+  }
+ ]
+}
