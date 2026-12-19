@@ -73,5 +73,6 @@ body.sc-rec-on .sc-sug{display:none}
 .sc-msg.sc-live{opacity:.8}
 /* Астамур 18.12: чат на всю высоту, без зазора сверху и края экрана под ним — больше места для сообщений (как экран чата Meal) */
 #sport-chat.sc-screen{top:0!important;bottom:0;height:100dvh;max-height:100dvh;border-radius:0!important;border:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
-/* Астамур 18.12: кружок перерыва в чате — зелёный, как плашка перерыва (общее правило кружка рисует только кольцо) */
-body.sport-chat-on #rest-pill-root .floating-rest-pill.is-mini:not(.floating-set-pill):not(.td-player-pill){background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px)),linear-gradient(180deg,rgba(110,230,205,.86),rgba(60,190,170,.86))!important}
+/* Астамур 18.12: кружок перерыва в чате — зелёный, как плашка перерыва (общее правило кружка рисует только кольцо).
+   С 19.12 так везде: смахнутая плашка перерыва — зелёный кружок и на экране тренировки. */
+#rest-pill-root .floating-rest-pill.is-mini:not(.floating-set-pill):not(.td-player-pill){background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px)),var(--sport-rest-glass)!important}
