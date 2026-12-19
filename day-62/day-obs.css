@@ -27,7 +27,8 @@
 .ob-home[hidden]{display:none}
 .ob-homecard{display:block;width:100%;box-sizing:border-box;text-align:left;color:var(--happy-ink);font:inherit;cursor:pointer}
 .ob-hh{display:flex;align-items:center;justify-content:space-between;gap:10px}
-/* лист */
+/* лист: своя прокрутка, как у листов дневника (.care-sheet) — длинный лист не уезжает верхом за экран (Астамур 20.12.2026, 00:52) */
+.ob-sheet{max-height:calc(100% - 40px - env(safe-area-inset-top));overflow-y:auto;overscroll-behavior:contain}
 .ob-seg{display:flex!important;width:100%;margin-top:16px}
 .ob-seg button{flex:1 1 0}
 .ob-form .ob-when{display:block;margin:14px 0 0;font-size:inherit;font-weight:inherit}
