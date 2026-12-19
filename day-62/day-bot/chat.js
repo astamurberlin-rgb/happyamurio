@@ -3423,6 +3423,17 @@
     }
   }
 
+  /* MORE_API — функции чата для модулей day-bot/more-*.js (19.12.2026). Модули дописывают сюда строки вида MORE_API.имя = выражение; */
+  const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true)};
+  /* MORE_API: дописывать ниже */
+  function moreSay(answer) {
+    for (const mod of (globalThis.DayBotMore || [])) {
+      let action = null;
+      try { action = mod.match(answer); } catch (e) { action = null; }
+      if (action && mod.run(action, MORE_API, answer) !== false) return true;
+    }
+    return false;
+  }
   function submit(text, chosen = null, again = false) {
     const answer = text.trim();
     if (!answer || savingQuantity) return;
@@ -3477,6 +3488,8 @@
       try { if (offTopic(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (appInfo(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (notDone(answer)) return; } catch (e) { bubble(e.message); return; }
+      // Новые умения пачками (day-bot/more-*.js, решение Астамура 19.12.2026): модуль узнаёт свою фразу (match) и делает (run).
+      try { if (moreSay(answer)) return; } catch (e) { bubble(e.message); return; }
       // Свой блокнот по названию (05.12.2026): «запиши в сны: …», «какие у меня блокноты».
       try { if (!again && DayChatText.book(answer, {ask, bubble, button}, raw => submit(raw, null, true))) { const r = Array.from(thread.children).at(-1); if (r && Array.from(r.querySelectorAll('button')).some(b => b.textContent === 'Отменить')) lastSaved = {kind:'text'}; return; } } catch (e) { bubble(e.message); return; }
       try { if (!answer.trim().endsWith('?') && wipePhrase(DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)))) return; } catch (e) { bubble(e.message); return; }

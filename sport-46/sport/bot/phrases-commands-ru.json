@@ -1,160 +1,1311 @@
-{"about":"Задание 2, 19.12.2026: команды и вопросы бота Sport","cases":[
-{"n":"К-001","phrase":"закончи тренировку","state":"active","expect":{"kind":"finish"}},
-{"n":"К-002","phrase":"заверши тренировку","state":"active","expect":{"kind":"finish"}},
-{"n":"К-003","phrase":"я закончил тренировку","state":"active","expect":{"kind":"finish"}},
-{"n":"К-004","phrase":"тренировка всё","state":"active","expect":{"kind":"finish"}},
-{"n":"К-005","phrase":"завершай","state":"active","expect":{"kind":"finish"}},
-{"n":"К-006","phrase":"конец тренировки","state":"active","expect":{"kind":"finish"}},
-{"n":"К-007","phrase":"Заканчиваем тренировку.","state":"active","expect":{"kind":"finish"}},
-{"n":"К-008","phrase":"на сегодня всё","state":"active","expect":{"kind":"finish"}},
-{"n":"К-009","phrase":"закончил жим","state":"active","expect":null},
-{"n":"К-010","phrase":"закончил подход","state":"active","expect":null},
-{"n":"К-011","phrase":"закончил 10 раз","state":"active","expect":null},
-
-{"n":"К-012","phrase":"сохрани как программу","state":"active","expect":{"kind":"saveProgram"}},
-{"n":"К-013","phrase":"сохрани в мои тренировки","state":"active","expect":{"kind":"saveProgram"}},
-{"n":"К-014","phrase":"сохрани эту тренировку","state":"active","expect":{"kind":"saveProgram"}},
-{"n":"К-015","phrase":"сохрани тренировку как программу","state":"active","expect":{"kind":"saveProgram"}},
-{"n":"К-016","phrase":"запомни эту тренировку","state":"active","expect":{"kind":"saveProgram"}},
-{"n":"К-017","phrase":"Сохрани, пожалуйста, как программу","state":"active","expect":{"kind":"saveProgram"}},
-
-{"n":"К-018","phrase":"начни мою тренировку Грудь","state":"none","expect":{"kind":"startProgram","templateId":"tpl-chest","query":"грудь"}},
-{"n":"К-019","phrase":"запусти программу ноги","state":"none","expect":{"kind":"startProgram","templateId":null,"options":["tpl-legs","tpl-legs2"]}},
-{"n":"К-020","phrase":"давай мою спину","state":"none","expect":{"kind":"startProgram","templateId":"tpl-back"}},
-{"n":"К-021","phrase":"начни тренировку спина","state":"none","expect":{"kind":"startProgram","templateId":"tpl-back"}},
-{"n":"К-022","phrase":"начни мою тренировку на грудь","state":"none","expect":{"kind":"startProgram","templateId":"tpl-chest"}},
-{"n":"К-023","phrase":"запусти мою грудную тренировку","state":"none","expect":{"kind":"startProgram","templateId":"tpl-chest"}},
-{"n":"К-024","phrase":"начни мою тренировку ноги и ягодицы","state":"none","expect":{"kind":"startProgram","templateId":"tpl-legs2"}},
-{"n":"К-025","phrase":"начни мою тренировку ног","state":"none","expect":{"kind":"startProgram","templateId":null,"options":["tpl-legs","tpl-legs2"]}},
-{"n":"К-026","phrase":"начни мою тренировку фулбоди","state":"none","expect":{"kind":"startProgram","templateId":null,"options":[]}},
-{"n":"К-027","phrase":"начни тренировку: жим 4 подхода","state":"none","expect":null},
-{"n":"К-028","phrase":"начни тренировку","state":"none","expect":null},
-{"n":"К-029","phrase":"начни тренировку: жим лёжа, 4 подхода, перерыв 3 минуты","state":"none","expect":null},
-{"n":"К-030","phrase":"давай жим 80 на 8","state":"active","expect":null},
-
-{"n":"К-031","phrase":"пауза","state":"active","expect":{"kind":"pause"}},
-{"n":"К-032","phrase":"поставь на паузу","state":"active","expect":{"kind":"pause"}},
-{"n":"К-033","phrase":"стоп тренировка","state":"active","expect":{"kind":"pause"}},
-{"n":"К-034","phrase":"приостанови","state":"active","expect":{"kind":"pause"}},
-{"n":"К-035","phrase":"поставь тренировку на паузу","state":"active","expect":{"kind":"pause"}},
-{"n":"К-036","phrase":"приостанови тренировку","state":"active","expect":{"kind":"pause"}},
-{"n":"К-037","phrase":"продолжаем","state":"active","expect":{"kind":"resume"}},
-{"n":"К-038","phrase":"продолжить тренировку","state":"active","expect":{"kind":"resume"}},
-{"n":"К-039","phrase":"сними с паузы","state":"active","expect":{"kind":"resume"}},
-{"n":"К-040","phrase":"поехали дальше","state":"active","expect":{"kind":"resume"}},
-{"n":"К-041","phrase":"продолжай","state":"active","expect":{"kind":"resume"}},
-{"n":"К-042","phrase":"сними тренировку с паузы","state":"active","expect":{"kind":"resume"}},
-{"n":"К-043","phrase":"пауза между подходами 2 минуты","state":"active","expect":{"kind":"rest","seconds":120}},
-{"n":"К-044","phrase":"пауза 90 секунд","state":"active","expect":{"kind":"rest","seconds":90}},
-
-{"n":"К-045","phrase":"начал в 19:00, а не в 20","state":"active","expect":{"kind":"editTime","field":"start","time":"19:00"}},
-{"n":"К-046","phrase":"тренировка началась в 7 утра","state":"active","expect":{"kind":"editTime","field":"start","time":"07:00"}},
-{"n":"К-047","phrase":"начал в полвосьмого","state":"active","expect":{"kind":"editTime","field":"start","time":"07:30"}},
-{"n":"К-048","phrase":"закончил в 21:30","state":"active","expect":{"kind":"editTime","field":"end","time":"21:30"}},
-{"n":"К-049","phrase":"тренировка была час десять","state":"active","expect":{"kind":"editTime","field":"duration","minutes":70}},
-{"n":"К-050","phrase":"длительность 45 минут","state":"active","expect":{"kind":"editTime","field":"duration","minutes":45}},
-{"n":"К-051","phrase":"начал в 7 вечера","state":"active","expect":{"kind":"editTime","field":"start","time":"19:00"}},
-{"n":"К-052","phrase":"закончил в девять вечера","state":"active","expect":{"kind":"editTime","field":"end","time":"21:00"}},
-{"n":"К-053","phrase":"тренировка длилась полтора часа","state":"active","expect":{"kind":"editTime","field":"duration","minutes":90}},
-{"n":"К-054","phrase":"тренировка заняла 50 минут","state":"active","expect":{"kind":"editTime","field":"duration","minutes":50}},
-{"n":"К-055","phrase":"начал не в 20, а в 19:30","state":"active","expect":{"kind":"editTime","field":"start","time":"19:30"}},
-{"n":"К-056","phrase":"начал с 60 на 8","state":"active","expect":null},
-
-{"n":"К-057","phrase":"убери жим из тренировки","state":"active","expect":{"kind":"removeExercise","exercise":"жим"}},
-{"n":"К-058","phrase":"удали упражнение жим","state":"active","expect":{"kind":"removeExercise","exercise":"жим"}},
-{"n":"К-059","phrase":"жим не делаю, убери","state":"active","expect":{"kind":"removeExercise","exercise":"жим"}},
-{"n":"К-060","phrase":"удали присед","state":"active","expect":{"kind":"removeExercise","exercise":"присед"}},
-{"n":"К-061","phrase":"убери подтягивания из тренировки","state":"active","expect":{"kind":"removeExercise","exercise":"подтягивания"}},
-{"n":"К-062","phrase":"удали упражнение","state":"active","expect":{"kind":"ask","question":"Какое упражнение убрать?"}},
-{"n":"К-063","phrase":"убери из тренировки жим лёжа","state":"active","expect":{"kind":"removeExercise","exercise":"жим лёжа"}},
-{"n":"К-064","phrase":"убери последний","state":"active","expect":null},
-{"n":"К-065","phrase":"убери последний подход","state":"active","expect":null},
-{"n":"К-066","phrase":"удали подход","state":"active","expect":null},
-
-{"n":"К-067","phrase":"поменяй жим на присед","state":"active","from":"жим","to":"присед","expect":{"kind":"replaceExercise"}},
-{"n":"К-068","phrase":"замени жим на жим гантелей","state":"active","from":"жим","to":"жим гантелей","expect":{"kind":"replaceExercise"}},
-{"n":"К-069","phrase":"вместо жима присед","state":"active","from":"жим","to":"присед","expect":{"kind":"replaceExercise"}},
-{"n":"К-070","phrase":"замени присед на жим","state":"active","from":"присед","to":"жим","expect":{"kind":"replaceExercise"}},
-{"n":"К-071","phrase":"поменяй жим на подтягивания","state":"active","from":"жим","to":"подтягивания","expect":{"kind":"replaceExercise"}},
-{"n":"К-072","phrase":"присед вместо жима","state":"active","from":"жим","to":"присед","expect":{"kind":"replaceExercise"}},
-{"n":"К-073","phrase":"замени упражнение жим на присед","state":"active","from":"жим","to":"присед","expect":{"kind":"replaceExercise"}},
-{"n":"К-074","phrase":"не жим, а присед","state":"active","expect":null},
-
-{"n":"К-075","phrase":"отдых 3 минуты","state":"active","expect":{"kind":"rest","seconds":180}},
-{"n":"К-076","phrase":"перерыв 90 секунд","state":"active","expect":{"kind":"rest","seconds":90}},
-{"n":"К-077","phrase":"отдыхаю полторы минуты","state":"active","expect":{"kind":"rest","seconds":90}},
-{"n":"К-078","phrase":"перерыв 2:30","state":"active","expect":{"kind":"rest","seconds":150}},
-{"n":"К-079","phrase":"перерыв на жиме 2 минуты","state":"active","expect":{"kind":"rest","seconds":120,"exercise":"жим"}},
-{"n":"К-080","phrase":"жим 80 на 8, отдых 2 минуты","state":"active","expect":{"kind":"record","next":{"kind":"rest","seconds":120}}},
-{"n":"К-081","phrase":"отдых 2 минуты","state":"none","expect":{"kind":"rest","seconds":120}},
-{"n":"К-082","phrase":"перерыв три минуты","state":"active","expect":{"kind":"rest","seconds":180}},
-{"n":"К-083","phrase":"отдых минуту","state":"active","expect":{"kind":"rest","seconds":60}},
-{"n":"К-084","phrase":"перерыв 2 минуты 30 секунд","state":"active","expect":{"kind":"rest","seconds":150}},
-{"n":"К-085","phrase":"отдых 3","state":"active","expect":{"kind":"rest","seconds":180}},
-
-{"n":"К-086","phrase":"покажи историю жима","state":"active","expect":{"kind":"history","ask":"last","exercise":"жим"}},
-{"n":"К-087","phrase":"сколько я жал в прошлый раз","state":"active","expect":{"kind":"history","ask":"last","exercise":"жим"}},
-{"n":"К-088","phrase":"что было на приседе в прошлый раз","state":"active","expect":{"kind":"history","ask":"last","exercise":"присед"}},
-{"n":"К-089","phrase":"мой рекорд в жиме","state":"none","expect":{"kind":"history","ask":"best","exercise":"жим"}},
-{"n":"К-090","phrase":"лучший подход в подтягиваниях","state":"none","expect":{"kind":"history","ask":"best","exercise":"подтягивания"}},
-{"n":"К-091","phrase":"покажи историю","state":"active","expect":{"kind":"history","ask":"last","exerciseId":"barbell-bench-press"}},
-{"n":"К-092","phrase":"покажи историю","state":"none","expect":{"kind":"ask","question":"Историю какого упражнения показать?"}},
-{"n":"К-093","phrase":"какой у меня рекорд в приседе","state":"active","expect":{"kind":"history","ask":"best","exercise":"присед"}},
-{"n":"К-094","phrase":"история подтягиваний","state":"none","expect":{"kind":"history","ask":"last","exercise":"подтягивания"}},
-{"n":"К-095","phrase":"как в прошлый раз","state":"active","expect":null},
-
-{"n":"К-096","phrase":"поставь таймер на 2 минуты","state":"active","expect":{"kind":"timer","mode":"countdown","seconds":120}},
-{"n":"К-097","phrase":"засеки 5 минут","state":"active","expect":{"kind":"timer","mode":"countdown","seconds":300}},
-{"n":"К-098","phrase":"таймер 90 секунд","state":"none","expect":{"kind":"timer","mode":"countdown","seconds":90}},
-{"n":"К-099","phrase":"включи секундомер","state":"active","expect":{"kind":"timer","mode":"stopwatch"}},
-{"n":"К-100","phrase":"запусти секундомер","state":"none","expect":{"kind":"timer","mode":"stopwatch"}},
-{"n":"К-101","phrase":"останови таймер","state":"active","expect":{"kind":"timer","mode":"stop"}},
-{"n":"К-102","phrase":"стоп таймер","state":"active","expect":{"kind":"timer","mode":"stop"}},
-{"n":"К-103","phrase":"выключи секундомер","state":"active","expect":{"kind":"timer","mode":"stop"}},
-{"n":"К-104","phrase":"таймер на полторы минуты","state":"active","expect":{"kind":"timer","mode":"countdown","seconds":90}},
-
-{"n":"К-105","phrase":"мой вес 80","state":"active","expect":{"kind":"measure","items":[{"key":"weight","value":80}]}},
-{"n":"К-106","phrase":"вешу 79,5","state":"active","expect":{"kind":"measure","items":[{"key":"weight","value":79.5}]}},
-{"n":"К-107","phrase":"вес тела 81","state":"active","expect":{"kind":"measure","items":[{"key":"weight","value":81}]}},
-{"n":"К-108","phrase":"утром весил 80.4","state":"none","expect":{"kind":"measure","items":[{"key":"weight","value":80.4}]}},
-{"n":"К-109","phrase":"талия 82","state":"none","expect":{"kind":"measure","items":[{"key":"waist","value":82}]}},
-{"n":"К-110","phrase":"талия 82, грудь 100","state":"active","expect":{"kind":"measure","items":[{"key":"waist","value":82},{"key":"chest","value":100}]}},
-{"n":"К-111","phrase":"обхват бедра 58","state":"none","expect":{"kind":"measure","items":[{"key":"thighR","value":58},{"key":"thighL","value":58}]}},
-{"n":"К-112","phrase":"бицепс 36","state":"none","expect":{"kind":"measure","items":[{"key":"bicepsR","value":36},{"key":"bicepsL","value":36}]}},
-{"n":"К-113","phrase":"правый бицепс 37","state":"none","expect":{"kind":"measure","items":[{"key":"bicepsR","value":37}]}},
-{"n":"К-114","phrase":"вес 85","state":"none","expect":{"kind":"measure","items":[{"key":"weight","value":85}]}},
-{"n":"К-115","phrase":"вес 85","state":"active","expect":null},
-{"n":"К-116","phrase":"вес был 85","state":"active","expect":null},
-{"n":"К-117","phrase":"вес 85 на 8","state":"active","expect":null},
-{"n":"К-118","phrase":"грудь","state":"active","expect":null},
-{"n":"К-119","phrase":"на грудь","state":"active","expect":null},
-{"n":"К-120","phrase":"жим на грудь","state":"active","expect":null},
-
-{"n":"К-121","phrase":"запланируй на завтра в 8","state":"none","expect":{"kind":"schedule","relative":"tomorrow","time":"08:00","move":false}},
-{"n":"К-122","phrase":"поставь тренировку Грудь на понедельник в 19:00","state":"none","expect":{"kind":"schedule","templateId":"tpl-chest","weekday":1,"time":"19:00","move":false}},
-{"n":"К-123","phrase":"запиши в расписание ноги на пятницу","state":"none","expect":{"kind":"schedule","templateId":null,"query":"ноги","weekday":5,"time":null}},
-{"n":"К-124","phrase":"перенеси завтрашнюю тренировку на 9","state":"none","expect":{"kind":"schedule","move":true,"relative":"tomorrow","time":"09:00"}},
-{"n":"К-125","phrase":"запланируй на 25 декабря в 18:30","state":"none","expect":{"kind":"schedule","day":"12-25","time":"18:30"}},
-{"n":"К-126","phrase":"запланируй спину на среду в 7 утра","state":"none","expect":{"kind":"schedule","templateId":"tpl-back","weekday":3,"time":"07:00"}},
-{"n":"К-127","phrase":"запланируй тренировку на послезавтра","state":"none","expect":{"kind":"schedule","relative":"aftertomorrow","time":null}},
-{"n":"К-128","phrase":"запланируй на завтра в 8 вечера","state":"none","expect":{"kind":"schedule","relative":"tomorrow","time":"20:00"}},
-{"n":"К-129","phrase":"перенеси тренировку на субботу","state":"none","expect":{"kind":"schedule","move":true,"weekday":6}},
-
-{"n":"К-130","phrase":"жим 80 на 8","state":"active","expect":null},
-{"n":"К-131","phrase":"ещё пять","state":"active","expect":null},
-{"n":"К-132","phrase":"нет, восемь","state":"active","expect":null},
-{"n":"К-133","phrase":"отмени","state":"active","expect":null},
-{"n":"К-134","phrase":"присед 100 на 5","state":"active","expect":null},
-{"n":"К-135","phrase":"подтянулся 10 раз","state":"active","expect":null},
-{"n":"К-136","phrase":"3 по 10","state":"active","expect":null},
-{"n":"К-137","phrase":"жим 60х10","state":"active","expect":null},
-{"n":"К-138","phrase":"планка 2 минуты","state":"active","expect":null},
-{"n":"К-139","phrase":"накинул 10","state":"active","expect":null},
-{"n":"К-140","phrase":"бег 5 км за 30 минут","state":"none","expect":null},
-{"n":"К-141","phrase":"ещё 10","state":"active","expect":null},
-{"n":"К-142","phrase":"повтори","state":"active","expect":null},
-{"n":"К-143","phrase":"жим лёжа 4 подхода по 8","state":"active","expect":null},
-{"n":"К-144","phrase":"отжимания 20","state":"none","expect":null},
-{"n":"К-145","phrase":"разминка 40 на 10","state":"active","expect":null},
-{"n":"К-146","phrase":"гантели по 16 на 12","state":"active","expect":null}
-]}
+{
+ "about": "Задание 2, 19.12.2026: команды и вопросы бота Sport",
+ "cases": [
+  {
+   "n": "К-001",
+   "phrase": "закончи тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-002",
+   "phrase": "заверши тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-003",
+   "phrase": "я закончил тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-004",
+   "phrase": "тренировка всё",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-005",
+   "phrase": "завершай",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-006",
+   "phrase": "конец тренировки",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-007",
+   "phrase": "Заканчиваем тренировку.",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-008",
+   "phrase": "на сегодня всё",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "К-009",
+   "phrase": "закончил жим",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-010",
+   "phrase": "закончил подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   },
+   "note": "Астамур 19.12.2026: «закончил подход» отмечает подход, перерыв запускается сам"
+  },
+  {
+   "n": "К-011",
+   "phrase": "закончил 10 раз",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-012",
+   "phrase": "сохрани как программу",
+   "state": "active",
+   "expect": {
+    "kind": "saveProgram"
+   }
+  },
+  {
+   "n": "К-013",
+   "phrase": "сохрани в мои тренировки",
+   "state": "active",
+   "expect": {
+    "kind": "saveProgram"
+   }
+  },
+  {
+   "n": "К-014",
+   "phrase": "сохрани эту тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "saveProgram"
+   }
+  },
+  {
+   "n": "К-015",
+   "phrase": "сохрани тренировку как программу",
+   "state": "active",
+   "expect": {
+    "kind": "saveProgram"
+   }
+  },
+  {
+   "n": "К-016",
+   "phrase": "запомни эту тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "saveProgram"
+   }
+  },
+  {
+   "n": "К-017",
+   "phrase": "Сохрани, пожалуйста, как программу",
+   "state": "active",
+   "expect": {
+    "kind": "saveProgram"
+   }
+  },
+  {
+   "n": "К-018",
+   "phrase": "начни мою тренировку Грудь",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-chest",
+    "query": "грудь"
+   }
+  },
+  {
+   "n": "К-019",
+   "phrase": "запусти программу ноги",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": null,
+    "options": [
+     "tpl-legs",
+     "tpl-legs2"
+    ]
+   }
+  },
+  {
+   "n": "К-020",
+   "phrase": "давай мою спину",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-back"
+   }
+  },
+  {
+   "n": "К-021",
+   "phrase": "начни тренировку спина",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-back"
+   }
+  },
+  {
+   "n": "К-022",
+   "phrase": "начни мою тренировку на грудь",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-chest"
+   }
+  },
+  {
+   "n": "К-023",
+   "phrase": "запусти мою грудную тренировку",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-chest"
+   }
+  },
+  {
+   "n": "К-024",
+   "phrase": "начни мою тренировку ноги и ягодицы",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": "tpl-legs2"
+   }
+  },
+  {
+   "n": "К-025",
+   "phrase": "начни мою тренировку ног",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": null,
+    "options": [
+     "tpl-legs",
+     "tpl-legs2"
+    ]
+   }
+  },
+  {
+   "n": "К-026",
+   "phrase": "начни мою тренировку фулбоди",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram",
+    "templateId": null,
+    "options": []
+   }
+  },
+  {
+   "n": "К-027",
+   "phrase": "начни тренировку: жим 4 подхода",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "К-028",
+   "phrase": "начни тренировку",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "К-029",
+   "phrase": "начни тренировку: жим лёжа, 4 подхода, перерыв 3 минуты",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "К-030",
+   "phrase": "давай жим 80 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-031",
+   "phrase": "пауза",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "К-032",
+   "phrase": "поставь на паузу",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "К-033",
+   "phrase": "стоп тренировка",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "К-034",
+   "phrase": "приостанови",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "К-035",
+   "phrase": "поставь тренировку на паузу",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "К-036",
+   "phrase": "приостанови тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "К-037",
+   "phrase": "продолжаем",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "К-038",
+   "phrase": "продолжить тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "К-039",
+   "phrase": "сними с паузы",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "К-040",
+   "phrase": "поехали дальше",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "К-041",
+   "phrase": "продолжай",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "К-042",
+   "phrase": "сними тренировку с паузы",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "К-043",
+   "phrase": "пауза между подходами 2 минуты",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 120
+   }
+  },
+  {
+   "n": "К-044",
+   "phrase": "пауза 90 секунд",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "К-045",
+   "phrase": "начал в 19:00, а не в 20",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "start",
+    "time": "19:00"
+   }
+  },
+  {
+   "n": "К-046",
+   "phrase": "тренировка началась в 7 утра",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "start",
+    "time": "07:00"
+   }
+  },
+  {
+   "n": "К-047",
+   "phrase": "начал в полвосьмого",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "start",
+    "time": "07:30"
+   }
+  },
+  {
+   "n": "К-048",
+   "phrase": "закончил в 21:30",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "end",
+    "time": "21:30"
+   }
+  },
+  {
+   "n": "К-049",
+   "phrase": "тренировка была час десять",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "duration",
+    "minutes": 70
+   }
+  },
+  {
+   "n": "К-050",
+   "phrase": "длительность 45 минут",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "duration",
+    "minutes": 45
+   }
+  },
+  {
+   "n": "К-051",
+   "phrase": "начал в 7 вечера",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "start",
+    "time": "19:00"
+   }
+  },
+  {
+   "n": "К-052",
+   "phrase": "закончил в девять вечера",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "end",
+    "time": "21:00"
+   }
+  },
+  {
+   "n": "К-053",
+   "phrase": "тренировка длилась полтора часа",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "duration",
+    "minutes": 90
+   }
+  },
+  {
+   "n": "К-054",
+   "phrase": "тренировка заняла 50 минут",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "duration",
+    "minutes": 50
+   }
+  },
+  {
+   "n": "К-055",
+   "phrase": "начал не в 20, а в 19:30",
+   "state": "active",
+   "expect": {
+    "kind": "editTime",
+    "field": "start",
+    "time": "19:30"
+   }
+  },
+  {
+   "n": "К-056",
+   "phrase": "начал с 60 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-057",
+   "phrase": "убери жим из тренировки",
+   "state": "active",
+   "expect": {
+    "kind": "removeExercise",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "К-058",
+   "phrase": "удали упражнение жим",
+   "state": "active",
+   "expect": {
+    "kind": "removeExercise",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "К-059",
+   "phrase": "жим не делаю, убери",
+   "state": "active",
+   "expect": {
+    "kind": "removeExercise",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "К-060",
+   "phrase": "удали присед",
+   "state": "active",
+   "expect": {
+    "kind": "removeExercise",
+    "exercise": "присед"
+   }
+  },
+  {
+   "n": "К-061",
+   "phrase": "убери подтягивания из тренировки",
+   "state": "active",
+   "expect": {
+    "kind": "removeExercise",
+    "exercise": "подтягивания"
+   }
+  },
+  {
+   "n": "К-062",
+   "phrase": "удали упражнение",
+   "state": "active",
+   "expect": {
+    "kind": "ask",
+    "question": "Какое упражнение убрать?"
+   }
+  },
+  {
+   "n": "К-063",
+   "phrase": "убери из тренировки жим лёжа",
+   "state": "active",
+   "expect": {
+    "kind": "removeExercise",
+    "exercise": "жим лёжа"
+   }
+  },
+  {
+   "n": "К-064",
+   "phrase": "убери последний",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-065",
+   "phrase": "убери последний подход",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-066",
+   "phrase": "удали подход",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-067",
+   "phrase": "поменяй жим на присед",
+   "state": "active",
+   "from": "жим",
+   "to": "присед",
+   "expect": {
+    "kind": "replaceExercise"
+   }
+  },
+  {
+   "n": "К-068",
+   "phrase": "замени жим на жим гантелей",
+   "state": "active",
+   "from": "жим",
+   "to": "жим гантелей",
+   "expect": {
+    "kind": "replaceExercise"
+   }
+  },
+  {
+   "n": "К-069",
+   "phrase": "вместо жима присед",
+   "state": "active",
+   "from": "жим",
+   "to": "присед",
+   "expect": {
+    "kind": "replaceExercise"
+   }
+  },
+  {
+   "n": "К-070",
+   "phrase": "замени присед на жим",
+   "state": "active",
+   "from": "присед",
+   "to": "жим",
+   "expect": {
+    "kind": "replaceExercise"
+   }
+  },
+  {
+   "n": "К-071",
+   "phrase": "поменяй жим на подтягивания",
+   "state": "active",
+   "from": "жим",
+   "to": "подтягивания",
+   "expect": {
+    "kind": "replaceExercise"
+   }
+  },
+  {
+   "n": "К-072",
+   "phrase": "присед вместо жима",
+   "state": "active",
+   "from": "жим",
+   "to": "присед",
+   "expect": {
+    "kind": "replaceExercise"
+   }
+  },
+  {
+   "n": "К-073",
+   "phrase": "замени упражнение жим на присед",
+   "state": "active",
+   "from": "жим",
+   "to": "присед",
+   "expect": {
+    "kind": "replaceExercise"
+   }
+  },
+  {
+   "n": "К-074",
+   "phrase": "не жим, а присед",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-075",
+   "phrase": "отдых 3 минуты",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 180
+   }
+  },
+  {
+   "n": "К-076",
+   "phrase": "перерыв 90 секунд",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "К-077",
+   "phrase": "отдыхаю полторы минуты",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "К-078",
+   "phrase": "перерыв 2:30",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 150
+   }
+  },
+  {
+   "n": "К-079",
+   "phrase": "перерыв на жиме 2 минуты",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 120,
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "К-080",
+   "phrase": "жим 80 на 8, отдых 2 минуты",
+   "state": "active",
+   "expect": {
+    "kind": "record",
+    "next": {
+     "kind": "rest",
+     "seconds": 120
+    }
+   }
+  },
+  {
+   "n": "К-081",
+   "phrase": "отдых 2 минуты",
+   "state": "none",
+   "expect": {
+    "kind": "rest",
+    "seconds": 120
+   }
+  },
+  {
+   "n": "К-082",
+   "phrase": "перерыв три минуты",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 180
+   }
+  },
+  {
+   "n": "К-083",
+   "phrase": "отдых минуту",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 60
+   }
+  },
+  {
+   "n": "К-084",
+   "phrase": "перерыв 2 минуты 30 секунд",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 150
+   }
+  },
+  {
+   "n": "К-085",
+   "phrase": "отдых 3",
+   "state": "active",
+   "expect": {
+    "kind": "rest",
+    "seconds": 180
+   }
+  },
+  {
+   "n": "К-086",
+   "phrase": "покажи историю жима",
+   "state": "active",
+   "expect": {
+    "kind": "history",
+    "ask": "last",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "К-087",
+   "phrase": "сколько я жал в прошлый раз",
+   "state": "active",
+   "expect": {
+    "kind": "history",
+    "ask": "last",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "К-088",
+   "phrase": "что было на приседе в прошлый раз",
+   "state": "active",
+   "expect": {
+    "kind": "history",
+    "ask": "last",
+    "exercise": "присед"
+   }
+  },
+  {
+   "n": "К-089",
+   "phrase": "мой рекорд в жиме",
+   "state": "none",
+   "expect": {
+    "kind": "history",
+    "ask": "best",
+    "exercise": "жим"
+   }
+  },
+  {
+   "n": "К-090",
+   "phrase": "лучший подход в подтягиваниях",
+   "state": "none",
+   "expect": {
+    "kind": "history",
+    "ask": "best",
+    "exercise": "подтягивания"
+   }
+  },
+  {
+   "n": "К-091",
+   "phrase": "покажи историю",
+   "state": "active",
+   "expect": {
+    "kind": "history",
+    "ask": "last",
+    "exerciseId": "barbell-bench-press"
+   }
+  },
+  {
+   "n": "К-092",
+   "phrase": "покажи историю",
+   "state": "none",
+   "expect": {
+    "kind": "ask",
+    "question": "Историю какого упражнения показать?"
+   }
+  },
+  {
+   "n": "К-093",
+   "phrase": "какой у меня рекорд в приседе",
+   "state": "active",
+   "expect": {
+    "kind": "history",
+    "ask": "best",
+    "exercise": "присед"
+   }
+  },
+  {
+   "n": "К-094",
+   "phrase": "история подтягиваний",
+   "state": "none",
+   "expect": {
+    "kind": "history",
+    "ask": "last",
+    "exercise": "подтягивания"
+   }
+  },
+  {
+   "n": "К-095",
+   "phrase": "как в прошлый раз",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-096",
+   "phrase": "поставь таймер на 2 минуты",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "countdown",
+    "seconds": 120
+   }
+  },
+  {
+   "n": "К-097",
+   "phrase": "засеки 5 минут",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "countdown",
+    "seconds": 300
+   }
+  },
+  {
+   "n": "К-098",
+   "phrase": "таймер 90 секунд",
+   "state": "none",
+   "expect": {
+    "kind": "timer",
+    "mode": "countdown",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "К-099",
+   "phrase": "включи секундомер",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "stopwatch"
+   }
+  },
+  {
+   "n": "К-100",
+   "phrase": "запусти секундомер",
+   "state": "none",
+   "expect": {
+    "kind": "timer",
+    "mode": "stopwatch"
+   }
+  },
+  {
+   "n": "К-101",
+   "phrase": "останови таймер",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "stop"
+   }
+  },
+  {
+   "n": "К-102",
+   "phrase": "стоп таймер",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "stop"
+   }
+  },
+  {
+   "n": "К-103",
+   "phrase": "выключи секундомер",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "stop"
+   }
+  },
+  {
+   "n": "К-104",
+   "phrase": "таймер на полторы минуты",
+   "state": "active",
+   "expect": {
+    "kind": "timer",
+    "mode": "countdown",
+    "seconds": 90
+   }
+  },
+  {
+   "n": "К-105",
+   "phrase": "мой вес 80",
+   "state": "active",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "weight",
+      "value": 80
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-106",
+   "phrase": "вешу 79,5",
+   "state": "active",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "weight",
+      "value": 79.5
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-107",
+   "phrase": "вес тела 81",
+   "state": "active",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "weight",
+      "value": 81
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-108",
+   "phrase": "утром весил 80.4",
+   "state": "none",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "weight",
+      "value": 80.4
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-109",
+   "phrase": "талия 82",
+   "state": "none",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "waist",
+      "value": 82
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-110",
+   "phrase": "талия 82, грудь 100",
+   "state": "active",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "waist",
+      "value": 82
+     },
+     {
+      "key": "chest",
+      "value": 100
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-111",
+   "phrase": "обхват бедра 58",
+   "state": "none",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "thighR",
+      "value": 58
+     },
+     {
+      "key": "thighL",
+      "value": 58
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-112",
+   "phrase": "бицепс 36",
+   "state": "none",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "bicepsR",
+      "value": 36
+     },
+     {
+      "key": "bicepsL",
+      "value": 36
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-113",
+   "phrase": "правый бицепс 37",
+   "state": "none",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "bicepsR",
+      "value": 37
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-114",
+   "phrase": "вес 85",
+   "state": "none",
+   "expect": {
+    "kind": "measure",
+    "items": [
+     {
+      "key": "weight",
+      "value": 85
+     }
+    ]
+   }
+  },
+  {
+   "n": "К-115",
+   "phrase": "вес 85",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-116",
+   "phrase": "вес был 85",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-117",
+   "phrase": "вес 85 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-118",
+   "phrase": "грудь",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-119",
+   "phrase": "на грудь",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-120",
+   "phrase": "жим на грудь",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-121",
+   "phrase": "запланируй на завтра в 8",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "relative": "tomorrow",
+    "time": "08:00",
+    "move": false
+   }
+  },
+  {
+   "n": "К-122",
+   "phrase": "поставь тренировку Грудь на понедельник в 19:00",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "templateId": "tpl-chest",
+    "weekday": 1,
+    "time": "19:00",
+    "move": false
+   }
+  },
+  {
+   "n": "К-123",
+   "phrase": "запиши в расписание ноги на пятницу",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "templateId": null,
+    "query": "ноги",
+    "weekday": 5,
+    "time": null
+   }
+  },
+  {
+   "n": "К-124",
+   "phrase": "перенеси завтрашнюю тренировку на 9",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "move": true,
+    "relative": "tomorrow",
+    "time": "09:00"
+   }
+  },
+  {
+   "n": "К-125",
+   "phrase": "запланируй на 25 декабря в 18:30",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "day": "12-25",
+    "time": "18:30"
+   }
+  },
+  {
+   "n": "К-126",
+   "phrase": "запланируй спину на среду в 7 утра",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "templateId": "tpl-back",
+    "weekday": 3,
+    "time": "07:00"
+   }
+  },
+  {
+   "n": "К-127",
+   "phrase": "запланируй тренировку на послезавтра",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "relative": "aftertomorrow",
+    "time": null
+   }
+  },
+  {
+   "n": "К-128",
+   "phrase": "запланируй на завтра в 8 вечера",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "relative": "tomorrow",
+    "time": "20:00"
+   }
+  },
+  {
+   "n": "К-129",
+   "phrase": "перенеси тренировку на субботу",
+   "state": "none",
+   "expect": {
+    "kind": "schedule",
+    "move": true,
+    "weekday": 6
+   }
+  },
+  {
+   "n": "К-130",
+   "phrase": "жим 80 на 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-131",
+   "phrase": "ещё пять",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-132",
+   "phrase": "нет, восемь",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-133",
+   "phrase": "отмени",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-134",
+   "phrase": "присед 100 на 5",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-135",
+   "phrase": "подтянулся 10 раз",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-136",
+   "phrase": "3 по 10",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-137",
+   "phrase": "жим 60х10",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-138",
+   "phrase": "планка 2 минуты",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-139",
+   "phrase": "накинул 10",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-140",
+   "phrase": "бег 5 км за 30 минут",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "К-141",
+   "phrase": "ещё 10",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-142",
+   "phrase": "повтори",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-143",
+   "phrase": "жим лёжа 4 подхода по 8",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-144",
+   "phrase": "отжимания 20",
+   "state": "none",
+   "expect": null
+  },
+  {
+   "n": "К-145",
+   "phrase": "разминка 40 на 10",
+   "state": "active",
+   "expect": null
+  },
+  {
+   "n": "К-146",
+   "phrase": "гантели по 16 на 12",
+   "state": "active",
+   "expect": null
+  }
+ ]
+}
