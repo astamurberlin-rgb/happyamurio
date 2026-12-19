@@ -135,7 +135,7 @@ function setDone(s,P,h){
  const plan=/ как в плане | по плану | как (?:за)?планир\S* /.test(P),named=has(P,SETS);
  const id=h.exerciseIn(squeeze(left.replace(/как в плане|по плану|как (?:за)?планир\S*/g,' ')))||null;
  if(/ (сними|снять|убери|убрать) /.test(P)&&/ (отметк\S*|галочк\S*|птичк\S*) /.test(P))return {kind:'s2_setDone',done:false,exerciseId:id,index:idx};
- const verb=/ (отмет\S*|засчитай|зачти|сделал\S*|выполнил\S*|закрыл\S*) /.test(P)||/ (?:подход|сет) (?:сделан|выполнен|готов|закрыт) /.test(P);
+ const verb=/ (отмет\S*|засчитай|зачти|сделал\S*|выполнил\S*|закрыл\S*|закончил\S*|завершил\S*|доделал\S*) /.test(P)||/ (?:подход|сет) (?:сделан|выполнен|готов|закрыт|закончен|завершен) /.test(P);   // «закончил подход» — отметка, дальше сам идёт перерыв, если он стоит (Астамур 19.12.2026)
  if((named&&verb)||(plan&&(verb||named)))return {kind:'s2_setDone',done:true,exerciseId:id,index:idx};
  return null;
 }

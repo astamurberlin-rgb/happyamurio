@@ -675,6 +675,42 @@
    "phrase": "отмени",
    "state": "active",
    "expect": null
+  },
+  {
+   "n": "S2-901",
+   "phrase": "закончил подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   }
+  },
+  {
+   "n": "S2-902",
+   "phrase": "подход закончен",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   }
+  },
+  {
+   "n": "S2-903",
+   "phrase": "закончил второй подход",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   }
+  },
+  {
+   "n": "S2-904",
+   "phrase": "завершил подход в жиме",
+   "state": "active",
+   "expect": {
+    "kind": "s2_setDone",
+    "done": true
+   }
   }
  ]
 }
