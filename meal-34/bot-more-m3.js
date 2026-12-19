@@ -367,7 +367,7 @@ var M={id:'m3',match:match,
     S.m3=S.m3||{}; var k=a[2], id=a.slice(3).join(':'), st=S.m3, c, x;
     switch(k){
       case 'photo': el('mlCam').click(); return null;
-      case 'clear': setTimeout(function(){ el('chatClear').click() },0); return null;
+      case 'clear': setTimeout(function(){ if(typeof clearChat==='function') clearChat() },0); return null;   // кнопки «Очистить» больше нет (19.12.2026)
       case 'go': go(a[3]==='settings'?'settings':'day'); return null;
       case 'day': return dayShow(a[3]);
       case 'sec': openSec(id); return null;

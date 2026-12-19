@@ -1,9 +1,16 @@
-/* The header and existing meal selector stay accessible as the chat scrolls. */
-.screen[data-screen="chat"].on {display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
-.screen[data-screen="chat"] > :not(.mlChat) {flex-shrink:0}
+/* Чат во весь экран (Астамур 19.12.2026): переписка уходит под зону часов и под строку ввода с меню, ровных обрезов нет.
+   Сверху закрыта только безопасная зона iPhone, ниже переписка мягко тает на --happy-size-chat-fade; шапки нет — одна чёрточка.
+   Снизу место под строку ввода и меню, чтобы последнее сообщение вставало над строкой ввода. */
+.screen[data-screen="chat"].on {display:block;position:relative;overflow:hidden;padding:0}
+.screen[data-screen="chat"] > .top {display:none}
+.screen[data-screen="chat"] > .grip {position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);margin:0;z-index:2}
 #chatMeals {gap:6px}
 #chatMeals .chip {padding-inline:12px;min-height:44px}
-#mlChat {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 0 calc(166px + env(safe-area-inset-bottom));scrollbar-width:none}
+#mlChat {position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+  padding:calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)) var(--happy-space-20)
+          calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom,0px) + var(--composer-height,58px) + var(--happy-space-16));
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)));
+          mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)))}
 #mlChat > * {flex-shrink:0}
 .mrSearch {margin-top:12px}
 .mrField {display:flex;align-items:center;gap:8px;min-height:44px;margin-inline:6px;padding-inline:12px 2px;background:rgba(255,255,255,.94);border-radius:12px;color:#0b4f7c}
