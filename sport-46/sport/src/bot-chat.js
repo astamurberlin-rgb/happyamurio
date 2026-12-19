@@ -252,7 +252,7 @@
      if(x.reps!=null)parts.push('по '+x.reps);if(x.weight!=null)parts.push(x.weight+(typeof isStepLoad==='function'&&isStepLoad(x.exerciseId)?' ступ.':' кг'));if(x.seconds!=null)parts.push(clock(x.seconds));
      if(x.rest!=null)parts.push('перерыв '+clock(x.rest));line(box,parts.join(' · '));}
     if(action.missing?.length)hint(box,'В справочнике нет: «'+action.missing.join('», «')+'»');
-    if(made.length)hint(box,'Говори подходы, например «60 на 10». Закончить — «Завершить» в тренировке.');
+    if(made.length)hint(box,'Говори подходы, например «60 на 10». Закончить — «закончи тренировку».');
     withUndo(box,'Отменить');
     return;
    }
