@@ -71,6 +71,8 @@ var TEXT={
   periodMiss:'Период не разобрал, показываю за всё время. Можно так: «за месяц», «в октябре», «с 1 по 15 октября».',
   /* «с начала лечения» (Астамур, 19.12.2026): даты начала нет в записях — ответ за всё время, первой строкой откуда счёт */
   treatStart:'Считаю с первой записи. Если лечение началось позже, назови дату, например «с 1 сентября».',
+  /* «с начала лечения» (Астамур, 19.12.2026): начало — первый день, когда отмечено лекарство */
+  treatFrom:'Считаю с %d: в этот день впервые отмечено «%t».',
   /* понята только часть периода («с сентября до ноября»): ответ сам называет дни, которые взяты */
   periodPart:'Период разобрал не полностью.',
   /* сразу после ответа назван только период, и он не понят («а за выходные»); и первая строка уточнения, когда ответ остаётся
@@ -1042,7 +1044,21 @@ function make(env){
      Уточнение (нужен ctx): {ask:'trend'} (динамика того, о чём шёл разговор) · {ask:'why'} · {ask:'days'} · {ask:'more'} · {ask:'periods'} · {ask:'detail'} · {ask:'period',period} · {ask:'periodMiss'} (назван только период, и он не понят) · {ask:'section',sk} ·
        {ask:'scale',mk,follow:true} · {ask:'mark',fid,follow:true} · {ask:'unknown',said,follow:true} · {ask:'advice'} · {ask:'good'} · {ask:'norm'}.
      Вернёт null, если ответить нечем: тогда фраза идёт дальше по обычным правилам бота. */
+  /* «с начала лечения» без своей даты (Астамур, 19.12.2026): начало — первый день, когда отмечено лекарство
+     (отметка со словом о лекарстве или лечении, не тег пропуска); такой отметки нет — ответ за всё время со строкой treatStart */
+  var TREAT_ASKS=['scale','pair','mark','top','freq','trend'];
+  function treatFrom(){
+    if(!env.isMed) return null;
+    var best=null;
+    env.features('day').forEach(function(f){
+      if(f.group==='meal'||!env.isMed(f.name)||env.isSkip&&env.isSkip(f.name)) return;
+      for(var i=0;i<f.raw.length&&(!best||i<best.i);i++) if(f.raw[i]===true||f.raw[i]>0){best={i:i,name:f.name};break}
+    });
+    return best;
+  }
   function answer(q,ctx){
+    var tr=q&&q.treat&&!q.period&&TREAT_ASKS.indexOf(q.ask)>=0?treatFrom():null,treat=q&&q.treat&&!q.period;
+    if(tr&&tr.i>0){var q2={};for(var k in q) q2[k]=q[k];q2.period={kind:'dates',from:env.dates[tr.i],to:env.today};q=q2}
     var r=respond(q,ctx);
     /* вопрос про один день («почему сегодня…»): по одному дню сравнивать нечего, говорим это первой строкой */
     if(r&&r.ctx&&q&&q.oneDay&&['scale','pair','mark','top'].indexOf(q.ask)>=0) r.lines=[TEXT.oneDay].concat(r.lines);
@@ -1054,7 +1070,7 @@ function make(env){
        ответ остаётся за период разговора: тогда слов «показываю за всё время» в строке нет, период называет сам ответ */
     if(r&&q&&q.periodMiss&&(r.ctx?['scale','pair','mark','top','freq','period','section'].indexOf(q.ask)>=0:r.buttons.length&&['choose','unknown','helps'].indexOf(q.ask)>=0))
       r.lines=[q.periodMiss==='part'?TEXT.periodPart:r.ctx&&r.ctx.period&&r.ctx.period.kind!=='all'?TEXT.periodAsk:TEXT.periodMiss].concat(r.lines);
-    if(r&&r.ctx&&q&&q.treat&&!q.period&&['scale','pair','mark','top','freq','trend'].indexOf(q.ask)>=0) r.lines=[TEXT.treatStart].concat(r.lines);
+    if(r&&r.ctx&&treat&&TREAT_ASKS.indexOf(q.ask)>=0) r.lines=[tr?TEXT.treatFrom.replace('%d',dt(tr.i)).replace('%t',tr.name):TEXT.treatStart].concat(r.lines);
     /* ответ кончается вопросом человеку («О какой шкале рассказать?», «Какой раздел взять?»), и под ним есть кнопки-варианты:
        на «нет», «не надо», «никакой» бот ответит «Хорошо.», а не станет искать в этих словах отметку */
     if(r&&!r.offer&&/\?$/.test(r.lines[r.lines.length-1])&&r.buttons.some(function(b){return !b.q.open})) r.asks=true;

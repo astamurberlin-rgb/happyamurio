@@ -2352,6 +2352,8 @@ function dayLinks(){
   var D=DayLinksData.make({db:DB,today:todayISO(),cntVal:cntVal,mealMin:mealMin,markV:markV,secHasScale:secHasScale,mealFeats:mealFeats,mealSeries:mealSeries});
   // Отметка о лекарстве или лечении (слова — в словаре бота): под ответом идёт строка про врача.
   D.isMed=function(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.links; return !!(W&&W.med&&W.med.test(String(name).toLowerCase().replace(/ё/g,'е'))) };
+  // Тег пропуска («Пропустил лекарство») — не начало лечения (Астамур, 19.12.2026).
+  D.isSkip=function(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.skip; return !!(W&&W.tag&&W.tag.test(String(name).toLowerCase().replace(/ё/g,'е'))) };
   return {data:D,answers:DayLinksAnswers.make(D)};
 }
 /* Кнопка бота «Открыть «Связи»»: экран открывается на том же виде, о котором шёл разговор. */
