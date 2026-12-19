@@ -1,0 +1,31 @@
+{
+ "find": [
+  ["выпил ибупрофен", "ibuprofen"],
+  ["нурофен от головы", "ibuprofen"],
+  ["took ibuprofen", "ibuprofen"],
+  ["tomé paracetamol", "paracetamol"],
+  ["Ibuprofen genommen", "ibuprofen"],
+  ["выпил парацетамол", "paracetamol"],
+  ["выпила ламотриджин утром", "lamotrigin"],
+  ["приняла метформин", "metformin"],
+  ["took my sertraline", "sertralin"],
+  ["выпил но-шпу", "drotaverin"],
+  ["аспирин после обеда", "acetylsalicyl"],
+  ["omeprazol tomado", "omeprazol"],
+  ["L-Thyroxin genommen", "levothyrox"],
+  ["выпил витамин д", ""],
+  ["амоксициллин второй день", "amoxicill"]
+ ],
+ "none": [
+  "выпил вечерние таблетки",
+  "купил витамины",
+  "таблетку",
+  "купил пачку",
+  "выпил чай",
+  "выпил кофе с молоком",
+  "сходил на тренировку",
+  "took a walk",
+  "tomé agua",
+  "Wasser getrunken"
+ ]
+}

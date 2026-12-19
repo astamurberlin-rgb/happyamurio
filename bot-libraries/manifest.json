@@ -1,0 +1,28 @@
+{
+ "schema": "amurio.bot-libraries.v1",
+ "revision": "2026-12-19.1",
+ "updated": "2026-12-19",
+ "libraries": {
+  "core": {
+   "file": "core-1.0.0.json",
+   "version": "1.0.0",
+   "bytes": 43384,
+   "sha256": "fa9e4ac0e7c5c31fb7a5a44de814acb88b209859b09b13bd4946d26666ece0cf",
+   "count": 33
+  },
+  "situations": {
+   "file": "situations-1.0.0.json",
+   "version": "1.0.0",
+   "bytes": 298876,
+   "sha256": "bd89b73733159f5219b41ffb204823c5185f0cf699157f296e80e982db88ddcc",
+   "count": 120
+  },
+  "medicines": {
+   "file": "medicines-1.0.0.json",
+   "version": "1.0.0",
+   "bytes": 488598,
+   "sha256": "678451aae2fe7f41be2186ca7c2be41bc1231743026822a8621b9f9b187ecdda",
+   "count": 550
+  }
+ }
+}
