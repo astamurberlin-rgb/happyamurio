@@ -382,6 +382,11 @@ Deno.serve(async (req) => {
   if (b.mode === "web") return webAnswer(b, key, reply);
   if (b.mode === "tts") return tts(b, reply);
   if (b.mode === "stt") return stt(b, reply);
+  if (b.mode === "label") {   // разбор этикетки по фото: Haiku только читает, считает приложение; фото в журнал не пишутся
+    if (who !== "user") return reply({ error: "unauthorized" }, 401);   // ключ копии виден в коде страницы, дневного предела у фото пока нет
+    const { labelTurn } = await import("./label.ts");
+    return labelTurn(b.images, { key, model: MODEL, effort: EFFORT, price: PRICE, reply });
+  }
   if (b.mode === "spend") {   // свои расходы Amurio: сегодня и за месяц, по прейскуранту (supabase/meal_ai_spend.sql, 11.12.2026)
     if (!callerId) return reply({ error: "invalid" }, 400);
     try { return reply(await rpc("meal_ai_spend_me", { u: callerId })); } catch { return reply({ error: "journal_unreachable" }, 503); }
