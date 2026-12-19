@@ -36,6 +36,7 @@
    · основной цвет страницы на это время — тот же цвет низа (проба Астамура в Safari 02.12.2026: одной полосы, лежавшей
      под экранами, телефону не хватило — зона осталась основного цвета). Пометка data-happy-kb-strip-only на <html>
      оставляет одну полосу — так пробуют, хватает ли её.
+   В чате под клавиатурой (data-happy-kb-bar) — только основной цвет страницы, без полосы (19.12.2026).
    Так только на главном экране. Когда поверх открыт лист или другой слой, и там, где главного экрана с пометкой нет
    (Sport), цвет не трогаем: зону красит сам телефон.
    Цвет считается из фона, который сейчас на странице (свой у приложения или выбранная тема), — настраивать нечего.
@@ -184,8 +185,12 @@
   // ── цвет под страницей ──
   let strip = null, painted = [];
   function floor(on) {
-    const color = on && document.body && !beneath && bare() ? floorColor() : '';
+    // Чат под клавиатурой (строка ввода с пометкой data-happy-kb-bar): основной цвет страницы — цвет низа фона, без полосы.
+    // Иначе телефон красил зону вокруг клавиатуры основным цветом страницы — в Meal бордовая накладка (Астамур 19.12.2026).
+    // Полосу не кладём: она легла бы поперёк переписки над клавиатурой. Последнее слово — за пробой на iPhone.
+    const color = on && document.body && (stay || !beneath && bare()) ? floorColor() : '';
     if (strip && color === strip.style.backgroundColor) return;
+    if (!strip && color && painted.length && color === root.style.backgroundColor) return;
     // Полоса ставится заново при каждой смене цвета: цвет у неё телефон читает в момент появления.
     strip?.remove();
     strip = null;
@@ -194,7 +199,7 @@
     }
     painted = [];
     if (!color) return;
-    if (!root.hasAttribute('data-happy-kb-strip-only')) {
+    if (stay || !root.hasAttribute('data-happy-kb-strip-only')) {
       // Цвет кладётся под картинку фона, поэтому на вид страница не меняется. Где фон задан одним цветом без картинки
       // (у <body> при выбранной теме он прозрачный), не трогаем — иначе закрасили бы сам фон.
       for (const el of [root, document.body]) {
@@ -203,6 +208,7 @@
         el.style.setProperty('background-color', color, 'important');
       }
     }
+    if (stay) return;
     strip = document.createElement('div');
     strip.className = 'happy-kb-floor';
     strip.setAttribute('aria-hidden', 'true');
