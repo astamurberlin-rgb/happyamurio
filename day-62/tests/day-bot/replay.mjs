@@ -197,7 +197,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   }
   if(profile==='links')c.DB.days=linksDiary(js('isoOf'));
   js('saveNow()');
-  for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...['more-d1'].filter(n=>fs.existsSync(path.join(root,'day-bot',n+'.js'))),'chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
+  for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
   const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));};
   const grab=()=>thread.children.filter(n=>!n.className.includes('dc-mine')).map(n=>({
     text:[n.own,...n.nodes.filter(x=>x.tag==='strong').map(x=>x.textContent)].join(' / '),
