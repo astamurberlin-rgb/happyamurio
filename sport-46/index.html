@@ -14430,6 +14430,9 @@ const COMBAT_FITS={'combat-speed-bag':'Бокс','combat-double-end-bag':'Бок
  "exercises": [
   {"id": "ez-triceps-extension", "group": "triceps", "all": [["французск"]]},
   {"id": "ez-triceps-extension", "group": "triceps", "all": [["французск"], ["жим"]]},
+  {"id": "machine-outdoor-leg-press", "group": "legpress", "all": [["жим", "=жал", "=жала", "=жму"], ["уличн", "на улиц"], ["ног", "ногами"]]},
+  {"id": "machine-outdoor-chest-press", "group": "bench", "all": [["жим", "=жал", "=жала", "=жму"], ["уличн", "на улиц"], ["груд"]]},
+  {"id": "machine-outdoor-bench-press", "group": "bench", "all": [["жим", "=жал", "=жала", "=жму"], ["уличн", "на улиц"]]},
   {"id": "machine-leg-press", "group": "legpress", "all": [["=лег", "ножн"], ["пресс"]]},
   {"id": "dumbbell-incline-press", "group": "bench", "all": [["жим", "=жал", "=жала", "=жму"], ["гантел"], ["наклон"]]},
   {"id": "dumbbell-seated-press", "group": "ohp", "all": [["жим", "=жал", "=жала", "=жму"], ["гантел"], ["сидя", "сид"]]},
@@ -14557,6 +14560,10 @@ const COMBAT_FITS={'combat-speed-bag':'Бокс','combat-double-end-bag':'Бок
  ],
 
  "intents": {
+  "plan": "(?:^|\\s)(?:начни|начинай|начнем|начинаем|начать|запусти|запускай|запустить|создай|создать|собери|сделай|давай|старт|стартуй|новая|новую)\\b.*\\bтрениров|^трениров\\S*\\s*(?:¦|на сегодня)",
+  "planAdd": "^(?:(?:и|еще|а) )*(?:добавь|добавить|добавим|запланируй|план)\\b",
+  "planNote": "Запуск тренировки по фразе (Астамур 19.12.2026, карточка «Да, как в разборе»): «начни тренировку: жим лёжа на уличном, 4 подхода, перерыв 3 минуты». Тренировка начинается (или берётся идущая), упражнения добавляются с пустыми подходами и перерывом. «добавь подтягивания 3 подхода» — в идущую тренировку.",
+  "rest": "(?:^| )(?:перерыв\\S*|отдых\\S*|отдыхать|отдыхаю|пауз\\S*)(?: (?:между|меж) (?:подходами|сетами))?(?: (?:по|в))? (\\d+(?:\\.\\d+)?)(?: (мин\\S*|сек\\S*|с))?|(?:^| )(\\d+(?:\\.\\d+)?) (мин\\S*|сек\\S*) (?:перерыв\\S*|отдых\\S*|пауз\\S*)",
   "help": "(?:^|\\s)(?:ты|вы)?\\s*(?:можешь|умеешь|можете|умеете)\\b|^что ты (?:можешь|умеешь)|^помощь$|^как (?:тобой )?пользоваться|^(?:а )?можно\\b",
   "helpNote": "«Да. Скажи…» — только если спросили про запись подходов (helpTopics); на остальные «ты можешь …?» — предложение записать подход (задание, 6.6).",
   "question": "^(?:а |ну |и )?(?:какой|какая|какое|какие|каким|сколько|что|чего|когда|почему|зачем|где|кто|который|стоит ли|надо ли|нужно ли|как (?:мне|правильно|лучше|надо|нужно|делать|часто))\\b",
@@ -14574,6 +14581,9 @@ const COMBAT_FITS={'combat-speed-bag':'Бокс','combat-double-end-bag':'Бок
  },
 
  "replies": {
+  "planStarted": "Начал тренировку",
+  "planAdded": "Добавил",
+  "planEmpty": "Начал тренировку. Говори подходы, например «присед 60 на 10».",
   "notFound": "В справочнике нет",
   "createOwn": "Создать своё",
   "refuse": "Я записываю подходы в тренировку.",
@@ -14824,9 +14834,14 @@ const hasAny=v=>['weight','reps','seconds','distance'].some(k=>v[k]!=null&&!(k==
 
 /* ---------- Контекст: текущая тренировка, история ---------- */
 function lib(ctx,id){return (ctx.library||[]).find(e=>e.id===id)||(ctx.own||[]).find(e=>e.id===id)||null;}
-function currentExercise(ctx){
+function currentExercise(ctx,advance){
  const w=ctx.active;if(!w||!w.exercises.length)return null;
- if(ctx.lastExerciseIndex!=null&&w.exercises[ctx.lastExerciseIndex])return w.exercises[ctx.lastExerciseIndex];
+ if(ctx.lastExerciseIndex!=null&&w.exercises[ctx.lastExerciseIndex]){
+  const e=w.exercises[ctx.lastExerciseIndex];
+  // запланированная тренировка (19.12.2026): все подходы упражнения отмечены, у следующего есть пустые — число без названия идёт туда; «ещё 10» — по-прежнему сюда
+  if(advance&&e.sets.length&&e.sets.every(s=>s.done)){const n=w.exercises.slice(ctx.lastExerciseIndex+1).find(x=>x.sets.length&&x.sets.some(s=>!s.done)&&!x.sets.some(s=>s.done));if(n)return n;}
+  return e;
+ }
  for(let i=w.exercises.length-1;i>=0;i--)if(w.exercises[i].sets.some(s=>s.done))return w.exercises[i];
  return w.exercises[w.exercises.length-1];
 }
@@ -14878,6 +14893,9 @@ function parse(text,ctx={}){
  const str=textOf(tokens),I=W().intents,R=W().replies;
  const B='(?:(?<![\\p{L}\\d])(?=[\\p{L}\\d])|(?<=[\\p{L}\\d])(?![\\p{L}\\d]))';
  const re=k=>new RegExp(I[k].replaceAll('\\b',B),'u');
+
+ // запуск тренировки по фразе (19.12.2026): «начни тренировку: жим лёжа на уличном, 4 подхода, перерыв 3 минуты»
+ if(re('plan').test(str)||(re('planAdd').test(str)&&/подход|сет/.test(str)))return plan(s,ctx);
 
  // ответ на вопрос бота: голое число (или число с единицей)
  const idle=new Set(W().fillers);
@@ -14965,7 +14983,7 @@ function parse(text,ctx={}){
   const l=findLibrary(tokens,ctx);
   if(l&&l.ids.length===1)exerciseId=l.ids[0];else if(l)libraryAmbiguous=l.ids.slice(0,3);
  }
- const cur=currentExercise(ctx);
+ const cur=currentExercise(ctx,!re('more').test(str));
  // хват или вид подтягиваний без слова «подтягивания» — к текущему упражнению из семейства
  if(!exerciseId&&cur&&groupOf(cur.id)==='pullup'){
   for(const mod of W().pullUpModifiers){if(anyStem(tokens,mod.stems)&&(!mod.and||anyStem(tokens,mod.and))){exerciseId=mod.id;rule={id:mod.id,score:2,rule:{all:[mod.stems,mod.and||[]]}};break;}}
@@ -15036,6 +15054,33 @@ function parse(text,ctx={}){
  return out;
 }
 
+/* Запуск тренировки: куски фразы через запятую, «потом», «затем», «и» — упражнение начинает новый пункт; число подходов,
+   повторы, вес и перерыв относятся к своему пункту. Перерыв назван один раз — для всех пунктов. Без единицы: до 10 — минуты. */
+function plan(s,ctx){
+ const I=W().intents,REST=new RegExp(I.rest,'u');
+ const drop=new RegExp('(?:^| )(?:начни|начинай|начнем|начинаем|начать|запусти|запускай|запустить|создай|создать|собери|сделай|давай|старт|стартуй|новая|новую|мне|пожалуйста|добавь|добавить|добавим|запланируй|план|тренировку|тренировка|тренировки|на сегодня|с|со)(?= |$)','gu');
+ const chunks=s.split(/ ¦ | потом | затем | после этого | и /).map(x=>x.trim()).filter(Boolean);
+ const items=[],missing=[];let rests=[],cur=null;
+ for(const raw of chunks){
+  let tokens=tokenize(raw.replace(drop,' ').replace(/\s+/g,' ').trim());if(!tokens.length)continue;
+  let str=textOf(tokens),rest=null;const m=str.match(REST);
+  if(m){const n=Number(m[1]??m[3]),u=(m[2]??m[4]??'');rest=Math.round(/^сек|^с$/.test(u)?n:/^мин/.test(u)?n*60:n<=10?n*60:n);str=(str.slice(0,m.index)+' '+str.slice(m.index+m[0].length)).trim();tokens=tokenize(str);rests.push(rest);}
+  const own=findOwn(tokens,ctx),rule=own?null:findRule(tokens),l=own||rule?null:findLibrary(tokens,ctx);
+  const id=own?.id||rule?.id||(l&&l.ids[0])||null;
+  if(id){cur={exerciseId:id,sets:null,rest,weight:null,reps:null,seconds:null,distance:null};items.push(cur);}
+  else if(tokens.some(t=>t.n==null&&t.t.length>=3&&!/^(подход|сет|раз|по|на|кг|мин|сек)/.test(t.t))&&!tokens.some(t=>/^(подход|сет)/.test(t.t))){missing.push(textOf(tokens));continue;}
+  if(!cur){continue;}
+  if(rest!=null)cur.rest=rest;
+  const v=readValues(tokens,lib(ctx,cur.exerciseId)?.profile,null);
+  const nsets=tokens.findIndex(t=>/^(подход|сет)/.test(t.t));
+  if(nsets>0&&tokens[nsets-1].n!=null)cur.sets=tokens[nsets-1].n;else if(v.sets!=null)cur.sets=v.sets;
+  for(const k of ['weight','reps','seconds','distance'])if(v[k]!=null)cur[k]=v[k];
+ }
+ if(rests.length===1)for(const x of items)if(x.rest==null)x.rest=rests[0];
+ for(const x of items){if(x.sets!=null)x.sets=Math.max(1,Math.min(20,Math.round(x.sets)));}
+ return {kind:'plan',start:!ctx.active,items,missing};
+}
+
 /* ---------- Выполнение на простой модели (для проверки и для экрана) ----------
    В приложении то же действие идёт через настоящие функции: отметка подхода — toggleWorkoutSetDone, новый подход — addWorkoutSet,
    новое упражнение — pickExercise, пустая тренировка — startWorkout. Здесь — та же логика на обычных объектах. */
@@ -15096,6 +15141,18 @@ function apply(state,action,ctx){
    if(!slot){slot={...clone(prev||{}),done:false};e.sets.push(slot);}
    slot.weight=(prev?.weight??slot.weight??0)+action.delta;return state;
   }
+  case 'plan':{
+   log();state.pending=null;
+   if(!state.active)state.active={exercises:[],startedByBot:true};
+   let first=null;
+   for(const x of action.items){
+    const n=x.sets||3,set={weight:x.weight,reps:x.reps,seconds:x.seconds,distance:x.distance,restSeconds:x.rest,done:false};
+    state.active.exercises.push({id:x.exerciseId,sets:Array.from({length:n},()=>({...set}))});
+    if(first==null)first=state.active.exercises.length-1;
+   }
+   if(first!=null)state.lastExerciseIndex=first;
+   return state;
+  }
   case 'ask':{state.pending=action.pending||null;state.reply=action.question;return state;}
   default:state.reply=action.reply||null;return state;
  }
@@ -15107,9 +15164,10 @@ function confirmLine(action,ctx,sets=action.sets){
  if(action.kind!=='record')return '';
  const e=lib(ctx,action.exerciseId),s=sets[0]||{},parts=[];
  const n=sets.length;
- const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+s.weight+' кг':'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?s.distance/1000+' км':s.distance+' м'):'';
+ const U=e?.step?' ступ.':' кг';   // уличный тренажёр со шкалой — ступени (Sport 46.20)
+ const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+s.weight+U:'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?s.distance/1000+' км':s.distance+' м'):'';
  const core=[w,r].filter(Boolean).join(' × ');
- const one=x=>[x.weight>0?(x.added?'+':'')+x.weight+' кг':'',x.reps!=null?String(x.reps):'',x.seconds!=null&&x.reps==null?Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0'):''].filter(Boolean).join(' × ')+(x.type==='warmup'?' разминка':'');
+ const one=x=>[x.weight>0?(x.added?'+':'')+x.weight+U:'',x.reps!=null?String(x.reps):'',x.seconds!=null&&x.reps==null?Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0'):''].filter(Boolean).join(' × ')+(x.type==='warmup'?' разминка':'');
  if(n>1&&sets.some(x=>one(x)!==one(s)))return (e?.name||action.exerciseId)+' · '+sets.map(one).join(', ');
  if(n>1)parts.push(n+' × '+(r||'?')+(w?' · '+w:''));else if(core)parts.push(core);
  if(d)parts.push(d);if(t)parts.push(t);if(s.perSide)parts.push('на сторону');if(s.type==='warmup')parts.push('разминка');
@@ -15260,7 +15318,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
  /* ---------- данные для разбора ---------- */
  function context(){
   const own=state.customExercises||[];
-  const library=allExercises().map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)}));
+  const library=allExercises().map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e),step:typeof isStepLoad==='function'&&isStepLoad(e.id)}));
   const history={},recentIds=[];
   const done=state.workouts.filter(w=>!w.demo).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
   for(const w of done)for(const e of w.exercises||[]){const sets=(e.sets||[]).filter(s=>s.done);if(sets.length)history[e.id]=sets;}
@@ -15297,6 +15355,27 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
   lastIndex=ei;
   return written;
  }
+ /* запуск тренировки по фразе (Астамур 19.12.2026): тренировка начинается (или берётся идущая), упражнения добавляются,
+    подходов столько, сколько назвал (не назвал — как сделал pickExercise по прошлому разу), у каждого названный перерыв */
+ function planRun(action){
+  if(!state.active){startWorkout(null);quiet();}
+  const w=state.active;let first=null;const out=[];
+  for(const x of action.items){
+   pickExercise(x.exerciseId);quiet();const ei=w.exercises.length-1,e=w.exercises[ei];
+   const n=x.sets||e.sets.length;
+   while(e.sets.length<n&&addWorkoutSet(ei));
+   while(e.sets.length>n&&!e.sets.at(-1).done)e.sets.pop();
+   for(const st of e.sets){
+    if(x.rest!=null)st.restSeconds=x.rest;
+    for(const k of ['weight','reps','seconds','distance'])if(x[k]!=null){st[k]=x[k];if(st.prevKeys)st.prevKeys=st.prevKeys.filter(p=>p!==k);}
+   }
+   if(first==null)first=ei;out.push({ei,n:e.sets.length,x});
+  }
+  if(first!=null)lastIndex=first;
+  return out;
+ }
+ const clock=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ const setsWord=n=>n+' '+(n%10===1&&n%100!==11?'подход':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'подхода':'подходов');
  /* правка, повтор, «убери», «накинул» — та же логика, что в проверке (HappySportBot.apply), на настоящей тренировке */
  function change(action,ctx){
   const model={active:state.active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,undo:[]};
@@ -15342,6 +15421,19 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
      const q=bubble(action.ask.question),unit=action.ask.field==='seconds'?' с':'';
      choices(q,(action.ask.buttons||[]).map(v=>[String(v)+unit,v]),v=>say(String(v)+(action.ask.field==='seconds'?' секунд':''),String(v)+unit));
     }
+    return;
+   }
+   case 'plan':{
+    const started=!state.active;remember();pending=null;
+    const made=planRun(action);persist();render();fold(true);
+    if(!made.length&&!started){undo.pop();bubble(action.missing?.length?'В справочнике нет: «'+action.missing.join('», «')+'»':'Тренировка уже идёт. Скажи подход, например «присед 60 на 10».');return;}
+    const box=bubble(!made.length?r.planEmpty:started?r.planStarted:r.planAdded);
+    for(const m of made){const x=m.x,parts=[nameOf(x.exerciseId),setsWord(m.n)];
+     if(x.reps!=null)parts.push('по '+x.reps);if(x.weight!=null)parts.push(x.weight+(typeof isStepLoad==='function'&&isStepLoad(x.exerciseId)?' ступ.':' кг'));if(x.seconds!=null)parts.push(clock(x.seconds));
+     if(x.rest!=null)parts.push('перерыв '+clock(x.rest));line(box,parts.join(' · '));}
+    if(action.missing?.length)hint(box,'В справочнике нет: «'+action.missing.join('», «')+'»');
+    if(made.length)hint(box,'Говори подходы, например «60 на 10». Закончить — «Завершить» в тренировке.');
+    withUndo(box,'Отменить');
     return;
    }
    case 'edit':case 'copy':case 'remove':case 'nextWeight':{
@@ -15418,7 +15510,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;
  /* голос телефона; меры словами: «60 кг» — «60 килограммов», «×» — «на» */
  function ruVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang));const r=x=>/premium|высок/i.test(x.name)?2:/enhanced|улучш/i.test(x.name)?1:0;return v.sort((a,b)=>r(b)-r(a))[0]||null;}catch{return null;}}
  function kg(n){const k=Math.round(+n)%100,d=k%10;return k>10&&k<20?'килограммов':d===1&&!/[.,]/.test(n)?'килограмм':d>=2&&d<=4?'килограмма':'килограммов';}
- function spoken(t){return String(t).replace(/(\d+(?:[.,]\d+)?)\s*кг/g,(a,n)=>n+' '+kg(n)).replace(/\s*×\s*/g,' на ').replace(/\s*·\s*/g,', ').slice(0,320);}
+ function spoken(t){return String(t).replace(/(\d+(?:[.,]\d+)?)\s*кг/g,(a,n)=>n+' '+kg(n)).replace(/(\d+(?:[.,]\d+)?)\s*ступ\./g,'$1 ступени').replace(/\s*×\s*/g,' на ').replace(/\s*·\s*/g,', ').slice(0,320);}
  function say(text,next){
   if(!text||!window.speechSynthesis){next&&next();return;}
   stage('Отвечаю…');

@@ -15,7 +15,7 @@
  /* голос телефона; меры словами: «60 кг» — «60 килограммов», «×» — «на» */
  function ruVoice(){try{const v=speechSynthesis.getVoices().filter(x=>/^ru/i.test(x.lang));const r=x=>/premium|высок/i.test(x.name)?2:/enhanced|улучш/i.test(x.name)?1:0;return v.sort((a,b)=>r(b)-r(a))[0]||null;}catch{return null;}}
  function kg(n){const k=Math.round(+n)%100,d=k%10;return k>10&&k<20?'килограммов':d===1&&!/[.,]/.test(n)?'килограмм':d>=2&&d<=4?'килограмма':'килограммов';}
- function spoken(t){return String(t).replace(/(\d+(?:[.,]\d+)?)\s*кг/g,(a,n)=>n+' '+kg(n)).replace(/\s*×\s*/g,' на ').replace(/\s*·\s*/g,', ').slice(0,320);}
+ function spoken(t){return String(t).replace(/(\d+(?:[.,]\d+)?)\s*кг/g,(a,n)=>n+' '+kg(n)).replace(/(\d+(?:[.,]\d+)?)\s*ступ\./g,'$1 ступени').replace(/\s*×\s*/g,' на ').replace(/\s*·\s*/g,', ').slice(0,320);}
  function say(text,next){
   if(!text||!window.speechSynthesis){next&&next();return;}
   stage('Отвечаю…');

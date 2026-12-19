@@ -24,7 +24,7 @@ const categoryOf=(a,state)=>{
  if(a.kind==='notFound')return 'нет в справочнике';
  if(['refuse','help','advice','offer'].includes(a.kind))return 'вне рамок';
  if(a.kind==='ask'||a.ask||(a.kind==='record'&&!a.exerciseId))return 'вопрос';
- if(['record','edit','copy','remove','undo','nextWeight'].includes(a.kind))return 'верно';
+ if(['record','edit','copy','remove','undo','nextWeight','plan'].includes(a.kind))return 'верно';
  return 'ошибка';
 };
 const fmtSet=s=>[s.weight!=null&&s.weight!==0?(s.added?'+':'')+s.weight+' кг':null,s.reps!=null?s.reps+' раз':null,s.seconds!=null?s.seconds+' с':null,s.distance!=null?s.distance+' м':null,s.type==='warmup'?'разминка':null,s.perSide?'на сторону':null].filter(Boolean).join(' ')||'пусто';
@@ -54,6 +54,7 @@ for(const c of data.cases){
  if(x.buttons&&JSON.stringify(action.ask?.buttons||[])!==JSON.stringify(x.buttons))problems.push(`кнопки ${JSON.stringify(action.ask?.buttons||[])}, ждали ${JSON.stringify(x.buttons)}`);
  if(x.reply&&state.reply!==x.reply)problems.push(`ответ «${state.reply}», ждали «${x.reply}»`);
  if(x.next){const slot=ex?.sets.find(s=>!s.done);for(const [k,v] of Object.entries(x.next))if(slot?.[k]!==v)problems.push(`следующий подход ${k}=${slot?.[k]}, ждали ${v}`);}
+ if(x.planned){const open=(ex?.sets||[]).filter(s=>!s.done);if(open.length!==x.planned.sets)problems.push(`пустых подходов ${open.length}, ждали ${x.planned.sets}`);if(x.planned.rest!==undefined&&open.some(s=>s.restSeconds!==x.planned.rest))problems.push(`перерыв ${open.map(s=>s.restSeconds).join(',')}, ждали ${x.planned.rest}`);if(x.planned.reps!==undefined&&open.some(s=>s.reps!==x.planned.reps))problems.push(`повторы ${open.map(s=>s.reps).join(',')}, ждали ${x.planned.reps}`);if(x.planned.exercises!=null&&state.active?.exercises.length!==x.planned.exercises)problems.push(`упражнений ${state.active?.exercises.length}, ждали ${x.planned.exercises}`);}
  if(x.startedByBot&&!state.active?.startedByBot)problems.push('пустая тренировка не начата');
  if(x.absent&&state.active?.exercises.some(e=>e.id===x.absent))problems.push(`${x.absent} осталось в тренировке`);
  if(x.noWorkout&&state.active)problems.push('тренировка осталась');

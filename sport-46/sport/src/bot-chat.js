@@ -137,7 +137,7 @@
  /* ---------- данные для разбора ---------- */
  function context(){
   const own=state.customExercises||[];
-  const library=allExercises().map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)}));
+  const library=allExercises().map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e),step:typeof isStepLoad==='function'&&isStepLoad(e.id)}));
   const history={},recentIds=[];
   const done=state.workouts.filter(w=>!w.demo).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
   for(const w of done)for(const e of w.exercises||[]){const sets=(e.sets||[]).filter(s=>s.done);if(sets.length)history[e.id]=sets;}
@@ -174,6 +174,27 @@
   lastIndex=ei;
   return written;
  }
+ /* запуск тренировки по фразе (Астамур 19.12.2026): тренировка начинается (или берётся идущая), упражнения добавляются,
+    подходов столько, сколько назвал (не назвал — как сделал pickExercise по прошлому разу), у каждого названный перерыв */
+ function planRun(action){
+  if(!state.active){startWorkout(null);quiet();}
+  const w=state.active;let first=null;const out=[];
+  for(const x of action.items){
+   pickExercise(x.exerciseId);quiet();const ei=w.exercises.length-1,e=w.exercises[ei];
+   const n=x.sets||e.sets.length;
+   while(e.sets.length<n&&addWorkoutSet(ei));
+   while(e.sets.length>n&&!e.sets.at(-1).done)e.sets.pop();
+   for(const st of e.sets){
+    if(x.rest!=null)st.restSeconds=x.rest;
+    for(const k of ['weight','reps','seconds','distance'])if(x[k]!=null){st[k]=x[k];if(st.prevKeys)st.prevKeys=st.prevKeys.filter(p=>p!==k);}
+   }
+   if(first==null)first=ei;out.push({ei,n:e.sets.length,x});
+  }
+  if(first!=null)lastIndex=first;
+  return out;
+ }
+ const clock=sec=>Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0');
+ const setsWord=n=>n+' '+(n%10===1&&n%100!==11?'подход':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'подхода':'подходов');
  /* правка, повтор, «убери», «накинул» — та же логика, что в проверке (HappySportBot.apply), на настоящей тренировке */
  function change(action,ctx){
   const model={active:state.active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,undo:[]};
@@ -219,6 +240,19 @@
      const q=bubble(action.ask.question),unit=action.ask.field==='seconds'?' с':'';
      choices(q,(action.ask.buttons||[]).map(v=>[String(v)+unit,v]),v=>say(String(v)+(action.ask.field==='seconds'?' секунд':''),String(v)+unit));
     }
+    return;
+   }
+   case 'plan':{
+    const started=!state.active;remember();pending=null;
+    const made=planRun(action);persist();render();fold(true);
+    if(!made.length&&!started){undo.pop();bubble(action.missing?.length?'В справочнике нет: «'+action.missing.join('», «')+'»':'Тренировка уже идёт. Скажи подход, например «присед 60 на 10».');return;}
+    const box=bubble(!made.length?r.planEmpty:started?r.planStarted:r.planAdded);
+    for(const m of made){const x=m.x,parts=[nameOf(x.exerciseId),setsWord(m.n)];
+     if(x.reps!=null)parts.push('по '+x.reps);if(x.weight!=null)parts.push(x.weight+(typeof isStepLoad==='function'&&isStepLoad(x.exerciseId)?' ступ.':' кг'));if(x.seconds!=null)parts.push(clock(x.seconds));
+     if(x.rest!=null)parts.push('перерыв '+clock(x.rest));line(box,parts.join(' · '));}
+    if(action.missing?.length)hint(box,'В справочнике нет: «'+action.missing.join('», «')+'»');
+    if(made.length)hint(box,'Говори подходы, например «60 на 10». Закончить — «Завершить» в тренировке.');
+    withUndo(box,'Отменить');
     return;
    }
    case 'edit':case 'copy':case 'remove':case 'nextWeight':{

@@ -233,9 +233,14 @@ const hasAny=v=>['weight','reps','seconds','distance'].some(k=>v[k]!=null&&!(k==
 
 /* ---------- Контекст: текущая тренировка, история ---------- */
 function lib(ctx,id){return (ctx.library||[]).find(e=>e.id===id)||(ctx.own||[]).find(e=>e.id===id)||null;}
-function currentExercise(ctx){
+function currentExercise(ctx,advance){
  const w=ctx.active;if(!w||!w.exercises.length)return null;
- if(ctx.lastExerciseIndex!=null&&w.exercises[ctx.lastExerciseIndex])return w.exercises[ctx.lastExerciseIndex];
+ if(ctx.lastExerciseIndex!=null&&w.exercises[ctx.lastExerciseIndex]){
+  const e=w.exercises[ctx.lastExerciseIndex];
+  // запланированная тренировка (19.12.2026): все подходы упражнения отмечены, у следующего есть пустые — число без названия идёт туда; «ещё 10» — по-прежнему сюда
+  if(advance&&e.sets.length&&e.sets.every(s=>s.done)){const n=w.exercises.slice(ctx.lastExerciseIndex+1).find(x=>x.sets.length&&x.sets.some(s=>!s.done)&&!x.sets.some(s=>s.done));if(n)return n;}
+  return e;
+ }
  for(let i=w.exercises.length-1;i>=0;i--)if(w.exercises[i].sets.some(s=>s.done))return w.exercises[i];
  return w.exercises[w.exercises.length-1];
 }
@@ -287,6 +292,9 @@ function parse(text,ctx={}){
  const str=textOf(tokens),I=W().intents,R=W().replies;
  const B='(?:(?<![\\p{L}\\d])(?=[\\p{L}\\d])|(?<=[\\p{L}\\d])(?![\\p{L}\\d]))';
  const re=k=>new RegExp(I[k].replaceAll('\\b',B),'u');
+
+ // запуск тренировки по фразе (19.12.2026): «начни тренировку: жим лёжа на уличном, 4 подхода, перерыв 3 минуты»
+ if(re('plan').test(str)||(re('planAdd').test(str)&&/подход|сет/.test(str)))return plan(s,ctx);
 
  // ответ на вопрос бота: голое число (или число с единицей)
  const idle=new Set(W().fillers);
@@ -374,7 +382,7 @@ function parse(text,ctx={}){
   const l=findLibrary(tokens,ctx);
   if(l&&l.ids.length===1)exerciseId=l.ids[0];else if(l)libraryAmbiguous=l.ids.slice(0,3);
  }
- const cur=currentExercise(ctx);
+ const cur=currentExercise(ctx,!re('more').test(str));
  // хват или вид подтягиваний без слова «подтягивания» — к текущему упражнению из семейства
  if(!exerciseId&&cur&&groupOf(cur.id)==='pullup'){
   for(const mod of W().pullUpModifiers){if(anyStem(tokens,mod.stems)&&(!mod.and||anyStem(tokens,mod.and))){exerciseId=mod.id;rule={id:mod.id,score:2,rule:{all:[mod.stems,mod.and||[]]}};break;}}
@@ -445,6 +453,33 @@ function parse(text,ctx={}){
  return out;
 }
 
+/* Запуск тренировки: куски фразы через запятую, «потом», «затем», «и» — упражнение начинает новый пункт; число подходов,
+   повторы, вес и перерыв относятся к своему пункту. Перерыв назван один раз — для всех пунктов. Без единицы: до 10 — минуты. */
+function plan(s,ctx){
+ const I=W().intents,REST=new RegExp(I.rest,'u');
+ const drop=new RegExp('(?:^| )(?:начни|начинай|начнем|начинаем|начать|запусти|запускай|запустить|создай|создать|собери|сделай|давай|старт|стартуй|новая|новую|мне|пожалуйста|добавь|добавить|добавим|запланируй|план|тренировку|тренировка|тренировки|на сегодня|с|со)(?= |$)','gu');
+ const chunks=s.split(/ ¦ | потом | затем | после этого | и /).map(x=>x.trim()).filter(Boolean);
+ const items=[],missing=[];let rests=[],cur=null;
+ for(const raw of chunks){
+  let tokens=tokenize(raw.replace(drop,' ').replace(/\s+/g,' ').trim());if(!tokens.length)continue;
+  let str=textOf(tokens),rest=null;const m=str.match(REST);
+  if(m){const n=Number(m[1]??m[3]),u=(m[2]??m[4]??'');rest=Math.round(/^сек|^с$/.test(u)?n:/^мин/.test(u)?n*60:n<=10?n*60:n);str=(str.slice(0,m.index)+' '+str.slice(m.index+m[0].length)).trim();tokens=tokenize(str);rests.push(rest);}
+  const own=findOwn(tokens,ctx),rule=own?null:findRule(tokens),l=own||rule?null:findLibrary(tokens,ctx);
+  const id=own?.id||rule?.id||(l&&l.ids[0])||null;
+  if(id){cur={exerciseId:id,sets:null,rest,weight:null,reps:null,seconds:null,distance:null};items.push(cur);}
+  else if(tokens.some(t=>t.n==null&&t.t.length>=3&&!/^(подход|сет|раз|по|на|кг|мин|сек)/.test(t.t))&&!tokens.some(t=>/^(подход|сет)/.test(t.t))){missing.push(textOf(tokens));continue;}
+  if(!cur){continue;}
+  if(rest!=null)cur.rest=rest;
+  const v=readValues(tokens,lib(ctx,cur.exerciseId)?.profile,null);
+  const nsets=tokens.findIndex(t=>/^(подход|сет)/.test(t.t));
+  if(nsets>0&&tokens[nsets-1].n!=null)cur.sets=tokens[nsets-1].n;else if(v.sets!=null)cur.sets=v.sets;
+  for(const k of ['weight','reps','seconds','distance'])if(v[k]!=null)cur[k]=v[k];
+ }
+ if(rests.length===1)for(const x of items)if(x.rest==null)x.rest=rests[0];
+ for(const x of items){if(x.sets!=null)x.sets=Math.max(1,Math.min(20,Math.round(x.sets)));}
+ return {kind:'plan',start:!ctx.active,items,missing};
+}
+
 /* ---------- Выполнение на простой модели (для проверки и для экрана) ----------
    В приложении то же действие идёт через настоящие функции: отметка подхода — toggleWorkoutSetDone, новый подход — addWorkoutSet,
    новое упражнение — pickExercise, пустая тренировка — startWorkout. Здесь — та же логика на обычных объектах. */
@@ -505,6 +540,18 @@ function apply(state,action,ctx){
    if(!slot){slot={...clone(prev||{}),done:false};e.sets.push(slot);}
    slot.weight=(prev?.weight??slot.weight??0)+action.delta;return state;
   }
+  case 'plan':{
+   log();state.pending=null;
+   if(!state.active)state.active={exercises:[],startedByBot:true};
+   let first=null;
+   for(const x of action.items){
+    const n=x.sets||3,set={weight:x.weight,reps:x.reps,seconds:x.seconds,distance:x.distance,restSeconds:x.rest,done:false};
+    state.active.exercises.push({id:x.exerciseId,sets:Array.from({length:n},()=>({...set}))});
+    if(first==null)first=state.active.exercises.length-1;
+   }
+   if(first!=null)state.lastExerciseIndex=first;
+   return state;
+  }
   case 'ask':{state.pending=action.pending||null;state.reply=action.question;return state;}
   default:state.reply=action.reply||null;return state;
  }
@@ -516,9 +563,10 @@ function confirmLine(action,ctx,sets=action.sets){
  if(action.kind!=='record')return '';
  const e=lib(ctx,action.exerciseId),s=sets[0]||{},parts=[];
  const n=sets.length;
- const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+s.weight+' кг':'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?s.distance/1000+' км':s.distance+' м'):'';
+ const U=e?.step?' ступ.':' кг';   // уличный тренажёр со шкалой — ступени (Sport 46.20)
+ const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+s.weight+U:'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?s.distance/1000+' км':s.distance+' м'):'';
  const core=[w,r].filter(Boolean).join(' × ');
- const one=x=>[x.weight>0?(x.added?'+':'')+x.weight+' кг':'',x.reps!=null?String(x.reps):'',x.seconds!=null&&x.reps==null?Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0'):''].filter(Boolean).join(' × ')+(x.type==='warmup'?' разминка':'');
+ const one=x=>[x.weight>0?(x.added?'+':'')+x.weight+U:'',x.reps!=null?String(x.reps):'',x.seconds!=null&&x.reps==null?Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0'):''].filter(Boolean).join(' × ')+(x.type==='warmup'?' разминка':'');
  if(n>1&&sets.some(x=>one(x)!==one(s)))return (e?.name||action.exerciseId)+' · '+sets.map(one).join(', ');
  if(n>1)parts.push(n+' × '+(r||'?')+(w?' · '+w:''));else if(core)parts.push(core);
  if(d)parts.push(d);if(t)parts.push(t);if(s.perSide)parts.push('на сторону');if(s.type==='warmup')parts.push('разминка');
