@@ -89,7 +89,9 @@ var CAL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="
 var PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 function zoneLine(){
   var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
-  try{var part=function(n){return (new Intl.DateTimeFormat('ru-RU',{timeZone:z||undefined,timeZoneName:n}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0]||{}).value||''};
+  /* название пояса — на языке интерфейса («Москва» в русском, «Moscow» в английском), Астамур 20.12.2026 */
+  var L=(root.HappyI18n&&root.HappyI18n.lang)||'ru',loc={ru:'ru-RU',en:'en-US',de:'de-DE',es:'es-ES'}[L]||'ru-RU';
+  try{var part=function(n){return (new Intl.DateTimeFormat(loc,{timeZone:z||undefined,timeZoneName:n}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0]||{}).value||''};
     return 'Время телефона · '+part('longGeneric').split(',')[0]+' · '+part('shortOffset')}catch(e){return 'Время телефона'}
 }
 /* черточки дней (Астамур 20.12.2026: «вместо квадратиков черточки вертикальные»): слева начало, справа конец */
@@ -187,7 +189,7 @@ function mediaHTML(){
   }).join('');
 }
 function noteHTML(o){
-  return '<div class="dp-goalcap"><span>Заметка</span></div>'+
+  return '<span class="ob-lbl ob-sec ob-notecap">Заметка</span>'+
     '<div class="card ob-noteed"><textarea id="obsNoteText" class="ob-notetext" data-happy-grow rows="3" maxlength="4000" placeholder="Зачем наблюдение, что проверяешь">'+esc(o&&o.note||'')+'</textarea>'+
     '<div class="ob-media" id="obsMedia"></div><div class="ob-rec" id="obsRec" role="status"></div>'+
     '<div class="jd-toolbar ob-tools">'+
@@ -234,7 +236,7 @@ function open(id){
     '<label class="ob-when"><span class="ob-lbl">Начало · дата и время</span><input type="datetime-local" name="a" value="'+esc(a)+'"></label>'+
     '<label class="ob-when"><span class="ob-lbl">Конец · дата и время</span><input type="datetime-local" name="b" value="'+esc(b)+'"></label>'+
     '<p class="ob-zone">'+esc(zoneLine())+'</p><p class="ob-err" id="obsErr" hidden></p>'+
-    '<div class="dp-goalcap"><span>Цель наблюдения</span></div><div class="dp-goal care-book-drum" id="obsGoal"></div>'+
+    '<span class="ob-lbl ob-sec">Цель наблюдения</span><div class="dp-goal care-book-drum" id="obsGoal"></div>'+
     '<div id="obsNote">'+noteHTML(o)+'</div>'+
     '<button type="submit" class="btn solid ob-save">'+(o?'Сохранить':'Начать')+'</button>'+
     (o?'<button type="button" class="btn care-danger ob-del" data-obs-del="'+esc(o.id)+'">Удалить наблюдение</button>':'')+'</form>';

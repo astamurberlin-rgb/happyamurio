@@ -34,7 +34,7 @@
 .ob-seg{display:flex!important;width:100%;margin-top:16px}
 .ob-seg button{flex:1 1 0}
 .ob-form .ob-when{display:block;margin:14px 0 0;font-size:inherit;font-weight:inherit}
-.ob-form .ob-lbl{display:block;margin:0 0 7px;font-size:14px;font-weight:600}
+.ob-form .ob-lbl{display:block;margin:0 0 7px;font-size:14px;font-weight:600;line-height:20px}
 .ob-form .ob-when .hf-date::after{display:none}
 .ob-zone{margin:10px 2px 0;font-size:14px;line-height:1.5;text-align:center;color:var(--muted)}
 .ob-err{margin:8px 2px 0;font-size:14px;text-align:center;color:var(--happy-ink)}
@@ -53,9 +53,13 @@
 .ob-th:focus-within .ob-caret{display:none}
 @keyframes obBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ob-caret{animation:none}}
-.ob-form .dp-goalcap{margin-top:22px}
+/* один вид подписей во всём листе — как «Начало · дата и время» (14 · 600, от левого края поля); Астамур 20.12.2026 */
+.ob-form .ob-sec{margin:22px 0 7px}
+.ob-form .dp-goal.hf-drum{margin-top:7px}
+/* под барабаном — его нижняя строка: заметка встаёт ближе, без лишней пустоты, когда выбрана последняя строка */
+.ob-form .ob-notecap{margin-top:8px}
 /* заметка — как редактор дневника: поле в карточке, ниже вложения и строка значков (фото, голос, файл) */
-.ob-noteed{margin:8px 0 0;padding:12px 14px 6px!important}
+.ob-noteed{margin:0;padding:12px 14px 6px!important}
 .ob-form textarea.ob-notetext{display:block;width:100%;min-height:72px;margin:0;padding:0;box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;
   font:inherit;font-size:16px;line-height:1.45;color:var(--happy-ink,#fff);resize:none}
 .ob-form textarea.ob-notetext::placeholder{color:var(--muted)}
