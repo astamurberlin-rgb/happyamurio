@@ -37,6 +37,7 @@
      под экранами, телефону не хватило — зона осталась основного цвета). Пометка data-happy-kb-strip-only на <html>
      оставляет одну полосу — так пробуют, хватает ли её.
    В чате под клавиатурой (data-happy-kb-bar) — только основной цвет страницы, без полосы (19.12.2026).
+   На iOS 26 полоска со стрелками и галочкой лежит поверх страницы: строка ввода чата стоит выше неё (GLASS_BAR, 20.12.2026).
    Так только на главном экране. Когда поверх открыт лист или другой слой, и там, где главного экрана с пометкой нет
    (Sport), цвет не трогаем: зону красит сам телефон.
    Цвет считается из фона, который сейчас на странице (свой у приложения или выбранная тема), — настраивать нечего.
@@ -51,6 +52,16 @@
   const SETTLE_MS = 900;         // за это время клавиатура успевает выехать и сообщить о себе
   const LEAVE_MS = 150;          // курсор ушёл из поля — нижняя зона начинает возвращаться почти сразу; пауза только на переход между полями
   const KEYBOARD_MIN = 150;      // меньшее сжатие — не клавиатура (панели браузера, окно просмотра во весь экран и обратно)
+  // iOS 26: полоска со стрелками и галочкой над клавиатурой стала плавающей и лежит поверх страницы — телефон не вычитает
+  // её из видимой части, и строка ввода чата оказывалась под ней (снимок Астамура с пробной копии, 20.12.2026). Спрятать
+  // полоску из кода страницы нельзя, поэтому строку ввода ставим выше на её высоту (по снимку — 58 точек вместе с зазором).
+  const GLASS_BAR = (() => {
+    const ua = navigator.userAgent || '';
+    const ios = /iP(hone|od|ad)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!ios) return 0;
+    const version = ua.match(/Version\/(\d+)/);   // Safari пишет свою версию; значок «Домой» её не пишет — там версия системы (на iOS 26 она застыла на 18_6)
+    return (version ? +version[1] >= 26 : /OS (1[89]|[2-9]\d)_/.test(ua)) ? 58 : 0;
+  })();
 
   let lowered = false, watch = 0, releaseTimer = 0, tappedAt = 0, leftAt = 0, pending = 0, typing = false;
   let tallest = window.innerHeight, tallestWidth = window.innerWidth;
@@ -146,7 +157,8 @@
       // сообщила о себе, берём её прошлую высоту (в первый раз — 45 % окна), чтобы строка ехала вверх вместе с ней.
       // Клавиатура сжала само окно (встроенное окно другого приложения) — строка ввода уже у его нижнего края, угадывать нечего.
       const waiting = !inset && performance.now() - loweredAt < GUESS_MS && tallest - window.innerHeight <= KEYBOARD_MIN;
-      const bottom = inset ? inset.bottom : waiting ? cutSeen || Math.round(root.clientHeight * 0.45) : 0;
+      const up = !!inset || waiting || tallest - window.innerHeight > KEYBOARD_MIN;
+      const bottom = (inset ? inset.bottom : waiting ? cutSeen || Math.round(root.clientHeight * 0.45) : 0) + (up ? GLASS_BAR : 0);
       root.style.setProperty('--happy-kb-top', '0px');
       root.style.setProperty('--happy-kb-bottom', bottom + 'px');
     } else if (inset && !beneath && layers().length) {
@@ -702,7 +714,7 @@
       shift: viewport ? Math.round(viewport.offsetTop) : null, top: box ? box.top : 0, bottom: box ? box.bottom : 0, held: !!inset, nudge: [nudge.top, nudge.bottom],
       seenAt: visible().map(Math.round),     // верх и низ видимой части в числах страницы
       safeTop: Math.round(safeTop()), safeTopRest: Math.round(restSafeTop), floor: strip ? strip.style.backgroundColor : '',
-      beneath, stay, pageY: Math.round(window.scrollY), restY: Math.round(restY), backs };
+      beneath, stay, glassBar: GLASS_BAR, pageY: Math.round(window.scrollY), restY: Math.round(restY), backs };
   }
   window.HappyKeyboard = { fit, state };   // fit — значение поля поменяли из кода: подогнать высоту
   const start = () => { follow(); measure(); schedule(); };
