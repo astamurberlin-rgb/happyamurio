@@ -1,0 +1,22 @@
+# Разовый прогон пакетов для общих справочников бота Amurio (функция Supabase bot-batch). Claude · 19.12.2026
+name: bot-batch
+on:
+  push:
+    branches: [bot-batch-run]
+    paths: ['bot-batch/requests/**']
+permissions:
+  contents: write
+  id-token: write
+concurrency: bot-batch
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: bot-batch-run
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node bot-batch/run.mjs
