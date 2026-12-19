@@ -226,41 +226,39 @@
   function chooseTags(date, result, sections, after = null) {
     const owner = DayData.account.current()?.uid;
     if (result.nameNeeded) {
-      const D = DayScaleWords.dose, said = result.dose || null, fill = (t, tag) => t.replace('%w', said.said).replace('%t', tag);
+      const D = DayScaleWords.dose, said = result.dose || null;
       const scope = result.location ? [result.location] : sections;
       const rowsOf = list => list.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
       function mark(choices, wide, extra) {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
-        chooseTags(date,{groups:[wide ? {choices, elsewhere:true, location:result.location} : {choices}]},sections,extra);
+        chooseTags(date,{groups:[wide ? {choices, elsewhere:true, location:result.location} : {choices}], badTime:result.badTime},sections,extra);
       }
-      // Тот же запрос уже уточняли (Астамур, 18.12.2026): отмечаем выбранный тег сразу. «Отменить» забывает выбор.
-      const known = said && DayChatMarks.doseName(said.key);
-      if (known) {
-        const here = rowsOf(scope).filter(r => r.tag === known), all = rowsOf(sections).filter(r => r.tag === known);
-        if (here.length || all.length) {
-          mark(here.length ? here : all, !here.length, () => ({
-            note:fill(D.known, known),
-            undo:() => { DayChatMarks.forgetDose(said.key); return fill(D.forgot, known); }
-          }));
-          return;
-        }
-      }
-      // Названия нет: «Не понятно, какое именно лекарство», теги человека кнопками; тег-препарат («Лекарство») — первым.
-      let rows = rowsOf(scope), wide = false;
+      // Лекарства человека (Астамур, 19.12.2026) — теги-препараты по названию («Лекарство», «Таблетки»). Одно в части дня,
+      // которая идёт сейчас (или в названном разделе), — отмечаем. Сейчас его нет, а на весь день оно одно — тоже; раздел назван,
+      // а лекарство в другом — «Где отметить?». Несколько — вопрос, прошлый выбор первой кнопкой. Выбор сам ничего не отмечает.
+      const last = said && DayChatMarks.doseName(said.key);
+      const named = new Set(rowsOf(sections).filter(r => doseTag([{tags:[r.tag]}])).map(r => r.tag));
+      const meds = list => rowsOf(list).filter(r => named.has(r.tag));
+      const nowKey = result.location ? null : nowSectionKey(date, sections);
+      const here = result.location ? meds(scope) : nowKey ? meds(sections.filter(s => s.k === nowKey)) : [];
+      const pool = here.length ? here : meds(sections);
+      let wide = !!result.location && !here.length && pool.length > 0;
+      if (pool.length && pool.every(r => r.tag === pool[0].tag)) { mark(pool, wide); return; }
+      // «Не понятно, какое именно лекарство»: кнопками — лекарства, а если их нет, теги раздела.
+      let rows = pool.length ? pool : rowsOf(scope);
       if (!rows.length && result.location) { rows = rowsOf(sections); wide = true; }
       if (!rows.length) { bubble('В этом разделе нет настроенных тегов.'); return; }
-      const first = new Set((doseTag(wide ? sections : scope) || []).map(r => r.tag));
+      const ordered = [...rows.filter(r => r.tag === last), ...rows.filter(r => r.tag !== last && named.has(r.tag)),
+        ...rows.filter(r => r.tag !== last && !named.has(r.tag))];
       const targets = new Map();
-      for (const r of [...rows.filter(r => first.has(r.tag)), ...rows.filter(r => !first.has(r.tag))]) {
+      for (const r of ordered) {
         if (!targets.has(r.tag)) targets.set(r.tag, []);
         targets.get(r.tag).push(r);
       }
-      // Выбор запоминается только после того, как галочка встала.
+      // Выбор помнится только как прошлый — первой кнопкой в следующий раз; записывается после галочки.
       const pick = tag => mark(targets.get(tag), wide, said ? () => {
-        try {
-          const memo = DayChatMarks.rememberDose(said.key, tag);
-          return {note:fill(D.saved, tag), undo:() => { memo.undo(); return fill(D.forgot, tag); }};
-        } catch (e) { return null; }
+        try { const memo = DayChatMarks.rememberDose(said.key, tag); return {undo:() => { memo.undo(); return null; }}; }
+        catch (e) { return null; }
       } : null);
       const day = date === todayISO() ? '' : ruDate(date) + ' · ';
       ask(day + D.which, [...targets.keys()].map(name => ({name, run:() => pick(name)}))
@@ -285,7 +283,8 @@
         if (receipt.undo) lastSaved = {kind:'tags', date, rows:rows.map(({section,tag}) => ({section,tag}))};
         const more = after ? after() : null;   // запомненный выбор лекарства: строка под отметкой и что забыть при отмене
         const box = bubble((receipt.undo ? 'Отмечено' : 'Уже отмечено') + ' · ' + ruDate(date));
-        for (const text of [...rows.map(({section,tag}) => section.t+' → '+tag), ...(more?.note ? [more.note] : [])]) {
+        const late = result.badTime ? DayScaleWords.tags.badTime.replace('%s', result.badTime) : null;
+        for (const text of [...rows.map(({section,tag}) => section.t+' → '+tag), ...(more?.note ? [more.note] : []), ...(late ? [late] : [])]) {
           const line=document.createElement('strong');
           line.textContent=text;
           box.append(line);
@@ -1337,7 +1336,8 @@
       const bare = tag?.unknown && DaySpeech.clean(DaySpeech.without(spoken, Object.values(DayScaleWords.dates).flat())).replace(/[.!]+$/u, '').trim();
       if (bare && DayScaleWords.dose.bare.test(bare)) {
         const verb = bare.replace(/^(?:я )?(?:уже )?/u, ''), dose = {key:verb.replace(/а$/u, ''), said:verb};
-        if (DayChatMarks.doseName(dose.key) || doseTag(yesterday ? sections : [...sections,DayChatMarks.current()])) {
+        const scopeTags = new Set((yesterday ? sections : [...sections,DayChatMarks.current()]).flatMap(s => s.tags || []));
+        if ([...DayChatMarks.doseChosen()].some(t => scopeTags.has(t)) || doseTag(yesterday ? sections : [...sections,DayChatMarks.current()])) {
           tag = {nameNeeded:true, prompt:'', location:null, dose};
         }
       }

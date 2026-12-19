@@ -823,6 +823,10 @@ const DayChatMarks = (() => {
     const tag = key && DB.doseNames && Object.hasOwn(DB.doseNames, key) ? DB.doseNames[key] : null;
     return typeof tag === 'string' && (DB.tags || []).includes(tag) ? tag : null;
   }
+  // Теги, выбранные раньше на «таблетку», «принял» (19.12.2026): голое «Принял» спрашивает, если такой тег есть.
+  function doseChosen() {
+    return new Set(Object.values(DB.doseNames || {}).filter(t => typeof t === 'string' && (DB.tags || []).includes(t)));
+  }
   function rememberDose(key, tag) {
     if (!key || !(DB.tags || []).includes(tag)) throw Error('Тега «' + tag + '» уже нет.');
     return changeSettings(['doseNames'], () => { DB.doseNames = {...(DB.doseNames || {}), [key]:tag}; });
@@ -844,5 +848,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, doseName, rememberDose, forgetDose, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, usualSection, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
+  return {available, sections, current, save, saveTags, doseName, doseChosen, rememberDose, forgetDose, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, usualSection, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
 })();

@@ -14,7 +14,7 @@ const sequential=pilot||linking||wishing||newc||own||small||appinfo||fixing||for
 const setName=pilot?'pilot':linking?'links':wishing?'wish':newc?'newcomer':own?'own':small?'small':appinfo?'appinfo':fixing?'fix':forms?'forms':dayask?'dayask':greet?'greet':gone?'gone':books?'books':wipe?'wipe':offt?'offtopic':clock?'clock':intro?'intro':apps?'apps':counting?'counters':summary?'summary':setting?'settings':scaling?'scales':listing?'taglist':homing?'home':helping?'help':deleting?'delete':editing?'edit':otherDays?'days':tagSet?'tags':timed?'time':notes?'notes':'user50';
 // Набор --pilot: нажатия по номерам фраз и фразы, после которых проверяется «Отменить».
 // «Выпил таблетку» без названия (Астамур, 18.12.2026): «Не понятно, какое именно лекарство» — кнопка тега; 38–41 — выбор запомнен.
-const PILOT_STEPS={4:'Отметить',8:'Сейчас · вяло',11:'Лекарство',14:'Лекарство',15:'Пропустить',16:'Лекарство',31:'Посмотреть',37:'Отметить'}, PILOT_UNDONE=[4,7,8,9,12,13,16,37,38,42,45,46];
+const PILOT_STEPS={4:'Отметить',8:'Сейчас · вяло',31:'Посмотреть',37:'Отметить',38:'Препарат'}, PILOT_UNDONE=[4,7,8,9,12,13,16,37,38,44,45,48,49];
 const LINKS_STEPS=fs.existsSync(path.join(here,'links.steps.json'))?JSON.parse(fs.readFileSync(path.join(here,'links.steps.json'),'utf8')):{};
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));

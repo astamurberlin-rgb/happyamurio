@@ -187,7 +187,19 @@ const DayTagSpeech = (() => {
     return groups.length && unknown.length ? {groups, unknown} : null;
   }
 
+  // «в 26:79» — такого времени нет; тег отмечается без времени (19.12.2026).
+  function badTime(raw) {
+    const m = dict.badClock.exec(raw);
+    if (!m) return null;
+    const h = +m[1], min = +m[2];
+    return min > 59 || h > 24 || (h === 24 && min > 0) ? m[1] + ':' + m[2] : null;
+  }
   function parse(raw, sections, current) {
+    const result = read(raw, sections, current), bad = result && badTime(raw);
+    if (bad) result.badTime = bad;
+    return result;
+  }
+  function read(raw, sections, current) {
     if (raw.includes('?')) return null;
     raw = raw.replace(dict.clock, ' ').replace(/\s+/g, ' ').trim();
     const all = [...sections, current].filter(Boolean);
