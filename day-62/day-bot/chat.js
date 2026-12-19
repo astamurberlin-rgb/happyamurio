@@ -3786,8 +3786,9 @@
   /* MORE_API — функции чата для модулей day-bot/more-*.js (19.12.2026). Модули дописывают сюда строки вида MORE_API.имя = выражение; */
   const MORE_API = {bubble, ask, button, undoButton, submit: raw => submit(raw, null, true)};
   /* MORE_API: дописывать ниже */
-  function moreSay(answer) {
+  function moreSay(answer, early = false) {
     for (const mod of (globalThis.DayBotMore || [])) {
+      if (!!mod.early !== early) continue;   // early — раньше вопросов о «Связях» (наблюдение, 19.12.2026)
       let action = null;
       try { action = mod.match(answer); } catch (e) { action = null; }
       if (action && mod.run(action, MORE_API, answer) !== false) return true;
@@ -3841,7 +3842,7 @@
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
       if (prior?.textReply || prior?.reply) linksCtx = null;
-      else { try { if (whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }

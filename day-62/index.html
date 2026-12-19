@@ -2353,6 +2353,8 @@ function dayLinks(){
   // Отметка о лекарстве или лечении (слова — в словаре бота): под ответом идёт строка про врача.
   D.isMed=function(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.links; return !!(W&&W.med&&W.med.test(String(name).toLowerCase().replace(/ё/g,'е'))) };
   // Тег пропуска («Пропустил лекарство») — не начало лечения (Астамур, 19.12.2026).
+  // Наблюдение (day-obs.js): о каком речь в вопросе «за наблюдение» — идущее, ближайшее или последнее.
+  D.obs=function(){ return window.DayObs?DayObs.pick(DB):null };
   D.isSkip=function(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.skip; return !!(W&&W.tag&&W.tag.test(String(name).toLowerCase().replace(/ё/g,'е'))) };
   return {data:D,answers:DayLinksAnswers.make(D)};
 }
@@ -4083,6 +4085,10 @@ function jEvents(d){
   (e.mindx||[]).forEach(function(x){ add(x.s,{dot:'#B8F2A0',title:'Осознанность',sub:(x.src||'другое приложение')+' · '+secTxt(x.sec),src:['Health','hk']}) });
   if(e.note&&String(e.note).trim()){ var nt=String(e.note).trim();
     add('',{dot:'#FFFFFF',title:'Заметка',sub:nt.length>60?nt.slice(0,58)+'…':nt,quote:nt.length>60?nt:''}) }
+  /* наблюдение (day-obs.js, Астамур 19.12.2026): в журнале — его начало и, когда настал, конец */
+  if(window.DayObs){ var obNow=DayObs.local(new Date()); DayObs.list(DB).forEach(function(o){ var nm=DayObs.label(o);
+    if(o.a.slice(0,10)===d&&o.a<=obNow) add(o.a.slice(11),{dot:'#FFFFFF',title:'Начало наблюдения',sub:(o.t?'«'+o.t.trim()+'» · ':'')+'до '+DayObs.when(o.b)});
+    if(o.b.slice(0,10)===d&&o.b<=obNow) add(o.b.slice(11),{dot:'#FFFFFF',title:'Конец наблюдения',sub:(o.t?'«'+o.t.trim()+'» · ':'')+'с '+DayObs.when(o.a)}) }) }
   L=L.concat(SelfCare.journalEvents(d));
   L.sort(function(x,y){ return x.m-y.m });
   return L;
@@ -4575,8 +4581,17 @@ function $(id){return document.getElementById(id)}
 function parse(s){var p=String(s).split('-');return new Date(+p[0],p[1]-1,+p[2])}
 var MON=['янв','февр','мар','апр','мая','июн','июл','авг','сент','окт','нояб','дек'];
 function ru(d){return d.getDate()+' '+MON[d.getMonth()]}
+/* Наблюдение в «Периоде» (day-obs.js, 19.12.2026): дни от начала до конца, но не дальше сегодня */
+function obsOf(v){var id=String(v||'').indexOf('obs:')===0?v.slice(4):null;return id&&window.DayObs?DayObs.list(DB).filter(function(o){return o.id===id})[0]||null:null}
+function obsRange(v){var o=obsOf(v);return o?DayObs.rangeOf(o,todayISO()):null}
+function obsOptions(){
+  if(!window.DayObs) return '';
+  return DayObs.list(DB).filter(function(o){return obsRange('obs:'+o.id)}).reverse().map(function(o){
+    var n=DayObs.nameOf(o);return option('obs:'+o.id,n==='Наблюдение'?'Наблюдение · '+DayObs.span(o):'Наблюдение «'+n+'»')}).join('');
+}
 function period(){
   if(S.period==='all') return {kind:'all'};
+  if(S.period.indexOf('obs:')===0){var r=obsRange(S.period);return r?{kind:'dates',from:r.from,to:r.to,obs:S.period.slice(4)}:{kind:'all'}}
   if(S.period!=='custom') return {kind:'last',n:+S.period};
   var from=isoOf(S.from),to=isoOf(S.to);
   return {kind:'dates',from:from>to?to:from,to:from>to?from:to};
@@ -4588,6 +4603,7 @@ function validate(){
   if(!marks.length){S.mode='in';S.feat=null;S.back=null}
   else if(!marks.some(function(f){return f.id===S.feat})) S.feat=marks[0].id;
   if(!S.from||!S.to){S.from=D.days[0];S.to=D.days[D.N-1]}
+  if(S.period.indexOf('obs:')===0&&!obsRange(S.period)) S.period='all';
   return scopes;
 }
 function toTop(){document.querySelector('[data-screen="links"]').scrollTop=0}
@@ -4646,7 +4662,7 @@ function drawFilters(scopes){
     $('lkScopePill').classList.toggle('fixed',scopes.length<2);
     select('lkView',S.view);
   }
-  select('lkPeriod',S.period);
+  select('lkPeriod',S.period,'<option value="all">Всё время</option><option value="30">30 дней</option><option value="14">14 дней</option>'+obsOptions()+'<option value="custom">Свой период</option>');
   $('lkDatesRow').classList.toggle('off',S.period!=='custom');
   $('lkFromTxt').textContent=ru(S.from);$('lkToTxt').textContent=ru(S.to);
   $('lkFrom').value=isoOf(S.from);$('lkTo').value=isoOf(S.to);
@@ -5018,6 +5034,7 @@ function open(v){
   if(v.fid) S.feat=v.fid;
   var p=v.period,t;
   if(!p||p.kind==='all') S.period='all';
+  else if(p.obs&&obsOf('obs:'+p.obs)) S.period='obs:'+p.obs;
   else if(p.kind==='last'&&(p.n===30||p.n===14)) S.period=String(p.n);
   else{
     S.period='custom';
@@ -5026,9 +5043,12 @@ function open(v){
   }
   resetPair();
 }
-return {paint:paint,open:open};
+/* «Связи за этот период» под наблюдением: тот же вопрос, период — наблюдение */
+function setPeriod(v){S.period=v;S.zoom=null;if(D)redraw();var f=$('lkFilters');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'})}
+return {paint:paint,open:open,period:setPeriod};
 })();
 function renderLinks(){
+  if(window.DayObs&&DayObs.paint) DayObs.paint();
   var scr=document.querySelector('[data-screen="links"]');
   if(!scr||!scr.classList.contains('on')) return;   // считаем только когда экран открыт
   LK.paint();
@@ -6347,6 +6367,8 @@ function renderAll(){
 </script>
 <!-- аудит 20.11.2026, п. 18: «Настроить тему», как в Sport — общий кусок shared/happy-theme-picker.js (вместо «Выбрать оформление») -->
 <script src="./shared/happy-theme-picker.js?v=61"></script>
+<link rel="stylesheet" href="./day-obs.css?v=62.25">
+<script src="./day-obs.js?v=62.25"></script>
 <link rel="stylesheet" href="./day-bot/chat.css?v=62.22">
 <script src="./day-bot/words.js?v=62.23"></script>
 <script src="./day-bot/parser.js?v=62.22"></script>
@@ -6359,6 +6381,7 @@ function renderAll(){
 <script src="./day-bot/more-d2.js?v=62.23"></script>
 <script src="./day-bot/more-d3.js?v=62.23"></script>
 <script src="./day-bot/more-d4.js?v=62.23"></script>
+<script src="./day-bot/more-obs.js?v=62.25"></script>
 <script src="./day-bot/chat.js?v=62.23"></script>
 <script src="./day-bot/switch.js?v=62.15"></script>
 </body>

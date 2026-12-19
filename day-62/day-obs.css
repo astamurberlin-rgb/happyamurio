@@ -1,0 +1,57 @@
+/* Amurio Day · «Наблюдение» (day-obs.js): блок в «Связях», карточка внизу главного экрана, лист с началом и концом.
+   Кубики дней — макет 1б (Астамур 19.12.2026: «клетки и в списке»). Лист — «Расписание» из Sport: полоска во всю ширину,
+   поля «Начало · дата и время» / «Конец · дата и время» (общие поля Happy, 48 / 12 / 14·600), строка часового пояса. — Claude · 19.12.2026 */
+.ob-box{margin:0 0 18px}
+.ob-list{padding:2px 16px!important}
+.ob-row{display:flex;align-items:flex-start;gap:12px;width:100%;padding:14px 0 12px;border:0;background:none;color:var(--happy-ink);font:inherit;text-align:left;cursor:pointer}
+.ob-list>.ob-row~.ob-row,.ob-list>.ob-links+.ob-row{border-top:1px solid rgba(255,255,255,.18)}
+.ob-row>span{flex:1;min-width:0}
+.ob-row b,.ob-hh b{display:block;font-size:16px;font-weight:600}
+.ob-row small,.ob-homecard small{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted)}
+.ob-row .go,.ob-hh .go{width:20px;height:20px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
+.ob-links{display:block;margin:0 0 12px;padding:4px 0;border:0;background:none;color:var(--happy-ink);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ob-empty{margin:0 2px 12px;font-size:14px;line-height:1.5;color:var(--muted)}
+.ob-create{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;min-height:56px;padding:14px 18px;margin-top:10px;border-radius:22px;
+  border:1px dashed var(--happy-dashed-line,rgba(255,255,255,.6));background:none;color:var(--happy-ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.ob-create svg{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+/* кубики: день с записями — светлый, без записей — бледный, впереди — рамка, сегодня — ободок */
+.ob-cells{display:grid;gap:3px;margin-top:10px}
+.ob-cells i{height:14px;border-radius:3px;background:rgba(255,255,255,.9)}
+.ob-cells i.no{background:rgba(255,255,255,.3)}
+.ob-cells i.fut{background:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+.ob-cells i.now{box-shadow:0 0 0 2px rgba(255,255,255,.45)}
+.ob-axis{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:12px;line-height:16px;color:var(--muted)}
+.ob-axis span:last-child{text-align:right}
+/* главный экран */
+.ob-home{margin-top:22px}
+.ob-home[hidden]{display:none}
+.ob-homecard{display:block;width:100%;box-sizing:border-box;text-align:left;color:var(--happy-ink);font:inherit;cursor:pointer}
+.ob-hh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+/* лист */
+.ob-seg{display:flex!important;width:100%;margin-top:16px}
+.ob-seg button{flex:1 1 0}
+.ob-form .ob-when{display:block;margin:14px 0 0;font-size:inherit;font-weight:inherit}
+.ob-form .ob-lbl{display:block;margin:0 0 7px;font-size:14px;font-weight:600}
+.ob-form .ob-when .hf-date::after{display:none}
+.ob-zone{margin:10px 2px 0;font-size:14px;line-height:1.5;text-align:center;color:var(--muted)}
+.ob-err{margin:8px 2px 0;font-size:14px;text-align:center;color:var(--happy-ink)}
+.ob-err[hidden]{display:none}
+.ob-form .ob-save:disabled{opacity:.5}
+/* название — прямо в заголовке, с мигающим курсором (Астамур 19.12.2026, 23:38): нажал — пишешь своё */
+.ob-th{display:flex;align-items:center;min-height:34px;margin:4px 0 2px}
+.ob-tw{position:relative;display:inline-grid;max-width:100%;margin:0;font-size:20px;font-weight:700;line-height:28px}
+.ob-tm{visibility:hidden;white-space:pre;overflow:hidden;min-width:1ch}
+.ob-form input.ob-title{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+  font:inherit;font-size:20px;font-weight:700;line-height:28px;color:var(--happy-ink,#fff);caret-color:var(--happy-ink,#fff);text-align:left}
+.ob-form input.ob-title::placeholder{color:var(--happy-ink,#fff);opacity:1}
+.ob-form input.ob-title:focus{outline:none}
+.ob-form input.ob-title:focus::placeholder{opacity:.45}
+.ob-caret{display:block;width:2px;height:24px;margin-left:3px;border-radius:1px;background:var(--happy-ink,#fff);animation:obBlink 1.1s steps(1) infinite}
+.ob-th:focus-within .ob-caret{display:none}
+@keyframes obBlink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.ob-caret{animation:none}}
+.ob-form .dp-goalcap{margin-top:22px}
+.ob-note{margin:8px 2px 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.ob-notebtn{width:100%;min-height:46px;margin-top:10px;font-size:16px}
+.ob-form .ob-save{width:100%;min-height:46px;margin-top:24px;font-size:16px}
+.ob-form .ob-del{width:100%;min-height:46px;justify-content:center;align-items:center;font-size:16px}

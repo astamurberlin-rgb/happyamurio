@@ -73,6 +73,10 @@ var TEXT={
   treatStart:'Считаю с первой записи. Если лечение началось позже, назови дату, например «с 1 сентября».',
   /* «с начала лечения» (Астамур, 19.12.2026): начало — первый день, когда отмечено лекарство */
   treatFrom:'Считаю с %d: в этот день впервые отмечено «%t».',
+  /* «за наблюдение» (Астамур, 19.12.2026): период — наблюдение из «Связей» */
+  obsFrom:'Считаю за %t: %s.',
+  obsNone:'Наблюдения пока нет, показываю за всё время. Завести его можно в «Связях»: «Новое наблюдение».',
+  obsSoon:'%t начнётся %d, записей за него ещё нет. Показываю за всё время.',
   /* понята только часть периода («с сентября до ноября»): ответ сам называет дни, которые взяты */
   periodPart:'Период разобрал не полностью.',
   /* сразу после ответа назван только период, и он не понят («а за выходные»); и первая строка уточнения, когда ответ остаётся
@@ -1056,10 +1060,22 @@ function make(env){
     });
     return best;
   }
+  /* «за наблюдение»: дни наблюдения (не дальше сегодня); его нет или оно впереди — ответ за всё время со строкой об этом */
+  var OBS_ASKS=['scale','pair','mark','top','freq','trend','period','section'];
+  function obsPeriod(q){
+    var o=env.obs?env.obs():null,O=typeof DayObs!=='undefined'?DayObs:null;
+    if(!o||!O) return {line:TEXT.obsNone};
+    var r=O.rangeOf(o,env.today),name=O.label(o);
+    if(!r) return {line:TEXT.obsSoon.replace('%t',name).replace('%d',O.when(o.a,true))};
+    return {period:{kind:'dates',from:r.from,to:r.to,obs:o.id},line:TEXT.obsFrom.replace('%t',name.replace(/^Наблюдение/,'наблюдение')).replace('%s',O.span(o,true))};
+  }
   function answer(q,ctx){
     var tr=q&&q.treat&&!q.period&&TREAT_ASKS.indexOf(q.ask)>=0?treatFrom():null,treat=q&&q.treat&&!q.period;
     if(tr&&tr.i>0){var q2={};for(var k in q) q2[k]=q[k];q2.period={kind:'dates',from:env.dates[tr.i],to:env.today};q=q2}
+    var ob=q&&q.obs&&!q.period&&OBS_ASKS.indexOf(q.ask)>=0?obsPeriod(q):null;
+    if(ob){var q3={};for(var k3 in q) q3[k3]=q[k3];q3.period=ob.period||{kind:'all'};if(q.ask==='period'&&!ob.period) q3.period={kind:'all'};q=q3}
     var r=respond(q,ctx);
+    if(r&&ob&&(r.ctx||q.ask==='period')) r.lines=[ob.line].concat(r.lines);
     /* вопрос про один день («почему сегодня…»): по одному дню сравнивать нечего, говорим это первой строкой */
     if(r&&r.ctx&&q&&q.oneDay&&['scale','pair','mark','top'].indexOf(q.ask)>=0) r.lines=[TEXT.oneDay].concat(r.lines);
     if(r&&r.ctx&&q&&q.should&&q.ask==='freq') r.lines=[TEXT.noShould].concat(r.lines);
