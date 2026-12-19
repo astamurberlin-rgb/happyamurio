@@ -52,6 +52,11 @@ function label(o){var t=o&&String(o.t||'').trim();return t?'Наблюдение
 /* «2 дек, 9:00»; год — если не текущий */
 function when(s,full){var d=dt(s),y=d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'';
   return d.getDate()+' '+(full?MONF:MON)[d.getMonth()]+y+', '+d.getHours()+':'+pad(d.getMinutes())}
+/* «20 дек» / «20 янв 2027» — без времени, для «Связей» и главного экрана (Астамур 20.12.2026: «снаружи время не нужно») */
+function day(s){var d=dt(s),y=d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'';return d.getDate()+' '+MON[d.getMonth()]+y}
+/* короткое состояние справа от названия: «Идёт · день 1 из 32», «Скоро», «Закончено» */
+function status(o,now,today){now=now||nowLocal();today=today||now.slice(0,10);var st=state(o,now);
+  return st==='soon'?'Скоро':st==='done'?'Закончено':'Идёт · день '+dayNo(o,today)+' из '+days(o).length}
 function span(o,full){return (full?'с ':'')+when(o.a,full)+(full?' до ':' – ')+when(o.b,full)}
 /* строка под названием: «Идёт · день 18 из 28 · до 30 дек, 9:00» */
 function caption(o,now,today){
@@ -71,7 +76,7 @@ function cubes(o,db,today){
 }
 
 /* ── дальше экран (только в браузере) ── */
-var API={label:label,days:days,state:state,dayNo:dayNo,rangeOf:rangeOf,list:list,pick:pick,nameOf:nameOf,when:when,span:span,caption:caption,cubes:cubes,
+var API={label:label,days:days,state:state,dayNo:dayNo,rangeOf:rangeOf,list:list,pick:pick,nameOf:nameOf,when:when,day:day,status:status,span:span,caption:caption,cubes:cubes,
   addDays:addDays,addMonth:addMonth,local:local,valid:valid,word:word};
 root.DayObs=API;
 if(typeof module!=='undefined') module.exports=API;
@@ -82,22 +87,25 @@ function $(id){return doc.getElementById(id)}
 function today(){return typeof todayISO==='function'?todayISO():nowLocal().slice(0,10)}
 var CAL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="4"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/></svg>';
 var PLUS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-var CHEV='<svg class="go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 function zoneLine(){
   var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
   try{var part=function(n){return (new Intl.DateTimeFormat('ru-RU',{timeZone:z||undefined,timeZoneName:n}).formatToParts(new Date()).filter(function(p){return p.type==='timeZoneName'})[0]||{}).value||''};
     return 'Время телефона · '+part('longGeneric').split(',')[0]+' · '+part('shortOffset')}catch(e){return 'Время телефона'}
 }
-function cellsHTML(o,big){
-  var C=cubes(o,DB,today()),cols=Math.min(14,Math.max(7,C.length));
-  return '<div class="ob-cells'+(big?' ob-big':'')+'" style="grid-template-columns:repeat('+cols+',1fr)" aria-hidden="true">'+
+/* черточки дней (Астамур 20.12.2026: «вместо квадратиков черточки вертикальные»): слева начало, справа конец */
+function cellsHTML(o){
+  var C=cubes(o,DB,today()),cols=Math.min(C.length,40);
+  return '<div class="ob-cells" style="grid-template-columns:repeat('+cols+',1fr)" aria-hidden="true">'+
     C.map(function(c){return '<i class="'+c.cls+'"></i>'}).join('')+'</div>'+
-    '<div class="ob-axis"><span>Начало · '+esc(when(o.a))+'</span><span>Конец · '+esc(when(o.b))+'</span></div>';
+    '<div class="ob-axis"><span>Начало · '+esc(day(o.a))+'</span><span>Конец · '+esc(day(o.b))+'</span></div>';
+}
+/* карточка наблюдения: название мелко слева, состояние напротив, под названием цель; тап — открыть наблюдение */
+function headHTML(o,now){
+  var gn=o.goal?goalName(o.goal):'';
+  return '<span class="ob-hh"><b>'+esc(nameOf(o))+'</b><em>'+esc(status(o,now,today()))+'</em></span>'+(gn?'<small>Цель: '+esc(gn)+'</small>':'');
 }
 function rowHTML(o){
-  var gn=o.goal?goalName(o.goal):'';
-  return '<button type="button" class="ob-row" data-obs-edit="'+esc(o.id)+'"><span><b>'+esc(nameOf(o))+'</b><small>'+esc(caption(o,null,today()))+'</small>'+(gn?'<small>Цель: '+esc(gn)+'</small>':'')+
-    cellsHTML(o)+'</span>'+CHEV+'</button>'+
+  return '<button type="button" class="ob-row" data-obs-edit="'+esc(o.id)+'">'+headHTML(o)+cellsHTML(o)+'</button>'+
     (state(o)!=='soon'?'<button type="button" class="ob-links" data-obs-links="'+esc(o.id)+'">Связи за этот период</button>':'');
 }
 /* блок в «Связях» */
@@ -118,8 +126,7 @@ function paintHome(){
   if(!host){host=doc.createElement('section');host.id='obsHome';host.className='ob-home';host.setAttribute('aria-label','Наблюдение');scr.appendChild(host)}
   var now=nowLocal(),o=list(DB).filter(function(x){return state(x,now)!=='done'}),cur=o.filter(function(x){return state(x,now)==='on'}).pop()||o[0];
   host.hidden=!cur;if(!cur){host.innerHTML='';return}
-  host.innerHTML='<div class="eyebrow"><span>Наблюдение</span></div><button type="button" class="card ob-homecard" data-obs-open><span class="ob-hh"><b>'+esc(nameOf(cur))+'</b>'+CHEV+'</span>'+
-    '<small>'+esc(caption(cur,now,today()))+'</small>'+cellsHTML(cur)+'</button>';
+  host.innerHTML='<div class="eyebrow"><span>Наблюдение</span></div><button type="button" class="card ob-homecard" data-obs-edit="'+esc(cur.id)+'">'+headHTML(cur,now)+cellsHTML(cur)+'</button>';
 }
 function paint(){try{paintLinks()}catch(e){console.warn('наблюдения:',e)}try{paintHome()}catch(e){console.warn('наблюдения:',e)}}
 
