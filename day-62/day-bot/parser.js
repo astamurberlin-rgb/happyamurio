@@ -401,15 +401,17 @@ function dayMarksQuestion(raw, metrics, sections) {
     ...(m.t.endsWith('ость') ? [m.t.slice(0,-1)+'и'] : [])]);
   const ss = match(sections,s => [s.t,s.w,...(DayScaleWords.sections[s.k] || [])]);
   const metric = ms[0], section = ss[0];
-  const journal = words.some(w => /^(отмет.*|отмеч.*|журнал.*|записано|записи)$/.test(w));
+  const asked = DayScaleWords.dayAsk?.journal || [];
+  const journal = words.some(w => /^(отмет.*|отмеч.*|журнал.*|записано|записи)$/.test(w) || asked.includes(w));
   if (!journal && !metric && !section && !words.includes('сегодня') && !words.some(w => /^шкал|^раздел/.test(w))) return null;
   if (ms.length>1 || ss.length>1) return {message:'Уточни одну шкалу или один раздел.'};
   const scope = {metric,section,week};
-  if (!read && question && metric && section && metric.w?.some(w => w && DaySpeech.clean(w) === rest.trim())) {
+  // «Тревожность сильно?» — раздел не назван: тот же выбор «посмотреть или поставить» (пилот Олега, 18.12.2026).
+  if (!read && question && metric && metric.w?.some(w => w && DaySpeech.clean(w) === rest.trim())) {
     return {...scope,choice:true};
   }
   const filler = /^(а|и|за|в|у|я|мои|мой|моем|моём|меня|с|мне|уже|там|стояло|было|была|были|ли|есть|пожалуйста|какие-нибудь|что|как|какое|какие|какая|какой|по|про|разделе|раздел|шкале|шкалу|шкала|сегодня|сегодняшние|день|покажи|показать|напомни|посмотри|посмотреть|отметил|отметила|отмечено|отметки|отметка|отметку|журнале|журнал|записано|записи)$/;
-  if (rest.trim().split(/\s+/).some(w => w && !filler.test(w))) {
+  if (rest.trim().split(/\s+/).some(w => w && !filler.test(w) && !asked.includes(w))) {
     return {message:'Уточни название шкалы или раздела, по которому показать отметки.'};
   }
   return read || metric || section || week ? scope : null;

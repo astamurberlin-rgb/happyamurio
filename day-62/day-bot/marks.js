@@ -732,8 +732,9 @@ const DayChatMarks = (() => {
   function renameTag(old, name) {
     if (taken(name)) throw Error('«' + name + '» уже есть.');
     const swap = obj => { if (obj && Object.hasOwn(obj, old)) { obj[name] = obj[old]; delete obj[old]; } };
-    return changeSettings(['tags', 'sections', 'tagIc', 'days'], () => {
+    return changeSettings(['tags', 'sections', 'tagIc', 'days', 'doseNames'], () => {
       DB.tags = (DB.tags || []).map(t => t === old ? name : t);
+      if (DB.doseNames) for (const k of Object.keys(DB.doseNames)) if (DB.doseNames[k] === old) DB.doseNames[k] = name;
       for (const s of DB.sections) if (s.tags) s.tags = s.tags.map(t => t === old ? name : t);
       const now = DB.selfCare?.checkinSection;
       if (now?.tags) now.tags = now.tags.map(t => t === old ? name : t);
@@ -816,6 +817,29 @@ const DayChatMarks = (() => {
     });
   }
 
+  /* «Выпил таблетку» → тег, который человек выбрал сам (Астамур, 18.12.2026). Ключ — слово фразы без окончания.
+     Выбор лежит в настройках (doseNames) и действует, пока такой тег есть. */
+  function doseName(key) {
+    const tag = key && DB.doseNames && Object.hasOwn(DB.doseNames, key) ? DB.doseNames[key] : null;
+    return typeof tag === 'string' && (DB.tags || []).includes(tag) ? tag : null;
+  }
+  // Теги, выбранные раньше на «таблетку», «принял» (19.12.2026): голое «Принял» спрашивает, если такой тег есть.
+  function doseChosen() {
+    return new Set(Object.values(DB.doseNames || {}).filter(t => typeof t === 'string' && (DB.tags || []).includes(t)));
+  }
+  function rememberDose(key, tag) {
+    if (!key || !(DB.tags || []).includes(tag)) throw Error('Тега «' + tag + '» уже нет.');
+    return changeSettings(['doseNames'], () => { DB.doseNames = {...(DB.doseNames || {}), [key]:tag}; });
+  }
+  function forgetDose(key) {
+    if (!DB.doseNames || !Object.hasOwn(DB.doseNames, key)) return {undo() {}};
+    return changeSettings(['doseNames'], () => {
+      const next = {...DB.doseNames};
+      delete next[key];
+      if (Object.keys(next).length) DB.doseNames = next; else delete DB.doseNames;
+    });
+  }
+
   function refreshScales() {
     if (typeof renderSections === 'function') renderSections();
     if (typeof refreshRing === 'function') refreshRing();
@@ -824,5 +848,5 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, usualSection, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
+  return {available, sections, current, save, saveTags, doseName, doseChosen, rememberDose, forgetDose, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, usualSection, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
 })();
