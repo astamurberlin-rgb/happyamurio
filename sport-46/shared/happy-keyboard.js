@@ -208,7 +208,10 @@
         el.style.setProperty('background-color', color, 'important');
       }
     }
-    if (stay) return;
+    // Строка ввода чата (data-happy-kb-bar) — полосы нет ни в каком случае: она ложилась ровной бордовой полосой под строку
+    // ввода, на переписку (проба Астамура в лаборатории 20.12.2026: «как будто бы мы ее туда поставили»).
+    const field = activeEditor();
+    if (stay || (field && barOf(field))) return;
     strip = document.createElement('div');
     strip.className = 'happy-kb-floor';
     strip.setAttribute('aria-hidden', 'true');
