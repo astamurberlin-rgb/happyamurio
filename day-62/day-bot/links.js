@@ -25,6 +25,22 @@ const DayLinksSpeech = (() => {
      miss — во фразе остались слова о периоде, которых разбор не понял: 'all' — периода нет совсем, 'part' — понята только часть.
      Тогда бот говорит об этом первой строкой, а не выдаёт ответ за всё время за ответ на вопрос. */
   function periodIn(text, W, today) {
+    const L = W.links.period;
+    // «с начала лечения»: период — всё время, ответ скажет, откуда считает (Астамур, 19.12.2026).
+    // «за наблюдение» (Астамур, 19.12.2026): период — наблюдение из «Связей»; дни подставит слой ответов (q.obs).
+    const obs = L.obs && L.obs.exec(text);
+    if (obs) {
+      const rest = (text.slice(0, obs.index) + ' ' + text.slice(obs.index + obs[0].length)).replace(/\s+/gu, ' ').trim();
+      return {...period(rest, W, today), obs:true};
+    }
+    const treat = L.treat && L.treat.exec(text);
+    if (treat) {
+      const rest = (text.slice(0, treat.index) + ' ' + text.slice(treat.index + treat[0].length)).replace(/\s+/gu, ' ').trim();
+      return {...period(rest, W, today), treat:true};
+    }
+    return period(text, W, today);
+  }
+  function period(text, W, today) {
     const L = W.links.period, P = W.period;
     const year0 = Number(today.slice(0, 4)), month0 = Number(today.slice(5, 7)) - 1;
     const monday = s => shift(s, -((noon(s).getDay() + 6) % 7));
@@ -232,7 +248,7 @@ const DayLinksSpeech = (() => {
       const have = sleepScales(env);
       if (have.length) { q.near = have; q.nearName = L.sleepName; }
     };
-    const scoped = q => { if (q) { if (per.period) q.period = per.period; if (per.miss) q.periodMiss = per.miss; if (sec.sk) q.sk = sec.sk; if (oneDay) q.oneDay = true; near(q); } return q; };
+    const scoped = q => { if (q) { if (per.period) q.period = per.period; if (per.miss) q.periodMiss = per.miss; if (per.treat) q.treat = true; if (per.obs) q.obs = true; if (sec.sk) q.sk = sec.sk; if (oneDay) q.oneDay = true; near(q); } return q; };
     let m;
 
     // Уточнения: только сразу после ответа о «Связях».
@@ -242,6 +258,7 @@ const DayLinksSpeech = (() => {
         for (const kind of ['advice', 'good', 'norm']) if (F[kind].test(t)) return {ask:kind};
       }
       if (!text && sec.sk) return scoped({ask:'section'});
+      if (!text && per.obs && !per.period) return {ask:'period', obs:true};
       if (!text && per.period) return per.miss ? {ask:'period', period:per.period, periodMiss:per.miss} : {ask:'period', period:per.period};
     }
 
@@ -330,6 +347,11 @@ const DayLinksSpeech = (() => {
       if (found.scales.length === 1 && !found.marks.length) return scoped({ask:'trend', mk:found.scales[0]});
       if (found.marks.length === 1 && !found.scales.length) return scoped({ask:'trend', fid:found.marks[0]});
     }
+    // Шкала и названный период без других слов: «тревожность за ноябрь» — тот же ход шкалы за этот период.
+    if (per.period && !per.miss && !oneDay) for (const re of L.span) if ((m = re.exec(text))) {
+      const found = find(m[1], env);
+      if (found.scales.length === 1 && !found.marks.length && found.rest.every(x => L.spanGlue.includes(x))) return scoped({ask:'trend', mk:found.scales[0]});
+    }
     // Что ещё стояло в дни с отметкой: одна отметка, шкалы нет.
     for (const re of L.cooc) if ((m = re.exec(text))) {
       const found = find(m[1], env);
@@ -391,7 +413,7 @@ const DayLinksSpeech = (() => {
     // Название, которым человек назвал то, чего у него нет: без служебных слов, слов о ходе шкалы и «надо», «нужно» по краям.
     const name = words => trimmed(words, x => glue.has(x) || L.should.test(x) || L.move.some(w => DaySpeech.sameWord(x, w, W.own)));
     const mine = found => found.scales.length || found.marks.length;
-    const scoped = q => { if (per.period) q.period = per.period; if (per.miss) q.periodMiss = per.miss; if (sec.sk) q.sk = sec.sk; return q; };
+    const scoped = q => { if (per.period) q.period = per.period; if (per.miss) q.periodMiss = per.miss; if (per.treat) q.treat = true; if (per.obs) q.obs = true; if (sec.sk) q.sk = sec.sk; return q; };
     let m;
     if ((m = L.freq.exec(text) || L.count.exec(text))) {
       const found = find(m[1], env), who = name(found.rest);

@@ -1105,3 +1105,23 @@ test('слова бота на придуманном дневнике досл�
   Object.keys(FROZEN).forEach(name => assert.deepEqual(got[name], FROZEN[name], name));
   assert.deepEqual(Object.keys(got), Object.keys(FROZEN));
 });
+
+test('«с начала лечения» (Астамур, 19.12.2026): начало — первый день с отметкой о лекарстве, тег пропуска не в счёт; без такой отметки — с первой записи', () => {
+  const { env, M } = make();
+  const r = M.answer({ ask: 'trend', mk: 'e', treat: true }, null);
+  assert.equal(r.lines[0], 'Считаю с 2 марта: в этот день впервые отмечено «Лекарство от аллергии».');
+  assert.deepEqual(r.ctx.period, { kind: 'dates', from: '2026-03-02', to: env.today });
+  /* свой период в вопросе важнее: строки про начало нет */
+  const own = M.answer({ ask: 'trend', mk: 'e', treat: true, period: { kind: 'last', n: 30 } }, null);
+  assert.ok(!/^Считаю/.test(own.lines[0]));
+  /* тег пропуска раньше лекарства: начало всё равно по самому лекарству */
+  const sk = F.db(); sk.tags.push('Пропустил лекарство'); sk.days[F.dates[10]].tags['Пропустил лекарство'] = true;
+  const es = D.make(F.helpers(sk)); es.isMed = F.isMed; es.isSkip = n => /пропус/i.test(n);
+  assert.equal(A.make(es).answer({ ask: 'trend', mk: 'e', treat: true }, null).lines[0], 'Считаю с 2 марта: в этот день впервые отмечено «Лекарство от аллергии».');
+  /* отметок о лекарстве нет: за всё время и строка, откуда считаю */
+  const no = F.db(); no.tags = no.tags.filter(t => t !== F.TAG.med); no.sections.forEach(s => { s.tags = s.tags.filter(t => t !== F.TAG.med); });
+  const en = D.make(F.helpers(no)); en.isMed = F.isMed;
+  const rn = A.make(en).answer({ ask: 'trend', mk: 'e', treat: true }, null);
+  assert.equal(rn.lines[0], 'Считаю с первой записи. Если лечение началось позже, назови дату, например «с 1 сентября».');
+  assert.deepEqual(rn.ctx.period, { kind: 'all' });
+});
