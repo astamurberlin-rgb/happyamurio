@@ -1718,7 +1718,7 @@
     const rows = scope.flatMap(section => (section.tags || []).map(tag => ({section, tag})));
     const text = DaySpeech.without(route.text, DayScaleWords.dates.today);
     const plan = DayTagSpeech.command(text, rows);
-    if (!plan) return false;
+    if (!plan) return !route.targets.length && !answer.includes('?') && unknownInList(answer, date, place, rows);
     if (answer.trim().endsWith('?') && !['marked','available'].includes(plan.action)) return false;
     const owner = DayData.account.current()?.uid;
     const marked = DayChatMarks.tagsOf(date).filter(r => scope.some(s => s.k === r.section.k));
@@ -1812,6 +1812,37 @@
       return true;
     }
     return false;
+  }
+
+  /* Список с незнакомой частью (Астамур, 19.12.2026, «Да»): свои теги — в их разделы, как обычно; на то, чего нет, —
+     «Не нашёл, где это отметить. Можно создать новую отметку…». Незнакомая часть похожа на шкалу, счётчик, число,
+     будущее или чужое — не трогаем, работают прежние правила. */
+  function unknownInList(answer, date, place, rows) {
+    const raw = DaySpeech.repairDictation(answer, DayScaleWords);
+    const found = DayTagSpeech.listParts(raw, rows);
+    if (!found) return false;
+    const T = DayScaleWords.tags;
+    const names = [...DB.metrics.flatMap(m => [m.t, ...(DayScaleWords.metrics[m.k] || [])]), ...(DB.taps || []).map(c => c.t), ...(DB.counters || []).map(c => c.t)]
+      .map(n => DaySpeech.clean(n)).filter(Boolean);
+    for (const piece of found.unknown) {
+      const said = DaySpeech.clean(piece);
+      if (/\d/u.test(said) || DayScaleWords.blocked.test(said) || /(?:^| )(?:завтра|послезавтра|хочу|хотел|хотела|надо|нужно|собираюсь|планирую|он|она|они|друг|подруга)(?: |$)/u.test(said)) return false;
+      if (names.some(n => DaySpeech.has(said, n))) return false;
+      if (DaySpeech.dateHints(said, DayScaleWords).length) return false;
+    }
+    const owner = DayData.account.current()?.uid;
+    const name = piece => piece[0].toLocaleUpperCase('ru') + piece.slice(1);
+    const offer = () => {
+      if (DayData.account.current()?.uid !== owner) return;
+      const section = place && DB.sections.some(s => s.k === place.k) ? place : null;
+      const create = piece => createFlow({name:name(piece), value:null, date, section, original:piece, scaleFirst:false, tagAllowed:true});
+      if (found.unknown.length === 1) { create(found.unknown[0]); return; }
+      ask(ruDate(date) + ' · Не нашёл, где отметить: ' + found.unknown.map(p => '«' + p + '»').join(', ') + '. Можно создать новую отметку. Какую?',
+        found.unknown.map(p => ({name:name(p), run:() => create(p)})).concat([{name:DayScaleWords.newScale.no, run:() => bubble('Хорошо, фраза осталась в чате.')}]));
+    };
+    lastCounter = null;
+    chooseTags(date, {groups:found.groups.map(g => ({choices:g}))}, DayChatMarks.sections(date), () => { Promise.resolve().then(offer); return null; });
+    return true;
   }
 
   /* Вопрос об одном теге читает день и ничего не пишет (пилот Олега, 18.12.2026): «Я принял лекарство?», «Лекарство сегодня?»,

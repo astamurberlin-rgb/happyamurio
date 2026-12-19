@@ -166,6 +166,27 @@ const DayTagSpeech = (() => {
     return groups && groups.length > 1 ? {action:'mark', groups} : null;
   }
 
+  /* Список, где часть не нашлась среди тегов (Астамур, 19.12.2026, «Да»): «Умывание, витамин D, магний, не сразу в телефон».
+     Части — через запятую, «;» или «и». Свои теги записываются по разделам, незнакомая короткая часть (до 4 слов)
+     возвращается отдельно: чат предложит создать такую отметку. Длинная часть или ни одного своего тега — null, прежние правила. */
+  function listParts(raw, rows) {
+    const pieces = String(raw).split(/[,;]|\s+и\s+/u).map(x => x.trim()).filter(Boolean);
+    if (pieces.length < 2) return null;
+    const groups = [], unknown = [];
+    for (const piece of pieces) {
+      let text = clean(piece);
+      const on = lead(text, list.mark);
+      if (on) text = on;
+      const found = segment(text, rows);
+      if (found) { for (const g of found) if (!groups.includes(g)) groups.push(g); continue; }
+      const words = tokens(piece).filter(w => !skip.has(w) && !list.notName.includes(w) && !DayScaleWords.tagAsk.fillers.includes(w));
+      if (!words.length) continue;
+      if (words.length > 4) return null;
+      unknown.push(piece.replace(/[.!…]+$/u, '').trim());
+    }
+    return groups.length && unknown.length ? {groups, unknown} : null;
+  }
+
   function parse(raw, sections, current) {
     if (raw.includes('?')) return null;
     raw = raw.replace(dict.clock, ' ').replace(/\s+/g, ' ').trim();
@@ -263,5 +284,5 @@ const DayTagSpeech = (() => {
     const doses = rows.filter(r => { const own = tokens(r.tag); return own.length && own.every(w => dict.genericDose.includes(w)); });
     return new Set(doses.map(r => clean(r.tag))).size === 1 ? doses : [];
   }
-  return {parse,outsideTagName,command,named,doseKey};
+  return {parse,outsideTagName,command,named,doseKey,listParts};
 })();

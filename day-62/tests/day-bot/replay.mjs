@@ -151,6 +151,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
     lyova:{tags:{wake:['Кофе','Душ','Холодный душ','Без телефона']},counters:[{k:'read',t:'Чтение',max:4}]},
     // Свои блокноты дневника (05.12.2026), набор --books.
     books:{tags:{},books:[{id:'personal',name:'Личный дневник'},{id:'dreams',name:'Сны'},{id:'thanks',name:'Благодарности'},{id:'work',name:'Работа'}]},
+    // Список с незнакомой частью (Астамур «Да» 19.12.2026): придуманные теги в двух разделах.
+    lena:{tags:{wake:['Умывание','Витамин D','Зарядка'],eve:['Магний','Чтение перед сном']}},
     nina:{tags:{wake:['Вода','Стакан воды','Медитация','Витамин D']},taps:[{k:'water',t:'Вода',step:1}]}
   }[profile];
   if(persona){
