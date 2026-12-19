@@ -105,6 +105,52 @@ function tdialSign(e,p){return [p.mode,p.running&&!workoutIsPaused(state.active)
 const exercisePlayerBodyBeforeDial=exercisePlayerBody;
 exercisePlayerBody=function(ei){const e=state.active?.exercises[ei];return tdialOn(e)?tdialBody(ei):exercisePlayerBodyBeforeDial(ei);};
 
+/* Перерыв в большом таймере (Астамур 19.12.2026): «если идёт перерыв, он должен быть зелёным; идёт подход — фиолетовым,
+ * и отсчёт в упражнении и в таймере один». Идёт перерыв этого упражнения — таймер зелёный и показывает тот же перерыв,
+ * что зелёная плашка: то же время, ❚❚/▶, −30, +30, «Дальше». Раньше раскрытая плашка перерыва показывала следующий
+ * подход (фиолетовый, «10:00 · Старт»), а перерыв был виден только строкой между подходами.
+ * «Дальше» кончает перерыв: следующий подход этого упражнения сразу идёт в таймере (фиолетовый). */
+function tdialRest(ei){const r=typeof activeRestContext==='function'?activeRestContext():null;return r&&r.ei===ei?r:null;}
+function tdialRestWord(r){return r.kind==='preview'?'Перерыв':r.finished?'Перерыв окончен':r.running?'Перерыв':'Пауза';}
+function tdialRestHands(r){const len=2*Math.PI*TDIAL_R,f=Math.max(0,Math.min(1,(Number(r.progress)||0)/100));
+  return `<circle class="arc" cx="${TDIAL_C}" cy="${TDIAL_C}" r="${TDIAL_R}" stroke-dasharray="${(len*f).toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 ${TDIAL_C} ${TDIAL_C})"/>`;}
+function tdialRestMinusOff(r){return r.finished||(r.kind==='preview'&&(setRestSeconds(r.set)||60)<=30);}
+TDIAL_ICON.next='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13"/><path d="M13 6.5l5.5 5.5-5.5 5.5"/></svg>';
+function tdialRestBody(ei,r){
+  const e=state.active.exercises[ei],p=playerPreview(ei),s=exercisePlayerStatus(p),word=tdialRestWord(r);
+  const left=`<button type="button" class="td-tbtn" data-rest-pill="toggle" ${r.finished?'disabled':''} aria-label="${r.kind==='preview'?'Запустить перерыв':r.running?'Приостановить перерыв':'Продолжить перерыв'}">${r.running?tdialWord('Пауза','pause'):tdialWord('Старт','play')}</button>`;
+  const mid=`<div class="td-rest-steps wf-mid"><button type="button" class="floating-rest-step" data-rest-pill="minus" aria-label="Убавить перерыв на 30 секунд" ${tdialRestMinusOff(r)?'disabled':''}>−</button><button type="button" class="floating-rest-step" data-rest-pill="extend" aria-label="Добавить к перерыву 30 секунд">+</button></div>`;
+  const right=`<button type="button" class="td-tbtn td-tbtn-right" data-rest-pill="finish">${tdialWord('Дальше','next')}</button>`;
+  return `<div class="exercise-player td-root td-rest" data-player-ei="${ei}" data-tdial-running="${!!r.running}" data-tdial-sign="${tdialSign(e,p)}">
+<div class="td-top">
+ <div class="td-name-row"><h3>${esc(e.name)}</h3><button type="button" class="exercise-menu-button td-more" data-action="tdial-settings" data-ei="${ei}" aria-label="Настроить: ${esc(e.name)}">${EXERCISE_DOTS}</button></div>
+ <div class="td-dial"><svg viewBox="0 0 270 270" aria-hidden="true"><g class="td-ticks">${tdialTicks()}</g><circle class="td-ring" cx="135" cy="135" r="107"/><g class="td-hands">${tdialRestHands(r)}</g></svg>
+  <div class="td-center"><strong data-tdial-rest-time role="timer">${countdownTime(Math.ceil(r.remaining))}</strong><div class="td-mode"><span class="td-mode-words"><b class="on" data-tdial-rest-word>${word}</b></span></div></div></div>
+ <div class="td-controls">${left}${mid}${right}</div>
+</div>
+<div class="td-sets" role="list" aria-label="Подходы: ${esc(e.name)}">${tdialRows(e,ei,p,s)}${tdialAddRow(e,ei)}</div>
+</div>`;
+}
+function tdialRestTick(root,r){
+  const hands=root.querySelector('.td-hands');if(hands)hands.innerHTML=tdialRestHands(r);
+  const big=root.querySelector('[data-tdial-rest-time]');if(big)big.textContent=countdownTime(Math.ceil(r.remaining));
+  const word=root.querySelector('[data-tdial-rest-word]'),w=tdialRestWord(r);if(word&&word.textContent!==w)word.textContent=w;
+  const minus=root.querySelector('[data-rest-pill="minus"]');if(minus)minus.disabled=tdialRestMinusOff(r);
+}
+{const tdialBodyBeforeRest=tdialBody;tdialBody=function(ei){const r=tdialRest(ei);return r?tdialRestBody(ei,r):tdialBodyBeforeRest(ei);};
+ const tdialSignBeforeRest=tdialSign;tdialSign=function(e,p){const ei=state.active?.exercises.indexOf(e)??-1,r=tdialRest(ei);
+   return tdialSignBeforeRest(e,p)+'|'+(r?['rest',r.kind,r.si,!!r.running,!!r.finished].join(':'):'');};}
+// «Дальше» в зелёном таймере. Перерыв внутри таймера с кругами — таймер сам идёт к следующему кругу.
+// Перерыв из списка — как «Дальше» на плашке; следующий подход этого упражнения сразу в таймере, другого — таймер сворачивается.
+window.addEventListener('click',event=>{
+  const b=event.target.closest?.('.td-root [data-rest-pill="finish"]');if(!b)return;
+  const c=typeof activeRestContext==='function'?activeRestContext():null;if(!c)return;const ei=c.ei;
+  if(c.kind==='player'){event.preventDefault();event.stopImmediatePropagation();finishFloatingRest();persist();render();updateFloatingRest();renderExercisePlayerView(ei);return;}
+  setTimeout(()=>{const t=state.active?.countdown;
+    if(t?.kind==='set'&&t.ei!==ei){closeSheet();return;}
+    tdialAdopt(ei);persist();if(document.querySelector('#modal-root .td-root'))renderExercisePlayerView(ei);updateFloatingRest();},0);
+},true);
+
 // Круг секундомера сразу пишется в подход.
 const addExercisePlayerLapBeforeDial=addExercisePlayerLap;
 addExercisePlayerLap=function(at=playerNow()){
@@ -156,6 +202,7 @@ function tdialRefresh(){
   const ei=Number(root.dataset.playerEi),e=state.active?.exercises[ei];if(!e)return;
   const p=playerPreview(ei),s=exercisePlayerStatus(p);
   if(root.dataset.tdialSign!==tdialSign(e,p)){if(!root.contains(document.activeElement)||document.activeElement.tagName==='BUTTON')renderExercisePlayerView(ei);return;}
+  const rest=tdialRest(ei);if(rest){tdialRestTick(root,rest);return;}
   const hands=root.querySelector('.td-hands');if(hands)hands.innerHTML=tdialHands(p,s);
   const live=root.querySelector('[data-tdial-live]');if(live)live.textContent=playerDisplay(tdialLiveSeconds(e,p,s),p.mode!=='stopwatch');
   const big=root.querySelector('[data-player-time]');if(big){const n=p.mode!=='stopwatch'?s.remaining:s.elapsed;big.textContent=playerDisplay(n,p.mode!=='stopwatch');big.dataset.hours=String(n>=3600);}
@@ -164,17 +211,18 @@ setInterval(tdialRefresh,100);
 
 /* Вход в таймер: тап по виджету подхода или перерыва внизу (не по кнопкам) открывает таймер этого упражнения.
  *    Идёт подход на время — таймер подхватывает его. Значок часов у ⋯ убран (Астамур 29.11.2026): виджет и так появляется. */
-function tdialFromWidget(ei){
-  const w=state.active,t=w?.countdown,e=w?.exercises[ei];if(!e)return;
+function tdialAdopt(ei){
+  const w=state.active,t=w?.countdown,e=w?.exercises[ei];if(!e)return false;
   if(t&&t.kind==='set'&&t.ei===ei&&!t.finished&&!w.exercisePlayer?.running&&exerciseHasMetric(e,'seconds')){
     e.timerDraft=timerDraftFromSets(e,!t.stopwatch);const p=createExercisePlayer(ei);
     if(p&&(p.mode==='stopwatch'?true:p.setIndices?.[0]===t.si)){
       if(p.mode==='stopwatch')p.setIndices=[t.si];
-      const at=playerNow();p.elapsed=countdownElapsed(t,at);p.running=!!t.running;p.startedAt=at;w.exercisePlayer=p;w.countdown=null;persist();
+      const at=playerNow();p.elapsed=countdownElapsed(t,at);p.running=!!t.running;p.startedAt=at;w.exercisePlayer=p;w.countdown=null;persist();return true;
     }
   }
-  openExercisePlayer(ei);
+  return false;
 }
+function tdialFromWidget(ei){tdialAdopt(ei);openExercisePlayer(ei);}
 // Тап и жесты по плашке — в timer-pill.js (одно место для всех плашек).
 function tdialWidgetEi(){const own=document.querySelector('#rest-pill-root .td-player-pill')?.dataset.tdialEi;if(own!=null)return Number(own);const set=typeof floatingSetContext==='function'?floatingSetContext():null,rest=!set&&typeof engineRestContext==='function'?engineRestContext():null;return set?set.ei:rest?.ei;}
 // Свернул таймер (смахнул вниз, закрыл) — он продолжает идти в виджете над меню, а не исчезает (Астамур 28.11.2026).

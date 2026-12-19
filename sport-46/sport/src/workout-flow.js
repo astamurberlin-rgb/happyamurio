@@ -539,7 +539,7 @@ window.addEventListener('click',ev=>{
  if(!b){if(!ev.target.closest?.('.wf-detail-menu'))wfDetailMoreClose();else setTimeout(wfDetailMoreClose,0);return;}
  ev.preventDefault();ev.stopImmediatePropagation();if(wfDetailMoreClose())return;
  const id=esc(b.dataset.id),m=document.createElement('div');m.className='exercise-menu wf-ex-menu wf-detail-menu';m.setAttribute('role','menu');
- m.innerHTML=`<button type="button" role="menuitem" data-action="edit-workout" data-id="${id}">Редактировать</button><button type="button" role="menuitem" data-action="share-workout" data-id="${id}">Поделиться</button>`;
+ m.innerHTML=`<button type="button" role="menuitem" data-action="edit-workout-sheet" data-id="${id}">Изменить время</button><button type="button" role="menuitem" data-action="edit-workout" data-id="${id}">Редактировать</button><button type="button" role="menuitem" data-action="share-workout" data-id="${id}">Поделиться</button>`;
  const r=b.getBoundingClientRect();m.style.top=Math.round(r.bottom+4)+'px';m.style.right=Math.round(document.documentElement.clientWidth-r.right)+'px';document.body.append(m);b.setAttribute('aria-expanded','true');m.querySelector('button')?.focus({preventScroll:true});
 },true);
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&wfDetailMoreClose())ev.stopPropagation();},true);

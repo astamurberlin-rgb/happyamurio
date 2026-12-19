@@ -139,6 +139,8 @@ const scheduleWidget=await read('src/schedule-widget.js'),scheduleWidgetCss=awai
 const panelGripOverCss=await read('src/panel-grip-over.css');
 const setLine=await read('src/set-line.js'),setLineCss=await read('src/set-line.css');
 const sportJournal=await read('src/sport-journal.js'),sportJournalCss=await read('src/sport-journal.css');
+// Бот Sport (18.12.2026): словарь и разбор фразы — bot/, чат — src/bot-chat.js и .css, последним.
+const botWords=await read('bot/words-ru.js'),botParse=await read('bot/parse.js')+'\n'+await read('bot/commands-ru.js'),botChat=await read('src/bot-chat.js')+'\n'+await read('src/bot-extra-workout.js')+'\n'+await read('src/bot-extra-tools.js')+'\n'+await read('src/bot-voice.js'),botChatCss=await read('src/bot-chat.css');
 const strongNativeCore=await read('src/strong-native-core.js'),strongNativeMappings=await read('src/strong-native-mappings.js'),strongNativeUI=await read('src/strong-native-ui.js');
 // Lab 10.11.2026: a lab copy says so in its title and version line and lists its own note first in the update history;
 // links to the neighbouring apps point at the published site, because the lab copy lives elsewhere.
@@ -155,10 +157,11 @@ const labPage=page=>!LAB?page:page.replace(/connect-src [^;]*;/,()=>"connect-src
 const html = labPage(template
   .replace(/<title>[^<]*<\/title>/,()=>'<title>Happy Sport · Update '+sportVersion+'</title>')
   .replace(versionMarkPlace,m=>m+'<span hidden data-app-version="'+sportVersion+'"></span>')
-  .replace('</style>',()=>colorsCss+css+energyCss+sharedCss+experienceCss+timerPrototypeCss+metricCss+exerciseContextCss+timerActionsCss+appearanceCss+settingsLayoutCss+auditSimplifyCss+templateEditorCss+setLineCss+sportJournalCss+measurementsCss+measurementsScreenCss+screensCss+drumCss+periodCss+keyboardCss+designRulesCss+appearanceCarouselsCss+designPassCss+workoutFlowCss+timerDialCss+scheduleHomeCss+scheduleWidgetCss+panelGripOverCss+'\n</style>')
+  .replace('</style>',()=>colorsCss+css+energyCss+sharedCss+experienceCss+timerPrototypeCss+metricCss+exerciseContextCss+timerActionsCss+appearanceCss+settingsLayoutCss+auditSimplifyCss+templateEditorCss+setLineCss+sportJournalCss+measurementsCss+measurementsScreenCss+screensCss+drumCss+periodCss+keyboardCss+designRulesCss+appearanceCarouselsCss+designPassCss+workoutFlowCss+timerDialCss+scheduleHomeCss+scheduleWidgetCss+panelGripOverCss+botChatCss+'\n</style>')
   .replace('__BOOT__',()=>boot)
   .replace('__SEED__', () => seedText.replaceAll('</', '<\\/'))
-  .replace('__APP__', () => [sportAppLinks,sportIcons,metricField,drumJs,periodJs,scrollLockJs,keyboardJs,selectJs,sportData,app,dock,refinements.replace('__NAV_ICONS__',()=>navIcons),scheduleModel,scheduleCalendarJs,planning,library,rests,pause,countdown,setTime,setSwipe,exerciseHistory,workoutIdentity,energyJs,labText(dataTransfer),setPlan,exerciseConfig,exercisePlayer,quickValueInput,restPill,iconStudioBridge,catalogGroups,planFact,freeTimerJs,sportFoodCounters,releaseNotesShared,happyLinks,labText(releaseNotes),templatePicker,workoutInteractions,exerciseContext,timerActions,appearanceJs,strongNativeCore,strongNativeMappings,strongNativeUI,sportSignIn,sportSample,settingsLayout,auditSimplify,templateEditor,setLine,sportJournal,measurementsScreen,timerRules,deleteRules,sheetRules,appearanceCarousels,designPass,workoutFlow,timerDial,scheduleHome,scheduleWidget,activitiesCatalog].join('\n'))
+  .replace('__APP__', () => [sportAppLinks,sportIcons,metricField,drumJs,periodJs,scrollLockJs,keyboardJs,selectJs,sportData,app,dock,refinements.replace('__NAV_ICONS__',()=>navIcons),scheduleModel,scheduleCalendarJs,planning,library,rests,pause,countdown,setTime,setSwipe,exerciseHistory,workoutIdentity,energyJs,labText(dataTransfer),setPlan,exerciseConfig,exercisePlayer,quickValueInput,restPill,iconStudioBridge,catalogGroups,planFact,freeTimerJs,sportFoodCounters,releaseNotesShared,happyLinks,labText(releaseNotes),templatePicker,workoutInteractions,exerciseContext,timerActions,appearanceJs,strongNativeCore,strongNativeMappings,strongNativeUI,sportSignIn,sportSample,settingsLayout,auditSimplify,templateEditor,setLine,sportJournal,measurementsScreen,timerRules,deleteRules,sheetRules,appearanceCarousels,designPass,workoutFlow,timerDial,scheduleHome
+,scheduleWidget,activitiesCatalog,botWords,botParse,botChat].join('\n'))
   .replace('</body>', () => `<!-- Phosphor Icons license\n${license.replaceAll('\r\n', '\n')}\n--></body>`));
 // Всё собранное: путь внутри папки выпуска → текст.
 const files=new Map([['index.html',html]]);
