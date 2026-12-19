@@ -1707,8 +1707,11 @@
 
   function tagList(answer, title = '') {
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords));
-    if (DaySpeech.dateHints(spoken, DayScaleWords).some(h => h !== 'today')) return false;
-    const date = home?.date || todayISO();
+    const hints = DaySpeech.dateHints(spoken, DayScaleWords);
+    // «Какие теги отмечены вчера?» (Астамур, 19.12.2026): вчера — только для вопроса, команды остаются за сегодня.
+    if (hints.some(h => h !== 'today' && h !== 'yesterday') || hints.length > 1) return false;
+    const past = hints[0] === 'yesterday';
+    const date = past ? spokenDate('yesterday') : (home?.date || todayISO());
     if (DayChatMarks.available(date)) return false;
     const all = [...DayChatMarks.sections(date), DayChatMarks.current()];
     const route = DaySpeech.target(spoken, DayChatMarks.sections(date), DayScaleWords);
@@ -1716,9 +1719,10 @@
     const place = route.targets[0] || (home ? (home.key ? all.find(s => s.k === home.key) : DayChatMarks.current()) : null);
     const scope = place ? [place] : all;
     const rows = scope.flatMap(section => (section.tags || []).map(tag => ({section, tag})));
-    const text = DaySpeech.without(route.text, DayScaleWords.dates.today);
+    const text = DaySpeech.without(route.text, [...DayScaleWords.dates.today, ...DayScaleWords.dates.yesterday]);
     const plan = DayTagSpeech.command(text, rows);
-    if (!plan) return !route.targets.length && !answer.includes('?') && unknownInList(answer, date, place, rows);
+    if (!plan) return !past && !route.targets.length && !answer.includes('?') && unknownInList(answer, date, place, rows);
+    if (past && plan.action !== 'marked') return false;
     if (answer.trim().endsWith('?') && !['marked','available'].includes(plan.action)) return false;
     const owner = DayData.account.current()?.uid;
     const marked = DayChatMarks.tagsOf(date).filter(r => scope.some(s => s.k === r.section.k));
@@ -1726,10 +1730,13 @@
     const lines = (box, list, prefix = '') => {
       for (const row of list) { const line = document.createElement('strong'); line.textContent = prefix + row.section.t + ' → ' + row.tag; box.append(line); }
     };
+    // «Какие теги отмечены?» — вопрос, не запись (Астамур, 19.12.2026): что отмечено в этот день, простой фразой, без «Отмечено ·».
     if (plan.action === 'marked') {
       if (!marked.length) { bubble(ruDate(date) + ' · ' + (place ? '«' + place.t + '»: теги' : 'Теги') + ' не отмечены.'); return true; }
-      const box = bubble('Отмечено · ' + ruDate(date));
-      lines(box, marked);
+      const T = DayScaleWords.tagList, names = [...new Set(marked.map(r => r.tag))];
+      const where = place ? T.inPlace.replace('%s', place.t) : '';
+      bubble(names.length === 1 ? T.onOne.replace('%d', ruDate(date)).replace('%p', where).replace('%t', names[0])
+        : T.onMany.replace('%d', ruDate(date)).replace('%p', where).replace('%t', names.join(', ')));
       return true;
     }
     if (plan.action === 'available') {
