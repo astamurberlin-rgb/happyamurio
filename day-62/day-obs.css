@@ -52,7 +52,23 @@
 @keyframes obBlink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.ob-caret{animation:none}}
 .ob-form .dp-goalcap{margin-top:22px}
-.ob-note{margin:8px 2px 0;font-size:14px;line-height:1.5;color:var(--muted)}
-.ob-notebtn{width:100%;min-height:46px;margin-top:10px;font-size:16px}
+/* заметка — как редактор дневника: поле в карточке, ниже вложения и строка значков (фото, голос, файл) */
+.ob-noteed{margin:8px 0 0;padding:12px 14px 6px!important}
+.ob-form textarea.ob-notetext{display:block;width:100%;min-height:72px;margin:0;padding:0;box-sizing:border-box;border:0;border-radius:0;background:none;box-shadow:none;
+  font:inherit;font-size:16px;line-height:1.45;color:var(--happy-ink,#fff);resize:none}
+.ob-form textarea.ob-notetext::placeholder{color:var(--muted)}
+.ob-form textarea.ob-notetext:focus{outline:none}
+.ob-media{display:flex;flex-wrap:wrap;gap:8px}
+.ob-media:not(:empty){margin-top:10px}
+.ob-m{position:relative;display:inline-flex;align-items:center}
+.ob-mphoto img{display:block;width:72px;height:72px;object-fit:cover;border-radius:12px}
+.ob-maudio audio{height:36px;max-width:220px}
+.ob-mfile a{display:inline-flex;align-items:center;gap:6px;max-width:220px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:var(--happy-ink);font-size:14px;text-decoration:none;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ob-mfile svg{width:16px;height:16px;flex:none}
+.ob-mdel{position:absolute;top:-6px;right:-6px;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:16px;line-height:24px;cursor:pointer}
+.ob-rec{font-size:14px;color:var(--muted)}
+.ob-rec:not(:empty){margin-top:8px}
+.ob-tools{margin-top:8px}
+.ob-tools .jd-btn.ob-on{color:#ff8a95}
 .ob-form .ob-save{width:100%;min-height:46px;margin-top:24px;font-size:16px}
 .ob-form .ob-del{width:100%;min-height:46px;justify-content:center;align-items:center;font-size:16px}

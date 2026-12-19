@@ -132,7 +132,7 @@ function sheet(){
     ($('toast')||doc.body.lastChild).before(w);w.querySelector('.impScrim').addEventListener('click',close)}
   w._close=close;return w;
 }
-function close(){var w=$('obsSheet');if(!w||!w.classList.contains('on'))return false;w.classList.remove('on');F=null;
+function close(){var w=$('obsSheet');if(!w||!w.classList.contains('on'))return false;if(REC){try{REC.stop()}catch(e){}}w.classList.remove('on');F=null;
   if(w.contains(doc.activeElement))doc.activeElement.blur();return true}
 function endFor(mode,a){return mode==='week'?addDays(a,7):mode==='month'?addMonth(a):null}
 /* цель наблюдения — барабан целей Day, как «Цель периода» в разделах (day-periods.js): «Без цели», цели из Настроек,
@@ -162,29 +162,61 @@ function goalDone(i){
   g.customFocuses=r.draft.customFocuses;F.goal=r.draft.focus;i.value='';if(typeof save==='function')save();goalDrum(F.goal);
 }
 function goalName(v){var o=goalOpts().filter(function(x){return x.v===v&&v})[0];return o?o.t:''}
-/* заметка — запись дневника в своём разделе «Наблюдение «…»»: текст, фото, файлы, как в дневнике (тот же редактор) */
-function diary(){return root.SelfCare&&SelfCare.data?SelfCare.data():null}
-function bookOf(o){var c=diary();return c&&o&&o.book?(c.books||[]).filter(function(b){return b.id===o.book})[0]||null:null}
-function notesOf(o){var c=diary(),b=bookOf(o);return c&&b?(c.entries||[]).filter(function(e){return e.bookId===b.id}).length:0}
-function noteHTML(o){
-  var n=o?notesOf(o):0;
-  return '<div class="dp-goalcap"><span>Заметка</span></div>'+
-    '<p class="ob-note">'+(n?'В дневнике, раздел «'+esc(bookOf(o).name)+'»: '+n+' '+word(n,['запись','записи','записей'])+'.':'Текст, фото и файлы — запись в дневнике, в своём разделе наблюдения. Например, «до» и «после».')+'</p>'+
-    '<button type="button" class="btn ob-notebtn" data-obs-note>'+(n?'Открыть дневник':'Добавить заметку')+'</button>';
+/* заметка — поле ввода и значки, как в дневнике (Астамур 20.12.2026, 00:59: «чем столько текста и кнопок… поле ввода
+   и пиктограммы скрепки, микрофона и записи»): фото, голос, файл. Текст и вложения хранятся у самого наблюдения
+   (o.note, o.media), вложения — тем же способом, что в дневнике (HappyDiaryMedia: фото сжимается, голос пишется сразу). */
+var ICO={photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',
+  mic:'<rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5a6.5 6.5 0 0 0 13 0M12 17v4M9 21h6"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>',
+  clip:'<path d="m8 13 7-7a3 3 0 0 1 4.2 4.2l-9 9a5 5 0 0 1-7-7l9-9"/>'};
+function ico(n){return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICO[n]+'</svg>'}
+var REC=null;
+function mediaHTML(){
+  return (F&&F.media||[]).map(function(m,i){
+    var del='<button type="button" class="ob-mdel" data-obs-mdel="'+i+'" aria-label="Убрать">×</button>';
+    if(m.kind==='photo') return '<span class="ob-m ob-mphoto"><img src="'+esc(m.src)+'" alt="'+esc(m.name||'Фотография')+'">'+del+'</span>';
+    if(m.kind==='audio') return '<span class="ob-m ob-maudio"><audio controls preload="metadata" src="'+esc(m.src)+'"></audio>'+del+'</span>';
+    return '<span class="ob-m ob-mfile"><a href="'+esc(m.src)+'" download="'+esc(m.name||'Файл')+'">'+ico('clip')+esc(m.name||'Файл')+'</a>'+del+'</span>';
+  }).join('');
 }
-function openNote(){
-  var c=diary();if(!c||!root.SelfCare.open){if(typeof toast==='function')toast('Дневник сейчас недоступен');return}
-  var id=saveForm(true);if(!id)return;
-  var o=list(DB).filter(function(x){return x.id===id})[0],b=bookOf(o),name=label(o);
-  if(!b){b={id:'obs-'+o.id,name:name};c.books=(c.books||[]).concat([b]);DB.observations=DB.observations.map(function(x){return x.id===o.id?Object.assign({},x,{book:b.id}):x})}
-  c.lastDiaryBook=b.id;if(typeof save==='function')save();
-  root.SelfCare.open('diary');
+function noteHTML(o){
+  return '<div class="dp-goalcap"><span>Заметка</span></div>'+
+    '<div class="card ob-noteed"><textarea id="obsNoteText" class="ob-notetext" data-happy-grow rows="3" maxlength="4000" placeholder="Зачем наблюдение, что проверяешь">'+esc(o&&o.note||'')+'</textarea>'+
+    '<div class="ob-media" id="obsMedia"></div><div class="ob-rec" id="obsRec" role="status"></div>'+
+    '<div class="jd-toolbar ob-tools">'+
+      '<button type="button" class="jd-btn" data-icon-only data-obs-pick="photo" aria-label="Добавить фото" title="Добавить фото">'+ico('photo')+'</button>'+
+      '<button type="button" class="jd-btn" data-icon-only data-obs-voice aria-label="Записать голос" title="Записать голос">'+ico('mic')+'</button>'+
+      '<button type="button" class="jd-btn" data-icon-only data-obs-pick="file" aria-label="Прикрепить файл" title="Прикрепить файл">'+ico('clip')+'</button></div>'+
+    '<input type="file" accept="image/*" multiple hidden data-obs-file="photo"><input type="file" multiple hidden data-obs-file="file"></div>';
+}
+function paintMedia(){var m=$('obsMedia');if(m)m.innerHTML=mediaHTML()}
+function readFile(file){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(new Error('Не удалось прочитать файл'))};r.readAsDataURL(file)})}
+function addFiles(input){
+  var M=root.HappyDiaryMedia,files=Array.prototype.slice.call(input.files||[]);input.value='';if(!files.length||!F)return;
+  files.reduce(function(chain,file){return chain.then(function(){
+    var isImg=/^image\//.test(file.type),isAudio=/^audio\//.test(file.type)||/\.(m4a|mp3|wav|ogg|aac|webm)$/i.test(file.name);
+    if(isImg&&M) return M.photo(file);
+    if(isAudio&&M) return M.audio(file);
+    if(file.size>4*1048576) throw new Error('Файл «'+file.name+'» больше 4 МБ');
+    return readFile(file).then(function(src){return {kind:'file',name:file.name||'Файл',src:src}});
+  }).then(function(item){if(item&&F){F.media=(F.media||[]).concat([item]);paintMedia()}})},Promise.resolve())
+  .catch(function(err){if(typeof toast==='function')toast(err.message||'Не удалось прикрепить файл')});
+}
+function voice(){
+  var M=root.HappyDiaryMedia,st=$('obsRec'),b=doc.querySelector('[data-obs-voice]');if(!M||!F)return;
+  if(REC){REC.stop();return}
+  var timer=null,id=F;
+  function done(){clearInterval(timer);REC=null;if(st)st.textContent='';if(b){b.innerHTML=ico('mic');b.classList.remove('ob-on')}}
+  M.startVoice(function(item){if(F===id){F.media=(F.media||[]).concat([item]);paintMedia()}},function(err){if(typeof toast==='function')toast(err.message)},done)
+   .then(function(r){REC=r;if(b){b.innerHTML=ico('stop');b.classList.add('ob-on')}
+     timer=setInterval(function(){if(st&&REC)st.textContent='Запись · '+M.clock((Date.now()-REC.started)/1000)+' · нажми ещё раз, чтобы остановить'},250)})
+   .catch(function(err){done();if(typeof toast==='function')toast(err&&err.name==='NotAllowedError'?'Микрофон недоступен. Разреши доступ или прикрепи аудиофайл.':(err&&err.message)||'Микрофон недоступен')});
 }
 function titleSync(){var i=$('obsName'),m=i&&i.previousElementSibling;if(m)m.textContent=i.value||i.placeholder}
 function open(id){
   var o=id?list(DB).filter(function(x){return x.id===id})[0]:null;if(id&&!o)return;
   var a=o?o.a:nowLocal(),mode=o?(o.b===addDays(o.a,7)?'week':o.b===addMonth(o.a)?'month':'custom'):'month',b=o?o.b:endFor('month',a);
-  F={id:o?o.id:null,mode:mode,goal:o?o.goal||'':''};
+  F={id:o?o.id:null,mode:mode,goal:o?o.goal||'':'',media:o&&Array.isArray(o.media)?o.media.slice():[]};
   var w=sheet(),s=w.querySelector('.impSheet');
   s.innerHTML='<div class="grip imp-grip" role="button" tabindex="0" aria-label="Закрыть"><i></i></div>'+
     '<form class="ob-form" id="obsForm" novalidate>'+
@@ -200,7 +232,7 @@ function open(id){
     '<button type="submit" class="btn solid ob-save">'+(o?'Сохранить':'Начать')+'</button>'+
     (o?'<button type="button" class="btn care-danger ob-del" data-obs-del="'+esc(o.id)+'">Удалить наблюдение</button>':'')+'</form>';
   if(root.HappyFields) root.HappyFields.watch('.ob-form input[type=datetime-local]');
-  titleSync();goalDrum(F.goal);marks();
+  titleSync();goalDrum(F.goal);paintMedia();marks();
   void w.offsetWidth;w.classList.add('on');
   s.scrollTop=0;setTimeout(function(){s.scrollTop=0},60);   // барабан цели прокручивает себя к выбранной строке — лист открывается сверху
 }
@@ -218,21 +250,18 @@ function setMode(mode){
   if(mode==='custom'){try{f.elements.b.showPicker()}catch(e){f.elements.b.focus()}}
   marks();
 }
-function saveForm(quiet){
+function saveForm(){
   var f=form();if(!f||!F)return null;
   var a=f.elements.a.value,b=f.elements.b.value;if(!valid(a)||!valid(b)||b<=a){marks();return null}
   if(typeof writeGuard==='function'&&writeGuard())return null;
   var t=$('obsName').value.trim().slice(0,60),tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
-  var goal=F.goal&&F.goal!=='add-custom'?F.goal:'';
+  var goal=F.goal&&F.goal!=='add-custom'?F.goal:'',nt=$('obsNoteText'),note=nt?nt.value.trim().slice(0,4000):'',media=(F.media||[]).slice();
   DB.observations=(DB.observations||[]).slice();
   var made=!F.id,id=F.id||'o'+Date.now().toString(36);
-  if(F.id){DB.observations=DB.observations.map(function(o){return o.id===F.id?Object.assign({},o,{t:t,a:a,b:b,tz:tz,goal:goal}):o})}
-  else DB.observations.push({id:id,t:t,a:a,b:b,tz:tz,goal:goal});
+  if(F.id){DB.observations=DB.observations.map(function(o){return o.id===F.id?Object.assign({},o,{t:t,a:a,b:b,tz:tz,goal:goal,note:note,media:media}):o})}
+  else DB.observations.push({id:id,t:t,a:a,b:b,tz:tz,goal:goal,note:note,media:media});
   F.id=id;
-  /* раздел дневника называется по наблюдению: переименовали — и он */
-  var o=DB.observations.filter(function(x){return x.id===id})[0],bk=bookOf(o);if(bk)bk.name=label(o);
   if(typeof save==='function')save();
-  if(quiet){close();after();return id}
   close();after();
   if(typeof toast==='function')toast(made?(state({a:a,b:b})==='soon'?'Наблюдение начнётся '+when(a,true):'Наблюдение началось'):'Наблюдение сохранено');
   return id;
@@ -250,8 +279,10 @@ function after(){paint();try{if(typeof renderLinks==='function')renderLinks()}ca
 
 doc.addEventListener('click',function(e){
   var gi=e.target.closest&&e.target.closest('#obsGoal .hf-drum-item');if(gi){if(GD&&GD.get('g')==='add-custom'&&+gi.dataset.i===goalOpts().length-1)goalOpen();return}
-  var t=e.target.closest&&e.target.closest('[data-obs-new],[data-obs-edit],[data-obs-mode],[data-obs-del],[data-obs-open],[data-obs-links],[data-obs-note]');if(!t)return;
-  if(t.hasAttribute('data-obs-note')){openNote();return}
+  var t=e.target.closest&&e.target.closest('[data-obs-new],[data-obs-edit],[data-obs-mode],[data-obs-del],[data-obs-open],[data-obs-links],[data-obs-pick],[data-obs-voice],[data-obs-mdel]');if(!t)return;
+  if(t.dataset.obsPick){var inp=doc.querySelector('[data-obs-file="'+t.dataset.obsPick+'"]');if(inp)inp.click();return}
+  if(t.hasAttribute('data-obs-voice')){voice();return}
+  if(t.dataset.obsMdel!=null&&F){F.media=(F.media||[]).filter(function(_,i){return i!==+t.dataset.obsMdel});paintMedia();return}
   if(t.hasAttribute('data-obs-new')){open(null);return}
   if(t.dataset.obsEdit){open(t.dataset.obsEdit);return}
   if(t.dataset.obsMode){setMode(t.dataset.obsMode);return}
@@ -267,7 +298,7 @@ doc.addEventListener('input',function(e){
   else if(e.target.name==='b'&&F.mode!=='custom'){F.mode='custom'}
   marks();
 });
-doc.addEventListener('change',function(e){var f=form();if(f&&F&&f.contains(e.target))marks()});
+doc.addEventListener('change',function(e){if(e.target&&e.target.dataset&&e.target.dataset.obsFile){addFiles(e.target);return}var f=form();if(f&&F&&f.contains(e.target))marks()});
 doc.addEventListener('keydown',function(e){var t=e.target;if(!t||!F)return;
   if(t.id==='obsGoalIn'){if(e.key==='Enter'){e.preventDefault();goalDone(t)}else if(e.key==='Escape'){e.preventDefault();goalClose()}return}
   if(t.id==='obsName'&&e.key==='Enter'){e.preventDefault();t.blur()}
