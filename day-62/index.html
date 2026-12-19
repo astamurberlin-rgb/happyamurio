@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Day">
-<title>Happy Day · Update 62.24</title>
+<title>Happy Day · Update 62.25</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-day-20261215-color-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-day-20261215-color-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-day-20261215-color-152.png">
@@ -1700,7 +1700,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <div class="eyebrow"><span>Из трекеров</span></div>
     <div class="happy-card"><div class="happy-actions"><label class="happy-button" role="button" tabindex="0">Загрузить файл трекера<input type="file" id="impJson" accept=".json" hidden></label><button class="happy-button" data-go-screen="data">Данные из трекеров</button></div><p class="happy-note">Файл из Apple Health: сон, тренировки и осознанность. Записи дневника от него не меняются.</p></div>
     <div id="sampleBox" hidden><div class="eyebrow"><span>Пример Amurio</span></div>
-    <div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button></div><p class="happy-note">Вымышленная история на 9 месяцев: отметки, теги, экранное время, заметки и замеры тела. Только для тестового аккаунта и только в пустой дневник.</p></div></div>
+    <div class="happy-card"><div class="happy-actions"><button type="button" class="happy-button" data-sample="fill">Заполнить примером</button><button type="button" class="happy-button" data-sample="clear">Убрать пример</button></div><p class="happy-note">Вымышленная история на 9 месяцев: отметки, теги, экранное время, заметки и замеры тела. Только для тестового аккаунта и только в пустой дневник.</p></div>
     <div class="eyebrow"><span>Доступ к модели</span></div>
     <div class="card">
       <p class="note" style="margin:0 0 10px">Внешний API и разбор скриншотов недоступны в этой версии. API-ключ вводить не нужно.</p>
@@ -1712,7 +1712,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     </section>
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="update-history-link" data-care-open="updates"><span>История обновлений</span><small>Что нового в Happy Day · версии и изменения</small></button></div>
-    <footer class="app-version happy-version" data-app-version="62.24" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.24</div><small>Обновлено 06.12.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="62.25" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.25</div><small>Обновлено 06.12.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -1737,7 +1737,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <p>Не нужен особый порядок слов: «Сонливость прошла быстро» и «Быстро прошла сонливость» означают одно и то же. Вопросы и неясные фразы сами ничего не записывают.</p>
     <p>Можно назвать сразу два ощущения. Понятное отмечу по твоим шкалам. Если слово неясно, покажу, что сохранил, и спрошу об остальном.</p>
     <p>Назови свой тег или расскажи о действии: «гулял» отметит «Прогулку», «спал днём» — «Дневной сон». Если тег есть только в одном разделе, отмечу его там. Если подходит несколько тегов или разделов, предложу выбрать. Повтор оставит одну галочку. Час у простого тега не хранится: «гулял в 7 вечера» отметит просто «Прогулку».</p>
-    <p>Несколько тегов можно назвать одной фразой, через запятую, через «и» или подряд: «отметь умывание, зарядку и кофе». «Сними зарядку», «отмени кофе», «сними все теги» снимут галочки. «Замени кофе на чай», «не кофе, а чай» или «сними кофе и поставь чай» поменяют одну галочку на другую. «Какие теги отмечены?» и «какие теги есть в утре?» только покажут теги. Если чат открыт из раздела, беру теги этого раздела. «Отметить теги» без раздела покажет теги раздела, который идёт сейчас; остальные — кнопкой «Другой раздел».</p>
+    <p>Несколько тегов можно назвать одной фразой, через запятую, через «и» или подряд: «отметь умывание, зарядку и кофе». «Сними зарядку», «отмени кофе», «сними все теги» снимут галочки. «Замени кофе на чай», «не кофе, а чай» или «сними кофе и поставь чай» поменяют одну галочку на другую. Если части нет среди твоих тегов («умывание, магний, не сразу в телефон»), отмечу найденное и предложу создать новую отметку. «Какие теги отмечены?» и «какие теги есть в утре?» только покажут теги. Если чат открыт из раздела, беру теги этого раздела. «Отметить теги» без раздела покажет теги раздела, который идёт сейчас; остальные — кнопкой «Другой раздел».</p>
     <p>«Ещё два стакана воды» прибавит два нажатия к твоему счётчику. За одну фразу можно добавить от 1 до 99. «Ещё один» продолжит последнюю отметку счётчика в чате. Если название совпадёт с тегом, уточню действие.</p>
     <p>Если скажешь «запиши три кофе», прибавлю три к единственному подходящему счётчику. Если видов кофе несколько, покажу их названия. Команда «к счётчику Кофе» выбирает его по имени.</p>
     <p>После прибавки покажу дату, название и новый итог. «Отменить» снимет только нажатия из этой фразы.</p>
@@ -1892,7 +1892,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-screens.js?v=62.15"></script>
 <script src="./shared/happy-privacy.js?v=61.6"></script>
 <script src="./shared/happy-welcome.js?v=62"></script>
-<script src="./shared/happy-i18n.js?v=62.22"></script>
+<script src="./shared/happy-i18n.js?v=62.25"></script>
 <script src="./shared/happy-person.js?v=62"></script>
 <script src="./shared/happy-goals.js?v=61"></script>
 <script src="./day-docs.js?v=61"></script>
@@ -1929,12 +1929,12 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <script src="./shared/happy-energy-ring.js?v=61.6"></script>
 <script src="./energy-widget.js?v=61.6"></script>
 <script src="./shared/release-notes.js?v=61"></script>
-<script src="./release-notes.js?v=62.24"></script>
+<script src="./release-notes.js?v=62.25"></script>
 <script src="./shared/happy-links.js?v=61"></script>
 <script src="./shared/happy-settings-developer.js?v=61"></script>
 <script src="./shared/happy-sample.js?v=62"></script>
 <script src="./day-sample.js?v=62"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.24')}catch(e){}</script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(HappyDayReleases,'Happy Day · Update 62.25')}catch(e){}</script>
 <link rel="stylesheet" href="./diary.css?v=62.9">
 <link rel="stylesheet" href="./diary-navigation.css?v=1">
 <link rel="stylesheet" href="./diary-composer.css?v=62.9">
@@ -1952,7 +1952,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
 <!-- «Связи»: расчёт, ряды и ответы без экрана. Стоят до основного скрипта: экран «Связи» берёт из них всё, что показывает. -->
 <script src="./links-core.js?v=62.21"></script>
 <script src="./links-data.js?v=62.21"></script>
-<script src="./links-answers.js?v=62.22"></script>
+<script src="./links-answers.js?v=62.25"></script>
 <script>
 /* ═══════════ ХРАНИЛИЩЕ ═══════════
    Day 59: дневник хранится и обменивается только через общий модуль (shared/happy-store.js; запуск и запись —
@@ -2352,6 +2352,10 @@ function dayLinks(){
   var D=DayLinksData.make({db:DB,today:todayISO(),cntVal:cntVal,mealMin:mealMin,markV:markV,secHasScale:secHasScale,mealFeats:mealFeats,mealSeries:mealSeries});
   // Отметка о лекарстве или лечении (слова — в словаре бота): под ответом идёт строка про врача.
   D.isMed=function(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.links; return !!(W&&W.med&&W.med.test(String(name).toLowerCase().replace(/ё/g,'е'))) };
+  // Тег пропуска («Пропустил лекарство») — не начало лечения (Астамур, 19.12.2026).
+  // Наблюдение (day-obs.js): о каком речь в вопросе «за наблюдение» — идущее, ближайшее или последнее.
+  D.obs=function(){ return window.DayObs?DayObs.pick(DB):null };
+  D.isSkip=function(name){ var W=typeof DayScaleWords!=='undefined'&&DayScaleWords.skip; return !!(W&&W.tag&&W.tag.test(String(name).toLowerCase().replace(/ё/g,'е'))) };
   return {data:D,answers:DayLinksAnswers.make(D)};
 }
 /* Кнопка бота «Открыть «Связи»»: экран открывается на том же виде, о котором шёл разговор. */
@@ -4081,6 +4085,10 @@ function jEvents(d){
   (e.mindx||[]).forEach(function(x){ add(x.s,{dot:'#B8F2A0',title:'Осознанность',sub:(x.src||'другое приложение')+' · '+secTxt(x.sec),src:['Health','hk']}) });
   if(e.note&&String(e.note).trim()){ var nt=String(e.note).trim();
     add('',{dot:'#FFFFFF',title:'Заметка',sub:nt.length>60?nt.slice(0,58)+'…':nt,quote:nt.length>60?nt:''}) }
+  /* наблюдение (day-obs.js, Астамур 19.12.2026): в журнале — его начало и, когда настал, конец */
+  if(window.DayObs){ var obNow=DayObs.local(new Date()); DayObs.list(DB).forEach(function(o){ var nm=DayObs.label(o);
+    if(o.a.slice(0,10)===d&&o.a<=obNow) add(o.a.slice(11),{dot:'#FFFFFF',title:'Начало наблюдения',sub:(o.t?'«'+o.t.trim()+'» · ':'')+'до '+DayObs.when(o.b)});
+    if(o.b.slice(0,10)===d&&o.b<=obNow) add(o.b.slice(11),{dot:'#FFFFFF',title:'Конец наблюдения',sub:(o.t?'«'+o.t.trim()+'» · ':'')+'с '+DayObs.when(o.a)}) }) }
   L=L.concat(SelfCare.journalEvents(d));
   L.sort(function(x,y){ return x.m-y.m });
   return L;
@@ -4573,8 +4581,17 @@ function $(id){return document.getElementById(id)}
 function parse(s){var p=String(s).split('-');return new Date(+p[0],p[1]-1,+p[2])}
 var MON=['янв','февр','мар','апр','мая','июн','июл','авг','сент','окт','нояб','дек'];
 function ru(d){return d.getDate()+' '+MON[d.getMonth()]}
+/* Наблюдение в «Периоде» (day-obs.js, 19.12.2026): дни от начала до конца, но не дальше сегодня */
+function obsOf(v){var id=String(v||'').indexOf('obs:')===0?v.slice(4):null;return id&&window.DayObs?DayObs.list(DB).filter(function(o){return o.id===id})[0]||null:null}
+function obsRange(v){var o=obsOf(v);return o?DayObs.rangeOf(o,todayISO()):null}
+function obsOptions(){
+  if(!window.DayObs) return '';
+  return DayObs.list(DB).filter(function(o){return obsRange('obs:'+o.id)}).reverse().map(function(o){
+    var n=DayObs.nameOf(o);return option('obs:'+o.id,n==='Наблюдение'?'Наблюдение · '+DayObs.span(o):'Наблюдение «'+n+'»')}).join('');
+}
 function period(){
   if(S.period==='all') return {kind:'all'};
+  if(S.period.indexOf('obs:')===0){var r=obsRange(S.period);return r?{kind:'dates',from:r.from,to:r.to,obs:S.period.slice(4)}:{kind:'all'}}
   if(S.period!=='custom') return {kind:'last',n:+S.period};
   var from=isoOf(S.from),to=isoOf(S.to);
   return {kind:'dates',from:from>to?to:from,to:from>to?from:to};
@@ -4586,6 +4603,7 @@ function validate(){
   if(!marks.length){S.mode='in';S.feat=null;S.back=null}
   else if(!marks.some(function(f){return f.id===S.feat})) S.feat=marks[0].id;
   if(!S.from||!S.to){S.from=D.days[0];S.to=D.days[D.N-1]}
+  if(S.period.indexOf('obs:')===0&&!obsRange(S.period)) S.period='all';
   return scopes;
 }
 function toTop(){document.querySelector('[data-screen="links"]').scrollTop=0}
@@ -4644,7 +4662,7 @@ function drawFilters(scopes){
     $('lkScopePill').classList.toggle('fixed',scopes.length<2);
     select('lkView',S.view);
   }
-  select('lkPeriod',S.period);
+  select('lkPeriod',S.period,'<option value="all">Всё время</option><option value="30">30 дней</option><option value="14">14 дней</option>'+obsOptions()+'<option value="custom">Свой период</option>');
   $('lkDatesRow').classList.toggle('off',S.period!=='custom');
   $('lkFromTxt').textContent=ru(S.from);$('lkToTxt').textContent=ru(S.to);
   $('lkFrom').value=isoOf(S.from);$('lkTo').value=isoOf(S.to);
@@ -5016,6 +5034,7 @@ function open(v){
   if(v.fid) S.feat=v.fid;
   var p=v.period,t;
   if(!p||p.kind==='all') S.period='all';
+  else if(p.obs&&obsOf('obs:'+p.obs)) S.period='obs:'+p.obs;
   else if(p.kind==='last'&&(p.n===30||p.n===14)) S.period=String(p.n);
   else{
     S.period='custom';
@@ -5024,9 +5043,12 @@ function open(v){
   }
   resetPair();
 }
-return {paint:paint,open:open};
+/* «Связи за этот период» под наблюдением: тот же вопрос, период — наблюдение */
+function setPeriod(v){S.period=v;S.zoom=null;if(D)redraw();var f=$('lkFilters');if(f&&f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'})}
+return {paint:paint,open:open,period:setPeriod};
 })();
 function renderLinks(){
+  if(window.DayObs&&DayObs.paint) DayObs.paint();
   var scr=document.querySelector('[data-screen="links"]');
   if(!scr||!scr.classList.contains('on')) return;   // считаем только когда экран открыт
   LK.paint();
@@ -6345,19 +6367,22 @@ function renderAll(){
 </script>
 <!-- аудит 20.11.2026, п. 18: «Настроить тему», как в Sport — общий кусок shared/happy-theme-picker.js (вместо «Выбрать оформление») -->
 <script src="./shared/happy-theme-picker.js?v=61"></script>
+<link rel="stylesheet" href="./day-obs.css?v=62.25">
+<script src="./day-obs.js?v=62.25"></script>
 <link rel="stylesheet" href="./day-bot/chat.css?v=62.22">
-<script src="./day-bot/words.js?v=62.24"></script>
-<script src="./day-bot/parser.js?v=62.22"></script>
-<script src="./day-bot/links.js?v=62.22"></script>
-<script src="./day-bot/tags.js?v=62.22"></script>
+<script src="./day-bot/words.js?v=62.25"></script>
+<script src="./day-bot/parser.js?v=62.25"></script>
+<script src="./day-bot/links.js?v=62.25"></script>
+<script src="./day-bot/tags.js?v=62.25"></script>
 <script src="./day-bot/quantity.js?v=62.15"></script>
-<script src="./day-bot/marks.js?v=62.22"></script>
-<script src="./day-bot/text.js?v=62.22"></script>
+<script src="./day-bot/marks.js?v=62.25"></script>
+<script src="./day-bot/text.js?v=62.25"></script>
 <script src="./day-bot/more-d1.js?v=62.24"></script>
 <script src="./day-bot/more-d2.js?v=62.24"></script>
 <script src="./day-bot/more-d3.js?v=62.24"></script>
 <script src="./day-bot/more-d4.js?v=62.24"></script>
-<script src="./day-bot/chat.js?v=62.24"></script>
+<script src="./day-bot/more-obs.js?v=62.25"></script>
+<script src="./day-bot/chat.js?v=62.25"></script>
 <script src="./day-bot/switch.js?v=62.15"></script>
 </body>
 </html>
