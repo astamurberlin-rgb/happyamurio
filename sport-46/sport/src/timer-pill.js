@@ -11,6 +11,11 @@ let tpillQuiet=false,tpillDown=null,tpillMini=false,tpillDrag=null,tpillDragAt=0
 function tpillCalm(){try{return !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;}catch{return false;}}
 function tpillIsTimer(pill){return pill.classList.contains('td-player-pill');}
 function tpillSetMini(on){tpillMini=!!on;document.querySelectorAll(TPILL_SEL).forEach(p=>p.classList.toggle('is-mini',tpillMini&&tpillIsTimer(p)));}
+/* Перерыв сворачивается так же, как таймер (Астамур 19.12.2026): смахнул зелёную плашку — зелёный кружок, тап — снова плашка.
+ * Раньше смахивание прятало перерыв, а на его место вставал фиолетовый кружок упражнения с экрана — «другой таймер».
+ * Свёрнутость перерыва живёт в самой плашке: новый перерыв появляется раскрытым. */
+function tpillFolds(pill){return tpillIsTimer(pill)||!!pill.closest('#rest-pill-root');}
+function tpillFold(pill,on){if(tpillIsTimer(pill))tpillSetMini(on);else pill.classList.toggle('is-mini',!!on);}
 // Открыть таймер этой плашки; instant — без своей анимации листа (его место уже заняла растянутая плашка).
 function tpillOpen(pill,instant=false){
   tpillRise={instant};
@@ -27,7 +32,7 @@ const tpillLerp=(a,b,t)=>a+(b-a)*t;
 function tpillLayerMake(pill){
   tpillLayerDrop();
   const r=pill.getBoundingClientRect(),cs=getComputedStyle(pill),root=pill.parentElement,el=document.createElement('div');
-  el.className='tp-stretch';el.setAttribute('aria-hidden','true');el.setAttribute('inert','');
+  el.className='tp-stretch'+(pill.closest('#rest-pill-root')&&!pill.classList.contains('floating-set-pill')?' tp-rest':'');el.setAttribute('aria-hidden','true');el.setAttribute('inert','');
   const face=pill.cloneNode(true);face.classList.add('tp-face');face.classList.remove('is-mini');face.removeAttribute('tabindex');face.removeAttribute('role');face.style.width=r.width+'px';face.style.height=r.height+'px';
   face.querySelectorAll('button,input').forEach(n=>{n.tabIndex=-1;});
   // Копия берёт текущее время плашки (cloneNode переносит только исходное значение поля).
@@ -63,7 +68,7 @@ function tpillLayerAt(L,t,top=tpillLerp(L.from.top,L.to.top,t)){
   const st=L.el.style;st.left=left+'px';st.width=(right-left)+'px';st.top=top+'px';st.height=Math.max(f.bottom-f.top,bottom-top)+'px';
   const tr=tpillLerp(L.rad,0,g),br=tpillLerp(L.rad,0,g);st.borderRadius=`${tr}px ${tr}px ${br}px ${br}px`;
   L.bg.style.opacity=String(Math.min(1,t*1.6));L.face.style.opacity=String(Math.max(0,1-t*2.4));
-  if(L.view){const big=L.view.querySelector('[data-player-time],[data-free-time]'),src=L.pill.querySelector('input[readonly],[data-rest-pill-time],input');if(big&&src?.value)big.textContent=src.value;L.view.style.opacity=String(Math.max(0,Math.min(1,(t-.15)/.45)));L.view.style.left=(L.to.left-left)+'px';}
+  if(L.view){const big=L.view.querySelector('[data-player-time],[data-free-time],[data-tdial-rest-time]'),src=L.pill.querySelector('input[readonly],[data-rest-pill-time],input');if(big&&src?.value)big.textContent=src.value;L.view.style.opacity=String(Math.max(0,Math.min(1,(t-.15)/.45)));L.view.style.left=(L.to.left-left)+'px';}
 }
 function tpillLayerDrop(){const L=tpillLayerNow;if(!L)return;tpillLayerNow=null;clearTimeout(L.timer);L.el.remove();L.root.classList.remove('tp-hide');document.body.classList.remove('tp-stretching');}
 // Доводка по кадрам (не CSS-переходом), чтобы порядок «сначала вверх, потом вниз» сохранялся и в анимации.
@@ -97,6 +102,8 @@ function tpillTapOpen(pill){if(tpillCalm()){tpillOpen(pill);return;}tpillGrow(tp
  const closeSheetBeforePill=closeSheet;
  closeSheet=function(...args){
   const overlay=document.getElementById('overlay'),sheet=overlay?.querySelector('.sheet');
+  // Свернул таймер — он ложится в раскрытую плашку, не в кружок (Астамур 03.12.2026), и после «Дальше» в зелёном таймере тоже (19.12.2026).
+  if(sheet?.querySelector('.td-root'))tpillSetMini(false);
   const finish=()=>{if(overlay)tpillSheetGoneAt=performance.now();document.body.classList.remove('td-moving');return closeSheetBeforePill(...args);};
   if(tpillQuiet||!sheet||!sheet.querySelector('.td-root')||tpillCalm()||typeof sheetDismissedNow!=='function'||!sheetDismissedNow())return finish();
   // Сжаться в плашку, которая останется после закрытия. Плашки нет — лист просто уезжает вниз.
@@ -117,7 +124,7 @@ window.addEventListener('pointermove',event=>{
   const dx=event.clientX-g.x,dy=event.clientY-g.y;
   if(!g.axis){if(Math.hypot(dx,dy)<8)return;g.axis=Math.abs(dy)>Math.abs(dx)?'y':'x';}
   // Вбок на плашке таймера — плашка едет за пальцем; отпустил — свернулась в кружок у того края (Астамур 29.11.2026).
-  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillIsTimer(pill))return;g.dx=dx;pill.style.transition='none';pill.style.transform=`translateX(${Math.round(dx)}px)`;pill.style.opacity=String(Math.max(.4,1-Math.abs(dx)/400));return;}
+  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillFolds(pill))return;g.dx=dx;pill.style.transition='none';pill.style.transform=`translateX(${Math.round(dx)}px)`;pill.style.opacity=String(Math.max(.4,1-Math.abs(dx)/400));return;}
   if(g.axis!=='y')return;
   g.prev=g.last;g.last={y:event.clientY,t:performance.now()};
   const pill=tpillLive(g);if(!pill){tpillDrag=null;return;}
@@ -133,7 +140,7 @@ function tpillEnd(event,cancel){
   const g=tpillDrag;if(!g||g.id!==event.pointerId)return;tpillDrag=null;if(!g.axis)return;
   tpillDragAt=Date.now();try{document.body.releasePointerCapture(g.id);}catch{}
   const dy=event.clientY-g.y;
-  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillIsTimer(pill))return;event.stopImmediatePropagation();pill.style.transition='';pill.style.transform='';pill.style.opacity='';const dx=event.clientX-g.x;if(!cancel&&Math.abs(dx)>60){tpillSetSide(dx>0?'right':'left');tpillSetMini(true);}return;}
+  if(g.axis==='x'){const pill=tpillLive(g);if(!pill||pill.classList.contains('is-mini')||!tpillFolds(pill))return;event.stopImmediatePropagation();pill.style.transition='';pill.style.transform='';pill.style.opacity='';const dx=event.clientX-g.x;if(!cancel&&Math.abs(dx)>60){tpillSetSide(dx>0?'right':'left');tpillFold(pill,true);}return;}
   if(g.layer){
     // Скорость пальца в конце: быстрый взмах вверх тоже раскрывает, вниз — сжимает.
     const v=g.prev&&g.last&&g.last.t>g.prev.t?(g.last.y-g.prev.y)/(g.last.t-g.prev.t):0;
@@ -142,7 +149,7 @@ function tpillEnd(event,cancel){
     return;
   }
   const pill=tpillLive(g);if(!pill)return;
-  if(!cancel&&dy>30&&tpillIsTimer(pill))tpillSetMini(true);
+  if(!cancel&&dy>30&&tpillFolds(pill))tpillFold(pill,true);
   pill.style.transition='';pill.style.transform='';
 }
 window.addEventListener('pointerup',event=>tpillEnd(event,false),true);
@@ -151,14 +158,14 @@ window.addEventListener('click',event=>{
   const pill=event.target.closest?.(TPILL_SEL);if(!pill)return;
   const stop=()=>{event.preventDefault();event.stopImmediatePropagation();};
   if(Date.now()-tpillDragAt<400){stop();return;}
-  if(pill.classList.contains('is-mini')){stop();tpillSetMini(false);return;}
+  if(pill.classList.contains('is-mini')){stop();tpillFold(pill,false);return;}
   if(event.target.closest('button,input'))return;
   if(!tpillCanOpen(pill))return;
   stop();tpillTapOpen(pill);
 },true);
 window.addEventListener('keydown',event=>{
   if(event.key!=='Enter'&&event.key!==' ')return;const pill=event.target;if(!pill.matches?.(TPILL_SEL))return;
-  event.preventDefault();if(pill.classList.contains('is-mini'))tpillSetMini(false);else tpillTapOpen(pill);
+  event.preventDefault();if(pill.classList.contains('is-mini'))tpillFold(pill,false);else tpillTapOpen(pill);
 },true);
 // Плашку перерисовали на месте — без повторного «появления»; кружок остаётся кружком.
 function tpillWatch(){

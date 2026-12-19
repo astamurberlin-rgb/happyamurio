@@ -1,0 +1,78 @@
+/* Чат бота Sport (18.12.2026): раздел «Чат» дизайн-системы, по образцу чата Day (day-bot/chat.css). Только токены. */
+.sc-screen{z-index:50;--sc-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom));--sc-bar:calc(var(--happy-size-chat-control) + var(--happy-space-3) * 4);padding:0 var(--happy-space-20) var(--sc-bottom);overflow:hidden}
+.sc-screen[hidden]{display:none}
+#sport-chat>.grip{flex:none;position:relative}
+.sc-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--happy-space-12);min-height:var(--happy-size-chat-control);margin-bottom:var(--happy-space-12)}
+.sc-top h1{margin:0;color:var(--happy-heading);font-size:var(--happy-type-screen-title-size);line-height:var(--happy-type-screen-title-line);font-weight:var(--happy-type-screen-title-weight);letter-spacing:var(--happy-type-screen-title-tracking)}
+.sc-clear{min-height:var(--happy-size-chat-control);padding-inline:var(--happy-space-16);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-button-size)}
+.sc-clear[hidden]{display:none}
+.sc-thread{flex:1;min-height:0;overflow:auto;display:flex;align-items:flex-start;flex-direction:column;gap:var(--happy-space-chat-messages);padding-bottom:var(--happy-space-12);overscroll-behavior:contain}
+.sc-msg{box-sizing:border-box;color:var(--happy-ink);white-space:pre-line;overflow-wrap:anywhere;font-size:var(--happy-type-chat-message-size);line-height:var(--happy-type-chat-message-line);font-weight:var(--happy-type-chat-message-weight);max-width:var(--happy-size-chat-bubble-max);background:var(--happy-chat-bot-bg);border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail);padding:var(--happy-space-chat-bubble-y) var(--happy-space-chat-bubble-x);backdrop-filter:blur(var(--happy-blur-glass))}
+.sc-msg strong{display:block;margin-top:var(--happy-space-4)}
+.sc-msg small{display:block;margin-top:var(--happy-space-4);color:var(--happy-muted);font-size:var(--happy-type-chat-hint-size);line-height:var(--happy-type-chat-hint-line);font-weight:var(--happy-type-chat-hint-weight)}
+.sc-msg.sc-mine{align-self:flex-end;background:var(--happy-chat-mine-bg);color:var(--happy-chat-mine-ink);border:0;box-shadow:var(--happy-shadow-chat-mine);backdrop-filter:none;border-radius:var(--happy-radius-chat-bubble) var(--happy-radius-chat-bubble) var(--happy-radius-chat-tail) var(--happy-radius-chat-bubble)}
+.sc-options{display:flex;gap:var(--happy-space-8);flex-wrap:wrap;margin-top:var(--happy-space-8)}
+.sc-options button{min-height:var(--happy-size-chat-control);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);background:var(--happy-glass);color:var(--happy-ink);font-size:var(--happy-type-button-size);padding:var(--happy-space-4) var(--happy-space-16)}
+.sc-options button:disabled{opacity:.55}
+/* клавиатура телефона: заголовок и чёрточка скрыты, места над клавиатурой мало */
+html.happy-kb #sport-chat>.grip,html.happy-kb .sc-top{display:none}
+/* Строка ввода — как в Meal (дизайн-система, «Строка ввода (composer)»; сверка с Meal 18.12): лежит вне листа, по бокам 14,
+   снизу 86 над нижним меню; над ней лента подсказок; голубая капсула: внутри 6, между частями 8, скругление 28; камера 44;
+   поле — пилюля 44 (растёт до 126); «Отправить» — шар цвета микрофона, пустое поле — 55 %, нажатие включает голос.
+   Голубой цвет строки и белый с прозрачностью — исключения без токена (README дизайн-системы, §9). */
+.sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-space-12))}
+.sc-compose{display:none;position:fixed;z-index:51;left:var(--happy-space-chat-composer-side);right:var(--happy-space-chat-composer-side);bottom:var(--sc-bottom);--sc-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom))}
+body.sport-chat-on .sc-compose{display:block}
+/* клавиатура: строка на её высоту + 8 (высоту считает bot-chat.js, kb) */
+body.sc-kb .sc-compose{bottom:calc(var(--sc-kb,0px) + var(--happy-space-8))}
+body.sc-kb .sc-screen{--sc-bottom:calc(var(--sc-kb,0px) + var(--happy-space-8))}
+body:has(.sc-sug:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-size-chat-control) + var(--happy-space-12))}
+.sc-sug{display:flex;gap:var(--happy-space-8);overflow-x:auto;scrollbar-width:none;margin:0 2px var(--happy-space-8)}
+.sc-sug::-webkit-scrollbar{display:none}
+.sc-sug:empty{display:none}
+.sc-chip{flex:none;padding:9px var(--happy-space-16);border-radius:var(--happy-radius-pill);font-size:14px;font-weight:400;background:var(--happy-glass);border:thin solid var(--happy-line);color:var(--happy-ink);backdrop-filter:blur(var(--happy-blur-glass));-webkit-backdrop-filter:blur(var(--happy-blur-glass))}
+.sc-row{display:flex;align-items:flex-end;gap:var(--happy-space-8);padding:calc(var(--happy-space-3) * 2);border-radius:var(--happy-radius-chat-composer);background:linear-gradient(180deg,rgba(86,205,252,.97),rgba(40,178,248,.97));border:thin solid rgba(255,255,255,.55);box-shadow:var(--happy-shadow-chat-composer);backdrop-filter:blur(var(--happy-blur-chat-composer));-webkit-backdrop-filter:blur(var(--happy-blur-chat-composer))}
+.sc-photo{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.sc-cb{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer}
+.sc-cb svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:var(--happy-ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sc-cam{background:rgba(255,255,255,.18);border:thin solid rgba(255,255,255,.5)}
+/* «Отправить» — шар цвета микрофона Sport (рекомендованный вариант карточки «Какого цвета шар»); своя тема кнопки красит его вместе с микрофоном (shared/happy-appearance.js, .mlMic) */
+.sc-send{border:0;background:radial-gradient(circle at 35% 25%,#de98de,#ac72df 43%,#7957d9 76%);box-shadow:0 3px 8px rgba(40,32,120,.32)}
+.sc-send svg{stroke-width:2.4}
+.sc-send.is-empty{opacity:.55}
+.sc-field{flex:1;min-width:0}
+/* поле — пилюля 22, сильнее общего правила Sport «у полей 12» (design-rules.css) */
+.sc-compose .sc-field textarea{display:block;box-sizing:border-box;width:100%;height:var(--happy-size-chat-control);min-height:var(--happy-size-chat-control);max-height:var(--happy-size-chat-field-max);margin:0;padding:var(--happy-space-11) var(--happy-space-15);border-radius:var(--happy-radius-chat-bubble)!important;font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:var(--happy-type-chat-message-weight);line-height:1.25;resize:none;background:rgba(255,255,255,.2);border:thin solid rgba(255,255,255,.55);color:var(--happy-ink);box-shadow:none;outline:none;-webkit-user-select:text;user-select:text}
+.sc-compose .sc-field textarea:focus{border-color:var(--happy-ink);background:rgba(255,255,255,.26)}
+.sc-compose .sc-field textarea::placeholder{color:rgba(255,255,255,.5);opacity:1}
+.sc-msg.sc-pic{padding:var(--happy-space-4);background:var(--happy-chat-mine-bg)}
+.sc-msg.sc-pic img{display:block;width:216px;max-width:100%;max-height:280px;object-fit:cover;border-radius:18px 18px 2px 18px}
+/* Астамур 18.12: в открытом чате виджет перерыва и любой таймер — кружком выше строки ввода (зазор 20: «чуть выше»), идут дальше; переписка не уходит под кружок */
+body.sport-chat-on :is(#rest-pill-root,#free-timer-root){bottom:calc(var(--sc-pill-bottom))!important;--sc-pill-bottom:var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-20)}
+body.sport-chat-on.sc-kb :is(#rest-pill-root,#free-timer-root){--sc-pill-bottom:var(--sc-kb,0px) + var(--happy-space-8) + var(--happy-size-chat-control) + var(--happy-space-3) * 4 + var(--happy-space-20)}
+body.sport-chat-on:has(#rest-pill-root:not(:empty)) .sc-thread{padding-bottom:calc(var(--sc-bar) + var(--happy-size-list-row) + var(--happy-space-12) * 2)}
+/* Запись голосом — как в Meal: вместо поля полоса 44 (слева 12, справа 8) с волной и «Слушаю…» 16 · 700 белым,
+   «Отправить» — белый квадрат «Стоп» и пульсирует кольцом, камера — 50 %. */
+.sc-rec{display:none;align-items:center;gap:var(--happy-space-10);height:var(--happy-size-chat-control);padding:0 var(--happy-space-8) 0 var(--happy-space-12);color:var(--happy-ink);font-size:var(--happy-type-chat-message-size);font-weight:700}
+.sc-bars{display:flex;align-items:center;gap:var(--happy-space-3);height:22px}
+.sc-bars i{display:block;width:4px;height:6px;border-radius:2px;background:var(--happy-ink);animation:sc-bar .9s ease-in-out infinite}
+.sc-bars i:nth-child(2){animation-delay:.12s}.sc-bars i:nth-child(3){animation-delay:.24s}.sc-bars i:nth-child(4){animation-delay:.36s}.sc-bars i:nth-child(5){animation-delay:.48s}
+.sc-bars.quiet i{animation:none;height:4px}
+@keyframes sc-bar{0%,100%{height:5px}50%{height:20px}}
+.sc-send .sc-stop{display:none}
+.sc-stop rect{fill:var(--happy-ink);stroke:none}
+body.sc-rec-on .sc-compose textarea{display:none}
+body.sc-rec-on .sc-rec{display:flex}
+body.sc-rec-on .sc-send svg:not(.sc-stop){display:none}
+body.sc-rec-on .sc-send .sc-stop{display:block}
+body.sc-rec-on .sc-send{opacity:1;animation:sc-pulse 1.4s ease-in-out infinite}
+body.sc-rec-on .sc-cam{opacity:.5}
+body.sc-rec-on .sc-sug{display:none}
+@keyframes sc-pulse{0%,100%{box-shadow:0 3px 8px rgba(40,32,120,.30),0 0 0 0 rgba(123,111,232,.6)}60%{box-shadow:0 3px 8px rgba(40,32,120,.30),0 0 0 12px rgba(123,111,232,0)}}
+@media (prefers-reduced-motion:reduce){.sc-bars i,body.sc-rec-on .sc-send{animation:none}.sc-bars i{height:12px}}
+.sc-msg.sc-live{opacity:.8}
+/* Астамур 18.12: чат на всю высоту, без зазора сверху и края экрана под ним — больше места для сообщений (как экран чата Meal) */
+#sport-chat.sc-screen{top:0!important;bottom:0;height:100dvh;max-height:100dvh;border-radius:0!important;border:0;box-shadow:none;padding-top:env(safe-area-inset-top)}
+/* Астамур 18.12: кружок перерыва в чате — зелёный, как плашка перерыва (общее правило кружка рисует только кольцо).
+   С 19.12 так везде: смахнутая плашка перерыва — зелёный кружок и на экране тренировки. */
+#rest-pill-root .floating-rest-pill.is-mini:not(.floating-set-pill):not(.td-player-pill){background-image:radial-gradient(circle at calc(var(--happy-size-list-row) / 2) 50%,transparent calc(var(--happy-size-list-row) / 2 - 1.5px),#ffffff80 calc(var(--happy-size-list-row) / 2 - 1px),#ffffff80 calc(var(--happy-size-list-row) / 2),transparent calc(var(--happy-size-list-row) / 2 + .5px)),var(--sport-rest-glass)!important}
