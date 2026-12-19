@@ -143,7 +143,8 @@
   for(const w of done)for(const e of w.exercises||[]){const sets=(e.sets||[]).filter(s=>s.done);if(sets.length)history[e.id]=sets;}
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
   const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets}))}:null;
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending};
+  const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
+  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs};
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
  function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
@@ -284,9 +285,46 @@
     for(const s of action.previous||[])line(box,BOT.confirmLine({kind:'record',exerciseId:action.exerciseId,sets:[s]},ctx,[s]));
     return;
    }
-   default:bubble(action.reply||r.offer);
+   case 'removeExercise':case 'replaceExercise':{
+    // задание 2 (19.12.2026): те же функции, что «Убрать упражнение» и «Заменить упражнение» руками
+    if(!state.active){bubble('Тренировка не идёт.');return;}
+    const list=state.active.exercises;let ei=-1;
+    const id=action.kind==='removeExercise'?action.exerciseId:action.fromId;
+    for(let i=list.length-1;i>=0;i--)if(list[i].id===id){ei=i;break;}
+    if(ei<0){bubble(id?'«'+nameOf(id)+'» в этой тренировке нет.':'Какое упражнение?');return;}
+    if(action.kind==='replaceExercise'&&!action.toId){bubble('На какое упражнение заменить «'+nameOf(id)+'»?');return;}
+    remember();pending=null;
+    if(action.kind==='removeExercise'){deleteWorkoutExercise(ei);lastIndex=null;persist();render();const box=bubble('Убрано из тренировки');line(box,nameOf(id));withUndo(box,'Вернуть');return;}
+    if(!replaceWorkoutExercise(ei,action.toId)){undo.pop();bubble('Не получилось заменить.');return;}
+    lastIndex=ei;const box=bubble('Заменено');line(box,nameOf(id)+' → '+nameOf(action.toId));withUndo(box,'Отменить');return;
+   }
+   case 'rest':{
+    // перерыв у подхода, как «Время перерыва» руками (set-rest.js: restSeconds)
+    if(!state.active){bubble('Тренировка не идёт. Перерыв ставится у подхода в тренировке.');return;}
+    const list=state.active.exercises;let ei=-1;
+    if(action.exerciseId){for(let i=list.length-1;i>=0;i--)if(list[i].id===action.exerciseId){ei=i;break;}}
+    else ei=lastIndex??lastDoneIndex()??-1;
+    const e=list[ei];if(!e||!e.sets.length){bubble(action.exerciseId?'«'+nameOf(action.exerciseId)+'» в этой тренировке нет.':'К какому упражнению поставить перерыв?');return;}
+    const n=Math.max(1,Math.min(3600,Math.round(action.seconds||0)));if(!action.seconds){bubble('Сколько перерыв? Например «отдых 2 минуты».');return;}
+    remember();
+    let si=-1;for(let i=e.sets.length-1;i>=0;i--)if(e.sets[i].done){si=i;break;}
+    const targets=si>=0?[si]:e.sets.map((_,i)=>i);                 // нет отмеченных — всем подходам, как в плане
+    for(const i of targets){const s=e.sets[i];if(typeof changePlayerRest==='function'&&si>=0)changePlayerRest(ei,i,n);s.restSeconds=n;s.restDone=false;}
+    state.lastRestSeconds=n;lastIndex=ei;persist();render();
+    const box=bubble('Перерыв '+clock(n));line(box,nameOf(e.id)+(si>=0?' · после подхода '+(si+1):' · '+setsWord(targets.length)));withUndo(box,'Отменить');return;
+   }
+   default:{
+    // умения задания 2 (19.12.2026): обработчики в src/bot-extra-*.js, по kind действия
+    const extra=window.SportBotExtra?.[action.kind];
+    if(extra)return extra(action,ctx,ui);
+    bubble(action.reply||r.offer);
+   }
   }
  }
+ /* для src/bot-extra-*.js: те же облачка, кнопки и «Отменить», что у записи подходов */
+ function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});return b;}
+ const ui={bubble,line,hint,button,choices,lockChoices,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
+  save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;}};
 
  /* микрофон в нижнем меню открывает чат (вместо листа «Записать словами»); открытый чат — курсор в поле */
  document.addEventListener('click',ev=>{
