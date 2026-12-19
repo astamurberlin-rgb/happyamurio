@@ -1,0 +1,71 @@
+[
+ {
+  "custom_id": "sport-A",
+  "type": "succeeded",
+  "chars": 0,
+  "stop_reason": "max_tokens",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 107933,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 128000,
+   "output_tokens_details": {
+    "thinking_tokens": 128000
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ },
+ {
+  "custom_id": "sport-B",
+  "type": "succeeded",
+  "chars": 16863,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 118137,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 31906,
+   "output_tokens_details": {
+    "thinking_tokens": 23975
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ },
+ {
+  "custom_id": "sport-C",
+  "type": "succeeded",
+  "chars": 20368,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 113038,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 42285,
+   "output_tokens_details": {
+    "thinking_tokens": 32450
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ }
+]
