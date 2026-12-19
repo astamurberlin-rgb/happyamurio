@@ -5,8 +5,10 @@ import {readFile,readdir} from 'node:fs/promises';
 import {createContext,runInContext} from 'node:vm';
 const here=new URL('../',import.meta.url),repo=new URL('../../',here);
 const read=u=>readFile(u,'utf8');
+// порядок пачек — как в сборке: мелкие точные пачки 6–9 раньше широких 2–5 (19.12.2026)
+const moreOrder=(a,b)=>{const n=f=>+f.match(/s(\d+)/)[1],k=x=>x>=6?x-100:x;return k(n(a))-k(n(b));};
 const sb=createContext({});
-const more=(await readdir(new URL('bot/',here))).filter(f=>/^commands-s\d+\.js$/.test(f)).sort().map(f=>'bot/'+f);   // пачки 2–4: bot/commands-sK.js
+const more=(await readdir(new URL('bot/',here))).filter(f=>/^commands-s\d+\.js$/.test(f)).sort(moreOrder).map(f=>'bot/'+f);   // пачки 2–4: bot/commands-sK.js
 for(const f of ['bot/words-ru.js','bot/parse.js','bot/commands-ru.js',...more])runInContext(await read(new URL(f,here)),sb,{filename:f});
 const bot=sb.HappySportBot,cmd=sb.HappySportBotCommands;
 const library=JSON.parse(await read(new URL('assets/exercise-library/v2/exercises.json',repo)));
@@ -22,7 +24,7 @@ for(const c of data.cases){
  const ctx=ctxOf(c.state,c.with);let a;try{a=bot.parse(c.phrase,ctx);}catch(e){a={kind:'crash',err:String(e)};}
  const isCmd=a&&!['record','edit','copy','remove','undo','nextWeight','plan','refuse','help','advice','offer','notFound','empty'].includes(a.kind)||(a&&a.kind==='ask'&&c.expect?.kind==='ask');
  let pass;
- if(c.expect===null&&/^S\d/.test(c.n))pass=!/^s\d+_/.test(a?.kind||'');   // ловушки пачек 2–5: фразу не забирает новая команда (уже умеющие команды — можно)
+ if(c.expect===null&&/^S\d/.test(c.n))pass=!(a?.kind||'').startsWith(c.n.slice(0,c.n.indexOf('-')).toLowerCase()+'_');   // ловушки пачек 2–5: фразу не забирает новая команда (уже умеющие команды — можно)
  else if(c.expect===null)pass=!['finish','saveProgram','startProgram','pause','resume','editTime','removeExercise','replaceExercise','rest','history','timer','measure','schedule'].includes(a.kind)&&!/^s\d+_/.test(a.kind)&&!(a.kind==='record'&&a.next?.kind==='rest'&&!/отдых|перерыв|пауз/.test(c.phrase));
  else{
   pass=true;

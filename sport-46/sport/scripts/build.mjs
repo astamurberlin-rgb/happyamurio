@@ -29,8 +29,8 @@ if (!template.includes('__SEED__') || !template.includes('__APP__')) {
   throw new Error('В шаблоне отсутствуют места для данных или приложения.');
 }
 const read=path=>readFile(new URL(path,root),'utf8');
-// пачки 2–4 бота (19.12.2026): bot/commands-sK.js и src/bot-extra-sK.js по порядку номеров
-const readMore=async(re,dir)=>{let out='';for(const f of (await readdir(new URL(dir,root))).filter(f=>re.test(f)).sort())out+='\n'+await read(dir+f);return out;};
+// пачки бота (19.12.2026): bot/commands-sK.js и src/bot-extra-sK.js; мелкие точные пачки 6–9 раньше широких 2–5 — как в check-sport-commands.mjs
+const readMore=async(re,dir)=>{let out='';for(const f of (await readdir(new URL(dir,root))).filter(f=>re.test(f)).sort((a,b)=>{const n=f=>+f.match(/s(\d+)/)[1],k=x=>x>=6?x-100:x;return k(n(a))-k(n(b));}))out+='\n'+await read(dir+f);return out;};
 const [css,refinementsSource,navIcons,dock]=await Promise.all([
   read('src/refinements.css'),read('src/refinements.js'),read('src/nav-icons.json'),read('src/dock-shape.js')
 ]);
