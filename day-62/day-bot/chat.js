@@ -1135,9 +1135,9 @@
     if (!/\?\s*$/u.test(original.trim()) && !S.question.test(text)) return false;
     const metric = DB.metrics[0], time = (DB.counters || [])[0], tag = [...DB.sections].flatMap(s => s.tags || [])[0];
     const examples = [
-      time ? '«Сколько времени на «' + time.t + '» на этой неделе?»' : null,
-      metric ? '«Как менялась «' + metric.t + '» за месяц?»' : null,
-      tag ? '«Как часто «' + tag + '» за 30 дней?»' : null,
+      time ? '«Сколько ' + time.t.toLocaleLowerCase('ru') + ' за неделю?»' : null,
+      metric ? '«' + metric.t + ' за месяц?»' : null,
+      tag ? '«Как часто ' + tag.toLocaleLowerCase('ru') + ' за 30 дней?»' : null,
       '«Что я отметил вчера?»'
     ].filter(Boolean).slice(0, 3);
     bubble(S.notUnderstood.replace('%s', examples.join(', ')));
@@ -1229,7 +1229,7 @@
 
   function processPhrase(answer, clock = new Date(), retry = null, done = () => {}, scalesOnly = false, piece = false) {
     // Фраза с подставленным своим названием: в заметку и дневник идут слова человека.
-    const original = saidOwn || answer;
+    const original = saidOwn || answer, owner0 = DayData.account.current()?.uid;
     answer = DaySpeech.repairDictation(answer,DayScaleWords);
     // «Да, лекарство принял» — «да» тут начало фразы; «…, не отметил» — хвост о том, что отметки ещё нет (пилот Олега, 18.12.2026).
     if (!piece) {
@@ -1261,8 +1261,16 @@
         return !!DaySpeech.parse(part, options, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday:dates[0]==='yesterday'}).intents?.length;
       });
       if (independent) {
-        const next = () => parts.length ? processPhrase(parts.shift(),clock,null,next,true) : done();
-        next();
+        // Два дня в одной фразе — сложная фраза (Астамур, 21.12.2026): сначала «Понял так», запись по нажатию или слову.
+        const U = DayScaleWords.understood, lines = parts.map(part => ruDate(spokenDate(DaySpeech.dateHints(part, DayScaleWords)[0], clock)) + ' — ' + part.trim());
+        ask(U.prompt, [
+          {name:U.yes, also:U.yesWords, run:() => {
+            if (DayData.account.current()?.uid !== owner0) throw Error('Аккаунт изменился. Повтори фразу.');
+            const next = () => parts.length ? processPhrase(parts.shift(),clock,null,next,true) : done();
+            next();
+          }},
+          {name:U.fix, also:U.fixWords, run:() => { bubble(U.fixSay); done(); }}
+        ], lines);
         return;
       }
       bubble('Во фразе два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.');
@@ -1720,6 +1728,19 @@
 
   /* Теги по частям (Астамур, 07.12.2026): без раздела — сначала теги раздела, который идёт сейчас, короткими пилюлями;
      после отметки — «Ещё?» с остальными тегами этого раздела, «Другой раздел» и «Хватит». */
+  /* Ночь после полуночи (Астамур, 21.12.2026: «зависит от переключателя»). tail — у последнего раздела «через полночь»
+     и сейчас его хвост после 00:00: день ещё вчерашний. early — раздел «до полуночи», а сейчас раньше 05:00. Фраза с днём — null. */
+  function nightOf(answer) {
+    if (DaySpeech.dateHints(answer, DayScaleWords).length || DaySpeech.days(answer, DayScaleWords).length) return null;
+    const clock = new Date(), m = clock.getHours() * 60 + clock.getMinutes();
+    let spans = [];
+    try { if (window.DayPeriods?.rows) spans = DayPeriods.rows().map(r => ({a:r.a, b:r.b})); } catch (e) { spans = []; }
+    if (!spans.length) spans = DB.sections.filter(s => typeof s.a === 'number' && typeof s.b === 'number').map(s => ({a:s.a, b:s.b}));
+    const end = Math.max(0, ...spans.map(x => x.b));
+    if (end > 1440 && m < end - 1440) return 'tail';
+    if (end <= 1440 && m < DayScaleWords.night.early) return 'early';
+    return null;
+  }
   function nowSectionKey(date, list) {
     if (date !== todayISO()) return null;
     const clock = new Date(), m = clock.getHours() * 60 + clock.getMinutes();
@@ -2821,6 +2842,42 @@
       if ((x = has(text, P.sevenDays))) return {from:shift(today, -6), to:today, kind:'week', said:x, name:'последние 7 дней'};
       if ((x = has(text, P.lastWeek))) { const m = shift(monday(today), -7); return {from:m, to:shift(m, 6), kind:'week', said:x, name:'прошлая неделя'}; }
       if ((x = has(text, P.thisWeek))) return {from:monday(today), to:today, kind:'week', said:x, name:'эта неделя'};
+      return periodSaid(text);
+    }
+    /* Периоды словами (Астамур, 20.12.2026): «за последние семь дней», «за 30 дней» — сегодня входит; «в декабре», «за ноябрь» —
+       месяц целиком, идущий месяц — до сегодня; «с 16 сентября по 15 декабря», «с 1 декабря», «с шестнадцатого по сегодня». */
+    function periodSaid(text) {
+      const N = DayScaleWords.period.numbers, M = DayScaleWords.period.months;
+      const num = t => /^\d+$/u.test(t) ? +t : (N[t] ?? null);
+      let m = / (?:за|в) (?:последние |прошедшие )?(\S+(?: \S+)?) (?:дня|дней|суток)(?= |$)/u.exec(' ' + text);
+      if (m) {
+        const parts = m[1].split(' '), n = parts.length === 2 && num(parts[0]) != null && num(parts[1]) != null ? num(parts[0]) + num(parts[1]) : num(m[1]) ?? num(parts.at(-1));
+        if (n >= 1 && n <= 366) return {from:shift(today, -(n - 1)), to:today, kind:n <= 14 ? 'week' : 'month', said:m[0].trim(), name:'последние ' + n + ' ' + dayWord(n)};
+      }
+      const monthOf = w => { for (const [i, forms] of M.entries()) if (forms.includes(w)) return i; return -1; };
+      const dateOf = (dayWord_, monthWord) => {
+        const d = num(dayWord_) ?? N[dayWord_.replace(/(?:ого|его)$/u, 'ое')] ?? DayScaleWords.period.ordinals[dayWord_];
+        if (!(d >= 1 && d <= 31)) return null;
+        const mi = monthWord ? monthOf(monthWord) : +today.slice(5, 7) - 1;
+        if (mi < 0) return null;
+        let y = +today.slice(0, 4); const iso = y + '-' + String(mi + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+        return iso > today ? (y - 1) + iso.slice(4) : iso;
+      };
+      m = / с (\S+)(?: (\S+))? по (?:(сегодня|сейчас)|(\S+)(?: (\S+))?)(?= |$)/u.exec(' ' + text);
+      if (m) {
+        const a = dateOf(m[1], m[2] && monthOf(m[2]) >= 0 ? m[2] : (m[5] && monthOf(m[5]) >= 0 ? m[5] : null));
+        const b = m[3] ? today : dateOf(m[4], m[5] && monthOf(m[5]) >= 0 ? m[5] : null);
+        if (a && b && a <= b) return {from:a, to:b > today ? today : b, kind:'month', said:m[0].trim(), name:span(a, b > today ? today : b)};
+      }
+      m = / с (\S+) (\S+)(?= |$)/u.exec(' ' + text);
+      if (m && monthOf(m[2]) >= 0) { const a = dateOf(m[1], m[2]); if (a) return {from:a, to:today, kind:'month', said:m[0].trim(), name:span(a, today)}; }
+      m = / (?:в|за) (\S+)(?= |$)/u.exec(' ' + text);
+      if (m && monthOf(m[1]) >= 0) {
+        const mi = monthOf(m[1]); let y = +today.slice(0, 4); const mm = String(mi + 1).padStart(2, '0');
+        if (y + '-' + mm + '-01' > today) y--;
+        const from = y + '-' + mm + '-01', last = new Date(y, mi + 1, 0).getDate(), end = y + '-' + mm + '-' + String(last).padStart(2, '0');
+        return {from, to:end > today ? today : end, kind:'month', said:m[0].trim(), name:span(from, end > today ? today : end)};
+      }
       return null;
     }
     function dayOf(text) {
@@ -3065,7 +3122,8 @@
     m = P.howMuch.exec(rest);
     if (m) {
       const text = m[1], list = days(p.from, p.to);
-      const tap = DB.taps.find(c => mentions(text, c.t)), timed = !tap && (DB.counters || []).find(c => mentions(text, c.t));
+      const formsOf = c => (DayScaleWords.quantity.durationNames.find(x => x.names.includes(clean(c.t)))?.forms || []).map(clean);
+      const tap = DB.taps.find(c => mentions(text, c.t)), timed = !tap && (DB.counters || []).find(c => mentions(text, c.t) || formsOf(c).some(f => (' ' + text + ' ').includes(' ' + f + ' ')));
       if (tap) {
         const per = list.map(d => taps(d, tap)), sum = per.reduce((s, x) => s + x, 0), on = per.filter(Boolean).length;
         bubble(tap.t + ', ' + span(p.from, p.to) + ': ' + (sum ? sum + ', в ' + on + ' ' + plural(on, ['дне','днях','днях']) + ' из ' + list.length + '.' : 'не отмечено.'));
@@ -4035,8 +4093,15 @@
       if (matches.length === 1) matches[0].run();
       else if (matches.length > 1) ask('Какой вариант выбрать?', matches);
       else if (!prior?.reply?.(answer)) {
-        const startTurn = turn;
-        processPhrase(answer,undefined,prior?.retry);
+        const startTurn = turn, night = nightOf(answer);
+        // Ночь после полуночи (Астамур, 21.12.2026): у последнего раздела стоит «через полночь» — до его конца запись идёт во вчера.
+        if (night === 'tail') { saidDay = answer; try { processPhrase('вчера ' + answer, new Date()); } finally { saidDay = null; } }
+        else processPhrase(answer,undefined,prior?.retry);
+        // «До полуночи» и раньше 05:00 — запись в новый день и кнопка «Это за вчера» (переносит отметку шкалы).
+        if (night === 'early' && savedTurn === startTurn && lastSaved?.kind === 'marks' && fresh(lastSaved) && lastSaved.date === todayISO()) {
+          const box = Array.from(thread.children).reverse().find(n => !String(n.className || '').includes('dc-mine') && Array.from(n.querySelectorAll('button')).some(b => b.textContent === 'Отменить'));
+          if (box) button(box, DayScaleWords.night.yesterday, () => { if (!movePhrase('перенеси на вчера')) bubble(DayScaleWords.night.cant); });
+        }
         // Отметка фразой — разговор не обрывается: «Что ещё отметим?» (отчёт проверки, 09.12.2026).
         if (savedTurn === startTurn && turn === startTurn && !pending && lastSaved?.kind === 'marks') more(lastSaved.date);
       }
