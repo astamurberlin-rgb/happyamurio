@@ -8,7 +8,9 @@
         "day",
         "meal",
         "sport"
-      ]
+      ],
+      "divergent": true,
+      "todo": "эталон = копия Meal 34.98 (20.12.2026): новый чат и строка ввода над полоской iOS 26; Day и Sport получат при своём выпуске"
     },
     {
       "name": "happy-account.js",
@@ -355,7 +357,9 @@
         "day",
         "meal",
         "sport"
-      ]
+      ],
+      "divergent": true,
+      "todo": "эталон = копия Meal 34.98 (20.12.2026): новый чат и строка ввода над полоской iOS 26; Day и Sport получат при своём выпуске"
     },
     {
       "name": "happy-keyboard.css",
