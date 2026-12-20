@@ -56,14 +56,14 @@ with sync_playwright() as p:
     check("голос подключён", page.evaluate("()=>typeof MealVoice!=='undefined'"))
     page.click("#mlMic")
     wait_for(page, lambda: page.evaluate(LAST_SR), 5, 50)
-    STAGE = "()=>document.querySelector('.mlRec span:not(.mlBars)').textContent"
+    STAGE = "()=>document.getElementById('mlText').placeholder"
     check("микрофон: «Слушаю.» вслух и распознавание включено", page.evaluate("()=>window.__said[0]") == "Слушаю." and page.evaluate(LAST_SR))
     check("пока микрофон не слышит — «Секунду…», не «Слушаю…»", page.evaluate(STAGE) == "Секунду…", page.evaluate(STAGE))
     page.wait_for_timeout(400)
-    check("микрофон слышит: полоса «Слушаю…» и кнопка «Стоп»", page.evaluate("()=>document.body.classList.contains('rec')&&document.querySelector('.mlRec span:not(.mlBars)').textContent==='Слушаю…'&&document.getElementById('mlMic').getAttribute('aria-label')==='Стоп'"))
+    check("микрофон слышит: полоса «Слушаю…» и кнопка «Стоп»", page.evaluate("()=>document.body.classList.contains('rec')&&document.getElementById('mlText').placeholder==='Слушаю…'&&document.getElementById('mlMic').getAttribute('aria-label')==='Стоп'"))
     page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'гречка 150',false)}")
     page.wait_for_timeout(200)
-    check("слова видны по ходу речи", page.evaluate("()=>[...document.querySelectorAll('#mlChat .mlMsg.me.live')].some(e=>e.textContent.includes('гречка 150'))"))
+    check("слова видны по ходу речи — в поле ввода", page.evaluate("()=>document.getElementById('mlText').value.includes('гречка 150')"))
     n0 = page.evaluate("()=>window.__srs.length")
     page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'гречка 150 г',true)}")
     page.wait_for_timeout(300)
@@ -89,7 +89,7 @@ with sync_playwright() as p:
     out["items2"] = items
     check("пауза в середине: «творог … 200 г» — одна запись творога 200 г", any("творог" in i["n"].lower() and abs(i["g"] - 200) < 1 for i in items[k0:]) and len(items) == k0 + 1, items)
     check("в переписке одна фраза «творог 200 г»", page.evaluate("()=>D.msgs.filter(m=>m.who==='me'&&/^творог 200 г$/.test(m.text)).length===1&&!D.msgs.some(m=>m.who==='me'&&m.text==='творог')"))
-    wait_for(page, lambda: page.evaluate(LAST_SR) and page.evaluate("()=>document.querySelector('.mlRec span:not(.mlBars)').textContent==='Слушаю…'"), 10, 150)
+    wait_for(page, lambda: page.evaluate(LAST_SR) and page.evaluate("()=>document.getElementById('mlText').placeholder==='Слушаю…'"), 10, 150)
     page.evaluate("()=>{const a=window.__srs;window.__speak(a[a.length-1],'хватит',true)}")
     page.wait_for_timeout(2600)
     check("«хватит» выключает разговор", page.evaluate("()=>!document.body.classList.contains('rec')&&!MealVoice.on()"))
