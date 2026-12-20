@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-kir-050",
+ "type": "succeeded",
+ "chars": 388,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1414,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 946,
+  "output_tokens_details": {
+   "thinking_tokens": 760
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [], \"subject\": [{\"kind\": \"tap\", \"name\": \"кофе\"}], \"period\": {\"from\": \"2027-02-15\", \"to\": \"2027-02-16\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"sum\", \"pair\": null, \"patch\": null, \"clarify_code\": \"not_supported\", \"candidates\": [\"кофе за неделю (с пн 15.02 по сегодня), все дни\", \"кофе за неделю, кроме дней с тегом «смена»\"], \"guessed\": []}"
+}

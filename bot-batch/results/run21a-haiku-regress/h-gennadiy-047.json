@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-gennadiy-047",
+ "type": "succeeded",
+ "chars": 348,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1433,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 627,
+  "output_tokens_details": {
+   "thinking_tokens": 482
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-02-03\", \"section\": \"День\", \"scales\": [{\"name\": \"Колено\", \"word\": \"не слышно\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

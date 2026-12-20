@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-058",
+ "type": "succeeded",
+ "chars": 105,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1436,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 659,
+  "output_tokens_details": {
+   "thinking_tokens": 606
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"clarify_code\": \"which_mark\", \"candidates\": [\"Хор 3 февраля 2027: сколько минут?\"]}"
+}

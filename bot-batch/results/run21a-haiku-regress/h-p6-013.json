@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p6-013",
+ "type": "succeeded",
+ "chars": 471,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1457,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 897,
+  "output_tokens_details": {
+   "thinking_tokens": 691
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-01-09\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Усталость\", \"word\": null, \"index\": 4}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-01-10\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Усталость\", \"word\": null, \"index\": 2}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"candidates\": [], \"guessed\": []}"
+}

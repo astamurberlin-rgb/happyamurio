@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-gennadiy-020",
+ "type": "succeeded",
+ "chars": 261,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1417,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 406,
+  "output_tokens_details": {
+   "thinking_tokens": 299
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"not_supported\", \"candidates\": [\"Записать в дневник как текст: давление 140 на 90\", \"Не записывать\"], \"guessed\": []}"
+}

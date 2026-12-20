@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-015",
+ "type": "succeeded",
+ "chars": 389,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1449,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 528,
+  "output_tokens_details": {
+   "thinking_tokens": 361
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-01-12\", \"section\": \"Утренний отчёт\", \"scales\": [{\"name\": \"Самочувствие\", \"word\": \"удовлетворительное\", \"index\": null}, {\"name\": \"Суставы\", \"word\": \"ноют\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"candidates\": [], \"guessed\": []}"
+}

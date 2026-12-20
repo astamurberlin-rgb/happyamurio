@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-kir-026",
+ "type": "succeeded",
+ "chars": 463,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1400,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 692,
+  "output_tokens_details": {
+   "thinking_tokens": 483
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [{\"date\": \"2027-01-19\", \"section\": null, \"scales\": [{\"name\": null, \"word\": \"норм\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"which_section\", \"candidates\": [\"Сейчас — Заряд: норм\", \"День — Фокус: норм\", \"День — Вайб: норм\", \"Утро — Выспался: норм\", \"Ночь — Вайб: норм\"], \"guessed\": []}"
+}

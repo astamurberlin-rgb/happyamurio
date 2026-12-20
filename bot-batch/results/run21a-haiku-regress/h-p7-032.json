@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-032",
+ "type": "succeeded",
+ "chars": 571,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1463,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 598,
+  "output_tokens_details": {
+   "thinking_tokens": 344
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-01-29\", \"section\": \"Утренний отчёт\", \"scales\": [{\"name\": \"Самочувствие\", \"word\": \"хорошее\", \"index\": null}], \"durations\": [], \"tags\": [\"Лозартан\"], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-01-29\", \"section\": \"Вечерний отчёт\", \"scales\": [{\"name\": \"Утомление\", \"word\": \"умеренное\", \"index\": null}], \"durations\": [], \"tags\": [\"Звонок дочери\"], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

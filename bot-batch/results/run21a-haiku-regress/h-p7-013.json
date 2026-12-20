@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-013",
+ "type": "succeeded",
+ "chars": 302,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1451,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 358,
+  "output_tokens_details": {
+   "thinking_tokens": 218
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"entries\": [], \"subject\": [{\"kind\": \"tag\", \"name\": \"Лозартан\"}], \"period\": {\"from\": \"2027-01-04\", \"to\": \"2027-01-10\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"frequency\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

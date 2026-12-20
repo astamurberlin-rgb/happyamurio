@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-gennadiy-038",
+ "type": "succeeded",
+ "chars": 383,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1411,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 544,
+  "output_tokens_details": {
+   "thinking_tokens": 381
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [{\"date\": \"2027-01-26\", \"section\": \"День\", \"scales\": [{\"name\": \"Колено\", \"word\": null, \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"which_word\", \"candidates\": [\"ноет\", \"крутит\", \"не ступить\"], \"guessed\": []}"
+}

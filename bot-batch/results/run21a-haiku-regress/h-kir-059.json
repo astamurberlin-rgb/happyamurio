@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-kir-059",
+ "type": "succeeded",
+ "chars": 342,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1456,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 525,
+  "output_tokens_details": {
+   "thinking_tokens": 378
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"answer\", \"entries\": [{\"date\": \"2027-02-24\", \"section\": \"День\", \"scales\": [{\"name\": \"Фокус\", \"word\": \"норм\", \"index\": 3}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

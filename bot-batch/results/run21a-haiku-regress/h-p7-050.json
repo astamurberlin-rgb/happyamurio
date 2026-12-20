@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-050",
+ "type": "succeeded",
+ "chars": 348,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1436,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 504,
+  "output_tokens_details": {
+   "thinking_tokens": 350
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-02-15\", \"section\": \"Утренний отчёт\", \"scales\": [], \"durations\": [], \"tags\": [\"Лозартан\", \"Давление измерено\"], \"taps\": [], \"copy_from\": null}], \"subject\": null, \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"candidates\": [], \"guessed\": [\"Лазартан → Лозартан\", \"АД → Давление измерено\"]}"
+}

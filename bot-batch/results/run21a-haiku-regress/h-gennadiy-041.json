@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-gennadiy-041",
+ "type": "succeeded",
+ "chars": 296,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1420,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 644,
+  "output_tokens_details": {
+   "thinking_tokens": 497
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\":\"record\",\"entries\":[{\"date\":\"2027-01-28\",\"section\":\"Вечер\",\"scales\":[],\"durations\":[],\"tags\":[\"Тромбо АСС\"],\"taps\":[],\"copy_from\":null}],\"subject\":[],\"period\":null,\"about\":null,\"pair\":null,\"patch\":null,\"kind\":null,\"clarify_code\":null,\"candidates\":[],\"guessed\":[\"тромбо с → Тромбо АСС\"]}"
+}

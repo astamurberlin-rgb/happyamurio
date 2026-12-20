@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p6-023",
+ "type": "succeeded",
+ "chars": 220,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1451,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 437,
+  "output_tokens_details": {
+   "thinking_tokens": 349
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"clarify_code\": \"not_supported\", \"candidates\": [\"Записать в дневник как свободный текст\"], \"guessed\": []}"
+}

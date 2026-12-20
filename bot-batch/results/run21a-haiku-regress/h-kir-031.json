@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-kir-031",
+ "type": "succeeded",
+ "chars": 282,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1415,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 826,
+  "output_tokens_details": {
+   "thinking_tokens": 706
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"record_or_show\", \"candidates\": [\"Записать про себя: Выспался — труп (утро 2027-01-23)\", \"Не записывать: это про соседа\"], \"guessed\": []}"
+}

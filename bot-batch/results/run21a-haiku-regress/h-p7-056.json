@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-056",
+ "type": "succeeded",
+ "chars": 396,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1465,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 492,
+  "output_tokens_details": {
+   "thinking_tokens": 321
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"remove\", \"entries\": [{\"date\": \"2027-02-20\", \"section\": null, \"scales\": [], \"durations\": [{\"name\": \"Скандинавская ходьба\", \"minutes\": null}], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [{\"kind\": \"duration\", \"name\": \"Скандинавская ходьба\"}], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

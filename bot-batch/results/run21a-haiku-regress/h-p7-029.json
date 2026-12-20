@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-029",
+ "type": "succeeded",
+ "chars": 360,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1456,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 364,
+  "output_tokens_details": {
+   "thinking_tokens": 204
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"entries\": [], \"subject\": [{\"kind\": \"duration\", \"name\": \"Скандинавская ходьба\"}, {\"kind\": \"scale\", \"name\": \"Суставы\"}], \"period\": null, \"about\": \"pair\", \"pair\": {\"event\": \"Скандинавская ходьба\", \"target\": \"Суставы\", \"compare_day\": \"next\", \"threshold\": null}, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

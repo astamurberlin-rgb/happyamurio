@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p6-037",
+ "type": "succeeded",
+ "chars": 386,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1457,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 534,
+  "output_tokens_details": {
+   "thinking_tokens": 358
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"entries\": [], \"subject\": [{\"kind\": \"scale\", \"name\": \"Итог дня\"}, {\"kind\": \"duration\", \"name\": \"Тренировка\"}], \"period\": null, \"about\": \"pair\", \"pair\": {\"event\": \"Тренировка\", \"target\": \"Итог дня\", \"compare_day\": \"same\", \"threshold\": {\"name\": \"Тренировка\", \"op\": \">\", \"minutes\": 45}}, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-kir-063",
+ "type": "succeeded",
+ "chars": 387,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1407,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 666,
+  "output_tokens_details": {
+   "thinking_tokens": 500
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-03-01\", \"section\": \"День\", \"scales\": [], \"durations\": [], \"tags\": [\"пары\"], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-03-02\", \"section\": \"День\", \"scales\": [], \"durations\": [], \"tags\": [\"пары\"], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"candidates\": [], \"guessed\": []}"
+}
