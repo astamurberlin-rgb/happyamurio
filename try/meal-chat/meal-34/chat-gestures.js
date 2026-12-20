@@ -1,8 +1,8 @@
-/* Чат Meal: время свайпом, меню сообщения и выбор нескольких — как в WhatsApp (Астамур 19.12.2026, макет «Чат Meal · макет»).
+/* Чат Meal: время свайпом и выбор нескольких — как в WhatsApp (Астамур 19.12.2026, макет «Чат Meal · макет»).
    · Потянул переписку влево — все сообщения уезжают на --happy-size-chat-time, справа время (data-at из msgAttrs). Отпустил — вернулись.
-   · Подержал сообщение — оно приподнято, остальное притушено, под ним меню: «Копировать», «Выбрать», «Удалить».
-     Меню — общее меню приложений ([data-happy-menu], shared/happy-select.js); сверху время сообщения.
-   · «Выбрать» — кружки у сообщений; сверху «Очистить переписку» и «Готово», внизу вместо строки ввода — «Выбрано: N» и корзина.
+   · Подержал сообщение — сразу выбор (Астамур 20.12.2026: без меню, кружки у всех сообщений сразу), подержанное уже отмечено.
+     Сверху «Очистить переписку» и «Готово»; внизу вместо строки ввода капсула: «Копировать» слева, «Выбрано: N»,
+     «Выбрать всё» («Снять выбор», когда отмечено всё) и корзина справа.
    Удаление убирает сообщение только из переписки (записи в дневнике остаются); в коротком сообщении — «Вернуть».
    Приветствие бота не удаляется и не выбирается. Нажатия по чипам, полям, строкам еды (у них свой свайп) жест не перехватывает. */
 (function(){
@@ -10,24 +10,21 @@
 var box=document.getElementById('mlChat');
 if(!box||window.MealChatGestures) return;
 var head=document.getElementById('chatSelHead'), bar=document.getElementById('chatSelBar'),
-    nEl=document.getElementById('chatSelN'), delB=document.getElementById('chatSelDel');
+    nEl=document.getElementById('chatSelN'), delB=document.getElementById('chatSelDel'),
+    copyB=document.getElementById('chatSelCopy'), allB=document.getElementById('chatSelAll');
 var HOLD=450, MOVE=8;
 var SKIP='button,a,input,textarea,select,label,[data-bot],[data-info-food],[data-replacement-food],.draftSection,.draftSlide,.mrSearch,.mbCmp,.mlRes,.mlDots';
-var ICON={
-  copy:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>',
-  pick:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 5-5.2"/></svg>',
-  del:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7M10 11v6M14 11v6"/></svg>'
-};
 function token(name,fallback){ var v=parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name)); return v>0?v:fallback }
 function chat(){ return typeof D!=='undefined'?D:null }
 function deletable(r){ return !!r&&(r.hasAttribute('data-mid')||r.classList.contains('past')) }
+function rowsAll(){ return [].slice.call(box.querySelectorAll('.mlMsg')).filter(deletable) }
 function pastRows(){ return [].slice.call(box.querySelectorAll('.mlMsg.past')) }
 function keyOf(r){ return r.hasAttribute('data-mid')?'m:'+r.getAttribute('data-mid'):'p:'+pastRows().indexOf(r) }
 function rerender(){ try{ renderChat({keepScroll:true}) }catch(e){} }
 function say(text,undo){ if(typeof toast==='function') toast(text,undo) }
 
 /* ── свайп влево: время ── */
-var sx=0, sy=0, mode=null, pid=null, hold=0, back=0;
+var sx=0, sy=0, mode=null, pid=null, hold=0, back=0, held=false;   // held: выбор начат долгим нажатием — следующий «клик» того же пальца не считать
 function setSwipe(d){ box.style.setProperty('--chat-swipe',d+'px') }
 function release(){
   box.classList.remove('mlDrag'); setSwipe(0);
@@ -35,11 +32,11 @@ function release(){
 }
 box.addEventListener('pointerdown',function(e){
   if(e.pointerType==='mouse'&&e.button!==0) return;
-  sx=e.clientX; sy=e.clientY; pid=e.pointerId; mode=null; clearTimeout(hold);
+  sx=e.clientX; sy=e.clientY; pid=e.pointerId; mode=null; clearTimeout(hold); held=false;
   if(sel){ mode='sel'; return }
   if(e.target.closest(SKIP)){ mode='skip'; return }
   var row=e.target.closest('.mlMsg');
-  if(row&&e.target.closest('.mlB')) hold=setTimeout(function(){ mode='menu'; openMenu(row) },HOLD);
+  if(row&&e.target.closest('.mlB')) hold=setTimeout(function(){ mode='held'; held=true; startSel(row) },HOLD);
 },{passive:true});
 box.addEventListener('pointermove',function(e){
   if(e.pointerId!==pid||mode&&mode!=='swipe') return;
@@ -55,54 +52,28 @@ box.addEventListener('pointermove',function(e){
 function end(e){
   if(e&&e.pointerId!==pid) return;
   clearTimeout(hold);
-  var was=mode; pid=null; if(mode!=='menu') mode=null;
+  var was=mode; pid=null; mode=null;
   if(was==='swipe') release();
 }
 box.addEventListener('pointerup',end); box.addEventListener('pointercancel',end);
-box.addEventListener('contextmenu',function(e){      // компьютер: правая кнопка — то же меню
+box.addEventListener('contextmenu',function(e){      // компьютер: правая кнопка — тоже выбор; на телефоне — без системного меню
   var row=e.target.closest('.mlMsg');
-  if(sel||!row||!e.target.closest('.mlB')||e.target.closest(SKIP)) return;
-  e.preventDefault(); clearTimeout(hold); mode='menu'; openMenu(row);
+  if(!row||!e.target.closest('.mlB')||e.target.closest(SKIP)) return;
+  e.preventDefault(); if(sel||held) return;
+  clearTimeout(hold); startSel(row);
 });
 
-/* ── меню сообщения ── */
-var layer=null;
-function closeMenu(){ if(layer){ layer.remove(); layer=null } mode=null }
-function openMenu(row){
-  closeMenu(); mode='menu';
-  var b=row.querySelector('.mlB'); if(!b) return;
-  var r=b.getBoundingClientRect(), vw=window.innerWidth, vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
-  layer=document.createElement('div'); layer.className='mlCtx'; layer.innerHTML='<div class="mlCtxVeil"></div>';
-  var lift=document.createElement('div'); lift.className='mlCtxLift';
-  var shell=document.createElement('div'); shell.className=row.className.replace(/\b(mlPick|live)\b/g,'').trim();
-  var copy=b.cloneNode(true); copy.style.cssText='top:'+r.top+'px;left:'+r.left+'px;width:'+r.width+'px';
-  shell.appendChild(copy); lift.appendChild(shell); layer.appendChild(lift);
-  var at=row.getAttribute('data-at'), can=deletable(row);
-  var menu=document.createElement('div'); menu.className='mlCtxMenu'; menu.setAttribute('data-happy-menu',''); menu.setAttribute('role','menu');
-  menu.innerHTML=(at?'<div class="hsel-group">Сегодня, '+at+'</div>':'')+
-    '<button type="button" role="menuitem" data-a="copy"><span>Копировать</span>'+ICON.copy+'</button>'+
-    (can?'<button type="button" role="menuitem" data-a="pick"><span>Выбрать</span>'+ICON.pick+'</button>'+
-         '<button type="button" role="menuitem" data-a="del" class="mlCtxDel"><span>Удалить</span>'+ICON.del+'</button>':'');
-  layer.appendChild(menu); document.body.appendChild(layer);
-  var gap=token('--happy-space-8',8), edge=token('--happy-space-chat-composer-side',14);
-  var mh=menu.offsetHeight, mw=menu.offsetWidth, comp=document.getElementById('mlComp'), floor=comp?comp.getBoundingClientRect().top:vh;
-  var top=r.bottom+gap+mh<=floor-gap?r.bottom+gap:(r.top-gap-mh>=gap*4?r.top-gap-mh:Math.max(gap,floor-gap-mh));
-  var left=row.classList.contains('me')?Math.min(r.right,vw-edge)-mw:Math.max(edge,r.left);
-  menu.style.top=top+'px'; menu.style.left=Math.max(edge,Math.min(left,vw-edge-mw))+'px';
-  layer.querySelector('.mlCtxVeil').addEventListener('pointerdown',function(e){ e.preventDefault(); closeMenu() });
-  menu.addEventListener('click',function(e){
-    var a=e.target.closest('button'); if(!a) return;
-    var act=a.getAttribute('data-a'); closeMenu();
-    if(act==='copy') copyText(b);
-    if(act==='pick') startSel(row);
-    if(act==='del') remove([row]);
-  });
-  var first=menu.querySelector('button'); if(first) try{ first.focus({preventScroll:true}) }catch(e){}
-}
-document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(layer) closeMenu(); else if(sel) stopSel() } });
-function copyText(b){
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&sel) stopSel() });
+/* ── копирование: текст выбранных сообщений по порядку, между ними пустая строка ── */
+function textOf(b){
   var c=b.cloneNode(true); c.querySelectorAll('button,.mbChips,input,svg').forEach(function(x){ x.remove() });
-  var text=(c.innerText||c.textContent||'').replace(/\n{3,}/g,'\n\n').trim();
+  c.style.cssText='position:fixed;left:-9999px;top:0;white-space:normal'; document.body.appendChild(c);   // innerText видит переносы строк только у элемента в странице
+  var t=(c.innerText||c.textContent||''); c.remove();
+  return t.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+function copyRows(rows){
+  var text=rows.map(function(r){ var b=r.querySelector('.mlB'); return b?textOf(b):'' }).filter(Boolean).join('\n\n');
+  if(!text) return;
   try{ navigator.clipboard.writeText(text).then(function(){ say('Скопировано') },function(){ say('Не получилось скопировать') }) }catch(e){ say('Не получилось скопировать') }
 }
 
@@ -140,19 +111,33 @@ function remove(rows){
 
 /* ── выбор нескольких ── */
 var sel=false, picked=[];
-function count(){ var n=box.querySelectorAll('.mlMsg.mlPick').length; nEl.textContent='Выбрано: '+n; delB.disabled=!n }
+function count(){
+  var n=box.querySelectorAll('.mlMsg.mlPick').length, all=rowsAll().length, full=!!all&&n>=all;
+  nEl.textContent='Выбрано: '+n; delB.disabled=copyB.disabled=!n; allB.disabled=!all;
+  allB.textContent=full?'Снять выбор':'Выбрать всё'; allB.setAttribute('aria-pressed',String(full));
+}
+/* Сверху в выборе встаёт строка «Очистить переписку · Готово», и переписка тает ниже неё (chat-gestures.css).
+   Отступ сверху растёт на её высоту — прокрутку сдвигаем на столько же, чтобы сообщения не прыгали. */
+function shiftScroll(on){
+  var before=parseFloat(getComputedStyle(box).paddingTop)||0;
+  box.classList.toggle('mlSel',on);
+  var after=parseFloat(getComputedStyle(box).paddingTop)||0;
+  if(after!==before) box.scrollTop+=after-before;
+}
 function startSel(row){
-  sel=true; picked=[]; box.classList.add('mlSel'); document.body.classList.add('mlSelOn'); head.hidden=false; bar.hidden=false;
+  sel=true; picked=[]; shiftScroll(true); document.body.classList.add('mlSelOn'); head.hidden=false; bar.hidden=false;
   if(deletable(row)){ row.classList.add('mlPick'); picked.push(keyOf(row)) }
   count();
 }
 function stopSel(){
-  sel=false; picked=[]; box.classList.remove('mlSel'); document.body.classList.remove('mlSelOn'); head.hidden=true; bar.hidden=true;
+  sel=false; picked=[]; held=false; shiftScroll(false); document.body.classList.remove('mlSelOn'); head.hidden=true; bar.hidden=true;
   [].forEach.call(box.querySelectorAll('.mlPick'),function(r){ r.classList.remove('mlPick') });
 }
+function pickedRows(){ return [].slice.call(box.querySelectorAll('.mlMsg.mlPick')) }
 box.addEventListener('click',function(e){
   if(!sel) return;
   e.preventDefault(); e.stopPropagation();
+  if(held){ held=false; return }   // палец, который держал сообщение, отпустили: оно уже отмечено
   var row=e.target.closest('.mlMsg'); if(!deletable(row)) return;
   var k=keyOf(row), i=picked.indexOf(k);
   if(i<0){ picked.push(k); row.classList.add('mlPick') } else { picked.splice(i,1); row.classList.remove('mlPick') }
@@ -161,10 +146,19 @@ box.addEventListener('click',function(e){
 document.getElementById('chatSelDone').addEventListener('click',stopSel);
 document.getElementById('chatSelClear').addEventListener('click',function(){ stopSel(); if(typeof clearChat==='function') clearChat() });
 delB.addEventListener('click',function(){
-  var rows=[].slice.call(box.querySelectorAll('.mlMsg.mlPick')); stopSel(); remove(rows);
+  var rows=pickedRows(); stopSel(); remove(rows);
 });
-/* чат закрыли — выбор и меню убираем */
-new MutationObserver(function(){ if(!document.body.classList.contains('chatOn')){ if(sel) stopSel(); if(layer) closeMenu() } })
+copyB.addEventListener('click',function(){   // как в WhatsApp: скопировал — выбор закрыт
+  var rows=pickedRows(); if(!rows.length) return; copyRows(rows); stopSel();
+});
+allB.addEventListener('click',function(){
+  var rows=rowsAll(), full=rows.length&&pickedRows().length>=rows.length;
+  picked=[];
+  rows.forEach(function(r){ r.classList.toggle('mlPick',!full); if(!full) picked.push(keyOf(r)) });
+  count();
+});
+/* чат закрыли — выбор убираем */
+new MutationObserver(function(){ if(!document.body.classList.contains('chatOn')&&sel) stopSel() })
   .observe(document.body,{attributes:true,attributeFilter:['class']});
 
 window.MealChatGestures={
