@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p9-18",
+ "type": "succeeded",
+ "chars": 288,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 869,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 367,
+  "output_tokens_details": {
+   "thinking_tokens": 232
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": \"Итог\", \"scales\": [{\"name\": \"Апатия\", \"word\": \"лёгкая\"}], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"Силы: «мама» не входит в шкалу. Какое значение: нет, мало, норм или много? Апатия: лёгкая, верно?\"}"
+}

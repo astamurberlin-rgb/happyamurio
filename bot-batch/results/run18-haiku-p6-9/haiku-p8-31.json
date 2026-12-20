@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p8-31",
+ "type": "succeeded",
+ "chars": 308,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 902,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 368,
+  "output_tokens_details": {
+   "thinking_tokens": 237
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-05-09\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"Фраза похожа на обрывок разговора, а не на запись о самочувствии. Это нужно записать в дневник? Если да, что именно: шкала, тег, время или счётчик?\"}"
+}

@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p7-02",
+ "type": "succeeded",
+ "chars": 376,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 958,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 634,
+  "output_tokens_details": {
+   "thinking_tokens": 475
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-04-07\", \"section\": \"Утренний отчёт\", \"scales\": [], \"durations\": [], \"tags\": [\"Давление измерено\"], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"В дневнике нет поля для значений давления. Отметить тег «Давление измерено» в утреннем отчёте за 7 апреля и отдельно записать 130/85 в свободный текст дневника или только отметить тег?\"}"
+}

@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p8-21",
+ "type": "succeeded",
+ "chars": 403,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 895,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 405,
+  "output_tokens_details": {
+   "thinking_tokens": 232
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-04-25\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"Фраза неполная. Растяжка — тег с временем, но не понятно, сколько минут записать. Также не ясно, что значит «Хриша дай сюда я кому»: это тег «Гриша в садике» или что-то другое? Уточните, пожалуйста, длительность растяжки и что нужно записать.\"}"
+}

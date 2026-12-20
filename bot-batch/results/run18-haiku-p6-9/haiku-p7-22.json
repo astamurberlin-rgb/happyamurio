@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p7-22",
+ "type": "succeeded",
+ "chars": 287,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 963,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 367,
+  "output_tokens_details": {
+   "thinking_tokens": 239
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-04-29\", \"section\": \"Вечерний отчёт\", \"scales\": [{\"name\": \"Душевное состояние\", \"word\": \"взволнованное\"}, {\"name\": \"Утомление\", \"word\": \"выраженное\"}], \"durations\": [], \"tags\": [\"Поликлиника\"], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

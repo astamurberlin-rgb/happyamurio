@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p8-34",
+ "type": "succeeded",
+ "chars": 195,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 942,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 272,
+  "output_tokens_details": {
+   "thinking_tokens": 188
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"cancel\", \"date\": \"2027-05-13\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"taps\": [{\"name\": \"Накричала\", \"count\": 3}], \"period\": null, \"about\": null, \"clarify\": null}"
+}

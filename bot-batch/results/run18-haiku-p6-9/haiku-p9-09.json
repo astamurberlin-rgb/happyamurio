@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p9-09",
+ "type": "succeeded",
+ "chars": 244,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 865,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 574,
+  "output_tokens_details": {
+   "thinking_tokens": 466
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": \"Итог\", \"scales\": [], \"durations\": [], \"tags\": [\"Плакала\"], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"За какой день записать «Плакала»: за вчерашний вечер или за сегодняшний (13.04)?\"}"
+}

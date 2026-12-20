@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p9-25",
+ "type": "succeeded",
+ "chars": 255,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 860,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 419,
+  "output_tokens_details": {
+   "thinking_tokens": 305
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-04-28\", \"section\": \"Итог\", \"scales\": [], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"Какое значение записать для шкалы Силы (нет, мало, норм, много)? И это среда 28 апреля 2027?\"}"
+}

@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p9-03",
+ "type": "succeeded",
+ "chars": 353,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 862,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 387,
+  "output_tokens_details": {
+   "thinking_tokens": 236
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"Во фразе «сила норма аптека нет» непонятно, что значит «аптека»: такого тега или шкалы нет. Также неясно, к какой шкале относится «нет»: Апатия или Напряжение? Что записать и к какому разделу, уточни?\"}"
+}

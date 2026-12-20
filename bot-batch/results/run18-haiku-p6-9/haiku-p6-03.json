@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p6-03",
+ "type": "succeeded",
+ "chars": 282,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 961,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 487,
+  "output_tokens_details": {
+   "thinking_tokens": 357
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-04-05\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Усталость\", \"word\": \"средняя\"}, {\"name\": \"Итог дня\", \"word\": \"хорошо\"}], \"durations\": [{\"name\": \"Тренировка\", \"minutes\": 40}], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

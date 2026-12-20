@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p8-33",
+ "type": "succeeded",
+ "chars": 233,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 894,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 491,
+  "output_tokens_details": {
+   "thinking_tokens": 386
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-05-12\", \"section\": \"Сейчас\", \"scales\": [{\"name\": \"Спина\", \"word\": \"болит\"}], \"durations\": [{\"name\": \"Огород\", \"minutes\": 10}], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

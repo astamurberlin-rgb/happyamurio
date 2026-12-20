@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p7-29",
+ "type": "succeeded",
+ "chars": 225,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 974,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 404,
+  "output_tokens_details": {
+   "thinking_tokens": 306
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-05-09\", \"section\": \"Вечерний отчёт\", \"scales\": [{\"name\": \"Душевное состояние\", \"word\": \"спокойное\"}], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

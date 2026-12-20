@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p7-04",
+ "type": "succeeded",
+ "chars": 263,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 975,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 317,
+  "output_tokens_details": {
+   "thinking_tokens": 198
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-04-07\", \"section\": \"Вечерний отчёт\", \"scales\": [{\"name\": \"Утомление\", \"word\": \"умеренное\"}], \"durations\": [{\"name\": \"Скандинавская ходьба\", \"minutes\": 45}], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

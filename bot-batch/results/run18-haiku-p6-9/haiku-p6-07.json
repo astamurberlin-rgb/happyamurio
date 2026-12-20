@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p6-07",
+ "type": "succeeded",
+ "chars": 204,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1000,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 282,
+  "output_tokens_details": {
+   "thinking_tokens": 194
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-04-08\", \"section\": \"Утро\", \"scales\": [{\"name\": \"Настроение\", \"word\": \"ровное\"}], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

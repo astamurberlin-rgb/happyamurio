@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p6-21",
+ "type": "succeeded",
+ "chars": 489,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 972,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 888,
+  "output_tokens_details": {
+   "thinking_tokens": 665
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-04-23\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"Во фразе две части за 23.04: утро (Настроение и Тревога) и вечер (Усталость и Итог дня). Схема записи принимает один раздел на фразу. Записать как две отдельные записи: «Утро» с Настроением «хорошее» и Тревогой «нет», и «Вечер» с Усталостью «лёгкая» и Итогом дня «отлично»? Подтвердите, и я учту, что «настр 4» относится к утру.\"}"
+}

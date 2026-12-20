@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p9-23",
+ "type": "succeeded",
+ "chars": 364,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 874,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 446,
+  "output_tokens_details": {
+   "thinking_tokens": 290
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-04-29\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"taps\": [], \"period\": null, \"about\": null, \"clarify\": \"Фраза похожа на запись дня, но не ясно, что с ней делать: сохранить как текст в дневник или отметить что-то из шкал (например, Напряжение, Силы, Апатия). Если сейчас тяжело, можно написать об этом прямо.\"}"
+}
