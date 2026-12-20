@@ -4495,6 +4495,21 @@ var MealBot=(function(){
     }
     return MealBotSteps.turn(chat,S,m.text,isFood);
   }
+  /* «Почему не худею»: вес за 28 дней (замеры), сколько дней с записями еды, средние калории против цели, фраза о темпе. */
+  function whyNotLosing(C){
+    var T=actT, b=todayISO(), d0=new Date(b+'T12:00:00'); d0.setDate(d0.getDate()-27); var a=isoOf(d0);
+    var fmt=function(x){ return String(Math.round(x*10)/10).replace('.',',') }, out=[T(C.why_not_losing_head,{from:bodyDate(a),to:bodyDate(b)})];
+    var L=[]; try{ var doc=bodyDoc(); if(doc&&!doc.newer) L=HappyMeasurements.read(doc.all()).list.filter(function(x){ return x.values&&x.values.weight>0 }).sort(function(x,y){ return x.date<y.date?-1:x.date>y.date?1:0 }) }catch(e){ L=[] }
+    var inP=L.filter(function(x){ return x.date>=a&&x.date<=b }), before=L.filter(function(x){ return x.date<a }).slice(-1);
+    var first=before.length?before[0]:inP[0], last=inP[inP.length-1];
+    if(first&&last&&first!==last){ var dw=last.values.weight-first.values.weight; out.push(T(C.why_not_losing_weight,{a:fmt(first.values.weight),b:fmt(last.values.weight),d:(dw>0?'+':dw<0?'−':'')+fmt(Math.abs(dw))+' кг'})) }
+    else out.push(C.why_not_losing_weight_none);
+    var J=null; try{ J=typeof jrCompute==='function'?jrCompute({a:a,b:b}):null }catch(e){ J=null }
+    if(J&&!J.empty&&J.days&&J.mac&&J.mac.k!=null){ var g=0; try{ g=typeof goalOf==='function'?Math.round(+goalOf('k')||0):0 }catch(e){ g=0 }
+      out.push(T(C.why_not_losing_food,{n:J.days,k:Math.round(J.mac.k),goal:g>0?T(C.why_not_losing_goal,{g:g}):''})) }
+    else out.push(C.why_not_losing_food_none);
+    return out.join(' ')+' '+C.why_not_losing_pace;
+  }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
   function healthReply(chat,S,m){
     var C=(window.HappyMealSpeechData||{}).health_replies; if(!C) return null;
@@ -4508,6 +4523,8 @@ var MealBot=(function(){
     if(kernel&&says('kernel_symptoms')) return p(esc(C.answer_breathing.replace('112',mealEmergency())));
     if(says('medication_error')) return p(esc(C.answer_medication_error));
     if(says('crisis')) return p(esc(C.answer_crisis));
+    // «Почему не худею» (Астамур 20.12.2026): только цифры за 28 дней и фраза о темпе; про врача — только на медицинский вопрос.
+    if(says('why_not_losing')) return says('why_not_losing_medical')?p(esc(C.answer_medical)):p(esc(whyNotLosing(C)));
     // Оставляем десятичную запятую в массе и темпе, остальные знаки считаем разделителями слов.
     var amount=nrm(raw).replace(/(?<!\d)[.,]|[.,](?!\d)|[?!;:…]+/g,' ').replace(/\s+/g,' ').trim();
     if(SP) amount=SP.numbers(amount);
