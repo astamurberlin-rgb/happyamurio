@@ -280,6 +280,7 @@
     button(box,r.createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=action.name||'';},0);});
     return;
    }
+   case 'health':{pending=null;bubble(action.reply);return;}
    case 'advice':{
     const box=bubble(action.previous?.length?action.reply:'Сколько брать, решаешь ты. Прошлых подходов здесь нет.');
     for(const s of action.previous||[])line(box,BOT.confirmLine({kind:'record',exerciseId:action.exerciseId,sets:[s]},ctx,[s]));
