@@ -1,9 +1,10 @@
 // bot-batch · пакеты Claude для справочников и проверок бота Amurio (Message Batches API, скидка 50 %).
-// Включена снова 20.12.2026 по слову Астамура («Запускай все… сделай предел 75 на все») для прогона run13 (пилот Веры).
+// Включена снова 20.12.2026 по слову Астамура («Запускай все… сделай предел 75 на все») для прогона run13 (пилот Веры),
+// и ещё раз 20.12 для двух новых персонажей («Давай еще двоих последовательно сделаем»), общий предел тот же $75.
 // Ключ модели — только в секрете функции ANTHROPIC_API_KEY. Вызывать может только GitHub Actions:
 // .github/workflows/bot-batch.yml в ветке bot-batch-run этого репозитория (проверка по токену OIDC самого запуска).
-// Потолки: модели claude-fable-5-2 и claude-haiku-5-5, без инструментов, худший расход пакета — не больше $75.
-// Новые пакеты принимаются только до 21.12.2026 00:00 UTC; ответы и статус можно забирать и позже.
+// Потолки: модели claude-fable-5-2 и claude-haiku-5-5, без инструментов, худший расход пакета — не больше $30.
+// Новые пакеты принимаются только до 21.12.2026 06:00 UTC; ответы и статус можно забирать и позже.
 // Действия: submit, status, results (brief — список; custom_id — один ответ без размышлений модели), cancel.
 // Claude со слов Астамура · 20.12.2026
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
@@ -23,8 +24,8 @@ const PRICE: Record<string, { input: number; output: number }> = {
 };
 const MAX_REQUESTS = 400;
 const MAX_TOKENS = 128000;
-const MAX_WORST_USD = 75;
-const SUBMIT_UNTIL = Date.parse("2026-12-21T00:00:00Z");
+const MAX_WORST_USD = 30; // на один пакет; общий предел Астамура $75 на все прогоны 20.12
+const SUBMIT_UNTIL = Date.parse("2026-12-21T06:00:00Z");
 const PARAMS = new Set(["model", "max_tokens", "system", "messages", "output_config"]);
 const ID = /^[a-zA-Z0-9_-]{1,64}$/;
 const BATCH = /^msgbatch_[A-Za-z0-9]{8,64}$/;
