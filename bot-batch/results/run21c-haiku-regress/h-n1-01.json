@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-n1-01",
+ "type": "succeeded",
+ "chars": 171,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1409,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 556,
+  "output_tokens_details": {
+   "thinking_tokens": 478
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\":\"answer\",\"entries\":[],\"subject\":[],\"period\":null,\"about\":\"other\",\"pair\":null,\"patch\":null,\"kind\":null,\"clarify_code\":null,\"candidates\":[\"Согласен\"],\"guessed\":[]}"
+}

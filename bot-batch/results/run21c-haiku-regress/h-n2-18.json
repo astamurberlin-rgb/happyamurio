@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-n2-18",
+ "type": "succeeded",
+ "chars": 653,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1481,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1174,
+  "output_tokens_details": {
+   "thinking_tokens": 868
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\":\"confirm\",\"entries\":[],\"subject\":[],\"period\":null,\"about\":\"other\",\"pair\":null,\"patch\":{\"entries\":[{\"date\":\"2027-01-28\",\"section\":null,\"scales\":[{\"name\":\"Сон\",\"word\":\"урывками\",\"index\":null},{\"name\":\"Силы\",\"word\":\"мало\",\"index\":null},{\"name\":\"Итог дня\",\"word\":\"тяжёлый\",\"index\":null}],\"durations\":[],\"tags\":[\"работа\"],\"taps\":[],\"copy_from\":null},{\"date\":\"2027-01-30\",\"section\":null,\"scales\":[{\"name\":\"Сон\",\"word\":\"крепко\",\"index\":null},{\"name\":\"Итог дня\",\"word\":\"хороший\",\"index\":null}],\"durations\":[{\"name\":\"Ходьба\",\"minutes\":120}],\"tags\":[\"выходной\"],\"taps\":[],\"copy_from\":null}]},\"kind\":null,\"clarify_code\":null,\"candidates\":[],\"guessed\":[]}"
+}

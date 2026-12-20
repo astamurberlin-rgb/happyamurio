@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-n2-09",
+ "type": "succeeded",
+ "chars": 387,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1362,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 659,
+  "output_tokens_details": {
+   "thinking_tokens": 489
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-01-20\", \"section\": null, \"scales\": [{\"name\": \"Итог дня\", \"word\": \"хороший\", \"index\": null}], \"durations\": [{\"name\": \"Чтение\", \"minutes\": 60}], \"tags\": [], \"taps\": [], \"copy_from\": \"2027-01-19\"}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

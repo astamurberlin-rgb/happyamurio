@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-n4-02",
+ "type": "succeeded",
+ "chars": 492,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1401,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 559,
+  "output_tokens_details": {
+   "thinking_tokens": 333
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\":\"record\",\"entries\":[{\"date\":\"2027-01-11\",\"section\":\"Лекарство\",\"scales\":[{\"name\":\"Таблетка вечер\",\"word\":\"целая\",\"index\":null}],\"durations\":[],\"tags\":[],\"taps\":[],\"copy_from\":null},{\"date\":\"2027-01-11\",\"section\":\"Смена\",\"scales\":[{\"name\":\"Усталость\",\"word\":\"терпимо\",\"index\":null},{\"name\":\"Внимание\",\"word\":\"нормально\",\"index\":null}],\"durations\":[],\"tags\":[],\"taps\":[],\"copy_from\":null}],\"subject\":[],\"period\":null,\"about\":null,\"pair\":null,\"patch\":null,\"candidates\":[],\"guessed\":[]}"
+}

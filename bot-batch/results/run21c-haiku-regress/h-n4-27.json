@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-n4-27",
+ "type": "succeeded",
+ "chars": 1832,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1427,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1799,
+  "output_tokens_details": {
+   "thinking_tokens": 979
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-02-06\", \"section\": \"После сна\", \"scales\": [{\"name\": \"Сон\", \"word\": \"выспался\", \"index\": null}], \"durations\": [{\"name\": \"Дневной сон\", \"minutes\": 60}], \"tags\": [], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-06\", \"section\": \"Смена\", \"scales\": [], \"durations\": [], \"tags\": [\"выходной\"], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-06\", \"section\": \"Лекарство\", \"scales\": [{\"name\": \"Таблетка утро\", \"word\": \"полтаблетки\", \"index\": null}, {\"name\": \"Таблетка вечер\", \"word\": \"полтаблетки\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-07\", \"section\": \"После сна\", \"scales\": [{\"name\": \"Сон\", \"word\": \"выспался\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-07\", \"section\": \"Смена\", \"scales\": [], \"durations\": [], \"tags\": [\"выходной\"], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-07\", \"section\": \"Лекарство\", \"scales\": [{\"name\": \"Таблетка утро\", \"word\": \"полтаблетки\", \"index\": null}, {\"name\": \"Таблетка вечер\", \"word\": \"полтаблетки\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-08\", \"section\": \"После сна\", \"scales\": [{\"name\": \"Сон\", \"word\": \"выспался\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-08\", \"section\": \"Смена\", \"scales\": [], \"durations\": [], \"tags\": [\"выходной\"], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-02-08\", \"section\": \"Лекарство\", \"scales\": [{\"name\": \"Таблетка утро\", \"word\": \"полтаблетки\", \"index\": null}, {\"name\": \"Таблетка вечер\", \"word\": \"полтаблетки\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"candidates\": [], \"guessed\": []}"
+}

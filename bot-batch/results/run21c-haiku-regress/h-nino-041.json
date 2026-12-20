@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-nino-041",
+ "type": "succeeded",
+ "chars": 338,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1511,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 677,
+  "output_tokens_details": {
+   "thinking_tokens": 524
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"confirm\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": {\"entries\": [{\"date\": \"2027-01-30\", \"section\": null, \"scales\": [], \"durations\": [{\"name\": \"У мамы\", \"minutes\": 90}, {\"name\": \"Прогулка\", \"minutes\": 20}], \"tags\": [], \"taps\": [], \"copy_from\": null}]}, \"candidates\": [], \"guessed\": []}"
+}

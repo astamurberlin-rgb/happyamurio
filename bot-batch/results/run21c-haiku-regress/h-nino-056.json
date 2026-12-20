@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-nino-056",
+ "type": "succeeded",
+ "chars": 249,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1429,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 786,
+  "output_tokens_details": {
+   "thinking_tokens": 676
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"which_word\", \"candidates\": [\"Записать: У мамы, 60 мин, за 2027-02-13\", \"Не записывать\"], \"guessed\": []}"
+}

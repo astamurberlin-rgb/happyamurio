@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-nino-012",
+ "type": "succeeded",
+ "chars": 370,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1439,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 690,
+  "output_tokens_details": {
+   "thinking_tokens": 527
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-01-08\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Нервы\", \"word\": \"сорвалась\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": [\"сорвался → сорвалась\"]}"
+}

@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-n2-22",
+ "type": "succeeded",
+ "chars": 651,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1414,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1277,
+  "output_tokens_details": {
+   "thinking_tokens": 970
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\":\"record\",\"entries\":[{\"date\":\"2027-02-03\",\"section\":\"Ночь\",\"scales\":[{\"name\":\"Сон\",\"word\":\"урывками\",\"index\":null}],\"durations\":[],\"tags\":[],\"taps\":[{\"name\":\"Пробуждения\",\"count\":3,\"mode\":\"set\"}],\"copy_from\":null},{\"date\":\"2027-02-03\",\"section\":\"День\",\"scales\":[{\"name\":\"Силы\",\"word\":\"мало\",\"index\":null}],\"durations\":[],\"tags\":[],\"taps\":[],\"copy_from\":null},{\"date\":\"2027-02-03\",\"section\":\"Вечер\",\"scales\":[{\"name\":\"Итог дня\",\"word\":\"обычный\",\"index\":null}],\"durations\":[],\"tags\":[],\"taps\":[],\"copy_from\":null}],\"subject\":[],\"period\":null,\"about\":\"other\",\"pair\":null,\"patch\":null,\"kind\":null,\"clarify_code\":null,\"candidates\":[],\"guessed\":[]}"
+}

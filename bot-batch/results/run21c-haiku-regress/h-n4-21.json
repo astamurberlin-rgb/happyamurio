@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-n4-21",
+ "type": "succeeded",
+ "chars": 461,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1427,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 848,
+  "output_tokens_details": {
+   "thinking_tokens": 646
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-02-01\", \"section\": \"Смена\", \"scales\": [{\"name\": \"Усталость\", \"word\": \"вымотан\", \"index\": null}, {\"name\": \"Внимание\", \"word\": \"чёткое\", \"index\": null}], \"durations\": [], \"tags\": [\"ночная\"], \"taps\": [{\"name\": \"Перекур\", \"count\": 6, \"mode\": \"set\"}], \"copy_from\": null}], \"subject\": null, \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}
