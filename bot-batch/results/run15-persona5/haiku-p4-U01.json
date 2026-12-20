@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p4-U01",
+ "type": "succeeded",
+ "chars": 223,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 769,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 285,
+  "output_tokens_details": {
+   "thinking_tokens": 187
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-02-01\", \"section\": \"Утро\", \"scales\": [{\"name\": \"Выспался\", \"word\": \"так себе\"}], \"durations\": [{\"name\": \"сон\", \"minutes\": 360}], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

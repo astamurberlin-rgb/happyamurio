@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p4-U33",
+ "type": "succeeded",
+ "chars": 219,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 767,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 485,
+  "output_tokens_details": {
+   "thinking_tokens": 390
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-02-19\", \"section\": \"День\", \"scales\": [{\"name\": \"Фокус\", \"word\": \"поток\"}], \"durations\": [{\"name\": \"экран\", \"minutes\": 540}], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

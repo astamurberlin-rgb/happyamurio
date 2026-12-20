@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p4-U19",
+ "type": "succeeded",
+ "chars": 407,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 769,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 841,
+  "output_tokens_details": {
+   "thinking_tokens": 661
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-02-09\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Фразу можно разложить по-разному: «не выспался ни разу» — это Выспался «труп» или «так себе»? «Фокус плаваю» относится к разделу «День»? И «3кофе» записать как счётчик нажатий (кофе ×3)? Выспался и фокус стоят в разных разделах, поэтому уточни, как записать.\"}"
+}

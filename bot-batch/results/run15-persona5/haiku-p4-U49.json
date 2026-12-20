@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p4-U49",
+ "type": "succeeded",
+ "chars": 276,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 775,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 316,
+  "output_tokens_details": {
+   "thinking_tokens": 197
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"clarify\": \"Фраза похожа на просьбу совета, а не на запись или вопрос по дневнику. Уточнить: записать тег «залип» в раздел «Ночь» или спросить что-то из дневника?\"}"
+}

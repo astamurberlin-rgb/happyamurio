@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p4-U27",
+ "type": "succeeded",
+ "chars": 270,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 758,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 361,
+  "output_tokens_details": {
+   "thinking_tokens": 235
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"date\": \"2027-02-08\", \"section\": \"Сейчас\", \"scales\": [{\"name\": \"Заряд\", \"word\": null}], \"durations\": [], \"tags\": [], \"period\": {\"from\": \"2027-02-08\", \"to\": \"2027-02-08\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"values\", \"clarify\": null}"
+}

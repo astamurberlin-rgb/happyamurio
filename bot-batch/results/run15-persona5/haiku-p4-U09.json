@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p4-U09",
+ "type": "succeeded",
+ "chars": 190,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 764,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 398,
+  "output_tokens_details": {
+   "thinking_tokens": 318
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-02-03\", \"section\": null, \"scales\": [], \"durations\": [{\"name\": \"экран\", \"minutes\": 420}], \"tags\": [\"залип\"], \"period\": null, \"about\": null, \"clarify\": null}"
+}
