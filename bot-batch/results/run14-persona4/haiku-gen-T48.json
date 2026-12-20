@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T48",
+ "type": "succeeded",
+ "chars": 303,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 767,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 287,
+  "output_tokens_details": {
+   "thinking_tokens": 161
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Уточните, какую запись или за какой день нужно найти: «на той неделе» — это какой именно день (например, 2027-03-03) и какой раздел: Утро, День, Вечер или Сейчас?\"}"
+}

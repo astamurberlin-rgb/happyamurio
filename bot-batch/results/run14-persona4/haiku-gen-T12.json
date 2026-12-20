@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T12",
+ "type": "succeeded",
+ "chars": 139,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 771,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 55,
+  "output_tokens_details": {
+   "thinking_tokens": 0
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"bye\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

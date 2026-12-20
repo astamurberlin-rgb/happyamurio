@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T03",
+ "type": "succeeded",
+ "chars": 226,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 765,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 198,
+  "output_tokens_details": {
+   "thinking_tokens": 97
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-01-12\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Голова\", \"word\": \"гудит\"}, {\"name\": \"Силы\", \"word\": \"так себе\"}], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

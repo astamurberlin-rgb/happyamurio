@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T41",
+ "type": "succeeded",
+ "chars": 388,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 773,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 572,
+  "output_tokens_details": {
+   "thinking_tokens": 412
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Записать или спросить? Если записать: за какой день, какое значение головы вечером (ясная, тяжёлая, гудит, раскалывается) и сколько минут ходьбы (точное число)? Если спросить: как часто голова вечером бывает тяжёлой при ходьбе больше сорока минут?\"}"
+}

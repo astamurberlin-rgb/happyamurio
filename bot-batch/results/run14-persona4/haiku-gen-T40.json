@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T40",
+ "type": "succeeded",
+ "chars": 240,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 773,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 440,
+  "output_tokens_details": {
+   "thinking_tokens": 329
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Записать «Голова: ясная» за оба дня — 2027-02-23 и 2027-02-24? Раздел уточнить: «Вечер» или другой?\"}"
+}

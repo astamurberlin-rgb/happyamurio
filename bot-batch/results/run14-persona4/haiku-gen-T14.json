@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T14",
+ "type": "succeeded",
+ "chars": 284,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 783,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 422,
+  "output_tokens_details": {
+   "thinking_tokens": 296
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-01-27\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Записать как Силы: выжат за сегодня и/или сохранить фразу в дневник как свободный текст? Раздел уточнить: Утро, День, Вечер или Сейчас?\"}"
+}

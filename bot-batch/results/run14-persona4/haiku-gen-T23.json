@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T23",
+ "type": "succeeded",
+ "chars": 336,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 764,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 433,
+  "output_tokens_details": {
+   "thinking_tokens": 287
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": \"Утро\", \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Какое слово по шкале Сон выбрать: выспался, с перерывами или не спал? И за какую дату записать: 2027-02-06 или 2027-02-07? Ещё нужно знать, сколько минут длился гараж, если его тоже записывать.\"}"
+}

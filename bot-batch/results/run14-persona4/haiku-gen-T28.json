@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T28",
+ "type": "succeeded",
+ "chars": 254,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 769,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 188,
+  "output_tokens_details": {
+   "thinking_tokens": 87
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Что именно записать на вчера (09.02.2027): значения шкал, теги или свободный текст? Назовите раздел и показатели.\"}"
+}

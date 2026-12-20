@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-gen-T47",
+ "type": "succeeded",
+ "chars": 221,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 777,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 544,
+  "output_tokens_details": {
+   "thinking_tokens": 447
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [{\"name\": \"ходьба\", \"minutes\": 50}], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Какой вторник исправить: 2027-03-09 или другой?\"}"
+}
