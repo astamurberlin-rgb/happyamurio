@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-41",
+ "type": "succeeded",
+ "chars": 296,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 723,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 664,
+  "output_tokens_details": {
+   "thinking_tokens": 533
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Какой именно визит к психологу имеется в виду: последний (сегодня, вт, 15.12) или предыдущий (вт, 08.12)? Тогда спрошу про следующий день, 16.12 или 09.12.\"}"
+}

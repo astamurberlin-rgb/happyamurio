@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-13",
+ "type": "succeeded",
+ "chars": 329,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 744,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 704,
+  "output_tokens_details": {
+   "thinking_tokens": 562
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": {\"from\": \"2026-09-16\", \"to\": \"2026-09-22\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": null, \"clarify\": \"Сумму чего посчитать за 16–22 сентября: минут медитации или что-то другое, например встреч с психологом?\"}"
+}

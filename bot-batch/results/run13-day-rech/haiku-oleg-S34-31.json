@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-oleg-S34-31",
+ "type": "succeeded",
+ "chars": 278,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 688,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 465,
+  "output_tokens_details": {
+   "thinking_tokens": 341
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Записать «Вопросы врачу. Когда тревога сильнее?» как заметку в раздел «Вечер» или «Сейчас», или это вопрос о значениях шкалы Тревожность?\"}"
+}

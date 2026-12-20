@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-16",
+ "type": "succeeded",
+ "chars": 159,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 745,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 618,
+  "output_tokens_details": {
+   "thinking_tokens": 550
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"date\": \"2026-11-04\", \"section\": \"Вечер\", \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": \"last_record\", \"clarify\": null}"
+}

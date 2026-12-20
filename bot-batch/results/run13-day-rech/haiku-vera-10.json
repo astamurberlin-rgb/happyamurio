@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-10",
+ "type": "succeeded",
+ "chars": 197,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 727,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 737,
+  "output_tokens_details": {
+   "thinking_tokens": 647
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2026-09-22\", \"section\": \"Вечер\", \"scales\": [], \"durations\": [], \"tags\": [\"Психолог\"], \"period\": null, \"clarify\": \"Настроение «средне» — это «так себе» или «ровное»?\"}"
+}

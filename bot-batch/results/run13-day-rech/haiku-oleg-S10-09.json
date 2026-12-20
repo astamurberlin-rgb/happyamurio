@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-oleg-S10-09",
+ "type": "succeeded",
+ "chars": 224,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 662,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 240,
+  "output_tokens_details": {
+   "thinking_tokens": 141
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Какой тег отметить: «Лекарство» или «Психиатр», и в каком разделе (Утро или Вечер)?\"}"
+}

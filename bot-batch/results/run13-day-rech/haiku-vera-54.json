@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-54",
+ "type": "succeeded",
+ "chars": 440,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 760,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 749,
+  "output_tokens_details": {
+   "thinking_tokens": 557
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": {\"from\": \"2026-09-16\", \"to\": \"2026-12-15\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": null, \"clarify\": \"Утреннего раздела и утренних шкал нет. Уточните: показать значения тревожности из раздела «Вечер» за 16.09–15.12 и записи дневника сразу после встреч с психологом (тег «Психолог», вторники), или нужно что-то другое?\"}"
+}

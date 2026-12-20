@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-oleg-S60-54",
+ "type": "succeeded",
+ "chars": 239,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 670,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 242,
+  "output_tokens_details": {
+   "thinking_tokens": 133
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"date\": \"2026-12-11\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": {\"from\": \"2026-12-11\", \"to\": \"2026-12-11\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"diary_text\", \"clarify\": null}"
+}

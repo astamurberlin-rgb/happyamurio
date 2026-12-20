@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-34",
+ "type": "succeeded",
+ "chars": 313,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 737,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 645,
+  "output_tokens_details": {
+   "thinking_tokens": 516
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Какой вторник нужно поправить (сегодня, 15 декабря, или другой) и что именно: время встречи с психологом, запись в дневнике или отметку «Сейчас»? Какое время должно стоять?\"}"
+}

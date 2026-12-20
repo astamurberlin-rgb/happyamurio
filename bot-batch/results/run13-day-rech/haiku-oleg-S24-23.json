@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-oleg-S24-23",
+ "type": "succeeded",
+ "chars": 244,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 666,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 461,
+  "output_tokens_details": {
+   "thinking_tokens": 347
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2026-08-18\", \"section\": null, \"scales\": [{\"name\": \"Энергия\", \"word\": \"вяло\"}], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"В какой раздел записать Энергию «вяло»: «Утро» или «Сейчас»?\"}"
+}

@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-oleg-S68-62",
+ "type": "succeeded",
+ "chars": 343,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 667,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 410,
+  "output_tokens_details": {
+   "thinking_tokens": 262
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": {\"from\": \"2026-11-01\", \"to\": \"2026-11-30\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": null, \"clarify\": \"Что показать за ноябрь: сводку по шкалам, частоту записей, значения за период, сравнение двух шкал или текст дневника?\"}"
+}

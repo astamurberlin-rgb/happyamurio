@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-33",
+ "type": "succeeded",
+ "chars": 231,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 756,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 778,
+  "output_tokens_details": {
+   "thinking_tokens": 675
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": {\"from\": \"2026-12-08\", \"to\": \"2026-12-15\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"diary_text\", \"clarify\": null}"
+}

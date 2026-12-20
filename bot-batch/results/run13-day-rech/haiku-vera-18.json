@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-vera-18",
+ "type": "succeeded",
+ "chars": 282,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 748,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 704,
+  "output_tokens_details": {
+   "thinking_tokens": 581
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2026-12-01\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Вы хотите записать 10 минут медитации за сегодня (1 декабря) или это уже записано? И нужна ли сумма медитации с 1 декабря по сегодня?\"}"
+}
