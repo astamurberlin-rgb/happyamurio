@@ -1124,6 +1124,66 @@
     else again(found.text);
     return true;
   }
+  /* Лишние слова рядом с понятным фактом (Астамур, 20.12.2026): обычные слова, которые не совпали ни с одной
+     отметкой и ни с одним словом человека, бот отбрасывает молча и пишет факт с «Отменить». Только простой случай:
+     одно название, без другого дня, без лишнего числа, без чужого человека и без вопроса. Сложное («Понял так»)
+     сюда не попадает и идёт по прежним правилам. */
+  /* Вопрос, который никто не разобрал (Астамур, 20.12.2026): «Не понял вопрос» и два-три примера на названиях человека.
+     Кнопок «Создать отметку» и «В дневник» на вопрос нет. */
+  function askedSomething(original) {
+    const S = DayScaleWords.salvage, text = DaySpeech.clean(original);
+    if (!/\?\s*$/u.test(original.trim()) && !S.question.test(text)) return false;
+    const metric = DB.metrics[0], time = (DB.counters || [])[0], tag = [...DB.sections].flatMap(s => s.tags || [])[0];
+    const examples = [
+      time ? '«Сколько времени на «' + time.t + '» на этой неделе?»' : null,
+      metric ? '«Как менялась «' + metric.t + '» за месяц?»' : null,
+      tag ? '«Как часто «' + tag + '» за 30 дней?»' : null,
+      '«Что я отметил вчера?»'
+    ].filter(Boolean).slice(0, 3);
+    bubble(S.notUnderstood.replace('%s', examples.join(', ')));
+    return true;
+  }
+  let saidSalvage = false;
+  function salvage(original) {
+    // До 05:00 речь часто о прошедшем дне — это не простой случай.
+    if (saidSalvage || saidOwn || new Date().getHours() < 5) return false;
+    const S = DayScaleWords.salvage, clean = DaySpeech.clean, text = clean(DaySpeech.repairDictation(original, DayScaleWords));
+    const tokens = text.split(' ').filter(Boolean);
+    if (tokens.length < 3 || /\?/u.test(original) || S.question.test(text) || S.person.test(text) || S.month.test(text)) return false;
+    if (tokens.some(t => S.otherDay.includes(t))) return false;
+    const now = DayChatMarks.current(), all = [...DB.sections, now];
+    const names = [...DB.metrics.map(m => m.t), ...all.flatMap(s => s.tags || []), ...DayChatMarks.counters().map(c => c.t), ...(DB.counters || []).map(c => c.t)];
+    const words = [...DB.metrics.flatMap(m => m.w || []), ...all.flatMap(s => [s.t, s.w, ...(DayScaleWords.sections[s.k] || [])].filter(Boolean))];
+    // Слова из нескольких слов («так себе», «У мамы») — только целиком; одно слово — и в своих формах.
+    const phrases = list => [...new Set(list.map(x => clean(x)).filter(x => x.includes(' ')))];
+    const singles = list => [...new Set(list.map(x => clean(x)).filter(x => x && !x.includes(' ')))];
+    const nameTokens = singles(names), wordTokens = singles(words);
+    const like = (t, list) => list.some(v => t === v || (t.length >= 5 && v.length >= 5 && (t.slice(0, 5) === v.slice(0, 5) || (t.length >= 8 && t.includes(v.slice(0, 5))))) || (v.length >= 3 && t.length >= v.length && t.length <= v.length + 3 && t.startsWith(v.slice(0, Math.max(3, v.length - 1)))));
+    const hit = new Set(), keep = tokens.map(t => {
+      if (like(t, nameTokens)) { hit.add(nameTokens.find(v => like(t, [v]))); return true; }
+      return like(t, wordTokens) || S.keep.includes(t) || S.cardinal.includes(t) || /^\d+(?:[.,:]\d+)?$/u.test(t);
+    });
+    const mark = (list, name) => {
+      for (const p of list) {
+        const parts = p.split(' ');
+        for (let i = 0; i + parts.length <= tokens.length; i++) {
+          if (parts.every((x, j) => tokens[i + j] === x)) { parts.forEach((x, j) => { keep[i + j] = true; }); if (name) hit.add(p); }
+        }
+      }
+    };
+    mark(phrases(names), true); mark(phrases(words), false);
+    // «не» держится, только если следующее слово тоже остаётся.
+    tokens.forEach((t, i) => { if (keep[i] && S.negation.includes(t) && !keep[i + 1]) keep[i] = false; });
+    const dropped = tokens.filter((t, i) => !keep[i]), kept = tokens.filter((t, i) => keep[i]);
+    if (!dropped.length || kept.length < 2 || hit.size !== 1) return false;
+    // Лишнее число или название в отброшенном делает фразу сложной.
+    if (dropped.some(t => /\d/u.test(t) || S.numbers.includes(t))) return false;
+    // «минут пятнадцать» — «пятнадцать минут».
+    const reduced = kept.join(' ').replace(/(?:^| )(минут|минуток|час|часа|часов) (\d+|[а-я]+)(?= |$)/u, (all, unit, n) => S.cardinal.includes(n) || /^\d+$/u.test(n) ? ' ' + n + ' ' + unit : all).trim();
+    saidSalvage = true;
+    try { submit(reduced, null, true); } finally { saidSalvage = false; }
+    return true;
+  }
   /* Фраза из частей через запятую или «и»: хотя бы одна — шкала, хотя бы одна — тег. Каждая часть должна
      читаться сама; иначе null, и фраза идёт по прежним правилам. Слово дня и раздел из фразы достаются частям без своих. */
   function mixedPlan(answer, date, sections, hints) {
@@ -1360,6 +1420,9 @@
       if (missing) {
         const eligible = yesterday ? sections : [...sections,DayChatMarks.current()];
         const alternatives = eligible.filter(s => s.k !== parsed.section.k && s.scales?.includes(missing.missingKey));
+        // Раздел не назван, а шкала стоит в одном разделе (Астамур, 20.12.2026) — пишем туда сразу, с «Отменить».
+        const unnamed = parsed.section?.k === DayChatMarks.current()?.k && !DaySpeech.has(DaySpeech.clean(answer), 'сейчас');
+        if (unnamed && alternatives.length === 1 && eligible.filter(s => s.scales?.includes(missing.missingKey)).length === 1) { route(alternatives[0]); return; }
         if (alternatives.length) { offerSections(missing.missing,alternatives,parsed.section,missing.missingKey); return; }
         if (!scalesOnly && !DB.metrics.some(m => m.k === missing.missingKey) && ownNames(original)) return;
         offerNote(missing.missing,date,original,done); return;
@@ -1399,6 +1462,8 @@
         // Своё название в другой форме, по части или с одной неверной буквой — фраза разобрана заново.
       } else if (linksNone(original)) {
         // Явный вопрос о «Связях» про то, чего у человека нет: бот сказал это прямо и дал его шкалы или отметки.
+      } else if (!scalesOnly && !selected && salvage(original)) {
+        // Факт внутри фразы с лишними словами — записан по короткой фразе.
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
@@ -1424,6 +1489,8 @@
         ]);
       } else if (scaleAsked && scaleAsked.turn === turn - 1 && original.trim().split(/\s+/u).length <= 3) {
         scaleAsked.again();
+      } else if (!scalesOnly && !selected && askedSomething(original)) {
+        // Вопрос, который не разобрали правила, не уходит в запись (Астамур, 20.12.2026).
       } else {
         // Тупика нет (Астамур, 03.12.2026): уточнить или создать новую отметку.
         const w = DayScaleWords.newScale;
