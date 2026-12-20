@@ -1,0 +1,48 @@
+[
+ {
+  "custom_id": "chat-b",
+  "type": "succeeded",
+  "chars": 16205,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 9550,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 22859,
+   "output_tokens_details": {
+    "thinking_tokens": 15006
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ },
+ {
+  "custom_id": "chat-a",
+  "type": "succeeded",
+  "chars": 17705,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 9547,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 38310,
+   "output_tokens_details": {
+    "thinking_tokens": 29827
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ }
+]
