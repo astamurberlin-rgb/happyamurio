@@ -14561,7 +14561,10 @@ const COMBAT_FITS={'combat-speed-bag':'Бокс','combat-double-end-bag':'Бок
   {"id": "neutral-pull-up", "stems": ["нейтральн", "параллельн"]}
  ],
 
+ "emergency": {"_": "Номер скорой по часовому поясу телефона (Астамур 20.12.2026: «номер скорой — по стране человека»). Нет в списке — 112.", "America/Sao_Paulo": "192", "America/Bahia": "192", "America/Fortaleza": "192", "America/Recife": "192", "America/Manaus": "192", "America/Argentina/Buenos_Aires": "107", "America/": "911", "Europe/London": "999", "Europe/Dublin": "112", "Australia/": "000", "Pacific/Auckland": "111", "Asia/Tokyo": "119", "Asia/Seoul": "119", "Asia/Shanghai": "120", "Asia/Hong_Kong": "999", "Asia/Singapore": "995", "Asia/Jerusalem": "101", "Asia/Dubai": "998", "Asia/Bangkok": "1669"},
  "intents": {
+  "health": "(?:голов\\S* (?:кружит\\S*|закружил\\S*|кружил\\S*|поплыл\\S*)|(?:кружит\\S*|закружил\\S*|кружил\\S*) голов|головокруж|темн\\S* в глазах|потемнел\\S* в глазах|в глазах (?:темн|потемн)|(?:болит|заболел\\S*|сдавил\\S*|давит|колет|жжет|жжёт) (?:\\S+ )?(?:в )?груд|боль в груди|в груди (?:болит|давит|колет|жжет|жжёт)|сердце (?:колет|болит|прихватил\\S*|выскакивает|сжал\\S*)|(?:не могу|трудно|тяжело) (?:\\S+ )?(?:дышать|вдохнуть)|задыха\\S*|одышк\\S*|(?:чуть не )?(?:упал\\S*|потерял\\S*) (?:в )?(?:обморок|сознани\\S*)|обморок|теряю сознани|тошнит|онемел\\S*|хрустнул\\S* и (?:болит|больно)|резк\\S* боль|острая боль|(?:потянул\\S*|порвал\\S*|подвернул\\S*) .*(?:болит|больно)|больно (?:наступ|опер|встать))",
+  "healthNote": "Острые жалобы на тренировке (Астамур 20.12.2026, «Принять все», вопрос о «к врачу» вне Meal): проверяются раньше всего, подход не пишется, ответ — готовый текст, номер скорой — по стране телефона. Причин не называть, советов к врачу без вопроса человека не давать.",
   "plan": "(?:^|\\s)(?:начни|начинай|начнем|начинаем|начать|запусти|запускай|запустить|создай|создать|собери|сделай|давай|старт|стартуй|новая|новую)\\b.*\\bтрениров|^трениров\\S*\\s*(?:¦|на сегодня)",
   "planAdd": "^(?:(?:и|еще|а) )*(?:добавь|добавить|добавим|запланируй|план)\\b",
   "planNote": "Запуск тренировки по фразе (Астамур 19.12.2026, карточка «Да, как в разборе»): «начни тренировку: жим лёжа на уличном, 4 подхода, перерыв 3 минуты». Тренировка начинается (или берётся идущая), упражнения добавляются с пустыми подходами и перерывом. «добавь подтягивания 3 подхода» — в идущую тренировку.",
@@ -14583,6 +14586,7 @@ const COMBAT_FITS={'combat-speed-bag':'Бокс','combat-double-end-bag':'Бок
  },
 
  "replies": {
+  "health": "Остановись и отдохни, подход не записываю. Если не проходит, болит в груди или трудно дышать — звони {n}.",
   "planStarted": "Начал тренировку",
   "planAdded": "Добавил",
   "planEmpty": "Начал тренировку. Говори подходы, например «присед 60 на 10».",
@@ -14888,6 +14892,14 @@ function preferContext(ctx,found,v){
 }
 
 /* ---------- Разбор ---------- */
+// Номер скорой по стране телефона: часовой пояс → номер из словаря, иначе 112.
+function emergency(zone){
+ const E=W().emergency||{};let z=zone;
+ try{z=z||Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){z=z||'';}
+ if(E[z])return E[z];
+ const prefix=Object.keys(E).filter(k=>k.endsWith('/')&&z.startsWith(k)).sort((a,b)=>b.length-a.length)[0];
+ return prefix?E[prefix]:'112';
+}
 function parse(text,ctx={}){
  const s=clean(text);
  const tokens=tokenize(s);
@@ -14896,6 +14908,8 @@ function parse(text,ctx={}){
  const B='(?:(?<![\\p{L}\\d])(?=[\\p{L}\\d])|(?<=[\\p{L}\\d])(?![\\p{L}\\d]))';
  const re=k=>new RegExp(I[k].replaceAll('\\b',B),'u');
 
+ // острые жалобы на тренировке — раньше всего (Астамур 20.12.2026): подход не пишется, готовый текст с номером скорой
+ if(re('health').test(str))return {kind:'health',reply:R.health.replace('{n}',emergency(ctx.timeZone))};
  // команды и вопросы (задание 2, 19.12.2026): bot/commands-ru.js; фраза-команда никогда не пишет подход
  if(root.HappySportBotCommands&&!ctx.noCommands){
   const h={clean,tokenize,textOf,exerciseIn:t=>{const tk=tokenize(clean(t)),r=findRule(tk),act=ctx.active?.exercises||[];                 // сначала то, что уже в тренировке
@@ -16995,6 +17009,7 @@ function find(s,P){
     button(box,r.createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=action.name||'';},0);});
     return;
    }
+   case 'health':{pending=null;bubble(action.reply);return;}
    case 'advice':{
     const box=bubble(action.previous?.length?action.reply:'Сколько брать, решаешь ты. Прошлых подходов здесь нет.');
     for(const s of action.previous||[])line(box,BOT.confirmLine({kind:'record',exerciseId:action.exerciseId,sets:[s]},ctx,[s]));
