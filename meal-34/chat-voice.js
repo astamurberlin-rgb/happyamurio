@@ -42,15 +42,49 @@ function spoken(html){
   if(!t&&/data-food-receipt/.test(html)) t='Записал.';
   return t.slice(0,320);
 }
-function say(text,next){
+/* ── пока бот читает вслух, голубым горит слово, которое звучит сейчас; прочитанное снова белое (Астамур 20.12.2026).
+   Слово берём из голоса: телефон сообщает, какое слово он говорит. Не сообщает — идём по времени, цифры дольше
+   (их читают словами). Подсветка — выделение браузера поверх текста (CSS ::highlight), сам текст облачка не трогаем:
+   ни перевод интерфейса, ни набор по буквам, ни сохранённая переписка её не видят. Нет такого выделения (старый iOS) — без подсветки. ── */
+var canMark=!!(window.CSS&&CSS.highlights&&window.Highlight);
+function marker(mid,src){
+  if(!canMark||!mid) return null;
+  var ws=null, cur=-1, n=src.length;
+  function collect(){
+    var row=document.querySelector('#mlChat .mlMsg.bot[data-mid="'+CSS.escape(String(mid))+'"]'), b=row&&row.querySelector('.mlB');
+    if(!b||b.hasAttribute('data-ap')) return null;   // ещё печатается по буквам — подождём
+    var out=[], tw=document.createTreeWalker(b,NodeFilter.SHOW_TEXT,{acceptNode:function(t){
+      return t.parentNode.closest('.mlHint,.mbChips,button,script,style')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT }});
+    for(var t=tw.nextNode();t;t=tw.nextNode()){ var re=/\S+/g, m;
+      while((m=re.exec(t.data))){ var r=document.createRange(); r.setStart(t,m.index); r.setEnd(t,m.index+m[0].length); out.push(r) } }
+    return out.length?out:null;
+  }
+  return {
+    show:function(i){
+      if(!ws||!ws[0].startContainer.isConnected){ ws=collect(); cur=-1 } if(!ws) return;
+      var j=ws.length===n?i:Math.round(i*(ws.length-1)/Math.max(1,n-1));   // другой язык интерфейса — по доле сказанного
+      j=Math.max(0,Math.min(ws.length-1,j)); if(j===cur) return; cur=j;
+      try{ CSS.highlights.set('mlRead',new Highlight(ws[j])) }catch(e){}
+    },
+    clear:function(){ try{ CSS.highlights.delete('mlRead') }catch(e){} }
+  };
+}
+function say(text,next,mid){
   hearing(false);
   if(!text||!window.speechSynthesis){ next&&next(); return }
-  text=sayUnits(text); stage('Отвечаю…');
+  var src=text.split(/\s+/).filter(Boolean); text=sayUnits(text); stage('Отвечаю…');
+  var at=[], pos=0; src.forEach(function(w){ var k=text.indexOf(w,pos); if(k<0||k>pos+40) k=pos; else pos=k+w.length; at.push(k) });   // где в сказанном каждое слово облачка
+  var mk=marker(mid,src), tick=null, told=false;
+  var unmark=function(){ clearTimeout(tick); if(mk) mk.clear() };
+  var walk=function(i){ if(told||i>=src.length) return; mk.show(i); var w=src[i], d=(w.match(/\d/g)||[]).length;
+    tick=setTimeout(function(){ walk(i+1) },70*(w.length-d)+260*d+110+(/[.,:;!?…]$/.test(w)?260:0)) };
   try{ if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel() }catch(e){}
   var u=new SpeechSynthesisUtterance(text), done=false, started=false; u.lang='ru-RU'; var v=ruVoice(); if(v) u.voice=v;
-  var fin=function(){ if(done) return; done=true; stopSay=null; barge(); next&&next() };
-  stopSay=function(){ done=true; stopSay=null; barge() };
-  u.onstart=function(){ started=true; heard=true };
+  var fin=function(){ if(done) return; done=true; unmark(); stopSay=null; barge(); next&&next() };
+  stopSay=function(){ done=true; unmark(); stopSay=null; barge() };
+  u.onstart=function(){ started=true; heard=true; if(mk) walk(0) };
+  u.onboundary=function(e){ if(!mk||done||e.name&&e.name!=='word') return; told=true; clearTimeout(tick);
+    var i=0; while(i+1<at.length&&at[i+1]<=e.charIndex) i++; mk.show(i) };
   u.onend=fin; u.onerror=fin; setTimeout(fin,Math.min(20000,1500+text.length*90));   // iOS иногда не присылает onend
   setTimeout(function(){ if(!started&&!heard&&talk) note('Не слышно ответа? Проверь беззвучный режим (переключатель сбоку iPhone) и громкость.') },3000);
   try{ speechSynthesis.speak(u) }catch(e){ fin(); return }
@@ -170,7 +204,7 @@ function heardText(t){
     var rest=chat.msgs.slice(before+1), last=rest.filter(function(m){ return m.who==='bot'&&m.kind==='reply' }).pop();
     var busy=chat.busy>0||rest.some(function(m){ return m.kind==='typing' })||(last&&/role="status"/.test(last.html||'')&&/Ищу в каталогах/.test(last.html||''));
     if((busy||!last)&&Date.now()-t0<9000){ setTimeout(wait,150); return }
-    say(last?spoken(last.html||''):'',function(){ listen() });
+    say(last?spoken(last.html||''):'',function(){ listen() },last&&last.id);
   })();
 }
 /* ── держишь большую кнопку — запись; отпустил — фраза ушла боту (20.12.2026) ── */

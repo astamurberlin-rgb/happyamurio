@@ -943,6 +943,7 @@ body.mfOn .screen:not(.mlSheet){padding-bottom:184px}
 .mlMsg{display:flex}
 .mlMsg.me{justify-content:flex-end}
 .mlB{max-width:86%;padding:11px 15px;border-radius:22px;font-size:16px;font-weight:var(--happy-type-chat-message-weight);line-height:1.42;overflow-wrap:anywhere}   /* тонкий текст 300 — Астамур 19.12.2026 */
+::highlight(mlRead){color:#6FD6FF}   /* бот читает вслух: звучащее слово голубое, как строка ввода (chat-voice.js, Астамур 20.12.2026) */
 .bot .mlB{background:var(--glass);border:1px solid var(--glassBrd);border-bottom-left-radius:3px;
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 3px rgba(4,40,80,.08),0 10px 24px rgba(4,40,80,.10)}
 .me .mlB{background:rgba(255,255,255,.93);color:#0B4F7C;border-bottom-right-radius:3px;box-shadow:0 8px 20px rgba(4,40,80,.14)}
