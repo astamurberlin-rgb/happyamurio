@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W24",
+ "type": "succeeded",
+ "chars": 300,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 790,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 488,
+  "output_tokens_details": {
+   "thinking_tokens": 356
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [{\"name\": \"Прогулка\", \"minutes\": 25}], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"За какой день исправить прогулку с 40 на 25 минут? Слово «гушин» не похоже на дату, например, сегодня, вчера или 2027-03-12.\"}"
+}

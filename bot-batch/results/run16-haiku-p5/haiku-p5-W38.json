@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W38",
+ "type": "succeeded",
+ "chars": 234,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 806,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 397,
+  "output_tokens_details": {
+   "thinking_tokens": 289
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [\"Прогулка\"], \"period\": {\"from\": \"2027-03-08\", \"to\": \"2027-03-21\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"sum\", \"clarify\": null}"
+}

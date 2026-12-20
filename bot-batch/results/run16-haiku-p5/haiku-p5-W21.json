@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W21",
+ "type": "succeeded",
+ "chars": 299,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 806,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 410,
+  "output_tokens_details": {
+   "thinking_tokens": 282
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-03-10\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Давление 180 относится к маме, а не к Нино. Записать это как тег «У мамы» (сколько минут?) или только как текст в дневник, без шкалы в разделе «Утро»?\"}"
+}

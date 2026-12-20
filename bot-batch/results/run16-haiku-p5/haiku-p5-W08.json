@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W08",
+ "type": "succeeded",
+ "chars": 220,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 820,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1029,
+  "output_tokens_details": {
+   "thinking_tokens": 931
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"date\": \"2027-03-03\", \"section\": null, \"scales\": [], \"durations\": [{\"name\": \"У мамы\", \"minutes\": 80}, {\"name\": \"Прогулка\", \"minutes\": 20}], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": null}"
+}

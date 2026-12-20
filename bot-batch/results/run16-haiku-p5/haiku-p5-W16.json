@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W16",
+ "type": "succeeded",
+ "chars": 272,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 837,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 502,
+  "output_tokens_details": {
+   "thinking_tokens": 364
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\":\"unclear\",\"date\":\"2027-03-07\",\"section\":null,\"scales\":[],\"durations\":[],\"tags\":[],\"period\":null,\"about\":null,\"clarify\":\"Силы «каргад» есть в разделах «Утро» и «Вечер». В какой записать? И записывать ли также «Вечер»: Нервы — спокойно, У мамы 2 ч, Прогулка 1 ч?\"}"
+}

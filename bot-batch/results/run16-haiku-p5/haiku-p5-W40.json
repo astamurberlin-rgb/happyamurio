@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W40",
+ "type": "succeeded",
+ "chars": 250,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 827,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 869,
+  "output_tokens_details": {
+   "thinking_tokens": 755
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Уточните: «гушин» — это вчера (26.03)? И 40 минут ходьбы до аптеки позавчера (25.03) записать как «Прогулку»?\"}"
+}

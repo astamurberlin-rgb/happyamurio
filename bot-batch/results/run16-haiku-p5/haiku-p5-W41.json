@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W41",
+ "type": "succeeded",
+ "chars": 242,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 790,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 1083,
+  "output_tokens_details": {
+   "thinking_tokens": 971
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"date\": null, \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [\"У мамы\"], \"period\": {\"from\": \"1970-01-01\", \"to\": \"2027-03-28\", \"weekdays_only\": [\"вс\"], \"weekdays_excluded\": []}, \"about\": \"frequency\", \"clarify\": null}"
+}

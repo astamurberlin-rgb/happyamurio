@@ -1,0 +1,24 @@
+{
+ "custom_id": "haiku-p5-W07",
+ "type": "succeeded",
+ "chars": 225,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 823,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 414,
+  "output_tokens_details": {
+   "thinking_tokens": 310
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"date\": \"2027-03-03\", \"section\": null, \"scales\": [], \"durations\": [], \"tags\": [], \"period\": null, \"about\": null, \"clarify\": \"Не поняла «дила». Вы хотите записать «Силы — каргад» в «Утро» или в «Вечер»?\"}"
+}
