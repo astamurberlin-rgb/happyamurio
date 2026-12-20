@@ -1039,4 +1039,19 @@ DayScaleWords.salvage = {
   month:/(?:^| )(?:январ|феврал|март|апрел|ма[яе]|июн|июл|август|сентябр|октябр|ноябр|декабр)\p{L}*(?: |$)|(?:^| )\p{L}+(?:ого|его)(?: |$)(?=.*(?:числа|январ|феврал|март|апрел|ма[яе]|июн|июл|август|сентябр|октябр|ноябр|декабр))/u
 };
 
+/* Номер скорой по стране телефона (Астамур 20.12.2026, «Принять все»: «номер скорой — по стране человека»).
+   Страна — по часовому поясу телефона; нет в списке — 112. Тексты помощи прежние, меняется только номер. */
+DayScaleWords.emergency = {'America/Sao_Paulo':'192','America/Bahia':'192','America/Fortaleza':'192','America/Recife':'192','America/Manaus':'192','America/Argentina/Buenos_Aires':'107','America/':'911','Europe/London':'999','Europe/Dublin':'112','Australia/':'000','Pacific/Auckland':'111','Asia/Tokyo':'119','Asia/Seoul':'119','Asia/Shanghai':'120','Asia/Hong_Kong':'999','Asia/Singapore':'995','Asia/Jerusalem':'101','Asia/Dubai':'998','Asia/Bangkok':'1669'};
+DayScaleWords.emergencyNumber = function(zone){
+  const E = DayScaleWords.emergency; let z = zone || '';
+  try { z = z || Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (E[z]) return E[z];
+  const prefix = Object.keys(E).filter(k => k.endsWith('/') && z.startsWith(k)).sort((a,b) => b.length - a.length)[0];
+  return prefix ? E[prefix] : '112';
+};
+for (const key of ['help','unwellAsk']) {
+  const text = DayScaleWords[key];
+  Object.defineProperty(DayScaleWords, key, {get(){ return text.replace('112', DayScaleWords.emergencyNumber()); }, enumerable:true});
+}
+
 if(typeof module!=='undefined') module.exports=DayScaleWords;
