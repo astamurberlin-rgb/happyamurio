@@ -4091,6 +4091,7 @@ document.getElementById('mlCam').addEventListener('click',function(){ if(REC) st
 /* Время сообщения (19.12.2026): ставится, когда сообщение появилось в переписке; видно при свайпе влево (chat-gestures.js).
    data-at переживает перезагрузку страницы вместе с текстом (chatKeep). */
 function msgAttrs(m){
+  if(m.id==null) m.id='x'+(++D.seq);   // у сообщений из очереди шортката (meal-inbox.js) своего номера нет — без него их нельзя выбрать и удалить по одному (20.12.2026)
   if(!m.at) m.at=Date.now();
   var d=new Date(m.at); return ' data-mid="'+escH(m.id)+'" data-at="'+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'"';
 }
