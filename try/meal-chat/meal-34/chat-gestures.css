@@ -52,6 +52,7 @@ body.mlSelOn .mlCompRow,body.mlSelOn .mlComp .mlSug{display:none}
 
 /* ── Ответ бота печатается по буквам (chat-appear.js, Астамур 20.12.2026): курсор как в поле ввода, строки еды и кнопки — целиком ── */
 #mlChat [data-ap]{overflow:hidden}
+#mlChat [data-ap="wait"]>*{visibility:hidden}
 #mlChat [data-ap] .apw:not(.on){visibility:hidden}
 #mlChat .apCaret{display:inline-block;width:2px;height:1.1em;margin-left:1px;vertical-align:-.15em;background:currentColor;animation:apBlink 1s steps(2) infinite}
 @keyframes apBlink{50%{opacity:0}}
