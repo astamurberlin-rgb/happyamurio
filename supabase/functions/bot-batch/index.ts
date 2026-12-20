@@ -8,7 +8,8 @@
 // Потолки: модели claude-fable-5-2 и claude-haiku-5-5, без инструментов, худший расход пакета — не больше $30.
 // Новые пакеты принимаются только до 21.12.2026 06:00 UTC; ответы и статус можно забирать и позже.
 // Действия: submit, status, results (brief — список; custom_id — один ответ без размышлений модели), cancel.
-// Claude со слов Астамура · 20.12.2026
+// 21.12.2026 включена для run24 (макеты кнопок чата Day, его «Через API… фабл high», предел $10). После ответов — снова заглушка.
+// Claude со слов Астамура · 20–21.12.2026
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 
 const REPO = "astamurberlin-rgb/happyamurio";
@@ -26,7 +27,7 @@ const PRICE: Record<string, { input: number; output: number }> = {
 };
 const MAX_REQUESTS = 400;
 const MAX_TOKENS = 128000;
-const MAX_WORST_USD = 30; // на один пакет; общий предел Астамура $75 на все прогоны 20.12
+const MAX_WORST_USD = 10; // run24: предел Астамура $10 (21.12)
 const SUBMIT_UNTIL = Date.parse("2026-12-21T06:00:00Z");
 const PARAMS = new Set(["model", "max_tokens", "system", "messages", "output_config"]);
 const ID = /^[a-zA-Z0-9_-]{1,64}$/;
