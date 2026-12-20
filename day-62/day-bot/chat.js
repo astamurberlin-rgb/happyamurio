@@ -1229,7 +1229,7 @@
 
   function processPhrase(answer, clock = new Date(), retry = null, done = () => {}, scalesOnly = false, piece = false) {
     // Фраза с подставленным своим названием: в заметку и дневник идут слова человека.
-    const original = saidOwn || answer;
+    const original = saidOwn || answer, owner0 = DayData.account.current()?.uid;
     answer = DaySpeech.repairDictation(answer,DayScaleWords);
     // «Да, лекарство принял» — «да» тут начало фразы; «…, не отметил» — хвост о том, что отметки ещё нет (пилот Олега, 18.12.2026).
     if (!piece) {
@@ -1261,8 +1261,16 @@
         return !!DaySpeech.parse(part, options, DayChatMarks.current(), DB.metrics, DayScaleWords, {yesterday:dates[0]==='yesterday'}).intents?.length;
       });
       if (independent) {
-        const next = () => parts.length ? processPhrase(parts.shift(),clock,null,next,true) : done();
-        next();
+        // Два дня в одной фразе — сложная фраза (Астамур, 21.12.2026): сначала «Понял так», запись по нажатию или слову.
+        const U = DayScaleWords.understood, lines = parts.map(part => ruDate(spokenDate(DaySpeech.dateHints(part, DayScaleWords)[0], clock)) + ' — ' + part.trim());
+        ask(U.prompt, [
+          {name:U.yes, also:U.yesWords, run:() => {
+            if (DayData.account.current()?.uid !== owner0) throw Error('Аккаунт изменился. Повтори фразу.');
+            const next = () => parts.length ? processPhrase(parts.shift(),clock,null,next,true) : done();
+            next();
+          }},
+          {name:U.fix, also:U.fixWords, run:() => { bubble(U.fixSay); done(); }}
+        ], lines);
         return;
       }
       bubble('Во фразе два дня. Пришли отдельную фразу для каждого дня. Ничего не записано.');
