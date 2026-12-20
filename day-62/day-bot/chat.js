@@ -1720,6 +1720,19 @@
 
   /* Теги по частям (Астамур, 07.12.2026): без раздела — сначала теги раздела, который идёт сейчас, короткими пилюлями;
      после отметки — «Ещё?» с остальными тегами этого раздела, «Другой раздел» и «Хватит». */
+  /* Ночь после полуночи (Астамур, 21.12.2026: «зависит от переключателя»). tail — у последнего раздела «через полночь»
+     и сейчас его хвост после 00:00: день ещё вчерашний. early — раздел «до полуночи», а сейчас раньше 05:00. Фраза с днём — null. */
+  function nightOf(answer) {
+    if (DaySpeech.dateHints(answer, DayScaleWords).length || DaySpeech.days(answer, DayScaleWords).length) return null;
+    const clock = new Date(), m = clock.getHours() * 60 + clock.getMinutes();
+    let spans = [];
+    try { if (window.DayPeriods?.rows) spans = DayPeriods.rows().map(r => ({a:r.a, b:r.b})); } catch (e) { spans = []; }
+    if (!spans.length) spans = DB.sections.filter(s => typeof s.a === 'number' && typeof s.b === 'number').map(s => ({a:s.a, b:s.b}));
+    const end = Math.max(0, ...spans.map(x => x.b));
+    if (end > 1440 && m < end - 1440) return 'tail';
+    if (end <= 1440 && m < DayScaleWords.night.early) return 'early';
+    return null;
+  }
   function nowSectionKey(date, list) {
     if (date !== todayISO()) return null;
     const clock = new Date(), m = clock.getHours() * 60 + clock.getMinutes();
@@ -4035,8 +4048,15 @@
       if (matches.length === 1) matches[0].run();
       else if (matches.length > 1) ask('Какой вариант выбрать?', matches);
       else if (!prior?.reply?.(answer)) {
-        const startTurn = turn;
-        processPhrase(answer,undefined,prior?.retry);
+        const startTurn = turn, night = nightOf(answer);
+        // Ночь после полуночи (Астамур, 21.12.2026): у последнего раздела стоит «через полночь» — до его конца запись идёт во вчера.
+        if (night === 'tail') { saidDay = answer; try { processPhrase('вчера ' + answer, new Date()); } finally { saidDay = null; } }
+        else processPhrase(answer,undefined,prior?.retry);
+        // «До полуночи» и раньше 05:00 — запись в новый день и кнопка «Это за вчера» (переносит отметку шкалы).
+        if (night === 'early' && savedTurn === startTurn && lastSaved?.kind === 'marks' && fresh(lastSaved) && lastSaved.date === todayISO()) {
+          const box = Array.from(thread.children).reverse().find(n => !String(n.className || '').includes('dc-mine') && Array.from(n.querySelectorAll('button')).some(b => b.textContent === 'Отменить'));
+          if (box) button(box, DayScaleWords.night.yesterday, () => { if (!movePhrase('перенеси на вчера')) bubble(DayScaleWords.night.cant); });
+        }
         // Отметка фразой — разговор не обрывается: «Что ещё отметим?» (отчёт проверки, 09.12.2026).
         if (savedTurn === startTurn && turn === startTurn && !pending && lastSaved?.kind === 'marks') more(lastSaved.date);
       }
