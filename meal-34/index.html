@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meal">
-<title>Happy Meal · Update 34.97</title>
+<title>Happy Meal · Update 34.98</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-meal-20261125-banana-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-meal-20261125-banana-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-meal-20261125-banana-glass-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="./app-icons/happy-meal-20261125-banana-glass-167.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.97">
-<link rel="manifest" href="./manifest.webmanifest?v=34.97">
+<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.98">
+<link rel="manifest" href="./manifest.webmanifest?v=34.98">
 <style id="happy-colors-inline">/* HAPPY_COLORS_START */
 /* Happy — общие цвета и размеры трёх приложений (✱ design tokens).
    ФАЙЛ СОБРАН ИЗ design-system/tokens.json командой node scripts/build-tokens.mjs. Руками не править: править tokens.json.
@@ -378,7 +378,7 @@
   --happy-type-save-arc-line:1;
 }
 /* HAPPY_COLORS_END */</style>
-<link rel="stylesheet" href="./shared/happy-colors.css?v=34.97">
+<link rel="stylesheet" href="./shared/happy-colors.css?v=34.98">
 <style>
 :root{
   --base:var(--happy-base);
@@ -942,7 +942,7 @@ body.mfOn .screen:not(.mlSheet){padding-bottom:184px}
 .mlChat{display:flex;flex-direction:column;gap:10px}
 .mlMsg{display:flex}
 .mlMsg.me{justify-content:flex-end}
-.mlB{max-width:86%;padding:11px 15px;border-radius:22px;font-size:16px;line-height:1.42;overflow-wrap:anywhere}
+.mlB{max-width:86%;padding:11px 15px;border-radius:22px;font-size:16px;font-weight:var(--happy-type-chat-message-weight);line-height:1.42;overflow-wrap:anywhere}   /* тонкий текст 300 — Астамур 19.12.2026 */
 .bot .mlB{background:var(--glass);border:1px solid var(--glassBrd);border-bottom-left-radius:3px;
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 2px 3px rgba(4,40,80,.08),0 10px 24px rgba(4,40,80,.10)}
 .me .mlB{background:rgba(255,255,255,.93);color:#0B4F7C;border-bottom-right-radius:3px;box-shadow:0 8px 20px rgba(4,40,80,.14)}
@@ -964,7 +964,7 @@ body.mfOn .screen:not(.mlSheet){padding-bottom:184px}
 .mlRow.warn .g svg{stroke:#FFE3BF}
 .mlRow .n{flex:1;min-width:0;font-weight:600}
 .mlRow b{flex:none;font-weight:700;white-space:nowrap}
-.mlDots{display:flex;align-items:center;gap:5px;min-height:44px}
+.mlDots{display:flex;align-items:center;gap:5px;min-height:calc(1.42em + 24px)}   /* «думаю» той же высоты, что облачко в одну строку — Астамур 20.12.2026 */
 .mlDots i{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.4;animation:mlDot 1.65s ease-in-out infinite}
 .mlDots i:nth-child(2){animation-delay:.19s}.mlDots i:nth-child(3){animation-delay:.38s}
 .mlDots span{margin-left:6px;font-size:14px;color:var(--muted)}
@@ -980,21 +980,21 @@ body.chatOn .toast{bottom:calc(160px + env(safe-area-inset-bottom))}
    меню скрыто, строка ввода встаёт к нижнему краю видимой части, переписка — всё место над ней. */
 html.happy-kb .mlComp{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-8))}
 html.happy-kb-back .mlComp{transition:bottom var(--happy-motion-switch) ease}   /* клавиатура уходит: строка ввода плавно встаёт над меню, пока оно проявляется */
-/* При клавиатуре заголовок «Что съел» с «Очистить» и чёрточка скрыты сразу, как нижнее меню: места над клавиатурой мало.
+/* При клавиатуре чёрточка скрыта сразу, как нижнее меню: места над клавиатурой мало.
    Ряд приёмов остаётся сверху, под часами — он нужен во время записи (Астамур, 02.12.2026: «он много места занимает…
    аккуратно сделать»; выбор «Только приёмы»). Клавиатура ушла — заголовок проявляется на месте. */
 html.happy-kb .screen[data-screen="chat"]>:is(.grip,.top){display:none}
 html.happy-kb-back .screen[data-screen="chat"]>:is(.grip,.top){animation:happy-kb-in var(--happy-motion-switch) linear backwards}
-html.happy-kb .screen[data-screen="chat"] #mlChat{margin-bottom:calc(var(--composer-height,0px) + var(--happy-space-16))}
+html.happy-kb .screen[data-screen="chat"] #mlChat{padding-bottom:calc(var(--composer-height,0px) + var(--happy-space-16) + var(--happy-space-8))}
 /* Астамур, 03.12.2026: переписка уходит под строку ввода и клавиатуру, ровного обреза над строкой нет. */
-html.happy-kb-under .screen[data-screen="chat"] #mlChat{margin-bottom:0;padding-bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16) + var(--happy-space-8))}
+html.happy-kb-under .screen[data-screen="chat"] #mlChat{padding-bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16) + var(--happy-space-8))}
 html.happy-kb-under .mlComp{transition:bottom var(--happy-motion-switch) ease}
 html.happy-kb body.chatOn .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--composer-height,0px) + var(--happy-space-16))}
 html.happy-kb body:not(.chatOn) .toast{bottom:calc(var(--happy-kb-bottom,0px) + var(--happy-space-16))}
 .mlComp .mlSug{margin:0 2px 8px}
 .mlCompRow{display:flex;align-items:flex-end;gap:8px;padding:6px;border-radius:28px;
-  background:linear-gradient(180deg,rgba(86,205,252,.97),rgba(40,178,248,.97));border:1px solid rgba(255,255,255,.55);
-  box-shadow:0 10px 28px rgba(4,40,80,.26);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  background:linear-gradient(180deg,rgba(86,205,252,.8),rgba(40,178,248,.8));border:1px solid rgba(255,255,255,.55);   /* полупрозрачная: переписка видна за ней (19.12.2026) */
+  box-shadow:var(--happy-shadow-chat-composer);backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);-webkit-backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3)}
 .mlCB{flex:none;width:44px;height:44px;border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer;
   background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.5)}
 .mlCB svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
@@ -1012,10 +1012,19 @@ body.rec .mlCam{opacity:.5}
   font-size:16px;line-height:1.25;resize:none;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);
   color:var(--happy-ink);-webkit-user-select:text;user-select:text}
 #mlText:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.26)}
-.mlRec{display:none;align-items:center;gap:10px;height:44px;padding:0 8px 0 12px;font-size:16px;font-weight:700}
+.mlRec{display:none;align-items:center;gap:10px;height:44px;padding:0 8px 0 12px;font-size:16px;font-weight:600}
 .mlRec b{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums;opacity:.9}
 body.rec #mlText{display:none}
 body.rec .mlRec{display:flex}
+/* Разговор голосом (chat-voice.js, 20.12.2026): слова по ходу речи — в самом поле, «Слушаю…» — подсказкой в нём;
+   на большой кнопке в доке, пока слушаю, — звуковая волна вместо микрофона; бот думает или отвечает — снова микрофон. */
+body.rec.vText #mlText{display:block}
+body.rec.vText .mlRec{display:none}
+.fab .fabWave{display:none;height:26px;gap:4px;pointer-events:none}
+.fab .fabWave i{width:4px;background:currentColor}
+body.chatOn.vHear .fab .icMic{display:none}
+body.chatOn.vHear .fab .fabWave{display:flex}
+body.vQuiet .fab .fabWave i{animation-play-state:paused}
 
 /* ══════════ удержание микрофона: сверху вылетают «Написать» и «Фото» ══════════ */
 .fab{-webkit-touch-callout:none;touch-action:none}
@@ -1536,38 +1545,38 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 @media(prefers-reduced-motion:reduce){.happy-switch,.happy-switch::after{transition:none}}
 /* HAPPY_SHARED_STYLE_END */
 </style>
-<link rel="stylesheet" href="report.css?v=34.97">
-<link rel="stylesheet" href="user-products.css?v=34.97">
-<script src="name-fixes.js?v=34.97"></script><script src="food-libraries.js?v=34.97"></script><script src="cooking-library.js?v=34.97"></script><script src="recipes-library.js?v=34.97"></script>
-<script src="portions.js?v=34.97"></script>
-<script src="sources.js?v=34.97"></script>
-<script src="./shared/meal-products-model.js?v=34.97"></script>
-<script src="./shared/happy-energy-ring.js?v=34.97"></script>
-<script src="./shared/happy-account.js?v=34.97"></script>
-<script src="./shared/happy-input.js?v=34.97"></script>
-<script src="./shared/happy-period.js?v=34.97"></script>
-<script src="./shared/happy-scroll-lock.js?v=34.97"></script>
-<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.97"><script src="./shared/happy-keyboard.js?v=34.97"></script>
-<script src="./shared/happy-select.js?v=34.97"></script>
-<script src="./shared/happy-store.js?v=34.97"></script>
-<script src="./shared/happy-app-links.js?v=34.97"></script>
-<script src="./shared/happy-sport-summary.js?v=34.97"></script>
-<script src="./shared/happy-food.js?v=34.97"></script>
-<script src="./shared/happy-measurements.js?v=34.97"></script>
-<script src="./shared/happy-screens.js?v=34.97"></script>
-<script src="./shared/happy-welcome.js?v=34.97"></script>
-<script src="./shared/happy-i18n.js?v=34.97"></script>
-<script src="./shared/happy-person.js?v=34.97"></script>
-<script src="./shared/happy-goals.js?v=34.97"></script>
-<script src="meal-docs.js?v=34.97"></script>
-<script src="meal-data.js?v=34.97"></script>
-<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.97">
-<link rel="stylesheet" href="./shared/happy-period.css?v=34.97">
-<link rel="stylesheet" href="./shared/happy-screens.css?v=34.97">
-<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.97">
-<link rel="stylesheet" href="catalog.css?v=34.97">
-<link rel="stylesheet" href="./shared/food-counters.css?v=34.97">
-<link rel="stylesheet" href="release-notes.css?v=34.97">
+<link rel="stylesheet" href="report.css?v=34.98">
+<link rel="stylesheet" href="user-products.css?v=34.98">
+<script src="name-fixes.js?v=34.98"></script><script src="food-libraries.js?v=34.98"></script><script src="cooking-library.js?v=34.98"></script><script src="recipes-library.js?v=34.98"></script>
+<script src="portions.js?v=34.98"></script>
+<script src="sources.js?v=34.98"></script>
+<script src="./shared/meal-products-model.js?v=34.98"></script>
+<script src="./shared/happy-energy-ring.js?v=34.98"></script>
+<script src="./shared/happy-account.js?v=34.98"></script>
+<script src="./shared/happy-input.js?v=34.98"></script>
+<script src="./shared/happy-period.js?v=34.98"></script>
+<script src="./shared/happy-scroll-lock.js?v=34.98"></script>
+<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.98"><script src="./shared/happy-keyboard.js?v=34.98"></script>
+<script src="./shared/happy-select.js?v=34.98"></script>
+<script src="./shared/happy-store.js?v=34.98"></script>
+<script src="./shared/happy-app-links.js?v=34.98"></script>
+<script src="./shared/happy-sport-summary.js?v=34.98"></script>
+<script src="./shared/happy-food.js?v=34.98"></script>
+<script src="./shared/happy-measurements.js?v=34.98"></script>
+<script src="./shared/happy-screens.js?v=34.98"></script>
+<script src="./shared/happy-welcome.js?v=34.98"></script>
+<script src="./shared/happy-i18n.js?v=34.98"></script>
+<script src="./shared/happy-person.js?v=34.98"></script>
+<script src="./shared/happy-goals.js?v=34.98"></script>
+<script src="meal-docs.js?v=34.98"></script>
+<script src="meal-data.js?v=34.98"></script>
+<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.98">
+<link rel="stylesheet" href="./shared/happy-period.css?v=34.98">
+<link rel="stylesheet" href="./shared/happy-screens.css?v=34.98">
+<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.98">
+<link rel="stylesheet" href="catalog.css?v=34.98">
+<link rel="stylesheet" href="./shared/food-counters.css?v=34.98">
+<link rel="stylesheet" href="release-notes.css?v=34.98">
 <style id="meal-settings-structure">/* Update 26: единая структура настроек — скрытый раздел для разработчика и долгое нажатие на версию */[data-happy-appearance-slot]{margin:0 0 18px}
 .happy-section[data-happy-section="developer"][hidden]{display:none}.happy-version.happy-version-pressing{opacity:.6}.happy-measurement-tabs{display:flex;gap:4px;padding:4px;border:1px solid #ffffff60;background:#ffffff16;border-radius:24px;margin:8px 0 20px}.happy-measurement-tabs button{flex:1;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:10px 8px;border-radius:20px;cursor:pointer}.happy-measurement-tabs button[aria-pressed=true]{background:#fffffff0;color:var(--hs-seg-ink,#5c4598);font-weight:600}.happy-journal-content[hidden],.meal-measurements[hidden]{display:none!important}.meal-measurements{padding-bottom:24px}
 /* Meal 34.11 (лаборатория 24.11): без входа — полоска «Войди, чтобы записывать» над микрофоном, как в Day; цвет — микрофона Meal или темы */
@@ -1611,10 +1620,11 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 #happy-appearance-dialog .ha-error{background:var(--ha-glass);color:var(--ha-ink);font-weight:700}
 #happy-appearance-dialog #happy-appearance-help,#happy-appearance-dialog legend{background:var(--ha-glass);padding:8px 10px;border-radius:10px}
 </style>
-<link rel="stylesheet" href="supplements.css?v=34.97">
-<link rel="stylesheet" href="collections.css?v=34.97">
-<link rel="stylesheet" href="meal-periods.css?v=34.97">
-<link rel="stylesheet" href="bot-replacement.css?v=34.97">
+<link rel="stylesheet" href="supplements.css?v=34.98">
+<link rel="stylesheet" href="collections.css?v=34.98">
+<link rel="stylesheet" href="meal-periods.css?v=34.98">
+<link rel="stylesheet" href="bot-replacement.css?v=34.98">
+<link rel="stylesheet" href="chat-gestures.css?v=34.98">
 <style>
 #mlList.draftGroup{padding:0;overflow:hidden}
 .draftSection{position:relative;margin:0;border-radius:0}
@@ -1641,7 +1651,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .draftOptions{display:flex;flex-wrap:wrap;gap:7px}
 .draftOptions .chip{flex:0 1 auto;max-width:100%;min-width:0;height:auto;white-space:normal;overflow-wrap:anywhere;text-align:left;padding:8px 13px;line-height:1.25}
 #mlList .mlResPick{display:block;width:100%;text-align:left}
-.screen[data-screen="chat"] #mlChat{margin-bottom:calc(94px + env(safe-area-inset-bottom) + var(--composer-height,58px));padding-bottom:4px;position:relative;overflow-anchor:none}
+.screen[data-screen="chat"] #mlChat{overflow-anchor:none}   /* место снизу и сверху — в bot-replacement.css: переписка во весь экран (19.12.2026) */
 /* Leave room below a collapsed editor to hold the current reading position. */
 #mlChat::after{content:"";position:absolute;top:100%;left:0;width:1px;height:var(--chat-held-offset,0px);pointer-events:none}
 #mlChat .mlB:has(.chatFoods){max-width:96%;width:100%;min-width:0}
@@ -1674,10 +1684,10 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .chatFoods .pendingQuestion .mrSearch{margin:12px 0 0}
 .phraseSearch{margin:12px 2px 0}
 </style>
-<link rel="stylesheet" href="./shared/happy-design.css?v=34.97">
-<link rel="stylesheet" href="design-rules.css?v=34.97"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="./shared/happy-design.css?v=34.98">
+<link rel="stylesheet" href="design-rules.css?v=34.98"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
 <body class="loading">
-<script src="meal-account.js?v=34.97"></script>
+<script src="meal-account.js?v=34.98"></script>
 
 <div class="bg"></div><div class="grain"></div>
 
@@ -1725,7 +1735,8 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
   <!-- ДИАЛОГ: шторка снизу с черточкой; голос, текст и фото — сообщениями -->
   <div class="screen mlSheet" data-screen="chat">
     <div class="grip" data-grip aria-label="Закрыть"><i></i></div>
-    <div class="top"><h1 id="chatTitle" hidden>Рецепт</h1><button class="mini" id="chatClear" hidden>Очистить</button></div>
+    <div class="top"><h1 id="chatTitle" hidden>Рецепт</h1></div>
+    <div class="mlSelHead" id="chatSelHead" hidden><button type="button" class="mlSecText" id="chatSelClear">Очистить переписку</button><button type="button" class="mlSecText" id="chatSelDone">Готово</button></div>
     <div class="mlChat" id="mlChat" data-happy-kb-end role="log" aria-live="polite"></div>
   </div>
 
@@ -2040,6 +2051,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>«Съел свиную шею» — готовый стейк из той же части туши, если он есть в базе. Явно названное сырое мясо остаётся сырым. «Готовая основа для пиццы» — выпеченное тесто.</li>
       <li>«На кости», «с костью» — мясо на кости, его вес как назван: «баранина на кости 300» — 300 г баранины. «Кости 80 г» отдельно — вычитаются из веса.</li>
       <li>«Нет, гречки 150» после «гречка и масло» — поправится гречка, а не последняя запись.</li>
+      <li>Вес уже записанного можно поправить и так: «исправим, суп грибной одна тарелка, не 50 г», «груша 180 г, а не 200», «поправим грушу 180 г». Новой строки не будет, поменяется вес этой записи. «Исправим», «поправим», «давай исправим» — то же, что «исправь».</li>
       <li>«Ой, рис» или «ой, не гречка, рис» после «гречка 200 г» — поправка, как «нет, рис»: гречку заменю рисом, 200 г останутся. «Ой, ещё рис», «ой, и рис», «ой, забыл, рис 100 г» — рис добавится отдельно.</li>
       <li>Если последним сообщением записано несколько продуктов («200 г гречки и два яйца»), а потом сказано «нет, рис», рис запишу отдельно и спрошу кнопками, вместо чего он. «Рис вместо гречки» — гречку уберу, рис встанет с её весом, а лишнюю порцию риса уберу. Свой вес тоже можно: «рис 150 вместо гречки».</li>
       <li>«Фасоль с киноа 200 г» — 200 г делю на обе части, даже если у одной нет обычной порции. «Нет, с рисом» меняет только то, что после «с»: будет фасоль с рисом.</li>
@@ -2266,7 +2278,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="release-link" id="openReleaseHistory"><b>История обновлений</b><small>Что нового в Happy Meal · версии и изменения</small></button></div>
     <p class="note mlCopy">© 2026 Astamur. Все права защищены.</p>
-    <footer class="app-version happy-version" data-app-version="34.97" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.97</div><small>Обновлено 28.11.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="34.98" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.98</div><small>Обновлено 28.11.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -2282,7 +2294,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
   <span class="gap"></span>
   <button class="tab" data-go="recipes"><svg viewBox="0 0 24 24"><path d="M3.6 18V5.1a2.6 2.6 0 0 1 2.6-2.6h14.2V18Z"/><path d="M3.6 18a2.6 2.6 0 0 0 2.6 2.6h14.2v-2.6"/><path d="M7.3 2.6v15.3"/><g transform="translate(13.85 10.4) scale(.9)"><path d="M-3.35 1.7A2.35 2.35 0 0 1-2.85-3.05 3.05 3.05 0 0 1 2.85-3.05 2.35 2.35 0 0 1 3.35 1.7Z" fill="currentColor" stroke="none"/><rect x="-3.35" y="2.75" width="6.7" height="2.2" rx=".9" fill="currentColor" stroke="none"/></g></svg><span>Библиотека</span></button>
   <button class="tab" data-go="settings"><svg viewBox="0 0 24 24" stroke-linejoin="round"><path d="M18.5 9.5L21.5 9.6L21.5 14.4L18.5 14.5L18.4 14.8L20.4 17.0L17.0 20.4L14.8 18.4L14.5 18.5L14.4 21.5L9.6 21.5L9.5 18.5L9.2 18.4L7.0 20.4L3.6 17.0L5.6 14.8L5.5 14.5L2.5 14.4L2.5 9.6L5.5 9.5L5.6 9.2L3.6 7.0L7.0 3.6L9.2 5.6L9.5 5.5L9.6 2.5L14.4 2.5L14.5 5.5L14.8 5.6L17.0 3.6L20.4 7.0L18.4 9.2Z"/><circle cx="12" cy="12" r="3.3"/></svg><span>Настройки</span></button>
-  <button class="fab" id="fab" aria-label="Записать еду. Удерживай — написать или фото" aria-haspopup="true" aria-expanded="false"><svg class="icMic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5"/></svg><svg class="icX" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="icStop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2" style="fill:#fff;stroke:none"/></svg></button>
+  <button class="fab" id="fab" aria-label="Записать еду. Удерживай — написать или фото" aria-haspopup="true" aria-expanded="false"><svg class="icMic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 10.5v1a6.5 6.5 0 0 0 13 0v-1M12 18v3.5"/></svg><svg class="icX" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><svg class="icStop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.2" style="fill:#fff;stroke:none"/></svg><span class="mlBars fabWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
 </div>
 
 <!-- удержание микрофона: сверху вылетают «Написать» и «Фото» -->
@@ -2297,6 +2309,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <!-- строка ввода диалога: вне прокрутки, как полоса «Подобрано» -->
 <div class="mlComp" id="mlComp" data-happy-kb-bar>
   <div class="mlSug" id="mlSug" aria-label="Подсказки"></div>
+  <div class="mlSelBar" id="chatSelBar" hidden><button type="button" class="mlSelCopy" id="chatSelCopy" aria-label="Копировать" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></button><span class="mlSelN" id="chatSelN">Выбрано: 0</span><button type="button" class="mlSecText mlSelPickAll" id="chatSelAll" aria-pressed="false">Выбрать всё</button><button type="button" class="mlSelBin" id="chatSelDel" aria-label="Удалить выбранные" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.5 7M10 11v6M14 11v6"/></svg></button></div>
   <div class="mlCompRow">
     <button class="mlCB mlCam" id="mlCam" aria-label="Фото еды"><svg viewBox="0 0 24 24"><path d="M4 9a2.5 2.5 0 0 1 2.5-2.5h1.7L9.8 4.5h4.4l1.6 2h1.7A2.5 2.5 0 0 1 20 9v7.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.6" r="3.3"/></svg></button>
     <div class="mlField">
@@ -2351,9 +2364,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <div class="mfBar" id="mfBar" data-happy-kb="menu" role="status" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="supplement-counters.js?v=34.97"></script>
-<script src="counters.js?v=34.97"></script>
-<script src="tap-swipe.js?v=34.97"></script>
+<script src="supplement-counters.js?v=34.98"></script>
+<script src="counters.js?v=34.98"></script>
+<script src="tap-swipe.js?v=34.98"></script>
 <script>
 /* Meal 32: записи хранит общий модуль (meal-data.js). Здесь — только настройки устройства (оформление): они лежат
    в памяти браузера и между устройствами не ходят. */
@@ -4084,16 +4097,23 @@ document.getElementById('mlMic').addEventListener('click',function(){
 document.getElementById('mlCam').addEventListener('click',function(){ if(REC) stopRec(); PH.click() });
 
 /* сообщения */
+/* Время сообщения (19.12.2026): ставится, когда сообщение появилось в переписке; видно при свайпе влево (chat-gestures.js).
+   data-at переживает перезагрузку страницы вместе с текстом (chatKeep). */
+function msgAttrs(m){
+  if(m.id==null) m.id='x'+(++D.seq);   // у сообщений из очереди шортката (meal-inbox.js) своего номера нет — без него их нельзя выбрать и удалить по одному (20.12.2026)
+  if(!m.at) m.at=Date.now();
+  var d=new Date(m.at); return ' data-mid="'+escH(m.id)+'" data-at="'+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'"';
+}
 function msgHTML(m){
   if(m.kind==='past') return m.html;   // переписка до перезагрузки страницы (chatKeep)
   if(m.who==='bot'){
     if(m.kind==='typing') return '<div class="mlMsg bot"><div class="mlB mlDots" role="status" aria-label="'+escH(m.text||'Отвечаю')+'"><i></i><i></i><i></i>'+
       (m.text?'<span>'+escH(m.text)+'</span>':'')+'</div></div>';
     var html=/data-(?:food-receipt|chat-foods|phrase-list|phrase-part|phrase-footer)/.test(m.html)?MealBot.renderGroups(D,m.html):m.html;
-    return html?'<div class="mlMsg bot"><div class="mlB">'+html+'</div></div>':'';
+    return html?'<div class="mlMsg bot"'+msgAttrs(m)+'><div class="mlB">'+html+'</div></div>':'';
   }
-  if(m.kind==='photo') return '<div class="mlMsg me"><div class="mlB ph"><img src="'+escH(m.img)+'" alt="Фото еды"></div></div>';
-  return '<div class="mlMsg me'+(m.live?' live':'')+'" data-mid="'+escH(m.id)+'"><div class="mlB">'+
+  if(m.kind==='photo') return '<div class="mlMsg me"'+msgAttrs(m)+'><div class="mlB ph"><img src="'+escH(m.img)+'" alt="Фото еды"></div></div>';
+  return '<div class="mlMsg me'+(m.live?' live':'')+'"'+msgAttrs(m)+'><div class="mlB">'+
     (m.kind==='voice'?'<span class="k">'+MICI+(m.live?'слушаю':'голос')+'</span>':'')+'<span class="tx">'+escH(m.text)+'</span></div></div>';
 }
 var HELLO={meal:'Привет, давай запишем еду.',
@@ -4109,7 +4129,7 @@ function renderChat(options){
   if(!rec&&D.bot&&D.bot.pend.length)n=D.bot.pend.filter(q=>!q.collapsed).length;
   var goB=n&&!activeAsk&&!D.busy&&!live?'<button class="btn solid mlGo mlChatGo" data-gomatch>'+(rec?'Собрать рецепт · ':typeof MealBot!=='undefined'&&MealBot.on()?'Уточнить в списке · ':'Подобрать · ')+n+'</button>':'';
   var box=document.getElementById('mlChat');
-  var markup=hello+D.msgs.map(msgHTML).join('')+goB;
+  var markup=(rec?'<div class="top mlChatTitle"><h1>'+escH(document.getElementById('chatTitle').textContent)+'</h1></div>':'')+hello+D.msgs.map(msgHTML).join('')+goB;
   // Catalogs can finish loading while the user types. Keep the live input and its caret.
   if(box._markup===markup&&box._ask===(activeAsk&&activeAsk.id)){
     if(window.MealReplacement) MealReplacement.refresh();
@@ -4123,7 +4143,8 @@ function renderChat(options){
   box._markup=markup; box._ask=activeAsk&&activeAsk.id;
   box.innerHTML=markup;
   if(window.MealReplacement) MealReplacement.mount(box,replacing&&activeAsk.id);
-  document.getElementById('chatClear').hidden=!D.msgs.length;
+  if(window.MealChatGestures) MealChatGestures.rendered();
+  if(window.MealChatAppear) MealChatAppear.rendered(box,D);   // новый ответ бота печатается по буквам
   if(!rec) chatKeepSoon();
   if(keep){box.scrollTop=top;return}
   /* фото дорисовывается позже — ещё раз вниз, когда оно загрузится */
@@ -4146,7 +4167,7 @@ function chatKeep(){
     var c=el.cloneNode(true);
     c.querySelectorAll('button.mlHead').forEach(function(x){ var d=document.createElement('div'); d.className='mlHead'; d.innerHTML=x.innerHTML; x.replaceWith(d) });   // название и вес записи остаются
     c.querySelectorAll('button,form,input,select,textarea,img,video,audio,.mbChips,.draftTrashRail,[data-bot]').forEach(function(x){ x.remove() });
-    [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(x){ [].slice.call(x.attributes).forEach(function(at){ if(/^data-|^aria-(expanded|pressed)$|^inert$/.test(at.name)) x.removeAttribute(at.name) }) });   // старое не отзывается на нажатия
+    [c].concat([].slice.call(c.querySelectorAll('*'))).forEach(function(x){ [].slice.call(x.attributes).forEach(function(at){ if(/^data-(?!at$)|^aria-(expanded|pressed)$|^inert$/.test(at.name)) x.removeAttribute(at.name) }) });   // старое не отзывается на нажатия
     c.classList.add('past'); return c.outerHTML;
   }).filter(function(h){ return h.replace(/<[^>]+>/g,'').trim() }).slice(-CHAT_KEEP);
   while(keep.length&&keep.join('').length>CHAT_KEEP_MAX) keep.shift();
@@ -4248,12 +4269,13 @@ function goMatch(){
   openMatch(chatText(),D.src,{fromChat:true});
 }
 function dropChat(old){ old.msgs.forEach(function(m){ if(m.img) URL.revokeObjectURL(m.img) }) }
-document.getElementById('chatClear').addEventListener('click',function(){
+/* Очистить переписку: в режиме «Выбрать» и словами боту (19.12.2026 — большая кнопка «Очистить» убрана) */
+function clearChat(){
   if(REC) stopRec();
   var old=D, k=old.kind; CH[k]=newChat(k); if(k==='meal'){ CH[k].section=old.section; CH[k].sectionPicked=old.sectionPicked } CH[k].seq=old.seq; D=CH[k]; renderChat();
-  toast('Диалог очищен',function(){ CH[k]=old; if(D.kind===k) D=old; renderChat() });
+  toast('Переписка очищена',function(){ CH[k]=old; if(D.kind===k) D=old; renderChat() });
   setTimeout(function(){ if(D!==old) dropChat(old) },5000);
-});
+}
 
 /* ═══════════ ДИКТОВКА ═══════════
    Открытие микрофона не создаёт сообщений и продуктов. Пользователь диктует
@@ -5270,10 +5292,14 @@ function fabTap(){
   if(inSheet()){ closeSheet(); return }
   openChat('voice');
 }
+/* В открытом чате еды (20.12.2026, Астамур): нажал — живой разговор, держишь — запись, отпустил — фраза ушла боту (chat-voice.js). */
+var holdTalk=false;
+function canHoldTalk(){ return chatOpen()&&D.kind==='meal'&&window.MealVoice&&MealVoice.canHold&&MealVoice.canHold() }
 function pressStart(x,y){
   press={x:x,y:y,was:fanOpen,moved:false};
   clearTimeout(holdT); holdT=null;
   if(!inSheet()&&!fanOpen) holdT=setTimeout(function(){ holdT=null; openFan() },280);
+  else if(canHoldTalk()) holdT=setTimeout(function(){ holdT=null; holdTalk=true; MealVoice.holdStart() },300);
 }
 function pressMove(x,y){
   if(!press) return;
@@ -5286,6 +5312,7 @@ function pressEnd(x,y){
   if(!press) return;
   var p=press; press=null;
   var pending=holdT!==null; clearTimeout(holdT); holdT=null;
+  if(holdTalk){ holdTalk=false; MealVoice.holdEnd(); return }      // отпустил после записи удержанием — отправить
   if(!fanOpen||(p.was&&!p.moved)||pending){ fabTap(); return }   // короткое нажатие
   var h=fanAt(x,y);
   if(h){ openChat(h.dataset.mode); return }                         // отпустил на иконке
@@ -5295,7 +5322,7 @@ function pressEnd(x,y){
 FAB.addEventListener('touchstart',function(e){ e.preventDefault(); var t=e.changedTouches[0]; pressStart(t.clientX,t.clientY) },{passive:false});
 FAB.addEventListener('touchmove',function(e){ e.preventDefault(); var t=e.changedTouches[0]; pressMove(t.clientX,t.clientY) },{passive:false});
 FAB.addEventListener('touchend',function(e){ e.preventDefault(); lastTouch=Date.now(); var t=e.changedTouches[0]; pressEnd(t.clientX,t.clientY) },{passive:false});
-FAB.addEventListener('touchcancel',function(){ clearTimeout(holdT); holdT=null; press=null; closeFan() });
+FAB.addEventListener('touchcancel',function(){ clearTimeout(holdT); holdT=null; press=null; closeFan(); if(holdTalk){ holdTalk=false; MealVoice.holdEnd() } });
 FAB.addEventListener('mousedown',function(e){
   if(e.button!==0||Date.now()-lastTouch<450) return;
   pressStart(e.clientX,e.clientY);
@@ -6932,22 +6959,22 @@ function jrNoteTxt(){
    happy-person.js, happy-goals.js): paintAccount, paintSignIn, askSignIn. */
 
 </script>
-<script src="substances.js?v=34.97"></script>
-<script src="widget-image.js?v=34.97"></script><script src="report.js?v=34.97"></script><script src="controls.js?v=34.97"></script><script src="search-names.js?v=34.97"></script><script src="usda-measures.js?v=34.97"></script><script src="usda.js?v=34.97"></script><script src="catalog-offline.js?v=34.97"></script><script src="catalog.js?v=34.97"></script>
-<script src="uzbek.js?v=34.97"></script>
-<script src="desserts.js?v=34.97"></script>
-<script src="preserves.js?v=34.97"></script><script src="game.js?v=34.97"></script><script src="kfct.js?v=34.97"></script><script src="ciqual.js?v=34.97"></script><script src="cofid.js?v=34.97"></script>
-<script src="user-products.js?v=34.97"></script>
-<script src="compare-sheet.js?v=34.97"></script><script src="bot/household-ru.js?v=34.97"></script><script src="bot-speech.js?v=34.97"></script><script src="meal-periods.js?v=34.97"></script><script src="meal-fast.js?v=34.97"></script><script src="bot.js?v=34.97"></script><script src="bot-steps.js?v=34.97"></script><script src="bot-goals.js?v=34.97"></script><script src="bot-why.js?v=34.97"></script><script src="bot-own-product.js?v=34.97"></script><script src="bot-guide-steps.js?v=34.97"></script><script src="bot-mine.js?v=34.97"></script><script src="bot-more-m1.js?v=34.97"></script><script src="bot-more-m2.js?v=34.97"></script><script src="bot-more-m3.js?v=34.97"></script><script src="bot-more-m4.js?v=34.97"></script><script src="bot-more-m5.js?v=34.97"></script><script src="bot-words.js?v=34.97"></script><script src="meal-inbox.js?v=34.97"></script><script src="meal-measurements.js?v=34.97"></script>
+<script src="substances.js?v=34.98"></script>
+<script src="widget-image.js?v=34.98"></script><script src="report.js?v=34.98"></script><script src="controls.js?v=34.98"></script><script src="search-names.js?v=34.98"></script><script src="usda-measures.js?v=34.98"></script><script src="usda.js?v=34.98"></script><script src="catalog-offline.js?v=34.98"></script><script src="catalog.js?v=34.98"></script>
+<script src="uzbek.js?v=34.98"></script>
+<script src="desserts.js?v=34.98"></script>
+<script src="preserves.js?v=34.98"></script><script src="game.js?v=34.98"></script><script src="kfct.js?v=34.98"></script><script src="ciqual.js?v=34.98"></script><script src="cofid.js?v=34.98"></script>
+<script src="user-products.js?v=34.98"></script>
+<script src="compare-sheet.js?v=34.98"></script><script src="bot/household-ru.js?v=34.98"></script><script src="bot-speech.js?v=34.98"></script><script src="meal-periods.js?v=34.98"></script><script src="meal-fast.js?v=34.98"></script><script src="bot.js?v=34.98"></script><script src="bot-steps.js?v=34.98"></script><script src="bot-goals.js?v=34.98"></script><script src="bot-why.js?v=34.98"></script><script src="bot-own-product.js?v=34.98"></script><script src="bot-guide-steps.js?v=34.98"></script><script src="bot-mine.js?v=34.98"></script><script src="bot-more-m1.js?v=34.98"></script><script src="bot-more-m2.js?v=34.98"></script><script src="bot-more-m3.js?v=34.98"></script><script src="bot-more-m4.js?v=34.98"></script><script src="bot-more-m5.js?v=34.98"></script><script src="bot-words.js?v=34.98"></script><script src="meal-inbox.js?v=34.98"></script><script src="meal-measurements.js?v=34.98"></script>
 
-<script src="./shared/release-notes.js?v=34.97"></script>
-<script src="release-notes.js?v=34.97"></script>
-<script src="./shared/happy-links.js?v=34.97"></script>
-<script src="./app-links.js?v=34.97"></script>
-<script src="./shared/happy-settings-developer.js?v=34.97"></script>
-<script src="./shared/happy-sample.js?v=34.97"></script>
-<script src="./meal-sample.js?v=34.97"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.97')}catch(e){}</script>
+<script src="./shared/release-notes.js?v=34.98"></script>
+<script src="release-notes.js?v=34.98"></script>
+<script src="./shared/happy-links.js?v=34.98"></script>
+<script src="./app-links.js?v=34.98"></script>
+<script src="./shared/happy-settings-developer.js?v=34.98"></script>
+<script src="./shared/happy-sample.js?v=34.98"></script>
+<script src="./meal-sample.js?v=34.98"></script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.98')}catch(e){}</script>
 <script id="happy-appearance-module">/* Happy gradient model v1. Color adjustments belong to a stop or one layer, never the page. */
 (function(root){
  'use strict';
@@ -7279,19 +7306,19 @@ function jrNoteTxt(){
 </script>
 <!-- «Настроить тему», как в Sport и Day: общий кусок shared/happy-theme-picker.js вместо «Выбрать оформление»
      (аудит Day 20.11.2026, п. 18: во всех приложениях; Астамур 21.11.2026 03:07 — в Meal вместе с обновлением Day) -->
-<script src="./shared/happy-theme-picker.js?v=34.97"></script>
-<script src="supplement-nutrition.js?v=34.97"></script>
-<script src="supplements-model.js?v=34.97"></script>
-<script src="supplements-store.js?v=34.97"></script>
-<script src="supplements-library.js?v=34.97"></script>
-<script src="supplements-search.js?v=34.97"></script>
-<script src="supplements.js?v=34.97"></script>
-<script src="catalog-preview.js?v=34.97"></script>
-<script src="collections.js?v=34.97"></script>
+<script src="./shared/happy-theme-picker.js?v=34.98"></script>
+<script src="supplement-nutrition.js?v=34.98"></script>
+<script src="supplements-model.js?v=34.98"></script>
+<script src="supplements-store.js?v=34.98"></script>
+<script src="supplements-library.js?v=34.98"></script>
+<script src="supplements-search.js?v=34.98"></script>
+<script src="supplements.js?v=34.98"></script>
+<script src="catalog-preview.js?v=34.98"></script>
+<script src="collections.js?v=34.98"></script>
 
-<script src="bot-replacement.js?v=34.97"></script><script src="chat-voice.js?v=34.97"></script><script src="bot-journal.js?v=34.97"></script>
+<script src="bot-replacement.js?v=34.98"></script><script src="chat-voice.js?v=34.98"></script><script src="chat-gestures.js?v=34.98"></script><script src="chat-appear.js?v=34.98"></script><script src="bot-journal.js?v=34.98"></script>
 <script>/* Amurio (Haiku) — переключатель в «Для разработчика» (11.12.2026): включён — грузится amurio.js, выключен — бот на правилах */
-(function(){var K='meal-amurio',SRC='amurio.js?v=34.97';
+(function(){var K='meal-amurio',SRC='amurio.js?v=34.98';
 function on(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
 function load(){if(window.HaikuChat||document.getElementById('amurioJs'))return;var s=document.createElement('script');s.id='amurioJs';s.src=SRC;document.body.append(s)}
 window.MealAmurio={on:on};

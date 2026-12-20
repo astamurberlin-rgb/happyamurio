@@ -1,0 +1,58 @@
+/* Чат Meal: время свайпом и выбор нескольких (Астамур 19.12.2026: «как в WhatsApp», большая кнопка «Очистить» убрана;
+   20.12.2026: долгое нажатие сразу включает выбор, внизу «Копировать» и «Выбрать всё»).
+   Поведение — chat-gestures.js. Числа — токены дизайн-системы (раздел «Чат»). */
+
+/* ── Свайп влево: сообщения уезжают на --happy-size-chat-time, справа время ── */
+#mlChat{touch-action:pan-y}
+#mlChat .mlMsg{position:relative}
+#mlChat .mlB{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}   /* долгое нажатие — выбор сообщений, не выделение текста */
+#mlChat .mlB :is(input,textarea){-webkit-user-select:text;user-select:text}
+#mlChat.mlTimes .mlMsg{transform:translateX(calc(0px - var(--chat-swipe,0px)));transition:transform var(--happy-motion-swipe-back) ease}
+#mlChat.mlTimes.mlDrag .mlMsg{transition:none}
+#mlChat .mlMsg[data-at]::after{content:attr(data-at);position:absolute;left:calc(100% + var(--happy-space-20));top:50%;transform:translateY(-50%);
+  font-size:var(--happy-type-chat-hint-size);font-weight:var(--happy-type-chat-hint-weight);line-height:1;color:var(--happy-muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+
+/* ── Выбор: подержал сообщение — кружки у всех сообщений сразу; сверху «Очистить переписку» и «Готово»,
+      внизу капсула: «Копировать» слева, «Выбрано: N», «Выбрать всё» и корзина справа ── */
+.mlSelHead{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:2;display:flex;align-items:center;justify-content:space-between;
+  min-height:var(--happy-size-text-button-zone);padding:0 var(--happy-space-16)}
+.mlSelHead[hidden]{display:none}
+body.mlSelOn .screen[data-screen="chat"]>.grip{display:none}
+/* переписка тает ниже строки «Очистить переписку · Готово», а не под ней (20.12.2026: подпись наезжала на сообщение) */
+#mlChat.mlSel{padding-top:calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade));
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)));
+          mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)))}
+#mlChat.mlSel .mlMsg[data-mid],#mlChat.mlSel .mlMsg.past{padding-left:calc(var(--happy-size-chat-check) + var(--happy-space-16));cursor:pointer}
+#mlChat.mlSel .mlMsg[data-mid]::before,#mlChat.mlSel .mlMsg.past::before{content:"";position:absolute;left:0;top:50%;box-sizing:border-box;
+  width:var(--happy-size-chat-check);height:var(--happy-size-chat-check);margin-top:calc(var(--happy-size-chat-check) / -2);
+  border-radius:50%;border:2px solid var(--happy-ink)}
+#mlChat.mlSel .mlMsg.mlPick::before{background:var(--hs-check) center/75% no-repeat,var(--happy-ink)}
+#mlChat.mlSel .mlB *{pointer-events:none}
+.mlSelBar{display:flex;align-items:center;gap:var(--happy-space-8);box-sizing:border-box;padding:var(--happy-space-8);
+  border-radius:var(--happy-radius-chat-composer);
+  background:var(--happy-glass);border:1px solid var(--happy-line);box-shadow:var(--happy-shadow-chat-composer);
+  -webkit-backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);
+  color:var(--happy-ink)}
+.mlSelBar[hidden]{display:none}
+.mlSelN{flex:1;min-width:0;padding-left:var(--happy-space-4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--happy-type-chat-message-size);font-weight:var(--happy-type-chat-message-weight)}
+.mlSelBar .mlSelPickAll{white-space:nowrap}
+.mlSelBar .mlSelPickAll:disabled{opacity:.45}
+.mlSelCopy,.mlSelBin{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer}
+.mlSelCopy{background:var(--happy-glass);border:1px solid var(--happy-line)}
+.mlSelBin{background:var(--happy-danger);border:0}
+.mlSelCopy:disabled,.mlSelBin:disabled{opacity:.45;cursor:default}
+.mlSelCopy svg,.mlSelBin svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mlSelCopy svg{stroke:var(--happy-ink)}
+.mlSelBin svg{stroke:var(--happy-on-accent)}
+body.mlSelOn .mlCompRow,body.mlSelOn .mlComp .mlSug{display:none}
+
+@media (prefers-reduced-motion:reduce){#mlChat.mlTimes .mlMsg{transition:none}}
+
+/* ── Ответ бота печатается по буквам (chat-appear.js, Астамур 20.12.2026): курсор как в поле ввода, строки еды и кнопки — целиком ── */
+#mlChat [data-ap]{overflow:hidden}
+#mlChat [data-ap="wait"]>*{visibility:hidden}
+#mlChat [data-ap] .apw:not(.on){visibility:hidden}
+#mlChat .apCaret{display:inline-block;width:2px;height:1.1em;margin-left:1px;vertical-align:-.15em;background:currentColor;animation:apBlink 1s steps(2) infinite}
+@keyframes apBlink{50%{opacity:0}}
