@@ -285,6 +285,14 @@ function preferContext(ctx,found,v){
 }
 
 /* ---------- Разбор ---------- */
+// Номер скорой по стране телефона: часовой пояс → номер из словаря, иначе 112.
+function emergency(zone){
+ const E=W().emergency||{};let z=zone;
+ try{z=z||Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){z=z||'';}
+ if(E[z])return E[z];
+ const prefix=Object.keys(E).filter(k=>k.endsWith('/')&&z.startsWith(k)).sort((a,b)=>b.length-a.length)[0];
+ return prefix?E[prefix]:'112';
+}
 function parse(text,ctx={}){
  const s=clean(text);
  const tokens=tokenize(s);
@@ -293,6 +301,8 @@ function parse(text,ctx={}){
  const B='(?:(?<![\\p{L}\\d])(?=[\\p{L}\\d])|(?<=[\\p{L}\\d])(?![\\p{L}\\d]))';
  const re=k=>new RegExp(I[k].replaceAll('\\b',B),'u');
 
+ // острые жалобы на тренировке — раньше всего (Астамур 20.12.2026): подход не пишется, готовый текст с номером скорой
+ if(re('health').test(str))return {kind:'health',reply:R.health.replace('{n}',emergency(ctx.timeZone))};
  // команды и вопросы (задание 2, 19.12.2026): bot/commands-ru.js; фраза-команда никогда не пишет подход
  if(root.HappySportBotCommands&&!ctx.noCommands){
   const h={clean,tokenize,textOf,exerciseIn:t=>{const tk=tokenize(clean(t)),r=findRule(tk),act=ctx.active?.exercises||[];                 // сначала то, что уже в тренировке
