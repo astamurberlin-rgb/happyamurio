@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-elya-F17",
+ "type": "succeeded",
+ "chars": 539,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1377,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 933,
+  "output_tokens_details": {
+   "thinking_tokens": 683
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [{\"date\": \"2027-03-11\", \"section\": null, \"scales\": [{\"name\": \"Сон\", \"word\": \"плохо\", \"index\": null}], \"durations\": [], \"tags\": [\"Отёки\", \"Голова болит\"], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"which_section\", \"candidates\": [\"Утро: Сон — плохо, тег Отёки; «Голова болит» — только в Вечере\", \"Утро: Сон — плохо, тег Отёки; без головной боли\", \"Вечер: Сон — плохо, тег Отёки, Голова болит\"], \"guessed\": []}"
+}

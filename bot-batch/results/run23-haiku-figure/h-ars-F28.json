@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-ars-F28",
+ "type": "succeeded",
+ "chars": 361,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1342,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 556,
+  "output_tokens_details": {
+   "thinking_tokens": 378
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\":\"ask\",\"entries\":[],\"subject\":[{\"kind\":\"scale\",\"name\":\"Сон\"},{\"kind\":\"scale\",\"name\":\"Голод\"}],\"period\":{\"from\":\"2027-03-01\",\"to\":\"2027-03-21\",\"weekdays_only\":[],\"weekdays_excluded\":[]},\"about\":\"pair\",\"pair\":{\"event\":\"Сон\",\"target\":\"Голод\",\"compare_day\":\"same\",\"threshold\":null},\"patch\":null,\"kind\":null,\"clarify_code\":null,\"candidates\":[],\"guessed\":[]}"
+}
