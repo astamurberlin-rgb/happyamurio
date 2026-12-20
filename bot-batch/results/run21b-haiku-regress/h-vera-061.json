@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-vera-061",
+ "type": "succeeded",
+ "chars": 422,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1460,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 480,
+  "output_tokens_details": {
+   "thinking_tokens": 299
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"confirm\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": {\"entries\": [{\"date\": \"2027-02-25\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Настроение\", \"word\": \"так себе\", \"index\": null}, {\"name\": \"Тревожность\", \"word\": \"средне\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}]}, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

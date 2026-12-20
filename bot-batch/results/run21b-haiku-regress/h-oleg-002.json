@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-oleg-002",
+ "type": "succeeded",
+ "chars": 307,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1322,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 236,
+  "output_tokens_details": {
+   "thinking_tokens": 105
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-01-04\", \"section\": \"Утро\", \"scales\": [], \"durations\": [], \"tags\": [\"Лекарство\"], \"taps\": [], \"copy_from\": null}], \"subject\": null, \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

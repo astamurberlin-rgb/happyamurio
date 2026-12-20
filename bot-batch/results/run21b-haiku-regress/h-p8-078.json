@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p8-078",
+ "type": "succeeded",
+ "chars": 270,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1388,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 595,
+  "output_tokens_details": {
+   "thinking_tokens": 480
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"not_supported\", \"candidates\": [\"Сумма растяжки за март с 1 по 19 число\", \"Растяжка за март в дни без смены\"], \"guessed\": []}"
+}

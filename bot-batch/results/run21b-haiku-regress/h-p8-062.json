@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p8-062",
+ "type": "succeeded",
+ "chars": 290,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1386,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 319,
+  "output_tokens_details": {
+   "thinking_tokens": 190
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"entries\": [], \"subject\": [{\"kind\": \"tag\", \"name\": \"Мама звонила\"}], \"period\": {\"from\": null, \"to\": null, \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"frequency\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

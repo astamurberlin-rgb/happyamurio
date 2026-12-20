@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p7-063",
+ "type": "succeeded",
+ "chars": 186,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1521,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 328,
+  "output_tokens_details": {
+   "thinking_tokens": 249
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"smalltalk\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": \"thanks\", \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

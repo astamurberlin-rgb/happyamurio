@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-vera-017",
+ "type": "succeeded",
+ "chars": 331,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1452,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 367,
+  "output_tokens_details": {
+   "thinking_tokens": 226
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"answer\", \"entries\": [{\"date\": \"2027-01-18\", \"section\": null, \"scales\": [], \"durations\": [{\"name\": \"Медитация\", \"minutes\": 25}], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": \"other\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

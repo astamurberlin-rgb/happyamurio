@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p9-056",
+ "type": "succeeded",
+ "chars": 340,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1370,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 240,
+  "output_tokens_details": {
+   "thinking_tokens": 83
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"ask\", \"entries\": [], \"subject\": [{\"kind\": \"duration\", \"name\": \"Йога\"}, {\"kind\": \"duration\", \"name\": \"Рисование\"}], \"period\": {\"from\": \"2027-02-01\", \"to\": \"2027-02-20\", \"weekdays_only\": [], \"weekdays_excluded\": []}, \"about\": \"sum\", \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": null, \"candidates\": [], \"guessed\": []}"
+}

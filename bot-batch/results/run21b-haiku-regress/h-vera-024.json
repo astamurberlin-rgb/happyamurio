@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-vera-024",
+ "type": "succeeded",
+ "chars": 548,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1401,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 644,
+  "output_tokens_details": {
+   "thinking_tokens": 408
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"record\", \"entries\": [{\"date\": \"2027-01-23\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Настроение\", \"word\": \"так себе\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}, {\"date\": \"2027-01-24\", \"section\": \"Вечер\", \"scales\": [{\"name\": \"Настроение\", \"word\": \"хорошее\", \"index\": null}, {\"name\": \"Тревожность\", \"word\": \"слегка\", \"index\": null}], \"durations\": [], \"tags\": [], \"taps\": [], \"copy_from\": null}], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"candidates\": [], \"guessed\": []}"
+}

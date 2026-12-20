@@ -1,0 +1,24 @@
+{
+ "custom_id": "h-p8-072",
+ "type": "succeeded",
+ "chars": 283,
+ "stop_reason": "end_turn",
+ "model": "claude-haiku-5-5",
+ "usage": {
+  "input_tokens": 1387,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 722,
+  "output_tokens_details": {
+   "thinking_tokens": 589
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": "{\"action\": \"unclear\", \"entries\": [], \"subject\": [], \"period\": null, \"about\": null, \"pair\": null, \"patch\": null, \"kind\": null, \"clarify_code\": \"which_day\", \"candidates\": [\"2027-03-01\", \"2027-03-02\", \"2027-03-03\", \"2027-03-04\", \"2027-03-05\", \"2027-03-06\", \"2027-03-07\"], \"guessed\": []}"
+}
