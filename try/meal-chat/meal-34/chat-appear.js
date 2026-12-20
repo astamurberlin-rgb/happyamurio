@@ -21,10 +21,16 @@ function units(root){
   })(root);
   return out;
 }
+/* Сначала облачко скрыто на один кадр: перевод интерфейса (shared/happy-i18n.js) успевает заменить русские строки,
+   и печатается уже текст на языке интерфейса — без мелькания русского при английском. */
 function type(b){
-  var r=b.getBoundingClientRect(); if(!r.width) return;
+  b.setAttribute('data-ap','wait');
+  setTimeout(function(){ if(b.isConnected) start(b); else b.removeAttribute('data-ap') },40);
+}
+function start(b){
+  var r=b.getBoundingClientRect(); if(!r.width){ b.removeAttribute('data-ap'); return }
   var list=units(b), total=0; list.forEach(function(u){ if(u.t) total+=u.s.length });
-  if(!total) return;
+  if(!total){ b.removeAttribute('data-ap'); return }
   b.setAttribute('data-ap',''); b.style.width=r.width+'px'; b.style.height=r.height+'px';   // размер ответа сразу: набор идёт внутри
   list.forEach(function(u){ if(u.t) u.t.nodeValue=''; else u.e.classList.add('apw') });
   var caret=document.createElement('span'); caret.className='apCaret'; caret.setAttribute('aria-hidden','true');
