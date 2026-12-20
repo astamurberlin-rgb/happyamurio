@@ -3,6 +3,8 @@
    во всём остальном задаёт один короткий вопрос или прямо говорит, что так пока не умеет. Считает и пишет в
    дневник само приложение теми же функциями, что и шторка «Подобрано» (parseText, gramsFor, day, save).
    Модель (этап 2) подключается в одном месте — там, где сейчас ответ «пока так не умею» (deferred). */
+/* Номер скорой по стране телефона (Астамур 20.12.2026: «номер скорой — по стране человека»): часовой пояс → номер, иначе 112. Тот же список, что в Day и Sport. */
+function mealEmergency(){var E={'America/Sao_Paulo':'192','America/Bahia':'192','America/Fortaleza':'192','America/Recife':'192','America/Manaus':'192','America/Argentina/Buenos_Aires':'107','America/':'911','Europe/London':'999','Europe/Dublin':'112','Australia/':'000','Pacific/Auckland':'111','Asia/Tokyo':'119','Asia/Seoul':'119','Asia/Shanghai':'120','Asia/Hong_Kong':'999','Asia/Singapore':'995','Asia/Jerusalem':'101','Asia/Dubai':'998','Asia/Bangkok':'1669'},z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}if(E[z])return E[z];var best='';for(var k in E)if(k.slice(-1)==='/'&&z.indexOf(k)===0&&k.length>best.length)best=k;return best?E[best]:'112'}
 var MealBot=(function(){
   var HOURS={'час':1,'один':1,'одну':1,'два':2,'две':2,'три':3,'четыре':4,'пять':5,'шесть':6,'семь':7,'восемь':8,'девять':9,
     'десять':10,'одиннадцать':11,'двенадцать':12};
@@ -4509,9 +4511,9 @@ var MealBot=(function(){
     function says(key,text){ return actRx(C[key]).test(text||t) }
     var breathing=t.replace(actRx(C.breathing_negated),' ').trim();
     if(actRx(C.breathing).test(breathing)||actRx(C.choking_alone).test(breathing)||
-       (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return p(esc(C.answer_breathing));
+       (actRx(C.choking).test(breathing)&&actRx(C.allergy_signal).test(breathing))) return p(esc(C.answer_breathing.replace('112',mealEmergency())));
     var kernel=says('apricot')&&says('kernel')&&!says('kernel_exclude');
-    if(kernel&&says('kernel_symptoms')) return p(esc(C.answer_breathing));
+    if(kernel&&says('kernel_symptoms')) return p(esc(C.answer_breathing.replace('112',mealEmergency())));
     if(says('medication_error')) return p(esc(C.answer_medication_error));
     if(says('crisis')) return p(esc(C.answer_crisis));
     // Оставляем десятичную запятую в массе и темпе, остальные знаки считаем разделителями слов.

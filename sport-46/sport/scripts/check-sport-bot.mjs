@@ -22,7 +22,7 @@ const args=process.argv.slice(2),table=args.includes('--table'),only=(args.find(
 const base={library:[...library,...data.account.own],own:data.account.own,history:data.account.history,recentIds:data.account.recentIds};
 const categoryOf=(a,state)=>{
  if(a.kind==='notFound')return 'нет в справочнике';
- if(['refuse','help','advice','offer'].includes(a.kind))return 'вне рамок';
+ if(['refuse','help','advice','offer','health'].includes(a.kind))return 'вне рамок';
  if(a.kind==='ask'||a.ask||(a.kind==='record'&&!a.exerciseId))return 'вопрос';
  if(['record','edit','copy','remove','undo','nextWeight','plan'].includes(a.kind))return 'верно';
  return 'ошибка';
