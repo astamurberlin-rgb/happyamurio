@@ -53,6 +53,8 @@ assert(initial.apps.studio.materials.some(file=>file.id==='studio-pack'&&file.da
 assert.equal(initial.apps.day.masterId,'day-v4-original-2026-10-31');
 assert(first.grid.innerHTML.includes('data-variant-id="day-glass-20261125"'));
 assert(first.grid.innerHTML.includes('data-variant-id="day-color-dan-20261215"'));
+assert(first.grid.innerHTML.includes('data-variant-id="day-pink-tracksuit-20261221"'));
+for(const id of ['day-pink-tracksuit-source-20261221','day-pink-tracksuit-guide-20261221']) assert(initial.apps.day.materials.some(file=>file.id===id));
 for(const id of ['day-color-dan-bg-20261215','day-color-dan-fg-20261215','day-color-dan-source-20261215','day-color-dan-guide-20261215']) assert(initial.apps.day.materials.some(file=>file.id===id));
 for(const id of ['day-glass-bg-20261125','day-glass-fg-20261125','day-glass-guide-20261125']) assert(initial.apps.day.materials.some(file=>file.id===id));
 for(const id of ['day-approved-2026-10-29','day-v2-rear-2026-10-30','day-v3-cap-2026-10-30','day-v4-original-2026-10-31']){
