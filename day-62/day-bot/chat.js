@@ -3,7 +3,8 @@
   const thread=chat.querySelector('.dc-thread');
   const field=chat.querySelector('input');
   const send=chat.querySelector('[type=submit]');
-  const clear=chat.querySelector('.dc-clear');
+  // Кнопки «Очистить» в шапке нет (21.12.2026, чат как в Meal): «Очистить переписку» — в выборе сообщений; прежний код пишет в заглушку.
+  const clear={hidden:true};
   let pending=null, turn=0, lastMark=null, saidDay=null, lastSaved=null;
   // Раздел и день, из которых открыт чат (микрофон в открытом разделе, Астамур 03.12.2026): фраза без раздела и дня
   // пишется туда. Раздел, названный во фразе, главнее; шкалы в разделе нет — прежние правила.
@@ -4299,7 +4300,11 @@
   }
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
   field.oninput=()=>{send.disabled=!field.value.trim();};
-  chat.querySelector('.dc-rules').onclick=()=>go('day-chat-rules');
+  // «Правила бота» — строкой в настройках, как в Meal (21.12.2026); видна, когда бот дня включён. Закрыл правила — назад в настройки.
+  const rulesBtn=document.getElementById('openDayBotRules'),rulesRow=document.getElementById('dayBotRulesRow');
+  const rulesPaint=()=>{if(rulesRow)rulesRow.hidden=!(window.DayBotSwitch&&DayBotSwitch.on());};
+  if(rulesBtn)rulesBtn.onclick=()=>go('day-chat-rules');
+  document.addEventListener('pointerdown',rulesPaint,true);document.addEventListener('change',rulesPaint);setTimeout(rulesPaint,0);
   // Приветствие убрано 03.12.2026 (занимало пол экрана); 06.12.2026 Астамур вернул короткое: одна строка и кнопки.
   // Кнопки начала разговора: в приветствии и после «Хватит» (09.12.2026).
   function startOptions(){
@@ -4344,7 +4349,7 @@
   function reset(){
     lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
   }
-  clear.onclick=()=>{
+  function clearChat(){
     const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession,previousLinks=[linksCtx,linksNow];
     if(savingQuantity)return;
     reset();greet();
@@ -4354,7 +4359,19 @@
       turn=previousTurn;pending=question;lastCounter=previousCounter;lastSaved=previousSaved;chatSession=previousSession;[linksCtx,linksNow]=previousLinks;thread.replaceChildren(...messages);
       clear.hidden=false;thread.scrollTop=thread.scrollHeight;
     });
-  };
+  }
+  /* Выбор сообщений и время свайпом, как в Meal (общий shared/happy-chat-select.js, Астамур 21.12.2026): подержал сообщение —
+     кружки, «Копировать», «Выбрать всё», корзина; сверху «Очистить переписку · Готово». Приветствие (первое сообщение) не выбирается;
+     с сообщением бота уходит и строка его кнопок. Удаление убирает только из переписки — отметки дня остаются. */
+  if(window.HappyChatSelect)HappyChatSelect.attach({
+    thread,host:chat,bar:chat,hide:()=>[chat.querySelector('.dc-compose')],
+    rows:()=>Array.from(thread.querySelectorAll(':scope>.dc-msg')).slice(1),
+    extra:row=>row.dcOptions?[row.dcOptions]:[],
+    skip:'button,a,input,textarea,select,label,.dc-options',
+    open:()=>chat.classList.contains('on'),
+    clear:clearChat,
+    toast:(text,undo)=>toast(text,undo)
+  });
   // Клавиатура открылась, а до этого был виден конец переписки — держим последнее сообщение над строкой ввода.
   // (Общий код клавиатуры делает то же, но в Day экран сжимается раньше, чем он успевает это заметить.)
   let stickToEnd=false;
@@ -4387,11 +4404,12 @@
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
     if(chat.classList.contains('on'))go('day');
-    else if(document.querySelector('[data-screen="day-chat-rules"].on'))go('day-chat');
+    else if(document.querySelector('[data-screen="day-chat-rules"].on'))go('settings');
   });
   const homeLine=document.createElement('p');homeLine.className='dc-home';homeLine.hidden=true;
   // Строку «Правила бота» под заголовком заменил кружок «i» в заголовке (Астамур, 07.12.2026).
-  const head=chat.querySelector('header.top');if(head?.after)head.after(homeLine);
+  // Шапки нет (21.12.2026): строка встаёт под чёрточкой, переписка начинается ниже неё (chat.css).
+  chat.querySelector('.grip')?.after(homeLine);
   function from(context){
     home=context&&context.date?{date:context.date,key:context.key||null}:null;
     if(home){

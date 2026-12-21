@@ -1713,15 +1713,16 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <p class="note">Служебные блоки. Раздел открывается долгим нажатием на строку версии внизу.</p>
     </section>
     <section class="happy-section" data-happy-section="version">
+    <div class="card" id="dayBotRulesRow" hidden><button class="update-history-link" type="button" id="openDayBotRules"><span>Правила бота</span><small>Что бот дня понимает и куда записывает</small></button></div><!-- 21.12.2026: из шапки чата, как в Meal -->
     <div class="card"><button class="update-history-link" data-care-open="updates"><span>История обновлений</span><small>Что нового в Happy Day · версии и изменения</small></button></div>
     <footer class="app-version happy-version" data-app-version="62.29" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Day · Update 62.29</div><small>Обновлено 06.12.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
 
-  <section class="screen dc-screen" id="day-chat" data-screen="day-chat" aria-labelledby="day-chat-title">
+  <section class="screen dc-screen hcsHost" id="day-chat" data-screen="day-chat" aria-labelledby="day-chat-title">
     <div class="grip care-grip" role="button" tabindex="0" data-care-close="day" aria-label="Закрыть чат"><i></i></div>
-    <header class="top"><h1 id="day-chat-title">Чат дня</h1><button type="button" class="dc-rules" aria-label="Правила бота" title="Правила бота"></button><button type="button" class="mini dc-clear" aria-label="Очистить переписку" hidden>Очистить</button></header>
+    <h1 id="day-chat-title" class="dc-title">Чат дня</h1><!-- шапки нет, как в Meal (Астамур 21.12.2026); заголовок — только для экранного диктора -->
     <div class="dc-thread" data-happy-kb-end aria-live="polite" role="log"></div>
     <form class="dc-compose">
       <input aria-label="Сообщение" placeholder="Как ты себя чувствуешь?" autocomplete="off" maxlength="500" enterkeyhint="send">
@@ -1729,7 +1730,7 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     </form>
   </section>
   <section class="screen dc-rules-screen" data-screen="day-chat-rules" aria-labelledby="day-chat-rules-title">
-    <div class="grip care-grip" role="button" tabindex="0" data-care-close="day-chat" aria-label="Назад в чат"><i></i></div>
+    <div class="grip care-grip" role="button" tabindex="0" data-care-close="settings" aria-label="Назад в настройки"><i></i></div>
     <div class="top"><h1 id="day-chat-rules-title">Правила бота</h1></div>
     <p>Я помогаю замечать. Замечать, что с тобой происходит, — часто первый шаг к решению. Что ты чувствуешь, решаешь ты, а я записываю это твоими словами. Я не ставлю оценок, не даю советов и не говорю, что делать. Я помощник в ежедневных делах и не заменяю лечение. Отметки можно выгрузить и посмотреть, как одно связано с другим.</p>
     <p>«После обеда» — это «Обед». «До обеда» — предыдущий раздел в твоём порядке на этот день.</p>
@@ -6383,7 +6384,7 @@ function renderAll(){
 <script src="./shared/happy-theme-picker.js?v=61"></script>
 <link rel="stylesheet" href="./day-obs.css?v=62.28">
 <script src="./day-obs.js?v=62.28"></script>
-<link rel="stylesheet" href="./day-bot/chat.css?v=62.29">
+<link rel="stylesheet" href="./day-bot/chat.css?v=62.29"><link rel="stylesheet" href="./shared/happy-chat-select.css?v=62.29">
 <script src="./day-bot/words.js?v=62.29"></script>
 <script src="./day-bot/parser.js?v=62.28"></script>
 <script src="./day-bot/links.js?v=62.28"></script>
@@ -6397,7 +6398,7 @@ function renderAll(){
 <script src="./day-bot/more-d4.js?v=62.24"></script>
 <script src="./day-bot/more-obs.js?v=62.28"></script>
 <script src="./day-bot/more-words.js?v=62.29"></script>
-<script src="./day-bot/chat.js?v=62.29"></script>
+<script src="./shared/happy-chat-select.js?v=62.29"></script><script src="./day-bot/chat.js?v=62.29"></script>
 <script src="./day-bot/switch.js?v=62.15"></script>
 </body>
 </html>

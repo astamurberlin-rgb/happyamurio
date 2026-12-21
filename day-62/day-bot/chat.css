@@ -1,5 +1,24 @@
 /* Лист использует фон текущей темы и нижнее меню Day. */
 .dc-screen.on{display:flex;flex-direction:column;overflow:hidden}
+/* Чат во весь экран без шапки, как в Meal (Астамур 21.12.2026: «убрать шапку и сделать так, как в Meal»; дизайн-система, раздел «Чат»):
+   сверху одна чёрточка в безопасной зоне, переписка уходит под зону часов и мягко тает на --happy-size-chat-fade, снизу — под
+   строку ввода и нижнее меню. «Очистить» и «Правила бота» в шапке больше нет: «Очистить переписку» — в выборе сообщений
+   (долгое нажатие), «Правила бота» — строкой в настройках. */
+#day-chat.dc-screen.on{display:block;position:relative;padding:0}
+#day-chat>.grip{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);margin:0;z-index:2}
+#day-chat{--dc-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom,0px));--dc-bar:calc(var(--happy-size-chat-control) + var(--happy-space-8) * 2 + 2px)}
+html.happy-kb #day-chat{--dc-bottom:var(--happy-space-12)}
+#day-chat .dc-thread{position:absolute;inset:0;padding:calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)) var(--happy-space-20) calc(var(--dc-bottom) + var(--dc-bar) + var(--happy-space-16));
+  scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)));
+          mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)))}
+#day-chat .dc-thread::-webkit-scrollbar{display:none}
+#day-chat .dc-thread>*{flex-shrink:0}
+#day-chat .dc-compose,#day-chat .hcsBar{position:absolute;z-index:2;left:var(--happy-space-chat-composer-side);right:var(--happy-space-chat-composer-side);bottom:var(--dc-bottom);margin:0}
+#day-chat .hcsBar{min-height:var(--dc-bar)}
+/* «Пишу в «Обед» · 21 декабря» — под чёрточкой, переписка начинается ниже */
+#day-chat .dc-home{position:absolute;z-index:2;left:var(--happy-space-20);right:var(--happy-space-20);top:calc(env(safe-area-inset-top,0px) + var(--happy-space-20));margin:0;text-align:center;font-size:var(--happy-type-chat-hint-size);color:var(--happy-muted)}
+#day-chat:has(.dc-home:not([hidden])) .dc-thread{padding-top:calc(env(safe-area-inset-top,0px) + var(--happy-space-20) + var(--happy-size-chat-fade) + var(--happy-space-12))}
 .dc-screen,.dc-rules-screen{padding-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom))}
 .dc-screen>.grip,.dc-rules-screen>.grip{flex:none}
 .dc-screen>.top{min-height:var(--happy-size-chat-control)}
@@ -34,3 +53,4 @@
 html.happy-kb .dc-screen{padding-bottom:var(--happy-space-12)}
 .dc-home{margin:0 0 var(--happy-space-12);font-size:var(--happy-type-button-size);color:var(--happy-ink)}
 .dc-home[hidden]{display:none}
+#day-chat .dc-title{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
