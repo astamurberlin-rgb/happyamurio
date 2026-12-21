@@ -4510,6 +4510,14 @@ var MealBot=(function(){
     else out.push(C.why_not_losing_food_none);
     return out.join(' ')+' '+C.why_not_losing_pace;
   }
+  /* «Сожгла 300, можно больше?» (разбор Веры, вариант Б): норма та же, плюс ккал тренировок за сегодня из Sport, если они есть. */
+  function burnedMore(C){
+    var g=0, d=null; try{ g=typeof goalOf==='function'?Math.round(+goalOf('k')||0):0 }catch(e){ g=0 }
+    try{ d=typeof erSportDay==='function'?erSportDay(todayISO()):null }catch(e){ d=null }
+    var out=[g>0?actT(C.burned_more_norm,{g:g}):C.burned_more_no_goal];
+    if(d&&d.wo!=null&&d.wo>0) out.push(actT(C.burned_more_sport,{k:Math.round(d.wo)}));
+    return out.join(' ');
+  }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
   function healthReply(chat,S,m){
     var C=(window.HappyMealSpeechData||{}).health_replies; if(!C) return null;
@@ -4525,6 +4533,7 @@ var MealBot=(function(){
     if(says('crisis')) return p(esc(C.answer_crisis));
     // «Почему не худею» (Астамур 20.12.2026): только цифры за 28 дней и фраза о темпе; про врача — только на медицинский вопрос.
     if(says('why_not_losing')) return says('why_not_losing_medical')?p(esc(C.answer_medical)):p(esc(whyNotLosing(C)));
+    if((says('burned_more')||says('burned_more_training')&&says('burned_more_eat'))&&says('burned_more_ask')&&!says('burned_more_not')) return p(esc(burnedMore(C)));
     // Оставляем десятичную запятую в массе и темпе, остальные знаки считаем разделителями слов.
     var amount=nrm(raw).replace(/(?<!\d)[.,]|[.,](?!\d)|[?!;:…]+/g,' ').replace(/\s+/g,' ').trim();
     if(SP) amount=SP.numbers(amount);
@@ -6095,6 +6104,20 @@ var MealBot=(function(){
     if(up) return p(esc(actT(A.answer_upcoming,{when:MealFast.when(up,now),at:MealFast.clock(up)})));
     return p(esc(actT(A.answer_on_idle,v)));
   }
+  /* «Можно поесть?» при идущем окне — только факт: окно твоя настройка, еда прервёт фастинг сегодня (разбор Веры, 20.12.2026). */
+  function actFastMayEat(){
+    var A=actData().fasting; if(!actFastOK()) return null;
+    var f=MealPeriods.rules(DB).fast, now=Date.now(), st=null; if(!f.on) return null;
+    try{ st=MealFast.live(DB,now,MealFast.rows) }catch(e){}
+    if(!st||st.state!=='run') return actFastStatus();
+    return p(actT(A.answer_may_eat,{till:esc(MealFast.progress(st,now).till)}))+chips([['act:fast:eat',A.may_eat_yes],['act:fast:later',A.may_eat_no]]);
+  }
+  function actFastMayEatTap(yes){
+    var A=actData().fasting, st=null, now=Date.now(); if(!actFastOK()) return null;
+    try{ st=MealFast.live(DB,now,MealFast.rows) }catch(e){}
+    if(yes) return p(esc(st&&st.state==='run'?A.answer_may_eat_yes:A.answer_may_eat_yes_free));
+    return st&&st.state==='run'?p(esc(actT(A.answer_may_eat_no,{till:MealFast.progress(st,now).till}))):actFastStatus();
+  }
   function actCatName(id){ var c=MealSources.catalog.filter(function(x){ return x.id===id })[0]; return c?c.name:id }
   function actCatApply(id,on){
     if(!MealSources.setEnabled(DB,id,on)) return false;
@@ -6938,7 +6961,8 @@ var MealBot=(function(){
     var Fa=A.fasting;
     if(Fa&&actFastOK()){ if(actRx(Fa.off).test(t)) return actFastSet(S,false);
       if((m0=t.match(actRx(Fa.on)))) return actFastSet(S,true,m0[1]||'');
-      if(actRx(Fa.status).test(' '+t+' ')) return actFastStatus() }
+      if(actRx(Fa.status).test(' '+t+' ')) return actFastStatus();
+      if(actRx(Fa.may_eat)&&actRx(Fa.may_eat).test(t)){ var me=actFastMayEat(); if(me) return me } }
     var st0=actSettings(S,t); if(st0) return st0;
     var C=A.catalogs;
     if(C&&typeof MealSources!=='undefined'){
@@ -6958,6 +6982,7 @@ var MealBot=(function(){
     if(a[1]==='hisrun'){ var fr=S.acts&&S.acts[+a[2]]; if(!fr) return null; S.acts[+a[2]]=null; return fr() }
     if(a[1]==='hisno') return p(esc(a[2]==='keep'&&A.history.bulk?A.history.bulk.answer_kept:A.history.answer_dup_no));
     if(a[1]==='suplog'){ var g0=actSignIn(); if(g0) return g0; var dt0=curDate, sc0=typeof autoSec==='function'?autoSec():null; Promise.resolve(typeof MealBotGuide!=='undefined'&&MealBotGuide&&MealBotGuide.pending(a[2])).then(function(){ return HappySupplements.logIntake({variantId:a[2],quantity:1,measureId:a[3]||'basis',date:dt0,time:null,section:sc0}) }).catch(function(e){ try{ toast(e.message) }catch(_){} }); return p('Записал приём. Он виден в дне и в разделе БАДов.') }   // своя добавка из чата: «Записать 1 капсулу»
+    if(a[1]==='fast'&&(a[2]==='eat'||a[2]==='later')) return actFastMayEatTap(a[2]==='eat');
     if(a[1]==='fast') return actFastSet(S,a[2]==='on');
     if(a[1]==='day'){ curDate=a.slice(2).join(':'); try{ if(typeof renderDay==='function') renderDay(); if(typeof go==='function') go('day') }catch(e){} return null }
     return null;
