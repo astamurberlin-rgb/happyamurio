@@ -214,6 +214,30 @@
           "role": "document",
           "type": "text/markdown",
           "size": 2145
+        },
+        {
+          "id": "day-pink-tracksuit-20261221",
+          "name": "Версия 7 · Дэн в спортивном костюме, розовый фон.png",
+          "src": "./assets/app-icons/day/pink-tracksuit-20261221/04_day_icon_pink_1024.png",
+          "role": "reference",
+          "type": "image/png",
+          "size": 510065
+        },
+        {
+          "id": "day-pink-tracksuit-source-20261221",
+          "name": "Розовый фон · исходник 2048.jpg",
+          "src": "./assets/app-icons/day/pink-tracksuit-20261221/00_source_2048.jpg",
+          "role": "reference",
+          "type": "image/jpeg",
+          "size": 313211
+        },
+        {
+          "id": "day-pink-tracksuit-guide-20261221",
+          "name": "Розовый фон · как сделано.md",
+          "src": "./assets/app-icons/day/pink-tracksuit-20261221/README_RU.md",
+          "role": "document",
+          "type": "text/markdown",
+          "size": 1363
         }
       ],
       "revision": 4,
@@ -252,6 +276,11 @@
           "id": "day-color-dan-20261215",
           "version": 6,
           "title": "Цветной Дэн · «Светлое утро»"
+        },
+        {
+          "id": "day-pink-tracksuit-20261221",
+          "version": 7,
+          "title": "Дэн в спортивном костюме · розовый фон"
         }
       ]
     },
