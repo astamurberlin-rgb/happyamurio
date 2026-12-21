@@ -111,8 +111,22 @@ function topicOf(text){
 }
 /* язык ответа: forced — когда приложение отвечает на языке фразы (Day: русская фраза — русский ответ), иначе язык экрана */
 function lang(forced){var I=root.HappyI18n,l=forced||I&&I.lang;return /^(ru|en|de|es)$/.test(l||'')?l:'ru'}
+/* Общая база знаний ботов (shared/happy-knowledge.js, 21.12.2026): 120 ответов о сне, еде, тренировках, воде, весе и
+   самочувствии. Свои темы этого файла (на четырёх языках) — первыми; не нашлось, а язык русский — ответ из базы:
+   первое предложение — заголовок, дальше текст и строка «что и где отметить», источники — справочники и научные. */
+function fromBase(text,app,L){
+ var B=root.HappyKnowledge;if(!B||L!=='ru')return null;
+ /* Day: «как X влияет на Y» — «Связи» по записям человека, не база */
+ if(app==='day'&&/влия|связ|завис|от чего|помога\S* .*от /i.test(String(text)))return null;
+ var r=B.answer(text,{app:app||''});if(!r)return null;
+ var parts=String(r.text).split('\n'),body=parts[0],m=/^(.+?[.!?])\s+(.+)$/.exec(body);
+ var out={topic:'kb:'+r.id,title:m?m[1]:body,lines:(m?[m[2]]:[]).concat(parts.slice(1)),sources:r.kind==='source'?[]:(r.sources||[]).map(function(x){return {t:x.t,url:x.url}}),sourcesWord:SAY[L].sources};
+ if(r.kind==='source'||r.urgent){out.title=r.text;out.lines=[];}
+ log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
+ return out;
+}
 function answer(text,app,forced){
- var k=topicOf(text);if(!k)return null;var L=lang(forced),x=k.t[L];
+ var k=topicOf(text);if(!k)return fromBase(text,app,lang(forced));var L=lang(forced),x=k.t[L];
  var out={topic:k.k,title:x[0],lines:x[1].slice(),sources:k.src.map(function(s){return SRC[s]}),sourcesWord:SAY[L].sources};
  log({app:app||null,q:String(text||'').slice(0,500),topic:k.k,by:'rules',a:k.t.ru[0]});
  return out;
