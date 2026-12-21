@@ -6,9 +6,10 @@
 // Ключ модели — только в секрете функции ANTHROPIC_API_KEY. Вызывать может только GitHub Actions:
 // .github/workflows/bot-batch.yml в ветке bot-batch-run этого репозитория (проверка по токену OIDC самого запуска).
 // Потолки: модели claude-fable-5-2 и claude-haiku-5-5, без инструментов, худший расход пакета — не больше $30.
-// Новые пакеты принимаются только до 21.12.2026 06:00 UTC; ответы и статус можно забирать и позже.
+// Новые пакеты принимаются только до 22.12.2026 00:00 UTC; ответы и статус можно забирать и позже.
 // Действия: submit, status, results (brief — список; custom_id — один ответ без размышлений модели), cancel.
 // 21.12.2026 включена для run24 (макеты кнопок чата Day, его «Через API… фабл high», предел $10). После ответов — снова заглушка.
+// 21.12.2026 включена для run25–26 (база знаний ботов, его «сколько у нас там API осталось? Если есть, нам нужно прогнать»), предел $4 на пакет, приём до 22.12 00:00 UTC (сгорает остаток кредита).
 // Claude со слов Астамура · 20–21.12.2026
 import { createRemoteJWKSet, jwtVerify } from "npm:jose@5.9.6";
 
@@ -27,8 +28,8 @@ const PRICE: Record<string, { input: number; output: number }> = {
 };
 const MAX_REQUESTS = 400;
 const MAX_TOKENS = 128000;
-const MAX_WORST_USD = 10; // run24: предел Астамура $10 (21.12)
-const SUBMIT_UNTIL = Date.parse("2026-12-21T06:00:00Z");
+const MAX_WORST_USD = 4; // run25–26: база знаний, сгорающий остаток (21.12)
+const SUBMIT_UNTIL = Date.parse("2026-12-22T00:00:00Z");
 const PARAMS = new Set(["model", "max_tokens", "system", "messages", "output_config"]);
 const ID = /^[a-zA-Z0-9_-]{1,64}$/;
 const BATCH = /^msgbatch_[A-Za-z0-9]{8,64}$/;
