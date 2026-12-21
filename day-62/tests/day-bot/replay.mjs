@@ -16,7 +16,7 @@ const setName=mywords?'mywords':pilot?'pilot':linking?'links':wishing?'wish':new
 // «Выпил таблетку» без названия (Астамур, 18.12.2026): «Не понятно, какое именно лекарство» — кнопка тега; 38–41 — выбор запомнен.
 const PILOT_STEPS={4:'Отметить',8:'Сейчас · вяло',31:'Посмотреть',37:'Отметить',38:'Препарат'}, PILOT_UNDONE=[4,7,8,9,12,13,16,37,38,44,45,48,49];
 // Набор --mywords: нажатия по номерам фраз (Астамур, схема личных слов 18–19.12.2026).
-const MYWORDS_STEPS={1:'Кветиапин',2:'Кветиапин',12:['Магний','>да'],14:['Зарядка','Не запоминать'],15:'Зарядка'}, MYWORDS_UNDONE=[8];
+const MYWORDS_STEPS={1:'Кветиапин',2:'Кветиапин',12:['Магний','>да'],14:'Нет',16:'Да'}, MYWORDS_UNDONE=[8];
 const LINKS_STEPS=fs.existsSync(path.join(here,'links.steps.json'))?JSON.parse(fs.readFileSync(path.join(here,'links.steps.json'),'utf8')):{};
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));

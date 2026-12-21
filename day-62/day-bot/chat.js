@@ -224,10 +224,17 @@
     const k = W && W.keyOf(said);
     const scope = result.location ? [result.location] : sections;
     const rows = scope.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
-    if (!k || !rows.length) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    if (!k) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
     const nowKey = result.location ? null : nowSectionKey(date, sections);
-    const med = r => doseTag([{tags:[r.tag]}]) ? 1 : 0, here = r => r.section.k === nowKey ? 1 : 0;
-    const order = rows.map((r, i) => ({r, i})).sort((a, b) => med(b.r) - med(a.r) || here(b.r) - here(a.r) || a.i - b.i).map(x => x.r);
+    // «выпил вечерние таблетки»: кнопки — только теги-лекарства (Астамур, 21.12.2026). Подходящих тегов нет —
+    // бот не показывает все подряд, а предлагает создать тег из сказанного, «да» или «нет» (его решение, 21.12.2026).
+    const dose = DaySpeech.clean(said).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w));
+    const medWords = DayScaleWords.tags.medicine || [];
+    const med = r => DaySpeech.clean(r.tag).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w) || medWords.some(m => w.startsWith(m))) ? 1 : 0;
+    const here = r => r.section.k === nowKey ? 1 : 0;
+    const fit = dose ? rows.filter(r => med(r)) : [];
+    if (!fit.length) { offerNewTag(date, result, sections, k, nowKey); return; }
+    const order = fit.map((r, i) => ({r, i})).sort((a, b) => here(b.r) - here(a.r) || a.i - b.i).map(x => x.r);
     const targets = new Map();
     for (const r of order) { if (!targets.has(r.tag)) targets.set(r.tag, []); targets.get(r.tag).push(r); }
     const names = [...targets.keys()].slice(0, 6);
@@ -257,7 +264,6 @@
       });
       chooseTags(date, {groups:[{choices:targets.get(tag)}], badTime:result.badTime}, sections, after);
     };
-    const dose = DaySpeech.clean(said).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w));
     const day = date === todayISO() ? '' : ruDate(date) + ' · ';
     ask(day + (dose ? DayScaleWords.dose.which : 'Не понял, какой тег отметить. Выбери:'),
       names.map(name => ({name, run:() => pick(name)})).concat([{name:'Не отмечать', run:() => bubble('Хорошо, фраза осталась в чате.')}]));
@@ -266,6 +272,45 @@
       if (hit.length !== 1) return false;
       pick(hit[0]);
       return true;
+    };
+  }
+
+  // Подходящего тега нет: «Тега «Вечерние таблетки» нет. Создать и отметить?» — да / нет (Астамур, 21.12.2026).
+  // Раздел — названный во фразе, иначе тот, что идёт сейчас, иначе первый.
+  function offerNewTag(date, result, sections, k, nowKey) {
+    // «выпил белую таблетку» → «Белая таблетка»: винительный падеж в именительный, только частые окончания.
+    const base = k.w.split(' ').map(w => w.replace(/ую$/u, 'ая').replace(/юю$/u, 'яя').replace(/([бвгдзклмнпрстфхцчшщ])у$/u, '$1а')).join(' ');
+    const name = (base.charAt(0).toLocaleUpperCase('ru') + base.slice(1)).slice(0, 40);
+    // Пропуск, время, число или «его» — это не название тега: создавать не предлагаем (прогон 720 фраз, 21.12.2026).
+    if (/(?:^|\s)(?:забыл\S*|пропустил\S*|его|ее|её|их|полчаса|час\S*|минут\S*|один|одна|одно|нормальн\S*)(?=\s|$)/u.test(DaySpeech.clean(result.said || k.w))) {
+      bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return;
+    }
+    const section = result.location || sections.find(s => s.k === nowKey) || sections[0];
+    if (!section) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    const owner = DayData.account.current()?.uid;
+    const day = date === todayISO() ? '' : ruDate(date) + ' · ';
+    let done = false;
+    const yes = () => {
+      if (done) return; done = true;
+      if (DayData.account.current()?.uid !== owner) { bubble('Аккаунт изменился. Повтори фразу.'); return; }
+      let made, marked;
+      try { made = DayChatMarks.createTag(section.k, name); } catch (e) { bubble(e.message); return; }
+      const live = DB.sections.find(s => s.k === section.k) || section;
+      try { marked = DayChatMarks.saveTags(date, [{section:live, tag:made.tag}]); }
+      catch (e) { try { made.undo(); } catch (x) {} bubble(e.message); return; }
+      const box = bubble('Отметка «' + made.tag + '» добавлена в «' + live.t + '» и поставлена · ' + ruDate(date));
+      button(box, 'Отменить', () => {
+        try { marked.undo?.(); made.undo(); box.textContent = 'Отменено · отметка «' + made.tag + '» убрана из «' + live.t + '»'; }
+        catch (e) { bubble(e.message); }
+      });
+    };
+    const no = () => { if (done) return; done = true; bubble('Хорошо, не создаю. Фраза осталась в чате.'); };
+    ask(day + 'Тега «' + name + '» нет. Создать его в «' + section.t + '» и отметить?', [{name:'Да', run:yes}, {name:'Нет', run:no}]);
+    pending.reply = text => {
+      const t = DaySpeech.clean(text);
+      if (['да','создай','создать','ага','давай'].includes(t)) { yes(); return true; }
+      if (['нет','не надо','не создавай'].includes(t)) { no(); return true; }
+      return false;
     };
   }
 
