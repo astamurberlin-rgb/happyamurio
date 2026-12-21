@@ -1,0 +1,25 @@
+[
+ {
+  "custom_id": "advisor",
+  "type": "succeeded",
+  "chars": 9263,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 18207,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 20531,
+   "output_tokens_details": {
+    "thinking_tokens": 16231
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ }
+]
