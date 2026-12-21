@@ -2851,7 +2851,15 @@ var MealBot=(function(){
       var nm=nrm(f.n); if(e.likely&&e.likely.test(nm)&&!(e.unless&&e.unless.test(nm))&&names.indexOf(f.n)<0) names.push(f.n) }) });
     return {known:known,all:all,names:names};
   }
+  /* чья норма: под пол, возраст и вес из профиля (nutrient-norms.js) или общая для взрослых (Астамур 20.12.2026) */
+  function normWho(){ var w=window.MealNorms?MealNorms.who():null; return w&&w.personal&&w.label?w:null }
+  function normFor(){ var w=normWho(); return w?' ('+w.label+')':' (общий ориентир для здоровых взрослых)' }
+  function normNote(C){ var w=window.MealNorms?MealNorms.who():null;   // C — food_facts словаря
+    if(w&&w.child) return C.norm_note_child||C.norm_note;
+    return w&&w.personal?(C.norm_note_own||C.norm_note):(C.norm_note+' '+(C.norm_note_profile||'')).trim() }
+  function normTail(){ var c=window.MealNorms&&MealNorms.who(); if(c&&c.child) return ' Нормы — для взрослых, детям точнее скажет педиатр.'; var w=normWho(); return w?' Нормы — '+w.label+'.':' Нормы общие для взрослых: укажи в профиле пол и дату рождения, посчитаю под тебя.' }
   function nutrMeta(id){
+    if(window.MealNorms) MealNorms.apply();
     var mac=(typeof JR_MAC!=='undefined'?JR_MAC:[]).filter(function(x){ return x.id===id })[0];
     if(mac){ var own=parseFloat(String((DB.goals||{})[id]||'').replace(',','.')); return {u:mac.u,norm:own>0?own:mac.rec,own:own>0,lim:false} }
     var n=typeof JR_N!=='undefined'?JR_N[id]:null; return n?{u:n.u,norm:n.rec!=null?n.rec:null,own:false,lim:!!n.lim}:null;
@@ -2888,7 +2896,7 @@ var MealBot=(function(){
     var top=n>0?Math.min(n,rows.length):Math.min(8,rows.length);
     var h=p(off?'<b>Ещё, где много '+esc(e.gen)+'</b> (на 100 г):':n>0?'<b>'+top+' '+esc(whereProd(top))+', где много '+esc(e.gen)+'</b> (на 100 г):':'<b>Где много '+esc(e.gen)+'</b> (на 100 г):')+'<p class="mbSum">'+rows.slice(0,top).map(function(x){ var nm=blsName(x[1]); return esc(nm.charAt(0).toLowerCase()+nm.slice(1))+' — '+nutrNum(x[0])+' '+esc(m.u) }).join('<br>')+'</p>';
     var t='';
-    if(m.norm) t='Норма в день — '+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель)':exclude?' (общий ориентир для здоровых взрослых)':'')+'.';
+    if(m.norm) t='Норма в день — '+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель)':exclude?normFor():'')+'.';
     if(typeof jrCompute==='function'){ var d=null; try{ d=jrCompute({a:curDate,b:curDate}) }catch(x){}
       if(d&&!d.empty){ var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id], miss=(d.miss&&d.miss[e.id])||0, wd=curDate===todayISO()?'Сегодня':'За этот день';
         if(v!=null) t+=' '+wd+' по дневнику у тебя '+nutrNum(v)+' '+esc(m.u)+(m.norm?' ('+Math.round(v/m.norm*100)+' %)':'')+(miss>=0.05?', но у части еды нет данных — на самом деле больше':'')+'.' } }
@@ -4032,12 +4040,12 @@ var MealBot=(function(){
     }
     var head=when==='week'?'В среднем за день (дней с записями: '+d.days+')':when==='вчера'?'Вчера':when==='сегодня'?'Сегодня':'За этот день';
     if(/(^|\s)(в|на|за)\s+(обед|завтрак|ужин|перекус)/.test(o)) head+=' за весь день (по приёмам пищи пока не считаю)';
-    var tail=(when==='сегодня'?'<p class="mlHint">Считаю по уже записанному. ':'<p class="mlHint">')+'Это справка из дневника и базы, в дневник ничего не записал.</p>';
+    var usedNorm=false, tail=function(){ return (when==='сегодня'?'<p class="mlHint">Считаю по уже записанному. ':'<p class="mlHint">')+'Это справка из дневника и базы, в дневник ничего не записал.'+(usedNorm?normTail():'')+'</p>' };
     function line(x){
       var s='<b>'+esc(x.e.title)+'</b>: ';
       if(x.v==null) return s+'в базе нет данных ни у одной записи.';
       s+=nutrNum(x.v)+' '+x.m.u;
-      if(x.m.norm) s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %'+(x.m.own?', твоя цель':'')+')';
+      if(x.m.norm){ s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %'+(x.m.own?', твоя цель':'')+')'; if(!x.m.own) usedNorm=true }
       if(x.miss>=0.05) s+='. Нет данных у '+Math.round(x.miss*100)+' % еды'+(x.who.length?' ('+esc(x.who.slice(0,3).join(', '))+(x.who.length>3?' и др.':'')+')':'')+' — на самом деле больше';
       return s+'.';
     }
@@ -4048,7 +4056,7 @@ var MealBot=(function(){
       if(x.v==null) return s+(c.names.length?'посчитать не из чего. У '+(one?'записи ':'записей ')+no+' в базе нет этого показателя.':'в базе нет данных ни у одной записи.');
       s+=nutrNum(x.v)+' '+x.m.u;
       if(x.m.norm&&x.m.lim){ var src=typeof JR_N!=='undefined'&&JR_N[x.e.id]&&JR_N[x.e.id].src; s+='. Верхняя граница для взрослых — '+fmt(x.m.norm)+' '+x.m.u+' в день'+(src?' ('+esc(src)+')':'') }
-      else if(x.m.norm) s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %)';
+      else if(x.m.norm){ s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %)'; usedNorm=true }
       s+='.';
       if(c.names.length) s+=' Не '+(one?'посчитана запись ':'посчитаны записи ')+no+': в базе у '+(one?'неё':'них')+' нет этого показателя, так что на самом деле больше.';
       else if(!x.e.likely&&c.known<c.all) s+=' Данные есть у '+c.known+' из '+c.all+' записей еды, остальные не посчитаны — на самом деле может быть больше.';
@@ -4056,13 +4064,13 @@ var MealBot=(function(){
     }
     if(hit.length){
       var rows=hit.map(row).filter(Boolean); if(!rows.length) return null;
-      return p(head+':')+rows.map(function(x){ if(x.e.dayOnly) return p(lineX(x)); var src=x.pct!=null&&x.pct<100?nutrSources(x.e,x.m.u,3):''; return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail;
+      return p(head+':')+rows.map(function(x){ if(x.e.dayOnly) return p(lineX(x)); var src=x.pct!=null&&x.pct<100?nutrSources(x.e,x.m.u,3):''; return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail();
     }
     var all=L.filter(function(e){ return !grp||e.group===grp }).map(row).filter(function(x){ return x&&x.pct!=null&&!x.m.lim&&x.miss<0.3 });
-    if(!all.length) return p('Посчитать не из чего: у записей '+(when==='сегодня'?'за сегодня ':'')+'нет данных о составе.')+tail;
+    if(!all.length) return p('Посчитать не из чего: у записей '+(when==='сегодня'?'за сегодня ':'')+'нет данных о составе.')+tail();
     var low=all.filter(function(x){ return x.pct<70 }).sort(function(a,b){ return a.pct-b.pct }).slice(0,3);
-    if(!low.length) return p(head+' по главным веществам'+(grp==='vit'?' (витаминам)':grp==='min'?' (минералам)':'')+' всё не меньше 70 % нормы.')+tail;
-    return p(head+' меньше всего от нормы:')+low.map(function(x){ var src=nutrSources(x.e,x.m.u,2); return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail;
+    if(!low.length) return p(head+' по главным веществам'+(grp==='vit'?' (витаминам)':grp==='min'?' (минералам)':'')+' всё не меньше 70 % нормы.')+tail();
+    return p(head+' меньше всего от нормы:')+low.map(function(x){ var src=nutrSources(x.e,x.m.u,2); return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail();
   }
   /* БАДы голосом: «омега-3 три капсулы», «две таблетки магния». Записывает приём своего сохранённого варианта
      в раздел БАДов (как кнопка «Записать» на карточке добавки); шаблон каталога без своей этикетки — подсказка, не запись.
@@ -5290,12 +5298,12 @@ var MealBot=(function(){
     var e=nutrList().filter(function(x){ return x.re.test(' '+word+' ') })[0]; if(!e) return null;
     var m=nutrMeta(e.id); if(!m) return null;
     var head='<b>'+esc(e.title)+'</b>';
-    if(!m.norm) return p(head+': общей нормы в день в Meal нет.')+p(esc(C.norm_note));
-    var t=head+(m.lim?': не больше ':': норма в день — ')+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель).':' (общий ориентир для здоровых взрослых).');
+    if(!m.norm) return p(head+': общей нормы в день в Meal нет.')+p(esc(normNote(C)));
+    var t=head+(m.lim?': не больше ':': норма в день — ')+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель).':normFor()+'.');
     try{ var d=typeof jrCompute==='function'?jrCompute({a:curDate,b:curDate}):null;
       if(d&&!d.empty){ var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id];
         if(v!=null) t+=' '+(curDate===todayISO()?'Сегодня':'За этот день')+' по дневнику — '+nutrNum(v)+' '+esc(m.u)+' ('+Math.round(v/m.norm*100)+' %).' } }catch(x){}
-    return p(t)+p(esc(C.norm_note))+'<p class="mlHint">В дневник ничего не записал.</p>';
+    return p(t)+p(esc(normNote(C)))+'<p class="mlHint">В дневник ничего не записал.</p>';
   }
   function factWeight(txt){
     var u; FILLOK=true; try{ u=understand(SP?SP.prepare(txt):txt) }catch(e){ u=null } finally{ FILLOK=false }   // обычный вариант из словаря, как при записи: «ложка сахара» — белый сахар
