@@ -147,12 +147,12 @@ function append(db,dict,list){
  memberIds.forEach(function(id){var f=dict[id];if(f)mark(f,members[id],db)});
  tagBls();
 }
-function refresh(){if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();if(root.MealCatalog)root.MealCatalog.renderSettings()}
+function refresh(){if(root.MealRefreshSoon)return root.MealRefreshSoon();if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();if(root.MealCatalog)root.MealCatalog.renderSettings()}   // 21.12.2026: одна пересборка на несколько каталогов (шаг 5)
 function load(force){
  if(pending)return pending;if(state==='ok'&&!force)return Promise.resolve(foods.length);
  if(root.MealSources&&!root.MealSources.enabled(root.DB,'DESSERT'))return Promise.resolve(0);
  state='loading';if(root.MealCatalog)root.MealCatalog.renderSettings();
- pending=Promise.resolve().then(function(){return root.HappyFoodLibraries.getJson(LIBRARY)}).then(function(input){var n=ingest(input);refresh();return n}).catch(function(){state='fail';if(root.MealCatalog)root.MealCatalog.renderSettings();return 0}).finally(function(){pending=null});
+ pending=Promise.resolve().then(function(){return root.HappyFoodLibraries.getJson(LIBRARY)}).then(function(input){var n=ingest(input);return Promise.resolve(refresh()).then(function(){return n})}).catch(function(){state='fail';if(root.MealCatalog)root.MealCatalog.renderSettings();return 0}).finally(function(){pending=null});
  return pending;
 }
 function counts(){var own=foods.length,mem=memberIds.filter(function(id){return !/^bls:Z/.test(id)||!members['kav:'+id.slice(4)]}).length;return {own:own,members:mem,total:own+mem}}
