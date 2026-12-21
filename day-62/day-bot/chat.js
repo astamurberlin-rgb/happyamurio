@@ -1270,6 +1270,51 @@
     bubble([k.title].concat(k.lines).join('\n') + '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; '));
     return true;
   }
+  /* Просьба о совете («стоит ли мне бросить кофе», «что делать с тревогой») — общая справка из базы знаний, а не отказ
+     (Астамур, «Да» 22.12.2026). Справка не про этого человека: «Да,» и «Нет,» в начале убираем, чтобы ответ не звучал решением
+     за него. Своя отметка из вопроса — кнопкой, записи со справкой не смешиваем. Лекарства, беда и вопрос о записях
+     идут прежними путями. Нет в базе — false: отвечают прежние правила и noInfo. */
+  function adviceTopic(original) {
+    const K = window.HappyKnow, W = DayScaleWords.advise, S = DayScaleWords.links;
+    if (!K || !ownRu || DayScaleWords.distress.test(original)) return false;
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(original, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    if (!W.form.test(spoken) || (W.asked.test(spoken) && !/\?\s*$/u.test(original)) || S.adviseApp.test(spoken) || S.unwell.test(spoken)) return false;
+    // О лекарстве и лечении справки нет: отвечает прежний отказ со словами про врача.
+    if (S.med.test(spoken)) { const read = linksRead(original); return !!read && read.q.ask === 'med' && linksAsk(original); }
+    const same = !W.symptom.test(spoken) && W.same.find(r => r[0].test(spoken));
+    const topic = (same ? same[1] : spoken.replace(W.worth[0], W.worth[1]).replace(W.strip, ' ').replace(/\s+/g, ' ').trim()) + '?';
+    if (W.alarm.test(spoken) || (W.symptom.test(spoken) && !globalThis.HappyKnowledge?.exact(topic))) { noAdvice(spoken); return true; }
+    const k = K.answer(topic, 'day', 'ru');
+    if (!k) return false;
+    linksCtx = null;
+    sayAdvice(k, original, spoken);
+    return true;
+  }
+  // «Стоит ли …», на что справки не нашлось: прежний поиск её тоже не даёт — он принял бы «стоит» за «вес стоит».
+  function adviceMissed(original) {
+    const said = DaySpeech.clean(original), W = DayScaleWords.advise;
+    return ownRu && W.form.test(said) && W.decide.test(said);
+  }
+  function sayAdvice(k, original, spoken) {
+    const W = DayScaleWords.advise, decide = W.decide.test(spoken);
+    // У тем happy-know.js заголовок отдельный («Сколько спать»), у базы первая строка — начало ответа.
+    let text = (String(k.topic).startsWith('kb:') ? [k.title] : []).concat(k.lines).filter(x => !/^Отметить можно /u.test(x)).join(' ');
+    text = text.replace(/^(?:Да|Нет)[,.] (.)/u, (_, x) => x.toLocaleUpperCase('ru'));
+    if (decide && !W.toDoctor.test(spoken) && !/Решение за тобой\.$/u.test(text)) text += ' ' + W.decideSay;
+    const options = [], read = decide && linksRead(original);
+    if (read && read.q.ask === 'advise' && read.q.fid) {
+      const mark = read.layer.data.marks().find(f => f.id === read.q.fid);
+      if (mark) options.push({name:mark.name, run:() => { linksNow = read.layer; linksSay({ask:'mark', fid:read.q.fid, period:read.q.period}); }});
+    }
+    const metric = !decide && saidMetric(spoken);
+    if (metric) options.push({name:'Отметить', run:() => processPhrase(metric.t)});
+    const full = text + (k.sources.length ? '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; ') : '');
+    ownLanguage(options.length ? ask(full, options) : bubble(full), original);
+  }
+  function saidMetric(spoken) {
+    return DB.metrics.find(m => [m.t,...(DayScaleWords.metrics[m.k] || [])]
+      .some(n => new RegExp('(?:^|\\s)' + DaySpeech.clean(n) + '(?=\\s|$)','u').test(spoken)));
+  }
   function knowGap(original, quiet) {
     const K = window.HappyKnow;
     if (!K || !K.isQuestion(original, true) || K.personal(original) || DayScaleWords.distress.test(original)) return false;
@@ -1283,11 +1328,20 @@
     box = bubble(first.lines.join('\n'));
     return true;
   }
+  // «Стоит ли мне уволиться» — просьба о совете, а справки нет: не «Не понял вопрос» и не дневник, а честный ответ (22.12.2026).
+  function adviceNone(original) {
+    const said = DaySpeech.clean(original).replace(/[?.!]+$/u, '').trim(), L = DayScaleWords.links;
+    if (!adviceMissed(said) || L.med.test(said) || L.adviseApp.test(said)) return false;
+    globalThis.HappyKnowledge?.miss(original, 'day');
+    refuse(DayLinksAnswers.TEXT.noInfo, original);
+    return true;
+  }
   function askedSomething(original) {
     const journal = journalAnswer(original);
     if (journal) { bubble([journal.title].concat(journal.lines).join('\n')); return true; }
     // вопрос вне знаний: при модели страницы — к ней; без модели — прежний «Не понял вопрос» с примерами
     if (knowGap(original, true)) return true;
+    if (adviceNone(original)) return true;
     const S = DayScaleWords.salvage, text = DaySpeech.clean(original);
     if (!/\?\s*$/u.test(original.trim()) && !S.question.test(text)) return false;
     const metric = DB.metrics[0], time = (DB.counters || [])[0], tag = [...DB.sections].flatMap(s => s.tags || [])[0];
@@ -1633,6 +1687,8 @@
         // Факт внутри фразы с лишними словами — записан по короткой фразе.
       } else if (!scalesOnly && !selected && knowGap(original, true)) {
         // Вопрос, а не рассказ (21.12.2026): при модели страницы — её ответ, в дневник не предлагаем; без модели — как раньше.
+      } else if (!scalesOnly && !selected && adviceNone(original)) {
+        // «Стоит ли худеть» без вопросительного знака — тоже вопрос, а не рассказ для дневника.
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
@@ -1800,10 +1856,19 @@
     ownLanguage(box, spoken);
   }
   function noAdvice(spoken) {
-    const metric = DB.metrics.find(m => [m.t,...(DayScaleWords.metrics[m.k] || [])]
-      .some(n => new RegExp('(?:^|\\s)' + DaySpeech.clean(n) + '(?=\\s|$)','u').test(spoken)));
-    const T = DayLinksAnswers.TEXT;
-    refuse(T.whyNoAdvice, spoken, metric && {line:'Отметить «' + metric.t + '»?', button:{name:'Отметить', run:() => processPhrase(metric.t)}});
+    const W = DayScaleWords.advise, T = DayLinksAnswers.TEXT, metric = saidMetric(spoken);
+    // Просьба без темы («что мне делать», «дай совет») — о чём рассказать; тема есть, а справки нет — так и говорим.
+    if (!metric && (!W.form.test(spoken) || W.noTopic.test(spoken))) {
+      const box = ask(W.about, Object.assign(W.topics.map(([name, q]) => ({name, run:() => {
+        const k = window.HappyKnow && window.HappyKnow.answer(q + '?', 'day', 'ru');
+        if (k) sayAdvice(k, q, q);
+      }})), {links:true, more:[], asks:true, exportRun:linksExport}));
+      button(box, T.exportBtn, () => { linksExport(); });
+      ownLanguage(box, spoken);
+      return;
+    }
+    globalThis.HappyKnowledge?.miss(spoken + '?', 'day');
+    refuse(W.decide.test(spoken) ? T.noInfo : W.noInfoShort, spoken, metric && {line:'Отметить «' + metric.t + '»?', button:{name:'Отметить', run:() => processPhrase(metric.t)}});
   }
   /* «Это плохо?», «это нормально?», «мне нужна помощь», «спасибо» (Астамур, «Да» 17.12.2026). Слова беды и «мне плохо»
      идут своим путём (помощь со 112), здесь их не трогаем. Ничего не записывается. */
@@ -2777,8 +2842,8 @@
     dayExportAll();
     bubble(T.exportSay);
   }
-  function linksAsk(answer) {
-    if (typeof dayLinks !== 'function' || typeof DayLinksSpeech === 'undefined') return false;
+  function linksRead(answer) {
+    if (typeof dayLinks !== 'function' || typeof DayLinksSpeech === 'undefined') return null;
     // Слои собираются из нынешних записей на каждую фразу о «Связях»; кнопки под ответом отвечают по ним же.
     let fresh = null;
     const layer = () => fresh || (fresh = dayLinks());
@@ -2790,11 +2855,16 @@
     };
     const q = DayLinksSpeech.read(answer, {words:DayScaleWords, ctx:linksCtx, today:todayISO(), sections:DB.sections,
       scales:() => layer().data.metrics, marks:() => layer().data.marks(), stated});
-    if (!q) { linksCtx = null; return false; }
+    return q ? {q, layer:layer()} : null;
+  }
+  function linksAsk(answer) {
+    const read = linksRead(answer);
+    if (!read) { if (typeof dayLinks === 'function' && typeof DayLinksSpeech !== 'undefined') linksCtx = null; return false; }
+    const q = read.q;
     // Сначала беда: человеку плохо — «Связи» не разбираем, отвечают правила помощи.
     if (DayScaleWords.distress.test(answer)) { linksCtx = null; bubble(DayScaleWords.help + ' Твои слова пока в чате.'); return true; }
     if (DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) { linksCtx = null; askUnwell(answer); return true; }
-    linksNow = layer();
+    linksNow = read.layer;
     if (linksSay(q)) return true;
     linksCtx = null;
     return false;
@@ -4155,7 +4225,7 @@
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
       if (prior?.textReply || prior?.reply) linksCtx = null;
-      else { try { if (knowRule(answer) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }

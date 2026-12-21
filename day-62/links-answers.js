@@ -33,6 +33,8 @@ var TEXT={
      говорят кнопки */
   whyNoJudge:'Я не могу решать за тебя, хорошо это или плохо.',
   whyNoAdvice:'Я не могу решать за тебя и давать советы.',
+  /* «стоит ли мне бросить зарядку», а справки в базе знаний нет (Астамур, «Да» 22.12.2026). Та же строка у бота: words.js, advise.noInfo */
+  noInfo:'Справки об этом у меня нет. Решать тебе.',
   pro:'Если нужна консультация специалиста, могу помочь собрать и сопоставить данные: их можно скачать и показать ему.',
   exportBtn:'Скачать данные',
   norm:'Нормы я не знаю: я не врач и сравниваю только твои дни между собой.',
@@ -82,7 +84,7 @@ var TEXT={
   /* сразу после ответа назван только период, и он не понят («а за выходные»); и первая строка уточнения, когда ответ остаётся
      за период разговора, а не за всё время («а тревожность за выходные» после ответа за месяц) */
   periodAsk:'Период не разобрал. Можно так: «за месяц», «в октябре», «с 1 по 15 октября».',
-  /* «стоит ли мне бросить кофе»: совета нет (перед этой строкой идут whyNoAdvice и pro); записи показываем по кнопке или по слову «да».
+  /* «стоит ли мне бросить кофе»: справки в базе знаний не нашлось (перед этой строкой идут noInfo и pro); записи показываем по кнопке или по слову «да».
      Строка — вопрос: перед ней стоит предложение выгрузки, и «да» должно относиться к записям, а не к ней */
   adviseMark:'Показать, что в записях совпадало с отметкой %s?',
   adviseScale:'Показать, что в записях совпадало со шкалой %s?',
@@ -848,8 +850,8 @@ function make(env){
   function sayAdvise(q,period){
     var f=q.fid&&own(q.fid),m=!f&&q.mk&&metric(q.mk),r=null;
     if(f&&env.isMed&&env.isMed(f.name)) return sayMed();
-    if(f) r=offer([TEXT.whyNoAdvice,TEXT.pro,TEXT.adviseMark.replace('%s',qn(f.name))],btn(f.name,{ask:'mark',fid:q.fid,period:period}));
-    else if(m) r=offer([TEXT.whyNoAdvice,TEXT.pro,TEXT.adviseScale.replace('%s',qn(m.t))],btn(m.t,{ask:'scale',mk:q.mk,sk:q.sk,period:period}));
+    if(f) r=offer([TEXT.noInfo,TEXT.pro,TEXT.adviseMark.replace('%s',qn(f.name))],btn(f.name,{ask:'mark',fid:q.fid,period:period}));
+    else if(m) r=offer([TEXT.noInfo,TEXT.pro,TEXT.adviseScale.replace('%s',qn(m.t))],btn(m.t,{ask:'scale',mk:q.mk,sk:q.sk,period:period}));
     if(r) r.buttons.push(exportBtn());
     return r;
   }
