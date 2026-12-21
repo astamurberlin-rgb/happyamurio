@@ -732,9 +732,14 @@ const DayChatMarks = (() => {
   function renameTag(old, name) {
     if (taken(name)) throw Error('«' + name + '» уже есть.');
     const swap = obj => { if (obj && Object.hasOwn(obj, old)) { obj[name] = obj[old]; delete obj[old]; } };
-    return changeSettings(['tags', 'sections', 'tagIc', 'days', 'doseNames'], () => {
+    return changeSettings(['tags', 'sections', 'tagIc', 'days', 'doseNames', 'myWords', 'myWordsSeen'], () => {
       DB.tags = (DB.tags || []).map(t => t === old ? name : t);
       if (DB.doseNames) for (const k of Object.keys(DB.doseNames)) if (DB.doseNames[k] === old) DB.doseNames[k] = name;
+      // Личные слова (more-words.js) идут за переименованным тегом.
+      for (const box of [DB.myWords, DB.myWordsSeen]) if (box) for (const k of Object.keys(box)) {
+        const v = box[k], list = Array.isArray(v) ? v : v?.tags;
+        if (Array.isArray(list) && list.includes(old)) { const next = list.map(t => t === old ? name : t); if (Array.isArray(v)) box[k] = next; else v.tags = next; }
+      }
       for (const s of DB.sections) if (s.tags) s.tags = s.tags.map(t => t === old ? name : t);
       const now = DB.selfCare?.checkinSection;
       if (now?.tags) now.tags = now.tags.map(t => t === old ? name : t);
@@ -848,5 +853,7 @@ const DayChatMarks = (() => {
     renderDay();
   }
 
-  return {available, sections, current, save, saveTags, doseName, doseChosen, rememberDose, forgetDose, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, usualSection, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
+  /* Личные слова человека (more-words.js): все правки — одним изменением настроек, с «Отменить». */
+  function changeWords(change) { return changeSettings(['myWords', 'myWordsNo', 'myWordsSeen'], change); }
+  return {available, sections, current, save, saveTags, changeWords, doseName, doseChosen, rememberDose, forgetDose, addScale, createScale, createTag, renameMetric, renameTag, setLabels, createCounter, dropScale, dropScaleAll, scaleHistory, eraseScaleHistory, dropTag, counters, addQuantity, addDuration, marksOf, allMarks, tagsOf, usualSection, removeTag, removeTap, removeDuration, fixDuration, setSpan, spansOf, removeMarks, moveMark, wipeWhat, wipeDay};
 })();

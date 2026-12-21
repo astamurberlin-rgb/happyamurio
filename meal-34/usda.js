@@ -125,7 +125,7 @@ function append(db,dict,list){
   foundation.foods.forEach(function(r){var f=makeFood(r,foundation);carryPortions(f,r,byId);place(f)});
  }
 }
-function refresh(){if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();if(root.MealCatalog)root.MealCatalog.renderSettings()}
+function refresh(){if(root.MealRefreshSoon)return root.MealRefreshSoon();if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.FIND&&root.paintFind)root.paintFind();if(root.MealCatalog)root.MealCatalog.renderSettings()}   // 21.12.2026: одна пересборка на несколько каталогов (шаг 5)
 function loadFoundation(force){
  if(foundationPending)return foundationPending;
  if(!force&&(foundationState==='ok'||foundationState==='missing'))return Promise.resolve();
@@ -133,7 +133,7 @@ function loadFoundation(force){
   if(!Object.prototype.hasOwnProperty.call(m.libraries,'usdaf')){foundationState='missing';return}
   foundationState='loading';
   if(root.MealCatalog)root.MealCatalog.renderSettings();
-  return root.HappyFoodLibraries.getJson('usdaf').then(function(input){ingestFoundation(input);refresh()});
+  return root.HappyFoodLibraries.getJson('usdaf').then(function(input){ingestFoundation(input);return refresh()});
  }).catch(function(){foundationState='fail'}).finally(function(){
   foundationPending=null;
   if(root.MealCatalog)root.MealCatalog.renderSettings();
@@ -144,7 +144,7 @@ function load(force){
  if(root.MealSources&&!root.MealSources.enabled(root.DB,'USDA'))return Promise.resolve(0);
  if(!pending&&(state!=='ok'||force)){
   state='loading';if(root.MealCatalog)root.MealCatalog.renderSettings();
-  pending=Promise.resolve().then(function(){return root.HappyFoodLibraries.getJson('usda')}).then(function(input){var n=ingest(input);refresh();return n}).catch(function(){state='fail';if(root.MealCatalog)root.MealCatalog.renderSettings();return 0}).finally(function(){pending=null});
+  pending=Promise.resolve().then(function(){return root.HappyFoodLibraries.getJson('usda')}).then(function(input){var n=ingest(input);return Promise.resolve(refresh()).then(function(){return n})}).catch(function(){state='fail';if(root.MealCatalog)root.MealCatalog.renderSettings();return 0}).finally(function(){pending=null});
  }
  // Foundation — после SR: меры из пары SR переносятся при сборке списка, без SR у сортового яблока осталась бы одна RACC (09.12.2026)
  return Promise.resolve(pending||records.length).then(function(n){return loadFoundation(force).then(function(){return n})});

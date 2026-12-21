@@ -137,7 +137,7 @@ const DayTagSpeech = (() => {
     return verb ? text.slice(verb.length).trim() : null;
   }
   function command(text, rows) {
-    text = clean(text);
+    text = clean(mine(text));
     if (list.marked.test(text)) return {action:'marked'};
     if (list.available.test(text)) return {action:'available'};
     for (const [pattern, flip] of [[list.swap, false], [list.instead, false]]) {
@@ -194,7 +194,10 @@ const DayTagSpeech = (() => {
     const h = +m[1], min = +m[2];
     return min > 59 || h > 24 || (h === 24 && min > 0) ? m[1] + ':' + m[2] : null;
   }
+  // Личные слова человека (more-words.js, 21.12.2026): «утренние таблетки» → названия его тегов, до разбора.
+  const mine = raw => typeof DayMyWords !== 'undefined' && typeof raw === 'string' ? DayMyWords.swap(raw) : raw;
   function parse(raw, sections, current) {
+    raw = mine(raw);
     const result = read(raw, sections, current), bad = result && badTime(raw);
     if (bad) result.badTime = bad;
     return result;
@@ -270,7 +273,7 @@ const DayTagSpeech = (() => {
           }
           if (!groups.length && pieces.length === 1 && clauses.length === 1 &&
               (words.includes('выпить') || command)) {
-            return {unknown:true};
+            return {unknown:true, said:piece, location};
           }
           return null;
         }

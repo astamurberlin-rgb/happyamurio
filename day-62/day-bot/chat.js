@@ -18,8 +18,21 @@
     if(mine||ownRu)box.setAttribute('translate','no');
     thread.append(box);thread.scrollTop=thread.scrollHeight;return box;
   }
+  /* Подсказки ответа (Астамур, 21.12.2026, макеты «Чат Day · подсказки и отмена»): кнопки — пилюли-стекло 36 под облачком,
+     не внутри него, строкой во всю ширину переписки по ширине текста; что не влезло — на новую строку. Нажал ответ —
+     его пилюли уходят: выбор (data-choice) гаснет при следующей фразе, а если нажатие переписало облачко («Отменено …»),
+     уходит вся строка. «Открыть …» и выгрузки остаются. */
   function button(box,text,action){
-    const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;let group=box.querySelector('.dc-options');if(!group){group=document.createElement('div');group.className='dc-options';box.append(group);}group.append(b);thread.scrollTop=thread.scrollHeight;return b;
+    const b=document.createElement('button');b.type='button';b.textContent=text;if(text==='Отменить')b.className='dc-undo';
+    let group=box.dcOptions;
+    if(!group){group=document.createElement('div');group.className='dc-options';box.dcOptions=group;box.after(group);}
+    b.onclick=(...args)=>{
+      const was=box.textContent,done=()=>{if(box.textContent!==was)group.hidden=true;};
+      const r=action(...args);
+      if(r&&typeof r.then==='function')r.then(done,done);else done();
+      return r;
+    };
+    group.append(b);thread.scrollTop=thread.scrollHeight;return b;
   }
   function ask(prompt, options, lines = []) {
     const box = bubble(prompt);
@@ -216,6 +229,104 @@
     next();
   }
 
+  /* Личные слова (more-words.js, схема Астамура 18–19.12.2026): фразу с «выпил», «принял», «отметь» бот не понял —
+     спрашивает кнопками, какой тег (лекарства и теги идущей части дня первыми), отмечает и предлагает «Запомнить?».
+     Второй такой же выбор подряд запоминается сам, с «Забыть». Общие слова («таблетку») не запоминаются. */
+  function unknownTag(date, result, sections) {
+    const said = result.said || '', W = typeof DayMyWords !== 'undefined' ? DayMyWords : null;
+    const k = W && W.keyOf(said);
+    const scope = result.location ? [result.location] : sections;
+    const rows = scope.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
+    if (!k) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    const nowKey = result.location ? null : nowSectionKey(date, sections);
+    // «выпил вечерние таблетки»: кнопки — только теги-лекарства (Астамур, 21.12.2026). Подходящих тегов нет —
+    // бот не показывает все подряд, а предлагает создать тег из сказанного, «да» или «нет» (его решение, 21.12.2026).
+    const dose = DaySpeech.clean(said).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w));
+    const medWords = DayScaleWords.tags.medicine || [];
+    const med = r => DaySpeech.clean(r.tag).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w) || medWords.some(m => w.startsWith(m))) ? 1 : 0;
+    const here = r => r.section.k === nowKey ? 1 : 0;
+    const fit = dose ? rows.filter(r => med(r)) : [];
+    if (!fit.length) { offerNewTag(date, result, sections, k, nowKey); return; }
+    const order = fit.map((r, i) => ({r, i})).sort((a, b) => here(b.r) - here(a.r) || a.i - b.i).map(x => x.r);
+    const targets = new Map();
+    for (const r of order) { if (!targets.has(r.tag)) targets.set(r.tag, []); targets.get(r.tag).push(r); }
+    const names = [...targets.keys()].slice(0, 6);
+    const owner = DayData.account.current()?.uid;
+    const pick = tag => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      let learn = null;
+      try { learn = W.picked(said, [tag]); } catch (e) { learn = null; }
+      W.remember(said, [tag]);
+      const after = !learn ? null : learn.auto ? () => ({
+        note:'Ты второй раз так выбираешь — запомнил: «' + learn.w + '» — это ' + W.quote(learn.tags) + '.',
+        undo:() => { try { learn.undo(); } catch (e) { return null; } return 'Слово «' + learn.w + '» не запомнено.'; },
+        box:box => button(box, 'Забыть', () => { try { learn.undo(); bubble('Забыл «' + learn.w + '». Отметка осталась.'); } catch (e) { bubble(e.message); } })
+      }) : () => ({
+        note:'Запомнить «' + learn.w + '» как ' + W.quote(learn.tags) + '?',
+        box:box => {
+          let done = false;
+          const yes = () => { if (done) return; done = true; try { const memo = W.put(learn.key, learn.w, learn.tags);
+            undoButton(bubble('Запомнил: «' + learn.w + '» — это ' + W.quote(learn.tags) + ', только для тебя. В следующий раз отмечу сразу.'), [memo], 'Отменено · слово не запомнено'); }
+            catch (e) { bubble(e.message); } };
+          const no = () => { if (done) return; done = true; try { W.refuse(learn.key, learn.w); } catch (e) {} bubble('Хорошо, «' + learn.w + '» не запоминаю.'); };
+          button(box, 'Запомнить', yes);
+          button(box, 'Не запоминать', no);
+          const opts = [{name:'Запомнить', also:['да', 'запомни', 'ага'], run:yes}, {name:'Не запоминать', also:['нет', 'не надо'], run:no}];
+          pending = opts;
+        }
+      });
+      chooseTags(date, {groups:[{choices:targets.get(tag)}], badTime:result.badTime}, sections, after);
+    };
+    const day = date === todayISO() ? '' : ruDate(date) + ' · ';
+    ask(day + (dose ? DayScaleWords.dose.which : 'Не понял, какой тег отметить. Выбери:'),
+      names.map(name => ({name, run:() => pick(name)})).concat([{name:'Не отмечать', run:() => bubble('Хорошо, фраза осталась в чате.')}]));
+    pending.reply = text => {
+      const hit = names.filter(t => DaySpeech.clean(t) === DaySpeech.clean(text));
+      if (hit.length !== 1) return false;
+      pick(hit[0]);
+      return true;
+    };
+  }
+
+  // Подходящего тега нет: «Тега «Вечерние таблетки» нет. Создать и отметить?» — да / нет (Астамур, 21.12.2026).
+  // Раздел — названный во фразе, иначе тот, что идёт сейчас, иначе первый.
+  function offerNewTag(date, result, sections, k, nowKey) {
+    // «выпил белую таблетку» → «Белая таблетка»: винительный падеж в именительный, только частые окончания.
+    const base = k.w.split(' ').map(w => w.replace(/ую$/u, 'ая').replace(/юю$/u, 'яя').replace(/([бвгдзклмнпрстфхцчшщ])у$/u, '$1а')).join(' ');
+    const name = (base.charAt(0).toLocaleUpperCase('ru') + base.slice(1)).slice(0, 40);
+    // Пропуск, время, число или «его» — это не название тега: создавать не предлагаем (прогон 720 фраз, 21.12.2026).
+    if (/(?:^|\s)(?:забыл\S*|пропустил\S*|его|ее|её|их|полчаса|час\S*|минут\S*|один|одна|одно|нормальн\S*)(?=\s|$)/u.test(DaySpeech.clean(result.said || k.w))) {
+      bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return;
+    }
+    const section = result.location || sections.find(s => s.k === nowKey) || sections[0];
+    if (!section) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    const owner = DayData.account.current()?.uid;
+    const day = date === todayISO() ? '' : ruDate(date) + ' · ';
+    let done = false;
+    const yes = () => {
+      if (done) return; done = true;
+      if (DayData.account.current()?.uid !== owner) { bubble('Аккаунт изменился. Повтори фразу.'); return; }
+      let made, marked;
+      try { made = DayChatMarks.createTag(section.k, name); } catch (e) { bubble(e.message); return; }
+      const live = DB.sections.find(s => s.k === section.k) || section;
+      try { marked = DayChatMarks.saveTags(date, [{section:live, tag:made.tag}]); }
+      catch (e) { try { made.undo(); } catch (x) {} bubble(e.message); return; }
+      const box = bubble('Отметка «' + made.tag + '» добавлена в «' + live.t + '» и поставлена · ' + ruDate(date));
+      button(box, 'Отменить', () => {
+        try { marked.undo?.(); made.undo(); box.textContent = 'Отменено · отметка «' + made.tag + '» убрана из «' + live.t + '»'; }
+        catch (e) { bubble(e.message); }
+      });
+    };
+    const no = () => { if (done) return; done = true; bubble('Хорошо, не создаю. Фраза осталась в чате.'); };
+    ask(day + 'Тега «' + name + '» нет. Создать его в «' + section.t + '» и отметить?', [{name:'Да', run:yes}, {name:'Нет', run:no}]);
+    pending.reply = text => {
+      const t = DaySpeech.clean(text);
+      if (['да','создай','создать','ага','давай'].includes(t)) { yes(); return true; }
+      if (['нет','не надо','не создавай'].includes(t)) { no(); return true; }
+      return false;
+    };
+  }
+
   // Единственный тег-препарат человека в этих разделах; нет или несколько разных — null.
   function doseTag(scope) {
     const rows = scope.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
@@ -272,7 +383,7 @@
       return;
     }
     if (result.prompt) { bubble(result.prompt); return; }
-    if (result.unknown) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    if (result.unknown) { unknownTag(date, result, sections); return; }
     const picked = [];
     function next(index) {
       if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
@@ -289,6 +400,7 @@
           line.textContent=text;
           box.append(line);
         }
+        if (more?.box) more.box(box);   // личные слова: «Запомнить?» под отметкой (more-words.js)
         if (receipt.undo) button(box,'Отменить',() => {
           try {
             receipt.undo(); box.textContent='Отменено · '+ruDate(date);
@@ -2737,12 +2849,12 @@
     if (!rule.ask) { const found = ownFind(answer); if (found && !found.confirm) return false; }
     if (!rule.note) { toApp(rule.app, rule.say); return true; }
     const owner = DayData.account.current()?.uid, date = todayISO();
-    ask(rule.say, [{name:'В заметку дня', run:() => {
+    const box = ask(rule.say, [{name:'В заметку дня', run:() => {
       if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
       DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble, null, null, button);
       lastSaved = {kind:'text'};
     }}]);
-    openApp(thread.children[thread.children.length - 1], rule.app);
+    openApp(box, rule.app);   // в ту же строку пилюль под облачком: последним в переписке теперь стоит сама строка (21.12.2026)
     return true;
   }
 
