@@ -1,5 +1,6 @@
-// meal-bot-model · Бот Meal, этап 2: фраза + сводка дня → список команд (Claude Haiku, без размышлений).
-// Ключ модели — только в секрете функции ANTHROPIC_API_KEY. Модель, усилие, потолок ответа и предел фразы задаёт сервер.
+// meal-bot-model · Бот Meal, этап 2: фраза + сводка дня → список команд (по умолчанию Claude Haiku, без размышлений).
+// Модель для разбора фраз выбирает секрет функции BOT_MODEL (переходник models.ts, 21.12.2026): haiku, luna, deepseek,
+// gemini-lite; пусто — haiku. Ключ каждой фирмы — только в её секрете функции. Потолок ответа и предел фразы задаёт сервер.
 // Проба 05.12.2026: в приложение не подключена. Вызывать может только владелец шортката «Еда» (вход в аккаунт)
 // или прогон пробы по отдельному ключу (хранится только его отпечаток SHA-256; пустой — прогон закрыт).
 // Замок (05.12.2026): исправить или удалить модель может только запись последних 5 минут (поле added у записи).
@@ -15,17 +16,15 @@
 // Тестеры (JOURNAL_USERS) могут вести журнал, но к Haiku, поиску и голосу Google не допускаются.
 // Claude со слов Астамура · 05.12.2026
 import { SCHEMA, SYSTEM } from "./prompt.ts";
+import { askModel, costUsd, MODELS, pickModel } from "./models.ts";
 
-const MODEL = "claude-haiku-5-5";
-const EFFORT = "low";
+const WEB_MODEL = MODELS.haiku; // поиск по нашему списку сайтов — только у Claude
 const MAX_TOKENS = 1200;
 const MAX_TEXT = 600;
 const MAX_RECORDS = 60;
 const MAX_WORDS = 40;
 const FRESH_SECONDS = 300; // замок: правка и удаление — только записи не старше 5 минут
 const TEMPERATURE: number | null = null; // Haiku 5.5 не принимает temperature, кроме значения по умолчанию (проверено 05.12.2026)
-// цены Haiku 5.5 за 1 млн токенов при запросе до 100 тыс. токенов (platform.claude.com, 05.12.2026)
-const PRICE = { input: 0.10, cacheWrite: 0.125, cacheRead: 0.01, output: 0.50 };
 const ALLOWED_USERS = new Set(["26f1cc9a-a1ad-4b9d-bd48-ee75f090ef17"]);
 const JOURNAL_USERS = new Set<string>([]); // тестеры: только журнал разговоров (добавляет Астамур)
 const JOURNAL_TEXT = "2026-12-18"; // версия текста согласия
@@ -201,7 +200,7 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
         method: "POST",
         headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
         body: JSON.stringify({
-          model: MODEL, max_tokens: 800, thinking: { type: "disabled" }, output_config: { effort: EFFORT },
+          model: WEB_MODEL.model, max_tokens: 800, thinking: { type: "disabled" }, output_config: { effort: "low" },
           system: WEB_SYSTEM, messages,
           tools: [{ type: "web_search_20250305", name: "web_search", max_uses: WEB_PER_QUESTION, allowed_domains: WEB_DOMAINS }],
         }),
@@ -229,7 +228,7 @@ async function webAnswer(b: any, key: string, reply: (d: unknown, s?: number) =>
   for (const c of content) if (c.type === "text") for (const ci of c.citations || []) addSrc(ci.url, ci.title);
   if (!sources.length) for (const c of content) if (c.type === "web_search_tool_result" && Array.isArray(c.content)) for (const x of c.content.slice(0, 2)) addSrc(x.url, x.title);
   const answer = content.filter((c) => c.type === "text").map((c) => c.text).join("").replace(/\s+/g, " ").trim().slice(0, 1200);
-  const cost = (usage.input * PRICE.input + usage.cacheWrite * PRICE.cacheWrite + usage.cacheRead * PRICE.cacheRead + usage.output * PRICE.output) / 1e6 + usage.searches * WEB_PRICE;
+  const cost = costUsd(WEB_MODEL, usage) + usage.searches * WEB_PRICE;
   const status = !answer ? "empty" : usage.searches ? "searched" : "no_search";
   let logged = true;
   try { await rpc("meal_web_log", { p: { uid: callerId, question, context, queries, sources: usage.searches ? sources : [], answer, searches: usage.searches, cost_usd: Number(cost.toFixed(6)), status } }); }
@@ -377,9 +376,11 @@ Deno.serve(async (req) => {
   if (!b || typeof b.text !== "string" || !b.text.trim() || b.text.length > MAX_TEXT || typeof b.now !== "string") return reply({ error: "invalid" }, 400);
   if (b.mode === "journal") return journal(b, reply);
   if (who === "journal") return reply({ error: "unauthorized" }, 401);
-  const key = Deno.env.get("ANTHROPIC_API_KEY");
-  if (!key) return reply({ error: "no_model_key" }, 500);
-  if (b.mode === "web") return webAnswer(b, key, reply);
+  if (b.mode === "web") {
+    const webKey = Deno.env.get(WEB_MODEL.keyEnv);
+    if (!webKey) return reply({ error: "no_model_key" }, 500);
+    return webAnswer(b, webKey, reply);
+  }
   if (b.mode === "tts") return tts(b, reply);
   if (b.mode === "stt") return stt(b, reply);
   if (b.mode === "spend") {   // свои расходы Amurio: сегодня и за месяц, по прейскуранту (supabase/meal_ai_spend.sql, 11.12.2026)
@@ -397,33 +398,17 @@ Deno.serve(async (req) => {
     try { n = Number(await rpc("meal_haiku_today", {})) || 0; } catch { return reply({ error: "journal_unreachable" }, 503); }
     if (n >= COPY_PER_DAY) return reply({ error: "copy_limit", today: n }, 429);
   }
+  // прогон пробы (ключ x-trial-key) может назвать модель сам — так модели сравнивают без перевыкладки; остальным — BOT_MODEL
+  const spec = pickModel(who === "trial" && typeof b.model === "string" ? b.model : Deno.env.get("BOT_MODEL"));
+  const key = Deno.env.get(spec.keyEnv);
+  if (!key) return reply({ error: "no_model_key", model: spec.id }, 500);
   const message = buildMessage(b);
-  const t0 = Date.now();
-  let r: Response;
-  try {
-    r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json" },
-      body: JSON.stringify({
-        model: MODEL,
-        max_tokens: MAX_TOKENS,
-        thinking: { type: "disabled" },
-        output_config: { effort: EFFORT, format: { type: "json_schema", schema: SCHEMA } },
-        ...(TEMPERATURE != null ? { temperature: TEMPERATURE } : {}),
-        ...(who === "trial" && typeof b.temperature === "number" ? { temperature: b.temperature } : {}),
-        system: [{ type: "text", text: SYSTEM, cache_control: { type: "ephemeral" } }],
-        messages: [{ role: "user", content: message }],
-      }),
-      signal: AbortSignal.timeout(30000),
-    });
-  } catch { return reply({ error: "model_unreachable", ms: Date.now() - t0 }, 502); }
-  const ms = Date.now() - t0;
-  const data = await r.json().catch(() => null);
-  if (!r.ok || !data) return reply({ error: "model", status: r.status, detail: data?.error?.message?.slice(0, 300) ?? null, ms }, 502);
-  const u = data.usage || {};
-  const cost = ((u.input_tokens || 0) * PRICE.input + (u.cache_creation_input_tokens || 0) * PRICE.cacheWrite +
-    (u.cache_read_input_tokens || 0) * PRICE.cacheRead + (u.output_tokens || 0) * PRICE.output) / 1e6;
-  const text = (data.content || []).find((c: any) => c.type === "text")?.text ?? "";
+  const temperature = who === "trial" && typeof b.temperature === "number" ? b.temperature : TEMPERATURE;
+  const a = await askModel(spec, key, { system: SYSTEM, message, schema: SCHEMA, maxTokens: MAX_TOKENS, temperature, timeoutMs: 30000 });
+  if (!a.ok) return reply(a.error === "model_unreachable" ? { error: a.error, ms: a.ms } : { error: a.error, status: a.status, detail: a.detail ?? null, ms: a.ms }, 502);
+  const { ms, text } = a;
+  const u = a.raw_usage;
+  const cost = costUsd(spec, a.usage);
   let result = null;
   try { result = JSON.parse(text); } catch { /* ответ не по схеме — отдаём как есть для разбора */ }
   const model_commands = result && who === "trial" ? JSON.parse(JSON.stringify(result.commands ?? [])) : undefined;
@@ -439,8 +424,8 @@ Deno.serve(async (req) => {
     } catch { turn_id = null; }
   }
   return reply({
-    ok: !!result, result, guarded, turn_id, ...(guarded && model_commands ? { model_commands } : {}), raw: result ? undefined : text.slice(0, 2000), stop: data.stop_reason,
-    model: data.model, usage: u, cost_usd: Number(cost.toFixed(7)), ms_model: ms, via: who,
+    ok: !!result, result, guarded, turn_id, ...(guarded && model_commands ? { model_commands } : {}), raw: result ? undefined : text.slice(0, 2000), stop: a.stop,
+    model: a.model, bot_model: spec.id, usage: u, cost_usd: Number(cost.toFixed(7)), ms_model: ms, via: who,
     ...(b.debug && who === "trial" ? { message } : {}),
   });
 });
