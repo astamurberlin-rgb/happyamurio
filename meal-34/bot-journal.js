@@ -6,7 +6,7 @@
    и только после согласия. Сервер без согласия строку не пишет. Haiku журнал не вызывает: он бесплатный. */
 (function(){
 'use strict';
-if(window.MealJournal)return;
+if(window.MealBotJournal)return;
 var FN='https://geqziziycpclhnucnsyx.supabase.co/functions/v1/meal-bot-model';
 var KEY='meal-journal';
 var VERSION=(function(){var el=document.querySelector('[data-app-version]');return el?el.getAttribute('data-app-version'):''})();
@@ -145,5 +145,5 @@ if(sw){
  });
 }
 if(on())start();
-window.MealJournal={on:on,tick:tick};
+window.MealBotJournal={on:on,tick:tick};
 })();
