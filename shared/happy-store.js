@@ -31,6 +31,7 @@ const PUBLIC={
  'sport/body':['day','meal','sport'],   // замеры тела, общий — shared/happy-measurements.js
  'sport/profile':['day','meal','sport'],// личные данные профиля (дата рождения, рост, пол, единицы, фото), общий — shared/happy-person.js
  'day/pairs':['day','meal','sport'],    // свитчи связи приложений, общий — shared/happy-app-links.js
+ 'day/feed':['day'],                    // записи журнала Day для соседей (21.12.2026) — shared/happy-journal.js
  /* нажатия на счётчики еды: лежат у приложения, где нажали; число на счётчике — одно на три приложения, поэтому
     читают и убирают нажатия все три — shared/happy-food.js */
  'day/foodtaps':['day','meal','sport'],

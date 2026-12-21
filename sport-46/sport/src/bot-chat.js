@@ -221,7 +221,19 @@
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
+  if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   answer(action,ctx);
+ }
+ /* Записи соседей (Астамур 21.12.2026: «видны все отметки всех 3 приложений»): сон и отметки Day, еда и добавки Meal, свои
+    тренировки — из витрин; связь с соседом выключена — его записей бот не называет. Только читает. */
+ function journalAnswer(text){
+  const J=window.HappyJournal,S=window.SportData;if(!J||!S?.signedIn?.()||!S.store)return null;
+  const read=f=>{try{return f();}catch{return null;}};
+  const feed=read(()=>S.store.neighbor('day','feed').all())||[],meal=read(()=>HappyFood.summary(S.store.neighbor('meal','summary').all())),own=read(()=>S.store.doc('summary').all())||[];
+  const links=typeof SportAppLinks!=='undefined'?SportAppLinks.list():null;
+  return J.answer(text,{self:'sport',today:dayNow(),linked:a=>typeof SportAppLinks==='undefined'||SportAppLinks.on(a),
+   events:d=>J.day(d,{day:feed,meal,sport:own},links,'sport'),mealDay:d=>meal&&meal.days[d]||null});
  }
  function answer(action,ctx){
   const r=R();

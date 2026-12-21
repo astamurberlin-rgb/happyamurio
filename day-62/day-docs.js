@@ -33,7 +33,7 @@ var DayDocs=(()=>{
  const YEARS=[2024,2025,2026,2027,2028,2029,2030,2031,2032,2033,2034,2035];
  const yearly=prefix=>YEARS.map(y=>prefix+'_'+y).concat([prefix+'_old']);
  const NAMES=['setup','care','prefs'].concat(yearly('days'),yearly('mind'));   // документы, которые раскладывает этот файл
- const OWN=NAMES.concat(['foodtaps','pairs']);                                  // все свои документы Day для общего модуля
+ const OWN=NAMES.concat(['foodtaps','pairs','feed']);                                  // все свои документы Day для общего модуля
  const SETUP_LISTS=['sections','metrics','counters','taps'],SETUP_VALUES=['tags','tagIc','nowCfg','tagFix'];
  /* в документы не идёт: дни и самоподдержка раскладываются отдельно; остальное — чужое или служебное прежних выпусков */
  const SKIP=new Set(['days','selfCare','fmt','mealLink','mealCounters','accountPreferences','accountConflicts','accountActivity','passiveMindArchive','importedHistory','__dayJournalSync']);

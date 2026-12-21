@@ -21,7 +21,7 @@ DayBoot.ready=(async()=>{
  if(account.current()){
   /* Номера форматов: свои документы — формат раскладки Day; витрина — номера из её общих файлов. */
   const formats={'day/foodtaps':HappyFood.FORMAT,'meal/foodtaps':HappyFood.FORMAT,'sport/foodtaps':HappyFood.FORMAT,'day/pairs':HappyAppLinks.FORMAT,'meal/summary':HappyFood.FORMAT,'meal/foods':HappyFood.FORMAT,
-   'sport/summary':HappySportSummary.FORMAT,'sport/plans':HappySportSummary.FORMAT,'sport/body':HappyMeasurements.FORMAT,'sport/profile':HappyPerson.FORMAT};
+   'sport/summary':HappySportSummary.FORMAT,'sport/plans':HappySportSummary.FORMAT,'sport/body':HappyMeasurements.FORMAT,'sport/profile':HappyPerson.FORMAT,'day/feed':HappyJournal.FORMAT};
   for(const name of DayDocs.NAMES)formats['day/'+name]=DayDocs.FORMAT;
   try{DayBoot.store=await HappyStore.open({app:'day',account,own:DayDocs.OWN,
    reads:{sport:['summary','plans'],meal:['summary','foods']},shared:{sport:['body','foodtaps','profile'],meal:['foodtaps']},formats,firstSync:12000})}
@@ -86,6 +86,20 @@ var DayData=(()=>{
   remote=fn;if(!signedIn())return;
   for(const name of DayDocs.NAMES)store().doc(name).subscribe(e=>{if(e.origin==='local')return;clearTimeout(timer);timer=setTimeout(()=>{try{remote()}catch(_){}},60)});
  }
+ /* Витрина Day (21.12.2026): документ feed — записи журнала для Meal и Sport (формат — shared/happy-journal.js).
+    Привести документ к данному набору записей: пишется только разница, как у витрины Meal. */
+ const sent=new Map();
+ function publish(name,wanted){
+  if(!signedIn()||outdated())return false;const doc=store().doc(name);if(doc.newer)return false;
+  let have=sent.get(name);
+  if(!have){have=new Map(doc.all().map(r=>[r.id,stable(r.value)]));sent.set(name,have);doc.subscribe(e=>{if(e.origin!=='local')sent.delete(name)})}
+  const list=[],next=new Map();
+  for(const [rid,value] of wanted){const text=stable(value);next.set(rid,text);if(have.get(rid)!==text)list.push({id:rid,value})}
+  for(const rid of have.keys())if(!next.has(rid))list.push({id:rid,deleted:true});
+  sent.set(name,next);
+  if(list.length)doc.putMany(list).catch(report);
+  return list.length>0;
+ }
  const statusText=()=>HappyPerson.statusText(signedIn()?store():null,DayBoot.error);
- return {load,save,onRemote,statusText,signedIn,outdated,report,get store(){return DayBoot.store},get account(){return DayBoot.account}};
+ return {load,save,publish,onRemote,statusText,signedIn,outdated,report,get store(){return DayBoot.store},get account(){return DayBoot.account}};
 })();
