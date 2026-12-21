@@ -22,7 +22,8 @@ function pad(n){return (n<10?'0':'')+n}
 function localNow(){var d=new Date(),o=-d.getTimezoneOffset(),s=o<0?'-':'+';o=Math.abs(o);
  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds())+' '+s+pad(o/60|0)+':'+pad(o%60)}
 function text(box){var c=box.cloneNode(true);c.querySelectorAll('.dc-options').forEach(function(x){x.remove()});return (c.textContent||'').trim().slice(0,2000)}
-function options(box){return Array.from(box.querySelectorAll('.dc-options button')).map(function(b){return (b.textContent||'').trim()}).slice(0,20)}
+/* подсказки ответа — строка после облачка (box.dcOptions, 21.12.2026), ушедшая строка не считается */
+function options(box){var g=box.dcOptions;return Array.from(g?(g.hidden?[]:g.querySelectorAll('button:not(:disabled)')):box.querySelectorAll('.dc-options button')).map(function(b){return (b.textContent||'').trim()}).slice(0,20)}
 function id(){return Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,8)}
 /* запись одного документа: по одной за раз, после паузы в разговоре */
 function later(t){clearTimeout(t.timer);t.timer=setTimeout(function(){save(t)},PAUSE)}

@@ -18,8 +18,21 @@
     if(mine||ownRu)box.setAttribute('translate','no');
     thread.append(box);thread.scrollTop=thread.scrollHeight;return box;
   }
+  /* Подсказки ответа (Астамур, 21.12.2026, макеты «Чат Day · подсказки и отмена»): кнопки — пилюли-стекло 36 под облачком,
+     не внутри него, строкой во всю ширину переписки по ширине текста; что не влезло — на новую строку. Нажал ответ —
+     его пилюли уходят: выбор (data-choice) гаснет при следующей фразе, а если нажатие переписало облачко («Отменено …»),
+     уходит вся строка. «Открыть …» и выгрузки остаются. */
   function button(box,text,action){
-    const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;let group=box.querySelector('.dc-options');if(!group){group=document.createElement('div');group.className='dc-options';box.append(group);}group.append(b);thread.scrollTop=thread.scrollHeight;return b;
+    const b=document.createElement('button');b.type='button';b.textContent=text;if(text==='Отменить')b.className='dc-undo';
+    let group=box.dcOptions;
+    if(!group){group=document.createElement('div');group.className='dc-options';box.dcOptions=group;box.after(group);}
+    b.onclick=(...args)=>{
+      const was=box.textContent,done=()=>{if(box.textContent!==was)group.hidden=true;};
+      const r=action(...args);
+      if(r&&typeof r.then==='function')r.then(done,done);else done();
+      return r;
+    };
+    group.append(b);thread.scrollTop=thread.scrollHeight;return b;
   }
   function ask(prompt, options, lines = []) {
     const box = bubble(prompt);

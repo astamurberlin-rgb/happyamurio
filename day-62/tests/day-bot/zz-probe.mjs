@@ -57,7 +57,8 @@ class Element {
   setAttribute(k,v){(this.attrs||={})[k]=String(v)}
   getAttribute(k){return this.attrs?.[k]??null}
   get childElementCount(){return this.nodes.length}
-  append(...nodes){this.nodes.push(...nodes)}
+  append(...nodes){for(const n of nodes)if(n&&typeof n==='object')n.parent=this;this.nodes.push(...nodes)}
+  after(n){const p=this.parent;n.parent=p;p.nodes.splice(p.nodes.indexOf(this)+1,0,n)}
   replaceChildren(...nodes){this.nodes=nodes;this.own=''}
   descendants(){return this.nodes.flatMap(n=>[n,...n.descendants()]);}
   querySelectorAll(s){
@@ -129,10 +130,12 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   js('saveNow()');
   for(const script of ['words','parser','tags','quantity','marks','text','chat'])js(read('day-bot/'+script+'.js'));
   const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));};
-  const grab=()=>thread.children.filter(n=>!n.className.includes('dc-mine')).map(n=>({
+  // Подсказки ответа — строка после облачка (21.12.2026): её кнопки — кнопки этого облачка; ушедшая строка (hidden) не считается.
+  const live=b=>!b.disabled&&!b.parent?.hidden;
+  const grab=()=>thread.children.filter(n=>!n.className.includes('dc-mine')&&!n.className.includes('dc-options')).map(n=>({
     text:[n.own,...n.nodes.filter(x=>x.tag==='strong').map(x=>x.textContent)].join(' / '),
-    buttons:n.querySelectorAll('button').filter(b=>!b.disabled).map(b=>b.textContent)}));
-  const press=async(label)=>{let b=thread.querySelectorAll('button').filter(b=>b.textContent===label&&!b.disabled).at(-1);assert(b,label+' '+id);await b.onclick();await new Promise(r=>setImmediate(r));};
+    buttons:[...n.querySelectorAll('button'),...(n.dcOptions?n.dcOptions.querySelectorAll('button'):[])].filter(live).map(b=>b.textContent)}));
+  const press=async(label)=>{let b=thread.querySelectorAll('button').filter(b=>b.textContent===label&&live(b)).at(-1);assert(b,label+' '+id);await b.onclick();await new Promise(r=>setImmediate(r));};
   function persisted(){
     const deep=JSON.parse(fs.readFileSync(statePath,'utf8'));
     const rows=Object.fromEntries(Object.entries(deep).map(([name,box])=>[name,Object.entries(box).map(([id,value])=>({id,value}))]));
@@ -223,8 +226,8 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   const first={reply:grab(),saved:persisted()};
   const result={id,phrase,profile,before,first};
   if(choice){for(const label of [].concat(choice))await press(label);result.choice=choice;result.then={reply:grab().at(-1),saved:persisted()};}
-  if(thread.querySelectorAll('button').some(b=>b.textContent==='Отменить'&&!b.disabled)){
-    while(thread.querySelectorAll('button').some(b=>b.textContent==='Отменить'&&!b.disabled))await press('Отменить');result.undo={reply:grab().at(-1),saved:persisted()};
+  if(thread.querySelectorAll('button').some(b=>b.textContent==='Отменить'&&live(b))){
+    while(thread.querySelectorAll('button').some(b=>b.textContent==='Отменить'&&live(b)))await press('Отменить');result.undo={reply:grab().at(-1),saved:persisted()};
     assert.deepEqual(result.undo.saved,before);
   }
   return result;
