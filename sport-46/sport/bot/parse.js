@@ -538,7 +538,8 @@ function parseCore(text,ctx={}){
  }
  if(re('help').test(str)&&!/\d/.test(str))return anyStem(tokens,W().helpTopics)?{kind:'help',reply:R.help}:{kind:'offer',reply:R.offer};
  if(re('advice').test(str)){
-  const found=findRule(tokens);const id=found?.id||currentExercise(ctx)?.id||ctx.recentIds?.[0]||null;   // после «Завершить» — упражнение, которое только что делал
+  const found=findRule(tokens),L=found?.rule.loadedId,had=x=>x&&(ctx.active?.exercises.some(e=>e.id===x&&lastDoneSet(e))||historySets(ctx,x).length);
+  const id=(found&&!had(found.id)&&had(L)?L:found?.id)||currentExercise(ctx)?.id||ctx.recentIds?.[0]||null;   // после «Завершить» — упражнение, которое только что делал
   return {kind:'advice',reply:R.advice,exerciseId:id,previous:id?[...(ctx.active?.exercises.findLast?.(e=>e.id===id)?.sets.filter(s=>s.done)||[]),...historySets(ctx,id)].slice(-3):[]};
  }
  if(re('offTopic').test(str)||(re('question').test(str)&&!tokens.some(t=>t.n!=null)))return {kind:'refuse',reply:R.refuse};
@@ -588,7 +589,12 @@ function parseCore(text,ctx={}){
   if(wasWeight&&v.weight==null&&v.reps!=null&&!tk.some(t=>unitOf(t))){changes.weight=v.reps;delete changes.reps;}
   if(v.warmup!=null&&(!Object.keys(changes).length||/(^| )это был/.test(st)))changes.type=v.warmup?'warmup':'main';   // «это была разминка»
   // «не жим, а присед», «нет, жим 80 на 8» после приседа: подход переезжает в названное упражнение
-  const ai=tk.findIndex(t=>t.t==='а'),named=namedId(ai>0?tk.slice(ai+1):tk,ctx,(changes.weight??last?.weight)>0);
+  const ai=tk.findIndex(t=>t.t==='а');let named=namedId(ai>0?tk.slice(ai+1):tk,ctx,(changes.weight??last?.weight)>0);
+  // «не штанги, гантели» без слова «жим» — то же движение с другим снарядом, если оно есть в справочнике (22.12.2026)
+  if(cur&&/^(?:barbell|dumbbell)-/.test(cur.id)&&(!named||named===cur.id)){
+   const no=/(?:^| )не (?:на |с |со )?(штанг|гантел)/.exec(st)?.[1],want=no==='штанг'&&/гантел/.test(st)?'dumbbell':no==='гантел'&&/штанг/.test(st)?'barbell':null;
+   const id=want&&cur.id.replace(/^(?:barbell|dumbbell)/,want);if(id&&id!==cur.id&&lib(ctx,id))named=id;
+  }
   // «я ходила час пятнадцать» после скандинавской ходьбы — то же занятие общим словом, подход не переезжает (22.12.2026)
   const wide=named&&cur&&same(named,cur.id)&&!anyStem(tk,['штанг','гантел','гир','тренажер','смит'])&&(named==='walking'||W().exercises.some(x=>x.id===named&&x.general));
   const move=named&&cur&&named!==cur.id&&!wide?named:null;
@@ -596,6 +602,7 @@ function parseCore(text,ctx={}){
   if(move&&/(?:^| )(?:оба|обоих|обе|все|всех|всё)(?: \S+)? (?:подход\S*|сет\S*)|(?:^| )(?:везде|все подходы|всё упражнение)(?= |$)/.test(st))return {kind:'replaceExercise',fromId:cur.id,toId:move};
   // «не штанги, гантели, 24 каждая» после двух подходов: названо другое упражнение, числа — те же — меняется всё упражнение
   if(move&&(cur.sets||[]).filter(x=>x.done).length>1&&Object.values(changes).every(val=>['weight','reps','seconds','distance'].some(k=>last&&last[k]===val)))return {kind:'replaceExercise',fromId:cur.id,toId:move};
+  if(move&&last)for(const k of ['weight','reps','seconds','distance'])if(changes[k]!=null&&['weight','reps','seconds','distance'].some(z=>last[z]===changes[k]))delete changes[k];   // «гантели, 24 каждая» — то же число
   if(Object.keys(changes).length===1&&!explicitUnit&&!wasWeight&&changes.type==null&&!move){
    const val=Object.values(changes)[0];return at({kind:'edit',target:'last',value:val});                     // поле — ближайшее по величине
   }

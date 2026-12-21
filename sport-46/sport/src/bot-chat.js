@@ -271,10 +271,10 @@
    case 'record':{
     if(!action.exerciseId||action.needs==='exercise'){pending={field:'exercise',values:action.sets?.[0]||{}};bubble(r.askExercise);return;}
     remember();pending=null;
-    const sets=record(action);let next=action.next;lastRec=next?null:{exerciseId:action.exerciseId,count:sets.length};
-    while(next){if(next.kind==='record')sets.push(...record(next));else change(next,context());next=next.next;}
+    const sets=record(action),lines=[[action,sets]];let next=action.next;lastRec=next?null:{exerciseId:action.exerciseId,count:sets.length};
+    while(next){if(next.kind==='record')lines.push([next,record(next)]);else change(next,context());next=next.next;}
     persist();render();fold(true);
-    const box=bubble(action.dropLast?'Исправлено':'Записано');line(box,BOT.confirmLine(action,context(),sets));
+    const box=bubble(action.dropLast?'Исправлено':'Записано');for(const [a,w] of lines)line(box,BOT.confirmLine(a,context(),w));   // у каждого упражнения своя строка (22.12.2026)
     if(action.weightFromPast)hint(box,'Вес — как в прошлый раз.');
     withUndo(box,'Отменить');
     if(action.ask){
