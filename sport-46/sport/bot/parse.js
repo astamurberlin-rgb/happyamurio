@@ -30,7 +30,7 @@ function numbers(){
 }
 function clean(text){
  let s=String(text||'').toLowerCase().replaceAll('ё','е');
- s=s.replace(/\d+(?:,\d+){2,}/g,m=>m.replaceAll(',',' ')).replace(/(\d),(\d)/g,'$1.$2').replace(/(\d+):(\d\d)(?!\d)/g,'$1 мин $2 сек');                       // «планка 1:30», «бег 27:30"
+ s=s.replace(/\d+(?:,\d+){2,}/g,m=>m.replaceAll(',',' ')).replace(/(\d),(\d)/g,'$1.$2').replace(/(\d+):(\d\d):(\d\d)(?!\d)/g,(m,h,mi,se)=>(Number(h)*60+Number(mi))+' мин '+se+' сек').replace(/(\d+):(\d\d)(?!\d)/g,'$1 мин $2 сек');   // «бег 10 км за 1:04:30» — 64 мин 30 сек (20.12.2026)                       // «планка 1:30», «бег 27:30"
  // «3х10 60»: один крестик, слева до 10 и есть ещё число — подходы × повторы; иначе «60х10» — вес × повторы
  const cross=s.match(/\d+(?:\.\d+)?\s*[x×х*]\s*\d+/g)||[];
  if(cross.length===1&&parseFloat(cross[0])<=10)   // «5х5» — пять подходов по 5, вес прошлый (Астамур 12.12.2026)
@@ -38,6 +38,7 @@ function clean(text){
  s=s.replace(/(\d)\s*[x×х*]\s*(\d)/g,'$1 на $2');
  s=s.replace(/\+\s*(\d)/g,'плюс $1');
  s=s.replace(/(\d)([а-я])/g,'$1 $2').replace(/([а-я])(\d)/g,'$1 $2');
+ s=s.replace(/(^|\s)(?<!\d\s)час(?=\s|$)/g,'$11 час');   // «бег 10 км за час четыре минуты» — 1 час (20.12.2026)
  s=s.replace(/\.(?!\d)/g,' ¦ ').replace(/[,;]/g,' ¦ ').replace(/[^а-яa-z0-9.\s¦-]/g,' ').replace(/(^|\s)-|-(\s|$)/g,' ').replace(/\s+/g,' ').trim();
  // ошибки распознавания и устойчивые обороты — из словаря, сначала длинные
  const fixes=Object.entries(W().fixes).sort((a,b)=>b[0].length-a[0].length);
