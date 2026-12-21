@@ -4097,7 +4097,7 @@ document.getElementById('mlSug').addEventListener('click',function(e){
 document.getElementById('mlMic').addEventListener('click',function(){
   if(REC){ stopRec(); return }
   if(TA.value.trim()){ sendText(); return }
-  startRec();
+  TA.focus();   /* голос — только с большой кнопки микрофона: на текст бот отвечает текстом (Астамур 21.12.2026) */
 });
 document.getElementById('mlCam').addEventListener('click',function(){ if(REC) stopRec(); PH.click() });
 

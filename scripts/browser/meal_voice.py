@@ -54,7 +54,11 @@ with sync_playwright() as p:
     ctx, page, ok = meal_page(b, FAKE)
     check("вход", ok)
     check("голос подключён", page.evaluate("()=>typeof MealVoice!=='undefined'"))
+    # пустое поле — «Отправить» ставит курсор в поле, голос не включается: голос только с большой кнопки (Астамур 21.12.2026)
     page.click("#mlMic")
+    page.wait_for_timeout(300)
+    check("пустое «Отправить» — курсор в поле, без «Слушаю» и без микрофона", page.evaluate("()=>!MealVoice.on()&&!(window.__said||[]).length&&!(window.__srs||[]).length&&document.activeElement===TA"))
+    page.click("#fab")
     wait_for(page, lambda: page.evaluate(LAST_SR), 5, 50)
     STAGE = "()=>document.getElementById('mlText').placeholder"
     check("микрофон: «Слушаю.» вслух и распознавание включено", page.evaluate("()=>window.__said[0]") == "Слушаю." and page.evaluate(LAST_SR))
@@ -94,13 +98,13 @@ with sync_playwright() as p:
     page.wait_for_timeout(2600)
     check("«хватит» выключает разговор", page.evaluate("()=>!document.body.classList.contains('rec')&&!MealVoice.on()"))
     # «Стоп» кнопкой
-    page.click("#mlMic")
+    page.click("#fab")
     wait_for(page, lambda: page.evaluate(LAST_SR), 5, 100)
     page.click("#mlMic")
     page.wait_for_timeout(200)
     check("«Стоп» кнопкой выключает разговор", page.evaluate("()=>!document.body.classList.contains('rec')&&!MealVoice.on()"))
     # две паузы без слов
-    page.click("#mlMic")
+    page.click("#fab")
     for _ in range(2):
         wait_for(page, lambda: page.evaluate(LAST_SR), 5, 100)
         page.evaluate("()=>{const r=window.__srs[window.__srs.length-1];r.ended=true;r.onend&&r.onend()}")
@@ -108,18 +112,18 @@ with sync_playwright() as p:
     check("две паузы без слов — разговор выключен и сказано почему", page.evaluate("()=>!MealVoice.on()&&D.msgs.some(m=>/две паузы без слов/.test(m.html||''))"))
     # телефон не даёт распознавание
     page.evaluate("()=>{window.__srDeny=true}")
-    page.click("#mlMic")
+    page.click("#fab")
     page.wait_for_timeout(400)
     check("распознавание недоступно: подсказка про микрофон клавиатуры", page.evaluate("()=>!MealVoice.on()&&D.msgs.some(m=>/микрофон клавиатуры/.test(m.html||''))"))
     k = page.evaluate("()=>window.__srs.length")
-    page.click("#mlMic")
+    page.click("#fab")
     page.wait_for_timeout(300)
     check("дальше микрофон сразу ставит курсор в поле", page.evaluate("(k)=>window.__srs.length===k&&document.activeElement===TA&&!MealVoice.on()", k))
     ctx.close()
 
     # браузер без распознавания — микрофон как раньше
     ctx, page, ok = meal_page(b, FAKE + NO_SR)
-    page.click("#mlMic")
+    page.click("#fab")
     page.wait_for_timeout(300)
     check("без распознавания: микрофон ставит курсор, как раньше", page.evaluate("()=>typeof MealVoice==='undefined'&&document.activeElement===TA&&!document.body.classList.contains('rec')"))
     ctx.close()
