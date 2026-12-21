@@ -39,8 +39,8 @@ for (const page of pages) {
     await check(match[2], page);}
 }
 // Адреса в странице относительные (25.11.2026): одна сборка работает и на github.io/happyamurio/, и на amurio.app/.
-const library='../assets/sport-icons/v1/';
-const catalog = JSON.parse(await readFile(new URL('../assets/sport-icons/v1/catalog.json', repo), 'utf8'));
+const library='../assets/sport-icons/v2/';
+const catalog = JSON.parse(await readFile(new URL('../assets/sport-icons/v2/catalog.json', repo), 'utf8'));
 assert.ok(catalog.length>=85,'Existing icon catalog retained');
 assert.equal(new Set(catalog.map(item => item.id)).size, catalog.length);
 const built = await readFile(new URL('index.html', repo), 'utf8');

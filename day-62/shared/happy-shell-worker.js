@@ -43,8 +43,22 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const previous of await caches.keys())if(previous.startsWith(prefix)&&previous!==name)await caches.delete(previous);
  await self.clients.claim();
 })()));
+/* 21.12.2026, ускорение: общие картинки выпусков лежат вне папки выпуска, в неизменяемых папках с номером
+   (assets/sport-icons/v2/, assets/exercise-media/v1/). Раньше их держал только кэш браузера на 10 минут, потом каждая
+   иконка проверялась по сети, а без сети не показывалась. Теперь — сначала копия на устройстве, сеть только в первый раз.
+   Копия общая для выпусков и при смене версии не удаляется: файлы по этим адресам не меняются. */
+const ASSETS='happy-assets:v1';
+const assetPath=/\/assets\/(?:sport-icons|exercise-media)\/v\d+\/[^?]+\.(?:webp|png|jpe?g)$/i;
+function assetUrl(url){return url.origin===scope.origin&&assetPath.test(url.pathname)&&!url.search}
+async function fromAssets(request){
+ const cache=await caches.open(ASSETS),hit=await cache.match(request);if(hit)return hit;
+ const response=await fetch(request);
+ if(response.ok&&response.type==='basic')cache.put(request,response.clone()).catch(()=>{});
+ return response;
+}
 self.addEventListener('fetch',event=>{
  const request=event.request,url=new URL(request.url);
+ if(request.method==='GET'&&assetUrl(url)){event.respondWith(fromAssets(request));return}
  if(request.method!=='GET'||url.origin!==scope.origin||url.pathname.endsWith('/sw.js'))return;
  const navigate=request.mode==='navigate';
  // Включая адреса возврата Google: запрос с параметрами не сохраняется и не подменяется.
