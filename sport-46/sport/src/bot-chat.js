@@ -40,9 +40,10 @@
    const box=document.createElement('div');box.className='sc-msg sc-mine sc-pic';const img=document.createElement('img');img.alt='Фото';img.src=URL.createObjectURL(f);box.append(img);thread.append(box);clear.hidden=false;
    img.onload=()=>{thread.scrollTop=thread.scrollHeight;};
    bubble('Фото осталось в переписке. Подход скажи или напиши словами, например «присед 60 на 10».');});
-  // свой текст — отправить; пустое поле — запись голосом (как в Meal), где речь не распознаётся — курсор в поле
+  // свой текст — отправить; пустое поле — курсор в поле. Голос — только с кнопки микрофона в доке: на текст бот отвечает текстом
+  // (Астамур 21.12.2026: после отправки текста чат вслух говорил «Слушаю» и писал «Нет доступа к микрофону»)
   form.addEventListener('submit',ev=>{ev.preventDefault();const t=field.value.trim();
-   if(!t){const v=window.SportBotVoice;if(v?.can()&&!v.on()){field.blur();v.start();}else field.focus();return;}
+   if(!t){field.focus();return;}
    field.value='';field.dispatchEvent(new Event('input',{bubbles:true}));say(t);});
   kb();
   root.querySelector('[data-sc-close]').addEventListener('click',close);
@@ -155,7 +156,7 @@
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
   const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets}))}:null;
   const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs};
+  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastStatus:window.SportBotExtra?.lastStatus?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
  function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
@@ -232,20 +233,21 @@
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.();   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
   if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
-  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(text,action.kind!=='help'))return;
+  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(text,action.kind!=='help',action.question))return;   // question — вопрос о технике с названием упражнения (bot/commands-s11.js)
   answer(action,ctx);
  }
  /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
     вопросы. Знание — ответ с источниками; нет знания, а фраза — вопрос: записи нет, ответ модели (если страница её дала) или
     «пока не знаю». Ответ модели кладётся текстом на место «Ищу ответ…». */
- function know(text,gapOk){
+ function know(text,gapOk,asked){
   const K=window.HappyKnow;if(!K)return false;
   const k=K.answer(text,'sport');
   if(k){const box=bubble([k.title].concat(k.lines).join('\n'));if(k.sources.length)hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
-  if(!gapOk||!K.isQuestion(text,true))return false;
+  if(!gapOk||!(asked||K.isQuestion(text,true)))return false;
   let box=null;
   const first=K.gap(text,'sport',r=>{if(!box)return;box.textContent=r.lines.join('\n');if(r.sources&&r.sources.length)hint(box,r.sourcesWord+': '+r.sources.map(s=>s.t).join('; '));if(r.note)hint(box,r.note);box.classList.remove('sc-live');thread.scrollTop=thread.scrollHeight;});
   box=bubble(first.lines.join('\n'));if(first.wait)box.classList.add('sc-live');
@@ -363,7 +365,7 @@
  /* для src/bot-extra-*.js: те же облачка, кнопки и «Отменить», что у записи подходов */
  function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});return b;}
  const ui={bubble,line,hint,button,choices,lockChoices,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
-  save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;}};
+  save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;},answer:a=>answer(a,context())};
 
  /* микрофон в нижнем меню открывает чат (вместо листа «Записать словами»); открытый чат — курсор в поле */
  document.addEventListener('click',ev=>{
