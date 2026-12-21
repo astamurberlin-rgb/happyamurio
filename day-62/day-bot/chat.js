@@ -216,6 +216,59 @@
     next();
   }
 
+  /* Личные слова (more-words.js, схема Астамура 18–19.12.2026): фразу с «выпил», «принял», «отметь» бот не понял —
+     спрашивает кнопками, какой тег (лекарства и теги идущей части дня первыми), отмечает и предлагает «Запомнить?».
+     Второй такой же выбор подряд запоминается сам, с «Забыть». Общие слова («таблетку») не запоминаются. */
+  function unknownTag(date, result, sections) {
+    const said = result.said || '', W = typeof DayMyWords !== 'undefined' ? DayMyWords : null;
+    const k = W && W.keyOf(said);
+    const scope = result.location ? [result.location] : sections;
+    const rows = scope.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
+    if (!k || !rows.length) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    const nowKey = result.location ? null : nowSectionKey(date, sections);
+    const med = r => doseTag([{tags:[r.tag]}]) ? 1 : 0, here = r => r.section.k === nowKey ? 1 : 0;
+    const order = rows.map((r, i) => ({r, i})).sort((a, b) => med(b.r) - med(a.r) || here(b.r) - here(a.r) || a.i - b.i).map(x => x.r);
+    const targets = new Map();
+    for (const r of order) { if (!targets.has(r.tag)) targets.set(r.tag, []); targets.get(r.tag).push(r); }
+    const names = [...targets.keys()].slice(0, 6);
+    const owner = DayData.account.current()?.uid;
+    const pick = tag => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      let learn = null;
+      try { learn = W.picked(said, [tag]); } catch (e) { learn = null; }
+      W.remember(said, [tag]);
+      const after = !learn ? null : learn.auto ? () => ({
+        note:'Ты второй раз так выбираешь — запомнил: «' + learn.w + '» — это ' + W.quote(learn.tags) + '.',
+        undo:() => { try { learn.undo(); } catch (e) { return null; } return 'Слово «' + learn.w + '» не запомнено.'; },
+        box:box => button(box, 'Забыть', () => { try { learn.undo(); bubble('Забыл «' + learn.w + '». Отметка осталась.'); } catch (e) { bubble(e.message); } })
+      }) : () => ({
+        note:'Запомнить «' + learn.w + '» как ' + W.quote(learn.tags) + '?',
+        box:box => {
+          let done = false;
+          const yes = () => { if (done) return; done = true; try { const memo = W.put(learn.key, learn.w, learn.tags);
+            undoButton(bubble('Запомнил: «' + learn.w + '» — это ' + W.quote(learn.tags) + ', только для тебя. В следующий раз отмечу сразу.'), [memo], 'Отменено · слово не запомнено'); }
+            catch (e) { bubble(e.message); } };
+          const no = () => { if (done) return; done = true; try { W.refuse(learn.key, learn.w); } catch (e) {} bubble('Хорошо, «' + learn.w + '» не запоминаю.'); };
+          button(box, 'Запомнить', yes);
+          button(box, 'Не запоминать', no);
+          const opts = [{name:'Запомнить', also:['да', 'запомни', 'ага'], run:yes}, {name:'Не запоминать', also:['нет', 'не надо'], run:no}];
+          pending = opts;
+        }
+      });
+      chooseTags(date, {groups:[{choices:targets.get(tag)}], badTime:result.badTime}, sections, after);
+    };
+    const dose = DaySpeech.clean(said).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w));
+    const day = date === todayISO() ? '' : ruDate(date) + ' · ';
+    ask(day + (dose ? DayScaleWords.dose.which : 'Не понял, какой тег отметить. Выбери:'),
+      names.map(name => ({name, run:() => pick(name)})).concat([{name:'Не отмечать', run:() => bubble('Хорошо, фраза осталась в чате.')}]));
+    pending.reply = text => {
+      const hit = names.filter(t => DaySpeech.clean(t) === DaySpeech.clean(text));
+      if (hit.length !== 1) return false;
+      pick(hit[0]);
+      return true;
+    };
+  }
+
   // Единственный тег-препарат человека в этих разделах; нет или несколько разных — null.
   function doseTag(scope) {
     const rows = scope.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
@@ -272,7 +325,7 @@
       return;
     }
     if (result.prompt) { bubble(result.prompt); return; }
-    if (result.unknown) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    if (result.unknown) { unknownTag(date, result, sections); return; }
     const picked = [];
     function next(index) {
       if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
@@ -289,6 +342,7 @@
           line.textContent=text;
           box.append(line);
         }
+        if (more?.box) more.box(box);   // личные слова: «Запомнить?» под отметкой (more-words.js)
         if (receipt.undo) button(box,'Отменить',() => {
           try {
             receipt.undo(); box.textContent='Отменено · '+ruDate(date);
