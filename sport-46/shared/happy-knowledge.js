@@ -3,11 +3,11 @@
    госорганов здравоохранения и страховых для населения, научные обзоры — подкрепление. Данные — shared/happy-knowledge-ru.js
    (HappyKnowledgeData), источники каждого ответа там же; документ источников — bot-libraries/knowledge/README.md.
    Бот берёт из базы только один, самый подходящий к вопросу ответ, а не всё подряд. Вопрос о знаниях без ответа в базе
-   бот записывает в список (misses) на этом устройстве: по нему базу и правила учат дальше (Haiku — после экрана согласия).
+   бот записывает в список (misses) в дневнике аккаунта: по нему базу и правила учат дальше (Haiku — после экрана согласия).
    Только чтение: записей человека модуль не читает и не пишет. — Claude · 21.12.2026 */
 (function (root) {
   'use strict';
-  const MISS_KEY = 'happy-knowledge-misses', MISS_MAX = 300;
+  const MISS_KEY = 'happy-knowledge-misses', MISS_MAX = 300;   // MISS_KEY — прежнее место в браузере, только для переезда
   const norm = s => ' ' + String(s == null ? '' : s).toLowerCase().replace(/ё/g, 'е')
     .replace(/[«»"„“”!?.,;:()…\-–—]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
   const tokens = t => t.trim().split(' ').filter(Boolean);
@@ -114,20 +114,21 @@
     if (e.rec && W.recHere) text += '\n' + (e.rec[0] === opts.app ? W.recHere.replace('%s', e.rec[1]) : W.recThere.replace('%a', W.apps[e.rec[0]]).replace('%s', e.rec[1]));
     return {id: e.id, kind: e.med ? 'med' : 'fact', med: !!e.med, text, rec: e.rec || null, sources: sources(e)};
   }
-  /* Вопрос о знаниях, на который в базе ответа нет: в список на устройстве, чтобы потом научить базу и правила. */
+  /* Вопрос о знаниях, на который в базе ответа нет: в список, чтобы потом научить базу и правила.
+     Список — личный: лежит в дневнике аккаунта (приложение подключает его через useStore), а не в общей памяти
+     браузера, где его видел бы другой профиль на этом устройстве (21.12.2026). Без useStore — только в памяти страницы. */
+  let memory = [], store = null;
+  function useStore(s) { store = s && typeof s.read === 'function' && typeof s.write === 'function' ? s : null; }
+  function misses() { try { const l = store ? store.read() : memory; return Array.isArray(l) ? l.slice() : []; } catch (e) { return []; } }
   function miss(raw, app) {
     if (!isQuestion(raw)) return false;
-    try {
-      const ls = root.localStorage; if (!ls) return false;
-      const list = JSON.parse(ls.getItem(MISS_KEY) || '[]');
-      list.push({at: new Date().toISOString(), app: app || '', said: String(raw).slice(0, 300)});
-      ls.setItem(MISS_KEY, JSON.stringify(list.slice(-MISS_MAX)));
-      return true;
-    } catch (e) { return false; }
+    const list = misses();
+    list.push({at: new Date().toISOString(), app: app || '', said: String(raw).slice(0, 300)});
+    const next = list.slice(-MISS_MAX);
+    try { if (store) store.write(next); else memory = next; return true; } catch (e) { return false; }
   }
-  function misses() { try { return JSON.parse(root.localStorage.getItem(MISS_KEY) || '[]'); } catch (e) { return []; } }
   // Вопрос о знаниях, похожий на запись («как недосып влияет на подходы?»): записывать нельзя, это вопрос.
   const knowledgeAsk = raw => isQuestion(raw) && !ownData(norm(raw)) && (/\?\s*$/u.test(String(raw).trim()) || STRONG.test(norm(raw)) || / (?:как|почему|зачем|сколько нужно|что лучше) /u.test(norm(raw)));
 
-  root.HappyKnowledge = {answer, find, miss, misses, isQuestion, knowledgeAsk, emergency, version: () => D().v};
+  root.HappyKnowledge = {answer, find, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, knowledgeAsk, emergency, version: () => D().v};
 })(typeof window !== 'undefined' ? window : globalThis);
