@@ -74,12 +74,14 @@
     let best = null, top = -1;
     for (const e of D().E) {
       if (!e.need.length) continue;
+      if (e.not && group(e.not, text, list)) continue; // тревога и боль в сердце: про дыхание тут не отвечаем
       const hit = e.need.filter(g => group(g, text, list)).length;
       if (!hit) continue;
       let sim = 0; for (const s of own) if (I.docs.get(e.id).has(s)) sim += I.idf(s);
       // Все ворота — уверенно; часть ворот — только если слов с вопросом и примерами общих много.
       // Часть ворот — только у явного вопроса («?», «как», «почему»…) и при многих общих словах; «итог дня норм» — запись.
-      if (hit < e.need.length && (!sure || sim < MIN_SIM * (e.need.length - hit))) continue;
+      // all — только при всех воротах: «стоит ли бросить X» не о кофе, если кофе не назван (22.12.2026).
+      if (hit < e.need.length && (e.all || !sure || sim < MIN_SIM * (e.need.length - hit))) continue;
       if (sim < MIN_ANY) continue;   // мало общих слов с вопросом и примерами — лучше честное «не знаю», чем соседний ответ
       const also = (e.also || []).filter(g => group(g, text, list)).length;
       const score = sim + also * 1.5 + hit * 2 - (e.need.length - hit) * 3;
@@ -87,6 +89,8 @@
     }
     return best;
   }
+  // Лучший ответ прошёл все свои ворота, а не только часть: для вопроса с симптомом годится лишь такой (22.12.2026).
+  function exact(raw) { const e = find(raw), text = norm(raw), list = tokens(text); return !!e && e.need.every(g => group(g, text, list)); }
   function emergency() {
     const E = D().emergency || {};
     let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) { z = ''; }
@@ -136,5 +140,5 @@
   // Вопрос о знаниях, похожий на запись («как недосып влияет на подходы?»): записывать нельзя, это вопрос.
   const knowledgeAsk = raw => isQuestion(raw) && !ownData(norm(raw)) && (/\?\s*$/u.test(String(raw).trim()) || STRONG.test(norm(raw)) || / (?:как|почему|зачем|сколько нужно|что лучше) /u.test(norm(raw)));
 
-  root.HappyKnowledge = {answer, find, crisis, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, knowledgeAsk, emergency, version: () => D().v};
+  root.HappyKnowledge = {answer, find, exact, crisis, miss, misses, useStore, LEGACY_MISS_KEY: MISS_KEY, isQuestion, knowledgeAsk, emergency, version: () => D().v};
 })(typeof window !== 'undefined' ? window : globalThis);
