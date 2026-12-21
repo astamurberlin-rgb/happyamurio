@@ -1,5 +1,6 @@
 /* Happy Meal 33 · работа без интернета: копия файлов этого выпуска на устройстве.
-   Сначала сеть — в сети всегда свежие файлы, копия только обновляется; нет сети — копия.
+   С 21.12.2026 сначала копия: страница и файлы с ?v= — с устройства, сайт сверяется в фоне (refresh), новая версия —
+   со следующего открытия. Раньше было «сначала сеть» и каждое открытие ждало около ста ответов сайта.
    Картинки выпуска (обложки, магазин, иконки) — сначала из копии: внутри выпуска они не меняются, а с новой версией
    копия собирается заново (VERSION). Без этого «Сборники» на мобильной сети каждый раз заново качали все картинки.
    Только файлы внутри meal-34/ этого сайта: облако, каталоги библиотек (их скачивает food-libraries.js),
@@ -24,6 +25,30 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
  for(const k of await caches.keys())if(k.startsWith(PREFIX)&&k!==CACHE)await caches.delete(k);
  await self.clients.claim();
 })())});
+/* 21.12.2026, ускорение (шаг 2, его «Все 7 шагов»): страница и файлы с ?v= открываются из копии сразу, сеть не ждём.
+   В фоне страница сверяется с сайтом (запрос с проверкой: неизменённая приходит коротким ответом 304). Новая страница
+   кладётся в копию только вместе со всеми своими файлами — следующее открытие покажет новую версию целиком, и без сети. */
+function versioned(u){const k=[...u.searchParams.keys()];return k.length===1&&k[0]==='v'&&!!u.searchParams.get('v')}
+let refreshing=null;
+function refresh(){
+ if(refreshing)return refreshing;
+ return refreshing=(async()=>{
+  const c=await caches.open(CACHE),r=await fetch(INDEX,{cache:'no-cache'});
+  if(!r.ok||r.type!=='basic')return;
+  const html=await r.clone().text(),old=await c.match(INDEX);
+  if(old&&await old.text()===html)return;
+  const urls=new Set();
+  for(const m of html.matchAll(/(?:src|href)="([^"#]+)"/g))if(local(m[1]))urls.add(new URL(m[1],SCOPE).href);
+  const got=[];
+  for(const u of urls){
+   if(versioned(new URL(u))&&await c.match(u))continue;
+   const x=await fetch(u,{cache:'no-cache'});if(!x.ok)return;   // недокачанный выпуск в копию не кладём
+   got.push([u,x]);
+  }
+  for(const [u,x] of got)await c.put(u,x);
+  await c.put(INDEX,r);
+ })().catch(()=>{}).finally(()=>{refreshing=null});
+}
 self.addEventListener('fetch',e=>{
  const req=e.request;if(req.method!=='GET')return;
  const url=new URL(req.url);if(url.origin!==self.location.origin||!url.href.startsWith(SCOPE)||url.pathname.endsWith('/sw.js'))return;
@@ -31,7 +56,11 @@ self.addEventListener('fetch',e=>{
  if(req.mode==='navigate'&&(url.searchParams.has('code')||url.searchParams.has('error')))return;
  const picture=/\.(?:jpe?g|png|webp|gif|svg)$/i.test(url.pathname);
  e.respondWith((async()=>{
-  if(picture){const hit=await caches.open(CACHE).then(c=>c.match(req)).catch(()=>null);if(hit)return hit}
+  const c=await caches.open(CACHE).catch(()=>null);
+  if(c&&req.mode==='navigate'&&!url.search&&(url.href===SCOPE||url.href===INDEX)){
+   const page=await c.match(INDEX);if(page){e.waitUntil(refresh());return page}
+  }
+  if(c&&(picture||versioned(url))){const hit=await c.match(req).catch(()=>null);if(hit)return hit}
   try{
    const r=await fetch(req);
    if(r&&r.ok&&r.type==='basic'){const copy=r.clone();caches.open(CACHE).then(c=>c.put(req,copy)).catch(()=>{})}

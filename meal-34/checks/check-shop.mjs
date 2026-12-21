@@ -107,8 +107,11 @@ assert.equal(fetchEvent(SCOPE+'?code=one-use','navigate'),null,'адрес во�
 online=false;const offline=await fetchEvent(SCOPE+'?test=1','navigate');assert.ok(offline,'без сети страница открывается из копии');
 assert.ok(await fetchEvent(SCOPE+'catalog.js?v='+V).catch(()=>null),'без сети скрипт выпуска — из копии');
 online=true;
-// Meal 31.1: картинка выпуска в сети тоже берётся из копии — без запроса; скрипт — по-прежнему сначала из сети
+// Meal 31.1: картинка выпуска в сети тоже берётся из копии — без запроса. 21.12.2026 (ускорение, шаг 2): скрипт с ?v= и
+// сама страница — тоже из копии, без ожидания сети; страница сверяется с сайтом в фоне
 {const before=log.length;const pic=await fetchEvent(SCOPE+'images/desserts.jpg');assert.ok(pic,'картинка отдана');assert.equal(log.length,before,'картинка магазина — из копии, без сети');
- const before2=log.length;await fetchEvent(SCOPE+'catalog.js?v='+V);assert.equal(log.length,before2+1,'скрипт выпуска — сначала из сети');
+ const before2=log.length;await fetchEvent(SCOPE+'catalog.js?v='+V);assert.equal(log.length,before2,'скрипт выпуска — из копии, без сети');
+ const before3=log.length;let bg;let res=null;listeners.fetch({request:{url:SCOPE,method:'GET',mode:'navigate'},respondWith:p=>res=p,waitUntil:p=>bg=p});
+ assert.ok(await res,'страница — из копии');assert.ok(bg,'сверка с сайтом идёт в фоне');await bg;assert.equal(log.length,before3+1,'в сеть — только фоновая сверка страницы');
  for(const u of ['meal-img/cover-tl-2.jpg','meal-img/cover-bf-1.jpg','meal-img/cover-sn-1.jpg','meal-img/cover-dn-1.jpg'])assert.ok(stored.has(SCOPE+u),'картинка магазина сохранена при установке: '+u)}
 console.log('Passed: catalog lists match meal-libraries (uzbek '+P.uzbek.foods.length+', Caucasian from kav '+K.foods.length+', desserts '+P.desserts.foods.length+', sweet preserves '+P.preserves.foods.length+'); shop catalogs with supplements first ('+manifest.libraries.supplements.templateCount+' templates, '+REF+'), covers, test purchase per account, opens on the day; all '+refs.size+' page files present in order; service worker keeps to its release folder, serves the copy offline and shop pictures from the copy.');
