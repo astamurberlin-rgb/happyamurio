@@ -167,7 +167,7 @@
  function restore(snap){state.active=snap.active;lastIndex=snap.lastIndex;persist();if(!state.active&&view==='active')goto('diary');else render();}
  function quiet(){const t=document.querySelector('#toast-root');if(t)t.innerHTML='';}
  function record(action){
-  if(!state.active){startWorkout(null);quiet();}
+  if(!state.active){startWorkout(null);quiet();if(state.active)state.active.botStarted=true;}
   const w=state.active;let ei=-1;
   for(let i=w.exercises.length-1;i>=0;i--)if(w.exercises[i].id===action.exerciseId){ei=i;break;}
   if(ei<0){pickExercise(action.exerciseId);quiet();ei=w.exercises.length-1;}
@@ -190,7 +190,7 @@
  /* запуск тренировки по фразе (Астамур 19.12.2026): тренировка начинается (или берётся идущая), упражнения добавляются,
     подходов столько, сколько назвал (не назвал — как сделал pickExercise по прошлому разу), у каждого названный перерыв */
  function planRun(action){
-  if(!state.active){startWorkout(null);quiet();}
+  if(!state.active){startWorkout(null);quiet();if(state.active)state.active.botStarted=true;}
   const w=state.active;let first=null;const out=[];
   for(const x of action.items){
    pickExercise(x.exerciseId);quiet();const ei=w.exercises.length-1,e=w.exercises[ei];
@@ -215,9 +215,9 @@
   for(const e of state.active.exercises)if(!e.name){e.name=nameOf(e.id);e.phase='main';e.notes='';prepareWorkoutExercise(e,true);}
   lastIndex=model.lastExerciseIndex;return model;
  }
- function lastLine(){
+ function lastLine(index){
   const e=state.active?.exercises[lastIndex??lastDoneIndex()];if(!e)return '';
-  const d=[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
+  const d=index!=null?e.sets.filter(x=>x.done)[index]:[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
  }
  function nextLine(){
   const e=state.active?.exercises[lastIndex??lastDoneIndex()];const s=e?.sets.find(x=>!x.done);
@@ -298,11 +298,14 @@
    }
    case 'edit':case 'copy':case 'remove':case 'nextWeight':{
     if(!state.active){bubble('Тренировка ещё не начата. Скажи подход, например «присед 60 на 10».');return;}
-    const gone=action.kind==='remove'?lastLine():'';remember();const model=change(action,ctx);
+    remember();const model=change(action,ctx);
     if(model.reply&&model.reply!=='Вернуть'){undo.pop();bubble(model.reply);return;}
+    // что убрано: одно значение, несколько последних, подход в названном упражнении (22.12.2026)
+    const rm=model.removed||[],ex=state.active.exercises[lastIndex];
+    const gone=!rm.length||!ex?'':rm.length>1?nameOf(ex.id)+' · '+setsWord(rm.length):BOT.confirmLine({kind:'record',exerciseId:ex.id,sets:rm},context(),rm.map(x=>{const o={type:x.type};for(const k of ['weight','reps','seconds','distance'])o[k]=x[k]>0?x[k]:null;return o;}));
     pending=model.pending||null;persist();render();
     const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
-    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:lastLine());
+    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:lastLine(action.index)+(action.index!=null?' · подход '+(action.index+1):''));
     withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
     return;
    }
@@ -312,6 +315,8 @@
    }
    case 'ask':{
     pending=action.pending||null;const q=bubble(action.question);
+    // «10 или 8?» (проба 12 бесед, 22.12.2026): кнопки — числа, ответ идёт в спрошенное поле
+    if(action.values?.length){const u=pending?.field==='seconds'?' с':'';choices(q,action.values.map(v=>[String(v).replace('.',',')+u,v]),v=>say(String(v)+(u?' секунд':''),String(v).replace('.',',')+u));return;}
     if(action.buttons?.length)choices(q,action.buttons.map(id=>[nameOf(id),id]),(id,label)=>{turn++;lockChoices();bubble(label,true);pending=null;const c={...context(),pending:null,chosenId:id};answer(BOT.parse(action.said,c),c);});
     return;
    }

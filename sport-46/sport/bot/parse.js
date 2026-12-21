@@ -151,8 +151,9 @@ function readValues(tokens,profile,ref,cont){
  const halt=i=>{const b=bare.find(b=>b.i>lastPut&&!used.has(b.i));v.stop=b?Math.min(b.i,i):i;};
  const put=(k,x,i)=>{if(v[k]!=null){halt(i);return false;}v[k]=x;used.add(i);lastPut=i;return true;};
  const before=(i,list)=>{const s=' '+textOf(tokens.slice(0,i));return list.some(p=>s.endsWith(' '+p));};
+ const skip=new Set();
  for(let i=0;i<tokens.length&&v.stop<0;i++){
-  const tok=tokens[i];if(tok.n==null)continue;
+  const tok=tokens[i];if(tok.n==null||skip.has(i))continue;
   const n=tok.n,next=tokens[i+1],prev=tokens[i-1],prev2=tokens[i-2],u=unitOf(next),po=!!prev&&prev.t==='по';
   if(stemAt(next,D.notCount||[]))continue;                                                                    // «одну руку», «двумя гантелями» — не повторы
   const each=po&&prev2&&prev2.n==null&&/^(гантел|гир|блин)/.test(prev2.t)&&v.weight==null;                     // «гантели по 16»
@@ -168,8 +169,12 @@ function readValues(tokens,profile,ref,cont){
    if(u==='reps'){put('reps',n,i);continue;}
    if(u==='km'){put('distance',Math.round(n*1000),i);continue;}
    if(u==='m'){put('distance',n,i);continue;}
-   if(times.has(u)||(v.seconds!=null&&!times.size)){halt(i);break;}                                            // «40 секунд, 35 секунд» — два подхода
-   times.add(u);v.seconds=(v.seconds||0)+Math.round(n*(u==='min'?60:u==='hour'?3600:1));used.add(i);lastPut=i;continue;
+   const rank={hour:3,min:2,sec:1};
+   if(times.has(u)||(v.seconds!=null&&!times.size)||[...times].some(x=>rank[x]<=rank[u])){halt(i);break;}   // «1 час 40 минут, то есть 100 минут» — второе время, не сумма                                            // «40 секунд, 35 секунд» — два подхода
+   times.add(u);v.seconds=(v.seconds||0)+Math.round(n*(u==='min'?60:u==='hour'?3600:1));used.add(i);lastPut=i;
+   // «час десять», «1 час 15» — минуты без слова «минут»
+   const mm=tokens[i+2];if(u==='hour'&&mm&&mm.n!=null&&Number.isInteger(mm.n)&&mm.n<60&&!unitOf(tokens[i+3])){v.seconds+=mm.n*60;times.add('min');used.add(i+2);lastPut=i+2;skip.add(i+2);}
+   continue;
   }
   if(prev&&unitOf(prev)==='reps'&&!(prev2&&prev2.n!=null)){put('reps',n,i);continue;}                          // «раз двенадцать», «штук 8»
   if(prev&&before(i,D.weightBefore)&&!before(i,D.bodyweight)){if(prev.t==='плюс')v.added=true;put('weight',n,i);continue;}   // «с 60», «плюс 20», «с весом 15»
@@ -286,6 +291,17 @@ function preferContext(ctx,found,v){
 }
 
 /* ---------- Разбор ---------- */
+const num=n=>String(n).replace('.',',');
+// «10 или 8», «десять наверное или восемь», «6 а может 5», «6 а мож 5»: два числа, между ними «или/либо/может» и не больше трёх слов
+function altNumbers(tokens){
+ const ALT=new Set(['или','либо','может','мож','можеть']);
+ for(let i=0;i<tokens.length;i++){if(tokens[i].n==null)continue;
+  for(let j=i+1;j<tokens.length&&j<=i+4;j++){
+   if(tokens[j].n!=null){const mid=tokens.slice(i+1,j);if(mid.some(t=>ALT.has(t.t))&&mid.every(t=>t.n==null))return {i,j,a:tokens[i].n,b:tokens[j].n};break;}
+  }
+ }
+ return null;
+}
 // Номер скорой по стране телефона: часовой пояс → номер из словаря, иначе 112.
 function emergency(zone){
  const E=W().emergency||{};let z=zone;
@@ -294,7 +310,58 @@ function emergency(zone){
  const prefix=Object.keys(E).filter(k=>k.endsWith('/')&&z.startsWith(k)).sort((a,b)=>b.length-a.length)[0];
  return prefix?E[prefix]:'112';
 }
+/* Живая речь вокруг записи (проба 12 бесед, 22.12.2026). Цитата ответа бота в кавычках — не новые числа («что значит «5:00»?»);
+   «хотел 5 подходов, но сдох» — план, а не сделанное. */
+function spoken(text){
+ let t=String(text||'');
+ // «Было 160 минут? Я шла 1 час 40 минут» — числа в вопросе переспрашивают бота, числа в утверждении — то, что было
+ const parts=t.split(/(?<=[?!])\s+|(?<=\.)\s+(?=[А-ЯЁA-Z])/),digit=x=>/\d/.test(x);
+ if(parts.length>1&&parts.some(x=>/\?\s*$/.test(x)&&digit(x))&&parts.some(x=>!/\?\s*$/.test(x)&&digit(x)))t=parts.filter(x=>!(/\?\s*$/.test(x)&&digit(x))).join(' ');
+ return t.replace(/«[^«»]*\d[^«»]*»|"[^"]*\d[^"]*"|“[^”]*\d[^”]*”/g,' ')
+  .replace(/(?:^|[\s,.;])(?:хотел[аи]?|планировал[аи]?|собирал(?:ся|ась|ись)|думал[аи]?|по плану было)\s[^.,;!?]*/gi,' ')
+  // «пять с чем-то километров» — пять километров
+  .replace(/\s+с\s+(?:чем-то|чем то|хвостиком|копейками|небольшим|лишним)(?=[\s,.!?]|$)/gi,' ')
+  // «с 10:00 до 11:25», «вышли в 10:00» — часы на циферблате, не время подхода
+  .replace(/(?:^|\s)(?:с|от)\s+\d{1,2}[:.]\d\d\s+(?:до|по)\s+\d{1,2}[:.]\d\d/gi,' ')
+  // «10 минут мы стояли у воды» — остановка, не ходьба
+  .replace(/\d+(?:[.,]\d+)?\s*(?:минут\S*|мин\.?)\s+(?:мы\s+|я\s+)?(?:стоял\S*|постоял\S*|ждал\S*|отдыхал\S*|сидел\S*|останавлив\S*)/gi,' ')
+  // «ходьба была одна», «одна прогулка» — не число подхода
+  .replace(/(?:^|\s)(?:был[аио]?\s+|всего\s+|только\s+)?(?:одн[аоуи]|один)\s+(?=(?:прогулк|запис|тренировк|маршрут|ходьб)\S*)/gi,' ').replace(/(?:был[аио]?)\s+(?:одн[аоуи]|один)(?=[\s,.:;!?]|$)/gi,' ');
+}
+const ASKED=/\?|(?:^|\s)(?:подожди(?:те)?|погоди(?:те)?|что значит|в смысле|почему|разве)(?=\s|$|[,.!?])/i;
+/* После разбора (проба 12 бесед, 22.12.2026): вопрос и переспрос ничего не пишут молча.
+   1. Вопрос с числами, когда тренировка не идёт, не начинает новую («почему «10 с»? мы ходили 1 час 15»), кроме просьбы записать.
+   2. Вопрос о сне и отдыхе — к знаниям, не упражнение «Отдых».
+   3. Точная фраза сразу после неточной по тому же упражнению заменяет неточный подход («5 с чем-то км» → «5,4 км 58 минут»);
+      так же переспрос с числами («подождите, что значит 5:00? … 5,4 км и 58 минут»).
+   4. Переспрос, который бот не разобрал, — показать, что записано, а не «скажи 80 на 8». */
 function parse(text,ctx={}){
+ if(ctx.spoken)return parseCore(text,{...ctx,said:text});                 // кусок фразы (две записи, переспрос) — командам тоже кусок
+ const asked=ASKED.test(String(text||'')),ask=/(?:^|\s)(?:запиш\S*|записать|можете|можешь|можно)(?=\s|$|[,.!?])/i.test(String(text||''));
+ const r=parseCore(text,ctx),R=W().replies,show=()=>({kind:'s10_status',what:ctx.active?'done':'summary',exerciseId:null,meta:true});
+ if(!asked)return incomplete(r,ctx)?replaceLast(r):r;
+ if(r.kind==='ask'&&r.question===R.askAgain)return show();
+ if(r.kind==='notFound')return {kind:'refuse',reply:R.refuse,question:true};
+ if(r.kind==='record'&&r.exerciseId==='rest')return {kind:'refuse',reply:R.refuse,question:true};
+ if((r.kind==='record'||r.kind==='plan')&&!ctx.active&&!ask)return show();
+ if(r.kind==='record'&&ctx.active&&!r.next){
+  const cur=currentExercise(ctx);
+  if(cur&&same(cur.id,r.exerciseId)&&lastDoneSet(cur))return r.sets.length===1?replaceLast(r):show();
+ }
+ return r;
+}
+// «ходьба» после «скандинавской ходьбы», «жим» после «жима гантелей» — то же занятие, если группа одна
+const same=(a,b)=>a===b||(!!groupOf(a)&&groupOf(a)===groupOf(b));
+function replaceLast(r){const changes={};for(const k of ['weight','reps','seconds','distance']){const v=r.sets[0][k];if(v!=null)changes[k]=v;}return {kind:'edit',target:'last',changes,replaced:true};}
+// прошлый подход того же упражнения неполный (нет повторов, нет расстояния), а новая фраза даёт недостающее — это уточнение
+function incomplete(r,ctx){
+ if(r.kind!=='record'||r.next||r.sets.length!==1||r.fromLast||!ctx.active)return false;
+ const cur=currentExercise(ctx),last=lastDoneSet(cur);if(!cur||!same(cur.id,r.exerciseId)||!last)return false;
+ const x=r.sets[0],m=metricsOf(lib(ctx,cur.id)?.profile);
+ return m.some(k=>!(last[k]>0)&&x[k]>0)&&m.every(k=>!(last[k]>0)||x[k]>0);
+}
+function parseCore(text,ctx={}){
+ if(!ctx.spoken){ctx={...ctx,spoken:true,said:text};text=spoken(text);}
  const s=clean(text);
  const tokens=tokenize(s);
  if(!tokens.length)return {kind:'empty'};
@@ -304,15 +371,72 @@ function parse(text,ctx={}){
 
  // острые жалобы на тренировке — раньше всего (Астамур 20.12.2026): подход не пишется, готовый текст с номером скорой
  if(re('health').test(str))return {kind:'health',reply:R.health.replace('{n}',emergency(ctx.timeZone))};
+ // сомнение между числами (проба 12 бесед, Астамур 22.12.2026): «раз десять или восемь», «6, а может 5» — не угадываем:
+ // названное точно пишется, спорное поле остаётся пустым и бот переспрашивает «10 или 8?». «10 или 8… восемь» — решено: 8.
+ if(!ctx.noAlt){const alt=altNumbers(tokens);
+  if(alt){
+   const later=tokens.slice(alt.j+1).find(t=>t.n!=null&&(t.n===alt.a||t.n===alt.b));
+   const keep=tokens.filter((t,k)=>later?(k<alt.i||k>alt.j):(k<=alt.i||k>alt.j));
+   const r=parse(textOf(keep),{...ctx,noAlt:true});
+   if(later)return r;
+   const q=num(alt.a)+' или '+num(alt.b)+'?';
+   if(r.kind==='edit'&&r.answer&&ctx.pending)return {kind:'ask',question:q,values:[alt.a,alt.b],pending:ctx.pending};
+   if(r.kind==='record'&&r.sets?.length){
+    const k=['reps','weight','seconds','distance'].find(f=>r.sets.some(x=>x[f]===alt.a));
+    if(k==='reps'||k==='weight'){for(const x of r.sets)if(x[k]===alt.a)x[k]=null;r.ask={field:k,question:q,buttons:[alt.a,alt.b]};if(k==='weight')r.weightFromPast=false;return r;}
+   }
+   return r;
+  }
+ }
+ // ответ на «Сколько раз?» живой речью: «ой не помню, раз десять наверное» — одно число, упражнение не названо, —
+ // это ответ на вопрос, а не правка веса (было: вес 40 стал 8). Пишется только спрошенное поле.
+ if(ctx.pending&&['reps','seconds','weight'].includes(ctx.pending.field)&&!re('more').test(str)&&tokens.filter(t=>t.n!=null).length===1&&!findOwn(tokens,ctx)&&!findRule(tokens)){
+  const p=ctx.pending,units=tokens.map(unitOf).filter(Boolean),want={reps:['reps'],seconds:['min','sec','hour'],weight:['weight']}[p.field];
+  if(units.every(u=>want.includes(u))){
+   const v=readValues(tokens,p.field==='seconds'?lib(ctx,currentExercise(ctx)?.id)?.profile||'hold':p.field==='weight'?'load_reps':'reps');
+   const val=v[p.field]!=null?v[p.field]:tokens.find(t=>t.n!=null).n;
+   return {kind:'edit',target:p.target||'last',changes:{[p.field]:val},answer:true};
+  }
+ }
  // команды и вопросы (задание 2, 19.12.2026): bot/commands-ru.js; фраза-команда никогда не пишет подход
+ let cmd=null;const MISFIRE=['s4_schedule','pause','s4_openRecord','saveProgram','refuse'];
  if(root.HappySportBotCommands&&!ctx.noCommands){
   const h={clean,tokenize,textOf,exerciseIn:t=>{const tk=tokenize(clean(t)),r=findRule(tk),act=ctx.active?.exercises||[];                 // сначала то, что уже в тренировке
    if(r)for(const id of [r.id,r.rule.loadedId])if(id&&act.some(e=>e.id===id))return id;
    return namedId(tk,ctx,true);},parseRest:t=>parse(t,{...ctx,noCommands:true})};
-  let c=root.HappySportBotCommands(text,ctx,h);
-  for(const more of root.HappySportBotCommandsMore||[]){if(c)break;c=more(text,ctx,h);}            // пачки 2–4 (19.12.2026): bot/commands-s*.js
-  if(c){if(c.kind==='rest'&&c.exerciseId==='rest')c.exerciseId=null;return c;}
+  const said=ctx.said??text;                                   // командам — фраза как сказана (часы «с 18:00 до 19:30», названия в кавычках)
+  let c=root.HappySportBotCommands(said,ctx,h);
+  for(const more of root.HappySportBotCommandsMore||[]){if(c)break;c=more(said,ctx,h);}            // пачки 2–4 (19.12.2026): bot/commands-s*.js
+  if(c&&c.kind==='s4_fixSet'&&!ctx.active&&!c.relative&&!c.day)c=null;                       // «у меня не подходы, а ходьба» до начала — это запись, не правка
+  if(c&&c.kind==='rest'&&(/\?/.test(text)||/(?:^| )(?:спал\S*|сон\S*|норм\S*|можно ли|дней|день)(?= |$)/.test(str)))return {kind:'refuse',reply:R.refuse,question:true};   // «спал 5 часов, сколько отдыхать?» — вопрос, не перерыв
+  if(c&&c.kind==='rest'&&c.exerciseId==='rest')c.exerciseId=null;
+  cmd=c;
  }
+ // «что записано», «покажи», «на чём остановились», «не записалось ли дважды», «сохранилась?» — показать, ничего не писать
+ {const c=cmd;if(!ctx.noMeta&&(!c||(MISFIRE.includes(c.kind)&&(ctx.active||c.kind!=='s4_openRecord')))){
+  const show=/(?:^| )(?:что (?:у меня |у нас )?(?:сейчас |уже |в итоге |всего |там )*(?:записан\S*|записал\S*|сохранил\S*|получилось за)|покажи\S*(?: мне)?(?: пожалуйста)?(?: что| че| чо| чего| тренировк\S*| запис\S*| сегодня\S*| итог| весь| все| подход\S*)|что я (?:уже )?(?:сделал\S*|записал\S*)|на чем (?:мы )?остановил\S*|(?:записал\S*|записан\S*|сохранил\S*|удалил\S*) ли|не записал\S* ли|(?:сколько|какие) (?:сейчас |теперь |у меня )*(?:подход\S*|запис\S*)(?: \S+)? (?:записан\S*|сейчас|сегодня|теперь|в тренировке)|(?:тренировк\S* )?(?:то |вообще )?сохранил(?:ась|ось|ся|и)(?: вообще| ли)?(?: ?\?|$)|я же(?: \S+){0,6} (?:записал\S*|сказал\S*)|должно быть)(?= |$)/;
+  const told=/(?:^| )(?:записан\S*|записал\S*|записалось|убрал\S*|удалил\S*|сохранил\S*|исправил\S*)(?= |$)/.test(str)&&ASKED.test(text)&&!/(?:^| )(?:запиши|запишите)(?= |$)/.test(str);
+  const finishy=ctx.active&&c&&c.kind==='s4_schedule'&&/(?:^| )(?:законч\S*|заверш\S*)(?= |$)/.test(str)&&/(?:^| )тренировк/.test(str)&&!/(?:^| )как (?:мне )?(?:законч|заверш)/.test(str);
+  if(finishy&&!show.test(str))return {kind:'finish'};
+  if(c&&!(show.test(str)||told))return c;
+  if((show.test(str)||told)&&!/(?:^| )(?:прошл(?:ый|ая|ое|ой|ую|ом|ые|ых|ого|ым|ому)|вчера|позавчера|недел\S*|месяц\S*|расписан\S*|рекорд\S*|завтра)(?= |$)/.test(str))return {kind:'s10_status',what:ctx.active?'done':'summary',exerciseId:null,meta:true};
+  // «всё, бицуху не делал, закончил», «завершите, пожалуйста, тренировку» — конец тренировки внутри длинной фразы
+  if(ctx.active&&/(?:^| )(?:законч\S*|заверш\S*|заканчива\S*)(?= |$)/.test(str)&&!/(?:^| )(?:не законч\S*|не заверш\S*|как (?:мне )?(?:законч|заверш)\S*)(?= |$)/.test(str)){
+   const own=findOwn(tokens,ctx),rule=findRule(tokens),nums=tokens.some(t=>t.n!=null);
+   const skipped=/(?:^| )(?:не делал\S*|не стал\S*|не успел\S*|пропустил\S*|не буду)(?= |$)/.test(str);
+   if(/(?:^| )тренировк/.test(str)||(!nums&&(!(own||rule)||skipped)))return {kind:'finish'};
+  }
+  // «удали в планке подход 2:00», «удали ещё 4 последних», «подход лишний, удали его» — убрать, никогда не записывать
+  if(ctx.active&&/(?:^| )(?:удали\S*|убери\S*|убрать|удалить|сотри|стереть)(?= |$)/.test(str)&&!/(?:^| )(?:упражнени\S*|из тренировки)(?= |$)/.test(str)){
+   const k=tokens.findIndex(t=>/^последн/.test(t.t)),near=k>=0?[tokens[k-1],tokens[k+1]].find(t=>t&&t.n!=null):null;
+   if(near&&Number.isInteger(near.n)&&near.n>1&&near.n<=20)return {kind:'remove',target:'last',count:near.n};
+   const v=readValues(tokens,lib(ctx,currentExercise(ctx)?.id)?.profile||'load_reps');
+   const match={};for(const f of ['weight','reps','seconds','distance'])if(v[f]!=null)match[f]=v[f];
+   const id=namedId(tokens,ctx,false);
+   return {kind:'remove',target:'last',...(Object.keys(match).length?{match}:{}),...(id?{exerciseId:id}:{})};
+  }
+ }}
+ if(cmd)return cmd;
  // запуск тренировки по фразе (19.12.2026): «начни тренировку: жим лёжа на уличном, 4 подхода, перерыв 3 минуты»
  if(re('plan').test(str)||(re('planAdd').test(str)&&/подход|сет/.test(str)))return plan(s,ctx);
 
@@ -329,7 +453,7 @@ function parse(text,ctx={}){
  }
  if(re('help').test(str)&&!/\d/.test(str))return anyStem(tokens,W().helpTopics)?{kind:'help',reply:R.help}:{kind:'offer',reply:R.offer};
  if(re('advice').test(str)){
-  const found=findRule(tokens);const id=found?.id||currentExercise(ctx)?.id||null;
+  const found=findRule(tokens);const id=found?.id||currentExercise(ctx)?.id||ctx.recentIds?.[0]||null;   // после «Завершить» — упражнение, которое только что делал
   return {kind:'advice',reply:R.advice,exerciseId:id,previous:id?[...(ctx.active?.exercises.findLast?.(e=>e.id===id)?.sets.filter(s=>s.done)||[]),...historySets(ctx,id)].slice(-3):[]};
  }
  if(re('offTopic').test(str)||(re('question').test(str)&&!tokens.some(t=>t.n!=null)))return {kind:'refuse',reply:R.refuse};
@@ -350,23 +474,30 @@ function parse(text,ctx={}){
 
  // поправка последнего подхода
  if(re('correction').test(str)){
-  const m=str.match(/(?:^| )не (\d+(?:\.\d+)?)(?: (кг|раз\S*|повт\S*|сек\S*|мин\S*))? а (\d+(?:\.\d+)?)(?: (\S+))?/);
-  if(m)return {kind:'edit',target:'last',from:Number(m[1]),to:Number(m[3]),unit:unitOf({t:m[2]||m[4]||''})||null};
+  // «исправь первый», «в первом подходе было 85» (проба 12 бесед, 22.12.2026): правится подход с этим номером, а не последний
+  const ORD=[['перв',1],['втор',2],['трет',3],['четверт',4],['пят',5],['шест',6]];
+  const ordTok=tokens.find(t=>t.n==null&&ORD.some(([st])=>t.t.startsWith(st)));
+  const index=ordTok?ORD.find(([st])=>ordTok.t.startsWith(st))[1]-1:null;
+  const tk=index!=null?tokens.filter(t=>t!==ordTok):tokens,st=textOf(tk),at=r=>index!=null&&r.kind==='edit'?{...r,index}:r;
+  const m=st.match(/(?:^| )не (\d+(?:\.\d+)?)(?: (кг|раз\S*|повт\S*|сек\S*|мин\S*))? а (\d+(?:\.\d+)?)(?: (\S+))?/);
+  if(m)return at({kind:'edit',target:'last',from:Number(m[1]),to:Number(m[3]),unit:unitOf({t:m[2]||m[4]||''})||null});
   const cur=currentExercise(ctx),last=lastDoneSet(cur);
-  const v=readValues(tokens,lib(ctx,cur?.id)?.profile||'load_reps');
+  const v=readValues(tk,lib(ctx,cur?.id)?.profile||'load_reps');
   const changes={};for(const k of ['weight','reps','seconds','distance'])if(v[k]!=null)changes[k]=v[k];
-  const explicitUnit=tokens.some(t=>unitOf(t))||/(^| )вес /.test(str);
-  const wasWeight=/подходе был|(^| )вес /.test(str);
-  if(wasWeight&&v.weight==null&&v.reps!=null&&!tokens.some(t=>unitOf(t))){changes.weight=v.reps;delete changes.reps;}
-  if(v.warmup!=null&&(!Object.keys(changes).length||/(^| )это был/.test(str)))changes.type=v.warmup?'warmup':'main';   // «это была разминка»
+  const explicitUnit=tk.some(t=>unitOf(t))||/(^| )вес /.test(st);
+  const wasWeight=/подходе был|(^| )вес /.test(st);
+  if(wasWeight&&v.weight==null&&v.reps!=null&&!tk.some(t=>unitOf(t))){changes.weight=v.reps;delete changes.reps;}
+  if(v.warmup!=null&&(!Object.keys(changes).length||/(^| )это был/.test(st)))changes.type=v.warmup?'warmup':'main';   // «это была разминка»
   // «не жим, а присед», «нет, жим 80 на 8» после приседа: подход переезжает в названное упражнение
-  const ai=tokens.findIndex(t=>t.t==='а'),named=namedId(ai>0?tokens.slice(ai+1):tokens,ctx,(changes.weight??last?.weight)>0);
+  const ai=tk.findIndex(t=>t.t==='а'),named=namedId(ai>0?tk.slice(ai+1):tk,ctx,(changes.weight??last?.weight)>0);
   const move=named&&cur&&named!==cur.id?named:null;
+  // «это не штанга была, гантели, оба подхода» — всё упражнение меняется, подходы остаются (проба 12 бесед, 22.12.2026)
+  if(move&&/(?:^| )(?:оба|обоих|обе|все|всех|всё)(?: \S+)? (?:подход\S*|сет\S*)|(?:^| )(?:везде|все подходы|всё упражнение)(?= |$)/.test(st))return {kind:'replaceExercise',fromId:cur.id,toId:move};
   if(Object.keys(changes).length===1&&!explicitUnit&&!wasWeight&&changes.type==null&&!move){
-   const val=Object.values(changes)[0];return {kind:'edit',target:'last',value:val};                     // поле — ближайшее по величине
+   const val=Object.values(changes)[0];return at({kind:'edit',target:'last',value:val});                     // поле — ближайшее по величине
   }
-  if(Object.keys(changes).length||move)return {kind:'edit',target:'last',changes,...(move?{exerciseId:move}:{})};
-  if(!tokens.some(t=>t.n!=null)&&!named)return {kind:'ask',question:R.askFix,pending:ctx.pending||null};
+  if(Object.keys(changes).length||move)return at({kind:'edit',target:'last',changes,...(move?{exerciseId:move}:{})});
+  if(!tk.some(t=>t.n!=null)&&!named)return {kind:'ask',question:R.askFix,pending:ctx.pending||null};
  }
 
  // повтор того же подхода
@@ -380,7 +511,7 @@ function parse(text,ctx={}){
   if(!stemAt(t,W().exercises.flatMap(r=>r.all[0]))&&!findOwn([t],ctx))continue;
   if(!names(tokens.slice(0,j))||!names(tokens.slice(j)))continue;
   const a=parse(textOf(tokens.slice(0,j)),ctx),b=parse(textOf(tokens.slice(j)),{...ctx,pending:null});
-  if(a.kind==='record'&&b.kind==='record'&&a.exerciseId&&b.exerciseId&&!a.ask){a.next=b;return a;}
+  if(a.kind==='record'&&b.kind==='record'&&a.exerciseId&&b.exerciseId&&!a.ask&&!same(a.exerciseId,b.exerciseId)){a.next=b;return a;}
   break;
  }
 
@@ -438,6 +569,7 @@ function parse(text,ctx={}){
  if(ruleChoice)libraryAmbiguous=ruleChoice;
  if(libraryAmbiguous)return {kind:'ask',question:R.askExercise,buttons:libraryAmbiguous,pending:{field:'exercise',values:v}};
  const deed=tokens.some(t=>t.n!=null)||/(^| )(сделал|делал|выполнил|подход)/.test(str);
+ if(!exerciseId&&cur&&/(?:^| )(?:еще|следующий|второй|третий|потом|ещ) подход/.test(str))exerciseId=cur.id;   // «потом ещё подход был, 45 на 6» — то же упражнение
  if(!exerciseId&&!more&&unknown.length&&!own&&deed)return {kind:'notFound',reply:R.notFound,action:R.createOwn,name:unknown.map(t=>t.t).join(' ')};
  if(!exerciseId&&!hasAny(v)&&!/подход/.test(str)&&!more){
   return unknown.length||!tokens.length?{kind:'refuse',reply:R.refuse}:{kind:'offer',reply:R.offer};
@@ -539,7 +671,8 @@ function apply(state,action,ctx){
   }
   case 'copy':{const s=lastSet();if(!s){state.reply='Нечего повторить';return state;}log();for(let k=action.count||1;k>0;k--)lastEx().sets.push({...clone(s)});return state;}
   case 'edit':{
-   const s=lastSet();if(!s){state.reply='Нечего исправить';return state;}log();
+   const s=action.index!=null?(lastEx()?.sets.filter(x=>x.done)[action.index]||null):lastSet();
+   if(!s){state.reply=action.index!=null?'Подхода '+(action.index+1)+' нет':'Нечего исправить';return state;}log();
    if(action.changes&&(Object.keys(action.changes).length||action.exerciseId))Object.assign(s,action.changes);
    else if(action.from!=null){const k=action.unit==='weight'?'weight':(['weight','reps','seconds','distance'].find(k=>s[k]===action.from)||nearestField(s,action.to));s[k]=action.to;}
    else if(action.value!=null)s[nearestField(s,action.value)]=action.value;
@@ -552,7 +685,16 @@ function apply(state,action,ctx){
    }
    return state;
   }
-  case 'remove':{const e=lastEx(),s=lastSet();if(!s){state.reply='Нечего убрать';return state;}log();e.sets.splice(e.sets.lastIndexOf(s),1);state.reply='Вернуть';return state;}
+  case 'remove':{
+   // «удали в планке подход 2:00» — подход с этим значением; «удали 4 последних» — столько последних (22.12.2026)
+   const list=state.active?.exercises||[];
+   const e=action.exerciseId?list.findLast(x=>x.id===action.exerciseId):lastEx();
+   const done=e?e.sets.filter(x=>x.done):[];
+   let gone=[];
+   if(action.match){const keys=Object.keys(action.match);const f=[...done].reverse().find(x=>keys.every(k=>x[k]===action.match[k]));if(f)gone=[f];}
+   else gone=done.slice(-(action.count||1));
+   if(!gone.length){state.reply=action.match?'Такого подхода нет':'Нечего убрать';return state;}
+   log();for(const g of gone)e.sets.splice(e.sets.indexOf(g),1);state.lastExerciseIndex=list.indexOf(e);state.removed=gone;state.reply='Вернуть';return state;}
   case 'undo':{const u=state.undo?.pop();if(!u){state.reply='Нечего отменить';return state;}Object.assign(state,u);return state;}
   case 'nextWeight':{
    const e=lastEx();if(!e){state.reply='Какое упражнение?';return state;}log();
