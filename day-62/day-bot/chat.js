@@ -1728,6 +1728,21 @@
 
   /* Теги по частям (Астамур, 07.12.2026): без раздела — сначала теги раздела, который идёт сейчас, короткими пилюлями;
      после отметки — «Ещё?» с остальными тегами этого раздела, «Другой раздел» и «Хватит». */
+  /* Запись за один прошлый день (Астамур, 21.12.2026): «надо понял так и записать, но обязательно это не должно быть тихо».
+     Бот называет день записи и пишет после «Записать» или слова согласия. Вопрос («?») идёт без карточки. */
+  function pastConfirm(answer, iso, run, andMore = false) {
+    if (/\?\s*$/u.test(answer.trim()) || DayScaleWords.salvage.question.test(DaySpeech.clean(answer))) { run(); return; }
+    const U = DayScaleWords.understood, owner = DayData.account.current()?.uid, back = iso === spokenDate('yesterday') ? ' (вчера)' : '';
+    ask(U.pastPrompt.replace('%s', ruDate(iso) + back), [
+      {name:U.yes, also:U.yesWords, run:() => {
+        if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+        const before = turn, saved = savedTurn; run();
+        // Там, где фраза без карточки дала бы «Что ещё отметим?», он идёт и после «Записать».
+        if (andMore && savedTurn !== saved && turn === before && !pending && lastSaved?.kind === 'marks') more(lastSaved.date);
+      }},
+      {name:U.fix, also:U.fixWords, run:() => bubble(U.fixPast)}
+    ], [answer.trim()]);
+  }
   /* Ночь после полуночи (Астамур, 21.12.2026: «зависит от переключателя»). tail — у последнего раздела «через полночь»
      и сейчас его хвост после 00:00: день ещё вчерашний. early — раздел «до полуночи», а сейчас раньше 05:00. Фраза с днём — null. */
   function nightOf(answer) {
@@ -2846,6 +2861,16 @@
     }
     /* Периоды словами (Астамур, 20.12.2026): «за последние семь дней», «за 30 дней» — сегодня входит; «в декабре», «за ноябрь» —
        месяц целиком, идущий месяц — до сегодня; «с 16 сентября по 15 декабря», «с 1 декабря», «с шестнадцатого по сегодня». */
+    function weekdayFilter(text) {
+      const W = DayScaleWords.period.weekdays;
+      for (const r of W) {
+        const m = new RegExp('(?:^| )(' + r.re + ')(?= |$)', 'u').exec(text);
+        if (!m) continue;
+        const not = /^(?:без|кроме)/u.test(m[1]);
+        return {said:m[1], keep:wd => not ? !r.days.includes(wd) : r.days.includes(wd), label:m[1]};
+      }
+      return null;
+    }
     function periodSaid(text) {
       const N = DayScaleWords.period.numbers, M = DayScaleWords.period.months;
       const num = t => /^\d+$/u.test(t) ? +t : (N[t] ?? null);
@@ -3116,22 +3141,24 @@
     }
     // Вопрос об одном дне (Астамур, 07.12.2026): «как у меня с энергией», «как энергия вчера», «сводка за день». Ничего не пишет.
     if (!periodOf(spoken) && dayQuestion()) return true;
-    const p = periodOf(spoken);
+    let p = periodOf(spoken);
     if (!p) return false;
     const rest = cut(spoken, p.said);
     m = P.howMuch.exec(rest);
     if (m) {
-      const text = m[1], list = days(p.from, p.to);
+      // Дни недели в сумме (Астамур, 20.12.2026): «без вторников», «кроме выходных», «по вторникам», «только по будням».
+      const wf = weekdayFilter(rest), text = wf ? cut(m[1], wf.said) : m[1], list = days(p.from, p.to).filter(d => !wf || wf.keep(weekday(d)));
+      if (wf) p = {...p, name:p.name, wfLabel:wf.label};
       const formsOf = c => (DayScaleWords.quantity.durationNames.find(x => x.names.includes(clean(c.t)))?.forms || []).map(clean);
       const tap = DB.taps.find(c => mentions(text, c.t)), timed = !tap && (DB.counters || []).find(c => mentions(text, c.t) || formsOf(c).some(f => (' ' + text + ' ').includes(' ' + f + ' ')));
       if (tap) {
         const per = list.map(d => taps(d, tap)), sum = per.reduce((s, x) => s + x, 0), on = per.filter(Boolean).length;
-        bubble(tap.t + ', ' + span(p.from, p.to) + ': ' + (sum ? sum + ', в ' + on + ' ' + plural(on, ['дне','днях','днях']) + ' из ' + list.length + '.' : 'не отмечено.'));
+        bubble(tap.t + ', ' + span(p.from, p.to) + (p.wfLabel ? ', ' + p.wfLabel : '') + ': ' + (sum ? sum + ', в ' + on + ' ' + plural(on, ['дне','днях','днях']) + ' из ' + list.length + '.' : 'не отмечено.'));
         return true;
       }
       if (timed) {
         const sum = list.reduce((s, d) => s + minutes(d, timed), 0);
-        bubble(timed.t + ', ' + span(p.from, p.to) + ': ' + (sum ? durRu(sum) : 'не отмечено') + '.');
+        bubble(timed.t + ', ' + span(p.from, p.to) + (p.wfLabel ? ', ' + p.wfLabel : '') + ': ' + (sum ? durRu(sum) : 'не отмечено') + '.');
         return true;
       }
       return false;
@@ -4018,8 +4045,9 @@
       if (chosen && prior?.includes(chosen)) { chosen.run(); return; }
       if (day?.clock) {
         // Другой день идёт как «вчера»; в дневник уходят слова человека, а не подставленные.
-        saidDay = answer;
-        try { processPhrase(day.text, day.clock); } finally { saidDay = null; }
+        // Запись за прошлый день — сначала «Понял так» с датой (Астамур, 21.12.2026: «не должно быть тихо»).
+        const past = new Date(day.clock); if (DaySpeech.has(DaySpeech.clean(day.text), 'вчера')) past.setDate(past.getDate() - 1);
+        pastConfirm(answer, isoOf(past), () => { saidDay = answer; try { processPhrase(day.text, day.clock); } finally { saidDay = null; } });
         return;
       }
       const spoken = DaySpeech.clean(answer);
@@ -4095,7 +4123,9 @@
       else if (!prior?.reply?.(answer)) {
         const startTurn = turn, night = nightOf(answer);
         // Ночь после полуночи (Астамур, 21.12.2026): у последнего раздела стоит «через полночь» — до его конца запись идёт во вчера.
+        const hints0 = DaySpeech.dateHints(answer, DayScaleWords);
         if (night === 'tail') { saidDay = answer; try { processPhrase('вчера ' + answer, new Date()); } finally { saidDay = null; } }
+        else if (hints0.length === 1 && hints0[0] === 'yesterday') pastConfirm(answer, spokenDate('yesterday'), () => processPhrase(answer,undefined,prior?.retry), true);
         else processPhrase(answer,undefined,prior?.retry);
         // «До полуночи» и раньше 05:00 — запись в новый день и кнопка «Это за вчера» (переносит отметку шкалы).
         if (night === 'early' && savedTurn === startTurn && lastSaved?.kind === 'marks' && fresh(lastSaved) && lastSaved.date === todayISO()) {
