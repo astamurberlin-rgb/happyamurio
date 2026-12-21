@@ -1724,9 +1724,9 @@ html.happy-kb-back :is(#nowSave,#sectionWheel){animation:var(--own-rise,none),ha
     <div class="grip care-grip" role="button" tabindex="0" data-care-close="day" aria-label="Закрыть чат"><i></i></div>
     <h1 id="day-chat-title" class="dc-title">Чат дня</h1><!-- шапки нет, как в Meal (Астамур 21.12.2026); заголовок — только для экранного диктора -->
     <div class="dc-thread" data-happy-kb-end aria-live="polite" role="log"></div>
-    <form class="dc-compose">
-      <input aria-label="Сообщение" placeholder="Как ты себя чувствуешь?" autocomplete="off" maxlength="500" enterkeyhint="send">
-      <button type="submit" aria-label="Отправить" disabled>↑</button>
+    <form class="dc-compose"><!-- строка ввода как в Meal (Астамур 21.12.2026: «Да, как в Meal»): поле растёт с текстом, «Отправить» — круг цвета микрофона -->
+      <textarea data-happy-grow rows="1" aria-label="Сообщение" placeholder="Как ты себя чувствуешь?" autocomplete="off" maxlength="500" enterkeyhint="send"></textarea>
+      <button type="submit" aria-label="Отправить" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg></button>
     </form>
   </section>
   <section class="screen dc-rules-screen" data-screen="day-chat-rules" aria-labelledby="day-chat-rules-title">

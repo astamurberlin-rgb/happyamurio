@@ -6,7 +6,7 @@
    (долгое нажатие), «Правила бота» — строкой в настройках. */
 #day-chat.dc-screen.on{display:block;position:relative;padding:0}
 #day-chat>.grip{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);margin:0;z-index:2}
-#day-chat{--dc-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom,0px));--dc-bar:calc(var(--happy-size-chat-control) + var(--happy-space-8) * 2 + 2px)}
+#day-chat{--dc-bottom:calc(var(--happy-size-tab-bar) + var(--happy-space-20) + env(safe-area-inset-bottom,0px));--dc-bar:calc(var(--happy-size-chat-control) + 6px * 2 + 2px)}   /* высота строки ввода; растёт с полем — её пишет chat.js */
 html.happy-kb #day-chat{--dc-bottom:var(--happy-space-12)}
 #day-chat .dc-thread{position:absolute;inset:0;padding:calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)) var(--happy-space-20) calc(var(--dc-bottom) + var(--dc-bar) + var(--happy-space-16));
   scrollbar-width:none;
@@ -15,7 +15,6 @@ html.happy-kb #day-chat{--dc-bottom:var(--happy-space-12)}
 #day-chat .dc-thread::-webkit-scrollbar{display:none}
 #day-chat .dc-thread>*{flex-shrink:0}
 #day-chat .dc-compose,#day-chat .hcsBar{position:absolute;z-index:2;left:var(--happy-space-chat-composer-side);right:var(--happy-space-chat-composer-side);bottom:var(--dc-bottom);margin:0}
-#day-chat .hcsBar{min-height:var(--dc-bar)}
 /* «Пишу в «Обед» · 21 декабря» — под чёрточкой, переписка начинается ниже */
 #day-chat .dc-home{position:absolute;z-index:2;left:var(--happy-space-20);right:var(--happy-space-20);top:calc(env(safe-area-inset-top,0px) + var(--happy-space-20));margin:0;text-align:center;font-size:var(--happy-type-chat-hint-size);color:var(--happy-muted)}
 #day-chat:has(.dc-home:not([hidden])) .dc-thread{padding-top:calc(env(safe-area-inset-top,0px) + var(--happy-space-20) + var(--happy-size-chat-fade) + var(--happy-space-12))}
@@ -43,10 +42,24 @@ html.happy-kb #day-chat{--dc-bottom:var(--happy-space-12)}
 .dc-options button::before{content:'';flex:none;width:var(--happy-size-icon);height:var(--happy-size-icon);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5v7a4 4 0 0 0 4 4h9'/%3E%3Cpath d='M14.5 11.5l4 4-4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 4.5v7a4 4 0 0 0 4 4h9'/%3E%3Cpath d='M14.5 11.5l4 4-4 4'/%3E%3C/svg%3E") center/contain no-repeat}
 .dc-options button.dc-undo::before{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 14L4 9l5-5'/%3E%3Cpath d='M4 9h10.5a5.5 5.5 0 0 1 0 11H11'/%3E%3C/svg%3E")}
 .dc-options button::after{content:'';position:absolute;left:0;right:0;top:50%;height:var(--happy-size-chat-control);transform:translateY(-50%)}
-.dc-compose{flex:none;margin-inline:calc(var(--happy-space-chat-composer-side) - var(--happy-space-20));backdrop-filter:blur(var(--happy-blur-chat-composer));border:thin solid var(--happy-line);border-radius:var(--happy-radius-chat-composer);box-shadow:var(--happy-shadow-chat-composer);background:linear-gradient(#56cdfc,#28b2f8);padding:var(--happy-space-8);display:flex;gap:var(--happy-space-8)}
-.dc-compose input{box-sizing:border-box;width:0;min-width:0;flex:1;font:inherit;font-size:var(--happy-type-chat-message-size);background:var(--happy-field-bg);border:thin solid var(--happy-line);border-radius:var(--happy-radius-pill);color:var(--happy-ink);padding-inline:var(--happy-space-12)}
-.dc-compose input::placeholder{color:var(--happy-field-placeholder)}
-#day-chat .dc-compose button{background:var(--happy-accent);font-size:var(--happy-type-sheet-title-size);padding:0;width:var(--happy-size-chat-control)}
+/* Строка ввода как в Meal (Астамур 21.12.2026: «Да, как в Meal»; дизайн-система, «Строка ввода (composer)»): голубая капсула 28
+   с прозрачностью 80 %, размытие 16 и насыщенность ×1,3 — переписка видна за ней; внутри 6, между частями 8; поле — пилюля 44,
+   16 · 400, растёт с текстом до 126 (shared/happy-keyboard.js, data-happy-grow); «Отправить» — круг 44 цвета микрофона Day,
+   стрелка 22; пустое поле — 55 %. Камеры нет: бот дня фото не разбирает. */
+.dc-compose{flex:none;display:flex;align-items:flex-end;gap:var(--happy-space-8);padding:6px;border-radius:var(--happy-radius-chat-composer);
+  background:linear-gradient(180deg,rgba(86,205,252,.8),rgba(40,178,248,.8));border:1px solid rgba(255,255,255,.55);box-shadow:var(--happy-shadow-chat-composer);
+  -webkit-backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3)}
+.dc-compose textarea{display:block;box-sizing:border-box;flex:1;width:0;min-width:0;margin:0;height:var(--happy-size-chat-control);min-height:var(--happy-size-chat-control);max-height:var(--happy-size-chat-field-max);
+  padding:11px 15px;border-radius:22px;font:inherit;font-size:var(--happy-type-chat-message-size);font-weight:400;line-height:1.25;resize:none;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.55);color:var(--happy-ink);-webkit-user-select:text;user-select:text}
+.dc-compose textarea:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.26)}
+.dc-compose textarea::placeholder{color:rgba(255,255,255,.5)}
+#day-chat .dc-compose button{flex:none;box-sizing:border-box;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);min-height:0;margin:0;padding:0;border:0;border-radius:50%;
+  display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(circle at 35% 25%,#ada8e8,#837cdd 43%,var(--fab) 76%);box-shadow:0 3px 8px rgba(40,32,120,.32)}
+@supports (color:color-mix(in srgb,red,blue)){
+  #day-chat .dc-compose button{background:radial-gradient(circle at 35% 25%,color-mix(in srgb,var(--fab) 50%,#fff),color-mix(in srgb,var(--fab) 75%,#fff) 43%,var(--fab) 76%)}}
+#day-chat .dc-compose button svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #day-chat button:disabled{opacity:.55}
 
 /* 01.12.2026 (Астамур): меню при клавиатуре скрыто (общий shared/happy-keyboard.js) — строка ввода встаёт прямо над клавиатурой, без пустого места под меню */

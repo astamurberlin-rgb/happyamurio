@@ -1,7 +1,7 @@
 (() => {
   const chat=document.querySelector('#day-chat');
   const thread=chat.querySelector('.dc-thread');
-  const field=chat.querySelector('input');
+  const field=chat.querySelector('textarea');   // строка ввода как в Meal: поле растёт с текстом (Астамур 21.12.2026)
   const send=chat.querySelector('[type=submit]');
   // Кнопки «Очистить» в шапке нет (21.12.2026, чат как в Meal): «Очистить переписку» — в выборе сообщений; прежний код пишет в заглушку.
   const clear={hidden:true};
@@ -4115,7 +4115,7 @@
     const prior = again ? null : pending;
     pending = null; turn++;
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
-    clear.hidden = false; field.value = ''; send.disabled = true;
+    clear.hidden = false; field.value = ''; fitField(); send.disabled = true;
     // again — та же фраза ещё раз, мимо блокнотов («Нет, это отметка»).
     if (!again && !chosen) ownRu = /[А-Яа-яЁё]/u.test(answer);
     if (!again) bubble(answer, true);
@@ -4301,6 +4301,11 @@
   }
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
   field.oninput=()=>{send.disabled=!field.value.trim();};
+  // Enter отправляет, Shift+Enter — новая строка (как в Meal); пока набор не закончен (японская клавиатура и т. п.) — не трогаем.
+  if(field.addEventListener)field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!send.disabled)chat.querySelector('form').requestSubmit();}});
+  const fitField=()=>{if(window.HappyKeyboard&&HappyKeyboard.fit)HappyKeyboard.fit(field);};
+  // Переписка встаёт над строкой ввода: высота строки растёт с полем — пишем её в --dc-bar (спрятанную строку не считаем).
+  if(window.ResizeObserver){const form=chat.querySelector('.dc-compose');new ResizeObserver(()=>{if(form.offsetHeight)chat.style.setProperty('--dc-bar',form.offsetHeight+'px');}).observe(form);}
   // «Правила бота» — строкой в настройках, как в Meal (21.12.2026); видна, когда бот дня включён. Закрыл правила — назад в настройки.
   const rulesBtn=document.getElementById('openDayBotRules'),rulesRow=document.getElementById('dayBotRulesRow');
   const rulesPaint=()=>{if(rulesRow)rulesRow.hidden=!(window.DayBotSwitch&&DayBotSwitch.on());};
@@ -4348,7 +4353,7 @@
     ]);
   }
   function reset(){
-    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
+    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
   }
   function clearChat(){
     const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession,previousLinks=[linksCtx,linksNow];

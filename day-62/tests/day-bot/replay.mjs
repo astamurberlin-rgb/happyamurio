@@ -105,7 +105,7 @@ function linksDiary(isoOf){
   return days;
 }
 async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
-  const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('input'),send=new Element('button');
+  const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('textarea'),send=new Element('button');
   send.type='submit';form.append(field,send);
   dom.append(thread,form,new Element('button','dc-clear'),new Element('button','dc-rules'));
   const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,getElementById:()=>null,createElement:t=>new Element(t),addEventListener(){}};   // строка «Правила бота» в настройках (chat.js, 21.12.2026) — в прогоне её нет
