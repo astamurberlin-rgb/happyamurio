@@ -1,0 +1,24 @@
+{
+ "custom_id": "kb-more-sleep",
+ "type": "succeeded",
+ "chars": 0,
+ "stop_reason": "max_tokens",
+ "model": "claude-fable-5-2",
+ "usage": {
+  "input_tokens": 2603,
+  "cache_creation_input_tokens": 0,
+  "cache_read_input_tokens": 0,
+  "cache_creation": {
+   "ephemeral_5m_input_tokens": 0,
+   "ephemeral_1h_input_tokens": 0
+  },
+  "output_tokens": 14000,
+  "output_tokens_details": {
+   "thinking_tokens": 13999
+  },
+  "service_tier": "batch",
+  "inference_geo": "global",
+  "speed": "standard"
+ },
+ "text": ""
+}
