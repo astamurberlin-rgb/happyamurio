@@ -201,7 +201,10 @@ function removeExercise(s,P,ctx,h){
  const list=(ctx.active&&ctx.active.exercises)||[];
  if(/ последн\S* упражнени/.test(P))return list.length?{kind:'removeExercise',exerciseId:list[list.length-1].id}:ASK('Какое упражнение убрать?');
  if(/ (подход\S*|сет\S*|последн\S*|повтор\S*|запись|вес) /.test(P))return null;                              // «убери последний» — разборщик
- const id=h.exerciseIn(s);
+ const said=s.split(/[.,!;]? *(?:только|оставь|оставить|а вот|кроме)(?= |$)/)[0];                 // «штангу убери… только гантели» — убрать названное до «только» (22.12.2026)
+ let id=h.exerciseIn(said);
+ if(!id){const kit=[[/штанг/,/^barbell/],[/гантел/,/^dumbbell/],[/гир[яиюе]/,/^kettlebell/]].find(([w])=>w.test(said));
+  const hit=kit?list.filter(e=>kit[1].test(e.id)):[];if(hit.length===1)id=hit[0].id;}
  if(id)return {kind:'removeExercise',exerciseId:id};
  return / упражнени| из тренировк/.test(P)?ASK('Какое упражнение убрать?'):null;
 }
