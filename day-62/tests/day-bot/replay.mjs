@@ -198,7 +198,11 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   if(profile==='links')c.DB.days=linksDiary(js('isoOf'));
   js('saveNow()');
   for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
-  const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));};
+  // Запись за прошлый день сначала показывает «Понял так: запись за …» (Астамур, 21.12.2026). Наборы проверяют саму запись,
+  // поэтому карточка подтверждается здесь же, а её текст остаётся в ответе.
+  const respond=async text=>{field.value=text;field.oninput();form.onsubmit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));
+    const last=thread.children.at(-1),yes=last&&last.own.startsWith('Понял так: запись за')&&last.querySelectorAll('button').find(b=>b.textContent==='Записать'&&!b.disabled);
+    if(yes){await yes.onclick();await new Promise(resolve=>setImmediate(resolve));}};
   const grab=()=>thread.children.filter(n=>!n.className.includes('dc-mine')).map(n=>({
     text:[n.own,...n.nodes.filter(x=>x.tag==='strong').map(x=>x.textContent)].join(' / '),
     buttons:n.querySelectorAll('button').filter(b=>!b.disabled).map(b=>b.textContent)}));
