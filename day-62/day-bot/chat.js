@@ -2849,12 +2849,12 @@
     if (!rule.ask) { const found = ownFind(answer); if (found && !found.confirm) return false; }
     if (!rule.note) { toApp(rule.app, rule.say); return true; }
     const owner = DayData.account.current()?.uid, date = todayISO();
-    ask(rule.say, [{name:'В заметку дня', run:() => {
+    const box = ask(rule.say, [{name:'В заметку дня', run:() => {
       if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
       DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble, null, null, button);
       lastSaved = {kind:'text'};
     }}]);
-    openApp(thread.children[thread.children.length - 1], rule.app);
+    openApp(box, rule.app);   // в ту же строку пилюль под облачком: последним в переписке теперь стоит сама строка (21.12.2026)
     return true;
   }
 
