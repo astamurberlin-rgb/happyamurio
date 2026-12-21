@@ -1563,6 +1563,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <script src="./shared/happy-app-links.js?v=34.101"></script>
 <script src="./shared/happy-sport-summary.js?v=34.101"></script>
 <script src="./shared/happy-food.js?v=34.101"></script>
+<script src="./shared/happy-journal.js?v=34.102"></script>
 <script src="./shared/happy-measurements.js?v=34.101"></script>
 <script src="./shared/happy-screens.js?v=34.101"></script>
 <script src="./shared/happy-welcome.js?v=34.101"></script>
@@ -3746,6 +3747,8 @@ function linkSummary(){
       if(fs.length) fibre=(fibre||0)+fs.reduce(function(a,r){ return a+r.values.fib },0);
       if(fibre!=null&&isFinite(fibre)) D.fib=r1(fibre) }catch(e){}
     var servings=linkServings(it); if(servings) D.cs=servings;
+    /* 21.12.2026: принятые добавки — Day и Sport показывают их в ленте и боты отвечают по ним (shared/happy-journal.js) */
+    if(typeof HappyJournal!=='undefined'){ var sp=HappyJournal.supplementsOut(rows); if(sp.length) D.sp=sp }
     DB.sections.forEach(function(section){
       var k=section.k,li=it.filter(function(x){ return x.sec===k }),ri=rows.filter(function(r){ return r.sectionKey===k });
       if(li.length||ri.length) D.sec[k]=linkFacts(li,ri);

@@ -97,11 +97,27 @@ function journalMealEvents(){
    const time=sec.t0||sec.t||sec.t1||'',rank=order.indexOf(key);
    out.push({at:date+'T'+(time||['08:00','13:00','19:00','16:00'][Math.max(0,Math.min(3,rank))]),known:!!time,kind:'meal',title:names.get(key)||'Приём пищи',kcal:Number.isFinite(sec.k)?Math.round(sec.k):null});
   }
+  // добавки из Meal (21.12.2026, поле sp сводки — shared/happy-journal.js): по времени приёма; без времени — в полдень, без часов в строке
+  if(typeof HappyJournal!=='undefined')for(const x of HappyJournal.supplements(day))
+   out.push({at:date+'T'+(x.t||'12:00'),known:!!x.t,kind:'supplement',title:x.n,sub:'добавка'+(x.q?' · '+String(x.q).replace('.',',')+(x.u?' '+x.u:''):x.u?' · '+x.u:'')});
  }
  return out;
 }
-// События Day (шкалы, теги, сон) — когда Day начнёт показывать их соседям; пока таких записей нет.
-function journalDayEvents(){return [];}
+// Записи Day (21.12.2026, Астамур: «видны все отметки всех 3 приложений»): витрина day/feed — шкалы, теги, сон, счётчики,
+// практики, заметки (формат — shared/happy-journal.js). Связь с Day выключена — после выключения записи не видны.
+function journalDayEvents(){
+ if(typeof SportAppLinks==='undefined'||!SportAppLinks.on('day')||typeof HappyJournal==='undefined')return [];
+ let f;try{f=HappyJournal.feed(SportData.store.neighbor('day','feed').all());}catch{return [];}
+ const first=plusDays(dayNow(),-30),links=typeof SportAppLinks.list==='function'?SportAppLinks.list():null,out=[];
+ for(const [date,list] of Object.entries(f)){
+  if(date<first||date>dayNow())continue;
+  for(const x of list){
+   if(links&&typeof HappyAppLinks!=='undefined'&&!HappyAppLinks.eventOn(links,'sport','day',date,x.t||null))continue;
+   out.push({at:date+'T'+(x.t||'23:59'),known:!!x.t,kind:'day',title:x.title,sub:[x.sub,...(x.pills||[])].filter(Boolean).join(' · ')});
+  }
+ }
+ return out;
+}
 function journalFeedItem(row){
  if(row.workout){const w=row.workout,sets=w.exercises.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0);
   return `<li class="feed-item feed-sport"><span class="feed-dot" aria-hidden="true"></span><button class="feed-body" data-action="open-workout" data-id="${esc(w.id)}"><span class="feed-time">${w.start.slice(11,16)}</span><b>${esc(w.title)}</b><small>${durationText(w.duration)}${w.exercises.length?' · '+sets+' подход'+plural(sets):''}</small><span class="feed-tag">Sport</span></button></li>`;}
@@ -109,7 +125,7 @@ function journalFeedItem(row){
   return `<li class="feed-item feed-mark feed-${m.kind}"><span class="feed-dot" aria-hidden="true"></span><button class="feed-body" data-action="schedule-open" data-id="${esc(o.id)}"><span class="feed-time">${m.at.slice(11,16)}</span><b>${esc(o.title)}</b><small><span class="plan-mark-tag">${m.kind==='skipped'?'Пропущено':'Перенесено'}</span>${m.kind==='moved'?' '+esc((typeof sportPhrase==='function'?sportPhrase:(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>v[k]))('на {when}',{when:dateLabel(o.start.slice(0,10))+' · '+o.start.slice(11,16)})):''}${o.note?' · '+esc(o.note):''}</small><span class="feed-tag">Sport</span></button></li>`;}
  if(row.change)return `<li class="feed-item feed-change"><span class="feed-dot" aria-hidden="true"></span><div class="feed-body feed-plain">${renderExerciseChange(row.change)}</div></li>`;
  const e=row.event;
- return `<li class="feed-item feed-${e.kind}"><span class="feed-dot" aria-hidden="true"></span><div class="feed-body"><span class="feed-time">${e.known===false?'':e.at.slice(11,16)}</span><b>${esc(e.title)}</b><small>${e.kcal!=null?e.kcal+' ккал':''}</small><span class="feed-tag">${e.kind==='meal'?'Meal':'Day'}</span></div></li>`;
+ return `<li class="feed-item feed-${e.kind}"><span class="feed-dot" aria-hidden="true"></span><div class="feed-body"><span class="feed-time">${e.known===false?'':e.at.slice(11,16)}</span><b>${esc(e.title)}</b><small>${e.sub?esc(e.sub):e.kcal!=null?e.kcal+' ккал':''}</small><span class="feed-tag">${e.kind==='meal'||e.kind==='supplement'?'Meal':'Day'}</span></div></li>`;
 }
 function journalRows(feed){
  const rows=[...state.workouts.map(w=>({at:w.start,workout:w})),...(state.exerciseChanges||[]).map(change=>({at:change.at,change})),...journalPlanMarks().map(mark=>({at:mark.at,mark}))];
@@ -146,3 +162,5 @@ renderHistory=function(){
  return `<div class="stack">${rows.map(row=>{const m=String(row.at).slice(0,7);let heading='';if(month!==m){month=m;heading=`<div class="month-label">${new Date(m+'-01T12:00').toLocaleDateString('ru-RU',{month:'long',year:'numeric'})}</div>`;}
   return heading+(row.change?renderExerciseChange(row.change):row.mark?planMarkRow(row.mark):workoutCard(row.workout,true));}).join('')}</div>`;
 };
+/* записи Day пришли (другое устройство, вкладка, первый обмен) — лента журнала перерисовывается (21.12.2026) */
+if(typeof SportData!=='undefined'&&SportData.signedIn()){try{SportData.store.neighbor('day','feed').subscribe(()=>{try{if(journalFeedOn())render();}catch(e){}});}catch(e){}}

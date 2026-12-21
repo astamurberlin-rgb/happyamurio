@@ -3974,6 +3974,19 @@ var MealBot=(function(){
      Белок для силовых — 1,4–2,0 г на кг в день, за приём 20–40 г каждые 3–4 часа (ISSN 2017, Jäger и др.; ACSM 2016 — 1,2–2,0 г на кг).
      Еда перед тренировкой — за 1–4 часа, плотная — раньше, перекус — ближе (ACSM 2016, Thomas и др.; ISSN 2017, Kerksick и др.). Без «к врачу» */
   var TRAIN_W=/(трениров|тренить|тренирн|силов|(^|\s)в зал|(^|\s)зал(\s|$)|кача(ть|юсь|ться)|покачаться|спортзал|фитнес|(^|\s)спорт|бегать|пробежк|мышц)/;
+  /* Записи соседей (Астамур 21.12.2026: «видны все отметки всех 3 приложений»): сон и отметки Day, тренировки Sport и весь день
+     из трёх приложений — из витрин (shared/happy-journal.js). Про еду Meal отвечают свои правила. Связь выключена — записей
+     соседа бот не называет. Только читает. */
+  function journalAsk(raw){
+    var J=window.HappyJournal; if(!J||typeof MealData==='undefined'||!MealData.signedIn()) return '';
+    function read(f){ try{ return f() }catch(e){ return null } }
+    var feed=read(function(){ return MealData.store.neighbor('day','feed').all() })||[], sport=read(function(){ return MealData.store.neighbor('sport','summary').all() })||[];
+    var own=read(function(){ return HappyFood.summary(MealData.store.doc('summary').all()) }), links=typeof MealAppLinks!=='undefined'?MealAppLinks.list():null;
+    var a=J.answer(raw,{self:'meal',today:todayISO(),linked:function(x){ return typeof MealAppLinks==='undefined'||MealAppLinks.on(x) },
+      events:function(d){ return J.day(d,{day:feed,meal:own,sport:sport},links,'meal') },mealDay:function(d){ return own&&own.days[d]||null }});
+    if(!a) return '';
+    return p(esc(a.title))+(a.lines.length?'<p>'+a.lines.map(esc).join('<br>')+'</p>':'')+'<p class="mlHint">В дневник ничего не записал.</p>';
+  }
   function trainAsk(raw){
     var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'').replace(/,/g,' ').replace(/\s+/g,' ');
     if(!TRAIN_W.test(o)||/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
@@ -5613,7 +5626,8 @@ var MealBot=(function(){
     if(!/\d/.test(bare)&&/(подожди|погоди|секунд|минутк|сейчас взвешу|взвешиваю|взвешу)/.test(bare)&&tokensOf(bare.replace(/подожди|погоди|секунд\S*|минутк\S*|взвеш\S*/g,' ').replace(FILL,' ')).length===0)
       return p('Жду. Ничего не записываю, пока не скажешь.');
     /* «сколько калорий в 100 г риса?» — вопрос о продукте, а не об итоге дня: ответ из базы, в дневник ничего не идёт */
-    if(m.kind!=='photo'&&!m.inbox){ var ta=trainAsk(ORIG.trim()); if(ta) return ta }   // «хватит ли белка на силовую», «можно ли уже тренироваться» — из дневника и замеров (17.12.2026)
+    if(m.kind!=='photo'&&!m.inbox){ var ta=trainAsk(ORIG.trim()); if(ta) return ta }
+    if(m.kind!=='photo'&&!m.inbox){ var ja=journalAsk(ORIG.trim()); if(ja) return ja }   // «как я спал», «была ли тренировка», «что было вчера» — из журналов Day и Sport (21.12.2026)   // «хватит ли белка на силовую», «можно ли уже тренироваться» — из дневника и замеров (17.12.2026)
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
     if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq }
     if(m.kind!=='photo'){var info=infoReply(S,bare,true);if(info!=null)return info}
