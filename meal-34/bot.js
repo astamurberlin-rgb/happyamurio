@@ -4519,6 +4519,13 @@ var MealBot=(function(){
     return out.join(' ');
   }
   /* Сначала явный сигнал беды, затем настройки и личные вопросы о здоровье. Слова и ответы — в словаре. */
+  function knowledgeReply(text){
+    var K=window.HappyKnowledge; if(!K) return null;
+    var r=K.answer(text,{app:'meal',emergency:mealEmergency()});
+    if(r) return p(esc(r.text));
+    if(K.knowledgeAsk(text)) K.miss(text,'meal');
+    return null;
+  }
   function healthReply(chat,S,m){
     var C=(window.HappyMealSpeechData||{}).health_replies; if(!C) return null;
     function clean(s){ return nrm(s).replace(/[?!.,;:…]+/g,' ').replace(/\s+/g,' ').trim() }
@@ -5173,6 +5180,9 @@ var MealBot=(function(){
       }
       if(!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=removeCoffeeSugar(S,m);
       if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string') st=healthReply(chat,S,m);
+      /* Общая база знаний (Астамур 21.12.2026): «как кофе влияет на сон?», «сколько белка нужно для мышц?» — один подходящий ответ
+         из shared/happy-knowledge.js. Вопрос о составе продукта («сколько белка в курице») — дальше, к базе продуктов Meal. */
+      if(st==null&&!m.inbox&&!m.dry&&m.kind!=='photo'&&typeof m.text==='string'&&!S.ask&&!S.pend.length&&!S.steps) st=knowledgeReply(m.text);
       if(st==null&&!m.inbox&&!m.dry&&!m.eaten&&m.kind!=='photo'&&typeof m.text==='string'){
         var wording=window.HappyMealSpeechData.question_wording, query=nrm(m.text).trim().replace(/[?!.…]+$/,'');
         var weekly=actRx(wording.weekly).exec(query), mine=actRx(wording.my_food).exec(query);

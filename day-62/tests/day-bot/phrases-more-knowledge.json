@@ -1,0 +1,96 @@
+{
+ "about": "Day-бот · общая база знаний (day-bot/more-knowledge.js, shared/happy-knowledge.js): вопрос о знаниях → один ответ (id), запись и вопрос о своих записях → null. Claude · 21.12.2026",
+ "cases": [
+  {
+   "n": "KN-001",
+   "phrase": "как недосып влияет на тренировку?",
+   "expect": {
+    "id": "sleep-loss-training"
+   }
+  },
+  {
+   "n": "KN-002",
+   "phrase": "сколько кофе можно в день?",
+   "expect": {
+    "id": "coffee-max"
+   }
+  },
+  {
+   "n": "KN-003",
+   "phrase": "за сколько до сна не пить кофе",
+   "expect": {
+    "id": "coffee-before-sleep"
+   }
+  },
+  {
+   "n": "KN-004",
+   "phrase": "сколько надо спать",
+   "expect": {
+    "id": "sleep-hours"
+   }
+  },
+  {
+   "n": "KN-005",
+   "phrase": "можно ли тренироваться при простуде?",
+   "expect": {
+    "id": "training-cold"
+   }
+  },
+  {
+   "n": "KN-006",
+   "phrase": "почему вес скачет на килограмм за день",
+   "expect": {
+    "id": "weight-fluct"
+   }
+  },
+  {
+   "n": "KN-007",
+   "phrase": "сколько белка нужно для роста мышц",
+   "expect": {
+    "id": "protein-daily"
+   }
+  },
+  {
+   "n": "KN-008",
+   "phrase": "спал 5 часов",
+   "expect": null
+  },
+  {
+   "n": "KN-009",
+   "phrase": "кофе утром",
+   "expect": null
+  },
+  {
+   "n": "KN-010",
+   "phrase": "сколько кофе за неделю",
+   "expect": null
+  },
+  {
+   "n": "KN-011",
+   "phrase": "сколько белка сегодня",
+   "expect": null
+  },
+  {
+   "n": "KN-012",
+   "phrase": "как я спал вчера?",
+   "expect": null
+  },
+  {
+   "n": "KN-013",
+   "phrase": "тревожность слегка",
+   "expect": null
+  },
+  {
+   "n": "KN-014",
+   "phrase": "переименуй подпись бодро в норм у энергии",
+   "expect": null
+  },
+  {
+   "n": "KN-015",
+   "phrase": "на тренировке давит в груди что делать",
+   "expect": {
+    "kind": "urgent"
+   }
+  }
+ ]
+}

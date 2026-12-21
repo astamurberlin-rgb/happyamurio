@@ -221,6 +221,14 @@
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  // 21.12.2026 (Астамур: «как недосып влияет на качество тренировки» — наша тема): вопрос о знаниях — ответ из общей базы,
+  // а не запись подходов. Острые жалобы (health) — раньше, своим текстом. Вопроса нет в базе — не пишем, а запоминаем его.
+  const K=window.HappyKnowledge;
+  if(K&&action.kind!=='health'&&!pending){
+   const k=K.answer(text,{app:'sport',emergency:BOT.emergency?.()});
+   if(k){pending=null;bubble(k.text);return;}
+   if(K.knowledgeAsk(text)&&(action.kind==='record'||action.kind==='ask')){pending=null;K.miss(text,'sport');bubble(HappyKnowledgeData.words.miss);return;}
+  }
   answer(action,ctx);
  }
  function answer(action,ctx){
