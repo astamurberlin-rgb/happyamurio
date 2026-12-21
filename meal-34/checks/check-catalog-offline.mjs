@@ -65,7 +65,7 @@ assert.equal((await F.getJson('bls')).f[2999].n,'Продукт 2999');assert.eq
 net.online=false;net.log=[];F=page();
 assert.equal((await F.getJson('bls')).f.length,3000,'BLS без сети');
 await assert.rejects(F.getJson('usda'),'нескачанный каталог без сети не открывается');
-assert.equal((await F.manifest()).offline,true);
+{const m=await F.manifest();assert.ok(m.libraries.bls&&m.libraries.usda,'21.12.2026: без сети — последний полученный список каталогов с устройства (раньше — только скачанные)')}
 // 5. Скачать без сети нельзя, и ничего не пишется.
 const before=saved().size;await assert.rejects(F.offline.download('USDA'));assert.equal(saved().size,before);
 net.online=true;
@@ -90,8 +90,12 @@ net.fail.add(L.uzbek.entry.url);F=page();await assert.rejects(F.offline.download
 assert.ok(!saved().has(L.kav.entry.url),'каталог пишется только целиком');
 // 10. Новая версия в описании: «update»; в сети — новая из сети; новая недоступна — прежняя скачанная.
 const old=L.bls.entry.url;L={...L,bls:lib('bls',{f:big.slice(0,10),keys:['k']},C2,false)};
-F=page();const live=await F.manifest();assert.equal((await F.offline.status('BLS',live)).state,'update');
-assert.equal((await F.getJson('bls')).f.length,10,'в сети — новая версия');
+/* 21.12.2026, ускорение: открытие не ждёт список каталогов из сети — это открытие ещё по прежнему списку (прежний файл),
+   новый список пришёл в фоне, и следующее открытие — уже новая версия. Настройки каталогов спрашивают свежий список сами. */
+F=page();assert.equal((await F.getJson('bls')).f.length,3000,'это открытие — по последнему списку, без ожидания сети');
+await new Promise(r=>setTimeout(r,20));
+F=page();const live=await F.offline.liveManifest();assert.equal((await F.offline.status('BLS',live)).state,'update');
+F=page();assert.equal((await F.getJson('bls')).f.length,10,'следующее открытие — новая версия');
 net.fail.add(L.bls.entry.url);F=page();assert.equal((await F.getJson('bls')).f.length,3000,'новая не скачалась — прежняя скачанная');net.fail.clear();
 st=await F.offline.download('BLS');assert.equal(st.state,'saved');assert.ok(saved().has(L.bls.entry.url)&&!saved().has(old),'обновление заменило прежний файл');
 // 11. Убрать: файлы и запись в списке удалены; остальные каталоги на месте.
@@ -107,8 +111,8 @@ F=page();
 await F.offline.download('PRESERVE');
 assert.equal((await F.getJson('sweet-preserves')).version,'1.1.0');
 L['sweet-preserves2']=lib('sweet-preserves2',{version:'1.2.0'},C2,false);
-F=page();
-assert.equal((await F.offline.status('PRESERVE',await F.manifest())).state,'update');
+F=page();await F.manifest();await new Promise(r=>setTimeout(r,20));F=page();   // 21.12.2026: новый список — со следующего открытия
+assert.equal((await F.offline.status('PRESERVE',await F.offline.liveManifest())).state,'update');
 assert.equal((await F.getJson('sweet-preserves')).version,'1.2.0');
 net.fail.add(L['sweet-preserves2'].entry.url);
 assert.equal((await F.getJson('sweet-preserves')).version,'1.1.0','при сбое — скачанный старый каталог');

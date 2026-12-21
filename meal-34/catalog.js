@@ -178,6 +178,21 @@ function renderSettings(){
  carousel.addEventListener('keydown',function(ev){if(ev.target!==carousel)return;var i=index();if(ev.key==='ArrowRight')to(i+1);else if(ev.key==='ArrowLeft')to(i-1);else if(ev.key==='Home')to(0);else if(ev.key==='End')to(slides.length-1);else return;ev.preventDefault();});
  if(off)off.refresh();
 }
+/* 21.12.2026, ускорение (шаг 5, его «Все 7 шагов»): каждый каталог после загрузки пересобирал весь список поиска
+   (~25 тыс. продуктов) и перерисовывал экран — до девяти раз подряд при открытии. Теперь пересборка одна на все каталоги,
+   что пришли подряд: ждём, пока очередь разбора каталогов опустеет (не дольше 2,5 с), и пересобираем один раз. */
+var soon=null;
+function refreshSoon(){
+ if(soon)return soon;
+ return soon=(async()=>{
+  var started=Date.now();
+  await new Promise(r=>setTimeout(r,60));
+  while(root.HappyFoodLibraries&&root.HappyFoodLibraries.busy&&root.HappyFoodLibraries.busy()&&Date.now()-started<2500)await new Promise(r=>setTimeout(r,120));
+  soon=null;
+  if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.paintFind&&root.FIND)root.paintFind();renderSettings();
+ })();
+}
+root.MealRefreshSoon=refreshSoon;
 async function load(){
  state='loading';renderSettings();
  if(root.MealUSDA)root.MealUSDA.load();
@@ -187,7 +202,7 @@ async function load(){
  if(root.MealKfct)root.MealKfct.load();
  if(root.MealCiqual)root.MealCiqual.load();
  if(root.MealCofid)root.MealCofid.load();
- try{ingest(await root.HappyFoodLibraries.getJson('mext'));addRecipes();root.rebuildLib();if(root.renderAll)root.renderAll();if(root.paintFind&&root.FIND)root.paintFind()}
+ try{ingest(await root.HappyFoodLibraries.getJson('mext'));addRecipes();await refreshSoon()}
  catch(e){state='fail'}renderSettings();
 }
 /* Explicit, editable sample recipes. Cooked rice mass is used; no hidden cooking yield. */

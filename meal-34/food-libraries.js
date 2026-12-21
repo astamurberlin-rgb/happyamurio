@@ -30,7 +30,21 @@ function validEntry(entry){
 async function liveManifest(){
  const r=await root.fetch(manifestURL+'?opened='+Date.now(),{cache:'no-store',credentials:'omit',mode:'cors'});
  if(!r.ok)throw Error('Каталог библиотек недоступен');
- return checkManifest(await r.json());
+ const m=checkManifest(await r.json());
+ rememberManifest(m);
+ return m;
+}
+/* 21.12.2026, ускорение (шаг 5, его «Все 7 шагов»): каждая библиотека при каждом открытии сначала ждала свежий список
+   каталогов из сети, даже если сам файл уже лежал на устройстве. Теперь последний полученный список хранится рядом с
+   копиями, по нему открываемся сразу; свежий список приходит в фоне и действует со следующего открытия. Адреса файлов в
+   списке содержат коммит и не меняются, поэтому прежний список всегда указывает на целые файлы. */
+const LAST=manifestURL+'?happy-last=1',LAST_STORE='happy-meal-manifest-v1';   // отдельно от скачанных каталогов: без скачивания каталогов на устройстве нет
+function rememberManifest(m){
+ if(!available())return;
+ root.caches.open(LAST_STORE).then(c=>c.put(LAST,new Response(JSON.stringify(m),{headers:{'content-type':'application/json'}}))).catch(()=>{});
+}
+async function lastManifest(){
+ try{if(!available())return null;const r=await (await root.caches.open(LAST_STORE)).match(LAST);return r?checkManifest(await r.json()):null}catch(e){return null}
 }
 /* ── сохранённые копии ── */
 function available(){return !!(root.caches&&root.caches.open)}
@@ -55,6 +69,8 @@ async function forget(url){try{await (await store()).delete(url)}catch(e){}}
 /* описание каталогов: из сети; нет сети — из списка скачанного (только скачанные библиотеки) */
 async function manifest(){
  if(!manifestPending)manifestPending=(async()=>{
+  const last=await lastManifest();
+  if(last){liveManifest().catch(()=>{});return last}
   try{return await liveManifest()}
   catch(e){
    const saved=await readIndex();
@@ -77,9 +93,26 @@ async function decode(entry,raw){
  return bytes;
 }
 const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes));
-async function fromSaved(entry){
+/* 21.12.2026, ускорение (шаг 5): раньше все каталоги распаковывались, проверялись и разбирались одновременно, сразу при
+   открытии, и немецкий BLS ждал в общей очереди с японским MEXT (45 МБ). Теперь первыми идут BLS, USDA и мелкие файлы;
+   остальные скачиваются как прежде, а распаковка и разбор — по одному, после первых и после первого кадра. */
+const FIRST=new Set(['bls','usda','usdaf','kav','kav2','home','home2','portions','supplements','cooking','recipes']);
+const firstWave=[];let line=Promise.resolve(),queued=0,second=false;
+const later=typeof setTimeout==='function'?setTimeout:(f=>Promise.resolve().then(f));   // в песочнице проверок таймера нет
+const pause=ms=>new Promise(r=>later(r,ms));
+const painted=new Promise(r=>{const d=root.document;if(!d||!d.addEventListener||d.readyState!=='loading')return later(r,0);d.addEventListener('DOMContentLoaded',()=>later(r,0),{once:true})});
+function heavy(id,fn){
+ if(FIRST.has(String(id).replace(/\d+$/,''))||FIRST.has(id)){const p=Promise.resolve().then(fn);firstWave.push(p.catch(()=>{}));return p}
+ queued++;
+ const p=line.then(async()=>{await painted;await Promise.race([Promise.all(firstWave),pause(4000)]);second=true;await pause(16);return fn()});
+ line=p.catch(()=>{}).then(()=>{queued--});
+ return p;
+}
+/* идёт вторая волна: каталог за каталогом; пересборку списка поиска лучше отложить до её конца (catalog.js) */
+function busy(){return second&&queued>0}
+async function fromSaved(entry,id){
  const raw=await savedBytes(entry);if(!raw)return null;
- try{return parse(await decode(entry,raw))}catch(e){await forget(entry.url);return null}
+ try{return await heavy(id||'',async()=>parse(await decode(entry,raw)))}catch(e){await forget(entry.url);return null}
 }
 /* Русские правки названий поверх каталога (name-fixes.js, решение Астамура 08.12.2026): «обжаренный без жира» → «без масла».
    Файл каталога не меняется — меняется только прочитанная копия, по id продукта. */
@@ -95,11 +128,12 @@ async function getJson(id){
  const work=(async()=>{
   const m=await manifest(),selected=edition(id,m.libraries),entry=m.libraries[selected];
   if(!validEntry(entry))throw Error('Библиотека повреждена. Загрузи её снова.');
-  const saved=await fromSaved(entry);if(saved)return saved;
+  const saved=await fromSaved(entry,id);if(saved)return saved;
   try{
    const r=await root.fetch(entry.url,{cache:'force-cache',credentials:'omit',mode:'cors'});
    if(!r.ok)throw Error('Библиотека недоступна');
-   return parse(await decode(entry,new Uint8Array(await r.arrayBuffer())));
+   const raw=new Uint8Array(await r.arrayBuffer());
+   return await heavy(id,async()=>parse(await decode(entry,raw)));
   }catch(e){
    /* сеть не отдала новую версию — прежняя скачанная версия той же библиотеки, если есть */
    const saved=(await readIndex()).libraries,old=saved[selected];
@@ -188,5 +222,5 @@ async function remove(catalog){
   if(Object.keys(index.libraries).length)await writeIndex(index);else await c.delete(INDEX);
  });
 }
-root.HappyFoodLibraries={getJson,manifest,manifestURL,offline:{catalogs:Object.keys(CATALOGS),librariesOf,available,status,download,remove,liveManifest,store:STORE}};
+root.HappyFoodLibraries={getJson,manifest,manifestURL,busy,offline:{catalogs:Object.keys(CATALOGS),librariesOf,available,status,download,remove,liveManifest,store:STORE}};
 })(globalThis);
