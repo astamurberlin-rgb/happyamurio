@@ -39,7 +39,7 @@
   --m-haiku:#ec5bcb;
   --m-luna:#8fb8ff;
   --m-terra:#2f7bff;
-  --m-hydrogen:#17cfa8;
+  --m-helium:#17cfa8;
   --m-flashlite:#8be8d2;
   --m-gptimage:#2f7bff;
   --m-mai:#ffb585;
@@ -101,7 +101,7 @@ body{
 }
 .tpill[aria-current="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-ink)}
 .tpill[aria-current="true"] .dot{box-shadow:0 0 0 2px var(--accent-ink)}
-.tpill:focus-visible,.row:focus-visible,.brow:focus-visible,.tips-track:focus-visible,.hit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tpill:focus-visible,.pchip:focus-visible,.row:focus-visible,.brow:focus-visible,.tips-track:focus-visible,.hit:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 .tips-track{
   display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
@@ -165,9 +165,9 @@ body{
   border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
 }
 .brow-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;line-height:1.3}
-.brow-name{display:inline-flex;align-items:center;gap:6px;min-width:0;font-weight:400}
+.brow-name{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-width:0;font-weight:400}
 .brow-name svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--accent-strong);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.brow-tag{font-size:12px;color:var(--paper-muted)}
+.brow-tag{font-size:12px;color:var(--paper-muted);white-space:nowrap}
 .brow-level{flex:none;font-size:12px;color:var(--paper-muted)}
 .brow.is-lead .brow-level{color:var(--paper-ink);font-weight:600}
 .brow.is-pick{background:rgba(178,166,255,.12)}
@@ -177,19 +177,30 @@ body{
 .bar i{display:block;height:100%;width:var(--w,0%);border-radius:999px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .stack .row-basis{padding-left:10px}
 
-/* Usage card: one bar per model × effort on one common dollar scale, the most expensive on top.
-   ×N is the cost against the reference row (×1); tapping a row makes it the reference. */
+/* Usage card: one row per model × effort. API: bar = dollars on one common scale, ×N against the reference row (×1).
+   Subscription: bar and number = how many such tasks fit in a day of the chosen plan, each card on its own scale. */
 .ubase{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0;padding:0 10px 4px;font-size:14px;line-height:1.4;color:var(--paper-muted)}
 .ubase b{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--paper-ink);white-space:nowrap}
 .umult{flex:none;font-size:14px;font-weight:600;color:var(--paper-ink);font-variant-numeric:tabular-nums}
 .umult.is-none{font-size:12px;font-weight:400;color:var(--paper-muted)}
-.umode{display:flex;gap:6px;margin:0 0 8px;padding:0 16px}
+.umode{display:flex;gap:6px;padding:0 16px}
 .umode .tpill{flex:1 1 auto;justify-content:center;padding-inline:10px}
+.uplan{display:grid;gap:8px;padding:0 10px 4px}
+.uplan p{margin:0;font-size:12px;line-height:1.45;color:var(--paper-muted)}
+.uplan .upromo{color:var(--fresh)}
+.pchips{display:flex;gap:6px}
+.pchip{
+  flex:1 1 0;min-width:0;min-height:48px;display:grid;place-content:center;justify-items:center;gap:3px;padding:0 4px;
+  border-radius:12px;border:1px solid var(--paper-line);background:none;color:var(--paper-ink);
+  font:inherit;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap;cursor:pointer;
+}
+.pchip small{font-size:12px;font-weight:400;color:var(--paper-muted)}
+.pchip[aria-current="true"]{border-color:var(--accent);background:rgba(178,166,255,.18)}
+.pchip[aria-current="true"] small{color:var(--accent-strong)}
 .usep{padding:12px 10px 2px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
-.rows li.is-off .brow{opacity:.5}
-.ufoot.is-more{margin-top:0;padding-top:8px;border-top:0}
+.rows li.is-off .brow,.rows li.is-none .brow{opacity:.5}
 .ufoot{margin:4px 0 0;padding:12px 10px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.45;color:var(--paper-muted)}
-.unote{margin:0 0 10px;padding:0 16px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
+.unote{margin:0;padding:0 16px;font-size:12px;line-height:1.45;color:var(--paper-muted)}
 .brow.is-base .umult{color:var(--accent-strong)}
 
 /* Fast-models cards: one metric per card as bars, plus two text cards (what vendors say, where to start for the bot). */
@@ -207,8 +218,9 @@ body{
 .about li::marker{color:var(--accent)}
 .about p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .about p + p{margin-top:8px}
-.sub-notes{margin-top:12px}
-.sub-notes .unote{padding:0}
+.about summary + p{margin-top:12px}
+.about details + details{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.about strong{font-weight:600;color:var(--paper-ink)}
 .about a{color:var(--accent);text-underline-offset:2px}
 
 .foot{display:grid;gap:4px;justify-items:center;padding:4px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
@@ -218,6 +230,8 @@ body{
   .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 40px;gap:20px}
   .tips-pills{padding-left:0;padding-right:0}
   .tips-track{padding-left:0;padding-right:0;scroll-padding-inline:0}
+  .umode,.unote{padding-left:0;padding-right:0}
+  .umode .tpill{flex:0 0 auto;padding-inline:20px}
   .paper{margin:0}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -230,7 +244,7 @@ body{
 
 <header class="top">
   <h1 class="brand">__MARK__<span class="brand-name">Советы</span></h1>
-  <span class="brand-date">задачи · 01.12.2026</span>
+  <span class="brand-date">цифры на __UPDATED__</span>
 </header>
 
 <div class="wrap">
@@ -243,25 +257,35 @@ body{
       <nav class="tips-pills" id="models-pills" aria-label="Модели"></nav>
       <div class="tips-track" id="models-track" tabindex="0" aria-label="Полоски по моделям, листаются вбок"></div>
       <h2 class="sr-only">Расход: модель и уровень усилия</h2>
-      <div class="umode" role="group" aria-label="Порядок строк"><button class="tpill" type="button" data-sort="cost" aria-current="true">По цене</button><button class="tpill" type="button" data-sort="score" aria-current="false">По уму</button><button class="tpill" type="button" data-sort="value" aria-current="false">Цена-качество</button></div>
-      <p class="unote">API: цена за тестовую задачу. Не расход подписки.</p>
+      <div class="umode" id="usage-mode" role="group" aria-label="Как считать расход"><button class="tpill" type="button" data-mode="api" aria-current="true">API</button><button class="tpill" type="button" data-mode="sub" aria-current="false">Подписка</button></div>
+      <div class="umode" id="usage-sort" role="group" aria-label="Порядок строк"><button class="tpill" type="button" data-sort="cost" aria-current="true">По цене</button><button class="tpill" type="button" data-sort="score" aria-current="false">По уму</button><button class="tpill" type="button" data-sort="value" aria-current="false">Цена-качество</button></div>
+      <p class="unote" id="usage-note"></p>
       <nav class="tips-pills" id="usage-pills" aria-label="Чьи модели"></nav>
       <div class="tips-track" id="usage-track" tabindex="0" aria-label="Расход по моделям и уровням усилия, листается вбок"></div>
       <article class="paper about">
         <details id="subscription">
           <summary>Подробнее о подписке</summary>
-          <div class="sub-notes">
-        <p class="unote"><strong>Дизайн и 3D.</strong> Astra 6.3 Medium для сайта по эскизу и рабочего интерактивного прототипа. Sol 6.2 для быстрых вариантов, Astra 6.3 High для сложной сцены. Для готовой картинки выбирай отдельную модель изображений.</p>
-        <p class="unote"><strong>Код.</strong> Sol 6.2 Medium для небольшой понятной правки. Astra 6.3 Medium для задачи с несколькими файлами и тестами. High, если причина неясна или нужна вторая проверка.</p>
-        <p class="unote"><strong>Долгая задача.</strong> Сначала разбей её на этапы. Astra 6.3 High или Opus, когда много связанных материалов. Max оставь на случай, если обычного усилия не хватило.</p>
-        <p class="unote"><strong>Чертежи и нормы.</strong> Astra 6.3 как второй взгляд на сложный лист или документ. Размеры и действующие нормы проверяй по оригиналу, а не по ответу модели.</p>
-        <p class="unote"><strong>Документы.</strong> Sol 6.2 или Sonnet для черновика. Opus или Astra 6.3 для сверки длинного пакета.</p>
-        <p class="unote"><strong>Запись экрана или звук.</strong> Если функция уже доступна в твоём Work или Codex, приложи запись и укажи время нужного события. Важную деталь сверяй с оригиналом.</p>
-        <p class="unote"><strong>Поиск и простые вопросы.</strong> Начни с Instant в Chat. Для спорного факта важнее найти первоисточник, чем повысить уровень рассуждений.</p>
-        <p class="unote"><strong>ChatGPT и Codex.</strong> Для обычных вопросов бери Instant в Chat: в новой схеме он не тратит общий лимит. На Plus и Pro с Astra 6.3 на скорости Standard включённого использования примерно втрое больше, чем с Astra 6.2 на том же плане. Это не гарантия числа задач, не скорость и не скидка на API. В Work и Codex проверь модель в меню: доступ появляется постепенно.</p>
-        <p class="unote"><strong>Claude.</strong> Для обычной работы начни с Sonnet, для сложной проверки бери Opus. Fable расходует лимит быстрее, а доступ и отдельный предел зависят от тарифа. Не сравнивай его по долларам API, если работаешь по подписке.</p>
-        <p class="unote"><strong>Что смотреть в настройках.</strong> Доступные режимы, остаток и время сброса смотри в «Использовании» каждого сервиса. Light не означает «бесплатно». Ultrafast GPT‑6.2 на подходящем тарифе списывает в 6 раз больше лимита, чем обычная скорость. Это советы по выбору, не рейтинг расхода подписки.</p>
-          </div>
+          <p><strong>Что значит «в день».</strong> Суточного лимита нет ни у Claude, ни у ChatGPT, ни у Gemini: есть неделя, а на младших тарифах ещё и окно в пять часов. «В день» здесь — неделя, поделённая на семь, около 14% недельной полоски. Проверить на себе просто: посмотри «Использование» утром и вечером.</p>
+          <p><strong>Откуда числа.</strong> Сервисы не говорят, сколько задач помещается в лимит. Аналитики SemiAnalysis посчитали, сколько стоил бы по ценам API полный месяц тарифа за $200: в Claude $11 726 на Opus, в ChatGPT $10 474 на Astra 6.3, в Gemini $10 436 на Neon (3 и 14 декабря 2026). Страница берёт дневную часть и делит её на цену одной задачи. Другие замеры расходятся с этим примерно на четверть, так что это оценка, а не обещание.</p>
+          <p><strong>Задача здесь большая.</strong> Это задание из теста: модель работает над ним от минуты до часа. Обычный вопрос или мелкая правка тратят в разы меньше. Ориентир самой OpenAI: на Plus за пять часов помещается от 18 до 150 сообщений на Astra 6.3.</p>
+          <p><strong>Claude.</strong> Лимит один на чат, Cowork, Claude Code и телефон. Час обычной работы в Claude Code на Ultra берёт около 0,7% недели на Opus и 3% на Fable (замер MulletIQ, ещё с Opus 5.5). Значит, дневной доли хватает примерно на 20 часов Opus или на 2–3 часа Fable. На Max это вдвое меньше, на Pro в десять раз, а Fable там только за кредиты.</p>
+          <p><strong>ChatGPT.</strong> Переписка на Instant лимит не тратит, даже с поиском и файлами. Тратят рассуждения, голос, картинки и Codex. На Astra 6.3 лимита втрое больше, чем на 6.2. Поэтому на medium она берёт из него почти столько же, сколько Sol, хотя в API дороже в 2,5 раза.</p>
+          <p><strong>Gemini.</strong> Google считает не сообщения, а вычисления: лимит обновляется каждые пять часов, пока не кончится неделя. Чисел не называет, только кратность: Ultra — в 5 или 20 раз больше, чем AI Pro.</p>
+          <p><strong>Opus 5.6 и Sonnet 5.6.</strong> Вышли 21 декабря, их расход лимита ещё никто не мерил. Считаю как у 5.5: цены API те же, о другом расходе Anthropic не пишет.</p>
+          <p><strong>Что брать по подписке.</strong> Claude: Opus 5.6 low или medium на каждый день, high для сложного, max для самого трудного. Fable проигрывает Opus и по баллу, и по лимиту: бери Fable, если нравится, как он пишет. ChatGPT: Astra 6.3 medium вместо Sol, 54 балла против 48 за тот же лимит. Gemini: Neon medium или high.</p>
+        </details>
+        <details id="effort">
+          <summary>Какое усилие брать под задачу</summary>
+          <p><strong>Дизайн и 3D.</strong> Astra 6.3 medium для сайта по эскизу и рабочего прототипа, high для сложной сцены. Готовую картинку делает отдельная модель, они в карточке «Картинки».</p>
+          <p><strong>Код.</strong> Opus 5.6 low или medium для понятной правки. Xhigh, если файлов много или причина неясна: в тесте кода это те же 60 баллов, что и на max, но втрое с лишним дешевле. Astra 6.3 medium для второй проверки.</p>
+          <p><strong>Долгая задача.</strong> Сначала разбей её на этапы. Astra 6.3 high или Opus 5.6 high, когда много связанных материалов. Max оставь на случай, если обычного усилия не хватило.</p>
+          <p><strong>Чертежи и нормы.</strong> Sol 6.2 для первого прохода по листам, Astra 6.3 для сложного листа и договора. Размеры и действующие нормы проверяй по оригиналу, а не по ответу модели.</p>
+          <p><strong>Документы.</strong> Sol 6.2 для черновика. Opus 5.5 для готового отчёта, таблицы или презентации: новый 5.6 в этих тестах слабее. Astra 6.3 для сверки длинного пакета.</p>
+          <p><strong>Поиск и простые вопросы.</strong> Начни с Instant в ChatGPT: он не тратит лимит. Для спорного факта важнее найти первоисточник, чем поднять усилие.</p>
+          <p><strong>Запись экрана или звук.</strong> Если в твоём Work или Codex это уже есть, приложи запись и укажи время нужного места. Важную деталь сверяй с оригиналом.</p>
+          <p><strong>Ultra в ChatGPT.</strong> Режим выше Extra High: он сам запускает субагентов, по умолчанию четыре, можно до 16, и расходу нет предела. По опыту он хорош на небольшой задаче, где нужен продуманный со всех сторон ответ: она маленькая, и расход не разгонится. OpenAI советует Ultra для больших задач, которые делятся на части, и там же пишет, что большинству задач не нужны ни Max, ни Ultra.</p>
+          <p><strong>Параллелить что-то одно.</strong> Если сам запускаешь несколько задач сразу, ставь им Extra High: Ultra в каждой раздаст работу своим субагентам, и расход перемножится. Пример из жалобы на GitHub: 14 сообщений превратились в 90 запусков Ultra и сожгли 30 000 купленных кредитов.</p>
+          <p><strong>Persistent (∞) в Codex.</strong> Есть на Astra 6.3: модель сама идёт к одной цели попытка за попыткой, до суток, и на каждую тратит лимит. Ultra нужен, когда проверки не зависят друг от друга, Persistent — когда каждый шаг зависит от прошлого.</p>
         </details>
       </article>
       <h2 class="sr-only">Быстрые модели для бытовых задач и бота</h2>
@@ -271,30 +295,34 @@ body{
         <details>
           <summary>Как читать и откуда цифры</summary>
           <ul>
-            <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — рекомендация с учётом цены API, прозрачно-белый сектор — цифр ещё нет. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
-            <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет. Нажми на полоску, чтобы увидеть основание.</li>
-            <li>Расход: длина полоски показывает цену одной задачи теста по тарифам API. Нажми на строку, чтобы выбрать точку отсчёта ×1. «По уму» сортирует по баллу, «Цена-качество» показывает, где нет более сильного или дешёвого варианта. Советы и правила лимитов вынесены в «Подробнее о подписке». Балл «ума» — сводный индекс, не процент верных ответов.</li>
-            <li>Пять строк Astra 6.3 сверены 12.12.2026; строки Astra и Sol 6.2 сверены 06.12.2026 по Artificial Analysis v5.0.2. Остальные показатели, карточки задач и быстрые модели оставлены на срезе 01.12.2026. Не сравнивай цены API с остатком подписки один к одному.</li>
-            <li>У Gemini 4 Neon четыре уровня, max нет.</li>
-            <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis (индекс v5.0.1) на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
-            <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
-            <li>Уровень: лидер, рядом или ниже. Рядом значит не дальше 15% от лидера, а в тестах с баллами Эло не дальше 70 баллов.</li>
+            <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — что брать с учётом цены API. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
+            <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет.</li>
+            <li>Расход, «API»: цена одной задачи теста в долларах, масштаб общий для всех трёх карточек. Нажми на строку, чтобы сделать её точкой отсчёта ×1.</li>
+            <li>Расход, «Подписка»: сколько таких задач помещается в день на выбранном тарифе. Масштаб у каждой карточки свой, поэтому между карточками сравнивай числа, а не длину полосок.</li>
+            <li>Порядок: «По цене» — сверху самые затратные, «По уму» — самые сильные, «Цена-качество» — сначала те, у кого в карточке нет варианта умнее за те же деньги или лимит, остальные под чертой. Балл ума — сводный индекс, а не процент верных ответов.</li>
+            <li>Все цифры сняты 21.12.2026. Artificial Analysis перешла на версию индекса 5.1, баллы в ней ниже у всех, так что с прошлыми версиями этой страницы их не сравнивай.</li>
+            <li>Opus 5.6 и Sonnet 5.6 вышли 21 декабря. Где их ещё не мерили, стоит прошлая версия, она подписана. В офисных документах 5.5 сильнее новых, поэтому там тоже 5.5.</li>
+            <li>Уровень: лидер, рядом или ниже. Рядом значит не дальше 15% от лидера, а в тестах с баллами Эло не дальше 70 баллов. Уровень ставлю по первому тесту в строке, остальные для справки.</li>
             <li>Совет «брать»: лидер, если только рядом нет модели дешевле его примерно в четыре раза и больше. Уровни и советы поставил Claude по цифрам тестов, это оценка.</li>
-            <li>Цена: средняя цена одной задачи в индексе Artificial Analysis, модель работает на максимальном усилии. Толщина сектора показывает порядок цен, а не точное отношение: Fable дороже Sol в 26 раз.</li>
-            <li>В кольцах нет Sonnet и Perplexity. Sonnet остался в полосках по моделям и в расходе: на максимальном усилии он стоит как Opus, поэтому экономии не даёт. У Perplexity в свежих тестах моделей цифр нет; его поиск для разработчиков сам работает на моделях OpenAI и Anthropic (сторонний обзор).</li>
-            <li>Gemini здесь значит Gemini 4 Neon.</li>
-            <li>«Договоры и нормы» считаю по Harvey LAB-AA: юридические задания составила компания Harvey, прогоняет их Artificial Analysis. Балл — доля работ, сданных без единой ошибки. Даже у лидера это 15 из 100, так что результат всё равно читай сам. На строительных нормах тест не проверяли: это ближайший к ним по типу работы.</li>
-            <li>«Чертежи» считаю по CaseVBench компании COXIT: 119 листов, модель должна найти на листе планы, развёртки, выноски, мебель. Это чтение чертежа, а не проектирование. COXIT сама продаёт подсчёт объёмов по чертежам, так что тест не вполне посторонний. Вместо Gemini 4 Neon там стоит Gemini 4 Carbon.</li>
-            <li>«Картинки»: слепое голосование людей за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет.</li>
+            <li>Цена в кольцах: средняя цена одной задачи в индексе Artificial Analysis, модель работает на максимальном усилии. Толщина сектора показывает порядок цен, а не точное отношение: Fable дороже Sol почти в 29 раз. Кольца считают по API, для подписки смотри «Расход».</li>
+            <li>В кольцах нет Sonnet и Perplexity. Sonnet остался в полосках и в расходе: столько же баллов, сколько он набирает на max, Opus 5.6 даёт уже на low и стоит впятеро меньше. У Perplexity в свежих тестах моделей цифр нет; его поиск для разработчиков сам работает на моделях OpenAI и Anthropic (сторонний обзор).</li>
+            <li>Gemini здесь значит Gemini 4 Neon. Уровней усилия у неё четыре, max нет.</li>
+            <li>«Дизайн» считаю по Design Arena: рейтинг сайтов и веб-приложений, которые собирает кодовый агент. Вторым смотрю WebDev Arena.</li>
+            <li>«Код» считаю по индексу кодовых агентов Artificial Analysis. Каждая модель работает в своей программе: Claude Code, Codex или Antigravity.</li>
+            <li>«Договоры и нормы» считаю по Harvey LAB-AA: юридические задания составила компания Harvey, прогоняет их Artificial Analysis. Балл — доля работ, сданных без единой ошибки. Даже у лидера это 17,5 из 100, так что результат всё равно читай сам. На строительных нормах тест не проверяли: это ближайший к ним по типу работы.</li>
+            <li>«Чертежи» считаю по CaseVBench компании COXIT: 119 листов, модель должна найти на листе планы, развёртки, выноски, мебель. Это чтение чертежа, а не проектирование. COXIT сама продаёт подсчёт объёмов по чертежам, так что тест не вполне посторонний.</li>
             <li>«Офисные документы» — отчёты, таблицы, презентации: тесты GDPval-AA и AA-Briefcase.</li>
+            <li>«Картинки»: слепое голосование за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет.</li>
             <li>«Всё остальное» считаю по общему индексу Artificial Analysis.</li>
-            <li>Тесты идут через API. Для подписки этот порядок не пересчитывается: цена API и лимит тарифа измеряются по-разному.</li>
+            <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
+            <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
           </ul>
-          <p>Источники: <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA-Briefcase</a>, <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Harvey LAB-AA</a>, <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">картинки в Artificial Analysis</a>, <a href="https://coxit.co/ai-drawing-benchmark/">CaseVBench</a>, <a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain">индексы Artificial Analysis</a>, <a href="https://arena.ai/leaderboard">Arena</a>, <a href="https://www.designarena.ai/leaderboard">Design Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>. Через сторонние обзоры: <a href="https://www.vktr.com/ai-platforms/gpt62-sol-nears-astra-on-mergeready-code-at-a-fifth-of-the-cost/">FrontierCode 2.0</a>, <a href="https://freakyjolly.com/perplexity-sonar-api-guide/">на чём работает поиск Perplexity</a>, <a href="https://www.orcarouter.ai/blog/claude-fable-5-2-vs-claude-opus-5-5">цена задачи Fable 5.2</a>.</p>
-          <p>Astra 6.3: <a href="https://openai.com/index/introducing-gpt-6-3-astra/">анонс OpenAI</a>, <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">доступ и работа с записями</a>, <a href="https://artificialanalysis.ai/providers/openai">независимые замеры API</a>.</p>
-          <p>Лимиты: <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">общий лимит ChatGPT и Codex</a>, <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">Work, Codex и Ultrafast</a>, <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">Ultrafast в API</a>, <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable по тарифам</a>. <a href="https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra">Сравнение Astra и Sol 6.2</a>.</p>
-          <p>Расход. Anthropic: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">модель и уровень усилия</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">как усилие тратит лимит</a>. Цена задачи и «ум» на каждом уровне усилия — таблицы Artificial Analysis: <a href="https://artificialanalysis.ai/providers/anthropic">Claude</a>, <a href="https://artificialanalysis.ai/providers/openai">GPT</a>, <a href="https://artificialanalysis.ai/providers/google">Gemini</a>.</p>
-          <p>Быстрые модели. Компании: <a href="https://www.anthropic.com/claude/haiku">Anthropic о Haiku 5.5</a>, <a href="https://developers.openai.com/api/docs/models">OpenAI о Luna и Terra</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google о Flash-Lite</a>. Замеры: страницы Artificial Analysis — <a href="https://artificialanalysis.ai/models/claude-haiku-5-5">Haiku 5.5</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-luna">Luna</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-1-terra">Terra</a>, <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Hydrogen</a>, <a href="https://artificialanalysis.ai/models/gemini-3-5-flash-lite">Flash-Lite</a>. Через сторонние обзоры: <a href="https://www.technology.org/2026/11/13/google-gemini-4-hydrogen-replaces-gemini-3-8-flash-pricing/">слова Google о Hydrogen</a>, <a href="https://firebase.google.com/docs/ai-logic/models">список действующих моделей Google</a> (страница Google).</p>
+          <p>Задачи: <a href="https://intelligence.ai/leaderboard/code/webapps">Design Arena</a>, <a href="https://arena.ai/leaderboard">WebDev Arena и Agent Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://artificialanalysis.ai/agents/coding-agents">индекс кодовых агентов</a>, <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://coxit.co/ai-drawing-benchmark/">CaseVBench</a>, <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Harvey LAB-AA</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA-Briefcase</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>, <a href="https://artificialanalysis.ai/leaderboards/models">общий индекс Artificial Analysis</a>, <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">картинки</a>. Через сторонний обзор: <a href="https://freakyjolly.com/perplexity-sonar-api-guide/">на чём работает поиск Perplexity</a>.</p>
+          <p>Новые модели: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">анонс Opus 5.6 и Sonnet 5.6</a>, <a href="https://openai.com/index/introducing-gpt-6-3-astra/">анонс Astra 6.3</a>.</p>
+          <p>Цена и ум на каждом уровне усилия, Artificial Analysis: <a href="https://artificialanalysis.ai/models/claude-opus-5-6">Opus 5.6</a>, <a href="https://artificialanalysis.ai/models/claude-sonnet-5-6">Sonnet 5.6</a>, <a href="https://artificialanalysis.ai/providers/anthropic">остальные Claude</a>, <a href="https://artificialanalysis.ai/providers/openai">GPT</a>, <a href="https://artificialanalysis.ai/providers/google">Gemini</a>. О самих уровнях: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">справка Claude</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">Claude Academy</a>.</p>
+          <p>Лимиты, официально. Claude: <a href="https://support.claude.com/en/articles/11647753">как устроены лимиты</a>, <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable по тарифам</a>, <a href="https://support.claude.com/en/articles/19096155">праздничная акция</a>. OpenAI: <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">общий лимит ChatGPT и Codex</a>, <a href="https://learn.chatgpt.com/docs/pricing">тарифы Codex</a>, <a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex">Astra в Work и Codex</a>, <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">Ultrafast в API</a>. Google: <a href="https://support.google.com/gemini/answer/16275805">лимиты Gemini</a>.</p>
+          <p>Лимиты, сторонние замеры. SemiAnalysis: <a href="https://officechai.com/ai/claude-ultra-google-ai-ultra-200-plans-are-worth-over-10000-a-month-at-api-prices-says-semianalysis/">все тарифы, 3.12</a>, <a href="https://fourweekmba.com/ai-semianalysis-200-chatgpt-pro-buys-10474-of-astra-a-month/">Astra 6.3, 14.12</a>. Для сверки: <a href="https://mulletiq.com/blog/claude-fable-5-2-usage-limits">MulletIQ о Fable</a>, <a href="https://mulletiq.com/blog/claude-max-20x-vs-5x">MulletIQ о Max и Ultra</a>, <a href="https://wokey.ai/coding-plan-comparison">Wokey</a>. Ultra и Persistent: <a href="https://en.ittrip.xyz/ai/gpt-63-astra-persistent-vs-ultra">сравнение ITTrip</a>.</p>
+          <p>Быстрые модели. Компании: <a href="https://www.anthropic.com/claude/haiku">Anthropic о Haiku 5.5</a>, <a href="https://developers.openai.com/api/docs/models">OpenAI о Luna и Terra</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google о Flash-Lite</a>, <a href="https://firebase.google.com/docs/ai-logic/models">список действующих моделей Google</a>. Замеры Artificial Analysis: <a href="https://artificialanalysis.ai/models/claude-haiku-5-5">Haiku 5.5</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-luna">Luna</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-1-terra">Terra</a>, <a href="https://artificialanalysis.ai/models/gemini-helium">Helium</a>, <a href="https://artificialanalysis.ai/models/gemini-3-5-flash-lite">Flash-Lite</a>. Через сторонний обзор: <a href="https://9to5google.com/2026/12/18/gemini-helium/">что изменилось в Helium</a>.</p>
         </details>
       </article>
     </section>
@@ -341,12 +369,14 @@ __D3__
   }
   // Rings leave out the models Astamur does not choose between (30.11.2026); the model and usage cards keep them.
   const RING_SKIP = new Set(["sonnet", "perplexity"]);
+  // A card can show another version of the model (the new one is not measured there yet): it carries its own name and price.
+  const nameOf = (v, m) => v.short || (v.label === m.label && m.short) || v.label;
   function rowsOf(task) {
     return VERDICTS.filter((v) => v.task === task && !RING_SKIP.has(v.model))
       .map((v) => {
         const m = byModel.get(v.model) || {};
-        const same = v.label === m.label;
-        return Object.assign({}, v, { m, name: same ? (m.short || v.label) : v.label, price: same && m.usd != null ? "$" + m.usd : "—" });
+        const cost = v.cost != null ? v.cost : v.label === m.label ? m.cost : null;
+        return Object.assign({}, v, { m, cost, name: nameOf(v, m), price: cost != null ? "$" + Math.round(cost) : "—" });
       })
       .sort((a, b) => Number(a.m.order) - Number(b.m.order));
   }
@@ -367,7 +397,7 @@ __D3__
     const arcs = d3.pie().sort(null).value((r) => (r.level > 0 ? r.level : 0.8)).padAngle(0.045)(rows);
     arcs.forEach((a) => {
       const r = a.data; const take = r.take === "да"; const none = !(r.level > 0);
-      const outer = R0 + band(r.m.cost); const mid = (a.startAngle + a.endAngle) / 2; const off = take ? 5 : 0;
+      const outer = R0 + band(r.cost); const mid = (a.startAngle + a.endAngle) / 2; const off = take ? 5 : 0;
       const sx = Math.sin(mid), sy = -Math.cos(mid);
       const shape = marks.append("path").attr("class", "sector" + (none ? " is-none" : ""))
         .attr("d", d3.arc().innerRadius(R0).outerRadius(outer).cornerRadius(4).padRadius(110)(a))
@@ -440,7 +470,7 @@ __D3__
       const v = own.get(t.id);
       return {
         t, i, level: v ? Number(v.level) || 0 : 0, word: v ? v.word : "нет цифр", take: !!v && v.take === "да",
-        tag: v && v.label !== m.label ? String(v.label).replace(/^Gemini 4 /, "") : "",
+        tag: v && v.label !== m.label ? nameOf(v, m).replace(m.short.split(" ")[0] + " ", "") : "",
         basis: v ? (v.basis || "") : (t.id === "images" ? "Картинки делают отдельные модели, они в карточке «Картинки»." : "У этой модели в этой задаче свежих независимых тестов нет.")
       };
     }).sort((a, b) => b.level - a.level || Number(b.take) - Number(a.take) || a.i - b.i);
@@ -448,7 +478,7 @@ __D3__
     name.append(dot(m.model), document.createTextNode(m.short));
     head.append(name, el("span", "mprice", m.usd != null ? "$" + m.usd + " за задачу" : "цены нет"));
     const picks = rows.filter((r) => r.take).sort((a, b) => a.i - b.i).map((r) => r.t.name);
-    const sum = el("p", "msum"); sum.append(el("span", null, "Брать: "), document.createTextNode(picks.length ? picks.join(", ") : "ни в одной задаче"));
+    const sum = el("p", "msum"); sum.append(el("span", null, "Брать: "), document.createTextNode(picks.length ? picks.join(", ").replace(/-/g, "\u2011") : "ни в одной задаче"));
     const parts = new Map(); let open = null;
     const toggle = (id) => {
       open = open === id ? null : id;
@@ -461,8 +491,8 @@ __D3__
       b.dataset.task = r.t.id; b.dataset.level = String(r.level);
       b.style.setProperty("--c", colorOf(m.model)); b.style.setProperty("--w", LEVEL_W[r.level] || "0%");
       const nm = el("span", "brow-name"); nm.append(document.createTextNode(r.t.name));
-      if (r.tag) nm.append(el("span", "brow-tag", "по " + r.tag));
       if (r.take) nm.insertAdjacentHTML("beforeend", CHECK);
+      if (r.tag) nm.append(el("span", "brow-tag", "по " + r.tag));
       const top = el("span", "brow-top"); top.append(nm, el("span", "brow-level", r.word));
       const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); if (r.level > 0) bar.append(el("i"));
       b.append(top, bar);
@@ -511,87 +541,132 @@ __D3__
     }, { passive: true });
   }
 
-  // Usage: what one task costs on each model at each effort level, on one common scale.
-  // Every ×N is counted against the reference row; a tap on a priced row makes it the reference.
+  // Usage: what one task takes on each model at each effort level.
+  // API: dollars, every ×N is counted against the reference row; a tap on a row makes it the reference.
+  // Subscription: how many such tasks fit in a day of the chosen plan. No vendor sets a daily limit, so a day is a
+  // seventh of the week: plan.month (what a full month of the limit is worth at API prices) × 12/52/7, over the task price.
   const USAGE = JSON.parse(document.getElementById("data-usage").textContent);
+  USAGE.groups.forEach((g) => g.rows.forEach((r) => { r.g = g; }));
   const uAll = USAGE.groups.flatMap((g) => g.rows);
-  let uSort = "cost";
-  const uCost = (r) => r.usd == null ? null : r.usd;
+  const DAY_OF_MONTH = 12 / 52 / 7;
+  let uMode = "api"; let uSort = "cost";
+  const uPlan = new Map(USAGE.groups.map((g) => [g, g.plans.find((p) => p.id === g.plan)]));
+  const promoOf = (g) => g.promo && Date.now() >= Date.parse(g.promo.from) && Date.now() < Date.parse(g.promo.until) ? g.promo : null;
+  function perDay(r) {
+    const plan = uPlan.get(r.g);
+    const month = r.only && !r.only.includes(plan.id) ? 0 : plan.month[r.model];
+    if (!month) return null;
+    return month * DAY_OF_MONTH * (promoOf(r.g) ? r.g.promo.mult : 1) / (r.usd * (r.sub_mult || 1));
+  }
+  // What the rows are compared by: dollars, or the share of the day one task takes; null = the plan has no such row.
+  const uCost = (r) => { if (uMode === "api") return r.usd; const n = perDay(r); return n ? 1 / n : null; };
   const uLists = [];
   const uKey = (r) => r.model + ":" + r.effort;
-  const uColorModel = (r) => r.model === "astra63" ? "astra" : r.model;
   const uName = (r) => r.name + " · " + r.effort;
   const fmtMult = (v) => "×" + (v >= 9.95 ? String(Math.round(v)) : v >= 0.095 ? v.toFixed(1) : v.toFixed(2)).replace(".", ",");
   const fmtUsd = (v) => "$" + Number(v).toFixed(2).replace(".", ",");
+  // Two significant digits: the estimate is good to about a quarter, more digits would promise more than it knows.
+  const fmtRough = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return (Math.round(v / p) * p).toLocaleString("ru-RU", { maximumFractionDigits: 2 }); };
+  const ofCount = (n, one, many) => n + " " + (n % 10 === 1 && n % 100 !== 11 ? one : many);
+  const ofMinutes = (m) => ofCount(Math.max(1, Math.round(m)), "минуты", "минут");
   let uBase = uKey(USAGE.base); let uOpen = null;
-  const uParts = []; const uLabels = [];
+  const uParts = []; const uLabels = []; const uHeads = [];
+  const MODE_TEXT = {
+    api: { note: "Цена одной большой тестовой задачи по тарифам API. Это не расход подписки.", hint: "расход на одну задачу",
+      sep: "Ниже переплата: в этой же карточке есть умнее за те же деньги или дешевле.", less: " и дешевле.", same: " за те же деньги.", best: " Умнее за эти деньги в карточке никого нет." },
+    sub: { note: "Сколько таких же задач помещается в день, если тратить неделю поровну. Суточного лимита сервисы не дают: это расчёт по сторонним замерам, ±25%.", hint: "задач в день · больше — лучше",
+      sep: "Ниже переплата: в этой же карточке есть умнее за тот же лимит или меньше.", less: " и тратит меньше.", same: " за тот же лимит.", best: " Умнее за такой лимит в карточке никого нет." }
+  };
+  function apiNote(r) {
+    return fmtUsd(r.usd) + " за одну задачу теста" + (r.min ? ", модель работает над ней около " + ofMinutes(r.min) : "") + "." + (r.extra ? " " + r.extra : "");
+  }
+  function workTime(hours) {
+    const n = Math.round(hours); const few = [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n);
+    if (hours >= 23.5) return "на сутки работы модели без перерыва";
+    if (hours >= 1.5) return "примерно на " + n + (n % 10 === 1 && n !== 11 ? " час" : few ? " часа" : " часов") + " работы модели";
+    return "примерно на " + (hours >= 0.92 ? "час" : Math.max(5, Math.round(hours * 12) * 5) + " минут") + " работы модели";
+  }
+  function subNote(r) {
+    const n = perDay(r); const half = (r.g.half || []).includes(r.model);
+    return "Около " + fmtRough(n) + " таких задач в день, одна берёт примерно " + fmtRough((half ? 50 : 100) / 7 / n) + "% недели."
+      + (r.min ? " Дневной доли хватит " + workTime(n * r.min / 60) + "." : "")
+      + (half ? " Fable можно занять не больше половины недели, это учтено." : "") + (r.sub_note ? " " + r.sub_note : "");
+  }
   function refreshUsage() {
+    const sub = uMode === "sub"; const text = MODE_TEXT[uMode];
     const base = uAll.find((r) => uKey(r) === uBase);
-    const uMax = Math.max(...uAll.map((r) => uCost(r) || 0));
-    const beat = new Map();
-    uParts.forEach((p) => {
-      if (p.r.usd == null) return;
-      const c = uCost(p.r);
-      const w = uParts.filter((q) => q.gid === p.gid && q !== p && q.r.usd != null && q.r.score >= p.r.score && uCost(q.r) <= c && (q.r.score > p.r.score || uCost(q.r) < c));
-      if (w.length) beat.set(p.key, w.sort((a, b) => uCost(a.r) - uCost(b.r) || b.r.score - a.r.score)[0].r);
+    const uMax = Math.max(...uAll.map((r) => r.usd));
+    const most = new Map(USAGE.groups.map((g) => [g, Math.max(...g.rows.map((r) => perDay(r) || 0))]));
+    document.getElementById("usage-note").textContent = text.note;
+    uHeads.forEach((x) => {
+      const promo = promoOf(x.g); const plan = uPlan.get(x.g);
+      x.hint.textContent = text.hint; x.baseLine.hidden = sub; x.planBox.hidden = !sub;
+      x.chips.forEach((c) => c.b.setAttribute("aria-current", String(c.plan === plan)));
+      x.planNote.textContent = plan.note; x.promo.hidden = !promo; x.promo.textContent = promo ? promo.note : "";
     });
     uParts.forEach((p) => {
-      const isBase = p.key === uBase;
-      const off = beat.get(p.key); p.li.dataset.off = off || p.r.usd == null ? "1" : "";
-      p.li.classList.toggle("is-off", uSort === "value" && p.li.dataset.off === "1");
+      const c = uCost(p.r);
+      const better = c == null ? [] : uParts.filter((q) => { const d = q.r.g === p.r.g ? uCost(q.r) : null; return d != null && q !== p && q.r.score >= p.r.score && d <= c && (q.r.score > p.r.score || d < c); });
+      const off = better.sort((x, y) => uCost(x.r) - uCost(y.r) || y.r.score - x.r.score)[0];
+      const isBase = !sub && p.key === uBase;
+      p.li.dataset.none = c == null ? "1" : ""; p.li.dataset.off = off ? "1" : ""; p.li.dataset.cost = c == null ? "" : String(c);
+      p.li.classList.toggle("is-none", c == null); p.li.classList.toggle("is-off", uSort === "value" && !!off);
       p.b.classList.toggle("is-pick", isBase); p.b.classList.toggle("is-base", isBase);
       p.b.setAttribute("aria-expanded", p.key === uOpen ? "true" : "false"); p.note.hidden = p.key !== uOpen;
-      p.li.dataset.cost = p.r.usd == null ? "" : String(uCost(p.r));
-      if (p.r.usd != null) {
-        p.mult.textContent = isBase ? "×1" : fmtMult(uCost(p.r) / uCost(base));
-        p.b.style.setProperty("--w", Math.max(1.2, (uCost(p.r) / uMax) * 100).toFixed(1) + "%");
-        p.note.textContent = fmtUsd(p.r.usd) + " за одну задачу теста." + (p.r.extra ? " " + p.r.extra : "") + " Балл ума " + p.r.score + " из 100." + (off ? " Переплата: " + uName(off) + (off.score > p.r.score ? " умнее (" + off.score + ")" : " такой же по уму") + (uCost(off) < uCost(p.r) ? " и дешевле." : " за те же деньги.") : " Умнее за эти деньги в карточке никого нет.");
-      }
+      p.mult.classList.toggle("is-none", c == null);
+      if (c == null) p.mult.textContent = "нет в тарифе";
+      else if (sub) p.mult.textContent = fmtRough(1 / c);
+      else p.mult.textContent = isBase ? "×1" : fmtMult(c / base.usd);
+      p.b.style.setProperty("--w", c == null ? "0%" : Math.max(1.2, (sub ? 1 / c / most.get(p.r.g) : c / uMax) * 100).toFixed(1) + "%");
+      p.note.textContent = (c == null ? p.r.absent || p.r.g.absent[p.r.model] : sub ? subNote(p.r) : apiNote(p.r)) + " Балл ума " + p.r.score + " из 100."
+        + (c == null ? "" : off ? " Переплата: " + uName(off.r) + (off.r.score > p.r.score ? " умнее (" + off.r.score + ")" : " такой же по уму") + (uCost(off.r) < c ? text.less : text.same) : text.best);
     });
     uLists.forEach((list) => {
-      const sep = list.querySelector(".usep") || el("li", "usep", "Ниже переплата: в этой же карточке есть умнее за те же деньги или дешевле.");
-      sep.remove();
+      const sep = list.querySelector(".usep") || el("li", "usep"); sep.textContent = text.sep; sep.remove();
       const items = [...list.children];
-      const c = (x) => Number(x.dataset.cost) || -1; const s = (x) => Number(x.dataset.score);
-      const o = (x) => x.dataset.off === "1" ? 1 : 0;
-      items.sort(uSort === "value" ? (a, b) => o(a) - o(b) || s(b) - s(a) || c(a) - c(b) : uSort === "score" ? (a, b) => s(b) - s(a) || c(a) - c(b) : (a, b) => c(b) - c(a) || s(b) - s(a));
-      items.forEach((li) => list.append(li));
+      const c = (x) => Number(x.dataset.cost); const s = (x) => Number(x.dataset.score);
+      const o = (x) => x.dataset.off === "1" ? 1 : 0; const z = (x) => x.dataset.none === "1" ? 1 : 0;
+      const by = uSort === "value" ? (a, b) => o(a) - o(b) || s(b) - s(a) || c(a) - c(b) : uSort === "score" ? (a, b) => s(b) - s(a) || c(a) - c(b) : (a, b) => c(b) - c(a) || s(b) - s(a);
+      items.sort((a, b) => z(a) - z(b) || by(a, b)).forEach((li) => list.append(li));
       const firstOff = items.find((li) => o(li));
       if (uSort === "value" && firstOff) list.insertBefore(sep, firstOff);
     });
-    uLabels.forEach((l) => { l.dot.style.setProperty("--c", colorOf(uColorModel(base))); l.text.textContent = uName(base); });
+    uLabels.forEach((l) => { l.dot.style.setProperty("--c", colorOf(base.model)); l.text.textContent = uName(base); });
   }
   function buildUsageSlide(g) {
     const slide = el("article", "tips-slide"); slide.id = "usage-" + g.id; slide.setAttribute("aria-label", "Расход: " + g.name);
-    const head = el("div", "mhead"); head.append(el("span", "mname", g.name), el("span", "mprice", "расход на одну задачу"));
+    const head = el("div", "mhead"); const hint = el("span", "mprice"); head.append(el("span", "mname", g.name), hint);
     const baseLine = el("p", "ubase"); const bName = el("b"); const bDot = el("i", "dot"); const bText = el("span");
     bName.append(bDot, bText); baseLine.append(document.createTextNode("×1 —"), bName, document.createTextNode("Нажми на строку, чтобы сравнивать с ней."));
     uLabels.push({ dot: bDot, text: bText });
+    const planBox = el("div", "uplan"); const chipRow = el("div", "pchips"); chipRow.setAttribute("role", "group"); chipRow.setAttribute("aria-label", "Тариф " + g.name);
+    const chips = g.plans.map((plan) => {
+      const b = el("button", "pchip"); b.type = "button"; b.append(document.createTextNode(plan.name), el("small", null, plan.price));
+      b.addEventListener("click", () => { uPlan.set(g, plan); refreshUsage(); });
+      chipRow.append(b); return { b, plan };
+    });
+    const planNote = el("p"); const promo = el("p", "upromo"); planBox.append(chipRow, planNote, promo);
+    uHeads.push({ g, hint, baseLine, planBox, chips, planNote, promo });
     const list = el("ul", "rows stack");
-    g.rows.slice().sort((a, b) => (b.usd == null ? -1 : b.usd) - (a.usd == null ? -1 : a.usd) || b.score - a.score).forEach((r) => {
-      const li = el("li"); const priced = r.usd != null; li.dataset.score = String(r.score);
-      const b = el("button", "brow"); b.type = "button"; b.setAttribute("aria-expanded", "false");
-      b.dataset.key = uKey(r); b.dataset.usd = priced ? String(r.usd) : "";
-      b.style.setProperty("--c", colorOf(uColorModel(r)));
-      const nm = el("span", "brow-name"); nm.append(dot(uColorModel(r), !priced), document.createTextNode(uName(r)), el("span", "brow-tag", "ум " + r.score));
-      const mult = el("span", "umult" + (priced ? "" : " is-none"), priced ? "" : "цены нет");
-      const top = el("span", "brow-top"); top.append(nm, mult);
-      const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); if (priced) bar.append(el("i"));
+    g.rows.forEach((r) => {
+      const li = el("li"); li.dataset.score = String(r.score);
+      const b = el("button", "brow"); b.type = "button"; b.dataset.key = uKey(r);
+      b.style.setProperty("--c", colorOf(r.model));
+      const nm = el("span", "brow-name"); nm.append(dot(r.model), document.createTextNode(uName(r)), el("span", "brow-tag", "ум " + r.score));
+      const mult = el("span", "umult"); const top = el("span", "brow-top"); top.append(nm, mult);
+      const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); bar.append(el("i"));
       b.append(top, bar);
-      const note = el("p", "row-basis", priced
-        ? fmtUsd(r.usd) + " за одну задачу теста. Балл ума " + r.score + " из 100."
-        : "Цену одной задачи для этого уровня не нашёл. Балл ума " + r.score + " из 100.");
-      note.hidden = true;
+      const note = el("p", "row-basis"); note.hidden = true;
       b.addEventListener("click", () => {
         const k = uKey(r);
-        if (priced && uBase !== k) { uBase = k; uOpen = k; } else uOpen = uOpen === k ? null : k;
+        if (uMode === "api" && uBase !== k) { uBase = k; uOpen = k; } else uOpen = uOpen === k ? null : k;
         refreshUsage();
       });
-      uParts.push({ key: uKey(r), r, b, mult, note, li, gid: g.id }); li.append(b, note); list.append(li);
+      uParts.push({ key: uKey(r), r, b, mult, note, li }); li.append(b, note); list.append(li);
     });
     uLists.push(list);
-    slide.append(head, baseLine, list);
-    if (g.foot) [].concat(g.foot).forEach((f, i) => slide.append(el("p", "ufoot" + (i ? " is-more" : ""), f)));
+    slide.append(head, baseLine, planBox, list);
+    if (g.foot) slide.append(el("p", "ufoot", g.foot));
     return slide;
   }
 
@@ -636,6 +711,7 @@ __D3__
       list.append(li);
     });
     slide.append(list);
+    if (s.foot) slide.append(el("p", "ufoot", s.foot));
     return slide;
   }
 
@@ -649,8 +725,8 @@ __D3__
     MODELS.slice().sort((a, b) => Number(a.order) - Number(b.order)).map((m) => ({ id: m.model, label: m.short, model: m.model, slide: buildModelSlide(m) })));
   carousel(document.getElementById("usage-pills"), document.getElementById("usage-track"),
     USAGE.groups.map((g) => ({ id: g.id, label: "Расход · " + g.name, slide: buildUsageSlide(g) })));
-  document.querySelectorAll(".umode [data-sort]").forEach((btn) => btn.addEventListener("click", () => {
-    uSort = btn.dataset.sort;
+  document.querySelectorAll(".umode .tpill").forEach((btn) => btn.addEventListener("click", () => {
+    if (btn.dataset.mode) uMode = btn.dataset.mode; else uSort = btn.dataset.sort;
     btn.parentElement.querySelectorAll(".tpill").forEach((x) => x.setAttribute("aria-current", String(x === btn)));
     refreshUsage();
   }));

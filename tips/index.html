@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-app-version="1.8">
+<html lang="ru" data-app-version="1.9">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -7,10 +7,10 @@
 <meta name="color-scheme" content="dark">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Советы · 1.8</title>
-<link rel="icon" type="image/png" sizes="32x32" href="./app-icons/tips-32.png?v=1.8">
-<link rel="icon" type="image/png" sizes="192x192" href="./app-icons/tips-192.png?v=1.8">
-<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/tips-180.png?v=1.8">
+<title>Советы · 1.9</title>
+<link rel="icon" type="image/png" sizes="32x32" href="./app-icons/tips-32.png?v=1.9">
+<link rel="icon" type="image/png" sizes="192x192" href="./app-icons/tips-192.png?v=1.9">
+<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/tips-180.png?v=1.9">
 <meta name="apple-mobile-web-app-title" content="Советы">
 <style>
 :root{
@@ -39,7 +39,7 @@
   --m-haiku:#ec5bcb;
   --m-luna:#8fb8ff;
   --m-terra:#2f7bff;
-  --m-hydrogen:#17cfa8;
+  --m-helium:#17cfa8;
   --m-flashlite:#8be8d2;
   --m-gptimage:#2f7bff;
   --m-mai:#ffb585;
@@ -101,7 +101,7 @@ body{
 }
 .tpill[aria-current="true"]{background:var(--accent-strong);border-color:var(--accent-strong);color:var(--accent-ink)}
 .tpill[aria-current="true"] .dot{box-shadow:0 0 0 2px var(--accent-ink)}
-.tpill:focus-visible,.row:focus-visible,.brow:focus-visible,.tips-track:focus-visible,.hit:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.tpill:focus-visible,.pchip:focus-visible,.row:focus-visible,.brow:focus-visible,.tips-track:focus-visible,.hit:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 .tips-track{
   display:flex;gap:10px;overflow-x:auto;overscroll-behavior-x:contain;
@@ -165,9 +165,9 @@ body{
   border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;
 }
 .brow-top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;line-height:1.3}
-.brow-name{display:inline-flex;align-items:center;gap:6px;min-width:0;font-weight:400}
+.brow-name{display:inline-flex;flex-wrap:wrap;align-items:center;gap:0 6px;min-width:0;font-weight:400}
 .brow-name svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--accent-strong);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.brow-tag{font-size:12px;color:var(--paper-muted)}
+.brow-tag{font-size:12px;color:var(--paper-muted);white-space:nowrap}
 .brow-level{flex:none;font-size:12px;color:var(--paper-muted)}
 .brow.is-lead .brow-level{color:var(--paper-ink);font-weight:600}
 .brow.is-pick{background:rgba(178,166,255,.12)}
@@ -177,19 +177,30 @@ body{
 .bar i{display:block;height:100%;width:var(--w,0%);border-radius:999px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .stack .row-basis{padding-left:10px}
 
-/* Usage card: one bar per model × effort on one common dollar scale, the most expensive on top.
-   ×N is the cost against the reference row (×1); tapping a row makes it the reference. */
+/* Usage card: one row per model × effort. API: bar = dollars on one common scale, ×N against the reference row (×1).
+   Subscription: bar and number = how many such tasks fit in a day of the chosen plan, each card on its own scale. */
 .ubase{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0;padding:0 10px 4px;font-size:14px;line-height:1.4;color:var(--paper-muted)}
 .ubase b{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--paper-ink);white-space:nowrap}
 .umult{flex:none;font-size:14px;font-weight:600;color:var(--paper-ink);font-variant-numeric:tabular-nums}
 .umult.is-none{font-size:12px;font-weight:400;color:var(--paper-muted)}
-.umode{display:flex;gap:6px;margin:0 0 8px;padding:0 16px}
+.umode{display:flex;gap:6px;padding:0 16px}
 .umode .tpill{flex:1 1 auto;justify-content:center;padding-inline:10px}
+.uplan{display:grid;gap:8px;padding:0 10px 4px}
+.uplan p{margin:0;font-size:12px;line-height:1.45;color:var(--paper-muted)}
+.uplan .upromo{color:var(--fresh)}
+.pchips{display:flex;gap:6px}
+.pchip{
+  flex:1 1 0;min-width:0;min-height:48px;display:grid;place-content:center;justify-items:center;gap:3px;padding:0 4px;
+  border-radius:12px;border:1px solid var(--paper-line);background:none;color:var(--paper-ink);
+  font:inherit;font-size:14px;font-weight:600;line-height:1.1;white-space:nowrap;cursor:pointer;
+}
+.pchip small{font-size:12px;font-weight:400;color:var(--paper-muted)}
+.pchip[aria-current="true"]{border-color:var(--accent);background:rgba(178,166,255,.18)}
+.pchip[aria-current="true"] small{color:var(--accent-strong)}
 .usep{padding:12px 10px 2px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
-.rows li.is-off .brow{opacity:.5}
-.ufoot.is-more{margin-top:0;padding-top:8px;border-top:0}
+.rows li.is-off .brow,.rows li.is-none .brow{opacity:.5}
 .ufoot{margin:4px 0 0;padding:12px 10px 2px;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.45;color:var(--paper-muted)}
-.unote{margin:0 0 10px;padding:0 16px;font-size:12px;line-height:1.4;color:var(--paper-muted)}
+.unote{margin:0;padding:0 16px;font-size:12px;line-height:1.45;color:var(--paper-muted)}
 .brow.is-base .umult{color:var(--accent-strong)}
 
 /* Fast-models cards: one metric per card as bars, plus two text cards (what vendors say, where to start for the bot). */
@@ -207,8 +218,9 @@ body{
 .about li::marker{color:var(--accent)}
 .about p{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .about p + p{margin-top:8px}
-.sub-notes{margin-top:12px}
-.sub-notes .unote{padding:0}
+.about summary + p{margin-top:12px}
+.about details + details{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)}
+.about strong{font-weight:600;color:var(--paper-ink)}
 .about a{color:var(--accent);text-underline-offset:2px}
 
 .foot{display:grid;gap:4px;justify-items:center;padding:4px 16px 0;text-align:center;font-size:12px;color:var(--muted)}
@@ -218,6 +230,8 @@ body{
   .wrap{max-width:1180px;margin:0 auto;padding:20px 20px 40px;gap:20px}
   .tips-pills{padding-left:0;padding-right:0}
   .tips-track{padding-left:0;padding-right:0;scroll-padding-inline:0}
+  .umode,.unote{padding-left:0;padding-right:0}
+  .umode .tpill{flex:0 0 auto;padding-inline:20px}
   .paper{margin:0}
 }
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
@@ -230,7 +244,7 @@ body{
 
 <header class="top">
   <h1 class="brand"><svg class="mark" viewBox="50 50 412 412" aria-hidden="true" focusable="false"><g transform="translate(256 256)"><path fill="#ec5bcb" d="M6.37,-188.2A11,11,0,0,1,18.38,-199.15A200,200,0,0,1,168.25,108.12A11,11,0,0,1,152.22,110.84L93.50,64.96A11,11,0,0,1,90.68,50.91A104,104,0,0,0,15.71,-102.80A11,11,0,0,1,6.37,-113.68Z"/><path fill="#9c4be0" d="M130.92,110.37A11,11,0,0,1,132.08,126.65A183,183,0,0,1,-108.08,147.66A11,11,0,0,1,-109.76,131.43L-71.33,88.74A11,11,0,0,1,-57.11,86.91A104,104,0,0,0,71.34,75.67A11,11,0,0,1,85.65,75.01Z"/><path fill="#2f7bff" d="M-109.14,111.69A11,11,0,0,1,-125.53,111.64A168,168,0,0,1,-156.15,-61.97A11,11,0,0,1,-140.76,-67.62L-103.36,-47.74A11,11,0,0,1,-98.14,-34.39A104,104,0,0,0,-80.46,65.88A11,11,0,0,1,-80.80,80.21Z"/><path fill="#17cfa8" d="M-122.33,-72.26A11,11,0,0,1,-126.18,-88.28A154,154,0,0,1,-18.70,-152.85A11,11,0,0,1,-6.37,-141.94L-6.37,-113.68A11,11,0,0,1,-15.71,-102.80A104,104,0,0,0,-83.39,-62.13A11,11,0,0,1,-97.38,-58.99Z"/></g><path fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" d="M209 257.7l31.5 31.5 66.5-66.5"/></svg><span class="brand-name">Советы</span></h1>
-  <span class="brand-date">задачи · 01.12.2026</span>
+  <span class="brand-date">цифры на 21.12.2026</span>
 </header>
 
 <div class="wrap">
@@ -243,25 +257,35 @@ body{
       <nav class="tips-pills" id="models-pills" aria-label="Модели"></nav>
       <div class="tips-track" id="models-track" tabindex="0" aria-label="Полоски по моделям, листаются вбок"></div>
       <h2 class="sr-only">Расход: модель и уровень усилия</h2>
-      <div class="umode" role="group" aria-label="Порядок строк"><button class="tpill" type="button" data-sort="cost" aria-current="true">По цене</button><button class="tpill" type="button" data-sort="score" aria-current="false">По уму</button><button class="tpill" type="button" data-sort="value" aria-current="false">Цена-качество</button></div>
-      <p class="unote">API: цена за тестовую задачу. Не расход подписки.</p>
+      <div class="umode" id="usage-mode" role="group" aria-label="Как считать расход"><button class="tpill" type="button" data-mode="api" aria-current="true">API</button><button class="tpill" type="button" data-mode="sub" aria-current="false">Подписка</button></div>
+      <div class="umode" id="usage-sort" role="group" aria-label="Порядок строк"><button class="tpill" type="button" data-sort="cost" aria-current="true">По цене</button><button class="tpill" type="button" data-sort="score" aria-current="false">По уму</button><button class="tpill" type="button" data-sort="value" aria-current="false">Цена-качество</button></div>
+      <p class="unote" id="usage-note"></p>
       <nav class="tips-pills" id="usage-pills" aria-label="Чьи модели"></nav>
       <div class="tips-track" id="usage-track" tabindex="0" aria-label="Расход по моделям и уровням усилия, листается вбок"></div>
       <article class="paper about">
         <details id="subscription">
           <summary>Подробнее о подписке</summary>
-          <div class="sub-notes">
-        <p class="unote"><strong>Дизайн и 3D.</strong> Astra 6.3 Medium для сайта по эскизу и рабочего интерактивного прототипа. Sol 6.2 для быстрых вариантов, Astra 6.3 High для сложной сцены. Для готовой картинки выбирай отдельную модель изображений.</p>
-        <p class="unote"><strong>Код.</strong> Sol 6.2 Medium для небольшой понятной правки. Astra 6.3 Medium для задачи с несколькими файлами и тестами. High, если причина неясна или нужна вторая проверка.</p>
-        <p class="unote"><strong>Долгая задача.</strong> Сначала разбей её на этапы. Astra 6.3 High или Opus, когда много связанных материалов. Max оставь на случай, если обычного усилия не хватило.</p>
-        <p class="unote"><strong>Чертежи и нормы.</strong> Astra 6.3 как второй взгляд на сложный лист или документ. Размеры и действующие нормы проверяй по оригиналу, а не по ответу модели.</p>
-        <p class="unote"><strong>Документы.</strong> Sol 6.2 или Sonnet для черновика. Opus или Astra 6.3 для сверки длинного пакета.</p>
-        <p class="unote"><strong>Запись экрана или звук.</strong> Если функция уже доступна в твоём Work или Codex, приложи запись и укажи время нужного события. Важную деталь сверяй с оригиналом.</p>
-        <p class="unote"><strong>Поиск и простые вопросы.</strong> Начни с Instant в Chat. Для спорного факта важнее найти первоисточник, чем повысить уровень рассуждений.</p>
-        <p class="unote"><strong>ChatGPT и Codex.</strong> Для обычных вопросов бери Instant в Chat: в новой схеме он не тратит общий лимит. На Plus и Pro с Astra 6.3 на скорости Standard включённого использования примерно втрое больше, чем с Astra 6.2 на том же плане. Это не гарантия числа задач, не скорость и не скидка на API. В Work и Codex проверь модель в меню: доступ появляется постепенно.</p>
-        <p class="unote"><strong>Claude.</strong> Для обычной работы начни с Sonnet, для сложной проверки бери Opus. Fable расходует лимит быстрее, а доступ и отдельный предел зависят от тарифа. Не сравнивай его по долларам API, если работаешь по подписке.</p>
-        <p class="unote"><strong>Что смотреть в настройках.</strong> Доступные режимы, остаток и время сброса смотри в «Использовании» каждого сервиса. Light не означает «бесплатно». Ultrafast GPT‑6.2 на подходящем тарифе списывает в 6 раз больше лимита, чем обычная скорость. Это советы по выбору, не рейтинг расхода подписки.</p>
-          </div>
+          <p><strong>Что значит «в день».</strong> Суточного лимита нет ни у Claude, ни у ChatGPT, ни у Gemini: есть неделя, а на младших тарифах ещё и окно в пять часов. «В день» здесь — неделя, поделённая на семь, около 14% недельной полоски. Проверить на себе просто: посмотри «Использование» утром и вечером.</p>
+          <p><strong>Откуда числа.</strong> Сервисы не говорят, сколько задач помещается в лимит. Аналитики SemiAnalysis посчитали, сколько стоил бы по ценам API полный месяц тарифа за $200: в Claude $11 726 на Opus, в ChatGPT $10 474 на Astra 6.3, в Gemini $10 436 на Neon (3 и 14 декабря 2026). Страница берёт дневную часть и делит её на цену одной задачи. Другие замеры расходятся с этим примерно на четверть, так что это оценка, а не обещание.</p>
+          <p><strong>Задача здесь большая.</strong> Это задание из теста: модель работает над ним от минуты до часа. Обычный вопрос или мелкая правка тратят в разы меньше. Ориентир самой OpenAI: на Plus за пять часов помещается от 18 до 150 сообщений на Astra 6.3.</p>
+          <p><strong>Claude.</strong> Лимит один на чат, Cowork, Claude Code и телефон. Час обычной работы в Claude Code на Ultra берёт около 0,7% недели на Opus и 3% на Fable (замер MulletIQ, ещё с Opus 5.5). Значит, дневной доли хватает примерно на 20 часов Opus или на 2–3 часа Fable. На Max это вдвое меньше, на Pro в десять раз, а Fable там только за кредиты.</p>
+          <p><strong>ChatGPT.</strong> Переписка на Instant лимит не тратит, даже с поиском и файлами. Тратят рассуждения, голос, картинки и Codex. На Astra 6.3 лимита втрое больше, чем на 6.2. Поэтому на medium она берёт из него почти столько же, сколько Sol, хотя в API дороже в 2,5 раза.</p>
+          <p><strong>Gemini.</strong> Google считает не сообщения, а вычисления: лимит обновляется каждые пять часов, пока не кончится неделя. Чисел не называет, только кратность: Ultra — в 5 или 20 раз больше, чем AI Pro.</p>
+          <p><strong>Opus 5.6 и Sonnet 5.6.</strong> Вышли 21 декабря, их расход лимита ещё никто не мерил. Считаю как у 5.5: цены API те же, о другом расходе Anthropic не пишет.</p>
+          <p><strong>Что брать по подписке.</strong> Claude: Opus 5.6 low или medium на каждый день, high для сложного, max для самого трудного. Fable проигрывает Opus и по баллу, и по лимиту: бери Fable, если нравится, как он пишет. ChatGPT: Astra 6.3 medium вместо Sol, 54 балла против 48 за тот же лимит. Gemini: Neon medium или high.</p>
+        </details>
+        <details id="effort">
+          <summary>Какое усилие брать под задачу</summary>
+          <p><strong>Дизайн и 3D.</strong> Astra 6.3 medium для сайта по эскизу и рабочего прототипа, high для сложной сцены. Готовую картинку делает отдельная модель, они в карточке «Картинки».</p>
+          <p><strong>Код.</strong> Opus 5.6 low или medium для понятной правки. Xhigh, если файлов много или причина неясна: в тесте кода это те же 60 баллов, что и на max, но втрое с лишним дешевле. Astra 6.3 medium для второй проверки.</p>
+          <p><strong>Долгая задача.</strong> Сначала разбей её на этапы. Astra 6.3 high или Opus 5.6 high, когда много связанных материалов. Max оставь на случай, если обычного усилия не хватило.</p>
+          <p><strong>Чертежи и нормы.</strong> Sol 6.2 для первого прохода по листам, Astra 6.3 для сложного листа и договора. Размеры и действующие нормы проверяй по оригиналу, а не по ответу модели.</p>
+          <p><strong>Документы.</strong> Sol 6.2 для черновика. Opus 5.5 для готового отчёта, таблицы или презентации: новый 5.6 в этих тестах слабее. Astra 6.3 для сверки длинного пакета.</p>
+          <p><strong>Поиск и простые вопросы.</strong> Начни с Instant в ChatGPT: он не тратит лимит. Для спорного факта важнее найти первоисточник, чем поднять усилие.</p>
+          <p><strong>Запись экрана или звук.</strong> Если в твоём Work или Codex это уже есть, приложи запись и укажи время нужного места. Важную деталь сверяй с оригиналом.</p>
+          <p><strong>Ultra в ChatGPT.</strong> Режим выше Extra High: он сам запускает субагентов, по умолчанию четыре, можно до 16, и расходу нет предела. По опыту он хорош на небольшой задаче, где нужен продуманный со всех сторон ответ: она маленькая, и расход не разгонится. OpenAI советует Ultra для больших задач, которые делятся на части, и там же пишет, что большинству задач не нужны ни Max, ни Ultra.</p>
+          <p><strong>Параллелить что-то одно.</strong> Если сам запускаешь несколько задач сразу, ставь им Extra High: Ultra в каждой раздаст работу своим субагентам, и расход перемножится. Пример из жалобы на GitHub: 14 сообщений превратились в 90 запусков Ultra и сожгли 30 000 купленных кредитов.</p>
+          <p><strong>Persistent (∞) в Codex.</strong> Есть на Astra 6.3: модель сама идёт к одной цели попытка за попыткой, до суток, и на каждую тратит лимит. Ultra нужен, когда проверки не зависят друг от друга, Persistent — когда каждый шаг зависит от прошлого.</p>
         </details>
       </article>
       <h2 class="sr-only">Быстрые модели для бытовых задач и бота</h2>
@@ -271,45 +295,49 @@ body{
         <details>
           <summary>Как читать и откуда цифры</summary>
           <ul>
-            <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — рекомендация с учётом цены API, прозрачно-белый сектор — цифр ещё нет. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
-            <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет. Нажми на полоску, чтобы увидеть основание.</li>
-            <li>Расход: длина полоски показывает цену одной задачи теста по тарифам API. Нажми на строку, чтобы выбрать точку отсчёта ×1. «По уму» сортирует по баллу, «Цена-качество» показывает, где нет более сильного или дешёвого варианта. Советы и правила лимитов вынесены в «Подробнее о подписке». Балл «ума» — сводный индекс, не процент верных ответов.</li>
-            <li>Пять строк Astra 6.3 сверены 12.12.2026; строки Astra и Sol 6.2 сверены 06.12.2026 по Artificial Analysis v5.0.2. Остальные показатели, карточки задач и быстрые модели оставлены на срезе 01.12.2026. Не сравнивай цены API с остатком подписки один к одному.</li>
-            <li>У Gemini 4 Neon четыре уровня, max нет.</li>
-            <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis (индекс v5.0.1) на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
-            <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
-            <li>Уровень: лидер, рядом или ниже. Рядом значит не дальше 15% от лидера, а в тестах с баллами Эло не дальше 70 баллов.</li>
+            <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — что брать с учётом цены API. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
+            <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет.</li>
+            <li>Расход, «API»: цена одной задачи теста в долларах, масштаб общий для всех трёх карточек. Нажми на строку, чтобы сделать её точкой отсчёта ×1.</li>
+            <li>Расход, «Подписка»: сколько таких задач помещается в день на выбранном тарифе. Масштаб у каждой карточки свой, поэтому между карточками сравнивай числа, а не длину полосок.</li>
+            <li>Порядок: «По цене» — сверху самые затратные, «По уму» — самые сильные, «Цена-качество» — сначала те, у кого в карточке нет варианта умнее за те же деньги или лимит, остальные под чертой. Балл ума — сводный индекс, а не процент верных ответов.</li>
+            <li>Все цифры сняты 21.12.2026. Artificial Analysis перешла на версию индекса 5.1, баллы в ней ниже у всех, так что с прошлыми версиями этой страницы их не сравнивай.</li>
+            <li>Opus 5.6 и Sonnet 5.6 вышли 21 декабря. Где их ещё не мерили, стоит прошлая версия, она подписана. В офисных документах 5.5 сильнее новых, поэтому там тоже 5.5.</li>
+            <li>Уровень: лидер, рядом или ниже. Рядом значит не дальше 15% от лидера, а в тестах с баллами Эло не дальше 70 баллов. Уровень ставлю по первому тесту в строке, остальные для справки.</li>
             <li>Совет «брать»: лидер, если только рядом нет модели дешевле его примерно в четыре раза и больше. Уровни и советы поставил Claude по цифрам тестов, это оценка.</li>
-            <li>Цена: средняя цена одной задачи в индексе Artificial Analysis, модель работает на максимальном усилии. Толщина сектора показывает порядок цен, а не точное отношение: Fable дороже Sol в 26 раз.</li>
-            <li>В кольцах нет Sonnet и Perplexity. Sonnet остался в полосках по моделям и в расходе: на максимальном усилии он стоит как Opus, поэтому экономии не даёт. У Perplexity в свежих тестах моделей цифр нет; его поиск для разработчиков сам работает на моделях OpenAI и Anthropic (сторонний обзор).</li>
-            <li>Gemini здесь значит Gemini 4 Neon.</li>
-            <li>«Договоры и нормы» считаю по Harvey LAB-AA: юридические задания составила компания Harvey, прогоняет их Artificial Analysis. Балл — доля работ, сданных без единой ошибки. Даже у лидера это 15 из 100, так что результат всё равно читай сам. На строительных нормах тест не проверяли: это ближайший к ним по типу работы.</li>
-            <li>«Чертежи» считаю по CaseVBench компании COXIT: 119 листов, модель должна найти на листе планы, развёртки, выноски, мебель. Это чтение чертежа, а не проектирование. COXIT сама продаёт подсчёт объёмов по чертежам, так что тест не вполне посторонний. Вместо Gemini 4 Neon там стоит Gemini 4 Carbon.</li>
-            <li>«Картинки»: слепое голосование людей за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет.</li>
+            <li>Цена в кольцах: средняя цена одной задачи в индексе Artificial Analysis, модель работает на максимальном усилии. Толщина сектора показывает порядок цен, а не точное отношение: Fable дороже Sol почти в 29 раз. Кольца считают по API, для подписки смотри «Расход».</li>
+            <li>В кольцах нет Sonnet и Perplexity. Sonnet остался в полосках и в расходе: столько же баллов, сколько он набирает на max, Opus 5.6 даёт уже на low и стоит впятеро меньше. У Perplexity в свежих тестах моделей цифр нет; его поиск для разработчиков сам работает на моделях OpenAI и Anthropic (сторонний обзор).</li>
+            <li>Gemini здесь значит Gemini 4 Neon. Уровней усилия у неё четыре, max нет.</li>
+            <li>«Дизайн» считаю по Design Arena: рейтинг сайтов и веб-приложений, которые собирает кодовый агент. Вторым смотрю WebDev Arena.</li>
+            <li>«Код» считаю по индексу кодовых агентов Artificial Analysis. Каждая модель работает в своей программе: Claude Code, Codex или Antigravity.</li>
+            <li>«Договоры и нормы» считаю по Harvey LAB-AA: юридические задания составила компания Harvey, прогоняет их Artificial Analysis. Балл — доля работ, сданных без единой ошибки. Даже у лидера это 17,5 из 100, так что результат всё равно читай сам. На строительных нормах тест не проверяли: это ближайший к ним по типу работы.</li>
+            <li>«Чертежи» считаю по CaseVBench компании COXIT: 119 листов, модель должна найти на листе планы, развёртки, выноски, мебель. Это чтение чертежа, а не проектирование. COXIT сама продаёт подсчёт объёмов по чертежам, так что тест не вполне посторонний.</li>
             <li>«Офисные документы» — отчёты, таблицы, презентации: тесты GDPval-AA и AA-Briefcase.</li>
+            <li>«Картинки»: слепое голосование за одну из двух картинок в Artificial Analysis, балл Эло; полоска начинается с 1000. Это отдельные модели, а не чат-модели из колец. Midjourney и Perplexity в таблице нет.</li>
             <li>«Всё остальное» считаю по общему индексу Artificial Analysis.</li>
-            <li>Тесты идут через API. Для подписки этот порядок не пересчитывается: цена API и лимит тарифа измеряются по-разному.</li>
+            <li>Быстрые модели: в каждой карточке одна мера. Цена — 1000 ответов бота по ценам API, если один ответ это 3000 токенов на вход и 300 на выход (расчёт Claude; размышления считаются как выход и увеличивают цену). Первое слово, скорость и ум — замеры Artificial Analysis на самой быстрой настройке модели; нажми на строку, чтобы увидеть другие уровни.</li>
+            <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
           </ul>
-          <p>Источники: <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA-Briefcase</a>, <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Harvey LAB-AA</a>, <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">картинки в Artificial Analysis</a>, <a href="https://coxit.co/ai-drawing-benchmark/">CaseVBench</a>, <a href="https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain">индексы Artificial Analysis</a>, <a href="https://arena.ai/leaderboard">Arena</a>, <a href="https://www.designarena.ai/leaderboard">Design Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>. Через сторонние обзоры: <a href="https://www.vktr.com/ai-platforms/gpt62-sol-nears-astra-on-mergeready-code-at-a-fifth-of-the-cost/">FrontierCode 2.0</a>, <a href="https://freakyjolly.com/perplexity-sonar-api-guide/">на чём работает поиск Perplexity</a>, <a href="https://www.orcarouter.ai/blog/claude-fable-5-2-vs-claude-opus-5-5">цена задачи Fable 5.2</a>.</p>
-          <p>Astra 6.3: <a href="https://openai.com/index/introducing-gpt-6-3-astra/">анонс OpenAI</a>, <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes">доступ и работа с записями</a>, <a href="https://artificialanalysis.ai/providers/openai">независимые замеры API</a>.</p>
-          <p>Лимиты: <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits">общий лимит ChatGPT и Codex</a>, <a href="https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex">Work, Codex и Ultrafast</a>, <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">Ultrafast в API</a>, <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable по тарифам</a>. <a href="https://artificialanalysis.ai/models/comparisons/gpt-6-2-sol-vs-gpt-6-2-astra">Сравнение Astra и Sol 6.2</a>.</p>
-          <p>Расход. Anthropic: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">модель и уровень усилия</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">как усилие тратит лимит</a>. Цена задачи и «ум» на каждом уровне усилия — таблицы Artificial Analysis: <a href="https://artificialanalysis.ai/providers/anthropic">Claude</a>, <a href="https://artificialanalysis.ai/providers/openai">GPT</a>, <a href="https://artificialanalysis.ai/providers/google">Gemini</a>.</p>
-          <p>Быстрые модели. Компании: <a href="https://www.anthropic.com/claude/haiku">Anthropic о Haiku 5.5</a>, <a href="https://developers.openai.com/api/docs/models">OpenAI о Luna и Terra</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google о Flash-Lite</a>. Замеры: страницы Artificial Analysis — <a href="https://artificialanalysis.ai/models/claude-haiku-5-5">Haiku 5.5</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-luna">Luna</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-1-terra">Terra</a>, <a href="https://artificialanalysis.ai/models/gemini-4-hydrogen">Hydrogen</a>, <a href="https://artificialanalysis.ai/models/gemini-3-5-flash-lite">Flash-Lite</a>. Через сторонние обзоры: <a href="https://www.technology.org/2026/11/13/google-gemini-4-hydrogen-replaces-gemini-3-8-flash-pricing/">слова Google о Hydrogen</a>, <a href="https://firebase.google.com/docs/ai-logic/models">список действующих моделей Google</a> (страница Google).</p>
+          <p>Задачи: <a href="https://intelligence.ai/leaderboard/code/webapps">Design Arena</a>, <a href="https://arena.ai/leaderboard">WebDev Arena и Agent Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://artificialanalysis.ai/agents/coding-agents">индекс кодовых агентов</a>, <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://coxit.co/ai-drawing-benchmark/">CaseVBench</a>, <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Harvey LAB-AA</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA-Briefcase</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>, <a href="https://artificialanalysis.ai/leaderboards/models">общий индекс Artificial Analysis</a>, <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">картинки</a>. Через сторонний обзор: <a href="https://freakyjolly.com/perplexity-sonar-api-guide/">на чём работает поиск Perplexity</a>.</p>
+          <p>Новые модели: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">анонс Opus 5.6 и Sonnet 5.6</a>, <a href="https://openai.com/index/introducing-gpt-6-3-astra/">анонс Astra 6.3</a>.</p>
+          <p>Цена и ум на каждом уровне усилия, Artificial Analysis: <a href="https://artificialanalysis.ai/models/claude-opus-5-6">Opus 5.6</a>, <a href="https://artificialanalysis.ai/models/claude-sonnet-5-6">Sonnet 5.6</a>, <a href="https://artificialanalysis.ai/providers/anthropic">остальные Claude</a>, <a href="https://artificialanalysis.ai/providers/openai">GPT</a>, <a href="https://artificialanalysis.ai/providers/google">Gemini</a>. О самих уровнях: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">справка Claude</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">Claude Academy</a>.</p>
+          <p>Лимиты, официально. Claude: <a href="https://support.claude.com/en/articles/11647753">как устроены лимиты</a>, <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable по тарифам</a>, <a href="https://support.claude.com/en/articles/19096155">праздничная акция</a>. OpenAI: <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">общий лимит ChatGPT и Codex</a>, <a href="https://learn.chatgpt.com/docs/pricing">тарифы Codex</a>, <a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex">Astra в Work и Codex</a>, <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">Ultrafast в API</a>. Google: <a href="https://support.google.com/gemini/answer/16275805">лимиты Gemini</a>.</p>
+          <p>Лимиты, сторонние замеры. SemiAnalysis: <a href="https://officechai.com/ai/claude-ultra-google-ai-ultra-200-plans-are-worth-over-10000-a-month-at-api-prices-says-semianalysis/">все тарифы, 3.12</a>, <a href="https://fourweekmba.com/ai-semianalysis-200-chatgpt-pro-buys-10474-of-astra-a-month/">Astra 6.3, 14.12</a>. Для сверки: <a href="https://mulletiq.com/blog/claude-fable-5-2-usage-limits">MulletIQ о Fable</a>, <a href="https://mulletiq.com/blog/claude-max-20x-vs-5x">MulletIQ о Max и Ultra</a>, <a href="https://wokey.ai/coding-plan-comparison">Wokey</a>. Ultra и Persistent: <a href="https://en.ittrip.xyz/ai/gpt-63-astra-persistent-vs-ultra">сравнение ITTrip</a>.</p>
+          <p>Быстрые модели. Компании: <a href="https://www.anthropic.com/claude/haiku">Anthropic о Haiku 5.5</a>, <a href="https://developers.openai.com/api/docs/models">OpenAI о Luna и Terra</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google о Flash-Lite</a>, <a href="https://firebase.google.com/docs/ai-logic/models">список действующих моделей Google</a>. Замеры Artificial Analysis: <a href="https://artificialanalysis.ai/models/claude-haiku-5-5">Haiku 5.5</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-luna">Luna</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-1-terra">Terra</a>, <a href="https://artificialanalysis.ai/models/gemini-helium">Helium</a>, <a href="https://artificialanalysis.ai/models/gemini-3-5-flash-lite">Flash-Lite</a>. Через сторонний обзор: <a href="https://9to5google.com/2026/12/18/gemini-helium/">что изменилось в Helium</a>.</p>
         </details>
       </article>
     </section>
   </main>
 
   <footer class="foot">
-    <span>Советы 1.8 · сверено 12.12.2026</span>
+    <span>Советы 1.9 · сверено 21.12.2026</span>
   </footer>
 </div>
 
-<script type="application/json" id="data-models">[{"model":"fable","label":"Claude Fable 5.2","short":"Fable 5.2","order":1,"usd":27,"cost":26.54},{"model":"opus","label":"Claude Opus 5.5","short":"Opus 5.5","order":2,"usd":10,"cost":10.04},{"model":"sonnet","label":"Claude Sonnet 5.5","short":"Sonnet 5.5","order":3,"usd":10,"cost":10.02},{"model":"astra","label":"GPT-6.2 Astra","short":"Astra 6.2","order":4,"usd":4,"cost":4},{"model":"sol","label":"GPT-6.2 Sol","short":"Sol 6.2","order":5,"usd":1,"cost":1.01},{"model":"gemini","label":"Gemini 4 Neon","short":"Gemini Neon","order":6,"usd":6,"cost":6.44},{"model":"perplexity","label":"Perplexity","short":"Perplexity","order":7,"usd":null,"cost":null}]</script>
-<script type="application/json" id="data-verdicts">[{"task":"ui","model":"fable","label":"Claude Fable 5.2","level":3,"word":"лидер","take":"нет","basis":"21st.dev, дизайн-системы: 85.2 из 100, первое место. WebDev Arena: 1822, первое место. Design Arena: 1458, второе место."},{"task":"ui","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"21st.dev, дизайн-системы: 73.7 из 100, восьмое место. WebDev Arena: 1820, второе место. Design Arena: 1444, шестое место."},{"task":"ui","model":"sonnet","label":"Claude Sonnet 5.5","level":2,"word":"рядом","take":"нет","basis":"WebDev Arena: 1773, третье место. Design Arena: 1417, десятое место. В первой десятке 21st.dev его нет."},{"task":"ui","model":"astra","label":"GPT-6.2 Astra","level":2,"word":"рядом","take":"нет","basis":"Design Arena: 1453, третье место. WebDev Arena: 1761, седьмое место. В первой десятке 21st.dev по дизайн-системам его нет."},{"task":"ui","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"Design Arena: 1461, первое место, на 3 балла выше Fable. WebDev Arena: 1755, восьмое место, 67 баллов до лидера. В первой десятке 21st.dev по дизайн-системам его нет. Задача стоит в 26 раз меньше, чем у Fable."},{"task":"ui","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"WebDev Arena: 1765, пятое место, 57 баллов до лидера. Design Arena: 1429, девятое место."},{"task":"code","model":"fable","label":"Claude Fable 5.2","level":3,"word":"лидер","take":"нет","basis":"FrontierCode 2.0: 50.2%, первое место; один запуск стоит $17.73. Индекс кодовых агентов AA: 58."},{"task":"code","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"FrontierCode 2.0: 47.3%; запуск $12.82. Индекс кодовых агентов AA: 58."},{"task":"code","model":"sonnet","label":"Claude Sonnet 5.5","level":0,"word":"нет цифр","take":"нет","basis":"В этих тестах цифр нет."},{"task":"code","model":"astra","label":"GPT-6.2 Astra","level":2,"word":"рядом","take":"нет","basis":"FrontierCode 2.0: 44.2%; запуск $5.97. Индекс кодовых агентов AA: 53."},{"task":"code","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"FrontierCode 2.0: 43.8%, это 87% от лидера; запуск $1.29. Индекс кодовых агентов AA: 50."},{"task":"code","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"FrontierCode 2.0: 46.2% (данные Google). Индекс кодовых агентов AA: 59, первое место."},{"task":"hard","model":"fable","label":"Claude Fable 5.2","level":3,"word":"лидер","take":"да","basis":"Agent Arena, новый индекс: 1449, первое место, отрыв от второго 107 баллов."},{"task":"hard","model":"opus","label":"Claude Opus 5.5","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1342, второе место."},{"task":"hard","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1292, пятое место."},{"task":"hard","model":"astra","label":"GPT-6.2 Astra","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1275, восьмое место. По данным OpenAI, в Agents' Last Exam у Astra 78%, у Fable 73%."},{"task":"hard","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1241, одиннадцатое место; задача там стоит около $1 против $15 у Fable. По данным Google, в Agents' Last Exam у Sol 73%."},{"task":"hard","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1331, третье место (оценка предварительная). AutomationBench: 56% против 51% у Fable (данные Google и Anthropic)."},{"task":"t3d","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"AA-3D: 1271, делит 2–4 место."},{"task":"t3d","model":"opus","label":"Claude Opus 5.5","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1202."},{"task":"t3d","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1204."},{"task":"t3d","model":"astra","label":"GPT-6.2 Astra","level":3,"word":"лидер","take":"нет","basis":"AA-3D: 1318, первое место."},{"task":"t3d","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"AA-3D: 1259, делит 2–4 место."},{"task":"t3d","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1246, делит 2–4 место. До лидера 72 балла — на 2 балла дальше порога «рядом»."},{"task":"draw","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"CaseVBench, поиск объектов на листах чертежей: 85%; лист стоит $0.079."},{"task":"draw","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"CaseVBench: 79%; лист стоит $0.040."},{"task":"draw","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"CaseVBench: 51%; лист стоит $0.020."},{"task":"draw","model":"astra","label":"GPT-6.2 Astra","level":3,"word":"лидер","take":"нет","basis":"CaseVBench, поиск объектов на листах чертежей: 92%, первое место; лист стоит $0.224."},{"task":"draw","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"CaseVBench: 80%, это 87% от лидера; лист стоит $0.036, в шесть раз дешевле Astra."},{"task":"draw","model":"gemini","label":"Gemini 4 Carbon","level":2,"word":"рядом","take":"нет","basis":"CaseVBench: 83%; лист стоит $0.108. Gemini 4 Neon в тесте ещё нет."},{"task":"legal","model":"fable","label":"Claude Fable 5.2","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA, юридические задания: 7.2% сданы без единой ошибки; задание стоит $39.84. GDP.pdf, разбор документов: 24.2%."},{"task":"legal","model":"opus","label":"Claude Opus 5.5","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA: 4.2%; задание стоит $17.93. GDP.pdf: 26.2%."},{"task":"legal","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA: 2.8%; задание стоит $14.03."},{"task":"legal","model":"astra","label":"GPT-6.2 Astra","level":3,"word":"лидер","take":"нет","basis":"Harvey LAB-AA, юридические задания: 15.0% сданы без единой ошибки; задание стоит $6.35. Выше только Astra for Law 6.2 — юридическая настройка этой же модели, 20.8%. GDP.pdf, разбор документов: 29.8%."},{"task":"legal","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"Harvey LAB-AA: 11.1%, шестое место; задание стоит $1.92, втрое дешевле Astra. Это 74% от лидера. GDP.pdf: 30.0%, чуть выше Astra. Если важна каждая ошибка в договоре, бери Astra."},{"task":"legal","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA: 5.8%; задание стоит $7.57."},{"task":"docs","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"GDPval-AA: 1827. AA-Briefcase: 1782."},{"task":"docs","model":"opus","label":"Claude Opus 5.5","level":3,"word":"лидер","take":"да","basis":"GDPval-AA: 1866, первое место. AA-Briefcase: 1797, второе место."},{"task":"docs","model":"sonnet","label":"Claude Sonnet 5.5","level":2,"word":"рядом","take":"нет","basis":"GDPval-AA: 1838. Задача стоит столько же, сколько у Opus."},{"task":"docs","model":"astra","label":"GPT-6.2 Astra","level":1,"word":"ниже","take":"нет","basis":"AA-Briefcase: 1643, 17-е место, 154 балла до Opus. В GDPval-AA версии 6.2 на 30.11 ещё нет."},{"task":"docs","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"AA-Briefcase: 1612, 25-е место. В GDPval-AA версии 6.2 на 30.11 ещё нет."},{"task":"docs","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"AA-Briefcase: 1698, восьмое место, 99 баллов до Opus. В GDPval-AA Neon ещё нет; у Gemini 4 Argon там 1634."},{"task":"search","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel, ответы с поиском: 86.9; тысяча задач стоит $2063."},{"task":"search","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel, ответы с поиском: 86.7; тысяча задач стоит $1058."},{"task":"search","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"Тест Parallel, ответы с поиском: 74.1; тысяча задач стоит $796."},{"task":"search","model":"astra","label":"GPT-6.2 Astra","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel, ответы с поиском: 84.5; тысяча задач стоит $199."},{"task":"search","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel, ответы с поиском: 83.7; тысяча задач стоит $111."},{"task":"search","model":"gemini","label":"Gemini 4 Neon","level":3,"word":"лидер","take":"да","basis":"Тест Parallel, ответы с поиском: 88.1, первое место; тысяча задач стоит $206."},{"task":"search","model":"perplexity","label":"Perplexity","level":0,"word":"нет цифр","take":"нет","basis":"На 30.11 его моделей нет ни в тесте Parallel, ни в индексе Artificial Analysis. В Search Arena в феврале 2026 модели Sonar стояли на 15-м и 19-м местах из 22."},{"task":"all","model":"fable","label":"Claude Fable 5.2","level":3,"word":"лидер","take":"нет","basis":"Индекс Artificial Analysis: 65, первое место."},{"task":"all","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"Индекс Artificial Analysis: 59."},{"task":"all","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"Индекс Artificial Analysis: 55, это чуть больше чем на 15% ниже лидера. Задача при этом стоит как у Opus."},{"task":"all","model":"astra","label":"GPT-6.2 Astra","level":2,"word":"рядом","take":"нет","basis":"Индекс Artificial Analysis: 62."},{"task":"all","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"Индекс Artificial Analysis: 57, это 88% от лидера при цене задачи в 26 раз ниже."},{"task":"all","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"Индекс Artificial Analysis: 62."}]</script>
-<script type="application/json" id="data-usage">{"groups":[{"id":"claude","name":"Claude","rows":[{"model":"fable","name":"Fable","effort":"low","usd":3.1,"score":54},{"model":"fable","name":"Fable","effort":"medium","usd":3.8,"score":56},{"model":"fable","name":"Fable","effort":"high","usd":9.08,"score":62},{"model":"fable","name":"Fable","effort":"xhigh","usd":14.83,"score":62},{"model":"fable","name":"Fable","effort":"max","usd":26.54,"score":65},{"model":"opus","name":"Opus","effort":"low","usd":0.98,"score":35},{"model":"opus","name":"Opus","effort":"medium","usd":2.45,"score":48},{"model":"opus","name":"Opus","effort":"high","usd":3.46,"score":52},{"model":"opus","name":"Opus","effort":"xhigh","usd":6.05,"score":58},{"model":"opus","name":"Opus","effort":"max","usd":10.04,"score":59},{"model":"sonnet","name":"Sonnet","effort":"low","usd":0.51,"score":26},{"model":"sonnet","name":"Sonnet","effort":"medium","usd":0.78,"score":31},{"model":"sonnet","name":"Sonnet","effort":"high","usd":1.64,"score":41},{"model":"sonnet","name":"Sonnet","effort":"xhigh","usd":4.09,"score":50},{"model":"sonnet","name":"Sonnet","effort":"max","usd":10.02,"score":55}]},{"id":"gpt","name":"GPT","rows":[{"model":"astra63","name":"Astra 6.3","effort":"low","usd":0.39,"score":43,"extra":"Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."},{"model":"astra63","name":"Astra 6.3","effort":"medium","usd":1.01,"score":57,"extra":"Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."},{"model":"astra63","name":"Astra 6.3","effort":"high","usd":1.95,"score":61,"extra":"Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."},{"model":"astra63","name":"Astra 6.3","effort":"xhigh","usd":2.74,"score":62,"extra":"Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."},{"model":"astra63","name":"Astra 6.3","effort":"max","usd":6.13,"score":64,"extra":"Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."},{"model":"astra","name":"Astra 6.2","effort":"low","usd":0.66,"score":46},{"model":"astra","name":"Astra 6.2","effort":"medium","usd":1.62,"score":57},{"model":"astra","name":"Astra 6.2","effort":"high","usd":2.07,"score":60},{"model":"astra","name":"Astra 6.2","effort":"xhigh","usd":2.52,"score":62},{"model":"astra","name":"Astra 6.2","effort":"max","usd":4,"score":62},{"model":"sol","name":"Sol 6.2","effort":"low","usd":0.18,"score":41},{"model":"sol","name":"Sol 6.2","effort":"medium","usd":0.41,"score":52},{"model":"sol","name":"Sol 6.2","effort":"high","usd":0.56,"score":55},{"model":"sol","name":"Sol 6.2","effort":"xhigh","usd":0.65,"score":56},{"model":"sol","name":"Sol 6.2","effort":"max","usd":1.01,"score":57},{"model":"astra","name":"Astra 6.2","effort":"max · Ultrafast","usd":12,"score":62,"extra":"Ultrafast меняет скорость, не уровень усилия. Цена здесь рассчитана как ×3 к Standard по акции API до 28.02.2027; с 01.03.2027 по тихоокеанскому времени — ×6. Расход подписки показан в пояснении «Лимиты»."},{"model":"sol","name":"Sol 6.2","effort":"max · Ultrafast","usd":3.03,"score":57,"extra":"Ultrafast меняет скорость, не уровень усилия. Цена здесь рассчитана как ×3 к Standard по акции API до 28.02.2027; с 01.03.2027 по тихоокеанскому времени — ×6. Расход подписки показан в пояснении «Лимиты»."}],"foot":["На максимальном усилии индекс Artificial Analysis: Astra 6 — 57, Sol 6.2 — 57, Astra 6.2 — 62. В этом наборе задач Sol 6.2 стоил около 15% цены Astra 6 по тарифам API. В отдельном тесте работы с кодом Astra 6.2 и Astra 6 выступили на одном уровне.","В тесте Artificial Analysis Astra 6.3 Medium получила 57 баллов за $1,01, Astra 6.2 Medium — 57 за $1,62. High 6.3: 61 за $1,95. Max 6.3: 64 за $6,13. Это средние по одному набору тестов, не цена твоей задачи."]},{"id":"gemini","name":"Gemini","rows":[{"model":"gemini","name":"Neon","effort":"low","usd":0.88,"score":44},{"model":"gemini","name":"Neon","effort":"medium","usd":1.9,"score":55},{"model":"gemini","name":"Neon","effort":"high","usd":3.74,"score":60},{"model":"gemini","name":"Neon","effort":"xhigh","usd":6.44,"score":62}]}],"base":{"model":"opus","effort":"medium"}}</script>
-<script type="application/json" id="data-fast">{"models":[{"id":"haiku","name":"Haiku 5.5"},{"id":"luna","name":"Luna 6"},{"id":"terra","name":"Terra 6.1"},{"id":"hydrogen","name":"Hydrogen 4"},{"id":"flashlite","name":"Flash-Lite 3.5"},{"id":"sonnet","name":"Sonnet 5.5"}],"slides":[{"id":"price","pill":"Быстрые · цена","title":"Цена 1000 ответов","hint":"меньше — лучше","kind":"bars","better":"low","rows":[{"model":"haiku","value":0.45,"show":"$0,45","tag":"","note":"Токены: $0,10 вход, $0,50 выход за миллион. Если запрос длиннее 100 тысяч токенов, цена в 5 раз выше."},{"model":"luna","value":0.45,"show":"$0,45","tag":"","note":"Токены: $0,10 вход, $0,50 выход за миллион."},{"model":"flashlite","value":1.65,"show":"$1,65","tag":"","note":"Токены: $0,30 вход, $2,50 выход за миллион."},{"model":"terra","value":4.5,"show":"$4,50","tag":"","note":"Токены: $1 вход, $5 выход за миллион."},{"model":"hydrogen","value":6.75,"show":"$6,75","tag":"","note":"Токены: $1,50 вход, $7,50 выход за миллион. Это новое имя Flash; он вдвое дороже прежнего 3.8 Flash."},{"model":"sonnet","value":9.0,"show":"$9,00","tag":"для сравнения","note":"Не быстрая модель, стоит здесь как точка сравнения. Токены: $2 вход, $10 выход за миллион."}]},{"id":"first","pill":"Первое слово","title":"Ждать первое слово","hint":"меньше — лучше","kind":"bars","better":"low","rows":[{"model":"luna","value":1.56,"show":"1,6 с","tag":"без размышлений","note":"На medium: 6,2 с."},{"model":"terra","value":2.51,"show":"2,5 с","tag":"без размышлений","note":"На medium: 5,4 с."},{"model":"flashlite","value":4.73,"show":"4,7 с","tag":"минимум","note":"Уровень по умолчанию."},{"model":"haiku","value":5.91,"show":"5,9 с","tag":"low","note":"На medium: 9,3 с. Без размышлений Haiku в тесте не мерили."},{"model":"hydrogen","value":6.09,"show":"6,1 с","tag":"low","note":"На medium: 12,4 с."}]},{"id":"speed","pill":"Скорость","title":"Скорость текста","hint":"больше — лучше","kind":"bars","better":"high","rows":[{"model":"flashlite","value":314,"show":"314 ток/с","tag":"минимум","note":""},{"model":"haiku","value":216,"show":"216 ток/с","tag":"low","note":""},{"model":"hydrogen","value":158,"show":"158 ток/с","tag":"low","note":""},{"model":"luna","value":82,"show":"82 ток/с","tag":"без размышлений","note":""},{"model":"terra","value":58,"show":"58 ток/с","tag":"без размышлений","note":""}]},{"id":"mind","pill":"Ум","title":"Ум на быстрой настройке","hint":"больше — лучше","kind":"bars","better":"high","rows":[{"model":"terra","value":31,"show":"31","tag":"без размышлений","note":"На medium 38, на max 51 из 100."},{"model":"hydrogen","value":27,"show":"27","tag":"low","note":"На medium 41, на xhigh 54 из 100."},{"model":"haiku","value":19,"show":"19","tag":"low","note":"На medium 25, на max 37 из 100."},{"model":"flashlite","value":12,"show":"12","tag":"минимум","note":"Других уровней в тесте нет."},{"model":"luna","value":9,"show":"9","tag":"без размышлений","note":"На medium 18, на max 28 из 100."}]},{"id":"says","pill":"Что говорят компании","title":"Что говорят компании","hint":"официально","kind":"list","items":[{"model":"haiku","head":"Anthropic · Haiku 5.5","text":"Для чата, голосовых агентов, живой поддержки и помощников внутри приложений, где важнее всего скорость."},{"model":"luna","head":"OpenAI · Luna","text":"Самая экономная модель для узких массовых задач, когда важна цена."},{"model":"terra","head":"OpenAI · Terra","text":"Быстрая модель для ясного письма, работы с картинками и управления компьютером."},{"model":"hydrogen","head":"Google · Hydrogen","text":"Быстро выполняет повседневные задачи и работу агентов. Заменяет 3.8 Flash."},{"model":"flashlite","head":"Google · Flash-Lite","text":"Самая быстрая и дешёвая модель поколения 3.5. В Gemini 4 лёгкой модели пока нет, поэтому она остаётся актуальной."}]},{"id":"bot","pill":"Бот Happy","title":"Бот Happy: кто что делает","hint":"оценка Claude","kind":"list","items":[{"head":"Запись еды и короткий ответ","text":"Важно: цена и первое слово. С 20.11 модель выбираем пробой: Haiku 5.5, Flash-Lite 3.5 и Hydrogen. Haiku по токенам дешевле Flash-Lite в 3–5 раз."},{"head":"Найти продукт или запись в приложении","text":"Дешёвая модель только понимает фразу. Ищет в каталогах и считает само приложение."},{"head":"Совет, разбор дня, рецепт","text":"Важно: знания, а не скорость. Сюда идёт сильная модель. Основной кандидат — Hydrogen, запасной — Terra."},{"head":"Рецепт из интернета","text":"Важно: поиск только по списку сайтов. Он есть у Claude. У Gemini поиск Google так не ограничить (ответ на форуме Google)."},{"head":"Как проверить","text":"Тестов на твоих сценариях нет. Надёжный способ: 20 твоих настоящих фраз прогнать через кандидатов и сравнить ответы, время и цену. Схема пути запроса лежит на доске «Бот Happy · путь запроса», решения записаны в Todoist, в карточках «Бот Meal · 2–4»."}]}]}</script>
-<script type="application/json" id="data-images">{"id":"images","title":"Картинки","hint":"слепое голосование, Эло","kind":"bars","better":"high","floor":1000,"models":[{"id":"gptimage","name":"GPT Image 2.6"},{"id":"mai","name":"MAI-Image 2.7"},{"id":"nanobanana","name":"Nano Banana 2.1"},{"id":"grok","name":"Grok Imagine 2.0"},{"id":"seedream","name":"Seedream 5.5"},{"id":"flux","name":"FLUX 3"}],"rows":[{"model":"gptimage","value":1266,"show":"1266","tag":"OpenAI","note":"Первое место, вариант Sunburst на max. $211 за 1000 картинок — самая дорогая из шести. В Arena на 20.11 GPT Image тоже занимает первые три места."},{"model":"mai","value":1216,"show":"1216","tag":"Microsoft","note":"Четвёртое место. $35 за 1000 картинок."},{"model":"nanobanana","value":1174,"show":"1174","tag":"Google","note":"Восьмое место. $34 за 1000 картинок — в шесть раз дешевле GPT Image. Это модель картинок в Gemini."},{"model":"grok","value":1169,"show":"1169","tag":"xAI","note":"Девятое место. $60 за 1000 картинок."},{"model":"seedream","value":1134,"show":"1134","tag":"ByteDance","note":"14-е место. $20 за 1000 картинок — самая дешёвая из шести."},{"model":"flux","value":1115,"show":"1115","tag":"Black Forest Labs","note":"21-е место. $48 за 1000 картинок."}]}</script>
+<script type="application/json" id="data-models">[{"model":"fable","label":"Claude Fable 5.2","short":"Fable 5.2","order":1,"usd":33,"cost":32.63},{"model":"opus","label":"Claude Opus 5.6","short":"Opus 5.6","order":2,"usd":11,"cost":11.37},{"model":"sonnet","label":"Claude Sonnet 5.6","short":"Sonnet 5.6","order":3,"usd":8,"cost":7.82},{"model":"astra","label":"GPT-6.3 Astra","short":"Astra 6.3","order":4,"usd":8,"cost":8.06},{"model":"sol","label":"GPT-6.2 Sol","short":"Sol 6.2","order":5,"usd":1,"cost":1.14},{"model":"gemini","label":"Gemini 4 Neon","short":"Gemini Neon","order":6,"usd":8,"cost":7.52},{"model":"perplexity","label":"Perplexity","short":"Perplexity","order":7,"usd":null,"cost":null}]</script>
+<script type="application/json" id="data-verdicts">[{"task":"ui","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"Design Arena, сайты и веб-приложения: 1332, третье место, 25 баллов до лидера. WebDev Arena: 1817, третье место. 21st.dev, дизайн-системы (12.11): 85.2 из 100, первое место; Astra 6.3 там ещё не мерили."},{"task":"ui","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"Design Arena, сайты и веб-приложения: 1305, 52 балла до лидера. В её общем рейтинге агентов (приложения, игры, слайды, таблицы) он первый: 1463 против 1397 у Astra 6.3. WebDev Arena: 1820, второе место. Opus 5.6 в этих тестах ещё нет.","short":"Opus 5.5","cost":12.22},{"task":"ui","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"Design Arena, сайты и веб-приложения: 1280, 77 баллов до лидера, на 7 дальше порога «рядом». WebDev Arena: 1771. Sonnet 5.6 в этих тестах ещё нет.","short":"Sonnet 5.5","cost":12.25},{"task":"ui","model":"astra","label":"GPT-6.3 Astra","level":3,"word":"лидер","take":"да","basis":"Design Arena, сайты и веб-приложения: 1357, первое место. Страница одним файлом: 1529, первое место, отрыв 64 балла. WebDev Arena: 1941, первое место, отрыв 121 балл."},{"task":"ui","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"WebDev Arena: 1756, десятое место, 185 баллов до лидера. Design Arena, страница одним файлом: 1447, 82 балла до лидера; в её рейтинге веб-приложений версии 6.2 нет."},{"task":"ui","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"Design Arena, сайты и веб-приложения: 1291, 66 баллов до лидера. WebDev Arena: 1761, седьмое место."},{"task":"code","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"Индекс кодовых агентов AA, в Claude Code: 55.7 на max, 58.2 на high. Одна задача стоит $44 на max и $7.51 на high."},{"task":"code","model":"opus","label":"Claude Opus 5.6","level":3,"word":"лидер","take":"да","basis":"Индекс кодовых агентов AA, в Claude Code: 59.8, первое место среди этих моделей; задача стоит $10.92. Max для кода не нужен: на xhigh те же 59.7 за $3.11, на low 57.5 за $1.56."},{"task":"code","model":"sonnet","label":"Claude Sonnet 5.6","level":2,"word":"рядом","take":"нет","basis":"Индекс кодовых агентов AA, в Claude Code: 57.3 на max, задача стоит $3.93. На high 53.6 за $1."},{"task":"code","model":"astra","label":"GPT-6.3 Astra","level":2,"word":"рядом","take":"нет","basis":"Индекс кодовых агентов AA, в Codex: 55.3 на max, задача стоит $6.20. На medium 50.0 за $1.05."},{"task":"code","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"Индекс кодовых агентов AA, в Codex: 48.6 на max и 49.8 на xhigh, задача стоит около $1. Это 81–83% от лидера, чуть дальше порога «рядом»."},{"task":"code","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"Индекс кодовых агентов AA, в Antigravity: 58.6, второе место среди этих моделей; задача стоит $6.86."},{"task":"hard","model":"fable","label":"Claude Fable 5.2","level":3,"word":"лидер","take":"нет","basis":"Agent Arena: 1448, первое место, отрыв от второго 53 балла."},{"task":"hard","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"Agent Arena: 1383, 65 баллов до лидера. Opus 5.6 там ещё нет.","short":"Opus 5.5","cost":12.22},{"task":"hard","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1290. Sonnet 5.6 там ещё нет.","short":"Sonnet 5.5","cost":12.25},{"task":"hard","model":"astra","label":"GPT-6.3 Astra","level":2,"word":"рядом","take":"да","basis":"Agent Arena: 1395, второе место, 53 балла до лидера. Задача стоит вчетверо меньше, чем у Fable."},{"task":"hard","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1241 на 30.11, сейчас его нет в первой дюжине."},{"task":"hard","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"Agent Arena: 1338, 110 баллов до лидера."},{"task":"t3d","model":"fable","label":"Claude Fable 5.2","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1208."},{"task":"t3d","model":"opus","label":"Claude Opus 5.5","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1115. Opus 5.6 там ещё нет.","short":"Opus 5.5","cost":12.22},{"task":"t3d","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1110. Sonnet 5.6 там ещё нет.","short":"Sonnet 5.5","cost":12.25},{"task":"t3d","model":"astra","label":"GPT-6.3 Astra","level":3,"word":"лидер","take":"да","basis":"AA-3D: 1360, первое место."},{"task":"t3d","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1281. До лидера 79 баллов, на 9 дальше порога «рядом»."},{"task":"t3d","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"AA-3D: 1219."},{"task":"draw","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"CaseVBench, поиск объектов на листах чертежей: 85%; лист стоит $0.079."},{"task":"draw","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"CaseVBench: 79%; лист стоит $0.040. Opus 5.6 там ещё нет.","short":"Opus 5.5","cost":12.22},{"task":"draw","model":"sonnet","label":"Claude Sonnet 5.5","level":1,"word":"ниже","take":"нет","basis":"CaseVBench: 51%; лист стоит $0.020. Sonnet 5.6 там ещё нет.","short":"Sonnet 5.5","cost":12.25},{"task":"draw","model":"astra","label":"GPT-6.3 Astra","level":3,"word":"лидер","take":"нет","basis":"CaseVBench, поиск объектов на листах чертежей: 90%; лист стоит $0.229. Выше только прошлые Astra 6 и 6.2, у них 92%."},{"task":"draw","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"CaseVBench: 80%, это 89% от лидера; лист стоит $0.036, в шесть раз дешевле Astra."},{"task":"draw","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"CaseVBench: 88%; лист стоит $0.163."},{"task":"legal","model":"fable","label":"Claude Fable 5.2","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA, юридические задания: 7.2% сданы без единой ошибки; задание стоит $39.84. GDP.pdf, разбор документов: 43.6%."},{"task":"legal","model":"opus","label":"Claude Opus 5.6","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA: 6.7%. GDP.pdf: 42.0%. В другом тесте Harvey, LAB 2.0, он первый: 2219 баллов против 1996 у Astra 6.3 (данные Anthropic)."},{"task":"legal","model":"sonnet","label":"Claude Sonnet 5.6","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA: 6.4%. GDP.pdf: 39.2%."},{"task":"legal","model":"astra","label":"GPT-6.3 Astra","level":3,"word":"лидер","take":"да","basis":"Harvey LAB-AA, юридические задания: 17.5% сданы без единой ошибки; задание стоит $14.24. Выше только Astra for Law 6.2, юридическая настройка прошлой Astra: 20.8%. GDP.pdf, разбор документов: 47.6%, лучший результат среди этих моделей."},{"task":"legal","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA: 11.1%, это 63% от лидера; задание стоит $1.92, в семь раз дешевле Astra. GDP.pdf: 44.8%. Для первого прохода годится, для точного ответа бери Astra."},{"task":"legal","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"Harvey LAB-AA: 5.8%; задание стоит $7.57. GDP.pdf: 41.0%."},{"task":"docs","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"GDPval-AA: 1833. AA-Briefcase: 1775."},{"task":"docs","model":"opus","label":"Claude Opus 5.5","level":3,"word":"лидер","take":"да","basis":"GDPval-AA: 1866, первое место. AA-Briefcase: 1789. Новый Opus 5.6 здесь слабее: 1766 и 1758, поэтому для документов оставь 5.5, он остался в меню моделей.","short":"Opus 5.5","cost":12.22},{"task":"docs","model":"sonnet","label":"Claude Sonnet 5.5","level":2,"word":"рядом","take":"нет","basis":"GDPval-AA: 1838. AA-Briefcase: 1804, первое место. Новый Sonnet 5.6 слабее: 1801 и 1732.","short":"Sonnet 5.5","cost":12.25},{"task":"docs","model":"astra","label":"GPT-6.3 Astra","level":2,"word":"рядом","take":"нет","basis":"AA-Briefcase: 1750, 39 баллов до Opus 5.5. В GDPval-AA версии 6.3 ещё нет, у прошлой 6.2 там 1566."},{"task":"docs","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"GDPval-AA: 1549, 317 баллов до лидера. AA-Briefcase: 1607."},{"task":"docs","model":"gemini","label":"Gemini 4 Neon","level":1,"word":"ниже","take":"нет","basis":"AA-Briefcase: 1692, 97 баллов до Opus 5.5. В GDPval-AA его ещё нет."},{"task":"search","model":"fable","label":"Claude Fable 5.2","level":3,"word":"лидер","take":"нет","basis":"Тест Parallel, ответы с поиском: 81.0; тысяча задач стоит $1076. Выше в таблице только открытая Mistral 5 Flash: 81.2 за $45."},{"task":"search","model":"opus","label":"Claude Opus 5.5","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel: 76.1; тысяча задач стоит $422. Opus 5.6 там ещё нет.","short":"Opus 5.5","cost":12.22},{"task":"search","model":"sonnet","label":"Claude Sonnet 5.5","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel: 74.1; тысяча задач стоит $796. Sonnet 5.6 там ещё нет.","short":"Sonnet 5.5","cost":12.25},{"task":"search","model":"astra","label":"GPT-6.3 Astra","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel: 79.1; тысяча задач стоит $749."},{"task":"search","model":"sol","label":"GPT-6.2 Sol","level":2,"word":"рядом","take":"да","basis":"Тест Parallel: 75.3, это 93% от лидера; тысяча задач стоит $185, почти в шесть раз дешевле Fable."},{"task":"search","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"Тест Parallel: 78.9; тысяча задач стоит $361."},{"task":"search","model":"perplexity","label":"Perplexity","level":0,"word":"нет цифр","take":"нет","basis":"На 21.12 его моделей нет в тесте Parallel. В Search Arena в феврале 2026 модели Sonar стояли на 15-м и 19-м местах из 22."},{"task":"all","model":"fable","label":"Claude Fable 5.2","level":2,"word":"рядом","take":"нет","basis":"Индекс Artificial Analysis: 62. Задача стоит втрое дороже, чем у Opus 5.6."},{"task":"all","model":"opus","label":"Claude Opus 5.6","level":3,"word":"лидер","take":"да","basis":"Индекс Artificial Analysis: 65, первое место."},{"task":"all","model":"sonnet","label":"Claude Sonnet 5.6","level":2,"word":"рядом","take":"нет","basis":"Индекс Artificial Analysis: 59. Столько же набирает Opus 5.6 на low, и стоит это впятеро меньше."},{"task":"all","model":"astra","label":"GPT-6.3 Astra","level":2,"word":"рядом","take":"нет","basis":"Индекс Artificial Analysis: 61."},{"task":"all","model":"sol","label":"GPT-6.2 Sol","level":1,"word":"ниже","take":"нет","basis":"Индекс Artificial Analysis: 54, это 83% от лидера, чуть дальше порога «рядом». Задача при этом стоит в десять раз меньше."},{"task":"all","model":"gemini","label":"Gemini 4 Neon","level":2,"word":"рядом","take":"нет","basis":"Индекс Artificial Analysis: 59."}]</script>
+<script type="application/json" id="data-usage">{"groups":[{"id":"claude","name":"Claude","plan":"ultra","plans":[{"id":"pro","name":"Pro","price":"$20","month":{"opus":1178,"sonnet":837},"note":"Есть и окно в пять часов: в него помещается примерно дневная доля."},{"id":"max","name":"Max","price":"$100","month":{"opus":5730,"sonnet":4210,"fable":1230},"note":"Есть и окно в пять часов: в него помещается чуть больше половины дневной доли."},{"id":"ultra","name":"Ultra","price":"$200","month":{"opus":11726,"sonnet":8540,"fable":2460},"note":"Окна в пять часов нет, если аккаунт подтверждён: считается только неделя."}],"absent":{"fable":"На Pro Fable работает только за отдельные кредиты."},"half":["fable"],"promo":{"mult":2,"from":"2026-12-21T19:00:00Z","until":"2027-01-04T00:00:00Z","note":"До 4 января лимит Claude тратится вдвое медленнее: праздничная акция. В числах она уже учтена."},"rows":[{"model":"fable","name":"Fable 5.2","effort":"low","usd":3.74,"score":51,"min":6.9},{"model":"fable","name":"Fable 5.2","effort":"medium","usd":4.61,"score":54,"min":8.5},{"model":"fable","name":"Fable 5.2","effort":"high","usd":11.0,"score":58,"min":18.4},{"model":"fable","name":"Fable 5.2","effort":"xhigh","usd":18.26,"score":59,"min":30},{"model":"fable","name":"Fable 5.2","effort":"max","usd":32.63,"score":62,"min":50.6},{"model":"opus","name":"Opus 5.6","effort":"low","usd":1.42,"score":59},{"model":"opus","name":"Opus 5.6","effort":"medium","usd":1.58,"score":59},{"model":"opus","name":"Opus 5.6","effort":"high","usd":2.12,"score":61},{"model":"opus","name":"Opus 5.6","effort":"xhigh","usd":3.35,"score":62},{"model":"opus","name":"Opus 5.6","effort":"max","usd":11.37,"score":65},{"model":"sonnet","name":"Sonnet 5.6","effort":"low","usd":0.55,"score":46},{"model":"sonnet","name":"Sonnet 5.6","effort":"medium","usd":0.73,"score":49},{"model":"sonnet","name":"Sonnet 5.6","effort":"high","usd":1.4,"score":54},{"model":"sonnet","name":"Sonnet 5.6","effort":"xhigh","usd":2.8,"score":57},{"model":"sonnet","name":"Sonnet 5.6","effort":"max","usd":7.82,"score":59}]},{"id":"gpt","name":"GPT","plan":"pro200","plans":[{"id":"plus","name":"Plus","price":"$20","month":{"astra":435,"sol":186},"note":"Есть и окно в пять часов: в него помещается примерно дневная доля. Astra 6.3 пересчитана с тарифа за $200."},{"id":"pro100","name":"Pro","price":"$100","month":{"astra":5210,"sol":2180},"note":"Окна в пять часов нет, считается только неделя. Astra 6.3 пересчитана с тарифа за $200."},{"id":"pro200","name":"Pro","price":"$200","month":{"astra":10474,"sol":4484},"note":"Окна в пять часов нет, считается только неделя."},{"id":"pro500","name":"Pro","price":"$500","month":{"astra":24700,"sol":11200},"note":"Окна в пять часов нет, считается только неделя. Astra 6.3 пересчитана с тарифа за $200. Ultrafast есть только здесь."}],"rows":[{"model":"astra","name":"Astra 6.3","effort":"low","usd":0.41,"score":39,"min":1.2},{"model":"astra","name":"Astra 6.3","effort":"medium","usd":1.2,"score":54,"min":2.9},{"model":"astra","name":"Astra 6.3","effort":"high","usd":2.39,"score":58,"min":5},{"model":"astra","name":"Astra 6.3","effort":"xhigh","usd":3.37,"score":59,"min":7.4},{"model":"astra","name":"Astra 6.3","effort":"max","usd":8.06,"score":61,"min":16},{"model":"sol","name":"Sol 6.2","effort":"low","usd":0.22,"score":36,"min":2.1},{"model":"sol","name":"Sol 6.2","effort":"medium","usd":0.47,"score":48,"min":4.1},{"model":"sol","name":"Sol 6.2","effort":"high","usd":0.65,"score":51,"min":5.8},{"model":"sol","name":"Sol 6.2","effort":"xhigh","usd":0.73,"score":52,"min":6.7},{"model":"sol","name":"Sol 6.2","effort":"max","usd":1.14,"score":54,"min":11.1},{"model":"sol","name":"Sol 6.2","effort":"Ultrafast","usd":3.42,"score":54,"min":4.5,"sub_mult":2,"only":["pro500"],"extra":"Это тот же max, только быстрее: Ultrafast меняет скорость, а не ум. В API ×3 к обычной цене до 28.02.2027, с 1 марта ×6.","sub_note":"Это тот же max, только быстрее. Из лимита Ultrafast берёт ×6 от обычного.","absent":"Ultrafast есть только на Pro за $500. На Astra 6.3 его нет ни на одном тарифе."}],"foot":"Ultra и Persistent полоской не показать: они сами запускают агентов снова и снова, предела расхода нет. Когда их брать — ниже, в «Какое усилие брать под задачу»."},{"id":"gemini","name":"Gemini","plan":"ultra200","plans":[{"id":"aipro","name":"AI Pro","price":"$20","month":{"gemini":522},"note":"Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},{"id":"ultra100","name":"Ultra","price":"$100","month":{"gemini":2610},"note":"Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},{"id":"ultra200","name":"Ultra","price":"$200","month":{"gemini":10436},"note":"Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."}],"rows":[{"model":"gemini","name":"Neon","effort":"low","usd":1.02,"score":39,"min":3.4},{"model":"gemini","name":"Neon","effort":"medium","usd":2.18,"score":51,"min":7.4},{"model":"gemini","name":"Neon","effort":"high","usd":4.39,"score":57,"min":13.3},{"model":"gemini","name":"Neon","effort":"xhigh","usd":7.52,"score":59,"min":20}]}],"base":{"model":"opus","effort":"medium"}}</script>
+<script type="application/json" id="data-fast">{"models":[{"id":"haiku","name":"Haiku 5.5"},{"id":"luna","name":"Luna 6"},{"id":"terra","name":"Terra 6.1"},{"id":"helium","name":"Helium"},{"id":"flashlite","name":"Flash-Lite 3.5"},{"id":"sonnet","name":"Sonnet 5.6"}],"slides":[{"id":"price","pill":"Быстрые · цена","title":"Цена 1000 ответов","hint":"меньше — лучше","kind":"bars","better":"low","rows":[{"model":"haiku","value":0.45,"show":"$0,45","tag":"","note":"Токены: $0,10 вход, $0,50 выход за миллион. Если запрос длиннее 100 тысяч токенов, цена в 5 раз выше."},{"model":"luna","value":0.45,"show":"$0,45","tag":"","note":"Токены: $0,10 вход, $0,50 выход за миллион."},{"model":"flashlite","value":1.65,"show":"$1,65","tag":"","note":"Токены: $0,30 вход, $2,50 выход за миллион."},{"model":"terra","value":4.5,"show":"$4,50","tag":"","note":"Токены: $1 вход, $5 выход за миллион."},{"model":"helium","value":6.75,"show":"$6,75","tag":"","note":"Токены: $1,50 вход, $7,50 выход за миллион. С 18.12 заменил Hydrogen по той же цене."},{"model":"sonnet","value":9.0,"show":"$9,00","tag":"для сравнения","note":"Не быстрая модель, стоит здесь как точка сравнения. Токены: $2 вход, $10 выход за миллион."}]},{"id":"first","pill":"Первое слово","title":"Ждать первое слово","hint":"меньше — лучше","kind":"bars","better":"low","rows":[{"model":"luna","value":1.54,"show":"1,5 с","tag":"без размышлений","note":"На medium: 4,6 с."},{"model":"terra","value":2.48,"show":"2,5 с","tag":"без размышлений","note":"На medium: 5,4 с."},{"model":"helium","value":2.63,"show":"2,6 с","tag":"minimal","note":"На low: 3,1 с. На medium: 6,8 с."},{"model":"haiku","value":4.46,"show":"4,5 с","tag":"low","note":"На medium: 9,3 с. Без размышлений Haiku в тесте не мерили."},{"model":"flashlite","value":4.49,"show":"4,5 с","tag":"минимум","note":"Уровень по умолчанию."}]},{"id":"speed","pill":"Скорость","title":"Скорость текста","hint":"больше — лучше","kind":"bars","better":"high","rows":[{"model":"flashlite","value":330,"show":"330 ток/с","tag":"минимум","note":""},{"model":"haiku","value":228,"show":"228 ток/с","tag":"low","note":""},{"model":"helium","value":225,"show":"225 ток/с","tag":"minimal","note":""},{"model":"luna","value":117,"show":"117 ток/с","tag":"без размышлений","note":""},{"model":"terra","value":59,"show":"59 ток/с","tag":"без размышлений","note":""}]},{"id":"mind","pill":"Ум","title":"Ум на быстрой настройке","hint":"больше — лучше","kind":"bars","better":"high","rows":[{"model":"terra","value":28,"show":"28","tag":"без размышлений","note":"На medium 34, на max 47 из 100."},{"model":"helium","value":21,"show":"21","tag":"minimal","note":"На medium 40, на xhigh 55 из 100."},{"model":"haiku","value":17,"show":"17","tag":"low","note":"На medium 22, на max 34 из 100."},{"model":"luna","value":9,"show":"9","tag":"без размышлений","note":"На medium 16, на max 24 из 100."}],"foot":"Flash-Lite в новой версии индекса ещё не считали: в прошлой у него было 12."},{"id":"says","pill":"Что говорят компании","title":"Что говорят компании","hint":"официально","kind":"list","items":[{"model":"haiku","head":"Anthropic · Haiku 5.5","text":"Для чата, голосовых агентов, живой поддержки и помощников внутри приложений, где важнее всего скорость."},{"model":"luna","head":"OpenAI · Luna","text":"Самая экономная модель для узких массовых задач, когда важна цена."},{"model":"terra","head":"OpenAI · Terra","text":"Быстрая модель для ясного письма, работы с картинками и управления компьютером."},{"model":"helium","head":"Google · Helium","text":"Быстрая модель для повседневных задач и агентов. С 18.12 заменяет Hydrogen по той же цене: отвечает быстрее и тратит на 40% меньше токенов на ответ."},{"model":"flashlite","head":"Google · Flash-Lite","text":"Самая быстрая и дешёвая модель поколения 3.5. В Gemini 4 лёгкой модели пока нет, поэтому она остаётся актуальной."}]},{"id":"bot","pill":"Бот Happy","title":"Бот Happy: кто что делает","hint":"оценка Claude","kind":"list","items":[{"head":"Запись еды и короткий ответ","text":"Важно: цена и первое слово. С 20.11 модель выбираем пробой: Haiku 5.5, Flash-Lite 3.5 и Helium. Haiku по токенам дешевле Flash-Lite в 3–5 раз."},{"head":"Найти продукт или запись в приложении","text":"Дешёвая модель только понимает фразу. Ищет в каталогах и считает само приложение."},{"head":"Совет, разбор дня, рецепт","text":"Важно: знания, а не скорость. Сюда идёт сильная модель. Основной кандидат — Helium, запасной — Terra."},{"head":"Рецепт из интернета","text":"Важно: поиск только по списку сайтов. Он есть у Claude. У Gemini поиск Google так не ограничить (ответ на форуме Google)."},{"head":"Как проверить","text":"Тестов на твоих сценариях нет. Надёжный способ: 20 твоих настоящих фраз прогнать через кандидатов и сравнить ответы, время и цену. Схема пути запроса лежит на доске «Бот Happy · путь запроса», решения записаны в Todoist, в карточках «Бот Meal · 2–4»."}]}]}</script>
+<script type="application/json" id="data-images">{"id":"images","title":"Картинки","hint":"слепое голосование, Эло","kind":"bars","better":"high","floor":1000,"models":[{"id":"gptimage","name":"GPT Image 2.6"},{"id":"mai","name":"MAI-Image 2.7"},{"id":"nanobanana","name":"Nano Banana 3"},{"id":"grok","name":"Grok Imagine 2.0"},{"id":"seedream","name":"Seedream 5.5"},{"id":"flux","name":"FLUX 3.1"}],"rows":[{"model":"gptimage","value":1266,"show":"1266","tag":"OpenAI","note":"Первое место, вариант Sunburst на max. $211 за 1000 картинок — самая дорогая из шести."},{"model":"nanobanana","value":1213,"show":"1213","tag":"Google","note":"Пятое место. $34 за 1000 картинок — в шесть раз дешевле GPT Image. Это модель картинок в Gemini; прошлая 2.1 набирала 1171."},{"model":"mai","value":1206,"show":"1206","tag":"Microsoft","note":"Шестое место. $35 за 1000 картинок."},{"model":"flux","value":1185,"show":"1185","tag":"Black Forest Labs","note":"Восьмое место, вариант Fast. $15 за 1000 картинок — самая дешёвая из шести. Вариант Quality: 1182, $30."},{"model":"grok","value":1165,"show":"1165","tag":"xAI","note":"14-е место. $60 за 1000 картинок."},{"model":"seedream","value":1135,"show":"1135","tag":"ByteDance","note":"18-е место. $20 за 1000 картинок."}]}</script>
 <script src="./assets/d3.min.js?v=7.9.0"></script>
 <script>
 (() => {
@@ -341,12 +369,14 @@ body{
   }
   // Rings leave out the models Astamur does not choose between (30.11.2026); the model and usage cards keep them.
   const RING_SKIP = new Set(["sonnet", "perplexity"]);
+  // A card can show another version of the model (the new one is not measured there yet): it carries its own name and price.
+  const nameOf = (v, m) => v.short || (v.label === m.label && m.short) || v.label;
   function rowsOf(task) {
     return VERDICTS.filter((v) => v.task === task && !RING_SKIP.has(v.model))
       .map((v) => {
         const m = byModel.get(v.model) || {};
-        const same = v.label === m.label;
-        return Object.assign({}, v, { m, name: same ? (m.short || v.label) : v.label, price: same && m.usd != null ? "$" + m.usd : "—" });
+        const cost = v.cost != null ? v.cost : v.label === m.label ? m.cost : null;
+        return Object.assign({}, v, { m, cost, name: nameOf(v, m), price: cost != null ? "$" + Math.round(cost) : "—" });
       })
       .sort((a, b) => Number(a.m.order) - Number(b.m.order));
   }
@@ -367,7 +397,7 @@ body{
     const arcs = d3.pie().sort(null).value((r) => (r.level > 0 ? r.level : 0.8)).padAngle(0.045)(rows);
     arcs.forEach((a) => {
       const r = a.data; const take = r.take === "да"; const none = !(r.level > 0);
-      const outer = R0 + band(r.m.cost); const mid = (a.startAngle + a.endAngle) / 2; const off = take ? 5 : 0;
+      const outer = R0 + band(r.cost); const mid = (a.startAngle + a.endAngle) / 2; const off = take ? 5 : 0;
       const sx = Math.sin(mid), sy = -Math.cos(mid);
       const shape = marks.append("path").attr("class", "sector" + (none ? " is-none" : ""))
         .attr("d", d3.arc().innerRadius(R0).outerRadius(outer).cornerRadius(4).padRadius(110)(a))
@@ -440,7 +470,7 @@ body{
       const v = own.get(t.id);
       return {
         t, i, level: v ? Number(v.level) || 0 : 0, word: v ? v.word : "нет цифр", take: !!v && v.take === "да",
-        tag: v && v.label !== m.label ? String(v.label).replace(/^Gemini 4 /, "") : "",
+        tag: v && v.label !== m.label ? nameOf(v, m).replace(m.short.split(" ")[0] + " ", "") : "",
         basis: v ? (v.basis || "") : (t.id === "images" ? "Картинки делают отдельные модели, они в карточке «Картинки»." : "У этой модели в этой задаче свежих независимых тестов нет.")
       };
     }).sort((a, b) => b.level - a.level || Number(b.take) - Number(a.take) || a.i - b.i);
@@ -448,7 +478,7 @@ body{
     name.append(dot(m.model), document.createTextNode(m.short));
     head.append(name, el("span", "mprice", m.usd != null ? "$" + m.usd + " за задачу" : "цены нет"));
     const picks = rows.filter((r) => r.take).sort((a, b) => a.i - b.i).map((r) => r.t.name);
-    const sum = el("p", "msum"); sum.append(el("span", null, "Брать: "), document.createTextNode(picks.length ? picks.join(", ") : "ни в одной задаче"));
+    const sum = el("p", "msum"); sum.append(el("span", null, "Брать: "), document.createTextNode(picks.length ? picks.join(", ").replace(/-/g, "\u2011") : "ни в одной задаче"));
     const parts = new Map(); let open = null;
     const toggle = (id) => {
       open = open === id ? null : id;
@@ -461,8 +491,8 @@ body{
       b.dataset.task = r.t.id; b.dataset.level = String(r.level);
       b.style.setProperty("--c", colorOf(m.model)); b.style.setProperty("--w", LEVEL_W[r.level] || "0%");
       const nm = el("span", "brow-name"); nm.append(document.createTextNode(r.t.name));
-      if (r.tag) nm.append(el("span", "brow-tag", "по " + r.tag));
       if (r.take) nm.insertAdjacentHTML("beforeend", CHECK);
+      if (r.tag) nm.append(el("span", "brow-tag", "по " + r.tag));
       const top = el("span", "brow-top"); top.append(nm, el("span", "brow-level", r.word));
       const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); if (r.level > 0) bar.append(el("i"));
       b.append(top, bar);
@@ -511,87 +541,132 @@ body{
     }, { passive: true });
   }
 
-  // Usage: what one task costs on each model at each effort level, on one common scale.
-  // Every ×N is counted against the reference row; a tap on a priced row makes it the reference.
+  // Usage: what one task takes on each model at each effort level.
+  // API: dollars, every ×N is counted against the reference row; a tap on a row makes it the reference.
+  // Subscription: how many such tasks fit in a day of the chosen plan. No vendor sets a daily limit, so a day is a
+  // seventh of the week: plan.month (what a full month of the limit is worth at API prices) × 12/52/7, over the task price.
   const USAGE = JSON.parse(document.getElementById("data-usage").textContent);
+  USAGE.groups.forEach((g) => g.rows.forEach((r) => { r.g = g; }));
   const uAll = USAGE.groups.flatMap((g) => g.rows);
-  let uSort = "cost";
-  const uCost = (r) => r.usd == null ? null : r.usd;
+  const DAY_OF_MONTH = 12 / 52 / 7;
+  let uMode = "api"; let uSort = "cost";
+  const uPlan = new Map(USAGE.groups.map((g) => [g, g.plans.find((p) => p.id === g.plan)]));
+  const promoOf = (g) => g.promo && Date.now() >= Date.parse(g.promo.from) && Date.now() < Date.parse(g.promo.until) ? g.promo : null;
+  function perDay(r) {
+    const plan = uPlan.get(r.g);
+    const month = r.only && !r.only.includes(plan.id) ? 0 : plan.month[r.model];
+    if (!month) return null;
+    return month * DAY_OF_MONTH * (promoOf(r.g) ? r.g.promo.mult : 1) / (r.usd * (r.sub_mult || 1));
+  }
+  // What the rows are compared by: dollars, or the share of the day one task takes; null = the plan has no such row.
+  const uCost = (r) => { if (uMode === "api") return r.usd; const n = perDay(r); return n ? 1 / n : null; };
   const uLists = [];
   const uKey = (r) => r.model + ":" + r.effort;
-  const uColorModel = (r) => r.model === "astra63" ? "astra" : r.model;
   const uName = (r) => r.name + " · " + r.effort;
   const fmtMult = (v) => "×" + (v >= 9.95 ? String(Math.round(v)) : v >= 0.095 ? v.toFixed(1) : v.toFixed(2)).replace(".", ",");
   const fmtUsd = (v) => "$" + Number(v).toFixed(2).replace(".", ",");
+  // Two significant digits: the estimate is good to about a quarter, more digits would promise more than it knows.
+  const fmtRough = (v) => { const p = Math.pow(10, Math.floor(Math.log10(v)) - 1); return (Math.round(v / p) * p).toLocaleString("ru-RU", { maximumFractionDigits: 2 }); };
+  const ofCount = (n, one, many) => n + " " + (n % 10 === 1 && n % 100 !== 11 ? one : many);
+  const ofMinutes = (m) => ofCount(Math.max(1, Math.round(m)), "минуты", "минут");
   let uBase = uKey(USAGE.base); let uOpen = null;
-  const uParts = []; const uLabels = [];
+  const uParts = []; const uLabels = []; const uHeads = [];
+  const MODE_TEXT = {
+    api: { note: "Цена одной большой тестовой задачи по тарифам API. Это не расход подписки.", hint: "расход на одну задачу",
+      sep: "Ниже переплата: в этой же карточке есть умнее за те же деньги или дешевле.", less: " и дешевле.", same: " за те же деньги.", best: " Умнее за эти деньги в карточке никого нет." },
+    sub: { note: "Сколько таких же задач помещается в день, если тратить неделю поровну. Суточного лимита сервисы не дают: это расчёт по сторонним замерам, ±25%.", hint: "задач в день · больше — лучше",
+      sep: "Ниже переплата: в этой же карточке есть умнее за тот же лимит или меньше.", less: " и тратит меньше.", same: " за тот же лимит.", best: " Умнее за такой лимит в карточке никого нет." }
+  };
+  function apiNote(r) {
+    return fmtUsd(r.usd) + " за одну задачу теста" + (r.min ? ", модель работает над ней около " + ofMinutes(r.min) : "") + "." + (r.extra ? " " + r.extra : "");
+  }
+  function workTime(hours) {
+    const n = Math.round(hours); const few = [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n);
+    if (hours >= 23.5) return "на сутки работы модели без перерыва";
+    if (hours >= 1.5) return "примерно на " + n + (n % 10 === 1 && n !== 11 ? " час" : few ? " часа" : " часов") + " работы модели";
+    return "примерно на " + (hours >= 0.92 ? "час" : Math.max(5, Math.round(hours * 12) * 5) + " минут") + " работы модели";
+  }
+  function subNote(r) {
+    const n = perDay(r); const half = (r.g.half || []).includes(r.model);
+    return "Около " + fmtRough(n) + " таких задач в день, одна берёт примерно " + fmtRough((half ? 50 : 100) / 7 / n) + "% недели."
+      + (r.min ? " Дневной доли хватит " + workTime(n * r.min / 60) + "." : "")
+      + (half ? " Fable можно занять не больше половины недели, это учтено." : "") + (r.sub_note ? " " + r.sub_note : "");
+  }
   function refreshUsage() {
+    const sub = uMode === "sub"; const text = MODE_TEXT[uMode];
     const base = uAll.find((r) => uKey(r) === uBase);
-    const uMax = Math.max(...uAll.map((r) => uCost(r) || 0));
-    const beat = new Map();
-    uParts.forEach((p) => {
-      if (p.r.usd == null) return;
-      const c = uCost(p.r);
-      const w = uParts.filter((q) => q.gid === p.gid && q !== p && q.r.usd != null && q.r.score >= p.r.score && uCost(q.r) <= c && (q.r.score > p.r.score || uCost(q.r) < c));
-      if (w.length) beat.set(p.key, w.sort((a, b) => uCost(a.r) - uCost(b.r) || b.r.score - a.r.score)[0].r);
+    const uMax = Math.max(...uAll.map((r) => r.usd));
+    const most = new Map(USAGE.groups.map((g) => [g, Math.max(...g.rows.map((r) => perDay(r) || 0))]));
+    document.getElementById("usage-note").textContent = text.note;
+    uHeads.forEach((x) => {
+      const promo = promoOf(x.g); const plan = uPlan.get(x.g);
+      x.hint.textContent = text.hint; x.baseLine.hidden = sub; x.planBox.hidden = !sub;
+      x.chips.forEach((c) => c.b.setAttribute("aria-current", String(c.plan === plan)));
+      x.planNote.textContent = plan.note; x.promo.hidden = !promo; x.promo.textContent = promo ? promo.note : "";
     });
     uParts.forEach((p) => {
-      const isBase = p.key === uBase;
-      const off = beat.get(p.key); p.li.dataset.off = off || p.r.usd == null ? "1" : "";
-      p.li.classList.toggle("is-off", uSort === "value" && p.li.dataset.off === "1");
+      const c = uCost(p.r);
+      const better = c == null ? [] : uParts.filter((q) => { const d = q.r.g === p.r.g ? uCost(q.r) : null; return d != null && q !== p && q.r.score >= p.r.score && d <= c && (q.r.score > p.r.score || d < c); });
+      const off = better.sort((x, y) => uCost(x.r) - uCost(y.r) || y.r.score - x.r.score)[0];
+      const isBase = !sub && p.key === uBase;
+      p.li.dataset.none = c == null ? "1" : ""; p.li.dataset.off = off ? "1" : ""; p.li.dataset.cost = c == null ? "" : String(c);
+      p.li.classList.toggle("is-none", c == null); p.li.classList.toggle("is-off", uSort === "value" && !!off);
       p.b.classList.toggle("is-pick", isBase); p.b.classList.toggle("is-base", isBase);
       p.b.setAttribute("aria-expanded", p.key === uOpen ? "true" : "false"); p.note.hidden = p.key !== uOpen;
-      p.li.dataset.cost = p.r.usd == null ? "" : String(uCost(p.r));
-      if (p.r.usd != null) {
-        p.mult.textContent = isBase ? "×1" : fmtMult(uCost(p.r) / uCost(base));
-        p.b.style.setProperty("--w", Math.max(1.2, (uCost(p.r) / uMax) * 100).toFixed(1) + "%");
-        p.note.textContent = fmtUsd(p.r.usd) + " за одну задачу теста." + (p.r.extra ? " " + p.r.extra : "") + " Балл ума " + p.r.score + " из 100." + (off ? " Переплата: " + uName(off) + (off.score > p.r.score ? " умнее (" + off.score + ")" : " такой же по уму") + (uCost(off) < uCost(p.r) ? " и дешевле." : " за те же деньги.") : " Умнее за эти деньги в карточке никого нет.");
-      }
+      p.mult.classList.toggle("is-none", c == null);
+      if (c == null) p.mult.textContent = "нет в тарифе";
+      else if (sub) p.mult.textContent = fmtRough(1 / c);
+      else p.mult.textContent = isBase ? "×1" : fmtMult(c / base.usd);
+      p.b.style.setProperty("--w", c == null ? "0%" : Math.max(1.2, (sub ? 1 / c / most.get(p.r.g) : c / uMax) * 100).toFixed(1) + "%");
+      p.note.textContent = (c == null ? p.r.absent || p.r.g.absent[p.r.model] : sub ? subNote(p.r) : apiNote(p.r)) + " Балл ума " + p.r.score + " из 100."
+        + (c == null ? "" : off ? " Переплата: " + uName(off.r) + (off.r.score > p.r.score ? " умнее (" + off.r.score + ")" : " такой же по уму") + (uCost(off.r) < c ? text.less : text.same) : text.best);
     });
     uLists.forEach((list) => {
-      const sep = list.querySelector(".usep") || el("li", "usep", "Ниже переплата: в этой же карточке есть умнее за те же деньги или дешевле.");
-      sep.remove();
+      const sep = list.querySelector(".usep") || el("li", "usep"); sep.textContent = text.sep; sep.remove();
       const items = [...list.children];
-      const c = (x) => Number(x.dataset.cost) || -1; const s = (x) => Number(x.dataset.score);
-      const o = (x) => x.dataset.off === "1" ? 1 : 0;
-      items.sort(uSort === "value" ? (a, b) => o(a) - o(b) || s(b) - s(a) || c(a) - c(b) : uSort === "score" ? (a, b) => s(b) - s(a) || c(a) - c(b) : (a, b) => c(b) - c(a) || s(b) - s(a));
-      items.forEach((li) => list.append(li));
+      const c = (x) => Number(x.dataset.cost); const s = (x) => Number(x.dataset.score);
+      const o = (x) => x.dataset.off === "1" ? 1 : 0; const z = (x) => x.dataset.none === "1" ? 1 : 0;
+      const by = uSort === "value" ? (a, b) => o(a) - o(b) || s(b) - s(a) || c(a) - c(b) : uSort === "score" ? (a, b) => s(b) - s(a) || c(a) - c(b) : (a, b) => c(b) - c(a) || s(b) - s(a);
+      items.sort((a, b) => z(a) - z(b) || by(a, b)).forEach((li) => list.append(li));
       const firstOff = items.find((li) => o(li));
       if (uSort === "value" && firstOff) list.insertBefore(sep, firstOff);
     });
-    uLabels.forEach((l) => { l.dot.style.setProperty("--c", colorOf(uColorModel(base))); l.text.textContent = uName(base); });
+    uLabels.forEach((l) => { l.dot.style.setProperty("--c", colorOf(base.model)); l.text.textContent = uName(base); });
   }
   function buildUsageSlide(g) {
     const slide = el("article", "tips-slide"); slide.id = "usage-" + g.id; slide.setAttribute("aria-label", "Расход: " + g.name);
-    const head = el("div", "mhead"); head.append(el("span", "mname", g.name), el("span", "mprice", "расход на одну задачу"));
+    const head = el("div", "mhead"); const hint = el("span", "mprice"); head.append(el("span", "mname", g.name), hint);
     const baseLine = el("p", "ubase"); const bName = el("b"); const bDot = el("i", "dot"); const bText = el("span");
     bName.append(bDot, bText); baseLine.append(document.createTextNode("×1 —"), bName, document.createTextNode("Нажми на строку, чтобы сравнивать с ней."));
     uLabels.push({ dot: bDot, text: bText });
+    const planBox = el("div", "uplan"); const chipRow = el("div", "pchips"); chipRow.setAttribute("role", "group"); chipRow.setAttribute("aria-label", "Тариф " + g.name);
+    const chips = g.plans.map((plan) => {
+      const b = el("button", "pchip"); b.type = "button"; b.append(document.createTextNode(plan.name), el("small", null, plan.price));
+      b.addEventListener("click", () => { uPlan.set(g, plan); refreshUsage(); });
+      chipRow.append(b); return { b, plan };
+    });
+    const planNote = el("p"); const promo = el("p", "upromo"); planBox.append(chipRow, planNote, promo);
+    uHeads.push({ g, hint, baseLine, planBox, chips, planNote, promo });
     const list = el("ul", "rows stack");
-    g.rows.slice().sort((a, b) => (b.usd == null ? -1 : b.usd) - (a.usd == null ? -1 : a.usd) || b.score - a.score).forEach((r) => {
-      const li = el("li"); const priced = r.usd != null; li.dataset.score = String(r.score);
-      const b = el("button", "brow"); b.type = "button"; b.setAttribute("aria-expanded", "false");
-      b.dataset.key = uKey(r); b.dataset.usd = priced ? String(r.usd) : "";
-      b.style.setProperty("--c", colorOf(uColorModel(r)));
-      const nm = el("span", "brow-name"); nm.append(dot(uColorModel(r), !priced), document.createTextNode(uName(r)), el("span", "brow-tag", "ум " + r.score));
-      const mult = el("span", "umult" + (priced ? "" : " is-none"), priced ? "" : "цены нет");
-      const top = el("span", "brow-top"); top.append(nm, mult);
-      const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); if (priced) bar.append(el("i"));
+    g.rows.forEach((r) => {
+      const li = el("li"); li.dataset.score = String(r.score);
+      const b = el("button", "brow"); b.type = "button"; b.dataset.key = uKey(r);
+      b.style.setProperty("--c", colorOf(r.model));
+      const nm = el("span", "brow-name"); nm.append(dot(r.model), document.createTextNode(uName(r)), el("span", "brow-tag", "ум " + r.score));
+      const mult = el("span", "umult"); const top = el("span", "brow-top"); top.append(nm, mult);
+      const bar = el("span", "bar"); bar.setAttribute("aria-hidden", "true"); bar.append(el("i"));
       b.append(top, bar);
-      const note = el("p", "row-basis", priced
-        ? fmtUsd(r.usd) + " за одну задачу теста. Балл ума " + r.score + " из 100."
-        : "Цену одной задачи для этого уровня не нашёл. Балл ума " + r.score + " из 100.");
-      note.hidden = true;
+      const note = el("p", "row-basis"); note.hidden = true;
       b.addEventListener("click", () => {
         const k = uKey(r);
-        if (priced && uBase !== k) { uBase = k; uOpen = k; } else uOpen = uOpen === k ? null : k;
+        if (uMode === "api" && uBase !== k) { uBase = k; uOpen = k; } else uOpen = uOpen === k ? null : k;
         refreshUsage();
       });
-      uParts.push({ key: uKey(r), r, b, mult, note, li, gid: g.id }); li.append(b, note); list.append(li);
+      uParts.push({ key: uKey(r), r, b, mult, note, li }); li.append(b, note); list.append(li);
     });
     uLists.push(list);
-    slide.append(head, baseLine, list);
-    if (g.foot) [].concat(g.foot).forEach((f, i) => slide.append(el("p", "ufoot" + (i ? " is-more" : ""), f)));
+    slide.append(head, baseLine, planBox, list);
+    if (g.foot) slide.append(el("p", "ufoot", g.foot));
     return slide;
   }
 
@@ -636,6 +711,7 @@ body{
       list.append(li);
     });
     slide.append(list);
+    if (s.foot) slide.append(el("p", "ufoot", s.foot));
     return slide;
   }
 
@@ -649,8 +725,8 @@ body{
     MODELS.slice().sort((a, b) => Number(a.order) - Number(b.order)).map((m) => ({ id: m.model, label: m.short, model: m.model, slide: buildModelSlide(m) })));
   carousel(document.getElementById("usage-pills"), document.getElementById("usage-track"),
     USAGE.groups.map((g) => ({ id: g.id, label: "Расход · " + g.name, slide: buildUsageSlide(g) })));
-  document.querySelectorAll(".umode [data-sort]").forEach((btn) => btn.addEventListener("click", () => {
-    uSort = btn.dataset.sort;
+  document.querySelectorAll(".umode .tpill").forEach((btn) => btn.addEventListener("click", () => {
+    if (btn.dataset.mode) uMode = btn.dataset.mode; else uSort = btn.dataset.sort;
     btn.parentElement.querySelectorAll(".tpill").forEach((x) => x.setAttribute("aria-current", String(x === btn)));
     refreshUsage();
   }));
