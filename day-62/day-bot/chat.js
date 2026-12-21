@@ -1264,7 +1264,8 @@
   function knowLang() { return ownRu ? 'ru' : null; }
   function knowRule(original) {
     const K = window.HappyKnow;
-    if (!K || K.personal(original)) return false;
+    // Тревожные фразы — свой текст помощи Day (правила distress), не база знаний.
+    if (!K || K.personal(original) || DayScaleWords.distress.test(original)) return false;
     const k = K.answer(original, 'day', knowLang());
     if (!k) return false;
     bubble([k.title].concat(k.lines).join('\n') + '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; '));
@@ -1272,7 +1273,7 @@
   }
   function knowGap(original, quiet) {
     const K = window.HappyKnow;
-    if (!K || !K.isQuestion(original, true) || K.personal(original)) return false;
+    if (!K || !K.isQuestion(original, true) || K.personal(original) || DayScaleWords.distress.test(original)) return false;
     if (quiet && typeof window.HappyKnowModel !== 'function') return false;
     let box = null;
     const first = K.gap(original, 'day', r => {
