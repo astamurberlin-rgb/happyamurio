@@ -4420,5 +4420,5 @@
     }
     homeLine.hidden=!home;
   }
-  window.DayScaleChat={navigate,from,focusInput(){field.focus();}};
+  window.DayScaleChat={navigate,from,clear:clearChat,focusInput(){field.focus();}};   // clear — «Очистить переписку» (тот же путь, что у выбора сообщений); им же пользуются прогоны бота
 })();
