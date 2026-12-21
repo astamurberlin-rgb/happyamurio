@@ -36,10 +36,10 @@ const [css,refinementsSource,navIcons,dock]=await Promise.all([
 ]);
 JSON.parse(navIcons);
 const planning=await read('src/planning.js'),scheduleModel=await read('src/schedule-model.js'),scheduleCalendarJs=await read('src/schedule-calendar.js'),catalogGroups=await read('src/catalog-groups.js'),planFact=await read('src/plan-fact.js');
-// Update 38.1: exercise icons live once in the shared, immutable library assets/sport-icons/v1/ (repo root).
+// Update 38.1: exercise icons live once in the shared, immutable library assets/sport-icons/v2/ (repo root).
 // The catalog is embedded with absolute src paths; no icon files are copied into the release.
-const SPORT_ICON_LIBRARY=assetBase+'sport-icons/v1/';
-const sportCatalog=JSON.stringify(JSON.parse(await readFile(new URL('../../assets/sport-icons/v1/catalog.json',root),'utf8')).map(item=>({...item,src:SPORT_ICON_LIBRARY+item.src})));
+const SPORT_ICON_LIBRARY=assetBase+'sport-icons/v2/';
+const sportCatalog=JSON.stringify(JSON.parse(await readFile(new URL('../../assets/sport-icons/v2/catalog.json',root),'utf8')).map(item=>({...item,src:SPORT_ICON_LIBRARY+item.src})));
 const sportIcons=(await read('src/sport-icons.js')).replace('__SPORT_ICON_CATALOG__',()=>sportCatalog);
 const setTime=await read('src/set-time.js');
 const rests=await read('src/set-rest.js'),countdown=await read('src/set-countdown.js'),setSwipe=await read('src/set-swipe.js');

@@ -1,5 +1,15 @@
 /* Supplied Happy Sport PNGs; stable IDs are persisted, never arbitrary image URLs. */
 const SPORT_ICONS=__SPORT_ICON_CATALOG__;
+/* 21.12.2026, ускорение (Астамур: «иконки… сначала пустые, потом идут загружаются по очереди»): экран перерисовывается
+   целиком, и каждая перерисовка создаёт <img> заново. Раньше у них были loading=lazy и decoding=async — браузер рисовал
+   кадр без картинки и вставлял её позже, по одной. Теперь все 93 иконки (WebP 192×192, 1,7 МБ) скачиваются и
+   раскладываются в памяти один раз при запуске, ссылки держим — новые <img> с тем же адресом рисуются сразу. */
+const sportIconWarm=[];
+function sportIconsWarm(){
+ if(sportIconWarm.length||typeof Image!=='function')return;
+ for(const item of SPORT_ICONS){const img=new Image();img.decoding='sync';img.src=item.src;sportIconWarm.push(img);if(img.decode)img.decode().catch(()=>{})}
+}
+sportIconsWarm();
 function baseSportIcon(number){return SPORT_ICONS.find(i=>i.group==='base'&&i.number===number)?.id}
 const sportIconAliases={barbell:1,waves:14,'person-simple':7,'person-simple-walk':11};
 let sportStudioState={placements:{},overrides:{},custom:[]},sportStudioMedia={};
@@ -19,7 +29,7 @@ function sportStudioAsset(id,seen=new Set()){
  else if(override?.kind==='url')replacement=sportIconSafeUrl(override.url);
  else if(override?.kind==='catalog')replacement=sportStudioAsset(override.sourceId,seen);
  if(replacement)return replacement;
- if(item)return item.src+'?v=36.3';
+ if(item)return item.src;   // v2: неизменяемая папка, адрес без ?v= — копия на телефоне одна (21.12.2026)
  if(custom)return sportIconSafeUrl(sportStudioMedia[id]||custom.src);
  return '';
 }
@@ -34,7 +44,7 @@ function sportStudioCategoryIcon(name){const id=sportIconId(name),key='category:
 function sportStudioExerciseIcon(id){const key='exercise:'+id;return sportStudioPlacement(key)?'studio:'+key:undefined}
 function sportIconMarkup(name){
  const source=typeof name==='string'&&name.startsWith('studio:')?sportStudioPlacement(name.slice(7)):sportStudioAsset(sportIconId(name));
- return source?`<img class="icon sport-icon" src="${sportIconEscape(source)}" alt="" width="64" height="64" loading="lazy" decoding="async">`:'';
+ return source?`<img class="icon sport-icon" src="${sportIconEscape(source)}" alt="" width="64" height="64">`:'';
 }
 function workoutIconOptions(kind,selected){const option=(id,label,title=label)=>`<button type="button" data-action="choose-workout-icon" data-icon="${id}" aria-label="${title}" title="${title}" aria-pressed="${id===selected}">${icon(id||kindIcon(kind))}<span>${label}</span></button>`;return option('','По виду спорта')+['base','people'].map(group=>`<h3 class="icon-group-title">${group==='base'?'Виды спорта и оборудование':'Варианты людей'}</h3>`+SPORT_ICONS.filter(i=>i.group===group).map(i=>option(i.id,i.label,i.title)).join('')).join('')}
 // Only infer a picture when the title clearly names a sport. Manual choices
