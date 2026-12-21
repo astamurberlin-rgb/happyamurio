@@ -172,6 +172,16 @@
       "contract": true
     },
     {
+      "name": "happy-know.js",
+      "reference": "shared/happy-know.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ],
+      "contract": true
+    },
+    {
       "name": "happy-settings-developer.js",
       "reference": "shared/happy-settings-developer.js",
       "apps": [

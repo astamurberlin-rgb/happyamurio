@@ -1242,11 +1242,38 @@
     const at = t => { const m = /^(\d{2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : 1e4; };
     const events = d => (read(() => jEvents(d).filter(DayFeed.own).map(J.event).filter(Boolean).map(x => Object.assign({app:'day', kind:'mark'}, x))) || [])
       .concat(J.day(d, {meal, sport}, links, 'day')).sort((a, b) => at(a.t) - at(b.t));
-    return J.answer(original, {self:'day', today:todayISO(), events, linked:a => !window.DayAppLinks || DayAppLinks.on(a), mealDay:d => mealDay(d)});
+    return J.answer(original, {self:'day', lang:ownRu ? 'ru' : null, today:todayISO(), events, linked:a => !window.DayAppLinks || DayAppLinks.on(a), mealDay:d => mealDay(d)});
+  }
+  /* Знание правил и вопрос, которого правила не знают (Астамур, 21.12.2026, shared/happy-know.js): «как недосып влияет
+     на тренировку» — ответ с источниками; вопрос вне знаний — без записи, ответ модели (если страница её дала) или «пока не знаю».
+     Вопрос о своих записях («как у меня…») остаётся «Связям» и правилам Day. Язык — как у остальных ответов Day. */
+  function knowLang() { return ownRu ? 'ru' : null; }
+  function knowRule(original) {
+    const K = window.HappyKnow;
+    if (!K || K.personal(original)) return false;
+    const k = K.answer(original, 'day', knowLang());
+    if (!k) return false;
+    bubble([k.title].concat(k.lines).join('\n') + '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; '));
+    return true;
+  }
+  function knowGap(original, quiet) {
+    const K = window.HappyKnow;
+    if (!K || !K.isQuestion(original, true) || K.personal(original)) return false;
+    if (quiet && typeof window.HappyKnowModel !== 'function') return false;
+    let box = null;
+    const first = K.gap(original, 'day', r => {
+      if (!box) return;
+      box.textContent = r.lines.join('\n') + (r.sources && r.sources.length ? '\n\n' + r.sourcesWord + ': ' + r.sources.map(x => x.t).join('; ') : '') + (r.note ? '\n\n' + r.note : '');
+      thread.scrollTop = thread.scrollHeight;
+    }, knowLang());
+    box = bubble(first.lines.join('\n'));
+    return true;
   }
   function askedSomething(original) {
     const journal = journalAnswer(original);
     if (journal) { bubble([journal.title].concat(journal.lines).join('\n')); return true; }
+    // вопрос вне знаний: при модели страницы — к ней; без модели — прежний «Не понял вопрос» с примерами
+    if (knowGap(original, true)) return true;
     const S = DayScaleWords.salvage, text = DaySpeech.clean(original);
     if (!/\?\s*$/u.test(original.trim()) && !S.question.test(text)) return false;
     const metric = DB.metrics[0], time = (DB.counters || [])[0], tag = [...DB.sections].flatMap(s => s.tags || [])[0];
@@ -1588,6 +1615,8 @@
         // Явный вопрос о «Связях» про то, чего у человека нет: бот сказал это прямо и дал его шкалы или отметки.
       } else if (!scalesOnly && !selected && salvage(original)) {
         // Факт внутри фразы с лишними словами — записан по короткой фразе.
+      } else if (!scalesOnly && !selected && knowGap(original, true)) {
+        // Вопрос, а не рассказ (21.12.2026): при модели страницы — её ответ, в дневник не предлагаем; без модели — как раньше.
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
@@ -4110,7 +4139,7 @@
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
       if (prior?.textReply || prior?.reply) linksCtx = null;
-      else { try { if (moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (knowRule(answer) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
