@@ -162,6 +162,16 @@
       "contract": true
     },
     {
+      "name": "happy-journal.js",
+      "reference": "shared/happy-journal.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ],
+      "contract": true
+    },
+    {
       "name": "happy-settings-developer.js",
       "reference": "shared/happy-settings-developer.js",
       "apps": [
