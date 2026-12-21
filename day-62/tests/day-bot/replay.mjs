@@ -197,6 +197,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   }
   if(profile==='links')c.DB.days=linksDiary(js('isoOf'));
   js('saveNow()');
+  for(const script of ['shared/happy-knowledge-ru.js','shared/happy-knowledge.js','shared/happy-know.js'])if(fs.existsSync(path.join(root,script)))js(read(script));   // общая база знаний (21.12.2026)
   for(const script of ['words','parser',...(withLinks?['links']:[]),'tags','quantity','marks','text',...fs.readdirSync(path.join(root,'day-bot')).filter(n=>/^more-.+\.js$/.test(n)).sort().map(n=>n.slice(0,-3)),'chat'])js(read('day-bot/'+script+'.js'));   // новые умения пачками (19.12.2026)
   // Запись за прошлый день сначала показывает «Понял так: запись за …» (Астамур, 21.12.2026). Наборы проверяют саму запись,
   // поэтому карточка подтверждается здесь же, а её текст остаётся в ответе.

@@ -1184,6 +1184,8 @@
       tag ? '«Как часто ' + tag.toLocaleLowerCase('ru') + ' за 30 дней?»' : null,
       '«Что я отметил вчера?»'
     ].filter(Boolean).slice(0, 3);
+    // Вопрос о знаниях без ответа в базе — в список на устройстве, по нему учим базу и правила (21.12.2026).
+    globalThis.HappyKnowledge?.miss(original, 'day');
     bubble(S.notUnderstood.replace('%s', examples.join(', ')));
     return true;
   }

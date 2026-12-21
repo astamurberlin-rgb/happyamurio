@@ -423,6 +423,24 @@
         "meal",
         "sport"
       ]
+    },
+    {
+      "name": "happy-knowledge.js",
+      "reference": "shared/happy-knowledge.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ]
+    },
+    {
+      "name": "happy-knowledge-ru.js",
+      "reference": "shared/happy-knowledge-ru.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ]
     }
   ]
 }
