@@ -1,0 +1,45 @@
+/* Общий выбор сообщений в чате (happy-chat-select.js, Астамур 21.12.2026). Как в Meal (meal-34/chat-gestures.css);
+   числа — токены дизайн-системы, раздел «Чат»: «Время сообщения» и «Выбор нескольких». */
+
+/* ── свайп влево: сообщения уезжают на --happy-size-chat-time, справа время ── */
+.hcsThread{touch-action:pan-y;overflow-x:hidden}
+.hcsThread>*{position:relative}
+.hcsThread>[data-at]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}   /* долгое нажатие — выбор, не выделение текста */
+.hcsThread :is(input,textarea){-webkit-user-select:text;user-select:text}
+.hcsThread.hcsTimes>*{transform:translateX(calc(0px - var(--chat-swipe,0px)));transition:transform var(--happy-motion-swipe-back) ease}
+.hcsThread.hcsTimes.hcsDrag>*{transition:none}
+.hcsThread>[data-at]::after{content:attr(data-at);position:absolute;left:calc(100% + var(--hcs-gap,0px) + var(--happy-space-20));top:50%;transform:translateY(-50%);
+  font-size:var(--happy-type-chat-hint-size);font-weight:var(--happy-type-chat-hint-weight);line-height:1;color:var(--happy-muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none}
+
+/* ── выбор: кружки 24 у сообщений, сверху «Очистить переписку · Готово», внизу капсула ── */
+.hcsHead{position:absolute;left:0;right:0;top:env(safe-area-inset-top,0px);z-index:3;display:flex;align-items:center;justify-content:space-between;
+  min-height:var(--happy-size-text-button-zone);padding:0 var(--happy-space-16)}
+.hcsHead[hidden],.hcsBar[hidden],.hcsHidden{display:none!important}
+body.hcsOn .hcsHost>.grip{visibility:hidden}
+.hcsText{flex:none;min-height:var(--happy-size-chat-control);padding:0 var(--happy-space-4);border:0;background:none;color:var(--happy-ink);
+  font:inherit;font-size:var(--happy-type-button-size);font-weight:600;cursor:pointer}
+.hcsText:disabled{opacity:.45;cursor:default}
+.hcsThread.hcsSel{padding-top:calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade))!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)));
+          mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)))}
+.hcsThread.hcsSel>.hcsRow{margin-left:calc(var(--happy-size-chat-check) + var(--happy-space-16));cursor:pointer;overflow:visible}
+.hcsThread.hcsSel>.hcsRow::before{content:"";position:absolute;left:calc(0px - var(--hcs-left,40px));top:50%;box-sizing:border-box;
+  width:var(--happy-size-chat-check);height:var(--happy-size-chat-check);margin-top:calc(var(--happy-size-chat-check) / -2);
+  border-radius:50%;border:2px solid var(--happy-ink);background:none}
+.hcsThread.hcsSel>.hcsRow.hcsPick::before{background:var(--hs-check) center/75% no-repeat,var(--happy-ink)}
+.hcsThread.hcsSel>.hcsRow *{pointer-events:none}
+.hcsBar{display:flex;align-items:center;gap:var(--happy-space-8);box-sizing:border-box;padding:var(--happy-space-8);
+  border-radius:var(--happy-radius-chat-composer);background:var(--happy-glass);border:1px solid var(--happy-line);box-shadow:var(--happy-shadow-chat-composer);
+  -webkit-backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);backdrop-filter:blur(var(--happy-blur-chat-composer)) saturate(1.3);color:var(--happy-ink)}
+.hcsN{flex:1;min-width:0;padding-left:var(--happy-space-4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:var(--happy-type-chat-message-size);font-weight:var(--happy-type-chat-message-weight)}
+.hcsAll{white-space:nowrap}
+.hcsCopy,.hcsBin{flex:none;width:var(--happy-size-chat-control);height:var(--happy-size-chat-control);border-radius:50%;padding:0;display:grid;place-items:center;cursor:pointer}
+.hcsCopy{background:var(--happy-glass);border:1px solid var(--happy-line)}
+.hcsBin{background:var(--happy-danger);border:0}
+.hcsCopy:disabled,.hcsBin:disabled{opacity:.45;cursor:default}
+.hcsCopy svg,.hcsBin svg{width:var(--happy-size-icon);height:var(--happy-size-icon);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hcsCopy svg{stroke:var(--happy-ink)}
+.hcsBin svg{stroke:var(--happy-on-accent)}
+@media (prefers-reduced-motion:reduce){.hcsThread.hcsTimes>*{transition:none}}
