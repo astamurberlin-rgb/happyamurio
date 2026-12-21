@@ -771,5 +771,52 @@ async function open(options){
   get closed(){return closed}
  };
 }
-root.HappyStore={open,verifyLegacyKey,migrateAccount,prepareLocal,removeLocalAccount,idbBackend,tabChannel,model,FORMAT,ROW_VERSION,PUBLIC,NEWER};
+/* Какие аккаунты оставили данные на этом устройстве (21.12.2026): uid из меток базы 'happy', кроме удалённых
+   с устройства. Только список uid, без данных. Базы нет — пустой список; ничего не создаёт. Ошибка — null. */
+function deviceAccounts(factory){
+ const idb=factory||root.indexedDB;if(!idb)return Promise.resolve(null);
+ const look=()=>new Promise(res=>{
+  let r;try{r=idb.open('happy')}catch(e){res(null);return}
+  let fresh=false;
+  r.onupgradeneeded=()=>{fresh=true;try{r.transaction.abort()}catch(e){}};
+  r.onblocked=()=>res(null);
+  r.onerror=()=>res(fresh?[]:null);
+  r.onsuccess=()=>{
+   const db=r.result;
+   if(!db.objectStoreNames.contains('meta')){db.close();res([]);return}
+   const seen=new Map(),tx=db.transaction(['meta'],'readonly'),cur=tx.objectStore('meta').openCursor();
+   cur.onsuccess=()=>{const c=cur.result;if(!c)return;const k=c.key;
+    if(Array.isArray(k)&&typeof k[0]==='string'&&k[0]){
+     if(k.length===1&&c.value&&c.value.removed)seen.set(k[0],false);
+     else if(!seen.has(k[0]))seen.set(k[0],true);
+    }
+    c.continue()};
+   tx.oncomplete=()=>{db.close();res([...seen].filter(x=>x[1]).map(x=>x[0]).sort())};
+   tx.onerror=tx.onabort=()=>{db.close();res(null)};
+  };
+ });
+ if(typeof idb.databases==='function')
+  return idb.databases().then(list=>list.some(d=>d&&d.name==='happy')?look():[],()=>look());
+ return look();
+}
+/* Переезд личного списка из общей памяти браузера (localStorage) в дневник аккаунта (21.12.2026).
+   Чей список, видно только если на устройстве данные оставил ровно один аккаунт и это тот, кто вошёл:
+   тогда adopt(value) кладёт список в дневник и сохраняет. Иначе (два аккаунта и больше) список стирается непрочитанным:
+   чужие фразы в чужой аккаунт не попадают. Ключ стирается, только если за это время его никто не переписал.
+   Старая копия страницы может ещё раз дописать в ключ — тогда при следующем запуске то же правило. */
+async function adoptDeviceList(key,uid,adopt,factory){
+ let ls=null,raw=null;try{ls=root.localStorage;raw=ls?ls.getItem(key):null}catch(e){return 'none'}
+ if(raw==null)return 'none';
+ if(typeof uid!=='string'||!uid)return 'later';
+ const owners=await deviceAccounts(factory);
+ if(owners===null)return 'later';
+ const mine=owners.length===1&&owners[0]===uid;
+ if(mine){
+  let value;try{value=JSON.parse(raw)}catch(e){value=null}
+  if(value!=null){try{if((await adopt(value))===false)return 'later'}catch(e){return 'later'}}
+ }
+ try{if(ls.getItem(key)===raw)ls.removeItem(key)}catch(e){}
+ return mine?'moved':'dropped';
+}
+root.HappyStore={deviceAccounts,adoptDeviceList,open,verifyLegacyKey,migrateAccount,prepareLocal,removeLocalAccount,idbBackend,tabChannel,model,FORMAT,ROW_VERSION,PUBLIC,NEWER};
 })(typeof globalThis!=='undefined'?globalThis:this);

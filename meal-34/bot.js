@@ -1240,7 +1240,7 @@ var MealBot=(function(){
     return out;
   }
   var NOCOUNT=/(не\s+считай|не\s+учитывай|не\s+в\s+сч[её]т|это\s+не\s+записывай|это\s+не\s+надо)/i;
-  var COMBK='happy-meal-bot-combos', OFP=null, FRESH=null, NOSPLIT=false, EATEN=false, NEST=0;
+  var COMBK='happy-meal-bot-combos'/* прежнее место, только для переезда */, OFP=null, FRESH=null, NOSPLIT=false, EATEN=false, NEST=0;
   /* «съел курицы 200 г» — сырую курицу не едят: берётся готовая. «Курица 200 г», «взвесил курицу» — сырая, как раньше.
      Овощи, фрукты, зелень без слов о способе — сырые. Решение Астамура 17.11.2026 23:11 */
   var COOKEDN=/(варен|отварн|тушен|жарен|запечен|приготовл|грил)/, WEIGHED=false;
@@ -1290,8 +1290,17 @@ var MealBot=(function(){
     var id=cookedId(l.fid); if(!id) return;
     var raw=l.fid; l.fid=id; l.alts=[id,raw].concat((l.alts||[]).filter(function(a){ return a!==id&&a!==raw })); l.picked=true; l.cooked=true; l.g=gramsFor(id,l.q,l.u);
   }
-  function memGet(){ try{ return JSON.parse(localStorage.getItem(COMBK)||'{}')||{} }catch(e){ return {} } }
-  function memSet(k,parts,n){ try{ var mm=memGet(); mm[k]={n:n>0?n:1,parts:parts}; localStorage.setItem(COMBK,JSON.stringify(mm)) }catch(e){} }
+  /* Личная память бота — в дневнике аккаунта (DB.botCombos, DB.botMiss: документ setup, по записи на ключ, шифруется
+     и сводится как дневник), а не в общей памяти браузера, где её видел бы другой профиль на этом телефоне (21.12.2026).
+     Без входа — только в памяти страницы. Прежние ключи localStorage переезжают через botAdopt. */
+  var BOTMEM={}, PROBING=false;
+  function botBag(field){
+    if(typeof DB!=='undefined'&&DB&&typeof DB==='object'){ var b=DB[field]; if(!b||typeof b!=='object'||Array.isArray(b)) b=DB[field]={}; return b }
+    return BOTMEM[field]||(BOTMEM[field]={});
+  }
+  function botSave(){ if(PROBING||(typeof RO!=='undefined'&&RO)) return; try{ if(typeof save==='function'&&typeof MealData!=='undefined'&&MealData.signedIn()) save() }catch(e){} }
+  function memGet(){ return botBag('botCombos') }
+  function memSet(k,parts,n){ try{ botBag('botCombos')[k]={n:n>0?n:1,parts:parts}; botSave() }catch(e){} }
   function memOf(k){ var v=memGet()[k]; return !v?null:Array.isArray(v)?{n:1,parts:v}:v.parts?v:null }
   function compKey(text){ return tokensOf(text).map(function(w){ return w.slice(0,5) }).join('+') }
   /* «с Б» здесь — вид блюда, а не добавка: «пирог с капустой», «суп с лапшой» — не делится */
@@ -4436,8 +4445,8 @@ var MealBot=(function(){
     }
   }
   function probe(m){
-    boot(); var r, m2=Object.assign({},m,{dry:1}), miss0=null;
-    try{ miss0=localStorage.getItem(MISSK) }catch(e){}
+    boot(); var r, m2=Object.assign({},m,{dry:1}), miss0=JSON.stringify(botBag('botMiss')), comb0=JSON.stringify(botBag('botCombos'));
+    PROBING=true;   // примерка фразы ничего не записывает в дневник
     if(SP) SP.on(true);
     try{ r=atTime(m2,function(){
         var S0={pend:[],ask:null,commits:[],seq:0,last:null,phrases:{}}, m3=m2;
@@ -4446,7 +4455,8 @@ var MealBot=(function(){
           if(sb0&&typeof sb0==='object') return sb0;
           if(sb0!=null){ if(!(bs0&&bs0.rest)) return ''; m3=Object.assign({},m2,{text:bs0.rest}) } }
         return handle({msgs:[]},S0,m3) }) }catch(e){ r={dry:1,clean:false,n:0} } finally { if(SP) SP.on(false) }
-    try{ if(miss0==null) localStorage.removeItem(MISSK); else localStorage.setItem(MISSK,miss0) }catch(e){}
+    try{ var mb=botBag('botMiss'), cb=botBag('botCombos'); Object.keys(mb).forEach(function(k){ delete mb[k] }); Object.assign(mb,JSON.parse(miss0)); Object.keys(cb).forEach(function(k){ delete cb[k] }); Object.assign(cb,JSON.parse(comb0)) }catch(e){}
+    PROBING=false;
     return r&&r.dry?r:{dry:1,clean:true,n:0};   // строка в ответ — служебная фраза или «не еда»: вопроса не будет
   }
   /* «баранина 250 г, это не баранина, а говядина» — поправка названия на ходу: названное раньше в той же фразе меняется, вес остаётся.
@@ -5986,8 +5996,10 @@ var MealBot=(function(){
     return h;
   }
   /* список недостающего в базе: что бот не нашёл и у чего нет веса штуки. Лаборатория — в памяти этого браузера */
-  var MISSK='happy-meal-bot-miss';
-  function missGet(){ try{ return JSON.parse(localStorage.getItem(MISSK)||'[]') }catch(e){ return [] } }
+  var MISSK='happy-meal-bot-miss';   // прежнее место в браузере, только для переезда
+  function missGet(){ var b=botBag('botMiss'); return Object.keys(b).map(function(k){ return b[k] }).filter(function(x){ return x&&typeof x==='object'&&x.name }).sort(function(a,b){ return String(a.at||'')<String(b.at||'')?-1:String(a.at||'')>String(b.at||'')?1:0 }) }
+  function missPut(x){ var b=botBag('botMiss'); b[x.k]=x; var ks=Object.keys(b); if(ks.length>300){ missGet().slice(0,ks.length-300).forEach(function(y){ delete b[y.k] }) } botSave() }
+  function missClear(){ if(typeof DB!=='undefined'&&DB&&typeof DB==='object') delete DB.botMiss; else delete BOTMEM.botMiss; botSave() }
   function missingFood(S,miss,recorded){
     miss.forEach(function(l){ missLog('нет в базе',l.name,l.raw) }); S.wordMiss={w:String(miss[miss.length-1].name||'').trim(),raw:miss[miss.length-1].raw||'',turn:S.turn||0};
     var names=esc(miss.map(function(l){ return l.name }).join(', '));
@@ -5996,9 +6008,26 @@ var MealBot=(function(){
   function missLog(kind,name,said){
     name=String(name||'').trim(); if(!name||name.length<2) return;
     if(!/[а-яё]/i.test(name)) return;   // Meal 33.12: «log food please» — не название еды
-    var L=missGet(), k=kind+'|'+name.toLowerCase(), x=L.filter(function(y){ return y.k===k })[0];
-    if(x){ x.n++; x.at=todayISO(); if(said) x.said=String(said).slice(0,80) } else L.push({k:k,kind:kind,name:name,said:String(said||'').slice(0,80),n:1,at:todayISO()});
-    try{ localStorage.setItem(MISSK,JSON.stringify(L.slice(-300))) }catch(e){}
+    var k=kind+'|'+name.toLowerCase(), x=botBag('botMiss')[k];
+    if(x&&typeof x==='object'){ x=Object.assign({},x,{n:(x.n||1)+1,at:todayISO()}); if(said) x.said=String(said).slice(0,80) } else x={k:k,kind:kind,name:name,said:String(said||'').slice(0,80),n:1,at:todayISO()};
+    try{ missPut(x) }catch(e){}
+  }
+  /* Переезд прежних списков из памяти браузера в дневник аккаунта (21.12.2026): правило «чей список» — HappyStore.adoptDeviceList.
+     Записи сводятся с тем, что уже есть: сочетание — по ключу, недостающее — по ключу с суммой счётчиков. */
+  function botAdopt(uid){
+    if(typeof HappyStore==='undefined'||!HappyStore.adoptDeviceList||typeof DB==='undefined'||!DB) return Promise.resolve([]);
+    function saved(){ try{ if(typeof RO!=='undefined'&&RO) return false; save(); return typeof saveNow==='function'?saveNow():true }catch(e){ return false } }
+    return Promise.all([
+      HappyStore.adoptDeviceList(COMBK,uid,function(old){
+        if(!old||typeof old!=='object'||Array.isArray(old)) return;
+        var b=botBag('botCombos'); Object.keys(old).forEach(function(k){ var v=old[k]; if(!b[k]&&v&&(Array.isArray(v)||v.parts)) b[k]=Array.isArray(v)?{n:1,parts:v}:v }); return saved() }),
+      HappyStore.adoptDeviceList(MISSK,uid,function(old){
+        if(!Array.isArray(old)) return;
+        var b=botBag('botMiss'); old.forEach(function(x){ if(!x||typeof x!=='object'||!x.k||!x.name) return; var y=b[x.k];
+          b[x.k]=y?Object.assign({},y,{n:(y.n||1)+(x.n||1),at:String(y.at||'')>String(x.at||'')?y.at:x.at}):{k:x.k,kind:x.kind,name:x.name,said:String(x.said||'').slice(0,80),n:x.n||1,at:x.at||todayISO()} });
+        var ks=Object.keys(b); if(ks.length>300) missGet().slice(0,ks.length-300).forEach(function(y){ delete b[y.k] });
+        return saved() })
+    ]);
   }
   function missText(){
     var L=missGet(); if(!L.length) return '';
@@ -7801,7 +7830,7 @@ var MealBot=(function(){
       h=MealBotSteps.start(chat,'own',oq?{suggest:onm,askId:a[1]}:{suggest:onm}) }
     else if(a[0]==='recipechat'){ if(typeof openChat==='function') openChat('text','recipe'); return }
     else if(a[0]==='misscopy'){ var mt=missText(); try{ navigator.clipboard.writeText(mt).then(function(){ toast('Список скопирован') },function(){ toast('Не скопировалось — выдели текст вручную') }) }catch(e){ toast('Не скопировалось — выдели текст вручную') } return }
-    else if(a[0]==='missclear'){ try{ localStorage.removeItem(MISSK) }catch(e){} h=p('Список очистил.') }
+    else if(a[0]==='missclear'){ try{ missClear() }catch(e){} h=p('Список очистил.') }
     else h=tapDo(S,a[0],a[1],a[2]);
     return h;
   }
@@ -7908,5 +7937,5 @@ var MealBot=(function(){
   MORE_API.findItem=findItem;
   MORE_API.tapDo=tapDo;
   MORE_API.undo=undo;
-  return {oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },minusLike:minusLike,hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
+  return {adopt:botAdopt,missList:missGet,oil:{info:oilInfo,toggle:oilToggle,follow:oilFollow},help:function(t){ try{ return !!appHelp(t) }catch(e){ return false } },minusLike:minusLike,hello:hello,portionEntry:portionEntry,renderGroups:renderGroups,similarFoods:similarFoods,on:on,setOn:setOn,replaceMissing:replaceMissing,feed:feed,probe:probe,reply:reply,tap:tap,openSheet:openSheet,loose:loose,headOk:headOk,rank:rank,understand:understand,takeTimes:takeTimes,state:state,foodOf:actFood,supFind:supFind,linesOf:function(t){ FILLOK=false; try{ return core(fixes(' '+t+' ')).lines.map(function(l){ var id=l.fid&&l.ask!=='pick'?l.fid:(l.alts||[]).filter(function(x){ return FOODS[x]&&MealSources.available(DB,FOODS[x]) })[0]||l.fid||null; return {fid:id&&FOODS[id]?id:null,q:l.q,u:l.u,g:l.g,name:l.name||l.spoken||''} }) }catch(e){ return null } },rowHTML:function(l){ return row({fid:l.fid,q:l.q,u:l.u,g:l.g,name:''},true,'') },undoChip:function(fn,kind){ var S=state(CH.meal),h=actUndoChip(S,fn); if(kind==='counter') S.counterUndo={index:S.acts.length-1,commits:S.commits.length}; return h }};
 })();

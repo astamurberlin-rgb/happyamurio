@@ -5452,6 +5452,8 @@ document.getElementById('bkOut').addEventListener('click',bkExport);
   if(MealData.signedIn()){
     if(changed&&!RO) MealData.save(DB);
     linkWrite();          // сводка для Day и Sport
+    /* личные списки бота из общей памяти браузера — в дневник этого аккаунта, если они его (bot.js botAdopt, 21.12.2026) */
+    if(!RO&&typeof MealBot!=='undefined'&&MealBot.adopt) setTimeout(function(){ try{ MealBot.adopt(MealBoot.account.current()&&MealBoot.account.current().uid) }catch(e){} },1200);
     MealData.onRemote(adoptRemote);
     MealData.store.neighbor('sport','summary').subscribe(function(){ erSportPoll() });
     /* строка синхронизации внизу настроек; записи открыла более новая версия — только чтение и кнопка «Открыть последнюю версию» */
