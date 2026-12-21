@@ -4813,6 +4813,37 @@ function onGrams(ev){
 });
 
 /* поиск в библиотеке: заменить строку или добавить своё */
+/* ── Ускорение поиска, 21.12.2026 (шаг 4 плана, его «Все 7 шагов»). Раньше на каждую букву перебирались все продукты
+   библиотеки и каждое их слово сравнивалось со словом запроса (~0,1–0,2 с на облачном процессоре, на телефоне дольше).
+   Теперь словарь «слово → продукты» строится один раз после пересборки списка, слово запроса сравнивается с каждым
+   словом словаря один раз (тем же правилом: точное, с начала слова, другая форма слова), и в оценку идут только
+   продукты, где нашлось каждое слово запроса. Свои продукты («Мои») идут в оценку всегда: их слова можно править. */
+var SEARCH_IX=null;
+function searchIx(){
+  if(SEARCH_IX&&SEARCH_IX.list===LIST&&SEARCH_IX.n===LIST.length) return SEARCH_IX;
+  var byW=new Map(), byN=new Map(), own=[];
+  function add(map,w,i){ var a=map.get(w); if(!a) map.set(w,a=[]); if(a[a.length-1]!==i) a.push(i) }
+  LIST.forEach(function(f,i){
+    if(f.src==='Мои'){ own.push(i); return }
+    (f.w||[]).forEach(function(w){ add(byW,w,i) });
+    norm(f.n).split(/[^a-zа-я0-9%]+/).forEach(function(w){ if(w) add(byN,w,i) });
+  });
+  return SEARCH_IX={list:LIST,n:LIST.length,byW:byW,byN:byN,own:own,tok:new Map()};
+}
+function searchTok(ix,t){
+  var hit=ix.tok.get(t); if(hit) return hit;
+  hit=new Set();
+  var pre=function(w){ return w.indexOf(t)===0&&(typeof MealSources==='undefined'||MealSources.wordHit(t,w)) };
+  ix.byW.forEach(function(ids,w){ if(w===t||pre(w)||sim(t,w)>=1.8) for(var k=0;k<ids.length;k++) hit.add(ids[k]) });
+  ix.byN.forEach(function(ids,w){ if(pre(w)) for(var k=0;k<ids.length;k++) hit.add(ids[k]) });
+  if(ix.tok.size>200) ix.tok.clear();
+  ix.tok.set(t,hit); return hit;
+}
+function searchPool(toks){
+  var ix=searchIx(), sets=toks.map(function(t){ return searchTok(ix,t) }).sort(function(a,b){ return a.size-b.size }), out=ix.own.slice();
+  if(sets.length) sets[0].forEach(function(i){ if(sets.every(function(s){ return s.has(i) })) out.push(i) });
+  return out.sort(function(a,b){ return a-b }).map(function(i){ return LIST[i] });
+}
 function searchLib(q){
   var extra=typeof MealCatalog!=='undefined'?MealCatalog.search(q,LIST):[];
   function combined(rest){
@@ -4824,8 +4855,10 @@ function searchLib(q){
   var mine=LIST.filter(function(f){ return f.src==='Мои' });
   if(!q) return mine.concat(LIST.filter(function(f){ return f.src!=='Мои' })).slice(0,12);
   var toks=q.split(/[^a-zа-я0-9%]+/).filter(Boolean);
-  /* как BLS: подходит продукт, где нашлось КАЖДОЕ слово запроса (слово — по началу слова; последнее может быть недописано) */
-  var lib=LIST.map(function(f){
+  /* как BLS: подходит продукт, где нашлось КАЖДОЕ слово запроса (слово — по началу слова; последнее может быть недописано).
+     21.12.2026, ускорение (шаг 4): считаем не все ~20 тыс. продуктов, а только те, у кого для каждого слова запроса есть
+     хоть одно подходящее слово (searchPool). Правило оценки то же самое — остальные продукты всё равно получили бы 0. */
+  var lib=searchPool(toks).map(function(f){
     /* обязательное слово («зелёный» у «Лук зелёный») — можно недописанным */
     if(f.req&&!f.req.every(function(alt){ return toks.some(function(t){ return alt.some(function(a){ return t.indexOf(a)===0||(t.length>=2&&a.indexOf(t)===0) }) }) })) return {f:f,s:0};
     var s=0, ok=true;
