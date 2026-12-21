@@ -16,7 +16,7 @@
   root=document.createElement('section');root.className='panel-screen sc-screen';root.id='sport-chat';root.hidden=true;
   root.setAttribute('role','dialog');root.setAttribute('aria-labelledby','sport-chat-title');
   root.innerHTML='<button type="button" class="grip" data-sc-close aria-label="Закрыть чат"></button>'+
-   '<header class="sc-top"><h1 id="sport-chat-title">Чат тренировки</h1><button type="button" class="sc-clear" hidden>Очистить</button></header>'+
+   '<h1 id="sport-chat-title" class="sc-title">Чат тренировки</h1>'+   /* шапки нет, как в Meal (Астамур 21.12.2026): заголовок — для экранного диктора */
    '<div class="sc-thread" translate="no" role="log" aria-live="polite" data-happy-kb-end></div>';
   /* строка ввода — вне листа, как в Meal: лист со сдвигом и рамкой не сбивает отступы (по бокам 14, снизу 86) */
   form=document.createElement('form');form.className='sc-compose';form.setAttribute('data-happy-kb-bar','');
@@ -26,7 +26,7 @@
    '<div class="sc-field"><div class="sc-rec" role="status"><span class="sc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="sc-stage">Секунду…</span></div><textarea aria-label="Сообщение" rows="1" data-happy-grow placeholder="Например: жим 60 на 10" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send"></textarea></div>'+
    '<button type="submit" class="sc-cb sc-send mlMic is-empty" aria-label="Отправить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.5M6.5 11L12 5.5 17.5 11"/></svg><svg class="sc-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2.2"/></svg></button></div>';
   document.body.append(root,form);
-  thread=root.querySelector('.sc-thread');field=form.querySelector('textarea');send=form.querySelector('[type=submit]');clear=root.querySelector('.sc-clear');sug=form.querySelector('.sc-sug');
+  thread=root.querySelector('.sc-thread');field=form.querySelector('textarea');send=form.querySelector('[type=submit]');clear={hidden:true};   /* «Очистить» в шапке нет: «Очистить переписку» — в выборе сообщений (21.12.2026) */sug=form.querySelector('.sc-sug');
   const sync=()=>{send.classList.toggle('is-empty',!field.value.trim());suggest();};
   field.addEventListener('input',sync);field.addEventListener('focus',sync);field.addEventListener('blur',()=>setTimeout(sync,160));
   field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();form.requestSubmit();}});
@@ -52,7 +52,18 @@
   root.addEventListener('pointerup',ev=>{const g=pull;pull=null;if(g&&g.id===ev.pointerId&&ev.clientY-g.y>60)close();});
   root.addEventListener('pointercancel',()=>{pull=null;});
   document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&root&&!root.hidden&&!document.querySelector('.overlay:not(:empty)')){ev.preventDefault();close();}});
-  clear.addEventListener('click',()=>{thread.innerHTML='';pending=null;clear.hidden=true;greet();});
+  /* Выбор сообщений и время свайпом, как в Meal (общий shared/happy-chat-select.js, Астамур 21.12.2026): подержал сообщение —
+     кружки, «Копировать», «Выбрать всё», корзина; сверху «Очистить переписку · Готово». Приветствие не выбирается; удаление
+     убирает только из переписки — тренировка и подходы остаются. «Очистить переписку» — с «Вернуть». */
+  if(window.HappyChatSelect)HappyChatSelect.attach({
+   thread,host:root,bar:form,hide:()=>[form.querySelector('.sc-row'),sug],
+   rows:()=>[...thread.querySelectorAll(':scope>.sc-msg:not(.sc-live)')].slice(1),
+   skip:'button,a,input,textarea,select,label,.sc-options',
+   open:()=>!root.hidden,
+   clear:()=>{const was=[...thread.childNodes],had=pending;thread.replaceChildren();pending=null;greet();
+    toast('Переписка очищена',()=>{thread.replaceChildren(...was);pending=had;thread.scrollTop=thread.scrollHeight;});},
+   toast:(t,u)=>toast(t,u)
+  });
  }
  /* Подсказки над строкой, как в Meal: пишешь «жи» — «жим лёжа»; после числа — «кг / раз / мин». Нажал — слово дописано. */
  function words(){
