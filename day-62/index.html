@@ -6020,6 +6020,22 @@ function renderAll(){
   }catch(e){ console.warn('дневник:',e) }
   RO=DayData.outdated();             // записи сделаны более новой версией — только чтение
   if(window.DayAppLinks) DayAppLinks.start();
+  /* вопросы о знаниях без ответа (shared/happy-knowledge.js) — в дневнике этого аккаунта, поле knowMisses (21.12.2026);
+     без входа — только в памяти страницы. Прежний список из общей памяти браузера переезжает, если он этого аккаунта. */
+  if(window.HappyKnowledge&&HappyKnowledge.useStore) HappyKnowledge.useStore({
+    read:function(){ return Array.isArray(DB.knowMisses)?DB.knowMisses:[] },
+    write:function(l){ DB.knowMisses=l; if(DayData.signedIn()&&!RO) save() }
+  });
+  if(DayData.signedIn()&&!RO&&window.HappyStore&&HappyStore.adoptDeviceList&&window.HappyKnowledge) setTimeout(function(){
+    var who=DayBoot.account.current();
+    HappyStore.adoptDeviceList(HappyKnowledge.LEGACY_MISS_KEY,who&&who.uid,function(old){
+      if(!Array.isArray(old)||RO) return false;
+      var have=Array.isArray(DB.knowMisses)?DB.knowMisses:[], seen={};
+      have.concat(old).forEach(function(x){ if(x&&typeof x==='object'&&typeof x.said==='string') seen[(x.at||'')+'|'+x.said]=x });
+      DB.knowMisses=Object.keys(seen).map(function(k){ return seen[k] }).sort(function(a,b){ return String(a.at||'')<String(b.at||'')?-1:1 }).slice(-300);
+      save(); return saveNow();
+    }).catch(function(){});
+  },1300);
   try{ syncMeal() }catch(e){}
   if(window.HappyDayCounters) HappyDayCounters.init();
   MEAL_READY=true;
