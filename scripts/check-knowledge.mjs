@@ -10,9 +10,11 @@ for (const f of ['shared/happy-knowledge-ru.js', 'shared/happy-knowledge.js']) v
 const K = ctx.HappyKnowledge, KB = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/knowledge-ru.json'), 'utf8'));
 const Q = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/questions-ru.json'), 'utf8'));
 const byTopic = {}; for (const e of KB.E) for (const t of e.t || []) byTopic[t] = e.id;
+// Новые ответы (21.12.2026, вторая волна), которые подходят к вопросу не хуже старого: такой ответ тоже свой.
+const NEAR = {'how-much-move': ['k30-38'], 'wake-early-or-sleep': ['k30-04'], 'oversleep-weight': ['k30-67'], 'sleep-regular': ['k30-07']};
 let ok = 0, wrong = 0, none = 0, traps = 0; const trapHits = [];
 for (const l of Q.links) for (const t of l.topics) {
-  for (const s of [t.q, ...t.say]) { const got = K.find(s)?.id, want = byTopic[t.id]; if (!want) continue; if (got === want) ok++; else if (got) wrong++; else none++; }
+  for (const s of [t.q, ...t.say]) { const got = K.find(s)?.id, want = byTopic[t.id]; if (!want) continue; if (got === want || (NEAR[want] || []).includes(got)) ok++; else if (got) wrong++; else none++; }
   for (const s of t.traps) { traps++; if (K.find(s)) trapHits.push(s + ' → ' + K.find(s).id); }
 }
 // Фразы проверок ботов: записи и вопросы о своих записях.
@@ -24,7 +26,10 @@ for (const f of fs.readdirSync(path.join(root, 'sport-46/sport/bot')).filter(n =
 const ALLOWED = new Set(['сколько надо спать', 'Сколько отдыхать между подходами?', 'как тренировка влияет на энергию', 'помогает ли тренировка от тревожности', 'что влияет на энергию за выходные']);
 const botHits = phrases.filter(s => K.find(s) && !ALLOWED.has(s)).map(s => s + ' → ' + K.find(s).id);
 const all = ok + wrong + none;
-console.log(`База знаний ${KB.v}: ответов ${KB.E.length}; живые вопросы — свой ответ ${ok} из ${all}, чужой ${wrong}, без ответа ${none}; ловушки ${trapHits.length} из ${traps}; фразы ботов ${botHits.length} из ${phrases.length}`);
+// Новые ответы второй волны: их собственные формулировки (советник Fable и Opus) должны находить свой ответ.
+let ok2 = 0, all2 = 0; for (const e of KB.E.filter(e => e.id.startsWith('k30-'))) for (const s of [e.q, ...e.x]) { all2++; if (K.find(s)?.id === e.id) ok2++; }
+console.log(`База знаний ${KB.v}: ответов ${KB.E.length}; живые вопросы — свой ответ ${ok} из ${all}, чужой ${wrong}, без ответа ${none}; ловушки ${trapHits.length} из ${traps}; фразы ботов ${botHits.length} из ${phrases.length}; новые ответы — свой ${ok2} из ${all2}`);
+assert.ok(ok2 / all2 >= 0.7, 'новые ответы: свой меньше 70 %');
 assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
 assert.ok(wrong / all <= 0.08, 'чужой ответ больше 8 %: ' + wrong);
 assert.ok(trapHits.length <= 2, 'ловушки: ' + trapHits.join('; '));
