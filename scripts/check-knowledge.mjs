@@ -19,15 +19,16 @@ for (const l of Q.links) for (const t of l.topics) {
 }
 // Фразы проверок ботов: записи и вопросы о своих записях.
 const phrases = [];
-for (const f of fs.readdirSync(path.join(root, 'day-62/tests/day-bot')).filter(n => n.endsWith('.txt'))) phrases.push(...fs.readFileSync(path.join(root, 'day-62/tests/day-bot', f), 'utf8').split('\n').filter(Boolean));
+for (const f of fs.readdirSync(path.join(root, 'day-62/tests/day-bot')).filter(n => n.endsWith('.txt') && n !== 'advice.txt'/* справка вместо отказа: базе и положено отвечать */)) phrases.push(...fs.readFileSync(path.join(root, 'day-62/tests/day-bot', f), 'utf8').split('\n').filter(Boolean));
 const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'phrase' && typeof v === 'string') phrases.push(v); else walk(v); } };
 for (const f of fs.readdirSync(path.join(root, 'sport-46/sport/bot')).filter(n => /^phrases.*\.json$/.test(n))) walk(JSON.parse(fs.readFileSync(path.join(root, 'sport-46/sport/bot', f), 'utf8')));
 // Вопросы о знаниях среди этих фраз — им ответ из базы как раз нужен (решение 21.12.2026).
-const ALLOWED = new Set(['сколько надо спать', 'Сколько отдыхать между подходами?', 'как тренировка влияет на энергию', 'помогает ли тренировка от тревожности', 'что влияет на энергию за выходные']);
+const ALLOWED = new Set(['сколько надо спать', 'Сколько отдыхать между подходами?', 'как тренировка влияет на энергию', 'помогает ли тренировка от тревожности', 'что влияет на энергию за выходные',
+  'что делать с тревогой'/* справка вместо отказа, «Да» Астамура 22.12.2026 */]);
 const botHits = phrases.filter(s => K.find(s) && !ALLOWED.has(s)).map(s => s + ' → ' + K.find(s).id);
 const all = ok + wrong + none;
 // Новые ответы второй волны: их собственные формулировки (советник Fable и Opus) должны находить свой ответ.
-let ok2 = 0, all2 = 0; for (const e of KB.E.filter(e => /^k3[01]-/.test(e.id))) for (const s of [e.q, ...e.x]) { all2++; if (K.find(s)?.id === e.id) ok2++; }
+let ok2 = 0, all2 = 0; for (const e of KB.E.filter(e => /^k3[012]-/.test(e.id))) for (const s of [e.q, ...e.x]) { all2++; if (K.find(s)?.id === e.id) ok2++; }
 console.log(`База знаний ${KB.v}: ответов ${KB.E.length}; живые вопросы — свой ответ ${ok} из ${all}, чужой ${wrong}, без ответа ${none}; ловушки ${trapHits.length} из ${traps}; фразы ботов ${botHits.length} из ${phrases.length}; новые ответы — свой ${ok2} из ${all2}`);
 assert.ok(ok2 / all2 >= 0.7, 'новые ответы: свой меньше 70 %');
 assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
@@ -38,6 +39,7 @@ assert.deepEqual(botHits, [], 'база отвечает на фразы бот�
 for (const e of KB.E) {
   assert.ok(e.urgent || (e.a && e.a.length < 700), 'ответ ' + e.id);
   assert.ok(e.need.length, 'ворота ' + e.id);
+  assert.match(e.checked || '', /^\d{4}-\d\d-\d\d$/, 'дата проверки у ' + e.id);
   for (const s of e.s) assert.ok(KB.S[s], 'источник ' + s + ' у ' + e.id);
   assert.ok(e.urgent || e.med || e.s.length || e.p.length, 'нет источника у ' + e.id);
 }
