@@ -223,7 +223,22 @@
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
   if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
+  // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
+  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(text,action.kind!=='help'))return;
   answer(action,ctx);
+ }
+ /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
+    вопросы. Знание — ответ с источниками; нет знания, а фраза — вопрос: записи нет, ответ модели (если страница её дала) или
+    «пока не знаю». Ответ модели кладётся текстом на место «Ищу ответ…». */
+ function know(text,gapOk){
+  const K=window.HappyKnow;if(!K)return false;
+  const k=K.answer(text,'sport');
+  if(k){const box=bubble(k.title+'\n'+k.lines.join('\n'));hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
+  if(!gapOk||!K.isQuestion(text))return false;
+  let box=null;
+  const first=K.gap(text,'sport',r=>{if(!box)return;box.textContent=r.lines.join('\n');if(r.sources&&r.sources.length)hint(box,r.sourcesWord+': '+r.sources.map(s=>s.t).join('; '));if(r.note)hint(box,r.note);box.classList.remove('sc-live');thread.scrollTop=thread.scrollHeight;});
+  box=bubble(first.lines.join('\n'));if(first.wait)box.classList.add('sc-live');
+  return true;
  }
  /* Записи соседей (Астамур 21.12.2026: «видны все отметки всех 3 приложений»): сон и отметки Day, еда и добавки Meal, свои
     тренировки — из витрин; связь с соседом выключена — его записей бот не называет. Только читает. */
