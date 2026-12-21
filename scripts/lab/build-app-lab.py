@@ -52,6 +52,8 @@ for part in parts:
     if os.path.exists(os.path.join(src, part)):
         shutil.copytree(os.path.join(src, part), os.path.join(out, part))
 shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'app-autologin.js'), os.path.join(out, 'lab', 'app-autologin.js'))
+if app == 'day':   # лаборатория Day по-русски, пока язык не выбран (Астамур, 21.12.2026)
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'lang-ru.js'), os.path.join(out, 'lab', 'lang-ru.js'))
 if sample:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-measurements.js'), os.path.join(out, 'lab', 'sample-measurements.js'))
 if journal:
@@ -149,7 +151,8 @@ page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()
 tag = '<script src="../lab/happy-lab-server.js"></script>'
 assert s.count(tag) == 1, 'в странице нет поддельного сервера лаборатории'
-s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script>'
+s = s.replace(tag, tag + ('\n<script src="../lab/lang-ru.js"></script>' if app == 'day' else '')
+              + '\n<script src="../lab/app-autologin.js" defer></script>'
               + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
               + ('\n<script src="../lab/sample-journal.js" defer></script>' if journal else '')
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
