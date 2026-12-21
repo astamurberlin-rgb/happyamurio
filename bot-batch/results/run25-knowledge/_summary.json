@@ -1,0 +1,48 @@
+[
+ {
+  "custom_id": "kb-questions",
+  "type": "succeeded",
+  "chars": 54953,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 1155,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 28916,
+   "output_tokens_details": {
+    "thinking_tokens": 4263
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ },
+ {
+  "custom_id": "kb-facts",
+  "type": "succeeded",
+  "chars": 42678,
+  "stop_reason": "max_tokens",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 1139,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 48000,
+   "output_tokens_details": {
+    "thinking_tokens": 29149
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ }
+]
