@@ -1,0 +1,39 @@
+// Проверка общей базы знаний ботов (shared/happy-knowledge*.js, 21.12.2026). Запуск: node scripts/check-knowledge.mjs
+// 1) Живые вопросы людей (bot-libraries/knowledge/questions-ru.json, советник Fable): сколько находят свой ответ.
+// 2) Ловушки — похожие по словам записи («спал 4 часа»): ни одна не должна получить ответ из базы.
+// 3) Фразы проверок ботов Day, Meal, Sport (записи и вопросы о своих данных): база знаний на них молчит, кроме списка ALLOWED.
+import fs from 'node:fs'; import vm from 'node:vm'; import path from 'node:path'; import assert from 'node:assert/strict';
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ctx = {localStorage: {_: {}, getItem(k) { return this._[k] ?? null; }, setItem(k, v) { this._[k] = v; }}, Intl, Date, JSON, Set, Math};
+ctx.globalThis = ctx; vm.createContext(ctx);
+for (const f of ['shared/happy-knowledge-ru.js', 'shared/happy-knowledge.js']) vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), ctx);
+const K = ctx.HappyKnowledge, KB = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/knowledge-ru.json'), 'utf8'));
+const Q = JSON.parse(fs.readFileSync(path.join(root, 'bot-libraries/knowledge/questions-ru.json'), 'utf8'));
+const byTopic = {}; for (const e of KB.E) for (const t of e.t || []) byTopic[t] = e.id;
+let ok = 0, wrong = 0, none = 0, traps = 0; const trapHits = [];
+for (const l of Q.links) for (const t of l.topics) {
+  for (const s of [t.q, ...t.say]) { const got = K.find(s)?.id, want = byTopic[t.id]; if (!want) continue; if (got === want) ok++; else if (got) wrong++; else none++; }
+  for (const s of t.traps) { traps++; if (K.find(s)) trapHits.push(s + ' → ' + K.find(s).id); }
+}
+// Фразы проверок ботов: записи и вопросы о своих записях.
+const phrases = [];
+for (const f of fs.readdirSync(path.join(root, 'day-62/tests/day-bot')).filter(n => n.endsWith('.txt'))) phrases.push(...fs.readFileSync(path.join(root, 'day-62/tests/day-bot', f), 'utf8').split('\n').filter(Boolean));
+const walk = o => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (k === 'phrase' && typeof v === 'string') phrases.push(v); else walk(v); } };
+for (const f of fs.readdirSync(path.join(root, 'sport-46/sport/bot')).filter(n => /^phrases.*\.json$/.test(n))) walk(JSON.parse(fs.readFileSync(path.join(root, 'sport-46/sport/bot', f), 'utf8')));
+// Вопросы о знаниях среди этих фраз — им ответ из базы как раз нужен (решение 21.12.2026).
+const ALLOWED = new Set(['сколько надо спать', 'Сколько отдыхать между подходами?', 'как тренировка влияет на энергию', 'помогает ли тренировка от тревожности', 'что влияет на энергию за выходные']);
+const botHits = phrases.filter(s => K.find(s) && !ALLOWED.has(s)).map(s => s + ' → ' + K.find(s).id);
+const all = ok + wrong + none;
+console.log(`База знаний ${KB.v}: ответов ${KB.E.length}; живые вопросы — свой ответ ${ok} из ${all}, чужой ${wrong}, без ответа ${none}; ловушки ${trapHits.length} из ${traps}; фразы ботов ${botHits.length} из ${phrases.length}`);
+assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
+assert.ok(wrong / all <= 0.08, 'чужой ответ больше 8 %: ' + wrong);
+assert.ok(trapHits.length <= 2, 'ловушки: ' + trapHits.join('; '));
+assert.deepEqual(botHits, [], 'база отвечает на фразы ботов');
+// Каждый ответ: текст, источники, ворота; источник существует.
+for (const e of KB.E) {
+  assert.ok(e.urgent || (e.a && e.a.length < 700), 'ответ ' + e.id);
+  assert.ok(e.need.length, 'ворота ' + e.id);
+  for (const s of e.s) assert.ok(KB.S[s], 'источник ' + s + ' у ' + e.id);
+  assert.ok(e.urgent || e.med || e.s.length || e.p.length, 'нет источника у ' + e.id);
+}
+console.log('Passed: база знаний');
