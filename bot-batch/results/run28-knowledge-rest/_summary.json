@@ -1,0 +1,71 @@
+[
+ {
+  "custom_id": "kb-more-sleep2",
+  "type": "succeeded",
+  "chars": 15358,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 2603,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 9113,
+   "output_tokens_details": {
+    "thinking_tokens": 2451
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ },
+ {
+  "custom_id": "kb-check-rest-1",
+  "type": "succeeded",
+  "chars": 10052,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 10238,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 10165,
+   "output_tokens_details": {
+    "thinking_tokens": 5562
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ },
+ {
+  "custom_id": "kb-check-rest-2",
+  "type": "succeeded",
+  "chars": 9716,
+  "stop_reason": "end_turn",
+  "model": "claude-fable-5-2",
+  "usage": {
+   "input_tokens": 9437,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cache_creation": {
+    "ephemeral_5m_input_tokens": 0,
+    "ephemeral_1h_input_tokens": 0
+   },
+   "output_tokens": 8757,
+   "output_tokens_details": {
+    "thinking_tokens": 4407
+   },
+   "service_tier": "batch",
+   "inference_geo": "global",
+   "speed": "standard"
+  }
+ }
+]
