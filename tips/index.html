@@ -122,6 +122,7 @@ body{
 .ring-task{font-size:16px;font-weight:700;line-height:1.2;text-wrap:balance}
 .ring-cap{margin-top:4px;font-size:12px;line-height:1.2;color:var(--paper-muted)}
 .ring-pick{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;line-height:1.2;white-space:nowrap}
+.ring-note{margin:-8px 0 8px;padding:0 10px;font-size:14px;line-height:1.35;text-align:center;color:var(--muted)}
 .sector{stroke:none}
 .sector.is-none{fill:var(--none)}
 .sector.is-on{stroke:var(--ink);stroke-width:2.5}
@@ -344,10 +345,13 @@ body{
   "use strict";
   const MODELS = JSON.parse(document.getElementById("data-models").textContent);
   const VERDICTS = JSON.parse(document.getElementById("data-verdicts").textContent);
+  // about: what the task means, in plain words, one line under the ring.
   const TASKS = [
-    { id: "ui", name: "Дизайн" }, { id: "code", name: "Код" }, { id: "hard", name: "Долгие задачи" },
-    { id: "t3d", name: "3D-сцены" }, { id: "draw", name: "Чертежи" }, { id: "legal", name: "Договоры и нормы" }, { id: "docs", name: "Офисные документы" }, { id: "search", name: "Поиск" },
-    { id: "all", name: "Всё остальное" }, { id: "images", name: "Картинки" }
+    { id: "ui", name: "Дизайн", about: "как экран выглядит" }, { id: "code", name: "Код", about: "чтобы приложение работало" },
+    { id: "hard", name: "Долгие задачи", about: "модель долго работает сама" }, { id: "t3d", name: "3D-сцены", about: "объёмные сцены и предметы" },
+    { id: "draw", name: "Чертежи", about: "найти нужное на листе" }, { id: "legal", name: "Договоры и нормы", about: "разбор длинных документов" },
+    { id: "docs", name: "Офисные документы", about: "отчёты, таблицы, слайды" }, { id: "search", name: "Поиск", about: "найти ответ в интернете" },
+    { id: "all", name: "Всё остальное", about: "обычные вопросы, тексты, идеи" }, { id: "images", name: "Картинки" }
   ];
   const byModel = new Map(MODELS.map((m) => [m.model, m]));
   const maxCost = Math.max(1, ...MODELS.map((m) => Number(m.cost) || 0));
@@ -427,7 +431,7 @@ body{
     if (!rows.length) {
       ring.innerHTML = '<svg viewBox="0 0 272 272" role="img" aria-label="' + task.name + ': свежих тестов нет"><circle class="void" cx="136" cy="136" r="81"/></svg>';
       ring.append(center);
-      slide.append(ring, el("p", "empty", "Свежих независимых тестов нет."));
+      slide.append(ring, el("p", "ring-note", task.about), el("p", "empty", "Свежих независимых тестов нет."));
       return slide;
     }
     const picks = rows.filter((r) => r.take === "да");
@@ -456,7 +460,7 @@ body{
       buttons.set(r.model, b); notes.set(r.model, note);
       li.append(b, note); list.append(li);
     });
-    slide.append(ring, cols, list);
+    slide.append(ring, el("p", "ring-note", task.about), cols, list);
     return slide;
   }
 
