@@ -126,6 +126,7 @@
   {"id": "machine-chest-press", "group": "bench", "all": [["жим", "=жал", "=жала", "=жму"], ["тренажер"], ["груд"]]},
   {"id": "barbell-close-grip-press", "group": "bench", "all": [["жим", "=жал", "=жала", "=жму"], ["узк"]]},
   {"id": "barbell-incline-press", "group": "bench", "all": [["жим", "=жал", "=жала", "=жму"], ["наклон"]]},
+  {"id": "barbell-overhead-press", "group": "ohp", "all": [["армейск"]]},
   {"id": "barbell-overhead-press", "group": "ohp", "all": [["жим", "=жал", "=жала", "=жму"], ["стоя", "армейск", "над голов", "вверх"]]},
   {"id": "barbell-bench-press", "group": "bench", "general": true, "all": [["жим", "=жал", "=жала", "=жму", "=жать", "=пожал", "=пожала", "=пожму"]]},
 
