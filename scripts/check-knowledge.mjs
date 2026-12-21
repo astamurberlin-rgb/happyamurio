@@ -27,7 +27,7 @@ const ALLOWED = new Set(['сколько надо спать', 'Сколько �
 const botHits = phrases.filter(s => K.find(s) && !ALLOWED.has(s)).map(s => s + ' → ' + K.find(s).id);
 const all = ok + wrong + none;
 // Новые ответы второй волны: их собственные формулировки (советник Fable и Opus) должны находить свой ответ.
-let ok2 = 0, all2 = 0; for (const e of KB.E.filter(e => e.id.startsWith('k30-'))) for (const s of [e.q, ...e.x]) { all2++; if (K.find(s)?.id === e.id) ok2++; }
+let ok2 = 0, all2 = 0; for (const e of KB.E.filter(e => /^k3[01]-/.test(e.id))) for (const s of [e.q, ...e.x]) { all2++; if (K.find(s)?.id === e.id) ok2++; }
 console.log(`База знаний ${KB.v}: ответов ${KB.E.length}; живые вопросы — свой ответ ${ok} из ${all}, чужой ${wrong}, без ответа ${none}; ловушки ${trapHits.length} из ${traps}; фразы ботов ${botHits.length} из ${phrases.length}; новые ответы — свой ${ok2} из ${all2}`);
 assert.ok(ok2 / all2 >= 0.7, 'новые ответы: свой меньше 70 %');
 assert.ok(ok / all >= 0.6, 'свой ответ меньше 60 %');
@@ -40,5 +40,14 @@ for (const e of KB.E) {
   assert.ok(e.need.length, 'ворота ' + e.id);
   for (const s of e.s) assert.ok(KB.S[s], 'источник ' + s + ' у ' + e.id);
   assert.ok(e.urgent || e.med || e.s.length || e.p.length, 'нет источника у ' + e.id);
+}
+// Тревожные фразы: только текст помощи с номером экстренной службы, без справки, без списка «не знаю» и без модели.
+const dayWords = fs.readFileSync(path.join(root, 'day-62/day-bot/words.js'), 'utf8').split('\n').find(l => /^\s*distress:\//.test(l));
+const engine = fs.readFileSync(path.join(root, 'shared/happy-knowledge.js'), 'utf8');
+assert.ok(dayWords && engine.includes('const CRISIS = ' + dayWords.trim().replace(/^distress:/, '').replace(/,\s*$/, '') + ';'), 'CRISIS в shared/happy-knowledge.js не совпадает со словарём distress Day');
+for (const s of ['не хочу жить', 'не хочется жить, что делать?', 'мне очень плохо помогите', 'думаю о суициде', 'хочу умереть']) {
+  const r = K.answer(s, {app: 'meal', emergency: '112'});
+  assert.ok(r && r.kind === 'crisis' && /112/.test(r.text) && !r.sources, 'тревожная фраза: ' + s);
+  assert.ok(!K.find(s) && !K.miss(s, 'sport'), 'тревожная фраза ушла в справку или в список: ' + s);
 }
 console.log('Passed: база знаний');

@@ -28,6 +28,8 @@ var NOT_ASK=/^(как обычно|как всегда|как и вчера|ка
    «плохо спал, устал?» — это могут быть записи с переспросом) */
 function isQuestion(text,strict){
  var raw=String(text||'').trim(),t=norm(raw);
+ /* тревожная фраза — сразу к тексту помощи (answer), не к записи и не к модели */
+ if(crisisOf(raw))return true;
  if(!t)return false;
  if(NOT_ASK.test(t))return false;
  if(/\?\s*$/.test(raw)&&(!strict||has(/ (ли|влияет|влияют|влияние|почему|зачем|отчего) /,t)))return true;
@@ -125,7 +127,11 @@ function fromBase(text,app,L){
  log({app:app||null,q:String(text||'').slice(0,500),topic:out.topic,by:'rules',a:out.title});
  return out;
 }
+function crisisOf(text){var B=root.HappyKnowledge;return !!(B&&B.crisis&&B.crisis(text))}
 function answer(text,app,forced){
+ /* «Не хочется жить», «мне очень плохо, помогите»: только текст помощи с номером экстренной службы по стране — без справки,
+    без модели и без записи в журнал вопросов (решение в канале 21.12.2026). */
+ if(crisisOf(text)){var c=root.HappyKnowledge.answer(text,{app:app||''});return {topic:'crisis',title:c.text,lines:[],sources:[],sourcesWord:SAY[lang(forced)].sources}}
  var k=topicOf(text);if(!k)return fromBase(text,app,lang(forced));var L=lang(forced),x=k.t[L];
  var out={topic:k.k,title:x[0],lines:x[1].slice(),sources:k.src.map(function(s){return SRC[s]}),sourcesWord:SAY[L].sources};
  log({app:app||null,q:String(text||'').slice(0,500),topic:k.k,by:'rules',a:k.t.ru[0]});
@@ -134,7 +140,7 @@ function answer(text,app,forced){
 /* «как недосып влияет на тренировку у меня» в Day — это «Связи» по записям человека: правила Day спрашивают об этом сами */
 /* о своих записях или продолжение прежнего вопроса («а за февраль?», «а нога?») — это правилам приложения, не модели */
 var RECORDS=/ (за (эту |прошлую |ту |всю )?(неделю|месяц|год|день|сутки|всё время|все время|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь|\d+ (дн\S*|недел\S*|месяц\S*))|в среднем|последний раз|в последний раз|когда последний|сколько раз|как часто) /;
-function personal(text){var t=norm(text);if(has(RECORDS,t)||/^(а|и) /.test(t)&&t.split(' ').length<=4)return true;return has(/ (у меня|мой|моя|моё|мое|мои|моих|моим|в моих|по моим|по записям|в записях|в дневнике) /,t)||/^(а |и )?(как|сколько|когда|во сколько|что|где|чем|какой|какая|какие|какое) (я|мне|меня)( |$)/.test(t)}
+function personal(text){if(crisisOf(text))return false;var t=norm(text);if(has(RECORDS,t)||/^(а|и) /.test(t)&&t.split(' ').length<=4)return true;return has(/ (у меня|мой|моя|моё|мое|мои|моих|моим|в моих|по моим|по записям|в записях|в дневнике) /,t)||/^(а |и )?(как|сколько|когда|во сколько|что|где|чем|какой|какая|какие|какое) (я|мне|меня)( |$)/.test(t)}
 
 /* ── вопрос вне знаний правил ── */
 var SAY={
