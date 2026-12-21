@@ -441,6 +441,22 @@
         "meal",
         "sport"
       ]
+    },
+    {
+      "name": "happy-chat-select.js",
+      "reference": "shared/happy-chat-select.js",
+      "apps": [
+        "day",
+        "sport"
+      ]
+    },
+    {
+      "name": "happy-chat-select.css",
+      "reference": "shared/happy-chat-select.css",
+      "apps": [
+        "day",
+        "sport"
+      ]
     }
   ]
 }

@@ -1494,7 +1494,7 @@ html[data-happy-appearance-app="sport"] .ds-mbtn{border-radius:24px}
    <li><b>Подсказки:</b> над строкой лента чипов, листается пальцем.</li>
   </ul>
   <p class="ds-spec"><b>Решено 25.11:</b> строка ввода остаётся голубой (#56CDFC → #28B2F8) во всех приложениях — это цвет чата, тема его не меняет. «Очистить» станет 14 · 600 (кнопка), ккал под граммами — 12 · 400. Время сообщения — в тексте, как сейчас.</p>
-  <p class="ds-spec">Чтобы чат был один на три приложения, части выше стоит вынести в shared (как кнопки и листы). Сейчас они живут только в Meal.</p>
+  <p class="ds-spec"><b>Один чат на три приложения (21.12.2026).</b> Астамур: «то же самое в Sport и Day», «убрать шапку и сделать так, как в Meal». В Day и Sport чат во весь экран без шапки; время свайпом и выбор нескольких — общий <code>shared/happy-chat-select.js</code> и <code>.css</code>; в Meal пока свой <code>chat-gestures.js</code> с тем же поведением. В Day «Правила бота» — строкой в настройках, как в Meal.</p>
   <p class="ds-src">Код: meal-34/index.html (.mlChat, .mlB, .bot/.me, .mlComp, #mlText, .mlCB, .mlRec, .mlDots), meal-34/bot-replacement.css (экран во весь рост), meal-34/chat-gestures.js и .css (время, меню, выбор)</p>
 
   <h3 id="ds-keyboard">Клавиатура телефона</h3>
