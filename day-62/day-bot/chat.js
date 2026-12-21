@@ -1184,7 +1184,24 @@
      сюда не попадает и идёт по прежним правилам. */
   /* Вопрос, который никто не разобрал (Астамур, 20.12.2026): «Не понял вопрос» и два-три примера на названиях человека.
      Кнопок «Создать отметку» и «В дневник» на вопрос нет. */
+  /* Записи соседей (Астамур, 21.12.2026: «видны все отметки всех 3 приложений»): еда и добавки Meal, тренировки Sport и весь
+     день из трёх приложений — из витрин (shared/happy-journal.js). Связь с соседом выключена — его записей бот не называет.
+     Только читает; про записи самого Day отвечают свои правила выше. */
+  function journalAnswer(original) {
+    const J = window.HappyJournal;
+    if (!J || !DayData.signedIn() || typeof jEvents !== 'function') return null;
+    const read = f => { try { return f(); } catch (e) { return null; } };
+    const sport = read(() => DayBoot.store.neighbor('sport', 'summary').all()) || [];
+    const links = window.DayAppLinks ? DayAppLinks.list() : null;
+    const meal = DB.mealLink && DB.mealLink.days ? {days:DB.mealLink.days, secs:DB.mealLink.secs || []} : null;
+    const at = t => { const m = /^(\d{2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : 1e4; };
+    const events = d => (read(() => jEvents(d).filter(DayFeed.own).map(J.event).filter(Boolean).map(x => Object.assign({app:'day', kind:'mark'}, x))) || [])
+      .concat(J.day(d, {meal, sport}, links, 'day')).sort((a, b) => at(a.t) - at(b.t));
+    return J.answer(original, {self:'day', today:todayISO(), events, linked:a => !window.DayAppLinks || DayAppLinks.on(a), mealDay:d => mealDay(d)});
+  }
   function askedSomething(original) {
+    const journal = journalAnswer(original);
+    if (journal) { bubble([journal.title].concat(journal.lines).join('\n')); return true; }
     const S = DayScaleWords.salvage, text = DaySpeech.clean(original);
     if (!/\?\s*$/u.test(original.trim()) && !S.question.test(text)) return false;
     const metric = DB.metrics[0], time = (DB.counters || [])[0], tag = [...DB.sections].flatMap(s => s.tags || [])[0];

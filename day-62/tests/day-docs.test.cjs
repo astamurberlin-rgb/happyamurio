@@ -45,7 +45,7 @@ async function device(cloud, base) {
       subscribe() {}
     }) };
   const one = { FORMAT: 1 }, spy = { compared: 0 }, model = globalThis.HappyStore.model;
-  const context = vm.createContext({ console, setTimeout, clearTimeout, DayDocs: D, HappyFood: one, HappyAppLinks: one, HappySportSummary: one, HappyMeasurements: one,
+  const context = vm.createContext({ console, setTimeout, clearTimeout, DayDocs: D, HappyFood: one, HappyAppLinks: one, HappySportSummary: one, HappyMeasurements: one, HappyJournal: one,
     HappyAccount: { create: () => ({ load: async () => {}, finishGoogle: async () => null, current: () => ({ uid: 'u-1' }), onChange() {} }) },
     HappyStore: { model: { ...model, stable: x => { spy.compared++; return model.stable(x); } }, open: async () => store }, HappyPerson: { FORMAT: 1, statusText: () => '' }, location: { reload() {} } });
   vm.runInContext(dayData, context); await context.DayBoot.ready;
@@ -97,7 +97,7 @@ test('названия документов: новые, годятся для �
   for (const name of D.OWN) assert.match(name, /^[a-z][a-z0-9_]{0,31}$/, name);
   for (const old of ['journal', 'link', 'counters', 'supplements', 'measurements']) assert.ok(!D.OWN.includes(old), 'старое название: ' + old);
   assert.equal(new Set(D.OWN).size, D.OWN.length);
-  assert.deepEqual(D.OWN.filter(n => !D.NAMES.includes(n)), ['foodtaps', 'pairs'], 'документы витрины раскладывают их общие файлы');
+  assert.deepEqual(D.OWN.filter(n => !D.NAMES.includes(n)), ['foodtaps', 'pairs', 'feed'], 'документы витрины раскладывают их общие файлы; feed — записи журнала для соседей (21.12.2026)');
   assert.equal(D.yearDoc('days', '2026-11-14'), 'days_2026'); assert.equal(D.yearDoc('days', '1999-01-01'), 'days_old'); assert.equal(D.yearDoc('mind', '2040-01-01'), 'mind_old');
   assert.equal(D.FORMAT, 1);
 });

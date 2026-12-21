@@ -8,6 +8,9 @@
 Четвёртое слово --sample-measurements добавляет в лабораторию пример замеров тела (scripts/lab/sample-measurements.js):
 таблица замеров открывается сразу с историей. Тоже только в лабораторной копии.
 
+Слово --sample-journal добавляет пример записей двух других приложений (scripts/lab/sample-journal.js): отметки и сон Day,
+еда и добавки Meal, тренировка Sport за сегодня и вчера — для ленты журнала и ответов бота. Тоже только в лабораторной копии.
+
 Слово --keyboard-badge добавляет плашку с цифрами клавиатуры (scripts/lab/keyboard-badge.js) — для пробы на iPhone.
 
 Слово --site-trial делает из лаборатории пробную копию для сайта amurio.app (scripts/lab/site-trial.js): её кладут
@@ -37,6 +40,7 @@ import datetime, hashlib, json, os, re, shutil, subprocess, sys
 NAMES = {'day': 'Day', 'meal': 'Meal', 'sport': 'Sport'}
 app, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
 sample = '--sample-measurements' in sys.argv[4:]
+journal = '--sample-journal' in sys.argv[4:]
 badge = '--keyboard-badge' in sys.argv[4:]
 trial = '--site-trial' in sys.argv[4:]
 haiku = '--haiku' in sys.argv[4:]
@@ -54,6 +58,8 @@ for part in parts:
 shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'app-autologin.js'), os.path.join(out, 'lab', 'app-autologin.js'))
 if sample:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-measurements.js'), os.path.join(out, 'lab', 'sample-measurements.js'))
+if journal:
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-journal.js'), os.path.join(out, 'lab', 'sample-journal.js'))
 if haiku:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'haiku-chat.js'), os.path.join(out, 'lab', 'haiku-chat.js'))
     # в копии с Haiku придуманных диктовок шортката нет: в чате они мешали (Астамур 06.12.2026)
@@ -153,6 +159,7 @@ tag = '<script src="../lab/happy-lab-server.js"></script>'
 assert s.count(tag) == 1, 'в странице нет поддельного сервера лаборатории'
 s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script>'
               + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
+              + ('\n<script src="../lab/sample-journal.js" defer></script>' if journal else '')
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
               + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else '')
               + ('\n<script src="../lab/day-turns-cloud.js" defer></script>' if turns else ''))
