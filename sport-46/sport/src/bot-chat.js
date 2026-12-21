@@ -234,7 +234,7 @@
   const K=window.HappyKnow;if(!K)return false;
   const k=K.answer(text,'sport');
   if(k){const box=bubble(k.title+'\n'+k.lines.join('\n'));hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
-  if(!gapOk||!K.isQuestion(text))return false;
+  if(!gapOk||!K.isQuestion(text,true))return false;
   let box=null;
   const first=K.gap(text,'sport',r=>{if(!box)return;box.textContent=r.lines.join('\n');if(r.sources&&r.sources.length)hint(box,r.sourcesWord+': '+r.sources.map(s=>s.t).join('; '));if(r.note)hint(box,r.note);box.classList.remove('sc-live');thread.scrollTop=thread.scrollHeight;});
   box=bubble(first.lines.join('\n'));if(first.wait)box.classList.add('sc-live');

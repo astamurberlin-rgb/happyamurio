@@ -16973,7 +16973,22 @@ function find(s,P){
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
   if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
+  // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
+  if(['offer','refuse','help'].includes(action.kind)&&!ctx.pending&&know(text,action.kind!=='help'))return;
   answer(action,ctx);
+ }
+ /* Астамур 21.12.2026: «Как недосып влияет на качество тренировки — это наша тема»; где знаний нет — «хайку отправить» и собирать
+    вопросы. Знание — ответ с источниками; нет знания, а фраза — вопрос: записи нет, ответ модели (если страница её дала) или
+    «пока не знаю». Ответ модели кладётся текстом на место «Ищу ответ…». */
+ function know(text,gapOk){
+  const K=window.HappyKnow;if(!K)return false;
+  const k=K.answer(text,'sport');
+  if(k){const box=bubble(k.title+'\n'+k.lines.join('\n'));hint(box,k.sourcesWord+': '+k.sources.map(s=>s.t).join('; '));return true;}
+  if(!gapOk||!K.isQuestion(text,true))return false;
+  let box=null;
+  const first=K.gap(text,'sport',r=>{if(!box)return;box.textContent=r.lines.join('\n');if(r.sources&&r.sources.length)hint(box,r.sourcesWord+': '+r.sources.map(s=>s.t).join('; '));if(r.note)hint(box,r.note);box.classList.remove('sc-live');thread.scrollTop=thread.scrollHeight;});
+  box=bubble(first.lines.join('\n'));if(first.wait)box.classList.add('sc-live');
+  return true;
  }
  /* Записи соседей (Астамур 21.12.2026: «видны все отметки всех 3 приложений»): сон и отметки Day, еда и добавки Meal, свои
     тренировки — из витрин; связь с соседом выключена — его записей бот не называет. Только читает. */
@@ -23412,7 +23427,7 @@ function dose(x){return x.q?String(x.q).replace('.',',')+(x.u?' '+x.u:''):x.u||'
    links — список переключений связи (HappyAppLinks.fromRecords), self — приложение, которое показывает ленту.
    → [{app, t:'ЧЧ:ММ' или '', e?, kind:'mark'|'meal'|'supplement'|'workout', title, sub?, pills?}] по времени; без времени — в конце. */
 function day(date,src,links,self){
- var out=[],S=src||{},L=root.HappyAppLinks;
+ var out=[],S=src||{},L=root.HappyAppLinks,W=WORDS[lang()];
  function on(app,t){return app===self||!L||!Array.isArray(links)||L.eventOn(links,self,app,date,t||null)}
  if(S.day){
   var f=Array.isArray(S.day)?feed(S.day)[date]:S.day[date];
@@ -23423,22 +23438,49 @@ function day(date,src,links,self){
   var names={},order=[];(S.meal.secs||[]).forEach(function(s){names[s.k]=s.t;order.push(s.k)});
   Object.keys(M.sec||{}).forEach(function(k){
    var s=M.sec[k];if(!s||!s.food)return;var t=hm(s.t0||s.t||s.t1);
-   if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[k]||'Приём пищи',sub:num(s.k)?Math.round(s.k)+' ккал':''});
+   if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[k]||W.meal,sub:num(s.k)?Math.round(s.k)+' '+W.kcal:''});
   });
-  (M.ev||[]).forEach(function(e){var t=hm(e.t);if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[e.s]||'Перекус',sub:num(e.k)?Math.round(e.k)+' ккал':''})});
-  supplements(M).forEach(function(x){if(on('meal',x.t))out.push({app:'meal',kind:'supplement',t:x.t||'',title:x.n,sub:'добавка'+(dose(x)?' · '+dose(x):'')})});
+  (M.ev||[]).forEach(function(e){var t=hm(e.t);if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[e.s]||W.snack,sub:num(e.k)?Math.round(e.k)+' '+W.kcal:''})});
+  supplements(M).forEach(function(x){if(on('meal',x.t))out.push({app:'meal',kind:'supplement',t:x.t||'',title:x.n,sub:W.supp+(dose(x)?' · '+dose(x):'')})});
  }
  if(S.sport){
   (S.sport||[]).forEach(function(r){
    var w=r&&r.value;if(!object(w)||typeof w.start!=='string'||w.start.slice(0,10)!==date)return;
    var t=hm(w.start.slice(11)),m=num(w.duration)&&w.duration>0?Math.round(w.duration/60):0;
-   if(on('sport',t))out.push({app:'sport',kind:'workout',t:t,e:hm(String(w.end||'').slice(11))||undefined,title:str(w.title)||'Тренировка',
-    sub:[m?m+' мин':'',num(w.energyKcal)?Math.round(w.energyKcal)+' ккал':''].filter(Boolean).join(' · ')});
+   if(on('sport',t))out.push({app:'sport',kind:'workout',t:t,e:hm(String(w.end||'').slice(11))||undefined,title:str(w.title)||W.workout,
+    sub:[m?m+' '+W.min:'',num(w.energyKcal)?Math.round(w.energyKcal)+' '+W.kcal:''].filter(Boolean).join(' · ')});
   });
  }
  out.forEach(function(x){if(!x.e)delete x.e;if(!x.sub)delete x.sub});
  return out.sort(function(a,b){var x=mins(a.t),y=mins(b.t);return (x==null?1e4:x)-(y==null?1e4:y)});
 }
+
+/* ── слова ответов на языке приложения (Астамур, 21.12.2026: «Today 21 декабря» — языки не смешивать). Язык — тот, что
+   сейчас на экране (shared/happy-i18n.js), без него русский. Термины — по глоссарию переводов (i18n/glossary.csv). */
+var WORDS={
+ ru:{today:'Сегодня',yesterday:'Вчера',dby:'Позавчера',meal:'Приём пищи',snack:'Перекус',workout:'Тренировка',supp:'добавка',min:'мин',kcal:'ккал',g:'г',p:'белки',f:'жиры',c:'углеводы',
+  off:'Связь с {app} выключена в настройках, поэтому его записей я не вижу.',allNone:'{head}: в журналах пока пусто.',all:'{head} в журналах {apps}:',
+  sleep:'{head} в Day:',sleepNone:'{head}: сна в Day не записано.',marks:'{head} в Day отмечено:',marksNone:'{head}: в Day ничего не отмечено.',
+  supps:'{head} в Meal записаны добавки:',suppsNone:'{head}: добавок в Meal не записано.',food:'{head} в Meal',foodNone:'{head}: еды в Meal не записано.',
+  sport:'{head} в Sport:',sportNone:'{head}: тренировок в Sport не записано.'},
+ en:{today:'Today',yesterday:'Yesterday',dby:'The day before yesterday',meal:'Meal',snack:'Snack',workout:'Workout',supp:'supplement',min:'min',kcal:'kcal',g:'g',p:'protein',f:'fat',c:'carbs',
+  off:'The link with {app} is off in settings, so I can\'t see its entries.',allNone:'{head}: nothing in the logs yet.',all:'{head} in the {apps} logs:',
+  sleep:'{head} in Day:',sleepNone:'{head}: no sleep logged in Day.',marks:'{head}, logged in Day:',marksNone:'{head}: nothing logged in Day.',
+  supps:'{head}, supplements logged in Meal:',suppsNone:'{head}: no supplements logged in Meal.',food:'{head} in Meal',foodNone:'{head}: no food logged in Meal.',
+  sport:'{head} in Sport:',sportNone:'{head}: no workouts logged in Sport.'},
+ de:{today:'Heute',yesterday:'Gestern',dby:'Vorgestern',meal:'Mahlzeit',snack:'Snack',workout:'Training',supp:'Supplement',min:'Min.',kcal:'kcal',g:'g',p:'Eiweiß',f:'Fett',c:'Kohlenhydrate',
+  off:'Die Verbindung mit {app} ist in den Einstellungen aus, deshalb sehe ich die Einträge dort nicht.',allNone:'{head}: noch nichts in den Journalen.',all:'{head} in den Journalen von {apps}:',
+  sleep:'{head} in Day:',sleepNone:'{head}: kein Schlaf in Day eingetragen.',marks:'{head} in Day eingetragen:',marksNone:'{head}: nichts in Day eingetragen.',
+  supps:'{head}, Supplements in Meal:',suppsNone:'{head}: keine Supplements in Meal eingetragen.',food:'{head} in Meal',foodNone:'{head}: kein Essen in Meal eingetragen.',
+  sport:'{head} in Sport:',sportNone:'{head}: kein Training in Sport eingetragen.'},
+ es:{today:'Hoy',yesterday:'Ayer',dby:'Anteayer',meal:'Comida',snack:'Tentempié',workout:'Entrenamiento',supp:'suplemento',min:'min',kcal:'kcal',g:'g',p:'proteínas',f:'grasas',c:'carbohidratos',
+  off:'La conexión con {app} está desactivada en los ajustes, así que no veo sus registros.',allNone:'{head}: aún no hay nada en los registros.',all:'{head} en los registros de {apps}:',
+  sleep:'{head} en Day:',sleepNone:'{head}: no hay sueño registrado en Day.',marks:'{head}, registrado en Day:',marksNone:'{head}: no hay nada registrado en Day.',
+  supps:'{head}, suplementos registrados en Meal:',suppsNone:'{head}: no hay suplementos registrados en Meal.',food:'{head} en Meal',foodNone:'{head}: no hay comida registrada en Meal.',
+  sport:'{head} en Sport:',sportNone:'{head}: no hay entrenamientos registrados en Sport.'}
+};
+var forced=null;   // язык ответа бота на время answer(): ctx.lang (Day отвечает на языке фразы)
+function lang(){var I=root.HappyI18n,l=forced||I&&I.lang;return WORDS[l]?l:'ru'}
 
 /* ── ответы ботов ── */
 /* темы вопросов: узкие, чтобы не перехватить запись или вопрос, на который у бота приложения есть свой ответ */
@@ -23453,9 +23495,17 @@ var TOPIC={
 var OWNER={sleep:'day',marks:'day',food:'meal',supps:'meal',sport:'sport'};
 function clean(t){return String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[?!.,;:«»"“”()]+/g,' ').replace(/\s+/g,' ').trim()}
 function when(t){return /(^|\s)позавчера(\s|$)/.test(t)?-2:/(^|\s)вчера(\s|$)/.test(t)?-1:0}
-var DAYW=['вс','пн','вт','ср','чт','пт','сб'],MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-function dateText(date,ago){var d=new Date(date+'T12:00:00Z'),s=d.getUTCDate()+' '+MON[d.getUTCMonth()];return ago===0?'Сегодня, '+s:ago===-1?'Вчера, '+s:ago===-2?'Позавчера, '+s:s}
-function line(x){return (x.t?x.t+(x.e?'–'+x.e:'')+' · ':'')+x.title+(x.sub?' — '+x.sub:'')+(x.pills&&x.pills.length?': '+x.pills.join(', '):'')}
+var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function dateText(date,ago){
+ var W=WORDS[lang()],d=new Date(date+'T12:00:00Z'),s;
+ if(lang()==='ru')s=d.getUTCDate()+' '+MON[d.getUTCMonth()];
+ else{try{s=new Intl.DateTimeFormat(lang(),{day:'numeric',month:'long',timeZone:'UTC'}).format(d)}catch(e){s=date}}
+ return ago===0?W.today+', '+s:ago===-1?W.yesterday+', '+s:ago===-2?W.dby+', '+s:s;
+}
+/* название или подпись соседа на языке приложения: словарь выпуска (shared/happy-i18n.js); своё слово человека остаётся как есть */
+function tr(x){var I=root.HappyI18n;if(lang()==='ru'||!I||typeof I.t!=='function'||!x)return x;return String(x).split(' · ').map(function(p){return I.t(p)}).join(' · ')}
+function line(x){return (x.t?x.t+(x.e?'–'+x.e:'')+' · ':'')+tr(x.title)+(x.sub?' — '+tr(x.sub):'')+(x.pills&&x.pills.length?': '+x.pills.map(tr).join(', '):'')}
+function say(key,o){var w=WORDS[lang()][key];return w.replace(/\{(\w+)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
 /* какой вопрос: тема и день; не вопрос о записях соседей — null */
 function topicOf(text,self){
  var t=clean(text);if(!t||/\d+\s*(г|гр|грамм\S*|мл|кг|шт\S*|раз|подход\S*)(\s|$)/.test(t))return null;
@@ -23467,44 +23517,210 @@ function topicOf(text,self){
 /* ctx — {self:'day'|'meal'|'sport', today:'ГГГГ-ММ-ДД', events(дата) → лента дня (day() выше), linked(app) → связь включена}
    → {title, lines:[строки]} или null — вопрос не о записях соседей */
 function answer(text,ctx){
- var c=ctx||{},q=topicOf(text,c.self);if(!q||!validDate(c.today)||typeof c.events!=='function')return null;
+ var c=ctx||{};forced=WORDS[c.lang]?c.lang:null;
+ try{return answer0(text,c)}finally{forced=null}
+}
+function answer0(text,c){
+ var q=topicOf(text,c.self);if(!q||!validDate(c.today)||typeof c.events!=='function')return null;
  var date=shift(c.today,q.ago),head=dateText(date,q.ago),owner=OWNER[q.topic];
- if(owner&&typeof c.linked==='function'&&!c.linked(owner))return {title:'Связь с '+NAME[owner]+' выключена в настройках, поэтому его записей я не вижу.',lines:[]};
+ if(owner&&typeof c.linked==='function'&&!c.linked(owner))return {title:say('off',{app:NAME[owner]}),lines:[]};
  var ev=c.events(date)||[],pick;
  if(q.topic==='all'){
   pick=ev;
-  if(!pick.length)return {title:head+': в журналах пока пусто.',lines:[]};
-  return {title:head+' в журналах '+APPS.filter(function(a){return a===c.self||pick.some(function(x){return x.app===a})}).map(function(a){return NAME[a]}).join(', ')+':',
+  if(!pick.length)return {title:say('allNone',{head:head}),lines:[]};
+  return {title:say('all',{head:head,apps:APPS.filter(function(a){return a===c.self||pick.some(function(x){return x.app===a})}).map(function(a){return NAME[a]}).join(', ')}),
    lines:pick.map(function(x){return line(x)+(x.app!==c.self?' ('+NAME[x.app]+')':'')})};
  }
  if(q.topic==='sleep'){
   pick=ev.filter(function(x){return x.app==='day'&&(/^подъ[её]м$/i.test(x.title)||/(^|\s)сон(\s|$)/i.test(x.sub||'')||/(^|\s)сон/i.test(x.title))});
-  return pick.length?{title:head+' в Day:',lines:pick.map(line)}:{title:head+': сна в Day не записано.',lines:[]};
+  return pick.length?{title:say('sleep',{head:head}),lines:pick.map(line)}:{title:say('sleepNone',{head:head}),lines:[]};
  }
  if(q.topic==='marks'){
   pick=ev.filter(function(x){return x.app==='day'});
-  return pick.length?{title:head+' в Day отмечено:',lines:pick.map(line)}:{title:head+': в Day ничего не отмечено.',lines:[]};
+  return pick.length?{title:say('marks',{head:head}),lines:pick.map(line)}:{title:say('marksNone',{head:head}),lines:[]};
  }
  if(q.topic==='supps'){
   pick=ev.filter(function(x){return x.kind==='supplement'});
-  return pick.length?{title:head+' в Meal записаны добавки:',lines:pick.map(line)}:{title:head+': добавок в Meal не записано.',lines:[]};
+  return pick.length?{title:say('supps',{head:head}),lines:pick.map(line)}:{title:say('suppsNone',{head:head}),lines:[]};
  }
  if(q.topic==='food'){
   pick=ev.filter(function(x){return x.kind==='meal'});
-  if(!pick.length)return {title:head+': еды в Meal не записано.',lines:[]};
-  var day=c.mealDay&&c.mealDay(date),tot=day&&num(day.k)?[Math.round(day.k)+' ккал',num(day.p)?'белки '+Math.round(day.p)+' г':'',num(day.f)?'жиры '+Math.round(day.f)+' г':'',num(day.c)?'углеводы '+Math.round(day.c)+' г':''].filter(Boolean).join(', '):'';
-  return {title:head+' в Meal'+(tot?': '+tot+'.':':'),lines:pick.map(line)};
+  if(!pick.length)return {title:say('foodNone',{head:head}),lines:[]};
+  var W=WORDS[lang()],day=c.mealDay&&c.mealDay(date),tot=day&&num(day.k)?[Math.round(day.k)+' '+W.kcal,num(day.p)?W.p+' '+Math.round(day.p)+' '+W.g:'',num(day.f)?W.f+' '+Math.round(day.f)+' '+W.g:'',num(day.c)?W.c+' '+Math.round(day.c)+' '+W.g:''].filter(Boolean).join(', '):'';
+  return {title:say('food',{head:head})+(tot?': '+tot+'.':':'),lines:pick.map(line)};
  }
  if(q.topic==='sport'){
   pick=ev.filter(function(x){return x.kind==='workout'});
-  return pick.length?{title:head+' в Sport:',lines:pick.map(line)}:{title:head+': тренировок в Sport не записано.',lines:[]};
+  return pick.length?{title:say('sport',{head:head}),lines:pick.map(line)}:{title:say('sportNone',{head:head}),lines:[]};
  }
  return null;
 }
 
-var api={FORMAT:FORMAT,DOC:DOC,DAYS:DAYS,event:event,dayRecord:dayRecord,feed:feed,supplementsOut:supplementsOut,supplements:supplements,day:day,answer:answer,topicOf:topicOf};
+var api={WORDS:WORDS,FORMAT:FORMAT,DOC:DOC,DAYS:DAYS,event:event,dayRecord:dayRecord,feed:feed,supplementsOut:supplementsOut,supplements:supplements,day:day,answer:answer,topicOf:topicOf};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.HappyJournal=api;
+})(typeof window!=='undefined'?window:globalThis);
+
+/* Знания правил и вопросы, которых правила не знают (Астамур, 21.12.2026). Общий файл Day, Meal и Sport.
+ *
+ * Его слова: «как недосып влияет на качество тренировки — это, в принципе, ответ известный. Поэтому это наша тема»;
+ * «на такие подхваты, где у нас нету знаний, хайку отправить… мы должны собирать эти все вопросы-ответы и потом отрабатывать их».
+ *
+ * 1. answer(text) — ответ правил из своих знаний: сон и тренировка, сон и аппетит, сон и самочувствие, сколько спать.
+ *    Тексты — по обзорам исследований (источники в ответе), без диагнозов, лекарств и «иди к врачу» (его правило 21.12.2026:
+ *    специалист — только если человек сам спросил о лечении). Про боль, таблетки, бессонницу, детей и беременность знания
+ *    молчат: эти фразы остаются своим правилам приложения.
+ * 2. isQuestion(text) — фраза спрашивает, а не рассказывает. Бот, который не нашёл ответа в правилах, такую фразу
+ *    не пишет в записи.
+ * 3. gap(text, app, show) — вопрос, которого правила не знают. Записи нет. Если страница дала модель (window.HappyKnowModel —
+ *    в лаборатории это scripts/lab/lab-ask.js; на сайте модель позовётся после экрана согласия на ИИ), бот сначала говорит
+ *    «Ищу ответ…», потом show() кладёт ответ модели. Нет модели — бот честно говорит, что пока не знает.
+ *    Каждый такой вопрос и ответ уходит в window.HappyKnowLog, если страница его дала (лаборатория пишет в базу страницы,
+ *    Claude потом переносит частые вопросы в знания правил).
+ * Ничего не пишет в записи и не читает их. — Claude · 21.12.2026 */
+(function(root){
+'use strict';
+var FORMAT=1;
+function norm(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е').replace(/[«»"“”'.,!?;:()…]+/g,' ').replace(/\s[-—–]+\s/g,' ').replace(/\s+/g,' ').trim()}
+function has(re,t){return re.test(' '+t+' ')}
+
+/* ── вопрос или рассказ ── */
+var LEAD=/^(как|почему|зачем|отчего|откуда|что|чем|какой|какая|какое|какие|каким|какую|сколько|когда|где|куда|правда|разве|можно|нельзя|нужно|надо|стоит|влияет|вредно|полезно|бывает|есть ли|а как|а почему|а что|а сколько|а можно|а если|и как|и что|скажи|подскажи|объясни|расскажи)( |$)/;
+var NOT_ASK=/^(как обычно|как всегда|как и вчера|как вчера|как раньше|что-то|что то|когда-то|когда то|где-то|где то|сколько-то|чем-то)( |$)|^когда (не )?[а-я]+(л|ла|ли|лся|лась|лись)( |$)|^как (не )?[а-я]+(л|ла|ли|лся|лась|лись)( |$)|^где [а-я]+(л|ла|ли)( |$)/;
+/* strict — по вопросительному слову в начале или «?» вместе с «ли», «влияет», «почему» (Meal: «чай с сахаром?» и
+   «плохо спал, устал?» — это могут быть записи с переспросом) */
+function isQuestion(text,strict){
+ var raw=String(text||'').trim(),t=norm(raw);
+ if(!t)return false;
+ if(NOT_ASK.test(t))return false;
+ if(/\?\s*$/.test(raw)&&(!strict||has(/ (ли|влияет|влияют|влияние|почему|зачем|отчего) /,t)))return true;
+ var soft=/^(можно|нельзя|нужно|надо|стоит|правда|вредно|полезно|бывает)( |$)/.test(t);
+ if(soft&&!has(/ (ли|разве) /,t))return false;   // «надо поспать перед тренировкой», «правда не выспался» — рассказ
+ return LEAD.test(t)||has(/ (ли|разве) /,t)&&/^(можно|нужно|надо|стоит|влияет|вредно|полезно|правда|нормально|плохо|хорошо|бывает|опасно|важно)/.test(t);
+}
+
+/* ── знания правил ── */
+var SRC={
+ craven:{t:'Craven et al., Sports Medicine, 2022',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC9584849/'},
+ khatib:{t:'Al Khatib et al., European Journal of Clinical Nutrition, 2017',url:'https://www.nature.com/articles/ejcn2016201'},
+ spiegel:{t:'Spiegel et al., Annals of Internal Medicine, 2004',url:'https://pubmed.ncbi.nlm.nih.gov/15583226/'},
+ pilcher:{t:'Pilcher & Huffcutt, Sleep, 1996',url:'https://pubmed.ncbi.nlm.nih.gov/8776790/'},
+ watson:{t:'Watson et al., Sleep, 2015',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/'}
+};
+/* Тексты на языке приложения (как в shared/happy-journal.js): ru, en, de, es. Понимает бот пока только русские фразы. */
+var TOPICS=[
+ {k:'sleep_train',src:['craven'],t:{
+  ru:['Недосып и тренировка',['После короткой ночи результат в среднем ниже, примерно на 7–8%. Сильнее всего страдают упражнения на технику и точность.',
+   'Чем дольше ты на ногах перед тренировкой, тем заметнее спад: вечером после недосыпа хуже, чем утром.',
+   'Если не выспался, авторы обзора советуют тренироваться утром.']],
+  en:['Short sleep and workouts',['After a short night, performance drops by about 7–8% on average. Skill and accuracy drills suffer most.',
+   'The longer you’ve been awake before a workout, the bigger the drop: an evening workout after poor sleep goes worse than a morning one.',
+   'If you slept badly, the review’s authors suggest working out in the morning.']],
+  de:['Schlafmangel und Training',['Nach einer kurzen Nacht sinkt die Leistung im Schnitt um etwa 7–8 %. Am stärksten leiden Technik- und Präzisionsübungen.',
+   'Je länger du vor dem Training schon wach bist, desto deutlicher der Abfall: Abends nach wenig Schlaf geht es schlechter als morgens.',
+   'Wenn du schlecht geschlafen hast, raten die Autoren der Übersichtsarbeit, morgens zu trainieren.']],
+  es:['Dormir poco y entrenar',['Tras una noche corta, el rendimiento baja de media un 7–8 %. Lo que más sufre son los ejercicios de técnica y precisión.',
+   'Cuanto más tiempo llevas despierto antes de entrenar, mayor es la caída: por la tarde, tras dormir poco, va peor que por la mañana.',
+   'Si has dormido mal, los autores de la revisión aconsejan entrenar por la mañana.']]}},
+ {k:'sleep_food',src:['khatib','spiegel'],t:{
+  ru:['Недосып и аппетит',['Когда мало спишь, сильнее хочется есть, особенно сладкого и мучного: гормона голода становится больше, гормона сытости меньше.',
+   'В опытах после короткой ночи люди съедали в среднем на 385 ккал больше, а тратили столько же.',
+   'Так что лишний голод после плохой ночи — обычное дело, а не слабая воля.']],
+  en:['Short sleep and appetite',['When you sleep little, you feel hungrier, especially for sweets and starchy food: the hunger hormone goes up and the fullness hormone goes down.',
+   'In studies, people ate about 385 kcal more on average after a short night, while burning the same.',
+   'So extra hunger after a bad night is normal, not a lack of willpower.']],
+  de:['Schlafmangel und Appetit',['Wenn du wenig schläfst, hast du mehr Hunger, besonders auf Süßes und Stärkehaltiges wie Brot und Nudeln: Das Hungerhormon steigt, das Sättigungshormon sinkt.',
+   'In Studien aßen Menschen nach einer kurzen Nacht im Schnitt 385 kcal mehr und verbrauchten gleich viel.',
+   'Mehr Hunger nach einer schlechten Nacht ist also normal und kein Mangel an Willenskraft.']],
+  es:['Dormir poco y apetito',['Cuando duermes poco, tienes más hambre, sobre todo de dulces y harinas: sube la hormona del hambre y baja la de la saciedad.',
+   'En los estudios, tras una noche corta la gente comía de media 385 kcal más y gastaba lo mismo.',
+   'Así que el hambre extra después de una mala noche es normal, no falta de voluntad.']]}},
+ {k:'sleep_mood',src:['pilcher'],t:{
+  ru:['Недосып и самочувствие',['Недосып сильнее всего бьёт по настроению, меньше — по вниманию и движениям.']],
+  en:['Short sleep and how you feel',['Short sleep hits mood hardest, and attention and movement less.']],
+  de:['Schlafmangel und Befinden',['Schlafmangel trifft die Stimmung am stärksten, Aufmerksamkeit und Bewegung weniger.']],
+  es:['Dormir poco y cómo te sientes',['La falta de sueño afecta sobre todo al ánimo, y menos a la atención y al movimiento.']]}},
+ {k:'sleep_hours',src:['watson'],t:{
+  ru:['Сколько спать',['Взрослым советуют спать 7 часов и больше, и так регулярно.',
+   'Больше 9 часов может подойти молодым, после долгого недосыпа или во время болезни.']],
+  en:['How much sleep you need',['Adults are advised to sleep 7 hours or more, on a regular basis.',
+   'Young adults, people catching up on lost sleep or those who are ill may do well with more than 9 hours.']],
+  de:['Wie viel Schlaf du brauchst',['Erwachsenen wird empfohlen, regelmäßig 7 Stunden oder mehr zu schlafen.',
+   'Junge Erwachsene, Menschen nach längerem Schlafmangel oder bei Krankheit kann auch mehr als 9 Stunden guttun.']],
+  es:['Cuánto dormir',['A los adultos se les aconseja dormir 7 horas o más, de forma habitual.',
+   'Los adultos jóvenes, quien recupera sueño atrasado o quien está enfermo pueden necesitar más de 9 horas.']]}}
+];
+var SLEEP=/ (сон|сна|сну|сном|сне|спать|спишь|поспать|поспал\S*|выспа\S*|выспл\S*|высып\S*|недосып\S*|недоспа\S*|не ?досыпа\S*|бессонн(ой|ая|ую|ые|ых) ноч\S*|ночь без сна|мало сплю|мало спал\S*|плохо сплю|плохо спал\S*|не ?спал\S*|сплю|ночной сон) /;
+var TRAIN=/ (тренир\S*|трениров\S*|зал|в зал|спорт\S*|бег|бега|бегать|пробежк\S*|сил[аеуы]|силов\S*|выносливост\S*|нагрузк\S*|упражнен\S*|подход\S*|качалк\S*|соревнован\S*|результат\S*|мышц\S*|кардио|заниматься|позаниматься|качаться) /;
+var FOOD=/ (аппетит\S*|голод\S*|хочется есть|хочу есть|тянет на|сладк\S*|мучн\S*|переед\S*|жор|жрать|калори\S*|ккал|худе\S*|похуд\S*|вес|веса|весе|набор веса|набираю|еда|еды|есть больше|ем больше) /;
+var MOOD=/ (настроени\S*|самочувстви\S*|раздраж\S*|злюсь|злой|концентрац\S*|внимани\S*|соображ\S*|реакци\S*|энерги\S*|бодр\S*|устал\S*|усталост\S*|сонлив\S*|работоспособн\S*|памят\S*|чувствую себя|состояни\S*) /;
+var HOURS=/ (сколько (нужно |надо |часов |должен |стоит )*спать|сколько часов сна|норма сна|норму сна|сколько сна|достаточно ли (спать|сна)|хватает ли сна|сколько нужно сна) /;
+var OUTSIDE=/ (болит|боль|боли|болел\S*|кружит\S*|головокруж\S*|тошн\S*|обморок\S*|давлени\S*|сердц\S*|сердеч\S*|таблет\S*|лекарств\S*|снотворн\S*|мелатонин\S*|бессонниц\S*|апноэ|храп\S*|беремен\S*|ребен\S*|ребён\S*|детей|детям|ребенку|депресс\S*|умереть|суицид\S*) /;
+var MINE=/ (я|мой|моя|мое|моё|мои|моего|моей|моему|моих|мне|меня|у меня) /;
+function topicOf(text){
+ var t=norm(text);
+ if(!t||!isQuestion(text,true)||has(OUTSIDE,t))return null;   // знания — только на вопрос с вопросительным словом («плохо спал, устал?» — запись)
+ /* «как я спал», «сколько часов сна у меня было» — о своих записях: это вопрос журналу и правилам приложения */
+ if(has(MINE,t)&&!has(TRAIN,t)&&!has(FOOD,t)&&!has(MOOD,t))return null;
+ /* обратная связь — «как тренировка (еда, кофе) влияет на сон», «полезно ли спать после еды»: это не про недосып */
+ if(has(/ (влияет|влияют|действует|действуют|сказывается|сказываются) на (сон|сна|засыпание|качество сна) | спать (после|перед) | на (сон|засыпание|качество сна) $/,t)||/^что (влияет|мешает|помогает) /.test(t))return null;
+ if(has(HOURS,t))return TOPICS[3];
+ if(!has(SLEEP,t))return null;
+ if(has(TRAIN,t))return TOPICS[0];
+ if(has(FOOD,t))return TOPICS[1];
+ if(has(MOOD,t))return TOPICS[2];
+ if(/^(как|что) (влияет|делает|будет) /.test(t)||has(/ (влияет|влияние|последстви\S*|чем (вреден|опасен|плох)) /,t))return TOPICS[2];
+ return null;
+}
+/* язык ответа: forced — когда приложение отвечает на языке фразы (Day: русская фраза — русский ответ), иначе язык экрана */
+function lang(forced){var I=root.HappyI18n,l=forced||I&&I.lang;return /^(ru|en|de|es)$/.test(l||'')?l:'ru'}
+function answer(text,app,forced){
+ var k=topicOf(text);if(!k)return null;var L=lang(forced),x=k.t[L];
+ var out={topic:k.k,title:x[0],lines:x[1].slice(),sources:k.src.map(function(s){return SRC[s]}),sourcesWord:SAY[L].sources};
+ log({app:app||null,q:String(text||'').slice(0,500),topic:k.k,by:'rules',a:k.t.ru[0]});
+ return out;
+}
+/* «как недосып влияет на тренировку у меня» в Day — это «Связи» по записям человека: правила Day спрашивают об этом сами */
+/* о своих записях или продолжение прежнего вопроса («а за февраль?», «а нога?») — это правилам приложения, не модели */
+var RECORDS=/ (за (эту |прошлую |ту |всю )?(неделю|месяц|год|день|сутки|всё время|все время|январь|февраль|март|апрель|май|июнь|июль|август|сентябрь|октябрь|ноябрь|декабрь|\d+ (дн\S*|недел\S*|месяц\S*))|в среднем|последний раз|в последний раз|когда последний|сколько раз|как часто) /;
+function personal(text){var t=norm(text);if(has(RECORDS,t)||/^(а|и) /.test(t)&&t.split(' ').length<=4)return true;return has(/ (у меня|мой|моя|моё|мое|мои|моих|моим|в моих|по моим|по записям|в записях|в дневнике) /,t)||/^(а |и )?(как|сколько|когда|во сколько|что|где|чем|какой|какая|какие|какое) (я|мне|меня)( |$)/.test(t)}
+
+/* ── вопрос вне знаний правил ── */
+var SAY={
+ ru:{kept:'В дневник ничего не записал.',wait:'Ищу ответ…',none:'Этого я пока не знаю. Ничего не записал.',failed:'Ответ найти не получилось. Ничего не записал.',
+  note:'Ответ подобрал ИИ: правила этого ещё не знают. В записи ничего не добавил.',sources:'Источники'},
+ en:{kept:'Nothing logged in the diary.',wait:'Looking for an answer…',none:'I don’t know this yet. Didn’t log anything.',failed:'Couldn’t find an answer. Didn’t log anything.',
+  note:'AI picked this answer: the rules don’t know it yet. Nothing was added to your entries.',sources:'Sources'},
+ de:{kept:'Nichts ins Tagebuch eingetragen.',wait:'Ich suche eine Antwort…',none:'Das weiß ich noch nicht. Nichts eingetragen.',failed:'Keine Antwort gefunden. Nichts eingetragen.',
+  note:'Diese Antwort hat eine KI herausgesucht: Die Regeln kennen sie noch nicht. Nichts wurde eingetragen.',sources:'Quellen'},
+ es:{kept:'No he registrado nada en el diario.',wait:'Buscando una respuesta…',none:'Todavía no lo sé. No he registrado nada.',failed:'No he encontrado respuesta. No he registrado nada.',
+  note:'Esta respuesta la eligió una IA: las reglas aún no la conocen. No se añadió nada a tus registros.',sources:'Fuentes'}
+};
+function log(e){
+ var f=root.HappyKnowLog;if(typeof f!=='function')return;
+ try{f(Object.assign({at:new Date().toISOString(),format:FORMAT},e))}catch(x){}
+}
+/* show(reply) кладёт ответ модели на место «Ищу ответ…»: reply = {lines,sources,note}. Возвращает ответ, который бот
+   показывает сразу: {lines,wait}. Ответ модели — только текст: приложение вставляет его как текст, не как разметку. */
+function gap(text,app,show,forced){
+ var q=String(text||'').trim().slice(0,500),model=root.HappyKnowModel;
+ var L=lang(forced),W=SAY[L];
+ if(typeof model!=='function'){log({app:app,q:q,by:'none'});return {lines:[W.none],wait:false}}
+  Promise.resolve().then(function(){return model(q,app,L)}).then(function(r){
+  r=r||{};var a=String(r.text||'').trim();
+  if(!a){log({app:app,q:q,by:'model',a:'',err:'empty',model:r.model||''});show&&show({lines:[W.failed],sources:[],note:''});return}
+  var src=(r.sources||[]).filter(function(x){return x&&/^https:\/\//.test(String(x.url||''))}).slice(0,3).map(function(x){return {t:String(x.title||x.url).slice(0,160),url:String(x.url)}});
+  log({app:app,q:q,by:'model',a:a.slice(0,2000),model:r.model||'',sources:src});
+  show&&show({lines:a.split(/\n+/).map(function(s){return s.trim()}).filter(Boolean).slice(0,6),sources:src,sourcesWord:W.sources,note:W.note});
+ },function(e){
+  log({app:app,q:q,by:'model',a:'',err:String(e&&(e.code||e.message)||e).slice(0,200)});
+  show&&show({lines:[W.failed],sources:[],note:''});
+ });
+ return {lines:[W.wait],wait:true};
+}
+var api={FORMAT:FORMAT,isQuestion:isQuestion,answer:answer,topicOf:function(t){var k=topicOf(t);return k?k.k:null},personal:personal,gap:gap,lang:lang,SAY:SAY,TOPICS:TOPICS,SOURCES:SRC};
+if(typeof module==='object'&&module.exports)module.exports=api;
+root.HappyKnow=api;
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Happy: основа экранов аккаунта, профиля и целей — общая для Day, Meal и Sport.

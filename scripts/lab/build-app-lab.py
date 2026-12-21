@@ -11,6 +11,9 @@
 Слово --sample-journal добавляет пример записей двух других приложений (scripts/lab/sample-journal.js): отметки и сон Day,
 еда и добавки Meal, тренировка Sport за сегодня и вчера — для ленты журнала и ответов бота. Тоже только в лабораторной копии.
 
+Лаборатория открывается по-русски, пока язык не выбран (scripts/lab/lang-ru.js), и отдаёт вопросы, которых бот не знает,
+модели страницы claude.ai с журналом bot_questions (scripts/lab/lab-ask.js; не в пробной копии для сайта). 21.12.2026.
+
 Слово --keyboard-badge добавляет плашку с цифрами клавиатуры (scripts/lab/keyboard-badge.js) — для пробы на iPhone.
 
 Слово --site-trial делает из лаборатории пробную копию для сайта amurio.app (scripts/lab/site-trial.js): её кладут
@@ -52,8 +55,11 @@ for part in parts:
     if os.path.exists(os.path.join(src, part)):
         shutil.copytree(os.path.join(src, part), os.path.join(out, part))
 shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'app-autologin.js'), os.path.join(out, 'lab', 'app-autologin.js'))
-if app == 'day':   # лаборатория Day по-русски, пока язык не выбран (Астамур, 21.12.2026)
-    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'lang-ru.js'), os.path.join(out, 'lab', 'lang-ru.js'))
+# Лаборатории Day, Meal и Sport по-русски, пока язык не выбран (Астамур, 21.12.2026). Вопросы вне знаний бота — к модели
+# страницы и в журнал bot_questions (scripts/lab/lab-ask.js, Астамур 21.12.2026). Обе вещи — не в пробной копии для сайта.
+shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'lang-ru.js'), os.path.join(out, 'lab', 'lang-ru.js'))
+if not trial:
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'lab-ask.js'), os.path.join(out, 'lab', 'lab-ask.js'))
 if sample:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-measurements.js'), os.path.join(out, 'lab', 'sample-measurements.js'))
 if journal:
@@ -151,7 +157,8 @@ page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()
 tag = '<script src="../lab/happy-lab-server.js"></script>'
 assert s.count(tag) == 1, 'в странице нет поддельного сервера лаборатории'
-s = s.replace(tag, tag + ('\n<script src="../lab/lang-ru.js"></script>' if app == 'day' else '')
+s = s.replace(tag, tag + '\n<script src="../lab/lang-ru.js"></script>'
+              + ('\n<script src="../lab/lab-ask.js"></script>' if not trial else '')
               + '\n<script src="../lab/app-autologin.js" defer></script>'
               + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
               + ('\n<script src="../lab/sample-journal.js" defer></script>' if journal else '')

@@ -1159,7 +1159,7 @@
   }
   function knowGap(original, quiet) {
     const K = window.HappyKnow;
-    if (!K || !K.isQuestion(original) || K.personal(original)) return false;
+    if (!K || !K.isQuestion(original, true) || K.personal(original)) return false;
     if (quiet && typeof window.HappyKnowModel !== 'function') return false;
     let box = null;
     const first = K.gap(original, 'day', r => {
@@ -1516,8 +1516,8 @@
         // Явный вопрос о «Связях» про то, чего у человека нет: бот сказал это прямо и дал его шкалы или отметки.
       } else if (!scalesOnly && !selected && salvage(original)) {
         // Факт внутри фразы с лишними словами — записан по короткой фразе.
-      } else if (!scalesOnly && !selected && knowGap(original)) {
-        // Вопрос, а не рассказ (21.12.2026): в дневник не предлагаем; ответ модели или «пока не знаю».
+      } else if (!scalesOnly && !selected && knowGap(original, true)) {
+        // Вопрос, а не рассказ (21.12.2026): при модели страницы — её ответ, в дневник не предлагаем; без модели — как раньше.
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
