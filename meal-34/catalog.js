@@ -69,7 +69,15 @@ function coverage(items,key){
  var known=0,missing=0;(items||[]).forEach(i=>{if(!(i.g>0))return;var f=P.forItem(i,root.FOODS,root.DB);if(P.value(f,key,root.blsVal)==null)missing++;else known++});return {known:known,missing:missing};
 }
 function totalText(items,key,v){var c=coverage(items,key);return c.missing?(c.known?root.fmt(v):'—'):root.fmt(v)}   // Meal 28: без «≥» — сумма известных значений, как в прототипе
-function matches(f,q){var query=norm(q),hay=norm(Object.values(f.names||{ru:f.n}).join(' ')+' '+(f.w||[]).join(' ')+' '+(Array.isArray(f.aliases)?f.aliases.join(' '):''));var hit=root.MealSources&&root.MealSources.textHit?root.MealSources.textHit:function(t,h){return h.includes(t)};return query.split(/\s+/).filter(Boolean).every(t=>hit(t,hay))}   // 16.12.2026: слово — с начала слова, «нут» ≠ «внутренняя»
+/* 21.12.2026, ускорение поиска (шаг 4): строка для поиска у продукта собиралась заново на каждую букву для всех ~20 тыс.
+   продуктов. Теперь она запоминается у самого продукта и собирается заново, только если поменялись название, имена,
+   слова или синонимы. */
+var HAY=new WeakMap();
+function hayOf(f){var h=HAY.get(f),names=f.names||null,ru=names?(names.ru+'\u0001'+names.en+'\u0001'+names.ja):f.n;
+ if(h&&h.names===names&&h.ru===ru&&h.n===f.n&&h.w===f.w&&h.wl===(f.w||[]).length&&h.a===f.aliases)return h.hay;
+ var hay=norm(Object.values(names||{ru:f.n}).join(' ')+' '+(f.w||[]).join(' ')+' '+(Array.isArray(f.aliases)?f.aliases.join(' '):''));
+ HAY.set(f,{names:names,ru:ru,n:f.n,w:f.w,wl:(f.w||[]).length,a:f.aliases,hay:hay});return hay}
+function matches(f,q){var query=norm(q),hay=hayOf(f);var hit=root.MealSources&&root.MealSources.textHit?root.MealSources.textHit:function(t,h){return h.includes(t)};return query.split(/\s+/).filter(Boolean).every(t=>hit(t,hay))}   // 16.12.2026: слово — с начала слова, «нут» ≠ «внутренняя»
 function search(q,list){
  if(!norm(q))return [];
  return list.filter(f=>f.catalogSource&&(!root.MealSources||root.MealSources.available(root.DB,f))&&matches(f,q)).sort((a,b)=>Number(norm(name(b))===norm(q))-Number(norm(name(a))===norm(q))).slice(0,30);
@@ -170,6 +178,21 @@ function renderSettings(){
  carousel.addEventListener('keydown',function(ev){if(ev.target!==carousel)return;var i=index();if(ev.key==='ArrowRight')to(i+1);else if(ev.key==='ArrowLeft')to(i-1);else if(ev.key==='Home')to(0);else if(ev.key==='End')to(slides.length-1);else return;ev.preventDefault();});
  if(off)off.refresh();
 }
+/* 21.12.2026, ускорение (шаг 5, его «Все 7 шагов»): каждый каталог после загрузки пересобирал весь список поиска
+   (~25 тыс. продуктов) и перерисовывал экран — до девяти раз подряд при открытии. Теперь пересборка одна на все каталоги,
+   что пришли подряд: ждём, пока очередь разбора каталогов опустеет (не дольше 2,5 с), и пересобираем один раз. */
+var soon=null;
+function refreshSoon(){
+ if(soon)return soon;
+ return soon=(async()=>{
+  var started=Date.now();
+  await new Promise(r=>setTimeout(r,60));
+  while(root.HappyFoodLibraries&&root.HappyFoodLibraries.busy&&root.HappyFoodLibraries.busy()&&Date.now()-started<2500)await new Promise(r=>setTimeout(r,120));
+  soon=null;
+  if(root.rebuildLib)root.rebuildLib();if(root.renderAll)root.renderAll();if(root.paintFind&&root.FIND)root.paintFind();renderSettings();
+ })();
+}
+root.MealRefreshSoon=refreshSoon;
 async function load(){
  state='loading';renderSettings();
  if(root.MealUSDA)root.MealUSDA.load();
@@ -179,7 +202,7 @@ async function load(){
  if(root.MealKfct)root.MealKfct.load();
  if(root.MealCiqual)root.MealCiqual.load();
  if(root.MealCofid)root.MealCofid.load();
- try{ingest(await root.HappyFoodLibraries.getJson('mext'));addRecipes();root.rebuildLib();if(root.renderAll)root.renderAll();if(root.paintFind&&root.FIND)root.paintFind()}
+ try{ingest(await root.HappyFoodLibraries.getJson('mext'));addRecipes();await refreshSoon()}
  catch(e){state='fail'}renderSettings();
 }
 /* Explicit, editable sample recipes. Cooked rice mass is used; no hidden cooking yield. */

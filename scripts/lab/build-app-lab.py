@@ -8,6 +8,12 @@
 Четвёртое слово --sample-measurements добавляет в лабораторию пример замеров тела (scripts/lab/sample-measurements.js):
 таблица замеров открывается сразу с историей. Тоже только в лабораторной копии.
 
+Слово --sample-journal добавляет пример записей двух других приложений (scripts/lab/sample-journal.js): отметки и сон Day,
+еда и добавки Meal, тренировка Sport за сегодня и вчера — для ленты журнала и ответов бота. Тоже только в лабораторной копии.
+
+Лаборатория открывается по-русски, пока язык не выбран (scripts/lab/lang-ru.js), и отдаёт вопросы, которых бот не знает,
+модели страницы claude.ai с журналом bot_questions (scripts/lab/lab-ask.js; не в пробной копии для сайта). 21.12.2026.
+
 Слово --keyboard-badge добавляет плашку с цифрами клавиатуры (scripts/lab/keyboard-badge.js) — для пробы на iPhone.
 
 Слово --site-trial делает из лаборатории пробную копию для сайта amurio.app (scripts/lab/site-trial.js): её кладут
@@ -19,6 +25,10 @@
 Слово --haiku (только вместе с --site-trial, только Meal) отправляет фразы чата к языковой модели (scripts/lab/haiku-chat.js):
 модель возвращает разбор, записывает бот приложения в придуманный дневник. Для вызова модели копия берёт временный пропуск
 настоящего входа Meal на этом устройстве — до отделения памяти, только его и только для чтения (просьба Астамура 05.12.2026).
+
+Лаборатория Day (не --site-trial) сама пишет фразы чата дня, ответы бота и нажатые кнопки в базу своей страницы
+на claude.ai (scripts/lab/day-turns-cloud.js, коллекция day_turns, 30 дней): Claude читает их оттуда, как журнал Meal.
+Без базы (не claude.ai) скрипт молчит. «Да» Астамура 16.12.2026.
 
 Решение Астамура 17.11.2026: в лаборатории — одно приложение, без выбора из трёх и без входа руками.
 
@@ -33,6 +43,7 @@ import datetime, hashlib, json, os, re, shutil, subprocess, sys
 NAMES = {'day': 'Day', 'meal': 'Meal', 'sport': 'Sport'}
 app, src, out = sys.argv[1], sys.argv[2], sys.argv[3]
 sample = '--sample-measurements' in sys.argv[4:]
+journal = '--sample-journal' in sys.argv[4:]
 badge = '--keyboard-badge' in sys.argv[4:]
 trial = '--site-trial' in sys.argv[4:]
 haiku = '--haiku' in sys.argv[4:]
@@ -48,8 +59,15 @@ for part in parts:
     if os.path.exists(os.path.join(src, part)):
         shutil.copytree(os.path.join(src, part), os.path.join(out, part))
 shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'app-autologin.js'), os.path.join(out, 'lab', 'app-autologin.js'))
+# Лаборатории Day, Meal и Sport по-русски, пока язык не выбран (Астамур, 21.12.2026). Вопросы вне знаний бота — к модели
+# страницы и в журнал bot_questions (scripts/lab/lab-ask.js, Астамур 21.12.2026). Обе вещи — не в пробной копии для сайта.
+shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'lang-ru.js'), os.path.join(out, 'lab', 'lang-ru.js'))
+if not trial:
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'lab-ask.js'), os.path.join(out, 'lab', 'lab-ask.js'))
 if sample:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-measurements.js'), os.path.join(out, 'lab', 'sample-measurements.js'))
+if journal:
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'sample-journal.js'), os.path.join(out, 'lab', 'sample-journal.js'))
 if haiku:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'haiku-chat.js'), os.path.join(out, 'lab', 'haiku-chat.js'))
     # в копии с Haiku придуманных диктовок шортката нет: в чате они мешали (Астамур 06.12.2026)
@@ -59,6 +77,10 @@ if haiku:
     assert t.count(a) == 1 and t.count(b) == 1, 'в поддельном сервере нет придуманных диктовок'
     t = t.replace(a, "(function(){var n=0,").replace(b, "if(!mi.lab){mi.on=0;")
     open(srv, 'w', encoding='utf-8').write(t)
+# Day: фразы чата дня — в облако страницы лаборатории на claude.ai (scripts/lab/day-turns-cloud.js, «Да» Астамура 16.12.2026).
+turns = app == 'day' and not trial
+if turns:
+    shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'day-turns-cloud.js'), os.path.join(out, 'lab', 'day-turns-cloud.js'))
 if badge:
     shutil.copy2(os.path.join(repo, 'scripts', 'lab', 'keyboard-badge.js'), os.path.join(out, 'lab', 'keyboard-badge.js'))
 
@@ -143,10 +165,14 @@ page = os.path.join(out, folder, 'index.html')
 s = open(page, encoding='utf-8').read()
 tag = '<script src="../lab/happy-lab-server.js"></script>'
 assert s.count(tag) == 1, 'в странице нет поддельного сервера лаборатории'
-s = s.replace(tag, tag + '\n<script src="../lab/app-autologin.js" defer></script>'
+s = s.replace(tag, tag + '\n<script src="../lab/lang-ru.js"></script>'
+              + ('\n<script src="../lab/lab-ask.js"></script>' if not trial else '')
+              + '\n<script src="../lab/app-autologin.js" defer></script>'
               + ('\n<script src="../lab/sample-measurements.js" defer></script>' if sample else '')
+              + ('\n<script src="../lab/sample-journal.js" defer></script>' if journal else '')
               + ('\n<script src="../lab/keyboard-badge.js" defer></script>' if badge else '')
-              + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else ''))
+              + ('\n<script src="../lab/haiku-chat.js" defer></script>' if haiku else '')
+              + ('\n<script src="../lab/day-turns-cloud.js" defer></script>' if turns else ''))
 if haiku:
     # У кода чата и истории лаборатории свой выпуск, поэтому и адрес зависит от содержимого.
     for asset in ('../lab/haiku-chat.js', 'release-notes.js'):

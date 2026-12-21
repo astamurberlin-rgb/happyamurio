@@ -18,8 +18,21 @@
     if(mine||ownRu)box.setAttribute('translate','no');
     thread.append(box);thread.scrollTop=thread.scrollHeight;return box;
   }
+  /* Подсказки ответа (Астамур, 21.12.2026, макеты «Чат Day · подсказки и отмена»): кнопки — пилюли-стекло 36 под облачком,
+     не внутри него, строкой во всю ширину переписки по ширине текста; что не влезло — на новую строку. Нажал ответ —
+     его пилюли уходят: выбор (data-choice) гаснет при следующей фразе, а если нажатие переписало облачко («Отменено …»),
+     уходит вся строка. «Открыть …» и выгрузки остаются. */
   function button(box,text,action){
-    const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=action;let group=box.querySelector('.dc-options');if(!group){group=document.createElement('div');group.className='dc-options';box.append(group);}group.append(b);thread.scrollTop=thread.scrollHeight;return b;
+    const b=document.createElement('button');b.type='button';b.textContent=text;if(text==='Отменить')b.className='dc-undo';
+    let group=box.dcOptions;
+    if(!group){group=document.createElement('div');group.className='dc-options';box.dcOptions=group;box.after(group);}
+    b.onclick=(...args)=>{
+      const was=box.textContent,done=()=>{if(box.textContent!==was)group.hidden=true;};
+      const r=action(...args);
+      if(r&&typeof r.then==='function')r.then(done,done);else done();
+      return r;
+    };
+    group.append(b);thread.scrollTop=thread.scrollHeight;return b;
   }
   function ask(prompt, options, lines = []) {
     const box = bubble(prompt);
@@ -216,6 +229,104 @@
     next();
   }
 
+  /* Личные слова (more-words.js, схема Астамура 18–19.12.2026): фразу с «выпил», «принял», «отметь» бот не понял —
+     спрашивает кнопками, какой тег (лекарства и теги идущей части дня первыми), отмечает и предлагает «Запомнить?».
+     Второй такой же выбор подряд запоминается сам, с «Забыть». Общие слова («таблетку») не запоминаются. */
+  function unknownTag(date, result, sections) {
+    const said = result.said || '', W = typeof DayMyWords !== 'undefined' ? DayMyWords : null;
+    const k = W && W.keyOf(said);
+    const scope = result.location ? [result.location] : sections;
+    const rows = scope.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
+    if (!k) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    const nowKey = result.location ? null : nowSectionKey(date, sections);
+    // «выпил вечерние таблетки»: кнопки — только теги-лекарства (Астамур, 21.12.2026). Подходящих тегов нет —
+    // бот не показывает все подряд, а предлагает создать тег из сказанного, «да» или «нет» (его решение, 21.12.2026).
+    const dose = DaySpeech.clean(said).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w));
+    const medWords = DayScaleWords.tags.medicine || [];
+    const med = r => DaySpeech.clean(r.tag).split(' ').some(w => DayScaleWords.tags.genericDose.includes(w) || medWords.some(m => w.startsWith(m))) ? 1 : 0;
+    const here = r => r.section.k === nowKey ? 1 : 0;
+    const fit = dose ? rows.filter(r => med(r)) : [];
+    if (!fit.length) { offerNewTag(date, result, sections, k, nowKey); return; }
+    const order = fit.map((r, i) => ({r, i})).sort((a, b) => here(b.r) - here(a.r) || a.i - b.i).map(x => x.r);
+    const targets = new Map();
+    for (const r of order) { if (!targets.has(r.tag)) targets.set(r.tag, []); targets.get(r.tag).push(r); }
+    const names = [...targets.keys()].slice(0, 6);
+    const owner = DayData.account.current()?.uid;
+    const pick = tag => {
+      if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+      let learn = null;
+      try { learn = W.picked(said, [tag]); } catch (e) { learn = null; }
+      W.remember(said, [tag]);
+      const after = !learn ? null : learn.auto ? () => ({
+        note:'Ты второй раз так выбираешь — запомнил: «' + learn.w + '» — это ' + W.quote(learn.tags) + '.',
+        undo:() => { try { learn.undo(); } catch (e) { return null; } return 'Слово «' + learn.w + '» не запомнено.'; },
+        box:box => button(box, 'Забыть', () => { try { learn.undo(); bubble('Забыл «' + learn.w + '». Отметка осталась.'); } catch (e) { bubble(e.message); } })
+      }) : () => ({
+        note:'Запомнить «' + learn.w + '» как ' + W.quote(learn.tags) + '?',
+        box:box => {
+          let done = false;
+          const yes = () => { if (done) return; done = true; try { const memo = W.put(learn.key, learn.w, learn.tags);
+            undoButton(bubble('Запомнил: «' + learn.w + '» — это ' + W.quote(learn.tags) + ', только для тебя. В следующий раз отмечу сразу.'), [memo], 'Отменено · слово не запомнено'); }
+            catch (e) { bubble(e.message); } };
+          const no = () => { if (done) return; done = true; try { W.refuse(learn.key, learn.w); } catch (e) {} bubble('Хорошо, «' + learn.w + '» не запоминаю.'); };
+          button(box, 'Запомнить', yes);
+          button(box, 'Не запоминать', no);
+          const opts = [{name:'Запомнить', also:['да', 'запомни', 'ага'], run:yes}, {name:'Не запоминать', also:['нет', 'не надо'], run:no}];
+          pending = opts;
+        }
+      });
+      chooseTags(date, {groups:[{choices:targets.get(tag)}], badTime:result.badTime}, sections, after);
+    };
+    const day = date === todayISO() ? '' : ruDate(date) + ' · ';
+    ask(day + (dose ? DayScaleWords.dose.which : 'Не понял, какой тег отметить. Выбери:'),
+      names.map(name => ({name, run:() => pick(name)})).concat([{name:'Не отмечать', run:() => bubble('Хорошо, фраза осталась в чате.')}]));
+    pending.reply = text => {
+      const hit = names.filter(t => DaySpeech.clean(t) === DaySpeech.clean(text));
+      if (hit.length !== 1) return false;
+      pick(hit[0]);
+      return true;
+    };
+  }
+
+  // Подходящего тега нет: «Тега «Вечерние таблетки» нет. Создать и отметить?» — да / нет (Астамур, 21.12.2026).
+  // Раздел — названный во фразе, иначе тот, что идёт сейчас, иначе первый.
+  function offerNewTag(date, result, sections, k, nowKey) {
+    // «выпил белую таблетку» → «Белая таблетка»: винительный падеж в именительный, только частые окончания.
+    const base = k.w.split(' ').map(w => w.replace(/ую$/u, 'ая').replace(/юю$/u, 'яя').replace(/([бвгдзклмнпрстфхцчшщ])у$/u, '$1а')).join(' ');
+    const name = (base.charAt(0).toLocaleUpperCase('ru') + base.slice(1)).slice(0, 40);
+    // Пропуск, время, число или «его» — это не название тега: создавать не предлагаем (прогон 720 фраз, 21.12.2026).
+    if (/(?:^|\s)(?:забыл\S*|пропустил\S*|его|ее|её|их|полчаса|час\S*|минут\S*|один|одна|одно|нормальн\S*)(?=\s|$)/u.test(DaySpeech.clean(result.said || k.w))) {
+      bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return;
+    }
+    const section = result.location || sections.find(s => s.k === nowKey) || sections[0];
+    if (!section) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    const owner = DayData.account.current()?.uid;
+    const day = date === todayISO() ? '' : ruDate(date) + ' · ';
+    let done = false;
+    const yes = () => {
+      if (done) return; done = true;
+      if (DayData.account.current()?.uid !== owner) { bubble('Аккаунт изменился. Повтори фразу.'); return; }
+      let made, marked;
+      try { made = DayChatMarks.createTag(section.k, name); } catch (e) { bubble(e.message); return; }
+      const live = DB.sections.find(s => s.k === section.k) || section;
+      try { marked = DayChatMarks.saveTags(date, [{section:live, tag:made.tag}]); }
+      catch (e) { try { made.undo(); } catch (x) {} bubble(e.message); return; }
+      const box = bubble('Отметка «' + made.tag + '» добавлена в «' + live.t + '» и поставлена · ' + ruDate(date));
+      button(box, 'Отменить', () => {
+        try { marked.undo?.(); made.undo(); box.textContent = 'Отменено · отметка «' + made.tag + '» убрана из «' + live.t + '»'; }
+        catch (e) { bubble(e.message); }
+      });
+    };
+    const no = () => { if (done) return; done = true; bubble('Хорошо, не создаю. Фраза осталась в чате.'); };
+    ask(day + 'Тега «' + name + '» нет. Создать его в «' + section.t + '» и отметить?', [{name:'Да', run:yes}, {name:'Нет', run:no}]);
+    pending.reply = text => {
+      const t = DaySpeech.clean(text);
+      if (['да','создай','создать','ага','давай'].includes(t)) { yes(); return true; }
+      if (['нет','не надо','не создавай'].includes(t)) { no(); return true; }
+      return false;
+    };
+  }
+
   // Единственный тег-препарат человека в этих разделах; нет или несколько разных — null.
   function doseTag(scope) {
     const rows = scope.flatMap(s => (s.tags || []).map(tag => ({tag, section:s})));
@@ -272,7 +383,7 @@
       return;
     }
     if (result.prompt) { bubble(result.prompt); return; }
-    if (result.unknown) { bubble('Не нашёл подходящий тег среди твоих. Фраза осталась в чате.'); return; }
+    if (result.unknown) { unknownTag(date, result, sections); return; }
     const picked = [];
     function next(index) {
       if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
@@ -289,6 +400,7 @@
           line.textContent=text;
           box.append(line);
         }
+        if (more?.box) more.box(box);   // личные слова: «Запомнить?» под отметкой (more-words.js)
         if (receipt.undo) button(box,'Отменить',() => {
           try {
             receipt.undo(); box.textContent='Отменено · '+ruDate(date);
@@ -1130,7 +1242,51 @@
      сюда не попадает и идёт по прежним правилам. */
   /* Вопрос, который никто не разобрал (Астамур, 20.12.2026): «Не понял вопрос» и два-три примера на названиях человека.
      Кнопок «Создать отметку» и «В дневник» на вопрос нет. */
+  /* Записи соседей (Астамур, 21.12.2026: «видны все отметки всех 3 приложений»): еда и добавки Meal, тренировки Sport и весь
+     день из трёх приложений — из витрин (shared/happy-journal.js). Связь с соседом выключена — его записей бот не называет.
+     Только читает; про записи самого Day отвечают свои правила выше. */
+  function journalAnswer(original) {
+    const J = window.HappyJournal;
+    if (!J || !DayData.signedIn() || typeof jEvents !== 'function') return null;
+    const read = f => { try { return f(); } catch (e) { return null; } };
+    const sport = read(() => DayBoot.store.neighbor('sport', 'summary').all()) || [];
+    const links = window.DayAppLinks ? DayAppLinks.list() : null;
+    const meal = DB.mealLink && DB.mealLink.days ? {days:DB.mealLink.days, secs:DB.mealLink.secs || []} : null;
+    const at = t => { const m = /^(\d{2}):(\d{2})/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : 1e4; };
+    const events = d => (read(() => jEvents(d).filter(DayFeed.own).map(J.event).filter(Boolean).map(x => Object.assign({app:'day', kind:'mark'}, x))) || [])
+      .concat(J.day(d, {meal, sport}, links, 'day')).sort((a, b) => at(a.t) - at(b.t));
+    return J.answer(original, {self:'day', lang:ownRu ? 'ru' : null, today:todayISO(), events, linked:a => !window.DayAppLinks || DayAppLinks.on(a), mealDay:d => mealDay(d)});
+  }
+  /* Знание правил и вопрос, которого правила не знают (Астамур, 21.12.2026, shared/happy-know.js): «как недосып влияет
+     на тренировку» — ответ с источниками; вопрос вне знаний — без записи, ответ модели (если страница её дала) или «пока не знаю».
+     Вопрос о своих записях («как у меня…») остаётся «Связям» и правилам Day. Язык — как у остальных ответов Day. */
+  function knowLang() { return ownRu ? 'ru' : null; }
+  function knowRule(original) {
+    const K = window.HappyKnow;
+    if (!K || K.personal(original)) return false;
+    const k = K.answer(original, 'day', knowLang());
+    if (!k) return false;
+    bubble([k.title].concat(k.lines).join('\n') + '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; '));
+    return true;
+  }
+  function knowGap(original, quiet) {
+    const K = window.HappyKnow;
+    if (!K || !K.isQuestion(original, true) || K.personal(original)) return false;
+    if (quiet && typeof window.HappyKnowModel !== 'function') return false;
+    let box = null;
+    const first = K.gap(original, 'day', r => {
+      if (!box) return;
+      box.textContent = r.lines.join('\n') + (r.sources && r.sources.length ? '\n\n' + r.sourcesWord + ': ' + r.sources.map(x => x.t).join('; ') : '') + (r.note ? '\n\n' + r.note : '');
+      thread.scrollTop = thread.scrollHeight;
+    }, knowLang());
+    box = bubble(first.lines.join('\n'));
+    return true;
+  }
   function askedSomething(original) {
+    const journal = journalAnswer(original);
+    if (journal) { bubble([journal.title].concat(journal.lines).join('\n')); return true; }
+    // вопрос вне знаний: при модели страницы — к ней; без модели — прежний «Не понял вопрос» с примерами
+    if (knowGap(original, true)) return true;
     const S = DayScaleWords.salvage, text = DaySpeech.clean(original);
     if (!/\?\s*$/u.test(original.trim()) && !S.question.test(text)) return false;
     const metric = DB.metrics[0], time = (DB.counters || [])[0], tag = [...DB.sections].flatMap(s => s.tags || [])[0];
@@ -1140,6 +1296,8 @@
       tag ? '«Как часто ' + tag.toLocaleLowerCase('ru') + ' за 30 дней?»' : null,
       '«Что я отметил вчера?»'
     ].filter(Boolean).slice(0, 3);
+    // Вопрос о знаниях без ответа в базе — в список на устройстве, по нему учим базу и правила (21.12.2026).
+    globalThis.HappyKnowledge?.miss(original, 'day');
     bubble(S.notUnderstood.replace('%s', examples.join(', ')));
     return true;
   }
@@ -1472,6 +1630,8 @@
         // Явный вопрос о «Связях» про то, чего у человека нет: бот сказал это прямо и дал его шкалы или отметки.
       } else if (!scalesOnly && !selected && salvage(original)) {
         // Факт внутри фразы с лишними словами — записан по короткой фразе.
+      } else if (!scalesOnly && !selected && knowGap(original, true)) {
+        // Вопрос, а не рассказ (21.12.2026): при модели страницы — её ответ, в дневник не предлагаем; без модели — как раньше.
       } else if (!original.trim().endsWith('?') && original.trim().split(/\s+/u).length >= 3 &&
           !DayScaleWords.text.future.some(w => DaySpeech.has(DaySpeech.clean(original), w))) {
         // Рассказ без шкалы, тега и счётчика: предложить дневник, текст — слово в слово.
@@ -2689,12 +2849,12 @@
     if (!rule.ask) { const found = ownFind(answer); if (found && !found.confirm) return false; }
     if (!rule.note) { toApp(rule.app, rule.say); return true; }
     const owner = DayData.account.current()?.uid, date = todayISO();
-    ask(rule.say, [{name:'В заметку дня', run:() => {
+    const box = ask(rule.say, [{name:'В заметку дня', run:() => {
       if (owner !== DayData.account.current()?.uid) throw Error('Аккаунт изменился. Повтори фразу.');
       DayChatText.handle('Запиши в заметку дня ' + date + ': ' + answer, ask, bubble, null, null, button);
       lastSaved = {kind:'text'};
     }}]);
-    openApp(thread.children[thread.children.length - 1], rule.app);
+    openApp(box, rule.app);   // в ту же строку пилюль под облачком: последним в переписке теперь стоит сама строка (21.12.2026)
     return true;
   }
 
@@ -3994,7 +4154,7 @@
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
       if (prior?.textReply || prior?.reply) linksCtx = null;
-      else { try { if (moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (knowRule(answer) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }

@@ -162,6 +162,26 @@
       "contract": true
     },
     {
+      "name": "happy-journal.js",
+      "reference": "shared/happy-journal.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ],
+      "contract": true
+    },
+    {
+      "name": "happy-know.js",
+      "reference": "shared/happy-know.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ],
+      "contract": true
+    },
+    {
       "name": "happy-settings-developer.js",
       "reference": "shared/happy-settings-developer.js",
       "apps": [
@@ -398,6 +418,24 @@
     {
       "name": "happy-sample.js",
       "reference": "shared/happy-sample.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ]
+    },
+    {
+      "name": "happy-knowledge.js",
+      "reference": "shared/happy-knowledge.js",
+      "apps": [
+        "day",
+        "meal",
+        "sport"
+      ]
+    },
+    {
+      "name": "happy-knowledge-ru.js",
+      "reference": "shared/happy-knowledge-ru.js",
       "apps": [
         "day",
         "meal",

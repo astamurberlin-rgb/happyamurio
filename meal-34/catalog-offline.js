@@ -53,7 +53,7 @@
   const o=api();if(!o||!o.available())return Promise.resolve();
   if(loading)return loading;if(!force&&loadedAt&&Date.now()-loadedAt<600000)return Promise.resolve();
   loading=(async()=>{
-   let live=null;try{const m=await root.HappyFoodLibraries.manifest();live=m&&!m.offline?m:null}catch(e){}
+   let live=null;try{const m=o.liveManifest?await o.liveManifest():await root.HappyFoodLibraries.manifest();live=m&&!m.offline?m:null}catch(e){}   // 21.12.2026: открытие идёт по последнему списку, настройки — по свежему
    for(const id of o.catalogs){
     if(jobs.has(id))continue;
     try{const st=await o.status(id,live),prev=known.get(id);if(!(prev&&(prev.state==='error'||prev.state==='stopped')&&st.state==='none'))known.set(id,{state:st.state,size:st.size})}catch(e){}
