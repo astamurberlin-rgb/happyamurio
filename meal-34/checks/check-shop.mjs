@@ -40,15 +40,15 @@ for(const [i,f] of P.desserts.foods.entries()){const r=ds.foods[i];assert.ok(r&&
 const sp=file('sweet-preserves'),blsLib=file('bls'),usdaLib=file('usda'),blsRow={},usdaRow={};
 blsLib.f.forEach(r=>blsRow[r[0]]=r);usdaLib.foods.forEach(r=>usdaRow[r.id]=r);
 const bk=n=>4+blsLib.keys.indexOf(n),refv=(r,...keys)=>{for(const k of keys){const n=r.nutrients.find(x=>x.key==='ref:'+k);if(n)return n.status==='value'?n.value:null}return null};
-assert.equal(P.preserves.version,manifest.libraries['sweet-preserves'].version);assert.equal(P.preserves.count,27);assert.equal(P.preserves.foods.length,27);
-assert.ok((await read('collections.js')).includes("count:'27 позиций'"),'на карточке магазина — 27 позиций');
+assert.equal(P.preserves.version,manifest.libraries['sweet-preserves'].version);assert.equal(P.preserves.count,30);assert.equal(P.preserves.foods.length,30);   // 1.1.0: + три позиции фейхоа (каталог meal-libraries)
+assert.ok((await read('collections.js')).includes("count:'30 позиций'"),'на карточке магазина — 30 позиций');
 for(const [i,f] of P.preserves.foods.entries()){const r=sp.foods[i];assert.ok(r&&r.titleRu===f.name,'заготовки: строка '+(i+1)+' — '+f.name);
  let want;
  if(r.id.startsWith('hmpreserve:'))want=[refv(r,'energy_kcal'),refv(r,'protein_g'),refv(r,'fat_g'),refv(r,'available_carbohydrate_source_g','carbohydrate_as_reported_g')];
  else if(r.id.startsWith('bls:')){const b=blsRow[r.id.slice(4)];assert.ok(b,'BLS '+r.id);want=['kcal','prot','fat','carb'].map((n,j)=>j?Math.round(b[bk(n)]*10)/10:Math.round(b[bk(n)]))}   // как blsMac в index.html
  else{const u=usdaRow[r.id],s=u&&u.sourceNutrients;assert.ok(u&&r.id.startsWith('usda:'),'USDA '+r.id);want=[u.nut.kcal,u.nut.prot,u.nut.fat,s['1005']!=null&&s['1079']!=null?Math.round(Math.max(0,s['1005']-s['1079'])*1e6)/1e6:null]}   // Meal 33.5: углеводы USDA — по разности минус клетчатка
  close(f.kcal,want[0],f.name+' ккал');close(f.protein,want[1],f.name+' белки');close(f.fat,want[2],f.name+' жиры');close(f.carb,want[3],f.name+' углеводы')}
-assert.equal(P.preserves.foods.filter(f=>f.protein==null).length,2,'белки неизвестны только у двух варений по ГОСТ');
+assert.equal(P.preserves.foods.filter(f=>f.protein==null).length,4,'белки неизвестны только у двух варений по ГОСТ и двух позиций компота фейхоа (1.1.0)');
 /* Meal 33.21: «Кавказская кухня» — список строит MealCatalogPreview.kav из самого каталога kav, данных-копии в файле нет */
 assert.equal(typeof win.MealCatalogPreview.kav,'function','список кавказской кухни — функцией от каталога, не копией');assert.ok(!('kav' in P),'копии блюд kav в catalog-preview.js нет');
 const kav=file('kav'),K=win.MealCatalogPreview.kav(kav);assert.equal(win.MealCatalogPreview.kav(null),null,'каталог не прочитан — списка нет');
@@ -61,7 +61,7 @@ assert.equal(new Set(K.foods.map(f=>f.id)).size,K.foods.length,'коды кав�
 // 2. Магазин
 const shop=await read('collections.js'),sources=await read('sources.js');
 const ids=[...shop.matchAll(/\{id:'([A-Z]+)'(?:,source:'([A-Z]+)')?,name:'([^']+)',image:'([^']+)'/g)];
-assert.deepEqual(ids.map(m=>m[1]),['SUPP','UZBEK','KAV','DESSERT','PRESERVE','GAME','HM','BLS','USDA','MEXT','KFCT','CIQUAL','COFID']);
+assert.deepEqual(ids.map(m=>m[1]),['SUPP','UZBEK','KAV','HOME','DESSERT','PRESERVE','GAME','HM','BLS','USDA','MEXT','KFCT','CIQUAL','COFID']);
 assert.equal(ids.find(m=>m[1]==='KAV')[2],'HM','кавказская кухня — в составе Happy Meal, без своего переключателя');
 for(const m of ids){const id=m[2]||m[1];assert.ok(sources.includes("{id:'"+id+"'"),'каталог есть в MealSources: '+id);assert.ok(await exists(m[4]),'обложка в выпуске: '+m[4])}
 const shopCode=shop.replace(/\/\*[\s\S]*?\*\//g,'');
