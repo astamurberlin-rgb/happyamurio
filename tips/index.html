@@ -109,6 +109,28 @@ body{
   padding:4px 16px 14px;scrollbar-width:none;
 }
 .tips-track::-webkit-scrollbar{display:none}
+/* Mouse only: drag the row sideways, or step with the round arrows at its edges. Touch keeps the native swipe. */
+.tips-wrap{position:relative;min-width:0}
+.tips-arrow{display:none}
+@media (hover:hover) and (pointer:fine){
+  .tips-track,.tips-pills{cursor:grab}
+  .is-drag,.is-drag *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+  .tips-track.is-drag,.tips-track.is-settling{scroll-snap-type:none}
+  .tips-arrow{
+    position:absolute;top:130px;z-index:2;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;
+    border:1px solid var(--glass-brd);background:#24212f;color:var(--ink);box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer;
+  }
+  .tips-arrow[hidden]{display:none}
+  .tips-arrow:hover{background:#353044}
+  .tips-arrow:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  .tips-arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .tips-arrow.is-prev{left:0}
+  .tips-arrow.is-next{right:0}
+}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .tips-arrow.is-prev{left:-20px}
+  .tips-arrow.is-next{right:-20px}
+}
 .tips-slide{
   flex:0 0 min(340px,86%);scroll-snap-align:start;
   display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;
@@ -508,6 +530,34 @@ body{
     return slide;
   }
 
+  // Drag a scrolling row with the mouse. A press that moved is a drag, so it must not also count as a click.
+  function dragScroll(row, settle) {
+    let from = null, moved = false;
+    row.addEventListener("pointerdown", (e) => {
+      moved = false;
+      if (e.pointerType === "mouse" && e.button === 0) from = { x: e.clientX, left: row.scrollLeft };
+    });
+    row.addEventListener("pointermove", (e) => {
+      if (!from) return;
+      if (!(e.buttons & 1)) { end(); return; }
+      const dx = e.clientX - from.x;
+      if (!moved) {
+        if (Math.abs(dx) < 6) return;
+        moved = true; row.setPointerCapture(e.pointerId); row.classList.remove("is-settling"); row.classList.add("is-drag");
+        const picked = window.getSelection(); if (picked) picked.removeAllRanges();
+      }
+      row.scrollLeft = from.left - dx;
+    });
+    function end() {
+      if (!from) return;
+      const dx = row.scrollLeft - from.left; from = null; row.classList.remove("is-drag");
+      if (moved && settle) settle(dx);
+    }
+    row.addEventListener("pointerup", end); row.addEventListener("pointercancel", end);
+    row.addEventListener("click", (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    row.addEventListener("dragstart", (e) => e.preventDefault());
+  }
+
   // A carousel: a row of pills over a horizontally snapping track of cards.
   // The active pill follows the card that is at the left edge.
   function carousel(pills, track, items) {
@@ -531,11 +581,39 @@ body{
       p.addEventListener("click", () => go(it.id)); pillOf.set(it.id, p); pills.append(p);
     });
     mark(items[0].id);
+    const wrap = el("div", "tips-wrap"); track.before(wrap);
+    const arrow = (cls, label, path, dir) => {
+      const b = el("button", "tips-arrow " + cls); b.type = "button"; b.setAttribute("aria-label", label);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + path + '"/></svg>';
+      b.addEventListener("click", () => step(dir)); return b;
+    };
+    const prev = arrow("is-prev", "Предыдущая карточка", "M15 5l-7 7 7 7", -1);
+    const next = arrow("is-next", "Следующая карточка", "M9 5l7 7-7 7", 1);
+    wrap.append(track, prev, next);
+    const spots = () => { const end = track.scrollWidth - track.clientWidth; const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+      return items.map((it) => Math.min(end, it.slide.offsetLeft - items[0].slide.offsetLeft + (items[0].slide.offsetLeft - track.offsetLeft - pad))); };
+    const slideTo = (left) => track.scrollTo({ left, behavior: calm ? "auto" : "smooth" });
+    function step(dir) {
+      const now = track.scrollLeft; const all = spots();
+      const to = dir > 0 ? all.find((x) => x > now + 8) : all.filter((x) => x < now - 8).pop();
+      if (to != null) slideTo(to);
+    }
+    const edges = () => { prev.hidden = track.scrollLeft < 8; next.hidden = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8; };
+    // After a drag: go on to the next card in that direction once it is pulled a fifth of the way, then snap as usual.
+    dragScroll(track, (dx) => {
+      const now = track.scrollLeft; const all = spots(); const gap = (items[0].slide.offsetWidth + 10) * 0.2;
+      let to = all.reduce((a, x) => Math.abs(x - now) < Math.abs(a - now) ? x : a, all[0]);
+      if (dx > gap) to = all.find((x) => x >= now - gap / 2) ?? to; else if (dx < -gap) to = all.filter((x) => x <= now + gap / 2).pop() ?? to;
+      track.classList.add("is-settling"); slideTo(to);
+      setTimeout(() => track.classList.remove("is-settling"), calm ? 0 : 500);
+    });
+    dragScroll(pills);
+    new ResizeObserver(edges).observe(track); edges();
     let ticking = false;
     track.addEventListener("scroll", () => {
       if (ticking) return; ticking = true;
       requestAnimationFrame(() => {
-        ticking = false;
+        ticking = false; edges();
         const edge = track.getBoundingClientRect().left + (parseFloat(getComputedStyle(track).paddingLeft) || 0);
         let best = null, dist = Infinity;
         slides.forEach((s, id) => { const d = Math.abs(s.getBoundingClientRect().left - edge); if (d < dist) { dist = d; best = id; } });
