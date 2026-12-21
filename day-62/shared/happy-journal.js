@@ -86,7 +86,7 @@ function dose(x){return x.q?String(x.q).replace('.',',')+(x.u?' '+x.u:''):x.u||'
    links — список переключений связи (HappyAppLinks.fromRecords), self — приложение, которое показывает ленту.
    → [{app, t:'ЧЧ:ММ' или '', e?, kind:'mark'|'meal'|'supplement'|'workout', title, sub?, pills?}] по времени; без времени — в конце. */
 function day(date,src,links,self){
- var out=[],S=src||{},L=root.HappyAppLinks;
+ var out=[],S=src||{},L=root.HappyAppLinks,W=WORDS[lang()];
  function on(app,t){return app===self||!L||!Array.isArray(links)||L.eventOn(links,self,app,date,t||null)}
  if(S.day){
   var f=Array.isArray(S.day)?feed(S.day)[date]:S.day[date];
@@ -97,22 +97,49 @@ function day(date,src,links,self){
   var names={},order=[];(S.meal.secs||[]).forEach(function(s){names[s.k]=s.t;order.push(s.k)});
   Object.keys(M.sec||{}).forEach(function(k){
    var s=M.sec[k];if(!s||!s.food)return;var t=hm(s.t0||s.t||s.t1);
-   if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[k]||'Приём пищи',sub:num(s.k)?Math.round(s.k)+' ккал':''});
+   if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[k]||W.meal,sub:num(s.k)?Math.round(s.k)+' '+W.kcal:''});
   });
-  (M.ev||[]).forEach(function(e){var t=hm(e.t);if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[e.s]||'Перекус',sub:num(e.k)?Math.round(e.k)+' ккал':''})});
-  supplements(M).forEach(function(x){if(on('meal',x.t))out.push({app:'meal',kind:'supplement',t:x.t||'',title:x.n,sub:'добавка'+(dose(x)?' · '+dose(x):'')})});
+  (M.ev||[]).forEach(function(e){var t=hm(e.t);if(on('meal',t))out.push({app:'meal',kind:'meal',t:t,title:names[e.s]||W.snack,sub:num(e.k)?Math.round(e.k)+' '+W.kcal:''})});
+  supplements(M).forEach(function(x){if(on('meal',x.t))out.push({app:'meal',kind:'supplement',t:x.t||'',title:x.n,sub:W.supp+(dose(x)?' · '+dose(x):'')})});
  }
  if(S.sport){
   (S.sport||[]).forEach(function(r){
    var w=r&&r.value;if(!object(w)||typeof w.start!=='string'||w.start.slice(0,10)!==date)return;
    var t=hm(w.start.slice(11)),m=num(w.duration)&&w.duration>0?Math.round(w.duration/60):0;
-   if(on('sport',t))out.push({app:'sport',kind:'workout',t:t,e:hm(String(w.end||'').slice(11))||undefined,title:str(w.title)||'Тренировка',
-    sub:[m?m+' мин':'',num(w.energyKcal)?Math.round(w.energyKcal)+' ккал':''].filter(Boolean).join(' · ')});
+   if(on('sport',t))out.push({app:'sport',kind:'workout',t:t,e:hm(String(w.end||'').slice(11))||undefined,title:str(w.title)||W.workout,
+    sub:[m?m+' '+W.min:'',num(w.energyKcal)?Math.round(w.energyKcal)+' '+W.kcal:''].filter(Boolean).join(' · ')});
   });
  }
  out.forEach(function(x){if(!x.e)delete x.e;if(!x.sub)delete x.sub});
  return out.sort(function(a,b){var x=mins(a.t),y=mins(b.t);return (x==null?1e4:x)-(y==null?1e4:y)});
 }
+
+/* ── слова ответов на языке приложения (Астамур, 21.12.2026: «Today 21 декабря» — языки не смешивать). Язык — тот, что
+   сейчас на экране (shared/happy-i18n.js), без него русский. Термины — по глоссарию переводов (i18n/glossary.csv). */
+var WORDS={
+ ru:{today:'Сегодня',yesterday:'Вчера',dby:'Позавчера',meal:'Приём пищи',snack:'Перекус',workout:'Тренировка',supp:'добавка',min:'мин',kcal:'ккал',g:'г',p:'белки',f:'жиры',c:'углеводы',
+  off:'Связь с {app} выключена в настройках, поэтому его записей я не вижу.',allNone:'{head}: в журналах пока пусто.',all:'{head} в журналах {apps}:',
+  sleep:'{head} в Day:',sleepNone:'{head}: сна в Day не записано.',marks:'{head} в Day отмечено:',marksNone:'{head}: в Day ничего не отмечено.',
+  supps:'{head} в Meal записаны добавки:',suppsNone:'{head}: добавок в Meal не записано.',food:'{head} в Meal',foodNone:'{head}: еды в Meal не записано.',
+  sport:'{head} в Sport:',sportNone:'{head}: тренировок в Sport не записано.'},
+ en:{today:'Today',yesterday:'Yesterday',dby:'The day before yesterday',meal:'Meal',snack:'Snack',workout:'Workout',supp:'supplement',min:'min',kcal:'kcal',g:'g',p:'protein',f:'fat',c:'carbs',
+  off:'The link with {app} is off in settings, so I can\'t see its entries.',allNone:'{head}: nothing in the logs yet.',all:'{head} in the {apps} logs:',
+  sleep:'{head} in Day:',sleepNone:'{head}: no sleep logged in Day.',marks:'{head}, logged in Day:',marksNone:'{head}: nothing logged in Day.',
+  supps:'{head}, supplements logged in Meal:',suppsNone:'{head}: no supplements logged in Meal.',food:'{head} in Meal',foodNone:'{head}: no food logged in Meal.',
+  sport:'{head} in Sport:',sportNone:'{head}: no workouts logged in Sport.'},
+ de:{today:'Heute',yesterday:'Gestern',dby:'Vorgestern',meal:'Mahlzeit',snack:'Snack',workout:'Training',supp:'Supplement',min:'Min.',kcal:'kcal',g:'g',p:'Eiweiß',f:'Fett',c:'Kohlenhydrate',
+  off:'Die Verbindung mit {app} ist in den Einstellungen aus, deshalb sehe ich die Einträge dort nicht.',allNone:'{head}: noch nichts in den Journalen.',all:'{head} in den Journalen von {apps}:',
+  sleep:'{head} in Day:',sleepNone:'{head}: kein Schlaf in Day eingetragen.',marks:'{head} in Day eingetragen:',marksNone:'{head}: nichts in Day eingetragen.',
+  supps:'{head}, Supplements in Meal:',suppsNone:'{head}: keine Supplements in Meal eingetragen.',food:'{head} in Meal',foodNone:'{head}: kein Essen in Meal eingetragen.',
+  sport:'{head} in Sport:',sportNone:'{head}: kein Training in Sport eingetragen.'},
+ es:{today:'Hoy',yesterday:'Ayer',dby:'Anteayer',meal:'Comida',snack:'Tentempié',workout:'Entrenamiento',supp:'suplemento',min:'min',kcal:'kcal',g:'g',p:'proteínas',f:'grasas',c:'carbohidratos',
+  off:'La conexión con {app} está desactivada en los ajustes, así que no veo sus registros.',allNone:'{head}: aún no hay nada en los registros.',all:'{head} en los registros de {apps}:',
+  sleep:'{head} en Day:',sleepNone:'{head}: no hay sueño registrado en Day.',marks:'{head}, registrado en Day:',marksNone:'{head}: no hay nada registrado en Day.',
+  supps:'{head}, suplementos registrados en Meal:',suppsNone:'{head}: no hay suplementos registrados en Meal.',food:'{head} en Meal',foodNone:'{head}: no hay comida registrada en Meal.',
+  sport:'{head} en Sport:',sportNone:'{head}: no hay entrenamientos registrados en Sport.'}
+};
+var forced=null;   // язык ответа бота на время answer(): ctx.lang (Day отвечает на языке фразы)
+function lang(){var I=root.HappyI18n,l=forced||I&&I.lang;return WORDS[l]?l:'ru'}
 
 /* ── ответы ботов ── */
 /* темы вопросов: узкие, чтобы не перехватить запись или вопрос, на который у бота приложения есть свой ответ */
@@ -127,9 +154,17 @@ var TOPIC={
 var OWNER={sleep:'day',marks:'day',food:'meal',supps:'meal',sport:'sport'};
 function clean(t){return String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[?!.,;:«»"“”()]+/g,' ').replace(/\s+/g,' ').trim()}
 function when(t){return /(^|\s)позавчера(\s|$)/.test(t)?-2:/(^|\s)вчера(\s|$)/.test(t)?-1:0}
-var DAYW=['вс','пн','вт','ср','чт','пт','сб'],MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-function dateText(date,ago){var d=new Date(date+'T12:00:00Z'),s=d.getUTCDate()+' '+MON[d.getUTCMonth()];return ago===0?'Сегодня, '+s:ago===-1?'Вчера, '+s:ago===-2?'Позавчера, '+s:s}
-function line(x){return (x.t?x.t+(x.e?'–'+x.e:'')+' · ':'')+x.title+(x.sub?' — '+x.sub:'')+(x.pills&&x.pills.length?': '+x.pills.join(', '):'')}
+var MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function dateText(date,ago){
+ var W=WORDS[lang()],d=new Date(date+'T12:00:00Z'),s;
+ if(lang()==='ru')s=d.getUTCDate()+' '+MON[d.getUTCMonth()];
+ else{try{s=new Intl.DateTimeFormat(lang(),{day:'numeric',month:'long',timeZone:'UTC'}).format(d)}catch(e){s=date}}
+ return ago===0?W.today+', '+s:ago===-1?W.yesterday+', '+s:ago===-2?W.dby+', '+s:s;
+}
+/* название или подпись соседа на языке приложения: словарь выпуска (shared/happy-i18n.js); своё слово человека остаётся как есть */
+function tr(x){var I=root.HappyI18n;if(lang()==='ru'||!I||typeof I.t!=='function'||!x)return x;return String(x).split(' · ').map(function(p){return I.t(p)}).join(' · ')}
+function line(x){return (x.t?x.t+(x.e?'–'+x.e:'')+' · ':'')+tr(x.title)+(x.sub?' — '+tr(x.sub):'')+(x.pills&&x.pills.length?': '+x.pills.map(tr).join(', '):'')}
+function say(key,o){var w=WORDS[lang()][key];return w.replace(/\{(\w+)\}/g,function(m,k){return o&&o[k]!=null?o[k]:m})}
 /* какой вопрос: тема и день; не вопрос о записях соседей — null */
 function topicOf(text,self){
  var t=clean(text);if(!t||/\d+\s*(г|гр|грамм\S*|мл|кг|шт\S*|раз|подход\S*)(\s|$)/.test(t))return null;
@@ -141,42 +176,46 @@ function topicOf(text,self){
 /* ctx — {self:'day'|'meal'|'sport', today:'ГГГГ-ММ-ДД', events(дата) → лента дня (day() выше), linked(app) → связь включена}
    → {title, lines:[строки]} или null — вопрос не о записях соседей */
 function answer(text,ctx){
- var c=ctx||{},q=topicOf(text,c.self);if(!q||!validDate(c.today)||typeof c.events!=='function')return null;
+ var c=ctx||{};forced=WORDS[c.lang]?c.lang:null;
+ try{return answer0(text,c)}finally{forced=null}
+}
+function answer0(text,c){
+ var q=topicOf(text,c.self);if(!q||!validDate(c.today)||typeof c.events!=='function')return null;
  var date=shift(c.today,q.ago),head=dateText(date,q.ago),owner=OWNER[q.topic];
- if(owner&&typeof c.linked==='function'&&!c.linked(owner))return {title:'Связь с '+NAME[owner]+' выключена в настройках, поэтому его записей я не вижу.',lines:[]};
+ if(owner&&typeof c.linked==='function'&&!c.linked(owner))return {title:say('off',{app:NAME[owner]}),lines:[]};
  var ev=c.events(date)||[],pick;
  if(q.topic==='all'){
   pick=ev;
-  if(!pick.length)return {title:head+': в журналах пока пусто.',lines:[]};
-  return {title:head+' в журналах '+APPS.filter(function(a){return a===c.self||pick.some(function(x){return x.app===a})}).map(function(a){return NAME[a]}).join(', ')+':',
+  if(!pick.length)return {title:say('allNone',{head:head}),lines:[]};
+  return {title:say('all',{head:head,apps:APPS.filter(function(a){return a===c.self||pick.some(function(x){return x.app===a})}).map(function(a){return NAME[a]}).join(', ')}),
    lines:pick.map(function(x){return line(x)+(x.app!==c.self?' ('+NAME[x.app]+')':'')})};
  }
  if(q.topic==='sleep'){
   pick=ev.filter(function(x){return x.app==='day'&&(/^подъ[её]м$/i.test(x.title)||/(^|\s)сон(\s|$)/i.test(x.sub||'')||/(^|\s)сон/i.test(x.title))});
-  return pick.length?{title:head+' в Day:',lines:pick.map(line)}:{title:head+': сна в Day не записано.',lines:[]};
+  return pick.length?{title:say('sleep',{head:head}),lines:pick.map(line)}:{title:say('sleepNone',{head:head}),lines:[]};
  }
  if(q.topic==='marks'){
   pick=ev.filter(function(x){return x.app==='day'});
-  return pick.length?{title:head+' в Day отмечено:',lines:pick.map(line)}:{title:head+': в Day ничего не отмечено.',lines:[]};
+  return pick.length?{title:say('marks',{head:head}),lines:pick.map(line)}:{title:say('marksNone',{head:head}),lines:[]};
  }
  if(q.topic==='supps'){
   pick=ev.filter(function(x){return x.kind==='supplement'});
-  return pick.length?{title:head+' в Meal записаны добавки:',lines:pick.map(line)}:{title:head+': добавок в Meal не записано.',lines:[]};
+  return pick.length?{title:say('supps',{head:head}),lines:pick.map(line)}:{title:say('suppsNone',{head:head}),lines:[]};
  }
  if(q.topic==='food'){
   pick=ev.filter(function(x){return x.kind==='meal'});
-  if(!pick.length)return {title:head+': еды в Meal не записано.',lines:[]};
-  var day=c.mealDay&&c.mealDay(date),tot=day&&num(day.k)?[Math.round(day.k)+' ккал',num(day.p)?'белки '+Math.round(day.p)+' г':'',num(day.f)?'жиры '+Math.round(day.f)+' г':'',num(day.c)?'углеводы '+Math.round(day.c)+' г':''].filter(Boolean).join(', '):'';
-  return {title:head+' в Meal'+(tot?': '+tot+'.':':'),lines:pick.map(line)};
+  if(!pick.length)return {title:say('foodNone',{head:head}),lines:[]};
+  var W=WORDS[lang()],day=c.mealDay&&c.mealDay(date),tot=day&&num(day.k)?[Math.round(day.k)+' '+W.kcal,num(day.p)?W.p+' '+Math.round(day.p)+' '+W.g:'',num(day.f)?W.f+' '+Math.round(day.f)+' '+W.g:'',num(day.c)?W.c+' '+Math.round(day.c)+' '+W.g:''].filter(Boolean).join(', '):'';
+  return {title:say('food',{head:head})+(tot?': '+tot+'.':':'),lines:pick.map(line)};
  }
  if(q.topic==='sport'){
   pick=ev.filter(function(x){return x.kind==='workout'});
-  return pick.length?{title:head+' в Sport:',lines:pick.map(line)}:{title:head+': тренировок в Sport не записано.',lines:[]};
+  return pick.length?{title:say('sport',{head:head}),lines:pick.map(line)}:{title:say('sportNone',{head:head}),lines:[]};
  }
  return null;
 }
 
-var api={FORMAT:FORMAT,DOC:DOC,DAYS:DAYS,event:event,dayRecord:dayRecord,feed:feed,supplementsOut:supplementsOut,supplements:supplements,day:day,answer:answer,topicOf:topicOf};
+var api={WORDS:WORDS,FORMAT:FORMAT,DOC:DOC,DAYS:DAYS,event:event,dayRecord:dayRecord,feed:feed,supplementsOut:supplementsOut,supplements:supplements,day:day,answer:answer,topicOf:topicOf};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;
 root.HappyJournal=api;
 })(typeof window!=='undefined'?window:globalThis);
