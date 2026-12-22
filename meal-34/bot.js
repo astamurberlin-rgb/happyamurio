@@ -2866,16 +2866,29 @@ var MealBot=(function(){
   function normNote(C){ var w=window.MealNorms?MealNorms.who():null;   // C — food_facts словаря
     if(w&&w.child) return C.norm_note_child||C.norm_note;
     return w&&w.personal?(C.norm_note_own||C.norm_note):(C.norm_note+' '+(C.norm_note_profile||'')).trim() }
-  function normTail(){ var c=window.MealNorms&&MealNorms.who(); if(c&&c.child) return ' Нормы — для взрослых, детям точнее скажет педиатр.'; var w=normWho(); return w?' Нормы — '+w.label+'.':' Нормы общие для взрослых: укажи в профиле пол и дату рождения, посчитаю под тебя.' }
+  /* src — откуда нормы в ответе (EFSA, ВОЗ): источник называется всегда (Астамур 22.12.2026) */
+  function normTail(src){
+    var c=window.MealNorms&&MealNorms.who(), w=normWho(), by=src&&src.length?' ('+esc(src.join(', '))+')':'';
+    if(c&&c.child) return ' Нормы — для взрослых'+by+', детям точнее скажет педиатр.';
+    if(!w) return ' Нормы общие для взрослых'+by+': укажи в профиле пол и дату рождения, посчитаю под тебя.';
+    return ' Нормы — '+w.label+by+'.'+(w.sex==='female'&&!(w.age>50)?' При беременности и кормлении грудью они другие.':'');
+  }
+  /* id словаря → id журнала: в журнале p — фосфор, в словаре p — белок, поэтому фосфор в словаре называется ph (22.12.2026) */
+  function nutrJr(id){ return id==='ph'?'p':id }
+  /* съеденное и доля еды без данных — по id словаря; у белка своя доля, а не доля фосфора */
+  function nutrGot(d,id){
+    if(id==='p') return {v:d.mac.p,miss:d.items&&d.missingMacros?(d.missingMacros.p||0)/d.items:0,who:[]};
+    var k=nutrJr(id); return {v:id==='fib'?d.mac.fib:d.v[k],miss:(d.miss&&d.miss[k])||0,who:(d.missN&&d.missN[k])||[]};
+  }
   function nutrMeta(id){
     if(window.MealNorms) MealNorms.apply();
     var mac=(typeof JR_MAC!=='undefined'?JR_MAC:[]).filter(function(x){ return x.id===id })[0];
-    if(mac){ var own=parseFloat(String((DB.goals||{})[id]||'').replace(',','.')); return {u:mac.u,norm:own>0?own:mac.rec,own:own>0,lim:false} }
-    var n=typeof JR_N!=='undefined'?JR_N[id]:null; return n?{u:n.u,norm:n.rec!=null?n.rec:null,own:false,lim:!!n.lim}:null;
+    if(mac){ var own=parseFloat(String((DB.goals||{})[id]||'').replace(',','.')); return {u:mac.u,norm:own>0?own:mac.rec,own:own>0,lim:false,src:mac.src||''} }
+    var n=typeof JR_N!=='undefined'?JR_N[nutrJr(id)]:null; return n?{u:n.u,norm:n.rec!=null?n.rec:null,own:false,lim:!!n.lim,src:n.src||''}:null;
   }
   function nutrSrcVal(code,id){
     if(id==='p') return blsVal(code,'prot'); if(id==='fib') return blsVal(code,'fib');
-    var k=typeof JR_BLS!=='undefined'?JR_BLS[id]:null; if(!k) return null;
+    var k=typeof JR_BLS!=='undefined'?JR_BLS[nutrJr(id)]:null; if(!k) return null;
     if(Array.isArray(k)){ var s=null; k.forEach(function(x){ var v=blsVal(code,x); if(v!=null) s=(s||0)+v }); return s }
     return blsVal(code,k);
   }
@@ -2907,7 +2920,7 @@ var MealBot=(function(){
     var t='';
     if(m.norm) t='Норма в день — '+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель)':exclude?normFor():'')+'.';
     if(typeof jrCompute==='function'){ var d=null; try{ d=jrCompute({a:curDate,b:curDate}) }catch(x){}
-      if(d&&!d.empty){ var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id], miss=(d.miss&&d.miss[e.id])||0, wd=curDate===todayISO()?'Сегодня':'За этот день';
+      if(d&&!d.empty){ var got=nutrGot(d,e.id), v=got.v, miss=got.miss, wd=curDate===todayISO()?'Сегодня':'За этот день';
         if(v!=null) t+=' '+wd+' по дневнику у тебя '+nutrNum(v)+' '+esc(m.u)+(m.norm?' ('+Math.round(v/m.norm*100)+' %)':'')+(miss>=0.05?', но у части еды нет данных — на самом деле больше':'')+'.' } }
     if(off) return h;
     if(n>top) h+='<p class="mlHint">В моём списке для '+esc(e.gen)+' пока '+top+' '+esc(whereProd(top))+'.</p>';
@@ -3206,7 +3219,7 @@ var MealBot=(function(){
     if(typeof jrCompute!=='function') return null;
     var MAC=[['k','Калории','ккал'],['p','Белки','г'],['f','Жиры','г'],['c','Углеводы','г'],['fib','Клетчатка','г']], one=null;
     if(kw&&kw.mac) one=MAC.filter(function(m){ return m[0]===kw.mac })[0];
-    if(kw&&kw.id){ var nm=nutrMeta(kw.id); if(nm) one=[kw.id,kw.title,nm.u,true] }
+    if(kw&&kw.id){ var nm=nutrMeta(kw.id); if(nm) one=[nutrJr(kw.id),kw.title,nm.u,true] }
     var res=pers.map(function(P){ var d=null; try{ d=jrCompute({a:P.a,b:P.b}) }catch(e){} return {P:P,d:d} });
     QSET={kind:'diary',pers:pers,kw:kw};
     if(res.every(function(r){ return !r.d||r.d.empty })) return p('За эти дни в дневнике нет записей — сравнивать нечего.')+'<p class="mlHint">В дневник ничего не записал.</p>';
@@ -3432,11 +3445,11 @@ var MealBot=(function(){
     if((m=o.match(/(?:^|\s)(?:за|в)\s+(\S+)(?=\s|$)/))&&rvMonth(m[1])){ var mm=rvMonth(m[1]), a1=iso(mm,1), e=new Date(+a1.slice(0,4),mm,0), b1=isoOf(e); if(b1>t) b1=t; return {a:a1,b:b1} }
     if(/(?:прошл|предыдущ)\S*\s+недел/.test(o)) return {a:add(-13),b:add(-7)};
     if(/(?:прошл|предыдущ)\S*\s+месяц/.test(o)) return {a:add(-59),b:add(-30)};
-    if((m=o.match(/(?:^|\s)за\s+(\d{1,2})\s+(?:дн|день)/))) return {a:add(-(+m[1])+1),b:t};
+    if((m=o.match(/(?:^|\s)за\s+(?:последн\S*\s+)?(\d{1,2})\s+(?:дн|день)/))) return {a:add(-(+m[1])+1),b:t};
     if(/(?:^|\s)(?:недел\S*|7\s+дней|семь\s+дней)(?=\s|$)/.test(o)) return {a:add(-6),b:t};
     if(/(?:^|\s)(?:месяц\S*|30\s+дней|тридцать\s+дней)(?=\s|$)/.test(o)) return {a:add(-29),b:t};
-    if(/(?:^|\s)вчера(?=\s|$)/.test(o)) return {a:add(-1),b:add(-1)};
-    if(/(?:^|\s)сегодня(?=\s|$)/.test(o)) return {a:t,b:t};
+    if(/(?:^|\s)вчера\S*(?=\s|$)/.test(o)) return {a:add(-1),b:add(-1)};
+    if(/(?:^|\s)(?:сегодня\S*|день|дня)(?=\s|$)/.test(o)) return {a:t,b:t};   // «итоги дня», «разбери мой день»
     return null;
   }
   function rvDays(n){ return n%10===1&&n%100!==11?'дне':'днях' }
@@ -3458,16 +3471,24 @@ var MealBot=(function(){
     var h=p('<b>Обзор: '+esc(rt)+'</b>')+p(one?'За день:':'Записи в '+d.days+' '+rvDays(d.days)+' из '+n+'. В среднем в день:')+
       '<p class="mbSum">'+(d.mac.k!=null?'<b>'+fmt(Math.round(d.mac.k))+' ккал</b>'+(kn>0?' ('+Math.round(d.mac.k/kn*100)+' % нормы)':''):'калории — нет данных')+(mac.length?' · '+esc(mac.join(' · ')):'')+'</p>';
     var MAIN={}; nutrList().forEach(function(e){ MAIN[e.id]=1 });   // «меньше нормы» — только главные вещества (как «где много»), не фтор и молибден, которых почти нет в базах
-    var rows=[], ALL=JR_MAC.map(function(x){ var mt=nutrMeta(x.id)||{}; return {id:x.id,mac:1,t:x.t,u:x.u,v:d.mac[x.id],norm:mt.norm,lim:false,miss:d.miss&&d.miss[x.id]||0} })
+    /* средние за несколько дней — без сегодняшнего, он ещё не закончен (Астамур 22.12.2026) */
+    var dn=d, cut=false; if(!one&&r.b===todayISO()&&typeof jrIsoAdd==='function'){ var full=null; try{ full=jrCompute({a:r.a,b:jrIsoAdd(r.b,-1)}) }catch(e){} if(full&&!full.empty){ dn=full; cut=true } }
+    var rows=[], few=[], fewWho=[], ALL=JR_MAC.map(function(x){ var mt=nutrMeta(x.id)||{}; return {id:x.id,mac:1,t:x.t,u:x.u,v:d.mac[x.id],norm:mt.norm,lim:false,miss:d.miss&&d.miss[x.id]||0} })
       .concat(Object.keys(JR_N).filter(function(id){ return !JR_N[id].np }).map(function(id){ var x=JR_N[id]; return {id:id,t:x.t,u:x.u,v:d.v[id],norm:x.rec!=null?x.rec:null,lim:!!x.lim,miss:d.miss&&d.miss[id]||0} }));
     var NT={}; nutrList().forEach(function(e){ NT[e.id]=e.title });
-    ALL.forEach(function(x){ if(NT[x.id]&&!x.mac&&x.id!=='p'&&x.id!=='fib') x.t=NT[x.id]; });   // у журнала p — фосфор, у словаря p — белок
-    ALL.forEach(function(x){ if(x.v==null||!x.norm||x.miss>=0.3||!x.lim&&!(x.mac?x.id==='p'||x.id==='fib':x.id!=='p'&&MAIN[x.id])) return; rows.push({t:x.t,pct:x.v/x.norm*100,lim:x.lim}) });
+    ALL.forEach(function(x){ if(!x.mac){ var id=x.id==='p'?'ph':x.id; if(NT[id]) x.t=NT[id] } });
+    ALL.forEach(function(x){ var id=!x.mac&&x.id==='p'?'ph':x.id; if(!x.norm||!x.lim&&!(x.mac?x.id==='p'||x.id==='fib':MAIN[id])) return;
+      var got=nutrGot(dn,id); if(got.v==null||got.miss>=0.3){ if(!x.lim){ few.push(x.t); fewWho=fewWho.concat(got.who) } return }
+      rows.push({t:x.t,pct:got.v/x.norm*100,lim:x.lim}) });
     var low=rows.filter(function(x){ return !x.lim&&x.pct<80 }).sort(function(a,b){ return a.pct-b.pct }).slice(0,4);
     var over=rows.filter(function(x){ return x.lim&&x.pct>100 }).sort(function(a,b){ return b.pct-a.pct }).slice(0,3);
+    var known=rows.filter(function(x){ return !x.lim }).length, poor=few.length>known;   // данных мало почти по всему — не говорю «всё в норме»
+    if(few.length) few=nutrFew(few,fewWho);
     if(low.length) h+=p('Меньше всего от нормы: '+low.map(function(x){ return esc(cmpLow(x.t))+' '+Math.round(x.pct)+' %' }).join(', ')+'.');
-    else if(rows.length) h+=p('Главные вещества — не меньше 80 % нормы.');
+    else if(known&&!poor) h+=p('Главные вещества — не меньше 80 % нормы.');
     if(over.length) h+=p('Больше нормы: '+over.map(function(x){ return esc(cmpLow(x.t))+' '+Math.round(x.pct)+' %' }).join(', ')+'.');
+    if(few.length) h+=p(few);
+    if(rows.length){ h+='<p class="mlHint">'+(cut?'Проценты — по законченным дням, без сегодняшнего.':one&&r.b===todayISO()?'День ещё не закончен, считаю по уже записанному.':'')+normTail(['EFSA','ВОЗ'])+'</p>' }
     /* CSV: все вещества журнала */
     var csvq=function(s){ s=String(window.HappyI18n&&window.HappyI18n.text?window.HappyI18n.text(String(s)):s); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s }, lines=[['Вещество','Ед.','В среднем в день','Норма','% нормы']];
     lines.push(['Калории','ккал',d.mac.k!=null?String(Math.round(d.mac.k)):'нет данных',kn>0?String(kn):'',d.mac.k!=null&&kn>0?String(Math.round(d.mac.k/kn*100)):'']);
@@ -4053,43 +4074,95 @@ var MealBot=(function(){
     return h+'<p class="mlHint">По рекомендациям спортивного питания: ISSN 2017, ACSM 2016. В дневник ничего не записал.</p>';
   }
   function nutrNum(v){ return v<1?String(Math.round(v*100)/100).replace('.',','):fmt(v<10?v:Math.round(v)) }
+  /* «Мало данных: йод, медь» — вещества, по которым судить не по чему; раньше бот молча их пропускал (Астамур 22.12.2026) */
+  function nutrFew(names,who){
+    var n=names.slice(0,5).map(cmpLow).join(', ')+(names.length>5?' и ещё '+(names.length-5):''), w=[];
+    who.forEach(function(x){ if(w.indexOf(x)<0) w.push(x) });
+    return 'Мало данных: '+esc(n)+'. '+(w.length?'Их нет в базе у части записанной еды: '+esc(w.slice(0,3).join(', '))+(w.length>3?' и др.':'.'):'Их нет в базе у части записанной еды.');
+  }
+  /* Свои вопросы о нехватке и избытке (Астамур 22.12.2026, «да, нужно исправлять»): «чего не хватает в моём рационе», «хватает ли меди»,
+     «дефицит железа», «много ли я ем соли», «чего у меня больше нормы», «сбалансирован ли мой рацион», «что съесть, чтобы закрыть нормы».
+     Разбираются раньше справочника и общей базы знаний: там похожие слова уводили к ответу о сне или к списку недостающих продуктов.
+     Слова — словарь nutrient_own. Сам бот о нехватке не заговаривает — только на вопрос. */
+  function nutrOwn(raw){
+    var C=(window.HappyMealSpeechData||{}).nutrient_own; if(!C) return null;
+    var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'').replace(/[,?!:]/g,' ').replace(/\s+/g,' '), has=function(k){ return actRx(C[k]).test(o) };
+    if(!o||/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)||has('not_own')||has('place')) return null;
+    var hit=nutrList().filter(function(e){ return e.re.test(o) }), q={o:o,hit:hit,grp:null,body:has('body')};
+    if(has('group_b')){ hit=q.hit=nutrList().filter(function(e){ return /^b\d/.test(e.id)&&nutrMeta(e.id)&&nutrMeta(e.id).norm }) }
+    if(!hit.length) q.grp=/(^|\s)витамин(ы|ов|ами|а)?(\s|$)/.test(o)?'vit':/(^|\s)минерал\S*/.test(o)?'min':null;
+    if(has('salt')&&!hit.length){ if(!has('salt_ask')) return null; q.kind='salt'; q.na=/натри/.test(o); q.sum=/(^|\s)сколько(\s|$)/.test(o); return q }
+    if(hit.length){ if(!has('enough')||TRAIN_W.test(o)) return null; q.kind='gap'; return q }
+    if(has('over')){ q.kind='over'; return q }
+    if(has('missing')&&has('lack')&&!has('missing_not')||has('balance')||has('eat')){ q.kind='gap'; q.today=has('eat'); return q }
+    return null;
+  }
+  /* за какие дни отвечать. Без срока — последние 7 полных дней: сегодняшний ещё не закончен и занижает среднее; за месяц — 30 полных дней.
+     Полных дней в дневнике нет — отвечаем за сегодня. */
+  function nutrPeriod(o,sum){
+    var t=todayISO(), add=function(n){ return jrIsoAdd(t,n) }, r;
+    if(/(^|\s)позавчера(\s|$)/.test(o)) return {a:add(-2),b:add(-2),head:'Позавчера',word:'позавчера'};
+    if(/(^|\s)вчера(\s|$)/.test(o)) return {a:add(-1),b:add(-1),head:'Вчера',word:'вчера'};
+    if(/(^|\s)(?:сегодня|сейчас|за\s+(?:этот\s+)?день)(\s|$)/.test(o)) return nutrToday();
+    r=rvPeriod(o);
+    if(!r&&(sum||curDate!==t)) return nutrToday();
+    if(!r) r={a:add(-6),b:t,def:1};
+    if(r.a===r.b) return r.b===t?nutrToday():{a:r.a,b:r.b,head:bodyDate(r.a),word:''};
+    var n=Math.round((new Date(r.b+'T12:00:00')-new Date(r.a+'T12:00:00'))/864e5)+1, last=r.b===t;
+    var roll=last&&(r.def||/недел|месяц|(^|\s)дн/.test(o)&&!/(^|\s)с\s+\d/.test(o));   // «за месяц» — 30 полных дней назад; «в декабре» — с начала декабря
+    if(last) r={a:roll?add(-n):r.a,b:add(-1),def:r.def};
+    return {a:r.a,b:r.b,def:r.def,many:roll?n:0,head:'В среднем за день'};
+  }
+  function nutrToday(){ var t=todayISO(); return curDate===t?{a:t,b:t,head:'Сегодня',word:'сегодня',open:1}:{a:curDate,b:curDate,head:'За этот день',word:''} }
   function nutrAsk(o){
     if(/\d+\s*(г|гр|грамм\S*|мл|шт\S*|кг)(\s|$)/.test(o)) return null;
     var L=nutrList(); if(!L.length) return null;
     var hit=L.filter(function(e){ return e.re.test(o) }).concat(nutrDayOnly().filter(function(e){ return e.re.test(o) })), grp=null;
     if(!hit.length){ if(/(^|\s)витамин(ы|ов|ами)?(\s|$)/.test(o)) grp='vit'; else if(/(^|\s)минерал\S*/.test(o)) grp='min' }
     var gap=/(не\s+хвата\S*|не\s+хватило|недобрал\S*|недостаточно|добрать|доесть|дефицит)/.test(o)&&!/(баз[еаы]|продукт|недостающ|не\s+наш[её]л|ненайден|список)/.test(o);
-    var self=/(^|\s)(я|мне|меня|у меня|сегодня|вчера|за\s+(?:день|сегодня|вчера|неделю|7 дней|семь дней|последн\S* неделю)|съел\S*|поел\S*|получил\S*|набрал\S*|хватает|хватило|достаточно)(\s|$)/.test(o);
+    var self=/(^|\s)(я|мне|меня|у меня|сегодня|вчера|за\s+(?:день|сегодня|вчера|неделю|месяц|7 дней|семь дней|последн\S* неделю)|съел\S*|поел\S*|получил\S*|набрал\S*|хватает|хватило|достаточно)(\s|$)/.test(o);
     var asks=/(^|\s)(сколько|хватает|хватило|достаточно|чего|каких|какого|какой|какие|что|много ли|мало ли|покажи|скажи|подскажи)(\s|$)/.test(o);
     /* «сколько калорий / белков, жиров и углеводов я съел» — итог дня, как раньше (todayTotals) */
     if(/(калори|ккал|(^|\s)жир|углевод|бжу|кбжу)/.test(o)) return null;
     if(grp&&self&&asks) gap=true;
+    var C=(window.HappyMealSpeechData||{}).nutrient_own;   // «мне не хватает сна», «чего не хватает для плова» — не о веществах
+    if(!hit.length&&!grp&&C&&(actRx(C.missing_not).test(o.trim())||actRx(C.not_own).test(o.trim()))) return null;
     if(!(gap&&(asks||self)&&!hit.length)&&!(hit.length&&self&&asks)) return null;
     /* «сколько железа в гречке» — вопрос о продукте; «в обед», «в день», «в меня» — нет */
     if(/(^|\s)во?\s+(?!меня|мне|день|сутки|обед|завтрак|ужин|перекус|сумме|итоге|целом|среднем|этот|эти|прошл|последн|неделю|рацион|питани|еде|меню|дневник)\S/.test(o)) return null;
+    return nutrReply({kind:'gap',o:o,hit:hit,grp:grp,sum:!!hit.length&&!/хвата|достаточно|мало|много/.test(o),today:/доесть/.test(o)});
+  }
+  /* q: kind — gap (меньше нормы; hit — названные вещества), over (больше границы), salt (соль и натрий); sum — спросили «сколько», а не «хватает ли» */
+  function nutrReply(q){
+    var o=q.o, hit=q.hit||[], grp=q.grp, L=nutrList();
     if(typeof jrCompute!=='function'||typeof JR_N==='undefined') return null;
     if(BLS_ST!=='ok'){ try{ blsLoad() }catch(x){} return p('Загружаю базу продуктов, без неё не посчитать. Спроси ещё раз через пару секунд.') }
-    var today=todayISO(), r, when;
-    if(/(^|\s)вчера(\s|$)/.test(o)){ var y=new Date(today+'T12:00:00'); y.setDate(y.getDate()-1); r={a:isoOf(y),b:isoOf(y)}; when='вчера' }
-    else if(/(^|\s)за\s+(?:неделю|7 дней|семь дней|последн\S* неделю)/.test(o)){ var w=new Date(today+'T12:00:00'); w.setDate(w.getDate()-6); r={a:isoOf(w),b:today}; when='week' }
-    else { r={a:curDate,b:curDate}; when=curDate===today?'сегодня':'за этот день' }
-    if(hit.length===1&&(when==='сегодня'||when==='вчера')) QSET={kind:'dayQuestion',base:'сколько '+hit[0].gen,day:when};   // «а вчера?» после «сколько белка сегодня» (З32, 15.12.2026)
-    var d=jrCompute(r);
-    if(!d||d.empty) return p(when==='week'?'За последние 7 дней записей нет.':when==='вчера'?'Вчера ничего не записано.':'За '+(when==='сегодня'?'сегодня':'этот день')+' пока ничего не записано.');
+    var r=nutrPeriod(o,q.sum||q.today), d=jrCompute(r), part=false;
+    if((!d||d.empty)&&(r.def||r.many)){   // полных дней нет — считаю вместе с сегодняшним
+      var now=nutrToday(), dt=jrCompute(now);
+      if(dt&&!dt.empty){ d=dt; r=r.def?now:{a:now.a,b:now.b,head:r.head,many:r.many}; part=true }
+    }
+    if(!d||d.empty) return p(r.def?'В дневнике пока ничего не записано: за сегодня и последние 7 дней записей нет.':r.many===7?'За последние 7 дней записей нет.':r.many?'За последние '+r.many+' дней записей нет.':r.a!==r.b?'За '+esc(jrRangeTxt(r))+' записей нет.':r.word==='вчера'?'Вчера ничего не записано.':r.word==='позавчера'?'Позавчера ничего не записано.':'За '+(r.word==='сегодня'?'сегодня':'этот день')+' пока ничего не записано.');
+    QSET={kind:'dayQuestion',nutr:1,base:q.kind==='salt'?'сколько '+(q.na?'натрия':'соли'):q.kind==='over'?'чего у меня больше нормы':hit.length===1?'сколько '+hit[0].gen:hit.length?'':'чего мне не хватает',day:r.word||''};   // «а вчера?», «а за месяц?» после ответа (З32, 15.12.2026)
+    if(!QSET.base) QSET=null;
+    var src=[], ids=[], used=function(m,id){ if(m.own||!m.src) return; if(src.indexOf(m.src)<0) src.push(m.src); if(ids.indexOf(id)<0) ids.push(id) };
     function row(e){
       var m=nutrMeta(e.id); if(!m) return null;
-      var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id], miss=(d.miss&&d.miss[e.id])||0;
-      return {e:e,m:m,v:v,pct:v!=null&&m.norm?v/m.norm*100:null,miss:miss,who:(d.missN&&d.missN[e.id])||[]};
+      var g=nutrGot(d,e.id);
+      return {e:e,m:m,v:g.v,pct:g.v!=null&&m.norm?g.v/m.norm*100:null,miss:g.miss,who:g.who};
     }
-    var head=when==='week'?'В среднем за день (дней с записями: '+d.days+')':when==='вчера'?'Вчера':when==='сегодня'?'Сегодня':'За этот день';
+    var head=r.a!==r.b||r.many?r.head+(r.many?', последние '+r.many+' '+rvDayWord(r.many)+(part?'':' без сегодняшнего'):', '+esc(jrRangeTxt(r)))+' (дней с записями: '+d.days+')':r.head;
     if(/(^|\s)(в|на|за)\s+(обед|завтрак|ужин|перекус)/.test(o)) head+=' за весь день (по приёмам пищи пока не считаю)';
-    var usedNorm=false, tail=function(){ return (when==='сегодня'?'<p class="mlHint">Считаю по уже записанному. ':'<p class="mlHint">')+'Это справка из дневника и базы, в дневник ничего не записал.'+(usedNorm?normTail():'')+'</p>' };
+    var tail=function(){
+      if(QSET&&ids.length) QSET.norm=ids;   // «откуда эта норма» — следующим сообщением
+      return (q.body?'<p class="mlHint">Дневник показывает только еду. Хватает ли вещества организму, видно по анализам, с этим лучше к врачу.</p>':'')+
+        '<p class="mlHint">'+(r.open||part?'День ещё не закончен, считаю по уже записанному. ':'')+'Это справка из дневника и базы, в дневник ничего не записал.'+(ids.length?normTail(src):'')+'</p>' };
     function line(x){
       var s='<b>'+esc(x.e.title)+'</b>: ';
       if(x.v==null) return s+'в базе нет данных ни у одной записи.';
-      s+=nutrNum(x.v)+' '+x.m.u;
-      if(x.m.norm){ s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %'+(x.m.own?', твоя цель':'')+')'; if(!x.m.own) usedNorm=true }
-      if(x.miss>=0.05) s+='. Нет данных у '+Math.round(x.miss*100)+' % еды'+(x.who.length?' ('+esc(x.who.slice(0,3).join(', '))+(x.who.length>3?' и др.':'')+')':'')+' — на самом деле больше';
+      s+=nutrNum(x.v)+' '+x.m.u;
+      if(x.m.norm){ s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %'+(x.m.own?', твоя цель':'')+')'; used(x.m,x.e.id) }
+      if(x.miss>=0.05) s+='. Нет данных у '+Math.round(x.miss*100)+' % еды'+(x.who.length?' ('+esc(x.who.slice(0,3).join(', '))+(x.who.length>3?' и др.':'')+')':'')+' — на самом деле больше';
       return s+'.';
     }
     /* вещество из nutrient_day_only: без доли «нет данных у N % еды», см. nutrDayOnly */
@@ -4098,22 +4171,53 @@ var MealBot=(function(){
         no=c.names.slice(0,3).map(function(n){ return '«'+esc(n)+'»' }).join(', ')+(c.names.length>3?' и др.':'');
       if(x.v==null) return s+(c.names.length?'посчитать не из чего. У '+(one?'записи ':'записей ')+no+' в базе нет этого показателя.':'в базе нет данных ни у одной записи.');
       s+=nutrNum(x.v)+' '+x.m.u;
-      if(x.m.norm&&x.m.lim){ var src=typeof JR_N!=='undefined'&&JR_N[x.e.id]&&JR_N[x.e.id].src; s+='. Верхняя граница для взрослых — '+fmt(x.m.norm)+' '+x.m.u+' в день'+(src?' ('+esc(src)+')':'') }
-      else if(x.m.norm){ s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %)'; usedNorm=true }
+      if(x.m.norm&&x.m.lim){ s+='. Верхняя граница для взрослых — '+fmt(x.m.norm)+' '+x.m.u+' в день'+(x.m.src?' ('+esc(x.m.src)+')':'') }
+      else if(x.m.norm){ s+=' из '+fmt(x.m.norm)+' '+x.m.u+' ('+Math.round(x.pct)+' %)'; used(x.m,x.e.id) }
       s+='.';
       if(c.names.length) s+=' Не '+(one?'посчитана запись ':'посчитаны записи ')+no+': в базе у '+(one?'неё':'них')+' нет этого показателя, так что на самом деле больше.';
       else if(!x.e.likely&&c.known<c.all) s+=' Данные есть у '+c.known+' из '+c.all+' записей еды, остальные не посчитаны — на самом деле может быть больше.';
       return s;
     }
+    /* соль — натрий × 2,5; граница ВОЗ: 2000 мг натрия, это 5 г соли */
+    function saltLine(g){
+      var m=nutrMeta('na'), salt=function(mg){ return nutrNum(Math.round(mg*2.5/100)/10) }, lack=g.miss>=0.05?' Нет данных у '+Math.round(g.miss*100)+' % еды — на самом деле больше.':'';
+      return '<b>Соль</b>: '+salt(g.v)+' г, это '+nutrNum(g.v)+' мг натрия. Верхняя граница для взрослых — '+salt(m.norm)+' г соли ('+fmt(m.norm)+' мг натрия) в день ('+esc(m.src)+').'+lack;
+    }
+    if(q.kind==='salt'){
+      var na=nutrGot(d,'na');
+      if(na.v==null) return p(head+': данных о натрии в базе нет ни у одной записи.')+tail();
+      if(QSET) QSET.norm=['na'];
+      return p(head+':')+p(saltLine(na))+'<p class="mlHint">Соль, добавленная при готовке, сюда входит, только если она записана.</p>'+tail();
+    }
+    if(q.kind==='over'){
+      var lim=['na','sfa','caf'].map(function(id){ var m=nutrMeta(id), g=nutrGot(d,id), t={sfa:'Насыщенные жиры'}[id]||JR_N[id].t; return m&&m.norm?{id:id,t:t,m:m,v:g.v,miss:g.miss,pct:g.v!=null?g.v/m.norm*100:null}:null }).filter(function(x){ return x&&x.pct!=null });
+      var kn=goalNum('k'), kv=d.mac.k, up=lim.filter(function(x){ return x.pct>100 }), more=[];
+      if(kn>0&&kv>kn) more.push('<b>Калории</b>: '+fmt(Math.round(kv))+' из '+fmt(kn)+' ккал ('+Math.round(kv/kn*100)+' %, твоя цель).');
+      up.forEach(function(x){ more.push(x.id==='na'?saltLine({v:x.v,miss:x.miss}):'<b>'+esc(x.t)+'</b>: '+nutrNum(x.v)+' '+x.m.u+'. Верхняя граница для взрослых — '+fmt(x.m.norm)+' '+x.m.u+' в день ('+esc(x.m.src)+').') });
+      if(!more.length&&!lim.length) return p('Посчитать не из чего: у записей нет данных о составе.')+tail();
+      return (more.length?p(head+' больше границы:')+more.map(p).join(''):p(head+' выше границы ничего нет. Смотрю: '+esc(lim.map(function(x){ return cmpLow(x.id==='na'?'Соль':x.t)+' '+Math.round(x.pct)+' %' }).join(', '))+'.'))+
+        '<p class="mlHint">У витаминов и минералов норма — это сколько нужно, а не потолок, поэтому их здесь нет.</p>'+tail();
+    }
     if(hit.length){
       var rows=hit.map(row).filter(Boolean); if(!rows.length) return null;
-      return p(head+':')+rows.map(function(x){ if(x.e.dayOnly) return p(lineX(x)); var src=x.pct!=null&&x.pct<100?nutrSources(x.e,x.m.u,3):''; return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail();
+      return p(head+':')+rows.map(function(x){ if(x.e.dayOnly) return p(lineX(x)); var from=x.pct!=null&&x.pct<100&&rows.length<4?nutrSources(x.e,x.m.u,3):''; return p(line(x))+(from?'<p class="mbSum">'+from+'</p>':'') }).join('')+tail();
     }
-    var all=L.filter(function(e){ return !grp||e.group===grp }).map(row).filter(function(x){ return x&&x.pct!=null&&!x.m.lim&&x.miss<0.3 });
-    if(!all.length) return p('Посчитать не из чего: у записей '+(when==='сегодня'?'за сегодня ':'')+'нет данных о составе.')+tail();
-    var low=all.filter(function(x){ return x.pct<70 }).sort(function(a,b){ return a.pct-b.pct }).slice(0,3);
-    if(!low.length) return p(head+' по главным веществам'+(grp==='vit'?' (витаминам)':grp==='min'?' (минералам)':'')+' всё не меньше 70 % нормы.')+tail();
-    return p(head+' меньше всего от нормы:')+low.map(function(x){ var src=nutrSources(x.e,x.m.u,2); return p(line(x))+(src?'<p class="mbSum">'+src+'</p>':'') }).join('')+tail();
+    var every=L.filter(function(e){ return !grp||e.group===grp }).map(row).filter(function(x){ return x&&x.m.norm&&!x.m.lim }), few=every.filter(function(x){ return x.pct==null||x.miss>=0.3 }), all=every.filter(function(x){ return few.indexOf(x)<0 });
+    if(!all.length) return p('Посчитать не из чего: у записей '+(r.word==='сегодня'?'за сегодня ':'')+'нет данных о составе.')+tail();
+    var low=all.filter(function(x){ return x.pct<70 }).sort(function(a,b){ return a.pct-b.pct }).slice(0,3), fewP=few.length?p(nutrFew(few.map(function(x){ return x.e.title }),few.reduce(function(a,x){ return a.concat(x.who) },[]))):'';
+    if(!low.length&&few.length>all.length){ all.forEach(function(x){ used(x.m,x.e.id) });
+      return p(head+' сравнить с нормой можно только: '+all.map(function(x){ return esc(cmpLow(x.e.title))+' '+Math.round(x.pct)+' %' }).join(', ')+'.')+fewP+tail() }
+    if(!low.length){ all.forEach(function(x){ used(x.m,x.e.id) }); return p(head+' по главным веществам'+(grp==='vit'?' (витаминам)':grp==='min'?' (минералам)':'')+' всё не меньше 70 % нормы.')+fewP+tail() }
+    return p(head+' меньше всего от нормы:')+low.map(function(x){ var from=nutrSources(x.e,x.m.u,2); return p(line(x))+(from?'<p class="mbSum">'+from+'</p>':'') }).join('')+fewP+tail();
+  }
+  function rvDayWord(n){ return n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'дня':'дней' }
+  /* «откуда эта норма» после ответа о веществах — источник этой нормы, а не калорий (Астамур 22.12.2026) */
+  function nutrNormSource(ids){
+    if(!window.MealNorms) return null;
+    var by=[]; ids.forEach(function(id){ var s=id==='fib'||id==='p'?MealNorms.source(''):MealNorms.source(nutrJr(id)); if(s&&!by.some(function(x){ return x.url===s.url })) by.push(s) });
+    if(!by.length) return null;
+    return p('Нормы веществ — из таблиц EFSA (Европейское агентство по безопасности продуктов) и ВОЗ, под пол, возраст и вес из профиля. Для этого ответа:')+
+      '<p class="mbSum">'+by.map(function(s){ return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.t)+'</a>' }).join('<br>')+'</p>'+p(esc(normNote(window.HappyMealSpeechData.food_facts)));
   }
   /* БАДы голосом: «омега-3 три капсулы», «две таблетки магния». Записывает приём своего сохранённого варианта
      в раздел БАДов (как кнопка «Записать» на карточке добавки); шаблон каталога без своей этикетки — подсказка, не запись.
@@ -5135,6 +5239,7 @@ var MealBot=(function(){
     t=t.replace(/(\S+) граммах(?= |$)/g,function(phrase,amount){return C.gram_cases[amount]?C.gram_cases[amount]+' г':phrase});
     t=t.replace(/стограммовой порции /,'100 г ').replace(/^(если взять )не всю пачку, а /,'$1');
     var q=S.q, target=null;
+    if(q&&q.norm&&actRx(window.HappyMealSpeechData.nutrient_own.source_ask).test(t)) return Object.assign({},m,{normOf:q.norm});
     var ref=actRx(portionData.diary_question.reference).exec(original), key=ref&&substanceOf(ref[1]||ref[2]);
     if(key&&(key!=='kcal'||/(?:^| )(?:в )?(?:нем|ней)(?: |$)/.test(original))){   // «сколько в нём калорий» — о последней записи (05.12.2026)
       var named=q&&q.kind==='info'&&q.parts.length===1&&infoPortion(q.parts[0],q.fid,q.grams);
@@ -5163,6 +5268,7 @@ var MealBot=(function(){
       if(/^(?:за вчера скажи калории|а сколько вчера калорий было)$/.test(t)) target='сколько калорий вчера';
       var nextDay=/^а (?:за )?(сегодня|вчера|позавчера)$/.exec(t);
       if(nextDay) target=q.base+' '+nextDay[1];
+      var nextPer=q.nutr&&/^а за (неделю|месяц)$/.exec(t); if(nextPer) target=q.base+' за '+nextPer[1];
       if(/^а белка$/.test(t)) target='сколько белка я съел '+q.day;
     }
     if(!target&&!(q&&q.kind==='dayQuestion')){ var bareDay=/^а (?:за )?(вчера|позавчера)$/.exec(t); if(bareDay) target='что я ел '+bareDay[1] }   // «а вчера?» без прошлого вопроса — что записано за тот день (З32, 15.12.2026)
@@ -5354,7 +5460,7 @@ var MealBot=(function(){
     if(!m.norm) return p(head+': общей нормы в день в Meal нет.')+p(esc(normNote(C)));
     var t=head+(m.lim?': не больше ':': норма в день — ')+fmt(m.norm)+' '+esc(m.u)+(m.own?' (твоя цель).':normFor()+'.');
     try{ var d=typeof jrCompute==='function'?jrCompute({a:curDate,b:curDate}):null;
-      if(d&&!d.empty){ var v=e.id==='fib'?d.mac.fib:e.id==='p'?d.mac.p:d.v[e.id];
+      if(d&&!d.empty){ var v=nutrGot(d,e.id).v;
         if(v!=null) t+=' '+(curDate===todayISO()?'Сегодня':'За этот день')+' по дневнику — '+nutrNum(v)+' '+esc(m.u)+' ('+Math.round(v/m.norm*100)+' %).' } }catch(x){}
     return p(t)+p(esc(normNote(C)))+'<p class="mlHint">В дневник ничего не записал.</p>';
   }
@@ -5386,8 +5492,11 @@ var MealBot=(function(){
       var direct=unsupportedRequest(canData(),nrm(raw).trim().replace(/[?!.…]+$/,''));
       if(direct)return m.dry?{dry:1,clean:true,n:0}:direct;
     }
+    if(m.normOf&&m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var ns=nutrNormSource(m.normOf); if(ns) return ns }   // «откуда эта норма» после ответа о веществах (22.12.2026)
     /* Amurio Meal 34.74 · «почему у меня 2520 калорий», «откуда 157 г белка», «а источник?» — ответы из данных целей (bot-why.js, Астамур 08.12.2026) */
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&typeof MealBotWhy!=='undefined'){ var wy=MealBotWhy.say(S,raw); if(wy) return wy }
+    /* «чего не хватает в моём рационе», «хватает ли меди», «дефицит железа», «много ли я ем соли», «чего у меня больше нормы» — из дневника (22.12.2026) */
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var own=nutrOwn(raw), ownH=own&&nutrReply(own); if(ownH) return ownH }
     /* Meal · новые умения бота пачками (bot-more-*.js, решение Астамура 19.12.2026): модуль узнаёт свою фразу (match) и отвечает (run); не его — null, разбор идёт дальше */
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&window.MealBotMore){ for(var mi=0;mi<MealBotMore.length;mi++){ var md=MealBotMore[mi], ma=null; try{ ma=md.match(raw) }catch(e){ ma=null } if(!ma) continue; var mh=md.run(ma,chat,S,raw,MORE_API); if(mh) return mh+(S.pend.length?askHTML(S):'') } }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
@@ -5409,8 +5518,8 @@ var MealBot=(function(){
         if(nutrient){
           var summary=jrCompute({a:curDate,b:curDate}), meta=nutrMeta(nutrient.id);
           if(!summary||summary.empty)return p('За сегодня пока ничего не записано.'+(meta&&meta.norm>0?' '+esc(nutrient.title)+': до '+(meta.own?'твоей цели':'общего ориентира для здоровых взрослых')+' — все '+fmt(meta.norm)+' '+esc(meta.u)+'.':''));   // пустой день — вся норма (З32 N156, 15.12.2026)
-          var value=nutrient.id==='p'||nutrient.id==='fib'?summary.mac[nutrient.id]:summary.v[nutrient.id];
-          if(value!=null&&meta&&meta.norm>0&&!(summary.miss&&summary.miss[nutrient.id]))
+          var gotLeft=nutrGot(summary,nutrient.id), value=gotLeft.v;
+          if(value!=null&&meta&&meta.norm>0&&!gotLeft.miss)
             return p(esc(nutrient.title)+': до '+(meta.own?'твоей цели':'общего ориентира для здоровых взрослых')+' осталось '+fmt(Math.max(0,meta.norm-value))+' '+esc(meta.u)+'.');
           return nutrAsk('сколько '+remaining[1]+' сегодня')
         }
@@ -5661,12 +5770,13 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox){ var ja=journalAsk(ORIG.trim()); if(ja) return ja }   // «как я спал», «была ли тренировка», «что было вчера» — из журналов Day и Sport (21.12.2026)   // «хватит ли белка на силовую», «можно ли уже тренироваться» — из дневника и замеров (17.12.2026)
     if(m.kind!=='photo'&&!m.inbox){ var kr=knowRule(ORIG.trim()); if(kr) return kr }   // «как недосып влияет на аппетит» — знания правил с источниками (shared/happy-know.js, 21.12.2026)
     if(m.kind!=='photo'&&!m.inbox){ var ck=cookAsk(ORIG.trim(),asked); if(ck) return ck }   // «сколько варить гречку» — справочник готовки
-    if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq }
+    if(m.kind!=='photo'&&!m.inbox){ var nq=nutrAsk(ORIG.trim()); if(nq) return nq;
+      if(actRx((window.HappyMealSpeechData.nutrient_own||{}).lack_other).test(ORIG.trim())) return offTopic() }   // «мне не хватает сна» — не еда и не вещество (22.12.2026)
     if(m.kind!=='photo'){var info=infoReply(S,bare,true);if(info!=null)return info}
     if(m.kind!=='photo'){ var ga=goalAsk(bare); if(ga){ if(typeof MealBotWhy!=='undefined'&&!NEST) MealBotWhy.note(S,bare); return ga } }
     if(/сколько\s+(я\s+)?(уже\s+|сегодня\s+|всего\s+)*(калори|ккал|набрал|съел)/.test(ORIG)||/(калори\S*|ккал)\s+(я\s+)?(уже\s+)?(набрал|съел|за сегодня|сегодня)/.test(ORIG)) return todayTotals();
     if(/что\s+(я\s+)?(уже\s+|сегодня\s+)*(записал|записано|съел|ел)(\s|$)/.test(ORIG)||/^(покажи|что)\s+(записи|день|записано|за сегодня)/.test(ORIG)) return todayList();
-    if(/(список|чего)\s+(недостающ|не хватает|нет в базе)|что\s+не\s+нашел|ненайденн/.test(bare)) return missShow();
+    if(/(список|чего)\s+(недостающ|не хватает|нет в базе)|что\s+не\s+нашел|ненайденн/.test(bare)&&!/(^|\s)(эт(ому|ой)|блюд\S*|рецепт\S*)(\s|$)/.test(bare)) return missShow();
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&!/\d/.test(bare)){ var kg=knowGap(chat,ORIG.trim()); if(kg) return kg }   // вопрос вне знаний правил: не запись; ответ модели или «пока не знаю» (Астамур 21.12.2026)
     var opq=typeof MealOwnProduct!=='undefined'&&!m.inbox&&(MealOwnProduct.request(m.text)||m.text!==bare&&MealOwnProduct.request(bare));
     if(opq&&opq.dish) return p('Своё блюдо собирается в чате «Рецепт»: продиктуй состав, например «салат: огурец 150 г, помидоры 200 г, ложка масла», и сохрани в «Мои рецепты».')+chips([['recipechat:x','Открыть «Рецепт»']]);
