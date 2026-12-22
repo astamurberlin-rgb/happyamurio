@@ -3,287 +3,79 @@
   {
    "id": "claude",
    "name": "Claude",
+   "plan": "ultra",
+   "plans": [
+    {"id": "pro", "name": "Pro", "price": "$20", "month": {"opus": 1178, "sonnet": 837}, "note": "Есть и окно в пять часов: в него помещается примерно дневная доля."},
+    {"id": "max", "name": "Max", "price": "$100", "month": {"opus": 5730, "sonnet": 4210, "fable": 1230}, "note": "Есть и окно в пять часов: в него помещается чуть больше половины дневной доли."},
+    {"id": "ultra", "name": "Ultra", "price": "$200", "month": {"opus": 11726, "sonnet": 8540, "fable": 2460}, "note": "Окна в пять часов нет, если аккаунт подтверждён: считается только неделя."}
+   ],
+   "absent": {"fable": "На Pro Fable работает только за отдельные кредиты."},
+   "half": ["fable"],
+   "promo": {"mult": 2, "from": "2026-12-21T19:00:00Z", "until": "2027-01-04T00:00:00Z", "note": "До 4 января лимит Claude тратится вдвое медленнее: праздничная акция. В числах она уже учтена."},
    "rows": [
-    {
-     "model": "fable",
-     "name": "Fable",
-     "effort": "low",
-     "usd": 3.1,
-     "score": 54
-    },
-    {
-     "model": "fable",
-     "name": "Fable",
-     "effort": "medium",
-     "usd": 3.8,
-     "score": 56
-    },
-    {
-     "model": "fable",
-     "name": "Fable",
-     "effort": "high",
-     "usd": 9.08,
-     "score": 62
-    },
-    {
-     "model": "fable",
-     "name": "Fable",
-     "effort": "xhigh",
-     "usd": 14.83,
-     "score": 62
-    },
-    {
-     "model": "fable",
-     "name": "Fable",
-     "effort": "max",
-     "usd": 26.54,
-     "score": 65
-    },
-    {
-     "model": "opus",
-     "name": "Opus",
-     "effort": "low",
-     "usd": 0.98,
-     "score": 35
-    },
-    {
-     "model": "opus",
-     "name": "Opus",
-     "effort": "medium",
-     "usd": 2.45,
-     "score": 48
-    },
-    {
-     "model": "opus",
-     "name": "Opus",
-     "effort": "high",
-     "usd": 3.46,
-     "score": 52
-    },
-    {
-     "model": "opus",
-     "name": "Opus",
-     "effort": "xhigh",
-     "usd": 6.05,
-     "score": 58
-    },
-    {
-     "model": "opus",
-     "name": "Opus",
-     "effort": "max",
-     "usd": 10.04,
-     "score": 59
-    },
-    {
-     "model": "sonnet",
-     "name": "Sonnet",
-     "effort": "low",
-     "usd": 0.51,
-     "score": 26
-    },
-    {
-     "model": "sonnet",
-     "name": "Sonnet",
-     "effort": "medium",
-     "usd": 0.78,
-     "score": 31
-    },
-    {
-     "model": "sonnet",
-     "name": "Sonnet",
-     "effort": "high",
-     "usd": 1.64,
-     "score": 41
-    },
-    {
-     "model": "sonnet",
-     "name": "Sonnet",
-     "effort": "xhigh",
-     "usd": 4.09,
-     "score": 50
-    },
-    {
-     "model": "sonnet",
-     "name": "Sonnet",
-     "effort": "max",
-     "usd": 10.02,
-     "score": 55
-    }
+    {"model": "fable", "name": "Fable 5.2", "effort": "low", "usd": 3.74, "score": 51, "min": 6.9},
+    {"model": "fable", "name": "Fable 5.2", "effort": "medium", "usd": 4.61, "score": 54, "min": 8.5},
+    {"model": "fable", "name": "Fable 5.2", "effort": "high", "usd": 11.0, "score": 58, "min": 18.4},
+    {"model": "fable", "name": "Fable 5.2", "effort": "xhigh", "usd": 18.26, "score": 59, "min": 30},
+    {"model": "fable", "name": "Fable 5.2", "effort": "max", "usd": 32.63, "score": 62, "min": 50.6},
+    {"model": "opus", "name": "Opus 5.6", "effort": "low", "usd": 1.42, "score": 59},
+    {"model": "opus", "name": "Opus 5.6", "effort": "medium", "usd": 1.58, "score": 59},
+    {"model": "opus", "name": "Opus 5.6", "effort": "high", "usd": 2.12, "score": 61},
+    {"model": "opus", "name": "Opus 5.6", "effort": "xhigh", "usd": 3.35, "score": 62},
+    {"model": "opus", "name": "Opus 5.6", "effort": "max", "usd": 11.37, "score": 65},
+    {"model": "sonnet", "name": "Sonnet 5.6", "effort": "low", "usd": 0.55, "score": 46},
+    {"model": "sonnet", "name": "Sonnet 5.6", "effort": "medium", "usd": 0.73, "score": 49},
+    {"model": "sonnet", "name": "Sonnet 5.6", "effort": "high", "usd": 1.4, "score": 54},
+    {"model": "sonnet", "name": "Sonnet 5.6", "effort": "xhigh", "usd": 2.8, "score": 57},
+    {"model": "sonnet", "name": "Sonnet 5.6", "effort": "max", "usd": 7.82, "score": 59}
    ]
   },
   {
    "id": "gpt",
    "name": "GPT",
-   "rows": [
-    {
-     "model": "astra63",
-     "name": "Astra 6.3",
-     "effort": "low",
-     "usd": 0.39,
-     "score": 43,
-     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
-    },
-    {
-     "model": "astra63",
-     "name": "Astra 6.3",
-     "effort": "medium",
-     "usd": 1.01,
-     "score": 57,
-     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
-    },
-    {
-     "model": "astra63",
-     "name": "Astra 6.3",
-     "effort": "high",
-     "usd": 1.95,
-     "score": 61,
-     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
-    },
-    {
-     "model": "astra63",
-     "name": "Astra 6.3",
-     "effort": "xhigh",
-     "usd": 2.74,
-     "score": 62,
-     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
-    },
-    {
-     "model": "astra63",
-     "name": "Astra 6.3",
-     "effort": "max",
-     "usd": 6.13,
-     "score": 64,
-     "extra": "Срез Artificial Analysis v5.0.2 от 12.12.2026, скорость Standard. Это цена тестовой задачи в API, не расход подписки."
-    },
-    {
-     "model": "astra",
-     "name": "Astra 6.2",
-     "effort": "low",
-     "usd": 0.66,
-     "score": 46
-    },
-    {
-     "model": "astra",
-     "name": "Astra 6.2",
-     "effort": "medium",
-     "usd": 1.62,
-     "score": 57
-    },
-    {
-     "model": "astra",
-     "name": "Astra 6.2",
-     "effort": "high",
-     "usd": 2.07,
-     "score": 60
-    },
-    {
-     "model": "astra",
-     "name": "Astra 6.2",
-     "effort": "xhigh",
-     "usd": 2.52,
-     "score": 62
-    },
-    {
-     "model": "astra",
-     "name": "Astra 6.2",
-     "effort": "max",
-     "usd": 4,
-     "score": 62
-    },
-    {
-     "model": "sol",
-     "name": "Sol 6.2",
-     "effort": "low",
-     "usd": 0.18,
-     "score": 41
-    },
-    {
-     "model": "sol",
-     "name": "Sol 6.2",
-     "effort": "medium",
-     "usd": 0.41,
-     "score": 52
-    },
-    {
-     "model": "sol",
-     "name": "Sol 6.2",
-     "effort": "high",
-     "usd": 0.56,
-     "score": 55
-    },
-    {
-     "model": "sol",
-     "name": "Sol 6.2",
-     "effort": "xhigh",
-     "usd": 0.65,
-     "score": 56
-    },
-    {
-     "model": "sol",
-     "name": "Sol 6.2",
-     "effort": "max",
-     "usd": 1.01,
-     "score": 57
-    },
-    {
-     "model": "astra",
-     "name": "Astra 6.2",
-     "effort": "max · Ultrafast",
-     "usd": 12,
-     "score": 62,
-     "extra": "Ultrafast меняет скорость, не уровень усилия. Цена здесь рассчитана как ×3 к Standard по акции API до 28.02.2027; с 01.03.2027 по тихоокеанскому времени — ×6. Расход подписки показан в пояснении «Лимиты»."
-    },
-    {
-     "model": "sol",
-     "name": "Sol 6.2",
-     "effort": "max · Ultrafast",
-     "usd": 3.03,
-     "score": 57,
-     "extra": "Ultrafast меняет скорость, не уровень усилия. Цена здесь рассчитана как ×3 к Standard по акции API до 28.02.2027; с 01.03.2027 по тихоокеанскому времени — ×6. Расход подписки показан в пояснении «Лимиты»."
-    }
+   "plan": "pro100",
+   "plans": [
+    {"id": "plus", "name": "Plus", "price": "$20", "month": {"astra": 435, "sol": 186}, "note": "Есть и окно в пять часов: в него помещается примерно дневная доля. Astra 6.3 пересчитана с тарифа за $200."},
+    {"id": "pro100", "name": "Pro", "price": "$100", "month": {"astra": 5210, "sol": 2180}, "note": "Окна в пять часов нет, считается только неделя. Astra 6.3 пересчитана с тарифа за $200."},
+    {"id": "pro200", "name": "Pro", "price": "$200", "month": {"astra": 10474, "sol": 4484}, "note": "Окна в пять часов нет, считается только неделя."},
+    {"id": "pro500", "name": "Pro", "price": "$500", "month": {"astra": 24700, "sol": 11200}, "note": "Окна в пять часов нет, считается только неделя. Astra 6.3 пересчитана с тарифа за $200. Ultrafast есть только здесь."}
    ],
-   "foot": [
-    "На максимальном усилии индекс Artificial Analysis: Astra 6 — 57, Sol 6.2 — 57, Astra 6.2 — 62. В этом наборе задач Sol 6.2 стоил около 15% цены Astra 6 по тарифам API. В отдельном тесте работы с кодом Astra 6.2 и Astra 6 выступили на одном уровне.",
-    "В тесте Artificial Analysis Astra 6.3 Medium получила 57 баллов за $1,01, Astra 6.2 Medium — 57 за $1,62. High 6.3: 61 за $1,95. Max 6.3: 64 за $6,13. Это средние по одному набору тестов, не цена твоей задачи."
-   ]
+   "rows": [
+    {"model": "astra", "name": "Astra 6.3", "effort": "low", "usd": 0.41, "score": 39, "min": 1.2},
+    {"model": "astra", "name": "Astra 6.3", "effort": "medium", "usd": 1.2, "score": 54, "min": 2.9},
+    {"model": "astra", "name": "Astra 6.3", "effort": "high", "usd": 2.39, "score": 58, "min": 5},
+    {"model": "astra", "name": "Astra 6.3", "effort": "xhigh", "usd": 3.37, "score": 59, "min": 7.4},
+    {"model": "astra", "name": "Astra 6.3", "effort": "max", "usd": 8.06, "score": 61, "min": 16},
+    {"model": "sol", "name": "Sol 6.2", "effort": "low", "usd": 0.22, "score": 36, "min": 2.1},
+    {"model": "sol", "name": "Sol 6.2", "effort": "medium", "usd": 0.47, "score": 48, "min": 4.1},
+    {"model": "sol", "name": "Sol 6.2", "effort": "high", "usd": 0.65, "score": 51, "min": 5.8},
+    {"model": "sol", "name": "Sol 6.2", "effort": "xhigh", "usd": 0.73, "score": 52, "min": 6.7},
+    {"model": "sol", "name": "Sol 6.2", "effort": "max", "usd": 1.14, "score": 54, "min": 11.1},
+    {"model": "sol", "name": "Sol 6.2", "effort": "Ultrafast", "usd": 3.42, "score": 54, "min": 4.5, "sub_mult": 2, "only": ["pro500"], "extra": "Это тот же max, только быстрее: Ultrafast меняет скорость, а не ум. В API ×3 к обычной цене до 28.02.2027, с 1 марта ×6.", "sub_note": "Это тот же max, только быстрее. Из лимита Ultrafast берёт ×6 от обычного.", "absent": "Ultrafast есть только на Pro за $500. На Astra 6.3 его нет ни на одном тарифе."}
+   ],
+   "foot": "Ultra и Persistent полоской не показать: они сами запускают агентов снова и снова, предела расхода нет. Когда их брать — ниже, в «Какое усилие брать под задачу»."
   },
   {
    "id": "gemini",
    "name": "Gemini",
+   "plan": "aipro",
+   "plans": [
+    {"id": "aipro", "name": "AI Pro", "price": "$20", "month": {"gemini": 522, "helium": 521}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},
+    {"id": "ultra100", "name": "Ultra", "price": "$100", "month": {"gemini": 2610, "helium": 2608}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},
+    {"id": "ultra200", "name": "Ultra", "price": "$200", "month": {"gemini": 10436, "helium": 10416}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."}
+   ],
    "rows": [
-    {
-     "model": "gemini",
-     "name": "Neon",
-     "effort": "low",
-     "usd": 0.88,
-     "score": 44
-    },
-    {
-     "model": "gemini",
-     "name": "Neon",
-     "effort": "medium",
-     "usd": 1.9,
-     "score": 55
-    },
-    {
-     "model": "gemini",
-     "name": "Neon",
-     "effort": "high",
-     "usd": 3.74,
-     "score": 60
-    },
-    {
-     "model": "gemini",
-     "name": "Neon",
-     "effort": "xhigh",
-     "usd": 6.44,
-     "score": 62
-    }
+    {"model": "gemini", "name": "Neon", "effort": "low", "usd": 1.02, "score": 39, "min": 3.4},
+    {"model": "gemini", "name": "Neon", "effort": "medium", "usd": 2.18, "score": 51, "min": 7.4},
+    {"model": "gemini", "name": "Neon", "effort": "high", "usd": 4.39, "score": 57, "min": 13.3},
+    {"model": "gemini", "name": "Neon", "effort": "xhigh", "usd": 7.52, "score": 59, "min": 20},
+    {"model": "helium", "name": "Helium", "effort": "minimal", "usd": 0.15, "score": 21, "min": 0.8},
+    {"model": "helium", "name": "Helium", "effort": "low", "usd": 0.21, "score": 25, "min": 1.1},
+    {"model": "helium", "name": "Helium", "effort": "medium", "usd": 0.91, "score": 40, "min": 3.0},
+    {"model": "helium", "name": "Helium", "effort": "high", "usd": 2.28, "score": 50, "min": 6.5},
+    {"model": "helium", "name": "Helium", "effort": "xhigh", "usd": 3.80, "score": 55, "min": 11.4}
    ]
   }
  ],
- "base": {
-  "model": "opus",
-  "effort": "medium"
- }
+ "base": {"model": "opus", "effort": "medium"}
 }

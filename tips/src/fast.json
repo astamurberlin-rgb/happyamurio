@@ -13,8 +13,8 @@
    "name": "Terra 6.1"
   },
   {
-   "id": "hydrogen",
-   "name": "Hydrogen 4"
+   "id": "helium",
+   "name": "Helium"
   },
   {
    "id": "flashlite",
@@ -22,7 +22,7 @@
   },
   {
    "id": "sonnet",
-   "name": "Sonnet 5.5"
+   "name": "Sonnet 5.6"
   }
  ],
  "slides": [
@@ -63,11 +63,11 @@
      "note": "Токены: $1 вход, $5 выход за миллион."
     },
     {
-     "model": "hydrogen",
+     "model": "helium",
      "value": 6.75,
      "show": "$6,75",
      "tag": "",
-     "note": "Токены: $1,50 вход, $7,50 выход за миллион. Это новое имя Flash; он вдвое дороже прежнего 3.8 Flash."
+     "note": "Токены: $1,50 вход, $7,50 выход за миллион. С 18.12 заменил Hydrogen по той же цене."
     },
     {
      "model": "sonnet",
@@ -88,38 +88,38 @@
    "rows": [
     {
      "model": "luna",
-     "value": 1.56,
-     "show": "1,6 с",
+     "value": 1.54,
+     "show": "1,5 с",
      "tag": "без размышлений",
-     "note": "На medium: 6,2 с."
+     "note": "На medium: 4,6 с."
     },
     {
      "model": "terra",
-     "value": 2.51,
+     "value": 2.48,
      "show": "2,5 с",
      "tag": "без размышлений",
      "note": "На medium: 5,4 с."
     },
     {
-     "model": "flashlite",
-     "value": 4.73,
-     "show": "4,7 с",
-     "tag": "минимум",
-     "note": "Уровень по умолчанию."
+     "model": "helium",
+     "value": 2.63,
+     "show": "2,6 с",
+     "tag": "minimal",
+     "note": "На low: 3,1 с. На medium: 6,8 с."
     },
     {
      "model": "haiku",
-     "value": 5.91,
-     "show": "5,9 с",
+     "value": 4.46,
+     "show": "4,5 с",
      "tag": "low",
      "note": "На medium: 9,3 с. Без размышлений Haiku в тесте не мерили."
     },
     {
-     "model": "hydrogen",
-     "value": 6.09,
-     "show": "6,1 с",
-     "tag": "low",
-     "note": "На medium: 12,4 с."
+     "model": "flashlite",
+     "value": 4.49,
+     "show": "4,5 с",
+     "tag": "минимум",
+     "note": "Уровень по умолчанию."
     }
    ]
   },
@@ -133,36 +133,36 @@
    "rows": [
     {
      "model": "flashlite",
-     "value": 314,
-     "show": "314 ток/с",
+     "value": 330,
+     "show": "330 ток/с",
      "tag": "минимум",
      "note": ""
     },
     {
      "model": "haiku",
-     "value": 216,
-     "show": "216 ток/с",
+     "value": 228,
+     "show": "228 ток/с",
      "tag": "low",
      "note": ""
     },
     {
-     "model": "hydrogen",
-     "value": 158,
-     "show": "158 ток/с",
-     "tag": "low",
+     "model": "helium",
+     "value": 225,
+     "show": "225 ток/с",
+     "tag": "minimal",
      "note": ""
     },
     {
      "model": "luna",
-     "value": 82,
-     "show": "82 ток/с",
+     "value": 117,
+     "show": "117 ток/с",
      "tag": "без размышлений",
      "note": ""
     },
     {
      "model": "terra",
-     "value": 58,
-     "show": "58 ток/с",
+     "value": 59,
+     "show": "59 ток/с",
      "tag": "без размышлений",
      "note": ""
     }
@@ -178,40 +178,34 @@
    "rows": [
     {
      "model": "terra",
-     "value": 31,
-     "show": "31",
+     "value": 28,
+     "show": "28",
      "tag": "без размышлений",
-     "note": "На medium 38, на max 51 из 100."
+     "note": "На medium 34, на max 47 из 100."
     },
     {
-     "model": "hydrogen",
-     "value": 27,
-     "show": "27",
-     "tag": "low",
-     "note": "На medium 41, на xhigh 54 из 100."
+     "model": "helium",
+     "value": 21,
+     "show": "21",
+     "tag": "minimal",
+     "note": "На medium 40, на xhigh 55 из 100."
     },
     {
      "model": "haiku",
-     "value": 19,
-     "show": "19",
+     "value": 17,
+     "show": "17",
      "tag": "low",
-     "note": "На medium 25, на max 37 из 100."
-    },
-    {
-     "model": "flashlite",
-     "value": 12,
-     "show": "12",
-     "tag": "минимум",
-     "note": "Других уровней в тесте нет."
+     "note": "На medium 22, на max 34 из 100."
     },
     {
      "model": "luna",
      "value": 9,
      "show": "9",
      "tag": "без размышлений",
-     "note": "На medium 18, на max 28 из 100."
+     "note": "На medium 16, на max 24 из 100."
     }
-   ]
+   ],
+   "foot": "Flash-Lite в новой версии индекса ещё не считали: в прошлой у него было 12."
   },
   {
    "id": "says",
@@ -236,9 +230,9 @@
      "text": "Быстрая модель для ясного письма, работы с картинками и управления компьютером."
     },
     {
-     "model": "hydrogen",
-     "head": "Google · Hydrogen",
-     "text": "Быстро выполняет повседневные задачи и работу агентов. Заменяет 3.8 Flash."
+     "model": "helium",
+     "head": "Google · Helium",
+     "text": "Быстрая модель для повседневных задач и агентов. С 18.12 заменяет Hydrogen по той же цене: отвечает быстрее и тратит на 40% меньше токенов на ответ."
     },
     {
      "model": "flashlite",
@@ -256,7 +250,7 @@
    "items": [
     {
      "head": "Запись еды и короткий ответ",
-     "text": "Важно: цена и первое слово. С 20.11 модель выбираем пробой: Haiku 5.5, Flash-Lite 3.5 и Hydrogen. Haiku по токенам дешевле Flash-Lite в 3–5 раз."
+     "text": "Важно: цена и первое слово. С 20.11 модель выбираем пробой: Haiku 5.5, Flash-Lite 3.5 и Helium. Haiku по токенам дешевле Flash-Lite в 3–5 раз."
     },
     {
      "head": "Найти продукт или запись в приложении",
@@ -264,7 +258,7 @@
     },
     {
      "head": "Совет, разбор дня, рецепт",
-     "text": "Важно: знания, а не скорость. Сюда идёт сильная модель. Основной кандидат — Hydrogen, запасной — Terra."
+     "text": "Важно: знания, а не скорость. Сюда идёт сильная модель. Основной кандидат — Helium, запасной — Terra."
     },
     {
      "head": "Рецепт из интернета",
