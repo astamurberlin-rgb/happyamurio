@@ -49,7 +49,8 @@
     return null;
   }
 
-  /* «Кажется, X вызывает Y»: после общей справки — показать связи или начать наблюдение (Астамур 22.12.2026: «если человека
+  /* «Кажется, X вызывает Y» о своих шкалах и отметках, про которые общей справки нет (с ней отвечает relate в chat.js):
+     показать связи или начать наблюдение (Астамур 22.12.2026: «если человека
      взаимосвязи просит понять, то мы можем общие данные дать, но как раз помочь ему либо посмотреть связи, либо создать наблюдение»).
      env: scales — шкалы человека, more — готовые шкалы Day, которых у него нет, marks:[{id,name}], words — слова шкал */
   const CAUSE = /(?:^| )(?:вызыва\S*|влия\S*|усилива\S*|провоцир\S*|завис\S*|связан\S*)(?= |$)/, FROM = /(?:^| )(?:из-за|от)(?= |$)/;
@@ -86,8 +87,11 @@
   }
   const OFF = 'Наблюдения сейчас недоступны: открой последнюю версию Day.';
   const blocked = api => { if (typeof writeGuard === 'function' && writeGuard()) { api.bubble('Сейчас изменить нельзя: войди в аккаунт или открой последнюю версию приложения.'); return true; } return false; };
-  /* о каком речь: идущее, иначе последнее законченное, иначе ближайшее */
-  const cur = () => { const D = O(), L = D.list(D.db()); return L.filter(o => D.st(o) === 'on').pop() || L.filter(o => D.st(o) === 'done').pop() || L[0]; };
+  /* о каком речь: идущее (сначала то, что следит за шкалой), иначе последнее законченное, иначе ближайшее */
+  const cur = () => { const D = O(), L = D.list(D.db()), on = L.filter(o => D.st(o) === 'on'); return on.filter(o => o.mk).pop() || on.pop() || L.filter(o => D.st(o) === 'done').pop() || L[0]; };
+  /* меняем срок или удаляем, а подходит несколько — спрашиваем */
+  const ASK = {obs_end:'Какое закончить?', obs_more:'Какое продлить?', obs_del:'Какое удалить?'};
+  const several = kind => { const D = O(); return ASK[kind] ? D.list(D.db()).filter(o => kind === 'obs_del' || D.st(o) === 'on').reverse().slice(0, 4) : []; };
   function till(a, t) {
     const D = O(); t = t || {n:1, unit:'month'};
     if (t.unit === 'day') return D.plus(a, t.n - 1);
@@ -169,15 +173,21 @@
   function run(action, api) {
     const f = action && RUN[action.kind]; if (!f) return false;
     if (!O()) { api.bubble(OFF); return true; }
-    f(action, api, cur()); return true;
+    const L = several(action.kind);
+    if (L.length > 1) api.ask(ASK[action.kind], L.map(o => ({name:O().nameOf(o), run:() => f(action, api, o)})));
+    else f(action, api, L[0] || cur());
+    return true;
   }
 
-  function begin(add, mk, fid, fresh, sk) {
-    const live = () => { const D = O(); return D.list(D.db()).filter(o => D.st(o) !== 'done' && o.mk === mk && D.fidsOf(o).includes(fid))[0]; };
-    if (live()) { add('Открыть наблюдение', () => O().view(live().id)); return; }
-    const isNew = fresh && (fresh.m || fresh.tag);
-    add('Начать наблюдение', () => { const o = live(); if (o) O().view(o.id);
-      else O().open(null, Object.assign({mk, fids:[fid], fresh:isNew ? {...fresh} : null, mode:fresh && fresh.m ? 'own' : 'over'}, sk && sk !== 'day' ? {sk} : {})); });
+  /* кнопка «Начать наблюдение»: форма уже заполнена. fresh — чего у человека нет: {m} шкала, {tag} или {tap} отметка;
+     заводится только по «Начать» в форме. Такое наблюдение уже есть — «Открыть наблюдение» */
+  function option({mk, fids = [], scales = [], fresh = null, sk = null}) {
+    const live = () => { const D = O(); return D && D.list(D.db()).filter(o => D.st(o) !== 'done' && o.mk === mk && fids.some(f => D.fidsOf(o).includes(f)))[0]; };
+    return {name:live() ? 'Открыть наблюдение' : 'Начать наблюдение', run() {
+      if (!O()) { if (typeof toast === 'function') toast(OFF); return; }
+      const o = live(); if (o) { O().view(o.id); return; }
+      O().open(null, Object.assign({mk, fids:fids.slice(), scales:scales.slice(), fresh:fresh && (fresh.m || fresh.tag || fresh.tap) ? {...fresh} : null, mode:fresh && fresh.m ? 'own' : 'over'}, sk && sk !== 'day' ? {sk} : {}));
+    }};
   }
   function offer(p, api) {
     if (!O()) return false;
@@ -187,12 +197,12 @@
       : p.fresh.m ? 'Отметка ' + X + ' у тебя есть, шкалы ' + S + ' пока нет. Могу завести её и начать наблюдение.'
       : 'Шкала ' + S + ' у тебя есть, отметки ' + X + ' пока нет. Могу завести её и начать наблюдение.');
     if (p.both) api.button(box, 'Показать связи', () => api.submit('Влияет ли «' + p.name + '» на «' + p.m.t + '»?'));
-    begin((t, f) => api.button(box, t, f), p.mk, p.fid, p.fresh); return true;
+    const x = option({mk:p.mk, fids:[p.fid], fresh:p.fresh}); api.button(box, x.name, x.run); return true;
   }
   const distress = text => typeof DayScaleWords !== 'undefined' && DayScaleWords.inDistress && DayScaleWords.inDistress(text);
-  /* чат зовёт сам: после общей справки (knowRule, adviceTopic) и под ответом «Связей» о паре */
-  globalThis.DayObsTail = (text, api) => { const p = O() && !distress(text) && pair(text); return !!p && offer(p, api); };
-  globalThis.DayObsPair = (c, add) => { if (O() && c && c.kind === 'pair' && c.fid && c.mk) begin(add, c.mk, c.fid, null, c.sk); };
+  /* чат зовёт сам: в ответе relate (общая справка о «X вызывает Y», chat.js) и под ответом «Связей» о паре */
+  globalThis.DayObsOption = option;
+  globalThis.DayObsPair = (c, add) => { if (O() && c && c.kind === 'pair' && c.fid && c.mk) { const x = option({mk:c.mk, fids:[c.fid], sk:c.sk}); add(x.name, x.run); } };
   const M = {id:'obs', early:true, match, run, pair, matchPair};
   (globalThis.DayBotMore = globalThis.DayBotMore || []).push(M, {id:'obs-pair', early:true, match:text => distress(text) ? null : matchPair(text), run:offer});
   if (typeof module !== 'undefined') module.exports = M;

@@ -1153,7 +1153,7 @@ function bindGrips(){
   });
 }
 /* раскрыть период в списке (страницы периода больше нет) */
-function openPeriod(k){ if(!document.querySelector('[data-screen="marks"].on')) go('marks'); if(openK!==k) expand(k) }
+function openPeriod(k){ if(!document.querySelector('[data-screen="marks"].on')) go('marks'); globalThis.DayObs?.setTab?.(false); if(openK!==k) expand(k) }
 function bind(){
   var list=document.getElementById('dayPeriods'), page=block();
   if(!list||list.dataset.bound) return; list.dataset.bound='1';

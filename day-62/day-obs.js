@@ -152,6 +152,8 @@ function arrange(list0,obs){
   var out=list0.slice();(obs||DB.sections.filter(function(s){return isOb(s.k)})).forEach(function(s){var o=byId(s.k.slice(3)),i=o?out.map(function(x){return x.k}).indexOf(o.after):-1;
     out.splice(i<0?out.length:i+1,0,s)});return out;
 }
+/* свой раздел назван, как шкала или отметка: в речи это слово — шкала, а не раздел (бот, parser.js) */
+function echo(s){if(!isOb(s.k)) return false;var n=low(s.t);return DB.metrics.concat(DB.taps||[],DB.counters||[]).some(function(m){return low(m.t)===n})||(DB.tags||[]).some(function(t){return low(t)===n})}
 /* на дату d раздел показывать незачем: наблюдение не идёт (главная, диск разделов, бот) */
 function hides(k,d){if(!isOb(k)) return false;var o=byId(k.slice(3));if(!o||own(o)!==k) return true;var B=bounds(o);return d<B.from||d>B.to}
 function tagNames(o){return fidsOf(o).filter(function(f){return f.indexOf('t:')===0}).map(function(f){return f.slice(2)})}
@@ -187,6 +189,7 @@ function where(key){
 }
 /* журнал: отметка раздела относится и к наблюдению */
 function also(sub,d,sk,marks){
+  if(isOb(sk)) return sub;
   var L=list(DB).filter(function(o){var B=bounds(o),K=keysOf(o);return !own(o)&&K.length&&B.from<=d&&d<=B.to&&(marks||[]).some(function(x){return x&&K.indexOf(x.k)>=0})});
   return !L.length?sub:(sub?sub+' · ':'')+(L.length>1?L.length+' '+word(L.length,['наблюдение','наблюдения','наблюдений']):nameOf(L[0]));
 }
@@ -200,20 +203,19 @@ function paintLinks(){
     (L.length?L.map(function(o){var k=st(o)!=='soon'?look(o):null;var h=rowHTML(o,k?shift(k):stateLine(o));return k?h.replace('<small>','<small class="ob-ans">').replace('</small>','</small><small>'+esc(stateLine(o))+'</small>'):h}).join('')
       :'<button type="button" class="ob-create" data-ob-new>'+PLUS+'<span>Новое наблюдение</span></button>');
 }
-/* Настройки → Разделы дня → Наблюдения: здесь заводят и меняют */
+/* Настройки → Разделы главного экрана → Наблюдения: здесь заводят и меняют */
 function paintSet(){
-  var tabs=$('daySecTabs');if(!tabs) return;var pane=$('obsPane');
-  if(!pane){pane=doc.createElement('div');pane.id='obsPane';pane.hidden=true;tabs.parentNode.appendChild(pane);
-    tabs.insertAdjacentHTML('beforeend','<button type="button" data-ob-tab aria-pressed="false">Наблюдения</button>');
-    tabs.addEventListener('click',function(e){var b=e.target.closest('button');if(!b) return;var me='obTab' in b.dataset;
-      if(me){e.stopImmediatePropagation();tabs.parentNode.querySelectorAll('[data-tab-pane]').forEach(function(x){x.hidden=true})}
-      else tabs.parentNode.querySelectorAll('[data-tab-pane]').forEach(function(x){x.hidden=x.dataset.tabPane!==b.dataset.tab});
-      pane.hidden=!me;tabs.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})},true)}
+  var rows=$('dayPeriods');if(!rows) return;var pane=$('obsPane');
+  if(!pane){pane=doc.createElement('div');pane.id='obsPane';pane.hidden=true;rows.after(pane);
+    rows.insertAdjacentHTML('beforebegin','<div class="hp-seg ob-tabs" id="obsTabs" role="group" aria-label="Разделы или наблюдения"><button type="button" class="on" data-ob-tab="0" aria-pressed="true">Разделы</button><button type="button" data-ob-tab="1" aria-pressed="false">Наблюдения</button></div>');
+    $('obsTabs').addEventListener('click',function(e){var b=e.target.closest('button');if(b) setTab(b.dataset.obTab==='1')})}
   var L=list(DB).slice().reverse(),rank={on:0,soon:1,done:2};L.sort(function(a,b){return rank[st(a)]-rank[st(b)]});
   pane.innerHTML=L.map(function(o){var B=bounds(o);return rowHTML(o,spanText(B.from,B.to)+(own(o)?' · своим разделом':'')).replace('data-ob-view','data-ob-edit')}).join('')+
-    '<button type="button" class="chip add" data-ob-new>Новое наблюдение</button>';
+    '<button type="button" class="dp-add" data-ob-new>＋ Новое наблюдение</button>';
 }
-function openTab(){go('sections');paintSet();$('daySecTabs').querySelector('[data-ob-tab]').click()}
+function setTab(obs){paintSet();if(!$('obsTabs')) return;$('dayPeriods').hidden=!!obs;$('obsPane').hidden=!obs;
+  $('obsTabs').querySelectorAll('button').forEach(function(x){var on=(x.dataset.obTab==='1')===!!obs;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
+function openTab(){go('marks');setTab(true)}
 
 /* Журнал → Наблюдения: месяц, полоски наблюдений под числами, ниже — отметки выбранного дня */
 var CM=null,CD=null,MNOM=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
@@ -302,14 +304,14 @@ function chart(K){
   var nb=N<=7?N:N<=14?Math.round(N/2):Math.min(6,Math.max(4,Math.round(N/7)));if(Z) nb=Math.min(N,Math.max(nb,Math.round(N/Math.max(1,Math.round(w/12)))));
   var y=function(k){return 4+rh*(n-1-k)+rh/2},x=function(i){return GUT+(i-A)*dx},f=function(v){return v.toFixed(1)},g='',bw=PW*N/w/nb,L=K.pre.concat(K.cur);
   var n0=Math.max(GUT,x(N));if(n0<W) g+='<rect class="ob-now" x="'+f(n0)+'" y="0" width="'+f(Math.min(W,x(2*N))-n0)+'" height="'+H+'" rx="8"/>';
-  ws.forEach(function(w,k){if(all||k===0||k===n-1) g+='<text style="font-size:'+fs+'px" x="0" y="'+f(y(k)+5.5)+'">'+esc(cut(w))+'</text><line x1="'+f(GUT)+'" x2="'+W+'" y1="'+f(y(k))+'" y2="'+f(y(k))+'"/>'});
+  ws.forEach(function(w,k){if(all||k===0||k===n-1) g+='<text'+(fs<16?' class="ob-sm"':'')+' x="0" y="'+f(y(k)+5.5)+'">'+esc(cut(w))+'</text><line x1="'+f(GUT)+'" x2="'+W+'" y1="'+f(y(k))+'" y2="'+f(y(k))+'"/>'});
   function steps(L,x0,cls){for(var i=0;i<nb;i++){var v=[],to=Math.floor((i+1)*N/nb),from=Math.floor(i*N/nb);for(var j=from;j<to;j++){var c=K.idx(L[j]);if(c!=null&&K.ser[c]!=null) v.push(lvl(K.m,K.ser[c]))}
     if(!v.length) continue;var k=Math.round(v.reduce(function(a,b){return a+b},0)/v.length),l=Math.max(GUT,x0+i*bw+1.5),r=Math.min(W,x0+(i+1)*bw-1.5);if(Z&&r-l<5) continue;
     g+='<rect class="'+cls+'" x="'+f(l)+'" y="'+f(y(k)-4)+'" width="'+f(Math.max(4,r-l))+'" height="8" rx="4"/>'}}
   steps(K.pre,x(0),'ob-b');steps(K.cur,x(N),'ob-a');
   var d0=Math.max(0,Math.floor(A+.01)),d1=Math.min(2*N-1,Math.ceil(A+w-.01)-1);
   el.innerHTML='<svg viewBox="0 0 '+W+' '+(H+26)+'" height="'+(H+26)+'" role="img" aria-label="'+esc(K.m.t+' до начала и с начала')+'">'+g+
-    '<text x="'+f(GUT)+'" y="'+(H+20)+'">'+ax(L[d0])+'</text>'+(Z||PW<175?'':'<text x="'+f(x(N))+'" y="'+(H+20)+'" text-anchor="middle">'+ax(K.B.from)+'</text>')+'<text x="'+W+'" y="'+(H+20)+'" text-anchor="end">'+ax(L[d1])+'</text></svg>'+
+    '<text class="ob-sm" x="'+f(GUT)+'" y="'+(H+20)+'">'+ax(L[d0])+'</text>'+(Z||PW<175?'':'<text class="ob-sm" x="'+f(x(N))+'" y="'+(H+20)+'" text-anchor="middle">'+ax(K.B.from)+'</text>')+'<text class="ob-sm" x="'+W+'" y="'+(H+20)+'" text-anchor="end">'+ax(L[d1])+'</text></svg>'+
     (Z?'<button type="button" class="ob-all" style="'+(GUT<76?'left:'+f(GUT+PW/2)+'px;transform:translateX(-50%)':'left:0')+'">Весь срок</button>':'');
   el._K=K;el._g={l:GUT,w:PW,W:W};if(!el._on){el._on=1;fingers(el)}
 }
@@ -338,10 +340,10 @@ var SW=null,SWT=0;
 function swipe(host){
   if(host._sw) return;host._sw=1;
   host.addEventListener('pointerdown',function(e){var c=e.target.closest('.oc');SW=c&&e.isPrimary?{x:e.clientX,y:e.clientY,id:e.pointerId,g:c.querySelector('.hp-grid'),dx:0,on:false}:null});
-  host.addEventListener('pointermove',function(e){if(!SW||e.pointerId!==SW.id) return;var dx=e.clientX-SW.x,dy=e.clientY-SW.y;if(!SW.on){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)) return;SW.on=true}SW.dx=dx;SW.g.style.transform='translateX('+dx.toFixed(0)+'px)'});
+  host.addEventListener('pointermove',function(e){if(!SW||e.pointerId!==SW.id) return;var dx=e.clientX-SW.x,dy=e.clientY-SW.y;if(!SW.on){if(Math.abs(dx)<10||Math.abs(dx)<Math.abs(dy)) return;SW.on=true;SW.g.classList.remove('oc-back')}SW.dx=dx;SW.g.style.transform='translateX('+dx.toFixed(0)+'px)'});
   var end=function(ok){if(!SW) return;var s=SW;SW=null;if(!s.on) return;SWT=Date.now();var d=s.dx<0?1:-1;
     if(ok&&Math.abs(s.dx)>50){month(d);var g=host.querySelector('.hp-grid');g.classList.add(d>0?'oc-r':'oc-l')}
-    else{s.g.style.transition='transform .2s ease-out';s.g.style.transform=''}};
+    else{s.g.classList.add('oc-back');s.g.style.transform=''}};
   host.addEventListener('pointerup',function(){end(true)});host.addEventListener('pointercancel',function(){end(false)});host.addEventListener('pointerleave',function(){end(true)});
   host.addEventListener('click',function(e){if(Date.now()-SWT<350){e.stopPropagation();e.preventDefault()}},true);
 }
@@ -350,7 +352,7 @@ function month(d){var c=new Date(+CM.slice(0,4),+CM.slice(5,7)-1+d,1);CM=iso(c).
 /* ── форма: те же строки, что в вопросе «Связей» ── */
 var TERMS=[['7','Неделя'],['14','2 недели'],['m','Месяц'],['m3','3 месяца'],['c','До даты']];
 function endOf(t,a,c){var A=a+'T00:00';return t==='m'?plus(addMonth(A).slice(0,10),-1):t==='m3'?plus(addMonth(addMonth(addMonth(A))).slice(0,10),-1):t==='c'?c:plus(a,+t-1)}
-function autoName(f){var m=metric(f.mk)||f.fresh&&f.fresh.m,D=data(),x=(f.fids||[]).length===1&&D.marks().filter(function(q){return q.id===f.fids[0]})[0];if(!x&&f.fresh&&f.fresh.tag&&f.fids.length===1) x={name:f.fresh.tag};return m?(x?x.name+' и '+low(m.t):m.t):'Наблюдение'}
+function autoName(f){var m=metric(f.mk)||f.fresh&&f.fresh.m,D=data(),x=(f.fids||[]).length===1&&D.marks().filter(function(q){return q.id===f.fids[0]})[0];if(!x&&f.fresh&&(f.fresh.tag||f.fresh.tap)&&f.fids.length===1) x={name:f.fresh.tag||f.fresh.tap.t};return m?(x?x.name+' и '+low(m.t):m.t):'Наблюдение'}
 function draft(o){var D=data(),mk=o&&metric(o.mk)&&o.mk||((DB.metrics.filter(function(m){return scopes(D,m.k).length})[0]||{}).k),a,b,t='m';
   if(o){var B=bounds(o);a=B.from;b=B.to;t=(TERMS.filter(function(x){return x[0]!=='c'&&endOf(x[0],a)===b})[0]||['c'])[0]}else{a=today();b=endOf('m',a)}
   return {id:o&&o.id||null,t:o&&o.t||'',mk:mk,sk:o&&o.sk||(scopes(D,mk)[0]||{}).sk,fids:o?fidsOf(o).slice():[],scales:o?keysOf(o).slice(1):[],mode:o&&o.mode||'over',after:o&&o.after||(usual().slice(-1)[0]||{}).k,a:a,b:b,term:t}}
@@ -362,6 +364,7 @@ var MORE=false;
 function form(){
   var D=data(),S=scopes(D,F.mk).filter(function(s){return !isOb(s.sk)}),m=metric(F.mk),marks=D.marks(),G={tag:'Теги',time:'Занятия',tap:'Счётчики',meal:'Еда · Happy Meal'},ow=F.mode==='own';
   if(!S.length) S=usual().map(function(s){return {sk:s.k,name:s.t}});
+  if(F.fresh&&F.fresh.tap) marks=marks.concat([{id:'p:'+F.fresh.tap.k,name:F.fresh.tap.t,group:'tap'}]);
   if(F.fresh&&F.fresh.tag&&!marks.some(function(x){return x.name===F.fresh.tag})) marks=marks.concat([{id:'t:'+F.fresh.tag,name:F.fresh.tag,group:'tag'}]);
   if(F.term!=='c') F.b=endOf(F.term,F.a);
   if(!S.some(function(s){return s.sk===F.sk})) F.sk=S[0].sk;
@@ -402,6 +405,7 @@ function saveForm(){
   var o=rec(F),was=!!F.id,N=F.fresh;
   if(N&&N.m&&o.mk===N.m.k&&!DB.metrics.some(function(m){return m.k===o.mk})){DB.metrics.push(N.m);if(o.mode==='over'){var fs=DB.sections.filter(function(s){return s.k===o.sk})[0];if(fs) fs.scales=(fs.scales||[]).concat([o.mk])}}
   if(N&&N.tag&&o.fids.indexOf('t:'+N.tag)>=0&&DB.tags.indexOf(N.tag)<0) DB.tags.push(N.tag);
+  if(N&&N.tap&&o.fids.indexOf('p:'+N.tap.k)>=0&&!DB.taps.some(function(c){return c.k===N.tap.k})) DB.taps.push({k:N.tap.k,t:N.tap.t,step:N.tap.step||1});
   F.fresh=null;
   if(was) DB.observations=DB.observations.map(function(x){return x.id===o.id?Object.assign({},x,o,{seen:0}):x});else DB.observations=(DB.observations||[]).concat([o]);
   sync();save();after();
@@ -438,7 +442,7 @@ doc.addEventListener('input',function(e){if(e.target.id==='obName'&&F) F.t=e.tar
 doc.addEventListener('keydown',function(e){if(e.target.id==='obName'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
 /* тег переименован в настройках — и в наблюдении он зовётся по-новому */
 function renameTag(a,b){(DB.observations||[]).forEach(function(o){if(o&&Array.isArray(o.fids)) o.fids=o.fids.map(function(f){return f==='t:'+a?'t:'+b:f})})}
-Object.assign(API,{renameTag:renameTag,arrange:arrange,hides:hides,isOwn:isOb,keysOf:keysOf,calendar:calendar,calTo:function(d){CD=d||today();CM=CD.slice(0,7)},openTab:openTab,mark:mark,opened:opened,scope:scope,addTag:addTag,where:where,also:also,own:own,ring:ring,home:paintHome,byId:byId,sync:sync,fidsOf:fidsOf,paint:paint,open:open,view:view,close:close,look:look,shift:shift,rec:rec,draft:draft,endOf:endOf,spanText:spanText,bounds:bounds,dl:dl,plus:plus,st:st,stateLine:stateLine,scopes:scopes,links:data,dword:dword,dword2:dword2,low:low,diff:diff,
+Object.assign(API,{renameTag:renameTag,arrange:arrange,hides:hides,echo:echo,isOwn:isOb,keysOf:keysOf,calendar:calendar,calTo:function(d){CD=d||today();CM=CD.slice(0,7)},openTab:openTab,setTab:setTab,mark:mark,opened:opened,scope:scope,addTag:addTag,where:where,also:also,own:own,ring:ring,home:paintHome,byId:byId,sync:sync,fidsOf:fidsOf,paint:paint,open:open,view:view,close:close,look:look,shift:shift,rec:rec,draft:draft,endOf:endOf,spanText:spanText,bounds:bounds,dl:dl,plus:plus,st:st,stateLine:stateLine,scopes:scopes,links:data,dword:dword,dword2:dword2,low:low,diff:diff,
   put:function(o){DB.observations=(DB.observations||[]).concat([o]);sync();save();after();return o},
   set:function(id,p){DB.observations=(DB.observations||[]).map(function(o){return o.id===id?Object.assign({},o,p):o});sync();save();after()},
   drop:function(id){DB.observations=(DB.observations||[]).filter(function(o){return o.id!==id});sync();save();after()},db:function(){return DB}});

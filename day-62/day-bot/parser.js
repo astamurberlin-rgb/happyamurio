@@ -24,9 +24,11 @@ const DaySpeech=(()=>{
       if(!phrases.has(key))phrases.set(key,new Set());
       phrases.get(key).add(section);
     }
-    for(const [index,s] of sections.entries()){
-      for(const p of [s.t,s.w,...(words.sections[s.k]||[])].filter(Boolean))add(p,s);
-      for(const p of words.before[s.k]||[])add(p,sections[index-1]||null);
+    // Свой раздел наблюдения (ob_, day-obs.js) соседом «до обеда» не считается, а с именем шкалы («Сухость») по имени не зовётся.
+    const usual=sections.filter(s=>!/^ob_/.test(s.k)),echo=s=>typeof DayObs!=='undefined'&&DayObs.echo?.(s);
+    for(const s of sections){
+      for(const p of [echo(s)?null:s.t,s.w,...(words.sections[s.k]||[])].filter(Boolean))add(p,s);
+      for(const p of words.before[s.k]||[])add(p,usual[usual.indexOf(s)-1]||null);
     }
     const targets=new Set();
     for(const [phrase,matches] of [...phrases].sort(([a],[b])=>b.length-a.length)){
