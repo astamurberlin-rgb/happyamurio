@@ -45,6 +45,15 @@ function make(h){
       return Object.keys(e.cp||{}).length||a.length?false:null;
     });
   }
+  /* то же правило, но числом: сколько раз нажали до оценки раздела; null и 0 стоят там же, где null и false в tapSeries */
+  function tapCounts(k,sk){
+    var on=tapSeries(k,sk);
+    return REC.map(function(e,i){
+      if(!on[i]) return on[i]==null?null:0;
+      var c=sk!=='day'?(e.cp||{})[sk]:null,lim=c&&c.time?h.mealMin(c.time):null;
+      return e.taps[k].reduce(function(s,x){var t=h.mealMin(x.t);return lim==null||t==null||t<=lim?s+(x.n||1):s},0);
+    });
+  }
   /* счётчик нажатий: сколько раз нажали за день (как в приложении: запись без числа — одно нажатие); у остальных отметок числа нет */
   function count(fid){
     if(!/^p:/.test(fid)) return null;
@@ -76,7 +85,7 @@ function make(h){
       out.push({kind:'cnt',group:'time',id:'c:'+c.k,name:c.t,raw:cntSeries(c.k),lag:sk!=='day'&&ORDER[sk]===0});
     });
     (DB.taps||[]).forEach(function(c){
-      out.push({kind:'tag',group:'tap',id:'p:'+c.k,name:c.t,raw:tapSeries(c.k,sk),lag:false});
+      out.push({kind:'tag',group:'tap',id:'p:'+c.k,name:c.t,raw:tapSeries(c.k,sk),num:tapCounts(c.k,sk),lag:false});
     });
     h.mealFeats().forEach(function(m){
       var lag=sk!=='day'&&ORDER[m.k]!=null&&ORDER[m.k]>ORDER[sk];
