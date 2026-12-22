@@ -1811,6 +1811,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>По умолчанию: перекус 00:00–05:00, завтрак 05:00–13:00, обед 13:00–18:00, ужин 18:00–24:00.</li>
       <li>Запись ровно на границе относится к следующему периоду: 13:00 — уже обед, если за 20 минут до неё записей не было.</li>
       <li>Свои приёмы и перекусы, добавленные в настройках, работают так же, как исходные.</li>
+      <li>Новый день начинается в 00:00. Meal не закрывали с вечера — после полуночи он сам переходит на новый день, и утренняя еда записывается в него. Открыта другая дата — она остаётся. Открыт приём или бот ждёт ответа — переход сразу после.</li>
     </ul></article>
     <article class="card release-card"><h2>Приём не назван</h2><p>Бот смотрит на время: сказанное («в 10 утра», «час назад») или время сообщения. Диктовка с шортката — время диктовки. Дальше по шагам, до первого подходящего:</p><ol>
       <li>После прошлой записи прошло не больше 20 минут — туда же, куда она: это продолжение. Даже через границу периода: 12:56 каша, 13:02 кофе — оба в завтрак.</li>
@@ -3440,6 +3441,28 @@ function adoptRemote(force){
   try{ linkWrite() }catch(e){}
 }
 setInterval(function(){ if(adoptPending&&!adoptBusy()) adoptRemote() },1200);
+/* Новый день сам (решение Астамура 22.12.2026, аудит Day и Sport, строка 12). Meal не закрывали с вечера: после полуночи
+   экран, бот и счётчики переходят на новый день, иначе утренний завтрак попадал во вчера и портил вчерашний фастинг.
+   Переходит, только если на экране был «сегодня»: выбранную руками дату не трогаем. Пока открыт лист записи или раздел,
+   печатают, открыто окно или бот в открытом чате ждёт ответа — ждём и переходим сразу после (ужин в 23:58 остаётся во
+   вчера). Проверка — при возвращении в приложение и раз в 30 секунд. */
+var dayNow=todayISO();
+function dayBusy(){
+  var b=typeof CH!=='undefined'&&CH.meal&&CH.meal.bot;
+  return adoptBusy()||!!SECK||!!SECSEL||document.querySelector('[data-screen="match"]').classList.contains('on')||
+    (chatOpen()&&!!b&&(b.pend.length>0||!!b.ask));
+}
+function dayTick(){
+  var t=todayISO(); if(t===dayNow) return;
+  if(curDate!==dayNow){ dayNow=t; return }
+  if(dayBusy()) return;
+  dayNow=t; curDate=t;
+  try{ renderAll() }catch(e){}
+}
+setInterval(dayTick,30000);
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') dayTick() });
+window.addEventListener('focus',dayTick);
+window.addEventListener('pageshow',dayTick);
 
 /* ═══════════ КОЛЬЦО ЭНЕРГИИ НА ГЛАВНОМ ═══════════
    Общий виджет Meal и Sport (energy-ring.md, утверждён 25 октября; рисует ring.js). Нажатие на кружок — по кругу:
