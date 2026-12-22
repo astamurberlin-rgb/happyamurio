@@ -65,7 +65,9 @@ var TEXT={
   unknownNear:'Шкалы %s нет. Есть %s.',
   /* вопрос про один день: «почему сегодня…» */
   oneDay:'По одному дню совпадения не посчитать: сравниваю много дней.',
-  /* «как часто надо тренироваться»: совета нет, записи есть */
+  /* «как часто надо тренироваться» (Астамур, «Да» 22.12.2026): сначала справка базы знаний (q.fact, её находит бот), нет её — noInfo,
+     следом записи. noShould остаётся у отметок о лекарстве и лечении */
+  inRecords:'Вот что в записях.',
   noShould:'Сколько нужно, не подскажу: готовый совет подходит не всем и не всегда. Вот что в записях.',
   /* «помогает ли мне тренировка», «что помогает от тревожности»: оценки нет, записи есть */
   noHelps:'Помогает или мешает, решать тебе: чужая оценка подходит не всем и не всегда. Вот что в записях.',
@@ -1105,7 +1107,10 @@ function make(env){
     if(r&&ob&&(r.ctx||q.ask==='period')) r.lines=[ob.line].concat(r.lines);
     /* вопрос про один день («почему сегодня…»): по одному дню сравнивать нечего, говорим это первой строкой */
     if(r&&r.ctx&&q&&q.oneDay&&['scale','pair','mark','top'].indexOf(q.ask)>=0) r.lines=[TEXT.oneDay].concat(r.lines);
-    if(r&&r.ctx&&q&&q.should&&q.ask==='freq') r.lines=[TEXT.noShould].concat(r.lines);
+    if(r&&r.ctx&&q&&q.should&&q.ask==='freq'){
+      var med=q.fid&&own(q.fid)&&env.isMed&&env.isMed(own(q.fid).name);
+      r.lines=(med?[TEXT.noShould]:q.fact?[q.fact,TEXT.inRecords]:[TEXT.noInfo+' '+TEXT.inRecords]).concat(r.lines);
+    }
     /* «помогает ли…»: оценку не даём, первой строкой говорим это */
     if(r&&r.ctx&&q&&q.judge&&['scale','pair','mark'].indexOf(q.ask)>=0) r.lines=[TEXT.noHelps].concat(r.lines);
     /* период в вопросе не понят или понят не весь: говорим это первой строкой. У вопроса с выбором («какую отметку взять?») тоже:
