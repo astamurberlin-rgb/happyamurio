@@ -1,6 +1,6 @@
 import {readFile} from 'node:fs/promises';
 
-// v2 stays at its existing cache keys. v3 adds pictures assigned to specific cards.
+// v2 stays at its existing cache keys. v4 maps every built-in exercise and activity to its picture.
 async function readIcons(version) {
   const directory = 'sport-icons/' + version + '/';
   const file = new URL('../../../assets/' + directory + 'catalog.json', import.meta.url);
@@ -9,8 +9,9 @@ async function readIcons(version) {
 }
 
 export async function loadSportIcons(seed, assetBase) {
-  const [options, pictures] = await Promise.all([readIcons('v2'), readIcons('v3')]);
+  const [options, pictures] = await Promise.all([readIcons('v2'), readIcons('v4')]);
   const known = new Set([...seed.exercises, ...seed.activities].map(item => item.id));
+  if (known.size !== seed.exercises.length + seed.activities.length) throw Error('Duplicate Sport ID in seed');
   const used = new Set();
   for (const {src, cards} of pictures) {
     if (!Array.isArray(cards) || !cards.length) throw Error('Unassigned Sport image: ' + src);
@@ -19,5 +20,6 @@ export async function loadSportIcons(seed, assetBase) {
       used.add(id);
     }
   }
+  for (const id of known) if (!used.has(id)) throw Error('Missing Sport card image: ' + id);
   return [...options, ...pictures].map(item => ({...item, src: assetBase + item.src}));
 }

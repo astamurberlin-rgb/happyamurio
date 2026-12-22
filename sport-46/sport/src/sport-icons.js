@@ -10,7 +10,15 @@ function sportIconsWarm(){
  if(sportIconWarm.length||typeof Image!=='function')return;
  for(const item of sportIconFiles){const img=new Image();img.decoding='sync';img.src=item.src;sportIconWarm.push(img);if(img.decode)img.decode().catch(()=>{})}
 }
-sportIconsWarm();
+// На первом открытии запросы до clients.claim() обходят офлайн-кеш.
+// При уже установленном обработчике начинаем сразу. Лаборатория может работать без него.
+{
+ const worker=globalThis.navigator?.serviceWorker;
+ if(worker&&!worker.controller&&/^https?:$/.test(location.protocol)){
+  worker.addEventListener('controllerchange',sportIconsWarm,{once:true});
+  setTimeout(sportIconsWarm,3000);
+ }else sportIconsWarm();
+}
 function baseSportIcon(number){return SPORT_ICONS.find(i=>i.group==='base'&&i.number===number)?.id}
 const sportIconAliases={barbell:1,waves:14,'person-simple':7,'person-simple-walk':11};
 let sportStudioState={placements:{},overrides:{},custom:[]},sportStudioMedia={};
