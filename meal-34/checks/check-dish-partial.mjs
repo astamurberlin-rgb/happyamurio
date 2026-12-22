@@ -106,8 +106,8 @@ assert.equal(sum([{fid:null,g:50},{fid:'beet',g:100}]).k,42,'строка без
 // 7. Наши каталоги блюд по рецепту (05.12.2026): новые записи манифеста для 34.63 — uzbek2, home2, desserts3, kav2; прежние — для старых Meal
 const L=manifest.libraries,fileOf=e=>{const b=show('data/'+e.url.split('/data/')[1]);return JSON.parse((e.encoding==='gzip'?gunzipSync(b):b).toString('utf8'))};
 for(const id of ['uzbek2','home2','desserts3','kav2'])assert.ok(L[id],'в манифесте есть '+id+' (ветка '+REF+')');
-const libsCode=await readFile(new URL('food-libraries.js',app),'utf8'),ed=vm.runInNewContext(libsCode.slice(libsCode.indexOf("const PRESERVE="),libsCode.indexOf('let manifestPending'))+';edition');
-assert.equal(ed('uzbek',L),'uzbek2');assert.equal(ed('home',L),'home2');assert.equal(ed('desserts2',L),'desserts3');assert.equal(ed('kav',L),'kav2');
+const libsCode=await readFile(new URL('food-libraries.js',app),'utf8'),ed=vm.runInNewContext(libsCode.slice(libsCode.indexOf("const NEXT="),libsCode.indexOf('let manifestPending'))+';edition');
+assert.equal(ed('uzbek',L),'uzbek2');assert.equal(ed('home',L),'home2');assert.equal(ed('desserts2',L),'desserts3');assert.equal(ed('kav',{...L,kav3:undefined}),'kav2');
 assert.equal(ed('uzbek',{uzbek:{}}),'uzbek','новой записи нет — читаем прежнюю');
 const near=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b));
 // 7a. Узбекская кухня: каждая сумма известных пересчитана здесь заново из ингредиентов самого файла

@@ -16,9 +16,9 @@ const OPTIONAL=['home','usdaf','game','cofid'];   // Библиотеки без
 function included(id,libraries){return !OPTIONAL.includes(id)||Object.prototype.hasOwnProperty.call(libraries,id)}
 /* Не заменяем прежние записи: их читают старые Meal. sweet-preserves2 — новые нутриенты; uzbek2, home2, desserts3 (05.12.2026) —
    суммы известных ингредиентов (пометка partial — в данных, на экране её нет): новые числа приходят вместе с выпуском Meal, а не раньше. Новой записи нет — читаем прежнюю. */
-const PRESERVE='sweet-preserves',PRESERVE_NEXT='sweet-preserves2';
-const NEXT={[PRESERVE]:PRESERVE_NEXT,uzbek:'uzbek2',home:'home2',desserts2:'desserts3',kav:'kav2'};   // kav2 — абхазская часть по найденным рецептам (05.12.2026)
-function edition(id,libraries){return NEXT[id]&&libraries[NEXT[id]]?NEXT[id]:id}
+const NEXT={'sweet-preserves':'sweet-preserves2',uzbek:'uzbek2',home:'home2',desserts2:'desserts3',kav:['kav3','kav2']};   // kav2 — абхазская часть по найденным рецептам (05.12.2026); kav3 — остальные кухни (22.12.2026). Первая, что есть в манифесте
+function editions(id){return [].concat(NEXT[id]||[],id)}   // все издания библиотеки, новые первыми
+function edition(id,libraries){return editions(id).find(x=>libraries[x])||id}
 let manifestPending;const pending=new Map();
 function checkManifest(m){
  if(!m||m.schema!=='happy.food-libraries.v1'||!m.libraries||typeof m.libraries!=='object')throw Error('Каталог библиотек не подходит к этой версии. Обнови приложение.');
@@ -96,7 +96,7 @@ const parse=bytes=>JSON.parse(new TextDecoder().decode(bytes));
 /* 21.12.2026, ускорение (шаг 5): раньше все каталоги распаковывались, проверялись и разбирались одновременно, сразу при
    открытии, и немецкий BLS ждал в общей очереди с японским MEXT (45 МБ). Теперь первыми идут BLS, USDA и мелкие файлы;
    остальные скачиваются как прежде, а распаковка и разбор — по одному, после первых и после первого кадра. */
-const FIRST=new Set(['bls','usda','usdaf','kav','kav2','home','home2','portions','supplements','cooking','recipes']);
+const FIRST=new Set(['bls','usda','usdaf','kav','kav2','kav3','home','home2','portions','supplements','cooking','recipes']);
 const firstWave=[];let line=Promise.resolve(),queued=0,second=false;
 const later=typeof setTimeout==='function'?setTimeout:(f=>Promise.resolve().then(f));   // в песочнице проверок таймера нет
 const pause=ms=>new Promise(r=>later(r,ms));
@@ -138,13 +138,13 @@ async function getJson(id){
    /* сеть не отдала новую версию — прежняя скачанная версия той же библиотеки, если есть */
    const saved=(await readIndex()).libraries,old=saved[selected];
    if(old&&old.url!==entry.url){const previous=await fromSaved(old);if(previous)return previous}
-   if(selected!==id){
-    const legacy=saved[id],base=m.libraries[id];
-    if(legacy){const previous=await fromSaved(legacy);if(previous)return previous}
-    if(validEntry(base)){
-     const r=await root.fetch(base.url,{cache:'force-cache',credentials:'omit',mode:'cors'});
-     if(r.ok)return parse(await decode(base,new Uint8Array(await r.arrayBuffer())));
-    }
+   /* и прежние издания: сначала скачанные, потом из сети */
+   const older=editions(id).slice(editions(id).indexOf(selected)+1);
+   for(const x of older){const previous=saved[x]&&await fromSaved(saved[x]);if(previous)return previous}
+   for(const x of older){
+    const base=m.libraries[x];if(!validEntry(base))continue;
+    const r=await root.fetch(base.url,{cache:'force-cache',credentials:'omit',mode:'cors'});
+    if(r.ok)return parse(await decode(base,new Uint8Array(await r.arrayBuffer())));
    }
    throw e;
   }
@@ -163,7 +163,7 @@ async function status(catalog,live){
  for(const id of ids){
   if(id==='cofid'&&live&&!included(id,live.libraries))return {state:'none',size:0,downloadable:false};
   if(id==='usdaf'&&!included(id,live?live.libraries:saved))continue;
-  const next=edition(id,live?live.libraries:saved),e=saved[next]||saved[id];
+  const next=edition(id,live?live.libraries:saved),e=saved[next]||saved[edition(id,saved)];
   if(!e){if(!(id==='home'&&live&&!live.libraries[id]))all=false;continue}
   size+=e.stored||0;
   if(live&&live.libraries[next]&&live.libraries[next].url!==e.url)outdated=true;
@@ -214,8 +214,7 @@ async function download(catalog,onProgress,signal){
 }
 /* убрать скачанное: библиотеки каталога удаляются с устройства, поиск по ним дальше — из сети */
 async function remove(catalog){
- const ids=librariesOf(catalog);if(!ids.length||!available())return;
- if(ids.includes(PRESERVE))ids.push(PRESERVE_NEXT);
+ const ids=librariesOf(catalog).flatMap(editions);if(!ids.length||!available())return;   // со всеми изданиями: скачанное лежит под именем издания
  await locked(async()=>{
   const c=await store(),index=await readIndex();
   for(const id of ids){const e=index.libraries[id];if(e){await c.delete(e.url);delete index.libraries[id]}}
