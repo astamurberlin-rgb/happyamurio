@@ -532,10 +532,19 @@ function make(env){
   function scaleBtns(period,list){return scaleAll(period,list).slice(0,4)}
   function basis(sp){return 'Это твои записи '+C.periodLabel({kind:'dates',from:env.dates[sp.a],to:env.dates[sp.b]},env.today)+'.'}
 
+  /* период короче месяца (Астамур, 17.12.2026): бот, как и экран, говорит только ход шкалы и отметки и TEXT.shortSpan. Списки «По дням»
+     и «По периодам» у такого периода пустые */
+  function noCompare(v,period){
+    if(!v||!span(period).short) return v;
+    var o={};for(var k in v) o[k]=v[k];
+    o.bars=[];o.periods=[];o.tested=false;o.tg=0;return o}
+  function botScale(mk,sk,period){return noCompare(byScale(mk,sk,period),period)}
+  function botMark(fid,period){return noCompare(byMark(fid,period),period)}
+
   function sayScale(mk,sk,period){
     if(!metric(mk)) return null;
     sk=sk&&scope(mk,sk)?sk:defSk(mk);
-    var v=byScale(mk,sk,period),m=metric(mk),sc=scope(mk,sk),sp=span(period),out=[],b=[],ctx={kind:'scale',mk:mk,sk:sk,period:period};
+    var v=botScale(mk,sk,period),m=metric(mk),sc=scope(mk,sk),sp=span(period),out=[],b=[],ctx={kind:'scale',mk:mk,sk:sk,period:period};
     if(v.none) return reply([v.head],wider(period).concat([openBtn(ctx)]),ctx);
     if(v.course&&v.course.text) out.push(cap(sp.label)+' шкала '+qn(m.t)+' '+sc.whenLong+' '+v.course.text+'.'+(v.course.plateau?' '+v.course.plateau:''));
     else out.push(cap(sp.label)+' оценок шкалы '+qn(m.t)+' '+sc.whenLong+' почти нет.');
@@ -595,7 +604,7 @@ function make(env){
   }
   function sayMark(fid,period){
     var sp=span(period),f=shape(own(fid),sp);if(!f) return null;
-    var v=byMark(fid,period),out=[qn(f.name)+', '+sp.label+'.',v.head],b=[],ctx={kind:'mark',fid:fid,period:period};
+    var v=botMark(fid,period),out=[qn(f.name)+', '+sp.label+'.',v.head],b=[],ctx={kind:'mark',fid:fid,period:period};
     if(v.none) return reply(out,wider(period).concat([openBtn(ctx)]),ctx);
     var tag=f.kind!=='cnt';
     /* длинный рассказ об отметке заменяется итогом: целиком он на экране «Связи» и в ответе на «как часто» по кнопке «По периодам» */
@@ -613,6 +622,7 @@ function make(env){
     var list=v.bars.map(function(x){return {mk:x.mk,sk:x.sk}});
     v.periods.forEach(function(g){g.items.forEach(function(it){list.push({mk:it.mk,sk:it.sks[0]})})});
     var seen={};list.forEach(function(x){if(seen[x.mk]||b.length>=3) return;seen[x.mk]=1;b.push(btn(metric(x.mk).t,{ask:'pair',fid:fid,mk:x.mk,sk:x.sk,period:period}))});
+    if(sp.short) b=b.concat(wider(period));
     b.push(openBtn(ctx));
     return reply(out,b,ctx);
   }
@@ -685,7 +695,7 @@ function make(env){
     if(sp.empty) return reply([cap(sp.label)+' записей нет.'],wider(period).concat([openBtn(ctx)]),ctx);
     var sig=bySize(F.rows.filter(function(r){return !r.skip&&r.sig}));
     sig.forEach(function(r){if(seen[r.fid]||picks.length>=3) return;seen[r.fid]=1;picks.push(r)});
-    if(!F.tested) return reply([sp.short?TEXT.shortSpan:'Для сравнения записей '+sp.label+' мало: нужно не меньше 14 дней с оценкой и 5 дней с отметкой.'],wider(period).concat([openBtn(ctx)]),ctx);
+    if(sp.short||!F.tested) return reply([sp.short?TEXT.shortSpan:'Для сравнения записей '+sp.label+' мало: нужно не меньше 14 дней с оценкой и 5 дней с отметкой.'],wider(period).concat([openBtn(ctx)]),ctx);
     /* мало дней — с пометкой и после остальных; вечерняя отметка и утренняя шкала — «наутро» (Астамур, 17.12.2026) */
     function small(r){return Math.min(r.on,r.off)<K.SMALL}
     picks=picks.filter(function(r){return !small(r)}).concat(picks.filter(small));
@@ -712,7 +722,8 @@ function make(env){
       if(f.kind!=='cnt'){c=count(f.marked||f.raw,sp.a,sp.b);out.push(c[0]?'Отметка '+qn(f.name)+' стояла '+C.days(c[0])+' из '+c[1]+' с записями.':C.noneText('tag',c[1]>0,sp.label))}
       else {var mins=[];for(var i=sp.a;i<=sp.b;i++) if(f.raw[i]!=null) mins.push(f.raw[i]);
         out.push('Дней с записью времени '+qn(f.name)+': '+mins.length+(mins.length?', в среднем '+C.fmtH(C.mean(mins))+' в день':'')+'.')}
-      if(r.skip) out.push(t.text);
+      if(sp.short) out.push(TEXT.shortSpan);
+      else if(r.skip) out.push(t.text);
       else {
         var near=r.off+' '+plural(r.off,['соседний день','соседних дня','соседних дней']);
         if(tag) out.push(f.lag?'По дням сравнил '+C.days(r.on)+' после отметки и '+near+', перед которыми её не было.'
@@ -728,17 +739,20 @@ function make(env){
       rows=F.rows.filter(function(x){return x.mk===ctx.mk&&x.sk===ctx.sk&&!x.skip});sig=rows.filter(function(x){return x.sig}).length;
       out.push('Шкала '+qn(metric(ctx.mk).t)+' '+scope(ctx.mk,ctx.sk).whenLong+': '+C.days(n)+' с оценкой.');
       if(noMarks()) out.push(TEXT.noMarks);
+      else if(sp.short) out.push(TEXT.shortSpan);
       else {out.push('По дням сравнил дни с каждой отметкой и соседние дни без неё: сравнений '+rows.length+', заметная разница в '+sig+'.');
         out.push('Записи не показывают причину.')}
     } else if(ctx.kind==='mark'||ctx.kind==='freq'){
       f=own(ctx.fid);
       if(f.kind==='tag'){c=count(f.raw,sp.a,sp.b);out.push('Отметка '+qn(f.name)+' стояла '+C.days(c[0])+' из '+c[1]+' с записями.')}
-      if(ctx.kind==='mark'){
+      if(ctx.kind==='mark'&&sp.short) out.push(TEXT.shortSpan);
+      else if(ctx.kind==='mark'){
         rows=F.rows.filter(function(x){return x.fid===ctx.fid&&x.sk!=='day'&&!x.skip});sig=rows.filter(function(x){return x.sig}).length;
         out.push('По дням сравнил '+(shape(f,sp).kind==='num'?'дни, когда отметка стояла больше обычного, и остальные дни':shape(f,sp).kind==='tag'?'дни с отметкой и соседние дни без неё':'дни, когда времени больше середины, и соседние дни')+' по каждой шкале: сравнений '+rows.length+', заметная разница в '+sig+'.');
         out.push('Записи не показывают причину.');
       }
-    } else {
+    } else if(sp.short) out.push(TEXT.shortSpan);
+    else {
       sig=F.rows.filter(function(x){return !x.skip&&x.sig}).length;
       out.push('По дням сравнил дни с каждой отметкой и соседние дни без неё по каждой шкале: сравнений '+F.tested+', заметная разница в '+sig+'.');
       out.push('Записи не показывают причину.');
@@ -784,13 +798,13 @@ function make(env){
       return reply([(skip?'Ещё дни ':'Последние дни ')+what+qn(f.name)+': '+part.join(', ')+'.'],b.concat([openBtn(c2)]),c2);
     }
     if(ctx.kind==='scale'){
-      v=byScale(ctx.mk,ctx.sk,ctx.period);
+      v=botScale(ctx.mk,ctx.sk,ctx.period);
       var list=v.bars.slice();v.periods.forEach(function(g){list=list.concat(g.items)});
       list.forEach(function(x){if(seen[x.fid]||b.length>=4) return;seen[x.fid]=1;b.push(btn(x.name,{ask:'pair',fid:x.fid,mk:ctx.mk,sk:ctx.sk,period:ctx.period}))});
       return reply([b.length?TEXT.daysForMark:TEXT.daysName],b,ctx);
     }
     if(ctx.kind==='mark'){
-      v=byMark(ctx.fid,ctx.period);
+      v=botMark(ctx.fid,ctx.period);
       var ls=v.bars.map(function(x){return {mk:x.mk,sk:x.sk}});v.periods.forEach(function(g){g.items.forEach(function(it){ls.push({mk:it.mk,sk:it.sks[0]})})});
       ls.forEach(function(x){if(seen[x.mk]||b.length>=4) return;seen[x.mk]=1;b.push(btn(metric(x.mk).t,{ask:'pair',fid:ctx.fid,mk:x.mk,sk:x.sk,period:ctx.period}))});
       return reply([b.length?TEXT.daysForScale:TEXT.daysName],b,ctx);
@@ -801,8 +815,9 @@ function make(env){
   function sayPeriods(ctx){
     var sp=span(ctx.period),out=[],b=[],seen={},v,f;
     if(ctx.kind==='scale'){
-      v=byScale(ctx.mk,ctx.sk,ctx.period);var m=metric(ctx.mk),sc=scope(ctx.mk,ctx.sk);
-      if(!v.periods.length) out.push('По периодам: '+low(v.perNote||TEXT.empty));
+      v=botScale(ctx.mk,ctx.sk,ctx.period);var m=metric(ctx.mk),sc=scope(ctx.mk,ctx.sk);
+      if(sp.short) out.push(TEXT.shortSpan);
+      else if(!v.periods.length) out.push('По периодам: '+low(v.perNote||TEXT.empty));
       var said=[];
       v.periods.forEach(function(g,i){var nm=names(g.items.map(function(x){return qn(x.name)}),5);
         g.items.slice(0,5).forEach(function(x){said.push(x.name)});
@@ -812,8 +827,9 @@ function make(env){
         g.items.forEach(function(x){if(seen[x.fid]||b.length>=3) return;seen[x.fid]=1;b.push(btn(x.name,{ask:'pair',fid:x.fid,mk:ctx.mk,sk:ctx.sk,period:ctx.period}))})});
       if(v.periods.length){out.push(TEXT.warn);if(medAny(said)) out.push(TEXT.med)}
     } else if(ctx.kind==='mark'){
-      v=byMark(ctx.fid,ctx.period);
+      v=botMark(ctx.fid,ctx.period);
       if(v.none) out.push(v.head);
+      else if(sp.short) out.push(TEXT.shortSpan);
       else if(!v.periods.length) out.push('По периодам. '+(v.perNote||TEXT.empty));
       v.periods.forEach(function(g,i){var its=g.items.map(function(it){return qn(it.t)+' '+it.whens.join(', ')}).join('; ');
         out.push(i?cap(g.word)+': '+its+'.':v.perLead+' '+g.word+': '+its+'.');
@@ -836,12 +852,12 @@ function make(env){
       if(!pair(ctx.fid,ctx.mk,ctx.sk,ctx.period).none) b.push(btn('Показать дни',{ask:'days'}),btn('На чём основано',{ask:'why'}));
       b=b.concat(perBtns(ctx.period).slice(0,1));
     } else if(ctx.kind==='scale'){
-      v=byScale(ctx.mk,ctx.sk,ctx.period);
+      v=botScale(ctx.mk,ctx.sk,ctx.period);
       v.bars.forEach(function(x){if(seen[x.fid]||b.length>=2) return;seen[x.fid]=1;b.push(btn(x.name,{ask:'pair',fid:x.fid,mk:ctx.mk,sk:ctx.sk,period:ctx.period}))});
       if(v.tg) b.push(btn('По периодам',{ask:'periods'}));
       b.push(btn('На чём основано',{ask:'why'}));
     } else if(ctx.kind==='mark'){
-      v=byMark(ctx.fid,ctx.period);
+      v=botMark(ctx.fid,ctx.period);
       if(v.periods.length) b.push(btn('По периодам',{ask:'periods'}));
       b.push(btn('На чём основано',{ask:'why'}));b=b.concat(perBtns(ctx.period).slice(0,1));
     } else if(ctx.kind==='freq') b.push(btn('По периодам',{ask:'periods'}),btn('С чем совпадало',{ask:'mark',fid:ctx.fid,period:ctx.period}));
