@@ -1,0 +1,27 @@
+/* Пульт макета и «палец» показа. В приложение не переносится. — Claude · 23.12.2026 */
+#happy-lab-button{opacity:0!important;pointer-events:none!important}
+.dm-pill{position:fixed;z-index:90;right:10px;top:calc(env(safe-area-inset-top,0px) + 8px);height:32px;padding:0 13px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:#0B4F7C;font:600 12px/32px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;box-shadow:0 3px 12px rgba(0,40,90,.22);cursor:pointer}
+.dm-pill::after{content:'';position:absolute;inset:-6px}
+.dm-pill[hidden],.dm[hidden]{display:none}
+.dm{position:fixed;z-index:91;left:14px;right:14px;top:calc(env(safe-area-inset-top,0px) + 10px);max-width:430px;margin:0 auto;box-sizing:border-box;padding:18px 18px 16px;border-radius:26px;background:rgba(255,255,255,.96);color:#0E3553;box-shadow:0 18px 50px rgba(0,30,80,.34);font:400 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;animation:dm-in .3s cubic-bezier(.25,.8,.25,1)}
+@keyframes dm-in{from{opacity:0;transform:translateY(-14px)}}
+.dm h2{margin:0 36px 4px 0;font-size:18px;line-height:1.25;font-weight:700}
+.dm p{margin:0 0 14px;color:#476883}
+.dm-x{position:absolute;right:8px;top:8px;width:44px;height:44px;border:0;background:none;color:#5b7b95;font:400 24px/44px system-ui;cursor:pointer}
+.dm-row{display:block;margin:0 0 6px;font-weight:600}
+.dm-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;margin:0 0 6px;border-radius:999px;background:#dcebf6}
+.dm-seg button{height:38px;padding:0 4px;border:0;border-radius:999px;background:none;color:#0E3553;font:400 14px/1 inherit;font-family:inherit;cursor:pointer}
+.dm-seg button[aria-pressed=true]{background:#fff;color:#5C4598;font-weight:600;box-shadow:0 1px 4px rgba(0,40,90,.16)}
+.dm .dm-note{min-height:40px;margin:0 0 10px;font-size:13px}
+.dm-range{display:flex;align-items:center;gap:12px;margin:0 0 14px}.dm-range label{font-weight:600}
+.dm-range input{flex:1;min-width:0;height:32px;margin:0;accent-color:#6b5fd3}
+.dm-range output{width:40px;text-align:right;font-variant-numeric:tabular-nums}
+.dm-go{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dm-go button{min-height:48px;padding:6px 10px;border:0;border-radius:24px;background:#dcebf6;color:#0E3553;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}
+.dm-go .main{background:#6b5fd3;color:#fff}.dm-go .wide{grid-column:1/-1;background:none;min-height:44px;color:#4d42b0}
+.dm button:focus-visible,.dm-pill:focus-visible{outline:2px solid #6b5fd3;outline-offset:2px}
+.dm-finger{position:fixed;z-index:89;left:-24px;top:-24px;width:48px;height:48px;border-radius:50%;box-sizing:border-box;border:2px solid rgba(255,255,255,.95);background:rgba(20,40,90,.28);box-shadow:0 4px 16px rgba(0,20,60,.35);opacity:0;pointer-events:none;transition:opacity .25s;will-change:transform}
+.dm-finger.on{opacity:1}
+.dm-finger i{position:absolute;inset:-2px;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(.3);opacity:0}
+.dm-finger.tap i{animation:dm-tap .42s ease-out}
+@keyframes dm-tap{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.5);opacity:0}}
