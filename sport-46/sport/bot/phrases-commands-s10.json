@@ -1,0 +1,2031 @@
+{
+ "about": "Amurio Sport · бот, пачки S10 и S11: вопросы о тренировке и живая речь вокруг неё (начать, пауза, конец, спасибо, правка и отмена подхода). Фразы — из прогона 590 живых фраз (пакет run36 через Console API, 21.12.2026) и первые 27 фраз Claude; сюда вошли те, что правила разбирают верно. Claude · 21.12.2026",
+ "cases": [
+  {
+   "n": "S10-001",
+   "phrase": "в какую тренировку ты записал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-002",
+   "phrase": "куда ты это записал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-003",
+   "phrase": "какая сейчас тренировка",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-004",
+   "phrase": "что за тренировка идёт",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-005",
+   "phrase": "что я уже сделал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-006",
+   "phrase": "сколько подходов я сделал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-007",
+   "phrase": "сколько подходов в тяге",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-008",
+   "phrase": "покажи что записано",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-009",
+   "phrase": "сколько я уже тренируюсь",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-010",
+   "phrase": "когда я начал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-011",
+   "phrase": "что дальше",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-012",
+   "phrase": "какое следующее упражнение",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-013",
+   "phrase": "какое упражнение сейчас",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-014",
+   "phrase": "сколько я всего поднял",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-015",
+   "phrase": "начни тренировку",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-016",
+   "phrase": "давай ноги",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-017",
+   "phrase": "что у меня сегодня по плану",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-018",
+   "phrase": "всё, я закончил",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-019",
+   "phrase": "закончи тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-020",
+   "phrase": "отмени тренировку не сохраняй",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-021",
+   "phrase": "что ты умеешь",
+   "state": "none",
+   "expect": {
+    "kind": "s11_say",
+    "what": "help"
+   }
+  },
+  {
+   "n": "S10-022",
+   "phrase": "какая тренировка сейчас идёт",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-023",
+   "phrase": "куда ты это записал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-024",
+   "phrase": "слушай а я вообще какую программу запустил",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-025",
+   "phrase": "в какую тренировку пошёл подход",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-026",
+   "phrase": "что у меня сейчас открыто",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-027",
+   "phrase": "мы сейчас по какой программе работаем",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-028",
+   "phrase": "подтягивания ты куда записал, в сегодняшнюю?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-029",
+   "phrase": "это спина сегодня или грудь, я запуталась",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-030",
+   "phrase": "какое сейчас упражнение",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-031",
+   "phrase": "что я сейчас делаю",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-032",
+   "phrase": "на чём мы остановились",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-033",
+   "phrase": "я щас на тяге или уже на бицепсе",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-034",
+   "phrase": "к чему ты следующий подход запишешь",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-035",
+   "phrase": "так, что делаем",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-036",
+   "phrase": "упражнение какое сейчас активно",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-037",
+   "phrase": "подскажите пожалуйста на каком я упражнении нахожусь",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-038",
+   "phrase": "что я уже сделал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-039",
+   "phrase": "сколько подходов я сделал в тяге гантели",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-040",
+   "phrase": "сколько упражнений уже позади",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-041",
+   "phrase": "покажи что записано за сегодня",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-042",
+   "phrase": "какой по счёту подход сейчас был",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-043",
+   "phrase": "прочитай мне все подходы",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-044",
+   "phrase": "сколько раз я подтянулся в сумме",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-045",
+   "phrase": "сколько я уже тренируюсь",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-046",
+   "phrase": "сколько времени идёт тренировка",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-047",
+   "phrase": "во сколько я начал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-048",
+   "phrase": "давно занимаемся",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-049",
+   "phrase": "сколько минут прошло",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-050",
+   "phrase": "час уже есть или нет",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-051",
+   "phrase": "когда я стартанул сегодня",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-052",
+   "phrase": "сколько по времени уже натикало",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-053",
+   "phrase": "долго я тут уже торчу",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-054",
+   "phrase": "что дальше",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-055",
+   "phrase": "что следующее по программе",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-056",
+   "phrase": "после тяги что идёт",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-057",
+   "phrase": "какое упражнение потом",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-058",
+   "phrase": "сколько ещё упражнений осталось",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-059",
+   "phrase": "что там дальше у нас, бицепс?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-060",
+   "phrase": "к чему готовиться",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-061",
+   "phrase": "много ещё впереди",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-062",
+   "phrase": "сколько я всего поднял",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-063",
+   "phrase": "какой тоннаж за сегодня",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-064",
+   "phrase": "сколько килограммов набежало",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-065",
+   "phrase": "общий объём покажи",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-066",
+   "phrase": "сколько тонн я уже перетаскал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-067",
+   "phrase": "посчитай сколько в сумме по тяге вышло килограмм",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-068",
+   "phrase": "тоннаж какой уже",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-069",
+   "phrase": "сколько железа я сегодня перекидал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-070",
+   "phrase": "сколько осталось отдыхать",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "rest"
+   }
+  },
+  {
+   "n": "S10-071",
+   "phrase": "отдых скоро закончится",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "rest"
+   }
+  },
+  {
+   "n": "S10-072",
+   "phrase": "уже можно начинать подход или ещё рано",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "rest"
+   }
+  },
+  {
+   "n": "S10-073",
+   "phrase": "долго ещё сидеть",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "rest"
+   }
+  },
+  {
+   "n": "S10-074",
+   "phrase": "когда следующий подход",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "rest"
+   }
+  },
+  {
+   "n": "S10-075",
+   "phrase": "сколько там до звонка",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "rest"
+   }
+  },
+  {
+   "n": "S10-076",
+   "phrase": "поставь на паузу мне позвонили",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-077",
+   "phrase": "а что у тебя вообще можно спросить про тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "s11_say",
+    "what": "help"
+   }
+  },
+  {
+   "n": "S10-078",
+   "phrase": "не хочу присед, замени чем-нибудь",
+   "state": "active",
+   "expect": {
+    "kind": "ask",
+    "question": "Какое упражнение на какое поменять?"
+   }
+  },
+  {
+   "n": "S10-079",
+   "phrase": "ой нет, там было 8 а не 10",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "changes": {
+     "reps": 8
+    }
+   }
+  },
+  {
+   "n": "S10-080",
+   "phrase": "исправь вес на 26",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "changes": {
+     "weight": 26
+    }
+   }
+  },
+  {
+   "n": "S10-081",
+   "phrase": "ошибся, не 80 а 85 кг",
+   "state": "active",
+   "expect": {
+    "kind": "edit"
+   }
+  },
+  {
+   "n": "S10-082",
+   "phrase": "поправь последний подход, девять раз",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "changes": {
+     "reps": 9
+    }
+   }
+  },
+  {
+   "n": "S10-083",
+   "phrase": "в последнем повторов было двенадцать",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "changes": {
+     "reps": 12
+    }
+   }
+  },
+  {
+   "n": "S10-084",
+   "phrase": "не так, вес двадцать два",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "changes": {
+     "weight": 22
+    }
+   }
+  },
+  {
+   "n": "S10-085",
+   "phrase": "точнее 11 повторов",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "changes": {
+     "reps": 11
+    }
+   }
+  },
+  {
+   "n": "S10-086",
+   "phrase": "удали последний подход",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-087",
+   "phrase": "сотри это, я его не делал",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-088",
+   "phrase": "последний подход лишний, убери",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-089",
+   "phrase": "этот подход не считается",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-090",
+   "phrase": "удали последнюю запись",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-091",
+   "phrase": "отмена",
+   "state": "active",
+   "expect": {
+    "kind": "undo"
+   }
+  },
+  {
+   "n": "S10-092",
+   "phrase": "верни как было",
+   "state": "active",
+   "expect": {
+    "kind": "undo"
+   }
+  },
+  {
+   "n": "S10-093",
+   "phrase": "стой, отмени что сейчас сделал",
+   "state": "active",
+   "expect": {
+    "kind": "undo"
+   }
+  },
+  {
+   "n": "S10-094",
+   "phrase": "назад",
+   "state": "active",
+   "expect": {
+    "kind": "undo"
+   }
+  },
+  {
+   "n": "S10-095",
+   "phrase": "пауза",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-096",
+   "phrase": "поставь тренировку на паузу, мне звонят",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-097",
+   "phrase": "приостанови пока",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-098",
+   "phrase": "останови время, отойду",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-099",
+   "phrase": "стоп, подожди минут десять",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-100",
+   "phrase": "пауза тренеровки",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-101",
+   "phrase": "заморозь тренировку, я скоро",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-102",
+   "phrase": "продолжаем",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "S10-103",
+   "phrase": "я вернулся, поехали дальше",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "S10-104",
+   "phrase": "сними с паузы",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "S10-105",
+   "phrase": "возобнови тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "S10-106",
+   "phrase": "всё, я тут, продолжай",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "S10-107",
+   "phrase": "погнали снова",
+   "state": "active",
+   "expect": {
+    "kind": "resume"
+   }
+  },
+  {
+   "n": "S10-108",
+   "phrase": "всё",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-109",
+   "phrase": "я всё",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-110",
+   "phrase": "на сегодня хватит",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-111",
+   "phrase": "закругляемся",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-112",
+   "phrase": "конец",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-113",
+   "phrase": "финиш",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-114",
+   "phrase": "я ушёл домой",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-115",
+   "phrase": "всё, закончил",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-116",
+   "phrase": "заканчивай тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-117",
+   "phrase": "стоп тренировка",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-118",
+   "phrase": "ну всё я сдох на сегодня хватит",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-119",
+   "phrase": "Завершить тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-120",
+   "phrase": "Закончила, спасибо!",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-121",
+   "phrase": "хорош, сворачиваемся",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-122",
+   "phrase": "всё отстрелялся",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-123",
+   "phrase": "Давай заканчивать, мне на работу пора",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-124",
+   "phrase": "баста",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-125",
+   "phrase": "я закончил запиши",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-126",
+   "phrase": "финишь",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-127",
+   "phrase": "всё на сегодня",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-128",
+   "phrase": "Тренировка окончена",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-129",
+   "phrase": "больше не могу, закрывай",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-130",
+   "phrase": "Пожалуй, достаточно на сегодня, голубчик",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-131",
+   "phrase": "стопэ, я домой",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-132",
+   "phrase": "закрываем лавочку",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-133",
+   "phrase": "всё я в душ",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-134",
+   "phrase": "до свидания я пошел",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-135",
+   "phrase": "отмени тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-136",
+   "phrase": "не сохраняй эту тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-137",
+   "phrase": "удали всё это, я случайно запустил",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-138",
+   "phrase": "сбрось тренировку я не то нажал",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-139",
+   "phrase": "выйти без сохранения",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-140",
+   "phrase": "ой, это не считается, сотри тренировку",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-141",
+   "phrase": "заканчивай только не записывай в журнал",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-142",
+   "phrase": "Отмена, я передумал тренироваться",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-143",
+   "phrase": "забудь эту тренировку как будто не было",
+   "state": "active",
+   "expect": {
+    "kind": "s6_discard"
+   }
+  },
+  {
+   "n": "S10-144",
+   "phrase": "сколько я уже сделал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-145",
+   "phrase": "сколько уже идёт тренировка",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-146",
+   "phrase": "всё, с тягой закончил, что дальше",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-147",
+   "phrase": "это всё что я сделал?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-148",
+   "phrase": "всё, поставь на паузу, телефон звонит",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-149",
+   "phrase": "всё не так, там было 22 кило а не 24",
+   "state": "active",
+   "expect": {
+    "kind": "edit",
+    "changes": {
+     "weight": 22
+    }
+   }
+  },
+  {
+   "n": "S10-150",
+   "phrase": "ку",
+   "state": "none",
+   "expect": {
+    "kind": "s11_say",
+    "what": "hello"
+   }
+  },
+  {
+   "n": "S10-151",
+   "phrase": "чё у меня седня по плану",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-152",
+   "phrase": "блин удали последний, я его не доделал",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-153",
+   "phrase": "чё дальше",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-154",
+   "phrase": "скока я уже тут торчу",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-155",
+   "phrase": "а сколько я всего поднял в кг",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-156",
+   "phrase": "ща пауза, мама звонит",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-157",
+   "phrase": "ты куда это записал вообще",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-158",
+   "phrase": "всё харош, заканчивай",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-159",
+   "phrase": "здравствуйте скажите пожалуйста что вы умеете",
+   "state": "none",
+   "expect": {
+    "kind": "s11_say",
+    "what": "help"
+   }
+  },
+  {
+   "n": "S10-160",
+   "phrase": "а когда я последний раз занимался не помню уже",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "last"
+   }
+  },
+  {
+   "n": "S10-161",
+   "phrase": "сколько я уже гуляю",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-162",
+   "phrase": "заканчивайте я домой пришёл",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-163",
+   "phrase": "сколько я упражнений уже сделал",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-164",
+   "phrase": "а что я сейчас делаю какое упражнение у вас там стоит",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-165",
+   "phrase": "дальше что",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-166",
+   "phrase": "скок подходов всего",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-167",
+   "phrase": "время?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "time"
+   }
+  },
+  {
+   "n": "S10-168",
+   "phrase": "тоннаж",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-169",
+   "phrase": "стоп пока",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-170",
+   "phrase": "удали последний",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-171",
+   "phrase": "конец",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-172",
+   "phrase": "Добрый вечер! Подскажите, пожалуйста, какая тренировка у меня сегодня по расписанию?",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-173",
+   "phrase": "Можно, пожалуйста, ещё добавить в конец тренировки планку?",
+   "state": "active",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-174",
+   "phrase": "А что у меня дальше по программе после мостика?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-175",
+   "phrase": "Мне нужно ответить на звонок по работе, поставьте, пожалуйста, тренировку на паузу",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-176",
+   "phrase": "Подскажите, пожалуйста, сколько упражнений я уже сделала и сколько осталось?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "done"
+   }
+  },
+  {
+   "n": "S10-177",
+   "phrase": "Простите, а я точно в тренировке Ноги сейчас? А то мне показалось, что вы пишете в какую-то другую",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-178",
+   "phrase": "На сегодня, наверное, всё, завершите тренировку, пожалуйста",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-179",
+   "phrase": "здравствуй, как я могу тебя использовать?",
+   "state": "none",
+   "expect": {
+    "kind": "s11_say",
+    "what": "help"
+   }
+  },
+  {
+   "n": "S10-180",
+   "phrase": "начни новая тренировка, пустая",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-181",
+   "phrase": "когда я делал тренировка последний раз?",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "last"
+   }
+  },
+  {
+   "n": "S10-182",
+   "phrase": "какая упражнение сейчас?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "current"
+   }
+  },
+  {
+   "n": "S10-183",
+   "phrase": "убери последний подход, я не делал его хорошо",
+   "state": "active",
+   "expect": {
+    "kind": "remove"
+   }
+  },
+  {
+   "n": "S10-184",
+   "phrase": "что я должен делать после?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "next"
+   }
+  },
+  {
+   "n": "S10-185",
+   "phrase": "сколько кило я поднял всё вместе?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "volume"
+   }
+  },
+  {
+   "n": "S10-186",
+   "phrase": "мне надо вода пить, останови время",
+   "state": "active",
+   "expect": {
+    "kind": "pause"
+   }
+  },
+  {
+   "n": "S10-187",
+   "phrase": "в какой тренировка ты пишешь сейчас?",
+   "state": "active",
+   "expect": {
+    "kind": "s10_status",
+    "what": "workout"
+   }
+  },
+  {
+   "n": "S10-188",
+   "phrase": "я закончил, стоп тренировка",
+   "state": "active",
+   "expect": {
+    "kind": "finish"
+   }
+  },
+  {
+   "n": "S10-189",
+   "phrase": "начни тренировку",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-190",
+   "phrase": "новая тренировка",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-191",
+   "phrase": "создай пустую тренировку, сам буду упражнения добавлять",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-192",
+   "phrase": "го тренить",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-193",
+   "phrase": "Добрый вечер. Откройте, пожалуйста, новую тренировку, без программы",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-194",
+   "phrase": "начинаем",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-195",
+   "phrase": "старт",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-196",
+   "phrase": "привет, давай начнём, пока без программы, по ходу разберусь",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-197",
+   "phrase": "на чни тренеровку",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-198",
+   "phrase": "хочу сегодня чисто по настроению потренить, открой пустую",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-199",
+   "phrase": "я пришёл",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-200",
+   "phrase": "свободная тренировка",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-201",
+   "phrase": "начни тренировку ровку",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-202",
+   "phrase": "давай просто тренировку, что буду делать потом скажу",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-203",
+   "phrase": "ноги",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-204",
+   "phrase": "запусти спину",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-205",
+   "phrase": "так, ну давай сегодня ноги сделаем, я пришёл в зал",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-206",
+   "phrase": "включи программу Грудь и трицепс",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-207",
+   "phrase": "давай грудь",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-208",
+   "phrase": "сегодня день ног, запускай",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-209",
+   "phrase": "начни мою программу на ноги",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-210",
+   "phrase": "здрасьте, мне бы сегодня по программе на грудь позаниматься",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-211",
+   "phrase": "открой ноги пожалуйста",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-212",
+   "phrase": "ногти начни",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-213",
+   "phrase": "спину",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-214",
+   "phrase": "начать тренировку ноги",
+   "state": "none",
+   "expect": {
+    "kind": "startProgram"
+   }
+  },
+  {
+   "n": "S10-215",
+   "phrase": "я побежал",
+   "state": "none",
+   "expect": {
+    "kind": "s11_say",
+    "what": "bye"
+   }
+  },
+  {
+   "n": "S10-216",
+   "phrase": "иду плавать, запусти тренировку",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-217",
+   "phrase": "что у меня сегодня",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-218",
+   "phrase": "какая сегодня тренировка по плану",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-219",
+   "phrase": "привет, что сегодня делаем?",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-220",
+   "phrase": "сегодня ноги или спина?",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-221",
+   "phrase": "есть что-нибудь на сегодня в расписании",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-222",
+   "phrase": "чё по плану",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-223",
+   "phrase": "у меня сегодня вообще тренировка или отдых",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-224",
+   "phrase": "что там сегодня по расписанию стоит, напомни",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-225",
+   "phrase": "какой сегодня день, ноги?",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-226",
+   "phrase": "что сегодня по плану и запускай сразу",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-227",
+   "phrase": "сегодня что качаем",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-228",
+   "phrase": "что у меня сегодня поплану",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-229",
+   "phrase": "я сегодня должен бегать?",
+   "state": "none",
+   "expect": {
+    "kind": "s10_status",
+    "what": "today"
+   }
+  },
+  {
+   "n": "S10-230",
+   "phrase": "новая тренировка, жим лёжа 80 на 8",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-231",
+   "phrase": "начинай тренировку и пиши: становая 100 на 5",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-232",
+   "phrase": "стартуй пустую, планка минута",
+   "state": "none",
+   "expect": {
+    "kind": "plan"
+   }
+  },
+  {
+   "n": "S10-233",
+   "phrase": "грудь поехали жим лёжа сорок на пятнадцать разминочный",
+   "state": "none",
+   "expect": {
+    "kind": "s11_startThen"
+   }
+  },
+  {
+   "n": "S10-234",
+   "phrase": "привет",
+   "state": "none",
+   "expect": {
+    "kind": "s11_say",
+    "what": "hello"
+   }
+  },
+  {
+   "n": "S10-235",
+   "phrase": "привет, что ты умеешь?",
+   "state": "none",
+   "expect": {
+    "kind": "s11_say",
+    "what": "help"
+   }
+  },
+  {
+   "n": "S10-236",
+   "phrase": "начни ноги",
+   "state": "active",
+   "expect": {
+    "kind": "startProgram"
+   }
+  }
+ ]
+}

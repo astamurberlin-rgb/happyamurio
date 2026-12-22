@@ -230,13 +230,22 @@
   if(!n){ui.bubble('За '+PER[a.per]+' тренировок нет.');return;}
   const box=ui.bubble('Тренировки за '+PER[a.per]+': '+n);ui.button(box,'Поделиться',()=>shareJournalPeriod(r));
  };
- X.s8_deleteWorkout=(a,ctx,ui)=>oneW(a,ui,w=>{   // как «Удалить» в записи: сразу, с возвратом
+ // целая запись удаляется только после ответа на вопрос (аудит 22.12.2026), потом всё равно можно вернуть
+ X.s8_deleteWorkout=(a,ctx,ui)=>{
+  const ids=a.exerciseIds,has=w=>!ids||(w.exercises||[]).some(e=>ids.includes(e.id));
+  choose(ui,findW(a).filter(has),wLabel,w=>{
+   const q=ui.bubble('Удалить всю запись?'),n=(w.exercises||[]).length;ui.line(q,wLabel(w));
+   if(n&&!(n===1&&(w.exercises[0].name||ui.nameOf(w.exercises[0].id))===w.title))ui.hint(q,(w.exercises||[]).slice(0,4).map(e=>e.name||ui.nameOf(e.id)).join(', ')+(n>4?' и ещё '+(n-4):''));
+   ui.choices(q,[['Удалить',1],['Оставить',0]],picked(ui,v=>{if(v)dropWorkout(w,ui);else ui.bubble('Запись осталась в журнале.');}));
+  },'Такой тренировки в журнале нет.','Какую запись удалить?');
+ };
+ const dropWorkout=(w,ui)=>{
   state.workouts=state.workouts.filter(x=>x.id!==w.id);
   if(view==='detail'&&detailId===w.id)goto('journal');
   ui.save();
   const box=ui.bubble('Запись удалена');ui.line(box,wLabel(w));
   ui.undoWith(box,'Отменить',()=>{if(!state.workouts.some(x=>x.id===w.id))state.workouts.push(w);ui.save();});
- });
+ };
 
  /* ---------- замеры тела ---------- */
  function body(ui){
