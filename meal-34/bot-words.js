@@ -194,7 +194,9 @@ window.MealBotWords=(function(){
     if((D.list||[]).some(function(r){ var re=rx(r); return re&&re.test(t) })) return {html:listHTML(D)};
     if(rx(D.forget_all).test(nz(t))) return {html:askClear(chat,S,D,nz(t))};
     var fg=rx(D.forget), mf=fg&&fg.exec(t); if(mf&&entries().length){ var k=findKey(plain(mf[1]).replace(/^(?:слово|название)\s+/,'')); if(k) return {html:forget(D,k,mf[1])} }
+    if(/\?\s*$/.test(raw)) return null;   // «бета-каротин это витамин A?» — вопрос, а не «запомни слово» (Астамур 22.12.2026)
     var r=parse(t,D); if(!r) return null;
+    if(!r.strong&&D.not_word&&[r.x,r.y].some(function(w){ return w&&rx(D.not_word).test(w) })) return null;   // то же без вопросительного знака, как при диктовке: названия веществ — не свои слова
     if(r.how==='unclear') return {html:p(esc(D.ask_word))};
     var miss=missOf(S);
     if(r.x&&r.y){
