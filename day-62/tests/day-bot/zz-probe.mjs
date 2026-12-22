@@ -68,10 +68,10 @@ class Element {
   querySelector(s){return this.querySelectorAll(s)[0]??null;}
 }
 async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
-  const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('input'),send=new Element('button');
+  const dom=new Element('section','dc-screen'), thread=new Element('div','dc-thread'),form=new Element('form'),field=new Element('textarea'),send=new Element('button');
   send.type='submit';form.append(field,send);
   dom.append(thread,form,new Element('button','dc-clear'),new Element('button','dc-rules'));
-  const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,createElement:t=>new Element(t),addEventListener(){}};
+  const fakeDocument={querySelector:s=>s==='#day-chat'?dom:null,getElementById:()=>null,createElement:t=>new Element(t),addEventListener(){}};
   const statePath=path.join(dir,id+'.records.json');
   const docs={};
   fs.writeFileSync(statePath,'{}');
@@ -166,7 +166,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
     for(const [index,line] of sequence.entries()){
       offset=index*60000;
       const setup=line.startsWith('= '), input=setup?line.slice(2):line;
-      if(input==='~'){dom.querySelector('.dc-clear').onclick();continue;}
+      if(input==='~'){c.DayScaleChat.clear();continue;}
       // «= !Кнопка» — нажать кнопку в подготовке (набор --scales: сначала создать шкалу).
       if(setup&&input.startsWith('!')){await press(input.slice(1));continue;}
       // «= @am» — чат открыт из раздела am сегодня, «= @am вчера» — за вчера, «= @сейчас» — из «Сейчас», «= @-» — с главной.
@@ -177,7 +177,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
         c.DayScaleChat.from(key==='-'?null:{date:iso,key:key==='сейчас'?null:key});
         continue;
       }
-      if(!deleting&&!listing)dom.querySelector('.dc-clear').onclick();
+      if(!deleting&&!listing)c.DayScaleChat.clear();
       const before=persisted(), snapshot=JSON.stringify(docs);
       const shown=grab().length;
       await respond(input);
