@@ -596,9 +596,10 @@
     const w = DayScaleWords, e = w.edit, clean = DaySpeech.clean;
     const raw = DaySpeech.repairDictation(answer, w);
     const said = raw.replace(e.verbTail, ''), oops = e.oops.test(raw);
-    let swap = e.swap.exec(said), lead = null;
-    if (!swap && !oops) {
-      const m = e.swapLead.exec(said);
+    const bare = said.replace(e.oops, '');   // «нет, энергия не 3, а 5»
+    let swap = e.swap.exec(bare), lead = null;
+    if (!swap) {
+      const m = e.swapLead.exec(bare);
       if (m) { swap = [m[0], m[2], m[3]]; lead = m[1]; }
     }
     let text = clean(raw.replace(e.oops, ''));
@@ -648,11 +649,18 @@
         only = rest ? DB.metrics.filter(m => namesOf(m).some(n => clean(n) === rest)) : null;
         if (only && only.length !== 1) return false;
       }
-      const candidates = DB.metrics.filter(m => (!only || m.k === only[0].k) && optionFor(m, was) && optionFor(m, now));
+      // Число у шкалы со словами — её деление по счёту, только у названной или только что отмеченной шкалы (22.12.2026).
+      const optionOf = (m, phrase) => {
+        const found = optionFor(m, phrase);
+        if (found || !(only ? m.k === only[0].k : m.k === lastMark?.key)) return found;
+        const n = DayQuantity.number(DaySpeech.without(DaySpeech.without(phrase, namesOf(m)), e.points));
+        return m.w?.length && n > 0 ? DaySpeech.choices(m)[n - 1] || null : null;
+      };
+      const candidates = DB.metrics.filter(m => (!only || m.k === only[0].k) && optionOf(m, was) && optionOf(m, now));
       const preferred = candidates.filter(m => m.k === lastMark?.key);
       const list = preferred.length ? preferred : candidates;
       if (list.length !== 1) return false;
-      metric = list[0]; option = optionFor(metric, now); from = optionFor(metric, was);
+      metric = list[0]; option = optionOf(metric, now); from = optionOf(metric, was);
     } else {
       const named = DB.metrics.filter(m => namesOf(m).some(n => DaySpeech.has(text, n)));
       if (named.length === 1) {
@@ -669,12 +677,15 @@
     option = {...option, metric:live};
     let marks = DayChatMarks.marksOf(date, live.k);
     if (place) marks = marks.filter(m => m.section.k === place.k);
+    const all = marks;
     if (from) marks = marks.filter(m => m.value === from.value);
     if (marks.length > 1 && !place && lastMark?.date === date && lastMark.key === live.k) {
       const last = marks.filter(m => !m.moment && m.section.k === lastMark.section);
       if (swap && last.length === 1) marks = last;
     }
     const labelOf = value => DaySpeech.choices(live).find(o => o.value === value)?.label ?? String(value);
+    const other = !marks.length;
+    if (other) marks = all;
     if (!marks.length) {
       const where = place ? ' в разделе «' + place.t + '»' : '';
       ask(dayName + where + ' отметки «' + live.t + '» ещё нет. Отметить «' + option.label + '»?', [
@@ -699,6 +710,16 @@
         catch (err) { bubble(err.message); }
       });
     };
+    // Отметка есть, но другая: «не 3», а стоит «вяло». Одна — спрашиваем о ней, несколько — «Какую поправить?».
+    if (other && marks.length === 1 && marks[0].value !== option.value) {
+      const mark = marks[0], owner = DayData.account.current()?.uid;
+      ask(dayName + ' «' + live.t + '» — «' + labelOf(mark.value) + '», а не «' + from.label + '». Исправить на «' + option.label + '»?', [
+        {name:'Исправить', run:() => {
+          if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
+          apply(mark);
+        }}, {name:'Не надо', run:() => bubble('Ничего не изменил.')}]);
+      return true;
+    }
     if (marks.length === 1) { apply(marks[0]); return true; }
     const owner = DayData.account.current()?.uid;
     ask('Какую поправить?', [...marks.map(mark => ({
@@ -1086,6 +1107,13 @@
     } else {
       // Без названия — только «не 2, а 3»: последняя запись чата или единственный счётчик с записью за сегодня.
       if (form !== 'swap') return false;
+      // Названо что-то другое («энергия не 3, а 5») или последней была отметка шкалы — счётчик не трогаем (22.12.2026).
+      if (fresh(lastSaved) && lastSaved.kind === 'marks') return false;
+      const E = DayScaleWords.edit;
+      const known = [...W.plain, ...W.fillers, ...E.verbs, ...E.fillers, ...Q.lead, ...Q.actions, ...Q.water.actions, ...Q.total, ...Q.times, ...Q.servings,
+        ...Object.entries(Q.forms).flat(2), ...Object.keys(Q.durationUnits), ...Object.values(DayScaleWords.dates).flat()];
+      const rest = DaySpeech.without(DaySpeech.target(text, DB.sections, DayScaleWords).text, known);
+      if (rest.split(' ').some(t => t && DayQuantity.number(t) === null && !Q.tens.includes(t))) return false;
       const last = fresh(lastSaved) && (lastSaved.kind === 'tap' || lastSaved.kind === 'time') ? all.find(x => x.kind === lastSaved.kind && x.c.k === lastSaved.counter.k) : null;
       const used = all.filter(has);
       pick = last || (used.length === 1 ? used[0] : null);
