@@ -44,13 +44,18 @@ filteredExercises=function(q=query){
 const cardBeforeFamilies=exerciseCard;
 exerciseCard=function(e,action='exercise-detail'){const html=cardBeforeFamilies(e,action);return e.familyRow?html.replace('<button ',()=>'<button data-family-row ').replace(/<small>[\s\S]*?<\/small>/,()=>'<small>'+esc(e.familyRow)+'</small>'):e.familyNote?html.replace('<small>',()=>'<small>'+esc(e.familyNote)+' · '):html};
 
-// Pictures: an exercise with its own cover in the media library shows it instead of the sport icon.
-// A picture assigned by hand in Icon Studio still wins.
-// Lab 10.11.2026 16:55: the placeholder (Daniel sitting on the floor) only replaces the generic fallback — the sneakers
-// of «Другое занятие» that an exercise gets when neither its name nor its category matches a picture (own exercises,
-// new library entries). Every picture the app finds by name or category stays as it was.
+// Ручное назначение и рисунок карточки важнее прежней обложки и заглушки «Отдыха».
+// Два узких хвата создаются в приложении из прямого и обратного. До появления
+// отдельных рисунков наследуют значок исходного упражнения, как и технику.
 const sportIconBeforeFamilies=exerciseSportIcon;
-exerciseSportIcon=function(e){if(sportStudioExerciseIcon(e.id))return sportIconBeforeFamilies(e);if(e.icon==='placeholder'&&exerciseMediaUrl('placeholder'))return 'media:placeholder'; /* справочник 2.15: «Отдых» */if(exerciseMediaUrl(e.id))return 'media:'+e.id;const found=sportIconBeforeFamilies(e);return found===baseSportIcon(37)&&exerciseMediaUrl('placeholder')?'media:placeholder':found};
+exerciseSportIcon=function(e){
+ const found=sportIconBeforeFamilies(e);
+ if(found.startsWith('studio:')||found.startsWith('card:'))return found;
+ if(e.id==='pull-up-narrow'||e.id==='chin-up-narrow')return sportCardIcon(e.id.replace(/-narrow$/,''))||found;
+ if(e.icon==='placeholder'&&exerciseMediaUrl('placeholder'))return 'media:placeholder';
+ if(exerciseMediaUrl(e.id))return 'media:'+e.id;
+ return found===baseSportIcon(37)&&exerciseMediaUrl('placeholder')?'media:placeholder':found;
+};
 const iconMarkupBeforeFamilies=sportIconMarkup;
 sportIconMarkup=function(name){
  if(typeof name==='string'&&name.startsWith('media:')){const src=exerciseMediaUrl(name.slice(6));if(src)return `<img class="icon sport-icon${name==='media:placeholder'?' is-placeholder':''}" src="${sportIconEscape(src)}" alt="" width="64" height="64">`}
