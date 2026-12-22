@@ -25,7 +25,9 @@ result('sportIconsWarm()');
 assert.equal(new Set(warmed).size,catalog.length);
 assert.equal(warmed.length,catalog.length);
 const pictures=catalog.filter(x=>x.cards);
-assert.ok(pictures.length>0);
+assert.equal(pictures.length,317);
+assert.equal(pictures.filter(p=>p.cards.length===2).length,16);
+assert.equal(pictures.flatMap(p=>p.cards).length,seed.exercises.length+seed.activities.length);
 for(const {cards,src} of pictures){
   const file=await readFile(new URL(src,new URL('../../',import.meta.url)));
   assert.equal(file.toString('ascii',8,12),'WEBP',src);
@@ -43,7 +45,9 @@ for(const {cards,src} of pictures){
     if(activity)assert.equal(result('sportIconMarkup(workoutIconName({title:'+JSON.stringify(activity.name_ru)+'}))'),html);
   }
 }
-assert.equal(result('sportIconMarkup(exerciseSportIcon({id:"hollow-hold"}))'),result('sportIconMarkup(workoutIconName({title:"Тренировка мышц корпуса"}))'));
+for(const [exercise,activity] of [['hollow-hold','core-session'],['push-up','strength-bodyweight'],['combat-jump-rope','jump-rope']]){
+  assert.notEqual(result(`sportCardSources.get("${exercise}")`),result(`sportCardSources.get("hsp.activity.${activity}")`));
+}
 assert.equal(result('workoutIconName({title:"Баскетбол на коляске"})'),'sport:35_adaptive_sport');
 assert.equal(result('workoutIconName({title:"Баскетбол",icon:"sport:22_tennis"})'),'sport:22_tennis');
 result("sportStudioState.placements={'exercise:band-row':{kind:'catalog',id:'sport:22_tennis'},'category:sport:20_basketball':{kind:'catalog',id:'sport:21_volleyball'}}");
@@ -59,8 +63,8 @@ for(const [name,id] of [
  ['Бег на дорожке','sport:45_treadmill'],['Настольный теннис','sport:23_table_tennis'],
  ['Баскетбол на коляске','sport:35_adaptive_sport'],['Теннис','sport:22_tennis']
 ])assert.equal(result(`namedSportIcon(${JSON.stringify(name)})`),id,name);
-assert.equal(result("exerciseSportIcon({id:'machine-leg-press',name:'Жим ногами',category:'Тренажёры'})"),'sport:41_leg_press');
-assert.equal(result("workoutIconName({title:'Футбол',kind:'gym'})"),'sport:19_football');
+assert.equal(result("exerciseSportIcon({id:'machine-leg-press',name:'Жим ногами',category:'Тренажёры'})"),'card:machine-leg-press');
+assert.equal(result("workoutIconName({title:'Футбол',kind:'gym'})"),'card:hsp.activity.football');
 assert.equal(result("workoutIconName({title:'Футбол',icon:'sport:10_running_f_dark',kind:'gym'})"),'sport:10_running_f_dark');
 assert.equal(result("workoutIconName({title:'Моя тренировка',kind:'sea'})"),'waves');
 assert.equal(result("workoutIconName({title:'Моя тренировка',kind:'sea'},true)"),'calendar-blank');
@@ -81,7 +85,7 @@ assert.ok(result("sportIconMarkup(sportStudioCategoryIcon('sport:30_skates_rolle
 runInContext("sportStudioState.overrides={'plan:aiko-rollers':{kind:'upload'}};sportStudioMedia={'replace:plan:aiko-rollers':'data:image/png;base64,AA=='}",context);
 assert.ok(result("sportIconMarkup('sport:30_skates_rollers')").includes('data:image/png;base64,AA=='));
 runInContext("sportStudioState.placements={'exercise:machine-leg-press':{kind:'url',url:'javascript:alert(1)'}}",context);
-assert.equal(result("exerciseSportIcon({id:'machine-leg-press'})"),'sport:41_leg_press');
+assert.equal(result("exerciseSportIcon({id:'machine-leg-press'})"),'card:machine-leg-press');
 const app=await read('src/app.js');
 const templates=createContext({state:{templateOverrides:{},templates:[]}});
 runInContext(app.slice(app.indexOf('const baseTemplates='),app.indexOf('function renderTemplates()')),templates);
