@@ -106,22 +106,22 @@ function grab(e){
  const onGrip=e.target.closest&&e.target.closest('.grip')===grip,full=chat.classList.contains('on');
  if(!onGrip&&!(S.over&&S.resting==='low'&&!chat.classList.contains('dg-long')&&thread.contains(e.target)))return;
  if(onGrip)e.stopPropagation();
- S.drag={id:e.pointerId,y0:e.clientY,from:S.over?S.y:0,y:e.clientY,t:performance.now(),v:0,on:false,grip:onGrip,full};
+ S.drag={id:e.pointerId,y0:e.clientY,from:S.over?S.y:0,y:e.clientY,t:e.timeStamp,v:0,on:false,grip:onGrip,full};
 }
 function drag(e){
  const d=S.drag;if(!d||e.pointerId!==d.id)return;
  const dy=e.clientY-d.y0;
- if(!d.on){if(Math.abs(dy)<(d.grip?4:9))return;d.on=true;if(d.full)lift();halt();d.from=S.y;d.y0=e.clientY;try{chat.setPointerCapture(e.pointerId)}catch(_){}chat.classList.remove('dg-hint')}
- const now=performance.now();if(now>d.t)d.v=.6*d.v+.4*(e.clientY-d.y)/(now-d.t);d.t=now;d.y=e.clientY;
+ if(!d.on){const slack=d.grip?4:9;if(Math.abs(dy)<slack)return;d.on=true;if(d.full)lift();halt();d.from=S.y;d.y0+=Math.sign(dy)*slack;try{chat.setPointerCapture(e.pointerId)}catch(_){}chat.classList.remove('dg-hint')}
+ const now=e.timeStamp;if(now>d.t)d.v=.6*d.v+.4*(e.clientY-d.y)/(now-d.t);d.t=now;d.y=e.clientY;   // время касания, а не обработки: первый кадр над страницей бывает долгим
  const y=Math.max(0,d.from+e.clientY-d.y0);chat.classList.toggle('dg-low',y>S.low*.72);place(y);
 }
 async function drop(e,cancel){
  const d=S.drag;if(!d||e.pointerId!==d.id)return;S.drag=null;
  if(!d.on){if(d.grip&&!cancel){if(d.full)toLow();else toFull()}return}
  S.eat=performance.now();
- const aim=S.y+(performance.now()-d.t>70?0:d.v*170);   // палец постоял — броска нет
+ const v=e.timeStamp-d.t>70?0:d.v,aim=S.y+v*170;   // палец постоял — броска нет
  if((d.from<S.low*.5?S.y:aim)>S.low+(H()-S.low)*.42)return close();   // из развёрнутого чата одним броском не закрыть
- if(aim<S.low*.5)return toFull();
+ if(v<-.45||(v<=.45&&aim<S.low*.5))return toFull();   // короткий быстрый бросок — на следующую ступень, сколько бы ни прошёл палец
  toLow(Math.abs(S.y-S.low)<40?220:360);
 }
 chat.addEventListener('pointerdown',grab,true);
