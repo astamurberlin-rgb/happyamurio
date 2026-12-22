@@ -1278,6 +1278,15 @@
     const K = window.HappyKnow, W = DayScaleWords.advise, S = DayScaleWords.links;
     if (!K || !ownRu || DayScaleWords.inDistress(original)) return false;
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(original, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    // Привычка или обычный вопрос со словом «плохо» (Астамур, «Да» 22.12.2026): справка известна или известно, что её нет.
+    const known = globalThis.HappyKnowledge?.direct(original);
+    if (known !== undefined) {
+      const said = known && K.answer(original, 'day', 'ru');
+      linksCtx = null;
+      if (said) sayAdvice(said, original, spoken);
+      else { globalThis.HappyKnowledge.miss(original, 'day'); refuse(W.noInfoShort, original); }
+      return true;
+    }
     if (!W.form.test(spoken) || (W.asked.test(spoken) && !/\?\s*$/u.test(original)) || S.adviseApp.test(spoken) || S.unwell.test(spoken)) return false;
     // О лекарстве и лечении справки нет: отвечает прежний отказ со словами про врача.
     if (S.med.test(spoken)) { const read = linksRead(original); return !!read && read.q.ask === 'med' && linksAsk(original); }
