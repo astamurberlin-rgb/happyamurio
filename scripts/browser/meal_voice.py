@@ -58,6 +58,11 @@ with sync_playwright() as p:
     page.click("#mlMic")
     page.wait_for_timeout(300)
     check("пустое «Отправить» — курсор в поле, без «Слушаю» и без микрофона", page.evaluate("()=>!MealVoice.on()&&!(window.__said||[]).length&&!(window.__srs||[]).length&&document.activeElement===TA"))
+    # клавиатура открыта — нижняя зона с большой кнопкой микрофона спрятана, как на всех экранах (shared/happy-keyboard.js)
+    check("пока открыта клавиатура, большой микрофон спрятан", not page.is_visible("#fab"))
+    page.evaluate("()=>TA.blur()")
+    wait_for(page, lambda: page.is_visible("#fab"), 5, 100)
+    check("клавиатуру закрыли — большой микрофон снова на месте", page.is_visible("#fab"))
     page.click("#fab")
     wait_for(page, lambda: page.evaluate(LAST_SR), 5, 50)
     STAGE = "()=>document.getElementById('mlText').placeholder"
