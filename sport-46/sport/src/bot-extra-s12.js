@@ -1,7 +1,8 @@
 /* Чат бота Sport · ответы пачки S12 (аудит 22.12.2026, «Опасное»). Разбор — bot/commands-s12.js.
    · s12_past — «вчера пробежал 5 км за 30 минут»: готовая запись журнала в названный день, как «Добавить тренировку»
      (state.workouts), с датой в ответе и «Отменить». Время не названо — 12:00 и подсказка, как поправить; идущая тренировка не трогается;
-   · s12_effort — «запас два повтора», «RPE 9»: строка в заметку идущей тренировки, подход не меняется.
+   · s12_effort — «запас два повтора», «RPE 9»: строка в заметку идущей тренировки, подход не меняется;
+   · settingsNote — показания тренажёра и стиль плавания («скорость 6, наклон 5», «кроль»): туда же (bot/commands-s14.js).
    Claude · 22.12.2026 */
 (()=>{
  const X=window.SportBotExtra=window.SportBotExtra||{};
@@ -36,12 +37,15 @@
    if(!a.time){const over=there.filter(w=>w.start<=end&&w.end>=start).sort((x,y)=>String(y.end).localeCompare(String(x.end)))[0];if(over&&String(over.end).slice(0,10)===day){const s=String(over.end).slice(0,19),e=plus(s,sec);if(e.slice(0,10)===day){start=s;end=e;}}}
    if(end>localNow()){ui.bubble(end.slice(11,16)+' '+label+' ещё не наступило. Назови время ещё раз.');return;}
    const one=list.length===1&&!list[0].sets.some(s=>s.weight>0)&&list[0].sets.some(s=>s.distance>0||s.seconds>0);
-   const w={id:'manual-'+Date.now(),kind:one?'cardio':'gym',source:'Моя запись',exercises:list,demo:false,warnings:[],title:one?list[0].name:'Тренировка',icon:null,start,end,notes:a.record.effort?note(list.at(-1),a.record.effort,ui):'',duration:0,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone};
+   const rows=settingRows(chain(a.record),list,ui);
+   const w={id:'manual-'+Date.now(),kind:one?'cardio':'gym',source:'Моя запись',exercises:list,demo:false,warnings:[],title:one?list[0].name:'Тренировка',icon:null,start,end,notes:[...rows.map(x=>x.row),...(a.record.effort?[note(list.at(-1),a.record.effort,ui)]:[])].join('\n'),duration:0,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone};
    w.duration=workoutActiveSeconds(w,start,end);state.workouts.push(w);ui.save();X.lastRecord?.(w.id);talk={id:w.id,guess:!a.time};
    const box=ui.bubble('Записано: '+(said?said.toLowerCase()+', ':'')+label);
    for(let r=a.record;r;r=r.next)ui.line(box,window.HappySportBot.confirmLine(r,ctx,r.sets));
    if(a.record.pace)ui.hint(box,'Посчитано по темпу '+a.record.pace+' на километр.');
    if(a.record.effort)ui.hint(box,'В заметке: '+a.record.effort);
+   if(rows.length)ui.hint(box,'В заметке: '+heard(rows));
+   if(a.record.later?.length)ui.bubble('Не записано: '+a.record.later.map(x=>'«'+x.said+'»').join(', ')+'. Назови упражнение точнее.');
    ui.hint(box,a.time?start.slice(11,16)+'–'+end.slice(11,16):'Время не названо, стоит '+start.slice(11,16)+'. Поправить: «начал в 19:00».');
    ui.undoWith(box,'Отменить',()=>{state.workouts=state.workouts.filter(x=>x.id!==w.id);ui.save();});
    let last=a.record;while(last.next)last=last.next;const q=last.ask;
@@ -63,9 +67,17 @@
  /* «Жим лёжа 80 × 8: запас 2 повтора» */
  function note(e,text,ui){
   const s=[...(e?.sets||[])].reverse().find(x=>x.done);if(!s)return text;
-  const f=n=>String(Math.round(n*100)/100).replace('.',','),v=s.weight>0?f(s.weight)+(s.reps>0?' × '+f(s.reps):' кг'):s.reps>0?f(s.reps)+' раз':s.distance>0?f(s.distance/1000)+' км':s.seconds>0?ui.clock(Math.round(s.seconds)):'';
+  const f=n=>String(Math.round(n*100)/100).replace('.',','),v=s.weight>0?f(s.weight)+(s.reps>0?' × '+f(s.reps):' кг'):s.reps>0?f(s.reps)+' раз':s.distance>0?(s.distance<1000?f(s.distance)+' м':f(s.distance/1000)+' км'):s.seconds>0?ui.clock(Math.round(s.seconds)):'';
   return (e.name||ui.nameOf(e.id))+(v?' '+v:'')+': '+text;
  }
+ /* «Беговая дорожка 20:00: скорость 6, наклон 5»; подходов несколько — только название */
+ const chain=r=>{const l=[];for(let x=r;x;x=x.next)if(x.kind==='record')l.push([x,x.sets]);return l;};
+ const settingRows=(lines,list,ui)=>lines.filter(([a])=>a.settings).map(([a,sets])=>{const e=[...list].reverse().find(x=>x.id===a.exerciseId);return {text:a.settings,row:sets.length>1?(e?.name||ui.nameOf(a.exerciseId))+': '+a.settings:note(e||{id:a.exerciseId},a.settings,ui)};});
+ const heard=rows=>rows.length>1?rows.map(x=>x.row).join('; '):rows[0].text;
+ X.settingsNote=(lines,box,ui)=>{
+  const w=state.active,rows=w?settingRows(lines,w.exercises,ui):[];if(!rows.length)return;
+  w.notes=(w.notes?w.notes+'\n':'')+rows.map(x=>x.row).join('\n');ui.save();ui.hint(box,'В заметке тренировки: '+heard(rows));
+ };
  function add(text,ui){
   const w=state.active,e=w?.exercises[ui.context().lastExerciseIndex]||w?.exercises.at(-1);if(!e)return null;
   const row=note(e,text,ui);w.notes=(w.notes?w.notes+'\n':'')+row;ui.save();return row;
