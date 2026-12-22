@@ -22,7 +22,8 @@
  const quiet=()=>{const t=document.querySelector('#toast-root');if(t)t.innerHTML='';};
  const picked=(ui,fn)=>(v,label)=>{ui.next();ui.lockChoices();ui.bubble(label,true);fn(v);};
  const NONE='Тренировка не идёт.';
- let lastDoneId=null;
+ let lastDoneId=null,lastDoneAt=0;
+ X.lastRecord=id=>{lastDoneId=id;lastDoneAt=Date.now();};   // запись, о которой только что шла речь: «начал в 7 утра» — про неё
  function lastDone(){const list=state.workouts.filter(w=>!w.demo);return list.find(w=>w.id===lastDoneId)||list.sort((a,b)=>String(b.start).localeCompare(String(a.start)))[0]||null;}
 
  /* ---------- завершить ---------- */
@@ -39,7 +40,7 @@
    const why=document.getElementById('form-error')?.textContent.trim();closeSheet();
    const b=ui.bubble('Не получилось завершить тренировку');if(why)ui.line(b,why);ui.hint(b,'Проверь начало: скажи, например, «начал в 19:00».');return;
   }
-  quiet();lastDoneId=before.id;
+  quiet();X.lastRecord(before.id);
   const w=state.workouts.find(x=>x.id===before.id),box=ui.bubble('Тренировка завершена');
   /* записал после занятия (проба 12 бесед, 22.12.2026): тренировку начал бот, и она шла меньше 5 минут — это время разговора,
      а не занятия. Есть названное время подходов («6,2 км за 1:15») — начало сдвигается назад на него; нет — подсказка, как поправить. */
@@ -170,7 +171,16 @@
    ui.undoWith(box,'Отменить',()=>{if(state.active?.id!==id)return;Object.assign(state.active,before);ui.save();});
    return;
   }
-  const w=lastDone();if(!w){ui.bubble('Тренировок пока нет — время менять не у чего.');return;}
+  const w=action.workoutId?state.workouts.find(x=>x.id===action.workoutId):lastDone();if(!w){ui.bubble('Тренировок пока нет — время менять не у чего.');return;}
+  // «в семь утра начал», а последняя запись — не сегодняшняя и не та, о которой говорили: спросить, а не менять её (аудит 22.12.2026)
+  if(!action.workoutId&&w.start.slice(0,10)!==localNow().slice(0,10)&&!(w.id===lastDoneId&&Date.now()-lastDoneAt<36e5)){
+   const list=state.workouts.filter(x=>!x.demo).sort((a,b)=>String(b.start).localeCompare(String(a.start))).slice(0,3);
+   const q=ui.bubble('Сейчас тренировка не идёт. О какой речь?');
+   ui.choices(q,[...list.map(x=>[x.title+' · '+dateLabel(x.start.slice(0,10))+', '+at(x.start)+'–'+at(x.end),x.id]),['Ни о какой из них',0]],picked(ui,id=>{
+    if(!id){const b=ui.bubble('Время осталось прежним.');ui.hint(b,'Начать новую — скажи «пустая тренировка» или сразу подход.');return;}
+    X.editTime({...action,workoutId:id},ui.context(),ui);}));
+   return;
+  }
   const day=w.start.slice(0,10);let start=w.start,end=w.end;
   if(f==='duration'){
    const sec=Math.round((Number(action.minutes)||0)*60);

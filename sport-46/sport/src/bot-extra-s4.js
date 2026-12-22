@@ -7,7 +7,7 @@
    · журнал: запись открывается как по нажатию на карточку (detailId + goto('detail')), название, дата, время и заметка —
      через форму «Редактировать запись» (showWorkoutForm('edit')), поделиться — shareWorkout;
    · «Моя динамика» — нажатие того же действия exercise-stats, что у кнопки в карточке упражнения;
-   · подходы в старой записи бот не правит: формы «Исправить подходы» в его распоряжении нет — говорит честно.
+   · в старой записи бот убирает подход или упражнение (как «Убрать» в «Исправить подходы», 22.12.2026), значения не меняет — говорит честно.
    — Claude · 19.12.2026 */
 (()=>{
  const X=window.SportBotExtra=window.SportBotExtra||{};
@@ -42,6 +42,7 @@
  }
  // запись журнала: названный день (несколько — выбор) или последняя
  function pickWorkout(a,ui,then){
+  const one=a.workoutId&&state.workouts.find(w=>w.id===a.workoutId);if(one){then(one);return;}
   const d=dayOf(a,false);let list=state.workouts.filter(w=>!w.demo).sort((x,y)=>String(y.start).localeCompare(String(x.start)));
   if(d)list=list.filter(w=>String(w.start).slice(0,10)===d);
   if(!list.length){ui.bubble(!d?'В журнале пока нет тренировок.':d===dayNow()&&state.active?'Тренировка ещё идёт — запись появится после завершения.':'За '+ruDateText(d)+' записей в журнале нет.');return;}
@@ -248,12 +249,33 @@
   return parts.join(' · ')||'—';
  }
  X.s4_fixSet=(a,ctx,ui)=>pickWorkout(a,ui,w=>{
-  const e=(w.exercises||[]).find(x=>x.id===a.exerciseId),day=dateLabel(String(w.start).slice(0,10));
-  if(!e){ui.bubble('В записи «'+w.title+'» · '+day+' нет упражнения «'+ui.nameOf(a.exerciseId)+'».');return;}
-  const box=ui.bubble('Подходы в записи пока правятся только руками'),n=a.set==='last'?e.sets.length:a.set;
+  const all=w.exercises||[],day=dateLabel(String(w.start).slice(0,10));
+  const hit=a.exerciseId&&!a.exerciseIds?all.filter(x=>x.id===a.exerciseId):a.exerciseIds?all.filter(x=>a.exerciseIds.includes(x.id)):all;
+  if(!hit.length){ui.bubble('В записи «'+w.title+'» · '+day+' нет '+(a.exerciseId?'упражнения «'+ui.nameOf(a.exerciseId)+'».':'такого упражнения.'));return;}
+  if(hit.length>1){ui.choices(ui.bubble('В каком упражнении?'),hit.slice(0,6).map(x=>[x.name||ui.nameOf(x.id),x.id]),picked(ui,id=>X.s4_fixSet({...a,exerciseId:id,exerciseIds:null,workoutId:w.id},ctx,ui)));return;}
+  const e=hit[0],n=a.set==='last'?e.sets.length:a.set;
+  if(a.remove&&a.all){cut(ui,w,e,null,day);return;}
+  if(a.remove){                                                       // «удали второй подход жима во вчерашней тренировке» (аудит 22.12.2026)
+   const k=n??(e.sets.length===1?1:null);
+   if(k!=null&&k>=1&&k<=e.sets.length){cut(ui,w,e,k-1,day);return;}
+   const q=ui.bubble(n!=null?'Подхода '+n+' там нет. Какой убрать?':'Какой подход убрать?');ui.line(q,ui.nameOf(e.id)+' · '+day);
+   ui.choices(q,e.sets.slice(0,8).map((s,i)=>[(i+1)+' · '+setText(e.id,s,ui),i]),picked(ui,i=>cut(ui,w,e,i,day)));return;
+  }
+  const box=ui.bubble('Подходы в записи пока правятся только руками');
   ui.line(box,ui.nameOf(e.id)+' · '+day);
   e.sets.forEach((s,i)=>ui.line(box,(i+1===n?'→ ':'')+(i+1)+' подход · '+setText(e.id,s,ui)));
   ui.hint(box,'В записи: «Редактировать» → «Исправить подходы» → «Сохранить исправления».');
   ui.button(box,'Открыть запись',()=>openRec(ui,w.id));
  });
+ // убрать подход (i) или всё упражнение (null) из прошлой записи — как «Убрать» в «Исправить подходы», с возвратом
+ function cut(ui,w,e,i,day){
+  const x=state.workouts.find(y=>y.id===w.id);if(!x)return;
+  const before=copy(x.exercises),stamp=x.correctedAt,ei=x.exercises.findIndex(y=>y===e||y.id===e.id);if(ei<0)return;e=x.exercises[ei];
+  const gone=i==null?null:e.sets[i];
+  if(i==null)x.exercises.splice(ei,1);else{e.sets.splice(i,1);if(!e.sets.length)x.exercises.splice(ei,1);}
+  x.correctedAt=new Date().toISOString();ui.save();
+  const box=ui.bubble(i==null?'Убрано из записи':'Подход убран');
+  ui.line(box,ui.nameOf(e.id)+(gone?' · '+(i+1)+' подход · '+setText(e.id,gone,ui):''));ui.hint(box,'«'+x.title+'» · '+day);
+  ui.undoWith(box,'Вернуть',()=>{const y=state.workouts.find(z=>z.id===w.id);if(!y)return;y.exercises=before;if(stamp)y.correctedAt=stamp;else delete y.correctedAt;ui.save();});
+ }
 })();
