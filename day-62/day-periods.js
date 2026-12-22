@@ -44,7 +44,9 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ ret
 function linked(){ try{ return typeof DayAppLinks==='undefined'||DayAppLinks.on('meal') }catch(e){ return true } }
 function isMeal(s){ return MEALS.indexOf(s.k)>=0 }
 function locked(s){ return linked()&&isMeal(s) }
-function secs(){ return (typeof DB!=='undefined'&&DB.sections)||[] }
+/* свои разделы наблюдений (ob_, day-obs.js) — не периоды: времени суток у них нет, место задаёт само наблюдение */
+function secs(){ return ((typeof DB!=='undefined'&&DB.sections)||[]).filter(function(s){ return !/^ob_/.test(s.k) }) }
+function setOrder(a){ DB.sections=window.DayObs&&DayObs.arrange?DayObs.arrange(a):a }
 function secByKey(k){ return secs().filter(function(s){ return s.k===k })[0] }
 /* что хорошо у шкалы: новое поле good; у старых шкал — из «больше — хуже» */
 function goodOf(m){ return m&&GOOD[m.good]?m.good:(typeof metricNeg==='function'&&metricNeg(m)?'less':'more') }
@@ -402,7 +404,7 @@ function rename(x){
   var k=x.dataset.dpNm, S=secByKey(k); if(!S) return;
   var t=x.value.trim();
   if(!t){ if(unnamed[k]){ x.value=''; paintHead(k); return } x.value=S.t; paintHead(k); toast('Напиши название периода'); return }
-  if(nameTaken(DB.sections,t,secs().indexOf(S))){ x.value=unnamed[k]?'':S.t; paintHead(k); toast('Такое название уже есть: '+t); return }
+  if(nameTaken(DB.sections,t,DB.sections.indexOf(S))){ x.value=unnamed[k]?'':S.t; paintHead(k); toast('Такое название уже есть: '+t); return }
   delete unnamed[k]; x.value=t; x.placeholder='Название периода'; nmFit(x);
   if(t===S.t) return; S.t=t; paintHead(k); store(); after();
 }
@@ -500,9 +502,9 @@ function liftEnd(cancel){
   L.row.classList.remove('dp-lift'); L.row.classList.add('dp-settle'); L.row.style.transform=d?'translateY('+d+'px)':'';
   setTimeout(function(){
     lift=null;
-    var S=secByKey(L.k), a=DB.sections, moved=!!S&&L.to!==L.i, foc=L.row.contains(document.activeElement);
+    var S=secByKey(L.k), a=secs(), moved=!!S&&L.to!==L.i, foc=L.row.contains(document.activeElement);
     var old=moved?times():null;
-    if(moved){ var W=slots(); a.splice(a.indexOf(S),1); a.splice(L.to,0,S); reslot(W); store() }   // v37.6: время остаётся на строках
+    if(moved){ var W=slots(); a.splice(a.indexOf(S),1); a.splice(L.to,0,S); setOrder(a); reslot(W); store() }   // v37.6: время остаётся на строках
     renderList(); slide(old);   // v37.7: полоски едут на новое время
     if(moved) after();
     var h=foc&&rowEl(L.k); h=h&&h.querySelector('.dp-rh'); if(h) try{ h.focus({preventScroll:true}) }catch(_){}
@@ -536,9 +538,9 @@ function bindLift(list){
     var h=ev.target.closest&&ev.target.closest('[data-dp-rh]'); if(!h) return;
     if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); toggle(h.dataset.dpRh); return }
     if(ev.key!=='ArrowUp'&&ev.key!=='ArrowDown') return; ev.preventDefault();
-    var S=secByKey(h.dataset.dpRh), a=DB.sections, i=a.indexOf(S), j=i+(ev.key==='ArrowUp'?-1:1);
+    var S=secByKey(h.dataset.dpRh), a=secs(), i=a.indexOf(S), j=i+(ev.key==='ArrowUp'?-1:1);
     if(!S||locked(S)||j<0||j>=a.length||lift||(typeof writeGuard==='function'&&writeGuard())) return;
-    collapseNow(h.closest('.dp-row')); var old=times(), W=slots(); a.splice(i,1); a.splice(j,0,S); reslot(W); store(); renderList(); slide(old); after();
+    collapseNow(h.closest('.dp-row')); var old=times(), W=slots(); a.splice(i,1); a.splice(j,0,S); setOrder(a); reslot(W); store(); renderList(); slide(old); after();
     var n=rowEl(S.k); n=n&&n.querySelector('.dp-rh'); if(n) n.focus();
   });
 }
@@ -980,7 +982,7 @@ function tagDone(i){
 function renderPeriod(){
   var host=block(), S=cur&&secByKey(cur); if(!host) return;
   if(!S){ host.innerHTML=''; delete host.dataset.k; return }
-  var r=rowOf(S.k), si=secs().indexOf(S), tt=document.getElementById('dayPeriodTitle');
+  var r=rowOf(S.k), si=DB.sections.indexOf(S), tt=document.getElementById('dayPeriodTitle');
   if(tt) tt.textContent=S.t;
   var tg=tagsHtml(S);
   host.dataset.k=S.k; host.dataset.si=si;
@@ -1177,7 +1179,7 @@ function bind(){
   /* человек сам тронул страницу во время раскрытия — строку больше не держим, прокрутка его */
   var sc=scr(); if(sc) ['touchstart','wheel'].forEach(function(t){ sc.addEventListener(t,function(){ if(anim){ anim.anchor=null; anim.scroll=null } },{passive:true}) });
   page.addEventListener('click',function(ev){
-    var S=secByKey(cur); if(!S) return; var si=secs().indexOf(S), b;
+    var S=secByKey(cur); if(!S) return; var si=DB.sections.indexOf(S), b;
     if(ev.target.closest('[data-dp-knob]')) return;
     if((b=ev.target.closest('#dpGoal .hf-drum-item'))){ if(GD&&GD.get('g')==='add-custom'&&+b.dataset.i===goalOpts().length-1) goalOpen(); return }   // v30: докрутил и нажал — поле на месте
     if((b=ev.target.closest('#dpFacts [data-f]'))){ AK.switchTo(+b.dataset.f); if(arcIdx===arcKeys().length) focusNew(); return }

@@ -531,9 +531,9 @@
     d1_body(a, api) {
       const can = typeof go === 'function' && typeof DayMeasurements !== 'undefined' && DayMeasurements.show;
       const open = () => { go('trends'); DayMeasurements.show(true); };
-      if (!can) { api.bubble('Замеры тела — в Журнале, переключатель «Журнал · Замеры тела». Открыть их отсюда пока не могу.'); return; }
+      if (!can) { api.bubble('Замеры тела — в Журнале, вкладка «Замеры». Открыть их отсюда пока не могу.'); return; }
       if (a.open) { open(); return; }
-      api.button(api.bubble('Цифры замеров словами пока не читаю: ' + (a.what === 'замеры' ? 'они' : a.what) + ' по датам — на экране «Замеры тела» в Журнале.'), 'Открыть замеры тела', () => { try { open(); } catch (e) { api.bubble(e.message); } });
+      api.button(api.bubble('Цифры замеров словами пока не читаю: ' + (a.what === 'замеры' ? 'они' : a.what) + ' по датам — на вкладке «Замеры» в Журнале.'), 'Открыть замеры тела', () => { try { open(); } catch (e) { api.bubble(e.message); } });
     },
     d1_sport_plan(a, api) {
       const date = dayDate(a.day), act = HappyCare.activity(care(), date), head = DAYW[a.day] + ' · ' + dateRu(date);

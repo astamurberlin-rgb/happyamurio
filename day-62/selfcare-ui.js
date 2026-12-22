@@ -158,12 +158,13 @@ function bindCareNavigation(){
  });
 }
 function onNavigate(name){diary.navigating(name);if(name!=='ring')cancelWheelSpeech();if(session&&!session.readOnly)stashWheel();document.body.classList.toggle('wheel-editing',name==='ring'&&!!session&&!session.readOnly); document.body.classList.toggle("now-editing",name==="ring"&&isCheckin()&&!session.readOnly);updateNowSave();if(session&&!session.readOnly&&CURS[cur])rememberScale(CURS[cur].k);if(session&&(name!=='ring'||curSec!==CURRENT)){session=null;if(curSec===CURRENT)curSec=DB.sections[0]?.k||'wake';}}
-function checkinSection(){if(session?.readOnly)return {...data().checkinSection,t:session.sectionTitle||'Сейчас',scales:Object.keys(session.defs||{}),tags:Object.keys(session.checkpoint.tags||{})};const section=session?.target&&DB.sections.find(x=>x.k===session.target);const raw=section?{...section,k:CURRENT}:data().checkinSection,base={...raw,scales:[...raw.scales],tags:[...new Set([...raw.tags,...Object.keys(session?.checkpoint?.tags||{}).filter(k=>session.checkpoint.tags[k])])]};if(!session?.travelling)return base;return {...base,scales:[...new Set([...base.scales,...Object.keys(session.checkpoint).filter(k=>Number.isFinite(session.checkpoint[k])&&[...DB.metrics,...Object.values(session.defs||{})].some(m=>m.k===k))])],tags:[...new Set([...base.tags,...Object.keys(session.checkpoint.tags||{}).filter(k=>session.checkpoint.tags[k])])]};}
+function checkinSection(){if(session?.readOnly)return {...data().checkinSection,t:session.sectionTitle||'Сейчас',scales:Object.keys(session.defs||{}),tags:Object.keys(session.checkpoint.tags||{})};let section=session?.target&&DB.sections.find(x=>x.k===session.target);const obsForm=section&&root.DayObs?.scope?DayObs.scope(section):section,only=obsForm!==section;section=obsForm;const raw=section?{...section,k:CURRENT}:data().checkinSection,base={...raw,scales:[...raw.scales],tags:only?[...raw.tags]:[...new Set([...raw.tags,...Object.keys(session?.checkpoint?.tags||{}).filter(k=>session.checkpoint.tags[k])])]};if(!session?.travelling)return base;return {...base,scales:[...new Set([...base.scales,...Object.keys(session.checkpoint).filter(k=>Number.isFinite(session.checkpoint[k])&&[...DB.metrics,...Object.values(session.defs||{})].some(m=>m.k===k))])],tags:[...new Set([...base.tags,...Object.keys(session.checkpoint.tags||{}).filter(k=>session.checkpoint.tags[k])])]};}
 /* Свой тег в режиме «Отметить самочувствие»: checkinSection() каждый раз собирает список заново,
    поэтому тег, добавленный в его копию, жил только пока был отмечен. Записываем в настоящий список —
    в раздел, на который открыта отметка (Утро…), иначе в «Текущие отметки». */
 function addCheckinTag(tag){
  if(!session)return false;
+ if(globalThis.DayObs?.addTag?.(tag)){if(!DB.tags.includes(tag))DB.tags.push(tag);return true;}   // форма наблюдения: тег — в него
  const section=session.target&&DB.sections.find(x=>x.k===session.target);
  const holder=section||data().checkinSection;
  if(!Array.isArray(holder.tags))holder.tags=[];
@@ -425,7 +426,7 @@ function cancelWheelSpeech(){if(recognition){const active=recognition;recognitio
    Под тегами — поле заметки. Раньше это делало колесо разделов. */
 function sectionWheelItems(){
  const typical={wake:420,am:540,pm:780,dn:1140,eve:1320};
- const items=DB.sections.map((s,i)=>{
+ const items=DB.sections.filter(s=>!root.DayObs?.hides?.(s.k,session.date)).map((s,i)=>{
   const actual=secTime(session.date,s.k)?.t;
   return {key:s.k,title:s.t,min:actual?hmMin(actual):typical[s.k]??(i+1)*1440/(DB.sections.length+1)};
  });
@@ -625,7 +626,7 @@ function openMood(recordId,returnTo='day',explicitKey=null){
   if(!session.sectionEdit)delete session.destination;if(!session.baseline)session.baseline={};session.returnTo=returnTo;
 
  }curSec=CURRENT;cur=0;
- let recordNote=$('careRecordNote');if(!recordNote){recordNote=document.createElement('p');recordNote.id='careRecordNote';recordNote.className='care-help';recordNote.style.whiteSpace='pre-wrap';$('cpTags').after(recordNote);}recordNote.hidden=!record;recordNote.textContent=record?[(record.sourceSectionTitle?'Форма: '+record.sourceSectionTitle:''),record.note||''].filter(Boolean).join('\n'):'';buildTracks();if(!record)cur=Math.max(0,CURS.findIndex(m=>m.k===data().settings.activeScale));renderCpTags();$('cpName').textContent=record?(record.sectionTitle||'Сейчас'):(session.target?checkinSection().t:'Сейчас');paintCpMeal();go('ring');updateNowSave();document.querySelector('[data-screen="ring"]').scrollTop=0;
+ let recordNote=$('careRecordNote');if(!recordNote){recordNote=document.createElement('p');recordNote.id='careRecordNote';recordNote.className='care-help';recordNote.style.whiteSpace='pre-wrap';$('cpTags').after(recordNote);}recordNote.hidden=!record;recordNote.textContent=record?[(record.sourceSectionTitle?'Форма: '+record.sourceSectionTitle:''),record.note||''].filter(Boolean).join('\n'):'';buildTracks();if(!record)cur=Math.max(0,CURS.findIndex(m=>m.k===data().settings.activeScale));renderCpTags();$('cpName').textContent=record?(record.sectionTitle||'Сейчас'):(session.target?checkinSection().t:'Сейчас');paintCpMeal();root.DayObs?.where?.(session.target);go('ring');updateNowSave();document.querySelector('[data-screen="ring"]').scrollTop=0;
 }
 function open(kind,id,parent){
  if(!activityPageEnabled()&&(kind==='activity'||kind==='settings-activity')){go(kind==='activity'?'day':'settings');return;}
@@ -980,5 +981,5 @@ function journalOpen(kind,id,date,additionId){curDate=date;open(kind,id,'trends'
 
 /* главная кнопка-микрофон (аудит 20.11.2026, п. 37): после open('mood') — сразу слушать заметку */
 function dictate(){if(session&&!session.readOnly)dictateWheel();}
-root.SelfCare={sportStart,sportChanged,sportDates(){return sportDays.slice();},mealChanged,openSection(k){init();if(DB.sections.some(s=>s.k===k))openMood(null,'day',k);},checkinDirty,restoreCheckinDirty,data,init,renderNow,renderSettings,renderCheckinSettings,open,center,deleteCheckins,journalEvents,journalOpen,onNavigate,closeCurrent,moodDiskActive,activateDisk,checkinSection,addCheckinTag,isCheckin,checkinReadOnly,checkinDay,checkinScales,checkinTime,saveCheckin,rememberScale,sessionTarget:()=>session?.target||null,sessionDirty:()=>!!session?.dirty,flushSection:()=>true,dictate};
+root.SelfCare={sportStart,sportChanged,sportDates(){return sportDays.slice();},mealChanged,openSection(k,obs){root.DayObs?.opened?.(obs);init();if(DB.sections.some(s=>s.k===k))openMood(null,'day',k);},checkinDirty,restoreCheckinDirty,data,init,renderNow,renderSettings,renderCheckinSettings,open,center,deleteCheckins,journalEvents,journalOpen,onNavigate,closeCurrent,moodDiskActive,activateDisk,checkinSection,addCheckinTag,isCheckin,checkinReadOnly,checkinDay,checkinScales,checkinTime,saveCheckin,rememberScale,sessionTarget:()=>session?.target||null,sessionDirty:()=>!!session?.dirty,flushSection:()=>true,dictate};
 })(window);

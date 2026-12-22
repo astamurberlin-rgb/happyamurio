@@ -2897,6 +2897,7 @@
     // Кнопки-переходы стоят под ответом после кнопок разговора: «Открыть «Связи»» и «Скачать данные».
     for (const b of r.buttons.filter(x => x.q.open))
       button(box, b.name, b.q.open === 'export' ? () => { linksExport(); } : () => { if (typeof openLinks === 'function') openLinks(b.q); else if (typeof go === 'function') go('links'); });
+    globalThis.DayObsPair?.(r.ctx, (t, f) => button(box, t, f));
     return true;
   }
   /* «Скачать данные» под отказом в оценке и совете (Астамур, 16.12.2026): бот предлагает выгрузить записи, чтобы показать их
