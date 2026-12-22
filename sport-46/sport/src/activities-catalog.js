@@ -29,7 +29,7 @@ function visibleActivities(q){
  return (SEED.activities||[]).filter(a=>activityMatches(a,q)&&(sport==='all'||activitySport(a)===sport||(typeof groupAncestors==='function'&&groupAncestors(activitySport(a)).includes(sport))));
 }
 function activityHint(a){const ex=ACTIVITY_EXERCISE[activityKey(a)],d=ex&&exercise(ex);return d&&exerciseMetrics(d).includes('distance')?'Время и дистанция':'Время тренировки'}
-function activityCard(a){return `<button class="card exercise-card" data-action="activity-start" data-id="${esc(a.id)}"><span class="placeholder sport-thumbnail">${icon(sportStudioCategoryIcon(namedSportIcon(a.name_ru)||(a.category==='water'?'waves':'person-simple')))}</span><span class="grow"><h3>${esc(a.name_ru)}</h3><small>${activityHint(a)}</small></span>${icon('plus')}</button>`}
+function activityCard(a){return `<button class="card exercise-card" data-action="activity-start" data-id="${esc(a.id)}"><span class="placeholder sport-thumbnail">${icon(sportActivityIcon(a.name_ru,a.category==='water'?'waves':'person-simple',a.id))}</span><span class="grow"><h3>${esc(a.name_ru)}</h3><small>${activityHint(a)}</small></span>${icon('plus')}</button>`}
 function activitiesMarkup(q){const list=visibleActivities(q);return list.length?`<div class="section-title"><h2>Виды спорта</h2></div><div class="exercise-list activity-list">${list.map(activityCard).join('')}</div>`:''}
 {const libraryResultsBeforeActivities=libraryResults;libraryResults=function(){const html=libraryResultsBeforeActivities.apply(this,arguments);return html+activitiesMarkup(query)};}
 /* Вид спорта сначала открывается, потом «Начать» (Астамур 10.12.2026: «странно, что тренировка начинается сразу»).
