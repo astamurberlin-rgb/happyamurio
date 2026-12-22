@@ -11,8 +11,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        tree: [7b471626, 1408ff7d, origin/lab-day]
-        shard: [1, 2]
+        set: ["sport_store store_devices", "meal_store food_exchange", "offline_accounts account_screens", "versions meal_offline google_accounts"]
+        tree: [402dda28521fb129189c11954c24d78ce261d81c, 7b471626]
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -23,10 +23,6 @@ jobs:
         run: |
           git checkout -q --detach "${{ matrix.tree }}"
           pip install -q playwright
-          ls -l /usr/bin/google-chrome
-          bad=0
-          for i in 1 2 3 4 5 6 7 8; do
-            echo "=== ${{ matrix.tree }} прогон $i"
-            HAPPY_OUT=/tmp/o$i timeout 280 scripts/browser/run.sh day_store || { bad=$((bad+1)); grep -E '"(both_|notes|counts|other_phone|section_|after_reload|errors)' -A3 /tmp/o$i/day_store.log | head -60; tail -c 1500 /tmp/o$i/day_store.log; }
+          for n in ${{ matrix.set }}; do
+            HAPPY_OUT=/tmp/o timeout 900 scripts/browser/run.sh $n || { echo "УПАЛ $n"; tail -c 1500 /tmp/o/$n.log; }
           done
-          echo "ИТОГ ${{ matrix.tree }}: не прошло $bad из 8"
