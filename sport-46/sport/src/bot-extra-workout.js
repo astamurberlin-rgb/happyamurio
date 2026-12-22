@@ -41,7 +41,17 @@
   }
   quiet();lastDoneId=before.id;
   const w=state.workouts.find(x=>x.id===before.id),box=ui.bubble('Тренировка завершена');
-  if(w)ui.line(box,durationText(w.duration)+' · '+ui.setsWord(doneSets(w)));
+  /* записал после занятия (проба 12 бесед, 22.12.2026): тренировку начал бот, и она шла меньше 5 минут — это время разговора,
+     а не занятия. Есть названное время подходов («6,2 км за 1:15») — начало сдвигается назад на него; нет — подсказка, как поправить. */
+  let told=null;
+  if(w&&before.botStarted&&(w.duration||0)<300){
+   const sec=(w.exercises||[]).reduce((n,e)=>n+(e.sets||[]).filter(s=>s.done).reduce((m,s)=>m+(s.seconds>0?s.seconds:0),0),0);
+   if(sec>=60){const p=n=>String(n).padStart(2,'0'),d=new Date(Date.parse(w.end)-sec*1000);
+    w.start=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+    w.duration=typeof workoutActiveSeconds==='function'?workoutActiveSeconds(w,w.start,w.end):sec;persist();told='Время — по записанному: '+durationText(w.duration)+'. Поправить — скажи, например, «начал в 10:00».';}
+   else told='Время — по часам разговора. Если занимался раньше, скажи, например, «начал в 19:00».';
+  }
+  if(w){delete w.botStarted;ui.line(box,durationText(w.duration)+' · '+ui.setsWord(doneSets(w)));if(told)ui.hint(box,told);}
   ui.button(box,'Сохранить как программу',function(){this.disabled=true;saveProgram(ui,before.id);});
   // то же, что «Вернуть» в сообщении после «Завершить»: запись убирается, тренировка идёт дальше
   ui.button(box,'Отменить',function(){

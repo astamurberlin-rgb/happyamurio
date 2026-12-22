@@ -8,7 +8,7 @@
  const BOT=window.HappySportBot;if(!BOT)return;
  const R=()=>window.HappySportSpeechData.replies;
  const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
- let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0;
+ let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0,lastRec=null,lastEdit=null;   // lastEdit — номер подхода, который только что правили; lastRec — что записала прошлая фраза (поправка «там было 40 на 8 и 45 на 5»)
  const undo=[];
 
  function build(){
@@ -144,6 +144,11 @@
   const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
  }
  function choices(box,list,pick){const marker=turn;for(const [label,value] of list)button(box,label,()=>{if(marker===turn)pick(value,label);}).dataset.choice='';}
+ // кнопки к вопросу бота: числа («10», «8») или значения словами («80 кг», «85 кг» — «Прошлый подход был 85 кг…», 22.12.2026)
+ function askChoices(q,ask){
+  const f=ask.field,tail=f==='seconds'?' с':'',said=v=>String(v)+(f==='seconds'?' секунд':f==='distance'?' м':'');
+  choices(q,(ask.buttons||[]).map((v,i)=>[ask.labels?.[i]||String(v)+tail,v]),(v,label)=>say(said(v),label));
+ }
  function lockChoices(){thread.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=true;});}
 
  /* ---------- данные для разбора ---------- */
@@ -156,7 +161,7 @@
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
   const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets}))}:null;
   const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastStatus:window.SportBotExtra?.lastStatus?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
+  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
  function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
@@ -164,14 +169,15 @@
 
  /* ---------- запись ---------- */
  function remember(){undo.push({active:copy(state.active),lastIndex});}
- function restore(snap){state.active=snap.active;lastIndex=snap.lastIndex;persist();if(!state.active&&view==='active')goto('diary');else render();}
+ function restore(snap){lastRec=lastEdit=null;state.active=snap.active;lastIndex=snap.lastIndex;persist();if(!state.active&&view==='active')goto('diary');else render();}
  function quiet(){const t=document.querySelector('#toast-root');if(t)t.innerHTML='';}
  function record(action){
-  if(!state.active){startWorkout(null);quiet();}
+  if(!state.active){startWorkout(null);quiet();if(state.active)state.active.botStarted=true;}
   const w=state.active;let ei=-1;
   for(let i=w.exercises.length-1;i>=0;i--)if(w.exercises[i].id===action.exerciseId){ei=i;break;}
   if(ei<0){pickExercise(action.exerciseId);quiet();ei=w.exercises.length-1;}
   const e=w.exercises[ei],written=[];
+  if(action.dropLast){const d=e.sets.filter(x=>x.done).slice(-action.dropLast);for(const g of d)e.sets.splice(e.sets.indexOf(g),1);}   // поправка «не 1, а 3 подхода по 10» (22.12.2026)
   const prev=()=>[...e.sets].reverse().find(s=>s.done);
   for(const x of action.sets){
    const before=prev();let si=e.sets.findIndex(s=>!s.done);
@@ -190,7 +196,7 @@
  /* запуск тренировки по фразе (Астамур 19.12.2026): тренировка начинается (или берётся идущая), упражнения добавляются,
     подходов столько, сколько назвал (не назвал — как сделал pickExercise по прошлому разу), у каждого названный перерыв */
  function planRun(action){
-  if(!state.active){startWorkout(null);quiet();}
+  if(!state.active){startWorkout(null);quiet();if(state.active)state.active.botStarted=true;}
   const w=state.active;let first=null;const out=[];
   for(const x of action.items){
    pickExercise(x.exerciseId);quiet();const ei=w.exercises.length-1,e=w.exercises[ei];
@@ -215,9 +221,15 @@
   for(const e of state.active.exercises)if(!e.name){e.name=nameOf(e.id);e.phase='main';e.notes='';prepareWorkoutExercise(e,true);}
   lastIndex=model.lastExerciseIndex;return model;
  }
- function lastLine(){
+ // «оба по 80»: исправлены два подхода с разными повторами — показать каждый (22.12.2026)
+ function editedLine(list){
+  const e=state.active?.exercises[lastIndex??lastDoneIndex()],done=e?.sets.filter(x=>x.done)||[];
+  const sets=list.map(i=>done[i]).filter(Boolean).map(d=>{const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return s;});
+  return sets.length?BOT.confirmLine({kind:'record',exerciseId:e.id,sets},context(),sets):'';
+ }
+ function lastLine(index){
   const e=state.active?.exercises[lastIndex??lastDoneIndex()];if(!e)return '';
-  const d=[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
+  const d=index!=null?e.sets.filter(x=>x.done)[index]:[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
  }
  function nextLine(){
   const e=state.active?.exercises[lastIndex??lastDoneIndex()];const s=e?.sets.find(x=>!x.done);
@@ -231,7 +243,7 @@
  /* ---------- разговор ---------- */
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
-  const ctx=context();let action;
+  const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.();   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
@@ -270,16 +282,16 @@
    case 'record':{
     if(!action.exerciseId||action.needs==='exercise'){pending={field:'exercise',values:action.sets?.[0]||{}};bubble(r.askExercise);return;}
     remember();pending=null;
-    const sets=record(action);let next=action.next;
-    while(next){if(next.kind==='record')sets.push(...record(next));else change(next,context());next=next.next;}
+    const sets=record(action),lines=[[action,sets]];let next=action.next;lastRec=next?null:{exerciseId:action.exerciseId,count:sets.length};
+    while(next){if(next.kind==='record')lines.push([next,record(next)]);else change(next,context());next=next.next;}
     persist();render();fold(true);
-    const box=bubble('Записано');line(box,BOT.confirmLine(action,context(),sets));
+    const box=bubble(action.dropLast?'Исправлено':'Записано');for(const [a,w] of lines)line(box,BOT.confirmLine(a,context(),w));   // у каждого упражнения своя строка (22.12.2026)
     if(action.weightFromPast)hint(box,'Вес — как в прошлый раз.');
     withUndo(box,'Отменить');
     if(action.ask){
-     pending={field:action.ask.field,target:'last'};
-     const q=bubble(action.ask.question),unit=action.ask.field==='seconds'?' с':'';
-     choices(q,(action.ask.buttons||[]).map(v=>[String(v)+unit,v]),v=>say(String(v)+(action.ask.field==='seconds'?' секунд':''),String(v)+unit));
+     pending=action.ask.pending||{field:action.ask.field,target:'last'};
+     const q=bubble(action.ask.question);
+     askChoices(q,action.ask);
     }
     return;
    }
@@ -298,12 +310,21 @@
    }
    case 'edit':case 'copy':case 'remove':case 'nextWeight':{
     if(!state.active){bubble('Тренировка ещё не начата. Скажи подход, например «присед 60 на 10».');return;}
-    const gone=action.kind==='remove'?lastLine():'';remember();const model=change(action,ctx);
+    remember();const model=change(action,ctx);
     if(model.reply&&model.reply!=='Вернуть'){undo.pop();bubble(model.reply);return;}
+    // что убрано: одно значение, несколько последних, подход в названном упражнении (22.12.2026)
+    const rm=model.removed||[],ex=state.active.exercises[lastIndex];
+    const gone=!rm.length||!ex?'':rm.length>1?nameOf(ex.id)+' · '+setsWord(rm.length):BOT.confirmLine({kind:'record',exerciseId:ex.id,sets:rm},context(),rm.map(x=>{const o={type:x.type};for(const k of ['weight','reps','seconds','distance'])o[k]=x[k]>0?x[k]:null;return o;}));
     pending=model.pending||null;persist();render();
     const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
-    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:lastLine());
+    const at=model.edited!=null?model.edited:action.index,many=model.editedCount>1;
+    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll):lastLine(at)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
     withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
+    if(action.kind==='edit'&&action.index!=null&&!action.exerciseId)lastEdit=action.index;
+    if(action.then==='finish'){answer({kind:'finish'},context());return;}      // «закончим, я шла 1 час 15 минут»
+    // следующий спорный подход: «6 или 5?» (22.12.2026)
+    if(action.ask){const q=bubble(action.ask.question);
+     askChoices(q,action.ask);}
     return;
    }
    case 'undo':{
@@ -312,6 +333,8 @@
    }
    case 'ask':{
     pending=action.pending||null;const q=bubble(action.question);
+    // «10 или 8?» (проба 12 бесед, 22.12.2026): кнопки — числа, ответ идёт в спрошенное поле
+    if(action.values?.length){const u=pending?.field==='seconds'?' с':'';choices(q,action.values.map(v=>[String(v).replace('.',',')+u,v]),v=>say(String(v)+(u?' секунд':''),String(v).replace('.',',')+u));return;}
     if(action.buttons?.length)choices(q,action.buttons.map(id=>[nameOf(id),id]),(id,label)=>{turn++;lockChoices();bubble(label,true);pending=null;const c={...context(),pending:null,chosenId:id};answer(BOT.parse(action.said,c),c);});
     return;
    }
@@ -323,7 +346,7 @@
    case 'health':{pending=null;bubble(action.reply);return;}
    case 'advice':{
     const box=bubble(action.previous?.length?action.reply:'Сколько брать, решаешь ты. Прошлых подходов здесь нет.');
-    for(const s of action.previous||[])line(box,BOT.confirmLine({kind:'record',exerciseId:action.exerciseId,sets:[s]},ctx,[s]));
+    for(const p of action.previous||[]){const s={type:p.type};for(const k of ['weight','reps','seconds','distance'])s[k]=p[k]>0?p[k]:null;line(box,BOT.confirmLine({kind:'record',exerciseId:action.exerciseId,sets:[s]},ctx,[s]));}   // без «0 м · 0:00» у силовых (22.12.2026)
     return;
    }
    case 'removeExercise':case 'replaceExercise':{
