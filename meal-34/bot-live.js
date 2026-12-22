@@ -69,6 +69,12 @@ var MealBotLive=(function(){
     return /[а-яa-z]{2,}/.test(c)?c:s;
   }
 
+  /* «миндаль, вес скажу позже», «кладу творог, сейчас взвешу» — фраза без этих слов; null — таких слов нет */
+  function unweighed(text){
+    var D=data(), t=nrm(text), c; if(!D||!D.weigh_later) return null;
+    c=commas(t.replace(rx(D.weigh_later,'g'),' ')); return c!==commas(t)&&/[а-яa-z]{2,}/.test(c)?c:null;
+  }
+
   /* ── что не про еду ── */
   function clauses(t){ return t.split(/(\s*[,.;!?\n]+\s*|\s(?:и|а|но|потом|затем)\s)/) }
   function asideKind(c){
@@ -138,6 +144,16 @@ var MealBotLive=(function(){
     if(is('vegan')||(m=is('not_eat'))&&!/\d/.test(m[1])&&(A.food(m[1])||rx('^(?:мясо|рыбу|молочное|молочку|сладкое|сладости|глютен|сахар|лактозу|мучное|жареное|острое|алкоголь|орехи|яйца|фастфуд)$').test(m[1]))) return A.model?null:say(Y.not_eat,Y.not_eat_hint);
     /* «повтори» после вопроса — тот же ответ, а не ещё одна порция */
     if(is('repeat')){ var pq=A.previous(); return pq?{text:pq}:null }
+    /* «запиши банан, если ещё не записал» — сначала посмотреть в записи */
+    if((m=is('unless',t))||(m=is('unless2',t))){
+      var want=m[1].replace(/^(?:я|ты|а|и|мне|мой|мою|мое|уже|еще)\s+/g,'').replace(/\s+(?:я|ты|уже|еще)$/,'').trim(), tail=is('unless2',t)?(m[2]||'').trim():'';
+      var got=[], need=[], day0=A.date(0); want.split(/\s*,\s*|\s(?:и|плюс)\s/).filter(Boolean).forEach(function(w){ var x=A.food(w)&&A.find(day0,w.replace(/\s*\d.*$/,'')); if(x) got.push(x); else need.push(w) });
+      if(A.food(want)&&!A.pending){
+        var gh=got.length?A.p(A.esc(Y.already))+A.rows(got):'';
+        if(!need.length) return {html:gh};
+        return {text:need.join(', ')+(tail&&!A.food(tail)?' '+tail:tail?', '+tail:''),lead:gh};
+      }
+    }
     /* недоволен ответом */
     if(is('wrong')){ if(A.pending) return {html:A.p(A.esc(Y.wrong))+A.again()}; return A.last()?{text:'неправильно'}:say(Y.wrong) }
     /* «ты точно записал?», «проверь, обед записан? там были макароны» — сначала посмотреть в записи, самому ничего не писать */
@@ -209,6 +225,7 @@ var MealBotLive=(function(){
     ['rel',new RegExp('^(?:часа|часов|минут) через (\\d+)(?: после ([а-я]+))?'+E)],
     ['train',new RegExp('^(?:сразу )?(перед|до|после) (?:тренировк[а-я]*|зал[а-я]*|спортзал[а-я]*|пробежк[а-я]*)'+E)],
     ['after',new RegExp('^(?:сразу |уже )?после (?:этого|него|нее|них)'+E)],
+    ['before',new RegExp('^(?:еще )?(?:до|перед) (?:этого|этим|того|тем)'+E)],
     ['clock',new RegExp('^'+NEAR+'(?:(?:в|во|к) )?'+NEAR+'(\\d{1,2}):(\\d{2})(ʰ)?(?: (утра|дня|вечера|ночи))?'+E)],
     ['hour',new RegExp('^'+NEAR+'(?:часов |часа )?(?:(?:в|во|к) )?'+NEAR+'(\\d{1,2}|час)(?: час(?:а|ов)?)? (утра|дня|вечера|ночи)'+E)],
     ['noon',new RegExp('^'+NEAR+'(?:в|к) (полдень|полночь)'+E)],
@@ -236,6 +253,7 @@ var MealBotLive=(function(){
       else if(k==='rel'){ if(/^\d+$/.test(m[1]||'')&&!/полчаса|час|мин/.test(m[2]||'')){ h.rel=dur(m[1],/^минут/.test(m[0])?'мин':'час'); h.of=m[2]||null } else { h.rel=dur(m[1],m[2]); h.of=m[3]||null } h.near=true }
       else if(k==='train') h.train=m[1]==='после'?'after':'before';
       else if(k==='after') h.after=true;
+      else if(k==='before') h.before=true;
       else if(k==='clock'){ if(+m[1]>23||+m[2]>59) continue; h.h=+m[1]; h.m=+m[2]; h.day=m[4]||null; h.amb=!!m[3]&&!m[4]&&h.h>=1&&h.h<=12 }
       else if(k==='noon'){ h.h=m[1]==='полдень'?12:0; h.m=0 }
       else if(k==='hour'){ h.h=m[1]==='час'?1:+m[1]; h.m=0; h.day=m[2]||null; if(h.h>23) continue; h.amb=!h.day&&h.h>=1&&h.h<=12 }
@@ -250,10 +268,10 @@ var MealBotLive=(function(){
   }
   var SEP=/^(?:[,.;:!?\n—–-]+|и|а|но|плюс|потом|затем|дальше|еще|следом|позже)$/, HARD=/^(?:[,.;:!?\n—–-]+|а|но|потом|затем|дальше|следом|позже)$/;
   var FILLER=/^(?:≈|⊙|был|была|было|были|я|мне|мы|у|меня|уже|это|вот|ну|там|тоже|также|так|значит|запиши|записал[аи]?|сегодня|только|просто|взял[аи]?|купил[аи]?|где-то|примерно|около|сначала|часов|часа|вроде|кажется|наверное)$/;
-  function timeHead(h){ return h.now||h.ago!=null||h.rel!=null||h.train||h.after||h.h!=null }
+  function timeHead(h){ return h.now||h.ago!=null||h.rel!=null||h.train||h.after||h.before||h.h!=null }
   function sameMeal(a,b){ var x=a.meal||a.part, y=b.meal||b.part; return x===y||a.part&&b.meal==='sn'||b.part&&a.meal==='sn' }
   function canMerge(a,b){
-    if(timeHead(a)&&timeHead(b)) return !!a.now&&b.h!=null||!!b.now&&a.h!=null||a.rel!=null&&!!b.train||b.rel!=null&&!!a.train;
+    if(timeHead(a)&&timeHead(b)) return !!a.now&&b.h!=null||!!b.now&&a.h!=null||!!a.before&&(b.h!=null||b.rel!=null)||!!b.before&&(a.h!=null||a.rel!=null)||a.rel!=null&&!!b.train||b.rel!=null&&!!a.train;
     if((a.meal||a.part)&&(b.meal||b.part)) return sameMeal(a,b);
     return !(a.date&&b.date);
   }
@@ -371,10 +389,12 @@ var MealBotLive=(function(){
       list[i].c.slice().reverse().forEach(function(m){
         var s=list[i], c=cost+(1440-m)/1440;
         var free=s.fixed||s.h.day&&i>0||s.h.part&&i>0;      // «…, а утром в 10 кофе» — человек сам назвал, что это раньше
-        if(prev!=null&&m<prev&&!free) c+=1000;
+        /* «а до этого в девять» — раньше предыдущего */
+        if(s.h.before){ if(prev!=null&&m>prev) c+=1000 }
+        else if(prev!=null&&m<prev&&!free) c+=1000;
         if(!s.shift&&ctx.now!=null&&m>ctx.now+30&&s.c.length>1) c+=500;
         if(m<300&&s.c.length>1) c+=200;
-        go(i+1,pick.concat(m),c,m);
+        go(i+1,pick.concat(m),c,s.h.before&&prev!=null?Math.max(prev,m):m);
       });
     })(0,[],0,ctx.wake!=null?ctx.wake:null);
     list.forEach(function(s,i){ s.min=best.pick[i] });
@@ -385,7 +405,7 @@ var MealBotLive=(function(){
   function story(t,ctx){
     ctx=ctx||{};
     var segs=split(scan(t)); if(!segs.length) return null;
-    var smart=segs.some(function(s){ return s.h.rel!=null||s.h.after||s.h.train||s.each });
+    var smart=segs.some(function(s){ return s.h.rel!=null||s.h.after||s.h.before||s.h.train||s.each });
     var named=segs.filter(function(s){ return !s.plain });
     if(segs.length<2&&!smart||!named.length) return null;
     if(segs.length>1&&named.length<2&&!smart&&!/(^|[\s,])а\s/.test(' '+nrm(t))) return null;
@@ -398,7 +418,8 @@ var MealBotLive=(function(){
       if(!o.meal&&h.part&&h.part!=='night'){ o.meal=h.part; o.part=true }
       if(h.part==='night'){ o.meal=o.meal||'sn'; o.part=true; if(m==null&&s.shift<0){ m=1380; o.approx=true } }
       if(h.ago!=null&&ctx.now!=null){ m=ctx.now-h.ago; o.approx=true; if(m<0){ m+=1440; o.shift-=1 } }
-      if(h.rel!=null||h.after||h.train){
+      if(h.before&&m==null){ var bf=prev!=null?prev:ctx.last!=null?ctx.last:ctx.now; if(bf!=null){ m=Math.max(0,bf-(h.rel!=null?h.rel:30)); if(prev!=null) o.shift=prevShift; o.approx=true } }
+      else if(h.rel!=null||h.after||h.train){
         var of=h.of||'', base=null, tr=ctx.train||null;
         if(h.train||/^(?:тренировк|зал|спортзал|пробежк)/.test(of)){
           if(tr) base=h.train==='before'?tr.a:tr.b;
@@ -414,6 +435,6 @@ var MealBotLive=(function(){
   }
   function spell(n){ return n===30?'через полчаса':n===60?'через час':n===90?'через полтора часа':n%60===0?'через '+n/60+(n/60<5?' часа':' часов'):'через '+n+' минут' }
 
-  return {data:data,name:name,clean:clean,aside:aside,turn:turn,story:story,scan:scan,split:split};
+  return {data:data,name:name,clean:clean,unweighed:unweighed,aside:aside,turn:turn,story:story,scan:scan,split:split};
 })();
 if(typeof module!=='undefined'&&module.exports) module.exports=MealBotLive;
