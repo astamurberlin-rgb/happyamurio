@@ -48,8 +48,8 @@
   },
   "sport": {
     "entry": "sport-46/index.html",
-    "version": "46.40",
-    "name": "Happy Sport · Update 46.40",
+    "version": "46.41",
+    "name": "Happy Sport · Update 46.41",
     "sharedDirectory": "sport-46/shared",
     "sourceDirectory": "sport-46/sport/src",
     "sourceRelease": "sport-45",
@@ -68,7 +68,8 @@
       "version": "45.23",
       "sourceCommit": "3d45f92c8a4d0956385bd044eae28387b0278ccd"
     },
-    "iconLibrary": "assets/sport-icons/v1",
+    "iconLibrary": "assets/sport-icons/v2",
+    "cardIconLibrary": "assets/sport-icons/v3",
     "exerciseLibrary": "assets/exercise-library/v1",
     "exerciseMedia": "assets/exercise-media/v1"
   },

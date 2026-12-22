@@ -3,6 +3,7 @@
  * в папку выпуска: index.html, app-icons/, manifest.webmanifest. Промежуточных копий нет (16.11.2026).
  * Проверки берут собранное из памяти: import {files} from './build.mjs' — при импорте на диск ничего не пишется. */
 import { readFile, mkdir, writeFile, cp, readdir } from 'node:fs/promises';
+import {loadSportIcons} from './icon-catalog.mjs';
 import { pathToFileURL } from 'node:url';
 import { loadSeed, loadLibrary, loadMedia, loadMediaPlaceholder, loadVideos, loadTechnique, EXERCISE_LIBRARY_URL, EXERCISE_MEDIA_VERSION, EXERCISE_VIDEO_VERSION } from './seed.mjs';
 
@@ -36,10 +37,8 @@ const [css,refinementsSource,navIcons,dock]=await Promise.all([
 ]);
 JSON.parse(navIcons);
 const planning=await read('src/planning.js'),scheduleModel=await read('src/schedule-model.js'),scheduleCalendarJs=await read('src/schedule-calendar.js'),catalogGroups=await read('src/catalog-groups.js'),planFact=await read('src/plan-fact.js');
-// Update 38.1: exercise icons live once in the shared, immutable library assets/sport-icons/v2/ (repo root).
-// The catalog is embedded with absolute src paths; no icon files are copied into the release.
-const SPORT_ICON_LIBRARY=assetBase+'sport-icons/v2/';
-const sportCatalog=JSON.stringify(JSON.parse(await readFile(new URL('../../assets/sport-icons/v2/catalog.json',root),'utf8')).map(item=>({...item,src:SPORT_ICON_LIBRARY+item.src})));
+// Inline the assignments only. Both immutable libraries stay under assets/.
+const sportCatalog=JSON.stringify(await loadSportIcons(seed,assetBase));
 const sportIcons=(await read('src/sport-icons.js')).replace('__SPORT_ICON_CATALOG__',()=>sportCatalog);
 const setTime=await read('src/set-time.js');
 const rests=await read('src/set-rest.js'),countdown=await read('src/set-countdown.js'),setSwipe=await read('src/set-swipe.js');
