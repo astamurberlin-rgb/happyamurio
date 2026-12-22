@@ -152,7 +152,7 @@
    else{const back={};for(const k of known)back[k]=was.values[k]==null?'':String(was.values[k]);changes=HM.saveChanges(now,HM.compose(now,date,back,cur),date);}
    Promise.resolve(d.putMany(changes)).catch(e=>failUndo(box,reason(e)));
   });
-  Promise.resolve(write).catch(e=>{if(box.firstChild)box.firstChild.textContent='Не записано';box.querySelector('.sc-options')?.remove();ui.line(box,reason(e));});
+  Promise.resolve(write).catch(e=>{if(box.firstChild)box.firstChild.textContent='Не записано';ui.dropOptions(box);ui.line(box,reason(e));});
  };
 
  /* ---------- расписание ---------- */

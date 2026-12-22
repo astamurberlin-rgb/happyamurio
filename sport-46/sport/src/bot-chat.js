@@ -8,6 +8,7 @@
  const BOT=window.HappySportBot;if(!BOT)return;
  const R=()=>window.HappySportSpeechData.replies;
  const copy=x=>x==null?x:JSON.parse(JSON.stringify(x));
+ let eyeSync=()=>{};
  let root=null,form,sug,thread,field,send,clear,pending=null,lastIndex=null,turn=0,lastRec=null,lastEdit=null;   // lastEdit — номер подхода, который только что правили; lastRec — что записала прошлая фраза (поправка «там было 40 на 8 и 45 на 5»)
  const undo=[];
 
@@ -28,6 +29,10 @@
   document.body.append(root,form);
   thread=root.querySelector('.sc-thread');field=form.querySelector('textarea');send=form.querySelector('[type=submit]');clear={hidden:true};   /* «Очистить» в шапке нет: «Очистить переписку» — в выборе сообщений (21.12.2026) */sug=form.querySelector('.sc-sug');
   const sync=()=>{send.classList.toggle('is-empty',!field.value.trim());suggest();};
+  /* «пипетка» (Астамур 22.12): фон поля — фон экрана чата с того же места. Поле сдвигается с клавиатурой и растёт с текстом */
+  const eye=()=>requestAnimationFrame(()=>{const p=root.getBoundingClientRect(),f=field.getBoundingClientRect();if(!f.width||!p.width)return;const st=form.style;   /* на строке, не на поле: подгонка высоты поля переписывает его style */
+   st.setProperty('--sc-fx',Math.round(f.left-p.left)+'px');st.setProperty('--sc-fy',Math.round(f.top-p.top)+'px');st.setProperty('--sc-pw',Math.round(p.width)+'px');st.setProperty('--sc-ph',Math.round(p.height)+'px');});
+  eyeSync=eye;if(window.ResizeObserver){const ro=new ResizeObserver(eye);ro.observe(form);ro.observe(field);}window.addEventListener('resize',eye);field.addEventListener('focus',eye);field.addEventListener('blur',eye);
   field.addEventListener('input',sync);field.addEventListener('focus',sync);field.addEventListener('blur',()=>setTimeout(sync,160));
   field.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing){ev.preventDefault();form.requestSubmit();}});
   // «Отправить» и подсказки не забирают курсор из поля: клавиатура после отправки остаётся (дизайн-система, как в Meal)
@@ -60,6 +65,7 @@
    thread,host:root,bar:form,hide:()=>[form.querySelector('.sc-row'),sug],
    rows:()=>[...thread.querySelectorAll(':scope>.sc-msg:not(.sc-live)')].slice(1),
    skip:'button,a,input,textarea,select,label,.sc-options',
+   extra:r=>[r.scOptions],
    open:()=>!root.hidden,
    clear:()=>{const was=[...thread.childNodes],had=pending;thread.replaceChildren();pending=null;queue=[];greet();
     toast('Переписка очищена',()=>{thread.replaceChildren(...was);pending=had;thread.scrollTop=thread.scrollHeight;});},
@@ -95,7 +101,7 @@
  function kb(){
   const vv=window.visualViewport;if(!vv)return;
   const fit=()=>{const cut=document.activeElement===field?Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop)):0;
-   const b=document.body.style;if(cut>80)b.setProperty('--sc-kb',cut+'px');else b.removeProperty('--sc-kb');document.body.classList.toggle('sc-kb',cut>80);};
+   const b=document.body.style;if(cut>80)b.setProperty('--sc-kb',cut+'px');else b.removeProperty('--sc-kb');document.body.classList.toggle('sc-kb',cut>80);eyeSync();};
   vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);field.addEventListener('focus',()=>setTimeout(fit,60));field.addEventListener('blur',()=>setTimeout(fit,60));
  }
  /* Астамур 18.12: виджет перерыва и таймер в открытом чате сворачиваются в кружок и продолжают идти; закрыл чат — как было */
@@ -120,7 +126,7 @@
   else if(unfolded&&!ev.target.closest?.('.floating-rest-pill,#timer-actions-root')){unfolded=false;curl();}},true);
  // вкладки нижнего меню при открытом чате: чат закрывается, вкладка открывается как обычно (Астамур 18.12: «перейти на другие страницы нельзя»)
  document.addEventListener('click',ev=>{if(ev.target.closest?.('[data-action="navigate"]')){parked=false;if(root&&!root.hidden)close();}},true);   // сам кружок раскрывает timer-pill.js
- function open(quiet){build();parked=false;root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);if(!thread.children.length)greet();if(!quiet)field.focus({preventScroll:true});}
+ function open(quiet){build();parked=false;root.hidden=false;document.body.classList.add('sport-chat-on');fold(true);eyeSync();if(!thread.children.length)greet();if(!quiet)field.focus({preventScroll:true});}
  /* Астамур 18.12: таймер, раскрытый из виджета при открытом чате, — на весь экран, как без чата; закрыл таймер — снова чат.
     Пока таймер открыт, чат убран (переписка сохраняется). */
  let parked=false;
@@ -140,8 +146,9 @@
  function line(box,text){const b=document.createElement('strong');b.textContent=text;box.append(b);thread.scrollTop=thread.scrollHeight;return b;}
  function hint(box,text){const p=document.createElement('small');p.textContent=text;box.append(p);return p;}
  function button(box,text,act){
-  let group=box.querySelector('.sc-options');if(!group){group=document.createElement('div');group.className='sc-options';box.append(group);}
-  const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
+  // пилюли — под облачком, не внутри (правило Day для всех, Астамур 22.12); box.scOptions — их ряд, b.scBox — чьё облачко
+  let group=box.scOptions;if(!group){group=document.createElement('div');group.className='sc-options';box.scOptions=group;box.after(group);}
+  const b=document.createElement('button');b.type='button';b.textContent=text;b.scBox=box;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
  }
  function choices(box,list,pick){const marker=turn;for(const [label,value] of list)button(box,label,()=>{if(marker===turn)pick(value,label);}).dataset.choice='';}
  // кнопки к вопросу бота: числа («10», «8») или значения словами («80 кг», «85 кг» — «Прошлый подход был 85 кг…», 22.12.2026)
@@ -149,6 +156,7 @@
   const f=ask.field,tail=f==='seconds'?' с':'',said=v=>String(v)+(f==='seconds'?' секунд':f==='distance'?' м':'');
   choices(q,(ask.buttons||[]).map((v,i)=>[ask.labels?.[i]||String(v)+tail,v]),(v,label)=>say(said(v),label));
  }
+ function dropOptions(box){box.scOptions?.remove();box.scOptions=null;}
  function lockChoices(){thread.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=true;});}
 
  /* ---------- данные для разбора ---------- */
@@ -242,7 +250,7 @@
  const undoBtns=[];   // кнопки «Отменить» по порядку действий — для слова «отмени»
  function withUndo(box,text){
   const n=undo.length;
-  const b=button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});undoBtns.push(b);
+  const b=button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);
  }
 
  /* ---------- разговор ---------- */
@@ -372,7 +380,7 @@
     lockChoices();
     while(undoBtns.length){
      const b=undoBtns.pop();if(b.disabled||!b.isConnected)continue;
-     const box=b.closest('.sc-msg'),head=box?.firstChild?.textContent.trim()||'',row=box?.querySelector('strong')?.textContent.trim();
+     const box=b.scBox,head=box?.firstChild?.textContent.trim()||'',row=box?.querySelector('strong')?.textContent.trim();
      b.click();if(!b.disabled)continue;                                   // отменять по этой кнопке уже нечего
      const done=bubble('Отменено');line(done,row&&/^(?:Записано|Исправлено|Убрано|Заменено|Подход убран)/.test(head)?row:head);return;
     }
@@ -435,8 +443,8 @@
   }
  }
  /* для src/bot-extra-*.js: те же облачка, кнопки и «Отменить», что у записи подходов */
- function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});undoBtns.push(b);return b;}
- const ui={bubble,line,hint,button,choices,lockChoices,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
+ function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();dropOptions(box);line(box,'Отменено');this.disabled=true;});b.classList.add('sc-undo');undoBtns.push(b);return b;}
+ const ui={bubble,line,hint,button,choices,lockChoices,dropOptions,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
   save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;},answer:a=>answer(a,context())};
 
  /* микрофон в нижнем меню открывает чат (вместо листа «Записать словами»); открытый чат — курсор в поле */
