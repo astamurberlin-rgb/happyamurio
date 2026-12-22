@@ -2638,7 +2638,8 @@ var DEF_IC={wake:'sun',am:'egg',pm:'cutlery',dn:'bowl',eve:'moon'};
 var ICO_N=0;
 function icoUniq(svg){ var n='_'+(++ICO_N);
   return svg.replace(/(\sid=")([^"]+)"/g,'$1$2'+n+'"').replace(/url\(#([^)]+)\)/g,'url(#$1'+n+')') }
-function secIc(S){ var x=S.ic&&ICON[S.ic]; return icoUniq(x?x[2]:(IC[S.k]||IC.dot)) }
+function secIc(S){ var ob=window.DayObs&&DayObs.isOwn&&DayObs.isOwn(S.k)&&DayObs.byId(S.k.slice(3)); if(ob) return DayObs.ring(ob);
+  var x=S.ic&&ICON[S.ic]; return icoUniq(x?x[2]:(IC[S.k]||IC.dot)) }
 function tagIcHTML(t){ var id=DB.tagIc&&DB.tagIc[t], x=id&&ICON[id]; return x?'<span class="tIc">'+icoUniq(x[2])+'</span>':'' }
 var PLUSI='<svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>';
 
@@ -2736,7 +2737,7 @@ function misplacedTags(){
       var S=sec(sk), tg=(cp[sk]||{}).tags; if(!S||!tg) return;
       Object.keys(tg).forEach(function(t){
         if(tg[t]!==true || (S.tags||[]).indexOf(t)>=0) return;
-        var own=DB.sections.filter(function(X){ return X!==S && (X.tags||[]).indexOf(t)>=0 });
+        var own=DB.sections.filter(function(X){ return X!==S && !/^ob_/.test(X.k) && (X.tags||[]).indexOf(t)>=0 });
         if(own.length===1) out.push({d:d, from:sk, to:own[0].k, t:t});
       });
     });
@@ -2780,11 +2781,12 @@ function renderDay(){
   paintLock();
 
 
-  document.getElementById('dayList').innerHTML = DB.sections.map(function(s){
+  document.getElementById('dayList').innerHTML = DB.sections.filter(function(s){ return !(window.DayObs&&DayObs.hides&&DayObs.hides(s.k,curDate)) }).map(function(s){
     return '<button class="card rowcard" data-open="'+s.k+'"><span class="ic">'+secIc(s)+'</span>'+
       '<span><b>'+s.t+'</b><small>'+(mealLine(curDate,s)||s.h||'')+'</small></span></button>';
   }).join('');
 
+  if(window.DayObs&&DayObs.home) DayObs.home();
   renderCpTags();
 
   document.getElementById('tapBox').innerHTML = tapsHTML(e);
@@ -4077,6 +4079,7 @@ function jEvents(d){
       var sub=[nS?nS+' '+ruPlural(nS,['оценка','оценки','оценок']):'', g.g.length?g.g.length+' '+ruPlural(g.g.length,['тег','тега','тегов']):''].filter(Boolean).join(' · ');
       var a=mealMin(mealRecordTime(mm)), b=mealMin(t);
       if(isMeal&&a!=null&&b!=null&&b>=a) sub='через '+durRu(b-a)+' после еды';
+      if(window.DayObs) sub=DayObs.also(sub,d,s.k,g.x);   // «· Без кислот» — в какое наблюдение попали отметки
       add(gi===0?(st?st.t:t):t,{dot:si===0?'#7CE3C9':'#FFD166',title:title,sub:sub,pills:ps,dels:g.x.map(function(x){ return x&&Object.assign({d:d},x) })});   // v46: отметку шкалы можно удалить
     });
   });
@@ -4099,10 +4102,10 @@ function jEvents(d){
   (e.mindx||[]).forEach(function(x){ add(x.s,{dot:'#B8F2A0',title:'Осознанность',sub:(x.src||'другое приложение')+' · '+secTxt(x.sec),src:['Health','hk']}) });
   if(e.note&&String(e.note).trim()){ var nt=String(e.note).trim();
     add('',{dot:'#FFFFFF',title:'Заметка',sub:nt.length>60?nt.slice(0,58)+'…':nt,quote:nt.length>60?nt:''}) }
-  /* наблюдение (day-obs.js, Астамур 19.12.2026): в журнале — его начало и, когда настал, конец */
-  if(window.DayObs){ var obNow=DayObs.local(new Date()); DayObs.list(DB).forEach(function(o){ var nm=DayObs.label(o);
-    if(o.a.slice(0,10)===d&&o.a<=obNow) add(o.a.slice(11),{dot:'#FFFFFF',title:'Начало наблюдения',sub:(o.t?'«'+o.t.trim()+'» · ':'')+'до '+DayObs.when(o.b)});
-    if(o.b.slice(0,10)===d&&o.b<=obNow) add(o.b.slice(11),{dot:'#FFFFFF',title:'Конец наблюдения',sub:(o.t?'«'+o.t.trim()+'» · ':'')+'с '+DayObs.when(o.a)}) }) }
+  /* наблюдение (day-obs.js): в журнале — день начала, первой строкой, и последний день срока, когда он прошёл */
+  if(window.DayObs) DayObs.list(DB).forEach(function(o){ var B=DayObs.bounds(o), n=o.t?'«'+DayObs.nameOf(o)+'» · ':'';
+    if(B.from===d&&d<=todayISO()){ add('',{dot:'#FFFFFF',title:'Начало наблюдения',sub:n+'до '+DayObs.dl(B.to)}); L[L.length-1].m=-1 }
+    if(B.to===d&&d<todayISO()) add('',{dot:'#FFFFFF',title:'Конец наблюдения',sub:n+'с '+DayObs.dl(B.from)}) });
   L=L.concat(SelfCare.journalEvents(d));
   L.sort(function(x,y){ return x.m-y.m });
   return L;
@@ -4601,7 +4604,7 @@ function obsRange(v){var o=obsOf(v);return o?DayObs.rangeOf(o,todayISO()):null}
 function obsOptions(){
   if(!window.DayObs) return '';
   return DayObs.list(DB).filter(function(o){return obsRange('obs:'+o.id)}).reverse().map(function(o){
-    var n=DayObs.nameOf(o);return option('obs:'+o.id,n==='Наблюдение'?'Наблюдение · '+DayObs.span(o):'Наблюдение «'+n+'»')}).join('');
+    var n=DayObs.nameOf(o);return option('obs:'+o.id,n==='Наблюдение'?'Наблюдение · '+DayObs.span(o):n)}).join('');
 }
 function period(){
   if(S.period==='all') return {kind:'all'};
@@ -5417,7 +5420,7 @@ function handleRen(id){
    протащить по всем записям — иначе прошлые отметки потеряются. */
 function renameTag(oldName, newName, onlySection){
   var stillUsed = DB.sections.some(function(X){
-    return X!==onlySection && (X.tags||[]).indexOf(oldName)>=0;
+    return X!==onlySection && !/^ob_/.test(X.k) && (X.tags||[]).indexOf(oldName)>=0;   // свой раздел наблюдения берёт тег отсюда же
   });
   // иконка тега идёт за названием
   if(DB.tagIc && DB.tagIc[oldName]){
@@ -5447,6 +5450,7 @@ function renameTag(oldName, newName, onlySection){
       }
     });
   });
+  if(!stillUsed&&window.DayObs&&DayObs.renameTag){ DayObs.renameTag(oldName,newName); DayObs.sync() }
   if(touched) toast('Переписано отметок: '+touched);
 }
 function handleDel(id){
