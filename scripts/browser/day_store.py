@@ -326,7 +326,7 @@ with sync_playwright() as p:
     out["sport_not_stored_in_day"] = not a1.evaluate("()=>JSON.stringify(DayDocs.NAMES.map(n=>DayData.store.doc(n).all())).includes('Зал утром')")
 
     # замеры тела: один документ и один экран. Замер из Day виден в Sport, замер из Sport — в Day на втором телефоне.
-    a1.click(".happy-measurement-tabs button:nth-child(2)")
+    a1.click(".happy-measurement-tabs button:last-child")
     a1.wait_for_selector(".day-measurements [data-hm=add]")
     measure(a1, ".day-measurements", "2026-10-01", {"waist": 83, "chest": 103, "weight": 80.5})
     out["measure_in_sport"] = until(s1, "()=>state.measurements.length===1&&state.measurements[0].values.waist", seconds=8)
@@ -335,7 +335,7 @@ with sync_playwright() as p:
     measure(s1, "#happy-measurements", today, {"waist": 81, "chest": 104, "weight": 79})
     out["measure_in_day_a"] = until(a1, "()=>document.querySelector('.day-measurements').innerText.includes('81')", seconds=8)
     b1.click(".tab[data-go=trends]")
-    b1.click(".happy-measurement-tabs button:nth-child(2)")
+    b1.click(".happy-measurement-tabs button:last-child")
     out["measure_in_day_b"] = until(b1, "()=>{const t=document.querySelector('.day-measurements');return !!t&&t.innerText.includes('81')&&HappyMeasurements.read(DayData.store.shared('sport','body').all()).list.map(m=>m.date+':'+m.values.waist)}", seconds=25)
     # «+ Замер» поднимает таблицу к верху экрана и в Day: там прокручивается не окно, а экран внутри страницы.
     # Нажатие — из страницы, а не page.click: тот сам подкручивает кнопку в видимую часть и скрыл бы ошибку.

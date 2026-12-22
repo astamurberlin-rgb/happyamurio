@@ -68,3 +68,39 @@ test('бот: «за наблюдение» — период из «Связей
   assert.equal(r.ctx.period.obs, 'o1');
   assert.equal(r.ctx.period.from, days[days.length - 30]);
 });
+/* 22.12.2026: наблюдение — шкала и срок («Да» Астамура). Свои шкалы, отметки и идущее наблюдение — придуманные */
+const M = require('../day-bot/more-obs.js');
+const ENV = {scales: [{k: 'mDry', t: 'Сухость'}, {k: 'mPuffy', t: 'Отёки'}, {k: 'anx', t: 'Тревожность'}], more: [{k: 'mood', t: 'Настроение'}], words: {},
+  marks: [{id: 't:Вино', name: 'Вино'}, {id: 'p:cof', name: 'Шот кофе'}, {id: 'c:walk', name: 'Прогулка'}], running: {t: 'Без кислот'}};
+test('бот: наблюдение за своей шкалой, срок и даты', () => {
+  const as = (q, e = ENV) => { const a = M.match(q, e); return a && [a.kind, a.scale || null, a.term ? a.term.n + a.term.unit : null]; };
+  assert.deepEqual(as('Последи за сухостью с 1 декабря, без кислот'), ['obs_new', 'mDry', null]);
+  assert.deepEqual(as('Заведи наблюдение за отёками на две недели своим разделом'), ['obs_new', 'mPuffy', '2week']);
+  assert.deepEqual(as('наблюдай за тревожностью каждый день'), ['obs_new', 'anx', null]);
+  assert.deepEqual(as('Заведи наблюдение на месяц'), ['obs_new', null, '1month']);
+  assert.equal(as('Наблюдай за давлением две недели'), null);       // такой шкалы нет — фраза идёт дальше
+  assert.equal(as('запиши в дневник: хочу последить за сухостью'), null);
+  assert.equal(as('Сухость утром слегка'), null);
+});
+test('бот: продлить, календарь, «помогло?» — только когда наблюдение есть', () => {
+  const none = {...ENV, running: null}, kind = (q, e = ENV) => (M.match(q, e) || {}).kind || null;
+  assert.deepEqual(M.match('Продли на неделю', ENV), {kind: 'obs_more', term: {n: 1, unit: 'week'}});
+  assert.equal(kind('Продли на неделю', none), null);
+  assert.equal(kind('продли прогулку на 10 минут'), null);
+  assert.equal(kind('Покажи календарь наблюдений'), 'obs_cal');
+  assert.equal(kind('Как там наблюдение?'), 'obs_status');
+  assert.equal(kind('Помогло?'), 'obs_judge');
+  assert.equal(kind('Помогло?', none), null);
+  assert.equal(kind('Помогает ли прогулка от тревожности?'), null);  // это вопрос «Связям»
+  assert.equal(kind('Как сухость за наблюдение?'), null);
+});
+test('бот: «кажется, X вызывает Y» — что есть у человека и чего нет', () => {
+  const p = (q, e = ENV) => { const x = M.matchPair(q, e); return x && [x.mk, x.fid, x.both]; };
+  assert.deepEqual(p('Мне кажется, вино вызывает отёки'), ['mPuffy', 't:Вино', true]);
+  assert.deepEqual(p('Мне кажется, молоко вызывает отёки'), ['mPuffy', 't:Молоко', false]);
+  assert.deepEqual(p('Похоже, вино усиливает плохое настроение'), ['mood', 't:Вино', false]);
+  assert.equal(p('Влияет ли вино на отёки?'), null);                 // и то и другое есть — отвечают «Связи»
+  assert.equal(p('Тревожность сильная от кофе'), null);              // отметка, а не вопрос
+  assert.equal(p('У подруги вино вызывает отёки, мне кажется'), null);
+  assert.equal(p('Мне кажется, это вызывает отёки'), null);
+});

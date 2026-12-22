@@ -32,7 +32,9 @@ const DayChatMarks = (() => {
 
   function sections(date) {
     const weekday = new Date(date + 'T12:00:00').getDay();
-    return DB.sections.filter(s => !s.days?.length || s.days.includes(weekday));
+    // свой раздел наблюдения — только в дни его срока (day-obs.js)
+    const over = k => typeof DayObs !== 'undefined' && DayObs.hides && DayObs.hides(k, date);
+    return DB.sections.filter(s => (!s.days?.length || s.days.includes(weekday)) && !over(s.k));
   }
 
   function current() {

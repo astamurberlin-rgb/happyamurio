@@ -20,7 +20,7 @@ function make(h){
   if(keys.length) for(var d=parse(keys[0]),last=parse(keys[keys.length-1]);d<=last;d.setDate(d.getDate()+1)) ALL.push(new Date(d));
   var dates=ALL.map(iso);
   REC=dates.map(function(k){return DB.days[k]||null});
-  DB.sections.forEach(function(s,i){ORDER[s.k]=i;(s.tags||[]).forEach(function(t){if(TAG_SEC[t]==null)TAG_SEC[t]=s.k})});
+  DB.sections.forEach(function(s,i){ORDER[s.k]=i;(s.tags||[]).forEach(function(t){if(TAG_SEC[t]==null||/^ob_/.test(TAG_SEC[t]))TAG_SEC[t]=s.k})});   // место тега — обычный раздел, свой раздел наблюдения (ob_) — только если другого нет
   function metricOf(k){return DB.metrics.filter(function(m){return m.k===k})[0]}
   function secOf(k){return DB.sections.filter(function(s){return s.k===k})[0]}
 
