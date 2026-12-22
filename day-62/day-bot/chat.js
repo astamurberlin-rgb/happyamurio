@@ -678,12 +678,12 @@
     let marks = DayChatMarks.marksOf(date, live.k);
     if (place) marks = marks.filter(m => m.section.k === place.k);
     const all = marks;
-    if (from) marks = marks.filter(m => m.value === from.value);
+    const wordOf = value => labelOf(live, value);
+    if (from) marks = marks.filter(m => wordOf(m.value) === from.label);
     if (marks.length > 1 && !place && lastMark?.date === date && lastMark.key === live.k) {
       const last = marks.filter(m => !m.moment && m.section.k === lastMark.section);
       if (swap && last.length === 1) marks = last;
     }
-    const labelOf = value => DaySpeech.choices(live).find(o => o.value === value)?.label ?? String(value);
     const other = !marks.length;
     if (other) marks = all;
     if (!marks.length) {
@@ -697,13 +697,13 @@
     const moments = marks.filter(m => m.moment).length;
     const nameOf = m => m.section.t + (m.moment && moments > 1 ? ' ' + m.moment.time : '');
     const apply = mark => {
-      if (mark.value === option.value) { bubble('Уже так и отмечено · ' + nameOf(mark) + ' → ' + live.t + ' → ' + option.label); return; }
+      if (wordOf(mark.value) === option.label) { bubble('Уже так и отмечено · ' + nameOf(mark) + ' → ' + live.t + ' → ' + option.label); return; }
       const receipt = DayChatMarks.save(date, mark.section, [option], mark.moment);
       if (!mark.moment) lastMark = {date, key:live.k, section:mark.section.k};
       if (receipt.undo) lastSaved = {kind:'marks', date, section:mark.section, moment:receipt.moment ? copy(receipt.moment) : null, rows:[{key:live.k, value:option.value}]};
       const box = bubble('Исправлено · ' + ruDate(date));
       const line = document.createElement('strong');
-      line.textContent = nameOf(mark) + ' → ' + live.t + ': ' + labelOf(mark.value) + ' → ' + option.label;
+      line.textContent = nameOf(mark) + ' → ' + live.t + ': ' + wordOf(mark.value) + ' → ' + option.label;
       box.append(line);
       if (receipt.undo) button(box, 'Отменить', () => {
         try { receipt.undo(); box.textContent = 'Отменено · ' + ruDate(date) + ' · ' + nameOf(mark); }
@@ -711,9 +711,9 @@
       });
     };
     // Отметка есть, но другая: «не 3», а стоит «вяло». Одна — спрашиваем о ней, несколько — «Какую поправить?».
-    if (other && marks.length === 1 && marks[0].value !== option.value) {
+    if (other && marks.length === 1 && wordOf(marks[0].value) !== option.label) {
       const mark = marks[0], owner = DayData.account.current()?.uid;
-      ask(dayName + ' «' + live.t + '» — «' + labelOf(mark.value) + '», а не «' + from.label + '». Исправить на «' + option.label + '»?', [
+      ask(dayName + ' «' + live.t + '» — «' + wordOf(mark.value) + '», а не «' + from.label + '». Исправить на «' + option.label + '»?', [
         {name:'Исправить', run:() => {
           if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
           apply(mark);
@@ -723,7 +723,7 @@
     if (marks.length === 1) { apply(marks[0]); return true; }
     const owner = DayData.account.current()?.uid;
     ask('Какую поправить?', [...marks.map(mark => ({
-      name:nameOf(mark) + ' · ' + labelOf(mark.value), run:() => {
+      name:nameOf(mark) + ' · ' + wordOf(mark.value), run:() => {
         if (DayData.account.current()?.uid !== owner) throw Error('Аккаунт изменился. Повтори фразу.');
         apply(mark);
       }
@@ -830,7 +830,8 @@
 
   /* Удалить и перенести запись. «Последняя» — последнее, что бот записал в этом чате.
      Непонятно, какую запись трогать, — вопрос кнопками. После удаления и переноса всегда «Отменить». */
-  const labelOf = (metric, value) => DaySpeech.choices(metric).find(o => o.value === value)?.label ?? String(value);
+  // Кольцом ставят и между делениями (5,87) — подпись та же, что на экране дня.
+  const labelOf = (metric, value) => DaySpeech.choices(metric).find(o => o.value === value)?.label ?? (jWord(metric, value) || String(value));
   const placeOf = (mark, list = []) => mark.section.t + (mark.moment && list.filter(m => m.moment).length > 1 ? ' ' + mark.moment.time : '');
   function undoButton(box, receipts, done) {
     button(box, 'Отменить', () => {
