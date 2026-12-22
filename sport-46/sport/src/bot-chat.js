@@ -309,7 +309,7 @@
     if(!action.exerciseId||action.needs==='exercise'){pending={field:'exercise',values:action.sets?.[0]||{}};bubble(r.askExercise);return;}
     remember();pending=null;
     const sets=record(action),lines=[[action,sets]];let next=action.next;lastRec=next?null:{exerciseId:action.exerciseId,count:sets.length};
-    while(next){if(next.kind==='record')lines.push([next,record(next)]);else change(next,context());next=next.next;}
+    while(next){if(next.kind==='record')lines.push([next,record(next)]);else change({...next,next:null},context());next=next.next;}   // остаток цепочки пишет этот цикл, а не BOT.apply
     persist();render();fold(true);
     const box=bubble(action.dropLast?'Исправлено':'Записано');for(const [a,w] of lines)line(box,BOT.confirmLine(a,context(),w));   // у каждого упражнения своя строка (22.12.2026)
     if(action.from)hint(box,{past:'Числа как в прошлый раз.',plan:'Числа из программы.',same:'Числа как в прошлом подходе.'}[action.from]);   // «сделал жим» без чисел (Астамур 22.12.2026)
