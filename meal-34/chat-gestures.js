@@ -39,6 +39,11 @@ box.addEventListener('pointerdown',function(e){
   if(row&&e.target.closest('.mlB')) hold=setTimeout(function(){ mode='held'; held=true; startSel(row) },HOLD);
 },{passive:true});
 box.addEventListener('pointermove',function(e){
+  if(e.pointerId===pid&&mode==='sel'){   // в выборе провёл слева направо — выбор закрыт (как в Day, Астамур 23.12.2026)
+    var rx=e.clientX-sx, ry=Math.abs(e.clientY-sy);
+    if(rx>=token('--happy-size-chat-time',56)&&rx>ry*2){ mode='skip'; leave() }
+    return;
+  }
   if(e.pointerId!==pid||mode&&mode!=='swipe') return;
   var dx=e.clientX-sx, dy=e.clientY-sy;
   if(!mode){
@@ -134,6 +139,11 @@ function stopSel(){
   [].forEach.call(box.querySelectorAll('.mlPick'),function(r){ r.classList.remove('mlPick') });
 }
 function pickedRows(){ return [].slice.call(box.querySelectorAll('.mlMsg.mlPick')) }
+/* Из выбора выходят, ничего не удаляя и не копируя (Астамур 23.12.2026, как в Day): «Готово», снята последняя галочка
+   или провёл по переписке слева направо. Был виден конец переписки — он и остаётся над строкой ввода. */
+function atEnd(){ return box.scrollHeight-box.scrollTop-box.clientHeight<4 }
+function leave(){ if(!sel) return; var end=atEnd(); stopSel(); if(end) box.scrollTop=box.scrollHeight }
+function leaveIfEmpty(){ if(sel&&!pickedRows().length) leave() }
 box.addEventListener('click',function(e){
   if(!sel) return;
   e.preventDefault(); e.stopPropagation();
@@ -141,9 +151,9 @@ box.addEventListener('click',function(e){
   var row=e.target.closest('.mlMsg'); if(!deletable(row)) return;
   var k=keyOf(row), i=picked.indexOf(k);
   if(i<0){ picked.push(k); row.classList.add('mlPick') } else { picked.splice(i,1); row.classList.remove('mlPick') }
-  count();
+  count(); leaveIfEmpty();
 },true);
-document.getElementById('chatSelDone').addEventListener('click',stopSel);
+document.getElementById('chatSelDone').addEventListener('click',leave);
 document.getElementById('chatSelClear').addEventListener('click',function(){ stopSel(); if(typeof clearChat==='function') clearChat() });
 delB.addEventListener('click',function(){
   var rows=pickedRows(); stopSel(); remove(rows);
@@ -155,7 +165,7 @@ allB.addEventListener('click',function(){
   var rows=rowsAll(), full=rows.length&&pickedRows().length>=rows.length;
   picked=[];
   rows.forEach(function(r){ r.classList.toggle('mlPick',!full); if(!full) picked.push(keyOf(r)) });
-  count();
+  count(); leaveIfEmpty();   // «Снять выбор» снял все галочки — выбор закрыт
 });
 /* чат закрыли — выбор убираем */
 new MutationObserver(function(){ if(!document.body.classList.contains('chatOn')&&sel) stopSel() })
