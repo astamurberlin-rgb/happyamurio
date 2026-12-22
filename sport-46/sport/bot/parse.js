@@ -926,7 +926,7 @@ function pieces(tokens,ctx){
 function several(tokens,ctx){
  const list=pieces(tokens,ctx);if(list.length<2)return null;
  const done=[],later=[],metres=ctx.metres||hasMetres(tokens),base={...ctx,pending:null,metres};
- const lead=t=>{let i=0;while(i<t.length-1&&t[i].n==null&&(W().then.includes(t[i].t)||/^(?:в|на|конце|сначала|еще|сделал\S*|был[аои]?)$/.test(t[i].t)))i++;return spelled(t.slice(i));};
+ const lead=t=>{let i=0;while(i<t.length-1&&t[i].n==null&&(W().then.includes(t[i].t)||/^(?:в|на|конце|сначала|еще|суперсет\S*|сделал\S*|был[аои]?)$/.test(t[i].t)))i++;return spelled(t.slice(i)).replace(/(?:[\s,]+(?:и|а|потом|затем|плюс))+$/,'');};
  for(const part of list){
   const said=spelled(part.tokens),rule=findOwn(part.tokens,ctx)?null:findRule(part.tokens);
   // «жим гантелей 24 на 10, потом жим 26 на 8», «бицепс со штангой…, бицепс…» — общее слово о том же упражнении этой фразы
@@ -943,7 +943,10 @@ function several(tokens,ctx){
    }else done.push(x);
   }
  }
- if(!done.length)return null;
+ if(!done.length){                                          // «бицепс 30 на 10 и трицепс 25 на 12» — спросить о каждом по очереди
+  const i=later.findIndex(x=>x.kind==='ask');if(i<0||later.length<2)return null;
+  const [head]=later.splice(i,1);return {...head,later};
+ }
  return done.reduce((a,b)=>chained(a,b,ctx),null)&&Object.assign(done[0],later.length?{later}:{});
 }
 /* b — продолжение той же фразы: записи идут следом, вопросы обеих частей собираются в очередь.

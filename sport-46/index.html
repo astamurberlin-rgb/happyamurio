@@ -15938,7 +15938,7 @@ function pieces(tokens,ctx){
 function several(tokens,ctx){
  const list=pieces(tokens,ctx);if(list.length<2)return null;
  const done=[],later=[],metres=ctx.metres||hasMetres(tokens),base={...ctx,pending:null,metres};
- const lead=t=>{let i=0;while(i<t.length-1&&t[i].n==null&&(W().then.includes(t[i].t)||/^(?:в|на|конце|сначала|еще|сделал\S*|был[аои]?)$/.test(t[i].t)))i++;return spelled(t.slice(i));};
+ const lead=t=>{let i=0;while(i<t.length-1&&t[i].n==null&&(W().then.includes(t[i].t)||/^(?:в|на|конце|сначала|еще|суперсет\S*|сделал\S*|был[аои]?)$/.test(t[i].t)))i++;return spelled(t.slice(i)).replace(/(?:[\s,]+(?:и|а|потом|затем|плюс))+$/,'');};
  for(const part of list){
   const said=spelled(part.tokens),rule=findOwn(part.tokens,ctx)?null:findRule(part.tokens);
   // «жим гантелей 24 на 10, потом жим 26 на 8», «бицепс со штангой…, бицепс…» — общее слово о том же упражнении этой фразы
@@ -15955,7 +15955,10 @@ function several(tokens,ctx){
    }else done.push(x);
   }
  }
- if(!done.length)return null;
+ if(!done.length){                                          // «бицепс 30 на 10 и трицепс 25 на 12» — спросить о каждом по очереди
+  const i=later.findIndex(x=>x.kind==='ask');if(i<0||later.length<2)return null;
+  const [head]=later.splice(i,1);return {...head,later};
+ }
  return done.reduce((a,b)=>chained(a,b,ctx),null)&&Object.assign(done[0],later.length?{later}:{});
 }
 /* b — продолжение той же фразы: записи идут следом, вопросы обеих частей собираются в очередь.
@@ -17835,7 +17838,7 @@ bot.parse=function(text,ctx={}){
  const w=wait(t,ctx);if(w)return w;
  const s=equipment(t,ctx)||swimming(t,ctx);if(s)return s;
  const r=machine(t,ctx)||inner(text,ctx);
- if(r.kind==='ask'&&r.pending?.field==='exercise'&&r.buttons)r.pending={...r.pending,options:r.buttons,said:text};
+ if(r.kind==='ask'&&r.pending?.field==='exercise'&&r.buttons)r.pending={...r.pending,options:r.buttons,said:r.said||text};
  for(const q of r.later||[])if(q.kind==='ask')q.pending={...q.pending,options:q.buttons,said:q.said};
  return ['record','s12_past'].includes(r.kind)&&!ctx.pending?.pastId?water(r,t):r;
 };
@@ -18975,7 +18978,8 @@ window.HappyChatSelect={attach:attach};
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;lastRec=lastEdit=null;
-  try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
+  }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
@@ -19012,6 +19016,7 @@ window.HappyChatSelect={attach:attach};
     Человек пошёл дальше — незаписанное названо, молча не теряется. */
  let queue=[];
  const WRITES=new Set(['record','edit','copy','remove','nextWeight','replaceExercise','rest']);
+ const which=said=>'«'+said+'»: какое упражнение?';
  function later(list){
   for(const x of list||[]){
    if(x.kind==='ask'){queue.push(x);continue;}
@@ -19022,7 +19027,7 @@ window.HappyChatSelect={attach:attach};
   if(!queue.length)return;
   if(kind==='undo'){queue=[];return;}
   if(pending)return;
-  if(WRITES.has(kind)){const x=queue.shift();answer({...x,question:'«'+x.said+'»: какое упражнение?'},context());return;}
+  if(WRITES.has(kind)){const x=queue.shift();answer({...x,question:which(x.said)},context());return;}
   const left=queue.map(x=>'«'+x.said+'»').join(', ');queue=[];bubble('Не записано: '+left+'.');
  }
  function ownButton(box,name){button(box,R().createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=name||'';},0);});}
@@ -19104,6 +19109,7 @@ window.HappyChatSelect={attach:attach};
     restore(snap);bubble('Отменено');return;
    }
    case 'ask':{
+    if(action.later){later(action.later);if(action.pending?.field==='exercise'&&action.said)action={...action,question:which(action.said),later:null};}
     pending=action.pending||null;const q=bubble(action.question);
     if(action.picks?.length){choices(q,action.picks.map(([label,said])=>[label,said]),(said,label)=>say(said,label));return;}   // «Уже сделал или только добавить?»
     // «10 или 8?» (проба 12 бесед, 22.12.2026): кнопки — числа, ответ идёт в спрошенное поле
