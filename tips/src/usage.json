@@ -60,15 +60,20 @@
    "name": "Gemini",
    "plan": "aipro",
    "plans": [
-    {"id": "aipro", "name": "AI Pro", "price": "$20", "month": {"gemini": 522}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},
-    {"id": "ultra100", "name": "Ultra", "price": "$100", "month": {"gemini": 2610}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},
-    {"id": "ultra200", "name": "Ultra", "price": "$200", "month": {"gemini": 10436}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."}
+    {"id": "aipro", "name": "AI Pro", "price": "$20", "month": {"gemini": 522, "helium": 521}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},
+    {"id": "ultra100", "name": "Ultra", "price": "$100", "month": {"gemini": 2610, "helium": 2608}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."},
+    {"id": "ultra200", "name": "Ultra", "price": "$200", "month": {"gemini": 10436, "helium": 10416}, "note": "Лимит обновляется каждые пять часов, пока не кончится неделя. Размер окна Google не называет."}
    ],
    "rows": [
     {"model": "gemini", "name": "Neon", "effort": "low", "usd": 1.02, "score": 39, "min": 3.4},
     {"model": "gemini", "name": "Neon", "effort": "medium", "usd": 2.18, "score": 51, "min": 7.4},
     {"model": "gemini", "name": "Neon", "effort": "high", "usd": 4.39, "score": 57, "min": 13.3},
-    {"model": "gemini", "name": "Neon", "effort": "xhigh", "usd": 7.52, "score": 59, "min": 20}
+    {"model": "gemini", "name": "Neon", "effort": "xhigh", "usd": 7.52, "score": 59, "min": 20},
+    {"model": "helium", "name": "Helium", "effort": "minimal", "usd": 0.15, "score": 21, "min": 0.8},
+    {"model": "helium", "name": "Helium", "effort": "low", "usd": 0.21, "score": 25, "min": 1.1},
+    {"model": "helium", "name": "Helium", "effort": "medium", "usd": 0.91, "score": 40, "min": 3.0},
+    {"model": "helium", "name": "Helium", "effort": "high", "usd": 2.28, "score": 50, "min": 6.5},
+    {"model": "helium", "name": "Helium", "effort": "xhigh", "usd": 3.80, "score": 55, "min": 11.4}
    ]
   }
  ],

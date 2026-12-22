@@ -39,7 +39,7 @@
   --m-haiku:#ec5bcb;
   --m-luna:#8fb8ff;
   --m-terra:#2f7bff;
-  --m-helium:#17cfa8;
+  --m-helium:#8fdc5c;
   --m-flashlite:#8be8d2;
   --m-gptimage:#2f7bff;
   --m-mai:#ffb585;
@@ -344,13 +344,13 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
         <details id="subscription">
           <summary>Подробнее о подписке</summary>
           <p><strong>Что значит «в день».</strong> Суточного лимита нет ни у Claude, ни у ChatGPT, ни у Gemini: есть неделя, а на младших тарифах ещё и окно в пять часов. «В день» здесь — неделя, поделённая на семь, около 14% недельной полоски. Проверить на себе просто: посмотри «Использование» утром и вечером.</p>
-          <p><strong>Откуда числа.</strong> Сервисы не говорят, сколько задач помещается в лимит. Аналитики SemiAnalysis посчитали, сколько стоил бы по ценам API полный месяц тарифа за $200: в Claude $11 726 на Opus, в ChatGPT $10 474 на Astra 6.3, в Gemini $10 436 на Neon (3 и 14 декабря 2026). Страница берёт дневную часть и делит её на цену одной задачи. Другие замеры расходятся с этим примерно на четверть, так что это оценка, а не обещание.</p>
+          <p><strong>Откуда числа.</strong> Сервисы не говорят, сколько задач помещается в лимит. Аналитики SemiAnalysis посчитали, сколько стоил бы по ценам API полный месяц тарифа за $200: в Claude $11 726 на Opus, в ChatGPT $10 474 на Astra 6.3, в Gemini $10 436 на Neon и $10 416 на Helium (3, 14 и 18 декабря 2026). Страница берёт дневную часть и делит её на цену одной задачи. Другие замеры расходятся с этим примерно на четверть, так что это оценка, а не обещание.</p>
           <p><strong>Задача здесь большая.</strong> Это задание из теста: модель работает над ним от минуты до часа. Обычный вопрос или мелкая правка тратят в разы меньше. Ориентир самой OpenAI: на Plus за пять часов помещается от 18 до 150 сообщений на Astra 6.3.</p>
           <p><strong>Claude.</strong> Лимит один на чат, Cowork, Claude Code и телефон. Час обычной работы в Claude Code на Ultra берёт около 0,7% недели на Opus и 3% на Fable (замер MulletIQ, ещё с Opus 5.5). Значит, дневной доли хватает примерно на 20 часов Opus или на 2–3 часа Fable. На Max это вдвое меньше, на Pro в десять раз, а Fable там только за кредиты.</p>
           <p><strong>ChatGPT.</strong> Переписка на Instant лимит не тратит, даже с поиском и файлами. Тратят рассуждения, голос, картинки и Codex. На Astra 6.3 лимита втрое больше, чем на 6.2. Поэтому на medium она берёт из него почти столько же, сколько Sol, хотя в API дороже в 2,5 раза.</p>
           <p><strong>Gemini.</strong> Google считает не сообщения, а вычисления: лимит обновляется каждые пять часов, пока не кончится неделя. Чисел не называет, только кратность: Ultra — в 5 или 20 раз больше, чем AI Pro.</p>
           <p><strong>Opus 5.6 и Sonnet 5.6.</strong> Вышли 21 декабря, их расход лимита ещё никто не мерил. Считаю как у 5.5: цены API те же, о другом расходе Anthropic не пишет.</p>
-          <p><strong>Что брать по подписке.</strong> Claude: Opus 5.6 low или medium на каждый день, high для сложного, max для самого трудного. Fable проигрывает Opus и по баллу, и по лимиту: бери Fable, если нравится, как он пишет. ChatGPT: Astra 6.3 medium вместо Sol, 54 балла против 48 за тот же лимит. Gemini: Neon medium или high.</p>
+          <p><strong>Что брать по подписке.</strong> Claude: Opus 5.6 low или medium на каждый день, high для сложного, max для самого трудного. Fable проигрывает Opus и по баллу, и по лимиту: бери Fable, если нравится, как он пишет. ChatGPT: Astra 6.3 medium вместо Sol, 54 балла против 48 за тот же лимит. Gemini: Neon medium или high. Helium на том же уме берёт из лимита почти столько же: high это 50 баллов против 51 у Neon medium.</p>
         </details>
         <details id="effort">
           <summary>Какое усилие брать под задачу</summary>
@@ -384,8 +384,8 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
             <li>Уровень: лидер, рядом или ниже. Рядом значит не дальше 15% от лидера, а в тестах с баллами Эло не дальше 70 баллов. Уровень ставлю по первому тесту в строке, остальные для справки.</li>
             <li>Совет «брать»: лидер, если только рядом нет модели дешевле его примерно в четыре раза и больше. Уровни и советы поставил Claude по цифрам тестов, это оценка.</li>
             <li>Цена в кольцах: средняя цена одной задачи в индексе Artificial Analysis, модель работает на максимальном усилии. Толщина сектора показывает порядок цен, а не точное отношение: Fable дороже Sol почти в 29 раз. Кольца считают по API, для подписки смотри «Расход».</li>
-            <li>В кольцах нет Sonnet и Perplexity. Sonnet остался в полосках и в расходе: столько же баллов, сколько он набирает на max, Opus 5.6 даёт уже на low и стоит впятеро меньше. У Perplexity в свежих тестах моделей цифр нет; его поиск для разработчиков сам работает на моделях OpenAI и Anthropic (сторонний обзор).</li>
-            <li>Gemini здесь значит Gemini 4 Neon. Уровней усилия у неё четыре, max нет.</li>
+            <li>В кольцах нет Sonnet, Helium и Perplexity. Sonnet остался в полосках и в расходе: столько же баллов, сколько он набирает на max, Opus 5.6 даёт уже на low и стоит впятеро меньше. У Perplexity в свежих тестах моделей цифр нет; его поиск для разработчиков сам работает на моделях OpenAI и Anthropic (сторонний обзор).</li>
+            <li>Gemini Neon здесь значит Gemini 4 Neon: уровней усилия четыре, max нет. Helium — быстрая модель Google от 18 декабря, уровней пять, от minimal до xhigh. Договоры, чертежи, 3D и код у Helium в этих тестах ещё не мерили.</li>
             <li>«Дизайн» считаю по Design Arena: рейтинг сайтов и веб-приложений, которые собирает кодовый агент. Вторым смотрю WebDev Arena.</li>
             <li>«Код» считаю по индексу кодовых агентов Artificial Analysis. Каждая модель работает в своей программе: Claude Code, Codex или Antigravity.</li>
             <li>«Договоры и нормы» считаю по Harvey LAB-AA: юридические задания составила компания Harvey, прогоняет их Artificial Analysis. Балл — доля работ, сданных без единой ошибки. Даже у лидера это 17,5 из 100, так что результат всё равно читай сам. На строительных нормах тест не проверяли: это ближайший к ним по типу работы.</li>
@@ -397,10 +397,10 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
             <li>«Бот Happy» — оценка Claude по этим замерам. Независимых тестов на таких сценариях нет.</li>
           </ul>
           <p>Задачи: <a href="https://intelligence.ai/leaderboard/code/webapps">Design Arena</a>, <a href="https://arena.ai/leaderboard">WebDev Arena и Agent Arena</a>, <a href="https://21st.dev/benchmarks/leaderboard">21st.dev</a>, <a href="https://artificialanalysis.ai/agents/coding-agents">индекс кодовых агентов</a>, <a href="https://artificialanalysis.ai/evaluations/aa-3d">AA-3D</a>, <a href="https://coxit.co/ai-drawing-benchmark/">CaseVBench</a>, <a href="https://artificialanalysis.ai/evaluations/harvey-lab-aa">Harvey LAB-AA</a>, <a href="https://artificialanalysis.ai/evaluations/gdpval-aa">GDPval-AA</a>, <a href="https://artificialanalysis.ai/evaluations/aa-briefcase">AA-Briefcase</a>, <a href="https://parallel.ai/leaderboard">Parallel</a>, <a href="https://artificialanalysis.ai/leaderboards/models">общий индекс Artificial Analysis</a>, <a href="https://artificialanalysis.ai/image/leaderboard/text-to-image">картинки</a>. Через сторонний обзор: <a href="https://freakyjolly.com/perplexity-sonar-api-guide/">на чём работает поиск Perplexity</a>.</p>
-          <p>Новые модели: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">анонс Opus 5.6 и Sonnet 5.6</a>, <a href="https://openai.com/index/introducing-gpt-6-3-astra/">анонс Astra 6.3</a>.</p>
+          <p>Новые модели: <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6">анонс Opus 5.6 и Sonnet 5.6</a>, <a href="https://openai.com/index/introducing-gpt-6-3-astra/">анонс Astra 6.3</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/">анонс Helium</a>.</p>
           <p>Цена и ум на каждом уровне усилия, Artificial Analysis: <a href="https://artificialanalysis.ai/models/claude-opus-5-6">Opus 5.6</a>, <a href="https://artificialanalysis.ai/models/claude-sonnet-5-6">Sonnet 5.6</a>, <a href="https://artificialanalysis.ai/providers/anthropic">остальные Claude</a>, <a href="https://artificialanalysis.ai/providers/openai">GPT</a>, <a href="https://artificialanalysis.ai/providers/google">Gemini</a>. О самих уровнях: <a href="https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings">справка Claude</a>, <a href="https://academy.claude.com/tutorials/how-to-select-the-right-effort-setting-for-claude-cowork-and-chat">Claude Academy</a>.</p>
           <p>Лимиты, официально. Claude: <a href="https://support.claude.com/en/articles/11647753">как устроены лимиты</a>, <a href="https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan">Fable по тарифам</a>, <a href="https://support.claude.com/en/articles/19096155">праздничная акция</a>. OpenAI: <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-shared-usage-limits">общий лимит ChatGPT и Codex</a>, <a href="https://learn.chatgpt.com/docs/pricing">тарифы Codex</a>, <a href="https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex">Astra в Work и Codex</a>, <a href="https://developers.openai.com/api/docs/guides/ultrafast-mode">Ultrafast в API</a>. Google: <a href="https://support.google.com/gemini/answer/16275805">лимиты Gemini</a>.</p>
-          <p>Лимиты, сторонние замеры. SemiAnalysis: <a href="https://officechai.com/ai/claude-ultra-google-ai-ultra-200-plans-are-worth-over-10000-a-month-at-api-prices-says-semianalysis/">все тарифы, 3.12</a>, <a href="https://fourweekmba.com/ai-semianalysis-200-chatgpt-pro-buys-10474-of-astra-a-month/">Astra 6.3, 14.12</a>. Для сверки: <a href="https://mulletiq.com/blog/claude-fable-5-2-usage-limits">MulletIQ о Fable</a>, <a href="https://mulletiq.com/blog/claude-max-20x-vs-5x">MulletIQ о Max и Ultra</a>, <a href="https://wokey.ai/coding-plan-comparison">Wokey</a>. Ultra и Persistent: <a href="https://en.ittrip.xyz/ai/gpt-63-astra-persistent-vs-ultra">сравнение ITTrip</a>.</p>
+          <p>Лимиты, сторонние замеры. SemiAnalysis: <a href="https://officechai.com/ai/claude-ultra-google-ai-ultra-200-plans-are-worth-over-10000-a-month-at-api-prices-says-semianalysis/">все тарифы, 3.12</a>, <a href="https://fourweekmba.com/ai-semianalysis-200-chatgpt-pro-buys-10474-of-astra-a-month/">Astra 6.3, 14.12</a>, <a href="https://pulseaugur.com/cluster/416544-google-ai-ultra-s-200-plan-valued-at-10-416-analysis-shows">Helium, 18.12</a>. Для сверки: <a href="https://mulletiq.com/blog/claude-fable-5-2-usage-limits">MulletIQ о Fable</a>, <a href="https://mulletiq.com/blog/claude-max-20x-vs-5x">MulletIQ о Max и Ultra</a>, <a href="https://wokey.ai/coding-plan-comparison">Wokey</a>. Ultra и Persistent: <a href="https://en.ittrip.xyz/ai/gpt-63-astra-persistent-vs-ultra">сравнение ITTrip</a>.</p>
           <p>Быстрые модели. Компании: <a href="https://www.anthropic.com/claude/haiku">Anthropic о Haiku 5.5</a>, <a href="https://developers.openai.com/api/docs/models">OpenAI о Luna и Terra</a>, <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-6-flash-3-5-flash-lite-3-5-flash-cyber/">Google о Flash-Lite</a>, <a href="https://firebase.google.com/docs/ai-logic/models">список действующих моделей Google</a>. Замеры Artificial Analysis: <a href="https://artificialanalysis.ai/models/claude-haiku-5-5">Haiku 5.5</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-luna">Luna</a>, <a href="https://artificialanalysis.ai/models/releases/gpt-6-1-terra">Terra</a>, <a href="https://artificialanalysis.ai/models/gemini-helium">Helium</a>, <a href="https://artificialanalysis.ai/models/gemini-3-5-flash-lite">Flash-Lite</a>. Через сторонний обзор: <a href="https://9to5google.com/2026/12/18/gemini-helium/">что изменилось в Helium</a>.</p>
         </details>
       </article>
@@ -450,7 +450,7 @@ __D3__
     return d;
   }
   // Rings leave out the models Astamur does not choose between (30.11.2026); the model and usage cards keep them.
-  const RING_SKIP = new Set(["sonnet", "perplexity"]);
+  const RING_SKIP = new Set(["sonnet", "helium", "perplexity"]);
   // A card can show another version of the model (the new one is not measured there yet): it carries its own name and price.
   const nameOf = (v, m) => v.short || (v.label === m.label && m.short) || v.label;
   function rowsOf(task) {
@@ -860,6 +860,7 @@ __D3__
     row.append(bars);
     return row;
   }
+  const decimal = (n) => String(n).replace(".", ",");
   let duelOpen = null;
   function refreshDuel() {
     const rows = DUEL.map(duelRow); const [a, b] = rows; const ms = rows.map((r) => byModel.get(r.model)); const colors = rows.map((r) => colorOf(r.model));
@@ -868,8 +869,8 @@ __D3__
     const line = (label, low, cell) => nums.append(duelLine(label, rows.map(cell), low, colors));
     line("ум, баллов из 100", false, (r) => ({ text: String(r.score), value: r.score, share: r.score / 100 }));
     line("цена задачи, API", true, (r) => ({ text: fmtUsd(r.usd), value: r.usd }));
-    line("время на задачу", true, (r) => (r.min ? { text: "≈ " + Math.max(1, Math.round(r.min)) + " мин", value: r.min } : { text: "не мерили", value: null }));
-    if (!same) line("1 млн токенов, ответ", true, (r, i) => ({ text: "$" + ms[i].usd_out, small: "вход $" + ms[i].usd_in, value: ms[i].usd_out }));
+    line("время на задачу", true, (r) => (r.min ? { text: "≈ " + decimal(r.min < 10 ? r.min : Math.round(r.min)) + " мин", value: r.min } : { text: "не мерили", value: null }));
+    if (!same) line("1 млн токенов", true, (r, i) => ({ text: "$" + decimal(ms[i].usd_out), small: "вход $" + decimal(ms[i].usd_in), value: ms[i].usd_out }));
     line("задач в день", false, (r) => { const n = perDay(r); return n ? { text: "≈ " + fmtRough(n), value: n } : { text: "нет в тарифе", value: null }; });
     // One subscription on both sides has one plan, so one choice.
     const groups = a.g === b.g ? [a.g] : [a.g, b.g]; const plans = el("div", "duel-plans" + (groups.length === 1 ? " is-one" : ""));
@@ -911,7 +912,7 @@ __D3__
     sum.replaceChildren(document.createTextNode(text));
     if (!same) sum.append(el("span", null, "Под задачи: " + ms[0].short + " сильнее в " + tally[0] + ", " + ms[1].short + " в " + tally[1] + ", вровень в " + tally[2] + "."));
     document.getElementById("duel-foot").textContent = (same ? "Уровень под задачи у модели один на все усилия, поэтому здесь его нет. " : "Уровень под задачи от усилия здесь не меняется. " + (older ? "«По 5.5» значит, что оценка здесь стоит по прошлой версии. " : "") + "Нажми на задачу, чтобы увидеть цифры. ")
-      + "«В день» — расчёт, ±25%." + (groups.some(promoOf) ? " Праздничная акция Claude до 4 января учтена." : "");
+      + "«В день» — расчёт, ±25%. Контекст в API у всех этих моделей одинаковый: 1 млн токенов." + (groups.some(promoOf) ? " Праздничная акция Claude до 4 января учтена." : "");
   }
 
   // Fast models: each card is one metric (bars, best on top) or a short text list.
