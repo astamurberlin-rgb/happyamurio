@@ -1,0 +1,32 @@
+# Временный прогон сценариев хранения в браузере (22.12.2026): сайт против правки записи. Живёт только в рабочей ветке, на сайт не идёт.
+name: Хранение в браузере (временно)
+on:
+  push:
+    branches: [claude/project-thread-ihmy03]
+    paths: ['.github/workflows/zz-store-check.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        tree: [7b471626, 1408ff7d, origin/lab-day]
+        shard: [1, 2]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Прогон
+        run: |
+          git checkout -q --detach "${{ matrix.tree }}"
+          pip install -q playwright
+          ls -l /usr/bin/google-chrome
+          bad=0
+          for i in 1 2 3 4 5 6 7 8; do
+            echo "=== ${{ matrix.tree }} прогон $i"
+            HAPPY_OUT=/tmp/o$i timeout 280 scripts/browser/run.sh day_store || { bad=$((bad+1)); grep -E '"(both_|notes|counts|other_phone|section_|after_reload|errors)' -A3 /tmp/o$i/day_store.log | head -60; tail -c 1500 /tmp/o$i/day_store.log; }
+          done
+          echo "ИТОГ ${{ matrix.tree }}: не прошло $bad из 8"
