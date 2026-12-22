@@ -79,6 +79,10 @@ test('нажатие без времени считается; день без �
 
 test('число нажатий счётчика за день: запись без числа — одно нажатие; у тега и занятия со временем числа нет', () => {
   const n = env.count('p:coffee');
+  /* num у счётчика: до оценки раздела, пусто и ноль — там же, где null и false у ряда «была или нет» */
+  ['wake', 'pm', 'eve', 'day'].forEach(sk => { const f = feat(sk, 'p:coffee');
+    f.num.forEach((v, i) => { assert.equal(v == null, f.raw[i] == null, sk + ' ' + i); if (v != null) assert.equal(v > 0, f.raw[i], sk + ' ' + i); }); });
+  assert.deepEqual(feat('day', 'p:coffee').num.map(v => v || 0), n.map(v => v || 0));
   idx.forEach(i => assert.equal(n[i], F.noDay(i) ? null : i % 3 === 0 ? (i % 9 === 0 ? 3 : 1) : i % 3 === 1 ? 1 : 0, 'день ' + i));
   assert.equal(env.count('t:Зарядка'), null);
   assert.equal(env.count('c:work'), null);
