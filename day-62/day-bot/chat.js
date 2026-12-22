@@ -2938,20 +2938,22 @@
     if (DayScaleWords.inDistress(answer)) { linksCtx = null; bubble(DayScaleWords.help + ' Твои слова пока в чате.'); return true; }
     if (DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) { linksCtx = null; askUnwell(answer); return true; }
     linksNow = read.layer;
-    if (q.should && q.fid) { const fact = oftenFact(answer, q.fid); if (fact) q.fact = fact; }
+    if (q.should && q.fid) q.fact = oftenFact(answer, q.fid);
     if (linksSay(q)) return true;
     linksCtx = null;
     return false;
   }
   /* «Как часто надо тренироваться» (Астамур, «Да» 22.12.2026): справка общей базы знаний перед записями. Ищем по словам
-     вопроса, потом по названию отметки. Боль, беременность, лекарства — без справки. Нет её — вопрос уходит в список
+     вопроса, потом по названию отметки. Нет её — вопрос уходит в список
      «чего не знаем», а слова об этом ставит links-answers.js. */
   function oftenFact(original, fid) {
     const L = DayScaleWords.links, A = DayScaleWords.advise, spoken = DaySpeech.clean(original).replace(/[?.!]+$/u, '');
     const mark = linksNow.data.marks().find(f => f.id === fid), name = mark ? DaySpeech.clean(mark.name) : '';
     if (!ownRu || L.med.test(spoken) || L.med.test(name)) return null;
+    // Боль, беременность, болезнь: справки нет, и «решать тебе» здесь не говорим.
+    if ([L.oftenNot, A.alarm, A.symptom].some(re => re.test(spoken))) return A.noInfoShort;
     const row = [spoken, name].map(t => L.oftenFacts.find(r => r[0].test(t))).find(Boolean);
-    const k = row && ![L.oftenNot, A.alarm, A.symptom].some(re => re.test(spoken)) && globalThis.HappyKnowledge?.answer(row[1], {app:'day'});
+    const k = row && !L.adviseApp.test(spoken) && globalThis.HappyKnowledge?.answer(row[1], {app:'day'});
     if (!k) { globalThis.HappyKnowledge?.miss(original, 'day'); return null; }
     const text = factText({topic:'kb:', title:k.text.split('\n')[0], lines:[]});
     const said = row[2] ? text.split(/(?<=\.) (?=\p{Lu})/u).slice(0, row[2]).join(' ') : text;
