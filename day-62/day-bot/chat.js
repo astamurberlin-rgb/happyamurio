@@ -1,9 +1,10 @@
 (() => {
   const chat=document.querySelector('#day-chat');
   const thread=chat.querySelector('.dc-thread');
-  const field=chat.querySelector('input');
+  const field=chat.querySelector('textarea');   // строка ввода как в Meal: поле растёт с текстом (Астамур 21.12.2026)
   const send=chat.querySelector('[type=submit]');
-  const clear=chat.querySelector('.dc-clear');
+  // Кнопки «Очистить» в шапке нет (21.12.2026, чат как в Meal): «Очистить переписку» — в выборе сообщений; прежний код пишет в заглушку.
+  const clear={hidden:true};
   let pending=null, turn=0, lastMark=null, saidDay=null, lastSaved=null;
   // Раздел и день, из которых открыт чат (микрофон в открытом разделе, Астамур 03.12.2026): фраза без раздела и дня
   // пишется туда. Раздел, названный во фразе, главнее; шкалы в разделе нет — прежние правила.
@@ -4310,7 +4311,7 @@
     const prior = again ? null : pending;
     pending = null; turn++;
     thread.querySelectorAll('[data-choice]').forEach(b => { b.disabled = true; });
-    clear.hidden = false; field.value = ''; send.disabled = true;
+    clear.hidden = false; field.value = ''; fitField(); send.disabled = true;
     // again — та же фраза ещё раз, мимо блокнотов («Нет, это отметка»).
     if (!again && !chosen) ownRu = /[А-Яа-яЁё]/u.test(answer);
     if (!again) bubble(answer, true);
@@ -4500,7 +4501,16 @@
   }
   chat.querySelector('form').onsubmit=e=>{e.preventDefault();submit(field.value);};
   field.oninput=()=>{send.disabled=!field.value.trim();};
-  chat.querySelector('.dc-rules').onclick=()=>go('day-chat-rules');
+  // Enter отправляет, Shift+Enter — новая строка (как в Meal); пока набор не закончен (японская клавиатура и т. п.) — не трогаем.
+  if(field.addEventListener)field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!send.disabled)chat.querySelector('form').requestSubmit();}});
+  const fitField=()=>{if(window.HappyKeyboard&&HappyKeyboard.fit)HappyKeyboard.fit(field);};
+  // Переписка встаёт над строкой ввода: высота строки растёт с полем — пишем её в --dc-bar (спрятанную строку не считаем).
+  if(window.ResizeObserver){const form=chat.querySelector('.dc-compose');new ResizeObserver(()=>{if(form.offsetHeight)chat.style.setProperty('--dc-bar',form.offsetHeight+'px');}).observe(form);}
+  // «Правила бота» — строкой в настройках, как в Meal (21.12.2026); видна, когда бот дня включён. Закрыл правила — назад в настройки.
+  const rulesBtn=document.getElementById('openDayBotRules'),rulesRow=document.getElementById('dayBotRulesRow');
+  const rulesPaint=()=>{if(rulesRow)rulesRow.hidden=!(window.DayBotSwitch&&DayBotSwitch.on());};
+  if(rulesBtn)rulesBtn.onclick=()=>go('day-chat-rules');
+  document.addEventListener('pointerdown',rulesPaint,true);document.addEventListener('change',rulesPaint);setTimeout(rulesPaint,0);
   // Приветствие убрано 03.12.2026 (занимало пол экрана); 06.12.2026 Астамур вернул короткое: одна строка и кнопки.
   // Кнопки начала разговора: в приветствии и после «Хватит» (09.12.2026).
   function startOptions(){
@@ -4543,9 +4553,9 @@
     ]);
   }
   function reset(){
-    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';send.disabled=true;clear.hidden=true;
+    lastCounter=null;lastMark=null;lastSaved=null;linksCtx=null;linksNow=null;chatSession++;savingQuantity=false;pending=null;turn++;thread.replaceChildren();field.value='';fitField();send.disabled=true;clear.hidden=true;
   }
-  clear.onclick=()=>{
+  function clearChat(){
     const messages=Array.from(thread.children),question=pending,previousTurn=turn,previousCounter=lastCounter,previousSaved=lastSaved,previousSession=chatSession,previousLinks=[linksCtx,linksNow];
     if(savingQuantity)return;
     reset();greet();
@@ -4555,7 +4565,35 @@
       turn=previousTurn;pending=question;lastCounter=previousCounter;lastSaved=previousSaved;chatSession=previousSession;[linksCtx,linksNow]=previousLinks;thread.replaceChildren(...messages);
       clear.hidden=false;thread.scrollTop=thread.scrollHeight;
     });
-  };
+  }
+  /* Выбор сообщений и время свайпом, как в Meal (общий shared/happy-chat-select.js, Астамур 21.12.2026): подержал сообщение —
+     кружки, «Копировать», «Выбрать всё», корзина; сверху «Очистить переписку · Готово». Приветствие (первое сообщение) не выбирается;
+     с сообщением бота уходит и строка его кнопок. Удаление убирает только из переписки — отметки дня остаются. */
+  const picking=window.HappyChatSelect&&HappyChatSelect.attach({
+    thread,host:chat,bar:chat,hide:()=>[chat.querySelector('.dc-compose')],
+    rows:()=>Array.from(thread.querySelectorAll(':scope>.dc-msg')).slice(1),
+    extra:row=>row.dcOptions?[row.dcOptions]:[],
+    skip:'button,a,input,textarea,select,label,.dc-options',
+    open:()=>chat.classList.contains('on'),
+    clear:clearChat,
+    toast:(text,undo)=>toast(text,undo)
+  });
+  /* Из выбора можно выйти, ничего не удаляя и не копируя (Астамур, 23.12.2026): снята последняя галочка — выбор закрыт;
+     провёл слева направо — тоже. «Готово» сверху работает как раньше. Делается здесь, а не в общем файле: он один с Sport. */
+  if(picking){
+    const atEnd=()=>thread.scrollHeight-thread.scrollTop-thread.clientHeight<4;
+    const leave=end=>{if(picking.on())picking.stop();if(end)thread.scrollTop=thread.scrollHeight;};   // был виден конец переписки — он и остаётся над строкой ввода
+    chat.addEventListener('click',()=>{if(!picking.on())return;const end=atEnd();
+      setTimeout(()=>{if(!picking.on()||!thread.querySelector('.hcsPick'))leave(end);},0);},true);
+    let from=null;
+    thread.addEventListener('pointerdown',e=>{from=picking.on()?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;},{passive:true});
+    thread.addEventListener('pointermove',e=>{
+      if(!from||e.pointerId!==from.id)return;
+      const dx=e.clientX-from.x,dy=Math.abs(e.clientY-from.y);
+      if(dx>=56&&dx>dy*2){from=null;leave(atEnd());}   // 56 — как у свайпа времени (--happy-size-chat-time)
+    },{passive:true});
+    for(const type of ['pointerup','pointercancel'])thread.addEventListener(type,()=>{from=null;},{passive:true});
+  }
   // Клавиатура открылась, а до этого был виден конец переписки — держим последнее сообщение над строкой ввода.
   // (Общий код клавиатуры делает то же, но в Day экран сжимается раньше, чем он успевает это заметить.)
   let stickToEnd=false;
@@ -4588,11 +4626,12 @@
   document.addEventListener('keydown',e=>{
     if(e.key!=='Escape')return;
     if(chat.classList.contains('on'))go('day');
-    else if(document.querySelector('[data-screen="day-chat-rules"].on'))go('day-chat');
+    else if(document.querySelector('[data-screen="day-chat-rules"].on'))go('settings');
   });
   const homeLine=document.createElement('p');homeLine.className='dc-home';homeLine.hidden=true;
   // Строку «Правила бота» под заголовком заменил кружок «i» в заголовке (Астамур, 07.12.2026).
-  const head=chat.querySelector('header.top');if(head?.after)head.after(homeLine);
+  // Шапки нет (21.12.2026): строка встаёт под чёрточкой, переписка начинается ниже неё (chat.css).
+  chat.querySelector('.grip')?.after(homeLine);
   function from(context){
     home=context&&context.date?{date:context.date,key:context.key||null}:null;
     if(home){
@@ -4602,5 +4641,5 @@
     }
     homeLine.hidden=!home;
   }
-  window.DayScaleChat={navigate,from,focusInput(){field.focus();}};
+  window.DayScaleChat={navigate,from,clear:clearChat,focusInput(){field.focus();}};   // clear — «Очистить переписку» (тот же путь, что у выбора сообщений); им же пользуются прогоны бота
 })();
