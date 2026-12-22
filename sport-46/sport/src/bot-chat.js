@@ -302,6 +302,7 @@
      const q=bubble(action.ask.question);
      askChoices(q,action.ask);
     }
+    if(action.also)bubble(action.also);   // «жим 80 на 8, давление 150, можно ещё?» — подход записан, ответ следом
     return;
    }
    case 'plan':{
