@@ -102,19 +102,27 @@ function timer(s,P){
  if(sec!=null)return {kind:'timer',mode:'countdown',seconds:sec};
  return {kind:'timer',mode:/ таймер/.test(P)?'countdown':'stopwatch',seconds:null};
 }
-function rest(text,s,P,ctx,h){
+function rest(text,s,P,ctx,h,id){
  if(!/ (отдых\S*|отдох\S*|передых\S*|передох\S*|перерыв\S*|пауз[аыу]) /.test(P))return null;
  const low=String(text||'').toLowerCase().replaceAll('ё','е'),i=low.search(/отдых|отдох|передых|передох|перерыв|пауз[аыу]/);
  if(i<0)return null;
- const head=low.slice(0,i).replace(/[\s,;.:!—-]+$/,'').replace(/ (?:и|а|потом|затем)$/,''),hn=norm(head,h),tail=norm(low.slice(i),h);
+ const head=low.slice(0,i).replace(/[\s,;.:!—-]+$/,'').replace(/ (?:и|а|потом|затем)$/,''),hn=norm(head,h);
+ // «…, отдых 2 минуты, присед 100 на 5» — после отдыха фраза идёт дальше (длинная диктовка, 22.12.2026)
+ let cut=/[,;.!](?!\d)\s*|\s(?:потом|затем|дальше)\s|(?<=минут\S*|секунд\S*|\sмин|\sсек)\s+(?:и\s+)?(?=[а-я]|\d+(?:[.,]\d+)?\s*(?:кг|на|раз|[xх×])(?![а-я]))/.exec(low.slice(i));if(cut){const x=norm(low.slice(i,i+cut.index),h);if((dur(x)??bare(x))==null)cut=null;}                // «перерыв подольше, минуты три» — время ещё не названо
+ const after=cut?low.slice(i+cut.index+cut[0].length).trim():'',tail=norm(after&&/\d|минут/.test(after)?low.slice(i,i+cut.index):low.slice(i),h);
  let sec=dur(tail)??bare(tail),alone=false;
  if(sec==null&&/^(?:\d+(?:\.\d+)? )?(?:мин\S*|сек\S*|час\S*|полминуты|полчаса)$|^\d+:\d\d$/.test(hn)){sec=dur(hn);alone=true;}   // «2 минуты отдыха»
  if(!sec)return null;
  if(!alone&&/\d/.test(hn)){                                        // «жим 80 на 8, отдых 2 минуты»
-  const rec=h.parseRest(head);
+  const rec=h.parseRest(head,id&&!h.named(head)?id:null);
   if(!rec||rec.kind!=='record')return null;
   let r=rec;while(r.next)r=r.next;
-  r.next={kind:'rest',seconds:sec};return rec;
+  r.next={kind:'rest',seconds:sec};
+  if(/\d|минут/.test(after)){
+   const more=rest(after,norm(after,h),' '+norm(after,h)+' ',ctx,h,r.exerciseId)||h.parseRest(after,h.named(after)?null:r.exerciseId);
+   if(more?.kind==='record'&&more.exerciseId)return h.chained(rec,more);
+  }
+  return rec;
  }
  if(!alone&&/ (трениров\S*|добав\S*|начн\S*|начин\S*|запус\S*|созда\S*|собер\S*|запланир\S*) /.test(' '+hn+' '))return null;   // запуск тренировки — plan()
  return {kind:'rest',seconds:sec,exerciseId:h.exerciseIn(s)};
