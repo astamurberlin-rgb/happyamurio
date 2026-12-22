@@ -996,11 +996,13 @@ function make(env){
     var A=env.dates[g.a].slice(0,7),Z=env.dates[g.b].slice(0,7);
     /* период начался не с 1-го: месяц назван не целиком — пишем даты («26 февраля – 31 марта»), иначе «февраль» прочтётся как весь месяц */
     if(cut(g)) return rangeText(g.a,g.b);
+    /* текущий месяц ещё идёт — тоже даты: «1–22 декабря», а не «Декабрь пока» (Астамур, 22.12.2026) */
+    if(ongoing(g,false)) return rangeText(g.a,g.b);
     return A===Z?monthName(A,true):monthName(A,true)+'–'+monthName(Z,false);
   }
   /* кусок по месяцам начинается не с 1-го числа и это не первая запись дневника: месяц взят не целиком */
   function cut(g){return env.dates[g.a].slice(8)!=='01'&&g.a>0}
-  /* «пока» у куска, который ещё идёт: текущий месяц или неделя, в которых сегодня не последний день */
+  /* кусок ещё идёт: текущий месяц или неделя, в которых сегодня не последний день; у недели бот пишет «пока», у месяца — даты */
   function ongoing(g,weeks){
     if(env.dates[g.b]!==env.today) return false;
     if(weeks) return (new Date(env.today+'T00:00:00Z').getUTCDay())!==0;
@@ -1042,7 +1044,7 @@ function make(env){
       out.push((period.kind==='all'?'Шкала ':cap(sp.label)+' шкала ')+qn(m.t)+' '+sc.whenLong+' '+verb+'.');
     }
     /* один кусок на весь период: строка повторила бы первую */
-    if(gs.length>1||!ks.length) gs.forEach(function(g){var w=k(g),lab=bucketLabel(null,bk.weeks,g)+(ongoing(g,bk.weeks)?' пока':'');
+    if(gs.length>1||!ks.length) gs.forEach(function(g){var w=k(g),lab=bucketLabel(null,bk.weeks,g)+(bk.weeks&&ongoing(g,true)?' пока':'');
       out.push(lab+': '+(w==null?(g.n>1?'оценок мало':(g.v.length?'оценок '+g.v.length+', мало':'оценок нет')):(g.n>1?'около ':'')+qn(C.wordAt(m,w)))+'.')});
     if(ks.length) out.push(TEXT.warn);
     var b=[];if(period.kind!=='all') b.push(btn('За всё время',{ask:'trend',mk:mk,sk:sk,period:{kind:'all'}}));
@@ -1064,7 +1066,9 @@ function make(env){
     squeeze(gs,function(x,z){return lv(x)===lv(z)&&(x.on>0)===(z.on>0)},function(x,z){return Math.abs(lv(x)-lv(z))},join);
     var per=bk.weeks?'по неделям':'по месяцам',head=(tag?'Отметка ':'Занятие ')+qn(f.name)+(period.kind==='all'?'':', '+sp.label)+', '+per+'.';
     if(lead.length){
-      var ls=lead.map(function(g){return MONIN[+env.dates[g.a].slice(5,7)-1]});
+      /* год, если он не текущий, стоит один раз, у последнего месяца этого года: «в ноябре и декабре 2025» (Астамур, 22.12.2026) */
+      var ls=lead.map(function(g,i){var d=env.dates[g.a],y=d.slice(0,4),nx=lead[i+1]&&env.dates[lead[i+1].a].slice(0,4);
+        return MONIN[+d.slice(5,7)-1]+(y!==env.today.slice(0,4)&&y!==nx?' '+y:'')});
       head=(tag?'Отметки ':'Время занятия ')+qn(f.name)+' '+(bk.weeks||cut(lead[0])?rangeText(lead[0].a,lead[lead.length-1].b):ls.length===1?'в '+ls[0]:'в '+ls.slice(0,-1).join(', ')+' и '+ls[ls.length-1])+' '+(tag?'не было.':'не записано.');
     }
     /* один кусок на весь период и без пустого начала: одна строка, без повтора по неделям или месяцам */
@@ -1074,7 +1078,7 @@ function make(env){
       gs=[]}
     else out.push(head);
     var first=true;
-    gs.forEach(function(g){var lab=bucketLabel(null,bk.weeks,g)+(ongoing(g,bk.weeks)?' пока':'');
+    gs.forEach(function(g){var lab=bucketLabel(null,bk.weeks,g)+(bk.weeks&&ongoing(g,true)?' пока':'');
       var t;
       if(!g.on) t=tag?'не стояла':'не записано';
       else if(tag){var r=g.n>1?C.rate(g.on,g.kn):null;t=(r?r+', '+C.days(g.on):first?C.days(g.on):g.on)+' из '+g.kn+(first?' с записями':'');first=false}
