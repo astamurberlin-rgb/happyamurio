@@ -4137,7 +4137,9 @@ var MealBot=(function(){
     var o=q.o, hit=q.hit||[], grp=q.grp, L=nutrList();
     if(typeof jrCompute!=='function'||typeof JR_N==='undefined') return null;
     if(BLS_ST!=='ok'){ try{ blsLoad() }catch(x){} return p('Загружаю базу продуктов, без неё не посчитать. Спроси ещё раз через пару секунд.') }
-    var r=nutrPeriod(o,q.sum||q.today), d=jrCompute(r), part=false;
+    var r=nutrPeriod(o,q.sum||q.today), three=q.kind==='gap'&&r.def&&hit.length&&hit.length<5?nutrThree(q,hit):null;
+    if(three) return three;
+    var d=jrCompute(r), part=false;
     if((!d||d.empty)&&(r.def||r.many)){   // полных дней нет — считаю вместе с сегодняшним
       var now=nutrToday(), dt=jrCompute(now);
       if(dt&&!dt.empty){ d=dt; r=r.def?now:{a:now.a,b:now.b,head:r.head,many:r.many}; part=true }
@@ -4209,6 +4211,40 @@ var MealBot=(function(){
       return p(head+' сравнить с нормой можно только: '+all.map(function(x){ return esc(cmpLow(x.e.title))+' '+Math.round(x.pct)+' %' }).join(', ')+'.')+fewP+tail() }
     if(!low.length){ all.forEach(function(x){ used(x.m,x.e.id) }); return p(head+' по главным веществам'+(grp==='vit'?' (витаминам)':grp==='min'?' (минералам)':'')+' всё не меньше 70 % нормы.')+fewP+tail() }
     return p(head+' меньше всего от нормы:')+low.map(function(x){ var from=nutrSources(x.e,x.m.u,2); return p(line(x))+(from?'<p class="mbSum">'+from+'</p>':'') }).join('')+fewP+tail();
+  }
+  /* «хватает ли мне железа?» без срока — сегодня и в среднем за 7 и 30 дней, без перечня съеденного (Астамур 22.12.2026).
+     Средние — по дням с записями, без сегодняшнего: он не закончен и стоит отдельно. */
+  function nutrThree(q,hit){
+    var t=todayISO(), at=function(n){ return jrIsoAdd(t,n) }, ok=function(d){ return d&&!d.empty?d:null };
+    var met=hit.map(function(e){ return {e:e,m:e.dayOnly?null:nutrMeta(e.id)} }); if(met.some(function(x){ return !x.m||!x.m.norm||x.m.lim })) return null;
+    var now=ok(jrCompute({a:t,b:t})), w=ok(jrCompute({a:at(-7),b:at(-1)})), mo=ok(jrCompute({a:at(-30),b:at(-1)}));
+    if(!now&&!mo) return p('В дневнике пока ничего не записано: за сегодня и последние 30 дней записей нет.');
+    var src=[], ids=[], days=function(d){ return 'дней с записями: '+d.days };
+    var html=met.map(function(x){
+      var e=x.e, m=x.m, g=function(d){ return d?nutrGot(d,e.id):null }, a=g(now), b=g(w), c=g(mo);
+      var pct=function(v){ return Math.round(v/m.norm*100)+'\u00a0%' }, unit='\u00a0'+m.u, none='нет данных в базе';
+      var s='<b>'+esc(e.title)+'</b>: сегодня '+(a&&a.v!=null?nutrNum(a.v)+unit+' из '+fmt(m.norm)+unit+' ('+pct(a.v)+(m.own?' твоей цели':'')+', день ещё не закончен)':(a?none:'пока ничего не записано')+', '+(m.own?'твоя цель ':'норма ')+fmt(m.norm)+unit)+'. ';
+      var avg=function(d,k){ return k.v==null?none+' ('+days(d)+')':nutrNum(k.v)+unit+' ('+pct(k.v)+', '+days(d)+')' };
+      if(b&&c&&mo.days>w.days) s+='В среднем за 7 дней — '+avg(w,b)+', за 30 дней — '+avg(mo,c)+'.';
+      else if(b) s+='В среднем за 7 дней — '+avg(w,b)+'. Более ранних записей за 30 дней нет.';
+      else if(c) s+='За прошлые 7 дней записей нет, в среднем за 30 дней — '+avg(mo,c)+'.';
+      else s+='За прошлые 30 дней записей нет.';
+      if(!m.own&&m.src){ if(src.indexOf(m.src)<0) src.push(m.src); if(ids.indexOf(e.id)<0) ids.push(e.id) }
+      var gap=[a,b,c].filter(function(k){ return k&&k.v!=null&&k.miss>=0.05 }).sort(function(k,l){ return l.miss-k.miss })[0];
+      if(gap) s+=' У части еды в базе нет данных'+(gap.who.length?' ('+esc(gap.who.slice(0,3).join(', '))+(gap.who.length>3?' и др.':'')+')':'')+', так что на самом деле больше.';
+      var full=[a,b,c].every(function(k){ return !k||k.v!=null&&k.v>=m.norm }), from=full?'':nutrFrom(e);
+      return p(s)+(from?'<p class="mbSum">Где много: '+from+'.</p>':'');
+    }).join('');
+    QSET=hit.length===1?{kind:'dayQuestion',nutr:1,base:'сколько '+hit[0].gen,day:'',norm:ids.length?ids:undefined}:null;
+    return html+(q.body?'<p class="mlHint">Дневник показывает только еду. Хватает ли вещества организму, видно по анализам, с этим лучше к врачу.</p>':'')+
+      '<p class="mlHint">'+(w||mo?'Средние — без сегодняшнего дня. ':'')+'Это справка из дневника и базы, в дневник ничего не записал.'+(ids.length?normTail(src):'')+'</p>';
+  }
+  /* «печень говяжья, семена тыквы, овсяные хлопья» — короткие названия без чисел */
+  function nutrFrom(e){
+    var all=[], out=[]; e.sources.forEach(function(code){ var v=BLS_BY[code]?nutrSrcVal(code,e.id):null; if(!(v>0)) return;
+      var nm=blsName(code).split(/[,(]/)[0].replace(/\s+зрел\S+/,'').trim(); all.push([v,nm.charAt(0).toLowerCase()+nm.slice(1)]) });
+    all.slice(0,4).sort(function(a,b){ return b[0]-a[0] }).forEach(function(x){ if(x[1]&&out.indexOf(x[1])<0) out.push(x[1]) });
+    return esc(out.slice(0,3).join(', '));
   }
   function rvDayWord(n){ return n%10===1&&n%100!==11?'день':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'дня':'дней' }
   /* «откуда эта норма» после ответа о веществах — источник этой нормы, а не калорий (Астамур 22.12.2026) */
