@@ -72,10 +72,10 @@ function day(food,key,readBls){
 }
 function row(values,key){return values?fin(calc(key,function(k){return fin(values[k])},{})):null}
 
-var HOW={b3ne:'ниацин и триптофан вместе',b3:'без ниацина из триптофана',salt:'натрий × 2,5',na:'соль ÷ 2,5',n3:'сумма ALA, EPA, DPA и DHA',ala3:'18:3 без разделения',vA:'из каротина',phst:'сумма известных',isof:'сумма известных',lut:'лютеин и зеаксантин вместе'};
+var HOW={b3ne:'ниацин и триптофан вместе',b3:'без ниацина из триптофана',ret:'витамин A без каротина',salt:'натрий × 2,5',na:'соль ÷ 2,5',n3:'сумма ALA, EPA, DPA и DHA',ala3:'18:3 без разделения',vA:'из каротина',phst:'сумма известных',isof:'сумма известных',lut:'лютеин и зеаксантин вместе'};
 function card(food,key,readBls){
  var t=food?P().value(food,key,readBls):null;if(t!=null||!HOW[key])return {v:t,how:''};
- var f=P().fieldFor(food,key);if(f&&f.status==='not_detected')return {v:null,how:''};
+ var f=P().fieldFor(food,key);if(f&&f.status==='not_detected'||key==='b3ne'&&P().value(food,'trp',readBls)==null)return {v:null,how:''};   // эквивалент без триптофана в таблице — «нет данных»
  var v=day(food,key,readBls);return {v:v,how:v==null?'':HOW[key]};
 }
 
@@ -85,7 +85,7 @@ function gives(id){var x=GIVES[id];return x?{to:x[0],k:x[1],u:x[2]}:null}
 /* Пояснения: по одному-два коротких предложения, без совета. Пересчёт назван вместе с тем, кто его даёт */
 var WHY={
  vA:'Готовый витамин A — это ретинол. Бета-каротин — другое вещество: организм сам делает из него витамин A, в среднем 1 мкг из 6 (счёт EFSA).',
- vD:'D3 и D2 — две формы витамина D. В норму идут обе.',
+ vD:'D3 и D2 — две формы витамина D, в норму идут обе. Часть таблиц пишет их одним числом.',
  vE:'Норма дана для альфа-токоферола. Другие токоферолы похожи, но витамин E не заменяют.',
  vK:'Норма дана для K1. K2 — другая форма, своей нормы у неё нет. Часть таблиц пишет K1 и K2 одним числом.',
  b3ne:'Ниацин — это сам B3. Триптофан — аминокислота из белка: организм делает из неё ниацин, 1 мг из 60 (счёт EFSA).',

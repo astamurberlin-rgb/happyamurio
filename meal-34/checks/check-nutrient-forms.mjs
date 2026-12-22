@@ -59,7 +59,7 @@ const share={usda:{vA:88,vE:71,vK:64,b9:87,b3ne:94,n3:70},mext:{vA:91,vE:90,vD:9
 for(const [s,o] of Object.entries(share)){const fs=L.filter(f=>f.id.startsWith(s+':')&&f.composition);assert.ok(fs.length>2000,s+' '+fs.length);
  for(const [k,min] of Object.entries(o)){const p=100*fs.filter(f=>N.day(f,k)!=null).length/fs.length;assert.ok(p>=min,s+' '+k+': '+p.toFixed(1)+' %, ждали не меньше '+min)}}
 // 11. Карточка: число таблицы без пометки, посчитанное — с тем, из чего оно
-assert.deepEqual({...N.card(food('usda:170393'),'vA',read)},{v:835,how:''});assert.equal(N.card(food('usda:171075'),'b3ne',read).how,'ниацин и триптофан вместе');assert.equal(N.card(food('ciqual:20009'),'vD2',read).how,'');
+assert.deepEqual({...N.card(food('usda:170393'),'vA',read)},{v:835,how:''});assert.equal(N.card(food('usda:171075'),'b3ne',read).how,'ниацин и триптофан вместе');assert.equal(N.card(food('ciqual:20009'),'b3ne',read).v,null,'без триптофана эквивалент в карточке — «нет данных»');
 for(const id of ['vA','vD','vE','vK','b3ne','b9','epadha','ala3'])assert.ok(N.why(id).length>20&&N.why(id).length<190,'пояснение '+id);
 
 // 12. Журнал: каждая строка стоит один раз — в группе, под своим веществом, в свёрнутом списке или внутри другой строки

@@ -2667,12 +2667,14 @@ var MealBot=(function(){
      Вещество — из списка веществ Meal (substances.js), значение — из карточки продукта (как на экране продукта).
      Тема «состав продукта», ступень 1 (Астамур 22.11.2026). В дневник ничего не идёт. */
   var SUB_STEM=[[/^(калори|ккал|энерги|калорийн)/,'kcal'],[/^(белк|белок|протеин)/,'prot'],[/^жир/,'fat'],[/^углевод/,'carb'],
-    [/^сахар(?:а|ов|у|ом|е|ы)?$/,'sug'],[/^клетчат/,'fib'],[/^(соль|соли|солей)$/,'salt'],[/^вод[аыу]$/,'water'],[/^алкогол/,'alc'],[/^кофеин/,'caf']];
+    [/^сахар(?:а|ов|у|ом|е|ы)?$/,'sug'],[/^клетчат/,'fib'],[/^(соль|соли|солей)$/,'salt'],[/^вод[аыу]$/,'water'],[/^алкогол/,'alc'],[/^кофеин/,'caf'],
+    [/^(?:бета-?)?каротин(?!оид)/,'bcar'],[/^ретинол/,'ret'],[/^ликопин/,'lyc'],[/^триптофан/,'trp']];   // формы витаминов и то, из чего они получаются (22.12.2026)
   var VIT_LETTER={'а':'A','a':'A','б':'B','b':'B','с':'C','ц':'C','c':'C','д':'D','d':'D','е':'E','e':'E','к':'K','k':'K'};
   function substanceOf(words){
     var w=String(words||'').replace(/[?!.,]+/g,' ').replace(/\s+/g,' ').trim(); if(!w) return null;
     var ws=w.split(' ');
     if(/^б12$/.test(w)) w='витамин b12';
+    if(/^бета[\s-]+каротин\S*$/.test(w)) return 'bcar';
     if(ws.length===1){ var hit=SUB_STEM.filter(function(s){ return s[0].test(ws[0]) })[0]; if(hit) return hit[1] }
     var HS=typeof HappySubstances!=='undefined'?HappySubstances:null; if(!HS) return null;
     /* «витамина с», «витамин д3» → «Витамин C», «Витамин D» */
@@ -2703,6 +2705,53 @@ var MealBot=(function(){
     var M={kcal:'k',prot:'p',fat:'f',carb:'c'}; return M[key]&&typeof f[M[key]]==='number'?f[M[key]]:null;
   }
   function subAmount(v,unit){ return fmt(v)+' '+unit }
+  /* число для человека, как в карточке продукта: из таблицы, а готового нет — посчитанное из форм (nutrient-forms.js) */
+  function subCard(f,key){ return window.MealForms?MealForms.card(f,key,typeof blsVal==='function'?blsVal:null).v:subVal(f,key) }
+  /* число в счёте нормы, как в журнале: каротин и триптофан уже пересчитаны */
+  function formVal(f,key){ return window.MealForms?MealForms.day(f,key,typeof blsVal==='function'?blsVal:null):subVal(f,key) }
+  /* Короткое пояснение о формах после числа (Астамур 22.12.2026: «объяснить человеку коротко про эквиваленты, а не просто выдавать их за один витамин»).
+     get(ключ) — сколько формы в еде за день или в порции, v — число ответа, low — меньше нормы, food — ответ о продукте. Тексты — nutrient_forms словаря. */
+  function formT(k,o){ return actT(((window.HappyMealSpeechData||{}).nutrient_forms||{})[k],o||{}) }
+  function formShare(x){ return x>=0.97?'Всё это':x>=0.8?'Почти всё это':x>=0.5?'Больше половины':'Часть' }
+  function formSay(id,get,v,low,food){
+    var M=window.MealForms; if(!M||!(v>0)) return '';
+    function q(k){ var x=null; try{ x=get(k) }catch(e){} return x>0?x:0 }
+    function to(k){ return q(k)*M.gives(k).k }
+    var x, r;
+    if(id==='vA'){
+      var b=to('bcar'), o=to('acar')+to('bcry')+to('carx'), norm=food?q('vA'):v; r=q('ret'); x=b+o;
+      if(x<norm*0.1) return food&&r>=norm*0.9?formT('ret'):'';
+      if(food) return formT('vA_food',{share:formShare(x/norm)})+(norm-v>=Math.max(1,v*0.02)?' '+formT('vA_norm',{x:nutrNum(norm)}):'');
+      var list=[['vA_bcar',b],['vA_other',o],['vA_ret',r]].filter(function(y){ return y[1]>=Math.max(1,v*0.02) }).map(function(y){ return formT(y[0],{x:nutrNum(y[1])}) });
+      return formT('vA',{share:formShare(x/v),list:list.join(', ')});
+    }
+    if(id==='bcar'){ x=to('bcar'); if(x<1) return ''; var a=q('vA'), m=food?null:nutrMeta('vA'); return m&&m.norm&&a?formT('bcar',{x:nutrNum(x),a:nutrNum(a),n:fmt(m.norm)}):formT('bcar_food',{x:nutrNum(x)}) }
+    if(id==='b3ne'){ r=q('b3'); x=v-r; return r&&x>=Math.max(0.05,v*0.03)?formT('b3ne',{x:nutrNum(r),t:nutrNum(x)}):'' }
+    if(id==='vD'){ x=q('vD2'); return x>=0.1?formT('vD',{x:nutrNum(x)}):'' }
+    if(id==='vE'){ x=q('gtoc'); return low&&x>=1?formT('vE',{x:nutrNum(x)}):'' }
+    if(id==='vK'){ x=q('vK2'); return x>=1?formT('vK',{x:nutrNum(x)}):food?'':formT('vK_solo') }
+    if(id==='b9'){ x=q('fola'); return x>=5?formT('b9',{x:nutrNum(x)}):'' }
+    if(id==='epadha'){ x=q('ala3'); return low&&x>=0.1?formT('epadha',{x:nutrNum(x)}):'' }
+    if(id==='ala3') return food?formT('ala3'):'';
+    if(id==='n3') return food&&q('ala3')>=v*0.8?'Это растительная омега-3. '+formT('ala3'):'';
+    return '';
+  }
+  /* «хватает ли мне омега-3»: у растительной и у рыбной свои нормы — почему их две, одной строкой под обеими */
+  function omegaTwo(hit){ var ids=hit.map(function(e){ return e.id }); return ids.indexOf('ala3')>=0&&ids.indexOf('epadha')>=0?p(esc(formT('omega_two'))):'' }
+  /* Вопросы о самих формах: «бета-каротин это витамин A?», «чем отличается D2 от D3», «льняное масло заменит рыбу по омега-3?»,
+     «398 % витамина A — это не много?». Слова и тексты — nutrient_form_topics словаря; число за сегодня — из дневника, если оно есть. */
+  function formAsk(raw){
+    var C=(window.HappyMealSpeechData||{}).nutrient_form_topics; if(!C) return null;
+    var o=nrm(raw).trim().replace(/[?!.,…\s]+$/,'').replace(/[,?!:«»"()—–]/g,' ').replace(/\s+/g,' ').trim(), has=function(s){ return actRx(s).test(o) };
+    if(!o||has(C.not)) return null;
+    var T=C.topics.filter(function(t){ return has(t.ask||C.ask)&&!(t.not&&has(t.not))&&t.all.every(has)&&(!t.any||t.any.some(has)) })[0]; if(!T) return null;
+    var add='', d=null; if(T.today&&BLS_ST==='ok'&&typeof jrCompute==='function'){ try{ d=jrCompute({a:todayISO(),b:todayISO()}) }catch(x){} }
+    if(d&&!d.empty&&window.MealForms){
+      var v=d.v, at=function(k){ return (v[k]||0)*MealForms.gives(k).k }, n={ret:v.ret,caro:at('bcar')+at('acar')+at('bcry')+at('carx'),b3:v.b3,trp:v.b3!=null&&v.b3ne!=null?v.b3ne-v.b3:null}, need=(T.today.match(/\{(\w+)\}/g)||[]).map(function(k){ return k.slice(1,-1) });
+      if(need.every(function(k){ return n[k]>=1 })){ need.forEach(function(k){ n[k]=nutrNum(n[k]) }); add=actT(T.today,n) }
+    }
+    return p(esc(actT(T.text,{today:add})))+'<p class="mlHint">Это справка, в дневник ничего не записал.</p>';
+  }
   /* продукт в вопросе не узнан однозначно: ничего не записываем и в недостающее не кладём */
   /* продукт есть в платном каталоге, который человек не купил: сказать об этом и дать кнопку «Открыть» (17.12.2026, Астамур: «надо было мне сказать»).
      Покупку бот не делает — только открывает каталог. Названия — из витрины магазина (catalog-preview.js), состав без покупки не показываем */
@@ -2751,13 +2800,15 @@ var MealBot=(function(){
     var HINT='<p class="mlHint">Это справка из базы. В дневник ничего не записал.</p>';
     if(key&&key!=='all'&&['kcal','prot','fat','carb'].indexOf(key)<0){
       var sx=typeof HappySubstances!=='undefined'?HappySubstances.get(key):null; if(!sx) return null;
-      /* B3 (Астамур 24.11.2026): ниацин и ниациновый эквивалент — разные показатели; у продукта — тот, что есть в его базе, оба — двумя строками */
-      if(key==='b3'){ var b3=[['b3','ниацин'],['b3ne','ниациновый эквивалент']].map(function(x){ var y=subVal(f,x[0]); return y==null?null:x[1]+' <b>'+subAmount(y*g/100,x[0]==='b3ne'?'мг НЭ':'мг')+'</b>' }).filter(Boolean);
-        if(!b3.length) return p(name+': витамин B3 — в базе нет данных для этого продукта.')+HINT;
-        return p(name+': витамин B3 — '+b3.join('; '))+HINT }
-      var v=subVal(f,key), lab=sx.title.replace(/,\s*всего$/,''); if(!/^[A-Z]\d/.test(lab)) lab=lab.charAt(0).toLowerCase()+lab.slice(1);
+      /* B3 одним ответом (Астамур 22.12.2026): сколько готового ниацина и сколько организм делает из триптофана; триптофана в базе нет — только ниацин */
+      var part=function(k){ var y=formVal(f,k); return y==null?null:y*g/100 };
+      if(key==='b3'||key==='b3ne'){ var ready=part('b3'), whole=subCard(f,'b3ne'); whole=whole==null?null:whole*g/100;
+        if(ready==null&&whole==null) return p(name+': витамин B3 — в базе нет данных для этого продукта.')+HINT;
+        return p(name+': витамин B3 <b>'+subAmount(whole==null?ready:whole,'мг')+'</b>.')+p(esc(whole==null?formT('b3_only'):formSay('b3ne',part,whole)))+HINT }
+      var v=subCard(f,key), lab=sx.title.replace(/,\s*всего$/,''); if(!/^[A-Z]\d/.test(lab)) lab=lab.charAt(0).toLowerCase()+lab.slice(1);
       if(v==null) return p(name+': '+esc(lab)+' — в базе нет данных для этого продукта.')+HINT;
-      return p(name+': '+esc(lab)+' <b>'+subAmount(v*g/100,sx.unit)+'</b>')+HINT;
+      var fn=formSay(key,part,v*g/100,true,true);
+      return p(name+': '+esc(lab)+' <b>'+subAmount(v*g/100,sx.unit)+'</b>')+(fn?p(esc(fn)):'')+HINT;
     }
     if(portionGrams&&key&&key!=='all'){
       var macro={kcal:['калории','ккал'],prot:['белок','г'],fat:['жир','г'],carb:['углеводы','г']}[key];
@@ -2888,6 +2939,7 @@ var MealBot=(function(){
   }
   function nutrSrcVal(code,id){
     if(id==='p') return blsVal(code,'prot'); if(id==='fib') return blsVal(code,'fib');
+    if(window.MealForms&&/^(?:vA|bcar|b3ne)$/.test(id)) return MealForms.day({id:'bls:'+code,b:code},id,blsVal);   // рядом стоит норма — число в её счёте
     var k=typeof JR_BLS!=='undefined'?JR_BLS[nutrJr(id)]:null; if(!k) return null;
     if(Array.isArray(k)){ var s=null; k.forEach(function(x){ var v=blsVal(code,x); if(v!=null) s=(s||0)+v }); return s }
     return blsVal(code,k);
@@ -2923,6 +2975,7 @@ var MealBot=(function(){
       if(d&&!d.empty){ var got=nutrGot(d,e.id), v=got.v, miss=got.miss, wd=curDate===todayISO()?'Сегодня':'За этот день';
         if(v!=null) t+=' '+wd+' по дневнику у тебя '+nutrNum(v)+' '+esc(m.u)+(m.norm?' ('+Math.round(v/m.norm*100)+' %)':'')+(miss>=0.05?', но у части еды нет данных — на самом деле больше':'')+'.' } }
     if(off) return h;
+    var wf=formT('where_'+e.id); if(wf) h+=p(esc(wf));
     if(n>top) h+='<p class="mlHint">В моём списке для '+esc(e.gen)+' пока '+top+' '+esc(whereProd(top))+'.</p>';
     if(n>0) h+='<p class="mlHint">Это обычные продукты, а не верх всей базы: там первыми идут сушёные приправы, которые столько не едят.</p>';
     return h+(t?p(t.trim()):'');
@@ -2947,6 +3000,8 @@ var MealBot=(function(){
     /* «много ли железа в гречке», «есть ли железо в гречке» — как «сколько железа в гречке» */
     var ml=o.match(/^(?:а\s+)?(?:много|мало|есть)\s+ли\s+(.+?)\s+(?:содержится\s+|есть\s+)?во?\s+(.+)$/);
     if(ml){ var mk=substanceOf(ml[1]); if(!mk) return null; var pi=productInfo(ml[2],mk); return pi||notSure(ml[2]) }
+    /* «в моркови есть витамин A?», «в печени много железа?» — то же, слова наоборот (22.12.2026) */
+    var mr=o.match(/^(?:а\s+)?во?\s+(?!как(?:их|ом|ой|ую)\s|ч[её]м\s)(.+?)\s+(?:много|мало|есть|содержится)\s+(?:ли\s+)?(.+)$/), rk=mr&&substanceOf(mr[2]), ri=rk&&productInfo(mr[1],rk); if(ri) return ri;
     if(R.not&&R.not.test(o)) return null;
     if(!R.ask.test(o)||!R.rich||!R.rich.test(o)) return null;
     var strong=R.strong&&R.strong.test(o), HINT='<p class="mlHint">В дневник ничего не записал.</p>';
@@ -3010,7 +3065,7 @@ var MealBot=(function(){
   }
   var CMP_SHEET={vit:1,min:1,vm:1,full:1};
   /* калории и БЖУ — как остальные вещества: пустое в базе — «нет данных», а не 0 («в суши по базе 0 углеводов» было неправдой) */
-  function cmpVal(pf,key){ return subVal(pf.f,key) }
+  function cmpVal(pf,key){ return key==='vA'?formVal(pf.f,key):subCard(pf.f,key) }   // витамин A у баз в разном счёте — сравниваю в счёте нормы (22.12.2026)
   function cmpMeta(key){
     if(CMP_MAC[key]) return {title:CMP_MAC[key][1],unit:CMP_MAC[key][2]};
     var sx=typeof HappySubstances!=='undefined'?HappySubstances.get(key):null; if(!sx) return null;
@@ -3085,9 +3140,9 @@ var MealBot=(function(){
     if(no.length) h+='<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>';
     return h+CMP_HINT;
   }
-  /* формы одного вещества — каждая своей строкой, не складываем (задание дизайна 05.12.2026): ниацин и ниациновый эквивалент — всегда обе;
-     у витамина A и фолата формы — только если число есть хотя бы у одного продукта */
-  var CMP_FORMS={b3:['b3','b3ne'],vA:['vA','vArae','ret'],b9:['b9','fdfe','ffood','fola']};
+  /* формы одного вещества — каждая своей строкой после итога (05.12.2026, 22.12.2026): ниацин и ниациновый эквивалент — всегда обе;
+     у витамина A и фолата формы — только если число есть хотя бы у одного продукта. Под строками — что это за формы */
+  var CMP_FORMS={b3:['b3','b3ne'],vA:['vA','ret','bcar'],b9:['b9','ffood','fola']};
   function cmpForms(list,key,less){
     var h='', no=false;
     CMP_FORMS[key].forEach(function(k,i){
@@ -3096,6 +3151,7 @@ var MealBot=(function(){
       var one=cmpOne(list,k,less,true); if(!one) return; h+=one; if(v.some(function(x){ return x==null })) no=true;
     });
     if(!h) return null;
+    var cf=formT('cmp_'+key); if(cf) h+='<p class="mlHint">'+esc(cf)+'</p>';
     return h+(no?'<p class="mlHint">«Нет данных» — в базе этого показателя у продукта нет; это не ноль.</p>':'')+CMP_HINT;
   }
   /* таблица: калории, БЖУ, клетчатка (+ названное вещество); значок «Поделиться» — CSV */
@@ -3125,7 +3181,7 @@ var MealBot=(function(){
   /* Полный состав, витамины, минералы — таблица на отдельном листе (решение Астамура 05.12.2026, лист — compare-sheet.js):
      в чате строка итога и чипы «Открыть таблицу» и «Поделиться». Строка вещества — только если число есть хотя бы у одного продукта
      (числа — из источника самого продукта, ничего не подставляем); формы витаминов — своими строками после основного. */
-  var CMP_PARENT={vArae:'vA',ret:'vA',vD2:'vD',vD3:'vD',atoc:'vE',btoc:'vE',gtoc:'vE',dtoc:'vE',at3:'vE',bt3:'vE',gt3:'vE',dt3:'vE',vK1:'vK',vK2:'vK',vKd:'vK',fdfe:'b9',ffood:'b9',fola:'b9'};
+  var CMP_PARENT={ret:'vA',vD2:'vD',vD3:'vD',btoc:'vE',gtoc:'vE',dtoc:'vE',at3:'vE',bt3:'vE',gt3:'vE',dt3:'vE',vK1:'vK',vK2:'vK',vKd:'vK',ffood:'b9',fola:'b9'};
   function cmpSheetKeys(grp){
     var HS=typeof HappySubstances!=='undefined'?HappySubstances:null; if(!HS) return [];
     if(grp==='main') return ['kcal','prot','fat','sfa','carb','sug','fib','salt'];
@@ -4167,6 +4223,8 @@ var MealBot=(function(){
       if(x.miss>=0.05) s+='. Нет данных у '+Math.round(x.miss*100)+' % еды'+(x.who.length?' ('+esc(x.who.slice(0,3).join(', '))+(x.who.length>3?' и др.':'')+')':'')+' — на самом деле больше';
       return s+'.';
     }
+    /* что из этого — формы и эквиваленты: своим абзацем под числом */
+    function forms(x){ var fs=omegaTwo(hit)?'':formSay(x.e.id,function(k){ return d.v[k] },x.v,x.pct==null||x.pct<100); return fs?p(esc(fs)):'' }
     /* вещество из nutrient_day_only: без доли «нет данных у N % еды», см. nutrDayOnly */
     function lineX(x){
       var s='<b>'+esc(x.e.title)+'</b>: ', c=nutrCover(r,x.e), one=c.names.length===1,
@@ -4201,8 +4259,8 @@ var MealBot=(function(){
         '<p class="mlHint">У витаминов и минералов норма — это сколько нужно, а не потолок, поэтому их здесь нет.</p>'+tail();
     }
     if(hit.length){
-      var rows=hit.map(row).filter(Boolean); if(!rows.length) return null;
-      return p(head+':')+rows.map(function(x){ if(x.e.dayOnly) return p(lineX(x)); var from=x.pct!=null&&x.pct<100&&rows.length<4?nutrSources(x.e,x.m.u,3):''; return p(line(x))+(from?'<p class="mbSum">'+from+'</p>':'') }).join('')+tail();
+      var rows=hit.map(row).filter(Boolean), two=omegaTwo(hit); if(!rows.length) return null;
+      return p(head+':')+rows.map(function(x){ if(x.e.dayOnly) return p(lineX(x)); var from=x.pct!=null&&x.pct<100&&rows.length<4?nutrSources(x.e,x.m.u,3):''; return p(line(x))+forms(x)+(from?'<p class="mbSum">'+from+'</p>':'') }).join('')+two+tail();
     }
     var every=L.filter(function(e){ return !grp||e.group===grp }).map(row).filter(function(x){ return x&&x.m.norm&&!x.m.lim }), few=every.filter(function(x){ return x.pct==null||x.miss>=0.3 }), all=every.filter(function(x){ return few.indexOf(x)<0 });
     if(!all.length) return p('Посчитать не из чего: у записей '+(r.word==='сегодня'?'за сегодня ':'')+'нет данных о составе.')+tail();
@@ -4210,7 +4268,7 @@ var MealBot=(function(){
     if(!low.length&&few.length>all.length){ all.forEach(function(x){ used(x.m,x.e.id) });
       return p(head+' сравнить с нормой можно только: '+all.map(function(x){ return esc(cmpLow(x.e.title))+' '+Math.round(x.pct)+' %' }).join(', ')+'.')+fewP+tail() }
     if(!low.length){ all.forEach(function(x){ used(x.m,x.e.id) }); return p(head+' по главным веществам'+(grp==='vit'?' (витаминам)':grp==='min'?' (минералам)':'')+' всё не меньше 70 % нормы.')+fewP+tail() }
-    return p(head+' меньше всего от нормы:')+low.map(function(x){ var from=nutrSources(x.e,x.m.u,2); return p(line(x))+(from?'<p class="mbSum">'+from+'</p>':'') }).join('')+fewP+tail();
+    return p(head+' меньше всего от нормы:')+low.map(function(x){ var from=nutrSources(x.e,x.m.u,2); return p(line(x))+forms(x)+(from?'<p class="mbSum">'+from+'</p>':'') }).join('')+fewP+tail();
   }
   /* «хватает ли мне железа?» без срока — сегодня и в среднем за 7 и 30 дней, без перечня съеденного (Астамур 22.12.2026).
      Средние — по дням с записями, без сегодняшнего: он не закончен и стоит отдельно. */
@@ -4233,10 +4291,11 @@ var MealBot=(function(){
       var gap=[a,b,c].filter(function(k){ return k&&k.v!=null&&k.miss>=0.05 }).sort(function(k,l){ return l.miss-k.miss })[0];
       if(gap) s+=' У части еды в базе нет данных'+(gap.who.length?' ('+esc(gap.who.slice(0,3).join(', '))+(gap.who.length>3?' и др.':'')+')':'')+', так что на самом деле больше.';
       var full=[a,b,c].every(function(k){ return !k||k.v!=null&&k.v>=m.norm }), from=full?'':nutrFrom(e);
-      return p(s)+(from?'<p class="mbSum">Где много: '+from+'.</p>':'');
+      var both=omegaTwo(hit), fd=both?null:a&&a.v>0?now:b&&b.v>0?w:mo, fv=fd&&nutrGot(fd,e.id).v, fs=fd?formSay(e.id,function(k){ return fd.v[k] },fv,fv<m.norm):'';
+      return p(s)+(fs?p((/^v[KE]$/.test(e.id)?'':fd===now?'Сегодня ':'В среднем за '+(fd===w?7:30)+' дней ')+esc(/^v[KE]$/.test(e.id)?fs:fs.charAt(0).toLowerCase()+fs.slice(1))):'')+(from?'<p class="mbSum">Где много: '+from+'.</p>':'');
     }).join('');
     QSET=hit.length===1?{kind:'dayQuestion',nutr:1,base:'сколько '+hit[0].gen,day:'',norm:ids.length?ids:undefined}:null;
-    return html+(q.body?'<p class="mlHint">Дневник показывает только еду. Хватает ли вещества организму, видно по анализам, с этим лучше к врачу.</p>':'')+
+    return html+omegaTwo(hit)+(q.body?'<p class="mlHint">Дневник показывает только еду. Хватает ли вещества организму, видно по анализам, с этим лучше к врачу.</p>':'')+
       '<p class="mlHint">'+(w||mo?'Средние — без сегодняшнего дня. ':'')+'Это справка из дневника и базы, в дневник ничего не записал.'+(ids.length?normTail(src):'')+'</p>';
   }
   /* «печень говяжья, семена тыквы, овсяные хлопья» — короткие названия без чисел */
@@ -5533,6 +5592,8 @@ var MealBot=(function(){
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&typeof MealBotWhy!=='undefined'){ var wy=MealBotWhy.say(S,raw); if(wy) return wy }
     /* «чего не хватает в моём рационе», «хватает ли меди», «дефицит железа», «много ли я ем соли», «чего у меня больше нормы» — из дневника (22.12.2026) */
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var own=nutrOwn(raw), ownH=own&&nutrReply(own); if(ownH) return ownH }
+    /* «бета-каротин это витамин A?», «K1 и K2 одно и то же?», «льняное масло заменит рыбу по омега-3?» — что во что превращается (22.12.2026) */
+    if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){ var fa=formAsk(raw); if(fa) return fa }
     /* Meal · новые умения бота пачками (bot-more-*.js, решение Астамура 19.12.2026): модуль узнаёт свою фразу (match) и отвечает (run); не его — null, разбор идёт дальше */
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST&&window.MealBotMore){ for(var mi=0;mi<MealBotMore.length;mi++){ var md=MealBotMore[mi], ma=null; try{ ma=md.match(raw) }catch(e){ ma=null } if(!ma) continue; var mh=md.run(ma,chat,S,raw,MORE_API); if(mh) return mh+(S.pend.length?askHTML(S):'') } }
     if(m.kind!=='photo'&&!m.inbox&&!m.dry&&!NEST){
