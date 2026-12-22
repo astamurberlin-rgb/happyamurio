@@ -18,7 +18,7 @@ const PILOT_STEPS={4:'Отметить',8:'Сейчас · вяло',31:'Пос�
 // Набор --mywords: нажатия по номерам фраз (Астамур, схема личных слов 18–19.12.2026).
 const MYWORDS_STEPS={1:'Кветиапин',2:'Кветиапин',12:['Магний','>да'],14:'Нет',16:'Да'}, MYWORDS_UNDONE=[8];
 // Набор --advice: просьба о совете — общая справка (план, «Да» Астамура 22.12.2026). Нажатия по номерам фраз.
-const ADVICE_STEPS={1:'Шот кофе',10:'Тревога'};
+const ADVICE_STEPS={1:'Шот кофе',10:'Тревога',22:'Сравнить',24:'Завести «Алкоголь»',27:'Завести «Прогулка»'};
 const LINKS_STEPS=fs.existsSync(path.join(here,'links.steps.json'))?JSON.parse(fs.readFileSync(path.join(here,'links.steps.json'),'utf8')):{};
 const cases=JSON.parse(fs.readFileSync(path.join(here,'cases.json'),'utf8'));
 const expected=JSON.parse(fs.readFileSync(path.join(here,'expected.json'),'utf8'));
