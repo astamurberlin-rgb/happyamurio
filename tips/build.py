@@ -27,7 +27,7 @@ def embed(value):
 
 
 meta = data("meta.json")
-keep_m = ("model", "label", "short", "order", "usd", "cost")
+keep_m = ("model", "label", "short", "order", "usd", "cost", "usd_in", "usd_out")
 keep_v = ("task", "model", "label", "level", "word", "take", "basis")
 own_v = ("short", "cost")  # only where another version of the model stands in the card: its own name and price
 models = [{k: m[k] for k in keep_m} for m in data("models.json")]
