@@ -117,7 +117,7 @@ with sync_playwright() as p:
     ctx, page, ok = open_page(b)
     check("вход", ok)
     check("Amurio включён", page.evaluate("()=>typeof HaikuChat!=='undefined'"))
-    page.click("#mlMic")
+    page.click("#fab")
     wait_for(page, lambda: any(c["mode"] == "stt" for c in calls), 25, 200)
     stt = [c for c in calls if c["mode"] == "stt"]
     check("фраза ушла в Google одним куском", len(stt) == 1, len(stt))
@@ -145,7 +145,7 @@ with sync_playwright() as p:
     # 2 · Safari расслышал фразу целиком — Google не нужен
     calls.clear()
     ctx, page, ok = open_page(b, "window.__srPlan=[[1500,'творог',false],[3000,'творог 200 г',false],[3700,'творог 200 г',true]];")
-    page.click("#mlMic")
+    page.click("#fab")
     wait_for(page, lambda: page.evaluate(ITEMS), 20, 200)
     items = page.evaluate(ITEMS)
     out["items_safari"] = items
@@ -156,7 +156,7 @@ with sync_playwright() as p:
     # 3 · «Стоп» посреди фразы — ничего не уходит, слова по ходу речи не висят
     calls.clear()
     ctx, page, ok = open_page(b, "window.__srPlan=[[1200,'гречка',false]];")
-    page.click("#mlMic")
+    page.click("#fab")
     wait_for(page, lambda: page.evaluate("()=>D.msgs.some(m=>m.live)"), 10, 100)
     page.click("#mlMic")
     page.wait_for_timeout(3500)
