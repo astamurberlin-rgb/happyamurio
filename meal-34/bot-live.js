@@ -26,10 +26,10 @@ var MealBotLive=(function(){
     return s.trim();
   }
   function rules(list,t){
-    var hours=data().hours||{};
+    var hours=data().hours||{}, mins=data().mins||{};
     (list||[]).forEach(function(r){ if(r.when&&!rx(r.when).test(t)) return;
       /* {ч} — час цифрой: «ближе к двум» — «примерно в 2» */
-      t=/\{ч\}/.test(r.to)?t.replace(rx(r.match,'g'),function(){ var g=arguments; return r.to.replace(/\$(\d)/g,function(_,n){ return g[+n]||'' }).replace('{ч}',hours[g[2]]||g[2]) }):t.replace(rx(r.match,'g'),r.to);
+      t=/\{[чм]\}/.test(r.to)?t.replace(rx(r.match,'g'),function(){ var g=arguments; return r.to.replace(/\$(\d)/g,function(_,n){ return g[+n]||'' }).replace('{ч}',hours[g[2]]||g[2]).replace('{м}',mins[g[3]]||g[3]) }):t.replace(rx(r.match,'g'),r.to);
     });
     return t;
   }
