@@ -1265,7 +1265,7 @@
   function knowRule(original) {
     const K = window.HappyKnow;
     // Тревожные фразы — свой текст помощи Day (правила distress), не база знаний.
-    if (!K || K.personal(original) || DayScaleWords.distress.test(original)) return false;
+    if (!K || K.personal(original) || DayScaleWords.inDistress(original)) return false;
     const k = K.answer(original, 'day', knowLang());
     if (!k) return false;
     bubble([k.title].concat(k.lines).join('\n') + '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; '));
@@ -1277,7 +1277,7 @@
      идут прежними путями. Нет в базе — false: отвечают прежние правила и noInfo. */
   function adviceTopic(original) {
     const K = window.HappyKnow, W = DayScaleWords.advise, S = DayScaleWords.links;
-    if (!K || !ownRu || DayScaleWords.distress.test(original)) return false;
+    if (!K || !ownRu || DayScaleWords.inDistress(original)) return false;
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(original, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
     if (!W.form.test(spoken) || (W.asked.test(spoken) && !/\?\s*$/u.test(original)) || S.adviseApp.test(spoken) || S.unwell.test(spoken)) return false;
     // О лекарстве и лечении справки нет: отвечает прежний отказ со словами про врача.
@@ -1318,7 +1318,7 @@
   }
   function knowGap(original, quiet) {
     const K = window.HappyKnow;
-    if (!K || !K.isQuestion(original, true) || K.personal(original) || DayScaleWords.distress.test(original)) return false;
+    if (!K || !K.isQuestion(original, true) || K.personal(original) || DayScaleWords.inDistress(original)) return false;
     if (quiet && typeof window.HappyKnowModel !== 'function') return false;
     let box = null;
     const first = K.gap(original, 'day', r => {
@@ -1874,7 +1874,7 @@
   /* «Это плохо?», «это нормально?», «мне нужна помощь», «спасибо» (Астамур, «Да» 17.12.2026). Слова беды и «мне плохо»
      идут своим путём (помощь со 112), здесь их не трогаем. Ничего не записывается. */
   function refusal(answer) {
-    if (DayScaleWords.distress.test(answer)) return false;
+    if (DayScaleWords.inDistress(answer)) return false;
     const W = DayScaleWords.refuse, T = DayLinksAnswers.TEXT;
     const spoken = DaySpeech.clean(DaySpeech.repairDictation(answer, DayScaleWords)).replace(/[.!?]+$/u, '').trim();
     if (DayScaleWords.unwell.test(spoken)) return false;
@@ -2863,7 +2863,7 @@
     if (!read) { if (typeof dayLinks === 'function' && typeof DayLinksSpeech !== 'undefined') linksCtx = null; return false; }
     const q = read.q;
     // Сначала беда: человеку плохо — «Связи» не разбираем, отвечают правила помощи.
-    if (DayScaleWords.distress.test(answer)) { linksCtx = null; bubble(DayScaleWords.help + ' Твои слова пока в чате.'); return true; }
+    if (DayScaleWords.inDistress(answer)) { linksCtx = null; bubble(DayScaleWords.help + ' Твои слова пока в чате.'); return true; }
     if (DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) { linksCtx = null; askUnwell(answer); return true; }
     linksNow = read.layer;
     if (linksSay(q)) return true;
@@ -2875,7 +2875,7 @@
      что такого нет, и даёт шкалы или отметки человека. Беду и «мне плохо» решают правила помощи, не «Связи». */
   function linksNone(answer) {
     if (typeof dayLinks !== 'function' || typeof DayLinksSpeech === 'undefined') return false;
-    if (DayScaleWords.distress.test(answer) || DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) return false;
+    if (DayScaleWords.inDistress(answer) || DayScaleWords.links.unwell.test(DaySpeech.clean(answer))) return false;
     let fresh = null;
     const layer = () => fresh || (fresh = dayLinks());
     const q = DayLinksSpeech.none(answer, {words:DayScaleWords, today:todayISO(), sections:DB.sections,
@@ -4269,7 +4269,7 @@
         return;
       }
     } catch (e) { bubble(e.message); return; }
-    if (DayScaleWords.distress.test(answer)) {
+    if (DayScaleWords.inDistress(answer)) {
       ownLanguage(bubble(DayScaleWords.help + ' Твои слова пока в чате.'), answer);
       return;
     }
