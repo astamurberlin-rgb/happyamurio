@@ -12,6 +12,12 @@ html.happy-kb #day-chat{--dc-bottom:var(--happy-space-12)}
   scrollbar-width:none;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)));
           mask-image:linear-gradient(to bottom,transparent 0,transparent env(safe-area-inset-top,0px),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-chat-fade)))}
+/* Выбор сообщений: переписка тает ниже строки «Очистить переписку · Готово», чтобы текст не лежал под кнопками (23.12.2026) */
+#day-chat .dc-thread.hcsSel{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)));
+          mask-image:linear-gradient(to bottom,transparent 0,transparent calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone)),#000 calc(env(safe-area-inset-top,0px) + var(--happy-size-text-button-zone) + var(--happy-size-chat-fade)))}
+/* Время — только при свайпе: у коротких сообщений бота оно стояло справа всегда (23.12.2026) */
+#day-chat .dc-thread:not(.hcsTimes)>[data-at]::after{visibility:hidden}
 #day-chat .dc-thread::-webkit-scrollbar{display:none}
 #day-chat .dc-thread>*{flex-shrink:0}
 #day-chat .dc-compose,#day-chat .hcsBar{position:absolute;z-index:2;left:var(--happy-space-chat-composer-side);right:var(--happy-space-chat-composer-side);bottom:var(--dc-bottom);margin:0}
