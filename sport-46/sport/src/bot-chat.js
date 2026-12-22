@@ -249,7 +249,8 @@
  function say(text,shown=text){
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;lastRec=lastEdit=null;
-  try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
+  try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons&&!action.said)action.said=text;   // said — кусок длинной диктовки
+  }catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
   // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
   if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
   if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
@@ -286,6 +287,7 @@
     Человек пошёл дальше — незаписанное названо, молча не теряется. */
  let queue=[];
  const WRITES=new Set(['record','edit','copy','remove','nextWeight','replaceExercise','rest']);
+ const which=said=>'«'+said+'»: какое упражнение?';
  function later(list){
   for(const x of list||[]){
    if(x.kind==='ask'){queue.push(x);continue;}
@@ -296,7 +298,7 @@
   if(!queue.length)return;
   if(kind==='undo'){queue=[];return;}
   if(pending)return;
-  if(WRITES.has(kind)){const x=queue.shift();answer({...x,question:'«'+x.said+'»: какое упражнение?'},context());return;}
+  if(WRITES.has(kind)){const x=queue.shift();answer({...x,question:which(x.said)},context());return;}
   const left=queue.map(x=>'«'+x.said+'»').join(', ');queue=[];bubble('Не записано: '+left+'.');
  }
  function ownButton(box,name){button(box,R().createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=name||'';},0);});}
@@ -378,6 +380,7 @@
     restore(snap);bubble('Отменено');return;
    }
    case 'ask':{
+    if(action.later){later(action.later);if(action.pending?.field==='exercise'&&action.said)action={...action,question:which(action.said),later:null};}
     pending=action.pending||null;const q=bubble(action.question);
     if(action.picks?.length){choices(q,action.picks.map(([label,said])=>[label,said]),(said,label)=>say(said,label));return;}   // «Уже сделал или только добавить?»
     // «10 или 8?» (проба 12 бесед, 22.12.2026): кнопки — числа, ответ идёт в спрошенное поле

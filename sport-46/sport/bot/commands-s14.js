@@ -207,7 +207,7 @@ bot.parse=function(text,ctx={}){
  const w=wait(t,ctx);if(w)return w;
  const s=equipment(t,ctx)||swimming(t,ctx);if(s)return s;
  const r=machine(t,ctx)||inner(text,ctx);
- if(r.kind==='ask'&&r.pending?.field==='exercise'&&r.buttons)r.pending={...r.pending,options:r.buttons,said:text};
+ if(r.kind==='ask'&&r.pending?.field==='exercise'&&r.buttons)r.pending={...r.pending,options:r.buttons,said:r.said||text};
  for(const q of r.later||[])if(q.kind==='ask')q.pending={...q.pending,options:q.buttons,said:q.said};
  return ['record','s12_past'].includes(r.kind)&&!ctx.pending?.pastId?water(r,t):r;
 };
