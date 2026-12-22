@@ -18,7 +18,7 @@
 (function(root){
 'use strict';
 const MONTHS=['январ','феврал','март','апрел','ма[яй]','июн','июл','август','сентябр','октябр','ноябр','декабр'];
-const WEEK=['понедельник','вторник','сред[ауые]','четверг','пятниц','суббот','воскресень'];
+const WEEK=['понедельни[кч]','вторни[кч]','сред[ауые]','четверг','пятни[цч]','суббот','воскрес(?:ень|н)'];   // и «пятничную тренировку»
 const ORD={первого:1,второго:2,третьего:3,четвертого:4,пятого:5,шестого:6,седьмого:7,восьмого:8,девятого:9,десятого:10,одиннадцатого:11,двенадцатого:12};
 const SMALL=new Set(['и','на','в','во','с','со','для','по','к']);
 const START_DROP=/^(?:начни|начинай|начнем|начать|запусти|запускай|запустить|давай|стартуй|старт|открой|включи|поехали|мою|мои|мое|моя|свою|сегодня|сейчас|пожалуйста|ну|тренировк\S*|программ\S*)$/;
@@ -103,8 +103,8 @@ function timer(s,P){
  return {kind:'timer',mode:/ таймер/.test(P)?'countdown':'stopwatch',seconds:null};
 }
 function rest(text,s,P,ctx,h){
- if(!/ (отдых\S*|отдох\S*|передых\S*|перерыв\S*|пауз[аыу]) /.test(P))return null;
- const low=String(text||'').toLowerCase().replaceAll('ё','е'),i=low.search(/отдых|отдох|передых|перерыв|пауз[аыу]/);
+ if(!/ (отдых\S*|отдох\S*|передых\S*|передох\S*|перерыв\S*|пауз[аыу]) /.test(P))return null;
+ const low=String(text||'').toLowerCase().replaceAll('ё','е'),i=low.search(/отдых|отдох|передых|передох|перерыв|пауз[аыу]/);
  if(i<0)return null;
  const head=low.slice(0,i).replace(/[\s,;.:!—-]+$/,'').replace(/ (?:и|а|потом|затем)$/,''),hn=norm(head,h),tail=norm(low.slice(i),h);
  let sec=dur(tail)??bare(tail),alone=false;
@@ -122,7 +122,7 @@ function rest(text,s,P,ctx,h){
 function pauseResume(s,p){
  if(/\d/.test(s))return null;
  if(/^(пауза|паузу|на паузу|приостанов\S*( тренировк\S*)?|(стоп|останови|останавливай) тренировк\S*|(поставь|ставь) (тренировк\S* )?на паузу|тренировк\S* на паузу)$/.test(p))return {kind:'pause'};
- if(/^((давай )?(продолж\S*|возобнов\S*)( тренировк\S*)?|(сними|снимай|снять|убери) (тренировк\S* )?с паузы|(сними|убери) паузу|с паузы|(поехали|едем|идем|погнали) дальше)$/.test(p))return {kind:'resume'};
+ if(/^((давай )?(продолж\S*|возобнов\S*)( тренировк\S*)?|(сними|снимай|снять|убери) (тренировк\S* )?с паузы|(сними|убери|отмени|отменить|выключи) паузу|с паузы|(поехали|едем|идем|погнали) дальше)$/.test(p))return {kind:'resume'};
  return null;
 }
 function editTime(s,P,h){
@@ -140,7 +140,7 @@ function editTime(s,P,h){
  return null;
 }
 function finish(s,P,p){
- if(/\d/.test(s)||/ не /.test(P))return null;
+ if(/\d/.test(s)||/ (?:не|добав\S*) /.test(P))return null;                                       // «добавить в конец тренировки планку» — не конец
  const yes=(/ (заверш\S*|законч\S*|заканчива\S*|оконч\S*|конец|финиш\S*) /.test(P)&&/ тренировк/.test(P))
   ||/^тренировк\S* (все|окончена|закончена|завершена)$/.test(p)
   ||/^(заверши|завершай|завершаем|завершить|заканчивай|заканчиваем|закончи|закончим|закончить|на сегодня все|на сегодня хватит|хватит на сегодня)$/.test(p);
@@ -154,6 +154,8 @@ function schedule(s,P,ctx,h){
  const move=/ (перенес\S*|перенос\S*|передвин\S*|сдвин\S*) /.test(P),sure=/ (запланир\S*|назнач\S*) | в (расписани\S*|календар\S*) /.test(P),
   soft=/ (поставь|запиши|записать|добавь) /.test(P)&&/ тренировк/.test(P);
  if(!(move||sure||soft)||/ (подход\S*|сет\S*|повтор\S*|кг) /.test(P))return null;
+ if(move){const i=P.lastIndexOf(' на '),day=x=>/ (?:сегодня\S*|завтра\S*|послезавтра\S*) /.test(x)||WEEK.some(w=>new RegExp(' '+w+'\\S* ').test(x))||new RegExp(' \\d{1,2} (?:'+MONTHS.join('|')+')').test(x);   // «с пятницы на субботу»: названо занятие дня — его ищет пачка S4 (аудит 22.12.2026)
+  if(i>0&&day(P.slice(0,i+1))&&day(P.slice(i+3)))return null;}
  const relative=/ послезавтра\S* /.test(P)?'aftertomorrow':/ завтра\S* /.test(P)?'tomorrow':/ сегодня\S* /.test(P)?'today':null;
  const weekday=WEEK.findIndex(w=>new RegExp(' '+w+'\\S* ').test(P))+1||null;
  const d=P.match(new RegExp(' (\\d{1,2}) ('+MONTHS.join('|')+')\\S* '));
@@ -174,9 +176,11 @@ function startProgram(s,P,ctx,h){
  return {kind:'startProgram',query:q.join(' '),templateId:ids.length===1?ids[0]:null,options:ids.length>1?ids:[]};
 }
 function replaceExercise(s,h){
- if(/\d/.test(s))return null;
+ if(/\d/.test(s)||/(?:^| )(?:название|имя)(?= |$)/.test(s))return null;
  if(/(?:^| )(?:понедельник|вторник|сред[ау]|четверг|пятниц[ау]|суббот[ау]|воскресенье|заняти\S*|расписани\S*)(?= |$)/.test(s))return null;   // занятие в расписании — пачка S8 (19.12.2026)
  const ok=(a,b)=>a&&b&&a!==b?{kind:'replaceExercise',fromId:a,toId:b}:null;
+ // «не хочу присед, замени чем-нибудь» — на что менять, не сказано: спросить, подходы не трогать (22.12.2026)
+ if(/(?:^| )(?:поменяй|поменять|замени|заменить|смени)(?= |$)/.test(s)&&/(?:^| )(?:чем нибудь|чем то|чем другим|на что нибудь|на что то|на другое)$/.test(s)&&h.exerciseIn(s))return ASK(SWAP);
  let m=s.match(/(?:^| )(?:поменяй|поменять|поменяем|замени|заменить|заменим|смени)(?: упражнени\S*)? (.+)$/);
  if(m){
   const w=m[1].split(' ');let one=false;
@@ -201,7 +205,11 @@ function removeExercise(s,P,ctx,h){
  const list=(ctx.active&&ctx.active.exercises)||[];
  if(/ последн\S* упражнени/.test(P))return list.length?{kind:'removeExercise',exerciseId:list[list.length-1].id}:ASK('Какое упражнение убрать?');
  if(/ (подход\S*|сет\S*|последн\S*|повтор\S*|запись|вес) /.test(P))return null;                              // «убери последний» — разборщик
- const id=h.exerciseIn(s);
+ const said=s.split(/[.,!;]? *(?:только|оставь|оставить|а вот|кроме)(?= |$)/)[0];                 // «штангу убери… только гантели» — убрать названное до «только» (22.12.2026)
+ let id=h.exerciseIn(said);
+ if(!id&&h.named?.(said))return ASK('Какое упражнение убрать?');                                // «разводку убери, гантели заняты» — не тяга гантели (22.12.2026)
+ if(!id){const kit=[[/штанг/,/^barbell/],[/гантел/,/^dumbbell/],[/гир[яиюе]/,/^kettlebell/]].find(([w])=>w.test(said.replace(/(?:штанг|гантел|гир)\S* (?:занят\S*|нет|сломан\S*)/g,' ')));
+  const hit=kit?list.filter(e=>kit[1].test(e.id)):[];if(hit.length===1)id=hit[0].id;}
  if(id)return {kind:'removeExercise',exerciseId:id};
  return / упражнени| из тренировк/.test(P)?ASK('Какое упражнение убрать?'):null;
 }
