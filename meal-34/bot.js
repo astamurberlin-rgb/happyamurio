@@ -1022,6 +1022,8 @@ var MealBot=(function(){
     var k=cp.total/(add+h.g), left=cp.total;
     cp.lines.forEach(function(l,i){ var g=i===cp.lines.length-1?Math.max(1,Math.round(left)):Math.max(1,Math.round(l.g*k)); left-=g; l.q=g; l.u='г'; l.g=gramsFor(l.fid||l.alts[0],g,'г'); if(l.ask==='pick') l.explicit=true; l.approx=true });   // Meal 33.13: последняя часть добирает остаток
   }
+  /* после «с» — масло, сметана, соус и другая добавка, а не часть блюда */
+  function toppings(src){ return String(src).split(/\s(?:с|со)\s/).slice(1).some(function(x){ return tokensOf(x).some(function(w){ return TOPPING.test(w) }) }) }
   /* ── блюдо «А с Б» ──
      Есть такое блюдо в базе или у человека — берётся оно. Нет — части по отдельности обычными порциями; бот предлагает, человек подтверждает или называет свои граммы,
      и в следующий раз блюдо пишется так же без вопроса. Решения Астамура 17.11.2026 21:56 и 22:08. */
@@ -1494,6 +1496,12 @@ var MealBot=(function(){
        и вторую кнопку «240 г на всё блюдо» (22.11.2026) */
     if(lead&&!trail&&!bread&&num(lead[1])>=50&&ps.slice(1).every(function(x){ return !/\d/.test(x) })) cp.alt={g:num(lead[1]),text:txt.replace(/^\d+(?:,\d+)?\s*(?:г|гр|грам+[а-я]*|мл)\s+/,'').trim()+' '+lead[1]+' г'};
     if(trail&&!lead&&!bread&&num(trail[1])>=50&&!/\d/.test(ps[0])){ cp.total=num(trail[1]); ps[ps.length-1]=ps[ps.length-1].replace(/\s*\d+(?:,\d+)?\s*(?:г|гр|грам+[а-я]*|мл)$/,'').trim(); if(!tokensOf(ps[ps.length-1]).length) return null }
+    /* «тарелка риса с грибами» — на тарелке всё вместе, а не тарелка риса и ещё грибы сверху (карта ситуаций, 200) */
+    var plate=/^(?:(\d+(?:,\d+)?)\s+)?((?:тарелк|миск|пиал)[а-я]*)\s+(?=[а-я])/.exec(ps[0]);
+    if(plate&&!cp.total&&!bread&&!toppings(txt)&&ps.slice(1).every(function(x){ return !/\d/.test(x) })){
+      var pr=parseText(ps[0]).lines[0], pid=pr&&(pr.fid||pr.alts[0]), pg=pid?SP.weight(FOODS[pid],unitOf(norm(plate[2])))*(plate[1]?num(plate[1]):1):0;
+      if(pg>0){ cp.total=pg; ps[0]=ps[0].slice(plate[0].length) }
+    }
     cps.push(cp);
     var inS=/\s(?:в|под)\s/.test(' '+txt+' ')&&!/\s(?:с|со)\s/.test(' '+ps[0]+' ');
     return ps.map(function(x,i){ return part(x,i===0?{dishId:pastaDish?pinFid(pasta.part):null,fac:c.fac,vague:c.vague,approx:c.approx||(bread?true:undefined),cookDish:inS||undefined}:null) });
@@ -6247,6 +6255,12 @@ var MealBot=(function(){
         var qa=cp.lines.filter(function(l){ return l.ask==='qty'&&l.fid&&l.g>0&&!l.count&&!l.explicit });
         if(qa.length&&qa.length<cp.lines.length&&cp.lines.every(function(l){ return qa.indexOf(l)>=0||l.fid&&l.g>0&&(!l.ask||l.ask==='meal') })) qa.forEach(function(l){ l.ask=null }) });
       var cp0=cpL.filter(function(cp){ return cp.lines.length>1&&cp.lines.every(function(l){ return l.fid&&l.g>0&&(!l.ask||l.ask==='meal') }) })[0];
+      /* «яблоко и 160 г риса с грибами» — рядом другая еда, «это всё блюдо?» уже не спросить: названный вес — всё блюдо, как в «рис с грибами 160 г».
+         Масло, сметана и другая добавка — сверх веса, как раньше (карта ситуаций, 200) */
+      if(cp0&&cp0.alt&&!cp0.total&&restN0(allEn,cp0,miss)&&!toppings(cp0.src)){
+        var ch0=cp0.lines[0], cu0=SP.usual(FOODS[ch0.fid],false), cg0=cu0?gramsFor(ch0.fid,1,cu0):0;
+        if(cg0>0) ch0.g=cg0; cp0.total=cp0.alt.g; cp0.alt=null;
+      }
       if(cp0) splitTotal(cp0);   // части стали понятны только сейчас («творог» — какой?): названный вес всего блюда — тот же
       /* Meal 34.90 · части понятны — записываю сразу, без «Записать так?» (правило «понятное записывает сразу», Астамур, 14.12.2026);
          вопрос остаётся, только когда неясно, весь ли вес — на блюдо («200 г — это всё блюдо?») */
