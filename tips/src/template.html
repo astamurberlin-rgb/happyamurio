@@ -249,16 +249,14 @@ body{
 button.drow{cursor:pointer}
 button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .drow[aria-expanded="true"]{background:rgba(178,166,255,.18)}
-.drow-top{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:baseline;gap:8px;font-size:14px;line-height:1.3}
-.drow-label{max-width:150px;text-align:center;color:var(--muted)}
-.drow-val{color:var(--paper-muted);font-variant-numeric:tabular-nums}
-.drow-val:last-child{text-align:right}
-.drow-val.is-best{color:var(--paper-ink);font-weight:700}
-.drow-val small{font-size:12px;font-weight:400;color:var(--paper-muted);white-space:nowrap}
-.dbars{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.dbar{display:flex;height:10px;border-radius:999px;background:var(--none)}
-.dbar:first-child{justify-content:flex-end}
-.dbar i{display:block;height:100%;width:var(--w,0%);border-radius:999px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.drow-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:14px;line-height:1.3}
+.drow-top small{flex:none;font-size:12px;color:var(--paper-muted)}
+.dline{display:grid;grid-template-columns:74px minmax(0,1fr) 72px;align-items:center;gap:8px;font-size:12px;line-height:1.3;color:var(--paper-muted)}
+.dline-val{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dline-val.is-void{font-size:12px}
+.dline.is-best .dline-val{color:var(--paper-ink);font-weight:700}
+.dbar{display:block;height:10px;border-radius:999px;background:var(--none)}
+.dbar i{display:block;height:100%;width:var(--w,0%);min-width:3px;border-radius:999px;background:var(--c);box-shadow:0 0 8px var(--c)}
 .duel-plans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:2px 0 6px}
 .duel-plans.is-one{grid-template-columns:minmax(0,1fr)}
 .duel-plans select{font-size:16px;font-weight:400}
@@ -375,7 +373,7 @@ button.drow:focus-visible{outline:2px solid #fff;outline-offset:2px}
           <ul>
             <li>Кольца: доля круга — сила модели в задаче, толщина сектора — цена одной задачи. Галочка — что брать с учётом цены API. Нажми на строку или сектор, чтобы увидеть цифры теста.</li>
             <li>Полоски по моделям: длина — уровень модели в задаче, сверху самые сильные. Пустая полоска — цифр нет.</li>
-            <li>«Сравнить две модели»: яркое число — у кого лучше. Цена и время: чем короче полоска, тем лучше, остальное наоборот. Уровень под задачи у модели один, от выбранного усилия он не меняется: тесты задач не сняты на каждом усилии. Нажми на задачу, чтобы увидеть цифры обеих.</li>
+            <li>«Сравнить две модели»: длина линий пропорциональна числам, длинная в паре занимает всю ширину. Под задачи стоит балл теста, который есть у обеих моделей. «Почти вровень» — это меньше 20 баллов Эло или меньше 3% в остальных тестах. В тестах Эло (числа больше тысячи) линии всегда похожи по длине: там заметны уже 70 баллов.</li>
             <li>Расход, «API»: цена одной задачи теста в долларах, масштаб общий для всех трёх карточек. Нажми на строку, чтобы сделать её точкой отсчёта ×1.</li>
             <li>Расход, «Подписка»: сколько таких задач помещается в день на выбранном тарифе. Масштаб у каждой карточки свой, поэтому между карточками сравнивай числа, а не длину полосок.</li>
             <li>Порядок: «По цене» — сверху самые затратные, «По уму» — самые сильные, «Цена-качество» — сначала те, у кого в карточке нет варианта умнее за те же деньги или лимит, остальные под чертой. Балл ума — сводный индекс, а не процент верных ответов.</li>
@@ -825,7 +823,7 @@ __D3__
     const box = document.getElementById("duel-pick"); box.replaceChildren();
     const models = MODELS.filter((m) => uAll.some((r) => r.model === m.model)).map((m) => [m.model, m.short]);
     DUEL.forEach((d, i) => {
-      const n = i ? "Вторая" : "Первая"; const side = el("div", "duel-side"); side.style.setProperty("--c", colorOf(d.model));
+      const n = i ? "Вторая" : "Первая"; const side = el("div", "duel-side"); side.style.setProperty("--c", duelColors()[i]);
       // Redrawing replaces the select under the finger or the keyboard: put the focus back on its successor.
       const redraw = (k) => { drawPicks(); refreshDuel(); box.children[i].querySelectorAll("select")[k].focus({ preventScroll: true }); };
       side.append(
@@ -844,34 +842,47 @@ __D3__
     return "дешевле в " + t + " " + timesWord(t);
   }
   const points = (n) => n + " " + (n % 10 === 1 && n % 100 !== 11 ? "балл" : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? "балла" : "баллов");
-  // cells: [{ text, small, value }] for the two sides; low = the smaller value is the better one; value null = no figure.
-  function duelLine(label, cells, low, colors, tag) {
-    const row = el(tag || "div", "drow"); const top = el("span", "drow-top"); const [a, b] = cells.map((c) => c.value);
-    const best = a == null || b == null || a === b ? -1 : (a > b) === !low ? 0 : 1;
-    const vals = cells.map((c, i) => { const v = el("span", "drow-val" + (best === i ? " is-best" : ""), c.text); if (c.small) v.append(" ", el("small", null, c.small)); return v; });
-    top.append(vals[0], el("span", "drow-label", label), vals[1]); row.append(top);
-    const max = Math.max(a || 0, b || 0); const bars = el("span", "dbars"); bars.setAttribute("aria-hidden", "true");
+  // One measure: its name, then a line per model, one under the other. The longer line fills the width, the other is
+  // in true proportion to it. cells: [{ name, text, value }]; value null = no figure; best: 0, 1 or -1 (level).
+  function duelLine(label, hint, cells, best, colors, tag) {
+    const row = el(tag || "div", "drow"); const top = el("span", "drow-top"); top.append(el("span", null, label));
+    if (hint) top.append(el("small", null, hint));
+    row.append(top);
+    const max = Math.max(...cells.map((c) => c.value || 0));
     cells.forEach((c, i) => {
-      const bar = el("span", "dbar"); bar.style.setProperty("--c", colors[i]);
-      const share = c.share != null ? c.share : low && (a == null || b == null) ? 0 : c.value && max ? c.value / max : 0;
-      if (share > 0) { const f = el("i"); f.style.setProperty("--w", Math.max(2, share * 100).toFixed(1) + "%"); bar.append(f); }
-      bars.append(bar);
+      const line = el("span", "dline" + (best === i ? " is-best" : "")); const bar = el("span", "dbar"); bar.setAttribute("aria-hidden", "true");
+      bar.style.setProperty("--c", colors[i]);
+      if (c.value) { const f = el("i"); f.style.setProperty("--w", (c.value / max * 100).toFixed(2) + "%"); bar.append(f); }
+      line.append(el("span", null, c.name), bar, el("span", "dline-val" + (c.value ? "" : " is-void"), c.text)); row.append(line);
     });
-    row.append(bars);
     return row;
   }
+  // The tests behind the task lines, the main one first. A pair is compared by the first test both models have.
+  // near: closer than this counts as level (Elo points, or a share of the better result).
+  const TESTS = { design: "Design Arena", webdev: "WebDev Arena", code: "индекс кода AA", agent: "Agent Arena", aa3d: "AA-3D", case: "CaseVBench, %", harvey: "Harvey LAB-AA, %",
+    gdpval: "GDPval-AA", briefcase: "AA-Briefcase", parallel: "тест Parallel", index: "индекс AA" };
+  const ELO = new Set(["design", "webdev", "agent", "aa3d", "gdpval", "briefcase"]);
+  const isNear = (test, a, b) => ELO.has(test) ? Math.abs(a - b) < 20 : Math.abs(a - b) / Math.max(a, b) < 0.03;
+  // Same model on both sides: the second one gets a lighter shade, the lines are named by effort.
+  const duelColors = () => DUEL.map((d, i) => i && d.model === DUEL[0].model ? "color-mix(in srgb, " + colorOf(d.model) + " 50%, #fff)" : colorOf(d.model));
   const decimal = (n) => String(n).replace(".", ",");
   let duelOpen = null;
   function refreshDuel() {
-    const rows = DUEL.map(duelRow); const [a, b] = rows; const ms = rows.map((r) => byModel.get(r.model)); const colors = rows.map((r) => colorOf(r.model));
+    const rows = DUEL.map(duelRow); const [a, b] = rows; const ms = rows.map((r) => byModel.get(r.model)); const colors = duelColors();
     const same = a.model === b.model;
     const nums = document.getElementById("duel-nums"); nums.replaceChildren();
-    const line = (label, low, cell) => nums.append(duelLine(label, rows.map(cell), low, colors));
-    line("ум, баллов из 100", false, (r) => ({ text: String(r.score), value: r.score, share: r.score / 100 }));
-    line("цена задачи, API", true, (r) => ({ text: fmtUsd(r.usd), value: r.usd }));
-    line("время на задачу", true, (r) => (r.min ? { text: "≈ " + decimal(r.min < 10 ? r.min : Math.round(r.min)) + " мин", value: r.min } : { text: "не мерили", value: null }));
-    if (!same) line("1 млн токенов", true, (r, i) => ({ text: "$" + decimal(ms[i].usd_out), small: "вход $" + decimal(ms[i].usd_in), value: ms[i].usd_out }));
-    line("задач в день", false, (r) => { const n = perDay(r); return n ? { text: "≈ " + fmtRough(n), value: n } : { text: "нет в тарифе", value: null }; });
+    const line = (label, low, cell) => {
+      const cells = rows.map((r, i) => Object.assign({ name: same ? r.effort : ms[i].short }, cell(r, i))); const [x, y] = cells.map((c) => c.value);
+      nums.append(duelLine(label, low ? "меньше — лучше" : "", cells, !x || !y || x === y ? -1 : (x > y) === !low ? 0 : 1, colors));
+    };
+    line("Ум, баллов из 100", false, (r) => ({ text: String(r.score), value: r.score }));
+    line("Цена задачи, API", true, (r) => ({ text: fmtUsd(r.usd), value: r.usd }));
+    line("Время на задачу", true, (r) => (r.min ? { text: "≈ " + decimal(r.min < 10 ? r.min : Math.round(r.min)) + " мин", value: r.min } : { text: "не мерили", value: null }));
+    if (!same) {
+      line("1 млн токенов, вход", true, (r, i) => ({ text: "$" + decimal(ms[i].usd_in), value: ms[i].usd_in }));
+      line("1 млн токенов, ответ", true, (r, i) => ({ text: "$" + decimal(ms[i].usd_out), value: ms[i].usd_out }));
+    }
+    line("Задач в день по подписке", false, (r) => { const n = perDay(r); return n ? { text: "≈ " + fmtRough(n), value: n } : { text: "нет в тарифе", value: null }; });
     // One subscription on both sides has one plan, so one choice.
     const groups = a.g === b.g ? [a.g] : [a.g, b.g]; const plans = el("div", "duel-plans" + (groups.length === 1 ? " is-one" : ""));
     groups.forEach((g, i) => plans.append(selectBox("Тариф " + g.name, g.plans.map((p) => [p.id, (groups.length === 1 ? g.name + " " : "") + p.name + " · " + p.price]), uPlan.get(g).id, (id) => {
@@ -879,19 +890,20 @@ __D3__
     })));
     nums.append(plans);
 
-    const tally = [0, 0, 0]; let older = false; const list = document.getElementById("duel-tasks"); list.replaceChildren();
+    const tally = [0, 0, 0]; const list = document.getElementById("duel-tasks"); list.replaceChildren();
     document.getElementById("duel-tasks-part").hidden = same;
     if (!same) {
       const parts = [];
       TASKS.filter((t) => t.id !== "images").forEach((t) => {
         const vs = rows.map((r) => VERDICTS.find((v) => v.task === t.id && v.model === r.model));
-        const cells = vs.map((v, i) => {
-          const level = v ? Number(v.level) || 0 : 0;
-          return { text: v ? v.word : "нет цифр", small: v && v.label !== ms[i].label ? "по " + nameOf(v, ms[i]).replace(ms[i].short.split(" ")[0] + " ", "") : "", value: level || null, share: level / 3 };
-        });
-        older = older || cells.some((c) => c.small);
-        if (cells[0].value && cells[1].value) tally[cells[0].value === cells[1].value ? 2 : cells[0].value > cells[1].value ? 0 : 1]++;
-        const row = duelLine(t.name, cells, false, colors, "button"); row.type = "button"; row.dataset.task = t.id;
+        const has = vs.map((v) => (v && v.tests) || {}); const ids = Object.keys(TESTS);
+        const test = ids.find((k) => has[0][k] && has[1][k]) || ids.find((k) => has[0][k] || has[1][k]);
+        const [x, y] = has.map((h) => h[test]);
+        // The name says which version was measured: the new one may not be in the test yet.
+        const cells = vs.map((v, i) => ({ name: !v || !has[i][test] ? ms[i].short : v.tests_of || nameOf(v, ms[i]), text: has[i][test] ? decimal(has[i][test]) : "нет цифр", value: has[i][test] || null }));
+        const best = !x || !y || isNear(test, x, y) ? -1 : x > y ? 0 : 1;
+        if (x && y) tally[best < 0 ? 2 : best]++;
+        const row = duelLine(t.name, TESTS[test], cells, best, colors, "button"); row.type = "button"; row.dataset.task = t.id;
         const note = el("div", "duel-basis");
         vs.forEach((v, i) => { const p = el("p"); p.append(el("b", null, (v ? nameOf(v, ms[i]) : ms[i].short) + ". "), document.createTextNode(v && v.basis ? v.basis : "Свежих независимых тестов нет.")); note.append(p); });
         const show = () => parts.forEach((p) => { p.row.setAttribute("aria-expanded", String(p.id === duelOpen)); p.note.hidden = p.id !== duelOpen; });
@@ -910,8 +922,9 @@ __D3__
     else if (smart === cheap) text = names[smart] + " умнее на " + points(Math.abs(ds)) + " и " + money + ".";
     else text = names[smart] + " умнее на " + points(Math.abs(ds)) + ", зато " + names[cheap] + " " + money + ".";
     sum.replaceChildren(document.createTextNode(text));
-    if (!same) sum.append(el("span", null, "Под задачи: " + ms[0].short + " сильнее в " + tally[0] + ", " + ms[1].short + " в " + tally[1] + ", вровень в " + tally[2] + "."));
-    document.getElementById("duel-foot").textContent = (same ? "Уровень под задачи у модели один на все усилия, поэтому здесь его нет. " : "Уровень под задачи от усилия здесь не меняется. " + (older ? "«По 5.5» значит, что оценка здесь стоит по прошлой версии. " : "") + "Нажми на задачу, чтобы увидеть цифры. ")
+    if (!same) sum.append(el("span", null, "Под задачи: " + ms[0].short + " сильнее в " + tally[0] + ", " + ms[1].short + " в " + tally[1] + ", почти вровень в " + tally[2] + "."));
+    document.getElementById("duel-foot").textContent = "Длина линий пропорциональна числам, яркое число лучше. "
+      + (same ? "Тесты под задачи не сняты на каждом усилии, поэтому здесь их нет. " : "Тесты под задачи от выбранного усилия не меняются. У линии подписана та версия модели, которую мерили. Нажми на задачу, чтобы увидеть подробности. ")
       + "«В день» — расчёт, ±25%. Контекст в API у всех этих моделей одинаковый: 1 млн токенов." + (groups.some(promoOf) ? " Праздничная акция Claude до 4 января учтена." : "");
   }
 
