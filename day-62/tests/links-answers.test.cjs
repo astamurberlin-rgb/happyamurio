@@ -396,10 +396,12 @@ test('бот: «как часто» у занятия со временем — 
   const d = M.answer({ ask: 'days' }, M.answer({ ask: 'freq', fid: 'c:work' }, null).ctx);
   assert.equal(d.lines[0], 'Последние дни с записью «Работа»: ' + withWork.slice(0, 5).map(i => C.dateText(F.dates[i], F.today) + ' — ' + C.fmtH(F.work(i))).join(', ') + '.');
   assert.deepEqual(d.buttons.map(b => b.name), ['Ещё дни', T.open]);
-  // «как часто надо…»: первой строкой отказ от совета, дальше те же записи
+  // «как часто надо…»: справка (её даёт бот) или «справки нет», дальше те же записи; у лекарства — прежняя строка
   const plain = M.answer({ ask: 'freq', fid: tag('zar') }, null), should = M.answer({ ask: 'freq', fid: tag('zar'), should: true }, null);
-  assert.deepEqual(should.lines, [T.noShould].concat(plain.lines));
+  assert.deepEqual(should.lines, ['Справки об этом у меня нет. Решать тебе. Вот что в записях.'].concat(plain.lines));
+  assert.deepEqual(M.answer({ ask: 'freq', fid: tag('zar'), should: true, fact: 'Справка.' }, null).lines, ['Справка.', T.inRecords].concat(plain.lines));
   assert.deepEqual(should.ctx, plain.ctx);
+  assert.equal(M.answer({ ask: 'freq', fid: tag('med'), should: true, fact: 'Справка.' }, null).lines[0], T.noShould);
 });
 
 test('бот: «как часто» у счётчика нажатий называет и дни, и число нажатий; у тега числа нажатий нет', () => {
