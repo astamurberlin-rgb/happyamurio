@@ -1,0 +1,12 @@
+{
+ "kav3": {
+  "version": "1.2",
+  "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/957a72d98496a213391c537b485db47d45b78da4/data/kav-1.2.json",
+  "encoding": "json",
+  "bytes": 82059,
+  "sha256": "1bced97ee1c1214dc8fa6f948f3e488b850409c2ec7ad48d191ced7566ef5617",
+  "foodCount": 103,
+  "notes": "data/KAV.md",
+  "firstReader": "Happy Meal после 34.105 (editions: kav3, kav2, kav); прежние версии читают kav2 или kav"
+ }
+}
