@@ -56,6 +56,7 @@ function addOnly(r,ctx){
 }
 /* упражнение уже в тренировке: числа, сказанные следом, — к нему */
 const here=(r,ctx)=>({kind:'ask',question:'«'+nameOf(ctx,r.exerciseId)+'» уже в тренировке. Говори подходы, например «60 на 10».',pending:{field:'meant',record:{...r,sets:r.sets.slice(0,1)},here:true}});
+const where=r=>({kind:'ask',question:'Тренировка сейчас не идёт. Куда добавить?',picks:[['Начать тренировку','начать тренировку'],['В программу','в программу']],pending:{field:'where',record:r}});
 const toProgram=(items,p)=>({kind:'s3_programAdd',templateId:p?.templateId||null,query:p?.query||null,options:p?.options||[],items,missing:[]});
 
 /* ответ на «Уже сделал или только добавить?» и «Куда добавить?» */
@@ -65,7 +66,7 @@ function answer(t,text,ctx){
   if(/програм|в план/.test(t)){const x=inner('добавь '+nameOf(ctx,r.exerciseId)+' '+text,c);return toProgram([item(r)],x.kind==='s3_programAdd'?x:null);}
   if(/^(?:да[\s,]*)?(?:начать|начни|начинай|начнем|новую|новая|в тренировку|в новую|сейчас|давай|запускай|да)(?: (?:тренировку|новую тренировку|новую|сейчас))?[.!]*$/.test(t))return addOnly(r,c);
  }
- if(ONLY.test(t))return p.here?say('Хорошо, не записываю. Скажи подход, когда сделаешь.','meant'):addOnly(r,c);
+ if(ONLY.test(t))return p.here?say('Хорошо, не записываю. Скажи подход, когда сделаешь.','meant'):c.active?addOnly(r,c):where(r);
  if(YES.test(t))return fill(r,c);
  if(/\d/.test(bot.tokenize(bot.clean(text)).map(x=>x.n??'').join(''))&&!bot.exerciseOf(text,c)&&!/\?/.test(t)){
   const x=inner(text,{...c,chosenId:r.exerciseId});if(x.kind==='record'&&x.exerciseId===r.exerciseId)return x;
@@ -135,8 +136,7 @@ bot.parse=function(text,ctx={}){
   const id=r.exerciseId||(open?cur.id:null),e=id&&c.active.exercises.findLast(x=>x.id===id);
   if(e?.sets.some(s=>!s.done)&&!before(id,c))return empty(id,c);                                  // прошлого раза нет: «Сколько раз?», а не 10 от приложения
  }
- if(r.kind==='plan'&&r.addOnly&&!c.active&&ADD.test(t)){const one=record(r.items[0]);return {kind:'ask',question:'Тренировка сейчас не идёт. Куда добавить?',
-  picks:[['Начать тренировку','начать тренировку'],['В программу','в программу']],pending:{field:'where',record:one}};}
+ if(r.kind==='plan'&&r.addOnly&&!c.active&&ADD.test(t))return where(record(r.items[0]));
  if(r.kind==='s11_say'&&r.what==='added')return here(record(r),c);
  if(r.kind!=='record'||r.next||!r.exerciseId||r.exerciseId==='rest'||r.dropLast||r.fromLast||r.weightDelta!=null||c.pending)return r;
  {const there=!/без веса|сво[йеи]\S* вес/.test(t)&&!r.sets.some(s=>KEYS.some(k=>s[k]>0))&&bot.loadedHere(r.exerciseId,c),x=there&&inner(text,{...c,chosenId:there});if(x&&x.kind==='record'&&!x.next)r=x;}

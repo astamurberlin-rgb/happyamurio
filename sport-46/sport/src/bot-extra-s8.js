@@ -235,7 +235,7 @@
   const ids=a.exerciseIds,has=w=>!ids||(w.exercises||[]).some(e=>ids.includes(e.id));
   choose(ui,findW(a).filter(has),wLabel,w=>{
    const q=ui.bubble('Удалить всю запись?'),n=(w.exercises||[]).length;ui.line(q,wLabel(w));
-   if(n)ui.hint(q,(w.exercises||[]).slice(0,4).map(e=>e.name||ui.nameOf(e.id)).join(', ')+(n>4?' и ещё '+(n-4):''));
+   if(n&&!(n===1&&(w.exercises[0].name||ui.nameOf(w.exercises[0].id))===w.title))ui.hint(q,(w.exercises||[]).slice(0,4).map(e=>e.name||ui.nameOf(e.id)).join(', ')+(n>4?' и ещё '+(n-4):''));
    ui.choices(q,[['Удалить',1],['Оставить',0]],picked(ui,v=>{if(v)dropWorkout(w,ui);else ui.bubble('Запись осталась в журнале.');}));
   },'Такой тренировки в журнале нет.','Какую запись удалить?');
  };

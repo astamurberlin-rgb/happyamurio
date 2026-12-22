@@ -159,7 +159,14 @@
  }
  X.editTime=(action,ctx,ui)=>{
   const f=action.field,t=hhmm(action.time),now=()=>ms(localNow());
-  const past=!action.workoutId&&X.pastTalk?.();if(past)action={...action,workoutId:past};   // только что записан прошлый день — «начал в 19:00» о нём, а не об идущей тренировке
+  const past=!action.workoutId&&X.pastTalk?.();if(past)action={...action,workoutId:past.id};   // только что записан прошлый день — «начал в 19:00» о нём, а не об идущей тренировке
+  // время там поставил бот: названное начало или конец сдвигает запись целиком, длительность та же
+  if(past?.guess&&t&&f!=='duration'){
+   const w=state.workouts.find(x=>x.id===past.id),day=w.start.slice(0,10),len=Math.max(0,Math.round((ms(w.end)-ms(w.start))/1000)),named=day+'T'+t+':00';
+   const start=f==='start'?named:addSec(named,-len),end=f==='start'?addSec(named,len):named;
+   if(ms(end)>now()){ui.bubble(at(end)+' ещё не наступило. Назови время ещё раз.');return;}
+   X.pastTimed?.();writeDone(ui,w.id,start,end,f);return;
+  }
   if(state.active&&!action.workoutId){
    const w=state.active;
    if(f!=='start'){const b=ui.bubble('Тренировка ещё идёт — у неё меняется только начало.');ui.hint(b,'Например: «начал в 19:00».');return;}

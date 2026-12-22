@@ -52,6 +52,7 @@ function quoted(text){
 /* числа плана: «4 по 8 на 80», «4 подхода», «3 по 60 секунд», одно число — подходы */
 function vals(t){
  const o={sets:null,reps:null,weight:null,seconds:null};let m;
+ t=t.replace(/(^| )по минут[еу](?= |$)/g,'$1по 1 мин').replace(/(^| )по полминуты(?= |$)/g,'$1по 30 сек');   // «планка 2 по минуте»
  if((m=t.match(/(\d+) ?(?:подход\S* |сет\S* )?(?:по|х|x|×) ?(\d+(?:\.\d+)?)(?: ?(сек\S*|мин\S*))?/))){
   o.sets=+m[1];if(m[3])o.seconds=Math.round(m[2]*(/^мин/.test(m[3])?60:1));else o.reps=+m[2];
  }else{

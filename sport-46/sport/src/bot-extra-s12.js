@@ -17,7 +17,7 @@
  }
  const same=(x,y)=>x.id===y.id&&x.sets.length===y.sets.length&&x.sets.every((s,i)=>KEYS.every(k=>(s[k]||0)===(y.sets[i][k]||0)));
  /* запись прошлого дня, о которой речь: следующая фраза о другом её забывает */
- let talk=null;X.pastTalk=()=>talk&&state.workouts.some(w=>w.id===talk)?talk:null;
+ let talk=null;X.pastTalk=()=>talk&&state.workouts.some(w=>w.id===talk.id)?talk:null;X.pastTimed=()=>{if(talk)talk.guess=false;};
  {const done=X.statusDone;X.statusDone=kind=>{done?.(kind);if(!['editTime','s12_pastFix','s12_past'].includes(kind))talk=null;};}
  X.s12_past=(a,ctx,ui)=>{
   const day=dayOf(a);if(!day){ui.bubble('Такой даты нет.');return;}
@@ -37,7 +37,7 @@
    if(end>localNow()){ui.bubble(end.slice(11,16)+' '+label+' ещё не наступило. Назови время ещё раз.');return;}
    const one=list.length===1&&!list[0].sets.some(s=>s.weight>0)&&list[0].sets.some(s=>s.distance>0||s.seconds>0);
    const w={id:'manual-'+Date.now(),kind:one?'cardio':'gym',source:'Моя запись',exercises:list,demo:false,warnings:[],title:one?list[0].name:'Тренировка',icon:null,start,end,notes:a.record.effort?note(list.at(-1),a.record.effort,ui):'',duration:0,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone};
-   w.duration=workoutActiveSeconds(w,start,end);state.workouts.push(w);ui.save();X.lastRecord?.(w.id);talk=w.id;
+   w.duration=workoutActiveSeconds(w,start,end);state.workouts.push(w);ui.save();X.lastRecord?.(w.id);talk={id:w.id,guess:!a.time};
    const box=ui.bubble('Записано: '+(said?said.toLowerCase()+', ':'')+label);
    for(let r=a.record;r;r=r.next)ui.line(box,window.HappySportBot.confirmLine(r,ctx,r.sets));
    if(a.record.pace)ui.hint(box,'Посчитано по темпу '+a.record.pace+' на километр.');
