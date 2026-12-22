@@ -264,7 +264,7 @@ function make(env){
     o.tested=rows.some(function(r){return !r.skip});
     /* столбик: id — для выбора, label — строки подписи, title — заголовок текста под рядом, aria — подпись для чтения вслух, open — пара по кнопке «Подробнее» */
     o.bars=day.map(function(r){var t=daysOf(r,m,sk);return {id:r.fid,fid:r.fid,name:r.name,kind:r.kind,usual:r.usual,lag:r.lag,delta:r.delta,size:C.sizePos(r.delta),word:sizeWord(r),
-      label:[r.name],title:r.name,aria:r.name+': шкала '+sizeWord(r),text:t.text,meta:t.meta,note:t.note,open:{fid:r.fid,mk:mk,sk:sk}}});
+      label:[r.name],title:r.name,aria:r.name+': шкала '+sizeWord(r),text:t.text,meta:t.meta,note:t.note,few:small(r)?fewDays(r):'',open:{fid:r.fid,mk:mk,sk:sk}}});
     var inDay={};day.forEach(function(r){inDay[r.fid]=1});
     var tg=rows.map(function(r,i){return {r:r,i:i,t:tog(r,period)}}).filter(function(x){return x.t});
     /* названия «По периодам»: сначала те, что есть в «По дням», дальше как в настройках человека */
@@ -541,6 +541,10 @@ function make(env){
   function botScale(mk,sk,period){return noCompare(byScale(mk,sk,period),period)}
   function botMark(fid,period){return noCompare(byMark(fid,period),period)}
 
+  /* «8 дней, мало»: пометка у отметки, для которой дней мало; одна для «что влияет на…» и «покажи связи» (Астамур, 22.12.2026) */
+  function small(r){return Math.min(r.on,r.off)<K.SMALL}
+  function fewDays(r){return (r.on<K.SMALL?C.days(r.on):C.days(r.off)+(r.kind==='num'?' остальных':' без отметки'))+', мало'}
+
   function sayScale(mk,sk,period){
     if(!metric(mk)) return null;
     sk=sk&&scope(mk,sk)?sk:defSk(mk);
@@ -552,7 +556,8 @@ function make(env){
     /* список «название — выше»: название не стоит сразу после предлога (Астамур, 17.12.2026) */
     if(v.bars.length){
       out.push('По дням: '+v.bars.slice(0,BOT.LIST).filter(function(x){return !x.note}).concat(v.bars.slice(0,BOT.LIST).filter(function(x){return !!x.note})).map(function(x){said.push(x.name);
-        return qn(x.name)+(x.kind==='num'?' ('+C.over('num',x.usual)+')':x.kind!=='tag'?' (больше времени'+(x.lag?' накануне':'')+')':x.lag?(sk==='wake'?' (наутро)':' (на следующий день)'):'')+' — '+x.word}).join(', ')+'.'+(v.bars.length>BOT.LIST?' Всего таких отметок '+v.bars.length+'.':''))}
+        var says=[x.kind==='num'?C.over('num',x.usual):x.kind!=='tag'?'больше времени'+(x.lag?' накануне':''):x.lag?(sk==='wake'?'наутро':'на следующий день'):'',x.few].filter(Boolean).join('; ');
+        return qn(x.name)+(says?' ('+says+')':'')+' — '+x.word}).join(', ')+'.'+(v.bars.length>BOT.LIST?' Всего таких отметок '+v.bars.length+'.':''))}
     else if(v.tested) out.push('По дням заметной разницы ни с одной отметкой нет.');
     else if(noMarks()) out.push(TEXT.noMarks);
     else if(sp.short) out.push(TEXT.shortSpan);
@@ -697,12 +702,11 @@ function make(env){
     sig.forEach(function(r){if(seen[r.fid]||picks.length>=3) return;seen[r.fid]=1;picks.push(r)});
     if(sp.short||!F.tested) return reply([sp.short?TEXT.shortSpan:'Для сравнения записей '+sp.label+' мало: нужно не меньше 14 дней с оценкой и 5 дней с отметкой.'],wider(period).concat([openBtn(ctx)]),ctx);
     /* мало дней — с пометкой и после остальных; вечерняя отметка и утренняя шкала — «наутро» (Астамур, 17.12.2026) */
-    function small(r){return Math.min(r.on,r.off)<K.SMALL}
     picks=picks.filter(function(r){return !small(r)}).concat(picks.filter(small));
     if(picks.length){
       out.push('По дням '+sp.label+' заметнее всего:');
       picks.forEach(function(r){
-        var few=!small(r)?'':' ('+(r.on<K.SMALL?C.days(r.on):C.days(r.off)+(r.kind==='num'?' остальных':' без отметки'))+', мало)';
+        var few=small(r)?' ('+fewDays(r)+')':'';
         var sc=qn(metric(r.mk).t)+' '+scope(r.mk,r.sk).whenLong;
         if(r.lag) sc=r.sk==='wake'?'наутро '+qn(metric(r.mk).t):'на следующий день '+sc;
         out.push(qn(r.name)+(r.kind==='num'?', '+C.over('num',r.usual):'')+few+': '+sc+' '+sizeWord(r)+'.')});
