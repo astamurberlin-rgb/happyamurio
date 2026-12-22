@@ -1209,6 +1209,11 @@
     if (!rows.length) return false;
     const best = Math.max(...rows.map(r => r.score)), top = rows.filter(r => r.score === best);
     if (new Set(top.map(r => r.tag)).size > 1) return false;
+    // «Вчера была тренировка», «тоже была вчера» — рассказ о вчерашнем дне, сегодняшнюю отметку не трогаем; перенос — только поправка:
+    // «тренировка была вчера», «нет, вчера была тренировка», «перенеси» (Астамур «Да», 22.12.2026). «Не было» — не перенос.
+    const asked = W.tagFix.includes(said[0]) || DaySpeech.has(spoken, 'не сегодня') || x.move.some(v => DaySpeech.has(spoken, v));
+    const dayAt = said.findIndex(w => x.yesterday.includes(w)), wasAt = said.findIndex(w => W.tagWas.includes(w));
+    if (said.some((w, i) => w === 'не' && W.tagWas.includes(said[i + 1])) || !asked && (dayAt < wasAt || said.some(w => W.tagAlso.includes(w)))) return false;
     const row = top.at(-1);
     const to = DaySpeech.target(spoken, DayChatMarks.sections(yd), DayScaleWords).targets;
     const toSection = to.length === 1 ? to[0] : row.moment ? DayChatMarks.current() : DayChatMarks.sections(yd).find(s => s.k === row.section.k);
