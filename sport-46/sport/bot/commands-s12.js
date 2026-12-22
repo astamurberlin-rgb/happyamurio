@@ -71,7 +71,7 @@ function byPace(s,sec){if(s.distance>0&&!(s.seconds>0))return {seconds:Math.roun
 const PACE_HELP='Темп пишу к бегу и ходьбе вместе с расстоянием: «бег 5 км, темп 5:30».';
 
 /* ---------- «100 на 5, нет, 95 на 5» ---------- */
-const MARK=/[\s,.;:—–-]+(?:ой|нет|тоесть|то есть|вернее|точнее|в смысле|тьфу|ошибся|ошиблась|пардон|стоп|вру|не так)[\s,.:!—–-]+(?:(?:ой|нет|не так|вернее|точнее|вру|ошибся|ошиблась|там|это|было|был|была|все-таки|все же)[\s,]+)*/g;
+const MARK=/[\s,.;:—–-]+(?:ой|нет|тоесть|то есть|вернее|точнее|в смысле|тьфу|ошибся|ошиблась|пардон|стоп|вру|не так|(?:погоди|подожди|постой|стой)(?:те)?)[\s,.:!—–-]+(?:(?:ой|нет|не так|вернее|точнее|вру|ошибся|ошиблась|(?:погоди|подожди|постой|стой)(?:те)?|там|это|было|был|была|все-таки|все же)[\s,]+)*/g;
 function correct(t,ctx){
  const parts=[];let at=0,m;MARK.lastIndex=0;
  while((m=MARK.exec(t))){
@@ -79,6 +79,7 @@ function correct(t,ctx){
   const first=tk[0],second=tk[1];if(!first||!left.some(x=>x.n!=null))continue;
   if(!(first.n!=null||(/^(?:на|по|за)$/.test(first.t)&&second?.n!=null)||(tk.slice(1,4).some(x=>x.n!=null)&&inner(rest,{...ctx,active:null,pending:null}).kind==='record')))continue;
   if(/^(?:еще|потом|затем|следующ)/.test(first.t))continue;
+  if(/погоди|подожди|стой/.test(m[0])&&/^\s*(?:\d+\s*)?(?:мин|сек)/.test(rest))continue;                     // «…, подожди 5 минут» — не поправка
   parts.push(t.slice(at,m.index));at=m.index+m[0].length;MARK.lastIndex=at;
  }
  if(!parts.length)return null;parts.push(t.slice(at));
