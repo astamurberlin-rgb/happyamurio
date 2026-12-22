@@ -16,6 +16,9 @@
   return null;
  }
  const same=(x,y)=>x.id===y.id&&x.sets.length===y.sets.length&&x.sets.every((s,i)=>KEYS.every(k=>(s[k]||0)===(y.sets[i][k]||0)));
+ /* запись прошлого дня, о которой речь: следующая фраза о другом её забывает */
+ let talk=null;X.pastTalk=()=>talk&&state.workouts.some(w=>w.id===talk)?talk:null;
+ {const done=X.statusDone;X.statusDone=kind=>{done?.(kind);if(!['editTime','s12_pastFix','s12_past'].includes(kind))talk=null;};}
  X.s12_past=(a,ctx,ui)=>{
   const day=dayOf(a);if(!day){ui.bubble('Такой даты нет.');return;}
   const list=[];
@@ -34,7 +37,7 @@
    if(end>localNow()){ui.bubble(end.slice(11,16)+' '+label+' ещё не наступило. Назови время ещё раз.');return;}
    const one=list.length===1&&!list[0].sets.some(s=>s.weight>0)&&list[0].sets.some(s=>s.distance>0||s.seconds>0);
    const w={id:'manual-'+Date.now(),kind:one?'cardio':'gym',source:'Моя запись',exercises:list,demo:false,warnings:[],title:one?list[0].name:'Тренировка',icon:null,start,end,notes:a.record.effort?note(list.at(-1),a.record.effort,ui):'',duration:0,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone};
-   w.duration=workoutActiveSeconds(w,start,end);state.workouts.push(w);ui.save();X.lastRecord?.(w.id);
+   w.duration=workoutActiveSeconds(w,start,end);state.workouts.push(w);ui.save();X.lastRecord?.(w.id);talk=w.id;
    const box=ui.bubble('Записано: '+(said?said.toLowerCase()+', ':'')+label);
    for(let r=a.record;r;r=r.next)ui.line(box,window.HappySportBot.confirmLine(r,ctx,r.sets));
    if(a.record.pace)ui.hint(box,'Посчитано по темпу '+a.record.pace+' на километр.');
@@ -54,7 +57,7 @@
   const was=JSON.stringify(w);for(const k of KEYS)if(a.changes[k]!=null)s[k]=a.changes[k];
   if(a.changes.seconds!=null){w.end=plus(w.start,w.exercises.reduce((n,x)=>n+x.sets.reduce((m,y)=>m+(y.seconds>0?y.seconds:0),0),0));w.duration=workoutActiveSeconds(w,w.start,w.end);}
   w.correctedAt=new Date().toISOString();ui.save();
-  const box=ui.bubble('Исправлено: '+dateLabel(String(w.start).slice(0,10)));ui.line(box,window.HappySportBot.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},ctx,[s]));
+  const box=ui.bubble('Исправлено: '+dateLabel(String(w.start).slice(0,10)));const v={type:s.type};for(const k of KEYS)v[k]=s[k]>0?s[k]:null;ui.line(box,window.HappySportBot.confirmLine({kind:'record',exerciseId:e.id,sets:[v]},ctx,[v]));
   ui.undoWith(box,'Отменить',()=>{const i=state.workouts.findIndex(x=>x.id===w.id);if(i>=0)state.workouts[i]=JSON.parse(was);ui.save();});
  };
  /* «Жим лёжа 80 × 8: запас 2 повтора» */

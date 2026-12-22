@@ -159,7 +159,8 @@
  }
  X.editTime=(action,ctx,ui)=>{
   const f=action.field,t=hhmm(action.time),now=()=>ms(localNow());
-  if(state.active){
+  const past=!action.workoutId&&X.pastTalk?.();if(past)action={...action,workoutId:past};   // только что записан прошлый день — «начал в 19:00» о нём, а не об идущей тренировке
+  if(state.active&&!action.workoutId){
    const w=state.active;
    if(f!=='start'){const b=ui.bubble('Тренировка ещё идёт — у неё меняется только начало.');ui.hint(b,'Например: «начал в 19:00».');return;}
    if(!t){ui.bubble('Во сколько началась тренировка? Например: «начал в 19:00».');return;}

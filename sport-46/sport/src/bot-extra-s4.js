@@ -275,7 +275,7 @@
   if(i==null)x.exercises.splice(ei,1);else{e.sets.splice(i,1);if(!e.sets.length)x.exercises.splice(ei,1);}
   x.correctedAt=new Date().toISOString();ui.save();
   const box=ui.bubble(i==null?'Убрано из записи':'Подход убран');
-  ui.line(box,ui.nameOf(e.id)+(gone?' · '+(i+1)+' подход · '+setText(e.id,gone,ui):''));ui.hint(box,'«'+x.title+'» · '+day);
+  ui.line(box,ui.nameOf(e.id)+(gone?' · подход '+(i+1)+' · '+setText(e.id,gone,ui):''));ui.hint(box,'«'+x.title+'» · '+day);
   ui.undoWith(box,'Вернуть',()=>{const y=state.workouts.find(z=>z.id===w.id);if(!y)return;y.exercises=before;if(stamp)y.correctedAt=stamp;else delete y.correctedAt;ui.save();});
  }
 })();

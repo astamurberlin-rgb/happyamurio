@@ -1020,9 +1020,9 @@ function confirmLine(action,ctx,sets=action.sets){
  const e=lib(ctx,action.exerciseId),s=sets[0]||{},parts=[];
  const n=sets.length;
  const U=e?.step?' ступ.':' кг';   // уличный тренажёр со шкалой — ступени (Sport 46.20)
- const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+s.weight+U:action.ask?.field==='weight'?'?'+U:'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?s.distance/1000+' км':s.distance+' м'):'';
+ const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+num(s.weight)+U:action.ask?.field==='weight'?'?'+U:'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?num(s.distance/1000)+' км':num(s.distance)+' м'):'';
  const core=[w,r].filter(Boolean).join(' × ');
- const one=x=>[x.weight>0?(x.added?'+':'')+x.weight+U:'',x.reps!=null?String(x.reps):'',x.seconds!=null&&x.reps==null?Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0'):''].filter(Boolean).join(' × ')+(x.type==='warmup'?' разминка':'');
+ const one=x=>[x.weight>0?(x.added?'+':'')+num(x.weight)+U:'',x.reps!=null?String(x.reps):'',x.seconds!=null&&x.reps==null?Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0'):''].filter(Boolean).join(' × ')+(x.type==='warmup'?' разминка':'');
  if(n>1&&sets.some(x=>one(x)!==one(s)))return (e?.name||action.exerciseId)+' · '+sets.map(one).join(', ');
  if(n>1&&!r&&!w&&t&&!d)return (e?.name||action.exerciseId)+' · '+n+' × '+t;      // «планка 2 × 1:00»
  if(n>1)parts.push(n+' × '+(r||'?')+(w?' · '+w:''));else if(core)parts.push(core);
