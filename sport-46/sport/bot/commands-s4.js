@@ -5,7 +5,7 @@
    — Claude · 19.12.2026 */
 (function(root){
 'use strict';
-const WEEK=['понедельник','вторник','сред[ауые]','четверг','пятниц','суббот','воскресень'];
+const WEEK=['понедельни[кч]','вторни[кч]','сред[ауые]','четверг','пятни[цч]','суббот','воскрес(?:ень|н)'];   // и «пятничную тренировку»
 const MONTHS=['январ','феврал','март','апрел','ма[яй]','июн','июл','август','сентябр','октябр','ноябр','декабр'];
 const DATE=new RegExp(' (\\d{1,2}) (?:числа )?('+MONTHS.join('|')+')\\S*(?= )');
 const ORD=['перв','втор','трет','четверт','пят','шест','седьм','восьм','девят','десят'];
@@ -52,6 +52,11 @@ function setNo(P){
  return / последн\S* (?:подход|сет)/.test(P)?'last':null;
 }
 
+/* удаление подхода или упражнения из прошлой записи — для пачки S8, где фраза про «вчерашнюю тренировку» (аудит 22.12.2026) */
+root.HappySportBotPastSet=function(s,P,h){
+ const W=when(P),ids=h.options(s),set=setNo(P);
+ return {kind:'s4_fixSet',exerciseId:ids.length===1?ids[0]:null,...(ids.length?{exerciseIds:ids}:{}),set,remove:true,...(set==null&&!/ (?:подход|сет)/.test(P)?{all:true}:{}),...W};
+};
 (root.HappySportBotCommandsMore=root.HappySportBotCommandsMore||[]).push(function(text,ctx,h){
  ctx=ctx||{};
  const s=norm(text,h);if(!s)return null;
@@ -75,8 +80,8 @@ function setNo(P){
  if(/ (поделись|поделиться|поделимся|расшарь|отправь|скинь|перешли) /.test(P)&&!sched&&(train||entry))return {kind:'s4_share',...W,last};
  /* подходы в старой записи: «во вчерашнем жиме третий подход был 85» */
  if(/ (подход|сет)/.test(P)&&!sched&&(/ (вчера|позавчера|сегодняшн|прошл)/.test(P)||W.day||entry)&&/ (был|было|исправ\S*|поправ\S*|измени|убери|убрать|удали|удалить|вычеркни) /.test(P)){
-  const id=h.exerciseIn(s);
-  if(id)return {kind:'s4_fixSet',exerciseId:id,set:setNo(P),remove:/ (убери|убрать|удали|удалить|вычеркни) /.test(P),...W};
+  const id=h.exerciseIn(s),remove=/ (убери|убрать|удали|удалить|вычеркни) /.test(P),ids=h.options?.(s)||[];
+  if(id||ids.length||remove)return {kind:'s4_fixSet',exerciseId:id,...(ids.length?{exerciseIds:ids}:{}),set:setNo(P),remove,...W};
  }
  /* правка записи: название, дата, время */
  if(!sched&&(train||entry)){
@@ -125,7 +130,7 @@ function setNo(P){
   if(days.length)return {kind:'s4_repeat',days,time:times(P)[0]||null,...prog()};
  }
  /* перенести или изменить время любого занятия: «с пятницы на субботу в 11» */
- if(train&&!recm&&(/ (переставь|переставить|перекинь|перенес\S*|перенос\S*|передвин\S*|сдвин\S*) /.test(P)||(/ (измени|изменить|поменяй|смени) /.test(P)&&/ врем/.test(P)))){
+ if((train||prog().templateId)&&!recm&&(/ (переставь|переставить|перекинь|перенес\S*|перенос\S*|передвин\S*|сдвин\S*) /.test(P)||(/ (измени|изменить|поменяй|смени) /.test(P)&&/ врем/.test(P)))){
   const i=P.lastIndexOf(' на '),a=when(i<0?P:P.slice(0,i)+' '),b=i<0?{}:when(P.slice(i+3)),t=times(P);
   if(!(b.relative||b.weekday||b.day||t.length))return null;
   return {kind:'s4_move',...a,toRelative:b.relative||null,toWeekday:b.weekday||null,toDay:b.day||null,time:t.pop()||null,...prog()};
