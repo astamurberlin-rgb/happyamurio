@@ -18,23 +18,22 @@ var ALIAS={
  /* Ciqual (10.12.2026): клетчатка AOAC, хлорид и этанол — те же величины, что у строк журнала «Клетчатка», «Хлорид», «Алкоголь»: без вторых строк */
  fib:['г',[['prop:ciqual:34100']]],cl:['мг',[['prop:ciqual:10170'],['prop:cofid:CL']]],alc:['г',[['prop:ciqual:60000'],['prop:cofid:ALCO']]],
  ciqual_41819:['г',[['prop:ciqual:41819']]],
- ciqual_51104:['мкг',[['prop:ciqual:51104']]],
- ciqual_52100:['мкг',[['prop:ciqual:52100']]],
- ciqual_53100:['мг',[['prop:ciqual:53100']]],
- ciqual_56700:['мкг',[['prop:ciqual:56700'],['prop:cofid:FOLT']]],
+ vA:['мкг',[['prop:usda:1106'],['prop:kfct:C10100'],['prop:mext:vitamin_a_rae',1],['prop:ciqual:51104']]],
+ vD:['мкг',[['prop:ciqual:52100'],['prop:cofid:VITD']]],
+ vE:['мг',[['prop:cofid:ATOPH'],['prop:usda:1109'],['prop:kfct:C10301'],['prop:mext:alpha_tocopherol'],['prop:ciqual:71010'],['prop:ciqual:53100']]],
+ b9:['мкг',[['prop:usda:1190'],['prop:kfct:C20900'],['prop:ciqual:56702'],['prop:ciqual:56700'],['prop:cofid:FOLT']]],
  caf:['мг',[['prop:usda:1057']]],theo:['мг',[['prop:usda:1058']]],cho:['мг',[['prop:usda:1180']]],
  se:['мкг',[['prop:ciqual:10340'],['prop:usda:1103'],['prop:kfct:B11000'],['prop:mext:selenium'],['prop:cofid:SE']]],
  trans:['г',[['prop:usda:1257'],['prop:kfct:E10900'],['prop:dessert:trans_fat'],['prop:cofid:FODTRANS']]],
  lyc:['мг',[['prop:usda:1122'],['prop:cofid:LYCO']]],lut:['мг',[['prop:usda:1123']]],phst:['мг',[['prop:usda:1283'],['prop:cofid:Total PHYTO'],['prop:cofid:PHYTO']]],
  b3ne:['мг',[['prop:kfct:C20301'],['prop:mext:niacin_equiv',1],['prop:cofid:NIACEQU']]],
  /* порция 2 (02.12.2026): вещества без своей строки журнала — витамеры, жирные кислоты, стерины; цистин USDA и MEXT идёт в «Метионин + цистеин» (как цистеин KFCT и BLS) */
- vArae:['мкг',[['prop:usda:1106'],['prop:kfct:C10100'],['prop:mext:vitamin_a_rae',1]]],
- ret:['мкг',[['prop:ciqual:51200'],['prop:usda:1105'],['prop:kfct:C10102'],['prop:mext:retinol'],['prop:cofid:ALTRET']]],vD2:['мкг',[['prop:ciqual:52200'],['prop:usda:1111'],['prop:kfct:C10201']]],
- vD3:['мкг',[['prop:ciqual:52300'],['prop:usda:1112'],['prop:kfct:C10202'],['prop:cofid:VITD3']]],atoc:['мг',[['prop:ciqual:71010'],['prop:usda:1109'],['prop:kfct:C10301'],['prop:mext:alpha_tocopherol'],['prop:cofid:ATOPH']]],
+ ret:['мкг',[['prop:ciqual:51200'],['prop:usda:1105'],['prop:kfct:C10102'],['prop:mext:retinol'],['prop:cofid:RET']]],vD2:['мкг',[['prop:ciqual:52200'],['prop:usda:1111'],['prop:kfct:C10201']]],
+ vD3:['мкг',[['prop:ciqual:52300'],['prop:usda:1112'],['prop:kfct:C10202'],['prop:cofid:VITD3']]],
  btoc:['мг',[['prop:usda:1125'],['prop:mext:beta_tocopherol'],['prop:cofid:BTOPH']]],gtoc:['мг',[['prop:usda:1126'],['prop:mext:gamma_tocopherol'],['prop:cofid:GTOPH']]],
  dtoc:['мг',[['prop:usda:1127'],['prop:mext:delta_tocopherol'],['prop:cofid:DTOPH']]],at3:['мг',[['prop:usda:1128'],['prop:cofid:ATOTR']]],bt3:['мг',[['prop:usda:1129']]],
  gt3:['мг',[['prop:usda:1130'],['prop:cofid:GTOTR']]],dt3:['мг',[['prop:usda:1131']]],vK1:['мкг',[['prop:ciqual:54101'],['prop:usda:1185'],['prop:kfct:C10401'],['prop:cofid:VITK1']]],
- vK2:['мкг',[['prop:ciqual:54104'],['prop:usda:1183'],['prop:kfct:C10402']]],vKd:['мкг',[['prop:usda:1184']]],fdfe:['мкг',[['prop:ciqual:56702'],['prop:usda:1190'],['prop:kfct:C20900']]],
+ vK2:['мкг',[['prop:ciqual:54104'],['prop:usda:1183'],['prop:kfct:C10402']]],vKd:['мкг',[['prop:usda:1184']]],
  ffood:['мкг',[['prop:ciqual:56704'],['prop:usda:1187']]],fola:['мкг',[['prop:ciqual:56708'],['prop:usda:1186'],['prop:kfct:C20902'],['prop:dessert:folic_acid']]],hyp:['г',[['prop:usda:1228']]],
  acar:['мг',[['prop:usda:1108'],['prop:mext:alpha_carotene'],['prop:cofid:ACAR']]],bcry:['мг',[['prop:usda:1120'],['prop:mext:beta_cryptoxanthin']]],
  bceq:['мг',[['prop:mext:beta_carotene_equiv'],['prop:cofid:CAREQU']]],camp:['мг',[['prop:usda:1286'],['prop:cofid:CAMPHYTO']]],stig:['мг',[['prop:usda:1285'],['prop:cofid:STIGPHYTO']]],bsit:['мг',[['prop:usda:1288'],['prop:cofid:BSITPHYTO']]],
@@ -166,8 +165,7 @@ var ALIAS={
  cofid_polyfodc:['г',[['prop:cofid:POLYFODc']]],
  cofid_satfodx6:['г',[['prop:cofid:SATFODx6']]],
  cofid_totbrfod:['г',[['prop:cofid:TOTBRFOD']]],
- cofid_ret:['мкг',[['prop:cofid:RET']]],
- cofid_vitd:['мкг',[['prop:cofid:VITD']]],
+ cofid_ret:['мкг',[['prop:cofid:ALTRET']]],
  cofid_13cisret:['мкг',[['prop:cofid:13CISRET']]],
  cofid_dehyret:['мкг',[['prop:cofid:DEHYRET']]],
  cofid_retald:['мкг',[['prop:cofid:RETALD']]],
@@ -224,6 +222,7 @@ function aliasOf(customKey,food){return food&&DATASET_ALIAS_OF[food.catalogDatas
 /* Те же показатели в других единицах и служебные суммы каталогов (кДж, зола, углеводы «по разности», МЕ): в журнал не выносятся, остаются в карточке продукта */
 var TECH={};["prop:cofid:FOD12:0xb","prop:cofid:FOD13:0xb","prop:cofid:FOD14:0xb","prop:cofid:FOD15:0xb","prop:cofid:FOD16:0xb","prop:cofid:FOD17:0xb","prop:cofid:FOD18:0xb","prop:cofid:FOD20:0xb","prop:cofid:FOD22:0xb","prop:cofid:FOD24:0xb","prop:cofid:FOD12:1c","prop:cofid:FOD15:1c","prop:cofid:FOD18:4cn3","prop:cofid:FOD20:2","prop:cofid:FOD21:5cn3","prop:cofid:FOD22:2cn6","prop:cofid:FOD22:4cn6","prop:cofid:FOD24:1","prop:cofid:FOD20:5","prop:cofid:FOD22:5","prop:cofid:FOD22:6","prop:cofid:FOD10:1c","prop:cofid:FOD16:2c","prop:cofid:FOD16:4c","prop:cofid:KJ","prop:cofid:TOTNIT","prop:cofid:TRYP60","prop:cofid:Other CHOL and PHYTO","prop:ciqual:327","prop:ciqual:332","prop:ciqual:333","prop:ciqual:10000","prop:ciqual:25000","prop:usda:1005","prop:usda:1007","prop:usda:1062","prop:usda:1104","prop:usda:1110","prop:usda:1242","prop:usda:1246","prop:usda:1002","prop:usda:2047","prop:usda:2048","prop:mext:protein_aa","prop:mext:fat_tag","prop:mext:carb_monosaccharide_equiv","prop:mext:carb_difference_available","prop:mext:carb_total_by_difference","prop:mext:ash","prop:kfct:A10600","prop:kfct:A10600_fiber","prop:kfct:A10500","prop:kfct:E10200","prop:preserve:ash_g","prop:dessert:energy_kj","prop:dessert:carbohydrate"].forEach(function(k){TECH[k]=1});
 function technical(customKey){return !!TECH[customKey]}
+function aliasPick(f,key){var u=ALIAS[key][0],k=unitFactor(f.unit,u);if(k==null)return null;var out=clone(f);out.aliasOf=f.key;out.unit=u;out.canonicalUnit=u;out.value=Number((out.value*k).toPrecision(12));return out}
 function aliasField(c,key,food){
  var a=ALIAS[key];if(!a)return null;
  for(var i=0;i<a[1].length;i++){
@@ -234,8 +233,13 @@ function aliasField(c,key,food){
  }
  return null;
 }
+/* Брать раньше своего поля каталога: та же строка, но величина ровно та, для которой дана норма. */
+var PREFER={b9:['prop:usda:1190','prop:kfct:C20900'],vE:['prop:cofid:ATOPH']};
+function has(f){return !!(f&&f.status==='value'&&finite(f.value)!=null)}
 function fieldFor(food,key){
  var c=food&&food.composition;if(!c||c.version!==1)return null;
+ if(key==='vK'){var k1=fieldFor(food,'vK1');if(has(k1))return Object.assign(clone(k1),{aliasOf:'vK1'})}   // норма K дана для K1: где база указывает K1 отдельно, берём его
+ if(PREFER[key]){var first=c.fields.find(function(x){return x.kind==='custom'&&PREFER[key].indexOf(x.key)>=0&&has(x)});if(first){var pf=aliasPick(first,key);if(pf)return pf}}
  var own=c.fields.find(function(f){return f.kind==='standard'&&f.key===key})||c.fields.find(function(f){return f.kind==='custom'&&f.mapsTo===key})||null;
  if(own&&own.status!=='missing')return own;
  return aliasField(c,key,food)||own;
