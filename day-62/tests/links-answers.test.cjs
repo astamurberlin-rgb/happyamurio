@@ -1165,3 +1165,20 @@ test('«с начала лечения» (Астамур, 19.12.2026): нача�
   assert.equal(rn.lines[0], 'Считаю с первой записи. Если лечение началось позже, назови дату, например «с 1 сентября».');
   assert.deepEqual(rn.ctx.period, { kind: 'all' });
 });
+
+test('бот: период короче месяца — только ход и строка о периоде, сравнений по дням нет ни в одном ответе (Астамур, 17.12.2026)', () => {
+  const { M } = make(), zar = tag('zar');
+  [7, 14, 21, 27].forEach(n => {
+    const period = { kind: 'last', n };
+    [{ ask: 'scale', mk: 'e', sk: 'eve', period }, { ask: 'mark', fid: zar, period }, { ask: 'pair', fid: zar, mk: 'e', sk: 'eve', period }, { ask: 'top', period }].forEach(q => {
+      const r = M.answer(q, null), where = q.ask + ' ' + n;
+      if (r.lines.some(l => /не было|записей нет/.test(l))) return;
+      assert.ok(r.lines.includes(T.shortSpan), where + ': ' + r.lines.join(' | '));
+      ['why', 'periods', 'detail'].forEach(ask => { const a = r.ctx && M.answer({ ask }, r.ctx); if (a) assert.ok(!a.lines.some(l => /^По дням|сравнил/.test(l)), where + ' ' + ask + ': ' + a.lines.join(' | ')); });
+      assert.ok(!r.lines.some(l => /^По дням|^По периодам/.test(l)), where + ': ' + r.lines.join(' | '));
+      assert.ok(r.buttons.some(b => b.name === 'За месяц' || b.name === 'За всё время'), where + ' ' + r.buttons.map(b => b.name));
+    });
+  });
+  const month = M.answer({ ask: 'scale', mk: 'e', sk: 'eve', period: { kind: 'last', n: 28 } }, null);
+  assert.ok(!month.lines.includes(T.shortSpan));
+});
