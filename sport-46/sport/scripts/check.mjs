@@ -20,6 +20,7 @@ import './check-icons.mjs';
 import './check-studio-bridge.mjs';
 import './check-sport-docs.mjs';
 import './check-sport-bot.mjs';
+import './check-sport-dialogs.mjs';
 import {readFile,readdir} from 'node:fs/promises';
 import {Script,createContext,runInContext} from 'node:vm';
 import assert from 'node:assert/strict';

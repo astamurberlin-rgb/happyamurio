@@ -46,8 +46,8 @@
         var food=root.MealProducts?root.MealProducts.forItem(item,foods,db):foods[item.fid],nativeReference=root.MealCatalog&&root.MealCatalog.verifiedReference&&root.MealCatalog.verifiedReference(food),grams=finite(item.g),values={},statuses={};
         fs.forEach(function(f){
           var v=null;
-          if(food){v=root.MealProducts?root.MealProducts.value(food,f.key,readValue):macro[f.key]?finite(food[macro[f.key]]):food.b?finite(readValue(food.b,f.key)):null}
-          var field=root.MealProducts&&root.MealProducts.fieldFor(food,f.key);statuses[f.key]=field&&field.sourceQualifier&&field.sourceQualifier.state==='trace'&&field.status!=='value'?'trace':field?field.status:v==null?'missing':'value';
+          if(food){v=root.MealProducts?(root.MealForms?root.MealForms.day(food,f.key,readValue):root.MealProducts.value(food,f.key,readValue)):macro[f.key]?finite(food[macro[f.key]]):food.b?finite(readValue(food.b,f.key)):null}
+          var field=root.MealProducts&&root.MealProducts.fieldFor(food,f.key);statuses[f.key]=field&&field.sourceQualifier&&field.sourceQualifier.state==='trace'&&field.status!=='value'?'trace':v!=null?'value':field?field.status:'missing';
           values[f.key]=v==null||grams==null?null:v*grams/100;
         });
         out.push({date:d,section:names[item.sec]||item.sec||'Без раздела',sectionKey:item.sec||'',id:item.id||'',foodId:item.fid||'',name:food?food.n:(item.name||item.fid||'Неизвестный продукт'),grams:grams,quantity:finite(item.q),unit:item.u||'',time:/^([01]\d|2[0-3]):[0-5]\d$/.test(item.t||'')?item.t:'',manual:!!item.tm,source:food?(food.src||''):'нет данных',nutrientSource:nativeReference?(nativeReference.kind==='KAV'?'Happy Meal · Кавказская кухня':'BLS 4.0'):food&&food.catalogSource?(food.catalogSource==='USDA'?'USDA · SR Legacy · апрель 2018':food.catalogSource==='MEXT'?'MEXT · 2023, исправления 27.03.2026':food.catalogSource==='HM-UZ'&&food.sourceInfo?food.sourceInfo.source+' · оценка без калибровки потерь':'Happy Meal · расчёт по MEXT'):food&&food.composition?'Пользовательский состав · версия '+(food.revision||0):food&&food.b?(String(food.b).charAt(0)==='Z'?'Happy Meal · Кавказская кухня':'BLS 4.0'):'нет данных',code:food&&(food.catalogCode||food.b)||'',values:values,statuses:statuses,index:index});
@@ -57,7 +57,8 @@
           row.source=ss.source||'Этикетка добавки · источник не указан';row.nutrientSource='Сохранённый состав добавки · версия '+(ss.revision||0)+' · счётчик';row.code='';row.foodId=ss.variantId||item.fid||'';}
       });
     });
-    if(root.HappySupplementNutrition)out=out.concat(root.HappySupplementNutrition.nutritionRows(range,undefined,fs,db.sections));
+    if(root.HappySupplementNutrition)out=out.concat(root.HappySupplementNutrition.nutritionRows(range,undefined,fs,db.sections).map(function(r){   // добавки — в том же счёте нормы, что журнал (nutrient-forms.js)
+      if(root.MealForms)fs.forEach(function(f){var v=root.MealForms.row(r.values,f.key);if(v!=null&&r.values[f.key]==null&&r.statuses[f.key]==='missing'){r.values[f.key]=v;r.statuses[f.key]='value'}});return r}));
     return out.sort(function(a,b){return a.date.localeCompare(b.date)||(a.time||'99:99').localeCompare(b.time||'99:99')||a.index-b.index});
   }
   function aggregate(rows,fs){

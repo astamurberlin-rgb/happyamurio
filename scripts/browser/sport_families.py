@@ -1,7 +1,7 @@
 """Библиотека упражнений Sport: семейство «Подтягивания» — настоящая страница Sport в Chrome, экран 393×852.
 Путь человека: поиск по слову варианта открывает карточку семейства; у семейства пять вариантов хвата (пилюли);
 выбранный вариант — тот, что добавляется в шаблон и в тренировку; «Подтягивание на параллельных рукоятях» — своя
-карточка без пилюль; упражнение без своей картинки показывает общую заглушку; «разминка» и «заминка» находят
+карточка без пилюль; упражнения показывают рисунки из каталога; «разминка» и «заминка» находят
 упражнения разминки и заминки.
 Раньше это смотрела отдельная проверка sport-NN/scripts/check-families.mjs; она открывала Sport без входа и с Sport 44
 (первый экран и вход сразу) перестала работать. Перенесена сюда 16.11.2026.
@@ -136,13 +136,13 @@ with sync_playwright() as p:
     out["wide_grip"] = look(page, "()=>allExercises().filter(e=>matches(e,'широкий хват')).map(e=>e.id).join()")
     out["narrow_grip"] = look(page, "()=>allExercises().filter(e=>matches(e,'узкий хват')).map(e=>e.id).sort().join()")
 
-    # 9. картинки: найденная по названию или виду остаётся; без своей картинки — общая заглушка
-    out["pics"] = look(page, "()=>Object.fromEntries(['pull-up','neutral-pull-up','band-pull-up','barbell-back-squat','squat','plank'].filter(id=>exercise(id)).map(id=>[id,exerciseSportIcon(exercise(id))]))")
+    # 9. картинки справочника и узких хватов, которые добавляет само приложение
+    out["pics"] = look(page, "()=>Object.fromEntries(['pull-up','neutral-pull-up','band-pull-up','barbell-back-squat','squat','rest','pull-up-narrow','chin-up-narrow'].filter(id=>exercise(id)).map(id=>[id,exerciseSportIcon(exercise(id))]))")
     out["sneakers"] = look(page, "()=>allExercises().some(e=>exerciseSportIcon(e)==='sport:37_other_activity')")
     library(page, "мёртвый жук")
     out["dead_bug_src"] = page.eval_on_selector_all("#library-results .sport-thumbnail img", "els=>els.map(e=>e.getAttribute('src'))")
     page.wait_for_timeout(600)
-    out["placeholder_loaded"] = page.eval_on_selector("#library-results .sport-thumbnail img", "e=>e.complete&&e.naturalWidth===512")
+    out["picture_loaded"] = page.eval_on_selector("#library-results .sport-thumbnail img", "e=>e.complete&&e.naturalWidth===192&&e.width===52&&e.height===52")
 
     # 10. «разминка» и «заминка»
     out["warmup"] = len(library(page, "Разминка"))
@@ -171,9 +171,9 @@ checks = [
     ("выбранный вариант добавлен в шаблон «Турники»", out["bars_offered"] and "wide-pull-up:Подтягивание широким хватом" in out.get("bars_items", [])),
     ("выбранный вариант добавлен в новую текущую тренировку", out["active"] == ["pull-up-narrow:Подтягивание узким хватом"]),
     ("прежний номер-дубль открывается, но в поиске не предлагается", out["old_id"] == "pull-up-wide" and out["wide_grip"] == "wide-pull-up" and out["narrow_grip"] == "chin-up-narrow,pull-up-narrow"),
-    ("у подтягиваний, резины и приседа со штангой — свои картинки", all(pics.get(i) != "media:placeholder" for i in ["pull-up", "neutral-pull-up", "band-pull-up", "barbell-back-squat"]) and pics.get("band-pull-up") == "sport:05_resistance_band"),
-    ("без своей картинки — общая заглушка, кроссовок «Другое занятие» в библиотеке нет", all(pics[i] == "media:placeholder" for i in ["squat", "plank"] if i in pics) and not out["sneakers"]),
-    ("заглушка показана и загрузилась", bool(out["dead_bug_src"]) and all(s.endswith("placeholder.png") for s in out["dead_bug_src"]) and out["placeholder_loaded"]),
+    ("карточки показывают свои рисунки, включая «Отдых»", all(pics.get(i) == "card:" + i for i in ["pull-up", "neutral-pull-up", "band-pull-up", "barbell-back-squat", "squat", "rest"]) and not out["sneakers"]),
+    ("узкие хваты наследуют рисунки прямого и обратного хвата", all(pics.get(i + "-narrow") == "card:" + i for i in ["pull-up", "chin-up"])),
+    ("поиск показывает рисунок «Мёртвого жука»", out["dead_bug_src"] == ["../assets/sport-icons/v5/dead-bug.webp"] and out["picture_loaded"]),
     ("«разминка» и «заминка» находят упражнения", out["warmup"] >= 3 and out["cooldown"] >= 3),
     ("без ошибок на странице", not errors),
 ]

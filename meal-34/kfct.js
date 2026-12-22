@@ -3,7 +3,8 @@
    съедобной части; русские названия — его черновик), 130 недостающих русских названий и 5 совпадавших — Claude (17.11.2026).
    Файл — запись манифеста «kfct» ветки meal-libraries (схема happy-meal-kfct/1). В файле значения как в источнике: число,
    «-» (нет данных), «Tr» (следы), «(x)» (в скобках — оценённое или заимствованное). Перенос в поля Meal — здесь, только совместимое
-   по смыслу и единице (те же правила, что у MEXT): RAE — не ретиноловый эквивалент BLS, витамин E KFCT — своей строкой.
+   по смыслу и единице (те же правила, что у MEXT): витамин A (RAE) и альфа-токоферол идут в свои витамины через ALIAS
+   в meal-products-model.js (22.12.2026), витамин E KFCT (альфа-токофероловый эквивалент) — своей строкой.
    Углеводы (Астамур и Михалыч 17.11.2026): в KFCT — «углеводы всего» вместе с клетчаткой; в Meal, как у BLS и MEXT, углеводы
    без клетчатки, поэтому в поле «Углеводы» — всего минус клетчатка (≈, расчёт), а «углеводы всего» — своей строкой рядом.
    Клетчатка не указана — в поле идут углеводы всего (≈). Неизвестное — не ноль.
@@ -29,8 +30,6 @@ var CONVERT={'kcal>ккал':1,'g>г':1,'mg>мг':1,'μg>мкг':1,'μg>мг':0.
 var OWN={A10600:'Углеводы всего (с клетчаткой)',A10500:'Зола',C10100:'Витамин A (RAE)',C10102:'Ретинол',B11000:'Селен',
  C20301:'Ниациновый эквивалент',C20900:'Фолат (пищевые фолатные эквиваленты)',C20902:'Фолиевая кислота (синтетическая)',C10300:'Витамин E (KFCT)',
  C10301:'Альфа-токоферол',C10201:'Витамин D2',C10202:'Витамин D3',C10401:'Витамин K1',C10402:'Витамин K2',D10309:'Таурин',E10200:'Жирные кислоты, всего',E10900:'Трансжирные кислоты, всего'};
-/* Поле Meal пустое, потому что значение есть своей строкой — карточка пишет, где смотреть. */
-var ELSEWHERE={vA:'KFCT_RAE',vE:'KFCT_vitamin_E'};
 function P(){return root.MealProducts}
 function norm(x){return String(x||'').normalize('NFKC').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim()}
 function words(s){return norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean)}
@@ -61,7 +60,6 @@ function makeFood(r){
   std[m[0]]={value:c.value==null?null:round(c.value*m[1]),status:c.status,sourceQualifier:c.q,notes:c.note};
  });
  std.carb=carbs(r,idx);
- Object.keys(ELSEWHERE).forEach(function(k){var c=cell(r.v[idx[k==='vA'?'C10100':'C10300']]);std[k]={value:null,status:'missing',sourceQualifier:{state:'missing',reason:ELSEWHERE[k]},notes:c.status==='value'?'Другое определение в KFCT — своей строкой ниже.':c.note}});
  Object.keys(OWN).forEach(function(code){
   var d=meta.fields[code],c=cell(r.v[idx[code]]),u=UNIT[d.unit];
   if(c.status!=='value'&&!c.q)return;   // пустые свои строки не показываем

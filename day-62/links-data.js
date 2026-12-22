@@ -20,7 +20,7 @@ function make(h){
   if(keys.length) for(var d=parse(keys[0]),last=parse(keys[keys.length-1]);d<=last;d.setDate(d.getDate()+1)) ALL.push(new Date(d));
   var dates=ALL.map(iso);
   REC=dates.map(function(k){return DB.days[k]||null});
-  DB.sections.forEach(function(s,i){ORDER[s.k]=i;(s.tags||[]).forEach(function(t){if(TAG_SEC[t]==null)TAG_SEC[t]=s.k})});
+  DB.sections.forEach(function(s,i){ORDER[s.k]=i;(s.tags||[]).forEach(function(t){if(TAG_SEC[t]==null||/^ob_/.test(TAG_SEC[t]))TAG_SEC[t]=s.k})});   // место тега — обычный раздел, свой раздел наблюдения (ob_) — только если другого нет
   function metricOf(k){return DB.metrics.filter(function(m){return m.k===k})[0]}
   function secOf(k){return DB.sections.filter(function(s){return s.k===k})[0]}
 
@@ -43,6 +43,15 @@ function make(h){
       var a=((e.taps||{})[k])||[],c=sk!=='day'?(e.cp||{})[sk]:null,lim=c&&c.time?h.mealMin(c.time):null;
       if(a.some(function(x){var t=h.mealMin(x.t);return lim==null||t==null||t<=lim})) return true;
       return Object.keys(e.cp||{}).length||a.length?false:null;
+    });
+  }
+  /* то же правило, но числом: сколько раз нажали до оценки раздела; null и 0 стоят там же, где null и false в tapSeries */
+  function tapCounts(k,sk){
+    var on=tapSeries(k,sk);
+    return REC.map(function(e,i){
+      if(!on[i]) return on[i]==null?null:0;
+      var c=sk!=='day'?(e.cp||{})[sk]:null,lim=c&&c.time?h.mealMin(c.time):null;
+      return e.taps[k].reduce(function(s,x){var t=h.mealMin(x.t);return lim==null||t==null||t<=lim?s+(x.n||1):s},0);
     });
   }
   /* счётчик нажатий: сколько раз нажали за день (как в приложении: запись без числа — одно нажатие); у остальных отметок числа нет */
@@ -76,7 +85,7 @@ function make(h){
       out.push({kind:'cnt',group:'time',id:'c:'+c.k,name:c.t,raw:cntSeries(c.k),lag:sk!=='day'&&ORDER[sk]===0});
     });
     (DB.taps||[]).forEach(function(c){
-      out.push({kind:'tag',group:'tap',id:'p:'+c.k,name:c.t,raw:tapSeries(c.k,sk),lag:false});
+      out.push({kind:'tag',group:'tap',id:'p:'+c.k,name:c.t,raw:tapSeries(c.k,sk),num:tapCounts(c.k,sk),lag:false});
     });
     h.mealFeats().forEach(function(m){
       var lag=sk!=='day'&&ORDER[m.k]!=null&&ORDER[m.k]>ORDER[sk];

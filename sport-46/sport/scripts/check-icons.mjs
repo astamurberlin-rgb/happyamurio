@@ -1,17 +1,60 @@
+import {loadSportIcons} from './icon-catalog.mjs';
+import {loadSeed} from './seed.mjs';
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {createContext,runInContext} from 'node:vm';
 
 const root=new URL('../',import.meta.url);
 const read=path=>readFile(new URL(path,root),'utf8');
-const catalog=JSON.parse(await read('../../assets/sport-icons/v2/catalog.json'));
+const seed=await loadSeed(), catalog=await loadSportIcons(seed,'../assets/');
+const warmed=[];
+class Image {
+  set src(url) { warmed.push(url); }
+  decode() { return Promise.resolve(); }
+}
 const studio=JSON.parse(await read('../prototypes/happy-icon-studio-manifest.json'));
 for(const p of studio.planned.filter(x=>x.catalogId))assert.ok(catalog.find(x=>x.id===p.catalogId)?.aliases?.includes(p.id),'Missing Studio alias: '+p.id);
-const context=createContext({URL,location:{href:'https://example.test/sport/',origin:'https://example.test'},SEED:{icons:{'calendar-blank':'calendar',waves:'waves',barbell:'barbell'}},kindIcon:k=>({sea:'waves',bars:'person-simple',gym:'barbell'}[k]||'barbell')});
+const context=createContext({URL,Image,location:{href:'https://example.test/sport/',origin:'https://example.test'},SEED:{activities:seed.activities,icons:{'calendar-blank':'calendar',waves:'waves',barbell:'barbell'}},kindIcon:k=>({sea:'waves',bars:'person-simple',gym:'barbell'}[k]||'barbell')});
 runInContext((await read('src/sport-icons.js')).replace('__SPORT_ICON_CATALOG__',JSON.stringify(catalog)),context);
 const identity=await read('src/workout-identity.js');
 runInContext(identity.slice(0,identity.indexOf('function workoutIdentityForm')),context);
 const result=expr=>runInContext(expr,context);
+
+// All card images should be ready on the first display, with one request per file.
+result('sportIconsWarm()');
+assert.equal(new Set(warmed).size,catalog.length);
+assert.equal(warmed.length,catalog.length);
+const pictures=catalog.filter(x=>x.cards);
+assert.equal(pictures.length,317);
+assert.equal(pictures.filter(p=>p.cards.length===2).length,16);
+assert.equal(pictures.flatMap(p=>p.cards).length,seed.exercises.length+seed.activities.length);
+for(const {cards,src} of pictures){
+  const file=await readFile(new URL(src,new URL('../../',import.meta.url)));
+  assert.equal(file.toString('ascii',8,12),'WEBP',src);
+  assert.equal(file.toString('ascii',12,16),'VP8L',src);
+  const dims=file.readUInt32LE(21);
+  assert.deepEqual([(dims&0x3fff)+1,((dims>>>14)&0x3fff)+1,(dims>>>28)&1],[192,192,1],src);
+  assert.ok(warmed.includes(src));
+  for (const id of cards) {
+    const activity=seed.activities.find(a=>a.id===id);
+    const picture=activity?'sportActivityIcon('+JSON.stringify(activity.name_ru)+',"person-simple",'+JSON.stringify(id)+')':
+      'exerciseSportIcon('+JSON.stringify(seed.exercises.find(e=>e.id===id))+')';
+    const html=result('sportIconMarkup('+picture+')');
+    assert.ok(html.includes('src="'+src+'"'),id);
+    assert.doesNotMatch(html,/loading=|decoding=|\?v=/);
+    if(activity)assert.equal(result('sportIconMarkup(workoutIconName({title:'+JSON.stringify(activity.name_ru)+'}))'),html);
+  }
+}
+for(const [exercise,activity] of [['hollow-hold','core-session'],['push-up','strength-bodyweight'],['combat-jump-rope','jump-rope']]){
+  assert.notEqual(result(`sportCardSources.get("${exercise}")`),result(`sportCardSources.get("hsp.activity.${activity}")`));
+}
+assert.equal(result('workoutIconName({title:"Баскетбол на коляске"})'),'sport:35_adaptive_sport');
+assert.equal(result('workoutIconName({title:"Баскетбол",icon:"sport:22_tennis"})'),'sport:22_tennis');
+result("sportStudioState.placements={'exercise:band-row':{kind:'catalog',id:'sport:22_tennis'},'category:sport:20_basketball':{kind:'catalog',id:'sport:21_volleyball'}}");
+assert.match(result("sportIconMarkup(exerciseSportIcon({id:'band-row'}))"),/22_tennis.webp/);
+assert.match(result("sportIconMarkup(workoutIconName({title:'Баскетбол'}))"),/21_volleyball.webp/);
+result('sportStudioState.placements={}');
+console.log('Passed: '+pictures.length+' card images, one warm-up per WebP and explicit choices retained.');
 
 for(const [name,id] of [
  ['Стрельба из лука','sport:38_archery'],['Верховая езда','sport:39_equestrian'],
@@ -20,8 +63,8 @@ for(const [name,id] of [
  ['Бег на дорожке','sport:45_treadmill'],['Настольный теннис','sport:23_table_tennis'],
  ['Баскетбол на коляске','sport:35_adaptive_sport'],['Теннис','sport:22_tennis']
 ])assert.equal(result(`namedSportIcon(${JSON.stringify(name)})`),id,name);
-assert.equal(result("exerciseSportIcon({id:'machine-leg-press',name:'Жим ногами',category:'Тренажёры'})"),'sport:41_leg_press');
-assert.equal(result("workoutIconName({title:'Футбол',kind:'gym'})"),'sport:19_football');
+assert.equal(result("exerciseSportIcon({id:'machine-leg-press',name:'Жим ногами',category:'Тренажёры'})"),'card:machine-leg-press');
+assert.equal(result("workoutIconName({title:'Футбол',kind:'gym'})"),'card:hsp.activity.football');
 assert.equal(result("workoutIconName({title:'Футбол',icon:'sport:10_running_f_dark',kind:'gym'})"),'sport:10_running_f_dark');
 assert.equal(result("workoutIconName({title:'Моя тренировка',kind:'sea'})"),'waves');
 assert.equal(result("workoutIconName({title:'Моя тренировка',kind:'sea'},true)"),'calendar-blank');
@@ -42,7 +85,7 @@ assert.ok(result("sportIconMarkup(sportStudioCategoryIcon('sport:30_skates_rolle
 runInContext("sportStudioState.overrides={'plan:aiko-rollers':{kind:'upload'}};sportStudioMedia={'replace:plan:aiko-rollers':'data:image/png;base64,AA=='}",context);
 assert.ok(result("sportIconMarkup('sport:30_skates_rollers')").includes('data:image/png;base64,AA=='));
 runInContext("sportStudioState.placements={'exercise:machine-leg-press':{kind:'url',url:'javascript:alert(1)'}}",context);
-assert.equal(result("exerciseSportIcon({id:'machine-leg-press'})"),'sport:41_leg_press');
+assert.equal(result("exerciseSportIcon({id:'machine-leg-press'})"),'card:machine-leg-press');
 const app=await read('src/app.js');
 const templates=createContext({state:{templateOverrides:{},templates:[]}});
 runInContext(app.slice(app.indexOf('const baseTemplates='),app.indexOf('function renderTemplates()')),templates);

@@ -7,13 +7,13 @@
   "theme_color": "#56B9F7",
   "icons": [
     {
-      "src": "./app-icons/happy-day-20261215-color-192.png",
+      "src": "./app-icons/happy-day-20261221-pink-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./app-icons/happy-day-20261215-color-512.png",
+      "src": "./app-icons/happy-day-20261221-pink-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

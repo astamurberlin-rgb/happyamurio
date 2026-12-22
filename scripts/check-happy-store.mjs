@@ -337,6 +337,32 @@ section('Две вкладки');
  tab2.store.close();
 }
 
+section('Запись, сделанная пока устройство читает документ');
+{
+ const slow=makeDevice(cloud,'медленное',clock),base=slow.backend;let gate=null,refuse=false;
+ /* Чтение отдаёт снимок, снятый до паузы: так ведёт себя медленный телефон. */
+ slow.backend={...base,
+  async load(scope){const s=await base.load(scope);if(gate&&scope[2]==='diary'){gate.reached();await gate.open}return s},
+  async write(scope,list,o){if(refuse&&list.length)throw Object.assign(Error('нет места'),{code:'full'});return base.write(scope,list,o)}};
+ const hold=()=>{let reached,release;const at=new Promise(r=>reached=r),open=new Promise(r=>release=r);gate={reached,open};return {at,release:()=>{gate=null;release()}}};
+ const h=await enter(await launch(slow,'day',DAY,'dayA')),doc=h.store.doc('diary');
+ /* Соседняя вкладка просит перечитать документ целиком. */
+ const neighbor=slow.tab().channel,reread=()=>neighbor.post({scope:[U1,'day','diary'],from:'соседняя',reload:true});
+ clock.t+=1000;await doc.put('slow-1','первая');
+ let pause=hold();reread();await pause.at;
+ clock.t+=1000;await doc.put('slow-2','во время чтения');await doc.put('slow-1','исправлена во время чтения');
+ pause.release();await tick();
+ check('запись, сделанная во время чтения, остаётся на экране',doc.get('slow-2')==='во время чтения');
+ check('правка, сделанная во время чтения, не откатывается',doc.get('slow-1')==='исправлена во время чтения');
+ check('эта запись доходит до облака',await h.store.flush()&&independentDecrypt(cloud.row(U1,'day','diary'),PW1,U1,'day','diary').records.some(r=>r.id==='slow-2'));
+ pause=hold();reread();await pause.at;
+ clock.t+=1000;await doc.remove('slow-1');pause.release();await tick();
+ check('удаление во время чтения не отменяется',doc.get('slow-1')===undefined);
+ refuse=true;clock.t+=1000;
+ check('непринятая устройством запись убирается с экрана',(await rejects(doc.put('slow-3','не поместилась')))?.code==='full'&&doc.get('slow-3')===undefined);
+ refuse=false;await h.store.flush();h.store.close();h.account.close();
+}
+
 section('Приложение пишет только свои документы');
 {
  check('чужой документ нельзя открыть как свой',(()=>{try{dayA.store.doc('summary');return false}catch(e){return true}})());

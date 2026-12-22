@@ -7,13 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Meal">
-<title>Happy Meal · Update 34.103</title>
+<title>Happy Meal · Update 34.108</title>
 <link rel="icon" type="image/png" sizes="32x32" href="./app-icons/happy-meal-20261125-banana-glass-32.png">
 <link rel="icon" type="image/png" sizes="48x48" href="./app-icons/happy-meal-20261125-banana-glass-48.png">
 <link rel="apple-touch-icon" sizes="152x152" href="./app-icons/happy-meal-20261125-banana-glass-152.png">
 <link rel="apple-touch-icon" sizes="167x167" href="./app-icons/happy-meal-20261125-banana-glass-167.png">
-<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.103">
-<link rel="manifest" href="./manifest.webmanifest?v=34.103">
+<link rel="apple-touch-icon" sizes="180x180" href="./app-icons/happy-meal-20261125-banana-glass-180.png?v=34.108">
+<link rel="manifest" href="./manifest.webmanifest?v=34.108">
 <style id="happy-colors-inline">/* HAPPY_COLORS_START */
 /* Happy — общие цвета и размеры трёх приложений (✱ design tokens).
    ФАЙЛ СОБРАН ИЗ design-system/tokens.json командой node scripts/build-tokens.mjs. Руками не править: править tokens.json.
@@ -378,7 +378,7 @@
   --happy-type-save-arc-line:1;
 }
 /* HAPPY_COLORS_END */</style>
-<link rel="stylesheet" href="./shared/happy-colors.css?v=34.103">
+<link rel="stylesheet" href="./shared/happy-colors.css?v=34.108">
 <style>
 :root{
   --base:var(--happy-base);
@@ -1301,6 +1301,11 @@ body.matchOn .mlSaveBar[hidden]{display:none}
 .jrOmegaParts .jrN,.jrOmegaParts .jrV{font-size:14px;font-weight:400;color:rgba(255,255,255,.9)}
 .jrOmegaParts .jrOmegaLabel + .jrSw{border-top:0}
 .jrOmega .jrR1{gap:8px}
+/* семья: стрелка сразу после названия; закрытая семья выглядит как обычная строка */
+.jrKin.shut{padding-bottom:0}
+.jrKin .jrVR{margin-left:auto}
+.jrKinGo{flex:none;align-self:center;width:15px;height:15px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.jrKin .jrOmegaParts .jrDet{margin-top:3px}
 .jrOmega .jrN{overflow-wrap:anywhere}
 .jrOmegaFav{border-top:1px solid rgba(255,255,255,.16)}
 .jrOmegaFav:first-child{border-top:0}
@@ -1546,40 +1551,40 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 @media(prefers-reduced-motion:reduce){.happy-switch,.happy-switch::after{transition:none}}
 /* HAPPY_SHARED_STYLE_END */
 </style>
-<link rel="stylesheet" href="report.css?v=34.103">
-<link rel="stylesheet" href="user-products.css?v=34.103">
-<script src="name-fixes.js?v=34.103"></script><script src="food-libraries.js?v=34.103"></script><script src="cooking-library.js?v=34.103"></script><script src="recipes-library.js?v=34.103"></script>
-<script src="portions.js?v=34.103"></script>
-<script src="sources.js?v=34.103"></script>
-<script src="./shared/meal-products-model.js?v=34.103"></script>
-<script src="./shared/happy-energy-ring.js?v=34.103"></script>
-<script src="./shared/happy-account.js?v=34.103"></script>
-<script src="./shared/happy-input.js?v=34.103"></script>
-<script src="./shared/happy-period.js?v=34.103"></script>
-<script src="./shared/happy-scroll-lock.js?v=34.103"></script>
-<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.103"><script src="./shared/happy-keyboard.js?v=34.103"></script>
-<script src="./shared/happy-select.js?v=34.103"></script>
-<script src="./shared/happy-store.js?v=34.103"></script>
-<script src="./shared/happy-app-links.js?v=34.103"></script>
-<script src="./shared/happy-sport-summary.js?v=34.103"></script>
-<script src="./shared/happy-food.js?v=34.103"></script>
-<script src="./shared/happy-journal.js?v=34.103"></script>
-<script src="./shared/happy-knowledge-ru.js?v=34.103"></script><script src="./shared/happy-knowledge.js?v=34.103"></script><script src="./shared/happy-know.js?v=34.103"></script>
-<script src="./shared/happy-measurements.js?v=34.103"></script>
-<script src="./shared/happy-screens.js?v=34.103"></script>
-<script src="./shared/happy-welcome.js?v=34.103"></script>
-<script src="./shared/happy-i18n.js?v=34.103"></script>
-<script src="./shared/happy-person.js?v=34.103"></script>
-<script src="./shared/happy-goals.js?v=34.103"></script>
-<script src="meal-docs.js?v=34.103"></script>
-<script src="meal-data.js?v=34.103"></script>
-<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.103">
-<link rel="stylesheet" href="./shared/happy-period.css?v=34.103">
-<link rel="stylesheet" href="./shared/happy-screens.css?v=34.103">
-<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.103">
-<link rel="stylesheet" href="catalog.css?v=34.103">
-<link rel="stylesheet" href="./shared/food-counters.css?v=34.103">
-<link rel="stylesheet" href="release-notes.css?v=34.103">
+<link rel="stylesheet" href="report.css?v=34.108">
+<link rel="stylesheet" href="user-products.css?v=34.108">
+<script src="name-fixes.js?v=34.108"></script><script src="food-libraries.js?v=34.108"></script><script src="cooking-library.js?v=34.108"></script><script src="recipes-library.js?v=34.108"></script>
+<script src="portions.js?v=34.108"></script>
+<script src="sources.js?v=34.108"></script>
+<script src="./shared/meal-products-model.js?v=34.108"></script>
+<script src="./shared/happy-energy-ring.js?v=34.108"></script>
+<script src="./shared/happy-account.js?v=34.108"></script>
+<script src="./shared/happy-input.js?v=34.108"></script>
+<script src="./shared/happy-period.js?v=34.108"></script>
+<script src="./shared/happy-scroll-lock.js?v=34.108"></script>
+<link rel="stylesheet" href="./shared/happy-keyboard.css?v=34.108"><script src="./shared/happy-keyboard.js?v=34.108"></script>
+<script src="./shared/happy-select.js?v=34.108"></script>
+<script src="./shared/happy-store.js?v=34.108"></script>
+<script src="./shared/happy-app-links.js?v=34.108"></script>
+<script src="./shared/happy-sport-summary.js?v=34.108"></script>
+<script src="./shared/happy-food.js?v=34.108"></script>
+<script src="./shared/happy-journal.js?v=34.108"></script>
+<script src="./shared/happy-knowledge-ru.js?v=34.108"></script><script src="./shared/happy-knowledge.js?v=34.108"></script><script src="./shared/happy-know.js?v=34.108"></script>
+<script src="./shared/happy-measurements.js?v=34.108"></script>
+<script src="./shared/happy-screens.js?v=34.108"></script>
+<script src="./shared/happy-welcome.js?v=34.108"></script>
+<script src="./shared/happy-i18n.js?v=34.108"></script>
+<script src="./shared/happy-person.js?v=34.108"></script>
+<script src="./shared/happy-goals.js?v=34.108"></script>
+<script src="meal-docs.js?v=34.108"></script>
+<script src="meal-data.js?v=34.108"></script>
+<link rel="stylesheet" href="./shared/happy-measurements.css?v=34.108">
+<link rel="stylesheet" href="./shared/happy-period.css?v=34.108">
+<link rel="stylesheet" href="./shared/happy-screens.css?v=34.108">
+<link rel="stylesheet" href="./shared/happy-theme-picker.css?v=34.108">
+<link rel="stylesheet" href="catalog.css?v=34.108">
+<link rel="stylesheet" href="./shared/food-counters.css?v=34.108">
+<link rel="stylesheet" href="release-notes.css?v=34.108">
 <style id="meal-settings-structure">/* Update 26: единая структура настроек — скрытый раздел для разработчика и долгое нажатие на версию */[data-happy-appearance-slot]{margin:0 0 18px}
 .happy-section[data-happy-section="developer"][hidden]{display:none}.happy-version.happy-version-pressing{opacity:.6}.happy-measurement-tabs{display:flex;gap:4px;padding:4px;border:1px solid #ffffff60;background:#ffffff16;border-radius:24px;margin:8px 0 20px}.happy-measurement-tabs button{flex:1;border:0;background:transparent;color:inherit;font:inherit;font-size:14px;padding:10px 8px;border-radius:20px;cursor:pointer}.happy-measurement-tabs button[aria-pressed=true]{background:#fffffff0;color:var(--hs-seg-ink,#5c4598);font-weight:600}.happy-journal-content[hidden],.meal-measurements[hidden]{display:none!important}.meal-measurements{padding-bottom:24px}
 /* Meal 34.11 (лаборатория 24.11): без входа — полоска «Войди, чтобы записывать» над микрофоном, как в Day; цвет — микрофона Meal или темы */
@@ -1623,11 +1628,11 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 #happy-appearance-dialog .ha-error{background:var(--ha-glass);color:var(--ha-ink);font-weight:700}
 #happy-appearance-dialog #happy-appearance-help,#happy-appearance-dialog legend{background:var(--ha-glass);padding:8px 10px;border-radius:10px}
 </style>
-<link rel="stylesheet" href="supplements.css?v=34.103">
-<link rel="stylesheet" href="collections.css?v=34.103">
-<link rel="stylesheet" href="meal-periods.css?v=34.103">
-<link rel="stylesheet" href="bot-replacement.css?v=34.103">
-<link rel="stylesheet" href="chat-gestures.css?v=34.103">
+<link rel="stylesheet" href="supplements.css?v=34.108">
+<link rel="stylesheet" href="collections.css?v=34.108">
+<link rel="stylesheet" href="meal-periods.css?v=34.108">
+<link rel="stylesheet" href="bot-replacement.css?v=34.108">
+<link rel="stylesheet" href="chat-gestures.css?v=34.108">
 <style>
 #mlList.draftGroup{padding:0;overflow:hidden}
 .draftSection{position:relative;margin:0;border-radius:0}
@@ -1687,10 +1692,10 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 .chatFoods .pendingQuestion .mrSearch{margin:12px 0 0}
 .phraseSearch{margin:12px 2px 0}
 </style>
-<link rel="stylesheet" href="./shared/happy-design.css?v=34.103">
-<link rel="stylesheet" href="design-rules.css?v=34.103"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
+<link rel="stylesheet" href="./shared/happy-design.css?v=34.108">
+<link rel="stylesheet" href="design-rules.css?v=34.108"><script>/* HAPPY-APPEARANCE-PAINT 21.11.2026: выбранная тема до первой отрисовки (экран загрузки со смайликом). Копию пишет shared/happy-appearance.js; потом он же её обновляет. 24.11.2026: и цвет полоски браузера (theme-color) — верх фона темы. */(function(){try{var d=document.documentElement,p=JSON.parse(localStorage.getItem('happy-'+d.dataset.happyAppearanceApp+'-appearance-paint-v1')||'null');if(!p||p.version!==1||typeof p.css!=='string'||!p.css)return;var s=document.createElement('style');s.id='happy-appearance-skin';s.textContent=p.css;document.head.appendChild(s);if(p.button)d.dataset.happyAppearanceButton=p.button;if(p.id)d.dataset.happyAppearance=p.id;var m=document.querySelector('meta[name=theme-color]');if(m&&/^#[0-9a-f]{6}$/i.test(p.top||'')){m.dataset.base=m.content;m.content=p.top;}}catch(e){}})();</script></head>
 <body class="loading">
-<script src="meal-account.js?v=34.103"></script>
+<script src="meal-account.js?v=34.108"></script>
 
 <div class="bg"></div><div class="grain"></div>
 
@@ -1811,6 +1816,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>По умолчанию: перекус 00:00–05:00, завтрак 05:00–13:00, обед 13:00–18:00, ужин 18:00–24:00.</li>
       <li>Запись ровно на границе относится к следующему периоду: 13:00 — уже обед, если за 20 минут до неё записей не было.</li>
       <li>Свои приёмы и перекусы, добавленные в настройках, работают так же, как исходные.</li>
+      <li>Новый день начинается в 00:00. Meal не закрывали с вечера — после полуночи он сам переходит на новый день, и утренняя еда записывается в него. Открыта другая дата — она остаётся. Открыт приём или бот ждёт ответа — переход сразу после.</li>
     </ul></article>
     <article class="card release-card"><h2>Приём не назван</h2><p>Бот смотрит на время: сказанное («в 10 утра», «час назад») или время сообщения. Диктовка с шортката — время диктовки. Дальше по шагам, до первого подходящего:</p><ol>
       <li>После прошлой записи прошло не больше 20 минут — туда же, куда она: это продолжение. Даже через границу периода: 12:56 каша, 13:02 кофе — оба в завтрак.</li>
@@ -2065,19 +2071,20 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
       <li>«Перепиши: …», «замени на …» — прежняя запись убирается только после того, как записана новая. Новую не понял — прежняя остаётся.</li>
       <li>После записи «банан» можно спросить «сколько в нём белка». Бот возьмёт вес записанной порции. «Где много кальция кроме молочных» покажет источники кальция без молочных продуктов.</li>
       <li>«Сколько калорий в 100 г риса?», «сколько сахара в шоколаде?», «калорийность гречки», «что в составе сникерса?» — справка из карточки продукта; в дневник ничего не идёт. Нет данных о веществе — так и скажу, а не «0». «Сколько калорий за сегодня?» — итог дня.</li>
-      <li>«Сколько клетчатки сегодня?», «хватает ли мне железа?» — сколько съедено за день и сколько это от нормы: твоей из «Целей на день» или рекомендуемой, как в журнале. Рекомендуемая — по таблицам EFSA и ВОЗ для пола, возраста и веса из профиля; профиль пустой — общая для взрослых, и бот предлагает указать пол и дату рождения. Младше 18 лет — нормы взрослых и «точнее скажет педиатр». Можно «вчера» и «за неделю». Если до нормы не хватает — пара обычных продуктов, где этого много. «Чего мне не хватает?» — три вещества, которых меньше всего от нормы. В дневник ничего не идёт. Список недостающих продуктов — «чего не хватает в базе».</li>
+      <li>«Сколько клетчатки сегодня?», «хватает ли мне железа?» — сколько съедено за день и сколько это от нормы: твоей из «Целей на день» или рекомендуемой, как в журнале. Рекомендуемая — по таблицам EFSA и ВОЗ для пола, возраста и веса из профиля; профиль пустой — общая для взрослых, и бот предлагает указать пол и дату рождения. Младше 18 лет — нормы взрослых и «точнее скажет педиатр». Можно «вчера», «за неделю», «за месяц». «Хватает ли» и «чего мне не хватает?» без срока — в среднем за последние 7 дней без сегодняшнего: день ещё не закончен. Если до нормы не хватает — пара обычных продуктов, где этого много. «Чего мне не хватает?», «чего не хватает в моём рационе?» — три вещества, которых меньше всего от нормы; если по каким-то данных мало, бот их назовёт. «Откуда эта норма?» — источник. Есть ли дефицит, видно по анализам — это к врачу. В дневник ничего не идёт. Список недостающих продуктов — «чего не хватает в базе».</li>
+      <li>«Много ли я ем соли?», «сколько натрия сегодня?» — соль и натрий из дневника и верхняя граница ВОЗ: 5 г соли, это 2000 мг натрия. Соль, добавленная при готовке, входит, только если она записана. «Чего у меня больше нормы?» — соль, насыщенные жиры и калории, если они выше границы.</li>
       <li>«Сколько кофеина сегодня?» — так же из дневника: кофеин, теобромин, селен и холин считаются из еды и добавок, как в журнале. Эти вещества указаны не во всех базах: если у кофе, чая или шоколада в базе кофеина нет, бот назовёт такую запись и скажет, что на самом деле больше.</li>
       <li>Справочные вопросы — ответ из базы и дневника, в дневник ничего не идёт: «рис 200 г», потом «сколько в нём калорий» — о последней записи; «какая норма железа», «сколько кальция нужно в день», «сколько железа мне по дневной норме положено» — норма в день (твоя из «Целей на день» или общий ориентир) и сколько уже съедено, с оговоркой, что о своей норме лучше спросить врача; «сколько весит банан», «сколько весит ложка сахара» — вес одной штуки или меры из базы; «во сколько я завтракал», «когда я последний раз ел» — время из дневника; «сколько воды я выпил» — сумма записей воды за день. О глютене и гликемическом индексе в базе данных нет — так и скажу, без списка недостающего.</li>
       <li>«Где много железа?», «чем добрать белок?», «что богато витамином C?», «источники витамина D» — короткий список обычных продуктов, где этого много, с числами на 100 г из базы. Продукт без данных не показывается. Ниже — норма в день и, если за день есть записи, сколько уже съедено. «Где много витаминов?» — бот спросит, какого. Вещества нет в списке (сахар, калории) — честное «пока не подскажу», вопрос записывается. «Что есть при анемии» — это к врачу. «Много ли железа в гречке?» — как «сколько железа в гречке». В дневник ничего не идёт.</li>
-      <li>«Сравни гречку и рис», «где больше кальция: в твороге или в сыре?», «что калорийнее банан или яблоко?», «сколько углеводов в гречке и в рисе?», «чем отличается кефир от йогурта?», «сравнительная таблица: гречка, рис, овсянка» — сравнение на 100 г из базы, до шести продуктов. Вещество можно назвать и впереди: «по белку сравни фундук и кешью», «сравни по жирам сыр и яйцо». «Калории в ста граммах плова», «белок в твороге?» — справка о продукте, без записи. Одно вещество — списком и строкой итога («больше в сыре, примерно в 8 раз»). Вещество понимает в любом падеже: «по калию», «где больше марганца», «по насыщенным жирам», «по витамину B1». У витамина B3 две строки — ниацин и ниациновый эквивалент, их не складываем. Без вещества — таблица: калории, белки, жиры, углеводы, клетчатка; единицы — в подписи столбца. Под таблицей — значок «Поделиться» (отправить таблицу) и итог. «По витаминам», «по минералам», «полный состав гречки и риса», «какие витамины в гречке» — строка итога и кнопка «Открыть таблицу»: полный состав на отдельном листе, формы витаминов — своими строками; строка вещества есть, только если число есть хотя бы у одного продукта. «Сравни творог 5% и 10%», «молоко 1,5% и 3,2%» — второе название можно сократить до жирности. Такой жирности в базе нет — бот так и скажет («Творога 10% в базе нет»), назовёт, какая есть, и предложит сравнить с ближайшей. Не понял продукт — следующим сообщением можно просто назвать его («рис»), это уточнение, а не запись; с весом («рис 200 г») — запись. Нет показателя у продукта — «нет данных», а не ноль. «Гречка 200 г или рис» — это запись, а не сравнение. В дневник ничего не идёт.</li>
+      <li>«Сравни гречку и рис», «где больше кальция: в твороге или в сыре?», «что калорийнее банан или яблоко?», «сколько углеводов в гречке и в рисе?», «чем отличается кефир от йогурта?», «сравнительная таблица: гречка, рис, овсянка» — сравнение на 100 г из базы, до шести продуктов. Вещество можно назвать и впереди: «по белку сравни фундук и кешью», «сравни по жирам сыр и яйцо». «Калории в ста граммах плова», «белок в твороге?» — справка о продукте, без записи. Одно вещество — списком и строкой итога («больше в сыре, примерно в 8 раз»). Вещество понимает в любом падеже: «по калию», «где больше марганца», «по насыщенным жирам», «по витамину B1». У витамина B3 две строки: ниацин и ниациновый эквивалент, то есть вместе с тем, что организм делает из триптофана. Витамин A сравнивается в счёте нормы EFSA. Без вещества — таблица: калории, белки, жиры, углеводы, клетчатка; единицы — в подписи столбца. Под таблицей — значок «Поделиться» (отправить таблицу) и итог. «По витаминам», «по минералам», «полный состав гречки и риса», «какие витамины в гречке» — строка итога и кнопка «Открыть таблицу»: полный состав на отдельном листе, формы витаминов — своими строками; строка вещества есть, только если число есть хотя бы у одного продукта. «Сравни творог 5% и 10%», «молоко 1,5% и 3,2%» — второе название можно сократить до жирности. Такой жирности в базе нет — бот так и скажет («Творога 10% в базе нет»), назовёт, какая есть, и предложит сравнить с ближайшей. Не понял продукт — следующим сообщением можно просто назвать его («рис»), это уточнение, а не запись; с весом («рис 200 г») — запись. Нет показателя у продукта — «нет данных», а не ноль. «Гречка 200 г или рис» — это запись, а не сравнение. В дневник ничего не идёт.</li>
       <li>«5 самых богатых магнием», «топ 10 продуктов по белку» — столько продуктов из списка обычных источников. Это не верх всей базы: там первыми идут сушёные приправы. «Где меньше всего калорий» без названных продуктов — пока не умею, вопрос записывается.</li>
       <li>«Сравни сегодня и вчера», «эта неделя по сравнению с прошлой», «сравни завтрак и обед», можно «… по белку» — из дневника, тем же расчётом, что и в «Журнале»; за неделю и месяц — в среднем в день.</li>
       <li>Продолжение разговора: после сравнения, вопроса о составе, «где много», дневника за дни, замеров или обзора можно коротко спросить дальше — «а по белку?», «а в груше?», «а если добавить овсянку», «а без риса», «а что калорийнее», «а железом?», «а ещё?», «а неделю с прошлой», «а талию за месяц?», «а за прошлую неделю». Бот помнит только прошлый вопрос. Фраза с весом («а гречка 100 г») или ответ на вопрос о записи — по-прежнему запись.</li>
       <li>Уточнение к ответу «Как готовить»: после «как варить тыкву» можно спросить «в холодную или кипящую воду кладут?» — бот ищет ответ по прошлому вопросу. «А гречку?» — тот же вопрос о гречке. Если ответ уже есть в той же карточке («а замороженную?» после брокколи, «на каком огне?» после фасоли), бот повторит её; если нет — честно скажет «пока не знаю» и запишет вопрос. «Как понять, что сварилась?» — признак готовности из той же карточки. «Воду слить?» — что делать после варки. «Съел», «запиши», фраза с весом — по-прежнему запись.</li>
-      <li>«Обзор за неделю», «питание за этот месяц», «итоги за месяц», «отчёт с 1 по 10 ноября», «чего не хватало за месяц» — обзор дневника за период: сколько дней с записями, в среднем в день калории, белки, жиры, углеводы, клетчатка, какие главные вещества меньше всего от нормы и что больше нормы из того, что стоит ограничивать. Неделя и месяц — как в «Журнале»: 7 и 30 дней по сегодня. Под обзором — значок «Поделиться» (таблица всех веществ, CSV) и «Отчёт за период» — тот же отчёт, что в «Журнале», сразу на эти даты. «Сколько в среднем калорий за неделю» — короткий ответ.</li>
+      <li>«Обзор за неделю», «питание за этот месяц», «итоги за месяц», «отчёт с 1 по 10 ноября», «чего не хватало за месяц» — обзор дневника за период: сколько дней с записями, в среднем в день калории, белки, жиры, углеводы, клетчатка, какие главные вещества меньше всего от нормы и что больше нормы из того, что стоит ограничивать. «Итоги дня», «разбери мой день» — обзор за сегодня. Неделя и месяц — как в «Журнале»: 7 и 30 дней по сегодня; проценты от нормы — без сегодняшнего дня. Под обзором — значок «Поделиться» (таблица всех веществ, CSV) и «Отчёт за период» — тот же отчёт, что в «Журнале», сразу на эти даты. «Сколько в среднем калорий за неделю» — короткий ответ.</li>
       <li>«Сравни замеры», «как изменилась талия за месяц», «насколько изменился вес», «сравни замеры за октябрь и ноябрь» — из «Замеров тела»: по каждому месту было → стало и разница. Без периода — с первого замера. Понимает и «насколько изменилась талия», «вырос бицепс?», «сколько ушло с талии», «разница по талии»; «с прошлого раза» — два последних замера, «с 1 ноября» — от этой даты.</li>
       <li>«Бицепс последний», «предпоследний бицепс», «бицепс в прошлый раз», «история бицепса», «бицепс 30 октября», «какой был бицепс в октябре», «какой был вес месяц назад», «сравни последний и предпоследний замер» — тоже из «Замеров тела». На дату без замера — ближайший до неё. Потом можно спросить «а талия?».</li>
-      <li>Витамин B3 — две строки: «ниацин» и «ниациновый эквивалент» (вместе с тем, что организм делает из триптофана). Базы дают разное: немецкая — эквивалент, американская, японская и корейская — ниацин. Они не складываются; у кого строки нет — «нет данных», а итог помечается как неполный.</li>
+      <li>Формы витаминов бот считает вместе и объясняет, что откуда. «Хватает ли мне витамина A?» — сколько дал бета-каротин (организм сам делает из него витамин A) и сколько было готового ретинола. У B3 — сколько готового ниацина и сколько выйдет из триптофана. Пересчёт — по EFSA. Что в норму не идёт, называет отдельно: K2, гамма-токоферол, растительная омега-3. «Бета-каротин это витамин A?», «чем отличается D2 от D3?», «льняное масло заменит рыбу по омега-3?» — короткий ответ. У продукта — число из базы и, если норма считает иначе, сколько идёт в норму.</li>
       <li>«Запиши обед», «на обед» без еды — спрошу «Что было на обед?», и следующая фраза пойдёт в обед. «Так», «сейчас» — жду дальше. «Что у меня на обед», «сколько калорий в обеде», «бжу обеда» — только этот приём. На «Записать так?» можно ответить «да», «всё правильно», «верно».</li>
       <li>«Какая у меня цель?», «сколько мне осталось калорий?», «моя норма белка», «посчитай калории», «сколько калорий в день» — ответ из «Целей на день» и записей дня; в дневник ничего не идёт. Цели не заданы — скажу, где их задать.</li>
       <li>«Одна треть стакана», «одна половина яблока» — одна доля, а не «1 и треть». «Полторы тысячи» — 1500, «полтысячи» — 500. «Стакан и ещё полстакана» — полтора стакана. Дробь цифрами — тоже доля: «кефир 2/3 стакана» — две трети стакана, «1 1/2 стакана» — полтора, «1/2 банана» — полбанана, а не дата. Больше десяти штук со счётным словом — тоже штуки: «12 яиц» — 12 штук, а не 12 г. «Американо в два шота» — одна чашка американо, «в два» здесь не время.</li>
@@ -2281,7 +2288,7 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
     <section class="happy-section" data-happy-section="version">
     <div class="card"><button class="release-link" id="openReleaseHistory"><b>История обновлений</b><small>Что нового в Happy Meal · версии и изменения</small></button></div>
     <p class="note mlCopy">© 2026 Astamur. Все права защищены.</p>
-    <footer class="app-version happy-version" data-app-version="34.103" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.103</div><small>Обновлено 28.11.2026</small></footer>
+    <footer class="app-version happy-version" data-app-version="34.108" data-settings-developer="toggle" title="Долгое нажатие открывает раздел для разработчика"><div>Happy Meal · Update 34.108</div><small>Обновлено 28.11.2026</small></footer>
     </section>
     <section class="happy-section" data-happy-section="signout"><div id="happy-account-bottom"></div></section>
   </div>
@@ -2367,9 +2374,9 @@ body>.bg { inset:0!important; filter:none!important; animation:none!important; b
 <div class="mfBar" id="mfBar" data-happy-kb="menu" role="status" hidden></div>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="supplement-counters.js?v=34.103"></script>
-<script src="counters.js?v=34.103"></script>
-<script src="tap-swipe.js?v=34.103"></script>
+<script src="supplement-counters.js?v=34.108"></script>
+<script src="counters.js?v=34.108"></script>
+<script src="tap-swipe.js?v=34.108"></script>
 <script>
 /* Meal 32: записи хранит общий модуль (meal-data.js). Здесь — только настройки устройства (оформление): они лежат
    в памяти браузера и между устройствами не ходят. */
@@ -3439,6 +3446,28 @@ function adoptRemote(force){
   try{ linkWrite() }catch(e){}
 }
 setInterval(function(){ if(adoptPending&&!adoptBusy()) adoptRemote() },1200);
+/* Новый день сам (решение Астамура 22.12.2026, аудит Day и Sport, строка 12). Meal не закрывали с вечера: после полуночи
+   экран, бот и счётчики переходят на новый день, иначе утренний завтрак попадал во вчера и портил вчерашний фастинг.
+   Переходит, только если на экране был «сегодня»: выбранную руками дату не трогаем. Пока открыт лист записи или раздел,
+   печатают, открыто окно или бот в открытом чате ждёт ответа — ждём и переходим сразу после (ужин в 23:58 остаётся во
+   вчера). Проверка — при возвращении в приложение и раз в 30 секунд. */
+var dayNow=todayISO();
+function dayBusy(){
+  var b=typeof CH!=='undefined'&&CH.meal&&CH.meal.bot;
+  return adoptBusy()||!!SECK||!!SECSEL||document.querySelector('[data-screen="match"]').classList.contains('on')||
+    (chatOpen()&&!!b&&(b.pend.length>0||!!b.ask));
+}
+function dayTick(){
+  var t=todayISO(); if(t===dayNow) return;
+  if(curDate!==dayNow){ dayNow=t; return }
+  if(dayBusy()) return;
+  dayNow=t; curDate=t;
+  try{ renderAll() }catch(e){}
+}
+setInterval(dayTick,30000);
+document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') dayTick() });
+window.addEventListener('focus',dayTick);
+window.addEventListener('pageshow',dayTick);
 
 /* ═══════════ КОЛЬЦО ЭНЕРГИИ НА ГЛАВНОМ ═══════════
    Общий виджет Meal и Sport (energy-ring.md, утверждён 25 октября; рисует ring.js). Нажатие на кружок — по кругу:
@@ -4097,7 +4126,7 @@ document.getElementById('mlSug').addEventListener('click',function(e){
 document.getElementById('mlMic').addEventListener('click',function(){
   if(REC){ stopRec(); return }
   if(TA.value.trim()){ sendText(); return }
-  startRec();
+  TA.focus();   /* голос — только с большой кнопки микрофона: на текст бот отвечает текстом (Астамур 21.12.2026) */
 });
 document.getElementById('mlCam').addEventListener('click',function(){ if(REC) stopRec(); PH.click() });
 
@@ -6045,14 +6074,19 @@ var JR_N={
   vA:{t:'Витамин A',v:620,u:'мкг',rec:750,src:'EFSA'}, vD:{t:'Витамин D',v:3.2,u:'мкг',rec:15,src:'EFSA'},
   vE:{t:'Витамин E',v:11,u:'мг',rec:13,src:'EFSA'}, vK:{t:'Витамин K',v:95,u:'мкг',rec:70,src:'EFSA'},
   b1:{t:'B1 — тиамин',v:1.4,u:'мг',rec:1.1,src:'EFSA'}, b2:{t:'B2 — рибофлавин',v:1.9,u:'мг',rec:1.6,src:'EFSA'},
-  b3:{t:'B3 — ниацин',v:9,u:'мг'}, b3ne:{t:'B3 — ниациновый эквивалент',v:32,u:'мг НЭ',rec:17,src:'EFSA'}, b5:{t:'B5 — пантотеновая кислота',v:6.1,u:'мг',rec:5,src:'EFSA'},
+  b3:{t:'Готовый ниацин',v:9,u:'мг'}, b3ne:{t:'B3 — ниацин',v:32,u:'мг',rec:17,src:'EFSA'}, b5:{t:'B5 — пантотеновая кислота',v:6.1,u:'мг',rec:5,src:'EFSA'},
   b6:{t:'B6',v:2.3,u:'мг',rec:1.7,src:'EFSA'}, b7:{t:'B7 — биотин',v:48,u:'мкг',rec:40,src:'EFSA'},
   b9:{t:'B9 — фолат',v:290,u:'мкг',rec:330,src:'EFSA'}, b12:{t:'B12',v:4.6,u:'мкг',rec:4,src:'EFSA'},
   vC:{t:'Витамин C',v:95,u:'мг',rec:110,src:'EFSA'}, cho:{t:'Холин',v:410,u:'мг',rec:400,src:'EFSA'},
+  /* формы витаминов (22.12.2026): стоят под своим витамином (JR_KIN); числа, пересчёт и пояснения — nutrient-forms.js */
+  ret:{opt:1,t:'Ретинол — готовый витамин A',u:'мкг'}, acar:{opt:1,t:'Альфа-каротин',u:'мг'}, bcry:{opt:1,t:'Бета-криптоксантин',u:'мг'}, carx:{opt:1,t:'Другие каротиноиды',u:'мг'},
+  vD3:{opt:1,t:'D3 — рыба, яйца',u:'мкг'}, vD2:{opt:1,t:'D2 — грибы, дрожжи',u:'мкг'}, vD25OH:{opt:1,t:'25-OH-D3 — мясо, яйца',u:'мкг'}, vD4:{opt:1,t:'D4 — грибы',u:'мкг'},
+  vK1:{opt:1,t:'K1 — зелень, масла',u:'мкг'}, vK2:{opt:1,t:'K2 — сыр, натто',u:'мкг'}, vKd:{opt:1,t:'Дигидро-K1 — маргарин',u:'мкг'},
+  ffood:{opt:1,t:'Фолат из еды',u:'мкг'}, fola:{opt:1,t:'Фолиевая кислота',u:'мкг'},
   /* минералы */
   ca:{t:'Кальций',v:880,u:'мг',rec:950,src:'EFSA'}, p:{t:'Фосфор',v:1650,u:'мг',rec:550,src:'EFSA'},
   mg:{t:'Магний',v:310,u:'мг',own:400,rec:350,src:'EFSA'}, k:{t:'Калий',v:3400,u:'мг',rec:3500,src:'EFSA'},
-  na:{t:'Натрий',v:2900,u:'мг',rec:2000,src:'ВОЗ',lim:1},
+  na:{t:'Натрий',v:2900,u:'мг',rec:2000,src:'ВОЗ',lim:1}, salt:{opt:1,t:'В пересчёте на соль',u:'г'},
   fe:{t:'Железо',v:14,u:'мг',rec:11,src:'EFSA'}, zn:{t:'Цинк',v:12,u:'мг',rec:11.7,src:'EFSA'},
   cu:{t:'Медь',v:1.3,u:'мг',rec:1.6,src:'EFSA'}, mn:{t:'Марганец',v:4.1,u:'мг',rec:3,src:'EFSA'},
   se:{t:'Селен',v:62,u:'мкг',rec:70,src:'EFSA'}, i:{t:'Йод',v:70,u:'мкг',rec:150,src:'ВОЗ'},
@@ -6067,25 +6101,31 @@ var JR_N={
   glu:{t:'Глутаминовая кислота',v:24.5,u:'г'}, gly:{t:'Глицин',v:5.2,u:'г'}, pro:{t:'Пролин',v:7.4,u:'г'}, ser:{t:'Серин',v:5.6,u:'г'},
   /* жиры */
   sfa:{t:'Насыщенные',v:23,u:'г',rec:24,src:'ВОЗ',lim:1}, mufa:{t:'Мононенасыщенные',v:28,u:'г'}, pufa:{t:'Полиненасыщенные',v:14,u:'г'},
-  la:{t:'Омега-6 — линолевая',v:11,u:'г',rec:9.8,src:'EFSA'}, ala3:{t:'Омега-3 — альфа-линоленовая',v:1.6,u:'г',rec:1.2,src:'EFSA'},
+  n6:{t:'Омега-6, всего',u:'г'}, la:{t:'LA · линолевая',v:11,u:'г',rec:9.8,src:'EFSA'}, ala3:{t:'Омега-3 — альфа-линоленовая',v:1.6,u:'г',rec:1.2,src:'EFSA'},
   epadha:{t:'Омега-3 — ЭПК + ДГК',v:180,u:'мг',rec:250,src:'EFSA'}, epa:{ch:1,t:'ЭПК',v:70,u:'мг'}, dha:{ch:1,t:'ДГК',v:110,u:'мг'},
   trans:{t:'Трансжиры',v:0.6,u:'г'}, chol:{t:'Холестерин',v:410,u:'мг'},
   /* углеводы */
-  sug:{t:'Сахара',v:68,u:'г'}, suc:{ch:1,t:'сахароза',v:20,u:'г'}, lac:{ch:1,t:'лактоза',v:22,u:'г'}, fru:{ch:1,t:'фруктоза',v:18,u:'г'}, glc:{ch:1,t:'глюкоза',v:8,u:'г'},
+  sug:{t:'Сахара',v:68,u:'г'}, suc:{ch:1,t:'сахароза',v:20,u:'г'}, lac:{ch:1,t:'лактоза',v:22,u:'г'}, fru:{ch:1,t:'фруктоза',v:18,u:'г'}, glc:{ch:1,t:'глюкоза',v:8,u:'г'}, gal:{ch:1,t:'галактоза',u:'г'}, mal:{ch:1,t:'мальтоза',u:'г'},
   sta:{t:'Крахмал',v:150,u:'г'}, fbs:{t:'Клетчатка растворимая',v:7,u:'г'}, fbi:{t:'Клетчатка нерастворимая',v:17,u:'г'},
   /* фитонутриенты: норм нет, есть не у всех продуктов */
   bcar:{t:'Бета-каротин',v:3.1,u:'мг'}, lyc:{t:'Ликопин',v:4.2,u:'мг'}, lut:{t:'Лютеин + зеаксантин',v:1.9,u:'мг'},
-  flav:{t:'Флавоноиды',v:210,u:'мг'}, anth:{ch:1,t:'антоцианы',v:38,u:'мг'}, cat:{ch:1,t:'катехины',v:95,u:'мг'}, que:{ch:1,t:'кверцетин',v:12,u:'мг'},
-  isof:{t:'Изофлавоны',v:null,u:'мг'}, phst:{t:'Фитостерины',v:280,u:'мг'},
+  /* opt: в таблицах продуктов этих чисел почти нет — строка видна, только когда число есть, например с этикетки добавки (Астамур 22.12.2026) */
+  flav:{opt:1,t:'Флавоноиды',v:210,u:'мг'}, anth:{opt:1,ch:1,t:'антоцианы',v:38,u:'мг'}, cat:{opt:1,ch:1,t:'катехины',v:95,u:'мг'}, que:{opt:1,ch:1,t:'кверцетин',v:12,u:'мг'},
+  isof:{opt:1,t:'Изофлавоны',v:null,u:'мг'}, phst:{t:'Фитостерины',v:280,u:'мг'},
   /* прочее */
-  caf:{t:'Кофеин',v:260,u:'мг',rec:400,src:'EFSA',lim:1}, cre:{t:'Креатин',v:5,u:'г',own:5,rec:null},
-  theo:{t:'Теобромин',v:60,u:'мг'}, alc:{t:'Алкоголь',v:0,u:'г'}, pur:{t:'Пурины',v:520,u:'мг'}
+  caf:{t:'Кофеин',v:260,u:'мг',rec:400,src:'EFSA',lim:1}, cre:{opt:1,t:'Креатин',v:5,u:'г',own:5,rec:null},
+  theo:{t:'Теобромин',v:60,u:'мг'}, alc:{t:'Алкоголь',v:0,u:'г'}, pur:{opt:1,t:'Пурины',v:520,u:'мг'}
 };
 Object.keys(JR_N).forEach(function(id){ JR_N[id].id=id });
 JR_MAC.forEach(function(x){ x.mac=1 });
 /* избранное: что человек вывел наверх. Добавить — смахнуть строку влево и нажать звёздочку */
 var JR_FAV_DEMO=['caf','epadha','cre','mg','i'];      // пример, пока человек ничего не менял
-function jrFav(){ return Array.isArray(DB.jrFav)?DB.jrFav:[] }   // Meal 30 (Астамур 12.11): только то, что человек отметил
+/* строки, которые ушли в свой витамин (22.12.2026): отмеченное звёздочкой не теряется, а показывает строку, где теперь это число */
+var JR_FAV_NOW={vArae:'vA',ciqual_51104:'vA',ciqual_52100:'vD',cofid_vitd:'vD',atoc:'vE',ciqual_53100:'vE',fdfe:'b9',ciqual_56700:'b9'};
+function jrFav(){   // Meal 30 (Астамур 12.11): только то, что человек отметил
+  if(!Array.isArray(DB.jrFav)) return [];
+  return DB.jrFav.map(function(id){ return JR_FAV_NOW[id]||id }).filter(function(id,i,L){ return L.indexOf(id)===i });
+}
 function jrIsFav(id){ return jrFav().indexOf(id)>=0 }
 function jrToggleFav(id){
   var L=jrFav().slice(), i=L.indexOf(id), before=jrFav().slice(), x=JR_N[id]||{t:(window.HappySupplementNutrition&&HappySupplementNutrition.customTitle?HappySupplementNutrition.customTitle(id):'Показатель')};
@@ -6099,19 +6139,38 @@ function jrRemoveOmegaFav(){
   toast('Омега-3 убрана из избранного',function(){DB.jrFav=before;save();renderJournal()});
 }
 var JR_GROUPS=[
-  {k:'vit',t:'Витамины',rows:['vA','vD','vE','vK','b1','b2','b3','b3ne','b5','b6','b7','b9','b12','vC','cho']},
-  {k:'min',t:'Минералы',rows:[['Макроэлементы'],'ca','p','mg','k','na',['Микроэлементы'],'fe','zn','cu','mn','se','i','fl','mo']},
+  {k:'vit',t:'Витамины',rows:['vA','vD','vE','vK','b1','b2','b3ne','b5','b6','b7','b9','b12','vC','cho']},
+  {k:'min',t:'Минералы',rows:[['Макроэлементы'],'ca','p','mg','k','na','cl','sulfur',['Микроэлементы'],'fe','zn','cu','mn','se','i','fl','mo']},
   {k:'aa', t:'Аминокислоты',rows:[['Незаменимые'],'his','ile','leu','lys','met','phe','thr','trp','val',['Заменимые'],'ala','arg','asp','glu','gly','pro','ser']},
-  {k:'fat',t:'Жиры',rows:['sfa','mufa','pufa','la','ala3','epadha','epa','dha','trans','chol']},
-  {k:'carb',t:'Углеводы',rows:['sug','suc','lac','fru','glc','sta','fbs','fbi']},
-  {k:'phy',t:'Фитонутриенты',rows:['bcar','lyc','lut','flav','anth','cat','que','isof','phst']},
+  {k:'fat',t:'Жиры',rows:['sfa','mufa','pufa','n6','ala3','epadha','epa','dha','trans','chol']},
+  {k:'carb',t:'Углеводы',rows:['sug','suc','lac','fru','glc','gal','mal','sta','fbs','fbi']},
+  {k:'phy',t:'Фитонутриенты',rows:['lyc','lut','flav','anth','cat','que','isof','phst']},
   {k:'etc',t:'Прочее',rows:['caf','cre','theo','alc','pur']}
 ];
 var JR_OPEN={vit:true}, JR_ROW=null, JR_SWOPEN=null;
 /* порция 2 (Астамур, 02.12.2026): вещества, которые есть в базах, а своей строки не имели. Строка с пометкой opt видна, только если
    вещество было в съеденном (число больше нуля). Чтобы новое не стояло вперемешку с основными строками, оно лежит свёрнутым списком
    в конце своей группы; одиночные вещества — в «Прочем». Список — substances.js, journal */
-var JR_SUB={vit:{t:'Формы витаминов',ids:[]},fat:{t:'Отдельные жирные кислоты',ids:[]},phy:{t:'Каротиноиды и стерины',ids:[]}}, JR_SUB_OPEN={};
+var JR_SUB={fat:{t:'Отдельные жирные кислоты',ids:[]},phy:{t:'Другие каротиноиды и стерины',ids:[]},carb:{t:'По методике CoFID',ids:[]}}, JR_SUB_OPEN={};
+/* Семьи (Астамур 22.12.2026, «Да, как на снимках»): формы стоят под своим веществом. parts — [подпись, строки]: «В том числе» — то, что уже
+   в итоге, вторая подпись — похожее, что в норму не идёт. open — раскрыто всегда, иначе стрелка у названия. Строка формы видна, только если её
+   съели. Триптофан остаётся и среди аминокислот. Что во что превращается и сколько даёт — nutrient-forms.js */
+var JR_KIN={
+  vA:{parts:[['В том числе',['ret','bcar','acar','bcry','carx']]]},
+  vD:{parts:[['В том числе',['vD3','vD2','vD25OH','vD4']]]},
+  vE:{parts:[['Другие формы, в норму не идут',['btoc','gtoc','dtoc','at3','bt3','gt3','dt3']]]},
+  vK:{parts:[['В том числе',['vK1']],['Другие формы, в норму не идут',['vK2','vKd']]]},
+  b3ne:{parts:[['В том числе',['b3','trp']]]},
+  b9:{parts:[['В том числе',['ffood','fola','folate_5m','folate_10f','folate_5f']]]},
+  cho:{parts:[['В том числе',['cho_free','cho_phospho','cho_phosphatidyl','cho_glycero','cho_sphingo']]]},
+  met:{parts:[['В том числе',['met_','cys_','cystine']]]}, phe:{parts:[['В том числе',['phe_','tyr_']]]},
+  na:{open:1,parts:[['',['salt']]]}, n6:{open:1,parts:[['В том числе',['la']]]}
+};
+/* части строк, которые уже есть в журнале: каротины в пересчёте на бета-каротин и его изомеры — внутри «Бета-каротина», виды ретинола CoFID —
+   внутри «Ретинола», витамины без уточнения формы. Своей строки в журнале нет, в карточке продукта они есть */
+var JR_INSIDE=['bceq','bcar_trans','bcar_cis','cofid_crypt','cofid_ret','cofid_13cisret','cofid_dehyret','cofid_retald','vA_unqualified','vE_unqualified'];
+/* что в группы не ставить: формы под своим веществом и части из JR_INSIDE */
+function jrKinIds(){ var o={}; JR_INSIDE.forEach(function(id){ o[id]=1 }); Object.keys(JR_KIN).forEach(function(k){ JR_KIN[k].parts.forEach(function(p){ p[1].forEach(function(id){ if(id!=='trp') o[id]=k }) }) }); return o }
 function jrFine(v){ return Math.abs(v)<1?new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v):jrNum(v) }
 
 /* ── период: сегодня, 7 дней, 30 дней или свой. За несколько дней — в среднем за день ── */
@@ -6189,9 +6248,13 @@ function jrRow(id,ctx){
   if(String(id).indexOf('custom:')===0) return window.HappySupplementNutrition&&HappySupplementNutrition.customFavHTML?HappySupplementNutrition.customFavHTML(id,jrRange(),JR_DATA&&JR_DATA.days):'';   // Meal 30: свой микроэлемент в «Избранном»
   var x=JR_N[id]; if(!x) return '';
   var key=ctx+':'+id, v=jrV(x,id), pct=jrPctOf(x,id), hasN=jrHasN(x), chk=jrHasChk(x);
-  if(x.opt&&ctx!=='fav'&&!(v>0)) return '';
-  var tap=hasN||chk, open=JR_ROW===key&&tap, fav=jrIsFav(id);
-  var slot=x.np||ctx==='aa', ok=chk?jrOk(pct>=100,pct>=100?'норма закрыта':'норма не закрыта'):(slot?'<i class="jrOk none" aria-hidden="true"></i>':'');
+  var kin=String(ctx).indexOf('kin-')===0;   // форма под своим веществом: без нормы, с тем, сколько она даёт
+  if((x.opt&&ctx!=='fav'||kin)&&!(v>0)) return '';
+  var gv=kin&&window.MealForms?MealForms.gives(id):null; if(gv&&('kin-'+gv.to!==ctx)) gv=null;
+  if(gv&&v*gv.k<1) return '';   // даёт меньше 1 мкг или 1 мг — не показываем
+  if(kin&&ctx!=='kin-n6'){ hasN=false; chk=false }   // у линолевой внутри «Омега-6» норма своя
+  var tap=hasN||chk||!!(!kin&&jrWhy(id)), open=JR_ROW===key&&tap, fav=jrIsFav(id);
+  var slot=x.np||ctx==='aa', ok=kin?'':chk?jrOk(pct>=100,pct>=100?'норма закрыта':'норма не закрыта'):(slot?'<i class="jrOk none" aria-hidden="true"></i>':'');
   var mark=(fav&&ctx!=='fav')?jrStarSvg(true,'jrFm'):'';
   var h='<div class="jrSw'+(x.ch?' ch':'')+'" data-sw="'+key+'">'+
     '<button class="jrStar'+(fav?' on':'')+'" data-star="'+id+'" aria-label="'+(fav?'Убрать из избранного':'В избранное')+': '+escH(x.t)+'">'+jrStarSvg(fav,'jrSi')+'</button>'+
@@ -6201,7 +6264,20 @@ function jrRow(id,ctx){
   if(open&&chk) h+='<p class="jrDet">Норма '+(x.src||'')+' — '+jrNum(jrNorm(x))+'\u00a0'+x.u+' · '+(pct>=100?'закрыта':'не закрыта')+'</p>';
   else if(open&&hasN) h+='<p class="jrDet">Своя норма — '+(jrOwn(x)!=null?jrNum(jrOwn(x))+'\u00a0'+x.u:'не задана')+' · Рекомендуемая — '+
     (x.rec!=null?jrNum(x.rec)+'\u00a0'+x.u+(x.src?' ('+x.src+')':''):'нет')+'</p>';
+  if(open&&jrWhy(id)) h+='<p class="jrDet">'+escH(jrWhy(id))+'</p>';
+  if(gv&&gv.k!==1) h+='<p class="jrDet">'+(id==='fola'?'идёт за ':'даёт ')+jrNum(v*gv.k)+'\u00a0'+gv.u+' '+JR_GIVES[gv.to]+'</p>';
   return h+'</div></div>';
+}
+var JR_GIVES={vA:'витамина A',b3ne:'ниацина',b9:'фолата'};
+function jrWhy(id){ return window.MealForms?MealForms.why(id):'' }
+/* вещество со своими формами: нажатие на строку открывает норму, пояснение и формы под ней */
+function jrFamily(id,ctx){
+  var F=JR_KIN[id], own=JR_N[id]; if(!F||!own) return null;
+  var body=F.parts.map(function(p){ var h=p[1].map(function(k){ return jrRow(k,'kin-'+id) }).join(''); return h?(p[0]?'<p class="jrOmegaLabel">'+escH(p[0])+'</p>':'')+h:'' }).join('');
+  if(!body) return null;
+  var on=!!F.open||JR_ROW===ctx+':'+id, row=jrRow(id,ctx); if(!row) return null;
+  if(!F.open) row=row.replace('<span class="jrVR">','<svg class="jrKinGo" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(on?'M6 15l6-6 6 6':'M6 9l6 6 6-6')+'"/></svg><span class="jrVR">');
+  return '<div class="jrOmega jrKin'+(on?'':' shut')+'" role="group" aria-label="'+escH(own.t)+'">'+row+(on?'<div class="jrOmegaParts">'+body+'</div>':'')+'</div>';
 }
 var JR_OMEGA_IDS=['n3','ala3','epa','dpa','dha','epadha'],JR_OMEGA_FAV_OPEN=false;
 function jrOmegaFavorite(){
@@ -6222,6 +6298,7 @@ function jrRows(list,ctx){
     if(ctx==='fav'&&omega.includes(r)){if(shownOmega)return '';shownOmega=true;return jrOmegaFavorite();}
     if(ctx==='fat'&&r==='n3')return '<div class="jrOmega" role="group" aria-label="Омега-3">'+jrRow('n3',ctx)+'<div class="jrOmegaParts"><p class="jrOmegaLabel">В том числе</p>'+['ala3','epa','dpa','dha'].map(function(id){return jrRow(id,ctx)}).join('')+'</div></div>';
     if(ctx==='fat'&&omega.includes(r))return '';
+    var kin=!Array.isArray(r)&&jrFamily(r,ctx); if(kin) return kin;
     return Array.isArray(r)?'<p class="jrSub">'+escH(r[0])+'</p>':jrRow(r,ctx);
   }).join('')+(JR_SUB[ctx]?jrSubList(ctx):'');
 }
@@ -6236,7 +6313,7 @@ function jrSubList(k){
 var JR_SORT='grp';
 function jrAllIds(){
   var seen={}, out=[];
-  JR_GROUPS.forEach(function(g){ g.rows.forEach(function(r){ if(!Array.isArray(r)&&!seen[r]){ seen[r]=1; out.push(r) } }) });
+  JR_GROUPS.forEach(function(g){ g.rows.forEach(function(r){ (Array.isArray(r)?[]:r==='n6'?['n6','la']:[r]).forEach(function(id){ if(!seen[id]){ seen[id]=1; out.push(id) } }) }) });
   return out;
 }
 function jrSorted(){
@@ -6952,7 +7029,7 @@ function jrCompute(r){
           if(Array.isArray(key)){
             if(f.catalogDataset!=='foundation'){var vals=key.map(function(k){return MealProducts.value(f,k,blsVal)});if(vals.every(function(v){return v!=null}))val=vals.reduce(function(a,b){return a+b},0)}
           }
-          else if(key)val=MealProducts.value(f,key,blsVal);
+          else if(key)val=window.MealForms?MealForms.day(f,key,blsVal):MealProducts.value(f,key,blsVal);   // в счёте нормы: формы — в свой витамин (nutrient-forms.js)
         if(id==='n3')omegaCoverage[val==null?'missing':'known']++;
           if(val!=null){v[id]=(v[id]||0)+val*m;has[id]=1}else lack(id);
         });
@@ -6962,7 +7039,7 @@ function jrCompute(r){
       if(typeof row.values.kcal==='number'&&Number.isFinite(row.values.kcal)&&row.values.kcal>=0){totK+=row.values.kcal;knownK++;}else missingK++;
       var keys={p:'prot',f:'fat',c:'carb'};Object.keys(keys).forEach(function(k){var n=row.values[keys[k]];if(n!=null){mac[k]+=n;knownMacros[k]++}else missingMacros[k]++});
       if(row.values.fib!=null){mac.fib+=row.values.fib;has.fib=1}else supplementMissing.fib=(supplementMissing.fib||0)+1;
-      ids.forEach(function(id){var key=JR_BLS[id],n=null;if(Array.isArray(key)){var vals=key.map(function(k){return row.values[k]});if(vals.every(function(v){return v!=null}))n=vals.reduce(function(a,b){return a+b},0)}else if(key)n=row.values[key];
+      ids.forEach(function(id){var key=JR_BLS[id],n=null;if(Array.isArray(key)){var vals=key.map(function(k){return row.values[k]});if(vals.every(function(v){return v!=null}))n=vals.reduce(function(a,b){return a+b},0)}else if(key)n=window.MealForms?MealForms.row(row.values,key):row.values[key];
         if(id==='n3')omegaCoverage[n==null?'missing':'known']++;
         if(n!=null){v[id]=(v[id]||0)+n;has[id]=1}else if(key)supplementMissing[id]=(supplementMissing[id]||0)+1;
       });
@@ -7000,23 +7077,23 @@ function jrNoteTxt(){
    happy-person.js, happy-goals.js): paintAccount, paintSignIn, askSignIn. */
 
 </script>
-<script src="substances.js?v=34.103"></script>
-<script src="nutrient-norms.js?v=34.103"></script>
-<script src="widget-image.js?v=34.103"></script><script src="report.js?v=34.103"></script><script src="controls.js?v=34.103"></script><script src="search-names.js?v=34.103"></script><script src="usda-measures.js?v=34.103"></script><script src="usda.js?v=34.103"></script><script src="catalog-offline.js?v=34.103"></script><script src="catalog.js?v=34.103"></script>
-<script src="uzbek.js?v=34.103"></script>
-<script src="desserts.js?v=34.103"></script>
-<script src="preserves.js?v=34.103"></script><script src="game.js?v=34.103"></script><script src="kfct.js?v=34.103"></script><script src="ciqual.js?v=34.103"></script><script src="cofid.js?v=34.103"></script>
-<script src="user-products.js?v=34.103"></script>
-<script src="compare-sheet.js?v=34.103"></script><script src="bot/household-ru.js?v=34.103"></script><script src="bot-speech.js?v=34.103"></script><script src="meal-periods.js?v=34.103"></script><script src="meal-fast.js?v=34.103"></script><script src="bot.js?v=34.103"></script><script src="bot-steps.js?v=34.103"></script><script src="bot-goals.js?v=34.103"></script><script src="bot-why.js?v=34.103"></script><script src="bot-own-product.js?v=34.103"></script><script src="bot-guide-steps.js?v=34.103"></script><script src="bot-mine.js?v=34.103"></script><script src="bot-more-m1.js?v=34.103"></script><script src="bot-more-m2.js?v=34.103"></script><script src="bot-more-m3.js?v=34.103"></script><script src="bot-more-m4.js?v=34.103"></script><script src="bot-more-m5.js?v=34.103"></script><script src="bot-words.js?v=34.103"></script><script src="meal-inbox.js?v=34.103"></script><script src="meal-measurements.js?v=34.103"></script>
+<script src="substances.js?v=34.108"></script>
+<script src="nutrient-norms.js?v=34.108"></script><script src="nutrient-forms.js?v=34.108"></script>
+<script src="widget-image.js?v=34.108"></script><script src="report.js?v=34.108"></script><script src="controls.js?v=34.108"></script><script src="search-names.js?v=34.108"></script><script src="usda-measures.js?v=34.108"></script><script src="usda.js?v=34.108"></script><script src="catalog-offline.js?v=34.108"></script><script src="catalog.js?v=34.108"></script>
+<script src="uzbek.js?v=34.108"></script>
+<script src="desserts.js?v=34.108"></script>
+<script src="preserves.js?v=34.108"></script><script src="game.js?v=34.108"></script><script src="kfct.js?v=34.108"></script><script src="ciqual.js?v=34.108"></script><script src="cofid.js?v=34.108"></script>
+<script src="user-products.js?v=34.108"></script>
+<script src="compare-sheet.js?v=34.108"></script><script src="bot/household-ru.js?v=34.108"></script><script src="bot-speech.js?v=34.108"></script><script src="meal-periods.js?v=34.108"></script><script src="meal-fast.js?v=34.108"></script><script src="bot.js?v=34.108"></script><script src="bot-steps.js?v=34.108"></script><script src="bot-goals.js?v=34.108"></script><script src="bot-why.js?v=34.108"></script><script src="bot-own-product.js?v=34.108"></script><script src="bot-guide-steps.js?v=34.108"></script><script src="bot-mine.js?v=34.108"></script><script src="bot-more-m1.js?v=34.108"></script><script src="bot-more-m2.js?v=34.108"></script><script src="bot-more-m3.js?v=34.108"></script><script src="bot-more-m4.js?v=34.108"></script><script src="bot-more-m5.js?v=34.108"></script><script src="bot-words.js?v=34.108"></script><script src="meal-inbox.js?v=34.108"></script><script src="meal-measurements.js?v=34.108"></script>
 
-<script src="./shared/release-notes.js?v=34.103"></script>
-<script src="release-notes.js?v=34.103"></script>
-<script src="./shared/happy-links.js?v=34.103"></script>
-<script src="./app-links.js?v=34.103"></script>
-<script src="./shared/happy-settings-developer.js?v=34.103"></script>
-<script src="./shared/happy-sample.js?v=34.103"></script>
-<script src="./meal-sample.js?v=34.103"></script>
-<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.103')}catch(e){}</script>
+<script src="./shared/release-notes.js?v=34.108"></script>
+<script src="release-notes.js?v=34.108"></script>
+<script src="./shared/happy-links.js?v=34.108"></script>
+<script src="./app-links.js?v=34.108"></script>
+<script src="./shared/happy-settings-developer.js?v=34.108"></script>
+<script src="./shared/happy-sample.js?v=34.108"></script>
+<script src="./meal-sample.js?v=34.108"></script>
+<script>try{document.querySelector('footer.happy-version').innerHTML=HappyReleaseNotes.footer(mealReleases,'Happy Meal · Update 34.108')}catch(e){}</script>
 <script id="happy-appearance-module">/* Happy gradient model v1. Color adjustments belong to a stop or one layer, never the page. */
 (function(root){
  'use strict';
@@ -7348,19 +7425,19 @@ function jrNoteTxt(){
 </script>
 <!-- «Настроить тему», как в Sport и Day: общий кусок shared/happy-theme-picker.js вместо «Выбрать оформление»
      (аудит Day 20.11.2026, п. 18: во всех приложениях; Астамур 21.11.2026 03:07 — в Meal вместе с обновлением Day) -->
-<script src="./shared/happy-theme-picker.js?v=34.103"></script>
-<script src="supplement-nutrition.js?v=34.103"></script>
-<script src="supplements-model.js?v=34.103"></script>
-<script src="supplements-store.js?v=34.103"></script>
-<script src="supplements-library.js?v=34.103"></script>
-<script src="supplements-search.js?v=34.103"></script>
-<script src="supplements.js?v=34.103"></script>
-<script src="catalog-preview.js?v=34.103"></script>
-<script src="collections.js?v=34.103"></script>
+<script src="./shared/happy-theme-picker.js?v=34.108"></script>
+<script src="supplement-nutrition.js?v=34.108"></script>
+<script src="supplements-model.js?v=34.108"></script>
+<script src="supplements-store.js?v=34.108"></script>
+<script src="supplements-library.js?v=34.108"></script>
+<script src="supplements-search.js?v=34.108"></script>
+<script src="supplements.js?v=34.108"></script>
+<script src="catalog-preview.js?v=34.108"></script>
+<script src="collections.js?v=34.108"></script>
 
-<script src="bot-replacement.js?v=34.103"></script><script src="chat-voice.js?v=34.103"></script><script src="chat-gestures.js?v=34.103"></script><script src="chat-appear.js?v=34.103"></script><script src="bot-journal.js?v=34.103"></script>
+<script src="bot-replacement.js?v=34.108"></script><script src="chat-voice.js?v=34.108"></script><script src="chat-gestures.js?v=34.108"></script><script src="chat-appear.js?v=34.108"></script><script src="bot-journal.js?v=34.108"></script>
 <script>/* Amurio (Haiku) — переключатель в «Для разработчика» (11.12.2026): включён — грузится amurio.js, выключен — бот на правилах */
-(function(){var K='meal-amurio',SRC='amurio.js?v=34.103';
+(function(){var K='meal-amurio',SRC='amurio.js?v=34.108';
 function on(){try{return localStorage.getItem(K)==='1'}catch(e){return false}}
 function load(){if(window.HaikuChat||document.getElementById('amurioJs'))return;var s=document.createElement('script');s.id='amurioJs';s.src=SRC;document.body.append(s)}
 window.MealAmurio={on:on};

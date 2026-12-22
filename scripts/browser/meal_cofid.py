@@ -20,15 +20,29 @@ with sync_playwright() as p:
     source = page.evaluate("()=>HappyFoodLibraries.getJson('cofid')")
     by_id = {row["id"]: row for row in source["foods"]}
     results.append(("Загрузились все 2 887 уникальных позиций", len(by_id) == 2887 and page.evaluate("()=>MealCofid.count()") == 2887))
-    audit = """(row)=>{
+    # чего в CoFID нет своим числом, Meal считает из частей (22.12.2026): соль — из натрия, ALA — 18:3 без разделения, омега-3 и
+    # лютеин + зеаксантин — сумма известных частей. v — число таблицы в единице показателя
+    derived = """const derived=(key,v)=>{const own=v(key);if(own!=null&&key!=='salt')return own;
+      const sum=o=>{let t=0,any=false;for(const k in o){const x=k==='ala3'?derived('ala3',v):v(k);if(x!=null){t+=x*o[k];any=true}}return any?t:null};
+      if(key==='salt'){const na=v('na');return na==null?own:na*2.5/1000}
+      if(key==='ala3')return v('fa18_3');
+      if(key==='n3')return sum({ala3:1,epa:.001,dpa:.001,dha:.001});
+      if(key==='lut')return sum({lutein:.001,zeaxanthin:.001});
+      return null};"""
+    audit = """(row)=>{"""+derived+"""
       const f=FOODS[row.id], P=MealProducts, units={'г':1,'мг':0.001,'мкг':0.000001};
       const labels=new Map([...MealReport.fields(),...HappySubstances.fields,...HappySubstances.journal].map(x=>[x.title,x.key]));
       for(const field of f.composition.fields)if(field.kind==='custom'&&!P.aliasOf(field.key,f))labels.set(field.name,field.key);
       const errors=[], pairs=[...document.querySelectorAll('#mcFacts section:not(.mc-catalog-info) dl>div')];
       for(const pair of pairs){
-       const label=pair.querySelector('dt').textContent,amount=pair.querySelector('dd').textContent;
+       const label=pair.querySelector('dt').firstChild.textContent,amount=pair.querySelector('dd').textContent;
        const key=labels.get(label), field=P.fieldFor(f,key)||f.composition.fields.find(x=>x.key===key);
-       if(!field||!field.sourceIdentifier){if(amount!=='—')errors.push([label,amount,'—']);continue}
+       if(!field||!field.sourceIdentifier||['salt','ala3','n3','lut'].includes(key)){
+        const v=k=>{const x=P.fieldFor(f,k);if(!x||!x.sourceIdentifier)return null;const c=x.sourceIdentifier,d=row.defs[c],raw=row.nutrients[c];
+         return raw==null?null:raw*(d.standard?d.factor:(units[d.unit]&&units[x.unit]?units[d.unit]/units[x.unit]:1))};
+        const x=derived(key,v),unit=(MealReport.fields().concat(HappySubstances.fields).find(y=>y.key===key)||{}).unit;
+        const want=x==null?'—':MealCatalog.amount(x,unit,{status:'value'});
+        if(want!==amount)errors.push([label,amount,want]);continue}
        const code=field.sourceIdentifier,d=row.defs[code],raw=row.nutrients[code];
        const value=raw==null?null:raw*(d.standard?d.factor:(units[d.unit]&&units[field.unit]?units[d.unit]/units[field.unit]:1));
        const want=MealCatalog.amount(value,field.unit,{status:raw==null?'missing':'value',sourceQualifier:row.marks[code]});
@@ -36,7 +50,7 @@ with sync_playwright() as p:
       }
       return {errors,count:pairs.length}
     }"""
-    audit_journal = """(row)=>{
+    audit_journal = """(row)=>{"""+derived+"""
       DB.days={};openSec('am');FIND={where:'s',mode:'add',q:''};applyFind(row.id);
       const item=day(curDate).items.at(-1);item.q=100;item.u='г';item.g=100;
       const food=MealProducts.forItem(item,FOODS,DB);
@@ -60,7 +74,7 @@ with sync_playwright() as p:
         const key=JR_BLS[n], shown=el.querySelector('.jrV').textContent, label=el.querySelector('.jrN').textContent;
         if(labels.has(label))errors.push(['duplicate',label]);
         labels.add(label);
-        const values=(Array.isArray(key)?key:[key]).map(value);
+        const values=(Array.isArray(key)?key:[key]).map(k=>derived(k,value));
         const expected=values.every(x=>x!=null)?values.reduce((a,b)=>a+b,0):null;
         const fact=jrV(JR_N[n],n);
         if(expected==null){if(shown!=='—')errors.push([label,shown,'—']);return}

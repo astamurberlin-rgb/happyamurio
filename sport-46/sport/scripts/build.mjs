@@ -3,6 +3,7 @@
  * в папку выпуска: index.html, app-icons/, manifest.webmanifest. Промежуточных копий нет (16.11.2026).
  * Проверки берут собранное из памяти: import {files} from './build.mjs' — при импорте на диск ничего не пишется. */
 import { readFile, mkdir, writeFile, cp, readdir } from 'node:fs/promises';
+import {loadSportIcons} from './icon-catalog.mjs';
 import { pathToFileURL } from 'node:url';
 import { loadSeed, loadLibrary, loadMedia, loadMediaPlaceholder, loadVideos, loadTechnique, EXERCISE_LIBRARY_URL, EXERCISE_MEDIA_VERSION, EXERCISE_VIDEO_VERSION } from './seed.mjs';
 
@@ -36,10 +37,8 @@ const [css,refinementsSource,navIcons,dock]=await Promise.all([
 ]);
 JSON.parse(navIcons);
 const planning=await read('src/planning.js'),scheduleModel=await read('src/schedule-model.js'),scheduleCalendarJs=await read('src/schedule-calendar.js'),catalogGroups=await read('src/catalog-groups.js'),planFact=await read('src/plan-fact.js');
-// Update 38.1: exercise icons live once in the shared, immutable library assets/sport-icons/v2/ (repo root).
-// The catalog is embedded with absolute src paths; no icon files are copied into the release.
-const SPORT_ICON_LIBRARY=assetBase+'sport-icons/v2/';
-const sportCatalog=JSON.stringify(JSON.parse(await readFile(new URL('../../assets/sport-icons/v2/catalog.json',root),'utf8')).map(item=>({...item,src:SPORT_ICON_LIBRARY+item.src})));
+// Inline the assignments only. Both immutable libraries stay under assets/.
+const sportCatalog=JSON.stringify(await loadSportIcons(seed,assetBase));
 const sportIcons=(await read('src/sport-icons.js')).replace('__SPORT_ICON_CATALOG__',()=>sportCatalog);
 const setTime=await read('src/set-time.js');
 const rests=await read('src/set-rest.js'),countdown=await read('src/set-countdown.js'),setSwipe=await read('src/set-swipe.js');
@@ -143,7 +142,7 @@ const setLine=await read('src/set-line.js'),setLineCss=await read('src/set-line.
 const sportJournal=await read('src/sport-journal.js'),sportJournalCss=await read('src/sport-journal.css');
 // Бот Sport (18.12.2026): словарь и разбор фразы — bot/, чат — src/bot-chat.js и .css, последним.
 // 21.12.2026: общая база знаний ботов (shared/happy-knowledge*.js) — вопросы о сне, еде и тренировках, перед словарём бота.
-const botWords=(await readShared('happy-knowledge-ru.js'))+'\n'+(await readShared('happy-knowledge.js'))+'\n'+await read('bot/words-ru.js'),botParse=await read('bot/parse.js')+'\n'+await read('bot/commands-ru.js')+await readMore(/^commands-s\d+\.js$/,'bot/'),botChat=await read('src/bot-chat.js')+'\n'+await read('src/bot-extra-workout.js')+'\n'+await read('src/bot-extra-tools.js')+await readMore(/^bot-extra-s\d+\.js$/,'src/')+'\n'+await read('src/bot-voice.js'),botChatCss=await read('src/bot-chat.css');
+const botWords=(await readShared('happy-knowledge-ru.js'))+'\n'+(await readShared('happy-knowledge.js'))+'\n'+await read('bot/words-ru.js'),botParse=await read('bot/parse.js')+'\n'+await read('bot/commands-ru.js')+await readMore(/^commands-s\d+\.js$/,'bot/'),botChat=(await readShared('happy-chat-select.js'))+'\n'+await read('src/bot-chat.js')+'\n'+await read('src/bot-extra-workout.js')+'\n'+await read('src/bot-extra-tools.js')+await readMore(/^bot-extra-s\d+\.js$/,'src/')+'\n'+await read('src/bot-voice.js'),botChatCss=(await readShared('happy-chat-select.css'))+'\n'+await read('src/bot-chat.css');   // 21.12.2026: выбор сообщений и время свайпом — общий shared/happy-chat-select
 const strongNativeCore=await read('src/strong-native-core.js'),strongNativeMappings=await read('src/strong-native-mappings.js'),strongNativeUI=await read('src/strong-native-ui.js');
 // Lab 10.11.2026: a lab copy says so in its title and version line and lists its own note first in the update history;
 // links to the neighbouring apps point at the published site, because the lab copy lives elsewhere.

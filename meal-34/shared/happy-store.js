@@ -532,7 +532,7 @@ async function open(options){
   }
   const format=o.formats&&Object.hasOwn(o.formats,key)?o.formats[key]:1;
   if(formatOf(format)!==format)throw Error('Недопустимый номер формата: '+key);
-  docs.set(key,{app:a,name,own,format,newer:false,scope:[uid,a,name],records:new Map(),meta:nextMeta(null,{},0),maxRev:0,subs:new Set()});
+  docs.set(key,{app:a,name,own,format,newer:false,scope:[uid,a,name],records:new Map(),meta:nextMeta(null,{},0),maxRev:0,saving:new Set(),subs:new Set()});
  }
  for(const name of o.own||[])declare(app,name,true);
  for(const a of Object.keys(o.reads||{})){if(a===app)throw Error('Свои документы называются в own');for(const name of o.reads[a])declare(a,name,false)}
@@ -565,10 +565,14 @@ async function open(options){
   return ids;
  }
  async function load(d){
-  const s=await backend.load(d.scope),before=d.records,next=new Map(),ids=[];guard();
-  for(const r of s.records){next.set(r.id,r);if(r.rev>d.maxRev)d.maxRev=r.rev;const old=before.get(r.id);if(!old||compare(r,old)!==0)ids.push(r.id)}
-  for(const id of before.keys())if(!next.has(id))ids.push(id);
-  d.records=next;d.meta=s.meta;relock(d);return ids;
+  /* Пока устройство читалось, человек мог записать ещё. Прочитанное этого не знает, поэтому записи, появившиеся
+     в памяти за время чтения или ещё не дошедшие до устройства, остаются, если они новее прочитанных. */
+  const before=new Map(d.records),s=await backend.load(d.scope),next=new Map(),ids=[];guard();
+  for(const r of s.records){next.set(r.id,r);if(r.rev>d.maxRev)d.maxRev=r.rev}
+  for(const [id,r] of d.records)if((before.get(id)!==r||d.saving.has(r))&&(!next.has(id)||compare(r,next.get(id))>0))next.set(id,r);
+  for(const [id,r] of next){const old=d.records.get(id);if(!old||compare(r,old)!==0)ids.push(id)}
+  for(const id of d.records.keys())if(!next.has(id))ids.push(id);
+  d.records=next;adoptMeta(d,s.meta);relock(d);return ids;
  }
  function announce(d,won,meta){
   try{channel.post(managed||won.length>200?{scope:d.scope,from:tab,reload:true}:{scope:d.scope,from:tab,records:won,meta})}catch(e){}
@@ -588,14 +592,16 @@ async function open(options){
   }
   if(!batch.size)return;
   const records=[...batch.values()],ids=records.map(r=>r.id);
-  d.maxRev=rev;for(const r of records)d.records.set(r.id,r);
+  d.maxRev=rev;for(const r of records){d.records.set(r.id,r);d.saving.add(r)}
   notify(d,ids,'local');
   let result;
   try{result=await backend.write(d.scope,records,{local:true})}
   catch(e){
+   for(const r of records)d.saving.delete(r);
    if(e.code==='account_removed'){close();throw e}
    try{await load(d)}catch(_){}notify(d,ids,'local');setStatus('error',e.code==='full'?'нет места на устройстве':'');throw e;
   }
+  for(const r of records)d.saving.delete(r);
   guard();
   for(const r of result.won){if(r.rev>d.maxRev)d.maxRev=r.rev;const cur=d.records.get(r.id);if(!cur||compare(r,cur)>=0)d.records.set(r.id,r)}
   adoptMeta(d,result.meta);announce(d,result.won,result.meta);
