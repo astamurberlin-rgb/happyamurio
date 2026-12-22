@@ -1,5 +1,5 @@
 {
- "v": "1.1 · 21.12.2026",
+ "v": "1.2 · 22.12.2026",
  "map": "сон, самочувствие (настроение, тревожность, энергия, фокус), день и режим, питание (калории, белок, углеводы, сахар, вода, кофеин, алкоголь, голодание), добавки, тренировки, вес; 14 связей между ними.",
  "words": {
   "source": "Источники: %s.",
@@ -2085,6 +2085,10 @@
    "pmid": "22441662",
    "doi": "10.1007/s11325-012-0683-5",
    "url": "https://pubmed.ncbi.nlm.nih.gov/22441662/"
+  },
+  "hayashi": {
+   "cite": "Hayashi M et al. The alerting effects of caffeine, bright light and face washing after a short daytime nap. Clinical Neurophysiology, 2003",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/14652086/"
   }
  },
  "E": [
@@ -2142,7 +2146,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/regeneration/schlaf-dich-fit-_14182",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-muscle",
@@ -2198,7 +2203,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/regeneration/wie-schlaf-die-muskeln-wachsen-laesst_19394",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "evening-training-sleep",
@@ -2258,7 +2264,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/regeneration/schlaf-dich-fit-_14182",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "training-improves-sleep",
@@ -2316,7 +2323,8 @@
      "url": "https://www.aok.de/pk/magazin/wohlbefinden/schlaf/schlechter-schlaf-nach-sport-wann-training-die-nachtruhe-stoert/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "hard-training-bad-sleep",
@@ -2367,7 +2375,8 @@
      "url": "https://www.barmer.de/presse/presseinformationen/newsletter-gesundheit-im-blick/was-tun-bei-ueberlastung-im-sport--1136686",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "wake-early-or-sleep",
@@ -2417,7 +2426,8 @@
      "url": "https://cdc.gov/sleep/about/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-injury",
@@ -2456,7 +2466,8 @@
      "url": "https://www.aok.de/pk/magazin/wohlbefinden/schlaf/schlechter-schlaf-nach-sport-wann-training-die-nachtruhe-stoert/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "nap-recovery",
@@ -2516,7 +2527,8 @@
      "url": "https://www.nhs.uk/conditions/insomnia/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-hr",
@@ -2565,7 +2577,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/sport/bewegung-und-fitness/herzfrequenzvariabilitaet-1296634",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "insomnia-training-med",
@@ -2608,7 +2621,8 @@
      "url": "https://www.nhs.uk/conditions/insomnia/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "coffee-before-sleep",
@@ -2672,7 +2686,8 @@
      "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "alcohol-sleep",
@@ -2726,7 +2741,8 @@
      "url": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "late-dinner",
@@ -2790,7 +2806,8 @@
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-loss-appetite",
@@ -2845,7 +2862,8 @@
      "url": "https://www.nih.gov/news-events/nih-research-matters/weekend-catch-cant-counter-chronic-sleep-deprivation",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-hungry",
@@ -2893,7 +2911,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/schlaf/essen-vor-dem-schlafen-1494222",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "carbs-dinner-sleep",
@@ -2931,7 +2950,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/schlaf/essen-vor-dem-schlafen-1494222",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "caffeine-hidden",
@@ -3000,7 +3020,8 @@
      "url": "https://www.dak.de/dak/gesundheit/essen-trinken/trinken/kaffee-gesund_14348",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "water-before-bed",
@@ -3038,7 +3059,8 @@
      "url": "https://www.health.gov.au/sites/default/files/nocturia-going-to-the-toilet-at-night_0.pdf",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "heartburn-night-med",
@@ -3079,7 +3101,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/schlaf/essen-vor-dem-schlafen-1494222",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-mood",
@@ -3128,7 +3151,8 @@
      "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-hours",
@@ -3182,7 +3206,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/regeneration/wie-schlaf-die-muskeln-wachsen-laesst_19394",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-tired-morning",
@@ -3231,7 +3256,8 @@
      "url": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-anxiety",
@@ -3276,7 +3302,8 @@
      "url": "https://www.aok.de/pk/magazin/wohlbefinden/schlaf/schlafmangel-und-psyche-welche-psychischen-symptome-moeglich-sind/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-focus",
@@ -3323,7 +3350,8 @@
      "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-catchup",
@@ -3362,7 +3390,8 @@
      "url": "https://www.nih.gov/news-events/nih-research-matters/weekend-catch-cant-counter-chronic-sleep-deprivation",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-regular",
@@ -3416,7 +3445,8 @@
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "afternoon-dip",
@@ -3461,7 +3491,8 @@
      "url": "https://www.dak.de/dak/gesundheit/familie-leben/arbeiten/mittagstief_224176",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "wake-time-energy",
@@ -3524,7 +3555,8 @@
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "snore-med",
@@ -3558,7 +3590,8 @@
      "url": "https://www.nhs.uk/conditions/obstructive-sleep-apnoea",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "insomnia-mood-med",
@@ -3601,7 +3634,8 @@
      "url": "https://www.aok.de/pk/magazin/wohlbefinden/schlaf/schlafmangel-und-psyche-welche-psychischen-symptome-moeglich-sind/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-weight",
@@ -3662,7 +3696,8 @@
      "url": "https://www.nih.gov/news-events/nih-research-matters/weekend-catch-cant-counter-chronic-sleep-deprivation",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "weight-after-bad-night",
@@ -3696,7 +3731,8 @@
     "meal",
     "вес 80"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "sleep-calories",
@@ -3723,7 +3759,8 @@
    "med": false,
    "urgent": false,
    "rec": null,
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "weigh-when",
@@ -3761,7 +3798,8 @@
      "url": "https://www.england.nhs.uk/long-read/how-to-record-your-weight/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "oversleep-weight",
@@ -3800,7 +3838,8 @@
      "url": "https://www.aok.de/pk/magazin/wohlbefinden/schlaf/auch-zu-viel-schlaf-ist-ungesund/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "shift-weight",
@@ -3855,7 +3894,8 @@
      "url": "https://cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod9/07.html",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "weight-sleep-fatigue-med",
@@ -3890,7 +3930,8 @@
      "url": "https://www.nhs.uk/live-well/sleep-and-tiredness/why-am-i-tired-all-the-time/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "pre-workout-food",
@@ -3940,7 +3981,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/sport-ernaehrung/training-mit-leerem-magen_17298",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "post-workout-window",
@@ -3990,7 +4032,8 @@
      "url": "https://betterhealth.vic.gov.au/health/healthyliving/sporting-performance-and-food",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "protein-daily",
@@ -4054,7 +4097,8 @@
      "url": "https://betterhealth.vic.gov.au/health/healthyliving/sporting-performance-and-food",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fasted-training",
@@ -4102,7 +4146,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/sport-ernaehrung/training-mit-leerem-magen_17298",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "creatine-how",
@@ -4158,7 +4203,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/sport/bewegung-und-fitness/kreatin-1337282",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "protein-powder",
@@ -4204,7 +4250,8 @@
      "url": "https://betterhealth.vic.gov.au/health/healthyliving/sporting-performance-and-food",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "muscle-in-deficit",
@@ -4250,7 +4297,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/sport-fakten-wissen/wie-funktioniert-muskelaufbau-und-fettabbau-_20350",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "carbs-endurance",
@@ -4297,7 +4345,8 @@
      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "coffee-pre-workout",
@@ -4337,7 +4386,8 @@
      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance-HealthProfessional/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "protein-per-meal",
@@ -4391,7 +4441,8 @@
      "url": "https://betterhealth.vic.gov.au/health/healthyliving/sporting-performance-and-food",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "nausea-training-urgent",
@@ -4428,7 +4479,8 @@
    "med": false,
    "urgent": true,
    "rec": null,
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "sugar-energy",
@@ -4466,7 +4518,8 @@
      "url": "https://who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "coffee-anxiety",
@@ -4517,7 +4570,8 @@
      "url": "https://medlineplus.gov/caffeine.html",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "coffee-max",
@@ -4562,7 +4616,8 @@
      "url": "https://www.dak.de/dak/gesundheit/essen-trinken/trinken/kaffee-gesund_14348",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "hunger-mood",
@@ -4601,7 +4656,8 @@
      "url": "https://www.bupa.co.uk/newsroom/ourviews/satisfying-meal",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "water-fatigue-headache",
@@ -4653,7 +4709,8 @@
      "url": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "alcohol-next-day",
@@ -4692,7 +4749,8 @@
      "url": "https://pubs.niaaa.nih.gov/publications/hangoversfactsheet/hangover_fact_sheet.pdf",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "breakfast-energy",
@@ -4731,7 +4789,8 @@
      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/breakfast",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "evening-sweets",
@@ -4771,7 +4830,8 @@
      "url": "https://www.dak.de/dak/gesundheit/essen-trinken/ernaehrungstipps/8-tipps-gegen-heisshunger_138388",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "satiety",
@@ -4811,7 +4871,8 @@
      "url": "https://www.bupa.co.uk/newsroom/ourviews/satisfying-meal",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "after-meal-weak-med",
@@ -4845,7 +4906,8 @@
      "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "training-mood",
@@ -4904,7 +4966,8 @@
      "url": "https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/exercise-for-depression",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "training-cold",
@@ -4951,7 +5014,8 @@
      "url": "https://www.hcf.com.au/health-agenda/body-mind/physical-health/exercising-when-sick",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "no-motivation",
@@ -5000,7 +5064,8 @@
      "url": "https://www.barmer.de/presse/presseinformationen/newsletter-gesundheit-im-blick/was-tun-bei-ueberlastung-im-sport--1136686",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "overtraining",
@@ -5052,7 +5117,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/regeneration/uebertraining_92116",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "train-sore",
@@ -5104,7 +5170,8 @@
      "url": "https://nhsinform.scot/illnesses-and-conditions/muscle-bone-and-joints/pain-and-injuries-after-exercise",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "return-after-sick-med",
@@ -5147,7 +5214,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/regeneration/topfit-nach-der-trainingspause-_14226",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "morning-training-energy",
@@ -5197,7 +5265,8 @@
      "url": "https://www.cdc.gov/physical-activity-basics/benefits/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "how-much-move",
@@ -5253,7 +5322,8 @@
      "url": "https://www.nih.gov/news-events/news-releases/higher-daily-step-count-linked-lower-all-cause-mortality",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "deficit-size",
@@ -5305,7 +5375,8 @@
      "url": "https://www.nhs.uk/better-health/lose-weight/calorie-counting/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "plateau",
@@ -5347,7 +5418,8 @@
      "url": "https://www.diabetesvic.org.au/member-articles/why-weight-loss-plateaus-happen-and-what-to-do-about-it/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "weight-fluct",
@@ -5391,7 +5463,8 @@
      "url": "https://nhsgrampian.org/service-hub/eating-disorder-mcn/patients--carers/anorexia---further-information/weight-fluctuation",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "keep-muscle",
@@ -5444,7 +5517,8 @@
      "url": "https://www.healthdirect.gov.au/weight-loss-and-dieting",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "diet-vs-training",
@@ -5491,7 +5565,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/sport/bewegung-und-fitness/abnehmen-und-sport-1071674",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "cardio-vs-strength",
@@ -5538,7 +5613,8 @@
      "url": "https://www.barmer.de/presse/presseinformationen/newsletter-gesundheit-im-blick/hantelbank-oder-laufband-1070074",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "weight-up-after-training",
@@ -5578,7 +5654,8 @@
      "url": "https://health.clevelandclinic.org/just-started-exercising-gaining-weight",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "eat-back-burned",
@@ -5617,7 +5694,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/sport/bewegung-und-fitness/fitnesstracker-1485576",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "measure-what",
@@ -5658,7 +5736,8 @@
      "url": "https://www.health.gov.au/topics/overweight-and-obesity/bmi-and-waist",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "diet-warning-med",
@@ -5697,7 +5776,8 @@
      "url": "https://www.nhs.uk/conditions/unexpected-weight-loss",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "water-daily",
@@ -5746,7 +5826,8 @@
      "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "water-during",
@@ -5800,7 +5881,8 @@
      "url": "https://kennesaw.edu/employee-wellness/docs/acsm-hydration-for-fitness.pdf",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "dehydration-signs",
@@ -5851,7 +5933,8 @@
      "url": "https://www.nhs.uk/conditions/dehydration",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "electrolytes",
@@ -5899,7 +5982,8 @@
      "url": "https://healthed.govt.nz/products/behind-the-hype-sports-drinks-npa047",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "heat-training",
@@ -5937,7 +6021,8 @@
      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "cramps",
@@ -5971,7 +6056,8 @@
      "url": "https://www.nhs.uk/conditions/leg-cramps/causes/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "too-much-water",
@@ -6008,7 +6094,8 @@
      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/exercise-the-low-down-on-water-and-drinks",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "train-time-of-day",
@@ -6062,7 +6149,8 @@
      "url": "https://www.heart.org/en/healthy-living/exercise-and-physical-activity/fitness-basics/when-is-the-best-time-of-day-to-work-out",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "screens-sleep",
@@ -6101,7 +6189,8 @@
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "jetlag",
@@ -6138,7 +6227,8 @@
      "url": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "magnesium-sleep",
@@ -6176,7 +6266,8 @@
      "url": "https://www.nccih.nih.gov/health/in-the-news-magnesium-supplements-for-sleep-disorders",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "melatonin-med",
@@ -6218,7 +6309,8 @@
      "url": "https://cdc.gov/yellow-book/hcp/travel-air-sea/jet-lag-disorder.html",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "vitd",
@@ -6264,7 +6356,8 @@
      "url": "https://ods.od.nih.gov/factsheets/vitaminD-Consumer/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "iron-med",
@@ -6305,7 +6398,8 @@
      "url": "https://ods.od.nih.gov/factsheets/iron/healthprofessional/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "omega3",
@@ -6349,7 +6443,8 @@
      "url": "https://www.nhs.uk/live-well/eat-well/food-types/fish-and-shellfish-nutrition/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "protein-night",
@@ -6388,7 +6483,8 @@
      "url": "https://www.ausport.gov.au/ais/nutrition/supplements/group_a/sports-foods2/isolated-protein-supplement2",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "supp-together",
@@ -6434,7 +6530,8 @@
      "url": "https://nidirect.gov.uk/articles/about-vitamins-and-minerals-0",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "supp-worth",
@@ -6475,7 +6572,8 @@
      "url": "https://ods.od.nih.gov/factsheets/ExerciseAndAthleticPerformance/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "supp-meds-med",
@@ -6490,7 +6588,7 @@
     "креатин с лекарствами можно пить",
     "принимаю препарат для щитовидки, можно при этом железо и витамин д"
    ],
-   "a": "Некоторые добавки меняют действие лекарств: например, зверобой, железо, кальций, магний, витамин K. Это вопрос к врачу или фармацевту, назови им всё, что принимаешь.",
+   "a": "Некоторые добавки меняют действие лекарств: например, зверобой, железо, кальций, магний, витамин K. Это вопрос к врачу или фармацевту, им важно знать обо всём, что человек принимает.",
    "s": [
     "ods_iron"
    ],
@@ -6510,7 +6608,8 @@
      "url": "https://fda.gov/consumers/consumer-updates/mixing-medications-and-dietary-supplements-can-endanger-your-health",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "stress-eating",
@@ -6556,7 +6655,8 @@
      "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/stress/signs-and-symptoms-of-stress/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "stress-sleep",
@@ -6608,7 +6708,8 @@
      "url": "https://www.aok.de/pk/magazin/wohlbefinden/schlaf/schlafprobleme-bei-stress-verstehen-und-besser-schlafen/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "stress-training",
@@ -6654,7 +6755,8 @@
      "url": "https://www.cdc.gov/physical-activity-basics/benefits/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "stress-weight",
@@ -6692,7 +6794,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/abnehmen-diaet/bauchfett-verlieren-1056546",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "stress-no-appetite",
@@ -6726,7 +6829,8 @@
      "url": "https://www.mind.org.uk/information-support/types-of-mental-health-problems/stress/signs-and-symptoms-of-stress/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "stress-loop",
@@ -6774,7 +6878,8 @@
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "stress-panic-med",
@@ -6807,7 +6912,8 @@
      "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "train-after-alcohol",
@@ -6859,7 +6965,8 @@
      "url": "https://www.aok.de/pk/magazin/sport/fitness/alkohol-und-sport-muskelaufbau-fettabbau-regeneration-gebremst/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "alcohol-muscle",
@@ -6904,7 +7011,8 @@
      "url": "https://www.aok.de/pk/magazin/sport/fitness/alkohol-und-sport-muskelaufbau-fettabbau-regeneration-gebremst/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "alcohol-weight",
@@ -6956,7 +7064,8 @@
      "url": "https://www.aok.de/pk/magazin/sport/fitness/alkohol-und-sport-muskelaufbau-fettabbau-regeneration-gebremst/",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "alcohol-how-much",
@@ -7002,7 +7111,8 @@
      "url": "https://adf.org.au/insights/drink-less-sleep-better/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "alcohol-sleep-dep-med",
@@ -7037,7 +7147,8 @@
      "url": "https://niaaa.nih.gov/publications/brochures-and-fact-sheets/harmful-interactions-mixing-alcohol-with-medicines",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-train-place",
@@ -7081,7 +7192,8 @@
      "url": "https://www.dak.de/dak/gesundheit/essen-trinken/intervallfasten_17472",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-vs-deficit",
@@ -7124,7 +7236,8 @@
      "url": "https://www.dak.de/dak/gesundheit/essen-trinken/intervallfasten_17472",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-allowed",
@@ -7167,7 +7280,8 @@
      "url": "https://www.dak.de/dak/gesundheit/essen-trinken/intervallfasten_17472",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-weak",
@@ -7219,7 +7333,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/abnehmen-diaet/intervallfasten-1127422",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-start",
@@ -7261,7 +7376,8 @@
      "url": "https://www.dak.de/dak/gesundheit/essen-trinken/intervallfasten_17472",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-sleep",
@@ -7296,7 +7412,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/abnehmen-diaet/intervallfasten-1127422",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-women",
@@ -7332,7 +7449,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/abnehmen-diaet/intervallfasten-1127422",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "fast-contra-med",
@@ -7372,7 +7490,8 @@
      "url": "https://www.barmer.de/gesundheit-verstehen/leben/abnehmen-diaet/intervallfasten-1127422",
      "supports": "yes"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "warmup",
@@ -7409,7 +7528,8 @@
      "url": "https://www.nhs.uk/live-well/exercise/how-to-warm-up-before-exercising/",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "rest-sets",
@@ -7440,7 +7560,8 @@
      "url": "https://www.tk.de/techniker/gesundheit-foerdern/sport-und-bewegung/rueckentraining/rueckentraining-krafttraining-belastungsdosierung-2009162",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "freq-volume",
@@ -7479,7 +7600,8 @@
      "url": "https://www.tk.de/techniker/gesundheit-foerdern/sport-und-bewegung/rueckentraining/rueckentraining-krafttraining-belastungsdosierung-2009162",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "detraining",
@@ -7517,7 +7639,8 @@
      "url": "https://www.michiganmedicine.org/health-lab/what-happens-your-body-when-you-stop-exercising",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "cardio-strength-mix",
@@ -7548,7 +7671,8 @@
      "url": "https://www.dak.de/dak/gesundheit/bewegung-und-sport/sportarten/hybrid-training_162888",
      "supports": "partly"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-00",
@@ -7599,7 +7723,8 @@
      "title": "WHO guidelines on physical activity and sedentary behaviour",
      "url": "https://www.who.int/publications/i/item/9789240015128"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-01",
@@ -7641,7 +7766,8 @@
      "title": "Benefits of exercise (страница «Why we should sit less» теперь открывается под этим названием)",
      "url": "https://www.nhs.uk/live-well/exercise/why-sitting-too-much-is-bad-for-us/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-02",
@@ -7680,7 +7806,8 @@
      "title": "Noncommunicable diseases",
      "url": "https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-03",
@@ -7722,7 +7849,8 @@
      "title": "About Sleep",
      "url": "https://www.cdc.gov/sleep/about/index.html"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-04",
@@ -7764,7 +7892,8 @@
      "title": "Fall asleep faster and sleep better - Every Mind Matters",
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-05",
@@ -7806,7 +7935,8 @@
      "title": "Fall asleep faster and sleep better - Every Mind Matters",
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-06",
@@ -7845,7 +7975,8 @@
      "title": "Module 2. Effects of Light on Circadian Rhythms",
      "url": "https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod2/19.html"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-07",
@@ -7894,7 +8025,8 @@
      "title": "About Sleep",
      "url": "https://www.cdc.gov/sleep/about/index.html"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-08",
@@ -7938,7 +8070,8 @@
      "title": "Circadian Rhythms",
      "url": "https://www.nigms.nih.gov/education/fact-sheets/Pages/circadian-rhythms"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-09",
@@ -7975,7 +8108,8 @@
      "title": "Working safely with display screen equipment: Good posture",
      "url": "https://www.hse.gov.uk/msd/dse/good-posture.htm"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-10",
@@ -8012,7 +8146,8 @@
      "title": "Working safely with display screen equipment: Eyes and eyesight testing",
      "url": "https://www.hse.gov.uk/msd/dse/eye-tests.htm"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-11",
@@ -8055,7 +8190,8 @@
      "title": "Healthy diet",
      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-12",
@@ -8097,7 +8233,8 @@
      "title": "Understanding calories",
      "url": "https://www.nhs.uk/live-well/healthy-weight/managing-your-weight/understanding-calories/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-13",
@@ -8134,7 +8271,8 @@
      "title": "Guideline: sugars intake for adults and children",
      "url": "https://www.who.int/publications/i/item/9789241549028"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-14",
@@ -8166,7 +8304,8 @@
    "med": false,
    "urgent": false,
    "rec": null,
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-15",
@@ -8196,7 +8335,8 @@
    "med": false,
    "urgent": false,
    "rec": null,
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-16",
@@ -8235,7 +8375,8 @@
      "title": "Healthy diet",
      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-17",
@@ -8270,7 +8411,8 @@
     "meal",
     "творог 200 г"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-18",
@@ -8308,7 +8450,8 @@
      "title": "Healthy diet",
      "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-19",
@@ -8342,7 +8485,8 @@
     "meal",
     "вес 80"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-20",
@@ -8379,7 +8523,8 @@
      "title": "Tiredness and fatigue",
      "url": "https://www.nhs.uk/live-well/sleep-and-tiredness/why-am-i-tired-all-the-time/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-23",
@@ -8413,7 +8558,8 @@
     "day",
     "тревожность слегка"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-27",
@@ -8442,7 +8588,8 @@
    "med": false,
    "urgent": false,
    "rec": null,
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-28",
@@ -8458,7 +8605,7 @@
     "помогает ли медитировать при тревожности",
     "есть ли толк от медитации при стрессе"
    ],
-   "a": "Да, но умеренно. По метаанализу 47 исследований, программы осознанности за 8 недель дают небольшое или среднее снижение тревоги, депрессивных симптомов и боли. Эффект сопоставим с другими активными методами и не заменяет лечение. У небольшой части людей медитация может временно усиливать тревогу.",
+   "a": "Да, медитация умеренно помогает: по метаанализу 47 исследований, программы осознанности за 8 недель дают небольшое или среднее снижение тревоги, депрессивных симптомов и боли. Эффект сопоставим с другими активными методами и не заменяет лечение. У небольшой части людей медитация может временно усиливать тревогу.",
    "s": [
     "p24395196"
    ],
@@ -8473,7 +8620,8 @@
     "day",
     "тревожность слегка"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-31",
@@ -8504,7 +8652,8 @@
     "day",
     "настроение так себе"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-32",
@@ -8535,7 +8684,8 @@
     "day",
     "настроение так себе"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-34",
@@ -8573,7 +8723,8 @@
      "title": "Should VDU users be given breaks?",
      "url": "https://www.hse.gov.uk/contact/faqs/vdubreaks.htm"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-37",
@@ -8613,7 +8764,8 @@
      "title": "How to Measure Physical Activity Intensity",
      "url": "https://www.cdc.gov/physical-activity-basics/measuring/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-38",
@@ -8654,7 +8806,8 @@
      "title": "Number of steps per day more important than step intensity",
      "url": "https://www.nih.gov/news-events/nih-research-matters/number-steps-day-more-important-step-intensity"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-39",
@@ -8699,7 +8852,8 @@
      "title": "WHO guidelines on physical activity and sedentary behaviour",
      "url": "https://www.who.int/publications-detail-redirect/9789240015128"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-40",
@@ -8741,7 +8895,8 @@
      "title": "Are you getting too much exercise?",
      "url": "https://medlineplus.gov/ency/patientinstructions/000807.htm"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-42",
@@ -8783,7 +8938,8 @@
      "title": "Benefits of Physical Activity",
      "url": "https://www.cdc.gov/physical-activity-basics/benefits/index.html"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-43",
@@ -8815,7 +8971,8 @@
    "med": false,
    "urgent": false,
    "rec": null,
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-44",
@@ -8854,7 +9011,8 @@
      "title": "Get running with Couch to 5K",
      "url": "https://www.nhs.uk/live-well/exercise/get-running-with-couch-to-5k/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-45",
@@ -8896,7 +9054,8 @@
      "title": "How to avoid exercise injuries",
      "url": "https://medlineplus.gov/ency/patientinstructions/000859.htm"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-46",
@@ -8942,7 +9101,8 @@
      "title": "WHO guidelines on physical activity and sedentary behaviour",
      "url": "https://www.who.int/publications-detail-redirect/9789240015128"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-47",
@@ -8988,7 +9148,8 @@
      "title": "Physical activity guidelines for adults aged 19 to 64",
      "url": "https://www.nhs.uk/live-well/exercise/physical-activity-guidelines-for-adults-aged-19-to-64/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-48",
@@ -9029,7 +9190,8 @@
      "title": "Adult Activity: An Overview",
      "url": "https://www.cdc.gov/physical-activity-basics/guidelines/adults.html"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-49",
@@ -9066,7 +9228,8 @@
      "title": "Sprains and strains",
      "url": "https://www.nhs.uk/conditions/sprains-and-strains/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-50",
@@ -9103,7 +9266,8 @@
      "title": "Knee pain and other running injuries",
      "url": "https://www.nhs.uk/live-well/exercise/knee-pain-and-other-running-injuries/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-51",
@@ -9139,7 +9303,8 @@
      "title": "Sprains and strains",
      "url": "https://www.nhs.uk/conditions/sprains-and-strains/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-52",
@@ -9180,7 +9345,8 @@
      "title": "Top 10 Things to Know About the Second Edition of the Physical Activity Guidelines for Americans",
      "url": "https://odphp.health.gov/paguidelines/second-edition/10things.aspx"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-53",
@@ -9221,7 +9387,8 @@
      "title": "Top 10 Things to Know About the Second Edition of the Physical Activity Guidelines for Americans",
      "url": "https://odphp.health.gov/paguidelines/second-edition/10things.aspx"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-54",
@@ -9240,7 +9407,7 @@
     "какие привычки помогают лучше спать",
     "как нормализовать сон"
    ],
-   "a": "Основа — ложиться и вставать в одно и то же время, включая выходные, и спать в тёмной, тихой, прохладной спальне. Днём сну помогают яркий свет и движение, вечером — спокойный час без экранов, кофеина, алкоголя и плотной еды. Кровать обычно советуют оставлять только для сна.",
+   "a": "Основа — ложиться и вставать в одно и то же время, включая выходные, и спать в тёмной, тихой, прохладной спальне. Днём сну помогают яркий свет и движение, вечером — спокойный час без экранов, кофеина, алкоголя и плотной еды. Кровать обычно советуют оставлять только для сна. Если сон плохой месяцами или мешает жить, это повод обратиться к врачу.",
    "s": [],
    "need": [
     "SLEEP|сон|сна|сну|спать|засып|высып",
@@ -9266,8 +9433,15 @@
      "country": "США",
      "title": "About Sleep",
      "url": "https://www.cdc.gov/sleep/about/"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Insomnia",
+     "url": "https://www.nhs.uk/conditions/insomnia/"
     }
-   ]
+   ],
+   "checked": "2026-12-22"
   },
   {
    "id": "k30-55",
@@ -9309,7 +9483,8 @@
      "title": "Insomnia",
      "url": "https://www.nhs.uk/conditions/insomnia/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-56",
@@ -9351,7 +9526,8 @@
      "title": "How Sleep Affects Your Health (Sleep Deprivation and Deficiency)",
      "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-57",
@@ -9389,7 +9565,8 @@
      "title": "Insomnia",
      "url": "https://www.nhs.uk/conditions/insomnia/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-59",
@@ -9432,7 +9609,8 @@
      "title": "Sleep and Older Adults",
      "url": "https://www.nia.nih.gov/health/sleep/sleep-and-older-adults"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-60",
@@ -9474,7 +9652,8 @@
      "title": "How to fall asleep faster and sleep better (Every Mind Matters)",
      "url": "https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/how-to-fall-asleep-faster-and-sleep-better/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-61",
@@ -9513,7 +9692,8 @@
      "title": "Insomnia",
      "url": "https://www.nhs.uk/conditions/insomnia/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-62",
@@ -9558,7 +9738,8 @@
      "title": "How Sleep Works: Sleep Phases and Stages",
      "url": "https://www.nhlbi.nih.gov/health/sleep/stages-of-sleep"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-63",
@@ -9587,7 +9768,8 @@
    "med": false,
    "urgent": false,
    "rec": null,
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-65",
@@ -9625,7 +9807,8 @@
      "title": "How Sleep Affects Your Health (Sleep Deprivation and Deficiency)",
      "url": "https://www.nhlbi.nih.gov/health/sleep-deprivation/health-effects"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-66",
@@ -9664,7 +9847,8 @@
      "title": "Urinary incontinence",
      "url": "https://www.nhs.uk/conditions/urinary-incontinence/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-67",
@@ -9696,7 +9880,8 @@
     "day",
     "подъём тяжёлый"
    ],
-   "p": []
+   "p": [],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-68",
@@ -9732,7 +9917,8 @@
      "title": "Drowsy Driving: Avoid Falling Asleep Behind the Wheel",
      "url": "https://www.nhtsa.gov/risky-driving/drowsy-driving"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-69",
@@ -9770,7 +9956,8 @@
      "title": "About Sleep",
      "url": "https://www.cdc.gov/sleep/about/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-70",
@@ -9809,7 +9996,8 @@
      "title": "Restless Legs Syndrome",
      "url": "https://www.ninds.nih.gov/health-information/disorders/restless-legs-syndrome"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-71",
@@ -9844,7 +10032,8 @@
      "title": "Night sweats",
      "url": "https://www.nhs.uk/symptoms/night-sweats/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-72",
@@ -9879,7 +10068,8 @@
      "title": "Night terrors and nightmares",
      "url": "https://www.nhs.uk/conditions/night-terrors/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k30-73",
@@ -9917,7 +10107,8 @@
      "title": "Snoring",
      "url": "https://www.nhs.uk/symptoms/snoring/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-21",
@@ -9955,7 +10146,8 @@
      "title": "Symptoms – Depression in adults",
      "url": "https://www.nhs.uk/mental-health/conditions/depression-in-adults/symptoms/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-22",
@@ -9996,7 +10188,8 @@
      "title": "I'm So Stressed Out! Fact Sheet",
      "url": "https://www.nimh.nih.gov/health/publications/so-stressed-out-fact-sheet"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-24",
@@ -10036,7 +10229,8 @@
      "title": "Burn-out an «occupational phenomenon»: International Classification of Diseases",
      "url": "https://www.who.int/news/item/28-05-2019-burn-out-an-occupational-phenomenon-international-classification-of-diseases"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-25",
@@ -10072,7 +10266,8 @@
      "title": "Panic disorder",
      "url": "https://www.nhs.uk/mental-health/conditions/panic-disorder/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-29",
@@ -10106,7 +10301,8 @@
      "title": "Seasonal affective disorder (SAD)",
      "url": "https://www.nhs.uk/mental-health/conditions/seasonal-affective-disorder-sad/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-30",
@@ -10140,7 +10336,8 @@
      "title": "Premenstrual syndrome",
      "url": "https://111.wales.nhs.uk/encyclopaedia/p/article/premenstrualsyndrome"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-33",
@@ -10177,7 +10374,8 @@
      "title": "Multitasking: Switching costs",
      "url": "https://www.apa.org/topics/research/multitasking"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-35",
@@ -10211,7 +10409,8 @@
      "title": "Long COVID: Brain fog",
      "url": "https://www.nhsinform.scot/long-term-effects-of-covid-19-long-covid/signs-and-symptoms/long-covid-brain-fog/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
   },
   {
    "id": "k31-36",
@@ -10245,7 +10444,373 @@
      "title": "Vitamin B12 — Consumer Fact Sheet",
      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-Consumer/"
     }
-   ]
+   ],
+   "checked": "2026-12-21"
+  },
+  {
+   "id": "k32-01",
+   "t": [
+    "advice"
+   ],
+   "q": "Стоит ли бросить кофе или пить его меньше?",
+   "x": [
+    "стоит ли бросить кофе",
+    "стоит ли пить меньше кофе",
+    "как отказаться от кофе",
+    "как пить меньше кофе",
+    "что будет если бросить кофе"
+   ],
+   "a": "Европейское агентство EFSA считает безопасными для здоровых взрослых до 400 мг кофеина в день, это около 4 чашек фильтр-кофе по 200 мл. Тем, кто хочет пить меньше, FDA рекомендует сокращать постепенно: после резкого отказа бывают головная боль и вялость.",
+   "s": [
+    "efsa_caffeine"
+   ],
+   "need": [
+    "COFFEE",
+    "брос|отказ|переста|завяз|меньше|сократ|уменьш|слез"
+   ],
+   "also": [
+    "стоит"
+   ],
+   "med": false,
+   "urgent": false,
+   "rec": [
+    "meal",
+    "кофе 200 мл"
+   ],
+   "p": [
+    {
+     "org": "EFSA",
+     "country": "ЕС",
+     "title": "Caffeine (topic)",
+     "url": "https://www.efsa.europa.eu/en/topics/topic/caffeine",
+     "supports": "partly"
+    },
+    {
+     "org": "FDA",
+     "country": "США",
+     "title": "Spilling the Beans: How Much Caffeine is Too Much?",
+     "url": "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Self-help tips to fight tiredness",
+     "url": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
+  },
+  {
+   "id": "k32-02",
+   "t": [
+    "advice"
+   ],
+   "q": "Что помогает при тревоге?",
+   "x": [
+    "что делать с тревогой",
+    "что делать при тревоге",
+    "что делать, если тревожно",
+    "как справиться с тревогой",
+    "что помогает от тревожности"
+   ],
+   "a": "При тревоге помогает медленное дыхание: вдох примерно на 5 счётов и такой же выдох, 3–5 минут. Помогает и короткая прогулка. Если тревога неделями мешает работать, спать или общаться, это повод обратиться к врачу или психологу.",
+   "s": [
+    "p36624160"
+   ],
+   "need": [
+    "ANX",
+    "делать|справ|помога|убрать|избав"
+   ],
+   "also": [],
+   "med": false,
+   "urgent": false,
+   "rec": [
+    "day",
+    "тревожность слегка"
+   ],
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Anxiety, fear and panic",
+     "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/anxiety-fear-panic",
+     "supports": "partly"
+    }
+   ],
+   "checked": "2026-12-22",
+   "review": "specialist",
+   "not": "сердц|груд|обморок",
+   "all": true
+  },
+  {
+   "id": "k32-03",
+   "t": [
+    "advice"
+   ],
+   "q": "Как взбодриться утром?",
+   "x": [
+    "как взбодриться",
+    "как проснуться утром бодрым",
+    "что помогает взбодриться",
+    "помогает ли умывание взбодриться",
+    "помогает ли холодная вода взбодриться"
+   ],
+   "a": "Утром бодрят дневной свет и движение: по данным NHS, сил прибавляет даже прогулка на 15 минут. Умывание тоже снимает сонливость, но слабо и ненадолго.",
+   "s": [
+    "hayashi"
+   ],
+   "need": [
+    "взбодр|проснуться|раскачаться",
+    "как|что|чем|помога"
+   ],
+   "also": [
+    "утр"
+   ],
+   "med": false,
+   "urgent": false,
+   "rec": [
+    "day",
+    "подъём тяжёлый"
+   ],
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Self-help tips to fight tiredness",
+     "url": "https://www.nhs.uk/live-well/sleep-and-tiredness/self-help-tips-to-fight-fatigue/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
+  },
+  {
+   "id": "k32-04",
+   "t": [
+    "advice"
+   ],
+   "q": "Стоит ли бросить курить?",
+   "x": [
+    "стоит ли бросить курить",
+    "что будет если бросить курить",
+    "зачем бросать курить",
+    "стоит ли отказаться от сигарет",
+    "стоит ли бросить вейп"
+   ],
+   "a": "По данным NHS, после отказа от курения вкус, запах и дыхание улучшаются за дни и недели, а через год риск инфаркта примерно вдвое ниже, чем у курящего. После периода отвыкания тревоги и стресса становится меньше.",
+   "s": [],
+   "need": [
+    "курит|курю|курен|сигарет|вейп|никотин|айкос|iqos|кальян|снюс",
+    "брос|отказ|переста|завяз|меньше|сократ"
+   ],
+   "also": [
+    "стоит",
+    "что будет"
+   ],
+   "med": false,
+   "urgent": false,
+   "rec": [
+    "day",
+    "тревожность слегка"
+   ],
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Benefits of quitting smoking",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/why-quit-smoking/benefits-of-quitting-smoking",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
+  },
+  {
+   "id": "k32-05",
+   "t": [
+    "advice"
+   ],
+   "q": "Стоит ли бросить алкоголь или пить его меньше?",
+   "x": [
+    "стоит ли бросить алкоголь",
+    "стоит ли бросить пить",
+    "стоит ли пить меньше алкоголя",
+    "что будет если бросить пить алкоголь",
+    "стоит ли отказаться от вина"
+   ],
+   "a": "ВОЗ говорит, что безопасной дозы алкоголя нет: риск растёт с количеством. Если есть зависимость, резко бросать опасно, и NHS рекомендует сначала поговорить с врачом.",
+   "s": [],
+   "need": [
+    "ALCO|бросить пить|бросать пить",
+    "брос|отказ|переста|завяз|меньше|сократ|уменьш|слез"
+   ],
+   "also": [
+    "стоит"
+   ],
+   "med": true,
+   "urgent": false,
+   "rec": [
+    "meal",
+    "бокал вина"
+   ],
+   "p": [
+    {
+     "org": "ВОЗ (Европейское бюро)",
+     "country": "международная",
+     "title": "No level of alcohol consumption is safe for our health",
+     "url": "https://www.who.int/europe/news/item/04-01-2023-no-level-of-alcohol-consumption-is-safe-for-our-health",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Alcohol support",
+     "url": "https://www.nhs.uk/live-well/alcohol-advice/alcohol-support/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
+  },
+  {
+   "id": "k33-00",
+   "t": [
+    "advice"
+   ],
+   "q": "Что делать, если плохое настроение?",
+   "x": [
+    "что делать, если плохое настроение",
+    "почему плохое настроение"
+   ],
+   "a": "По данным NHS, плохое настроение бывает у большинства людей и часто проходит за несколько дней или недель. Помогают сон, движение, регулярная еда и разговор с тем, кому доверяешь. Если оно держится дольше двух недель или справляться трудно, это повод обратиться к врачу.",
+   "s": [],
+   "need": [
+    "плохое настроение|настроение плохое",
+    "что делать|почему плохое|почему настроение"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "review": "specialist",
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Low mood, sadness and depression",
+     "url": "https://www.nhs.uk/mental-health/feelings-symptoms-behaviours/feelings-and-symptoms/low-mood-sadness-depression/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
+  },
+  {
+   "id": "k33-01",
+   "t": [
+    "advice"
+   ],
+   "q": "Что делать, если переедаешь?",
+   "x": [
+    "что делать, если переедаю",
+    "как перестать переедать"
+   ],
+   "a": "По данным NHS, если человек регулярно съедает много за короткое время и не может остановиться, хотя уже сыт, это может быть расстройство пищевого поведения. Оно лечится: помогают психотерапия и программы самопомощи с поддержкой специалиста. С этим обращаются к врачу.",
+   "s": [],
+   "need": [
+    "переед|объед|обжир",
+    "что делать|как перестать|как остановиться"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "review": "specialist",
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Binge eating disorder",
+     "url": "https://www.nhs.uk/mental-health/conditions/binge-eating/overview/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
+  },
+  {
+   "id": "k33-02",
+   "t": [
+    "advice"
+   ],
+   "q": "Рвота, которую вызывают после еды",
+   "x": [
+    "вызываю рвоту после еды"
+   ],
+   "a": "По данным NHS, если человек вызывает у себя рвоту, чтобы избавиться от съеденного, это может быть признаком булимии. Она лечится. NHS рекомендует обратиться к врачу, даже если есть только часть признаков.",
+   "s": [],
+   "need": [
+    "вызываю рвоту|рвоту вызываю|вызывать рвоту"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "review": "specialist",
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Bulimia",
+     "url": "https://www.nhs.uk/mental-health/conditions/bulimia/",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
+  },
+  {
+   "id": "k33-03",
+   "t": [
+    "advice"
+   ],
+   "q": "Что делать, если много куришь?",
+   "x": [
+    "что делать, если много курю",
+    "курю каждый день, что делать"
+   ],
+   "a": "По данным NHS, бросить курить легче с планом и поддержкой, чем на одной силе воли: с помощью специалиста шансов втрое больше. Тягу уменьшают средства с никотином, например пластыри и жвачка; подобрать их поможет врач или фармацевт. Через год без сигарет риск инфаркта примерно вдвое ниже, чем у курящего.",
+   "s": [],
+   "need": [
+    "курю",
+    "что делать|как быть",
+    "много|часто|постоянно|каждый|пачк"
+   ],
+   "also": [],
+   "med": true,
+   "urgent": false,
+   "rec": null,
+   "p": [
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Ready to quit smoking",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/",
+     "supports": "yes"
+    },
+    {
+     "org": "NHS",
+     "country": "Великобритания",
+     "title": "Benefits of quitting smoking",
+     "url": "https://www.nhs.uk/better-health/quit-smoking/why-quit-smoking/benefits-of-quitting-smoking",
+     "supports": "yes"
+    }
+   ],
+   "checked": "2026-12-22",
+   "all": true
   }
  ]
 }
