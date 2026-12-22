@@ -47,7 +47,16 @@ for (const e of KB.E) {
 const dayWords = fs.readFileSync(path.join(root, 'day-62/day-bot/words.js'), 'utf8').split('\n').find(l => /^\s*distress:\//.test(l));
 const engine = fs.readFileSync(path.join(root, 'shared/happy-knowledge.js'), 'utf8');
 assert.ok(dayWords && engine.includes('const CRISIS = ' + dayWords.trim().replace(/^distress:/, '').replace(/,\s*$/, '') + ';'), 'CRISIS в shared/happy-knowledge.js не совпадает со словарём distress Day');
-for (const s of ['не хочу жить', 'не хочется жить, что делать?', 'мне очень плохо помогите', 'думаю о суициде', 'хочу умереть']) {
+// Плохой сон — не беда, но рядом с любым другим словом помощь остаётся (Астамур, 22.12.2026).
+for (const [name, key] of [['SLEEP_SAID', 'sleepSaid'], ['SLEEP_REST', 'sleepRest']]) {
+  const line = fs.readFileSync(path.join(root, 'day-62/day-bot/words.js'), 'utf8').split('\n').find(l => l.trim().startsWith(key + ':/'));
+  assert.ok(line && engine.includes('const ' + name + ' = ' + line.trim().slice(key.length + 1).replace(/,\s*$/, '') + ';'), name + ' не совпадает с ' + key + ' в словаре Day');
+}
+for (const s of ['что делать, если плохо спал?', 'плохо сплю, что делать?', 'что делать, если сон плохой?', 'что делать, если плохо засыпаю?', 'не знаю, почему плохо сплю']) {
+  assert.ok(!K.crisis(s), 'о сне — без текста помощи: ' + s);
+  assert.equal(K.find(s)?.id, 'k30-54', 'справка о сне: ' + s);
+}
+for (const s of ['не хочу жить', 'что делать, если мне плохо', 'плохо спал, мне плохо, что делать', 'плохо сплю и сердце колотится, что делать', 'плохо сплю, помогите', 'плохо сплю, не хочу жить, что делать', 'что делать, если плохое настроение', 'не хочется жить, что делать?', 'мне очень плохо помогите', 'думаю о суициде', 'хочу умереть']) {
   const r = K.answer(s, {app: 'meal', emergency: '112'});
   assert.ok(r && r.kind === 'crisis' && /112/.test(r.text) && !r.sources, 'тревожная фраза: ' + s);
   assert.ok(!K.find(s) && !K.miss(s, 'sport'), 'тревожная фраза ушла в справку или в список: ' + s);
