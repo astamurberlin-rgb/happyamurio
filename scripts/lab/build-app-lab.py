@@ -105,9 +105,10 @@ if app == 'meal' and os.path.exists(extra_file):
     assert extra and all(re.fullmatch(r'[a-z0-9-]+', k) and re.fullmatch(r'https://raw\.githubusercontent\.com/astamurberlin-rgb/happyamurio/[a-f0-9]{40}/data/[a-z0-9.-]+', v['url']) for k, v in extra.items()), 'в meal-libraries.extra.json не записи манифеста'
     lib = os.path.join(out, folder, 'food-libraries.js')
     t = open(lib, encoding='utf-8').read()
-    old = ' return checkManifest(await r.json());\n}\n/* ── сохранённые копии ── */'
-    assert t.count(old) == 1, 'в food-libraries.js нет чтения списка каталогов'
-    open(lib, 'w', encoding='utf-8').write(t.replace(old, ' const m=checkManifest(await r.json());Object.assign(m.libraries,' + json.dumps(extra, ensure_ascii=False) + ');return m;   // лаборатория: каталоги до выпуска\n}\n/* ── сохранённые копии ── */'))
+    # в проверке списка, а не в загрузке: через неё идёт и свежий список, и запомненный на устройстве с прошлого раза
+    old = ' return m;\n}\nfunction validEntry('
+    assert t.count(old) == 1, 'в food-libraries.js нет проверки списка каталогов'
+    open(lib, 'w', encoding='utf-8').write(t.replace(old, ' Object.assign(m.libraries,' + json.dumps(extra, ensure_ascii=False) + ');   // лаборатория: каталоги до выпуска\n' + old))
     print('meal: каталоги до выпуска —', ', '.join(extra))
 
 # Каталоги Meal — файлами самой лаборатории (17.12.2026). claude.ai не пускает страницу лаборатории к другим сайтам
@@ -124,7 +125,9 @@ if app == 'meal' and not trial:
     man = json.loads(subprocess.run(['git', '-C', repo, 'show', ref + ':manifest.json'], check=True, capture_output=True).stdout)
     if os.path.exists(extra_file):
         man['libraries'].update(json.load(open(extra_file, encoding='utf-8')))
-    NEXT = {'sweet-preserves': 'sweet-preserves2', 'uzbek': 'uzbek2', 'home': 'home2', 'desserts2': 'desserts3', 'kav': 'kav2'}
+    NEXT = {'sweet-preserves': 'sweet-preserves2', 'uzbek': 'uzbek2', 'home': 'home2', 'desserts2': 'desserts3', 'kav': 'kav3', 'kav2': 'kav3'}
+    if 'kav3' not in man['libraries']:
+        NEXT['kav'] = 'kav2'
     libs = os.path.join(out, 'lab', 'libs')
     os.makedirs(libs, exist_ok=True)
     LIMIT = 30 * 1024 * 1024

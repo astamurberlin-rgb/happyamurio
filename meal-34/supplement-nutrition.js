@@ -71,17 +71,19 @@
   function customTitle(id){var key=String(id).slice(7),g=customAll(null).filter(function(x){return x.id===key;})[0];return g?g.name:'Свой показатель';}
   function extendJournal(){
     if(!root.JR_N||!root.HappySubstances)return;
+    var inKin=typeof root.jrKinIds==='function'?root.jrKinIds():{};   // формы, которые стоят под своим веществом (JR_KIN)
     root.HappySubstances.fields.forEach(function(f){
       if(f.group==='main'||f.key==='fib')return;
       if(!root.JR_N[f.key])root.JR_N[f.key]={id:f.key,t:f.title,u:f.unit,rec:null};
       if(!root.JR_BLS[f.key])root.JR_BLS[f.key]=f.key;
-      var group=root.JR_GROUPS.find(function(g){return g.k===f.group;});if(group&&!group.rows.includes(f.key))group.rows.push(f.key);
+      if(inKin[f.key])return;var group=root.JR_GROUPS.find(function(g){return g.k===f.group;});if(group&&!group.rows.includes(f.key))group.rows.push(f.key);
     });
     /* порция 2 (02.12.2026): вещества каталогов без своей строки. sub — в свёрнутый список своей группы (JR_SUB), jr — в другую группу
        журнала, чем в карточке продукта, after — после «родителя». Все с пометкой opt: строка видна, только если вещество было в съеденном */
     (root.HappySubstances.journal||[]).forEach(function(f){
       if(!root.JR_N[f.key])root.JR_N[f.key]={id:f.key,t:f.title,u:f.unit,rec:null,opt:1};if(f.ch)root.JR_N[f.key].ch=1;
       if(!root.JR_BLS[f.key])root.JR_BLS[f.key]=f.key;
+      if(inKin[f.key])return;
       if(f.sub){var sub=root.JR_SUB&&root.JR_SUB[f.group];if(sub&&!sub.ids.includes(f.key))sub.ids.push(f.key);return;}
       var jr=f.jr||f.group,group=root.JR_GROUPS.find(function(g){return g.k===jr;});if(!group||group.rows.includes(f.key))return;
       var at=f.after?group.rows.indexOf(f.after):-1;if(at<0)group.rows.push(f.key);else group.rows.splice(at+1,0,f.key);
