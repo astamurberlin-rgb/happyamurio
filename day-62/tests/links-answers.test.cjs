@@ -1225,3 +1225,9 @@ test('«История» пары: частота в подписи период
   }));
   assert.ok(rates > 3);
 });
+
+test('«Статистика»: «в среднем за день» без второго «в среднем» (22.12.2026)', () => {
+  const { M } = make(), sub = sk => M.pairStats(tag('zar'), 'e', sk, ALL).blocks.map(b => b.sub).find(x => /в среднем/.test(x || ''));
+  assert.match(sub('day'), / в среднем за день, из 7$/);
+  assert.match(sub('eve'), / перед сном в среднем, из 7$/);
+});

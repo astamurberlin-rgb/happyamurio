@@ -358,7 +358,7 @@ function make(env){
       .concat([[tag||tap?'Дней без записи':'Дней без записи времени',String(sp.b-sp.a+1-known)],['Дней с записью и оценкой',String(both)]])}];
     var ps=C.markPeriods(f.kind,f.raw,sp.a,sp.b);
     if(ps.length&&!noMark(f,ps)) blocks.push({title:'По периодам',
-      sub:(tag?'дни с отметкой':tap?'сколько раз в день':'время за день')+' · '+low(m.t)+' '+sc.whenLong+' в среднем, '+(C.isStep(m)?'от '+C.numText(m,m.lo)+' до '+C.numText(m,m.hi):'из '+K.SMAX),
+      sub:(tag?'дни с отметкой':tap?'сколько раз в день':'время за день')+' · '+low(m.t)+' '+sc.whenLong+(sk==='day'?'':' в среднем')+', '+(C.isStep(m)?'от '+C.numText(m,m.lo)+' до '+C.numText(m,m.hi):'из '+K.SMAX),
       rows:ps.map(function(P){var v=[];for(var t=P.a;t<=P.b;t++) if(t+L<env.N&&y[t+L]!=null) v.push(y[t+L]);
         return [[rangeText(P.a,P.b),tag||P.none?phaseRate(P):P.word].filter(Boolean).join(' · '),(tag?P.on+' из '+P.known:C.amt(f.kind,P.mu))+' · '+num(v.length?C.mean(v):null,1)]})});
     var r=F.map[fid+'|'+mk+'|'+sk],days={title:'Сравнение по дням',rows:[]},st0=C.stepOf(m);
