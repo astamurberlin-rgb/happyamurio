@@ -245,7 +245,7 @@
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
-  if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.();   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
+  if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
   if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)

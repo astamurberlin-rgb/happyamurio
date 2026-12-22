@@ -78,13 +78,30 @@ const CASES=[
  [['с палками 5,4 км, 60 минут','шла 58 минут'],'nordic-walking -/-/3480/5400'],
  [['с палками 5,4 км, 60 минут','ещё 20 минут вышло'],'nordic-walking -/-/3600/5400 -/-/1200/-'],
  [['с палками 5,4 км, 60 минут','потом был бег 2 км, вышло 15 минут'],'nordic-walking -/-/3600/5400 | running -/-/900/2000'],
+ // сверка с прогоном 590 фраз Meal (22.12.2026): вопрос, замена, пауза и «вчера» — не подход; «убери бицепс» не трогает чужой подход
+ [['бицепс со штангой 30 на 10','тяга гантели 24 на 10','всё, убери бицепс, не буду его делать'],'barbell-curl 30/10/-/- | dumbbell-single-arm-row 24/10/-/-','removeExercise'],
+ [['бицепс со штангой 30 на 10','тяга гантели 24 на 10','разводку убери ваще, гантели заняты'],'barbell-curl 30/10/-/- | dumbbell-single-arm-row 24/10/-/-','ask'],
+ [['тяга гантели 24 на 10','не хочу присед, замени чем-нибудь'],'dumbbell-single-arm-row 24/10/-/-','ask'],
+ [['тяга гантели 24 на 10','штанга занята, поменяй на молотки'],'dumbbell-single-arm-row 24/10/-/-','ask'],
+ [['тяга гантели 24 на 10','в тот раз 24 было или 22'],'dumbbell-single-arm-row 24/10/-/-','history'],
+ [['тяга гантели 24 на 10','сколько я в прошлый раз тянул гантель','а в подтягиваниях'],'dumbbell-single-arm-row 24/10/-/-','history'],
+ [['подтягивания 10','подтягивания я все три подхода закрыл или нет'],'pull-up -/10/-/-','s10_status'],
+ [['тяга гантели 24 на 10','на бицепс можно с читингом или строго делать'],'dumbbell-single-arm-row 24/10/-/-','refuse'],
+ [['тяга гантели 24 на 10','я присяду на лавочку, остановите пока'],'dumbbell-single-arm-row 24/10/-/-','pause'],
+ [['тяга гантели 24 на 10','передохну минутку'],'dumbbell-single-arm-row 24/10/-/-','rest'],
+ [['тяга гантели 24 на 10','отдых 2 мин','скок осталось'],'dumbbell-single-arm-row 24/10/-/-','s10_status'],
+ [['тяга гантели 24 на 10','+1','нет, 26'],'dumbbell-single-arm-row 24/10/-/- 26/10/-/-'],
+ [['тяга гантели 24 на 10','Ой, нет-нет, отмените, пожалуйста, то, что вы сейчас записали, я перепутала упражнение'],'','undo'],
+ [['вчера сколько я пробежал'],'','history'],
+ [['начни то что сегодня по плану'],'','s3_startScheduled'],
+ [['планку две минуты'],'forearm-plank -/-/120/-'],
 ];
 let bad=0;
 for(const [said,want,end,reply] of CASES){
- const state={active:null,lastExerciseIndex:null,pending:null};let last=null,lastEdit=null,kind='';
+ const state={active:null,lastExerciseIndex:null,pending:null};let last=null,lastEdit=null,status=null,kind='';
  for(const p of said){
-  const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),lastRecord:last,lastEdit};last=lastEdit=null;
-  const a=bot.parse(p,ctx);kind=a.kind;if(a.kind==='edit'&&a.index!=null)lastEdit=a.index;if(a.kind==='record'&&!a.next)last={exerciseId:a.exerciseId,count:a.sets.length};
+  const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),lastRecord:last,lastEdit,lastStatus:status};last=lastEdit=null;
+  const a=bot.parse(p,ctx);kind=a.kind;status=kind==='s10_status'?{what:a.what}:kind==='history'||kind==='rest'?{what:kind}:null;if(a.kind==='edit'&&a.index!=null)lastEdit=a.index;if(a.kind==='record'&&!a.next)last={exerciseId:a.exerciseId,count:a.sets.length};
   if(['record','edit','copy','remove','undo','nextWeight','plan','ask'].includes(a.kind))bot.apply(state,a,ctx);
  }
  const got=(state.active?.exercises||[]).filter(e=>e.sets.length).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>[s.weight,s.reps,s.seconds,s.distance].map(x=>x??'-').join('/')).join(' ')).join(' | ');

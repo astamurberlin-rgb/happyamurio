@@ -103,8 +103,8 @@ function timer(s,P){
  return {kind:'timer',mode:/ таймер/.test(P)?'countdown':'stopwatch',seconds:null};
 }
 function rest(text,s,P,ctx,h){
- if(!/ (отдых\S*|отдох\S*|передых\S*|перерыв\S*|пауз[аыу]) /.test(P))return null;
- const low=String(text||'').toLowerCase().replaceAll('ё','е'),i=low.search(/отдых|отдох|передых|перерыв|пауз[аыу]/);
+ if(!/ (отдых\S*|отдох\S*|передых\S*|передох\S*|перерыв\S*|пауз[аыу]) /.test(P))return null;
+ const low=String(text||'').toLowerCase().replaceAll('ё','е'),i=low.search(/отдых|отдох|передых|передох|перерыв|пауз[аыу]/);
  if(i<0)return null;
  const head=low.slice(0,i).replace(/[\s,;.:!—-]+$/,'').replace(/ (?:и|а|потом|затем)$/,''),hn=norm(head,h),tail=norm(low.slice(i),h);
  let sec=dur(tail)??bare(tail),alone=false;
@@ -140,7 +140,7 @@ function editTime(s,P,h){
  return null;
 }
 function finish(s,P,p){
- if(/\d/.test(s)||/ не /.test(P))return null;
+ if(/\d/.test(s)||/ (?:не|добав\S*) /.test(P))return null;                                       // «добавить в конец тренировки планку» — не конец
  const yes=(/ (заверш\S*|законч\S*|заканчива\S*|оконч\S*|конец|финиш\S*) /.test(P)&&/ тренировк/.test(P))
   ||/^тренировк\S* (все|окончена|закончена|завершена)$/.test(p)
   ||/^(заверши|завершай|завершаем|завершить|заканчивай|заканчиваем|закончи|закончим|закончить|на сегодня все|на сегодня хватит|хватит на сегодня)$/.test(p);
@@ -174,9 +174,11 @@ function startProgram(s,P,ctx,h){
  return {kind:'startProgram',query:q.join(' '),templateId:ids.length===1?ids[0]:null,options:ids.length>1?ids:[]};
 }
 function replaceExercise(s,h){
- if(/\d/.test(s))return null;
+ if(/\d/.test(s)||/(?:^| )(?:название|имя)(?= |$)/.test(s))return null;
  if(/(?:^| )(?:понедельник|вторник|сред[ау]|четверг|пятниц[ау]|суббот[ау]|воскресенье|заняти\S*|расписани\S*)(?= |$)/.test(s))return null;   // занятие в расписании — пачка S8 (19.12.2026)
  const ok=(a,b)=>a&&b&&a!==b?{kind:'replaceExercise',fromId:a,toId:b}:null;
+ // «не хочу присед, замени чем-нибудь» — на что менять, не сказано: спросить, подходы не трогать (22.12.2026)
+ if(/(?:^| )(?:поменяй|поменять|замени|заменить|смени)(?= |$)/.test(s)&&/(?:^| )(?:чем нибудь|чем то|чем другим|на что нибудь|на что то|на другое)$/.test(s)&&h.exerciseIn(s))return ASK(SWAP);
  let m=s.match(/(?:^| )(?:поменяй|поменять|поменяем|замени|заменить|заменим|смени)(?: упражнени\S*)? (.+)$/);
  if(m){
   const w=m[1].split(' ');let one=false;
@@ -203,7 +205,8 @@ function removeExercise(s,P,ctx,h){
  if(/ (подход\S*|сет\S*|последн\S*|повтор\S*|запись|вес) /.test(P))return null;                              // «убери последний» — разборщик
  const said=s.split(/[.,!;]? *(?:только|оставь|оставить|а вот|кроме)(?= |$)/)[0];                 // «штангу убери… только гантели» — убрать названное до «только» (22.12.2026)
  let id=h.exerciseIn(said);
- if(!id){const kit=[[/штанг/,/^barbell/],[/гантел/,/^dumbbell/],[/гир[яиюе]/,/^kettlebell/]].find(([w])=>w.test(said));
+ if(!id&&h.named?.(said))return ASK('Какое упражнение убрать?');                                // «разводку убери, гантели заняты» — не тяга гантели (22.12.2026)
+ if(!id){const kit=[[/штанг/,/^barbell/],[/гантел/,/^dumbbell/],[/гир[яиюе]/,/^kettlebell/]].find(([w])=>w.test(said.replace(/(?:штанг|гантел|гир)\S* (?:занят\S*|нет|сломан\S*)/g,' ')));
   const hit=kit?list.filter(e=>kit[1].test(e.id)):[];if(hit.length===1)id=hit[0].id;}
  if(id)return {kind:'removeExercise',exerciseId:id};
  return / упражнени| из тренировк/.test(P)?ASK('Какое упражнение убрать?'):null;

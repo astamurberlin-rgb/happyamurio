@@ -25,7 +25,7 @@
  const today=()=>state.workouts.filter(w=>!w.demo&&String(w.start).slice(0,10)===dayNow());
  let lastWhat=null;
  X.lastStatus=()=>lastWhat?{what:lastWhat}:null;
- X.statusDone=()=>{lastWhat=null;};
+ X.statusDone=kind=>{lastWhat=kind==='history'||kind==='rest'?kind:null;};   // «а в подтягиваниях?» после истории, «сколько осталось» после «отдых 2 минуты» (22.12.2026)
 
  function exLines(box,w,ui,only){
   const list=(w.exercises||[]).filter(e=>(!only||e.id===only)&&setsOf(e).length);
