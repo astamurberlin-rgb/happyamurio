@@ -469,7 +469,8 @@
    "phrase": "долго я тут уже торчу",
    "state": "active",
    "expect": {
-    "kind": "resume"
+    "kind": "s10_status",
+    "what": "time"
    }
   },
   {
@@ -692,8 +693,8 @@
    "phrase": "не хочу присед, замени чем-нибудь",
    "state": "active",
    "expect": {
-    "kind": "edit",
-    "changes": {}
+    "kind": "ask",
+    "question": "Какое упражнение на какое поменять?"
    }
   },
   {
@@ -1494,7 +1495,7 @@
    "phrase": "Можно, пожалуйста, ещё добавить в конец тренировки планку?",
    "state": "active",
    "expect": {
-    "kind": "finish"
+    "kind": "plan"
    }
   },
   {

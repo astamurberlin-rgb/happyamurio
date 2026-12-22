@@ -159,9 +159,9 @@
   const done=state.workouts.filter(w=>!w.demo).sort((a,b)=>String(a.start).localeCompare(String(b.start)));
   for(const w of done)for(const e of w.exercises||[]){const sets=(e.sets||[]).filter(s=>s.done);if(sets.length)history[e.id]=sets;}
   for(const w of done.slice().reverse())for(const e of w.exercises||[])if(!recentIds.includes(e.id))recentIds.push(e.id);
-  const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets}))}:null;
+  const active=state.active?{exercises:state.active.exercises.map(e=>({id:e.id,sets:e.sets})),templateId:state.active.templateId||null,program:!!state.active.templateId}:null;
   const programs=(typeof templates==='function'?templates():[]).filter(t=>t&&t.id&&t.title).map(t=>({id:t.id,title:t.title}));
-  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
+  return {library,own:own.map(e=>({id:e.id,name:e.name,aliases:e.aliases||[],profile:e.profile||profileOf(e)})),history,recentIds,active,lastExerciseIndex:lastIndex??lastDoneIndex(),pending,programs,lastRecord:lastRec,lastEdit,lastStatus:window.SportBotExtra?.lastStatus?.()||null,program:window.SportBotExtra?.programNow?.()||null};   // lastStatus — прошлый вопрос о тренировке для уточнений «а в тяге?» (bot/commands-s10.js)
  }
  function profileOf(e){const m=typeof exerciseMetrics==='function'?exerciseMetrics(e):[];return m.includes('weight')?'load':m.includes('distance')?'distance_time':m.includes('seconds')&&!m.includes('reps')?'duration':'reps';}
  function lastDoneIndex(){const list=state.active?.exercises||[];for(let i=list.length-1;i>=0;i--)if(list[i].sets.some(s=>s.done))return i;return list.length?list.length-1:null;}
@@ -200,6 +200,9 @@
   const w=state.active;let first=null;const out=[];
   for(const x of action.items){
    pickExercise(x.exerciseId);quiet();const ei=w.exercises.length-1,e=w.exercises[ei];
+   // «добавь жим» без цифр: столько подходов, сколько было в прошлый раз, числа видны подсказкой, отметки нет (Астамур 22.12.2026)
+   const past=action.addOnly&&!x.sets&&typeof workoutFlowLastSets==='function'?workoutFlowLastSets(x.exerciseId):null;
+   if(past){while(e.sets.length<past.length&&addWorkoutSet(ei));e.sets.forEach((st,i)=>{st.type=past[i]?.type||st.type;});workoutFlowApplyLast(e);}
    const n=x.sets||e.sets.length;
    while(e.sets.length<n&&addWorkoutSet(ei));
    while(e.sets.length>n&&!e.sets.at(-1).done)e.sets.pop();
@@ -207,7 +210,7 @@
     if(x.rest!=null)st.restSeconds=x.rest;
     for(const k of ['weight','reps','seconds','distance'])if(x[k]!=null){st[k]=x[k];if(st.prevKeys)st.prevKeys=st.prevKeys.filter(p=>p!==k);}
    }
-   if(first==null)first=ei;out.push({ei,n:e.sets.length,x});
+   if(first==null)first=ei;out.push({ei,n:e.sets.length,x,past:past?e.sets:null});
   }
   if(first!=null)lastIndex=first;
   return out;
@@ -235,9 +238,10 @@
   const e=state.active?.exercises[lastIndex??lastDoneIndex()];const s=e?.sets.find(x=>!x.done);
   return e&&s?nameOf(e.id)+' · следующий подход · '+(s.weight||0)+' кг':'';
  }
+ const undoBtns=[];   // кнопки «Отменить» по порядку действий — для слова «отмени»
  function withUndo(box,text){
   const n=undo.length;
-  button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});
+  const b=button(box,text,function(){if(undo.length<n)return;const snap=undo[n-1];undo.length=n-1;restore(snap);box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});undoBtns.push(b);
  }
 
  /* ---------- разговор ---------- */
@@ -245,7 +249,9 @@
   turn++;lockChoices();bubble(shown,true);
   const ctx=context();let action;lastRec=lastEdit=null;
   try{action=BOT.parse(text,ctx);if(action.kind==='ask'&&action.buttons)action.said=text;}catch(err){bubble('Не разобрал. Скажи, например, «присед 60 на 10».');return;}
-  if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.();   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
+  // «Уже сделал или только добавить?», «Помнишь точнее?», вопрос о записи прошлого дня ждут только следующую фразу
+  if(ctx.pending&&(ctx.pending.record||ctx.pending.pastId||ctx.pending.vague))ctx.pending=pending=null;
+  if(action.kind!=='s10_status')window.SportBotExtra?.statusDone?.(action.kind);   // уточнение «а в тяге?» — только сразу после вопроса о тренировке
   // вопрос о записях Day и Meal, который правила Sport не разобрали, — к общему журналу дня (21.12.2026, shared/happy-journal.js)
   if((action.kind==='offer'||action.kind==='refuse')&&!ctx.pending){const j=journalAnswer(text);if(j){const box=bubble(j.title);for(const l of j.lines)line(box,l);return;}}
   // знание правил («как недосып влияет на тренировку») и вопрос, которого правила не знают: ответ, а не запись (21.12.2026, shared/happy-know.js)
@@ -286,7 +292,10 @@
     while(next){if(next.kind==='record')lines.push([next,record(next)]);else change(next,context());next=next.next;}
     persist();render();fold(true);
     const box=bubble(action.dropLast?'Исправлено':'Записано');for(const [a,w] of lines)line(box,BOT.confirmLine(a,context(),w));   // у каждого упражнения своя строка (22.12.2026)
+    if(action.from)hint(box,{past:'Числа как в прошлый раз.',plan:'Числа из программы.',same:'Числа как в прошлом подходе.'}[action.from]);   // «сделал жим» без чисел (Астамур 22.12.2026)
     if(action.weightFromPast)hint(box,'Вес — как в прошлый раз.');
+    if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
+    if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
     withUndo(box,'Отменить');
     if(action.ask){
      pending=action.ask.pending||{field:action.ask.field,target:'last'};
@@ -300,11 +309,13 @@
     const made=planRun(action);persist();render();fold(true);
     if(!made.length&&!started){undo.pop();bubble(action.missing?.length?'В справочнике нет: «'+action.missing.join('», «')+'»':'Тренировка уже идёт. Скажи подход, например «присед 60 на 10».');return;}
     const box=bubble(!made.length?r.planEmpty:started?r.planStarted:r.planAdded);
-    for(const m of made){const x=m.x,parts=[nameOf(x.exerciseId),setsWord(m.n)];
+    for(const m of made){if(m.past){const s=m.past.map(q=>{const o={type:q.type};for(const k of ['weight','reps','seconds','distance'])o[k]=q[k]>0?q[k]:null;return o;});line(box,BOT.confirmLine({kind:'record',exerciseId:m.x.exerciseId,sets:s},context(),s));continue;}
+     const x=m.x,parts=[nameOf(x.exerciseId),setsWord(m.n)];
      if(x.reps!=null)parts.push('по '+x.reps);if(x.weight!=null)parts.push(x.weight+(typeof isStepLoad==='function'&&isStepLoad(x.exerciseId)?' ступ.':' кг'));if(x.seconds!=null)parts.push(clock(x.seconds));
      if(x.rest!=null)parts.push('перерыв '+clock(x.rest));line(box,parts.join(' · '));}
     if(action.missing?.length)hint(box,'В справочнике нет: «'+action.missing.join('», «')+'»');
-    if(made.length)hint(box,'Говори подходы, например «60 на 10». Закончить — «закончи тренировку».');
+    if(made.some(m=>m.past))hint(box,'Числа с прошлого раза, подходы не отмечены. Сделал — скажи «готово» или свои цифры.');
+    else if(made.length)hint(box,'Говори подходы, например «60 на 10». Закончить — «закончи тренировку».');
     withUndo(box,'Отменить');
     return;
    }
@@ -320,6 +331,8 @@
     const at=model.edited!=null?model.edited:action.index,many=model.editedCount>1;
     if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll):lastLine(at)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
     withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
+    if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
+    if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
     if(action.kind==='edit'&&action.index!=null&&!action.exerciseId)lastEdit=action.index;
     if(action.then==='finish'){answer({kind:'finish'},context());return;}      // «закончим, я шла 1 час 15 минут»
     // следующий спорный подход: «6 или 5?» (22.12.2026)
@@ -328,11 +341,20 @@
     return;
    }
    case 'undo':{
+    // отменяется последнее действие, как его кнопкой «Отменить»: после паузы — пауза, а не прошлый подход (аудит 22.12.2026)
+    lockChoices();
+    while(undoBtns.length){
+     const b=undoBtns.pop();if(b.disabled||!b.isConnected)continue;
+     const box=b.closest('.sc-msg'),head=box?.firstChild?.textContent.trim()||'',row=box?.querySelector('strong')?.textContent.trim();
+     b.click();if(!b.disabled)continue;                                   // отменять по этой кнопке уже нечего
+     const done=bubble('Отменено');line(done,row&&/^(?:Записано|Исправлено|Убрано|Заменено|Подход убран)/.test(head)?row:head);return;
+    }
     const snap=undo.pop();if(!snap){bubble('Нечего отменить');return;}
-    restore(snap);lockChoices();bubble('Отменено');return;
+    restore(snap);bubble('Отменено');return;
    }
    case 'ask':{
     pending=action.pending||null;const q=bubble(action.question);
+    if(action.picks?.length){choices(q,action.picks.map(([label,said])=>[label,said]),(said,label)=>say(said,label));return;}   // «Уже сделал или только добавить?»
     // «10 или 8?» (проба 12 бесед, 22.12.2026): кнопки — числа, ответ идёт в спрошенное поле
     if(action.values?.length){const u=pending?.field==='seconds'?' с':'';choices(q,action.values.map(v=>[String(v).replace('.',',')+u,v]),v=>say(String(v)+(u?' секунд':''),String(v).replace('.',',')+u));return;}
     if(action.buttons?.length)choices(q,action.buttons.map(id=>[nameOf(id),id]),(id,label)=>{turn++;lockChoices();bubble(label,true);pending=null;const c={...context(),pending:null,chosenId:id};answer(BOT.parse(action.said,c),c);});
@@ -386,7 +408,7 @@
   }
  }
  /* для src/bot-extra-*.js: те же облачка, кнопки и «Отменить», что у записи подходов */
- function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});return b;}
+ function undoWith(box,text,fn){const b=button(box,text,function(){if(this.disabled)return;fn();box.querySelector('.sc-options')?.remove();line(box,'Отменено');this.disabled=true;});undoBtns.push(b);return b;}
  const ui={bubble,line,hint,button,choices,lockChoices,withUndo,undoWith,remember,restore,nameOf,context,close,say:(t,shown)=>say(t,shown),
   save:()=>{persist();render();},replies:R,clock,setsWord,next:()=>{turn++;},answer:a=>answer(a,context())};
 
