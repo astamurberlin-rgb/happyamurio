@@ -1304,7 +1304,7 @@
   }
   const factSources = k => k.sources.length ? '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; ') : '';
   /* «Мне кажется, кофе вызывает тревожность, стоит ли мне бросить?» (Астамур, «Да» 22.12.2026): общая справка, а как это
-     у человека — смотрит он сам. Отмечает и то и другое — «Сравнить» и «Завести наблюдение»; чего-то не отмечает — завести.
+     у человека — смотрит он сам. Отмечает и то и другое — «Сравнить» и «Начать наблюдение»; чего-то не отмечает — завести.
      Без кнопки ничего не создаётся. Слова и пары — words.js, relate. На «влияет ли» о своих отметках отвечают «Связи». */
   function relate(original) {
     const K = window.HappyKnow, R = DayScaleWords.relate, L = DayScaleWords.links;
@@ -1339,15 +1339,20 @@
       if (marks.length > 1) for (const id of marks) options.push({name:mark(id).name, run:say(id, scales[0])});
       else if (scales.length > 1) for (const x of scales) options.push({name:scale(x).t, run:say(marks[0], x)});
       else options.push({name:R.compare, run:say(marks[0], scales[0])});
-      options.push({name:R.watch, run:() => submit(R.watchSay, null, true)});
+      if (globalThis.DayObsOption) options.push(DayObsOption({mk:scales[0], fids:marks, scales:scales.slice(1)}));
     } else {
       const scaleFlow = () => submit('создай шкалу ' + effect.name.toLocaleLowerCase('ru'), null, true);
       const thingFlow = () => t.make === 'tag' ? createFlow({name:t.name, date:todayISO(), section:null, only:'tag', noMark:true, original})
         : counterAdd('создай счётчик ' + t.name.toLocaleLowerCase('ru'), {now:true});
       const no = {name:R.no, run:() => bubble(R.noSay)};
-      if (marks.length) { line = R.noScale.replace('%s', quote(marks.map(id => mark(id).name))).replace('%n', effect.name); options.push({name:R.create.replace('%s', effect.name), run:scaleFlow}, no); }
-      else if (scales.length) { line = R.noThing.replace('%s', t.say).replace('%k', R.kinds[t.make]).replace('%a', effect.and); options.push({name:R.create.replace('%s', t.name), run:thingFlow}, no); }
-      else { line = R.noBoth.replace('%s', t.say).replace('%n', effect.name); options.push({name:R.create.replace('%s', t.name), run:thingFlow}, {name:R.create.replace('%s', effect.name), run:scaleFlow}, no); }
+      // Форма наблюдения заведёт недостающее сама, по «Начать» (day-obs.js).
+      const ready = scales.length ? null : JSON.parse(DB_DEFAULTS).metrics.find(m => m.k === effect.k), key = 'p' + Date.now().toString(36);
+      const watch = globalThis.DayObsOption && (scales.length || ready) ? [DayObsOption({mk:scales[0] || ready.k, scales:scales.slice(1),
+        fids:marks.length ? marks : [t.make === 'tag' ? 't:' + t.name : 'p:' + key],
+        fresh:{...(ready ? {m:ready} : {}), ...(marks.length ? {} : t.make === 'tag' ? {tag:t.name} : {tap:{k:key, t:t.name, step:1}})}})] : [];
+      if (marks.length) { line = R.noScale.replace('%s', quote(marks.map(id => mark(id).name))).replace('%n', effect.name); options.push({name:R.create.replace('%s', effect.name), run:scaleFlow}, ...watch, no); }
+      else if (scales.length) { line = R.noThing.replace('%s', t.say).replace('%k', R.kinds[t.make]).replace('%a', effect.and); options.push({name:R.create.replace('%s', t.name), run:thingFlow}, ...watch, no); }
+      else { line = R.noBoth.replace('%s', t.say).replace('%n', effect.name); options.push({name:R.create.replace('%s', t.name), run:thingFlow}, {name:R.create.replace('%s', effect.name), run:scaleFlow}, ...watch, no); }
     }
     linksCtx = null;
     // «Да» нажимает первую кнопку, если выбирать не из чего; «нет» — «Хорошо.».
@@ -4284,7 +4289,11 @@
     }
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
-      if (prior?.textReply || prior?.reply) linksCtx = null;
+      if (prior?.textReply || prior?.reply) {
+        linksCtx = null;
+        // «Что ещё отметим?» — просьба о наблюдении («заведи наблюдение на месяц») это не отметка и не запись дневника.
+        if (!prior.textReply) try { if (moreSay(answer, true)) return; } catch (e) { bubble(e.message); return; }
+      }
       else { try { if (relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }

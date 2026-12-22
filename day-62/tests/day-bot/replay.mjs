@@ -125,7 +125,7 @@ async function trial([id,phrase,profile='base',choice], sequence=null, base=0){
   const data=read('day-data.js');js(data.slice(data.indexOf('var DayData=(()=>{')));
   js(html.slice(html.indexOf('var MIN_OBS='),html.indexOf('var PALETTE=')));
   for(const name of ['isoOf','todayISO','sec','scalesOf','day','nowHM','ruDate','jCap','jWord','tapTotal','pctOf','cntVal','screenTotal','durRu','cntSet','cntLogOf','cntPut'])js(fromHtml(name));
-  js("var CFG={weight:null,kcal:null,prot:null},curDate=todayISO(),MEAL_SECS=['am','pm','dn']; const defaults=JSON.parse(JSON.stringify(DB)); DayData.load(defaults); HappyCare.init(DB,todayISO()); function saveNow(){return DayData.save(DB,CFG)};");
+  js("var CFG={weight:null,kcal:null,prot:null},DB_DEFAULTS=JSON.stringify(DB),curDate=todayISO(),MEAL_SECS=['am','pm','dn']; const defaults=JSON.parse(JSON.stringify(DB)); DayData.load(defaults); HappyCare.init(DB,todayISO()); function saveNow(){return DayData.save(DB,CFG)};");
   const wake=c.DB.sections.find(s=>s.k==='wake'),now=c.DB.selfCare.checkinSection;
   // Copy the public beta's mood scale into the synthetic profile only.
   const mood={k:'mood',t:'Настроение',c:'#FF9ECB',w:['плохо','скорее плохо','нейтрально','хорошо','отлично']};
