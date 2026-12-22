@@ -65,9 +65,11 @@ with sync_playwright() as p:
     meal.evaluate("(id)=>MealControls.product({fid:id,g:100,catalogBrowse:true})", KIMCHI); meal.wait_for_timeout(500)
     meal.locator('.mc-basis [data-basis="100"]').tap(); meal.wait_for_timeout(400)
     rows = pairs(meal.locator("#mcFacts").inner_text()); whole = meal.evaluate("()=>document.body.innerText")
-    out["card"] = {k: rows.get(k) for k in ("Калории", "Белки", "Жиры", "Углеводы", "Клетчатка", "Углеводы всего (с клетчаткой)", "из них клетчатка", "Витамин A", "Витамин A (RAE)")}
-    check("карточка: 38 ккал; «Углеводы» ≈ 4 г (всего минус клетчатка); ниже «Углеводы всего» 6,5 г и «из них клетчатка» 2,5 г",
-          (rows.get("Калории") or "").startswith("38") and (rows.get("Углеводы") or "").startswith("≈ 4") and (rows.get("Углеводы всего (с клетчаткой)") or "").startswith("6,5") and (rows.get("из них клетчатка") or "").startswith("2,5"))
+    out["card"] = {k: rows.get(k) for k in ("Калории", "Белки", "Жиры", "Углеводы", "Клетчатка", "Углеводы всего (с клетчаткой)", "из них клетчатка", "Витамин A")}
+    check("карточка: 38 ккал; «Углеводы» 4 г (всего минус клетчатка); ниже «Углеводы всего» 6,5 г и «из них клетчатка» 2,5 г",
+          (rows.get("Калории") or "").startswith("38") and (rows.get("Углеводы") or "").startswith("4") and (rows.get("Углеводы всего (с клетчаткой)") or "").startswith("6,5") and (rows.get("из них клетчатка") or "").startswith("2,5"))
+    facts = meal.locator("#mcFacts").inner_text().replace("\xa0", " ")
+    check("карточка: «Витамин A» — 35 мкг таблицы, рядом коротко: в норму идёт 70 мкг", "Витамин A\nв норму идёт 70 мкг" in facts and "\n35 мкг" in facts and "Витамин A (RAE)" not in facts)
     check("карточка: названия на трёх языках и источник KFCT", "김치, 배추 김치" in whole and "Kimchi" in whole and "KFCT 10.4 · RDA / NICS" in whole)
     meal.screenshot(path=SHOTS + "meal_kfct-3-card.png")
     meal.keyboard.press("Escape"); meal.wait_for_timeout(300)

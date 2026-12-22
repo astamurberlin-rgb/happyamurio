@@ -44,7 +44,8 @@ assert.equal(field(oat,'prop:kfct:A10600_fiber').value,7.6);assert.equal(field(o
 {const rice=data.foods.find(r=>typeof r.v[data.fieldOrder.indexOf('A10600')]==='number'&&r.v[data.fieldOrder.indexOf('A10800')]==='-'),f=food(rice.c);assert.equal(v(f,'carb'),rice.v[data.fieldOrder.indexOf('A10600')],'клетчатка не указана — углеводы всего');assert.match(field(f,'carb').notes,/не указана/)}
 {const neg=food('G0050000000a');assert.equal(v(neg,'carb'),0,'клетчатки больше, чем углеводов всего, — ноль, не минус')}
 {const k=data.foods.find(r=>r.c==='F2050070009a'),i=n=>k.v[data.fieldOrder.indexOf(n)];assert.equal(v(food('F2050070009a'),'carb'),Math.round((i('A10600')-i('A10800'))*1e6)/1e6,'кимчи: всего минус клетчатка')}
-assert.equal(v(oat,'vA'),null);assert.equal(field(oat,'vA').sourceQualifier.reason,'KFCT_RAE');assert.equal(v(oat,'vE'),null);assert.equal(field(oat,'prop:kfct:C10300').value,1.09);
+// 22.12.2026: витамин A и альфа-токоферол KFCT идут в свои витамины (ALIAS), витамин E KFCT — другая мера, своей строкой
+assert.equal(v(oat,'vA'),field(oat,'prop:kfct:C10100').value);assert.equal(v(oat,'vE'),field(oat,'prop:kfct:C10301').value);assert.equal(field(oat,'prop:kfct:C10300').value,1.09);
 assert.equal(field(oat,'prop:kfct:B11000').value,1.61,'селен — своя строка');assert.equal(oat.k,388);assert.equal(oat.p,9.88);assert.equal(oat.f,8.84);
 // бета-каротин мкг → мг
 const bc=data.foods.find(r=>typeof r.v[data.fieldOrder.indexOf('C10103')]==='number'&&r.v[data.fieldOrder.indexOf('C10103')]>100);
