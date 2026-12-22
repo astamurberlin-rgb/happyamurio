@@ -20,7 +20,8 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)[:300]))
     page.goto(BASE + DAY_STORE + "index.html")
     check("вход придуманным аккаунтом", enter(page, "day"))
-    page.evaluate("()=>go('day-chat')")
+    page.wait_for_function("()=>window.DayScaleChat&&document.readyState==='complete'")
+    page.evaluate("()=>{DayScaleChat.from({date:todayISO(),key:'am'});go('day-chat')}")
     page.wait_for_timeout(400)
     for text in ("настроение хорошее", "сколько воды сегодня", "что отмечено сегодня"):
         page.fill("#day-chat textarea", text)
@@ -68,6 +69,9 @@ with sync_playwright() as p:
     check("свайп влево — время, а не выбор", not picking())
     hold()
     check("подержал сообщение — выбор, строка ввода спрятана", picking() and not typing())
+    check("«Готово» и «Очистить переписку» — не под перепиской и не под строкой «Пишу в…»", page.evaluate(
+        """()=>{const q=s=>document.querySelector('#day-chat '+s);return !q('.dc-home').hidden&&getComputedStyle(q('.dc-home')).visibility==='hidden'
+          &&q('.dc-thread').getBoundingClientRect().top>=q('.hcsHead').getBoundingClientRect().bottom-1}"""))
     tap(-1)
     check("снял последнюю галочку — чат обычный", not picking() and typing() and end())
     hold()
