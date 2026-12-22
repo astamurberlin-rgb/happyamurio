@@ -1296,11 +1296,68 @@
     const said = DaySpeech.clean(original), W = DayScaleWords.advise;
     return ownRu && W.form.test(said) && W.decide.test(said);
   }
+  // Справка одним абзацем: без «Да,» в начале и без строки «Отметить можно …».
+  function factText(k) {
+    // У тем happy-know.js заголовок отдельный («Сколько спать»), у базы первая строка — начало ответа.
+    const text = (String(k.topic).startsWith('kb:') ? [k.title] : []).concat(k.lines).filter(x => !/^Отметить можно /u.test(x)).join(' ');
+    return text.replace(/^(?:Да|Нет)[,.] (.)/u, (_, x) => x.toLocaleUpperCase('ru'));
+  }
+  const factSources = k => k.sources.length ? '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; ') : '';
+  /* «Мне кажется, кофе вызывает тревожность, стоит ли мне бросить?» (Астамур, «Да» 22.12.2026): общая справка, а как это
+     у человека — смотрит он сам. Отмечает и то и другое — «Сравнить» и «Завести наблюдение»; чего-то не отмечает — завести.
+     Без кнопки ничего не создаётся. Слова и пары — words.js, relate. На «влияет ли» о своих отметках отвечают «Связи». */
+  function relate(original) {
+    const K = window.HappyKnow, R = DayScaleWords.relate, L = DayScaleWords.links;
+    if (!K || !ownRu || DayScaleWords.inDistress(original)) return false;
+    const spoken = DaySpeech.clean(DaySpeech.repairDictation(original, DayScaleWords)).replace(/[?.!]+$/u, '').trim();
+    if (L.unwell.test(spoken) || L.med.test(spoken) || DayScaleWords.advise.alarm.test(spoken) || R.command.test(spoken) || DayChatText.isCommand(original)) return false;
+    const asked = /\?\s*$/u.test(original) || R.li.test(spoken) || K.isQuestion(original, true);
+    if (!(R.claim.test(spoken) || (R.verb.test(spoken) && (asked || R.guess.test(spoken))) || (R.from.test(spoken) && asked && !R.past.test(spoken)))) return false;
+    const thing = R.things.map(t => ({t, m:t.re.exec(spoken)})).find(x => x.m);
+    if (!thing) return false;
+    const rest = (' ' + spoken + ' ').replace(thing.m[1], ' ').replace(R.skip, ' ');
+    const effect = R.effects.map(e => ({e, at:rest.search(e.re)})).filter(x => x.at >= 0).sort((a, b) => a.at - b.at)[0]?.e;
+    if (!effect) return false;
+    const t = thing.t, own = linksRead(original);
+    if (own?.q.period) return false;   // «как кофе влиял на сон за месяц» — вопрос о записях
+    // Что из этого человек отмечает, решает разбор «Связей»: его названия, формы слов, несколько похожих отметок.
+    const read = [thing.m[1], t.ask || t.name].map(w => linksRead('как ' + w + ' влияет на ' + effect.on)).find(r => r && marked(r.q).length) || linksRead('как ' + t.name + ' влияет на ' + effect.on);
+    if (typeof dayLinks !== 'function') return false;
+    const q = read?.q || {}, mark = id => read?.layer.data.marks().find(f => f.id === id), scale = k => DB.metrics.find(m => m.k === k);
+    // own — «телефон перед сном» не то же, что «Сразу в телефон» утром: здесь названию нужно своё слово.
+    const marks = marked(q).filter(id => !t.own || t.own.test(DaySpeech.clean(mark(id).name))), scales = (q.mk ? [q.mk] : q.scales?.length ? q.scales : q.near || (effect.k === 'sleep' ? DayScaleWords.period.sleepScales : [effect.k])).filter(scale);
+    if (own?.q.ask === 'pair' && R.direct.test(spoken)) return false;
+    const fact = R.facts[t.k]?.[effect.k], k = fact && globalThis.HappyKnowledge?.answer(fact, {app:'day'});
+    const head = k ? factText({topic:'kb:', title:k.text.split('\n')[0], lines:[]}) + (R.decide.test(spoken) ? ' ' + DayScaleWords.advise.decideSay : '') + factSources({sources:k.sources, sourcesWord:R.sources}) : '';
+    // Речь о другом человеке («у подруги кофе вызывает тревожность»): справку даём, а его записей здесь нет.
+    if (R.other.test(spoken)) { if (!head) return false; linksCtx = null; ownLanguage(bubble(head), original); return true; }
+    const quote = list => list.map(x => '«' + x + '»').join(', ').replace(/, (?=«[^»]*»$)/u, ' и '), options = [];
+    let line;
+    if (marks.length && scales.length) {
+      line = R.both.replace('%s', quote([...marks.map(id => mark(id).name), ...scales.map(x => scale(x).t)]));
+      const say = (fid, mk) => () => { linksNow = read.layer; linksSay({ask:'pair', fid, mk}); };
+      if (marks.length > 1) for (const id of marks) options.push({name:mark(id).name, run:say(id, scales[0])});
+      else if (scales.length > 1) for (const x of scales) options.push({name:scale(x).t, run:say(marks[0], x)});
+      else options.push({name:R.compare, run:say(marks[0], scales[0])});
+      options.push({name:R.watch, run:() => submit(R.watchSay, null, true)});
+    } else {
+      const scaleFlow = () => submit('создай шкалу ' + effect.name.toLocaleLowerCase('ru'), null, true);
+      const thingFlow = () => t.make === 'tag' ? createFlow({name:t.name, date:todayISO(), section:null, only:'tag', noMark:true, original})
+        : counterAdd('создай счётчик ' + t.name.toLocaleLowerCase('ru'), {now:true});
+      const no = {name:R.no, run:() => bubble(R.noSay)};
+      if (marks.length) { line = R.noScale.replace('%s', quote(marks.map(id => mark(id).name))).replace('%n', effect.name); options.push({name:R.create.replace('%s', effect.name), run:scaleFlow}, no); }
+      else if (scales.length) { line = R.noThing.replace('%s', t.say).replace('%k', R.kinds[t.make]).replace('%a', effect.and); options.push({name:R.create.replace('%s', t.name), run:thingFlow}, no); }
+      else { line = R.noBoth.replace('%s', t.say).replace('%n', effect.name); options.push({name:R.create.replace('%s', t.name), run:thingFlow}, {name:R.create.replace('%s', effect.name), run:scaleFlow}, no); }
+    }
+    linksCtx = null;
+    // «Да» нажимает первую кнопку, если выбирать не из чего; «нет» — «Хорошо.».
+    ownLanguage(ask((head && head + '\n\n') + line, Object.assign(options, {links:true, more:[], asks:true, offer:true, yes:marks.length > 1 || (marks.length && scales.length > 1) || (!marks.length && !scales.length) ? null : options[0].run})), original);
+    return true;
+  }
+  const marked = q => q.fid ? [q.fid] : (q.marks || []).slice(0, 3);
   function sayAdvice(k, original, spoken) {
     const W = DayScaleWords.advise, decide = W.decide.test(spoken);
-    // У тем happy-know.js заголовок отдельный («Сколько спать»), у базы первая строка — начало ответа.
-    let text = (String(k.topic).startsWith('kb:') ? [k.title] : []).concat(k.lines).filter(x => !/^Отметить можно /u.test(x)).join(' ');
-    text = text.replace(/^(?:Да|Нет)[,.] (.)/u, (_, x) => x.toLocaleUpperCase('ru'));
+    let text = factText(k);
     if (decide && !W.toDoctor.test(spoken) && !/Решение за тобой\.$/u.test(text)) text += ' ' + W.decideSay;
     const options = [], read = decide && linksRead(original);
     if (read && read.q.ask === 'advise' && read.q.fid) {
@@ -1309,7 +1366,7 @@
     }
     const metric = !decide && saidMetric(spoken);
     if (metric) options.push({name:'Отметить', run:() => processPhrase(metric.t)});
-    const full = text + (k.sources.length ? '\n\n' + k.sourcesWord + ': ' + k.sources.map(x => x.t).join('; ') : '');
+    const full = text + factSources(k);
     ownLanguage(options.length ? ask(full, options) : bubble(full), original);
   }
   function saidMetric(spoken) {
@@ -2980,7 +3037,8 @@
       const old = existing(kind, m[1]) || (W.names[m[1]] && existing(kind, W.names[m[1]]));
       if (old) { already(kind, old); return true; }
       // Из «хочу считать сигареты» — сначала вопрос: без кнопки не создаём (10.12.2026).
-      if (W.names[m[1]] && !opts?.confirm) { same(() => create(kind, W.names[m[1]]))(); return true; }
+      // now — человек уже нажал «Завести «Кофе»» под справкой: второй раз не спрашиваем (22.12.2026).
+      if ((W.names[m[1]] || opts?.now) && !opts?.confirm) { same(() => create(kind, W.names[m[1]] || cap(m[1])))(); return true; }
       // Название сказано, но его нет в словаре («заведи счётчик чай») — предложить его, а не спрашивать заново (09.12.2026).
       const offered = W.names[m[1]] || cap(m[1]);
       if (m[1].split(' ').length <= 3 && !/\d/u.test(m[1])) {
@@ -4227,7 +4285,7 @@
     if (!chosen) {
       // Вопрос о «Связях» раньше остальных правил; когда бот ждёт от человека текст (запись дневника), вопросом его слова не считаем.
       if (prior?.textReply || prior?.reply) linksCtx = null;
-      else { try { if (adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
