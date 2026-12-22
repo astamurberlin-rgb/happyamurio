@@ -241,10 +241,11 @@ function make(env){
     o.row=row(fid,mk,sk,period);o.days=daysOf(o.row,m,sk);o.warn=TEXT.warn;o.med=medLine(f.name);
     /* строка «По дням» карточки «В общем»: фраза с числами сравнения в скобках и оговорка одной строкой */
     o.days.line=sp.short?TEXT.shortSpan:'По дням: '+low(o.days.text)+(o.days.note?' '+o.days.note:'');
-    /* rate — подпись периода на экране, та же ступень, что у кнопки частоты («примерно 3 дня в неделю»); short — текст под ней без частоты,
-       чтобы она не стояла два раза; text — полный, для бота */
+    /* rate — подпись периода на экране: та же частота, что в тексте («2–3 дня в неделю»), а не ступень кнопки (Астамур, 22.12.2026);
+       short — текст под ней без частоты, чтобы она не стояла два раза; text — полный, для бота */
     o.history=st.periods.map(function(P,i){return {a:P.a,b:P.b,dates:rangeText(P.a,P.b),word:P.word,text:C.markFacts(f.kind,P)+'. '+st.courses[i].line,
-      rate:f.kind==='tag'||P.none?C.rateLong(P.word):'в среднем '+P.word+' в день',short:(f.kind==='tag'&&!P.none&&!(P.on===1&&P.day!=null)?C.days(P.on)+' из '+P.known+' с записями. ':'')+st.courses[i].line}});
+      rate:f.kind==='tag'||P.none?phaseRate(P)||low(C.markFacts('tag',P)):'в среднем '+P.word+' в день',
+      short:(f.kind==='tag'&&!P.none&&P.on>1&&phaseRate(P)?C.days(P.on)+' из '+P.known+' с записями. ':'')+st.courses[i].line}});
     o.chart=chartOf(m,f.kind,st,o.lagDays,sp,env.target(mk,sk),f.raw);
     return o;
   }
@@ -359,7 +360,7 @@ function make(env){
     if(ps.length&&!noMark(f,ps)) blocks.push({title:'По периодам',
       sub:(tag?'дни с отметкой':tap?'сколько раз в день':'время за день')+' · '+low(m.t)+' '+sc.whenLong+' в среднем, '+(C.isStep(m)?'от '+C.numText(m,m.lo)+' до '+C.numText(m,m.hi):'из '+K.SMAX),
       rows:ps.map(function(P){var v=[];for(var t=P.a;t<=P.b;t++) if(t+L<env.N&&y[t+L]!=null) v.push(y[t+L]);
-        return [rangeText(P.a,P.b)+' · '+(tag||P.none?C.rateLong(P.word):P.word),(tag?P.on+' из '+P.known:C.amt(f.kind,P.mu))+' · '+num(v.length?C.mean(v):null,1)]})});
+        return [[rangeText(P.a,P.b),tag||P.none?phaseRate(P):P.word].filter(Boolean).join(' · '),(tag?P.on+' из '+P.known:C.amt(f.kind,P.mu))+' · '+num(v.length?C.mean(v):null,1)]})});
     var r=F.map[fid+'|'+mk+'|'+sk],days={title:'Сравнение по дням',rows:[]},st0=C.stepOf(m);
     if(r.skip) days.rows.push(['Разница',daysOf(r,m,sk).text]);
     else days.rows=[['Дней в сравнении',String(r.n)],[tag?'С отметкой / без':'Больше середины / остальные',r.on+' / '+r.off]]
@@ -544,6 +545,13 @@ function make(env){
   /* «8 дней, мало»: пометка у отметки, для которой дней мало; одна для «что влияет на…» и «покажи связи» (Астамур, 22.12.2026) */
   function small(r){return Math.min(r.on,r.off)<K.SMALL}
   function fewDays(r){return (r.on<K.SMALL?C.days(r.on):C.days(r.off)+(r.kind==='num'?' остальных':' без отметки'))+', мало'}
+
+  /* частота отметки в периоде теми же словами, что в рассказе (markFacts); null — дней мало, частоту не называем */
+  function phaseRate(P){
+    if(P.none) return 'отметки не было';
+    if(P.on===1&&P.day!=null) return 'отметка была один раз';
+    return P.series?'сериями по несколько дней подряд':C.rate(P.on,P.known);
+  }
 
   function sayScale(mk,sk,period){
     if(!metric(mk)) return null;

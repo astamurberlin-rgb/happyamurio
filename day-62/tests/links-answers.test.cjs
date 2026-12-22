@@ -1208,3 +1208,20 @@ test('бот: ход по месяцам — текущий месяц дата�
   assert.ok(all.some(l => /^1 [а-я]+ – 27 августа: /.test(l)), all.join(' | '));
   assert.equal(mark[0], 'Отметки «Зарядка» в ноябре и декабре 2025 не было.');
 });
+
+test('«История» пары: частота в подписи периода та же, что в тексте; в «Статистике» тоже (Астамур, 22.12.2026)', () => {
+  const { env, M } = make();
+  let rates = 0;
+  env.features('eve').filter(f => f.kind === 'tag').forEach(f => [ALL, { kind: 'last', n: 90 }].forEach(period => {
+    const q = M.pair(f.id, 'e', 'eve', period);
+    if (!q || q.none || q.kind !== 'tag') return;
+    q.history.forEach((h, i) => {
+      const P = q.periods[i], own = C.rate(P.on, P.known), where = f.name + ' ' + h.dates + ': ' + h.rate;
+      assert.ok(h.text.toLowerCase().includes(h.rate.toLowerCase()), where + ' | ' + h.text);
+      if (own && !P.series) { assert.equal(h.rate, own, where); rates++; }
+      /* число дней не стоит два раза: либо в подписи, либо под ней */
+      if (/с записями/.test(h.rate)) assert.ok(!/с записями/.test(h.short), where + ' | ' + h.short);
+    });
+  }));
+  assert.ok(rates > 3);
+});
