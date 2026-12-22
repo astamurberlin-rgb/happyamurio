@@ -66,6 +66,8 @@ function tokenize(s){
  return out;
 }
 const textOf=tokens=>tokens.map(x=>x.n!=null?String(x.n):x.t).join(' ');
+/* то же с запятыми: «80 на 8, 6 раз» — следующий подход, «80 на 8 6 раз» — шесть подходов */
+const spelled=tokens=>tokens.map((x,i)=>(i?x.brk?', ':' ':'')+(x.n!=null?String(x.n):x.t)).join('');
 /* основа сравнивается с началом слова; «=слово» — только слово целиком («=жал» не ловит «жалко») */
 const starts=(t,s)=>s[0]==='='?t===s.slice(1):t.startsWith(s);
 function hasStem(tokens,stem,from=0,to=tokens.length){
@@ -143,6 +145,8 @@ function weightLike(n,ref){
  if(ref&&ref.weight>0&&ref.reps>0)return Math.abs(Math.log(n/ref.weight))<0.5*Math.abs(Math.log(n/ref.reps));
  return n>(W().limits?.repsMax||30);
 }
+/* плавание: голое число от 100, а если метры во фразе уже названы, то и 25, 50, 75 — метры, не минуты («500 метров кролем, 200 брассом», 22.12.2026) */
+function swimMetres(n,prev,profile){return /swim/.test(profile||'')&&prev?.t!=='за'&&(n>=100||(/metres/.test(profile)&&n>=25&&n%25===0));}
 /* ref — прошлый подход упражнения; cont — продолжение перечисления («10, 8, 6»). Число, которому не нашлось места,
    не теряется: v.stop — с какого слова начинается следующий подход. */
 function readValues(tokens,profile,ref,cont){
@@ -169,6 +173,7 @@ function readValues(tokens,profile,ref,cont){
    if(u==='sets'){put('sets',n,i);continue;}
    if(u==='reps'){const m2=tokens[i+2];
     if(two&&v.weight==null&&m2&&m2.n!=null&&!unitOf(tokens[i+3])&&n>20&&m2.n<n){put('weight',n,i);put('reps',m2.n,i+2);skip.add(i+2);continue;}   // «45 раз 6» — 45 кг, раз шесть
+    if(two&&v.weight!=null&&v.reps!=null&&v.sets==null&&!tok.brk&&((prev?.n!=null&&prev2?.t==='на')||(unitOf(prev)==='reps'&&tokens[i-3]?.t==='на'))&&n<=10&&Number.isInteger(n)){v.sets=n;lastPut=i;continue;}   // «30 на 12 три раза» — три подхода, а не ещё один на 3 (22.12.2026)
     put('reps',n,i);continue;}
    if(u==='km'){put('distance',Math.round(n*1000),i);continue;}
    if(u==='m'){put('distance',n,i);continue;}
@@ -184,7 +189,7 @@ function readValues(tokens,profile,ref,cont){
   if(po){
    if(each){put('weight',n,i);continue;}
    if(!bare.length&&v.sets==null&&v.weight==null&&two&&next&&next.t==='на'&&tokens[i+2]&&tokens[i+2].n!=null){put('weight',n,i);continue;}   // «по 14 на 10»
-   put('reps',n,i);continue;
+   put(/swim/.test(profile||'')&&n>=25?'distance':'reps',n,i);continue;                                         // «кроль 10 по 50» — отрезки по 50 метров
   }
   if(prev&&prev.t==='на'&&(bare.length||v.weight!=null)&&v.reps==null){
    if(bare.length&&v.weight==null){const b=bare.pop();v.weight=b.n;used.add(b.i);}
@@ -218,6 +223,7 @@ function readValues(tokens,profile,ref,cont){
   else if(m.includes('reps')&&v.reps==null)k='reps';
   else if(m.includes('weight')&&v.weight==null&&!cont)k='weight';
   else if(m.includes('seconds')&&v.seconds==null&&!(m.includes('reps')&&v.reps!=null))k='seconds';
+  if(k==='seconds'&&swimMetres(n,tokens[i-1],profile))k=v.distance==null?'distance':null;
   if(!k){if(i<lastPut){v.lost=true;continue;}v.stop=i;break;}                                               // число повисло посреди фразы — переспросим
   lastPut=Math.max(lastPut,i);
   // время без единицы: кардио — минуты; удержание — секунды, но «планка 2» — две минуты (предел в словаре)
@@ -560,22 +566,25 @@ function parseCore(text,ctx={}){
     for(let k=later?alt.i:alt.i+1;k<=alt.j;k++)drop.add(k);
     if(!later)open.push(alt);
    }
-   const r=parse(textOf(tokens.filter((t,k)=>!drop.has(k))),{...ctx,noAlt:true});
+   const r=parse(spelled(tokens.filter((t,k)=>!drop.has(k))),{...ctx,noAlt:true});
    if(!open.length)return r;
    const q=alt=>num(alt.a)+' или '+num(alt.b)+'?';
    if(r.kind==='edit'&&r.answer&&ctx.pending)return {kind:'ask',question:q(open[0]),values:[open[0].a,open[0].b],pending:{...ctx.pending,values:[open[0].a,open[0].b]}};
    if(r.kind==='record'&&r.sets?.length){
     // каждое спорное число — своё поле своего подхода; «2 подхода по 10 или 8» — все подходы фразы
-    const same=r.sets.every(x=>JSON.stringify(x)===JSON.stringify(r.sets[0])),claimed=new Set(),asks=[];
+    // и своё упражнение: «присед 100 на 5, потом жим 80 раз 10 или 8» — вопрос о жиме
+    const asks=[],claimed=new Set(),nodes=[];for(let x=r;x;x=x.next)if(x.kind==='record'&&x.sets?.length)nodes.push(x);
     for(const alt of open){
-     const k=['reps','weight','seconds','distance'].find(f=>r.sets.some((x,n)=>!claimed.has(n)&&x[f]===alt.a));
+     const free=(x,f)=>!claimed.has(x)&&x[f]===alt.a,node=nodes.find(z=>['reps','weight','seconds','distance'].some(f=>z.sets.some(x=>free(x,f))));if(!node)continue;
+     const same=node.sets.every(x=>JSON.stringify(x)===JSON.stringify(node.sets[0])),k=['reps','weight','seconds','distance'].find(f=>node.sets.some(x=>free(x,f)));
      if(k!=='reps'&&k!=='weight')continue;
-     const idx=same?r.sets.map((x,n)=>n):[r.sets.findIndex((x,n)=>!claimed.has(n)&&x[k]===alt.a)];
-     for(const n of idx){claimed.add(n);r.sets[n][k]=null;}
-     if(k==='weight')r.weightFromPast=false;
-     asks.push({field:k,question:q(alt),buttons:[alt.a,alt.b],values:[alt.a,alt.b],backs:idx.map(n=>r.sets.length-1-n).reverse()});
+     const idx=same?node.sets.map((x,n)=>n):[node.sets.findIndex(x=>free(x,k))];
+     for(const n of idx){claimed.add(node.sets[n]);node.sets[n][k]=null;}
+     if(k==='weight')node.weightFromPast=false;
+     const on=node===nodes.at(-1)?null:node.exerciseId;
+     asks.push({field:k,question:(on?lib(ctx,on)?.name+': ':'')+q(alt),buttons:[alt.a,alt.b],values:[alt.a,alt.b],backs:idx.map(n=>node.sets.length-1-n).reverse(),...(on?{on}:{})});
     }
-    if(asks.length){const [first,...rest]=asks;r.ask={...first,pending:{field:first.field,target:'last',backs:first.backs,values:first.values,queue:rest}};}
+    if(asks.length){const [first,...rest]=asks;r.ask={...first,pending:{field:first.field,target:'last',backs:first.backs,values:first.values,...(first.on?{on:first.on}:{}),queue:rest}};}
    }
    return r;
   }
@@ -583,8 +592,8 @@ function parseCore(text,ctx={}){
  // ответ на «Сколько раз?» живой речью: «ой не помню, раз десять наверное» — одно число, упражнение не названо, —
  // это ответ на вопрос, а не правка веса (было: вес 40 стал 8). Пишется только спрошенное поле.
  const answer=(p,val)=>{const [next,...queue]=p.queue||[];
-  return {kind:'edit',target:p.target||'last',changes:{[p.field]:val},answer:true,...(p.backs?{backs:p.backs}:{}),
-   ...(next?{ask:{...next,pending:{field:next.field,target:'last',backs:next.backs,values:next.values,queue}}}:{})};};
+  return {kind:'edit',target:p.target||'last',changes:{[p.field]:val},answer:true,...(p.backs?{backs:p.backs}:{}),...(p.on?{on:p.on}:{}),
+   ...(next?{ask:{...next,pending:{field:next.field,target:'last',backs:next.backs,values:next.values,...(next.on?{on:next.on}:{}),queue}}}:{})};};
  // «Прошлый подход был 85 кг, а не 80. Что записать?» — «оба по 80», «прошлый тоже 80»: ошибкой был и прошлый подход, правятся оба
  if(ctx.pending?.same&&/(?:^| )(?:оба|обоих|обе|везде|прошл\S*|предыдущ\S*|там|тот)(?= |$)/.test(str)){
   const p=ctx.pending,said=tokens.filter((t,k)=>t.n!=null&&tokens[k-1]?.t!=='не').map(t=>t.n),big=p.field==='distance'?1000:p.field==='seconds'?60:1;
@@ -613,7 +622,7 @@ function parseCore(text,ctx={}){
    options:t=>{const tk=tokenize(clean(t)),own=findOwn(tk,ctx),r=own?null:findRule(tk);                       // все упражнения, которые могли иметь в виду: «жим» — штанга, гантели, тренажёр
     if(own)return [own.id];if(!r)return [];
     return [...new Set([r.id,r.rule.loadedId,...(r.id&&!r.rule.general?[]:[...(r.rule.ask||[]),...W().exercises.filter(x=>x.group&&x.group===r.rule.group).map(x=>x.id)])].filter(Boolean))];},
-   pastSet:(s,P)=>root.HappySportBotPastSet?.(s,P,h)||null,named:t=>{const tk=tokenize(clean(t));return !!(findOwn(tk,ctx)||findRule(tk)||findLibrary(tk,ctx));},parseRest:t=>parse(t,{...ctx,noCommands:true})};
+   pastSet:(s,P)=>root.HappySportBotPastSet?.(s,P,h)||null,named:t=>{const tk=tokenize(clean(t));return !!(findOwn(tk,ctx)||findRule(tk)||findLibrary(tk,ctx));},parseRest:(t,id)=>parse(t,{...ctx,noCommands:true,...(id?{chosenId:id}:{})}),chained:(a,b)=>chained(a,b,ctx)};
   const said=ctx.said??text;                                   // командам — фраза как сказана (часы «с 18:00 до 19:30», названия в кавычках)
   let c=root.HappySportBotCommands(said,ctx,h);
   for(const more of root.HappySportBotCommandsMore||[]){if(c)break;c=more(said,ctx,h);}            // пачки 2–4 (19.12.2026): bot/commands-s*.js
@@ -775,17 +784,8 @@ function parseCore(text,ctx={}){
  // повтор того же подхода
  if(re('copy').test(str))return {kind:'copy',target:'last',count:Math.max(1,Math.min(10,tokens.find(t=>t.n!=null)?.n||1))};
 
- // два упражнения в одной фразе: «подтянулся 10 раз, отжался 20» — второе начинается после числа, запятой или «и», «потом»
- const names=t=>findOwn(t,ctx)||findRule(t);
- for(let j=1;j<tokens.length;j++){
-  const t=tokens[j],pr=tokens[j-1];
-  if(t.n!=null||!(t.brk||pr.n!=null||unitOf(pr)||W().then.includes(pr.t))||!tokens.slice(0,j).some(x=>x.n!=null)||!tokens.slice(j).some(x=>x.n!=null))continue;
-  if(!stemAt(t,W().exercises.flatMap(r=>r.all[0]))&&!findOwn([t],ctx))continue;
-  if(!names(tokens.slice(0,j))||!names(tokens.slice(j)))continue;
-  const a=parse(textOf(tokens.slice(0,j)),ctx),b=parse(textOf(tokens.slice(j)),{...ctx,pending:null});
-  if(a.kind==='record'&&b.kind==='record'&&a.exerciseId&&b.exerciseId&&!a.ask&&!same(a.exerciseId,b.exerciseId)){a.next=b;return a;}
-  break;
- }
+ // несколько упражнений в одной фразе: «подтянулся 10 раз, отжался 20»
+ if(!ctx.chosenId){const list=several(tokens,ctx);if(list)return list;}
 
  // упражнение
  const own=findOwn(tokens,ctx);
@@ -812,7 +812,7 @@ function parseCore(text,ctx={}){
  }
  const more=re('more').test(str);
  const profileId=exerciseId||cur?.id;
- const profile=lib(ctx,profileId)?.profile,ref=refSet(ctx,profileId);
+ const swim=/^swimming/.test(profileId||''),profile=(lib(ctx,profileId)?.profile||'')+(swim?' swim'+(ctx.metres||hasMetres(tokens)?' metres':''):''),ref=refSet(ctx,profileId);
  const v=readValues(tokens,profile,ref),series=[v];
  // перечисление: «10, 8, 6», «80 на 8, 85 на 6» — каждый кусок свой подход
  for(let from=v.cut;from>0&&series.length<20;){
@@ -875,6 +875,90 @@ function parseCore(text,ctx={}){
   out.weightFromPast=pw!=null;
  }
  return out;
+}
+
+/* ---------- Несколько упражнений в одной фразе (длинная диктовка, 22.12.2026) ----------
+   Фраза режется там, где начинается следующее упражнение, и каждый кусок разбирается отдельно: числа одного упражнения не попадают
+   в другое. Новое начинается после запятой или «потом», а без них — со слова-названия после чисел прошлого. Кусок с названием,
+   которого бот не знает («шраги 30 на 15»), к соседу не приписывается: action.later — о нём бот скажет или спросит после записи. */
+const hasMetres=tokens=>tokens.some((t,i)=>i&&tokens[i-1].n!=null&&['m','km'].includes(unitOf(t)));
+const valued=t=>t.n!=null||W().unitAlone[t.t]!=null;
+const BEFORE=/^(?:на|в|во|с|со|под|из|к|у|между|вместо|для|от|до|после|без|перед|при|не|для)$/;
+const NOT_NOUN=/(?:о|л|ла|ли|лся|лась|лись|ть|ться|ю|юсь|ый|ий|ой|ая|яя|ое|ее|ые|[^нт]ие|ого|ому|ом|ем|ым|им|ами|ями|ах|ях|ей|же|шь|ет|ит|ут|ют|ят|ат)$/;
+/* что названо в куске: 'known' — упражнение, 'odd' — похоже на упражнение, но бот его не знает */
+function nameIn(part,ctx){
+ if(findOwn(part,ctx)||findRule(part))return 'known';
+ const l=findLibrary(part,ctx);if(l&&!l.ids.includes('rest'))return 'known';
+ const words=[];
+ for(const t of part){
+  if(valued(t))break;
+  if(!words.length&&BEFORE.test(t.t))return null;                                                               // «на максимум 90», «до отказа 12»
+  if(!idleWords().has(t.t)&&!W().then.includes(t.t)&&!unitOf(t))words.push(t.t);
+ }
+ const w=words[0];if(!w||words.length>4||w.length<4||(NOT_NOUN.test(w)&&w!=='кардио')||(W().notExercise||[]).some(x=>w.startsWith(x)))return null;
+ return 'odd';
+}
+function pieces(tokens,ctx){
+ const D=W(),first=D.exercises.flatMap(r=>r.all[0]),has=(a,b)=>tokens.slice(a,b).some(valued);
+ const edge=j=>j>0&&(!!tokens[j].brk||(tokens[j-1].n==null&&D.then.includes(tokens[j-1].t)));
+ const nextEdge=j=>{let e=j+1;while(e<tokens.length&&!edge(e))e++;return e;};
+ const idle=idleWords(),plain=part=>part.every(t=>t.n!=null||unitOf(t)||idle.has(t.t)||valued(t)||D.then.includes(t.t)||D.warmup.concat(D.work).some(st=>t.t.startsWith(st)));
+ const group=x=>findRule(x)?.rule.group,list=[{at:0}];
+ for(let j=1;j<tokens.length;j++){
+  const from=list.at(-1).at,left=tokens.slice(from,j),t=tokens[j],pr=tokens[j-1];
+  if(!left.some(valued))continue;
+  // слева должно быть упражнение; числа без названия в начале фразы — к тому, которое делают сейчас
+  if(!nameIn(left,ctx)&&!(from===0&&plain(left)&&currentExercise(ctx)))continue;
+  const e=nextEdge(j),chunk=tokens.slice(j,e);
+  if(edge(j)){
+   const name=nameIn(chunk,ctx);
+   if(name&&t.n==null&&has(j,e)){list.push({at:j,name});continue;}
+   if(name==='known'&&t.n!=null&&!has(chunk.findIndex(x=>x.n==null&&!unitOf(x)&&!idle.has(x.t))+j,e)&&(tokens[from].n!=null||group(left)&&group(chunk)&&group(left)!==group(chunk))){list.push({at:j,name});continue;}   // «80 на 8 жим, 100 на 5 присед», «жим 80 на 8 и 20 минут на велике»
+   // «присед, 100 на 5»: название отдельно, числа следом
+   if(name==='known'&&!has(j,e)&&e<tokens.length&&plain(chunk.filter(x=>!first.some(s=>starts(x.t||'',s))))&&has(e,nextEdge(e))&&!nameIn(tokens.slice(e,nextEdge(e)),ctx)){list.push({at:j,name});continue;}
+  }
+  if(t.n!=null||BEFORE.test(pr.t||'')||!has(j,e))continue;
+  const named=stemAt(t,first)||findOwn([t],ctx);
+  if(named?(findOwn(chunk,ctx)||findRule(chunk)):(pr.n!=null||unitOf(pr))&&!idle.has(t.t)&&(l=>l&&!l.ids.includes('rest'))(findLibrary(tokens.slice(j,j+chunk.findIndex(valued)),ctx)))list.push({at:j,name:'known'});
+ }
+ return list.map((x,i)=>({name:x.name||null,tokens:tokens.slice(x.at,list[i+1]?.at??tokens.length)}));
+}
+function several(tokens,ctx){
+ const list=pieces(tokens,ctx);if(list.length<2)return null;
+ const done=[],later=[],metres=ctx.metres||hasMetres(tokens),base={...ctx,pending:null,metres};
+ const lead=t=>{let i=0;while(i<t.length-1&&t[i].n==null&&(W().then.includes(t[i].t)||/^(?:в|на|конце|сначала|еще|сделал\S*|был[аои]?)$/.test(t[i].t)))i++;return spelled(t.slice(i));};
+ for(const part of list){
+  const said=spelled(part.tokens),rule=findOwn(part.tokens,ctx)?null:findRule(part.tokens);
+  // «жим гантелей 24 на 10, потом жим 26 на 8», «бицепс со штангой…, бицепс…» — общее слово о том же упражнении этой фразы
+  const twin=rule&&(rule.rule.general||rule.rule.ask)&&!anyStem(part.tokens,Object.values(W().equipment||{}).flat())?done.findLast(x=>groupOf(x.exerciseId)===rule.rule.group):null;
+  const r=parse(said,twin?{...base,chosenId:twin.exerciseId}:base);
+  if(r.kind==='ask'&&r.pending?.field==='exercise'&&r.buttons){later.push({...r,said:lead(part.tokens)});continue;}
+  if(r.kind==='notFound'||part.name==='odd'&&r.kind!=='record'){later.push({kind:'notFound',reply:W().replies.notFound,action:W().replies.createOwn,name:r.name||said,said:lead(part.tokens)});continue;}
+  for(let x=r;x;x=x.next)if(x.kind!=='record'||!x.exerciseId)return null;
+  for(let x=r,n;x;x=n){n=x.next;delete x.next;
+   const last=done.at(-1);
+   if(last&&last.exerciseId===x.exerciseId&&!last.ask&&!x.dropLast&&!x.fromLast&&x.weightDelta==null){
+    const w=last.sets.at(-1).weight;if(x.weightFromPast&&w!=null)for(const s of x.sets)s.weight=w;
+    last.sets.push(...x.sets);if(x.ask)last.ask=x.ask;
+   }else done.push(x);
+  }
+ }
+ if(!done.length)return null;
+ return done.reduce((a,b)=>chained(a,b,ctx),null)&&Object.assign(done[0],later.length?{later}:{});
+}
+/* b — продолжение той же фразы: записи идут следом, вопросы обеих частей собираются в очередь.
+   «Жим 80, потом присед 100 на 5»: «Сколько раз?» — о жиме (on), хотя последним записан присед */
+function chained(a,b,ctx){
+ if(!a)return b;
+ const nodes=x=>{const l=[];for(;x;x=x.next)l.push(x);return l;},last=x=>nodes(x).filter(y=>y.kind==='record').at(-1),end=last(b).exerciseId;
+ const asks=x=>{if(!x.ask)return [];const {pending,...q}=x.ask,id=last(x).exerciseId;delete x.ask;return [q,...(pending?.queue||[])].map(y=>({...y,on:y.on||id}));};
+ const list=[...asks(a),...asks(b)].map(({on,...q})=>{
+  const e=lib(ctx,on),name=e&&!q.question.startsWith(e.name)?e.name+': '+q.question.slice(0,1).toLowerCase()+q.question.slice(1):q.question;
+  return {...q,question:name,...(on===end?{}:{on})};});
+ nodes(a).at(-1).next=b;
+ if(b.later){a.later=[...(a.later||[]),...b.later];delete b.later;}
+ if(list.length){const [q,...queue]=list;a.ask={...q,pending:{field:q.field,target:'last',...(q.backs?{backs:q.backs}:{}),...(q.values?{values:q.values}:{}),...(q.on?{on:q.on}:{}),queue}};}
+ return a;
 }
 
 /* Запуск тренировки: куски фразы через запятую, «потом», «затем», «и» — упражнение начинает новый пункт; число подходов,
@@ -940,12 +1024,13 @@ function apply(state,action,ctx){
    }
    state.lastExerciseIndex=ei;
    if(action.ask){state.pending=action.ask.pending||{field:action.ask.field,target:'last'};state.reply=action.ask.question;}
-   if(action.next){const u=state.undo.length;apply(state,action.next,ctx);state.undo.length=u;}          // одна фраза — одна отмена
+   if(action.next){const u=state.undo.length,p=state.pending,q=state.reply;apply(state,action.next,ctx);state.undo.length=u;if(action.ask){state.pending=p;state.reply=q;}}          // одна фраза — одна отмена
+   const ask=!action.ask&&action.later?.find(x=>x.kind==='ask');if(ask){state.pending=ask.pending;state.reply=ask.question;}
    return state;
   }
   case 'copy':{const s=lastSet();if(!s){state.reply='Нечего повторить';return state;}log();for(let k=action.count||1;k>0;k--)lastEx().sets.push({...clone(s)});return state;}
   case 'edit':{
-   const doneSets=lastEx()?.sets.filter(x=>x.done)||[];
+   const doneSets=(action.on?state.active?.exercises.findLast(x=>x.id===action.on):lastEx())?.sets.filter(x=>x.done)||[];
    if(action.backs&&action.changes){                       // ответ на «10 или 8?» — в те подходы, о которых спрашивали
     const list=action.backs.map(b=>doneSets[doneSets.length-1-b]).filter(Boolean);
     if(!list.length){state.reply='Нечего исправить';return state;}log();
@@ -954,7 +1039,7 @@ function apply(state,action,ctx){
     if(action.ask)state.pending=action.ask.pending;            // вопрос задаёт чат сам, reply здесь — ошибка
     return state;
    }
-   const s=action.index!=null?(doneSets[action.index]||null):lastSet();
+   const s=action.index!=null?(doneSets[action.index]||null):action.on?doneSets.at(-1):lastSet();
    if(!s){state.reply=action.index!=null?'Подхода '+(action.index+1)+' нет':'Нечего исправить';return state;}log();
    if(action.changes&&(Object.keys(action.changes).length||action.exerciseId))Object.assign(s,action.changes);
    else if(action.from!=null){
@@ -965,6 +1050,7 @@ function apply(state,action,ctx){
    }
    else if(action.value!=null)s[nearestField(s,action.value)]=action.value;
    if(action.answer||action.replaced)state.pending=null;
+   if(action.answer&&action.ask)state.pending=action.ask.pending;
    if(action.exerciseId){                                  // подход переезжает в другое упражнение; пустое упражнение убирается
     const from=lastEx(),list=state.active.exercises;from.sets.splice(from.sets.lastIndexOf(s),1);if(!from.sets.length)list.splice(list.indexOf(from),1);
     let to=list.findLast(x=>x.id===action.exerciseId);if(!to){to={id:action.exerciseId,sets:[]};list.push(to);}
@@ -1006,7 +1092,8 @@ function apply(state,action,ctx){
   case 'rest':{                                           // «жим 80 на 8, отдых 2 минуты»: перерыв у последнего отмеченного подхода (задание 2, 19.12.2026)
    const list=state.active?.exercises||[];const e=action.exerciseId?list.findLast(x=>x.id===action.exerciseId):lastEx();
    const s=e?[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1):null;if(!s||!action.seconds){state.reply='К какому подходу перерыв?';return state;}
-   log();s.restSeconds=Math.max(1,Math.min(3600,Math.round(action.seconds)));s.restDone=false;return state;
+   log();s.restSeconds=Math.max(1,Math.min(3600,Math.round(action.seconds)));s.restDone=false;
+   if(action.next)apply(state,action.next,ctx);return state;
   }
   case 'ask':{state.pending=action.pending||null;state.reply=action.question;return state;}
   default:state.reply=action.reply||null;return state;

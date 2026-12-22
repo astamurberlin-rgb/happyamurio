@@ -61,7 +61,7 @@
    rows:()=>[...thread.querySelectorAll(':scope>.sc-msg:not(.sc-live)')].slice(1),
    skip:'button,a,input,textarea,select,label,.sc-options',
    open:()=>!root.hidden,
-   clear:()=>{const was=[...thread.childNodes],had=pending;thread.replaceChildren();pending=null;greet();
+   clear:()=>{const was=[...thread.childNodes],had=pending;thread.replaceChildren();pending=null;queue=[];greet();
     toast('Переписка очищена',()=>{thread.replaceChildren(...was);pending=had;thread.scrollTop=thread.scrollHeight;});},
    toast:(t,u)=>toast(t,u)
   });
@@ -225,13 +225,14 @@
   lastIndex=model.lastExerciseIndex;return model;
  }
  // «оба по 80»: исправлены два подхода с разными повторами — показать каждый (22.12.2026)
- function editedLine(list){
-  const e=state.active?.exercises[lastIndex??lastDoneIndex()],done=e?.sets.filter(x=>x.done)||[];
+ const about=on=>on&&state.active?.exercises.findLast(e=>e.id===on)||state.active?.exercises[lastIndex??lastDoneIndex()];   // on — вопрос был не о последнем упражнении диктовки
+ function editedLine(list,on){
+  const e=about(on),done=e?.sets.filter(x=>x.done)||[];
   const sets=list.map(i=>done[i]).filter(Boolean).map(d=>{const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return s;});
   return sets.length?BOT.confirmLine({kind:'record',exerciseId:e.id,sets},context(),sets):'';
  }
- function lastLine(index){
-  const e=state.active?.exercises[lastIndex??lastDoneIndex()];if(!e)return '';
+ function lastLine(index,on){
+  const e=about(on);if(!e)return '';
   const d=index!=null?e.sets.filter(x=>x.done)[index]:[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
  }
  function nextLine(){
@@ -281,7 +282,26 @@
   return J.answer(text,{self:'sport',today:dayNow(),linked:a=>typeof SportAppLinks==='undefined'||SportAppLinks.on(a),
    events:d=>J.day(d,{day:feed,meal,sport:own},links,'sport'),mealDay:d=>meal&&meal.days[d]||null});
  }
- function answer(action,ctx){
+ /* Длинная диктовка (22.12.2026): что бот не смог отнести к упражнению («тяга 50 на 10» — какая?), он спрашивает по одному после записи.
+    Человек пошёл дальше — незаписанное названо, молча не теряется. */
+ let queue=[];
+ const WRITES=new Set(['record','edit','copy','remove','nextWeight','replaceExercise','rest']);
+ function later(list){
+  for(const x of list||[]){
+   if(x.kind==='ask'){queue.push(x);continue;}
+   ownButton(bubble('Не записал «'+x.said+'»: такого упражнения нет в справочнике.'),x.name);
+  }
+ }
+ function nextLater(kind){
+  if(!queue.length)return;
+  if(kind==='undo'){queue=[];return;}
+  if(pending)return;
+  if(WRITES.has(kind)){const x=queue.shift();answer({...x,question:'«'+x.said+'»: какое упражнение?'},context());return;}
+  const left=queue.map(x=>'«'+x.said+'»').join(', ');queue=[];bubble('Не записано: '+left+'.');
+ }
+ function ownButton(box,name){button(box,R().createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=name||'';},0);});}
+ function answer(action,ctx){reply(action,ctx);nextLater(action.kind);}
+ function reply(action,ctx){
   const r=R();
   switch(action.kind){
    case 'empty':return;
@@ -293,10 +313,13 @@
     persist();render();fold(true);
     const box=bubble(action.dropLast?'Исправлено':'Записано');for(const [a,w] of lines)line(box,BOT.confirmLine(a,context(),w));   // у каждого упражнения своя строка (22.12.2026)
     if(action.from)hint(box,{past:'Числа как в прошлый раз.',plan:'Числа из программы.',same:'Числа как в прошлом подходе.'}[action.from]);   // «сделал жим» без чисел (Астамур 22.12.2026)
-    if(action.weightFromPast)hint(box,'Вес — как в прошлый раз.');
+    const past=lines.filter(([a])=>a.weightFromPast);
+    if(past.length)hint(box,'Вес — как в прошлый раз'+(lines.length>1?': '+past.map(([a])=>nameOf(a.exerciseId)).join(', '):'')+'.');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
     if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
+    window.SportBotExtra?.settingsNote?.(lines,box,ui);   // скорость, наклон, сопротивление, стиль плавания — в заметку (22.12.2026)
     withUndo(box,'Отменить');
+    later(action.later);
     if(action.ask){
      pending=action.ask.pending||{field:action.ask.field,target:'last'};
      const q=bubble(action.ask.question);
@@ -330,10 +353,11 @@
     pending=model.pending||null;persist();render();
     const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
     const at=model.edited!=null?model.edited:action.index,many=model.editedCount>1;
-    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll):lastLine(at)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
+    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll,action.on):lastLine(at,action.on)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
     withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
     if(action.pace)hint(box,'Посчитано по темпу '+action.pace+' на километр.');
     if(action.effort)window.SportBotExtra?.effortNote?.(action.effort,box,ui);
+    if(action.settings)window.SportBotExtra?.settingsNote?.([[{...action,exerciseId:state.active.exercises[lastIndex]?.id},[1]]],box,ui);
     if(action.kind==='edit'&&action.index!=null&&!action.exerciseId)lastEdit=action.index;
     if(action.then==='finish'){answer({kind:'finish'},context());return;}      // «закончим, я шла 1 час 15 минут»
     // следующий спорный подход: «6 или 5?» (22.12.2026)
@@ -362,8 +386,7 @@
     return;
    }
    case 'notFound':{
-    const box=bubble(r.notFound+(action.name?': «'+action.name+'»':''));
-    button(box,r.createOwn,()=>{close();customExercise();setTimeout(()=>{const n=document.querySelector('#exercise-form [name=name]');if(n&&!n.value)n.value=action.name||'';},0);});
+    ownButton(bubble(r.notFound+(action.name?': «'+action.name+'»':'')),action.name);
     return;
    }
    case 'health':{pending=null;bubble(action.reply);return;}
