@@ -1,6 +1,6 @@
 // Беседы целиком: поправки, переспрос, «10 или 8?» (проба 12 живых бесед, 22.12.2026).
 // Запуск: node sport-46/sport/scripts/check-sport-dialogs.mjs
-// Каждая строка: фразы по порядку → что должно остаться в тренировке (вес/повторы/секунды/метры, «-» — пусто).
+// Каждая строка: фразы по порядку → что должно остаться в тренировке (вес/повторы/секунды/метры, «-» — пусто), чем был последний ответ и, если важно, его слова.
 import {readFile,readdir} from 'node:fs/promises';
 import {createContext,runInContext} from 'node:vm';
 const here=new URL('../',import.meta.url),repo=new URL('../../',here),read=u=>readFile(u,'utf8');
@@ -56,9 +56,31 @@ const CASES=[
  [['с палками 8 км, 1 час 40 минут','Подождите, почему 2? Я прошла один маршрут. Не записалось ли у вас два раза?'],'nordic-walking -/-/6000/8000'],
  [['с палками 5,4 км, 58 минут','А та первая запись, где пять километров и час, точно удалилась? Не хотелось бы, чтобы было две прогулки.'],'nordic-walking -/-/3480/5400'],
  [['присед 85 на 5','в первом подходе приседа исправь 80 на 85'],'barbell-back-squat 85/5/-/-','s10_status'],
+ // «тоже 80», а в прошлом подходе 85: бот говорит, что было, и спрашивает (Астамур, 22.12.2026)
+ [['присед 85 на 5','тоже 80 на 5'],'barbell-back-squat 85/5/-/- -/5/-/-','record','Прошлый подход был 85 кг, а не 80. Что записать?'],
+ [['присед 85 на 5','тоже 80 на 5','80'],'barbell-back-squat 85/5/-/- 80/5/-/-'],
+ [['присед 85 на 5','тоже 80 на 5','85'],'barbell-back-squat 85/5/-/- 85/5/-/-'],
+ [['присед 85 на 5','тоже 80 на 5','82'],'barbell-back-squat 85/5/-/- 82/5/-/-'],
+ [['присед 85 на 5','тоже 80 на 5','прошлый тоже был 80'],'barbell-back-squat 80/5/-/- 80/5/-/-'],
+ [['присед 85 на 5','так же 80','80','6'],'barbell-back-squat 85/5/-/- 80/6/-/-'],
+ [['присед 85 на 5','тоже 80 на 5, 3 подхода','80'],'barbell-back-squat 85/5/-/- 80/5/-/- 80/5/-/- 80/5/-/-'],
+ [['присед 85 на 5','тоже 8'],'barbell-back-squat 85/5/-/- 85/-/-/-','record','Прошлый подход был 5 раз, а не 8. Что записать?'],
+ [['присед 85 на 5','тоже 85 на 5'],'barbell-back-squat 85/5/-/- 85/5/-/-'],
+ [['присед 85 на 5','жим лёжа тоже 80 на 5'],'barbell-back-squat 85/5/-/- | barbell-bench-press 80/5/-/-'],
+ [['бег 5,4 км 30 минут','тоже 5 км 30 минут','5,4'],'running -/-/1800/5400 -/-/1800/5400'],
+ [['присед 85 на 5','ещё 80 на 5','первый тоже 80 был'],'barbell-back-squat 80/5/-/- 80/5/-/-'],
+ [['присед 85 на 5','первый был 90'],'barbell-back-squat 90/5/-/-'],
+ [['присед 85 на 5','это новый подход или первый исправил? покажи что в приседе'],'barbell-back-squat 85/5/-/-','s10_status'],
+ // короткое уточнение прогулки — не вторая прогулка
+ [['с палками 5,4 км, 60 минут','Вышло 58 минут.'],'nordic-walking -/-/3480/5400'],
+ [['с палками 5,4 км, 60 минут','По времени, я сейчас посмотрела на часах, вышло 58 минут.'],'nordic-walking -/-/3480/5400'],
+ [['с палками 5,4 км, 60 минут','Покажите, пожалуйста, мою ходьбу.'],'nordic-walking -/-/3600/5400','s10_status'],
+ [['с палками 5,4 км, 60 минут','шла 58 минут'],'nordic-walking -/-/3480/5400'],
+ [['с палками 5,4 км, 60 минут','ещё 20 минут вышло'],'nordic-walking -/-/3600/5400 -/-/1200/-'],
+ [['с палками 5,4 км, 60 минут','потом был бег 2 км, вышло 15 минут'],'nordic-walking -/-/3600/5400 | running -/-/900/2000'],
 ];
 let bad=0;
-for(const [said,want,end] of CASES){
+for(const [said,want,end,reply] of CASES){
  const state={active:null,lastExerciseIndex:null,pending:null};let last=null,lastEdit=null,kind='';
  for(const p of said){
   const ctx={...bot.contextOf(state,{library,own:[],history:{},recentIds:[],programs:[]}),lastRecord:last,lastEdit};last=lastEdit=null;
@@ -66,7 +88,7 @@ for(const [said,want,end] of CASES){
   if(['record','edit','copy','remove','undo','nextWeight','plan','ask'].includes(a.kind))bot.apply(state,a,ctx);
  }
  const got=(state.active?.exercises||[]).filter(e=>e.sets.length).map(e=>e.id+' '+e.sets.filter(s=>s.done).map(s=>[s.weight,s.reps,s.seconds,s.distance].map(x=>x??'-').join('/')).join(' ')).join(' | ');
- if(got!==want||(end&&kind!==end)){bad++;console.log('ОШИБКА: '+said.join(' → ')+'\n  ждали: '+want+'\n  вышло: '+got+' ['+kind+']');}
+ if(got!==want||(end&&kind!==end)||(reply&&state.reply!==reply)){bad++;console.log('ОШИБКА: '+said.join(' → ')+'\n  ждали: '+want+'\n  вышло: '+got+' ['+kind+']'+(reply?' '+state.reply:''));}
 }
 console.log(`беседы: верно ${CASES.length-bad} · ошибка ${bad} · всего ${CASES.length}`);
 if(bad)process.exit(1);

@@ -360,9 +360,42 @@ const ASKED=/\?|(?:^|\s)(?:подожди(?:те)?|погоди(?:те)?|что 
    3. Точная фраза сразу после неточной по тому же упражнению заменяет неточный подход («5 с чем-то км» → «5,4 км 58 минут»);
       так же переспрос с числами («подождите, что значит 5:00? … 5,4 км и 58 минут»).
    4. Переспрос, который бот не разобрал, — показать, что записано, а не «скажи 80 на 8». */
-function parse(text,ctx={}){
+function parse(text,ctx={}){const r=parseSaid(text,ctx);return ctx.spoken?r:sameAs(r,text,ctx);}
+/* «Тоже 80», а в прошлом подходе 85 (Астамур, 22.12.2026): бот не выбирает сам, а говорит, что было, и спрашивает, что записать.
+   Остальное из фразы записывается, спорное поле пустое до ответа, как у «10 или 8?». Сверяется только число сразу после «тоже» и только
+   с прошлым подходом того же упражнения: «жим тоже сделал, 60 на 8» — не про числа. */
+function sameAs(r,text,ctx){
+ if(r.kind!=='record'||!r.exerciseId||r.next||r.dropLast||r.weightDelta!=null||!r.sets?.length||!ctx.active)return r;
+ const tk=tokenize(clean(spoken(text))),SAY=new Set(['был','была','было','были','по','с','на','где-то','примерно','вес','опять','снова']);
+ const i=tk.findIndex((t,j)=>t.n==null&&(/^(?:тоже|также)$/.test(t.t)||(/^же$/.test(t.t)&&/^(?:так|та|тот|те|то|такой|такая|такие|такое|столько)$/.test(tk[j-1]?.t||''))));
+ if(i<0)return r;
+ let j=i+1;while(tk[j]&&tk[j].n==null&&SAY.has(tk[j].t))j++;
+ const n=tk[j]?.n,u=unitOf(tk[j+1]);if(n==null||u==='sets')return r;
+ const old=lastDoneSet(ctx.active.exercises.findLast(x=>x.id===r.exerciseId)),x=r.sets[0];if(!old)return r;
+ const as={weight:[n],reps:[n],seconds:u==='sec'?[n]:u==='hour'?[n*3600]:[n*60,n],distance:u==='m'?[n]:[Math.round(n*1000),n]};
+ const own={weight:'weight',reps:'reps',min:'seconds',sec:'seconds',hour:'seconds',km:'distance',m:'distance'}[u];
+ const k=(own?[own]:['weight','reps','distance','seconds']).find(f=>x[f]>0&&as[f].includes(x[f]));
+ if(!k||!(old[k]>0)||old[k]===x[k])return r;
+ const values=[x[k],old[k]],e=lib(ctx,r.exerciseId),say=v=>sayValue(k,v,e),was=say(old[k]),said=say(x[k]),tail=/ \D+$/;
+ const backs=r.sets.map((_,z)=>z).filter(z=>r.sets[r.sets.length-1-z][k]===x[k]);
+ for(const z of r.sets)if(z[k]===values[0])z[k]=null;
+ const question=W().replies.askSame.replace('{was}',was).replace('{said}',k==='reps'||was.match(tail)?.[0]===said.match(tail)?.[0]?said.replace(tail,''):said);
+ const labels=values.map(say),queue=r.ask?[r.ask]:[];
+ r.ask={field:k,question,values,labels,backs,buttons:values,pending:{field:k,target:'last',backs,values,labels,same:r.sets.length,queue}};
+ if(k==='weight')r.weightFromPast=false;
+ return r;
+}
+/* значение словами для вопроса и кнопок: «85 кг», «3 раза», «58 мин», «5,4 км» */
+function sayValue(k,v,e){
+ if(k==='weight')return num(v)+(e?.step?' ступ.':' кг');
+ if(k==='reps')return num(v)+(v%10>=2&&v%10<=4&&(v%100<12||v%100>14)?' раза':' раз');
+ if(k==='distance')return v>=1000?num(v/1000)+' км':num(v)+' м';
+ return v<60?v+' с':v%60?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v/60+' мин';
+}
+function parseSaid(text,ctx={}){
  // «подход 1 85 на 5» — первый подход
  if(!ctx.spoken&&ctx.active)text=String(text||'').replace(/(^|[\s.,;!?])подход\s*№?\s*([1-6])\s*(?:это|был|[-—:])?\s+(?=\d+(?:[.,]\d+)?\s*(?:кг|на|[xх×]|раз))/gi,(m,a,n)=>a+['первый','второй','третий','четвёртый','пятый','шестой'][n-1]+' подход ');
+ if(!ctx.spoken)text=String(text||'').replace(/(^|\s)столько же\s*[,:—-]?\s*(?=\d)/gi,'$1тоже ');
  if(ctx.spoken)return parseCore(text,{...ctx,said:text});                 // кусок фразы (две записи, переспрос) — командам тоже кусок
  const asked=ASKED.test(String(text||'')),ask=/(?:^|\s)(?:запиш\S*|записать|можете|можешь|можно)(?=\s|$|[,.!?])/i.test(String(text||''));
  const r=parseCore(text,ctx),R=W().replies,show=()=>({kind:'s10_status',what:ctx.active?'done':'summary',exerciseId:null,meta:true});
@@ -371,7 +404,7 @@ function parse(text,ctx={}){
  if(asked&&nums&&ctx.active&&!ask&&!FIX.test(text)&&['record','edit'].includes(r.kind)&&!r.answer&&r.exerciseId!=='rest'
   &&!String(text).split(/(?<=[?!.])\s+/).some(p=>!/\?\s*$/.test(p)&&tokenize(clean(p)).some(t=>t.n!=null)))return show();
  // прогулка уже записана, человек уточняет её километры или время — правится она, а не пишется вторая
- if(ctx.active&&nums&&(asked||FIX.test(text)||/(?:^|\s)(?:а не|не)\s+\S*\d|а не (?:пять|десять)/i.test(text))&&!/(?:^|\s)(?:ещ[её]|потом|снова|убер\S*|удали(?:те)?|удалить)(?=[\s,.!?]|$)/i.test(text)
+ if(ctx.active&&nums&&(asked||FIX.test(text)||/(?:^|\s)(?:а не|не)\s+\S*\d|а не (?:пять|десять)/i.test(text)||REFINE.test(text)||(WALKED.test(text)&&!/(?:^|\s)(?:утром|дн[её]м|вечером|ночью|вчера|позже|обратно|сначала)(?=[\s,.]|$)/i.test(text)))&&!/(?:^|\s)(?:ещ[её]|потом|снова|убер\S*|удали(?:те)?|удалить)(?=[\s,.!?]|$)/i.test(text)
   &&['record','edit','notFound','refuse','pause','ask','s10_status'].includes(r.kind)&&!r.next){
   const cur=currentExercise(ctx),prof=lib(ctx,cur?.id)?.profile;
   if(/distance_time/.test(prof||'')&&lastDoneSet(cur)&&(!r.exerciseId||same(r.exerciseId,cur.id))){
@@ -394,7 +427,7 @@ function parse(text,ctx={}){
   if(n)return {...r,dropLast:Math.min(k,n)};
  }
  // «первый подход 50 на 8», когда первый уже записан, — уточнение первого, а не новый подход
- if(r.kind==='record'&&ctx.active&&!r.next&&r.sets.length===1&&/(?:^|\s)(?:перв|втор|трет|четв[её]рт|пят|шест)\S*\s+подход/i.test(text)){
+ if(r.kind==='record'&&ctx.active&&!r.next&&r.sets.length===1&&/(?:^|\s)(?:перв|втор|трет|четв[её]рт|пят|шест)\S*\s+(?:подход|(?:тоже\s+|там\s+)?был[аио]?(?=\s)|тоже\s+\S+\s+был)/i.test(text)){
   const cur=currentExercise(ctx),n=ordinal(tokenize(clean(text))),done=(cur?.sets||[]).filter(x=>x.done).length;
   if(n!=null&&n<done&&cur.id===r.exerciseId&&!r.fromLast)return {...replaceLast(r),index:n};
  }
@@ -420,6 +453,10 @@ function parse(text,ctx={}){
  return r;
 }
 // «ходьба» после «скандинавской ходьбы», «жим» после «жима гантелей» — то же занятие, если группа одна
+// «вышло 58 минут», «по времени 58 минут», «точнее, 5,4 км» после записанной прогулки — уточнение, а не вторая прогулка (22.12.2026)
+const REFINE=/(?:^|[\s,.])(?:вышло|получилось|получается|оказалось|по времени|по расстоянию|(?:на|в|по) часах|на телефоне|посмотрел\S*|вспомнил\S*|точнее|вернее|кажется|на самом деле|вс[её]-таки|(?:это )?был[аио])(?=[\s,.:]|$)/i;
+// «шла 58 минут» сразу после прогулки, где уже есть и километры, и время, — о ней же
+const WALKED=/(?:^|\s)(?:шл[аи]|ш[её]л|ходил[аи]?|гулял[аи]?)(?=[\s,.:]|$)/i;
 const FIX=/(?:^|\s)(?:исправ\S*|поправ\S*|помен\S*|замен\S*)(?=[\s,.!?:]|$)/i;
 /* Прогулка, бег: что человек утверждает о пройденном (третий прогон, 22.12.2026). Только названное с единицей («5,4 км», «58 минут», «час десять»);
    вопрос, отрицание («не пять минут»), «раньше было…», стоянка и часы на циферблате («в 10:00») не считаются; названо дважды — верно последнее. */
@@ -503,11 +540,16 @@ function parseCore(text,ctx={}){
  const answer=(p,val)=>{const [next,...queue]=p.queue||[];
   return {kind:'edit',target:p.target||'last',changes:{[p.field]:val},answer:true,...(p.backs?{backs:p.backs}:{}),
    ...(next?{ask:{...next,pending:{field:next.field,target:'last',backs:next.backs,values:next.values,queue}}}:{})};};
- if(ctx.pending&&['reps','seconds','weight'].includes(ctx.pending.field)&&!re('more').test(str)&&new Set(tokens.filter(t=>t.n!=null).map(t=>t.n)).size===1&&!findOwn(tokens,ctx)&&!findRule(tokens)){
-  const p=ctx.pending,units=tokens.map(unitOf).filter(Boolean),want={reps:['reps'],seconds:['min','sec','hour'],weight:['weight']}[p.field];
+ // «Прошлый подход был 85 кг, а не 80. Что записать?» — «оба по 80», «прошлый тоже 80»: ошибкой был и прошлый подход, правятся оба
+ if(ctx.pending?.same&&/(?:^| )(?:оба|обоих|обе|везде|прошл\S*|предыдущ\S*|там|тот)(?= |$)/.test(str)){
+  const p=ctx.pending,said=tokens.filter((t,k)=>t.n!=null&&tokens[k-1]?.t!=='не').map(t=>t.n),big=p.field==='distance'?1000:p.field==='seconds'?60:1;
+  if(said.length===1&&(said[0]===p.values[0]||said[0]*big===p.values[0]))return answer({...p,backs:[...p.backs,p.same]},p.values[0]);
+ }
+ if(ctx.pending&&['reps','seconds','weight','distance'].includes(ctx.pending.field)&&!re('more').test(str)&&new Set(tokens.filter(t=>t.n!=null).map(t=>t.n)).size===1&&!findOwn(tokens,ctx)&&!findRule(tokens)){
+  const p=ctx.pending,units=tokens.map(unitOf).filter(Boolean),want={reps:['reps'],seconds:['min','sec','hour'],weight:['weight'],distance:['km','m']}[p.field];
   if(units.every(u=>want.includes(u))){
-   const v=readValues(tokens.filter((t,k)=>t.n==null||tokens.findIndex(x=>x.n===t.n)===k),p.field==='seconds'?lib(ctx,currentExercise(ctx)?.id)?.profile||'hold':p.field==='weight'?'load_reps':'reps');
-   const val=v[p.field]!=null?v[p.field]:tokens.find(t=>t.n!=null).n;
+   const v=readValues(tokens.filter((t,k)=>t.n==null||tokens.findIndex(x=>x.n===t.n)===k),p.field==='seconds'?lib(ctx,currentExercise(ctx)?.id)?.profile||'hold':p.field==='weight'?'load_reps':p.field==='distance'?'distance_time':'reps');
+   const one=tokens.find(t=>t.n!=null).n,val=v[p.field]!=null?v[p.field]:p.field==='distance'&&one<=100?Math.round(one*1000):one;   // «5,4» на вопрос о километрах
    return answer(p,val);
   }
  }
@@ -519,7 +561,8 @@ function parseCore(text,ctx={}){
  // команды и вопросы (задание 2, 19.12.2026): bot/commands-ru.js; фраза-команда никогда не пишет подход
  let cmd=null;const MISFIRE=['s4_schedule','pause','s4_openRecord','saveProgram','refuse'];
  if(root.HappySportBotCommands&&!ctx.noCommands){
-  const h={clean,tokenize,textOf,exerciseIn:t=>{const tk=tokenize(clean(t)),r=findRule(tk),act=ctx.active?.exercises||[];                 // сначала то, что уже в тренировке
+  const h={clean,tokenize,textOf,near:id=>id&&ctx.active&&!ctx.active.exercises.some(e=>e.id===id)&&ctx.active.exercises.findLast(e=>same(e.id,id))?.id||id,   // «покажите мою ходьбу» после скандинавской — она
+   exerciseIn:t=>{const tk=tokenize(clean(t)),r=findRule(tk),act=ctx.active?.exercises||[];                 // сначала то, что уже в тренировке
    if(r)for(const id of [r.id,r.rule.loadedId])if(id&&act.some(e=>e.id===id))return id;
    return namedId(tk,ctx,true);},parseRest:t=>parse(t,{...ctx,noCommands:true})};
   const said=ctx.said??text;                                   // командам — фраза как сказана (часы «с 18:00 до 19:30», названия в кавычках)
@@ -760,7 +803,7 @@ function parseCore(text,ctx={}){
   for(let k=Math.max(1,x.sets||1);k>0&&out.sets.length<50;k--)out.sets.push({...set});
  }
  // «ещё 5», «и ещё 6»: остальное — как в последнем подходе этого упражнения
- if(more&&!exerciseId)out.fromLast=true;
+ if(more&&!exerciseId&&!/distance_time/.test(e?.profile||''))out.fromLast=true;                              // «ещё 20 минут» после прогулки 5,4 км — без чужих километров
  if(!metrics.includes('weight'))for(const x of out.sets)if(x.weight===0||x.weight==null)delete x.weight;
  // недостающее
  const main=metrics.includes('reps')?'reps':metrics.includes('seconds')?'seconds':metrics[0];
@@ -848,7 +891,7 @@ function apply(state,action,ctx){
     const list=action.backs.map(b=>doneSets[doneSets.length-1-b]).filter(Boolean);
     if(!list.length){state.reply='Нечего исправить';return state;}log();
     for(const x of list)Object.assign(x,action.changes);
-    state.edited=doneSets.indexOf(list.at(-1));state.editedCount=list.length;state.pending=null;
+    state.edited=doneSets.indexOf(list.at(-1));state.editedCount=list.length;state.editedAll=list.map(x=>doneSets.indexOf(x)).sort((a,b)=>a-b);state.pending=null;
     if(action.ask)state.pending=action.ask.pending;            // вопрос задаёт чат сам, reply здесь — ошибка
     return state;
    }
@@ -918,7 +961,7 @@ function confirmLine(action,ctx,sets=action.sets){
  const e=lib(ctx,action.exerciseId),s=sets[0]||{},parts=[];
  const n=sets.length;
  const U=e?.step?' ступ.':' кг';   // уличный тренажёр со шкалой — ступени (Sport 46.20)
- const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+s.weight+U:'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?s.distance/1000+' км':s.distance+' м'):'';
+ const w=s.weight!=null&&s.weight>0?(s.added?'+':'')+s.weight+U:action.ask?.field==='weight'?'?'+U:'',r=s.reps!=null?String(s.reps):'',t=s.seconds!=null?Math.floor(s.seconds/60)+':'+String(s.seconds%60).padStart(2,'0'):'',d=s.distance!=null?(s.distance>=1000?s.distance/1000+' км':s.distance+' м'):'';
  const core=[w,r].filter(Boolean).join(' × ');
  const one=x=>[x.weight>0?(x.added?'+':'')+x.weight+U:'',x.reps!=null?String(x.reps):'',x.seconds!=null&&x.reps==null?Math.floor(x.seconds/60)+':'+String(x.seconds%60).padStart(2,'0'):''].filter(Boolean).join(' × ')+(x.type==='warmup'?' разминка':'');
  if(n>1&&sets.some(x=>one(x)!==one(s)))return (e?.name||action.exerciseId)+' · '+sets.map(one).join(', ');

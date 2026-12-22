@@ -144,6 +144,11 @@
   const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',act);group.append(b);thread.scrollTop=thread.scrollHeight;return b;
  }
  function choices(box,list,pick){const marker=turn;for(const [label,value] of list)button(box,label,()=>{if(marker===turn)pick(value,label);}).dataset.choice='';}
+ // кнопки к вопросу бота: числа («10», «8») или значения словами («80 кг», «85 кг» — «Прошлый подход был 85 кг…», 22.12.2026)
+ function askChoices(q,ask){
+  const f=ask.field,tail=f==='seconds'?' с':'',said=v=>String(v)+(f==='seconds'?' секунд':f==='distance'?' м':'');
+  choices(q,(ask.buttons||[]).map((v,i)=>[ask.labels?.[i]||String(v)+tail,v]),(v,label)=>say(said(v),label));
+ }
  function lockChoices(){thread.querySelectorAll('[data-choice]').forEach(b=>{b.disabled=true;});}
 
  /* ---------- данные для разбора ---------- */
@@ -216,6 +221,12 @@
   for(const e of state.active.exercises)if(!e.name){e.name=nameOf(e.id);e.phase='main';e.notes='';prepareWorkoutExercise(e,true);}
   lastIndex=model.lastExerciseIndex;return model;
  }
+ // «оба по 80»: исправлены два подхода с разными повторами — показать каждый (22.12.2026)
+ function editedLine(list){
+  const e=state.active?.exercises[lastIndex??lastDoneIndex()],done=e?.sets.filter(x=>x.done)||[];
+  const sets=list.map(i=>done[i]).filter(Boolean).map(d=>{const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return s;});
+  return sets.length?BOT.confirmLine({kind:'record',exerciseId:e.id,sets},context(),sets):'';
+ }
  function lastLine(index){
   const e=state.active?.exercises[lastIndex??lastDoneIndex()];if(!e)return '';
   const d=index!=null?e.sets.filter(x=>x.done)[index]:[...e.sets].reverse().find(x=>x.done)||e.sets.at(-1);if(!d)return '';const s={type:d.type};for(const k of ['weight','reps','seconds','distance'])s[k]=d[k]>0?d[k]:null;return BOT.confirmLine({kind:'record',exerciseId:e.id,sets:[s]},context(),[s]);
@@ -279,8 +290,8 @@
     withUndo(box,'Отменить');
     if(action.ask){
      pending=action.ask.pending||{field:action.ask.field,target:'last'};
-     const q=bubble(action.ask.question),unit=action.ask.field==='seconds'?' с':'';
-     choices(q,(action.ask.buttons||[]).map(v=>[String(v)+unit,v]),v=>say(String(v)+(action.ask.field==='seconds'?' секунд':''),String(v)+unit));
+     const q=bubble(action.ask.question);
+     askChoices(q,action.ask);
     }
     return;
    }
@@ -307,13 +318,13 @@
     pending=model.pending||null;persist();render();
     const box=bubble(action.kind==='remove'?'Убрано':action.kind==='nextWeight'?'Готово':action.kind==='copy'||action.answer?'Записано':'Исправлено');
     const at=model.edited!=null?model.edited:action.index,many=model.editedCount>1;
-    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:lastLine(at)+(many?' · '+setsWord(model.editedCount):at!=null&&action.index!=null?' · подход '+(at+1):''));
+    if(action.kind==='nextWeight')line(box,nextLine());else line(box,action.kind==='remove'?gone:many?editedLine(model.editedAll):lastLine(at)+(at!=null&&action.index!=null?' · подход '+(at+1):''));
     withUndo(box,action.kind==='remove'?'Вернуть':'Отменить');
     if(action.kind==='edit'&&action.index!=null&&!action.exerciseId)lastEdit=action.index;
     if(action.then==='finish'){answer({kind:'finish'},context());return;}      // «закончим, я шла 1 час 15 минут»
     // следующий спорный подход: «6 или 5?» (22.12.2026)
-    if(action.ask){const q=bubble(action.ask.question),unit=action.ask.field==='seconds'?' с':'';
-     choices(q,(action.ask.buttons||[]).map(v=>[String(v)+unit,v]),v=>say(String(v)+(action.ask.field==='seconds'?' секунд':''),String(v)+unit));}
+    if(action.ask){const q=bubble(action.ask.question);
+     askChoices(q,action.ask);}
     return;
    }
    case 'undo':{
