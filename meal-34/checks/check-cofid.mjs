@@ -43,7 +43,7 @@ if(!entry){
    const field=f.composition.fields.find(x=>x.key===d.key);
    assert.ok(field,d.id);
    if(raw!=null)assert.ok(Math.abs(field.value-raw*d.factor)<1e-8,d.id);
-   else {assert.equal(field.value,null);assert.equal(field.sourceQualifier.state,mark.state);assert.equal(P.value(f,d.key),null)}
+   else {assert.equal(field.value,null);assert.equal(field.sourceQualifier.state,mark.state);if(d.key!=='vE')assert.equal(P.value(f,d.key),null)}   // витамин E без числа берётся из альфа-токоферола (22.12.2026)
   }
   const measure=win.MealPortions.match(f);
   if(measure)measures.push({id:f.id,name:f.names.ru,source:measure.id,measures:measure.measures});

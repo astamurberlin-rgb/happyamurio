@@ -1,7 +1,7 @@
 """Meal 27.4 (проверяется на актуальном выпуске Meal — common.MEAL): время продукта и время приёма. Один телефон, придуманный аккаунт, касания как на телефоне.
 В «Корректировке» нажал на поле времени и набрал новое поверх старого — время принято; продукт стал раньше всех —
 время всего приёма сдвинулось на него (раздел, главный экран, сводка для Day, Day); продукт позже — время приёма не
-меняется; напиток раньше еды приём не открывает; время всего приёма набирается так же и проставляется всем продуктам; кнопка «Выбрать»: отмеченные записи переносятся в другой приём с новым временем, удаляются разом и возвращаются.
+меняется; напиток раньше еды приём не открывает; время всего приёма набирается так же и проставляется всем продуктам; кнопка «Выбрать»: отмеченные записи переносятся в другой приём с новым временем, удаляются разом и возвращаются. Meal не закрывали с вечера — утром экран и счётчик сами в новом дне; выбранная руками дата и открытый приём новый день ждут.
 Только придуманные записи."""
 from common import *
 
@@ -131,6 +131,36 @@ with sync_playwright() as p:
     dayp.wait_for_timeout(1500)
     out["day_start"] = dayp.evaluate("()=>secTime(todayISO(),'pm')")
     check("в Day начало обеда 12:05 из Meal", out["day_start"] and out["day_start"]["t"] == "12:05" and out["day_start"]["src"] == "meal")
+
+    # ── 6. Новый день сам (Астамур 22.12.2026): Meal не закрывали с вечера — утром запись идёт в новый день ──
+    import datetime
+    ctx2 = b.new_context(viewport={"width": 393, "height": 852}, locale="ru-RU", timezone_id="Europe/Moscow", has_touch=True, is_mobile=True)
+    ctx2.route(BACKEND + "/**", lambda route, request: handle(route, request, "A"))
+    libraries(ctx2)
+    nd = ctx2.new_page()
+    nd.on("pageerror", lambda e: errors.append("meal-new-day: " + str(e)[:300]))
+    nd.clock.install(time=datetime.datetime.fromisoformat("2026-12-21T22:30:00+03:00"))
+    nd.goto(BASE + MEAL + "index.html")
+    enter(nd)
+    nd.wait_for_timeout(1500)
+    DATE = "()=>[curDate,document.getElementById('dateText').textContent]"
+    def morning(iso):
+        nd.clock.set_system_time(datetime.datetime.fromisoformat(iso + "T08:10:00+03:00")); nd.clock.run_for(31000)
+        nd.evaluate("()=>document.dispatchEvent(new Event('visibilitychange'))"); nd.wait_for_timeout(300)
+    morning("2026-12-22")
+    out["new_day"] = nd.evaluate(DATE)
+    check("утром экран сам перешёл на новый день", out["new_day"] == ["2026-12-22", "22 декабря"])
+    out["new_day_tap"] = nd.evaluate("()=>{const k=DB.taps[0].k;tapAdd(k);const x=day('2026-12-22').items.filter(i=>i.tap===k);return {n:x.length,t:x[0]&&x[0].t,old:day('2026-12-21').items.length}}")
+    check("счётчик пишет в новый день со временем 08:10", out["new_day_tap"]["n"] == 1 and out["new_day_tap"]["t"] == "08:10" and out["new_day_tap"]["old"] == 0)
+    nd.evaluate("()=>{const i=document.getElementById('dateBtn');i.value='2026-12-20';i.dispatchEvent(new Event('change'))}")
+    morning("2026-12-23")
+    check("выбранную руками дату новый день не трогает", nd.evaluate(DATE)[0] == "2026-12-20")
+    nd.evaluate("()=>{const i=document.getElementById('dateBtn');i.value='2026-12-23';i.dispatchEvent(new Event('change'));openSec('dn')}")
+    morning("2026-12-24")
+    check("пока открыт приём, день не меняется", nd.evaluate(DATE)[0] == "2026-12-23")
+    nd.evaluate("()=>closeSheet()"); nd.clock.run_for(31000); nd.wait_for_timeout(300)
+    check("закрыл приём — перешёл на новый день", nd.evaluate(DATE)[0] == "2026-12-24")
+    ctx2.close()
 
     out["errors"] = errors
     check("ошибок на страницах нет", not errors)

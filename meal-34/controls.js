@@ -51,6 +51,13 @@ var USDA_TECH_NAMES={
  'prop:usda:1242':'Витамин Е, добавленный',
  'prop:usda:1246':'Витамин В12, добавленный'
 };
+/* 22.12.2026: число в карточке — из таблицы. Под названием мелко: сколько идёт в счёт нормы, если у нормы другой пересчёт (витамин A), или из чего
+   число посчитано, когда готового в таблице нет (nutrient-forms.js) */
+function formNote(f,x,c,grams){
+ var t=c.how;
+ if(!t&&x.key==='vA'&&c.v>0&&root.MealForms){var d=root.MealForms.day(f,'vA',root.blsVal);if(d-c.v>=c.v*.02&&(d-c.v)*grams/100>=1)t='в норму идёт '+new Intl.NumberFormat('ru-RU',{maximumFractionDigits:0}).format(d*grams/100)+' мкг: EFSA ценит каротин вдвое выше таблицы'}
+ return t?'<small class="mc-form">'+root.escH(t)+'</small>':'';
+}
 /* Meal 31.1 (поручение Астамура 13.11, доска «Проверить карточки ⓘ»): в карточке — состав и коротко, откуда он; методика, исследовательские пояснения
    и служебные сведения остаются в данных каталога, на экран не выводятся. Без легенды значков: ≈ и «следы» понятны сами. */
 function factsHTML(f,grams,caption){
@@ -61,7 +68,8 @@ function factsHTML(f,grams,caption){
   root.HappySubstances.fields.concat(root.HappySubstances.journal||[]).forEach(function(x){if(seen[x.key])return;var field=P.fieldFor(f,x.key);if(P.value(f,x.key,root.blsVal)!=null||field&&field.status==='not_detected')fs.push({key:x.key,title:x.title,unit:x.unit,group:x.group})})}
  var own=f.composition?f.composition.fields.filter(function(x){return x.kind==='custom'&&!(P.aliasOf&&P.aliasOf(x.key,f))}):[];
  function amount(v,unit,status,field){if(root.MealCatalog)return root.MealCatalog.amount(v,unit,field,grams/(f.composition&&f.composition.basisGrams||100));return status==='not_detected'?'Не обнаружено':v==null?'—':new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3}).format(v)+' '+root.escH(unit)}
- return (root.MealCatalog?root.MealCatalog.variantHTML(f,true):'')+'<p class="happy-note">'+root.escH(caption||'На 100 г')+'</p>'+(root.MealUSDA?root.MealUSDA.carbHTML(f,grams):'')+groups.map(g=>'<section class="happy-card"><h3>'+g[1]+'</h3><dl>'+fs.filter(x=>x.group===g[0]).map(x=>{var n=root.MealProducts.value(f,x.key,root.blsVal),field=root.MealProducts.fieldFor(f,x.key);return '<div><dt>'+root.escH(x.title)+'</dt><dd>'+amount(n==null?null:n*grams/100,x.unit,field&&field.status,field)+'</dd></div>'}).join('')+'</dl></section>').join('')+
+ return (root.MealCatalog?root.MealCatalog.variantHTML(f,true):'')+'<p class="happy-note">'+root.escH(caption||'На 100 г')+'</p>'+(root.MealUSDA?root.MealUSDA.carbHTML(f,grams):'')+groups.map(g=>'<section class="happy-card"><h3>'+g[1]+'</h3><dl>'+fs.filter(x=>x.group===g[0]).map(x=>{var c=root.MealForms?root.MealForms.card(f,x.key,root.blsVal):{v:root.MealProducts.value(f,x.key,root.blsVal),how:''},n=c.v,field=c.how?null:root.MealProducts.fieldFor(f,x.key);
+  return '<div><dt>'+root.escH(x.title)+formNote(f,x,c,grams)+'</dt><dd>'+amount(n==null?null:n*grams/100,x.unit,field&&field.status,field)+'</dd></div>'}).join('')+'</dl></section>').join('')+
  (own.length?'<section class="happy-card"><h3>'+ (f.catalogSource?'Дополнительные показатели источника':'Пользовательские свойства')+'</h3><dl>'+own.map(x=>'<div><dt>'+root.escH(USDA_TECH_NAMES[x.key]||x.name)+(x.mapsTo?' · '+root.escH(x.mapsTo):'')+'</dt><dd>'+amount(x.value==null?null:x.value*grams/f.composition.basisGrams,x.unit,x.status,x)+'</dd></div>').join('')+'</dl></section>':'')+
  
  (root.MealCatalog?root.MealCatalog.infoHTML(f):'')+

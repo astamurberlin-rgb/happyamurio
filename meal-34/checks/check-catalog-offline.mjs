@@ -132,4 +132,16 @@ assert.equal((await F.getJson('sweet-preserves')).version,'1.2.0');
 await F.offline.remove('PRESERVE');
 assert.equal(saved().size,0);
 net.online=true;
-console.log('Passed: catalogs offline — network as before without downloads; progress and whole-catalog writes; offline manifest and files; saved copy without traffic; damaged copy dropped; update state and fallback to the previous download; cancel/error leave nothing; remove; no Cache Storage.');
+// Кавказская кухня: три издания (kav, kav2, kav3). Открывается новейшее из манифеста; скачанное прежнее — «есть обновление» и запас при сбое; «убрать» снимает все
+const kavOf=(id,v,c)=>lib(id,{f:[['ZA1',v]]},c,false);
+L={...L,kav:kavOf('kav','1.0',C1),kav2:kavOf('kav2','1.1',C1)};delete L['sweet-preserves2'];
+const reopen=async()=>{let p=page();await p.offline.liveManifest();await new Promise(r=>setTimeout(r,20));return page()},kavNow=async()=>(await F.getJson('kav')).f[0][1];
+F=await reopen();assert.equal(await kavNow(),'1.1');assert.equal((await F.offline.download('HM')).state,'saved');
+L={...L,kav3:kavOf('kav3','1.2',C2)};F=await reopen();
+assert.equal(await kavNow(),'1.2','новейшее издание');assert.equal((await F.offline.status('HM',await F.offline.liveManifest())).state,'update','скачано прежнее издание — «есть обновление», а не «не скачан»');
+net.fail.add(L.kav3.entry.url);assert.equal(await kavNow(),'1.1','новое не скачалось — прежнее скачанное');net.fail.clear();
+net.online=false;F=page();assert.equal(await kavNow(),'1.1','без сети — прежнее скачанное');net.online=true;
+F=page();assert.equal((await F.offline.download('HM')).state,'saved');net.online=false;F=page();assert.equal(await kavNow(),'1.2','обновлено и без сети');net.online=true;
+await F.offline.remove('HM');assert.equal(saved().size,0,'«убрать» удаляет все издания каталога');
+net.fail.add(L.kav3.entry.url);F=page();assert.equal(await kavNow(),'1.1','ничего не скачано, новый файл не пришёл — прежнее издание из сети');net.fail.clear();
+console.log('Passed: catalogs offline — network as before without downloads; progress and whole-catalog writes; offline manifest and files; saved copy without traffic; damaged copy dropped; update state and fallback to the previous download; cancel/error leave nothing; remove; no Cache Storage; three editions of one catalog.');

@@ -91,7 +91,8 @@ function checkFoundation() {
             if (P.technical(field.key)) continue;
             const mapped = N.get(P.aliasOf(field.key, food));
             assert.ok(mapped?.group, row.id + ' ' + field.key);
-            assert.equal(mapped.title, field.name);
+            // 22.12.2026: готовые числа витаминов A, E и B9 идут в строку самого витамина, остальные показатели — в строку со своим именем
+            if (!['vA', 'vE', 'b9'].includes(P.aliasOf(field.key, food))) assert.equal(mapped.title, field.name);
         }
 
         // 09.12.2026: недостающие меры — из надёжной пары SR (вес меры, не состав); ключ и граммы — как у SR

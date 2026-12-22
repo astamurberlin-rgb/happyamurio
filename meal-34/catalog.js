@@ -131,7 +131,7 @@ function amount(v,unit,field,scale){
  if(q&&q.state==='less_than'&&v==null&&Number.isFinite(q.bound))return '< '+num(q.bound*(scale==null?1:scale),unit)+' '+esc(unit);
  if(q&&q.state==='less_than'&&v!=null)return '< '+num(v,unit)+' '+esc(unit);
  if(field&&field.status==='not_detected')return 'Не обнаружено';
- if(v==null){if(q&&q.reason==='MEXT_RAE_not_equivalent_to_BLS_RE')return 'См. RAE ниже';if(q&&q.reason==='MEXT_alpha_tocopherol_not_equivalent_to_BLS_vitamin_E_equivalent')return 'См. α-токоферол ниже';if(q&&q.reason==='KFCT_RAE')return 'См. RAE ниже';if(q&&q.reason==='KFCT_vitamin_E')return 'См. витамин E (KFCT) ниже';return '—'}
+ if(v==null)return '—';
  return num(v,unit)+' '+esc(unit);   // оценка (estimated) — в данных; на экране без «≈» (решение Астамура 05.12.2026)
 }
 function renderSettings(){

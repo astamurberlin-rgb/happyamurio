@@ -64,12 +64,14 @@ assert.ok(count.full>0&&count.partial>0&&count.none>0,'есть и полные,
 const nigiri=dict['hmjp:salmon-nigiri'],carb=nigiri.composition.fields.find(f=>f.key==='carb');
 assert.equal(carb.partial,true);assert.equal(Math.round(carb.value*100)/100,22.35,'углеводы нигири — сумма риса и лосося');assert.match(carb.notes,/Уксус рисовый/);
 assert.equal(nigiri.c,carb.value,'углеводы карточки — та же сумма');assert.equal(P.partial(nigiri,'carb'),true);assert.equal(P.partial(nigiri,'kcal'),false,'калории известны у всех — без пометки');
-assert.equal(nigiri.composition.fields.find(f=>f.key==='vA').status,'missing','витамина A (RE) нет ни у одного ингредиента MEXT — «нет данных»');
+// 22.12.2026: витамин A у MEXT стоит в поле RAE — у блюда это готовое число (раньше строка была пустой); трансжиров нет ни у одного ингредиента
+const nvA=nigiri.composition.fields.find(f=>f.key==='vA');assert.equal(nvA.status,'value');assert.ok(nvA.value>0);
+assert.equal(nigiri.composition.fields.find(f=>f.key==='trans')?.status??'missing','missing','трансжиров нет ни у одного ингредиента MEXT — «нет данных»');
 
 // 3. Карточка блюда: неполная сумма — обычным числом, без пометок и «≈»; где данных нет ни у одного ингредиента — прочерк
 const html=V.factsHTML(nigiri,100,'На 100 г'),rows=[...html.matchAll(/<div><dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)].map(m=>({title:m[1],value:m[2]}));
 const row=t=>rows.find(r=>r.title===t);
-assert.equal(row('Углеводы').value,'22,4 г','углеводы — число без пометки: '+row('Углеводы').value);assert.equal(row('Витамин A').value,'—','нет данных — прочерк');
+assert.equal(row('Углеводы').value,'22,4 г','углеводы — число без пометки: '+row('Углеводы').value);assert.equal(row('Витамин A').value,'4,5 мкг','витамин A — число таблицы');assert.equal(row('Хлорид').value,'—','нет данных — прочерк');
 assert.ok(!/неполные|mc-partial|≈/.test(html),'на экране нет пометок качества данных');
 
 // 4. Снимок записи дневника и своя копия блюда хранят пометку; число, вписанное человеком, — уже не сумма блюда
@@ -79,8 +81,8 @@ const copy=P.fromFood(nigiri,null,null,{copy:true});P.validate(copy);assert.equa
 // 5. Отчёт за период: неполная сумма входит в итог обычным числом; в CSV и PDF пометок нет
 const db={sections:[{k:'am',t:'Завтрак'}],days:{'2026-12-05':{items:[{id:'a',sec:'am',fid:nigiri.id,g:124,q:2,u:'порция'},{id:'b',sec:'am',fid:'mext:01088',g:100,q:100,u:'г'}]}}};
 const fs=R.fields(),recs=R.records(db,dict,{a:'2026-12-05',b:'2026-12-05'},()=>null),dishRow=recs.find(r=>r.foodId===nigiri.id),riceRow=recs.find(r=>r.foodId==='mext:01088');
-assert.equal(dishRow.statuses.carb,'value');assert.equal(dishRow.statuses.vA,'missing');assert.ok(Math.abs(dishRow.values.carb-carb.value*1.24)<1e-9);
-const totals=R.aggregate(recs,fs);assert.ok(Math.abs(totals.carb.value-(dishRow.values.carb+riceRow.values.carb))<1e-9,'в сумму вошли обе записи');assert.equal(totals.vA.value,null,'нет ни у одной записи — пусто');
+assert.equal(dishRow.statuses.carb,'value');assert.equal(dishRow.statuses.vA,'value');assert.equal(dishRow.statuses.cl,'missing');assert.ok(Math.abs(dishRow.values.carb-carb.value*1.24)<1e-9);
+const totals=R.aggregate(recs,fs);assert.ok(Math.abs(totals.carb.value-(dishRow.values.carb+riceRow.values.carb))<1e-9,'в сумму вошли обе записи');assert.equal(totals.cl.value,null,'нет ни у одной записи — пусто');
 const csvText=R.csv(recs,fs);assert.ok(!/неполн/i.test(csvText),'CSV без пометок');
 
 // 6. Свой рецепт («Мои рецепты»): калории и БЖУ по тому же правилу — настоящий код страницы
@@ -104,8 +106,8 @@ assert.equal(sum([{fid:null,g:50},{fid:'beet',g:100}]).k,42,'строка без
 // 7. Наши каталоги блюд по рецепту (05.12.2026): новые записи манифеста для 34.63 — uzbek2, home2, desserts3, kav2; прежние — для старых Meal
 const L=manifest.libraries,fileOf=e=>{const b=show('data/'+e.url.split('/data/')[1]);return JSON.parse((e.encoding==='gzip'?gunzipSync(b):b).toString('utf8'))};
 for(const id of ['uzbek2','home2','desserts3','kav2'])assert.ok(L[id],'в манифесте есть '+id+' (ветка '+REF+')');
-const libsCode=await readFile(new URL('food-libraries.js',app),'utf8'),ed=vm.runInNewContext(libsCode.slice(libsCode.indexOf("const PRESERVE="),libsCode.indexOf('let manifestPending'))+';edition');
-assert.equal(ed('uzbek',L),'uzbek2');assert.equal(ed('home',L),'home2');assert.equal(ed('desserts2',L),'desserts3');assert.equal(ed('kav',L),'kav2');
+const libsCode=await readFile(new URL('food-libraries.js',app),'utf8'),ed=vm.runInNewContext(libsCode.slice(libsCode.indexOf("const NEXT="),libsCode.indexOf('let manifestPending'))+';edition');
+assert.equal(ed('uzbek',L),'uzbek2');assert.equal(ed('home',L),'home2');assert.equal(ed('desserts2',L),'desserts3');assert.equal(ed('kav',{...L,kav3:undefined}),'kav2');
 assert.equal(ed('uzbek',{uzbek:{}}),'uzbek','новой записи нет — читаем прежнюю');
 const near=(a,b)=>Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(a),Math.abs(b));
 // 7a. Узбекская кухня: каждая сумма известных пересчитана здесь заново из ингредиентов самого файла
