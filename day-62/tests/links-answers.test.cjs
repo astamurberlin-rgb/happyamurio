@@ -191,12 +191,48 @@ test('страница пары: рассказ, сравнение по дня�
     assert.equal(q.lagDays, env.features(sk).find(f => f.id === fid).lag ? 1 : 0, where);
     /* графику отдано всё, что он рисует: дни периода, ряды оценок и отметки, сдвиг на следующий день, края шкалы */
     assert.deepEqual([q.chart.a, q.chart.b, q.chart.lag, q.chart.kind], [sp.a, sp.b, q.lagDays, q.kind], where);
-    assert.equal(q.chart.y, env.target(mk, sk), where); assert.equal(q.chart.raw, env.features(sk).find(f => f.id === fid).raw, where);
+    assert.equal(q.chart.y, env.target(mk, sk), where); { const f = env.features(sk).find(x => x.id === fid); assert.equal(q.chart.raw, q.kind === 'num' ? f.num : f.raw, where); }
     assert.ok(q.chart.axis.lo < q.chart.axis.hi && q.chart.axis.loWord && q.chart.axis.hiWord, where);
     q.chart.steps.forEach(s => assert.ok(s.value >= q.chart.axis.lo && s.value <= q.chart.axis.hi, where));
     /* период короче месяца: вместо сравнения по дням одна строка */
     assert.equal(q.days.line, sp.short ? T.shortSpan : 'По дням: ' + q.days.text.charAt(0).toLowerCase() + q.days.text.slice(1) + (q.days.note ? ' ' + q.days.note : ''), where);
   })));
+});
+
+/* счётчик нажатий по числу (Астамур, 22.12.2026): cups(j) — сколько раз в день, rate(j) — вечерняя «Энергия» */
+function cupsDiary(n, cups, rate) {
+  const base = F.db(), eve = Object.assign({}, base.sections.find(x => x.k === 'eve'), { scales: ['e'], tags: [] });
+  const db = { sections: [eve], metrics: [base.metrics.find(x => x.k === 'e')], tags: [], counters: [], taps: [{ k: 'coffee', t: 'Кофе', step: 1 }], days: {} };
+  F.dates.slice(-n).forEach((d, j) => { const c = cups(j); db.days[d] = { cp: { eve: { e: rate(j), time: '20:00', tags: {} } }, cnt: {},
+    taps: c ? { coffee: Array.from({ length: c }, () => ({ t: '09:00' })).concat([{ t: '21:00', n: 4 }]) } : {} }; });
+  const e = D.make(F.helpers(db)); return A.make(e);
+}
+test('счётчик нажатий: дни, когда отметка стояла больше обычного, против остальных', () => {
+  /* каждый день: 2 раза, в каждый третий — 4, в эти дни шкала на деление выше; нажатия после оценки не в счёт */
+  const more = j => j % 3 === 0, X = cupsDiary(120, j => more(j) ? 4 : 2, j => 3 + (more(j) ? 1.5 : 0) + j % 2 * .2);
+  const r = X.row('p:coffee', 'e', 'eve', ALL), p = X.pair('p:coffee', 'e', 'eve', ALL);
+  assert.deepEqual([r.kind, r.usual, r.on, r.off, r.skip, r.sig], ['num', 2, 40, 80, false, true]);
+  assert.equal(p.total, 'До оценки перед сном отметка стояла в среднем 2,7 раза в день.');
+  assert.equal(p.days.text, 'В дни, когда отметка стояла больше 2 раз, шкала выше, чем в соседние дни (40 дней больше 2 раз, 80 остальных).');
+  const days = X.answer({ ask: 'days' }, X.answer({ ask: 'pair', fid: 'p:coffee', mk: 'e', sk: 'eve' }, null).ctx).lines;
+  assert.equal(days[0], '«Кофе»: середина по записям — 2 раза в день.');
+  assert.ok(/^Последние дни, когда отметка стояла больше: .*\(4 раза\)/.test(days[1]) && /^Остальные дни: .*\(2 раза\)/.test(days[2]), days.join('\n'));
+  X.pairStats('p:coffee', 'e', 'eve', ALL).blocks.forEach(b => b.rows.forEach(x => x.forEach(v => clean(v, 'статистика'))));
+});
+test('счётчик нажатий: реже чем через день, без разницы в числе и с долгим перерывом', () => {
+  /* обычно ни разу: прежнее сравнение «с отметкой и без неё» и прежние слова */
+  const rare = cupsDiary(120, j => j % 3 === 0 ? 1 + j % 2 : 0, j => 3 + j % 2 * .2);
+  assert.equal(rare.row('p:coffee', 'e', 'eve', ALL).kind, 'tag');
+  assert.ok(rare.pair('p:coffee', 'e', 'eve', ALL).days.text.indexOf('с отметкой') > 0);
+  /* почти всегда один раз, дней больше обычного нет, а дней без отметки хватает — тоже прежнее сравнение */
+  assert.equal(cupsDiary(120, j => j % 4 ? 1 : 0, j => 3 + j % 2 * .2).row('p:coffee', 'e', 'eve', ALL).kind, 'tag');
+  /* каждый день одно и то же число: сравнить не с чем, говорим почему */
+  assert.equal(cupsDiary(120, () => 1, j => 3 + j % 2 * .2).pair('p:coffee', 'e', 'eve', ALL).days.text,
+    'Для сравнения нужно не меньше 5 дней, когда отметка стояла больше 1 раза, сейчас 0.');
+  /* первые 40 дней ни разу, потом 2–3 раза в день: «отметки не было», а не «0 раз», граница — на первом нажатии */
+  const late = cupsDiary(150, j => j < 40 ? 0 : 2 + j % 2, j => 3 + j % 2 * .2).pair('p:coffee', 'e', 'eve', ALL);
+  assert.equal(late.kind, 'num'); assert.deepEqual(late.periods.map(q => [q.a, q.b, q.none, q.word]), [[0, 39, true, 'нет'], [40, 149, false, '2,5 раза']]);
+  assert.ok(/отметки не было\. /.test(late.lines[0]) && /отметка появилась: в среднем 2,5 раза в день\./.test(late.lines[1]), late.lines.join('\n'));
 });
 
 test('отметки в периоде нет или записей нет: одна строка без вывода, предупреждений и графика', () => {
@@ -360,10 +396,12 @@ test('бот: «как часто» у занятия со временем — 
   const d = M.answer({ ask: 'days' }, M.answer({ ask: 'freq', fid: 'c:work' }, null).ctx);
   assert.equal(d.lines[0], 'Последние дни с записью «Работа»: ' + withWork.slice(0, 5).map(i => C.dateText(F.dates[i], F.today) + ' — ' + C.fmtH(F.work(i))).join(', ') + '.');
   assert.deepEqual(d.buttons.map(b => b.name), ['Ещё дни', T.open]);
-  // «как часто надо…»: первой строкой отказ от совета, дальше те же записи
+  // «как часто надо…»: справка (её даёт бот) или «справки нет», дальше те же записи; у лекарства — прежняя строка
   const plain = M.answer({ ask: 'freq', fid: tag('zar') }, null), should = M.answer({ ask: 'freq', fid: tag('zar'), should: true }, null);
-  assert.deepEqual(should.lines, [T.noShould].concat(plain.lines));
+  assert.deepEqual(should.lines, ['Справки об этом у меня нет. Решать тебе. Вот что в записях.'].concat(plain.lines));
+  assert.deepEqual(M.answer({ ask: 'freq', fid: tag('zar'), should: true, fact: 'Справка.' }, null).lines, ['Справка.', T.inRecords].concat(plain.lines));
   assert.deepEqual(should.ctx, plain.ctx);
+  assert.equal(M.answer({ ask: 'freq', fid: tag('med'), should: true, fact: 'Справка.' }, null).lines[0], T.noShould);
 });
 
 test('бот: «как часто» у счётчика нажатий называет и дни, и число нажатий; у тега числа нажатий нет', () => {
@@ -903,21 +941,23 @@ test('«Скачать таблицу»: вся статистика перио�
   assert.ok(b1 === 5 && b1 < b2 && b2 < b3 && b3 < b4);
   /* 1. сравнение по дням: строка на каждую пару, числа те же, что в расчёте и в «Статистике» */
   const head = t.rows[b1 + 1], pairs = t.rows.slice(b1 + 2, b2 - 1);
-  assert.equal(head.length, 18);
+  assert.equal(head.length, 19);
   assert.equal(pairs.length, fam.rows.length);
   fam.rows.forEach((r, i) => {
     const x = pairs[i], m = env.metrics.find(mm => mm.k === r.mk);
-    assert.equal(x.length, 18);
+    assert.equal(x.length, 19);
+    /* середина — в минутах у занятия и в разах у счётчика, остальное пусто */
+    assert.deepEqual([x[7], x[8]], [r.kind === 'cnt' ? Math.round(r.usual) : null, r.kind === 'num' ? r.usual : null]);
     assert.deepEqual([x[0], x[4], x[5], x[6]], [m.t, r.n, r.on, r.off]);
-    assert.equal(x[14], r.sig ? 'да' : 'нет');
-    if (r.skip) assert.deepEqual(x.slice(8, 14), [null, null, null, null, null, null]);
-    else assert.equal(x[10], Math.round(r.delta * 100) / 100 || 0);
+    assert.equal(x[15], r.sig ? 'да' : 'нет');
+    if (r.skip) assert.deepEqual(x.slice(9, 15), [null, null, null, null, null, null]);
+    else assert.equal(x[11], Math.round(r.delta * 100) / 100 || 0);
   });
-  assert.ok(pairs.some(x => x[14] === 'да') && pairs.some(x => x[14] === 'нет'));
+  assert.ok(pairs.some(x => x[15] === 'да') && pairs.some(x => x[15] === 'нет'));
   const zar = pairs.find(x => x[0] === 'Энергия' && x[1] === 'Вечер' && x[2] === 'Зарядка');
-  assert.deepEqual(zar.slice(3, 15), ['тег', 292, 93, 199, null, 0.32, -0.19, 0.51, 0.35, '< 0,001', '< 0,001', 'да']);
-  assert.ok(zar[15].indexOf('(93 дня с отметкой, 199 остальных).') > 0);
-  assert.equal(zar[17], 'шкала выше');
+  assert.deepEqual(zar.slice(3, 16), ['тег', 292, 93, 199, null, null, 0.32, -0.19, 0.51, 0.35, '< 0,001', '< 0,001', 'да']);
+  assert.ok(zar[16].indexOf('(93 дня с отметкой, 199 остальных).') > 0);
+  assert.equal(zar[18], 'шкала выше');
   /* 2. периоды отметок: «Зарядка» и энергия перед сном — те же периоды, дни и средние, что в «По периодам» её страницы */
   const ph = t.rows[b2 + 1], col = ph.indexOf('Энергия перед сном');
   assert.ok(col > 7);
@@ -942,7 +982,7 @@ test('«Скачать таблицу»: вся статистика перио�
   assert.equal(text.charAt(0), '\uFEFF');
   assert.equal(text.split('\r\n').length, t.rows.length);
   assert.ok(!/[^\r]\n/.test(text));
-  assert.ok(text.indexOf('Энергия;Вечер;Зарядка;тег;292;93;199;;0,32;-0,19;0,51;0,35;< 0,001;< 0,001;да;') > 0);
+  assert.ok(text.indexOf('Энергия;Вечер;Зарядка;тег;292;93;199;;;0,32;-0,19;0,51;0,35;< 0,001;< 0,001;да;') > 0);
 });
 
 /* разговор для сверки слов: [подпись, вопрос, к какому ответу уточнение (подпись) или null] */
