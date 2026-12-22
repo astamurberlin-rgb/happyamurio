@@ -1,13 +1,14 @@
-/* Supplied Happy Sport PNGs; stable IDs are persisted, never arbitrary image URLs. */
-const SPORT_ICONS=__SPORT_ICON_CATALOG__;
-/* 21.12.2026, ускорение (Астамур: «иконки… сначала пустые, потом идут загружаются по очереди»): экран перерисовывается
-   целиком, и каждая перерисовка создаёт <img> заново. Раньше у них были loading=lazy и decoding=async — браузер рисовал
-   кадр без картинки и вставлял её позже, по одной. Теперь все 93 иконки (WebP 192×192, 1,7 МБ) скачиваются и
-   раскладываются в памяти один раз при запуске, ссылки держим — новые <img> с тем же адресом рисуются сразу. */
+// Только значки ручного выбора сохраняются в записях. Рисунок карточки выбирается по её постоянному ID.
+const sportIconFiles=__SPORT_ICON_CATALOG__;
+const SPORT_ICONS=sportIconFiles.filter(item=>!item.cards);
+const sportCardSources=new Map();
+for(const item of sportIconFiles)for(const id of item.cards||[])sportCardSources.set(id,item.src);
+function sportCardIcon(id){return sportCardSources.has(id)?'card:'+id:''}
+// Подготовить каждый WebP один раз при запуске. Два назначения одного рисунка разделяют файл и декодированную картинку.
 const sportIconWarm=[];
 function sportIconsWarm(){
  if(sportIconWarm.length||typeof Image!=='function')return;
- for(const item of SPORT_ICONS){const img=new Image();img.decoding='sync';img.src=item.src;sportIconWarm.push(img);if(img.decode)img.decode().catch(()=>{})}
+ for(const item of sportIconFiles){const img=new Image();img.decoding='sync';img.src=item.src;sportIconWarm.push(img);if(img.decode)img.decode().catch(()=>{})}
 }
 sportIconsWarm();
 function baseSportIcon(number){return SPORT_ICONS.find(i=>i.group==='base'&&i.number===number)?.id}
@@ -43,7 +44,8 @@ function sportStudioPlacement(key){
 function sportStudioCategoryIcon(name){const id=sportIconId(name),key='category:'+id;return sportStudioPlacement(key)?'studio:'+key:name}
 function sportStudioExerciseIcon(id){const key='exercise:'+id;return sportStudioPlacement(key)?'studio:'+key:undefined}
 function sportIconMarkup(name){
- const source=typeof name==='string'&&name.startsWith('studio:')?sportStudioPlacement(name.slice(7)):sportStudioAsset(sportIconId(name));
+ const source=typeof name==='string'&&name.startsWith('card:')?sportCardSources.get(name.slice(5)):
+  typeof name==='string'&&name.startsWith('studio:')?sportStudioPlacement(name.slice(7)):sportStudioAsset(sportIconId(name));
  return source?`<img class="icon sport-icon" src="${sportIconEscape(source)}" alt="" width="64" height="64">`:'';
 }
 function workoutIconOptions(kind,selected){const option=(id,label,title=label)=>`<button type="button" data-action="choose-workout-icon" data-icon="${id}" aria-label="${title}" title="${title}" aria-pressed="${id===selected}">${icon(id||kindIcon(kind))}<span>${label}</span></button>`;return option('','По виду спорта')+['base','people'].map(group=>`<h3 class="icon-group-title">${group==='base'?'Виды спорта и оборудование':'Варианты людей'}</h3>`+SPORT_ICONS.filter(i=>i.group===group).map(i=>option(i.id,i.label,i.title)).join('')).join('')}
@@ -67,4 +69,16 @@ function namedSportIcon(value){
  const match=matches.find(([re])=>re.test(text));
  return match?baseSportIcon(match[1]):undefined;
 }
-function exerciseSportIcon(e){const assigned=sportStudioExerciseIcon(e.id);if(assigned)return assigned;const text=((e.name||'')+' '+(e.category||'')+' '+(Array.isArray(e.equipment)?e.equipment.join(' '):e.equipment||'')).toLowerCase();if(e.id==='machine-leg-press'||/жим ногами/.test(text))return sportStudioCategoryIcon(baseSportIcon(41));const matches=[[/плаван/,14],[/растяж|мобил/,15],[/йога|пилатес/,16],[/гантел/,2],[/штанг/,1],[/гир[яеи]/,3],[/блок|кроссовер/,4],[/резин|эспандер/,5],[/брусь/,8],[/подтяг|турник|перекладин/,7],[/тренаж[её]р/,6],[/велосипед/,12],[/эллип/,13],[/бег/,10],[/ходьб/,11],[/скакал|размин/,18],[/отжим/,9]];return sportStudioCategoryIcon(baseSportIcon(matches.find(([re])=>re.test(text))?.[1]||37))}
+// У вида спорта есть ID, у начатой из него тренировки остаётся только название.
+// Учитываем точное название, чтобы «Баскетбол на коляске» сохранил свой значок.
+function sportActivityIcon(title,fallback,activityId){
+ const category=namedSportIcon(title)||fallback;
+ const assigned=sportStudioCategoryIcon(category);
+ if(assigned!==category||sportStudioState.overrides?.[sportIconId(category)])return assigned;
+ if(!activityId&&title){
+  const key=String(title).trim().toLowerCase();
+  activityId=SEED.activities?.find(a=>a.name_ru.toLowerCase()===key)?.id;
+ }
+ return sportCardIcon(activityId)||category;
+}
+function exerciseSportIcon(e){const assigned=sportStudioExerciseIcon(e.id)||sportCardIcon(e.id);if(assigned)return assigned;const text=((e.name||'')+' '+(e.category||'')+' '+(Array.isArray(e.equipment)?e.equipment.join(' '):e.equipment||'')).toLowerCase();if(e.id==='machine-leg-press'||/жим ногами/.test(text))return sportStudioCategoryIcon(baseSportIcon(41));const matches=[[/плаван/,14],[/растяж|мобил/,15],[/йога|пилатес/,16],[/гантел/,2],[/штанг/,1],[/гир[яеи]/,3],[/блок|кроссовер/,4],[/резин|эспандер/,5],[/брусь/,8],[/подтяг|турник|перекладин/,7],[/тренаж[её]р/,6],[/велосипед/,12],[/эллип/,13],[/бег/,10],[/ходьб/,11],[/скакал|размин/,18],[/отжим/,9]];return sportStudioCategoryIcon(baseSportIcon(matches.find(([re])=>re.test(text))?.[1]||37))}
