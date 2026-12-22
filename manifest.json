@@ -1,7 +1,7 @@
 {
   "schema": "happy.food-libraries.v1",
-  "revision": "2026-12-16.2",
-  "updated": "2026-12-16",
+  "revision": "2026-12-22.1",
+  "updated": "2026-12-22",
   "libraries": {
     "bls": {
       "version": "BLS 4.0 · 2025",
@@ -228,6 +228,16 @@
       "sha256": "637e3c2ea26d04d7bfe4855d2b7fb7efd7778a9ce3d31acdd0d14f844bc47b94",
       "foodCount": 2887,
       "notes": "data/COFID.md"
+    },
+    "kav3": {
+      "version": "1.2",
+      "url": "https://raw.githubusercontent.com/astamurberlin-rgb/happyamurio/d01a8868e247e01b8f15c2870c8e4fb76f05b70c/data/kav-1.2.json",
+      "encoding": "json",
+      "bytes": 82059,
+      "sha256": "1bced97ee1c1214dc8fa6f948f3e488b850409c2ec7ad48d191ced7566ef5617",
+      "foodCount": 103,
+      "notes": "data/KAV.md",
+      "firstReader": "Meal 34.107 (издания kav3, kav2, kav); прежние версии читают kav2 или kav"
     }
   }
 }
