@@ -17,7 +17,7 @@ const {MealProducts:P,MealForms:N,MealUSDA:U,MealKfct:K,MealCiqual:Q,MealCofid:C
 win.DB={};X.ingest(lib('mext'));U.ingest(lib('usda'));K.ingest(lib('kfct'));Q.ingest(lib('ciqual'));C.ingest(lib('cofid'));
 for(const m of [X,U,K,Q,C])m.append({},F,L);
 /* BLS и блюда по нему — как в приложении: столбец b3 — ниациновый эквивалент */
-const bls=lib('bls'),kav=lib('kav2'),B={};
+const bls=lib('bls'),kav=JSON.parse(await readFile(new URL('../data/kav-1.2.json',app),'utf8')),B={};
 for(const d of [bls,kav]){const keys=d.keys.map(k=>k==='b3'?'b3ne':k);d.f.forEach(r=>{B[r[0]]=Object.fromEntries(keys.map((k,i)=>[k,r[4+i]]))})}
 const read=(c,k)=>B[c]&&B[c][k]!=null?B[c][k]:null,food=id=>{const f=id.startsWith('bls:')?B[id.slice(4)]&&{id,n:id,b:id.slice(4)}:F[id];assert.ok(f,'нет продукта '+id);return f};
 const table=(id,k)=>P.value(food(id),k,read),day=(id,k)=>N.day(food(id),k,read);
@@ -29,7 +29,8 @@ near(day('bls:G620100','vA'),1890.2,'морковь BLS, норма',.1);near(ta
 near(day('mext:06212','vA'),1440,'морковь MEXT');near(day('kfct:F041000B090a','vA'),758,'морковь KFCT');near(day('ciqual:20009','vA'),2200,'морковь Ciqual');
 near(day('cofid:17-685','vA'),1060,'масло CoFID: уже счёт EFSA');near(day('usda:171075','vA'),28,'курица: ретинол не удваивается');
 near(day('bls:U010100','vA'),19,'говядина BLS');near(day('bls:U010100','ret'),19,'говядина BLS: весь витамин A — ретинол');near(day('bls:G620100','ret'),0,'морковь BLS: ретинола нет');
-assert.equal(day('bls:ZMAM05','ret'),null,'лепёшка с зеленью: каротин неизвестен — ретинол не выдумываем');
+assert.equal(day('bls:ZMAM03','ret'),null,'бозбаш: каротин неизвестен — ретинол не выдумываем');
+near(day('bls:ZG20','vA'),143.8,'чакапули: зелень даёт бета-каротин, в журнале вдвое больше таблицы',.1);near(table('bls:ZG20','vA'),70.16,'чакапули, таблица');near(day('bls:ZMAM05','vA'),325.5,'лепёшка с зеленью',.1);near(day('bls:ZMAM05','ret'),0,'лепёшка с зеленью: ретинола нет');
 assert.ok(day('usda:172967','vA')<5000,'паштет USDA: числа таблицы не сходятся, ретинол не удваивается');
 {const f=JSON.parse(JSON.stringify(food('usda:170393')));f.composition.fields=f.composition.fields.filter(x=>x.key!=='prop:usda:1106');near(N.day(f,'vA'),8.28*1000/6+3.48*1000/12,'нет готового числа, есть каротин',3)}
 {const f=P.fromFood(null,[{key:'vA',title:'Витамин A',unit:'мкг',group:'vit'}],null,{name:'Своё'}),x=f.composition.fields[0];x.status='value';x.value=800;near(N.day(f,'vA'),800,'число человека с этикетки не пересчитывается')}
