@@ -173,7 +173,7 @@ checks = [
     ("прежний номер-дубль открывается, но в поиске не предлагается", out["old_id"] == "pull-up-wide" and out["wide_grip"] == "wide-pull-up" and out["narrow_grip"] == "chin-up-narrow,pull-up-narrow"),
     ("карточки показывают свои рисунки, включая «Отдых»", all(pics.get(i) == "card:" + i for i in ["pull-up", "neutral-pull-up", "band-pull-up", "barbell-back-squat", "squat", "rest"]) and not out["sneakers"]),
     ("узкие хваты наследуют рисунки прямого и обратного хвата", all(pics.get(i + "-narrow") == "card:" + i for i in ["pull-up", "chin-up"])),
-    ("поиск показывает рисунок «Мёртвого жука»", out["dead_bug_src"] == ["../assets/sport-icons/v4/dead-bug.webp"] and out["picture_loaded"]),
+    ("поиск показывает рисунок «Мёртвого жука»", out["dead_bug_src"] == ["../assets/sport-icons/v5/dead-bug.webp"] and out["picture_loaded"]),
     ("«разминка» и «заминка» находят упражнения", out["warmup"] >= 3 and out["cooldown"] >= 3),
     ("без ошибок на странице", not errors),
 ]
