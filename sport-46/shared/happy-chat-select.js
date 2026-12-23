@@ -50,7 +50,7 @@ function attach(o){
   bar.innerHTML='<button type="button" class="hcsCopy" data-hcs="copy" aria-label="Копировать" disabled>'+COPY+'</button>'+
     '<span class="hcsN">Выбрано: 0</span><button type="button" class="hcsText hcsAll" data-hcs="all" aria-pressed="false">Выбрать всё</button>'+
     '<button type="button" class="hcsBin" data-hcs="del" aria-label="Удалить выбранные" disabled>'+BIN+'</button>';
-  (o.host||box.parentNode).appendChild(head); (o.bar||o.host||box.parentNode).appendChild(bar);
+  (o.host||box.parentNode).classList.add('hcsHost'); (o.host||box.parentNode).appendChild(head); (o.bar||o.host||box.parentNode).appendChild(bar);
   var nEl=bar.querySelector('.hcsN'), copyB=bar.querySelector('[data-hcs="copy"]'), delB=bar.querySelector('[data-hcs="del"]'), allB=bar.querySelector('[data-hcs="all"]');
 
   /* свайп влево — время */
