@@ -47,7 +47,8 @@
 /* ── Ответы бота: стили перенесены из bot.js на токены дизайн-системы (задание «Д3», 05.12.2026).
    Строку CSS в начале bot.js проект бота уберёт; до этого правила здесь сильнее за счёт #mlChat. ── */
 #mlChat .mbChips{display:flex;flex-wrap:wrap;gap:var(--happy-space-8);margin-top:var(--happy-space-10)}
-#mlChat .mbChips .chip{flex:none;display:inline-flex;align-items:center;min-height:var(--happy-size-chat-control);padding:0 var(--happy-space-16);font-size:var(--happy-type-caption-size)}
+/* длинное название не уходит за край: пилюля не шире строки, текст переносится внутри (Астамур 24.12.2026) */
+#mlChat .mbChips .chip{flex:0 1 auto;max-width:100%;min-width:0;display:inline-flex;align-items:center;min-height:var(--happy-size-chat-control);padding:var(--happy-space-8) var(--happy-space-16);font-size:var(--happy-type-caption-size);white-space:normal;text-align:left;overflow-wrap:break-word}
 #mlChat .mlB .mbSum{margin-top:var(--happy-space-8);font-size:var(--happy-type-caption-size);opacity:1}
 #mlChat .mlB .mbSum + p{margin-top:var(--happy-space-8)}
 #mlChat .mlB .mbAdv{margin-top:var(--happy-space-12)}

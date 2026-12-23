@@ -58,7 +58,7 @@
   ui.button(box,'Отменить',function(){
    const can=!state.active&&state.workouts.some(x=>x.id===before.id);
    if(can){state.workouts=state.workouts.filter(x=>x.id!==before.id);state.active=before;persist();goto('active');}
-   box.querySelector('.sc-options')?.remove();ui.line(box,can?'Отменено':'Отменить уже не получится');
+   ui.dropOptions(box);ui.line(box,can?'Отменено':'Отменить уже не получится');
   });
  }
 
