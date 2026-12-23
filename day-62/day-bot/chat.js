@@ -4629,7 +4629,7 @@
         // «Что ещё отметим?» — просьба о наблюдении («заведи наблюдение на месяц») это не отметка и не запись дневника.
         if (!prior.textReply) try { if (moreSay(answer, true)) return; } catch (e) { bubble(e.message); return; }
       }
-      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
+      else { try { if (DayScaleWords.period.streak.test(DaySpeech.clean(answer)) && periodAsk(answer) || DayScaleWords.offTopic.early.test(DaySpeech.clean(answer)) && offTopic(answer) || relate(answer) || adviceTopic(answer) || (!adviceMissed(answer) && knowRule(answer)) || moreSay(answer, true) || whereMark(answer) || linksAsk(answer)) return; } catch (e) { bubble(e.message); return; } }
       try { if (newcomer(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (wish(answer)) return; } catch (e) { bubble(e.message); return; }
       try { if (intro(answer)) return; } catch (e) { bubble(e.message); return; }
