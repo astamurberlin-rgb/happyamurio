@@ -38,11 +38,19 @@
 
  /* ---------- поправить и дописать прошлую тренировку ---------- */
  const UNIT={weight:['weight',1],reps:['reps',1],km:['distance',1000],distance:['distance',1],min:['seconds',60],seconds:['seconds',1]};
+ const near=(sets,n)=>{const s=sets.at(-1)||{},list=[['weight',1],['reps',1],['distance',1000],['seconds',60]].filter(([k])=>s[k]>0),far=([k,f])=>Math.abs(Math.log(n*f/s[k]));return list.length?list.reduce((x,y)=>far(y)<far(x)?y:x):[null,1];};
  X.s15_fixPast=(a,ctx,ui)=>{
   const day=dayOf(a),name=ui.nameOf(a.exerciseId),has=w=>(w.exercises||[]).some(e=>e.id===a.exerciseId&&doneSets(e).length);
   const w=journal().find(x=>(!day||dayStr(x)===day)&&has(x));
   if(!w){ui.bubble((day?dateLabel(day)+': ':'')+'«'+name+'» в журнале нет.');return;}
-  const sets=w.exercises.filter(e=>e.id===a.exerciseId).flatMap(doneSets),u=UNIT[a.unit]||[KEYS.find(k=>sets.some(s=>s[k]===a.from)),1];
+  const sets=w.exercises.filter(e=>e.id===a.exerciseId).flatMap(doneSets),u=UNIT[a.unit]||(a.from==null?near(sets,a.to):[KEYS.find(k=>sets.some(s=>s[k]===a.from)),1]);
+  if(a.from==null){   // прежнее число не названо: показать подходы и спросить, в каких исправить
+   const list=u[0]?sets.filter(s=>s[u[0]]!==a.to*u[1]):[],put=to=>{const undo=amend(w,ui,()=>{for(const s of to)s[u[0]]=a.to*u[1];}),box=ui.bubble('Исправлено: '+dateLabel(dayStr(w)));ui.line(box,shown(a.exerciseId,sets,ctx));undo(box);};
+   if(!list.length){ui.line(ui.bubble('Так и записано: '+dateLabel(dayStr(w))),shown(a.exerciseId,sets,ctx));return;}
+   if(sets.length===1){put(sets);return;}
+   const box=ui.bubble(name+', '+dateLabel(dayStr(w))+'. Исправить на '+num(a.to)+({weight:' кг',reps:' раз',distance:u[1]===1000?' км':' м',seconds:u[1]===60?' мин':' с'})[u[0]]+'?');ui.line(box,shown(a.exerciseId,sets,ctx));
+   ui.choices(box,[['Во всех','all'],['Только в последнем','last']],picked(ui,v=>put(v==='all'?sets:sets.slice(-1))));return;
+  }
   const hit=u[0]?sets.filter(s=>s[u[0]]===a.from*u[1]):[];
   if(!hit.length){const box=ui.bubble(name+', '+dateLabel(dayStr(w))+': числа '+num(a.from)+' в записи нет.');ui.line(box,shown(a.exerciseId,sets,ctx));return;}
   const apply=(list,note)=>{
